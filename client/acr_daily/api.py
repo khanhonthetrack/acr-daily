@@ -763,14 +763,18 @@ class Api:
 
     # ---------------------------------------------------------------- comments on runs (server src/comments.js)
 
-    def comment(self, on, text, q=None, a=None):
+    def comment(self, on, text, q=None, a=None, open_=None):
         """My comment on a daily ('2026-11-15/1'), a time trial stage ('tt:2026-11-09/2') or a league event's stage
         ('event:12/0', 0 = SS1): {comment: {on, text, updated} | None}. '' takes it back. 409: not a run of mine, or
         too late. q, a: the questionnaire's question (questions.json's id) and the answer picked (its index); text None
-        with them: the answer alone (a line written on that run before stays as it was)."""
+        with them: the answer alone (a line written on that run before stays as it was). open_: a league stage's line
+        shown to everyone too once the event has closed (True / False; None: as it was); with text None and no q, a:
+        that alone."""
         body = {'on': on} if text is None else {'on': on, 'text': text}
         if q is not None and a is not None:
             body.update(q=q, a=int(a))
+        if open_ is not None and on.startswith('event:'):
+            body['open'] = bool(open_)
         return self._req('POST', '/api/comments', body, auth=True)
 
     def stage_vote(self, on, score):

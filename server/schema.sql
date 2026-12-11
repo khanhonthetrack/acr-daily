@@ -172,6 +172,8 @@ CREATE TABLE IF NOT EXISTS leagues (
   discord TEXT,                       -- a Discord webhook of the league's channel (the owner's; never sent back whole)
   site_hook TEXT,                     -- a community website's address: the results POSTed there as JSON (0076, src/sitehooks.js)
   site_hook_key TEXT,                 -- the key its deliveries are signed with (HMAC-SHA256), shown to the owner
+  comments TEXT,                      -- who reads its drivers' stage comments once an event closes (0077, src/comments.js):
+                                      -- NULL/'driver' each driver's choice, 'open' everyone, 'private' only whoever runs it
   created INTEGER NOT NULL,
   kind    TEXT NOT NULL DEFAULT 'league',  -- league (a championship); event: a rally's holder (its one event, 0033);
                                    -- h2h / cup: the hidden holder of a head-to-head's or a cup's events
@@ -755,6 +757,7 @@ CREATE TABLE IF NOT EXISTS comments (
   hidden   INTEGER NOT NULL DEFAULT 0,  -- taken down by the site's admin: shown to nobody but its driver
   q        TEXT,                        -- the questionnaire's question (src/questions.js id), NULL: none (0059)
   a        INTEGER,                     -- the answer picked: its index
+  open     INTEGER NOT NULL DEFAULT 0,  -- a league stage's: its driver let everyone read it once the event closes (0077)
   UNIQUE (target, steam_id)
 );
 CREATE INDEX IF NOT EXISTS comments_event ON comments (event_id);

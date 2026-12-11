@@ -3139,5 +3139,15 @@ export default {
  "Sends the rally's final results to your site as JSON once it closes. Your site gets a POST signed with the key below.": "Envía los resultados finales del rally a tu web en JSON cuando cierra. Tu web recibe un POST firmado con la clave de abajo.",
  "no website address set": "no hay dirección web configurada",
  "your site answered {0}: it should answer 2xx within 10 seconds": "tu web respondió {0}: debe responder 2xx en menos de 10 segundos",
- "give your site's https:// address (a name, not an IP address)": "indica la dirección https:// de tu web (un nombre, no una IP)"
+ "give your site's https:// address (a name, not an IP address)": "indica la dirección https:// de tu web (un nombre, no una IP)",
+ "Each driver chooses when sending": "Cada piloto elige al enviar",
+ "Everyone reads them all": "Todos los leen todos",
+ "Only you and your admins": "Solo tú y tus administradores",
+ "Who reads the comments drivers send after their stages, once an event has closed. Until then only they and you do.": "Quién lee los comentarios que los pilotos envían tras sus tramos, una vez cerrado el evento. Hasta entonces, solo ellos y tú.",
+ "Sent from the app after their stages. Everyone reads them once the event has closed.": "Enviados desde la app tras sus tramos. Todos los leen cuando el evento ha cerrado.",
+ "Sent from the app after their stages. Whoever runs the event reads them; the ones their drivers opened are shown to everyone once it has closed.": "Enviados desde la app tras sus tramos. Los lee quien organiza el evento; los que sus pilotos abrieron se muestran a todos cuando ha cerrado.",
+ "for everyone": "para todos",
+ "only a league stage's comment can be open to everyone": "solo el comentario de un tramo de evento puede abrirse a todos",
+ "no comment of yours there": "no tienes ningún comentario ahí",
+ "mode: {0}": "modo: {0}"
 };

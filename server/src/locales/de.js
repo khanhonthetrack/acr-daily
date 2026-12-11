@@ -3139,5 +3139,15 @@ export default {
  "Sends the rally's final results to your site as JSON once it closes. Your site gets a POST signed with the key below.": "Schickt das Endergebnis der Rallye als JSON an deine Seite, sobald sie schließt. Deine Seite bekommt einen POST, signiert mit dem Schlüssel unten.",
  "no website address set": "keine Website-Adresse festgelegt",
  "your site answered {0}: it should answer 2xx within 10 seconds": "deine Seite antwortete {0}: sie sollte innerhalb von 10 Sekunden mit 2xx antworten",
- "give your site's https:// address (a name, not an IP address)": "gib die https://-Adresse deiner Seite an (einen Namen, keine IP-Adresse)"
+ "give your site's https:// address (a name, not an IP address)": "gib die https://-Adresse deiner Seite an (einen Namen, keine IP-Adresse)",
+ "Each driver chooses when sending": "Jeder Fahrer wählt beim Senden",
+ "Everyone reads them all": "Alle lesen alle",
+ "Only you and your admins": "Nur du und deine Admins",
+ "Who reads the comments drivers send after their stages, once an event has closed. Until then only they and you do.": "Wer die Kommentare liest, die Fahrer nach ihren Prüfungen senden, sobald ein Event geschlossen ist. Bis dahin nur sie und du.",
+ "Sent from the app after their stages. Everyone reads them once the event has closed.": "Nach den Prüfungen aus der App gesendet. Alle lesen sie, sobald das Event geschlossen ist.",
+ "Sent from the app after their stages. Whoever runs the event reads them; the ones their drivers opened are shown to everyone once it has closed.": "Nach den Prüfungen aus der App gesendet. Wer das Event leitet, liest sie; die von ihren Fahrern geöffneten sehen alle, sobald es geschlossen ist.",
+ "for everyone": "für alle",
+ "only a league stage's comment can be open to everyone": "nur der Kommentar zu einer Event-Prüfung kann für alle offen sein",
+ "no comment of yours there": "dort gibt es keinen Kommentar von dir",
+ "mode: {0}": "Modus: {0}"
 };

@@ -68,6 +68,8 @@ def offer(app, o, title=None, early=False):
     z = getattr(app, 'quiz', None)
     if z and z.get('on') == o['on']:                  # (the same run: its words updated, what was done kept)
         z['what'], z['short'] = o['what'], o['short']
+        if o.get('mode'):
+            z['mode'] = o['mode']
         if title:
             z['title'] = title
         if not early:
@@ -92,7 +94,8 @@ def offer(app, o, title=None, early=False):
                 'title': title or _('%s · YOUR RUN') % o['short'], 'q': q['id'] if full else None, 'a': None,
                 'state': 'ask', 'err': None, 'step': 'answer', 'text': before, 'before': before,
                 'tab': 'question' if full else 'text', 'full': full, 'voice': None, 'ready': not early,
-                'score': None, 'rate_only': rate_only, 'rate': rate_only or remixed(app, o['on'])}
+                'score': None, 'rate_only': rate_only, 'rate': rate_only or remixed(app, o['on']),
+                'mode': o.get('mode') or None, 'open': None}
 
 
 def remixed(app, on):
@@ -290,6 +293,19 @@ def _voice_state(app, z):
     return m
 
 
+def may_open(z):
+    """May the driver show this line to everyone (once the event has closed)? A league event's whose organizer left it
+    to each driver (commentsMode 'driver')."""
+    return bool(z) and str(z.get('on') or '').startswith('event:') and z.get('mode') == 'driver'
+
+
+def toggle_open(app):
+    """FOR EVERYONE: the line shown on the event's page to everyone too, once it has closed (server src/comments.js)."""
+    z = pending(app)
+    if may_open(z):
+        z['open'] = not z.get('open')
+
+
 def text(app, words):
     """The comment box's words as typed (one line, MAX at most)."""
     from .commentui import MAX
@@ -331,7 +347,8 @@ def send(app, ui):
     words = (z.get('text') or '').strip()
     line = None if words == (z.get('before') or '').strip() else words
     vo = z.get('voice')
-    if z['a'] is None and line is None and not vo and not z.get('score'):   # (nothing to send yet)
+    flip = z.get('open') is not None and may_open(z) and bool(words)   # (FOR EVERYONE changed, on a line)
+    if z['a'] is None and line is None and not vo and not z.get('score') and not flip:   # (nothing to send yet)
         z['err'] = _('Score the stage first.') if z.get('rate_only') else \
             _('Answer the question, record a message or write a line first.') if z.get('full', True) else \
             _('Score the stage or write a line first.') if z.get('rate') else _('Write a line first.')
@@ -377,9 +394,12 @@ def _go(app, z):
                 app.api.stage_vote(z['on'], score)
             elif score:                             # (else on its own: a score refused never loses the rest)
                 _vote(app, z['on'], score)
+            op = z.get('open') if may_open(z) else None
             if not z.get('rate_only') and (z['a'] is not None or line is not None):
                 app.api.comment(z['on'], line if line is not None or z['a'] is None else None,
-                                z['q'] if z['a'] is not None else None, z['a'])
+                                z['q'] if z['a'] is not None else None, z['a'], **({'open_': op} if op is not None else {}))
+            elif op is not None and words:          # (FOR EVERYONE alone, on the line sent before)
+                app.api.comment(z['on'], None, open_=op)
             if vo and not z.get('rate_only'):       # (the voice message, as recorded: TV makes it team radio)
                 with open(vo['path'], 'rb') as f:
                     app.api.comment_voice(z['on'], f.read())
@@ -520,12 +540,12 @@ def _interview(app, z, q, kit):
                    row(size(box(txt(typed or _('How did it go? One line.'), 16, 'medium',
                                     c['WHITE'] if typed else c['SOFT'], wrap=True),
                                 bg=c['PANEL2'], p=[12, 7, 12, 7], r=2, ol=c['LINE2']), w=400, va='c'), sp(8),
-                       quiet('quiz:type', keyed(_('EDIT') if typed else _('TYPE'))), va='c'))
+                       quiet('quiz:type', keyed(_('EDIT') if typed else _('TYPE'))), va='c'), _open_btn(z, kit))
     elif z['tab'] == 'text':
         edit = kit['edit']
         body = col(txt(_text_note(z), 17, 'semi', c['WHITE'], wrap=True, pad=[0, 0, 0, 8]),
                    size(box(edit('quiz.words', z.get('text') or '', _('How did it go? One line.'), fill=1),
-                            bg=c['PANEL2'], p=[12, 7, 12, 7], r=2, ol=c['LINE2']), w=640, va='c'))
+                            bg=c['PANEL2'], p=[12, 7, 12, 7], r=2, ol=c['LINE2']), w=640, va='c'), _open_btn(z, kit))
     else:
         choices = []
         for i, a in enumerate(q['a']):
@@ -563,10 +583,23 @@ def _rating(z, kit, pad=None, big=False):
     return col(head, row(*marks, va='c'), pad=pad or [0, 0, 0, 0])
 
 
+def _open_btn(z, kit):
+    """FOR EVERYONE, on and off: a league stage's line shown to every driver too once the event has closed."""
+    if not may_open(z):
+        return None
+    c, on = kit['c'], bool(z.get('open'))
+    return kit['btn']('quiz:open', (u'\u2713  ' if on else '') + _('FOR EVERYONE ONCE IT CLOSES'),
+                      bg=c['WHITE'] if on else c['PANEL2'], hov=c['ACC'], foc=c['ACC'], fg=c['BG'] if on else c['SOFT'],
+                      hfg=c['WHITE'], sz=14, f='semi', p=[10, 5, 10, 5], r=2, ol=c['LINE2'], pad=[0, 8, 0, 0])
+
+
 def _text_note(z):
-    """Who sees the line: everyone on a daily's results; an event's, whoever runs it (commentui.NOTE)."""
+    """Who sees the line: everyone on a daily's results; an event's, whoever runs it (commentui.NOTE), and everyone
+    once it has closed when its organizer opened them all."""
     if z.get('kind') == 'daily':
         return _('Your comment on the run (optional): everyone sees it on the results.')
+    if z.get('mode') == 'open' and str(z.get('on') or '').startswith('event:'):
+        return _('Whoever runs the event sees it, and everyone once it has closed.')
     from .commentui import NOTE
     return NOTE.get(z.get('kind')) or (NOTE['h2h'] if z.get('kind') == 'live' else NOTE['league'])
 

@@ -584,6 +584,8 @@ class InGameApp:
                 questionnaire.later(self.app)
             elif what == 'tab':                   # (the post-race interview's tabs: question / voice / text)
                 questionnaire.tab(self.app, n)
+            elif what == 'open':                  # (a league stage's line: for everyone too, once it closes)
+                questionnaire.toggle_open(self.app)
             elif what in ('rec', 'play', 'redo'):  # (its voice message: record / stop, listen as team radio, again)
                 questionnaire.voice(self.app, what)
             elif what == 'hot':                   # (the comment key over the stage: appui.lua, questionnaire.hotkey)

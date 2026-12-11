@@ -3103,5 +3103,15 @@ export default {
  "Sends the rally's final results to your site as JSON once it closes. Your site gets a POST signed with the key below.": "A rali végeredményét JSON-ként elküldi az oldaladra, amint lezárul. Az oldalad egy POST-ot kap, az alábbi kulccsal aláírva.",
  "no website address set": "nincs megadva weboldalcím",
  "your site answered {0}: it should answer 2xx within 10 seconds": "az oldalad válasza {0}: 10 másodpercen belül 2xx-szel kell válaszolnia",
- "give your site's https:// address (a name, not an IP address)": "add meg az oldalad https:// címét (név, nem IP-cím)"
+ "give your site's https:// address (a name, not an IP address)": "add meg az oldalad https:// címét (név, nem IP-cím)",
+ "Each driver chooses when sending": "Minden versenyző küldéskor dönt",
+ "Everyone reads them all": "Mindenki olvashatja mindet",
+ "Only you and your admins": "Csak te és az adminjaid",
+ "Who reads the comments drivers send after their stages, once an event has closed. Until then only they and you do.": "Ki olvashatja a versenyzők gyorsasági után küldött megjegyzéseit, miután az esemény lezárult. Addig csak ők és te.",
+ "Sent from the app after their stages. Everyone reads them once the event has closed.": "Az alkalmazásból küldve a gyorsaságik után. Az esemény lezárása után mindenki olvashatja.",
+ "Sent from the app after their stages. Whoever runs the event reads them; the ones their drivers opened are shown to everyone once it has closed.": "Az alkalmazásból küldve a gyorsaságik után. A szervező olvassa őket; amelyeket a versenyzők megnyitottak, azokat a lezárás után mindenki látja.",
+ "for everyone": "mindenkinek",
+ "only a league stage's comment can be open to everyone": "csak egy esemény gyorsaságijához írt megjegyzés lehet mindenkinek látható",
+ "no comment of yours there": "nincs ott megjegyzésed",
+ "mode: {0}": "mód: {0}"
 };

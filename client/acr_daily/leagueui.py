@@ -2026,7 +2026,8 @@ class LeaguesUI:
         self._notify(True, _('Official time saved'), '%s · SS%d: %s' % (ev['name'], k + 1, fmt_ms(time_ms + pen_ms)))
         # a comment on the stage, for whoever runs the event: its card pops up (commentui.py; sent after the stage's result)
         self.offer_comment('event:%d/%d' % (ev['id'], k), '%s · SS%d · %s' % (ev['name'], k + 1, fmt_ms(time_ms + pen_ms)),
-                           ev.get('kind') or 'league', 'SS%d' % (k + 1), title=_('SS%d FINISHED') % (k + 1))
+                           ev.get('kind') or 'league', 'SS%d' % (k + 1), title=_('SS%d FINISHED') % (k + 1),
+                           mode=ev.get('commentsMode'))
         if len(ev.get('carClasses') or ()) > 1:   # (several classes: my place in mine, on the stage and after it)
             self._league_class_after(ev, k, '%s · SS%d · %s' % (ev['name'], k + 1, fmt_ms(time_ms + pen_ms)))
         e = ev['entry'] = ev.get('entry') or {'status': 'running', 'done': 0, 'totalMs': 0}
@@ -2088,7 +2089,7 @@ class LeaguesUI:
 
         def said_it(line):
             self.offer_comment('event:%d/%d' % (ev['id'], k), '%s · %s' % (what, line), ev.get('kind') or 'league',
-                               'SS%d' % (k + 1), title=_('SS%d FINISHED') % (k + 1))
+                               'SS%d' % (k + 1), title=_('SS%d FINISHED') % (k + 1), mode=ev.get('commentsMode'))
             cur = self.sub_l.cget('text') if hasattr(self, 'sub_l') else ''
             if line not in cur:
                 self.sub_l.configure(text=('%s  ·  %s' % (cur, line)) if cur else line)
@@ -2118,7 +2119,8 @@ class LeaguesUI:
         self._notify(False, _('DNF'), '%s · SS%d: %s' % (run['ev']['name'], run['no'] + 1, local(reason)))
         ev = run['ev']                              # a comment on the stage it ended on (commentui.py)
         self.offer_comment('event:%d/%d' % (ev['id'], run['no']), '%s · SS%d · %s' % (ev['name'], run['no'] + 1, _('DNF')),
-                           ev.get('kind') or 'league', 'SS%d' % (run['no'] + 1), title='SS%d %s' % (run['no'] + 1, _('DNF')))
+                           ev.get('kind') or 'league', 'SS%d' % (run['no'] + 1), title='SS%d %s' % (run['no'] + 1, _('DNF')),
+                           mode=ev.get('commentsMode'))
         run['over'] = True
         self.drive_target = 'daily'
         self.sub_l.configure(text=_('%s: DNF on SS%d (%s).') % (run['ev']['name'], run['no'] + 1, local(reason)))

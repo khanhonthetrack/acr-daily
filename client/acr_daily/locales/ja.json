@@ -2593,5 +2593,7 @@
  "CANCELLED": "キャンセル",
  "About %d minutes, before the start: the game restarts to take them in, and DRIVE then only loads them.\n\nMake them now?": "約 %d 分かかります（スタート前）。ゲームが再起動して読み込み、その後「ドライブ」は読み込むだけになります。\n\n今作成しますか？",
  "Your event": "あなたのイベント",
- "%s: P%d on SS%d · P%d in the class after it": "%s：P%d（SS%d）· その後クラス内 P%d"
+ "%s: P%d on SS%d · P%d in the class after it": "%s：P%d（SS%d）· その後クラス内 P%d",
+ "Whoever runs the event sees it, and everyone once it has closed.": "主催者が読み、イベント終了後は全員が読めます。",
+ "FOR EVERYONE ONCE IT CLOSES": "終了後に全員に公開"
 }

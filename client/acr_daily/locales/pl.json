@@ -2695,5 +2695,7 @@
  "CANCELLED": "ODWOŁANY",
  "About %d minutes, before the start: the game restarts to take them in, and DRIVE then only loads them.\n\nMake them now?": "Około %d min, przed startem: gra uruchomi się ponownie, żeby je wczytać, a JEDŹ potem tylko je załaduje.\n\nUtworzyć je teraz?",
  "Your event": "Twoje wydarzenie",
- "%s: P%d on SS%d · P%d in the class after it": "%s: P%d na SS%d · P%d w klasie po nim"
+ "%s: P%d on SS%d · P%d in the class after it": "%s: P%d na SS%d · P%d w klasie po nim",
+ "Whoever runs the event sees it, and everyone once it has closed.": "Widzi go organizator, a po zamknięciu wydarzenia wszyscy.",
+ "FOR EVERYONE ONCE IT CLOSES": "DLA WSZYSTKICH PO ZAMKNIĘCIU"
 }

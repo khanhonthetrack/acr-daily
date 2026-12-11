@@ -3139,5 +3139,15 @@ export default {
  "Sends the rally's final results to your site as JSON once it closes. Your site gets a POST signed with the key below.": "Envoie les résultats finaux du rallye à votre site en JSON dès sa clôture. Votre site reçoit un POST signé avec la clé ci-dessous.",
  "no website address set": "aucune adresse de site définie",
  "your site answered {0}: it should answer 2xx within 10 seconds": "votre site a répondu {0} : il doit répondre 2xx en moins de 10 secondes",
- "give your site's https:// address (a name, not an IP address)": "donnez l'adresse https:// de votre site (un nom, pas une adresse IP)"
+ "give your site's https:// address (a name, not an IP address)": "donnez l'adresse https:// de votre site (un nom, pas une adresse IP)",
+ "Each driver chooses when sending": "Chaque pilote choisit à l'envoi",
+ "Everyone reads them all": "Tout le monde les lit tous",
+ "Only you and your admins": "Seulement vous et vos admins",
+ "Who reads the comments drivers send after their stages, once an event has closed. Until then only they and you do.": "Qui lit les commentaires envoyés par les pilotes après leurs spéciales, une fois l'épreuve close. D'ici là, seulement eux et vous.",
+ "Sent from the app after their stages. Everyone reads them once the event has closed.": "Envoyés depuis l'appli après leurs spéciales. Tout le monde les lit une fois l'épreuve close.",
+ "Sent from the app after their stages. Whoever runs the event reads them; the ones their drivers opened are shown to everyone once it has closed.": "Envoyés depuis l'appli après leurs spéciales. L'organisateur les lit ; ceux que leurs pilotes ont ouverts sont montrés à tous une fois l'épreuve close.",
+ "for everyone": "pour tous",
+ "only a league stage's comment can be open to everyone": "seul le commentaire d'une spéciale d'épreuve peut être ouvert à tous",
+ "no comment of yours there": "vous n'avez pas de commentaire là",
+ "mode: {0}": "mode : {0}"
 };

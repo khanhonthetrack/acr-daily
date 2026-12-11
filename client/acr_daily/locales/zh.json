@@ -2593,5 +2593,7 @@
  "CANCELLED": "已取消",
  "About %d minutes, before the start: the game restarts to take them in, and DRIVE then only loads them.\n\nMake them now?": "大约 %d 分钟（在开始之前）：游戏会重启以载入它们，之后“出发”只需加载。\n\n现在生成吗？",
  "Your event": "你的赛事",
- "%s: P%d on SS%d · P%d in the class after it": "%s：P%d（SS%d）· 之后组别内 P%d"
+ "%s: P%d on SS%d · P%d in the class after it": "%s：P%d（SS%d）· 之后组别内 P%d",
+ "Whoever runs the event sees it, and everyone once it has closed.": "主办者可以看到，赛事结束后所有人都能看到。",
+ "FOR EVERYONE ONCE IT CLOSES": "结束后对所有人公开"
 }

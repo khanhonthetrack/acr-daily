@@ -2647,5 +2647,7 @@
  "CANCELLED": "ANULADO",
  "About %d minutes, before the start: the game restarts to take them in, and DRIVE then only loads them.\n\nMake them now?": "Cerca de %d minutos, antes da partida: o jogo reabre para carregá-las e depois o PILOTAR só as carrega.\n\nCriar agora?",
  "Your event": "O teu evento",
- "%s: P%d on SS%d · P%d in the class after it": "%s: P%d na SS%d · P%d na classe depois"
+ "%s: P%d on SS%d · P%d in the class after it": "%s: P%d na SS%d · P%d na classe depois",
+ "Whoever runs the event sees it, and everyone once it has closed.": "Vê-o quem organiza o evento, e todos quando fechar.",
+ "FOR EVERYONE ONCE IT CLOSES": "PARA TODOS QUANDO FECHAR"
 }

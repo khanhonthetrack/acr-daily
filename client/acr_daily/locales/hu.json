@@ -2593,5 +2593,7 @@
  "CANCELLED": "TÖRÖLVE",
  "About %d minutes, before the start: the game restarts to take them in, and DRIVE then only loads them.\n\nMake them now?": "Kb. %d perc, a rajt előtt: a játék újraindul, hogy betöltse őket, utána az INDULÁS már csak betölti őket.\n\nElkészíted most?",
  "Your event": "Az eseményed",
- "%s: P%d on SS%d · P%d in the class after it": "%s: P%d az SS%d-n · P%d a kategóriában utána"
+ "%s: P%d on SS%d · P%d in the class after it": "%s: P%d az SS%d-n · P%d a kategóriában utána",
+ "Whoever runs the event sees it, and everyone once it has closed.": "A szervező látja, a lezárás után pedig mindenki.",
+ "FOR EVERYONE ONCE IT CLOSES": "MINDENKINEK A LEZÁRÁS UTÁN"
 }

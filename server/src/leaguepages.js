@@ -658,7 +658,7 @@ export function leaguePage(id, env, meta = {}) {
     var sv=el('button','btn small',${tq('Save')});sv.style.marginTop='12px';sv.onclick=function(){var v=$('ep').value;
       api('/api/leagues/'+id+'/edit',{name:$('en').value,about:$('ea').value,public:v==='1',hidden:v==='h'})
       .then(function(){msg('sm',${tq('Saved.')},true);load()},function(e){msg('sm',e.message)})};c.appendChild(sv);add(c,el('div','msg'));c.lastChild.id='sm';
-    bannerBox(c,l);discordBox(c,l);siteHookBox(c,l);
+    bannerBox(c,l);commentsBox(c,l);discordBox(c,l);siteHookBox(c,l);
     var dz=el('div','danger-zone');add(dz,el('h3',null,${tq('Delete the championship')}),el('p','note',${tq('Deletes its events, seasons and results for good.')}));
     var del=el('button','btn danger small',${tq('Delete championship')});del.style.marginTop='10px';del.onclick=function(){var t=prompt(F(${tq('Type the championship name to delete it: {0}')},l.name));if(t==null)return;
       api('/api/leagues/'+id+'/delete',{confirm:t}).then(function(){location.href='/rallies'},function(e){msg('dm',e.message)})};
@@ -862,6 +862,13 @@ const DISCORD_BOX_JS = () => `
       var cb=el('button','btn small',${tq('Connect')});cb.onclick=function(){cb.disabled=true;
         api(to,{webhook:inp.value}).then(after,function(e){cb.disabled=false;msg('dcm',e.message)})};add(r,inp,cb)}
     c.appendChild(r);add(c,el('div','msg'));c.lastChild.id='dcm'}
+  // who reads its drivers' stage comments once an event has closed (src/comments.js, #119)
+  function commentsBox(c,l,to,after,mode){to=to||'/api/leagues/'+id+'/comments';after=after||load;add(c,el('h3',null,${tq("Drivers' comments")}));
+    var sel=el('select');[['driver',${tq('Each driver chooses when sending')}],['open',${tq('Everyone reads them all')}],['private',${tq('Only you and your admins')}]]
+      .forEach(function(o){var op=el('option',null,o[1]);op.value=o[0];sel.appendChild(op)});sel.value=mode||l.comments||'driver';
+    add(c,el('p','note',${tq('Who reads the comments drivers send after their stages, once an event has closed. Until then only they and you do.')}));
+    var r=el('div','row');sel.onchange=function(){api(to,{mode:sel.value}).then(function(){msg('cmm',${tq('Saved.')},true)},function(e){msg('cmm',e.message)})};
+    add(r,sel);c.appendChild(r);add(c,el('div','msg'));c.lastChild.id='cmm'}
   // its results sent to the owner's own website (src/sitehooks.js): the address, the key its deliveries are signed with
   function siteHookBox(c,l,to,after,note){to=to||'/api/leagues/'+id+'/sitehook';after=after||load;var h=l.siteHook||{};add(c,el('h3',null,${tq('Your website')}));
     add(c,el('p','note',note||${tq('Sends each event\'s results, and the season\'s standings, to your site as JSON once it closes. Your site gets a POST signed with the key below.')}));
@@ -1108,6 +1115,7 @@ export function eventPage(id, env, meta = {}) {
     var dcb=$('rallydc');dcb.innerHTML='';
     if(rk&&e.league.discord){var dcc=el('div','card');discordBox(dcc,e.league,'/api/events/'+id+'/discord',load,
       ${tq('Posts to your Discord when the rally opens, a day before it closes, and the final standings. Paste a channel webhook (channel settings › Integrations › Webhooks). Keep it private.')});dcb.appendChild(dcc)}
+    if(rk&&e.league.siteHook){var cmc=el('div','card');cmc.style.marginTop='12px';commentsBox(cmc,e.league,'/api/events/'+id+'/comments',load,e.commentsMode);dcb.appendChild(cmc)}
     if(rk&&e.league.siteHook){var shc=el('div','card');shc.style.marginTop='12px';siteHookBox(shc,e.league,'/api/events/'+id+'/sitehook',load,
       ${tq('Sends the rally\'s final results to your site as JSON once it closes. Your site gets a POST signed with the key below.')});dcb.appendChild(shc)}
     if(e.locked)add(a,lockBadge(),el('span','muted',${tq('Private: enter its code to drive it and see the results.')}));
@@ -1211,12 +1219,16 @@ export function eventPage(id, env, meta = {}) {
     for(var r=0;r<t.rows.length;r++){var cs=t.rows[r].querySelectorAll('.stk');for(var j=0;j<cs.length&&j<at.length;j++)cs[j].style.left=at[j]+'px'}}
   // the drivers' comments on their stages, sent from the app (src/comments.js): every one for whoever runs the event (a
   // league's owner and admins, a cup's maker), else the viewer's own
-  function comments(e){var box=$('comments');box.innerHTML='';var C=e.comments||[],all=e.me.readsComments;if(!C.length&&!all)return;
-    add(box,el('h2',null,all?${tq("Drivers' comments")}:${tq('Your comments')}));
-    box.appendChild(el('p','note',all?${tq('Sent from the app after their stages, for whoever runs the event: the other drivers do not see them.')}:${tq('Only you and whoever runs the event see them.')}));
+  // (#119: and, once it has closed, those open to everyone: each driver's choice, or the organizer's, e.commentsMode)
+  function comments(e){var box=$('comments');box.innerHTML='';var C=e.comments||[],all=e.me.readsComments,md=e.commentsMode||'driver';if(!C.length&&!all)return;
+    var mine=e.me.signedIn&&C.every(function(c){return e.me.entry&&c.steamId===e.me.entry.steamId});
+    add(box,el('h2',null,all||!mine?${tq("Drivers' comments")}:${tq('Your comments')}));
+    box.appendChild(el('p','note',md==='open'?${tq('Sent from the app after their stages. Everyone reads them once the event has closed.')}:
+      md==='driver'?${tq('Sent from the app after their stages. Whoever runs the event reads them; the ones their drivers opened are shown to everyone once it has closed.')}:
+      all?${tq('Sent from the app after their stages, for whoever runs the event: the other drivers do not see them.')}:${tq('Only you and whoever runs the event see them.')}));
     if(!C.length){box.appendChild(el('div','empty',${tq('No comments yet.')}));return}
     C.forEach(function(c){var it=el('div','decision'),d=el('div'),q=el('div','cmt','“'+c.text+'”');q.style.maxWidth='none';
-      add(d,el('b',null,'SS'+(c.no+1)),' '+c.name,q,el('div','muted',when(c.updated)+(c.hidden?' · '+${tq('taken down by ACR Daily')}:'')));
+      add(d,el('b',null,'SS'+(c.no+1)),' '+c.name,q,el('div','muted',when(c.updated)+(c.open&&md==='driver'?' · '+${tq('for everyone')}:'')+(c.hidden?' · '+${tq('taken down by ACR Daily')}:'')));
       it.appendChild(d);box.appendChild(it)})}
   // the stewards' decisions, for everyone; the owner and admins add and take them back
   function stewards(e){var box=$('stewards');box.innerHTML='';var D=e.decisions||[];if(!D.length&&!e.me.staff)return;

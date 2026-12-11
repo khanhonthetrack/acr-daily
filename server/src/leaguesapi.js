@@ -64,7 +64,7 @@ import { LOOK_COLS, lookJoin, lookOfRow } from './shop.js';
 import { balanceOf, creditsOn } from './credits.js';
 import { withTeams } from './drivers.js';
 import { activeHide, hideOf, maskEvent, maskRows, viewerOf, viewHide } from './hidden.js';
-import { eventComments } from './comments.js';
+import { COMMENT_MODES, commentMode, eventComments } from './comments.js';
 import { liveTiming } from './glide.js';
 import { isLiveEvent, liveRefused, liveRevived, liveSessionOf, liveStarted } from './liverallies.js';
 import { lineupNames, lineupsOf, matchOut, TEAM_KINDS, teamMatchInfo } from './teammatch.js';
@@ -712,7 +712,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     // ...and every public rally, for everyone (0033: a driver joins one by starting it), but whom its maker turned away;
     // to an app that says it can (X-ACR-Locked), the private rallies too: locked until it sends their code (0043)
     const { results: evs } = await env.DB.prepare(`SELECT e.*, l.name AS league_name, l.kind AS league_kind, l.banner AS league_banner,
-        l.public AS league_public, p.name AS owner_name, (SELECT COUNT(*) FROM league_entries x WHERE x.event_id = e.id) AS drivers,
+        l.public AS league_public, l.comments AS league_comments, p.name AS owner_name, (SELECT COUNT(*) FROM league_entries x WHERE x.event_id = e.id) AS drivers,
         EXISTS (SELECT 1 FROM league_members m WHERE m.league_id = e.league_id AND m.steam_id = ?1) AS member
       FROM league_events e JOIN leagues l ON l.id = e.league_id LEFT JOIN players p ON p.steam_id = l.owner
       WHERE e.closes > ?2 AND e.opens < ?3 AND (e.only_ids IS NULL OR EXISTS (SELECT 1 FROM json_each(e.only_ids) WHERE value = ?1))
@@ -774,6 +774,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
       // championship named on it)
       if (isLiveEvent(ev, ev.league_kind)) { o.kind = LIVE_KIND; Object.assign(o, liveSessionOf(ev)); }
       o.drivers = ev.drivers;                            // how many have started it (the app's list)
+      o.commentsMode = commentMode({ comments: ev.league_comments });   // (who reads a stage's comment once it closes)
       if (ev.league_kind === RALLY) {                    // a rally: who made it; an app before 0.1.6 lists it as a league's
         o.organizer = ev.owner_name || 'Driver';
         o.public = !!ev.league_public;
@@ -958,6 +959,7 @@ async function leagueOut(env, l, role, me, url, now) {
     owner: l.official ? { steamId: null, name: OFFICIAL_OWNER.name } : { steamId: l.owner, name: ownerName },
     discord: role === 'owner' ? (l.discord ? { set: true, hint: l.discord.slice(-4) } : { set: false }) : undefined,
     siteHook: role === 'owner' ? hookView(l) : undefined,     // its website's webhook (src/sitehooks.js)
+    comments: commentMode(l),                                  // who reads its drivers' comments once an event closes
     // the drivers asking to join, for its owner and admins to accept or decline (0043)
     applications: staff ? apps.results.filter((a) => a.status === 'pending').map((a) => ({ steamId: a.steam_id, name: a.name || 'Driver',
       country: a.country || null, avatar: a.avatar || null, message: a.message || '', at: a.created })) : undefined,
@@ -1126,6 +1128,7 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
     return r.meta.changes ? json({ role: b.role }) : err('not a member of this league', 404);
   }
   if (action === 'discord') return discordSetting(env, l, b, now, site, fetchFn);   // the league's own Discord posts
+  if (action === 'comments') return commentsSetting(env, l, b);   // who reads the drivers' comments (src/comments.js)
   if (action === 'sitehook') {                          // its results sent to its own website (src/sitehooks.js)
     const [status, body] = await siteHookSetting(env, l, b, now, site, fetchFn);
     return json(body, status);
@@ -1251,7 +1254,9 @@ async function eventView(env, ev, l, role, me, now, codeOk = false) {
   // the drivers' comments on its stages (src/comments.js): all of them for whoever runs it (a championship's owner and
   // admins, a rally's or a cup's maker), else the viewer's own
   const readsAll = !!me && ((l.kind === 'league' && isStaff(role)) || ((l.kind === 'cup' || l.kind === RALLY) && me.steam_id === l.owner));
-  o.comments = await eventComments(env, ev.id, readsAll, me ? me.steam_id : null);
+  // (and, once it has closed, those open to everyone: its driver's choice or its organizer's, #119)
+  o.commentsMode = commentMode(l);
+  o.comments = await eventComments(env, ev.id, readsAll, me ? me.steam_id : null, o.commentsMode, now >= ev.closes);
   o.me = { signedIn: !!me, member: !!role && (!o.only || o.only.includes(me.steam_id)), owner: role === 'owner' && !holder, role,
     staff: isStaff(role) && !holder, entry: mine || null, division, readsComments: readsAll };
   // what it was set to hide, for those who can change it or copy it (its edit and copy forms start from it: a copy
@@ -1426,6 +1431,13 @@ async function discordSetting(env, l, b, now, site, fetchFn) {
   return json({ discord: { set: true, hint: hookUrl.slice(-4) } });
 }
 
+/** Who reads the drivers' stage comments once an event has closed: {mode: 'driver' | 'open' | 'private'}. */
+async function commentsSetting(env, l, b) {
+  if (!COMMENT_MODES.includes(b.mode)) return err(`mode: ${COMMENT_MODES.join(', ')}`);
+  await env.DB.prepare('UPDATE leagues SET comments = ? WHERE id = ?').bind(b.mode, l.id).run();
+  return json({ comments: b.mode });
+}
+
 async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn = fetch) {
   const staff = isStaff(role);
   const b = await readBody(req) || {};
@@ -1436,6 +1448,10 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
   if (action === 'discord') {
     if (l.kind !== RALLY || l.owner !== me.steam_id) return err('only the rally\'s maker can do that', 403);
     return discordSetting(env, l, b, now, site, fetchFn);
+  }
+  if (action === 'comments') {                          // who reads its drivers' comments, once it has closed
+    if (l.kind !== RALLY || l.owner !== me.steam_id) return err('only the rally\'s maker can do that', 403);
+    return commentsSetting(env, l, b);
   }
   if (action === 'sitehook') {                          // a rally's results sent to its maker's website
     if (l.kind !== RALLY || l.owner !== me.steam_id) return err('only the rally\'s maker can do that', 403);

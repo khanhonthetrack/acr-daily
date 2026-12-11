@@ -3103,5 +3103,15 @@ export default {
  "Sends the rally's final results to your site as JSON once it closes. Your site gets a POST signed with the key below.": "ラリーの最終結果を、終了時に JSON であなたのサイトへ送ります。サイトには下のキーで署名された POST が届きます。",
  "no website address set": "ウェブサイトのアドレスが設定されていません",
  "your site answered {0}: it should answer 2xx within 10 seconds": "サイトの応答は {0} でした：10 秒以内に 2xx で応答する必要があります",
- "give your site's https:// address (a name, not an IP address)": "サイトの https:// アドレスを入力してください（IP アドレスではなくドメイン名）"
+ "give your site's https:// address (a name, not an IP address)": "サイトの https:// アドレスを入力してください（IP アドレスではなくドメイン名）",
+ "Each driver chooses when sending": "送信時に各ドライバーが選ぶ",
+ "Everyone reads them all": "全員がすべて読める",
+ "Only you and your admins": "あなたと管理者のみ",
+ "Who reads the comments drivers send after their stages, once an event has closed. Until then only they and you do.": "イベント終了後、ドライバーがステージ後に送ったコメントを誰が読めるか。それまでは本人とあなただけです。",
+ "Sent from the app after their stages. Everyone reads them once the event has closed.": "ステージ後にアプリから送信されたもの。イベント終了後は全員が読めます。",
+ "Sent from the app after their stages. Whoever runs the event reads them; the ones their drivers opened are shown to everyone once it has closed.": "ステージ後にアプリから送信されたもの。主催者が読みます。ドライバーが公開したものは、終了後に全員に表示されます。",
+ "for everyone": "全員に公開",
+ "only a league stage's comment can be open to everyone": "全員に公開できるのはイベントのステージへのコメントだけです",
+ "no comment of yours there": "そこにあなたのコメントはありません",
+ "mode: {0}": "モード：{0}"
 };

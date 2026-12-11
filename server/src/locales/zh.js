@@ -3103,5 +3103,15 @@ export default {
  "Sends the rally's final results to your site as JSON once it closes. Your site gets a POST signed with the key below.": "拉力赛结束后，把最终成绩以 JSON 发送到你的网站。你的网站会收到一个用下方密钥签名的 POST。",
  "no website address set": "未设置网站地址",
  "your site answered {0}: it should answer 2xx within 10 seconds": "你的网站返回了 {0}：应在 10 秒内返回 2xx",
- "give your site's https:// address (a name, not an IP address)": "请填写网站的 https:// 地址（域名，而非 IP 地址）"
+ "give your site's https:// address (a name, not an IP address)": "请填写网站的 https:// 地址（域名，而非 IP 地址）",
+ "Each driver chooses when sending": "每位车手发送时自行选择",
+ "Everyone reads them all": "所有人都能看到全部",
+ "Only you and your admins": "仅你和你的管理员",
+ "Who reads the comments drivers send after their stages, once an event has closed. Until then only they and you do.": "赛事结束后，谁可以看到车手在赛段后发送的评论。在此之前只有他们和你能看到。",
+ "Sent from the app after their stages. Everyone reads them once the event has closed.": "车手在赛段后从应用发送。赛事结束后所有人都能看到。",
+ "Sent from the app after their stages. Whoever runs the event reads them; the ones their drivers opened are shown to everyone once it has closed.": "车手在赛段后从应用发送。主办者可以看到；车手公开的评论在赛事结束后对所有人显示。",
+ "for everyone": "对所有人公开",
+ "only a league stage's comment can be open to everyone": "只有赛事赛段的评论可以对所有人公开",
+ "no comment of yours there": "你在那里没有评论",
+ "mode: {0}": "模式：{0}"
 };
