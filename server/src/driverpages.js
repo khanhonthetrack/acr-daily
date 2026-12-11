@@ -238,7 +238,7 @@ export function driverPage(sid, env, meta = {}) {
     if(!d.leagues.length){if(d.me){var l=el('a',null,${tq('rallies page')});l.href='/rallies';b.appendChild(add(el('div','empty'),FN(${tq('No championships yet: find one on the {0}.')},l)))}
       else b.appendChild(el('div','empty',${tq('No championships to show.')}));return}
     d.leagues.forEach(function(l){var a=el('a','item');a.href='/l/'+l.id;var g=el('div','grow');add(g,el('div','t',l.name));
-      var r=el('div','r');if(l.role!=='member')r.appendChild(el('span','badge '+l.role,ROLES[l.role]||l.role));if(!l.public)add(r,' ',el('span','badge private',${tq('private')}));add(a,g,r);b.appendChild(a)})}
+      var r=el('div','r');var lf=l.closes?left(l.closes):'';if(lf)add(r,el('span','badge left',F(${tq('{0} left')},lf)),' ');if(l.role!=='member')r.appendChild(el('span','badge '+l.role,ROLES[l.role]||l.role));if(!l.public)add(r,' ',el('span','badge private',${tq('private')}));add(a,g,r);b.appendChild(a)})}
 
   function cups(d){var b=$('cups');b.innerHTML='';
     if(!d.cups.length){b.appendChild(el('div','empty',${tq('No cups yet.')}));return}
