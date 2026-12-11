@@ -18,8 +18,11 @@
 // is worked out here from the run's trace (timesAt: the clock where it crossed each end). A run with a respawn doesn't
 // count (clean runs only).
 //
-// Medals: gold is the time a quick driver takes on the section (worked out from the notes: each corner's radius, the
-// surface's grip, the car's top speed, a flying start; 3 % off), silver gold + 10 %, bronze gold + 25 %. A licence is
+// Medals: each test's time (t.gold) is the model's for a quick driver on the section (worked out from the notes: each
+// corner's radius, the surface's grip, the car's top speed, a flying start); gold is 5 % under it, silver 4 % over it,
+// bronze 25 % over it (the user, 11 Dec 2026: "make gold and silver a bit more challenging, bronze can be simple (needed
+// to get a license anyway)"; the first real runs beat that time by up to 13 %; until then gold was the time itself,
+// silver + 10 %, bronze + 25 %, which bronze keeps, so no licence earned is lost). A licence is
 // earned with a medal, bronze or better, on every one of its tests: the next one opens then, and CAREER takes it (the
 // Rookie licence to start a career, each tier's to race in it). Gold on every test is the licence in gold, a bonus (the
 // user, 7 Dec 2026: "rookies should also get a licence"; Rookie: "bronze on all 15").
@@ -55,7 +58,8 @@ export const LC = {
   // 2026 (remixer/ in the repository: the upstream's synthetic-stage fixes after 0.4.5, and ours); each test's stage is
   // sent again by the first app that makes it with this one (lc_stages.remixer)
   remixer: '0.4.5-acrd.1',
-  silver: 1.10,                  // silver: gold's time this much longer; bronze too
+  gold: 0.95,                    // each medal's time: the test's time (t.gold, the model's) times this
+  silver: 1.04,
   bronze: 1.25,
 };
 export const MEDALS = ['gold', 'silver', 'bronze'];
@@ -458,10 +462,10 @@ export function stageNames(t) {
     trackPrefix: `${lv ? lv.rally : ''} ${lv ? lv.name : short} · from pacenotes`.slice(0, 32) };
 }
 
-/** Its medal times (ms on the section): {gold, silver, bronze}. */
+/** Its medal times (ms on the section, to 0.1 s): {gold, silver, bronze}. */
 export function medalTimes(t) {
-  const gold = t.gold;
-  return { gold, silver: Math.round(gold * LC.silver / 100) * 100, bronze: Math.round(gold * LC.bronze / 100) * 100 };
+  const at = (k) => Math.round(t.gold * LC[k] / 100) * 100;
+  return { gold: at('gold'), silver: at('silver'), bronze: at('bronze') };
 }
 
 /** A run's time on the test's section (ms): the clock where its trace crossed the section's start and end on the
@@ -525,7 +529,7 @@ async function overview(env, me) {
     open = open && earned;
     return out;
   });
-  return { licences, remixer: LC.remixer, signedIn: !!me, medals: { silver: LC.silver, bronze: LC.bronze } };
+  return { licences, remixer: LC.remixer, signedIn: !!me, medals: { gold: LC.gold, silver: LC.silver, bronze: LC.bronze } };
 }
 
 /** A driver's medals and licences (CAREER: a tier's licence to race in it, src/career.js): {golds: Map test -> when its

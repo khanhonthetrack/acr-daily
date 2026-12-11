@@ -52,17 +52,18 @@ test('the stage\'s names as ACR Remixer gives them: SGN + FNV-1a of the notes + 
   assert.ok(LC.remixer === '0.4.5' || LC.remixer.startsWith('0.4.5-acrd'), 'pace notes from 0.4.5 (ACR DAILY\'s own build of it from 11 Dec 2026)');
 });
 
-test('medal times: gold\'s, silver +10 %, bronze +25 %; a run\'s time on the section, from its trace', () => {
+test('medal times: gold 5 % under the test\'s time, silver 4 % over, bronze 25 % over; a run\'s time on the section, from its trace', () => {
   const m = medalTimes({ gold: 60000 });
-  assert.deepEqual(m, { gold: 60000, silver: 66000, bronze: 75000 });
+  assert.deepEqual(m, { gold: 57000, silver: 62400, bronze: 75000 });
+  assert.equal(medalTimes({ gold: 15800 }).gold, 15000, 'to 0.1 s');
   // a route of 1600 m along x; the section 400 to 800 m; a run at 20 m/s: 20 s on it
   const stage = { route: JSON.stringify(Array.from({ length: 161 }, (_, i) => [i * 10, 0])), length_m: 1600, section_from: 400, section_to: 800 };
   const tr = Array.from({ length: 321 }, (_, i) => [i * 250, i * 5, 0, 72, 0]);
   assert.ok(Math.abs(sectionTime(tr, stage) - 20000) <= 300, String(sectionTime(tr, stage)));
   assert.equal(sectionTime(tr.slice(0, 100), stage), null, 'never got to its end');
   assert.equal(sectionTime(tr, { ...stage, section_from: null }), null);
-  assert.deepEqual([medalOf(m, 59000), medalOf(m, 60000), medalOf(m, 65000), medalOf(m, 74000), medalOf(m, 80000)],
-    ['gold', 'gold', 'silver', 'bronze', null]);
+  assert.deepEqual([medalOf(m, 56000), medalOf(m, 57000), medalOf(m, 60000), medalOf(m, 62400), medalOf(m, 66000), medalOf(m, 75000), medalOf(m, 80000)],
+    ['gold', 'gold', 'silver', 'silver', 'bronze', 'bronze', null]);
 });
 
 function world() {
