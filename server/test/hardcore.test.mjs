@@ -276,3 +276,16 @@ test('the map: the first app\'s route (checked), everyone\'s; the drivers on it 
   assert.equal(w.db.prepare('SELECT slot FROM live').get().slot, 91);
   assert.equal((await w.call('GET', '/api/hardcore/live', { now: T0 + 10 * H + 60000 })).data.drivers.length, 0, 'stale');
 });
+
+test('the next remixer (ACR DAILY\'s own build) from its day, for apps that can fetch it; older apps keep the day\'s', async () => {
+  const { remixerFor } = await import('../src/hardcore.js');
+  const env = { HC_REMIXER_NEXT: '0.4.5-acrd.1', HC_REMIXER_NEXT_FROM: '2026-12-12' };
+  const req = (h) => ({ headers: new Headers(h ? { 'X-ACR-Remixers': h } : {}) });
+  const p = { remixer: '0.4.3' };
+  assert.equal(remixerFor(env, '2026-12-11', p, req('0.4.3,0.4.5,0.4.5-acrd.1')), '0.4.3', 'not before its day');
+  assert.equal(remixerFor(env, '2026-12-12', p, req('0.4.3,0.4.5,0.4.5-acrd.1')), '0.4.5-acrd.1');
+  assert.equal(remixerFor(env, '2026-12-12', p, req('0.4.3,0.4.5')), '0.4.3', 'an app that can\'t fetch it');
+  assert.equal(remixerFor(env, '2026-12-12', p, req(null)), '0.4.3');
+  assert.equal(remixerFor({}, '2026-12-12', p, req('0.4.5-acrd.1')), '0.4.3', 'none set');
+  assert.equal(remixerFor({ ...env, HC_REMIXER_NEXT: 'bad version' }, '2026-12-12', p, req('bad version')), '0.4.3');
+});

@@ -51,7 +51,10 @@ import { N_ } from './i18n.js';
 import { timesAt } from './realism.js';
 
 export const LC = {
-  remixer: '0.4.5',              // the remixer the tests are made with (its pacenote roads: --pacenotes, from 0.4.5)
+  // the remixer the tests are made with (its pacenote roads: --pacenotes, from 0.4.5): ACR DAILY's own build since 11 Dec
+  // 2026 (remixer/ in the repository: the upstream's synthetic-stage fixes after 0.4.5, and ours); each test's stage is
+  // sent again by the first app that makes it with this one (lc_stages.remixer)
+  remixer: '0.4.5-acrd.1',
   silver: 1.10,                  // silver: gold's time this much longer; bronze too
   bronze: 1.25,
 };
@@ -495,7 +498,10 @@ export function testOut(lic, t, stage, mine) {
   };
 }
 
-const stagesOf = async (env) => new Map(((await env.DB.prepare('SELECT test, length_m, section_from, section_to FROM lc_stages').all()).results || [])
+// (a test's stage as made by the remixer the tests are made with now, LC.remixer: another version makes another road of
+// the same notes, so a new version's stages are sent again by the first app that makes them, 11 Dec 2026)
+const stagesOf = async (env) => new Map(((await env.DB.prepare('SELECT test, length_m, section_from, section_to FROM lc_stages WHERE remixer = ?')
+  .bind(LC.remixer).all()).results || [])
   .map((r) => [r.test, r]));
 
 async function overview(env, me) {
@@ -536,6 +542,20 @@ export async function licencesEarned(env, sids) {
     .bind(JSON.stringify(sids)).all();
   for (const r of results || []) if (by.has(r.steam_id)) by.get(r.steam_id).push(r);
   return new Map([...by].map(([x, rows]) => [x, new Set(holdingsOf(rows).earned.keys())]));
+}
+/** A driver's licence for their page (the app's PROFILE, the website's /d/<sid>; the user, 11 Dec 2026: "space to show
+ *  current licence"): the highest earned (a medal on every test), whether in gold, and how far into the next.
+ *  -> {id, name, gold, tier (1-5, 0: none yet), next: {id, name, medalled, golds, total} or null}. */
+export async function licenceOf(env, sid) {
+  return licenceFrom(await licenceHoldings(env, sid));
+}
+export function licenceFrom(h) {
+  let held = null, next = null;
+  LICENCES.forEach((lic, i) => {
+    if (h.earned.has(lic.id)) held = { id: lic.id, name: lic.name, gold: h.gold.has(lic.id), tier: i + 1 };
+    else if (!next && lic.tests.length) next = { id: lic.id, name: lic.name, ...h.progress.get(lic.id) };
+  });
+  return { ...(held || { id: null, name: null, gold: false, tier: 0 }), next };
 }
 /** licenceHoldings from a driver's lc_runs rows. */
 export function holdingsOf(rows) {
@@ -594,7 +614,8 @@ async function submit(req, env, me, now, deps) {
   if (!(tr.length >= names.trackPrefix.length && tr.startsWith(names.trackPrefix)) || sub.car !== t.car) {
     return err('invalid: not this test\'s stage/car', 422);
   }
-  const stage = await env.DB.prepare('SELECT length_m, route, section_from, section_to FROM lc_stages WHERE test = ?').bind(id).first();
+  const stage = await env.DB.prepare('SELECT length_m, route, section_from, section_to FROM lc_stages WHERE test = ? AND remixer = ?')
+    .bind(id, LC.remixer).first();
   if (!stage) return err('this test\'s stage is not known yet: drive it again', 409);
   const v0 = validateRun(sub, { length: stage.length_m * 0.8 }, 0, true);
   if (!v0.ok) return err('invalid: ' + v0.reason, 422);
@@ -649,7 +670,9 @@ export async function licencesApi(req, env, path, url, me, sameOrigin, now, deps
     if (pts.length < 10 || pts.length > 5000 || !(len >= 300 && len <= 8000)) return err('bad route');
     if (sec.length !== 2 || !(sec[0] >= 0 && sec[1] > sec[0] + 50 && sec[1] <= len)) return err('bad section');
     await env.DB.prepare(`INSERT INTO lc_stages (test, remixer, length_m, route, section_from, section_to, by, at)
-      VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (test) DO NOTHING`).bind(b.test, LC.remixer, len,
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (test) DO UPDATE SET remixer = excluded.remixer, length_m = excluded.length_m,
+        route = excluded.route, section_from = excluded.section_from, section_to = excluded.section_to, by = excluded.by,
+        at = excluded.at WHERE lc_stages.remixer <> excluded.remixer`).bind(b.test, LC.remixer, len,
       JSON.stringify(pts.map((p) => [Math.round(p[0] * 10) / 10, Math.round(p[1] * 10) / 10])),
       Math.round(sec[0] * 10) / 10, Math.round(sec[1] * 10) / 10, me.steam_id, now).run();
     const s = await env.DB.prepare('SELECT length_m, section_from, section_to FROM lc_stages WHERE test = ?').bind(b.test).first();

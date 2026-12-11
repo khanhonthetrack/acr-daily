@@ -75,6 +75,35 @@ class Career(unittest.TestCase):
         ig.app.licences.data = None
         self.assertEqual(ingamekit.check(ig_career.page(ig)), [])
 
+    def test_the_menu_two_tiles(self):
+        # (11 Dec 2026: CAREER opens on two tiles, ROAD TO PRO locked and coming soon, LICENCE to the licences)
+        import os
+        f = os.path.join(settings.DIR, 'remix-908x520-f.png')
+        open(f, 'wb').close()
+        for pic in (None, f):
+            with mock.patch.object(ig_career, 'picture', return_value=pic):
+                ig = Ig()
+                ig.m['career'] = {}
+                node = ig_career.page(ig)
+                self.assertEqual(ingamekit.check(node), [])
+                words = str(node)
+                self.assertIn('career.sub:pro', words)
+                self.assertIn('career.sub:licences', words)
+                self.assertIn('COMING SOON', words)
+                self.assertIn('NO LICENCE YET', words)
+                ig_career.click(ig, 'sub', 'pro')
+                self.assertEqual(ig.asked[0], 'ROAD TO PRO', 'locked: said, not opened')
+                self.assertEqual(ig.mem('career').get('sub', 'menu'), 'menu')
+                ig_career.click(ig, 'sub', 'hq')                     # (its pages: not while it is off)
+                self.assertEqual(ig.mem('career')['sub'], 'menu')
+                ig_career.click(ig, 'sub', 'licences')
+                self.assertIn('career.sub:menu', str(ig_career.page(ig)))
+        ig = Ig()
+        ig.app.licences.data = {'licences': [dict(DATA['licences'][0], earned=True)]}
+        self.assertEqual(ig.app.licences.current(), {'id': 'rookie', 'name': 'Rookie', 'gold': False})
+        ig.m['career'] = {}
+        self.assertIn('YOUR LICENCE: ROOKIE', str(ig_career.page(ig)))
+
     def test_drive_is_asked_first(self):
         ig = Ig()
         with mock.patch('acr_daily.ingamedrive.ready', return_value=False):
@@ -137,7 +166,7 @@ class Career(unittest.TestCase):
         with mock.patch.object(licences, '_game', return_value='G'), \
                 mock.patch.object(remix, 'fetch', return_value=['rx']), \
                 mock.patch.object(remix, 'build', side_effect=lambda rx, g, c, p: made.add(rx['name'])), \
-                mock.patch.object(remix, 'built', side_effect=lambda n: n in made), \
+                mock.patch.object(remix, 'built', side_effect=lambda n, version=None: n in made), \
                 mock.patch.object(remix, 'route', return_value=([[0, 0]] * 20, 1500.0)), \
                 mock.patch.object(remix, 'section', return_value=[400, 780]), \
                 mock.patch.object(remix, 'installed', return_value=False), \

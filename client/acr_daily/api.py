@@ -25,6 +25,9 @@ class ApiError(Exception):
         self.why = why          # ... and the system's own reason ([Errno 111] ...), for the app's notes only
 
 
+# (remix imports only settings and the standard library: no loop)
+from .remix import VERSIONS as _RX  # noqa: E402
+REMIXERS = ','.join(sorted(_RX))
 TOO_OLD = 426   # the server takes runs only from recent versions of the app (MIN_APP_VERSION): update first
 SIGNIN_WAIT_S = 300
 
@@ -143,6 +146,7 @@ class Api:
             raise ApiError(_('no server set'))
         headers = {'User-Agent': USER_AGENT, 'Accept': 'application/json', 'X-ACR-Legs': '1',   # (long rallies in legs: leagues.py)
                    'X-ACR-Locked': '1',   # (private rallies listed with a lock, their code asked for: leagueui.py)
+                   'X-ACR-Remixers': REMIXERS,   # (the ACR Remixer versions this app can fetch: remix.VERSIONS, hardcore.js)
                    'Accept-Language': i18n.accept_language()}   # (the server's messages in the app's language)
         data = None
         if raw is not None:

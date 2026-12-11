@@ -83,8 +83,12 @@ def container(name):
 
 
 def installed(game, name):
-    """Is the stage `name` (SG418302L6000Elatia) in the game?"""
-    return bool(game) and os.path.isfile(os.path.join(mods(game), container(name) + '.utoc'))
+    """Is the stage `name` (SG418302L6000Elatia) in the game, as made last (a build made again since, by another
+    remixer version, isn't: it goes in again)?"""
+    if not (bool(game) and os.path.isfile(os.path.join(mods(game), container(name) + '.utoc'))):
+        return False
+    _s, st = _state()
+    return name not in (st.get('stale') or [])
 
 
 def installed_at(name):
@@ -93,10 +97,27 @@ def installed_at(name):
     return (st.get('at') or {}).get(name)
 
 
-def built(name):
-    """The stage's build in the app's folder (its layout and offset kept), or None."""
+# Builds made before the remixer's version was kept with them (offset.json 'version'): taken for these versions. The same
+# name (its level and numbers, or its notes) is another stage with another version (ACR DAILY's fork of the remixer: a
+# road and its collision made differently), so a build of another version is made again.
+LEGACY = ('0.4.3', '0.4.5')
+
+
+def built(name, version=None):
+    """The stage's build in the app's folder (its layout and offset kept), made by `version` when one is given, or
+    None."""
     d = os.path.join(work_dir(), name)
-    return d if os.path.isfile(os.path.join(d, 'layout.json')) and os.path.isfile(os.path.join(d, 'offset.json')) else None
+    if not (os.path.isfile(os.path.join(d, 'layout.json')) and os.path.isfile(os.path.join(d, 'offset.json'))):
+        return None
+    if version:
+        try:
+            with open(os.path.join(d, 'offset.json'), encoding='utf-8') as f:
+                have = json.load(f).get('version')
+        except (OSError, ValueError, AttributeError):
+            have = None
+        if have != version and not (have is None and version in LEGACY):
+            return None
+    return d
 
 
 # ---------------------------------------------------------------------- the program
@@ -173,7 +194,8 @@ def fetch(version, progress=None):
         raise RemixError('backend', "ACR Remixer couldn't be downloaded: %s" % e) from None
     if got != v['size'] or h.hexdigest() != v['sha256']:
         raise RemixError('backend', 'the ACR Remixer download is not the published one (size or SHA-256)')
-    exe = unpack_backend(b''.join(parts))
+    # (ACR DAILY's own build of the remixer, remixer/ in its repository: the backend alone, not inside a window)
+    exe = b''.join(parts) if v.get('bare') else unpack_backend(b''.join(parts))
     d = os.path.join(work_dir(), 'bin', version)
     os.makedirs(d, exist_ok=True)
     tmp = os.path.join(d, 'stagegen-backend.tmp')
@@ -218,8 +240,8 @@ def build(remix, game, cmd, progress=None):
     """Make the day's stage (remix: {level, seed, length, name}) in the app's folder (the game may run: only its files
     are read). -> the build's folder. Raises RemixError."""
     name = remix['name']
-    if built(name):
-        return built(name)
+    if built(name, remix.get('version')):
+        return built(name, remix.get('version'))
     out = os.path.join(work_dir(), 'out')
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out, exist_ok=True)
@@ -232,8 +254,11 @@ def build(remix, game, cmd, progress=None):
     shutil.rmtree(dst, ignore_errors=True)
     shutil.move(made[0], dst)
     with open(os.path.join(dst, 'offset.json'), 'w', encoding='utf-8') as f:
-        json.dump({'offset': [float(off.group(i)) for i in (1, 2, 3)], 'log': lines[-60:]}, f)
+        json.dump({'offset': [float(off.group(i)) for i in (1, 2, 3)], 'log': lines[-60:], 'version': remix.get('version')}, f)
     shutil.rmtree(out, ignore_errors=True)
+    _s, st = _state()                       # (made again: the game's copy, an older build's, goes in again)
+    st['stale'] = sorted(set(st.get('stale') or []) | {name})
+    _put(st)
     return dst
 
 
@@ -355,6 +380,7 @@ def install(name, game, cmd, keep=(), relist_after=True):
     # (when: a game started before this runs without it; the files keep their build's times, so they can't say)
     st['at'] = {k: v for k, v in (st.get('at') or {}).items() if k in st['installed']}
     st['at'][name] = time.time()
+    st['stale'] = [x for x in st.get('stale') or [] if x != name]
     _put(st)
     if relist_after:
         relist(game)
@@ -455,7 +481,7 @@ def judge_extras(stage_id, rally=None):
     and the game's name for it (the track stays the server's: the app sends that back). {} for any other stage, or one
     not made yet."""
     sp = spec_of(stage_id)
-    if not sp or not built(sp['name']):
+    if not sp or not built(sp['name'], sp.get('version')):
         return {}
     try:
         pts, length = route(sp['name'])
@@ -480,7 +506,7 @@ def needed(stage_ids, game, remixes=None):
             continue
         at = installed_at(sp['name'])
         mounted = installed(game, sp['name']) and (started is None or (at is not None and started > at))
-        if not (built(sp['name']) and mounted):
+        if not (built(sp['name'], sp.get('version')) and mounted):
             out.append(sp)
     return out
 

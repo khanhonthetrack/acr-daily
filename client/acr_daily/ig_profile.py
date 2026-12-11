@@ -161,10 +161,39 @@ def part_profile(ig, d):
     left = col(panel(_('Driver'), who(ig, d)),
                panel(_('Driver rating'), rating(d), pad=[0, 16, 0, 0]),
                leagues(d))
-    right = col(panel(_('Career'), career_grid(d)),
+    right = col(panel(_('Licence'), licence(ig, d)),
+                panel(_('Career'), career_grid(d), pad=[0, 16, 0, 0]),
                 panel(_('Last dailies'), last_dailies(d), pad=[0, 16, 0, 0]),
                 ranked(d))
     return row(size(left, w=HALF), sp(GAP), size(right, w=HALF))
+
+
+LIC_BG = {False: 'EDEDEF', True: 'FFD60A'}
+
+
+def licence(ig, d):
+    """Their licence (the server's licenceOf, the user 11 Dec 2026: "space to show current licence"): the highest earned
+    as a card (its letter, its name, GOLD), how far into the next, and CAREER › LICENCE to go on."""
+    L = d.get('licence') or {}
+    gold = bool(L.get('gold'))
+    letter = (L.get('id') or '-')[:1].upper()
+    mark = box(txt(letter, 34, 'bold', '0A0A0B', j=1), bg=LIC_BG[gold], p=[16, 2, 16, 2], va='c')
+    if L.get('id'):
+        name = txt((str(L.get('name') or '') + ('  ·  ' + _('GOLD') if gold else '')).upper(), 30, 'bold',
+                   'FFD60A' if gold else WHITE)
+    else:
+        name = txt(_('NONE YET'), 30, 'bold', MUTED)
+    nxt = L.get('next')
+    if nxt:
+        line = _('Next: %s, %d of %d tests with a medal') % (nxt.get('name') or '', nxt.get('medalled') or 0,
+                                                              nxt.get('total') or 0)
+    elif L.get('id'):
+        line = _('Every licence earned.')
+    else:
+        line = ''
+    return row(mark, sp(18), col(kicker(_('Rally licence')), name, txt(line, 16, 'medium', FG2, wrap=True) if line else None,
+                                 fill=1, va='c'),
+               link(tab_id(TAB, 'licences'), _('LICENCES  ›'), va='c'), va='c')
 
 
 def ranked(d):
@@ -551,6 +580,9 @@ def click(ig, action, arg):
     elif action == 'ranked' and arg and str(arg).isdigit():   # (a ranked rally's results: the website's /e/<id>)
         a.open_page('/e/%s' % arg)
         ig.browser()
+    elif action == 'licences':                   # (CAREER › LICENCE: ig_career.py)
+        ig.mem('career')['sub'] = 'licences'
+        ig.click('tab:career')
     elif action == 'splits':                     # (the website's /splits: a daily's, at the driver's split, or the last)
         date, _s, rest = str(arg or '').partition('/')
         slot, _s, split = rest.partition('/')

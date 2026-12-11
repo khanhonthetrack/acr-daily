@@ -244,16 +244,15 @@ class Pages(unittest.TestCase):
         cs.lobby = lobby('1', 'started', n=1)
         self.assertIn('DRIVE', json.dumps(ig_casual.page(ig)))
 
-    def test_the_codriver_page_has_two_tabs(self):
+    def test_codriver_is_split(self):
+        # (11 Dec 2026: CODRIVER's page is its daily alone, back to DAILIES; CASUAL is MULTIPLAYER's CODRIVER tab)
         a, cs = made()
         a.copilot = mock.Mock(lobby=None, day={'on': True}, board=None, msg='', final='')
         ig = Fake(cs)
-        page = ig_copilot.page(ig)
-        words = json.dumps(page)
-        self.assertIn('copilot.mode:daily', words)
-        self.assertIn('copilot.mode:casual', words)
-        ig_copilot.click(ig, 'mode', 'casual')
-        self.assertIn('casual.create', json.dumps(ig_copilot.page(ig)))
+        words = json.dumps(ig_copilot.page(ig))
+        self.assertNotIn('copilot.mode:casual', words)
+        self.assertIn('events.sub:daily', words)
+        self.assertIn('casual.create', json.dumps(ig_casual.page(ig)))
 
     def test_the_flags_of_the_languages(self):
         self.assertEqual(casual.LANG_FLAG['en'], 'GB')

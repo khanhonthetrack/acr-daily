@@ -1,6 +1,6 @@
 """HOME in the game (ingamekit.py says how a page is made): a photo tile for each part of ACR Daily, the big ones over
-the small ones (the user, 22 Nov 2026: EVENTS and RANKED on top; under them, from 26 Nov 2026: ONLINE RALLIES,
-CODRIVER, REPLAY and COMMUNITY; PROFILE and WATCH in the header). Each tile says what it is, what is on now and its badge (the window's tiles' words where it has them:
+the small ones (the user, 22 Nov 2026: EVENTS and RANKED on top; under them, from 11 Dec 2026: CAREER, ONLINE RALLIES,
+WATCH and COMMUNITY; PROFILE in the header). Each tile says what it is, what is on now and its badge (the window's tiles' words where it has them:
 homeui._home_spec); a click goes to that tab."""
 from . import liverally
 from .i18n import _
@@ -12,7 +12,9 @@ BIG_H, SMALL_H = 500, 350              # (the page's height filled: 200 were lef
 BIG = ('events', 'live')
 # (the user, 26 Nov 2026: REPLAY in PROFILE's place, PROFILE in the header; then CODRIVER where WATCH was, REPLAY
 # after it, WATCH in the header; 5 Dec 2026: WATCH in REPLAY's place, replays are WATCH's REPLAY sub-tab)
-SMALL = ('comp', 'copilot', 'watch', 'community')
+# (11 Dec 2026, the user: "below now, Career, online rallies, watch and community": CODRIVER's daily is a card on
+# DAILIES, its casual lobbies MULTIPLAYER's CODRIVER tab)
+SMALL = ('career', 'comp', 'watch', 'community')
 
 
 def opened(ig):
@@ -64,6 +66,16 @@ def spec(ig, key):
                                      (_('%d credits') % credits) if credits is not None else '') if x)
         return {'title': _('PROFILE'), 'photo': 'portugal', 'badge': None,
                 'lines': [(_('Your page, flag, team and achievements'), 'sub')] + ([(who, 'info')] if who else [])}
+    if key == 'career':                          # CAREER (ig_career.py): LICENCES, ROAD TO PRO coming soon
+        lc = getattr(a, 'licences', None)
+        held = None
+        try:
+            held = lc.current() if lc is not None else None
+        except Exception:
+            held = None
+        info = [(_('Your licence: %s') % str(held.get('name') or '').upper(), 'info')] if isinstance(held, dict) else []
+        return {'title': _('CAREER'), 'photo': 'remix', 'badge': None,
+                'lines': [(_('Licences · Road to Pro coming soon'), 'sub')] + info}
     if key == 'copilot':                         # CODRIVER (ig_copilot.py: EVENTS' third sub-tab; a driver and his co-driver)
         # (no stage named: CODRIVER's is a "?" until driven)
         return {'title': _('CODRIVER'), 'photo': 'codriver', 'badge': None,

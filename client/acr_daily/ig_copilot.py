@@ -36,17 +36,11 @@ MODES = (('daily', _('CODRIVER DAILY')), ('casual', _('CASUAL')))
 
 
 def page(ig):
-    """CODRIVER's two tabs: the daily for two, and CASUAL (ig_casual.py: up to four in a lobby)."""
-    m = ig.mem(TAB)
-    cs = getattr(ig.app, 'casual', None)
-    if (cs is not None and (cs.lobby or {}).get('state') in ('open', 'started')) and not m.get('mode_set'):
-        m['mode'] = 'casual'                          # (a lobby of mine on: its tab)
-    mode = m.get('mode') if m.get('mode') in dict(MODES) else 'daily'
-    bar = row(tabs(tab_id(TAB, 'mode'), MODES, mode, va='c'), sp(fill=1), pad=[0, 0, 0, 16])
-    if mode == 'casual':
-        from . import ig_casual
-        return col(bar, ig_casual.page(ig))
-    return col(bar, _daily_page(ig))
+    """CODRIVER DAILY, the daily for two (reached from its card on DAILIES; CASUAL, up to four in a lobby, is MULTIPLAYER's
+    CODRIVER tab: ig_ranked.py, ig_casual.py)."""
+    from .ingamekit import link
+    back = row(link(tab_id('events', 'sub', 'daily'), '‹  ' + _('DAILIES')), sp(fill=1), pad=[0, 0, 0, 14])
+    return col(back, _daily_page(ig))
 
 
 def _daily_page(ig):

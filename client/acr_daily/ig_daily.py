@@ -15,6 +15,9 @@ def opened(ig):
     hc = getattr(ig.app, 'hardcore', None)
     if hc is not None:
         hc.refresh(force=True)
+    cp = getattr(ig.app, 'copilot', None)
+    if cp is not None:
+        cp.refresh(force=True)
 
 
 def page(ig):
@@ -28,10 +31,53 @@ def page(ig):
     if hc is not None:
         hc.refresh()
     cards = slots + (['hc'] if hc is not None and hc.on else [])     # (REMIX: the third, the user 2 Dec 2026)
+    cp = getattr(a, 'copilot', None)
+    if cp is not None:                                     # (CODRIVER DAILY: the last, the user 11 Dec 2026)
+        cp.refresh()
+        if (cp.day or {}).get('on'):
+            cards.append('cp')
     gap = 28
     w = int((PAGE_W - gap * (len(cards) - 1)) / len(cards))
-    return row(*[(hc_card(ig, w, pad=[gap, 0, 0, 0]) if s == 'hc' else card(ig, s, w, pad=[0 if i == 0 else gap, 0, 0, 0]))
-                 for i, s in enumerate(cards)])
+    out = []
+    for i, s in enumerate(cards):
+        pad = [0 if i == 0 else gap, 0, 0, 0]
+        out.append(hc_card(ig, w, pad=pad) if s == 'hc' else cp_card(ig, w, pad=pad) if s == 'cp' else card(ig, s, w, pad=pad))
+    return row(*out)
+
+
+CP_ORANGE = 'FF9F0A'                    # CODRIVER's colour (ig_copilot.COLOUR)
+
+
+def cp_card(ig, w, **o):
+    """CODRIVER DAILY (copilot.py): the daily for two, its stage a '?' until driven. DRIVE opens its page (ig_copilot.py:
+    the lobby, driver or co-driver), still under EVENTS (the user, 11 Dec 2026: "press drive and it moves to the codriver
+    daily page")."""
+    a = ig.app
+    cp = a.copilot
+    d = cp.day or {}
+    st = d.get('stage') if d.get('revealed') else None
+    name = ((st.get('menuName') or st.get('stageName') or '').upper() if st else _('HIDDEN UNTIL YOU DRIVE IT'))
+    top = col(row(chip(_('CODRIVER'), fg=BG, bg=CP_ORANGE), sp(fill=1), reward_chip(d.get('reward'))),
+              sp(h=1, fill=1),
+              txt(name, 30, 'bold', WHITE, sh=True, wrap=True),
+              txt(_('A DAILY FOR TWO · ONE DRIVES, ONE READS THE NOTES'), 16, 'semi', SOFT, sp=60, sh=True, wrap=True),
+              pad=[22, 18, 22, 16], al='f', va='f')
+    head = stack(img(picture('codriver', w, 300), w, 300), top)
+    tries = d.get('tries') or {}
+    done = lambda r: _('done') if tries.get(r) else _('not yet')       # noqa: E731
+    what = (' · '.join(x for x in (st.get('rally'), st.get('car'), st.get('weatherLabel')) if x) if st
+            else _('Stage, car and weather: ?'))
+    info = col(txt(what, 20, 'semi', WHITE, wrap=True),
+               txt(_('Once as the driver (%s), once as the co-driver (%s)') % (done('driver'), done('codriver')), 16,
+                   'medium', FG2, wrap=True, pad=[0, 4, 0, 0]),
+               row(primary(tab_id(TAB, 'cpdrive', 0), _('DRIVE  ›')), sp(fill=1), pad=[0, 16, 0, 0]),
+               pad=[22, 16, 22, 18])
+    b = cp.board
+    rows = [{'name': ' + '.join(x for x in ((e.get('driver') or {}).get('name'), (e.get('codriver') or {}).get('name')) if x),
+             'steamId': (e.get('driver') or {}).get('steamId'), 'totalMs': e.get('totalMs')}
+            for e in (b or {}).get('entries') or []]
+    sheet = board(None if b is None else {'entries': rows}, a.s.get('steamId'), rows=8, title=_('Crews'), sid='daily:board:cp')
+    return col(head, box(info, bg=PANEL), box(sheet, bg=PANEL2, p=[22, 16, 22, 18]), fill=1, **o)
 
 
 HC_RED = '8B0A14'                       # REMIX's colour (the website's #C8102E, darker on the game's pictures)
@@ -181,6 +227,10 @@ def mine(d, me):
 
 
 def click(ig, action, arg):
+    if action == 'cpdrive':                    # CODRIVER DAILY: its page (the lobby: driver or co-driver)
+        ig.tab = 'copilot'
+        ig.opened()
+        return
     if action == 'hcdrive':                    # REMIX: asked first (it closes the game), then hardcore.drive
         a = ig.app
         ig.ask('REMIX',

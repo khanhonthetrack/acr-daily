@@ -6,7 +6,9 @@ from .i18n import _
 from .ingamekit import row, sp, tab_id, tabs
 
 TAB = 'events'
-SUBS = (('daily', _('DAILIES')), ('tt', _('TIME TRIAL')), ('copilot', _('CODRIVER')))   # (COPILOT: ig_copilot.py)
+# (11 Dec 2026, the user: CODRIVER off this bar, "as it's split now": its daily a card on DAILIES whose DRIVE opens its
+# page, ig_copilot.py, still under EVENTS; its casual lobbies MULTIPLAYER's CODRIVER tab, ig_ranked.py)
+SUBS = (('daily', _('DAILIES')), ('tt', _('TIME TRIAL')))
 
 
 def last(ig):
@@ -16,8 +18,9 @@ def last(ig):
 
 
 def bar(ig):
-    ig.mem(TAB)['sub'] = ig.tab
-    return row(tabs(tab_id(TAB, 'sub'), SUBS, ig.tab, va='c'), sp(fill=1), pad=[0, 0, 0, 18])
+    on = ig.tab if ig.tab in dict(SUBS) else 'daily'     # (CODRIVER's daily: under DAILIES)
+    ig.mem(TAB)['sub'] = on
+    return row(tabs(tab_id(TAB, 'sub'), SUBS, on, va='c'), sp(fill=1), pad=[0, 0, 0, 18])
 
 
 def page(ig):                       # (never on screen itself: 'events' opens its sub-tab: ingameapp.click)

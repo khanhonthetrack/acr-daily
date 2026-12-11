@@ -83,7 +83,19 @@ export const isTester = (env, sid) => !!sid && !!testersFrom(env)
 /** REMIX on that day: for everyone, or (with `sid`) for a tester. */
 export const hardcoreOn = (env, date, sid = null) => (!!firstDay(env) && date >= firstDay(env))
   || (isTester(env, sid) && date >= testersFrom(env));
-export const remixerOf = (env) => (env && /^\d+\.\d+\.\d+$/.test(String(env.HC_REMIXER || '')) ? env.HC_REMIXER : HC.remixer);
+const REMIXER_RE = /^\d+\.\d+\.\d+(-[a-z0-9.]+)?$/;
+export const remixerOf = (env) => (env && REMIXER_RE.test(String(env.HC_REMIXER || '')) ? env.HC_REMIXER : HC.remixer);
+/** The remixer an app's go is made with (11 Dec 2026): the day's own (p.remixer), or from HC_REMIXER_NEXT_FROM on the
+ *  next one (HC_REMIXER_NEXT: ACR DAILY's own build of ACR Remixer, remixer/ in the repository: its fixes for invisible
+ *  walls, props without collision, gaps at the joins) for an app that can fetch it (it lists the versions it knows in
+ *  X-ACR-Remixers). An older app keeps the day's: the same numbers, made as before. */
+export function remixerFor(env, date, p, req) {
+  const next = String((env && env.HC_REMIXER_NEXT) || '');
+  const from = env && isDate(env.HC_REMIXER_NEXT_FROM) ? env.HC_REMIXER_NEXT_FROM : null;
+  if (!REMIXER_RE.test(next) || !from || date < from) return p.remixer;
+  const known = String((req && req.headers && req.headers.get('X-ACR-Remixers')) || '').split(',').map((x) => x.trim());
+  return known.includes(next) ? next : p.remixer;
+}
 
 /** 'hc:2026-12-02' -> {date}, else null. */
 export function parseHcId(id) {
@@ -202,7 +214,7 @@ export async function tidy(env, now) {
   return days.length;
 }
 
-async function start(env, me, now, deps) {
+async function start(env, me, now, deps, req = null) {
   const { json, err } = deps;
   const date = dayOf(now);
   if (!hardcoreOn(env, date, me.steam_id)) return err(`no ${NAME} today`, 409);
@@ -219,7 +231,7 @@ async function start(env, me, now, deps) {
   }
   // (state 'started' already: the same go, its stage again: an app restarted while making it or on the stage)
   const go = await runOf(env, date, me.steam_id);
-  return json({ ok: true, go: goOut(go), ch: stageOut(date, p, deps) });
+  return json({ ok: true, go: goOut(go), ch: stageOut(date, { ...p, remixer: remixerFor(env, date, p, req) }, deps) });
 }
 
 async function release(env, me, b, now, deps) {
@@ -433,7 +445,7 @@ export async function hardcoreApi(req, env, path, url, me, sameOrigin, now, deps
   if (!me) return err('sign in first', 401);
   if (path === '/api/hardcore/route') return postRoute(env, me, await req.json().catch(() => ({})), now, deps);
   if (path === '/api/hardcore/live') return postLive(env, me, await req.json().catch(() => ({})), now, deps);
-  if (path === '/api/hardcore/start') return start(env, me, now, deps);
+  if (path === '/api/hardcore/start') return start(env, me, now, deps, req);
   if (path === '/api/hardcore/release') {
     let b = {};
     try { b = await req.json(); } catch { /* (no body: no reason) */ }

@@ -153,6 +153,14 @@ class Licences:
             threading.Thread(target=go, daemon=True).start()
         return b
 
+    def current(self):
+        """The highest licence I hold (a medal on every test): {'id', 'name', 'gold'}, or None (none yet, or not in yet)."""
+        held = [x for x in (self.data or {}).get('licences') or [] if x.get('earned')]
+        if not held:
+            return None
+        x = held[-1]
+        return {'id': x['id'], 'name': x.get('name') or x['id'], 'gold': bool(x.get('gold'))}
+
     def tests(self):
         return [t for lic in (self.data or {}).get('licences') or [] for t in lic.get('tests') or []]
 
@@ -169,12 +177,12 @@ class Licences:
         """Is the test's stage made on this PC already?"""
         from . import remix
         t = self.test_of(test)
-        return bool(t and remix.built(t['remix']['name']))
+        return bool(t and remix.built(t['remix']['name'], t['remix'].get('version')))
 
     def built_count(self, lic):
         from . import remix
         tests = next((x.get('tests') or [] for x in (self.data or {}).get('licences') or [] if x['id'] == lic), [])
-        return sum(1 for t in tests if remix.built(t['remix']['name'])), len(tests)
+        return sum(1 for t in tests if remix.built(t['remix']['name'], t['remix'].get('version'))), len(tests)
 
     # ---- BUILD ALL (the user, 7 Dec 2026: "add a button to build all stages ... just press a button and go afk")
     def build_all(self, lic):
@@ -238,7 +246,7 @@ class Licences:
             except Exception:
                 pass
         self._at = -1e9
-        made = [t for t in b['tests'] if remix.built(t['remix']['name'])]
+        made = [t for t in b['tests'] if remix.built(t['remix']['name'], t['remix'].get('version'))]
         if not made:
             a.root.after(0, self._batch_end, _('No stage could be made: %s') % '; '.join(b['failed']))
             return
@@ -275,7 +283,7 @@ class Licences:
         b = self.batch
         b['done'], b['installing'] = True, False
         from . import remix
-        n = sum(1 for t in b['tests'] if remix.built(t['remix']['name']))
+        n = sum(1 for t in b['tests'] if remix.built(t['remix']['name'], t['remix'].get('version')))
         if error:
             b['said'] = error
         else:

@@ -41,6 +41,18 @@ def crew_view(role=None, paired=False, asked_me=(), phase='signup', **more):
 
 
 class Tabs(unittest.TestCase):
+    def test_codriver_tab_holds_casual(self):
+        # (11 Dec 2026: CODRIVER's casual lobbies next to RANKED and CUSTOM)
+        a = custom_app()
+        a.casual = mock.Mock()
+        ig = ig_of(a)
+        self.assertIn('live.mode:codriver', ids(ig_ranked.page(ig)))
+        with mock.patch('acr_daily.ig_casual.page', return_value={'t': 'txt', 's': 'CASUAL LOBBIES'}) as pg:
+            ig_ranked.click(ig, 'mode', 'codriver')
+            self.assertIn('CASUAL LOBBIES', words(ig_ranked.page(ig)))
+            pg.assert_called()
+        a.casual.refresh.assert_called_with(force=True)
+
     def test_multiplayer_with_ranked_and_custom(self):
         a = custom_app()
         ig = ig_of(a)

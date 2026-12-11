@@ -49,7 +49,7 @@ test('the stage\'s names as ACR Remixer gives them: SGN + FNV-1a of the notes + 
   const n = stageNames({ level: 'WalesS4HafrenSouth', notes: '150 L4 150 R4  150 L3 150 R3 120' });
   assert.deepEqual(n, { level: 'SGNAA0375C8HafrenSouth', stageId: 'SGNAA0375C8HafrenSouthFullForward',
     trackPrefix: 'Wales Hafren South · from paceno' });
-  assert.equal(LC.remixer, '0.4.5');
+  assert.ok(LC.remixer === '0.4.5' || LC.remixer.startsWith('0.4.5-acrd'), 'pace notes from 0.4.5 (ACR DAILY\'s own build of it from 11 Dec 2026)');
 });
 
 test('medal times: gold\'s, silver +10 %, bronze +25 %; a run\'s time on the section, from its trace', () => {
@@ -100,7 +100,7 @@ test('a test driven: its length kept from the first app, runs, each driver\'s be
   assert.deepEqual(ch.medals, medalTimes(testOf('rookie-01').test), 'known from the start');
   assert.equal(ch.section, null, 'no section yet');
   assert.equal((await w.call('POST', '/api/licences/runs', { who: 1, body: run(ch, 14000) })).status, 409, 'its stage not known yet');
-  assert.deepEqual(ch.remix, { level: 'WalesS4HafrenSouth', notes: '200 R3 80', version: '0.4.5',
+  assert.deepEqual(ch.remix, { level: 'WalesS4HafrenSouth', notes: '200 R3 80', version: LC.remixer,
     name: stageNames(testOf('rookie-01').test).level, stageId: stageNames(testOf('rookie-01').test).stageId });
   assert.equal((await w.call('POST', '/api/licences/route', { body: { test: 'rookie-01', ...STAGE } })).status, 401);
   assert.equal((await w.call('POST', '/api/licences/route', { who: 1, body: { test: 'rookie-01', ...STAGE, section: [700, 600] } })).status, 400);
@@ -164,4 +164,30 @@ test('a few tests start with the car already broken: parts the game knows, a slo
     assert.deepEqual(o.test.damage, t.damage);
   }
   assert.equal(all.filter(([l]) => l.id === 'rookie').some(([, t]) => t.damage), false, 'Rookie: always a whole car');
+});
+
+test('a driver\'s licence for their page: the highest earned, gold, the next one\'s progress', async () => {
+  const { licenceFrom, holdingsOf, LICENCES, medalTimes, testId } = await import('../src/licences.js');
+  assert.deepEqual(licenceFrom(holdingsOf([])), { id: null, name: null, gold: false, tier: 0,
+    next: { id: 'rookie', name: LICENCES[0].name, medalled: 0, golds: 0, total: LICENCES[0].tests.length } });
+  const rows = LICENCES[0].tests.map((t, i) => ({ test: testId(LICENCES[0], t), total_ms: medalTimes(t).gold - (i ? 0 : 1), at: i }));
+  const L = licenceFrom(holdingsOf(rows));
+  assert.equal(L.id, 'rookie');
+  assert.equal(L.gold, true);
+  assert.equal(L.tier, 1);
+  assert.equal(L.next.id, 'club');
+  assert.equal(L.next.medalled, 0);
+});
+
+test('a new remixer version: each test\'s stage made again and sent by the first app that makes it', async () => {
+  const w = world();
+  w.db.prepare(`INSERT INTO lc_stages (test, remixer, length_m, route, section_from, section_to, by, at)
+    VALUES ('rookie-01', '0.4.5', 999, '[]', 100, 300, '9', 0)`).run();
+  let o = (await w.call('GET', '/api/licences', { who: 1 })).data;
+  assert.equal(o.licences[0].tests[0].section, null, 'another version\'s stage: not this one');
+  assert.equal((await w.call('POST', '/api/licences/route', { who: 1, body: { test: 'rookie-01', ...STAGE } })).data.lengthM, 1610);
+  assert.equal((await w.call('POST', '/api/licences/route', { who: 2, body: { test: 'rookie-01', ...STAGE, lengthM: 1900 } })).data.lengthM, 1610,
+    'then the first of this version stays');
+  o = (await w.call('GET', '/api/licences', { who: 1 })).data;
+  assert.deepEqual(o.licences[0].tests[0].section, SECTION);
 });

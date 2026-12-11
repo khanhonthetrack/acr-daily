@@ -33,6 +33,7 @@ import { LOOK_COLS, lookJoin, lookOfRow } from './shop.js';
 import { twitchOfDriverStmt, twitchOut, twitchReady } from './twitchsubs.js';
 import { tmPlain, tmStyled } from './tmtext.js';
 import { driverRanked, driverRankedStmt } from './liverallies.js';
+import { holdingsOf, licenceFrom } from './licences.js';
 
 export const NAME = { min: 3, max: 20, everyDays: 7 };
 export const AVATAR = { maxBytes: 60_000, min: 64, max: 512 };
@@ -387,7 +388,7 @@ async function driverPage(env, sid, me, json, err, lite = false) {
       team: p.team_id ? { id: p.team_id, name: p.team_name, tag: p.look_tag, color: p.look_tag_color, tagFmt: p.look_tag_fmt || null } : null,
       rating: rankOut(rk.results[0]), ratingOn: !!env.RATING_FROM, lite: true });
   }
-  const [pl, rk, hist, agg, recent, distance, cars, tracks, leagues, cups, duels, ach, rankedRows, tw] = await env.DB.batch([
+  const [pl, rk, hist, agg, recent, distance, cars, tracks, leagues, cups, duels, ach, rankedRows, tw, lcRows] = await env.DB.batch([
     q(`SELECT p.*, ${LOOK_COLS}, lkt.id AS team_id, lkt.name AS team_name, lkt.name_fmt AS team_name_fmt, lkt.captain AS team_captain
        FROM players p ${lookJoin('p.steam_id')} WHERE p.steam_id = ?`, sid),
     q(RANK_SQL, sid),
@@ -410,6 +411,7 @@ async function driverPage(env, sid, me, json, err, lite = false) {
     q('SELECT id, at FROM achievements WHERE steam_id = ?', sid),
     driverRankedStmt(env, sid),                      // (their ranked rallies: src/liverallies.js)
     twitchOfDriverStmt(env, sid),                    // their linked Twitch (src/twitchsubs.js)
+    q('SELECT test, total_ms, at FROM lc_runs WHERE steam_id = ?', sid),   // their licences' tests (src/licences.js)
   ]);
   // how rare each achievement is (of the drivers who have signed in): counted once an hour, not for every page
   const rarity = await cached(env, 'ach-rarity', 3600000, async () => {
@@ -421,6 +423,7 @@ async function driverPage(env, sid, me, json, err, lite = false) {
   const p = pl.results[0];
   if (!p || (p.banned && !mine)) return err('no such driver', 404);
   const ranked = await driverRanked(env, sid, rankedRows.results).catch(() => []);   // (with their places)
+  const licence = licenceFrom(holdingsOf(lcRows.results || []));   // (CAREER > LICENCES: src/licences.js)
   const twitch = twitchOut(tw.results[0]);             // shown to all: they chose to link it
   const rallies = new Map();
   for (const t of tracks.results) { const r = stageParts(t.track).rally; rallies.set(r, (rallies.get(r) || 0) + t.n); }
@@ -432,6 +435,7 @@ async function driverPage(env, sid, me, json, err, lite = false) {
     country: p.country || null, since: p.created, look: lookOfRow(p),
     team: p.team_id ? { id: p.team_id, name: p.team_name, tag: p.look_tag, color: p.look_tag_color, tagFmt: p.look_tag_fmt || null,
       nameFmt: p.team_name_fmt || null, captain: p.team_captain === sid } : null,
+    licence,                                        // their licence: the highest earned, the next's progress
     organizer: !!p.organizer,                       // a Community organizer: makes championships (the admin's rank, 0033)
     twitch, twitchOn: twitchReady(env),
     rating: rankOut(rk.results[0]), history: hist.results.reverse().map((h) => ({ ref: h.ref, delta: h.delta, rating: Math.round(h.after), at: h.created })),

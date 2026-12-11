@@ -44,7 +44,7 @@ def _mem(ig):
     m.setdefault('mine', False)          # RESULTS: only mine
     m.setdefault('cars', None)           # the series whose cars are listed to pick from
     m.setdefault('q', None)              # my session's queue shown: 0.. (None: as it goes)
-    m.setdefault('mode', 'ranked')       # MULTIPLAYER's tab: 'ranked' / 'custom' (ig_custom.py)
+    m.setdefault('mode', 'ranked')       # MULTIPLAYER's tab: 'ranked' / 'custom' (ig_custom.py) / 'codriver' (ig_casual.py)
     m.setdefault('cu', None)             # CUSTOM: an event open, its (series, starts)
     return m
 
@@ -62,6 +62,9 @@ def opened(ig):
     m = _mem(ig)
     from . import ig_custom
     ig_custom.refresh(a, force=True)
+    cs = getattr(a, 'casual', None)               # (CODRIVER's casual lobbies: ig_casual.py)
+    if cs is not None and m['mode'] == 'codriver':
+        cs.refresh(force=True)
     for key in _watched_keys(a, m):
         a._lr_poll(key)
 
@@ -175,9 +178,12 @@ def page(ig):
     n = len((info or {}).get('recent') or [])
     # MULTIPLAYER: RANKED (the official sessions) and CUSTOM (the players' own: ig_custom.py), the user, 4 Dec 2026: "Mark
     # the tile RANKED into MULTIPLAYER. In multiplayer have two tabs, one is ranked and one is custom."
-    custom = m['mode'] == 'custom'
+    # (11 Dec 2026, the user: CODRIVER's casual lobbies "moves to a page in multiplayer (next to ranked, custom events)":
+    # ig_casual.py, up to four in a lobby)
+    custom = m['mode'] in ('custom', 'codriver')
     top = row(txt(_('MULTIPLAYER'), 34, 'bold', WHITE, va='c'), sp(28),
-              tabs(tab_id(TAB, 'mode'), [('ranked', _('RANKED')), ('custom', _('CUSTOM'))], m['mode'], va='c'),
+              tabs(tab_id(TAB, 'mode'), [('ranked', _('RANKED')), ('custom', _('CUSTOM')), ('codriver', _('CODRIVER'))],
+                   m['mode'], va='c'),
               sp(28),
               None if custom else hairline_chip(_('NOT RATED YET'), LIVE),
               None if custom else sp(28),
@@ -187,6 +193,9 @@ def page(ig):
               pad=[0, 0, 0, 14])
     if m['report']:
         return col(top, report(ig, m['report']))
+    if m['mode'] == 'codriver':
+        from . import ig_casual
+        return col(top, ig_casual.page(ig))
     if custom:
         from . import ig_custom
         return col(top, ig_custom.page(ig, m))
@@ -718,9 +727,13 @@ def click(ig, action, arg):
     m = _mem(ig)
     from . import ig_custom
     if action == 'mode':                    # MULTIPLAYER: RANKED / CUSTOM
-        m['mode'], m['report'] = (arg if arg in ('ranked', 'custom') else 'ranked'), None
+        m['mode'], m['report'] = (arg if arg in ('ranked', 'custom', 'codriver') else 'ranked'), None
         if m['mode'] == 'custom':
             ig_custom.refresh(a, force=True)
+        elif m['mode'] == 'codriver':
+            cs = getattr(a, 'casual', None)
+            if cs is not None:
+                cs.refresh(force=True)
     elif action.startswith('cu_'):          # CUSTOM's own (ig_custom.py)
         ig_custom.click(ig, m, action, arg)
     elif action == 'page':                  # SERIES / RESULTS

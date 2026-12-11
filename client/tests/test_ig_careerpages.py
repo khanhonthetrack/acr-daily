@@ -21,6 +21,14 @@ def load(name):
         return json.load(f)
 
 
+def setUpModule():                     # (ROAD TO PRO's pages: off in the app until it opens, on for their tests)
+    ig_career.ROAD_TO_PRO = True
+
+
+def tearDownModule():
+    ig_career.ROAD_TO_PRO = False
+
+
 class SyncThread:
     """career.py's threads run at once (the test sees the answer)."""
     def __init__(self, target, daemon=None):

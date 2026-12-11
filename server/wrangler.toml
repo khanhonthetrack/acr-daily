@@ -79,6 +79,12 @@ COPILOT_FROM = "2026-11-24"   # (on for the test build 0.2.1.1: the public app h
 # HC_REMIXER: the remixer version new days are made with (empty: src/hardcore.js HC.remixer).
 HARDCORE_FROM = "2026-12-03"   # (live for everyone from 3 Dec 2026, the user)
 HC_REMIXER = ""
+# The next remixer (11 Dec 2026): ACR DAILY's own build of ACR Remixer (remixer/ in the repository: the upstream's work
+# since 0.4.5 and fixes for invisible walls, props without collision and gaps at the joins), from HC_REMIXER_NEXT_FROM
+# on, for the apps that can fetch it (src/hardcore.js remixerFor); older apps keep HC_REMIXER's. Once every app knows
+# it, make it HC_REMIXER.
+HC_REMIXER_NEXT = "0.4.5-acrd.1"
+HC_REMIXER_NEXT_FROM = "2026-12-12"
 # REMIX testers: these Steam ids (commas) see and drive REMIX from HARDCORE_TESTERS_FROM, before everyone (empty = none).
 HARDCORE_TESTERS = "76561198051420773"
 HARDCORE_TESTERS_FROM = "2026-12-02"

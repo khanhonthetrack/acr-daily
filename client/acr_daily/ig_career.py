@@ -18,7 +18,7 @@ game's own picture of the stage it is made from, and its road as a map (licencem
 run-out, start, finish, crests). The website shows the same (server src/licencespage.js)."""
 from . import licencemap, photos
 from .i18n import _
-from .ingamekit import (ACC, ACC_TEXT, banner, BG, img, FG2, GOOD, LINE2, MUTED, PAGE_W, PANEL, PANEL2, SOFT, WHITE, board, box, btn, chip, col,
+from .ingamekit import (ACC, ACC_TEXT, banner, BG, img, FG2, GOOD, LINE2, MUTED, PAGE_W, PANEL, PANEL2, SOFT, WHITE, board, box, btn, chip, col, link,
                         conditions, empty, kicker, picture, primary, row, size, sp, stack, tab_id, tabs, txt)
 from .licences import _fmt, damage_words, medal_name
 
@@ -50,9 +50,6 @@ def opened(ig):
     lc = _lc(ig)
     if lc is not None:
         lc.refresh(force=True)
-    cr = getattr(ig.app, 'career', None)
-    if cr is not None:
-        cr.refresh(force=True)
 
 
 def _medal_chip(m, **o):
@@ -138,14 +135,58 @@ def _grid(tests, pick, open_, lc=None):
     return row(*cols, va='t')
 
 
+# ROAD TO PRO (CAREER's seasons: ig_careerpages.py, the server's CAREER_FROM): off, its tile locked and "coming soon"
+# (the user, 11 Dec 2026). On, its tile opens HQ and CAREER's own pages are reached as before.
+ROAD_TO_PRO = False
+MENU_H = 520                           # CAREER's two tiles (the user, 11 Dec 2026: "2 tiles. One is Road to Pro, its locked
+# and coming soon. Another one is licence")
+
+
+def menu(ig):
+    """CAREER's front: ROAD TO PRO (CAREER's seasons, ig_careerpages.py: locked, coming soon) and LICENCE (below)."""
+    lc = _lc(ig)
+    held = lc.current() if lc is not None else None
+    w = int((PAGE_W - 24) / 2)
+
+    def face(photo, kick, title, lines, chip_words, chip_bg, locked):
+        pic = picture(photo, w, MENU_H)
+        back = img(pic, w, MENU_H) if pic else size(box(None, bg=BLACK), w=w, h=MENU_H)
+        veil = box(None, bg=BLACK, a=0.78 if locked else 0.45)
+        words = col(row(chip(chip_words, fg=BG if not locked else WHITE, bg=chip_bg), sp(fill=1)),
+                    sp(h=1, fill=1),
+                    txt(kick, 16, 'bold', ACC_TEXT if not locked else MUTED, sp=240, sh=True),
+                    txt(title, 64, 'bold', WHITE if not locked else SOFT, sh=True),
+                    *[txt(x, 18, 'semi', SOFT if not locked else MUTED, wrap=True, sh=True, pad=[0, 4, 0, 0]) for x in lines],
+                    pad=[30, 24, 30, 26], al='f', va='f')
+        return stack(back, veil, words)
+
+    pro = face('leagues', _('CAREER'), _('ROAD TO PRO'),
+               [_('Seasons, a team, sponsors, money and your own cars: from club rallies to the world championship.')],
+               _('COMING SOON'), LINE2, True)
+    if held:
+        state = _('YOUR LICENCE: %s') % held['name'].upper() + (' · ' + _('GOLD') if held.get('gold') else '')
+    else:
+        state = _('NO LICENCE YET: START WITH ROOKIE')
+    lic = face('remix', _('CAREER'), _('LICENCE'),
+               [_('Five licences, Rookie to World: short tests, one thing to learn each, a medal on every test to pass.'), state],
+               _('OPEN'), WHITE, False)
+    return row(btn(tab_id(TAB, 'sub', 'pro'), c=pro, bg=BG, hov=LINE2, p=[3, 3, 3, 3], fill=1),
+               sp(24),
+               btn(tab_id(TAB, 'sub', 'licences'), c=lic, bg=BG, hov=ACC, p=[3, 3, 3, 3], fill=1), va='t')
+
+
 def page(ig):
     m = _mem(ig)
-    sub = m.get('sub', 'hq')
+    sub = m.get('sub', 'menu')
+    if sub not in ('menu', 'licences') and not (ROAD_TO_PRO and sub in dict(SUBS)):   # (ROAD TO PRO's: not open yet)
+        sub = m['sub'] = 'menu'
+    if sub == 'menu':
+        return col(kicker(_('Career')), sp(h=10), menu(ig))
     if sub != 'licences':
         from . import ig_careerpages
         return ig_careerpages.page(ig, sub, SUBS)
     lc = _lc(ig)
-    strip = tabs(tab_id(TAB, 'sub'), SUBS, 'licences', pad=[0, 0, 0, 12])
+    strip = row(link(tab_id(TAB, 'sub', 'menu'), '‹  ' + _('CAREER')), sp(fill=1), pad=[0, 0, 0, 12])
     head = col(kicker(_('Career')), sp(h=6), strip, pad=[0, 0, 0, 14])
     if lc is not None and lc.data and lc.data.get('licences'):
         head = None                              # (the banner says it: _hero below)
@@ -344,7 +385,14 @@ def click(ig, action, arg):
     if action != 'sub' and ig_careerpages.click(ig, action, arg):
         return
     if action == 'sub':
-        m['sub'] = arg
+        if arg == 'pro' and ROAD_TO_PRO:
+            arg = 'hq'
+        elif arg == 'pro':                        # (ROAD TO PRO: locked, coming soon)
+            ig.ask(_('ROAD TO PRO'), [_('Coming soon: seasons, a team, sponsors and your own cars. Earn your licences now: '
+                                        'CAREER will ask for them.')], _('LICENCE'),
+                   lambda: click(ig, 'sub', 'licences'), safe=True)
+            return
+        m['sub'] = arg if arg in ('menu', 'licences') or (ROAD_TO_PRO and arg in dict(SUBS)) else 'menu'
         cr = getattr(ig.app, 'career', None)
         if cr is not None and arg != 'licences':
             cr.refresh()

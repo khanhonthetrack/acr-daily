@@ -29,6 +29,13 @@ const CSS = `<style>
 .pvline{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px;margin-top:8px;font:700 24px/1.1 'Barlow Condensed',sans-serif}
 .pvline.sm{font:500 15px/1.3 Barlow,sans-serif}
 .tagb{font:700 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;margin-right:6px}
+.lic{display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:16px 18px;border:1px solid var(--line2);background:#0E0E10}
+.lic .lk{font:700 12px/1 Barlow,sans-serif;letter-spacing:.2em;color:var(--fg3)}
+.lic .ln{font:700 34px/1 'Barlow Condensed',sans-serif;letter-spacing:.04em;margin-top:4px}
+.lic .ln.gold{color:#FFD60A}.lic .ln.none{color:var(--fg3)}
+.lic .lp{color:var(--fg2);font-size:14px}
+.lic .lt{display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;font:700 24px/1 'Barlow Condensed',sans-serif;background:#EDEDEF;color:#0A0A0B}
+.lic .lt.gold{background:#FFD60A}
 .statgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line)}
 .statgrid div{padding:14px 16px;border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
 .statgrid b{display:block;font:700 26px/1.1 'Barlow Condensed',sans-serif;margin-top:6px;overflow-wrap:anywhere}
@@ -118,6 +125,7 @@ export function driverPage(sid, env, meta = {}) {
     <div class="row" style="margin-top:18px" id="acts"></div><div class="msg" id="m"></div></div>
   <div id="edit"></div>
   <h2>${t('Rating')}</h2><div id="rating"></div>
+  <h2>${t('Licence')}</h2><div class="lic" id="licence"></div>
   <h2 id="achievements">${t('Achievements')} <span class="achn" id="achn"></span></h2><div class="achgrid" id="ach"></div>
   <h2>${t('Career')}</h2><div class="statgrid" id="stats"></div>
   <h2>${t('Recent dailies')}</h2><div class="tablewrap"><table id="recent"></table></div>
@@ -152,7 +160,17 @@ export function driverPage(sid, env, meta = {}) {
       var ch=el('a','btn',${tq('Challenge to a 1V1')});ch.href='/1v1?to='+d.steamId+'&name='+encodeURIComponent(d.name);add(a,mg,ch)}
     var sp=el('a','btn ghost small',${tq('Steam profile')});sp.href='https://steamcommunity.com/profiles/'+d.steamId;sp.target='_blank';sp.rel='noopener';a.appendChild(sp);
     twitch(d,a,s);
-    if(d.me)edit(d);rating(d);achievements(d);stats(d);recent(d);ranked(d);leagues(d);cups(d);if(location.hash==='#achievements'&&!SCROLLED){SCROLLED=true;$('achievements').scrollIntoView()}}
+    if(d.me)edit(d);rating(d);licence(d);achievements(d);stats(d);recent(d);ranked(d);leagues(d);cups(d);if(location.hash==='#achievements'&&!SCROLLED){SCROLLED=true;$('achievements').scrollIntoView()}}
+
+  // ---- their licence (CAREER > LICENCES, src/licences.js licenceOf): the highest earned, how far into the next
+  function licence(d){var b=$('licence'),L=d.licence;b.innerHTML='';if(!L){b.hidden=true;return}b.hidden=false;
+    var t=el('span','lt'+(L.gold?' gold':''),L.id?L.id.charAt(0).toUpperCase():'–'),w=el('div');
+    add(w,el('div','lk',${tq('RALLY LICENCE')}),el('div','ln'+(L.gold?' gold':'')+(L.id?'':' none'),L.id?(L.name+(L.gold?' · '+${tq('GOLD')}:'')).toUpperCase():${tq('NONE YET')}));
+    var p=el('div','lp');
+    if(L.next)add(p,F(${tq('Next: {0}, {1} of {2} tests with a medal')},L.next.name,L.next.medalled||0,L.next.total||0));
+    else if(L.id)add(p,${tq('Every licence earned.')});
+    var g=el('a','btn ghost small',${tq('Licences')});g.href='/career/licences';
+    add(b,t,w,el('span',null,''),p,g);w.style.marginRight='8px'}
 
   // ---- Twitch (src/twitchsubs.js): their channel, a subscriber's mark, and on my own page LINK / UNLINK
   var TW={linked:${tq('Twitch linked.')},taken:${tq('That Twitch account is linked to another driver.')},cancelled:${tq('Twitch sign-in cancelled: nothing linked.')}};

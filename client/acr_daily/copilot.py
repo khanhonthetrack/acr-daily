@@ -439,6 +439,8 @@ class Copilot:
         if ig is not None and hasattr(ig, 'mem'):
             ig.mem('copilot')['mode'] = self.MODE
             ig.mem('copilot')['mode_set'] = True
+            if self.MODE == 'casual':             # (CASUAL: MULTIPLAYER's CODRIVER tab, ig_ranked.py)
+                ig.mem('live')['mode'] = 'codriver'
 
     def _hold_after_finish(self, was, l):
         """The lobby over on the server as the crew's run is in (finished, or a DNF), both still on the stage: the crew

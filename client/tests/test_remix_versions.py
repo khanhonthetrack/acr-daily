@@ -1,0 +1,91 @@
+"""A remixed stage is made again with another ACR Remixer version (remix.built / build / installed, 11 Dec 2026: ACR
+DAILY's own build of the remixer makes another stage of the same name), and the backend of a bare download."""
+import json
+import os
+import tempfile
+import unittest
+from unittest import mock
+
+from acr_daily import remix, settings
+
+
+class Versions(unittest.TestCase):
+    def setUp(self):
+        self.p = mock.patch.object(settings, 'DIR', tempfile.mkdtemp())
+        self.p.start()
+        self.addCleanup(self.p.stop)
+
+    def made(self, name, version):
+        d = os.path.join(remix.work_dir(), name)
+        os.makedirs(d, exist_ok=True)
+        with open(os.path.join(d, 'layout.json'), 'w') as f:
+            json.dump({'preview': [[i, 0] for i in range(20)], 'length_m': 1000}, f)
+        with open(os.path.join(d, 'offset.json'), 'w') as f:
+            json.dump({'offset': [0, 0, 0], **({'version': version} if version else {})}, f)
+        return d
+
+    def test_a_build_is_its_versions(self):
+        self.made('SG1L5000Elatia', None)                    # (before the version was kept: 0.4.3 or 0.4.5)
+        self.assertTrue(remix.built('SG1L5000Elatia'))
+        self.assertTrue(remix.built('SG1L5000Elatia', '0.4.3'))
+        self.assertTrue(remix.built('SG1L5000Elatia', '0.4.5'))
+        self.assertIsNone(remix.built('SG1L5000Elatia', '0.4.5-acrd.1'))
+        self.made('SG1L5000Elatia', '0.4.5-acrd.1')
+        self.assertTrue(remix.built('SG1L5000Elatia', '0.4.5-acrd.1'))
+        self.assertIsNone(remix.built('SG1L5000Elatia', '0.4.3'))
+
+    def test_made_again_it_goes_into_the_game_again(self):
+        game = tempfile.mkdtemp()
+        os.makedirs(remix.mods(game))
+        name = 'SG1L5000Elatia'
+        open(os.path.join(remix.mods(game), remix.container(name) + '.utoc'), 'w').close()
+        self.assertTrue(remix.installed(game, name))
+        self.made(name, None)
+
+        def run(cmd, args, progress=None):
+            out = args[args.index('--out') + 1]
+            d = os.path.join(out, 'x')
+            os.makedirs(d)
+            open(os.path.join(d, remix.container(name) + '.utoc'), 'w').close()
+            with open(os.path.join(d, 'layout.json'), 'w') as f:
+                json.dump({'preview': [[i, 0] for i in range(20)]}, f)
+            return ['placed at offset (1.0, 2.0, 3.0) m']
+        with mock.patch.object(remix, '_run', side_effect=run) as r:
+            remix.build({'name': name, 'level': 'GreeceS3Elatia', 'seed': 1, 'length': 5000, 'version': '0.4.5'}, game, ['x'])
+            r.assert_not_called()                             # (made already by that version)
+            remix.build({'name': name, 'level': 'GreeceS3Elatia', 'seed': 1, 'length': 5000, 'version': '0.4.5-acrd.1'}, game, ['x'])
+            r.assert_called_once()
+        self.assertTrue(remix.built(name, '0.4.5-acrd.1'))
+        self.assertFalse(remix.installed(game, name), 'the game\'s copy is the older build')
+        with mock.patch.object(remix, '_run', return_value=[]), mock.patch('acr_daily.saveslot.game_running', return_value=False), \
+                mock.patch.object(remix, 'relist'), mock.patch.object(remix, 'save_guard'):
+            remix.install(name, game, ['x'])
+        self.assertTrue(remix.installed(game, name))
+
+    def test_a_bare_backend(self):
+        import hashlib
+        data = b'MZ' + b'\0' * 100
+        remix.VERSIONS['9.9.9-t'] = {'url': 'https://example.invalid/x.exe', 'size': len(data),
+                                     'sha256': hashlib.sha256(data).hexdigest(), 'bare': True}
+        self.addCleanup(remix.VERSIONS.pop, '9.9.9-t')
+
+        class R:
+            def __init__(self):
+                self.left = [data, b'']
+
+            def read(self, n):
+                return self.left.pop(0)
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+        with mock.patch('urllib.request.urlopen', return_value=R()):
+            cmd = remix.fetch('9.9.9-t')
+        with open(cmd[0], 'rb') as f:
+            self.assertEqual(f.read(), data)
+
+
+if __name__ == '__main__':
+    unittest.main()
