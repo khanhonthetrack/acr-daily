@@ -2,7 +2,7 @@
 // logo, its cars and the size of their runs), this season's five rallies, the one 20-stage route each tier drives a part
 // of, the points, any championship's standings, the garage (the dealer's runs, the auction house and its lots), the
 // money, the sponsors and teams (their logos), the legends; the signed-in driver's own career at the top. Driven in
-// the app (the game's CAREER tab). Hidden for now, like LICENCES beside it (/career/licences): linked from nowhere, out
+// the app (the game's CAREER tab). Hidden for now, like LICENCES beside it (/licences): linked from nowhere, out
 // of search engines (src/index.js).
 //
 // The look is LICENCES' (src/licencespage.js) and the app's: black and white, hard edges, big condensed numbers, red
@@ -130,6 +130,20 @@ table.mt th{font:600 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;t
 </style>`;
 
 /** The page. now: the time (the season and its rallies drawn); on: CAREER open on the server (else: "opens soon"). */
+/** /career while CAREER is closed (CAREER_FROM empty or ahead; the user, 11 Dec 2026: "Career you can just write COMING
+ *  SOON"): ROAD TO PRO coming soon, and LICENCES (/licences, a page of its own) open as a beta. */
+export function careerSoonPage() {
+  return shell(t('Career') + ' · ACR Daily', `${CSS}
+  <div class="cw">
+  <div class="chero" style="grid-template-columns:1fr"><div class="bg" style="background-image:url(/career/shot/wales.webp)"></div>
+    <div class="txt"><div class="kick">${esc(t('Career'))}</div>
+      <h1>${esc(t('Road to Pro'))}<span>${esc(t('Coming soon'))}</span></h1>
+      <p>${esc(t('Seasons, a team, sponsors, money and your own cars: from club rallies to the world championship.'))}</p>
+      <p style="margin-top:22px"><a class="btn" href="/licences">${esc(t('Licences'))} (${esc(t('beta'))}) ›</a></p>
+      <p style="font-size:14px;color:#a1a1aa">${esc(t('Earn your rally licence now: 75 short tests, Rookie to World, driven in the app (CAREER › LICENCE).'))}</p></div></div>
+  </div>`);
+}
+
 export function careerPage(env, now = Date.now(), on = true) {
   const R = rulesOut();
   const epoch = epochOf(env);
@@ -200,7 +214,7 @@ export function careerPage(env, now = Date.now(), on = true) {
 
   return shell(t('Career') + ' · ACR Daily', `${CSS}
   <div class="cw">
-  <nav class="csub"><a class="on" href="/career">${esc(t('Career'))}</a><a href="/career/licences">${esc(t('Licences'))} (${esc(t('beta'))})</a></nav>
+  <nav class="csub"><a class="on" href="/career">${esc(t('Career'))}</a><a href="/licences">${esc(t('Licences'))} (${esc(t('beta'))})</a></nav>
   <div class="chero"><div class="bg" style="background-image:url(${shot})"></div>
     <div class="txt"><div class="kick">${esc(t('Career'))} · ${esc(s.name)} · ${esc(kick)}</div>
       <h1>${esc(t('From Rookie to World'))}<span>${esc(t('Your own money · your own cars'))}</span></h1>

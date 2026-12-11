@@ -169,7 +169,7 @@ export function driverPage(sid, env, meta = {}) {
     var p=el('div','lp');
     if(L.next)add(p,F(${tq('Next: {0}, {1} of {2} tests with a medal')},L.next.name,L.next.medalled||0,L.next.total||0));
     else if(L.id)add(p,${tq('Every licence earned.')});
-    var g=el('a','btn ghost small',${tq('Licences')});g.href='/career/licences';
+    var g=el('a','btn ghost small',${tq('Licences')});g.href='/licences';
     add(b,t,w,el('span',null,''),p,g);w.style.marginRight='8px'}
 
   // ---- Twitch (src/twitchsubs.js): their channel, a subscriber's mark, and on my own page LINK / UNLINK

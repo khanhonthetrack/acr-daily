@@ -131,7 +131,7 @@ import { remixerPage } from './remixerpage.js';
 import { licencesApi } from './licences.js';
 import { careerApi, careerTick } from './career.js';
 import { licencesPage } from './licencespage.js';
-import { careerPage } from './careerpage.js';
+import { careerPage, careerSoonPage } from './careerpage.js';
 import { LICENCE_SHOTS } from './licenceshots.js';
 import { CAREER_ART } from './careerart.js';
 import { casualApi, casualPage, casualTick } from './casual.js';
@@ -1964,11 +1964,13 @@ async function route(req, env, ctx, L) {
       return new Response(Uint8Array.from(atob(pics[key]), (c) => c.charCodeAt(0)),
         { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=604800' } });
     }
-    if (path === '/career' || path === '/career/licences') {   // CAREER (src/careerpage.js) and its LICENCES (src/licences.js)
-      // (hidden for now, the user 7 Dec 2026: "its a hidden feature ... not reached from acrdaily.com page": no link to
-      // it anywhere on the site, and kept out of search engines)
+    if (path === '/career/licences') return Response.redirect(new URL('/licences' + url.search, url).toString(), 301);
+    if (path === '/career' || path === '/licences') {   // CAREER (src/careerpage.js: COMING SOON while it is closed) and
+      // LICENCES (src/licencespage.js, a page of its own since 11 Dec 2026: a beta) (hidden for now, the user 7 Dec 2026:
+      // "its a hidden feature ... not reached from acrdaily.com page": no link from the menu, kept out of search engines)
       const t0 = Date.now();
-      const r = html(inLang(L, () => (path === '/career' ? careerPage(env, t0, careerOn(env, t0)) : licencesPage(env))));
+      const r = html(inLang(L, () => (path === '/licences' ? licencesPage(env)
+        : careerOn(env, t0) ? careerPage(env, t0, true) : careerSoonPage(env))));
       r.headers.set('X-Robots-Tag', 'noindex, nofollow');
       return r;
     }

@@ -1,4 +1,4 @@
-// /career/licences (and /career): CAREER > LICENCES on the website (src/licences.js): the five licences, Rookie to
+// /licences (/career/licences goes there): LICENCES on the website, a page of its own (src/licences.js): the five licences, Rookie to
 // World, each test with what it teaches, its stage, car and conditions, its medal times, my best, and its board. Driven
 // in the app (the game's CAREER tab): the stage is made on the driver's PC. Hidden for now: linked from nowhere
 // (src/index.js).
@@ -145,9 +145,9 @@ const SHOT = { Wales: 'wales', Greece: 'greece', Alsace: 'alsace', Sweden: 'swed
 const HERO_ROAD = 'R5 L4 into R3 tightens 60 crest L5 R2 60 L1 long 100 R4 opens 140 L5 crest R4 80 L3 into R3 60 L2 80 R5 120';
 
 export function licencesPage(env) {
-  return shell(t('Licences') + ' · ' + t('Career') + ' · ACR Daily', `${CSS}
-  <div class="car"><nav class="csub"><a href="/career">${t('Career')}</a><a class="on" href="/career/licences">${t('Licences')} (${t('beta')})</a></nav><div class="lhero"><div class="bg"></div><div class="road">${mapSvg(HERO_ROAD, 760, 330, { faint: true, stroke: 9 })}</div>
-    <div class="txt"><div class="kick">${t('Career')}</div><h1>${t('Licences')}<i class="beta">${t('Beta')}</i><span>${t('Rookie to World')}</span></h1>
+  return shell(t('Licences') + ' · ACR Daily', `${CSS}
+  <div class="car"><div class="lhero"><div class="bg"></div><div class="road">${mapSvg(HERO_ROAD, 760, 330, { faint: true, stroke: 9 })}</div>
+    <div class="txt"><div class="kick">${t('Rally licences')}</div><h1>${t('Licences')}<i class="beta">${t('Beta')}</i><span>${t('Rookie to World')}</span></h1>
     <p>${t('Learn rallying one skill at a time. Each licence is a set of short stages, each with its own car and conditions and one thing to learn. A medal on every test, bronze or better, earns the licence and opens the next one; gold on every test, the gold licence.')}</p>
     <div class="steps"><div><b>5</b>${t('Licences')}</div><div><b>75</b>${t('Tests')}</div><div><b>5</b>${t('Countries')}</div><div><b>${t('A medal')}</b>${t('to pass')}</div></div>
     <p style="font-size:14px;color:#a1a1aa"><b style="color:#fff">${t('Beta:')}</b> ${t('the tests, their stages and the medal times may still change.')}</p>
