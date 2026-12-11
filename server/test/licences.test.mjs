@@ -15,6 +15,10 @@ const NOW = Date.UTC(2026, 11, 7, 12, 0);
 // each licence's gold times (s): short at first, longer as they get harder (the user, 7 Dec 2026)
 const GOLD_S = { rookie: [13, 28], club: [18, 36], national: [25, 48], continental: [40, 68], world: [50, 92] };
 
+// (the licences after Rookie are coming soon for now, LC.soon: these tests drive all five; the last test, them closed)
+const SOON = [...LC.soon];
+LC.soon.clear();
+
 test('five licences of fifteen tests: five countries, three each, every one its own road and words, longer as they go', () => {
   assert.deepEqual(LICENCES.map((l) => l.id), ['rookie', 'club', 'national', 'continental', 'world']);
   const all = LICENCES.flatMap((l) => l.tests);
@@ -191,4 +195,27 @@ test('a new remixer version: each test\'s stage made again and sent by the first
     'then the first of this version stays');
   o = (await w.call('GET', '/api/licences', { who: 1 })).data;
   assert.deepEqual(o.licences[0].tests[0].section, SECTION);
+});
+
+test('licences coming soon (LC.soon): shown without tests, closed, not driven; Rookie open', async () => {
+  for (const id of SOON) LC.soon.add(id);
+  try {
+    assert.deepEqual([...LC.soon], ['club', 'national', 'continental', 'world']);
+    const w = world();
+    const d = (await w.call('GET', '/api/licences', { who: 1 })).data;
+    const [rookie, club] = d.licences;
+    assert.equal(rookie.open, true);
+    assert.equal(rookie.tests.length, 15);
+    for (const l of d.licences.slice(1)) {
+      assert.equal(l.comingSoon, true, l.id);
+      assert.equal(l.open, false, l.id);
+      assert.deepEqual(l.tests, [], l.id);
+    }
+    assert.equal(club.total, 15);
+    assert.equal(testOf('club-01'), null);
+    assert.ok(testOf('rookie-01'));
+    assert.equal((await w.call('GET', '/api/licences/board', { query: '?test=club-01' })).status, 404);
+  } finally {
+    LC.soon.clear();
+  }
 });
