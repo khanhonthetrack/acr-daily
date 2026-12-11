@@ -3153,5 +3153,10 @@ export default {
  "one table for every class": "un'unica classifica per tutte le classi",
  "Several classes": "Più classi",
  "Pick the cars one by one": "Scegli le auto una per una",
- "Results split by class (each class its own places), as well as overall": "Risultati divisi per classe (ogni classe con le sue posizioni), oltre all'assoluta"
+ "Results split by class (each class its own places), as well as overall": "Risultati divisi per classe (ogni classe con le sue posizioni), oltre all'assoluta",
+ "Cockpit only": "Solo abitacolo",
+ "Camera": "Telecamera",
+ "Cockpit only (interior views only)": "Solo abitacolo (solo visuali interne)",
+ "this event requires cockpit camera: it needs ACR Daily {0} or newer": "questo evento richiede la telecamera abitacolo: serve ACR Daily {0} o successivo",
+ "cockpit camera verification required: keep the ACR Daily mod running and drive in cockpit view": "serve la verifica della telecamera abitacolo: tieni attiva la mod di ACR Daily e guida in visuale abitacolo"
 };

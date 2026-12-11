@@ -1099,7 +1099,7 @@ export function eventPage(id, env, meta = {}) {
     fact(e.status==='upcoming'?${tq('Opens')}:${tq('Opened')},when(e.opens));
     fact(e.status==='closed'?${tq('Closed')}:${tq('Closes')},when(e.closes)+(e.status==='open'?' ('+F(${tq('{0} left')},left(e.closes))+')':''));
     var r=$('rules');r.innerHTML='';var R=e.rules;
-    [R.damage?F(${tq('Damage {0}')},LEVEL[R.damageIntensity]):${tq('No damage')},F(${tq('Wear {0}')},LEVEL[R.wear]),F(${tq('Failures {0}')},LEVEL[R.failures]),R.respawn?${tq('Respawn on')}:${tq('No respawn')},F(${tq('Penalties {0}')},LEVEL[R.penalty]||R.penalty),${tq('Time stands still')}].concat(R.hardcore?[${tq('Hardcore Mode')}]:[]).concat(R.assists==='off'?[${tq('No driving aids')}]:[]).concat(R.retire?[F(${tq('DNF: slowest + {0} min')},R.retire)]:[]).concat(R.splits?[${tq('Live splits')}]:[]).forEach(function(x){r.appendChild(el('span','chip',x))});
+    [R.damage?F(${tq('Damage {0}')},LEVEL[R.damageIntensity]):${tq('No damage')},F(${tq('Wear {0}')},LEVEL[R.wear]),F(${tq('Failures {0}')},LEVEL[R.failures]),R.respawn?${tq('Respawn on')}:${tq('No respawn')},F(${tq('Penalties {0}')},LEVEL[R.penalty]||R.penalty),${tq('Time stands still')}].concat(R.hardcore?[${tq('Hardcore Mode')}]:[]).concat(R.assists==='off'?[${tq('No driving aids')}]:[]).concat(R.camera==='cockpit'?[${tq('Cockpit only')}]:[]).concat(R.retire?[F(${tq('DNF: slowest + {0} min')},R.retire)]:[]).concat(R.splits?[${tq('Live splits')}]:[]).forEach(function(x){r.appendChild(el('span','chip',x))});
     if(e.season&&e.season.power&&e.season.power.length)r.appendChild(el('span','chip',F(${tq('Power Stage: SS{0}')},e.stages.length)));
     if(e.hidden){var hn=hiddenNote(e.hidden);if(hn)r.appendChild(el('span','chip',${tq('Hidden until it ends')}));
       $('hidn').textContent=hn?hn+' '+(e.revealed?(e.me.staff&&!rk?${tq('You see the set-up: you run the championship.')}:${tq('You see the set-up: you made it, or have pressed DRIVE on it.')}):${tq('Drivers see the set-up when they press DRIVE in the app.')})+' '+revealWhen(e):'';
@@ -1419,7 +1419,7 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
       add(l,cb,x[1]);g.appendChild(l)});
     if(S.rules&&S.rules.splits)add(b,el('p','note',${tq('Live splits are on, so stage times are not hidden.')}));
     b.appendChild(g)}
-  function sel(label,key,values,names){var l=el('label');add(l,el('span',null,label));var s=el('select');values.forEach(function(v,i){opt(s,v,names?names[i]:LEVELS[v]||v,String(S.rules[key]))});
+  function sel(label,key,values,names){var l=el('label');add(l,el('span',null,label));var s=el('select');var cur=S.rules[key]!=null?String(S.rules[key]):String(values[0]);values.forEach(function(v,i){opt(s,v,names?names[i]:LEVELS[v]||v,cur)});
     s.onchange=function(){S.rules[key]=this.value==='true'?true:this.value==='false'?false:this.value;draw()};l.appendChild(s);return l}
   function rules(b){add(b,el('h3',null,${tq('Settings')}));var g=el('div','twocol');
     g.appendChild(sel(${tq("Hardcore Mode (the game's own)")},'hardcore',['false','true'],[${tq('Off')},${tq('On: damage, wear, failures and penalties at Realistic')}]));
@@ -1430,6 +1430,7 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     g.appendChild(sel(${tq('Manual respawn')},'respawn',['true','false'],[${tq('On')},${tq('Off (stuck = retire)')}]));
     if(!S.rules.hardcore)g.appendChild(sel(${tq('Penalties (cuts, respawns, jump starts...)')},'penalty',CAT.rules.penalty));
     g.appendChild(sel(${tq('Driving aids')},'assists',CAT.rules.assists||['any','off'],[${tq("Each driver's choice")},${tq('Off: no ABS or traction control (starting handbrake assist allowed)')}]));
+    g.appendChild(sel(${tq('Camera')},'camera',CAT.rules.camera||['any','cockpit'],[${tq("Each driver's choice")},${tq('Cockpit only (interior views only)')}]));
     // live splits on the stages, as the dailies' (off unless the admins turn it on: the user, 28 Nov 2026); they show the
     // others' times, so the stage times are not hidden then (src/leagues.js checkEvent)
     g.appendChild(sel(${tq('Live splits')},'splits',['false','true'],[${tq('Off')},${tq('On: each driver sees where they stand at every split')}]));

@@ -2649,5 +2649,18 @@
  "Your event": "Dein Event",
  "%s: P%d on SS%d · P%d in the class after it": "%s: P%d auf SS%d · P%d in der Klasse danach",
  "Whoever runs the event sees it, and everyone once it has closed.": "Wer das Event leitet, sieht ihn, und alle, sobald es geschlossen ist.",
- "FOR EVERYONE ONCE IT CLOSES": "FÜR ALLE NACH DEM ENDE"
+ "FOR EVERYONE ONCE IT CLOSES": "FÜR ALLE NACH DEM ENDE",
+ "Cockpit only: drive from an interior cockpit view with the ACR Daily mod running": "Nur Cockpit: aus einer Cockpit-Innenansicht fahren, mit laufendem ACR-Daily-Mod",
+ "%s: not counted, cockpit camera required (%s). Use an interior cockpit view with the ACR Daily mod running.": "%s: zählt nicht, Cockpitkamera Pflicht (%s). Nutze eine Cockpit-Innenansicht mit laufendem ACR-Daily-Mod.",
+ "COCKPIT CAMERA REQUIRED · WON'T COUNT": "COCKPITKAMERA PFLICHT · ZÄHLT NICHT",
+ "Camera": "Kamera",
+ "Any": "Beliebig",
+ "Cockpit only": "Nur Cockpit",
+ "cockpit camera": "Cockpitkamera",
+ "cockpit camera (mod required)": "Cockpitkamera (Mod nötig)",
+ "Dashboard": "Armaturenbrett",
+ "Cockpit": "Cockpit",
+ "External": "Außen",
+ "Mod off": "Mod aus",
+ "camera": "Kamera"
 }

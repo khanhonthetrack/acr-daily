@@ -3117,5 +3117,10 @@ export default {
  "one table for every class": "全クラスで 1 つの表",
  "Several classes": "複数のクラス",
  "Pick the cars one by one": "車を 1 台ずつ選ぶ",
- "Results split by class (each class its own places), as well as overall": "総合に加えて、クラス別の結果（クラスごとの順位）も出す"
+ "Results split by class (each class its own places), as well as overall": "総合に加えて、クラス別の結果（クラスごとの順位）も出す",
+ "Cockpit only": "コックピットのみ",
+ "Camera": "カメラ",
+ "Cockpit only (interior views only)": "コックピットのみ（車内視点のみ）",
+ "this event requires cockpit camera: it needs ACR Daily {0} or newer": "このイベントはコックピットカメラが必須です：ACR Daily {0} 以降が必要です",
+ "cockpit camera verification required: keep the ACR Daily mod running and drive in cockpit view": "コックピットカメラの確認が必要です：ACR Daily の MOD を動かしたまま、コックピット視点で走ってください"
 };

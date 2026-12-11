@@ -2595,5 +2595,18 @@
  "Your event": "あなたのイベント",
  "%s: P%d on SS%d · P%d in the class after it": "%s：P%d（SS%d）· その後クラス内 P%d",
  "Whoever runs the event sees it, and everyone once it has closed.": "主催者が読み、イベント終了後は全員が読めます。",
- "FOR EVERYONE ONCE IT CLOSES": "終了後に全員に公開"
+ "FOR EVERYONE ONCE IT CLOSES": "終了後に全員に公開",
+ "Cockpit only: drive from an interior cockpit view with the ACR Daily mod running": "コックピットのみ：ACR Daily の MOD を動かしたまま、車内のコックピット視点で走ってください",
+ "%s: not counted, cockpit camera required (%s). Use an interior cockpit view with the ACR Daily mod running.": "%s：記録されません。コックピットカメラが必要です（%s）。ACR Daily の MOD を動かしたまま、車内のコックピット視点を使ってください。",
+ "COCKPIT CAMERA REQUIRED · WON'T COUNT": "コックピットカメラ必須 · 記録されません",
+ "Camera": "カメラ",
+ "Any": "自由",
+ "Cockpit only": "コックピットのみ",
+ "cockpit camera": "コックピットカメラ",
+ "cockpit camera (mod required)": "コックピットカメラ（MOD が必要）",
+ "Dashboard": "ダッシュボード",
+ "Cockpit": "コックピット",
+ "External": "外部",
+ "Mod off": "MOD オフ",
+ "camera": "カメラ"
 }

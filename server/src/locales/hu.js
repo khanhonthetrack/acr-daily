@@ -3117,5 +3117,10 @@ export default {
  "one table for every class": "egy táblázat minden kategóriának",
  "Several classes": "Több kategória",
  "Pick the cars one by one": "Autók egyenkénti kiválasztása",
- "Results split by class (each class its own places), as well as overall": "Eredmények kategóriánként is (minden kategória saját helyezésekkel), az abszolút mellett"
+ "Results split by class (each class its own places), as well as overall": "Eredmények kategóriánként is (minden kategória saját helyezésekkel), az abszolút mellett",
+ "Cockpit only": "Csak pilótafülke",
+ "Camera": "Kamera",
+ "Cockpit only (interior views only)": "Csak pilótafülke (csak belső nézetek)",
+ "this event requires cockpit camera: it needs ACR Daily {0} or newer": "ehhez az eseményhez pilótafülke-kamera kell: ACR Daily {0} vagy újabb szükséges",
+ "cockpit camera verification required: keep the ACR Daily mod running and drive in cockpit view": "pilótafülke-kamera ellenőrzése szükséges: hagyd futni az ACR Daily modot, és pilótafülke-nézetből vezess"
 };

@@ -231,3 +231,18 @@ test('exact cars (#119: "RWD without the Audi"): only the cars picked; one table
   assert.deepEqual(ev.groups.filter((g) => g.kind === 'class').map((g) => g.name), ['H1', 'Rally4']);
   assert.equal(ev.standings.find((r) => r.steamId === CAT).stages[0].clsPos, 1, 'P1 in Rally4 on SS1');
 });
+
+test('a cockpit-only event (PR #102): an app that can\'t check the camera is kept out; a stage needs the check', async () => {
+  const { env, db, id } = world();
+  db.prepare(`UPDATE league_events SET rules = '{"camera":"cockpit"}' WHERE id = ?`).run(id);
+  const as = async (ua, path, body) => {
+    const url = new URL('https://acrdaily.com' + path);
+    const req = new Request(url, { method: 'POST', headers: { 'User-Agent': `ACR-Daily/${ua} public` }, body: JSON.stringify(body) });
+    const res = await leaguesApi(req, env, url.pathname, url, { steam_id: BEN, name: 'x' }, true, NOW);
+    return { status: res.status, body: await res.json() };
+  };
+  assert.equal((await as('0.2.12', `/api/events/${id}/start`, { car: 'Skoda Fabia RS Rally2', at: NOW - 600000 })).status, 426);
+  assert.equal((await as('0.2.13', `/api/events/${id}/start`, { car: 'Skoda Fabia RS Rally2', at: NOW - 600000 })).status, 200);
+  assert.equal((await as('0.2.13', `/api/events/${id}/stage`, { no: 0, timeMs: 250000, penaltyMs: 0 })).status, 422);
+  assert.equal((await as('0.2.13', `/api/events/${id}/stage`, { no: 0, timeMs: 250000, penaltyMs: 0, cameraChecked: true })).status, 200);
+});

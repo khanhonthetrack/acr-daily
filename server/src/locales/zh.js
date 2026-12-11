@@ -3117,5 +3117,10 @@ export default {
  "one table for every class": "所有组别一张表",
  "Several classes": "多个组别",
  "Pick the cars one by one": "逐一选择赛车",
- "Results split by class (each class its own places), as well as overall": "按组别分开的成绩（各组别有自己的名次），以及总成绩"
+ "Results split by class (each class its own places), as well as overall": "按组别分开的成绩（各组别有自己的名次），以及总成绩",
+ "Cockpit only": "仅限驾驶舱",
+ "Camera": "视角",
+ "Cockpit only (interior views only)": "仅限驾驶舱（只允许车内视角）",
+ "this event requires cockpit camera: it needs ACR Daily {0} or newer": "本赛事要求驾驶舱视角：需要 ACR Daily {0} 或更新版本",
+ "cockpit camera verification required: keep the ACR Daily mod running and drive in cockpit view": "需要验证驾驶舱视角：请保持 ACR Daily 模组运行，并使用驾驶舱视角驾驶"
 };

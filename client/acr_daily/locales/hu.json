@@ -2595,5 +2595,18 @@
  "Your event": "Az eseményed",
  "%s: P%d on SS%d · P%d in the class after it": "%s: P%d az SS%d-n · P%d a kategóriában utána",
  "Whoever runs the event sees it, and everyone once it has closed.": "A szervező látja, a lezárás után pedig mindenki.",
- "FOR EVERYONE ONCE IT CLOSES": "MINDENKINEK A LEZÁRÁS UTÁN"
+ "FOR EVERYONE ONCE IT CLOSES": "MINDENKINEK A LEZÁRÁS UTÁN",
+ "Cockpit only: drive from an interior cockpit view with the ACR Daily mod running": "Csak pilótafülke: belső pilótafülke-nézetből vezess, futó ACR Daily moddal",
+ "%s: not counted, cockpit camera required (%s). Use an interior cockpit view with the ACR Daily mod running.": "%s: nem számít, pilótafülke-kamera kötelező (%s). Használj belső pilótafülke-nézetet, futó ACR Daily moddal.",
+ "COCKPIT CAMERA REQUIRED · WON'T COUNT": "PILÓTAFÜLKE-KAMERA KÖTELEZŐ · NEM SZÁMÍT",
+ "Camera": "Kamera",
+ "Any": "Bármelyik",
+ "Cockpit only": "Csak pilótafülke",
+ "cockpit camera": "pilótafülke-kamera",
+ "cockpit camera (mod required)": "pilótafülke-kamera (mod szükséges)",
+ "Dashboard": "Műszerfal",
+ "Cockpit": "Pilótafülke",
+ "External": "Külső",
+ "Mod off": "Mod kikapcsolva",
+ "camera": "kamera"
 }

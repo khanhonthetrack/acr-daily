@@ -3153,5 +3153,10 @@ export default {
  "one table for every class": "uma só tabela para todas as classes",
  "Several classes": "Várias classes",
  "Pick the cars one by one": "Escolher os carros um a um",
- "Results split by class (each class its own places), as well as overall": "Resultados por classe (cada classe com as suas posições), além da geral"
+ "Results split by class (each class its own places), as well as overall": "Resultados por classe (cada classe com as suas posições), além da geral",
+ "Cockpit only": "Só cockpit",
+ "Camera": "Câmara",
+ "Cockpit only (interior views only)": "Só cockpit (só vistas interiores)",
+ "this event requires cockpit camera: it needs ACR Daily {0} or newer": "este evento exige câmara de cockpit: precisa do ACR Daily {0} ou mais recente",
+ "cockpit camera verification required: keep the ACR Daily mod running and drive in cockpit view": "é preciso verificar a câmara de cockpit: mantém o mod do ACR Daily a correr e conduz em vista de cockpit"
 };

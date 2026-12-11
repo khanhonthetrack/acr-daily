@@ -124,6 +124,8 @@ export const API_MESSAGES = [
   "The length is in hours, from 0.25 to 72 (e.g. `2` or `1.5`).",
   "reading the bot's application: Discord answered {0}",
   "no website address set",
+  "this event requires cockpit camera: it needs ACR Daily {0} or newer",
+  "cockpit camera verification required: keep the ACR Daily mod running and drive in cockpit view",
   "only a league stage's comment can be open to everyone",
   "no comment of yours there",
   "mode: {0}",
