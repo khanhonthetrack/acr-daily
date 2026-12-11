@@ -548,6 +548,40 @@ class Api:
         """My position on my go's stage, for the website's live map ({challengeId, x, z, progress, totalMs, ...})."""
         return self._req('POST', '/api/hardcore/live', body, auth=True, timeout=6)
 
+    # ---------------------------------------------------------------- CAREER > LICENCES (server src/licences.js)
+    def licences(self):
+        """{licences: [{id, name, about, open, earned, passed, golds, total, tests: [the test's stage (ch) with its
+        title, focus, objective, learn, medals, me]}], remixer}."""
+        return self._req('GET', '/api/licences', auth=True, timeout=8)
+
+    def licences_board(self, test):
+        """{test, medals, entries: [{rank, steamId, name, totalMs, gapMs, medal, runs...}], drivers}."""
+        return self._req('GET', '/api/licences/board?test=' + str(test), auth=True, timeout=8)
+
+    def licences_route(self, test, route, length_m, section=None):
+        """The test's stage as made here: its centre line, length and timed section [from, to] (m along it; the first
+        app's stays). -> {lengthM, section}."""
+        return self._req('POST', '/api/licences/route', {'test': test, 'route': route, 'lengthM': length_m, 'section': section},
+                         auth=True, timeout=15)
+
+    def licences_run(self, result):
+        return self._req('POST', '/api/licences/runs', dict(result, appVersion=__version__), auth=True, timeout=15)
+
+    # ---------------------------------------------------------------- CAREER (server src/career.js)
+    def career(self):
+        """A driver's career: {season, rules, started, me, round, calendar, standings, cars, dealer, deals, jobs, money,
+        news, history, legends} (server career.js careerOverview)."""
+        return self._req('GET', '/api/career', auth=True, timeout=10)
+
+    def career_standings(self, champ):
+        """A championship's standings: {champ, name, season, rounds, standings}."""
+        return self._req('GET', '/api/career/standings?champ=' + str(champ), auth=True, timeout=10)
+
+    def career_post(self, what, body=None):
+        """POST /api/career/<what> (start, champ, settings, car/buy|used|rent|sell|return|select|repair, sign, decline,
+        release, retire): the career as it is after it."""
+        return self._req('POST', '/api/career/' + what, body or {}, auth=True, timeout=15)
+
     # ---------------------------------------------------------------- CASUAL (server src/casual.js)
     def casual(self):
         """Open lobbies and mine: {'on', 'lobbies', 'lobby'}."""
@@ -662,6 +696,12 @@ class Api:
     def league_stage(self, event_id, body):
         return self._req('POST', '/api/events/%d/stage' % int(event_id), body, auth=True)
 
+    def league_repairs(self, event_id, no, seconds):
+        """The repairs at the service park before stage `no` (0 = SS1), `seconds` of the game's repair time, paid from the
+        team's credits (a season with a team budget: server src/teambudget.js): {charged, budget}."""
+        return self._req('POST', '/api/events/%d/repairs' % int(event_id), {'no': int(no), 'seconds': int(seconds)},
+                         auth=True)
+
     # ---------------------------------------------------------------- live rallies (server src/liverallies.js)
 
     def live_rallies(self):
@@ -753,8 +793,10 @@ class Api:
         except ApiError:
             return None
 
-    def league_dnf(self, event_id, no, reason, damage=None, car_state=None):
+    def league_dnf(self, event_id, no, reason, damage=None, car_state=None, wreck=None):
         body = {'no': no, 'reason': reason}
+        if isinstance(wreck, dict):                  # (a CAREER car's worst on the stage: server careerhooks.js careerDnf)
+            body['wreck'] = wreck
         if isinstance(damage, dict):                 # (the car where it ended: kept for a DNF the stewards take back)
             body['damage'] = damage
         if isinstance(car_state, str):               # (all of it: leagues.pack_car)

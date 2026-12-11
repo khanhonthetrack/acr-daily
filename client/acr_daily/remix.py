@@ -39,6 +39,9 @@ from . import settings
 VERSIONS = {
     '0.4.3': {'url': 'https://github.com/vale981/acr-remixer/releases/download/v0.4.3/acr-remixer.exe',
               'size': 57019904, 'sha256': '9ee809c4856ff2ad91e954e271dedbcc1432e0cf19f826fc5441317cab0ace15'},
+    # (roads written as pace notes, --pacenotes: CAREER > LICENCES' tests, licences.py)
+    '0.4.5': {'url': 'https://github.com/vale981/acr-remixer/releases/download/v0.4.5/acr-remixer.exe',
+              'size': 64620544, 'sha256': 'd97d8a1fdaf1ed4f3c35483f8b3983ea46b9d4c666164d81b98ae6024cb1d9e7'},
 }
 CREDIT = 'ACR Remixer by hiro98 (vale981) and contributors, GPL-3.0-or-later: github.com/vale981/acr-remixer'
 SETTING = 'remix'                         # (settings.json's, before 3 Dec 2026: read once into STATE, never written)
@@ -47,6 +50,11 @@ OFFSET_RE = re.compile(r'placed at offset \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) m'
 PROGRESS_RE = re.compile(r'^@progress ([\d.]+) (.*)$')
 NO_WINDOW = 0x08000000 if os.name == 'nt' else 0
 KEEP = 3                                  # remixed stages kept in the game at most (plus what's being set up)
+# A licence test's stages (SGN...: roads written as pace notes, licences.py) are kept apart: up to a licence's fifteen
+# (BUILD ALL puts a whole licence in at once, so its tests are driven with no restart in between), never pushing out
+# REMIX's stages, nor pushed out by them.
+LC_KEEP = 15
+LC_PREFIX = 'SGN'
 
 
 class RemixError(Exception):
@@ -215,8 +223,7 @@ def build(remix, game, cmd, progress=None):
     out = os.path.join(work_dir(), 'out')
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out, exist_ok=True)
-    lines = _run(cmd, ['build', '--level', remix['level'], '--length', str(int(remix['length'])), '--seed',
-                       str(int(remix['seed'])), '--paks', paks(game), '--out', out], progress)
+    lines = _run(cmd, build_args(remix) + ['--paks', paks(game), '--out', out], progress)
     off = next((OFFSET_RE.search(x) for x in lines if OFFSET_RE.search(x)), None)
     made = [d for d in glob.glob(os.path.join(out, '*')) if glob.glob(os.path.join(d, container(name) + '.utoc'))]
     if not made or off is None:
@@ -228,6 +235,14 @@ def build(remix, game, cmd, progress=None):
         json.dump({'offset': [float(off.group(i)) for i in (1, 2, 3)], 'log': lines[-60:]}, f)
     shutil.rmtree(out, ignore_errors=True)
     return dst
+
+
+def build_args(remix):
+    """The remixer's build for a stage: three numbers (level, seed, length: REMIX, an event's remixed stage) or a road
+    written as pace notes between the level's start and finish (notes: a licence test, licences.py; remixer 0.4.5 on)."""
+    if remix.get('notes'):
+        return ['build', '--level', remix['level'], '--pacenotes', ' '.join(str(remix['notes']).split())]
+    return ['build', '--level', remix['level'], '--length', str(int(remix['length'])), '--seed', str(int(remix['seed']))]
 
 
 def display(name):
@@ -254,6 +269,23 @@ def route(name):
     if len(pts) < 10:
         raise RemixError('build', 'the stage %s has no route' % name)
     return pts, float(lay.get('length_m') or 0)
+
+
+def section(name):
+    """A pace-notes stage's timed section: where its road written as notes starts and ends along the centre line (m),
+    the build's layout's connector piece (between the level's own start and finish pieces: the run-up and the run-out).
+    -> [from, to], or None (no build, or no connector in it)."""
+    d = built(name)
+    if not d:
+        return None
+    try:
+        with open(os.path.join(d, 'layout.json'), encoding='utf-8') as f:
+            pieces = json.load(f).get('pieces') or []
+        c = [p for p in pieces if isinstance(p, dict) and p.get('kind') == 'connector']
+        a, b = float(c[0]['s_start']), float(c[-1]['s_end'])
+    except (OSError, ValueError, TypeError, KeyError, IndexError):
+        return None
+    return [round(a, 1), round(b, 1)] if b > a else None
 
 
 def _state():
@@ -293,7 +325,7 @@ def mark_installed(name, when=None):
     _put(st)
 
 
-def install(name, game, cmd, keep=()):
+def install(name, game, cmd, keep=(), relist_after=True):
     """The made stage into the game (the game closed), with the remixer's own install; the stages this app put there
     before (an earlier day's) taken out, all but `keep`; then ACR DAILY's one list for every set made again. Raises
     RemixError."""
@@ -308,7 +340,7 @@ def install(name, game, cmd, keep=()):
     # is ~1 GB, and taken out its build goes too)
     at = st.get('at') or {}
     older = sorted((x for x in st['installed'] if x != name and x not in keep), key=lambda x: at.get(x, 0), reverse=True)
-    gone = older[KEEP - 1:] if KEEP > 1 else older
+    gone = _gone(name, older)
     for old in gone:
         try:
             _run(cmd, ['uninstall', '--stage', old, '--paks', paks(game)])
@@ -324,7 +356,18 @@ def install(name, game, cmd, keep=()):
     st['at'] = {k: v for k, v in (st.get('at') or {}).items() if k in st['installed']}
     st['at'][name] = time.time()
     _put(st)
-    relist(game)
+    if relist_after:
+        relist(game)
+
+
+def _gone(name, older):
+    """The stages to take out as `name` goes in: past KEEP of REMIX's, past LC_KEEP of the licences' (each kind
+    counted on its own, `name` counted with its own kind). older: newest first."""
+    lc = str(name).startswith(LC_PREFIX)
+    lcs = [x for x in older if x.startswith(LC_PREFIX)]
+    rest = [x for x in older if not x.startswith(LC_PREFIX)]
+    lim_rest, lim_lc = KEEP - (0 if lc else 1), LC_KEEP - (1 if lc else 0)
+    return rest[max(lim_rest, 0):] + lcs[max(lim_lc, 0):]
 
 
 def remove(game, cmd, name=None):

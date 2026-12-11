@@ -1,0 +1,75 @@
+// The client's CAREER fixtures (client/tests/fixtures/career/*.json): real GET /api/career payloads from a played round.
+// node test/career-fixtures.mjs ../client/tests/fixtures/career
+import fs from 'node:fs';
+import { leaguesApi } from '../src/leaguesapi.js';
+import { careerApi, careerTick, makeSeason } from '../src/career.js';
+import { CAREER, seasonAt } from '../src/careerdata.js';
+import { MENU_NAMES } from '../src/stages.js';
+import { LICENCES, testId } from '../src/licences.js';
+import { fakeD1, sid } from './faked1.mjs';
+const H = 3600000, DAY = 24 * H;
+const NOW = CAREER.epoch + DAY + 12 * H;
+const RALLY_OF = { Alsace: 'Alsace', Greece: 'Greece', MonteCarlo: 'Monte Carlo', Weles: 'Wales', Sweden: 'Sweden' };
+const ROUTES = Object.entries(MENU_NAMES).map(([id, name]) => ({ track: `${RALLY_OF[id.match(/^[A-Z][a-z]+(?:Carlo)?/)[0]]} ${name}`, stage_id: id, length: 6000 }));
+const D = [1, 2, 3, 4, 5].map((n) => sid(n));
+const NAMES = Object.fromEntries(D.map((s, i) => [s, `Driver ${i + 1}`]));
+const f = fakeD1();
+for (const r of ROUTES) f.db.prepare('INSERT INTO routes (track, points, length, updated, stage_id) VALUES (?, \'[]\', ?, 0, ?)').run(r.track, r.length, r.stage_id);
+for (const [s, n] of Object.entries(NAMES)) f.db.prepare('INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)').run(s, n);
+// (the Rookie licence, a medal on each test: a career starts with it; D[0] has 14 of 15 before the start)
+const rookie = LICENCES.find((l) => l.id === 'rookie');
+const medal = (s, tests) => { for (const t of tests) f.db.prepare('INSERT OR REPLACE INTO lc_runs (test, steam_id, total_ms, at) VALUES (?, ?, ?, 0)').run(testId(rookie, t), s, Math.round(t.gold * 1.2)); };
+for (const s of D.slice(1)) medal(s, rookie.tests);
+medal(D[0], rookie.tests.slice(0, 14));
+const env = f.env;
+const UA = { 'User-Agent': 'ACR-Daily/0.2.12 public' };
+async function call(api, who, path, body, now) {
+  const url = new URL(`https://acrdaily.com${path}`);
+  const req = new Request(url, body ? { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json', ...UA } } : { headers: UA });
+  const res = api === 'c'
+    ? await careerApi(req, env, url.pathname, url, who ? { steam_id: who, name: NAMES[who] } : null, true, now, { json: (o, status = 200) => Response.json(o, { status }), err: (e, status = 400) => Response.json({ error: e }, { status }) })
+    : await leaguesApi(req, env, url.pathname, url, who ? { steam_id: who, name: NAMES[who] } : null, true, now);
+  const b = await res.json();
+  if (res.status >= 300) throw new Error(path + ' ' + JSON.stringify(b));
+  return b;
+}
+const out = process.argv[2];
+fs.mkdirSync(out, { recursive: true });
+const save = (n, o) => fs.writeFileSync(`${out}/${n}.json`, JSON.stringify(o, null, 1));
+await makeSeason(env, seasonAt(NOW), NOW);
+save('none', await call('c', D[0], '/api/career', null, NOW));
+medal(D[0], rookie.tests);
+let o = await call('c', D[0], '/api/career/start', { side: 'modern' }, NOW);
+save('started', o);
+o = await call('c', D[0], '/api/career/car/buy', { car: 'Peugeot208Rally4' }, NOW);
+const offer = o.deals.sponsorOffers[0];
+if (offer) o = await call('c', D[0], '/api/career/sign', { kind: 'sponsor', key: offer.key }, NOW);
+const ev = f.db.prepare("SELECT r.*, e.stages, e.closes FROM career_rounds r JOIN league_events e ON e.id = r.event_id WHERE r.champ = 'rookie-m' AND r.no = 1").get();
+const n = JSON.parse(ev.stages).length;
+for (const [i, s] of D.entries()) {
+  if (i) { await call('c', s, '/api/career/start', { side: 'modern' }, NOW); await call('c', s, '/api/career/car/rent', { car: 'Peugeot208Rally4' }, NOW); }
+  await call('l', s, `/api/events/${ev.event_id}/start`, { car: 'Peugeot 208 Rally4', at: NOW }, NOW);
+  for (let k = 0; k < n; k++) {
+    if (k) await call('l', s, `/api/events/${ev.event_id}/begin`, { no: k, at: NOW + k }, NOW);
+    if (i === 4 && k === 1) { await call('l', s, `/api/events/${ev.event_id}/dnf`, { no: k, reason: 'crashed', damage: { Engine: 0 } }, NOW); break; }
+    await call('l', s, `/api/events/${ev.event_id}/stage`, { no: k, timeMs: 300000 + i * 4000 + k * 1000, penaltyMs: 0, damage: { Engine: 70 - i * 5, Radiator: 85 } }, NOW);
+  }
+}
+// (the auction house: D[1] puts its car up, no reserve, and D[0] buys it at the opening bid; the house's lots of the week)
+const used = await call('c', D[1], '/api/career/car/buy', { car: 'MiniCooperS1275' }, NOW);
+const mini = used.cars.find((c) => c.car === 'MiniCooperS1275');
+f.db.prepare('UPDATE career_cars SET condition = ?, rounds = 3 WHERE id = ?').run(JSON.stringify({ Engine: 41, GearBox: 77 }), mini.id);
+await call('c', D[1], '/api/career/auction/list', { id: mini.id, hours: 72, reserve: 0 }, NOW);
+await careerTick(env, NOW + 1);
+const q0 = f.count.queries;
+save('driving', await call('c', D[0], '/api/career', null, NOW + H));
+console.error('GET /api/career, a driver mid-rally:', f.count.queries - q0, 'D1 queries');
+const lot = JSON.parse(fs.readFileSync(`${out}/driving.json`)).auction.lots.find((l) => !l.house);
+if (lot) await call('c', D[0], '/api/career/auction/bid', { id: lot.id, amount: lot.next }, NOW + H);
+save('events', (await call('l', D[0], '/api/me/events', null, NOW + H)).events.filter((e) => e.career).slice(0, 1));
+const after = ev.closes + H;
+await careerTick(env, after);
+for (let k = 0; k < 2; k++) await careerTick(env, after);   // (the off week's side events: one kind a run)
+const mid = await call('c', D[0], '/api/career', null, after);
+save('settled', mid);
+save('standings', await call('c', D[0], `/api/career/standings?champ=${mid.me.champ}`, null, after));

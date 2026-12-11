@@ -54,6 +54,8 @@ import { badWord } from './wordfilter.js';
 import { clash, giveManyWhenStmts } from './credits.js';
 import { awardStmt, itemOf } from './shop.js';
 import { notesOf, notesToken } from './copilot.js';
+import { friendlyBars } from './careerhooks.js';
+import { friendlyRoundStmt } from './careersides.js';
 
 const MIN = 60000, HOUR = 3600000, WEEK = 7 * 24 * HOUR;
 const MONDAY = Date.UTC(1970, 0, 5);          // (a Monday: the weeks start on Mondays, 00:00 UTC, as the time trial's)
@@ -430,6 +432,8 @@ export async function publish(env, s, starts, now, rand = Math.random) {
     // (a mystery car: everyone's sign-up gets it, the car their DRIVE and the lists show from now on)
     ...(s.mystery ? [env.DB.prepare(`UPDATE live_signups SET car = (SELECT car FROM league_events WHERE league_id = ?1 AND opens = ?2 AND only_ids IS NOT NULL ORDER BY id LIMIT 1)
       WHERE series = ?3 AND starts = ?2`).bind(s.holder, starts, s.key)] : []),
+    // (a CAREER Weekend Friendly: its rally a career event, src/careersides.js)
+    ...(isCustom(s) && s.spec.career ? [friendlyRoundStmt(env, s.spec.career, evId, s.holder, starts, now)] : []),
   ]);
   return ((await sessionRow(env, s.key, starts)) || {}).event_id ?? null;
 }
@@ -1196,6 +1200,15 @@ async function customAction(env, s, starts, me, action, b, now) {
     if (!s.public && !s.champ && !row && sid !== s.owner && normCode(b.code) !== s.code) return { error: 'a private event: its code, please', status: 403 };
     if (s.champ && !row) {                             // (a championship's live round: as driving its other events)
       const why = await champBars(env, s.champ.leagueId, sid);
+      if (why) return { error: why, status: 403 };
+    }
+    if (s.spec && s.spec.career) {                     // (a CAREER Weekend Friendly: src/careersides.js)
+      const c = s.spec.career;
+      const pair = await env.DB.prepare(`SELECT id, starts FROM custom_events WHERE league_id = ? AND id <> ? AND cancelled = 0
+        AND json_extract(spec, '$.career.season') = ? AND json_extract(spec, '$.career.week') = ?`)
+        .bind(s.champ ? s.champ.leagueId : '', s.id, c.season, c.week).first();
+      const asked = (carByName(b.car) || CARS.find((x) => x.id === b.car) || {}).name || null;
+      const why = await friendlyBars(env, c, sid, b.role === 'codriver' ? null : asked, pair ? { series: `cu${pair.id}`, starts: pair.starts } : null);
       if (why) return { error: why, status: 403 };
     }
     const role = s.crew && b.role === 'codriver' ? 'codriver' : 'driver';

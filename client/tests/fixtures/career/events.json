@@ -1,0 +1,224 @@
+[
+ {
+  "id": 1,
+  "leagueId": "nnd4av5x",
+  "seasonId": 1,
+  "name": "Rally 1 · Monte Carlo",
+  "rally": "Monte Carlo",
+  "surface": "Tarmac",
+  "car": null,
+  "carClass": "Rally4",
+  "cars": [
+   {
+    "name": "Peugeot 208 Rally4",
+    "id": "Peugeot208Rally4",
+    "cls": "Rally4",
+    "telemetry": "Peugeot 208 Rally4",
+    "aliases": [
+     "Peugeot 208 Rally4"
+    ]
+   }
+  ],
+  "rules": {
+   "penalty": "realistic",
+   "respawn": false,
+   "damage": true,
+   "damageIntensity": "realistic",
+   "wear": "realistic",
+   "failures": "realistic",
+   "hardcore": true,
+   "assists": "any"
+  },
+  "stages": [
+   {
+    "no": 1,
+    "day": 1,
+    "service": true,
+    "track": "Monte Carlo Sommet de Turini",
+    "stageId": "MonteCarloS1BolleneCut3Reverse",
+    "name": "Sommet de Turini",
+    "lengthM": 6000,
+    "rally": "Monte Carlo",
+    "surface": "Tarmac",
+    "weather": "HeavyCloud",
+    "weatherLabel": "Clouds",
+    "weatherGame": "WT_HEAVY_CLOUDS",
+    "time": "08:30",
+    "startSeconds": 30600
+   },
+   {
+    "no": 2,
+    "day": 1,
+    "service": false,
+    "track": "Monte Carlo La Bollène-Vésubie - Turini",
+    "stageId": "MonteCarloS1BolleneCut1Forward",
+    "name": "La Bollène-Vésubie - Turini",
+    "lengthM": 6000,
+    "rally": "Monte Carlo",
+    "surface": "Tarmac",
+    "weather": "HeavyCloud",
+    "weatherLabel": "Clouds",
+    "weatherGame": "WT_HEAVY_CLOUDS",
+    "time": "09:25",
+    "startSeconds": 33900
+   },
+   {
+    "no": 3,
+    "day": 1,
+    "service": false,
+    "track": "Monte Carlo Turini - Peïra Cava",
+    "stageId": "MonteCarloS1BolleneCut2Forward",
+    "name": "Turini - Peïra Cava",
+    "lengthM": 6000,
+    "rally": "Monte Carlo",
+    "surface": "Tarmac",
+    "weather": "LightCloud",
+    "weatherLabel": "Light clouds",
+    "weatherGame": "WT_LIGHT_CLOUDS",
+    "time": "10:20",
+    "startSeconds": 37200
+   },
+   {
+    "no": 4,
+    "day": 1,
+    "service": false,
+    "track": "Monte Carlo Peïra Cava - Turini",
+    "stageId": "MonteCarloS1BolleneCut2Reverse",
+    "name": "Peïra Cava - Turini",
+    "lengthM": 6000,
+    "rally": "Monte Carlo",
+    "surface": "Tarmac",
+    "weather": "LightSnow",
+    "weatherLabel": "Light snow",
+    "weatherGame": "WT_LIGHT_SNOW",
+    "time": "11:15",
+    "startSeconds": 40500
+   },
+   {
+    "no": 5,
+    "day": 1,
+    "service": true,
+    "track": "Monte Carlo Sommet de Turini",
+    "stageId": "MonteCarloS1BolleneCut3Reverse",
+    "name": "Sommet de Turini",
+    "lengthM": 6000,
+    "rally": "Monte Carlo",
+    "surface": "Tarmac",
+    "weather": "Clear",
+    "weatherLabel": "Clear",
+    "weatherGame": "WT_CLEAR",
+    "time": "12:40",
+    "startSeconds": 45600
+   },
+   {
+    "no": 6,
+    "day": 1,
+    "service": false,
+    "track": "Monte Carlo La Bollène-Vésubie - Turini",
+    "stageId": "MonteCarloS1BolleneCut1Forward",
+    "name": "La Bollène-Vésubie - Turini",
+    "lengthM": 6000,
+    "rally": "Monte Carlo",
+    "surface": "Tarmac",
+    "weather": "HeavyCloud",
+    "weatherLabel": "Clouds",
+    "weatherGame": "WT_HEAVY_CLOUDS",
+    "time": "13:35",
+    "startSeconds": 48900
+   },
+   {
+    "no": 7,
+    "day": 1,
+    "service": false,
+    "track": "Monte Carlo Turini - Peïra Cava",
+    "stageId": "MonteCarloS1BolleneCut2Forward",
+    "name": "Turini - Peïra Cava",
+    "lengthM": 6000,
+    "rally": "Monte Carlo",
+    "surface": "Tarmac",
+    "weather": "LightCloud",
+    "weatherLabel": "Light clouds",
+    "weatherGame": "WT_LIGHT_CLOUDS",
+    "time": "14:30",
+    "startSeconds": 52200
+   },
+   {
+    "no": 8,
+    "day": 1,
+    "service": false,
+    "track": "Monte Carlo Peïra Cava - Turini",
+    "stageId": "MonteCarloS1BolleneCut2Reverse",
+    "name": "Peïra Cava - Turini",
+    "lengthM": 6000,
+    "rally": "Monte Carlo",
+    "surface": "Tarmac",
+    "weather": "LightRain",
+    "weatherLabel": "Light rain",
+    "weatherGame": "WT_LIGHT_RAIN",
+    "time": "15:25",
+    "startSeconds": 55500
+   }
+  ],
+  "days": 1,
+  "lengthM": 48000,
+  "opens": 1796601600000,
+  "closes": 1797811200000,
+  "status": "open",
+  "hidden": {
+   "weather": true,
+   "times": false,
+   "stages": true
+  },
+  "revealed": true,
+  "league": "Junior Rally Cup",
+  "kind": "league",
+  "drivers": 5,
+  "leagueBanner": null,
+  "entry": {
+   "car": "Peugeot 208 Rally4",
+   "status": "finished",
+   "reason": "",
+   "done": 8,
+   "totalMs": 2428000,
+   "started": 1796731200000,
+   "damage": {
+    "no": 7,
+    "parts": {
+     "Engine": 70,
+     "Radiator": 85
+    }
+   },
+   "carState": null
+  },
+  "budget": {
+   "kind": "career",
+   "team": null,
+   "balance": 9500,
+   "money": 7800,
+   "teamLeft": 0,
+   "fee": 1200,
+   "perMin": 50,
+   "minutes": 60,
+   "paid": true,
+   "canEnter": true,
+   "why": null
+  },
+  "career": {
+   "carId": "Peugeot208Rally4",
+   "car": "Peugeot 208 Rally4",
+   "careerCarId": 1,
+   "condition": {
+    "Engine": 70,
+    "Radiator": 85
+   },
+   "crew": "privateer",
+   "insured": false,
+   "sanctioned": false,
+   "side": null,
+   "champ": "rookie-m",
+   "no": 1,
+   "finale": false,
+   "stagesAtLeast": 4
+  }
+ }
+]

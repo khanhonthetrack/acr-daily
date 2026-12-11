@@ -1,0 +1,552 @@
+"""CAREER > LICENCES (server src/licences.js; the user, 7 Dec 2026): five licences, Rookie to World, each a set of short
+tests, every test one thing to learn with its own car, conditions and a short stage made for it: a road written as pace
+notes, which ACR Remixer (remix.py, from 0.4.5: build --pacenotes) makes on this PC between the start and the finish of
+one of the game's stages. The same notes make the same stage on every PC.
+
+DRIVE on a test (the in-game CAREER tab, ig_career.py):
+  1. ACR Remixer (fetched once, remix.fetch) makes the test's stage in the app's folder (a minute or two; the game may
+     run), the first time only;
+  2. its centre line, length and timed section go to the server (the first app's stays). Each test is short (15 to 30
+     seconds, the user 7 Dec 2026: "one turn, one U turn"): only the road written as notes is timed, the section
+     between the level's own start piece (an untimed run-up) and its finish piece (the run-out); medal times are fixed;
+  3. the game is closed, the stage put into it (the game reads its mods as it starts), and started again on a one-stage
+     Rally Weekend on it with the test's car and conditions; with the stage already in the running game, DRIVE sets it
+     up in the game straight away (ingamedrive.py);
+  4. the run is judged as a time trial stage's (the app's tt under LC_SLOT, never shown as a time trial) and sent to
+     /api/licences/runs once the game's official time is in. Drive it again as often as you like: the best stays.
+"""
+import threading
+import time
+
+from .i18n import _
+
+LC_SLOT = 93                     # a licence test's stage in the app's tt (ttui.py: never shown as a time trial's)
+NAME = 'LICENCE'
+REFRESH_S = 60.0
+MEDAL_NAMES = {'gold': 'GOLD', 'silver': 'SILVER', 'bronze': 'BRONZE'}
+
+
+def stretch(ch, progress):
+    """Where on a test's stage the car is: 'run-up' (before the timed section), 'timed' or 'run-out' (after it); None
+    without a section."""
+    sec, length = (ch or {}).get('section'), (ch or {}).get('lengthM')
+    if not sec or not length:
+        return None
+    at = (progress or 0) * length
+    return 'run-up' if at < sec[0] else 'timed' if at <= sec[1] else 'run-out'
+
+
+RANK = {'bronze': 1, 'silver': 2, 'gold': 3}
+
+
+def medal_of(medals, ms):
+    """The medal a section time earns ('gold' / 'silver' / 'bronze' / None), as the server's licences.js medalOf."""
+    if not medals or ms is None:
+        return None
+    return next((k for k in ('gold', 'silver', 'bronze') if medals.get(k) and ms <= medals[k]), None)
+
+
+def verdict(ch, ms, resets=0):
+    """A run's section time against the test's medals and my best (as the server knows them):
+    (headline for the standings card, line for the timer, good?): a new medal, a new best, or what's missing."""
+    ch = ch or {}
+    if resets:
+        return _('RESPAWN · NOT COUNTED'), _('A respawn: not counted'), False
+    medals = ch.get('medals') or {}
+    me = ch.get('me') or {}
+    best, had = me.get('bestMs'), me.get('medal')
+    med = medal_of(medals, ms)
+    pb = best is None or ms < best
+    up = RANK.get(med or '', 0) > RANK.get(had or '', 0)
+    if med and up:
+        head = _('%s MEDAL!') % medal_name(med)
+    elif med:
+        head = medal_name(med)
+    else:
+        head = _('NO MEDAL')
+    if pb and best is not None:
+        head += ' · ' + _('NEW BEST')
+    line = _fmt(ms) + ' · ' + head
+    if med != 'gold' and medals.get('gold'):
+        line += ' · ' + (_('gold %s') % _fmt(medals['gold']))
+    return head, line, bool(up or (pb and med))
+
+
+def LC_REMIXER(tests):
+    """The remixer version the tests are made with (the server's LC.remixer, in each test's remix)."""
+    return next((t['remix']['version'] for t in tests if t.get('remix')), '0.4.5')
+
+
+def is_lc(cid):
+    return str(cid or '').startswith('lc:')
+
+
+def damage_words(damage):
+    """A test whose car starts broken: its damage in words, "ENGINE 55 % · GEARBOX 50 %" ('' for a whole car)."""
+    names = {'engine': _('Engine'), 'gearbox': _('Gearbox'), 'radiator': _('Radiator')}
+    out = []
+    for k, v in sorted((damage or {}).items(), key=lambda kv: kv[0].lower()):
+        if isinstance(v, (int, float)) and not isinstance(v, bool):
+            out.append('%s %d %%' % (names.get(str(k).lower(), str(k)).upper(), round(v)))
+    return ' · '.join(out)
+
+
+def medal_name(m):
+    return {'gold': _('GOLD'), 'silver': _('SILVER'), 'bronze': _('BRONZE')}.get(m, '')
+
+
+class Licences:
+    SLOT = LC_SLOT
+
+    def __init__(self, app):
+        self.app = app
+        self.data = None             # GET /api/licences (None: not in yet)
+        self.boards = {}             # test id -> its board
+        self.ch = None               # the test being driven (its stage made here: route, length)
+        self.test = None
+        self.phase = 'idle'          # idle | fetching | building | installing | driving | failed
+        self.progress = (0.0, '')
+        self.msg = ''
+        self.last = {}               # test id -> my last run's words ('GOLD · P3 OF 12', 'NEW BEST'...)
+        self._at = -1e9
+        self._busy = False
+        self.batch = None            # BUILD ALL: {'lic', 'tests', 'i', 'n', 'code', 'f', 'failed', 'stop', 'done'}
+
+    # ---- the licences
+    def refresh(self, force=False):
+        a = self.app
+        if self._busy or (not force and time.monotonic() - self._at < REFRESH_S) or not a.api.configured:
+            return
+        self._at, self._busy = time.monotonic(), True
+
+        def go():
+            try:
+                d = a.api.licences()
+            except Exception:
+                d = None
+            finally:
+                self._busy = False
+            if d is not None:
+                a.root.after(0, self._take, d)
+        threading.Thread(target=go, daemon=True).start()
+
+    def _take(self, d):
+        self.data = d
+
+    def board(self, test, force=False):
+        """A test's board (fetched in a thread; None until it is in)."""
+        b = self.boards.get(test)
+        if b is not None and not force and time.monotonic() - b.get('_at', 0) < REFRESH_S:
+            return b
+        if not self.boards.get('_busy_' + test):
+            self.boards['_busy_' + test] = True
+
+            def go():
+                try:
+                    r = self.app.api.licences_board(test)
+                    r['_at'] = time.monotonic()
+                    self.boards[test] = r
+                except Exception:
+                    pass
+                finally:
+                    self.boards.pop('_busy_' + test, None)
+            threading.Thread(target=go, daemon=True).start()
+        return b
+
+    def tests(self):
+        return [t for lic in (self.data or {}).get('licences') or [] for t in lic.get('tests') or []]
+
+    def test_of(self, test):
+        return next((t for t in self.tests() if t.get('test') == test), None)
+
+    def busy(self):
+        return self.phase in ('fetching', 'building', 'installing') or self.batching()
+
+    def batching(self):
+        return bool(self.batch) and not self.batch.get('done')
+
+    def built(self, test):
+        """Is the test's stage made on this PC already?"""
+        from . import remix
+        t = self.test_of(test)
+        return bool(t and remix.built(t['remix']['name']))
+
+    def built_count(self, lic):
+        from . import remix
+        tests = next((x.get('tests') or [] for x in (self.data or {}).get('licences') or [] if x['id'] == lic), [])
+        return sum(1 for t in tests if remix.built(t['remix']['name'])), len(tests)
+
+    # ---- BUILD ALL (the user, 7 Dec 2026: "add a button to build all stages ... just press a button and go afk")
+    def build_all(self, lic):
+        """Every test's stage of a licence made on this PC, one after another (the game may run meanwhile), then all of
+        them put into the game in one go (closed for it once) and the game started on the first test without gold:
+        after that, every test of the licence is driven with no restart in between."""
+        if self.busy():
+            return
+        tests = next((x.get('tests') or [] for x in (self.data or {}).get('licences') or [] if x['id'] == lic), [])
+        if not tests:
+            return
+        game = _game()
+        if not game:
+            self.msg, self.phase = _("Assetto Corsa Rally wasn't found on this PC."), 'failed'
+            return
+        self.batch = {'lic': lic, 'tests': [dict(t) for t in tests], 'i': 0, 'n': len(tests), 'code': '', 'f': 0.0,
+                      'failed': [], 'stop': False, 'done': False, 'installing': False}
+        self.phase, self.msg = 'idle', ''
+        threading.Thread(target=self._batch, args=(game,), daemon=True).start()
+
+    def stop_all(self):
+        if self.batching():
+            self.batch['stop'] = True
+
+    def batch_status(self):
+        """BUILD ALL's line: where it is, or how it ended ('' when there's none)."""
+        b = self.batch
+        if not b:
+            return ''
+        if b.get('done'):
+            return b.get('said') or ''
+        if b.get('installing'):
+            return _('Putting %d stages into the game...') % b['n']
+        if b.get('stop'):
+            return _('Stopping after this stage...')
+        return _('Building %d of %d · %s · %d%%') % (b['i'] + 1, b['n'], b['code'], round(b['f'] * 100))
+
+    def _batch(self, game):
+        """(a thread) The licence's stages made, one by one; their routes sent; then into the game."""
+        from . import remix
+        a, b = self.app, self.batch
+        try:
+            cmd = remix.fetch(LC_REMIXER(b['tests']), lambda f, w: b.update(f=f * 0.1, code=_('ACR Remixer')))
+        except remix.RemixError as e:
+            a.root.after(0, self._batch_end, _("ACR Remixer couldn't be fetched: %s") % e.detail)
+            return
+        for i, t in enumerate(b['tests']):
+            if b['stop']:
+                break
+            b.update(i=i, code=t.get('code') or '', f=0.0)
+            rx = t['remix']
+            try:
+                remix.build(rx, game, cmd, lambda f, w: b.update(f=f))
+                pts, length = remix.route(rx['name'])
+                sec = remix.section(rx['name'])
+            except remix.RemixError as e:
+                b['failed'].append('%s (%s)' % (t.get('code'), e.detail))
+                continue
+            try:
+                a.api.licences_route(t['test'], pts, round(length), sec)
+            except Exception:
+                pass
+        self._at = -1e9
+        made = [t for t in b['tests'] if remix.built(t['remix']['name'])]
+        if not made:
+            a.root.after(0, self._batch_end, _('No stage could be made: %s') % '; '.join(b['failed']))
+            return
+        a.root.after(0, self._batch_install, game, cmd, made)
+
+    def _batch_install(self, game, cmd, made):
+        """All the made stages into the game at once (closed for it, if it runs), then the game on the first test
+        without gold."""
+        from . import remix, saveslot
+        a, b = self.app, self.batch
+        b['installing'] = True
+        names = list(dict.fromkeys(t['remix']['name'] for t in made))
+
+        def put_in():
+            def go():
+                try:
+                    for n in names:
+                        if remix.installed(game, n):
+                            remix.mark_installed(n)
+                        else:
+                            remix.install(n, game, cmd, keep=names, relist_after=False)
+                    remix.relist(game)
+                except remix.RemixError as e:
+                    a.root.after(0, self._batch_end, _("The stages couldn't be put into the game: %s") % e.detail)
+                    return
+                a.root.after(0, self._batch_end, None)
+            threading.Thread(target=go, daemon=True).start()
+        if saveslot.game_running():
+            a._close_game_then(NAME, put_in)
+        else:
+            put_in()
+
+    def _batch_end(self, error):
+        b = self.batch
+        b['done'], b['installing'] = True, False
+        from . import remix
+        n = sum(1 for t in b['tests'] if remix.built(t['remix']['name']))
+        if error:
+            b['said'] = error
+        else:
+            b['said'] = _('%d of %d stages ready in the game: no more restarts for this licence.') % (n, b['n'])
+            if b['failed']:
+                b['said'] += ' ' + _('Not made: %s.') % ', '.join(b['failed'])
+        try:
+            self.app.sub_l.configure(text=b['said'])
+        except Exception:
+            pass
+        self.refresh(force=True)
+        if error:
+            return
+        # (the game on the first test without gold of the licence: as DRIVE on it)
+        mine = {t['test']: t for t in self.tests()}
+        nxt = next((t for t in b['tests'] if (mine.get(t['test'], t).get('me') or {}).get('medal') != 'gold'
+                    and self.built(t['test'])), None)
+        if nxt is not None:
+            self.drive(nxt['test'])
+
+    def status(self):
+        if self.phase in ('fetching', 'building'):
+            f, what = self.progress
+            return _('Making the stage · %d%%') % round(f * 100) + (' · ' + what if what else '')
+        if self.phase == 'installing':
+            return _('Putting the stage into the game...')
+        return self.msg if self.phase in ('driving', 'failed') else ''
+
+    # ---- DRIVE
+    def drive(self, test):
+        """A test: its stage made (the first time) and put into the game, the game on it."""
+        a = self.app
+        if self.busy():
+            return
+        ch = self.test_of(test)
+        if not ch:
+            return
+        game = _game()
+        if not game:
+            self.msg, self.phase = _("Assetto Corsa Rally wasn't found on this PC."), 'failed'
+            return
+        self.ch, self.test = dict(ch), test
+        self.board(test, force=True)                 # (its board: where the run stands as the section is left)
+        self.phase, self.msg = 'fetching', ''
+        threading.Thread(target=self._make, args=(game,), daemon=True).start()
+
+    def _make(self, game):
+        """(a thread) The remixer fetched and the stage made; then on to the game."""
+        from . import remix
+        a, ch = self.app, self.ch
+        rx = ch['remix']
+
+        def prog(f, what):
+            self.progress = (f, what)
+        try:
+            self.phase = 'fetching'
+            cmd = remix.fetch(rx['version'], prog)
+            self.phase = 'building'
+            remix.build(rx, game, cmd, prog)
+            pts, length = remix.route(rx['name'])
+            sec = remix.section(rx['name'])
+        except remix.RemixError as e:
+            a.root.after(0, self._failed, _("The stage couldn't be made on this PC: %s") % e.detail)
+            return
+        try:                                         # (its length and timed section; the first app's stays)
+            r = a.api.licences_route(self.test, pts, round(length), sec)
+            if r and r.get('section'):
+                sec = r['section']
+            self._at = -1e9
+        except Exception:
+            pass
+        shown = remix.display(rx['name']) or ch.get('stageName')
+        ch.update(route=pts, lengthM=round(length), section=sec, anchorStart=True, menuName=shown,
+                  track=('%s %s' % (ch.get('rally') or '', shown)).strip())
+        a.root.after(0, self._to_game, game, cmd)
+
+    def _to_game(self, game, cmd):
+        """The stage made: into the game (closed for it, unless it already runs with it), then the game on it."""
+        from . import remix, saveslot
+        a, rx = self.app, self.ch['remix']
+        self._hold()
+        started = saveslot.game_started_at()
+        put = remix.installed_at(rx['name'])
+        mounted = remix.installed(game, rx['name']) and started is not None and put is not None and started > put
+        if mounted:                                  # (the game runs with it: straight there)
+            self.phase, self.msg = 'driving', _('%s: setting up your test...') % self.ch.get('code')
+            a._tt_drive_go(self.SLOT)
+            return
+
+        def put_in():
+            self.phase = 'installing'
+
+            def go():
+                try:
+                    if not remix.installed(game, rx['name']):
+                        remix.install(rx['name'], game, cmd, keep=self._lc_installed(game))
+                    else:
+                        remix.relist(game)
+                        remix.mark_installed(rx['name'])
+                except remix.RemixError as e:
+                    a.root.after(0, self._failed, _("The stage couldn't be put into the game: %s") % e.detail)
+                    return
+                a.root.after(0, launch)
+            threading.Thread(target=go, daemon=True).start()
+
+        def launch():
+            self.phase, self.msg = 'driving', '%s · %s' % (self.ch.get('code'), self.ch.get('objective') or '')
+            a._tt_setup_and_launch(self.SLOT)
+        if saveslot.game_running():
+            self.msg = _('Closing the game: it takes in the new stage as it starts again.')
+            a._close_game_then(NAME, put_in)
+        else:
+            put_in()
+
+    def _lc_installed(self, game):
+        """This licence's other stages in the game already (kept when one more goes in: no restart between them)."""
+        from . import remix
+        lic = (self.ch or {}).get('licence')
+        names = [t['remix']['name'] for l in (self.data or {}).get('licences') or [] if l['id'] == lic
+                 for t in l.get('tests') or []]
+        return [n for n in names if remix.installed(game, n)]
+
+    def _hold(self):
+        """The test's stage in the app's tt, under LC_SLOT, judged as a time trial stage's."""
+        from .judge import Judge
+        a = self.app
+        a.tt[self.SLOT] = {'ch': self.ch, 'judge': Judge(self.ch), 'board': self.boards.get(self.test), 'ghost_for': None,
+                           'ghost_name': None, 'ghosts': None, 'ghost_loading': set(), 'licence': True}
+
+    def _failed(self, text):
+        self.phase, self.msg = 'failed', text
+        try:
+            self.app.sub_l.configure(text=text)
+        except Exception:
+            pass
+
+    # ---- on the stage (ttui's hooks for a stage of its own)
+    def start_alert(self):
+        ch = self.ch or {}
+        return ('%s · %s' % (ch.get('code') or NAME, (ch.get('title') or '').upper()),
+                (ch.get('objective') or '', _('Only the section after the run-up is timed. Keep it clean: a respawn does '
+                                              'not count.'), self._medal_line()), 'info')
+
+    def _medal_line(self):
+        m = (self.ch or {}).get('medals')
+        if not m:
+            return ''
+        return _('Gold %s · Silver %s · Bronze %s') % (_fmt(m['gold']), _fmt(m['silver']), _fmt(m['bronze']))
+
+    def armed_line(self):
+        from .ttui import _c
+        m = (self.ch or {}).get('medals')
+        return (_('Gold: %s') % _fmt(m['gold']) if m else (self.ch or {}).get('focus') or _('Good luck!')), _c().SOFT
+
+    def watch_run(self, t, j, evs):
+        """Every frame on the test's stage: the section's clock (from where the run crosses into the section to where it
+        leaves it), and as it is left, the run's result there and then (the user, 7 Dec 2026: "after timed section
+        should show sending result stuff if a personal record is broken or if a new medal is achieved"): its time,
+        its medal, a new best or a new medal, and where it would stand on the board (the standings card under the
+        timer). The run is sent once the game's official result is in, at the finish (on_result)."""
+        if 'start' in evs:
+            t['lc'] = {}
+        st = t.setdefault('lc', {})
+        if j.state != 'running' or st.get('out') is not None:
+            return []
+        where = stretch(t.get('ch'), j.progress)
+        if where in ('timed', 'run-out') and st.get('in') is None:
+            st['in'] = j.total_ms
+        if where == 'run-out' and st.get('in') is not None:
+            st['out'] = j.total_ms
+            st['ms'] = max(0, st['out'] - st['in'])
+            st['resets'] = j.resets
+            st['verdict'] = verdict(t.get('ch'), st['ms'], j.resets)
+            try:
+                t['board'] = self.boards.get((t.get('ch') or {}).get('test')) or t.get('board')
+                head = st['verdict'][0]
+                self.app._tt_standing(self.SLOT, head, st['ms'], None, hold=10.0)
+            except Exception:
+                pass
+        return []
+
+    def live_view(self, t, j):
+        """(ms, line, colour) for the timer while the test is driven: the run-up (not timed: 0), the section (its own
+        clock, the gold to beat), the run-out (the section's time, its medal, new best, to be sent at the finish)."""
+        from .ttui import _c
+        c = _c()
+        st = t.get('lc') or {}
+        ch = t.get('ch') or {}
+        m = ch.get('medals') or {}
+        if st.get('out') is not None:
+            head, line, good = st['verdict']
+            return st['ms'], '%s · %s' % (line, _('sent at the finish')), c.GOOD if good else c.SOFT
+        if st.get('in') is not None:
+            return max(0, j.total_ms - st['in']), (_('TIMED SECTION · gold %s') % _fmt(m['gold']) if m.get('gold')
+                                                    else _('TIMED SECTION')), c.GOOD
+        return 0, _('RUN-UP · NOT TIMED'), c.SOFT
+
+    def finished_view(self, t, said, signed):
+        """(ms, line) at the finish: the section's time, and the server's word (or SENDING...)."""
+        st = t.get('lc') or {}
+        if st.get('ms') is None:
+            return None
+        if said:
+            return st['ms'], said
+        return st['ms'], ('%s · %s' % (st['verdict'][1], _('SENDING...')) if signed else _('Sign in to submit'))
+
+    def on_result(self, result):
+        """A run with the game's official result: to the server (finished only). Drive it again any time."""
+        a = self.app
+        test = (self.ch or {}).get('test')
+        if result.get('status') != 'finished':
+            text = _('%s: not sent (%s). DRIVE again for another go.') % ((self.ch or {}).get('code') or NAME,
+                                                                         result.get('reason') or _('DNF'))
+            self._said(text, _('DNF'))
+            return
+        if not a.api.configured or not a.s.get('token'):
+            self._said(_('Sign in with Steam to put your time on the board.'), _('NOT SENT'))
+            return
+
+        def go():
+            try:
+                r = a.api.licences_run(result)
+                med = r.get('medal')
+                code = (self.ch or {}).get('code') or NAME
+                if r.get('counted') is False:
+                    a.root.after(0, self._said, _('%s: a respawn: not counted. DRIVE again for a clean run.') % code,
+                                 _('NOT COUNTED'))
+                    return
+                ch = self.ch or {}
+                head = verdict(ch, r.get('totalMs'))[0]       # (against my best before this run: a new medal, a new best)
+                said = _('SENT') + ' · ' + _fmt(r.get('totalMs')) + ' · ' + head + ' · ' + \
+                    (_('P%s OF %s') % (r.get('rank'), r.get('drivers')))
+                ch['me'] = dict(ch.get('me') or {}, bestMs=r.get('bestMs'), medal=r.get('bestMedal'))
+                text = '%s: %s' % (code, (_('%s medal!') % medal_name(med) if med else _('No medal this time.')))
+                if r.get('bestMedal') == 'gold':
+                    text += ' ' + _('Gold: this test is passed.')
+                text += ' ' + (_('New best: %s.') % _fmt(r.get('totalMs')) if r.get('best') else
+                               _('Your best stays %s.') % _fmt(r.get('bestMs')))
+                if not med and r.get('medals'):
+                    text += ' ' + _('Bronze is %s.') % _fmt(r['medals']['bronze'])
+            except Exception as e:
+                text, said = _('Not sent: %s') % e, _('NOT SENT')
+            a.root.after(0, self._said, text, said)
+        threading.Thread(target=go, daemon=True).start()
+
+    def _said(self, text, said):
+        a = self.app
+        t = (getattr(a, 'tt', None) or {}).get(self.SLOT)
+        if t is not None:
+            t['said'] = said
+        if self.test:
+            self.last[self.test] = said
+            self.boards.pop(self.test, None)
+        self.msg, self.phase = text, 'idle'
+        try:
+            a.sub_l.configure(text=text)
+        except Exception:
+            pass
+        self.refresh(force=True)
+
+
+def _game():
+    try:
+        from .modinstall import game_dir
+        return game_dir()
+    except Exception:
+        return None
+
+
+def _fmt(ms):
+    if not ms:
+        return '–'
+    m, s = divmod(ms / 1000.0, 60)
+    return '%d:%04.1f' % (m, s)

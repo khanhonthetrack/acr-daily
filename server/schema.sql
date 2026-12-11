@@ -176,8 +176,10 @@ CREATE TABLE IF NOT EXISTS leagues (
   divisions TEXT,                     -- JSON ["PRO", "AM"]: its divisions, each with its own standings; NULL: none (0023)
   official INTEGER NOT NULL DEFAULT 0, -- 1: ACR Daily's own (owner 'acr-daily', src/officialleagues.js; 0030)
   teams   TEXT,                       -- JSON: its teams' settings (src/leaguesapi.js checkLeagueTeams), NULL: no teams (0042)
-  unlisted INTEGER NOT NULL DEFAULT 0 -- 1: hidden: on no list, seen by its members, joined by its code only (0058)
+  unlisted INTEGER NOT NULL DEFAULT 0, -- 1: hidden: on no list, seen by its members, joined by its code only (0058)
+  career  TEXT                        -- a career championship's key ('rookie-m', src/career.js; 0075)
 );
+CREATE UNIQUE INDEX IF NOT EXISTS leagues_career ON leagues (career) WHERE career IS NOT NULL;
 CREATE INDEX IF NOT EXISTS leagues_owner ON leagues (owner);
 CREATE INDEX IF NOT EXISTS leagues_kind ON leagues (kind, public);   -- the public rallies every app lists (0033)
 
@@ -234,7 +236,8 @@ CREATE TABLE IF NOT EXISTS league_seasons (
   power      TEXT NOT NULL,             -- JSON [5, 4, 3, 2, 1]: the Power Stage bonus (each event's last stage), [] = none
   drop_worst INTEGER NOT NULL DEFAULT 0, -- each driver's worst rounds that don't count
   created    INTEGER NOT NULL,
-  team_champ TEXT                       -- JSON: its team championship (src/teamscore.js checkTeamChamp), NULL: none (0042)
+  team_champ TEXT,                      -- JSON: its team championship (src/teamscore.js checkTeamChamp), NULL: none (0042)
+  budget     TEXT                       -- JSON {start, fee, perMin}: its team budget (src/teambudget.js), NULL: none (0071)
 );
 CREATE INDEX IF NOT EXISTS league_seasons_league ON league_seasons (league_id);
 
@@ -988,6 +991,24 @@ CREATE TABLE IF NOT EXISTS league_team_penalties (
 );
 CREATE INDEX IF NOT EXISTS league_team_penalties_season ON league_team_penalties (season_id);
 
+-- A season's team budget (src/teambudget.js, 0071): entries and service park repairs paid, the staff's grants and fines
+CREATE TABLE IF NOT EXISTS league_budget (
+  id        INTEGER PRIMARY KEY AUTOINCREMENT,
+  season_id INTEGER NOT NULL,
+  team_id   INTEGER NOT NULL,             -- league_teams.id
+  kind      TEXT NOT NULL,                -- entry (a car's), repair (a service park's), adjust (the staff's)
+  credits   INTEGER NOT NULL,             -- + given, - paid
+  event_id  INTEGER,                      -- entry / repair: the event
+  steam_id  TEXT,                         -- entry / repair: the driver
+  stage_no  INTEGER,                      -- repair: the service park before this stage (0 = SS1); entry: -1
+  seconds   INTEGER,                      -- repair: the game's repair time
+  reason    TEXT,                         -- adjust: why (everyone sees it)
+  by        TEXT,                         -- adjust: the steward
+  created   INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS league_budget_season ON league_budget (season_id, team_id);
+CREATE UNIQUE INDEX IF NOT EXISTS league_budget_once ON league_budget (event_id, steam_id, kind, stage_no) WHERE kind IN ('entry', 'repair');
+
 -- Team 1V1s: a team's captain or a manager challenges another team to an event of their making, scored as they chose
 CREATE TABLE IF NOT EXISTS team_h2h (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1390,4 +1411,172 @@ CREATE TABLE IF NOT EXISTS voted_stages (
   length   INTEGER,
   first_on TEXT,
   created  INTEGER NOT NULL
+);
+-- CAREER > LICENCES (src/licences.js): each test's stage as the first app made it (its centre line and length: the
+-- section is timed on it), and each driver's best run on each test.
+CREATE TABLE IF NOT EXISTS lc_stages (
+  test     TEXT PRIMARY KEY,              -- 'rookie-03'
+  remixer  TEXT NOT NULL,                 -- the ACR Remixer version it was made with
+  length_m INTEGER NOT NULL,
+  route    TEXT NOT NULL,                 -- JSON [[x, z]...]: the stage's centre line, every ~10 m
+  section_from REAL,                      -- the timed section (the road written as notes), m along the route
+  section_to   REAL,
+  by       TEXT,                          -- the Steam id of the app that sent it
+  at       INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS lc_runs (
+  test        TEXT NOT NULL,
+  steam_id    TEXT NOT NULL,
+  total_ms    INTEGER NOT NULL,           -- the best run's: the game's stage time + penalties
+  clock_ms    INTEGER,
+  resets      INTEGER NOT NULL DEFAULT 0,
+  splits      TEXT,                       -- JSON [ms...]: the best run's clock at the split points
+  app_version TEXT,
+  at          INTEGER NOT NULL,           -- when the best run was sent
+  runs        INTEGER NOT NULL DEFAULT 1, -- finished runs sent, all told
+  PRIMARY KEY (test, steam_id)
+);
+CREATE INDEX IF NOT EXISTS lc_runs_board ON lc_runs (test, total_ms);
+
+-- CAREER (src/career.js, src/careerdata.js, docs/career.md; 0075): a driver's career, money (euros, never credits),
+-- cars, contracts, results and news; the championships are leagues (leagues.career)
+CREATE TABLE IF NOT EXISTS career_drivers (
+  steam_id TEXT PRIMARY KEY,
+  champ    TEXT NOT NULL,                 -- the championship raced ('rookie-m')
+  rep      INTEGER NOT NULL DEFAULT 0,    -- reputation
+  car_id   INTEGER,                       -- career_cars.id: the car raced
+  crew     TEXT NOT NULL DEFAULT 'privateer',
+  insured  INTEGER NOT NULL DEFAULT 0,
+  promo    TEXT,                          -- JSON {to, until (a season's index)}: a promotion waiting for its licence
+  started  INTEGER NOT NULL,
+  updated  INTEGER NOT NULL
+);
+CREATE TABLE IF NOT EXISTS career_ledger (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  steam_id    TEXT NOT NULL,
+  season      INTEGER NOT NULL,           -- the season's index (0: Winter 2027)
+  kind        TEXT NOT NULL,              -- careerdata.js LEDGER
+  amount      INTEGER NOT NULL,           -- € (+ in, - out)
+  contract_id INTEGER,                    -- paid from a team's budget (career_contracts.id): not the driver's money
+  event_id    INTEGER,
+  ref         TEXT,                       -- what makes it once ('entry:123')
+  note        TEXT,
+  created     INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS career_ledger_driver ON career_ledger (steam_id, created);
+CREATE UNIQUE INDEX IF NOT EXISTS career_ledger_once ON career_ledger (steam_id, ref) WHERE ref IS NOT NULL;
+CREATE TABLE IF NOT EXISTS career_cars (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,
+  steam_id    TEXT NOT NULL,
+  car         TEXT NOT NULL,              -- src/cars.js id
+  source      TEXT NOT NULL,              -- how its owner has it: new (the dealer), auction, rent, works, house (the house's lot)
+  paid        INTEGER NOT NULL DEFAULT 0,
+  condition   TEXT,                       -- JSON {part: life 0-100}: the parts not new, as the last finish line left them
+  km          REAL NOT NULL DEFAULT 0,
+  rounds      INTEGER NOT NULL DEFAULT 0, -- rallies started in it (every owner's)
+  contract_id INTEGER,                    -- works: the team's contract
+  bought      INTEGER NOT NULL,
+  gone        INTEGER,                    -- given back, sold to the house, or a house lot nobody bought
+  batch       INTEGER,                    -- the season (index) it was built in
+  chassis     INTEGER,                    -- its number in its model's run that season (the dealer's: 1 to the run)
+  origin      TEXT,                       -- where it began: dealer, works (a team's car), house
+  listed      INTEGER                     -- career_auctions.id: up for auction now (locked)
+);
+CREATE INDEX IF NOT EXISTS career_cars_driver ON career_cars (steam_id);
+CREATE UNIQUE INDEX IF NOT EXISTS career_cars_chassis ON career_cars (car, batch, chassis) WHERE chassis IS NOT NULL;
+CREATE TABLE IF NOT EXISTS career_auctions (  -- the auction house: a car (with its condition, km and story) for sale
+  id       INTEGER PRIMARY KEY AUTOINCREMENT,
+  car_id   INTEGER NOT NULL,              -- career_cars.id
+  seller   TEXT NOT NULL,                 -- a steam_id, or 'house'
+  lo       INTEGER NOT NULL,              -- the estimate (EUR)
+  hi       INTEGER NOT NULL,
+  start    INTEGER NOT NULL,              -- the first bid's least
+  reserve  INTEGER NOT NULL DEFAULT 0,    -- the least it sells for
+  closes   INTEGER NOT NULL,              -- (a late bid moves it on)
+  state    TEXT NOT NULL,                 -- open, sold, unsold, withdrawn
+  top      INTEGER,                       -- the highest bid
+  top_sid  TEXT,                          -- and its bidder (their money held until outbid or the close)
+  bids     INTEGER NOT NULL DEFAULT 0,
+  price    INTEGER,                       -- sold: the hammer price
+  created  INTEGER NOT NULL,
+  settled  INTEGER
+);
+CREATE INDEX IF NOT EXISTS career_auctions_open ON career_auctions (state, closes);
+CREATE INDEX IF NOT EXISTS career_auctions_top ON career_auctions (top_sid, state);
+CREATE TABLE IF NOT EXISTS career_bids (
+  id         INTEGER PRIMARY KEY AUTOINCREMENT,
+  auction_id INTEGER NOT NULL,
+  steam_id   TEXT NOT NULL,
+  amount     INTEGER NOT NULL,
+  at         INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS career_bids_auction ON career_bids (auction_id, amount);
+CREATE TABLE IF NOT EXISTS career_contracts (
+  id       INTEGER PRIMARY KEY AUTOINCREMENT,
+  steam_id TEXT NOT NULL,
+  kind     TEXT NOT NULL,                 -- sponsor, team
+  key      TEXT NOT NULL,                 -- careerdata.js SPONSORS / TEAMS
+  season   INTEGER NOT NULL,
+  champ    TEXT NOT NULL,
+  terms    TEXT NOT NULL,                 -- JSON: the € it pays, a team's type, budget and target
+  state    TEXT NOT NULL,                 -- active, ended, released, declined (an offer turned down)
+  signed   INTEGER NOT NULL,
+  ended    INTEGER
+);
+CREATE INDEX IF NOT EXISTS career_contracts_driver ON career_contracts (steam_id, season);
+CREATE TABLE IF NOT EXISTS career_rounds (
+  event_id INTEGER PRIMARY KEY,           -- league_events.id
+  kind     TEXT NOT NULL,                 -- round (a championship's), sanctioned (a community event's), side (an off
+                                          -- week's: src/careersides.js)
+  side     TEXT,                          -- side: test, fanshow, sponsor, friendly (careerdata.js SIDES)
+  season   INTEGER NOT NULL,
+  tier     TEXT NOT NULL,
+  champ    TEXT,                          -- round, side: its championship
+  no       INTEGER,                       -- round: the season's rally, 1 to 5 (5: the Season Finale); side: its week
+  fee      INTEGER,                       -- sanctioned: its entry fee (€)
+  by       TEXT,                          -- sanctioned: who asked; a Sponsor Day: its sponsor
+  settled  INTEGER,
+  created  INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS career_rounds_season ON career_rounds (season, tier);
+CREATE TABLE IF NOT EXISTS career_results (
+  event_id INTEGER NOT NULL,
+  steam_id TEXT NOT NULL,
+  car_id   INTEGER,                       -- career_cars.id driven
+  champ    TEXT,
+  pos      INTEGER,
+  finished INTEGER,
+  facts    TEXT,                          -- JSON: what the settlement saw (careerdata.js objectiveUnits)
+  earned   INTEGER,                       -- € the settlement paid
+  started  INTEGER NOT NULL,
+  settled  INTEGER,
+  wreck    TEXT,                          -- JSON {part: life}: the worst the app saw on the stage being driven (its live
+                                          -- posts; cleared at each finish line): the car of a DNF or one left on a stage
+  PRIMARY KEY (event_id, steam_id)
+);
+CREATE INDEX IF NOT EXISTS career_results_driver ON career_results (steam_id, started);
+CREATE TABLE IF NOT EXISTS career_seasons (
+  season   INTEGER NOT NULL,
+  steam_id TEXT NOT NULL,
+  champ    TEXT NOT NULL,
+  pos      INTEGER,
+  field    INTEGER,
+  points   INTEGER,
+  rounds   INTEGER,
+  outcome  TEXT,                          -- up, down, stay, waiting (up, the licence missing)
+  created  INTEGER NOT NULL,
+  PRIMARY KEY (season, steam_id)
+);
+CREATE TABLE IF NOT EXISTS career_news (
+  id       INTEGER PRIMARY KEY AUTOINCREMENT,
+  steam_id TEXT NOT NULL,
+  at       INTEGER NOT NULL,
+  kind     TEXT NOT NULL,
+  text     TEXT NOT NULL,
+  amount   INTEGER
+);
+CREATE INDEX IF NOT EXISTS career_news_driver ON career_news (steam_id, at);
+CREATE TABLE IF NOT EXISTS career_marks (     -- what the cron has done once ('made:0', 'ended:0', 'jobs:12')
+  key TEXT PRIMARY KEY,
+  at  INTEGER NOT NULL
 );

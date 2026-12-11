@@ -278,10 +278,48 @@ local function pending_tyres()
     log("tyres: picked ones put on at the start: %s", why or "ok")
 end
 
+-- A car that starts broken (CAREER > LICENCES: a few tests start with the car already damaged, the user 7 Dec 2026),
+-- for a rally the app set up in the game's SAVE (the game closed at DRIVE) or started again from the game's menus (START
+-- RALLY for another go): the app's ingame-startdamage.txt (ingamedrive.pending_damage): "ACRDAMAGE 1 <at> <car> <track:
+-- the rally's first stage> <part>=<life points> ...". Not used up: every start of that rally (its car, its first stage)
+-- while it is fresh gets the same broken car, put on on the start line as for a car carried over (restore_damage).
+local START_DAMAGE_FILE = (os.getenv("APPDATA") or ".") .. "\\ACR Daily\\ingame-startdamage.txt"
+local START_DAMAGE_FRESH_S = 12 * 3600
+local function parse_start_damage(text)
+    local at, car_, track_, rest = tostring(text or ""):match("^ACRDAMAGE 1 (%d+) (%S+) (%S+)%s*(.-)%s*$")
+    if not at then return nil end
+    -- ("park": a CAREER car's damage from its last rally, put on at SS1's Service Park where it can be repaired)
+    local p = {at = tonumber(at), car = car_, track = track_, parts = {}, park = (rest or "") == "park" or (rest or ""):match("^park%s") ~= nil}
+    for part, lp in (rest or ""):gmatch("([%w_]+)=([%d%.]+)") do p.parts[part] = math.max(0, math.min(100, tonumber(lp) or 100)) end
+    if not next(p.parts) then return nil end
+    return p
+end
+D._parse_start_damage = parse_start_damage               -- (tests: test_mod_snapshot.lua)
+local function pending_damage()
+    local h = io.open(START_DAMAGE_FILE, "rb")
+    if not h then return end
+    local text = h:read("a") or ""
+    h:close()
+    local p = parse_start_damage(text)
+    if not p or os.time() - p.at > START_DAMAGE_FRESH_S then os.remove(START_DAMAGE_FILE) return end
+    local L, pc = lib(), UEHelpers.GetPlayerController()
+    local okt, track = pcall(function()
+        return L:GetRaceEventRaceSettingsRallyWeekendComponent(pc).RallyWeekendCalendar.RallyWeekendSubEvents[1].TrackId:ToString()
+    end)
+    local d = own_participant_data()
+    local car = d and d.CarId:ToString() or ""
+    if not okt or track:lower() ~= tostring(p.track):lower() or car:lower() ~= tostring(p.car):lower() then return end
+    car_damage = {parts = p.parts, n = "start", at = os.clock(), index = 0, line_only = not p.park,
+                  tell = function(_, line) log("damage at the start: %s", tostring(line)) end}
+    log("damage at the start: the car starts broken (%s, %s)", track, car)
+end
+
 _G.ACRDAILY_FLOW_ON = function(name)
-    if name ~= "FSM.Flow.StartRaceEvent" or job then return end   -- (DRIVE puts its own on: steps[6])
+    if name ~= "FSM.Flow.StartRaceEvent" or job then return end   -- (DRIVE puts its own on: steps[6] and 7)
     local ok, e = pcall(pending_tyres)
     if not ok then log("tyres: %s", tostring(e)) end
+    local okd, ed = pcall(pending_damage)
+    if not okd then log("damage at the start: %s", tostring(ed)) end
 end
 if not rawget(_G, "ACRDAILY_FLOW_HOOKED") then             -- (once a game: the hook calls the latest module's code)
     _G.ACRDAILY_FLOW_HOOKED = true
@@ -324,7 +362,8 @@ steps[7] = function(t)
         -- (park: the calendar opens with a Service Park, the car's damage goes on there only: damage_where)
         local first = type(job.setup.stages) == "table" and job.setup.stages[1] or nil
         car_damage = {parts = type(job.setup.damage) == "table" and job.setup.damage or nil, whole = whole, n = job.n,
-                      tell = job.tell, at = t, index = 0, park = type(first) == "table" and first.service and true or nil}
+                      tell = job.tell, at = t, index = 0, line_only = job.setup.damageOnLine == true,
+                      park = type(first) == "table" and first.service and true or nil}
     end
     -- (a setup the driver picked for this car and stage, SETUPS: put on the car once it is there, setup_preload)
     local cs = job.setup.carSetup
@@ -436,6 +475,10 @@ local function restore_damage(t)
     if not (pawn and pawn:IsValid()) then return end
     local at = pawn:GetAddress()
     local at_park = pawn:GetClass():GetFName():ToString():find("ServicePark", 1, true) ~= nil
+    if at_park and d.line_only then                      -- (a car that starts broken: not at the park, to be repaired)
+        d.seen = nil
+        return
+    end
     if not at_park then
         local ok, c = pcall(function() return pawn.CarDamage end)
         if not (ok and c and c.IsValid and c:IsValid()) then return end   -- (not a car: a camera, a menu)
@@ -1356,6 +1399,101 @@ local function weather_hold(t)
     wa.Timeline.Time = wh.at
 end
 
+-- A team budget at the Service Park (a league season with one: server src/teambudget.js, the app's leagueui.py
+-- service_state). The app says how many minutes of repairs the team's credits buy (appui.lua: the app's state
+-- 'service' -> _G.ACRDAILY_SERVICE = {key = "<event>:<stage>", min = <minutes> | nil (free: the park's own time)}).
+-- At the park the player's repairs component gets that as its time (Budget.Time: the repair screen's "Available Time"),
+-- never more than the park's own, and no time over it (PenaltyBudget 1 s: 0 hides every repair), then its plans are
+-- made again: the game itself hides every repair that doesn't fit, live as the player picks (probed 4 Dec 2026 on
+-- Tossa's park: 10 minutes, engine Quick 9m11 taken -> the radiator's repairs gone). Each plan copies the budget as it
+-- is made, so the plans are made again (GenerateRepairsPlans) right away, before the repair screen is opened.
+-- Leaving the park (the player's pawn a car again), the repair time spent is told: tell("service", "<key> used <s>
+-- <penalty s> <how>"), how = data (RaceRepairsPlayerData's costs grew by it) or plan (the selected plan's costs, read
+-- last at the park).
+local SVC_WAIT_S = 2.0
+local SVC_POLL_S = 0.5
+local svc = nil                   -- {key, at (the park's pawn), set, own, before, plan, plan_pen, t, seen_t}
+local svc_last = {written = nil, own = nil}   -- (the park's own time: a budget the game keeps between parks isn't taken for it)
+local TICKS = 10000000
+local function ticks(ts) return tonumber(ts.Ticks) or 0 end
+
+local function repairs_data(pc)
+    local ok, d = pcall(function() return pc.PlayerCarRepairs.RepairsPlayerData:Get() end)
+    if not (ok and d and d:IsValid()) then
+        ok, d = pcall(function() return pc.PlayerState.RaceRepairsPlayerData end)
+        if not (ok and d and d.IsValid and d:IsValid()) then return nil end
+    end
+    local okc, a, b = pcall(function() return ticks(d.RepairsCosts.Time), ticks(d.PenaltyCosts.Time) end)
+    if not okc then return nil end
+    return {time = a, pen = b}
+end
+
+local function plan_costs(r)
+    local ok, a, b = pcall(function()
+        local p = r.SelectedRepairsPlan
+        if not (p and p:IsValid()) then return 0, 0 end
+        return ticks(p.Costs.Time), ticks(p.PenaltyCosts.Time)
+    end)
+    if ok then return a, b end
+    return nil, nil
+end
+
+function D.service_tick(t, tell)
+    local want = rawget(_G, "ACRDAILY_SERVICE")
+    local pc = UEHelpers.GetPlayerController()
+    local pawn = pc and pc.Pawn
+    if not (pawn and pawn:IsValid()) then return end
+    local at = pawn:GetAddress()
+    local at_park = pawn:GetClass():GetFName():ToString():find("ServicePark", 1, true) ~= nil
+    if not at_park then
+        if svc and svc.set then                          -- the park left: what its repairs took
+            local d = repairs_data(pc)
+            local used, pen, how = nil, nil, "plan"
+            if d and svc.before and d.time > svc.before.time then
+                used, pen, how = (d.time - svc.before.time) / TICKS, math.max(0, d.pen - svc.before.pen) / TICKS, "data"
+            else
+                used, pen = (svc.plan or 0) / TICKS, (svc.plan_pen or 0) / TICKS
+            end
+            log("SERVICE %s: left the park, repairs %.0f s (penalty %.0f s, %s)", svc.key, used, pen, how)
+            tell("service", string.format("%s used %d %d %s", svc.key, math.floor(used + 0.5), math.floor(pen + 0.5), how))
+        end
+        svc = nil
+        return
+    end
+    if not (type(want) == "table" and type(want.key) == "string") then return end
+    if not svc or svc.at ~= at then
+        svc = {key = want.key, at = at, seen_t = t, set = false}
+        return
+    end
+    if not svc.set then
+        if t - svc.seen_t < SVC_WAIT_S then return end   -- (the park's car made first: drive.lua restore_damage waits too)
+        local r = pc.PlayerCarRepairs
+        if not (r and r:IsValid()) then return end
+        local cur = ticks(r.Budget.Time)
+        local own = cur
+        if svc_last.written and math.abs(cur - svc_last.written) < TICKS and svc_last.own then own = svc_last.own end
+        local budget = own
+        local limited = false
+        if type(want.min) == "number" then
+            local can = math.max(0, math.floor(want.min)) * 60 * TICKS
+            if can < own then budget, limited = can, true end
+        end
+        r.Budget.Time.Ticks = budget
+        if limited then r.PenaltyBudget.Time.Ticks = TICKS end   -- (no time over it: 0 would hide every repair)
+        r:GenerateRepairsPlans()
+        svc_last.written, svc_last.own = budget, own
+        svc.set, svc.key, svc.before, svc.t = true, want.key, repairs_data(pc), t
+        log("SERVICE %s: the team's repair time %.0f s (the park's own %.0f s)%s", svc.key, budget / TICKS, own / TICKS,
+            limited and ", nothing over it" or "")
+        tell("service", string.format("%s set %d %d", svc.key, math.floor(budget / TICKS), math.floor(own / TICKS)))
+        return
+    end
+    if t - svc.t >= SVC_POLL_S then                      -- (the repairs picked so far: what is spent if the data says nothing)
+        svc.t = t
+        local a, b = plan_costs(pc.PlayerCarRepairs)
+        if a then svc.plan, svc.plan_pen = a, b end
+    end
+end
 D._weather_hold = weather_hold                           -- (tests: test_mod_searches.lua)
 
 --- every frame (appui.lua)

@@ -1,0 +1,167 @@
+// CAREER > LICENCES (src/licences.js): five licences, Rookie's fifteen tests (five countries, three each, each with its
+// own road written as pace notes), the stage's names as ACR Remixer makes them, medal times from the stage's length,
+// and on a real SQLite (schema.sql) through the D1 stand-in: the stage's length kept, runs, each driver's best, the
+// board, a licence earned (a medal on every test) and the next one opened, the gold licence.
+// node --test test/*.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { LC, LICENCES, fnvTag, licencesApi, medalOf, medalTimes, sectionTime, stageNames, testOf } from '../src/licences.js';
+import { levelOf } from '../src/hardcore.js';
+import { carByName } from '../src/cars.js';
+import { fakeD1, sid } from './faked1.mjs';
+
+const NOW = Date.UTC(2026, 11, 7, 12, 0);
+
+// each licence's gold times (s): short at first, longer as they get harder (the user, 7 Dec 2026)
+const GOLD_S = { rookie: [13, 28], club: [18, 36], national: [25, 48], continental: [40, 68], world: [50, 92] };
+
+test('five licences of fifteen tests: five countries, three each, every one its own road and words, longer as they go', () => {
+  assert.deepEqual(LICENCES.map((l) => l.id), ['rookie', 'club', 'national', 'continental', 'world']);
+  const all = LICENCES.flatMap((l) => l.tests);
+  assert.equal(new Set(all.map((t) => stageNames(t).level)).size, 75, 'seventy-five different stages');
+  let before = 0;
+  for (const lic of LICENCES) {
+    const r = lic.tests;
+    assert.equal(r.length, 15, lic.id);
+    assert.deepEqual(r.map((t) => t.n), Array.from({ length: 15 }, (_, i) => i + 1));
+    const rallies = r.map((t) => levelOf(t.level).rally);
+    assert.deepEqual([...new Set(rallies)], ['Wales', 'Greece', 'Alsace', 'Sweden', 'Monte Carlo'], lic.id);
+    for (const x of new Set(rallies)) assert.equal(rallies.filter((y) => y === x).length, 3, x);
+    const [lo, hi] = GOLD_S[lic.id];
+    for (const t of r) {
+      assert.ok(carByName(t.car), t.car);
+      assert.ok(t.title && t.focus && t.objective && t.learn, t.title);
+      assert.ok(t.gold >= lo * 1000 && t.gold <= hi * 1000, `${lic.id} ${t.n}: gold ${t.gold}`);
+      assert.ok(t.m >= 200 && t.m <= 3500, `${t.n}: ${t.m} m`);
+      assert.match(t.notes, /^((\d+|[LR][1-6]|long|short|tightens|opens|into|crest|dip)( |$))+$/, t.notes);
+    }
+    const mean = r.reduce((a, t) => a + t.gold, 0) / r.length;
+    assert.ok(mean > before, `${lic.id}: longer than the licence before`);
+    before = mean;
+  }
+  // the Scandinavian flick: taught in Club, asked for again after
+  assert.match(testOf('club-10').test.title, /Scandinavian flick/);
+  assert.ok(all.filter((t) => /flick/i.test(t.title + t.focus)).length >= 4);
+});
+
+test('the stage\'s names as ACR Remixer gives them: SGN + FNV-1a of the notes + the stage', () => {
+  assert.equal(fnvTag('150 l4 150 r4 150 l3 150 r3 120'), 'AA0375C8');   // (the remixer's own _fnv_tag, run on it)
+  const n = stageNames({ level: 'WalesS4HafrenSouth', notes: '150 L4 150 R4  150 L3 150 R3 120' });
+  assert.deepEqual(n, { level: 'SGNAA0375C8HafrenSouth', stageId: 'SGNAA0375C8HafrenSouthFullForward',
+    trackPrefix: 'Wales Hafren South · from paceno' });
+  assert.equal(LC.remixer, '0.4.5');
+});
+
+test('medal times: gold\'s, silver +10 %, bronze +25 %; a run\'s time on the section, from its trace', () => {
+  const m = medalTimes({ gold: 60000 });
+  assert.deepEqual(m, { gold: 60000, silver: 66000, bronze: 75000 });
+  // a route of 1600 m along x; the section 400 to 800 m; a run at 20 m/s: 20 s on it
+  const stage = { route: JSON.stringify(Array.from({ length: 161 }, (_, i) => [i * 10, 0])), length_m: 1600, section_from: 400, section_to: 800 };
+  const tr = Array.from({ length: 321 }, (_, i) => [i * 250, i * 5, 0, 72, 0]);
+  assert.ok(Math.abs(sectionTime(tr, stage) - 20000) <= 300, String(sectionTime(tr, stage)));
+  assert.equal(sectionTime(tr.slice(0, 100), stage), null, 'never got to its end');
+  assert.equal(sectionTime(tr, { ...stage, section_from: null }), null);
+  assert.deepEqual([medalOf(m, 59000), medalOf(m, 60000), medalOf(m, 65000), medalOf(m, 74000), medalOf(m, 80000)],
+    ['gold', 'gold', 'silver', 'bronze', null]);
+});
+
+function world() {
+  const f = fakeD1();
+  for (let i = 1; i <= 3; i++) f.db.prepare('INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)').run(sid(i), 'Driver ' + i);
+  const json = (data, status = 200) => ({ status, data });
+  const err = (msg, status = 400) => ({ status, data: { error: msg } });
+  const deps = { json, err, splits: [0.25, 0.5, 0.75], tooOld: () => null };
+  const me = (i) => f.db.prepare('SELECT * FROM players WHERE steam_id = ?').get(sid(i));
+  const call = (method, path, { who = null, body, query = '' } = {}) => {
+    const url = new URL('https://acrdaily.test' + path + query);
+    const req = new Request(url, { method, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) });
+    return licencesApi(req, f.env, path, url, who ? me(who) : null, true, NOW, deps);
+  };
+  return { ...f, call };
+}
+// (the stage: 1610 m along x, its section 402.5 to 805 m: a quarter of it, so a run of 4 x T is T on the section)
+const ROUTE = Array.from({ length: 162 }, (_, i) => [i * 10, 0]);
+const SECTION = [402.5, 805];
+const STAGE = { route: ROUTE, lengthM: 1610, section: SECTION };
+const run = (ch, secMs, o = {}) => {
+  const totalMs = secMs * 4;
+  return { challengeId: ch.id, track: ch.trackPrefix + 'tes · 1.6 km', car: ch.car, status: 'finished',
+    clockMs: totalMs, resets: 0, totalMs, startedAt: NOW / 1000 - 120, official: { timeMs: totalMs, penaltyMs: 0 },
+    trace: Array.from({ length: 645 }, (_, i) => [i * totalMs / 644, i * 2.5, 0, 60, 0]), ...o };
+};
+
+test('a test driven: its length kept from the first app, runs, each driver\'s best on the board with its medal', async () => {
+  const w = world();
+  let o = (await w.call('GET', '/api/licences')).data;
+  assert.deepEqual(o.licences.map((l) => [l.id, l.open, l.comingSoon]),
+    [['rookie', true, false], ['club', false, false], ['national', false, false], ['continental', false, false], ['world', false, false]]);
+  const ch = o.licences[0].tests[0];
+  assert.equal(ch.id, 'lc:rookie-01');
+  assert.deepEqual(ch.medals, medalTimes(testOf('rookie-01').test), 'known from the start');
+  assert.equal(ch.section, null, 'no section yet');
+  assert.equal((await w.call('POST', '/api/licences/runs', { who: 1, body: run(ch, 14000) })).status, 409, 'its stage not known yet');
+  assert.deepEqual(ch.remix, { level: 'WalesS4HafrenSouth', notes: '200 R3 80', version: '0.4.5',
+    name: stageNames(testOf('rookie-01').test).level, stageId: stageNames(testOf('rookie-01').test).stageId });
+  assert.equal((await w.call('POST', '/api/licences/route', { body: { test: 'rookie-01', ...STAGE } })).status, 401);
+  assert.equal((await w.call('POST', '/api/licences/route', { who: 1, body: { test: 'rookie-01', ...STAGE, section: [700, 600] } })).status, 400);
+  assert.equal((await w.call('POST', '/api/licences/route', { who: 1, body: { test: 'rookie-01', ...STAGE } })).data.lengthM, 1610);
+  assert.equal((await w.call('POST', '/api/licences/route', { who: 2, body: { test: 'rookie-01', ...STAGE, lengthM: 1900 } })).data.lengthM, 1610,
+    'the first stays');
+  o = (await w.call('GET', '/api/licences', { who: 1 })).data;
+  const t1 = o.licences[0].tests[0];
+  assert.deepEqual(t1.section, SECTION);
+  // runs: the wrong car, refused; one with a respawn, not counted; a slow one, then a faster one: the section's time
+  assert.equal((await w.call('POST', '/api/licences/runs', { who: 1, body: run(t1, 20000, { car: 'Lancia Stratos HF' }) })).status, 422);
+  assert.equal((await w.call('POST', '/api/licences/runs', { who: 1, body: run(t1, 15000, { resets: 1 }) })).data.counted, false);
+  let r = (await w.call('POST', '/api/licences/runs', { who: 1, body: run(t1, t1.medals.bronze - 1000) })).data;
+  assert.deepEqual([r.medal, r.rank, r.best], ['bronze', 1, true]);
+  assert.ok(Math.abs(r.totalMs - (t1.medals.bronze - 1000)) < 400, String(r.totalMs));
+  r = (await w.call('POST', '/api/licences/runs', { who: 1, body: run(t1, t1.medals.bronze + 5000) })).data;
+  assert.deepEqual([r.medal, r.best, r.bestMedal], [null, false, 'bronze'], 'slower: the best stays');
+  r = (await w.call('POST', '/api/licences/runs', { who: 1, body: run(t1, t1.medals.gold - 1000) })).data;
+  assert.deepEqual([r.medal, r.best], ['gold', true]);
+  await w.call('POST', '/api/licences/runs', { who: 2, body: run(t1, t1.medals.silver - 500) });
+  const b = (await w.call('GET', '/api/licences/board', { query: '?test=rookie-01' })).data;
+  assert.deepEqual(b.entries.map((e) => [e.name, e.rank, e.medal, e.runs]), [['Driver 1', 1, 'gold', 3], ['Driver 2', 2, 'silver', 1]]);
+  assert.equal((await w.call('GET', '/api/licences/board', { query: '?test=rookie-99' })).status, 404);
+  const mine = (await w.call('GET', '/api/licences', { who: 1 })).data.licences[0];
+  assert.deepEqual([mine.passed, mine.golds, mine.earned, mine.tests[0].me.medal, mine.tests[0].me.runs], [1, 1, false, 'gold', 3]);
+});
+
+test('Rookie earned with a medal on all fifteen (bronze is a pass), Club opens then; gold on all: the gold licence', async () => {
+  const w = world();
+  const tests = (await w.call('GET', '/api/licences')).data.licences[0].tests;
+  for (const ch of tests) {
+    await w.call('POST', '/api/licences/route', { who: 1, body: { test: ch.test, ...STAGE } });
+  }
+  const withMedals = (await w.call('GET', '/api/licences')).data.licences[0].tests;
+  for (const ch of withMedals.slice(0, 14)) {
+    assert.equal((await w.call('POST', '/api/licences/runs', { who: 3, body: run(ch, ch.medals.bronze - 800) })).data.medal, 'bronze', ch.test);
+  }
+  let l = (await w.call('GET', '/api/licences', { who: 3 })).data.licences;
+  assert.deepEqual([l[0].earned, l[0].passed, l[1].open], [false, 14, false], 'fourteen medals: not yet');
+  await w.call('POST', '/api/licences/runs', { who: 3, body: run(withMedals[14], withMedals[14].medals.bronze - 800) });
+  l = (await w.call('GET', '/api/licences', { who: 3 })).data.licences;
+  assert.deepEqual([l[0].earned, l[0].gold, l[0].passed, l[0].golds, l[1].open, l[2].open], [true, false, 15, 0, true, false],
+    'bronze everywhere: earned, Club open');
+  for (const ch of withMedals) await w.call('POST', '/api/licences/runs', { who: 3, body: run(ch, ch.medals.gold - 800) });
+  l = (await w.call('GET', '/api/licences', { who: 3 })).data.licences;
+  assert.deepEqual([l[0].earned, l[0].gold, l[0].golds], [true, true, 15], 'gold everywhere: the gold licence');
+});
+
+test('a few tests start with the car already broken: parts the game knows, a slower gold, sent to the app', () => {
+  const all = LICENCES.flatMap((l) => l.tests.map((t) => [l, t]));
+  const broken = all.filter(([, t]) => t.damage);
+  assert.deepEqual(broken.map(([l, t]) => `${l.id}-${t.n}`), ['club-5', 'national-7', 'continental-5', 'world-9']);
+  for (const [l, t] of broken) {
+    for (const [k, v] of Object.entries(t.damage)) {
+      assert.ok(['Engine', 'GearBox', 'Radiator'].includes(k), k);
+      assert.ok(v > 0 && v < 100, `${k} ${v}`);
+    }
+    assert.match(t.focus, /broken car/);
+    assert.ok(t.objective.includes('before you start'), t.title);
+    const o = testOf(`${l.id}-${String(t.n).padStart(2, '0')}`);
+    assert.deepEqual(o.test.damage, t.damage);
+  }
+  assert.equal(all.filter(([l]) => l.id === 'rookie').some(([, t]) => t.damage), false, 'Rookie: always a whole car');
+});

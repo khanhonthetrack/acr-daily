@@ -53,14 +53,14 @@ QUIZ_W, QUIZ_TOP = 860, 150             # the post-race interview over the stage
 # (championships, 1V1s, cups), WATCH (everyone on a stage now), COMMUNITY)
 TABS = (('home', _('HOME')), ('events', _('EVENTS'))) + (
     (('live', _('MULTIPLAYER')),) if liverally.ON else ()) + (
-    ('comp', _('ONLINE RALLIES')), ('watch', _('WATCH')), ('community', _('COMMUNITY')),
+    ('comp', _('ONLINE RALLIES')), ('career', _('CAREER')), ('watch', _('WATCH')), ('community', _('COMMUNITY')),
     ('inbox', _('INBOX')), ('profile', _('PROFILE')), ('settings', _('SETTINGS')))
 # each tab's page (ig_<name>.py); 'daily' and 'tt' are EVENTS' sub-tabs, each its own page still
 PAGES = {'home': 'ig_home', 'events': 'ig_events', 'daily': 'ig_daily', 'tt': 'ig_tt', 'copilot': 'ig_copilot', 'casual': 'ig_casual',
          'live': 'ig_ranked', 'comp': 'ig_comp', 'watch': 'ig_watchlist', 'interviews': 'ig_interviews',
          'watchtabs': 'ig_watchtabs', 'community': 'ig_community', 'inbox': 'ig_inbox',
          'profile': 'ig_profile', 'settings': 'ig_settings', 'replay': 'ig_replay',
-         'prep': 'ig_prep'}                 # (DRIVE's set-up screen: no tab of its own)
+         'prep': 'ig_prep', 'career': 'ig_career'}                 # (DRIVE's set-up screen: no tab of its own)
 EVENT_SUBS = ('daily', 'tt', 'copilot')
 # WATCH's sub-tabs (the user, 4 Dec 2026: "Inside Watch you can have three tabs. One is LIVE. Next is REPLAY (instead of
 # having 2 separate pages). The third one can be interviews"): ig_watchtabs.py; 'watch' itself is LIVE's page
@@ -268,6 +268,12 @@ class InGameApp:
         if getattr(app, 'hardcore', None) is None:   # REMIX, the hardcore daily (hardcore.py, ig_daily.py's 3rd card)
             from .hardcore import Hardcore
             app.hardcore = Hardcore(app)
+        if getattr(app, 'licences', None) is None:   # CAREER > LICENCES (licences.py, ig_career.py)
+            from .licences import Licences
+            app.licences = Licences(app)
+        if getattr(app, 'career', None) is None:     # CAREER: seasons, money, garage (career.py, ig_careerpages.py)
+            from .career import Career
+            app.career = Career(app)
 
     # ---- what a page has to hand
     def mem(self, tab):
@@ -419,6 +425,10 @@ class InGameApp:
             self.text(id_, words)
         elif what == 'drive':
             self.drives.answer(rest)
+        elif what == 'service':                    # (a team budget's service park: drive.lua service_tick)
+            f = getattr(self.app, 'league_service', None)
+            if f:
+                f(rest)
         elif what == 'tab':                       # (Q / E in the game, as its own menu's tabs: appui.lua)
             self.switch_tab(-1 if rest.strip() == 'prev' else 1)
         elif what == 'focus':                     # (the button the keyboard / wheel / pad is on: across())
@@ -864,8 +874,20 @@ class InGameApp:
                 'quiz': self._quiz_state(),        # (the interview over the stage: its TYPE opens that box for it)
                 # (an event without driving aids, its run on the start line: the mod switches them off, main.lua)
                 'aidsOff': 1 if self._aids_off() else 0,
+                # (a league season's team budget: the Service Park's repair time its credits buy, drive.lua service_tick)
+                'service': self._service(),
                 # (the game started by the app with its set-up in the save: its stages count, appui.lua's own)
                 'own': int(saveslot.SET_UP_AT) if saveslot.SET_UP_AT else None}
+
+    def _service(self):
+        try:
+            from . import leagueui
+            run = getattr(self.app, 'league_run', None)
+            if not run or getattr(self.app, 'drive_target', None) != 'league':
+                return None
+            return leagueui.service_state(run, self.app._league_event(run['ev']['id']))
+        except Exception:
+            return None
 
     def _aids_off(self):
         try:
