@@ -17,6 +17,7 @@ import { HEADER_CSS, siteHeader } from './header.js';
 import { EVENT_LIVE_CSS, EVENT_LIVE_JS } from './eventlive.js';
 import { escMeta, metaTags } from './pagemeta.js';
 import { PAGER_CSS, PAGER_JS } from './pager.js';
+import { STARS_CSS, STARS_JS } from './stars.js';
 
 const CSS = `
 :root{--bg:#0A0A0B;--panel:#111113;--line:#1F1F23;--line2:#2B2B31;--fg:#F4F4F5;--fg2:#A1A1AA;--fg3:#85858E;--acc:#E30613;--acct:#FF4655;--bad:#FF453A;--slow:#FF9F0A;--good:#30D158;--steam:#171A21}
@@ -49,6 +50,9 @@ a{color:inherit}
 .sbr:hover .sbc.sb-nm .sbt{color:var(--acct)}
 .sbc .sbw{display:none}
 .sbx{flex:none;width:var(--act,0);display:flex;align-items:center;justify-content:flex-end;padding-right:12px}
+.sbhide{background:none;border:0;color:var(--fg3);font:18px/1 sans-serif;cursor:pointer;padding:4px 6px}
+.sbhide:hover{color:var(--fg)}
+.sbshow{margin-top:8px}
 @media (max-width:1080px){.sbh .g,.sbl{grid-template-columns:var(--colsm)}.sb .sb-mid{display:none}}
 @media (max-width:860px){.sbh{display:none}
   .sbl{display:block;padding:10px 10px 10px 12px;font-size:13px;line-height:1.6}
@@ -259,6 +263,7 @@ td.t small.st.back{color:var(--good)}
 @media (max-width:760px){.wrap{padding:0 16px 48px}.twocol{grid-template-columns:1fr}
   .builder .st{grid-template-columns:34px 1fr 108px;}.builder .st .w{grid-column:2/4}.builder .st .sp{grid-column:2/3}.builder .st .tools{grid-column:3/4;justify-content:flex-end}}
 ${PAGER_CSS}
+${STARS_CSS}
 `;
 
 // helpers every page's script uses: $, el, api (JSON, the session cookie), times, sign-in state in the header
@@ -266,6 +271,7 @@ ${PAGER_CSS}
 const JS = () => `
 ${I18N_JS()}
 ${PAGER_JS()}
+${STARS_JS()}
 function $(id){return document.getElementById(id)}
 function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 function add(p){for(var i=1;i<arguments.length;i++){var c=arguments[i];if(c==null)continue;if(Array.isArray(c)){add.apply(null,[p].concat(c));continue}p.appendChild(typeof c==='string'?document.createTextNode(c):c)}return p}
@@ -460,6 +466,20 @@ export function leaguesPage(env) {
         events:cell(String(l.events),P(${tqp('{0} event', '{0} events')},l.events)),drivers:cell(String(l.members),P(${tqp('{0} driver', '{0} drivers')},l.members)),
         when:l.openEvents?el('span','badge open',F(${tq('{0} open')},l.openEvents)):l.nextOpens?F(${tq('next: {0}')},when(l.nextOpens)):''}}}
   function rallies(box,xs,empty){browser(box,RCOLS,xs.map(rallyRow),empty)}
+  // the open rallies with the ones I hid left out (issue #116: kept in this browser), never one I'm in; "Show hidden (n)"
+  // under them, and a hidden one shown again with its button
+  var HIDKEY='acrHiddenRallies',SHOWHID=false;
+  function hidden(){try{var a=JSON.parse(localStorage.getItem(HIDKEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+  function setHidden(id,on){var a=hidden().filter(function(x){return x!==String(id)});if(on)a.push(String(id));try{localStorage.setItem(HIDKEY,JSON.stringify(a.slice(-500)))}catch(e){}}
+  function openRallies(box,xs,mine,empty){var hid=hidden(),inn={};(mine||[]).forEach(function(x){inn[x.id]=1});
+    var gone=xs.filter(function(x){return hid.indexOf(String(x.id))>=0&&!inn[x.id]});
+    var shown=SHOWHID?xs:xs.filter(function(x){return gone.indexOf(x)<0});
+    browser(box,RCOLS,shown.map(function(x){var r=rallyRow(x);if(inn[x.id])return r;var h=gone.indexOf(x)>=0,b=el('button','sbhide',h?'\u21ba':'\u00d7');b.type='button';
+      b.title=h?${tq('Show it in the list again')}:${tq('Hide it from the list (only in this browser)')};b.setAttribute('aria-label',b.title);
+      b.onclick=function(ev){ev.preventDefault();setHidden(x.id,!h);openRallies(box,xs,mine,empty)};r.x=b;return r}),
+      gone.length&&!SHOWHID?${tq('You hid every open rally.')}:empty,'34px');
+    if(gone.length){var t=el('button','btn ghost sbshow',SHOWHID?${tq('Hide them again')}:F(${tq('Show hidden ({0})')},gone.length));t.type='button';
+      t.onclick=function(){SHOWHID=!SHOWHID;openRallies(box,xs,mine,empty)};box.appendChild(t)}}
   function champs(box,ls,empty){browser(box,CCOLS,ls.map(champRow),empty)}
   function create(me,org){var c=$('create');c.innerHTML='';
     if(!me){add(c,el('p','muted',${tq('Sign in with Steam first.')}));c.appendChild(steamBtn());return}
@@ -476,7 +496,7 @@ export function leaguesPage(env) {
         .then(function(j){location.href='/l/'+j.id},function(e){b.disabled=false;msg('lcmsg',e.message)})}}
   function load(me){api('/api/leagues').then(function(j){
     ASKED={};(j.applied||[]).forEach(function(a){ASKED[a.id]=a.status});
-    rallies($('ral'),j.rallies,${tq('No open rallies. Create one: every driver sees it in their app.')});
+    openRallies($('ral'),j.rallies,j.myRallies,${tq('No open rallies. Create one: every driver sees it in their app.')});
     // every championship, public and private (0043): ACR Daily's own first, then the most drivers
     var all=j.public.concat(j.private||[]).sort(function(a,b){return (b.official?1:0)-(a.official?1:0)||b.members-a.members});
     champs($('pub'),all,${tq('No championships yet.')});
@@ -1123,17 +1143,21 @@ export function eventPage(id, env, meta = {}) {
       if(!phone)[c.pos,c.drv,c.car].forEach(function(x,i,a){if(x){x.classList.add('stk');if(i===a.length-1||!a[i+1])x.classList.add('last')}});
       (phone?[c.pos,c.drv,c.tot,c.gp,c.car].concat(c.ss):[c.pos,c.drv,c.car,c.tot,c.gp].concat(c.ss)).forEach(function(x){if(x)tr.appendChild(x)})}
     var h=el('tr');row(h,{pos:el('th',null,${tq('Pos')}),drv:el('th',null,e.crew?${tq('Driver / co-driver')}:${tq('Driver')}),car:e.car?null:el('th',null,${tq('Car')}),
-      ss:e.stages.map(function(s){var th=el('th','r','SS'+s.no);th.title=s.name||'';return th}),tot:el('th','r',${tq('Total')}),gp:el('th','r',${tq('Gap')})});t.appendChild(h);
+      ss:e.stages.map(function(s){var th=el('th','r'+(s.cancelled?' muted':''),'SS'+s.no);th.title=(s.name||'')+(s.cancelled?' · '+F(${tq('cancelled: {0}')},s.cancelled.reason):'');if(s.cancelled)th.style.textDecoration='line-through';return th}),tot:el('th','r',${tq('Total')}),gp:el('th','r',${tq('Gap')})});t.appendChild(h);
     if(!rows.length){var tr=el('tr'),td=el('td','empty',e.status==='upcoming'?${tq('The event has not opened yet.')}:e.standings.length?${tq('Nobody in it has started yet.')}:${tq('Nobody has started yet.')});
       td.colSpan=5+n;tr.appendChild(td);t.appendChild(tr);return}
     var meId=e.me.entry&&e.me.entry.steamId;
+    var trs=[];
     rows.forEach(function(r){var tr=el('tr',(r.rank===1?'p1':'')+(r.steamId===meId?' me':''));
-      var pos=el('td','pos',r.rank?String(r.rank):'');var d=el('td','drv');flag(d,r.country);teamTag(d,r);driverName(d,r);
+      var pos=el('td','pos',r.rank?String(r.rank):'');var d=el('td','drv');
+      if(r.steamId){tr._who={sid:r.steamId,tag:rowTag(r)};trs.push(tr);d.appendChild(starBtn(r.steamId,function(){if(whoMode()==='starred')standings(e)}))}
+      flag(d,r.country);teamTag(d,r);driverName(d,r);
       // (a crew event: the co-driver under the driver, or alone)
       if(e.crew){var co=el('div','muted');co.style.fontSize='.88em';if(r.codriver){flag(co,r.codriver.country);var ca=el('a',null,r.codriver.name||'?');ca.href='/d/'+r.codriver.steamId;co.appendChild(ca)}else co.textContent=${tq('alone')};d.appendChild(co)}
       var car=e.car?null:el('td','muted',r.car+(e.carClasses&&!g?' · '+r.cls:''));
       var ss=r.stages.map(function(s){var td=el('td','r t'+(s&&s.pos===1?' w':''));
-        if(s&&s.retired){add(td,ms(s.totalMs));td.className='r t muted';td.appendChild(el('small','pen',${tq('DNF')}));td.title=(s.reason?s.reason+' · ':'')+${tq('not driven: the slowest time on the stage + the retirement penalty')}}
+        if(s&&s.cancelled){add(td,'–');td.className='r t muted';td.title=${tq('cancelled by the stewards: it counts for nobody')}}
+        else if(s&&s.retired){add(td,ms(s.totalMs));td.className='r t muted';td.appendChild(el('small','pen',${tq('DNF')}));td.title=(s.reason?s.reason+' · ':'')+${tq('not driven: the slowest time on the stage + the retirement penalty')}}
         else if(s&&s.totalMs==null){add(td,'✓');td.title=${tq('driven (times hidden until the event ends)')}}
         else if(s){add(td,ms(s.totalMs));var bits=[];if(s.penaltyMs)bits.push(pen(s.penaltyMs));if(s.pos)bits.push('P'+s.pos);
           if(bits.length)td.appendChild(el('small',s.penaltyMs?'pen':null,bits.join(' · ')));
@@ -1153,7 +1177,12 @@ export function eventPage(id, env, meta = {}) {
       if(r.liveGapMs!=null&&r.status!=='finished'&&r.status!=='dsq'&&!(r.status==='dnf'&&r.classified)){if(r.liveGapMs)gp.textContent=gap(r.liveGapMs);gp.appendChild(el('small',null,F(${tq('after SS{0}')},r.liveGapAfter)))}
       if(r.stewardMs&&r.status!=='dsq')tot.appendChild(el('small',null,' '+F(${tq('incl. {0} stewards')},secs(r.stewardMs))));
       row(tr,{pos:pos,drv:d,car:car,ss:ss,tot:tot,gp:gp});t.appendChild(tr)});
-    h.setAttribute('data-nopage','');paginate(t,'event'+(g?GSEL:''),$('stwrap'),null,function(){if(!phone)stickLeft(t)});   // (30 a page: src/pager.js)
+    h.setAttribute('data-nopage','');
+    // All / My team / Starred (src/stars.js, issue #115): the rows not in it hidden, the places the overall ones
+    whoBar($('stwrap'),function(){standings(e)});
+    whoApply(trs,function(m,n){
+      if(!n){var tr=el('tr'),td=el('td','empty',m==='team'?${tq('Nobody from your team in it.')}:${tq('No starred drivers in it: star a driver with ☆ by their name.')});tr.setAttribute('data-nopage','');td.colSpan=5+n;tr.appendChild(td);t.appendChild(tr)}
+      paginate(t,'event'+(g?GSEL:'')+m,$('stwrap'),null,function(){if(!phone)stickLeft(t)})});   // (30 a page: src/pager.js)
     if(!phone)stickLeft(t);if(!t._stuck){t._stuck=true;window.addEventListener('resize',function(){if(t.className==='wide')stickLeft(t)})}
     scrollHint($('stwrap'))}
   // the pinned columns' places: each at the left edge of its header cell (the widths follow the names in them)
@@ -1175,6 +1204,8 @@ export function eventPage(id, env, meta = {}) {
     if(!D.length)add(box,el('div','empty',${tq('No decisions.')}));
     D.forEach(function(x){var it=el('div','decision');var d=el('div');
       // (an entry's DNF taken back, an entry retired, a stage's time set by the stewards: kept as they were decided)
+      if(x.kind==='cancel'||x.kind==='uncancel'){add(d,el('b',x.kind==='cancel'?'bad':'good',x.kind==='cancel'?F(${tq('SS{0} cancelled')},x.stage):F(${tq('SS{0} counts again')},x.stage)),' '+x.reason);
+        add(d,el('div','muted',F(${tq('by {0}')},x.by)+(x.at?' · '+when(x.at):'')));it.appendChild(d);box.appendChild(it);return}
       var tag=x.kind==='dsq'?el('b','bad',${tq('DSQ')}):x.kind==='reinstate'?el('b','good',${tq('DNF taken back')}):
         x.kind==='replay'?el('b',null,F(${tq('SS{0} replay asked for')},x.stage)):
         x.kind==='retire'?el('b','bad',${tq('Retired by the stewards')}):x.kind==='settime'?el('b',null,F(${tq('SS{0} time set: {1}')},x.stage,ms(x.ms))):
@@ -1203,7 +1234,14 @@ export function eventPage(id, env, meta = {}) {
     var f2=el('div','stewform');f2.innerHTML='<label><span>${ts('Stage time (m:ss.sss)')}</span><input type="text" id="pst" placeholder="4:12.345"></label>'+
       '<label><span>${ts('Its penalty (s)')}</span><input type="text" id="psp" placeholder="0"></label>';
     var bt2=el('div','row');var rb2=el('button','btn small',${tq('Take back DNF')}),tb2=el('button','btn small',${tq('Set stage time')}),
-      xb2=el('button','btn danger small',${tq('Retire (DNF)')}),yb2=el('button','btn ghost small',${tq('Ask for the replay')});add(bt2,rb2,tb2,xb2,yb2);f2.appendChild(bt2);box.insertBefore(f2,$('swm'));
+      xb2=el('button','btn danger small',${tq('Retire (DNF)')}),yb2=el('button','btn ghost small',${tq('Ask for the replay')});add(bt2,rb2,tb2,xb2,yb2);
+    // a stage cancelled for everyone (issue #117): the stage picked above, the reason; again: it counts again
+    var cb2=el('button','btn danger small',${tq('Cancel the stage')});add(bt2,cb2);
+    cb2.onclick=function(){var no=+$('ps').value;if(!no){msg('swm',${tq('Pick the stage to cancel.')});return}
+      var on=!!(e.stages[no-1]&&e.stages[no-1].cancelled);
+      if(!confirm(on?F(${tq('Count SS{0} again for everyone?')},no):F(${tq('Cancel SS{0} for everyone? Nobody\'s time on it counts, and the drivers out on it go on. The reason is shown to everyone.')},no)))return;
+      api('/api/events/'+id+'/steward',{op:on?'uncancel':'cancel',stage:no,reason:$('pr').value}).then(load,function(er){msg('swm',er.message)})};
+    $('ps').onchange=function(){var s=e.stages[(+$('ps').value)-1];cb2.textContent=s&&s.cancelled?${tq('Count the stage again')}:${tq('Cancel the stage')}};f2.appendChild(bt2);box.insertBefore(f2,$('swm'));
     // (REPLAYS, src/replays.js: the driver's app sends that stage's replay by itself; the ones sent listed under)
     yb2.onclick=function(){if(!$('ps').value){msg('swm',${tq('Pick the stage the time is for.')});return}
       api('/api/events/'+id+'/steward',{steamId:$('pd').value,reason:$('pr').value||'stewards\\' check',op:'replay',stage:+$('ps').value})

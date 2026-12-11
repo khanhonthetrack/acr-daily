@@ -20,9 +20,52 @@ class RemixUI:
     _remix_busy = False
     _remix_line = ''
 
-    def remix_missing(self, stage_ids, what, then, remixes=None):
+    def remix_ahead(self, key, r):
+        """A CUSTOM event I'm registered in, with stages ACR Remixer makes (the server's me.remix: on registration, or
+        from the hour before a start when its stages are hidden): made now, not at DRIVE (issue #118, lockekazumaru: made
+        at DRIVE, with the game restarting, the driver missed their first start). Asked once a session; the game closed
+        for them is started again. DRIVE then only loads them (remix_missing finds them ready)."""
+        from . import remix
+        me = (r or {}).get('me') or {}
+        got = [x for x in me.get('remix') or () if isinstance(x, dict) and x.get('stageId')]
+        if not me.get('signedUp') or not got or self._remix_busy:
+            return
+        asked = self.__dict__.setdefault('_remix_ahead_asked', set())
+        if key in asked:
+            return
+        from .modinstall import game_dir
+        game = game_dir()
+        ids = [x['stageId'] for x in got]
+        remixes = {x['stageId']: x.get('remix') for x in got}
+        if not game or not remix.needed(ids, game, remixes):
+            return
+        asked.add(key)
+        from . import saveslot
+        was_running = saveslot.game_running()
+        what = ((r.get('custom') or {}).get('name') or (r.get('series') or {}).get('name') or _('Your event'))
+
+        def then():
+            if was_running and not saveslot.game_running():      # (closed for them: started again)
+                try:
+                    if hasattr(self, '_launch_game_after_lists'):
+                        self._launch_game_after_lists()
+                    else:
+                        saveslot.launch_game()
+                except OSError:
+                    pass
+        def go():
+            self.remix_missing(ids, what, then, remixes, ahead=True)
+        # (the game's pages on screen: asked there, under ig.run, so its YES does it; a question asked outside a click
+        # only has an OK there: ingameapp.questions)
+        ig = getattr(self, 'ingame_app', None)
+        if ig is not None and getattr(ig, 'shown', False) and hasattr(ig, 'run'):
+            ig.run(go)
+        else:
+            go()
+
+    def remix_missing(self, stage_ids, what, then, remixes=None, ahead=False):
         """DRIVE of `what` (its stages' ids): remixed stages not ready here are made first, then `then()`. -> True when
-        DRIVE stops here (being made, or declined)."""
+        DRIVE stops here (being made, or declined). ahead: not DRIVE, a registration (remix_ahead): said so."""
         from . import remix
         if not any(remix.spec_of(s) for s in stage_ids or ()):
             return False
@@ -44,8 +87,10 @@ class RemixUI:
                                                     'files.') % (what, len(need)) if len(need) > 1 else
                                                  _('%s has a stage ACR Remixer makes on your PC, from your own game files.')
                                                  % what) + '\n\n' +
-                                   _('About %d minutes. The game restarts to take them in, then DRIVE goes on.\n\nMake '
-                                     'them now?') % mins):
+                                   (_('About %d minutes, before the start: the game restarts to take them in, and '
+                                      'DRIVE then only loads them.\n\nMake them now?') if ahead else
+                                    _('About %d minutes. The game restarts to take them in, then DRIVE goes on.\n\nMake '
+                                      'them now?')) % mins):
             return True
         keep = [sp['name'] for sp in (remix.spec_of(s, (remixes or {}).get(s)) for s in stage_ids) if sp]
         self._remix_busy = True

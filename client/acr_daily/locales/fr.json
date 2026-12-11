@@ -2639,5 +2639,12 @@
  "WATCH TV  ›": "REGARDER LA TV  ›",
  "WATCH TV": "REGARDER LA TV",
  "A private event: type its code (CUSTOM, PRIVATE EVENT) to see it and watch it.": "Une épreuve privée : tapez son code (PERSO, ÉPREUVE PRIVÉE) pour la voir et la regarder.",
- "The whole event as TV: the director picks the cars and the cameras, the studio shows the standings between them, stage after stage.": "Toute l'épreuve comme à la TV : la réalisation choisit les voitures et les caméras, le studio montre le classement entre elles, spéciale après spéciale."
+ "The whole event as TV: the director picks the cars and the cameras, the studio shows the standings between them, stage after stage.": "Toute l'épreuve comme à la TV : la réalisation choisit les voitures et les caméras, le studio montre le classement entre elles, spéciale après spéciale.",
+ "HIDE FROM THE LIST": "MASQUER DE LA LISTE",
+ "SHOW IN THE LIST": "AFFICHER DANS LA LISTE",
+ "HIDE THEM AGAIN": "LES MASQUER À NOUVEAU",
+ "SHOW HIDDEN (%d)": "AFFICHER LES MASQUÉS (%d)",
+ "CANCELLED": "ANNULÉE",
+ "About %d minutes, before the start: the game restarts to take them in, and DRIVE then only loads them.\n\nMake them now?": "Environ %d minutes, avant le départ : le jeu redémarre pour les prendre en compte, et ROULER ne fera ensuite que les charger.\n\nLes créer maintenant ?",
+ "Your event": "Ton épreuve"
 }

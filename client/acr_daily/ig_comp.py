@@ -16,7 +16,7 @@ import threading
 import time
 
 from . import gear, i18n, photos, settings, tmtext
-from .browserui import CHAMP, FILTERS as RALLY_FILTERS, kind_of
+from .browserui import CHAMP, FILTERS as RALLY_FILTERS, hidden_ids, hideable, kind_of, set_hidden, unhidden
 from .challengeui import MAX_STAGES, TIMES, WINDOWS, challenge_event, picked_stages, random_stages
 from .cupbrowser import FILTERS as CUP_FILTERS, OFFICIAL, can_join, cups_of
 from .i18n import N_, _, n_
@@ -349,12 +349,21 @@ def event_detail(ig, ev, w, now, photo=True):
                txt(text, 18, 'semi', fg, pad=[0, 4, 0, 0]),
                txt(hint, 16, 'medium', MUTED, wrap=True, pad=[0, 4, 0, 0]) if hint else None,
                # (the car, tyres and livery: DRIVE's own set-up screen, ig_prep.py: the page kept clean)
-               row(event_action(ig, ev, now), sp(fill=1), figures, pad=[0, 16, 0, 0]),
+               row(event_action(ig, ev, now), *_hide_button(ev), sp(fill=1), figures, pad=[0, 16, 0, 0]),
                pad=[22, 16, 22, 18])
     if not photo:                     # (a cup's match under the cup: its name over it)
         info['c'].insert(1, txt(ev.get('name') or '', 24, 'bold', WHITE, wrap=True, pad=[0, 4, 0, 0]))
     return col(head, box(info, bg=PANEL), box(stage_list(ev), bg=PANEL2, p=[22, 16, 22, 16]),
                box(standings(ig, ev), bg=PANEL2, p=[22, 16, 22, 18], pad=[0, 2, 0, 0]))
+
+
+def _hide_button(ev):
+    """HIDE (a rally I'm not in, from the list) or SHOW IN THE LIST (one hidden), after its button: [] for any other."""
+    if not hideable(ev):
+        return []
+    on = str(ev.get('id')) in hidden_ids()
+    return [sp(12), quiet(tab_id(TAB, 'rhide', ev['id']), _('SHOW IN THE LIST') if on else _('HIDE FROM THE LIST'),
+                          va='c')]
 
 
 def car_picker(ig, ev):
@@ -467,6 +476,8 @@ def stage_list(ev):
     for k, s in enumerate(stages):
         km = '%.1f km' % (s['lengthM'] / 1000) if s.get('lengthM') else ''
         when = ' · '.join(x for x in (i18n.data(s.get('weatherLabel') or ''), s.get('time') or '') if x)
+        if s.get('cancelled'):                     # (cancelled by the stewards, server #117: counts for nobody)
+            when = _('CANCELLED')
         out.append(row(txt('SS%d' % (s.get('no') or k + 1), 17, 'bold', MUTED), sp(16),
                        txt(cut(s.get('name') or s.get('track') or _('HIDDEN'), 52), 17, 'semi', WHITE, fill=1),
                        txt(when, 16, 'medium', FG2, j=2), sp(18), txt(km, 16, 'medium', FG2, j=2),
@@ -607,8 +618,13 @@ def rally_tools(m, evs):
 def rally_part(ig, m):
     a = ig.app
     now = _now()
-    every_ev = _events(a, 'league')
+    every_ev, n_hidden = unhidden(_events(a, 'league'), m.get('rshowhid'))
     tools, _cars, _places = rally_tools(m, every_ev)
+    if n_hidden:
+        on = bool(m.get('rshowhid'))
+        tools['c']['c'].append(row(sp(fill=1), quiet(tab_id(TAB, 'rshowhid', ''),
+                                                 (_('HIDE THEM AGAIN') if on else _('SHOW HIDDEN (%d)') % n_hidden)),
+                              pad=[0, 6, 0, 0]))
     evs = sift(every_ev, m, now)
     filtered = bool(m.get('rcar') or m.get('rplace') or (m.get('racc') or 'all') != 'all')
     champs = [] if filtered else list(a.champ_rows or ())        # (a car, a place, private: rounds and rallies only)
@@ -1223,6 +1239,10 @@ def click(ig, action, arg):
         m['cfilter'] = arg or 'all'
     elif action == 'rsort':
         m['rsort'] = arg if arg in dict(RALLY_SORTS) else 'default'
+    elif action == 'rshowhid':
+        m['rshowhid'] = not m.get('rshowhid')
+    elif action == 'rhide' and arg:
+        set_hidden(arg, str(arg) not in hidden_ids())
     elif action == 'racc':
         m['racc'] = arg if arg in dict(RALLY_ACCESS) else 'all'
     elif action in ('rcar', 'rplace'):

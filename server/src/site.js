@@ -9,6 +9,7 @@ import { I18N_JS, LANG_CSS, langTag, t, tq, tqp, ts } from './i18n.js';
 import { HEADER_CSS, siteHeader } from './header.js';
 import { metaTags } from './pagemeta.js';
 import { PAGER_CSS, PAGER_JS } from './pager.js';
+import { STARS_CSS, STARS_JS } from './stars.js';
 
 // the Discord logo mark (Simple Icons, CC0); Discord is a trademark of Discord Inc.
 // the GitHub mark (Octicons, MIT); GitHub is a trademark of GitHub, Inc.
@@ -47,6 +48,7 @@ ${metaTags({ title: 'ACR Daily · ' + t('Your daily competitive portal'), url: '
 <style>
 :root{--bg:#0A0A0B;--line:#1F1F23;--line2:#2B2B31;--fg:#F4F4F5;--fg2:#A1A1AA;--fg3:#85858E;--acc:#E30613;--acct:#FF4655;--bad:#FF453A;--slow:#FF9F0A;--good:#30D158}
 ${PAGER_CSS}
+${STARS_CSS}
 *{box-sizing:border-box;margin:0}
 html{background:var(--bg)}
 body{color:var(--fg);font:15px/1.5 Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
@@ -267,6 +269,7 @@ ${siteHeader(env)}
 <script>
 ${I18N_JS()}
 ${PAGER_JS()}
+${STARS_JS()}
 (function(){
   var today=new Date().toISOString().slice(0,10),cur=today,ends=0,maps={};
   function $(id){return document.getElementById(id)}
@@ -346,7 +349,7 @@ ${STAGE_MAP_JS()}
     if(!b.entries||!b.entries.length){var tr=el('tr');var td=el('td','empty',${tq('No times yet.')});td.colSpan=5;tr.appendChild(td);tb.appendChild(tr);return}
     b.entries.forEach(function(e){
       var dnf=e.status==='dnf';var tr=el('tr',e.rank===1?'p1':(dnf?'dnf':''));tr.appendChild(el('td','pos',dnf?'–':String(e.rank)));
-      var d=el('td','drv');cells[e.steamId]=d;mine[e.steamId]=e;flag(d,e.country);tagEl(d,e.look);var a=el('a',null,e.name);a.href='/d/'+e.steamId;a.title=${tq('Driver page')};d.appendChild(a);
+      var d=el('td','drv');cells[e.steamId]=d;mine[e.steamId]=e;tr._who={sid:e.steamId,tag:rowTag(e)};d.appendChild(starBtn(e.steamId,function(){if(whoMode()==='starred')sheet(x,b)}));flag(d,e.country);tagEl(d,e.look);var a=el('a',null,e.name);a.href='/d/'+e.steamId;a.title=${tq('Driver page')};d.appendChild(a);
       paint(a,e.look);if(e.look&&e.look.badge)d.appendChild(el('span','lookbadge',e.look.badge));   // (the shop)
       if(e.comment){var cm=el('div','cmt','“'+e.comment+'”');cm.title=${tq('Their comment on the run')};d.appendChild(cm)}   // (src/comments.js)
       tr.appendChild(d);
@@ -355,7 +358,11 @@ ${STAGE_MAP_JS()}
       var pen=dnf?0:Math.round((e.totalMs-e.clockMs)/1000);   // the penalty: total - stage clock
       tr.appendChild(el('td','pen r',pen>0?'+'+pen:''));tb.appendChild(tr);
     });
-    paginate(tb,'ss'+b.date+'/'+b.slot,tb.parentNode);   // (30 a page: src/pager.js)
+    // All / My team / Starred (src/stars.js, issue #115): the rows not in it hidden, the places the overall ones
+    whoBar(tb.parentNode,function(){sheet(x,b)});
+    whoApply([].slice.call(tb.children),function(m,n){
+      if(!n){var tr=el('tr');tr.setAttribute('data-nopage','');var td=el('td','empty',m==='team'?${tq('Nobody from your team on this stage.')}:${tq('No starred drivers on this stage: star a driver with ☆ by their name.')});td.colSpan=5;tr.appendChild(td);tb.appendChild(tr)}
+      paginate(tb,'ss'+b.date+'/'+b.slot+m,tb.parentNode)});   // (30 a page: src/pager.js)
     // signed in and on it: my row lit, and "You: P12" by the counts takes the page to it (a long sheet)
     MEP.then(function(me){var c=me&&me.signedIn&&cells[me.steamId];if(!c||!c.isConnected)return;var tr=c.parentNode,e=mine[me.steamId];
       tr.classList.add('me');var lk=el('a','mepos',F(${tq('You: {0}')},e.status==='dnf'?${tq('DNF')}:'P'+e.rank));lk.href='#ss'+b.slot;

@@ -481,3 +481,25 @@ test('/api/splits: the last daily rated by default, before and after, a daily no
   assert.equal((await call('?date=2026-12-05&slot=1')).status, 404);
   assert.equal((await call('?date=nope')).status, 400);
 });
+
+test('the driver page: each championship with the time its open round closes, the soonest first (issue #114)', async () => {
+  const { env, db } = fakeD1();
+  const me = sid(1), now = Date.now(), H = 3600000;
+  db.prepare("INSERT INTO players (steam_id, name, created) VALUES (?, 'Ann', 0)").run(me);
+  for (const [id, name] of [['la', 'Later Cup'], ['so', 'Soon Cup'], ['no', 'Between Rounds']]) {
+    db.prepare("INSERT INTO leagues (id, name, owner, code, created) VALUES (?, ?, 'x', ?, 0)").run(id, name, 'c' + id);
+    db.prepare('INSERT INTO league_members (league_id, steam_id, joined) VALUES (?, ?, ?)').run(id, me, { la: 3, so: 1, no: 2 }[id]);
+  }
+  const ev = (lg, opens, closes) => db.prepare(`INSERT INTO league_events (league_id, name, rally, rules, stages, opens, closes, created)
+    VALUES (?, 'Round', 'Wales', '{}', '[]', ?, ?, 0)`).run(lg, opens, closes);
+  ev('la', now - H, now + 50 * H);
+  ev('la', now + 60 * H, now + 90 * H);              // (its next round: not open yet)
+  ev('so', now - H, now + 5 * H);
+  ev('no', now - 90 * H, now - 50 * H);              // (closed)
+  const json = (b) => ({ json: async () => b });
+  const url = new URL('https://acrdaily.com/api/drivers/' + me);
+  const res = await driversApi(new Request(url), env, url.pathname, url, { steam_id: me }, true, now,
+    { json, err: (m) => json({ error: m }), site: 'https://acrdaily.com', namesChanged: async () => {} });
+  const got = (await res.json()).leagues.map((l) => [l.name, l.closes && Math.round((l.closes - now) / H)]);
+  assert.deepEqual(got, [['Soon Cup', 5], ['Later Cup', 50], ['Between Rounds', null]]);
+});

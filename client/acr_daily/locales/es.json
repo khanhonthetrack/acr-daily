@@ -2639,5 +2639,12 @@
  "WATCH TV  ›": "VER TV  ›",
  "WATCH TV": "VER TV",
  "A private event: type its code (CUSTOM, PRIVATE EVENT) to see it and watch it.": "Un evento privado: escribe su código (PROPIOS, EVENTO PRIVADO) para verlo y seguirlo.",
- "The whole event as TV: the director picks the cars and the cameras, the studio shows the standings between them, stage after stage.": "Todo el evento como en la TV: el realizador elige los coches y las cámaras, el estudio muestra la clasificación entre ellos, tramo a tramo."
+ "The whole event as TV: the director picks the cars and the cameras, the studio shows the standings between them, stage after stage.": "Todo el evento como en la TV: el realizador elige los coches y las cámaras, el estudio muestra la clasificación entre ellos, tramo a tramo.",
+ "HIDE FROM THE LIST": "OCULTAR DE LA LISTA",
+ "SHOW IN THE LIST": "MOSTRAR EN LA LISTA",
+ "HIDE THEM AGAIN": "OCULTARLOS DE NUEVO",
+ "SHOW HIDDEN (%d)": "MOSTRAR OCULTOS (%d)",
+ "CANCELLED": "ANULADO",
+ "About %d minutes, before the start: the game restarts to take them in, and DRIVE then only loads them.\n\nMake them now?": "Unos %d minutos, antes de la salida: el juego se reinicia para cargarlos y luego CONDUCIR solo los carga.\n\n¿Crearlos ahora?",
+ "Your event": "Tu evento"
 }

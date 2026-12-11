@@ -399,8 +399,10 @@ async function driverPage(env, sid, me, json, err, lite = false) {
          FROM runs r LEFT JOIN routes ro ON ro.track = r.track WHERE r.steam_id = ?`, sid),
     q('SELECT car, COUNT(*) AS n FROM runs WHERE steam_id = ? GROUP BY car ORDER BY n DESC LIMIT 3', sid),
     q('SELECT track, COUNT(*) AS n FROM runs WHERE steam_id = ? GROUP BY track', sid),
-    q(`SELECT l.id, l.name, l.public, m.role FROM league_members m JOIN leagues l ON l.id = m.league_id
-        WHERE m.steam_id = ? AND l.kind = 'league' AND l.unlisted = 0 ORDER BY m.joined DESC LIMIT 30`, sid),   // (a hidden one: not told, 0058)
+    // (closes: when the round open now closes, for the time left on the page, issue #114)
+    q(`SELECT l.id, l.name, l.public, m.role, (SELECT MIN(e.closes) FROM league_events e WHERE e.league_id = l.id
+         AND e.opens <= ? AND e.closes > ?) AS closes FROM league_members m JOIN leagues l ON l.id = m.league_id
+        WHERE m.steam_id = ? AND l.kind = 'league' AND l.unlisted = 0 ORDER BY m.joined DESC LIMIT 30`, Date.now(), Date.now(), sid),   // (a hidden one: not told, 0058)
     q(`SELECT c.id, c.name, c.status, c.size, c.starts, e.place, (SELECT COUNT(*) FROM cup_entries x WHERE x.cup_id = c.id) AS drivers
          FROM cup_entries e JOIN cups c ON c.id = e.cup_id WHERE e.steam_id = ? AND c.status != 'cancelled' ORDER BY c.starts DESC LIMIT 10`, sid),
     q(`SELECT SUM(winner = ?1) AS won, SUM(winner IS NOT NULL AND winner != ?1) AS lost, SUM(winner IS NULL) AS drawn
@@ -448,7 +450,9 @@ async function driverPage(env, sid, me, json, err, lite = false) {
       gapMs: r.gap_ms, runId: r.run_id, stage: r.track ? stageParts(r.track).stageName : null, rally: r.track ? stageParts(r.track).rally : null,
       car: r.car, delta: r.delta, split: r.split, splitPlace: r.split_place, splitField: r.split_field,
       before: r.rating_before == null ? null : Math.round(r.rating_before) })),
-    leagues: leagues.results.filter((l) => l.public || mine).map((l) => ({ id: l.id, name: l.name, role: l.role, public: !!l.public })),
+    leagues: leagues.results.filter((l) => l.public || mine)
+      .map((l) => ({ id: l.id, name: l.name, role: l.role, public: !!l.public, closes: l.closes || null }))
+      .sort((a, b) => (a.closes || Infinity) - (b.closes || Infinity)),   // (the soonest to close first: what to drive first)
     cups: cups.results.map((c) => ({ id: c.id, name: c.name, status: c.status, place: c.place, drivers: c.drivers, starts: c.starts })),
     ranked,
     me: mine ? { customName: p.custom_name || null, steamName: p.steam_name || p.name, steamAvatar: p.steam_avatar || null,

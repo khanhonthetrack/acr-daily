@@ -232,6 +232,11 @@ class LiveRallyUI:
                 self.lr_clock.learn(r.get('now'), t0, t1)
             self.lr_data[key] = r
             self.lr_msg = ''
+            if str(key[0]).startswith('cu') and hasattr(self, 'remix_ahead'):   # (its REMIX stages made now: #118)
+                try:
+                    self.remix_ahead(key, r)
+                except Exception:
+                    pass
             try:                                     # (a CUSTOM crew event: my crew's voice and link, customcrew.py)
                 from . import customcrew
                 customcrew.sync(self, key, r)

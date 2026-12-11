@@ -2585,5 +2585,12 @@
  "WATCH TV  ›": "TV観戦  ›",
  "WATCH TV": "TV観戦",
  "A private event: type its code (CUSTOM, PRIVATE EVENT) to see it and watch it.": "非公開イベント：コード（カスタム、非公開イベント）を入力すると表示・観戦できます。",
- "The whole event as TV: the director picks the cars and the cameras, the studio shows the standings between them, stage after stage.": "イベント全体をTVのように：ディレクターが車とカメラを選び、その合間にスタジオが順位を表示。ステージごとに。"
+ "The whole event as TV: the director picks the cars and the cameras, the studio shows the standings between them, stage after stage.": "イベント全体をTVのように：ディレクターが車とカメラを選び、その合間にスタジオが順位を表示。ステージごとに。",
+ "HIDE FROM THE LIST": "リストから隠す",
+ "SHOW IN THE LIST": "リストに表示",
+ "HIDE THEM AGAIN": "再び隠す",
+ "SHOW HIDDEN (%d)": "隠したものを表示（%d）",
+ "CANCELLED": "キャンセル",
+ "About %d minutes, before the start: the game restarts to take them in, and DRIVE then only loads them.\n\nMake them now?": "約 %d 分かかります（スタート前）。ゲームが再起動して読み込み、その後「ドライブ」は読み込むだけになります。\n\n今作成しますか？",
+ "Your event": "あなたのイベント"
 }

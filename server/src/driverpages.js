@@ -136,6 +136,7 @@ export function driverPage(sid, env, meta = {}) {
     else if(d.look&&d.look.color)n.style.color=d.look.color;
     if(d.avatar){$('av').src=d.avatar;$('av').hidden=false}else $('av').hidden=true;
     var s=$('sub');s.innerHTML='';
+    if(!d.me){var sb=el('span');sb.appendChild(starBtn(d.steamId));add(sb,${tq('Star')});s.appendChild(sb)}   // (src/stars.js, issue #115)
     if(d.team){var ta=el('a');ta.href='/t/'+d.team.id;tag(ta,d.team,'tagl');tname(ta,d.team);s.appendChild(ta)}
     if(d.country){var c=el('span');flag(c,d.country);add(c,CNAME[d.country]||d.country.toUpperCase());s.appendChild(c)}
     if(d.look&&d.look.badge)s.appendChild(el('span',null,d.look.badge));
@@ -249,7 +250,7 @@ export function driverPage(sid, env, meta = {}) {
     if(!d.leagues.length){if(d.me){var l=el('a',null,${tq('rallies page')});l.href='/rallies';b.appendChild(add(el('div','empty'),FN(${tq('No championships yet: find one on the {0}.')},l)))}
       else b.appendChild(el('div','empty',${tq('No championships to show.')}));return}
     d.leagues.forEach(function(l){var a=el('a','item');a.href='/l/'+l.id;var g=el('div','grow');add(g,el('div','t',l.name));
-      var r=el('div','r');if(l.role!=='member')r.appendChild(el('span','badge '+l.role,ROLES[l.role]||l.role));if(!l.public)add(r,' ',el('span','badge private',${tq('private')}));add(a,g,r);b.appendChild(a)})}
+      var r=el('div','r');var lf=l.closes?left(l.closes):'';if(lf)add(r,el('span','badge left',F(${tq('{0} left')},lf)),' ');if(l.role!=='member')r.appendChild(el('span','badge '+l.role,ROLES[l.role]||l.role));if(!l.public)add(r,' ',el('span','badge private',${tq('private')}));add(a,g,r);b.appendChild(a)})}
 
   function cups(d){var b=$('cups');b.innerHTML='';
     if(!d.cups.length){b.appendChild(el('div','empty',${tq('No cups yet.')}));return}

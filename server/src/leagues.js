@@ -382,6 +382,9 @@ const rankBy = (list, key, out) => list.forEach((x, i) => {
  *  liveGapMs / liveGapAfter on a row not finished (below). */
 export function eventStandings(ev, entries, times, now = Date.now(), penalties = []) {
   const n = ev.stages.length;
+  // a stage the stewards cancelled (leaguesapi stewardStage, issue #117): nobody's time, position or penalty on it
+  // counts; a driver's cell there says so ({cancelled: true, totalMs: 0}), and it isn't one of the stages driven
+  const off = ev.stages.map((s) => !!(s && s.cancelled));
   const byDriver = new Map(entries.map((e) => [e.steam_id, { e, t: new Array(n).fill(null), pen: new Array(n).fill(0), over: 0 }]));
   for (const t of times) {
     const d = byDriver.get(t.steam_id);
@@ -390,7 +393,7 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
   for (const p of penalties) {
     const d = byDriver.get(p.steam_id);
     if (!d) continue;
-    if (p.stage_no != null && p.stage_no >= 0 && p.stage_no < n) d.pen[p.stage_no] += p.ms;
+    if (p.stage_no != null && p.stage_no >= 0 && p.stage_no < n) { if (!off[p.stage_no]) d.pen[p.stage_no] += p.ms; }
     else d.over += p.ms;
   }
   const driven = (x) => x && !x.retired;               // (a stage retired rather than driven: leaguesapi missed)
@@ -399,7 +402,7 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
   const stages = [];
   const cum = new Map();
   for (let k = 0; k < n; k++) {
-    const on = [...byDriver.values()].filter((d) => driven(d.t[k]) && !d.e.dsq).map((d) => {
+    const on = off[k] ? [] : [...byDriver.values()].filter((d) => driven(d.t[k]) && !d.e.dsq).map((d) => {
       const total = stageTotal(d, k);
       cum.set(d.e.steam_id, (cum.get(d.e.steam_id) || 0) + total);
       return { steamId: d.e.steam_id, name: d.e.name, totalMs: total, cumMs: cum.get(d.e.steam_id) };
@@ -421,6 +424,7 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
     // the stewards' penalties on stages not driven (yet) count on the total
     const stewardMs = d.over + d.pen.reduce((a, x) => a + x, 0);
     const cells = t.map((x, k) => {
+      if (off[k]) return x ? { cancelled: true, timeMs: null, penaltyMs: 0, stewardMs: 0, totalMs: 0, pos: null, cumPos: null, splits: null } : null;
       if (!x) return null;
       if (x.retired) return standIn(d, k, x);
       const s = stages[k].find((y) => y.steamId === e.steam_id) || {};
@@ -434,15 +438,16 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
     return {
       steamId: e.steam_id, name: e.name || 'Driver', country: e.country || null, avatar: e.avatar || null, car: e.car,
       cls: (carByName(e.car) || {}).cls || null, division: e.division || null,
-      status: st.status, reason: st.reason, done, driven: t.filter(driven).length, totalMs, stewardMs,
-      penaltyMs: t.reduce((a, x) => a + (driven(x) ? x.penalty_ms : 0), 0), stages: cells,
+      status: st.status, reason: st.reason, done, driven: t.filter((x, k) => driven(x) && !off[k]).length, totalMs, stewardMs,
+      penaltyMs: t.reduce((a, x, k) => a + (driven(x) && !off[k] ? x.penalty_ms : 0), 0), stages: cells,
       ...(cells.some((x) => x && x.retired) ? { retiredStages: cells.filter((x) => x && x.retired).length } : {}),
     };
   });
   for (const r of rows) {                              // a DNF kept in: every stage it did not drive priced as retired
-    if (ev.retireMs > 0 && r.status === 'dnf' && r.totalMs != null && r.stages.every((x, k) => x || slowest[k] != null)) {
+    if (ev.retireMs > 0 && r.status === 'dnf' && r.totalMs != null && r.stages.every((x, k) => x || off[k] || slowest[k] != null)) {
       const d = byDriver.get(r.steamId);
-      r.stages = r.stages.map((x, k) => x || standIn(d, k, null));
+      r.stages = r.stages.map((x, k) => x || (off[k] ? { cancelled: true, timeMs: null, penaltyMs: 0, stewardMs: 0, totalMs: 0, pos: null,
+        cumPos: null, splits: null } : standIn(d, k, null)));
       r.totalMs = r.stages.reduce((a, x) => a + x.totalMs, 0) + d.over;
       r.classified = true;
     }

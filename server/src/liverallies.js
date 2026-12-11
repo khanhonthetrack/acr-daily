@@ -199,6 +199,22 @@ export const customLogoUrl = (s) => (s && s.logo ? `/c/${s.id}/logo?v=${s.logo}`
 const customRules = (s) => ({ signupMin: null, firstStartMin: s.timing.firstStartMs / MIN, turnS: s.timing.turnMs / 1000,
   earlyS: LIVE.earlyMs / 1000, breakS: s.timing.breakMs / 1000, gapS: s.timing.gapMs / 1000, maxMoves: LIVE.maxMoves,
   stages: s.stages });
+/** A CUSTOM event's stages ACR Remixer makes (src/remixstages.js), for a driver registered in it to make before its
+ *  start (issue #118, lockekazumaru: made at DRIVE, with the game restarting, the driver missed their first start):
+ *  {remix: [{stageId, remix}]}, or {} with none. Its stages hidden (its maker's hide.stages): only from REMIX_AHEAD_MS
+ *  before the start (a remixed stage's id says where it is, and once made the game's menu shows it). */
+export const REMIX_AHEAD_MS = 3600000;
+async function remixAhead(env, s, starts, now) {
+  const sp = s.spec || {};
+  if (sp.hide && sp.hide.stages && now < starts - REMIX_AHEAD_MS) return {};
+  const tracks = new Set((sp.stages || []).map((x) => x && x.track));
+  const out = (await routesRows(env)).filter((r) => r.remix && tracks.has(r.track)).map((r) => {
+    let rx = null;
+    try { rx = JSON.parse(r.remix); } catch { /* (a broken one: the stage id alone) */ }
+    return { stageId: r.stage_id, remix: rx };
+  });
+  return out.length ? { remix: out } : {};
+}
 /** What a session's view says of its CUSTOM event (its code: to its maker only). */
 export const customOut = (s, sid) => ({ id: s.id, name: s.name, about: s.about, owner: s.owner, mine: !!sid && sid === s.owner,
   public: s.public, crew: s.crew, maxDrivers: s.maxDrivers, logo: customLogoUrl(s), cancelled: s.cancelled, page: `/c/${s.id}`,
@@ -992,7 +1008,8 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
       entrants: ups.map((u) => ({ ...person(u), car: u.car,
         rating: u.rating == null ? null : Math.round(u.rating), rank: u.rank ?? null,
         ...(s.crew ? { codriver: codriverOf(u) } : {}) })),
-      me: { signedIn: !!me, signedUp: !!mine, car: mine ? mine.car : null },
+      me: { signedIn: !!me, signedUp: !!mine, car: mine ? mine.car : null,
+        ...(mine && isCustom(s) ? await remixAhead(env, s, starts, now) : {}) },
       pollS: phase === 'signup' || now >= starts ? LIVE.pollS.signup : LIVE.pollS.idle });
     if (out.publishing) out.pollS = 2;
     return withTeams(env, out);
