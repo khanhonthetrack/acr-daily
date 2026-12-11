@@ -142,9 +142,12 @@ local function paused(t)
 end
 
 -- the game's own replay or Photo Mode on screen: the displays hidden there unless the app says keep them (hud.replay;
--- DashimakiG's suggestion, 3 Dec 2026). Only these few page classes are looked up, twice a second.
+-- DashimakiG's suggestion, 3 Dec 2026). Only these few page classes, twice a second; each one found is kept and only
+-- asked whether it is up. A search goes through every object of the engine (three of them, twice a second, on the game's
+-- thread: a player's "brief freezes every few seconds" with everything off, 5-10 Dec 2026), so none while your car is
+-- driving (main.lua's SLOW.moving: no replay or Photo Mode then), and none again for SEARCH_S after one.
 local PAGES = {"WB_ReplayPage_C", "WB_PhotomodePage_C", "WB_Photo_Page_C"}
-local page = {on = false, at = -1, said = nil}
+local page = {on = false, at = -1, said = nil, kept = {}, search_at = -1e9, SEARCH_S = 2.0}
 local function shown(w)
     if not (w and w:IsValid()) then return false end
     local ok, v = pcall(function()
@@ -159,14 +162,23 @@ local function game_page(t)
     if t - page.at < 0.5 then return page.on end
     page.at = t
     local on = nil
-    for _, cls in ipairs(PAGES) do
-        local ok, all = pcall(FindAllOf, cls)
-        if ok and all then
-            for _, w in ipairs(all) do
-                if shown(w) then on = cls break end
+    for _, k in ipairs(page.kept) do
+        if shown(k.w) then on = k.cls break end
+    end
+    local slow = rawget(_G, "SLOW")
+    if not on and not (slow and slow.moving) and t - page.search_at >= page.SEARCH_S then
+        page.search_at = t
+        local kept = {}
+        for _, cls in ipairs(PAGES) do
+            local ok, all = pcall(FindAllOf, cls)
+            if ok and all then
+                for _, w in ipairs(all) do
+                    kept[#kept + 1] = {w = w, cls = cls}
+                    if not on and shown(w) then on = cls end
+                end
             end
         end
-        if on then break end
+        page.kept = kept
     end
     if on ~= page.said then
         page.said = on
@@ -1201,5 +1213,7 @@ function tick(t)
     put_gate(ui.gate, data.gate, clock, t, dt)
     put_names(ui.names, t)
 end
+
+M._game_page = game_page                                -- (tests: test_mod_searches.lua)
 
 return M

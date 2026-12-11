@@ -1236,7 +1236,16 @@ end
 -- turns to comes `arrive` seconds into the run (the app's, from the stage's length): everyone gets it at the same time
 -- into their run. (Writes taken by the game: probed 29 Nov 2026.)
 local WEATHER_LEAD = 120.0          -- seconds into the run the weather starts to change
+local WEATHER_LOOK_S = 1.0          -- the weather actor not found: looked for again this often (before the start only)
 local wh = {}
+local function race_time()
+    -- the stage clock (s; 0: not running): the player's RaceStateData, not the drive to the start line nor a Service Park
+    local okr, rt = pcall(function()
+        local rs = UEHelpers.GetPlayerController().PlayerState.RaceStateData
+        return rs.bRaceTimeValid and rs.RaceTime or 0
+    end)
+    return okr and type(rt) == "number" and rt or 0
+end
 local function weather_hold(t)
     local okw, w = pcall(UEHelpers.GetWorld)
     local name = okw and w and w:IsValid() and w:GetFullName() or ""
@@ -1244,6 +1253,15 @@ local function weather_hold(t)
     if wh.world ~= name then wh = {world = name} end
     if wh.done or rawget(_G, "ACRDAILY_OURS") ~= true then return end
     if not (wh.actor and wh.actor:IsValid()) then
+        -- (a search through every object: once a second at most, and never once the stage clock runs, the hold is over
+        -- then; it ran every frame of a stage whose weather actor it didn't find, 11 Dec 2026)
+        if t - (wh.look or -1e9) < WEATHER_LOOK_S then return end
+        wh.look = t
+        if race_time() > 0 then
+            wh.done = true
+            log("weather: no weather actor found before the stage clock started: not held")
+            return
+        end
         wh.actor = live("BC_WeatherActor_C")
         if not wh.actor then return end
     end
@@ -1287,12 +1305,8 @@ local function weather_hold(t)
         log("weather: dynamic, %s -> %s at %.0f s of the sequence, moved %.0f s earlier: %.0f s into the run",
             first, target, change or -1, shift, change and (change - shift) or -1)
     end
-    -- the stage clock running (the player's RaceStateData: not the drive to the start line, nor a Service Park)
-    local okr, rt = pcall(function()
-        local rs = UEHelpers.GetPlayerController().PlayerState.RaceStateData
-        return rs.bRaceTimeValid and rs.RaceTime or 0
-    end)
-    if okr and rt > 0 then
+    local rt = race_time()
+    if rt > 0 then
         wh.done = true
         log("weather: released at %.0f s of the sequence (the stage clock at %.1f s)", wa.Timeline.Time, rt)
         return
@@ -1300,6 +1314,8 @@ local function weather_hold(t)
     wa.Timeline.StartTime = wh.day - wh.at
     wa.Timeline.Time = wh.at
 end
+
+D._weather_hold = weather_hold                           -- (tests: test_mod_searches.lua)
 
 --- every frame (appui.lua)
 function D.tick(t)

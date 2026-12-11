@@ -567,11 +567,14 @@ class Recorder:
 
     # ---- kept
     def _part(self, r):
+        # (made in one go, then written once: json.dump to the file wrote it piece by piece, ~6x as long, 28 ms every
+        # PART_S on the app's main thread 10 minutes into a stage; 11 Dec 2026, the freezes in events)
         try:
+            text = json.dumps({'head': r['head'], 'rows': r['rows'], 'live': self._live_out(r),
+                               'looks': r.get('looks') or []}, separators=(',', ':'))
             os.makedirs(folder(), exist_ok=True)
             with open(os.path.join(folder(), 'recording.part'), 'w', encoding='utf-8') as fh:
-                json.dump({'head': r['head'], 'rows': r['rows'], 'live': self._live_out(r), 'looks': r.get('looks') or []},
-                          fh, separators=(',', ':'))
+                fh.write(text)
         except OSError:
             pass
 

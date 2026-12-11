@@ -1,0 +1,78 @@
+-- The game mod's searches through every object of the engine (FindAllOf) kept off the frames of a stage being driven (a
+-- player's "brief freezes every few seconds" with everything off, 5-10 Dec 2026), run outside the game with stand-ins
+-- (test_mod_searches.py runs it with any Lua found). Prints "ok" or fails.
+local here = arg[1]
+local function check(c, msg) if not c then error(msg, 2) end end
+local searches = {}
+FindAllOf = function(cls)
+    searches[cls] = (searches[cls] or 0) + 1
+    return FOUND and FOUND[cls] or nil
+end
+RegisterHook = function() end
+local race = 0                                        -- the stage clock (s)
+local world = "World /Game/Maps/Stage1.Stage1"
+local function obj(name) return {IsValid = function() return true end, GetFullName = function() return name end} end
+package.preload["UEHelpers"] = function()
+    return {
+        GetWorld = function()
+            local w = obj(world)
+            return w
+        end,
+        GetPlayerController = function()
+            return {PlayerState = {RaceStateData = {bRaceTimeValid = race > 0, RaceTime = race}}}
+        end,
+    }
+end
+package.preload["hudkit"] = function()
+    return setmetatable({}, {__index = function() return function() end end})
+end
+local function count(cls) return searches[cls] or 0 end
+local function total() local n = 0 for _, v in pairs(searches) do n = n + v end return n end
+
+-- hud.lua: the game's replay / Photo Mode page looked for twice a second, but not by a search while the car drives
+SLOW = {moving = false}
+local H = dofile(here .. "/hud.lua")
+local gp = H._game_page
+check(gp(0.0) == false, "no page up")
+check(count("WB_ReplayPage_C") == 1, "searched once while standing")
+check(gp(0.6) == false and count("WB_ReplayPage_C") == 1, "not again before SEARCH_S")
+check(gp(2.1) == false and count("WB_ReplayPage_C") == 2, "again after SEARCH_S")
+SLOW.moving = true
+local before = total()
+for i = 1, 40 do gp(3.0 + i * 0.5) end
+check(total() == before, "no search while driving")
+SLOW.moving = false
+-- a page found is kept: asked whether it is up, not searched for again
+local up = false
+local page = {IsValid = function() return true end, IsVisible = function() return up end,
+              IsInViewport = function() return true end}
+FOUND = {WB_PhotomodePage_C = {page}}
+check(gp(30.0) == false, "found, not up")
+local n = total()
+SLOW.moving = true
+up = true
+check(gp(30.6) == true, "the page kept: seen up while the car is said to move")
+check(total() == n, "no search for it")
+up = false
+check(gp(31.2) == false, "put away")
+SLOW.moving = false
+FOUND = nil
+
+-- drive.lua: the weather actor, not found, looked for once a second before the start, never once the clock runs
+searches = {}
+_G.ACRDAILY_OURS = true
+local D = dofile(here .. "/drive.lua")
+local wh = D._weather_hold
+for i = 0, 59 do wh(100.0 + i / 60) end              -- a second of frames at the start line
+check(count("BC_WeatherActor_C") == 1, "once in a second, not every frame: " .. count("BC_WeatherActor_C"))
+wh(101.05)
+check(count("BC_WeatherActor_C") == 2, "again a second later")
+race = 3.0                                          -- the stage clock runs, still none found
+for i = 0, 600 do wh(102.1 + i / 60) end
+check(count("BC_WeatherActor_C") == 2, "none once the stage clock runs: " .. count("BC_WeatherActor_C"))
+-- the next stage: looked for again
+race = 0
+world = "World /Game/Maps/Stage2.Stage2"
+wh(200.0)
+check(count("BC_WeatherActor_C") == 3, "the next stage's")
+print("ok")
