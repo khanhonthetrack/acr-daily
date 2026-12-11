@@ -256,8 +256,13 @@ def supported(game):
 
 
 def needed(game, found=None):
-    """Two sets or more in the game, on a build it can be made for: the list is needed (one set shows its own)."""
-    return supported(game) and len(sets(game, found)) >= 2
+    """Two sets or more in the game, on a build it can be made for: the list is needed (one set shows its own). ACR
+    Remixer's tables count as two: alone they may name remixed stages not (or not all) in the game, and the game
+    crashes on one picked (remixed_in_game); our list carries only the ones there."""
+    if not supported(game):
+        return False
+    found = carriers(game) if found is None else found
+    return len(sets(game, found)) >= 2 or any(REMIXER.match(os.path.basename(s)) for s, _t in found)
 
 
 def signature(game, found=None):
@@ -277,6 +282,9 @@ def signature(game, found=None):
             except OSError:
                 return None
             parts.append('%s.%s:%d-%d' % (os.path.basename(stem).lower(), x, st.st_size, int(st.st_mtime)))
+    whole = sorted(remixed_in_game(game))                # (a remixed stage come or gone: made again)
+    if whole:
+        parts.append('remixed:' + ','.join(whole))
     return ';'.join(parts)
 
 
@@ -392,11 +400,56 @@ def merge(stock, theirs):
     return stock, brought, clash
 
 
-def remixer_rows(asset, stock):
+def remixed_stage(name):
+    """The remixed stage a row is of ('SG418302L6000HafrenSouthFullForward' -> 'SG418302L6000HafrenSouth'), or None."""
+    from .remix import LEVELS
+    m = re.match(r'^(SG\d{1,9}L\d{3,6}(?:%s))' % '|'.join(sorted(LEVELS, key=len, reverse=True)), name or '')
+    return m.group(1) if m else None
+
+
+def remixed_in_game(game):
+    """The remixed stages whose containers are whole in ~mods (pak, ucas and utoc, none empty): {stage name}. A batch
+    of ACR Remixer's builds stopped half way (or the game closed under it) leaves its tables naming stages that are not
+    there, or only some of their files: picked in the game's menu, the game crashes (a driver, 11 Dec 2026: 15 stages
+    at once stopped, then no rally would start and switching stage crashed the game, until ~mods was emptied)."""
+    out = set()
+    d = os.path.join(_paks(game), '~mods')
+    try:
+        names = os.listdir(d)
+    except OSError:
+        return out
+    for n in names:
+        m = re.match(r'^pakchunk99-(SG\d{1,9}L\d{3,6}[A-Za-z]+)_Stagegen_\d+_P\.utoc$', n)
+        if not m:
+            continue
+        stem = os.path.join(d, n[:-len('.utoc')])
+        try:
+            if all(os.path.getsize(stem + '.' + x) > 0 for x in EXTS):
+                out.add(m.group(1))
+        except OSError:
+            pass
+    return out
+
+
+def remixer_rows(asset, stock, whole=None):
     """ACR Remixer's copy of a table (REMIXER) cut to its own rows: its stages' and the game's (stock: the game's
-    copy), the other sets' it copied left out (each set brings its own, if still in the game). -> asset."""
+    copy), the other sets' it copied left out (each set brings its own, if still in the game). whole: the remixed
+    stages in the game (remixed_in_game), None for all: a row of one not in it is left out, and a game's row that names
+    one is the game's own (its other remixed stages then wait for the remixer's tables to be right again). -> asset."""
     game = {r['Name'] for r in _rows(stock)}
-    _rows(asset)[:] = [r for r in _rows(asset) if r['Name'] in game or REMIXED.match(r['Name'])]
+    keep = []
+    for r in _rows(asset):
+        if REMIXED.match(r['Name']):
+            st = remixed_stage(r['Name'])
+            if whole is None or st is None or st in whole:
+                keep.append(r)
+        elif r['Name'] in game:
+            if whole is not None:
+                named = {remixed_stage(x) for x in re.findall(r'SG\d{1,9}L\d{3,6}[A-Za-z]+', json.dumps(r))}
+                if named - {None} - whole:
+                    continue                             # (names a stage not in the game: the game's own row)
+            keep.append(r)
+    _rows(asset)[:] = keep
     return asset
 
 
@@ -500,7 +553,7 @@ def build(game, tool=None, run=None):
             with open(dst, encoding='utf-8') as f:
                 return json.load(f)
 
-        mod, counts = os.path.join(work, 'mod'), {}
+        mod, counts, whole = os.path.join(work, 'mod'), {}, remixed_in_game(game)
         for k, table in enumerate(TABLES):
             theirs = []
             for i, (who, root, remixer) in enumerate(legacy):
@@ -512,7 +565,7 @@ def build(game, tool=None, run=None):
             base = load(os.path.join(work, 'stock'), table, 'stock-%d' % k)
             if base is None:
                 raise ListError('build', "the game's %s isn't where it should be" % table.rsplit('/', 1)[-1])
-            theirs = [(who, remixer_rows(j, base) if remixer else j) for who, j, remixer in theirs]
+            theirs = [(who, remixer_rows(j, base, whole) if remixer else j) for who, j, remixer in theirs]
             merged, brought, _clash = merge(base, theirs)
             for who, names in brought.items():
                 counts[who] = counts.get(who, 0) + len(names)

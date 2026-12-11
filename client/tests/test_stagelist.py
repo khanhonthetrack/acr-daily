@@ -218,6 +218,7 @@ class Built(unittest.TestCase):
             row('Wales', 'W', 'SG418302L6000HafrenSouth'), row('AcrXsThi04', 'Thierache'),
             row('SG418302L6000HafrenSouth', 'Wales'), row('WrcgKeSS1', 'WrcgKenya')])
         self.put(self.mods, remixer, index(TRACKS, LEVELS))
+        self.put(self.mods, 'pakchunk99-SG418302L6000HafrenSouth_Stagegen_9_P', b'a stage')   # (its stage: in the game)
         sl.build(self.game, self.tool, run=self.fake)
         tracks = [r['Name'] for r in sl._rows(self.written['DT_Tracks.uasset'])]
         self.assertEqual(tracks, ['Wales', 'WrcgKeSS1', 'WrcgTossa', 'SG418302L6000HafrenSouth'])
@@ -226,6 +227,34 @@ class Built(unittest.TestCase):
         self.assertIn('SG418302L6000HafrenSouth', json.dumps(wales))   # (the game's row it adds its stage to: kept)
         self.assertTrue(sl.REMIXER.match('pakchunk99-Tables_Stagegen_9999_P'))    # (its later name)
         self.assertFalse(sl.REMIXER.match('pakchunk99-SG418302L6000HafrenSouth_Stagegen_9_P'))
+
+    def test_a_remixed_stage_not_whole_in_the_game_is_left_out(self):
+        # (a driver, 11 Dec 2026: ACR Remixer building 15 stages at once, stopped and the game closed under it; then no
+        # rally would start and switching stage crashed the game, until ~mods was emptied. Its tables named stages that
+        # weren't there, or only some of their files)
+        for stem in ('zz_acrxs_registry_P', 'zz_acrxs_lousa_registry_P', 'pakchunk99-SandoRegistry_2_P',
+                     'pakchunk99-WrcgStages_P'):
+            for x in sl.EXTS:
+                os.remove(os.path.join(self.sets[stem][0], stem + '.' + x))
+            del self.sets[stem]
+        remixer = 'pakchunk99-Tables_Stagegen_9_P'
+        self.sets[remixer] = (self.mods, [TRACKS, LEVELS], [
+            row('Wales', 'W', 'SG1L6000HafrenSouthFullForward', 'SG2L6000HafrenSouthFullForward'),
+            row('SG1L6000HafrenSouth', 'Wales'), row('SG2L6000HafrenSouth', 'Wales'), row('SG3L6000Elatia', 'Greece')])
+        self.put(self.mods, remixer, index(TRACKS, LEVELS))
+        self.assertTrue(sl.needed(self.game))                   # (its tables alone: our list, with only what's there)
+        self.put(self.mods, 'pakchunk99-SG3L6000Elatia_Stagegen_9_P', b'a stage')          # (whole)
+        self.put(self.mods, 'pakchunk99-SG2L6000HafrenSouth_Stagegen_9_P', b'a stage')     # (its .ucas empty: cut off)
+        open(os.path.join(self.mods, 'pakchunk99-SG2L6000HafrenSouth_Stagegen_9_P.ucas'), 'wb').close()
+        self.assertEqual(sl.remixed_in_game(self.game), {'SG3L6000Elatia'})                # (SG1: no files at all)
+        sl.build(self.game, self.tool, run=self.fake)
+        rows = {r['Name']: r for r in sl._rows(self.written['DT_Tracks.uasset'])}
+        self.assertEqual(sorted(rows), ['SG3L6000Elatia', 'Wales'])
+        self.assertEqual(rows['Wales'], row('Wales', 'W'))             # (it named stages not there: the game's own row)
+        self.assertFalse(sl.stale(self.game))
+        with open(os.path.join(self.mods, 'pakchunk99-SG2L6000HafrenSouth_Stagegen_9_P.ucas'), 'wb') as f:
+            f.write(b'built again')                                    # (made whole again: the list made again)
+        self.assertTrue(sl.stale(self.game))
 
     def test_one_under_the_old_name_is_made_again_under_the_new(self):
         old = sl.OLD_NAMES[0]
