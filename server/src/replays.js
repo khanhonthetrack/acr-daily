@@ -331,6 +331,35 @@ const parseEvent = (ref) => {
   const m = String(ref || '').match(/^event:(\d+):(\d+)$/);
   return m ? { id: +m[1], no: +m[2] } : null;
 };
+/** The stage a run is, by the server's own name for it (the daily's schedule, the event's stage list), or null. The
+ *  head's track is the game's name in the player's language ("Grèce Elatia inversé", "モンテカルロ Sommet de Turini")
+ *  or its short form ("Alsace Forêt" for "Alsace Forêt de Munster"), which the routes don't know: half the replays
+ *  sent went to review as "no road known", the DNFs the game lost never taken back (#101, 11 Dec 2026). */
+export async function stageTrack(env, kind, ref) {
+  try {
+    if (kind === 'daily') {
+      const d = parseDaily(ref);
+      const s = d && await env.DB.prepare('SELECT track FROM schedule WHERE date = ? AND slot = ?').bind(d.date, d.slot).first();
+      return s ? s.track : null;
+    }
+    if (kind === 'event') {
+      const e = parseEvent(ref);
+      const v = e && await env.DB.prepare('SELECT stages FROM league_events WHERE id = ?').bind(e.id).first();
+      const st = v ? JSON.parse(v.stages || '[]')[e.no] : null;
+      return st && st.track ? String(st.track) : null;
+    }
+  } catch { /* (no such table in a test world, stages not JSON): the head's own name then */ }
+  return null;
+}
+
+/** The road for a replay: by the stage the run is (as the server has it), else by the head's name. */
+async function roadOf(env, deps, h, run) {
+  const kind = run ? run.kind : String(h.kind || ''), ref = run ? run.ref : h.ref;
+  const own = await stageTrack(env, kind, ref);
+  const p = own ? await deps.route(own) : null;
+  return p && p.length > 2 ? p : deps.route(String(h.track || ''));
+}
+
 const fmt = (ms) => {
   if (ms == null) return '-';
   const s = Math.floor(ms / 1000);
@@ -586,7 +615,7 @@ async function upload(env, me, doc, bytes, wantPublic, now, deps) {
     if (had) return json({ code: had.code, verdict: had.verdict, action: had.action, again: true });
   }
   const { results: keyRows } = await env.DB.prepare('SELECT key FROM replay_keys WHERE steam_id = ?').bind(me.steam_id).all();
-  const points = await deps.route(String(h.track || ''));
+  const points = await roadOf(env, deps, h, run);
   const s = run ? await situation(env, run, me.steam_id, now) : null;
   const v = await verifyReplay(doc, { run, points, keys: keyRows.map((k) => k.key), uploader: me.steam_id, lost: s ? s.lost : '' });
   if (v.verdict === 'refused') return json({ verdict: 'refused', report: v.report }, 422);
@@ -724,6 +753,55 @@ export async function adminAccept(env, code, body, now, deps) {
       row.ref || null, now),
   ]);
   return json({ ok: true, action });
+}
+
+/** The admin's re-check: replays left in review as "no road known" (the head's name in the player's language: #101)
+ *  checked again against the road the run's stage has, as the upload would now. A clean one does what its upload
+ *  would have done (the DNF taken back, the missing result put in, the weekly cap kept); the rest keep their verdict
+ *  with the road's notes. body: {dry: true} says what it would do and changes nothing; {codes: [...]} only those.
+ *  -> {checked, results: [{code, steamId, ref, was, verdict, action, notes}]} */
+export async function adminRecheck(env, body, now, deps) {
+  const { json } = deps;
+  const dry = !!(body && body.dry);
+  const codes = body && Array.isArray(body.codes) ? body.codes.map(String).filter((c) => /^[a-z0-9]{10}$/.test(c)).slice(0, 200) : null;
+  const { results: rows } = await env.DB.prepare(`SELECT f.code, f.rid, f.steam_id, f.ref, f.verdict, f.report, f.action, f.data, p.name
+      FROM replay_files f LEFT JOIN players p ON p.steam_id = f.steam_id
+      WHERE f.verdict = 'review' AND f.report LIKE '%no road known%' AND f.created > ? ORDER BY f.created`).bind(now - 30 * DAY).all();
+  const out = [];
+  for (const row of rows) {
+    if (codes && !codes.includes(row.code)) continue;
+    const r = { code: row.code, steamId: row.steam_id, ref: row.ref, was: row.verdict, verdict: row.verdict, action: row.action || null, notes: [] };
+    out.push(r);
+    const got = await readFile(new Uint8Array(row.data));
+    if (got.error) { r.notes.push(`the file can't be read (${got.error})`); continue; }
+    const doc = got.doc, h = doc.head;
+    const run = row.rid ? await env.DB.prepare('SELECT * FROM replay_runs WHERE rid = ?').bind(row.rid).first() : null;
+    const points = await roadOf(env, deps, h, run);
+    if (!(points && points.length > 2)) { r.notes.push('still no road for this stage'); continue; }
+    const { results: keyRows } = await env.DB.prepare('SELECT key FROM replay_keys WHERE steam_id = ?').bind(row.steam_id).all();
+    const s = run ? await situation(env, run, row.steam_id, now) : null;
+    const v = await verifyReplay(doc, { run, points, keys: keyRows.map((k) => k.key), uploader: row.steam_id, lost: s ? s.lost : '' });
+    r.verdict = v.verdict;
+    r.notes.push(...v.report.notes);
+    const me = { steam_id: row.steam_id, name: row.name };
+    let action = row.action;
+    if (s && v.auto && !TOOK.test(row.action || '')) {
+      if (dry) { r.action = `would be taken back (${s.why})`; continue; }
+      ({ action } = await applyProof(env, me, run, s, h, v.finMs, row.code, now, deps, (fn) => takeBack(env, me, v, now, fn)));
+      r.action = action;
+    } else if (s && !v.auto) r.notes.push('its DNF stays for the admin: the checks still want a look');
+    if (dry) continue;
+    const report = { ...v.report, notes: [...v.report.notes, 'checked again against the road (#101)'] };
+    const stmts = [env.DB.prepare('UPDATE replay_files SET verdict = ?, report = ?, action = ? WHERE code = ?')
+      .bind(v.verdict, JSON.stringify(report), action || null, row.code)];
+    if (TOOK.test(action || '') && !TOOK.test(row.action || '')) {
+      stmts.push(env.DB.prepare('UPDATE replay_runs SET uploaded = ? WHERE rid = ?').bind(row.code, run.rid));
+      stmts.push(noticeStmt(env, row.steam_id, 'replay', `Your replay was checked again and proved the finish the game lost. ${action}. /r/${row.code}`,
+        row.ref || null, now));
+    }
+    await env.DB.batch(stmts);
+  }
+  return json({ checked: out.length, dry, results: out });
 }
 
 /** A DNF taken back by a replay (fn does it): its checks clean and its finish on the server in time (verifyReplay's

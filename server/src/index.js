@@ -73,7 +73,7 @@ import { FAVICON, logoSvg } from './logo.js';
 import { officialDay, WEEKEND_RULES } from './weekend.js';
 import { normCode } from './leagues.js';
 import { adminDeleteRally, bannerResponse, leagueDiscordTick, leaguesApi, removeBanner, replayStageTime } from './leaguesapi.js';
-import { adminAccept, adminReplays, replaysApi } from './replays.js';
+import { adminAccept, adminRecheck, adminReplays, replaysApi } from './replays.js';
 import { replayPage } from './replaypage.js';
 import { setupsApi } from './setups.js';
 import { setupPage, setupsPage } from './setupspage.js';
@@ -1489,6 +1489,8 @@ async function adminCall(req, env, path) {
     const r = await adminSupporterRemove(env, decodeURIComponent(rs[1]));
     return r.error ? err(r.error, 404) : json(r);
   }
+  // (replays left in review as "no road known": checked again by the stage's own road, #101; {dry: true} first)
+  if (path === '/api/admin/replays/recheck' && req.method === 'POST') return adminRecheck(env, body, Date.now(), replayDeps(req, env, new URL(req.url)));
   const ra = path.match(/^\/api\/admin\/replays\/([a-z0-9]{10})\/accept$/);   // (one in review: its DNF taken back)
   if (ra && req.method === 'POST') return adminAccept(env, ra[1], body, Date.now(), replayDeps(req, env, new URL(req.url)));
   if (path === '/api/admin/dnfs' && req.method === 'GET') {
