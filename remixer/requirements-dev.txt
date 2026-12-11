@@ -1,0 +1,5 @@
+# SPDX-FileCopyrightText: 2026 hiro98 (vale981) and the ACR Remixer contributors
+# SPDX-License-Identifier: GPL-3.0-or-later
+# tests: python -m pytest tests (CI: -m "not game"); formatting: ruff format, ruff check
+pytest>=8.0
+ruff>=0.17

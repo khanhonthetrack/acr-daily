@@ -9,7 +9,7 @@ name: remixer
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, 'claude/**']   # (a branch's build: its VERSIONS entry can go into the app before it reaches main)
     paths: ['remixer/**', '.github/workflows/remixer.yml']
 
 permissions:

@@ -1,0 +1,25 @@
+# ACR Remixer: ACR DAILY's build
+
+This folder is a copy of [ACR Remixer](https://github.com/vale981/acr-remixer) by hiro98 (vale981) and its
+contributors, **GPL-3.0-or-later** (LICENSE, LICENSES/, REUSE.toml): its backend (`stagegen/`), the open-source Oodle
+shim, the PyInstaller spec and the tests. Not the GUI. It is a separate program under its own licence, not part of the
+ACR DAILY app (MIT): the app downloads its build and runs it as a command line (client/acr_daily/remix.py).
+
+- Upstream: `main` at `4595341b6eee693915099d13a5d32a92fe74640a` (after v0.4.5, 7 Dec 2026: synthetic-stage and pace-note work).
+- Version: VERSION (`0.4.5-acrd.N`). The workflow .github/workflows/remixer.yml builds
+  `stagegen-backend.exe` and publishes it as release `remixer-v<version>`; the app fetches it by its SHA-256
+  (remix.VERSIONS). A published version is never rebuilt: change VERSION for any change here.
+
+## ACR DAILY's changes (players' reports on REMIX, 3-10 Dec 2026)
+
+1. **Collision follows the actors** (`collision_follows_actors`, on): each prop's baked collision now does what its
+   visual did (moved with the same transform, kept, or dropped), instead of being assigned triangle by triangle with
+   another rule. Fixes invisible walls and rocks beside the road (parked giant scenery, hidden tape poles, cut route
+   cells, repeated pieces), and props with no collision (log stacks, PCG rocks). Off: `--cfg collision_follows_actors=false`.
+2. **Service park props taken along by a piece keep their collision.**
+3. **Joins: exact inverse of the join smoothing** for ground ownership (`join_exact_inverse`, on): both pieces no
+   longer drop the same ground beside the road at a join.
+4. **The build never hangs at "finishing"**: the drive check's triangle search bounded, and run with a 600 s limit.
+
+Checked with the tests (`python -m pytest tests -m "not game"`) only; not yet driven in the game. These should go back
+upstream as pull requests (AGENTS.md).

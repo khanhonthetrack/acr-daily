@@ -1,0 +1,5 @@
+# backend (stagegen); matplotlib is optional (PNG previews in development only)
+numpy>=2.0
+scipy>=1.13
+# the stage menu's route map and elevation profile, the build report's coverage map
+pillow>=10.0
