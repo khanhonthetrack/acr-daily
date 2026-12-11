@@ -3051,5 +3051,16 @@ export default {
  "The credits a finish pays are shown on SS1, the time trial and CODRIVER.": "完走で得られるクレジットがSS1、タイムトライアル、CODRIVERに表示されます。",
  "Replays: a DNF the server followed for up to 5 minutes is taken back by itself (was 1 minute).": "リプレイ：サーバーが最大5分間追跡したDNFは自動で取り消されます（以前は1分）。",
  "Your rating now counts only the two dailies, and cup matches only in cups started by the MINI CHALLENGE.": "レーティングは2つのデイリーのみ、カップ戦はMINI CHALLENGEで始まったカップのみが対象になりました。",
- "Teams: no limit on the number of drivers in a team.": "チーム：チームのドライバー数に上限がなくなりました。"
+ "Teams: no limit on the number of drivers in a team.": "チーム：チームのドライバー数に上限がなくなりました。",
+ "Fixes: custom events, repairs at service, the game's menus": "修正：CUSTOMイベント、サービスでの修理、ゲームのメニュー",
+ "CUSTOM: the second event of the night lets its drivers in (they stayed waiting until a DNS).": "CUSTOM：その夜2つ目のイベントでもドライバーが参加できるようになりました（以前はDNSになるまで待機のままでした）。",
+ "Championships: when the game loads a rally's last stage again after its finish, your result counts (it was a DNF \"the event's stages changed in the game\").": "チャンピオンシップ：フィニッシュ後にゲームがラリーの最終ステージを再読み込みしても、結果がカウントされます（以前は「イベントのステージがゲーム内で変更された」でDNFでした）。",
+ "Damage repaired at the Service Park no longer comes back at the first knock on the next stage.": "サービスパークで修理したダメージが、次のステージで軽くぶつけただけで戻ることはなくなりました。",
+ "After a rally's last stage, the game's Main Menu button no longer restarts the stage.": "ラリーの最終ステージの後、ゲームのメインメニューボタンでステージが再スタートしなくなりました。",
+ "No more short freezes every few seconds during rally events.": "ラリーイベント中に数秒ごとに起きていた短いカクつきがなくなりました。",
+ "Tossa de Mar: the game's list no longer shows Thiérache, which crashed the game when picked.": "Tossa de Mar：ゲームのリストにThiérache（選ぶとゲームがクラッシュ）が表示されなくなりました。",
+ "Liveries: the car filter works again, and the list loads a page at a time.": "カラーリング：車のフィルターが再び使えるようになり、リストはページごとに読み込まれます。",
+ "Live cars: you see every driver on your stage, whatever language their game is in.": "ライブカー：ゲームの言語に関係なく、同じステージのすべてのドライバーが見えます。",
+ "New in COMMUNITY › CARS: JJ SimLab's Mitsubishi Evo VIII, installed in one click, for offline practice (dailies, leagues and CAREER use the game's own cars).": "COMMUNITY › CARS に追加：JJ SimLab の Mitsubishi Evo VIII をワンクリックでインストール。オフライン練習用です（デイリー、リーグ、CAREER はゲーム本来の車を使います）。",
+ "A community car, and fixes for custom events and service": "コミュニティカーと、CUSTOMイベントとサービスの修正"
 };

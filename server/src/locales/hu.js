@@ -3051,5 +3051,16 @@ export default {
  "The credits a finish pays are shown on SS1, the time trial and CODRIVER.": "A célba érésért járó kreditek látszanak az SS1-en, az időfutamon és a CODRIVER-ben.",
  "Replays: a DNF the server followed for up to 5 minutes is taken back by itself (was 1 minute).": "Visszajátszások: a szerver által legfeljebb 5 percig követett DNF magától visszavonódik (eddig 1 perc).",
  "Your rating now counts only the two dailies, and cup matches only in cups started by the MINI CHALLENGE.": "A rangsorod mostantól csak a két napi versenyt számolja, a kupameccseket pedig csak a MINI CHALLENGE által indított kupákban.",
- "Teams: no limit on the number of drivers in a team.": "Csapatok: nincs korlát a csapat versenyzőinek számára."
+ "Teams: no limit on the number of drivers in a team.": "Csapatok: nincs korlát a csapat versenyzőinek számára.",
+ "Fixes: custom events, repairs at service, the game's menus": "Javítások: egyedi események, javítás a szervizben, a játék menüi",
+ "CUSTOM: the second event of the night lets its drivers in (they stayed waiting until a DNS).": "EGYEDI: az este második eseménye is beengedi a versenyzőit (eddig DNS-ig várakoztak).",
+ "Championships: when the game loads a rally's last stage again after its finish, your result counts (it was a DNF \"the event's stages changed in the game\").": "Bajnokságok: ha a játék a cél után újra betölti a rali utolsó szakaszát, az eredményed számít (eddig DNF volt: „az esemény szakaszai megváltoztak a játékban”).",
+ "Damage repaired at the Service Park no longer comes back at the first knock on the next stage.": "A szervizparkban kijavított sérülés már nem jön vissza a következő szakasz első kisebb ütközésénél.",
+ "After a rally's last stage, the game's Main Menu button no longer restarts the stage.": "A rali utolsó szakasza után a játék Főmenü gombja már nem indítja újra a szakaszt.",
+ "No more short freezes every few seconds during rally events.": "Nincs többé pár másodpercenkénti rövid akadás a raliesemények alatt.",
+ "Tossa de Mar: the game's list no longer shows Thiérache, which crashed the game when picked.": "Tossa de Mar: a játék listája már nem mutatja Thiérache-t, ami kiválasztva összeomlasztotta a játékot.",
+ "Liveries: the car filter works again, and the list loads a page at a time.": "Festések: az autószűrő újra működik, és a lista oldalanként töltődik be.",
+ "Live cars: you see every driver on your stage, whatever language their game is in.": "Élő autók: a szakaszodon minden versenyzőt látsz, bármilyen nyelvű is a játéka.",
+ "New in COMMUNITY › CARS: JJ SimLab's Mitsubishi Evo VIII, installed in one click, for offline practice (dailies, leagues and CAREER use the game's own cars).": "Új a KÖZÖSSÉG › AUTÓK alatt: JJ SimLab Mitsubishi Evo VIII-a, egy kattintással telepítve, offline gyakorláshoz (a dailyk, ligák és a KARRIER a játék saját autóit használják).",
+ "A community car, and fixes for custom events and service": "Egy közösségi autó, és javítások az egyedi eseményekhez és a szervizhez"
 };

@@ -3087,5 +3087,16 @@ export default {
  "The credits a finish pays are shown on SS1, the time trial and CODRIVER.": "Os créditos de terminar aparecem no SS1, no contrarrelógio e no CODRIVER.",
  "Replays: a DNF the server followed for up to 5 minutes is taken back by itself (was 1 minute).": "Replays: um DNF que o servidor seguiu até 5 minutos é anulado sozinho (antes 1 minuto).",
  "Your rating now counts only the two dailies, and cup matches only in cups started by the MINI CHALLENGE.": "O teu rating agora conta só os dois dailies, e os duelos de taça só nas taças iniciadas pelo MINI CHALLENGE.",
- "Teams: no limit on the number of drivers in a team.": "Equipas: sem limite de pilotos por equipa."
+ "Teams: no limit on the number of drivers in a team.": "Equipas: sem limite de pilotos por equipa.",
+ "Fixes: custom events, repairs at service, the game's menus": "Correções: eventos personalizados, reparações na assistência, os menus do jogo",
+ "CUSTOM: the second event of the night lets its drivers in (they stayed waiting until a DNS).": "PERSONALIZADO: o segundo evento da noite deixa entrar os seus pilotos (ficavam à espera até um DNS).",
+ "Championships: when the game loads a rally's last stage again after its finish, your result counts (it was a DNF \"the event's stages changed in the game\").": "Campeonatos: quando o jogo volta a carregar a última especial de um rali depois da meta, o teu resultado conta (era um DNF “as especiais do evento mudaram no jogo”).",
+ "Damage repaired at the Service Park no longer comes back at the first knock on the next stage.": "Os danos reparados no parque de assistência já não voltam ao primeiro toque na especial seguinte.",
+ "After a rally's last stage, the game's Main Menu button no longer restarts the stage.": "Depois da última especial de um rali, o botão Menu principal do jogo já não reinicia a especial.",
+ "No more short freezes every few seconds during rally events.": "Acabaram os pequenos engasgos a cada poucos segundos durante os eventos de rali.",
+ "Tossa de Mar: the game's list no longer shows Thiérache, which crashed the game when picked.": "Tossa de Mar: a lista do jogo já não mostra Thiérache, que bloqueava o jogo ao ser escolhido.",
+ "Liveries: the car filter works again, and the list loads a page at a time.": "Pinturas: o filtro por carro volta a funcionar e a lista carrega uma página de cada vez.",
+ "Live cars: you see every driver on your stage, whatever language their game is in.": "Carros ao vivo: vês todos os pilotos da tua especial, seja qual for a língua do jogo deles.",
+ "New in COMMUNITY › CARS: JJ SimLab's Mitsubishi Evo VIII, installed in one click, for offline practice (dailies, leagues and CAREER use the game's own cars).": "Novo em COMUNIDADE › CARROS: o Mitsubishi Evo VIII da JJ SimLab, instalado com um clique, para treinar offline (as dailies, as ligas e a CARREIRA usam os carros do jogo).",
+ "A community car, and fixes for custom events and service": "Um carro da comunidade e correções para eventos personalizados e a assistência"
 };

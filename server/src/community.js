@@ -75,7 +75,7 @@ const SANDO_CHILE_BIOBIO = {
 };
 
 // JJ SimLab's Mitsubishi Evo VIII (github.com/JJSimLab/Mitsubishi-Evo-VIII-ACR), the first
-// community car (the user, 7 Dec 2026, test builds). Its maker ships it with its own installer, which backs up the
+// community car (the user, 7 Dec 2026, test builds; public from 0.2.12). Its maker ships it with its own installer, which backs up the
 // player's saves, settings and other mods before it changes anything, refuses to install over his full Rally
 // Collection, and takes the car out again ("Use original cars"): so, like Sando's stages, the app downloads the
 // official release zip from GitHub (checked by size and SHA-256), unpacks it and opens that installer; it never
@@ -84,7 +84,7 @@ const SANDO_CHILE_BIOBIO = {
 const JJSIMLAB_EVO8 = {
   id: 'jjsimlab-evo8',
   kind: 'car',
-  testOnly: true,
+  minApp: '0.2.12',                            // (public from 0.2.12, 11 Dec 2026: an app before it knows no car item)
   install: 'manager',
   managerName: "JJ SimLab's Evo 8 installer",
   tool: "JJ SimLab's Evo 8 installer",

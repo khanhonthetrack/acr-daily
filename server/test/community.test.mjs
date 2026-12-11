@@ -17,10 +17,13 @@ test('the catalog: tracks and cars; ACR DAILY London among the tracks, with its 
   assert.ok(london);
   assert.match(london.manifest, /^https:\/\/github\.com\/khanhonthetrack\/acr-daily\/releases\/download\/acrdaily-london\/manifest\.json$/);
   assert.match(london.image, /^https:\/\//);
-  assert.deepEqual(c.categories[1].items, []);                       // (a public app: no car yet, the Evo is a test build's)
+  assert.deepEqual(c.categories[1].items, []);                       // (an app of unknown version: no car)
+  const cars = (app) => catalog('https://acrdaily.com', { app }).categories[1].items.map((it) => it.id);
+  assert.deepEqual(cars('0.2.11'), []);                              // (before 0.2.12: no car item known)
+  assert.deepEqual(cars('0.2.12'), ['jjsimlab-evo8']);               // (public from 0.2.12)
 });
 
-test('the first car: JJ SimLab\'s Evo VIII, to test builds, from its own GitHub release, opened in its own installer', () => {
+test('the first car: JJ SimLab\'s Evo VIII, public from 0.2.12, from its own GitHub release, opened in its own installer', () => {
   const cars = catalog('https://acrdaily.com', { test: true }).categories.find((c) => c.id === 'cars').items;
   assert.deepEqual(cars.map((it) => it.id), ['jjsimlab-evo8']);
   const evo = cars[0];

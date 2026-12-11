@@ -76,7 +76,7 @@ const NEXT = [
 export const CHANGELOG = [
   {
     // CAREER (src/career.js, client career.py / ig_careerpages.py) and its LICENCES (src/licences.js, ig_career.py).
-    version: '0.2.12', date: '2026-12-07', title: N_("CAREER: from Rookie to World, with your own money"), photo: 'remix',
+    version: '0.2.13', date: '2026-12-11', title: N_("CAREER: from Rookie to World, with your own money"), photo: 'remix',
     changes: [
       NEW(N_("CAREER, a new tab at the top: five rallies a season in your championship, Rookie to World, scored as in the world championship.")),
       NEW(N_("One route for every tier, 20 stages over three days: Rookies drive the first 8, World drivers all 20.")),
@@ -90,6 +90,22 @@ export const CHANGELOG = [
       NEW(N_("A few tests start with the car already broken: a tired engine, a sick gearbox, a hot radiator. Bring it home fast.")),
       NEW(N_("Each stage is made on your PC by ACR Remixer from pace notes. Only one section is timed: its result shows as you leave it.")),
       NOTE(N_("Gold on every test of a licence earns its gold licence, a bonus. Every test has its own leaderboard.")),
+    ],
+  },
+  {
+    // since 0.2.11 (b72ed9cf..): #103/#112 (3ca19998), #104 (9d7a6b38), #105 (8de96a37), #108 (ba84eb1b),
+    // #109 (441c6793), #110 (8b0137f5), a league's last stage reloaded (01bb5061), live rooms by stage (e8c36b21).
+    version: '0.2.12', date: '2026-12-11', title: N_("A community car, and fixes for custom events and service"), photo: 'alsace',
+    changes: [
+      NEW(N_("New in COMMUNITY › CARS: JJ SimLab's Mitsubishi Evo VIII, installed in one click, for offline practice (dailies, leagues and CAREER use the game's own cars).")),
+      FIX(N_("CUSTOM: the second event of the night lets its drivers in (they stayed waiting until a DNS).")),
+      FIX(N_("Championships: when the game loads a rally's last stage again after its finish, your result counts (it was a DNF \"the event's stages changed in the game\").")),
+      FIX(N_("Damage repaired at the Service Park no longer comes back at the first knock on the next stage.")),
+      FIX(N_("After a rally's last stage, the game's Main Menu button no longer restarts the stage.")),
+      BETTER(N_("No more short freezes every few seconds during rally events.")),
+      FIX(N_("Tossa de Mar: the game's list no longer shows Thiérache, which crashed the game when picked.")),
+      FIX(N_("Liveries: the car filter works again, and the list loads a page at a time.")),
+      BETTER(N_("Live cars: you see every driver on your stage, whatever language their game is in.")),
     ],
   },
   {
