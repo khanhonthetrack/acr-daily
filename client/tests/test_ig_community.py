@@ -14,7 +14,7 @@ from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from acr_daily import communityui, ig_community, ingameapp  # noqa: E402
-from test_communityui import CATALOG, EXPORTER, LONDON, MAN, Now, RIUDECANYES, SANDO, SAVALLA  # noqa: E402
+from test_communityui import CATALOG, EXPORTER, LIVERIES, LONDON, MAN, Now, RIUDECANYES, SANDO, SAVALLA  # noqa: E402
 from test_tabs import Harness  # noqa: E402
 
 
@@ -215,6 +215,29 @@ class InGameCommunity(Harness):
         self.assertEqual(self.a.community_picks.get('tracks'), 'acrdaily-london')
         start.assert_called_once()
         self.assertEqual(start.call_args.args[0]['id'], 'acrdaily-london')
+
+
+    def test_liveries_a_car_picked_from_its_list_filters_and_a_page_at_a_time(self):
+        """LIVERIES in the game: the car picked from its list narrows them, LV_PAGE tiles at a time (issue #110)."""
+        a = self.a
+        lv = LIVERIES['liveries']
+        many = [dict(lv[0], id=100 + i, published=i) for i in range(90)] + [dict(lv[1], id=300 + i, published=i)
+                                                                             for i in range(5)]
+        a.community_cat = 'liveries'
+        with mock.patch.object(communityui.liveries, 'installed', return_value=set()):
+            a._set_liveries(dict(LIVERIES, liveries=many,
+                                 cars=[dict(c, count=90 if c['id'] == 'Peugeot206' else 5 if c['id'] == 'CitroenXsaraWRC'
+                                            else 0) for c in LIVERIES['cars']]), '')
+            tiles = lambda: [k for k in _buttons(ig_community.page(self.ig)) if k.startswith('community.lvpick:')]
+            self.assertEqual(len(tiles()), ig_community.LV_PAGE)
+            self.assertIn('MORE (%d)' % (95 - ig_community.LV_PAGE), _texts(ig_community.page(self.ig)))
+            self.ig.click('community.car:open')
+            btns = _buttons(ig_community.page(self.ig))
+            self.assertEqual(btns['community.car:p1']['s'], 'Citroen Xsara WRC (5)')
+            self.ig.click('community.car:p1')
+            self.assertEqual(a.livery_car, 'CitroenXsaraWRC')
+            self.assertEqual(sorted(tiles()), ['community.lvpick:%d' % (300 + i) for i in range(5)])
+            self.assertFalse(any(x.startswith('MORE') for x in _texts(ig_community.page(self.ig))))
 
 
 if __name__ == '__main__':
