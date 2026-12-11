@@ -231,3 +231,63 @@ test('licences coming soon (LC.soon): shown without tests, closed, not driven; R
     LC.soon.clear();
   }
 });
+
+// ACR Remixer's own check on a road written as pace notes (remixer/stagegen/build/synth.py pacenote_plan and
+// generate_middle): it refuses one that comes back within 70 m of itself (points more than 210 m apart along it), as
+// rookie-03's "100 R1 long 80" did (11 Dec 2026: "can't drive a stage"). Ported here so every test is checked.
+const SEV_R = { 1: [14, 25], 2: [25, 40], 3: [40, 60], 4: [60, 100], 5: [100, 160], 6: [160, 280] };
+function notesRoad(text, ds = 2) {
+  const toks = text.replace(/,/g, ' ').split(/\s+/).filter(Boolean);
+  const kap = [];
+  let gap = 40, pending = false;
+  const straight = (m) => { for (let k = 0; k < Math.floor(m / ds); k++) kap.push(0); };
+  const lin = (a, b, n) => Array.from({ length: n }, (_, i) => (n === 1 ? a : a + (b - a) * i / (n - 1)));
+  for (let i = 0; i < toks.length;) {
+    const t = toks[i++].toLowerCase();
+    if (/^\d+(\.\d+)?$/.test(t)) { straight(+t); gap = 0; continue; }
+    if (t === 'into') { gap = 0; continue; }
+    if (t === 'crest' || t === 'dip') { pending = true; continue; }
+    const m = t.match(/^([lr])([1-6])$/);
+    assert.ok(m, `pace note ${t} not understood`);
+    if (gap) straight(gap);
+    gap = 40;
+    const d = m[1] === 'l' ? -1 : 1, sev = +m[2], mods = new Set();
+    while (i < toks.length && ['long', 'short', 'tightens', 'opens'].includes(toks[i].toLowerCase())) mods.add(toks[i++].toLowerCase());
+    const r = (SEV_R[sev][0] + SEV_R[sev][1]) / 2;
+    const ang = ((sev <= 2 ? 110 : 60) * Math.PI / 180) * (mods.has('long') ? 1.6 : mods.has('short') ? 0.5 : 1);
+    const arc = r * ang, ramp = Math.min(Math.max(0.25 * arc, 10), 60);
+    const nR = Math.max(Math.floor(ramp / ds), 1), nC = Math.max(Math.floor((arc - ramp) / ds), 1);
+    const f = lin(1, mods.has('tightens') ? 0.7 : mods.has('opens') ? 1.4 : 1, nC);
+    kap.push(...lin(0, d / r, nR), ...f.map((x) => d / (r * x)), ...lin(d / (r * f[nC - 1]), 0, nR));
+    if (pending) { for (let k = 0; k < 30; k++) kap.push(0); pending = false; }   // (the rise / drop after it)
+  }
+  straight(40);
+  const pts = [[0, 0]];
+  let h = 0;
+  for (let i = 1; i < kap.length; i++) {
+    h += kap[i - 1] * ds;
+    const [x, y] = pts[i - 1];
+    pts.push([x + Math.cos(h) * ds, y + Math.sin(h) * ds]);
+  }
+  return pts;
+}
+const comesBack = (pts, clearance = 70, ds = 2) => {
+  const apart = Math.ceil(3 * clearance / ds);
+  for (let i = 0; i < pts.length; i++) {
+    for (let j = i + apart + 1; j < pts.length; j++) {
+      if (Math.hypot(pts[i][0] - pts[j][0], pts[i][1] - pts[j][1]) < clearance) return true;
+    }
+  }
+  return false;
+};
+
+test('every test\'s road can be built: ACR Remixer\'s length, and never back within 70 m of itself', () => {
+  assert.equal(comesBack(notesRoad('100 R1 long 80')), true, 'the old Rookie 03: refused by the remixer');
+  for (const lic of LICENCES) {
+    for (const t of lic.tests) {
+      const pts = notesRoad(t.notes);
+      assert.equal(pts.length * 2, t.m, `${lic.id}-${t.n}: its length as the remixer makes it`);
+      assert.equal(comesBack(pts), false, `${lic.id}-${t.n} (${t.notes}): comes back near itself`);
+    }
+  }
+});

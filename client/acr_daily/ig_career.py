@@ -227,7 +227,8 @@ def page(ig):
     left = size(col(kicker(progress, fg=GOOD if lic.get('earned') else MUTED, pad=[0, 0, 0, 12]), _grid(tests, pick, open_, lc),
                     _build_all(lc, lic, open_),
                     txt(_('A medal on every test, bronze or better, earns the licence; gold on every test, the gold licence. '
-                          'Each test is short: only the section after the run-up is timed, and a run with a respawn does not count.'),
+                          'Each test is short: only the section after the run-up is timed, and a run with a respawn does not count.')
+                        + ' ' + _('BETA: the tests, their stages and the medal times may still change.'),
                         15, 'medium', MUTED, wrap=True, pad=[0, 16, 0, 0])), w=GRID_W)
     t = next(x for x in tests if x['test'] == pick)
     return col(head, blocks, about, row(left, sp(26), _detail(ig, t, open_), va='t'))
@@ -240,11 +241,9 @@ def _hero(ig, lic):
     pic = picture('remix', PAGE_W, HERO_H, fade=False)
     back = img(pic, PAGE_W, HERO_H) if pic else size(box(None, bg=BLACK), w=PAGE_W, h=HERO_H)
     veil = box(None, bg=BLACK, a=0.72)
-    words = col(txt(_('CAREER'), 16, 'bold', ACC_TEXT, sp=240),
-                row(txt(_('LICENCES'), 76, 'bold', WHITE, sh=True), sp(18), chip(_('BETA'), fg=BG, bg=WHITE), va='c'),
+    words = col(txt(_('CAREER') + '  ·  ' + _('BETA'), 16, 'bold', ACC_TEXT, sp=240),
+                txt(_('LICENCES'), 76, 'bold', WHITE, sh=True),
                 txt(_('ROOKIE TO WORLD  ·  75 TESTS  ·  A MEDAL ON EACH TO PASS'), 17, 'bold', SOFT, sp=220, sh=True, pad=[0, 2, 0, 0]),
-                txt(_('BETA: the tests, their stages and the medal times may still change.'), 15, 'semi', SOFT, sh=True,
-                    pad=[0, 6, 0, 0]),
                 sp(h=1, fill=1),
                 txt(_('Stages by ACR Remixer (hiro98 & contributors, GPL-3.0-or-later)'), 13, 'medium', MUTED),
                 pad=[34, 26, 0, 22], va='f')
