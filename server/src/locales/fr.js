@@ -3087,5 +3087,14 @@ export default {
  "The credits a finish pays are shown on SS1, the time trial and CODRIVER.": "Les crédits gagnés à l'arrivée s'affichent sur SS1, le contre-la-montre et CODRIVER.",
  "Replays: a DNF the server followed for up to 5 minutes is taken back by itself (was 1 minute).": "Replays : un DNF suivi par le serveur jusqu'à 5 minutes est annulé tout seul (au lieu d'1 minute).",
  "Your rating now counts only the two dailies, and cup matches only in cups started by the MINI CHALLENGE.": "Ton classement ne compte plus que les deux dailies, et les duels de coupe seulement dans les coupes lancées par le MINI CHALLENGE.",
- "Teams: no limit on the number of drivers in a team.": "Équipes : plus de limite de pilotes par équipe."
+ "Teams: no limit on the number of drivers in a team.": "Équipes : plus de limite de pilotes par équipe.",
+ "Fixes: custom events, repairs at service, the game's menus": "Corrections : événements perso, réparations à l'assistance, les menus du jeu",
+ "CUSTOM: the second event of the night lets its drivers in (they stayed waiting until a DNS).": "PERSO : le deuxième événement de la soirée laisse entrer ses pilotes (ils restaient en attente jusqu'à un DNS).",
+ "Championships: when the game loads a rally's last stage again after its finish, your result counts (it was a DNF \"the event's stages changed in the game\").": "Championnats : quand le jeu recharge la dernière spéciale d'un rallye après l'arrivée, ton résultat compte (c'était un DNF « les spéciales de l'événement ont changé dans le jeu »).",
+ "Damage repaired at the Service Park no longer comes back at the first knock on the next stage.": "Les dégâts réparés au parc d'assistance ne reviennent plus au premier choc dans la spéciale suivante.",
+ "After a rally's last stage, the game's Main Menu button no longer restarts the stage.": "Après la dernière spéciale d'un rallye, le bouton Menu principal du jeu ne relance plus la spéciale.",
+ "No more short freezes every few seconds during rally events.": "Plus de petits blocages toutes les quelques secondes pendant les rallyes.",
+ "Tossa de Mar: the game's list no longer shows Thiérache, which crashed the game when picked.": "Tossa de Mar : la liste du jeu n'affiche plus Thiérache, qui faisait planter le jeu une fois choisi.",
+ "Liveries: the car filter works again, and the list loads a page at a time.": "Livrées : le filtre par voiture marche à nouveau, et la liste se charge page par page.",
+ "Live cars: you see every driver on your stage, whatever language their game is in.": "Voitures en direct : tu vois tous les pilotes de ta spéciale, quelle que soit la langue de leur jeu."
 };

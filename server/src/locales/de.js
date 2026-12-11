@@ -3087,5 +3087,14 @@ export default {
  "The credits a finish pays are shown on SS1, the time trial and CODRIVER.": "Die Credits für eine Zielankunft werden bei SS1, im Zeitfahren und bei CODRIVER angezeigt.",
  "Replays: a DNF the server followed for up to 5 minutes is taken back by itself (was 1 minute).": "Replays: Ein DNF, dessen Fahrt der Server bis zu 5 Minuten verfolgt hat, wird von selbst zurückgenommen (bisher 1 Minute).",
  "Your rating now counts only the two dailies, and cup matches only in cups started by the MINI CHALLENGE.": "Deine Wertung zählt jetzt nur die beiden Tagesprüfungen, und Cup-Duelle nur in Cups, die von der MINI CHALLENGE gestartet wurden.",
- "Teams: no limit on the number of drivers in a team.": "Teams: keine Begrenzung mehr der Fahrerzahl in einem Team."
+ "Teams: no limit on the number of drivers in a team.": "Teams: keine Begrenzung mehr der Fahrerzahl in einem Team.",
+ "Fixes: custom events, repairs at service, the game's menus": "Korrekturen: eigene Events, Reparaturen im Service, die Menüs des Spiels",
+ "CUSTOM: the second event of the night lets its drivers in (they stayed waiting until a DNS).": "EIGENE: Das zweite Event des Abends lässt seine Fahrer rein (sie warteten bis zu einem DNS).",
+ "Championships: when the game loads a rally's last stage again after its finish, your result counts (it was a DNF \"the event's stages changed in the game\").": "Meisterschaften: Lädt das Spiel die letzte Prüfung einer Rallye nach dem Ziel noch einmal, zählt dein Ergebnis (bisher ein DNF „Die Prüfungen des Events wurden im Spiel geändert“).",
+ "Damage repaired at the Service Park no longer comes back at the first knock on the next stage.": "Im Servicepark reparierte Schäden kommen auf der nächsten Prüfung nicht mehr beim ersten Rempler zurück.",
+ "After a rally's last stage, the game's Main Menu button no longer restarts the stage.": "Nach der letzten Prüfung einer Rallye startet der Hauptmenü-Knopf des Spiels die Prüfung nicht mehr neu.",
+ "No more short freezes every few seconds during rally events.": "Keine kurzen Ruckler mehr alle paar Sekunden bei Rallye-Events.",
+ "Tossa de Mar: the game's list no longer shows Thiérache, which crashed the game when picked.": "Tossa de Mar: Die Liste des Spiels zeigt nicht mehr Thiérache, das beim Auswählen das Spiel abstürzen ließ.",
+ "Liveries: the car filter works again, and the list loads a page at a time.": "Lackierungen: Der Autofilter funktioniert wieder, und die Liste lädt seitenweise.",
+ "Live cars: you see every driver on your stage, whatever language their game is in.": "Live-Autos: Du siehst jeden Fahrer auf deiner Prüfung, egal in welcher Sprache sein Spiel läuft."
 };

@@ -75,6 +75,21 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    // since 0.2.11 (b72ed9cf..): #103/#112 (3ca19998), #104 (9d7a6b38), #105 (8de96a37), #108 (ba84eb1b),
+    // #109 (441c6793), #110 (8b0137f5), a league's last stage reloaded (01bb5061), live rooms by stage (e8c36b21).
+    version: '0.2.12', date: '2026-12-11', title: N_("Fixes: custom events, repairs at service, the game's menus"), photo: 'alsace',
+    changes: [
+      FIX(N_("CUSTOM: the second event of the night lets its drivers in (they stayed waiting until a DNS).")),
+      FIX(N_("Championships: when the game loads a rally's last stage again after its finish, your result counts (it was a DNF \"the event's stages changed in the game\").")),
+      FIX(N_("Damage repaired at the Service Park no longer comes back at the first knock on the next stage.")),
+      FIX(N_("After a rally's last stage, the game's Main Menu button no longer restarts the stage.")),
+      BETTER(N_("No more short freezes every few seconds during rally events.")),
+      FIX(N_("Tossa de Mar: the game's list no longer shows Thiérache, which crashed the game when picked.")),
+      FIX(N_("Liveries: the car filter works again, and the list loads a page at a time.")),
+      BETTER(N_("Live cars: you see every driver on your stage, whatever language their game is in.")),
+    ],
+  },
+  {
     // since 0.2.10 (db93edcd..): championship live rounds (011b2df2), CUSTOM car choice (cca74131), credit chips (730380f6),
     // replays' 5 minutes (2b62e4ba), rating from the dailies (7207c6dd), teams without a limit (df08febd).
     version: '0.2.11', date: '2026-12-06', title: N_("Live championship rounds, your car in CUSTOM"), photo: 'leagues',

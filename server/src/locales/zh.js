@@ -3051,5 +3051,14 @@ export default {
  "The credits a finish pays are shown on SS1, the time trial and CODRIVER.": "完赛可得的积分币显示在SS1、计时赛和CODRIVER上。",
  "Replays: a DNF the server followed for up to 5 minutes is taken back by itself (was 1 minute).": "回放：服务器跟踪最多5分钟的DNF会自动撤销（之前为1分钟）。",
  "Your rating now counts only the two dailies, and cup matches only in cups started by the MINI CHALLENGE.": "你的评分现在只计算两个每日赛，杯赛对决只计算由MINI CHALLENGE发起的杯赛。",
- "Teams: no limit on the number of drivers in a team.": "车队：车队车手人数不再有上限。"
+ "Teams: no limit on the number of drivers in a team.": "车队：车队车手人数不再有上限。",
+ "Fixes: custom events, repairs at service, the game's menus": "修复：自定义赛事、维修区修理、游戏菜单",
+ "CUSTOM: the second event of the night lets its drivers in (they stayed waiting until a DNS).": "自定义：当晚的第二场赛事也能让车手进入了（之前他们一直等待，直到 DNS）。",
+ "Championships: when the game loads a rally's last stage again after its finish, your result counts (it was a DNF \"the event's stages changed in the game\").": "锦标赛：完赛后游戏再次载入拉力赛最后一个赛段时，你的成绩照常计入（之前会以“赛事的赛段在游戏中被更改”判为 DNF）。",
+ "Damage repaired at the Service Park no longer comes back at the first knock on the next stage.": "在维修区修好的损伤，不会再在下一个赛段第一次轻微碰撞时回来了。",
+ "After a rally's last stage, the game's Main Menu button no longer restarts the stage.": "拉力赛最后一个赛段结束后，游戏的主菜单按钮不会再重新开始该赛段。",
+ "No more short freezes every few seconds during rally events.": "拉力赛事中不再每隔几秒出现短暂卡顿。",
+ "Tossa de Mar: the game's list no longer shows Thiérache, which crashed the game when picked.": "Tossa de Mar：游戏列表不再显示 Thiérache（选中会导致游戏崩溃）。",
+ "Liveries: the car filter works again, and the list loads a page at a time.": "涂装：按赛车筛选重新可用，列表按页加载。",
+ "Live cars: you see every driver on your stage, whatever language their game is in.": "实时车辆：无论对方游戏使用什么语言，你都能看到同一赛段上的所有车手。"
 };
