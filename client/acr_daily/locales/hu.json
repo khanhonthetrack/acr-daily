@@ -2585,5 +2585,9 @@
  "WATCH TV  ›": "TV NÉZÉSE  ›",
  "WATCH TV": "TV NÉZÉSE",
  "A private event: type its code (CUSTOM, PRIVATE EVENT) to see it and watch it.": "Privát esemény: írd be a kódját (SAJÁT, PRIVÁT ESEMÉNY), hogy lásd és nézhesd.",
- "The whole event as TV: the director picks the cars and the cameras, the studio shows the standings between them, stage after stage.": "Az egész esemény tévéként: a rendező választja az autókat és a kamerákat, a stúdió közben az állást mutatja, szakaszról szakaszra."
+ "The whole event as TV: the director picks the cars and the cameras, the studio shows the standings between them, stage after stage.": "Az egész esemény tévéként: a rendező választja az autókat és a kamerákat, a stúdió közben az állást mutatja, szakaszról szakaszra.",
+ "HIDE FROM THE LIST": "ELREJTÉS A LISTÁBÓL",
+ "SHOW IN THE LIST": "MUTASD A LISTÁBAN",
+ "HIDE THEM AGAIN": "REJTSD EL ŐKET ÚJRA",
+ "SHOW HIDDEN (%d)": "REJTETTEK MUTATÁSA (%d)"
 }

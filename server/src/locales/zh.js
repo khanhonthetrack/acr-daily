@@ -3071,5 +3071,10 @@ export default {
  "My team": "我的车队",
  "Starred": "已加星标",
  "Star this driver (only you see it)": "给这位车手加星标（仅你可见）",
- "Starred: click to unstar": "已加星标：点击取消"
+ "Starred: click to unstar": "已加星标：点击取消",
+ "Show it in the list again": "在列表中重新显示",
+ "Hide it from the list (only in this browser)": "从列表中隐藏（仅限此浏览器）",
+ "You hid every open rally.": "你隐藏了所有开放中的拉力赛。",
+ "Hide them again": "再次隐藏",
+ "Show hidden ({0})": "显示已隐藏（{0}）"
 };

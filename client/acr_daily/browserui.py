@@ -20,7 +20,7 @@ import time
 import tkinter as tk
 from tkinter import ttk
 
-from . import i18n
+from . import i18n, settings
 from .i18n import N_, _, n_
 
 CHAMP, RALLY = '#5BA8FF', '#FF7AC6'          # (the website's: server src/leaguepages.js .k-champ / .k-rally)
@@ -42,6 +42,35 @@ def kind_of(ev):
     """'event' (a rally, anyone's) or 'league' (a championship's round, or a public championship to join) for the
     RALLIES tab."""
     return 'event' if ev.get('kind') == 'event' else 'league'
+
+
+# A rally hidden from the list (issue #116, strandedcomrade on Discord: "the list is getting cluttered"): kept in the
+# app's settings, never one I'm in; SHOWN AGAIN / HIDE on its card, HIDDEN (n) over the list shows them.
+HIDDEN_KEY = 'hiddenRallies'
+
+
+def hidden_ids():
+    v = settings.load().get(HIDDEN_KEY)
+    return [str(x) for x in v] if isinstance(v, list) else []
+
+
+def set_hidden(eid, on):
+    s = settings.load()
+    ids = [x for x in hidden_ids() if x != str(eid)] + ([str(eid)] if on else [])
+    s[HIDDEN_KEY] = ids[-500:]
+    settings.save(s)
+
+
+def hideable(ev):
+    """A rally (anyone's, not a championship's round) I'm not in: it can be hidden from the list."""
+    return ev.get('kind') == 'event' and not (ev.get('entry') or {}).get('status')
+
+
+def unhidden(evs, show=False):
+    """The events less the rallies hidden (all of them with show), and how many were. -> (events, n hidden)."""
+    hid = set(hidden_ids())
+    gone = [e for e in evs if hideable(e) and str(e.get('id')) in hid]
+    return (list(evs) if show else [e for e in evs if e not in gone]), len(gone)
 
 
 def is_champ(x):
@@ -150,6 +179,10 @@ class BrowserUI:
             l.bind('<Button-1>', lambda _e, k=key: self.browse_filter(k))
             self._browse_tabs[key] = l
         self._link(head, _('Create a rally on the website  ›'), lambda: self.open_page('/rallies/new')).pack(side='right')
+        # (the rallies hidden from the list: SHOW HIDDEN (n) shows them; a row's right click hides it, issue #116)
+        self._browse_showhid = False
+        self._browse_hidlink = tk.Label(head, text='', bg=c.BG, fg=c.FG2, font=(c.FONT_C, 11), cursor='hand2')
+        self._browse_hidlink.bind('<Button-1>', lambda _e: self.browse_show_hidden())
         for kind, text in (('event', N_('RALLY')), ('league', N_('CHAMPIONSHIP'))):      # (the legend, right to left)
             tk.Label(head, text='■ ' + i18n.spaced(_(text)), bg=c.BG, fg=COLOUR[kind], font=(c.FONT, 7, 'bold')).pack(side='right', padx=(0, 16))
         body = tk.Frame(f, bg=c.BG)
@@ -174,6 +207,7 @@ class BrowserUI:
         t.bind('<<TreeviewSelect>>', self._browse_picked)
         t.bind('<Double-1>', self._browse_drive)
         t.bind('<Return>', self._browse_drive)
+        t.bind('<Button-3>', self._browse_menu)
         self._browse_rows = []
 
     # -------------------------------------------------------------- what it lists
@@ -250,6 +284,14 @@ class BrowserUI:
         if t is None:
             return
         c = _c()
+        evs, n_hidden = unhidden(evs, getattr(self, '_browse_showhid', False))
+        hl = getattr(self, '_browse_hidlink', None)
+        if hl is not None:
+            if n_hidden:
+                hl.configure(text=_('HIDE THEM AGAIN') if self._browse_showhid else _('SHOW HIDDEN (%d)') % n_hidden)
+                hl.pack(side='left', padx=(0, 20))
+            else:
+                hl.pack_forget()
         evs = list(evs) + [dict(x, _champ=True) for x in self.champ_rows or ()]
         counts = {'all': len(evs), 'league': sum(kind_of(e) == 'league' for e in evs), 'event': sum(kind_of(e) == 'event' for e in evs)}
         for key, label in FILTERS:                    # the filter shown white, with how many each has
@@ -280,6 +322,27 @@ class BrowserUI:
     def browse_filter(self, key):
         self._browse_filter = key
         self._render_leagues()
+
+    def browse_show_hidden(self):
+        self._browse_showhid = not self._browse_showhid
+        self._render_leagues()
+
+    def _browse_menu(self, e):
+        """A row's right click: HIDE FROM THE LIST (a rally I'm not in) or SHOW IN THE LIST (one hidden)."""
+        iid = self.browse_tree.identify_row(e.y)
+        if not iid or iid.startswith('L:'):
+            return
+        ev = self._league_event(int(iid))
+        if not ev or not hideable(ev):
+            return
+        on = str(ev['id']) in hidden_ids()
+        menu = tk.Menu(self.root, tearoff=0)
+        menu.add_command(label=_('SHOW IN THE LIST') if on else _('HIDE FROM THE LIST'),
+                         command=lambda: (set_hidden(ev['id'], not on), self._render_leagues()))
+        try:
+            menu.tk_popup(e.x_root, e.y_root)
+        finally:
+            menu.grab_release()
 
     def browse_sort(self, col):
         """A heading clicked: sort by it; again: the other way; a third time: the app's order back."""

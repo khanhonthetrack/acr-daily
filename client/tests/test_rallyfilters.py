@@ -67,6 +67,39 @@ class Sift(unittest.TestCase):
         self.assertEqual((m['rcar'], m['ropen']), ('Rally2', None))
 
 
+class Hidden(unittest.TestCase):
+    """A rally hidden from the list (issue #116): kept in the settings, never one I'm in, SHOW HIDDEN shows them."""
+
+    def setUp(self):
+        import os, shutil, tempfile
+        from unittest import mock
+        from acr_daily import settings
+        tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, tmp, True)
+        p = mock.patch.object(settings, 'DIR', tmp)
+        p.start()
+        self.addCleanup(p.stop)
+        if hasattr(settings, 'PATH'):
+            p = mock.patch.object(settings, 'PATH', os.path.join(tmp, 'settings.json'))
+            p.start()
+            self.addCleanup(p.stop)
+
+    def test_hidden_rallies_left_out_never_one_im_in_nor_a_round(self):
+        evs = EVS + [{'id': 7, 'kind': 'event', 'entry': {'status': 'running'}, 'stages': [{}]}]
+        app = type('A', (), {'league_events': evs})()
+        ig = type('IG', (), {'app': app, 'mem': lambda self, k, _m={}: _m})()
+        for eid in (2, 3, 7):
+            ig_comp.click(ig, 'rhide', str(eid))
+        self.assertEqual(ig_comp.hidden_ids(), ['2', '3', '7'])
+        shown, n = ig_comp.unhidden(evs)
+        self.assertEqual(([e['id'] for e in shown], n), ([1, 3, 4, 7], 1), '3: a round; 7: one I am in')
+        self.assertEqual(len(ig_comp.unhidden(evs, show=True)[0]), 5)
+        self.assertEqual(ig_comp._hide_button(EVS[2]), [], 'a round: no HIDE')
+        self.assertIn('rhide:2', str(ig_comp._hide_button(EVS[1])))
+        ig_comp.click(ig, 'rhide', '2')                      # (shown in the list again)
+        self.assertEqual(ig_comp.unhidden(evs)[1], 0)
+
+
 class PickList(unittest.TestCase):
     def test_a_list_to_pick_from(self):
         node = pick_list('community', 'setcar', ['A', 'B', 'C'], 1, 300)

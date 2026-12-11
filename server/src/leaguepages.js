@@ -50,6 +50,9 @@ a{color:inherit}
 .sbr:hover .sbc.sb-nm .sbt{color:var(--acct)}
 .sbc .sbw{display:none}
 .sbx{flex:none;width:var(--act,0);display:flex;align-items:center;justify-content:flex-end;padding-right:12px}
+.sbhide{background:none;border:0;color:var(--fg3);font:18px/1 sans-serif;cursor:pointer;padding:4px 6px}
+.sbhide:hover{color:var(--fg)}
+.sbshow{margin-top:8px}
 @media (max-width:1080px){.sbh .g,.sbl{grid-template-columns:var(--colsm)}.sb .sb-mid{display:none}}
 @media (max-width:860px){.sbh{display:none}
   .sbl{display:block;padding:10px 10px 10px 12px;font-size:13px;line-height:1.6}
@@ -463,6 +466,20 @@ export function leaguesPage(env) {
         events:cell(String(l.events),P(${tqp('{0} event', '{0} events')},l.events)),drivers:cell(String(l.members),P(${tqp('{0} driver', '{0} drivers')},l.members)),
         when:l.openEvents?el('span','badge open',F(${tq('{0} open')},l.openEvents)):l.nextOpens?F(${tq('next: {0}')},when(l.nextOpens)):''}}}
   function rallies(box,xs,empty){browser(box,RCOLS,xs.map(rallyRow),empty)}
+  // the open rallies with the ones I hid left out (issue #116: kept in this browser), never one I'm in; "Show hidden (n)"
+  // under them, and a hidden one shown again with its button
+  var HIDKEY='acrHiddenRallies',SHOWHID=false;
+  function hidden(){try{var a=JSON.parse(localStorage.getItem(HIDKEY)||'[]');return Array.isArray(a)?a:[]}catch(e){return []}}
+  function setHidden(id,on){var a=hidden().filter(function(x){return x!==String(id)});if(on)a.push(String(id));try{localStorage.setItem(HIDKEY,JSON.stringify(a.slice(-500)))}catch(e){}}
+  function openRallies(box,xs,mine,empty){var hid=hidden(),inn={};(mine||[]).forEach(function(x){inn[x.id]=1});
+    var gone=xs.filter(function(x){return hid.indexOf(String(x.id))>=0&&!inn[x.id]});
+    var shown=SHOWHID?xs:xs.filter(function(x){return gone.indexOf(x)<0});
+    browser(box,RCOLS,shown.map(function(x){var r=rallyRow(x);if(inn[x.id])return r;var h=gone.indexOf(x)>=0,b=el('button','sbhide',h?'\u21ba':'\u00d7');b.type='button';
+      b.title=h?${tq('Show it in the list again')}:${tq('Hide it from the list (only in this browser)')};b.setAttribute('aria-label',b.title);
+      b.onclick=function(ev){ev.preventDefault();setHidden(x.id,!h);openRallies(box,xs,mine,empty)};r.x=b;return r}),
+      gone.length&&!SHOWHID?${tq('You hid every open rally.')}:empty,'34px');
+    if(gone.length){var t=el('button','btn ghost sbshow',SHOWHID?${tq('Hide them again')}:F(${tq('Show hidden ({0})')},gone.length));t.type='button';
+      t.onclick=function(){SHOWHID=!SHOWHID;openRallies(box,xs,mine,empty)};box.appendChild(t)}}
   function champs(box,ls,empty){browser(box,CCOLS,ls.map(champRow),empty)}
   function create(me,org){var c=$('create');c.innerHTML='';
     if(!me){add(c,el('p','muted',${tq('Sign in with Steam first.')}));c.appendChild(steamBtn());return}
@@ -479,7 +496,7 @@ export function leaguesPage(env) {
         .then(function(j){location.href='/l/'+j.id},function(e){b.disabled=false;msg('lcmsg',e.message)})}}
   function load(me){api('/api/leagues').then(function(j){
     ASKED={};(j.applied||[]).forEach(function(a){ASKED[a.id]=a.status});
-    rallies($('ral'),j.rallies,${tq('No open rallies. Create one: every driver sees it in their app.')});
+    openRallies($('ral'),j.rallies,j.myRallies,${tq('No open rallies. Create one: every driver sees it in their app.')});
     // every championship, public and private (0043): ACR Daily's own first, then the most drivers
     var all=j.public.concat(j.private||[]).sort(function(a,b){return (b.official?1:0)-(a.official?1:0)||b.members-a.members});
     champs($('pub'),all,${tq('No championships yet.')});

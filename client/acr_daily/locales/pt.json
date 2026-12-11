@@ -2639,5 +2639,9 @@
  "WATCH TV  ›": "ASSISTIR TV  ›",
  "WATCH TV": "ASSISTIR TV",
  "A private event: type its code (CUSTOM, PRIVATE EVENT) to see it and watch it.": "Um evento privado: digite o código dele (PRÓPRIOS, EVENTO PRIVADO) para vê-lo e assistir.",
- "The whole event as TV: the director picks the cars and the cameras, the studio shows the standings between them, stage after stage.": "O evento inteiro como na TV: a realização escolhe os carros e as câmeras, o estúdio mostra a classificação entre eles, especial após especial."
+ "The whole event as TV: the director picks the cars and the cameras, the studio shows the standings between them, stage after stage.": "O evento inteiro como na TV: a realização escolhe os carros e as câmeras, o estúdio mostra a classificação entre eles, especial após especial.",
+ "HIDE FROM THE LIST": "OCULTAR DA LISTA",
+ "SHOW IN THE LIST": "MOSTRAR NA LISTA",
+ "HIDE THEM AGAIN": "OCULTÁ-LOS DE NOVO",
+ "SHOW HIDDEN (%d)": "MOSTRAR OCULTOS (%d)"
 }

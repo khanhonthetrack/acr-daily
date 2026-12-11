@@ -3071,5 +3071,10 @@ export default {
  "My team": "Csapatom",
  "Starred": "Csillagozott",
  "Star this driver (only you see it)": "Csillagozd meg ezt a pilótát (csak te látod)",
- "Starred: click to unstar": "Csillagozva: kattints a törléshez"
+ "Starred: click to unstar": "Csillagozva: kattints a törléshez",
+ "Show it in the list again": "Mutasd újra a listában",
+ "Hide it from the list (only in this browser)": "Elrejtés a listából (csak ebben a böngészőben)",
+ "You hid every open rally.": "Minden nyitott ralit elrejtettél.",
+ "Hide them again": "Rejtsd el őket újra",
+ "Show hidden ({0})": "Rejtettek mutatása ({0})"
 };

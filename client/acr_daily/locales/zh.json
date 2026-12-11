@@ -2585,5 +2585,9 @@
  "WATCH TV  ›": "观看电视  ›",
  "WATCH TV": "观看电视",
  "A private event: type its code (CUSTOM, PRIVATE EVENT) to see it and watch it.": "私密赛事：输入其代码（自定义，私密赛事）即可查看和观看。",
- "The whole event as TV: the director picks the cars and the cameras, the studio shows the standings between them, stage after stage.": "整场赛事如电视转播：导演挑选赛车和镜头，演播室在其间展示排名，一个赛段接一个赛段。"
+ "The whole event as TV: the director picks the cars and the cameras, the studio shows the standings between them, stage after stage.": "整场赛事如电视转播：导演挑选赛车和镜头，演播室在其间展示排名，一个赛段接一个赛段。",
+ "HIDE FROM THE LIST": "从列表中隐藏",
+ "SHOW IN THE LIST": "在列表中显示",
+ "HIDE THEM AGAIN": "再次隐藏",
+ "SHOW HIDDEN (%d)": "显示已隐藏（%d）"
 }

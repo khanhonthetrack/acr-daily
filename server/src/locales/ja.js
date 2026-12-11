@@ -3071,5 +3071,10 @@ export default {
  "My team": "マイチーム",
  "Starred": "スター付き",
  "Star this driver (only you see it)": "このドライバーにスターを付ける（あなたにだけ表示）",
- "Starred: click to unstar": "スター付き：クリックで解除"
+ "Starred: click to unstar": "スター付き：クリックで解除",
+ "Show it in the list again": "リストに再表示",
+ "Hide it from the list (only in this browser)": "リストから隠す（このブラウザーのみ）",
+ "You hid every open rally.": "開催中のラリーをすべて隠しています。",
+ "Hide them again": "再び隠す",
+ "Show hidden ({0})": "隠したものを表示（{0}）"
 };

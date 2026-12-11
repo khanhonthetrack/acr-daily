@@ -3107,5 +3107,10 @@ export default {
  "My team": "Mi equipo",
  "Starred": "Con estrella",
  "Star this driver (only you see it)": "Marcar a este piloto con estrella (solo tú lo ves)",
- "Starred: click to unstar": "Con estrella: haz clic para quitarla"
+ "Starred: click to unstar": "Con estrella: haz clic para quitarla",
+ "Show it in the list again": "Mostrarlo de nuevo en la lista",
+ "Hide it from the list (only in this browser)": "Ocultarlo de la lista (solo en este navegador)",
+ "You hid every open rally.": "Has ocultado todos los rallies abiertos.",
+ "Hide them again": "Ocultarlos de nuevo",
+ "Show hidden ({0})": "Mostrar ocultos ({0})"
 };
