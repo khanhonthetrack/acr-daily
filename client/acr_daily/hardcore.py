@@ -165,6 +165,10 @@ class Hardcore:
 
         def put_in():
             self.phase = 'installing'
+            try:                                     # (the words for the window up while the game is closed)
+                self.app.sub_l.configure(text=_('Putting the new stage into the game...'))
+            except Exception:
+                pass
 
             def go():
                 try:
