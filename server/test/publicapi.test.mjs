@@ -176,3 +176,16 @@ test('CSV and time helpers', () => {
   assert.equal(fmtMs(null), '');
   assert.equal(csv([['a', 'b,c', 'say "hi"', '=SUM(A1)', '+0:03.500', '-cmd']]), '﻿a,"b,c","say ""hi""","\'=SUM(A1)",+0:03.500,"\'-cmd"\r\n');
 });
+
+test('#107: a hidden championship: its embeds and the API with its code; nothing without it', async () => {
+  const { env, db } = seed();
+  db.prepare("UPDATE leagues SET unlisted = 1 WHERE id = 'champ001'").run();
+  assert.equal((await get(env, '/api/v1/championships/champ001')).status, 404);
+  assert.equal((await get(env, '/api/v1/championships/champ001/standings')).status, 404);
+  const one = await get(env, '/api/v1/championships/champ001?code=CHAMP-AAA');
+  assert.equal(one.status, 200, JSON.stringify(one.body));
+  const st = await get(env, '/api/v1/championships/champ001/standings?code=CHAMPAAA');
+  assert.equal(st.status, 200);
+  assert.ok(st.body.seasons[0].drivers.length >= 2);
+  assert.equal((await get(env, '/api/v1/championships/champ001/standings?code=WRONG123')).status, 404);
+});

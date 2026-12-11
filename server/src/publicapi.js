@@ -12,8 +12,8 @@
 //
 //   GET /api/v1                                         what there is (this list)
 //   GET /api/v1/championships                           every championship
-//   GET /api/v1/championships/<id>                      one: its members, events, seasons
-//   GET /api/v1/championships/<id>/standings[?season=]  its season tables: drivers, each class and division, teams   (csv)
+//   GET /api/v1/championships/<id>[?code=]              one: its members, events, seasons
+//   GET /api/v1/championships/<id>/standings[?season=&code=]  its season tables: drivers, each class and division, teams   (csv)
 //   GET /api/v1/events/<id>[?code=]                     an event: its itinerary and full results                    (csv)
 //   GET /api/v1/events/<id>/live[?code=]                who is on its stages now: stage, progress, time, position
 //   GET /api/v1/events/<id>/map[?code=]                 its stages' routes (the live map's lines, the game's x/z)
@@ -198,7 +198,8 @@ async function v1(env, url, p, call, site) {
   }
 
   if ((m = p.match(/^\/championships\/([a-z0-9]{8})(\/standings)?$/))) {
-    const r = await ask(call, `/api/leagues/${m[1]}`);
+    // (a hidden championship, 0058: no such league without its code, as on the website: its embeds bring it, #107)
+    const r = await ask(call, `/api/leagues/${m[1]}${code}`);
     if (!r.ok) return passFail(r);
     const l = r.data, open = (l.events || []).some((e) => e.status !== 'closed');
     if (!m[2]) return out(championship(l, site), open ? TTL.open : TTL.closed);
