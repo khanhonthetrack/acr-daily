@@ -85,12 +85,67 @@ def clean(s, n):
     return s[:n]
 
 
+def name_key(s):
+    """A stage name as compared: case, accents' forms, spaces and signs set aside, in any script ('希腊 埃拉蒂亚反向' stays
+    itself: a-z0-9 alone made it nothing, and its driver no room at all)."""
+    return re.sub(r'[\W_]+', '', unicodedata.normalize('NFKC', clean(track_or(s), 80)).lower())
+
+
+def track_or(s):
+    return s if isinstance(s, str) else ''
+
+
+# The game's names for each stage in its players' languages -> the stage's own (the server's /api/stagenames, learned
+# from its replays; refreshed every hour, kept in a file beside the relay for a start without the server). Every driver
+# on a stage in one room whatever their game's language (11 Dec 2026: French, Italian, Japanese, Chinese... drivers each
+# in a room of their own, never seeing one another).
+STAGE_NAMES = {}
+
+
+def set_stage_names(names):
+    global STAGE_NAMES
+    STAGE_NAMES = {name_key(k): v for k, v in (names or {}).items() if isinstance(k, str) and isinstance(v, str) and name_key(k)}
+
+
+def stage_of(track):
+    """The stage's own name for the name the game reports (itself when not known)."""
+    return STAGE_NAMES.get(name_key(track), track)
+
+
 def room_of(track, tag=None):
-    """The stage's room name: the stage the game reports, after the room's own tag when there is one (a live rally's
-    session: only its drivers in it)."""
-    name = re.sub(r'[^a-z0-9]', '', clean(track, 80).lower())[:48]
+    """The stage's room name: the stage (its own name, whatever the game's language), after the room's own tag when
+    there is one (a live rally's session: only its drivers in it)."""
+    name = name_key(stage_of(clean(track, 80)))[:48]
     tag = re.sub(r'[^a-z0-9:_-]', '', clean(tag, 40).lower()) if isinstance(tag, str) else ''
     return '%s|%s' % (tag, name) if name and tag else name
+
+
+def keep_stage_names(url, cache, every_s=3600):
+    """A thread: the stage names from `url` now and every hour, into STAGE_NAMES and the file `cache`."""
+    import threading
+    import urllib.request
+
+    def load():
+        try:
+            with open(cache, encoding='utf-8') as f:
+                set_stage_names(json.load(f))
+        except (OSError, ValueError):
+            pass
+        while True:
+            try:
+                req = urllib.request.Request(url, headers={'User-Agent': 'acr-live-relay'})
+                with urllib.request.urlopen(req, timeout=20) as r:
+                    names = json.loads(r.read().decode('utf-8')).get('names') or {}
+                if names:
+                    set_stage_names(names)
+                    with open(cache + '.tmp', 'w', encoding='utf-8') as f:
+                        json.dump(names, f, ensure_ascii=False)
+                    os.replace(cache + '.tmp', cache)
+                    print('stage names: %d' % len(names), flush=True)
+            except Exception as e:                    # (the server away: the names as they were)
+                print('stage names not loaded: %s' % e, flush=True)
+            time.sleep(every_s)
+    threading.Thread(target=load, name='stage-names', daemon=True).start()
 
 
 SAME_START_M = 60       # a start line, as two drivers waiting at it (or the clock starting) see it: one stage, whatever its name
@@ -98,7 +153,7 @@ def stage_words(track):
     """The words of a stage's name that the game does not translate: its places ('Elatia', 'Turini', 'Hafren'), not
     'Greece'/'Grèce' nor 'Reverse'/'inversé' alone. Five letters or more, accents off."""
     s = unicodedata.normalize('NFD', clean(track, 80)).lower()
-    return {w for w in re.split(r'[^a-z0-9]+', s) if len(w) >= 5}
+    return {w for w in re.split(r'[\W_]+', s) if len(w) >= 5}
 
 
 ANCHOR_M = 1500          # two drivers whose stage starts are further apart than this are on different stages
@@ -1304,6 +1359,9 @@ if __name__ == '__main__':
                     help='local cluster relay peer URL bridged bidirectionally while draining on SIGTERM')
     ap.add_argument('--drain-settle', type=float, default=float(os.environ.get('RELAY_DRAIN_SETTLE_S', '10.0')))
     ap.add_argument('--drain-timeout', type=float, default=float(os.environ.get('RELAY_DRAIN_TIMEOUT_S', '1740.0')))
+    ap.add_argument('--stage-names', default=os.environ.get('RELAY_STAGE_NAMES',
+                    'https://acr-daily.acr-daily-server.workers.dev/api/stagenames'),
+                    help="the server's stage names in every language (empty: none)")
     ap.add_argument('--key-file', help='the live key (hex): without it, checks LIVE_RELAY_KEY or ADMIN_KEY env')
     a = ap.parse_args()
     env_peers = [p.strip() for p in re.split(r'[\s,]+', os.environ.get('RELAY_PEERS', '')) if p.strip()]
@@ -1320,6 +1378,8 @@ if __name__ == '__main__':
             raise SystemExit('LIVE_RELAY_KEY should hold 64 hex digits')
     elif os.environ.get('ADMIN_KEY', '').strip():
         key = hashlib.sha256(('live-relay|' + os.environ['ADMIN_KEY'].strip()).encode('utf-8')).digest()
+    if a.stage_names:
+        keep_stage_names(a.stage_names, os.path.join(os.path.dirname(os.path.abspath(__file__)), 'stagenames.json'))
     eff_node = compute_node_id(node_id=a.node_id, region_slot=a.region_slot)
     asyncio.run(main(a.host, a.port, key, node_id=eff_node, peers=all_peers,
                      peer_host=a.peer_host, peer_port=a.peer_port,

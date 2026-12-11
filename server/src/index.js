@@ -73,7 +73,7 @@ import { FAVICON, logoSvg } from './logo.js';
 import { officialDay, WEEKEND_RULES } from './weekend.js';
 import { normCode } from './leagues.js';
 import { adminDeleteRally, bannerResponse, leagueDiscordTick, leaguesApi, removeBanner, replayStageTime } from './leaguesapi.js';
-import { adminAccept, adminRecheck, adminReplays, replaysApi } from './replays.js';
+import { adminAccept, adminRecheck, adminReplays, replaysApi, stageNames } from './replays.js';
 import { replayPage } from './replaypage.js';
 import { setupsApi } from './setups.js';
 import { setupPage, setupsPage } from './setupspage.js';
@@ -1881,6 +1881,9 @@ async function route(req, env, ctx, L) {
     const sm = path.match(/^\/stage\/(\d{4}-\d{2}-\d{2})\/([12])$/);
     if (sm) return html(inLang(L, () => statsPage(sm[1], +sm[2], env)));
     if (path === '/api/routes' && req.method === 'GET') return json(await listRoutes(env));
+    if (path === '/api/stagenames' && req.method === 'GET') {   // the game's names for each stage, in every language
+      return json({ names: await stageNames(env) }, 200, { 'Cache-Control': 'public, max-age=3600' });
+    }
     if (path === '/api/route' && req.method === 'GET') {   // one stage's route (the lab map's stage picker)
       // (or by the game's stage id: the name a replay or the app has is the game's, in the player's language)
       const sid = url.searchParams.get('stageId') || '';

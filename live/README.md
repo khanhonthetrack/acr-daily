@@ -6,6 +6,13 @@ you see every driver; with them off the app only sends (`"watch": false` in its 
 else's. Standard library only (Python 3.9+), nothing stored. The protocol is at the top of
 `relay.py`; the app's side is `client/acr_daily/livelink.py`.
 
+## Stage names in every language
+
+The game reports each stage in its player's language ("Grèce Elatia inversé", "希腊 埃拉蒂亚反向"). The relay loads
+the server's `/api/stagenames` (learned from the replays) at start and every hour, and keys its rooms by the stage's
+own name, so every driver on a stage sees every other whatever their game's language. It keeps the last copy in
+`stagenames.json` beside `relay.py`. `--stage-names <url>` (or `RELAY_STAGE_NAMES`) points elsewhere; empty turns it off.
+
 ## Run it
 
 ```bash

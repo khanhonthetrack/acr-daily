@@ -827,3 +827,37 @@ export async function adminReplays(env, now) {
       ORDER BY f.created DESC LIMIT 100`).bind(now - 30 * DAY).all();
   return results.map((r) => rowOut(r));
 }
+
+/** The names the game gives each stage in its players' languages, as their apps reported them, with the stage's own:
+ *  {"Grèce Elatia inversé": "Greece Elatia Reverse", "希腊 埃拉蒂亚反向": "Greece Elatia Reverse", ...}. Learned from the
+ *  replays' heads (the game's name) and their daily or event (the stage's). The live relay keys its rooms by it, so one
+ *  stage driven in two languages is one room (11 Dec 2026). A game name seen on two stages is left out. */
+export async function stageNames(env) {
+  const seen = new Map();                     // game name -> Set of stage names
+  const add = (game, stage) => {
+    if (!game || !stage || game === stage) return;
+    if (!seen.has(game)) seen.set(game, new Set());
+    seen.get(game).add(stage);
+  };
+  const { results: daily } = await env.DB.prepare(
+    `SELECT DISTINCT r.track AS game, s.track AS stage FROM replay_runs r
+       JOIN schedule s ON s.date || '/' || s.slot = r.ref WHERE r.kind = 'daily'`).all();
+  for (const r of daily) add(r.game, r.stage);
+  const { results: ev } = await env.DB.prepare(
+    "SELECT DISTINCT track AS game, ref FROM replay_runs WHERE kind = 'event'").all();
+  const stagesOf = new Map();
+  for (const r of ev) {
+    const m = /^event:(\d+):(\d+)$/.exec(r.ref || '');
+    if (!m) continue;
+    if (!stagesOf.has(m[1])) {
+      const e = await env.DB.prepare('SELECT stages FROM league_events WHERE id = ?').bind(Number(m[1])).first();
+      let st = [];
+      try { st = JSON.parse(e?.stages || '[]'); } catch { st = []; }
+      stagesOf.set(m[1], Array.isArray(st) ? st : []);
+    }
+    add(r.game, stagesOf.get(m[1])[Number(m[2])]?.track);
+  }
+  const names = {};
+  for (const [game, stages] of seen) if (stages.size === 1) names[game] = [...stages][0];
+  return names;
+}

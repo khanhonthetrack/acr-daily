@@ -197,3 +197,20 @@ test('a stage\'s road by the game\'s stage id, when the name is the game\'s in a
   assert.equal(r.body.track, 'Wales Afon Biga');
   assert.equal((await get(env, '/api/route?track=' + encodeURIComponent('Galles Afon Biga'))).status, 404);
 });
+
+test('the game\'s names for each stage, learned from the replays: one name on two stages left out', async () => {
+  const { env, db, done } = seed();
+  db.prepare("INSERT INTO schedule (date, slot, track, car, weather, time) VALUES ('2026-12-01', 1, 'Wales Afon Biga', 'Car', 'Clear', '12:00')").run();
+  db.prepare("INSERT INTO schedule (date, slot, track, car, weather, time) VALUES ('2026-12-02', 1, 'Wales Cwmbiga', 'Car', 'Clear', '12:00')").run();
+  const run = (track, kind, ref) => db.prepare(`INSERT INTO replay_runs (rid, nonce, steam_id, kind, ref, track, car, key, begin_ms, begin_clock)
+    VALUES (?, 'n', ?, ?, ?, ?, 'Car', 'k', 0, 0)`).run(Math.random().toString(36).slice(2), sid(1), kind, ref, track);
+  run('Galles Afon Biga', 'daily', '2026-12-01/1');
+  run('威尔士 阿冯比加', 'daily', '2026-12-01/1');
+  run('Wales Afon Biga', 'daily', '2026-12-01/1');
+  run('Galles', 'daily', '2026-12-01/1');
+  run('Galles', 'daily', '2026-12-02/1');                      // (the same name on two stages: not known)
+  run('Gales Afon Biga', 'event', `event:${done}:0`);            // (an event's stage, by its index)
+  const r = await get(env, '/api/stagenames');
+  assert.equal(r.status, 200);
+  assert.deepEqual(r.body.names, { 'Galles Afon Biga': 'Wales Afon Biga', '威尔士 阿冯比加': 'Wales Afon Biga', 'Gales Afon Biga': STAGES[0].track });
+});
