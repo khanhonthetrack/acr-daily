@@ -2644,5 +2644,7 @@
  "SHOW IN THE LIST": "MOSTRAR EN LA LISTA",
  "HIDE THEM AGAIN": "OCULTARLOS DE NUEVO",
  "SHOW HIDDEN (%d)": "MOSTRAR OCULTOS (%d)",
- "CANCELLED": "ANULADO"
+ "CANCELLED": "ANULADO",
+ "About %d minutes, before the start: the game restarts to take them in, and DRIVE then only loads them.\n\nMake them now?": "Unos %d minutos, antes de la salida: el juego se reinicia para cargarlos y luego CONDUCIR solo los carga.\n\n¿Crearlos ahora?",
+ "Your event": "Tu evento"
 }

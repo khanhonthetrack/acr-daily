@@ -2590,5 +2590,7 @@
  "SHOW IN THE LIST": "リストに表示",
  "HIDE THEM AGAIN": "再び隠す",
  "SHOW HIDDEN (%d)": "隠したものを表示（%d）",
- "CANCELLED": "キャンセル"
+ "CANCELLED": "キャンセル",
+ "About %d minutes, before the start: the game restarts to take them in, and DRIVE then only loads them.\n\nMake them now?": "約 %d 分かかります（スタート前）。ゲームが再起動して読み込み、その後「ドライブ」は読み込むだけになります。\n\n今作成しますか？",
+ "Your event": "あなたのイベント"
 }

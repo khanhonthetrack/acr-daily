@@ -2590,5 +2590,7 @@
  "SHOW IN THE LIST": "MUTASD A LISTÁBAN",
  "HIDE THEM AGAIN": "REJTSD EL ŐKET ÚJRA",
  "SHOW HIDDEN (%d)": "REJTETTEK MUTATÁSA (%d)",
- "CANCELLED": "TÖRÖLVE"
+ "CANCELLED": "TÖRÖLVE",
+ "About %d minutes, before the start: the game restarts to take them in, and DRIVE then only loads them.\n\nMake them now?": "Kb. %d perc, a rajt előtt: a játék újraindul, hogy betöltse őket, utána az INDULÁS már csak betölti őket.\n\nElkészíted most?",
+ "Your event": "Az eseményed"
 }

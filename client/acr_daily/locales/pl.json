@@ -2692,5 +2692,7 @@
  "SHOW IN THE LIST": "POKAŻ NA LIŚCIE",
  "HIDE THEM AGAIN": "UKRYJ JE ZNOWU",
  "SHOW HIDDEN (%d)": "POKAŻ UKRYTE (%d)",
- "CANCELLED": "ODWOŁANY"
+ "CANCELLED": "ODWOŁANY",
+ "About %d minutes, before the start: the game restarts to take them in, and DRIVE then only loads them.\n\nMake them now?": "Około %d min, przed startem: gra uruchomi się ponownie, żeby je wczytać, a JEDŹ potem tylko je załaduje.\n\nUtworzyć je teraz?",
+ "Your event": "Twoje wydarzenie"
 }

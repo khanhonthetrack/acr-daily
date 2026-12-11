@@ -2644,5 +2644,7 @@
  "SHOW IN THE LIST": "AFFICHER DANS LA LISTE",
  "HIDE THEM AGAIN": "LES MASQUER À NOUVEAU",
  "SHOW HIDDEN (%d)": "AFFICHER LES MASQUÉS (%d)",
- "CANCELLED": "ANNULÉE"
+ "CANCELLED": "ANNULÉE",
+ "About %d minutes, before the start: the game restarts to take them in, and DRIVE then only loads them.\n\nMake them now?": "Environ %d minutes, avant le départ : le jeu redémarre pour les prendre en compte, et ROULER ne fera ensuite que les charger.\n\nLes créer maintenant ?",
+ "Your event": "Ton épreuve"
 }
