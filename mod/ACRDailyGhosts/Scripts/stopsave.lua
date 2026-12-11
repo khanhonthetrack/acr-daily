@@ -17,6 +17,10 @@
 -- Proved in the game 29 Nov 2026 (build 26756580): the game killed on the results screen of SS1 of 3, started again,
 -- CONTINUE RALLY WEEKEND: SS2 with SS1's wrecked car (its lights, bodywork, the +17 s respawn margin), the save's
 -- RaceEventState byte for byte the game's own layout. Not on an event's last stage (the game ends the rally there).
+-- (Its stage and calendar are the race event's on the stage, as the game gives them: pick below. Found by their class
+-- alone, the first one found, the calendar could be another's (a blueprint's template, a rally before): a rally's last
+-- stage read as one with stages to come, saved past its end, and the game's MAIN MENU / NEXT STAGE on its results
+-- screen loaded that stage again (issue #109, 4 Dec 2026; event 315's leg end, 5 Dec 2026).)
 -- The car the game stores in step 1 is the one the mod keeps from the finish line (drive.lua on_stored), as at NEXT
 -- STAGE: only the moment of the save changes.
 --
@@ -85,6 +89,50 @@ local function init()
     return true
 end
 
+-- The race event on the stage (its game state's RaceEventManagerComponent.RaceEvent, as main.lua reads it) and its
+-- own components: the calendar and the stage index as the game's library gives them (drive.lua, main.lua), the data
+-- and snapshot components the one of each class whose outer is that race event. -> {data, cal, evsnap, idx, n}, or
+-- nil and why: none of it saved. (find_all: FindAllOf, a stand-in in the tests)
+local function addr(x)
+    local ok, a = pcall(function() return x and x:IsValid() and x:GetAddress() end)
+    return ok and a or nil
+end
+local function own_one(find_all, cls, at)
+    local got, seen = nil, {}
+    for _, x in ipairs(find_all(cls) or {}) do
+        local ok, outer = pcall(function() return addr(x:GetOuter()) end)
+        local a = addr(x)
+        if ok and outer == at and a and not seen[a] then
+            if got then return nil end              -- (two of the race event's own: can't tell which is the stage's)
+            got, seen[a] = x, true
+        end
+    end
+    return got
+end
+function S.pick(ev, L, pc, find_all)
+    local at = addr(ev)
+    if not (at and L and pc) then return nil, "not a Rally Weekend stage" end
+    local okc, cal = pcall(function() return L:GetRaceEventRaceSettingsRallyWeekendComponent(pc) end)
+    if not (okc and addr(cal)) then return nil, "not a Rally Weekend stage" end
+    local oko, outer = pcall(function() return addr(cal:GetOuter()) end)
+    if not (oko and outer == at) then return nil, "the calendar isn't the stage's race event's" end
+    local oki, idx = pcall(function() return L:GetRallyWeekendSubEventIndex(pc) end)
+    local okn, n = pcall(function() return #cal.RallyWeekendCalendar.RallyWeekendSubEvents end)
+    if not (oki and okn and type(idx) == "number" and type(n) == "number" and n > 0) then
+        return nil, "no stage index / calendar"
+    end
+    if idx < 0 or idx >= n then return nil, string.format("stage %d of %d?", idx + 1, n) end
+    if idx + 1 >= n then return nil, string.format("the last stage (%d of %d): the game ends the rally", idx + 1, n) end
+    local data = own_one(find_all, "RaceEventRallyWeekendDataComponent", at)
+    local evsnap = own_one(find_all, "RaceEventSnapshotComponent", at)
+    if not (data and evsnap) then return nil, "the race event's own data / snapshot not found (or two)" end
+    local okd, di = pcall(function() return data.RaceSubEventIndex end)
+    if not (okd and di == idx) then
+        return nil, string.format("the data's stage (%s) isn't the game's (%d)", tostring(di), idx)
+    end
+    return {data = data, cal = cal, evsnap = evsnap, idx = idx, n = n}
+end
+
 -- (only inside the game's UE4SS, whose Lua the DLL is built for: not in a test's interpreter)
 local IN_GAME = _VERSION == "Lua 5.4" and type(FindAllOf) == "function" and type(StaticFindObject) == "function"
 if not IN_GAME then
@@ -101,13 +149,6 @@ do
     write_file({v = 2, ready = S.ready, why = S.why})
 end
 
-local function live(cls)
-    for _, x in ipairs(FindAllOf(cls) or {}) do
-        local ok, n = pcall(function() return x:GetFullName() end)
-        if ok and not n:find("Default__", 1, true) then return x end
-    end
-end
-
 local function world_now()
     local ok, n = pcall(function() return UEHelpers.GetWorld():GetFullName() end)
     return ok and n or ""
@@ -118,23 +159,22 @@ local job = nil
 
 local function start(world)
     local pc = UEHelpers.GetPlayerController()
-    local data = live("RaceEventRallyWeekendDataComponent")
-    local cal = live("RaceEventRaceSettingsRallyWeekendComponent")
-    local evsnap = live("RaceEventSnapshotComponent")
+    local ev = nil
+    pcall(function() ev = UEHelpers.GetWorld().GameState.RaceEventManagerComponent.RaceEvent end)
+    local L = StaticFindObject("/Script/acr.Default__RaceEventUtilsFunctionLibrary")
+    local p, why = S.pick(ev, L, pc, FindAllOf)
+    if not p then return why end
     local gsnap
     for _, x in ipairs(FindAllOf("RaceSnapshotComponent") or {}) do
         local ok, n = pcall(function() return x:GetFullName() end)
         if ok and n:find("PersistentLevel", 1, true) then gsnap = x end
     end
-    if not (pc and data and cal and evsnap and gsnap) then return "not a Rally Weekend stage" end
-    local idx = data.RaceSubEventIndex
-    local n = #cal.RallyWeekendCalendar.RallyWeekendSubEvents
-    if idx + 1 >= n then return string.format("the last stage (%d of %d): the game ends the rally", idx + 1, n) end
+    if not gsnap then return "not a Rally Weekend stage" end
     local N, ga = S.N, gsnap:GetAddress()
     local ctx = N("read", ga + CTX, 8)
     if ctx and ctx ~= 0 and N("read", ctx + CTX_STATE, 1) ~= CTX_DONE then return "the game's snapshot is busy" end
     N("call", S.fn.store, ga, 0, 0, 0)
-    job = {world = world, frames = 0, pc = pc, data = data, evsnap = evsnap, ev = data:GetOwner(), before = idx, ga = ga}
+    job = {world = world, frames = 0, pc = pc, data = p.data, evsnap = p.evsnap, ev = ev, before = p.idx, ga = ga}
     return nil
 end
 
@@ -144,6 +184,12 @@ local function finish()
     local ctx = N("read", j.ga + CTX, 8)
     if not (ctx and ctx ~= 0 and N("read", ctx + CTX_STATE, 1) == CTX_DONE) then
         log("the game's snapshot not stored after %d frames: no save", j.frames)
+        return
+    end
+    -- (the stage moved on meanwhile, NEXT STAGE already: its index is the game's, not put back to this one's)
+    local okb, now = pcall(function() return j.data.RaceSubEventIndex end)
+    if not (okb and now == j.before) then
+        log("SS%d: the stage index moved on before the save (%s): no save", j.before + 1, tostring(now))
         return
     end
     local ok, e = pcall(function()
