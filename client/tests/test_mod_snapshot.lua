@@ -154,4 +154,15 @@ check(D._state_of(60, 100, BODY) == 2, "60: 2")
 check(D._state_of(100, 100, ENGINE) == 0, "intact: 0")
 check(D._state_of(99.6, 100, ENGINE) == 0, "99.6: 0")
 check(D._state_of(98, 100, ENGINE) == 1, "98: 1")
+
+-- the carried damage never on a stage's car after its Service Park (issue #108: repaired there, the old damage back at
+-- the first knock), nor once the stage clock runs
+local d1 = {park = true}
+check(D._damage_where(d1, false, false) == "wait", "a car before the park: wait for the park")
+check(D._damage_where(d1, true, false) == "put", "at the park: put on, before the repairs")
+local d2 = {park = true}
+D._damage_where(d2, true, false)                         -- (the park seen, not put on there yet)
+check(D._damage_where(d2, false, false) == "drop", "the stage's car after the park: never")
+check(D._damage_where({}, false, false) == "put", "no park: on the start line")
+check(D._damage_where({}, false, true) == "drop", "no park, the stage clock running: never")
 print("ok")
