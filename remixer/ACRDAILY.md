@@ -24,6 +24,14 @@ ACR DAILY app (MIT): the app downloads its build and runs it as a command line (
 Checked with the tests (`python -m pytest tests -m "not game"`) only; not yet driven in the game. These should go back
 upstream as pull requests (AGENTS.md).
 
+## 0.4.5-acrd.4 (12 Dec 2026): the finish on a short last piece
+
+7. **The finish line goes on the last piece however short it is** (`stagegen/build/gates.py`): 6 left it where it was
+   when the last piece was shorter than its 10 m margin and 60 m run-out. Fredriksberg's is 59 m, and its finish
+   (near the level's start) was crossed on the generated road: the stage ended at 371 m of 642. Now it goes 10 m into
+   the piece with at least 25 m to stop. Driven in the game with 6 (acrd.3): the Club tests on Hafren North, Elatia,
+   Saverne and Bollene start, time and finish.
+
 ## 0.4.5-acrd.3 (12 Dec 2026): pace-note stages start and finish
 
 6. **A pace-note stage's start and finish lines are on its first and last pieces** (`stagegen/build/gates.py`,

@@ -33,3 +33,12 @@ def test_nothing_to_move():
     st = {"start": (158.0, 198.0), "finish": (11748.0, 11748.0), "spawn": 0.0, "L": 12056.0}
     assert gate_plan(st, [(0.0, 267.0), (267.0, 751.0), (751.0, 1143.0)]) is None
     assert gate_plan(None, RANGES) is None
+
+
+def test_finish_onto_a_short_last_piece():
+    # Fredriksberg (C10): the last piece 59 m (583..642), its finish 12264 m, 530 m before the level's end
+    st = {"start": None, "finish": (12264.3, 12264.3), "spawn": None, "L": 12794.0}
+    plan = gate_plan(st, [(0.0, 121.4), (121.4, 583.4), (583.4, 642.0)])
+    assert plan is not None
+    s = plan(12264.3)
+    assert 583.4 < s <= 642.0 - 25.0

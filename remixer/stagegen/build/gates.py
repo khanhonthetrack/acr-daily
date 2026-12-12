@@ -24,6 +24,7 @@ GROUP_M = 250.0  # every variant's line at one end (Elatia: 214 and 318 m; Bolle
 #                  not Hafren North's split at 448 m, 290 m past its first line)
 MARGIN_M = 10.0  # the start line this far before the first piece's end (the finish after the last one's start)
 RUN_OUT_M = 60.0  # road after the last finish line to stop on
+MIN_RUN_OUT_M = 25.0  # ...at least this, on a short last piece
 SPAWN_GAP_M = 8.0  # the start's first actor at least this far past where the car is put
 
 
@@ -103,8 +104,12 @@ def gate_plan(st: dict | None, piece_ranges, margin=MARGIN_M):
                           lambda s, line=line, k=k, w1=w1: w1 - (line - s) * k))
     if st.get("finish") and st["finish"][0] < last_src:
         line, hi = st["finish"]
-        v0, v1 = last_new + margin, L_new - RUN_OUT_M
-        if v1 > v0:
+        # (a short last piece, less than the margin and the run-out: the lines on it all the same, with less road to
+        # stop on; left where they were, a finish near the level's start ended the stage on the generated road:
+        # Fredriksberg's last piece 59 m, its finish crossed at 371 m of 642, 12 Dec 2026)
+        v0 = min(last_new + margin, L_new - MIN_RUN_OUT_M)
+        v1 = max(v0, L_new - RUN_OUT_M)
+        if v0 > last_new - 1e-6:
             k2 = min(1.0, (v1 - v0) / max(hi - line, 1e-6))
             rules.append((lambda s, line=line, hi=hi: line - 1e-6 <= s <= hi + 1e-6,
                           lambda s, line=line, k2=k2, v0=v0: v0 + (s - line) * k2))
