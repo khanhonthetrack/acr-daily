@@ -49,7 +49,17 @@ VERSIONS = {
                              'stagegen-backend.exe',
                      'size': 58232737, 'sha256': '38aad9a95854e6b85cc69ae5bc279e2b4dcfac3cc05da617d309dd2b22237c38',
                      'bare': True},
+    # (12 Dec 2026: the tables' rows read right, remixer/ACRDAILY.md 5; the game stopped at start with licence stages in)
+    '0.4.5-acrd.2': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.2/'
+                             'stagegen-backend.exe',
+                     'size': 58233205, 'sha256': '66356efcf905b413c6d84027c8ac726732b35c94fb76763d15fb84c20f55b8a1',
+                     'bare': True},
 }
+# What puts a made stage into the game and takes it out (install / uninstall: the stage's files copied, the game's stage
+# tables merged with every set's), whatever version made it: putting it in makes nothing, so the stage stays the same,
+# and an older version's merge read one of the game's own texture rows as two (12 Dec 2026: "DT_TracksTextures: Serial
+# size mismatch", the game stopped as it started with the fifteen Rookie stages in).
+INSTALLER = '0.4.5-acrd.2'
 CREDIT = 'ACR Remixer by hiro98 (vale981) and contributors, GPL-3.0-or-later: github.com/vale981/acr-remixer'
 SETTING = 'remix'                         # (settings.json's, before 3 Dec 2026: read once into STATE, never written)
 STATE = 'state.json'                      # in work_dir(): {'installed': [stage names this app put in the game], 'at': {}}
@@ -212,6 +222,15 @@ def fetch(version, progress=None):
     return [os.path.join(d, 'stagegen-backend.exe')]
 
 
+def installer(cmd):
+    """The remixer to put stages in and take them out with: INSTALLER (fetched once), else `cmd` (the one that made it)
+    when it can't be had."""
+    try:
+        return fetch(INSTALLER)
+    except RemixError:
+        return cmd
+
+
 def _run(cmd, args, progress=None, timeout=1800):
     """The remixer with these arguments; its progress lines to progress(fraction, what). -> its output. Raises
     RemixError('build') with its last lines when it fails."""
@@ -367,6 +386,7 @@ def install(name, game, cmd, keep=(), relist_after=True):
     d = built(name)
     if not d:
         raise RemixError('build', 'the stage %s is not made yet' % name)
+    cmd = installer(cmd)
     _s, st = _state()
     # (the stages this app put in before: the newest KEEP of them stay, and the ones an event being set up needs; each
     # is ~1 GB, and taken out its build goes too)
@@ -405,6 +425,7 @@ def _gone(name, older):
 
 def remove(game, cmd, name=None):
     """Take this app's remixed stages (or one) out of the game."""
+    cmd = installer(cmd)
     _s, st = _state()
     gone = [x for x in st['installed'] if name is None or x == name]
     for old in gone:

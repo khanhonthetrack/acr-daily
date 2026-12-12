@@ -57,10 +57,29 @@ class Versions(unittest.TestCase):
             r.assert_called_once()
         self.assertTrue(remix.built(name, '0.4.5-acrd.1'))
         self.assertFalse(remix.installed(game, name), 'the game\'s copy is the older build')
-        with mock.patch.object(remix, '_run', return_value=[]), mock.patch('acr_daily.saveslot.game_running', return_value=False), \
+        with mock.patch.object(remix, '_run', return_value=[]) as r, \
+                mock.patch.object(remix, 'fetch', return_value=['acrd2']) as f, \
+                mock.patch('acr_daily.saveslot.game_running', return_value=False), \
                 mock.patch.object(remix, 'relist'), mock.patch.object(remix, 'save_guard'):
             remix.install(name, game, ['x'])
         self.assertTrue(remix.installed(game, name))
+        # (put in by INSTALLER's remixer, whatever made it: an older one's merge broke the game's stage tables)
+        f.assert_called_with(remix.INSTALLER)
+        self.assertEqual(r.call_args.args[0], ['acrd2'])
+
+    def test_put_in_by_the_installer_else_by_the_maker(self):
+        game = tempfile.mkdtemp()
+        os.makedirs(remix.mods(game))
+        name = 'SG2L5000Elatia'
+        self.made(name, '0.4.5-acrd.1')
+        with mock.patch.object(remix, '_run', return_value=[]) as r, \
+                mock.patch.object(remix, 'fetch', side_effect=remix.RemixError('backend', 'offline')), \
+                mock.patch('acr_daily.saveslot.game_running', return_value=False), \
+                mock.patch.object(remix, 'relist'), mock.patch.object(remix, 'save_guard'):
+            remix.install(name, game, ['maker'])
+            self.assertEqual(r.call_args.args[0], ['maker'], 'INSTALLER not to be had: the one that made it')
+        self.assertIn(remix.INSTALLER, remix.VERSIONS)
+        self.assertTrue(remix.VERSIONS[remix.INSTALLER].get('bare'))
 
     def test_a_bare_backend(self):
         import hashlib

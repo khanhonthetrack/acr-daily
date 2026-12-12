@@ -1,0 +1,564 @@
+# Harmadik kör (2026. dec. 12., a felhasználó: "add more lines in ... hungarian ... Natural, banter, conversations").
+# Több hétköznapi beszélgetés két emberről, akik kedvelik egymást és folyton ugratják a másikat: rövid mondatok,
+# egymás szavába vágnak ("L&:" egyszerre a következővel, "L>:" a következő belevág, "L!:" hangosan, "L~:" nevetve),
+# visszatérő poénok ("| after"), december, és beszélgetések valódi számokkal ({TIME}, {GAP}, {CLOCK}).
+# Tamás (L) szegedi, Noémi (C) pesti. Soha versenyző neve, se "ő" a versenyzőre.
+
+## scene hu3_karacsonyfa | christmas
+C: Tamás, feldíszítetted már a fát?
+L: Fel.
+C: Műfenyő vagy igazi?
+L: Igazi. Olyan az illata, mint egy erdei gyorsasági szakasznak.
+C: És a gömbök?
+L: Csak pirosak. Mint a féklámpák.
+C~: Neked tényleg minden a raliról szól.
+
+## scene hu3_bejgli_2 | christmas | after hu_bejgli
+L: Noémi, hoztam bejglit.
+C: Diósat vagy mákosat?
+L: Mindkettőt.
+C: Akkor kérek a mákosból.
+L: A mákos elfogyott.
+C: Mikor?
+L: Útközben. Hosszú volt a dugó.
+
+## scene hu3_mezeskalacs | christmas
+C: Sütöttem mézeskalácsot.
+L: Hoztál?
+C: Hármat.
+L: Hármat? Az egész stúdiónak?
+C: Egyet magamnak, egyet a rendezőnek, egyet a nézőknek.
+L: És nekem?
+C: Te is néző vagy, Tamás. Egész nap a monitort nézed.
+
+## scene hu3_ajandek | christmas
+L: Noémi, mit kérsz karácsonyra?
+C: Csendet a stúdióban.
+L: Az lehetetlen.
+C: Tudom. Ezért a Jézuskától kérem, nem tőled.
+L: Én új kormányt kérek.
+C: Van már három.
+L: De a negyediken még több gomb van.
+
+## scene hu3_szilveszter_2 | newyear | after hu_szilveszter
+C: Tamás, újévi fogadalom?
+L: Kevesebbet kiabálni.
+C~: Mikortól?
+L: Holnaptól. Ma még van szakasz.
+
+## scene hu3_villamos | any
+C: Tudod, hogy Pesten a villamos gyorsabb, mint az autó?
+L: Szegeden is.
+C: Akkor miért autóval jársz?
+L: Mert a villamossal nem tudom levágni a kanyart.
+C: Tamás, autóval se. Ez város.
+
+## scene hu3_korforgalom | any
+L: Noémi, nálunk új körforgalom van.
+C: És?
+L: Négyszer mentem körbe.
+C: Eltévedtél?
+L: Nem. Tapadást teszteltem.
+C~: A szomszédok biztos örültek.
+
+## scene hu3_jogsi | any
+C: Tamás, hányadikra tetted le a jogsit?
+L: Elsőre.
+C: Tényleg?
+L: Hát, másodikra.
+C: Tamás.
+L: Harmadikra. A vizsgabiztos szerint túl gyorsan parkoltam.
+C: Az egyáltalán lehetséges?
+L: Nekem sikerült.
+
+## scene hu3_navigator_tanfolyam | any
+L: Beiratkoztam navigátor tanfolyamra.
+C: Te? Navigátornak?
+L: Miért ne?
+C: Mert a navigátornak röviden és nyugodtan kell beszélnie.
+L: Tudok röviden.
+C: Próbáld ki.
+L: Bal három, hosszú, vigyázz, gyönyörű a táj, csókolom anyukámat!
+C~: Röviden, Tamás.
+
+## scene hu3_kavegep | any
+C: Valaki elrontotta a kávégépet.
+L: Nem én.
+C: Senki nem mondta, hogy te.
+L: Akkor jó. Mert nem én.
+C: Tamás.
+L: Csak négyszer nyomtam meg a dupla eszpresszót. Gyorsan.
+C: Mint a váltót.
+L: Pontosan úgy.
+
+## scene hu3_kavegep_2 | any | after hu3_kavegep
+L: Noémi, működik a kávégép!
+C: Megjavítottad?
+L: A szerelő javította meg.
+C: És mit mondott?
+L: Hogy lassabban nyomjam. Mint kanyar előtt.
+
+## scene hu3_dieta | any
+C: Tamás, miért eszel répát?
+L: Diétázom.
+C: Mióta?
+L: Reggel óta. Tíz perce.
+C: És a kakaós csiga a fiókban?
+L: Az hosszú szakaszra van.
+
+## scene hu3_dieta_2 | any | after hu3_dieta
+C: Hogy megy a diéta, Tamás?
+L: Remekül.
+C: Megvannak a répák?
+L: A répák megvannak. A kakaós csigák elfogytak.
+C~: Mert hosszú szakasz volt?
+L: Éhes gyomorral minden szakasz hosszú.
+
+## scene hu3_bicikli_2 | any | after hur_bicikli
+L: Noémi, eladtam a biciklit.
+C: Miért?
+L: Túl lassú.
+C: A bicikli?
+L: Minden lejtőn arra gondoltam: itt negyedikben mennék.
+C: Vegyél rollert.
+L: Kevés rajta a fokozat.
+
+## scene hu3_nagymama_idojaras | any
+C: A nagymamám a térdéből jósolja az időt.
+L: És?
+C: Pontosabban, mint az előrejelzés.
+L: Vegyük fel a nagymamát! Ő mondja meg, mikor lesz eső a szakaszon.
+C: A nagymamám csak sorozatot néz.
+L: Mondd neki, hogy a rali is sorozat. Minden nap új rész.
+
+## scene hu3_becenev | any
+L: Noémi, kell egy becenév.
+C: Minek?
+L: Minden kommentátornak van beceneve.
+C: Tessék. Hangos Tamás.
+L: Valami raliosabbat.
+C: Turbó Tamás.
+L: Ez tetszik!
+C~: Mert ha belelendülsz, fütyülsz.
+
+## scene hu3_becenev_2 | any | after hu3_becenev
+C: Jó napot, Turbó Tamás.
+L: Jó napot, Noémi... Noémi...
+C: Nincs nekem becenevem, ugye?
+L: Fék Noémi.
+C: Tessék?
+L: Mert mindig megállítasz.
+C: Ez kivételesen bók.
+
+## scene hu3_dij | any
+L: Tudod, hogy jelöltek minket egy díjra?
+C: Milyenre?
+L: Az internet leghangosabb stúdiója.
+C: Minket?
+L: Engem. De téged is beírtalak. Áldozatként.
+
+## scene hu3_nezoi_level | any
+C: Üzenet jött egy nézőtől.
+L: Olvasd!
+C: "Tamás, beszélhetnél egy kicsit halkabban?"
+L: Ez valami tévedés.
+C: "Noémi, ne hagyd abba a javítgatását."
+L: Ez biztos az anyukád.
+C~: Az anyukám hosszabb üzeneteket ír.
+
+## scene hu3_fulhallgato | any | after hur_mikrofon
+L: Noémi, megint nem hallom magam a fülhallgatóban.
+C: Mert a nyakadban van.
+L: Ja.
+C: A szakasz eleje óta.
+L: Akkor miért nem szóltál?
+C: Csendesebb volt.
+
+## scene hu3_vita_rovidites | any
+C: Ma rövidebb úton megyek haza.
+L: Milyen rövidebb úton?
+C>: A parkon át.
+L: A parkon át nem lehet!
+C: Gyalog lehet, Tamás.
+L: Ja. Gyalog.
+C: Nem mindenki jár mindenhová autóval.
+
+## scene hu3_vita_tel | cold
+L: Télen a legjobb vezetni.
+C: Nyáron.
+L&: Télen!
+C: Nyáron!
+L: Hó, Noémi, hó. Táncol az autó.
+C: Te meg fázol a stúdióban, és a radiátort szidod.
+L: Az külön téma.
+
+## scene hu3_vita_szin | any
+C: A legszebb autók fehérek.
+L: Pirosak.
+C: Fehérek, Tamás. Tiszták, klasszikusak.
+L: A fehér három kilométer murva után barna.
+C: És a piros?
+L: Az is barna. De szebben barna.
+
+## scene hu3_mama_pogacsa | weekend
+L: Noémi, hétvégén a nagymamámnál voltam.
+C: És mi volt?
+L: Pogácsa.
+C: Hoztál?
+L: Hoztam egy dobozt.
+C: Telit?
+L: Üreset. De szép doboz.
+
+## scene hu3_hetfo | monday
+C: Hétfő, Tamás.
+L: Ne mondd ki ezt a szót.
+C: Hétfő.
+L: Noémi, kérlek.
+C: Jó. A hét első napja.
+L: Így jobb. Úgy hangzik, mint egy szakasz rajtja.
+
+## scene hu3_pentek | friday
+L: Péntek! Noémi, péntek!
+C: Tudom, Tamás, van naptáram.
+L: Este pizza, utána szakaszok visszajátszása.
+C: Vagyis ugyanaz, mint munkában, csak pizzával.
+L: Pont ezért imádom.
+
+## scene hu3_reggel | morning
+C: Jó reggelt. Tamás még nem ébredt fel.
+L: Itt vagyok! Itt vagyok.
+C: A billentyűzet lenyomata ott van az arcodon.
+L: Ez az új kommentátor smink.
+
+## scene hu3_ejjel_kakao | night
+L: Noémi, kakaót csinálok. Kérsz?
+C: Ilyenkor?
+L: Ilyenkor a legjobb a kakaó.
+C: Mályvacukorral?
+L: Mályvacukorral. Sokkal.
+C: Akkor kérek. De ne mondd el senkinek.
+
+## scene hu3_este_anya | evening
+C: Tamás, csörög a telefonod.
+L: Anyu az.
+C: Vedd fel.
+L: Nem lehet, adásban vagyok.
+C: Akkor mondd meg neki, hogy adásban vagy.
+L: Tudja. Azért hív. Szólni akar, hogy kiabálok.
+
+## scene hu3_eso_ablak | rain
+L: Hallod? Szakad.
+C: Az nem az eső. Az a lábad az asztal alatt.
+L: Tényleg dobolok?
+C: Az első kanyar óta.
+L: Ha nem dobolnék, kiesnék a ritmusból.
+
+## scene hu3_ho_lapat | snow
+C: Tamás, letakarítottad reggel az autót?
+L: Le.
+C: Sokáig tartott?
+L: Negyven percig.
+C: Ennyi hó volt?
+L: Nem. Hóembert építettem a motorháztetőre. Sisakkal.
+
+## scene hu3_kod_hallas | fog
+L: Noémi, ilyen ködben én hallás után mennék.
+C: Te kiabálás után mennél.
+L: Az is egy módszer.
+C: A navigátor kiszállna az első szakaszon.
+
+## scene hu3_hoseg_ventilator | hot
+C: Tamás, kapcsold ki a ventilátort, repülnek a papírok.
+L: Ventilátor nélkül megfövök.
+C: A jegyzeteid már az asztal alatt vannak.
+L: Fejből tudom a jegyzeteimet.
+C: Mind a három szót?
+
+## scene hu3_auto_nyugi | car
+L: Nyugodtan, tisztán, idegeskedés nélkül.
+C: Nagyon érett vezetés.
+L: Nem kell minden menetnek akciófilmnek lennie.
+C: A te kommentárod úgyis az.
+
+## scene hu3_auto_murva | car
+C: Hallod a murvát a kocsi alatt?
+L: Mint a pattogatott kukorica a mikróban.
+C: Tamás, neked mindenről étel jut eszedbe.
+L: Mert ebédidő van. Mindig ebédidő van.
+
+## scene hu3_auto_ugrato | car
+L: Ugrató!
+C: Finoman, mind a négy kerék egyszerre.
+L: Gyönyörű landolás.
+C: Szebb, mint a tiéd Görögországban.
+L: Görögországban repülővel landoltam, Noémi.
+C: Na ugye.
+
+## scene hu3_auto_messze | car
+C: Nézd, milyen messzire néz előre.
+L: Honnan tudod?
+C: Abból, hogy milyen korán állítja be az autót.
+L>: Én is így vezetek!
+C: Te a kakaós csigát nézed, Tamás.
+
+## scene hu3_auto_falu | car
+L: Beérünk a faluba.
+C: Szűk, padkák, kerítések.
+L: És biztos nagymama az ablakban.
+C: És nagyapa kávéval a padon.
+L: Üdvözöljük a nagyapát!
+
+## scene hu3_auto_navi_nyugalom | car
+C: Szeretem, amikor a navigátor ilyen nyugodt hangon beszél.
+L: Én nem tudnám.
+C: Tudom.
+L: Én egyszerre olvasnám a jegyzetet és szurkolnék.
+C~: Jobb négy, gyerünk, gyerünk, gyerünk!
+
+## scene hu3_gyors_csend | fast
+L: Noémi, nem mondok semmit.
+C: Miért?
+L: Hogy ne kiabáljam el. Ez nagyon gyors.
+C: Éppen azt mondod, hogy nem mondasz semmit.
+L: Csend, Noémi!
+
+## scene hu3_gyors_szalveta | fast
+C: Tamás, írd fel ezt a részidőt.
+L: Már felírtam.
+C: Mire?
+L: Egy szalvétára.
+C: A lángos utánira?
+L: Ez a stúdió legfontosabb szalvétája.
+
+## scene hu3_gyors_anya | fast
+L: Ha ezt anyukám látná...
+C: Mit mondana?
+L: "Fiam, így nem vezetünk."
+C: És utána?
+L: Utána megkérdezné, megnézhetjük-e még egyszer.
+
+## scene hu3_lassu_tanulas | slow
+C: Nyugodt menet.
+L: Néha először meg kell ismerni az utat.
+C: Mint te az anyósod konyháját.
+L: Máig nem tudom, hol tartja a kanalakat.
+C: És senki nem siettet.
+L: Itt se siettet senki. Csak az óra.
+
+## scene hu3_lassu_tea | slow
+L: Teázós tempó, Noémi.
+C: Az mit jelent?
+L: Hogy közben lehet teát inni, és nem löttyen ki.
+C: Ez nem szégyen. A cél számít.
+L: És a tea. A tea is számít.
+
+## scene hu3_baleset_jaj | crash
+L!: Jaj, jaj!
+C: Nyugi, Tamás. Kerekein áll az autó.
+L: Mind a négyen?
+C: Mind a négyen.
+L: Akkor jó. Már féltem, hogy borul.
+
+## scene hu3_baleset_kertesz | crash
+C: A bokrok kicsit megsínylették.
+L: A kertész nem fog örülni.
+C: A kertész lefotózza, és elmeséli a barátainak.
+L: És élete végéig lesz mit mesélnie.
+
+## scene hu3_baleset_tovabb | crash
+L: Elment egy kis idő.
+C: De az autó megy tovább. Ez a legfontosabb.
+L: Minden versenyzőnek van ilyen napja.
+C: Neked ilyen heted volt.
+L: Hónapom, Noémi. Őszintén szólva hónapom.
+
+## scene hu3_reszido_elott | nearsplit
+C: Mindjárt jön a részidő.
+L: Nem nézem.
+C: Nézed.
+L&: Nem nézem!
+C: Tamás, az orrod a monitoron van.
+
+## scene hu3_reszido_utan | aftersplit
+L: Na, megvan a részidő.
+C: És mit gondolsz róla?
+L: Hogy a szakasz második fele fontosabb.
+C: Ezt minden részidő után mondod.
+L: Mert mindig igaz.
+
+## scene hu3_studio_tabla | studio
+C: Tamás, nézd a táblázatot.
+L: Nézem.
+C: Mit látsz?
+L: Azt, hogy tízóraiznom kell, mielőtt valaki megint elrajtol.
+C: Elemzés a legmagasabb szinten.
+
+## scene hu3_studio_varakozas | studio
+L: Üres a pálya.
+C: Egy kis szünet.
+L: Akkor elmeséljem a Trabantot?
+C: Nem.
+L: Röviden.
+C: Tamás, te nem tudsz röviden.
+
+## scene hu3_studio_tipp | studio
+C: Mi a tipped mára, Tamás?
+L: Valaki gyorsabb lesz, mint mindenki más.
+C: Merész.
+L: Szakértő vagyok. Ilyen tippekért fizetnek.
+C: Senki nem fizet neked, Tamás. Ez az internet.
+
+## scene hu3_ranked | ranked
+L: Noémi, ranglistás! Itt már nincs viccelődés.
+C: Nálad mindig van viccelődés.
+L: Ma nincs. Ma nyakkendőm van.
+C: Pulóverhez nyakkendő?
+L: Profizmus, Noémi. Felülről.
+
+## scene hu3_klasszikus | classic
+C: Klasszikus a pályán. Hallod a motort?
+L: Mint az első Trabantom.
+C: A Trabantod nem így szólt.
+L: Jobban szólt. Hangosabban.
+C: Mert nem volt rajta kipufogódob.
+
+## scene hu3_b_csoport | groupb
+L: B csoport, Noémi! Igazi szörnyek!
+C: Nyugodj meg.
+L: Nem tudok. Libabőrös vagyok.
+C: Libabőrös vagy, mert lekapcsoltad a radiátort.
+L: Két okból vagyok libabőrös.
+
+## scene hu3_rally4 | rally4
+C: Kis autó, első kerék, sok munka a kormánnyal.
+L: Imádom.
+C: Mert meg kell dolgozni érte?
+L: Mert meg kell dolgozni érte, én meg csak nézem.
+
+## scene hu3_wales | wales
+L: Wales, Noémi. Köd, sár, birkák.
+C: Csupa jó dolog.
+L: A birkák a szurkolók. Állnak és néznek.
+C: És nem tapsolnak.
+L: Lélekben tapsolnak.
+
+## scene hu3_monte | montecarlo
+C: Monte Carlo. Az egyik oldal száraz, a másik jég.
+L: Mint a hűtőm.
+C: Tamás.
+L: A felső polcon fagy, az alsón kánikula. Én se tudom, milyen gumi kell.
+
+## scene hu3_sved | sweden
+L: Svédország! Hófalak!
+C: Neki lehet dőlni.
+L: Mint egy haverhoz.
+C: Csak a haver néha belelök az árokba.
+L: Hát igen. Mint egy haver.
+
+## scene hu3_gorog | greece
+C: Görögország. Kövek, hőség, por.
+L: És olajbogyó.
+C: Olajbogyó nincs a pályán.
+L: A szendvicsemben van. Görög hangulat a stúdióban.
+
+## scene hu3_ido_cel | car
+C: A megdöntendő idő {TIME}.
+L: Meg lehet?
+C: Meg lehet, de mindent jól kell csinálni.
+L: Mint én reggel a kávéval. Minden mozdulat megtervezve.
+C~: Tegnap ráöntötted a billentyűzetre.
+
+## scene hu3_ido_studio | studio
+L: A nap legjobb ideje: {TIME}.
+C: Nagyon erős.
+L: Én megdönteném.
+C: Melyik játékban?
+L: A képzeletemben. Ott verhetetlen vagyok.
+
+## scene hu3_gap_navigator | car
+C: A részidőnél {GAP}.
+L: A navigátor már biztos tudja.
+C: A navigátor mindig elsőként tudja.
+L: De nem szól. Okos ember.
+
+## scene hu3_gap_szendvics | car
+L: {GAP}. Noémi, ez hány szendvics?
+C: Tamás, az idő nem szendvicsben van.
+L: Nálam minden szendvicsben van.
+
+## scene hu3_ora_vacsora | evening
+C: {CLOCK} van.
+L: Vacsoraidő.
+C: Fél órája ettél.
+L: Az uzsonna volt, Noémi.
+
+## scene hu3_ora_ejjel | night
+L: {CLOCK}, és még mindig adásban vagyunk.
+C: És még mindig megy valaki.
+L: Tisztelet minden éjszakai baglynak.
+C: Te is bagoly vagy?
+L~: Inkább kávés bagoly.
+
+## scene hu3_egyszerre_cel | any
+L&: Micsoda befutó!
+C: Micsoda menet!
+L: Ugyanazt mondtuk.
+C: Nem, én okosabban mondtam.
+
+## scene hu3_kozbevag_trabant | any | after huw_trabant_2
+L: Noémi, apropó Trabant—
+C>: Nem.
+L: De most—
+C: Tamás.
+L: Jó. Holnap mesélem el.
+C: Holnap se.
+
+## scene hu3_halaszle_3 | cold | after huw_halaszle_2
+C: Tamás, érzek valamit a termoszból.
+L: Halászlé.
+C: Megígérted, hogy nem lesz halászlé!
+L: Fagyban szabad. Ez a szabály.
+C: Kinek a szabálya?
+L: A szegedi szabály.
+
+## scene hu3_lango_3 | any | after huw_lango_2
+L: Noémi, hoztam lángost.
+C: Fokhagymásat?
+L: Ne kezdd.
+C: Köszönöm a lángost, Tamás.
+L~: Megeszem egyedül.
+
+## scene hu3_fogadas_3 | any | after huw_fogadas_2
+L: Noémi, hoztam a fánkot.
+C: Végre!
+L: Lekvárosat.
+C: Köszönöm, Tamás.
+L: Csak a felét megettem. Dugó volt útközben.
+
+## scene hu3_sisak_3 | any | after huw_sisak_2
+C: Tamás, miért van sisak az asztalodon?
+L: Szerencsére.
+C: Segít?
+L: Eddig nem estem le a székről.
+C: Ez haladás.
+
+## scene hu3_legjobb_nap | any
+L: Tudod, mi a legjobb nap ebben a munkában?
+C: Mi?
+L: Minden olyan, amikor valaki jobban megy, mint tegnap.
+C: Szépen mondtad.
+L: Írd fel. Egy hét múlva megint elmondom.
+
+## scene hu3_miert_rali | any
+C: Tamás, tulajdonképpen miért pont rali?
+L: Mert mindenki egyedül megy. Csak te, a navigátor és az óra.
+C: Meg mi a fülhallgatóban.
+L: Mi vagyunk az autórádió. Senki nem kért minket, mégis szólunk.
+
+## scene hu3_koszonom | any
+L: Noémi, meg akartam köszönni.
+C: Mit?
+L: Hogy kibírod velem ebben a stúdióban.
+C: Tamás, ez munka.
+L: Tudom. De azért köszönöm.
+C: Jó. De ne sírj adásban.

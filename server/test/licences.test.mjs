@@ -15,8 +15,8 @@ const NOW = Date.UTC(2026, 11, 7, 12, 0);
 // each licence's gold times (s): short at first, longer as they get harder (the user, 7 Dec 2026)
 const GOLD_S = { rookie: [13, 28], club: [18, 36], national: [25, 48], continental: [40, 68], world: [50, 92] };
 
-// (the licences after Rookie are coming soon for now, LC.soon: these tests drive all five; the last test, them closed)
-const SOON = [...LC.soon];
+// (LC.soon: the licences shown as coming soon; none since 12 Dec 2026, every licence open. The last test closes four)
+const SOON = ['club', 'national', 'continental', 'world'];
 LC.soon.clear();
 
 test('five licences of fifteen tests: five countries, three each, every one its own road and words, longer as they go', () => {
@@ -84,22 +84,27 @@ function world() {
   };
   return { ...f, call };
 }
-// (the stage: 1610 m along x, its section 402.5 to 805 m: a quarter of it, so a run of 4 x T is T on the section)
-const ROUTE = Array.from({ length: 162 }, (_, i) => [i * 10, 0]);
-const SECTION = [402.5, 805];
-const STAGE = { route: ROUTE, lengthM: 1610, section: SECTION };
+// (a test's stage as the remixer makes it: its timed section the notes' length less 2 m (testOf(id).test.m - 2), here a
+// quarter of a straight road along x, so a run of 4 x T is T on the section)
+const stageOf = (id) => {
+  const s = testOf(id).test.m - 2, L = 4 * s, n = Math.ceil(L / 10) + 1;
+  return { route: Array.from({ length: n }, (_, i) => [i * L / (n - 1), 0]), lengthM: L, section: [s, 2 * s] };
+};
+const STAGE = stageOf('rookie-01');
+const SECTION = STAGE.section;
 const run = (ch, secMs, o = {}) => {
-  const totalMs = secMs * 4;
+  const totalMs = secMs * 4, L = stageOf(ch.test).lengthM;
   return { challengeId: ch.id, track: ch.trackPrefix + 'tes · 1.6 km', car: ch.car, status: 'finished',
     clockMs: totalMs, resets: 0, totalMs, startedAt: NOW / 1000 - 120, official: { timeMs: totalMs, penaltyMs: 0 },
-    trace: Array.from({ length: 645 }, (_, i) => [i * totalMs / 644, i * 2.5, 0, 60, 0]), ...o };
+    trace: Array.from({ length: 645 }, (_, i) => [i * totalMs / 644, i * L / 644, 0, 60, 0]), ...o };
 };
 
 test('a test driven: its length kept from the first app, runs, each driver\'s best on the board with its medal', async () => {
   const w = world();
   let o = (await w.call('GET', '/api/licences')).data;
   assert.deepEqual(o.licences.map((l) => [l.id, l.open, l.comingSoon]),
-    [['rookie', true, false], ['club', false, false], ['national', false, false], ['continental', false, false], ['world', false, false]]);
+    [['rookie', true, false], ['club', true, false], ['national', true, false], ['continental', true, false], ['world', true, false]],
+    'every licence open from the start (the user, 12 Dec 2026: "Make all 75 tests available")');
   const ch = o.licences[0].tests[0];
   assert.equal(ch.id, 'lc:rookie-01');
   assert.deepEqual(ch.medals, medalTimes(testOf('rookie-01').test), 'known from the start');
@@ -109,8 +114,11 @@ test('a test driven: its length kept from the first app, runs, each driver\'s be
     name: stageNames(testOf('rookie-01').test).level, stageId: stageNames(testOf('rookie-01').test).stageId });
   assert.equal((await w.call('POST', '/api/licences/route', { body: { test: 'rookie-01', ...STAGE } })).status, 401);
   assert.equal((await w.call('POST', '/api/licences/route', { who: 1, body: { test: 'rookie-01', ...STAGE, section: [700, 600] } })).status, 400);
-  assert.equal((await w.call('POST', '/api/licences/route', { who: 1, body: { test: 'rookie-01', ...STAGE } })).data.lengthM, 1610);
-  assert.equal((await w.call('POST', '/api/licences/route', { who: 2, body: { test: 'rookie-01', ...STAGE, lengthM: 1900 } })).data.lengthM, 1610,
+  // (not this test's road: a section shorter than its notes, or a line not as long as it says: refused)
+  assert.equal((await w.call('POST', '/api/licences/route', { who: 1, body: { test: 'rookie-01', ...STAGE, section: [SECTION[0], SECTION[0] + 100] } })).status, 400);
+  assert.equal((await w.call('POST', '/api/licences/route', { who: 1, body: { test: 'rookie-01', ...STAGE, lengthM: STAGE.lengthM + 300 } })).status, 400);
+  assert.equal((await w.call('POST', '/api/licences/route', { who: 1, body: { test: 'rookie-01', ...STAGE } })).data.lengthM, STAGE.lengthM);
+  assert.equal((await w.call('POST', '/api/licences/route', { who: 2, body: { test: 'rookie-01', ...stageOf('rookie-01'), route: STAGE.route.map(([x, z]) => [x, z + 5]) } })).data.lengthM, STAGE.lengthM,
     'the first stays');
   o = (await w.call('GET', '/api/licences', { who: 1 })).data;
   const t1 = o.licences[0].tests[0];
@@ -133,22 +141,21 @@ test('a test driven: its length kept from the first app, runs, each driver\'s be
   assert.deepEqual([mine.passed, mine.golds, mine.earned, mine.tests[0].me.medal, mine.tests[0].me.runs], [1, 1, false, 'gold', 3]);
 });
 
-test('Rookie earned with a medal on all fifteen (bronze is a pass), Club opens then; gold on all: the gold licence', async () => {
+test('Rookie earned with a medal on all fifteen (bronze is a pass); gold on all: the gold licence', async () => {
   const w = world();
   const tests = (await w.call('GET', '/api/licences')).data.licences[0].tests;
   for (const ch of tests) {
-    await w.call('POST', '/api/licences/route', { who: 1, body: { test: ch.test, ...STAGE } });
+    await w.call('POST', '/api/licences/route', { who: 1, body: { test: ch.test, ...stageOf(ch.test) } });
   }
   const withMedals = (await w.call('GET', '/api/licences')).data.licences[0].tests;
   for (const ch of withMedals.slice(0, 14)) {
     assert.equal((await w.call('POST', '/api/licences/runs', { who: 3, body: run(ch, ch.medals.bronze - 800) })).data.medal, 'bronze', ch.test);
   }
   let l = (await w.call('GET', '/api/licences', { who: 3 })).data.licences;
-  assert.deepEqual([l[0].earned, l[0].passed, l[1].open], [false, 14, false], 'fourteen medals: not yet');
+  assert.deepEqual([l[0].earned, l[0].passed], [false, 14], 'fourteen medals: not yet');
   await w.call('POST', '/api/licences/runs', { who: 3, body: run(withMedals[14], withMedals[14].medals.bronze - 800) });
   l = (await w.call('GET', '/api/licences', { who: 3 })).data.licences;
-  assert.deepEqual([l[0].earned, l[0].gold, l[0].passed, l[0].golds, l[1].open, l[2].open], [true, false, 15, 0, true, false],
-    'bronze everywhere: earned, Club open');
+  assert.deepEqual([l[0].earned, l[0].gold, l[0].passed, l[0].golds], [true, false, 15, 0], 'bronze everywhere: earned');
   for (const ch of withMedals) await w.call('POST', '/api/licences/runs', { who: 3, body: run(ch, ch.medals.gold - 800) });
   l = (await w.call('GET', '/api/licences', { who: 3 })).data.licences;
   assert.deepEqual([l[0].earned, l[0].gold, l[0].golds], [true, true, 15], 'gold everywhere: the gold licence');
@@ -163,7 +170,7 @@ test('a few tests start with the car already broken: parts the game knows, a slo
       assert.ok(['Engine', 'GearBox', 'Radiator'].includes(k), k);
       assert.ok(v > 0 && v < 100, `${k} ${v}`);
     }
-    assert.match(t.focus, /broken car/);
+    assert.doesNotMatch(t.focus, /broken/i, 'never "broken" (it reads as a broken stage): the damage is in its words');
     assert.ok(t.objective.includes('before you start'), t.title);
     const o = testOf(`${l.id}-${String(t.n).padStart(2, '0')}`);
     assert.deepEqual(o.test.damage, t.damage);
@@ -190,8 +197,8 @@ test('a new remixer version: each test\'s stage made again and sent by the first
     VALUES ('rookie-01', '0.4.5', 999, '[]', 100, 300, '9', 0)`).run();
   let o = (await w.call('GET', '/api/licences', { who: 1 })).data;
   assert.equal(o.licences[0].tests[0].section, null, 'another version\'s stage: not this one');
-  assert.equal((await w.call('POST', '/api/licences/route', { who: 1, body: { test: 'rookie-01', ...STAGE } })).data.lengthM, 1610);
-  assert.equal((await w.call('POST', '/api/licences/route', { who: 2, body: { test: 'rookie-01', ...STAGE, lengthM: 1900 } })).data.lengthM, 1610,
+  assert.equal((await w.call('POST', '/api/licences/route', { who: 1, body: { test: 'rookie-01', ...STAGE } })).data.lengthM, STAGE.lengthM);
+  assert.equal((await w.call('POST', '/api/licences/route', { who: 2, body: { test: 'rookie-01', ...STAGE, route: STAGE.route.map(([x, z]) => [x, z + 5]) } })).data.lengthM, STAGE.lengthM,
     'then the first of this version stays');
   o = (await w.call('GET', '/api/licences', { who: 1 })).data;
   assert.deepEqual(o.licences[0].tests[0].section, SECTION);

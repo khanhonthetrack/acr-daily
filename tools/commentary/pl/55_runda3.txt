@@ -1,0 +1,572 @@
+# Runda 3 (12 XII 2026, użytkownik: "add more lines in polish ... Natural, banter, conversations").
+# Więcej zwykłej rozmowy dwojga ludzi, którzy się lubią i ciągle się przekomarzają: krótkie zdania, wchodzenie sobie
+# w słowo ("L&:" razem z następną, "L>:" następna wchodzi w słowo, "L!:" głośno, "L~:" ze śmiechem), powroty do
+# starych żartów ("| after"), grudzień, i rozmowy z prawdziwymi liczbami ({TIME}, {GAP}, {CLOCK}).
+# Marek (L) z Krakowa, Zosia (C) z Warszawy. Nigdy nazwisko kierowcy ani "on / ona" o kierowcy.
+
+## scene pl3_choinka | christmas
+C: Marku, ubrałeś już choinkę?
+L: Ubrałem.
+C: Sztuczną czy żywą?
+L: Żywą. Pachnie lasem. Jak odcinek specjalny.
+C: A bombki?
+L: Same czerwone. Jak światła stopu.
+C~: Ty naprawdę wszystko masz z rajdów.
+
+## scene pl3_karp_2 | christmas | after pl_karp
+L: Zosiu, karp znowu pływa w wannie.
+C: Marku, mówiliśmy o tym.
+L: Ma już imię.
+C: Nie mów mi.
+L: Pilot.
+C~: Nazwałeś karpia Pilot?
+L: Bo mówi mi, kiedy skręcić. Ogonem.
+
+## scene pl3_pierniki | christmas
+C: Upiekłam pierniki.
+L: Przyniosłaś?
+C: Przyniosłam trzy.
+L: Trzy? Na całe studio?
+C: Jeden dla mnie, jeden dla realizatora, jeden dla widzów.
+L: A dla mnie?
+C: Ty jesteś widzem, Marku. Patrzysz w monitor cały dzień.
+
+## scene pl3_prezent | christmas
+L: Zosiu, co chcesz pod choinkę?
+C: Ciszę w studiu.
+L: To niemożliwe.
+C: Wiem. Dlatego proszę Mikołaja, nie ciebie.
+L: A ja chcę nową kierownicę.
+C: Masz trzy.
+L: Ale ta czwarta ma jeszcze więcej guzików.
+
+## scene pl3_sylwester_2 | newyear | after pl_sylwester
+C: Marku, postanowienie noworoczne?
+L: Mniej krzyczeć.
+C~: Od kiedy?
+L: Od jutra. Dziś jeszcze jest odcinek.
+
+## scene pl3_tramwaj | any
+C: Wiesz, że w Warszawie tramwaj jest szybszy niż samochód?
+L: W Krakowie też.
+C: To czemu jeździsz autem?
+L: Bo w tramwaju nie mogę ciąć zakrętów.
+C: Marku, w aucie też nie możesz. To jest miasto.
+
+## scene pl3_rondo | any
+L: Zosiu, mamy u nas nowe rondo.
+C: I co?
+L: Objechałem je cztery razy.
+C: Zgubiłeś się?
+L: Nie. Testowałem przyczepność.
+C~: Sąsiedzi musieli być zachwyceni.
+
+## scene pl3_prawo_jazdy | any
+C: Marku, za którym razem zdałeś prawo jazdy?
+L: Za pierwszym.
+C: Naprawdę?
+L: No, za drugim.
+C: Marku.
+L: Za trzecim. Egzaminator mówił, że za szybko parkuję.
+C: To się w ogóle da?
+L: Mnie się udało.
+
+## scene pl3_kurs_pilota | any
+L: Zapisałem się na kurs pilota rajdowego.
+C: Ty? Pilotem?
+L: Dlaczego nie?
+C: Bo pilot musi mówić krótko i spokojnie.
+L: Mogę mówić krótko.
+C: Spróbuj.
+L: Lewa trzy, długa, uważaj, piękny widok, pozdrawiam mamę!
+C~: Krótko, Marku.
+
+## scene pl3_kawa_maszyna | any
+C: Ktoś zepsuł ekspres do kawy.
+L: Nie ja.
+C: Nikt nie mówił, że ty.
+L: To dobrze. Bo to nie ja.
+C: Marku.
+L: Nacisnąłem tylko podwójne espresso cztery razy. Szybko.
+C: Jak zmianę biegów.
+L: Dokładnie tak.
+
+## scene pl3_kawa_2 | any | after pl3_kawa_maszyna
+L: Zosiu, ekspres działa!
+C: Naprawiłeś?
+L: Serwisant naprawił.
+C: I co powiedział?
+L: Żebym naciskał wolniej. Jak przed zakrętem.
+
+## scene pl3_dieta | any
+C: Marku, czemu jesz marchewkę?
+L: Jestem na diecie.
+C: Od kiedy?
+L: Od rana. Od dziesięciu minut.
+C: A ta drożdżówka w szufladzie?
+L: To na wypadek długiego odcinka.
+
+## scene pl3_dieta_2 | any | after pl3_dieta
+C: Jak dieta, Marku?
+L: Świetnie.
+C: Marchewki zjedzone?
+L: Marchewki zostały. Drożdżówki się skończyły.
+C~: Bo był długi odcinek?
+L: Każdy odcinek jest długi, jak się patrzy z pustym żołądkiem.
+
+## scene pl3_rower_2 | any | after plr_rower
+L: Zosiu, sprzedałem rower.
+C: Dlaczego?
+L: Za wolny.
+C: Rower?
+L: Przy każdym zjeździe myślałem: tu by było na czwórce.
+C: Kup sobie hulajnogę.
+L: Za mało biegów.
+
+## scene pl3_pogoda_babcia | any
+C: Moja babcia przewiduje pogodę po kolanie.
+L: I jak?
+C: Lepiej niż prognoza.
+L: To zatrudnijmy babcię! Będzie mówić, kiedy deszcz na odcinku.
+C: Babcia ogląda tylko seriale.
+L: To jej powiedz, że rajd to serial. Codziennie nowy odcinek.
+
+## scene pl3_ksywka | any
+L: Zosiu, potrzebuję ksywki.
+C: Po co?
+L: Każdy komentator ma ksywkę.
+C: Masz. Marek Głośny.
+L: Coś bardziej rajdowego.
+C: Marek Turbo.
+L: Podoba mi się!
+C~: Bo jak się nakręcisz, to świszczesz.
+
+## scene pl3_ksywka_2 | any | after pl3_ksywka
+C: Dzień dobry, Marku Turbo.
+L: Dzień dobry, Zosiu... Zosiu...
+C: Nie masz dla mnie ksywki, co?
+L: Zosiu Hamulec.
+C: Słucham?
+L: Bo zawsze mnie zatrzymujesz.
+C: To akurat komplement.
+
+## scene pl3_nagrody | any
+L: Wiesz, że nominowali nas do nagrody?
+C: Jakiej?
+L: Najgłośniejsze studio w internecie.
+C: Nas?
+L: Mnie. Ale ciebie też wpisałem. Jako ofiarę.
+
+## scene pl3_widz_list | any
+C: Mamy wiadomość od widza.
+L: Czytaj!
+C: "Marek, czy mógłbyś mówić trochę ciszej?"
+L: To jakaś pomyłka.
+C: "Zosia, nie przestawaj go poprawiać."
+L: To na pewno twoja mama.
+C~: Moja mama pisze dłuższe wiadomości.
+
+## scene pl3_sluchawki_3 | any | after pl_sluchawki2
+L: Zosiu, znowu nie słyszę się w słuchawkach.
+C: Bo masz je na szyi.
+L: Aha.
+C: Od początku odcinka.
+L: To czemu nic nie mówiłaś?
+C: Było spokojniej.
+
+## scene pl3_klotnia_skrot | any
+C: Dziś jadę do domu skrótem.
+L: Jakim skrótem?
+C>: Przez park.
+L: Przez park się nie da!
+C: Pieszo się da, Marku.
+L: Ach. Pieszo.
+C: Nie wszyscy wszędzie jeżdżą autem.
+
+## scene pl3_klotnia_zima | cold
+L: Zimą jeździ się najlepiej.
+C: Latem.
+L&: Zimą!
+C: Latem!
+L: Śnieg, Zosiu, śnieg. Auto tańczy.
+C: A ty marzniesz w studiu i narzekasz na kaloryfer.
+L: To osobny temat.
+
+## scene pl3_klotnia_kolor | any
+C: Najładniejsze auta są białe.
+L: Czerwone.
+C: Białe, Marku. Czyste, klasyczne.
+L: Białe po trzech kilometrach szutru są brązowe.
+C: A czerwone?
+L: Też brązowe. Ale ładniej brązowe.
+
+## scene pl3_ciasto_babci | weekend
+L: Zosiu, w weekend byłem u babci.
+C: I co było?
+L: Sernik.
+C: Przywiozłeś?
+L: Przywiozłem pudełko.
+C: Pełne?
+L: Puste. Ale ładne pudełko.
+
+## scene pl3_poniedzialek | monday
+C: Poniedziałek, Marku.
+L: Nie mów tego słowa.
+C: Poniedziałek.
+L: Zosiu, proszę.
+C: Dobrze. Pierwszy dzień tygodnia.
+L: Tak lepiej. Brzmi jak start odcinka.
+
+## scene pl3_piatek | friday
+L: Piątek! Zosiu, piątek!
+C: Wiem, Marku, mam kalendarz.
+L: Wieczorem pizza, potem powtórki odcinków.
+C: Czyli to samo co w pracy, tylko z pizzą.
+L: Właśnie dlatego to kocham.
+
+## scene pl3_rano_kawa | morning
+C: Dzień dobry. Marek jeszcze się nie obudził.
+L: Jestem! Jestem.
+C: Masz odciśniętą klawiaturę na policzku.
+L: To nowy makijaż komentatora.
+
+## scene pl3_noc_kakao | night
+L: Zosiu, robię kakao. Chcesz?
+C: O tej porze?
+L: O tej porze kakao smakuje najlepiej.
+C: Z piankami?
+L: Z piankami. Dużo pianek.
+C: To poproszę. Ale nikomu nie mów.
+
+## scene pl3_wieczor_mama | evening
+C: Marku, dzwoni twój telefon.
+L: To mama.
+C: Odbierz.
+L: Nie mogę, jestem na antenie.
+C: To powiedz jej, że jesteś na antenie.
+L: Ona wie. Dlatego dzwoni. Chce powiedzieć, że krzyczę.
+
+## scene pl3_deszcz_okno | rain
+L: Słyszysz? Leje.
+C: To nie deszcz. To twoje stopy pod biurkiem.
+L: Ja naprawdę stukam?
+C: Od pierwszego zakrętu.
+L: Gdybym nie stukał, nie byłbym w rytmie.
+
+## scene pl3_snieg_lopata | snow
+C: Marku, odśnieżałeś rano auto?
+L: Odśnieżałem.
+C: Długo?
+L: Czterdzieści minut.
+C: Tyle śniegu?
+L: Nie. Robiłem bałwana na masce. Z kaskiem.
+
+## scene pl3_mgla_cisza | fog
+L: Zosiu, w takiej mgle to ja bym jechał na słuch.
+C: Ty byś jechał na krzyk.
+L: To też jest jakaś metoda.
+C: Pilot by wysiadł na pierwszym odcinku.
+
+## scene pl3_upal_wiatrak | hot
+C: Marku, wyłącz wiatrak, kartki fruwają.
+L: Bez wiatraka się ugotuję.
+C: Twoje notatki są już pod biurkiem.
+L: Notatki znam na pamięć.
+C: Wszystkie trzy słowa?
+
+## scene pl3_auto_cisza | car
+L: Spokojnie, czysto, bez nerwów.
+C: Bardzo dojrzała jazda.
+L: Nie każdy przejazd musi wyglądać jak film akcji.
+C: Twoje komentarze i tak wyglądają.
+
+## scene pl3_auto_szuter | car
+C: Słychać ten szuter pod nadwoziem?
+L: Jak popcorn w mikrofalówce.
+C: Marku, wszystko ci się kojarzy z jedzeniem.
+L: Bo jest pora obiadowa. Zawsze jest pora obiadowa.
+
+## scene pl3_auto_hopka | car
+L: Hopka!
+C: Lekko, wszystkie cztery koła razem.
+L: Piękne lądowanie.
+C: Lepsze niż twoje w Grecji.
+L: W Grecji lądowałem samolotem, Zosiu.
+C: No właśnie.
+
+## scene pl3_auto_patrz | car
+C: Zobacz, jak daleko patrzy przed siebie.
+L: Skąd wiesz?
+C: Po tym, jak wcześnie ustawia auto.
+L>: Ja też tak jeżdżę!
+C: Ty patrzysz na drożdżówkę, Marku.
+
+## scene pl3_auto_wies | car
+L: Wjeżdżamy we wioskę.
+C: Ciasno, krawężniki, płoty.
+L: I pewnie babcia w oknie.
+C: I dziadek z kawą na ławce.
+L: Pozdrawiamy dziadka!
+
+## scene pl3_auto_pilot_spokoj | car
+C: Lubię, jak pilot mówi takim spokojnym głosem.
+L: Ja bym tak nie umiał.
+C: Wiem.
+L: Ja bym czytał notatki i kibicował jednocześnie.
+C~: Prawa cztery, dawaj, dawaj, dawaj!
+
+## scene pl3_szybko_cicho | fast
+L: Zosiu, nie mówię nic.
+C: Dlaczego?
+L: Żeby nie zapeszyć. To jest bardzo szybko.
+C: Mówisz właśnie, że nic nie mówisz.
+L: Cicho, Zosiu!
+
+## scene pl3_szybko_kartka | fast
+C: Marku, zapisz ten międzyczas.
+L: Już zapisałem.
+C: Na czym?
+L: Na serwetce.
+C: Na tej po pierogach?
+L: To najważniejsza serwetka w studiu.
+
+## scene pl3_szybko_mama | fast
+L: Gdyby moja mama to widziała...
+C: Co by powiedziała?
+L: "Synu, tak się nie jeździ."
+C: A potem?
+L: Potem by zapytała, czy można to obejrzeć jeszcze raz.
+
+## scene pl3_wolno_nauka | slow
+C: Spokojny przejazd.
+L: Czasem trzeba najpierw poznać trasę.
+C: Jak ty kuchnię u teściowej.
+L: Do dziś nie wiem, gdzie trzyma łyżki.
+C: I nikt cię nie pogania.
+L: Tu też nikt nie pogania. Poza zegarem.
+
+## scene pl3_wolno_herbata | slow
+L: Tempo herbaciane, Zosiu.
+C: Co to znaczy?
+L: Takie, że można pić herbatę i nic się nie wyleje.
+C: To nie jest wstyd. Meta się liczy.
+L: I herbata. Herbata też się liczy.
+
+## scene pl3_wypadek_ojej | crash
+L!: Ojej, ojej!
+C: Spokojnie, Marku. Auto stoi na kołach.
+L: Wszystkie cztery?
+C: Wszystkie cztery.
+L: To dobrze. Już się bałem, że będzie dachowanie.
+
+## scene pl3_wypadek_ogrodnik | crash
+C: Krzaki trochę ucierpiały.
+L: Ogrodnik się nie ucieszy.
+C: Ogrodnik zrobi zdjęcie i powie znajomym.
+L: I już do końca życia będzie miał o czym opowiadać.
+
+## scene pl3_wypadek_dalej | crash
+L: Trochę czasu stracone.
+C: Ale auto jedzie dalej. To najważniejsze.
+L: Każdy kierowca ma taki dzień.
+C: Ty miałeś taki tydzień.
+L: Miesiąc, Zosiu. Szczerze mówiąc, miesiąc.
+
+## scene pl3_przed_split | nearsplit
+C: Za chwilę międzyczas.
+L: Nie patrzę.
+C: Patrzysz.
+L&: Nie patrzę!
+C: Marku, masz nos przy monitorze.
+
+## scene pl3_po_split | aftersplit
+L: No i jest międzyczas.
+C: I co o nim myślisz?
+L: Że druga połowa odcinka jest ważniejsza.
+C: Mówisz to po każdym międzyczasie.
+L: Bo to zawsze prawda.
+
+## scene pl3_studio_tablica | studio
+C: Marku, spójrz na tabelę.
+L: Patrzę.
+C: Co widzisz?
+L: Widzę, że muszę zjeść drugie śniadanie, zanim ktoś znowu wystartuje.
+C: Analiza na najwyższym poziomie.
+
+## scene pl3_studio_czekanie | studio
+L: Pusto na trasie.
+C: Chwila przerwy.
+L: To może opowiem o Maluchu?
+C: Nie.
+L: Krótko.
+C: Marku, ty nie umiesz krótko.
+
+## scene pl3_studio_przewidywanie | studio
+C: Twój typ na dziś, Marku?
+L: Ktoś pojedzie szybciej niż wszyscy inni.
+C: Odważne.
+L: Jestem ekspertem. Płacą mi za takie typy.
+C: Nikt ci nie płaci, Marku. Jesteśmy w internecie.
+
+## scene pl3_ranked | ranked
+L: Zosiu, rankingowe! Tu już nie ma żartów.
+C: U ciebie zawsze są żarty.
+L: Dziś nie. Dziś mam krawat.
+C: Masz krawat do bluzy?
+L: Profesjonalizm, Zosiu. Od góry.
+
+## scene pl3_klasyk | classic
+C: Klasyk na trasie. Słyszysz ten silnik?
+L: Jak mój pierwszy Polonez.
+C: Twój Polonez tak nie brzmiał.
+L: Brzmiał lepiej. Głośniej.
+C: Bo nie miał tłumika.
+
+## scene pl3_grupa_b | groupb
+L: Grupa B, Zosiu! Prawdziwe potwory!
+C: Uspokój się.
+L: Nie mogę. Mam ciarki.
+C: Masz ciarki, bo wyłączyłeś kaloryfer.
+L: Mam ciarki z dwóch powodów.
+
+## scene pl3_rally4 | rally4
+C: Małe auto, przednie koła, dużo pracy na kierownicy.
+L: Uwielbiam to.
+C: Bo trzeba się napracować?
+L: Bo trzeba się napracować, a ja tylko patrzę.
+
+## scene pl3_wales | wales
+L: Walia, Zosiu. Mgła, błoto, owce.
+C: Same pozytywy.
+L: Owce to kibice. Stoją i patrzą.
+C: I nie klaszczą.
+L: Klaszczą w sercu.
+
+## scene pl3_monte | montecarlo
+C: Monte Carlo. Jedna strona sucha, druga strona lód.
+L: Jak moja lodówka.
+C: Marku.
+L: Na górnej półce mróz, na dolnej upał. Też nie wiem, jakie opony.
+
+## scene pl3_szwecja | sweden
+L: Szwecja! Śnieżne bandy!
+C: Można się o nie opierać.
+L: Jak o kumpla.
+C: Tylko że kumpel czasem przewraca cię do rowu.
+L: No tak. Jak kumpel.
+
+## scene pl3_grecja | greece
+C: Grecja. Kamienie, upał, kurz.
+L: I oliwki.
+C: Oliwek nie ma na trasie.
+L: Są w mojej kanapce. Grecki klimat w studiu.
+
+## scene pl3_czas_cel | car
+C: Do pobicia jest {TIME}.
+L: Da się?
+C: Da się, ale trzeba wszystko zrobić dobrze.
+L: Czyli tak jak ja rano z kawą. Każdy ruch zaplanowany.
+C~: Wczoraj wylałeś kawę na klawiaturę.
+
+## scene pl3_czas_studio | studio
+L: Najlepszy czas dnia: {TIME}.
+C: Bardzo mocny.
+L: Ja bym go pobił.
+C: W jakiej grze?
+L: W mojej wyobraźni. Tam jestem nie do pokonania.
+
+## scene pl3_gap_pilot | car
+C: Na międzyczasie {GAP}.
+L: Pilot już pewnie wie.
+C: Pilot zawsze wie pierwszy.
+L: Ale nic nie mówi. Mądry człowiek.
+
+## scene pl3_gap_kanapka | car
+L: {GAP}. Zosiu, ile to jest kanapek?
+C: Marku, czas nie jest w kanapkach.
+L: U mnie wszystko jest w kanapkach.
+
+## scene pl3_zegar_kolacja | evening
+C: Jest {CLOCK}.
+L: Pora kolacji.
+C: Jadłeś pół godziny temu.
+L: To był podwieczorek, Zosiu.
+
+## scene pl3_zegar_noc | night
+L: {CLOCK}, a my dalej na antenie.
+C: I dalej ktoś jedzie.
+L: Szacunek dla wszystkich nocnych marków.
+C: Nocnych marków? Marku, to nie o tobie.
+L~: Trochę o mnie.
+
+## scene pl3_dwa_naraz_meta | any
+L&: Jaka piękna meta!
+C: Jaki piękny przejazd!
+L: Powiedzieliśmy to samo.
+C: Nie, ja powiedziałam mądrzej.
+
+## scene pl3_przerywa_maluch | any | after plw_maluch_2
+L: Zosiu, a propos Malucha—
+C>: Nie.
+L: Ale tym razem—
+C: Marku.
+L: Dobrze. Opowiem jutro.
+C: Jutro też nie.
+
+## scene pl3_zurek_3 | cold | after plw_zurek_2
+C: Marku, czuję coś z termosu.
+L: Żurek.
+C: Obiecałeś, że bez żurku!
+L: Na mrozie można. Takie są zasady.
+C: Czyje zasady?
+L: Krakowskie.
+
+## scene pl3_obwarzanek_4 | any | after plw_obwarzanek_3
+L: Zosiu, przywiozłem ci obwarzanka.
+C: Precla.
+L: Nie zaczynaj.
+C: Dziękuję za precla, Marku.
+L~: Zjem go sam.
+
+## scene pl3_tesciowa_3 | any | after plw_tesciowa_2
+C: Teściowa znowu pisze?
+L: Pisze, że oglądają z teściem.
+C: I co mówią?
+L: Że teść lubi mnie bardziej niż ona.
+C: Czyli lubi cię jedna osoba.
+L: Jedna to też jest wynik.
+
+## scene pl3_zaklad_3 | any | after plw_zaklad_2
+L: Zosiu, przyniosłem pączka.
+C: Wreszcie!
+L: Z różą.
+C: Dziękuję, Marku.
+L: Tylko że zjadłem połowę. Po drodze były korki.
+
+## scene pl3_kask_3 | any | after plw_kask_2
+C: Marku, czemu masz kask na biurku?
+L: Na szczęście.
+C: Pomaga?
+L: Na razie nie spadłem z krzesła.
+C: To jest jakiś postęp.
+
+## scene pl3_najlepszy_dzien | any
+L: Wiesz, jaki jest najlepszy dzień w tej pracy?
+C: Jaki?
+L: Każdy, w którym ktoś pojedzie lepiej niż wczoraj.
+C: Ładnie powiedziane.
+L: Zapisz to. Powiem to jeszcze raz za tydzień.
+
+## scene pl3_dlaczego_rajdy | any
+C: Marku, czemu właściwie rajdy?
+L: Bo każdy jedzie sam. Tylko ty, pilot i zegar.
+C: I my w słuchawkach.
+L: My jesteśmy jak radio w aucie. Nikt nas nie prosił, a i tak gramy.
+
+## scene pl3_dziekuje | any
+L: Zosiu, chciałem ci podziękować.
+C: Za co?
+L: Że wytrzymujesz ze mną w tym studiu.
+C: Marku, to praca.
+L: Wiem. Ale i tak dziękuję.
+C: Dobrze. Ale nie płacz na antenie.

@@ -579,6 +579,9 @@ def main():
                                                      'budget (%d), 20 requests a minute' % F0_BUDGET)
     ap.add_argument('--names-limit', type=int, default=0, help='names of at most this many drivers (the first in '
                                                                 'names.json: the most active), 0: all')
+    ap.add_argument('--no-new-names', action='store_true',
+                    help='record no driver name not recorded yet (the bank keeps every name already recorded; '
+                         'unlike --no-names, which writes the bank without them)')
     a = ap.parse_args()
     if a.f0:
         global USAGE
@@ -656,6 +659,8 @@ def main():
         if not x.get('piece') and SLOT.search(x['t']):   # (its pieces are recorded instead)
             continue
         f = file_of(x, voices)
+        if a.no_new_names and x.get('sid'):
+            continue
         if not os.path.exists(os.path.join(folder, f)):
             v = voices[x['v']]
             todo.append((x, f, ssml(v['name'], x['energy'], x['t'], v.get('params'), role=x['v'], speak=v.get('lang'),

@@ -687,6 +687,14 @@ export async function licencesApi(req, env, path, url, me, sameOrigin, now, deps
     const sec = Array.isArray(b.section) ? b.section.map(Number) : [];
     if (pts.length < 10 || pts.length > 5000 || !(len >= 300 && len <= 8000)) return err('bad route');
     if (sec.length !== 2 || !(sec[0] >= 0 && sec[1] > sec[0] + 50 && sec[1] <= len)) return err('bad section');
+    // (the first app's stays, so it must be the stage the notes make: its timed section the notes' own length, the
+    // remixer's 2 m short of it, and its centre line as long as it says; else one app could set a short section for
+    // everyone. 75 tests built on 12 Dec 2026: the section t.m - 2 m every time, the line within 2 % of lengthM)
+    const { test: tt } = testOf(b.test);
+    if (Math.abs((sec[1] - sec[0]) - (tt.m - 2)) > 6) return err('bad section: not this test\'s road');
+    let drawn = 0;
+    for (let i = 1; i < pts.length; i++) drawn += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);
+    if (Math.abs(drawn - len) > Math.max(20, len * 0.04)) return err('bad route: its line is not its length');
     await env.DB.prepare(`INSERT INTO lc_stages (test, remixer, length_m, route, section_from, section_to, by, at)
       VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (test) DO UPDATE SET remixer = excluded.remixer, length_m = excluded.length_m,
         route = excluded.route, section_from = excluded.section_from, section_to = excluded.section_to, by = excluded.by,

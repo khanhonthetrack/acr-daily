@@ -271,6 +271,6 @@ class BrokenCar(unittest.TestCase):
         ig.app.licences.data = data
         ig.mem('career')['test'] = 'rookie-02'
         words = str(ig_career.page(ig))
-        self.assertIn('THE CAR STARTS BROKEN', words)
+        self.assertIn('Your car starts this test damaged: ENGINE 55 %.', words)
+        self.assertNotIn('BROKEN', words)                 # (read as a broken stage: the damage is in its words)
         self.assertIn('ENGINE 55 %', words)
-        self.assertIn('BROKEN', words)
