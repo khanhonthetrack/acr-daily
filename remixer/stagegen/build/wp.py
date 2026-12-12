@@ -1632,6 +1632,24 @@ def build_wp_stage(
     cov_props: list = []  # big props moved: (mesh path, new loc m, rot deg, scale), for the coverage check
     cov_tree_on = [False]  # set per component: is it the forest (PCG trees)?
 
+    # synthetic ground: the visible ground's height (the strip's final terrain,
+    # the surrounding ground field beyond it), set once the strip is known
+    synth_z_: list = [None]
+
+    def synth_reground(j, P):
+        """Synthetic stages: heights (N,) for things moved with piece j (new
+        world m, (N,3)) on the generated ground: each as high above it as it
+        stood above the piece's real terrain. The pieces' track tiles are
+        parked there; the ground shown is the strip, the real cross-section
+        only near the road, so what kept its real height floated or sank
+        beyond it (ACR DAILY 12 Dec 2026: grass and rocks in the air)."""
+        P = np.asarray(P, np.float64)
+        if synth_z_[0] is None or int(j) not in surf or not len(P):
+            return P[:, 2]
+        _, ii = surf[int(j)][0].query(P[:, :2])
+        off_ = np.clip(P[:, 2] - surf[int(j)][1][ii], -3.0, 3.0)
+        return synth_z_[0](P[:, :2]) + off_
+
     def instance_rule(W, source_yaw, layer=0):
         """Where foliage instances (world m) go: (keep, new world m, yaw
         delta rad); place_trees' rule without the synthetic stretch, shared
@@ -1653,6 +1671,8 @@ def build_wp_stage(
             if int(kk) in surf:  # only where the piece's terrain is
                 dd, _ = surf[int(kk)][0].query(NW[m_, :2], distance_upper_bound=15.0)
                 keep[np.flatnonzero(m_)] &= np.isfinite(dd)
+            if layer == 0 and synth_z_[0] is not None:
+                NW[m_, 2] = synth_reground(int(kk), NW[m_])
         return keep, NW, yaw
 
     def place_trees(W, source_yaw, layer=0, plant=False):
@@ -1807,12 +1827,29 @@ def build_wp_stage(
         ]
         synth_bend["half"] = half_
         synth_bend["section"] = synth_section
-        if "map" in synth_bend:
-            # the strip's terrain heights (the visible ground beside the bent
-            # road): instances bent onto the stretch stand on it
-            from scipy.interpolate import LinearNDInterpolator
+        # the visible ground's height: the strip's final terrain (blended into
+        # the surrounding ground field; the strips above are a first draft
+        # without it), beyond the strip the ground field itself. Instances bent
+        # onto the stretch stand on it, and whatever moves with a piece keeps
+        # its height above it (synth_reground)
+        from scipy.interpolate import LinearNDInterpolator
 
-            synth_bend["z"] = LinearNDInterpolator(synth_strips[0].terrain_v[:, :2], synth_strips[0].terrain_v[:, 2])
+        from .synth import ground_field
+
+        H_z = ground_field(new_cl)
+        st_z = road_strip(
+            new_cl, half_road=half_, reach=150.0, ground=H_z, blend_to=SYNTH_BLEND_TO_M, section=synth_section
+        )
+        zi_ = LinearNDInterpolator(st_z.terrain_v[:, :2], st_z.terrain_v[:, 2])
+
+        def _ground_z(xy, zi_=zi_, H_z=H_z):
+            xy = np.atleast_2d(np.asarray(xy, np.float64))[:, :2]
+            z_ = zi_(xy)
+            return np.where(np.isfinite(z_), z_, H_z(xy))
+
+        synth_z_[0] = _ground_z
+        if "map" in synth_bend:
+            synth_bend["z"] = _ground_z
         if cfg.synthetic_range:  # tree spots, on the strip's final terrain
             from scipy.interpolate import LinearNDInterpolator
             from scipy.stats import qmc
@@ -2163,6 +2200,8 @@ def build_wp_stage(
             if k >= 0 and lat_ok(s, d, cfg.prop_lateral) and owns(k, p_m[None])[0]:
                 loc, rot = rigid(k, p_m, c.rot)
                 loc[2] += seam_dz(k, loc[None])[0]
+                if layer == 0 and synth_z_[0] is not None:
+                    loc[2] = synth_reground(k, loc[None])[0]
                 if synth_mid_tree is not None and synth_mid_tree.query(loc[:2])[0] < 12.0:
                     # a start/finish piece's prop reaching onto the generated road
                     # (Bollene: a house of the start village stood on it)
@@ -2620,7 +2659,9 @@ def build_wp_stage(
         # triangles' corners are lowered under the road (dropping them left
         # gaps with sky behind)
         road_pts = resample(new_cl, 4.0)
+        road_pts_s = arclength(road_pts)
         filler_up = 0
+        n_bd_low = 0
 
         def _filler_lower(nb_, pv, sh):
             return lower_under(
@@ -2686,6 +2727,31 @@ def build_wp_stage(
                     # Hidden, the ground and grass show their own colours.
                     nb_out, _ = clip_mesh_payload(nb, lambda c: np.zeros(len(c), bool))
                     n_hid += 1
+            elif cfg.synthetic_ground and bd_piece is not None and abs(pieces[bd_piece].R[2, 2] - 1.0) < 1e-6:
+                # the tile moving with the start piece keeps its real heights
+                # all around the start area (bd_weight goes by the nearest
+                # route point, not by how far off the road): a generated
+                # route coming back near the start ran under it (ACR DAILY 12
+                # Dec 2026: Hafren South, grass up to the bonnet before the
+                # finish, the road gone). Below the road wherever the route is
+                # not the start piece's own (60 m on, as bd_weight fades)
+                pc0_ = pieces[bd_piece]
+                far_ = np.zeros(len(road_pts_s), bool)
+                if cfg.synthetic_range and bd_piece == 0:
+                    far_ = road_pts_s > cfg.synthetic_range[0] + 60.0
+                elif cfg.synthetic_range and bd_piece == len(pieces) - 1:
+                    far_ = road_pts_s < cfg.synthetic_range[1] - 60.0
+                if far_.any():
+                    nb, n_up = lower_under(
+                        nb,
+                        lambda P, pv=pivot, pc0_=pc0_: ((P + pv) / 100) @ pc0_.R.T + pc0_.t,
+                        lambda zw, P, pv=pivot, pc0_=pc0_: (zw - pc0_.t[2]) * 100 - pv[2],
+                        road_pts[far_],
+                        cfg.filler_below,
+                    )
+                    filler_up += n_up
+                    n_bd_low += n_up
+                    nb_out = nb
             new_pkgs[p] = rewrite_package(mpk, {mi: nb_out})
             # visual check: final filler vertices (LOD0) in world space
             lod0 = find_lods(nb)[0]
@@ -2774,6 +2840,7 @@ def build_wp_stage(
             + (f", {len(filler_clone_pkgs)} more as cloned actors" if filler_clone_pkgs else "")
             + (f"; {filler_up} corners lowered under the road" if filler_up else "")
             + (f"; {n_hid} under the generated stretch hidden (their ground colours)" if n_hid else "")
+            + (f"; the start piece's tile: {n_bd_low} corners lowered under the generated road" if n_bd_low else "")
         )
     if giant_split:
         # giant meshes carrying the route (main level or cells): per piece a
@@ -3146,21 +3213,67 @@ def build_wp_stage(
                     f"SYNTHETIC BENT ROAD ASTRAY: {len(w_)} vertices >20 m above or >60 m from the route "
                     f"(e.g. {cz_[w_[0]].round(0).tolist()}, {d_r[w_[0]]:.0f} m off)"
                 )
+        # (surface_over: how far the bent mesh lies OVER the terrain vertex. Each
+        # covered vertex goes to 30 cm under it: down where the terrain stood
+        # above the road (it showed through it: grass over the road on Hafren
+        # South), up where the bent verges and banks stand above the strip's
+        # terrain (they hung in the air with sky under them: Elatia). Before
+        # 12 Dec 2026 the sign was the other way round: the terrain above the
+        # road stayed, the terrain under a bank was pushed further down.)
         n_under = 0
+        n_down = n_up = 0
+        up_max = 0.0
         for st_ in synth_strips:
             V_u = st_.terrain_v.copy()
             near_ = st_.terrain_vlat <= BEND_LAT_M + 2.0
             ov_ = surface_over(T_road_b, V_u[near_])
-            lift_ = np.isfinite(ov_) & (ov_ > -0.3)
-            idx_ = np.flatnonzero(near_)[lift_]
-            V_u[idx_, 2] -= ov_[lift_] + 0.3
+            set_ = np.isfinite(ov_) & (ov_ < 20.0)
+            idx_ = np.flatnonzero(near_)[set_]
+            dz_ = ov_[set_] - 0.3
+            V_u[idx_, 2] += dz_
             n_under += len(idx_)
+            if st_ is synth_strips[0]:
+                n_down, n_up = int((dz_ < -0.01).sum()), int((dz_ > 0.01).sum())
+                up_max = float(dz_.max()) if len(dz_) else 0.0
             terr_v_under.append(V_u)
+        if len(T_road_b):
+            rep.checks.append(
+                f"synthetic ground: strip terrain under the bent road: {n_down} vertices lowered, {n_up} raised "
+                f"(up to {up_max:.1f} m) to 30 cm under it"
+            )
         if len(T_road_b):
             rep.checks.append(
                 f"synthetic ground: {n_under} strip terrain vertices kept 30 cm under the bent road "
                 f"({len(T_road_b)} triangles)"
             )
+        # where the bent real road really is under the route (every metre): the
+        # generated road is hidden only there. A tile without its road mesh, or
+        # triangles the bend dropped, left the route on bare terrain (ACR DAILY
+        # 12 Dec 2026: Hafren South, the car on grass for metres before the last piece)
+        bent_cov = None
+        if "range" in synth_bend:
+            a_r, b_r = synth_bend["range"]
+            s_q = np.arange(np.floor(a_r) - 45.0, np.ceil(b_r) + 46.0, 1.0)
+            cl_s_ = arclength(new_cl)
+            P_q = np.c_[tuple(np.interp(s_q, cl_s_, new_cl[:, k]) for k in range(3))]
+            ov_q = surface_over(T_road_b, P_q)
+            cov_q = np.isfinite(ov_q) & (np.abs(ov_q) < 1.5)
+            bent_cov = (s_q, cov_q)
+            miss_ = (~cov_q) & (s_q >= a_r) & (s_q <= b_r)
+            if miss_.any():
+                runs_ = []
+                for i_ in np.flatnonzero(miss_):
+                    if runs_ and s_q[i_] - runs_[-1][1] <= 1.0:
+                        runs_[-1][1] = s_q[i_]
+                    else:
+                        runs_.append([s_q[i_], s_q[i_]])
+                rep.checks.append(
+                    f"synthetic ground: bent road not under the route over {int(miss_.sum())} m ("
+                    + ", ".join(f"{a:.0f}-{b:.0f} m" for a, b in runs_[:8])
+                    + "): the generated road shows there"
+                )
+            else:
+                rep.checks.append("synthetic ground: bent road under the route all along its stretch")
         for key_, (road_p, terr_p, (r0, r1)) in synth_fill.items():
             s0, s1 = r0 * 2.0, r1 * 2.0  # LOD0 rows are 2 m apart
             for p_, part in ((road_p, "road"), (terr_p, "terrain")):
@@ -3175,6 +3288,14 @@ def build_wp_stage(
                         if "range" in synth_bend:  # bent real road shows there instead
                             s_row = rows_ * stp - 40.0  # the strip starts 40 m before the route
                             off_ = (s_row >= synth_bend["range"][0]) & (s_row <= synth_bend["range"][1])
+                            if bent_cov is not None:  # (only where the bent road is under the route: a row's both ends)
+                                s_q, cov_q = bent_cov
+
+                                def _cov(s_, s_q=s_q, cov_q=cov_q):
+                                    i_ = np.clip(np.round(s_ - s_q[0]).astype(int), 0, len(s_q) - 1)
+                                    return cov_q[i_]
+
+                                off_ &= _cov(s_row) & _cov(s_row + stp)
                             T_all, rows_ = T_all[~off_], rows_[~off_]
                         V_, T_, uv_ = sub_mesh(st_.road_v, T_all, st_.road_uv, rows_, a_, b_)
                     else:

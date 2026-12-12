@@ -24,6 +24,21 @@ ACR DAILY app (MIT): the app downloads its build and runs it as a command line (
 Checked with the tests (`python -m pytest tests -m "not game"`) only; not yet driven in the game. These should go back
 upstream as pull requests (AGENTS.md).
 
+## 0.4.5-acrd.6 (12 Dec 2026): generated stages' ground
+
+9. **Plants, rocks and props on a generated stage stand on its ground** (`stagegen/build/wp.py`): the stage's first
+   and last pieces keep their own plants and props, but their ground is the generated strip (the real cross-section
+   only near the road). Those beyond it kept their real height and floated or sank; the ones bent onto the generated
+   stretch stood on the strip's first draft, made before it is blended into the surrounding ground. Each now keeps its
+   height above the ground it stood on. Elatia and Vargasen: grass, bushes and rocks metres up beside the road.
+10. **The strip's terrain goes 30 cm under the bent real road both ways**: the sign was the wrong way round, so the
+    terrain above the road stayed and the terrain under a raised verge was pushed further down.
+11. **The generated road is hidden only where the bent real road is under the route** (checked every metre). Where
+    the bend left a gap, the car drove on bare terrain.
+12. **The landscape tile moving with the start piece goes under the generated road**: it kept its real heights all
+    around the start area, and a route coming back near the start ran under it. Hafren South: grass up to the bonnet
+    for 40 m before the finish, the road gone.
+
 ## 0.4.5-acrd.5 (12 Dec 2026): the splits on the new road
 
 8. **A pace-note stage's split lines are on its generated road, in order** (`stagegen/build/gates.py`): the game
