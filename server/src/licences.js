@@ -67,7 +67,8 @@ export const LC = {
   build: '0.4.5-acrd.5',
   // the licences not open yet, whatever a driver has earned (the user, 11 Dec 2026: "For licence just keep rookie open
   // (others are coming soon), at least for now"): shown as coming soon, without their tests, and not driven
-  soon: new Set(),
+  // (12 Dec 2026, the user: "lets make only rookie stages public", for 0.2.13: the four after it closed again)
+  soon: new Set(['club', 'national', 'continental', 'world']),
   gold: 0.95,                    // each medal's time: the test's time (t.gold, the model's) times this
   silver: 1.04,
   bronze: 1.25,

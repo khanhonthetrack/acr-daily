@@ -80,9 +80,9 @@ export const CHANGELOG = [
     version: '0.2.13', date: '2026-12-12', title: N_("CAREER opens with LICENCES, and a cleaner REMIX"), photo: 'remix',
     changes: [
       NEW(N_("CAREER on the home screen: LICENCE is open now, ROAD TO PRO (seasons, a team, your own cars) is coming soon.")),
-      NEW(N_("LICENCES (beta): five licences, Rookie to World, 75 short tests, all open. A medal on every test of a licence earns it, gold on all the gold one.")),
+      NEW(N_("LICENCES (beta): the Rookie licence is open, 15 short tests. A medal on each earns it, gold on all the gold one. Club to World are coming soon.")),
       BETTER(N_("Licence tests are Single Rally Stages: RESTART after the finish for another go, and pick the next test in the game's menu.")),
-      NEW(N_("Braking, pace notes, hairpins, the flick, Group B, fog, night and snow: harder in each licence. In a few your car starts damaged: nurse it to the finish.")),
+      NEW(N_("Rookie's tests teach the basics: braking before the corner, pace notes, hairpins, crests, weight transfer, snow and rain.")),
       NEW(N_("Your licence on your profile, in the app and on the website.")),
       BETTER(N_("CODRIVER is split: its daily is a card on DAILIES, its casual lobbies are MULTIPLAYER's CODRIVER tab next to RANKED and CUSTOM.")),
       FIX(N_("REMIX: made by ACR DAILY's own build of ACR Remixer, with fixes for invisible walls and rocks, props without collision and gaps at the joins.")),
