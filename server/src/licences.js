@@ -62,7 +62,8 @@ export const LC = {
   // level's start and finish lines on the test's own first and last pieces (with acrd.1 the clock never started on
   // Bollene, Elatia and Vargasen, and Bollene, Elatia, Saverne and Fredriksberg never finished). Its road and timed
   // section are acrd.1's (only those lines move), so the stages kept under `remixer` stay right for both.
-  build: '0.4.5-acrd.3',
+  // (acrd.4: the finish on a short last piece too: Fredriksberg's ended mid-road)
+  build: '0.4.5-acrd.4',
   // the licences not open yet, whatever a driver has earned (the user, 11 Dec 2026: "For licence just keep rookie open
   // (others are coming soon), at least for now"): shown as coming soon, without their tests, and not driven
   soon: new Set(),
