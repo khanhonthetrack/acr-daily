@@ -30,8 +30,8 @@ SOURCE = {'new': _('BOUGHT NEW'), 'auction': _('BOUGHT AT AUCTION'), 'rent': _('
 ORIGIN = {'dealer': _('DEALER-BUILT'), 'works': _('EX-WORKS'), 'house': _('FROM THE HOUSE')}
 CREW_NAMES = {'privateer': _('PRIVATEER'), 'semipro': _('SEMI-PRO CREW'), 'works': _('WORKS CREW')}
 CREW_WORDS = {'privateer': _('You and a friend with a toolbox. Full price at the Service Park and in the garage.'),
-              'semipro': _('Mechanics who know the car: service time costs a quarter less, the garage 15 % less.'),
-              'works': _('A full crew: service time at half price, the garage 30 % less.')}
+              'semipro': _('Mechanics who know the car: service time costs a quarter less, the garage 15 %% less.') % (),
+              'works': _('A full crew: service time at half price, the garage 30 %% less.') % ()}
 SIDE = {'modern': _('MODERN'), 'historic': _('HISTORIC')}
 RESERVES = (('none', _('NO RESERVE')), ('lo', _('LOW ESTIMATE')), ('hi', _('HIGH ESTIMATE')))
 
@@ -273,7 +273,7 @@ def start_page(ig, d, subs):
            _('Every rally is one 20-stage route over three days. Each tier drives a part of it: Rookie the first 8 '
              'stages, Club 12, National 16, Continental 18, World all 20. Everyone drives; some drive more.'),
            _('Points as the world championship: 25-18-15-12-10-8-6-4-2-1, and 5-4-3-2-1 on the Power Stage. The top '
-             '20 % go up a tier at the season\'s end (with its licence), the bottom 15 % down.'),
+             '20 %% go up a tier at the season\'s end (with its licence), the bottom 15 %% down.') % (),
            _('You start with %s of savings. Buy a new car from the dealer\'s numbered run, or a used one at the auction '
              'house, as it is. A car keeps its damage and its story from owner to owner.') % eur(rules.get('startMoney'))]
     lic = d.get('licence') or {}
@@ -1053,7 +1053,7 @@ def finances(ig, d, cr):
     top = _panel(row(_stat(_('YOUR MONEY'), eur(me.get('money')), BAD if over else WHITE, w=330),
                      _stat(_('HELD IN BIDS'), eur(me.get('held') or 0), SOFT, _('UNTIL OUTBID OR THE CLOSE'), w=330),
                      _stat(_('TO SPEND'), eur(me.get('spendable')), WHITE, _('WITH THE OVERDRAFT AND A TEAM\'S BUDGET'), w=460),
-                     _stat(_('OVERDRAFT'), eur(me.get('overdraft')), SOFT, _('4 % A WEEK ON WHAT IS USED'), w=360), va='t'),
+                     _stat(_('OVERDRAFT'), eur(me.get('overdraft')), SOFT, _('4 %% A WEEK ON WHAT IS USED') % (), w=360), va='t'),
                  txt(_('You are in overdraft: interest is charged every Monday. No car is bought on it; the jobs, the licences and a '
                        'car sold bring money back.'), 16, 'semi', BAD, wrap=True, pad=[0, 10, 0, 0]) if over else None, w=PAGE_W)
     return col(top, sp(h=14),
