@@ -1,0 +1,35 @@
+"""A pace-notes stage's start and finish lines are put on its first and last pieces (build/gates.py)."""
+import pytest
+
+from stagegen.build.gates import gate_plan
+
+# Bollene, notes making a 613 m stage: first piece 0-57 m, generated 57-454 m, last piece 454-613 m (source 18472-18632)
+BOLLENE = {"start": (78.0, 174.0), "finish": (18166.0, 18282.0), "spawn": 0.0, "L": 18632.0}
+RANGES = [(0.0, 57.0), (57.0, 454.0), (454.0, 613.0)]
+
+
+def test_start_line_onto_the_first_piece():
+    f = gate_plan(BOLLENE, RANGES)
+    assert f(174.0) == pytest.approx(47.0)  # the line 10 m before the generated road
+    assert 8.0 <= f(78.0) < f(168.0) < f(174.0)  # the target point and trigger before it, in order, past the spawn
+
+
+def test_finish_lines_onto_the_last_piece():
+    f = gate_plan(BOLLENE, RANGES)
+    assert f(18166.0) == pytest.approx(464.0)
+    assert f(18282.0) == pytest.approx(613.0 - 60.0)
+
+
+def test_lines_the_pieces_hold_stay():
+    # Munster: start 194-402 inside the first piece (0-421), finish 10441-10687 partly before the last (10628-)
+    st = {"start": (194.0, 402.0), "finish": (10441.0, 10687.0), "spawn": 0.0, "L": 10891.0}
+    f = gate_plan(st, [(0.0, 421.0), (421.0, 747.0), (747.0, 1010.0)])
+    assert f(402.0) is None and f(194.0) is None
+    assert f(10441.0) == pytest.approx(1010.0 - 263.0 + 10.0)
+    assert f(10687.0) == pytest.approx(1010.0 - 60.0)  # its group with it, in order, 60 m before the end
+
+
+def test_nothing_to_move():
+    st = {"start": (158.0, 198.0), "finish": (11748.0, 11748.0), "spawn": 0.0, "L": 12056.0}
+    assert gate_plan(st, [(0.0, 267.0), (267.0, 751.0), (751.0, 1143.0)]) is None
+    assert gate_plan(None, RANGES) is None

@@ -1,0 +1,120 @@
+"""A pace-notes stage's start and finish lines on its own first and last pieces (ACR DAILY, 12 Dec 2026).
+
+A stage made from pace notes (--pacenotes / --synthetic-middle) keeps the level's first and last pieces between tile
+crossings and puts a generated road between them. The start and finish lines (RaceSector actors, with the start
+sequence's trigger and target point before the start line) moved only with a piece that holds them: left in the
+original world, the car never crossed the start line where the first crossing comes before it (Bollene: crossing 57 m,
+line 172 m; Elatia 68 / 214-318; Vargasen 61 / 228-290; Fredriksberg 121 / 254-374: the clock never started), nor the
+finish line where the last piece begins after it (Bollene, Elatia, Saverne, Fredriksberg: the stage never finished).
+
+Longer first and last pieces would hold them, but the generated road must keep 70 m from them and often could not.
+Instead the lines outside those pieces are put on them: the start's actors (in their order, closer together if the
+piece is short) just before the first piece's end, the finish's just after the last piece's start. Lines a piece
+holds move with it, as before.
+"""
+from __future__ import annotations
+
+import numpy as np
+from scipy.spatial import cKDTree
+
+GATE_KINDS = ("RaceSector", "BC_StartSequenceTrigger_C", "BC_CompleStartTargetPoint_C")
+NEAR_ROUTE_M = 15.0  # a timing actor this close to the forward route's centre line
+ENDS_M = 1500.0  # the start's actors within this far of the route's start, the finish's of its end
+GROUP_M = 250.0  # every variant's line at one end (Elatia: 214 and 318 m; Bollene's finish 18166 and 18282 m;
+#                  not Hafren North's split at 448 m, 290 m past its first line)
+MARGIN_M = 10.0  # the start line this far before the first piece's end (the finish after the last one's start)
+RUN_OUT_M = 60.0  # road after the last finish line to stop on
+SPAWN_GAP_M = 8.0  # the start's first actor at least this far past where the car is put
+
+
+def timing_stations(fs, ws) -> dict | None:
+    """The level's start and finish groups along ws.stage's centre line (m): {'start': (first, line), 'finish':
+    (line, last), 'spawn': s or None}; a group None where none is found. The start group: every timing actor within
+    GROUP_M after the first RaceSector near the start (target points before it included); the finish group: the
+    RaceSectors within GROUP_M before the last one near the end. The reversed route's cells are left out (the stage
+    driven backwards has its own lines: Hafren South's 322 m)."""
+    from ..extract.zen import Package
+    from .wp import decode_components, learn_rules
+
+    pts = np.asarray(ws.stage.points, np.float64)
+    station = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(pts[:, :2], axis=0), axis=1))]
+    L = float(station[-1])
+    tree = cKDTree(pts[:, :2])
+    pkgs = []
+    for p in list(ws.cells) + [ws.main]:
+        if ws.route_cells.get(p) == "rev":
+            continue
+        try:
+            pkgs.append(Package(fs.read(p)))
+        except Exception:  # noqa: BLE001 (a package that does not read: no gates in it)
+            continue
+    rules = learn_rules(pkgs)
+    start, lines, finish, spawn = [], [], [], []
+    for pk in pkgs:
+        ex = pk.exports
+        for c in decode_components(pk, rules):
+            if not (c.root and c.loc is not None):
+                continue
+            owner = ex[c.owner].name if c.owner < len(ex) else ""
+            kind = owner.split("_UAID")[0].rstrip("0123456789_")
+            d, i = tree.query(np.asarray(c.loc, np.float64)[:2] / 100)
+            s = float(station[i])
+            if "PlayerStart" in owner and d < 300:
+                spawn.append(s)
+                continue
+            if kind not in GATE_KINDS or d > NEAR_ROUTE_M:
+                continue
+            if s <= ENDS_M:
+                start.append(s)
+                if kind == "RaceSector":
+                    lines.append(s)
+            if kind == "RaceSector" and s >= L - ENDS_M:
+                finish.append(s)
+    out = {"start": None, "finish": None, "spawn": min(spawn) if spawn else None, "L": L}
+    if lines:
+        first = min(lines)
+        grp = [s for s in start if s <= first + GROUP_M]
+        out["start"] = (min(grp), max(grp))
+    if finish:
+        last = max(finish)
+        grp = [s for s in finish if s >= last - GROUP_M]
+        out["finish"] = (min(grp), max(grp))
+    return out
+
+
+def gate_plan(st: dict | None, piece_ranges, margin=MARGIN_M):
+    """s_src -> s_new for a timing actor outside the first and last pieces (st: timing_stations; piece_ranges: the
+    new layout's, the first piece unmoved along the route, the last one ending at the new route's end), or None for
+    one this does not move. -> a function, or None when there is nothing to move."""
+    if not st or len(piece_ranges) < 2:
+        return None
+    L_src, L_new = float(st["L"]), float(piece_ranges[-1][1])
+    p0_end = float(piece_ranges[0][1])
+    last_new = float(piece_ranges[-1][0])
+    last_src = L_src - (L_new - last_new)
+    rules = []
+    if st.get("start") and st["start"][1] > p0_end:
+        lo, line = st["start"]
+        w1 = p0_end - margin
+        w0 = max(3.0, (st["spawn"] + SPAWN_GAP_M) if st.get("spawn") is not None and st["spawn"] < w1 else 3.0)
+        if w1 > w0:
+            k = min(1.0, (w1 - w0) / max(line - lo, 1e-6))
+            rules.append((lambda s, lo=lo, line=line: lo - 1e-6 <= s <= line + 1e-6,
+                          lambda s, line=line, k=k, w1=w1: w1 - (line - s) * k))
+    if st.get("finish") and st["finish"][0] < last_src:
+        line, hi = st["finish"]
+        v0, v1 = last_new + margin, L_new - RUN_OUT_M
+        if v1 > v0:
+            k2 = min(1.0, (v1 - v0) / max(hi - line, 1e-6))
+            rules.append((lambda s, line=line, hi=hi: line - 1e-6 <= s <= hi + 1e-6,
+                          lambda s, line=line, k2=k2, v0=v0: v0 + (s - line) * k2))
+    if not rules:
+        return None
+
+    def plan(s):
+        for ok, f in rules:
+            if ok(s):
+                return float(f(s))
+        return None
+
+    return plan

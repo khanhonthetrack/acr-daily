@@ -74,6 +74,7 @@ SKIP_OWNERS = (
     "SplinesActor",
 )
 SKIP_WORDS = ("Sky", "Weather", "Fog", "Cloud", "Atmosphere", "PostProcess", "Moon", "Sun")
+GATE_KINDS_ = ("RaceSector", "BC_StartSequenceTrigger_C", "BC_CompleStartTargetPoint_C")  # (gates.py's)
 
 
 @dataclass
@@ -908,6 +909,21 @@ def build_wp_stage(
     )
     s_ends = [(0.0, L_src)] if mix is None else list(zip(mix.s_off, mix.s_end))
     L_host = s_ends[0][1]
+    # a pace-notes stage (a generated connector between the level's first and last pieces): its start and finish
+    # lines onto those pieces (ACR DAILY, gates.py)
+    gate_s = None
+    if mix is None and any(getattr(p, "kind", None) == "connector" for p in layout.pieces):
+        from .gates import gate_plan, timing_stations
+
+        try:
+            _gst = timing_stations(fs, ws)
+            gate_s = gate_plan(_gst, layout.piece_ranges)
+            rep.checks.append(
+                f"start/finish lines: start group {_gst['start']}, finish group {_gst['finish']}, spawn {_gst['spawn']}"
+                + (" (onto the first / last pieces)" if gate_s else " (held by the pieces)")
+            )
+        except Exception as e:  # noqa: BLE001 (left as before)
+            rep.checks.append(f"start/finish lines: not read ({e})")
 
     def lsrc(layer: int) -> int:
         return 0 if mix is None else mix.layer_src.get(layer, 0)
@@ -1164,9 +1180,15 @@ def build_wp_stage(
             r[1] = (r[1] + np.degrees(delta_yaw) + 180.0) % 360.0 - 180.0
         return loc, r
 
-    def along(p_m, rot, idx):
+    def at_station(p_m, rot, idx, s_new):
+        """Put at s_new on the new route as it stood at source point idx (beside the road and facing as there)."""
+        loc, r, _ = along(p_m, rot, idx, s_new)
+        return loc, r
+
+    def along(p_m, rot, idx, s_new=None):
         """Keep the relative position along the route (fraction of length), facing the same way."""
-        s_new = source_station[idx] / L_host * new_s[-1]  # the host's route actors (start .. finish)
+        if s_new is None:
+            s_new = source_station[idx] / L_host * new_s[-1]  # the host's route actors (start .. finish)
         j = min(int(np.searchsorted(new_s, s_new)), len(new_cl) - 1)
         dh = new_head[j] - src_head[idx]
         off = (p_m[:2] - src.points[idx, :2]) @ rot_z(dh)[:2, :2].T
@@ -2116,7 +2138,14 @@ def build_wp_stage(
                     put(c, new_cl[j] + np.array([0, 0, 0.5]), np.array([0.0, np.degrees(new_head[j]), 0.0]))
                     rep.checks.append(f"DEBUG: start target point at {cfg.debug_spawn_s:.0f} m")
                     continue
-                if k >= 0 and d < 150:
+                s_g = None
+                if gate_s is not None and route == "fwd" and d <= 15.0 and kind in GATE_KINDS_:
+                    s_g = gate_s(float(source_station[idx]))
+                if s_g is not None:  # (the forward route's own lines, as the variants' below: gates.py)
+                    loc, rot = at_station(p_m, c.rot, idx, s_g)
+                    put(c, loc, rot, kind)
+                    rep.relocated.append((f"line:{kind}", round(float(source_station[idx])), round(s_g)))
+                elif k >= 0 and d < 150:
                     loc, rot = rigid(k, p_m, c.rot)
                     put(c, loc, rot, kind)
                 else:
@@ -2124,6 +2153,13 @@ def build_wp_stage(
                     rep.relocated.append((f"{route}:{kind}", round(s), round(s_new)))
                     put(c, loc, rot)
                 continue
+            if gate_s is not None and d <= 15.0 and kind in GATE_KINDS_:
+                s_new = gate_s(float(source_station[idx]))
+                if s_new is not None:  # a start / finish group a piece does not hold: onto it, in order (gates.py)
+                    loc, rot = at_station(p_m, c.rot, idx, s_new)
+                    put(c, loc, rot, kind)
+                    rep.relocated.append((f"line:{kind}", round(float(source_station[idx])), round(s_new)))
+                    continue
             if k >= 0 and lat_ok(s, d, cfg.prop_lateral) and owns(k, p_m[None])[0]:
                 loc, rot = rigid(k, p_m, c.rot)
                 loc[2] += seam_dz(k, loc[None])[0]

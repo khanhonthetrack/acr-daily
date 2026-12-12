@@ -24,6 +24,20 @@ ACR DAILY app (MIT): the app downloads its build and runs it as a command line (
 Checked with the tests (`python -m pytest tests -m "not game"`) only; not yet driven in the game. These should go back
 upstream as pull requests (AGENTS.md).
 
+## 0.4.5-acrd.3 (12 Dec 2026): pace-note stages start and finish
+
+6. **A pace-note stage's start and finish lines are on its first and last pieces** (`stagegen/build/gates.py`,
+   `build/wp.py`): `--pacenotes` keeps the level's first and last pieces between tile crossings (`0-1`, `N-2..N-1`).
+   The start and finish lines (RaceSector, with the start sequence's trigger and target point) moved only with a piece
+   that holds them, so where the first crossing comes before the start line (Bollene 57 m / line 172 m, Elatia
+   68 / 214-318, Vargasen 61 / 228-290, Fredriksberg 121 / 254-374) the car never crossed it and the clock never
+   started, and where the last piece begins after the finish line (Bollene, Elatia, Saverne, Fredriksberg) the stage
+   never finished. The lines are read from the level's cells (every variant's at each end, not the reversed route's);
+   those outside the pieces are put on them: the start's, in order, just before the first piece's end (10 m), the
+   finish's just after the last piece's start. Longer pieces were tried first: the generated road must keep 70 m from
+   them and often could not. The generated road, and so the timed section, is unchanged. Checked with the tests
+   and the lines' new places in a build; not yet driven in the game (the PC was locked).
+
 ## 0.4.5-acrd.2 (12 Dec 2026): the game no longer crashes at start
 
 5. **DT_TracksTextures rows read right** (`stagegen/build/tables.py`, `_row_offsets`): a row whose first field is an

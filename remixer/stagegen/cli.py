@@ -343,7 +343,8 @@ def _build_wp(a, paks: str) -> int:
         a.sequence = " ".join(_tok(*t) for t in seq)
         print(f"share code -> pieces {a.sequence}")
     if getattr(a, "synthetic_middle", 0) and not getattr(a, "sequence", None):
-        # the level's first and last piece; the generated road goes in between
+        # the level's first and last piece; the generated road goes in between (their start and finish lines are
+        # brought onto them: build/gates.py)
         a.sequence = f"0-1 {len(cuts) - 2}-{len(cuts) - 1}"
     if getattr(a, "sequence", None):
         # a given piece sequence instead of the search (e.g. one hard piece many
