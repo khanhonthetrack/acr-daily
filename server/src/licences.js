@@ -64,7 +64,11 @@ export const LC = {
   // section are acrd.1's (only those lines move), so the stages kept under `remixer` stay right for both.
   // (acrd.4: the finish on a short last piece too: Fredriksberg's ended mid-road)
   // (acrd.5: the splits on the generated road too: some tests took no finish)
-  build: '0.4.5-acrd.5',
+  // (acrd.6: the generated stages' ground: no floating plants and rocks, no grass over the road)
+  build: '0.4.5-acrd.6',
+  // the builds before it an app may know instead, newest first: the newest one an app can fetch makes its tests
+  // (0.2.13 knows acrd.5, not acrd.6: it keeps making them with acrd.5, not acrd.1)
+  older: ['0.4.5-acrd.5'],
   // the licences not open yet, whatever a driver has earned (the user, 11 Dec 2026: "For licence just keep rookie open
   // (others are coming soon), at least for now"): shown as coming soon, without their tests, and not driven
   // (12 Dec 2026, the user: "lets make only rookie stages public", for 0.2.13: the four after it closed again)
@@ -493,10 +497,11 @@ export function sectionTime(trace, stage) {
 export const medalOf = (times, ms) => (!times || ms == null ? null : MEDALS.find((m) => ms <= times[m]) || null);
 
 /** A test as the app drives it (the time trial's stage: hardcore.js stageOut) and the pages show it. */
-/** The remixer an app makes the tests with: LC.build if it can fetch it (X-ACR-Remixers), else LC.remixer. */
+/** The remixer an app makes the tests with: the newest of LC.build and LC.older it can fetch (X-ACR-Remixers), else
+ * LC.remixer. */
 export function buildFor(req) {
   const known = String((req && req.headers && req.headers.get('X-ACR-Remixers')) || '').split(',').map((x) => x.trim());
-  return known.includes(LC.build) ? LC.build : LC.remixer;
+  return [LC.build, ...LC.older].find((v) => known.includes(v)) || LC.remixer;
 }
 
 export function testOut(lic, t, stage, mine, version = LC.remixer) {
@@ -534,9 +539,9 @@ async function overview(env, me, version = LC.remixer) {
     .bind(me.steam_id).all()).results || []).map((r) => [r.test, r])) : new Map();
   const counts = new Map(((await env.DB.prepare('SELECT test, COUNT(*) AS n FROM lc_runs GROUP BY test').all()).results || [])
     .map((r) => [r.test, r.n]));
-  // (an app that can't fetch LC.build sees what it saw before 12 Dec 2026: Rookie only, the rest coming soon; with the old
-  // remixer the tests on Bollene, Elatia, Vargasen... don't start or finish)
-  const soon = version === LC.build ? LC.soon : new Set([...LC.soon, 'club', 'national', 'continental', 'world']);
+  // (an app that can fetch neither LC.build nor LC.older sees what it saw before 12 Dec 2026: Rookie only, the rest coming
+  // soon; with the old remixer the tests on Bollene, Elatia, Vargasen... don't start or finish)
+  const soon = version !== LC.remixer ? LC.soon : new Set([...LC.soon, 'club', 'national', 'continental', 'world']);
   let open = true;
   const licences = LICENCES.map((lic) => {
     if (soon.has(lic.id)) {                // (coming soon: its name and words, no tests; the ones after it closed too)
