@@ -192,6 +192,10 @@ class Career(unittest.TestCase):
         self.assertEqual(remix._gone('SGN9Z', older), [], "a licence's: up to fifteen, REMIX's untouched")
         many = ['SGN%02d' % i for i in range(20)]
         self.assertEqual(remix._gone('SGN99', many), many[14:])
+        # (a whole licence going in together: the last licence's all go, 15 in all, not 15 + 14)
+        new = ['SGNX%02d' % i for i in range(15)]
+        self.assertEqual(remix._gone(new[0], many, kept=new[1:]), many)
+        self.assertEqual(remix._gone('SG9Z', older, kept=['SGN7A']), ['SG5E'], "a licence's kept: REMIX's not pushed")
 
     def test_the_remixer_builds_a_road_from_notes(self):
         self.assertEqual(remix.build_args({'level': 'WalesS4HafrenSouth', 'notes': '100  R1 80 L1'}),

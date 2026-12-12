@@ -407,7 +407,7 @@ def install(name, game, cmd, keep=(), relist_after=True):
     # is ~1 GB, and taken out its build goes too)
     at = st.get('at') or {}
     older = sorted((x for x in st['installed'] if x != name and x not in keep), key=lambda x: at.get(x, 0), reverse=True)
-    gone = _gone(name, older)
+    gone = _gone(name, older, kept=[x for x in keep if x != name])
     for old in gone:
         try:
             _run(cmd, ['uninstall', '--stage', old, '--paks', paks(game)])
@@ -428,13 +428,17 @@ def install(name, game, cmd, keep=(), relist_after=True):
         relist(game)
 
 
-def _gone(name, older):
+def _gone(name, older, kept=()):
     """The stages to take out as `name` goes in: past KEEP of REMIX's, past LC_KEEP of the licences' (each kind
-    counted on its own, `name` counted with its own kind). older: newest first."""
+    counted on its own, `name` and `kept` (going in with it, never taken out) counted with their own kind). older:
+    newest first. (12 Dec 2026: a whole licence put in kept 14 of the last licence's as well: 29 stages, ~49 GB, and
+    the game crashed as it started)"""
     lc = str(name).startswith(LC_PREFIX)
     lcs = [x for x in older if x.startswith(LC_PREFIX)]
     rest = [x for x in older if not x.startswith(LC_PREFIX)]
-    lim_rest, lim_lc = KEEP - (0 if lc else 1), LC_KEEP - (1 if lc else 0)
+    k_lc = sum(1 for x in kept if str(x).startswith(LC_PREFIX))
+    lim_rest = KEEP - (0 if lc else 1) - (len(kept) - k_lc)
+    lim_lc = LC_KEEP - (1 if lc else 0) - k_lc
     return rest[max(lim_rest, 0):] + lcs[max(lim_lc, 0):]
 
 
