@@ -303,10 +303,10 @@ test('every test\'s road can be built: ACR Remixer\'s length, and never back wit
 
 test('an app that can fetch the new remixer makes the tests with it; the stages stay keyed by the old one', () => {
   const req = (v) => ({ headers: new Map(v == null ? [] : [['X-ACR-Remixers', v]]) });
-  assert.equal(buildFor(req('0.4.3,0.4.5,0.4.5-acrd.1,0.4.5-acrd.2,0.4.5-acrd.3,0.4.5-acrd.4')), LC.build);
-  assert.equal(buildFor(req('0.4.3,0.4.5,0.4.5-acrd.1,0.4.5-acrd.2,0.4.5-acrd.3')), LC.remixer, 'an app without it: as before');
+  assert.equal(buildFor(req('0.4.3,0.4.5,0.4.5-acrd.1,0.4.5-acrd.2,0.4.5-acrd.3,0.4.5-acrd.4,0.4.5-acrd.5')), LC.build);
+  assert.equal(buildFor(req('0.4.3,0.4.5,0.4.5-acrd.1,0.4.5-acrd.2,0.4.5-acrd.3,0.4.5-acrd.4')), LC.remixer, 'an app without it: as before');
   assert.equal(buildFor(req(null)), LC.remixer);
-  assert.equal(LC.build, '0.4.5-acrd.4');
+  assert.equal(LC.build, '0.4.5-acrd.5');
   assert.equal(LC.remixer, '0.4.5-acrd.1');
 });
 test('an app without the new remixer sees Rookie only, built as before', async () => {
