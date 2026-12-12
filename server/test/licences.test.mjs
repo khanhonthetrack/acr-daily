@@ -5,7 +5,7 @@
 // node --test test/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LC, LICENCES, fnvTag, licencesApi, medalOf, medalTimes, sectionTime, stageNames, testOf } from '../src/licences.js';
+import { LC, LICENCES, buildFor, fnvTag, licencesApi, medalOf, medalTimes, sectionTime, stageNames, testOf } from '../src/licences.js';
 import { levelOf } from '../src/hardcore.js';
 import { carByName } from '../src/cars.js';
 import { fakeD1, sid } from './faked1.mjs';
@@ -77,9 +77,11 @@ function world() {
   const err = (msg, status = 400) => ({ status, data: { error: msg } });
   const deps = { json, err, splits: [0.25, 0.5, 0.75], tooOld: () => null };
   const me = (i) => f.db.prepare('SELECT * FROM players WHERE steam_id = ?').get(sid(i));
-  const call = (method, path, { who = null, body, query = '' } = {}) => {
+  // (as this app: it can fetch the remixer the tests are made with now, LC.build)
+  const call = (method, path, { who = null, body, query = '', remixers = `0.4.5-acrd.1,${LC.build}` } = {}) => {
     const url = new URL('https://acrdaily.test' + path + query);
-    const req = new Request(url, { method, ...(body !== undefined ? { body: JSON.stringify(body) } : {}) });
+    const req = new Request(url, { method, headers: { 'X-ACR-Remixers': remixers },
+      ...(body !== undefined ? { body: JSON.stringify(body) } : {}) });
     return licencesApi(req, f.env, path, url, who ? me(who) : null, true, NOW, deps);
   };
   return { ...f, call };
@@ -110,7 +112,7 @@ test('a test driven: its length kept from the first app, runs, each driver\'s be
   assert.deepEqual(ch.medals, medalTimes(testOf('rookie-01').test), 'known from the start');
   assert.equal(ch.section, null, 'no section yet');
   assert.equal((await w.call('POST', '/api/licences/runs', { who: 1, body: run(ch, 14000) })).status, 409, 'its stage not known yet');
-  assert.deepEqual(ch.remix, { level: 'WalesS4HafrenSouth', notes: '200 R3 80', version: LC.remixer,
+  assert.deepEqual(ch.remix, { level: 'WalesS4HafrenSouth', notes: '200 R3 80', version: LC.build,
     name: stageNames(testOf('rookie-01').test).level, stageId: stageNames(testOf('rookie-01').test).stageId });
   assert.equal((await w.call('POST', '/api/licences/route', { body: { test: 'rookie-01', ...STAGE } })).status, 401);
   assert.equal((await w.call('POST', '/api/licences/route', { who: 1, body: { test: 'rookie-01', ...STAGE, section: [700, 600] } })).status, 400);
@@ -297,4 +299,20 @@ test('every test\'s road can be built: ACR Remixer\'s length, and never back wit
       assert.equal(comesBack(pts), false, `${lic.id}-${t.n} (${t.notes}): comes back near itself`);
     }
   }
+});
+
+test('an app that can fetch the new remixer makes the tests with it; the stages stay keyed by the old one', () => {
+  const req = (v) => ({ headers: new Map(v == null ? [] : [['X-ACR-Remixers', v]]) });
+  assert.equal(buildFor(req('0.4.3,0.4.5,0.4.5-acrd.1,0.4.5-acrd.2,0.4.5-acrd.3')), LC.build);
+  assert.equal(buildFor(req('0.4.3,0.4.5,0.4.5-acrd.1,0.4.5-acrd.2')), LC.remixer, 'an app without it: as before');
+  assert.equal(buildFor(req(null)), LC.remixer);
+  assert.equal(LC.build, '0.4.5-acrd.3');
+  assert.equal(LC.remixer, '0.4.5-acrd.1');
+});
+test('an app without the new remixer sees Rookie only, built as before', async () => {
+  const w = world();
+  const o = (await w.call('GET', '/api/licences', { remixers: '0.4.3,0.4.5,0.4.5-acrd.1,0.4.5-acrd.2' })).data;
+  assert.deepEqual(o.licences.map((l) => [l.id, l.open]), [['rookie', true], ['club', false], ['national', false],
+    ['continental', false], ['world', false]]);
+  assert.equal(o.licences[0].tests[0].remix.version, LC.remixer);
 });

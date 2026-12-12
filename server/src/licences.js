@@ -58,6 +58,11 @@ export const LC = {
   // 2026 (remixer/ in the repository: the upstream's synthetic-stage fixes after 0.4.5, and ours); each test's stage is
   // sent again by the first app that makes it with this one (lc_stages.remixer)
   remixer: '0.4.5-acrd.1',
+  // ...and the one an app that can fetch it makes them with (its X-ACR-Remixers): 0.4.5-acrd.3 (12 Dec 2026) puts the
+  // level's start and finish lines on the test's own first and last pieces (with acrd.1 the clock never started on
+  // Bollene, Elatia and Vargasen, and Bollene, Elatia, Saverne and Fredriksberg never finished). Its road and timed
+  // section are acrd.1's (only those lines move), so the stages kept under `remixer` stay right for both.
+  build: '0.4.5-acrd.3',
   // the licences not open yet, whatever a driver has earned (the user, 11 Dec 2026: "For licence just keep rookie open
   // (others are coming soon), at least for now"): shown as coming soon, without their tests, and not driven
   soon: new Set(),
@@ -485,7 +490,13 @@ export function sectionTime(trace, stage) {
 export const medalOf = (times, ms) => (!times || ms == null ? null : MEDALS.find((m) => ms <= times[m]) || null);
 
 /** A test as the app drives it (the time trial's stage: hardcore.js stageOut) and the pages show it. */
-export function testOut(lic, t, stage, mine) {
+/** The remixer an app makes the tests with: LC.build if it can fetch it (X-ACR-Remixers), else LC.remixer. */
+export function buildFor(req) {
+  const known = String((req && req.headers && req.headers.get('X-ACR-Remixers')) || '').split(',').map((x) => x.trim());
+  return known.includes(LC.build) ? LC.build : LC.remixer;
+}
+
+export function testOut(lic, t, stage, mine, version = LC.remixer) {
   const car = carByName(t.car), lv = levelOf(t.level) || {}, names = stageNames(t), id = testId(lic, t);
   const lengthM = stage ? stage.length_m : null;
   const medals = medalTimes(t);
@@ -494,7 +505,7 @@ export function testOut(lic, t, stage, mine) {
     title: t.title, focus: t.focus, objective: t.objective, learn: t.learn, notes: t.notes,
     name: t.title, track: names.trackPrefix, trackPrefix: names.trackPrefix, rally: lv.rally || null, stageName: lv.name || t.level,
     surface: SURFACE[lv.rally] || 'Gravel', menuName: `${lic.prefix}${t.n} · ${t.title}`, stageId: names.stageId,
-    remix: { level: t.level, notes: t.notes, version: LC.remixer, name: names.level, stageId: names.stageId },
+    remix: { level: t.level, notes: t.notes, version, name: names.level, stageId: names.stageId },
     car: t.car, carId: car ? car.id : null, carClass: car ? car.cls : null,
     carAliases: car ? [car.telemetry, ...(car.aliases || [])].filter(Boolean) : [],
     ...describe(t.weather, t.time),
@@ -514,21 +525,24 @@ const stagesOf = async (env) => new Map(((await env.DB.prepare('SELECT test, len
   .bind(LC.remixer).all()).results || [])
   .map((r) => [r.test, r]));
 
-async function overview(env, me) {
+async function overview(env, me, version = LC.remixer) {
   const stages = await stagesOf(env);
   const mine = me ? new Map(((await env.DB.prepare('SELECT test, total_ms, runs FROM lc_runs WHERE steam_id = ?')
     .bind(me.steam_id).all()).results || []).map((r) => [r.test, r])) : new Map();
   const counts = new Map(((await env.DB.prepare('SELECT test, COUNT(*) AS n FROM lc_runs GROUP BY test').all()).results || [])
     .map((r) => [r.test, r.n]));
+  // (an app that can't fetch LC.build sees what it saw before 12 Dec 2026: Rookie only, the rest coming soon; with the old
+  // remixer the tests on Bollene, Elatia, Vargasen... don't start or finish)
+  const soon = version === LC.build ? LC.soon : new Set([...LC.soon, 'club', 'national', 'continental', 'world']);
   let open = true;
   const licences = LICENCES.map((lic) => {
-    if (LC.soon.has(lic.id)) {                // (coming soon: its name and words, no tests; the ones after it closed too)
+    if (soon.has(lic.id)) {                // (coming soon: its name and words, no tests; the ones after it closed too)
       open = false;
       return { id: lic.id, name: lic.name, about: lic.about, open: false, comingSoon: true, earned: false, gold: false,
         passed: 0, medalled: 0, golds: 0, total: lic.tests.length, tests: [] };
     }
     const tests = lic.tests.map((t) => {
-      const o = testOut(lic, t, stages.get(testId(lic, t)), mine.get(testId(lic, t)));
+      const o = testOut(lic, t, stages.get(testId(lic, t)), mine.get(testId(lic, t)), version);
       o.drivers = counts.get(o.test) || 0;
       return o;
     });
@@ -541,7 +555,7 @@ async function overview(env, me) {
       earned, gold: earned && golds === tests.length, passed: medalled, medalled, golds, total: tests.length, tests };
     return out;
   });
-  return { licences, remixer: LC.remixer, signedIn: !!me, medals: { gold: LC.gold, silver: LC.silver, bronze: LC.bronze } };
+  return { licences, remixer: version, signedIn: !!me, medals: { gold: LC.gold, silver: LC.silver, bronze: LC.bronze } };
 }
 
 /** A driver's medals and licences (CAREER: a tier's licence to race in it, src/career.js): {golds: Map test -> when its
@@ -669,7 +683,7 @@ export async function licencesApi(req, env, path, url, me, sameOrigin, now, deps
   if (path !== '/api/licences' && !path.startsWith('/api/licences/')) return null;
   const { json, err } = deps;
   const post = req.method === 'POST';
-  if (path === '/api/licences' && !post) return json(await overview(env, me));
+  if (path === '/api/licences' && !post) return json(await overview(env, me, buildFor(req)));
   if (path === '/api/licences/board' && !post) {
     const id = url.searchParams.get('test');
     if (!testOf(id)) return err('no such test', 404);
