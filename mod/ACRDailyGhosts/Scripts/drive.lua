@@ -306,12 +306,19 @@ local function pending_damage()
     local okt, track = pcall(function()
         return L:GetRaceEventRaceSettingsRallyWeekendComponent(pc).RallyWeekendCalendar.RallyWeekendSubEvents[1].TrackId:ToString()
     end)
-    local d = own_participant_data()
-    local car = d and d.CarId:ToString() or ""
-    if not okt or track:lower() ~= tostring(p.track):lower() or car:lower() ~= tostring(p.car):lower() then return end
+    local okd, d = pcall(own_participant_data)
+    local car = okd and d and d.CarId:ToString() or ""
+    if car ~= "" and car:lower() ~= tostring(p.car):lower() then return end
+    -- (a Single Rally Stage, CAREER > LICENCES since 11 Dec 2026, has no Rally Weekend calendar to read the stage from:
+    -- its damage waits for its own level, d.world, the stage's id starting with the level's name; 12 Dec 2026, C5's
+    -- engine never broken)
+    local single = not okt or track:lower() ~= tostring(p.track):lower()
+    if not single and car == "" then return end
     car_damage = {parts = p.parts, n = "start", at = os.clock(), index = 0, line_only = not p.park,
+                  world = single and tostring(p.track) or nil,
                   tell = function(_, line) log("damage at the start: %s", tostring(line)) end}
-    log("damage at the start: the car starts broken (%s, %s)", track, car)
+    log("damage at the start: the car starts broken (%s, %s)", single and (tostring(p.track) .. ", single stage") or track,
+        car ~= "" and car or tostring(p.car))
 end
 
 _G.ACRDAILY_FLOW_ON = function(name)
@@ -469,6 +476,12 @@ local function restore_damage(t)
     if name == "" or name:find("MainMenu", 1, true) then
         d.seen = nil
         return
+    end
+    if d.world then                                      -- (a single stage's: only on its own level)
+        local lvl = name:match("([%w_]+)$") or ""
+        if lvl == "" or d.world:lower():find(lvl:lower(), 1, true) ~= 1 then
+            return                                       -- (another level, a loading one: wait; DAMAGE_GIVE_UP_S drops it)
+        end
     end
     local pc = UEHelpers.GetPlayerController()
     local pawn = pc and pc.Pawn
