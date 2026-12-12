@@ -75,6 +75,7 @@ SKIP_OWNERS = (
 )
 SKIP_WORDS = ("Sky", "Weather", "Fog", "Cloud", "Atmosphere", "PostProcess", "Moon", "Sun")
 GATE_KINDS_ = ("RaceSector", "BC_StartSequenceTrigger_C", "BC_CompleStartTargetPoint_C")  # (gates.py's)
+from .gates import is_gantry  # noqa: E402 (the lines' gantries go with them)
 
 
 @dataclass
@@ -250,6 +251,10 @@ BEND_LAT_M = 22.5
 # synthetic stages: the strip's terrain has run into the surrounding ground
 # (and its hillsides) by this far from the route
 SYNTH_BLEND_TO_M = 70.0
+# synthetic stages: the generated surroundings are planted with the level's
+# spare forest trees this far from the route, about this far apart
+SYNTH_FOREST_M = 800.0
+SYNTH_FOREST_GAP_M = 9.0
 # synthetic stages: the templates' terrain materials' mask tile size (their
 # own, e.g. 350 m, repeated the host's road across the generated ground).
 # Huge, the ground shows one corner of each mask; negative, the opposite
@@ -1872,10 +1877,37 @@ def build_wp_stage(
             ok_ = (d_all >= 7.0) & (d_mid <= 60.0) & (d_mid <= d_all + 1.0)
             ok_ &= rng_.random(len(Q)) < np.clip((d_all - 7.0) / 25.0, 0.15, 1.0)  # sparser near the road
             Q = Q[ok_]
+            n_near = len(Q)
+            # ...and a forest over the generated surroundings (out to
+            # SYNTH_FOREST_M from the whole route, beyond the spots above),
+            # filled in a random order with what trees are left: bare, the
+            # surrounding ground showed past where grass is drawn as grey
+            # hillsides standing up against the sky (ACR DAILY 12 Dec 2026:
+            # Hafren South, a grey wall at the end of the first straight)
+            all_ = resample(new_cl, 10.0)
+            lo2, hi2 = all_[:, :2].min(0) - SYNTH_FOREST_M, all_[:, :2].max(0) + SYNTH_FOREST_M
+            span2 = float(max(hi2 - lo2))
+            Q2 = qmc.PoissonDisk(2, radius=SYNTH_FOREST_GAP_M / span2, seed=rng_).fill_space()
+            Q2 = lo2 + Q2 * span2
+            d2_all, _ = cKDTree(all_[:, :2]).query(Q2)
+            d2_mid, _ = cKDTree(mid_[:, :2]).query(Q2)
+            ok2_ = (d2_all <= SYNTH_FOREST_M) & (d2_all >= 25.0) & ~((d2_mid <= 60.0) & (d2_mid <= d2_all + 1.0))
+            ok2_ &= rng_.random(len(Q2)) < np.clip((d2_all - 25.0) / 50.0, 0.3, 1.0)  # thinner by the road
+            for j_, (tr_, _z) in surf.items():  # not on a kept piece's own ground (its forest, houses and props)
+                if not ok2_.any():
+                    break
+                d_p, _ = tr_.query(Q2[ok2_], distance_upper_bound=20.0)
+                ok2_[np.flatnonzero(ok2_)[np.isfinite(d_p)]] = False
+            Q2 = Q2[ok2_]
+            Q2 = Q2[rng_.permutation(len(Q2))]
+            Q = np.vstack([Q, Q2])
             zf = LinearNDInterpolator(st0.terrain_v[:, :2], st0.terrain_v[:, 2])(Q)
             zf = np.where(np.isfinite(zf), zf, H0(Q))
             synth_slots = {"P": np.c_[Q, zf - 0.1], "yaw": rng_.uniform(-np.pi, np.pi, len(Q)), "next": 0}
-            rep.checks.append(f"synthetic ground: {len(Q)} tree spots along the generated stretch")
+            rep.checks.append(
+                f"synthetic ground: {n_near} tree spots along the generated stretch, {len(Q2)} over the "
+                f"surroundings (out to {SYNTH_FOREST_M:.0f} m)"
+            )
         cands = []
         # every track tile of the host can be a template (each has its actor in
         # the level), not only those of the layout's pieces
@@ -1981,6 +2013,12 @@ def build_wp_stage(
 
         # big props (rockfaces, embankments, walls) are ground too, for the coverage check
         cov_big = _giant_mesh_components(fs, pk, 10.0)
+        # gantries over the road made of plain meshes (no gantry actor): they go with their line (gates.py)
+        gantry_meshes = (
+            {x: m for x, m in _giant_mesh_components(fs, pk, 3.0).items() if is_gantry(m.rsplit("/", 1)[-1])}
+            if gate_s is not None
+            else {}
+        )
 
         src_ = pkg_src[path]
 
@@ -2176,7 +2214,7 @@ def build_wp_stage(
                     rep.checks.append(f"DEBUG: start target point at {cfg.debug_spawn_s:.0f} m")
                     continue
                 s_g = None
-                if gate_s is not None and route == "fwd" and d <= 15.0 and kind in GATE_KINDS_:
+                if gate_s is not None and route == "fwd" and d <= 15.0 and (kind in GATE_KINDS_ or is_gantry(kind)):
                     s_g = gate_s(float(source_station[idx]), kind)
                 if s_g is not None:  # (the forward route's own lines, as the variants' below: gates.py)
                     loc, rot = at_station(p_m, c.rot, idx, s_g)
@@ -2190,7 +2228,9 @@ def build_wp_stage(
                     rep.relocated.append((f"{route}:{kind}", round(s), round(s_new)))
                     put(c, loc, rot)
                 continue
-            if gate_s is not None and d <= 15.0 and kind in GATE_KINDS_:
+            if gate_s is not None and d <= 15.0 and c.export in gantry_meshes:
+                kind = "StaticMeshActor (Gantry)"  # (Munster's and Bollene's: two SM_RallyGantryHalf7m)
+            if gate_s is not None and d <= 15.0 and (kind in GATE_KINDS_ or is_gantry(kind)):
                 s_new = gate_s(float(source_station[idx]), kind)
                 if s_new is not None:  # a start / finish group a piece does not hold: onto it, in order (gates.py)
                     loc, rot = at_station(p_m, c.rot, idx, s_new)
@@ -2295,6 +2335,9 @@ def build_wp_stage(
             f"({sum(1 for pc in pieces if pc.layer)} of {len(pieces)} pieces repeat tiles)"
         )
 
+    if gate_s is not None:
+        g_ = [(a, b) for k_, a, b in rep.relocated if k_.startswith("line:") and "Gantry" in k_]
+        rep.checks.append(f"start/finish lines: {len(g_)} gantries moved with them " + str(g_[:8]))
     if "move" in (cfg.forest, cfg.grass, cfg.foliage_tool):
         rep.checks.append(
             f"forest: {rep.moved['forest trees']} trees moved, {rep.moved['forest trees hidden']} "

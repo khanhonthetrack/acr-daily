@@ -27,6 +27,15 @@ RUN_OUT_M = 60.0  # road after the last finish line to stop on
 MIN_RUN_OUT_M = 25.0  # ...at least this, on a short last piece
 SPLIT_GAP_M = 15.0  # the splits no closer than this to the start and finish lines
 SPAWN_GAP_M = 8.0  # the start's first actor at least this far past where the car is put
+# the gantries over the road at the lines (BC_GantryWales_C, BC_GantryGreece_C...): what the driver sees as the
+# start and the finish. They go with their line, as the timing actors do; left behind, the timing worked but no finish
+# was to be seen (ACR DAILY 12 Dec 2026, the user: "I dont see the finish lines on these stages")
+GANTRY_WORD = "Gantry"
+GANTRY_AT_LINE_M = 10.0  # a gantry this close (along the road) to a start or finish group's line is that line's
+
+
+def is_gantry(kind: str) -> bool:
+    return GANTRY_WORD in kind
 
 
 def timing_stations(fs, ws) -> dict | None:
@@ -102,7 +111,7 @@ def gate_plan(st: dict | None, piece_ranges, margin=MARGIN_M):
         if w1 > w0:
             k = min(1.0, (w1 - w0) / max(line - lo, 1e-6))
             rules.append((lambda s, lo=lo, line=line: lo - 1e-6 <= s <= line + 1e-6,
-                          lambda s, line=line, k=k, w1=w1: w1 - (line - s) * k))
+                          lambda s, line=line, k=k, w1=w1: w1 - (line - s) * k, lo, line))
     if st.get("finish") and st["finish"][0] < last_src:
         line, hi = st["finish"]
         # (a short last piece, less than the margin and the run-out: the lines on it all the same, with less road to
@@ -113,7 +122,7 @@ def gate_plan(st: dict | None, piece_ranges, margin=MARGIN_M):
         if v0 > last_new - 1e-6:
             k2 = min(1.0, (v1 - v0) / max(hi - line, 1e-6))
             rules.append((lambda s, line=line, hi=hi: line - 1e-6 <= s <= hi + 1e-6,
-                          lambda s, line=line, k2=k2, v0=v0: v0 + (s - line) * k2))
+                          lambda s, line=line, k2=k2, v0=v0: v0 + (s - line) * k2, line, hi))
     # the splits between (RaceSector, the game's Index 1..n-1 between the start's 0 and the finish's n), none of which
     # the pieces hold: left where they were, kilometres from the new road, the car never crossed them, and the game,
     # which times sector by sector in order, then sometimes took no finish at all (Bollene C14, Saverne N8, Munster
@@ -132,12 +141,21 @@ def gate_plan(st: dict | None, piece_ranges, margin=MARGIN_M):
         return None
 
     def plan(s, kind="RaceSector"):
+        if is_gantry(kind):  # a gantry at a moved start or finish line goes with it (the nearest line's place)
+            best = None
+            for r in rules:
+                if len(r) == 4:
+                    _ok, f, lo, hi = r
+                    gap = max(lo - s, s - hi, 0.0)
+                    if gap <= GANTRY_AT_LINE_M and (best is None or gap < best[0]):
+                        best = (gap, float(f(min(max(s, lo), hi))))
+            return best[1] if best else None
         for r in rules:
             if len(r) == 3:
                 if kind == "RaceSector" and r[1](s):
                     return float(r[2](s))
                 continue
-            ok, f = r
+            ok, f = r[0], r[1]
             if ok(s):
                 return float(f(s))
         return None
@@ -148,6 +166,6 @@ def gate_plan(st: dict | None, piece_ranges, margin=MARGIN_M):
 def _first(rules, s, default):
     """Where the start / finish rules put station s (the line itself), or default (a piece holds it)."""
     for r in rules:
-        if len(r) == 2 and r[0](s):
+        if len(r) == 4 and r[0](s):
             return float(r[1](s))
     return float(default)

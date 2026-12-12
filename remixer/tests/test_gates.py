@@ -57,3 +57,18 @@ def test_splits_spread_over_the_generated_road_in_order():
     assert news == sorted(news)
     assert plan(174.0) + 15 <= news[0] and news[-1] <= plan(18166.2) - 15
     assert plan(9475.0, "BC_StartSequenceTrigger_C") is None   # (another variant's start: not a split)
+
+
+def test_the_lines_gantries_go_with_them():
+    # what the driver sees as the start and the finish: Elatia's gantries 2 m past a finish line and between its two
+    # lines go with them; one at a line a piece holds, or far from any line, is not moved (12 Dec 2026)
+    f = gate_plan(BOLLENE, RANGES)
+    g = "BC_GantryMonteCarlo_C"
+    assert f(174.0, g) == pytest.approx(f(174.0))         # the start line's gantry, on the start line
+    assert f(18166.0) < f(18168.0, g) < f(18166.0) + 3  # 2 m past the first finish line: just past it
+    assert f(18166.0) < f(18220.0, g) < f(18282.0)       # between the two finish lines: between them
+    assert f(18320.0, g) is None                          # the stop control's, 38 m past: the last piece holds it
+    assert f(9000.0, g) is None
+    st = {"start": (194.0, 402.0), "finish": (10441.0, 10687.0), "spawn": 0.0, "L": 10891.0}
+    held = gate_plan(st, [(0.0, 421.0), (421.0, 747.0), (747.0, 1010.0)])
+    assert held(400.0, g) is None                         # Munster's start, on the first piece: stays with it

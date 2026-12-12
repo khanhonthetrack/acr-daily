@@ -24,6 +24,19 @@ ACR DAILY app (MIT): the app downloads its build and runs it as a command line (
 Checked with the tests (`python -m pytest tests -m "not game"`) only; not yet driven in the game. These should go back
 upstream as pull requests (AGENTS.md).
 
+## 0.4.5-acrd.7 (12 Dec 2026): a forest around generated stages
+
+13. **The generated surroundings are planted** (`SYNTH_FOREST_M`, 800 m from the route, trees ~9 m apart): only
+    the 60 m beside the generated stretch had trees, and the bare surrounding ground showed, past where grass is
+    drawn, as grey hillsides standing up against the sky. The level's spare forest trees (those no piece keeps) go
+    there, in a random order, never on a kept piece's own ground. Hafren South (Rookie R1): a grey wall at the end of
+    the first straight, the ground 30 m up 500 m ahead.
+14. **The start and finish gantries go with their lines** (`stagegen/build/gates.py`): items 6-8 moved only the
+    timing actors, so the clock started and stopped but the gantry over the road (what the driver sees as the
+    start or the finish: `BC_Gantry<Country>_C`, or on Munster and Bollene two `SM_RallyGantryHalf7m` meshes)
+    stayed in the level's original place. A gantry within 10 m of a moved line now goes with it; one at a line a
+    piece holds moves with the piece, as before.
+
 ## 0.4.5-acrd.6 (12 Dec 2026): generated stages' ground
 
 9. **Plants, rocks and props on a generated stage stand on its ground** (`stagegen/build/wp.py`): the stage's first
