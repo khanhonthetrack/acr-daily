@@ -24,6 +24,15 @@ ACR DAILY app (MIT): the app downloads its build and runs it as a command line (
 Checked with the tests (`python -m pytest tests -m "not game"`) only; not yet driven in the game. These should go back
 upstream as pull requests (AGENTS.md).
 
+## 0.4.5-acrd.5 (12 Dec 2026): the splits on the new road
+
+8. **A pace-note stage's split lines are on its generated road, in order** (`stagegen/build/gates.py`): the game
+   times a stage sector by sector (each RaceSector has an Index: 0 the start, the last the finish, the splits
+   between; read in the game with a UE4SS probe). The splits no piece holds stayed where they were, kilometres from
+   the new road, and the game then sometimes took no finish: Bollene C14, Saverne N8 and Munster N9 crossed the
+   finish with the clock running on (the HUD gave the stage 2.1-5.4 km). They are now spread between the start and
+   the finish lines, 15 m clear of both. Driven in the game: C14, N8, N9 and C10 start, time and finish.
+
 ## 0.4.5-acrd.4 (12 Dec 2026): the finish on a short last piece
 
 7. **The finish line goes on the last piece however short it is** (`stagegen/build/gates.py`): 6 left it where it was

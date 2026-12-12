@@ -25,6 +25,7 @@ GROUP_M = 250.0  # every variant's line at one end (Elatia: 214 and 318 m; Bolle
 MARGIN_M = 10.0  # the start line this far before the first piece's end (the finish after the last one's start)
 RUN_OUT_M = 60.0  # road after the last finish line to stop on
 MIN_RUN_OUT_M = 25.0  # ...at least this, on a short last piece
+SPLIT_GAP_M = 15.0  # the splits no closer than this to the start and finish lines
 SPAWN_GAP_M = 8.0  # the start's first actor at least this far past where the car is put
 
 
@@ -113,13 +114,40 @@ def gate_plan(st: dict | None, piece_ranges, margin=MARGIN_M):
             k2 = min(1.0, (v1 - v0) / max(hi - line, 1e-6))
             rules.append((lambda s, line=line, hi=hi: line - 1e-6 <= s <= hi + 1e-6,
                           lambda s, line=line, k2=k2, v0=v0: v0 + (s - line) * k2))
+    # the splits between (RaceSector, the game's Index 1..n-1 between the start's 0 and the finish's n), none of which
+    # the pieces hold: left where they were, kilometres from the new road, the car never crossed them, and the game,
+    # which times sector by sector in order, then sometimes took no finish at all (Bollene C14, Saverne N8, Munster
+    # N9: the finish crossed, the clock running on; the HUD's length 2-5 km, 12 Dec 2026). Spread over the generated
+    # road in their order, as the remixer does for the route cells' splits.
+    s_line = st["start"][1] if st.get("start") else None
+    s_fin = st["finish"][0] if st.get("finish") else None
+    if s_line is not None and s_fin is not None and s_fin > s_line:
+        a = _first(rules, s_line, s_line) + SPLIT_GAP_M
+        b = _first(rules, s_fin, last_new + (s_fin - last_src)) - SPLIT_GAP_M
+        lo_src, hi_src = max(s_line, p0_end), min(s_fin, last_src)
+        if b > a and hi_src > lo_src:
+            rules.append(("split", lambda s, lo=lo_src, hi=hi_src: lo + 1e-6 < s < hi - 1e-6,
+                          lambda s, lo=s_line, hi=s_fin, a=a, b=b: a + (s - lo) / (hi - lo) * (b - a)))
     if not rules:
         return None
 
-    def plan(s):
-        for ok, f in rules:
+    def plan(s, kind="RaceSector"):
+        for r in rules:
+            if len(r) == 3:
+                if kind == "RaceSector" and r[1](s):
+                    return float(r[2](s))
+                continue
+            ok, f = r
             if ok(s):
                 return float(f(s))
         return None
 
     return plan
+
+
+def _first(rules, s, default):
+    """Where the start / finish rules put station s (the line itself), or default (a piece holds it)."""
+    for r in rules:
+        if len(r) == 2 and r[0](s):
+            return float(r[1](s))
+    return float(default)

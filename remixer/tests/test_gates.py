@@ -29,9 +29,13 @@ def test_lines_the_pieces_hold_stay():
     assert f(10687.0) == pytest.approx(1010.0 - 60.0)  # its group with it, in order, 60 m before the end
 
 
-def test_nothing_to_move():
+def test_lines_the_pieces_hold_stay_splits_move():
+    # Hafren North: start and finish on the kept pieces; its split at 448 m (past the first piece) onto the new road
     st = {"start": (158.0, 198.0), "finish": (11748.0, 11748.0), "spawn": 0.0, "L": 12056.0}
-    assert gate_plan(st, [(0.0, 267.0), (267.0, 751.0), (751.0, 1143.0)]) is None
+    plan = gate_plan(st, [(0.0, 267.0), (267.0, 751.0), (751.0, 1143.0)])
+    assert plan(198.0) is None and plan(11748.0) is None and plan(230.0) is None
+    finish_new = 751.0 + (11748.0 - (12056.0 - (1143.0 - 751.0)))
+    assert 198.0 + 15 <= plan(448.0) <= finish_new - 15
     assert gate_plan(None, RANGES) is None
 
 
@@ -42,3 +46,14 @@ def test_finish_onto_a_short_last_piece():
     assert plan is not None
     s = plan(12264.3)
     assert 583.4 < s <= 642.0 - 25.0
+
+
+def test_splits_spread_over_the_generated_road_in_order():
+    # Bollene C14: start line 174 -> 47, finish 18166 -> 625 (18282 -> 715); splits 1774 .. 15112 between them
+    st = {"start": (78.0, 174.0), "finish": (18166.2, 18282.2), "spawn": None, "L": 18632.0}
+    plan = gate_plan(st, [(0.0, 57.0), (57.0, 614.6), (614.6, 775.0)])
+    news = [plan(s) for s in (1774.0, 4579.0, 9475.0, 11977.0, 15112.0)]
+    assert all(n is not None for n in news)
+    assert news == sorted(news)
+    assert plan(174.0) + 15 <= news[0] and news[-1] <= plan(18166.2) - 15
+    assert plan(9475.0, "BC_StartSequenceTrigger_C") is None   # (another variant's start: not a split)

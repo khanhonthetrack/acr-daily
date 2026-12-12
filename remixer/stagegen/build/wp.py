@@ -2140,7 +2140,7 @@ def build_wp_stage(
                     continue
                 s_g = None
                 if gate_s is not None and route == "fwd" and d <= 15.0 and kind in GATE_KINDS_:
-                    s_g = gate_s(float(source_station[idx]))
+                    s_g = gate_s(float(source_station[idx]), kind)
                 if s_g is not None:  # (the forward route's own lines, as the variants' below: gates.py)
                     loc, rot = at_station(p_m, c.rot, idx, s_g)
                     put(c, loc, rot, kind)
@@ -2154,7 +2154,7 @@ def build_wp_stage(
                     put(c, loc, rot)
                 continue
             if gate_s is not None and d <= 15.0 and kind in GATE_KINDS_:
-                s_new = gate_s(float(source_station[idx]))
+                s_new = gate_s(float(source_station[idx]), kind)
                 if s_new is not None:  # a start / finish group a piece does not hold: onto it, in order (gates.py)
                     loc, rot = at_station(p_m, c.rot, idx, s_new)
                     put(c, loc, rot, kind)
