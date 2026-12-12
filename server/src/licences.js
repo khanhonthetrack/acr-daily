@@ -60,7 +60,7 @@ export const LC = {
   remixer: '0.4.5-acrd.1',
   // the licences not open yet, whatever a driver has earned (the user, 11 Dec 2026: "For licence just keep rookie open
   // (others are coming soon), at least for now"): shown as coming soon, without their tests, and not driven
-  soon: new Set(['club', 'national', 'continental', 'world']),
+  soon: new Set(),
   gold: 0.95,                    // each medal's time: the test's time (t.gold, the model's) times this
   silver: 1.04,
   bronze: 1.25,
@@ -168,7 +168,7 @@ const CLUB = [
     N_("Three fast corners, the first two each with a crest after it. Stay flat and land straight."),
     N_("At club pace the crests come quicker. Finish the steering before the top, keep the throttle steady (a lift in the air pitches the nose down) and land with the wheels pointing down the road. Then, and only then, turn.")),
   broken(T(5, 'GreeceS4Loutraki', 'Lancia Fulvia Coupe HF', 'Clear', 'afternoon', 'L4 into R4 into L5 into R4 into L4 80', 31400, 738,
-    N_("A tired engine"), N_("Driving a broken car: the engine"),
+    N_("A tired engine"), N_("Nursing a tired engine"),
     N_("The Fulvia's engine is hurt before you start: it has little power left. Five corners into each other: never scrub speed you can keep."),
     N_("With a damaged engine the car can't win speed back on a straight, so it has to keep it through the corners. Wide entries, gentle steering, no sliding, no braking where a lift will do. Hold each gear a little longer and don't ask the engine for more than it has.")),
     { Engine: 55 }),
@@ -246,7 +246,7 @@ const NATIONAL = [
     N_("A crest hides the corner behind it. Your co-driver has told you which way it goes: place the car on the right side of the road before the top, so it lands pointing into the corner.")),
   // Alsace: tarmac, vineyards and villages
   broken(T(7, 'AlsaceS2Munster', 'Peugeot 306 Maxi', 'Clear', 'midday', 'L3 into R3 into L4 into R2 60 L4 80 R3 80', 31100, 764,
-    N_("A sick gearbox"), N_("Driving a broken car: the gearbox"),
+    N_("A sick gearbox"), N_("Nursing a sick gearbox"),
     N_("The 306's gearbox is damaged before you start. Six tarmac corners: change gear as little as you can and keep the flow."),
     N_("A damaged gearbox is slow to shift and can miss a gear. Pick one gear for a group of corners and stay in it, use the engine's range instead of the lever, and shift calmly when you must, never mid-corner. A smooth line costs fewer changes than a busy one.")),
     { GearBox: 40 }),
@@ -306,7 +306,7 @@ const CONTINENTAL = [
     N_("Seven corners in the Lancia 037 on rough gravel. Rear-wheel drive, Group B power."),
     N_("The 037 was the last rear-wheel-drive car to win the world title. It needs a gentle right foot: let the rear slide a little to point the car, then drive straight. Too much angle and the car stops going forward.")),
   broken(T(5, 'GreeceS4Loutraki', 'Citroen Xsara WRC', 'Clear', 'afternoon', '260 R2 80 L5 R4 60 L3 80 R5 L5 crest R4 100', 60100, 1650,
-    N_("Running hot"), N_("Driving a broken car: the radiator"),
+    N_("Running hot"), N_("Keeping a hot engine alive"),
     N_("The Xsara's radiator is damaged before you start, in the Greek heat. A long straight into a 2, then fast corners: get it to the end."),
     N_("A broken radiator lets the engine run hot, and a hot engine loses power. The longer you hold it at the top of the revs, the worse it gets. Shift a little earlier, lift where it costs nothing, and save the engine for the parts of the road where power matters.")),
     { Radiator: 30 }),
@@ -392,7 +392,7 @@ const WORLD = [
     N_("Ten tarmac corners in thick fog in the Xsara WRC."),
     N_("In thick fog tarmac corners come up suddenly, and there is no room to slide. Drive the notes, place the car precisely, and use your braking marks: you won't see the apex until you are there.")),
   broken(T(9, 'AlsaceS4Saverne', 'Lancia Rally 037 Evo2', 'HeavyRain', 'afternoon', 'R3 60 L3 long 80 R2 100 L4 into R3 60 L4 tightens 80 R5 L4 100', 60300, 1376,
-    N_("Bring it home"), N_("Driving a broken car: everything at once"),
+    N_("Bring it home"), N_("Nursing a hurt car home"),
     N_("The 037 is hurt all over before you start: engine, gearbox and radiator. Eight corners in heavy rain on tarmac: bring it home fast."),
     N_("The last stage of a hard day: the car is damaged and the road is wet. Gentle on the power, early and calm with the gears, straight on the brakes. A broken car rewards a tidy driver: every slide, every missed shift and every minute at full revs costs you more than it would in a healthy car.")),
     { Engine: 55, GearBox: 50, Radiator: 45 }),
@@ -535,9 +535,10 @@ async function overview(env, me) {
     const medalled = tests.filter((x) => x.me && x.me.medal).length;
     const golds = tests.filter((x) => x.me && x.me.medal === 'gold').length;
     const earned = tests.length > 0 && medalled === tests.length;   // (a medal on every test; gold on all: the gold licence)
+    // (every licence's tests open to drive, earned or not: the user, 12 Dec 2026: "Make all 75 tests available, not just
+    // rookie"; a licence is still earned with a medal on each of its own tests)
     const out = { id: lic.id, name: lic.name, about: lic.about, open: open && tests.length > 0, comingSoon: !tests.length,
       earned, gold: earned && golds === tests.length, passed: medalled, medalled, golds, total: tests.length, tests };
-    open = open && earned;
     return out;
   });
   return { licences, remixer: LC.remixer, signedIn: !!me, medals: { gold: LC.gold, silver: LC.silver, bronze: LC.bronze } };

@@ -103,8 +103,8 @@ def _tile(t, on, open_, ready=False):
     me = t.get('me') or {}
     fg = BG if on else (WHITE if open_ else MUTED)
     mark = txt(_('READY'), 12, 'bold', GOOD if not on else '1E7A36', sp=80) if ready else sp(1)
-    if t.get('damage'):                          # (its car starts broken)
-        mark = col(box(txt(_('BROKEN'), 12, 'bold', WHITE, sp=80), bg=ACC, p=[6, 2, 6, 2]), mark, al='r')
+    # (a test whose car starts damaged has no mark on its tile: a "BROKEN" label read as a broken stage, the user 12 Dec
+    # 2026: "dont mention these tests with broken label ... Just mention in the description")
     inner = col(row(txt('%02d' % (t.get('no') or 0), 40, 'bold', fg), sp(fill=1), mark, va='t'),
                 txt((t.get('title') or '').upper(), 13, 'bold', '3F3F46' if on else FG2, sp=40, wrap=True),
                 sp(h=1, fill=1),
@@ -168,7 +168,7 @@ def menu(ig):
     else:
         state = _('NO LICENCE YET: START WITH ROOKIE')
     lic = face('remix', _('CAREER'), _('LICENCE'),
-               [_('Rookie is open: 15 short tests, one thing to learn each, a medal on every test to pass. Club to World coming soon.'), state],
+               [_('Five licences, Rookie to World: 75 short tests, one thing to learn each, a medal on every test of a licence to earn it.'), state],
                _('OPEN · BETA'), WHITE, False)
     return row(btn(tab_id(TAB, 'sub', 'pro'), c=pro, bg=BG, hov=LINE2, p=[3, 3, 3, 3], fill=1),
                sp(24),
@@ -357,16 +357,16 @@ def _detail(ig, t, open_):
                 for k, label in (('desc', _('OBJECTIVE')), ('board', _('LEADERBOARD')))])
     action = row(drive, sp(16), txt(status or last, 17, 'semi', WHITE if status else SOFT, fill=1, wrap=True), va='c',
                  pad=[0, 16, 0, 0])
-    if t.get('damage'):                          # (its car starts broken: said before anything else)
-        the_map = col(the_map, box(row(txt(_('THE CAR STARTS BROKEN'), 16, 'bold', WHITE, sp=120),
-                                       txt(damage_words(t['damage']), 16, 'bold', WHITE, sp=60, pad=[18, 0, 0, 0], fill=1, wrap=True),
-                                       va='c'), bg=ACC, p=[22, 10, 22, 10]))
+    # (its car starts damaged: said in the description, under the objective, not as a banner)
+    hurt = (txt(_('Your car starts this test damaged: %s.') % damage_words(t['damage']), 17, 'semi', 'FFD60A', wrap=True,
+                pad=[0, 10, 0, 0]) if t.get('damage') else sp(1))
     if pane == 'board':
         b = lc.board(t['test']) if lc is not None else None
         sheet = board(b, a.s.get('steamId'), rows=10, title=_('Leaderboard'), sid='career:board')
         return col(stack(photo, over), the_map, bar, box(col(medals, size(sheet, pad=[0, 16, 0, 0]), action, pad=[22, 16, 22, 18]),
                                                          bg=BLACK, ol=LINE2), fill=1)
     info = col(txt(t.get('objective') or '', 22, 'semi', WHITE, wrap=True),
+               hurt,
                txt(t.get('learn') or '', 17, 'medium', FG2, wrap=True, pad=[0, 10, 0, 0]),
                box(stats, bg='-', ol=LINE2, p=[16, 10, 16, 12], pad=[0, 16, 0, 0]),
                txt(_('PACE NOTES  ') + (t.get('notes') or ''), 15, 'bold', MUTED, sp=60, wrap=True, pad=[0, 10, 0, 0]),

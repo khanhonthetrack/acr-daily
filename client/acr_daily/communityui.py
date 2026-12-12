@@ -585,7 +585,7 @@ class CommunityUI:
                 t.button = self._btn(t.cv, BUTTON[st] + '  ›', lambda: self.community_install(
                     it, (self._community_man or {}).get(it['id'])), primary=True)
         # its author's own page for it (Hattori Rally's Patreon post for Lousã): a link under its words
-        sup = it.get('support') or {}
+        sup = community.support_of(it)
         link = getattr(t, '_support', None)
         if link is not None and getattr(link, '_url', None) != sup.get('url'):
             link.destroy()

@@ -89,15 +89,15 @@ const JJSIMLAB_EVO8 = {
   managerName: "JJ SimLab's Evo 8 installer",
   tool: "JJ SimLab's Evo 8 installer",
   name: 'Mitsubishi Lancer Evolution VIII',
-  subtitle: 'JJ SimLab · Evo VIII full build · ADVAN/PIAA Cyprus 2005 #34 · offline practice',
+  subtitle: 'JJ SimLab · Evo VIII full build · offline practice',
   description: 'A free custom Evo VIII: its own engine, gearbox and suspension setup, cameras, rally wheels and '
-    + 'sound, in the red-and-black ADVAN/PIAA livery. ACR Daily downloads the official release from GitHub and opens '
+    + "sound, in JJ SimLab's own livery. ACR Daily downloads the official release from GitHub and opens "
     + "JJ SimLab's installer, which backs up your saves and settings before it adds the car, and takes it out again. "
     + 'Offline practice only: dailies, leagues and CAREER use the game\'s own cars.',
   author: 'JJ SimLab',
   carFiles: ['zz_JJSEvo8Standalone2_P.pak', 'zz_JJSEvo8Standalone2_P.ucas', 'zz_JJSEvo8Standalone2_P.utoc'],
   page: 'https://github.com/JJSimLab/Mitsubishi-Evo-VIII-ACR',
-  support: 'https://www.youtube.com/@JJ.SimLab',
+  support: { name: 'YouTube', url: 'https://www.youtube.com/@JJ.SimLab' },   // ({name, url}: a bare string broke the apps' CARS page)
   download: {
     version: '2.0',
     acrBuild: '26756580',
@@ -110,8 +110,7 @@ const JJSIMLAB_EVO8 = {
   },
   terms: 'Free. An independent development mod for offline practice; servers may reject modified cars. Provided '
     + 'as-is by JJ SimLab. Not an official Assetto Corsa Rally or Mitsubishi release, and not affiliated with them.',
-  credits: 'By JJ SimLab. Support the channel: youtube.com/@JJ.SimLab. Livery: the game\'s own ADVAN/PIAA '
-    + 'Cyprus 2005 #34.',
+  credits: 'By JJ SimLab. Support the channel: youtube.com/@JJ.SimLab.',
 };
 
 // WRC Generations' stages, made on the player's PC from their own copy of that game: INSTALL has the app run Stage

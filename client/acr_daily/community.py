@@ -62,6 +62,15 @@ INSTALLED = 'ACRDaily-community.json'
 CHUNK = 1 << 20
 
 
+def support_of(it):
+    """An item's support link as {name, url}: the catalogue sent JJ SimLab's car's as a bare address (11 Dec 2026),
+    which broke the CARS page ('str' object has no attribute 'get'); a string is taken as its address."""
+    sup = it.get('support')
+    if isinstance(sup, str):
+        return {'name': 'YouTube' if 'youtube.' in sup else 'web', 'url': sup}
+    return sup if isinstance(sup, dict) else {}
+
+
 class CommunityError(Exception):
     """kind: 'nogame', 'running', 'build', 'download', 'checksum', 'clash', 'files', 'manifest', 'page' (only a
     browser downloads it: detail, its page)."""

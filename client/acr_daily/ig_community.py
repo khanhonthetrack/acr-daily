@@ -413,7 +413,7 @@ def item_card(ig, it, spec_st, run):
         buttons.append((primary if main else quiet)(tab_id(TAB, 'go', it['id']), label))
     if not busy and (getattr(a, '_community_pending', None) or {}).get(it['id']):
         buttons.append(quiet(tab_id(TAB, 'cancel', it['id']), _('CANCEL'), pad=[12, 0, 0, 0]))
-    sup = it.get('support') or {}
+    sup = community.support_of(it)
     if sup.get('name') and str(sup.get('url') or '').startswith('https://'):
         buttons.append(link(tab_id(TAB, 'support', it['id']),
                             _('%s on %s') % (it.get('author') or it.get('name', ''), sup['name']) + '  ›',
@@ -693,7 +693,7 @@ def click(ig, action_, arg):
         if action_ == 'go':
             _go(ig, it)
         elif action_ == 'support':
-            url = str((it.get('support') or {}).get('url') or '')
+            url = str(community.support_of(it).get('url') or '')
             if url.startswith('https://'):
                 webbrowser.open(url)
                 ig.browser()
