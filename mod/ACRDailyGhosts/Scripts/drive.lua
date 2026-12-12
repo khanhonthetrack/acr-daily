@@ -314,7 +314,7 @@ local function pending_damage()
     -- engine never broken)
     local single = not okt or track:lower() ~= tostring(p.track):lower()
     if not single and car == "" then return end
-    car_damage = {parts = p.parts, n = "start", at = os.clock(), index = 0, line_only = not p.park,
+    car_damage = {parts = p.parts, n = "start", at = os.clock(), index = (not single) and 0 or nil, line_only = not p.park,
                   world = single and tostring(p.track) or nil,
                   tell = function(_, line) log("damage at the start: %s", tostring(line)) end}
     log("damage at the start: the car starts broken (%s, %s)", single and (tostring(p.track) .. ", single stage") or track,
