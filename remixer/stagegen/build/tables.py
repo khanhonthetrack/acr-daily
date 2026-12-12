@@ -68,7 +68,16 @@ class Table:
 
     def _row_offsets(self, b, start, count):
         """Rows of one table share the struct, so their headers cover the same
-        number of properties (the bytes differ when a zero mask is present)."""
+        number of properties (the bytes differ when a zero mask is present).
+
+        A soft object path inside a row is two names, the package's path and the asset's own
+        name: the asset name can pass for the start of the next row (ACR DAILY, 12 Dec 2026: in
+        the game's 0.7 DT_TracksTextures, HafrenNorthCut1Reverse_Elevation's
+        T_HafrenNorthCut1ReverseAltimetry, followed by bytes that look like a row header). Taken
+        as one, it split that row in two, the table's last row swallowed a real one, and the
+        rewritten table carried bytes past its row count: the game's loader stops on that
+        ("Serial size mismatch") and crashes as it starts. A name right after the path it ends
+        is never a row's."""
         offs = [start]
         sig = self._covered(b, start + 8)
         while len(offs) < count:
@@ -82,6 +91,7 @@ class Table:
                     and not in_handle
                     and not self.names[ni].startswith("/")
                     and self.names[ni] != "None"
+                    and not self._asset_of_path(b, k, ni)
                     and self._covered(b, k + 8) == sig
                 ):
                     offs.append(k)
@@ -90,6 +100,17 @@ class Table:
             else:
                 raise ValueError(f"only {len(offs)} of {count} rows found")
         return offs
+
+    def _asset_of_path(self, b, k, ni):
+        """Whether the name at k (index ni) is the asset name of a soft object path whose package
+        name is the 8 bytes before it ('/Game/.../T_X' then 'T_X')."""
+        if k < 8:
+            return False
+        pi, pn = struct.unpack_from("<ii", b, k - 8)
+        if not (0 <= pi < len(self.names)) or pn != 0:
+            return False
+        path = self.names[pi]
+        return path.startswith("/") and path.rsplit("/", 1)[-1].split(".")[0] == self.names[ni]
 
     # -- names
     def idx(self, name: str) -> int:

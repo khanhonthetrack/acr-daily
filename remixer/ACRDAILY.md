@@ -23,3 +23,12 @@ ACR DAILY app (MIT): the app downloads its build and runs it as a command line (
 
 Checked with the tests (`python -m pytest tests -m "not game"`) only; not yet driven in the game. These should go back
 upstream as pull requests (AGENTS.md).
+
+## 0.4.5-acrd.2 (12 Dec 2026): the game no longer crashes at start
+
+5. **DT_TracksTextures rows read right** (`stagegen/build/tables.py`, `_row_offsets`): a row whose first field is an
+   asset path (`/Game/...` then its asset's own name) was split in two, so the merged table the install writes was a
+   few bytes off (each texture row is 30 bytes) and the game stopped at start with "DT_TracksTextures: Serial size
+   mismatch" (seen with 1 and with 15 licence stages installed). A name right after the path of an asset of that name is
+   now never taken for a new row. Checked: every installed mod's DT_TracksTextures parses at 30 bytes a row, and the game
+   starts with the tables the fixed install writes.
