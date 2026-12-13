@@ -76,6 +76,37 @@ class Merge(unittest.TestCase):
         _m, _b, clash = sl.merge(copy.deepcopy(stock), [('wrcg', pack), ('other:x', other)])
         self.assertEqual(clash, ['WrcgKeSS1'])
 
+    def test_a_location_two_sets_bring_lists_the_stages_of_both(self):
+        # (Neyte's Rallye du Touquet stages, 13 Dec 2026: each its own copy of Côte d'Opale naming only its stage)
+        def loc(*tracks):
+            ref = lambda t: {'Name': '0', 'Value': [{'Name': 'Table', 'Value': 'Tracks'}, {'Name': 'Row', 'Value': t}]}  # noqa: E731
+            return {'Name': 'CoteOpale', 'Value': [{'Name': 'Tracks', 'Value': [ref(t) for t in tracks]},
+                                                   {'Name': 'DefaultVariant', 'Value': tracks[0] + 'Nord'}]}
+        names = ['DT_TracksLocations', 'CoteOpale', 'Tracks', 'Table', 'Row']
+        stock = table([row('Wales', 'W')], names + ['Wales', 'W'])
+        a = table([loc('FrencqWidehem')], names + ['FrencqWidehem', 'FrencqWidehemNord'])
+        b = table([loc('CamiersLongvilliersV2')], names + ['CamiersLongvilliersV2', 'CamiersLongvilliersV2Nord'])
+        c = table([loc('BernieullesRollez')], names + ['BernieullesRollez', 'BernieullesRollezNord'])
+        merged, _b, _c = sl.merge(stock, [('neyte', a), ('neyte', b), ('neyte', c)])
+        r = sl._rows(merged)[1]
+        tracks = r['Value'][0]['Value']
+        self.assertEqual([t['Value'][1]['Value'] for t in tracks], ['FrencqWidehem', 'CamiersLongvilliersV2', 'BernieullesRollez'])
+        self.assertEqual([t['Name'] for t in tracks], ['0', '1', '2'])
+        self.assertEqual(r['Value'][1]['Value'], 'BernieullesRollezNord')        # (the rest: the later copy's)
+        # (another table: the later copy, as before)
+        other = table([row('X', 'a')], ['DT_Tracks', 'X', 'a'])
+        later = table([row('X', 'b')], ['DT_Tracks', 'X', 'b'])
+        m, _b, _c = sl.merge(table([], ['DT_Tracks']), [('neyte', other), ('neyte', later)])
+        self.assertEqual(sl._rows(m)[0]['Value'][0]['Value'], 'b')
+
+    def test_a_set_made_on_another_build_brings_only_rows_the_game_hasnt(self):
+        # (JAnVi Sim Tech's demo: every row of the game's tables as another build had them)
+        stock = table([row('Wales', 'W')], ['Wales', 'W'])
+        janvi = table([row('Wales', 'Old'), row('Fafe', 'JAnVi')], ['Wales', 'Old', 'Fafe', 'JAnVi'])
+        merged, brought, _c = sl.merge(stock, [('janvi', janvi)])
+        self.assertEqual([(r['Name'], r['Value'][0]['Value']) for r in sl._rows(merged)], [('Wales', 'W'), ('Fafe', 'JAnVi')])
+        self.assertEqual(brought, {'janvi': ['Fafe']})
+
     def test_imports_matter_only_to_a_row_that_refers_to_one(self):
         stock = table([], [], imports=[{'ObjectName': 'ST_Track'}])
         unknown = [{'ObjectName': 'UnknownExport'}]           # (a copy read on its own: another package's import)

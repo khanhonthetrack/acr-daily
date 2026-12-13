@@ -14,6 +14,7 @@ Stage Export Tool or Sando's stage download), from the game's own files and the 
 nothing of any set is changed (their files stay where they are, only read), and it never leaves the PC. A set
 added, taken out or made again makes it stale (signature): it is made again, or taken out when it can't be.
 """
+import copy
 import json
 import os
 import re
@@ -372,6 +373,32 @@ def _imports_used(x):
     return False
 
 
+# sets whose copies of the game's own rows are another build's (JAnVi Sim Tech's demo carries every row of the game's
+# tables as they were when it was made): only the rows the game hasn't are taken from them (13 Dec 2026)
+NEW_ONLY = ('janvi',)
+# a row two copies both bring whose list is put together, not the later one taken: a location's stages (Neyte's three
+# Rallye du Touquet stages each bring Côte d'Opale naming only its own stage: with the last one's, two would be missing)
+UNION = {'DT_TracksLocations': ('Tracks',)}
+
+
+def _union(old, new, prop):
+    """new (a row) with old's entries of its list `prop` that it hasn't, old's first. -> a new row."""
+    def entries(row):
+        return next((p for p in row.get('Value') or [] if p.get('Name') == prop and isinstance(p.get('Value'), list)), None)
+    a, b = entries(old), entries(new)
+    if a is None or b is None:
+        return new
+    key = lambda e: json.dumps(e.get('Value'), sort_keys=True)   # noqa: E731
+    got = [copy.deepcopy(e) for e in a['Value']]
+    have = {key(e) for e in got}
+    got += [copy.deepcopy(e) for e in b['Value'] if key(e) not in have]
+    for i, e in enumerate(got):
+        e['Name'] = str(i)
+    out = copy.deepcopy(new)
+    entries(out)['Value'] = got
+    return out
+
+
 def merge(stock, theirs):
     """The game's table (stock, UaTool's JSON) with the rows each set adds or changes (theirs: [(the set's name, its
     copy)], in the order the game loads them: a later one wins a row both have). A row brought that refers to an
@@ -382,18 +409,23 @@ def merge(stock, theirs):
     base = {r['Name']: r for r in _rows(stock)}
     rows = _rows(stock)
     by, brought, clash = {}, {}, []
+    union = UNION.get(_table_name(stock), ())
     for who, asset in theirs:
         same = _same(asset.get('Imports'), stock.get('Imports'))
         for r in _rows(asset):
             name = r['Name']
             if name in base and _same(r, base[name]):
                 continue                                 # (the game's own row, as it is)
+            if name in base and who in NEW_ONLY:
+                continue                                 # (the game's row as another build had it: the game's stays)
             if not same and _imports_used(r):
                 raise ListError('build', "%s's %s refers to other packages" % (who, _table_name(stock)))
             at = next((i for i, x in enumerate(rows) if x['Name'] == name), None)
             if at is None:
                 rows.append(r)
             else:
+                for prop in union:
+                    r = _union(rows[at], r, prop)
                 if by.get(name, who) != who and not _same(r, rows[at]):
                     clash.append(name)
                 rows[at] = r

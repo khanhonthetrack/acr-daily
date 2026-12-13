@@ -516,6 +516,78 @@ def _rm(path):
         pass
 
 
+# ---------------------------------------------------------------------- 7-Zip archives, containers under a new name
+
+SEVEN_MAGIC = b"7z\xbc\xaf'\x1c"
+
+
+def is_7z(path):
+    """A 7-Zip archive (Seby31's Créquy comes as one), not a zip."""
+    try:
+        with open(path, 'rb') as f:
+            return f.read(6) == SEVEN_MAGIC
+    except OSError:
+        return False
+
+
+def unpack_dir(game):
+    """Where a 7-Zip archive's files are unpacked: on the game's drive (moved into ~mods from there), not in ~mods."""
+    return os.path.join(game, 'acr', 'Content', 'ACRDaily-unpack')
+
+
+def _tar():
+    """Windows' own tar (bsdtar, from Windows 10 1803): it reads 7-Zip archives."""
+    sysroot = os.environ.get('SystemRoot') or r'C:\Windows'
+    p = os.path.join(sysroot, 'System32', 'tar.exe')
+    return p if os.path.isfile(p) else 'tar'
+
+
+def unpack_7z(game, man, archive):
+    """The manifest's files (their `from`) out of a 7-Zip archive into unpack_dir, all in one go (a solid archive
+    read once, not once a file). -> the folder. Raises CommunityError('files')."""
+    d = unpack_dir(game)
+    shutil.rmtree(d, ignore_errors=True)
+    os.makedirs(d, exist_ok=True)
+    want = sorted({f.get('from') or f['name'] for f in man['files']})
+    try:
+        r = subprocess.run([_tar(), '-xf', archive, '-C', d] + want, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+                           stderr=subprocess.STDOUT, creationflags=0x08000000 if os.name == 'nt' else 0, timeout=7200)
+    except (OSError, subprocess.TimeoutExpired) as e:
+        shutil.rmtree(d, ignore_errors=True)
+        raise CommunityError('files', 'could not unpack %s: %s' % (os.path.basename(archive), e))
+    if r.returncode != 0:
+        shutil.rmtree(d, ignore_errors=True)
+        tail = r.stdout.decode('utf-8', 'replace').strip().splitlines()[-1:]
+        raise CommunityError('files', 'could not unpack %s: %s' % (os.path.basename(archive), ' '.join(tail)))
+    return d
+
+
+UTOC_MAGIC = b'-==--==--==--==-'
+CONTAINER_ID_AT = 56                         # (FIoStoreTocHeader: the container's id, after the counts and sizes)
+
+
+def container_id(name):
+    """A container's id for a name of its own: 8 bytes of the SHA-256 of its name (never 0 or all ones)."""
+    stem = re.sub(r'\.(utoc|ucas|pak)$', '', name, flags=re.I).lower()
+    v = int.from_bytes(hashlib.sha256(stem.encode('utf-16-le')).digest()[:8], 'little')
+    return v if v not in (0, (1 << 64) - 1) else 1
+
+
+def rename_container(path, name):
+    """A container put in under another name than its own (a file entry's `renamed`): its .utoc says the id of the
+    name it was made with, and two containers with one id don't both load (Neyte's Frencq - Widehem and Bernieulles -
+    Rollez both bring a CoteOpaleMenu_20_P with their own pictures). Its .utoc gets the id of its new name; its .ucas
+    and .pak are as they were."""
+    if not name.lower().endswith('.utoc'):
+        return
+    with open(path, 'r+b') as f:
+        head = f.read(CONTAINER_ID_AT + 8)
+        if len(head) < CONTAINER_ID_AT + 8 or not head.startswith(UTOC_MAGIC):
+            raise CommunityError('files', '%s is not a container index' % name)
+        f.seek(CONTAINER_ID_AT)
+        f.write(container_id(name).to_bytes(8, 'little'))
+
+
 # ---------------------------------------------------------------------- in and out
 
 def clashes(game, man):
@@ -967,13 +1039,21 @@ def _install(game, man, zip_path, clash, say, tell):
     dest = mods_dir(game)
     os.makedirs(dest, exist_ok=True)
     parts = []                                           # [(.part file, its name)]: taken out and checked
+    seven = None
     try:
-        z = None if built else zipfile.ZipFile(zip_path)
+        # (a 7-Zip archive, Seby31's Créquy: its files unpacked first, all at once, on the game's drive)
+        seven = None if built else (unpack_7z(game, man, zip_path) if is_7z(zip_path) else None)
+        z = None if (built or seven) else zipfile.ZipFile(zip_path)
         try:
             members = {} if z is None else {os.path.basename(i.filename): i for i in z.infolist() if not i.is_dir()}
             paths = {} if z is None else {i.filename.replace('\\', '/'): i for i in z.infolist() if not i.is_dir()}
             for f in man['files']:
-                if z is None:
+                if seven:
+                    p = os.path.join(seven, *_path_parts(f.get('from') or f['name']))
+                    if not os.path.isfile(p):
+                        raise CommunityError('files', '%s is not in the package' % f['name'])
+                    opener = lambda p=p: open(p, 'rb')   # noqa: E731
+                elif z is None:
                     p = os.path.join(built, f['name'])
                     if not os.path.isfile(p):
                         raise CommunityError('files', '%s was not built' % f['name'])
@@ -987,15 +1067,25 @@ def _install(game, man, zip_path, clash, say, tell):
                 h = hashlib.sha256()
                 tmp = os.path.join(dest, f['name'] + '.part')
                 parts.append((tmp, f['name']))
-                with opener() as src, open(tmp, 'wb') as out:
-                    for b in iter(lambda: src.read(CHUNK), b''):
-                        out.write(b)
-                        h.update(b)
-                        copied += len(b)
-                        tell('install', min(1.0, copied / total))
+                if seven:                                # (unpacked on the game's drive: checked there, then moved)
+                    with opener() as src:
+                        for b in iter(lambda: src.read(CHUNK), b''):
+                            h.update(b)
+                            copied += len(b)
+                            tell('install', min(1.0, copied / total))
+                    os.replace(p, tmp)
+                else:
+                    with opener() as src, open(tmp, 'wb') as out:
+                        for b in iter(lambda: src.read(CHUNK), b''):
+                            out.write(b)
+                            h.update(b)
+                            copied += len(b)
+                            tell('install', min(1.0, copied / total))
                 if f.get('sha256') and h.hexdigest() != f['sha256'].lower():     # (a kit's: built here, no sum)
-                    raise CommunityError('files', '%s is damaged in the package' % f['name'] if z is not None
+                    raise CommunityError('files', '%s is damaged in the package' % f['name'] if not built
                                          else '%s did not come out right' % f['name'])
+                if f.get('renamed'):
+                    rename_container(tmp, f['name'])
         finally:
             if z is not None:
                 z.close()
@@ -1005,6 +1095,9 @@ def _install(game, man, zip_path, clash, say, tell):
         if isinstance(e, CommunityError):
             raise
         raise CommunityError('files', str(e))
+    finally:
+        if seven:
+            shutil.rmtree(seven, ignore_errors=True)
     # every file is here and checked: the older version and what is in the way go, the new files in their place
     written = []
     try:

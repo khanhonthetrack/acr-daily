@@ -4,6 +4,7 @@ import hashlib
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -113,6 +114,50 @@ class TestCommunity(Base):
             cm.download(man)
         self.assertEqual(e.exception.kind, 'checksum')
         self.assertFalse(os.path.exists(cm.cache_path(man)))
+
+    def test_a_7zip_archive_and_a_container_under_a_name_of_its_own(self):
+        """Seby31's Créquy comes as a 7-Zip archive (Windows' own tar reads it); Neyte's Bernieulles - Rollez's
+        CoteOpaleMenu_20_P goes in as CoteOpaleMenu_21_P (Frencq - Widehem brings one of that name), its index then
+        with the id of its new name (13 Dec 2026)."""
+        src = os.path.join(self.tmp, 'src')
+        utoc = cm.UTOC_MAGIC + bytes(range(40)) + b'\xcb\xba\x3e\x05\xb2\x93\x16\xb2' + b'rest' * 30
+        files = {'Pack/contenu/Paks/zzz_ACR_Maps_95_P.ucas': b'ucas' * 500, 'Pack/contenu/Paks/zzz_ACR_Maps_95_P.utoc': utoc,
+                 'Pack/menu/CoteOpaleMenu_20_P.utoc': utoc, 'Pack/LISEZMOI.txt': b'readme'}
+        for n, b in files.items():
+            os.makedirs(os.path.dirname(os.path.join(src, n)), exist_ok=True)
+            with open(os.path.join(src, n), 'wb') as f:
+                f.write(b)
+        arc = os.path.join(self.tmp, 'Pack.7z')
+        r = subprocess.run([cm._tar(), '--format', '7zip', '-cf', arc, '-C', src, 'Pack'], capture_output=True)
+        if r.returncode != 0 or not cm.is_7z(arc):
+            self.skipTest('no tar that writes 7-Zip here')
+        with open(arc, 'rb') as f:
+            ab = f.read()
+        man = {'id': 'seby31-crequy', 'version': '3', 'acrBuild': '25170642',
+               'zip': {'name': 'Pack.7z', 'size': len(ab), 'sha256': sha(ab)},
+               'files': [{'name': n.rsplit('/', 1)[1], 'from': n, 'size': len(files[n]), 'sha256': sha(files[n])}
+                         for n in ('Pack/contenu/Paks/zzz_ACR_Maps_95_P.ucas', 'Pack/contenu/Paks/zzz_ACR_Maps_95_P.utoc')]
+               + [{'name': 'CoteOpaleMenu_21_P.utoc', 'from': 'Pack/menu/CoteOpaleMenu_20_P.utoc', 'size': len(utoc),
+                   'sha256': sha(utoc), 'renamed': True}]}
+        cm.install(self.game, man, arc)
+        self.assertEqual(self.mods(), sorted(['zzz_ACR_Maps_95_P.ucas', 'zzz_ACR_Maps_95_P.utoc', 'CoteOpaleMenu_21_P.utoc',
+                                              cm.INSTALLED]))
+        with open(os.path.join(cm.mods_dir(self.game), 'zzz_ACR_Maps_95_P.utoc'), 'rb') as f:
+            self.assertEqual(f.read(), utoc)                   # (as it was)
+        with open(os.path.join(cm.mods_dir(self.game), 'CoteOpaleMenu_21_P.utoc'), 'rb') as f:
+            got = f.read()
+        self.assertEqual(int.from_bytes(got[56:64], 'little'), cm.container_id('CoteOpaleMenu_21_P.utoc'))
+        self.assertNotEqual(got[56:64], utoc[56:64])
+        self.assertEqual(got[:56] + got[64:], utoc[:56] + utoc[64:])   # (only its id)
+        self.assertFalse(os.path.exists(cm.unpack_dir(self.game)), 'nothing left unpacked')
+        # a file of the archive damaged: refused, nothing in the game
+        cm.uninstall(self.game, 'seby31-crequy')
+        man['files'][0]['sha256'] = '0' * 64
+        with self.assertRaises(cm.CommunityError) as e:
+            cm.install(self.game, man, arc)
+        self.assertEqual(e.exception.kind, 'files')
+        self.assertEqual(self.mods(), [])
+        self.assertFalse(os.path.exists(cm.unpack_dir(self.game)))
 
     def test_a_damaged_download_is_refused(self):
         man = cm.manifest(self.item)

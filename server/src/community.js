@@ -356,6 +356,238 @@ const PALAHI_TOSSA = {
   },
 };
 
+// Stages from overtake.gg (the user, 13 Dec 2026: "in Downloads there are downloaded community stages. Integrate them in
+// game like prior stages. Give appropriate credit and links to the authors"). overtake.gg gives a download only to a
+// signed-in member, so the player downloads each zip on its page (`page`, no `url`) and the app finds it in their
+// downloads by its size and SHA-256 (community.py find_page_download), takes its containers into ~mods, each checked, and
+// adds their stages to the one stage list (stagelist.py). Nothing of theirs is hosted here. Free Practice (no Rally
+// Weekend calendars of theirs); not in the events yet.
+const OVERTAKE = 'https://www.overtake.gg/downloads/';
+const UNOFFICIAL = 'Unofficial mod, not affiliated with Kunos Simulazioni, Supernova Games Studios or 505 Games.';
+
+// Neyte's Rallye du Touquet stages (Pas-de-Calais, France): each zip carries its stage, its stage list and its menu
+// pictures (CoteOpaleMenu_<n>_P). Frencq - Widehem's and Bernieulles - Rollez's menus have one name, CoteOpaleMenu_20_P:
+// Bernieulles - Rollez's goes in as CoteOpaleMenu_21_P (`renamed`: its index then says the id of that name), so both
+// load. Each brings the location Côte d'Opale naming only its own stage: the app's stage list puts them together.
+const NEYTE_CREDITS = 'By Neyte (overtake.gg), downloaded from his page. Elevation, buildings and vegetation: IGN '
+  + '(LiDAR HD, RGE ALTI, BD ORTHO), Licence Ouverte Etalab 2.0; roads and tracks (c) OpenStreetMap contributors (ODbL). '
+  + 'Objects, materials, plants and sounds are the game\'s own, from your copy of it.';
+const NEYTE_TERMS = 'Free to share; no resale and no reuse of the files without Neyte\'s permission. Downloaded only '
+  + 'from his overtake.gg page, never hosted here. ' + UNOFFICIAL;
+const neyte = (id, name, km, about, slug, zip, size, sha256, stageId, files) => ({
+  id: `neyte-${id}`,
+  kind: 'track',
+  minApp: '0.2.15',                            // (the first app that puts Côte d'Opale's stages together and knows the set)
+  name,
+  subtitle: `Neyte · ${km} km · tarmac · France · Rallye du Touquet`,
+  description: `${about} In the game it is under Côte d'Opale (Rallye du Touquet), in Free Practice. INSTALL opens its `
+    + 'overtake.gg page: download it there (a free account), and the app finds it in your downloads and puts it in your '
+    + 'game, beside the other stages.',
+  author: 'Neyte',
+  location: 'Côte d\'Opale',
+  surface: 'Tarmac',
+  stages: [{ stageId, name }],
+  photo: 'community',
+  group: 'neyte',
+  tool: 'ACR Daily',
+  terms: NEYTE_TERMS,
+  credits: NEYTE_CREDITS,
+  support: { name: 'Ko-fi', url: 'https://ko-fi.com/neyte' },
+  page: OVERTAKE + slug,
+  package: {
+    version: zip.match(/_v([\d.]+)_/)[1], acrBuild: '26756580',
+    zip: { name: zip, size, sha256, page: OVERTAKE + slug },
+    files,
+    tools: STAGE_EXPORTER.base.download,       // (Sando's tools, unless on the PC already: the one stage list is made with them)
+  },
+});
+const NEYTE_ITEMS = [
+  neyte('frencq-widehem', 'Frencq - Widehem', '12.7', 'Narrow, bumpy back roads of the Pas-de-Calais from under the A16 '
+    + 'bridge, through Rosamel and Frencq, up to Widehem: potholes, cracks and patches, two bale chicanes, full pace notes.',
+  'frencq-widehem-rallye-du-touquet-france.89737/', 'Frencq-Widehem_v0.3_Neyte.zip', 361998126,
+  '6864bcda0f4bf4c2cef3cce83862c63bbe81b31da9d33b4da54b07342c6cb769', 'FrencqWidehemNord', [
+        { name: 'CoteOpaleMenu_20_P.pak', from: 'Frencq-Widehem/~mods/Frencq-Widehem/CoteOpaleMenu_20_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'CoteOpaleMenu_20_P.ucas', from: 'Frencq-Widehem/~mods/Frencq-Widehem/CoteOpaleMenu_20_P.ucas', size: 18938744, sha256: '0d3e8ad361b53ebbd6735633e78735f543345c5e27f3c629ccdd4bbdfbbf1103' },
+        { name: 'CoteOpaleMenu_20_P.utoc', from: 'Frencq-Widehem/~mods/Frencq-Widehem/CoteOpaleMenu_20_P.utoc', size: 5605, sha256: '72bcd8b03d69e711d9289c1b72871fbe62aeae4d6675292cc93acd5d4cb966bb' },
+        { name: 'FrencqWidehemTables_15_P.pak', from: 'Frencq-Widehem/~mods/Frencq-Widehem/FrencqWidehemTables_15_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'FrencqWidehemTables_15_P.ucas', from: 'Frencq-Widehem/~mods/Frencq-Widehem/FrencqWidehemTables_15_P.ucas', size: 70996, sha256: '94cf242b1a3419f6c7744314510bdcc388af57f58b2e1f104b146396d1bb123b' },
+        { name: 'FrencqWidehemTables_15_P.utoc', from: 'Frencq-Widehem/~mods/Frencq-Widehem/FrencqWidehemTables_15_P.utoc', size: 969, sha256: '913cee72e62ba47c2d869313463259e9cc2599d3722401f59b4ce57d63d51a24' },
+        { name: 'frencqwidehem_P.pak', from: 'Frencq-Widehem/~mods/Frencq-Widehem/frencqwidehem_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'frencqwidehem_P.ucas', from: 'Frencq-Widehem/~mods/Frencq-Widehem/frencqwidehem_P.ucas', size: 1281382423, sha256: '67c1d3b4e32bc29e17413654d7c622d0b9ba8ae853ffcfcb3ea416686cdcb3aa' },
+        { name: 'frencqwidehem_P.utoc', from: 'Frencq-Widehem/~mods/Frencq-Widehem/frencqwidehem_P.utoc', size: 268255, sha256: '98eede0dc5759878e12122eebef8f946b8183cdbdd8f24a9e54baf0426498dea' },
+  ]),
+  neyte('camiers-longvilliers', 'Camiers - Longvilliers', '12.3', 'Country roads of the Opal Coast between Camiers and '
+    + 'Longvilliers.', 'camiers-longvilliers-rallye-du-touquet-france.89672/', 'Camiers-Longvilliers_v0.1_Neyte.zip',
+  335689464, 'cdfe3987d56c1f82ed87bcf005ef9d5539ca823fe7c94df31f77c013e2beb5f9', 'CamiersLongvilliersV2Nord', [
+        { name: 'CamiersLongvilliersV2Tables_13_P.pak', from: 'Camiers-Longvilliers/~mods/Camiers-Longvilliers/CamiersLongvilliersV2Tables_13_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'CamiersLongvilliersV2Tables_13_P.ucas', from: 'Camiers-Longvilliers/~mods/Camiers-Longvilliers/CamiersLongvilliersV2Tables_13_P.ucas', size: 70558, sha256: '50b4a91a9b445f8cf5b679df9bc8b8a1e1cc0e8330a5d5669156a871ac83eb16' },
+        { name: 'CamiersLongvilliersV2Tables_13_P.utoc', from: 'Camiers-Longvilliers/~mods/Camiers-Longvilliers/CamiersLongvilliersV2Tables_13_P.utoc', size: 969, sha256: '9d067095aabc3336a96b073ef553bb0ac0be0e8abd3df40577db5554799c2ea5' },
+        { name: 'CoteOpaleMenu_19_P.pak', from: 'Camiers-Longvilliers/~mods/Camiers-Longvilliers/CoteOpaleMenu_19_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'CoteOpaleMenu_19_P.ucas', from: 'Camiers-Longvilliers/~mods/Camiers-Longvilliers/CoteOpaleMenu_19_P.ucas', size: 18938748, sha256: 'ff45628333a95ad99eab35c6c1ad2593b224bd3415a80c2fbc8f9bfd55472028' },
+        { name: 'CoteOpaleMenu_19_P.utoc', from: 'Camiers-Longvilliers/~mods/Camiers-Longvilliers/CoteOpaleMenu_19_P.utoc', size: 5661, sha256: '0919c36d65496c4a70417cd5b2b374f35472b722d247c8031d842c37176ad416' },
+        { name: 'camierslongvilliersv2_P.pak', from: 'Camiers-Longvilliers/~mods/Camiers-Longvilliers/camierslongvilliersv2_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'camierslongvilliersv2_P.ucas', from: 'Camiers-Longvilliers/~mods/Camiers-Longvilliers/camierslongvilliersv2_P.ucas', size: 1183870547, sha256: 'ecafa77ea009f5521dd977a70ded452d6299adb0ee9a8c4b97277cdd11d47e0e' },
+        { name: 'camierslongvilliersv2_P.utoc', from: 'Camiers-Longvilliers/~mods/Camiers-Longvilliers/camierslongvilliersv2_P.utoc', size: 252684, sha256: 'e516d2cfa0dec60d274e968fd3bec574e7c77544e353f81947ff613de166d128' },
+  ]),
+  neyte('bernieulles-rollez', 'Bernieulles - Rollez', '7.9', 'Country roads of the Opal Coast hinterland between '
+    + 'Bernieulles and Rollez.', 'bernieulles-rollez-rallye-du-touquet-france.89692/', 'Bernieulles-Rollez_v0.1_Neyte.zip',
+  243698098, 'dcfcfc67ca4afaa6a52dce9baf89dc1a52617687438edf459572a449cca69f6b', 'BernieullesRollezNord', [
+        { name: 'BernieullesRollezTables_17_P.pak', from: 'Bernieulles-Rollez/~mods/Bernieulles-Rollez/BernieullesRollezTables_17_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'BernieullesRollezTables_17_P.ucas', from: 'Bernieulles-Rollez/~mods/Bernieulles-Rollez/BernieullesRollezTables_17_P.ucas', size: 71456, sha256: 'bb19751ad9b153eb14ef96e8948ce615158fc8c2f8b5cf29f3f0d66ed9d04508' },
+        { name: 'BernieullesRollezTables_17_P.utoc', from: 'Bernieulles-Rollez/~mods/Bernieulles-Rollez/BernieullesRollezTables_17_P.utoc', size: 969, sha256: 'c444d0694a2c7e7e5805dc51c035bb2c8335d04103efddc54011052df1fd87bd' },
+        { name: 'CoteOpaleMenu_21_P.pak', from: 'Bernieulles-Rollez/~mods/Bernieulles-Rollez/CoteOpaleMenu_20_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'CoteOpaleMenu_21_P.ucas', from: 'Bernieulles-Rollez/~mods/Bernieulles-Rollez/CoteOpaleMenu_20_P.ucas', size: 18939238, sha256: 'c64198a50bfad7f3356ac356c46e43d114e32f569a92635fd8e3c5135b3452a8' },
+        { name: 'CoteOpaleMenu_21_P.utoc', from: 'Bernieulles-Rollez/~mods/Bernieulles-Rollez/CoteOpaleMenu_20_P.utoc', size: 5633, sha256: 'baef835aff0d4395f5e71d35332530f3ecef737ca3cb7b4c2ce580a3a9d787de', renamed: true },
+        { name: 'bernieullesrollez_P.pak', from: 'Bernieulles-Rollez/~mods/Bernieulles-Rollez/bernieullesrollez_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'bernieullesrollez_P.ucas', from: 'Bernieulles-Rollez/~mods/Bernieulles-Rollez/bernieullesrollez_P.ucas', size: 871142537, sha256: '6c89e149e0658379b79bb9d22f6fd4b0e332ffdc03652980e67deb6ef4a09ccd' },
+        { name: 'bernieullesrollez_P.utoc', from: 'Bernieulles-Rollez/~mods/Bernieulles-Rollez/bernieullesrollez_P.utoc', size: 187389, sha256: 'a5353c71544220a18b9865919d1bb3b73fdb4e445b4e1ce77c2ef28fcddb05c7' },
+  ]),
+];
+
+// JAnVi Sim Tech's free demo: the first 1.5 km of each of its stages, in four places (Fafe, Bassacutena, Bessenay,
+// Ouninpohja), under one location of its own. Its stage list carries every row of the game's tables as another build of
+// the game had them: only its own rows are taken (stagelist.NEW_ONLY).
+const JANVI_DEMO = {
+  id: 'janvi-demo',
+  kind: 'track',
+  minApp: '0.2.15',
+  name: 'JAnVi Stages (demo)',
+  subtitle: 'JAnVi Sim Tech · 12 stages of 1.5 km · Portugal, Sardinia, France, Finland · demo',
+  description: 'Rally stages from real places, built from open map and terrain data: Fafe (Portugal), Bassacutena '
+    + '(Sardinia), Bessenay - St-Laurent-de-Chamousset (France) and Ouninpohja with its Yellow House jump (Finland). This '
+    + 'free demo has the first 1.5 km of every stage; the full ones are for its supporters. In the game they are under '
+    + 'JAnVi Stages, in Free Practice. INSTALL opens its overtake.gg page: download it there (a free account), and the '
+    + 'app finds it in your downloads and puts it in your game.',
+  author: 'JAnVi Sim Tech',
+  location: 'JAnVi Stages',
+  surface: 'Gravel',
+  stages: [['FafeFull', 'Fafe'], ['FafeCut1', 'Ruivães – Vila Pouca'], ['FafeCut2', 'Salto da Pedreira'],
+    ['FafeCut3', 'Confurco – Malhadouro'], ['BassacutenaFull', 'Bassacutena'], ['BassacutenaCut1', 'Bassacutena Sud'],
+    ['BassacutenaCut2', 'Bassacutena Nord'], ['BessenayFull', 'Bessenay - St-Laurent de Chamousset'],
+    ['BessenayCut1', 'Bessenay - Montrottier'], ['BessenayCut2', 'Montrottier - St-Laurent de Chamousset'],
+    ['OuninpohjaFull', 'Ouninpohja'], ['OuninpohjaCut1', 'Yellow House Jump']].map(([stageId, name]) => ({ stageId, name })),
+  photo: 'community',
+  group: 'janvi',
+  tool: 'ACR Daily',
+  terms: 'A free demo by JAnVi Sim Tech, downloaded only from its overtake.gg page, never hosted here. ' + UNOFFICIAL,
+  credits: 'By JAnVi Sim Tech (ghenon on overtake.gg), downloaded from its page. Stages after rally-maps.com; map data (c) '
+    + 'OpenStreetMap contributors (ODbL); terrain: IGN LiDAR HD and BD ORTHO (Licence Ouverte 2.0), DGT Portugal (CC BY '
+    + '4.0), INGV TINITALY (CC BY 4.0), National Land Survey of Finland (CC BY 4.0). Made with FModel and UE4SS. The '
+    + 'game\'s own assets, from your copy of it.',
+  support: { name: 'overtake.gg', url: OVERTAKE + 'janvi-acr-stages-bassacutena-sardinia-bessenay-france-ouninpohja-finland.89520/' },
+  page: OVERTAKE + 'janvi-acr-stages-bassacutena-sardinia-bessenay-france-ouninpohja-finland.89520/',
+  package: {
+    version: '1.69', acrBuild: '26756580',
+    zip: { name: 'JAnVi_Demo_v1-69.zip', size: 2032581132, sha256: '0f28f12c61c2af6dde1c25c60d1f981d7ce140e5d795c99a19aecc25021bc87d',
+      page: OVERTAKE + 'janvi-acr-stages-bassacutena-sardinia-bessenay-france-ouninpohja-finland.89520/' },
+    files: [
+        { name: 'zz_janvi_Bassacutena_v1-69_demo_P.pak', from: 'JAnVi_Demo_v1-69/zz_janvi_Bassacutena_v1-69_demo_P.pak', size: 339, sha256: 'ba4b690aaa7766cd415f9efe2457fa8c29c7bcacf611c5d5cdd6404141e53689' },
+        { name: 'zz_janvi_Bassacutena_v1-69_demo_P.ucas', from: 'JAnVi_Demo_v1-69/zz_janvi_Bassacutena_v1-69_demo_P.ucas', size: 518692800, sha256: 'c08347d7436f327441ae8386f489752d689e5ae40e5856cff7cf45c2d65551d8' },
+        { name: 'zz_janvi_Bassacutena_v1-69_demo_P.utoc', from: 'JAnVi_Demo_v1-69/zz_janvi_Bassacutena_v1-69_demo_P.utoc', size: 638731, sha256: '65ecd65771ab83ec88e8bb5e733dd5e5e66582dadcf932a58ba6abe72da58ce6' },
+        { name: 'zz_janvi_Bessenay_v1-69_demo_P.pak', from: 'JAnVi_Demo_v1-69/zz_janvi_Bessenay_v1-69_demo_P.pak', size: 339, sha256: 'a7c8f5d66694a7f5ee5f7aafc4aa64fca336e41c38d4a666f85cc7460fb512e7' },
+        { name: 'zz_janvi_Bessenay_v1-69_demo_P.ucas', from: 'JAnVi_Demo_v1-69/zz_janvi_Bessenay_v1-69_demo_P.ucas', size: 556618416, sha256: '32e8962c201f845ef519f7c63af9cbe92c37b9a2337503f767d30b7684ba8abb' },
+        { name: 'zz_janvi_Bessenay_v1-69_demo_P.utoc', from: 'JAnVi_Demo_v1-69/zz_janvi_Bessenay_v1-69_demo_P.utoc', size: 672247, sha256: 'aba2d0d43c55ad4f1a8138a5f80832b2e55dcc2ce01fccde0e1325f22b21f20a' },
+        { name: 'zz_janvi_Fafe_v1-69_demo_P.pak', from: 'JAnVi_Demo_v1-69/zz_janvi_Fafe_v1-69_demo_P.pak', size: 339, sha256: '80976ca1280e04abeaca138ec4e71773a5a2e53fb55facb08dd67832d59a618d' },
+        { name: 'zz_janvi_Fafe_v1-69_demo_P.ucas', from: 'JAnVi_Demo_v1-69/zz_janvi_Fafe_v1-69_demo_P.ucas', size: 400887792, sha256: 'a42b86fdec4946722373a44be91afc2d03e26704f72daf496db52961fa2911f5' },
+        { name: 'zz_janvi_Fafe_v1-69_demo_P.utoc', from: 'JAnVi_Demo_v1-69/zz_janvi_Fafe_v1-69_demo_P.utoc', size: 497055, sha256: 'bbd116ea608a675b132838c06868336feb5fc9d48f3fab469fae5ada4da71472' },
+        { name: 'zz_janvi_Ouninpohja_v1-69_demo_P.pak', from: 'JAnVi_Demo_v1-69/zz_janvi_Ouninpohja_v1-69_demo_P.pak', size: 339, sha256: 'f281742eb254c3fcdf742e76fc5160463477d5f00d895669ba2441f94477e187' },
+        { name: 'zz_janvi_Ouninpohja_v1-69_demo_P.ucas', from: 'JAnVi_Demo_v1-69/zz_janvi_Ouninpohja_v1-69_demo_P.ucas', size: 564696096, sha256: 'fb49daf4ce91ae68c5b6cec666f699647f79191a840b82cddb971333073cd31e' },
+        { name: 'zz_janvi_Ouninpohja_v1-69_demo_P.utoc', from: 'JAnVi_Demo_v1-69/zz_janvi_Ouninpohja_v1-69_demo_P.utoc', size: 640696, sha256: 'cdac901feb2bbd87be49d331a352f2a80e23f6501f5d0ba00ca23a1c65113e04' },
+        { name: 'zz_janvi_Registration_v1-69_demo_P.pak', from: 'JAnVi_Demo_v1-69/zz_janvi_Registration_v1-69_demo_P.pak', size: 339, sha256: 'ea3412a680cd77d9ee76a97c5a51bf76d0456f62f2b7b249b9d24d51f98807a3' },
+        { name: 'zz_janvi_Registration_v1-69_demo_P.ucas', from: 'JAnVi_Demo_v1-69/zz_janvi_Registration_v1-69_demo_P.ucas', size: 61951856, sha256: '82018471f36e90c10309c419098c65b3cd70ecc76d80e45810deec645b88ad92' },
+        { name: 'zz_janvi_Registration_v1-69_demo_P.utoc', from: 'JAnVi_Demo_v1-69/zz_janvi_Registration_v1-69_demo_P.utoc', size: 28497, sha256: '8bd69267b6cc19e17b7522bfb208004cbf1c00f394fd24de955c9ab0fc0c1eaa' },
+    ],
+    tools: STAGE_EXPORTER.base.download,
+  },
+};
+
+// Seby31's Créquy - St-Michel-sous-Bois (UltraCarMod): JCRR's stage, converted to the game with his permission. A 7-Zip
+// archive (community.py unpacks it with Windows' own tar): its 17 containers go into ~mods; not its own UE4SS nor the
+// small UE4SS mod that switches the lanterns off by day (they stay lit), nor its list merger (the app makes the one list).
+const SEBY31_CREQUY = {
+  id: 'seby31-crequy',
+  kind: 'track',
+  minApp: '0.2.15',
+  name: 'Créquy - St-Michel-sous-Bois',
+  subtitle: 'Seby31 · 15.1 km · tarmac · France · day and night',
+  description: 'JCRR\'s classic tarmac stage, converted to Assetto Corsa Rally: 15 km through Créquy and Embry, street '
+    + 'lights, torches and fireworks at night (set the time between 19:00 and 06:00). In the game it is under Rallye du '
+    + 'Touquet, in Free Practice. INSTALL opens its overtake.gg page: download it there (a free account; 3 GB, about 8 GB '
+    + 'in the game), and the app finds it in your downloads and puts it in your game.',
+  author: 'Seby31',
+  location: 'Rallye du Touquet',
+  surface: 'Tarmac',
+  stages: [{ stageId: 'CrequyFullForward', name: 'Créquy - St-Michel-sous-Bois' }],
+  photo: 'community',
+  group: 'crequy',
+  tool: 'ACR Daily',
+  terms: 'Downloaded only from its overtake.gg page, never hosted here. The lanterns\' day/night switch (a UE4SS mod in '
+    + 'the download) isn\'t installed: they stay lit. ' + UNOFFICIAL,
+  credits: 'By Seby31 (UltraCarMod), after JCRR\'s Créquy stage, converted and shared with his permission. Downloaded from '
+    + 'its overtake.gg page.',
+  support: { name: 'overtake.gg', url: OVERTAKE + 'cr%C3%A9quy-stmichel-sousbois.89695/' },
+  page: OVERTAKE + 'cr%C3%A9quy-stmichel-sousbois.89695/',
+  package: {
+    version: '3', acrBuild: '26756580',
+    zip: { name: 'Crequy_ACR07_v3.7z', size: 3005515981, sha256: '8ee09b7502450e2a443f2a6cf17d9486ace5095ea95f7f3d465f1d970a3c42b7',
+      page: OVERTAKE + 'cr%C3%A9quy-stmichel-sousbois.89695/' },
+    files: [
+        { name: 'zzz_ACR_MapsBottes_98_P.pak', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsBottes_98_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'zzz_ACR_MapsBottes_98_P.ucas', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsBottes_98_P.ucas', size: 372256, sha256: '2d5038ff3a4eb27cf1f2bca20a160a7c73caba2cb0639122e81f8ae1bf6d4d23' },
+        { name: 'zzz_ACR_MapsBottes_98_P.utoc', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsBottes_98_P.utoc', size: 1146, sha256: '07829c7e894d884e98a1098b30076ce7a672a3feb02cff9dd368cfb06d12c2a0' },
+        { name: 'zzz_ACR_MapsCam_97_P.pak', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsCam_97_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'zzz_ACR_MapsCam_97_P.ucas', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsCam_97_P.ucas', size: 4202938, sha256: '1a000d0f05bdbd81d876a0149255834076893b3da78d0a90be40bd767d188aaa' },
+        { name: 'zzz_ACR_MapsCam_97_P.utoc', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsCam_97_P.utoc', size: 1255, sha256: '93b578b6eb4281d0d200ef84b4fa69790204e75e270e6b01829c201de008e35d' },
+        { name: 'zzz_ACR_MapsChargementCrequy_100_P.pak', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsChargementCrequy_100_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'zzz_ACR_MapsChargementCrequy_100_P.ucas', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsChargementCrequy_100_P.ucas', size: 8297591, sha256: '424a3e5db57bf42082940c1b0d39870f414c6b0b426e92c86ead3b654ad071b0' },
+        { name: 'zzz_ACR_MapsChargementCrequy_100_P.utoc', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsChargementCrequy_100_P.utoc', size: 2154, sha256: '000c81944f07759f53ab466608dc2d1a5e0215efa28e5abe8ad9283c6707daa3' },
+        { name: 'zzz_ACR_MapsEolienne_97_P.pak', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsEolienne_97_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'zzz_ACR_MapsEolienne_97_P.ucas', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsEolienne_97_P.ucas', size: 447926, sha256: 'f7693cfa61bddb7065ad25842fc51ebc1f81359363c49418c39ced2acbb4e6fb' },
+        { name: 'zzz_ACR_MapsEolienne_97_P.utoc', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsEolienne_97_P.utoc', size: 1040, sha256: '00af17ba0babc444e5a96d186c9a4f62c70c6985b2e3f8331fed77723a8acd95' },
+        { name: 'zzz_ACR_MapsFeuillage_97_P.pak', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsFeuillage_97_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'zzz_ACR_MapsFeuillage_97_P.ucas', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsFeuillage_97_P.ucas', size: 161423, sha256: '0c8fcd659d8dd79a87cbd491daa74af4a32299f56cb0f3f7226389a2070d32f9' },
+        { name: 'zzz_ACR_MapsFeuillage_97_P.utoc', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsFeuillage_97_P.utoc', size: 2083, sha256: '91c82af424826c024b714e79591d1ad0dbf4ecf7c770f5af8d61ab374a515eb0' },
+        { name: 'zzz_ACR_MapsHaies_98_P.pak', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsHaies_98_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'zzz_ACR_MapsHaies_98_P.ucas', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsHaies_98_P.ucas', size: 12247386, sha256: 'f371b86b65164bad14a1456297f2b9aa9d99742b84e5d9984d9b11466209aa3e' },
+        { name: 'zzz_ACR_MapsHaies_98_P.utoc', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsHaies_98_P.utoc', size: 4680, sha256: '595a7d0548c03d3d950593bb1f20557176eaca4c5ab6c2e3fe3985650d0bbb7d' },
+        { name: 'zzz_ACR_MapsNotes_97_P.pak', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsNotes_97_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'zzz_ACR_MapsNotes_97_P.ucas', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsNotes_97_P.ucas', size: 11436, sha256: '5de2097cf7c7b70ee5fc98522804fd184c59d96ca3756179ffa7f25de52fd837' },
+        { name: 'zzz_ACR_MapsNotes_97_P.utoc', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsNotes_97_P.utoc', size: 487, sha256: 'ee13bee667a6ead003d394cf89574c41d792bcbec94be5d63e4e6b77324688e7' },
+        { name: 'zzz_ACR_MapsParc_97_P.pak', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsParc_97_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'zzz_ACR_MapsParc_97_P.ucas', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsParc_97_P.ucas', size: 4666383, sha256: '451afe6c334d42c5d1ad78d277b5ef194ad0aac17a874eb20a23bcf036a2886b' },
+        { name: 'zzz_ACR_MapsParc_97_P.utoc', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsParc_97_P.utoc', size: 1439, sha256: '24d3241461420b7b867451d80689c7c76a87e20178435e00e30360ee4e67d032' },
+        { name: 'zzz_ACR_MapsPluie_98_P.pak', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsPluie_98_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'zzz_ACR_MapsPluie_98_P.ucas', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsPluie_98_P.ucas', size: 3708889, sha256: 'e84e48f16893137ef5829ca1d7815086df69b2fbbf447501b132b056107fa450' },
+        { name: 'zzz_ACR_MapsPluie_98_P.utoc', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsPluie_98_P.utoc', size: 57108, sha256: '8c391ff76bfdffa62fde3dcbb14f8c3c9e98d2460af9f82d3eb5f868f5f3be36' },
+        { name: 'zzz_ACR_MapsSect_97_P.pak', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsSect_97_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'zzz_ACR_MapsSect_97_P.ucas', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsSect_97_P.ucas', size: 71299667, sha256: '82eb673bc8f35baa520c85ab1aee96842e4bf4ce3515bae00dde0ebcb0b271fa' },
+        { name: 'zzz_ACR_MapsSect_97_P.utoc', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsSect_97_P.utoc', size: 13531, sha256: 'e400b48c82cbb486399ca0e5984b8a81e2398a4feba9955639a39180413ec7af' },
+        { name: 'zzz_ACR_MapsStop_97_P.pak', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsStop_97_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'zzz_ACR_MapsStop_97_P.ucas', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsStop_97_P.ucas', size: 27554, sha256: 'df8367e22a1f5f4059c9c9ffae9d95089bd898413941d17d169fe1ca482744e1' },
+        { name: 'zzz_ACR_MapsStop_97_P.utoc', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsStop_97_P.utoc', size: 592, sha256: '3a92fc8eca7a9002e7668b64f2c86238d447bd8fd021e6d69c50b59b90205c63' },
+        { name: 'zzz_ACR_MapsTablesCrequy_100_P.pak', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsTablesCrequy_100_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'zzz_ACR_MapsTablesCrequy_100_P.ucas', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsTablesCrequy_100_P.ucas', size: 125176, sha256: 'b5df02ecff2fb7410d94c59dab486eb9f78338e85ca4dbd16a9ff4191188c479' },
+        { name: 'zzz_ACR_MapsTablesCrequy_100_P.utoc', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_MapsTablesCrequy_100_P.utoc', size: 1133, sha256: '8287ecaebec680ca532b8a6046fb39834fd5bdf3ca020e291060b39c785528cd' },
+        { name: 'zzz_ACR_Maps_95_P.pak', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_Maps_95_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'zzz_ACR_Maps_95_P.ucas', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_Maps_95_P.ucas', size: 2472371243, sha256: 'a20d119b88f3a286f2a9fe2cde36a39c3a4e6d4a034731e69b3d672a0a7b74e0' },
+        { name: 'zzz_ACR_Maps_95_P.utoc', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_Maps_95_P.utoc', size: 1226993, sha256: '1b27f05ffa6de281e1828139d1e29ab866dc27b31ab15622ea6804257e6de9f6' },
+        { name: 'zzz_ACR_Maps_96_P.pak', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_Maps_96_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'zzz_ACR_Maps_96_P.ucas', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_Maps_96_P.ucas', size: 4069571703, sha256: '6e9e8045f9253c3de6d2cbf8d02a5ca00eafcd3b7d98c9301aea684564839fe6' },
+        { name: 'zzz_ACR_Maps_96_P.utoc', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_Maps_96_P.utoc', size: 1476343, sha256: '90da79c5e17bf8a56a51de89e50998b1c736549d3d0e51e8ae4c0a0c4e69239c' },
+        { name: 'zzz_ACR_Maps_97_P.pak', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_Maps_97_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'zzz_ACR_Maps_97_P.ucas', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_Maps_97_P.ucas', size: 676108702, sha256: '8a0a28a1add931e90f112160b595cc0d906f0b94a445ef18ba2e4bb9640cedbf' },
+        { name: 'zzz_ACR_Maps_97_P.utoc', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_Maps_97_P.utoc', size: 218444, sha256: 'e98c330bd51f68698b78f19dd31474d76482a0d7cf275abbc1e9d9faf4511913' },
+        { name: 'zzz_ACR_Maps_98_P.pak', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_Maps_98_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'zzz_ACR_Maps_98_P.ucas', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_Maps_98_P.ucas', size: 342409655, sha256: '9c80a50a26ad597b4aef66a4525115cccb776a03e0c209abfa70e8b7b39e7815' },
+        { name: 'zzz_ACR_Maps_98_P.utoc', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_Maps_98_P.utoc', size: 64041, sha256: 'c5c7dcf70db064331c8a43a17d7df6f56b9fad53c49739cfcaf0c8bcf3962c84' },
+        { name: 'zzz_ACR_Maps_99_P.pak', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_Maps_99_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'zzz_ACR_Maps_99_P.ucas', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_Maps_99_P.ucas', size: 213275088, sha256: '1e58375fff5bc605bfb5b801701d2ff9e25653897a54b6e59c75bec500f77473' },
+        { name: 'zzz_ACR_Maps_99_P.utoc', from: 'Crequy_ACR07_v3/contenu/Paks/zzz_ACR_Maps_99_P.utoc', size: 67547, sha256: '04051fb04d9f20d1479587809bce34b7c97b668ba894032ca853c3f99bf95a22' },
+    ],
+    tools: STAGE_EXPORTER.base.download,
+  },
+};
+
 export const COMMUNITY = [
   {
     id: 'tracks',
@@ -429,6 +661,9 @@ export const COMMUNITY = [
       },
       ...OXMOD_ITEMS,
       PALAHI_TOSSA,
+      ...NEYTE_ITEMS,
+      SEBY31_CREQUY,
+      JANVI_DEMO,
       SANDO_CHILE_BIOBIO,
       ...WRCG_ITEMS,
     ],

@@ -31,6 +31,11 @@ _EXT = re.compile(r'\.(pak|utoc|ucas)$', re.I)
 GROUPS = {'acrdaily': (('~mods',), ('zz_acrxs_',)), 'lousa': (('~mods',), ('zz_acrxs_lousa_', 'zz_acrxs_s_acrxsptlousa_')),
           'oxmod': (('~mods',), ('zz_acrxs_oxmod_', 'zz_acrxs_s_acrxsthi')),
           'palahi': (('', '~mods'), ('tossasantfeliu',)),
+          # (13 Dec 2026, from overtake.gg: Neyte's Rallye du Touquet stages, each with its own stage list and menu
+          # pictures; JAnVi Sim Tech's demo, one stage list for its four places; Seby31's Créquy, its own names)
+          'neyte': (('~mods',), ('coteopalemenu_', 'frencqwidehem', 'camierslongvilliers', 'bernieullesrollez')),
+          'janvi': (('~mods',), ('zz_janvi_',)),
+          'crequy': (('~mods',), ('zzz_acr_maps',)),
           'wrcg': (('', '~mods'), ('pakchunk99-wrcg',)), 'sando': None}
 _PACENOTE = re.compile(rb'DT_Pacenote([A-Za-z0-9_]{3,60})')
 _STOCK = re.compile(r'^(global|pakchunk\d+(optional)?-windows)\.', re.I)
