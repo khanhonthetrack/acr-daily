@@ -183,8 +183,10 @@ export async function driversApi(req, env, path, url, me, sameOrigin, now, { jso
   const b = await req.json().catch(() => ({})) || {};
   if (path === '/api/me/name') {
     const until = (me.name_set || 0) + NAME.everyDays * 86400000;
-    if (me.name_set && now < until) return err(`one name change a week: the next from ${new Date(until).toISOString().slice(0, 10)}`, 429);
+    const noop = (b.name == null || String(b.name).trim() === '') && !me.custom_name;
+    if (me.name_set && now < until && !noop) return err(`one name change a week: the next from ${new Date(until).toISOString().slice(0, 10)}`, 429);
     if (b.name == null || String(b.name).trim() === '') {           // my Steam name again
+      if (!me.custom_name) return json({ name: me.name, custom: false });   // (it is already: no change, the week's change kept)
       await env.DB.prepare(`UPDATE players SET custom_name = NULL, name_key = NULL, name = COALESCE(steam_name, name), name_set = ?
         WHERE steam_id = ?`).bind(now, me.steam_id).run();
       await namesChanged();

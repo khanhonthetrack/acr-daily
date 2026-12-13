@@ -208,6 +208,11 @@ test('names of one\'s own: unique, not another\'s, once a week; back to Steam\'s
   r = await call(env, 'POST', '/api/me/name', sid(0), { name: '' });
   assert.deepEqual(r.data, { name: 'Driver 0', custom: false });
   assert.equal((await call(env, 'POST', '/api/me/name', sid(1), { name: 'Speedy Ann' })).status, 200, 'free again');
+  // an empty Save with no name of one's own: nothing changes, and the week's change is kept (a bug: it was used up)
+  r = await call(env, 'POST', '/api/me/name', sid(2), { name: '' });
+  assert.deepEqual([r.status, r.data], [200, { name: 'Driver 2', custom: false }]);
+  assert.equal(db.prepare('SELECT name_set FROM players WHERE steam_id = ?').get(sid(2)).name_set, null);
+  assert.equal((await call(env, 'POST', '/api/me/name', sid(2), { name: 'Third Ann' })).status, 200);
 });
 
 test('a flag of one\'s own: from the list or none; the in-game country no longer changes it', async () => {

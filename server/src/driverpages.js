@@ -272,7 +272,7 @@ export function driverPage(sid, env, meta = {}) {
     var soon=me.nextNameChange&&me.nextNameChange>Date.now();
     card.appendChild(el('p','note',F(${tq('{0} to {1} characters, not taken by anyone else.')},${NAME.min},${NAME.max})+' '+(soon?F(${tq('One change a week (next: {0}).')},FDATE(me.nextNameChange)):${tq('One change a week.')})));
     if(soon){sv.disabled=true;rs.disabled=true}
-    sv.onclick=function(){sv.disabled=true;api('/api/me/name',{name:ni.value}).then(function(){msg('em',${tq('Saved.')},true);load();account()},function(e){sv.disabled=false;msg('em',e.message)})};
+    sv.onclick=function(){if(!ni.value.trim()&&!me.customName){msg('em',${tq('Type a name first.')});return}sv.disabled=true;api('/api/me/name',{name:ni.value}).then(function(){msg('em',${tq('Saved.')},true);load();account()},function(e){sv.disabled=false;msg('em',e.message)})};
     rs.onclick=function(){if(!confirm(${tq('Go back to your Steam name? That counts as your change for the week.')}))return;rs.disabled=true;api('/api/me/name',{name:null}).then(function(){load();account()},function(e){rs.disabled=false;msg('em',e.message)})};
     add(card,el('h3',null,${tq('Your picture')}));var av=el('div','avset');card.appendChild(av);var img=el('img');img.alt='';if(d.avatar)img.src=d.avatar;av.appendChild(img);
     var fb=el('span','btn ghost small filebtn',${tq('Upload a picture')});var fi=el('input');fi.type='file';fi.accept='image/png,image/jpeg,image/webp';fb.appendChild(fi);av.appendChild(fb);
