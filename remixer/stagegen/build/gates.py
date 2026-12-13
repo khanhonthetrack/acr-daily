@@ -84,7 +84,7 @@ def timing_stations(fs, ws) -> dict | None:
         except Exception:  # noqa: BLE001 (a package that does not read: no gates in it)
             continue
     rules = learn_rules(pkgs)
-    start, lines, finish, spawn = [], [], [], []
+    start, lines, finish, spawn, gantries = [], [], [], [], []
     for pk in pkgs:
         ex = pk.exports
         for c in decode_components(pk, rules):
@@ -97,6 +97,9 @@ def timing_stations(fs, ws) -> dict | None:
             if "PlayerStart" in owner and d < 300:
                 spawn.append(s)
                 continue
+            if is_gantry(kind) and d <= NEAR_ROUTE_M:
+                gantries.append(s)
+                continue
             if kind not in GATE_KINDS or d > NEAR_ROUTE_M:
                 continue
             if s <= ENDS_M:
@@ -105,7 +108,7 @@ def timing_stations(fs, ws) -> dict | None:
                     lines.append(s)
             if kind == "RaceSector" and s >= L - ENDS_M:
                 finish.append(s)
-    out = {"start": None, "finish": None, "spawn": min(spawn) if spawn else None, "L": L}
+    out = {"start": None, "finish": None, "spawn": min(spawn) if spawn else None, "L": L, "gantries": sorted(gantries)}
     if lines:
         first = min(lines)
         grp = [s for s in start if s <= first + GROUP_M]
@@ -136,6 +139,7 @@ def gate_plan(st: dict | None, piece_ranges, margin=MARGIN_M):
             k = min(1.0, (w1 - w0) / max(line - lo, 1e-6))
             rules.append((lambda s, lo=lo, line=line: lo - 1e-6 <= s <= line + 1e-6,
                           lambda s, line=line, k=k, w1=w1: w1 - (line - s) * k, lo, line))
+    fin_snap = None  # (the finish group's one gantry, away from the line the clock stops at: its source station, new one)
     if st.get("finish") and st["finish"][0] < last_src:
         line, hi = st["finish"]
         # (a short last piece, less than the margin and the run-out: the lines on it all the same, with less road to
@@ -147,6 +151,12 @@ def gate_plan(st: dict | None, piece_ranges, margin=MARGIN_M):
             k2 = min(1.0, (v1 - v0) / max(hi - line, 1e-6))
             rules.append((lambda s, line=line, hi=hi: line - 1e-6 <= s <= hi + 1e-6,
                           lambda s, line=line, k2=k2, v0=v0: v0 + (s - line) * k2, line, hi))
+            # the clock stops at the group's first line; a group whose one gantry stands on a later line (Saverne: lines
+            # at 9180 and 9240 m, its gantry over the second) showed no finish where the clock stopped, the arch 60 m
+            # on (ACR DAILY 13 Dec 2026): that gantry goes over the first line
+            g_in = [g for g in st.get("gantries") or () if line - GANTRY_AT_LINE_M <= g <= hi + GANTRY_AT_LINE_M]
+            if len(g_in) == 1 and abs(g_in[0] - line) > GANTRY_AT_LINE_M:
+                fin_snap = (g_in[0], v0)
     # the splits between (RaceSector, the game's Index 1..n-1 between the start's 0 and the finish's n), none of which
     # the pieces hold: left where they were, kilometres from the new road, the car never crossed them, and the game,
     # which times sector by sector in order, then sometimes took no finish at all (Bollene C14, Saverne N8, Munster
@@ -165,6 +175,8 @@ def gate_plan(st: dict | None, piece_ranges, margin=MARGIN_M):
         return None
 
     def plan(s, kind="RaceSector"):
+        if is_gantry(kind) and fin_snap is not None and abs(s - fin_snap[0]) < 1.5:
+            return float(fin_snap[1])  # (over the line the clock stops at, not a later one)
         if is_gantry(kind):  # a gantry at a moved start or finish line goes with it (the nearest line's place)
             best = None
             for r in rules:

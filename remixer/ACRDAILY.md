@@ -24,6 +24,14 @@ ACR DAILY app (MIT): the app downloads its build and runs it as a command line (
 Checked with the tests (`python -m pytest tests -m "not game"`) only; not yet driven in the game. These should go back
 upstream as pull requests (AGENTS.md).
 
+## 0.4.5-acrd.9 (13 Dec 2026): the finish arch where the clock stops
+
+16. **A finish group's one gantry goes over the line the clock stops at** (`stagegen/build/gates.py`): the game stops
+    the clock at the group's first line. Saverne's finish has lines at 9180 and 9240 m and its one gantry over the
+    second, so on a test the arch stood 60 m after the finish. When a moved finish group has exactly one gantry and it
+    is not over the first line, it goes there. Groups with a gantry over the first line (Elatia, Bollene, Munster,
+    Vargasen, Fredriksberg, Hafren South) and mesh gantries are as before. Saverne C7: the arch at 814 m, the line.
+
 ## 0.4.5-acrd.8 (13 Dec 2026): no parked cars at a moved finish
 
 15. **The stop control's cars and marshals go from a moved finish** (`stagegen/build/gates.py` `stop_clear_lateral`,

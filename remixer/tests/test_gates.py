@@ -84,3 +84,22 @@ def test_the_stop_controls_cars_and_marshals_near_a_moved_finish():
     for kind in ("BC_GantryGreece_C", "RaceSector", "BC_JunctionDirectionSign_C", "StaticMeshActor", "BC_BushA_C",
                  "BC_PostRaceCamera_C", "SuvA"):
         assert stop_clear_lateral(kind) is None, kind
+
+
+def test_a_finish_groups_one_gantry_over_the_line_the_clock_stops_at():
+    # (Saverne, 13 Dec 2026: finish lines at 9180 and 9240 m, its one gantry over the second; the clock stops at the
+    # first: the arch stood 60 m after the finish)
+    st = {"start": (36.0, 262.0), "finish": (9180.3, 9240.3), "spawn": None, "L": 9504.3, "gantries": [9240.3]}
+    ranges = [(0.0, 284.0), (284.0, 804.0), (804.0, 1106.0)]
+    f = gate_plan(st, ranges)
+    assert f(9180.3) == pytest.approx(814.0)
+    assert f(9240.3, "BC_GantryAlsace_C") == pytest.approx(814.0)  # over the first line
+    assert f(9240.3) == pytest.approx(874.0)  # the second line itself where it was put
+    # a gantry already over the first line (Elatia: +2 m, its stop control's at +112): each goes with its line
+    st2 = dict(st, finish=(11832.0, 11946.0), L=12200.0, gantries=[11834.0, 11944.0])
+    f2 = gate_plan(st2, [(0.0, 284.0), (284.0, 804.0), (804.0, 1072.0)])
+    assert f2(11834.0, "BC_GantryGreece_C") == pytest.approx(f2(11832.0) + 2.0)
+    assert f2(11944.0, "BC_GantryGreece_C") > f2(11834.0, "BC_GantryGreece_C") + 50
+    # no gantry known (Munster's and Bollene's are meshes): as before
+    st3 = dict(st, gantries=[])
+    assert gate_plan(st3, ranges)(9240.3, "StaticMeshActor (Gantry)") == pytest.approx(874.0)
