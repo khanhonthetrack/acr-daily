@@ -321,10 +321,13 @@ def build_tables(fs, stages: list[dict]) -> tuple[dict, list[str]]:
     """Menu rows for several generated stages ({level, name, display}) on
     top of the tables in `fs` (which should include other mods, e.g. WRCG,
     but not stagegen containers). Returns ({table path: package bytes}, notes)."""
-    tabs = {p: Table(Package(fs.read(p))) for p in (T_LEVELS, T_TRACKS, T_VARIANTS, T_LOCATIONS, T_TEXTURES)}
-    notes = []
+    tabs, used, notes = {}, {}, []
+    for p in (T_LEVELS, T_TRACKS, T_VARIANTS, T_LOCATIONS, T_TEXTURES):
+        used[p], data, n_ = top_readable(fs, p)
+        tabs[p] = Table(Package(data))
+        notes += n_
     for p, t in tabs.items():
-        notes += _merge_mods(fs, p, t)
+        notes += _merge_mods(fs, p, t, used[p])
     for s in stages:
         notes += _add_stage(
             tabs[T_LEVELS],
@@ -341,7 +344,26 @@ def build_tables(fs, stages: list[dict]) -> tuple[dict, list[str]]:
     return {p: t.build() for p, t in tabs.items()}, notes
 
 
-def _merge_mods(fs, path: str, t: Table) -> list[str]:
+def top_readable(fs, path: str):
+    """The copy of a table the game would use (the last loaded) if it can be read, else the last one that can: a mod's
+    versioned copy (JAnVi Sim Tech's stages, zen.VersionedPackage) is left out, its rows with it (ACR DAILY 13 Dec
+    2026: with JAnVi in the game every REMIX and licence stage failed). -> (container, package bytes, notes)."""
+    import os
+
+    from ..extract.zen import is_versioned
+
+    versions = [c for c in fs.containers if path in c.files]
+    notes = []
+    for c in reversed(versions):
+        data = c.read(path)
+        if not is_versioned(data):
+            return c, data, notes
+        table = path.rsplit("/", 1)[-1].removesuffix(".uasset")
+        notes.append(f"{table} of {os.path.basename(c.utoc)} not read (a versioned package): its rows left out")
+    raise ValueError(f"{path}: no copy that can be read")
+
+
+def _merge_mods(fs, path: str, t: Table, winner=None) -> list[str]:
     """Bring into `t` (the version of a table the game would use: the last loaded) what every
     other mod's version adds: rows it has and `t` lacks, and row handles it appends to an array
     of a row both have (e.g. a stage added to a location's Tracks). Without this, of several mods
@@ -357,7 +379,7 @@ def _merge_mods(fs, path: str, t: Table) -> list[str]:
     common = len(Table(Package(base[-1].read(path))).names)
     notes = []
     table = path.rsplit("/", 1)[-1].removesuffix(".uasset")
-    winner = fs.index[path][0]
+    winner = winner or fs.index[path][0]
     for c in reversed(mods):  # the most important first
         if c is winner:
             continue
@@ -628,7 +650,8 @@ def write_tables_container(paks_dir: str) -> list[str]:
     cid = name_hash(TABLES_PAK)
     chunks, entries, headers = [], {}, {}
     for path, data in tbl.items():
-        c, i = fs.index[path]
+        c = top_readable(fs, path)[0]  # (the copy the rows were read from, not a versioned one: its header too)
+        i = c.files[path]
         if id(c) not in headers:
             h_i = next(k for k, x in enumerate(c.chunk_ids) if x[11] == 6)
             headers[id(c)] = CH.parse(c.read_entry(h_i))

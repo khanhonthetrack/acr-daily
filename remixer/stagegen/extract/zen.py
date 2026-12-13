@@ -46,6 +46,18 @@ def read_name_batch(d: bytes, p: int) -> tuple[list[str], int]:
     return names, p
 
 
+class VersionedPackage(NotImplementedError, ValueError):
+    """A package cooked with its versions (and its properties tagged): not read here. A ValueError too, so a reader
+    that leaves out a mod's copy it can't read (tables._merge_mods) leaves this one out as well: JAnVi Sim Tech's
+    stages carry versioned copies of the game's stage tables, and with them in the game every REMIX and licence stage
+    failed to build (ACR DAILY 13 Dec 2026)."""
+
+
+def is_versioned(data: bytes) -> bool:
+    """A zen package cooked with its versions (Package raises VersionedPackage on it)."""
+    return len(data) >= 4 and struct.unpack_from("<I", data, 0)[0] != 0
+
+
 class Package:
     def __init__(self, data: bytes):
         self.d = d = data
@@ -68,7 +80,7 @@ class Package:
         ) = struct.unpack_from("<IIIIIIiiiiiiiii", d, 0)
         p = 15 * 4  # UE 5.5+ summary includes cell import/export map offsets
         if has_ver:
-            raise NotImplementedError("versioned zen package")
+            raise VersionedPackage("versioned zen package")
         self.names, p = read_name_batch(d, p)
         self.name = self.names[name_idx] if name_idx < len(self.names) else "?"
         n_imp = (self.export_map_off - self.import_map_off) // 8

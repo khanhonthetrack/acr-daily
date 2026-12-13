@@ -24,6 +24,17 @@ ACR DAILY app (MIT): the app downloads its build and runs it as a command line (
 Checked with the tests (`python -m pytest tests -m "not game"`) only; not yet driven in the game. These should go back
 upstream as pull requests (AGENTS.md).
 
+## 0.4.5-acrd.11 (13 Dec 2026): a mod's versioned packages left out, not a failed build
+
+18. **Versioned packages are left out** (`stagegen/extract/zen.py` `VersionedPackage`, `stagegen/build/tables.py`
+    `top_readable`): JAnVi Sim Tech's stages (overtake.gg) carry versioned copies of the game's stage tables (their
+    properties tagged, which this reader doesn't read). With them in the game every REMIX and licence stage failed to
+    build ("versioned zen package") and the `tables` command too. Now a mod's copy that can't be read is noted and its
+    rows left out, and when the copy the game would load is one, the last readable copy is used instead (the merge
+    and the menu-table container's header alike). Checked on a copy of the game's Paks with JAnVi's demo in: a stage
+    builds and installs, `tables` writes with ACR DAILY's own stage list over JAnVi's copy and without it. (JAnVi's
+    stages reach the menu through ACR DAILY's stage list, which reads them with Sando's tools.)
+
 ## 0.4.5-acrd.10 (13 Dec 2026): Saverne's finish arch, found by its class
 
 17. **A gantry is known by its class too** (`stagegen/build/gates.py` `kind_with_class`): an actor's kind was read
