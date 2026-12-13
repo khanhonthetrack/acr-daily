@@ -548,7 +548,7 @@ CREATE TABLE IF NOT EXISTS daily_done (
   date    TEXT NOT NULL,
   slot    INTEGER NOT NULL,
   rated   INTEGER NOT NULL,               -- 1: it changed the ratings (from RATING_FROM)
-  splits  INTEGER,                        -- how many splits it was rated in (from SPLITS_FROM; NULL: not split, 0074)
+  splits  INTEGER,                        -- how many splits it was rated in (splits, 12 Dec 2026 only; now unused, 0074)
   created INTEGER NOT NULL,
   PRIMARY KEY (date, slot)
 );
