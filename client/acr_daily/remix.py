@@ -79,6 +79,11 @@ VERSIONS = {
                              'stagegen-backend.exe',
                      'size': 58245374, 'sha256': '9aebe3e16231b4a53c3a9e83278356726f57526618cb7b440313cd22a959587b',
                      'bare': True},
+    # (13 Dec 2026: no parked cars and marshals at a moved finish, ACRDAILY.md 15: Elatia's stop control on the road)
+    '0.4.5-acrd.8': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.8/'
+                             'stagegen-backend.exe',
+                     'size': 58246085, 'sha256': '4eeb94055307c02d08bc874c182bb232c9fe55776bbd76553bddadc56a19f07d',
+                     'bare': True},
 }
 # What puts a made stage into the game and takes it out (install / uninstall: the stage's files copied, the game's stage
 # tables merged with every set's), whatever version made it: putting it in makes nothing, so the stage stays the same,

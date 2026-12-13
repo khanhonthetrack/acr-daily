@@ -66,10 +66,11 @@ export const LC = {
   // (acrd.5: the splits on the generated road too: some tests took no finish)
   // (acrd.6: the generated stages' ground: no floating plants and rocks, no grass over the road)
   // (acrd.7: a forest around the generated road, and the start and finish gantries over their lines)
-  build: '0.4.5-acrd.7',
+  // (acrd.8: no parked cars or marshals on the road at a moved finish, Elatia's stop control)
+  build: '0.4.5-acrd.8',
   // the builds before it an app may know instead, newest first: the newest one an app can fetch makes its tests
-  // (0.2.13 knows acrd.5, not acrd.6: it keeps making them with acrd.5, not acrd.1)
-  older: ['0.4.5-acrd.6', '0.4.5-acrd.5'],
+  // (0.2.13 knows acrd.5, not acrd.6: it keeps making them with acrd.5, not acrd.1; 0.2.14 knows acrd.7)
+  older: ['0.4.5-acrd.7', '0.4.5-acrd.6', '0.4.5-acrd.5'],
   // the licences not open yet, whatever a driver has earned (the user, 11 Dec 2026: "For licence just keep rookie open
   // (others are coming soon), at least for now"): shown as coming soon, without their tests, and not driven
   // (12 Dec 2026, the user: "lets make only rookie stages public", for 0.2.13: the four after it closed again)
