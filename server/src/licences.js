@@ -26,10 +26,9 @@
 // Medals: each test's time (t.gold) is the model's for a quick driver on the section (worked out from the notes: each
 // corner's radius, the surface's grip, the car's top speed, a flying start); timed start to finish, it has LC.launchMs
 // for the standing start and the LC.lineM between the lines and the section added (stageMs: an estimate, to tune on
-// real runs); gold is 5 % under that, silver 4 % over it,
-// bronze 25 % over it (the user, 11 Dec 2026: "make gold and silver a bit more challenging, bronze can be simple (needed
-// to get a license anyway)"; the first real runs beat that time by up to 13 %; until then gold was the time itself,
-// silver + 10 %, bronze + 25 %, which bronze keeps, so no licence earned is lost). A licence is
+// real runs, LC.tune once they came); gold is 4 % over that, silver 14 % over it, bronze 38 % over it (14 Dec 2026:
+// LC.gold; before, gold 5 % under, silver 4 % over, bronze 25 % over: the user, 11 Dec 2026, "make gold and silver a
+// bit more challenging, bronze can be simple (needed to get a license anyway)", on section times). A licence is
 // earned with a medal, bronze or better, on every one of its tests: the next one opens then, and CAREER takes it (the
 // Rookie licence to start a career, each tier's to race in it). Gold on every test is the licence in gold, a bonus (the
 // user, 7 Dec 2026: "rookies should also get a licence"; Rookie: "bronze on all 15").
@@ -100,9 +99,18 @@ export const LC = {
   // available"): the public 0.2.13 and 0.2.14 and the website still see Rookie only. Empty: LC.soon for every app.
   // (13 Dec 2026, releasing 0.2.15, the user: Rookie only for it: Club to World not driven on the new timing yet)
   openApp: '0.2.16',
-  gold: 0.95,                   // each medal's time: the test's time (t.gold, the model's) times this
-  silver: 1.04,
-  bronze: 1.25,
+  // each medal's time: the test's time start to finish (stageMs) times this. 14 Dec 2026, the first real runs timed
+  // start to finish (the user: "you can see my performance in r1-r3. this level should be around gold. Your gold times
+  // are a bit hardcore"): fitted over every driver's best on R1-R5, a good club driver (the user: 7th of 14 on R1) is
+  // 1.02 times stageMs; gold at 0.95 asked for the first two of the field only. Before: gold 0.95, silver 1.04,
+  // bronze 1.25 (made easier only: no medal or licence earned is lost).
+  gold: 1.04,
+  silver: 1.14,
+  bronze: 1.38,
+  // the model against real runs, test by test (the same fit: each test's time over every driver who drove it, against
+  // their other tests; shrunk where few drove it): R1's 200 m straight is quicker than the model has it, the Mini's
+  // and the Fulvia's standing starts slower. Tests not here: 1.
+  tune: { 'rookie-01': 0.95, 'rookie-02': 1.01, 'rookie-03': 1.03, 'rookie-04': 1.03 },
 };
 export const MEDALS = ['gold', 'silver', 'bronze'];
 
@@ -485,6 +493,7 @@ export function testOf(id, soon = LC.soon) {
   return t ? { licence: lic, test: t } : null;
 }
 export const testId = (lic, t) => `${lic.id}-${String(t.n).padStart(2, '0')}`;
+for (const lic of LICENCES) for (const t of lic.tests) t.tune = LC.tune[testId(lic, t)] || 1;
 export const isLcId = (cid) => /^lc:[a-z]+-\d{2}$/.test(String(cid || ''));
 
 /** FNV-1a 32-bit of the text (UTF-8), upper-case hex: the remixer's _fnv_tag. */
@@ -505,8 +514,8 @@ export function stageNames(t) {
 }
 
 /** The model's time start line to finish line (ms): the section's (t.gold, a flying start) with the standing start
- *  and the road between the lines and the section at its average speed. */
-export const stageMs = (t) => t.gold + LC.launchMs + (t.m ? Math.round(LC.lineM * t.gold / t.m) : 0);
+ *  and the road between the lines and the section at its average speed; times the test's tune (LC.tune: real runs). */
+export const stageMs = (t) => Math.round((t.gold + LC.launchMs + (t.m ? Math.round(LC.lineM * t.gold / t.m) : 0)) * (t.tune || 1));
 
 /** Its medal times (ms start to finish, to 0.1 s): {gold, silver, bronze}. */
 export function medalTimes(t) {
