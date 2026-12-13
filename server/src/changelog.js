@@ -89,6 +89,7 @@ export const CHANGELOG = [
       FIX(N_("The game stuck on its loading screen after the Rookie tests went in with 0.2.13: the app writes the game's stage list again.")),
       NEW(N_("COMMUNITY › TRACKS: JAnVi Stages (demo), twelve stages in Portugal, Sardinia, France and Finland.")),
       FIX(N_("REMIX and licence stages are made with JAnVi's stages in the game.")),
+      FIX(N_("REMIX: the clock stops at the finish line (on the 12 Dec day it ran on to the end of the road).")),
     ],
   },
   {

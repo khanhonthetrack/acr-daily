@@ -90,11 +90,14 @@ export const remixerOf = (env) => (env && REMIXER_RE.test(String(env.HC_REMIXER 
  *  walls, props without collision, gaps at the joins) for an app that can fetch it (it lists the versions it knows in
  *  X-ACR-Remixers). An older app keeps the day's: the same numbers, made as before. */
 export function remixerFor(env, date, p, req) {
-  const next = String((env && env.HC_REMIXER_NEXT) || '');
+  // (HC_REMIXER_NEXT may name several, newest first: the newest one the app can fetch. 13 Dec 2026: acrd.12, whose
+  // remixed stages take their splits in order (the 12 Dec day's clock ran on past its finish), for the apps that have
+  // it, acrd.1 still for the others)
+  const nexts = String((env && env.HC_REMIXER_NEXT) || '').split(',').map((x) => x.trim()).filter((x) => REMIXER_RE.test(x));
   const from = env && isDate(env.HC_REMIXER_NEXT_FROM) ? env.HC_REMIXER_NEXT_FROM : null;
-  if (!REMIXER_RE.test(next) || !from || date < from) return p.remixer;
+  if (!nexts.length || !from || date < from) return p.remixer;
   const known = String((req && req.headers && req.headers.get('X-ACR-Remixers')) || '').split(',').map((x) => x.trim());
-  return known.includes(next) ? next : p.remixer;
+  return nexts.find((v) => known.includes(v)) || p.remixer;
 }
 
 /** 'hc:2026-12-02' -> {date}, else null. */

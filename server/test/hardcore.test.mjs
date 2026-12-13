@@ -288,4 +288,9 @@ test('the next remixer (ACR DAILY\'s own build) from its day, for apps that can 
   assert.equal(remixerFor(env, '2026-12-12', p, req(null)), '0.4.3');
   assert.equal(remixerFor({}, '2026-12-12', p, req('0.4.5-acrd.1')), '0.4.3', 'none set');
   assert.equal(remixerFor({ ...env, HC_REMIXER_NEXT: 'bad version' }, '2026-12-12', p, req('bad version')), '0.4.3');
+  // (several, newest first, 13 Dec 2026: acrd.12 for the apps that have it, acrd.1 for the others)
+  const two = { ...env, HC_REMIXER_NEXT: '0.4.5-acrd.12, 0.4.5-acrd.1' };
+  assert.equal(remixerFor(two, '2026-12-14', p, req('0.4.3,0.4.5-acrd.1,0.4.5-acrd.11,0.4.5-acrd.12')), '0.4.5-acrd.12');
+  assert.equal(remixerFor(two, '2026-12-14', p, req('0.4.3,0.4.5-acrd.1,0.4.5-acrd.7')), '0.4.5-acrd.1', 'the 0.2.14 app');
+  assert.equal(remixerFor(two, '2026-12-14', p, req('0.4.3')), '0.4.3');
 });

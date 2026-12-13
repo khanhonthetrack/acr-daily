@@ -454,7 +454,7 @@ const JANVI_DEMO = {
   // stage failed to build. From acrd.11 the remixer leaves them out (its stages reach the remixer's menu tables through
   // the app's own stage list, made with Sando's tools, which read them): only to an app that has acrd.11.)
   minApp: '0.2.15',
-  minRemixer: '0.4.5-acrd.11',
+  minRemixer: '0.4.5-acrd.11',                  // (acrd.12 apps list acrd.11 too: remix.VERSIONS keeps every one)
   name: 'JAnVi Stages (demo)',
   subtitle: 'JAnVi Sim Tech · 12 stages of 1.5 km · Portugal, Sardinia, France, Finland · demo',
   description: 'Rally stages from real places, built from open map and terrain data: Fafe (Portugal), Bassacutena '
