@@ -93,11 +93,16 @@ export function remixerFor(env, date, p, req) {
   // (HC_REMIXER_NEXT may name several, newest first: the newest one the app can fetch. 13 Dec 2026: acrd.12, whose
   // remixed stages take their splits in order (the 12 Dec day's clock ran on past its finish), for the apps that have
   // it, acrd.1 still for the others)
-  const nexts = String((env && env.HC_REMIXER_NEXT) || '').split(',').map((x) => x.trim()).filter((x) => REMIXER_RE.test(x));
+  // (an entry may carry its own first day, 'version@YYYY-MM-DD': a newer build starts with a new day, never in the
+  // middle of one. 13 Dec 2026: acrd.14 from the 14 Dec day, acrd.12 kept for the 13th)
+  const nexts = String((env && env.HC_REMIXER_NEXT) || '').split(',').map((x) => x.trim())
+    .map((x) => { const [v, d] = x.split('@'); return { v, d: d && isDate(d) ? d : null, ok: REMIXER_RE.test(v) && (!d || isDate(d)) }; })
+    .filter((x) => x.ok && (!x.d || date >= x.d));
   const from = env && isDate(env.HC_REMIXER_NEXT_FROM) ? env.HC_REMIXER_NEXT_FROM : null;
   if (!nexts.length || !from || date < from) return p.remixer;
   const known = String((req && req.headers && req.headers.get('X-ACR-Remixers')) || '').split(',').map((x) => x.trim());
-  return nexts.find((v) => known.includes(v)) || p.remixer;
+  const hit = nexts.find((x) => known.includes(x.v));
+  return hit ? hit.v : p.remixer;
 }
 
 /** 'hc:2026-12-02' -> {date}, else null. */

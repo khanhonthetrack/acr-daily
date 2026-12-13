@@ -78,15 +78,16 @@ export const CHANGELOG = [
     // since 0.2.14 (test builds 0.2.14.N): Club to World open to test builds (licences.js LC.openApp), all 75 tests
     // autodriven with acrd.8; overtake.gg stages in COMMUNITY (Neyte x3, Seby31's Créquy; JAnVi's demo off). English only:
     // translate at release.
-    version: '0.2.15', date: '2026-12-14', title: N_("All five licences, and new community stages"), photo: 'remix',
+    // (released 13 Dec 2026 with Rookie only: the user kept Club to World closed for it, LC.openApp 0.2.16)
+    version: '0.2.15', date: '2026-12-13', title: N_("Licence tests timed start to finish, and new community stages"), photo: 'remix',
     changes: [
-      NEW(N_("LICENCES: Club, National, Continental and World are open. All 75 tests, each with its start and finish arches.")),
       BETTER(N_("LICENCES: each test is timed from its start line to its finish line, by the game's own clock: no run-up. The leaderboards and medals start again.")),
       NEW(N_("New in COMMUNITY › TRACKS: three Rallye du Touquet stages by Neyte, and Créquy - St-Michel-sous-Bois by Seby31.")),
       BETTER(N_("Community stages from overtake.gg: download them on their page, and the app finds them in your downloads and puts them in your game, beside the others.")),
-      BETTER(N_("BUILD ALL says how far it is while it puts a licence's stages into the game.")),
       BETTER(N_("ACR Remixer keeps itself up to date: a new version is fetched by the app as it needs it, with no app update.")),
       FIX(N_("A community stage you install shows in the game's menu at once, not only after the next REMIX stage.")),
+      FIX(N_("LICENCES: every test ends at its stop control after the finish, with the results and SERVICE PARK (some Greek tests never ended).")),
+      FIX(N_("LICENCES: no more ground over the road at the start of the Greek tests.")),
       FIX(N_("LICENCES: a test's time is sent when the clock stops at its finish line (Rookie 3, 10 and 12 said \"clock frozen away from the finish\").")),
       FIX(N_("The game stuck on its loading screen after the Rookie tests went in with 0.2.13: the app writes the game's stage list again.")),
       NEW(N_("COMMUNITY › TRACKS: JAnVi Stages (demo), twelve stages in Portugal, Sardinia, France and Finland.")),

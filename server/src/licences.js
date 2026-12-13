@@ -79,14 +79,16 @@ export const LC = {
   // (acrd.11: a mod's versioned packages left out: with JAnVi's stages in the game every build failed)
   // (acrd.12: a remixed stage's splits in order; the licence tests' as before, one download with the REMIX daily's)
   // (acrd.13: a licence test's start and finish lines at the ends of its section: timed start to finish)
-  build: '0.4.5-acrd.13',
+  // (acrd.14: the stop control after the moved finish: Elatia's tests never ended, Bollene's ended on the line; the
+  // surrounding ground's coarse LODs kept under the road: on Elatia's start the car drove under a grid of ground)
+  build: '0.4.5-acrd.14',
   // the builds before it an app may know instead, newest first: the newest one an app can fetch makes its tests
   // (0.2.13 knows acrd.5, not acrd.6: it keeps making them with acrd.5, not acrd.1; 0.2.14 knows acrd.7)
-  older: ['0.4.5-acrd.12', '0.4.5-acrd.11', '0.4.5-acrd.10', '0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6',
+  older: ['0.4.5-acrd.13', '0.4.5-acrd.12', '0.4.5-acrd.11', '0.4.5-acrd.10', '0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6',
     '0.4.5-acrd.5'],
   // the builds whose stages are timed start to finish (their lines at the section's ends): only an app making the
   // tests with one of these drives them (stageTimed), the others see them coming soon
-  stageTimed: ['0.4.5-acrd.13'],
+  stageTimed: ['0.4.5-acrd.13', '0.4.5-acrd.14'],
   launchMs: 2500,               // the standing start's cost on the model's flying-start time (an estimate)
   lineM: 20,                    // the start line 10 m before the section, the finish line 10 m after it
   // the licences not open yet, whatever a driver has earned (the user, 11 Dec 2026: "For licence just keep rookie open
@@ -96,7 +98,8 @@ export const LC = {
   // ...except for the test builds (a four-part version: 0.2.13.3...) and the public apps from this version on, making
   // the tests with LC.build or one of LC.older (the user, 13 Dec 2026: "build a TEST BUILD ONLY. All 75 stages should be
   // available"): the public 0.2.13 and 0.2.14 and the website still see Rookie only. Empty: LC.soon for every app.
-  openApp: '0.2.15',
+  // (13 Dec 2026, releasing 0.2.15, the user: Rookie only for it: Club to World not driven on the new timing yet)
+  openApp: '0.2.16',
   gold: 0.95,                   // each medal's time: the test's time (t.gold, the model's) times this
   silver: 1.04,
   bronze: 1.25,

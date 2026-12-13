@@ -109,14 +109,19 @@ VERSIONS = {
                               'stagegen-backend.exe',
                       'size': 58250817, 'sha256': 'eac5fa50bc69f855adb0eed37b65086c9f7793517c9a3fc0f82cb6574132b73e',
                       'bare': True},
+    # (13 Dec 2026: a licence test's stop control after its finish; no ground over the road, ACRDAILY.md 21-22)
+    '0.4.5-acrd.14': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.14/'
+                              'stagegen-backend.exe',
+                      'size': 58255868, 'sha256': 'eb02ae669d48143c39333f7a3f62bc30f38ac342cad22d608ad56d395624d503',
+                      'bare': True},
 }
 # What puts a made stage into the game and takes it out (install / uninstall: the stage's files copied, the game's stage
 # tables merged with every set's), whatever version made it: putting it in makes nothing, so the stage stays the same,
 # and an older version's merge read one of the game's own texture rows as two (12 Dec 2026: "DT_TracksTextures: Serial
 # size mismatch", the game stopped as it started with the fifteen Rookie stages in).
 # (acrd.11, 13 Dec 2026: acrd.7's install failed with JAnVi's stages in the game, their tables versioned: ACRDAILY.md 18;
-# one download with the licences' again; acrd.12's and acrd.13's install is acrd.11's)
-INSTALLER = '0.4.5-acrd.13'
+# one download with the licences' again; acrd.12's, acrd.13's and acrd.14's install is acrd.11's)
+INSTALLER = '0.4.5-acrd.14'
 
 # ---------------------------------------------------------------------- versions the server lists (no app update)
 # The server lists ACR DAILY's remixer builds (server src/remixers.js, GET /api/remixers) with their size and SHA-256:

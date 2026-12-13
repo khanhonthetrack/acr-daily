@@ -3738,5 +3738,8 @@ export default {
  "Type a name first.": "Előbb írj be egy nevet.",
  "Timed from the start line to the finish line; a run with a respawn does not count. A medal on every test earns the licence.": "A rajtvonaltól a célvonalig mérve; az újraéledéses futás nem számít. Minden teszten egy érem megszerzi a licencet.",
  "Update ACR DAILY: the licence tests are timed from the start line to the finish line now.": "Frissítsd az ACR DAILY-t: a licenctesztek mostantól a rajtvonaltól a célvonalig mérnek.",
- "LICENCES: each test is timed from its start line to its finish line, by the game's own clock: no run-up. The leaderboards and medals start again.": "LICENCEK: minden teszt a rajtvonaltól a célvonalig mér, a játék saját órájával: nincs nekifutás. A ranglisták és az érmek újraindulnak."
+ "LICENCES: each test is timed from its start line to its finish line, by the game's own clock: no run-up. The leaderboards and medals start again.": "LICENCEK: minden teszt a rajtvonaltól a célvonalig mér, a játék saját órájával: nincs nekifutás. A ranglisták és az érmek újraindulnak.",
+ "Licence tests timed start to finish, and new community stages": "Licenctesztek rajttól célig mérve, és új közösségi szakaszok",
+ "LICENCES: every test ends at its stop control after the finish, with the results and SERVICE PARK (some Greek tests never ended).": "LICENCEK: minden teszt a cél utáni stop-ellenőrzésnél ér véget, az eredményekkel és a SZERVIZPARKKAL (néhány görög teszt sosem ért véget).",
+ "LICENCES: no more ground over the road at the start of the Greek tests.": "LICENCEK: a görög tesztek rajtjánál már nincs talaj az út fölött."
 };

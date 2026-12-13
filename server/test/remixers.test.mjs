@@ -27,5 +27,6 @@ test('every remixer the server asks for is one an app can learn here', () => {
   for (const v of [LC.build, ...LC.older]) assert.ok(BUILDS[v], `licences: ${v}`);
   const toml = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8');
   const next = (toml.match(/^HC_REMIXER_NEXT\s*=\s*"([^"]*)"/m) || [])[1] || '';
-  for (const v of next.split(',').map((x) => x.trim()).filter(Boolean)) assert.ok(BUILDS[v], `REMIX: ${v}`);
+  // (an entry may carry its first day: 'version@YYYY-MM-DD', hardcore.remixerFor)
+  for (const v of next.split(',').map((x) => x.trim().split('@')[0]).filter(Boolean)) assert.ok(BUILDS[v], `REMIX: ${v}`);
 });

@@ -3101,5 +3101,8 @@
  "A medal on every test, bronze or better, earns the licence; gold on every test, the gold licence. Each test is short, timed from the start line to the finish line, and a run with a respawn does not count.": "每项测试获得一枚奖牌（铜牌或更好）即可取得执照；每项都获得金牌则取得金执照。每项测试都很短，从起点线计时到终点线，重生过的成绩不计入。",
  "Timed from the start line to the finish line; a respawn does not count.": "从起点线计时到终点线；重生不计入。",
  "Timed from the start line to the finish line. Keep it clean: a respawn does not count.": "从起点线计时到终点线。干净地跑：重生不计入。",
- "LICENCES: each test is timed from its start line to its finish line, by the game's own clock: no run-up. The leaderboards and medals start again.": "执照：每项测试由游戏自己的计时器从起点线计时到终点线：没有助跑段。排行榜和奖牌重新开始。"
+ "LICENCES: each test is timed from its start line to its finish line, by the game's own clock: no run-up. The leaderboards and medals start again.": "执照：每项测试由游戏自己的计时器从起点线计时到终点线：没有助跑段。排行榜和奖牌重新开始。",
+ "Licence tests timed start to finish, and new community stages": "执照测试从起点计时到终点，以及新的社区赛段",
+ "LICENCES: every test ends at its stop control after the finish, with the results and SERVICE PARK (some Greek tests never ended).": "执照：每项测试都在终点后的停车检查点结束，并显示成绩和维修区（部分希腊测试从未结束）。",
+ "LICENCES: no more ground over the road at the start of the Greek tests.": "执照：希腊测试起点处不再有地面盖在道路上方。"
 }

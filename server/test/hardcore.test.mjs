@@ -293,4 +293,11 @@ test('the next remixer (ACR DAILY\'s own build) from its day, for apps that can 
   assert.equal(remixerFor(two, '2026-12-14', p, req('0.4.3,0.4.5-acrd.1,0.4.5-acrd.11,0.4.5-acrd.12')), '0.4.5-acrd.12');
   assert.equal(remixerFor(two, '2026-12-14', p, req('0.4.3,0.4.5-acrd.1,0.4.5-acrd.7')), '0.4.5-acrd.1', 'the 0.2.14 app');
   assert.equal(remixerFor(two, '2026-12-14', p, req('0.4.3')), '0.4.3');
+  // (an entry's own first day, 13 Dec 2026: acrd.14 from the 14 Dec day, never in the middle of the 13th's)
+  const dated = { ...env, HC_REMIXER_NEXT: '0.4.5-acrd.14@2026-12-14,0.4.5-acrd.12,0.4.5-acrd.1' };
+  const newApp = req('0.4.3,0.4.5-acrd.1,0.4.5-acrd.12,0.4.5-acrd.13,0.4.5-acrd.14');
+  assert.equal(remixerFor(dated, '2026-12-13', p, newApp), '0.4.5-acrd.12', 'the day under way keeps its build');
+  assert.equal(remixerFor(dated, '2026-12-14', p, newApp), '0.4.5-acrd.14');
+  assert.equal(remixerFor(dated, '2026-12-14', p, req('0.4.3,0.4.5-acrd.1,0.4.5-acrd.12')), '0.4.5-acrd.12');
+  assert.equal(remixerFor({ ...env, HC_REMIXER_NEXT: '0.4.5-acrd.14@not-a-day' }, '2026-12-14', p, newApp), '0.4.3');
 });

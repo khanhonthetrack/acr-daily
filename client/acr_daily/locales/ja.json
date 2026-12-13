@@ -3101,5 +3101,8 @@
  "A medal on every test, bronze or better, earns the licence; gold on every test, the gold licence. Each test is short, timed from the start line to the finish line, and a run with a respawn does not count.": "全テストでメダル（ブロンズ以上）を取るとライセンス獲得、全テストでゴールドならゴールドライセンス。各テストは短く、スタートラインからフィニッシュラインまで計測され、リスポーンした走行はカウントされません。",
  "Timed from the start line to the finish line; a respawn does not count.": "スタートラインからフィニッシュラインまで計測。リスポーンはカウントされません。",
  "Timed from the start line to the finish line. Keep it clean: a respawn does not count.": "スタートラインからフィニッシュラインまで計測。クリーンに走ろう：リスポーンはカウントされません。",
- "LICENCES: each test is timed from its start line to its finish line, by the game's own clock: no run-up. The leaderboards and medals start again.": "ライセンス：各テストはゲーム自身の時計で、スタートラインからフィニッシュラインまで計測されます。助走区間はありません。リーダーボードとメダルはリセットされます。"
+ "LICENCES: each test is timed from its start line to its finish line, by the game's own clock: no run-up. The leaderboards and medals start again.": "ライセンス：各テストはゲーム自身の時計で、スタートラインからフィニッシュラインまで計測されます。助走区間はありません。リーダーボードとメダルはリセットされます。",
+ "Licence tests timed start to finish, and new community stages": "ライセンステストはスタートからフィニッシュまで計測、新しいコミュニティステージ",
+ "LICENCES: every test ends at its stop control after the finish, with the results and SERVICE PARK (some Greek tests never ended).": "ライセンス：各テストはフィニッシュ後のストップコントロールで終わり、結果とサービスパークが表示されます（ギリシャの一部のテストは終わりませんでした）。",
+ "LICENCES: no more ground over the road at the start of the Greek tests.": "ライセンス：ギリシャのテストのスタート地点で、道路の上に地面が重なることはなくなりました。"
 }

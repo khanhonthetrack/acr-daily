@@ -3774,5 +3774,8 @@ export default {
  "Type a name first.": "Escribe un nombre primero.",
  "Timed from the start line to the finish line; a run with a respawn does not count. A medal on every test earns the licence.": "Cronometrado desde la línea de salida hasta la de meta; una pasada con respawn no cuenta. Una medalla en cada prueba gana la licencia.",
  "Update ACR DAILY: the licence tests are timed from the start line to the finish line now.": "Actualiza ACR DAILY: las pruebas de licencia ahora se cronometran desde la línea de salida hasta la de meta.",
- "LICENCES: each test is timed from its start line to its finish line, by the game's own clock: no run-up. The leaderboards and medals start again.": "LICENCIAS: cada prueba se cronometra desde la línea de salida hasta la de meta, con el reloj del juego: sin carrerilla. Las clasificaciones y medallas empiezan de nuevo."
+ "LICENCES: each test is timed from its start line to its finish line, by the game's own clock: no run-up. The leaderboards and medals start again.": "LICENCIAS: cada prueba se cronometra desde la línea de salida hasta la de meta, con el reloj del juego: sin carrerilla. Las clasificaciones y medallas empiezan de nuevo.",
+ "Licence tests timed start to finish, and new community stages": "Pruebas de licencia cronometradas de la salida a la meta, y nuevos tramos de la comunidad",
+ "LICENCES: every test ends at its stop control after the finish, with the results and SERVICE PARK (some Greek tests never ended).": "LICENCIAS: cada prueba termina en su control stop después de la meta, con los resultados y el PARQUE DE ASISTENCIA (algunas pruebas de Grecia no terminaban nunca).",
+ "LICENCES: no more ground over the road at the start of the Greek tests.": "LICENCIAS: ya no hay terreno sobre la carretera en la salida de las pruebas de Grecia."
 };

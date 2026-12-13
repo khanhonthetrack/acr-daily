@@ -259,13 +259,14 @@ test('licences coming soon for the public apps, all 75 open to the test builds (
   const st = stageOf('club-01');
   for (const id of SOON) LC.soon.add(id);
   try {
-    assert.equal(LC.openApp, '0.2.15');
+    assert.equal(LC.openApp, '0.2.16');
     const w = world();
     const opened = async (app, remixers) => (await w.call('GET', '/api/licences', { who: 1, app, ...(remixers ? { remixers } : {}) }))
       .data.licences.map((l) => l.open);
     assert.deepEqual(await opened('0.2.13.3'), [true, true, true, true, true], 'a test build (after the release out now)');
     assert.deepEqual(await opened('0.2.14.1'), [true, true, true, true, true], 'a test build');
-    assert.deepEqual(await opened('0.2.15'), [true, true, true, true, true], 'the next public one');
+    assert.deepEqual(await opened('0.2.15'), [true, false, false, false, false], 'the public 0.2.15: Rookie only (the user, 13 Dec 2026)');
+    assert.deepEqual(await opened('0.2.16'), [true, true, true, true, true], 'the next public one');
     assert.deepEqual(await opened('0.2.14'), [true, false, false, false, false], 'the public 0.2.14');
     // (an app that can't make them timed start to finish (LC.stageTimed): every licence coming soon, update first)
     assert.deepEqual(await opened('0.2.13', '0.4.5-acrd.1,0.4.5-acrd.5'), [false, false, false, false, false], 'the public 0.2.13');
@@ -352,7 +353,8 @@ test('every test\'s road can be built: ACR Remixer\'s length, and never back wit
 
 test('an app that can fetch the new remixer makes the tests with it; the stages stay keyed by the old one', () => {
   const req = (v) => ({ headers: new Map(v == null ? [] : [['X-ACR-Remixers', v]]) });
-  assert.equal(buildFor(req('0.4.3,0.4.5,0.4.5-acrd.1,0.4.5-acrd.2,0.4.5-acrd.3,0.4.5-acrd.4,0.4.5-acrd.5,0.4.5-acrd.6,0.4.5-acrd.7,0.4.5-acrd.8,0.4.5-acrd.9,0.4.5-acrd.10,0.4.5-acrd.11,0.4.5-acrd.12,0.4.5-acrd.13')), LC.build);
+  assert.equal(buildFor(req('0.4.3,0.4.5,0.4.5-acrd.1,0.4.5-acrd.2,0.4.5-acrd.3,0.4.5-acrd.4,0.4.5-acrd.5,0.4.5-acrd.6,0.4.5-acrd.7,0.4.5-acrd.8,0.4.5-acrd.9,0.4.5-acrd.10,0.4.5-acrd.11,0.4.5-acrd.12,0.4.5-acrd.13,0.4.5-acrd.14')), LC.build);
+  assert.equal(buildFor(req('0.4.5-acrd.1,0.4.5-acrd.12,0.4.5-acrd.13')), '0.4.5-acrd.13', 'an app knowing acrd.13 only: timed start to finish all the same');
   assert.equal(buildFor(req('0.4.5-acrd.1,0.4.5-acrd.12')), '0.4.5-acrd.12', 'v0.2.14.6: the section timed only');
   assert.equal(buildFor(req('0.4.5-acrd.1,0.4.5-acrd.7,0.4.5-acrd.9,0.4.5-acrd.10')), '0.4.5-acrd.10', 'the v0.2.14.3 test build');
   assert.equal(buildFor(req('0.4.5-acrd.1,0.4.5-acrd.5,0.4.5-acrd.6,0.4.5-acrd.7,0.4.5-acrd.8,0.4.5-acrd.9')), '0.4.5-acrd.9',
@@ -363,9 +365,9 @@ test('an app that can fetch the new remixer makes the tests with it; the stages 
     'the 0.2.13 app: the newest build it knows');
   assert.equal(buildFor(req('0.4.3,0.4.5,0.4.5-acrd.1,0.4.5-acrd.2,0.4.5-acrd.3,0.4.5-acrd.4')), LC.remixer, 'an app without it: as before');
   assert.equal(buildFor(req(null)), LC.remixer);
-  assert.equal(LC.build, '0.4.5-acrd.13');
-  assert.deepEqual(LC.stageTimed, ['0.4.5-acrd.13']);
-  assert.deepEqual(LC.older, ['0.4.5-acrd.12', '0.4.5-acrd.11', '0.4.5-acrd.10', '0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6', '0.4.5-acrd.5']);
+  assert.equal(LC.build, '0.4.5-acrd.14');
+  assert.deepEqual(LC.stageTimed, ['0.4.5-acrd.13', '0.4.5-acrd.14']);
+  assert.deepEqual(LC.older, ['0.4.5-acrd.13', '0.4.5-acrd.12', '0.4.5-acrd.11', '0.4.5-acrd.10', '0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6', '0.4.5-acrd.5']);
   assert.equal(LC.remixer, '0.4.5-acrd.1');
 });
 test('an app without the new remixer sees Rookie only, built as before', async () => {

@@ -3738,5 +3738,8 @@ export default {
  "Type a name first.": "先に名前を入力してください。",
  "Timed from the start line to the finish line; a run with a respawn does not count. A medal on every test earns the licence.": "スタートラインからフィニッシュラインまで計測。リスポーンした走行はカウントされません。全テストでメダルを取るとライセンス獲得。",
  "Update ACR DAILY: the licence tests are timed from the start line to the finish line now.": "ACR DAILY を更新してください：ライセンステストはスタートラインからフィニッシュラインまで計測されるようになりました。",
- "LICENCES: each test is timed from its start line to its finish line, by the game's own clock: no run-up. The leaderboards and medals start again.": "ライセンス：各テストはゲーム自身の時計で、スタートラインからフィニッシュラインまで計測されます。助走区間はありません。リーダーボードとメダルはリセットされます。"
+ "LICENCES: each test is timed from its start line to its finish line, by the game's own clock: no run-up. The leaderboards and medals start again.": "ライセンス：各テストはゲーム自身の時計で、スタートラインからフィニッシュラインまで計測されます。助走区間はありません。リーダーボードとメダルはリセットされます。",
+ "Licence tests timed start to finish, and new community stages": "ライセンステストはスタートからフィニッシュまで計測、新しいコミュニティステージ",
+ "LICENCES: every test ends at its stop control after the finish, with the results and SERVICE PARK (some Greek tests never ended).": "ライセンス：各テストはフィニッシュ後のストップコントロールで終わり、結果とサービスパークが表示されます（ギリシャの一部のテストは終わりませんでした）。",
+ "LICENCES: no more ground over the road at the start of the Greek tests.": "ライセンス：ギリシャのテストのスタート地点で、道路の上に地面が重なることはなくなりました。"
 };

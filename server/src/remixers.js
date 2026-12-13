@@ -27,6 +27,8 @@ export const BUILDS = {
   '0.4.5-acrd.12': [58249576, '8078a44fcac30e5b91e95d61197c1c9ca76057466e8266c73605e2e75ec52c59'],
   // (a licence test's start and finish lines at the ends of its road: timed start to finish, licences.js LC.stageTimed)
   '0.4.5-acrd.13': [58250817, 'eac5fa50bc69f855adb0eed37b65086c9f7793517c9a3fc0f82cb6574132b73e'],
+  // (a licence test's stop control after its finish; no ground over the road: Elatia's never ended, R6 under the ground)
+  '0.4.5-acrd.14': [58255868, 'eb02ae669d48143c39333f7a3f62bc30f38ac342cad22d608ad56d395624d503'],
 };
 
 /** The one an app puts stages into the game with, and takes them out (client remix.INSTALLER): the newest. */
