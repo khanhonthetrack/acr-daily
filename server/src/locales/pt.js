@@ -3773,5 +3773,6 @@ export default {
  "WRC Generations · Sweden · snow": "WRC Generations · Suécia · neve",
  "Type a name first.": "Digite um nome primeiro.",
  "Timed from the start line to the finish line; a run with a respawn does not count. A medal on every test earns the licence.": "Cronometrado da linha de largada à linha de chegada; uma volta com respawn não conta. Uma medalha em cada teste dá a licença.",
- "Update ACR DAILY: the licence tests are timed from the start line to the finish line now.": "Atualize o ACR DAILY: os testes de licença agora são cronometrados da linha de largada à linha de chegada."
+ "Update ACR DAILY: the licence tests are timed from the start line to the finish line now.": "Atualize o ACR DAILY: os testes de licença agora são cronometrados da linha de largada à linha de chegada.",
+ "LICENCES: each test is timed from its start line to its finish line, by the game's own clock: no run-up. The leaderboards and medals start again.": "LICENÇAS: cada teste é cronometrado da linha de largada à linha de chegada, pelo relógio do jogo: sem embalo. As classificações e medalhas começam de novo."
 };

@@ -3737,5 +3737,6 @@ export default {
  "WRC Generations · Sweden · snow": "WRC Generations · 瑞典 · 雪地",
  "Type a name first.": "请先输入一个名字。",
  "Timed from the start line to the finish line; a run with a respawn does not count. A medal on every test earns the licence.": "从起点线计时到终点线；重生过的成绩不计入。每项测试获得一枚奖牌即可取得执照。",
- "Update ACR DAILY: the licence tests are timed from the start line to the finish line now.": "请更新 ACR DAILY：执照测试现在从起点线计时到终点线。"
+ "Update ACR DAILY: the licence tests are timed from the start line to the finish line now.": "请更新 ACR DAILY：执照测试现在从起点线计时到终点线。",
+ "LICENCES: each test is timed from its start line to its finish line, by the game's own clock: no run-up. The leaderboards and medals start again.": "执照：每项测试由游戏自己的计时器从起点线计时到终点线：没有助跑段。排行榜和奖牌重新开始。"
 };

@@ -25,6 +25,8 @@ export const BUILDS = {
   '0.4.5-acrd.11': [58247772, 'be3d5cef35f3af377a1dd9ac441fb668b4a546dcbd70df39bf4e93b6a639b8d4'],
   // (a remixed stage's splits in order: the 12 Dec REMIX day's clock ran on past its finish)
   '0.4.5-acrd.12': [58249576, '8078a44fcac30e5b91e95d61197c1c9ca76057466e8266c73605e2e75ec52c59'],
+  // (a licence test's start and finish lines at the ends of its road: timed start to finish, licences.js LC.stageTimed)
+  '0.4.5-acrd.13': [58250817, 'eac5fa50bc69f855adb0eed37b65086c9f7793517c9a3fc0f82cb6574132b73e'],
 };
 
 /** The one an app puts stages into the game with, and takes them out (client remix.INSTALLER): the newest. */

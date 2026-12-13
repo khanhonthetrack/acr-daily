@@ -3737,5 +3737,6 @@ export default {
  "WRC Generations · Sweden · snow": "WRC Generations · スウェーデン · スノー",
  "Type a name first.": "先に名前を入力してください。",
  "Timed from the start line to the finish line; a run with a respawn does not count. A medal on every test earns the licence.": "スタートラインからフィニッシュラインまで計測。リスポーンした走行はカウントされません。全テストでメダルを取るとライセンス獲得。",
- "Update ACR DAILY: the licence tests are timed from the start line to the finish line now.": "ACR DAILY を更新してください：ライセンステストはスタートラインからフィニッシュラインまで計測されるようになりました。"
+ "Update ACR DAILY: the licence tests are timed from the start line to the finish line now.": "ACR DAILY を更新してください：ライセンステストはスタートラインからフィニッシュラインまで計測されるようになりました。",
+ "LICENCES: each test is timed from its start line to its finish line, by the game's own clock: no run-up. The leaderboards and medals start again.": "ライセンス：各テストはゲーム自身の時計で、スタートラインからフィニッシュラインまで計測されます。助走区間はありません。リーダーボードとメダルはリセットされます。"
 };

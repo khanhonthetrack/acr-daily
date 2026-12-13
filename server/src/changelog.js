@@ -81,6 +81,7 @@ export const CHANGELOG = [
     version: '0.2.15', date: '2026-12-14', title: N_("All five licences, and new community stages"), photo: 'remix',
     changes: [
       NEW(N_("LICENCES: Club, National, Continental and World are open. All 75 tests, each with its start and finish arches.")),
+      BETTER(N_("LICENCES: each test is timed from its start line to its finish line, by the game's own clock: no run-up. The leaderboards and medals start again.")),
       NEW(N_("New in COMMUNITY › TRACKS: three Rallye du Touquet stages by Neyte, and Créquy - St-Michel-sous-Bois by Seby31.")),
       BETTER(N_("Community stages from overtake.gg: download them on their page, and the app finds them in your downloads and puts them in your game, beside the others.")),
       BETTER(N_("BUILD ALL says how far it is while it puts a licence's stages into the game.")),
