@@ -74,12 +74,17 @@ VERSIONS = {
                              'stagegen-backend.exe',
                      'size': 58242775, 'sha256': '0a3acef7e48954542d320a4b81451c791fc5e8f0b701027334e6ace15e029116',
                      'bare': True},
+    # (12 Dec 2026: a forest around generated stages, the start and finish gantries with their lines, ACRDAILY.md 13-14)
+    '0.4.5-acrd.7': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.7/'
+                             'stagegen-backend.exe',
+                     'size': 58245374, 'sha256': '9aebe3e16231b4a53c3a9e83278356726f57526618cb7b440313cd22a959587b',
+                     'bare': True},
 }
 # What puts a made stage into the game and takes it out (install / uninstall: the stage's files copied, the game's stage
 # tables merged with every set's), whatever version made it: putting it in makes nothing, so the stage stays the same,
 # and an older version's merge read one of the game's own texture rows as two (12 Dec 2026: "DT_TracksTextures: Serial
 # size mismatch", the game stopped as it started with the fifteen Rookie stages in).
-INSTALLER = '0.4.5-acrd.6'                # (acrd.6's install is acrd.2's: one download with the licences')
+INSTALLER = '0.4.5-acrd.7'                # (acrd.7's install is acrd.2's: one download with the licences')
 CREDIT = 'ACR Remixer by hiro98 (vale981) and contributors, GPL-3.0-or-later: github.com/vale981/acr-remixer'
 SETTING = 'remix'                         # (settings.json's, before 3 Dec 2026: read once into STATE, never written)
 STATE = 'state.json'                      # in work_dir(): {'installed': [stage names this app put in the game], 'at': {}}
