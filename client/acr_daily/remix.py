@@ -112,7 +112,76 @@ VERSIONS = {
 # (acrd.11, 13 Dec 2026: acrd.7's install failed with JAnVi's stages in the game, their tables versioned: ACRDAILY.md 18;
 # one download with the licences' again; acrd.12's install is acrd.11's)
 INSTALLER = '0.4.5-acrd.12'
-CREDIT = 'ACR Remixer by hiro98 (vale981) and contributors, GPL-3.0-or-later: github.com/vale981/acr-remixer'
+
+# ---------------------------------------------------------------------- versions the server lists (no app update)
+# The server lists ACR DAILY's remixer builds (server src/remixers.js, GET /api/remixers) with their size and SHA-256:
+# the app adds the ones it hasn't to VERSIONS, keeps them (LEARNED, so they are known before the server answers), names
+# them in X-ACR-Remixers (api.py), and puts stages in with the server's installer when it is newer than its own. So a
+# new remixer reaches every player at their next stage, with no app update to say yes to (the user, 13 Dec 2026). Only
+# this repository's remixer releases are taken, the backend alone, and each download is checked by its size and SHA-256
+# (fetch), as the app's own update is by the server's SHA-256. A version built into the app is never replaced.
+LEARNED = 'versions.json'                 # in work_dir(): {'installer': v, 'versions': {v: {url, size, sha256, bare}}}
+LEARN_URL = 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v%s/stagegen-backend.exe'
+LEARN_RE = re.compile(r'^\d+\.\d+\.\d+-acrd\.\d+$')
+_BUILT_IN = frozenset(VERSIONS)
+
+
+def _acrd(v):
+    """'0.4.5-acrd.12' -> (0, 4, 5, 12) (ACR DAILY's builds in order), else None."""
+    m = re.match(r'^(\d+)\.(\d+)\.(\d+)-acrd\.(\d+)$', str(v or ''))
+    return tuple(int(x) for x in m.groups()) if m else None
+
+
+def _learnable(v, x):
+    """A version the server lists that the app may fetch: ours, from this repository's release of it, the backend
+    alone, with a size and a SHA-256 to check the download by."""
+    return (isinstance(v, str) and bool(LEARN_RE.match(v)) and isinstance(x, dict) and x.get('url') == LEARN_URL % v
+            and isinstance(x.get('size'), int) and 10_000_000 < x['size'] < 300_000_000
+            and isinstance(x.get('sha256'), str) and bool(re.fullmatch(r'[0-9a-f]{64}', x['sha256']))
+            and x.get('bare') is True)
+
+
+def learn(data, save=True):
+    """The server's list ({installer, versions}: api.remixers) into VERSIONS; its installer the app's when it is one of
+    them and newer. -> the versions added. Never raises."""
+    global INSTALLER
+    added = []
+    try:
+        for v, x in ((data or {}).get('versions') or {}).items():
+            if v in VERSIONS or not _learnable(v, x):
+                continue
+            VERSIONS[v] = {'url': x['url'], 'size': x['size'], 'sha256': x['sha256'], 'bare': True}
+            added.append(v)
+        inst = (data or {}).get('installer')
+        if inst in VERSIONS and _acrd(inst) and _acrd(INSTALLER) and _acrd(inst) > _acrd(INSTALLER):
+            INSTALLER = inst
+        if save:
+            keep = {v: x for v, x in VERSIONS.items() if v not in _BUILT_IN}
+            os.makedirs(work_dir(), exist_ok=True)
+            path = os.path.join(work_dir(), LEARNED)
+            with open(path + '.tmp', 'w', encoding='utf-8') as f:
+                json.dump({'installer': INSTALLER, 'versions': keep}, f)
+            os.replace(path + '.tmp', path)
+    except (OSError, TypeError, ValueError, AttributeError):
+        pass
+    return added
+
+
+def load_learned():
+    """The versions learnt before (LEARNED), back into VERSIONS as the app starts."""
+    try:
+        with open(os.path.join(work_dir(), LEARNED), encoding='utf-8') as f:
+            learn(json.load(f), save=False)
+    except (OSError, ValueError):
+        pass
+
+
+def known():
+    """The versions this app can fetch now, for X-ACR-Remixers: 'v1,v2,...'."""
+    return ','.join(sorted(VERSIONS))
+
+
+CREDIT ='ACR Remixer by hiro98 (vale981) and contributors, GPL-3.0-or-later: github.com/vale981/acr-remixer'
 SETTING = 'remix'                         # (settings.json's, before 3 Dec 2026: read once into STATE, never written)
 STATE = 'state.json'                      # in work_dir(): {'installed': [stage names this app put in the game], 'at': {}}
 OFFSET_RE = re.compile(r'placed at offset \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) m')

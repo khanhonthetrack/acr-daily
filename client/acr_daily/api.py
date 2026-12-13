@@ -26,8 +26,9 @@ class ApiError(Exception):
 
 
 # (remix imports only settings and the standard library: no loop)
-from .remix import VERSIONS as _RX  # noqa: E402
-REMIXERS = ','.join(sorted(_RX))
+from . import remix as _remix  # noqa: E402
+_remix.load_learned()       # (the versions the server listed before: known from the first request on)
+REMIXERS = _remix.known()   # (as the app started; each request sends remix.known() now: versions the server lists join)
 TOO_OLD = 426   # the server takes runs only from recent versions of the app (MIN_APP_VERSION): update first
 SIGNIN_WAIT_S = 300
 
@@ -146,7 +147,7 @@ class Api:
             raise ApiError(_('no server set'))
         headers = {'User-Agent': USER_AGENT, 'Accept': 'application/json', 'X-ACR-Legs': '1',   # (long rallies in legs: leagues.py)
                    'X-ACR-Locked': '1',   # (private rallies listed with a lock, their code asked for: leagueui.py)
-                   'X-ACR-Remixers': REMIXERS,   # (the ACR Remixer versions this app can fetch: remix.VERSIONS, hardcore.js)
+                   'X-ACR-Remixers': _remix.known(),   # (the ACR Remixer versions this app can fetch: remix.VERSIONS)
                    'Accept-Language': i18n.accept_language()}   # (the server's messages in the app's language)
         data = None
         if raw is not None:
@@ -290,6 +291,10 @@ class Api:
 
     def version(self):
         return self._req('GET', '/api/version')
+
+    def remixers(self):
+        """The ACR Remixer builds the app may fetch without an update (server src/remixers.js): {installer, versions}."""
+        return self._req('GET', '/api/remixers', timeout=10)
 
     def supporters(self):
         """The current supporters on Buy Me a Coffee (server/src/supporters.js): {url, supporters: [{name, kind,

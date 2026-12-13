@@ -84,6 +84,7 @@ export const CHANGELOG = [
       NEW(N_("New in COMMUNITY › TRACKS: three Rallye du Touquet stages by Neyte, and Créquy - St-Michel-sous-Bois by Seby31.")),
       BETTER(N_("Community stages from overtake.gg: download them on their page, and the app finds them in your downloads and puts them in your game, beside the others.")),
       BETTER(N_("BUILD ALL says how far it is while it puts a licence's stages into the game.")),
+      BETTER(N_("ACR Remixer keeps itself up to date: a new version is fetched by the app as it needs it, with no app update.")),
       FIX(N_("A community stage you install shows in the game's menu at once, not only after the next REMIX stage.")),
       FIX(N_("LICENCES: a test's time is sent when the clock stops at its finish line (Rookie 3, 10 and 12 said \"clock frozen away from the finish\").")),
       FIX(N_("The game stuck on its loading screen after the Rookie tests went in with 0.2.13: the app writes the game's stage list again.")),

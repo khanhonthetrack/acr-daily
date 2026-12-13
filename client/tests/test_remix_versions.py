@@ -171,3 +171,88 @@ class RefreshTables(unittest.TestCase):
             with mock.patch.object(remix, 'installer', lambda cmd: ['installer.exe']):
                 remix.install('SGNX1Elatia', game, given)
             self.assertFalse(remix.tables_due(game))
+
+
+class LearnedVersions(unittest.TestCase):
+    """ACR Remixer builds the server lists, fetched with no app update (remix.learn, server src/remixers.js; the user,
+    13 Dec 2026: "This need to get updated automatically without the user worrying")."""
+
+    def setUp(self):
+        self.saved = (dict(remix.VERSIONS), remix.INSTALLER)
+        self.work = tempfile.mkdtemp()
+        self.p = mock.patch.object(remix, 'work_dir', lambda: self.work)
+        self.p.start()
+
+    def tearDown(self):
+        self.p.stop()
+        remix.VERSIONS.clear()
+        remix.VERSIONS.update(self.saved[0])
+        remix.INSTALLER = self.saved[1]
+
+    @staticmethod
+    def item(v, **kw):
+        x = {'url': remix.LEARN_URL % v, 'size': 58250000, 'sha256': 'a' * 64, 'bare': True}
+        x.update(kw)
+        return x
+
+    def test_a_new_build_is_learnt_kept_and_named_to_the_server(self):
+        from acr_daily import api
+        added = remix.learn({'installer': '0.4.5-acrd.99', 'versions': {'0.4.5-acrd.99': self.item('0.4.5-acrd.99')}})
+        self.assertEqual(added, ['0.4.5-acrd.99'])
+        self.assertEqual(remix.INSTALLER, '0.4.5-acrd.99')
+        self.assertIn('0.4.5-acrd.99', remix.known().split(','))
+        # (as the app starts again: known before the server answers)
+        remix.VERSIONS.pop('0.4.5-acrd.99')
+        remix.INSTALLER = self.saved[1]
+        remix.load_learned()
+        self.assertIn('0.4.5-acrd.99', remix.VERSIONS)
+        self.assertEqual(remix.INSTALLER, '0.4.5-acrd.99')
+
+    def test_only_ours_with_a_size_and_sha256(self):
+        bad = {
+            '0.4.5-acrd.90': self.item('0.4.5-acrd.90', url='https://example.com/remixer-v0.4.5-acrd.90/stagegen-backend.exe'),
+            '0.4.5-acrd.91': self.item('0.4.5-acrd.91', url=remix.LEARN_URL % '0.4.5-acrd.92'),   # (another's file)
+            '0.4.5-acrd.93': self.item('0.4.5-acrd.93', sha256='xyz'),
+            '0.4.5-acrd.94': self.item('0.4.5-acrd.94', size=12),
+            '0.4.5-acrd.95': self.item('0.4.5-acrd.95', bare=False),
+            '9.9.9': self.item('9.9.9'),
+            '0.4.5-acrd.1': self.item('0.4.5-acrd.1', sha256='b' * 64),    # (built in: never replaced)
+        }
+        self.assertEqual(remix.learn({'installer': '0.4.5-acrd.90', 'versions': bad}), [])
+        self.assertEqual(remix.VERSIONS['0.4.5-acrd.1'], self.saved[0]['0.4.5-acrd.1'])
+        self.assertEqual(remix.INSTALLER, self.saved[1])
+
+    def test_an_older_installer_is_not_taken_and_nothing_raises(self):
+        remix.learn({'installer': '0.4.5-acrd.1', 'versions': {}})
+        self.assertEqual(remix.INSTALLER, self.saved[1])
+        self.assertEqual(remix.learn(None), [])
+        self.assertEqual(remix.learn({'versions': 'nonsense'}), [])
+        self.assertEqual(remix.learn({'versions': {'0.4.5-acrd.97': 'nonsense'}}), [])
+
+    def test_the_request_names_what_the_app_knows_now(self):
+        from acr_daily import api
+        seen = {}
+
+        class R:
+            status = 200
+
+            def read(self):
+                return b'{}'
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *a):
+                return False
+
+        def urlopen(req, timeout=None):
+            seen['h'] = req.get_header('X-acr-remixers')
+            return R()
+        remix.learn({'versions': {'0.4.5-acrd.98': self.item('0.4.5-acrd.98')}}, save=False)
+        a = api.Api({})
+        with mock.patch('urllib.request.urlopen', urlopen), mock.patch.object(api.settings, 'server_url', lambda s: 'https://example.invalid'):
+            try:
+                a.version()
+            except Exception:
+                pass
+        self.assertIn('0.4.5-acrd.98', (seen.get('h') or '').split(','))

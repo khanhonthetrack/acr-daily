@@ -14,7 +14,7 @@ from acr_daily import app as appmod, updatescreen  # noqa: E402
 
 def check(version_answer, mine, launch=False):
     me = types.SimpleNamespace(api=types.SimpleNamespace(version=lambda: version_answer, base='https://x'),
-                               update_info=None)
+                               update_info=None, learn_remixers=lambda: None)   # (remix.learn: its own tests)
     with mock.patch.object(appmod, '__version__', mine), mock.patch.object(appmod.updater, 'is_test_build',
                                                                            return_value=False):
         appmod.App.check_update(me, launch)

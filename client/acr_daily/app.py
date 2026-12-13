@@ -2624,6 +2624,15 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             d['judge'].set_ghost(tr['trace'])
             d['ghost_name'] = shown_name(target)
 
+    def learn_remixers(self):
+        """(thread) New ACR Remixer builds the server lists, fetched by the app itself with no update of its own
+        (remix.learn, server src/remixers.js)."""
+        from . import remix
+        try:
+            remix.learn(self.api.remixers())
+        except ApiError:
+            pass
+
     def check_update(self, launch=False):
         """(thread) Ask the server for the latest version; tick() shows the UPDATE bar (launch: the check as the app
         starts, whose newer version is also asked about, _ask_update). A test build (four parts:
@@ -2633,6 +2642,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             return tuple(int(p) for p in str(x).split('.') if p.isdigit())
         offer = None
         forced = False
+        self.learn_remixers()
         try:
             v = self.api.version()
             if ver(v.get('latest', '0')) > ver(__version__) and v.get('url'):
@@ -2914,6 +2924,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         n = self._periodic_n = getattr(self, '_periodic_n', 0) + 1
         if n % 30 == 0 and not self.update_info:   # every 30 min: a new version?
             threading.Thread(target=self.check_update, daemon=True).start()
+        elif n % 30 == 0:                           # (an update offered: new remixer builds all the same)
+            threading.Thread(target=self.learn_remixers, daemon=True).start()
         if n % CHALLENGE_EVERY_MIN == 0 or not self.dailies or self._day_over():
             self.refresh_challenge()
         if n % ROUTES_EVERY_MIN == 0:

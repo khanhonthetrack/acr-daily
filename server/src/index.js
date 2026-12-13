@@ -61,6 +61,7 @@ import { countryCode } from './countries.js';
 import { describe, pickConditions, stageParts, TIMES, WEATHER } from './conditions.js';
 import { MENU_NAMES, menuName } from './stages.js';
 import { catalog, COMMUNITY_STAGE_IDS, itemOfStage } from './community.js';
+import { remixersOut } from './remixers.js';
 import { cached, dropCached, dropExpired } from './cache.js';
 import { getTrace, packTrace, putTrace, traceText, trimTraces } from './traces.js';
 import { boardMessage, dayMessage, webhook } from './discord.js';
@@ -1925,6 +1926,8 @@ async function route(req, env, ctx, L) {
       const e = inLang(L, () => changelogFor(cv[1], latestVersion(env), since && /^\d+(\.\d+){0,3}$/.test(since) ? since : null));
       return e ? json(e) : err('no changelog for that version', 404);
     }
+    // the ACR Remixer builds an app fetches by itself, without an update of its own (src/remixers.js)
+    if (path === '/api/remixers') return json(remixersOut());
     if (path === '/api/version') {
       // url / sha256: the apps' UPDATE (the one-file exe); download / downloadSha256: the website's (the installer's zip)
       const site = siteDownloadUrl(env);

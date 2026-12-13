@@ -1,0 +1,40 @@
+// ACR Remixer versions the apps may fetch without an update of their own (the user, 13 Dec 2026: "the newest app version
+// makes use of the newest version of acr remixer right? This need to get updated automatically without the user
+// worrying"). An app knows the versions built into it (client remix.VERSIONS); a new remixer used to reach players only
+// with a new app, and one who said no to the update stayed on the old one. GET /api/remixers lists ACR DAILY's own
+// builds (remixer/ in the repository, .github/workflows/remixer.yml: one GitHub release each, never rebuilt) with their
+// size and SHA-256, and the one to put stages in with (installer). The app adds the ones it hasn't (only from this
+// repository's remixer releases, each checked by its size and SHA-256 as it downloads: client remix.learn), names them in
+// X-ACR-Remixers, and the server's picks (licences.js buildFor, hardcore.js remixerFor) take the newest it then has.
+// A new remixer: its release made, its line added here, the server deployed. Nothing else.
+
+export const RELEASES = 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v';
+
+/** version -> [size, sha256] of its stagegen-backend.exe (GitHub's own digest of the release asset). Newest last. */
+export const BUILDS = {
+  '0.4.5-acrd.1': [58232737, '38aad9a95854e6b85cc69ae5bc279e2b4dcfac3cc05da617d309dd2b22237c38'],
+  '0.4.5-acrd.2': [58233205, '66356efcf905b413c6d84027c8ac726732b35c94fb76763d15fb84c20f55b8a1'],
+  '0.4.5-acrd.3': [58239277, '760af6938a1fccca08d24a49c0554afebf11473bd7e72ed3f5cbdaf5343886eb'],
+  '0.4.5-acrd.4': [58238704, '5e014c550f5a74e564fb49d0e5a6000206764cca4d2855e85479267542b81a3e'],
+  '0.4.5-acrd.5': [58240185, 'e461b4fd3994f785aa75bd74c9d4c83fd01b476f4520f27b74c2354cc3ba9f60'],
+  '0.4.5-acrd.6': [58242775, '0a3acef7e48954542d320a4b81451c791fc5e8f0b701027334e6ace15e029116'],
+  '0.4.5-acrd.7': [58245374, '9aebe3e16231b4a53c3a9e83278356726f57526618cb7b440313cd22a959587b'],
+  '0.4.5-acrd.8': [58246085, '4eeb94055307c02d08bc874c182bb232c9fe55776bbd76553bddadc56a19f07d'],
+  '0.4.5-acrd.9': [58245971, 'da87778f133ebfe22186afc0642e74ca302faa473972759c7a24b81adf88043f'],
+  '0.4.5-acrd.10': [58247851, 'b05525c87875b375df3f8132f422b899bf788a96e540f160ae7a3b72813a476a'],
+  '0.4.5-acrd.11': [58247772, 'be3d5cef35f3af377a1dd9ac441fb668b4a546dcbd70df39bf4e93b6a639b8d4'],
+  // (a remixed stage's splits in order: the 12 Dec REMIX day's clock ran on past its finish)
+  '0.4.5-acrd.12': [58249576, '8078a44fcac30e5b91e95d61197c1c9ca76057466e8266c73605e2e75ec52c59'],
+};
+
+/** The one an app puts stages into the game with, and takes them out (client remix.INSTALLER): the newest. */
+export const INSTALLER = Object.keys(BUILDS).at(-1);
+
+/** GET /api/remixers: {installer, versions: {version: {url, size, sha256, bare}}}. */
+export function remixersOut() {
+  return {
+    installer: INSTALLER,
+    versions: Object.fromEntries(Object.entries(BUILDS).map(([v, [size, sha256]]) =>
+      [v, { url: `${RELEASES}${v}/stagegen-backend.exe`, size, sha256, bare: true }])),
+  };
+}
