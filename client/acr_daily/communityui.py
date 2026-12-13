@@ -2224,6 +2224,11 @@ class CommunityUI:
                         self._lists_failed = True
                 else:
                     self._lists_failed = False
+                # (ACR Remixer's menu tables rank above every list and hold a copy of every set's rows: made again,
+                # or a set just put in or taken out wasn't in the game's menu until the next remixed stage)
+                if not community.game_running():
+                    from . import remix
+                    remix.refresh_tables(game)
             finally:
                 self._lists_busy = False
                 ui(self.root, self._lists_done, failed)

@@ -117,10 +117,10 @@ test('other tools\' stages: Lousã to an app that installs it (0.1.6 on), WRC Ge
   assert.deepEqual(ids(catalog('')), ['acrdaily-london']);                      // (an app that doesn't say its version)
   assert.deepEqual(ids(catalog('', { app: '0.1.5' })), ['acrdaily-london']);
   const testIds = ids(catalog('', { test: true }));
-  assert.deepEqual(testIds.slice(0, 11), ['acrdaily-london', 'hattori-lousa', 'oxmod-thierache-s1', 'oxmod-chemin-erables',
+  assert.deepEqual(testIds.slice(0, 10), ['acrdaily-london', 'hattori-lousa', 'oxmod-thierache-s1', 'oxmod-chemin-erables',
     'palahi-tossa', 'neyte-frencq-widehem', 'neyte-camiers-longvilliers', 'neyte-bernieulles-rollez', 'seby31-crequy',
-    'janvi-demo', 'wrcg-es-ss1']);
-  assert.equal(testIds.length, 32);
+    'wrcg-es-ss1']);
+  assert.equal(testIds.length, 31);
   for (const app of ['0.1.6', '0.1.7', '0.2.0']) {
     assert.deepEqual(ids(catalog('', { app })), ['acrdaily-london', 'hattori-lousa']);
   }
@@ -162,7 +162,7 @@ test('Tossa de Mar: Albert Palahí\'s demo, from his own site, apps from 0.2.8, 
 
 test('overtake.gg stages (13 Dec 2026): from their pages, credited, apps from 0.2.15, every file checked', () => {
   const ids = (c) => c.categories[0].items.map((it) => it.id);
-  const ours = ['neyte-frencq-widehem', 'neyte-camiers-longvilliers', 'neyte-bernieulles-rollez', 'seby31-crequy', 'janvi-demo'];
+  const ours = ['neyte-frencq-widehem', 'neyte-camiers-longvilliers', 'neyte-bernieulles-rollez', 'seby31-crequy'];
   assert.ok(!ids(catalog('', { app: '0.2.14' })).some((x) => ours.includes(x)), 'an app that would take their lists for Sando\'s');
   const items = catalog('', { app: '0.2.15' }).categories[0].items.filter((x) => ours.includes(x.id));
   assert.deepEqual(items.map((x) => x.id), ours);
@@ -183,9 +183,11 @@ test('overtake.gg stages (13 Dec 2026): from their pages, credited, apps from 0.
   assert.deepEqual(br.map((f) => [f.name, !!f.renamed]), [['CoteOpaleMenu_21_P.pak', false], ['CoteOpaleMenu_21_P.ucas', false],
     ['CoteOpaleMenu_21_P.utoc', true]]);
   assert.ok(br.every((f) => f.from.endsWith('/CoteOpaleMenu_20_P.' + f.name.split('.')[1])));
-  assert.equal(items.find((x) => x.id === 'janvi-demo').stages.length, 12);
+  // (JAnVi's demo: off for now, its packages versioned, which ACR Remixer can't read; its stages still known)
+  assert.ok(!catalog('', { test: true }).categories[0].items.some((x) => x.id === 'janvi-demo'));
+  assert.equal(itemOfStage('OuninpohjaCut1').id, 'janvi-demo');
   assert.ok(items.find((x) => x.id === 'seby31-crequy').package.zip.name.endsWith('.7z'));
-  assert.deepEqual(items.map((x) => x.group), ['neyte', 'neyte', 'neyte', 'crequy', 'janvi']);
+  assert.deepEqual(items.map((x) => x.group), ['neyte', 'neyte', 'neyte', 'crequy']);
 });
 
 test('Chile BioBio: off the list for now (the game\'s 0.7 update), its stages still known', () => {

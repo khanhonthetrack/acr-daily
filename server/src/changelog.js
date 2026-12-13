@@ -76,14 +76,15 @@ const NEXT = [
 export const CHANGELOG = [
   {
     // since 0.2.14 (test builds 0.2.14.N): Club to World open to test builds (licences.js LC.openApp), all 75 tests
-    // autodriven with acrd.7; overtake.gg stages in COMMUNITY (Neyte x3, Seby31's Créquy, JAnVi's demo). English only:
+    // autodriven with acrd.8; overtake.gg stages in COMMUNITY (Neyte x3, Seby31's Créquy; JAnVi's demo off). English only:
     // translate at release.
     version: '0.2.15', date: '2026-12-14', title: N_("All five licences, and new community stages"), photo: 'remix',
     changes: [
       NEW(N_("LICENCES: Club, National, Continental and World are open. All 75 tests, each with its start and finish arches.")),
-      NEW(N_("New in COMMUNITY › TRACKS: three Rallye du Touquet stages by Neyte, Créquy by Seby31 and the JAnVi Stages demo.")),
+      NEW(N_("New in COMMUNITY › TRACKS: three Rallye du Touquet stages by Neyte, and Créquy - St-Michel-sous-Bois by Seby31.")),
       BETTER(N_("Community stages from overtake.gg: download them on their page, and the app finds them in your downloads and puts them in your game, beside the others.")),
       BETTER(N_("BUILD ALL says how far it is while it puts a licence's stages into the game.")),
+      FIX(N_("A community stage you install shows in the game's menu at once, not only after the next REMIX stage.")),
     ],
   },
   {

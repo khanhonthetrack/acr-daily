@@ -450,6 +450,10 @@ const NEYTE_ITEMS = [
 const JANVI_DEMO = {
   id: 'janvi-demo',
   kind: 'track',
+  // (off for now, 13 Dec 2026: its packages are versioned, which ACR Remixer can't read: with it in the game every REMIX
+  // and licence stage failed to build, and the remixer's menu tables, above every list, can't carry its rows, so its
+  // stages wouldn't show while a remixed stage is in. Back on once the remixer reads them.)
+  off: true,
   minApp: '0.2.15',
   name: 'JAnVi Stages (demo)',
   subtitle: 'JAnVi Sim Tech · 12 stages of 1.5 km · Portugal, Sardinia, France, Finland · demo',

@@ -491,6 +491,26 @@ def save_guard(gone):
         pass
 
 
+REMIXER_TABLES = 'pakchunk99-Tables_Stagegen_9999_P'   # (the remixer's menu tables: above every other list in the game)
+
+
+def refresh_tables(game):
+    """ACR Remixer's menu tables made again when other sets' tables changed (its own `tables`, which its window runs as
+    it starts): they hold a copy of every set's rows and rank above every other list, so a community stage put in or
+    taken out by the app wasn't in the game's menu until the next remixed stage went in (13 Dec 2026: Neyte's stages
+    installed, the Single Rally Stage set on one fell back to the game's Wales). -> True when it ran. Never raises."""
+    if not game or not os.path.isfile(os.path.join(mods(game), REMIXER_TABLES + '.utoc')):
+        return False
+    try:
+        cmd = installer(None)
+        if not cmd:
+            return False
+        _run(cmd, ['tables', '--paks', paks(game)], timeout=900)
+        return True
+    except (RemixError, OSError):
+        return False
+
+
 def relist(game):
     """ACR DAILY's one stage list for every set (stagelist.py), made again for the stages in the game now: our list
     loads over the remixer's tables, so without it a new stage wouldn't show. Quiet when it can't be made (the sets

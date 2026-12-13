@@ -23,12 +23,14 @@ import subprocess
 
 from . import settings
 
-NAME = 'zz_acrdaily_stagelist_10_P'
+NAME = 'zz_acrdaily_stagelist_999_P'
 # Our list's names before (made again under NAME, the old copies taken out: remove). _9_P tied with ACR Remixer's own
 # tables, pakchunk99-Tables_Stagegen_9_P (the REMIX stages, 3 Dec 2026: the game's list, London's and the remixed
 # stages only), and the game took its copy: Lousã's, Thiérache's and Tossa's Rally Weekends were on stages the game
 # didn't have, and the calendar editor crashed (the user, 4 Dec 2026, Tossa's calendar). _10_P loads after it.
-OLD_NAMES = ('zz_acrdaily_stagelist_9_P',)
+# _999_P (13 Dec 2026): Seby31's Créquy brings its stage list as zzz_ACR_MapsTablesCrequy_100_P, above _10_P (the game's
+# and Créquy's stages only, with no remixed stage in); still below ACR Remixer's _9999_P (remix.refresh_tables).
+OLD_NAMES = ('zz_acrdaily_stagelist_9_P', 'zz_acrdaily_stagelist_10_P')
 EXTS = ('pak', 'ucas', 'utoc')
 OFF = '.acrdaily-off'
 # the tables (under /Game/Data, the game's acr/Content/Data): the stage list
@@ -388,10 +390,20 @@ def _union(old, new, prop):
     a, b = entries(old), entries(new)
     if a is None or b is None:
         return new
-    key = lambda e: json.dumps(e.get('Value'), sort_keys=True)   # noqa: E731
-    got = [copy.deepcopy(e) for e in a['Value']]
-    have = {key(e) for e in got}
-    got += [copy.deepcopy(e) for e in b['Value'] if key(e) not in have]
+
+    def key(e):
+        # (an entry by what it names, e.g. Table Tracks / Row FrencqWidehem: two copies of one set's row may write the
+        # same entry with other bookkeeping, and a set holds each once; 13 Dec 2026 Wales listed its stages 9 times)
+        v = e.get('Value') if isinstance(e, dict) else e
+        if isinstance(v, list):
+            return json.dumps([(p.get('Name'), p.get('Value')) if isinstance(p, dict) else p for p in v])
+        return json.dumps(v, sort_keys=True)
+    got, have = [], set()
+    for e in a['Value'] + b['Value']:
+        k = key(e)
+        if k not in have:
+            have.add(k)
+            got.append(copy.deepcopy(e))
     for i, e in enumerate(got):
         e['Name'] = str(i)
     out = copy.deepcopy(new)

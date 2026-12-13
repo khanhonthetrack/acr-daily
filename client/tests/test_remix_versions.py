@@ -108,3 +108,30 @@ class Versions(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class RefreshTables(unittest.TestCase):
+    """ACR Remixer's menu tables made again after the app changed another set (remix.refresh_tables, 13 Dec 2026: a
+    community stage just put in wasn't in the game's menu until the next remixed stage went in)."""
+
+    def test_only_when_its_tables_are_in_the_game(self):
+        game = tempfile.mkdtemp()
+        runs = []
+        with mock.patch.object(remix, 'installer', lambda cmd: ['remixer.exe']), \
+                mock.patch.object(remix, '_run', lambda cmd, args, progress=None, timeout=1800: runs.append((cmd, args))):
+            self.assertFalse(remix.refresh_tables(game))
+            self.assertFalse(remix.refresh_tables(None))
+            os.makedirs(remix.mods(game))
+            open(os.path.join(remix.mods(game), remix.REMIXER_TABLES + '.utoc'), 'wb').close()
+            self.assertTrue(remix.refresh_tables(game))
+        self.assertEqual(runs, [(['remixer.exe'], ['tables', '--paks', remix.paks(game)])])
+
+    def test_never_raises(self):
+        game = tempfile.mkdtemp()
+        os.makedirs(remix.mods(game))
+        open(os.path.join(remix.mods(game), remix.REMIXER_TABLES + '.utoc'), 'wb').close()
+
+        def fail(*a, **k):
+            raise remix.RemixError('build', 'no')
+        with mock.patch.object(remix, 'installer', lambda cmd: ['remixer.exe']), mock.patch.object(remix, '_run', fail):
+            self.assertFalse(remix.refresh_tables(game))

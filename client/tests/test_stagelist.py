@@ -45,7 +45,10 @@ class Ids(unittest.TestCase):
         self.assertEqual(sl.pak_order('pakchunk99-WrcgStages_P'), 103)
         self.assertEqual(sl.pak_order('zz_acrxs_registry_P'), 103)
         self.assertEqual(sl.pak_order('pakchunk99-SandoRegistry_2_P'), 303)        # (Sando's list: above the plain ones)
-        self.assertEqual(sl.pak_order(sl.NAME), 1103)                                 # (ours: above them all)
+        self.assertEqual(sl.pak_order(sl.NAME), 100003)                               # (ours: above the sets')
+        # (Seby31's Créquy's list, 13 Dec 2026: below ours; ACR Remixer's _9999_P above it: remix.refresh_tables)
+        self.assertLess(sl.pak_order('zzz_ACR_MapsTablesCrequy_100_P'), sl.pak_order(sl.NAME))
+        self.assertLess(sl.pak_order(sl.NAME), sl.pak_order('pakchunk99-Tables_Stagegen_9999_P'))
         # (ACR Remixer's tables: _9_P, as ours was; tied, the game took its copy, without Lousã or Tossa: 4 Dec 2026)
         self.assertLess(sl.pak_order('pakchunk99-Tables_Stagegen_9_P'), sl.pak_order(sl.NAME))
 
@@ -93,6 +96,11 @@ class Merge(unittest.TestCase):
         self.assertEqual([t['Value'][1]['Value'] for t in tracks], ['FrencqWidehem', 'CamiersLongvilliersV2', 'BernieullesRollez'])
         self.assertEqual([t['Name'] for t in tracks], ['0', '1', '2'])
         self.assertEqual(r['Value'][1]['Value'], 'BernieullesRollezNord')        # (the rest: the later copy's)
+        # (one entry written twice, or with other bookkeeping by another copy: once; 13 Dec 2026 Wales listed 9 times)
+        d = loc('FrencqWidehem', 'FrencqWidehem', 'BernieullesRollez')
+        d['Value'][0]['Value'][1]['Value'][0]['ArrayIndex'] = 0
+        m2, _b, _c = sl.merge(table([row('Wales', 'W')], names + ['Wales', 'W']), [('neyte', a), ('other:x', table([d], names + ['FrencqWidehem', 'BernieullesRollez']))])
+        self.assertEqual([t['Value'][1]['Value'] for t in sl._rows(m2)[1]['Value'][0]['Value']], ['FrencqWidehem', 'BernieullesRollez'])
         # (another table: the later copy, as before)
         other = table([row('X', 'a')], ['DT_Tracks', 'X', 'a'])
         later = table([row('X', 'b')], ['DT_Tracks', 'X', 'b'])
