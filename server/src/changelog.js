@@ -75,6 +75,16 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    // since 0.2.13: licence tests made with remixer acrd.7 (acrd.6 ground, acrd.7 forest + gantries). English only
+    // until the release (translate then).
+    version: '0.2.14', date: '2026-12-13', title: N_("Licence tests look finished"), photo: 'remix',
+    changes: [
+      FIX(N_("Licence tests: the start and finish arches stand over their lines again, so you see where a test ends.")),
+      FIX(N_("Licence tests: a forest around the made-up part of the road, no more bare grey hills in the distance.")),
+      FIX(N_("Licence tests: no floating plants or rocks, and no grass or ground over the road.")),
+    ],
+  },
+  {
     // since 0.2.12 (5f659d4f..): CAREER > LICENCES (career-licences, CAREER's seasons off: ROAD TO PRO soon), the menu
     // (CAREER on HOME, CODRIVER split), licences on profiles, ACR DAILY's own remixer build (remixer/), #113-#121.
     version: '0.2.13', date: '2026-12-12', title: N_("CAREER opens with LICENCES, and a cleaner REMIX"), photo: 'remix',
