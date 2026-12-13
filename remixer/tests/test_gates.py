@@ -72,3 +72,15 @@ def test_the_lines_gantries_go_with_them():
     st = {"start": (194.0, 402.0), "finish": (10441.0, 10687.0), "spawn": 0.0, "L": 10891.0}
     held = gate_plan(st, [(0.0, 421.0), (421.0, 747.0), (747.0, 1010.0)])
     assert held(400.0, g) is None                         # Munster's start, on the first piece: stays with it
+
+
+def test_the_stop_controls_cars_and_marshals_near_a_moved_finish():
+    # (Elatia, 13 Dec 2026: an SUV and a motorhome on the road 10 m from the moved finish, marshals on it)
+    from stagegen.build.gates import STOP_CROWD_LAT_M, STOP_VEHICLE_LAT_M, stop_clear_lateral
+    for kind in ("BC_SuvA_C", "BC_MotorhomeA_C", "BC_StationWagonA_C", "BC_SedanB_C", "BC_VanA_C", "BC_MpvA_C",
+                 "BC_HatchbackA_C", "BC_SecurityCarA_C", "BC_TractorA_C", "BC_Ambulance_C", "BC_MediaVan_C"):
+        assert stop_clear_lateral(kind) == STOP_VEHICLE_LAT_M, kind
+    assert stop_clear_lateral("BC_CrowdSystemSpawnerBakedActor_C") == STOP_CROWD_LAT_M
+    for kind in ("BC_GantryGreece_C", "RaceSector", "BC_JunctionDirectionSign_C", "StaticMeshActor", "BC_BushA_C",
+                 "BC_PostRaceCamera_C", "SuvA"):
+        assert stop_clear_lateral(kind) is None, kind

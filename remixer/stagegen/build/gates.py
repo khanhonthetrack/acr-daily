@@ -38,6 +38,30 @@ def is_gantry(kind: str) -> bool:
     return GANTRY_WORD in kind
 
 
+# A finish moved onto the last piece (gate_plan) stands among what was after the level's own finish: its stop
+# control's parked cars and marshals (Elatia: from 212 m after its finish; the last piece starts there, so the moved
+# line had an SUV and a motorhome on the road 10 m after it and marshals on it; ACR DAILY 13 Dec 2026). Those near the
+# road, from a little before the moved line to the road's end, are taken off (wp.py).
+STOP_CLEAR_BEFORE_M = 50.0
+STOP_CLEAR_AFTER_M = 1000.0  # (to the road's end)
+STOP_VEHICLES = ("Suv", "Sedan", "Van", "Motorhome", "StationWagon", "Hatchback", "Mpv", "Tractor", "SecurityCar",
+                 "Ambulance", "MediaVan", "Pickup", "Truck", "Camper")
+STOP_VEHICLE_LAT_M = 10.0  # a parked vehicle's middle this close to the road's centre line
+STOP_CROWD_LAT_M = 7.0  # a crowd spawner (marshals, people) this close
+
+
+def stop_clear_lateral(kind: str) -> float | None:
+    """How close to the road a prop of this kind may not stand near a moved finish (m), or None (any distance)."""
+    if not kind.startswith("BC_"):
+        return None
+    name = kind[3:]
+    if name.startswith("CrowdSystemSpawner"):
+        return STOP_CROWD_LAT_M
+    if any(name.startswith(v) for v in STOP_VEHICLES):
+        return STOP_VEHICLE_LAT_M
+    return None
+
+
 def timing_stations(fs, ws) -> dict | None:
     """The level's start and finish groups along ws.stage's centre line (m): {'start': (first, line), 'finish':
     (line, last), 'spawn': s or None}; a group None where none is found. The start group: every timing actor within

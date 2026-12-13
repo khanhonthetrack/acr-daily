@@ -917,6 +917,7 @@ def build_wp_stage(
     # a pace-notes stage (a generated connector between the level's first and last pieces): its start and finish
     # lines onto those pieces (ACR DAILY, gates.py)
     gate_s = None
+    fin_new = None  # the finish line's new station when gates.py moved it onto the last piece (else None)
     if mix is None and any(getattr(p, "kind", None) == "connector" for p in layout.pieces):
         from .gates import gate_plan, timing_stations
 
@@ -927,6 +928,8 @@ def build_wp_stage(
                 f"start/finish lines: start group {_gst['start']}, finish group {_gst['finish']}, spawn {_gst['spawn']}"
                 + (" (onto the first / last pieces)" if gate_s else " (held by the pieces)")
             )
+            if gate_s is not None and _gst.get("finish"):
+                fin_new = gate_s(float(_gst["finish"][0]), "RaceSector")
         except Exception as e:  # noqa: BLE001 (left as before)
             rep.checks.append(f"start/finish lines: not read ({e})")
 
@@ -1016,6 +1019,14 @@ def build_wp_stage(
     new_cl = cl + offset
     new_s = arclength(new_cl)
     new_head = headings(new_cl, new_s)
+    # the finish moved onto the last piece (gates.py) lands among what stood after the level's own finish: its stop
+    # control's parked cars, campers and marshals, then right after the line or before it, in the braking zone (Elatia:
+    # an SUV and a motorhome on the road 10 m from the finish, ACR DAILY 13 Dec 2026). Those near the road go.
+    stop_zone = None
+    if fin_new is not None:
+        from .gates import STOP_CLEAR_AFTER_M, STOP_CLEAR_BEFORE_M
+
+        stop_zone = (cKDTree(new_cl[:, :2]), fin_new - STOP_CLEAR_BEFORE_M, fin_new + STOP_CLEAR_AFTER_M, [0, 0])
     src_head = headings(src.points, source_station)
 
     def lat_ok(s, d, base):
@@ -2247,6 +2258,16 @@ def build_wp_stage(
                     # (Bollene: a house of the start village stood on it)
                     park(c)
                     continue
+                if stop_zone is not None and k == len(pieces) - 1:
+                    from .gates import stop_clear_lateral
+
+                    lat = stop_clear_lateral(kind)
+                    if lat is not None:
+                        d_, i_ = stop_zone[0].query(loc[:2])
+                        if d_ < lat and stop_zone[1] <= new_s[min(int(i_), len(new_s) - 1)] <= stop_zone[2]:
+                            park(c)  # (gates.py: the stop control's cars and marshals, off the moved finish)
+                            stop_zone[3][0 if lat > 8 else 1] += 1
+                            continue
                 put(c, loc, rot, kind)
 
         # PCG forest (HISM trees on PCGPartitionActors, positions relative to the
@@ -2338,6 +2359,11 @@ def build_wp_stage(
     if gate_s is not None:
         g_ = [(a, b) for k_, a, b in rep.relocated if k_.startswith("line:") and "Gantry" in k_]
         rep.checks.append(f"start/finish lines: {len(g_)} gantries moved with them " + str(g_[:8]))
+    if stop_zone is not None:
+        rep.checks.append(
+            f"stop control: {stop_zone[3][0]} vehicles and {stop_zone[3][1]} crowds near the road taken off "
+            f"({stop_zone[1]:.0f}-{stop_zone[2]:.0f} m, the moved finish at {fin_new:.0f} m)"
+        )
     if "move" in (cfg.forest, cfg.grass, cfg.foliage_tool):
         rep.checks.append(
             f"forest: {rep.moved['forest trees']} trees moved, {rep.moved['forest trees hidden']} "

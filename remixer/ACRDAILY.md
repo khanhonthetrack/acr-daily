@@ -24,6 +24,15 @@ ACR DAILY app (MIT): the app downloads its build and runs it as a command line (
 Checked with the tests (`python -m pytest tests -m "not game"`) only; not yet driven in the game. These should go back
 upstream as pull requests (AGENTS.md).
 
+## 0.4.5-acrd.8 (13 Dec 2026): no parked cars at a moved finish
+
+15. **The stop control's cars and marshals go from a moved finish** (`stagegen/build/gates.py` `stop_clear_lateral`,
+    `build/wp.py`): a finish line moved onto the last piece (item 6) stands among what was after the level's own
+    finish, its stop control: on Elatia the last piece starts there, and the moved line had an SUV and a motorhome on
+    the road 10 m after it and marshals on it (the braking zone). Parked vehicles within 10 m of the road and crowd
+    spawners within 7 m, from 50 m before the moved finish to the road's end, are taken off with their collision. A
+    finish a piece holds is untouched. Elatia R4: 15 vehicles and 1 crowd.
+
 ## 0.4.5-acrd.7 (12 Dec 2026): a forest around generated stages
 
 13. **The generated surroundings are planted** (`SYNTH_FOREST_M`, 800 m from the route, trees ~9 m apart): only
