@@ -84,6 +84,11 @@ VERSIONS = {
                              'stagegen-backend.exe',
                      'size': 58246085, 'sha256': '4eeb94055307c02d08bc874c182bb232c9fe55776bbd76553bddadc56a19f07d',
                      'bare': True},
+    # (13 Dec 2026: the finish arch over the line the clock stops at, ACRDAILY.md 16: Saverne's stood 60 m after it)
+    '0.4.5-acrd.9': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.9/'
+                             'stagegen-backend.exe',
+                     'size': 58245971, 'sha256': 'da87778f133ebfe22186afc0642e74ca302faa473972759c7a24b81adf88043f',
+                     'bare': True},
 }
 # What puts a made stage into the game and takes it out (install / uninstall: the stage's files copied, the game's stage
 # tables merged with every set's), whatever version made it: putting it in makes nothing, so the stage stays the same,
