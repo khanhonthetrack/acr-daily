@@ -89,6 +89,11 @@ VERSIONS = {
                              'stagegen-backend.exe',
                      'size': 58245971, 'sha256': 'da87778f133ebfe22186afc0642e74ca302faa473972759c7a24b81adf88043f',
                      'bare': True},
+    # (13 Dec 2026: Saverne's finish arch, its gantry known by its class, ACRDAILY.md 17: no arch at its finish)
+    '0.4.5-acrd.10': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.10/'
+                              'stagegen-backend.exe',
+                      'size': 58247851, 'sha256': 'b05525c87875b375df3f8132f422b899bf788a96e540f160ae7a3b72813a476a',
+                      'bare': True},
 }
 # What puts a made stage into the game and takes it out (install / uninstall: the stage's files copied, the game's stage
 # tables merged with every set's), whatever version made it: putting it in makes nothing, so the stage stays the same,
