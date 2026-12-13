@@ -886,6 +886,25 @@ def _background_meshes(fs, main: Package, backdrop_too: bool = False) -> list[st
     return out
 
 
+def _ends_are_the_levels(layout: Layout, best, cuts, L_src: float, tol: float = 5.0) -> bool:
+    """The stage's first piece is the level's own start (from 0 m, forwards) and its last the level's own end (to its
+    last metre, forwards): a pace-notes stage (a connector between them) always; a remixed one when its search forced
+    them (the start and end segments). gates.gate_plan reads the pieces' stations so. (ACR DAILY 13 Dec 2026)"""
+    if any(getattr(p, "kind", None) == "connector" for p in layout.pieces):
+        return True
+    try:
+        st = list(reversed(list(best.chain())))
+        a, b = st[0], st[-1]
+        return (
+            not a.piece.reversed
+            and float(cuts[a.rng.a].s) <= tol
+            and not b.piece.reversed
+            and float(cuts[b.rng.b].s) >= L_src - tol
+        )
+    except Exception:  # noqa: BLE001 (not understood: the lines as before)
+        return False
+
+
 def build_wp_stage(
     layout: Layout,
     best: TState,
@@ -915,10 +934,15 @@ def build_wp_stage(
     s_ends = [(0.0, L_src)] if mix is None else list(zip(mix.s_off, mix.s_end))
     L_host = s_ends[0][1]
     # a pace-notes stage (a generated connector between the level's first and last pieces): its start and finish
-    # lines onto those pieces (ACR DAILY, gates.py)
+    # lines onto those pieces (ACR DAILY, gates.py). A remixed stage too (its first and last pieces the level's own
+    # start and end): its splits, outside those pieces, in the level's order along the new road. Left with the pieces
+    # (or where they were, when no piece holds them), the game, which times sector by sector in order, took no finish:
+    # the REMIX daily of 12 Dec 2026 (Fredriksberg, seed 716978) had its 2330 m split 8 km from the new road and its
+    # 4866 m one on a piece driven backwards; the clock ran on past the finish line to the road's end, and 27 of 104
+    # drivers finished (ACR DAILY 13 Dec 2026, Discord: "no finishing box on remix daily (12/12)")
     gate_s = None
     fin_new = None  # the finish line's new station when gates.py moved it onto the last piece (else None)
-    if mix is None and any(getattr(p, "kind", None) == "connector" for p in layout.pieces):
+    if mix is None and _ends_are_the_levels(layout, best, cuts, L_src):
         from .gates import gate_plan, timing_stations
 
         try:

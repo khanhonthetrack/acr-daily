@@ -24,6 +24,18 @@ ACR DAILY app (MIT): the app downloads its build and runs it as a command line (
 Checked with the tests (`python -m pytest tests -m "not game"`) only; not yet driven in the game. These should go back
 upstream as pull requests (AGENTS.md).
 
+## 0.4.5-acrd.12 (13 Dec 2026): a remixed stage's splits in order, so it finishes
+
+19. **A remixed stage's splits go on its road in the level's order** (`stagegen/build/wp.py` `_ends_are_the_levels`,
+    `stagegen/build/gates.py` `gate_plan`'s split rule, until now for pace-notes stages only): the game times a stage
+    sector by sector, in order. A remixed stage kept each split with the piece holding it, or where it was when none
+    did, so some were kilometres from the new road and others on a piece driven backwards: the finish line was
+    crossed with the clock running on. The REMIX daily of 12 Dec 2026 (Fredriksberg, seed 716978: splits at 2330 m,
+    off the road, and 4866 m, on a reversed piece) finished for 27 drivers of 104 ("no finishing box", Discord).
+    When the stage's first and last pieces are the level's own start and end (forwards, as its search forces them),
+    the splits between them are spread over the new road in their order, as for the pace-notes stages; the start and
+    finish stay with their pieces.
+
 ## 0.4.5-acrd.11 (13 Dec 2026): a mod's versioned packages left out, not a failed build
 
 18. **Versioned packages are left out** (`stagegen/extract/zen.py` `VersionedPackage`, `stagegen/build/tables.py`

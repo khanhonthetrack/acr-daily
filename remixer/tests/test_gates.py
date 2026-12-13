@@ -127,3 +127,17 @@ def test_saverne_forward_finish_arch_by_its_class():
     f = gate_plan(st, [(0.0, 284.0), (284.0, 804.0), (804.0, 1106.0)])
     assert f(9180.3, "BC_GantryAlsace_C") == pytest.approx(f(9180.3)) == pytest.approx(814.0)  # on the clock's line
     assert f(9240.3, "BC_GantryAlsace_C") == pytest.approx(874.0)  # the reverse's start arch with its own line
+
+
+def test_a_remixed_stages_splits_in_order_on_its_road():
+    # (the REMIX daily of 12 Dec 2026: Fredriksberg seed 716978, pieces 0-1212, 5439-6299, 4559-5368r, 6996-7427r,
+    # 11495-12794; its splits at 2330, 4866, 7418-7430 and 10022 m, the first 8 km from the new road, the second on a
+    # piece driven backwards: the clock never stopped)
+    st = {"start": (130.0, 374.0), "finish": (12264.0, 12264.0), "spawn": None, "L": 12794.3, "gantries": []}
+    ranges = [(0.0, 1212.0), (1212.0, 2071.2), (2071.2, 2879.9), (2879.9, 3311.0), (3311.0, 4610.1)]
+    f = gate_plan(st, ranges)
+    assert f(374.0) is None and f(130.0) is None  # (the start, on the first piece: as it was)
+    assert f(12264.0) is None  # (the finish, on the last piece: as it was)
+    splits = [f(s) for s in (2330.0, 4866.0, 7418.0, 7430.0, 10022.0)]
+    assert all(s is not None for s in splits)
+    assert splits == sorted(splits) and 374.0 + 15 <= splits[0] and splits[-1] <= 3311.0 + (12264.0 - 11495.0) - 15
