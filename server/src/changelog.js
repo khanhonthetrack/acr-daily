@@ -75,6 +75,17 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    // since 0.2.15 (14 Dec 2026): Club to World open (licences.js LC.openApp 0.2.16), driven again on acrd.14; medals
+    // eased on the first real runs; DAILIES' cards on one grid. English only: translate at release.
+    version: '0.2.16', date: '2026-12-14', title: N_("All five licences open, and medals within reach"), photo: 'remix',
+    changes: [
+      NEW(N_("LICENCES: Club, National, Continental and World are open: 60 more tests, each timed from its start line to its finish line.")),
+      BETTER(N_("LICENCES: the medal times are easier, set on your first runs: a good club driver now gets gold, and bronze is there for everyone.")),
+      FIX(N_("DAILIES and TIME TRIAL: the cards line up, with their buttons and times level, and REMIX's rules no longer run over the next card.")),
+      NEW(N_("Rallies, championships, cups, 1V1s and private time trials can be set on Neyte's, Seby31's and JAnVi's stages: the app gives them a Rally Weekend in the game.")),
+    ],
+  },
+  {
     // since 0.2.14 (test builds 0.2.14.N): Club to World open to test builds (licences.js LC.openApp), all 75 tests
     // autodriven with acrd.8; overtake.gg stages in COMMUNITY (Neyte x3, Seby31's Créquy; JAnVi's demo off). English only:
     // translate at release.

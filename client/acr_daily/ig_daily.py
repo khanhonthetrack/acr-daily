@@ -4,10 +4,53 @@ does the window's DRIVE (app.drive_click)."""
 from . import photos
 from .i18n import _
 from .ingamekit import (ACC, BG, FG2, GOOD, MUTED, PAGE_W, PANEL, PANEL2, SOFT, WHITE, board, box, chip, col, conditions,
-                        banner, fmt_ms, img, kicker, picture, primary, quiet, row, set_by, sp, stack, stage_name, tab_id,
-                        txt)
+                        banner, fmt_ms, img, kicker, picture, primary, quiet, row, set_by, size, sp, stack, stage_name,
+                        tab_id, txt)
 
 TAB = 'daily'
+
+# ---------------------------------------------------------------------- one grid for every card
+# Every card of DAILIES and TIME TRIAL (SS1, SS2, REMIX, CODRIVER, TT1...) on the same grid (the user, 14 Dec 2026: "Make
+# the dailies windows align somehow, you can also see some overlap in text, it looks bad"; design canvas "ACR DAILY ·
+# Dailies cards in the game"): the photo HEAD_H tall, the name and ONE meta line at its foot; under it a panel INFO_H
+# tall whatever its words, its buttons on its last line, so DRIVE / DRIVEN and the boards under them start level across
+# the cards. Before, each panel was as tall as its words (REMIX's three lines, CODRIVER's two), and REMIX's rules line,
+# never wrapped, ran on over CODRIVER's card.
+HEAD_H = 300
+INFO_H = 176
+CARD_BTN = dict(p=[14, 8, 14, 8], sz=16)  # (DRIVEN + WATCH · 1 LIVE + my time on one line of a 439 card: at 17 and 20 in
+#                                           they ran into the time; French's ROULÉ + REGARDER · 1 EN DIRECT the longest)
+
+
+def card_head(w, picture_node, chip_node, reward, name, meta=''):
+    """The photo with the kind's chip (and FINISH +n CR) at the top, the name (up to 2 lines) and one meta line at the
+    foot; clipped to the card, so no words run onto the next one."""
+    top = col(row(chip_node, sp(fill=1), reward_chip(reward)),
+              sp(h=1, fill=1),
+              txt(name, 30, 'bold', WHITE, sh=True, wrap=True),
+              txt(meta, 16, 'semi', SOFT, sp=60, sh=True, wrap=True) if meta else None,
+              pad=[22, 18, 22, 16], al='f', va='f')
+    return size(stack(picture_node, top), w=w, h=HEAD_H, clip=True)
+
+
+def card_info(what, detail, buttons, right=None):
+    """The panel under the photo, INFO_H tall on every card: what (one line), its detail (a line or two: words, or a
+    node), then the buttons on its foot and `right` (my time, a kicker over a value) at the end of their line."""
+    line = []
+    for b in buttons:
+        if b:
+            line += ([sp(10)] if line else []) + [b]
+    body = col(txt(what, 20, 'semi', WHITE),
+               (txt(detail, 16, 'medium', FG2, wrap=True, pad=[0, 4, 0, 0]) if isinstance(detail, str) else
+                (col(detail, pad=[0, 4, 0, 0]) if detail else None)),
+               sp(h=1, fill=1),
+               row(*line, sp(fill=1), right or sp(h=48)),
+               al='f', va='f')
+    return size(box(body, bg=PANEL, p=[22, 16, 22, 18], al='f', va='f'), h=INFO_H, clip=True)
+
+
+def card_sheet(b, me, sid, title=None):
+    return box(board(b, me, rows=8, title=title, sid=sid), bg=PANEL2, p=[22, 16, 22, 18])
 
 
 def opened(ig):
@@ -57,27 +100,20 @@ def cp_card(ig, w, **o):
     d = cp.day or {}
     st = d.get('stage') if d.get('revealed') else None
     name = ((st.get('menuName') or st.get('stageName') or '').upper() if st else _('HIDDEN UNTIL YOU DRIVE IT'))
-    top = col(row(chip(_('CODRIVER'), fg=BG, bg=CP_ORANGE), sp(fill=1), reward_chip(d.get('reward'))),
-              sp(h=1, fill=1),
-              txt(name, 30, 'bold', WHITE, sh=True, wrap=True),
-              txt(_('A DAILY FOR TWO · ONE DRIVES, ONE READS THE NOTES'), 16, 'semi', SOFT, sp=60, sh=True, wrap=True),
-              pad=[22, 18, 22, 16], al='f', va='f')
-    head = stack(img(picture('codriver', w, 300), w, 300), top)
+    head = card_head(w, img(picture('codriver', w, HEAD_H), w, HEAD_H), chip(_('CODRIVER'), fg=BG, bg=CP_ORANGE),
+                     d.get('reward'), name, _('A DAILY FOR TWO · ONE DRIVES, ONE READS THE NOTES'))
     tries = d.get('tries') or {}
     done = lambda r: _('done') if tries.get(r) else _('not yet')       # noqa: E731
     what = (' · '.join(x for x in (st.get('rally'), st.get('car'), st.get('weatherLabel')) if x) if st
             else _('Stage, car and weather: ?'))
-    info = col(txt(what, 20, 'semi', WHITE, wrap=True),
-               txt(_('Once as the driver (%s), once as the co-driver (%s)') % (done('driver'), done('codriver')), 16,
-                   'medium', FG2, wrap=True, pad=[0, 4, 0, 0]),
-               row(primary(tab_id(TAB, 'cpdrive', 0), _('DRIVE  ›')), sp(fill=1), pad=[0, 16, 0, 0]),
-               pad=[22, 16, 22, 18])
+    info = card_info(what, _('Once as the driver (%s), once as the co-driver (%s)') % (done('driver'), done('codriver')),
+                     [primary(tab_id(TAB, 'cpdrive', 0), _('DRIVE  ›'))])
     b = cp.board
     rows = [{'name': ' + '.join(x for x in ((e.get('driver') or {}).get('name'), (e.get('codriver') or {}).get('name')) if x),
              'steamId': (e.get('driver') or {}).get('steamId'), 'totalMs': e.get('totalMs')}
             for e in (b or {}).get('entries') or []]
-    sheet = board(None if b is None else {'entries': rows}, a.s.get('steamId'), rows=8, title=_('Crews'), sid='daily:board:cp')
-    return col(head, box(info, bg=PANEL), box(sheet, bg=PANEL2, p=[22, 16, 22, 18]), fill=1, **o)
+    sheet = card_sheet(None if b is None else {'entries': rows}, a.s.get('steamId'), 'daily:board:cp', _('Crews'))
+    return col(head, info, sheet, fill=1, **o)
 
 
 HC_RED = '8B0A14'                       # REMIX's colour (the website's #C8102E, darker on the game's pictures)
@@ -90,18 +126,16 @@ def hc_card(ig, w, **o):
     hc = a.hardcore
     day = hc.day or {}
     st = day.get('stage') if day.get('revealed') else None
-    rules = ' · '.join((_('HARDCORE'), _('NO ABS · TC · START ASSIST'), _('NO RESPAWNS'), _('ONE GO')))
     name = (_('%s, REMIXED') % ('%s %s' % (st.get('rally') or '', st.get('stageName') or '')).strip().upper() if st
             else _('A STAGE NOBODY HAS DRIVEN'))
-    top = col(row(chip('REMIX', bg=HC_RED)),
-              sp(h=1, fill=1),
-              txt(name, 30, 'bold', WHITE, sh=True, wrap=True),
-              txt(rules, 16, 'semi', SOFT, sp=60, sh=True),
-              pad=[22, 18, 22, 16], al='f', va='f')
     # (REMIX's own banner, the website's: five remixed stages in slices; the user, 3 Dec 2026)
     # (picture() is the file's path: a page's node only through img(). The bare path was no node, so the card showed
     # no banner at all, 3 Dec 2026)
-    head = stack(img(picture('remix', w, 300), w, 300), top)
+    # (its rules: HARDCORE · ONE GO on the photo, the assists and respawns in the panel; all six on one line ran over
+    # CODRIVER's card, 14 Dec 2026. Its FINISH +n CR a chip as on the other cards, not a time's place in the panel)
+    head = card_head(w, img(picture('remix', w, HEAD_H), w, HEAD_H), chip('REMIX', bg=HC_RED), day.get('reward'), name,
+                     ' · '.join((_('HARDCORE'), _('ONE GO'))))
+    rules = txt(' · '.join((_('NO ABS · TC · START ASSIST'), _('NO RESPAWNS'))), 15, 'semi', SOFT, sp=40, wrap=True)
     if st:
         what = st.get('car', '') + ('  ·  %s' % st['carClass'] if st.get('carClass') else '')
         cond = ' · '.join(x for x in ('%.1f KM' % (st['lengthM'] / 1000) if st.get('lengthM') else '',
@@ -112,21 +146,17 @@ def hc_card(ig, w, **o):
     driven = hc.driven() or hc.phase == 'sent'
     busy = hc.phase in ('starting', 'fetching', 'building', 'installing')
     if driven:
-        button = quiet(tab_id(TAB, 'hcboard', 0), _('DRIVEN'), va='c')
+        button = quiet(tab_id(TAB, 'hcboard', 0), _('DRIVEN'), va='c', **CARD_BTN)
     elif busy:
-        button = quiet(tab_id(TAB, 'hcwait', 0), _('MAKING THE STAGE…'), va='c')
+        button = quiet(tab_id(TAB, 'hcwait', 0), _('MAKING THE STAGE…'), va='c', **CARD_BTN)
     else:
         button = primary(tab_id(TAB, 'hcdrive', 0), _('DRIVE  ›'))
-    reward = day.get('reward')
-    info = col(txt(what, 20, 'semi', WHITE),
-               txt(cond, 16, 'medium', FG2, wrap=True, pad=[0, 4, 0, 0]),
-               txt(hc.status() or ' ', 16, 'semi', SOFT, wrap=True, pad=[0, 6, 0, 0]),
-               row(button, sp(fill=1),
-                   col(kicker(_('Finish')), txt('+%d CR' % reward, 20, 'bold', GOOD), va='c') if reward else sp(h=48),
-                   pad=[0, 12, 0, 0]),
-               pad=[22, 16, 22, 18])
-    sheet = board(hc.board, a.s.get('steamId'), rows=8, title=_('Survivors'), sid='daily:board:hc')
-    return col(head, box(info, bg=PANEL), box(sheet, bg=PANEL2, p=[22, 16, 22, 18]), fill=1, **o)
+    status = hc.status()                       # (while the stage is made: in the place of its words)
+    detail = [txt(status, 16, 'semi', SOFT, wrap=True)] if status else [
+        rules, txt(cond, 16, 'medium', FG2, wrap=True, pad=[0, 4, 0, 0]) if cond else None]
+    info = card_info(what, col(*detail), [button], mine({'board': hc.board}, a.s.get('steamId'), none=None))
+    sheet = card_sheet(hc.board, a.s.get('steamId'), 'daily:board:hc', _('Survivors'))
+    return col(head, info, sheet, fill=1, **o)
 
 
 def card(ig, slot, w, **o):
@@ -134,25 +164,17 @@ def card(ig, slot, w, **o):
     d = a.dailies[slot]
     ch = d['ch']
     km = '%.1f KM' % (ch['lengthM'] / 1000) if ch.get('lengthM') else ''
-    photo = picture(photos.for_rally(ch.get('rally')) or 'dailies', w, 300)
+    photo = picture(photos.for_rally(ch.get('rally')) or 'dailies', w, HEAD_H)
     # (the country in the chip: on the picture alone it couldn't be read, 22 Nov 2026)
-    top = col(row(chip(' · '.join(x for x in ('SS%d' % slot, (ch.get('rally') or '').upper()) if x)),
-                  sp(fill=1), reward_chip(ch.get('reward'))),
-              sp(h=1, fill=1),
-              txt(stage_name(ch).upper(), 30, 'bold', WHITE, sh=True, wrap=True),
-              txt(' · '.join(x for x in (km, (ch.get('surface') or '').upper()) if x), 16, 'semi', SOFT, sp=60, sh=True),
-              pad=[22, 18, 22, 16], al='f', va='f')
-    head = stack(banner(ch.get('stageId'), w, 300, photo), top)   # (the game's own picture of the stage)
+    head = card_head(w, banner(ch.get('stageId'), w, HEAD_H, photo),     # (the game's own picture of the stage)
+                     chip(' · '.join(x for x in ('SS%d' % slot, (ch.get('rally') or '').upper()) if x)),
+                     ch.get('reward'), stage_name(ch).upper(),
+                     ' · '.join(x for x in (km, (ch.get('surface') or '').upper()) if x))
     car = ch.get('car', '') + ('  ·  %s' % ch['carClass'] if ch.get('carClass') else '')
-    info = col(txt(car, 20, 'semi', WHITE),
-               txt(' · '.join(x for x in (conditions(ch), set_by(ch)) if x), 16, 'medium', FG2, wrap=True,
-                   pad=[0, 4, 0, 0]),
-               row(drive_btn(a, slot), sp(12), watch_btn(TAB, slot, d.get('live')),
-                   sp(fill=1), mine(d, a.s.get('steamId')),
-                   pad=[0, 16, 0, 0]),
-               pad=[22, 16, 22, 18])
-    sheet = board(d.get('board'), a.s.get('steamId'), rows=8, sid='daily:board:%s' % slot)   # (mine pinned on screen)
-    return col(head, box(info, bg=PANEL), box(sheet, bg=PANEL2, p=[22, 16, 22, 18]), fill=1, **o)
+    info = card_info(car, ' · '.join(x for x in (conditions(ch), set_by(ch)) if x),
+                     [drive_btn(a, slot), watch_btn(TAB, slot, d.get('live'))], mine(d, a.s.get('steamId')))
+    sheet = card_sheet(d.get('board'), a.s.get('steamId'), 'daily:board:%s' % slot)   # (mine pinned on screen)
+    return col(head, info, sheet, fill=1, **o)
 
 
 def reward_chip(n):
@@ -169,7 +191,7 @@ def drive_btn(a, slot):
     except Exception:
         driven = False
     if driven:
-        return quiet(tab_id(TAB, 'driven', slot), _('DRIVEN'), va='c')
+        return quiet(tab_id(TAB, 'driven', slot), _('DRIVEN'), va='c', **CARD_BTN)
     return primary(tab_id(TAB, 'drive', slot), _('DRIVE  ›'))
 
 
@@ -213,17 +235,18 @@ def refresh_live(ig, kind):
 def watch_btn(tab, slot, live=None):
     """WATCH: the others on this stage now, from the start line (ig_watch.py); how many, when known."""
     n = len([x for x in live or () if x.get('state') == 'live'])
-    return quiet(tab_id(tab, 'watch', slot), (_('WATCH · %d LIVE') % n) if n else _('WATCH'), va='c')
+    return quiet(tab_id(tab, 'watch', slot), (_('WATCH · %d LIVE') % n) if n else _('WATCH'), va='c', **CARD_BTN)
 
 
-def mine(d, me):
-    """My place on the daily so far, or room for it."""
+def mine(d, me, none=''):
+    """My time on the daily so far (a kicker over it, at the end of the buttons' line), or room for it (none: '' a
+    spacer as tall, None nothing)."""
     entries = [e for e in (d.get('board') or {}).get('entries', []) if e.get('totalMs') is not None]
     for i, e in enumerate(entries):
         if e.get('steamId') == me:
             # (the time only: the place is on the board under it; with it, it ran off the card, the user 22 Nov 2026)
-            return col(kicker(_('You')), txt(fmt_ms(e['totalMs']), 20, 'bold', WHITE), va='c')
-    return sp(h=48)                            # (as tall: every card's box the same height)
+            return col(kicker(_('You'), al='r'), txt(fmt_ms(e['totalMs']), 20, 'bold', WHITE, al='r'), va='c')
+    return sp(h=48) if none == '' else none    # (as tall: every card's box the same height)
 
 
 def click(ig, action, arg):
