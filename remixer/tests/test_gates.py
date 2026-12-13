@@ -103,3 +103,27 @@ def test_a_finish_groups_one_gantry_over_the_line_the_clock_stops_at():
     # no gantry known (Munster's and Bollene's are meshes): as before
     st3 = dict(st, gantries=[])
     assert gate_plan(st3, ranges)(9240.3, "StaticMeshActor (Gantry)") == pytest.approx(874.0)
+
+
+def test_saverne_forward_finish_arch_by_its_class():
+    # (13 Dec 2026: Saverne's forward finish arch is a BC_GantryAlsace named StaticMeshActor_UAID_..., at 9180 m; the
+    # 9240 m one is the reversed stage's start arch, hidden driving forward. Both known: each with its line)
+    from stagegen.build.gates import class_leaf, kind_with_class
+
+    class E:
+        def __init__(self, cls):
+            self.class_index = cls
+
+    class P:
+        exports = [E((2 << 62) | (1 << 32) | 7), E((1 << 62) | 5), E((2 << 62) | (0 << 32))]
+
+    names = ["/Game/Data/Marshals/Blueprints/BC_Marshal", "/Game/Props/RallyProps/Gantries/BC_GantryAlsace"]
+    assert class_leaf(P, 0, names) == "BC_GantryAlsace"
+    assert class_leaf(P, 1, names) == "" and class_leaf(P, 9, names) == ""
+    assert kind_with_class("StaticMeshActor", P, 0, names) == "BC_GantryAlsace_C"
+    assert kind_with_class("StaticMeshActor", P, 2, names) == "StaticMeshActor"  # (a marshal stays one)
+    assert kind_with_class("BC_GantryWales_C", P, 2, names) == "BC_GantryWales_C"
+    st = {"start": (36.0, 262.0), "finish": (9180.3, 9240.3), "spawn": None, "L": 9504.3, "gantries": [9180.3, 9240.3]}
+    f = gate_plan(st, [(0.0, 284.0), (284.0, 804.0), (804.0, 1106.0)])
+    assert f(9180.3, "BC_GantryAlsace_C") == pytest.approx(f(9180.3)) == pytest.approx(814.0)  # on the clock's line
+    assert f(9240.3, "BC_GantryAlsace_C") == pytest.approx(874.0)  # the reverse's start arch with its own line

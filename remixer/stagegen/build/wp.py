@@ -33,7 +33,7 @@ from scipy.spatial import cKDTree
 from ..extract.iostore import Container, GameFS, base_game_fs
 from ..extract.real import WPSource
 from ..extract.splines import level_splines, read_spline_points
-from ..extract.zen import Package
+from ..extract.zen import Package, read_name_batch
 from ..geometry import arclength, headings, resample, rot_z
 from ..layout import Layout
 from ..pacenotes import generate
@@ -75,7 +75,7 @@ SKIP_OWNERS = (
 )
 SKIP_WORDS = ("Sky", "Weather", "Fog", "Cloud", "Atmosphere", "PostProcess", "Moon", "Sun")
 GATE_KINDS_ = ("RaceSector", "BC_StartSequenceTrigger_C", "BC_CompleStartTargetPoint_C")  # (gates.py's)
-from .gates import is_gantry  # noqa: E402 (the lines' gantries go with them)
+from .gates import is_gantry, kind_with_class  # noqa: E402 (the lines' gantries go with them)
 
 
 @dataclass
@@ -2030,6 +2030,7 @@ def build_wp_stage(
             if gate_s is not None
             else {}
         )
+        imp_names_ = read_name_batch(pk.d, pk.imported_pkg_names_off)[0] if gate_s is not None else []
 
         src_ = pkg_src[path]
 
@@ -2194,6 +2195,8 @@ def build_wp_stage(
             if owner.startswith(SKIP_OWNERS) or any(w in owner for w in SKIP_WORDS):
                 continue
             kind = owner.split("_UAID")[0].rstrip("0123456789_")
+            if gate_s is not None:  # (a gantry blueprint under a mesh actor's name: gates.kind_with_class)
+                kind = kind_with_class(kind, pk, c.owner, imp_names_)
             if kind in cfg.debug_skip_kinds:
                 continue
             # left where it is (no piece wants it: in the emptied original

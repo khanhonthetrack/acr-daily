@@ -24,6 +24,17 @@ ACR DAILY app (MIT): the app downloads its build and runs it as a command line (
 Checked with the tests (`python -m pytest tests -m "not game"`) only; not yet driven in the game. These should go back
 upstream as pull requests (AGENTS.md).
 
+## 0.4.5-acrd.10 (13 Dec 2026): Saverne's finish arch, found by its class
+
+17. **A gantry is known by its class too** (`stagegen/build/gates.py` `kind_with_class`): an actor's kind was read
+    from its name only, and Saverne's start and finish arches are `BC_GantryAlsace` actors named
+    `StaticMeshActor_UAID_...`. The forward finish's (9180 m) has only its truss legs as meshes of its own, narrower
+    than the 3 m the mesh gantries need, so it stayed 8 km from the new road; the one gantry acrd.9 moved over the line
+    (9240 m) is the reversed stage's start arch, in the reverse's props data layer, never shown driving forward. The
+    class (the export's class import) now says it is a gantry, in the gates and the move alike. Saverne C7 driven: the
+    Rally Alsace arch over the line at 814 m, where the clock stops. Munster's and Bollene's mesh-named gantries are
+    found as before (2 and 4 in their finish groups: acrd.9's one-gantry rule does not apply, as before).
+
 ## 0.4.5-acrd.9 (13 Dec 2026): the finish arch where the clock stops
 
 16. **A finish group's one gantry goes over the line the clock stops at** (`stagegen/build/gates.py`): the game stops

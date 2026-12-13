@@ -38,6 +38,37 @@ def is_gantry(kind: str) -> bool:
     return GANTRY_WORD in kind
 
 
+def class_leaf(pk, export: int, names: list | None = None) -> str:
+    """The last part of the path of an export's class when it is a blueprint of another package
+    ('/Game/Props/RallyProps/Gantries/BC_GantryAlsace' -> 'BC_GantryAlsace'), else ''. names: the package's
+    imported package names (read_name_batch at imported_pkg_names_off), to read them once per package."""
+    from ..extract.zen import read_name_batch
+
+    if not 0 <= export < len(pk.exports):
+        return ""
+    v = pk.exports[export].class_index
+    if v >> 62 != 2:  # (not a package import: an engine class, StaticMeshActor itself...)
+        return ""
+    if names is None:
+        names, _ = read_name_batch(pk.d, pk.imported_pkg_names_off)
+    i = (v >> 32) & 0x3FFFFFFF
+    return names[i].rsplit("/", 1)[-1] if i < len(names) else ""
+
+
+# An actor's kind is read from its name (BC_GantryWales_C_UAID_...), but a gantry placed as a mesh actor and changed
+# to the gantry blueprint keeps the mesh actor's name: Saverne's start and finish arches are BC_GantryAlsace actors
+# named StaticMeshActor_UAID_..., the finish's with only its truss legs as meshes of their own (narrower than the
+# 3 m gantry_meshes asks for). Not taken for a gantry, the forward finish's arch stayed 8 km from the new road, and
+# acrd.9 put the one gantry it found (the reversed stage's start arch, in the reverse's props layer: never shown
+# driving forward) over the line: no arch at Saverne's finish (ACR DAILY 13 Dec 2026). The class says what it is.
+def kind_with_class(kind: str, pk, export: int, names: list | None = None) -> str:
+    """kind (from the actor's name), or '<class>_C' when the name says no gantry and its class is one."""
+    if is_gantry(kind):
+        return kind
+    leaf = class_leaf(pk, export, names)
+    return f"{leaf}_C" if leaf and is_gantry(leaf) else kind
+
+
 # A finish moved onto the last piece (gate_plan) stands among what was after the level's own finish: its stop
 # control's parked cars and marshals (Elatia: from 212 m after its finish; the last piece starts there, so the moved
 # line had an SUV and a motorhome on the road 10 m after it and marshals on it; ACR DAILY 13 Dec 2026). Those near the
@@ -85,13 +116,16 @@ def timing_stations(fs, ws) -> dict | None:
             continue
     rules = learn_rules(pkgs)
     start, lines, finish, spawn, gantries = [], [], [], [], []
+    from ..extract.zen import read_name_batch
+
     for pk in pkgs:
         ex = pk.exports
+        imp_names = read_name_batch(pk.d, pk.imported_pkg_names_off)[0]
         for c in decode_components(pk, rules):
             if not (c.root and c.loc is not None):
                 continue
             owner = ex[c.owner].name if c.owner < len(ex) else ""
-            kind = owner.split("_UAID")[0].rstrip("0123456789_")
+            kind = kind_with_class(owner.split("_UAID")[0].rstrip("0123456789_"), pk, c.owner, imp_names)
             d, i = tree.query(np.asarray(c.loc, np.float64)[:2] / 100)
             s = float(station[i])
             if "PlayerStart" in owner and d < 300:
