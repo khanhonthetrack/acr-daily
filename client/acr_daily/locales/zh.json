@@ -3094,5 +3094,7 @@
  "SETTING UP %s": "正在设置 %s",
  "Your test is set up. At the Service Park: START STAGE. After each run, DRIVE again in CAREER for another go.": "你的测试已设置好。在维修区：START STAGE。每跑完一次，在生涯里再按“出发”再来一次。",
  "LICENCE TEST · %d%%": "执照测试 · %d%%",
- "LICENCE: not counted: drive it as a Single Rally Stage.": "执照：不计：请以 Single Rally Stage 来跑。"
+ "LICENCE: not counted: drive it as a Single Rally Stage.": "执照：不计：请以 Single Rally Stage 来跑。",
+ "Putting the new stages into the game: %d of %d...": "正在把新赛段放入游戏：%d / %d...",
+ "Adding them to the stage list...": "正在加入赛段列表..."
 }

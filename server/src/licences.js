@@ -50,7 +50,7 @@ import { SURFACE, describe } from './conditions.js';
 import { validateRun } from './validate.js';
 import { levelOf } from './hardcore.js';
 import { WEEKEND_RULES } from './weekend.js';
-import { N_ } from './i18n.js';
+import { N_, t, registerData } from './i18n.js';
 import { timesAt } from './realism.js';
 
 export const LC = {
@@ -704,6 +704,43 @@ async function submit(req, env, me, now, deps) {
     medal: medalOf(b.medals, v.totalMs), bestMedal: mine ? mine.medal : null, medals: b.medals,
     rank: mine ? mine.rank : null, drivers: b.drivers });
 }
+
+// The licences' words in the request's language (the app sends its own as Accept-Language; the website's page fetches
+// with its cookie): each licence's name and about, each test's title, focus, objective, learn and its weather and time
+// of day as shown (13 Dec 2026, the user: "Translate everything missing. Including the licence description stuff").
+// Only what is shown: the rally, the stage's name, the track and its prefix, menuName, the stage id, the car and the
+// remix spec stay as they are, the app matches the game's telemetry and menu with them (licences.py _make, judge.py),
+// picks the rally's photo by it (ig_career.py) and the website its picture (licencespage.js SHOT).
+const said = (s) => (typeof s === 'string' && s ? t(s) : s);
+/** 'Afternoon (16:00)' in the language: its time of day said, the hour as it is. */
+export const timeSaid = (s) => {
+  const m = typeof s === 'string' ? s.match(/^(.+?) \((\d{1,2}:\d{2})\)$/) : null;
+  return m ? `${t(m[1])} (${m[2]})` : said(s);
+};
+export function testWords(x) {
+  if (!x || typeof x !== 'object') return x;
+  for (const k of ['title', 'focus', 'objective', 'learn', 'weatherLabel']) if (k in x) x[k] = said(x[k]);
+  if ('timeLabel' in x) x.timeLabel = timeSaid(x.timeLabel);
+  return x;
+}
+export function licenceWords(j) {
+  for (const l of (j && j.licences) || []) {
+    l.name = said(l.name);
+    l.about = said(l.about);
+    for (const x of l.tests || []) testWords(x);
+  }
+  if (j && typeof j.title === 'string' && Array.isArray(j.entries)) j.title = said(j.title);   // (a test's board)
+  return j;
+}
+registerData(/^\/api\/licences(\/board)?$/, licenceWords);
+// (a driver's licence on their page: its name)
+registerData(/^\/api\/drivers\/[^/]+$/, (j) => {
+  const l = j && j.licence;
+  if (l && typeof l === 'object') {
+    l.name = said(l.name);
+    if (l.next && typeof l.next === 'object') l.next.name = said(l.next.name);
+  }
+});
 
 /** /api/licences...: a Response, or null when the path isn't one. deps: as the time trial's (index.js ttDeps). */
 export async function licencesApi(req, env, path, url, me, sameOrigin, now, deps) {

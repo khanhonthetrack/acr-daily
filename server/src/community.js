@@ -1,3 +1,5 @@
+import { t, registerData } from './i18n.js';
+
 // Community content: what the app's COMMUNITY page lists and installs into the game (client acr_daily/community.py).
 // Two categories, tracks and cars. Every item says who made it (`author`) and everyone it owes (`credits`: its makers,
 // its tools, its data), shown on its card.
@@ -685,6 +687,21 @@ export function itemOfStage(stageId) {
   const id = String(stageId || '').toLowerCase();
   return ITEMS.find((it) => (it.stages || []).some((s) => s.stageId.toLowerCase() === id)) || null;
 }
+
+/** Each item's words as its card shows them (subtitle, description), for their translations: tools/i18n/extract.py
+ *  reads them from here (they are put together from pieces, so it can't read them from the code). */
+export const CARD_WORDS = [...new Set(ITEMS.flatMap((it) => [it.subtitle, it.description]).filter((s) => typeof s === 'string' && s))];
+// The cards in the request's language (the app sends its own as Accept-Language; 13 Dec 2026, the user: "Translate
+// everything missing"): the subtitle and description only. The name, the author, the stages' names and the location
+// stay as they are (the game's menu shows them so; the app matches the stages by them), and so do the terms and the
+// credits (the makers' own conditions and the attributions their data asks for, as written).
+registerData(/^\/api\/community$/, (j) => {
+  for (const c of (j && j.categories) || []) {
+    for (const it of c.items || []) {
+      for (const k of ['subtitle', 'description']) if (typeof it[k] === 'string' && it[k]) it[k] = t(it[k]);
+    }
+  }
+});
 
 /** The menu names of the community stages: {stageId: name}. */
 export const COMMUNITY_MENU_NAMES = Object.fromEntries(ITEMS.flatMap((it) => (it.stages || []).map((s) => [s.stageId, s.name])));

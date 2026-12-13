@@ -3094,5 +3094,7 @@
  "SETTING UP %s": "%s を準備中",
  "Your test is set up. At the Service Park: START STAGE. After each run, DRIVE again in CAREER for another go.": "テストの準備ができました。サービスパークで START STAGE。走るたびに、キャリアでもう一度「ドライブ」してやり直し。",
  "LICENCE TEST · %d%%": "ライセンステスト · %d%%",
- "LICENCE: not counted: drive it as a Single Rally Stage.": "ライセンス：カウントされません：Single Rally Stage で走ってください。"
+ "LICENCE: not counted: drive it as a Single Rally Stage.": "ライセンス：カウントされません：Single Rally Stage で走ってください。",
+ "Putting the new stages into the game: %d of %d...": "新しいステージをゲームに入れています: %d / %d...",
+ "Adding them to the stage list...": "ステージ一覧に追加しています..."
 }

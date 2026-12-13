@@ -3148,5 +3148,7 @@
  "SETTING UP %s": "PREPARANDO %s",
  "Your test is set up. At the Service Park: START STAGE. After each run, DRIVE again in CAREER for another go.": "Seu teste está preparado. No parque de assistência: START STAGE. Depois de cada passagem, PILOTAR de novo em CARREIRA para outra tentativa.",
  "LICENCE TEST · %d%%": "TESTE DE LICENÇA · %d%%",
- "LICENCE: not counted: drive it as a Single Rally Stage.": "LICENÇA: não conta: pilote como Single Rally Stage."
+ "LICENCE: not counted: drive it as a Single Rally Stage.": "LICENÇA: não conta: pilote como Single Rally Stage.",
+ "Putting the new stages into the game: %d of %d...": "Colocando as novas especiais no jogo: %d de %d...",
+ "Adding them to the stage list...": "Adicionando à lista de especiais..."
 }

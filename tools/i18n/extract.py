@@ -155,7 +155,23 @@ def web_strings():
     src = open(os.path.join(WEB, 'i18n.js'), encoding='utf-8').read()
     for m in re.finditer(r"N_\('((?:[^'\\]|\\.)*)'\)", src):
         out.setdefault(m.group(1), None)
+    for s in card_words():
+        out.setdefault(s, None)
     return out
+
+
+def card_words():
+    """The COMMUNITY cards' subtitles and descriptions (server src/community.js CARD_WORDS: put together from pieces,
+    so read by running it with node). Raises when node can't be run: the check would miss them."""
+    import shutil
+    import subprocess
+    node = os.environ.get('NODE') or shutil.which('node') or os.path.join(
+        os.environ.get('LOCALAPPDATA', ''), 'Programs', 'nodejs', 'node.exe')
+    url = 'file:///' + os.path.join(WEB, 'community.js').replace('\\', '/')
+    r = subprocess.run([node, '--input-type=module', '-e',
+                        'const m = await import(%s); process.stdout.write(JSON.stringify(m.CARD_WORDS));' % json.dumps(url)],
+                       capture_output=True, text=True, encoding='utf-8', check=True)
+    return json.loads(r.stdout)
 
 
 API = re.compile(r"(?<![\w$.])(?:err\(\s*|error:\s*|throw new Error\(\s*|new Gone\(\s*|apiTail\(\s*)")

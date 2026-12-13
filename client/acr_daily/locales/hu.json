@@ -3094,5 +3094,7 @@
  "SETTING UP %s": "%s BEÁLLÍTÁSA",
  "Your test is set up. At the Service Park: START STAGE. After each run, DRIVE again in CAREER for another go.": "A teszted beállítva. A szervizparkban: START STAGE. Minden menet után újra INDULÁS a KARRIERBEN egy újabb próbához.",
  "LICENCE TEST · %d%%": "LICENCTESZT · %d%%",
- "LICENCE: not counted: drive it as a Single Rally Stage.": "LICENC: nem számít: Single Rally Stage-ként autózd."
+ "LICENCE: not counted: drive it as a Single Rally Stage.": "LICENC: nem számít: Single Rally Stage-ként autózd.",
+ "Putting the new stages into the game: %d of %d...": "Az új szakaszok betöltése a játékba: %d / %d...",
+ "Adding them to the stage list...": "Hozzáadás a szakaszlistához..."
 }
