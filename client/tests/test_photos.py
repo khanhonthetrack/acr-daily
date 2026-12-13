@@ -20,6 +20,8 @@ PARTS += ('replay', 'codriver')          # (26 Nov 2026: the REPLAY tile, a TV h
 SCREENSHOTS = ('thierache', 'chemin-erables')
 PARTS += SCREENSHOTS
 PARTS += ('remix',)                      # (REMIX's card: the website's banner, five remixed stages, 3 Dec 2026)
+# (CAREER's art, drawn for ACR DAILY: tools/career_art/render-tiles.cjs, 13 Dec 2026)
+PARTS += ('career-ladder', 'career-pro', 'career-licence', 'career-banner')
 RALLIES = ('Monte Carlo', 'Greece', 'Alsace', 'Wales', 'Livigno')
 FREE = ('CC0 1.0', 'CC BY 2.0', 'CC BY 3.0', 'CC BY 4.0', 'Public domain')
 SHARE_ALIKE = {'community': 'CC BY-SA',   # (the photos under share-alike: COMMUNITY's and REPLAY's (26 Nov 2026, cropped,

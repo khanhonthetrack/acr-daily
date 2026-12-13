@@ -3770,5 +3770,6 @@ export default {
  "WRC Generations · Mexico · gravel": "WRC Generations · Mexiko · Schotter",
  "WRC Generations · Germany · tarmac": "WRC Generations · Deutschland · Asphalt",
  "WRC Generations · Portugal · gravel": "WRC Generations · Portugal · Schotter",
- "WRC Generations · Sweden · snow": "WRC Generations · Schweden · Schnee"
+ "WRC Generations · Sweden · snow": "WRC Generations · Schweden · Schnee",
+ "Type a name first.": "Gib zuerst einen Namen ein."
 };

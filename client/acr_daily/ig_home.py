@@ -74,7 +74,8 @@ def spec(ig, key):
         except Exception:
             held = None
         info = [(_('Your licence: %s') % str(held.get('name') or '').upper(), 'info')] if isinstance(held, dict) else []
-        return {'title': _('CAREER'), 'photo': 'remix', 'badge': None,
+        # (its art: the ladder, the licences' five steps to the cup: the user's pick, 13 Dec 2026, tools/career_art)
+        return {'title': _('CAREER'), 'photo': 'career-ladder', 'badge': None,
                 'lines': [(_('Licences (beta) · Road to Pro coming soon'), 'sub')] + info}
     if key == 'copilot':                         # CODRIVER (ig_copilot.py: EVENTS' third sub-tab; a driver and his co-driver)
         # (no stage named: CODRIVER's is a "?" until driven)

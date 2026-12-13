@@ -99,16 +99,61 @@ def _licence_block(x, on):
                     ol=None if on else LINE2, p=[18, 8, 18, 10], al='f'), w=w)
 
 
+TITLE_SZ, TITLE_LINES = 12, 3
+
+
+def _lines_cut(s, width, sz=TITLE_SZ, lines=TITLE_LINES):
+    """s cut to what fits `lines` lines of `width` (the game's font, capitals, wide spacing: ~0.62 em a letter), the last
+    one ending in '…' when it is cut. The mod can't clip words, so a long title (or a language's longer one) ran out of
+    its tile over the next (the user, 13 Dec 2026: "the medals boxes overlap with other tiles. It's sloppy work")."""
+    def wide(c):                                 # (Japanese, Chinese: a letter about 1 em, and lines break anywhere)
+        return '⺀' <= c <= '鿿' or '＀' <= c <= '￯' or '　' <= c <= '〿'
+
+    def ems(x):
+        return sum(1.0 if wide(c) else 0.62 for c in x)
+
+    room = width / sz
+    toks = []                                    # (word, joined to the one before with a space)
+    for w in s.split():
+        if any(wide(c) for c in w):
+            toks += [(c, False) for c in w]
+        else:
+            while ems(w) > room:                 # (one word longer than a line: on the next, in pieces)
+                k = max(1, int(room / 0.62) - 1)
+                toks.append((w[:k] + '-', True))
+                w = w[k:]
+            toks.append((w, True))
+    out, cur = [], ''
+    for w, spaced in toks:
+        nxt = (cur + (' ' if spaced and cur else '') + w) if cur else w
+        if cur and ems(nxt) > room:
+            out.append(cur)
+            cur = w
+        else:
+            cur = nxt
+    if cur:
+        out.append(cur)
+    if len(out) > lines:
+        out = out[:lines]
+        last = out[-1]
+        while last and ems(last + '…') > room:
+            last = last[:-1]
+        out[-1] = last.rstrip(' -') + '…'
+    return '\n'.join(out)
+
+
 def _tile(t, on, open_, ready=False):
     me = t.get('me') or {}
     fg = BG if on else (WHITE if open_ else MUTED)
-    mark = txt(_('READY'), 12, 'bold', GOOD if not on else '1E7A36', sp=80) if ready else sp(1)
+    mark = txt(_('READY'), 11, 'bold', GOOD if not on else '1E7A36', sp=80, j=2) if ready else None
     # (a test whose car starts damaged has no mark on its tile: a "BROKEN" label read as a broken stage, the user 12 Dec
     # 2026: "dont mention these tests with broken label ... Just mention in the description")
-    inner = col(row(txt('%02d' % (t.get('no') or 0), 40, 'bold', fg), sp(fill=1), mark, va='t'),
-                txt((t.get('title') or '').upper(), 13, 'bold', '3F3F46' if on else FG2, sp=40, wrap=True),
-                sp(h=1, fill=1),
-                _slots(me.get('medal')))
+    # (the medal slots beside the number, at the top: under the title they ran out of the tile, 13 Dec 2026)
+    title = _lines_cut((t.get('title') or '').upper(), TILE_W - 24)
+    inner = col(row(txt('%02d' % (t.get('no') or 0), 40, 'bold', fg), sp(fill=1),
+                    col(mark, _slots(me.get('medal')), pad=[0, 6, 0, 0], al='r'), va='t'),
+                txt(title, TITLE_SZ, 'bold', '3F3F46' if on else FG2, sp=40, wrap=True),
+                sp(h=1, fill=1))
     behind = licencemap.road(t.get('notes'), TILE_W, TILE_H, bg=WHITE if on else BLACK, fg=BG if on else WHITE, faint=True)
     if behind:                                   # (its own road, faint, behind the number: the button over it, see-through)
         return size(stack(img(behind, TILE_W, TILE_H),
@@ -148,10 +193,12 @@ def menu(ig):
     held = lc.current() if lc is not None else None
     w = int((PAGE_W - 24) / 2)
 
+    # (their art, drawn for them (tools/career_art: the user's picks, 13 Dec 2026): ROAD TO PRO the climb to the cup,
+    # LICENCE the rally licence card; dark where the words go, so only a light veil, a little more on the locked one)
     def face(photo, kick, title, lines, chip_words, chip_bg, locked):
         pic = picture(photo, w, MENU_H)
         back = img(pic, w, MENU_H) if pic else size(box(None, bg=BLACK), w=w, h=MENU_H)
-        veil = box(None, bg=BLACK, a=0.78 if locked else 0.45)
+        veil = box(None, bg=BLACK, a=0.30 if locked else 0.0)
         words = col(row(chip(chip_words, fg=BG if not locked else WHITE, bg=chip_bg), sp(fill=1)),
                     sp(h=1, fill=1),
                     txt(kick, 16, 'bold', ACC_TEXT if not locked else MUTED, sp=240, sh=True),
@@ -160,14 +207,14 @@ def menu(ig):
                     pad=[30, 24, 30, 26], al='f', va='f')
         return stack(back, veil, words)
 
-    pro = face('leagues', _('CAREER'), _('ROAD TO PRO'),
+    pro = face('career-pro', _('CAREER'), _('ROAD TO PRO'),
                [_('Seasons, a team, sponsors, money and your own cars: from club rallies to the world championship.')],
                _('COMING SOON'), LINE2, True)
     if held:
         state = _('YOUR LICENCE: %s') % held['name'].upper() + (' · ' + _('GOLD') if held.get('gold') else '')
     else:
         state = _('NO LICENCE YET: START WITH ROOKIE')
-    lic = face('remix', _('CAREER'), _('LICENCE'),
+    lic = face('career-licence', _('CAREER'), _('LICENCE'),
                [_('Five licences, Rookie to World: 75 short tests, one thing to learn each, a medal on every test of a licence to earn it.'), state],
                _('OPEN · BETA'), WHITE, False)
     return row(btn(tab_id(TAB, 'sub', 'pro'), c=pro, bg=BG, hov=LINE2, p=[3, 3, 3, 3], fill=1),
@@ -238,18 +285,23 @@ def _hero(ig, lic):
     """The banner: CAREER · LICENCES over the REMIX photo (the game's remixed stages), and the licence picked as a
     licence card: ACR DAILY · RALLY LICENCE, its emblem, its class, the holder, a square per test in its medal's
     colour, and how far (GOLD LICENCE / EARNED / LOCKED / n / 15 MEDALS)."""
-    pic = picture('remix', PAGE_W, HERO_H, fade=False)
-    back = img(pic, PAGE_W, HERO_H) if pic else size(box(None, bg=BLACK), w=PAGE_W, h=HERO_H)
-    veil = box(None, bg=BLACK, a=0.72)
+    # (13 Dec 2026, the user: "make it minimalistic, black red. You rally licence should not be in the middle but on the
+    # righthand side ... 'Stages by acr remixer' text is not very visible"; then their pick, RED CUT: black, a hard red
+    # diagonal behind the card (tools/career_art). The card at the right edge, every part's width fixed so it can't
+    # drift; the credit in a readable grey and size)
+    left_w = PAGE_W - CARD_W - 34
+    pic = picture('career-banner', PAGE_W, HERO_H, fade=False)
+    back = img(pic, PAGE_W, HERO_H) if pic else size(box(None, bg=BG), w=PAGE_W, h=HERO_H)
     words = col(txt(_('CAREER') + '  ·  ' + _('BETA'), 16, 'bold', ACC_TEXT, sp=240),
-                txt(_('LICENCES'), 76, 'bold', WHITE, sh=True),
-                txt(_('ROOKIE TO WORLD  ·  75 TESTS  ·  A MEDAL ON EACH TO PASS'), 17, 'bold', SOFT, sp=220, sh=True, pad=[0, 2, 0, 0]),
+                txt(_('LICENCES'), 76, 'bold', WHITE),
+                txt(_('ROOKIE TO WORLD  ·  75 TESTS  ·  A MEDAL ON EACH TO PASS'), 17, 'bold', SOFT, sp=220, pad=[0, 4, 0, 0]),
                 sp(h=1, fill=1),
-                txt(_('Stages by ACR Remixer (hiro98 & contributors, GPL-3.0-or-later)'), 13, 'medium', MUTED),
-                pad=[34, 26, 0, 22], va='f')
-    return size(stack(back, veil, row(words, sp(fill=1), col(sp(h=1, fill=1), _card(ig, lic), sp(h=1, fill=1), va='f'),
-                                      sp(34), va='f')),
-                w=PAGE_W, h=HERO_H, pad=[0, 0, 0, 16])
+                txt(_('Stages by ACR Remixer (hiro98 & contributors, GPL-3.0-or-later)'), 15, 'semi', FG2),
+                pad=[34, 24, 34, 20], va='f')
+    face = row(size(words, w=left_w, h=HERO_H),
+               size(col(sp(h=1, fill=1), _card(ig, lic), sp(h=1, fill=1), va='f'), w=CARD_W, h=HERO_H),
+               va='f')
+    return size(stack(back, face), w=PAGE_W, h=HERO_H, pad=[0, 0, 0, 16])
 
 
 def _card(ig, lic):

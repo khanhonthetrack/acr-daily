@@ -3734,5 +3734,6 @@ export default {
  "WRC Generations · Mexico · gravel": "WRC Generations · 墨西哥 · 砂石",
  "WRC Generations · Germany · tarmac": "WRC Generations · 德国 · 柏油",
  "WRC Generations · Portugal · gravel": "WRC Generations · 葡萄牙 · 砂石",
- "WRC Generations · Sweden · snow": "WRC Generations · 瑞典 · 雪地"
+ "WRC Generations · Sweden · snow": "WRC Generations · 瑞典 · 雪地",
+ "Type a name first.": "请先输入一个名字。"
 };

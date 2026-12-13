@@ -3734,5 +3734,6 @@ export default {
  "WRC Generations · Mexico · gravel": "WRC Generations · メキシコ · グラベル",
  "WRC Generations · Germany · tarmac": "WRC Generations · ドイツ · ターマック",
  "WRC Generations · Portugal · gravel": "WRC Generations · ポルトガル · グラベル",
- "WRC Generations · Sweden · snow": "WRC Generations · スウェーデン · スノー"
+ "WRC Generations · Sweden · snow": "WRC Generations · スウェーデン · スノー",
+ "Type a name first.": "先に名前を入力してください。"
 };

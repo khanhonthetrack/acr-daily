@@ -3734,5 +3734,6 @@ export default {
  "WRC Generations · Mexico · gravel": "WRC Generations · Mexikó · murva",
  "WRC Generations · Germany · tarmac": "WRC Generations · Németország · aszfalt",
  "WRC Generations · Portugal · gravel": "WRC Generations · Portugália · murva",
- "WRC Generations · Sweden · snow": "WRC Generations · Svédország · hó"
+ "WRC Generations · Sweden · snow": "WRC Generations · Svédország · hó",
+ "Type a name first.": "Előbb írj be egy nevet."
 };

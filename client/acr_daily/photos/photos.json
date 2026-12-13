@@ -6,7 +6,10 @@
   "licence": "CC BY 4.0",
   "url": "https://github.com/khanhonthetrack/acr-daily",
   "licence_url": "https://creativecommons.org/licenses/by/4.0",
-  "focus": [0.5, 0.5]
+  "focus": [
+   0.5,
+   0.5
+  ]
  },
  "codriver": {
   "file": "codriver.jpg",
@@ -282,6 +285,54 @@
   "focus": [
    0.5,
    0.55
+  ]
+ },
+ "career-ladder": {
+  "file": "career-ladder.jpg",
+  "title": "CAREER: the ladder, Rookie to World (HOME tile art)",
+  "author": "ACR DAILY (tools/career_art/render-tiles.cjs)",
+  "licence": "CC BY 4.0",
+  "url": "https://github.com/khanhonthetrack/acr-daily",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "career-pro": {
+  "file": "career-pro.jpg",
+  "title": "CAREER: ROAD TO PRO, the climb (tile art)",
+  "author": "ACR DAILY (tools/career_art/render-tiles.cjs)",
+  "licence": "CC BY 4.0",
+  "url": "https://github.com/khanhonthetrack/acr-daily",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "career-licence": {
+  "file": "career-licence.jpg",
+  "title": "CAREER: LICENCE, the rally licence card (tile art)",
+  "author": "ACR DAILY (tools/career_art/render-tiles.cjs)",
+  "licence": "CC BY 4.0",
+  "url": "https://github.com/khanhonthetrack/acr-daily",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "career-banner": {
+  "file": "career-banner.jpg",
+  "title": "LICENCES: red cut (banner art)",
+  "author": "ACR DAILY (tools/career_art/render-tiles.cjs)",
+  "licence": "CC BY 4.0",
+  "url": "https://github.com/khanhonthetrack/acr-daily",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "focus": [
+   0.5,
+   0.5
   ]
  }
 }
