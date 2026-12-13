@@ -74,7 +74,11 @@ export const LC = {
   // (others are coming soon), at least for now"): shown as coming soon, without their tests, and not driven
   // (12 Dec 2026, the user: "lets make only rookie stages public", for 0.2.13: the four after it closed again)
   soon: new Set(['club', 'national', 'continental', 'world']),
-  gold: 0.95,                    // each medal's time: the test's time (t.gold, the model's) times this
+  // ...except for the test builds (a four-part version: 0.2.13.3...) and the public apps from this version on, making
+  // the tests with LC.build or one of LC.older (the user, 13 Dec 2026: "build a TEST BUILD ONLY. All 75 stages should be
+  // available"): the public 0.2.13 and 0.2.14 and the website still see Rookie only. Empty: LC.soon for every app.
+  openApp: '0.2.15',
+  gold: 0.95,                   // each medal's time: the test's time (t.gold, the model's) times this
   silver: 1.04,
   bronze: 1.25,
 };
@@ -451,10 +455,10 @@ export const LICENCES = [
 ];
 
 /** 'rookie-03' -> {licence, test}, else null. */
-export function testOf(id) {
+export function testOf(id, soon = LC.soon) {
   const m = String(id || '').match(/^([a-z]+)-(\d{2})$/);
   if (!m) return null;
-  const lic = LICENCES.find((l) => l.id === m[1] && !LC.soon.has(l.id));   // (one coming soon: none of its tests yet)
+  const lic = LICENCES.find((l) => l.id === m[1] && !soon.has(l.id));   // (one coming soon: none of its tests yet)
   const t = lic && lic.tests.find((x) => x.n === +m[2]);
   return t ? { licence: lic, test: t } : null;
 }
@@ -505,6 +509,15 @@ export function buildFor(req) {
   return [LC.build, ...LC.older].find((v) => known.includes(v)) || LC.remixer;
 }
 
+/** The licences coming soon for this app: none for a test build or one from LC.openApp on that makes the tests with
+ *  LC.build or LC.older, else LC.soon. deps: licencesApi's (appVersion, olderThan). */
+export function soonFor(req, deps) {
+  const v = deps && deps.appVersion ? deps.appVersion(req) : null;
+  const test = /^\d+\.\d+\.\d+\.\d+$/.test(v || '');
+  if (LC.openApp && v && (test || !deps.olderThan(v, LC.openApp)) && buildFor(req) !== LC.remixer) return new Set();
+  return LC.soon;
+}
+
 export function testOut(lic, t, stage, mine, version = LC.remixer) {
   const car = carByName(t.car), lv = levelOf(t.level) || {}, names = stageNames(t), id = testId(lic, t);
   const lengthM = stage ? stage.length_m : null;
@@ -534,7 +547,7 @@ const stagesOf = async (env) => new Map(((await env.DB.prepare('SELECT test, len
   .bind(LC.remixer).all()).results || [])
   .map((r) => [r.test, r]));
 
-async function overview(env, me, version = LC.remixer) {
+async function overview(env, me, version = LC.remixer, soonNow = LC.soon) {
   const stages = await stagesOf(env);
   const mine = me ? new Map(((await env.DB.prepare('SELECT test, total_ms, runs FROM lc_runs WHERE steam_id = ?')
     .bind(me.steam_id).all()).results || []).map((r) => [r.test, r])) : new Map();
@@ -542,7 +555,7 @@ async function overview(env, me, version = LC.remixer) {
     .map((r) => [r.test, r.n]));
   // (an app that can fetch neither LC.build nor LC.older sees what it saw before 12 Dec 2026: Rookie only, the rest coming
   // soon; with the old remixer the tests on Bollene, Elatia, Vargasen... don't start or finish)
-  const soon = version !== LC.remixer ? LC.soon : new Set([...LC.soon, 'club', 'national', 'continental', 'world']);
+  const soon = version !== LC.remixer ? soonNow : new Set([...LC.soon, 'club', 'national', 'continental', 'world']);
   let open = true;
   const licences = LICENCES.map((lic) => {
     if (soon.has(lic.id)) {                // (coming soon: its name and words, no tests; the ones after it closed too)
@@ -619,7 +632,7 @@ export function holdingsOf(rows) {
 }
 
 async function buildBoard(env, id) {
-  const { licence: lic, test: t } = testOf(id);
+  const { licence: lic, test: t } = testOf(id, new Set());     // (its caller checked it's open to this app)
   const medals = medalTimes(t);
   const { results } = await env.DB.prepare(`SELECT r.steam_id AS steamId, r.total_ms AS totalMs, r.clock_ms AS clockMs,
       r.resets, r.runs, r.at, r.splits, p.name, p.avatar, p.country, tm2.tag, tm2.color AS tagColor, tm2.tag_fmt AS tagFmt
@@ -643,7 +656,7 @@ async function submit(req, env, me, now, deps) {
   let sub;
   try { sub = await req.json(); } catch { return err('bad json'); }
   const cid = String((sub && sub.challengeId) || '');
-  const found = isLcId(cid) ? testOf(cid.slice(3)) : null;
+  const found = isLcId(cid) ? testOf(cid.slice(3), soonFor(req, deps)) : null;
   if (!found) return err('invalid run: not a licence test');
   const old = deps.tooOld(req, sub);
   if (old) return old;
@@ -692,10 +705,11 @@ export async function licencesApi(req, env, path, url, me, sameOrigin, now, deps
   if (path !== '/api/licences' && !path.startsWith('/api/licences/')) return null;
   const { json, err } = deps;
   const post = req.method === 'POST';
-  if (path === '/api/licences' && !post) return json(await overview(env, me, buildFor(req)));
+  const soon = soonFor(req, deps);
+  if (path === '/api/licences' && !post) return json(await overview(env, me, buildFor(req), soon));
   if (path === '/api/licences/board' && !post) {
     const id = url.searchParams.get('test');
-    if (!testOf(id)) return err('no such test', 404);
+    if (!testOf(id, soon)) return err('no such test', 404);
     return json(await buildBoard(env, id));
   }
   if (!post) return err('not found', 404);
@@ -704,7 +718,7 @@ export async function licencesApi(req, env, path, url, me, sameOrigin, now, deps
   if (path === '/api/licences/route') {
     let b;
     try { b = await req.json(); } catch { return err('bad json'); }
-    if (!testOf(b && b.test)) return err('no such test', 404);
+    if (!testOf(b && b.test, soon)) return err('no such test', 404);
     const pts = Array.isArray(b.route) ? b.route.filter((p) => Array.isArray(p) && p.length >= 2 && p.every(Number.isFinite)) : [];
     const len = Math.round(Number(b.lengthM));
     const sec = Array.isArray(b.section) ? b.section.map(Number) : [];
@@ -713,7 +727,7 @@ export async function licencesApi(req, env, path, url, me, sameOrigin, now, deps
     // (the first app's stays, so it must be the stage the notes make: its timed section the notes' own length, the
     // remixer's 2 m short of it, and its centre line as long as it says; else one app could set a short section for
     // everyone. 75 tests built on 12 Dec 2026: the section t.m - 2 m every time, the line within 2 % of lengthM)
-    const { test: tt } = testOf(b.test);
+    const { test: tt } = testOf(b.test, soon);
     if (Math.abs((sec[1] - sec[0]) - (tt.m - 2)) > 6) return err('bad section: not this test\'s road');
     let drawn = 0;
     for (let i = 1; i < pts.length; i++) drawn += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]);

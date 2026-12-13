@@ -70,17 +70,26 @@ test('medal times: gold 5 % under the test\'s time, silver 4 % over, bronze 25 %
     ['gold', 'gold', 'silver', 'silver', 'bronze', 'bronze', null]);
 });
 
+// (index.js's appVersionOf and olderThan, as its ttDeps gives them)
+const appVersion = (req) => ((req.headers.get('User-Agent') || '').match(/ACR-Daily\/(\d+(?:\.\d+)*)/) || [])[1] || null;
+const olderThan = (v, min) => {
+  const a = v.split('.').map(Number), b = min.split('.').map(Number);
+  for (let i = 0; i < Math.max(a.length, b.length); i++) if ((a[i] || 0) !== (b[i] || 0)) return (a[i] || 0) < (b[i] || 0);
+  return false;
+};
+
 function world() {
   const f = fakeD1();
   for (let i = 1; i <= 3; i++) f.db.prepare('INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)').run(sid(i), 'Driver ' + i);
   const json = (data, status = 200) => ({ status, data });
   const err = (msg, status = 400) => ({ status, data: { error: msg } });
-  const deps = { json, err, splits: [0.25, 0.5, 0.75], tooOld: () => null };
+  const deps = { json, err, splits: [0.25, 0.5, 0.75], tooOld: () => null, appVersion, olderThan };
   const me = (i) => f.db.prepare('SELECT * FROM players WHERE steam_id = ?').get(sid(i));
   // (as this app: it can fetch the remixer the tests are made with now, LC.build)
-  const call = (method, path, { who = null, body, query = '', remixers = `0.4.5-acrd.1,${LC.build}` } = {}) => {
+  const call = (method, path, { who = null, body, query = '', remixers = `0.4.5-acrd.1,${LC.build}`, app = null } = {}) => {
     const url = new URL('https://acrdaily.test' + path + query);
-    const req = new Request(url, { method, headers: { 'X-ACR-Remixers': remixers },
+    const req = new Request(url, { method, headers: { 'X-ACR-Remixers': remixers,
+      ...(app ? { 'User-Agent': `ACR-Daily/${app} public` } : {}) },
       ...(body !== undefined ? { body: JSON.stringify(body) } : {}) });
     return licencesApi(req, f.env, path, url, who ? me(who) : null, true, NOW, deps);
   };
@@ -89,7 +98,7 @@ function world() {
 // (a test's stage as the remixer makes it: its timed section the notes' length less 2 m (testOf(id).test.m - 2), here a
 // quarter of a straight road along x, so a run of 4 x T is T on the section)
 const stageOf = (id) => {
-  const s = testOf(id).test.m - 2, L = 4 * s, n = Math.ceil(L / 10) + 1;
+  const s = testOf(id, new Set()).test.m - 2, L = 4 * s, n = Math.ceil(L / 10) + 1;
   return { route: Array.from({ length: n }, (_, i) => [i * L / (n - 1), 0]), lengthM: L, section: [s, 2 * s] };
 };
 const STAGE = stageOf('rookie-01');
@@ -236,6 +245,37 @@ test('licences coming soon (LC.soon): shown without tests, closed, not driven; R
     assert.equal(testOf('club-01'), null);
     assert.ok(testOf('rookie-01'));
     assert.equal((await w.call('GET', '/api/licences/board', { query: '?test=club-01' })).status, 404);
+  } finally {
+    LC.soon.clear();
+  }
+});
+
+test('licences coming soon for the public apps, all 75 open to the test builds (LC.openApp, the user 13 Dec 2026)', async () => {
+  const st = stageOf('club-01');
+  for (const id of SOON) LC.soon.add(id);
+  try {
+    assert.equal(LC.openApp, '0.2.15');
+    const w = world();
+    const opened = async (app, remixers) => (await w.call('GET', '/api/licences', { who: 1, app, ...(remixers ? { remixers } : {}) }))
+      .data.licences.map((l) => l.open);
+    assert.deepEqual(await opened('0.2.13.3'), [true, true, true, true, true], 'a test build (after the release out now)');
+    assert.deepEqual(await opened('0.2.14.1'), [true, true, true, true, true], 'a test build');
+    assert.deepEqual(await opened('0.2.15'), [true, true, true, true, true], 'the next public one');
+    assert.deepEqual(await opened('0.2.14'), [true, false, false, false, false], 'the public 0.2.14');
+    assert.deepEqual(await opened('0.2.13', '0.4.5-acrd.1,0.4.5-acrd.5'), [true, false, false, false, false], 'the public 0.2.13');
+    assert.deepEqual(await opened('0.2.14.1', '0.4.5-acrd.1'), [true, false, false, false, false], 'no remixer that makes them right');
+    assert.deepEqual(await opened(null), [true, false, false, false, false], 'the website');
+    const t = (await w.call('GET', '/api/licences', { who: 1, app: '0.2.14.1' })).data.licences[1].tests[0];
+    assert.equal(t.test, 'club-01');
+    assert.equal((await w.call('GET', '/api/licences/board', { query: '?test=club-01', app: '0.2.14.1' })).status, 200);
+    assert.equal((await w.call('GET', '/api/licences/board', { query: '?test=club-01', app: '0.2.14' })).status, 404);
+    const route = (app) => w.call('POST', '/api/licences/route', { who: 1, app,
+      body: { test: 'club-01', route: st.route, lengthM: st.lengthM, section: st.section } });
+    assert.equal((await route('0.2.14')).status, 404);
+    assert.equal((await route('0.2.14.1')).status, 200);
+    assert.equal((await w.call('POST', '/api/licences/runs', { who: 1, app: '0.2.14', body: run(t, 20000) })).status, 400);
+    const r = await w.call('POST', '/api/licences/runs', { who: 1, app: '0.2.14.1', body: run(t, 20000) });
+    assert.equal(r.data.counted, true, JSON.stringify(r.data));
   } finally {
     LC.soon.clear();
   }
