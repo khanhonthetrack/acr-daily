@@ -3735,5 +3735,7 @@ export default {
  "WRC Generations · Germany · tarmac": "WRC Generations · ドイツ · ターマック",
  "WRC Generations · Portugal · gravel": "WRC Generations · ポルトガル · グラベル",
  "WRC Generations · Sweden · snow": "WRC Generations · スウェーデン · スノー",
- "Type a name first.": "先に名前を入力してください。"
+ "Type a name first.": "先に名前を入力してください。",
+ "Timed from the start line to the finish line; a run with a respawn does not count. A medal on every test earns the licence.": "スタートラインからフィニッシュラインまで計測。リスポーンした走行はカウントされません。全テストでメダルを取るとライセンス獲得。",
+ "Update ACR DAILY: the licence tests are timed from the start line to the finish line now.": "ACR DAILY を更新してください：ライセンステストはスタートラインからフィニッシュラインまで計測されるようになりました。"
 };

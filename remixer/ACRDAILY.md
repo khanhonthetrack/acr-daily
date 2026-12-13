@@ -24,6 +24,18 @@ ACR DAILY app (MIT): the app downloads its build and runs it as a command line (
 Checked with the tests (`python -m pytest tests -m "not game"`) only; not yet driven in the game. These should go back
 upstream as pull requests (AGENTS.md).
 
+## 0.4.5-acrd.13 (13 Dec 2026): a pace-notes stage timed from its start line to its finish line
+
+20. **A pace-notes stage's start and finish lines at the ends of its generated road** (`stagegen/build/gates.py`
+    `gate_plan(force=True)`, `timing_stations`' `start_line`, from `stagegen/build/wp.py` when the layout has a
+    connector piece): the start line 10 m before the generated road, the finish line 10 m after it, so the game's own
+    clock times the road written as notes and nothing else (ACR DAILY's licence tests: "the time on the whole stage
+    matters", the user). The start group (spawn, start trigger, gantry) moves with the forward start line, keeping
+    its distances to it; the level's forward start line is told from the reverse variant's by the cells' data layers
+    (`_cell_variants`). Remixed stages (no connector) are unchanged. Checked with the tests and the lines' new places
+    in two builds (Hafren South R1, Saverne C7: start 112 m -> 274 m, finish 9180 m -> 814 m around a 520 m road);
+    not yet driven in the game.
+
 ## 0.4.5-acrd.12 (13 Dec 2026): a remixed stage's splits in order, so it finishes
 
 19. **A remixed stage's splits go on its road in the level's order** (`stagegen/build/wp.py` `_ends_are_the_levels`,

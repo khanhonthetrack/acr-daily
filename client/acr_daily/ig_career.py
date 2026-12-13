@@ -20,7 +20,7 @@ from . import licencemap, photos
 from .i18n import _
 from .ingamekit import (ACC, ACC_TEXT, banner, BG, img, FG2, GOOD, LINE2, MUTED, PAGE_W, PANEL, PANEL2, SOFT, WHITE, board, box, btn, chip, col, link,
                         conditions, empty, kicker, picture, primary, row, size, sp, stack, tab_id, tabs, txt)
-from .licences import _fmt, damage_words, medal_name
+from .licences import _fmt, damage_words, medal_name, stage_timed
 
 TAB = 'career'
 # (CAREER's own pages: ig_careerpages.py; LICENCES: here)
@@ -273,8 +273,11 @@ def page(ig):
         progress += ' · ' + _('OPENS ONCE THE LICENCE BEFORE IT IS EARNED')
     left = size(col(kicker(progress, fg=GOOD if lic.get('earned') else MUTED, pad=[0, 0, 0, 12]), _grid(tests, pick, open_, lc),
                     _build_all(lc, lic, open_),
-                    txt(_('A medal on every test, bronze or better, earns the licence; gold on every test, the gold licence. '
-                          'Each test is short: only the section after the run-up is timed, and a run with a respawn does not count.')
+                    txt((_('A medal on every test, bronze or better, earns the licence; gold on every test, the gold licence. '
+                           'Each test is short, timed from the start line to the finish line, and a run with a respawn does '
+                           'not count.') if any(stage_timed(x) for x in tests) else
+                         _('A medal on every test, bronze or better, earns the licence; gold on every test, the gold licence. '
+                           'Each test is short: only the section after the run-up is timed, and a run with a respawn does not count.'))
                         + ' ' + _('BETA: the tests, their stages and the medal times may still change.'),
                         15, 'medium', MUTED, wrap=True, pad=[0, 16, 0, 0])), w=GRID_W)
     t = next(x for x in tests if x['test'] == pick)
@@ -393,14 +396,19 @@ def _detail(ig, t, open_):
     drive = primary(tab_id(TAB, 'drive', t['test']), _('DRIVE  ›')) if open_ else \
         txt(_('Earn the licence before it first.'), 17, 'semi', MUTED)
     sec = t.get('section')
-    timed_m = round(sec[1] - sec[0]) if sec else t.get('sectionM')
+    whole = stage_timed(t)                       # (timed start line to finish line: no run-up to explain, 13 Dec 2026)
+    timed_m = t.get('timedM') if whole else (round(sec[1] - sec[0]) if sec else t.get('sectionM'))
     road = licencemap.road(t.get('notes'), w, 190, bg='050506', grid=True)
+    heading = ((_('STAGE · %d M') if whole else _('TIMED SECTION · %d M')) % timed_m) if timed_m else ''
+    legend = (row(txt(_('START'), 12, 'bold', GOOD, sp=140), sp(14), txt(_('TIMED'), 12, 'bold', WHITE, sp=140), sp(fill=1),
+                  txt(_('CREST'), 12, 'bold', 'FFD60A', sp=140)) if whole else
+              row(txt(_('START'), 12, 'bold', GOOD, sp=140), sp(14), txt(_('TIMED'), 12, 'bold', WHITE, sp=140), sp(14),
+                  txt(_('RUN-UP / RUN-OUT: NOT TIMED'), 12, 'bold', MUTED, sp=140), sp(fill=1),
+                  txt(_('CREST'), 12, 'bold', 'FFD60A', sp=140)))
     the_map = size(stack(img(road, w, 190) if road else box(None, bg='050506'),
-                         col(row(sp(fill=1), txt((_('TIMED SECTION · %d M') % timed_m) if timed_m else '', 14, 'bold', SOFT, sp=160)),
+                         col(row(sp(fill=1), txt(heading, 14, 'bold', SOFT, sp=160)),
                              sp(h=1, fill=1),
-                             row(txt(_('START'), 12, 'bold', GOOD, sp=140), sp(14), txt(_('TIMED'), 12, 'bold', WHITE, sp=140), sp(14),
-                                 txt(_('RUN-UP / RUN-OUT: NOT TIMED'), 12, 'bold', MUTED, sp=140), sp(fill=1),
-                                 txt(_('CREST'), 12, 'bold', 'FFD60A', sp=140)),
+                             legend,
                              pad=[16, 10, 16, 10], va='f')), w=w, h=190)
     pane = _mem(ig).get('pane', 'desc')
     bar = row(*[size(btn(tab_id(TAB, 'pane', k), label, bg=WHITE if pane == k else BLACK, hov=WHITE if pane == k else PANEL2,
@@ -471,7 +479,8 @@ def click(ig, action, arg):
             return
         from . import ingamedrive
         words = [_('%s · %s: %s · %s · %s.') % (t.get('code'), t.get('title'), t.get('stageName'), t.get('car'), conditions(t)),
-                 _('Only the section after the run-up is timed; a respawn does not count.'),
+                 (_('Timed from the start line to the finish line; a respawn does not count.') if stage_timed(t) else
+                  _('Only the section after the run-up is timed; a respawn does not count.')),
                  _('Its stage is made on this PC by ACR Remixer the first time (a minute or two), then the game restarts '
                    'with it in.') if not ingamedrive.ready(ig.app) else
                  _('If its stage is not in the running game yet, the game restarts with it in.')]

@@ -3096,5 +3096,9 @@
  "LICENCE TEST · %d%%": "执照测试 · %d%%",
  "LICENCE: not counted: drive it as a Single Rally Stage.": "执照：不计：请以 Single Rally Stage 来跑。",
  "Putting the new stages into the game: %d of %d...": "正在把新赛段放入游戏：%d / %d...",
- "Adding them to the stage list...": "正在加入赛段列表..."
+ "Adding them to the stage list...": "正在加入赛段列表...",
+ "STAGE · %d M": "赛段 · %d 米",
+ "A medal on every test, bronze or better, earns the licence; gold on every test, the gold licence. Each test is short, timed from the start line to the finish line, and a run with a respawn does not count.": "每项测试获得一枚奖牌（铜牌或更好）即可取得执照；每项都获得金牌则取得金执照。每项测试都很短，从起点线计时到终点线，重生过的成绩不计入。",
+ "Timed from the start line to the finish line; a respawn does not count.": "从起点线计时到终点线；重生不计入。",
+ "Timed from the start line to the finish line. Keep it clean: a respawn does not count.": "从起点线计时到终点线。干净地跑：重生不计入。"
 }

@@ -947,9 +947,13 @@ def build_wp_stage(
 
         try:
             _gst = timing_stations(fs, ws)
-            gate_s = gate_plan(_gst, layout.piece_ranges)
+            # (a pace-notes stage (a licence test): its lines at the ends of its own road, the whole stage timed by the
+            # game's clock; a remixed one: only the lines its pieces don't hold)
+            pacenotes = any(getattr(p, "kind", None) == "connector" for p in layout.pieces)
+            gate_s = gate_plan(_gst, layout.piece_ranges, force=pacenotes)
             rep.checks.append(
-                f"start/finish lines: start group {_gst['start']}, finish group {_gst['finish']}, spawn {_gst['spawn']}"
+                f"start/finish lines: start group {_gst['start']} (forward start line {_gst.get('start_line')}), "
+                f"finish group {_gst['finish']}, spawn {_gst['spawn']}"
                 + (" (onto the first / last pieces)" if gate_s else " (held by the pieces)")
             )
             if gate_s is not None and _gst.get("finish"):

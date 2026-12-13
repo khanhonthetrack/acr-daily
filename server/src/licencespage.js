@@ -193,10 +193,11 @@ export function licencesPage(env) {
     var hd=el('div','hd');add(hd,add(el('div'),el('span','no',pad2(o.no)),el('span','fo',o.focus)),el('h2',null,o.title),
       add(el('div','chips'),el('span',null,o.car),el('span',null,[o.weatherLabel,o.timeLabel].filter(Boolean).join(' · ')),el('span',null,o.stageName)));
     add(top,shot,hd);
-    var sec=o.section,timed=sec?Math.round(sec[1]-sec[0]):o.sectionM;
+    var sec=o.section,whole=o.timing==='stage',timed=whole?o.timedM:(sec?Math.round(sec[1]-sec[0]):o.sectionM);
     var map=el('div','map');map.appendChild(html(mapSvg(o.notes,600,210)));
-    add(map,add(el('div','leg'),add(el('span'),el('i'),document.createTextNode(${tq('Timed')})),add(el('span'),el('i','d'),document.createTextNode(${tq('Run-up / run-out')}))),
-      el('div','len',${tq('Timed section')}+' · '+(timed?timed+' m':'–')));
+    var leg=add(el('div','leg'),add(el('span'),el('i'),document.createTextNode(${tq('Timed')})));
+    if(!whole)add(leg,add(el('span'),el('i','d'),document.createTextNode(${tq('Run-up / run-out')})));
+    add(map,leg,el('div','len',(whole?${tq('Stage')}:${tq('Timed section')})+' · '+(timed?timed+' m':'–')));
     var me=o.me||{};
     var tg=el('div','tgts');['gold','silver','bronze'].forEach(function(k){var x=el('div','tgt'+((RK[me.medal]||0)>=RK[k]?' got':''));x.style.setProperty('--m',k==='gold'?'#FFD60A':k==='silver'?'#C9CED6':'#C8814A');
       add(x,el('div','k',medalName(k)),el('div','t',o.medals?mm(o.medals[k]):'–'));tg.appendChild(x)});
@@ -206,7 +207,7 @@ export function licencesPage(env) {
       hurt=el('p','le',F(${tq('Your car starts this test damaged: {0}.')},Object.keys(o.damage).sort().map(function(k){return (PART[k.toLowerCase()]||k)+' '+Math.round(o.damage[k])+' %'}).join(' · ')));hurt.style.color='#FFD60A'}
     if(PANE==='board'){add(inn,tg);var bb=el('div');bb.style.marginTop='16px';inn.appendChild(bb);board(o,bb)}
     else add(inn,el('div','ob',o.objective),hurt,el('p','le',o.learn),el('div','nt',${tq('PACE NOTES')}+'  '+o.notes),tg,
-      el('p','note',(me.runs?F(${tq('{0} runs')},me.runs)+' · ':'')+F(${tq('{0} drivers')},o.drivers)+' · '+${tq('Only the section after the run-up is timed; a run with a respawn does not count. A medal on every test earns the licence.')}));
+      el('p','note',(me.runs?F(${tq('{0} runs')},me.runs)+' · ':'')+F(${tq('{0} drivers')},o.drivers)+' · '+(whole?${tq('Timed from the start line to the finish line; a run with a respawn does not count. A medal on every test earns the licence.')}:${tq('Only the section after the run-up is timed; a run with a respawn does not count. A medal on every test earns the licence.')})));
     var tb=el('div','stabs');[['desc',${tq('Objective')}],['board',${tq('Leaderboard')}]].forEach(function(p){var x=el('button',PANE===p[0]?'on':'',p[1]);
       x.onclick=function(){PANE=p[0];body()};tb.appendChild(x)});
     add(c,top,map,tb,inn);return c}

@@ -11,15 +11,22 @@
 // _own_name), so a test is fixed by its level and its notes alone.
 //
 // A test is short (the user, 7 Dec 2026: "each challenge should be between 15 and 30 seconds (one turn, one u turn
-// etc.) - its a learning thing"): only the road written as notes is timed, a SECTION of the stage. The real stage's
-// start piece before it is the run-up (the car arrives at the section on the move), its finish piece after it the
-// run-out. Where the section starts and ends is the remixer's (layout.json: the 'connector' piece's s_start / s_end),
-// sent with the stage's centre line by the first app that made it (POST /route, kept); each run's time on the section
-// is worked out here from the run's trace (timesAt: the clock where it crossed each end). A run with a respawn doesn't
-// count (clean runs only).
+// etc.) - its a learning thing"): the road written as notes, the SECTION, between the real stage's start piece and its
+// finish piece. Where the section starts and ends is the remixer's (layout.json: the 'connector' piece's s_start /
+// s_end), sent with the stage's centre line by the first app that made it (POST /route, kept). A run with a respawn
+// doesn't count (clean runs only).
+// Timed START TO FINISH since 13 Dec 2026 (the user: "modify the licence stages so that the time on the whole stage
+// matters, not just a particular turn"; "writing NOT TIMED is very confusing"): from LC.build on (acrd.13) the remixer
+// puts the start line LC.lineM / 2 before the section and the finish line as far after it (remixer gates.gate_plan
+// force), so the game's own clock is the test's time: a standing start at the line, the section, the finish. Before,
+// only the section was timed, from the trace (a flying start, the clock running on the run-up): those runs are kept
+// apart (lc_runs_section, migration 0081) and the boards started again. An app that can't make the tests with a build
+// that times them so (LC.stageTimed) sees the licences as coming soon and its runs aren't taken: update first.
 //
 // Medals: each test's time (t.gold) is the model's for a quick driver on the section (worked out from the notes: each
-// corner's radius, the surface's grip, the car's top speed, a flying start); gold is 5 % under it, silver 4 % over it,
+// corner's radius, the surface's grip, the car's top speed, a flying start); timed start to finish, it has LC.launchMs
+// for the standing start and the LC.lineM between the lines and the section added (stageMs: an estimate, to tune on
+// real runs); gold is 5 % under that, silver 4 % over it,
 // bronze 25 % over it (the user, 11 Dec 2026: "make gold and silver a bit more challenging, bronze can be simple (needed
 // to get a license anyway)"; the first real runs beat that time by up to 13 %; until then gold was the time itself,
 // silver + 10 %, bronze + 25 %, which bronze keeps, so no licence earned is lost). A licence is
@@ -71,10 +78,17 @@ export const LC = {
   // (acrd.10: Saverne's finish arch, its gantry known by its class: no arch at its finish before)
   // (acrd.11: a mod's versioned packages left out: with JAnVi's stages in the game every build failed)
   // (acrd.12: a remixed stage's splits in order; the licence tests' as before, one download with the REMIX daily's)
-  build: '0.4.5-acrd.12',
+  // (acrd.13: a licence test's start and finish lines at the ends of its section: timed start to finish)
+  build: '0.4.5-acrd.13',
   // the builds before it an app may know instead, newest first: the newest one an app can fetch makes its tests
   // (0.2.13 knows acrd.5, not acrd.6: it keeps making them with acrd.5, not acrd.1; 0.2.14 knows acrd.7)
-  older: ['0.4.5-acrd.11', '0.4.5-acrd.10', '0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6', '0.4.5-acrd.5'],
+  older: ['0.4.5-acrd.12', '0.4.5-acrd.11', '0.4.5-acrd.10', '0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6',
+    '0.4.5-acrd.5'],
+  // the builds whose stages are timed start to finish (their lines at the section's ends): only an app making the
+  // tests with one of these drives them (stageTimed), the others see them coming soon
+  stageTimed: ['0.4.5-acrd.13'],
+  launchMs: 2500,               // the standing start's cost on the model's flying-start time (an estimate)
+  lineM: 20,                    // the start line 10 m before the section, the finish line 10 m after it
   // the licences not open yet, whatever a driver has earned (the user, 11 Dec 2026: "For licence just keep rookie open
   // (others are coming soon), at least for now"): shown as coming soon, without their tests, and not driven
   // (12 Dec 2026, the user: "lets make only rookie stages public", for 0.2.13: the four after it closed again)
@@ -487,11 +501,18 @@ export function stageNames(t) {
     trackPrefix: `${lv ? lv.rally : ''} ${lv ? lv.name : short} · from pacenotes`.slice(0, 32) };
 }
 
-/** Its medal times (ms on the section, to 0.1 s): {gold, silver, bronze}. */
+/** The model's time start line to finish line (ms): the section's (t.gold, a flying start) with the standing start
+ *  and the road between the lines and the section at its average speed. */
+export const stageMs = (t) => t.gold + LC.launchMs + (t.m ? Math.round(LC.lineM * t.gold / t.m) : 0);
+
+/** Its medal times (ms start to finish, to 0.1 s): {gold, silver, bronze}. */
 export function medalTimes(t) {
-  const at = (k) => Math.round(t.gold * LC[k] / 100) * 100;
+  const at = (k) => Math.round(stageMs(t) * LC[k] / 100) * 100;
   return { gold: at('gold'), silver: at('silver'), bronze: at('bronze') };
 }
+
+/** The app makes the tests with a build that times them start to finish (LC.stageTimed). */
+export const stageTimed = (req) => LC.stageTimed.includes(buildFor(req));
 
 /** A run's time on the test's section (ms): the clock where its trace crossed the section's start and end on the
  *  stage's route (the first app's), or null (no route or section yet, or the trace never got there). */
@@ -518,6 +539,9 @@ export function buildFor(req) {
  *  LC.build or LC.older, else LC.soon. deps: licencesApi's (appVersion, olderThan). */
 export function soonFor(req, deps) {
   const v = deps && deps.appVersion ? deps.appVersion(req) : null;
+  // (an app that times only the section: every licence coming soon, update first (LC.stageTimed); the website, no app,
+  // as before)
+  if (v && !stageTimed(req)) return new Set(LICENCES.map((l) => l.id));
   const test = /^\d+\.\d+\.\d+\.\d+$/.test(v || '');
   if (LC.openApp && v && (test || !deps.olderThan(v, LC.openApp)) && buildFor(req) !== LC.remixer) return new Set();
   return LC.soon;
@@ -541,6 +565,8 @@ export function testOut(lic, t, stage, mine, version = LC.remixer) {
     // without a restart of the game; the time is the section's, from the trace, so the game's saved result isn't needed)
     mode: 'single', weekend: WEEKEND_RULES, penaltyMs: 0, damage: t.damage || null,
     lengthM, sectionM: t.m, section: stage && stage.section_from != null ? [stage.section_from, stage.section_to] : null,
+    // (timed start to finish from LC.build on: the length timed, the section and the road to its lines)
+    timing: 'stage', timedM: t.m + LC.lineM,
     medals,
     me: mine ? { bestMs: mine.total_ms, runs: mine.runs, medal: medalOf(medals, mine.total_ms) } : null,
   };
@@ -560,7 +586,8 @@ async function overview(env, me, version = LC.remixer, soonNow = LC.soon) {
     .map((r) => [r.test, r.n]));
   // (an app that can fetch neither LC.build nor LC.older sees what it saw before 12 Dec 2026: Rookie only, the rest coming
   // soon; with the old remixer the tests on Bollene, Elatia, Vargasen... don't start or finish)
-  const soon = version !== LC.remixer ? soonNow : new Set([...LC.soon, 'club', 'national', 'continental', 'world']);
+  // (and an app that can't make them timed start to finish: all coming soon, soonFor)
+  const soon = version !== LC.remixer ? soonNow : new Set([...soonNow, ...LC.soon, 'club', 'national', 'continental', 'world']);
   let open = true;
   const licences = LICENCES.map((lic) => {
     if (soon.has(lic.id)) {                // (coming soon: its name and words, no tests; the ones after it closed too)
@@ -661,6 +688,7 @@ async function submit(req, env, me, now, deps) {
   let sub;
   try { sub = await req.json(); } catch { return err('bad json'); }
   const cid = String((sub && sub.challengeId) || '');
+  if (!stageTimed(req)) return err('Update ACR DAILY: the licence tests are timed from the start line to the finish line now.', 426);
   const found = isLcId(cid) ? testOf(cid.slice(3), soonFor(req, deps)) : null;
   if (!found) return err('invalid run: not a licence test');
   const old = deps.tooOld(req, sub);
@@ -674,16 +702,22 @@ async function submit(req, env, me, now, deps) {
   const stage = await env.DB.prepare('SELECT length_m, route, section_from, section_to FROM lc_stages WHERE test = ? AND remixer = ?')
     .bind(id, LC.remixer).first();
   if (!stage) return err('this test\'s stage is not known yet: drive it again', 409);
-  // (the game's official result when the app sends one, apps up to 0.2.12.3's Rally Weekend; a Single Rally Stage's
-  // run has none: its time is the section's, from the trace, either way)
-  const v0 = validateRun(sub, { length: stage.length_m * 0.8 }, 0, !!(sub.official || sub.appTime));
+  // (the game's official result when the app sends one; a Single Rally Stage's run has none: the app's own, the
+  // game's clock start line to finish line)
+  // (judged on the road the clock covers, the section and the 20 m to its lines, not the whole stage built: the run-up
+  // before the start line and the road after the finish aren't driven against the clock)
+  const v0 = validateRun(sub, { length: t.m + LC.lineM }, 0, !!(sub.official || sub.appTime));
   if (!v0.ok) return err('invalid: ' + v0.reason, 422);
   if (v0.status !== 'finished') return json({ ok: true, status: v0.status, counted: false });
   if (v0.resets) return json({ ok: true, status: 'finished', counted: false, reason: 'respawned' });
+  // (the section driven, by the trace: the run went over the test's own road; and the clock no quicker than a car could
+  // ever drive start to finish, 250 km/h on average)
   const sec = sectionTime(v0.trace, stage);
-  // (the section's time: no quicker than a car could ever drive it, 250 km/h on average)
-  if (sec == null || sec < t.m / (250 / 3.6) * 1000) return err('invalid: the timed section was not driven', 422);
-  const v = { ...v0, totalMs: sec, clockMs: sec };
+  const clock = v0.clockMs;
+  if (sec == null || !(clock > 0) || clock < (t.m + LC.lineM) / (250 / 3.6) * 1000 || clock < sec) {
+    return err('invalid: the timed section was not driven', 422);
+  }
+  const v = { ...v0, totalMs: clock, clockMs: clock };
   const had = await env.DB.prepare('SELECT total_ms FROM lc_runs WHERE test = ? AND steam_id = ?').bind(id, me.steam_id).first();
   const best = !had || v.totalMs < had.total_ms;
   const splits = null;

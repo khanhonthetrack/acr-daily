@@ -106,20 +106,24 @@ def timing_stations(fs, ws) -> dict | None:
     station = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(pts[:, :2], axis=0), axis=1))]
     L = float(station[-1])
     tree = cKDTree(pts[:, :2])
-    pkgs = []
+    pkgs, paths = [], []
     for p in list(ws.cells) + [ws.main]:
         if ws.route_cells.get(p) == "rev":
             continue
         try:
             pkgs.append(Package(fs.read(p)))
+            paths.append(p)
         except Exception:  # noqa: BLE001 (a package that does not read: no gates in it)
             continue
     rules = learn_rules(pkgs)
     start, lines, finish, spawn, gantries = [], [], [], [], []
+    fwd_lines = []                               # (the forward variant's own lines: by their cells' data layers)
+    variant_of = _cell_variants(fs, ws)
     from ..extract.zen import read_name_batch
 
-    for pk in pkgs:
+    for p, pk in zip(paths, pkgs):
         ex = pk.exports
+        fwd_cell = variant_of(p) == "fwd"
         imp_names = read_name_batch(pk.d, pk.imported_pkg_names_off)[0]
         for c in decode_components(pk, rules):
             if not (c.root and c.loc is not None):
@@ -140,13 +144,20 @@ def timing_stations(fs, ws) -> dict | None:
                 start.append(s)
                 if kind == "RaceSector":
                     lines.append(s)
+                    if fwd_cell:
+                        fwd_lines.append(s)
             if kind == "RaceSector" and s >= L - ENDS_M:
                 finish.append(s)
-    out = {"start": None, "finish": None, "spawn": min(spawn) if spawn else None, "L": L, "gantries": sorted(gantries)}
+    out = {"start": None, "finish": None, "spawn": min(spawn) if spawn else None, "L": L, "gantries": sorted(gantries),
+           "start_line": None}
     if lines:
         first = min(lines)
         grp = [s for s in start if s <= first + GROUP_M]
         out["start"] = (min(grp), max(grp))
+        # (the forward stage's own start line in the group, by its cell's data layer: the group holds the reversed
+        # stage's finish too, after it (Saverne 112 / 262 m, Munster 194 / 402) or before it (Bollene 174 / 172))
+        mine = [s for s in fwd_lines if min(grp) <= s <= max(grp)]
+        out["start_line"] = max(mine) if mine else None
     if finish:
         last = max(finish)
         grp = [s for s in finish if s >= last - GROUP_M]
@@ -154,10 +165,51 @@ def timing_stations(fs, ws) -> dict | None:
     return out
 
 
-def gate_plan(st: dict | None, piece_ranges, margin=MARGIN_M):
+def _cell_variants(fs, ws):
+    """path -> 'fwd' (a cell only in the forward route's data layers), 'rev' (only the reversed one's) or None (in
+    none, or both): from the main level's cell records (DataLayer_<GUID> names, wp_dup.data_layer_cells' reading)."""
+    import re
+    import struct
+
+    from ..extract.zen import Package
+
+    try:
+        main = Package(fs.read(ws.main))
+    except Exception:  # noqa: BLE001
+        return lambda p: None
+    names = {i: n for i, n in enumerate(main.names) if n.startswith("DataLayer_")}
+    layers = {}
+    for e in main.exports:
+        if re.fullmatch(r"[0-9A-Z]{25}", e.name):
+            b = main.export_bytes(e)
+            layers[e.name] = {names[a] for q in range(0, len(b) - 7)
+                              for a, z in [struct.unpack_from("<ii", b, q)] if z == 0 and a in names}
+
+    def cid(p):
+        return p.rsplit("/", 1)[-1].split(".")[0]
+
+    fwd = set().union(*[layers.get(cid(c), set()) for c, k in ws.route_cells.items() if k == "fwd"] or [set()])
+    rev = set().union(*[layers.get(cid(c), set()) for c, k in ws.route_cells.items() if k == "rev"] or [set()])
+
+    def variant(p):
+        ly = layers.get(cid(p), set())
+        if ly & fwd and not ly & rev:
+            return "fwd"
+        if ly & rev and not ly & fwd:
+            return "rev"
+        return None
+    return variant
+
+
+def gate_plan(st: dict | None, piece_ranges, margin=MARGIN_M, force=False):
     """s_src -> s_new for a timing actor outside the first and last pieces (st: timing_stations; piece_ranges: the
     new layout's, the first piece unmoved along the route, the last one ending at the new route's end), or None for
-    one this does not move. -> a function, or None when there is nothing to move."""
+    one this does not move. -> a function, or None when there is nothing to move.
+
+    force (a licence test, ACR DAILY 13 Dec 2026): the start and finish lines go to the ends of the road between the
+    pieces even where a piece holds them, the forward start line `margin` before it, the finish `margin` after it: the
+    game's own clock is then the test's time (the user: "modify the licence stages so that the time on the whole stage
+    matters, not just a particular turn"; a run-up timed by the app alone, the clock running on it, was confusing)."""
     if not st or len(piece_ranges) < 2:
         return None
     L_src, L_new = float(st["L"]), float(piece_ranges[-1][1])
@@ -165,16 +217,19 @@ def gate_plan(st: dict | None, piece_ranges, margin=MARGIN_M):
     last_new = float(piece_ranges[-1][0])
     last_src = L_src - (L_new - last_new)
     rules = []
-    if st.get("start") and st["start"][1] > p0_end:
+    anchor = None                     # (the start line put at the end of the first piece: forced, the forward stage's)
+    if st.get("start") and (st["start"][1] > p0_end or force):
         lo, line = st["start"]
+        anchor = st.get("start_line") if force and st.get("start_line") is not None else line
         w1 = p0_end - margin
         w0 = max(3.0, (st["spawn"] + SPAWN_GAP_M) if st.get("spawn") is not None and st["spawn"] < w1 else 3.0)
         if w1 > w0:
-            k = min(1.0, (w1 - w0) / max(line - lo, 1e-6))
+            k = min(1.0, (w1 - w0) / max(anchor - lo, 1e-6))
+            # (what is after the forward start line in the group, the reversed stage's finish: as far after it)
             rules.append((lambda s, lo=lo, line=line: lo - 1e-6 <= s <= line + 1e-6,
-                          lambda s, line=line, k=k, w1=w1: w1 - (line - s) * k, lo, line))
+                          lambda s, a=anchor, k=k, w1=w1: w1 - (a - s) * k if s <= a else w1 + (s - a), lo, line))
     fin_snap = None  # (the finish group's one gantry, away from the line the clock stops at: its source station, new one)
-    if st.get("finish") and st["finish"][0] < last_src:
+    if st.get("finish") and (st["finish"][0] < last_src or force):
         line, hi = st["finish"]
         # (a short last piece, less than the margin and the run-out: the lines on it all the same, with less road to
         # stop on; left where they were, a finish near the level's start ended the stage on the generated road:
@@ -196,7 +251,7 @@ def gate_plan(st: dict | None, piece_ranges, margin=MARGIN_M):
     # which times sector by sector in order, then sometimes took no finish at all (Bollene C14, Saverne N8, Munster
     # N9: the finish crossed, the clock running on; the HUD's length 2-5 km, 12 Dec 2026). Spread over the generated
     # road in their order, as the remixer does for the route cells' splits.
-    s_line = st["start"][1] if st.get("start") else None
+    s_line = (anchor if anchor is not None else st["start"][1]) if st.get("start") else None
     s_fin = st["finish"][0] if st.get("finish") else None
     if s_line is not None and s_fin is not None and s_fin > s_line:
         a = _first(rules, s_line, s_line) + SPLIT_GAP_M

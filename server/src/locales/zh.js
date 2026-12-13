@@ -3735,5 +3735,7 @@ export default {
  "WRC Generations · Germany · tarmac": "WRC Generations · 德国 · 柏油",
  "WRC Generations · Portugal · gravel": "WRC Generations · 葡萄牙 · 砂石",
  "WRC Generations · Sweden · snow": "WRC Generations · 瑞典 · 雪地",
- "Type a name first.": "请先输入一个名字。"
+ "Type a name first.": "请先输入一个名字。",
+ "Timed from the start line to the finish line; a run with a respawn does not count. A medal on every test earns the licence.": "从起点线计时到终点线；重生过的成绩不计入。每项测试获得一枚奖牌即可取得执照。",
+ "Update ACR DAILY: the licence tests are timed from the start line to the finish line now.": "请更新 ACR DAILY：执照测试现在从起点线计时到终点线。"
 };

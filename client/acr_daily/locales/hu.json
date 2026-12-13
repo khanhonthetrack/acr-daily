@@ -3096,5 +3096,9 @@
  "LICENCE TEST · %d%%": "LICENCTESZT · %d%%",
  "LICENCE: not counted: drive it as a Single Rally Stage.": "LICENC: nem számít: Single Rally Stage-ként autózd.",
  "Putting the new stages into the game: %d of %d...": "Az új szakaszok betöltése a játékba: %d / %d...",
- "Adding them to the stage list...": "Hozzáadás a szakaszlistához..."
+ "Adding them to the stage list...": "Hozzáadás a szakaszlistához...",
+ "STAGE · %d M": "SZAKASZ · %d M",
+ "A medal on every test, bronze or better, earns the licence; gold on every test, the gold licence. Each test is short, timed from the start line to the finish line, and a run with a respawn does not count.": "Minden teszten egy érem, bronz vagy jobb, megszerzi a licencet; minden teszten arany az arany licencet. Minden teszt rövid, a rajtvonaltól a célvonalig mért, és az újraéledéses futás nem számít.",
+ "Timed from the start line to the finish line; a respawn does not count.": "A rajtvonaltól a célvonalig mérve; az újraéledés nem számít.",
+ "Timed from the start line to the finish line. Keep it clean: a respawn does not count.": "A rajtvonaltól a célvonalig mérve. Tiszta menet: az újraéledés nem számít."
 }

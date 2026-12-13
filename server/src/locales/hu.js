@@ -3735,5 +3735,7 @@ export default {
  "WRC Generations · Germany · tarmac": "WRC Generations · Németország · aszfalt",
  "WRC Generations · Portugal · gravel": "WRC Generations · Portugália · murva",
  "WRC Generations · Sweden · snow": "WRC Generations · Svédország · hó",
- "Type a name first.": "Előbb írj be egy nevet."
+ "Type a name first.": "Előbb írj be egy nevet.",
+ "Timed from the start line to the finish line; a run with a respawn does not count. A medal on every test earns the licence.": "A rajtvonaltól a célvonalig mérve; az újraéledéses futás nem számít. Minden teszten egy érem megszerzi a licencet.",
+ "Update ACR DAILY: the licence tests are timed from the start line to the finish line now.": "Frissítsd az ACR DAILY-t: a licenctesztek mostantól a rajtvonaltól a célvonalig mérnek."
 };

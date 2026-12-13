@@ -3771,5 +3771,7 @@ export default {
  "WRC Generations · Germany · tarmac": "WRC Generations · Deutschland · Asphalt",
  "WRC Generations · Portugal · gravel": "WRC Generations · Portugal · Schotter",
  "WRC Generations · Sweden · snow": "WRC Generations · Schweden · Schnee",
- "Type a name first.": "Gib zuerst einen Namen ein."
+ "Type a name first.": "Gib zuerst einen Namen ein.",
+ "Timed from the start line to the finish line; a run with a respawn does not count. A medal on every test earns the licence.": "Gemessen von der Startlinie bis zur Ziellinie; ein Lauf mit Respawn zählt nicht. Eine Medaille in jedem Test bringt die Lizenz.",
+ "Update ACR DAILY: the licence tests are timed from the start line to the finish line now.": "Aktualisiere ACR DAILY: Die Lizenztests werden jetzt von der Startlinie bis zur Ziellinie gemessen."
 };

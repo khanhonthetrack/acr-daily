@@ -3096,5 +3096,9 @@
  "LICENCE TEST · %d%%": "ライセンステスト · %d%%",
  "LICENCE: not counted: drive it as a Single Rally Stage.": "ライセンス：カウントされません：Single Rally Stage で走ってください。",
  "Putting the new stages into the game: %d of %d...": "新しいステージをゲームに入れています: %d / %d...",
- "Adding them to the stage list...": "ステージ一覧に追加しています..."
+ "Adding them to the stage list...": "ステージ一覧に追加しています...",
+ "STAGE · %d M": "ステージ · %d M",
+ "A medal on every test, bronze or better, earns the licence; gold on every test, the gold licence. Each test is short, timed from the start line to the finish line, and a run with a respawn does not count.": "全テストでメダル（ブロンズ以上）を取るとライセンス獲得、全テストでゴールドならゴールドライセンス。各テストは短く、スタートラインからフィニッシュラインまで計測され、リスポーンした走行はカウントされません。",
+ "Timed from the start line to the finish line; a respawn does not count.": "スタートラインからフィニッシュラインまで計測。リスポーンはカウントされません。",
+ "Timed from the start line to the finish line. Keep it clean: a respawn does not count.": "スタートラインからフィニッシュラインまで計測。クリーンに走ろう：リスポーンはカウントされません。"
 }

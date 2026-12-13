@@ -27,9 +27,18 @@ REFRESH_S = 60.0
 MEDAL_NAMES = {'gold': 'GOLD', 'silver': 'SILVER', 'bronze': 'BRONZE'}
 
 
+def stage_timed(ch):
+    """A test timed from the start line to the finish line by the game's own clock (the server's timing 'stage', from
+    remixer acrd.13: its lines at the ends of its section; the user, 13 Dec 2026: "the time on the whole stage
+    matters"), not by its section from the trace."""
+    return (ch or {}).get('timing') == 'stage'
+
+
 def stretch(ch, progress):
     """Where on a test's stage the car is: 'run-up' (before the timed section), 'timed' or 'run-out' (after it); None
-    without a section."""
+    without a section. Timed start to finish: 'stage' all the way (the game's clock is the test's)."""
+    if stage_timed(ch):
+        return 'stage'
     sec, length = (ch or {}).get('section'), (ch or {}).get('lengthM')
     if not sec or not length:
         return None
@@ -503,9 +512,11 @@ class Licences:
     # ---- on the stage (ttui's hooks for a stage of its own)
     def start_alert(self):
         ch = self.ch or {}
+        rule = (_('Timed from the start line to the finish line. Keep it clean: a respawn does not count.')
+                if stage_timed(ch) else
+                _('Only the section after the run-up is timed. Keep it clean: a respawn does not count.'))
         return ('%s · %s' % (ch.get('code') or NAME, (ch.get('title') or '').upper()),
-                (ch.get('objective') or '', _('Only the section after the run-up is timed. Keep it clean: a respawn does '
-                                              'not count.'), self._medal_line()), 'info')
+                (ch.get('objective') or '', rule, self._medal_line()), 'info')
 
     def _medal_line(self):
         m = (self.ch or {}).get('medals')
@@ -527,6 +538,8 @@ class Licences:
         if 'start' in evs:
             t['lc'] = {}
         st = t.setdefault('lc', {})
+        if stage_timed(t.get('ch')):              # (timed start to finish: the game's clock, judged at its finish)
+            return []
         if j.state != 'running' or st.get('out') is not None:
             return []
         where = stretch(t.get('ch'), j.progress)
@@ -553,6 +566,12 @@ class Licences:
         st = t.get('lc') or {}
         ch = t.get('ch') or {}
         m = ch.get('medals') or {}
+        if stage_timed(ch):                        # (the game's own clock, start line to finish line, and the gold)
+            line = _('LICENCE TEST · %d%%') % round(j.progress * 100)
+            if m.get('gold'):
+                line += ' · ' + _('Gold: %s') % _fmt(m['gold'])
+            ahead = m.get('gold') is None or j.total_ms <= m['gold']
+            return j.total_ms, line, c.GOOD if ahead else c.SOFT
         if st.get('out') is not None:
             head, line, good = st['verdict']
             return st['ms'], '%s · %s' % (line, _('sent at the finish')), c.GOOD if good else c.SOFT
@@ -564,6 +583,13 @@ class Licences:
     def finished_view(self, t, said, signed):
         """(ms, line) at the finish: the section's time, and the server's word (or SENDING...)."""
         st = t.get('lc') or {}
+        if stage_timed(t.get('ch')):              # (the run's own clock at the finish line, its medal and best)
+            j = t.get('judge')
+            r = (getattr(j, 'result', None) or {}) if j is not None else {}
+            if r.get('clockMs') is None:
+                return None
+            st['ms'] = r['clockMs']
+            st['verdict'] = verdict(t.get('ch'), r['clockMs'], r.get('resets') or 0)
         if st.get('ms') is None:
             return None
         if said:

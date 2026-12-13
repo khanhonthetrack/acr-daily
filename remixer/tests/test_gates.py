@@ -141,3 +141,25 @@ def test_a_remixed_stages_splits_in_order_on_its_road():
     splits = [f(s) for s in (2330.0, 4866.0, 7418.0, 7430.0, 10022.0)]
     assert all(s is not None for s in splits)
     assert splits == sorted(splits) and 374.0 + 15 <= splits[0] and splits[-1] <= 3311.0 + (12264.0 - 11495.0) - 15
+
+
+def test_a_licence_tests_lines_at_the_ends_of_its_road():
+    # (13 Dec 2026: the whole stage timed by the game's clock. Saverne: the forward start line at 112 m, the reversed
+    # stage's finish at 262 m in the same group; the first piece ends at 284 m, the last starts at 804 m)
+    st = {"start": (36.0, 262.0), "start_line": 112.0, "finish": (9180.3, 9240.3), "spawn": None, "L": 9504.3,
+          "gantries": [9180.3, 9240.3]}
+    ranges = [(0.0, 284.0), (284.0, 804.0), (804.0, 1106.0)]
+    held = gate_plan(st, ranges)
+    assert held(112.0) is None  # (not forced: the first piece holds the start, as before)
+    f = gate_plan(st, ranges, force=True)
+    assert f(112.0) == pytest.approx(274.0)  # the forward start line 10 m before the road
+    assert f(36.0) < f(112.0)  # the target point before it, in order
+    assert f(262.0) == pytest.approx(274.0 + 150.0)  # (the reversed stage's finish: as far after it)
+    assert f(9180.3) == pytest.approx(814.0)  # the finish 10 m after the road
+    # a group whose last line is the forward one (Hafren South: 242 m), its first piece ending at 400 m
+    st2 = {"start": (116.0, 242.0), "start_line": 242.0, "finish": (5286.0, 5286.0), "spawn": 20.0, "L": 5592.0}
+    f2 = gate_plan(st2, [(0.0, 400.0), (400.0, 800.0), (800.0, 1100.0)], force=True)
+    assert f2(242.0) == pytest.approx(390.0) and f2(116.0) == pytest.approx(390.0 - 126.0)
+    # no forward line known: the group's last, as before
+    st3 = dict(st2, start_line=None)
+    assert gate_plan(st3, [(0.0, 400.0), (400.0, 800.0), (800.0, 1100.0)], force=True)(242.0) == pytest.approx(390.0)

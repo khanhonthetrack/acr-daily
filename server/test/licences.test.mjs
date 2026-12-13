@@ -5,7 +5,7 @@
 // node --test test/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LC, LICENCES, buildFor, fnvTag, licencesApi, medalOf, medalTimes, sectionTime, stageNames, testOf } from '../src/licences.js';
+import { LC, LICENCES, buildFor, fnvTag, licencesApi, medalOf, medalTimes, sectionTime, stageMs, stageNames, testOf } from '../src/licences.js';
 import { levelOf } from '../src/hardcore.js';
 import { carByName } from '../src/cars.js';
 import { fakeD1, sid } from './faked1.mjs';
@@ -56,10 +56,13 @@ test('the stage\'s names as ACR Remixer gives them: SGN + FNV-1a of the notes + 
   assert.ok(LC.remixer === '0.4.5' || LC.remixer.startsWith('0.4.5-acrd'), 'pace notes from 0.4.5 (ACR DAILY\'s own build of it from 11 Dec 2026)');
 });
 
-test('medal times: gold 5 % under the test\'s time, silver 4 % over, bronze 25 % over; a run\'s time on the section, from its trace', () => {
-  const m = medalTimes({ gold: 60000 });
+test('medal times start to finish: gold 5 % under the test\'s time, silver 4 % over, bronze 25 % over; the section driven, from its trace', () => {
+  // (timed start line to finish line, 13 Dec 2026: the model's section time with the standing start and the 20 m to
+  // the lines, 2.5 s + 20 m at its average speed)
+  assert.equal(stageMs({ gold: 60000, m: 1200 }), 60000 + 2500 + 1000);
+  const m = medalTimes({ gold: 60000 - 2500 });
   assert.deepEqual(m, { gold: 57000, silver: 62400, bronze: 75000 });
-  assert.equal(medalTimes({ gold: 15800 }).gold, 15000, 'to 0.1 s');
+  assert.equal(medalTimes({ gold: 15800 - 2500 }).gold, 15000, 'to 0.1 s');
   // a route of 1600 m along x; the section 400 to 800 m; a run at 20 m/s: 20 s on it
   const stage = { route: JSON.stringify(Array.from({ length: 161 }, (_, i) => [i * 10, 0])), length_m: 1600, section_from: 400, section_to: 800 };
   const tr = Array.from({ length: 321 }, (_, i) => [i * 250, i * 5, 0, 72, 0]);
@@ -95,16 +98,16 @@ function world() {
   };
   return { ...f, call };
 }
-// (a test's stage as the remixer makes it: its timed section the notes' length less 2 m (testOf(id).test.m - 2), here a
-// quarter of a straight road along x, so a run of 4 x T is T on the section)
+// (a test's stage as the remixer makes it: its section the notes' length less 2 m (testOf(id).test.m - 2), here a quarter
+// of a straight road along x; a run's time is the game's clock, start line to finish line, the section a quarter of it)
 const stageOf = (id) => {
   const s = testOf(id, new Set()).test.m - 2, L = 4 * s, n = Math.ceil(L / 10) + 1;
   return { route: Array.from({ length: n }, (_, i) => [i * L / (n - 1), 0]), lengthM: L, section: [s, 2 * s] };
 };
 const STAGE = stageOf('rookie-01');
 const SECTION = STAGE.section;
-const run = (ch, secMs, o = {}) => {
-  const totalMs = secMs * 4, L = stageOf(ch.test).lengthM;
+const run = (ch, totalMs, o = {}) => {
+  const L = stageOf(ch.test).lengthM;
   return { challengeId: ch.id, track: ch.trackPrefix + 'tes · 1.6 km', car: ch.car, status: 'finished',
     clockMs: totalMs, resets: 0, totalMs, startedAt: NOW / 1000 - 120, official: { timeMs: totalMs, penaltyMs: 0 },
     trace: Array.from({ length: 645 }, (_, i) => [i * totalMs / 644, i * L / 644, 0, 60, 0]), ...o };
@@ -134,7 +137,7 @@ test('a test driven: its length kept from the first app, runs, each driver\'s be
   o = (await w.call('GET', '/api/licences', { who: 1 })).data;
   const t1 = o.licences[0].tests[0];
   assert.deepEqual(t1.section, SECTION);
-  // runs: the wrong car, refused; one with a respawn, not counted; a slow one, then a faster one: the section's time
+  // runs: the wrong car, refused; one with a respawn, not counted; a slow one, then a faster one: the game's clock
   assert.equal((await w.call('POST', '/api/licences/runs', { who: 1, body: run(t1, 20000, { car: 'Lancia Stratos HF' }) })).status, 422);
   assert.equal((await w.call('POST', '/api/licences/runs', { who: 1, body: run(t1, 15000, { resets: 1 }) })).data.counted, false);
   let r = (await w.call('POST', '/api/licences/runs', { who: 1, body: run(t1, t1.medals.bronze - 1000) })).data;
@@ -215,7 +218,7 @@ test('a new remixer version: each test\'s stage made again and sent by the first
   assert.deepEqual(o.licences[0].tests[0].section, SECTION);
 });
 
-test('a Single Rally Stage\'s run: no official result from the game, its section\'s time all the same', async () => {
+test('a Single Rally Stage\'s run: no official result from the game, the clock start to finish all the same; a clock too quick refused', async () => {
   const w = world();
   const t1 = (await w.call('GET', '/api/licences')).data.licences[0].tests[0];
   assert.equal(t1.mode, 'single');
@@ -224,6 +227,8 @@ test('a Single Rally Stage\'s run: no official result from the game, its section
   assert.equal(r.counted, true);
   assert.ok(Math.abs(r.totalMs - 20000) <= 300, String(r.totalMs));
   assert.equal((await w.call('POST', '/api/licences/runs', { who: 1, body: run(t1, 20000, { official: undefined, clockMs: 0 }) })).status, 422);
+  assert.equal((await w.call('POST', '/api/licences/runs', { who: 1, body: run(t1, 20000, { official: undefined, clockMs: 3000, totalMs: 3000 }) })).status, 422,
+    'quicker than 250 km/h start to finish');
   assert.equal((await w.call('POST', '/api/licences/runs', { who: 1, body: run(t1, 20000, { official: undefined, resets: 2 }) })).data.counted, false);
 });
 
@@ -262,8 +267,10 @@ test('licences coming soon for the public apps, all 75 open to the test builds (
     assert.deepEqual(await opened('0.2.14.1'), [true, true, true, true, true], 'a test build');
     assert.deepEqual(await opened('0.2.15'), [true, true, true, true, true], 'the next public one');
     assert.deepEqual(await opened('0.2.14'), [true, false, false, false, false], 'the public 0.2.14');
-    assert.deepEqual(await opened('0.2.13', '0.4.5-acrd.1,0.4.5-acrd.5'), [true, false, false, false, false], 'the public 0.2.13');
-    assert.deepEqual(await opened('0.2.14.1', '0.4.5-acrd.1'), [true, false, false, false, false], 'no remixer that makes them right');
+    // (an app that can't make them timed start to finish (LC.stageTimed): every licence coming soon, update first)
+    assert.deepEqual(await opened('0.2.13', '0.4.5-acrd.1,0.4.5-acrd.5'), [false, false, false, false, false], 'the public 0.2.13');
+    assert.deepEqual(await opened('0.2.14.6', '0.4.5-acrd.1,0.4.5-acrd.12'), [false, false, false, false, false], 'a build timing the section only');
+    assert.deepEqual(await opened('0.2.14.1', '0.4.5-acrd.1'), [false, false, false, false, false], 'no remixer that makes them right');
     assert.deepEqual(await opened(null), [true, false, false, false, false], 'the website');
     const t = (await w.call('GET', '/api/licences', { who: 1, app: '0.2.14.1' })).data.licences[1].tests[0];
     assert.equal(t.test, 'club-01');
@@ -274,6 +281,8 @@ test('licences coming soon for the public apps, all 75 open to the test builds (
     assert.equal((await route('0.2.14')).status, 404);
     assert.equal((await route('0.2.14.1')).status, 200);
     assert.equal((await w.call('POST', '/api/licences/runs', { who: 1, app: '0.2.14', body: run(t, 20000) })).status, 400);
+    assert.equal((await w.call('POST', '/api/licences/runs', { who: 1, app: '0.2.14.6', remixers: '0.4.5-acrd.1,0.4.5-acrd.12', body: run(t, 20000) })).status, 426,
+      'a run timed the old way: update first');
     const r = await w.call('POST', '/api/licences/runs', { who: 1, app: '0.2.14.1', body: run(t, 20000) });
     assert.equal(r.data.counted, true, JSON.stringify(r.data));
   } finally {
@@ -343,7 +352,8 @@ test('every test\'s road can be built: ACR Remixer\'s length, and never back wit
 
 test('an app that can fetch the new remixer makes the tests with it; the stages stay keyed by the old one', () => {
   const req = (v) => ({ headers: new Map(v == null ? [] : [['X-ACR-Remixers', v]]) });
-  assert.equal(buildFor(req('0.4.3,0.4.5,0.4.5-acrd.1,0.4.5-acrd.2,0.4.5-acrd.3,0.4.5-acrd.4,0.4.5-acrd.5,0.4.5-acrd.6,0.4.5-acrd.7,0.4.5-acrd.8,0.4.5-acrd.9,0.4.5-acrd.10,0.4.5-acrd.11,0.4.5-acrd.12')), LC.build);
+  assert.equal(buildFor(req('0.4.3,0.4.5,0.4.5-acrd.1,0.4.5-acrd.2,0.4.5-acrd.3,0.4.5-acrd.4,0.4.5-acrd.5,0.4.5-acrd.6,0.4.5-acrd.7,0.4.5-acrd.8,0.4.5-acrd.9,0.4.5-acrd.10,0.4.5-acrd.11,0.4.5-acrd.12,0.4.5-acrd.13')), LC.build);
+  assert.equal(buildFor(req('0.4.5-acrd.1,0.4.5-acrd.12')), '0.4.5-acrd.12', 'v0.2.14.6: the section timed only');
   assert.equal(buildFor(req('0.4.5-acrd.1,0.4.5-acrd.7,0.4.5-acrd.9,0.4.5-acrd.10')), '0.4.5-acrd.10', 'the v0.2.14.3 test build');
   assert.equal(buildFor(req('0.4.5-acrd.1,0.4.5-acrd.5,0.4.5-acrd.6,0.4.5-acrd.7,0.4.5-acrd.8,0.4.5-acrd.9')), '0.4.5-acrd.9',
     'the v0.2.14.1 test build');
@@ -353,8 +363,9 @@ test('an app that can fetch the new remixer makes the tests with it; the stages 
     'the 0.2.13 app: the newest build it knows');
   assert.equal(buildFor(req('0.4.3,0.4.5,0.4.5-acrd.1,0.4.5-acrd.2,0.4.5-acrd.3,0.4.5-acrd.4')), LC.remixer, 'an app without it: as before');
   assert.equal(buildFor(req(null)), LC.remixer);
-  assert.equal(LC.build, '0.4.5-acrd.12');
-  assert.deepEqual(LC.older, ['0.4.5-acrd.11', '0.4.5-acrd.10', '0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6', '0.4.5-acrd.5']);
+  assert.equal(LC.build, '0.4.5-acrd.13');
+  assert.deepEqual(LC.stageTimed, ['0.4.5-acrd.13']);
+  assert.deepEqual(LC.older, ['0.4.5-acrd.12', '0.4.5-acrd.11', '0.4.5-acrd.10', '0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6', '0.4.5-acrd.5']);
   assert.equal(LC.remixer, '0.4.5-acrd.1');
 });
 test('an app without the new remixer sees Rookie only, built as before', async () => {

@@ -3150,5 +3150,9 @@
  "LICENCE TEST · %d%%": "TESTE DE LICENÇA · %d%%",
  "LICENCE: not counted: drive it as a Single Rally Stage.": "LICENÇA: não conta: pilote como Single Rally Stage.",
  "Putting the new stages into the game: %d of %d...": "Colocando as novas especiais no jogo: %d de %d...",
- "Adding them to the stage list...": "Adicionando à lista de especiais..."
+ "Adding them to the stage list...": "Adicionando à lista de especiais...",
+ "STAGE · %d M": "ESPECIAL · %d M",
+ "A medal on every test, bronze or better, earns the licence; gold on every test, the gold licence. Each test is short, timed from the start line to the finish line, and a run with a respawn does not count.": "Uma medalha em cada teste, bronze ou melhor, dá a licença; ouro em todos, a licença de ouro. Cada teste é curto, cronometrado da linha de largada à linha de chegada, e uma volta com respawn não conta.",
+ "Timed from the start line to the finish line; a respawn does not count.": "Cronometrado da linha de largada à linha de chegada; um respawn não conta.",
+ "Timed from the start line to the finish line. Keep it clean: a respawn does not count.": "Cronometrado da linha de largada à linha de chegada. Pilote limpo: um respawn não conta."
 }
