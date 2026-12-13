@@ -530,8 +530,10 @@ class TimeTrialUI:
                 'At the Service Park: START STAGE. After each run, leave the results screen (the game saves its time) '
                 'and DRIVE again for another go.'))
         self.sub_l.configure(text=_('Setting up %s in the game...') % label(slot))
-        self.ingame_drive(setup, ok, label(slot),
-                          lambda: self._close_game_then(label(slot), lambda: self._tt_setup_and_launch(slot)))
+        lc = getattr(self, 'licences', None)
+        # (the old way for a licence test: its own, a Single Rally Stage in the save (licences.py _launch))
+        then = lc._launch if slot == LC_SLOT and lc is not None else (lambda: self._tt_setup_and_launch(slot))
+        self.ingame_drive(setup, ok, label(slot), lambda: self._close_game_then(label(slot), then))
         return True
 
     def _tt_start_damage(self, ch):

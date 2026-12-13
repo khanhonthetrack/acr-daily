@@ -386,13 +386,22 @@ class Licences:
         started = saveslot.game_started_at()
         put = remix.installed_at(rx['name'])
         mounted = remix.installed(game, rx['name']) and started is not None and put is not None and started > put
-        if mounted:                                  # (the game runs with it: pick it in the game's menu)
+        if mounted:
+            # (the game runs with it: set up in the running game and on to its Service Park, as a daily's DRIVE
+            # (ttui._tt_drive_in_game, ingamedrive.py); the user, 13 Dec 2026: "When clicking drive: it should
+            # automatically move to the stage, just like dailies". Only if the mod can't: the way there in the menus)
             self._held_on()
-            self.phase, self.msg = 'driving', self.menu_path()
+            self.phase, self.msg = 'driving', '%s · %s' % (self.ch.get('code'), self.ch.get('objective') or '')
             try:
-                a.sub_l.configure(text=self.msg)
+                moved = bool(a._tt_drive_in_game(self.SLOT))
             except Exception:
-                pass
+                moved = False
+            if not moved:
+                self.msg = self.menu_path()
+                try:
+                    a.sub_l.configure(text=self.msg)
+                except Exception:
+                    pass
             return
 
         def put_in():
