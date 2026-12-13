@@ -163,3 +163,31 @@ def test_a_licence_tests_lines_at_the_ends_of_its_road():
     # no forward line known: the group's last, as before
     st3 = dict(st2, start_line=None)
     assert gate_plan(st3, [(0.0, 400.0), (400.0, 800.0), (800.0, 1100.0)], force=True)(242.0) == pytest.approx(390.0)
+
+
+def test_a_licence_tests_stop_control_after_its_finish():
+    # (13 Dec 2026, the user: "SERVICE PARK IS TOO CLOSE TO THE FINISH. SO EVERYONE GETS A PENALTY!!" Left with the last
+    # piece, Bollene's stop trigger (18456 m, 16 m before that piece) was before the moved finish: the stage ended as the
+    # line was crossed; Elatia's (4 m before) too: the stage never ended)
+    stop = {"trigger": 18456.0, "lo": 18456.0, "hi": 18480.0}
+    st = dict(BOLLENE, gantries=[18166.0], stop=stop)
+    ranges = [(0.0, 57.0), (57.0, 327.0), (327.0, 487.0)]
+    f = gate_plan(st, ranges, force=True)
+    fin = f(18166.0)
+    assert fin == pytest.approx(337.0)
+    trig = f(18456.0, "BC_EndSequenceTrigger_C")
+    assert trig == pytest.approx(487.0 - 40.0)  # as far as the road allows (the real stage's 290 m: no room)
+    assert trig - fin >= 100.0
+    assert f(18480.0, "BC_PostRaceCamera_C") == pytest.approx(trig + 24.0)  # its camera as far after it
+    assert f(18456.0) is None  # (a RaceSector there is no stop: the finish group's rule only)
+    # a long last piece: the real stage's gap (Munster: 350 m; finish 843, road 1400)
+    st2 = {"start": (194.0, 402.0), "finish": (10441.0, 10687.0), "spawn": 0.0, "L": 10891.0,
+           "stop": {"trigger": 10791.0, "lo": 10773.0, "hi": 10791.0}}
+    f2 = gate_plan(st2, [(0.0, 421.0), (421.0, 833.0), (833.0, 1400.0)], force=True)
+    assert f2(10791.0, "BC_EndSequenceTrigger_C") - f2(10441.0) == pytest.approx(350.0)
+    # the arch over the stop goes with it (Elatia's at +4 m)
+    st3 = dict(st2, gantries=[10795.0], stop=dict(st2["stop"], hi=10795.0))  # (timing_stations: the arch in its group)
+    assert gate_plan(st3, [(0.0, 421.0), (421.0, 833.0), (833.0, 1400.0)], force=True)(10795.0, "BC_GantryAlsace_C") == \
+        pytest.approx(f2(10791.0, "BC_EndSequenceTrigger_C") + 4.0)
+    # not forced (a REMIX stage): the stop stays with its piece
+    assert gate_plan(st2, [(0.0, 421.0), (421.0, 833.0), (833.0, 1400.0)])(10791.0, "BC_EndSequenceTrigger_C") is None

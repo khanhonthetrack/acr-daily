@@ -32,6 +32,10 @@ SPAWN_GAP_M = 8.0  # the start's first actor at least this far past where the ca
 # was to be seen (ACR DAILY 12 Dec 2026, the user: "I dont see the finish lines on these stages")
 GANTRY_WORD = "Gantry"
 GANTRY_AT_LINE_M = 10.0  # a gantry this close (along the road) to a start or finish group's line is that line's
+# the stop control (gate_plan force: stop_plan): its trigger ends the stage; the post-race camera looks at it
+STOP_KINDS = ("BC_EndSequenceTrigger_C", "BC_PostRaceCamera_C")
+STOP_MIN_GAP_M = 120.0  # the stop at least this far after the finish line (where the road allows)
+STOP_ROLL_M = 40.0  # road after the stop's trigger: the car rolls to a stop there (the real stages': 80-176 m)
 
 
 def is_gantry(kind: str) -> bool:
@@ -116,7 +120,7 @@ def timing_stations(fs, ws) -> dict | None:
         except Exception:  # noqa: BLE001 (a package that does not read: no gates in it)
             continue
     rules = learn_rules(pkgs)
-    start, lines, finish, spawn, gantries = [], [], [], [], []
+    start, lines, finish, spawn, gantries, stops = [], [], [], [], [], []
     fwd_lines = []                               # (the forward variant's own lines: by their cells' data layers)
     variant_of = _cell_variants(fs, ws)
     from ..extract.zen import read_name_batch
@@ -137,6 +141,9 @@ def timing_stations(fs, ws) -> dict | None:
                 continue
             if is_gantry(kind) and d <= NEAR_ROUTE_M:
                 gantries.append(s)
+                continue
+            if kind in STOP_KINDS and d <= 2 * NEAR_ROUTE_M and s >= L - ENDS_M and variant_of(p) != "rev":
+                stops.append((s, kind))
                 continue
             if kind not in GATE_KINDS or d > NEAR_ROUTE_M:
                 continue
@@ -162,6 +169,11 @@ def timing_stations(fs, ws) -> dict | None:
         last = max(finish)
         grp = [s for s in finish if s >= last - GROUP_M]
         out["finish"] = (min(grp), max(grp))
+    trig = [s for s, k in stops if k == "BC_EndSequenceTrigger_C"]
+    if trig and out["finish"] and max(trig) > out["finish"][0]:
+        t = max(trig)       # (its camera and the arch over the stop: within GROUP_M of it)
+        near = [s for s, _k in stops if abs(s - t) <= GROUP_M / 5] + [g for g in gantries if abs(g - t) <= GANTRY_AT_LINE_M]
+        out["stop"] = {"trigger": t, "lo": min(near), "hi": max(near)}
     return out
 
 
@@ -246,6 +258,9 @@ def gate_plan(st: dict | None, piece_ranges, margin=MARGIN_M, force=False):
             g_in = [g for g in st.get("gantries") or () if line - GANTRY_AT_LINE_M <= g <= hi + GANTRY_AT_LINE_M]
             if len(g_in) == 1 and abs(g_in[0] - line) > GANTRY_AT_LINE_M:
                 fin_snap = (g_in[0], v0)
+            stop = stop_plan(st, line, v0, L_new) if force else None
+            if stop is not None:
+                rules.append(stop)
     # the splits between (RaceSector, the game's Index 1..n-1 between the start's 0 and the finish's n), none of which
     # the pieces hold: left where they were, kilometres from the new road, the car never crossed them, and the game,
     # which times sector by sector in order, then sometimes took no finish at all (Bollene C14, Saverne N8, Munster
@@ -269,13 +284,20 @@ def gate_plan(st: dict | None, piece_ranges, margin=MARGIN_M, force=False):
         if is_gantry(kind):  # a gantry at a moved start or finish line goes with it (the nearest line's place)
             best = None
             for r in rules:
-                if len(r) == 4:
-                    _ok, f, lo, hi = r
+                if len(r) in (4, 5):
+                    _ok, f, lo, hi = r[-4:]
                     gap = max(lo - s, s - hi, 0.0)
                     if gap <= GANTRY_AT_LINE_M and (best is None or gap < best[0]):
                         best = (gap, float(f(min(max(s, lo), hi))))
             return best[1] if best else None
+        if kind in STOP_KINDS:  # the stop control: with the moved finish, or where its piece puts it
+            for r in rules:
+                if len(r) == 5 and r[1](s):
+                    return float(r[2](s))
+            return None
         for r in rules:
+            if len(r) == 5:
+                continue
             if len(r) == 3:
                 if kind == "RaceSector" and r[1](s):
                     return float(r[2](s))
@@ -286,6 +308,33 @@ def gate_plan(st: dict | None, piece_ranges, margin=MARGIN_M, force=False):
         return None
 
     return plan
+
+
+def stop_plan(st: dict, line: float, fin_new: float, L_new: float):
+    """The stop control after a finish line forced to fin_new (st['stop']: the level's, timing_stations): its trigger
+    (BC_EndSequenceTrigger_C: crossing it ends the stage, the results and SERVICE PARK come), the post-race camera and
+    the arch over it, as far after the finish as on the real stage where the road allows, at least STOP_MIN_GAP_M, and
+    STOP_ROLL_M before the road's end. -> ('stop', ok, f, lo, hi), or None (no stop control found).
+
+    Left with the level's last piece, it was 0-152 m after the moved finish, or before it: Elatia's 4 m before the
+    piece, so before the finish line (the stage never ended: no results, no SERVICE PARK), Bollene's 16 m before (the
+    stage ended the moment the line was crossed), Vargasen's 15 m after it; and every run had 5 s ("Respawn - Respawn
+    margin") as it ended (ACR DAILY 13 Dec 2026, the user: "SERVICE PARK IS TOO CLOSE TO THE FINISH. SO EVERYONE GETS A
+    PENALTY!!"). On the real stages the stop is 212-350 m after the finish."""
+    sp = st.get("stop")
+    if not sp:
+        return None
+    trig, lo, hi = sp["trigger"], sp["lo"], sp["hi"]
+    room = L_new - STOP_ROLL_M - fin_new
+    gap = max(min(trig - line, room), min(STOP_MIN_GAP_M, room))
+    if gap <= 0:
+        return None
+    new_trig = fin_new + gap
+    top = L_new - 3.0
+
+    def f(s, trig=trig, new_trig=new_trig, top=top):
+        return min(new_trig + (s - trig), top)
+    return ("stop", lambda s, lo=lo, hi=hi: lo - 1e-6 <= s <= hi + 1e-6, f, lo, hi)
 
 
 def _first(rules, s, default):

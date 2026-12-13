@@ -147,3 +147,51 @@ def test_bend_widen_scales_the_road_and_shifts_the_rest():
     assert np.allclose(b.lat_in(out, np.full(len(lat), 200.0)), lat)
     P, inside = b(np.c_[np.full(3, 200.0), [2.0, 0.0, 8.0], np.zeros(3)])
     assert inside.all() and np.allclose(P[:, 1], [3.0, 0.0, 9.5])
+
+
+def test_coarse_ground_kept_under_a_road_in_a_dip():
+    # (Elatia R6, 13 Dec 2026: the surrounding ground's 60 m LOD lay 1 m over the start road, which runs in a dip; the
+    # car drove under a grid of ground). A valley 30 m grid, the road along its floor: every 2nd/4th point bridges it.
+    from stagegen.build.synth import coarse, under_route
+
+    n, sp = 70, 30.0
+    i = np.arange(n)
+    gi, gj = np.meshgrid(i, i, indexing="ij")
+    X, Y = gi.ravel() * sp, gj.ravel() * sp
+    road_y = 1005.0  # between grid lines: no grid point on the valley floor
+    Z = 0.05 * np.abs(Y - road_y) ** 1.3  # steep valley sides
+    V = np.c_[X, Y, Z]
+    uv = V[:, :2] / 2048.0
+    cl = np.c_[np.linspace(100, 1900, 200), np.full(200, road_y), np.zeros(200)]
+    for k in (2, 4):
+        Vc, Tc, _ = coarse(V, uv, n, k)
+        # the coarse triangles bridge the valley: well above the road somewhere along it
+        before = _surface_over_route(Vc, Tc, cl)
+        assert before.max() > 1.0
+        V2 = under_route(Vc, Tc, cl, below=2.0)
+        after = _surface_over_route(V2, Tc, cl)
+        assert after.max() <= -2.0 + 1e-6
+        assert np.all(V2[:, 2] <= Vc[:, 2] + 1e-9)  # only ever lowered
+        far = np.abs(Vc[:, 1] - road_y) > 400.0  # the ground far from the road keeps its shape
+        assert np.allclose(V2[far, 2], Vc[far, 2])
+
+
+def _surface_over_route(V, T, cl):
+    """Height of the mesh over each route point (NaN where none)."""
+    out = np.full(len(cl), np.nan)
+    A = V[T]
+    for k, p in enumerate(cl):
+        a, b, c = A[:, 0], A[:, 1], A[:, 2]
+        v0, v1, v2 = b[:, :2] - a[:, :2], c[:, :2] - a[:, :2], p[:2] - a[:, :2]
+        d00, d01, d11 = (v0 * v0).sum(1), (v0 * v1).sum(1), (v1 * v1).sum(1)
+        d20, d21 = (v2 * v0).sum(1), (v2 * v1).sum(1)
+        den = d00 * d11 - d01 * d01
+        with np.errstate(divide="ignore", invalid="ignore"):
+            w1 = (d11 * d20 - d01 * d21) / den
+            w2 = (d00 * d21 - d01 * d20) / den
+        w0 = 1 - w1 - w2
+        ins = (den != 0) & (w0 >= -1e-9) & (w1 >= -1e-9) & (w2 >= -1e-9)
+        if ins.any():
+            j = np.flatnonzero(ins)[0]
+            out[k] = w0[j] * a[j, 2] + w1[j] * b[j, 2] + w2[j] * c[j, 2] - p[2]
+    return out

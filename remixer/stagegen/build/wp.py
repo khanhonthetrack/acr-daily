@@ -75,6 +75,7 @@ SKIP_OWNERS = (
 )
 SKIP_WORDS = ("Sky", "Weather", "Fog", "Cloud", "Atmosphere", "PostProcess", "Moon", "Sun")
 GATE_KINDS_ = ("RaceSector", "BC_StartSequenceTrigger_C", "BC_CompleStartTargetPoint_C")  # (gates.py's)
+STOP_KINDS_ = ("BC_EndSequenceTrigger_C", "BC_PostRaceCamera_C")  # (gates.py's STOP_KINDS: the stop control)
 from .gates import is_gantry, kind_with_class  # noqa: E402 (the lines' gantries go with them)
 
 
@@ -2256,7 +2257,7 @@ def build_wp_stage(
                     rep.checks.append(f"DEBUG: start target point at {cfg.debug_spawn_s:.0f} m")
                     continue
                 s_g = None
-                if gate_s is not None and route == "fwd" and d <= 15.0 and (kind in GATE_KINDS_ or is_gantry(kind)):
+                if gate_s is not None and route == "fwd" and d <= 15.0 and (kind in GATE_KINDS_ or kind in STOP_KINDS_ or is_gantry(kind)):
                     s_g = gate_s(float(source_station[idx]), kind)
                 if s_g is not None:  # (the forward route's own lines, as the variants' below: gates.py)
                     loc, rot = at_station(p_m, c.rot, idx, s_g)
@@ -2272,7 +2273,7 @@ def build_wp_stage(
                 continue
             if gate_s is not None and d <= 15.0 and c.export in gantry_meshes:
                 kind = "StaticMeshActor (Gantry)"  # (Munster's and Bollene's: two SM_RallyGantryHalf7m)
-            if gate_s is not None and d <= 15.0 and (kind in GATE_KINDS_ or is_gantry(kind)):
+            if gate_s is not None and d <= 15.0 and (kind in GATE_KINDS_ or kind in STOP_KINDS_ or is_gantry(kind)):
                 s_new = gate_s(float(source_station[idx]), kind)
                 if s_new is not None:  # a start / finish group a piece does not hold: onto it, in order (gates.py)
                     loc, rot = at_station(p_m, c.rot, idx, s_new)
@@ -3174,7 +3175,7 @@ def build_wp_stage(
     # template meshes filled with the strip
     if cfg.synthetic_ground:
         from .mesh_fill import fill_payload, strip_geom
-        from .synth import coarse, road_strip, sub_mesh
+        from .synth import coarse, road_strip, sub_mesh, under_route
 
         from .synth import ground_field, ground_tiles
 
@@ -3280,6 +3281,7 @@ def build_wp_stage(
                 f"of the generated stretch ({n_bent} road meshes of {len(synth_bend['keys'])} tiles; "
                 f"{n_sliver[0]} triangles stretched by the bend dropped)"
             )
+        n_coarse_low = 0
         for key_, (road_p, terr_p, (V_g, T_g, uv_g)) in synth_ground.items():
             for p_ in (road_p, terr_p):
                 mpk = Package(fs.read(p_))
@@ -3290,12 +3292,16 @@ def build_wp_stage(
                 else:
                     geoms = [strip_geom(V_g, T_g, uv_g, np.zeros(3))]
                     for k_ in (2, 4)[: n_lods - 1]:
-                        geoms.append(
-                            strip_geom(*coarse(V_g, uv_g, 70, k_)[:2], coarse(V_g, uv_g, 70, k_)[2], np.zeros(3))
-                        )
+                        # (the coarse LODs' big triangles bridged dips in the road: kept under it, synth.under_route)
+                        V_c, T_c, uv_c = coarse(V_g, uv_g, 70, k_)
+                        V_c2 = under_route(V_c, T_c, new_cl)
+                        n_coarse_low += int((V_c2[:, 2] < V_c[:, 2] - 1e-3).sum())
+                        geoms.append(strip_geom(V_c2, T_c, uv_c, np.zeros(3)))
                 nb = fill_payload(mpk.export_bytes(mpk.exports[mi]), geoms)
                 new_pkgs[p_] = rewrite_package(mpk, {mi: nb})
             n_filled += 1
+        if n_coarse_low:
+            rep.checks.append(f"synthetic ground: {n_coarse_low} vertices of the surrounding ground's coarse LODs lowered under the route")
         # the strip's terrain kept 30 cm under the bent road meshes wherever
         # they cover it (a fixed sink under the bent terrain crossed it
         # where the real ground is bumpier than the strip's smoothed copy:

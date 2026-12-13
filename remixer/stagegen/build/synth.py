@@ -334,6 +334,62 @@ def coarse(V: np.ndarray, uv: np.ndarray, n_side: int, k: int):
     return V[sel], np.array(T), uv[sel]
 
 
+def under_route(V: np.ndarray, T: np.ndarray, cl: np.ndarray, below: float = 2.0,
+                lats=(0.0, 4.0, -4.0, 8.0, -8.0, 15.0, -15.0), step: float = 2.0, rounds: int = 4) -> np.ndarray:
+    """A ground mesh (V (N, 3), T (M, 3)) kept `below` m under the route: wherever its surface comes within that of the
+    route line (along it every `step` m, and at the lateral offsets `lats`), the corners of the triangle there go
+    down by the difference. -> the new V (a copy).
+
+    The surrounding ground's coarse LODs (coarse: every 2nd / 4th point of the 30 m grid) span 60-120 m per
+    triangle: where the road runs in a dip, a triangle with its corners on both slopes passed over it. On Elatia's
+    start road the 60 m LOD lay 1 m over it from 14 to 38 m and the 120 m one up to 12 m: the game drew them close
+    up, the car under a grid of ground (ACR DAILY 13 Dec 2026, R6 "underworld"). The 30 m grid itself sinks 3 m
+    under the route (ground_tiles)."""
+    from scipy.spatial import cKDTree
+
+    V = np.array(V, np.float64)
+    T = np.asarray(T, np.int64)
+    C = resample(np.asarray(cl, np.float64), step)
+    t = np.gradient(C[:, :2], axis=0)
+    t /= np.maximum(np.linalg.norm(t, axis=1, keepdims=True), 1e-9)
+    n = np.c_[-t[:, 1], t[:, 0]]
+    Q = np.concatenate([C[:, :2] + n * lat for lat in lats])
+    zq = np.tile(C[:, 2], len(lats)) - below
+    for _ in range(rounds):
+        A = V[T]
+        cen = A[:, :, :2].mean(1)
+        rad = np.linalg.norm(A[:, :, :2] - cen[:, None, :], axis=2).max(1)
+        tree = cKDTree(cen)
+        cand = tree.query_ball_point(Q, r=float(rad.max()) + 1e-6)
+        drop = np.zeros(len(V))
+        any_ = False
+        for qi, cs in enumerate(cand):
+            if not cs:
+                continue
+            cs = np.asarray(cs)
+            a, b, c = A[cs, 0], A[cs, 1], A[cs, 2]
+            v0, v1, v2 = b[:, :2] - a[:, :2], c[:, :2] - a[:, :2], Q[qi] - a[:, :2]
+            d00, d01, d11 = (v0 * v0).sum(1), (v0 * v1).sum(1), (v1 * v1).sum(1)
+            d20, d21 = (v2 * v0).sum(1), (v2 * v1).sum(1)
+            den = d00 * d11 - d01 * d01
+            with np.errstate(divide="ignore", invalid="ignore"):
+                w1 = (d11 * d20 - d01 * d21) / den
+                w2 = (d00 * d21 - d01 * d20) / den
+            w0 = 1.0 - w1 - w2
+            ins = (den != 0) & (w0 >= -1e-9) & (w1 >= -1e-9) & (w2 >= -1e-9)
+            for j in np.flatnonzero(ins):
+                z = w0[j] * a[j, 2] + w1[j] * b[j, 2] + w2[j] * c[j, 2]
+                over = z - zq[qi]
+                if over > 1e-3:
+                    tri = T[cs[j]]
+                    drop[tri] = np.maximum(drop[tri], over)
+                    any_ = True
+        if not any_:
+            break
+        V[:, 2] -= drop
+    return V
+
+
 class Bend:
     """Bends real road onto a generated one: a point of the source road given
     as (distance along the source route s, lateral offset l, height above it)

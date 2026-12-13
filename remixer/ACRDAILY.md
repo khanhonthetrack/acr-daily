@@ -24,6 +24,23 @@ ACR DAILY app (MIT): the app downloads its build and runs it as a command line (
 Checked with the tests (`python -m pytest tests -m "not game"`) only; not yet driven in the game. These should go back
 upstream as pull requests (AGENTS.md).
 
+## 0.4.5-acrd.14 (13 Dec 2026): a pace-notes stage's stop control after its finish; no ground over the road
+
+21. **The stop control goes with a moved finish** (`stagegen/build/gates.py` `stop_plan`, `STOP_KINDS`;
+    `timing_stations`' `stop`; `stagegen/build/wp.py` `STOP_KINDS_`): with the finish forced to the end of the
+    generated road (acrd.13), the stop control (`BC_EndSequenceTrigger_C`: crossing it ends the stage, the results
+    and SERVICE PARK come; the post-race camera; the arch over it) stayed with the level's last piece: 0-152 m after
+    the finish, or before it where it stands just before that piece (Elatia 4 m: the stage never ended; Bollene
+    16 m: the stage ended as the finish was crossed; Vargasen 15 m after it). It now stands as far after the finish
+    as on the real stage (212-350 m) where the road allows, at least 120 m, and 40 m before the road's end (Rookie:
+    91-212 m). Driven: Hafren South, Elatia, Vargasen and Bollene end at their stop with results and SERVICE PARK.
+22. **The surrounding ground's coarse LODs kept under the route** (`stagegen/build/synth.py` `under_route`, used by
+    `wp.py` for each ground tile's LOD1 and LOD2): those LODs take every 2nd / 4th point of the 30 m grid, and their
+    60-120 m triangles bridged dips in the road (Elatia's start road: the 60 m LOD 1 m over it from 14 to 38 m, the
+    120 m one up to 12 m). The game drew them close up: the car drove under a grid of ground (R6, Skoda Fabia RS
+    Rally2, 25-30 m). Now the corners of any coarse triangle within 2 m of the route line (and 4, 8 and 15 m beside
+    it) go down by the difference. The 30 m grid itself already sinks 3 m under the route.
+
 ## 0.4.5-acrd.13 (13 Dec 2026): a pace-notes stage timed from its start line to its finish line
 
 20. **A pace-notes stage's start and finish lines at the ends of its generated road** (`stagegen/build/gates.py`
