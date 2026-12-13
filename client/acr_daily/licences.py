@@ -267,13 +267,22 @@ class Licences:
             except Exception:
                 pass
 
+            def say(text):
+                try:
+                    a.root.after(0, lambda: a.sub_l.configure(text=text))
+                except Exception:
+                    pass
+
             def go():
                 try:
-                    for n in names:
+                    # (each stage a minute or so: the window up while the game is closed says how far, 13 Dec 2026)
+                    for i, n in enumerate(names):
+                        say(_('Putting the new stages into the game: %d of %d...') % (i + 1, len(names)))
                         if remix.installed(game, n):
                             remix.mark_installed(n)
                         else:
                             remix.install(n, game, cmd, keep=names, relist_after=False)
+                    say(_('Adding them to the stage list...'))
                     remix.relist(game)
                 except remix.RemixError as e:
                     a.root.after(0, self._batch_end, _("The stages couldn't be put into the game: %s") % e.detail)
