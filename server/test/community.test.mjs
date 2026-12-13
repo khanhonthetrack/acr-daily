@@ -183,8 +183,15 @@ test('overtake.gg stages (13 Dec 2026): from their pages, credited, apps from 0.
   assert.deepEqual(br.map((f) => [f.name, !!f.renamed]), [['CoteOpaleMenu_21_P.pak', false], ['CoteOpaleMenu_21_P.ucas', false],
     ['CoteOpaleMenu_21_P.utoc', true]]);
   assert.ok(br.every((f) => f.from.endsWith('/CoteOpaleMenu_20_P.' + f.name.split('.')[1])));
-  // (JAnVi's demo: off for now, its packages versioned, which ACR Remixer can't read; its stages still known)
-  assert.ok(!catalog('', { test: true }).categories[0].items.some((x) => x.id === 'janvi-demo'));
+  // (JAnVi's demo: its packages versioned, which ACR Remixer reads from acrd.11 on (leaves out): only to an app that
+  // can fetch it, test builds too)
+  const has = (o) => catalog('', o).categories[0].items.some((x) => x.id === 'janvi-demo');
+  assert.ok(!has({ test: true }));
+  assert.ok(!has({ test: true, remixers: ['0.4.5-acrd.9', '0.4.5-acrd.10'] }), 'v0.2.14.3: remixer acrd.10 at most');
+  assert.ok(has({ test: true, remixers: ['0.4.5-acrd.10', '0.4.5-acrd.11'] }));
+  assert.ok(has({ app: '0.2.15', remixers: ['0.4.5-acrd.11'] }));
+  assert.ok(!has({ app: '0.2.14', remixers: ['0.4.5-acrd.11'] }));
+  assert.ok(!catalog('', { test: true, remixers: ['0.4.5-acrd.11'] }).categories[0].items.some((x) => 'minRemixer' in x));
   assert.equal(itemOfStage('OuninpohjaCut1').id, 'janvi-demo');
   assert.ok(items.find((x) => x.id === 'seby31-crequy').package.zip.name.endsWith('.7z'));
   assert.deepEqual(items.map((x) => x.group), ['neyte', 'neyte', 'neyte', 'crequy']);

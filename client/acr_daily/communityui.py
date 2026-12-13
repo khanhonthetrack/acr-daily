@@ -2178,11 +2178,22 @@ class CommunityUI:
             community.drop_orphan_registries(game)
         except OSError:
             pass
+        from . import remix
+        tables_due = remix.tables_due(game)             # (ACR Remixer's menu tables written by an older app: remix.py)
         lt = stagelist.tools(tool) if stagelist.supported(game) else None
         if not lt:
             if stagelist.present(game) and stagelist.stale(game) and not community.game_running():
                 stagelist.remove(game)                  # (no tools to make it again: an old one would name gone stages)
                 self._community_list = False
+            if tables_due and not community.game_running():
+                self._lists_busy = True
+
+                def tables():
+                    try:
+                        remix.refresh_tables(game)
+                    finally:
+                        self._lists_busy = False
+                threading.Thread(target=tables, daemon=True).start()
             return
         if getattr(self, '_lists_failed', False) and not force:
             return
@@ -2195,7 +2206,7 @@ class CommunityUI:
             return bool(stagecalendars.tools(tool) and stagecalendars.pack_dir(game, k)) and \
                 (not stagecalendars.present(game, k) or stagecalendars.stale(game, k))
         need, have = stagelist.needed(game), stagelist.present(game)
-        if not hidden and not any(cal_due(k) for k in stagecalendars.PACKS) and \
+        if not hidden and not any(cal_due(k) for k in stagecalendars.PACKS) and not tables_due and \
                 (need == have) and not (have and stagelist.stale(game)):
             return                                      # (all as it should be: no thread started for nothing)
         if community.game_running():
@@ -2227,7 +2238,6 @@ class CommunityUI:
                 # (ACR Remixer's menu tables rank above every list and hold a copy of every set's rows: made again,
                 # or a set just put in or taken out wasn't in the game's menu until the next remixed stage)
                 if not community.game_running():
-                    from . import remix
                     remix.refresh_tables(game)
             finally:
                 self._lists_busy = False

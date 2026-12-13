@@ -94,12 +94,19 @@ VERSIONS = {
                               'stagegen-backend.exe',
                       'size': 58247851, 'sha256': 'b05525c87875b375df3f8132f422b899bf788a96e540f160ae7a3b72813a476a',
                       'bare': True},
+    # (13 Dec 2026: a mod's versioned packages left out, ACRDAILY.md 18: with JAnVi's stages in, every build failed)
+    '0.4.5-acrd.11': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.11/'
+                              'stagegen-backend.exe',
+                      'size': 58247772, 'sha256': 'be3d5cef35f3af377a1dd9ac441fb668b4a546dcbd70df39bf4e93b6a639b8d4',
+                      'bare': True},
 }
 # What puts a made stage into the game and takes it out (install / uninstall: the stage's files copied, the game's stage
 # tables merged with every set's), whatever version made it: putting it in makes nothing, so the stage stays the same,
 # and an older version's merge read one of the game's own texture rows as two (12 Dec 2026: "DT_TracksTextures: Serial
 # size mismatch", the game stopped as it started with the fifteen Rookie stages in).
-INSTALLER = '0.4.5-acrd.7'                # (acrd.7's install is acrd.2's: one download with the licences')
+# (acrd.11, 13 Dec 2026: acrd.7's install failed with JAnVi's stages in the game, their tables versioned: ACRDAILY.md 18;
+# one download with the licences' again)
+INSTALLER = '0.4.5-acrd.11'
 CREDIT = 'ACR Remixer by hiro98 (vale981) and contributors, GPL-3.0-or-later: github.com/vale981/acr-remixer'
 SETTING = 'remix'                         # (settings.json's, before 3 Dec 2026: read once into STATE, never written)
 STATE = 'state.json'                      # in work_dir(): {'installed': [stage names this app put in the game], 'at': {}}
@@ -426,7 +433,7 @@ def install(name, game, cmd, keep=(), relist_after=True):
     d = built(name)
     if not d:
         raise RemixError('build', 'the stage %s is not made yet' % name)
-    cmd = installer(cmd)
+    given, cmd = cmd, installer(cmd)
     _s, st = _state()
     # (the stages this app put in before: the newest KEEP of them stay, and the ones an event being set up needs; each
     # is ~1 GB, and taken out its build goes too)
@@ -441,6 +448,7 @@ def install(name, game, cmd, keep=(), relist_after=True):
         shutil.rmtree(os.path.join(work_dir(), old), ignore_errors=True)
     save_guard(gone)
     _run(cmd, ['install', d, '--paks', paks(game)])
+    _tables_written(st, cmd is not given)
     st['installed'] = [x for x in st['installed'] if x == name or x in keep or installed(game, x)]
     if name not in st['installed']:
         st['installed'].append(name)
@@ -469,12 +477,13 @@ def _gone(name, older, kept=()):
 
 def remove(game, cmd, name=None):
     """Take this app's remixed stages (or one) out of the game."""
-    cmd = installer(cmd)
+    given, cmd = cmd, installer(cmd)
     _s, st = _state()
     gone = [x for x in st['installed'] if name is None or x == name]
     for old in gone:
         try:
             _run(cmd, ['uninstall', '--stage', old, '--paks', paks(game)])
+            _tables_written(st, cmd is not given)
         except RemixError:
             pass
         st['installed'].remove(old)
@@ -516,9 +525,32 @@ def refresh_tables(game):
         if not cmd:
             return False
         _run(cmd, ['tables', '--paks', paks(game)], timeout=900)
+        _s, st = _state()
+        _tables_written(st, True)
+        _put(st)
         return True
     except (RemixError, OSError):
         return False
+
+
+# Which remixer wrote the menu tables (state 'tablesBy'): INSTALLER, or None when another one did (or it isn't known).
+# 0.2.13's wrote one of the game's own texture rows as two when a whole licence went in, and the game hung on its
+# loading screen as it started; 0.2.14's installer writes them right, but nothing wrote them again for a player who had
+# put the Rookie tests in with 0.2.13: updating didn't help (13 Dec 2026, Discord: Perma_Bronze, Blah). Tables not known
+# to be INSTALLER's are made again once, with the game closed (tables_due, communityui._lists_update).
+TABLES_BY = 'tablesBy'
+
+
+def _tables_written(st, by_installer):
+    st[TABLES_BY] = INSTALLER if by_installer else None
+
+
+def tables_due(game):
+    """ACR Remixer's menu tables are in the game but weren't written by INSTALLER (an older app's, or not known)."""
+    if not game or not os.path.isfile(os.path.join(mods(game), REMIXER_TABLES + '.utoc')):
+        return False
+    _s, st = _state()
+    return st.get(TABLES_BY) != INSTALLER
 
 
 def relist(game):

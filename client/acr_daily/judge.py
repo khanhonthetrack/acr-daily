@@ -29,6 +29,10 @@ APPROACH_M = 1000.0       # the game puts the car a few hundred metres before th
 FINISH_NEAR_M = 80.0      # clock stopping this close to the route end = finish
 RUNOUT_M = 400.0          # ...or this close, past 85 % of it: routes taken from the game's files run on past the
                           # finish line to the stop control (the first clean run then replaces them)
+SECTION_END_M = 40.0      # a licence test (its timed section known, challenge 'section'): the clock stopping past its
+                          # end, or this close before it, = finish. Its road runs on 120-170 m after the line (the last
+                          # piece): on the short Rookie tests that is 22-24 % of the road, beyond FINISH_NEAR_M and
+                          # RUNOUT_M's 85 %, and R3, R10, R12 ended "stopped (clock frozen away from the finish)" (13 Dec 2026)
 FINISH_FREEZE_S = 0.6     # clock unchanged this long (game still running) = stopped
 STOP_DNF_S = 30.0         # clock stopped away from the finish / no telemetry this long = DNF
 PAUSE_STILL_M = 2.0       # clock stopped and the car moved less than this since = paused (the game freezes the car)
@@ -121,6 +125,11 @@ class Judge:
         self.route = Route(challenge['route'])
         self.penalty_ms = int(challenge.get('penaltyMs', 0))
         self.split_at = list(challenge.get('splits') or [0.25, 0.5, 0.75])   # fractions of the route
+        sec = challenge.get('section')         # (a licence test's timed section on the route, m: [from, to])
+        try:
+            self.section_end = float(sec[1]) if sec and float(sec[1]) > float(sec[0]) else None
+        except (TypeError, ValueError, IndexError):
+            self.section_end = None
         self.now = clock
         self.state = 'waiting'      # waiting | armed | running | finished | dnf | invalid
         self.message = _('Waiting for Assetto Corsa Rally')
@@ -342,6 +351,8 @@ class Judge:
                 self._freeze_moved = True
             to_end = math.dist((ff.x, ff.z), self.route.end)
             near_end = to_end <= FINISH_NEAR_M or self.progress >= 0.97 or (to_end <= RUNOUT_M and self.progress >= 0.85)
+            if self.section_end is not None and self.route.cum[self._max_idx] >= self.section_end - SECTION_END_M:
+                near_end = True                  # (a licence test: past its timed section's end, its finish line)
             if frozen >= FINISH_FREEZE_S and near_end and f.clock_ms > 0 and self._freeze_moved:
                 self._trace_add(ff, force=True)
                 self._finish(ev)

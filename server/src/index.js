@@ -1856,7 +1856,8 @@ async function route(req, env, ctx, L) {
     // the app's COMMUNITY page (src/community.js): other tools' stages only to an app that installs them (minApp)
     if (path === '/api/community') {
       const app = appVersionOf(req);
-      return json(catalog(env.SITE_URL || '', { test: testBuild(app), app }));
+      const remixers = String(req.headers.get('X-ACR-Remixers') || '').split(',').map((x) => x.trim()).filter(Boolean);
+      return json(catalog(env.SITE_URL || '', { test: testBuild(app), app, remixers }));
     }
     if (path === '/api/stats') {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(qDate) || ![1, 2].includes(qSlot) || qDate > dayOf(Date.now())) return err('bad date or slot');

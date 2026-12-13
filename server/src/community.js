@@ -450,11 +450,11 @@ const NEYTE_ITEMS = [
 const JANVI_DEMO = {
   id: 'janvi-demo',
   kind: 'track',
-  // (off for now, 13 Dec 2026: its packages are versioned, which ACR Remixer can't read: with it in the game every REMIX
-  // and licence stage failed to build, and the remixer's menu tables, above every list, can't carry its rows, so its
-  // stages wouldn't show while a remixed stage is in. Back on once the remixer reads them.)
-  off: true,
+  // (13 Dec 2026: its packages are versioned, which ACR Remixer can't read: with it in the game every REMIX and licence
+  // stage failed to build. From acrd.11 the remixer leaves them out (its stages reach the remixer's menu tables through
+  // the app's own stage list, made with Sando's tools, which read them): only to an app that has acrd.11.)
   minApp: '0.2.15',
+  minRemixer: '0.4.5-acrd.11',
   name: 'JAnVi Stages (demo)',
   subtitle: 'JAnVi Sim Tech · 12 stages of 1.5 km · Portugal, Sardinia, France, Finland · demo',
   description: 'Rally stages from real places, built from open map and terrain data: Fafe (Portugal), Bassacutena '
@@ -693,15 +693,17 @@ export const COMMUNITY_MENU_NAMES = Object.fromEntries(ITEMS.flatMap((it) => (it
  *  `testOnly` goes only to a test build (test: the app asking is one, a four-part version: src/voids.js testBuild);
  *  an item with `minApp` only to a test build or an app of that version or newer (app: its version, null when
  *  unknown); `tools` (the stage makers an item's `exporter` names) go with the items that need them. An item `off`
- *  goes to no app. */
-export function catalog(siteUrl = '', { test = false, app = null } = {}) {
+ *  goes to no app; one with `minRemixer` only to an app that can fetch that ACR Remixer (remixers: the versions its
+ *  X-ACR-Remixers header names), test builds too: an older one fails with the item in the game (JAnVi's). */
+export function catalog(siteUrl = '', { test = false, app = null, remixers = null } = {}) {
   const newEnough = (it) => !it.minApp || test || (app != null && !olderThan(app, it.minApp));
+  const remixerOk = (it) => !it.minRemixer || (Array.isArray(remixers) && remixers.includes(it.minRemixer));
   const out = {
     categories: COMMUNITY.map((c) => ({
       id: c.id,
       name: c.name,
-      items: c.items.filter((it) => !it.off && (test || !it.testOnly) && newEnough(it))
-        .map(({ minApp, ...it }) => ({ ...it, image: it.image && it.image.startsWith('/') ? siteUrl + it.image : it.image })),
+      items: c.items.filter((it) => !it.off && (test || !it.testOnly) && newEnough(it) && remixerOk(it))
+        .map(({ minApp, minRemixer, ...it }) => ({ ...it, image: it.image && it.image.startsWith('/') ? siteUrl + it.image : it.image })),
     })),
   };
   if (out.categories.some((c) => c.items.some((it) => it.exporter === STAGE_EXPORTER.id))) {

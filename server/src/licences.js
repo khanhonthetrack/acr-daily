@@ -69,10 +69,11 @@ export const LC = {
   // (acrd.8: no parked cars or marshals on the road at a moved finish, Elatia's stop control)
   // (acrd.9: the finish arch over the line the clock stops at, Saverne's stood 60 m after it)
   // (acrd.10: Saverne's finish arch, its gantry known by its class: no arch at its finish before)
-  build: '0.4.5-acrd.10',
+  // (acrd.11: a mod's versioned packages left out: with JAnVi's stages in the game every build failed)
+  build: '0.4.5-acrd.11',
   // the builds before it an app may know instead, newest first: the newest one an app can fetch makes its tests
   // (0.2.13 knows acrd.5, not acrd.6: it keeps making them with acrd.5, not acrd.1; 0.2.14 knows acrd.7)
-  older: ['0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6', '0.4.5-acrd.5'],
+  older: ['0.4.5-acrd.10', '0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6', '0.4.5-acrd.5'],
   // the licences not open yet, whatever a driver has earned (the user, 11 Dec 2026: "For licence just keep rookie open
   // (others are coming soon), at least for now"): shown as coming soon, without their tests, and not driven
   // (12 Dec 2026, the user: "lets make only rookie stages public", for 0.2.13: the four after it closed again)

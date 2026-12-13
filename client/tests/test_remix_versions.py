@@ -135,3 +135,39 @@ class RefreshTables(unittest.TestCase):
             raise remix.RemixError('build', 'no')
         with mock.patch.object(remix, 'installer', lambda cmd: ['remixer.exe']), mock.patch.object(remix, '_run', fail):
             self.assertFalse(remix.refresh_tables(game))
+
+    def test_tables_an_older_app_wrote_are_made_again_once(self):
+        # (13 Dec 2026, Discord: the Rookie tests put in with 0.2.13, the game stuck on its loading screen; 0.2.14
+        # writes them right but never wrote them again)
+        game, work = tempfile.mkdtemp(), tempfile.mkdtemp()
+        with mock.patch.object(remix, 'work_dir', lambda: work), \
+                mock.patch.object(remix, 'installer', lambda cmd: ['remixer.exe']), \
+                mock.patch.object(remix, '_run', lambda *a, **k: []):
+            self.assertFalse(remix.tables_due(game))                     # (no tables: nothing to do)
+            os.makedirs(remix.mods(game))
+            open(os.path.join(remix.mods(game), remix.REMIXER_TABLES + '.utoc'), 'wb').close()
+            self.assertTrue(remix.tables_due(game))                      # (not known who wrote them)
+            self.assertTrue(remix.refresh_tables(game))
+            self.assertFalse(remix.tables_due(game))
+            st = remix._state()[1]
+            st[remix.TABLES_BY] = '0.4.5-acrd.5'                         # (0.2.13's)
+            remix._put(st)
+            self.assertTrue(remix.tables_due(game))
+
+    def test_a_stage_put_in_with_the_installer_marks_the_tables(self):
+        game, work = tempfile.mkdtemp(), tempfile.mkdtemp()
+        os.makedirs(os.path.join(work, 'SGNX1Elatia'))
+        for f in ('layout.json', 'offset.json'):
+            with open(os.path.join(work, 'SGNX1Elatia', f), 'w') as fh:
+                fh.write('{}')
+        os.makedirs(remix.mods(game))
+        open(os.path.join(remix.mods(game), remix.REMIXER_TABLES + '.utoc'), 'wb').close()
+        given = ['made-with.exe']
+        with mock.patch.object(remix, 'work_dir', lambda: work), mock.patch('acr_daily.saveslot.game_running', lambda: False), \
+                mock.patch.object(remix, '_run', lambda *a, **k: []), mock.patch.object(remix, 'relist', lambda g: None):
+            with mock.patch.object(remix, 'installer', lambda cmd: cmd):            # (INSTALLER not fetched)
+                remix.install('SGNX1Elatia', game, given)
+            self.assertTrue(remix.tables_due(game))
+            with mock.patch.object(remix, 'installer', lambda cmd: ['installer.exe']):
+                remix.install('SGNX1Elatia', game, given)
+            self.assertFalse(remix.tables_due(game))

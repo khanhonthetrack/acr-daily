@@ -121,6 +121,23 @@ class Synthetic(unittest.TestCase):
         run(j, self.drive())
         self.assertNotEqual(j.state, 'finished')
 
+    def test_licence_test_finishes_at_its_sections_end(self):
+        # (13 Dec 2026, Petr's R3, R10, R12: the road runs on ~23 % past the finish line, the clock stopped at 77 % of
+        # it: "stopped (clock frozen away from the finish)". The timed section's end is the finish line's place)
+        route = [[i * 5.0, 0.0] for i in range(521)]                       # 2.6 km road, clock stops at 2 km
+        j = Judge(dict(self.CH, route=route))
+        run(j, self.drive())
+        self.assertNotEqual(j.state, 'finished')                           # (as before, without the section)
+        j = Judge(dict(self.CH, route=route, section=[300.0, 1990.0]))
+        run(j, self.drive())
+        self.assertEqual(j.state, 'finished', j.message)
+        self.assertAlmostEqual(j.result['clockMs'] / 1000, 2000 / (100 / 3.6), delta=0.2)
+        j = Judge(dict(self.CH, route=route, section=[300.0, 2400.0]))     # stopped 400 m before the section's end
+        run(j, self.drive())
+        self.assertNotEqual(j.state, 'finished')
+        j = Judge(dict(self.CH, route=route, section='bad'))
+        self.assertIsNone(j.section_end)
+
     def test_reset_costs_60s(self):
         j = Judge(self.CH)
         ev = run(j, self.drive(jump_at=800))
