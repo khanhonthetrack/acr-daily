@@ -5,7 +5,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BANNER, catalog, checkBanner, checkDivisions, checkEvent, checkLeague, checkPenalty, checkSeason, DEFAULT_SEASON,
   describeSeason, eventClasses, eventStandings, groupStandings, LIMITS, newCode, normCode, seasonStandings, showCode,
-  sniffImage } from '../src/leagues.js';
+  sniffImage, COMMUNITY_EVENTS_APP, COMMUNITY_EVENTS_NEWEST, communityAppFor, eventAppOf, eventItemOf, olderApp } from '../src/leagues.js';
+import { itemOfStage } from '../src/community.js';
+import { stageParts } from '../src/conditions.js';
 import { duePosts, openMessage, resultsMessage } from '../src/leaguediscord.js';
 import { CARS } from '../src/cars.js';
 import { eventOut } from '../src/leaguesapi.js';
@@ -425,6 +427,54 @@ test('community tracks in events: their places after the game\'s, each stage wit
   const out = eventOut({ id: 1, ...c.value, stages: JSON.stringify(c.value.stages), rules: JSON.stringify(c.value.rules) }, routes, Date.now());
   assert.equal(out.stages[0].requires, 'palahi-tossa');
   assert.equal(out.stages[0].stageId, 'WrcgTossaNord');
+});
+
+test('the overtake.gg stages in events too (14 Dec 2026), each place with the first app that sets its Rally Weekend up', () => {
+  // (the user: "add the community stages to the list/pool of tracks, to the csv league templates and everywhere else")
+  const routes = [{ track: 'Wales Afon Bidno', stage_id: 'WelesS4HafrenSouthFullForward', length: 4793 },
+    { track: 'Costa Brava Rally Tram Nord', stage_id: 'WrcgTossaNord', length: 7634 },
+    { track: 'Côte d\'Opale Frencq - Widehem', stage_id: 'FrencqWidehemNord', length: 12700 },
+    { track: 'Côte d’Opale (Rallye du Touquet) Camiers - Longvilliers', stage_id: 'CamiersLongvilliersV2Nord', length: 12300 },
+    { track: 'Rallye du Touquet Créquy - St-Michel-sous-Bois', stage_id: 'CrequyFullForward', length: 15100 },
+    { track: 'JAnVi Stages Fafe', stage_id: 'FafeFull', length: 1500 }];
+  const cat = catalog(routes);
+  assert.deepEqual(cat.rallies.slice(5).map((r) => r.name), ['Costa Brava', 'Côte d\'Opale', 'JAnVi Stages', 'Rallye du Touquet']);
+  const by = Object.fromEntries(cat.rallies.map((r) => [r.name, r]));
+  assert.deepEqual(by['Côte d\'Opale'].stages.map((s) => [s.name, s.requires, s.minApp]),
+    [['Camiers - Longvilliers', 'neyte-camiers-longvilliers', '0.2.16'], ['Frencq - Widehem', 'neyte-frencq-widehem', '0.2.16']]);
+  assert.equal(by['Rallye du Touquet'].stages[0].requires, 'seby31-crequy');
+  assert.equal(by['JAnVi Stages'].stages[0].requires, 'janvi-demo');
+  assert.deepEqual([by['Côte d\'Opale'].minApp, by['Costa Brava'].minApp, by.Wales.minApp], ['0.2.16', COMMUNITY_EVENTS_APP, undefined]);
+  // the first app each needs: the item's own (the old tracks keep 0.2.8), the newest of an event's
+  assert.equal(eventAppOf(itemOfStage('WrcgTossaNord')), '0.2.8');
+  assert.equal(eventAppOf(itemOfStage('CrequyFullForward')), '0.2.16');
+  assert.equal(COMMUNITY_EVENTS_NEWEST, '0.2.16');
+  assert.equal(communityAppFor(['Wales Afon Bidno'], routes), null);
+  assert.equal(communityAppFor(['Wales Afon Bidno', 'Costa Brava Rally Tram Nord'], routes), '0.2.8');
+  assert.equal(communityAppFor(['Costa Brava Rally Tram Nord', 'JAnVi Stages Fafe'], routes), '0.2.16');
+  assert.ok(olderApp('0.2.15', '0.2.16') && olderApp('0.2.15.3', '0.2.16') && !olderApp('0.2.16', '0.2.16') && !olderApp('0.2.16.1', '0.2.16'));
+  // never the test builds' nor the ones taken off
+  assert.equal(eventItemOf('WrcgDePanzerplatteFull'), null);
+  assert.equal(eventItemOf('SandoChlBioFull'), null);
+  // an event mixing them with the game's: its places in the order driven
+  const c = checkEvent({ name: 'Opal Coast Night', rally: 'Wales', carClass: CARS[0].cls, opens: Date.now() + 3600e3,
+    closes: Date.now() + 7 * 86400e3, stages: [{ track: 'Wales Afon Bidno', day: 1, weather: 'Clear', time: '10:00' },
+      { track: 'Côte d\'Opale Frencq - Widehem', day: 2, weather: 'Clear', time: '10:00' },
+      { track: 'Rallye du Touquet Créquy - St-Michel-sous-Bois', day: 2, weather: 'LightRain', time: '12:00' }] }, cat);
+  assert.ok(!c.error, c.error);
+  assert.equal(c.value.rally, 'Wales · Côte d\'Opale · Rallye du Touquet');
+  const out = eventOut({ id: 1, ...c.value, stages: JSON.stringify(c.value.stages), rules: JSON.stringify(c.value.rules) }, routes, Date.now());
+  assert.deepEqual(out.stages.map((s) => s.requires || null), [null, 'neyte-frencq-widehem', 'seby31-crequy']);
+});
+
+test('a community location the game names in more words: its place and its stage', () => {
+  assert.deepEqual(stageParts('Côte d\'Opale Frencq - Widehem'), { rally: 'Côte d\'Opale', stageName: 'Frencq - Widehem', surface: null });
+  assert.deepEqual(stageParts('Côte d’Opale (Rallye du Touquet) Bernieulles - Rollez'),
+    { rally: 'Côte d\'Opale', stageName: 'Bernieulles - Rollez', surface: null });
+  assert.deepEqual(stageParts('Rallye du Touquet Créquy'), { rally: 'Rallye du Touquet', stageName: 'Créquy', surface: null });
+  assert.deepEqual(stageParts('JAnVi Stages Ouninpohja'), { rally: 'JAnVi Stages', stageName: 'Ouninpohja', surface: null });
+  assert.deepEqual(stageParts('Costa Brava Rally Tram Nord'), { rally: 'Costa Brava', stageName: 'Tram Nord', surface: null });
+  assert.deepEqual(stageParts('Portugal (Hattori Rally) Lousã'), { rally: 'Portugal', stageName: 'Lousã', surface: null });
 });
 
 test('the gaps while the event runs: to the best time over the same stages, stage by stage, for who has driven only some', () => {

@@ -33,6 +33,37 @@ def index(*tables):
     return b'header ' + b''.join(sl._CHUNKS[t] for t in tables) + b' tail'
 
 
+def ref(tbl, rw, name='0'):
+    return {'Name': name, 'Value': [{'Name': 'Table', 'Value': tbl}, {'Name': 'Row', 'Value': rw}]}
+
+
+def track(name, loc, variant, kinds=('FreePractice',)):
+    """A DT_Tracks row: its location, its stage, the race event types it is offered in (none: every one)."""
+    return {'Name': name, 'Value': [ref('TracksLocations', loc, 'Location'),
+                                    {'Name': 'Variants', 'Value': [ref('TracksVariants', variant)]},
+                                    {'Name': 'RaceEventTypes', 'Value': [ref('RaceEventTypes', k, str(i)) for i, k in enumerate(kinds)]}]}
+
+
+def types(r):
+    return [e['Value'][1]['Value'] for e in next(p for p in r['Value'] if p['Name'] == 'RaceEventTypes')['Value']]
+
+
+def calendars():
+    """The game's DT_RallyWeekendCalendarPreset: Wales' three (what a new location's are copied from)."""
+    def text(name, key):
+        return {'Name': name, 'Flags': 0, 'HistoryType': 'StringTableEntry', 'TableId': '/Game/ST_Track.ST_Track', 'Value': key}
+    rows = []
+    for length, days in (('Short', 1), ('Medium', 2), ('Long', 3)):
+        day = {'Name': '0', 'Value': [{'Name': 'Entries', 'Value': [
+            {'Name': str(i), 'Value': [ref('PreRaceZoneConfigurations', 'ServiceParkDefault' if i == 0 else 'NoZone', 'PreRaceZone'),
+                                       ref('TracksVariants', t, 'Track')]}
+            for i, t in enumerate(('WelesS3HafrenNorthFullForward', 'WelesS4HafrenSouthFullForward'))]}]}
+        rows.append({'Name': 'WalesWeekend' + length, 'Value': [
+            text('Name', 'WEEKEND_WALES_%dDAY_NAME' % days), ref('TracksLocations', 'Wales', 'Location'),
+            text('PresetDescription', 'WEEKEND_WALES_DESC'), {'Name': 'CalendarDays', 'Value': [copy.deepcopy(day) for _ in range(days)]}]})
+    return table(rows, ['Wales', 'WalesWeekendShort', 'WalesWeekendMedium', 'WalesWeekendLong'])
+
+
 class Ids(unittest.TestCase):
     def test_a_tables_package_id_is_the_games(self):
         # (as the game's own pakchunk1-Windows.utoc lists DT_Tracks: 59683ba08e4de735 0000 00 01)
@@ -114,6 +145,42 @@ class Merge(unittest.TestCase):
         merged, brought, _c = sl.merge(stock, [('janvi', janvi)])
         self.assertEqual([(r['Name'], r['Value'][0]['Value']) for r in sl._rows(merged)], [('Wales', 'W'), ('Fafe', 'JAnVi')])
         self.assertEqual(brought, {'janvi': ['Fafe']})
+
+    def test_the_open_sets_tracks_opened_to_the_rally_weekend_with_calendars_of_their_own(self):
+        # (14 Dec 2026: the overtake.gg stages, Free Practice only in their own tables, in events and time trials)
+        tracks = table([track('Wales', 'Wales', 'WelesS4HafrenSouthFullForward', ()),
+                        track('FrencqWidehem', 'CoteOpale', 'FrencqWidehemNord'),
+                        track('Crequy', 'RallyeDuTouquet', 'CrequyFullForward', ('FreePractice', 'Online')),
+                        track('Fafe', 'JAnVi_Stages', 'FafeFull', ()),
+                        track('WrcgFrSS1R', 'WrcgFrance', 'WrcgFrSS1RFull')],
+                       ['Wales', 'CoteOpale', 'FreePractice', 'RaceEventTypes'])
+        stages, owner = sl.open_sets(tracks, {'neyte': ['FrencqWidehem'], 'crequy': ['Crequy'], 'janvi': ['Fafe'],
+                                              'wrcg': ['WrcgFrSS1R']})
+        self.assertEqual(stages, {'CoteOpale': ['FrencqWidehemNord'], 'RallyeDuTouquet': ['CrequyFullForward'],
+                                  'JAnVi_Stages': ['FafeFull']})
+        self.assertEqual(owner, {'CoteOpale': 'neyte', 'RallyeDuTouquet': 'crequy', 'JAnVi_Stages': 'janvi'})
+        rows = {r['Name']: r for r in sl._rows(tracks)}
+        self.assertEqual(types(rows['FrencqWidehem']), ['FreePractice', 'Rally'])
+        self.assertEqual(types(rows['Crequy']), ['FreePractice', 'Online', 'Rally'])   # (its own kept, Rally added)
+        self.assertEqual(types(rows['Fafe']), [])                                      # (none: every mode already)
+        self.assertEqual(types(rows['WrcgFrSS1R']), ['FreePractice'])                  # (not an OPEN set's: as it is)
+        self.assertEqual(types(rows['Wales']), [])
+        self.assertLess(tracks['NameMap'].index('Rally'), tracks['NamesReferencedFromExportDataCount'])
+        # three calendars a location, keyed by its row's letters, named and described; one with its own keeps them
+        cal = calendars()
+        sl._rows(cal).append(dict(copy.deepcopy(sl._rows(cal)[0]), Name='TouquetWeekendShort'))
+        sl._rows(cal)[-1]['Value'][1] = ref('TracksLocations', 'RallyeDuTouquet', 'Location')
+        places = table([{'Name': 'CoteOpale', 'Value': [{'Name': 'Name', 'CultureInvariantString': "Côte d'Opale"}]}], ['CoteOpale'])
+        keys = sl.open_calendars(cal, stages, owner, places)
+        self.assertEqual(keys, {'FrencqWidehemNord': 'CoteOpale', 'CrequyFullForward': 'Touquet', 'FafeFull': 'JAnViStages'})
+        got = {r['Name']: r for r in sl._rows(cal)}
+        self.assertTrue({'CoteOpaleWeekendShort', 'CoteOpaleWeekendMedium', 'CoteOpaleWeekendLong', 'JAnViStagesWeekendLong'} <= set(got))
+        self.assertNotIn('RallyeDuTouquetWeekendShort', got)
+        name = [p for p in got['CoteOpaleWeekendMedium']['Value'] if p['Name'] == 'Name'][0]
+        self.assertEqual(name['CultureInvariantString'], "Rally Côte d'Opale - 2 days")
+        desc = [p for p in got['JAnViStagesWeekendShort']['Value'] if p['Name'] == 'PresetDescription'][0]
+        self.assertEqual(desc['CultureInvariantString'], 'Stages by JAnVi Sim Tech (overtake.gg).')
+        self.assertEqual(sl.open_calendars(calendars(), {}, {}), {})
 
     def test_imports_matter_only_to_a_row_that_refers_to_one(self):
         stock = table([], [], imports=[{'ObjectName': 'ST_Track'}])
@@ -321,6 +388,62 @@ class Built(unittest.TestCase):
         rows = {r['Name']: r for r in sl._rows(self.written['DT_Tracks.uasset'])}
         self.assertEqual(sorted(rows), ['SGN0000BEEFHafrenSouth', 'SGNEBCD1D14HafrenSouth', 'Wales'])
         self.assertIn('SGN0000BEEFHafrenSouth', json.dumps(rows['Wales']))
+
+    def test_the_overtake_sets_get_a_rally_weekend_in_our_list_even_alone(self):
+        # (14 Dec 2026, not checked in the game yet: Neyte's three stages and Seby31's Créquy, Free Practice only in their
+        # own tables, opened to the Rally Weekend with calendars of their locations, which the app's DRIVE then uses)
+        from acr_daily import rallyweekend as rw
+        for stem in list(self.sets):
+            for x in sl.EXTS:
+                os.remove(os.path.join(self.sets[stem][0], stem + '.' + x))
+            del self.sets[stem]
+        self.sets['zzz_ACR_MapsTablesCrequy_100_P'] = (self.mods, [TRACKS], [track('Crequy', 'RallyeDuTouquet', 'CrequyFullForward')])
+        self.put(self.mods, 'zzz_ACR_MapsTablesCrequy_100_P', index(TRACKS))
+        self.assertTrue(sl.needed(self.game), 'one OPEN set alone: only our list gives it a Rally Weekend')
+
+        def run(args, what):
+            if args[1] == 'dumpjson' and os.path.basename(args[2]) == 'DT_RallyWeekendCalendarPreset.uasset':
+                with open(args[2], encoding='utf-8') as f:
+                    stock = f.read().split(',') == ['pakchunk1-Windows']
+                if stock:
+                    with open(args[-1], 'w', encoding='utf-8') as f:
+                        json.dump(calendars(), f)             # (the game's calendars: Wales' copied)
+                    return
+            self.fake(args, what)
+        self.assertEqual(sl.build(self.game, self.tool, run=run), {'crequy': 1})
+        cal = {r['Name'] for r in sl._rows(self.written['DT_RallyWeekendCalendarPreset.uasset'])}
+        self.assertEqual(cal - {'WalesWeekendShort', 'WalesWeekendMedium', 'WalesWeekendLong'},
+                         {'RallyeDuTouquetWeekendShort', 'RallyeDuTouquetWeekendMedium', 'RallyeDuTouquetWeekendLong'})
+        self.assertEqual(settings.load()[sl.LOCATIONS], {'CrequyFullForward': 'RallyeDuTouquet'})
+        # Neyte's three too (each its own stage list naming its own stage): one location, three stages
+        for n, (st, v) in enumerate((('FrencqWidehem', 'FrencqWidehemNord'), ('CamiersLongvilliersV2', 'CamiersLongvilliersV2Nord'),
+                                     ('BernieullesRollez', 'BernieullesRollezNord'))):
+            stem = '%sTables_%d_P' % (st, 13 + n)
+            self.sets[stem] = (self.mods, [TRACKS], [track(st, 'CoteOpale', v)])
+            self.put(self.mods, stem, index(TRACKS))
+        self.assertTrue(sl.stale(self.game))
+        sl.build(self.game, self.tool, run=run)
+        tracks = {r['Name']: r for r in sl._rows(self.written['DT_Tracks.uasset'])}
+        self.assertEqual([types(tracks[n]) for n in ('Crequy', 'FrencqWidehem', 'BernieullesRollez')], [['FreePractice', 'Rally']] * 3)
+        self.assertEqual(settings.load()[sl.LOCATIONS], {'CrequyFullForward': 'RallyeDuTouquet', 'FrencqWidehemNord': 'CoteOpale',
+                                                         'CamiersLongvilliersV2Nord': 'CoteOpale', 'BernieullesRollezNord': 'CoteOpale'})
+        # DRIVE on them: their location's calendars, a day each
+        self.assertEqual(rw.location_preset('FrencqWidehemNord'), 'CoteOpaleWeekendShort')
+        self.assertEqual(rw.location_preset('crequyfullforward'), 'RallyeDuTouquetWeekendShort')     # (the save's case varies)
+        self.assertEqual(rw.check_itinerary([
+            {'stage': 'FrencqWidehemNord', 'weather': 'WT_CLEAR', 'start': 36000, 'day': 0, 'service': True},
+            {'stage': 'BernieullesRollezNord', 'weather': 'WT_CLEAR', 'start': 36000, 'day': 1, 'service': True}]), 'CoteOpaleWeekendMedium')
+        with self.assertRaises(rw.SaveError):                  # (two locations: two Rally Weekends, as for the game's own)
+            rw.check_itinerary([{'stage': 'FrencqWidehemNord', 'weather': 'WT_CLEAR', 'start': 36000, 'day': 0, 'service': True},
+                                {'stage': 'CrequyFullForward', 'weather': 'WT_CLEAR', 'start': 40000, 'day': 0}])
+        # a list made before (an older app's): made again; ours out: no Rally Weekend for them any more
+        s = settings.load()
+        s[sl.SETTING] = s[sl.SETTING].replace(';open:1', '')
+        settings.save(s)
+        self.assertTrue(sl.stale(self.game))
+        sl.remove(self.game)
+        self.assertNotIn(sl.LOCATIONS, settings.load())
+        self.assertIsNone(rw.location_preset('FrencqWidehemNord'))
 
     def test_one_under_the_old_name_is_made_again_under_the_new(self):
         old = sl.OLD_NAMES[0]

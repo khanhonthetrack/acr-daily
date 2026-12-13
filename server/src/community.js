@@ -362,9 +362,14 @@ const PALAHI_TOSSA = {
 // game like prior stages. Give appropriate credit and links to the authors"). overtake.gg gives a download only to a
 // signed-in member, so the player downloads each zip on its page (`page`, no `url`) and the app finds it in their
 // downloads by its size and SHA-256 (community.py find_page_download), takes its containers into ~mods, each checked, and
-// adds their stages to the one stage list (stagelist.py). Nothing of theirs is hosted here. Free Practice (no Rally
-// Weekend calendars of theirs); not in the events yet.
+// adds their stages to the one stage list (stagelist.py). Nothing of theirs is hosted here. Free Practice in their own
+// tables (no Rally Weekend calendars of theirs).
+// In events, time trials, cups and 1V1s (the user, 14 Dec 2026: "add the community stages to the list/pool of tracks, to
+// the csv league templates and everywhere else"): from the app whose one stage list opens their tracks to the Rally
+// Weekend and adds calendars for their locations (client stagelist.OPEN, rallyweekend.location_preset), `eventsApp`
+// (leagues.js eventAppOf: an older app is refused with 426 before it sets up a rally it can't). Not game-tested yet.
 const OVERTAKE = 'https://www.overtake.gg/downloads/';
+const OPEN_LIST_APP = '0.2.16';
 const UNOFFICIAL = 'Unofficial mod, not affiliated with Kunos Simulazioni, Supernova Games Studios or 505 Games.';
 
 // Neyte's Rallye du Touquet stages (Pas-de-Calais, France): each zip carries its stage, its stage list and its menu
@@ -380,6 +385,7 @@ const neyte = (id, name, km, about, slug, zip, size, sha256, stageId, files) => 
   id: `neyte-${id}`,
   kind: 'track',
   minApp: '0.2.15',                            // (the first app that puts Côte d'Opale's stages together and knows the set)
+  eventsApp: OPEN_LIST_APP,
   name,
   subtitle: `Neyte · ${km} km · tarmac · France · Rallye du Touquet`,
   description: `${about} In the game it is under Côte d'Opale (Rallye du Touquet), in Free Practice. INSTALL opens its `
@@ -456,6 +462,7 @@ const JANVI_DEMO = {
   // stage failed to build. From acrd.11 the remixer leaves them out (its stages reach the remixer's menu tables through
   // the app's own stage list, made with Sando's tools, which read them): only to an app that has acrd.11.)
   minApp: '0.2.15',
+  eventsApp: OPEN_LIST_APP,
   minRemixer: '0.4.5-acrd.11',                  // (acrd.12 apps list acrd.11 too: remix.VERSIONS keeps every one)
   name: 'JAnVi Stages (demo)',
   subtitle: 'JAnVi Sim Tech · 12 stages of 1.5 km · Portugal, Sardinia, France, Finland · demo',
@@ -514,6 +521,7 @@ const SEBY31_CREQUY = {
   id: 'seby31-crequy',
   kind: 'track',
   minApp: '0.2.15',
+  eventsApp: OPEN_LIST_APP,
   name: 'Créquy - St-Michel-sous-Bois',
   subtitle: 'Seby31 · 15.1 km · tarmac · France · day and night',
   description: 'JCRR\'s classic tarmac stage, converted to Assetto Corsa Rally: 15 km through Créquy and Embry, street '
@@ -720,7 +728,7 @@ export function catalog(siteUrl = '', { test = false, app = null, remixers = nul
       id: c.id,
       name: c.name,
       items: c.items.filter((it) => !it.off && (test || !it.testOnly) && newEnough(it) && remixerOk(it))
-        .map(({ minApp, minRemixer, ...it }) => ({ ...it, image: it.image && it.image.startsWith('/') ? siteUrl + it.image : it.image })),
+        .map(({ minApp, minRemixer, eventsApp, ...it }) => ({ ...it, image: it.image && it.image.startsWith('/') ? siteUrl + it.image : it.image })),
     })),
   };
   if (out.categories.some((c) => c.items.some((it) => it.exporter === STAGE_EXPORTER.id))) {

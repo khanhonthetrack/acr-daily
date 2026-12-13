@@ -16,7 +16,7 @@
 // The row numbers are the spreadsheet's own (the header is row 1) so "row 7" is row 7 in Excel.
 
 import { carByName } from './cars.js';
-import { checkEvent, LEVELS, LIMITS, PENALTIES, ASSISTS, CAMERAS, text } from './leagues.js';
+import { checkEvent, COMMUNITY_EVENTS_APP, LEVELS, LIMITS, PENALTIES, ASSISTS, CAMERAS, text } from './leagues.js';
 import { checkRemix, parseRemixTrack, remixOut, REMIX_PREFIX } from './remixstages.js';
 import { xlsxRead, xlsxWrite, STYLE } from './xlsx.js';
 import { checkCustom, CUSTOM } from './customrules.js';
@@ -858,6 +858,13 @@ export function templateXlsx(cat, mode = 'league', { now = Date.now(), events: g
   para(mode === 'custom' ? `Limits: ${Math.min(CUSTOM.stages, LIMITS.stages)} stages and ${LIMITS.stagesPerDay} stages a day; ${CUSTOM.drivers[0]} to ${CUSTOM.drivers[1]} drivers; it starts 10 minutes to ${CUSTOM.aheadDays} days from now; ${CUSTOM.perOwner} of your events to come at once.`
     : `Limits: ${LIMITS.stages} stages, ${LIMITS.days} days and ${LIMITS.stagesPerDay} stages a day for an event${mode === 'cup' ? '.' : `; open at most ${LIMITS.windowDays} days${mode === 'league' ? `; ${SHEET.maxEvents} events in a file` : ''}.`}`);
   para('The stages of an event may come from several locations. Each day opens with a service park; put "yes" in Service park to have one more before a stage.');
+  // (the community tracks in the lists, 14 Dec 2026: the user, "add the community stages ... to the csv league templates")
+  const comm = cat.rallies.filter((r) => r.community && r.stages.length);
+  if (comm.length) {
+    const newer = comm.filter((r) => r.minApp && r.minApp !== COMMUNITY_EVENTS_APP);
+    const byApp = [...new Set(newer.map((r) => r.minApp))].map((v) => `${newer.filter((r) => r.minApp === v).map((r) => r.name).join(', ')}: ACR Daily ${v} or newer.`);
+    para(`Community tracks (${comm.map((r) => r.name).join(', ')}) are not in the game itself: each driver installs them from the app's COMMUNITY page, and DRIVE offers it.${byApp.length ? ' ' + byApp.join(' ') : ''}`);
+  }
   para(`${REMIX_HELP} They mix with the game's stages and with each other, from every location, in one event. The lengths each stage takes are on the event page's builder.`);
   para('Weather: Weather is how a stage starts; Turns to (if filled) is what it changes to during the stage, the same for every driver.' + (mode === 'cup' ? '' : ' Real weather (a place) gives every stage the real weather of that place instead.'));
   if (mode === 'cup') para("A cup has one event: every row under the header is a stage of it. Its dates and season are not used: the cup sets its rounds.");

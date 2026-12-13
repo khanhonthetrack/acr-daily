@@ -42,6 +42,7 @@ import { POOL_CARS as CARS, carByName } from './cars.js';   // (the held cars: n
 import { describe, pickConditions, stageParts, TIMES, WEATHER } from './conditions.js';
 import { menuName } from './stages.js';
 import { itemOfStage } from './community.js';
+import { communityAppFor, COMMUNITY_EVENTS_APP, olderApp } from './leagues.js';
 import { WEEKEND_RULES } from './weekend.js';
 import { routeInfo, validateRun } from './validate.js';
 import { timesAt } from './realism.js';
@@ -288,7 +289,20 @@ export async function setTtSlot(env, body, hash, now = Date.now()) {
     ON CONFLICT (week, slot) DO UPDATE SET track = excluded.track, car = excluded.car, weather = excluded.weather, time = excluded.time`)
     .bind(row.week, row.slot, row.track, row.car, row.weather, row.time).run();
   const route = await env.DB.prepare('SELECT stage_id FROM routes WHERE track = ?').bind(row.track).first();
-  return { ok: true, ...row, ...(route ? { stageId: route.stage_id || null } : { warning: 'no route for that track yet' }) };
+  // (a COMMUNITY track only a newer app sets up, 14 Dec 2026: said, as every app gets the week's stages)
+  const need = route ? communityAppFor([row.track], [{ track: row.track, stage_id: route.stage_id }]) : null;
+  const late = need && olderApp(env.MIN_APP_VERSION || '0.0.0', need) ? { warning: `only ACR Daily ${need} or newer can drive it` } : {};
+  return { ok: true, ...row, ...(route ? { stageId: route.stage_id || null, ...late } : { warning: 'no route for that track yet' }) };
+}
+
+/** A private page's first app: the one given (none: every app), or the newer one its stages on a COMMUNITY track need
+ *  (leagues.js eventAppOf: the overtake.gg ones, 14 Dec 2026, from the app whose stage list gives them a Rally Weekend;
+ *  an older one would DRIVE into a Rally Weekend it can't make). The old community tracks' 0.2.8: as given. */
+async function stagesMinApp(env, tracks, given) {
+  const { results } = await env.DB.prepare('SELECT track, stage_id FROM routes WHERE track IN (SELECT value FROM json_each(?))')
+    .bind(JSON.stringify(tracks)).all();
+  const need = communityAppFor(tracks, results);
+  return need && olderApp(COMMUNITY_EVENTS_APP, need) && (!given || olderApp(given, need)) ? need : given || null;
 }
 
 /** (admin) A private time trial page. New: {stages: [{track (the game's telemetry name: its route there), car (a
@@ -308,9 +322,10 @@ export async function setTtPrivate(env, body, hash, now = Date.now()) {
     const ends = body.endsAt == null ? null : Number(body.endsAt);
     if (ends != null && !(Number.isFinite(ends) && ends > rows[0].starts_at)) return { error: 'endsAt: a moment (ms) after it opens' };
     const listed = body.listed == null ? null : (body.listed ? 1 : 0);
+    const minApp = body.minApp != null ? await stagesMinApp(env, rows.map((r) => r.track), body.minApp) : null;
     await env.DB.prepare(`UPDATE tt_private SET title = COALESCE(?, title), min_app = CASE WHEN ? THEN ? ELSE min_app END,
         ends_at = COALESCE(?, ends_at), listed = COALESCE(?, listed) WHERE page = ?`)
-      .bind(title, body.minApp != null ? 1 : 0, body.minApp || null, ends, listed, week).run();
+      .bind(title, body.minApp != null ? 1 : 0, minApp, ends, listed, week).run();
     await dropCached(env, rows.map((r) => boardKey(week, r.slot)));
     return privateOut(env, week);
   }
@@ -330,6 +345,7 @@ export async function setTtPrivate(env, body, hash, now = Date.now()) {
     if (s.time && !TIMES.some((t) => t.id === s.time)) return { error: 'time: ' + TIMES.map((t) => t.id).join(', ') };
     rows.push({ track: String(s.track), car: car.name, weather: s.weather, time: s.time });
   }
+  const minApp = await stagesMinApp(env, rows.map((r) => r.track), body.minApp);
   const bytes = crypto.getRandomValues(new Uint8Array(PRIVATE.codeLength));
   const week = 'p-' + Array.from(bytes, (b) => '0123456789abcdefghijklmnopqrstuvwxyz'[b % 36]).join('');
   // (numbered from TT3, after any page open at the same time: two open at once never share a number)
@@ -343,7 +359,7 @@ export async function setTtPrivate(env, body, hash, now = Date.now()) {
     r.weather = r.weather || auto.weather;
     r.time = r.time || auto.time;
     stmts.push(env.DB.prepare(`INSERT INTO tt_private (slot, page, title, starts_at, ends_at, min_app, listed, created)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).bind(r.slot, week, title, starts, starts + days * DAY, body.minApp || null,
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`).bind(r.slot, week, title, starts, starts + days * DAY, minApp,
       body.listed ? 1 : 0, now),
     env.DB.prepare('INSERT INTO tt_schedule (week, slot, track, car, weather, time) VALUES (?, ?, ?, ?, ?, ?)')
       .bind(week, r.slot, r.track, r.car, r.weather, r.time));

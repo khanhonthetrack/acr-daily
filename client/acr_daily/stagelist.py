@@ -13,6 +13,11 @@ _2_P, ACR Remixer's tables _9_P), so _10_P. It is made on the player's PC with S
 Stage Export Tool or Sando's stage download), from the game's own files and the sets' tables as they are in the game:
 nothing of any set is changed (their files stay where they are, only read), and it never leaves the PC. A set
 added, taken out or made again makes it stale (signature): it is made again, or taken out when it can't be.
+
+The sets whose own tables keep their tracks to Free Practice and bring no Rally Weekend calendar (OPEN: the overtake.gg
+ones) are opened to the offline Rally Weekend in it, with three calendars for each of their locations, as
+stagecalendars.py does for Stage Exporter's and Tossa's: events and time trials set a Rally Weekend up on them
+(rallyweekend.location_preset, by LOCATIONS in the settings). Such a set alone needs the list too.
 """
 import copy
 import json
@@ -68,6 +73,19 @@ REMIXER = re.compile(r'^pakchunk99-Tables_Stagegen_\d+_P$', re.I)
 # DT_TracksTextures as a licence stage went in, "Serial size mismatch")
 STAGE_NAME = r'SG(?:\d{1,9}L\d{3,6}|N[0-9A-F]{8})'
 REMIXED = re.compile(r'^' + STAGE_NAME + r'[A-Z]')
+# The sets whose tracks are Free Practice only in their own tables (DT_Tracks RaceEventTypes [FreePractice]) and that
+# bring no Rally Weekend calendar: Neyte's Côte d'Opale, Seby31's Créquy, JAnVi Sim Tech's demo (13 Dec 2026). In our list
+# their tracks are opened to the offline Rally Weekend (stagecalendars.TYPES added: never the online modes) and each of
+# their locations without calendars gets three (stagecalendars.add_calendars: copies of Wales', 1, 2 and 3 days), so
+# events and time trials can be driven on them (the user, 14 Dec 2026: "add the community stages to the list/pool of
+# tracks, to the csv league templates and everywhere else"; server leagues.js COMMUNITY_EVENT_GROUPS, from 0.2.16). Their
+# calendars' text: who made the stages. (Not checked in the game yet.)
+OPEN = {'neyte': 'Stages by Neyte (overtake.gg).', 'crequy': 'Stage by Seby31 (overtake.gg).',
+        'janvi': 'Stages by JAnVi Sim Tech (overtake.gg).'}
+LOCATIONS = 'listLocations'                      # settings: {stage id: its calendars' key} (rallyweekend.location_preset)
+CALENDARS = 'Database/Main/Common/DT_RallyWeekendCalendarPreset'
+TRACKS = 'Database/Main/TrackSelection/DT_Tracks'
+PLACES = 'Database/Main/TrackSelection/DT_TracksLocations'
 
 
 def _game_running():
@@ -265,11 +283,13 @@ def supported(game):
 def needed(game, found=None):
     """Two sets or more in the game, on a build it can be made for: the list is needed (one set shows its own). ACR
     Remixer's tables count as two: alone they may name remixed stages not (or not all) in the game, and the game
-    crashes on one picked (remixed_in_game); our list carries only the ones there."""
+    crashes on one picked (remixed_in_game); our list carries only the ones there. An OPEN set alone too: only our list
+    gives it a Rally Weekend (and Neyte's three lists each name only their own stage)."""
     if not supported(game):
         return False
     found = carriers(game) if found is None else found
-    return len(sets(game, found)) >= 2 or any(REMIXER.match(os.path.basename(s)) for s, _t in found)
+    return len(sets(game, found)) >= 2 or any(REMIXER.match(os.path.basename(s)) for s, _t in found) or \
+        any(group_of(s) in OPEN for s, _t in found)
 
 
 def signature(game, found=None):
@@ -281,8 +301,8 @@ def signature(game, found=None):
     except OSError:
         return None
     parts = []
-    for stem, exts in [(s, ('utoc',)) for s in own] + [(c[0], ('utoc', 'ucas')) for c in
-                                                       (carriers(game) if found is None else found)]:
+    found = carriers(game) if found is None else found
+    for stem, exts in [(s, ('utoc',)) for s in own] + [(c[0], ('utoc', 'ucas')) for c in found]:
         for x in exts:
             try:
                 st = os.stat(stem + '.' + x)
@@ -292,6 +312,8 @@ def signature(game, found=None):
     whole = sorted(remixed_in_game(game))                # (a remixed stage come or gone: made again)
     if whole:
         parts.append('remixed:' + ','.join(whole))
+    if any(group_of(s) in OPEN for s, _t in found):      # (a list made before OPEN, 14 Dec 2026: made again, with their
+        parts.append('open:1')                           # Rally Weekend)
     return ';'.join(parts)
 
 
@@ -318,7 +340,7 @@ def remove(game):
             except OSError:
                 pass
     s = settings.load()
-    if s.pop(SETTING, None) is not None:
+    if [s.pop(k, None) for k in (SETTING, LOCATIONS)] != [None, None]:   # (its calendars gone with it)
         settings.save(s)
     return gone
 
@@ -501,6 +523,72 @@ def remixer_rows(asset, stock, whole=None):
     return asset
 
 
+def open_sets(tracks, brought):
+    """The OPEN sets' rows of the list's DT_Tracks (brought: merge's, {set: [rows it brought]}) opened to the offline
+    Rally Weekend: stagecalendars.TYPES added to their RaceEventTypes, the ones they have kept (none: every mode, as the
+    game's own rows, left so). -> ({location row: [its stages' variant rows]}, {location row: the set})."""
+    from . import stagecalendars as sc
+    whose = {n: who for who in OPEN for n in brought.get(who, ())}
+    stages, owner = {}, {}
+    for row in _rows(tracks):
+        if row['Name'] not in whose:
+            continue
+        loc = sc._prop(row, 'Location')
+        if loc is None or not sc._ref(loc)[1]:
+            continue
+        ev = sc._prop(row, 'RaceEventTypes')
+        if ev is not None and ev.get('Value'):
+            have = [sc._ref(e)[1] for e in ev['Value']]
+            for t in sc.TYPES:
+                if t not in have:
+                    e = copy.deepcopy(ev['Value'][0])
+                    sc._set_ref(e, t)
+                    ev['Value'].append(e)
+            for i, e in enumerate(ev['Value']):
+                e['Name'] = str(i)
+            sc._name(tracks, *sc.TYPES)
+        place = sc._ref(loc)[1]
+        stages.setdefault(place, []).extend(
+            v for v in (sc._ref(x)[1] for x in (sc._prop(row, 'Variants') or {}).get('Value') or []) if v)
+        owner.setdefault(place, whose[row['Name']])
+    return stages, owner
+
+
+def _place_name(row):
+    """A location row's name as the game shows it, when the table holds its words (a set's own: not a string table's)."""
+    from . import stagecalendars as sc
+    p = sc._prop(row, 'Name') or {}
+    return p.get('CultureInvariantString') or p.get('SourceString') or p.get('LocalizedString') or None
+
+
+def open_calendars(calendars, stages, owner=None, places=None):
+    """Three calendars (1, 2 and 3 days: stagecalendars.add_calendars) for each location of open_sets' with stages and
+    none of its own, keyed by its row's letters (the save's preset is letters + Weekend<length>: rallyweekend.PRESET_RE),
+    named after the location (places: the list's DT_TracksLocations), described with who made them (OPEN). A location
+    with calendars of its own keeps them. -> {stage id (variant row): its calendars' key}."""
+    from . import stagecalendars as sc
+    rows = _rows(calendars)
+    names = {r['Name']: _place_name(r) for r in _rows(places)} if places else {}
+    out = {}
+    for place, variants in stages.items():
+        if not variants:
+            continue
+        own = [r['Name'] for r in rows if r['Name'].endswith('WeekendShort') and sc._prop(r, 'Location') is not None
+               and sc._ref(sc._prop(r, 'Location'))[1] == place]
+        key = own[0][:-len('WeekendShort')] if own else re.sub(r'[^A-Za-z]', '', place) or 'Community'
+        if not own:
+            while any(r['Name'] == '%sWeekend%s' % (key, n) for r in rows for n, _d in sc.LENGTHS):
+                key += 'X'                               # (another location's calendars have its letters)
+            try:
+                sc.add_calendars(calendars, {place: variants}, {place: names.get(place) or place}, {place: key},
+                                 text=OPEN.get((owner or {}).get(place), sc.TEXT))
+            except sc.CalendarError as e:
+                raise ListError('build', str(e))
+        if re.fullmatch(r'[A-Za-z]+', key):
+            out.update({v: key for v in variants})
+    return out
+
+
 def _table_name(asset):
     return next((n for n in asset.get('NameMap') or [] if n.startswith('DT_')), 'table')
 
@@ -602,13 +690,16 @@ def build(game, tool=None, run=None):
                 return json.load(f)
 
         mod, counts, whole = os.path.join(work, 'mod'), {}, remixed_in_game(game)
-        for k, table in enumerate(TABLES):
+        opened, owner, places, keys = {}, {}, None, {}
+        # (the calendars last: the OPEN sets' tracks and locations, merged first, say what theirs hold)
+        for k in sorted(range(len(TABLES)), key=lambda i: TABLES[i] == CALENDARS):
+            table = TABLES[k]
             theirs = []
             for i, (who, root, remixer) in enumerate(legacy):
                 j = load(root, table, 'c%d-%d' % (i, k))
                 if j is not None:
                     theirs.append((who, j, remixer))
-            if not theirs:
+            if not theirs and not (table == CALENDARS and opened):
                 continue
             base = load(os.path.join(work, 'stock'), table, 'stock-%d' % k)
             if base is None:
@@ -617,6 +708,12 @@ def build(game, tool=None, run=None):
             merged, brought, _clash = merge(base, theirs)
             for who, names in brought.items():
                 counts[who] = counts.get(who, 0) + len(names)
+            if table == TRACKS:
+                opened, owner = open_sets(merged, brought)
+            elif table == PLACES:
+                places = merged
+            elif table == CALENDARS and opened:
+                keys = open_calendars(merged, opened, owner, places)
             jp = os.path.join(work, 'json', 'merged-%d.json' % k)
             with open(jp, 'w', encoding='utf-8') as f:
                 json.dump(merged, f)
@@ -634,6 +731,10 @@ def build(game, tool=None, run=None):
             shutil.move(os.path.join(out, NAME + '.' + x), os.path.join(mods, NAME + '.' + x))
         s = settings.load()
         s[SETTING] = sig
+        if keys:
+            s[LOCATIONS] = keys
+        else:
+            s.pop(LOCATIONS, None)
         settings.save(s)
         return counts
     except ListError:

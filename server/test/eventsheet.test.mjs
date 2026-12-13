@@ -118,6 +118,30 @@ test('the Excel template: drop-downs over the lists (stages, cars, classes, weat
   assert.match(dec('xl/workbook.xml'), /<sheet name="Events" sheetId="1"/, 'the Events sheet comes first: what Save As CSV saves');
 });
 
+test('the templates with community tracks: in the lists, importable, the Guide says how to get them and which app', async () => {
+  // (the user, 14 Dec 2026: "add the community stages to the list/pool of tracks, to the csv league templates")
+  const cat = catalog([...ROUTES, { track: 'Costa Brava Rally Tram Nord', stage_id: 'WrcgTossaNord', length: 7634 },
+    { track: 'Côte d\'Opale Frencq - Widehem', stage_id: 'FrencqWidehemNord', length: 12700 },
+    { track: 'Rallye du Touquet Créquy - St-Michel-sous-Bois', stage_id: 'CrequyFullForward', length: 15100 }]);
+  const files = await unzip(templateXlsx(cat, 'league', { now: NOW }));
+  const dec = (n) => new TextDecoder().decode(files[n]).replace(/&apos;|&#39;/g, '\'');
+  assert.match(dec('xl/worksheets/sheet3.xml'), /Côte d'Opale: Frencq - Widehem/);
+  assert.match(dec('xl/worksheets/sheet3.xml'), /Rallye du Touquet: Créquy - St-Michel-sous-Bois/);
+  const guide = dec('xl/worksheets/sheet2.xml');
+  assert.match(guide, /Community tracks \(Costa Brava, Côte d'Opale, Rallye du Touquet\)/);
+  assert.match(guide, /Côte d'Opale, Rallye du Touquet: ACR Daily 0\.2\.16 or newer\./);
+  // the examples stay on the game's own places (no install needed); a sheet naming them imports
+  const r0 = importEvents(parseCsv(templateCsv(cat, 'league', { now: NOW })), cat, { mode: 'league', tz: 'UTC', now: NOW, seasons: [] });
+  assert.deepEqual(r0.events.map((e) => e.body.rally), ['Wales', 'Alsace']);
+  const r = importEvents(parseCsv(sheet(
+    'Opal Coast,2026-12-01 18:00,2026-12-08 18:00,,Rally2/R5,1,Côte d\'Opale: Frencq - Widehem,10:00,Clear,',
+    ',,,,,1,"Rallye du Touquet: Créquy - St-Michel-sous-Bois",12:00,Light rain,')), cat, { mode: 'rally', tz: 'UTC', now: NOW });
+  assert.deepEqual(r.errors, []);
+  assert.deepEqual(r.events[0].body.stages.map((s) => s.track), ['Côte d\'Opale Frencq - Widehem', 'Rallye du Touquet Créquy - St-Michel-sous-Bois']);
+  // none: no word of them
+  assert.doesNotMatch(new TextDecoder().decode((await unzip(templateXlsx(CAT, 'league', { now: NOW })))['xl/worksheets/sheet2.xml']), /Community tracks/);
+});
+
 test('xlsx written and read back: text with markup in it, numbers, empty rows and columns', async () => {
   const bytes = xlsxWrite([{ name: 'Events', rows: [['a & <b>', { v: 'x', s: 3 }, 5, ''], [], ['', '', { v: 7.5 }]] }, { name: 'Other', rows: [['no']] }]);
   const r = await xlsxRead(bytes);

@@ -31,7 +31,7 @@ import { stageParts, SURFACE, WEATHER } from './conditions.js';
 import { menuName } from './stages.js';
 import { HC_LEVELS } from './hardcore.js';
 import { checkPlace } from './realweather.js';
-import { itemOfStage } from './community.js';
+import { COMMUNITY, itemOfStage } from './community.js';
 
 export const RALLIES = ['Alsace', 'Greece', 'Monte Carlo', 'Wales'];
 /** The locations a rally or championship event can be made in: the four above (the ranked series' weekly rotation and the
@@ -42,13 +42,42 @@ export const EVENT_RALLIES = [...RALLIES, 'Sweden'];
 // own calendars, Albert Palahí's made on the PC). Not WRC Generations' (test builds only) nor Sando Rally's (Free
 // Practice only). Listed after the game's own locations, each under the place the game names (stageParts: London,
 // Portugal, Thiérache, Costa Brava); a driver without one installed is asked to INSTALL it first (client leagueui).
-export const COMMUNITY_EVENT_GROUPS = ['acrdaily', 'lousa', 'oxmod', 'palahi'];
+// The overtake.gg stages too (the user, 14 Dec 2026: "add the community stages to the list/pool of tracks, to the csv
+// league templates and everywhere else"): Neyte's Côte d'Opale, Seby31's Créquy, JAnVi's demo, whose Rally Weekend the
+// app's one stage list makes (client stagelist.OPEN), so only from that app on (the item's `eventsApp`: eventAppOf).
+export const COMMUNITY_EVENT_GROUPS = ['acrdaily', 'lousa', 'oxmod', 'palahi', 'neyte', 'crequy', 'janvi'];
 /** The first app that asks for a community track before DRIVE on an event and knows all their Rally Weekends. */
 export const COMMUNITY_EVENTS_APP = '0.2.8';
 /** The COMMUNITY item an event's stage needs (stage id as the game spells it), or null: a stage of the game's own. */
 export function eventItemOf(stageId) {
   const it = stageId ? itemOfStage(stageId) : null;
   return it && !it.off && !it.testOnly && COMMUNITY_EVENT_GROUPS.includes(it.group) ? it : null;
+}
+const verParts = (v) => String(v || '').split('.').map((x) => parseInt(x, 10) || 0);
+/** Version a older than b ('0.2.8' < '0.2.15' < '0.2.15.1'). */
+export function olderApp(a, b) {
+  const x = verParts(a), y = verParts(b);
+  for (let i = 0; i < Math.max(x.length, y.length); i++) if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) < (y[i] || 0);
+  return false;
+}
+/** The first app that can drive an event's stage on this COMMUNITY item: the newest of COMMUNITY_EVENTS_APP, the item's
+ *  own minApp (the first app offered it) and its eventsApp (the first that sets its Rally Weekend up). */
+export function eventAppOf(item) {
+  return [item.minApp, item.eventsApp].filter(Boolean).reduce((a, v) => (olderApp(a, v) ? v : a), COMMUNITY_EVENTS_APP);
+}
+/** The newest app any COMMUNITY track in events needs: an app this new is never refused for one. */
+export const COMMUNITY_EVENTS_NEWEST = COMMUNITY.flatMap((c) => c.items)
+  .filter((it) => it.kind === 'track' && (it.stages || []).some((s) => eventItemOf(s.stageId) === it))
+  .map(eventAppOf).reduce((a, v) => (olderApp(a, v) ? v : a), COMMUNITY_EVENTS_APP);
+/** The first app that can drive an event on these tracks (routes: routesRows'), or null when none is a COMMUNITY one. */
+export function communityAppFor(tracks, routes) {
+  const want = new Set(tracks);
+  let need = null;
+  for (const r of routes) {
+    const it = want.has(r.track) ? eventItemOf(r.stage_id) : null;
+    if (it && (!need || olderApp(need, eventAppOf(it)))) need = eventAppOf(it);
+  }
+  return need;
 }
 export const LIMITS = {
   leaguesPerOwner: 5, members: 1000, eventsPerLeague: 300, seasonsPerLeague: 50,
@@ -119,8 +148,9 @@ export function catalog(routes) {
     const item = r.stage_id && !byRally.has(rally) && rally ? eventItemOf(r.stage_id) : null;
     if (item) {
       if (!community.has(rally)) community.set(rally, []);
+      // (minApp: the first app that drives it in an event, eventAppOf)
       community.get(rally).push({ track: r.track, stageId: r.stage_id, name: menuName(r.stage_id) || stageParts(r.track).stageName,
-        lengthM: Math.round(r.length || 0), surface: item.surface || null, requires: item.id });
+        lengthM: Math.round(r.length || 0), surface: item.surface || null, requires: item.id, minApp: eventAppOf(item) });
       continue;
     }
     if (!r.stage_id || !byRally.has(rally)) continue;
@@ -137,8 +167,10 @@ export function catalog(routes) {
       .concat([...community.keys()].sort((a, b) => a.localeCompare(b)).map((name) => {
         const stages = community.get(name).sort((a, b) => a.name.localeCompare(b.name));
         const surfaces = [...new Set(stages.map((s) => s.surface).filter(Boolean))];
-        // (community: its stages need a COMMUNITY track installed, each stage's `requires`)
-        return { name, surface: surfaces.length === 1 ? surfaces[0] : null, stages, remix: [], community: true };
+        // (community: its stages need a COMMUNITY track installed, each stage's `requires`; minApp: the newest app any
+        // of them needs in an event)
+        const minApp = stages.map((s) => s.minApp).reduce((a, v) => (olderApp(a, v) ? v : a));
+        return { name, surface: surfaces.length === 1 ? surfaces[0] : null, stages, remix: [], community: true, minApp };
       })),
     cars: CARS.map((c) => ({ name: c.name, id: c.id, cls: c.cls, group: c.group })),
     classes,

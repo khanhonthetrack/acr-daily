@@ -151,6 +151,14 @@ def location_preset(stage_id):
         loc = (st.get('wrcgLocations') or {}).get(s) or (st.get('palahiLocations') or {}).get(s) \
             or WRCG_LOCATIONS.get(m.group(1))
         return loc + 'WeekendShort' if loc else None
+    # a stage of a set the one stage list opens to the Rally Weekend (stagelist.OPEN: Neyte's, Créquy, JAnVi's, 14 Dec
+    # 2026): its location's calendars as the list made them (stagelist.LOCATIONS); none while the list isn't in the game
+    if s:
+        from . import settings
+        keys = {k.lower(): v for k, v in (settings.load().get('listLocations') or {}).items()}
+        key = keys.get(s.lower())
+        if key and re.fullmatch(r'[A-Za-z]+', key):
+            return key + 'WeekendShort'
     return None
 LENGTHS = ['Short', 'Medium', 'Long']        # the game's presets for 1, 2 and 3 days (more days: Long)
 SERVICE, NO_ZONE = 'ServiceParkDefault', 'NoZone'

@@ -55,6 +55,24 @@ class RallyWeekendGuard(unittest.TestCase):
             w = communityui.rallyweekend.read_weekend(written[0])
             self.assertEqual(w['preset'], 'WalesWeekendShort')                 # (one of the game's own)
 
+    def test_a_calendar_our_one_list_adds_is_there_while_the_list_is(self):
+        # (14 Dec 2026: the overtake.gg sets' Rally Weekend calendars, made by our stage list: stagelist.OPEN)
+        from test_rallyweekend import fake_save
+        page = mock.Mock(_community_game='/games/ACR')
+        crequy = fake_save([(0, 'CrequyFullForward', 43200, 'ServiceParkDefault')], preset='RallyeDuTouquetWeekendShort')
+        written = []
+        with mock.patch.object(communityui.community, 'game_running', return_value=False), \
+                mock.patch.object(communityui.saveslot, 'read_save', return_value=crequy), \
+                mock.patch.object(communityui.saveslot, 'replace', side_effect=written.append), \
+                mock.patch.object(communityui.stageswitch, 'state', return_value={'crequy': 'on'}), \
+                mock.patch.object(communityui.settings, 'load', return_value={'listLocations': {'CrequyFullForward': 'RallyeDuTouquet'}}):
+            page._list_current.return_value = True
+            communityui.CommunityUI._rally_weekend_guard(page)
+            self.assertEqual(written, [])                                      # (our list is in: its calendar too)
+            page._list_current.return_value = False
+            communityui.CommunityUI._rally_weekend_guard(page)
+            self.assertEqual(len(written), 1)                                  # (no list: no calendar of it)
+
 
 class Now(object):
     """threading.Thread, run there and then (the download, the install): what it hands to Tk run by update()."""

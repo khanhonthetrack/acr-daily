@@ -52,8 +52,14 @@ export const MENU_TIMES = TIMES.filter((t) => t.weight > 0);
 export const SURFACE = { Alsace: 'Tarmac', 'Monte Carlo': 'Tarmac', Wales: 'Gravel', Greece: 'Gravel', Livigno: 'Snow',
   Sweden: 'Snow' };
 
-/** Community locations named in more than one word, as the game names them: [its name, the place events call it]. */
-const NAMED_PLACES = [['Costa Brava Rally', 'Costa Brava']];
+/** Community locations named in more than one word, as the game names them: [its name, the place events call it].
+ *  The overtake.gg ones (14 Dec 2026, in events from then: src/leagues.js COMMUNITY_EVENT_GROUPS) as src/community.js
+ *  names their locations: Neyte's Côte d'Opale, Seby31's Rallye du Touquet (Créquy), JAnVi Sim Tech's JAnVi Stages. (Not
+ *  seen in a run yet: the game's own words for them come with the first route driven.) */
+const NAMED_PLACES = [['Costa Brava Rally', 'Costa Brava'], ['Côte d\'Opale', 'Côte d\'Opale'],
+  ['Rallye du Touquet', 'Rallye du Touquet'], ['JAnVi Stages', 'JAnVi Stages']];
+// (the same letters either way: "Côte d’Opale" with the typographic apostrophe; case as it comes)
+const placeKey = (s) => s.replace(/[’‘`´]/g, '\'').toLowerCase();
 
 /** "Wales Afon Bidno" -> {rally: 'Wales', stageName: 'Afon Bidno', surface: 'Gravel'}. A community location with its
  *  maker in brackets ("Portugal (Hattori Rally) Lousã", as the game names Lousã) -> {rally: 'Portugal', stageName:
@@ -61,9 +67,12 @@ const NAMED_PLACES = [['Costa Brava Rally', 'Costa Brava']];
 export function stageParts(track) {
   const rally = rallyOf(track);
   const t = String(track || '');
-  // (a community location the game names in more words: Albert Palahí's "Costa Brava Rally" + "Tram Nord")
-  const named = !rally && NAMED_PLACES.find(([loc]) => t.startsWith(loc + ' '));
-  if (named) return { rally: named[1], stageName: t.slice(named[0].length).trim(), surface: null };
+  // (a community location the game names in more words: Albert Palahí's "Costa Brava Rally" + "Tram Nord"; one with a
+  // word in brackets after it, "Côte d'Opale (Rallye du Touquet) Frencq - Widehem", without it)
+  const named = !rally && NAMED_PLACES.find(([loc]) => placeKey(t).startsWith(placeKey(loc) + ' '));
+  if (named) {
+    return { rally: named[1], stageName: t.slice(named[0].length).trim().replace(/^\([^()]+\)\s+(?=\S)/, ''), surface: null };
+  }
   const tagged = !rally && t.match(/^([^()[\]]+?) \([^()]+\) (\S.*)$/);
   if (tagged) return { rally: tagged[1], stageName: tagged[2], surface: null };
   return {

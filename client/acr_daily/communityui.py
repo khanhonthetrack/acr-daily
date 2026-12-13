@@ -1464,6 +1464,8 @@ class CommunityUI:
         stages = tuple(p for g in shown for p in SET_NAMES.get(g, ()))
         presets = tuple(p for g in shown if g != 'sando' and (g not in stagecalendars.PACKS or stagecalendars.present(game, g))
                         for p in SET_NAMES.get(g, ()))
+        if self._list_current(game):                    # (the calendars our one list adds: stagelist.OPEN, 14 Dec 2026)
+            presets += tuple(set((settings.load().get(stagelist.LOCATIONS) or {}).values()))
         try:
             b = saveslot.read_save()
             if rallyweekend.calendar_gone(b, presets, stages):

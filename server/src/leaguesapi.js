@@ -54,7 +54,8 @@ import { stageParts, SURFACE, WEATHER } from './conditions.js';
 import { webhook } from './discord.js';
 import { BANNER, bannerUrl, catalog, checkBanner, checkDivisions, checkEvent, checkLeague, checkPenalty, checkSeason,
   DEFAULT_SEASON, describeSeason, entryState, carFits, eventCars, eventClasses, eventStandings, standingClasses, eventStatus, groupStandings, LIMITS, newCode,
-  newLeagueId, normCode, OFFICIAL_OWNER, seasonStandings, showCode, text, COMMUNITY_EVENTS_APP, eventItemOf } from './leagues.js';
+  newLeagueId, normCode, OFFICIAL_OWNER, seasonStandings, showCode, text, COMMUNITY_EVENTS_NEWEST, communityAppFor,
+  eventItemOf } from './leagues.js';
 import { duePosts, openMessage, reminderMessage, resultsMessage, testMessage } from './leaguediscord.js';
 import { hookView, siteHookSetting } from './sitehooks.js';
 import { capErrors, exportEvents, goodZone, importEvents, MODES, norm as sheetNorm, placeNames, readUpload, SHEET, templateCsv, templateXlsx } from './eventsheet.js';
@@ -1624,12 +1625,12 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     return err(`this rally has more days than the game takes at once (${LEG.days}): it is driven in legs, which needs a newer ACR Daily`, 426);
   }
   // a stage on a COMMUNITY track (leagues.js COMMUNITY_EVENT_GROUPS): an app that asks for it first and sets its Rally
-  // Weekend up (an older one would hand the game a stage it may not have)
-  if ((action === 'start' || action === 'begin' || action === 'reveal') && older(v, COMMUNITY_EVENTS_APP)) {
-    const tracks = new Set(JSON.parse(ev.stages).map((s) => s.track));
-    if ((await routesRows(env)).some((r) => tracks.has(r.track) && eventItemOf(r.stage_id))) {
-      return err(`this rally has stages on COMMUNITY tracks: it needs ACR Daily ${COMMUNITY_EVENTS_APP} or newer`, 426);
-    }
+  // Weekend up (an older one would hand the game a stage it may not have). Each track's own first app (eventAppOf: the
+  // overtake.gg ones need the app whose stage list gives them a Rally Weekend, 14 Dec 2026), the newest of the rally's.
+  // (an app as new as every track's needs: not looked up)
+  if ((action === 'start' || action === 'begin' || action === 'reveal') && older(v, COMMUNITY_EVENTS_NEWEST)) {
+    const need = communityAppFor(JSON.parse(ev.stages).map((s) => s.track), await routesRows(env));
+    if (need && older(v, need)) return err(`this rally has stages on COMMUNITY tracks: it needs ACR Daily ${need} or newer`, 426);
   }
   const hide = activeHide(ev, l.kind, now);
   if (hide && older(v, hiddenMinApp(env))) return err(`this event's details are hidden: it needs ACR Daily ${hiddenMinApp(env)} or newer`, 426);

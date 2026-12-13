@@ -136,6 +136,7 @@ test('other tools\' stages: Lousã to an app that installs it (0.1.6 on), WRC Ge
   assert.equal(catalog('', { app: '0.1.6' }).tools, undefined);
   assert.equal(catalog('', { test: true }).tools[STAGE_EXPORTER.id].version, STAGE_EXPORTER.version);
   assert.ok(!catalog('', { app: '0.1.6' }).categories[0].items.some((it) => 'minApp' in it));
+  assert.ok(!catalog('', { test: true }).categories[0].items.some((it) => 'eventsApp' in it || 'minApp' in it), 'the server\'s own');
   const { default: worker } = await import('../src/index.js');
   const { env } = fakeD1({ SITE_URL: 'https://acrdaily.com' });
   const ask = async (ua) => (await (await worker.fetch(new Request('https://acrdaily.com/api/community',

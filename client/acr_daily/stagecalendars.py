@@ -243,8 +243,9 @@ def add_calendars(calendars, stages, location_names=None, keys=None, text=TEXT):
                 raise CalendarError('build', 'no %sWeekend%s calendar to copy' % (TEMPLATE, length))
             row = copy.deepcopy(src)
             row['Name'] = key
-            # ('Rally [MOD] France - 2 days'; a location named a rally already as it is: 'Costa Brava Rally - 2 days')
-            _text(_prop(row, 'Name'), '%s - %d day%s' % (name if re.search(r'\bRally\b', name) else 'Rally ' + name,
+            # ('Rally [MOD] France - 2 days'; a location named a rally already as it is: 'Costa Brava Rally - 2 days',
+            # 'Rallye du Touquet - 2 days')
+            _text(_prop(row, 'Name'), '%s - %d day%s' % (name if re.search(r'\bRall(?:y|ye)\b', name) else 'Rally ' + name,
                                                          days, 's' if days > 1 else ''))
             _set_ref(_prop(row, 'Location'), loc)
             desc = _prop(row, 'PresetDescription')
