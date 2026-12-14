@@ -1,0 +1,82 @@
+# ACR Daily Career: Road to Pro (proposal)
+
+*A draft for feedback. Nothing here is final.*
+
+A season-long rally career inside ACR Daily: championships, promotion and relegation, and your own money and cars to manage between rallies. Five tiers, from Rookie to World.
+
+## The season
+
+- **13 weeks**, the first starting **Tuesday 5 January 2027**. Four seasons a year: Winter, Spring, Summer, Autumn.
+- **5 championship events**:
+  - rallies in weeks 1–2, 4–5, 7–8 and 10–11 (each open two weeks)
+  - a one-day **Season Finale** in week 12 (double prize money, 1.5× points)
+- **Your best 4 of the 5 count.**
+- **Weeks 3, 6 and 9** are off weeks with side events (below). Week 13 is the off-season: new cars on sale, team offers, sponsor pitches.
+- **One route for everyone.** Each rally is a 20-stage, 3-day route, and every tier drives the start of it: Rookie 8 stages, Club 12, National 16, Continental 18, World all 20.
+- **Hardcore Mode, no respawn.** A car that can't go on is retired, and it keeps its damage for the next rally.
+
+## The ladder
+
+One championship per tier, in groups of 30:
+
+| Tier | Groups | Seats | Cars |
+|---|---|---|---|
+| World | 1 | 30 | WRC (206 WRC, Xsara WRC) |
+| Continental | 2 | 60 | Group A (Delta Integrale, Impreza) |
+| National | 4 | 120 | Rally2 (Polo, i20, Fabia) |
+| Club | 8 | 240 | Kit Car (306 Maxi) |
+| Rookie | as many as needed | everyone else | Rally4 (208) |
+
+**At the end of each season, in every group:**
+- **Top 5 go up**, and **the bottom 10 go down**. World has no "up"; in Rookie, the tier's top 80 go up.
+- **Everyone in a group is in its standings.** Not driving at all means 0 points, and you go down.
+- **Empty seats** above are filled by the best of the tier below.
+- **Groups are reshuffled every season** by driver rating, so all groups in a tier are equally strong.
+
+**At launch**, everyone who has signed up is **seeded by ACR Daily driver rating**: the top 30 into World, the next 60 into Continental, then 120 into National and 240 into Club. The rest go to Rookie. Anyone joining later starts in Rookie.
+
+## Points
+
+- **Rally points:** 25-18-15-12-10-8-6-4-2-1 for the top ten of your group.
+- **Power Stage** (your tier's last stage): +5-4-3-2-1 for the fastest five finishers.
+- **Superrally:** retire on a stage and you can rejoin **once**, at the next Service Park, or at the Power Stage if no park is left. Each stage you missed counts as 30 minutes. You can still score points and Power Stage points.
+
+## Money and cars
+
+Career money is its own currency. It's never ACR Daily credits, and it can't be bought.
+
+- **Start money:** €25,000 in Rookie, enough for a new 208 and about four rallies. Drivers seeded higher at launch get their tier's amount: €74k in Club, €139k National, €238k Continental, €556k World.
+- **Costs:** entry fee, Service Park repairs paid by the minute, garage repairs between rallies, recovery after a retirement, and optional crew and insurance.
+- **Income:** start money for finishing, prize money, your backer, sponsors, team deals, weekly side jobs and licence medals.
+- **The scale:** everything scales with the tier. World prices and prizes are 16× Rookie's.
+- **New cars** come in numbered runs each season (only 8 WRCs per season). Once a run is gone, it's gone until next season.
+- **The auction house:** sell and bid on used cars, with their damage and their history (wins, ex-works). You can also rent at 10% of the price per rally.
+- **Any car can be bought**, as a collection. Only your championship's class races in championship rallies.
+
+## Off weeks: historic events
+
+No points, just money and reputation. All are driven in **your tier's historic class**: H3, H2, H1, Group B or Group S, in a historic car you own or rent.
+
+- **Test Day:** 3 stages on the next rally's roads.
+- **Fan Show:** 2 short stages in front of the crowds.
+- **Sponsor Day:** boosts your next pitch to that sponsor.
+- **Weekend Friendly:** live, one car at a time, on Saturday or Sunday.
+
+## Sponsors, press and teams
+
+- **A backer for everyone.** On top of that, each group has a few brand seats, and you compete with your group for them in a sponsor market (pitch windows in the off-season and week 6). Results, reputation and your image decide who wins them.
+- **The press:** multiple-choice interviews after each rally and on a pre-season media day. Your answers become public quotes and shape your image (Showman, Professional, Fan favourite), which sponsors look at.
+- **Teams:** manufacturer teams offer Supported deals (a budget for your own car) or Works deals (a lent car, a salary and bonuses) to drivers who stand out.
+
+## Licences
+
+No licence is needed to race. Instead, every licence test medal you win during your career pays once (bronze €150, silver €300, gold €550, more for higher licences), plus a bonus for a full licence.
+
+## What we'd like your feedback on
+
+1. **Seeding by rating at launch.** Fair, or should everyone start in Rookie?
+2. **Top 5 up, bottom 10 down per group.** Too much movement, or too little?
+3. **Not driving means relegation.** Too harsh for people who miss a season?
+4. **Historic cars only in the off weeks.** Would you rather have a historic championship?
+5. **The calendar:** 5 events in 12 weeks, best 4 counting, two weeks per rally. Is that enough time?
+6. Anything missing, or anything that feels too complicated?
