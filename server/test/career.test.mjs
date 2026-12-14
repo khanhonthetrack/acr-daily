@@ -574,12 +574,39 @@ test('relegation, the overdraft and its interest, refusals', async () => {
   assert.equal(t.weekOver, true);
   assert.equal(db.prepare("SELECT amount FROM career_ledger WHERE steam_id = ? AND kind = 'interest'").get(ANN).amount, -40);
   assert.equal((await careerTick(env, NOW + WEEK + H)).weekOver, false, 'once a week');
-  // a higher tier is earned, not chosen; the other side of the tier is
-  assert.equal((await career(env, ANN, '/api/career/champ', { champ: 'national-m' })).status, 403);
-  const o = await ok(career(env, ANN, '/api/career/champ', { champ: 'club-h' }));
+  // a tier changes only by promotion and relegation: no tier chosen, no stepping down
+  for (const champ of ['national-m', 'rookie-m', 'rookie-h']) {
+    const r2 = await career(env, ANN, '/api/career/champ', { champ });
+    assert.equal(r2.status, 403, champ);
+    assert.match(r2.body.error, /only by promotion/);
+  }
+  // Modern and Historic switch only at the beginning of a season: the first week, before a rally is started
+  let o = await ok(career(env, ANN, '/api/career'));
+  assert.deepEqual([o.me.canChange, o.me.switchWindow.open], [['club-h'], true]);
+  o = await ok(career(env, ANN, '/api/career/champ', { champ: 'club-h' }));
   assert.equal(o.me.champ, 'club-h');
-  const down = await ok(career(env, ANN, '/api/career/champ', { champ: 'rookie-m' }));
-  assert.equal(down.me.tier, 'rookie');
+  const week2 = NOW + WEEK;
+  const r3 = await career(env, ANN, '/api/career/champ', { champ: 'club-m' }, week2);
+  assert.equal(r3.status, 403);
+  assert.match(r3.body.error, /all season/);
+  o = await ok(career(env, ANN, '/api/career', null, week2));
+  assert.deepEqual([o.me.canChange, o.me.switchWindow.open, o.me.switchWindow.next], [[], false, offSeasonOf(seasonAt(NOW)).opens]);
+  // the off-season: open again (for the next season)
+  const off = offSeasonOf(seasonAt(NOW)).opens + DAY;
+  o = await ok(career(env, ANN, '/api/career/champ', { champ: 'club-m' }, off));
+  assert.equal(o.me.champ, 'club-m');
+});
+
+test('Modern and Historic: a rally started in the first week closes the switch for the season', async () => {
+  const { env, db } = setup();
+  rookies(db, ANN);
+  await makeSeason(env, seasonAt(NOW), NOW);
+  await ok(career(env, ANN, '/api/career/start', { side: 'modern' }));
+  await ok(career(env, ANN, '/api/career/car/buy', { car: 'Peugeot208Rally4' }));
+  await ok(league(env, ANN, `/api/events/${roundOf(db, 'rookie-m', 1).event_id}/start`, { car: 'Peugeot 208 Rally4', at: NOW }));
+  const r = await career(env, ANN, '/api/career/champ', { champ: 'rookie-h' });
+  assert.equal(r.status, 403);
+  assert.deepEqual((await ok(career(env, ANN, '/api/career'))).me.canChange, []);
 });
 
 test('the dealer: each model\'s numbered run a season, sold out until the next batch', async () => {

@@ -57,7 +57,12 @@ Sweden, Alsace, Monte Carlo; Autumn Wales, Alsace, Greece, Sweden, Monte Carlo).
 ## The ladder
 
 Five tiers, the licences' five. Each tier has two championships, one **Modern** and one **Historic**; a driver
-races one of their tier's (and may change to the other at any time: the points stay where they were won).
+races one of their tier's, **one championship a whole season** (the user, 14 Dec 2026: "pick and commit to one - just
+to make it simple ... only at the beginning of the season"). Modern and Historic switch **only at the beginning of a
+season**: in the off-season week (for the next season) or in the season's first week before the driver starts a rally
+of it (switchWindow; POST /api/career/champ; not with a team's contract running). The points stay where they were
+won, and the new championship needs a car of its class. No stepping down a tier: only promotion and relegation move a
+driver between tiers, on the same side (the Historic Trophy's top goes up to the Classic Club Series).
 
 | Tier | Licence to get in | Modern | Historic |
 |---|---|---|---|
@@ -116,7 +121,8 @@ are hidden until a driver's DRIVE; the results show as they come in.
     promotion waits for them until the end of the next season: earned in its first four weeks, they move up at once;
     later, at that season's end.
   - the **bottom 15 %** go **down** (not from Rookie).
-- A driver may step down a tier at any time (no money back for anything).
+- Nobody moves a tier on their own: only promotion and relegation (a promotion that waits for its licence is taken as
+  soon as the licence is earned in the next season's first four weeks).
 - World's top three are the season's legends: a place in the hall of fame on the website.
 
 ## Money

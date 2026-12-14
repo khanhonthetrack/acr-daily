@@ -1367,9 +1367,12 @@
   ],
   "nextLicence": "club",
   "hasNextLicence": false,
-  "canChange": [
-   "rookie-h"
-  ]
+  "canChange": [],
+  "switchWindow": {
+   "open": false,
+   "closes": null,
+   "next": 1806364800000
+  }
  },
  "round": {
   "eventId": 1,

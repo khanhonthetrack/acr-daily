@@ -1221,7 +1221,22 @@ def management(ig, d, cr):
                                                             txt(_('%s/min') % eur((tier.get('service') or {}).get(k)), 13, 'semi', BG if here else MUTED)),
                               bg=WHITE if here else PANEL2, hov=PANEL2, p=[12, 10, 12, 10], r=2, fill=1), fill=1, pad=[0 if not crews else 8, 0, 0, 0]))
     ins = me.get('insured')
-    teamp = _panel(_head(_('team')), *tcol,
+    # my championship: Modern or Historic, switched only at the beginning of a season (the off-season week, or week 1
+    # before my first rally; the user, 14 Dec 2026)
+    sw = me.get('switchWindow') or {}
+    other = next((_champ(d, k) for k in me.get('canChange') or []), None)
+    if sw.get('open') and other:
+        switch = row(primary(tab_id(TAB, 'champ', other['key']), _('SWITCH TO THE %s') % (other.get('name') or '').upper(), sz=15, p=[16, 7, 16, 7]),
+                     sp(12), txt(_('until %s') % _when(sw.get('closes'), '%a %d %b'), 14, 'bold', MUTED), va='c', pad=[0, 8, 0, 0])
+    else:
+        switch = txt(_('Modern and Historic switch only at a season\'s beginning: the off-season week, or the first week before your '
+                       'first rally.') + (' ' + _('Next: %s.') % _when(sw['next'], '%a %d %b') if sw.get('next') else ''),
+                     14, 'medium', MUTED, wrap=True, pad=[0, 6, 0, 0])
+    champp = col(_head(_('your championship')),
+                 row(logo('champ', me.get('champ'), 240) or txt((me.get('champName') or '').upper(), 20, 'bold', WHITE), sp(fill=1),
+                     chip(SIDE.get(me.get('side'), ''), bg=PANEL2), va='c'),
+                 switch, sp(h=14))
+    teamp = _panel(champp, _head(_('team')), *tcol,
                    _head(_('crew')), row(*crews), txt(CREW_WORDS.get(me.get('crew'), ''), 14, 'medium', MUTED, wrap=True, pad=[0, 8, 0, 12]),
                    _head(_('insurance')),
                    btn(tab_id(TAB, 'insure', 'off' if ins else 'on'), _('INSURED  ·  %s A RALLY') % eur(tier.get('insurance'))
@@ -1533,8 +1548,14 @@ def click(ig, action, arg):
             cr.msg, cr.ok = _('Buy or rent a car for your championship first (GARAGE).'), False
         elif starts.isdigit():
             cr.live_signup(series, int(starts), car.get('name'))
-    elif action == 'champ':
-        cr.act('champ', {'champ': arg}, _('Done.'))
+    elif action == 'champ':                      # (Modern <-> Historic, at a season's beginning only)
+        c = _champ(d, arg)
+        if c:
+            ig.ask(_('SWITCH CHAMPIONSHIP'), [_('Race the %s this season instead?') % c.get('name', ''),
+                                              _('It is for the whole season: the next switch is at the next season\'s beginning. You need a '
+                                                'car of its class (%s): your garage keeps the ones you have.') % ', '.join(
+                                                  x['name'] for x in c.get('cars') or [])],
+                   _('SWITCH'), lambda: cr.act('champ', {'champ': arg}, _('Done: you race the %s this season.') % c.get('name', '')), safe=True)
     elif action == 'stchamp':
         m['stchamp'], m['stgrp'] = arg, None
     elif action == 'stgrp':

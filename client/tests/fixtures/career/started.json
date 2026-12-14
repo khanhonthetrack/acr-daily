@@ -1369,7 +1369,12 @@
   "hasNextLicence": false,
   "canChange": [
    "rookie-h"
-  ]
+  ],
+  "switchWindow": {
+   "open": true,
+   "closes": 1799712000000,
+   "next": null
+  }
  },
  "round": {
   "eventId": 1,

@@ -196,6 +196,22 @@ class Pages(unittest.TestCase):
         self.assertEqual(ig.app.api.posted, [('pitch', {'brands': ['halden', 'bramble', 'copperline']})])
         self.draw(ig, 'manage')
 
+    def test_modern_or_historic_switched_only_at_a_seasons_beginning(self):
+        started, settled = load('started'), load('settled')
+        self.assertEqual(started['me']['canChange'], ['rookie-h'], 'week 1, no rally started yet: open')
+        ig = Ig(started, api=Api(started))
+        node = json.dumps(self.draw(ig, 'manage'))
+        self.assertIn('career.champ:rookie-h', node)
+        ig_career.click(ig, 'champ', 'rookie-h')
+        self.assertEqual(ig.asked[0], 'SWITCH CHAMPIONSHIP')
+        self.assertIn('whole season', ig.asked[1][1])
+        ig.asked[3]()
+        self.assertEqual(ig.app.api.posted, [('champ', {'champ': 'rookie-h'})])
+        self.assertEqual(settled['me']['canChange'], [], 'a rally driven: closed until the off-season')
+        node = json.dumps(self.draw(Ig(settled), 'manage'))
+        self.assertNotIn('career.champ:', node)
+        self.assertIn('switch only at a season', node)
+
     def test_the_press_question_by_question(self):
         d = load('settled')
         pr = d['press']['open'][0]

@@ -981,6 +981,7 @@ export async function careerOverview(env, sid, now) {
   const { results: history } = await env.DB.prepare('SELECT * FROM career_seasons WHERE steam_id = ? ORDER BY season DESC LIMIT 20').bind(sid).all();
   const promo = parse(d.promo);
   const nextTier = TIERS[tierIndex(tier) + 1];
+  const switchW = await switchWindow(env, d, s, now);
   Object.assign(out, {
     started: true,
     me: { steamId: sid, champ: d.champ, champName: champOf(d.champ).name, tier, tierName: tierOf(tier).name, side: champOf(d.champ).side,
@@ -991,7 +992,8 @@ export async function careerOverview(env, sid, now) {
         licence: tierOf(champOf(promo.to).tier).licence, now: promo.until === s.index && s.week <= CAREER.claimWeeks } : null,
       licences: [...h.earned.keys()], nextLicence: nextTier ? nextTier.licence : null,
       hasNextLicence: !!nextTier && h.earned.has(nextTier.licence),
-      canChange: CHAMPS.filter((c) => c.key !== d.champ && tierIndex(c.tier) <= tierIndex(tier)).map((c) => c.key) },
+      // (Modern or Historic: switched only at the beginning of a season)
+      canChange: switchW.open ? CHAMPS.filter((c) => c.tier === tier && c.key !== d.champ).map((c) => c.key) : [], switchWindow: switchW },
     round: thisRally, calendar, standings, groups: await groupsOf(env, d.champ),
     zones: { up: p.up.length, down: p.down.length, classified: p.classified.length },
     sides: await sidesOut(env, s, d.champ, tier, leagues.get(d.champ), sid, now),
@@ -1016,6 +1018,21 @@ async function jobsOut(env, sid, wk, tier) {
   const { results: paid } = await env.DB.prepare(`SELECT ref FROM career_ledger WHERE steam_id = ? AND ref LIKE ?`).bind(sid, `job:${wk}:%`).all();
   return jobsFor(wk, tier).map((j) => ({ ...j, done: paid.some((p) => p.ref === `job:${wk}:${j.key}`) }));
 }
+/** When a driver may switch between their tier's Modern and Historic championships (the user, 14 Dec 2026: "only at the
+ *  beginning of the season"): the off-season week (for the next season), or the season's first week until they start a
+ *  rally of it. -> {open, closes (the window's end), next (when the next one opens)} */
+export async function switchWindow(env, d, s, now) {
+  const off = offSeasonOf(s);
+  const firstWeekEnd = s.starts + WEEK;
+  if (inOffSeason(s, now)) return { open: true, closes: off.closes, next: null };
+  if (now >= s.starts && now < firstWeekEnd) {
+    const started = await env.DB.prepare(`SELECT 1 AS x FROM career_results r JOIN career_rounds x ON x.event_id = r.event_id
+      WHERE r.steam_id = ? AND x.season = ? AND x.kind = 'round'`).bind(d.steam_id, s.index).first();
+    if (!started) return { open: true, closes: firstWeekEnd, next: null };
+  }
+  return { open: false, closes: null, next: off.opens > now ? off.opens : null };
+}
+
 /** A works team's car for a championship: the first of its make that races there. */
 export const worksCarOf = (teamKey, champ) => {
   const t = teamOf(teamKey);
@@ -1137,14 +1154,26 @@ export async function careerApi(req, env, path, url, me, sameOrigin, now, { json
     env.DB.prepare('DELETE FROM league_members WHERE steam_id = ? AND league_id IN (SELECT value FROM json_each(?))').bind(sid, JSON.stringify([...leagues.values()]))]);
     return json(await careerOverview(env, sid, now));
   }
-  if (path === '/api/career/champ') {                    // the other side of the tier, a lower tier, or a promotion waiting
+  if (path === '/api/career/champ') {                    // the other side of my tier at a season's start, or a promotion waiting
+    // (one championship a whole season: Modern or Historic is switched only at the beginning of a season, the
+    // off-season week or the first week before a rally is started; no stepping down a tier: only promotion and
+    // relegation. The user, 14 Dec 2026: "pick and commit to one - just to make it simple ... only at the beginning of
+    // the season")
     const to = String(b.champ || '');
     const c = champOf(to);
     if (!c || to === d.champ) return err('which championship?');
     const pr = parse(d.promo);
     const claim = pr && pr.to === to && pr.until === s.index && s.week <= CAREER.claimWeeks
       && (await licenceHoldings(env, sid)).earned.has(tierOf(c.tier).licence);
-    if (tierIndex(c.tier) > tierIndex(tier) && !claim) return err('a higher tier is earned: the top 20 % go up at the season\'s end, with its licence', 403);
+    if (!claim) {
+      if (c.tier !== tier) return err('a tier changes only by promotion (the top 20 % of a group, with the next licence) or relegation', 403);
+      const w = await switchWindow(env, d, s, now);
+      if (!w.open) {
+        return err(`you race in the ${champOf(d.champ).name} all season: Modern and Historic switch only at the beginning of a season `
+          + '(the off-season week, or the first week before your first rally)', 403);
+      }
+      if (await teamContract(env, sid)) return err('a team runs your cars: release its contract first', 409);
+    }
     const leagues = await careerLeagues(env, now);
     await env.DB.batch([
       env.DB.prepare('UPDATE career_drivers SET champ = ?, promo = CASE WHEN ? THEN NULL ELSE promo END, updated = ? WHERE steam_id = ?')
