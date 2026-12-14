@@ -781,7 +781,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     const sids = [...new Set(evs.filter((ev) => ev.season_id && ev.league_kind === 'league').map((ev) => ev.season_id))];
     const budgeted = new Map(sids.length ? (await env.DB.prepare(`SELECT * FROM league_seasons WHERE budget IS NOT NULL AND id IN
       (SELECT value FROM json_each(?))`).bind(JSON.stringify(sids)).all()).results.map((s) => [s.id, { season: s, budget: budgetOf(s) }]) : []);
-    // CAREER's rounds and sanctioned events (src/careerhooks.js): the money to spend, the career car and its damage
+    // CAREER's rounds and side events (src/careerhooks.js): the money to spend, the career car and its damage
     const careerOf = await careerForEvents(env, me.steam_id, evs, mine, now);
     for (const ev of evs) {
       const entry = mine.find((x) => x.event_id === ev.id);
@@ -1679,7 +1679,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
       const r = await addMember(env, l.id, me.steam_id, now);
       if (!r.ok) return r;
     }
-    // a CAREER round, or a sanctioned event in a career car (src/careerhooks.js): the entry, crew, insurance and rent
+    // a CAREER round or side event (src/careerhooks.js): the entry, crew, insurance and rent
     // paid from the driver's money (a team's budget first), or no start (no entry made: budget, as a team's)
     const cs = await careerStart(env, ev, me.steam_id, car, now);
     if (cs && cs.refuse) return json({ status: 'dnf', reason: cs.refuse, budget: true });

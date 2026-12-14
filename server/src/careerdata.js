@@ -13,19 +13,32 @@ import { CARS, carByName } from './cars.js';
 import { RALLY_WEATHER } from './conditions.js';
 
 const DAY = 86400000;
+// ROAD TO PRO (the user, 14 Dec 2026): "Make it 12 weeks a season (last week is a special week event to get money as
+// usual, and the delegation/relegation happens)"; then "It's 1-12 and 13 is free. So 1-2, 4-5, 7-8, 10-11 and 12. Only
+// performance from best 4 out of 5 events is counted"; "Season starts from first tuesday of 2027". A season is 13 weeks:
+// twelve of racing and the off-season (week 13: no event, the next season's showroom batch, its media day and sponsor
+// pitches). 4 x 13 weeks = 364 days, so every season starts on a Tuesday.
 export const CAREER = {
-  epoch: Date.UTC(2026, 11, 7),       // Monday 7 December 2026, 00:00 UTC: Winter 2027 starts (env CAREER_EPOCH)
+  epoch: Date.UTC(2027, 0, 5),        // Tuesday 5 January 2027, 00:00 UTC: Winter 2027 starts (env CAREER_EPOCH)
   weeks: 13, seasonDays: 91,
+  racingWeeks: 12, offWeek: 13,       // week 13: the off-season
   rallies: 5,                         // a season's championship rallies (the last: the Season Finale)
-  rallyWeeks: [1, 4, 7, 10, 12],      // the week each opens (on its Monday), open two weeks: weeks 3, 6 and 9 are off
-  rallyDays: 14,
-  startMoney: 35000,
+  rallyWeeks: [1, 4, 7, 10, 12],      // the week each opens (on its Tuesday): weeks 3, 6 and 9 are the side events'
+  rallyDays: [14, 14, 14, 14, 7],     // how long each is open: the Finale only its week
+  startMoney: 25000,                  // a new Mini (14,000) and about four rallies' running costs (docs/career.md)
   minRounds: 3,                       // rallies started in a season to be classified for promotion / relegation
-  up: 0.2, down: 0.15,                // the top 20 % go up, the bottom 15 % down
+  best: 4,                            // the best 4 of the 5 count
+  up: 0.2, down: 0.15,                // the top 20 % of a group go up, the bottom 15 % down
   claimWeeks: 4,                      // a promotion waiting for its licence: taken at once in a season's first 4 weeks
-  // the world championship's: the top ten score, the Power Stage (each tier's last stage) 5-4-3-2-1; every rally counts
+  // the world championship's: the top ten score, the Power Stage (each tier's last stage) 5-4-3-2-1
   points: { table: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1], finisher: 0 }, power: [5, 4, 3, 2, 1],
+  // the Season Finale: one day (about half a tier's stages), its entry x1.5, its prize money x2, its points x1.5
+  finale: { entry: 1.5, purse: 2, points: 1.5 },
 };
+/** The Finale's points: the table and the Power Stage's x1.5, rounded (38-27-23-18-15-12-9-6-3-2; 8-6-5-3-2). */
+export const FINALE_POINTS = { table: CAREER.points.table.map((x) => Math.round(x * CAREER.finale.points)), finisher: 0 };
+export const FINALE_POWER = CAREER.power.map((x) => Math.round(x * CAREER.finale.points));
+export const isFinale = (no) => no === CAREER.rallies;
 export const QUARTERS = ['Winter', 'Spring', 'Summer', 'Autumn'];
 
 /** The season `index` (0 = Winter 2027): {index, quarter (0-3), year, name, starts, ends}. */
@@ -43,11 +56,17 @@ export function seasonAt(t, epoch = CAREER.epoch) {
 }
 /** A week's index since the epoch (the jobs' key). */
 export const weekIndex = (t, epoch = CAREER.epoch) => Math.floor((t - epoch) / (7 * DAY));
-/** A season's rally `no` (1-5): when it opens and closes. */
+/** A season's rally `no` (1-5): when it opens and closes (the Finale before the off-season). */
 export function rallyWindow(s, no) {
   const opens = s.starts + (CAREER.rallyWeeks[no - 1] - 1) * 7 * DAY;
-  return { opens, closes: Math.min(s.ends, opens + CAREER.rallyDays * DAY) };
+  return { opens, closes: Math.min(s.starts + CAREER.racingWeeks * 7 * DAY, opens + CAREER.rallyDays[no - 1] * DAY) };
 }
+/** The off-season of season s: week 13, from the Finale's close to the next season. */
+export const offSeasonOf = (s) => ({ opens: s.starts + (CAREER.offWeek - 1) * 7 * DAY, closes: s.ends });
+/** Is time t in season s's off-season? */
+export const inOffSeason = (s, t) => t >= offSeasonOf(s).opens && t < s.ends;
+/** The season deals are made for at time t: in the off-season, the next one (its sponsors, teams and showroom batch). */
+export const dealSeason = (s, t) => (inOffSeason(s, t) ? s.index + 1 : s.index);
 /** The rally open at time t in season s (its no), or null (an off-week). */
 export const rallyAt = (s, t) => {
   for (let no = 1; no <= CAREER.rallies; no++) { const w = rallyWindow(s, no); if (t >= w.opens && t < w.closes) return no; }
@@ -72,13 +91,13 @@ export const SIDES = {
     about: 'Two short stages in front of the crowds: an appearance fee that grows with your reputation, and the fans\' prize for the three fastest career drivers.',
     pay: { appearance: 400, perRep: 10, appearanceMax: 1500, crowd: [1200, 700, 400] }, rep: 4 },
   sponsor: { name: 'Sponsor Day', stages: 3, where: 'any',
-    about: 'A sponsor\'s guest day: finish it for its fee, and that sponsor offers you a contract this season, whatever your reputation.',
+    about: 'A sponsor\'s guest day: finish it for its fee, and your next pitch to that sponsor gets 15 points more.',
     pay: { appearance: 500 }, rep: 3 },
   friendly: { name: 'Weekend Friendly', stages: 4, where: 'next', live: true,
     about: 'A live friendly, one car at a time, on Saturday and again on Sunday: register for one of the two. Prize money for the career drivers, no points.',
     pay: { startMoney: 400, purse: 4000, split: [40, 25, 15, 10, 6, 4] }, rep: 4,
-    // (its two slots: day of the week (0 Monday), hour UTC; registration from the week's Monday)
-    slots: [{ key: 'sat', name: 'Saturday', day: 5, hour: 18 }, { key: 'sun', name: 'Sunday', day: 6, hour: 14 }],
+    // (its two slots: the day from the week's start (0: its Tuesday), hour UTC; registration from the week's start)
+    slots: [{ key: 'sat', name: 'Saturday', day: 4, hour: 18 }, { key: 'sun', name: 'Sunday', day: 5, hour: 14 }],
     timing: { firstMin: 3, turnS: 30, gapS: 30, breakMin: 3, maxDrivers: 40 } },
 };
 export const SIDE_KINDS = ['test', 'fanshow', 'sponsor'];
@@ -144,11 +163,11 @@ export const CAREER_RULES = { penalty: 'realistic', respawn: false, damage: true
 // days 1 and 2, Continental and day 3's first loop, World all of it); licence: the one needed to race in the tier
 // (Rookie's to start a career: bronze or better on all its tests, the user, 7 Dec 2026)
 export const TIERS = [
-  { id: 'rookie', name: 'Rookie', m: 1, licence: 'rookie', stages: 8, rules: CAREER_RULES },
-  { id: 'club', name: 'Club', m: 2, licence: 'club', stages: 12, rules: CAREER_RULES },
-  { id: 'national', name: 'National', m: 4, licence: 'national', stages: 16, rules: CAREER_RULES },
-  { id: 'continental', name: 'Continental', m: 8, licence: 'continental', stages: 18, rules: CAREER_RULES },
-  { id: 'world', name: 'World', m: 16, licence: 'world', stages: 20, rules: CAREER_RULES },
+  { id: 'rookie', name: 'Rookie', m: 1, licence: 'rookie', stages: 8, finaleStages: 4, rules: CAREER_RULES },
+  { id: 'club', name: 'Club', m: 2, licence: 'club', stages: 12, finaleStages: 6, rules: CAREER_RULES },
+  { id: 'national', name: 'National', m: 4, licence: 'national', stages: 16, finaleStages: 8, rules: CAREER_RULES },
+  { id: 'continental', name: 'Continental', m: 8, licence: 'continental', stages: 18, finaleStages: 8, rules: CAREER_RULES },
+  { id: 'world', name: 'World', m: 16, licence: 'world', stages: 20, finaleStages: 8, rules: CAREER_RULES },
 ];
 export const tierOf = (id) => TIERS.find((t) => t.id === id) || null;
 export const tierIndex = (id) => TIERS.findIndex((t) => t.id === id);
@@ -244,16 +263,22 @@ export function routeLoops(k) {
   }
   return loops;
 }
-/** A tier's stages of the route (from SS1). */
-export const stagesOfTier = (tierId) => (tierOf(tierId) || TIERS[0]).stages;
-/** A sanctioned event's fewest stages for a tier (half its championship's: a community event has 16 at most). */
-export const sanctionMin = (tierId) => Math.ceil(stagesOfTier(tierId) / 2);
+/** A tier's stages of the route (from SS1); of the Finale's, with inale. */
+export const stagesOfTier = (tierId, finale = false) => (tierOf(tierId) || TIERS[0])[finale ? 'finaleStages' : 'stages'];
+// The Season Finale's route (the user, 14 Dec 2026: the last week a special event): one day, a loop of 4 roads driven
+// twice, a Service Park before each pass (8 stages: an event's most in a day); each tier drives SS1 to its finaleStages
+// (Rookie the first loop, Club 6, National and up all 8).
+export const FINALE_LOOP = 4;
+/** The Finale's 8 slots: [{day: 1, loop: 0, pass, at, service, time}]. */
+export function finaleSlots() {
+  return slotsOf(2 * FINALE_LOOP, 1).map((x, k) => ({ ...x, day: 1, loop: 0, pass: k < FINALE_LOOP ? 1 : 2, at: k % FINALE_LOOP }));
+}
 
 // ------------------------------------------------------------------ money
 
 // (a rally: the tier's share of a 20-stage route, a few hundred km at World; the numbers × M, the tier's)
 export const ECON = {
-  entry: 1200, finaleEntry: 1.5, startMoney: 1000, purse: 15000, finalePurse: 1.5,
+  entry: 1200, finaleEntry: CAREER.finale.entry, startMoney: 1000, purse: 15000, finalePurse: CAREER.finale.purse,
   split: [25, 18, 15, 12, 10, 8, 6, 4, 2],           // % of the purse, P1 to P9
   fieldBase: 0.4, fieldPer: 0.06,                    // a purse × (0.4 + 0.06 a finisher), at most × 1
   recovery: 500,                                      // a DNF
@@ -278,7 +303,8 @@ export const partWeight = (part) => {
 };
 
 export const PRICES = {
-  MiniCooperS1275: 14000, AlfaRomeoGTA1300: 16000, LanciaFulviaHF: 18000, Peugeot208Rally4: 26000,
+  // (the 208 Rally4, Modern Rookie's only car: 20,000, so a Modern start keeps 5,000 of the 25,000; it was 26,000)
+  MiniCooperS1275: 14000, AlfaRomeoGTA1300: 16000, LanciaFulviaHF: 18000, Peugeot208Rally4: 20000,
   Fiat124Abarth: 34000, AlpineA110: 38000, Peugeot306IIMaxiKitCar: 52000,
   Fiat131Abarth: 62000, LanciaStratosHF: 78000, AudiQuattroGr4: 84000,
   VWPoloGTIR5: 95000, HyundaiI20NRally2: 110000, SkodaFabiaRSRally2: 115000,
@@ -346,7 +372,7 @@ export const AUCTION = {
   opens: 0.5,                       // bids open at half the estimate's low end
   reserveMax: 2,                    // a seller's reserve: up to twice the estimate's high end
   listings: 3,                      // a driver's lots open at once
-  lots: 2,                          // the house's lots each week, a tier
+  lots: 3,                          // the house's lots each week, a tier (the only AI seller: no AI bidders)
 };
 const r100 = (x) => Math.max(0, Math.round(x / 100) * 100);
 /** What a car is worth on the market: its new price, less its age (8 % off the dealer's lot, 2.5 % a rally, 40 % of
@@ -382,11 +408,16 @@ export function houseLots(wk, tierId) {
     const condition = wreck
       ? { Engine: life(5, 45), GearBox: life(15, 60), Radiator: life(10, 70) }
       : { Engine: life(60, 97), GearBox: life(65, 98), Radiator: life(80, 100) };
+    // (who the house had it from, its story on the lot: HOUSE_STORIES)
+    const persona = works ? 'works' : wreck ? (rand() < 0.5 ? 'barn' : 'writeoff') : 'privateer';
     out.push({ car, condition, km: life(150, 2500), rounds: life(2, 14), origin: works ? 'works' : 'house', batchBack: 1 + Math.floor(rand() * 3),
-      hours: AUCTION.hours[1 + Math.floor(rand() * 2)] });
+      hours: AUCTION.hours[1 + Math.floor(rand() * 2)], persona });
   }
   return out;
 }
+
+/** The house's lots' stories (the only AI seller, the user, 14 Dec 2026: "some AI offers + human-made offers"). */
+export const HOUSE_STORIES = { barn: 'a barn find', writeoff: 'an insurance write-off', works: 'ex-works', privateer: 'a retired privateer\'s' };
 
 // ------------------------------------------------------------------ sponsors
 
@@ -407,6 +438,11 @@ export const SPONSORS = [
   { key: 'riviera', name: 'Riviera Motors', color: '#D62246', obj: 'tarmac5', goal: { kind: 'count', n: 2 }, retainer: 625, bonus: 1750, goalBonus: 3000, tier: 0, rep: 5 },
   { key: 'northwind', name: 'Northwind Air', color: '#5FA8D3', obj: 'rival', goal: { kind: 'count', n: 3 }, retainer: 625, bonus: 2000, goalBonus: 3500, tier: 1, rep: 15 },
 ];
+// the image trait each brand looks for (interviews: src/careerpress.js)
+const WANTS = { kestrel: 'showman', copperline: 'showman', riviera: 'showman', northwind: 'showman', halden: 'professional',
+  atlas: 'professional', ferrovia: 'professional', marlow: 'professional', granite: 'professional', bramble: 'fans',
+  nordlys: 'fans', pinewood: 'fans', vireo: 'fans' };
+for (const s of SPONSORS) s.wants = WANTS[s.key];
 export const OBJECTIVES = {
   top5: 'Finish in the top 5', clean80: 'Finish with no part under 80 %', loose3: 'Top 3 on snow or gravel',
   finish: 'Finish the rally', stageWins: 'Win stages (each, 3 at most)', better: 'Beat your last result',
@@ -471,15 +507,131 @@ export function seeded(seed) {
 }
 const shuffle = (a, rand) => { const x = [...a]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; };
 
-/** The sponsors offering a driver a contract this season (block 0: weeks 1-6, 1: from week 7): 3 of those whose tier
- *  and reputation they reach, but the ones in `skip` (signed or declined). */
-export function sponsorOffers(sid, seasonIndex, tierId, rep, block = 0, skip = []) {
-  const ti = tierIndex(tierId);
-  const can = SPONSORS.filter((s) => s.tier <= ti && s.rep <= rep && !skip.includes(s.key));
-  return shuffle(can, seeded(`${sid}:${seasonIndex}:${block}`)).slice(0, 3).map((s) => s.key);
+/** A sponsor's terms for a tier: {retainer, bonus, goalBonus} in €; the retainer x0.8 to x1.2 by the image's fit (0-100,
+ *  null: x1). */
+export function sponsorTerms(s, tierId, fit = null) {
+  const f = fit == null ? 1 : MARKET.payLow + (MARKET.payHigh - MARKET.payLow) * Math.max(0, Math.min(100, fit)) / 100;
+  return { retainer: Math.round(s.retainer * M(tierId) * f / 5) * 5, bonus: s.bonus * M(tierId), goalBonus: s.goalBonus * M(tierId) };
 }
-/** A sponsor's terms for a tier: {retainer, bonus, goalBonus} in €. */
-export const sponsorTerms = (s, tierId) => ({ retainer: s.retainer * M(tierId), bonus: s.bonus * M(tierId), goalBonus: s.goalBonus * M(tierId) });
+
+// The sponsor market (the user, 14 Dec 2026: "Design how you attract sponsors. Is everyone given a sponsor? Do you have to
+// fight for it with other drivers online?", then their pick: a backer for everyone, the brands' seats fought for). Every
+// driver has a backer (no slot, no objective). The brands have a few seats in each championship group; in a pitch
+// window drivers pitch to up to 3 of them, in their order; at the close each brand takes the best pitches for its free
+// seats (results, reputation, the image it wants), as a stable match (src/careermarket.js). Two windows a season: the
+// off-season (week 13, for the whole next season) and week 6 (the seats still free, for the rest of the season).
+export const BACKER = { retainer: 300 };              // € x M each championship rally started
+export const MARKET = {
+  seats: { rookie: 2, club: 3, national: 3, continental: 4, world: 4 },   // each brand's seats in a group
+  pitches: 3,                                        // brands a driver pitches to in a window
+  weights: { results: 0.4, rep: 0.3, fit: 0.3 },     // a pitch's score (0-100)
+  sponsorDay: 15,                                    // a Sponsor Day finished this season: its host's pitch +15
+  midWeek: 6,                                        // the mid-season window's week (closes as week 7 starts)
+  payLow: 0.8, payHigh: 1.2,                         // the retainer by the image's fit
+  dropMisses: 3, dropFit: 30,                        // a warning, then the contract ends: its objective missed 3 rallies running, or its trait under 30
+};
+/** The pitch window open at t: {season (the contracts'), win (0: pre-season, 1: mid-season), opens, closes} or null. The
+ *  first season's pre-season window is open from the career's start (epoch - 13 weeks) to its first day. */
+export function pitchWindow(t, epoch = CAREER.epoch) {
+  if (t < epoch) return { season: 0, win: 0, opens: epoch - CAREER.seasonDays * DAY, closes: epoch };
+  const s = seasonAt(t, epoch);
+  const off = offSeasonOf(s);
+  if (t >= off.opens && t < off.closes) return { season: s.index + 1, win: 0, opens: off.opens, closes: off.closes };
+  const mo = s.starts + (MARKET.midWeek - 1) * 7 * DAY;
+  if (t >= mo && t < mo + 7 * DAY) return { season: s.index, win: 1, opens: mo, closes: mo + 7 * DAY };
+  return null;
+}
+/** The next pitch window after t (for the calendar and the app's "opens in"). */
+export function nextPitchWindow(t, epoch = CAREER.epoch) {
+  for (let d = 0; d < 120; d++) { const w = pitchWindow(t + d * DAY, epoch); if (w) return w; }
+  return null;
+}
+/** A pitch's score (0-100): results (100 the top of a group, 0 its last; 50 with none), reputation (to 100), the image's
+ *  fit; a Sponsor Day's bonus. */
+export function pitchScore({ pos = null, field = 0, rep = 0, fit = 50, sponsorDay = false }) {
+  const results = pos != null && field > 1 ? 100 * (1 - (pos - 1) / (field - 1)) : pos != null ? 100 : 50;
+  const w = MARKET.weights;
+  return Math.round(w.results * results + w.rep * Math.min(100, Math.max(0, rep)) + w.fit * fit + (sponsorDay ? MARKET.sponsorDay : 0));
+}
+/** Seats a brand has in a group. */
+export const seatsOf = (tierId) => MARKET.seats[tierId] || 2;
+/** The brands a tier's drivers may pitch to (their tier's and below), reputation aside. */
+export const brandsOfTier = (tierId) => SPONSORS.filter((s) => s.tier <= tierIndex(tierId));
+/** The stable match of a group's pitches: pitches [{sid, brand, pref (1 first), score}], seats Map brand -> free seats,
+ *  slots Map sid -> free sponsor slots. Drivers ask in their order; each brand keeps its best pitches for its seats,
+ *  turning the rest away (they ask their next); repeated for a driver's further slots. -> [{sid, brand, score}] */
+export function matchPitches(pitches, seats, slots) {
+  const won = [];
+  const left = new Map([...seats]);
+  let todo = pitches.filter((p) => (slots.get(p.sid) || 0) > 0);
+  const slotsLeft = new Map([...slots]);
+  for (let round = 0; round < 3 && todo.length; round++) {
+    const prefs = new Map();
+    for (const p of [...todo].sort((a, b) => a.pref - b.pref)) {
+      if (!prefs.has(p.sid)) prefs.set(p.sid, []);
+      prefs.get(p.sid).push(p);
+    }
+    const next = new Map([...prefs.keys()].map((s) => [s, 0]));
+    const held = new Map();                          // brand -> [pitch]
+    let free = [...prefs.keys()];
+    while (free.length) {
+      const sid = free.shift();
+      const list = prefs.get(sid), i = next.get(sid);
+      if (i >= list.length) continue;
+      next.set(sid, i + 1);
+      const p = list[i], cap = left.get(p.brand) || 0;
+      if (!cap) { free.push(sid); continue; }
+      const h = [...(held.get(p.brand) || []), p].sort((a, b) => b.score - a.score || a.pref - b.pref || (a.sid < b.sid ? -1 : 1));
+      held.set(p.brand, h.slice(0, cap));
+      for (const out of h.slice(cap)) free.push(out.sid);
+    }
+    const got = [...held.values()].flat();
+    for (const p of got) {
+      won.push({ sid: p.sid, brand: p.brand, score: p.score });
+      left.set(p.brand, (left.get(p.brand) || 0) - 1);
+      slotsLeft.set(p.sid, (slotsLeft.get(p.sid) || 0) - 1);
+    }
+    const gotKey = new Set(got.map((p) => `${p.sid}:${p.brand}`));
+    todo = todo.filter((p) => !gotKey.has(`${p.sid}:${p.brand}`) && (slotsLeft.get(p.sid) || 0) > 0
+      && !won.some((w) => w.sid === p.sid && w.brand === p.brand));
+    if (!got.length) break;
+  }
+  return won;
+}
+
+// ------------------------------------------------------------------ image and interviews
+
+// The user, 14 Dec 2026: "design that how you answer in interviews (multiple choice questions) affect the sponsors,
+// similar as in F1"; then: after each championship rally and a pre-season media day, the answers public quotes. Three
+// traits, 0-100, from 50; each answer moves one or two (src/careerpress.js QUESTIONS); a week drifts each back toward 50 by 1.
+export const TRAITS = ['showman', 'professional', 'fans'];
+export const TRAIT_NAMES = { showman: 'Showman', professional: 'Professional', fans: 'Fan favourite' };
+export const IMAGE = { start: 50, min: 0, max: 100, drift: 1, noComment: { fans: -2 } };
+/** A driver's image from their row: {showman, professional, fans}. */
+export const imageOf = (d) => Object.fromEntries(TRAITS.map((k) => [k, d && typeof d[k] === 'number' ? d[k] : IMAGE.start]));
+/** A brand's fit with an image (the trait it wants). */
+export const fitOf = (sponsor, image) => (sponsor && sponsor.wants ? image[sponsor.wants] : IMAGE.start);
+/** An image moved by an answer's effects ({trait: +n}), each trait kept 0-100. */
+export const moveImage = (image, fx) => Object.fromEntries(TRAITS.map((k) => [k, Math.max(IMAGE.min, Math.min(IMAGE.max, image[k] + (fx && fx[k] || 0)))]));
+
+// ------------------------------------------------------------------ groups
+
+// The user, 14 Dec 2026: "Figure out a way to distribute people." A championship of more than 30 drivers is split into
+// groups of 20 to 30, dealt at each season's start by driver rating (the strongest to each group in turn, back and
+// forth), so every group's field is as strong as the others; a driver joining mid-season goes into the smallest. Every
+// group drives the same rallies on the same roads; points, prize money, promotion and sponsor seats are a group's.
+export const GROUPS = { max: 30 };
+export const groupsFor = (n) => Math.max(1, Math.ceil(n / GROUPS.max));
+export const groupName = (g) => String.fromCharCode(64 + Math.max(1, g || 1));   // 1 -> A
+/** sids strongest first -> Map sid -> group (1..n), dealt back and forth. */
+export function dealGroups(sids, n = groupsFor(sids.length)) {
+  const out = new Map();
+  sids.forEach((sid, i) => {
+    const lap = Math.floor(i / n), k = i % n;
+    out.set(sid, (lap % 2 ? n - 1 - k : k) + 1);
+  });
+  return out;
+}
 
 // ------------------------------------------------------------------ teams
 
@@ -541,7 +693,7 @@ export const JOBS = [
   { key: 'licGold', name: 'Earn a licence gold', pay: 400 },
   { key: 'remix', name: 'Finish a REMIX', pay: 250 },
   { key: 'codriver', name: 'Finish a CODRIVER run', pay: 300 },
-  { key: 'sanctioned', name: 'Finish a sanctioned event', pay: 500 },
+  { key: 'press', name: 'Answer the press', pay: 250 },
 ];
 /** This week's three jobs for a tier (the same for everyone in it). */
 export const jobsFor = (week, tierId) => shuffle(JOBS, seeded(`jobs:${week}:${tierId}`)).slice(0, 3)

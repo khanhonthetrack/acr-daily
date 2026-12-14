@@ -598,10 +598,11 @@ export function groupStandings(ev, entries, times, now, penalties, classes, divi
  *  events finished. -> [{steamId, name, country, rank, points, wins, finished, cells: {eventId: {pos, pts, power,
  *  dropped, dnf, dsq, running}}}] */
 export function seasonStandings(season, events) {
-  const table = season.points.table, power = season.power || [];
   const run = events.filter((e) => e.status !== 'upcoming');
   const t = new Map();
   for (const ev of run) {
+    // (an event may score its own table: CAREER's Season Finale, x1.5)
+    const table = (ev.points || season.points).table, power = ev.power || season.power || [];
     const last = ev.stages[ev.stages.length - 1] || [];
     for (const r of ev.rows) {
       if (!t.has(r.steamId)) t.set(r.steamId, { steamId: r.steamId, name: r.name, country: r.country, points: 0, wins: 0, finished: 0, cells: {} });
@@ -618,7 +619,8 @@ export function seasonStandings(season, events) {
       }
     }
   }
-  const k = season.drop || 0;
+  // (drop: the worst k; best: only the best n count, the rest dropped once more than n have run)
+  const k = season.best ? Math.max(0, run.length - season.best) : (season.drop || 0);
   for (const p of t.values()) {
     const scores = run.map((ev) => ({ id: ev.id, pts: (p.cells[ev.id] || {}).pts || 0 }));
     const dropped = k > 0 && run.length > k ? [...scores].sort((a, b) => a.pts - b.pts).slice(0, k).map((s) => s.id) : [];

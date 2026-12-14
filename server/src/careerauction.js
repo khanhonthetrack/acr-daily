@@ -9,8 +9,9 @@
 // teams' cars when their contracts end. src/career.js has the API's routes and the cron.
 
 import { CARS } from './cars.js';
-import { AUCTION, carTier, champsOfCar, estimateOf, guidePrice, houseLots, increment, MAKES, repairQuote, runOf, seasonAt,
-  seasonByIndex, TIERS } from './careerdata.js';
+import { AUCTION, carTier, champsOfCar, estimateOf, guidePrice, HOUSE_STORIES, houseLots, increment, MAKES, repairQuote, runOf, seasonAt,
+  seasonByIndex, tierOf, TIERS } from './careerdata.js';
+import { licencesEarned } from './licences.js';
 import { carName, chargeStmts, epochOf, eur, newsStmt, payStmt, tierOfChamp } from './careerhooks.js';
 
 export const HOUSE = 'house';
@@ -79,8 +80,8 @@ export async function houseWeek(env, wk, now) {
         { starts: 0, wins: 0, podiums: 0 });
       stmts.push(env.DB.prepare(`INSERT INTO career_cars (steam_id, car, source, paid, condition, km, rounds, bought, batch, origin)
         VALUES (?, ?, 'house', 0, ?, ?, ?, ?, ?, ?)`).bind(HOUSE, lot.car, JSON.stringify(lot.condition), lot.km, lot.rounds, now, batch, lot.origin),
-      env.DB.prepare(`INSERT INTO career_auctions (car_id, seller, lo, hi, start, reserve, closes, state, bids, created)
-        VALUES (last_insert_rowid(), ?, ?, ?, ?, 0, ?, 'open', 0, ?)`).bind(HOUSE, v.lo, v.hi, v.start, now + lot.hours * HOUR, now),
+      env.DB.prepare(`INSERT INTO career_auctions (car_id, seller, lo, hi, start, reserve, closes, state, bids, created, note)
+        VALUES (last_insert_rowid(), ?, ?, ?, ?, 0, ?, 'open', 0, ?, ?)`).bind(HOUSE, v.lo, v.hi, v.start, now + lot.hours * HOUR, now, lot.persona || null),
       env.DB.prepare(`UPDATE career_cars SET listed = last_insert_rowid()
         WHERE id = (SELECT car_id FROM career_auctions WHERE id = last_insert_rowid())`));
       n++;
@@ -152,6 +153,12 @@ export async function placeBid(env, d, b, now) {
   if (!a) return { error: 'no such lot', status: 404 };
   if (a.state !== 'open' || a.closes <= now) return { error: 'this lot has closed', status: 409 };
   if (a.seller === sid) return { error: 'your own car: you can\'t bid on it', status: 409 };
+  // (a tier's licence buys its cars: ROAD TO PRO, the user, 14 Dec 2026)
+  const lotCar = await env.DB.prepare('SELECT car FROM career_cars WHERE id = ?').bind(a.car_id).first();
+  const need = lotCar ? (tierOf(carTier(lotCar.car)) || TIERS[0]).licence : null;
+  if (need && !(await licencesEarned(env, [sid])).get(sid).has(need)) {
+    return { error: `this car needs the ${tierOf(need).name} licence (CAREER > LICENCES)`, status: 403 };
+  }
   const amount = Math.round(+b.amount);
   const least = a.top == null ? a.start : a.top + increment(a.top);
   if (!(amount >= least)) return { error: `the least bid now is ${eur(least)}`, status: 409 };
@@ -241,7 +248,8 @@ export async function auctionOut(env, d, now) {
       story: stories.get(a.car_id), lo: a.lo, hi: a.hi, start: a.start, top: a.top, bids: a.bids,
       next: a.top == null ? a.start : a.top + increment(a.top), reserveMet: a.top != null && a.top >= a.reserve,
       reserve: mine ? a.reserve : undefined, closes: a.closes, seller: a.seller === HOUSE ? null : a.seller_name || 'Driver',
-      house: a.seller === HOUSE, mine, leading: !!sid && a.top_sid === sid, tier: carTier(a.car), champs: champsOfCar(a.car),
+      house: a.seller === HOUSE, story: a.seller === HOUSE && a.note ? HOUSE_STORIES[a.note] || null : null,
+      mine, leading: !!sid && a.top_sid === sid, tier: carTier(a.car), champs: champsOfCar(a.car),
       bill: repairQuote(condition, null, tier, d ? d.crew : 'privateer', d ? !!d.insured : false).total };
   };
   const lots = open.map(lot);

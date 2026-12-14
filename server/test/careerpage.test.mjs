@@ -31,7 +31,16 @@ test('the page: the ladder, the season\'s five rallies, the route, the garage, t
     assert.equal(cells.filter((c) => c === 'class="c"').length, n, name);
   }
   assert.match(body, /25<\/b>/);
-  assert.match(html, /€35,000/);
+  assert.match(html, /€25,000/);
+  // ROAD TO PRO: best 4 of 5, the Finale's points, groups, the sponsor market, the press, the calendar buttons
+  assert.match(body, /The best 4 of the 5 count/);
+  assert.match(body, /38-27-23-18-15-12-9-6-3-2/);
+  assert.match(body, /split into even groups/);
+  assert.match(body, /pitch to up to 3 of them/);
+  assert.match(body, /The press/);
+  assert.doesNotMatch(body, /[Ss]anction/);
+  assert.match(html, /calendar\.google\.com\/calendar\/r\?cid=webcal%3A%2F%2Facrdaily\.com%2Fcareer%2Fcal\.ics/);
+  assert.match(html, /outlook\.live\.com\/calendar\/0\/addfromweb/);
   assert.match(body, /The auction house/);
   assert.match(body, /a run of 40/, 'the dealer\'s runs');
   assert.doesNotMatch(body, /credits/i, 'euros, never credits');

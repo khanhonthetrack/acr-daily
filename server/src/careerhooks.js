@@ -1,5 +1,5 @@
 // CAREER's money and its hooks in an event (docs/career.md): src/leaguesapi.js calls these as a career driver starts
-// a career round (or a sanctioned event), finishes a stage, retires and leaves a Service Park, and asks what the app
+// a career round (or an off week's side event), finishes a stage, retires and leaves a Service Park, and asks what the app
 // shows with each event (its budget: the money the driver has to spend, the entry, a minute of service). No import of
 // leaguesapi.js here (it imports this); src/career.js has the cron and the API.
 //
@@ -8,7 +8,7 @@
 // left of it: its terms' budget + the sum of its rows). Each row's `ref` makes it once ('entry:123').
 
 import { carByName, CARS } from './cars.js';
-import { CAREER, champOf, teamOf as teamDef, crewFee, entryFee, ECON, overdraftOf, premiumOf, rentPrice, sanctionMin, seasonAt,
+import { CAREER, champOf, teamOf as teamDef, crewFee, entryFee, ECON, isFinale, overdraftOf, premiumOf, rentPrice, seasonAt,
   serviceRate, tierOf } from './careerdata.js';
 
 export const epochOf = (env) => (env && Number(env.CAREER_EPOCH)) || CAREER.epoch;
@@ -67,7 +67,7 @@ export function chargeStmts(env, sid, season, team, costs, eventId, now) {
 export const newsStmt = (env, sid, kind, text, now, amount = null) => env.DB.prepare(
   'INSERT INTO career_news (steam_id, at, kind, text, amount) VALUES (?, ?, ?, ?, ?)').bind(sid, now, kind, text, amount);
 
-/** A career round's or sanctioned event's row (career_rounds), or null. */
+/** A career round's or side event's row (career_rounds), or null. */
 export const roundOf = (env, eventId) => env.DB.prepare('SELECT * FROM career_rounds WHERE event_id = ?').bind(eventId).first();
 
 /** What a career driver pays as SS1 starts (once a rally): [{kind, amount, ref, note}] (entry, crew, insurance, a rented car's rent).
@@ -75,7 +75,7 @@ export const roundOf = (env, eventId) => env.DB.prepare('SELECT * FROM career_ro
 export function startCosts(round, d, car, eventId) {
   if (round.kind === 'side') return [];
   const tier = round.tier;
-  const out = [{ kind: 'entry', amount: round.kind === 'round' ? entryFee(tier, round.no === CAREER.rallies) : (round.fee || 0), ref: `entry:${eventId}` }];
+  const out = [{ kind: 'entry', amount: entryFee(tier, isFinale(round.no)), ref: `entry:${eventId}` }];
   const crew = crewFee(tier, d.crew);
   if (crew) out.push({ kind: 'crew', amount: crew, ref: `crew:${eventId}`, note: d.crew });
   if (d.insured) out.push({ kind: 'insurance', amount: premiumOf(tier), ref: `insurance:${eventId}` });
@@ -83,25 +83,24 @@ export function startCosts(round, d, car, eventId) {
   return out.filter((c) => c.amount > 0);
 }
 
-/** Is this event a career event for this driver? -> {d, round, car (their active car, or null)} or null (an event like
- *  any other for them: not a career round, or a sanctioned event of another tier). */
+/** Is this event a career event? -> {d (null: no career), round, car (their active car, or null)} or null (not a career
+ *  round or side event). */
 async function careerCase(env, ev, sid) {
   const round = await roundOf(env, ev.id);
   if (!round) return null;
   const d = await driverOf(env, sid);
-  if (!d) return round.kind !== 'sanctioned' ? { d: null, round, car: null } : null;
-  if (round.kind === 'sanctioned' && tierOfChamp(d.champ) !== round.tier) return null;
+  if (!d) return { d: null, round, car: null };
   return { d, round, car: await raceCarOf(env, d) };
 }
 
-/** SS1 of a career round (or a sanctioned event) starting: the checks and the money. -> null (not a career event for
- *  this driver: nothing to do), {refuse: why} (no start), {ok: true} (paid; its result row made). car: cars.js's. */
+/** SS1 of a career round (or a side event) starting: the checks and the money. -> null (not a career event: nothing to
+ *  do), {refuse: why} (no start), {ok: true} (paid; its result row made). car: cars.js's. */
 export async function careerStart(env, ev, sid, car, now) {
   const c = await careerCase(env, ev, sid);
   if (!c) return null;
   const { d, round } = c;
   if (!d) return { refuse: 'career rallies are for career drivers: start your career on the CAREER page' };
-  if (round.kind !== 'sanctioned' && round.champ !== d.champ) {
+  if (round.champ !== d.champ) {
     return { refuse: `you race in the ${(champOf(d.champ) || {}).name || d.champ} now, not in this championship` };
   }
   if (round.kind === 'side' && round.side === 'friendly') {          // (one of the weekend's two sessions only)
@@ -111,7 +110,6 @@ export async function careerStart(env, ev, sid, car, now) {
     if (other) return { refuse: 'you drove the other session of this Weekend Friendly: one a weekend' };
   }
   if (!c.car || !car || c.car.car !== car.id) {
-    if (round.kind === 'sanctioned') return null;       // (another car: not a career start, an event like any other)
     return { refuse: c.car ? `a career round is driven in your career car: the ${carName(c.car.car)}` : 'buy or rent a car for your championship first (CAREER > GARAGE)' };
   }
   const s = seasonAt(now, epochOf(env));
@@ -228,7 +226,7 @@ export async function careerRepairs(env, ev, entry, b, nStages, now) {
 /** What the app gets with each career event of a driver: Map eventId -> {budget, career}. budget is the shape of
  *  src/teambudget.js budgetForApp (the app's own: the money to spend, the entry, a minute of service), kind 'career',
  *  in €; career: {carId, car, careerCarId, condition: {part: life} (the damage the car starts with), crew, insured,
- *  sanctioned, champ}. evs: rows of league_events; entries: the driver's league_entries rows of them. */
+ *  side, champ, no, finale}. evs: rows of league_events; entries: the driver's league_entries rows of them. */
 export async function careerForEvents(env, sid, evs, entries, now) {
   const out = new Map();
   if (!evs.length) return out;
@@ -244,8 +242,7 @@ export async function careerForEvents(env, sid, evs, entries, now) {
     (SELECT value FROM json_each(?))`).bind(sid, JSON.stringify(rounds.map((r) => r.event_id))).all();
   const inCareer = new Set(mine.map((r) => r.event_id));
   for (const round of rounds) {
-    if (round.kind !== 'sanctioned' && round.champ !== d.champ && !inCareer.has(round.event_id)) continue;
-    if (round.kind === 'sanctioned' && round.tier !== tier) continue;
+    if (round.champ !== d.champ && !inCareer.has(round.event_id)) continue;
     const ev = evs.find((e) => e.id === round.event_id);
     const entry = entries.find((e) => e && e.event_id === round.event_id) || null;
     const costs = startCosts(round, d, car, round.event_id);
@@ -255,18 +252,16 @@ export async function careerForEvents(env, sid, evs, entries, now) {
     const why = paid || entry ? null : !car ? 'buy or rent a car for your championship first (CAREER > GARAGE)'
       : !fits ? `your career car, the ${carName(car.car)}, is not one of this event's` : m.spendable < due
         ? `not enough money: the start costs ${eur(due)}, you have ${eur(Math.max(0, m.spendable))} to spend` : null;
-    // (a sanctioned event driven in another car is no career start: no refusal, the career's numbers only shown)
     const perMin = serviceRate(round.tier, d.crew);
     const left = m.spendable - (paid || entry ? 0 : due);
     out.set(round.event_id, {
       budget: { kind: 'career', team: m.team ? { id: m.team.id, name: (teamDef(m.team.key) || {}).name || m.team.key } : null, balance: m.spendable, money: m.money,
         teamLeft: m.team ? m.team.left : 0, fee: due, perMin, minutes: Math.max(0, Math.min(ECON.serviceMaxMin, Math.floor(left / perMin))),
-        paid, canEnter: round.kind === 'sanctioned' ? true : !why, why: round.kind === 'sanctioned' && !fits ? null : why },
+        paid, canEnter: !why, why },
       career: { carId: car ? car.car : null, car: car ? carName(car.car) : null, careerCarId: car ? car.id : null,
-        condition: car ? parse(car.condition, {}) : {}, crew: d.crew, insured: !!d.insured, sanctioned: round.kind === 'sanctioned',
+        condition: car ? parse(car.condition, {}) : {}, crew: d.crew, insured: !!d.insured,
         side: round.kind === 'side' ? round.side : null,
-        champ: d.champ, no: round.kind === 'round' ? round.no : null, finale: round.kind === 'round' && round.no === CAREER.rallies,
-        stagesAtLeast: sanctionMin(round.tier) },
+        champ: d.champ, no: round.kind === 'round' ? round.no : null, finale: round.kind === 'round' && isFinale(round.no) },
     });
   }
   return out;

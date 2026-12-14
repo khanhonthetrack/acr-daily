@@ -1458,7 +1458,13 @@ CREATE TABLE IF NOT EXISTS career_drivers (
   insured  INTEGER NOT NULL DEFAULT 0,
   promo    TEXT,                          -- JSON {to, until (a season's index)}: a promotion waiting for its licence
   started  INTEGER NOT NULL,
-  updated  INTEGER NOT NULL
+  updated  INTEGER NOT NULL,
+  grp      INTEGER,                       -- (0082) the group in its championship (1 = A); NULL: dealt next
+  showman  INTEGER NOT NULL DEFAULT 50,   -- (0082) the image (interviews: src/careerpress.js)
+  professional INTEGER NOT NULL DEFAULT 50,
+  fans     INTEGER NOT NULL DEFAULT 50,
+  rival    TEXT,                          -- (0082) a steam_id called out (or who called them out) this season
+  rival_season INTEGER
 );
 CREATE TABLE IF NOT EXISTS career_ledger (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -1508,7 +1514,8 @@ CREATE TABLE IF NOT EXISTS career_auctions (  -- the auction house: a car (with 
   bids     INTEGER NOT NULL DEFAULT 0,
   price    INTEGER,                       -- sold: the hammer price
   created  INTEGER NOT NULL,
-  settled  INTEGER
+  settled  INTEGER,
+  note     TEXT                           -- (0082) a house lot's story (careerdata.js HOUSE_STORIES)
 );
 CREATE INDEX IF NOT EXISTS career_auctions_open ON career_auctions (state, closes);
 CREATE INDEX IF NOT EXISTS career_auctions_top ON career_auctions (top_sid, state);
@@ -1535,8 +1542,7 @@ CREATE TABLE IF NOT EXISTS career_contracts (
 CREATE INDEX IF NOT EXISTS career_contracts_driver ON career_contracts (steam_id, season);
 CREATE TABLE IF NOT EXISTS career_rounds (
   event_id INTEGER PRIMARY KEY,           -- league_events.id
-  kind     TEXT NOT NULL,                 -- round (a championship's), sanctioned (a community event's), side (an off
-                                          -- week's: src/careersides.js)
+  kind     TEXT NOT NULL,                 -- round (a championship's), side (an off week's: src/careersides.js)
   side     TEXT,                          -- side: test, fanshow, sponsor, friendly (careerdata.js SIDES)
   season   INTEGER NOT NULL,
   tier     TEXT NOT NULL,
@@ -1574,6 +1580,7 @@ CREATE TABLE IF NOT EXISTS career_seasons (
   rounds   INTEGER,
   outcome  TEXT,                          -- up, down, stay, waiting (up, the licence missing)
   created  INTEGER NOT NULL,
+  grp      INTEGER,                       -- (0082) the group it was in
   PRIMARY KEY (season, steam_id)
 );
 CREATE TABLE IF NOT EXISTS career_news (
@@ -1589,3 +1596,30 @@ CREATE TABLE IF NOT EXISTS career_marks (     -- what the cron has done once ('m
   key TEXT PRIMARY KEY,
   at  INTEGER NOT NULL
 );
+-- ROAD TO PRO (0082): the sponsor market's pitches, the press
+CREATE TABLE IF NOT EXISTS career_pitches (     -- the sponsor market (src/careermarket.js)
+  season   INTEGER NOT NULL,                    -- the contracts' season
+  win      INTEGER NOT NULL,                    -- 0: pre-season (the off-season week), 1: mid-season (week 6)
+  steam_id TEXT NOT NULL,
+  brand    TEXT NOT NULL,                       -- careerdata.js SPONSORS key
+  pref     INTEGER NOT NULL,                    -- 1 first
+  created  INTEGER NOT NULL,
+  PRIMARY KEY (season, win, steam_id, brand)
+);
+CREATE INDEX IF NOT EXISTS career_pitches_brand ON career_pitches (season, win, brand);
+CREATE TABLE IF NOT EXISTS career_press (       -- interviews (src/careerpress.js)
+  id        INTEGER PRIMARY KEY AUTOINCREMENT,
+  steam_id  TEXT NOT NULL,
+  ref       TEXT NOT NULL,                      -- 'round:<event id>', 'media:<season>'
+  kind      TEXT NOT NULL,                      -- round, media
+  season    INTEGER NOT NULL,
+  title     TEXT NOT NULL,
+  questions TEXT NOT NULL,                      -- JSON [{id, ctx}]
+  answers   TEXT,                               -- JSON [answer index, -1: no comment]
+  opened    INTEGER NOT NULL,
+  closes    INTEGER NOT NULL,
+  done      INTEGER,
+  UNIQUE (steam_id, ref)
+);
+CREATE INDEX IF NOT EXISTS career_press_open ON career_press (done, closes);
+CREATE INDEX IF NOT EXISTS career_press_driver ON career_press (steam_id, opened);

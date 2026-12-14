@@ -133,6 +133,7 @@ import { licencesApi } from './licences.js';
 import { careerApi, careerTick } from './career.js';
 import { licencesPage } from './licencespage.js';
 import { careerPage, careerSoonPage } from './careerpage.js';
+import { careerCalendar } from './careercal.js';
 import { LICENCE_SHOTS } from './licenceshots.js';
 import { CAREER_ART } from './careerart.js';
 import { casualApi, casualPage, casualTick } from './casual.js';
@@ -1967,6 +1968,11 @@ async function route(req, env, ctx, L) {
       if (!Object.hasOwn(pics, key)) return new Response('not found', { status: 404 });
       return new Response(Uint8Array.from(atob(pics[key]), (c) => c.charCodeAt(0)),
         { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=604800' } });
+    }
+    if (path === '/career/cal.ics' || path.startsWith('/career/cal/')) {   // ROAD TO PRO's calendar feed (src/careercal.js)
+      if (!careerOn(env, Date.now())) return new Response('not found', { status: 404 });
+      const r = await careerCalendar(env, path, url, Date.now(), Number(env.CAREER_EPOCH) || undefined);
+      if (r) return r;
     }
     if (path === '/career/licences') return Response.redirect(new URL('/licences' + url.search, url).toString(), 301);
     if (path === '/career' || path === '/licences') {   // CAREER (src/careerpage.js: COMING SOON while it is closed) and

@@ -14,6 +14,7 @@ import { t, tq } from './i18n.js';
 import { rulesOut } from './career.js';
 import { CAREER, ROTATIONS, rallyAt, rallyName, rallyWindow, routeSlots, seasonAt, sideCalendar, SIDES } from './careerdata.js';
 import { epochOf } from './careerhooks.js';
+import { calendarLinks } from './careercal.js';
 
 const SHOT = { Wales: 'wales', Greece: 'greece', Alsace: 'alsace', Sweden: 'sweden', 'Monte Carlo': 'monte-carlo' };
 const TIER_C = { rookie: '#30D158', club: '#5BA8FF', national: '#BF5AF2', continental: '#FF9F0A', world: '#FFD60A' };
@@ -127,6 +128,10 @@ table.mt th{font:600 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;t
 .leg{background:#000;border:1px solid #2b2b31;padding:12px 14px}.leg .s{font:600 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.16em;color:#85858e;text-transform:uppercase}
 .leg ol{margin:8px 0 0;padding-left:22px;font-size:14px}
 .note{color:#85858e;font-size:13px}
+.cal{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
+.grps{display:flex;gap:6px;margin:8px 0}.grps button{background:#000;border:1px solid #2b2b31;color:#a1a1aa;font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;padding:7px 12px;cursor:pointer}.grps button.on{border-color:#f4f4f5;color:#f4f4f5}
+td.r.drop{color:#52525b;text-decoration:line-through}
+.quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}.qt{background:#000;border:1px solid #2b2b31;padding:14px 16px}.qt p{margin:0 0 8px;font-size:15px;line-height:1.5;color:#d4d4d8}.qt .s{font:600 12px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.14em;color:#85858e;text-transform:uppercase}.qt .s b{color:#FF4655}
 </style>`;
 
 /** The page. now: the time (the season and its rallies drawn); on: CAREER open on the server (else: "opens soon"). */
@@ -147,6 +152,7 @@ export function careerSoonPage() {
 export function careerPage(env, now = Date.now(), on = true) {
   const R = rulesOut();
   const epoch = epochOf(env);
+  const CAL = calendarLinks((env && env.SITE_URL) || 'https://acrdaily.com');
   const s = seasonAt(Math.max(now, epoch), epoch);
   const rot = ROTATIONS[s.quarter];
   const live = now >= epoch ? rallyAt(s, now) : null;
@@ -200,7 +206,7 @@ export function careerPage(env, now = Date.now(), on = true) {
     <td>${crews.map(([k]) => eur(x.service[k])).join(' / ')}</td><td>${eur(x.crew.semipro)} / ${eur(x.crew.works)}</td><td>${eur(x.insurance)}</td><td>${eur(x.overdraft)}</td></tr>`).join('');
 
   const sponsors = R.sponsors.map((x) => `<div class="sp" style="--c:${esc(x.color)}">${art(`sponsor-${x.key}`, x.name)}<b>${esc(x.name)}</b>
-    <div class="o">${esc(x.objective)}</div>
+    <div class="o">${esc(x.objective)}</div><div class="q">${esc(t('Wants: {0}', R.image.names[x.wants] || ''))}</div>
     <div class="t">${esc(x.bonus ? t('Retainer {0} a rally · bonus {1} each time', eur(x.retainer), eur(x.bonus)) : t('Retainer {0} a rally', eur(x.retainer)))}${x.goalBonus ? '<br>' + esc(t('Season goal: {0}', eur(x.goalBonus))) : ''}</div>
     <div class="q">${esc(t('From {0}', tierName[x.tier]))}${x.rep ? ' · ' + esc(t('reputation {0}', x.rep)) : ''}</div></div>`).join('');
   const terms = R.teamTerms;
@@ -218,8 +224,9 @@ export function careerPage(env, now = Date.now(), on = true) {
   <div class="chero"><div class="bg" style="background-image:url(${shot})"></div>
     <div class="txt"><div class="kick">${esc(t('Career'))} · ${esc(s.name)} · ${esc(kick)}</div>
       <h1>${esc(t('From Rookie to World'))}<span>${esc(t('Your own money · your own cars'))}</span></h1>
-      <p>${esc(t('Five rallies a season, each one route of 20 stages over three days: Rookies drive the first 8, World drivers all 20. Start in a Rookie championship with {0} of savings and the Rookie licence, buy a car from the dealer\'s numbered run or at the auction house, pay the entry and the Service Park by the minute, and keep the damage you bring home. The top of each championship goes up a tier at the season\'s end, with its licence; the bottom goes down.', eur(R.startMoney)))}</p>
-      <div class="steps"><div><b>5</b>${esc(t('Rallies a season'))}</div><div><b>20</b>${esc(t('Stages a route'))}</div><div><b>5</b>${esc(t('Tiers'))}</div><div><b>10</b>${esc(t('Championships'))}</div></div>
+      <p>${esc(t('Road to Pro: seasons of 13 weeks from Tuesday 5 January 2027, five events in each (four rallies of one 20-stage route, Rookies the first 8 stages, World all 20, and a one-day Season Finale), the best four counting. Start in Rookie with {0} of savings, a backer and the Rookie licence, buy a car from the showroom\'s numbered run or at the auction house, pay the entry and the Service Park by the minute, and keep the damage you bring home. Pitch to sponsors against the drivers of your group; your interviews shape what they think of you. The top of each group goes up a tier at the season\'s end, with its licence; the bottom goes down.', eur(R.startMoney)))}</p>
+      <div class="steps"><div><b>5</b>${esc(t('Events a season'))}</div><div><b>${R.best}</b>${esc(t('Best results count'))}</div><div><b>5</b>${esc(t('Tiers'))}</div><div><b>10</b>${esc(t('Championships'))}</div></div>
+      <div class="cal"><a class="btn small" href="${esc(CAL.google)}" target="_blank" rel="noopener">${esc(t('Add to Google Calendar'))}</a><a class="btn small" href="${esc(CAL.outlook)}" target="_blank" rel="noopener">${esc(t('Add to Outlook'))}</a><a class="btn ghost small" href="${esc(CAL.webcal)}">${esc(t('Apple Calendar'))}</a><a class="btn ghost small" href="${esc(CAL.download)}">${esc(t('Download .ics'))}</a></div>
       <p style="font-size:14px;color:#a1a1aa">${esc(t('Driven in the app: the game\'s CAREER tab.'))}${on ? '' : ' ' + esc(t('CAREER opens soon.'))}</p></div>
     <div class="mine" id="mine"><div class="k">${esc(t('Your career'))}</div><p>${esc(t('Loading…'))}</p></div></div>
 
@@ -228,9 +235,9 @@ export function careerPage(env, now = Date.now(), on = true) {
     <div class="ladder">${ladder}</div></section>
 
   <section class="sec"><h2>${esc(t('This season'))} · ${esc(s.name)}</h2>
-    <p class="lead">${esc(t('Five rallies, each open for two weeks, the same stages for every championship, hidden until you drive them. The fifth is the Season Finale: double the prize money. The order turns with the seasons.'))}</p>
+    <p class="lead">${esc(t('Weeks 1-2, 4-5, 7-8 and 10-11: a rally each, open two weeks, the same stages for every championship, hidden until you drive them. Week 12: the Season Finale, one day, open one week: double the prize money, half as many points again. Week 13: the off-season (the next season\'s showroom batch, the media day, the sponsor pitches). The order of the countries turns with the seasons.'))}</p>
     <div class="rallies">${rallies}</div>
-    <p class="lead" style="margin-top:18px">${esc(t('The off weeks: a Test Day, a Fan Show and a Sponsor Day, single player and open all week, and a Weekend Friendly, live on a Saturday and again on the Sunday (one of the two). In your career car, Hardcore Mode, the damage in and out. No points: money, reputation, and a sponsor\'s offer. The pay grows with the tier.'))}</p>
+    <p class="lead" style="margin-top:18px">${esc(t('The off weeks: a Test Day, a Fan Show and a Sponsor Day, single player and open all week, and a Weekend Friendly, live on a Saturday and again on the Sunday (one of the two). In your career car, Hardcore Mode, the damage in and out. No points: money, reputation, and a Sponsor Day lifts your next pitch to its host. The pay grows with the tier.'))}</p>
     <div class="sides">${sides}</div></section>
 
   <section class="sec"><h2>${esc(t('The route'))}</h2>
@@ -242,11 +249,12 @@ export function careerPage(env, now = Date.now(), on = true) {
   <section class="sec"><h2>${esc(t('The points'))}</h2>
     <div class="two"><div class="box"><h4>${esc(t('Each rally'))}</h4><div class="pts">${R.points.table.map((p, i) => `<div${i < 3 ? ' class="pod"' : ''}><i>P${i + 1}</i><b>${p}</b></div>`).join('')}</div>
       <h4 style="margin-top:14px">${esc(t('Power Stage'))}</h4><div class="pts power">${R.power.map((p, i) => `<div><i>P${i + 1}</i><b>${p}</b></div>`).join('')}</div></div>
-      <div class="box"><h4>${esc(t('The season'))}</h4><p>${esc(t('Every rally counts: no drops. The Power Stage is the route\'s last stage of your tier.'))}</p>
+      <div class="box"><h4>${esc(t('The season'))}</h4><p>${esc(t('The best {0} of the {1} count: the worst is dropped once all have run. The Season Finale pays {2} and {3} on its Power Stage. The Power Stage is your tier\'s last stage.', R.best, R.rallies, R.finale.points.table.join('-'), R.finale.power.join('-')))}</p>
+        <p>${esc(t('Groups: a championship of more than {0} drivers is split into even groups, dealt by driver rating each season. Points, prize money, promotion and sponsor seats are a group\'s.', R.groups.max))}</p>
         <p>${esc(t('Season prizes: {0} (× the tier). Promotion {1}, a licence {2}, the gold licence {3}.', R.econ.seasonPrizes.map((p, i) => `P${i + 1} ${eur(p)}`).join(' · '), eur(R.econ.promotion), eur(R.econ.licence), eur(R.econ.goldLicence)))}</p></div></div></section>
 
   <section class="sec"><h2>${esc(t('Standings'))}</h2>
-    <div class="chips" id="chips"></div><div id="table"><div class="note">${esc(t('Loading…'))}</div></div>
+    <div class="chips" id="chips"></div><div class="grps" id="grps"></div><div id="table"><div class="note">${esc(t('Loading…'))}</div></div>
     <div class="zl"><span><i style="background:#30d158"></i>${esc(t('Promotion'))}</span><span><i style="background:#FF4655"></i>${esc(t('Relegation'))}</span></div></section>
 
   <section class="sec"><h2>${esc(t('The garage'))}</h2>
@@ -268,20 +276,21 @@ export function careerPage(env, now = Date.now(), on = true) {
         <div class="box"><h4>${esc(t('Weekly jobs'))}</h4><ul>${jobs}</ul></div></div></div></section>
 
   <section class="sec"><h2>${esc(t('Sponsors'))}</h2>
-    <p class="lead">${esc(t('A sponsor pays a retainer each rally you start, a bonus each time you meet its objective, and more at the season\'s end if you reach its goal. More slots on the car as you go up.'))}</p>
+    <p class="lead">${esc(t('Everyone has a backer from home ({0} a rally in Rookie). The brands below have a few seats in each group ({1} in Rookie): in a pitch window (the off-season, and week 6) you pitch to up to {2} of them, and when it closes each brand takes the best pitches: {3} % your results, {4} % your reputation, {5} % your image. A brand pays a retainer each rally you start (more the better your image fits), a bonus each time you meet its objective, and more at the season\'s end if you reach its goal; miss too much and it warns you once, then leaves.', eur(R.backer.retainer), R.market.seats.rookie, R.market.pitches, Math.round(R.market.weights.results * 100), Math.round(R.market.weights.rep * 100), Math.round(R.market.weights.fit * 100)))}</p>
     <div class="cards">${sponsors}</div></section>
 
   <section class="sec"><h2>${esc(t('Teams'))}</h2>
     <p class="lead">${esc(t('A supported team gives a budget for the season (spent before your own money: entries, service, repairs) and a podium bonus; a works team also lends its car and pays a salary, if you meet its target. Reputation opens the doors: supported from {0}, works from {1} in Rookie.', terms.supported.rep[0], terms.works.rep[0]))}</p>
     <div class="cards">${teams}</div></section>
 
-  <section class="sec"><h2>${esc(t('Sanctioned events'))}</h2>
-    <p class="lead">${esc(t('An organizer can sanction their own rally for a tier: the tier\'s cars and its rules, an entry fee they choose. Career drivers pay it from their career money; with four finishers or more the prize money is most of the fees and a bonus from ACR Daily.'))}</p></section>
+  <section class="sec"><h2>${esc(t('The press'))}</h2>
+    <p class="lead">${esc(t('After every rally, three questions; before every season, a media day. Each answer moves your image: Showman, Professional or Fan favourite, and each brand wants one of them. Answers are public; call out a rival and they hear about it.'))}</p>
+    <div class="quotes" id="quotes"><div class="note">${esc(t('Loading…'))}</div></div></section>
 
   <section class="sec"><h2>${esc(t('Legends'))}</h2><div class="legends" id="legends"><div class="note">${esc(t('The World podiums, season by season.'))}</div></div></section>
   </div>`, `
   var CH=${JSON.stringify(R.champs.map((c) => ({ key: c.key, name: c.name, tier: c.tier }))).replace(/</g, '\\u003c')},TN=${JSON.stringify(tierName).replace(/</g, '\\u003c')};
-  var TC=${JSON.stringify(TIER_C)},ON=${on ? 'true' : 'false'},SEL=null;
+  var TC=${JSON.stringify(TIER_C)},ON=${on ? 'true' : 'false'},SEL=null,GRP=1,MYGRP=null;
   function eur(n){n=Math.round(n||0);return (n<0?'-':'')+'€'+Math.abs(n).toLocaleString('en-US')}
   [].forEach.call(document.querySelectorAll('[data-t]'),function(d){d.textContent=FDATE(+d.getAttribute('data-t'))});
   function logo(name,alt){var i=el('img','logo');i.src='/career/art/'+name+'.webp';i.alt=alt||'';return i}
@@ -295,16 +304,21 @@ export function careerPage(env, now = Date.now(), on = true) {
       add(el('div'),el('div','k',${tq('Reputation')}),el('b',null,String(m.rep)),el('small',null,m.repLevel||'')),
       add(el('div'),el('div','k',${tq('Place')}),el('b',row&&row.zone==='up'?'up':row&&row.zone==='down'?'bad':null,row?'P'+row.pos:'–')));b.appendChild(n);
     var car=(o.cars||[]).filter(function(c){return c.active})[0];
-    add(b,el('p',null,car?car.name+(car.chassis?' · '+car.chassis:''):${tq('No car yet')}));SEL=SEL||m.champ}
+    add(b,el('p',null,car?car.name+(car.chassis?' · '+car.chassis:''):${tq('No car yet')}));SEL=SEL||m.champ;GRP=m.grp||1;MYGRP=GRP;
+    if(o.calendarLinks){var cl=el('div','cal');var g=el('a','btn small',${tq('My calendar: Google')});g.href=o.calendarLinks.google;g.target='_blank';var ol=el('a','btn small',${tq('Outlook')});ol.href=o.calendarLinks.outlook;ol.target='_blank';add(cl,g,ol);b.appendChild(cl)}}
   function chips(){var c=$('chips');c.innerHTML='';CH.forEach(function(x){var b=el('button',x.key===SEL?'on':'');b.title=x.name+' · '+TN[x.tier];b.appendChild(logo('champ-'+x.key,x.name));
-    b.onclick=function(){SEL=x.key;chips();table()};c.appendChild(b)})}
+    b.onclick=function(){SEL=x.key;GRP=1;chips();table()};c.appendChild(b)})}
+  function grps(j){var g=$('grps');g.innerHTML='';if(!j.groups||j.groups.length<2)return;j.groups.forEach(function(x){var b=el('button',x.grp===j.grp?'on':'',F(${tq('Group {0} · {1}')},x.name,x.n));b.onclick=function(){GRP=x.grp;table()};g.appendChild(b)})}
+  function quotes(){var box=$('quotes');api('/api/career/quotes').then(function(j){box.innerHTML='';var Q=(j.quotes||[]).slice(0,9);
+    if(!Q.length){add(box,el('div','note',${tq('No interviews yet: the first come with the first rally.')}));return}
+    Q.forEach(function(q){var c=el('div','qt');add(c,el('p',null,'\u201c'+q.t+'\u201d'));var s=el('div','s');var n=el('span');driverName(n,q);add(s,n,' · '+q.title);if(q.rival)add(s,' · ',el('b',null,${tq('Rivalry')}));c.appendChild(s);box.appendChild(c)})},function(){box.innerHTML=''})}
   function table(){var box=$('table');box.innerHTML='';add(box,el('div','note',${tq('Loading…')}));
-    api('/api/career/standings?champ='+SEL).then(function(j){box.innerHTML='';
+    api('/api/career/standings?champ='+SEL+'&group='+GRP).then(function(j){box.innerHTML='';grps(j);
       if(!j.standings.length){add(box,el('div','note',${tq('No one has driven a rally of this season yet.')}));return}
       var tb=el('table','cst'),h=el('tr');add(h,el('th',null,'#'),el('th',null,${tq('Driver')}));
       j.rounds.forEach(function(r){var th=el('th','r',r.no===${CAREER.rallies}?'F':String(r.no));th.title=r.name||'';h.appendChild(th)});add(h,el('th','r',${tq('Wins')}),el('th','r',${tq('Points')}));tb.appendChild(h);
       j.standings.forEach(function(x){var tr=el('tr',(x.zone||'')+(ME&&ME.steamId===x.steamId?' me':'')),d=el('td');driverName(d,x);
-        add(tr,el('td',null,String(x.pos)),d);j.rounds.forEach(function(r){var c=(x.cells||{})[r.eventId];add(tr,el('td','r',c?(c.dnf?'DNF':String(c.pts)):''))});
+        add(tr,el('td',null,String(x.pos)),d);j.rounds.forEach(function(r){var c=(x.cells||{})[r.eventId];add(tr,el('td','r'+(c&&c.dropped?' drop':''),c?(c.dnf?'DNF':String(c.pts)):''))});
         add(tr,el('td','r',String(x.wins||0)),el('td','r',String(x.points)));tb.appendChild(tr)});
       var w=el('div');w.style.overflowX='auto';w.appendChild(tb);box.appendChild(w)},
       function(e){box.innerHTML='';add(box,el('div','note',ON?e.message:${tq('CAREER opens soon.')}))})}
@@ -324,6 +338,6 @@ export function careerPage(env, now = Date.now(), on = true) {
     L.forEach(function(r){var k=r.season+' · '+(r.champ==='world-h'?${tq('Historic')}:${tq('Modern')});(by[k]=by[k]||[]).push(r)});
     Object.keys(by).forEach(function(k){var c=el('div','leg'),ol=el('ol');add(c,el('div','s',k));by[k].forEach(function(r){var li=el('li');driverName(li,r);ol.appendChild(li)});c.appendChild(ol);box.appendChild(c)})}
   account().then(function(){return ON?api('/api/career'):null}).then(function(o){mine(o);if(o)legends(o.legends)},function(){mine(null)})
-    .then(function(){SEL=SEL||'rookie-m';chips();table();lots()});
+    .then(function(){SEL=SEL||'rookie-m';chips();table();lots();if(ON)quotes()});
   `, env);
 }
