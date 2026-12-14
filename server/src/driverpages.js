@@ -84,6 +84,12 @@ nav.dtabs::-webkit-scrollbar{display:none}
 nav.dtabs button{flex:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--fg2);
   font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:13px 16px;cursor:pointer;white-space:nowrap}
 nav.dtabs button:hover{color:var(--fg)}nav.dtabs button.on{color:var(--fg);border-bottom-color:var(--acc)}
+/* a phone (the user, 14 Dec 2026: how the tabs look on a phone): a visitor's four fit; more (my own page) scroll sideways,
+   faded at the edge that has more */
+@media(max-width:560px){nav.dtabs button{font-size:13.5px;letter-spacing:.07em;padding:12px 9px}}
+nav.dtabs.mr{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+nav.dtabs.ml{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%);mask-image:linear-gradient(90deg,transparent,#000 20%)}
+nav.dtabs.ml.mr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
 section.dtab>h2:first-child{margin-top:26px}section.dtab .editcard:first-child{margin-top:22px}
 .calbtns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}.calbtns.more{margin-top:8px}
 .calbtns .lbl{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--fg2);margin-right:4px}
@@ -158,7 +164,13 @@ export function driverPage(sid, env, meta = {}) {
     if(!bs.some(function(b){return b.dataset.t===k&&!b.hidden}))k='overview';
     bs.forEach(function(b){var on=b.dataset.t===k;b.className=on?'on':'';b.setAttribute('aria-selected',on?'true':'false')});
     [].forEach.call(document.querySelectorAll('section.dtab'),function(s){s.hidden=s.dataset.t!==k});
+    var on=bs.filter(function(b){return b.dataset.t===k})[0],n=$('dtabs');
+    if(on&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,on.offsetLeft-n.offsetLeft-(n.clientWidth-on.offsetWidth)/2);
+    edges();
     if(keep)history.replaceState(null,'',location.pathname+location.search+(k==='overview'?'':'#'+k))}
+  // (the faded edges: where the row has more to scroll to)
+  function edges(){var n=$('dtabs');n.classList.toggle('ml',n.scrollLeft>2);n.classList.toggle('mr',n.scrollLeft+n.clientWidth<n.scrollWidth-2)}
+  $('dtabs').addEventListener('scroll',edges,{passive:true});window.addEventListener('resize',edges);
   [].forEach.call(document.querySelectorAll('#dtabs button'),function(b){b.onclick=function(){showTab(b.dataset.t,true)}});
   window.addEventListener('hashchange',function(){showTab(location.hash.slice(1))});
   function fact(k){var d=el('div'),b=el('b');for(var i=1;i<arguments.length;i++)add(b,arguments[i]);add(d,el('span','k',k),b);$('facts').appendChild(d)}
