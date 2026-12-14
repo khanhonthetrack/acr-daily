@@ -16,8 +16,16 @@ TAB = 'daily'
 # tall whatever its words, its buttons on its last line, so DRIVE / DRIVEN and the boards under them start level across
 # the cards. Before, each panel was as tall as its words (REMIX's three lines, CODRIVER's two), and REMIX's rules line,
 # never wrapped, ran on over CODRIVER's card.
-HEAD_H = 300
-INFO_H = 176
+# (300 + 176 until the game check of 14 Dec 2026: REMIX's words need five lines in Spanish / Polish, its rules wrapped
+# too; the card as tall as before, the photo gives the panel what it needs)
+HEAD_H = 246
+INFO_H = 244
+INFO_PAD = [22, 16, 22, 18]
+BTN_ROW_H = 54                          # (DRIVE's height in the game, primary(): 54 at 1080 high, measured 14 Dec 2026)
+# the words' own room: what's left over the buttons' line, clipped to it, so the buttons sit at the same height on every
+# card whatever the words (in the game 14 Dec 2026: REMIX's three lines pushed its DRIVE half off the panel, and
+# CODRIVER's sat lower than SS1's; WORDS_H 148: the what line + four of 16 / 15)
+WORDS_H = INFO_H - INFO_PAD[1] - INFO_PAD[3] - BTN_ROW_H - 8
 CARD_BTN = dict(p=[14, 8, 14, 8], sz=16)  # (DRIVEN + WATCH · 1 LIVE + my time on one line of a 439 card: at 17 and 20 in
 #                                           they ran into the time; French's ROULÉ + REGARDER · 1 EN DIRECT the longest)
 
@@ -40,13 +48,15 @@ def card_info(what, detail, buttons, right=None):
     for b in buttons:
         if b:
             line += ([sp(10)] if line else []) + [b]
-    body = col(txt(what, 20, 'semi', WHITE),
-               (txt(detail, 16, 'medium', FG2, wrap=True, pad=[0, 4, 0, 0]) if isinstance(detail, str) else
-                (col(detail, pad=[0, 4, 0, 0]) if detail else None)),
+    words = col(txt(what, 20, 'semi', WHITE),
+                (txt(detail, 16, 'medium', FG2, wrap=True, pad=[0, 4, 0, 0]) if isinstance(detail, str) else
+                 (col(detail, pad=[0, 4, 0, 0]) if detail else None)),
+                al='f')
+    body = col(size(words, h=WORDS_H, clip=True),
                sp(h=1, fill=1),
                row(*line, sp(fill=1), right or sp(h=48)),
                al='f', va='f')
-    return size(box(body, bg=PANEL, p=[22, 16, 22, 18], al='f', va='f'), h=INFO_H, clip=True)
+    return size(box(body, bg=PANEL, p=INFO_PAD, al='f', va='f'), h=INFO_H, clip=True)
 
 
 def card_sheet(b, me, sid, title=None):

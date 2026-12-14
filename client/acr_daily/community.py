@@ -577,7 +577,8 @@ def rename_container(path, name):
     """A container put in under another name than its own (a file entry's `renamed`): its .utoc says the id of the
     name it was made with, and two containers with one id don't both load (Neyte's Frencq - Widehem and Bernieulles -
     Rollez both bring a CoteOpaleMenu_20_P with their own pictures). Its .utoc gets the id of its new name; its .ucas
-    and .pak are as they were."""
+    and .pak are as they were. Only where it can't be made again under its name (repack_container: no Sando's tools on
+    the PC): its header is then not found, and none of its own packages load (its pictures white in the game's menus)."""
     if not name.lower().endswith('.utoc'):
         return
     with open(path, 'r+b') as f:
@@ -586,6 +587,119 @@ def rename_container(path, name):
             raise CommunityError('files', '%s is not a container index' % name)
         f.seek(CONTAINER_ID_AT)
         f.write(container_id(name).to_bytes(8, 'little'))
+
+
+HEADER_SIZE_AT, ENTRIES_AT = 20, 24              # (FIoStoreTocHeader: its own size, then how many chunks)
+CHUNK_ID_SIZE = 12                               # (FIoChunkId: 8 bytes of id, 2 of index, 1 spare, 1 of type)
+CONTAINER_HEADER = 6                             # (EIoChunkType ContainerHeader)
+
+
+def header_mismatch(utoc_path):
+    """A container whose index says another id than its header chunk's (an older app's rename_container): the game
+    finds no header for it and loads none of its own packages. -> True / False (not a container index: False)."""
+    try:
+        with open(utoc_path, 'rb') as f:
+            head = f.read(64)
+            if len(head) < 64 or not head.startswith(UTOC_MAGIC):
+                return False
+            size = int.from_bytes(head[HEADER_SIZE_AT:HEADER_SIZE_AT + 4], 'little')
+            n = int.from_bytes(head[ENTRIES_AT:ENTRIES_AT + 4], 'little')
+            if not (64 <= size <= 4096 and 0 < n < 1_000_000):
+                return False
+            f.seek(size)
+            ids = f.read(n * CHUNK_ID_SIZE)
+    except OSError:
+        return False
+    for i in range(0, len(ids) - CHUNK_ID_SIZE + 1, CHUNK_ID_SIZE):
+        if ids[i + 11] == CONTAINER_HEADER:
+            return ids[i:i + 8] != head[CONTAINER_ID_AT:CONTAINER_ID_AT + 8]
+    return False
+
+
+def repack_dir(game):
+    """Where repack_container works: on the game's drive (its files linked there, not copied), as stagelist.work_dir."""
+    return os.path.join(os.path.splitdrive(os.path.abspath(mods_dir(game)))[0] + os.sep, 'ACRDaily-build', 'repack')
+
+
+def repack_container(game, parts, old_stem, new_stem, tools=None, run=None):
+    """A container put in under another name than its own (a file entry's `renamed`: Neyte's Bernieulles - Rollez's
+    CoteOpaleMenu_20_P as CoteOpaleMenu_21_P) made again under that name with retoc (Sando's tools, as stagelist.py
+    makes the one stage list: to-legacy, then to-zen), so its index, its header and its id all say the new name.
+    parts: {extension: the file holding it}, each replaced by the one made. -> True, or False when it couldn't be made
+    (no tools, retoc failed: the files as they were). (14 Dec 2026, in the game: with only its index's id changed,
+    rename_container, the game found no header for it, none of its own packages loaded and Bernieulles - Rollez's
+    pictures were white boxes in the stage picker; its Côte d'Opale background, a package Frencq - Widehem's container
+    lists too, was the only one of its pictures that showed.)"""
+    from . import stagelist
+    t = tools or stagelist.tools(None, game)
+    if not t or not t.get('retoc') or not parts.get('utoc') or not parts.get('ucas'):
+        return False
+    run = run or stagelist._run
+    work = os.path.join(repack_dir(game), new_stem.lower())
+    shutil.rmtree(work, ignore_errors=True)
+    src, legacy, out = (os.path.join(work, x) for x in ('src', 'legacy', 'out'))
+    try:
+        os.makedirs(src)
+        os.makedirs(out)
+        for n in os.listdir(stagelist._paks(game)):
+            if n.lower().startswith('global.'):
+                shutil.copy2(os.path.join(stagelist._paks(game), n), os.path.join(src, n))
+        for ext, p in parts.items():
+            stagelist._link(p, os.path.join(src, old_stem + '.' + ext))
+        utoc = os.path.join(src, old_stem + '.utoc')
+        if header_mismatch(utoc):                        # (an older app's: its index's own id put back first)
+            os.remove(utoc)
+            shutil.copy2(parts['utoc'], utoc)
+            with open(utoc, 'r+b') as f:
+                head = f.read(64)
+                size = int.from_bytes(head[HEADER_SIZE_AT:HEADER_SIZE_AT + 4], 'little')
+                n = int.from_bytes(head[ENTRIES_AT:ENTRIES_AT + 4], 'little')
+                f.seek(size)
+                ids = f.read(n * CHUNK_ID_SIZE)
+                at = next(i for i in range(0, len(ids), CHUNK_ID_SIZE) if ids[i + 11] == CONTAINER_HEADER)
+                f.seek(CONTAINER_ID_AT)
+                f.write(ids[at:at + 8])
+        run([t['retoc'], 'to-legacy', '--version', 'UE5_6', '--no-shaders', src, legacy], 'unpacking %s' % old_stem)
+        run([t['retoc'], 'to-zen', '--no-parallel', '--version', 'UE5_6', legacy, os.path.join(out, new_stem + '.utoc')],
+            'packing %s' % new_stem)
+        made = {ext: os.path.join(out, new_stem + '.' + ext) for ext in parts}
+        if not (os.path.isfile(made['utoc']) and os.path.isfile(made['ucas'])) or header_mismatch(made['utoc']):
+            return False
+        for ext, p in parts.items():
+            if os.path.isfile(made[ext]):
+                os.replace(made[ext], p)
+        return True
+    except (stagelist.ListError, OSError, StopIteration):
+        return False
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+        try:
+            os.rmdir(os.path.dirname(work))
+        except OSError:
+            pass
+
+
+def renamed_broken(game):
+    """Containers of ours in ~mods put in by an older app's rename_container (their index's id not their header's):
+    [path without extension]."""
+    out = []
+    files = [n for it in installed(game).values() for n in (it.get('files') or ())] if game else []
+    for n in files:
+        if n.lower().endswith('.utoc') and header_mismatch(os.path.join(mods_dir(game), n)):
+            out.append(os.path.join(mods_dir(game), n[:-len('.utoc')]))
+    return out
+
+
+def repair_renamed(game, broken=None):
+    """renamed_broken()'s made again under their names (repack_container), the game closed. -> how many were."""
+    done = 0
+    for stem in (renamed_broken(game) if broken is None else broken):
+        if game_running():
+            break
+        parts = {x: stem + '.' + x for x in ('utoc', 'ucas', 'pak') if os.path.isfile(stem + '.' + x)}
+        if repack_container(game, parts, os.path.basename(stem), os.path.basename(stem)):
+            done += 1
+    return done
 
 
 # ---------------------------------------------------------------------- in and out
@@ -1039,6 +1153,7 @@ def _install(game, man, zip_path, clash, say, tell):
     dest = mods_dir(game)
     os.makedirs(dest, exist_ok=True)
     parts = []                                           # [(.part file, its name)]: taken out and checked
+    renamed = []                                         # (the file entries put in under a name of their own)
     seven = None
     try:
         # (a 7-Zip archive, Seby31's Créquy: its files unpacked first, all at once, on the game's drive)
@@ -1085,10 +1200,20 @@ def _install(game, man, zip_path, clash, say, tell):
                     raise CommunityError('files', '%s is damaged in the package' % f['name'] if not built
                                          else '%s did not come out right' % f['name'])
                 if f.get('renamed'):
-                    rename_container(tmp, f['name'])
+                    renamed.append(f)
         finally:
             if z is not None:
                 z.close()
+        # (a container under a name of its own: made again under it, its .utoc / .ucas / .pak together, once all are
+        # checked; without Sando's tools, its index's id only, as before)
+        for f in renamed:
+            new = f['name'][:-len('.utoc')] if f['name'].lower().endswith('.utoc') else None
+            old = os.path.basename((f.get('from') or f['name']).replace('\\', '/'))
+            old = old[:-len('.utoc')] if old.lower().endswith('.utoc') else old.rsplit('.', 1)[0]
+            mine = {n.rsplit('.', 1)[1].lower(): tmp for tmp, n in parts
+                    if new and n.rsplit('.', 1)[0] == new and n.rsplit('.', 1)[1].lower() in ('utoc', 'ucas', 'pak')}
+            if not (new and repack_container(game, mine, old, new)):
+                rename_container(next(tmp for tmp, n in parts if n == f['name']), f['name'])
     except (CommunityError, zipfile.BadZipFile, OSError) as e:
         for tmp, _n in parts:                            # (nothing else was touched)
             _rm(tmp)

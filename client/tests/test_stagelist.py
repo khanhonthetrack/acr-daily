@@ -333,6 +333,14 @@ class Built(unittest.TestCase):
         self.assertIn('SG418302L6000HafrenSouth', json.dumps(wales))   # (the game's row it adds its stage to: kept)
         self.assertTrue(sl.REMIXER.match('pakchunk99-Tables_Stagegen_9999_P'))    # (its later name)
         self.assertFalse(sl.REMIXER.match('pakchunk99-SG418302L6000HafrenSouth_Stagegen_9_P'))
+        # its tables made again right after the list (remix.refresh_tables), from the same sets: the list noted as
+        # theirs still (resign), not made again at every start of the app (14 Dec 2026)
+        self.assertFalse(sl.stale(self.game))
+        with open(os.path.join(self.mods, remixer + '.ucas'), 'ab') as f:
+            f.write(b' made again')
+        self.assertTrue(sl.stale(self.game))
+        sl.resign(self.game)
+        self.assertFalse(sl.stale(self.game))
 
     def test_a_remixed_stage_not_whole_in_the_game_is_left_out(self):
         # (a driver, 11 Dec 2026: ACR Remixer building 15 stages at once, stopped and the game closed under it; then no

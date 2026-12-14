@@ -36,7 +36,7 @@ Words: short and plain, the app's own where it has them (its _() strings), no ex
 import os
 
 from . import photos, settings
-from .i18n import _
+from .i18n import _, n_
 from .judge import fmt_ms  # noqa: F401  (the pages' times)
 
 try:
@@ -407,7 +407,8 @@ def board(b, me, rows=12, title=None, sid='board'):
         return col(kicker(title), txt(_('Loading…'), 17, 'medium', MUTED, pad=[0, 8, 0, 0]))
     if not entries:
         return col(kicker(title), txt(_('No times yet. Be the first.'), 17, 'medium', MUTED, pad=[0, 8, 0, 0]))
-    head = row(kicker(title), sp(fill=1), kicker(_('%d drivers') % len(entries)), pad=[0, 0, 0, 6])
+    # (n_: "1 DRIVERS" on a board of one, seen in the game 14 Dec 2026)
+    head = row(kicker(title), sp(fill=1), kicker(n_('%d driver', '%d drivers', len(entries)) % len(entries)), pad=[0, 0, 0, 6])
     lines, pinned = [], None
     for pos, e in enumerate(entries, 1):
         is_me = e.get('steamId') == me

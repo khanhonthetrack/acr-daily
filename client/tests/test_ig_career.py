@@ -20,6 +20,14 @@ def test(n, medal=None):
             'me': {'bestMs': 80000, 'runs': 2, 'medal': medal} if medal else None, 'drivers': 3}
 
 
+def walk(n):
+    """Every node of a page tree."""
+    yield n
+    c = n.get('c') if isinstance(n, dict) else None
+    for x in (c if isinstance(c, list) else [c] if isinstance(c, dict) else []):
+        yield from walk(x)
+
+
 DATA = {'licences': [{'id': 'rookie', 'name': 'Rookie', 'about': 'Your first licence.', 'open': True, 'earned': False,
                       'passed': 1, 'golds': 0, 'total': 2, 'tests': [test(1, 'bronze'), test(2)]},
                      {'id': 'club', 'name': 'Club', 'about': 'Club rallies.', 'open': False, 'comingSoon': True, 'tests': []}],
@@ -103,6 +111,29 @@ class Career(unittest.TestCase):
         self.assertEqual(ig.app.licences.current(), {'id': 'rookie', 'name': 'Rookie', 'gold': False})
         ig.m['career'] = {}
         self.assertIn('YOUR LICENCE: ROOKIE', str(ig_career.page(ig)))
+
+    def test_tiles_hold_three_lines_and_the_picked_one_reads(self):
+        """In the game 14 Dec 2026: three-line titles ("THE SCANDINAVIAN FLICK", "REAR-WHEEL DRIVE IN THE WET") ran out
+        of their tiles; the picked tile and licence turned PANEL2 / red under the mouse or focus, their dark words
+        unreadable; the map's legend read TIMEDCREST."""
+        self.assertGreaterEqual(ig_career.TILE_H, 136)
+        self.assertEqual(ig_career.TITLE_LINES, 3)
+        t = dict(test(1), title='The Scandinavian flick')
+        on = ig_career._tile(t, True, True)
+        off = ig_career._tile(t, False, True)
+        btn_on = next(n for n in walk(on) if n.get('t') == 'btn')
+        btn_off = next(n for n in walk(off) if n.get('t') == 'btn')
+        self.assertEqual((btn_on['hov'], btn_on['foc']), (ig_career.ON_HOV, ig_career.ON_HOV))
+        self.assertEqual(btn_off['hov'], ingamekit.PANEL2)
+        lic = ig_career._licence_block(dict(DATA['licences'][0]), True)
+        b = next(n for n in walk(lic) if n.get('t') == 'btn')
+        self.assertEqual((b['hov'], b['foc']), (ig_career.ON_HOV, ig_career.ON_HOV))
+        ig = Ig()
+        with mock.patch.object(ig_career, 'picture', return_value=None):
+            node = ig_career.page(ig)
+        legend = next(n for n in walk(node) if n.get('t') == 'col' and any(
+            c.get('t') == 'row' and any(x.get('s') == 'CREST' for x in c.get('c') or []) for c in n.get('c') or []))
+        self.assertEqual(legend.get('al'), 'f', 'the rows across the map: TIMED and CREST apart')
 
     def test_drive_is_asked_first(self):
         ig = Ig()

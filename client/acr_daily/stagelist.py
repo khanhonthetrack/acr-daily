@@ -322,6 +322,17 @@ def present(game):
     return os.path.isfile(os.path.join(_paks(game), '~mods', NAME + '.utoc'))
 
 
+def resign(game):
+    """The list in the game noted as made from the sets as they are now: after ACR Remixer's menu tables were made again
+    from the same sets (remix.refresh_tables, right after the list): only their own rows are taken into the list
+    (remixer_rows), the same again. (Their file's new size and time made the list stale every time, and every start of
+    the app with the game closed made it again, ~1 min: a game started meanwhile ran with no list, 14 Dec 2026.)"""
+    if present(game):
+        s = settings.load()
+        s[SETTING] = signature(game)
+        settings.save(s)
+
+
 def stale(game):
     """Our list is in the game but made from other sets (or none is needed now), or under an old name."""
     if any(os.path.isfile(os.path.join(_paks(game), '~mods', o + '.utoc')) for o in OLD_NAMES):

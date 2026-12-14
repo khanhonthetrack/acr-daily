@@ -29,7 +29,12 @@ SUBS = (('hq', _('HQ')), ('season', _('SEASON')), ('standings', _('STANDINGS')),
         ('licences', _('LICENCES')))
 MEDAL_BG = {'gold': 'FFD60A', 'silver': 'C9CED6', 'bronze': 'C8814A'}
 RANK = {'bronze': 1, 'silver': 2, 'gold': 3}
-TILE_W, TILE_H, GAP = 136, 112, 10
+# (TILE_H 112 until 14 Dec 2026: room for two lines of title under the number, while _lines_cut allows three; in the
+# game "THE SCANDINAVIAN FLICK" and "REAR-WHEEL DRIVE IN THE WET" ran out of their tiles over the next, and so do 2 to
+# 6 titles in each language, Rookie's too in French, Spanish, Italian, Portuguese, Polish: square tiles hold three)
+TILE_W, TILE_H, GAP = 136, 136, 10
+ON_HOV = 'D4D4D8'                      # the picked tile / licence under the mouse or the wheel's focus: a light grey, so
+#                                        its dark words stay readable (PANEL2 / the kit's red under them: unreadable)
 GRID_W = 5 * TILE_W + 4 * GAP          # (five countries across)
 LIC_GAP = 10
 BLACK = '000000'
@@ -95,8 +100,8 @@ def _licence_block(x, on):
                         txt(state, 14, 'bold', GOOD if x.get('earned') and not on else dim, sp=100), pad=[14, 4, 0, 0]),
                     sp(fill=1), va='c'),
                 bar)
-    return size(btn(tab_id(TAB, 'lic', x['id']), c=inner, bg=WHITE if on else BLACK, hov=WHITE if on else PANEL2,
-                    ol=None if on else LINE2, p=[18, 8, 18, 10], al='f'), w=w)
+    return size(btn(tab_id(TAB, 'lic', x['id']), c=inner, bg=WHITE if on else BLACK, hov=ON_HOV if on else PANEL2,
+                    foc=ON_HOV if on else None, ol=None if on else LINE2, p=[18, 8, 18, 10], al='f'), w=w)
 
 
 TITLE_SZ, TITLE_LINES = 12, 3
@@ -157,10 +162,12 @@ def _tile(t, on, open_, ready=False):
     behind = licencemap.road(t.get('notes'), TILE_W, TILE_H, bg=WHITE if on else BLACK, fg=BG if on else WHITE, faint=True)
     if behind:                                   # (its own road, faint, behind the number: the button over it, see-through)
         return size(stack(img(behind, TILE_W, TILE_H),
-                          btn(tab_id(TAB, 'test', t['test']), c=inner, bg='-', hov=PANEL2, ol=None if on else LINE2,
+                          btn(tab_id(TAB, 'test', t['test']), c=inner, bg='-', hov=ON_HOV if on else PANEL2,
+                              foc=ON_HOV if on else None, ol=None if on else LINE2,
                               p=[12, 6, 12, 10], al='f', va='f')), w=TILE_W, h=TILE_H)
-    return size(btn(tab_id(TAB, 'test', t['test']), c=inner, bg=WHITE if on else BLACK, hov=WHITE if on else PANEL2,
-                    ol=None if on else LINE2, p=[12, 6, 12, 10], al='f', va='f'), w=TILE_W, h=TILE_H)
+    return size(btn(tab_id(TAB, 'test', t['test']), c=inner, bg=WHITE if on else BLACK, hov=ON_HOV if on else PANEL2,
+                    foc=ON_HOV if on else None, ol=None if on else LINE2, p=[12, 6, 12, 10], al='f', va='f'),
+                w=TILE_W, h=TILE_H)
 
 
 def _grid(tests, pick, open_, lc=None):
@@ -409,9 +416,12 @@ def _detail(ig, t, open_):
                          col(row(sp(fill=1), txt(heading, 14, 'bold', SOFT, sp=160)),
                              sp(h=1, fill=1),
                              legend,
-                             pad=[16, 10, 16, 10], va='f')), w=w, h=190)
+                             # (al='f': the rows across the map, so their spacers push the heading right and CREST
+                             # apart from TIMED; without it they read "TIMEDCREST", in the game 14 Dec 2026)
+                             pad=[16, 10, 16, 10], al='f', va='f')), w=w, h=190)
     pane = _mem(ig).get('pane', 'desc')
     bar = row(*[size(btn(tab_id(TAB, 'pane', k), label, bg=WHITE if pane == k else BLACK, hov=WHITE if pane == k else PANEL2,
+                         foc=ON_HOV if pane == k else None,     # (the kit's red under BG's words: unreadable once clicked)
                          fg=BG if pane == k else MUTED, hfg=BG if pane == k else WHITE, sz=17, f='bold', sp=160, p=[10, 10, 10, 10],
                          al='c', ol=None if pane == k else LINE2), fill=1)
                 for k, label in (('desc', _('OBJECTIVE')), ('board', _('LEADERBOARD')))])

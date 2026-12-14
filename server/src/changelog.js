@@ -84,6 +84,8 @@ export const CHANGELOG = [
       BETTER(N_("LICENCES: the medal times are easier, set on your first runs: a good club driver now gets gold, and bronze is there for everyone.")),
       FIX(N_("DAILIES and TIME TRIAL: the cards line up, with their buttons and times level, and REMIX's rules no longer run over the next card.")),
       NEW(N_("Rallies, championships, cups, 1V1s and private time trials can be set on Neyte's, Seby31's and JAnVi's stages: the app gives them a Rally Weekend in the game.")),
+      FIX(N_("CAREER › LICENCES: long test names fit on their tiles, and the test you pick stays readable.")),
+      FIX(N_("COMMUNITY: Neyte's Bernieulles - Rollez now shows its own pictures in the game's menus.")),
     ],
   },
   {

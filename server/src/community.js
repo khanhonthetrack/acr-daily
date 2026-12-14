@@ -388,7 +388,8 @@ const neyte = (id, name, km, about, slug, zip, size, sha256, stageId, files) => 
   eventsApp: OPEN_LIST_APP,
   name,
   subtitle: `Neyte · ${km} km · tarmac · France · Rallye du Touquet`,
-  description: `${about} In the game it is under Côte d'Opale (Rallye du Touquet), in Free Practice. INSTALL opens its `
+  description: `${about} In the game it is under Rallye du Touquet, in Free Practice and Rally Weekend (the app adds its `
+    + 'calendars on your PC). INSTALL opens its '
     + 'overtake.gg page: download it there (a free account), and the app finds it in your downloads and puts it in your '
     + 'game, beside the other stages.',
   author: 'Neyte',

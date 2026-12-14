@@ -2199,6 +2199,12 @@ class CommunityUI:
             return
         if getattr(self, '_lists_failed', False) and not force:
             return
+        # (a container an older app put in under a name of its own with only its index's id changed: made again under
+        # its name, community.repack_container; Bernieulles - Rollez's pictures were white in the game's menus)
+        try:
+            broken = community.renamed_broken(game)
+        except OSError:
+            broken = []
         stale = self._stale_sets()
         hidden = [g for g, s in stageswitch.state(game).items() if s == 'off' and g not in stale]
         if not community.game_running():
@@ -2208,7 +2214,7 @@ class CommunityUI:
             return bool(stagecalendars.tools(tool) and stagecalendars.pack_dir(game, k)) and \
                 (not stagecalendars.present(game, k) or stagecalendars.stale(game, k))
         need, have = stagelist.needed(game), stagelist.present(game)
-        if not hidden and not any(cal_due(k) for k in stagecalendars.PACKS) and not tables_due and \
+        if not hidden and not any(cal_due(k) for k in stagecalendars.PACKS) and not tables_due and not broken and \
                 (need == have) and not (have and stagelist.stale(game)):
             return                                      # (all as it should be: no thread started for nothing)
         if community.game_running():
@@ -2223,24 +2229,44 @@ class CommunityUI:
                         stageswitch.unpark(game, g)
                     except stageswitch.SwitchError:
                         pass
+                if broken:
+                    community.repair_renamed(game, broken)
                 for k in stagecalendars.PACKS:
                     if cal_due(k):
                         try:
                             stagecalendars.build(game, tool, kind=k)
                         except stagecalendars.CalendarError as e:
                             failed.append(e)
-                try:
-                    stagelist.build(game, tool)
-                except stagelist.ListError as e:
-                    if e.kind != 'running':                 # (the game started meanwhile: made once it is closed)
-                        failed.append(e)
-                        self._lists_failed = True
-                else:
-                    self._lists_failed = False
+                # (made again while a set changed as it was made: two installs at once, 14 Dec 2026, Neyte's Frencq -
+                # Widehem waiting for the game to close went in as Bernieulles - Rollez's list was being made, and the
+                # list left it out; the call its install made meanwhile found the lists busy and did nothing. The game
+                # is started again only after this: _launch_game_after_lists waits for _lists_busy)
+                made = False                            # (our list made from the sets as they are now)
+                for _pass in range(3):
+                    try:
+                        stagelist.build(game, tool)
+                    except stagelist.ListError as e:
+                        if e.kind != 'running':                 # (the game started meanwhile: made once it is closed)
+                            failed.append(e)
+                            self._lists_failed = True
+                        break
+                    else:
+                        self._lists_failed = False
+                    try:
+                        made = stagelist.present(game) and not stagelist.stale(game)
+                        if made or not stagelist.present(game) or community.game_running():
+                            break
+                    except OSError:
+                        break
                 # (ACR Remixer's menu tables rank above every list and hold a copy of every set's rows: made again,
-                # or a set just put in or taken out wasn't in the game's menu until the next remixed stage)
+                # or a set just put in or taken out wasn't in the game's menu until the next remixed stage; made from
+                # the same sets, the list stays theirs: stagelist.resign)
                 if not community.game_running():
-                    remix.refresh_tables(game)
+                    if remix.refresh_tables(game) and made:
+                        try:
+                            stagelist.resign(game)
+                        except OSError:
+                            pass
             finally:
                 self._lists_busy = False
                 ui(self.root, self._lists_done, failed)
