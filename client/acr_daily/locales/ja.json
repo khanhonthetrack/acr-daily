@@ -3117,5 +3117,14 @@
  "Superrally: open Assetto Corsa Rally (to its main menu, with the ACR Daily mod), then CONTINUE: %s goes on from SS%d's Service Park.": "スーパーラリー：Assetto Corsa Rally を開き（ACR Daily の Mod 付きでメインメニューまで）、続ける：%s は SS%d のサービスパークから再開します。",
  "Superrally: go to the game's main menu (the ACR Daily mod running), then CONTINUE: %s goes on from SS%d's Service Park.": "スーパーラリー：ゲームのメインメニューに戻り（ACR Daily の Mod を起動したまま）、続ける：%s は SS%d のサービスパークから再開します。",
  "Superrally: back into %s at SS%d's Service Park. Once a rally.\n\nEach stage you miss counts as %d minutes; you are ranked with the finishers. Your car comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?": "スーパーラリー：%s に SS%d のサービスパークから復帰します。ラリーごとに1回。\n\n走れなかった各ステージは%d 分として計算され、完走者と一緒に順位が付きます。車はリタイアした時のままです：パークでの修理は分単位で支払います。\n\n行きますか？",
- "At the season's end, of everyone who started a rally of it (stopping early doesn't avoid relegation):": "シーズン終了時、そのラリーに一度でも出走した全員のうち（途中でやめても降格は避けられません）："
+ "%d groups of 30": "30人×%dグループ",
+ "everyone else, groups of 30": "その他全員、30人のグループ",
+ "Off weeks: %s": "オフウィーク：%s",
+ "Off weeks: %s, in a historic car of your own (or rented).": "オフウィーク：%s、自分の（またはレンタルの）ヒストリックカーで。",
+ "  %d of the tier go up, shared between its groups": "  ティアの %d 人が昇格、グループごとに分配",
+ "  %d of the tier go down, shared between its groups": "  ティアの %d 人が降格、グループごとに分配",
+ "No rally driven all season: a tier down. Empty seats go to the best of the tier below.": "シーズン中に一度も走らなければ1ティア降格。空いた席は下のティアの上位へ。",
+ "At the season's end, of everyone in the group (a season not driven: 0 points):": "シーズン終了時、グループ全員のうち（走らなかったシーズンは0ポイント）：",
+ "Groups of %d, dealt by driver rating each season; points, prize money and promotion are a group's.": "%d人のグループ、毎シーズンドライバーレーティングで振り分け。ポイント、賞金、昇格はグループごと。",
+ "%d UP  ·  %d DOWN  ·  BEST %d OF %d COUNT": "%d 昇格  ·  %d 降格  ·  ベスト %d / %d"
 }

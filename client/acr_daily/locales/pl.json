@@ -3219,5 +3219,14 @@
  "Superrally: open Assetto Corsa Rally (to its main menu, with the ACR Daily mod), then CONTINUE: %s goes on from SS%d's Service Park.": "Superrally: otwórz Assetto Corsa Rally (do menu głównego, z modem ACR Daily), potem KONTYNUUJ: %s rusza dalej z parku serwisowego przed OS%d.",
  "Superrally: go to the game's main menu (the ACR Daily mod running), then CONTINUE: %s goes on from SS%d's Service Park.": "Superrally: przejdź do menu głównego gry (z działającym modem ACR Daily), potem KONTYNUUJ: %s rusza dalej z parku serwisowego przed OS%d.",
  "Superrally: back into %s at SS%d's Service Park. Once a rally.\n\nEach stage you miss counts as %d minutes; you are ranked with the finishers. Your car comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?": "Superrally: wracasz do %s w parku serwisowym przed OS%d. Raz na rajd.\n\nKażdy pominięty odcinek liczy się jako %d minut; klasyfikujesz się z tymi, którzy dojechali. Auto wraca takie, jakie zostawiło je wycofanie: naprawy w parku płacisz za minutę.\n\nJedziemy?",
- "At the season's end, of everyone who started a rally of it (stopping early doesn't avoid relegation):": "Na koniec sezonu, spośród wszystkich, którzy wystartowali w jego rajdzie (wcześniejsze odpuszczenie nie chroni przed spadkiem):"
+ "%d groups of 30": "%d grup po 30",
+ "everyone else, groups of 30": "wszyscy pozostali, grupy po 30",
+ "Off weeks: %s": "Tygodnie wolne: %s",
+ "Off weeks: %s, in a historic car of your own (or rented).": "Tygodnie wolne: %s, własnym (lub wypożyczonym) autem historycznym.",
+ "  %d of the tier go up, shared between its groups": "  %d z poziomu awansuje, w podziale na grupy",
+ "  %d of the tier go down, shared between its groups": "  %d z poziomu spada, w podziale na grupy",
+ "No rally driven all season: a tier down. Empty seats go to the best of the tier below.": "Cały sezon bez rajdu: poziom niżej. Wolne miejsca dla najlepszych z poziomu niżej.",
+ "At the season's end, of everyone in the group (a season not driven: 0 points):": "Na koniec sezonu, spośród wszystkich w grupie (sezon bez startu: 0 punktów):",
+ "Groups of %d, dealt by driver rating each season; points, prize money and promotion are a group's.": "Grupy po %d, rozdzielane według rankingu kierowców co sezon; punkty, nagrody i awans liczą się w grupie.",
+ "%d UP  ·  %d DOWN  ·  BEST %d OF %d COUNT": "%d W GÓRĘ  ·  %d W DÓŁ  ·  LICZY SIĘ %d NAJLEPSZYCH Z %d"
 }

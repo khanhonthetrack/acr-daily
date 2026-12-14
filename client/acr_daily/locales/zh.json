@@ -3117,5 +3117,14 @@
  "Superrally: open Assetto Corsa Rally (to its main menu, with the ACR Daily mod), then CONTINUE: %s goes on from SS%d's Service Park.": "超级拉力：打开 Assetto Corsa Rally（到主菜单，并运行 ACR Daily 模组），然后点继续：%s 将从 SS%d 的维修区继续。",
  "Superrally: go to the game's main menu (the ACR Daily mod running), then CONTINUE: %s goes on from SS%d's Service Park.": "超级拉力：回到游戏主菜单（ACR Daily 模组运行中），然后点继续：%s 将从 SS%d 的维修区继续。",
  "Superrally: back into %s at SS%d's Service Park. Once a rally.\n\nEach stage you miss counts as %d minutes; you are ranked with the finishers. Your car comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?": "超级拉力：在 SS%2$d 的维修区重新加入 %1$s。每场拉力一次。\n\n每个错过的赛段按%3$d 分钟计算；你与完赛车手一起排名。赛车保持退赛时的状态：维修区的修理按分钟付费。\n\n开始？",
- "At the season's end, of everyone who started a rally of it (stopping early doesn't avoid relegation):": "赛季末，在参加过本赛季拉力赛的所有车手中（提前退出无法躲避降级）："
+ "%d groups of 30": "%d 组，每组 30 人",
+ "everyone else, groups of 30": "其余所有人，30 人一组",
+ "Off weeks: %s": "休赛周：%s",
+ "Off weeks: %s, in a historic car of your own (or rented).": "休赛周：%s，开你自己（或租来）的经典车。",
+ "  %d of the tier go up, shared between its groups": "  本级别 %d 人升级，按组分配",
+ "  %d of the tier go down, shared between its groups": "  本级别 %d 人降级，按组分配",
+ "No rally driven all season: a tier down. Empty seats go to the best of the tier below.": "整个赛季一场未参加：降一级。空出的席位归下一级别的最佳车手。",
+ "At the season's end, of everyone in the group (a season not driven: 0 points):": "赛季末，组内所有人中（不参赛的赛季计 0 分）：",
+ "Groups of %d, dealt by driver rating each season; points, prize money and promotion are a group's.": "每组 %d 人，每个赛季按车手评分分配；积分、奖金和升级按组计算。",
+ "%d UP  ·  %d DOWN  ·  BEST %d OF %d COUNT": "%d 升  ·  %d 降  ·  取最好 %d 场（共 %d 场）"
 }

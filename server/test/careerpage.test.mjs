@@ -35,7 +35,10 @@ test('the page: the ladder, the season\'s five rallies, the route, the garage, t
   // ROAD TO PRO: best 4 of 5, the Finale's points, groups, the sponsor market, the press, the calendar buttons
   assert.match(body, /The best 4 of the 5 count/);
   assert.match(body, /38-27-23-18-15-12-9-6-3-2/);
-  assert.match(body, /split into even groups/);
+  assert.match(body, /Groups of 30, dealt by driver rating/);
+  assert.match(body, /Continental two, National four, Club eight/, 'the pyramid');
+  assert.match(body, /8 groups of 30 · 240 places/);
+  assert.match(body, /Off weeks: Historic H3/, 'each tier\'s historic class');
   assert.match(body, /pitch to up to 3 of them/);
   assert.match(body, /The press/);
   assert.doesNotMatch(body, /[Ss]anction/);

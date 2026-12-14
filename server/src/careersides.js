@@ -13,7 +13,7 @@ import { catalog, checkEvent, eventStatus, newCode, OFFICIAL_OWNER } from './lea
 import { drawStages } from './cups.js';
 import { autoOpen } from './customrules.js';
 import { routesRows } from './leaguesapi.js';
-import { CAREER_RULES, careerWeather, champsOfTier, seeded, SIDES, sideCalendar, sideName, sidePay, sponsorOf, TIERS,
+import { CAREER_RULES, careerWeather, champsOfTier, historicOf, seeded, SIDES, sideCalendar, sideName, sidePay, sponsorOf, TIERS,
   tierIndex } from './careerdata.js';
 
 const DAY = 86400000, HOUR = 3600000, MIN = 60000;
@@ -66,7 +66,8 @@ async function makeSingle(env, s, x, now, leagues) {
   for (const tier of TIERS) {
     const mine = { ...x, ...sideCalendar(s, tierIndex(tier.id)).find((y) => y.week === x.week && y.kind === x.kind) };
     for (const c of champsOfTier(tier.id)) {
-      const k = checkEvent({ name: sideName(mine), rally: x.rally, carClasses: c.classes, rules: CAREER_RULES, stages,
+      // (driven in the tier's historic class: the user, 14 Dec 2026, "have historic events instead")
+      const k = checkEvent({ name: sideName(mine), rally: x.rally, carClasses: historicOf(tier.id).classes, rules: CAREER_RULES, stages,
         opens: x.opens, closes: x.closes }, cat, now);
       if (k.error) { console.error('career side', c.key, x.kind, k.error); continue; }
       const v = k.value;
@@ -96,7 +97,7 @@ async function makeFriendly(env, s, x, now, leagues) {
     for (const tier of TIERS) {
       for (const c of champsOfTier(tier.id)) {
         // (live, one car at a time on a timed queue: no superrally, a retirement is out)
-        const k = checkEvent({ name: sideName(x, slot), rally: x.rally, carClasses: c.classes, rules: { ...CAREER_RULES, superrally: 0 }, stages,
+        const k = checkEvent({ name: sideName(x, slot), rally: x.rally, carClasses: historicOf(tier.id).classes, rules: { ...CAREER_RULES, superrally: 0 }, stages,
           opens: slot.starts, closes: slot.starts + openMs }, cat, now);
         if (k.error) { console.error('career friendly', c.key, k.error); continue; }
         const v = k.value;

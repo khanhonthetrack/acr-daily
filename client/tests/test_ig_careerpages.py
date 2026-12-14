@@ -196,21 +196,16 @@ class Pages(unittest.TestCase):
         self.assertEqual(ig.app.api.posted, [('pitch', {'brands': ['halden', 'bramble', 'copperline']})])
         self.draw(ig, 'manage')
 
-    def test_modern_or_historic_switched_only_at_a_seasons_beginning(self):
-        started, settled = load('started'), load('settled')
-        self.assertEqual(started['me']['canChange'], ['rookie-h'], 'week 1, no rally started yet: open')
-        ig = Ig(started, api=Api(started))
-        node = json.dumps(self.draw(ig, 'manage'))
-        self.assertIn('career.champ:rookie-h', node)
-        ig_career.click(ig, 'champ', 'rookie-h')
-        self.assertEqual(ig.asked[0], 'SWITCH CHAMPIONSHIP')
-        self.assertIn('whole season', ig.asked[1][1])
-        ig.asked[3]()
-        self.assertEqual(ig.app.api.posted, [('champ', {'champ': 'rookie-h'})])
-        self.assertEqual(settled['me']['canChange'], [], 'a rally driven: closed until the off-season')
-        node = json.dumps(self.draw(Ig(settled), 'manage'))
+    def test_one_championship_a_tier_and_its_historic_off_weeks(self):
+        started = load('started')
+        self.assertNotIn('canChange', started['me'])
+        self.assertEqual(started['me']['historic']['classes'], ['H3'])
+        node = json.dumps(self.draw(Ig(started), 'manage'))
         self.assertNotIn('career.champ:', node)
-        self.assertIn('switch only at a season', node)
+        self.assertIn('Off weeks: Historic H3', node)
+        rules = started['rules']
+        self.assertEqual([c['key'] for c in rules['champs']], ['rookie-m', 'club-m', 'national-m', 'continental-m', 'world-m'])
+        self.assertEqual([t['groups'] for t in rules['tiers']], [None, 8, 4, 2, 1])
 
     def test_the_press_question_by_question(self):
         d = load('settled')
@@ -270,7 +265,7 @@ class Actions(unittest.TestCase):
         self.assertEqual(title, 'START YOUR CAREER')
         self.assertIn('€25,000', lines[0])
         fn()
-        self.assertEqual(ig.app.api.posted, [('start', {'side': 'historic'})])
+        self.assertEqual(ig.app.api.posted, [('start', {})])
         cr = ig.app.career
         self.assertTrue(cr.ok)
         self.assertTrue(cr.started)
