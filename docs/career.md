@@ -12,6 +12,14 @@ auction house's lots, the money, sponsors and teams, the signed-in driver's care
 the app's CAREER tab is on the test-build branch only until it is released. While it is off, the app's CAREER pages say
 it opens soon (the API answers 404) and LICENCES stays open.
 
+**ROAD TO PRO** (the user, 14 Dec 2026, branch `road-to-pro`; the design canvas:
+https://claude.ai/artifact/5HyCQPA9uRwTRa4VMDKMdS): seasons of 13 weeks from Tuesday 5 January 2027 (twelve of racing,
+the off-season the thirteenth), five events a season of which the best four count, a one-day Season Finale, even groups
+past 30 drivers, a backer for everyone and the brands' seats fought for in a sponsor market, multiple-choice interviews
+that shape an image the sponsors look at, a calendar for Google Calendar and Outlook, an HQ of tiles in the app. No
+sanctioned events (the user: "Skip sanctioned events, dont introduce them"). Migration 0082 (`server/src/careermarket.js`,
+`server/src/careerpress.js`, `server/src/careercal.js`).
+
 A career starts with the **Rookie licence**: a medal (bronze or better) on each of its 15 tests. Every licence is
 earned the same way, a medal on all its tests; gold on all of them is the **gold licence**, a bonus.
 
@@ -34,12 +42,13 @@ short or made twice never pays or makes anything twice. A season's rallies are m
 
 | | |
 |---|---|
-| A year | 4 seasons of 13 weeks (91 days), from `CAREER_EPOCH` (Monday 7 December 2026, 00:00 UTC). |
-| Seasons | Named by the weather they get: **Winter** (December to early March), **Spring**, **Summer**, **Autumn**, and the year most of them falls in: *Winter 2027*, *Spring 2027*... |
-| A week | Monday 00:00 UTC to the next Monday. |
-| Rallies | **Five** a season, the championship's rounds: each opens on a Monday (weeks 1, 4, 7, 10 and 12) and is open two weeks; weeks 3, 6 and 9 are off. The fifth is the **Season Finale** (entry ×1.5, prize money ×1.5). |
+| A year | 4 seasons of 13 weeks (91 days), from `CAREER_EPOCH` (**Tuesday 5 January 2027**, 00:00 UTC; the user: "Season starts from first tuesday of 2027"). 4 × 13 weeks = 364 days, so every season starts on a Tuesday (Spring 6 April, Summer 6 July, Autumn 5 October, Winter 2028 4 January). |
+| Seasons | Named by the weather they get: **Winter** (January to March), **Spring**, **Summer**, **Autumn**, and their year: *Winter 2027*, *Spring 2027*... |
+| A week | Tuesday 00:00 UTC to the next Tuesday. |
+| Events | **Five** a season, the championship's rounds: rallies in weeks **1-2, 4-5, 7-8 and 10-11** (open two weeks each), and the **Season Finale in week 12** (open one week). **The best 4 of the 5 count** (the user: "It's 1-12 and 13 is free. So 1-2, 4-5, 7-8, 10-11 and 12. Only performance from best 4 out of 5 events is counted"). |
 | Off weeks | Weeks 3, 6 and 9: the **side events** (below). No points. |
-| The season's end | The last Monday: the standings are final, prize money paid, drivers promoted and relegated, contracts end; the new season starts at once. |
+| The season's end | As the Finale closes (week 12's end): the standings are final, prize money paid, drivers promoted and relegated, contracts end. |
+| The off-season | **Week 13**, no event: the next season's showroom batch on sale, the next season's team offers, the media day's interview and the pre-season sponsor pitch window. The groups are dealt as the next season starts. |
 
 Every season drives each of the game's five countries once, the order turning with the seasons (`ROTATIONS`: Winter
 Monte Carlo, Sweden, Wales, Alsace, Greece; Spring Alsace, Greece, Sweden, Wales, Monte Carlo; Summer Greece, Wales,
@@ -52,11 +61,21 @@ races one of their tier's (and may change to the other at any time: the points s
 
 | Tier | Licence to get in | Modern | Historic |
 |---|---|---|---|
-| Rookie | none | Junior Rally Cup · Rally4 (Peugeot 208) | Historic Trophy · H3 (Mini, Fulvia, Alfa GTA) |
+| Rookie | Rookie (to start a career) | Junior Rally Cup · Rally4 (Peugeot 208) | Historic Trophy · H3 (Mini, Fulvia, Alfa GTA) |
 | Club | Club | Kit Car Cup · K11 (Peugeot 306 Maxi) | Classic Club Series · H2 (Alpine A110, Fiat 124) |
 | National | National | National Rally2 · Rally2 (Polo, i20, Fabia) | National Historic · H1 (Stratos, 131, Quattro Gr4) |
 | Continental | Continental | Group A Masters · A8 (Delta Integrale, Impreza S3) | Group B Trophy · B (037, Delta S4) |
 | World | World | World Rally Series · WR (206 WRC, Xsara WRC) | Group S Legends · S (Delta S4 Evo2) |
+
+**Everyone starts in Rookie** (Modern or Historic), with the Rookie licence. A tier's licence is needed to be promoted
+into it and to **buy its cars** (at the showroom and at the auction house: a driver may buy ahead, before racing there).
+
+**Groups** (the user: "Figure out a way to distribute people"): a championship of more than 30 drivers is split into
+groups of 20 to 30 (`groupsFor`: 70 drivers make three), dealt at each season's start by driver rating (`ratings`), the
+strongest to each group in turn and back (`dealGroups`), so each group's field is as strong as the others. A driver who
+joins mid-season, or changes championship, goes into the smallest group (a new one past 30). Every group drives the same
+rallies on the same roads (one event a championship); its results are placed among the group (`groupView`), so points,
+prize money (a group's purse by its own finishers), promotion and relegation, and the sponsors' seats are a group's.
 
 Each championship is an official league of ACR Daily's (`leagues.career` = its key, e.g. `rookie-m`), unlisted:
 the career puts its drivers in it. Its rounds are its events, its season one of the league's seasons.
@@ -78,16 +97,21 @@ everyone drives, some drive more.
 | Continental | SS1-SS18 | and day 3's morning |
 | World | SS1-SS20 | all three days |
 
-Every career event (the championships' rallies, the side events, a sanctioned event) is in the game's **Hardcore Mode
+**The Season Finale** (the user: "last week is a special week event to get money as usual, and the
+delegation/relegation happens"): one day, a loop of 4 roads driven twice (8 stages: an event's most in a day), a Service
+Park before each pass; Rookie drives the first loop (4), Club 6, National and up all 8. Entry ×1.5, prize money ×2,
+points ×1.5 (38-27-23-18-15-12-9-6-3-2, the Power Stage 8-6-5-3-2).
+
+Every career event (the championships' rallies, the side events) is in the game's **Hardcore Mode
 with no respawn** (`CAREER_RULES`; the user, 7 Dec 2026): damage, wear, failures and penalties locked at Realistic, and
 a car that can't go on is retired (a DNF, below). Each tier's last stage is its **Power Stage**. The stages and their weather
 are hidden until a driver's DRIVE; the results show as they come in.
 
 ### Points, promotion, relegation
 
-- Points, the world championship's: 25-18-15-12-10-8-6-4-2-1 to the top ten; the Power Stage 5-4-3-2-1. Every rally
-  counts: no drops.
-- At the season's end, of the drivers who started 3 rallies or more in their championship:
+- Points, the world championship's: 25-18-15-12-10-8-6-4-2-1 to the top ten; the Power Stage 5-4-3-2-1 (the Finale's ×1.5). **The
+  best 4 of the 5 count**: once all five have run, the lowest is dropped (missing one is the drop).
+- At the season's end, of the drivers who started 3 rallies or more, **in each group**:
   - the **top 20 %** (at least one: the champion) go **up** a tier, if they hold the next tier's licence. Without it the
     promotion waits for them until the end of the next season: earned in its first four weeks, they move up at once;
     later, at that season's end.
@@ -99,7 +123,10 @@ are hidden until a driver's DRIVE; the results show as they come in.
 
 Career money is euros, a currency of its own: it is never ACR Daily's credits, can't be bought, sent or cashed.
 
-A new career starts with **€35,000**. Everything below is scaled by the tier: Rookie ×1, Club ×2, National ×4,
+A new career starts with **€25,000** of savings (was 35,000) and a **backer**: enough for a new Mini Cooper S (€14,000)
+and about four rallies' running costs with no income at all (a Rookie rally costs about €2,500: the entry 1,200, two
+Service Parks about 800, the garage after a clean rally about 500; a crash about 4,000), the €6,000 overdraft behind it
+for entries and repairs. The Modern Rookie car, the 208 Rally4, is €20,000 (was 26,000), leaving 5,000. Everything below is scaled by the tier: Rookie ×1, Club ×2, National ×4,
 Continental ×8, World ×16 (the *M* below).
 
 ### What comes in
@@ -107,7 +134,8 @@ Continental ×8, World ×16 (the *M* below).
 | | |
 |---|---|
 | Start money | €1,000 × M for finishing a rally. |
-| Prize money | A rally's purse, €15,000 × M (Finale ×1.5), 25-18-15-12-10-8-6-4-2 % to the top nine. A small field gets less: × (0.4 + 0.06 a finisher), at most × 1 (10 finishers). |
+| The backer | €300 × M each championship rally started (finished or not): every driver's, no slot, no objective. |
+| Prize money | A rally's purse, €15,000 × M (Finale ×2), 25-18-15-12-10-8-6-4-2 % to the top nine. A small field gets less: × (0.4 + 0.06 a finisher), at most × 1 (10 finishers). |
 | The season | Top five of a championship: €15,000 / 9,000 / 6,000 / 4,000 / 2,500 × M. Promoted: €10,000 × the new tier's M. |
 | Sponsors | A retainer each rally started, a bonus for each rally's objective met, a bonus for the season's goal (below). |
 | A team | A season's budget to spend, a salary, bonuses (below). |
@@ -135,7 +163,7 @@ until there is money again: the jobs and the licences always pay, and a car can 
 | Car | New |
 |---|---|
 | Mini Cooper S · Alfa GTA 1300 · Lancia Fulvia HF | €14,000 · €16,000 · €18,000 |
-| Peugeot 208 Rally4 | €26,000 |
+| Peugeot 208 Rally4 | €20,000 |
 | Fiat 124 Abarth · Alpine A110 | €34,000 · €38,000 |
 | Peugeot 306 Maxi | €52,000 |
 | Fiat 131 Abarth · Lancia Stratos · Audi Quattro Gr4 | €62,000 · €78,000 · €84,000 |
@@ -171,12 +199,59 @@ at half the estimate's low end.
 - `GET /api/career/auctions` (anyone: the lots, and a signed-in driver's bids and lots), `POST
   /api/career/auction/list`, `/auction/bid`, `/auction/withdraw`; `POST /api/career/car/sell` (to the house).
 
-### Sponsors
+### Sponsors: a backer for everyone, the brands' seats fought for
 
-Thirteen companies (made up), each with a personality: what it pays for, and a logo of its own. A driver gets three
-offers a season (more when a slot is free at week 7), from the sponsors of their tier their reputation reaches; slots:
-Rookie 1, Club and National 2, Continental and World 3. A contract runs to the season's end; released early, it pays
-nothing more.
+The user, 14 Dec 2026: "Design how you attract sponsors. Is everyone given a sponsor? Do you have to fight for it with
+other drivers online?"; their pick: a backer for everyone, the brands' seats fought for (`server/src/careermarket.js`).
+
+- **The backer**: every driver's, from the start: €300 × M a rally started. Nobody starts a season with nothing.
+- **The brands** (thirteen, made up, each with a logo, what it pays for, and **the image it wants**: Showman, Professional
+  or Fan favourite) have **a few seats in each group**: Rookie 2, Club 3, National 3, Continental 4, World 4 (Rookie: 8
+  brands × 2 = 16 seats for a group of 24 with one slot each). Sponsor slots on the car: Rookie 1, Club and National 2,
+  Continental and World 3.
+- **Pitch windows**: the off-season week (for the whole next season; the first season's runs until 5 January 2027) and
+  week 6 (the seats still free, for the rest of the season). A driver pitches to up to 3 brands of their tier (and
+  reputation), in their order (`POST /api/career/pitch {brands}`).
+- **A pitch's score** (0-100): 40 % results (the place in the group: last season's for the pre-season window, this
+  season's so far for week 6; none yet: 50), 30 % reputation (to 100), 30 % the image's fit (the trait the brand wants);
+  a Sponsor Day finished this season adds 15 for its host. The pitches and their scores are **public** and move until
+  the close (`market` in GET /api/career: each brand's seats, who pitches, the board).
+- **The close** (the cron, `closePitches`): each group's pitches matched as a **stable match** (`matchPitches`: drivers
+  ask in their order, each brand keeps its best pitches for its free seats; a driver with two slots can win two). The
+  contract's retainer is ×0.8 to ×1.2 by the image's fit at the close; the others are told who took the seats.
+- **Kept, or not** (the user's pick: "Warning, then drop"): a brand's objective missed 3 rallies running, or the trait it
+  wants under 30: a warning; the next time, it ends the contract (`dropped`; what it paid is kept).
+
+| Sponsor | Wants | Each rally | The season's goal |
+|---|---|---|---|
+| Kestrel Fuels | Showman | top 5 | top 3 in the championship |
+| Halden Insurance | Professional | finish with no part under 80 % | no DNF in 4 rallies or more |
+| Nordlys Tyres | Fan favourite | top 3 on snow or gravel | 2 such podiums |
+| Bramble Coffee | Fan favourite | finish | all 5 rallies finished |
+| Ferrovia Logistics | Professional | each stage won (3 at most) | 8 stage wins |
+| Copperline Telecom | Showman | better than the rally before | higher than last season |
+| Atlas Brakes | Professional | finish without a penalty | 4 such rallies |
+| Vireo Energy | Fan favourite | top 3 on the Power Stage | 3 such rallies |
+| Marlow Watches | Professional | within 5 % of the winner | 3 such rallies |
+| Granite Bank | Professional | (a big retainer) | top 3 in the championship |
+| Pinewood Outdoor | Fan favourite | top 5 on gravel | 2 such rallies |
+| Riviera Motors | Showman | top 5 on tarmac | 2 such rallies |
+| Northwind Air | Showman | beat your rival (one you called out, or the driver just above you) | 3 rivals beaten |
+
+### The press and the image
+
+The user: "design that how you answer in interviews (multiple choice questions) affect the sponsors, similar as in F1";
+their picks: after each rally and a pre-season media day, the answers public quotes (`server/src/careerpress.js`).
+
+- **The image**: three traits, 0-100, from 50: **Showman**, **Professional**, **Fan favourite**. Each answer moves one
+  or two by 2 to 8; a week moves each back toward 50 by 1, so the latest answers count most.
+- **After each championship rally** (as it settles): 3 questions picked for how it went (a win, a podium, points, the
+  back of the field, a retirement; the rival beaten or not; the Finale), open until the next rally opens.
+- **The media day**: 5 questions as the off-season starts (and as a career starts), before the sponsor pitches.
+- Not answered by the close: "no comment" (Fan favourite −2 a question). A week's job may be "Answer the press".
+- **Public**: the answers are quotes (`GET /api/career/quotes`, the website's career page, the driver's own). Some
+  answers **call out a rival** (the winner, or the rival): they are told in their news, and each is the other's rival
+  for the season (Northwind Air pays for beating them).
 
 | Sponsor | Each rally | The season's goal |
 |---|---|---|
@@ -223,7 +298,7 @@ suffers); met: it offers again.
 
 Each week, three side jobs for every driver of a tier (the same three), paid as soon as they are done (checked when the
 CAREER page loads and by the cron). From: finish 3 dailies; a daily in the top half; a time in this week's time trial;
-a licence gold; a REMIX finished; a CODRIVER run finished; a sanctioned event finished. €250 to €500 × M each.
+a licence gold; a REMIX finished; a CODRIVER run finished; the press answered. €250 to €500 × M each.
 
 ### Reputation
 
@@ -238,7 +313,7 @@ some sponsor event to get sponsors. Or a friendy custom multiplayer which 2 time
 only take part once ...). But they are not included in the championship standings but u get money."
 (`server/src/careerdata.js` `SIDES`, `sideCalendar`; `server/src/careersides.js`.)
 
-Each off week has one of three single-player events, in an order drawn for the season, open from its Monday to the
+Each off week has one of three single-player events, in an order drawn for the season, open from its Tuesday to the
 next; one of the three weeks (drawn too) also has the **Weekend Friendly**. All are career events of the driver's own
 championship: the active career car, Hardcore Mode with no respawn, the car's damage in and out, the Service Park by
 the minute, a DNF's truck paid. None costs an entry, a crew fee or a premium; none counts in the standings (the
@@ -248,8 +323,8 @@ events have no season). The pay is × the tier's M (Rookie's below).
 |---|---|---|---|
 | **Test Day** | 3 stages on the next rally's roads: a team's test programme. | €350 a stage finished (a DNF keeps the stages before it), €600 more for a car back with no part under 80 %. | +3 finished |
 | **Fan Show** | 2 short stages (14 km at most) on the last rally's roads, in front of the crowds. | An appearance fee of €400 + €10 a point of reputation (€1,500 at most), and €1,200 / €700 / €400 to the three fastest career drivers. | +4, +2 for the fastest |
-| **Sponsor Day** | 3 stages hosted by a sponsor who looks at the tier (its name on the event: *Nordlys Tyres Day · Wales*). | €500, and that sponsor's **offer** on DEALS for the rest of the season, whatever the driver's reputation (`offersOf`: `sponsorDay`). | +3 |
-| **Weekend Friendly** | 4 stages, **live, one car at a time** (a championship's live round: `custom_events` owned by ACR Daily, private to the championship), on its **Saturday at 18:00 UTC** and again on its **Sunday at 14:00 UTC**. Registration from the week's Monday (the app's SEASON page: REGISTER, or the event's page `/c/<id>`); a driver is in **one of the two** (refused at the sign-up and again at the start). | €400 to finish, and €4,000 split 40-25-15-10-6-4 % among the career finishers. | +4, +2 for the winner |
+| **Sponsor Day** | 3 stages hosted by a sponsor who looks at the tier (its name on the event: *Nordlys Tyres Day · Wales*). | €500, and **15 more on the next pitch** to that sponsor (the sponsor market). | +3 |
+| **Weekend Friendly** | 4 stages, **live, one car at a time** (a championship's live round: `custom_events` owned by ACR Daily, private to the championship), on its **Saturday at 18:00 UTC** and again on its **Sunday at 14:00 UTC**. Registration from the week's start (its Tuesday) (the app's SEASON page: REGISTER, or the event's page `/c/<id>`); a driver is in **one of the two** (refused at the sign-up and again at the start). | €400 to finish, and €4,000 split 40-25-15-10-6-4 % among the career finishers. | +4, +2 for the winner |
 
 A DNF in any of them costs 2 reputation, and the truck. They are made a week before they open, one kind each run of
 the cron (`makeSides`); a Weekend Friendly session's rally is made as it starts (`liverallies.publish` writes its
@@ -257,16 +332,15 @@ the cron (`makeSides`); a Weekend Friendly session's rally is made as it starts 
 with its pay in words, its event, the driver's result; the friendly's two sessions with their sign-ups); the rules
 (`rules.sides`) have each one's pay for every tier; the website's career page shows the season's four.
 
-## Sanctioned events
+## Calendar
 
-A Community organizer's rally or championship round can be **sanctioned** for a tier (`POST /api/career/sanction`:
-on the website's event page, a box for its organizer while CAREER is on, `GET /api/career/sanction?eventId=`; taken
-back until it opens): it must not have opened yet, have damage on, the tier's cars (one of its championships'
-classes) and at least half the tier's stages. It shows as SANCTIONED on the app's CAREER › SEASON. For the career drivers of that tier who drive
-it, it is part of their career: their active car, an entry fee the organizer sets (0 to €1,000 × M), the Service Park
-by the minute, the car's damage in and out; and a prize: 80 % of the career drivers' fees and ACR Daily's €2,000 × M
-(from 4 career finishers), 40-25-15-10-6-4 % to the top six career drivers. No championship points; reputation.
-Other drivers drive it as any event.
+`GET /career/cal/<steam id>.ics` (`server/src/careercal.js`): an iCalendar feed of the driver's championship, this season
+and the next (the rallies, the Finale, the side events and the Weekend Friendly's two sessions, the week-6 pitch window,
+the off-season), a reminder a day before a rally closes; it follows the driver (promoted or relegated, the feed changes
+with them). `/career/cal.ics` is everyone's. The app's CALENDAR and the website give **Add to Google Calendar**
+(`calendar.google.com/calendar/r?cid=webcal://...`), **Add to Outlook** (`outlook.live.com/calendar/0/addfromweb?url=...`),
+webcal for Apple's and the rest, and a download (a copy that never changes). Google and Outlook look at a followed
+calendar every few hours.
 
 ## In the game
 
@@ -288,19 +362,20 @@ line (or a retirement) the car's damage is what the car keeps for the next rally
 
 ## The app
 
-CAREER's pages: **HQ** (the driver's card, the rally open now with its photo, DRIVE and the driver's part of the route,
-the car, this rally's money, where they stand (the season's list with the side events among the rallies), the news),
-**SEASON** (the five rallies, the off weeks' side events with REGISTER for the friendly, the route a tier a row, the
-points, sanctioned events, this week's jobs), **STANDINGS** (the ten championships' logos, the table, the promotion
-and relegation places), **GARAGE** (the cars with the game's own car pictures and their makers' badges, each car's
-chassis and story, each part's life, repairs; RACE THIS CAR, AUCTION IT, SELL NOW), **DEALER** (the season's runs, how
-many are left, BUY or RENT), **AUCTIONS** (the lots of the driver's tier, all, or their own; BID, a bid at the low
-estimate, putting a car up), **DEALS** (sponsors and teams with their logos: offers, contracts, objectives),
-**FINANCES** (the money, held in bids, the season's in and out, crew and insurance), **LICENCES**. Without the Rookie
-licence, START sends the driver to LICENCES.
+ROAD TO PRO's tabs (the user: "a special HQ menu ... make use of the tiles, tabs"): **HQ** (a menu of tiles: the next
+event as the big one, the calendar, the standings, management, the garage, the showroom, the auction house; the press
+waiting, the news, this week's jobs), **NEXT EVENT** (the rally open now with DRIVE, my part of the route, my car and its
+repairs, this rally's money), **CALENDAR** (the 13 weeks, what comes next, the calendar links, the side events),
+**STANDINGS** (the ten championships, a tab per group, the promotion and relegation places), **GARAGE & SHOWROOM** (the
+cars, the crew and insurance; the batch on sale, the tier above locked without its licence), **AUCTION HOUSE** (my tier,
+all, drivers' lots, the house's lots with their story, mine), **MANAGEMENT** (the sponsors and the backer, the team,
+the crew and insurance, the money, the reputation and the image), and from them the **SPONSOR MARKET** (pitches) and
+the **PRESS** (an interview, question by question, each answer's effect shown). Without the Rookie licence, START sends
+the driver to LICENCES.
 
 ## Not in this build
 
 - ACR Daily's official LIVE career events (a monthly showdown at a set hour, through `server/src/liverallies.js`).
+- Sanctioned events (community events counting for the career): taken out (the user, 14 Dec 2026).
 - An AI field to race against when few drivers are in a championship.
 - Staff with skills, parts development.
