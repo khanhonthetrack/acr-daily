@@ -29,6 +29,8 @@ export const BUILDS = {
   '0.4.5-acrd.13': [58250817, 'eac5fa50bc69f855adb0eed37b65086c9f7793517c9a3fc0f82cb6574132b73e'],
   // (a licence test's stop control after its finish; no ground over the road: Elatia's never ended, R6 under the ground)
   '0.4.5-acrd.14': [58255868, 'eb02ae669d48143c39333f7a3f62bc30f38ac342cad22d608ad56d395624d503'],
+  // (room to stop after a licence test's finish on Fredriksberg: its stage ended 9 m after the line)
+  '0.4.5-acrd.15': [58256277, '3fadb86388d9f783fe43f831ec0e46a1bf170e78fa7accb93cfb102ee4985903'],
 };
 
 /** The one an app puts stages into the game with, and takes them out (client remix.INSTALLER): the newest. */

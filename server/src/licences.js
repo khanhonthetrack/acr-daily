@@ -80,14 +80,16 @@ export const LC = {
   // (acrd.13: a licence test's start and finish lines at the ends of its section: timed start to finish)
   // (acrd.14: the stop control after the moved finish: Elatia's tests never ended, Bollene's ended on the line; the
   // surrounding ground's coarse LODs kept under the road: on Elatia's start the car drove under a grid of ground)
-  build: '0.4.5-acrd.14',
+  // (acrd.15: room to stop after the finish on Fredriksberg: its last piece, 59 m, ended the stage 9 m after the line;
+  // the others' stages as acrd.14's. 14 Dec 2026: Club to World driven start to stop on acrd.14, Fredriksberg's on .15)
+  build: '0.4.5-acrd.15',
   // the builds before it an app may know instead, newest first: the newest one an app can fetch makes its tests
   // (0.2.13 knows acrd.5, not acrd.6: it keeps making them with acrd.5, not acrd.1; 0.2.14 knows acrd.7)
-  older: ['0.4.5-acrd.13', '0.4.5-acrd.12', '0.4.5-acrd.11', '0.4.5-acrd.10', '0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6',
+  older: ['0.4.5-acrd.14', '0.4.5-acrd.13', '0.4.5-acrd.12', '0.4.5-acrd.11', '0.4.5-acrd.10', '0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6',
     '0.4.5-acrd.5'],
   // the builds whose stages are timed start to finish (their lines at the section's ends): only an app making the
   // tests with one of these drives them (stageTimed), the others see them coming soon
-  stageTimed: ['0.4.5-acrd.13', '0.4.5-acrd.14'],
+  stageTimed: ['0.4.5-acrd.13', '0.4.5-acrd.14', '0.4.5-acrd.15'],
   launchMs: 2500,               // the standing start's cost on the model's flying-start time (an estimate)
   lineM: 20,                    // the start line 10 m before the section, the finish line 10 m after it
   // the licences not open yet, whatever a driver has earned (the user, 11 Dec 2026: "For licence just keep rookie open
@@ -110,7 +112,10 @@ export const LC = {
   // the model against real runs, test by test (the same fit: each test's time over every driver who drove it, against
   // their other tests; shrunk where few drove it): R1's 200 m straight is quicker than the model has it, the Mini's
   // and the Fulvia's standing starts slower. Tests not here: 1.
-  tune: { 'rookie-01': 0.95, 'rookie-02': 1.01, 'rookie-03': 1.03, 'rookie-04': 1.03 },
+  // (14 Dec 2026, 61 best times of 21 drivers, the fit centred on R1-R4, server/tools/licence-tune.mjs --min 5: R1-R4 as
+  // they were, within 2 %; R5's two blind crests 17 % slower than the model for all three who drove it: no gold, no
+  // silver. Made easier only: a medal once shown stays.)
+  tune: { 'rookie-01': 0.95, 'rookie-02': 1.01, 'rookie-03': 1.03, 'rookie-04': 1.03, 'rookie-05': 1.11 },
 };
 export const MEDALS = ['gold', 'silver', 'bronze'];
 
