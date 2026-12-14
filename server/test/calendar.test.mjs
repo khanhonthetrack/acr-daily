@@ -155,7 +155,7 @@ test('the links: Google Calendar, Outlook.com, Microsoft 365 and webcal subscrib
   const l = calendarLinks(SITE, t);
   assert.equal(l.ics, `${SITE}/cal/${t}.ics`);
   assert.equal(l.webcal, `webcal://acrdaily.com/cal/${t}.ics`);
-  assert.equal(l.google, `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(l.webcal)}`);
+  assert.equal(l.google, `https://calendar.google.com/calendar/r?cid=webcal://acrdaily.com/cal/${t}.ics`);
   assert.ok(l.outlook.startsWith('https://outlook.live.com/calendar/0/addfromweb?url=' + encodeURIComponent(l.ics)));
   assert.ok(l.office.startsWith('https://outlook.office.com/calendar/0/addfromweb?url='));
   assert.equal(l.download, `${l.ics}?download=1`);
@@ -201,4 +201,37 @@ test('the API: my list and links (one feed, made once), a new link stops the old
   assert.equal((await ask('/cal/not-a-token.ics', { me: null })).status, 404);
   assert.equal(await ask('/api/me/other'), null);
   assert.ok(CAL.listMax > 0);
+});
+
+test('the subscription keeps itself up to date: fetched again, a moved event has new times under its UID, a new one is added, a left one goes', async () => {
+  const w = world();
+  w.league('champ001', 'league', 'Club Championship'); w.member('champ001');
+  const r1 = w.event('champ001', 'Rally Alsace', NOW + 2 * D, NOW + 9 * D);
+  const url = new URL(SITE + '/api/me/calendar');
+  const api = await (await calendarApi(new Request(url), w.env, url.pathname, url, { steam_id: ME, name: 'Me' }, true, NOW, { json, err })).json();
+  const feed = new URL(api.feed.ics);
+  const fetchFeed = async (now) => {
+    const res = await calendarApi(new Request(feed), w.env, feed.pathname, feed, null, true, now, { json, err });
+    assert.equal(res.status, 200);
+    assert.match(res.headers.get('Cache-Control'), /max-age=\d+/);
+    const text = (await res.text()).replace(/\r\n /g, '');
+    assert.match(text, /REFRESH-INTERVAL;VALUE=DURATION:PT1H\r\nX-PUBLISHED-TTL:PT1H/);
+    const evs = {};
+    for (const m of text.matchAll(/BEGIN:VEVENT\r\n([\s\S]*?)END:VEVENT/g)) {
+      evs[m[1].match(/UID:(.*)/)[1]] = { start: m[1].match(/DTSTART:(.*)/)[1], summary: m[1].match(/SUMMARY:(.*)/)[1] };
+    }
+    return evs;
+  };
+  const first = await fetchFeed(NOW);
+  assert.deepEqual(Object.keys(first), [`ev-${r1}@acrdaily.com`]);
+  assert.equal(first[`ev-${r1}@acrdaily.com`].start, '20261216T180000Z');
+  // the round moved a day later, a new rally entered, then I leave the championship
+  w.db.prepare('UPDATE league_events SET opens = ?, closes = ? WHERE id = ?').run(NOW + 3 * D, NOW + 10 * D, r1);
+  w.league('rally001', 'event', 'Sunday Sprint'); w.member('rally001');
+  const r2 = w.event('rally001', 'Sunday Sprint', NOW + 5 * D, NOW + 6 * D);
+  const second = await fetchFeed(NOW + H);
+  assert.deepEqual(Object.keys(second).sort(), [`ev-${r1}@acrdaily.com`, `ev-${r2}@acrdaily.com`].sort());
+  assert.equal(second[`ev-${r1}@acrdaily.com`].start, '20261217T180000Z');
+  w.db.prepare("DELETE FROM league_members WHERE league_id = 'champ001' AND steam_id = ?").run(ME);
+  assert.deepEqual(Object.keys(await fetchFeed(NOW + 2 * H)), [`ev-${r2}@acrdaily.com`]);
 });

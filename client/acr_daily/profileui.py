@@ -47,8 +47,9 @@ CAL_APPS = (('google', _('GOOGLE CALENDAR')), ('outlook', _('OUTLOOK.COM')), ('o
             ('webcal', _('APPLE CALENDAR')))
 CAL_HOW = (_('Every event you are in, in your own calendar: championship rounds, rallies, 1V1s, cups, live rallies and '
              'CUSTOM events. Subscribe once: it keeps itself up to date as you enter events and as their times change.'),
-           _('Google Calendar and Outlook open in your browser to add it. Apple Calendar: on a Mac, an iPhone or an iPad. '
-             'Other apps: copy the link and add it as a calendar from the internet.'),
+           _('Google Calendar and Outlook open in your browser to subscribe. Apple Calendar: on a Mac, an iPhone or an iPad. '
+             'Other apps: copy the link and add it as a calendar from the internet. Subscribed, it updates by itself '
+             '(Google Calendar up to once a day); a downloaded copy never changes.'),
            _('The link is yours alone: anyone who has it sees your events. Shared it by mistake? Make a new one.'))
 
 
@@ -526,13 +527,15 @@ class ProfileUI:
                  wraplength=round(860 * k)).pack(anchor='w', padx=14, pady=(0, 8))
         acts = tk.Frame(p, bg=c.PANEL)
         acts.pack(anchor='w', padx=14, pady=(0, 8))
+        # (subscribing first: the calendar fetches it again by itself; the copy to download, which never changes, below)
+        tk.Label(acts, text=_('SUBSCRIBE IN'), bg=c.PANEL, fg=c.FG2, font=(c.FONT, 9, 'bold')).pack(side='left', padx=(0, 10))
         for i, (key, label) in enumerate(CAL_APPS):
             self._btn(acts, label, lambda key=key: self.calendar_open(key), primary=i == 0, surface=c.PANEL).pack(side='left', padx=(0 if i == 0 else 8, 0))
         more = tk.Frame(p, bg=c.PANEL)
         more.pack(anchor='w', padx=14, pady=(0, 10))
         self._btn(more, _('COPY THE LINK'), lambda: self.calendar_copy() and self.sub_l.configure(text=_('Calendar link copied.')),
                   surface=c.PANEL).pack(side='left')
-        self._btn(more, _('DOWNLOAD .ICS'), lambda: self.calendar_open('download'), surface=c.PANEL).pack(side='left', padx=(8, 0))
+        self._btn(more, _('DOWNLOAD A COPY'), lambda: self.calendar_open('download'), surface=c.PANEL).pack(side='left', padx=(8, 0))
         self._btn(more, _('NEW LINK'), self.calendar_new, surface=c.PANEL).pack(side='left', padx=(8, 0))
         for line in CAL_HOW[1:]:
             tk.Label(p, text=line, bg=c.PANEL, fg=c.FG2, font=(c.FONT, 9), justify='left',

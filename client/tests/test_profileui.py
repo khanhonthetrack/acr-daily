@@ -49,7 +49,7 @@ def calendar():
     ics = 'https://acrdaily.com/cal/pepZ4ekF89534L4DZnsOl1p3fsbfO3wA.ics'
     return {'now': 1797269000000,
             'feed': {'ics': ics, 'webcal': ics.replace('https:', 'webcal:'), 'download': ics + '?download=1',
-                     'google': 'https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Facrdaily.com%2Fcal%2Fx.ics',
+                     'google': 'https://calendar.google.com/calendar/r?cid=webcal://acrdaily.com/cal/x.ics',
                      'outlook': 'https://outlook.live.com/calendar/0/addfromweb?url=x', 'office': 'https://outlook.office.com/calendar/0/addfromweb?url=x'},
             'events': [{'uid': 'ev-12', 'kind': 'league', 'title': 'Rally Alsace · Club Championship', 'start': 1797442000000,
                         'end': 1798046800000, 'url': '/e/12', 'where': 'Alsace', 'car': 'Rally4', 'mine': None},
@@ -186,7 +186,7 @@ class DriverPage(Harness):
         a.open_profile('calendar')
         a.api.my_calendar.assert_called_once()
         said = texts(a.profile_box)
-        for x in ('GOOGLE CALENDAR', 'OUTLOOK.COM', 'OUTLOOK (WORK OR SCHOOL)', 'APPLE CALENDAR', 'COPY THE LINK', 'DOWNLOAD .ICS',
+        for x in ('SUBSCRIBE IN', 'GOOGLE CALENDAR', 'OUTLOOK.COM', 'OUTLOOK (WORK OR SCHOOL)', 'APPLE CALENDAR', 'COPY THE LINK', 'DOWNLOAD A COPY',
                   'NEW LINK', 'Rally Alsace · Club Championship  ›', 'Rally2 · live rally  ›'):
             self.assertIn(x, said)
         self.assertTrue(any(t.startswith('Alsace  ·  Rally4  ·  ') for t in said))

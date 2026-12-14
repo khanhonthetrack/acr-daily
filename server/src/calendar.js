@@ -42,8 +42,10 @@ export function calendarLinks(origin, token, name = 'ACR Daily') {
   const ics = `${origin}/cal/${token}.ics`;
   const webcal = ics.replace(/^https?:/, 'webcal:');
   const n = encodeURIComponent(name);
+  // (Google takes the webcal:// address as it is in cid: a subscription it fetches again by itself, never an import; the
+  // token is base64url, so nothing in it needs escaping)
   return { ics, webcal, download: `${ics}?download=1`,
-    google: `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}`,
+    google: `https://calendar.google.com/calendar/r?cid=${webcal}`,
     outlook: `https://outlook.live.com/calendar/0/addfromweb?url=${encodeURIComponent(ics)}&name=${n}`,
     office: `https://outlook.office.com/calendar/0/addfromweb?url=${encodeURIComponent(ics)}&name=${n}` };
 }

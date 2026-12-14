@@ -387,9 +387,11 @@ def part_calendar(ig, d):
     bw = (HALF - 44 - 12) // 2
     apps = [size((primary if i == 0 else quiet)(tab_id(TAB, 'cal', key), label, sz=17, p=[12, 8, 12, 8], al='f'), w=bw,
                  pad=[0 if i % 2 == 0 else 12, 0, 0, 0]) for i, (key, label) in enumerate(CAL_APPS)]
-    grid = col(row(*apps[:2]), row(*apps[2:], pad=[0, 12, 0, 0]), pad=[0, 16, 0, 0])
+    # (subscribing first: the calendar fetches it again by itself; the copy to download, which never changes, small below)
+    grid = col(kicker(_('Subscribe in'), fg=SOFT), row(*apps[:2], pad=[0, 8, 0, 0]), row(*apps[2:], pad=[0, 12, 0, 0]),
+               pad=[0, 16, 0, 0])
     more = row(quiet(tab_id(TAB, 'calcopy'), _('COPY THE LINK'), sz=16, p=[14, 6, 14, 6]),
-               quiet(tab_id(TAB, 'cal', 'download'), _('DOWNLOAD .ICS'), sz=16, p=[14, 6, 14, 6], pad=[10, 0, 0, 0]),
+               quiet(tab_id(TAB, 'cal', 'download'), _('DOWNLOAD A COPY'), sz=16, p=[14, 6, 14, 6], pad=[10, 0, 0, 0]),
                quiet(tab_id(TAB, 'calnew'), _('NEW LINK'), sz=16, p=[14, 6, 14, 6], pad=[10, 0, 0, 0]), pad=[0, 12, 0, 0])
     said = txt(m.get('calmsg'), 16, 'medium', GOOD, wrap=True, pad=[0, 10, 0, 0]) if m.get('calmsg') else None
     sync = panel(_('Your calendar'), note(CAL_HOW[0]), grid, more, said, note(CAL_HOW[1], pad=[0, 16, 0, 0]),

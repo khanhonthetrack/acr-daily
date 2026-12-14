@@ -79,7 +79,8 @@ td.up{color:var(--good)}td.down{color:var(--bad)}
 tr.me td{background:#1A0B0C}
 td.drv a{text-decoration:none}td.drv a:hover{text-decoration:underline}
 .av{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:-6px;margin-right:8px}
-.calbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.calbtns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}.calbtns.more{margin-top:8px}
+.calbtns .lbl{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--fg2);margin-right:4px}
 .callist{margin-top:14px;border-top:1px solid var(--line)}
 .callist .item .t{font-size:18px;text-transform:none}
 .callist .badge.now{color:var(--good);border-color:var(--good)}
@@ -309,22 +310,24 @@ export function driverPage(sid, env, meta = {}) {
   var CALALL=false;
   function calendar(){var box=$('cal');box.innerHTML='';var card=el('div','card editcard');card.id='calendar';box.appendChild(card);
     add(card,el('h3',null,${tq('Your calendar')}),el('p','note',${tq('Every event you are in, in your own calendar: championship rounds, rallies, 1V1s, cups, live rallies and CUSTOM events. Subscribe once: it keeps itself up to date as you enter events and as their times change.')}));
-    var bt=el('div','calbtns');card.appendChild(bt);var lst=el('div','callist');var how=el('ul','calhow');var cm=el('div','msg');cm.id='cm';
+    // (subscribing first: a calendar that fetches it again by itself; the copy to download below, small)
+    var bt=el('div','calbtns');var bm=el('div','calbtns more');add(card,bt,bm);var lst=el('div','callist');var how=el('ul','calhow');var cm=el('div','msg');cm.id='cm';
     add(card,lst,how,cm);
     api('/api/me/calendar').then(function(c){var f=c.feed;
-      function b(t,h,cls,own){var a=el('a','btn small'+(cls?' '+cls:''),t);a.href=h;if(!own){a.target='_blank';a.rel='noopener'}bt.appendChild(a);return a}
+      function b(t,h,cls,own,to){var a=el('a','btn small'+(cls?' '+cls:''),t);a.href=h;if(!own){a.target='_blank';a.rel='noopener'}(to||bt).appendChild(a);return a}
+      bt.appendChild(el('span','lbl',${tq('Subscribe in')}));
       b(${tq('Google Calendar')},f.google);b(${tq('Outlook.com')},f.outlook,'ghost');b(${tq('Outlook (work or school)')},f.office,'ghost');
       b(${tq('Apple Calendar')},f.webcal,'ghost',true);
-      var cp=el('button','btn ghost small',${tq('Copy the link')});bt.appendChild(cp);
+      var cp=el('button','btn ghost small',${tq('Copy the link')});bm.appendChild(cp);
       cp.onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(f.ics):Promise.reject()).then(function(){msg('cm',${tq('Link copied. In your calendar app, add a calendar from the internet (a subscription) and paste it.')},true)},function(){prompt(${tq('Your calendar link')},f.ics)})};
-      b(${tq('Download .ics')},f.download,'ghost',true);
-      var nw=el('button','btn ghost small',${tq('New link')});bt.appendChild(nw);
+      b(${tq('Download a copy (.ics)')},f.download,'ghost',true,bm);
+      var nw=el('button','btn ghost small',${tq('New link')});bm.appendChild(nw);
       nw.onclick=function(){if(!confirm(${tq('Make a new link? The old one stops working: subscribe again with the new one wherever you used it.')}))return;
         nw.disabled=true;api('/api/me/calendar/reset',{}).then(function(){calendar();msg('cm',${tq('A new link: subscribe again with it.')},true)},function(e){nw.disabled=false;msg('cm',e.message)})};
       how.innerHTML='';[${tq('Google Calendar: opens it on a computer and adds this calendar (Android phones then show it too).')},
         ${tq('Outlook: Outlook.com for a personal account, work or school for Microsoft 365.')},
         ${tq('Apple Calendar: on a Mac, an iPhone or an iPad. Thunderbird and other apps: copy the link and add it as a calendar from the internet.')},
-        ${tq('Calendar apps fetch it again by themselves, every few hours. The .ics download is a copy for today that never changes.')},
+        ${tq('Subscribed, it updates by itself: Apple Calendar and Outlook every few hours, Google Calendar up to once a day. A downloaded copy never changes.')},
         ${tq('The link is yours alone: anyone who has it sees your events. Shared it by mistake? Make a new one.')}].forEach(function(x){how.appendChild(el('li',null,x))});
       calList(lst,c.events||[]);if(location.hash==='#calendar'&&!CALSEEN){CALSEEN=true;card.scrollIntoView()}},function(e){msg('cm',e.message)})}
   var CALSEEN=false;

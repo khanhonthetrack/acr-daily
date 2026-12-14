@@ -52,7 +52,8 @@ class ProfileCalendar(unittest.TestCase):
         node = ig_profile.part_calendar(ig, {})
         self.assertEqual(ingamekit.check(node), [])
         for x in ('profile.cal:google', 'profile.cal:outlook', 'profile.cal:office', 'profile.cal:webcal', 'profile.cal:download',
-                  'profile.calcopy', 'profile.calnew', 'profile.calev:0', 'profile.calev:1', 'Rally Alsace · Club Championship'):
+                  'profile.calcopy', 'profile.calnew', 'profile.calev:0', 'profile.calev:1', 'Rally Alsace · Club Championship',
+                  'SUBSCRIBE IN', 'DOWNLOAD A COPY'):
             self.assertIn(x, str(node))
         ig_profile.click(ig, 'cal', 'google')
         app.calendar_open.assert_called_with('google')

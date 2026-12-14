@@ -80,7 +80,7 @@ export const CHANGELOG = [
     version: '0.2.17', date: '2026-12-15', title: N_("Your events in your own calendar"), photo: 'leagues',
     changes: [
       NEW(N_("PROFILE › CALENDAR: every event you are in, championship rounds, rallies, 1V1s, cups, live rallies and CUSTOM events, the next ones listed.")),
-      NEW(N_("Put them in Google Calendar, Outlook or Apple Calendar in one click: it keeps itself up to date as you enter events and as their times change.")),
+      NEW(N_("Subscribe in Google Calendar, Outlook or Apple Calendar in one click: it keeps itself up to date as you enter events and as their times change.")),
       NOTE(N_("Your calendar's link is yours alone. Shared it by mistake? NEW LINK makes another and the old one stops working.")),
     ],
   },
