@@ -685,6 +685,11 @@ class Api:
         the event as /api/me/events lists it, in full. The server keeps that it was asked."""
         return self._req('POST', '/api/events/%d/reveal' % int(event_id), {}, auth=True)
 
+    def superrally(self, event_id):
+        """A retirement back in the rally at the next Service Park, once (the event's rules.superrally: CAREER's; server
+        leaguesapi.js 'superrally'): -> {status 'running', done (the park's stage), superrally, damage {no, parts}}."""
+        return self._req('POST', '/api/events/%d/superrally' % int(event_id), {}, auth=True)
+
     def route(self, track):
         """A stage's route (to judge a league stage like a daily): [[x, z]...]."""
         return self._req('GET', '/api/route?track=' + urllib.parse.quote(track))['route']

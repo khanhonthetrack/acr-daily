@@ -269,8 +269,7 @@ def start_page(ig, d, subs):
                                        col(txt(t['name'].upper(), 22, 'bold', WHITE, sp=120),
                                            kicker(_('%d stages') % (t.get('stages') or 0) + '  ·  ' + _days(t.get('days')), fg=colour)),
                                        va='c'),
-                                   sp(h=10), *sides,
-                                   kicker(_('licence: %s') % (t.get('licence') or '').capitalize())),
+                                   sp(h=10), *sides),
                                bg=PANEL, ol=LINE2, p=[16, 14, 16, 16]),
                            w=356, pad=[0 if i == 0 else 15, 0, 0, 0]))
     how = [_('A season is 13 weeks: four rallies of two weeks (weeks 1-2, 4-5, 7-8 and 10-11) and the Season Finale in week 12, '
@@ -278,33 +277,27 @@ def start_page(ig, d, subs):
            _('Every rally is one 20-stage route over three days. Each tier drives a part of it: Rookie the first 8 '
              'stages, Club 12, National 16, Continental 18, World all 20. Everyone drives; some drive more.'),
            _('Points as the world championship: 25-18-15-12-10-8-6-4-2-1, and 5-4-3-2-1 on the Power Stage. Past 30 drivers a '
-             'championship is split into even groups; the top 20 %% of a group go up a tier at the season\'s end (with its licence), '
+             'championship is split into even groups; the top 20 %% of a group go up a tier at the season\'s end, '
              'the bottom 15 %% down.') % (),
            _('You start with %s of savings and a backer from home: a new Mini and four rallies. Buy from the showroom\'s numbered '
-             'run, or used at the auction house, as it is; a tier\'s licence buys its cars. Pitch to sponsors against your group; '
-             'the press shapes what they think of you.') % eur(rules.get('startMoney'))]
-    lic = d.get('licence') or {}
-    earned = lic.get('earned', True)
+             'run, or used at the auction house, as it is; any car, for your collection too. No licence needed: every licence '
+             'medal you win pays. Pitch to sponsors against your group; the press shapes what they think of you.') % eur(rules.get('startMoney'))]
     rm, rh = champs.get('rookie-m', {}), champs.get('rookie-h', {})
 
     def way(side, c):
         cars = ', '.join(x['name'] for x in c.get('cars') or [])
         face = col(kicker(SIDE[side]), logo('champ', c.get('key'), 330) or txt(c.get('name', '').upper(), 30, 'bold', WHITE),
                    txt(cars, 15, 'medium', FG2, wrap=True, pad=[0, 4, 0, 10]),
-                   txt(_('START HERE  ›') if earned else _('NEEDS THE ROOKIE LICENCE'), 18, 'bold', ACC_TEXT if earned else MUTED, sp=80))
+                   txt(_('START HERE  ›'), 18, 'bold', ACC_TEXT, sp=80))
         return size(btn(tab_id(TAB, 'start', side), c=face, bg=PANEL, hov=PANEL2, p=[22, 16, 22, 18], ol=LINE2, r=2), w=380,
                     pad=[0, 0, 16, 0])
-    gate = None
-    if not earned:
-        n, total = lic.get('medalled', 0), lic.get('total', 15) or 15
-        gate = _panel(_head(_('first, the rookie licence'), fg=ACC_TEXT),
-                      row(txt('%d / %d' % (n, total), 44, 'bold', WHITE), sp(18),
-                          col(txt(_('A medal on each of its tests: bronze or better.'), 18, 'semi', SOFT),
-                              _bar(n, 420, 10, fg=GOOD if n == total else SLOW, of=total), pad=[0, 6, 0, 0]),
-                          sp(fill=1), primary(tab_id(TAB, 'sub', 'licences'), _('LICENCES  ›'), va='c'), va='c'),
-                      txt(_('Gold on every test earns the gold licence too, and %s.') % eur(3000), 15, 'medium', MUTED,
-                          pad=[0, 8, 0, 0]),
-                      w=780, bg=PANEL2, pad=[0, 0, 0, 16])
+    # (no licence needed to start: the user, 14 Dec 2026; every medal pays the career instead)
+    gate = _panel(_head(_('licences pay'), fg=ACC_TEXT),
+                  txt(_('Every licence medal you win once your career is on pays: bronze %s, silver %s, gold %s (more in the tiers above).')
+                      % tuple(eur(((rules.get('econ') or {}).get('licenceMedals') or {}).get(k)) for k in ('bronze', 'silver', 'gold')),
+                      17, 'semi', SOFT, wrap=True),
+                  row(sp(fill=1), quiet(tab_id(TAB, 'sub', 'licences'), _('LICENCES  ›'), sz=15), pad=[0, 8, 0, 0]),
+                  w=780, bg=PANEL2, pad=[0, 0, 0, 16])
     return col(top, row(*ladder, va='t'), sp(h=18),
                row(size(col(*[row(size(box(None, bg=ACC), w=4, h=18), sp(12), txt(x, 17, 'medium', SOFT, wrap=True, fill=1),
                                   va='t', pad=[0, 0, 0, 12]) for x in how]), w=980), sp(40),
@@ -430,10 +423,7 @@ def next_event(ig, d, cr):
     if me.get('promo'):
         pr = me['promo']
         right += [_panel(kicker(_('promotion waiting'), fg=GOOD),
-                         txt(_('Earn the %s licence to move up to the %s.') % (pr['licence'].capitalize(), pr['toName']), 18, 'semi',
-                             WHITE, wrap=True),
-                         txt(_('Earned before the season\'s second rally, you move up at once; later, at the season\'s end (%s at the latest).')
-                             % pr['until'], 15, 'medium', MUTED, wrap=True, pad=[0, 6, 0, 0]), w=RIGHT_W, bg=PANEL2), sp(h=14)]
+                         txt(_('Moving up to the %s.') % pr['toName'], 18, 'semi', WHITE, wrap=True), w=RIGHT_W, bg=PANEL2), sp(h=14)]
     right += [_panel(_head(_('the championship'), _more('standings', _('ALL  ›'))), _standings_rows(d.get('standings') or [], 8, 'hqst'),
                      w=RIGHT_W), sp(h=14)]
     right += [_panel(_head(_('the season'), _more('season', _('SEASON  ›'))), *_season_rows(d), w=RIGHT_W), sp(h=14)]
@@ -731,7 +721,6 @@ def _lot(d, x, now, w):
     # (the house, the only AI seller: its lot's story; a driver's lot: theirs)
     origin = (_('THE HOUSE  ·  %s') % x['tale'].upper() if x.get('tale') else _('THE HOUSE')) if x.get('house') else \
         (_('YOUR LOT') if x.get('mine') else _('A DRIVER\'S: %s') % (x.get('seller') or '?'))
-    locked = bool(x.get('tier')) and x['tier'] not in (me.get('licences') or [x['tier']])
     chips = row(chip(origin, bg=ACC if x.get('mine') else PANEL2), sp(8),
                 chip(_('EX-WORKS'), fg=BG, bg='FFD60A') if x.get('origin') == 'works' else None,
                 sp(8) if x.get('origin') == 'works' else None,
@@ -747,9 +736,6 @@ def _lot(d, x, now, w):
     if x.get('mine'):
         act = quiet(tab_id(TAB, 'withdraw', x['id']), _('WITHDRAW'), sz=15) if not x.get('bids') else \
             box(txt(_('BIDS IN: IT RUNS TO THE CLOSE'), 14, 'bold', MUTED, sp=60), ol=LINE2, p=[14, 8, 14, 8])
-    elif locked:                                 # (a tier's licence buys its cars)
-        act = box(txt(_('NEEDS THE %s LICENCE') % x['tier'].upper(), 14, 'bold', TIER_C.get(x['tier'], MUTED), sp=60),
-                  ol=TIER_C.get(x['tier'], LINE2), p=[14, 8, 14, 8])
     elif x.get('leading'):
         act = row(chip(_('YOU LEAD'), fg=BG, bg=GOOD, va='c'), sp(10), quiet(tab_id(TAB, 'bid', x['id']), _('RAISE  ·  %s') % eur(x.get('next')), sz=15))
     else:
@@ -1033,7 +1019,7 @@ def hq(ig, d, cr):
                                                          WHITE if c.get('left', 0) > (c.get('run') or 1) // 4 else SLOW, sp=60), va='c', pad=[0, 4, 0, 0])
           for c in mine_cars[:3]],
         sp(h=1, fill=1),
-        txt(_n(sum(1 for c in new if c.get('locked')), _('%d car needs a higher licence'), _('%d cars need a higher licence')), 13, 'bold', MUTED, sp=60)])
+        txt(_n(len(new) - len(mine_cars), _('%d more car for your collection'), _('%d more cars for your collection')), 13, 'bold', MUTED, sp=60)])
     # the auction house
     lots = (d.get('auction') or {}).get('lots') or []
     mine_lots = [x for x in lots if x.get('tier') == me.get('tier')]
@@ -1410,10 +1396,11 @@ def press(ig, d, cr, m):
 # ---------------------------------------------------------------------- the showroom (GARAGE & SHOWROOM)
 def showroom(ig, d, cr, m):
     """The showroom: the batch on sale (the off-season: the next season's), each model's numbered run and how many are
-    left; my tier's, the tier below's and the tier above's (that one locked without its licence)."""
+    left; every tier's (my championship's cars first: the rest for a collection, bought but never raced; the user, 14 Dec
+    2026). A rented car is for racing: only my championship's."""
     me = d.get('me') or {}
     dl = d.get('dealer') or {}
-    new = sorted(dl.get('new') or [], key=lambda c: (bool(c.get('locked')), me.get('champ') not in (c.get('champs') or []), c.get('price') or 0))
+    new = sorted(dl.get('new') or [], key=lambda c: (me.get('champ') not in (c.get('champs') or []), c.get('price') or 0))
     n = 4
     cw = (PAGE_W - (n - 1) * GAP) // n
     cards = []
@@ -1421,17 +1408,16 @@ def showroom(ig, d, cr, m):
     for c in new:
         fits = me.get('champ') in (c.get('champs') or [])
         left, run = c.get('left', 0), c.get('run') or 1
-        gone, locked = left <= 0, bool(c.get('locked'))
+        gone = left <= 0
         colour = TIER_C.get(c.get('tier'), ACC)
-        if locked:
-            acts = box(txt(_('NEEDS THE %s LICENCE') % (c.get('licence') or '').upper(), 15, 'bold', colour, sp=80), ol=colour, p=[16, 8, 16, 8])
-        elif gone:
+        if gone:
             acts = box(txt(_('SOLD OUT'), 15, 'bold', MUTED, sp=80), ol=LINE2, p=[16, 8, 16, 8])
         else:
             short = (c.get('price') or 0) - free
             acts = row(primary(tab_id(TAB, 'buy', c['car']), _('BUY  ·  %s') % eur(c.get('price')), sz=15, p=[16, 7, 16, 7]) if short <= 0 else
                        box(txt(_('%s SHORT') % eur(short), 15, 'bold', MUTED, sp=60), ol=LINE2, p=[16, 7, 16, 7]),
-                       sp(8), quiet(tab_id(TAB, 'rent', c['car']), _('RENT  ·  %s') % eur(c.get('rent')), sz=14))
+                       sp(8), quiet(tab_id(TAB, 'rent', c['car']), _('RENT  ·  %s') % eur(c.get('rent')), sz=14) if fits else
+                       kicker(_('for your collection')), va='c')
         body = box(col(row(kicker((c.get('tier') or '') + '  ·  ' + (c.get('cls') or ''), fg=colour), sp(fill=1), kicker(c.get('make') or ''), va='c'),
                        txt(c['name'].upper(), 26, 'bold', WHITE, wrap=True, pad=[0, 4, 0, 0]),
                        txt(eur(c.get('price')), 24, 'bold', SOFT),
@@ -1461,12 +1447,6 @@ def click(ig, action, arg):
     d = cr.data or {}
     if action == 'start':
         side = 'historic' if arg == 'historic' else 'modern'
-        lic = d.get('licence') or {}
-        if lic and not lic.get('earned'):
-            m['sub'] = 'licences'
-            cr.msg, cr.ok = _('First the Rookie licence: a medal, bronze or better, on each of its tests (%d of %d so far).') % (
-                lic.get('medalled', 0), lic.get('total', 15)), False
-            return True
         c = next((x for x in (d.get('rules') or {}).get('champs') or [] if x['key'] == ('rookie-h' if side == 'historic' else 'rookie-m')), {})
         ig.ask(_('START YOUR CAREER'), [_('Your career starts in the %s, with %s of savings and a backer from your home town.') % (
                                            c.get('name', ''), eur((d.get('rules') or {}).get('startMoney'))),
@@ -1478,7 +1458,9 @@ def click(ig, action, arg):
         if car:
             ig.ask(_('BUY'), [_('%s, new: %s.') % (car['name'], eur(car['price'])),
                               _('Number %d of the %s run of %d.') % (car.get('run', 0) - car.get('left', 0) + 1, car.get('batch') or '', car.get('run', 0))
-                              if car.get('run') else ''],
+                              if car.get('run') else '',
+                              '' if (d.get('me') or {}).get('champ') in (car.get('champs') or []) else
+                              _('For your collection: it doesn\'t race in your championship.')],
                    _('BUY'), lambda: cr.act('car/buy', {'car': arg}, _('Done: the %s is yours.') % car['name']))
     elif action == 'rent':
         car = next((c for c in (d.get('dealer') or {}).get('new') or [] if c['car'] == arg), None)

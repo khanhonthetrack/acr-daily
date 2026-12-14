@@ -3104,5 +3104,19 @@
  "LICENCES: each test is timed from its start line to its finish line, by the game's own clock: no run-up. The leaderboards and medals start again.": "ライセンス：各テストはゲーム自身の時計で、スタートラインからフィニッシュラインまで計測されます。助走区間はありません。リーダーボードとメダルはリセットされます。",
  "Licence tests timed start to finish, and new community stages": "ライセンステストはスタートからフィニッシュまで計測、新しいコミュニティステージ",
  "LICENCES: every test ends at its stop control after the finish, with the results and SERVICE PARK (some Greek tests never ended).": "ライセンス：各テストはフィニッシュ後のストップコントロールで終わり、結果とサービスパークが表示されます（ギリシャの一部のテストは終わりませんでした）。",
- "LICENCES: no more ground over the road at the start of the Greek tests.": "ライセンス：ギリシャのテストのスタート地点で、道路の上に地面が重なることはなくなりました。"
+ "LICENCES: no more ground over the road at the start of the Greek tests.": "ライセンス：ギリシャのテストのスタート地点で、道路の上に地面が重なることはなくなりました。",
+ "licences pay": "ライセンスで稼ぐ",
+ "Every licence medal you win once your career is on pays: bronze %s, silver %s, gold %s (more in the tiers above).": "キャリア中に獲得したライセンスのメダルは支払われます：ブロンズ %s、シルバー %s、ゴールド %s（上のティアではさらに多く）。",
+ "Moving up to the %s.": "%s に昇格。",
+ "%d more car for your collection": "コレクション用にあと %d 台",
+ "%d more cars for your collection": "コレクション用にあと %d 台",
+ "for your collection": "コレクション用",
+ "For your collection: it doesn't race in your championship.": "コレクション用：あなたの選手権では走れません。",
+ "Licence medal": "ライセンスメダル",
+ "SUPERRALLY  ›": "スーパーラリー  ›",
+ "Superrally: back into %s at SS%d's Service Park. Once a rally.\n\nEach stage you miss counts as its slowest time + %d minutes; you are ranked with the finishers. Your car comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?": "スーパーラリー：%s に SS%d のサービスパークから復帰します。ラリーごとに1回。\n\n走れなかった各ステージは最遅タイム + %d 分として計算され、完走者と一緒に順位が付きます。車はリタイアした時のままです：パークでの修理は分単位で支払います。\n\n行きますか？",
+ "Superrally: back into %s...": "スーパーラリー：%s に復帰中...",
+ "No superrally in %s: %s": "%s ではスーパーラリーできません：%s",
+ "Superrally: open Assetto Corsa Rally (to its main menu, with the ACR Daily mod), then CONTINUE: %s goes on from SS%d's Service Park.": "スーパーラリー：Assetto Corsa Rally を開き（ACR Daily の Mod 付きでメインメニューまで）、続ける：%s は SS%d のサービスパークから再開します。",
+ "Superrally: go to the game's main menu (the ACR Daily mod running), then CONTINUE: %s goes on from SS%d's Service Park.": "スーパーラリー：ゲームのメインメニューに戻り（ACR Daily の Mod を起動したまま）、続ける：%s は SS%d のサービスパークから再開します。"
 }

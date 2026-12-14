@@ -333,7 +333,8 @@
      "wear": "realistic",
      "failures": "realistic",
      "hardcore": true,
-     "assists": "any"
+     "assists": "any",
+     "superrally": 5
     },
     "days": 1,
     "backer": 300,
@@ -371,7 +372,8 @@
      "wear": "realistic",
      "failures": "realistic",
      "hardcore": true,
-     "assists": "any"
+     "assists": "any",
+     "superrally": 5
     },
     "days": 2,
     "backer": 600,
@@ -409,7 +411,8 @@
      "wear": "realistic",
      "failures": "realistic",
      "hardcore": true,
-     "assists": "any"
+     "assists": "any",
+     "superrally": 5
     },
     "days": 2,
     "backer": 1200,
@@ -447,7 +450,8 @@
      "wear": "realistic",
      "failures": "realistic",
      "hardcore": true,
-     "assists": "any"
+     "assists": "any",
+     "superrally": 5
     },
     "days": 3,
     "backer": 2400,
@@ -485,7 +489,8 @@
      "wear": "realistic",
      "failures": "realistic",
      "hardcore": true,
-     "assists": "any"
+     "assists": "any",
+     "superrally": 5
     },
     "days": 3,
     "backer": 4800,
@@ -838,8 +843,12 @@
    ],
    "promotion": 10000,
    "licence": 4000,
-   "licenceGold": 150,
    "goldLicence": 3000,
+   "licenceMedals": {
+    "bronze": 150,
+    "silver": 300,
+    "gold": 550
+   },
    "rentShare": 0.1
   },
   "crews": {
@@ -1592,7 +1601,6 @@
     "left": 40,
     "batch": "Winter 2027",
     "tier": "rookie",
-    "licence": "rookie",
     "locked": false,
     "champs": [
      "rookie-m"
@@ -1609,7 +1617,6 @@
     "left": 40,
     "batch": "Winter 2027",
     "tier": "rookie",
-    "licence": "rookie",
     "locked": false,
     "champs": [
      "rookie-h"
@@ -1626,7 +1633,6 @@
     "left": 40,
     "batch": "Winter 2027",
     "tier": "rookie",
-    "licence": "rookie",
     "locked": false,
     "champs": [
      "rookie-h"
@@ -1643,7 +1649,6 @@
     "left": 40,
     "batch": "Winter 2027",
     "tier": "rookie",
-    "licence": "rookie",
     "locked": false,
     "champs": [
      "rookie-h"
@@ -1660,8 +1665,7 @@
     "left": 30,
     "batch": "Winter 2027",
     "tier": "club",
-    "licence": "club",
-    "locked": true,
+    "locked": false,
     "champs": [
      "club-m"
     ]
@@ -1677,8 +1681,7 @@
     "left": 30,
     "batch": "Winter 2027",
     "tier": "club",
-    "licence": "club",
-    "locked": true,
+    "locked": false,
     "champs": [
      "club-h"
     ]
@@ -1694,10 +1697,217 @@
     "left": 30,
     "batch": "Winter 2027",
     "tier": "club",
-    "licence": "club",
-    "locked": true,
+    "locked": false,
     "champs": [
      "club-h"
+    ]
+   },
+   {
+    "car": "VWPoloGTIR5",
+    "name": "VW Polo GTI R5",
+    "cls": "Rally2/R5",
+    "make": "Volkswagen",
+    "price": 95000,
+    "rent": 9500,
+    "run": 20,
+    "left": 20,
+    "batch": "Winter 2027",
+    "tier": "national",
+    "locked": false,
+    "champs": [
+     "national-m"
+    ]
+   },
+   {
+    "car": "HyundaiI20NRally2",
+    "name": "Hyundai i20 N Rally2",
+    "cls": "Rally2/R5",
+    "make": "Hyundai",
+    "price": 110000,
+    "rent": 11000,
+    "run": 20,
+    "left": 20,
+    "batch": "Winter 2027",
+    "tier": "national",
+    "locked": false,
+    "champs": [
+     "national-m"
+    ]
+   },
+   {
+    "car": "SkodaFabiaRSRally2",
+    "name": "Skoda Fabia RS Rally2",
+    "cls": "Rally2/R5",
+    "make": "Škoda",
+    "price": 115000,
+    "rent": 11500,
+    "run": 20,
+    "left": 20,
+    "batch": "Winter 2027",
+    "tier": "national",
+    "locked": false,
+    "champs": [
+     "national-m"
+    ]
+   },
+   {
+    "car": "AudiQuattroGr4",
+    "name": "Audi Quattro Gr4",
+    "cls": "H1",
+    "make": "Audi",
+    "price": 84000,
+    "rent": 8400,
+    "run": 20,
+    "left": 20,
+    "batch": "Winter 2027",
+    "tier": "national",
+    "locked": false,
+    "champs": [
+     "national-h"
+    ]
+   },
+   {
+    "car": "Fiat131Abarth",
+    "name": "Fiat 131 Abarth",
+    "cls": "H1",
+    "make": "Fiat",
+    "price": 62000,
+    "rent": 6200,
+    "run": 20,
+    "left": 20,
+    "batch": "Winter 2027",
+    "tier": "national",
+    "locked": false,
+    "champs": [
+     "national-h"
+    ]
+   },
+   {
+    "car": "LanciaStratosHF",
+    "name": "Lancia Stratos HF",
+    "cls": "H1",
+    "make": "Lancia",
+    "price": 78000,
+    "rent": 7800,
+    "run": 20,
+    "left": 20,
+    "batch": "Winter 2027",
+    "tier": "national",
+    "locked": false,
+    "champs": [
+     "national-h"
+    ]
+   },
+   {
+    "car": "LanciaDeltaIntegraleEvo",
+    "name": "Lancia Delta HF Integrale Evo",
+    "cls": "A8 EVO2",
+    "make": "Lancia",
+    "price": 150000,
+    "rent": 15000,
+    "run": 12,
+    "left": 12,
+    "batch": "Winter 2027",
+    "tier": "continental",
+    "locked": false,
+    "champs": [
+     "continental-m"
+    ]
+   },
+   {
+    "car": "SubaruImprezaS3",
+    "name": "Subaru Impreza S3",
+    "cls": "A8 EVO3",
+    "make": "Subaru",
+    "price": 160000,
+    "rent": 16000,
+    "run": 12,
+    "left": 12,
+    "batch": "Winter 2027",
+    "tier": "continental",
+    "locked": false,
+    "champs": [
+     "continental-m"
+    ]
+   },
+   {
+    "car": "LanciaRally037Evo2",
+    "name": "Lancia Rally 037 Evo2",
+    "cls": "B2",
+    "make": "Lancia",
+    "price": 220000,
+    "rent": 22000,
+    "run": 12,
+    "left": 12,
+    "batch": "Winter 2027",
+    "tier": "continental",
+    "locked": false,
+    "champs": [
+     "continental-h"
+    ]
+   },
+   {
+    "car": "LanciaDeltaS4",
+    "name": "Lancia Delta S4",
+    "cls": "B1",
+    "make": "Lancia",
+    "price": 260000,
+    "rent": 26000,
+    "run": 12,
+    "left": 12,
+    "batch": "Winter 2027",
+    "tier": "continental",
+    "locked": false,
+    "champs": [
+     "continental-h"
+    ]
+   },
+   {
+    "car": "Peugeot206",
+    "name": "Peugeot 206 WRC",
+    "cls": "WR EVO1",
+    "make": "Peugeot",
+    "price": 380000,
+    "rent": 38000,
+    "run": 8,
+    "left": 8,
+    "batch": "Winter 2027",
+    "tier": "world",
+    "locked": false,
+    "champs": [
+     "world-m"
+    ]
+   },
+   {
+    "car": "CitroenXsaraWRC",
+    "name": "Citroen Xsara WRC",
+    "cls": "WR EVO2",
+    "make": "Citroën",
+    "price": 440000,
+    "rent": 44000,
+    "run": 8,
+    "left": 8,
+    "batch": "Winter 2027",
+    "tier": "world",
+    "locked": false,
+    "champs": [
+     "world-m"
+    ]
+   },
+   {
+    "car": "LanciaDeltaS4Evo2",
+    "name": "Lancia Delta S4 Evo2 Italtecnica",
+    "cls": "S",
+    "make": "Lancia",
+    "price": 520000,
+    "rent": 52000,
+    "run": 8,
+    "left": 8,
+    "batch": "Winter 2027",
+    "tier": "world",
+    "locked": false,
+    "champs": [
+     "world-h"
     ]
    }
   ],

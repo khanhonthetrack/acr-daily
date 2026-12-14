@@ -16,7 +16,7 @@ const NAMES = Object.fromEntries(D.map((s, i) => [s, `Driver ${i + 1}`]));
 const f = fakeD1();
 for (const r of ROUTES) f.db.prepare('INSERT INTO routes (track, points, length, updated, stage_id) VALUES (?, \'[]\', ?, 0, ?)').run(r.track, r.length, r.stage_id);
 for (const [s, n] of Object.entries(NAMES)) f.db.prepare('INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)').run(s, n);
-// (the Rookie licence, a medal on each test: a career starts with it; D[0] has 14 of 15 before the start)
+// (Rookie licence medals before the career: kept as it starts, they pay nothing; D[0] has 14 of 15)
 const rookie = LICENCES.find((l) => l.id === 'rookie');
 const medal = (s, tests) => { for (const t of tests) f.db.prepare('INSERT OR REPLACE INTO lc_runs (test, steam_id, total_ms, at) VALUES (?, ?, ?, 0)').run(testId(rookie, t), s, Math.round(t.gold * 1.2)); };
 for (const s of D.slice(1)) medal(s, rookie.tests);

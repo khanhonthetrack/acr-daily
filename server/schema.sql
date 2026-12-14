@@ -314,6 +314,7 @@ CREATE TABLE IF NOT EXISTS league_entries (
   team_id     INTEGER,                  -- the league team they drove it for (league_teams.id, set as they start; 0032): points stay with it
   damage      TEXT,                     -- the car after the last counted stage, at its finish line: {no, parts} (0046)
   car_state   TEXT,                     -- the whole car there (the mod's copy, gzip + base64): {no, z} (0053)
+  superrally  INTEGER,                  -- (0083) the stage (0-based) a DNF rejoined at under the event's rules.superrally (once)
   PRIMARY KEY (event_id, steam_id)
 );
 
@@ -1464,7 +1465,8 @@ CREATE TABLE IF NOT EXISTS career_drivers (
   professional INTEGER NOT NULL DEFAULT 50,
   fans     INTEGER NOT NULL DEFAULT 50,
   rival    TEXT,                          -- (0082) a steam_id called out (or who called them out) this season
-  rival_season INTEGER
+  rival_season INTEGER,
+  lic_start TEXT                          -- (0083) the licence medals held as the career started ({test: medal}): those don't pay
 );
 CREATE TABLE IF NOT EXISTS career_ledger (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,

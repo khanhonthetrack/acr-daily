@@ -252,21 +252,18 @@ class Actions(unittest.TestCase):
         p.start()
         self.addCleanup(p.stop)
 
-    def test_no_start_without_the_rookie_licence(self):
+    def test_start_needs_no_licence_and_medals_pay(self):
         none = load('none')
         self.assertEqual((none['licence']['medalled'], none['licence']['earned']), (14, False))
         ig = Ig(none, api=Api(load('started')))
         node = ig_career.page(ig)
-        self.assertIn('14 / 15', texts(node), 'the Rookie licence, how far')
+        self.assertIn('LICENCES PAY', texts(node))
+        self.assertTrue(any('bronze €150, silver €300, gold €550' in x for x in texts(node)), 'what each medal pays')
         ig_career.click(ig, 'start', 'modern')
-        self.assertIsNone(ig.asked)
-        self.assertEqual(ig.app.api.posted, [])
-        self.assertEqual(ig.m['career']['sub'], 'licences', 'off to LICENCES')
-        self.assertIn('14 of 15', ig.app.career.msg)
+        self.assertEqual(ig.asked[0], 'START YOUR CAREER', 'no licence asked for first')
 
     def test_start_is_asked_then_posted(self):
         none, started = load('none'), load('started')
-        none['licence'] = dict(none['licence'], medalled=15, earned=True)
         ig = Ig(none, api=Api(started))
         ig_career.click(ig, 'start', 'historic')
         title, lines, go, fn = ig.asked
@@ -412,6 +409,47 @@ class Money(unittest.TestCase):
         self.assertEqual(career.condition_words({}), 'AS NEW')
         self.assertEqual(career.worst({'Engine': 62.4, 'GearBox': 80}), 62.4)
         self.assertEqual(career.worst(None), 100)
+
+
+class Superrally(unittest.TestCase):
+    """A career rally retired from: SUPERRALLY (its entry's superrallyOffer from the server: leaguesapi.js) asked, posted,
+    the entry running again at the Service Park, and DRIVE going on from there (leagueui.league_superrally)."""
+
+    def ev(self):
+        return {'id': 7, 'name': 'Rally Wales', 'status': 'open', 'stages': [{}] * 8, 'opens': 0, 'closes': 9e15,
+                'entry': {'status': 'dnf', 'done': 1, 'reason': 'crashed', 'superrallyOffer': {'at': 4, 'minutes': 5}}}
+
+    def test_the_button(self):
+        from acr_daily import ig_comp
+        ig = Ig(load('driving'))
+        node = ig_comp.event_action(ig, self.ev(), time.time() * 1000)
+        self.assertIn('SUPERRALLY  ›', json.dumps(node, ensure_ascii=False))
+        self.assertIn('superrally', json.dumps(node), 'its click: ig_comp superrally')
+        ev = self.ev()
+        ev['entry'].pop('superrallyOffer')
+        node = ig_comp.event_action(ig, ev, time.time() * 1000)
+        self.assertNotIn('SUPERRALLY', json.dumps(node, ensure_ascii=False), 'used, or no park left: DNF')
+
+    def test_asked_posted_then_driven_from_the_park(self):
+        ev = self.ev()
+        posted, driven = [], []
+        api = NS(superrally=lambda eid: posted.append(eid) or {'status': 'running', 'done': 4, 'superrally': 4,
+                                                             'damage': {'no': 3, 'parts': {'Engine': 40}}})
+        me = NS(_league_event={7: ev}.get, api=api, root=None, sub_l=NS(configure=lambda **k: None),
+                _render_leagues=lambda: None, league_drive=driven.append)
+        me._league_superrallied = lambda eid, r: leagueui.LeaguesUI._league_superrallied(me, eid, r)
+        with mock.patch.object(leagueui.messagebox, 'askyesno', return_value=True) as asked, \
+                mock.patch.object(leagueui.threading, 'Thread', SyncThread), \
+                mock.patch.object(leagueui, '_c', return_value=NS(ui=lambda root, fn, *a: fn(*a))), \
+                mock.patch.object(leagueui.leagues, 'forget_parked'):
+            leagueui.LeaguesUI.league_superrally(me, 7)
+        self.assertIn('SS5', asked.call_args[0][1])
+        self.assertIn('5 minutes', asked.call_args[0][1])
+        self.assertEqual(posted, [7])
+        e = ev['entry']
+        self.assertEqual((e['status'], e['done'], e['superrally'], e['damage']['no']), ('running', 4, 4, 3))
+        self.assertNotIn('superrallyOffer', e)
+        self.assertEqual(driven, [7])
 
 
 if __name__ == '__main__':

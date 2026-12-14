@@ -564,6 +564,9 @@ class LeaguesUI:
             label, primary, cmd = _('OPENS IN %s') % _left(ev['opens'] - now).upper(), False, None
         elif status == 'finished':
             label, primary, cmd = _('FINISHED'), False, None
+        elif status == 'dnf' and entry.get('superrallyOffer') and ev['status'] == 'open':
+            # (a retirement that may rejoin at the next Service Park: the event's superrally, CAREER's)
+            label, primary, cmd = _('SUPERRALLY  ›'), sel, (lambda e=ev['id']: self.league_superrally(e))
         elif status in ('dnf', 'dsq'):
             label, primary, cmd = _('DNF') if status == 'dnf' else _('DSQ'), False, None
         elif ev['status'] == 'closed':
@@ -1033,6 +1036,14 @@ class LeaguesUI:
         if self._waiting_text():                  # (DRIVE may close the game before it saves that run's time)
             messagebox.showinfo('ACR Daily', self._waiting_text())
             return
+        # a superrally not driven on yet: the rally set up in the running game from its Service Park (leagues.recover),
+        # never from the start of the leg (the stages missed are counted already)
+        sr = entry.get('superrally')
+        rejoin = sr is not None and entry.get('status') == 'running' and entry.get('done') == sr
+        if rejoin and not saveslot.game_running():
+            messagebox.showinfo('ACR Daily', _('Superrally: open Assetto Corsa Rally (to its main menu, with the ACR Daily mod), '
+                                               'then CONTINUE: %s goes on from SS%d\'s Service Park.') % (ev['name'], sr + 1))
+            return
         if saveslot.game_running():
             # the game is open: if its rally is already this event's, follow it from here without a restart
             try:
@@ -1046,6 +1057,10 @@ class LeaguesUI:
             # car as it finished that one (leagues.recover)
             rec = leagues.recover(ev, state, p) if state in ('this', 'none') else None
             if rec and self._league_recover_in_game(ev, car, rec):
+                return
+            if rejoin:                             # (a superrally only goes on from its park: leagues.recover)
+                messagebox.showinfo('ACR Daily', _('Superrally: go to the game\'s main menu (the ACR Daily mod running), then '
+                                                   'CONTINUE: %s goes on from SS%d\'s Service Park.') % (ev['name'], sr + 1))
                 return
             # (a leg of the event in the game, all of it driven: not resumed, the next leg set up below: legs())
             if state == 'this' and p['done'] == done and not changed and not leagues.is_parked(ev['id']) and \
@@ -1069,6 +1084,42 @@ class LeaguesUI:
             self._restart_into_league(ev, car)
             return
         self._league_setup_and_launch(ev, car)
+
+    def league_superrally(self, eid):
+        """SUPERRALLY on a retired entry (its superrallyOffer: the event's rules.superrally, CAREER's): asked, then the
+        server puts it back in at the next Service Park (the stages missed at their slowest time + the rule's minutes),
+        and DRIVE goes on from there with the car as the retirement left it (leagues.recover: entry.damage {no, parts})."""
+        ev = self._league_event(eid)
+        offer = ((ev or {}).get('entry') or {}).get('superrallyOffer') or {}
+        if not ev or offer.get('at') is None:
+            return
+        at = int(offer['at'])
+        if not messagebox.askyesno('ACR Daily', _('Superrally: back into %s at SS%d\'s Service Park. Once a rally.\n\nEach stage '
+                                   'you miss counts as its slowest time + %d minutes; you are ranked with the finishers. Your car '
+                                   'comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?')
+                                   % (ev['name'], at + 1, int(offer.get('minutes') or 0))):
+            return
+        self.sub_l.configure(text=_('Superrally: back into %s...') % ev['name'])
+
+        def go():
+            try:
+                r = self.api.superrally(ev['id'])
+                _c().ui(self.root, self._league_superrallied, eid, r)
+            except ApiError as e:
+                _c().ui(self.root, self.sub_l.configure, {'text': _('No superrally in %s: %s') % (ev['name'], local(str(e)))})
+        threading.Thread(target=go, daemon=True).start()
+
+    def _league_superrallied(self, eid, r):
+        ev = self._league_event(eid)
+        if not ev:
+            return
+        e = dict(ev.get('entry') or {})
+        e.pop('superrallyOffer', None)
+        e.update(status='running', reason='', done=r.get('done'), superrally=r.get('superrally'), damage=r.get('damage'))
+        ev['entry'] = e
+        leagues.forget_parked(ev['id'])
+        self._render_leagues()
+        self.league_drive(eid)
 
     def _league_recover_in_game(self, ev, car, rec):
         """leagues.recover: the event's rally set up in the running game from the stage after the one the game lost, with

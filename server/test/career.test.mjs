@@ -305,20 +305,17 @@ test('a season\'s rallies: ten championships, five rallies, one route (each tier
   }
 });
 
-test('a career: the Rookie licence first, started, a car bought, a rally driven (money, damage, service), settled', async () => {
+test('a career: started (no licence needed), a car bought, a rally driven (money, damage, service), settled', async () => {
   const { env, db } = setup();
   await makeSeason(env, seasonAt(NOW), NOW);
-  // no Rookie licence: no career (the overview says how far it is)
+  // no licence needed (the user, 14 Dec 2026): 14 of the Rookie tests medalled before the career pay nothing
   licence(db, ANN, 'rookie');
   db.prepare('DELETE FROM lc_runs WHERE steam_id = ? AND test = (SELECT MIN(test) FROM lc_runs WHERE steam_id = ?)').run(ANN, ANN);
   const none = await ok(career(env, ANN, '/api/career'));
   assert.deepEqual(none.licence, { id: 'rookie', medalled: 14, golds: 0, total: 15, earned: false });
-  assert.equal((await career(env, ANN, '/api/career/start', { side: 'modern' })).status, 403);
-  licence(db, ANN, 'rookie');
-  assert.equal((await ok(career(env, ANN, '/api/career'))).licence.earned, true);
   const o = await ok(career(env, ANN, '/api/career/start', { side: 'modern' }));
   assert.equal(o.me.champ, 'rookie-m');
-  assert.equal(o.me.money, CAREER.startMoney, 'the Rookie licence before the career: no licence money');
+  assert.equal(o.me.money, CAREER.startMoney, 'the medals before the career: no licence money');
   assert.equal(o.round.no, 1);
   assert.equal(o.round.stages, 8);
   assert.equal(o.season.rally, 1);
@@ -514,7 +511,7 @@ test('a sponsor\'s warning, then the contract ends: its objective missed rallies
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM career_ledger WHERE steam_id = ? AND kind = 'retainer'").get(ANN).n, 2, 'paid what it paid');
 });
 
-test('the season\'s end: prizes, the top 20 % up (with the licence), a promotion waiting for its licence', async () => {
+test('the season\'s end: prizes, the top 20 % up (no licence needed), a promotion that waited for its licence taken', async () => {
   const { env, db, count } = setup();
   rookies(db);
   await makeSeason(env, seasonAt(NOW), NOW);
@@ -522,8 +519,7 @@ test('the season\'s end: prizes, the top 20 % up (with the licence), a promotion
     await ok(career(env, s, '/api/career/start', { side: 'historic' }));
     await ok(career(env, s, '/api/career/car/buy', { car: 'MiniCooperS1275' }));
   }
-  // Ann has the Club licence, Ben hasn't; three rallies each, in the order of their number
-  licence(db, ANN, 'club');
+  // three rallies each, in the order of their number (nobody holds the Club licence: none is needed)
   for (let no = 1; no <= 3; no++) {
     const ev = roundOf(db, 'rookie-h', no);
     const t = ev.opens + H;
@@ -538,20 +534,22 @@ test('the season\'s end: prizes, the top 20 % up (with the licence), a promotion
   assert.equal(r.ended, true, JSON.stringify(r));
   assert.ok(runs >= 2, 'a championship a run');
   const d = (s) => db.prepare('SELECT * FROM career_drivers WHERE steam_id = ?').get(s);
-  assert.equal(d(ANN).champ, 'club-h', 'the champion, licensed: up');
-  assert.equal(d(BEN).champ, 'rookie-h', 'P2, no licence: waiting');
-  assert.deepEqual(JSON.parse(d(BEN).promo), { to: 'club-h', until: 1 });
+  const CAL = DRIVERS[2];
+  assert.equal(d(ANN).champ, 'club-h', 'the champion: up, no licence needed');
+  assert.equal(d(BEN).champ, 'club-h', 'P2 of 7: the top 20 % is two');
+  assert.equal(d(CAL).champ, 'rookie-h');
+  assert.equal(d(BEN).promo, null);
   const seasons = db.prepare('SELECT * FROM career_seasons ORDER BY pos').all();
-  assert.deepEqual(seasons.slice(0, 2).map((x) => x.outcome), ['up', 'waiting']);
+  assert.deepEqual(seasons.slice(0, 3).map((x) => x.outcome), ['up', 'up', 'stay']);
   assert.ok(db.prepare("SELECT 1 FROM league_members m JOIN leagues l ON l.id = m.league_id WHERE l.career = 'club-h' AND m.steam_id = ?").get(ANN));
   assert.ok(!db.prepare("SELECT 1 FROM league_members m JOIN leagues l ON l.id = m.league_id WHERE l.career = 'rookie-h' AND m.steam_id = ?").get(ANN));
   const prize = db.prepare("SELECT amount FROM career_ledger WHERE steam_id = ? AND kind = 'season'").get(ANN);
   assert.equal(prize.amount, 15000);
   assert.equal(db.prepare("SELECT amount FROM career_ledger WHERE steam_id = ? AND kind = 'promotion'").get(ANN).amount, 10000 * 2);
-  // Ben earns the licence in the new season's first weeks: up at once
+  // a promotion that waited for its licence (from before licences were dropped): taken as the next season runs
   const spring = seasonByIndex(1).starts;
-  licence(db, BEN, 'club', spring + DAY);
-  const o = await ok(career(env, BEN, '/api/career', null, spring + 2 * DAY));
+  db.prepare('UPDATE career_drivers SET promo = ? WHERE steam_id = ?').run(JSON.stringify({ to: 'club-h', until: 1 }), CAL);
+  const o = await ok(career(env, CAL, '/api/career', null, spring + 2 * DAY));
   assert.equal(o.me.champ, 'club-h');
   assert.equal(o.me.promo, null);
   assert.equal(await endSeason(env, 0, end + 3 * H), false, 'once');
@@ -563,9 +561,6 @@ test('relegation, the overdraft and its interest, refusals', async () => {
   await makeSeason(env, seasonAt(NOW), NOW);
   await ok(career(env, ANN, '/api/career/start', {}));
   db.prepare("UPDATE career_drivers SET champ = 'club-m' WHERE steam_id = ?").run(ANN);
-  // a Club car needs the Club licence
-  assert.equal((await career(env, ANN, '/api/career/car/buy', { car: 'Peugeot306IIMaxiKitCar' })).status, 403);
-  licence(db, ANN, 'club');
   // spent it all: a car bought with the overdraft is refused, an entry still allowed down to -€6,000 × M
   db.prepare("INSERT INTO career_ledger (steam_id, season, kind, amount, created) VALUES (?, 0, 'adjust', ?, 0)").run(ANN, -CAREER.startMoney - 1000);
   const r = await career(env, ANN, '/api/career/car/buy', { car: 'Peugeot306IIMaxiKitCar' });
@@ -616,8 +611,6 @@ test('the dealer: each model\'s numbered run a season, sold out until the next b
     await ok(career(env, s, '/api/career/start', {}));
     db.prepare("INSERT INTO career_ledger (steam_id, season, kind, amount, created) VALUES (?, 0, 'adjust', 1000000, 0)").run(s);
   }
-  // (a World car needs the World licence: they have it)
-  for (const s of [ANN, BEN]) licence(db, s, 'world');
   // seven of Winter 2027's eight Xsaras gone already: Ann gets the last one, #8; Ben is too late
   for (let n = 1; n <= 7; n++) {
     db.prepare(`INSERT INTO career_cars (steam_id, car, source, paid, bought, batch, chassis, origin) VALUES (?, 'CitroenXsaraWRC', 'new', 0, 0, 0, ?, 'dealer')`)
@@ -641,14 +634,20 @@ test('the dealer: each model\'s numbered run a season, sold out until the next b
   assert.equal(o.dealer.batch, 'Spring 2027');
   o = await ok(career(env, BEN, '/api/career/car/buy', { car: 'CitroenXsaraWRC' }, off));
   assert.equal(o.cars.find((c) => c.car === 'CitroenXsaraWRC').chassis, '#1 of 8 · Spring 2027');
-  // the showroom shows the tier above, locked without its licence
-  rookies(db, DRIVERS[2]);
-  await ok(career(env, DRIVERS[2], '/api/career/start', {}));
-  o = await ok(career(env, DRIVERS[2], '/api/career'));
-  const a110 = o.dealer.new.find((c) => c.car === 'AlpineA110');
-  assert.deepEqual([a110.licence, a110.locked], ['club', true]);
-  assert.equal(o.dealer.new.find((c) => c.car === 'MiniCooperS1275').locked, false);
-  assert.match((await career(env, DRIVERS[2], '/api/career/car/buy', { car: 'AlpineA110' })).body.error, /Club licence/);
+  // the showroom: every tier's cars, none locked (a collection: the user, 14 Dec 2026); a Rookie's own tier first
+  const C = DRIVERS[2];
+  await ok(career(env, C, '/api/career/start', {}));
+  o = await ok(career(env, C, '/api/career'));
+  assert.ok(o.dealer.new.every((c) => !c.locked));
+  assert.ok(['AlpineA110', 'LanciaDeltaS4Evo2', 'CitroenXsaraWRC'].every((k) => o.dealer.new.some((c) => c.car === k)), 'every tier');
+  assert.equal(o.dealer.new[0].tier, 'rookie');
+  // a collection car: bought, never the active car; renting is for racing only
+  db.prepare("INSERT INTO career_ledger (steam_id, season, kind, amount, created) VALUES (?, 0, 'adjust', 100000, 0)").run(C);
+  o = await ok(career(env, C, '/api/career/car/buy', { car: 'AlpineA110' }));
+  assert.deepEqual(o.cars.map((c) => [c.car, c.active, c.fits]), [['AlpineA110', false, false]]);
+  assert.match((await career(env, C, '/api/career/car/rent', { car: 'AlpineA110' })).body.error, /for racing/);
+  o = await ok(career(env, C, '/api/career/car/buy', { car: 'Peugeot208Rally4' }));
+  assert.equal(o.cars.find((c) => c.active).car, 'Peugeot208Rally4', 'the championship\'s car is the active one');
 });
 
 test('the auction house: a car up with its damage, bids held, outbid, a late bid moves the close, sold as it is', async () => {
@@ -765,9 +764,9 @@ test('groups: a championship of more than 30 split evenly by driver rating; each
     db.prepare('INSERT INTO ratings (steam_id, rating, races, peak, updated) VALUES (?, ?, 1, 0, 0)').run(s, 2500 - i * 10);
     licence(db, s, 'rookie', NOW - WEEK);
   }
-  // joining before the season: one group until 30, then the smallest
+  // joining before the season: one group, past 30 too (never a new group but at a season's start: dealSeasonGroups)
   for (const s of many) await ok(career(env, s, '/api/career/start', { side: 'historic' }, EPOCH - DAY));
-  assert.deepEqual(db.prepare('SELECT grp, COUNT(*) AS n FROM career_drivers GROUP BY grp ORDER BY grp').all().map((r) => [r.grp, r.n]), [[1, 30], [2, 4]]);
+  assert.deepEqual(db.prepare('SELECT grp, COUNT(*) AS n FROM career_drivers GROUP BY grp ORDER BY grp').all().map((r) => [r.grp, r.n]), [[1, 34]]);
   // the season starts: dealt back and forth by rating, 17 and 17
   assert.equal(await dealSeasonGroups(env, seasonAt(NOW), EPOCH + H), true);
   assert.equal(await dealSeasonGroups(env, seasonAt(NOW), EPOCH + 2 * H), false, 'once a season');
@@ -1006,4 +1005,99 @@ test('the weekend friendly: two live sessions a championship, its career drivers
   const round = db.prepare('SELECT * FROM career_rounds WHERE event_id = ?').get(evId);
   assert.deepEqual([round.kind, round.side, round.champ, round.no], ['side', 'friendly', 'rookie-m', x.week]);
   assert.equal(db.prepare('SELECT season_id FROM league_events WHERE id = ?').get(evId).season_id, null);
+});
+
+test('licences: none needed; every medal pays once while the career is on, a better one the difference, at most the driver\'s tier\'s M', async () => {
+  const { env, db } = setup();
+  // the Rookie licence in bronze before the career: kept as it starts, pays nothing
+  licence(db, ANN, 'rookie', NOW - WEEK);
+  await ok(career(env, ANN, '/api/career/start', {}));
+  const start = money(db, ANN);
+  assert.equal(start, CAREER.startMoney);
+  const gold = (licId, n, at) => {
+    const lic = LICENCES.find((l) => l.id === licId), t = lic.tests[n];
+    db.prepare('INSERT OR REPLACE INTO lc_runs (test, steam_id, total_ms, at) VALUES (?, ?, ?, ?)').run(testId(lic, t), ANN, medalTimes(t).gold - 100, at);
+  };
+  // a Rookie test from bronze to gold: silver's and gold's steps (150 + 250, x1)
+  gold('rookie', 0, NOW + H);
+  await ok(career(env, ANN, '/api/career', null, NOW + 2 * H));
+  const m = ECON.licenceMedals;
+  assert.equal(money(db, ANN) - start, m.gold - m.bronze);
+  // the Club licence in bronze: its 15 medals and the licence, at a Rookie's M (1, not the Club's 2)
+  licence(db, ANN, 'club', NOW + 3 * H);
+  await ok(career(env, ANN, '/api/career', null, NOW + 4 * H));
+  const club = LICENCES.find((l) => l.id === 'club').tests.length;
+  assert.equal(money(db, ANN) - start, m.gold - m.bronze + club * m.bronze + ECON.licence);
+  // once each
+  await ok(career(env, ANN, '/api/career', null, NOW + 5 * H));
+  assert.equal(money(db, ANN) - start, m.gold - m.bronze + club * m.bronze + ECON.licence);
+  // no medal from before pays, the Rookie licence held before neither
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM career_ledger WHERE steam_id = ? AND ref LIKE 'bronze:rookie-%'").get(ANN).n, 0);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM career_ledger WHERE steam_id = ? AND ref = 'licence:rookie'").get(ANN).n, 0);
+});
+
+test('the superrally: a retirement back in at the next Service Park, the stages missed at the slowest + 5 minutes, ranked with the finishers', async () => {
+  const { env, db } = setup();
+  await makeSeason(env, seasonAt(NOW), NOW);
+  for (const s of [ANN, BEN]) {
+    await ok(career(env, s, '/api/career/start', { side: 'historic' }));
+    await ok(career(env, s, '/api/career/car/buy', { car: 'MiniCooperS1275' }));
+  }
+  const ev = roundOf(db, 'rookie-h', 1);
+  const stages = JSON.parse(ev.stages);
+  assert.equal(JSON.parse(ev.rules).superrally, 5);
+  assert.deepEqual(stages.map((x, k) => (x.service ? k : null)).filter((k) => k != null), [0, 4], 'Rookie: Service Parks before SS1 and SS5');
+  await drive(env, BEN, ev, 'Mini Cooper S 1275', { timeMs: 200000 });
+  // Ann retires on SS2: the superrally offered, at SS5
+  await drive(env, ANN, ev, 'Mini Cooper S 1275', { timeMs: 190000, dnfAfter: 1, damage: { no: 1, parts: { Engine: 40 } } });
+  let mine = (await ok(league(env, ANN, '/api/me/events'))).events.find((e) => e.id === ev.event_id);
+  assert.deepEqual(mine.entry.superrallyOffer, { at: 4, minutes: 5 });
+  const r = await ok(league(env, ANN, `/api/events/${ev.event_id}/superrally`, {}));
+  assert.deepEqual([r.status, r.done, r.superrally], ['running', 4, 4]);
+  assert.equal(r.damage.no, 3, 'the car as the retirement left it, put on at SS5\'s park (the app\'s leagues.recover)');
+  mine = (await ok(league(env, ANN, '/api/me/events'))).events.find((e) => e.id === ev.event_id);
+  assert.deepEqual([mine.entry.status, mine.entry.done, mine.entry.superrally, mine.entry.superrallyOffer], ['running', 4, 4, undefined]);
+  assert.equal((await league(env, ANN, `/api/events/${ev.event_id}/superrally`, {})).status, 409, 'running: nothing to rejoin');
+  // SS5 to SS8 driven: finished, the three stages missed (SS2-SS4) each Ben's time + 5 minutes
+  for (let k = 4; k < stages.length; k++) {
+    await ok(league(env, ANN, `/api/events/${ev.event_id}/begin`, { no: k, at: NOW + 100 + k }));
+    await ok(league(env, ANN, `/api/events/${ev.event_id}/stage`, { no: k, timeMs: 190000 + k * 1000, penaltyMs: 0 }));
+  }
+  const view = await ok(league(env, ANN, `/api/events/${ev.event_id}`));
+  const rows = view.standings || view.rows;
+  const ann = rows.find((x) => x.steamId === ANN), ben = rows.find((x) => x.steamId === BEN);
+  assert.equal(ann.status, 'finished');
+  assert.equal(ann.superrally, 4);
+  const missed = [1, 2, 3].reduce((a, k) => a + 200000 + k * 1000 + 5 * 60000, 0);
+  const own = 190000 + [4, 5, 6, 7].reduce((a, k) => a + 190000 + k * 1000, 0);
+  assert.equal(ann.totalMs, own + missed);
+  assert.deepEqual([ben.rank, ann.rank], [1, 2], 'ranked with the finishers by total');
+  assert.ok([1, 2, 3].every((k) => ann.stages[k].superrally && ann.stages[k].pos == null));
+  // settled: a finisher's money and points (P2)
+  await settleRound(env, db.prepare('SELECT * FROM career_rounds WHERE event_id = ?').get(ev.event_id), ev.closes + H);
+  const res = db.prepare('SELECT pos FROM career_results WHERE event_id = ? AND steam_id = ?').get(ev.event_id, ANN);
+  assert.equal(res.pos, 2);
+  assert.ok(db.prepare("SELECT 1 FROM career_ledger WHERE steam_id = ? AND kind = 'startmoney'").get(ANN));
+});
+
+test('the superrally: once a rally, and only with a Service Park left', async () => {
+  const { env, db } = setup();
+  await makeSeason(env, seasonAt(NOW), NOW);
+  await ok(career(env, ANN, '/api/career/start', { side: 'historic' }));
+  await ok(career(env, ANN, '/api/career/car/buy', { car: 'MiniCooperS1275' }));
+  const ev = roundOf(db, 'rookie-h', 1);
+  await drive(env, ANN, ev, 'Mini Cooper S 1275', { dnfAfter: 0 });
+  await ok(league(env, ANN, `/api/events/${ev.event_id}/superrally`, {}));
+  await ok(league(env, ANN, `/api/events/${ev.event_id}/begin`, { no: 4, at: NOW + 50 }));
+  await ok(league(env, ANN, `/api/events/${ev.event_id}/dnf`, { no: 4, reason: 'crashed again' }));
+  const r = await league(env, ANN, `/api/events/${ev.event_id}/superrally`, {});
+  assert.equal(r.status, 409);
+  assert.match(r.body.error, /one superrally a rally|no Service Park/);
+  // retired on SS5 or later in a Rookie rally: no park left (SS1 and SS5 only)
+  await ok(career(env, BEN, '/api/career/start', { side: 'historic' }));
+  await ok(career(env, BEN, '/api/career/car/buy', { car: 'MiniCooperS1275' }));
+  await drive(env, BEN, ev, 'Mini Cooper S 1275', { dnfAfter: 5 });
+  const mine = (await ok(league(env, BEN, '/api/me/events'))).events.find((e) => e.id === ev.event_id);
+  assert.equal(mine.entry.superrallyOffer, undefined);
+  assert.match((await league(env, BEN, `/api/events/${ev.event_id}/superrally`, {})).body.error, /no Service Park left/);
 });

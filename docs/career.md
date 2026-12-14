@@ -20,8 +20,11 @@ that shape an image the sponsors look at, a calendar for Google Calendar and Out
 sanctioned events (the user: "Skip sanctioned events, dont introduce them"). Migration 0082 (`server/src/careermarket.js`,
 `server/src/careerpress.js`, `server/src/careercal.js`).
 
-A career starts with the **Rookie licence**: a medal (bronze or better) on each of its 15 tests. Every licence is
-earned the same way, a medal on all its tests; gold on all of them is the **gold licence**, a bonus.
+**No licence is needed** (the user, 14 Dec 2026: "doing licence as mandatory is a bit tough ... every test passed (with a
+medal) gets some kind of money for career instead"): anyone starts a career, promotion is by results alone, and any car
+can be bought. The licences pay instead: once a career is on, **every licence test's medal pays once** (Money, below). A
+licence is still earned the same way, a medal on all its tests; gold on all of them is the **gold licence**; each pays a
+bonus. Migration 0083 (`career_drivers.lic_start`, `league_entries.superrally`).
 
 Server: `server/src/careerdata.js` (the rules and numbers, no database), `server/src/career.js` (the database, the
 cron, the API), `server/src/careerauction.js` (the auction house), `server/src/careerhooks.js` (the event hooks: the
@@ -64,21 +67,25 @@ of it (switchWindow; POST /api/career/champ; not with a team's contract running)
 won, and the new championship needs a car of its class. No stepping down a tier: only promotion and relegation move a
 driver between tiers, on the same side (the Historic Trophy's top goes up to the Classic Club Series).
 
-| Tier | Licence to get in | Modern | Historic |
+| Tier | Its licence (pays) | Modern | Historic |
 |---|---|---|---|
-| Rookie | Rookie (to start a career) | Junior Rally Cup · Rally4 (Peugeot 208) | Historic Trophy · H3 (Mini, Fulvia, Alfa GTA) |
+| Rookie | Rookie | Junior Rally Cup · Rally4 (Peugeot 208) | Historic Trophy · H3 (Mini, Fulvia, Alfa GTA) |
 | Club | Club | Kit Car Cup · K11 (Peugeot 306 Maxi) | Classic Club Series · H2 (Alpine A110, Fiat 124) |
 | National | National | National Rally2 · Rally2 (Polo, i20, Fabia) | National Historic · H1 (Stratos, 131, Quattro Gr4) |
 | Continental | Continental | Group A Masters · A8 (Delta Integrale, Impreza S3) | Group B Trophy · B (037, Delta S4) |
 | World | World | World Rally Series · WR (206 WRC, Xsara WRC) | Group S Legends · S (Delta S4 Evo2) |
 
-**Everyone starts in Rookie** (Modern or Historic), with the Rookie licence. A tier's licence is needed to be promoted
-into it and to **buy its cars** (at the showroom and at the auction house: a driver may buy ahead, before racing there).
+**Everyone starts in Rookie** (Modern or Historic), licence or not. **Any car can be bought**, of any tier and class, at
+the showroom and at the auction house (the user, 14 Dec 2026: "allow to buy cars outside of your class, just as
+collection"): only a car of the championship's classes races (the active car); the rest are a collection, kept, sold or
+raced later after a promotion. A rented car is for racing: only the championship's.
 
 **Groups** (the user: "Figure out a way to distribute people"): a championship of more than 30 drivers is split into
-groups of 20 to 30 (`groupsFor`: 70 drivers make three), dealt at each season's start by driver rating (`ratings`), the
-strongest to each group in turn and back (`dealGroups`), so each group's field is as strong as the others. A driver who
-joins mid-season, or changes championship, goes into the smallest group (a new one past 30). Every group drives the same
+even groups of 15 to 30 (`groupsFor`: 31 drivers make two of 15 and 16, 70 make three), dealt at each season's start by
+driver rating (`ratings`), the strongest to each group in turn and back (`dealGroups`), so each group's field is as strong
+as the others. A driver who joins mid-season, or changes championship, goes into the **smallest group there is**; no new
+group is opened mid-season (`joinGroupStmt`: a group of one would race alone, and its champion be promoted for it), so a
+group may grow past 30 until the next season's start deals them all again. Every group drives the same
 rallies on the same roads (one event a championship); its results are placed among the group (`groupView`), so points,
 prize money (a group's purse by its own finishers), promotion and relegation, and the sponsors' seats are a group's.
 
@@ -112,18 +119,56 @@ with no respawn** (`CAREER_RULES`; the user, 7 Dec 2026): damage, wear, failures
 a car that can't go on is retired (a DNF, below). Each tier's last stage is its **Power Stage**. The stages and their weather
 are hidden until a driver's DRIVE; the results show as they come in.
 
+### Superrally
+
+The user, 14 Dec 2026: "Is it possible to do superrally if someone retires on the stage?" Yes: a driver who retires on a
+stage of a championship rally (or a side event: every career event has the rule) may **rejoin once, at the next Service
+Park** (`CAREER_RULES.superrally`: 5; `leagues.js` `superrallyAt`, `leaguesapi.js` action `superrally`).
+
+- **Where**: the first stage after the one retired on that opens with a Service Park (SS5, SS9, SS13, SS17, SS19). Rookie
+  (SS1-SS8): retired on SS1-SS4, back at SS5; on SS5-SS8, no park left. The Finale: Club and up only (Rookie's four stages
+  are one loop).
+- **The stages missed** (the one retired on and those up to the park) each count as **that stage's slowest time + 5
+  minutes** (time rows `retired` = `superrally`, priced by `eventStandings` at the end as at every moment, whatever the
+  event's retirement rule). No stage position on them.
+- **Ranked with the finishers by total time** (a missed stage counts as driven for the ranking), so a superrally can still
+  score: points, prize money, start money, the Power Stage if fast enough, the sponsors' objectives. In practice it is
+  usually the bottom of the points.
+- **The car comes as the retirement left it** (`careerDnf` kept it; the recovery truck is paid as for any DNF): its
+  damage goes on at the park, where the repairs are paid by the minute (an hour at most): often the money doesn't put it
+  all right, a choice of its own. The entry's damage is set to {no: the park's stage − 1, parts}, so the app's
+  `leagues.recover` sets the rally up in the running game from that park (the game must be open with the mod; DRIVE says so).
+- **Once a rally**; not once it has closed; never for a DSQ. A second retirement after it is a DNF.
+- The app: SUPERRALLY on the retired event's card (RALLIES and the in-game pages; `leagueui.league_superrally`), asked first.
+  `GET /api/me/events` gives a retired entry `superrallyOffer` {at, minutes}, and an entry back in `superrally` (its stage).
+
 ### Points, promotion, relegation
 
-- Points, the world championship's: 25-18-15-12-10-8-6-4-2-1 to the top ten; the Power Stage 5-4-3-2-1 (the Finale's ×1.5). **The
-  best 4 of the 5 count**: once all five have run, the lowest is dropped (missing one is the drop).
+- **A rally's places**: total time over the tier's stages of the route, penalties included; placed **among the driver's
+  group** only (`groupView`). Points, the world championship's: 25-18-15-12-10-8-6-4-2-1 to the top ten of the group;
+  the **Power Stage** (the tier's last stage) 5-4-3-2-1 to its fastest five, **for finishers only**. The Finale's ×1.5
+  (38-27-23-18-15-12-9-6-3-2; 8-6-5-3-2). A retirement scores nothing (a superrally that finishes is a finisher).
+- **The best 4 of the 5 count**: once all five have run, the lowest is dropped (missing one is the drop). Ties: more wins,
+  then more rallies finished.
 - At the season's end, of the drivers who started 3 rallies or more, **in each group**:
-  - the **top 20 %** (at least one: the champion) go **up** a tier, if they hold the next tier's licence. Without it the
-    promotion waits for them until the end of the next season: earned in its first four weeks, they move up at once;
-    later, at that season's end.
+  - the **top 20 %** (at least one: the champion) go **up** a tier: results alone, no licence needed.
   - the **bottom 15 %** go **down** (not from Rookie).
-- Nobody moves a tier on their own: only promotion and relegation (a promotion that waits for its licence is taken as
-  soon as the licence is earned in the next season's first four weeks).
+- Nobody moves a tier on their own: only promotion and relegation. (A promotion that waited for its licence under the old
+  rules is taken as the next season runs.)
 - World's top three are the season's legends: a place in the hall of fame on the website.
+
+### Joining midway
+
+The user, 14 Dec 2026: "What happens if someone joins career midway?"
+
+- A career can start any day: in Rookie (Modern or Historic), into the **smallest group** of that championship (above).
+- The rally open now can still be driven, until it closes. Rallies already closed count as none: the best 4 of 5 makes
+  one missed free.
+- Promotion and relegation need **3 rallies started**: joining after the second rally has closed (from week 7), the
+  season can't move them; they still earn (start money, prize money, the backer, the jobs, the side events, licence
+  medals).
+- Sponsors: the backer from the first rally; a brand's seat at the next pitch window (week 6, or the off-season's).
+  The media day's interview comes as the career starts.
 
 ## Money
 
@@ -146,7 +191,7 @@ Continental ×8, World ×16 (the *M* below).
 | Sponsors | A retainer each rally started, a bonus for each rally's objective met, a bonus for the season's goal (below). |
 | A team | A season's budget to spend, a salary, bonuses (below). |
 | Jobs | This week's three side jobs in the rest of ACR Daily (below). |
-| Licences | €150 × M the first gold on each licence test, €4,000 × M a licence, €3,000 × M the gold licence (M of the licence's tier), once each. |
+| Licences | Each licence test's medal once, won while the career is on: bronze €150, silver €300, gold €550 in all (a better medal later pays the difference: silver +150, gold +250); €4,000 a licence (a medal on all its tests), €3,000 the gold licence. × the licence's tier's M, **at most the driver's own tier's** (a Rookie golding the World tests is paid a Rookie's money; a reason to come back to them as one climbs). Medals held as the career starts (`lic_start`) pay nothing, only a better one after (`licenceMoney`). |
 | Cars | A sale at the auction house (less the house's 5 %), or the house's 60 % at once (below). |
 
 ### What goes out
@@ -179,7 +224,8 @@ until there is money again: the jobs and the licences always pay, and a car can 
 | Peugeot 206 WRC · Citroën Xsara WRC | €380,000 · €440,000 |
 | Lancia Delta S4 Evo2 | €520,000 |
 
-A driver owns any number of cars and races one (the **active** car, of their championship's classes). Each keeps
+A driver owns any number of cars, of any tier and class (a collection), and races one (the **active** car, of their
+championship's classes; a car bought or won outside them never becomes it). Each keeps
 its condition (every part's life, as the game had it at its last finish line), its km, its rallies and its story (wins,
 podiums, a works team's car), whoever owns it next.
 
@@ -198,7 +244,7 @@ at half the estimate's low end.
 - A bid raises the top one by at least €250 (from €10,000: €500; €50,000: €1,000; €200,000: €2,500). It is held from
   the bidder's own money until outbid or the close. A bid in the last 5 minutes moves the close on by 5 minutes.
 - At the close the top bid at or over the reserve buys the car (into the buyer's garage; their active car if they have
-  none); the seller is paid less the house's 5 %. Under the reserve, or no bid: back to the seller's garage.
+  none and it races in their championship, else a collection car); the seller is paid less the house's 5 %. Under the reserve, or no bid: back to the seller's garage.
 - The house buys any car at once for 60 % of its guide price, and puts it up. Each week it puts up two lots of its own
   for each tier (some wrecks, some ex-works); a works team's lent cars go to it when the contract ends. A house lot
   no one buys is gone.
@@ -373,11 +419,11 @@ event as the big one, the calendar, the standings, management, the garage, the s
 waiting, the news, this week's jobs), **NEXT EVENT** (the rally open now with DRIVE, my part of the route, my car and its
 repairs, this rally's money), **CALENDAR** (the 13 weeks, what comes next, the calendar links, the side events),
 **STANDINGS** (the ten championships, a tab per group, the promotion and relegation places), **GARAGE & SHOWROOM** (the
-cars, the crew and insurance; the batch on sale, the tier above locked without its licence), **AUCTION HOUSE** (my tier,
+cars, the crew and insurance; the batch on sale, every tier's: my championship's first, the rest for the collection), **AUCTION HOUSE** (my tier,
 all, drivers' lots, the house's lots with their story, mine), **MANAGEMENT** (the sponsors and the backer, the team,
 the crew and insurance, the money, the reputation and the image), and from them the **SPONSOR MARKET** (pitches) and
-the **PRESS** (an interview, question by question, each answer's effect shown). Without the Rookie licence, START sends
-the driver to LICENCES.
+the **PRESS** (an interview, question by question, each answer's effect shown). Before a career, START HERE starts it
+(no licence needed) and a panel says what the licence medals pay.
 
 ## Not in this build
 

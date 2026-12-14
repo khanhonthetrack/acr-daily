@@ -203,6 +203,16 @@ export async function careerDnf(env, ev, sid, dmgJson, now, wreck = null) {
   ]);
 }
 
+/** A superrally (leaguesapi.js 'superrally') in a career event: the car as the retirement left it (careerDnf kept it),
+ *  to go on at the Service Park the driver rejoins at, where its repairs are paid by the minute. -> null (not a career
+ *  event for this driver) or {parts: {part: life}, stmts: its news}. */
+export async function careerSuperrally(env, ev, sid, at, now) {
+  const car = await resultCar(env, ev.id, sid);
+  if (!car) return null;
+  const parts = parse(car.condition, {}) || {};
+  return { parts, stmts: [newsStmt(env, sid, 'rally', `${ev.name}: superrally, back in at SS${at + 1}'s Service Park`, now)] };
+}
+
 /** POST /api/events/:id/repairs {no, seconds} of a career event: the Service Park's minutes paid. -> null (not a career
  *  event for this driver: the team budget's, src/teambudget.js) or {charged, budget}. */
 export async function careerRepairs(env, ev, entry, b, nStages, now) {

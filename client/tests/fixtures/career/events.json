@@ -1,7 +1,7 @@
 [
  {
   "id": 1,
-  "leagueId": "kd3ttm87",
+  "leagueId": "ajtukayu",
   "seasonId": 1,
   "name": "Rally 1 · Monte Carlo",
   "rally": "Monte Carlo",
@@ -27,7 +27,8 @@
    "wear": "realistic",
    "failures": "realistic",
    "hardcore": true,
-   "assists": "any"
+   "assists": "any",
+   "superrally": 5
   },
   "stages": [
    {

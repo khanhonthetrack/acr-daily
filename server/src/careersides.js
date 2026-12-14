@@ -95,7 +95,8 @@ async function makeFriendly(env, s, x, now, leagues) {
     const openMs = autoOpen({ ...timing, lengthsM: stages.map((y) => (routes.get(y.track) || {}).length || 8000) });
     for (const tier of TIERS) {
       for (const c of champsOfTier(tier.id)) {
-        const k = checkEvent({ name: sideName(x, slot), rally: x.rally, carClasses: c.classes, rules: CAREER_RULES, stages,
+        // (live, one car at a time on a timed queue: no superrally, a retirement is out)
+        const k = checkEvent({ name: sideName(x, slot), rally: x.rally, carClasses: c.classes, rules: { ...CAREER_RULES, superrally: 0 }, stages,
           opens: slot.starts, closes: slot.starts + openMs }, cat, now);
         if (k.error) { console.error('career friendly', c.key, k.error); continue; }
         const v = k.value;

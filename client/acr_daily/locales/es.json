@@ -3158,5 +3158,19 @@
  "LICENCES: each test is timed from its start line to its finish line, by the game's own clock: no run-up. The leaderboards and medals start again.": "LICENCIAS: cada prueba se cronometra desde la línea de salida hasta la de meta, con el reloj del juego: sin carrerilla. Las clasificaciones y medallas empiezan de nuevo.",
  "Licence tests timed start to finish, and new community stages": "Pruebas de licencia cronometradas de la salida a la meta, y nuevos tramos de la comunidad",
  "LICENCES: every test ends at its stop control after the finish, with the results and SERVICE PARK (some Greek tests never ended).": "LICENCIAS: cada prueba termina en su control stop después de la meta, con los resultados y el PARQUE DE ASISTENCIA (algunas pruebas de Grecia no terminaban nunca).",
- "LICENCES: no more ground over the road at the start of the Greek tests.": "LICENCIAS: ya no hay terreno sobre la carretera en la salida de las pruebas de Grecia."
+ "LICENCES: no more ground over the road at the start of the Greek tests.": "LICENCIAS: ya no hay terreno sobre la carretera en la salida de las pruebas de Grecia.",
+ "licences pay": "las licencias pagan",
+ "Every licence medal you win once your career is on pays: bronze %s, silver %s, gold %s (more in the tiers above).": "Cada medalla de licencia que ganes con tu carrera en marcha paga: bronce %s, plata %s, oro %s (más en las categorías superiores).",
+ "Moving up to the %s.": "Subes al %s.",
+ "%d more car for your collection": "%d coche más para tu colección",
+ "%d more cars for your collection": "%d coches más para tu colección",
+ "for your collection": "para tu colección",
+ "For your collection: it doesn't race in your championship.": "Para tu colección: no corre en tu campeonato.",
+ "Licence medal": "Medalla de licencia",
+ "SUPERRALLY  ›": "SUPERRALLY  ›",
+ "Superrally: back into %s at SS%d's Service Park. Once a rally.\n\nEach stage you miss counts as its slowest time + %d minutes; you are ranked with the finishers. Your car comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?": "Superrally: vuelves a %s en el parque de asistencia del TC%d. Una vez por rally.\n\nCada tramo que te pierdas cuenta como su tiempo más lento + %d minutos; te clasificas con los que terminan. Tu coche llega como lo dejó el abandono: sus reparaciones en el parque se pagan por minuto.\n\n¿Vamos?",
+ "Superrally: back into %s...": "Superrally: volviendo a %s...",
+ "No superrally in %s: %s": "Sin superrally en %s: %s",
+ "Superrally: open Assetto Corsa Rally (to its main menu, with the ACR Daily mod), then CONTINUE: %s goes on from SS%d's Service Park.": "Superrally: abre Assetto Corsa Rally (hasta su menú principal, con el mod de ACR Daily) y luego CONTINUAR: %s sigue desde el parque de asistencia del TC%d.",
+ "Superrally: go to the game's main menu (the ACR Daily mod running), then CONTINUE: %s goes on from SS%d's Service Park.": "Superrally: ve al menú principal del juego (con el mod de ACR Daily en marcha) y luego CONTINUAR: %s sigue desde el parque de asistencia del TC%d."
 }

@@ -21,6 +21,7 @@ LEDGER_NAMES = {
     'prize': _('Prize money'), 'startmoney': _('Start money'), 'retainer': _('Sponsor retainer'), 'bonus': _('Sponsor bonus'),
     'goal': _('Sponsor goal'), 'salary': _('Salary'), 'podium': _('Team podium bonus'), 'challenge': _('Team challenge'),
     'season': _('Season prize'), 'promotion': _('Promotion'), 'job': _('Job'), 'licence': _('Licence'), 'gold': _('Licence gold'),
+    'medal': _('Licence medal'),
     'goldlicence': _('Gold licence'), 'backer': _('Your backer'), 'side': _('Side event'),
     'interest': _('Overdraft interest'), 'leftover': _('Team bonus'), 'adjust': _('Adjustment'),
 }

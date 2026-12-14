@@ -333,7 +333,8 @@
      "wear": "realistic",
      "failures": "realistic",
      "hardcore": true,
-     "assists": "any"
+     "assists": "any",
+     "superrally": 5
     },
     "days": 1,
     "backer": 300,
@@ -371,7 +372,8 @@
      "wear": "realistic",
      "failures": "realistic",
      "hardcore": true,
-     "assists": "any"
+     "assists": "any",
+     "superrally": 5
     },
     "days": 2,
     "backer": 600,
@@ -409,7 +411,8 @@
      "wear": "realistic",
      "failures": "realistic",
      "hardcore": true,
-     "assists": "any"
+     "assists": "any",
+     "superrally": 5
     },
     "days": 2,
     "backer": 1200,
@@ -447,7 +450,8 @@
      "wear": "realistic",
      "failures": "realistic",
      "hardcore": true,
-     "assists": "any"
+     "assists": "any",
+     "superrally": 5
     },
     "days": 3,
     "backer": 2400,
@@ -485,7 +489,8 @@
      "wear": "realistic",
      "failures": "realistic",
      "hardcore": true,
-     "assists": "any"
+     "assists": "any",
+     "superrally": 5
     },
     "days": 3,
     "backer": 4800,
@@ -838,8 +843,12 @@
    ],
    "promotion": 10000,
    "licence": 4000,
-   "licenceGold": 150,
    "goldLicence": 3000,
+   "licenceMedals": {
+    "bronze": 150,
+    "silver": 300,
+    "gold": 550
+   },
    "rentShare": 0.1
   },
   "crews": {
