@@ -76,12 +76,16 @@ const NEXT = [
 export const CHANGELOG = [
   {
     // since 0.2.16: MY CALENDAR (src/calendar.js, the user 14 Dec 2026: "a personal calendar directly synced" with Gmail
-    // and Outlook). English only: translate at release (and set the date then).
-    version: '0.2.17', date: '2026-12-15', title: N_("Your events in your own calendar"), photo: 'leagues',
+    // and Outlook); #679's saved time (68a40b4a); the drivers' names in the English and Japanese commentary (packs
+    // en-6d06072982, ja-f1609701bd). Translated into the nine languages (14 Dec 2026).
+    version: '0.2.17', date: '2026-12-14', title: N_("Your events in your own calendar"), photo: 'leagues',
     changes: [
       NEW(N_("PROFILE › CALENDAR: every event you are in, championship rounds, rallies, 1V1s, cups, live rallies and CUSTOM events, the next ones listed.")),
       NEW(N_("Subscribe in Google Calendar, Outlook or Apple Calendar in one click: it keeps itself up to date as you enter events and as their times change.")),
       NOTE(N_("Your calendar's link is yours alone. Shared it by mistake? NEW LINK makes another and the old one stops working.")),
+      // (issue #679: the game sets its "turns to" weather to random after the run; leagues.changed_in_game)
+      FIX(N_("A daily's time the game saved is no longer set aside as \"random weather\" after the run.")),
+      BETTER(N_("The English and Japanese commentators say the names of over 1,300 drivers.")),
     ],
   },
   {

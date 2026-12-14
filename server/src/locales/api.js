@@ -2,6 +2,8 @@
 // language, as a whole or by their pattern ({0}: a value put in).
 export const API_MESSAGES = [
   "penaltyMs: the game's penalty, 0 to 3600000 ms",
+  "sign in with Steam first",
+  "this account is banned",
   "no such championship",
   "sign in first",
   "forbidden",
@@ -64,8 +66,6 @@ export const API_MESSAGES = [
   "too long",
   "CASUAL is off on this server",
   "these pacenotes are no longer available",
-  "sign in with Steam first",
-  "this account is banned",
   "too late to comment on that daily",
   "drive that daily first",
   "too late to comment on that time trial",
