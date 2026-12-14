@@ -95,13 +95,3 @@ No points, just money and reputation. All are driven in **your tier's historic c
 ## Licences
 
 No licence is needed to race. Instead, every licence test medal you win during your career pays once (bronze €150, silver €300, gold €550, more for higher licences), plus a bonus for a full licence.
-
-## What we'd like your feedback on
-
-1. **Seeding by rating at launch.** Fair, or should everyone start in Rookie?
-2. **Top 5 up, bottom 10 down per group.** Too much movement, or too little?
-3. **Not driving means relegation.** Too harsh for people who miss a season?
-4. **Historic cars only in the off weeks.** Would you rather have a historic championship?
-5. **Repair prices.** Is a minute at the Service Park too cheap or too expensive compared with what you earn?
-6. **The calendar:** 5 events in 12 weeks, best 4 counting, two weeks per rally. Is that enough time?
-7. Anything missing, or anything that feels too complicated?
