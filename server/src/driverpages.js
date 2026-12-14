@@ -79,6 +79,12 @@ td.up{color:var(--good)}td.down{color:var(--bad)}
 tr.me td{background:#1A0B0C}
 td.drv a{text-decoration:none}td.drv a:hover{text-decoration:underline}
 .av{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:-6px;margin-right:8px}
+nav.dtabs{display:flex;gap:2px;margin:26px 0 0;border-bottom:1px solid var(--line2);overflow-x:auto;scrollbar-width:none}
+nav.dtabs::-webkit-scrollbar{display:none}
+nav.dtabs button{flex:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--fg2);
+  font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:13px 16px;cursor:pointer;white-space:nowrap}
+nav.dtabs button:hover{color:var(--fg)}nav.dtabs button.on{color:var(--fg);border-bottom-color:var(--acc)}
+section.dtab>h2:first-child{margin-top:26px}section.dtab .editcard:first-child{margin-top:22px}
 .calbtns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}.calbtns.more{margin-top:8px}
 .calbtns .lbl{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--fg2);margin-right:4px}
 .callist{margin-top:14px;border-top:1px solid var(--line)}
@@ -124,17 +130,37 @@ export function driverPage(sid, env, meta = {}) {
     <div class="dhead"><img class="bigav" id="av" alt="" hidden><div style="min-width:0"><h1 id="name">…</h1><div class="sub" id="sub"></div></div></div>
     <div class="facts" id="facts"></div>
     <div class="row" style="margin-top:18px" id="acts"></div><div class="msg" id="m"></div></div>
-  <div id="edit"></div>
-  <div id="cal"></div>
-  <h2>${t('Rating')}</h2><div id="rating"></div>
-  <h2>${t('Licence')} <small style="font-size:.55em;letter-spacing:.15em;color:var(--fg3)">${t('BETA')}</small></h2><div class="lic" id="licence"></div>
-  <h2 id="achievements">${t('Achievements')} <span class="achn" id="achn"></span></h2><div class="achgrid" id="ach"></div>
-  <h2>${t('Career')}</h2><div class="statgrid" id="stats"></div>
-  <h2>${t('Recent dailies')}</h2><div class="tablewrap"><table id="recent"></table></div>
-  <h2>${t('Ranked')}</h2><div class="tablewrap"><table id="ranked"></table></div>
-  <h2>${t('Championships')}</h2><div id="leagues"></div>
-  <h2>${t('Cups')}</h2><div id="cups"></div>`, `${DRV_JS()}${COUNTRY_JS()}
+  <nav class="dtabs" id="dtabs" role="tablist">
+    <button type="button" role="tab" data-t="overview" class="on">${t('Overview')}</button>
+    <button type="button" role="tab" data-t="results">${t('Results')}</button>
+    <button type="button" role="tab" data-t="events">${t('Events')}</button>
+    <button type="button" role="tab" data-t="achievements">${t('Achievements')}</button>
+    <button type="button" role="tab" data-t="calendar" hidden>${t('Calendar')}</button>
+    <button type="button" role="tab" data-t="page" hidden>${t('Your page')}</button></nav>
+  <section class="dtab" data-t="overview">
+    <h2>${t('Rating')}</h2><div id="rating"></div>
+    <h2>${t('Licence')} <small style="font-size:.55em;letter-spacing:.15em;color:var(--fg3)">${t('BETA')}</small></h2><div class="lic" id="licence"></div>
+    <h2>${t('Career')}</h2><div class="statgrid" id="stats"></div></section>
+  <section class="dtab" data-t="results" hidden>
+    <h2>${t('Recent dailies')}</h2><div class="tablewrap"><table id="recent"></table></div>
+    <h2>${t('Ranked')}</h2><div class="tablewrap"><table id="ranked"></table></div></section>
+  <section class="dtab" data-t="events" hidden>
+    <h2>${t('Championships')}</h2><div id="leagues"></div>
+    <h2>${t('Cups')}</h2><div id="cups"></div></section>
+  <section class="dtab" data-t="achievements" hidden>
+    <h2 id="achievements">${t('Achievements')} <span class="achn" id="achn"></span></h2><div class="achgrid" id="ach"></div></section>
+  <section class="dtab" data-t="calendar" hidden><div id="cal"></div></section>
+  <section class="dtab" data-t="page" hidden><div id="edit"></div></section>`, `${DRV_JS()}${COUNTRY_JS()}
   var SID=${JSON.stringify(sid)},D=null;
+  // ---- the page in tabs (the user, 14 Dec 2026: "the website feels a bit too long"): the tab in the address (#results...),
+  // so a link opens it; the old links' #calendar and #achievements too; Calendar and Your page on my own page only
+  function showTab(k,keep){var bs=[].slice.call(document.querySelectorAll('#dtabs button'));
+    if(!bs.some(function(b){return b.dataset.t===k&&!b.hidden}))k='overview';
+    bs.forEach(function(b){var on=b.dataset.t===k;b.className=on?'on':'';b.setAttribute('aria-selected',on?'true':'false')});
+    [].forEach.call(document.querySelectorAll('section.dtab'),function(s){s.hidden=s.dataset.t!==k});
+    if(keep)history.replaceState(null,'',location.pathname+location.search+(k==='overview'?'':'#'+k))}
+  [].forEach.call(document.querySelectorAll('#dtabs button'),function(b){b.onclick=function(){showTab(b.dataset.t,true)}});
+  window.addEventListener('hashchange',function(){showTab(location.hash.slice(1))});
   function fact(k){var d=el('div'),b=el('b');for(var i=1;i<arguments.length;i++)add(b,arguments[i]);add(d,el('span','k',k),b);$('facts').appendChild(d)}
   ${ACH_PAGE_JS()}
   function load(){return api('/api/drivers/'+SID).then(render,function(e){$('name').textContent=e.status===404?${tq('No such driver')}:${tq('Driver')};msg('m',e.message)})}
@@ -162,7 +188,9 @@ export function driverPage(sid, env, meta = {}) {
       var ch=el('a','btn',${tq('Challenge to a 1V1')});ch.href='/1v1?to='+d.steamId+'&name='+encodeURIComponent(d.name);add(a,mg,ch)}
     var sp=el('a','btn ghost small',${tq('Steam profile')});sp.href='https://steamcommunity.com/profiles/'+d.steamId;sp.target='_blank';sp.rel='noopener';a.appendChild(sp);
     twitch(d,a,s);
-    if(d.me){edit(d);calendar()}rating(d);licence(d);achievements(d);stats(d);recent(d);ranked(d);leagues(d);cups(d);if(location.hash==='#achievements'&&!SCROLLED){SCROLLED=true;$('achievements').scrollIntoView()}}
+    [].forEach.call(document.querySelectorAll('#dtabs button[data-t="calendar"],#dtabs button[data-t="page"]'),function(b){b.hidden=!d.me});
+    if(d.me){edit(d);calendar()}rating(d);licence(d);achievements(d);stats(d);recent(d);ranked(d);leagues(d);cups(d);
+    showTab(location.hash.slice(1))}
 
   // ---- their licence (CAREER > LICENCES, src/licences.js licenceOf): the highest earned, how far into the next
   function licence(d){var b=$('licence'),L=d.licence;b.innerHTML='';if(!L){b.hidden=true;return}b.hidden=false;
@@ -188,7 +216,6 @@ export function driverPage(sid, env, meta = {}) {
 
   // ---- achievements, as Steam shows them: the unlocked ones first (newest first), each its tile, name, what it takes,
   // when, and how many drivers have it; the rest greyed with a lock
-  var SCROLLED=false;
   function achievements(d){var box=$('ach');box.innerHTML='';var got={},n=0;(d.achievements||[]).forEach(function(a){got[a.id]=a;if(a.at)n++});
     $('achn').textContent=F(${tq('{0} of {1}')},n,ACH.length);
     var list=ACH.slice().sort(function(x,y){var a=got[x.id]||{},b=got[y.id]||{};return (b.at||0)-(a.at||0)});
@@ -329,8 +356,7 @@ export function driverPage(sid, env, meta = {}) {
         ${tq('Apple Calendar: on a Mac, an iPhone or an iPad. Thunderbird and other apps: copy the link and add it as a calendar from the internet.')},
         ${tq('Subscribed, it updates by itself: Apple Calendar and Outlook every few hours, Google Calendar up to once a day. A downloaded copy never changes.')},
         ${tq('The link is yours alone: anyone who has it sees your events. Shared it by mistake? Make a new one.')}].forEach(function(x){how.appendChild(el('li',null,x))});
-      calList(lst,c.events||[]);if(location.hash==='#calendar'&&!CALSEEN){CALSEEN=true;card.scrollIntoView()}},function(e){msg('cm',e.message)})}
-  var CALSEEN=false;
+      calList(lst,c.events||[])},function(e){msg('cm',e.message)})}
   function calWhen(e){var day=e.end-e.start<=86400000;
     return day?FDATETIME(e.start)+' – '+new Date(e.end).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}):F(${tq('{0} to {1}')},FDATETIME(e.start),FDATETIME(e.end))}
   function calList(b,L){b.innerHTML='';var now=Date.now();
