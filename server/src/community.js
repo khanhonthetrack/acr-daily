@@ -34,6 +34,10 @@ import { t, registerData } from './i18n.js';
 // API: GET /api/community -> {categories: [{id, name, items: [...]}]}
 
 const REPO = 'https://github.com/khanhonthetrack/acr-daily';
+// the app's own photos as GitHub serves them (client/acr_daily/photos): an item's `image` there reaches every app, the
+// ones without the photo bundled too (photos.fetch), and costs the Worker nothing (embedded, the five banners of 14 Dec
+// 2026 took its bundle over the 3 MB a free plan allows)
+const PHOTOS_URL = 'https://raw.githubusercontent.com/khanhonthetrack/acr-daily/main/client/acr_daily/photos';
 
 // Sando Rally's Chile BioBio (sandorally.com/original-stages): its registration.json in the download names the rows.
 const SANDO_CHILE_BIOBIO = {
@@ -396,7 +400,9 @@ const neyte = (id, name, km, about, slug, zip, size, sha256, stageId, files) => 
   location: 'Côte d\'Opale',
   surface: 'Tarmac',
   stages: [{ stageId, name }],
-  photo: 'community',
+  // (its start, shot in the game, 14 Dec 2026: the app's photo, bundled from 0.2.16, and from GitHub for the older ones)
+  photo: `neyte-${id}`,
+  image: `${PHOTOS_URL}/neyte-${id}.jpg`,
   group: 'neyte',
   tool: 'ACR Daily',
   terms: NEYTE_TERMS,
@@ -480,7 +486,8 @@ const JANVI_DEMO = {
     ['BassacutenaCut2', 'Bassacutena Nord'], ['BessenayFull', 'Bessenay - St-Laurent de Chamousset'],
     ['BessenayCut1', 'Bessenay - Montrottier'], ['BessenayCut2', 'Montrottier - St-Laurent de Chamousset'],
     ['OuninpohjaFull', 'Ouninpohja'], ['OuninpohjaCut1', 'Yellow House Jump']].map(([stageId, name]) => ({ stageId, name })),
-  photo: 'community',
+  photo: 'janvi-demo',                         // (Yellow House Jump's start, shot in the game: as Neyte's)
+  image: `${PHOTOS_URL}/janvi-demo.jpg`,
   group: 'janvi',
   tool: 'ACR Daily',
   terms: 'A free demo by JAnVi Sim Tech, downloaded only from its overtake.gg page, never hosted here. ' + UNOFFICIAL,
@@ -533,7 +540,8 @@ const SEBY31_CREQUY = {
   location: 'Rallye du Touquet',
   surface: 'Tarmac',
   stages: [{ stageId: 'CrequyFullForward', name: 'Créquy - St-Michel-sous-Bois' }],
-  photo: 'community',
+  photo: 'seby31-crequy',                      // (its start at night, shot in the game: as Neyte's)
+  image: `${PHOTOS_URL}/seby31-crequy.jpg`,
   group: 'crequy',
   tool: 'ACR Daily',
   terms: 'Downloaded only from its overtake.gg page, never hosted here. The lanterns\' day/night switch (a UE4SS mod in '

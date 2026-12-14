@@ -1,0 +1,31 @@
+// A COMMUNITY item's own photo (client/acr_daily/photos, its credit in photos.json): the key the app looks it up by
+// (`photo`) is there, and its `image` is that very file as GitHub serves it, for apps without it bundled (14 Dec 2026:
+// the new community stages' banners, shot in the game). node --test test/*.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { existsSync, readFileSync } from 'node:fs';
+import { COMMUNITY } from '../src/community.js';
+
+const PHOTOS = new URL('../../client/acr_daily/photos/', import.meta.url);
+const META = JSON.parse(readFileSync(new URL('photos.json', PHOTOS), 'utf8'));
+const RAW = 'https://raw.githubusercontent.com/khanhonthetrack/acr-daily/main/client/acr_daily/photos/';
+const ITEMS = COMMUNITY.flatMap((c) => c.items);
+
+test('every item photo is one of the app\'s, credited', () => {
+  for (const it of ITEMS.filter((x) => x.photo)) {
+    assert.ok(META[it.photo], `${it.id}: photo ${it.photo}`);
+    assert.ok(existsSync(new URL(META[it.photo].file, PHOTOS)), `${it.id}: ${META[it.photo].file}`);
+    assert.ok(META[it.photo].author && META[it.photo].licence, `${it.id}: credit`);
+  }
+});
+
+test('the new community stages: a banner of their own, from GitHub for apps without it', () => {
+  const ours = ITEMS.filter((x) => typeof x.image === 'string' && x.image.startsWith(RAW));
+  assert.deepEqual(ours.map((x) => x.id).sort(), ['janvi-demo', 'neyte-bernieulles-rollez', 'neyte-camiers-longvilliers',
+    'neyte-frencq-widehem', 'seby31-crequy']);
+  for (const it of ours) {
+    assert.equal(it.photo, it.id);
+    assert.equal(it.image, RAW + META[it.photo].file);
+    assert.match(META[it.photo].title, /in-game screenshot/);
+  }
+});

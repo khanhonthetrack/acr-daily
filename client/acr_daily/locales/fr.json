@@ -3158,5 +3158,7 @@
  "LICENCES: each test is timed from its start line to its finish line, by the game's own clock: no run-up. The leaderboards and medals start again.": "LICENCES : chaque test est chronométré de la ligne de départ à la ligne d'arrivée, par l'horloge du jeu : plus d'élan. Les classements et les médailles repartent de zéro.",
  "Licence tests timed start to finish, and new community stages": "Tests de licence chronométrés du départ à l'arrivée, et nouvelles spéciales de la communauté",
  "LICENCES: every test ends at its stop control after the finish, with the results and SERVICE PARK (some Greek tests never ended).": "LICENCES : chaque test se termine à son point stop après l'arrivée, avec les résultats et le PARC D'ASSISTANCE (certains tests en Grèce ne se terminaient jamais).",
- "LICENCES: no more ground over the road at the start of the Greek tests.": "LICENCES : plus de terrain au-dessus de la route au départ des tests en Grèce."
+ "LICENCES: no more ground over the road at the start of the Greek tests.": "LICENCES : plus de terrain au-dessus de la route au départ des tests en Grèce.",
+ "ACR DAILY's game mod didn't start with the game this time: starting the game again…": "Le mod de jeu d'ACR DAILY n'a pas démarré avec le jeu cette fois : le jeu redémarre…",
+ "ACR DAILY's game mod didn't start with the game this time, so nothing you drive now counts. Close Assetto Corsa Rally and start it again.": "Le mod de jeu d'ACR DAILY n'a pas démarré avec le jeu cette fois, donc rien de ce que tu conduis maintenant ne compte. Ferme Assetto Corsa Rally et relance-le."
 }

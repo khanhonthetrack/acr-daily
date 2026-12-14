@@ -1776,6 +1776,13 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             self._ingame_feed()
         except Exception:                          # (never the app's end: the next look tries again)
             self._hud_feed = None
+        try:                                       # (the game mod not started with the game: modstart.py)
+            if getattr(self, 'mod_start', None) is None:
+                from . import modstart
+                self.mod_start = modstart.Watch(self)
+            self.mod_start.tick()
+        except Exception:
+            pass
         self.root.after(int(ingamehud.FEED_S * 1000), self.ingame_tick)
 
     CARD_NAMES = ('comment_card', 'next_card', 'tt_next_card')   # the cards that take keys in the game, first first
@@ -2182,8 +2189,14 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 ig.ask(what, [words, _('ACR Daily can close the game, set it up and start it again instead.')],
                        _('RESTART THE GAME'), old_way, safe=True, expires_s=120)
                 ig.ask_open = True                     # (the pages back over the game's menu, the question on them)
-            elif messagebox.askyesno('ACR Daily', words + '\n\n' + _('Close the game, set it up and start it again?')):
-                old_way()
+            else:
+                # (asked after the in-game tick that saw the failure (Drives.check, in InGameApp.step) has written the
+                # mod's file: asked from inside it, the question waited unseen behind the game and the tick never got
+                # to write, the game's link to the app frozen until it was answered, 14 Dec 2026)
+                def ask():
+                    if messagebox.askyesno('ACR Daily', words + '\n\n' + _('Close the game, set it up and start it again?')):
+                        old_way()
+                self.root.after(0, ask)
         ig.drive(setup, ok, fail)
 
     def _restart_into(self, slot):

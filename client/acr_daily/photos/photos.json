@@ -334,5 +334,65 @@
    0.5,
    0.5
   ]
+ },
+ "neyte-frencq-widehem": {
+  "file": "neyte-frencq-widehem.jpg",
+  "title": "Rallye du Touquet, Frencq - Widehem by Neyte: the start (in-game screenshot)",
+  "author": "ACR DAILY, an in-game screenshot of Neyte's stage (overtake.gg), shown with the credit",
+  "licence": "In-game screenshot",
+  "url": "https://www.overtake.gg/downloads/frencq-widehem-rallye-du-touquet-france.89737/",
+  "licence_url": "https://www.overtake.gg/downloads/frencq-widehem-rallye-du-touquet-france.89737/",
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
+ "neyte-bernieulles-rollez": {
+  "file": "neyte-bernieulles-rollez.jpg",
+  "title": "Rallye du Touquet, Bernieulles - Rollez by Neyte: the start (in-game screenshot)",
+  "author": "ACR DAILY, an in-game screenshot of Neyte's stage (overtake.gg), shown with the credit",
+  "licence": "In-game screenshot",
+  "url": "https://www.overtake.gg/downloads/bernieulles-rollez-rallye-du-touquet-france.89692/",
+  "licence_url": "https://www.overtake.gg/downloads/bernieulles-rollez-rallye-du-touquet-france.89692/",
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
+ "neyte-camiers-longvilliers": {
+  "file": "neyte-camiers-longvilliers.jpg",
+  "title": "Rallye du Touquet, Camiers - Longvilliers by Neyte: the start (in-game screenshot)",
+  "author": "ACR DAILY, an in-game screenshot of Neyte's stage (overtake.gg), shown with the credit",
+  "licence": "In-game screenshot",
+  "url": "https://www.overtake.gg/downloads/camiers-longvilliers-rallye-du-touquet-france.89672/",
+  "licence_url": "https://www.overtake.gg/downloads/camiers-longvilliers-rallye-du-touquet-france.89672/",
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
+ "seby31-crequy": {
+  "file": "seby31-crequy.jpg",
+  "title": "Rallye du Touquet, Créquy - St-Michel-sous-Bois by Seby31: the start at night (in-game screenshot)",
+  "author": "ACR DAILY, an in-game screenshot of Seby31's stage (overtake.gg), shown with the credit",
+  "licence": "In-game screenshot",
+  "url": "https://www.overtake.gg/downloads/cr%C3%A9quy-stmichel-sousbois.89695/",
+  "licence_url": "https://www.overtake.gg/downloads/cr%C3%A9quy-stmichel-sousbois.89695/",
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
+ "janvi-demo": {
+  "file": "janvi-demo.jpg",
+  "title": "JAnVi Stages, Yellow House Jump (Ouninpohja) by JAnVi Sim Tech: the start (in-game screenshot)",
+  "author": "ACR DAILY, an in-game screenshot of JAnVi Sim Tech's stage (overtake.gg), shown with the credit",
+  "licence": "In-game screenshot",
+  "url": "https://www.overtake.gg/downloads/janvi-acr-stages-bassacutena-sardinia-bessenay-france-ouninpohja-finland.89520/",
+  "licence_url": "https://www.overtake.gg/downloads/janvi-acr-stages-bassacutena-sardinia-bessenay-france-ouninpohja-finland.89520/",
+  "focus": [
+   0.5,
+   0.6
+  ]
  }
 }
