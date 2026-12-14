@@ -126,6 +126,7 @@ var headerMe=(function(){var h=document.querySelector('header.site'),LP=h&&h.que
     var d=el('div','dd right'),who=el('a','who');who.href='/d/'+encodeURIComponent(me.steamId);who.appendChild(pic(me,'big'));
     var w=el('span');w.appendChild(el('b',null,me.name||''));w.appendChild(el('small',null,${tq('Your driver page')}));who.appendChild(w);d.appendChild(who);
     if(me.credits){var cs=el('a');cs.href='/credits';cs.appendChild(el('b',null,${tq('Credits and shop')}));d.appendChild(cs)}
+    var ca=el('a');ca.href='/d/'+encodeURIComponent(me.steamId)+'#calendar';ca.appendChild(el('b',null,${tq('Your calendar')}));d.appendChild(ca);   // (src/calendar.js)
     if(LP){var lr=el('div','lrow');lr.appendChild(el('b',null,${tq('Language')}));lr.appendChild(LP);d.appendChild(lr)}
     var f=el('form');f.method='post';f.action='/logout?next='+encodeURIComponent(location.pathname);var o=el('button','out',${tq('sign out')});o.type='submit';
     f.appendChild(o);d.appendChild(f);g.appendChild(b);g.appendChild(d);a.appendChild(g);

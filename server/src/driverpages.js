@@ -79,6 +79,11 @@ td.up{color:var(--good)}td.down{color:var(--bad)}
 tr.me td{background:#1A0B0C}
 td.drv a{text-decoration:none}td.drv a:hover{text-decoration:underline}
 .av{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:-6px;margin-right:8px}
+.calbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.callist{margin-top:14px;border-top:1px solid var(--line)}
+.callist .item .t{font-size:18px;text-transform:none}
+.callist .badge.now{color:var(--good);border-color:var(--good)}
+.calhow{margin:14px 0 0;padding-left:18px;color:var(--fg2);font-size:13.5px;line-height:1.5;max-width:760px}
 @media (max-width:760px){.dhead{gap:14px}.bigav{width:64px;height:64px}}
 </style>`;
 
@@ -118,6 +123,7 @@ export function driverPage(sid, env, meta = {}) {
     <div class="facts" id="facts"></div>
     <div class="row" style="margin-top:18px" id="acts"></div><div class="msg" id="m"></div></div>
   <div id="edit"></div>
+  <div id="cal"></div>
   <h2>${t('Rating')}</h2><div id="rating"></div>
   <h2>${t('Licence')} <small style="font-size:.55em;letter-spacing:.15em;color:var(--fg3)">${t('BETA')}</small></h2><div class="lic" id="licence"></div>
   <h2 id="achievements">${t('Achievements')} <span class="achn" id="achn"></span></h2><div class="achgrid" id="ach"></div>
@@ -154,7 +160,7 @@ export function driverPage(sid, env, meta = {}) {
       var ch=el('a','btn',${tq('Challenge to a 1V1')});ch.href='/1v1?to='+d.steamId+'&name='+encodeURIComponent(d.name);add(a,mg,ch)}
     var sp=el('a','btn ghost small',${tq('Steam profile')});sp.href='https://steamcommunity.com/profiles/'+d.steamId;sp.target='_blank';sp.rel='noopener';a.appendChild(sp);
     twitch(d,a,s);
-    if(d.me)edit(d);rating(d);licence(d);achievements(d);stats(d);recent(d);ranked(d);leagues(d);cups(d);if(location.hash==='#achievements'&&!SCROLLED){SCROLLED=true;$('achievements').scrollIntoView()}}
+    if(d.me){edit(d);calendar()}rating(d);licence(d);achievements(d);stats(d);recent(d);ranked(d);leagues(d);cups(d);if(location.hash==='#achievements'&&!SCROLLED){SCROLLED=true;$('achievements').scrollIntoView()}}
 
   // ---- their licence (CAREER > LICENCES, src/licences.js licenceOf): the highest earned, how far into the next
   function licence(d){var b=$('licence'),L=d.licence;b.innerHTML='';if(!L){b.hidden=true;return}b.hidden=false;
@@ -293,6 +299,42 @@ export function driverPage(sid, env, meta = {}) {
     if(d.team){var tl=el('a');tl.href='/t/'+d.team.id;tag(tl,d.team,'tagl');tname(tl,d.team);tl.style.textDecoration='none';add(tm,tl,d.team.captain?el('span','badge owner',${tq('captain')}):null)}
     else{var ct=el('a','btn ghost small',${tq('Create or join a team')});ct.href='/teams';add(tm,el('span','muted',${tq('No team yet.')}),ct)}
     add(card,el('div','msg'));card.lastChild.id='em'}
+  // ---- my calendar (src/calendar.js): every event I'm in, as a calendar Google Calendar, Outlook, Apple Calendar... subscribe
+  // to (the user, 14 Dec 2026: "a personal calendar directly synced"); the next ones listed here
+  var CALK={league:${tq('Championship')},event:${tq('Rally')},h2h:${tq('1V1')},cup:${tq('Cup match')},th2h:${tq('Team 1V1')},tcup:${tq('Team cup match')},
+    live:${tq('Live rally')},custom:${tq('CUSTOM event')},cupround:${tq('Cup round')},tcupround:${tq('Team cup round')}};
+  var CALALL=false;
+  function calendar(){var box=$('cal');box.innerHTML='';var card=el('div','card editcard');card.id='calendar';box.appendChild(card);
+    add(card,el('h3',null,${tq('Your calendar')}),el('p','note',${tq('Every event you are in, in your own calendar: championship rounds, rallies, 1V1s, cups, live rallies and CUSTOM events. Subscribe once: it keeps itself up to date as you enter events and as their times change.')}));
+    var bt=el('div','calbtns');card.appendChild(bt);var lst=el('div','callist');var how=el('ul','calhow');var cm=el('div','msg');cm.id='cm';
+    add(card,lst,how,cm);
+    api('/api/me/calendar').then(function(c){var f=c.feed;
+      function b(t,h,cls,own){var a=el('a','btn small'+(cls?' '+cls:''),t);a.href=h;if(!own){a.target='_blank';a.rel='noopener'}bt.appendChild(a);return a}
+      b(${tq('Google Calendar')},f.google);b(${tq('Outlook.com')},f.outlook,'ghost');b(${tq('Outlook (work or school)')},f.office,'ghost');
+      b(${tq('Apple Calendar')},f.webcal,'ghost',true);
+      var cp=el('button','btn ghost small',${tq('Copy the link')});bt.appendChild(cp);
+      cp.onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(f.ics):Promise.reject()).then(function(){msg('cm',${tq('Link copied. In your calendar app, add a calendar from the internet (a subscription) and paste it.')},true)},function(){prompt(${tq('Your calendar link')},f.ics)})};
+      b(${tq('Download .ics')},f.download,'ghost',true);
+      var nw=el('button','btn ghost small',${tq('New link')});bt.appendChild(nw);
+      nw.onclick=function(){if(!confirm(${tq('Make a new link? The old one stops working: subscribe again with the new one wherever you used it.')}))return;
+        nw.disabled=true;api('/api/me/calendar/reset',{}).then(function(){calendar();msg('cm',${tq('A new link: subscribe again with it.')},true)},function(e){nw.disabled=false;msg('cm',e.message)})};
+      how.innerHTML='';[${tq('Google Calendar: opens it on a computer and adds this calendar (Android phones then show it too).')},
+        ${tq('Outlook: Outlook.com for a personal account, work or school for Microsoft 365.')},
+        ${tq('Apple Calendar: on a Mac, an iPhone or an iPad. Thunderbird and other apps: copy the link and add it as a calendar from the internet.')},
+        ${tq('Calendar apps fetch it again by themselves, every few hours. The .ics download is a copy for today that never changes.')},
+        ${tq('The link is yours alone: anyone who has it sees your events. Shared it by mistake? Make a new one.')}].forEach(function(x){how.appendChild(el('li',null,x))});
+      calList(lst,c.events||[]);if(location.hash==='#calendar'&&!CALSEEN){CALSEEN=true;card.scrollIntoView()}},function(e){msg('cm',e.message)})}
+  var CALSEEN=false;
+  function calWhen(e){var day=e.end-e.start<=86400000;
+    return day?FDATETIME(e.start)+' – '+new Date(e.end).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}):F(${tq('{0} to {1}')},FDATETIME(e.start),FDATETIME(e.end))}
+  function calList(b,L){b.innerHTML='';var now=Date.now();
+    if(!L.length){var l=el('a',null,${tq('rallies page')});l.href='/rallies';b.appendChild(add(el('div','empty'),FN(${tq('Nothing coming yet. Enter a championship, a rally, a cup or a live rally: it shows here and in your calendar. Find one on the {0}.')},l)));return}
+    (CALALL?L:L.slice(0,8)).forEach(function(e){var a=el('a','item');a.href=e.url;var g=el('div','grow');
+      add(g,el('div','t',e.title),el('div','s',[CALK[e.kind]||'',e.where,e.car,calWhen(e)].filter(Boolean).join(' · ')));
+      var r=el('div','r');if(e.start<=now)add(r,el('span','badge now',${tq('open now')}),' ',F(${tq('{0} left')},left(e.end)));else add(r,F(${tq('in {0}')},left(e.start)));
+      add(a,g,r);b.appendChild(a)});
+    if(L.length>8){var mo=el('button','btn ghost small',CALALL?${tq('Show fewer')}:F(${tq('Show all {0}')},L.length));mo.style.marginTop='12px';
+      mo.onclick=function(){CALALL=!CALALL;calList(b,L)};b.appendChild(mo)}}
   // a picture cut to its middle square, 256 x 256 JPEG, small enough to send
   function square(f){return new Promise(function(ok,no){var u=URL.createObjectURL(f),i=new Image();i.onload=function(){URL.revokeObjectURL(u);
       var s=Math.min(i.naturalWidth,i.naturalHeight),c=document.createElement('canvas');c.width=c.height=256;

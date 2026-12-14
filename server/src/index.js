@@ -30,6 +30,8 @@
 //          /api/admin/liveries... (liveries to publish, src/liveries.js);
 //          the page /admin (src/adminpage.js) uses them with the key typed in
 // Drivers: /d/<steamId> (src/drivers.js, driverpages.js), /ranking, /teams, /t/<id>; results and the rating: src/rating.js
+// Calendar: GET /api/me/calendar, POST /api/me/calendar/reset, GET /cal/<token>.ics: every event I'm in as a feed that
+//          Google Calendar, Outlook and Apple Calendar subscribe to (src/calendar.js)
 // Time trial: /tt (src/timetrialpage.js), /api/tt... (src/timetrial.js): two stages a week, each driver's best time counts
 // Liveries: /liveries (src/liverypage.js), /api/liveries... (src/liveries.js): the drivers' liveries, published by the admin
 // Live rallies: /api/liverallies... (src/liverallies.js, the app only): two series in turn every 2 hours, sign-up, start list,
@@ -121,6 +123,7 @@ import { cupPage, cupsPage, h2hPage, inboxPage } from './socialpages.js';
 import { teamCupPage, teamCupsPage, teamH2hPage } from './teampages.js';
 import { adminDeleteTeam, adminResetDriver, avatarResponse, driversApi, withTeams } from './drivers.js';
 import { driverPage, rankingPage, teamPage, teamsPage } from './driverpages.js';
+import { calendarApi } from './calendar.js';
 import { resultsTick } from './rating.js';
 import { isPrivateWeek, privateListed, rejectTtRun, setTtPrivate, setTtSlot, ttApi, ttTick } from './timetrial.js';
 import { timeTrialPage } from './timetrialpage.js';
@@ -2114,10 +2117,21 @@ async function route(req, env, ctx, L) {
       const me = await playerFrom(req, env);
       return Response.redirect(url.origin + (me ? '/d/' + me.steam_id : '/login?next=/me'), 302);
     }
+    if (path === '/calendar') {                        // my calendar: on my own page (src/calendar.js)
+      const me = await playerFrom(req, env);
+      return Response.redirect(url.origin + (me ? `/d/${me.steam_id}#calendar` : '/login?next=/calendar'), 302);
+    }
     if (path.startsWith('/api/drivers/') || path === '/api/ranking' || path.startsWith('/api/teams') || path === '/api/me/name' ||
         path === '/api/me/avatar' || path === '/api/me/country' || path === '/api/countries') {
       const res = await driversApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(),
         { json, err, site: url.origin, namesChanged: () => dropRecentBoards(env) });
+      if (res) return res;
+    }
+    // ---- my calendar: every event I'm in, as a feed calendar apps subscribe to (src/calendar.js); the feed itself
+    // needs no sign-in (its token is its key)
+    if (path === '/api/me/calendar' || path === '/api/me/calendar/reset' || path.startsWith('/cal/')) {
+      const res = await calendarApi(req, env, path, url, path.startsWith('/cal/') ? null : await playerFrom(req, env), sameSite(req, url),
+        Date.now(), { json, err });
       if (res) return res;
     }
     if (path === '/api/players' || path.startsWith('/api/inbox') || path.startsWith('/api/h2h') || path.startsWith('/api/cups') ||

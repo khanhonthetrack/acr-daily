@@ -961,6 +961,16 @@ class Api:
         """The flags a driver can pick: [[code, name], ...]."""
         return self._req('GET', '/api/countries')
 
+    def my_calendar(self):
+        """My calendar (server src/calendar.js): every event I'm in, the next ones first, and the links that put it in a
+        calendar app: {now, feed: {ics, webcal, download, google, outlook, office}, events: [{uid, kind, title, start, end
+        (ms), url (a path on the website), where, car, mine, about}]}."""
+        return self._req('GET', '/api/me/calendar', auth=True)
+
+    def calendar_reset(self):
+        """A new address for my calendar (the old one stops working): {ok, feed}."""
+        return self._req('POST', '/api/me/calendar/reset', {}, auth=True)
+
     def set_name(self, name):
         """A name of my own (None / '': my Steam name again); one change a week."""
         return self._req('POST', '/api/me/name', {'name': name or None}, auth=True)

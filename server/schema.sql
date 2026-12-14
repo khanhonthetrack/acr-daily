@@ -1589,3 +1589,10 @@ CREATE TABLE IF NOT EXISTS career_marks (     -- what the cron has done once ('m
   key TEXT PRIMARY KEY,
   at  INTEGER NOT NULL
 );
+
+-- MY CALENDAR (src/calendar.js, migration 0083): each driver's private calendar feed, /cal/<token>.ics
+CREATE TABLE IF NOT EXISTS calendar_feeds (
+  steam_id TEXT PRIMARY KEY,
+  token    TEXT NOT NULL UNIQUE,        -- 32 characters, base64url: the feed's address, its only key
+  created  INTEGER NOT NULL             -- ms: when this token was made
+);

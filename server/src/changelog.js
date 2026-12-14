@@ -75,6 +75,16 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    // since 0.2.16: MY CALENDAR (src/calendar.js, the user 14 Dec 2026: "a personal calendar directly synced" with Gmail
+    // and Outlook). English only: translate at release (and set the date then).
+    version: '0.2.17', date: '2026-12-15', title: N_("Your events in your own calendar"), photo: 'leagues',
+    changes: [
+      NEW(N_("PROFILE › CALENDAR: every event you are in, championship rounds, rallies, 1V1s, cups, live rallies and CUSTOM events, the next ones listed.")),
+      NEW(N_("Put them in Google Calendar, Outlook or Apple Calendar in one click: it keeps itself up to date as you enter events and as their times change.")),
+      NOTE(N_("Your calendar's link is yours alone. Shared it by mistake? NEW LINK makes another and the old one stops working.")),
+    ],
+  },
+  {
     // since 0.2.15 (14 Dec 2026): Club to World open (licences.js LC.openApp 0.2.16), driven again on acrd.14 (and
     // Fredriksberg's seven on acrd.15, LC.build: room to stop after the finish); medals
     // eased on the first real runs; DAILIES' cards on one grid; the in-game check of 14 Dec (modstart.py, the stage list,

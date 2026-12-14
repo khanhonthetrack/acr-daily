@@ -16,7 +16,7 @@ from . import avatars, i18n, settings, tmtext
 from .i18n import _, n_
 from .ingamekit import (ACC, BAD, FG2, GOOD, LINE, LINE2, MUTED, PAGE_W, PANEL, PANEL2, PICS_DIR, SOFT, WHITE, box, col,
                         edit, empty, img, kicker, link, primary, quiet, row, size, sp, stack, tab_id, tabs, txt)
-from .profileui import KINDS, LOCKED, PARTS, TIERS, career, result_line, unlocked_text
+from .profileui import CAL_APPS, CAL_HOW, KINDS, LOCKED, PARTS, TIERS, cal_line, career, result_line, unlocked_text
 
 TAB = 'profile'
 GAP = 28
@@ -151,7 +151,7 @@ def page(ig):
         return col(head, empty(a.profile_msg or _('Loading your driver page…')))
     if m.get('pick'):
         return col(head, picker(ig, m['pick']))
-    body = {'profile': part_profile, 'achievements': part_achievements, 'shop': part_shop,
+    body = {'profile': part_profile, 'calendar': part_calendar, 'achievements': part_achievements, 'shop': part_shop,
             'customize': part_customize}[part](ig, d)
     return col(head, body)
 
@@ -311,6 +311,39 @@ def last_dailies(d):
                        size(txt(place, 17, 'bold', fg, j=2), w=110), size(txt(delta, 17, 'semi', dfg, j=2), w=70),
                        pad=[0, 4, 0, 0]))
     return col(*out)
+
+
+# ---- CALENDAR (server src/calendar.js): every event I'm in, as a calendar Google Calendar, Outlook, Apple Calendar...
+# subscribe to and keep up to date (the user, 14 Dec 2026: "a personal calendar directly synced"); the next ones listed
+CAL_SHOWN = 10
+
+
+def part_calendar(ig, d):
+    a = ig.app
+    m = ig.mem(TAB)
+    c = a.calendar_data
+    if c is None:
+        return empty(a.profile_msg or _('Loading your calendar…'))
+    bw = (HALF - 44 - 12) // 2
+    apps = [size((primary if i == 0 else quiet)(tab_id(TAB, 'cal', key), label, sz=17, p=[12, 8, 12, 8], al='f'), w=bw,
+                 pad=[0 if i % 2 == 0 else 12, 0, 0, 0]) for i, (key, label) in enumerate(CAL_APPS)]
+    grid = col(row(*apps[:2]), row(*apps[2:], pad=[0, 12, 0, 0]), pad=[0, 16, 0, 0])
+    more = row(quiet(tab_id(TAB, 'calcopy'), _('COPY THE LINK'), sz=16, p=[14, 6, 14, 6]),
+               quiet(tab_id(TAB, 'cal', 'download'), _('DOWNLOAD .ICS'), sz=16, p=[14, 6, 14, 6], pad=[10, 0, 0, 0]),
+               quiet(tab_id(TAB, 'calnew'), _('NEW LINK'), sz=16, p=[14, 6, 14, 6], pad=[10, 0, 0, 0]), pad=[0, 12, 0, 0])
+    said = txt(m.get('calmsg'), 16, 'medium', GOOD, wrap=True, pad=[0, 10, 0, 0]) if m.get('calmsg') else None
+    left = panel(_('Your calendar'), note(CAL_HOW[0]), grid, more, said, note(CAL_HOW[1], pad=[0, 16, 0, 0]),
+                 note(CAL_HOW[2], pad=[0, 8, 0, 0]))
+    evs = c.get('events') or []
+    lines = [col(link(tab_id(TAB, 'calev', i), (e.get('title') or '') + '  ›', sz=19, f='bold', fg=WHITE),
+                 txt(cal_line(e), 15, 'medium', MUTED, wrap=True), pad=[0, 0 if i == 0 else 12, 0, 0])
+             for i, e in enumerate(evs[:CAL_SHOWN])]
+    if len(evs) > CAL_SHOWN:
+        lines.append(note(n_('And %d more: all of them in your calendar.', 'And %d more: all of them in your calendar.',
+                             len(evs) - CAL_SHOWN) % (len(evs) - CAL_SHOWN), pad=[0, 12, 0, 0]))
+    right = panel(_('Coming up'), *(lines or [note(_('Nothing coming yet. Enter a championship, a rally, a cup or a live '
+                                                     'rally: it shows here and in your calendar.'))]))
+    return row(size(left, w=HALF), sp(GAP), size(right, w=HALF))
 
 
 # ---- ACHIEVEMENTS
@@ -575,6 +608,21 @@ def click(ig, action, arg):
     elif action == 'ranked' and arg and str(arg).isdigit():   # (a ranked rally's results: the website's /e/<id>)
         a.open_page('/e/%s' % arg)
         ig.browser()
+    elif action == 'cal' and arg:                # (my calendar's links: a calendar app, or the file: the browser)
+        m['calmsg'] = None
+        if a.calendar_open(arg):
+            ig.browser()
+    elif action == 'calcopy':
+        m['calmsg'] = (_('Link copied. In your calendar app, add a calendar from the internet (a subscription) and paste it.')
+                       if a.calendar_copy() else None)
+    elif action == 'calnew':
+        m['calmsg'] = None
+        a.calendar_new()
+    elif action == 'calev' and str(arg).isdigit():
+        evs = (a.calendar_data or {}).get('events') or []
+        if int(arg) < len(evs) and evs[int(arg)].get('url'):
+            a.open_page(evs[int(arg)]['url'])
+            ig.browser()
     elif action == 'licences':                   # (CAREER › LICENCE: ig_career.py)
         ig.mem('career')['sub'] = 'licences'
         ig.click('tab:career')
