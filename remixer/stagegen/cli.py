@@ -196,6 +196,23 @@ def _out_dir(a) -> str:
     )
 
 
+# A generated road's finish piece (--pacenotes, --synthetic-middle) at least this long: the finish line goes 10 m into
+# it (build/gates.py gate_plan force), the stop control as far after it as on the real stage, then road to stop on.
+# Fredriksberg's last piece is 59 m: its stop control came 9 m after the finish line, so every run braked too late and
+# had the game's 5 s (ACR DAILY 14 Dec 2026). A shorter last piece takes the one before it too (Fredriksberg: 1182 m; the
+# others' are 141-392 m, unchanged).
+MIN_FINISH_PIECE_M = 100.0
+
+
+def _finish_cut(cuts) -> int:
+    """The cut a generated road's finish piece starts at: the level's last one, or an earlier one while the piece from
+    it to the level's end is shorter than MIN_FINISH_PIECE_M (never the first piece's)."""
+    k = len(cuts) - 2
+    while k > 1 and cuts[-1].s - cuts[k].s < MIN_FINISH_PIECE_M:
+        k -= 1
+    return k
+
+
 def _synthetic_middle(a, best):
     """Start piece, a generated road of a.synthetic_middle m, finish piece:
     the finish piece's state gets a new rigid transform (turned about its
@@ -345,7 +362,7 @@ def _build_wp(a, paks: str) -> int:
     if getattr(a, "synthetic_middle", 0) and not getattr(a, "sequence", None):
         # the level's first and last piece; the generated road goes in between (their start and finish lines are
         # brought onto them: build/gates.py)
-        a.sequence = f"0-1 {len(cuts) - 2}-{len(cuts) - 1}"
+        a.sequence = f"0-1 {_finish_cut(cuts)}-{len(cuts) - 1}"
     if getattr(a, "sequence", None):
         # a given piece sequence instead of the search (e.g. one hard piece many
         # times for practice): as many uses as the sequence needs

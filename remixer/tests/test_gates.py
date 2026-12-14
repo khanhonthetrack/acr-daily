@@ -191,3 +191,26 @@ def test_a_licence_tests_stop_control_after_its_finish():
         pytest.approx(f2(10791.0, "BC_EndSequenceTrigger_C") + 4.0)
     # not forced (a REMIX stage): the stop stays with its piece
     assert gate_plan(st2, [(0.0, 421.0), (421.0, 833.0), (833.0, 1400.0)])(10791.0, "BC_EndSequenceTrigger_C") is None
+
+
+def test_fredriksbergs_finish_piece_long_enough_to_stop_on():
+    # (14 Dec 2026: its last piece is 59 m, the stop control came 9 m after the finish line. The piece before it too:
+    # 1182 m, the real stage's 148 m to the stop control)
+    from types import SimpleNamespace as C
+    from stagegen.cli import _finish_cut
+    fred = [C(s=s) for s in (0, 121, 494, 11340, 11495, 11612, 12735, 12794)]
+    assert _finish_cut(fred) == 5
+    elatia = [C(s=s) for s in (0, 68, 389, 11613, 11997, 12049, 12190)]   # (141 m: as before)
+    assert _finish_cut(elatia) == 5
+    assert _finish_cut([C(s=0), C(s=300), C(s=350)]) == 1   # (never the first piece's)
+    stop = {"trigger": 12412.3, "lo": 12412.3, "hi": 12428.3}
+    st = {"start": (138.0, 374.0), "start_line": 254.0, "finish": (12264.3, 12264.3), "spawn": None, "L": 12794.3,
+          "stop": stop}
+    ranges = [(0.0, 121.0), (121.0, 583.4), (583.4, 1765.4)]
+    f = gate_plan(st, ranges, force=True)
+    fin = f(12264.3)
+    assert fin == pytest.approx(593.4)
+    assert f(12412.3, "BC_EndSequenceTrigger_C") - fin == pytest.approx(148.0)
+    # a split of the level's in that long piece, before its own finish: onto the generated road, before the line
+    assert f(12000.0) < fin - 10
+    assert f(11000.0) < f(12000.0)   # in order with one before it
