@@ -202,8 +202,8 @@ Career money is euros, a currency of its own: it is never ACR Daily's credits, c
 A new career starts with **€25,000** of savings (was 35,000) and a **backer** (a driver seeded higher at the opening: the
 start money of their tier, The ladder): enough for a new 208 Rally4 (€20,000) and about four rallies' running costs with no income at all (a Rookie rally costs about €2,500: the entry 1,200, two
 Service Parks about 800, the garage after a clean rally about 500; a crash about 4,000), the €6,000 overdraft behind it
-for entries and repairs. A historic H3 car for the off weeks (a Mini, €14,000) comes later, or is rented (10 % a side
-event). Everything below is scaled by the tier: Rookie ×1, Club ×2, National ×4,
+for entries and repairs. A historic H3 car for the off weeks (a Mini, €14,000) comes later, or is borrowed (20 % a side
+event, `historicRentShare`: dear on purpose). Everything below is scaled by the tier: Rookie ×1, Club ×2, National ×4,
 Continental ×8, World ×16 (the *M* below).
 
 ### What comes in
@@ -396,7 +396,9 @@ next; one of the three weeks (drawn too) also has the **Weekend Friendly**. All 
 championship, driven in **the tier's historic class** (the user: "have historic events instead"; `HISTORIC`, `eventCarOf`):
 a historic car of the driver's own (bought, won or rented: the newest of the class; the championship car stays the active
 one), Hardcore Mode with no respawn, the car's damage in and out, the Service Park by the minute, a DNF's truck paid.
-None costs an entry, a crew fee or a premium (a rented one its rent); none counts in the standings (the
+None costs an entry, a crew fee or a premium; a borrowed (rented) historic car costs **20 % of its price** an event
+(`ECON.historicRentShare`, double a championship car's 10 %; the user: "you can borrow a car (expensive) or you can use
+your own (encourages to buy more cars)"): a Rookie's Mini €2,800, about what the event pays. None counts in the standings (the
 events have no season). The pay is × the tier's M (Rookie's below).
 
 | Event | What | Pays (Rookie) | Reputation |

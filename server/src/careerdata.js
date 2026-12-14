@@ -304,6 +304,9 @@ export const ECON = {
   // what each medal is worth in all; a better one later pays the difference. x the licence's tier's M
   licenceMedals: { bronze: 150, silver: 300, gold: 550 },
   rentShare: 0.1,                                     // a rented car: its price × this, each rally started
+  // a historic car borrowed for the off weeks: dearer (the user, 14 Dec 2026: "you can borrow a car (expensive) or you
+  // can use your own (encourages to buy more cars)"): a Rookie's Mini €2,800 an event, about what the event pays
+  historicRentShare: 0.2,
 };
 export const CREWS = {
   privateer: { fee: 0, service: 1, garage: 1 },
@@ -377,7 +380,9 @@ export const carTier = (carId) => {
 };
 /** A model's run in a season (how many the dealer gets). */
 export const runOf = (carId) => PRODUCTION[carTier(carId)] || 0;
-export const rentPrice = (carId) => Math.round((PRICES[carId] || 0) * ECON.rentShare / 10) * 10;
+/** A car's rent each event started: 10 % of its price, a historic car (the off weeks' classes) 20 %. */
+export const rentPrice = (carId) => Math.round((PRICES[carId] || 0)
+  * (HISTORIC.some((h) => carsOfChamp(h.key).some((x) => x.id === carId)) ? ECON.historicRentShare : ECON.rentShare) / 10) * 10;
 
 export const AUCTION = {
   hours: [24, 48, 72],              // how long a lot is open

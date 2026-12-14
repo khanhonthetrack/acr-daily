@@ -1005,7 +1005,8 @@ test('a side event: made a week ahead in every championship, driven in a histori
     assert.equal(money(db, ANN), before, 'no entry, crew or premium');
     await drive(env, BEN, ev, 'Mini Cooper S 1275', { timeMs: 310000, now: open });
     await drive(env, DRIVERS[2], ev, 'Mini Cooper S 1275', { dnfAfter: 1, damage: { Engine: 10 }, now: open });
-    assert.ok(db.prepare(`SELECT 1 FROM career_ledger WHERE steam_id = ? AND kind = 'rent' AND event_id = ?`).get(DRIVERS[2], ev.event_id), 'its rent');
+    assert.equal(db.prepare(`SELECT amount FROM career_ledger WHERE steam_id = ? AND kind = 'rent' AND event_id = ?`).get(DRIVERS[2], ev.event_id).amount,
+      -PRICES.MiniCooperS1275 * 0.2, 'a historic car borrowed: 20 % of its price an event (a championship car 10 %)');
     assert.ok(money(db, DRIVERS[2]) < before2);
     const reps = Object.fromEntries([ANN, BEN].map((w) => [w, db.prepare('SELECT rep FROM career_drivers WHERE steam_id = ?').get(w).rep]));
     const earned0 = { [ANN]: money(db, ANN), [BEN]: money(db, BEN) };

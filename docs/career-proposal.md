@@ -76,7 +76,10 @@ Your car keeps its damage from stage to stage and from rally to rally. You can o
 
 ## Off weeks: historic events
 
-No points, just money and reputation. All are driven in **your tier's historic class**: H3, H2, H1, Group B or Group S, in a historic car you own or rent.
+No points, just money and reputation. All are driven in **your tier's historic class**: H3, H2, H1, Group B or Group S.
+
+- **Use your own historic car**, a reason to grow a collection. You only pay for its repairs.
+- **Or borrow one**, at 20% of its price per event (double a championship car's rent). For a Rookie's Mini that's €2,800, about what the event pays. So borrowing is for the reputation or a sponsor's pitch, and owning one pays off.
 
 - **Test Day:** 3 stages on the next rally's roads.
 - **Fan Show:** 2 short stages in front of the crowds.

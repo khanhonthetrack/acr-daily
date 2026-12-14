@@ -726,7 +726,7 @@
       "cls": "H3",
       "price": 16000,
       "run": 40,
-      "rent": 1600,
+      "rent": 3200,
       "make": "Alfa Romeo"
      },
      {
@@ -735,7 +735,7 @@
       "cls": "H3",
       "price": 14000,
       "run": 40,
-      "rent": 1400,
+      "rent": 2800,
       "make": "Mini"
      },
      {
@@ -744,7 +744,7 @@
       "cls": "H3",
       "price": 18000,
       "run": 40,
-      "rent": 1800,
+      "rent": 3600,
       "make": "Lancia"
      }
     ]
@@ -763,7 +763,7 @@
       "cls": "H2",
       "price": 38000,
       "run": 30,
-      "rent": 3800,
+      "rent": 7600,
       "make": "Alpine"
      },
      {
@@ -772,7 +772,7 @@
       "cls": "H2",
       "price": 34000,
       "run": 30,
-      "rent": 3400,
+      "rent": 6800,
       "make": "Fiat"
      }
     ]
@@ -791,7 +791,7 @@
       "cls": "H1",
       "price": 84000,
       "run": 20,
-      "rent": 8400,
+      "rent": 16800,
       "make": "Audi"
      },
      {
@@ -800,7 +800,7 @@
       "cls": "H1",
       "price": 62000,
       "run": 20,
-      "rent": 6200,
+      "rent": 12400,
       "make": "Fiat"
      },
      {
@@ -809,7 +809,7 @@
       "cls": "H1",
       "price": 78000,
       "run": 20,
-      "rent": 7800,
+      "rent": 15600,
       "make": "Lancia"
      }
     ]
@@ -829,7 +829,7 @@
       "cls": "B2",
       "price": 220000,
       "run": 12,
-      "rent": 22000,
+      "rent": 44000,
       "make": "Lancia"
      },
      {
@@ -838,7 +838,7 @@
       "cls": "B1",
       "price": 260000,
       "run": 12,
-      "rent": 26000,
+      "rent": 52000,
       "make": "Lancia"
      }
     ]
@@ -857,7 +857,7 @@
       "cls": "S",
       "price": 520000,
       "run": 8,
-      "rent": 52000,
+      "rent": 104000,
       "make": "Lancia"
      }
     ]
@@ -903,7 +903,8 @@
     "silver": 300,
     "gold": 550
    },
-   "rentShare": 0.1
+   "rentShare": 0.1,
+   "historicRentShare": 0.2
   },
   "crews": {
    "privateer": {
@@ -1852,7 +1853,7 @@
     "cls": "H3",
     "make": "Alfa Romeo",
     "price": 16000,
-    "rent": 1600,
+    "rent": 3200,
     "run": 40,
     "left": 40,
     "batch": "Winter 2027",
@@ -1867,7 +1868,7 @@
     "cls": "H3",
     "make": "Mini",
     "price": 14000,
-    "rent": 1400,
+    "rent": 2800,
     "run": 40,
     "left": 39,
     "batch": "Winter 2027",
@@ -1882,7 +1883,7 @@
     "cls": "H3",
     "make": "Lancia",
     "price": 18000,
-    "rent": 1800,
+    "rent": 3600,
     "run": 40,
     "left": 40,
     "batch": "Winter 2027",
@@ -1914,7 +1915,7 @@
     "cls": "H2",
     "make": "Alpine",
     "price": 38000,
-    "rent": 3800,
+    "rent": 7600,
     "run": 30,
     "left": 30,
     "batch": "Winter 2027",
@@ -1929,7 +1930,7 @@
     "cls": "H2",
     "make": "Fiat",
     "price": 34000,
-    "rent": 3400,
+    "rent": 6800,
     "run": 30,
     "left": 30,
     "batch": "Winter 2027",
@@ -1995,7 +1996,7 @@
     "cls": "H1",
     "make": "Audi",
     "price": 84000,
-    "rent": 8400,
+    "rent": 16800,
     "run": 20,
     "left": 20,
     "batch": "Winter 2027",
@@ -2010,7 +2011,7 @@
     "cls": "H1",
     "make": "Fiat",
     "price": 62000,
-    "rent": 6200,
+    "rent": 12400,
     "run": 20,
     "left": 20,
     "batch": "Winter 2027",
@@ -2025,7 +2026,7 @@
     "cls": "H1",
     "make": "Lancia",
     "price": 78000,
-    "rent": 7800,
+    "rent": 15600,
     "run": 20,
     "left": 20,
     "batch": "Winter 2027",
@@ -2074,7 +2075,7 @@
     "cls": "B2",
     "make": "Lancia",
     "price": 220000,
-    "rent": 22000,
+    "rent": 44000,
     "run": 12,
     "left": 12,
     "batch": "Winter 2027",
@@ -2089,7 +2090,7 @@
     "cls": "B1",
     "make": "Lancia",
     "price": 260000,
-    "rent": 26000,
+    "rent": 52000,
     "run": 12,
     "left": 12,
     "batch": "Winter 2027",
@@ -2138,7 +2139,7 @@
     "cls": "S",
     "make": "Lancia",
     "price": 520000,
-    "rent": 52000,
+    "rent": 104000,
     "run": 8,
     "left": 8,
     "batch": "Winter 2027",
