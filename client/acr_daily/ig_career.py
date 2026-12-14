@@ -23,10 +23,14 @@ from .ingamekit import (ACC, ACC_TEXT, banner, BG, img, FG2, GOOD, LINE2, MUTED,
 from .licences import _fmt, damage_words, medal_name, stage_timed
 
 TAB = 'career'
-# (CAREER's own pages: ig_careerpages.py; LICENCES: here)
-SUBS = (('hq', _('HQ')), ('season', _('SEASON')), ('standings', _('STANDINGS')), ('garage', _('GARAGE')),
-        ('dealer', _('DEALER')), ('auctions', _('AUCTIONS')), ('deals', _('DEALS')), ('money', _('FINANCES')),
+# (CAREER's own pages: ig_careerpages.py; LICENCES: here). ROAD TO PRO's tabs (the user, 14 Dec 2026: "a special HQ
+# menu": HQ the tiles, the rest a tab each); the sponsor market and the press are reached from HQ and MANAGEMENT
+SUBS = (('hq', _('HQ')), ('event', _('NEXT EVENT')), ('calendar', _('CALENDAR')), ('standings', _('STANDINGS')),
+        ('garage', _('GARAGE & SHOWROOM')), ('auctions', _('AUCTION HOUSE')), ('manage', _('MANAGEMENT')),
         ('licences', _('LICENCES')))
+HIDDEN_SUBS = ('market', 'press')
+# (the tabs of before, sent to their new pages)
+OLD_SUBS = {'season': 'calendar', 'dealer': 'garage', 'deals': 'manage', 'money': 'manage'}
 MEDAL_BG = {'gold': 'FFD60A', 'silver': 'C9CED6', 'bronze': 'C8814A'}
 RANK = {'bronze': 1, 'silver': 2, 'gold': 3}
 TILE_W, TILE_H, GAP = 136, 112, 10
@@ -225,7 +229,8 @@ def menu(ig):
 def page(ig):
     m = _mem(ig)
     sub = m.get('sub', 'menu')
-    if sub not in ('menu', 'licences') and not (ROAD_TO_PRO and sub in dict(SUBS)):   # (ROAD TO PRO's: not open yet)
+    sub = m['sub'] = OLD_SUBS.get(sub, sub)
+    if sub not in ('menu', 'licences') and not (ROAD_TO_PRO and (sub in dict(SUBS) or sub in HIDDEN_SUBS)):   # (ROAD TO PRO's: not open yet)
         sub = m['sub'] = 'menu'
     if sub == 'menu':
         return col(kicker(_('Career')), sp(h=10), menu(ig))
@@ -453,7 +458,8 @@ def click(ig, action, arg):
                                         'CAREER will ask for them.')], _('LICENCE'),
                    lambda: click(ig, 'sub', 'licences'), safe=True)
             return
-        m['sub'] = arg if arg in ('menu', 'licences') or (ROAD_TO_PRO and arg in dict(SUBS)) else 'menu'
+        arg = OLD_SUBS.get(arg, arg)
+        m['sub'] = arg if arg in ('menu', 'licences') or (ROAD_TO_PRO and (arg in dict(SUBS) or arg in HIDDEN_SUBS)) else 'menu'
         cr = getattr(ig.app, 'career', None)
         if cr is not None and arg != 'licences':
             cr.refresh()

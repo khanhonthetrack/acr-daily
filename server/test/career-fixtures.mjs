@@ -42,8 +42,9 @@ medal(D[0], rookie.tests);
 let o = await call('c', D[0], '/api/career/start', { side: 'modern' }, NOW);
 save('started', o);
 o = await call('c', D[0], '/api/career/car/buy', { car: 'Peugeot208Rally4' }, NOW);
-const offer = o.deals.sponsorOffers[0];
-if (offer) o = await call('c', D[0], '/api/career/sign', { kind: 'sponsor', key: offer.key }, NOW);
+// (a sponsor: Kestrel Fuels' seat, as the pre-season pitch window would have given it)
+f.db.prepare(`INSERT INTO career_contracts (steam_id, kind, key, season, champ, terms, state, signed) VALUES (?, 'sponsor', 'kestrel', 0, 'rookie-m', ?, 'active', 0)`)
+  .run(D[0], JSON.stringify({ obj: 'top5', goal: { kind: 'champ', n: 3 }, retainer: 750, bonus: 1250, goalBonus: 4000, fit: 50, wants: 'showman' }));
 const ev = f.db.prepare("SELECT r.*, e.stages, e.closes FROM career_rounds r JOIN league_events e ON e.id = r.event_id WHERE r.champ = 'rookie-m' AND r.no = 1").get();
 const n = JSON.parse(ev.stages).length;
 for (const [i, s] of D.entries()) {
@@ -65,6 +66,8 @@ const q0 = f.count.queries;
 save('driving', await call('c', D[0], '/api/career', null, NOW + H));
 console.error('GET /api/career, a driver mid-rally:', f.count.queries - q0, 'D1 queries');
 const lot = JSON.parse(fs.readFileSync(`${out}/driving.json`)).auction.lots.find((l) => !l.house);
+// (D[0]'s prize money from an earlier season, so the bid can be paid: the 208 left it 3,800)
+f.db.prepare("INSERT INTO career_ledger (steam_id, season, kind, amount, created) VALUES (?, 0, 'adjust', 10000, 0)").run(D[0]);
 if (lot) await call('c', D[0], '/api/career/auction/bid', { id: lot.id, amount: lot.next }, NOW + H);
 save('events', (await call('l', D[0], '/api/me/events', null, NOW + H)).events.filter((e) => e.career).slice(0, 1));
 const after = ev.closes + H;
@@ -73,3 +76,8 @@ for (let k = 0; k < 2; k++) await careerTick(env, after);   // (the off week's s
 const mid = await call('c', D[0], '/api/career', null, after);
 save('settled', mid);
 save('standings', await call('c', D[0], `/api/career/standings?champ=${mid.me.champ}`, null, after));
+// the sponsor market in week 6's pitch window: two drivers pitching
+const W6 = CAREER.epoch + 5 * 7 * DAY + DAY;
+await call('c', D[0], '/api/career/pitch', { brands: ['halden', 'atlas'] }, W6);
+await call('c', D[2], '/api/career/pitch', { brands: ['halden'] }, W6);
+save('market', await call('c', D[0], '/api/career', null, W6));

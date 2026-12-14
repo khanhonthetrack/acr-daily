@@ -714,7 +714,7 @@ test('the auction house: a reserve not met, a lot withdrawn, a car sold to the h
   assert.equal((await careerTick(env, NOW + 2 * DAY + 2 * H)).auctions.lots, 0, 'once a week');
   o = await ok(career(env, BEN, '/api/career', null, NOW + 2 * DAY + 3 * H));
   assert.equal(o.auction.lots.filter((l) => l.house).length, 16);
-  assert.ok(o.auction.lots.filter((l) => l.house && l.story).length >= 15, 'the house\'s lots, each with its story');
+  assert.ok(o.auction.lots.filter((l) => l.house && l.tale).length >= 15, 'the house\'s lots, each with its story');
   assert.ok(o.auction.lots.every((l) => l.lo < l.hi && l.start <= l.lo && l.next === l.start));
   // a works team's car, its contract over: the house sells it, ex-works
   db.prepare('UPDATE career_drivers SET rep = 200 WHERE steam_id = ?').run(BEN);

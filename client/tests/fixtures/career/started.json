@@ -1,57 +1,69 @@
 {
- "now": 1796731200000,
- "epoch": 1796601600000,
+ "now": 1799236800000,
+ "epoch": 1799107200000,
  "season": {
   "index": 0,
   "name": "Winter 2027",
   "week": 1,
   "weeks": 13,
-  "starts": 1796601600000,
-  "ends": 1804464000000,
-  "weekEnds": 1797206400000,
+  "starts": 1799107200000,
+  "ends": 1806969600000,
+  "weekEnds": 1799712000000,
   "quarter": 0,
   "rally": 1,
   "next": {
    "no": 2,
    "rally": "Sweden",
-   "opens": 1798416000000,
-   "closes": 1799625600000
+   "opens": 1800921600000,
+   "closes": 1802131200000
+  },
+  "offSeason": {
+   "opens": 1806364800000,
+   "closes": 1806969600000,
+   "now": false,
+   "next": "Spring 2027",
+   "nextStarts": 1806969600000
   },
   "rallies": [
    {
     "no": 1,
     "rally": "Monte Carlo",
     "name": "Rally 1 · Monte Carlo",
-    "opens": 1796601600000,
-    "closes": 1797811200000
+    "finale": false,
+    "opens": 1799107200000,
+    "closes": 1800316800000
    },
    {
     "no": 2,
     "rally": "Sweden",
     "name": "Rally 2 · Sweden",
-    "opens": 1798416000000,
-    "closes": 1799625600000
+    "finale": false,
+    "opens": 1800921600000,
+    "closes": 1802131200000
    },
    {
     "no": 3,
     "rally": "Wales",
     "name": "Rally 3 · Wales",
-    "opens": 1800230400000,
-    "closes": 1801440000000
+    "finale": false,
+    "opens": 1802736000000,
+    "closes": 1803945600000
    },
    {
     "no": 4,
     "rally": "Alsace",
     "name": "Rally 4 · Alsace",
-    "opens": 1802044800000,
-    "closes": 1803254400000
+    "finale": false,
+    "opens": 1804550400000,
+    "closes": 1805760000000
    },
    {
     "no": 5,
     "rally": "Greece",
     "name": "Season Finale · Greece",
-    "opens": 1803254400000,
-    "closes": 1804464000000
+    "finale": true,
+    "opens": 1805760000000,
+    "closes": 1806364800000
    }
   ],
   "sides": [
@@ -59,27 +71,27 @@
     "kind": "test",
     "name": "Test Day · Sweden",
     "week": 3,
-    "opens": 1797811200000,
-    "closes": 1798416000000,
+    "opens": 1800316800000,
+    "closes": 1800921600000,
     "rally": "Sweden"
    },
    {
     "kind": "friendly",
     "name": "Weekend Friendly · Sweden",
     "week": 3,
-    "opens": 1797811200000,
-    "closes": 1798416000000,
+    "opens": 1800316800000,
+    "closes": 1800921600000,
     "rally": "Sweden",
     "slots": [
      {
       "key": "sat",
       "name": "Saturday",
-      "starts": 1798308000000
+      "starts": 1800727200000
      },
      {
       "key": "sun",
       "name": "Sunday",
-      "starts": 1798380000000
+      "starts": 1800799200000
      }
     ]
    },
@@ -87,22 +99,29 @@
     "kind": "fanshow",
     "name": "Fan Show · Sweden",
     "week": 6,
-    "opens": 1799625600000,
-    "closes": 1800230400000,
+    "opens": 1802131200000,
+    "closes": 1802736000000,
     "rally": "Sweden"
    },
    {
     "kind": "sponsor",
     "name": "Sponsor Day · Wales",
     "week": 9,
-    "opens": 1801440000000,
-    "closes": 1802044800000,
+    "opens": 1803945600000,
+    "closes": 1804550400000,
     "rally": "Wales"
    }
-  ]
+  ],
+  "pitch": null,
+  "nextPitch": {
+   "season": 0,
+   "win": 1,
+   "opens": 1802131200000,
+   "closes": 1802736000000
+  }
  },
  "rules": {
-  "startMoney": 35000,
+  "startMoney": 25000,
   "weeks": 13,
   "rallies": 5,
   "rallyWeeks": [
@@ -112,7 +131,16 @@
    10,
    12
   ],
-  "rallyDays": 14,
+  "rallyDays": [
+   14,
+   14,
+   14,
+   14,
+   7
+  ],
+  "racingWeeks": 12,
+  "offWeek": 13,
+  "best": 4,
   "minRounds": 3,
   "up": 0.2,
   "down": 0.15,
@@ -138,6 +166,33 @@
    2,
    1
   ],
+  "finale": {
+   "entry": 1.5,
+   "purse": 2,
+   "points": {
+    "table": [
+     38,
+     27,
+     23,
+     18,
+     15,
+     12,
+     9,
+     6,
+     3,
+     2
+    ],
+    "finisher": 0
+   },
+   "power": [
+    8,
+    6,
+    5,
+    3,
+    2
+   ],
+   "loop": 4
+  },
   "route": {
    "loops": [
     4,
@@ -146,6 +201,58 @@
    ],
    "stages": 20,
    "days": 3
+  },
+  "groups": {
+   "max": 30
+  },
+  "backer": {
+   "retainer": 300
+  },
+  "market": {
+   "seats": {
+    "rookie": 2,
+    "club": 3,
+    "national": 3,
+    "continental": 4,
+    "world": 4
+   },
+   "pitches": 3,
+   "weights": {
+    "results": 0.4,
+    "rep": 0.3,
+    "fit": 0.3
+   },
+   "sponsorDay": 15,
+   "midWeek": 6,
+   "payLow": 0.8,
+   "payHigh": 1.2,
+   "dropMisses": 3,
+   "dropFit": 30
+  },
+  "image": {
+   "start": 50,
+   "min": 0,
+   "max": 100,
+   "drift": 1,
+   "noComment": {
+    "fans": -2
+   },
+   "traits": [
+    "showman",
+    "professional",
+    "fans"
+   ],
+   "names": {
+    "showman": "Showman",
+    "professional": "Professional",
+    "fans": "Fan favourite"
+   }
+  },
+  "houseStories": {
+   "barn": "a barn find",
+   "writeoff": "an insurance write-off",
+   "works": "ex-works",
+   "privateer": "a retired privateer's"
   },
   "offWeeks": [
    3,
@@ -184,15 +291,15 @@
    {
     "kind": "sponsor",
     "name": "Sponsor Day",
-    "about": "A sponsor's guest day: finish it for its fee, and that sponsor offers you a contract this season, whatever your reputation.",
+    "about": "A sponsor's guest day: finish it for its fee, and your next pitch to that sponsor gets 15 points more.",
     "stages": 3,
     "live": false,
     "pay": {
-     "rookie": "€500 and the sponsor's offer",
-     "club": "€1,000 and the sponsor's offer",
-     "national": "€2,000 and the sponsor's offer",
-     "continental": "€4,000 and the sponsor's offer",
-     "world": "€8,000 and the sponsor's offer"
+     "rookie": "€500 and 15 more on your next pitch to the sponsor",
+     "club": "€1,000 and 15 more on your next pitch to the sponsor",
+     "national": "€2,000 and 15 more on your next pitch to the sponsor",
+     "continental": "€4,000 and 15 more on your next pitch to the sponsor",
+     "world": "€8,000 and 15 more on your next pitch to the sponsor"
     }
    },
    {
@@ -217,6 +324,7 @@
     "m": 1,
     "licence": "rookie",
     "stages": 8,
+    "finaleStages": 4,
     "rules": {
      "penalty": "realistic",
      "respawn": false,
@@ -228,11 +336,12 @@
      "assists": "any"
     },
     "days": 1,
-    "sanctionMin": 4,
+    "backer": 300,
+    "seats": 2,
     "entry": 1200,
     "finaleEntry": 1800,
     "purse": 15000,
-    "finalePurse": 22500,
+    "finalePurse": 30000,
     "overdraft": 6000,
     "service": {
      "privateer": 50,
@@ -253,6 +362,7 @@
     "m": 2,
     "licence": "club",
     "stages": 12,
+    "finaleStages": 6,
     "rules": {
      "penalty": "realistic",
      "respawn": false,
@@ -264,11 +374,12 @@
      "assists": "any"
     },
     "days": 2,
-    "sanctionMin": 6,
+    "backer": 600,
+    "seats": 3,
     "entry": 2400,
     "finaleEntry": 3600,
     "purse": 30000,
-    "finalePurse": 45000,
+    "finalePurse": 60000,
     "overdraft": 12000,
     "service": {
      "privateer": 100,
@@ -289,6 +400,7 @@
     "m": 4,
     "licence": "national",
     "stages": 16,
+    "finaleStages": 8,
     "rules": {
      "penalty": "realistic",
      "respawn": false,
@@ -300,11 +412,12 @@
      "assists": "any"
     },
     "days": 2,
-    "sanctionMin": 8,
+    "backer": 1200,
+    "seats": 3,
     "entry": 4800,
     "finaleEntry": 7200,
     "purse": 60000,
-    "finalePurse": 90000,
+    "finalePurse": 120000,
     "overdraft": 24000,
     "service": {
      "privateer": 200,
@@ -325,6 +438,7 @@
     "m": 8,
     "licence": "continental",
     "stages": 18,
+    "finaleStages": 8,
     "rules": {
      "penalty": "realistic",
      "respawn": false,
@@ -336,11 +450,12 @@
      "assists": "any"
     },
     "days": 3,
-    "sanctionMin": 9,
+    "backer": 2400,
+    "seats": 4,
     "entry": 9600,
     "finaleEntry": 14400,
     "purse": 120000,
-    "finalePurse": 180000,
+    "finalePurse": 240000,
     "overdraft": 48000,
     "service": {
      "privateer": 400,
@@ -361,6 +476,7 @@
     "m": 16,
     "licence": "world",
     "stages": 20,
+    "finaleStages": 8,
     "rules": {
      "penalty": "realistic",
      "respawn": false,
@@ -372,11 +488,12 @@
      "assists": "any"
     },
     "days": 3,
-    "sanctionMin": 10,
+    "backer": 4800,
+    "seats": 4,
     "entry": 19200,
     "finaleEntry": 28800,
     "purse": 240000,
-    "finalePurse": 360000,
+    "finalePurse": 480000,
     "overdraft": 96000,
     "service": {
      "privateer": 800,
@@ -406,9 +523,9 @@
       "id": "Peugeot208Rally4",
       "name": "Peugeot 208 Rally4",
       "cls": "Rally4",
-      "price": 26000,
+      "price": 20000,
       "run": 40,
-      "rent": 2600,
+      "rent": 2000,
       "make": "Peugeot"
      }
     ]
@@ -692,7 +809,7 @@
    "finaleEntry": 1.5,
    "startMoney": 1000,
    "purse": 15000,
-   "finalePurse": 1.5,
+   "finalePurse": 2,
    "split": [
     25,
     18,
@@ -792,7 +909,7 @@
    "opens": 0.5,
    "reserveMax": 2,
    "listings": 3,
-   "lots": 2
+   "lots": 3
   },
   "sponsors": [
    {
@@ -808,7 +925,8 @@
     "bonus": 1250,
     "goalBonus": 4000,
     "tier": "rookie",
-    "rep": 0
+    "rep": 0,
+    "wants": "showman"
    },
    {
     "key": "halden",
@@ -823,7 +941,8 @@
     "bonus": 1500,
     "goalBonus": 3000,
     "tier": "rookie",
-    "rep": 0
+    "rep": 0,
+    "wants": "professional"
    },
    {
     "key": "nordlys",
@@ -838,7 +957,8 @@
     "bonus": 2250,
     "goalBonus": 4000,
     "tier": "rookie",
-    "rep": 10
+    "rep": 10,
+    "wants": "fans"
    },
    {
     "key": "bramble",
@@ -853,7 +973,8 @@
     "bonus": 625,
     "goalBonus": 2500,
     "tier": "rookie",
-    "rep": 0
+    "rep": 0,
+    "wants": "fans"
    },
    {
     "key": "ferrovia",
@@ -868,7 +989,8 @@
     "bonus": 1000,
     "goalBonus": 5000,
     "tier": "club",
-    "rep": 20
+    "rep": 20,
+    "wants": "professional"
    },
    {
     "key": "copperline",
@@ -882,7 +1004,8 @@
     "bonus": 1750,
     "goalBonus": 3000,
     "tier": "rookie",
-    "rep": 0
+    "rep": 0,
+    "wants": "showman"
    },
    {
     "key": "atlas",
@@ -897,7 +1020,8 @@
     "bonus": 1000,
     "goalBonus": 2000,
     "tier": "rookie",
-    "rep": 0
+    "rep": 0,
+    "wants": "professional"
    },
    {
     "key": "vireo",
@@ -912,7 +1036,8 @@
     "bonus": 2000,
     "goalBonus": 3000,
     "tier": "club",
-    "rep": 15
+    "rep": 15,
+    "wants": "fans"
    },
    {
     "key": "marlow",
@@ -927,7 +1052,8 @@
     "bonus": 2250,
     "goalBonus": 4000,
     "tier": "national",
-    "rep": 40
+    "rep": 40,
+    "wants": "professional"
    },
    {
     "key": "granite",
@@ -942,7 +1068,8 @@
     "bonus": 0,
     "goalBonus": 8000,
     "tier": "national",
-    "rep": 60
+    "rep": 60,
+    "wants": "professional"
    },
    {
     "key": "pinewood",
@@ -957,7 +1084,8 @@
     "bonus": 1750,
     "goalBonus": 3000,
     "tier": "rookie",
-    "rep": 5
+    "rep": 5,
+    "wants": "fans"
    },
    {
     "key": "riviera",
@@ -972,7 +1100,8 @@
     "bonus": 1750,
     "goalBonus": 3000,
     "tier": "rookie",
-    "rep": 5
+    "rep": 5,
+    "wants": "showman"
    },
    {
     "key": "northwind",
@@ -987,7 +1116,8 @@
     "bonus": 2000,
     "goalBonus": 3500,
     "tier": "club",
-    "rep": 15
+    "rep": 15,
+    "wants": "showman"
    }
   ],
   "teams": [
@@ -1171,9 +1301,9 @@
     "pay": 300
    },
    {
-    "key": "sanctioned",
-    "name": "Finish a sanctioned event",
-    "pay": 500
+    "key": "press",
+    "name": "Answer the press",
+    "pay": 250
    }
   ],
   "objectives": {
@@ -1196,6 +1326,14 @@
   }
  },
  "started": true,
+ "calendarLinks": {
+  "ics": "https://acrdaily.com/career/cal/76561198000000001.ics",
+  "webcal": "webcal://acrdaily.com/career/cal/76561198000000001.ics",
+  "download": "https://acrdaily.com/career/cal/76561198000000001.ics?download=1",
+  "google": "https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Facrdaily.com%2Fcareer%2Fcal%2F76561198000000001.ics",
+  "outlook": "https://outlook.live.com/calendar/0/addfromweb?url=https%3A%2F%2Facrdaily.com%2Fcareer%2Fcal%2F76561198000000001.ics&name=ACR%20Daily%20%C2%B7%20Road%20to%20Pro",
+  "office": "https://outlook.office.com/calendar/0/addfromweb?url=https%3A%2F%2Facrdaily.com%2Fcareer%2Fcal%2F76561198000000001.ics&name=ACR%20Daily%20%C2%B7%20Road%20to%20Pro"
+ },
  "legends": [],
  "me": {
   "steamId": "76561198000000001",
@@ -1204,16 +1342,25 @@
   "tier": "rookie",
   "tierName": "Rookie",
   "side": "modern",
+  "grp": 1,
+  "group": "A",
   "rep": 0,
   "repLevel": "Unknown",
-  "money": 35000,
+  "money": 25000,
   "held": 0,
   "overdraft": 6000,
-  "spendable": 41000,
+  "spendable": 31000,
+  "carMoney": 25000,
   "crew": "privateer",
   "insured": false,
-  "started": 1796731200000,
+  "started": 1799236800000,
   "carId": null,
+  "image": {
+   "showman": 50,
+   "professional": 50,
+   "fans": 50
+  },
+  "rival": null,
   "promo": null,
   "licences": [
    "rookie"
@@ -1229,8 +1376,8 @@
   "no": 1,
   "name": "Rally 1 · Monte Carlo",
   "rally": "Monte Carlo",
-  "opens": 1796601600000,
-  "closes": 1797811200000,
+  "opens": 1799107200000,
+  "closes": 1800316800000,
   "status": "open",
   "finale": false,
   "stages": 8,
@@ -1245,8 +1392,8 @@
    "no": 1,
    "name": "Rally 1 · Monte Carlo",
    "rally": "Monte Carlo",
-   "opens": 1796601600000,
-   "closes": 1797811200000,
+   "opens": 1799107200000,
+   "closes": 1800316800000,
    "status": "open",
    "finale": false,
    "stages": 8,
@@ -1260,8 +1407,8 @@
    "no": 2,
    "name": "Rally 2 · Sweden",
    "rally": "Sweden",
-   "opens": 1798416000000,
-   "closes": 1799625600000,
+   "opens": 1800921600000,
+   "closes": 1802131200000,
    "status": "upcoming",
    "finale": false,
    "stages": 8,
@@ -1275,8 +1422,8 @@
    "no": 3,
    "name": "Rally 3 · Wales",
    "rally": "Wales",
-   "opens": 1800230400000,
-   "closes": 1801440000000,
+   "opens": 1802736000000,
+   "closes": 1803945600000,
    "status": "upcoming",
    "finale": false,
    "stages": 8,
@@ -1290,8 +1437,8 @@
    "no": 4,
    "name": "Rally 4 · Alsace",
    "rally": "Alsace",
-   "opens": 1802044800000,
-   "closes": 1803254400000,
+   "opens": 1804550400000,
+   "closes": 1805760000000,
    "status": "upcoming",
    "finale": false,
    "stages": 8,
@@ -1305,11 +1452,11 @@
    "no": 5,
    "name": "Season Finale · Greece",
    "rally": "Greece",
-   "opens": 1803254400000,
-   "closes": 1804464000000,
+   "opens": 1805760000000,
+   "closes": 1806364800000,
    "status": "upcoming",
    "finale": true,
-   "stages": 8,
+   "stages": 4,
    "days": 1,
    "drivers": 0,
    "me": null,
@@ -1317,6 +1464,13 @@
   }
  ],
  "standings": [],
+ "groups": [
+  {
+   "grp": 1,
+   "name": "A",
+   "n": 1
+  }
+ ],
  "zones": {
   "up": 0,
   "down": 0,
@@ -1329,8 +1483,8 @@
    "title": "Test Day",
    "about": "A team's test programme on the next rally's roads: paid by the stage you finish, and more for bringing the car back in one piece.",
    "week": 3,
-   "opens": 1797811200000,
-   "closes": 1798416000000,
+   "opens": 1800316800000,
+   "closes": 1800921600000,
    "rally": "Sweden",
    "pay": "€350 a stage, €600 more for a car with no part under 80 %",
    "stages": 3,
@@ -1345,8 +1499,8 @@
    "title": "Weekend Friendly",
    "about": "A live friendly, one car at a time, on Saturday and again on Sunday: register for one of the two. Prize money for the career drivers, no points.",
    "week": 3,
-   "opens": 1797811200000,
-   "closes": 1798390800000,
+   "opens": 1800316800000,
+   "closes": 1800810000000,
    "rally": "Sweden",
    "pay": "€400 to finish, €1,600 to the winner",
    "stages": 4,
@@ -1356,7 +1510,7 @@
     {
      "key": "sat",
      "name": "Saturday",
-     "starts": 1798308000000,
+     "starts": 1800727200000,
      "closes": null,
      "customId": null,
      "series": null,
@@ -1369,7 +1523,7 @@
     {
      "key": "sun",
      "name": "Sunday",
-     "starts": 1798380000000,
+     "starts": 1800799200000,
      "closes": null,
      "customId": null,
      "series": null,
@@ -1388,8 +1542,8 @@
    "title": "Fan Show",
    "about": "Two short stages in front of the crowds: an appearance fee that grows with your reputation, and the fans' prize for the three fastest career drivers.",
    "week": 6,
-   "opens": 1799625600000,
-   "closes": 1800230400000,
+   "opens": 1802131200000,
+   "closes": 1802736000000,
    "rally": "Sweden",
    "pay": "€400 to €1,500 to appear (your reputation), up to €1,200 more for the fastest",
    "stages": 2,
@@ -1402,12 +1556,12 @@
    "kind": "sponsor",
    "name": "Nordlys Tyres Day · Wales",
    "title": "Nordlys Tyres Day",
-   "about": "A sponsor's guest day: finish it for its fee, and that sponsor offers you a contract this season, whatever your reputation.",
+   "about": "A sponsor's guest day: finish it for its fee, and your next pitch to that sponsor gets 15 points more.",
    "week": 9,
-   "opens": 1801440000000,
-   "closes": 1802044800000,
+   "opens": 1803945600000,
+   "closes": 1804550400000,
    "rally": "Wales",
-   "pay": "€500 and the sponsor's offer",
+   "pay": "€500 and 15 more on your next pitch to the sponsor",
    "stages": 3,
    "sponsor": {
     "key": "nordlys",
@@ -1419,7 +1573,6 @@
    "me": null
   }
  ],
- "sanctioned": [],
  "cars": [],
  "dealer": {
   "new": [
@@ -1428,11 +1581,14 @@
     "name": "Peugeot 208 Rally4",
     "cls": "Rally4",
     "make": "Peugeot",
-    "price": 26000,
-    "rent": 2600,
+    "price": 20000,
+    "rent": 2000,
     "run": 40,
     "left": 40,
     "batch": "Winter 2027",
+    "tier": "rookie",
+    "licence": "rookie",
+    "locked": false,
     "champs": [
      "rookie-m"
     ]
@@ -1447,6 +1603,9 @@
     "run": 40,
     "left": 40,
     "batch": "Winter 2027",
+    "tier": "rookie",
+    "licence": "rookie",
+    "locked": false,
     "champs": [
      "rookie-h"
     ]
@@ -1461,6 +1620,9 @@
     "run": 40,
     "left": 40,
     "batch": "Winter 2027",
+    "tier": "rookie",
+    "licence": "rookie",
+    "locked": false,
     "champs": [
      "rookie-h"
     ]
@@ -1475,8 +1637,62 @@
     "run": 40,
     "left": 40,
     "batch": "Winter 2027",
+    "tier": "rookie",
+    "licence": "rookie",
+    "locked": false,
     "champs": [
      "rookie-h"
+    ]
+   },
+   {
+    "car": "Peugeot306IIMaxiKitCar",
+    "name": "Peugeot 306 Maxi",
+    "cls": "K11",
+    "make": "Peugeot",
+    "price": 52000,
+    "rent": 5200,
+    "run": 30,
+    "left": 30,
+    "batch": "Winter 2027",
+    "tier": "club",
+    "licence": "club",
+    "locked": true,
+    "champs": [
+     "club-m"
+    ]
+   },
+   {
+    "car": "AlpineA110",
+    "name": "Alpine A110 1800",
+    "cls": "H2",
+    "make": "Alpine",
+    "price": 38000,
+    "rent": 3800,
+    "run": 30,
+    "left": 30,
+    "batch": "Winter 2027",
+    "tier": "club",
+    "licence": "club",
+    "locked": true,
+    "champs": [
+     "club-h"
+    ]
+   },
+   {
+    "car": "Fiat124Abarth",
+    "name": "Fiat 124 Abarth",
+    "cls": "H2",
+    "make": "Fiat",
+    "price": 34000,
+    "rent": 3400,
+    "run": 30,
+    "left": 30,
+    "batch": "Winter 2027",
+    "tier": "club",
+    "licence": "club",
+    "locked": true,
+    "champs": [
+     "club-h"
     ]
    }
   ],
@@ -1503,60 +1719,386 @@
    "opens": 0.5,
    "reserveMax": 2,
    "listings": 3,
-   "lots": 2
+   "lots": 3
   }
  },
  "deals": {
   "contracts": [],
-  "sponsorOffers": [
+  "teamOffers": [],
+  "slots": 1,
+  "sponsors": 0,
+  "season": "Winter 2027"
+ },
+ "market": {
+  "window": null,
+  "next": {
+   "season": 0,
+   "win": 1,
+   "opens": 1802131200000,
+   "closes": 1802736000000
+  },
+  "season": "Winter 2027",
+  "group": "A",
+  "backer": {
+   "retainer": 300
+  },
+  "brands": [
    {
-    "key": "atlas",
-    "name": "Atlas Brakes",
-    "color": "#6C757D",
-    "objective": "Finish without a penalty",
-    "obj": "noPenalty",
-    "goal": {
-     "kind": "count",
-     "n": 4
+    "key": "kestrel",
+    "name": "Kestrel Fuels",
+    "color": "#E4572E",
+    "wants": "showman",
+    "wantsName": "Showman",
+    "objective": "Finish in the top 5",
+    "terms": {
+     "retainer": 750,
+     "bonus": 1250,
+     "goalBonus": 4000
     },
-    "goalText": "4 × \"Finish without a penalty\" this season",
-    "retainer": 625,
-    "bonus": 1000,
-    "goalBonus": 2000
+    "fit": 50,
+    "seats": 2,
+    "taken": 0,
+    "pitching": 0,
+    "mine": null,
+    "score": 35,
+    "rank": null,
+    "board": [],
+    "eligible": true,
+    "why": null,
+    "rep": 0
+   },
+   {
+    "key": "halden",
+    "name": "Halden Insurance",
+    "color": "#2E86AB",
+    "wants": "professional",
+    "wantsName": "Professional",
+    "objective": "Finish with no part under 80 %",
+    "terms": {
+     "retainer": 625,
+     "bonus": 1500,
+     "goalBonus": 3000
+    },
+    "fit": 50,
+    "seats": 2,
+    "taken": 0,
+    "pitching": 0,
+    "mine": null,
+    "score": 35,
+    "rank": null,
+    "board": [],
+    "eligible": true,
+    "why": null,
+    "rep": 0
+   },
+   {
+    "key": "nordlys",
+    "name": "Nordlys Tyres",
+    "color": "#3BB273",
+    "wants": "fans",
+    "wantsName": "Fan favourite",
+    "objective": "Top 3 on snow or gravel",
+    "terms": {
+     "retainer": 500,
+     "bonus": 2250,
+     "goalBonus": 4000
+    },
+    "fit": 50,
+    "seats": 2,
+    "taken": 0,
+    "pitching": 0,
+    "mine": null,
+    "score": 35,
+    "rank": null,
+    "board": [],
+    "eligible": false,
+    "why": "needs 10 reputation",
+    "rep": 10
    },
    {
     "key": "bramble",
     "name": "Bramble Coffee",
     "color": "#8C5E3C",
+    "wants": "fans",
+    "wantsName": "Fan favourite",
     "objective": "Finish the rally",
-    "obj": "finish",
-    "goal": {
-     "kind": "count",
-     "n": 5
+    "terms": {
+     "retainer": 875,
+     "bonus": 625,
+     "goalBonus": 2500
     },
-    "goalText": "5 × \"Finish the rally\" this season",
-    "retainer": 875,
-    "bonus": 625,
-    "goalBonus": 2500
+    "fit": 50,
+    "seats": 2,
+    "taken": 0,
+    "pitching": 0,
+    "mine": null,
+    "score": 35,
+    "rank": null,
+    "board": [],
+    "eligible": true,
+    "why": null,
+    "rep": 0
    },
    {
     "key": "copperline",
     "name": "Copperline Telecom",
     "color": "#C46D3B",
+    "wants": "showman",
+    "wantsName": "Showman",
     "objective": "Beat your last result",
-    "obj": "better",
-    "goal": {
-     "kind": "lastSeason"
+    "terms": {
+     "retainer": 750,
+     "bonus": 1750,
+     "goalBonus": 3000
     },
-    "goalText": "a better championship place than last season",
-    "retainer": 750,
-    "bonus": 1750,
-    "goalBonus": 3000
+    "fit": 50,
+    "seats": 2,
+    "taken": 0,
+    "pitching": 0,
+    "mine": null,
+    "score": 35,
+    "rank": null,
+    "board": [],
+    "eligible": true,
+    "why": null,
+    "rep": 0
+   },
+   {
+    "key": "atlas",
+    "name": "Atlas Brakes",
+    "color": "#6C757D",
+    "wants": "professional",
+    "wantsName": "Professional",
+    "objective": "Finish without a penalty",
+    "terms": {
+     "retainer": 625,
+     "bonus": 1000,
+     "goalBonus": 2000
+    },
+    "fit": 50,
+    "seats": 2,
+    "taken": 0,
+    "pitching": 0,
+    "mine": null,
+    "score": 35,
+    "rank": null,
+    "board": [],
+    "eligible": true,
+    "why": null,
+    "rep": 0
+   },
+   {
+    "key": "pinewood",
+    "name": "Pinewood Outdoor",
+    "color": "#2D6A4F",
+    "wants": "fans",
+    "wantsName": "Fan favourite",
+    "objective": "Top 5 on gravel",
+    "terms": {
+     "retainer": 625,
+     "bonus": 1750,
+     "goalBonus": 3000
+    },
+    "fit": 50,
+    "seats": 2,
+    "taken": 0,
+    "pitching": 0,
+    "mine": null,
+    "score": 35,
+    "rank": null,
+    "board": [],
+    "eligible": false,
+    "why": "needs 5 reputation",
+    "rep": 5
+   },
+   {
+    "key": "riviera",
+    "name": "Riviera Motors",
+    "color": "#D62246",
+    "wants": "showman",
+    "wantsName": "Showman",
+    "objective": "Top 5 on tarmac",
+    "terms": {
+     "retainer": 625,
+     "bonus": 1750,
+     "goalBonus": 3000
+    },
+    "fit": 50,
+    "seats": 2,
+    "taken": 0,
+    "pitching": 0,
+    "mine": null,
+    "score": 35,
+    "rank": null,
+    "board": [],
+    "eligible": false,
+    "why": "needs 5 reputation",
+    "rep": 5
    }
   ],
-  "teamOffers": [],
+  "pitches": [],
   "slots": 1,
-  "sponsors": 0
+  "max": 3,
+  "weights": {
+   "results": 0.4,
+   "rep": 0.3,
+   "fit": 0.3
+  },
+  "basis": {
+   "results": 50,
+   "rep": 0
+  }
+ },
+ "press": {
+  "open": [
+   {
+    "id": 1,
+    "kind": "media",
+    "title": "Media day · Winter 2027",
+    "closes": 1799841600000,
+    "open": true,
+    "done": false,
+    "questions": [
+     {
+      "id": "med2",
+      "q": "Who is the driver to beat in your championship?",
+      "answers": [
+       {
+        "t": "Me. Next question.",
+        "fx": {
+         "showman": 7
+        },
+        "rival": false
+       },
+       {
+        "t": "Last season's top three. They know the roads and they finish.",
+        "fx": {
+         "professional": 6
+        },
+        "rival": false
+       },
+       {
+        "t": "Everyone has a chance. That's what makes it great to watch.",
+        "fx": {
+         "fans": 5
+        },
+        "rival": false
+       }
+      ]
+     },
+     {
+      "id": "med1",
+      "q": "A new season. What is the target?",
+      "answers": [
+       {
+        "t": "The title. Anything else is a failure.",
+        "fx": {
+         "showman": 7
+        },
+        "rival": false
+       },
+       {
+        "t": "Finish every rally, score every time, and see where it leaves us.",
+        "fx": {
+         "professional": 7
+        },
+        "rival": false
+       },
+       {
+        "t": "To enjoy it, and to give the fans something to cheer.",
+        "fx": {
+         "fans": 7
+        },
+        "rival": false
+       }
+      ]
+     },
+     {
+      "id": "med3",
+      "q": "What would you change about your driving?",
+      "answers": [
+       {
+        "t": "Nothing. Others should change theirs.",
+        "fx": {
+         "showman": 6
+        },
+        "rival": false
+       },
+       {
+        "t": "Consistency on the second pass of a loop. The tyres go off.",
+        "fx": {
+         "professional": 7
+        },
+        "rival": false
+       },
+       {
+        "t": "More time with the fans at the Service Park.",
+        "fx": {
+         "fans": 6
+        },
+        "rival": false
+       }
+      ]
+     },
+     {
+      "id": "med5",
+      "q": "Snow, gravel or tarmac?",
+      "answers": [
+       {
+        "t": "Whatever the others hate most.",
+        "fx": {
+         "showman": 5
+        },
+        "rival": false
+       },
+       {
+        "t": "Gravel. It rewards a good set-up.",
+        "fx": {
+         "professional": 5
+        },
+        "rival": false
+       },
+       {
+        "t": "Snow: the crowds in Sweden are the best.",
+        "fx": {
+         "fans": 5
+        },
+        "rival": false
+       }
+      ]
+     },
+     {
+      "id": "med4",
+      "q": "Sponsors are watching. What do you offer them?",
+      "answers": [
+       {
+        "t": "Headlines. Put your name on my car and people will see it.",
+        "fx": {
+         "showman": 7
+        },
+        "rival": false
+       },
+       {
+        "t": "Reliability: a car on the podium and in one piece.",
+        "fx": {
+         "professional": 7
+        },
+        "rival": false
+       },
+       {
+        "t": "People. My supporters will buy what I drive for.",
+        "fx": {
+         "fans": 7
+        },
+        "rival": false
+       }
+      ]
+     }
+    ],
+    "answers": null
+   }
+  ],
+  "quotes": []
  },
  "jobs": [
   {
@@ -1583,26 +2125,26 @@
    {
     "id": 1,
     "kind": "start",
-    "amount": 35000,
+    "amount": 25000,
     "team": false,
     "note": "Your savings",
     "eventId": null,
-    "at": 1796731200000
+    "at": 1799236800000
    }
   ],
   "season": [
    {
     "kind": "start",
-    "own": 35000,
+    "own": 25000,
     "team": 0
    }
   ]
  },
  "news": [
   {
-   "at": 1796731200000,
+   "at": 1799236800000,
    "kind": "career",
-   "text": "Your career starts in the Junior Rally Cup, with €35,000 of savings. Buy a new car at the DEALER, a used one at the AUCTIONS, or rent one.",
+   "text": "Your career starts in the Junior Rally Cup, with €25,000 of savings and a backer from your home town. Buy a car at the SHOWROOM, a used one at the AUCTION HOUSE, or rent one; then the media day.",
    "amount": null
   }
  ],

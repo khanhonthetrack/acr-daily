@@ -21,7 +21,7 @@ LEDGER_NAMES = {
     'prize': _('Prize money'), 'startmoney': _('Start money'), 'retainer': _('Sponsor retainer'), 'bonus': _('Sponsor bonus'),
     'goal': _('Sponsor goal'), 'salary': _('Salary'), 'podium': _('Team podium bonus'), 'challenge': _('Team challenge'),
     'season': _('Season prize'), 'promotion': _('Promotion'), 'job': _('Job'), 'licence': _('Licence'), 'gold': _('Licence gold'),
-    'goldlicence': _('Gold licence'),
+    'goldlicence': _('Gold licence'), 'backer': _('Your backer'), 'side': _('Side event'),
     'interest': _('Overdraft interest'), 'leftover': _('Team bonus'), 'adjust': _('Adjustment'),
 }
 
@@ -84,25 +84,30 @@ class Career:
     def _take(self, d):
         self.data = d
 
-    def standings_of(self, champ):
-        """A championship's standings (fetched in a thread; None until in)."""
-        s = self.standings.get(champ)
+    def standings_of(self, champ, grp=1):
+        """A championship group's standings (fetched in a thread; None until in)."""
+        k = '%s:%d' % (champ, int(grp or 1))
+        s = self.standings.get(k)
         if s is not None and time.monotonic() - s.get('_at', 0) < REFRESH_S:
             return s
-        if not self.standings.get('_busy_' + champ):
-            self.standings['_busy_' + champ] = True
+        if not self.standings.get('_busy_' + k):
+            self.standings['_busy_' + k] = True
 
             def go():
                 try:
-                    r = self.app.api.career_standings(champ)
+                    r = self.app.api.career_standings(champ, grp)
                     r['_at'] = time.monotonic()
-                    self.standings[champ] = r
+                    self.standings[k] = r
                 except Exception:
                     pass
                 finally:
-                    self.standings.pop('_busy_' + champ, None)
+                    self.standings.pop('_busy_' + k, None)
             threading.Thread(target=go, daemon=True).start()
         return s
+
+    def open_press(self):
+        """The first interview waiting for answers, or None."""
+        return next(iter(((self.data or {}).get('press') or {}).get('open') or []), None)
 
     def act(self, what, body=None, done=None, then=None):
         """POST /api/career/<what>: the career after it (or the server's no, in msg). done: the word once it is done;

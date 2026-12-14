@@ -582,13 +582,13 @@ class Api:
         news, history, legends} (server career.js careerOverview)."""
         return self._req('GET', '/api/career', auth=True, timeout=10)
 
-    def career_standings(self, champ):
-        """A championship's standings: {champ, name, season, rounds, standings}."""
-        return self._req('GET', '/api/career/standings?champ=' + str(champ), auth=True, timeout=10)
+    def career_standings(self, champ, grp=1):
+        """A championship group's standings: {champ, name, season, group, grp, groups, rounds, standings}."""
+        return self._req('GET', '/api/career/standings?champ=%s&group=%d' % (champ, int(grp or 1)), auth=True, timeout=10)
 
     def career_post(self, what, body=None):
         """POST /api/career/<what> (start, champ, settings, car/buy|used|rent|sell|return|select|repair, sign, decline,
-        release, retire): the career as it is after it."""
+        release, retire, pitch (the sponsor market), press (an interview's answers)): the career as it is after it."""
         return self._req('POST', '/api/career/' + what, body or {}, auth=True, timeout=15)
 
     # ---------------------------------------------------------------- CASUAL (server src/casual.js)

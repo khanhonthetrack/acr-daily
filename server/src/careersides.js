@@ -130,7 +130,7 @@ export function payText(kind, tierId) {
     const c = one('fanshow', { finished: true, pos: 1 })[1];
     return `${e(a)} to ${e(b)} to appear (your reputation), up to ${e(c)} more for the fastest`;
   }
-  if (kind === 'sponsor') return `${e(one('sponsor', { finished: true })[0])} and the sponsor's offer`;
+  if (kind === 'sponsor') return `${e(one('sponsor', { finished: true })[0])} and 15 more on your next pitch to the sponsor`;
   const [st, pr] = one('friendly', { finished: true, pos: 1 });
   return `${e(st)} to finish, ${e(pr)} to the winner`;
 }

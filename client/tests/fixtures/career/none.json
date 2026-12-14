@@ -1,57 +1,69 @@
 {
- "now": 1796731200000,
- "epoch": 1796601600000,
+ "now": 1799236800000,
+ "epoch": 1799107200000,
  "season": {
   "index": 0,
   "name": "Winter 2027",
   "week": 1,
   "weeks": 13,
-  "starts": 1796601600000,
-  "ends": 1804464000000,
-  "weekEnds": 1797206400000,
+  "starts": 1799107200000,
+  "ends": 1806969600000,
+  "weekEnds": 1799712000000,
   "quarter": 0,
   "rally": 1,
   "next": {
    "no": 2,
    "rally": "Sweden",
-   "opens": 1798416000000,
-   "closes": 1799625600000
+   "opens": 1800921600000,
+   "closes": 1802131200000
+  },
+  "offSeason": {
+   "opens": 1806364800000,
+   "closes": 1806969600000,
+   "now": false,
+   "next": "Spring 2027",
+   "nextStarts": 1806969600000
   },
   "rallies": [
    {
     "no": 1,
     "rally": "Monte Carlo",
     "name": "Rally 1 · Monte Carlo",
-    "opens": 1796601600000,
-    "closes": 1797811200000
+    "finale": false,
+    "opens": 1799107200000,
+    "closes": 1800316800000
    },
    {
     "no": 2,
     "rally": "Sweden",
     "name": "Rally 2 · Sweden",
-    "opens": 1798416000000,
-    "closes": 1799625600000
+    "finale": false,
+    "opens": 1800921600000,
+    "closes": 1802131200000
    },
    {
     "no": 3,
     "rally": "Wales",
     "name": "Rally 3 · Wales",
-    "opens": 1800230400000,
-    "closes": 1801440000000
+    "finale": false,
+    "opens": 1802736000000,
+    "closes": 1803945600000
    },
    {
     "no": 4,
     "rally": "Alsace",
     "name": "Rally 4 · Alsace",
-    "opens": 1802044800000,
-    "closes": 1803254400000
+    "finale": false,
+    "opens": 1804550400000,
+    "closes": 1805760000000
    },
    {
     "no": 5,
     "rally": "Greece",
     "name": "Season Finale · Greece",
-    "opens": 1803254400000,
-    "closes": 1804464000000
+    "finale": true,
+    "opens": 1805760000000,
+    "closes": 1806364800000
    }
   ],
   "sides": [
@@ -59,27 +71,27 @@
     "kind": "test",
     "name": "Test Day · Sweden",
     "week": 3,
-    "opens": 1797811200000,
-    "closes": 1798416000000,
+    "opens": 1800316800000,
+    "closes": 1800921600000,
     "rally": "Sweden"
    },
    {
     "kind": "friendly",
     "name": "Weekend Friendly · Sweden",
     "week": 3,
-    "opens": 1797811200000,
-    "closes": 1798416000000,
+    "opens": 1800316800000,
+    "closes": 1800921600000,
     "rally": "Sweden",
     "slots": [
      {
       "key": "sat",
       "name": "Saturday",
-      "starts": 1798308000000
+      "starts": 1800727200000
      },
      {
       "key": "sun",
       "name": "Sunday",
-      "starts": 1798380000000
+      "starts": 1800799200000
      }
     ]
    },
@@ -87,22 +99,29 @@
     "kind": "fanshow",
     "name": "Fan Show · Sweden",
     "week": 6,
-    "opens": 1799625600000,
-    "closes": 1800230400000,
+    "opens": 1802131200000,
+    "closes": 1802736000000,
     "rally": "Sweden"
    },
    {
     "kind": "sponsor",
     "name": "Sponsor Day · Wales",
     "week": 9,
-    "opens": 1801440000000,
-    "closes": 1802044800000,
+    "opens": 1803945600000,
+    "closes": 1804550400000,
     "rally": "Wales"
    }
-  ]
+  ],
+  "pitch": null,
+  "nextPitch": {
+   "season": 0,
+   "win": 1,
+   "opens": 1802131200000,
+   "closes": 1802736000000
+  }
  },
  "rules": {
-  "startMoney": 35000,
+  "startMoney": 25000,
   "weeks": 13,
   "rallies": 5,
   "rallyWeeks": [
@@ -112,7 +131,16 @@
    10,
    12
   ],
-  "rallyDays": 14,
+  "rallyDays": [
+   14,
+   14,
+   14,
+   14,
+   7
+  ],
+  "racingWeeks": 12,
+  "offWeek": 13,
+  "best": 4,
   "minRounds": 3,
   "up": 0.2,
   "down": 0.15,
@@ -138,6 +166,33 @@
    2,
    1
   ],
+  "finale": {
+   "entry": 1.5,
+   "purse": 2,
+   "points": {
+    "table": [
+     38,
+     27,
+     23,
+     18,
+     15,
+     12,
+     9,
+     6,
+     3,
+     2
+    ],
+    "finisher": 0
+   },
+   "power": [
+    8,
+    6,
+    5,
+    3,
+    2
+   ],
+   "loop": 4
+  },
   "route": {
    "loops": [
     4,
@@ -146,6 +201,58 @@
    ],
    "stages": 20,
    "days": 3
+  },
+  "groups": {
+   "max": 30
+  },
+  "backer": {
+   "retainer": 300
+  },
+  "market": {
+   "seats": {
+    "rookie": 2,
+    "club": 3,
+    "national": 3,
+    "continental": 4,
+    "world": 4
+   },
+   "pitches": 3,
+   "weights": {
+    "results": 0.4,
+    "rep": 0.3,
+    "fit": 0.3
+   },
+   "sponsorDay": 15,
+   "midWeek": 6,
+   "payLow": 0.8,
+   "payHigh": 1.2,
+   "dropMisses": 3,
+   "dropFit": 30
+  },
+  "image": {
+   "start": 50,
+   "min": 0,
+   "max": 100,
+   "drift": 1,
+   "noComment": {
+    "fans": -2
+   },
+   "traits": [
+    "showman",
+    "professional",
+    "fans"
+   ],
+   "names": {
+    "showman": "Showman",
+    "professional": "Professional",
+    "fans": "Fan favourite"
+   }
+  },
+  "houseStories": {
+   "barn": "a barn find",
+   "writeoff": "an insurance write-off",
+   "works": "ex-works",
+   "privateer": "a retired privateer's"
   },
   "offWeeks": [
    3,
@@ -184,15 +291,15 @@
    {
     "kind": "sponsor",
     "name": "Sponsor Day",
-    "about": "A sponsor's guest day: finish it for its fee, and that sponsor offers you a contract this season, whatever your reputation.",
+    "about": "A sponsor's guest day: finish it for its fee, and your next pitch to that sponsor gets 15 points more.",
     "stages": 3,
     "live": false,
     "pay": {
-     "rookie": "€500 and the sponsor's offer",
-     "club": "€1,000 and the sponsor's offer",
-     "national": "€2,000 and the sponsor's offer",
-     "continental": "€4,000 and the sponsor's offer",
-     "world": "€8,000 and the sponsor's offer"
+     "rookie": "€500 and 15 more on your next pitch to the sponsor",
+     "club": "€1,000 and 15 more on your next pitch to the sponsor",
+     "national": "€2,000 and 15 more on your next pitch to the sponsor",
+     "continental": "€4,000 and 15 more on your next pitch to the sponsor",
+     "world": "€8,000 and 15 more on your next pitch to the sponsor"
     }
    },
    {
@@ -217,6 +324,7 @@
     "m": 1,
     "licence": "rookie",
     "stages": 8,
+    "finaleStages": 4,
     "rules": {
      "penalty": "realistic",
      "respawn": false,
@@ -228,11 +336,12 @@
      "assists": "any"
     },
     "days": 1,
-    "sanctionMin": 4,
+    "backer": 300,
+    "seats": 2,
     "entry": 1200,
     "finaleEntry": 1800,
     "purse": 15000,
-    "finalePurse": 22500,
+    "finalePurse": 30000,
     "overdraft": 6000,
     "service": {
      "privateer": 50,
@@ -253,6 +362,7 @@
     "m": 2,
     "licence": "club",
     "stages": 12,
+    "finaleStages": 6,
     "rules": {
      "penalty": "realistic",
      "respawn": false,
@@ -264,11 +374,12 @@
      "assists": "any"
     },
     "days": 2,
-    "sanctionMin": 6,
+    "backer": 600,
+    "seats": 3,
     "entry": 2400,
     "finaleEntry": 3600,
     "purse": 30000,
-    "finalePurse": 45000,
+    "finalePurse": 60000,
     "overdraft": 12000,
     "service": {
      "privateer": 100,
@@ -289,6 +400,7 @@
     "m": 4,
     "licence": "national",
     "stages": 16,
+    "finaleStages": 8,
     "rules": {
      "penalty": "realistic",
      "respawn": false,
@@ -300,11 +412,12 @@
      "assists": "any"
     },
     "days": 2,
-    "sanctionMin": 8,
+    "backer": 1200,
+    "seats": 3,
     "entry": 4800,
     "finaleEntry": 7200,
     "purse": 60000,
-    "finalePurse": 90000,
+    "finalePurse": 120000,
     "overdraft": 24000,
     "service": {
      "privateer": 200,
@@ -325,6 +438,7 @@
     "m": 8,
     "licence": "continental",
     "stages": 18,
+    "finaleStages": 8,
     "rules": {
      "penalty": "realistic",
      "respawn": false,
@@ -336,11 +450,12 @@
      "assists": "any"
     },
     "days": 3,
-    "sanctionMin": 9,
+    "backer": 2400,
+    "seats": 4,
     "entry": 9600,
     "finaleEntry": 14400,
     "purse": 120000,
-    "finalePurse": 180000,
+    "finalePurse": 240000,
     "overdraft": 48000,
     "service": {
      "privateer": 400,
@@ -361,6 +476,7 @@
     "m": 16,
     "licence": "world",
     "stages": 20,
+    "finaleStages": 8,
     "rules": {
      "penalty": "realistic",
      "respawn": false,
@@ -372,11 +488,12 @@
      "assists": "any"
     },
     "days": 3,
-    "sanctionMin": 10,
+    "backer": 4800,
+    "seats": 4,
     "entry": 19200,
     "finaleEntry": 28800,
     "purse": 240000,
-    "finalePurse": 360000,
+    "finalePurse": 480000,
     "overdraft": 96000,
     "service": {
      "privateer": 800,
@@ -406,9 +523,9 @@
       "id": "Peugeot208Rally4",
       "name": "Peugeot 208 Rally4",
       "cls": "Rally4",
-      "price": 26000,
+      "price": 20000,
       "run": 40,
-      "rent": 2600,
+      "rent": 2000,
       "make": "Peugeot"
      }
     ]
@@ -692,7 +809,7 @@
    "finaleEntry": 1.5,
    "startMoney": 1000,
    "purse": 15000,
-   "finalePurse": 1.5,
+   "finalePurse": 2,
    "split": [
     25,
     18,
@@ -792,7 +909,7 @@
    "opens": 0.5,
    "reserveMax": 2,
    "listings": 3,
-   "lots": 2
+   "lots": 3
   },
   "sponsors": [
    {
@@ -808,7 +925,8 @@
     "bonus": 1250,
     "goalBonus": 4000,
     "tier": "rookie",
-    "rep": 0
+    "rep": 0,
+    "wants": "showman"
    },
    {
     "key": "halden",
@@ -823,7 +941,8 @@
     "bonus": 1500,
     "goalBonus": 3000,
     "tier": "rookie",
-    "rep": 0
+    "rep": 0,
+    "wants": "professional"
    },
    {
     "key": "nordlys",
@@ -838,7 +957,8 @@
     "bonus": 2250,
     "goalBonus": 4000,
     "tier": "rookie",
-    "rep": 10
+    "rep": 10,
+    "wants": "fans"
    },
    {
     "key": "bramble",
@@ -853,7 +973,8 @@
     "bonus": 625,
     "goalBonus": 2500,
     "tier": "rookie",
-    "rep": 0
+    "rep": 0,
+    "wants": "fans"
    },
    {
     "key": "ferrovia",
@@ -868,7 +989,8 @@
     "bonus": 1000,
     "goalBonus": 5000,
     "tier": "club",
-    "rep": 20
+    "rep": 20,
+    "wants": "professional"
    },
    {
     "key": "copperline",
@@ -882,7 +1004,8 @@
     "bonus": 1750,
     "goalBonus": 3000,
     "tier": "rookie",
-    "rep": 0
+    "rep": 0,
+    "wants": "showman"
    },
    {
     "key": "atlas",
@@ -897,7 +1020,8 @@
     "bonus": 1000,
     "goalBonus": 2000,
     "tier": "rookie",
-    "rep": 0
+    "rep": 0,
+    "wants": "professional"
    },
    {
     "key": "vireo",
@@ -912,7 +1036,8 @@
     "bonus": 2000,
     "goalBonus": 3000,
     "tier": "club",
-    "rep": 15
+    "rep": 15,
+    "wants": "fans"
    },
    {
     "key": "marlow",
@@ -927,7 +1052,8 @@
     "bonus": 2250,
     "goalBonus": 4000,
     "tier": "national",
-    "rep": 40
+    "rep": 40,
+    "wants": "professional"
    },
    {
     "key": "granite",
@@ -942,7 +1068,8 @@
     "bonus": 0,
     "goalBonus": 8000,
     "tier": "national",
-    "rep": 60
+    "rep": 60,
+    "wants": "professional"
    },
    {
     "key": "pinewood",
@@ -957,7 +1084,8 @@
     "bonus": 1750,
     "goalBonus": 3000,
     "tier": "rookie",
-    "rep": 5
+    "rep": 5,
+    "wants": "fans"
    },
    {
     "key": "riviera",
@@ -972,7 +1100,8 @@
     "bonus": 1750,
     "goalBonus": 3000,
     "tier": "rookie",
-    "rep": 5
+    "rep": 5,
+    "wants": "showman"
    },
    {
     "key": "northwind",
@@ -987,7 +1116,8 @@
     "bonus": 2000,
     "goalBonus": 3500,
     "tier": "club",
-    "rep": 15
+    "rep": 15,
+    "wants": "showman"
    }
   ],
   "teams": [
@@ -1171,9 +1301,9 @@
     "pay": 300
    },
    {
-    "key": "sanctioned",
-    "name": "Finish a sanctioned event",
-    "pay": 500
+    "key": "press",
+    "name": "Answer the press",
+    "pay": 250
    }
   ],
   "objectives": {
@@ -1196,11 +1326,19 @@
   }
  },
  "started": false,
+ "calendarLinks": {
+  "ics": "https://acrdaily.com/career/cal.ics",
+  "webcal": "webcal://acrdaily.com/career/cal.ics",
+  "download": "https://acrdaily.com/career/cal.ics?download=1",
+  "google": "https://calendar.google.com/calendar/r?cid=webcal%3A%2F%2Facrdaily.com%2Fcareer%2Fcal.ics",
+  "outlook": "https://outlook.live.com/calendar/0/addfromweb?url=https%3A%2F%2Facrdaily.com%2Fcareer%2Fcal.ics&name=ACR%20Daily%20%C2%B7%20Road%20to%20Pro",
+  "office": "https://outlook.office.com/calendar/0/addfromweb?url=https%3A%2F%2Facrdaily.com%2Fcareer%2Fcal.ics&name=ACR%20Daily%20%C2%B7%20Road%20to%20Pro"
+ },
  "legends": [],
  "licence": {
   "id": "rookie",
   "medalled": 14,
-  "golds": 0,
+  "golds": 11,
   "total": 15,
   "earned": false
  }

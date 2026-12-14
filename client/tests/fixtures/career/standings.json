@@ -2,7 +2,17 @@
  "champ": "rookie-m",
  "name": "Junior Rally Cup",
  "season": "Winter 2027",
- "leagueId": "nnd4av5x",
+ "leagueId": "e6btrczq",
+ "group": "A",
+ "grp": 1,
+ "groups": [
+  {
+   "grp": 1,
+   "name": "A",
+   "n": 5
+  }
+ ],
+ "best": 4,
  "rounds": [
   {
    "eventId": 1,

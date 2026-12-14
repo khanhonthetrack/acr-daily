@@ -1,7 +1,7 @@
 [
  {
   "id": 1,
-  "leagueId": "nnd4av5x",
+  "leagueId": "e6btrczq",
   "seasonId": 1,
   "name": "Rally 1 · Monte Carlo",
   "rally": "Monte Carlo",
@@ -161,8 +161,8 @@
   ],
   "days": 1,
   "lengthM": 48000,
-  "opens": 1796601600000,
-  "closes": 1797811200000,
+  "opens": 1799107200000,
+  "closes": 1800316800000,
   "status": "open",
   "hidden": {
    "weather": true,
@@ -173,6 +173,7 @@
   "league": "Junior Rally Cup",
   "kind": "league",
   "drivers": 5,
+  "commentsMode": "driver",
   "leagueBanner": null,
   "entry": {
    "car": "Peugeot 208 Rally4",
@@ -180,7 +181,7 @@
    "reason": "",
    "done": 8,
    "totalMs": 2428000,
-   "started": 1796731200000,
+   "started": 1799236800000,
    "damage": {
     "no": 7,
     "parts": {
@@ -193,8 +194,8 @@
   "budget": {
    "kind": "career",
    "team": null,
-   "balance": 9500,
-   "money": 7800,
+   "balance": 15500,
+   "money": 13800,
    "teamLeft": 0,
    "fee": 1200,
    "perMin": 50,
@@ -213,12 +214,10 @@
    },
    "crew": "privateer",
    "insured": false,
-   "sanctioned": false,
    "side": null,
    "champ": "rookie-m",
    "no": 1,
-   "finale": false,
-   "stagesAtLeast": 4
+   "finale": false
   }
  }
 ]

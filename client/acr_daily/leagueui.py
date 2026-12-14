@@ -411,12 +411,12 @@ class LeaguesUI:
                           ([_('vs %s') % opp] if opp else [])).upper()
 
     def _league_car(self, ev):
-        """The event's car, or the class car picked for it (remembered per event). A CAREER round: the career car (server
-        careerhooks.js: no other is taken); a sanctioned event: the career car unless another was picked."""
+        """The event's car, or the class car picked for it (remembered per event). A CAREER round or side event: the
+        career car (server careerhooks.js: no other is taken)."""
         if ev.get('car'):
             return leagues.car_of(ev, ev['car'])
         cc = ev.get('career') if isinstance(ev.get('career'), dict) else {}
-        if cc.get('car') and not cc.get('sanctioned'):
+        if cc.get('car'):
             return leagues.car_of(ev, cc['car'])
         picked = (self.s.get('leagueCars') or {}).get(str(ev['id'])) or cc.get('car')
         return leagues.car_of(ev, picked) if picked else None

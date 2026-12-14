@@ -248,7 +248,7 @@ export async function auctionOut(env, d, now) {
       story: stories.get(a.car_id), lo: a.lo, hi: a.hi, start: a.start, top: a.top, bids: a.bids,
       next: a.top == null ? a.start : a.top + increment(a.top), reserveMet: a.top != null && a.top >= a.reserve,
       reserve: mine ? a.reserve : undefined, closes: a.closes, seller: a.seller === HOUSE ? null : a.seller_name || 'Driver',
-      house: a.seller === HOUSE, story: a.seller === HOUSE && a.note ? HOUSE_STORIES[a.note] || null : null,
+      house: a.seller === HOUSE, tale: a.seller === HOUSE && a.note ? HOUSE_STORIES[a.note] || null : null,
       mine, leading: !!sid && a.top_sid === sid, tier: carTier(a.car), champs: champsOfCar(a.car),
       bill: repairQuote(condition, null, tier, d ? d.crew : 'privateer', d ? !!d.insured : false).total };
   };
