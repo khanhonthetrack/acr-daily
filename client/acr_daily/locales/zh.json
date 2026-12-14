@@ -2794,7 +2794,6 @@
  "  ·  S: a Service Park before each pass": "  ·  S：每轮之前进维修区",
  "power stage": "强力赛段",
  "Every rally counts: no drops. Start %d rallies of %d to be classified. The Season Finale pays double.": "每场拉力赛都计分：不去掉最差成绩。参加 %d / %d 场拉力赛才能进入排名。赛季总决赛奖金翻倍。",
- "At the season's end, of the drivers who started %d rallies or more:": "赛季结束时，在参加过 %d 场或以上拉力赛的车手中：",
  "Points: %s; the Power Stage %s. Every rally counts.": "积分：%s；强力赛段 %s。每场都计分。",
  "%d stages a rally  ·  cars: %s": "每场 %d 个赛段  ·  车辆：%s",
  "%d win": "%d 胜",
@@ -2853,7 +2852,6 @@
  "entry %s": "报名费 %s",
  "sanctioned events": "认证赛事",
  "Community events sanctioned for your tier: your career car, an entry fee, the Service Park by the minute, its damage in and out, and prize money from the career drivers' fees. In RALLIES.": "为你的级别认证的社区赛事：你的生涯赛车、报名费、按分钟计费的维修区、损伤带入带出，以及来自生涯车手报名费的奖金。在拉力赛里。",
- "  the top %d %% go up a tier (with its licence)": "  前 %d %% 升一级（带着执照）",
  "Now: %d up, %d down, of %d classified.": "目前：%d 人升级，%d 人降级，共 %d 人进入排名。",
  "the standings": "积分榜",
  "SEE THE LOT  ›": "查看拍品  ›",
@@ -3114,9 +3112,10 @@
  "For your collection: it doesn't race in your championship.": "用于收藏：它不在你的锦标赛中比赛。",
  "Licence medal": "执照奖牌",
  "SUPERRALLY  ›": "超级拉力  ›",
- "Superrally: back into %s at SS%d's Service Park. Once a rally.\n\nEach stage you miss counts as its slowest time + %d minutes; you are ranked with the finishers. Your car comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?": "超级拉力：在 SS%2$d 的维修区重新加入 %1$s。每场拉力一次。\n\n每个错过的赛段按该赛段最慢成绩 + %3$d 分钟计算；你与完赛车手一起排名。赛车保持退赛时的状态：维修区的修理按分钟付费。\n\n开始？",
  "Superrally: back into %s...": "超级拉力：正在重新加入 %s...",
  "No superrally in %s: %s": "%s 无法超级拉力：%s",
  "Superrally: open Assetto Corsa Rally (to its main menu, with the ACR Daily mod), then CONTINUE: %s goes on from SS%d's Service Park.": "超级拉力：打开 Assetto Corsa Rally（到主菜单，并运行 ACR Daily 模组），然后点继续：%s 将从 SS%d 的维修区继续。",
- "Superrally: go to the game's main menu (the ACR Daily mod running), then CONTINUE: %s goes on from SS%d's Service Park.": "超级拉力：回到游戏主菜单（ACR Daily 模组运行中），然后点继续：%s 将从 SS%d 的维修区继续。"
+ "Superrally: go to the game's main menu (the ACR Daily mod running), then CONTINUE: %s goes on from SS%d's Service Park.": "超级拉力：回到游戏主菜单（ACR Daily 模组运行中），然后点继续：%s 将从 SS%d 的维修区继续。",
+ "Superrally: back into %s at SS%d's Service Park. Once a rally.\n\nEach stage you miss counts as %d minutes; you are ranked with the finishers. Your car comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?": "超级拉力：在 SS%2$d 的维修区重新加入 %1$s。每场拉力一次。\n\n每个错过的赛段按%3$d 分钟计算；你与完赛车手一起排名。赛车保持退赛时的状态：维修区的修理按分钟付费。\n\n开始？",
+ "At the season's end, of everyone who started a rally of it (stopping early doesn't avoid relegation):": "赛季末，在参加过本赛季拉力赛的所有车手中（提前退出无法躲避降级）："
 }

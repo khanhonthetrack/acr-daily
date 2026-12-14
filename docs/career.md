@@ -122,25 +122,31 @@ are hidden until a driver's DRIVE; the results show as they come in.
 ### Superrally
 
 The user, 14 Dec 2026: "Is it possible to do superrally if someone retires on the stage?" Yes: a driver who retires on a
-stage of a championship rally (or a side event: every career event has the rule) may **rejoin once, at the next Service
-Park** (`CAREER_RULES.superrally`: 5; `leagues.js` `superrallyAt`, `leaguesapi.js` action `superrally`).
+stage of a championship rally (or a side event; not the live Weekend Friendly) may **rejoin once, at the next Service
+Park, or else at the Power Stage** (`CAREER_RULES.superrally`: 30; `leagues.js` `superrallyAt`, `leaguesapi.js` action
+`superrally`).
 
-- **Where**: the first stage after the one retired on that opens with a Service Park (SS5, SS9, SS13, SS17, SS19). Rookie
-  (SS1-SS8): retired on SS1-SS4, back at SS5; on SS5-SS8, no park left. The Finale: Club and up only (Rookie's four stages
-  are one loop).
-- **The stages missed** (the one retired on and those up to the park) each count as **that stage's slowest time + 5
-  minutes** (time rows `retired` = `superrally`, priced by `eventStandings` at the end as at every moment, whatever the
-  event's retirement rule). No stage position on them.
-- **Ranked with the finishers by total time** (a missed stage counts as driven for the ranking), so a superrally can still
-  score: points, prize money, start money, the Power Stage if fast enough, the sponsors' objectives. In practice it is
-  usually the bottom of the points.
+- **Where**: the first stage after the one retired on that opens with a Service Park (SS5, SS9, SS13, SS17, SS19); with no
+  park left, **the Power Stage** (the tier's last stage), with **a Service Park of the rejoiner's own** before it (the
+  user, 14 Dec 2026: "always a service park before power stage ... to let everyone have a go"; everyone still running
+  drives straight through, as before). Rookie (SS1-SS8): retired on SS1-SS4, back at SS5; on SS5-SS7, back at SS8; on
+  SS8 itself, nothing left. The Finale too: Rookie retired on SS1-SS3, back at SS4. The app's `leagues.calendar` puts
+  that park on the rally set up from the Power Stage (the entry's `superrally` = its stage).
+- **The stages missed** (the one retired on and those up to the rejoin) each count **30 minutes flat** (the user: "dont
+  do slowest, just put 30 minutes"; time rows `retired` = `superrally`, `eventStandings` prices them with `ev.superMs`,
+  whatever the event's retirement rule). No stage position on them.
+- **Ranked with the finishers by total time** (a missed stage counts as driven for the ranking), and it **scores both**
+  (the user's pick): rally points and prize money by its place, and the Power Stage's points if fast enough; start money
+  and the sponsors' objectives too. In practice it is usually the bottom of the finishers, so rally points only when
+  fewer than ten finish; the Power Stage is open to anyone fast.
 - **The car comes as the retirement left it** (`careerDnf` kept it; the recovery truck is paid as for any DNF): its
   damage goes on at the park, where the repairs are paid by the minute (an hour at most): often the money doesn't put it
   all right, a choice of its own. The entry's damage is set to {no: the park's stage − 1, parts}, so the app's
   `leagues.recover` sets the rally up in the running game from that park (the game must be open with the mod; DRIVE says so).
 - **Once a rally**; not once it has closed; never for a DSQ. A second retirement after it is a DNF.
 - The app: SUPERRALLY on the retired event's card (RALLIES and the in-game pages; `leagueui.league_superrally`), asked first.
-  `GET /api/me/events` gives a retired entry `superrallyOffer` {at, minutes}, and an entry back in `superrally` (its stage).
+  `GET /api/me/events` gives a retired entry `superrallyOffer` {at, minutes, park (a park of its own: the Power Stage)},
+  and an entry back in `superrally` (its stage).
 
 ### Points, promotion, relegation
 
@@ -150,7 +156,9 @@ Park** (`CAREER_RULES.superrally`: 5; `leagues.js` `superrallyAt`, `leaguesapi.j
   (38-27-23-18-15-12-9-6-3-2; 8-6-5-3-2). A retirement scores nothing (a superrally that finishes is a finisher).
 - **The best 4 of the 5 count**: once all five have run, the lowest is dropped (missing one is the drop). Ties: more wins,
   then more rallies finished.
-- At the season's end, of the drivers who started 3 rallies or more, **in each group**:
+- At the season's end, of **every driver who started a rally of the season** (`CAREER.minRounds`: 1; the user, 14 Dec
+  2026: "if you enter one then you're included. Otherwise people with 2 bad rallies may just stop, in order to avoid
+  relegation"), **in each group**, by the standings (a rally not driven scores nothing):
   - the **top 20 %** (at least one: the champion) go **up** a tier: results alone, no licence needed.
   - the **bottom 15 %** go **down** (not from Rookie).
 - Nobody moves a tier on their own: only promotion and relegation. (A promotion that waited for its licence under the old
@@ -164,9 +172,8 @@ The user, 14 Dec 2026: "What happens if someone joins career midway?"
 - A career can start any day: in Rookie (Modern or Historic), into the **smallest group** of that championship (above).
 - The rally open now can still be driven, until it closes. Rallies already closed count as none: the best 4 of 5 makes
   one missed free.
-- Promotion and relegation need **3 rallies started**: joining after the second rally has closed (from week 7), the
-  season can't move them; they still earn (start money, prize money, the backer, the jobs, the side events, licence
-  medals).
+- One rally started and they are classified, like everyone: promoted if their points put them in the group's top 20 %
+  (few will, with fewer rallies), never relegated from Rookie, where every career starts.
 - Sponsors: the backer from the first rally; a brand's seat at the next pitch window (week 6, or the off-season's).
   The media day's interview comes as the career starts.
 
@@ -191,7 +198,7 @@ Continental ×8, World ×16 (the *M* below).
 | Sponsors | A retainer each rally started, a bonus for each rally's objective met, a bonus for the season's goal (below). |
 | A team | A season's budget to spend, a salary, bonuses (below). |
 | Jobs | This week's three side jobs in the rest of ACR Daily (below). |
-| Licences | Each licence test's medal once, won while the career is on: bronze €150, silver €300, gold €550 in all (a better medal later pays the difference: silver +150, gold +250); €4,000 a licence (a medal on all its tests), €3,000 the gold licence. × the licence's tier's M, **at most the driver's own tier's** (a Rookie golding the World tests is paid a Rookie's money; a reason to come back to them as one climbs). Medals held as the career starts (`lic_start`) pay nothing, only a better one after (`licenceMoney`). |
+| Licences | Each licence test's medal once, won while the career is on: bronze €150, silver €300, gold €550 in all (a better medal later pays the difference: silver +150, gold +250); €4,000 a licence (a medal on all its tests), €3,000 the gold licence. × the licence's tier's M (a Club licence's medals pay twice a Rookie's, whoever wins them). Medals held as the career starts (`lic_start`) pay nothing, only a better one after (`licenceMoney`). |
 | Cars | A sale at the auction house (less the house's 5 %), or the house's 60 % at once (below). |
 
 ### What goes out

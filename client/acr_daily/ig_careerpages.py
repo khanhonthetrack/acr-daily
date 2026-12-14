@@ -597,9 +597,9 @@ def standings(ig, d, cr, m):
     c = _champ(d, pick)
     t = _tier(d, c.get('tier'))
     legend = col(_head(_('how it ends')),
-                 txt(_('At the season\'s end, of the drivers who started %d rallies or more:') % rules.get('minRounds', 3), 16, 'semi',
-                     SOFT, wrap=True, pad=[0, 0, 0, 8]),
-                 row(size(box(None, bg=GOOD), w=4, h=20), txt(_('  the top %d %% go up a tier (with its licence)') % round((rules.get('up') or 0.2) * 100),
+                 txt(_('At the season\'s end, of everyone who started a rally of it (stopping early doesn\'t avoid relegation):'),
+                     16, 'semi', SOFT, wrap=True, pad=[0, 0, 0, 8]),
+                 row(size(box(None, bg=GOOD), w=4, h=20), txt(_('  the top %d %% go up a tier') % round((rules.get('up') or 0.2) * 100),
                                                               16, 'semi', SOFT), va='c'),
                  row(size(box(None, bg=BAD), w=4, h=20), txt(_('  the bottom %d %% go down') % round((rules.get('down') or 0.15) * 100), 16, 'semi', SOFT),
                      va='c', pad=[0, 6, 0, 0]),

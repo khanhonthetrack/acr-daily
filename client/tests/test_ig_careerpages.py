@@ -430,6 +430,22 @@ class Superrally(unittest.TestCase):
         node = ig_comp.event_action(ig, ev, time.time() * 1000)
         self.assertNotIn('SUPERRALLY', json.dumps(node, ensure_ascii=False), 'used, or no park left: DNF')
 
+    def test_a_park_of_its_own_at_the_power_stage(self):
+        """Back in at the Power Stage (no park of the event's there): the rally set up from it opens with a Service Park,
+        where the car's damage goes on and the minutes are paid (leagues.calendar, leagues.recover)."""
+        from acr_daily import leagues
+        ids = ['WelesS4HafrenSouthFullForward', 'WelesS4HafrenSouthFullReverse']
+        st = lambda k, service=False: {'stageId': ids[k % 2], 'weatherGame': 'Clear', 'startSeconds': 30000 + k, 'day': 1,
+                                       'service': service}
+        ev = {'id': 7, 'stages': [st(0, True), st(1), st(2), st(3), st(4, True), st(5), st(6), st(7)],
+              'entry': {'status': 'running', 'done': 7, 'superrally': 7, 'damage': {'no': 6, 'parts': {'Engine': 40}}}}
+        rec = leagues.recover(ev, 'none', None)
+        self.assertEqual((rec['start'], rec['damage']), (7, {'Engine': 40}))
+        cal = leagues.calendar(ev, rec['leg'], start=rec['start'])
+        self.assertEqual([c['service'] for c in cal], [True])
+        ev['entry']['superrally'] = None                 # (a plain recovery from SS8: no park the event hasn't)
+        self.assertEqual([c['service'] for c in leagues.calendar(ev, 0, start=7)], [False])
+
     def test_asked_posted_then_driven_from_the_park(self):
         ev = self.ev()
         posted, driven = [], []

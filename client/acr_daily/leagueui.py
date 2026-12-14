@@ -1095,8 +1095,8 @@ class LeaguesUI:
             return
         at = int(offer['at'])
         if not messagebox.askyesno('ACR Daily', _('Superrally: back into %s at SS%d\'s Service Park. Once a rally.\n\nEach stage '
-                                   'you miss counts as its slowest time + %d minutes; you are ranked with the finishers. Your car '
-                                   'comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?')
+                                   'you miss counts as %d minutes; you are ranked with the finishers. Your car comes as the '
+                                   'retirement left it: its repairs at the park are paid by the minute.\n\nGo?')
                                    % (ev['name'], at + 1, int(offer.get('minutes') or 0))):
             return
         self.sub_l.configure(text=_('Superrally: back into %s...') % ev['name'])

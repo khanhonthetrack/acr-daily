@@ -2848,7 +2848,6 @@
  "  ·  S: a Service Park before each pass": "  ·  S : un parc d'assistance avant chaque boucle",
  "power stage": "power stage",
  "Every rally counts: no drops. Start %d rallies of %d to be classified. The Season Finale pays double.": "Chaque rallye compte : aucun résultat retiré. Prenez le départ de %d rallyes sur %d pour être classé. La finale de la saison paie double.",
- "At the season's end, of the drivers who started %d rallies or more:": "En fin de saison, parmi les pilotes partis dans %d rallyes ou plus :",
  "Points: %s; the Power Stage %s. Every rally counts.": "Points : %s ; la Power Stage %s. Chaque rallye compte.",
  "%d stages a rally  ·  cars: %s": "%d spéciales par rallye  ·  voitures : %s",
  "%d win": "%d victoire",
@@ -2907,7 +2906,6 @@
  "entry %s": "engagement %s",
  "sanctioned events": "épreuves homologuées",
  "Community events sanctioned for your tier: your career car, an entry fee, the Service Park by the minute, its damage in and out, and prize money from the career drivers' fees. In RALLIES.": "Épreuves de la communauté homologuées pour votre niveau : votre voiture de carrière, des frais d'inscription, le parc d'assistance à la minute, les dégâts à l'entrée et à la sortie, et des prix venant des frais des pilotes en carrière. Dans RALLYES.",
- "  the top %d %% go up a tier (with its licence)": "  les %d %% du haut montent d'un niveau (avec sa licence)",
  "Now: %d up, %d down, of %d classified.": "Maintenant : %d montent, %d descendent, sur %d classés.",
  "the standings": "le classement",
  "SEE THE LOT  ›": "VOIR LE LOT  ›",
@@ -3168,9 +3166,10 @@
  "For your collection: it doesn't race in your championship.": "Pour votre collection : elle ne court pas dans votre championnat.",
  "Licence medal": "Médaille de licence",
  "SUPERRALLY  ›": "SUPERRALLY  ›",
- "Superrally: back into %s at SS%d's Service Park. Once a rally.\n\nEach stage you miss counts as its slowest time + %d minutes; you are ranked with the finishers. Your car comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?": "Superrally : retour dans %s au parc d'assistance de l'ES%d. Une fois par rallye.\n\nChaque spéciale manquée compte pour son temps le plus lent + %d minutes ; vous êtes classé avec les arrivants. Votre voiture arrive comme l'abandon l'a laissée : ses réparations au parc se paient à la minute.\n\nOn y va ?",
  "Superrally: back into %s...": "Superrally : retour dans %s...",
  "No superrally in %s: %s": "Pas de superrally dans %s : %s",
  "Superrally: open Assetto Corsa Rally (to its main menu, with the ACR Daily mod), then CONTINUE: %s goes on from SS%d's Service Park.": "Superrally : ouvrez Assetto Corsa Rally (jusqu'à son menu principal, avec le mod ACR Daily), puis CONTINUER : %s reprend au parc d'assistance de l'ES%d.",
- "Superrally: go to the game's main menu (the ACR Daily mod running), then CONTINUE: %s goes on from SS%d's Service Park.": "Superrally : allez au menu principal du jeu (le mod ACR Daily lancé), puis CONTINUER : %s reprend au parc d'assistance de l'ES%d."
+ "Superrally: go to the game's main menu (the ACR Daily mod running), then CONTINUE: %s goes on from SS%d's Service Park.": "Superrally : allez au menu principal du jeu (le mod ACR Daily lancé), puis CONTINUER : %s reprend au parc d'assistance de l'ES%d.",
+ "Superrally: back into %s at SS%d's Service Park. Once a rally.\n\nEach stage you miss counts as %d minutes; you are ranked with the finishers. Your car comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?": "Superrally : retour dans %s au parc d'assistance de l'ES%d. Une fois par rallye.\n\nChaque spéciale manquée compte pour %d minutes ; vous êtes classé avec les arrivants. Votre voiture arrive comme l'abandon l'a laissée : ses réparations au parc se paient à la minute.\n\nOn y va ?",
+ "At the season's end, of everyone who started a rally of it (stopping early doesn't avoid relegation):": "En fin de saison, parmi tous ceux qui ont pris le départ d'un de ses rallyes (arrêter tôt n'évite pas la relégation) :"
 }

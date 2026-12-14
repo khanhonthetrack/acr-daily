@@ -141,7 +141,7 @@
   "racingWeeks": 12,
   "offWeek": 13,
   "best": 4,
-  "minRounds": 3,
+  "minRounds": 1,
   "up": 0.2,
   "down": 0.15,
   "points": {
@@ -334,7 +334,7 @@
      "failures": "realistic",
      "hardcore": true,
      "assists": "any",
-     "superrally": 5
+     "superrally": 30
     },
     "days": 1,
     "backer": 300,
@@ -373,7 +373,7 @@
      "failures": "realistic",
      "hardcore": true,
      "assists": "any",
-     "superrally": 5
+     "superrally": 30
     },
     "days": 2,
     "backer": 600,
@@ -412,7 +412,7 @@
      "failures": "realistic",
      "hardcore": true,
      "assists": "any",
-     "superrally": 5
+     "superrally": 30
     },
     "days": 2,
     "backer": 1200,
@@ -451,7 +451,7 @@
      "failures": "realistic",
      "hardcore": true,
      "assists": "any",
-     "superrally": 5
+     "superrally": 30
     },
     "days": 3,
     "backer": 2400,
@@ -490,7 +490,7 @@
      "failures": "realistic",
      "hardcore": true,
      "assists": "any",
-     "superrally": 5
+     "superrally": 30
     },
     "days": 3,
     "backer": 4800,
@@ -1507,7 +1507,7 @@
    "wins": 1,
    "finished": 1,
    "rounds": 1,
-   "zone": null,
+   "zone": "up",
    "me": true,
    "cells": {
     "1": {
@@ -1607,9 +1607,9 @@
   }
  ],
  "zones": {
-  "up": 0,
+  "up": 1,
   "down": 0,
-  "classified": 0
+  "classified": 5
  },
  "sides": [
   {

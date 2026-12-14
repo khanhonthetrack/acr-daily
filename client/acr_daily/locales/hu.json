@@ -2794,7 +2794,6 @@
  "  ·  S: a Service Park before each pass": "  ·  S: szervizpark minden kör előtt",
  "power stage": "power stage",
  "Every rally counts: no drops. Start %d rallies of %d to be classified. The Season Finale pays double.": "Minden rali számít: nincs kiesés. Indulj %d ralin a %d-ből, hogy értékeljenek. A szezonzáró duplán fizet.",
- "At the season's end, of the drivers who started %d rallies or more:": "A szezon végén azok közül, akik legalább %d ralin elindultak:",
  "Points: %s; the Power Stage %s. Every rally counts.": "Pontok: %s; a Power Stage: %s. Minden rali számít.",
  "%d stages a rally  ·  cars: %s": "%d szakasz ralinként  ·  autók: %s",
  "%d win": "%d győzelem",
@@ -2853,7 +2852,6 @@
  "entry %s": "nevezés %s",
  "sanctioned events": "szankcionált események",
  "Community events sanctioned for your tier: your career car, an entry fee, the Service Park by the minute, its damage in and out, and prize money from the career drivers' fees. In RALLIES.": "A szintedre szankcionált közösségi események: a karrierautód, nevezési díj, szervizpark percre, sérülés be és ki, és pénzdíj a karrierversenyzők nevezési díjaiból. A RALIK alatt.",
- "  the top %d %% go up a tier (with its licence)": "  a legjobb %d %% feljebb lép (a licenccel)",
  "Now: %d up, %d down, of %d classified.": "Most: %d fel, %d le, %d értékeltből.",
  "the standings": "az állás",
  "SEE THE LOT  ›": "TÉTEL MEGTEKINTÉSE  ›",
@@ -3114,9 +3112,10 @@
  "For your collection: it doesn't race in your championship.": "A gyűjteményedbe: nem versenyez a bajnokságodban.",
  "Licence medal": "Licencérem",
  "SUPERRALLY  ›": "SUPERRALLY  ›",
- "Superrally: back into %s at SS%d's Service Park. Once a rally.\n\nEach stage you miss counts as its slowest time + %d minutes; you are ranked with the finishers. Your car comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?": "Superrally: vissza a(z) %s versenybe a GY%d előtti szervizparkban. Ralinként egyszer.\n\nMinden kihagyott szakasz a leglassabb ideje + %d perc; a célba érőkkel együtt értékelnek. Az autód úgy jön, ahogy a kiesés hagyta: a javítást a parkban percenként fizeted.\n\nMehet?",
  "Superrally: back into %s...": "Superrally: vissza a(z) %s versenybe...",
  "No superrally in %s: %s": "Nincs superrally itt: %s: %s",
  "Superrally: open Assetto Corsa Rally (to its main menu, with the ACR Daily mod), then CONTINUE: %s goes on from SS%d's Service Park.": "Superrally: nyisd meg az Assetto Corsa Rallyt (a főmenüig, az ACR Daily moddal), majd FOLYTATÁS: a(z) %s a GY%d előtti szervizparktól folytatódik.",
- "Superrally: go to the game's main menu (the ACR Daily mod running), then CONTINUE: %s goes on from SS%d's Service Park.": "Superrally: lépj a játék főmenüjébe (fut az ACR Daily mod), majd FOLYTATÁS: a(z) %s a GY%d előtti szervizparktól folytatódik."
+ "Superrally: go to the game's main menu (the ACR Daily mod running), then CONTINUE: %s goes on from SS%d's Service Park.": "Superrally: lépj a játék főmenüjébe (fut az ACR Daily mod), majd FOLYTATÁS: a(z) %s a GY%d előtti szervizparktól folytatódik.",
+ "Superrally: back into %s at SS%d's Service Park. Once a rally.\n\nEach stage you miss counts as %d minutes; you are ranked with the finishers. Your car comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?": "Superrally: vissza a(z) %s versenybe a GY%d előtti szervizparkban. Ralinként egyszer.\n\nMinden kihagyott szakasz %d perc; a célba érőkkel együtt értékelnek. Az autód úgy jön, ahogy a kiesés hagyta: a javítást a parkban percenként fizeted.\n\nMehet?",
+ "At the season's end, of everyone who started a rally of it (stopping early doesn't avoid relegation):": "A szezon végén mindenkiből, aki elindult egy raliján (aki korán abbahagyja, nem kerüli el a kiesést):"
 }

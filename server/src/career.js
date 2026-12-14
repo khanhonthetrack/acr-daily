@@ -603,17 +603,15 @@ const weekJobs = async (env, wk, sids = null) => {
  *  the career's start: each test's medal (ECON.licenceMedals: bronze, then silver and gold for the difference), each
  *  licence earned (a medal on all its tests) and earned in gold. Medals already held as the career started don't pay
  *  (d.lic_start: {test: medal}; a career from before it: what was won before its start), only a better one after.
- *  Paid at the licence's tier's M, at most the driver's own tier's (a Rookie's World licence pays a Rookie's money; the
- *  user, 14 Dec 2026). -> [{kind, amount, ref, note}] */
-export function licenceMoney(d, rows, tierId) {
+ *  Paid at the licence's tier's M. -> [{kind, amount, ref, note}] */
+export function licenceMoney(d, rows) {
   const start = parse(d.lic_start);
   const runs = new Map(rows.map((r) => [r.test, r]));
   const rank = (m) => (m ? 3 - MEDALS.indexOf(m) : 0);             // none 0, bronze 1, silver 2, gold 3
-  const myM = tierOf(tierId).m;
   const out = [];
   for (const lic of LICENCES) {
     if (!lic.tests.length) continue;
-    const M = Math.min(tierOf(lic.id).m, myM);
+    const M = tierOf(lic.id).m;
     let all = true, allGold = true, allBefore = true, allGoldBefore = true;
     for (const t of lic.tests) {
       const id = testId(lic, t), r = runs.get(id);
@@ -658,7 +656,7 @@ export async function catchUp(env, d, now) {
       if (done.has(j.key)) stmts.push(payStmt(env, d.steam_id, s.index, 'job', j.pay, `job:${w}:${j.key}`, null, j.name, now));
     }
   }
-  for (const x of licenceMoney(d, await lcRows(env, d.steam_id), tier)) {
+  for (const x of licenceMoney(d, await lcRows(env, d.steam_id))) {
     stmts.push(payStmt(env, d.steam_id, s.index, x.kind, x.amount, x.ref, null, x.note, now));
   }
   const pr = parse(d.promo);

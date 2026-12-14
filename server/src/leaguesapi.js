@@ -260,12 +260,13 @@ const evSpec = (ev) => ({ stages: JSON.parse(ev.stages), opens: ev.opens, closes
   superMs: ((JSON.parse(ev.rules || '{}') || {}).superrally || 0) * 60000 });
 const standingsOf = (ev, res, now) => eventStandings(evSpec(ev), res.entries, res.times, now, res.penalties);
 /** A retired entry's superrally, if it may (leagues.js superrallyAt): {at (the stage, 0-based), minutes (each stage
- *  missed: its slowest time + these)}, or null. */
+ *  missed counts as these), park (a Service Park of its own there: the Power Stage, no park of the event's)}, or null. */
 function superOffer(ev, entry, now) {
   if (isLiveEvent(ev, ev.league_kind)) return null;      // (live, on a timed queue: none)
   const rules = JSON.parse(ev.rules || '{}') || {};
   const at = superrallyAt(ev, rules, JSON.parse(ev.stages), { ...entry, status: entryState(entry, ev, now).status }, now);
-  return at == null ? null : { at, minutes: rules.superrally };
+  const stages = JSON.parse(ev.stages);
+  return at == null ? null : { at, minutes: rules.superrally, park: !(stages[at] && stages[at].service) };
 }
 const divisionsOf = (l) => (l.kind === 'league' && l.divisions ? JSON.parse(l.divisions) : []);
 /** An event's standings within each of its classes and the league's divisions (leagues.js groupStandings). */
@@ -1817,10 +1818,11 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     ]);
     return json({ done, status, retired: true });
   }
-  // a superrally (the event's rules.superrally: CAREER's): a retirement back in the rally at the next Service Park,
-  // once. The stages missed (the one retired on and those up to the park) each count as their slowest time + the rule's
-  // minutes (eventStandings: SUPERRALLY); the entry runs again from the park's stage, the car as the retirement left it
-  // (its damage on at the park, where the repairs are paid: the app's leagues.recover, entry.damage {no, parts})
+  // a superrally (the event's rules.superrally: CAREER's): a retirement back in the rally at the next Service Park, or
+  // else at the Power Stage (with a park of its own there: the app's leagues.calendar), once. The stages missed (the one
+  // retired on and those up to it) each count as the rule's minutes (eventStandings: SUPERRALLY); the entry runs again
+  // from that stage, the car as the retirement left it (its damage on at the park, where the repairs are paid: the
+  // app's leagues.recover, entry.damage {no, parts})
   if (action === 'superrally') {
     const at = isLiveEvent(ev, l.kind) ? null : superrallyAt(ev, evRules, JSON.parse(ev.stages), { ...entry, status: entryState(entry, ev, now).status }, now);
     if (at == null) {

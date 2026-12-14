@@ -2848,7 +2848,6 @@
  "  ·  S: a Service Park before each pass": "  ·  S: um parque de assistência antes de cada passagem",
  "power stage": "power stage",
  "Every rally counts: no drops. Start %d rallies of %d to be classified. The Season Finale pays double.": "Todo rali conta: sem descartes. Largue em %d de %d ralis para ser classificado. A final da temporada paga em dobro.",
- "At the season's end, of the drivers who started %d rallies or more:": "No fim da temporada, entre os pilotos que largaram em %d ralis ou mais:",
  "Points: %s; the Power Stage %s. Every rally counts.": "Pontos: %s; a Power Stage %s. Todo rali conta.",
  "%d stages a rally  ·  cars: %s": "%d especiais por rali  ·  carros: %s",
  "%d win": "%d vitória",
@@ -2907,7 +2906,6 @@
  "entry %s": "inscrição %s",
  "sanctioned events": "eventos oficiais",
  "Community events sanctioned for your tier: your career car, an entry fee, the Service Park by the minute, its damage in and out, and prize money from the career drivers' fees. In RALLIES.": "Eventos da comunidade oficiais para o seu nível: seu carro de carreira, uma taxa de inscrição, o parque de assistência por minuto, os danos na entrada e na saída, e prêmios das taxas dos pilotos de carreira. Em RALIS.",
- "  the top %d %% go up a tier (with its licence)": "  os %d %% de cima sobem de nível (com a licença)",
  "Now: %d up, %d down, of %d classified.": "Agora: %d sobem, %d descem, de %d classificados.",
  "the standings": "a classificação",
  "SEE THE LOT  ›": "VER O LOTE  ›",
@@ -3168,9 +3166,10 @@
  "For your collection: it doesn't race in your championship.": "Para sua coleção: ele não corre no seu campeonato.",
  "Licence medal": "Medalha de licença",
  "SUPERRALLY  ›": "SUPERRALLY  ›",
- "Superrally: back into %s at SS%d's Service Park. Once a rally.\n\nEach stage you miss counts as its slowest time + %d minutes; you are ranked with the finishers. Your car comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?": "Superrally: de volta a %s no parque de assistência do PE%d. Uma vez por rali.\n\nCada trecho perdido conta como o tempo mais lento dele + %d minutos; você é classificado com quem terminou. Seu carro vem como o abandono o deixou: os reparos no parque são pagos por minuto.\n\nVamos?",
  "Superrally: back into %s...": "Superrally: voltando a %s...",
  "No superrally in %s: %s": "Sem superrally em %s: %s",
  "Superrally: open Assetto Corsa Rally (to its main menu, with the ACR Daily mod), then CONTINUE: %s goes on from SS%d's Service Park.": "Superrally: abra o Assetto Corsa Rally (até o menu principal, com o mod do ACR Daily) e depois CONTINUAR: %s segue do parque de assistência do PE%d.",
- "Superrally: go to the game's main menu (the ACR Daily mod running), then CONTINUE: %s goes on from SS%d's Service Park.": "Superrally: vá ao menu principal do jogo (com o mod do ACR Daily rodando) e depois CONTINUAR: %s segue do parque de assistência do PE%d."
+ "Superrally: go to the game's main menu (the ACR Daily mod running), then CONTINUE: %s goes on from SS%d's Service Park.": "Superrally: vá ao menu principal do jogo (com o mod do ACR Daily rodando) e depois CONTINUAR: %s segue do parque de assistência do PE%d.",
+ "Superrally: back into %s at SS%d's Service Park. Once a rally.\n\nEach stage you miss counts as %d minutes; you are ranked with the finishers. Your car comes as the retirement left it: its repairs at the park are paid by the minute.\n\nGo?": "Superrally: de volta a %s no parque de assistência do PE%d. Uma vez por rali.\n\nCada trecho perdido conta como %d minutos; você é classificado com quem terminou. Seu carro vem como o abandono o deixou: os reparos no parque são pagos por minuto.\n\nVamos?",
+ "At the season's end, of everyone who started a rally of it (stopping early doesn't avoid relegation):": "No fim da temporada, de todos que largaram num rali dela (parar antes não evita o rebaixamento):"
 }

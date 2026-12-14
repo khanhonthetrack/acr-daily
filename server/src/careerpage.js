@@ -231,7 +231,7 @@ export function careerPage(env, now = Date.now(), on = true) {
     <div class="mine" id="mine"><div class="k">${esc(t('Your career'))}</div><p>${esc(t('Loading…'))}</p></div></div>
 
   <section class="sec"><h2>${esc(t('The ladder'))}</h2>
-    <p class="lead">${esc(t('Five tiers, each with a Modern and a Historic championship. At the season\'s end the top {0} go up, the bottom {1} go down. A driver needs {2} rallies of {3} to be classified.', pct(R.up), pct(R.down), R.minRounds, R.rallies))}</p>
+    <p class="lead">${esc(t('Five tiers, each with a Modern and a Historic championship. At the season\'s end the top {0} go up, the bottom {1} go down. Everyone who starts a rally of the season is classified: stopping early doesn\'t avoid relegation.', pct(R.up), pct(R.down)))}</p>
     <div class="ladder">${ladder}</div></section>
 
   <section class="sec"><h2>${esc(t('This season'))} · ${esc(s.name)}</h2>
@@ -243,7 +243,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   <section class="sec"><h2>${esc(t('The route'))}</h2>
     <p class="lead">${esc(t('Every rally is one route: three days, each a loop of stages driven twice, a Service Park before each pass. Every tier drives it from the start; the higher the tier, the further: everyone drives, some drive more.'))}</p>
     <p class="lead"><b>${esc(t('Hardcore Mode, no respawn, in every tier: a car that can\'t go on is retired, and keeps its damage.'))}</b></p>
-    <p class="lead">${esc(t('Superrally: retire on a stage and you may rejoin once, at the next Service Park; each stage missed counts as its slowest time + {0} minutes, and you are ranked with the finishers.', R.tiers[0].rules.superrally))}</p>
+    <p class="lead">${esc(t('Superrally: retire on a stage and you may rejoin once, at the next Service Park, or else at the Power Stage with a Service Park of your own; each stage missed counts as {0} minutes, and you are ranked with the finishers.', R.tiers[0].rules.superrally))}</p>
     <div class="route"><div class="g" style="--n:${n}"><div></div>${days}<div></div>${hdr}${tierRows}</div>
       <div class="note">${esc(t('Red edge: a Service Park before that stage.'))}</div></div></section>
 

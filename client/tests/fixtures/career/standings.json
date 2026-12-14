@@ -2,7 +2,7 @@
  "champ": "rookie-m",
  "name": "Junior Rally Cup",
  "season": "Winter 2027",
- "leagueId": "ajtukayu",
+ "leagueId": "ymqjxjvm",
  "group": "A",
  "grp": 1,
  "groups": [
@@ -59,7 +59,7 @@
    "points": 30,
    "wins": 1,
    "rounds": 1,
-   "zone": null,
+   "zone": "up",
    "cells": {
     "1": {
      "pos": 1,

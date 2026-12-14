@@ -26,7 +26,9 @@ export const CAREER = {
   rallyWeeks: [1, 4, 7, 10, 12],      // the week each opens (on its Tuesday): weeks 3, 6 and 9 are the side events'
   rallyDays: [14, 14, 14, 14, 7],     // how long each is open: the Finale only its week
   startMoney: 25000,                  // a new Mini (14,000) and about four rallies' running costs (docs/career.md)
-  minRounds: 3,                       // rallies started in a season to be classified for promotion / relegation
+  // rallies started in a season to be classified for promotion / relegation: one (the user, 14 Dec 2026: "if you enter
+  // one then you're included. Otherwise people with 2 bad rallies may just stop, in order to avoid relegation")
+  minRounds: 1,
   best: 4,                            // the best 4 of the 5 count
   up: 0.2, down: 0.15,                // the top 20 % of a group go up, the bottom 15 % down
   claimWeeks: 4,                      // (a promotion that waited for its licence before licences were dropped: taken in a season's first 4 weeks)
@@ -157,10 +159,10 @@ export const sideRep = (kind, f) => (f.finished ? SIDES[kind].rep + (f.pos === 1
 // Hardcore Mode everywhere, no respawn (the user, 7 Dec 2026: "for career mode throughout its hardcore mode and no
 // respawns"): the game locks damage, wear, failures and penalties at Realistic (docs/hardcore-and-assists.md); a car that
 // can't go on is retired (a DNF). The same for every tier: the tiers differ by their share of the route.
-// superrally: a retirement may rejoin at the next Service Park, each stage missed counted as its slowest time + these
-// minutes (the user, 14 Dec 2026; leagues.js eventStandings, leaguesapi.js 'superrally')
+// superrally: a retirement may rejoin once, at the next Service Park or else at the Power Stage (a park of its own
+// there), each stage missed counted as these minutes (the user, 14 Dec 2026; leagues.js eventStandings, superrallyAt)
 export const CAREER_RULES = { penalty: 'realistic', respawn: false, damage: true, damageIntensity: 'realistic', wear: 'realistic',
-  failures: 'realistic', hardcore: true, assists: 'any', superrally: 5 };
+  failures: 'realistic', hardcore: true, assists: 'any', superrally: 30 };
 // stages: how much of the rally's route a tier drives (from SS1: Rookie day 1, Club and day 2's morning loop, National
 // days 1 and 2, Continental and day 3's first loop, World all of it); licence: the tier's licence, whose medals pay
 // the career (none is needed: the user, 14 Dec 2026, "doing licence as mandatory is a bit tough")
@@ -290,8 +292,7 @@ export const ECON = {
   seasonPrizes: [15000, 9000, 6000, 4000, 2500], promotion: 10000,
   licence: 4000, goldLicence: 3000,                    // a licence earned (a medal on all its tests); gold on all of them
   // each licence test's medal, once (the user, 14 Dec 2026: "every test passed (with a medal) gets some kind of money"):
-  // what each medal is worth in all; a better one later pays the difference. x the licence's tier M, at most the
-  // driver's own tier's
+  // what each medal is worth in all; a better one later pays the difference. x the licence's tier's M
   licenceMedals: { bronze: 150, silver: 300, gold: 550 },
   rentShare: 0.1,                                     // a rented car: its price × this, each rally started
 };

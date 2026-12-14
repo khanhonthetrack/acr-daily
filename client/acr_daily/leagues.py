@@ -167,16 +167,19 @@ def calendar(ev, leg=0, split=None, start=None):
     """A leg of the event (server: /api/me/events) as the game's calendar takes it (rallyweekend.check_itinerary): its
     days from day 1, a service park before its first stage. start: from that stage of the leg on (a recovery after the
     game lost a finished stage: recover()), its service park as the event has it (none: the car's damage goes on at its
-    start line, drive.lua; an extra service park would let the driver repair what they shouldn't)."""
+    start line, drive.lua; an extra service park would let the driver repair what they shouldn't). A superrally back in
+    at `start` (the entry's superrally: server leagues.js superrallyAt) has a Service Park there, its own at the Power
+    Stage where the event has none."""
     a, b = legs(ev, split)[leg]
     lead = a if not carried(ev, a) else -1         # (a new place on the same day: its service park as the event has it)
+    rejoin = start if start is not None and (ev.get('entry') or {}).get('superrally') == start else -1
     if start is not None and a < start < b:
         a = start
     first = ev['stages'][a]['day']
     out = []
     for k, s in enumerate(ev['stages'][a:b], start=a):
         c = {'stage': s['stageId'], 'weather': s['weatherGame'], 'start': s['startSeconds'], 'day': s['day'] - first,
-             'service': bool(s['service']) or k == lead}
+             'service': bool(s['service']) or k == lead or k == rejoin}
         # (dynamic weather: what it turns to and the server's seed, the same for every driver: ingamedrive.setup_of)
         if s.get('turnsToGame') in rallyweekend.WEATHERS and isinstance(s.get('weatherSeed'), int):
             c.update(turnsTo=s['turnsToGame'], seed=s['weatherSeed'], lengthM=s.get('lengthM') or 0)
