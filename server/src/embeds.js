@@ -2,9 +2,12 @@
 // public API, src/publicapi.js, for those who do). Each is a small page of its own that reads /api/v1 (so the edge keeps
 // its answers) and draws one thing:
 //
-//   /embed/event/<id>[?code=]            an event's results (each class and division to pick, if it has them)
-//   /embed/event/<id>/live[?code=]       its live timing: the map of the stage and who is on it, every few seconds
-//   /embed/championship/<id>[?season=]   a championship's standings (drivers, each class and division, teams)
+//   /embed/event/<id>[?code=|view=]      an event's results (each class and division to pick, if it has them)
+//   /embed/event/<id>/live[?code=|view=] its live timing: the map of the stage and who is on it, every few seconds
+//   /embed/championship/<id>[?season=&view=]  a championship's standings (drivers, each class and division, teams)
+//
+// code: a private rally's (its password). view: a hidden championship's view key (src/leagues.js viewKey, #107): reads
+// it, lets nobody join it.
 //
 // Options on all of them: theme=dark|light, accent=RRGGBB, title=0 (no heading: the organizer's page has its own).
 // Unlike every other page they may be framed by any site (frame-ancestors *): they only read, sign no one in and hold
@@ -34,7 +37,8 @@ export function embedPage(kind, id, q, site) {
   const stagesForms = forms('{0} stage', '{0} stages');
   const theme = q.get('theme') === 'light' ? 'light' : 'dark';
   const accent = /^[0-9a-fA-F]{6}$/.test(q.get('accent') || '') ? '#' + q.get('accent') : '#FF4655';
-  const cfg = { kind, id: String(id), code: q.get('code') || '', season: q.get('season') || '', title: q.get('title') !== '0', site };
+  const cfg = { kind, id: String(id), code: q.get('code') || '', view: q.get('view') || '', season: q.get('season') || '',
+    title: q.get('title') !== '0', site };
   return `<!doctype html><html lang="${esc(langTag())}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ACR Daily</title><meta name="robots" content="noindex">
 <style>
@@ -73,7 +77,7 @@ function add(p){for(var i=1;i<arguments.length;i++)if(arguments[i]!=null)p.appen
 function ms(v){if(v==null)return '';var t=Math.round(v),m=Math.floor(t/60000),s=((t%60000)/1000).toFixed(3);var h=Math.floor(m/60);
   return h?h+':'+String(m%60).padStart(2,'0')+':'+s.padStart(6,'0'):m+':'+s.padStart(6,'0')}
 function api(p){return fetch('/api/v1'+p).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||('error '+r.status));return j})})}
-function q(){var a=[];if(C.code)a.push('code='+encodeURIComponent(C.code));if(C.season)a.push('season='+encodeURIComponent(C.season));return a.length?'?'+a.join('&'):''}
+function q(){var a=[];if(C.code)a.push('code='+encodeURIComponent(C.code));if(C.view)a.push('view='+encodeURIComponent(C.view));if(C.season)a.push('season='+encodeURIComponent(C.season));return a.length?'?'+a.join('&'):''}
 function link(href,text){var a=el('a',null,text);a.href=href;a.target='_blank';a.rel='noopener';return a}
 // "Results from ACR Daily": the words around the link, in the reader's language
 function foot(url,txt){var f=el('div','foot'),w=T(txt||'Results from {0}'),k=w.indexOf('{0}');

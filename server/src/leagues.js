@@ -131,6 +131,28 @@ export function normCode(s) {
 }
 export const showCode = (c) => `${c.slice(0, 4)}-${c.slice(4)}`;
 
+// A hidden championship's view key (issue #107): what its embeds and the public API carry to show its page, standings
+// and results to whoever reads them, as its code does, but nobody joins with it (joining takes the code: carrying the
+// code, an embed put the invite on the organizer's own site, for anyone reading its page). An HMAC of its id and its
+// code (a new code: a new key) under the server's secret, as the sign-in's and the relay's: the code can't be worked
+// back from it. 20 hex characters.
+export async function viewKey(env, l) {
+  const utf8 = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', utf8.encode(`league-view|${(env.ADMIN_KEY || 'dev').trim()}`),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, utf8.encode(`${l.id}|${l.code}`)));
+  return [...sig.slice(0, 10)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** A reader who isn't a member may see a hidden league's page and events (a GET): its code or its view key asked
+ *  (q: the request's URLSearchParams). */
+export async function keyOpens(env, l, q) {
+  if (!l || !l.code) return false;
+  if (normCode(q.get('code')) === l.code) return true;
+  const v = String(q.get('view') || '').trim().toLowerCase();
+  return /^[0-9a-f]{20}$/.test(v) && v === await viewKey(env, l);
+}
+
 export const text = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 
 // ------------------------------------------------------------------ what an event can be made of

@@ -5,6 +5,7 @@
 // node --test test/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
 import worker from '../src/index.js';
 import { csv, fmtMs } from '../src/publicapi.js';
 import { fakeD1, sid } from './faked1.mjs';
@@ -194,6 +195,49 @@ test('#107: a hidden championship: its embeds and the API with its code; nothing
   assert.equal(st.status, 200);
   assert.ok(st.body.seasons[0].drivers.length >= 2);
   assert.equal((await get(env, '/api/v1/championships/champ001/standings?code=WRONG123')).status, 404);
+});
+
+test('#107: a hidden championship\'s embeds carry its view key, not its invite: it reads, nobody joins with it', async () => {
+  const { env, db, done } = seed();
+  Object.assign(env, { ADMIN_KEY: 'k'.repeat(32) });
+  db.prepare("UPDATE leagues SET unlisted = 1 WHERE id = 'champ001'").run();
+  const tok = (i) => createHash('sha256').update(`tok-${i}`).digest('hex');
+  db.prepare('INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)').run(sid(4), 'Dan');
+  for (const i of [1, 2, 4]) {
+    db.prepare('INSERT INTO sessions (token_hash, steam_id, created) VALUES (?, ?, 0)').run(createHash('sha256').update(tok(i)).digest('hex'), sid(i));
+  }
+  const as = (i) => ({ headers: { Authorization: `Bearer ${tok(i)}` } });
+  // its owner gets the key (and its code), a member who doesn't run it neither
+  const own = await get(env, '/api/leagues/champ001', as(1));
+  assert.equal(own.status, 200);
+  assert.match(own.body.view, /^[0-9a-f]{20}$/);
+  assert.equal(own.body.code, 'CHAM-PAAA');
+  const view = own.body.view;
+  const mem = await get(env, '/api/leagues/champ001', as(2));
+  assert.equal(mem.body.view, undefined);
+  assert.equal(mem.body.code, undefined);
+  // with it: the championship, its standings, an event, its live timing; a wrong one or none: nothing
+  for (const p of ['/api/v1/championships/champ001', '/api/v1/championships/champ001/standings', `/api/v1/events/${done}`,
+    `/api/v1/events/${done}/live`, '/api/leagues/champ001', `/api/events/${done}`]) {
+    assert.equal((await get(env, `${p}?view=${view}`)).status, 200, p);
+    assert.equal((await get(env, `${p}?view=${view.toUpperCase()}`)).status, 200, p);
+    assert.equal((await get(env, `${p}?view=${'0'.repeat(20)}`)).status, 404, p);
+    assert.equal((await get(env, p)).status, 404, p);
+  }
+  const st = await get(env, `/api/v1/championships/champ001/standings?view=${view}&format=csv`);
+  assert.equal(st.status, 200);
+  assert.match(st.body, /Ann/);
+  // the embed page passes it on
+  const page = await get(env, `/embed/championship/champ001?view=${view}`);
+  assert.ok(page.body.includes(`"view":"${view}"`));
+  // nobody joins with it: joining takes the code
+  const join = (code) => get(env, '/api/leagues/join', { method: 'POST', headers: { ...as(4).headers, 'Content-Type': 'application/json' },
+    body: JSON.stringify({ code }) });
+  assert.equal((await join(view)).status, 404);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM league_members WHERE league_id = 'champ001' AND steam_id = ?").get(sid(4)).n, 0);
+  // a new code (the invite given out again): a new key, the old one reads no more
+  db.prepare("UPDATE leagues SET code = 'NEWCODE2' WHERE id = 'champ001'").run();
+  assert.equal((await get(env, `/api/v1/championships/champ001?view=${view}`)).status, 404);
 });
 
 test('a stage\'s road by the game\'s stage id, when the name is the game\'s in another language', async () => {

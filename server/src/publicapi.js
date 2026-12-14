@@ -2,7 +2,8 @@
 // (a championship's organizers above all: its results and standings on its own site). Read-only, no key, no sign-in:
 // it shows exactly what the website shows anyone (21 Nov 2026, the user's call: a private championship is readable by
 // whoever has its link, as on the website; a private rally's results need its invite code, ?code=, as a driver does;
-// a hidden event keeps what it hides until it closes, whoever asks).
+// a hidden event keeps what it hides until it closes, whoever asks). A hidden championship (0058) is read with its view
+// key, ?view= (its organizer's embed code carries it; its code works too, but lets whoever reads it join: #107).
 //
 // Its answers are its own, kept stable (v1), whatever the website's and the app's endpoints become: each one is made by
 // asking those endpoints in-process as an anonymous visitor (`call`), then reshaped here. So what is hidden, locked or
@@ -12,11 +13,11 @@
 //
 //   GET /api/v1                                         what there is (this list)
 //   GET /api/v1/championships                           every championship
-//   GET /api/v1/championships/<id>[?code=]              one: its members, events, seasons
-//   GET /api/v1/championships/<id>/standings[?season=&code=]  its season tables: drivers, each class and division, teams   (csv)
-//   GET /api/v1/events/<id>[?code=]                     an event: its itinerary and full results                    (csv)
-//   GET /api/v1/events/<id>/live[?code=]                who is on its stages now: stage, progress, time, position
-//   GET /api/v1/events/<id>/map[?code=]                 its stages' routes (the live map's lines, the game's x/z)
+//   GET /api/v1/championships/<id>[?view=]              one: its members, events, seasons
+//   GET /api/v1/championships/<id>/standings[?season=&view=]  its season tables: drivers, each class and division, teams   (csv)
+//   GET /api/v1/events/<id>[?code=|view=]               an event: its itinerary and full results                    (csv)
+//   GET /api/v1/events/<id>/live[?code=|view=]          who is on its stages now: stage, progress, time, position
+//   GET /api/v1/events/<id>/map[?code=|view=]           its stages' routes (the live map's lines, the game's x/z)
 //   GET /api/v1/cups/<id>                               a cup: entrants, bracket, results
 //   GET /api/v1/dailies[?date=]                         a day's dailies
 //   GET /api/v1/dailies/<date>/<slot>                   a daily's results                                           (csv)
@@ -186,7 +187,9 @@ export async function publicApi(req, env, ctx, url, path, call) {
 
 async function v1(env, url, p, call, site) {
   const q = url.searchParams, asCsv = q.get('format') === 'csv';
-  const code = q.get('code') ? `?code=${encodeURIComponent(q.get('code'))}` : '';
+  // (a private rally's code, a hidden championship's code or view key, #107: passed on as the reader asked them)
+  const keys = ['code', 'view'].filter((k) => q.get(k)).map((k) => `${k}=${encodeURIComponent(q.get(k))}`);
+  const code = keys.length ? `?${keys.join('&')}` : '';
   let m;
 
   if (p === '/') return out(INDEX(site), TTL.list);
@@ -348,7 +351,9 @@ async function v1(env, url, p, call, site) {
 const INDEX = (site) => ({
   name: 'ACR Daily public API', version: API_VERSION, docs: `${site}/developers`,
   notes: ['Read-only, no key. Every origin may read it (CORS).', 'Times are in milliseconds; ?format=csv on the tables.',
-    'A private rally\'s results need its invite code: ?code=XXXX-XXXX.', 'A hidden event keeps what it hides until it closes.'],
+    'A private rally\'s results need its invite code: ?code=XXXX-XXXX.',
+    'A hidden championship and its events need its view key: ?view=, in its organizer\'s embed code.',
+    'A hidden event keeps what it hides until it closes.'],
   endpoints: ['/api/v1/championships', '/api/v1/championships/{id}', '/api/v1/championships/{id}/standings?season={id}',
     '/api/v1/events/{id}', '/api/v1/events/{id}/live', '/api/v1/events/{id}/map', '/api/v1/cups/{id}', '/api/v1/dailies?date={YYYY-MM-DD}',
     '/api/v1/dailies/{date}/{slot}', '/api/v1/dailies/{date}/{slot}/live', '/api/v1/timetrials?week={Monday}',

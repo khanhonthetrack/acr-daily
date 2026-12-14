@@ -98,6 +98,7 @@ const ok = 'sha256=' + crypto.createHmac('sha256', KEY).update(rawBody).digest('
 
   <h2>${esc(t('What it shows'))}</h2>
   <p class="note">${t("Exactly what the website shows anyone. A private rally's results need its invite code: {0} (on the event, its live timing and its map, and on its embeds). An event that hides its weather, stages or times keeps them hidden until it closes, for everyone.", code('?code=XXXX-XXXX'))}</p>
+  <p class="note">${t("A hidden championship and its events need its view key: {0}. Its organizers find it in the embed code on its page. It only reads: nobody can join with it.", code('?view=…'))}</p>
 
   <h2>${esc(t('Fair use'))}</h2>
   <p class="note">${t('Answers are kept for a few seconds (live timing) to a few minutes (results and tables), so asking more often only gets the same answer. Ask live timing every {0} at most. The {1} answers keep their fields: new ones may come, none go. Questions or ideas: {2}.',

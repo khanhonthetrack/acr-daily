@@ -695,6 +695,7 @@ export function leaguePage(id, env, meta = {}) {
   // ---- on the organizers' own site (src/embeds.js, src/publicapi.js): an embed's code to copy, and the same as data
   function embedBox(c,l){add(c,el('h3',null,${tq('On your own site')}));
     add(c,el('p','note',${tq("Put the standings, an event's results or its live timing on your own page: copy the code into it. It keeps itself up to date.")}));
+    if(l.hidden)add(c,el('p','note',${tq("This championship is hidden: the code carries a key that shows its standings and results to whoever sees your page. Nobody can join with it.")}));
     var f=el('div','row'),what=el('select'),pick=el('select'),th=el('select');
     [['standings',${tq('Standings')}],['results',${tq('Results')}],['live',${tq('Live timing')}]].forEach(function(x){var o=el('option',null,x[1]);o.value=x[0];what.appendChild(o)});
     [['dark',${tq('Dark')}],['light',${tq('Light')}]].forEach(function(x){var o=el('option',null,x[1]);o.value=x[0];th.appendChild(o)});
@@ -709,9 +710,9 @@ export function leaguePage(id, env, meta = {}) {
     function show(){var site=location.origin,p,api;
       if(what.value==='standings'){p='/embed/championship/'+id+(pick.value?'?season='+pick.value:'');api='/api/v1/championships/'+id+'/standings'+(pick.value?'?season='+pick.value:'')}
       else{if(!pick.value){code.value='';data.textContent='';return}p='/embed/event/'+pick.value+(what.value==='live'?'/live':'');api='/api/v1/events/'+pick.value+(what.value==='live'?'/live':'')}
-      // a hidden or private one's code in it (its staff see it): without, the embed is an anonymous visitor, who gets
-      // nothing of a hidden championship (#107, 11 Dec 2026)
-      if(l.code&&!l.public){var cq='code='+encodeURIComponent(l.code);p+=(p.indexOf('?')<0?'?':'&')+cq;api+=(api.indexOf('?')<0?'?':'&')+cq}
+      // a hidden one's view key in it (its staff get it): without, the embed is an anonymous visitor, who gets nothing of
+      // a hidden championship; not its code, which would let whoever reads the organizer's page join (#107, 14 Dec 2026)
+      if(l.view){var cq='view='+encodeURIComponent(l.view);p+=(p.indexOf('?')<0?'?':'&')+cq;api+=(api.indexOf('?')<0?'?':'&')+cq}
       if(th.value==='light')p+=(p.indexOf('?')<0?'?':'&')+'theme=light';
       code.value='<iframe src="'+site+p+'" width="100%" height="'+(what.value==='live'?640:560)+'" style="border:0;max-width:100%" loading="lazy" title="ACR Daily"></iframe>';
       data.innerHTML='';add(data,document.createTextNode(${tq('As data:')}+' '));var j=el('a',null,'JSON');j.href=api;j.target='_blank';add(data,j);
