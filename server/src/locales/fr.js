@@ -2146,7 +2146,6 @@ export default {
  "The draw is made at the start ({0}), seeded at random. Round 1 closes {1}, then one round every {2}.": "Le tirage se fait au début ({0}), têtes de série au hasard. Le tour 1 ferme {1}, puis un tour tous les {2}.",
  "On your own site": "Sur ton propre site",
  "Put the standings, an event's results or its live timing on your own page: copy the code into it. It keeps itself up to date.": "Mets le classement, les résultats d'un événement ou son chrono en direct sur ta propre page : copie le code dedans. Il se met à jour tout seul.",
- "This championship is hidden, so its invite code is in this code and its links. Anyone who reads your page can find it and join.": "Ce championnat est caché, donc son code d'invitation est dans ce code et ses liens. Quiconque lit ta page peut le trouver et le rejoindre.",
  "Results": "Résultats",
  "Live timing": "Chrono en direct",
  "Dark": "Sombre",

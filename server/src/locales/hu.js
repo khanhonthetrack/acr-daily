@@ -2118,7 +2118,6 @@ export default {
  "The draw is made at the start ({0}), seeded at random. Round 1 closes {1}, then one round every {2}.": "A sorsolás a kezdéskor lesz ({0}), véletlenszerű kiemeléssel. Az 1. forduló zárása: {1}, aztán további fordulók, mindegyik {2} hosszú.",
  "On your own site": "A saját oldaladon",
  "Put the standings, an event's results or its live timing on your own page: copy the code into it. It keeps itself up to date.": "Tedd ki az állást, egy esemény eredményeit vagy élő időmérését a saját oldaladra: másold be a kódot. Magától frissül.",
- "This championship is hidden, so its invite code is in this code and its links. Anyone who reads your page can find it and join.": "Ez a bajnokság rejtett, ezért a meghívókódja benne van ebben a kódban és a linkjeiben. Bárki, aki olvassa az oldaladat, megtalálhatja és csatlakozhat.",
  "Results": "Eredmények",
  "Live timing": "Élő időmérés",
  "Dark": "Sötét",
