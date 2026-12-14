@@ -53,6 +53,27 @@ Career money is its own currency. It's never ACR Daily credits, and it can't be 
 - **The auction house:** sell and bid on used cars, with their damage and their history (wins, ex-works). You can also rent at 10% of the price per rally.
 - **Any car can be bought**, as a collection. Only your championship's class races in championship rallies.
 
+## Service Park and repairs
+
+Your car keeps its damage from stage to stage and from rally to rally. You can only fix it in two places.
+
+**At a Service Park, during a rally.** You buy the game's repair time by the minute:
+
+| Tier | Privateer | Semi-pro crew | Works crew |
+|---|---|---|---|
+| Rookie | €50/min | €38/min | €25/min |
+| Club | €100/min | €75/min | €50/min |
+| National | €200/min | €150/min | €100/min |
+| Continental | €400/min | €300/min | €200/min |
+| World | €800/min | €600/min | €400/min |
+
+- The repair screen's **available time** is whichever is smallest: the park's normal time, 60 minutes, or what your money can buy. Repairs that don't fit disappear from the list.
+- You pay when you leave the park, only for the minutes you used. A team that backs you pays first.
+- **Every park on your route counts separately:** 2 for Rookie, up to 6 for World. A superrally rejoin gets its own park too.
+- **No repairs on the go.** Between parks you drive with whatever damage you have.
+
+**In the garage, between rallies.** You put any part back to new, paying for each point of the part's life restored (the engine costs most, then the gearbox). Crews give a discount, and insurance covers most of a big bill. Skip it and the car starts the next rally damaged.
+
 ## Off weeks: historic events
 
 No points, just money and reputation. All are driven in **your tier's historic class**: H3, H2, H1, Group B or Group S, in a historic car you own or rent.
@@ -78,5 +99,6 @@ No licence is needed to race. Instead, every licence test medal you win during y
 2. **Top 5 up, bottom 10 down per group.** Too much movement, or too little?
 3. **Not driving means relegation.** Too harsh for people who miss a season?
 4. **Historic cars only in the off weeks.** Would you rather have a historic championship?
-5. **The calendar:** 5 events in 12 weeks, best 4 counting, two weeks per rally. Is that enough time?
-6. Anything missing, or anything that feels too complicated?
+5. **Repair prices.** Is a minute at the Service Park too cheap or too expensive compared with what you earn?
+6. **The calendar:** 5 events in 12 weeks, best 4 counting, two weeks per rally. Is that enough time?
+7. Anything missing, or anything that feels too complicated?
