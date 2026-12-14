@@ -43,8 +43,8 @@ Career money is its own currency. It's never ACR Daily credits, and it can't be 
 - **Costs:** entry fee, Service Park repairs by the minute, garage repairs between rallies, recovery after a retirement, optional crew and insurance.
 - **Income:** start money for finishing, prize money, your backer, sponsors, team deals, weekly side jobs, licence medals.
 - **Scale:** everything scales with the tier. World prices and prizes are 16× Rookie's.
-- **New cars** come in numbered runs each season (only 8 WRCs a season). Once a run is gone, it's gone until next season.
-- **Auction house:** sell and bid on used cars, with their damage and history (wins, ex-works). Or rent at 10% of the price per rally.
+- **New cars** come in numbered runs each season (only 8 WRCs a season). Once a run is gone, it's gone until next season. The showroom also **rents**: 10% of the price for each rally you start in it.
+- **Auction house:** sell and bid on used cars, with their damage and history (wins, ex-works).
 - **Any car can be bought** as a collection. Only your championship's class races in championship rallies.
 
 ## 🔧 Service Park and repairs
