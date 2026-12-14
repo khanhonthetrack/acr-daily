@@ -846,6 +846,27 @@ test('the season\'s end in the pyramid: the tier\'s up and down shared out by gr
   assert.equal(await endSeason(env, 0, end + 5 * H), false, 'once');
 });
 
+test('a rented car goes back only with its repairs paid', async () => {
+  const { env, db } = setup();
+  await ok(career(env, ANN, '/api/career/start', {}));
+  let o = await ok(career(env, ANN, '/api/career/car/rent', { car: 'Peugeot208Rally4' }));
+  const car = o.cars[0];
+  assert.equal(car.source, 'rent');
+  db.prepare('UPDATE career_cars SET condition = ? WHERE id = ?').run(JSON.stringify({ Engine: 0 }), car.id);   // (a 2,400 bill)
+  // no money for the repairs: it stays
+  db.prepare("INSERT INTO career_ledger (steam_id, season, kind, amount, created) VALUES (?, 0, 'adjust', ?, 0)").run(ANN, -CAREER.startMoney - 5000);
+  const r = await career(env, ANN, '/api/career/car/return', { id: car.id });
+  assert.equal(r.status, 402);
+  assert.match(r.body.error, /repair it before it goes back: its damage is €2,400/);
+  assert.equal(db.prepare('SELECT gone FROM career_cars WHERE id = ?').get(car.id).gone, null);
+  // with the money: paid, and back
+  db.prepare("INSERT INTO career_ledger (steam_id, season, kind, amount, created) VALUES (?, 0, 'adjust', 10000, 0)").run(ANN);
+  const before = money(db, ANN);
+  o = await ok(career(env, ANN, '/api/career/car/return', { id: car.id }));
+  assert.equal(o.cars.length, 0);
+  assert.equal(money(db, ANN), before - 2400);
+});
+
 test('empty seats: filled from the top down by the best of the tier below who stayed, each group\'s P1 first', () => {
   const { env } = setup();
   // World 28 (two seats empty), Continental two groups (their P1s, P2s... stayed), National one more

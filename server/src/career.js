@@ -1343,6 +1343,11 @@ export async function careerApi(req, env, path, url, me, sameOrigin, now, { json
     if (act === 'return') {
       if (car.source !== 'rent') return err('only a rented car goes back (a works car: release the team\'s contract)', 409);
       const g = await garageStmts(env, d, car, null, now, 'return');
+      // (its repairs paid before it goes back, the user, 14 Dec 2026: no money for them, it stays, its rent still due)
+      const money = await moneyOf(env, sid, tier);
+      if (g.q.total && money.spendable < g.q.total) {
+        return err(`repair it before it goes back: its damage is ${eur(g.q.total)}, you have ${eur(Math.max(0, money.spendable))} to spend`, 402);
+      }
       await env.DB.batch([...g.stmts,
         env.DB.prepare('UPDATE career_cars SET gone = ? WHERE id = ?').bind(now, car.id),
         env.DB.prepare('UPDATE career_drivers SET car_id = NULL WHERE steam_id = ? AND car_id = ?').bind(sid, car.id),

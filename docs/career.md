@@ -230,7 +230,7 @@ Continental ×8, World ×16 (the *M* below).
 | Recovery | €500 × M for a DNF (the truck that fetches the car). |
 | Crew | **Privateer** (nothing, full prices), **Semi-pro** (€500 × M a rally: service ×0.75, garage −15 %), **Works crew** (€1,200 × M a rally: service ×0.5, garage −30 %). |
 | Insurance | €450 × M a rally: 75 % of every garage bill above €150 × M paid by the insurer. |
-| Cars | Bought new at the dealer, won at the auction house, or rented (10 % of the price each rally started). |
+| Cars | Bought new at the dealer, won at the auction house, or rented (10 % of the price each rally started; given back only once its repairs are paid: the user, 14 Dec 2026, refused with 402 without the money). |
 
 Money below zero is an overdraft, down to −€6,000 × M, with 4 % of it charged every week. Under that, no new entry
 until there is money again: the jobs and the licences always pay, and a car can be sold.
