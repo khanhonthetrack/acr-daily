@@ -9,7 +9,7 @@ A season-long rally career inside ACR Daily: championships, promotion and relega
 - **13 weeks**, the first starting **Tuesday 5 January 2027**. Four seasons a year: Winter, Spring, Summer, Autumn.
 - **5 championship events**:
   - rallies in weeks 1–2, 4–5, 7–8 and 10–11 (each open two weeks)
-  - a one-day **Season Finale** in week 12 (double prize money, 1.5× points)
+  - the **Season Finale** in week 12, open the whole week, on a shorter route (8 stages, one in-game day; double prize money, 1.5× points)
 - **Your best 4 of the 5 count.**
 - **Weeks 3, 6 and 9** are off weeks with side events (below). Week 13 is the off-season: new cars on sale, team offers, sponsor pitches.
 - **One route for everyone.** Each rally is a 20-stage, 3-day route, and every tier drives the start of it: Rookie 8 stages, Club 12, National 16, Continental 18, World all 20.

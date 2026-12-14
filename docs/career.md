@@ -14,7 +14,7 @@ it opens soon (the API answers 404) and LICENCES stays open.
 
 **ROAD TO PRO** (the user, 14 Dec 2026, branch `road-to-pro`; the design canvas:
 https://claude.ai/artifact/5HyCQPA9uRwTRa4VMDKMdS): seasons of 13 weeks from Tuesday 5 January 2027 (twelve of racing,
-the off-season the thirteenth), five events a season of which the best four count, a one-day Season Finale, a pyramid of
+the off-season the thirteenth), five events a season of which the best four count, a Season Finale open all of week 12 on a shorter route, a pyramid of
 groups of 30 (one championship a tier), a backer for everyone and the brands' seats fought for in a sponsor market, multiple-choice interviews
 that shape an image the sponsors look at, a calendar for Google Calendar and Outlook, an HQ of tiles in the app. No
 sanctioned events (the user: "Skip sanctioned events, dont introduce them"). Migration 0082 (`server/src/careermarket.js`,
@@ -127,7 +127,7 @@ everyone drives, some drive more.
 | World | SS1-SS20 | all three days |
 
 **The Season Finale** (the user: "last week is a special week event to get money as usual, and the
-delegation/relegation happens"): one day, a loop of 4 roads driven twice (8 stages: an event's most in a day), a Service
+delegation/relegation happens"): open the whole of week 12, on a one-day route (one in-game day), a loop of 4 roads driven twice (8 stages: an event's most in a day), a Service
 Park before each pass; Rookie drives the first loop (4), Club 6, National and up all 8. Entry ×1.5, prize money ×2,
 points ×1.5 (38-27-23-18-15-12-9-6-3-2, the Power Stage 8-6-5-3-2).
 
