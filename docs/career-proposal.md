@@ -1,4 +1,4 @@
-# ACR Daily Career: Road to Pro (proposal)
+# ACR Daily Career: Road to Pro
 
 A season-long rally career inside ACR Daily: championships, promotion and relegation, and your own money and cars to manage between rallies. Five tiers, from Rookie to World.
 
@@ -95,3 +95,7 @@ No points, just money and reputation. All are driven in **your tier's historic c
 ## Licences
 
 No licence is needed to race. Instead, every licence test medal you win during your career pays once (bronze €150, silver €300, gold €550, more for higher licences), plus a bonus for a full licence.
+
+---
+
+We would appreciate any feedback: what you like, what you would change, and anything we missed.

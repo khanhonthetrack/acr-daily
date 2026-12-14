@@ -83,3 +83,5 @@ Events: **Test Day** (3 stages on the next rally's roads) · **Fan Show** (2 sho
 
 ## 🎓 Licences
 No licence is needed to race. Every licence test medal you win during your career pays once (bronze €150, silver €300, gold €550, more for higher licences), plus a bonus for a full licence.
+
+**We would appreciate any feedback**: what you like, what you would change, and anything we missed. 👇
