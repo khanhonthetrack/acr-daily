@@ -11,12 +11,15 @@ _profile_did): their questions are asked in the game by ig. Choosing a picture f
 import datetime as dt
 import hashlib
 import os
+import time
 
-from . import avatars, i18n, settings, tmtext
+from . import avatars, i18n, photos, settings, tmtext
 from .i18n import _, n_
-from .ingamekit import (ACC, BAD, FG2, GOOD, LINE, LINE2, MUTED, PAGE_W, PANEL, PANEL2, PICS_DIR, SOFT, WHITE, box, col,
-                        edit, empty, img, kicker, link, primary, quiet, row, size, sp, stack, tab_id, tabs, txt)
-from .profileui import CAL_APPS, CAL_HOW, KINDS, LOCKED, PARTS, TIERS, cal_line, career, result_line, unlocked_text
+from .ingamekit import (ACC, BAD, FG2, GOOD, LINE, LINE2, MUTED, PAGE_W, PANEL, PANEL2, PICS_DIR, SOFT, WHITE, box, btn,
+                        col, edit, empty, img, kicker, link, picture, primary, quiet, row, size, sp, stack, tab_id, tabs,
+                        txt)
+from .profileui import (CAL_APPS, CAL_COLOUR, CAL_HOW, CAL_KINDS, CAL_PART, KINDS, LOCKED, PARTS, TIERS, cal_line,
+                        cal_status, career, result_line, unlocked_text)
 
 TAB = 'profile'
 GAP = 28
@@ -315,7 +318,62 @@ def last_dailies(d):
 
 # ---- CALENDAR (server src/calendar.js): every event I'm in, as a calendar Google Calendar, Outlook, Apple Calendar...
 # subscribe to and keep up to date (the user, 14 Dec 2026: "a personal calendar directly synced"); the next ones listed
-CAL_SHOWN = 10
+CAL_SHOWN = 9
+# each kind on a tag in its part's colour (profileui.CAL_COLOUR), and the photo of its part when its rally has none of its
+# own (the in-game review, 14 Dec 2026: the kinds in plain words were hard to tell apart; half the page was empty)
+CAL_PHOTO = {'league': 'leagues', 'event': 'leagues', 'h2h': 'h2h', 'cup': 'cups', 'live': 'monte-carlo', 'community': 'community'}
+NEXT_H = 300
+
+
+def cal_colour(e):
+    return CAL_COLOUR.get(e.get('kind'), WHITE)
+
+
+def cal_tag(e, sz=13):
+    """An event's kind on a tag in its part's colour: CHAMPIONSHIP, 1V1, CUP ROUND..."""
+    return box(txt(CAL_KINDS.get(e.get('kind'), '').upper(), sz, 'bold', cal_colour(e), sp=80), bg=PANEL2, ol=cal_colour(e),
+               p=[8, 1, 8, 1], r=2, va='c')
+
+
+def cal_photo(e):
+    """Its rally's photo when the app has one ('Monte Carlo' -> monte-carlo), else its part's."""
+    key = str(e.get('where') or '').strip().lower().replace(' ', '-')
+    try:
+        if key and key in photos.meta():
+            return key
+    except Exception:
+        pass
+    return CAL_PHOTO.get(CAL_PART.get(e.get('kind')), 'leagues')
+
+
+def cal_status_node(e, now, sz=16, **o):
+    words, live = cal_status(e, now)
+    if live:
+        return box(txt(words.upper(), sz - 2, 'bold', '0A0A0B', sp=60), bg=GOOD, p=[10, 2, 10, 2], r=2, **o)
+    return txt(words, sz, 'semi', SOFT, **o)
+
+
+def next_card(e, now, w):
+    """The next event (or one open now) big, on its rally's photo: its kind and where it stands, its name, what and when;
+    a click opens its page."""
+    words = col(row(cal_tag(e, 14), sp(10), cal_status_node(e, now, 17, va='c'), sp(fill=1), va='c'),
+                sp(h=1, fill=1),
+                kicker(_('Next up'), fg=SOFT),
+                txt(e.get('title') or '', 36, 'bold', WHITE, sh=True, wrap=True, pad=[0, 2, 0, 0]),
+                txt(cal_line(e, kind=False), 18, 'medium', SOFT, wrap=True, sh=True, pad=[0, 4, 0, 0]),
+                pad=[24, 20, 24, 20], al='f', va='f')
+    face = stack(img(picture(cal_photo(e), w - 6, NEXT_H), w - 6, NEXT_H), words)
+    return btn(tab_id(TAB, 'calev', 0), c=face, bg=PANEL, hov=ACC, p=[3, 3, 3, 3])
+
+
+def cal_row(i, e, now, first):
+    """One event of the list: its name (to its page), its kind's tag with what and when under it; where it stands on the right."""
+    return col(None if first else size(box(None, bg=LINE), h=1, pad=[0, 0, 0, 12]),
+               row(col(link(tab_id(TAB, 'calev', i), (e.get('title') or '') + '  ›', sz=19, f='bold', fg=WHITE),
+                       row(cal_tag(e), sp(10), txt(cal_line(e, kind=False), 15, 'medium', MUTED, wrap=True, fill=1, va='c'),
+                           pad=[0, 4, 0, 0]), fill=1),
+                   sp(16), cal_status_node(e, now, 15, va='t', pad=[0, 2, 0, 0])),
+               pad=[0, 0 if first else 12, 0, 0])
 
 
 def part_calendar(ig, d):
@@ -324,6 +382,8 @@ def part_calendar(ig, d):
     c = a.calendar_data
     if c is None:
         return empty(a.profile_msg or _('Loading your calendar…'))
+    now = time.time() * 1000
+    evs = c.get('events') or []
     bw = (HALF - 44 - 12) // 2
     apps = [size((primary if i == 0 else quiet)(tab_id(TAB, 'cal', key), label, sz=17, p=[12, 8, 12, 8], al='f'), w=bw,
                  pad=[0 if i % 2 == 0 else 12, 0, 0, 0]) for i, (key, label) in enumerate(CAL_APPS)]
@@ -332,17 +392,21 @@ def part_calendar(ig, d):
                quiet(tab_id(TAB, 'cal', 'download'), _('DOWNLOAD .ICS'), sz=16, p=[14, 6, 14, 6], pad=[10, 0, 0, 0]),
                quiet(tab_id(TAB, 'calnew'), _('NEW LINK'), sz=16, p=[14, 6, 14, 6], pad=[10, 0, 0, 0]), pad=[0, 12, 0, 0])
     said = txt(m.get('calmsg'), 16, 'medium', GOOD, wrap=True, pad=[0, 10, 0, 0]) if m.get('calmsg') else None
-    left = panel(_('Your calendar'), note(CAL_HOW[0]), grid, more, said, note(CAL_HOW[1], pad=[0, 16, 0, 0]),
-                 note(CAL_HOW[2], pad=[0, 8, 0, 0]))
-    evs = c.get('events') or []
-    lines = [col(link(tab_id(TAB, 'calev', i), (e.get('title') or '') + '  ›', sz=19, f='bold', fg=WHITE),
-                 txt(cal_line(e), 15, 'medium', MUTED, wrap=True), pad=[0, 0 if i == 0 else 12, 0, 0])
-             for i, e in enumerate(evs[:CAL_SHOWN])]
-    if len(evs) > CAL_SHOWN:
+    sync = panel(_('Your calendar'), note(CAL_HOW[0]), grid, more, said, note(CAL_HOW[1], pad=[0, 16, 0, 0]),
+                 note(CAL_HOW[2], pad=[0, 8, 0, 0]), **({'pad': [0, 16, 0, 0]} if evs else {}))
+    left = col(next_card(evs[0], now, HALF) if evs else None, sync)
+    rest = evs[1:1 + CAL_SHOWN]
+    lines = [cal_row(i + 1, e, now, i == 0) for i, e in enumerate(rest)]
+    if len(evs) > 1 + CAL_SHOWN:
+        more_n = len(evs) - 1 - CAL_SHOWN
         lines.append(note(n_('And %d more: all of them in your calendar.', 'And %d more: all of them in your calendar.',
-                             len(evs) - CAL_SHOWN) % (len(evs) - CAL_SHOWN), pad=[0, 12, 0, 0]))
-    right = panel(_('Coming up'), *(lines or [note(_('Nothing coming yet. Enter a championship, a rally, a cup or a live '
-                                                     'rally: it shows here and in your calendar.'))]))
+                             more_n) % more_n, pad=[0, 14, 0, 0]))
+    if not evs:
+        lines = [note(_('Nothing coming yet. Enter a championship, a rally, a cup or a live rally: it shows here and in your '
+                        'calendar.'))]
+    elif not rest:
+        lines = [note(_('Nothing else coming yet.'))]
+    right = panel(_('Then') if evs else _('Coming up'), *lines)
     return row(size(left, w=HALF), sp(GAP), size(right, w=HALF))
 
 

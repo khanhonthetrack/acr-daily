@@ -64,6 +64,17 @@ class Words(unittest.TestCase):
         self.assertIn(' to ', profileui.cal_when(e[0]))              # (a week: from - to)
         self.assertRegex(profileui.cal_when(e[1]), r' \d\d:\d\d – \d\d:\d\d$')   # (a session: its hours)
         self.assertEqual(profileui.cal_line(e[1]).split('  ·  ')[0], 'Live rally')
+        self.assertTrue(profileui.cal_line(e[0], kind=False).startswith('Alsace  ·  '))
+
+    def test_where_an_event_stands_and_its_day(self):
+        e = {'start': 1_000_000_000_000, 'end': 1_000_000_000_000 + 7 * 86400000}
+        self.assertEqual(profileui.cal_status(e, e['start'] - 2 * 3600000 - 5 * 60000), ('in 2 h 5 min', False))
+        self.assertEqual(profileui.cal_status(e, e['start'] - 3 * 86400000), ('in 3 days', False))
+        self.assertEqual(profileui.cal_status(e, e['start'] - 10 * 60000), ('in 10 min', False))
+        self.assertEqual(profileui.cal_status(e, e['end'] - 3600000), ('Open now  ·  1 h 0 min left', True))
+        import datetime as dt
+        when = profileui._day(dt.datetime(2027, 1, 6, 7, 5))
+        self.assertTrue(when.endswith(' 6 Jan 07:05'), when)        # (no 0 before a day; the time keeps its own)
 
     def test_the_career_numbers_and_a_result(self):
         self.assertEqual(profileui.career(page()['stats'])[:5], [('DAILIES', '12'), ('FINISHES', '11'), ('WINS', '2'), ('PODIUMS', '5'),
@@ -178,7 +189,10 @@ class DriverPage(Harness):
         for x in ('GOOGLE CALENDAR', 'OUTLOOK.COM', 'OUTLOOK (WORK OR SCHOOL)', 'APPLE CALENDAR', 'COPY THE LINK', 'DOWNLOAD .ICS',
                   'NEW LINK', 'Rally Alsace · Club Championship  ›', 'Rally2 · live rally  ›'):
             self.assertIn(x, said)
-        self.assertTrue(any(t.startswith('Championship  ·  Alsace  ·  Rally4  ·  ') for t in said))
+        self.assertTrue(any(t.startswith('Alsace  ·  Rally4  ·  ') for t in said))
+        for x in ('CHAMPIONSHIP', 'LIVE RALLY'):                # (each kind on its own, in its part's colour)
+            self.assertIn(x, said)
+        self.assertTrue(any(t.startswith('in ') or t.startswith('OPEN NOW') for t in said))   # (where each stands now)
         with mock.patch('acr_daily.profileui.webbrowser.open') as wb:
             click(find(a.profile_box, 'GOOGLE CALENDAR'))
             click(find(a.profile_box, 'APPLE CALENDAR'))

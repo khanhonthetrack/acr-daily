@@ -83,6 +83,7 @@ td.drv a{text-decoration:none}td.drv a:hover{text-decoration:underline}
 .callist{margin-top:14px;border-top:1px solid var(--line)}
 .callist .item .t{font-size:18px;text-transform:none}
 .callist .badge.now{color:var(--good);border-color:var(--good)}
+.callist .s .badge{margin-right:6px;vertical-align:1px}
 .calhow{margin:14px 0 0;padding-left:18px;color:var(--fg2);font-size:13.5px;line-height:1.5;max-width:760px}
 @media (max-width:760px){.dhead{gap:14px}.bigav{width:64px;height:64px}}
 </style>`;
@@ -303,6 +304,8 @@ export function driverPage(sid, env, meta = {}) {
   // to (the user, 14 Dec 2026: "a personal calendar directly synced"); the next ones listed here
   var CALK={league:${tq('Championship')},event:${tq('Rally')},h2h:${tq('1V1')},cup:${tq('Cup match')},th2h:${tq('Team 1V1')},tcup:${tq('Team cup match')},
     live:${tq('Live rally')},custom:${tq('CUSTOM event')},cupround:${tq('Cup round')},tcupround:${tq('Team cup round')}};
+  // each kind in its part's colour, as the app's tags (client ingamekit.COLOUR)
+  var CALC={league:'#5BA8FF',event:'#FF7AC6',h2h:'#FF9F43',th2h:'#FF9F43',cup:'#FFD60A',tcup:'#FFD60A',cupround:'#FFD60A',tcupround:'#FFD60A',live:'#FF4655',custom:'#30D158'};
   var CALALL=false;
   function calendar(){var box=$('cal');box.innerHTML='';var card=el('div','card editcard');card.id='calendar';box.appendChild(card);
     add(card,el('h3',null,${tq('Your calendar')}),el('p','note',${tq('Every event you are in, in your own calendar: championship rounds, rallies, 1V1s, cups, live rallies and CUSTOM events. Subscribe once: it keeps itself up to date as you enter events and as their times change.')}));
@@ -330,7 +333,8 @@ export function driverPage(sid, env, meta = {}) {
   function calList(b,L){b.innerHTML='';var now=Date.now();
     if(!L.length){var l=el('a',null,${tq('rallies page')});l.href='/rallies';b.appendChild(add(el('div','empty'),FN(${tq('Nothing coming yet. Enter a championship, a rally, a cup or a live rally: it shows here and in your calendar. Find one on the {0}.')},l)));return}
     (CALALL?L:L.slice(0,8)).forEach(function(e){var a=el('a','item');a.href=e.url;var g=el('div','grow');
-      add(g,el('div','t',e.title),el('div','s',[CALK[e.kind]||'',e.where,e.car,calWhen(e)].filter(Boolean).join(' · ')));
+      var kb=el('span','badge',CALK[e.kind]||'');if(CALC[e.kind]){kb.style.color=CALC[e.kind];kb.style.borderColor=CALC[e.kind]}
+      add(g,el('div','t',e.title),add(el('div','s'),kb,' ',[e.where,e.car,calWhen(e)].filter(Boolean).join(' · ')));
       var r=el('div','r');if(e.start<=now)add(r,el('span','badge now',${tq('open now')}),' ',F(${tq('{0} left')},left(e.end)));else add(r,F(${tq('in {0}')},left(e.start)));
       add(a,g,r);b.appendChild(a)});
     if(L.length>8){var mo=el('button','btn ghost small',CALALL?${tq('Show fewer')}:F(${tq('Show all {0}')},L.length));mo.style.marginTop='12px';
