@@ -3748,5 +3748,9 @@ export default {
  "DAILIES and TIME TRIAL: the cards line up, with their buttons and times level, and REMIX's rules no longer run over the next card.": "每日赛段和计时赛：卡片对齐，按钮和时间高度一致，REMIX 的规则不再溢出到下一张卡片上。",
  "Rallies, championships, cups, 1V1s and private time trials can be set on Neyte's, Seby31's and JAnVi's stages: the app gives them a Rally Weekend in the game.": "拉力赛、锦标赛、杯赛、1V1 和私人计时赛都可以在 Neyte、Seby31 和 JAnVi 的赛段上举行：应用会在游戏中为它们准备 Rally Weekend。",
  "CAREER › LICENCES: long test names fit on their tiles, and the test you pick stays readable.": "生涯 › 执照：较长的测试名称能放进方块里，所选的测试也保持清晰可读。",
- "COMMUNITY: Neyte's Bernieulles - Rollez now shows its own pictures in the game's menus.": "社区：Neyte 的 Bernieulles - Rollez 现在会在游戏菜单中显示它自己的图片。"
+ "COMMUNITY: Neyte's Bernieulles - Rollez now shows its own pictures in the game's menus.": "社区：Neyte 的 Bernieulles - Rollez 现在会在游戏菜单中显示它自己的图片。",
+ "COMMUNITY: Neyte's, Seby31's and JAnVi's stages have pictures of their own on their cards.": "社区：Neyte、Seby31 和 JAnVi 的赛段卡片现在有各自的图片。",
+ "COMMUNITY: two tracks put in at once both make it into the game's stage list, and the list is no longer made again every time the app starts.": "社区：同时安装的两条赛道都会进入游戏的赛段列表，而且不会在每次启动应用时都重新生成列表。",
+ "When ACR DAILY's game mod doesn't start with the game (now and then, after big installs), the app starts the game again if it started it, or tells you.": "当 ACR DAILY 的游戏模组没有随游戏启动时（偶尔发生，多见于大型安装之后），如果游戏是应用启动的，应用会重新启动游戏，否则会提醒你。",
+ "A DRIVE the game turns down no longer leaves ACR DAILY stuck in the game until you answer its question in the app's window.": "被游戏拒绝的 DRIVE 不会再让游戏中的 ACR DAILY 卡住，直到你在应用窗口里回答它的问题。"
 };

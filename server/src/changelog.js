@@ -77,7 +77,8 @@ export const CHANGELOG = [
   {
     // since 0.2.15 (14 Dec 2026): Club to World open (licences.js LC.openApp 0.2.16), driven again on acrd.14 (and
     // Fredriksberg's seven on acrd.15, LC.build: room to stop after the finish); medals
-    // eased on the first real runs; DAILIES' cards on one grid. English only: translate at release.
+    // eased on the first real runs; DAILIES' cards on one grid; the in-game check of 14 Dec (modstart.py, the stage list,
+    // the community banners). Translated into the nine languages (14 Dec 2026).
     version: '0.2.16', date: '2026-12-14', title: N_("All five licences open, and medals within reach"), photo: 'remix',
     changes: [
       NEW(N_("LICENCES: Club, National, Continental and World are open: 60 more tests, each timed from its start line to its finish line.")),
@@ -86,6 +87,10 @@ export const CHANGELOG = [
       NEW(N_("Rallies, championships, cups, 1V1s and private time trials can be set on Neyte's, Seby31's and JAnVi's stages: the app gives them a Rally Weekend in the game.")),
       FIX(N_("CAREER › LICENCES: long test names fit on their tiles, and the test you pick stays readable.")),
       FIX(N_("COMMUNITY: Neyte's Bernieulles - Rollez now shows its own pictures in the game's menus.")),
+      BETTER(N_("COMMUNITY: Neyte's, Seby31's and JAnVi's stages have pictures of their own on their cards.")),
+      FIX(N_("COMMUNITY: two tracks put in at once both make it into the game's stage list, and the list is no longer made again every time the app starts.")),
+      FIX(N_("When ACR DAILY's game mod doesn't start with the game (now and then, after big installs), the app starts the game again if it started it, or tells you.")),
+      FIX(N_("A DRIVE the game turns down no longer leaves ACR DAILY stuck in the game until you answer its question in the app's window.")),
     ],
   },
   {

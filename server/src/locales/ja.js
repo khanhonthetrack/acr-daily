@@ -3748,5 +3748,9 @@ export default {
  "DAILIES and TIME TRIAL: the cards line up, with their buttons and times level, and REMIX's rules no longer run over the next card.": "デイリーとタイムトライアル：カードが揃い、ボタンとタイムの高さも同じになりました。REMIX のルールが隣のカードにはみ出すこともなくなりました。",
  "Rallies, championships, cups, 1V1s and private time trials can be set on Neyte's, Seby31's and JAnVi's stages: the app gives them a Rally Weekend in the game.": "ラリー、チャンピオンシップ、カップ、1V1、プライベートタイムトライアルを Neyte、Seby31、JAnVi のステージで開催できます。アプリがゲーム内に Rally Weekend を用意します。",
  "CAREER › LICENCES: long test names fit on their tiles, and the test you pick stays readable.": "キャリア › ライセンス：長いテスト名もタイルに収まり、選んだテストも読みやすいままです。",
- "COMMUNITY: Neyte's Bernieulles - Rollez now shows its own pictures in the game's menus.": "コミュニティ：Neyte の Bernieulles - Rollez が、ゲームのメニューで自分の画像を表示するようになりました。"
+ "COMMUNITY: Neyte's Bernieulles - Rollez now shows its own pictures in the game's menus.": "コミュニティ：Neyte の Bernieulles - Rollez が、ゲームのメニューで自分の画像を表示するようになりました。",
+ "COMMUNITY: Neyte's, Seby31's and JAnVi's stages have pictures of their own on their cards.": "コミュニティ：Neyte、Seby31、JAnVi のステージのカードに、それぞれ専用の画像が付きました。",
+ "COMMUNITY: two tracks put in at once both make it into the game's stage list, and the list is no longer made again every time the app starts.": "コミュニティ：2つのコースを同時に入れても両方がゲームのステージ一覧に入り、アプリを起動するたびに一覧が作り直されることもなくなりました。",
+ "When ACR DAILY's game mod doesn't start with the game (now and then, after big installs), the app starts the game again if it started it, or tells you.": "ACR DAILY のゲーム MOD がゲームと一緒に起動しなかったとき（大きなインストールの後などにときどき起こります）、アプリが起動したゲームならアプリが再起動し、そうでなければお知らせします。",
+ "A DRIVE the game turns down no longer leaves ACR DAILY stuck in the game until you answer its question in the app's window.": "ゲームに断られた DRIVE のせいで、アプリのウィンドウの質問に答えるまでゲーム内の ACR DAILY が止まってしまうことはなくなりました。"
 };
