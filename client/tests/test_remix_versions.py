@@ -110,6 +110,38 @@ if __name__ == '__main__':
     unittest.main()
 
 
+class Relist(unittest.TestCase):
+    """Our list made again only when it isn't the one for the game, and ACR Remixer's tables then made again from it
+    (issue #140: written by its install from the list made before, they named stages taken out since, and the game
+    crashed as it started)."""
+
+    def go(self, need, have, stale, fail=False):
+        from acr_daily import stagelist
+        calls = []
+
+        def build(game):
+            calls.append('build')
+            if fail:
+                raise stagelist.ListError('build', 'no')
+        with mock.patch.object(stagelist, 'needed', return_value=need), \
+                mock.patch.object(stagelist, 'present', return_value=have), \
+                mock.patch.object(stagelist, 'stale', return_value=stale), \
+                mock.patch.object(stagelist, 'build', build), \
+                mock.patch.object(remix, 'refresh_tables', lambda game, force=False: calls.append('tables')):
+            remix.relist('X:\\game')
+        return calls
+
+    def test_the_list_the_game_has_is_left_as_it_is(self):
+        self.assertEqual(self.go(True, True, False), [])
+        self.assertEqual(self.go(False, False, False), [])
+
+    def test_made_again_then_the_remixers_tables(self):
+        self.assertEqual(self.go(True, True, True), ['build', 'tables'])     # (made from other sets: a list of before)
+        self.assertEqual(self.go(True, False, False), ['build', 'tables'])   # (needed, not there)
+        self.assertEqual(self.go(False, True, False), ['build', 'tables'])   # (not needed: taken out)
+        self.assertEqual(self.go(True, True, True, fail=True), ['build', 'tables'])   # (couldn't be made: out, so too)
+
+
 class RefreshTables(unittest.TestCase):
     """ACR Remixer's menu tables made again after the app changed another set (remix.refresh_tables, 13 Dec 2026: a
     community stage just put in wasn't in the game's menu until the next remixed stage went in)."""
@@ -125,6 +157,11 @@ class RefreshTables(unittest.TestCase):
             open(os.path.join(remix.mods(game), remix.REMIXER_TABLES + '.utoc'), 'wb').close()
             self.assertTrue(remix.refresh_tables(game))
         self.assertEqual(runs, [(['remixer.exe'], ['tables', '--paks', remix.paks(game)])])
+        runs.clear()
+        with mock.patch.object(remix, 'installer', lambda cmd: ['remixer.exe']), \
+                mock.patch.object(remix, '_run', lambda cmd, args, progress=None, timeout=1800: runs.append((cmd, args))):
+            self.assertTrue(remix.refresh_tables(game, force=True))
+        self.assertEqual(runs, [(['remixer.exe'], ['tables', '--paks', remix.paks(game), '--force'])])
 
     def test_never_raises(self):
         game = tempfile.mkdtemp()
@@ -148,9 +185,15 @@ class RefreshTables(unittest.TestCase):
             open(os.path.join(remix.mods(game), remix.REMIXER_TABLES + '.utoc'), 'wb').close()
             self.assertTrue(remix.tables_due(game))                      # (not known who wrote them)
             self.assertTrue(remix.refresh_tables(game))
+            self.assertTrue(remix.tables_due(game), 'only when it ran ("up to date" writes nothing)')
+            self.assertTrue(remix.refresh_tables(game, force=True))
             self.assertFalse(remix.tables_due(game))
             st = remix._state()[1]
             st[remix.TABLES_BY] = '0.4.5-acrd.5'                         # (0.2.13's)
+            remix._put(st)
+            self.assertTrue(remix.tables_due(game))
+            st[remix.TABLES_BY] = remix.INSTALLER                        # (0.2.15's: written from a list with their
+            del st[remix.TABLES_FROM]                                    # rows in it, issue #140)
             remix._put(st)
             self.assertTrue(remix.tables_due(game))
 
@@ -171,6 +214,13 @@ class RefreshTables(unittest.TestCase):
             with mock.patch.object(remix, 'installer', lambda cmd: ['installer.exe']):
                 remix.install('SGNX1Elatia', game, given)
             self.assertFalse(remix.tables_due(game))
+            # (written from a list of before, the remixer's rows in it, issue #140: made again from the new one)
+            from acr_daily import stagelist
+            with mock.patch.object(remix, 'installer', lambda cmd: ['installer.exe']), \
+                    mock.patch.object(stagelist, 'present', return_value=True), \
+                    mock.patch.object(stagelist, 'stale', return_value=True):
+                remix.install('SGNX1Elatia', game, given)
+            self.assertTrue(remix.tables_due(game))
 
 
 class LearnedVersions(unittest.TestCase):

@@ -3752,5 +3752,6 @@ export default {
  "COMMUNITY: Neyte's, Seby31's and JAnVi's stages have pictures of their own on their cards.": "社区：Neyte、Seby31 和 JAnVi 的赛段卡片现在有各自的图片。",
  "COMMUNITY: two tracks put in at once both make it into the game's stage list, and the list is no longer made again every time the app starts.": "社区：同时安装的两条赛道都会进入游戏的赛段列表，而且不会在每次启动应用时都重新生成列表。",
  "When ACR DAILY's game mod doesn't start with the game (now and then, after big installs), the app starts the game again if it started it, or tells you.": "当 ACR DAILY 的游戏模组没有随游戏启动时（偶尔发生，多见于大型安装之后），如果游戏是应用启动的，应用会重新启动游戏，否则会提醒你。",
- "A DRIVE the game turns down no longer leaves ACR DAILY stuck in the game until you answer its question in the app's window.": "被游戏拒绝的 DRIVE 不会再让游戏中的 ACR DAILY 卡住，直到你在应用窗口里回答它的问题。"
+ "A DRIVE the game turns down no longer leaves ACR DAILY stuck in the game until you answer its question in the app's window.": "被游戏拒绝的 DRIVE 不会再让游戏中的 ACR DAILY 卡住，直到你在应用窗口里回答它的问题。",
+ "The game starts again after a whole licence goes in at once: the game's stage list is written right, with only the stages that are in the game.": "一次放入整套执照后，游戏可以正常启动了：游戏的赛段列表会正确写入，只列出游戏里有的赛段。"
 };

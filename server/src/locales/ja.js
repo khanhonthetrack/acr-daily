@@ -3752,5 +3752,6 @@ export default {
  "COMMUNITY: Neyte's, Seby31's and JAnVi's stages have pictures of their own on their cards.": "コミュニティ：Neyte、Seby31、JAnVi のステージのカードに、それぞれ専用の画像が付きました。",
  "COMMUNITY: two tracks put in at once both make it into the game's stage list, and the list is no longer made again every time the app starts.": "コミュニティ：2つのコースを同時に入れても両方がゲームのステージ一覧に入り、アプリを起動するたびに一覧が作り直されることもなくなりました。",
  "When ACR DAILY's game mod doesn't start with the game (now and then, after big installs), the app starts the game again if it started it, or tells you.": "ACR DAILY のゲーム MOD がゲームと一緒に起動しなかったとき（大きなインストールの後などにときどき起こります）、アプリが起動したゲームならアプリが再起動し、そうでなければお知らせします。",
- "A DRIVE the game turns down no longer leaves ACR DAILY stuck in the game until you answer its question in the app's window.": "ゲームに断られた DRIVE のせいで、アプリのウィンドウの質問に答えるまでゲーム内の ACR DAILY が止まってしまうことはなくなりました。"
+ "A DRIVE the game turns down no longer leaves ACR DAILY stuck in the game until you answer its question in the app's window.": "ゲームに断られた DRIVE のせいで、アプリのウィンドウの質問に答えるまでゲーム内の ACR DAILY が止まってしまうことはなくなりました。",
+ "The game starts again after a whole licence goes in at once: the game's stage list is written right, with only the stages that are in the game.": "ライセンス一式をまとめて入れた後もゲームが起動するようになりました: ゲームのステージ一覧が正しく書き込まれ、ゲームにあるステージだけが載ります。"
 };

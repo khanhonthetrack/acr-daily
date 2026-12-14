@@ -83,6 +83,8 @@ export const CHANGELOG = [
     changes: [
       NEW(N_("LICENCES: Club, National, Continental and World are open: 60 more tests, each timed from its start line to its finish line.")),
       BETTER(N_("LICENCES: the medal times are easier, set on your first runs: a good club driver now gets gold, and bronze is there for everyone.")),
+      // (issue #140: remixer acrd.16 as the installer, our list without the remixer's rows: stagelist.remixer_above)
+      FIX(N_("The game starts again after a whole licence goes in at once: the game's stage list is written right, with only the stages that are in the game.")),
       FIX(N_("DAILIES and TIME TRIAL: the cards line up, with their buttons and times level, and REMIX's rules no longer run over the next card.")),
       NEW(N_("Rallies, championships, cups, 1V1s and private time trials can be set on Neyte's, Seby31's and JAnVi's stages: the app gives them a Rally Weekend in the game.")),
       FIX(N_("CAREER › LICENCES: long test names fit on their tiles, and the test you pick stays readable.")),

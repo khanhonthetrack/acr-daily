@@ -119,6 +119,12 @@ VERSIONS = {
                               'stagegen-backend.exe',
                       'size': 58256277, 'sha256': '3fadb86388d9f783fe43f831ec0e46a1bf170e78fa7accb93cfb102ee4985903',
                       'bare': True},
+    # (14 Dec 2026: the menu tables' pictures found by row handles only: a licence stage's DT_Tracks row was broken by
+    # a name an earlier stage added, and the game crashed as it started, issue #140; its stages are acrd.15's)
+    '0.4.5-acrd.16': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.16/'
+                              'stagegen-backend.exe',
+                      'size': 58256899, 'sha256': '22c439a04bfd0b3b58a345d5bbd61d1d6ebf2749d5691eb224bbc6221b193687',
+                      'bare': True},
 }
 # What puts a made stage into the game and takes it out (install / uninstall: the stage's files copied, the game's stage
 # tables merged with every set's), whatever version made it: putting it in makes nothing, so the stage stays the same,
@@ -126,7 +132,10 @@ VERSIONS = {
 # size mismatch", the game stopped as it started with the fifteen Rookie stages in).
 # (acrd.11, 13 Dec 2026: acrd.7's install failed with JAnVi's stages in the game, their tables versioned: ACRDAILY.md 18;
 # one download with the licences' again; acrd.12's to acrd.15's install is acrd.11's)
-INSTALLER = '0.4.5-acrd.15'
+# (acrd.16, 14 Dec 2026, issue #140: its tables writer read 8 bytes of a template row's data as a picture name an
+# earlier stage had added, and broke the copied DT_Tracks row: every licence stage after the first, as the names fell;
+# the game crashed as it started after a whole licence went in)
+INSTALLER = '0.4.5-acrd.16'
 
 # ---------------------------------------------------------------------- versions the server lists (no app update)
 # The server lists ACR DAILY's remixer builds (server src/remixers.js, GET /api/remixers) with their size and SHA-256:
@@ -537,7 +546,7 @@ def install(name, game, cmd, keep=(), relist_after=True):
         shutil.rmtree(os.path.join(work_dir(), old), ignore_errors=True)
     save_guard(gone)
     _run(cmd, ['install', d, '--paks', paks(game)])
-    _tables_written(st, cmd is not given)
+    _tables_written(st, cmd is not given, game)
     st['installed'] = [x for x in st['installed'] if x == name or x in keep or installed(game, x)]
     if name not in st['installed']:
         st['installed'].append(name)
@@ -572,7 +581,7 @@ def remove(game, cmd, name=None):
     for old in gone:
         try:
             _run(cmd, ['uninstall', '--stage', old, '--paks', paks(game)])
-            _tables_written(st, cmd is not given)
+            _tables_written(st, cmd is not given, game)
         except RemixError:
             pass
         st['installed'].remove(old)
@@ -602,20 +611,22 @@ def save_guard(gone):
 REMIXER_TABLES = 'pakchunk99-Tables_Stagegen_9999_P'   # (the remixer's menu tables: above every other list in the game)
 
 
-def refresh_tables(game):
+def refresh_tables(game, force=False):
     """ACR Remixer's menu tables made again when other sets' tables changed (its own `tables`, which its window runs as
     it starts): they hold a copy of every set's rows and rank above every other list, so a community stage put in or
     taken out by the app wasn't in the game's menu until the next remixed stage went in (13 Dec 2026: Neyte's stages
-    installed, the Single Rally Stage set on one fell back to the game's Wales). -> True when it ran. Never raises."""
+    installed, the Single Rally Stage set on one fell back to the game's Wales). force: made again even when the sets'
+    tables are the ones it noted (it says "up to date" without looking at what it wrote). -> True when it ran. Never
+    raises."""
     if not game or not os.path.isfile(os.path.join(mods(game), REMIXER_TABLES + '.utoc')):
         return False
     try:
         cmd = installer(None)
         if not cmd:
             return False
-        _run(cmd, ['tables', '--paks', paks(game)], timeout=900)
+        _run(cmd, ['tables', '--paks', paks(game)] + (['--force'] if force else []), timeout=900)
         _s, st = _state()
-        _tables_written(st, True)
+        _tables_written(st, True, force=force)       # (not forced, "up to date" writes nothing: as they were)
         _put(st)
         return True
     except (RemixError, OSError):
@@ -628,30 +639,60 @@ def refresh_tables(game):
 # put the Rookie tests in with 0.2.13: updating didn't help (13 Dec 2026, Discord: Perma_Bronze, Blah). Tables not known
 # to be INSTALLER's are made again once, with the game closed (tables_due, communityui._lists_update).
 TABLES_BY = 'tablesBy'
+# Tables written from a list of ours that carried their own rows (an app before 0.2.16, stagelist.remixer_above): every
+# remixed stage twice, and stages taken out since named still (issue #140). Made again once, whatever the sets' tables
+# say (refresh_tables force): FROM_LIST in the state (TABLES_FROM) once they are.
+TABLES_FROM = 'tablesFrom'
+FROM_LIST = 2
 
 
-def _tables_written(st, by_installer):
+def _tables_written(st, by_installer, game=None, force=False):
+    """The remixer's tables just written (by INSTALLER or not): from our list as it is now (game: when it's the one for
+    the game, or there's none, they are right: FROM_LIST), or made again whatever the sets say (force)."""
     st[TABLES_BY] = INSTALLER if by_installer else None
+    if by_installer and (force or (game and _list_current(game))):
+        st[TABLES_FROM] = FROM_LIST
+    elif not by_installer or game:
+        st.pop(TABLES_FROM, None)
+
+
+def _list_current(game):
+    """Our list isn't in the game, or it is the one for the sets there now (a list of before, with the remixer's rows
+    in, isn't: stagelist.remixer_above)."""
+    from . import stagelist
+    try:
+        return not stagelist.present(game) or not stagelist.stale(game)
+    except OSError:
+        return False
 
 
 def tables_due(game):
-    """ACR Remixer's menu tables are in the game but weren't written by INSTALLER (an older app's, or not known)."""
+    """ACR Remixer's menu tables are in the game but weren't written by INSTALLER (an older app's, or not known), or
+    not made again since our list leaves their rows out (FROM_LIST)."""
     if not game or not os.path.isfile(os.path.join(mods(game), REMIXER_TABLES + '.utoc')):
         return False
     _s, st = _state()
-    return st.get(TABLES_BY) != INSTALLER
+    return st.get(TABLES_BY) != INSTALLER or st.get(TABLES_FROM) != FROM_LIST
 
 
 def relist(game):
-    """ACR DAILY's one stage list for every set (stagelist.py), made again for the stages in the game now: our list
-    loads over the remixer's tables, so without it a new stage wouldn't show. Quiet when it can't be made (the sets
-    then show one at a time, as before)."""
+    """ACR DAILY's one stage list for every set (stagelist.py) made again when it isn't the one for the game now, then
+    ACR Remixer's menu tables made again from it. Its install writes them from the list in the game as it runs, and
+    they load over every list: written from a list made before, they named the stages taken out since, and the game
+    crashed as it started (a whole licence put in at once, 14 Dec 2026, issue #140). Quiet when the list can't be made
+    (the sets then show one at a time, as before)."""
     from . import stagelist
     try:
-        if stagelist.present(game) or stagelist.needed(game):
+        need, have = stagelist.needed(game), stagelist.present(game)
+        if need == have and not (have and stagelist.stale(game)):
+            return                               # (the list the game has is the one for it: the tables were made from it)
+        try:
             stagelist.build(game)
-    except stagelist.ListError:
-        pass
+        except stagelist.ListError:
+            pass
+    except OSError:
+        return
+    refresh_tables(game, force=True)             # (our list made again, or taken out: the remixer's from it)
 
 
 # ---------------------------------------------------------------------- a remixed stage anywhere (events, cups, 1V1s...)

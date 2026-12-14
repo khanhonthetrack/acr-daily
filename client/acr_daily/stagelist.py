@@ -280,15 +280,34 @@ def supported(game):
     return game_build(game) in BUILDS or mappings(game) is not None
 
 
+def remixer_above(found):
+    """ACR Remixer's menu tables load above our list (its _9999_P over our _999_P: ACR DAILY's remixer since 13 Dec
+    2026, remix.REMIXER_TABLES). The game then takes those five tables from the remixer's copy, which its install writes
+    from the copy that wins below it: ours. So our list leaves the remixer's rows out (build): with them in, every
+    remixed stage was in the game's tables twice, and a stage taken out since our list was made came back from it, a
+    stage the game hasn't (a whole licence put in at once pushed the last one's stages out: the game crashed as it
+    started, on 0.2.15 and here, 14 Dec 2026, issue #140). found: carriers'."""
+    return any(REMIXER.match(os.path.basename(s)) and pak_order(s) > pak_order(NAME) for s, _t in found)
+
+
+def _listed(found):
+    """The carriers whose rows go into our list: all but ACR Remixer's when its tables load above ours."""
+    if not remixer_above(found):
+        return list(found)
+    return [c for c in found if not REMIXER.match(os.path.basename(c[0]))]
+
+
 def needed(game, found=None):
     """Two sets or more in the game, on a build it can be made for: the list is needed (one set shows its own). ACR
-    Remixer's tables count as two: alone they may name remixed stages not (or not all) in the game, and the game
-    crashes on one picked (remixed_in_game); our list carries only the ones there. An OPEN set alone too: only our list
-    gives it a Rally Weekend (and Neyte's three lists each name only their own stage)."""
+    Remixer's tables below ours count as two: alone they may name remixed stages not (or not all) in the game, and the
+    game crashes on one picked (remixed_in_game); our list carries only the ones there. Above ours they don't count:
+    the game takes their copy anyway (remixer_above). An OPEN set alone too: only our list gives it a Rally Weekend
+    (and Neyte's three lists each name only their own stage)."""
     if not supported(game):
         return False
     found = carriers(game) if found is None else found
-    return len(sets(game, found)) >= 2 or any(REMIXER.match(os.path.basename(s)) for s, _t in found) or \
+    mine = _listed(found)
+    return len(sets(game, mine)) >= 2 or any(REMIXER.match(os.path.basename(s)) for s, _t in mine) or \
         any(group_of(s) in OPEN for s, _t in found)
 
 
@@ -302,16 +321,21 @@ def signature(game, found=None):
         return None
     parts = []
     found = carriers(game) if found is None else found
-    for stem, exts in [(s, ('utoc',)) for s in own] + [(c[0], ('utoc', 'ucas')) for c in found]:
+    for stem, exts in [(s, ('utoc',)) for s in own] + [(c[0], ('utoc', 'ucas')) for c in _listed(found)]:
         for x in exts:
             try:
                 st = os.stat(stem + '.' + x)
             except OSError:
                 return None
             parts.append('%s.%s:%d-%d' % (os.path.basename(stem).lower(), x, st.st_size, int(st.st_mtime)))
-    whole = sorted(remixed_in_game(game))                # (a remixed stage come or gone: made again)
-    if whole:
-        parts.append('remixed:' + ','.join(whole))
+    if remixer_above(found):
+        # (the remixer's rows left out: its tables written again, a remixed stage come or gone, don't change our list;
+        # a list made before this, with them in, is made again once)
+        parts.append('remixer:above')
+    else:
+        whole = sorted(remixed_in_game(game))            # (a remixed stage come or gone: made again)
+        if whole:
+            parts.append('remixed:' + ','.join(whole))
     if any(group_of(s) in OPEN for s, _t in found):      # (a list made before OPEN, 14 Dec 2026: made again, with their
         parts.append('open:1')                           # Rally Weekend)
     return ';'.join(parts)
@@ -684,6 +708,7 @@ def build(game, tool=None, run=None):
             raise ListError('build', "the game's stage list isn't where it should be")
         _read(t, run, game, stock, os.path.join(work, 'stock'))
         legacy = []
+        found = _listed(found)                           # (ACR Remixer's above ours: left out, remixer_above)
         found = sorted(found, key=lambda x: FIRST.index(group_of(x[0])) if group_of(x[0]) in FIRST else len(FIRST))
         for i, (stem, _have) in enumerate(found):
             out = os.path.join(work, 'c%d' % i)

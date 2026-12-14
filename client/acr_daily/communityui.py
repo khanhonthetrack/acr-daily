@@ -2184,15 +2184,17 @@ class CommunityUI:
         tables_due = remix.tables_due(game)             # (ACR Remixer's menu tables written by an older app: remix.py)
         lt = stagelist.tools(tool) if stagelist.supported(game) else None
         if not lt:
+            gone = False
             if stagelist.present(game) and stagelist.stale(game) and not community.game_running():
                 stagelist.remove(game)                  # (no tools to make it again: an old one would name gone stages)
                 self._community_list = False
-            if tables_due and not community.game_running():
+                gone = True                             # (ACR Remixer's tables were written from it: made again too)
+            if (tables_due or gone) and not community.game_running():
                 self._lists_busy = True
 
                 def tables():
                     try:
-                        remix.refresh_tables(game)
+                        remix.refresh_tables(game, force=True)
                     finally:
                         self._lists_busy = False
                 threading.Thread(target=tables, daemon=True).start()
@@ -2262,7 +2264,7 @@ class CommunityUI:
                 # or a set just put in or taken out wasn't in the game's menu until the next remixed stage; made from
                 # the same sets, the list stays theirs: stagelist.resign)
                 if not community.game_running():
-                    if remix.refresh_tables(game) and made:
+                    if remix.refresh_tables(game, force=tables_due) and made:
                         try:
                             stagelist.resign(game)
                         except OSError:

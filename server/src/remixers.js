@@ -31,6 +31,9 @@ export const BUILDS = {
   '0.4.5-acrd.14': [58255868, 'eb02ae669d48143c39333f7a3f62bc30f38ac342cad22d608ad56d395624d503'],
   // (room to stop after a licence test's finish on Fredriksberg: its stage ended 9 m after the line)
   '0.4.5-acrd.15': [58256277, '3fadb86388d9f783fe43f831ec0e46a1bf170e78fa7accb93cfb102ee4985903'],
+  // (its menu tables' pictures found by row handles only: a licence stage's DT_Tracks row was broken by a name an
+  // earlier stage added, and the game crashed as it started after a whole licence went in, issue #140. Stages as .15's)
+  '0.4.5-acrd.16': [58256899, '22c439a04bfd0b3b58a345d5bbd61d1d6ebf2749d5691eb224bbc6221b193687'],
 };
 
 /** The one an app puts stages into the game with, and takes them out (client remix.INSTALLER): the newest. */
