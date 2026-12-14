@@ -2118,6 +2118,7 @@ export default {
  "The draw is made at the start ({0}), seeded at random. Round 1 closes {1}, then one round every {2}.": "抽签在开始时进行（{0}），种子随机排列。第 1 轮于 {1} 关闭，之后每 {2} 一轮。",
  "On your own site": "放到你自己的网站",
  "Put the standings, an event's results or its live timing on your own page: copy the code into it. It keeps itself up to date.": "把积分榜、某场赛事的结果或实时计时放到你自己的页面上：把代码复制进去即可。它会自动更新。",
+ "This championship is hidden, so its invite code is in this code and its links. Anyone who reads your page can find it and join.": "此锦标赛为隐藏状态，因此其邀请码包含在此代码及其链接中。任何查看你页面的人都能找到它并加入。",
  "Results": "结果",
  "Live timing": "实时计时",
  "Dark": "深色",

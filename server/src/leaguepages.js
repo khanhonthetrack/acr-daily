@@ -701,6 +701,8 @@ export function leaguePage(id, env, meta = {}) {
     [what,pick,th].forEach(function(s){s.style.width='auto';s.style.minWidth='0'});add(f,what,pick,th);c.appendChild(f);
     var code=el('textarea');code.readOnly=true;code.rows=3;code.style.width='100%';code.style.marginTop='8px';code.style.fontFamily='ui-monospace,Consolas,monospace';code.style.fontSize='12px';
     var row=el('div','row'),cp=el('button','btn ghost small',${tq('Copy code')}),data=el('span','muted');add(row,cp,data);add(c,code,row,el('div','msg'));c.lastChild.id='emm';
+    // (a hidden one's: its invite code goes on the organizer's page with it, #107)
+    if(l.code&&!l.public)add(c,el('p','note',${tq("This championship is hidden, so its invite code is in this code and its links. Anyone who reads your page can find it and join.")}));
     function opts(){pick.innerHTML='';var list=what.value==='standings'?(l.seasons||[]).map(function(s){return[s.id,s.name]}):(l.events||[]).map(function(e){return[e.id,e.name]});
       if(what.value==='standings'&&list.length>1)list.unshift(['',${tq('Latest season')}]);
       list.forEach(function(x){var o=el('option',null,x[1]);o.value=x[0];pick.appendChild(o)});pick.style.display=list.length?'':'none';show()}

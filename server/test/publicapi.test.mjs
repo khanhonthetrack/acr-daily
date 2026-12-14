@@ -178,8 +178,14 @@ test('CSV and time helpers', () => {
 });
 
 test('#107: a hidden championship: its embeds and the API with its code; nothing without it', async () => {
-  const { env, db } = seed();
+  const { env, db, done } = seed();
   db.prepare("UPDATE leagues SET unlisted = 1 WHERE id = 'champ001'").run();
+  // an event's results (the results embed): the same
+  assert.equal((await get(env, `/api/v1/events/${done}`)).status, 404);
+  const ev = await get(env, `/api/v1/events/${done}?code=CHAM-PAAA`);
+  assert.equal(ev.status, 200, JSON.stringify(ev.body));
+  assert.equal(ev.body.results[0].name, 'Ann');
+  assert.equal((await get(env, `/api/v1/events/${done}/live?code=CHAMPAAA`)).status, 200);
   assert.equal((await get(env, '/api/v1/championships/champ001')).status, 404);
   assert.equal((await get(env, '/api/v1/championships/champ001/standings')).status, 404);
   const one = await get(env, '/api/v1/championships/champ001?code=CHAMP-AAA');

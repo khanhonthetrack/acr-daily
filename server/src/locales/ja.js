@@ -2118,6 +2118,7 @@ export default {
  "The draw is made at the start ({0}), seeded at random. Round 1 closes {1}, then one round every {2}.": "抽選は開始時 ({0}) に行われ、シードはランダムです。第1ラウンドは {1} に終了し、その後 {2} ごとに1ラウンド。",
  "On your own site": "自分のサイトに",
  "Put the standings, an event's results or its live timing on your own page: copy the code into it. It keeps itself up to date.": "順位表、イベントの結果、ライブタイミングを自分のページに載せられます。コードをコピーして貼り付けてください。自動で更新されます。",
+ "This championship is hidden, so its invite code is in this code and its links. Anyone who reads your page can find it and join.": "この選手権は非公開なので、招待コードがこのコードとリンクに含まれます。あなたのページを読む人は誰でもそれを見つけて参加できます。",
  "Results": "結果",
  "Live timing": "ライブタイミング",
  "Dark": "ダーク",
