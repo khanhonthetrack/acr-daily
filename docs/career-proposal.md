@@ -2,6 +2,8 @@
 
 A season-long rally career inside ACR Daily: championships, promotion and relegation, and your own money and cars to manage between rallies. Five tiers, from Rookie to World.
 
+*Inspired by many of the suggestions in the ACR Daily Discord channel and by the structure of the WRC Generations leagues.*
+
 ## The season
 
 - **13 weeks**, the first starting **Tuesday 5 January 2027**. Four seasons a year: Winter, Spring, Summer, Autumn.
