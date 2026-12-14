@@ -1,7 +1,5 @@
 # ACR Daily Career: Road to Pro (proposal)
 
-*A draft for feedback. Nothing here is final.*
-
 A season-long rally career inside ACR Daily: championships, promotion and relegation, and your own money and cars to manage between rallies. Five tiers, from Rookie to World.
 
 ## The season
