@@ -554,11 +554,16 @@ export function buildFor(req) {
 
 /** The licences coming soon for this app: none for a test build or one from LC.openApp on that makes the tests with
  *  LC.build or LC.older, else LC.soon. deps: licencesApi's (appVersion, olderThan). */
+/** A request from the website: neither the app's version nor its remixers (X-ACR-Remixers). */
+const isSite = (req, deps) => !(deps && deps.appVersion && deps.appVersion(req)) && !(req && req.headers && req.headers.get('X-ACR-Remixers'));
 export function soonFor(req, deps) {
   const v = deps && deps.appVersion ? deps.appVersion(req) : null;
   // (an app that times only the section: every licence coming soon, update first (LC.stageTimed); the website, no app,
   // as before)
   if (v && !stageTimed(req)) return new Set(LICENCES.map((l) => l.id));
+  // the website (no app): as the newest public app sees them (the user, 14 Dec 2026, 0.2.16 out: "the licences should
+  // already be open for outside of rookies"; it showed Club to World as coming soon)
+  if (isSite(req, deps)) return LC.openApp ? new Set() : LC.soon;
   const test = /^\d+\.\d+\.\d+\.\d+$/.test(v || '');
   if (LC.openApp && v && (test || !deps.olderThan(v, LC.openApp)) && buildFor(req) !== LC.remixer) return new Set();
   return LC.soon;
@@ -654,7 +659,8 @@ export function licenceFrom(h) {
   let held = null, next = null;
   LICENCES.forEach((lic, i) => {
     if (h.earned.has(lic.id)) held = { id: lic.id, name: lic.name, gold: h.gold.has(lic.id), tier: i + 1 };
-    else if (!next && lic.tests.length && !LC.soon.has(lic.id)) next = { id: lic.id, name: lic.name, ...h.progress.get(lic.id) };
+    // (the licence after Rookie too, once the public app has them all: LC.openApp)
+    else if (!next && lic.tests.length && (LC.openApp || !LC.soon.has(lic.id))) next ={ id: lic.id, name: lic.name, ...h.progress.get(lic.id) };
   });
   return { ...(held || { id: null, name: null, gold: false, tier: 0 }), next };
 }
@@ -799,7 +805,8 @@ export async function licencesApi(req, env, path, url, me, sameOrigin, now, deps
   const { json, err } = deps;
   const post = req.method === 'POST';
   const soon = soonFor(req, deps);
-  if (path === '/api/licences' && !post) return json(await overview(env, me, buildFor(req), soon));
+  // (the website, no app: the tests as LC.build makes them, see soonFor)
+  if (path === '/api/licences' && !post) return json(await overview(env, me, isSite(req, deps) && LC.openApp ? LC.build : buildFor(req), soon));
   if (path === '/api/licences/board' && !post) {
     const id = url.searchParams.get('test');
     if (!testOf(id, soon)) return err('no such test', 404);

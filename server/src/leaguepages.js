@@ -433,12 +433,25 @@ export function leaguesPage(env) {
   <p class="note">${t("Drive a rally anyone made, or the rounds of a championship. One go per driver, the game's times count. Every rally is in everyone's app, under RALLIES: a private one needs its code.")}</p>
   <div class="row" style="margin-top:16px" id="topb"></div>
   <div class="legend"><span class="kindtag champ">${t('Championship')}</span><span class="kindtag rally">${t('Rally')}</span></div></div>
+  <style>
+  /* a phone (the user, 14 Dec 2026: how the rallies page looks on a phone): the open rallies and the championships in two
+     tabs (the championships were 20 rallies down), as the driver page's; both lists as before on a wider screen */
+  nav.rtabs{display:none}
+  @media(max-width:700px){
+    nav.rtabs{display:flex;gap:2px;margin:30px 0 0;border-bottom:1px solid var(--line2)}
+    nav.rtabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--fg2);
+      font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:13px 6px;cursor:pointer}
+    nav.rtabs button.on{color:var(--fg);border-bottom-color:var(--acc)}nav.rtabs i{font-style:normal;color:var(--fg3);margin-left:4px}
+    section.rsec>h2{display:none}section.rsec{margin-top:14px}section.rsec.off{display:none}}
+  </style>
   <h2>${t('Yours')}</h2><div id="mine"></div>
-  <h2>${t('Open rallies')}</h2><div id="ral"></div>
-  <h2>${t('Championships')}</h2><div id="pub"></div>
+  <nav class="rtabs" id="rtabs" role="tablist"><button type="button" role="tab" data-t="ral" class="on">${t('Open rallies')}<i id="nral"></i></button>
+    <button type="button" role="tab" data-t="pub">${t('Championships')}<i id="npub"></i></button></nav>
+  <section class="rsec" data-t="ral"><h2>${t('Open rallies')}</h2><div id="ral"></div></section>
+  <section class="rsec off" data-t="pub"><h2>${t('Championships')}</h2><div id="pub"></div></section>
   <div class="grid" style="margin-top:22px">
     <div class="card" id="champcard"><h3>${t('Create a championship')}</h3><div id="create"></div></div>
-    <div class="card"><h3>${t('Private rally code')}</h3>
+    <div class="card" id="codecard"><h3>${t('Private rally code')}</h3>
       <label><span>${t('Code')}</span><input type="text" id="code" placeholder="ABCD-EFGH" maxlength="12" autocomplete="off"></label>
       <div class="row" style="margin-top:12px"><button class="btn" id="joinb">${t('Enter code')}</button></div><div class="msg" id="joinmsg"></div></div>
   </div>`, `
@@ -449,7 +462,16 @@ export function leaguesPage(env) {
     {k:'by',h:${tq('Organizer')},w:'minmax(0,1fr)',mid:1},{k:'drivers',h:${tq('Drivers')},w:'70px',cls:'num',desc:1},{k:'when',h:${tq('Status')},w:'184px',cls:'st'}];
   var CCOLS=[{k:'name',h:${tq('Name')},w:'minmax(0,2.4fr)',cls:'nm'},{k:'by',h:${tq('Organizer')},w:'minmax(0,1.2fr)'},
     {k:'events',h:${tq('Events')},w:'70px',cls:'num',desc:1},{k:'drivers',h:${tq('Drivers')},w:'70px',cls:'num',desc:1},{k:'when',h:${tq('Status')},w:'176px',cls:'st'}];
-  function rallyRow(x){var car=x.car||x.carClass;
+  // (a phone's tabs: the list in the address, #championships)
+  function rtab(k,keep){[].forEach.call(document.querySelectorAll('#rtabs button'),function(b){var on=b.dataset.t===k;b.className=on?'on':'';b.setAttribute('aria-selected',on?'true':'false')});
+    [].forEach.call(document.querySelectorAll('section.rsec'),function(s){s.classList.toggle('off',s.dataset.t!==k)});
+    if(keep)history.replaceState(null,'',location.pathname+location.search+(k==='pub'?'#championships':''))}
+  [].forEach.call(document.querySelectorAll('#rtabs button'),function(b){b.onclick=function(){rtab(b.dataset.t,true)}});
+  if(location.hash==='#championships')rtab('pub');
+  // a long list of classes ("H3 or H2 or H1 or B2 ..."): the first two and how many more (the whole list on its page and
+  // in the tooltip)
+  function shortCar(c){var p=String(c||'').split(' or ');return p.length>3?p.slice(0,2).join(' or ')+' +'+(p.length-2):c}
+  function rallyRow(x){var car=x.car||shortCar(x.carClass);
     return {href:'/e/'+x.id,cls:'k-rally',
       v:{name:x.name,rally:TD(x.rally),car:car,stages:x.stages,by:x.owner,drivers:x.drivers,when:x.status==='open'?x.closes:x.status==='upcoming'?1e14+x.opens:2e14},
       c:{name:nameCell(x.name,x.public?null:lockBadge(${tq('Private: drivers need its code')})),rally:TD(x.rally),car:car,
@@ -500,12 +522,15 @@ export function leaguesPage(env) {
     // every championship, public and private (0043): ACR Daily's own first, then the most drivers
     var all=j.public.concat(j.private||[]).sort(function(a,b){return (b.official?1:0)-(a.official?1:0)||b.members-a.members});
     champs($('pub'),all,${tq('No championships yet.')});
+    $('nral').textContent=j.rallies.length?String(j.rallies.length):'';$('npub').textContent=all.length?String(all.length):'';
     // mine: my rallies, then my championships, a list each (their columns differ)
     if(me){var m=$('mine');m.innerHTML='';
       if(!j.myRallies.length&&!j.mine.length)m.appendChild(el('div','empty',${tq('Nothing yet: create a rally, or join a championship below.')}));
       else{if(j.myRallies.length)rallies(m.appendChild(el('div')),j.myRallies);if(j.mine.length)champs(m.appendChild(el('div','sbgap')),j.mine)}}
     var tb=$('topb');tb.innerHTML='';var cr=el('a','btn',${tq('Create a rally')});cr.href='/rallies/new';tb.appendChild(cr);
     if(j.organizer){var cc=el('a','btn ghost',${tq('Create a championship')});cc.href='#champcard';tb.appendChild(cc)}
+    // (a private rally's code: its box is at the foot of the page, far down on a phone)
+    var ec=el('a','btn ghost',${tq('Enter a code')});ec.href='#codecard';ec.onclick=function(e){e.preventDefault();$('codecard').scrollIntoView({behavior:'smooth'});setTimeout(function(){$('code').focus({preventScroll:true})},400)};tb.appendChild(ec);
     create(me,j.organizer)})}
   account().then(function(me){
     if(!me){$('mine').innerHTML='';add($('mine'),el('div','empty',${tq('Sign in with Steam to see your rallies and championships, or create a rally.')}+' '),steamBtn());

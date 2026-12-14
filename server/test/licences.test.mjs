@@ -239,7 +239,9 @@ test('licences coming soon (LC.soon): shown without tests, closed, not driven; R
   try {
     assert.deepEqual([...LC.soon], ['club', 'national', 'continental', 'world']);
     const w = world();
-    const d = (await w.call('GET', '/api/licences', { who: 1 })).data;
+    // (an app before LC.openApp: the website sees what the newest public app sees)
+    const OLD = { app: '0.2.15', remixers: '0.4.5-acrd.1,0.4.5-acrd.15' };
+    const d = (await w.call('GET', '/api/licences', { who: 1, ...OLD })).data;
     const [rookie, club] = d.licences;
     assert.equal(rookie.open, true);
     assert.equal(rookie.tests.length, 15);
@@ -251,7 +253,7 @@ test('licences coming soon (LC.soon): shown without tests, closed, not driven; R
     assert.equal(club.total, 15);
     assert.equal(testOf('club-01'), null);
     assert.ok(testOf('rookie-01'));
-    assert.equal((await w.call('GET', '/api/licences/board', { query: '?test=club-01' })).status, 404);
+    assert.equal((await w.call('GET', '/api/licences/board', { query: '?test=club-01', ...OLD })).status, 404);
   } finally {
     LC.soon.clear();
   }
@@ -274,7 +276,12 @@ test('licences coming soon for the public apps, all 75 open to the test builds (
     assert.deepEqual(await opened('0.2.13', '0.4.5-acrd.1,0.4.5-acrd.5'), [false, false, false, false, false], 'the public 0.2.13');
     assert.deepEqual(await opened('0.2.14.6', '0.4.5-acrd.1,0.4.5-acrd.12'), [false, false, false, false, false], 'a build timing the section only');
     assert.deepEqual(await opened('0.2.14.1', '0.4.5-acrd.1'), [false, false, false, false, false], 'no remixer that makes them right');
-    assert.deepEqual(await opened(null), [true, false, false, false, false], 'the website');
+    // (the website: as the newest public app, 0.2.16, sees them; the user 14 Dec 2026: "the licences should already be
+    // open for outside of rookies")
+    const site = (await w.call('GET', '/api/licences', { who: 1, remixers: '' })).data.licences;   // (no app: no remixers either)
+    assert.deepEqual(site.map((l) => l.open), [true, true, true, true, true], 'the website');
+    assert.equal(site[1].tests.length, 15, 'the website: Club\'s tests');
+    assert.equal((await w.call('GET', '/api/licences/board', { query: '?test=club-01', remixers: '' })).status, 200);
     const t = (await w.call('GET', '/api/licences', { who: 1, app: '0.2.14.1' })).data.licences[1].tests[0];
     assert.equal(t.test, 'club-01');
     assert.equal((await w.call('GET', '/api/licences/board', { query: '?test=club-01', app: '0.2.14.1' })).status, 200);
