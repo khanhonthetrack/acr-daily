@@ -210,6 +210,9 @@ def _block(b, o):
          # (an event's dynamic weather, leagues turnsTo: the weather it turns to, the game's switch and its seed; the
          # weather drawn at random is the two bRandom switches alone)
          'drawn': bool(b[o + W_RANDOM[0]] or b[o + W_RANDOM[1]]), 'dynamic': bool(b[o + W_DYNAMIC]),
+         # (the stage's own weather drawn at random: Preset.bRandom alone. The weather it turns to and its bRandom count
+         # only with dynamic weather on; the game can leave them as 8 + random after a run, report #679, 14 Dec 2026)
+         'start_random': bool(b[o + W_RANDOM[0]]),
          'target': b[o + W_TARGET], 'seed': struct.unpack_from('<i', b, o + W_SEED)[0]}
     if not (w['weather'] < len(WEATHERS) + 1 and 0 <= w['start'] < 86400 and 0 <= w['wetness'] <= 1
             and 0 <= w['snow'] <= 1 and w['accel'] <= ACCEL_MAX and w['grip'] <= 4):

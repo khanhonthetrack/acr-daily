@@ -467,7 +467,10 @@ def changed_in_game(w, ev):
         # its weather moves only with the time of day, probed 29 Nov 2026)
         if any(s.get('accel', 0) != (1 if c.get('turnsTo') else 0) for s, c in zip(have, cal)):
             out.append(N_('time speed'))
-        if any((s.get('drawn') or not dynamic_ok(s, c)) if c.get('turnsTo') else s.get('random') for s, c in zip(have, cal)):
+        # (no dynamic weather: the stage's own weather drawn, or the dynamic switch on; the weather it would turn to is
+        # not used then, and the game may leave its random switch on after a run, as the mod's live check sees: #679)
+        if any((s.get('drawn') or not dynamic_ok(s, c)) if c.get('turnsTo') else (s.get('start_random') or s.get('dynamic'))
+               for s, c in zip(have, cal)):
             out.append(N_('random weather'))
     return out
 

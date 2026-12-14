@@ -397,6 +397,21 @@ class ChangedInGame(TempDirs):
         self.assertEqual(leagues.changed_in_game(rw.read_weekend(bytes(b)), ev2), ['damage', 'penalties', 'weather'])
         self.assertEqual(leagues.changed_in_game(rw.read_weekend(fake_save(THREE_DAYS)), ev)[-1], 'stages')
 
+    def test_the_turns_to_weather_left_random_without_dynamic_weather_is_no_change(self):
+        # (report #679, 14 Dec 2026: after a daily's run the game's save held the stage's TargetPreset as 8 + bRandom,
+        # bDynamicWeather off, its own weather as set: the run was set aside as "random weather". The mod's live check
+        # saw it right: Preset.bRandom off, no dynamic weather)
+        ev = event(2, B_IDS)
+        b = bytearray(leagues.apply_plan(ev, CAR, 'setup', None, fake_save(THREE_DAYS)))
+        name = rw.read_weekend(bytes(b))['stages'][0]['stage'].encode() + b'\x00'
+        o = b.index(name) + len(name)                              # the stage's weather block (as set)
+        b[o + rw.W_TARGET], b[o + rw.W_RANDOM[1]] = 8, 1
+        self.assertEqual(leagues.changed_in_game(rw.read_weekend(bytes(b)), ev), [])
+        b[o + rw.W_RANDOM[0]] = 1                                  # its own weather drawn at random: changed
+        self.assertEqual(leagues.changed_in_game(rw.read_weekend(bytes(b)), ev), ['random weather'])
+        b[o + rw.W_RANDOM[0]], b[o + rw.W_DYNAMIC] = 0, 1          # dynamic weather the event hasn't: changed
+        self.assertIn('random weather', leagues.changed_in_game(rw.read_weekend(bytes(b)), ev))
+
     def test_dynamic_weather_written_as_the_event_says_and_checked(self):
         # (a stage that turns to a storm: the game's switch, its target and the server's seed in the save, time at 1x)
         ev = event(2, B_IDS)
