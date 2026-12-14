@@ -75,7 +75,8 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
-    // since 0.2.15 (14 Dec 2026): Club to World open (licences.js LC.openApp 0.2.16), driven again on acrd.14; medals
+    // since 0.2.15 (14 Dec 2026): Club to World open (licences.js LC.openApp 0.2.16), driven again on acrd.14 (and
+    // Fredriksberg's seven on acrd.15, LC.build: room to stop after the finish); medals
     // eased on the first real runs; DAILIES' cards on one grid. English only: translate at release.
     version: '0.2.16', date: '2026-12-14', title: N_("All five licences open, and medals within reach"), photo: 'remix',
     changes: [

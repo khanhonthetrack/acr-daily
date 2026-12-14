@@ -271,7 +271,10 @@ def gate_plan(st: dict | None, piece_ranges, margin=MARGIN_M, force=False):
     if s_line is not None and s_fin is not None and s_fin > s_line:
         a = _first(rules, s_line, s_line) + SPLIT_GAP_M
         b = _first(rules, s_fin, last_new + (s_fin - last_src)) - SPLIT_GAP_M
-        lo_src, hi_src = max(s_line, p0_end), min(s_fin, last_src)
+        # (forced, the finish line is at the start of the last piece: a split of the level's in that piece before its
+        # own finish would come after the line, the game's sectors out of order. Spread with the others; a long last
+        # piece, Fredriksberg's 1182 m from acrd.15 on, may hold one)
+        lo_src, hi_src = max(s_line, p0_end), (s_fin if force else min(s_fin, last_src))
         if b > a and hi_src > lo_src:
             rules.append(("split", lambda s, lo=lo_src, hi=hi_src: lo + 1e-6 < s < hi - 1e-6,
                           lambda s, lo=s_line, hi=s_fin, a=a, b=b: a + (s - lo) / (hi - lo) * (b - a)))

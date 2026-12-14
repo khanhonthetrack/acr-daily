@@ -106,10 +106,14 @@ def fill_payload(b: bytes, geoms: list[LodGeom | None]) -> bytes:
     new_lo = new_hi = None
     for li, (lod, g) in enumerate(zip(lods, geoms)):
         lay = vertex_layout(b, lod.pos_off, lod.n)
-        if lay is None:
+        empty = g is None or not len(g.tris)
+        # (a LOD that shows nothing needs only its positions and indices: one point, no triangles. Tangents, UVs and
+        # colours of a layout not understood are left as they were, never drawn. Fredriksberg's template tiles for a
+        # long finish piece, ACR DAILY 14 Dec 2026: "LOD 1: vertex data layout not understood" stopped the build)
+        if lay is None and not empty:
             raise ValueError(f"LOD {li}: vertex data layout not understood")
         n = lod.n
-        if g is None or not len(g.tris):
+        if empty:
             P = np.repeat(np.frombuffer(b, "<f4", 3, lod.pos_off).astype(np.float64)[None], n, axis=0)
             g = LodGeom(
                 P, np.tile([0, 0, 1.0], (n, 1)), np.tile([1.0, 0, 0], (n, 1)), np.zeros((n, 2)), np.zeros((0, 3), int)
@@ -123,11 +127,12 @@ def fill_payload(b: bytes, geoms: list[LodGeom | None]) -> bytes:
         T = np.vstack([g.tangents, np.repeat(g.tangents[:1], pad, axis=0)])
         UV = np.vstack([g.uvs, np.repeat(g.uvs[:1], pad, axis=0)])
         out[lod.pos_off : lod.pos_off + 12 * n] = P.astype("<f4").tobytes()
-        out[lay.tan_off : lay.tan_off + lay.tan_elem * n] = _pack_tangents(N, T, lay.tan_elem)
-        uv_all = np.repeat(UV[:, None, :], lay.num_tex, axis=1)  # every channel: the same UVs
-        dt = "<f2" if lay.uv_elem == 4 else "<f4"
-        out[lay.uv_off : lay.uv_off + lay.uv_elem * n * lay.num_tex] = uv_all.astype(dt).tobytes()
-        if lay.color_off >= 0:
+        if lay is not None:
+            out[lay.tan_off : lay.tan_off + lay.tan_elem * n] = _pack_tangents(N, T, lay.tan_elem)
+            uv_all = np.repeat(UV[:, None, :], lay.num_tex, axis=1)  # every channel: the same UVs
+            dt = "<f2" if lay.uv_elem == 4 else "<f4"
+            out[lay.uv_off : lay.uv_off + lay.uv_elem * n * lay.num_tex] = uv_all.astype(dt).tobytes()
+        if lay is not None and lay.color_off >= 0:
             # every vertex the original's most common colour: left as they were,
             # each vertex got some original vertex's colour (Sweden's snow
             # material reads them: a pattern of triangles in the snow)

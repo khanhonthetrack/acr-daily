@@ -24,6 +24,21 @@ ACR DAILY app (MIT): the app downloads its build and runs it as a command line (
 Checked with the tests (`python -m pytest tests -m "not game"`) only; not yet driven in the game. These should go back
 upstream as pull requests (AGENTS.md).
 
+## 0.4.5-acrd.15 (14 Dec 2026): room to stop after a pace-notes stage's finish on Fredriksberg
+
+23. **A finish piece long enough to stop on** (`stagegen/cli.py` `_finish_cut`, `MIN_FINISH_PIECE_M` 100 m): a
+    `--pacenotes` stage keeps the level's last piece between tile crossings; Fredriksberg's is 59 m, so the road ended
+    49 m after the forced finish and its stop control came 9 m after the line (every run braked too late: the game's
+    5 s). A last piece under 100 m takes the one before it too (Fredriksberg: 1182 m; the stop control 148 m after the
+    finish, as on the real stage). The other levels' last pieces are 141-392 m: unchanged. The join is better too (C10:
+    -27 deg; with the 59 m piece a 60 deg kink and a 13 % step that the smoothing left sharp).
+24. **A level's split inside that piece goes onto the timed road** (`gates.gate_plan` force): the finish line is at
+    the last piece's start, so a split between it and the level's own finish would come after the line, the game's
+    sectors out of order (no finish). Spread with the others, in order. (None of the eight levels has one there now.)
+25. **Emptying a template tile's other meshes needs no vertex layout** (`build/mesh_fill.py` `fill_payload`): a LOD
+    that shows nothing gets one point and no triangles; its tangents, UVs and colours are left. One of the templates
+    picked for Fredriksberg's long finish piece had a LOD the remixer can't read ("LOD 1: vertex data layout not
+    understood") and stopped the build.
 ## 0.4.5-acrd.14 (13 Dec 2026): a pace-notes stage's stop control after its finish; no ground over the road
 
 21. **The stop control goes with a moved finish** (`stagegen/build/gates.py` `stop_plan`, `STOP_KINDS`;
