@@ -87,6 +87,8 @@ import { developersPage } from './developerspage.js';
 import { donatePage } from './donatepage.js';
 import { broadcastPage, BROADCAST_HEADERS } from './broadcast.js';
 import { dailiesOverlayPage } from './dailiesoverlay.js';
+import { betsAdmin, betsControl, betsCron, betsTick, betsView, keyOk as betsKeyOk } from './streambets.js';
+import { BETS_HEADERS, betsCardPage, betsControlPage } from './streambetspage.js';
 import { rankedPage, specialPage } from './rankedpage.js';
 import { SPECIALS } from './liverallies.js';
 import { twitchStatus } from './twitch.js';
@@ -1486,6 +1488,8 @@ async function adminCall(req, env, path) {
   }
   // Twitch (src/twitchsubs.js): what is set up, and the channel's sign-in (subscribers read, EventSub set up)
   if (path === '/api/admin/twitch' && req.method === 'GET') return json(await adminTwitch(env, new URL(req.url).origin));
+  // the stream's Twitch Predictions (src/streambets.js): the card's and the control page's addresses, with their key
+  if (path === '/api/admin/bets' && req.method === 'GET') return json(await betsAdmin(env, env.SITE_URL || new URL(req.url).origin));
   if (path === '/api/admin/twitch/connect' && req.method === 'POST') {
     const r = await connectStart(env, new URL(req.url).origin);
     return r.error ? err(r.error, 409) : json(r);
@@ -1764,6 +1768,29 @@ async function route(req, env, ctx, L) {
     // scenes (src/startingsoon.js)
     if (req.method === 'GET' && path === '/broadcast/alerts') {
       return new Response(inLang(L, () => alertsPage(url.searchParams)), { headers: BROADCAST_HEADERS });
+    }
+    // ...the stream's Twitch Predictions: the card and its control page (src/streambetspage.js, src/streambets.js)
+    if (req.method === 'GET' && path === '/broadcast/bets') return new Response(betsCardPage(url.searchParams), { headers: BETS_HEADERS });
+    if (req.method === 'GET' && path === '/broadcast/bets/control') return new Response(betsControlPage(url.searchParams), { headers: BETS_HEADERS });
+    if (path === '/api/broadcast/bets' && req.method === 'GET') {
+      // with the key: the bets moved on first (at most every few seconds); without it, only what the card shows
+      const q = url.searchParams;
+      if (await betsKeyOk(env, q.get('key'))) {
+        const slot = +q.get('camslot');
+        await betsTick(env, { call: (p) => route(new Request(url.origin + p), env, ctx, L),
+          cam: q.get('cam') ? { name: q.get('cam'), slot: slot === 1 || slot === 2 ? slot : null } : null });
+      }
+      return new Response(JSON.stringify(await betsView(env)), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+    }
+    if (path === '/api/broadcast/bets/admin' && req.method === 'GET') {
+      if (!(await betsKeyOk(env, url.searchParams.get('key')))) return err('wrong key', 403);
+      return new Response(JSON.stringify(await betsAdmin(env, env.SITE_URL || url.origin)), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+    }
+    if (path === '/api/broadcast/bets/control' && req.method === 'POST') {
+      const b = await req.json().catch(() => null);
+      if (!b || !(await betsKeyOk(env, b.key))) return err('wrong key', 403);
+      const r = await betsControl(env, b);
+      return r.error ? err(r.error, 409) : json(r);
     }
     if (req.method === 'GET' && path === '/broadcast/soon') {
       return new Response(inLang(L, () => startingSoonPage(url.searchParams, env.SITE_URL || url.origin)), { headers: BROADCAST_HEADERS });
@@ -2361,6 +2388,11 @@ export default {
       const site = env.SITE_URL || 'https://acrdaily.com', L = pickLang(new Request(site));
       ctx.waitUntil(siteHookTick(env, t, (p) => route(new Request(site + p), env, ctx, L))
         .catch((e) => console.error('site webhooks', e)));
+      // the stream's Twitch Predictions (src/streambets.js): a bet left running when the stream stopped, settled
+      // (one query when there is none)
+      ctx.waitUntil(env.DB.prepare(`SELECT 1 AS x FROM stream_bets WHERE status IN ('open', 'locked') LIMIT 1`).first()
+        .then((r) => r && betsCron(env, (p) => route(new Request(site + p), env, ctx, L), t))
+        .catch((e) => console.error('stream bets', e)));
     }
     // credits (CREDITS_FROM): a finished day's wager daily
     ctx.waitUntil(settleDays(env, t, (d, s) => buildLeaderboard(env, d, s)).catch((e) => console.error('credits', e)));
