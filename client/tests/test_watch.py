@@ -33,7 +33,7 @@ class Route:
         self.points = [(i * 10.0, 0.0) for i in range(101)]
         self.length = 1000.0
 
-    def nearest(self, x, z):
+    def nearest(self, x, z, hint=None):
         return max(0, min(100, int(x / 10))), 0.0
 
 
@@ -71,6 +71,40 @@ class Following(unittest.TestCase):
         at = w.where(Driver(1, 500, 52000))
         self.assertAlmostEqual(at['progress'], 0.5)
         self.assertEqual(at['gap'], 2000)        # (#1 was there at 50 s)
+
+    def test_where_searches_around_the_car_s_last_place(self):
+        """A car is placed from where it was last time, not by the whole route each time (the whole route, many times
+        a frame, took a CPU core and TV stuttered, 15 Dec 2026): on a road back beside itself it stays on its own
+        branch; a clock gone back (a replay) is searched for on the whole route again."""
+        from acr_daily.route import Route as RealRoute
+        out = [(x * 10.0, 0.0) for x in range(101)]                # (out along z = 0, then back along z = 20)
+        back = [(1000.0 - x * 10.0, 20.0) for x in range(101)]
+        route = RealRoute(out + back)
+        a = app_with([])
+        a.dailies[2]['judge'].route = route
+        w = watch.Watch(a)
+        w.start('daily', 2)
+
+        class Car(Driver):
+            def pose(self, now):
+                return (self._x, 0.0, self._z, 0.0, 0.0, 0.0)
+        d = Car(1, 510, 150000)
+        d._z = 20.0
+        w.where(d, now=1.0)
+        self.assertEqual(d._route_at[1], 150)                      # (510 on the way back: index 150)
+        d._x, d._z, d._ms = 500.0, 9.0, 151000                     # (nearer the way out, but it is coming back)
+        self.assertGreater(w.where(d, now=2.0)['progress'], 0.5)
+        self.assertEqual(d._route_at[1], 151)
+        d._ms = 60000                                              # (a replay: its clock went back)
+        self.assertLess(w.where(d, now=3.0)['progress'], 0.5)
+        self.assertEqual(d._route_at[1], 50)
+        # (the whole route searched only then: around the hint otherwise)
+        calls = []
+        real = route.nearest
+        route.nearest = lambda x, z, hint=None: calls.append(hint) or real(x, z, hint)
+        d._ms = 61000
+        w.where(d, now=4.0)
+        self.assertEqual(calls, [50])
 
     def test_the_finish_with_the_games_penalties_once_on_the_board(self):
         """At the finish their clock alone left out the game's penalties ("+23.1 P9" for a 4:48.4, the user's TV,

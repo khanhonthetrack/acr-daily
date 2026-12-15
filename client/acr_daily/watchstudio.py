@@ -14,8 +14,9 @@ import json
 import math
 import os
 import threading
+import time
 
-TOP = 10                       # the board's first this many
+TOP = 10                      # the board's first this many
 SECTION_M = 260.0              # a key section's length along the road
 SECTIONS = 3                   # key sections shown, in turn
 COLOURS = [(227, 6, 19), (255, 214, 10), (48, 209, 88), (91, 168, 255), (191, 90, 242), (255, 159, 67),
@@ -61,7 +62,12 @@ def times_at(trace, route):
     """A run's clock at each route index (the first time it was nearest there; gaps filled from before), or None."""
     at = [None] * len(route.points)
     idx = None
-    for s in trace:
+    # (in a thread, TV's comparison: a breath now and then, so the app's own loop isn't starved meanwhile; a long
+    # stage's runs held it whole seconds and the cars on TV stood still, 15 Dec 2026)
+    bg = threading.current_thread() is not threading.main_thread()
+    for k, s in enumerate(trace):
+        if bg and k % 200 == 199:
+            time.sleep(0.002)
         if not isinstance(s, (list, tuple)) or len(s) < 3:
             continue
         idx, _d = route.nearest(s[1], s[2], idx)

@@ -356,7 +356,7 @@ class Watch:
         j = self.judge()
         if pose is None or ms is None or j is None or not getattr(j, 'route', None) or not j.route.length:
             return None
-        idx, _dist = j.route.nearest(pose[0], pose[2])
+        idx = self._route_idx(d, j.route, pose, ms)
         progress = j.route.cum[idx] / j.route.length
         # (their time held at the finish: past it their samples' clock runs on, the car rolling to a stop; the user,
         # 26 Nov 2026: "the times are still running even if the car already finished". Their app says where it
@@ -381,6 +381,21 @@ class Watch:
             else:
                 self._ask_board(d)
         return {'progress': progress, 'ms': ms, 'gap': gap, 'km': j.route.cum[idx] / 1000.0}
+
+    @staticmethod
+    def _route_idx(d, route, pose, ms):
+        """Where on the route a car is drawn: searched around where it was last time (route.nearest's hint), the
+        whole route only when that isn't near, or the car's clock went back or far ahead (a replay, a new run). Each
+        car is placed many times a frame (followed, the rows, the director, the commentators): the whole route every
+        time took a CPU core on a long stage with a few cars on it (TV stuttering, py-spy, 15 Dec 2026)."""
+        last = d.__dict__.get('_route_at')
+        hint = None
+        if last is not None and last[0] is route and last[2] is not None and ms is not None \
+                and -1000 <= ms - last[2] <= 10000:
+            hint = last[1]
+        idx, _dist = route.nearest(pose[0], pose[2], hint)
+        d.__dict__['_route_at'] = (route, idx, ms)
+        return idx
 
     def _ask_board(self, d, now=None):
         """A daily's car just finished and its run not on the board yet: the board asked again now and then (every
