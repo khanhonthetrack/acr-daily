@@ -75,6 +75,14 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    // (English only so far: translated when it is released)
+    version: '0.2.19', date: '2026-12-16', title: N_("Licence stages built faster"), photo: 'remix',
+    changes: [
+      BETTER(N_("CAREER › LICENCES: BUILD ALL makes up to three stages at once, so a whole licence is ready in about half the time.")),
+      NOTE(N_("How many at once depends on your PC's processor and free memory. With little memory free it stays at one.")),
+    ],
+  },
+  {
     // World Rally Series '27 (src/wrs.js, the user 15 Dec 2026): the preseason from 18 Dec, Season 1 from 8 Jan 2027;
     // its sessions in RANKED (a card a round, the car picked once), its pages /wrs and /wrs/<round>.
     version: '0.2.18', date: '2026-12-15', title: N_("World Rally Series '27"), photo: 'leagues',
