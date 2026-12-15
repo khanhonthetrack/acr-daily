@@ -5,15 +5,16 @@ ACR DAILY's season championship for the World Rally Cars. Its sessions run as ra
 
 ## The year
 
-Four seasons of 12 weekends, a week off between them:
+Four seasons of 12 weekends, a week off between them, on CAREER's Road to Pro weeks (Tuesday to Monday from Tue 5 Jan 2027,
+week 13 off): each event is that week's Friday to Sunday, and both are off the same week.
 
 | Season | Weekends |
 |---|---|
-| Preseason (not counted) | 18–20 Dec (Gravel Shakedown: Wales → Greece) and 25–27 Dec 2026 (Christmas Snow Rally: Sweden → Monte Carlo) |
-| Season 1 | 1 Jan – 21 Mar 2027 |
-| Season 2 | 2 Apr – 20 Jun 2027 (calendar to come) |
-| Season 3 | 2 Jul – 19 Sep 2027 (calendar to come) |
-| Season 4 | 1 Oct – 19 Dec 2027 (calendar to come) |
+| Preseason (not counted) | 18–20 Dec (Gravel Shakedown: Wales → Greece), 25–27 Dec (Christmas Snow Rally: Sweden → Monte Carlo), 1–3 Jan (New Year Rally: Alsace) |
+| Season 1 | 8 Jan – 28 Mar 2027 (off 2–4 Apr) |
+| Season 2 | 9 Apr – 27 Jun 2027 (calendar to come) |
+| Season 3 | 9 Jul – 26 Sep 2027 (calendar to come) |
+| Season 4 | 8 Oct – 26 Dec 2027 (calendar to come) |
 
 ## The rules
 

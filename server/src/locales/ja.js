@@ -3910,5 +3910,8 @@ export default {
  "disqualified": "失格",
  "you never started this rally": "このラリーにはスタートしていません",
  "already past SS{0}": "すでにSS{0}を過ぎています",
- "Three days, six stages: a short service park after SS3, a long one before SS6, the power stage. Hardcore, no ABS, no TC.": "3日間、6ステージ：SS3の後に短いサービスパーク、パワーステージのSS6の前に長いサービスパーク。ハードコア、ABSなし、TCなし。"
+ "Three days, six stages: a short service park after SS3, a long one before SS6, the power stage. Hardcore, no ABS, no TC.": "3日間、6ステージ：SS3の後に短いサービスパーク、パワーステージのSS6の前に長いサービスパーク。ハードコア、ABSなし、TCなし。",
+ "Preseason on the next three weekends, just for fun and practice. Season 1 starts on Friday 8 January 2027, on Road to Pro's weeks.": "次の3週末はプレシーズン、楽しみと練習のためです。シーズン1は2027年1月8日（金）、Road to Proの週に合わせてスタート。",
+ "One event a weekend, six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC. World Rally Cars, Hardcore Mode, points to the top 50. Season 1 from 8 January 2027; three preseason events before it.": "毎週末1イベント、6セッション：金・土・日の12:00と20:00（UTC）。ワールドラリーカー、ハードコアモード、上位50人にポイント。シーズン1は2027年1月8日から、その前に3つのプレシーズンイベント。",
+ "The year starts on tarmac in one country: vineyard lanes and Vosges forest in Alsace, the last practice before Season 1.": "一年は1か国のターマックで始まる：アルザスのブドウ畑の道とヴォージュの森、シーズン1前の最後の練習。"
 };

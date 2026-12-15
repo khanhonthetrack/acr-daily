@@ -3910,5 +3910,8 @@ export default {
  "disqualified": "kizárva",
  "you never started this rally": "el sem indultál ezen a ralin",
  "already past SS{0}": "már túl vagy az SS{0}-on",
- "Three days, six stages: a short service park after SS3, a long one before SS6, the power stage. Hardcore, no ABS, no TC.": "Három nap, hat szakasz: rövid szervizpark a 3. után, hosszú a 6., a Power Stage előtt. Hardcore, ABS és TC nélkül."
+ "Three days, six stages: a short service park after SS3, a long one before SS6, the power stage. Hardcore, no ABS, no TC.": "Három nap, hat szakasz: rövid szervizpark a 3. után, hosszú a 6., a Power Stage előtt. Hardcore, ABS és TC nélkül.",
+ "Preseason on the next three weekends, just for fun and practice. Season 1 starts on Friday 8 January 2027, on Road to Pro's weeks.": "Szezon előtti futamok a következő három hétvégén, szórakozásra és gyakorlásra. Az 1. szezon 2027. január 8-án, pénteken indul, a Road to Pro heteivel.",
+ "One event a weekend, six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC. World Rally Cars, Hardcore Mode, points to the top 50. Season 1 from 8 January 2027; three preseason events before it.": "Hétvégente egy futam, hat menet: péntek, szombat és vasárnap 12:00-kor és 20:00-kor (UTC). World Rally autók, Hardcore mód, pont az első 50-nek. Az 1. szezon 2027. január 8-án indul; előtte három szezon előtti futam.",
+ "The year starts on tarmac in one country: vineyard lanes and Vosges forest in Alsace, the last practice before Season 1.": "Az év aszfalton kezdődik, egy országban: szőlősorok közti utak és vogézi erdők Elzászban, az utolsó gyakorlás az 1. szezon előtt."
 };

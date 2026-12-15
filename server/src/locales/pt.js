@@ -3946,5 +3946,8 @@ export default {
  "disqualified": "desclassificado",
  "you never started this rally": "você nunca largou neste rali",
  "already past SS{0}": "já passou da PE{0}",
- "Three days, six stages: a short service park after SS3, a long one before SS6, the power stage. Hardcore, no ABS, no TC.": "Três dias, seis especiais: um parque de assistência curto após a PE3, um longo antes da PE6, a power stage. Hardcore, sem ABS e sem TC."
+ "Three days, six stages: a short service park after SS3, a long one before SS6, the power stage. Hardcore, no ABS, no TC.": "Três dias, seis especiais: um parque de assistência curto após a PE3, um longo antes da PE6, a power stage. Hardcore, sem ABS e sem TC.",
+ "Preseason on the next three weekends, just for fun and practice. Season 1 starts on Friday 8 January 2027, on Road to Pro's weeks.": "Pré-temporada nos próximos três fins de semana, para diversão e treino. A temporada 1 começa na sexta, 8 de janeiro de 2027, nas semanas do Road to Pro.",
+ "One event a weekend, six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC. World Rally Cars, Hardcore Mode, points to the top 50. Season 1 from 8 January 2027; three preseason events before it.": "Um evento por fim de semana, seis sessões: sexta, sábado e domingo às 12:00 e 20:00 UTC. World Rally Cars, modo Hardcore, pontos para os 50 primeiros. Temporada 1 a partir de 8 de janeiro de 2027; antes, três eventos de pré-temporada.",
+ "The year starts on tarmac in one country: vineyard lanes and Vosges forest in Alsace, the last practice before Season 1.": "O ano começa no asfalto em um só país: estradas entre vinhedos e florestas dos Vosges na Alsácia, o último treino antes da temporada 1."
 };

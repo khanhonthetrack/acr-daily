@@ -83,7 +83,7 @@ export const CHANGELOG = [
       NEW(N_("Three days, six stages: a short service park after SS3, a long one before SS6, the power stage. Hardcore, no ABS, no TC.")),
       NEW(N_("Retired? Come back for the power stage after the long service park. Its top 20 get bonus points.")),
       NEW(N_("Points to the top 50 of each event, your best 8 of 12 count. A stage you don't finish counts as 30:00; with three starts or more, your average counts.")),
-      NOTE(N_("Preseason this weekend and next, just for fun and practice. Season 1 starts on Friday 1 January 2027.")),
+      NOTE(N_("Preseason on the next three weekends, just for fun and practice. Season 1 starts on Friday 8 January 2027, on Road to Pro's weeks.")),
       NEW(N_("Its calendar, standings and every event's itinerary on acrdaily.com/wrs.")),
     ],
   },

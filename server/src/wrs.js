@@ -66,12 +66,14 @@ export const WRS = {
   champion: 'badge:wrs-champion',
 };
 
-// The four seasons of the year: each 12 weekends from its first Friday, a week off after (52 weeks), from the first
-// Friday of 2027 (the user, 15 Dec 2026: "shift the championship to the first friday of 2027"). Before it, season 0:
-// the preseason, two weekends run the same way that count for nothing ("just for fun and practice").
-const S1 = Date.UTC(2027, 0, 1);                       // Friday 1 January 2027, 00:00 UTC
+// The four seasons of the year: each 12 weekends, a week off after (52 weeks), on CAREER's Road to Pro weeks (the user,
+// 15 Dec 2026: "Align the calendars"): its seasons start on Tuesday 5 January 2027, 13 weeks of Tuesday to Monday, week 13
+// off; an event is that week's Friday to Sunday, so Season 1 starts on Friday 8 January 2027 and both have the same week
+// off. Before it, season 0: the preseason, three weekends run the same way that count for nothing ("just for fun and
+// practice"; "make one more preseason beforehand (so 3 in total)").
+const S1 = Date.UTC(2027, 0, 8);                       // Friday 8 January 2027, 00:00 UTC (Road to Pro's week 1: Tue 5 Jan)
 export const SEASONS = [
-  { no: 0, from: Date.UTC(2026, 11, 18), weeks: 2, counts: false, name: 'Preseason' },
+  { no: 0, from: Date.UTC(2026, 11, 18), weeks: 3, counts: false, name: 'Preseason' },
   ...[1, 2, 3, 4].map((no) => ({ no, from: S1 + (no - 1) * 13 * WEEK, weeks: WRS.weeks, counts: true, name: `Season ${no}` })),
 ];
 /** A season by its number. */
@@ -83,7 +85,7 @@ export const seasonOf = (no) => SEASONS.find((x) => x.no === no) || null;
 // wrs_itineraries (migration 0086), filled from a file kept off the repository (tools/wrs_itinerary.mjs), read by
 // loadItineraries. The poster: brand/wrs/<round id>.jpg.
 export const CALENDARS = {
-  // the preseason (18-20 and 25-27 December 2026): run as the rounds are, counted for nothing
+  // the preseason (18-20 Dec, 25-27 Dec 2026, 1-3 Jan 2027): run as the rounds are, counted for nothing
   0: [
     // (the country changes at the middle service park; SS1 short, SS2 long, SS3 = SS1 again; SS6, the power stage, a
     // stage of its own. The user, 15 Dec 2026: "do two mixed events ... test the mixed countries setup, also ... SS1 and
@@ -92,8 +94,10 @@ export const CALENDARS = {
       about: N_('The first taste of the World Rally Cars, on gravel in two countries: in Wales a short stage twice around a long one, then Greece after the service park, with its own power stage to finish.') },
     { name: 'Christmas Snow Rally', tag: 'Sweden · Monte Carlo', accent: '#E8364F',
       about: N_('Christmas on snow in two countries: in the Swedish forest a short stage twice around a long one, then the Alpine cols after the service park, with their own power stage to finish.') },
+    { name: 'New Year Rally', tag: 'Alsace', accent: '#5BC0EB',
+      about: N_('The year starts on tarmac in one country: vineyard lanes and Vosges forest in Alsace, the last practice before Season 1.') },
   ],
-  // Season 1 (1 January to 21 March 2027): Monte Carlo opens it and Sweden is in February, as in the real season
+  // Season 1 (8 January to 28 March 2027): Monte Carlo opens it and Sweden is in February, as in the real season
   1: [
     { name: 'Col de Turini Rally', tag: 'Monte Carlo', accent: '#C9A227',
       about: N_('The year opens in the Alps above the Riviera: dry tarmac, ice in the shade and snow on the col.') },

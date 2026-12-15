@@ -3910,5 +3910,8 @@ export default {
  "disqualified": "已取消资格",
  "you never started this rally": "你没有在这场拉力赛出发",
  "already past SS{0}": "已经过了 SS{0}",
- "Three days, six stages: a short service park after SS3, a long one before SS6, the power stage. Hardcore, no ABS, no TC.": "三天，六个赛段：SS3 后进短维修区，SS6（超级赛段）前进长维修区。硬核，无 ABS，无 TC。"
+ "Three days, six stages: a short service park after SS3, a long one before SS6, the power stage. Hardcore, no ABS, no TC.": "三天，六个赛段：SS3 后进短维修区，SS6（超级赛段）前进长维修区。硬核，无 ABS，无 TC。",
+ "Preseason on the next three weekends, just for fun and practice. Season 1 starts on Friday 8 January 2027, on Road to Pro's weeks.": "接下来三个周末是季前赛，娱乐和练习。第 1 赛季于 2027 年 1 月 8 日（周五）开始，与 Road to Pro 的周次对齐。",
+ "One event a weekend, six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC. World Rally Cars, Hardcore Mode, points to the top 50. Season 1 from 8 January 2027; three preseason events before it.": "每周末一站，六场：周五、周六、周日的 12:00 和 20:00（UTC）。世界拉力赛车，硬核模式，前 50 名得分。第 1 赛季从 2027 年 1 月 8 日开始，之前有三站季前赛。",
+ "The year starts on tarmac in one country: vineyard lanes and Vosges forest in Alsace, the last practice before Season 1.": "新的一年从一个国家的柏油路开始：阿尔萨斯的葡萄园小路和孚日森林，第 1 赛季前的最后一次练习。"
 };

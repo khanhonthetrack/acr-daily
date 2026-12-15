@@ -85,7 +85,7 @@ export function rankedPage(env) {
   <a class="sphero" href="/wrs" style="border-top-color:#FF5B1F;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)">
     <img src="${esc(wrsArt(env))}/banner.jpg" alt="${esc(WRS.name)}" loading="lazy">
     <div class="b"><div class="k" style="color:#FF5B1F">${esc(t('Season championship'))}</div><div class="n">${esc(WRS.name)}</div>
-    <div class="f">${esc(t('One event a weekend, six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC. World Rally Cars, Hardcore Mode, points to the top 50. Season 1 from 1 January 2027; preseason events before it.'))}</div>
+    <div class="f">${esc(t('One event a weekend, six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC. World Rally Cars, Hardcore Mode, points to the top 50. Season 1 from 8 January 2027; three preseason events before it.'))}</div>
     <span class="go" style="background:#FF5B1F;color:#fff">${esc(t('Calendar and standings ›'))}</span></div></a>
   <div id="rksp"></div>
   <h2>${esc(t('Next sessions'))}</h2>

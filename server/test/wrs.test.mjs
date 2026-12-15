@@ -42,16 +42,19 @@ const call = async (fn, f, path, me, now, body = null) => {
   return { status: res.status, body: await res.json() };
 };
 
-test('the calendar: the preseason from 18 Dec, Season 1 from Friday 1 January 2027, a week off between seasons', () => {
-  assert.deepEqual(SEASONS.map((s) => new Date(s.from).toISOString().slice(0, 10)), ['2026-12-18', '2027-01-01', '2027-04-02', '2027-07-02', '2027-10-01']);
+test('the calendar: three preseason weekends from 18 Dec, Season 1 from Friday 8 January 2027 on Road to Pro\'s weeks, a week off between seasons', () => {
+  assert.deepEqual(SEASONS.map((s) => new Date(s.from).toISOString().slice(0, 10)), ['2026-12-18', '2027-01-08', '2027-04-09', '2027-07-09', '2027-10-08']);
+  // (Road to Pro's seasons start on Tuesday 5 January 2027, 13 weeks: each event is the Friday of its week, 3 days on)
+  for (const s of SEASONS.slice(1)) assert.equal((s.from - Date.UTC(2027, 0, 5)) % (13 * 7 * DAY), 3 * DAY);
   assert.equal(new Date(SEASONS[1].from).getUTCDay(), 5);                 // a Friday
-  assert.equal(roundsOf(0).length, 2);
+  assert.equal(roundsOf(0).length, 3);
+  assert.equal(new Date(roundOf(0, 3).from).toISOString().slice(0, 10), '2027-01-01');
   assert.equal(roundsOf(1).length, 12);
   assert.equal(roundsOf(2).length, 0);                                     // (Season 2's calendar: not out yet)
   const r = roundOf(0, 1);
   assert.deepEqual(r.sessions.map((x) => new Date(x.starts).toISOString().slice(5, 16)),
     ['12-18T12:00', '12-18T20:00', '12-19T12:00', '12-19T20:00', '12-20T12:00', '12-20T20:00']);
-  assert.equal(new Date(roundOf(1, 12).sessions[5].starts).toISOString(), '2027-03-21T20:00:00.000Z');
+  assert.equal(new Date(roundOf(1, 12).sessions[5].starts).toISOString(), '2027-03-28T20:00:00.000Z');
   // (no stages in the code: the itineraries are secret until their Friday; each event's places and days are)
   assert.equal(roundOf(1, 3).stages, null);
   assert.deepEqual(roundOf(0, 1).places, ['Wales', 'Greece']);
@@ -220,16 +223,16 @@ test('a driver who retired comes back for SS6 (the power stage): the stages miss
 
 test('the API: the season, its itinerary only from Friday 00:00, a round\'s classification; the awards once a round is over', async () => {
   const f = world();
-  const before = await call(wrsApi, f, '/api/wrs?season=1', null, Date.UTC(2026, 11, 31, 12));
+  const before = await call(wrsApi, f, '/api/wrs?season=1', null, Date.UTC(2027, 0, 7, 12));
   assert.equal(before.status, 200);
   assert.equal(before.body.rounds.length, 12);
-  assert.equal(before.body.rounds[0].stages, null);                 // (the itinerary: Friday 1 January 00:00)
+  assert.equal(before.body.rounds[0].stages, null);                 // (the itinerary: Friday 8 January 00:00)
   assert.equal(before.body.rounds[0].state, 'upcoming');
-  const out = await call(wrsApi, f, '/api/wrs/s1r01', null, Date.UTC(2027, 0, 1, 0, 1));
+  const out = await call(wrsApi, f, '/api/wrs/s1r01', null, Date.UTC(2027, 0, 8, 0, 1));
   assert.equal(out.body.round.stages.length, 6);
   assert.equal(out.body.round.state, 'itinerary');
   assert.equal(out.body.round.km, 42);                             // (6 x 7 km in this world)
-  assert.equal((await call(wrsApi, f, '/api/wrs/s1r13', null, Date.UTC(2027, 0, 1))).status, 404);
+  assert.equal((await call(wrsApi, f, '/api/wrs/s1r13', null, Date.UTC(2027, 0, 8))).status, 404);
 
   // round 1 driven: Ann twice (her best counts), Ben once, Cat a DNF on SS2
   const r = roundOf(1, 1);

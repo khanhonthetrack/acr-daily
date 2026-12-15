@@ -409,6 +409,7 @@ function scene(g, defs, place, look, W, H, seed, accent, withCar) {
 const RECIPES = {
   s0r01: [{ mood: 'morning', fog: true, cloudy: true }, { mood: 'midday' }],
   s0r02: [{ mood: 'dusk', snow: true, christmas: true }, { mood: 'night', snow: true }],
+  s0r03: [{ mood: 'dawn', fog: true }],
   s1r01: [{ mood: 'night', snow: true }],
   s1r02: [{ mood: 'grey', rain: true, fog: true }],
   s1r03: [{ mood: 'midday' }],
@@ -529,7 +530,7 @@ document.fonts.ready.then(() => {
   else if (only === 'logo' || only === 'logo-light') {
     const svg = h('svg', { width: 600, height: 340, viewBox: '0 0 600 340' }); svg.appendChild(plate(0, 10, 0.95, only === 'logo-light')); out.appendChild(svg);
   } else if (only === 'tile') out.appendChild(banner(640, 360, { scale: 0.86, y: 0.5 }));
-  else if (only === 'banner') out.appendChild(banner(1200, 630, { scale: 1.25, y: 0.42, line: 'SEASON 1 FROM 1 JANUARY 2027  ·  PRESEASON NOW', sub: 'FRI · SAT · SUN  12:00 & 20:00 UTC  ·  WORLD RALLY CARS  ·  HARDCORE' }));
+  else if (only === 'banner') out.appendChild(banner(1200, 630, { scale: 1.25, y: 0.42, line: 'SEASON 1 FROM 8 JANUARY 2027  ·  PRESEASON NOW', sub: 'FRI · SAT · SUN  12:00 & 20:00 UTC  ·  WORLD RALLY CARS  ·  HARDCORE' }));
   else if (only === 'hero') out.appendChild(banner(1920, 640, { plate: false }));
   else { document.body.style.overflow = 'auto'; for (const rd of D.rounds) out.appendChild(poster(rd)); }
   document.title = 'ready';
