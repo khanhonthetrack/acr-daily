@@ -2,7 +2,7 @@
 // (src/leaguepages.js shell()), the guide (src/guidepage.js) and a daily's statistics (src/statspage.js).
 //
 // The logo, then the parts of the game as the app names them (client tabsui.py NAV): DAILIES, TIME TRIAL, COMPETITIONS
-// and COMMUNITY, the last two drop-downs: COMPETITIONS holds Rallies, 1V1, Cups, Ranked, Custom events and Licences,
+// and COMMUNITY, the last two drop-downs: COMPETITIONS holds World Rally Series, Ranked, Rallies, Custom events, 1V1, Cups and Licences,
 // COMMUNITY holds Ranking, Teams, Liveries, ACR Remixer, Discord and Donate. Each is grey; the part this page is in is underlined in its
 // colour (the game's modes' colours, as in the app), each item of a drop-down has its colour as a bar. On the right:
 // how to play (in words while signed out, a ? signed in), the inbox and the credits (signed in), the language and
@@ -42,16 +42,17 @@ export function siteHeader(env = {}, opts = {}) {
 <a class="l" href="/" data-k="daily" style="--m:${C.daily}">${t('Dailies')}</a>
 <a class="l" href="/tt" data-k="tt" style="--m:${C.tt}">${t('Time trial')}</a>
 ${group('comp', t('Competitions'), C.leagues, [
-    item('leagues', '/rallies', t('Rallies'), t('Rallies anyone made, and championships'), C.leagues),
-    item('1v1', '/1v1', '1V1', t('Challenge a driver, stake credits'), C['1v1']),
-    item('cups', '/cups', t('Cups'), t('Knockouts of 1V1s'), C.cups),
-    // RANKED: a page of its own, as the game's (the user, 24 Nov 2026: "a page called RANKED (instead of listing
-    // ranked results)"; src/rankedpage.js)
+    // in order: the official ones, the players' own events, driver against driver, then the licences (the user, 15 Dec 2026)
     // WORLD RALLY SERIES: the season championship of the World Rally Cars (the user, 15 Dec 2026; src/wrspage.js)
     item('wrs', '/wrs', "World Rally Series '27", t('The season championship: one event a weekend'), '#FF5B1F'),
+    // RANKED: a page of its own, as the game's (the user, 24 Nov 2026: "a page called RANKED (instead of listing
+    // ranked results)"; src/rankedpage.js)
     item('ranked', '/ranked', t('Ranked'), t('Official rallies every hour: the next sessions'), C.ranking),
+    item('leagues', '/rallies', t('Rallies'), t('Rallies anyone made, and championships'), C.leagues),
     // CUSTOM: the players' own sessions, made here, driven as ranked (the user, 4 Dec 2026; src/customevents.js)
     item('custom', '/custom', t('Custom events'), t('Your own multi-stage event: stages, timing, crews'), C.ranking),
+    item('1v1', '/1v1', '1V1', t('Challenge a driver, stake credits'), C['1v1']),
+    item('cups', '/cups', t('Cups'), t('Knockouts of 1V1s'), C.cups),
     // LICENCES: under Competitions for now (the user, 14 Dec 2026: "the licences should be linked to the main page, maybe
     // competitions for now"; src/licencespage.js)
     item('licences', '/licences', t('Licences'), t('Rookie to World: short tests, a medal on each'), C.licences)])}
