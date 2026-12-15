@@ -10,7 +10,7 @@
 //   - Peugeot 206 WRC and Citroen Xsara WRC, one table; Hardcore Mode, no ABS or traction control
 //   - a stage not finished (retired, restarted, not driven) counts as 30:00; a start left unfinished still counts
 //   - a driver's starts in one round: 1 or 2, their best total counts; 3 or more, the average of all of them
-//   - points to the round's top 50 (100, 90, 82 ... 15); the season: each driver's best 8 rounds
+//   - points to the round's top 100 (100, 90, 82 ... 1); the season: each driver's best 8 rounds
 //   - 50 credits for every finished start; a trophy for each round won; the champion's badge
 //   - not counted for the daily rating
 //
@@ -41,6 +41,7 @@ export const WRS = {
     { day: 2, hour: 12, label: 'Sun 12:00' }, { day: 2, hour: 20, label: 'Sun 20:00' },
   ],
   signupMs: 30 * MIN,
+  listAheadMs: 4 * DAY,         // a round's card is on RANKED from its week's Monday 00:00 UTC, before its itinerary (the user, 15 Dec 2026)
   openMs: 150 * MIN,            // a session runs this long from its hour (6 stages, the queue, the breaks)
   breakMs: 2 * MIN,             // between stages
   serviceMs: 5 * MIN,           // at each service park (before SS4, before SS6)
@@ -60,8 +61,11 @@ export const WRS = {
   rounds: 12,
   weeks: 12,
   stages: 6,
-  // the points of a round's places 1..50: 100, 90, 82, 76, 71, 67, 64, 61, 58, 55, then one less a place (11th 54 ... 50th 15)
-  points: [100, 90, 82, 76, 71, 67, 64, 61, 58, 55, ...Array.from({ length: 40 }, (_, k) => 54 - k)],
+  // the points of a round's places 1..100 (the user, 15 Dec 2026: "points are for top 100", the power stage's stay top 20):
+  // 100, 90, 82, 76, 71, 67, 64, 61, 58, 55, then one less a place (11th 54 ... 50th 15), then one less every five places
+  // (51st-55th 10 ... 96th-100th 1)
+  points: [100, 90, 82, 76, 71, 67, 64, 61, 58, 55, ...Array.from({ length: 40 }, (_, k) => 54 - k),
+    ...Array.from({ length: 50 }, (_, k) => 10 - Math.floor(k / 5))],
   rules: { hardcore: true, assists: 'off' },
   champion: 'badge:wrs-champion',
 };
@@ -187,6 +191,8 @@ export function seasonAt(t) {
   const s = SEASONS.find((x) => t < x.from + WEEK * x.weeks) || SEASONS[SEASONS.length - 1];
   return { ...s, to: s.from + (s.weeks - 1) * WEEK + 2 * DAY, calendar: !!CALENDARS[s.no] };
 }
+/** A session's round listed ahead of its weekend, its itinerary not out yet: when it will be (ms), else null. */
+export const itineraryAt = (s, now) => { const from = s.listFrom + WRS.listAheadMs; return now < from ? from : null; };
 /** The itinerary is out (from the round's Friday 00:00 UTC). */
 export const revealed = (r, now) => now >= r.from;
 
@@ -204,7 +210,7 @@ export function wrsSeries(key) {
     wrs: { season: r.season, round: r.no, slot: x.slot, id: r.id, name: r.name, tag: r.tag, counts: r.season > 0 },
     about: r.about, cars: WRS.cars, carClasses: [...new Set(WRS.cars.map((n) => (CARS.find((c) => c.name === n) || {}).cls))],
     carClass: (CARS.find((c) => c.name === WRS.cars[0]) || {}).cls, rally: r.places.join(' · '), stages: WRS.stages,
-    starts: x.starts, signupFrom: x.starts - WRS.signupMs, listFrom: r.from, openMs: WRS.openMs, prize: WRS.prize,
+    starts: x.starts, signupFrom: x.starts - WRS.signupMs, listFrom: r.from - WRS.listAheadMs, openMs: WRS.openMs, prize: WRS.prize,
   };
 }
 /** A session's series with its round's stages (s.fixed: liverallies drawSession), from the itineraries; null without one. */
@@ -222,12 +228,13 @@ export function wrsByHolder(holder, opens) {
   const x = r && r.sessions.find((y) => y.starts === opens);
   return x ? wrsSeries(x.key) : null;
 }
-/** The sessions listed at `now` (from their round's itinerary to their close): RANKED's special events. */
+/** The sessions listed at `now` (from their round's Monday, WRS.listAheadMs before its itinerary, to their close):
+ *  RANKED's special events. The list never has the stages. */
 export function wrsListed(now) {
   const out = [];
   for (const s of SEASONS) {
     for (const r of roundsOf(s.no)) {
-      if (now < r.from || now >= r.ends) continue;
+      if (now < r.from - WRS.listAheadMs || now >= r.ends) continue;
       for (const x of r.sessions) if (now < x.starts + WRS.openMs) out.push(wrsSeries(x.key));
     }
   }

@@ -3159,5 +3159,8 @@
  "BACK FOR SS%d": "回来跑 SS%d",
  "short service park before SS%d: 30 min of repairs": "SS%d 前短维修区：维修 30 分钟",
  "long service park before SS%d: 90 min of repairs": "SS%d 前长维修区：维修 90 分钟",
- "SS%d is the power stage": "SS%d 是 Power Stage"
+ "SS%d is the power stage": "SS%d 是 Power Stage",
+ "GENERAL": "常规",
+ "Ask me after each stage": "每个赛段后询问我",
+ "A question, a voice message or a comment about your run. Off: no window to skip.": "关于本次比赛的问题、语音留言或评论。关闭后不再弹出需要跳过的窗口。"
 }

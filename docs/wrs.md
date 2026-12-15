@@ -34,7 +34,8 @@ week 13 off): each event is that week's Friday to Sunday, and both are off the s
 - **A stage you don't finish** (retired, restarted, not driven) counts as **30:00**. A start left unfinished still counts.
   A disqualified start counts every stage as 30:00. Registering and not starting is not a start.
 - **Several starts in one event:** one or two, your best total counts; three or more, the average of all of them.
-- **Points** to the top 50 of each event: 100, 90, 82, 76, 71, 67, 64, 61, 58, 55, then one less a place (50th: 15).
+- **Points** to the top 100 of each event: 100, 90, 82, 76, 71, 67, 64, 61, 58, 55, then one less a place (50th: 15), then one less
+  every five places (51st to 55th: 10, 96th to 100th: 1).
   Equal scores share a place.
 - **Power stage points:** SS6's top 20 get 20 down to 1, from each driver's best SS6 of the weekend (any start, one
   back after retiring too). An event's points = its place's points + these.
@@ -48,7 +49,8 @@ week 13 off): each event is that week's Friday to Sunday, and both are off the s
 - `/wrs` (and `/wrs?season=N`): the series, this weekend's sessions, the calendar, the standings, how it works.
 - `/wrs/s1r03`: an event: poster, facts, its six sessions (register here), the itinerary once out, the classification.
 - `/api/wrs`, `/api/wrs/<s1r03>`: the same data as JSON.
-- RANKED (website and app): one card for the round's next session.
+- RANKED (website and app): one card for the round's next session, from its week's Monday 00:00 UTC (`WRS.listAheadMs`;
+  the stages still only from Friday 00:00). The home page's strip: a preseason event's from Monday too, to `/wrs`; a season's from Friday.
 
 ## Code
 

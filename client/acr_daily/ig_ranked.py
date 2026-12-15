@@ -369,7 +369,10 @@ def wrs_card(ig, spc, now):
     elif phase == 'running':
         act = hairline_chip(_('UNDER WAY'), WRS_COLOUR)
     else:
-        act = hairline_chip(_('OPENS %s') % liverally.hm(spc.get('signupOpens') or spc['starts']), MUTED)
+        opens = spc.get('signupOpens') or spc['starts']      # (days ahead: its day too, 'OPENS Fri 11:30')
+        day = lambda ms: time.localtime(ms / 1000)[:3]
+        act = hairline_chip(_('OPENS %s') % (liverally.hm(opens) if day(opens) == day(now)
+                                             else i18n.strftime('%a %H:%M', time.localtime(opens / 1000))), MUTED)
     clock = col(kicker(_('STARTS IN') if phase in ('signup', 'upcoming') else _('STARTED'), j=2),
                 txt(liverally.left(spc['starts'] - now) if phase in ('signup', 'upcoming') else liverally.hm(spc['starts']), 34,
                     'bold', WHITE, j=2), va='c')

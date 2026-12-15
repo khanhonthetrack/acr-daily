@@ -186,10 +186,10 @@ export function wrsPage(env, season) {
     <div><b>${esc(t('The score'))}</b><ul>
       <li>${esc(t('A stage you do not finish (retired, restarted, not driven) counts as 30:00. A start left unfinished still counts.'))}</li>
       <li>${esc(t('One or two starts: your best total counts. Three or more: the average of all of them.'))}</li>
-      <li>${esc(t('Points to the top 50 of each event; the season counts your best 8 of 12.'))}</li>
+      <li>${esc(t('Points to the top 100 of each event; the season counts your best 8 of 12.'))}</li>
       <li>${esc(t('The power stage (SS6): 20 points for the fastest down to 1 for 20th, from your best SS6 of the weekend.'))}</li>
       <li>${esc(t('50 credits for every finished start. A trophy for each event won, a badge for the champion.'))}</li></ul>
-      <div class="ptab">${WRS.points.slice(0, 10).map((p, i) => `<span>${i + 1}. <b>${p}</b></span>`).join('')}<span>11.–50. <b>54 → 15</b></span></div></div>
+      <div class="ptab">${WRS.points.slice(0, 10).map((p, i) => `<span>${i + 1}. <b>${p}</b></span>`).join('')}<span>11.–50. <b>54 → 15</b></span><span>51.–100. <b>10 → 1</b></span></div></div>
   </div>
   </div>`, `${commonJs()}
   var SEASON=${JSON.stringify(q)},V=null;
@@ -224,7 +224,7 @@ export function wrsPage(env, season) {
         V.rounds.forEach(function(r){var x=d.rounds[r.no];add(tr,el('td','c mini'+(x&&x.dropped?' dr':'')+(x&&x.place===1?' w':''),x?String(x.place):''))});add(t,tr)})}
     tickSessions()}
   load();setInterval(load,60000);
-  navOn('wrs');`, env, { title: WRS.name, description: 'ACR DAILY\'s season championship for the World Rally Cars: one event a weekend, six sessions, points to the top 50.',
+  navOn('wrs');`, env, { title: WRS.name, description: 'ACR DAILY\'s season championship for the World Rally Cars: one event a weekend, six sessions, points to the top 100.',
     image: `${art}/banner.jpg`, large: true });
 }
 

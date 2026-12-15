@@ -3839,8 +3839,8 @@ export default {
  "One event a weekend, six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC. World Rally Cars, Hardcore Mode, points to the top 50. Season 1 from 1 January 2027; preseason events before it.": "每周末一站，六场：周五、周六、周日的 12:00 和 20:00（UTC）。世界拉力赛车，硬核模式，前 50 名得分。第 1 赛季从 2027 年 1 月 1 日开始，之前是季前赛。",
  "One or two starts: your best total counts. Three or more: the average of all of them.": "出发一到两次：取最好的总成绩。三次或以上：取所有成绩的平均值。",
  "Pick your car": "选择赛车",
- "Points to the top 50 of each event, your best 8 of 12 count. A stage you don't finish counts as 30:00; with three starts or more, your average counts.": "每站前 50 名得分，12 站中取最好的 8 站。未完成的赛段按 30:00 计；出发三次或以上取平均成绩。",
- "Points to the top 50 of each event; the season counts your best 8 of 12.": "每站前 50 名得分；赛季取 12 站中最好的 8 站。",
+ "Points to the top 100 of each event, your best 8 of 12 count. A stage you don't finish counts as 30:00; with three starts or more, your average counts.": "每站前 100 名得分，12 站中取最好的 8 站。未完成的赛段按 30:00 计；出发三次或以上取平均成绩。",
+ "Points to the top 100 of each event; the season counts your best 8 of 12.": "每站前 100 名得分；赛季取 12 站中最好的 8 站。",
  "Preseason": "季前赛",
  "Preseason this weekend and next, just for fun and practice. Season 1 starts on Friday 1 January 2027.": "本周末和下周末是季前赛，娱乐和练习。第 1 赛季于 2027 年 1 月 1 日（周五）开始。",
  "Register in the ACR DAILY app or here, in the 30 minutes before a session. Enter as many sessions as you like.": "在 ACR DAILY 应用或本页报名，每场开始前 30 分钟开放。想参加几场都可以。",
@@ -3916,6 +3916,6 @@ export default {
  "already past SS{0}": "已经过了 SS{0}",
  "Three days, six stages: a short service park after SS3, a long one before SS6, the power stage. Hardcore, no ABS, no TC.": "三天，六个赛段：SS3 后进短维修区，SS6（超级赛段）前进长维修区。硬核，无 ABS，无 TC。",
  "Preseason on the next three weekends, just for fun and practice. Season 1 starts on Friday 8 January 2027, on Road to Pro's weeks.": "接下来三个周末是季前赛，娱乐和练习。第 1 赛季于 2027 年 1 月 8 日（周五）开始，与 Road to Pro 的周次对齐。",
- "One event a weekend, six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC. World Rally Cars, Hardcore Mode, points to the top 50. Season 1 from 8 January 2027; three preseason events before it.": "每周末一站，六场：周五、周六、周日的 12:00 和 20:00（UTC）。世界拉力赛车，硬核模式，前 50 名得分。第 1 赛季从 2027 年 1 月 8 日开始，之前有三站季前赛。",
+ "One event a weekend, six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC. World Rally Cars, Hardcore Mode, points to the top 100. Season 1 from 8 January 2027; three preseason events before it.": "每周末一站，六场：周五、周六、周日的 12:00 和 20:00（UTC）。世界拉力赛车，硬核模式，前 100 名得分。第 1 赛季从 2027 年 1 月 8 日开始，之前有三站季前赛。",
  "The year starts on tarmac in one country: vineyard lanes and Vosges forest in Alsace, the last practice before Season 1.": "新的一年从一个国家的柏油路开始：阿尔萨斯的葡萄园小路和孚日森林，第 1 赛季前的最后一次练习。"
 };

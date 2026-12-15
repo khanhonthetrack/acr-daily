@@ -3159,5 +3159,8 @@
  "BACK FOR SS%d": "VISSZA AZ SS%d-RA",
  "short service park before SS%d: 30 min of repairs": "rövid szervizpark az SS%d előtt: 30 perc javítás",
  "long service park before SS%d: 90 min of repairs": "hosszú szervizpark az SS%d előtt: 90 perc javítás",
- "SS%d is the power stage": "az SS%d a Power Stage"
+ "SS%d is the power stage": "az SS%d a Power Stage",
+ "GENERAL": "ÁLTALÁNOS",
+ "Ask me after each stage": "Kérdezz minden szakasz után",
+ "A question, a voice message or a comment about your run. Off: no window to skip.": "Egy kérdés, hangüzenet vagy megjegyzés a futamodról. Kikapcsolva: nincs átugrandó ablak."
 }

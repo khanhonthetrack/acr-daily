@@ -56,7 +56,7 @@ import { awardStmt, itemOf } from './shop.js';
 import { notesOf, notesToken } from './copilot.js';
 import { friendlyBars } from './careerhooks.js';
 import { friendlyRoundStmt } from './careersides.js';
-import { loadItineraries, withItinerary, WRS, wrsArt, wrsByHolder, wrsDue, wrsListed, wrsSeries } from './wrs.js';
+import { itineraryAt, loadItineraries, withItinerary, WRS, wrsArt, wrsByHolder, wrsDue, wrsListed, wrsSeries } from './wrs.js';
 
 const MIN = 60000, HOUR = 3600000, WEEK = 7 * 24 * HOUR;
 const MONDAY = Date.UTC(1970, 0, 5);          // (a Monday: the weeks start on Mondays, 00:00 UTC, as the time trial's)
@@ -789,7 +789,9 @@ const seriesOut = (s, now) => ({ key: s.key, name: s.name, about: s.about, carCl
   ...(isCustom(s) ? { custom: true, id: s.id, crew: s.crew, maxDrivers: s.maxDrivers, public: s.public, logo: customLogoUrl(s),
     owner: s.owner, cancelled: s.cancelled, free: true } : {}),
   // (a World Rally Series session: its round, and the art the app and the pages show for every session of the series)
-  ...(isWrs(s) ? { wrs: { ...s.wrs, page: `/wrs/${s.wrs.id}`, art: `${wrsArt()}/${s.wrs.id}.jpg`, rules: WRS_RULES }, logoKey: 'wrs' } : {}) });
+  ...(isWrs(s) ? { wrs: { ...s.wrs, page: `/wrs/${s.wrs.id}`, art: `${wrsArt()}/${s.wrs.id}.jpg`, rules: WRS_RULES,
+    // (listed ahead of its weekend: when its itinerary comes out; the home page's strip waits for it)
+    ...(itineraryAt(s, now) ? { itineraryAt: itineraryAt(s, now) } : {}) }, logoKey: 'wrs' } : {}) });
 /** The World Rally Series' rules as the app and the pages say them. */
 const WRS_RULES = { hardcore: true, assists: 'off', breakS: WRS.breakMs / 1000, serviceS: WRS.serviceMs / 1000,
   serviceAfter: WRS.serviceAfter, dnfMin: WRS.dnfMs / MIN, bestOf: WRS.bestOf, countRounds: WRS.countRounds };

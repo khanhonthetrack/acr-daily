@@ -85,7 +85,7 @@ export function rankedPage(env) {
   <a class="sphero" href="/wrs" style="border-top-color:#FF5B1F;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)">
     <img src="${esc(wrsArt(env))}/banner.jpg" alt="${esc(WRS.name)}" loading="lazy">
     <div class="b"><div class="k" style="color:#FF5B1F">${esc(t('Season championship'))}</div><div class="n">${esc(WRS.name)}</div>
-    <div class="f">${esc(t('One event a weekend, six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC. World Rally Cars, Hardcore Mode, points to the top 50. Season 1 from 8 January 2027; three preseason events before it.'))}</div>
+    <div class="f">${esc(t('One event a weekend, six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC. World Rally Cars, Hardcore Mode, points to the top 100. Season 1 from 8 January 2027; three preseason events before it.'))}</div>
     <span class="go" style="background:#FF5B1F;color:#fff">${esc(t('Calendar and standings ›'))}</span></div></a>
   <div id="rksp"></div>
   <h2>${esc(t('Next sessions'))}</h2>
@@ -115,7 +115,8 @@ export function rankedPage(env) {
       var ses=(j.specials||[]).filter(function(x){return x.wrs&&x.wrs.id===s.wrs.id}),nx=ses.filter(function(x){return x.phase!=='over'})[0]||s;
       var b=el('div','b');add(b,el('div','k',"WORLD RALLY SERIES '27"+(s.wrs.counts?'':' · PRESEASON')),el('div','n',s.wrs.name),
         el('div','w',spWhen(nx.starts)),el('div','f',s.rally+' · '+${tq('3 days, 6 stages, SS6 the power stage')}+' · Peugeot 206 WRC / Citroen Xsara WRC · '+${tq('Hardcore · no ABS · no TC')}),
-        el('div','f',${tq('Six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC.')}),el('span','go',nx.phase==='signup'?SW.reg:nx.phase==='running'?${tq('Watch it live ›')}:'WRS ›'));
+        el('div','f',${tq('Six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC.')}),
+        s.wrs.itineraryAt?el('div','f',${tq('Itinerary out on {0}')}.replace('{0}',spWhen(s.wrs.itineraryAt))):null,el('span','go',nx.phase==='signup'?SW.reg:nx.phase==='running'?${tq('Watch it live ›')}:'WRS ›'));
       add(a,b);add(sp,a)});
     var now=Date.now(),list=(j.sessions||[]).filter(function(s){return !s.special&&s.phase!=='over'&&s.closes>now}).sort(function(a,b){return a.starts-b.starts}).slice(0,4);
     var n=document.getElementById('rkn');n.innerHTML='';cds=[];
