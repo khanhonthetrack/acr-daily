@@ -1460,10 +1460,7 @@ CREATE TABLE IF NOT EXISTS career_drivers (
   started  INTEGER NOT NULL,
   updated  INTEGER NOT NULL,
   grp      INTEGER,                       -- (0082) the group in its championship (1 = A); NULL: dealt next
-  showman  INTEGER NOT NULL DEFAULT 50,   -- (0082) the image (interviews: src/careerpress.js)
-  professional INTEGER NOT NULL DEFAULT 50,
-  fans     INTEGER NOT NULL DEFAULT 50,
-  rival    TEXT,                          -- (0082) a steam_id called out (or who called them out) this season
+  rival    TEXT,                          -- (0082) a steam_id: the season's rival (src/careersponsor.js)
   rival_season INTEGER
 );
 CREATE TABLE IF NOT EXISTS career_ledger (
@@ -1597,16 +1594,16 @@ CREATE TABLE IF NOT EXISTS career_marks (     -- what the cron has done once ('m
   at  INTEGER NOT NULL
 );
 -- ROAD TO PRO (0082): the sponsor market's pitches, the press
-CREATE TABLE IF NOT EXISTS career_pitches (     -- the sponsor market (src/careermarket.js)
-  season   INTEGER NOT NULL,                    -- the contracts' season
-  win      INTEGER NOT NULL,                    -- 0: pre-season (the off-season week), 1: mid-season (week 6)
+CREATE TABLE IF NOT EXISTS career_goals (       -- a rally's goals for a driver, as first seen (src/careersponsor.js)
+  event_id INTEGER NOT NULL,
   steam_id TEXT NOT NULL,
-  brand    TEXT NOT NULL,                       -- careerdata.js SPONSORS key
-  pref     INTEGER NOT NULL,                    -- 1 first
+  expected INTEGER NOT NULL,                    -- the place their pace says
+  field    INTEGER NOT NULL,                    -- in a field of this many
+  rival    TEXT,                                -- a steam_id
   created  INTEGER NOT NULL,
-  PRIMARY KEY (season, win, steam_id, brand)
+  PRIMARY KEY (event_id, steam_id)
 );
-CREATE INDEX IF NOT EXISTS career_pitches_brand ON career_pitches (season, win, brand);
+
 CREATE TABLE IF NOT EXISTS career_press (       -- interviews (src/careerpress.js)
   id        INTEGER PRIMARY KEY AUTOINCREMENT,
   steam_id  TEXT NOT NULL,

@@ -3,16 +3,16 @@
 // conditions, so could be broken heavily"). A lot is a career car (career_cars) with its condition, km, rallies and
 // story (its results, every owner's); its estimate is the market's guide price (careerdata.js guidePrice); bids open at
 // half the estimate's low end, the seller may set a reserve, a bid in the last minutes moves the close on. A bidder's
-// top bids are held from their own money (no overdraft, no team budget) until they are outbid or the lot closes. Sold:
+// top bids are held from their money until they are outbid or the lot closes. Sold:
 // the car moves to the winner as it is, the seller is paid less the house's 5 %. The house itself sells: a few lots a
-// week for each tier (some wrecks, some ex-works), the cars drivers sell it at once (60 % of the guide price), the works
-// teams' cars when their contracts end. src/career.js has the API's routes and the cron.
+// week for each tier (some wrecks, some ex-works) and the cars drivers sell it at once (60 % of the guide price).
+// src/career.js has the API's routes and the cron.
 
 import { CARS } from './cars.js';
-import { AUCTION, carTier, champsOfCar, estimateOf, guidePrice, HOUSE_STORIES, houseLots, increment, MAKES, repairQuote, runOf, seasonAt,
+import { AUCTION, carFitsChamp, carTier, champsOfCar, estimateOf, guidePrice, HOUSE_STORIES, houseLots, increment, MAKES, repairQuote, runOf, seasonAt,
   seasonByIndex, tierOf, TIERS } from './careerdata.js';
 import { licencesEarned } from './licences.js';
-import { carName, chargeStmts, epochOf, eur, newsStmt, payStmt, tierOfChamp } from './careerhooks.js';
+import { carName, costStmt, epochOf, eur, newsStmt, payStmt } from './careerhooks.js';
 
 export const HOUSE = 'house';
 const HOUR = 3600000;
@@ -52,10 +52,14 @@ async function houseList(env, car, hours, now) {
   await env.DB.prepare('UPDATE career_cars SET listed = ? WHERE id = ?').bind(r.meta.last_row_id, car.id).run();
   return r.meta.last_row_id;
 }
-/** A car goes to the house (sold to it, or a works team's given back): the statements that make it the house's. */
-export const toHouseStmt = (env, carId, origin = null) => env.DB.prepare(`UPDATE career_cars SET steam_id = ?, source = 'house',
-  contract_id = NULL, listed = NULL, origin = COALESCE(?, origin) WHERE id = ?`).bind(HOUSE, origin, carId);
-/** The house's cars not up for auction (sold to it, works cars given back): each put up for 72 hours. -> how many. */
+/** A car sold to the house: the statement that makes it the house's. */
+const toHouseStmt = (env, carId) => env.DB.prepare(`UPDATE career_cars SET steam_id = ?, source = 'house', listed = NULL WHERE id = ?`).bind(HOUSE, carId);
+/** The sponsor's loan car given back (careerdata.js: src/career.js lends it to a driver with no car and no money for
+ *  one): as they get one of their own, and at each season's end. */
+export const loanBackStmts = (env, sid, now) => [
+  env.DB.prepare(`UPDATE career_drivers SET car_id = NULL WHERE steam_id = ? AND car_id IN (SELECT id FROM career_cars WHERE source = 'loan' AND steam_id = ?)`).bind(sid, sid),
+  env.DB.prepare(`UPDATE career_cars SET gone = ? WHERE source = 'loan' AND gone IS NULL AND steam_id = ?`).bind(now, sid)];
+/** The house's cars not up for auction (sold to it): each put up for 72 hours. -> how many. */
 export async function relistHouse(env, now) {
   const { results } = await env.DB.prepare(`SELECT * FROM career_cars WHERE steam_id = ? AND gone IS NULL AND listed IS NULL LIMIT 20`)
     .bind(HOUSE).all();
@@ -112,14 +116,17 @@ export async function closeAuctions(env, now, limit = 10) {
         .bind(sold ? 'sold' : 'unsold', sold ? a.top : null, now, a.id)];
     if (sold) {
       const fee = Math.round(a.top * AUCTION.commission);
-      stmts.push(env.DB.prepare(`UPDATE career_cars SET steam_id = ?, source = 'auction', paid = ?, bought = ?, listed = NULL, contract_id = NULL
+      const w = await env.DB.prepare(`SELECT d.champ, (SELECT 1 FROM career_results r JOIN league_entries e ON e.event_id = r.event_id
+        AND e.steam_id = r.steam_id WHERE r.steam_id = d.steam_id AND e.status = 'running') AS driving FROM career_drivers d WHERE d.steam_id = ?`).bind(a.top_sid).first();
+      stmts.push(env.DB.prepare(`UPDATE career_cars SET steam_id = ?, source = 'auction', paid = ?, bought = ?, listed = NULL
         WHERE id = ?`).bind(a.top_sid, a.top, now, a.car_id),
-      ...chargeStmts(env, a.top_sid, season, null, [{ kind: 'auction', amount: a.top, ref: `auction:${a.id}`, note: name }], null, now),
+      costStmt(env, a.top_sid, season, 'auction', a.top, `auction:${a.id}`, null, name, now),
+      ...(w && !w.driving && carFitsChamp(a.car, w.champ) ? loanBackStmts(env, a.top_sid, now) : []),
       env.DB.prepare('UPDATE career_drivers SET car_id = ?, updated = ? WHERE steam_id = ? AND car_id IS NULL').bind(a.car_id, now, a.top_sid),
       newsStmt(env, a.top_sid, 'garage', `Won at auction: the ${name}${a.chassis ? ` #${a.chassis}` : ''} for ${eur(a.top)}`, now, -a.top));
       if (!house) {
         stmts.push(payStmt(env, a.seller, season, 'sale', a.top, `auction:${a.id}`, null, name, now),
-          ...chargeStmts(env, a.seller, season, null, [{ kind: 'commission', amount: fee, ref: `commission:${a.id}`, note: name }], null, now),
+          costStmt(env, a.seller, season, 'commission', fee, `commission:${a.id}`, null, name, now),
           newsStmt(env, a.seller, 'garage', `Sold at auction: the ${name} for ${eur(a.top)} (the house's ${Math.round(AUCTION.commission * 100)} %: ${eur(fee)})`, now, a.top - fee));
       }
     } else if (house) {
@@ -143,8 +150,7 @@ export async function heldOf(env, sid, except = 0) {
     .bind(sid, except).first();
   return r ? r.h : 0;
 }
-const ownMoney = async (env, sid) => (await env.DB.prepare(`SELECT COALESCE(SUM(amount), 0) AS m FROM career_ledger WHERE steam_id = ?
-  AND contract_id IS NULL`).bind(sid).first()).m;
+const ownMoney = async (env, sid) => (await env.DB.prepare(`SELECT COALESCE(SUM(amount), 0) AS m FROM career_ledger WHERE steam_id = ?`).bind(sid).first()).m;
 
 /** POST /api/career/auction/bid {id, amount}. -> {ok} or {error, status}. */
 export async function placeBid(env, d, b, now) {
@@ -163,7 +169,7 @@ export async function placeBid(env, d, b, now) {
   const least = a.top == null ? a.start : a.top + increment(a.top);
   if (!(amount >= least)) return { error: `the least bid now is ${eur(least)}`, status: 409 };
   const free = (await ownMoney(env, sid)) - (await heldOf(env, sid, a.id));
-  if (amount > free) return { error: `not enough money: bids come from your own money (no overdraft, no team budget), and you have ${eur(Math.max(0, free))} not held by other bids`, status: 402 };
+  if (amount > free) return { error: `not enough money: you have ${eur(Math.max(0, free))} not held by other bids`, status: 402 };
   const late = a.closes - now < AUCTION.snipeMs;
   const r = await env.DB.prepare(`UPDATE career_auctions SET top = ?, top_sid = ?, bids = bids + 1, closes = ? WHERE id = ? AND state = 'open'
     AND closes > ? AND top IS ?`).bind(amount, sid, late ? now + AUCTION.snipeMs : a.closes, a.id, now, a.top).run();
@@ -182,7 +188,7 @@ export async function listCar(env, d, b, now, busy) {
   const sid = d.steam_id;
   const car = await env.DB.prepare('SELECT * FROM career_cars WHERE id = ? AND steam_id = ? AND gone IS NULL').bind(Math.round(+b.id) || 0, sid).first();
   if (!car) return { error: 'no such car', status: 404 };
-  if (car.source === 'rent' || car.source === 'works') return { error: 'a rented or works car isn\'t yours to sell: give it back', status: 409 };
+  if (car.source === 'loan') return { error: 'the loan car is your sponsor\'s: it isn\'t yours to sell', status: 409 };
   if (car.listed) return { error: 'up for auction already', status: 409 };
   if (await busy(car.id)) return { error: 'this car is in a rally now: after it', status: 409 };
   const open = await env.DB.prepare(`SELECT COUNT(*) AS n FROM career_auctions WHERE seller = ? AND state = 'open'`).bind(sid).first();
@@ -238,7 +244,6 @@ export async function auctionOut(env, d, now) {
   const { results: recent } = await env.DB.prepare(`SELECT a.id, a.price, a.lo, a.hi, a.settled, c.car, c.chassis, c.batch FROM career_auctions a
     JOIN career_cars c ON c.id = a.car_id WHERE a.state = 'sold' ORDER BY a.settled DESC LIMIT 12`).all();
   const stories = await storiesOf(env, open.map((a) => a.car_id));
-  const tier = d ? tierOfChamp(d.champ) : 'rookie';
   const lot = (a) => {
     const info = CARS.find((x) => x.id === a.car) || {};
     const condition = parse(a.condition, {});
@@ -250,7 +255,7 @@ export async function auctionOut(env, d, now) {
       reserve: mine ? a.reserve : undefined, closes: a.closes, seller: a.seller === HOUSE ? null : a.seller_name || 'Driver',
       house: a.seller === HOUSE, tale: a.seller === HOUSE && a.note ? HOUSE_STORIES[a.note] || null : null,
       mine, leading: !!sid && a.top_sid === sid, tier: carTier(a.car), champs: champsOfCar(a.car),
-      bill: repairQuote(condition, null, tier, d ? d.crew : 'privateer', d ? !!d.insured : false).total };
+      bill: repairQuote(condition, null, carTier(a.car)).total };
   };
   const lots = open.map(lot);
   return { lots, mine: lots.filter((l) => l.mine), held: lots.filter((l) => l.leading).reduce((s, l) => s + l.top, 0),

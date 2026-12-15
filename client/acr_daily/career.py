@@ -1,9 +1,9 @@
 """CAREER's data in the app (server src/career.js): the driver's career as GET /api/career has it (the season, the
-championship and its standings, the calendar, the cars and the dealer, the deals, the money, the news), fetched in a
-thread and kept for the in-game pages (ig_career.py), and the actions (start, buy, repair, sign...) posted the same way:
+championship and its standings, the calendar, the sponsor with its target and rival, the cars, the money, the news), fetched in a
+thread and kept for the in-game pages (ig_career.py), and the actions (start, sign, buy, repair...) posted the same way:
 each answer is the career as it is after it.
 
-A career round is an event like any other in RALLIES: DRIVE there (or on CAREER's HQ) sets it up with the career car
+A career round is an event like any other in RALLIES: DRIVE there (or on CAREER's NEXT RALLY) sets it up with the career car
 (leagueui._league_car) and its damage at SS1's Service Park (leagueui.career_damage)."""
 import threading
 import time
@@ -12,17 +12,13 @@ from .api import ApiError
 from .i18n import _
 
 REFRESH_S = 60.0
-CREWS = ('privateer', 'semipro', 'works')
 PART_NAMES = {'Engine': _('Engine'), 'GearBox': _('Gearbox'), 'Radiator': _('Radiator')}
 LEDGER_NAMES = {
-    'start': _('Savings'), 'entry': _('Entry fee'), 'service': _('Service Park'), 'garage': _('Garage'), 'recovery': _('Recovery'),
-    'crew': _('Crew'), 'insurance': _('Insurance'), 'rent': _('Car rent'), 'car': _('Car bought'), 'sale': _('Car sold'),
-    'auction': _('Won at auction'), 'commission': _('Auction house commission'),
-    'prize': _('Prize money'), 'startmoney': _('Start money'), 'retainer': _('Sponsor retainer'), 'bonus': _('Sponsor bonus'),
-    'goal': _('Sponsor goal'), 'salary': _('Salary'), 'podium': _('Team podium bonus'), 'challenge': _('Team challenge'),
-    'season': _('Season prize'), 'promotion': _('Promotion'), 'job': _('Job'), 'licence': _('Licence'), 'gold': _('Licence gold'),
-    'goldlicence': _('Gold licence'), 'backer': _('Your backer'), 'side': _('Side event'),
-    'interest': _('Overdraft interest'), 'leftover': _('Team bonus'), 'adjust': _('Adjustment'),
+    'start': _('Savings'), 'finish': _('Sponsor: a finish'), 'target': _('Sponsor: the target'), 'rival': _('Sponsor: the rival'),
+    'prize': _('Prize money'), 'season': _('Season prize'), 'promotion': _('Promotion'), 'licence': _('Licence'), 'gold': _('Licence gold'),
+    'goldlicence': _('Gold licence'), 'side': _('Side event'), 'sale': _('Car sold'),
+    'service': _('Service Park'), 'garage': _('Garage'), 'recovery': _('Recovery truck'), 'car': _('Car bought'),
+    'auction': _('Won at auction'), 'commission': _('Auction house commission'), 'adjust': _('Adjustment'),
 }
 
 

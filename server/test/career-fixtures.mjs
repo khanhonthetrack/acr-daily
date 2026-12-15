@@ -42,13 +42,12 @@ medal(D[0], rookie.tests);
 let o = await call('c', D[0], '/api/career/start', { side: 'modern' }, NOW);
 save('started', o);
 o = await call('c', D[0], '/api/career/car/buy', { car: 'Peugeot208Rally4' }, NOW);
-// (a sponsor: Kestrel Fuels' seat, as the pre-season pitch window would have given it)
-f.db.prepare(`INSERT INTO career_contracts (steam_id, kind, key, season, champ, terms, state, signed) VALUES (?, 'sponsor', 'kestrel', 0, 'rookie-m', ?, 'active', 0)`)
-  .run(D[0], JSON.stringify({ obj: 'top5', goal: { kind: 'champ', n: 3 }, retainer: 750, bonus: 1250, goalBonus: 4000, fit: 50, wants: 'showman' }));
+// (the Fair offer signed: 'started' has the three)
+await call('c', D[0], '/api/career/sign', { key: o.sponsor.offers[1].key }, NOW);
 const ev = f.db.prepare("SELECT r.*, e.stages, e.closes FROM career_rounds r JOIN league_events e ON e.id = r.event_id WHERE r.champ = 'rookie-m' AND r.no = 1").get();
 const n = JSON.parse(ev.stages).length;
 for (const [i, s] of D.entries()) {
-  if (i) { await call('c', s, '/api/career/start', { side: 'modern' }, NOW); await call('c', s, '/api/career/car/rent', { car: 'Peugeot208Rally4' }, NOW); }
+  if (i) { await call('c', s, '/api/career/start', { side: 'modern' }, NOW); await call('c', s, '/api/career/car/buy', { car: 'Peugeot208Rally4' }, NOW); }
   await call('l', s, `/api/events/${ev.event_id}/start`, { car: 'Peugeot 208 Rally4', at: NOW }, NOW);
   for (let k = 0; k < n; k++) {
     if (k) await call('l', s, `/api/events/${ev.event_id}/begin`, { no: k, at: NOW + k }, NOW);
@@ -56,7 +55,8 @@ for (const [i, s] of D.entries()) {
     await call('l', s, `/api/events/${ev.event_id}/stage`, { no: k, timeMs: 300000 + i * 4000 + k * 1000, penaltyMs: 0, damage: { Engine: 70 - i * 5, Radiator: 85 } }, NOW);
   }
 }
-// (the auction house: D[1] puts its car up, no reserve, and D[0] buys it at the opening bid; the house's lots of the week)
+// (the auction house: D[1] puts a second car up, no reserve, and D[0] buys it at the opening bid; the house's lots of the week)
+f.db.prepare("INSERT INTO career_ledger (steam_id, season, kind, amount, created) VALUES (?, 0, 'adjust', 20000, 0)").run(D[1]);
 const used = await call('c', D[1], '/api/career/car/buy', { car: 'MiniCooperS1275' }, NOW);
 const mini = used.cars.find((c) => c.car === 'MiniCooperS1275');
 f.db.prepare('UPDATE career_cars SET condition = ?, rounds = 3 WHERE id = ?').run(JSON.stringify({ Engine: 41, GearBox: 77 }), mini.id);
@@ -76,8 +76,3 @@ for (let k = 0; k < 2; k++) await careerTick(env, after);   // (the off week's s
 const mid = await call('c', D[0], '/api/career', null, after);
 save('settled', mid);
 save('standings', await call('c', D[0], `/api/career/standings?champ=${mid.me.champ}`, null, after));
-// the sponsor market in week 6's pitch window: two drivers pitching
-const W6 = CAREER.epoch + 5 * 7 * DAY + DAY;
-await call('c', D[0], '/api/career/pitch', { brands: ['halden', 'atlas'] }, W6);
-await call('c', D[2], '/api/career/pitch', { brands: ['halden'] }, W6);
-save('market', await call('c', D[0], '/api/career', null, W6));

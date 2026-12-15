@@ -2,7 +2,7 @@
  "champ": "rookie-m",
  "name": "Junior Rally Cup",
  "season": "Winter 2027",
- "leagueId": "kd3ttm87",
+ "leagueId": "b4e6vzsf",
  "group": "A",
  "grp": 1,
  "groups": [
@@ -56,14 +56,14 @@
    "name": "Driver 1",
    "country": null,
    "pos": 1,
-   "points": 30,
+   "points": 70,
    "wins": 1,
    "rounds": 1,
    "zone": null,
    "cells": {
     "1": {
      "pos": 1,
-     "pts": 30,
+     "pts": 70,
      "dnf": false,
      "dropped": false
     }
@@ -74,14 +74,14 @@
    "name": "Driver 2",
    "country": null,
    "pos": 2,
-   "points": 22,
+   "points": 59,
    "wins": 0,
    "rounds": 1,
    "zone": null,
    "cells": {
     "1": {
      "pos": 2,
-     "pts": 22,
+     "pts": 59,
      "dnf": false,
      "dropped": false
     }
@@ -92,14 +92,14 @@
    "name": "Driver 3",
    "country": null,
    "pos": 3,
-   "points": 18,
+   "points": 51,
    "wins": 0,
    "rounds": 1,
    "zone": null,
    "cells": {
     "1": {
      "pos": 3,
-     "pts": 18,
+     "pts": 51,
      "dnf": false,
      "dropped": false
     }
@@ -110,14 +110,14 @@
    "name": "Driver 4",
    "country": null,
    "pos": 4,
-   "points": 14,
+   "points": 45,
    "wins": 0,
    "rounds": 1,
    "zone": null,
    "cells": {
     "1": {
      "pos": 4,
-     "pts": 14,
+     "pts": 45,
      "dnf": false,
      "dropped": false
     }

@@ -4,7 +4,7 @@
 // of the cron: careerTick), in the championship's league with no season, so it never counts in the standings: a league
 // event and its career_rounds row (kind 'side', side its kind, no its week, by a Sponsor Day's sponsor).
 // settleRound (src/career.js) pays them (sidePay); careerStart (src/careerhooks.js) lets a driver in with their career
-// car, nothing to pay; the overview lists them (sidesOut).
+// car; the overview lists them (sidesOut).
 
 import { catalog, checkEvent, eventStatus } from './leagues.js';
 import { drawStages } from './cups.js';
@@ -83,11 +83,10 @@ export function payText(kind, tierId) {
   const e = (n) => `€${Math.round(n).toLocaleString('en')}`;
   if (kind === 'test') return `${e(one('test', { stagesDone: 1 })[0])} a stage, ${e(one('test', { finished: true, minLife: 100 })[0])} more for a car with no part under 80 %`;
   if (kind === 'fanshow') {
-    const a = one('fanshow', { finished: true, rep: 0 })[0], b = one('fanshow', { finished: true, rep: 1000 })[0];
-    const c = one('fanshow', { finished: true, pos: 1 })[1];
-    return `${e(a)} to ${e(b)} to appear (your reputation), up to ${e(c)} more for the fastest`;
+    const [a, c] = one('fanshow', { finished: true, pos: 1 });
+    return `${e(a)} to appear, up to ${e(c)} more for the fastest`;
   }
-  if (kind === 'sponsor') return `${e(one('sponsor', { finished: true })[0])} and 15 more on your next pitch to the sponsor`;
+  if (kind === 'sponsor') return `${e(one('sponsor', { finished: true })[0])} to finish`;
   const [st, pr] = one('weekend', { finished: true, pos: 1 });
   return `${e(st)} to finish, ${e(pr)} to the winner`;
 }

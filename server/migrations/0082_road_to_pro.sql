@@ -1,26 +1,22 @@
--- ROAD TO PRO (docs/career.md, the user, 14 Dec 2026): a championship's groups, the driver's image (interviews), the
--- sponsor market's pitches, the press (multiple-choice interviews, their answers public quotes), the house's lot
--- stories. Needs 0075 first. Apply:
+-- ROAD TO PRO (docs/career.md, the user, 14 and 15 Dec 2026): a championship's groups, each driver's rival of the season,
+-- the goals their sponsor set for each rally, the press (multiple-choice interviews, their answers public quotes), the
+-- house's lot stories. Needs 0075 first (its rep, crew, insured and contract_id columns are no longer used). Apply:
 --   npx wrangler d1 execute acr-daily --remote --file migrations/0082_road_to_pro.sql
 ALTER TABLE career_drivers ADD COLUMN grp INTEGER;                       -- the group in its championship (1 = A); NULL: dealt next
-ALTER TABLE career_drivers ADD COLUMN showman INTEGER NOT NULL DEFAULT 50;
-ALTER TABLE career_drivers ADD COLUMN professional INTEGER NOT NULL DEFAULT 50;
-ALTER TABLE career_drivers ADD COLUMN fans INTEGER NOT NULL DEFAULT 50;
-ALTER TABLE career_drivers ADD COLUMN rival TEXT;                       -- a steam_id called out (or who called them out) this season
+ALTER TABLE career_drivers ADD COLUMN rival TEXT;                       -- a steam_id: the season's rival
 ALTER TABLE career_drivers ADD COLUMN rival_season INTEGER;
 ALTER TABLE career_seasons ADD COLUMN grp INTEGER;
 ALTER TABLE career_auctions ADD COLUMN note TEXT;                       -- a house lot's story (careerdata.js HOUSE_STORIES)
 
-CREATE TABLE IF NOT EXISTS career_pitches (     -- the sponsor market (src/careermarket.js)
-  season   INTEGER NOT NULL,                    -- the contracts' season
-  win      INTEGER NOT NULL,                    -- 0: pre-season (the off-season week), 1: mid-season (week 6)
+CREATE TABLE IF NOT EXISTS career_goals (       -- a rally's goals for a driver, as first seen (src/careersponsor.js)
+  event_id INTEGER NOT NULL,
   steam_id TEXT NOT NULL,
-  brand    TEXT NOT NULL,                       -- careerdata.js SPONSORS key
-  pref     INTEGER NOT NULL,                    -- 1 first
+  expected INTEGER NOT NULL,                    -- the place their pace says
+  field    INTEGER NOT NULL,                    -- in a field of this many
+  rival    TEXT,                                -- a steam_id
   created  INTEGER NOT NULL,
-  PRIMARY KEY (season, win, steam_id, brand)
+  PRIMARY KEY (event_id, steam_id)
 );
-CREATE INDEX IF NOT EXISTS career_pitches_brand ON career_pitches (season, win, brand);
 
 CREATE TABLE IF NOT EXISTS career_press (       -- interviews (src/careerpress.js)
   id        INTEGER PRIMARY KEY AUTOINCREMENT,

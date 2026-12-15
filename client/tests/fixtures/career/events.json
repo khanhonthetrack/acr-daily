@@ -1,7 +1,7 @@
 [
  {
   "id": 1,
-  "leagueId": "kd3ttm87",
+  "leagueId": "b4e6vzsf",
   "seasonId": 1,
   "name": "Rally 1 · Monte Carlo",
   "rally": "Monte Carlo",
@@ -194,11 +194,10 @@
   "budget": {
    "kind": "career",
    "team": null,
-   "balance": 15500,
-   "money": 13800,
-   "teamLeft": 0,
-   "fee": 1200,
-   "perMin": 50,
+   "balance": 10300,
+   "money": 15000,
+   "fee": 0,
+   "perMin": 25,
    "minutes": 60,
    "paid": true,
    "canEnter": true,
@@ -212,8 +211,6 @@
     "Engine": 70,
     "Radiator": 85
    },
-   "crew": "privateer",
-   "insured": false,
    "side": null,
    "champ": "rookie-m",
    "no": 1,

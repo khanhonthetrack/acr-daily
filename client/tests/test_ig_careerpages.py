@@ -52,7 +52,7 @@ class Api:
 
 
 class Ig:
-    def __init__(self, data, sub='hq', events=(), api=None):
+    def __init__(self, data, sub='event', events=(), api=None):
         self.m = {'career': {'sub': sub}}
         self.asked = None
         self.refreshed = 0
@@ -141,7 +141,7 @@ class Pages(unittest.TestCase):
 
     def test_the_banner_says_the_money_and_the_place(self):
         d = load('settled')
-        node = self.draw(Ig(d), 'hq')
+        node = self.draw(Ig(d), 'garage')
         words = texts(node)
         self.assertIn(career.eur(d['me']['money']), words)
         mine = next(r for r in d['standings'] if r.get('me'))
@@ -155,13 +155,83 @@ class Pages(unittest.TestCase):
         node = self.draw(Ig(d, events=[ev]), 'event')
         self.assertIn('comp.drive:%d' % ev['id'], json.dumps(node), 'DRIVE on NEXT EVENT is the RALLIES card\'s own button')
 
-    def test_hq_is_a_menu_of_tiles(self):
+    def test_three_tabs_and_what_they_lead_to(self):
+        self.assertEqual([k for k, _l in ig_career.SUBS], ['event', 'standings', 'garage'])
         d = load('driving')
-        node = json.dumps(self.draw(Ig(d), 'hq'))
-        for sub in ('event', 'calendar', 'standings', 'manage', 'garage', 'auctions', 'press'):
+        node = json.dumps(self.draw(Ig(d), 'event'))
+        for sub in ('standings', 'garage', 'calendar', 'press'):
             self.assertIn('career.sub:%s' % sub, node, sub)
-        self.assertIn('WEEK 1 / 13', node)
-        self.assertIn('PRESS IS WAITING', node, 'the media day waits')
+        self.assertIn('career.sub:auctions', json.dumps(self.draw(Ig(d), 'garage')))
+        for old, new in (('hq', 'event'), ('manage', 'garage'), ('market', 'event'), ('money', 'garage')):
+            ig = Ig(d)
+            ig_career.click(ig, 'sub', old)
+            self.assertEqual(ig.m['career']['sub'], new)
+        for sub in SUBS:                                       # (what was cut is nowhere)
+            words = ' '.join(texts(self.draw(Ig(d), sub))).lower()
+            for gone in ('insur', 'overdraft', 'reputation', 'backer', 'pitch', 'crew', 'rent one'):
+                self.assertNotIn(gone, words, sub)
+
+    def test_the_sponsor_is_picked_once_a_season(self):
+        d = load('started')
+        ig = Ig(d, api=Api(d))
+        offers = d['sponsor']['offers']
+        words = texts(self.draw(ig, 'event'))
+        self.assertIn('PICK YOUR SPONSOR', words)
+        for o in offers:
+            self.assertIn('P%d OR BETTER' % o['target'], words)
+        ig_career.click(ig, 'sign', offers[2]['key'])
+        self.assertIn(offers[2]['name'], ig.asked[1][0])
+        self.assertIn(career.eur(2000), ig.asked[1][1])
+        ig.asked[3]()
+        self.assertEqual(ig.app.api.posted, [('sign', {'key': offers[2]['key']})])
+        self.assertNotIn('PICK YOUR SPONSOR', texts(self.draw(Ig(load('driving')), 'event')))
+
+    def test_the_target_and_the_rival(self):
+        d = load('driving')
+        goal = d['sponsor']['goal']
+        words = texts(self.draw(Ig(d), 'event'))
+        self.assertIn('P%d OR BETTER' % goal['target'], words)
+        self.assertIn('BEAT %s' % goal['rival']['name'].upper(), words)
+        self.assertTrue(any(w.startswith('You lead by 32.0 s after SS8') for w in words), [w for w in words if 'SS8' in w])
+        d = load('settled')                                    # (between rallies: how the last one's went)
+        self.assertIn('DONE', texts(self.draw(Ig(d), 'event')))
+        for last, line in (({'target': 2, 'targetMet': True, 'rivalBeaten': True, 'standIn': False}, 'Last rally you finished ahead.'),
+                           ({'target': 2, 'targetMet': False, 'rivalBeaten': False, 'standIn': True},
+                            'Last rally they stayed away: the driver closest to your pace stood in.'),
+                           ({'target': 2, 'targetMet': False, 'rivalBeaten': None, 'standIn': False}, 'Last rally: a draw.')):
+            e = json.loads(json.dumps(d))
+            e['sponsor']['last'] = last
+            words = texts(self.draw(Ig(e), 'event'))
+            self.assertIn(line, words)
+            self.assertIn('Last rally: P2 or better.', words)
+        e['sponsor']['goal'] = dict(goal, rival=None, target=None)      # (alone in the group, between rallies)
+        self.assertIn('NOBODY YET', texts(self.draw(Ig(e), 'event')))
+
+    def test_repairs_part_by_part_and_never_stuck(self):
+        d = load('settled')
+        car = d['cars'][0]
+        ig = Ig(d, api=Api(d))
+        node = json.dumps(self.draw(ig, 'event'))
+        line = car['repair']['lines'][0]
+        self.assertIn('career.fix:%s:%s' % (car['id'], line['part']), node)
+        ig_career.click(ig, 'fix', '%s:%s' % (car['id'], line['part']))
+        self.assertIn(career.eur(line['cost']), ig.asked[1][0])
+        ig.asked[3]()
+        self.assertEqual(ig.app.api.posted, [('car/repair', {'id': car['id'], 'parts': [line['part']]})])
+        ig_career.click(ig, 'fix', '999:Engine')                   # (not my car: nothing asked)
+        # no money: no button, the free patch-up said
+        e = json.loads(json.dumps(d))
+        e['me']['spendable'], e['cars'][0]['patch'] = 0, True
+        node = self.draw(Ig(e), 'event')
+        self.assertNotIn('career.fix:', json.dumps(node))
+        self.assertTrue(any('for free as you start' in w for w in texts(node)))
+        # no car: the sponsor's loan car
+        e['cars'], e['me']['loan'] = [], 'Peugeot208Rally4'
+        ig = Ig(e, api=Api(e))
+        for sub in ('event', 'garage'):
+            self.assertIn('career.loan:1', json.dumps(self.draw(ig, sub)))
+        ig_career.click(ig, 'loan', '1')
+        self.assertEqual(ig.app.api.posted, [('car/loan', {})])
 
     def test_calendar_syncs_with_google_and_outlook(self):
         d = load('settled')
@@ -175,32 +245,11 @@ class Pages(unittest.TestCase):
         opened.assert_called_once_with(d['calendarLinks']['google'])
         self.assertTrue(d['calendarLinks']['google'].startswith('https://calendar.google.com/'))
 
-    def test_the_sponsor_market_pitches_in_order(self):
-        d = load('market')
-        mk = d['market']
-        self.assertEqual(mk['window']['win'], 1)
-        self.assertEqual(mk['pitches'], ['halden', 'atlas'])
-        ig = Ig(d, api=Api(d))
-        node = json.dumps(self.draw(ig, 'market'))
-        self.assertIn('CHOICE 1', node)
-        self.assertIn('career.pitchpick:bramble', node)
-        self.assertNotIn('career.pitchpick:kestrel', node, 'Kestrel: hers this season already')
-        ig_career.click(ig, 'pitchpick', 'atlas')                   # (off: Halden alone)
-        ig_career.click(ig, 'pitchpick', 'bramble')
-        ig_career.click(ig, 'pitchpick', 'copperline')
-        ig_career.click(ig, 'pitchpick', 'pinewood')                # (a fourth: no)
-        self.assertEqual(ig.m['career']['pitch'], ['halden', 'bramble', 'copperline'])
-        self.assertIs(ig.app.career.ok, False)
-        ig_career.click(ig, 'pitchsend', '1')
-        ig.asked[3]()
-        self.assertEqual(ig.app.api.posted, [('pitch', {'brands': ['halden', 'bramble', 'copperline']})])
-        self.draw(ig, 'manage')
-
     def test_modern_or_historic_switched_only_at_a_seasons_beginning(self):
         started, settled = load('started'), load('settled')
         self.assertEqual(started['me']['canChange'], ['rookie-h'], 'week 1, no rally started yet: open')
         ig = Ig(started, api=Api(started))
-        node = json.dumps(self.draw(ig, 'manage'))
+        node = json.dumps(self.draw(ig, 'garage'))
         self.assertIn('career.champ:rookie-h', node)
         ig_career.click(ig, 'champ', 'rookie-h')
         self.assertEqual(ig.asked[0], 'SWITCH CHAMPIONSHIP')
@@ -208,7 +257,7 @@ class Pages(unittest.TestCase):
         ig.asked[3]()
         self.assertEqual(ig.app.api.posted, [('champ', {'champ': 'rookie-h'})])
         self.assertEqual(settled['me']['canChange'], [], 'a rally driven: closed until the off-season')
-        node = json.dumps(self.draw(Ig(settled), 'manage'))
+        node = json.dumps(self.draw(Ig(settled), 'garage'))
         self.assertNotIn('career.champ:', node)
         self.assertIn('switch only at a season', node)
 
@@ -290,15 +339,11 @@ class Actions(unittest.TestCase):
         self.assertIn(career.eur(new['price']), ig.asked[1][0])
         ig.asked[3]()
         ig_career.click(ig, 'repair', str(car['id']))
-        self.assertIn(career.eur(car['repair']['total']), ig.asked[1][1])
+        self.assertIn(career.eur(car['repair']['total']), ig.asked[1][0])
         ig.asked[3]()
         ig_career.click(ig, 'select', str(car['id']))              # (no question)
-        ig_career.click(ig, 'crew', 'works')
-        ig_career.click(ig, 'insure', 'on')
-        ig_career.click(ig, 'sign', 'sponsor:abc:1')
         self.assertEqual(ig.app.api.posted, [('car/buy', {'car': new['car']}), ('car/repair', {'id': car['id']}),
-                                             ('car/select', {'id': car['id']}), ('settings', {'crew': 'works'}),
-                                             ('settings', {'insured': True}), ('sign', {'kind': 'sponsor', 'key': 'abc:1'})])
+                                             ('car/select', {'id': car['id']})])
         ig.asked = None
         ig_career.click(ig, 'repair', '999')                       # (not my car: nothing)
         self.assertIsNone(ig.asked)
@@ -306,7 +351,7 @@ class Actions(unittest.TestCase):
     def test_the_servers_no_said_in_red(self):
         d = load('settled')
         ig = Ig(d, sub='garage', api=Api(error=ApiError('Not enough money: €840 needed.')))
-        ig_career.click(ig, 'crew', 'works')
+        ig_career.click(ig, 'select', str(d['cars'][0]['id']))
         cr = ig.app.career
         self.assertIs(cr.ok, False)
         self.assertFalse(cr.busy)
@@ -351,8 +396,6 @@ class Actions(unittest.TestCase):
     def test_logos_ship_with_the_app(self):
         for kind, keys in (('sponsor', ('kestrel', 'halden', 'nordlys', 'bramble', 'ferrovia', 'copperline', 'atlas', 'vireo', 'marlow',
                                         'granite', 'pinewood', 'riviera', 'northwind')),
-                           ('team', ('arden', 'bohemia', 'hanseatic', 'hanriver', 'chevron', 'mayfair', 'torino', 'mirafiori', 'danube',
-                                     'pleiades', 'dieppe', 'portello')),
                            ('champ', ('rookie-m', 'rookie-h', 'club-m', 'club-h', 'national-m', 'national-h', 'continental-m',
                                       'continental-h', 'world-m', 'world-h'))):
             for k in keys:
@@ -384,13 +427,11 @@ class Drive(unittest.TestCase):
 
     def test_budget_line_and_service_minutes(self):
         ev = load('events')[0]
-        self.assertEqual(leagueui.budget_line(ev), '€15,500 to spend · service €50/min', 'the money less what the bids hold, with the overdraft')
+        self.assertEqual(leagueui.budget_line(ev), '€10,300 to spend · service €25/min', 'the money less what the bids hold')
         fresh = dict(ev, entry=None, budget=dict(ev['budget'], paid=False))
-        self.assertEqual(leagueui.budget_line(fresh), '€15,500 to spend · start €1,200 · service €50/min')
+        self.assertEqual(leagueui.budget_line(fresh), '€10,300 to spend · service €25/min', 'no entry: the sponsor pays it')
         self.assertEqual(leagueui.service_minutes(ev), 60, 'a CAREER park: an hour at most')
-        self.assertEqual(leagueui.service_minutes(dict(ev, budget=dict(ev['budget'], balance=1000))), 20)
-        team = dict(ev, budget=dict(ev['budget'], team={'name': 'Vortex Rally Team'}))
-        self.assertTrue(leagueui.budget_line(team).endswith('Vortex Rally Team pays first'))
+        self.assertEqual(leagueui.service_minutes(dict(ev, budget=dict(ev['budget'], balance=1000))), 40)
 
     def test_pending_damage_at_the_park(self):
         p = os.path.join(tempfile.mkdtemp(), 'sd.txt')

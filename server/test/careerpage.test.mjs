@@ -1,24 +1,23 @@
 // /career on the website (src/careerpage.js): the ladder, this season's five rallies and their route, the garage, the
-// money, the sponsors and teams with their logos, drawn whole (no undefined, no NaN, euros not credits); hidden (no link, noindex) beside /licences; "opens
+// money, the sponsors with their logos, drawn whole (no undefined, no NaN, euros not credits); hidden (no link, noindex) beside /licences; "opens
 // soon" while CAREER is off. node --test test/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../src/index.js';
 import { careerPage } from '../src/careerpage.js';
-import { CAREER, CHAMPS, ROTATIONS, SPONSORS, TEAMS } from '../src/careerdata.js';
+import { CAREER, CHAMPS, ROTATIONS, SPONSORS } from '../src/careerdata.js';
 import { CAREER_ART } from '../src/careerart.js';
 import { fakeD1 } from './faked1.mjs';
 
 const DAY = 86400000;
 const NOW = CAREER.epoch + 8 * DAY;                       // Winter 2027, Rally 1 open
 
-test('the page: the ladder, the season\'s five rallies, the route, the garage, the money, the sponsors and teams', () => {
+test('the page: the ladder, the season\'s five rallies, the route, the garage, the money, the sponsors', () => {
   const html = careerPage({}, NOW, true);
   const body = html.slice(html.indexOf('<main'), html.indexOf('<script', html.indexOf('<main')));   // (the page's own words)
   assert.doesNotMatch(body, /undefined|NaN|\[object /);
   for (const c of CHAMPS) assert.ok(html.includes(`/career/art/champ-${c.key}.webp`), c.key);
   for (const s of SPONSORS) assert.ok(html.includes(s.name) && html.includes(`/career/art/sponsor-${s.key}.webp`), s.name);
-  for (const x of TEAMS) assert.ok(html.includes(x.name) && html.includes(`/career/art/team-${x.key}.webp`), x.name);
   assert.match(html, /Winter 2027 · Rally 1 · Monte Carlo · open now/);
   assert.equal((html.match(/class="ry[ "]/g) || []).length, 5, 'five rallies');
   assert.match(body, /class="ry now">/, 'the rally open now marked');
@@ -36,7 +35,9 @@ test('the page: the ladder, the season\'s five rallies, the route, the garage, t
   assert.match(body, /The best 4 of the 5 count/);
   assert.match(body, /Every finisher scores.*90 for the win, 15 for the fastest/);
   assert.match(body, /split into even groups/);
-  assert.match(body, /pitch to up to 3 of them/);
+  assert.match(body, /P19 or better.*P14 or better.*P9 or better/s, 'the three offers');
+  assert.match(body, /You never go below zero/);
+  assert.doesNotMatch(body, /overdraft|insured|reputation|backer|pitch/i, 'the management that was cut');
   assert.match(body, /The press/);
   assert.doesNotMatch(body, /[Ss]anction/);
   assert.match(html, /calendar\.google\.com\/calendar\/r\?cid=webcal%3A%2F%2Facrdaily\.com%2Fcareer%2Fcal\.ics/);
@@ -61,7 +62,7 @@ test('the logos and the auction house\'s lots, served to anyone', async () => {
   assert.equal(res.status, 200);
   assert.equal(res.headers.get('Content-Type'), 'image/webp');
   assert.equal((await worker.fetch(new Request('https://acrdaily.com/career/art/nobody.webp'), env, { waitUntil() {} })).status, 404);
-  for (const k of [...SPONSORS.map((x) => `sponsor-${x.key}`), ...TEAMS.map((x) => `team-${x.key}`), ...CHAMPS.map((x) => `champ-${x.key}`)]) {
+  for (const k of [...SPONSORS.map((x) => `sponsor-${x.key}`), ...CHAMPS.map((x) => `champ-${x.key}`)]) {
     assert.ok(CAREER_ART[k], k);
   }
 });

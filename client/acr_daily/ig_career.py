@@ -23,14 +23,12 @@ from .ingamekit import (ACC, ACC_TEXT, banner, BG, img, FG2, GOOD, LINE2, MUTED,
 from .licences import _fmt, damage_words, medal_name, stage_timed
 
 TAB = 'career'
-# (CAREER's own pages: ig_careerpages.py; LICENCES: here). ROAD TO PRO's tabs (the user, 14 Dec 2026: "a special HQ
-# menu": HQ the tiles, the rest a tab each); the sponsor market and the press are reached from HQ and MANAGEMENT
-SUBS = (('hq', _('HQ')), ('event', _('NEXT EVENT')), ('calendar', _('CALENDAR')), ('standings', _('STANDINGS')),
-        ('garage', _('GARAGE & SHOWROOM')), ('auctions', _('AUCTION HOUSE')), ('manage', _('MANAGEMENT')),
-        ('licences', _('LICENCES')))
-HIDDEN_SUBS = ('market', 'press')
+# (CAREER's own pages: ig_careerpages.py; LICENCES: here). ROAD TO PRO's tabs: three (the user, 15 Dec 2026: "cut on
+# management and focus more on rally"); the calendar, the auction house and the press are reached from them
+SUBS = (('event', _('NEXT RALLY')), ('standings', _('STANDINGS')), ('garage', _('GARAGE')))
+HIDDEN_SUBS = ('calendar', 'auctions', 'press')
 # (the tabs of before, sent to their new pages)
-OLD_SUBS = {'season': 'calendar', 'dealer': 'garage', 'deals': 'manage', 'money': 'manage'}
+OLD_SUBS = {'hq': 'event', 'season': 'calendar', 'dealer': 'garage', 'deals': 'event', 'market': 'event', 'manage': 'garage', 'money': 'garage'}
 MEDAL_BG = {'gold': 'FFD60A', 'silver': 'C9CED6', 'bronze': 'C8814A'}
 RANK = {'bronze': 1, 'silver': 2, 'gold': 3}
 TILE_W, TILE_H, GAP = 136, 112, 10
@@ -185,7 +183,7 @@ def _grid(tests, pick, open_, lc=None):
 
 
 # ROAD TO PRO (CAREER's seasons: ig_careerpages.py, the server's CAREER_FROM): off, its tile locked and "coming soon"
-# (the user, 11 Dec 2026). On, its tile opens HQ and CAREER's own pages are reached as before.
+# (the user, 11 Dec 2026). On, its tile opens NEXT RALLY and CAREER's own pages.
 ROAD_TO_PRO = False
 MENU_H = 520                           # CAREER's two tiles (the user, 11 Dec 2026: "2 tiles. One is Road to Pro, its locked
 # and coming soon. Another one is licence")
@@ -212,7 +210,7 @@ def menu(ig):
         return stack(back, veil, words)
 
     pro = face('career-pro', _('CAREER'), _('ROAD TO PRO'),
-               [_('Seasons, a team, sponsors, money and your own cars: from club rallies to the world championship.')],
+               [_('Seasons, a sponsor, a rival to beat and your own cars: from club rallies to the world championship.')],
                _('COMING SOON'), LINE2, True)
     if held:
         state = _('YOUR LICENCE: %s') % held['name'].upper() + (' · ' + _('GOLD') if held.get('gold') else '')
@@ -452,9 +450,9 @@ def click(ig, action, arg):
         return
     if action == 'sub':
         if arg == 'pro' and ROAD_TO_PRO:
-            arg = 'hq'
+            arg = 'event'
         elif arg == 'pro':                        # (ROAD TO PRO: locked, coming soon)
-            ig.ask(_('ROAD TO PRO'), [_('Coming soon: seasons, a team, sponsors and your own cars. Earn your licences now: '
+            ig.ask(_('ROAD TO PRO'), [_('Coming soon: seasons, a sponsor, a rival to beat and your own cars. Earn your licences now: '
                                         'CAREER will ask for them.')], _('LICENCE'),
                    lambda: click(ig, 'sub', 'licences'), safe=True)
             return

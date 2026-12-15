@@ -1,12 +1,12 @@
 // ROAD TO PRO's calendar (the user, 14 Dec 2026: "calendar (make it downloadable and sync with gmail or microsoft
 // outlook)"): an iCalendar feed of a driver's season and the next (its championship's rallies, the Finale, the side
-// events (Weekend Warriors among them), the off-season, the sponsor pitch windows), with a reminder a day
-// before a rally closes. GET /career/cal/<steam id>.ics follows the driver's championship (promoted or relegated, the
+// events (Weekend Warriors among them), the off-season), with a reminder a day before
+// a rally closes. GET /career/cal/<steam id>.ics follows the driver's championship (promoted or relegated, the
 // feed changes with them); /career/cal.ics is everyone's (no side event's sponsor). Google Calendar and Outlook
 // subscribe to the feed by its address (calendarLinks); the same file downloaded is a copy that never changes. No
 // database for the dates: they are the rules' (careerdata.js); one query for the driver's championship.
 
-import { CAREER, champOf, groupName, MARKET, offSeasonOf, rallyName, rallyWindow, ROTATIONS, seasonAt, seasonByIndex, sideCalendar,
+import { CAREER, champOf, groupName, offSeasonOf, rallyName, rallyWindow, ROTATIONS, seasonAt, seasonByIndex, sideCalendar,
   sideName, SIDES, stagesOfTier, tierIndex, tierOf } from './careerdata.js';
 
 const DAY = 86400000;
@@ -56,12 +56,9 @@ export function calendarEvents(k, champ, epoch = CAREER.epoch, site = 'https://a
       out.push({ uid: `side-${i}-${x.week}-${x.kind}`, start: x.opens, end: x.closes,
         title: `${tier || x.kind !== 'sponsor' ? sideName(x) : `Sponsor Day · ${x.rally}`} · Road to Pro`, about: `${SIDES[x.kind].about} Money, no points.` });
     }
-    const mid = s.starts + (MARKET.midWeek - 1) * 7 * DAY;
-    out.push({ uid: `pitch-${i}-1`, start: mid, end: mid + 7 * DAY, title: 'Sponsor pitch window · Road to Pro',
-      about: 'Pitch to up to 3 brands for the seats still free in your group, for the rest of the season.' });
     const off = offSeasonOf(s);
-    out.push({ uid: `off-${i}`, start: off.opens, end: off.closes, title: `Off-season · media day and sponsor pitches · Road to Pro`,
-      about: `${s.name} is over: promotion and relegation are done. The ${seasonByIndex(i + 1, epoch).name} showroom batch, the media day's interview and the sponsor pitch window for next season.` });
+    out.push({ uid: `off-${i}`, start: off.opens, end: off.closes, title: 'Off-season · Road to Pro',
+      about: `${s.name} is over: promotion and relegation are done. The ${seasonByIndex(i + 1, epoch).name} showroom batch and your sponsor offers for next season.` });
   }
   return out.sort((a, b) => a.start - b.start);
 }
