@@ -314,7 +314,7 @@ class CommentUI:
         o = {'on': on, 'what': what, 'kind': kind, 'short': short}
         if mode:
             o['mode'] = mode
-        if not early:
+        if not early and kind != 'hc':            # (REMIX: a score only, no comment: questionnaire.RATE_ONLY)
             self.comment_offer = o
         # (no window over the game any more: the post-race interview, over the stage after the finish and on the
         # menu's pages: questionnaire.py)

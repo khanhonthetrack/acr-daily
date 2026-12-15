@@ -1,5 +1,8 @@
 // hu: the website's and the API's words (tools/i18n/extract.py check). English -> hu.
 export default {
+ "REMIX, the hardcore daily, ends after 15 December. Remixed stages stay for your own rallies and events: the best are in COMMUNITY › ACR REMIXER.": "A REMIX, a hardcore napi szakasz december 15. után véget ér. A remixelt szakaszok megmaradnak a saját raliaidhoz és eseményeidhez: a legjobbak itt vannak: KÖZÖSSÉG › ACR REMIXER.",
+ "WATCH and TV run smoother with many cars on the stage.": "A WATCH és a TV simábban fut, ha sok autó van a szakaszon.",
+ "The streaming overlay shows as soon as ACR Daily starts, not only once WATCH runs.": "A streaming overlay már az ACR Daily indulásakor megjelenik, nem csak akkor, ha a WATCH fut.",
  "No ABS or traction control": "ABS és kipörgésgátló nélkül",
  "{0}h {1}m {2}s": "{0} ó {1} p {2} mp",
  "First finish": "Első célba érés",

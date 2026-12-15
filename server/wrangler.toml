@@ -75,8 +75,23 @@ TIME_TRIAL_FROM = "2026-11-09"
 # COPILOT (src/copilot.js): from this day (YYYY-MM-DD) a daily for two, a driver and a co-driver, in lobbies, each
 # day's stage hidden until driven, Hardcore Mode, once a day in each role. Empty = off. Needs migration 0048.
 COPILOT_FROM = "2026-11-24"   # (the CODRIVER daily and CASUAL lobbies: docs/codriver.md)
-# HC_REMIXER: the ACR Remixer version new remixed stages in events are made with (empty: src/remixstages.js REMIXER).
+# REMIX (src/hardcore.js): from this day (YYYY-MM-DD) the hardcore daily, a stage made each day by ACR Remixer on
+# the drivers' PCs, one go, Hardcore Mode, no aids, no respawns. Empty = off. Needs migration 0062 and an app that has it.
+# HC_REMIXER: the remixer version new days are made with (empty: src/hardcore.js HC.remixer).
+HARDCORE_FROM = "2026-12-03"   # (live for everyone from 3 Dec 2026, the user)
+HARDCORE_UNTIL = "2026-12-15"  # (its last day, the user 15 Dec 2026: off by itself from 00:00 UTC after it)
 HC_REMIXER = ""
+# The next remixer (11 Dec 2026): ACR DAILY's own build of ACR Remixer (remixer/ in the repository: the upstream's work
+# since 0.4.5 and fixes for invisible walls, props without collision and gaps at the joins), from HC_REMIXER_NEXT_FROM
+# on, for the apps that can fetch it (src/hardcore.js remixerFor); older apps keep HC_REMIXER's. Once every app knows
+# it, make it HC_REMIXER.
+# Several, newest first: the newest the app can fetch (13 Dec 2026: acrd.12's remixed stages take their splits in
+# order; the 12 Dec day's clock ran on past its finish line for most drivers).
+HC_REMIXER_NEXT = "0.4.5-acrd.14@2026-12-14,0.4.5-acrd.12,0.4.5-acrd.1"
+HC_REMIXER_NEXT_FROM = "2026-12-12"
+# REMIX testers: these Steam ids (commas) see and drive REMIX from HARDCORE_TESTERS_FROM, before everyone (empty = none).
+HARDCORE_TESTERS = "76561198051420773"
+HARDCORE_TESTERS_FROM = "2026-12-02"
 # CAREER (src/career.js, docs/career.md): the first day its championships run (their leagues and rounds made by the cron,
 # GET /api/career answered); empty = off. The seasons count from CAREER_EPOCH (ms; empty: Monday 7 Dec 2026, Winter 2027).
 CAREER_FROM = ""

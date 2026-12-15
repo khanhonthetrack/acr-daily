@@ -1,5 +1,8 @@
 // zh: the website's and the API's words (tools/i18n/extract.py check). English -> zh.
 export default {
+ "REMIX, the hardcore daily, ends after 15 December. Remixed stages stay for your own rallies and events: the best are in COMMUNITY › ACR REMIXER.": "硬核每日赛段 REMIX 将在 12 月 15 日后结束。重混赛段仍可用于你自己的拉力赛和赛事：最佳赛段在社区 › ACR REMIXER。",
+ "WATCH and TV run smoother with many cars on the stage.": "赛段上车辆较多时，WATCH 和 TV 运行更流畅。",
+ "The streaming overlay shows as soon as ACR Daily starts, not only once WATCH runs.": "ACR Daily 一启动就会显示直播叠加层，不再需要先运行 WATCH。",
  "No ABS or traction control": "无ABS和牵引力控制",
  "{0}h {1}m {2}s": "{0}小时{1}分{2}秒",
  "First finish": "首次完赛",

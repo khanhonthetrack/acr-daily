@@ -35,9 +35,7 @@ def load(kind=None):
             items = json.load(f)
     except (OSError, ValueError):
         return []
-    # (never a REMIX's, 'hc:<date>', left by an app from before 15 Dec 2026, when that daily ended: nowhere to send it)
     return [x for x in items if isinstance(x, dict) and x.get('kind') in KINDS and x.get('id')
-            and not str(x['id']).startswith('hc:')
             and (kind is None or x['kind'] == kind)]
 
 

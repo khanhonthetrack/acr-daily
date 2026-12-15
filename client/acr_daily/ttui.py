@@ -48,27 +48,30 @@ def _c():
 
 
 from .copilot import CP_SLOT, is_cp  # noqa: E402  (COPILOT's crew stage: in tt under CP_SLOT, never a time trial's)
+from .hardcore import HC_SLOT, is_hc  # noqa: E402  (REMIX's stage: in tt under HC_SLOT, never a time trial's)
 from .licences import LC_SLOT, is_lc, stretch  # noqa: E402  (a licence test's stage: in tt under LC_SLOT, never a time trial's)
 
 # The stages kept in tt that are no time trial's: one go each, sent to their own board by their owner (crew_for):
-# COPILOT's crew stage.
-ONE_GO = (CP_SLOT, LC_SLOT)     # (a licence test: as many goes as you like, but its own board: licences.py)
+# COPILOT's crew stage, REMIX's.
+ONE_GO = (CP_SLOT, HC_SLOT, LC_SLOT)     # (a licence test: as many goes as you like, but its own board: licences.py)
 
 
 def listed(tt):
-    """The time trial's own stages (tt without a COPILOT crew's stage or a licence test's: kept there to be driven)."""
+    """The time trial's own stages (tt without a COPILOT crew's stage or REMIX's: kept there to be driven)."""
     return {s: t for s, t in (tt or {}).items() if s not in ONE_GO}
 
 
 def label(slot):
-    return 'CODRIVER' if slot == CP_SLOT else 'LICENCE' if slot == LC_SLOT else 'TT%d' % slot
+    return 'CODRIVER' if slot == CP_SLOT else 'REMIX' if slot == HC_SLOT else 'LICENCE' if slot == LC_SLOT else 'TT%d' % slot
 
 
 def parse_id(cid):
     """'tt:2026-11-09/2' -> 2 (the stage's slot); a private time trial's 'tt:p-<code>/3' -> 3; a COPILOT crew's
-    ('cp:...') -> CP_SLOT; a licence test's -> LC_SLOT; else None."""
+    ('cp:...') -> CP_SLOT; REMIX's ('hc:...') -> HC_SLOT; else None."""
     if is_cp(cid):
         return CP_SLOT
+    if is_hc(cid):
+        return HC_SLOT
     if is_lc(cid):
         return LC_SLOT
     s = str(cid or '')
@@ -195,6 +198,8 @@ class TimeTrialUI:
             return getattr(self, 'casual', None) or self.crew_owner()
         if str(cid or '').startswith('cp:'):
             return getattr(self, 'copilot', None) or self.crew_owner()
+        if is_hc(cid):                                # (REMIX: one go, its own board: hardcore.py)
+            return getattr(self, 'hardcore', None)
         if is_lc(cid):                                # (a licence test: its own board: licences.py)
             return getattr(self, 'licences', None)
         return self.crew_owner()
@@ -514,6 +519,9 @@ class TimeTrialUI:
                 self.sub_l.configure(text=_('CODRIVER: your stage is set up. At the Service Park: START STAGE. Your '
                                             'co-driver watches your car from the start line.'))
                 return
+            if slot == HC_SLOT:
+                self.sub_l.configure(text=_('REMIX: your stage is set up. At the Service Park: START STAGE. One go.'))
+                return
             if slot == LC_SLOT:
                 self.sub_l.configure(text=_('Your test is set up. At the Service Park: START STAGE. After each run, '
                                             'DRIVE again in CAREER for another go.'))
@@ -754,6 +762,19 @@ class TimeTrialUI:
         stage strip display on, the answer brings the other drivers on the stage too."""
         t = self.tt.get(slot) or {}
         t['live_at'] = time.monotonic()
+        if slot == HC_SLOT:                     # (REMIX's stage: on the website's REMIX map, server hardcore.js)
+            cid = str((j.ch or {}).get('id') or '')
+            if cid.startswith('hc:') and f is not None and self.s.get('token') and self.api.configured:
+                body = {'challengeId': cid, 'x': round(f.x, 1), 'z': round(f.z, 1), 'progress': round(j.progress, 4),
+                        'totalMs': j.total_ms, 'resets': j.resets, 'state': state}
+
+                def hc_go():
+                    try:
+                        self.api.hardcore_live(body)
+                    except Exception:
+                        pass
+                threading.Thread(target=hc_go, daemon=True).start()
+            return
         if slot == LC_SLOT:                     # (a licence test: no live map)
             return
         if slot == CP_SLOT:                     # (a COPILOT crew's stage: on no time trial's map; the relay has the car)
@@ -827,9 +848,9 @@ class TimeTrialUI:
     def on_tt_result(self, result):
         """A time trial run with the game's official time (or a DNF without it): sent, or queued for later."""
         settings.append_result(result)
-        if (is_cp(result.get('challengeId')) or is_lc(result.get('challengeId'))) and \
+        if (is_cp(result.get('challengeId')) or is_hc(result.get('challengeId')) or is_lc(result.get('challengeId'))) and \
                 self.crew_for(result.get('challengeId')) is not None:
-            # (a COPILOT crew's run, a licence test's: its own board, finished or not)
+            # (a COPILOT crew's run, REMIX's: its own board, finished or not)
             self.crew_for(result.get('challengeId')).on_result(result)
             return
         slot = parse_id(result.get('challengeId')) or 1
@@ -958,7 +979,7 @@ class TimeTrialUI:
             if problems:
                 return self.problems_alert(problems, self.check_rows((t.get('ch') or {}).get('weekend')))
             cp = self.crew_for((t.get('ch') or {}).get('id')) if slot in ONE_GO else None
-            if cp is not None:                     # (COPILOT: one go, the game's co-driver off)
+            if cp is not None:                     # (COPILOT, REMIX: one go; COPILOT: the game's co-driver off)
                 return cp.start_alert()
         return None
 
@@ -983,7 +1004,7 @@ class TimeTrialUI:
                 line = _('vs %s  %s%.2f') % (t.get('ghost_name') or 'P1', '+' if gap >= 0 else '−', abs(gap) / 1000)
                 lc = c.SLOW if gap > 0 else c.GOOD
             else:
-                line, lc = (_('CODRIVER · %d%%') if slot == CP_SLOT
+                line, lc = (_('CODRIVER · %d%%') if slot == CP_SLOT else _('REMIX · %d%%') if slot == HC_SLOT
                             else _('LICENCE TEST · %d%%') if slot == LC_SLOT
                             else _('Time trial · %d%%')) % round(j.progress * 100), c.SOFT
             shown = j.total_ms
@@ -1018,7 +1039,7 @@ class TimeTrialUI:
             r = j.result or {}
             return j.message, '', (j.state, stage, r.get('clockMs', 0), r.get('resets', 0),
                                    (('%s' if str((t.get('ch') or {}).get('id', '')).startswith('cx:') else _('%s · the crew\'s DNF'))
-                                    if slot == CP_SLOT
+                                    if slot == CP_SLOT else _('%s · over until tomorrow') if slot == HC_SLOT
                                     else _('%s · not sent'))
                                    % i18n.cap(local(r.get('reason') or j.state)), c.BAD)
         if j.state == 'armed':
@@ -1029,7 +1050,7 @@ class TimeTrialUI:
             problems = self.settings_changed(ch.get('weekend')) if self.mode_rw() is not False else None
             if problems:                           # (changed in the game's menu, or aids it doesn't allow)
                 return j.message, '', ('ready_off', stage, 0, 0) + self.problems_line(problems)
-            if slot in ONE_GO:                     # (COPILOT / CASUAL: good luck, and what ends it)
+            if slot in ONE_GO:                     # (COPILOT / CASUAL / REMIX: good luck, and what ends it)
                 cp = self.crew_for(ch.get('id'))
                 line, lc = cp.armed_line() if cp is not None else (_('Good luck!'), c.SOFT)
                 return j.message, '', ('ready', stage, 0, 0, line, lc)

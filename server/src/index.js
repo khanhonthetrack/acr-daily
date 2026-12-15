@@ -132,6 +132,7 @@ import { resultsTick } from './rating.js';
 import { isPrivateWeek, privateListed, rejectTtRun, setTtPrivate, setTtSlot, ttApi, ttTick } from './timetrial.js';
 import { timeTrialPage } from './timetrialpage.js';
 import { copilotApi, copilotTick } from './copilot.js';
+import { hardcoreApi, hardcoreTick } from './hardcore.js';
 import { remixApi } from './remixstages.js';
 import { stageVotesApi } from './stagevotes.js';
 import { remixerPage } from './remixerpage.js';
@@ -335,7 +336,7 @@ async function challengeFor(env, date, slot = 1) {
     penaltyMs: official ? 0 : PENALTY_MS,      // per reset the app counts
     // the wager daily (credits on, src/credits.js): driven with a stake, placed before the first run on it
     ...(creditsOn(env, date) && slot === WAGER.slot ? { wager: { stake: WAGER.stake } } : {}),
-    // the free daily's finish (payFinish): shown on its cards
+    // the free daily's finish (payFinish): shown on its cards, as REMIX's reward
     ...(creditsOn(env, date) && slot !== WAGER.slot ? { reward: CREDITS.finish } : {}),
     splits: SPLITS,
     timing: timing(env),
@@ -1918,7 +1919,7 @@ async function route(req, env, ctx, L) {
       return new Response(Uint8Array.from(atob(ICON_PNG), (c) => c.charCodeAt(0)),
         { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' } });
     }
-    if (path === '/remix/banner.webp') {   // /remixer's and /licences' banner (src/remixbanner.js: shots of remixed stages in the game)
+    if (path === '/remix/banner.webp') {   // the REMIX tab's banner (src/remixbanner.js: shots of remixed stages in the game)
       return new Response(Uint8Array.from(atob(REMIX_BANNER), (c) => c.charCodeAt(0)),
         { headers: { 'Content-Type': 'image/webp', 'Cache-Control': 'public, max-age=604800' } });
     }
@@ -2101,9 +2102,10 @@ async function route(req, env, ctx, L) {
       const res = await careerApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), { json, err, admin: isAdmin(req, env) });
       if (res) return res;
     }
-    // REMIX, the hardcore daily, ended on 15 Dec 2026: off for the apps that still ask (up to 0.2.17, their card hidden)
-    if (path === '/api/hardcore' && req.method === 'GET') return json({ on: false });
-    if (path.startsWith('/api/hardcore')) return err('REMIX has ended', 410);
+    if (path === '/api/hardcore' || path.startsWith('/api/hardcore/')) {   // REMIX: the hardcore daily (src/hardcore.js)
+      const res = await hardcoreApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
+      if (res) return res;
+    }
     if (path === '/api/copilot' || path.startsWith('/api/copilot/')) {   // COPILOT: the daily for two (src/copilot.js)
       const res = await copilotApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
       if (res) return res;
@@ -2380,6 +2382,8 @@ export default {
       ctx.waitUntil(ttTick(env, t, ttDeps(env)).catch((e) => console.error('time trial', e)));
       // COPILOT: today's stage picked, lobbies left open closed, starts that never sent a run made DNFs (src/copilot.js)
       ctx.waitUntil(copilotTick(env, t, ttDeps(env)).catch((e) => console.error('copilot', e)));
+      // REMIX: today's remixed stage picked, goes that never sent a run made DNFs (src/hardcore.js)
+      ctx.waitUntil(hardcoreTick(env, t, ttDeps(env)).catch((e) => console.error('hardcore', e)));
       // CASUAL: stale lobbies closed (src/casual.js)
       ctx.waitUntil(casualTick(env, t).catch((e) => console.error('casual', e)));
       // achievements: the drivers who did something since their last check (src/achievements.js)

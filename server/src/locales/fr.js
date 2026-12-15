@@ -1,5 +1,8 @@
 // fr: the website's and the API's words (tools/i18n/extract.py check). English -> fr.
 export default {
+ "REMIX, the hardcore daily, ends after 15 December. Remixed stages stay for your own rallies and events: the best are in COMMUNITY › ACR REMIXER.": "REMIX, la spéciale du jour hardcore, s'arrête après le 15 décembre. Les spéciales remixées restent pour tes rallyes et épreuves : les meilleures sont dans COMMUNAUTÉ › ACR REMIXER.",
+ "WATCH and TV run smoother with many cars on the stage.": "WATCH et TV sont plus fluides avec beaucoup de voitures sur la spéciale.",
+ "The streaming overlay shows as soon as ACR Daily starts, not only once WATCH runs.": "L'overlay de streaming s'affiche dès le lancement d'ACR Daily, et plus seulement quand WATCH tourne.",
  "No ABS or traction control": "Sans ABS ni antipatinage",
  "{0}h {1}m {2}s": "{0} h {1} min {2} s",
  "First finish": "Première arrivée",
