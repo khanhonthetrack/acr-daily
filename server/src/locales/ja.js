@@ -3203,7 +3203,6 @@ export default {
  "Your licence on your profile, in the app and on the website.": "あなたのライセンスはプロフィール、アプリ、ウェブサイトに。",
  "CODRIVER is split: its daily is a card on DAILIES, its casual lobbies are MULTIPLAYER's CODRIVER tab next to RANKED and CUSTOM.": "CODRIVER を分割：デイリーは DAILIES のカード、気軽なロビーは MULTIPLAYER の CODRIVER タブ（RANKED と CUSTOM の隣）。",
  "REMIX: made by ACR DAILY's own build of ACR Remixer, with fixes for invisible walls and rocks, props without collision and gaps at the joins.": "REMIX：ACR DAILY 独自ビルドの ACR Remixer で作成。見えない壁や岩、当たり判定のないオブジェクト、継ぎ目の隙間を修正。",
- "Splits: each daily's drivers are cut into groups of about 30 by rating, and each group is rated as a race of its own.": "スプリット：各デイリーのドライバーをレーティングで約30人ずつのグループに分け、各グループを独立したレースとして評価。",
  "Results: star drivers, and show All, My team or Starred on timing sheets and standings.": "リザルト：ドライバーにスターを付け、タイミングシートと順位表で「全員」「自分のチーム」「スター付き」を表示。",
  "Hide a rally you are not interested in from the lists, and show it again whenever you like.": "興味のないラリーをリストから隠し、いつでも再表示できます。",
  "CUSTOM events make their REMIX stages when you register, not when you press DRIVE.": "CUSTOM イベントは、ドライブを押したときではなく登録時に REMIX ステージを作ります。",

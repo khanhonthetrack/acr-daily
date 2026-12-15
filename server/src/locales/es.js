@@ -3239,7 +3239,6 @@ export default {
  "Your licence on your profile, in the app and on the website.": "Tu licencia en tu perfil, en la app y en la web.",
  "CODRIVER is split: its daily is a card on DAILIES, its casual lobbies are MULTIPLAYER's CODRIVER tab next to RANKED and CUSTOM.": "CODRIVER se divide: su daily es una tarjeta en DAILIES, sus salas informales son la pestaña CODRIVER de MULTIPLAYER, junto a RANKED y CUSTOM.",
  "REMIX: made by ACR DAILY's own build of ACR Remixer, with fixes for invisible walls and rocks, props without collision and gaps at the joins.": "REMIX: hecho con la versión propia de ACR Remixer de ACR DAILY, con arreglos para muros y rocas invisibles, objetos sin colisión y huecos en las uniones.",
- "Splits: each daily's drivers are cut into groups of about 30 by rating, and each group is rated as a race of its own.": "Grupos: los pilotos de cada daily se dividen en grupos de unos 30 por rating, y cada grupo se puntúa como una carrera aparte.",
  "Results: star drivers, and show All, My team or Starred on timing sheets and standings.": "Resultados: marca pilotos con estrella y muestra Todos, Mi equipo o Destacados en las hojas de tiempos y las clasificaciones.",
  "Hide a rally you are not interested in from the lists, and show it again whenever you like.": "Oculta de las listas un rally que no te interese y vuelve a mostrarlo cuando quieras.",
  "CUSTOM events make their REMIX stages when you register, not when you press DRIVE.": "Los eventos CUSTOM crean sus tramos REMIX al inscribirte, no al pulsar CONDUCIR.",

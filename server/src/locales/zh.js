@@ -3203,7 +3203,6 @@ export default {
  "Your licence on your profile, in the app and on the website.": "你的执照显示在个人资料、应用和网站上。",
  "CODRIVER is split: its daily is a card on DAILIES, its casual lobbies are MULTIPLAYER's CODRIVER tab next to RANKED and CUSTOM.": "CODRIVER 拆分：它的每日赛是 DAILIES 中的一张卡片，休闲大厅是 MULTIPLAYER 的 CODRIVER 标签页，位于 RANKED 和 CUSTOM 旁边。",
  "REMIX: made by ACR DAILY's own build of ACR Remixer, with fixes for invisible walls and rocks, props without collision and gaps at the joins.": "REMIX：由 ACR DAILY 自己构建的 ACR Remixer 制作，修复了隐形墙和岩石、无碰撞的物体以及接缝处的空隙。",
- "Splits: each daily's drivers are cut into groups of about 30 by rating, and each group is rated as a race of its own.": "分组：每个每日赛的车手按评分分成约 30 人一组，每组作为独立的比赛计分。",
  "Results: star drivers, and show All, My team or Starred on timing sheets and standings.": "成绩：给车手加星标，并在计时表和积分榜上显示全部、我的车队或星标。",
  "Hide a rally you are not interested in from the lists, and show it again whenever you like.": "从列表中隐藏你不感兴趣的拉力赛，随时可以再显示。",
  "CUSTOM events make their REMIX stages when you register, not when you press DRIVE.": "CUSTOM 赛事在你报名时制作 REMIX 赛段，而不是在按“出发”时。",

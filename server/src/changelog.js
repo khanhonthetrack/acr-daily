@@ -142,6 +142,8 @@ export const CHANGELOG = [
   {
     // since 0.2.12 (5f659d4f..): CAREER > LICENCES (career-licences, CAREER's seasons off: ROAD TO PRO soon), the menu
     // (CAREER on HOME, CODRIVER split), licences on profiles, ACR DAILY's own remixer build (remixer/), #113-#121.
+    // (Its line on splits, the dailies rated in groups of about 30, was taken out on 15 Dec 2026: splits were reverted
+    // on 13 Dec 2026 and each daily is one race again, migrations/0074_splits.sql.)
     version: '0.2.13', date: '2026-12-12', title: N_("CAREER opens with LICENCES, and a cleaner REMIX"), photo: 'remix',
     changes: [
       NEW(N_("CAREER on the home screen: LICENCE is open now, ROAD TO PRO (seasons, a team, your own cars) is coming soon.")),
@@ -151,7 +153,6 @@ export const CHANGELOG = [
       NEW(N_("Your licence on your profile, in the app and on the website.")),
       BETTER(N_("CODRIVER is split: its daily is a card on DAILIES, its casual lobbies are MULTIPLAYER's CODRIVER tab next to RANKED and CUSTOM.")),
       FIX(N_("REMIX: made by ACR DAILY's own build of ACR Remixer, with fixes for invisible walls and rocks, props without collision and gaps at the joins.")),
-      NEW(N_("Splits: each daily's drivers are cut into groups of about 30 by rating, and each group is rated as a race of its own.")),
       NEW(N_("Results: star drivers, and show All, My team or Starred on timing sheets and standings.")),
       BETTER(N_("Hide a rally you are not interested in from the lists, and show it again whenever you like.")),
       BETTER(N_("CUSTOM events make their REMIX stages when you register, not when you press DRIVE.")),
