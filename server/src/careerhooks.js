@@ -103,12 +103,6 @@ export async function careerStart(env, ev, sid, car, now) {
   if (round.champ !== d.champ) {
     return { refuse: `you race in the ${(champOf(d.champ) || {}).name || d.champ} now, not in this championship` };
   }
-  if (round.kind === 'side' && round.side === 'friendly') {          // (one of the weekend's two sessions only)
-    const other = await env.DB.prepare(`SELECT 1 AS x FROM career_results r JOIN career_rounds x ON x.event_id = r.event_id
-      WHERE r.steam_id = ? AND x.kind = 'side' AND x.side = 'friendly' AND x.season = ? AND x.no = ? AND r.event_id <> ?`)
-      .bind(sid, round.season, round.no, ev.id).first();
-    if (other) return { refuse: 'you drove the other session of this Weekend Friendly: one a weekend' };
-  }
   if (!c.car || !car || c.car.car !== car.id) {
     return { refuse: c.car ? `a career round is driven in your career car: the ${carName(c.car.car)}` : 'buy or rent a car for your championship first (CAREER > GARAGE)' };
   }
@@ -127,20 +121,6 @@ export async function careerStart(env, ev, sid, car, now) {
       .bind(ev.id, sid, c.car.id, d.champ, now),
   ]);
   return { ok: true };
-}
-
-/** A Weekend Friendly session's sign-up (src/liverallies.js, a custom event whose spec has `career`: src/careersides.js):
- *  why this driver can't, or null. Its championship's career drivers, in their career car, in one of the weekend's two
- *  sessions (pair: the other one's {series, starts}, or null). asked: the car asked for (its name). */
-export async function friendlyBars(env, career, sid, asked, pair) {
-  const d = await driverOf(env, sid);
-  if (!d || d.champ !== career.champ) return `the Weekend Friendly is for the ${(champOf(career.champ) || {}).name || career.champ}'s career drivers`;
-  const car = await raceCarOf(env, d);
-  if (!car) return 'buy or rent a car for your championship first (CAREER > GARAGE)';
-  if (asked && asked !== carName(car.car)) return `a career event is driven in your career car: the ${carName(car.car)}`;
-  if (pair && await env.DB.prepare('SELECT 1 AS x FROM live_signups WHERE series = ? AND starts = ? AND steam_id = ?')
-    .bind(pair.series, pair.starts, sid).first()) return 'you are in the other session of this Weekend Friendly: one a weekend';
-  return null;
 }
 
 /** The car driven in a career event (its result row's), or null. */

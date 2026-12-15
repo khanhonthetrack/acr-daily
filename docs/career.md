@@ -320,7 +320,7 @@ only take part once ...). But they are not included in the championship standing
 (`server/src/careerdata.js` `SIDES`, `sideCalendar`; `server/src/careersides.js`.)
 
 Each off week has one of three single-player events, in an order drawn for the season, open from its Tuesday to the
-next; one of the three weeks (drawn too) also has the **Weekend Friendly**. All are career events of the driver's own
+next; one of the three weeks (drawn too) also has **Weekend Warriors**, open its Friday to its Sunday. All are career events of the driver's own
 championship: the active career car, Hardcore Mode with no respawn, the car's damage in and out, the Service Park by
 the minute, a DNF's truck paid. None costs an entry, a crew fee or a premium; none counts in the standings (the
 events have no season). The pay is × the tier's M (Rookie's below).
@@ -330,18 +330,17 @@ events have no season). The pay is × the tier's M (Rookie's below).
 | **Test Day** | 3 stages on the next rally's roads: a team's test programme. | €350 a stage finished (a DNF keeps the stages before it), €600 more for a car back with no part under 80 %. | +3 finished |
 | **Fan Show** | 2 short stages (14 km at most) on the last rally's roads, in front of the crowds. | An appearance fee of €400 + €10 a point of reputation (€1,500 at most), and €1,200 / €700 / €400 to the three fastest career drivers. | +4, +2 for the fastest |
 | **Sponsor Day** | 3 stages hosted by a sponsor who looks at the tier (its name on the event: *Nordlys Tyres Day · Wales*). | €500, and **15 more on the next pitch** to that sponsor (the sponsor market). | +3 |
-| **Weekend Friendly** | 4 stages, **live, one car at a time** (a championship's live round: `custom_events` owned by ACR Daily, private to the championship), on its **Saturday at 18:00 UTC** and again on its **Sunday at 14:00 UTC**. Registration from the week's start (its Tuesday) (the app's SEASON page: REGISTER, or the event's page `/c/<id>`); a driver is in **one of the two** (refused at the sign-up and again at the start). | €400 to finish, and €4,000 split 40-25-15-10-6-4 % among the career finishers. | +4, +2 for the winner |
+| **Weekend Warriors** | 4 stages on the next rally's roads, single player like the others, open from its **Friday 00:00 to its Monday 00:00 UTC** (a live Weekend Friendly at two set times until 15 Dec 2026: the user wanted no synced event). | €400 to finish, and €4,000 split 40-25-15-10-6-4 % among the career finishers. | +4, +2 for the winner |
 
 A DNF in any of them costs 2 reputation, and the truck. They are made a week before they open, one kind each run of
-the cron (`makeSides`); a Weekend Friendly session's rally is made as it starts (`liverallies.publish` writes its
-`career_rounds` row: kind `side`, side `friendly`, no its week). `GET /api/career` lists the season's (`sides`: each
-with its pay in words, its event, the driver's result; the friendly's two sessions with their sign-ups); the rules
+the cron (`makeSides`). `GET /api/career` lists the season's (`sides`: each
+with its pay in words, its event, the driver's result); the rules
 (`rules.sides`) have each one's pay for every tier; the website's career page shows the season's four.
 
 ## Calendar
 
 `GET /career/cal/<steam id>.ics` (`server/src/careercal.js`): an iCalendar feed of the driver's championship, this season
-and the next (the rallies, the Finale, the side events and the Weekend Friendly's two sessions, the week-6 pitch window,
+and the next (the rallies, the Finale, the side events with Weekend Warriors, the week-6 pitch window,
 the off-season), a reminder a day before a rally closes; it follows the driver (promoted or relegated, the feed changes
 with them). `/career/cal.ics` is everyone's. The app's CALENDAR and the website give **Add to Google Calendar**
 (`calendar.google.com/calendar/r?cid=webcal://...`), **Add to Outlook** (`outlook.live.com/calendar/0/addfromweb?url=...`),

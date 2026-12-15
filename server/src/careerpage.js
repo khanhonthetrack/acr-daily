@@ -237,7 +237,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   <section class="sec"><h2>${esc(t('This season'))} · ${esc(s.name)}</h2>
     <p class="lead">${esc(t('Weeks 1-2, 4-5, 7-8 and 10-11: a rally each, open two weeks, the same stages for every championship, hidden until you drive them. Week 12: the Season Finale, one day, open one week: double the prize money, half as many points again. Week 13: the off-season (the next season\'s showroom batch, the media day, the sponsor pitches). The order of the countries turns with the seasons.'))}</p>
     <div class="rallies">${rallies}</div>
-    <p class="lead" style="margin-top:18px">${esc(t('The off weeks: a Test Day, a Fan Show and a Sponsor Day, single player and open all week, and a Weekend Friendly, live on a Saturday and again on the Sunday (one of the two). In your career car, Hardcore Mode, the damage in and out. No points: money, reputation, and a Sponsor Day lifts your next pitch to its host. The pay grows with the tier.'))}</p>
+    <p class="lead" style="margin-top:18px">${esc(t('The off weeks: a Test Day, a Fan Show and a Sponsor Day, single player and open all week, and Weekend Warriors, open from Friday to Sunday. In your career car, Hardcore Mode, the damage in and out. No points: money, reputation, and a Sponsor Day lifts your next pitch to its host. The pay grows with the tier.'))}</p>
     <div class="sides">${sides}</div></section>
 
   <section class="sec"><h2>${esc(t('The route'))}</h2>

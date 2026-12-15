@@ -1,6 +1,6 @@
 // ROAD TO PRO's calendar (the user, 14 Dec 2026: "calendar (make it downloadable and sync with gmail or microsoft
 // outlook)"): an iCalendar feed of a driver's season and the next (its championship's rallies, the Finale, the side
-// events and the Weekend Friendly's two sessions, the off-season, the sponsor pitch windows), with a reminder a day
+// events (Weekend Warriors among them), the off-season, the sponsor pitch windows), with a reminder a day
 // before a rally closes. GET /career/cal/<steam id>.ics follows the driver's championship (promoted or relegated, the
 // feed changes with them); /career/cal.ics is everyone's (no side event's sponsor). Google Calendar and Outlook
 // subscribe to the feed by its address (calendarLinks); the same file downloaded is a copy that never changes. No
@@ -53,11 +53,6 @@ export function calendarEvents(k, champ, epoch = CAREER.epoch, site = 'https://a
           + `${stages ? `; ${stages} stages for the ${tierOf(tier).name} tier` : ''}. Hardcore Mode, no respawn. DRIVE it in ACR Daily: ${site}/career` });
     });
     for (const x of sideCalendar(s, tier ? tierIndex(tier) : null)) {
-      if (x.kind === 'friendly') {
-        for (const sl of x.slots) out.push({ uid: `friendly-${i}-${x.week}-${sl.key}`, start: sl.starts, end: sl.starts + 2 * 3600000,
-          title: `${sideName(x, sl)} (live) · Road to Pro`, about: `${SIDES.friendly.about} Register for one of the two in ACR Daily.` });
-        continue;
-      }
       out.push({ uid: `side-${i}-${x.week}-${x.kind}`, start: x.opens, end: x.closes,
         title: `${tier || x.kind !== 'sponsor' ? sideName(x) : `Sponsor Day · ${x.rally}`} · Road to Pro`, about: `${SIDES[x.kind].about} Money, no points.` });
     }

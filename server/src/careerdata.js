@@ -79,8 +79,8 @@ export const rallyAt = (s, t) => {
 // can be single player). Or some sponsor event to get sponsors. Or a friendy custom multiplayer which 2 timeslots on
 // satutday and sunday (but can only take part once ...). But they are not included in the championship standings but u
 // get money"). Each off week (3, 6 and 9: no rally open) has one of the three single-player events, open all week, in
-// an order drawn for the season; one of them has the weekend friendly too: a live session (one car at a time, as a
-// championship's live round: src/customevents.js) on its Saturday and again on its Sunday, a driver in one of the two.
+// an order drawn for the season; one of them has Weekend Warriors too: open from its Friday to its Sunday, single player
+// as the others (it was a live Weekend Friendly at two set times until 15 Dec 2026).
 // Every one is a career event: the career car, Hardcore Mode with no respawn, its damage in and out, a DNF's truck paid;
 // none counts in the standings (no season), none costs an entry, crew or premium. pay: € × the tier's M.
 export const SIDES = {
@@ -93,23 +93,22 @@ export const SIDES = {
   sponsor: { name: 'Sponsor Day', stages: 3, where: 'any',
     about: 'A sponsor\'s guest day: finish it for its fee, and your next pitch to that sponsor gets 15 points more.',
     pay: { appearance: 500 }, rep: 3 },
-  friendly: { name: 'Weekend Friendly', stages: 4, where: 'next', live: true,
-    about: 'A live friendly, one car at a time, on Saturday and again on Sunday: register for one of the two. Prize money for the career drivers, no points.',
-    pay: { startMoney: 400, purse: 4000, split: [40, 25, 15, 10, 6, 4] }, rep: 4,
-    // (its two slots: the day from the week's start (0: its Tuesday), hour UTC; registration from the week's start)
-    slots: [{ key: 'sat', name: 'Saturday', day: 4, hour: 18 }, { key: 'sun', name: 'Sunday', day: 5, hour: 14 }],
-    timing: { firstMin: 3, turnS: 30, gapS: 30, breakMin: 3, maxDrivers: 40 } },
+  // (the user, 15 Dec 2026: "Remove weekend friendly synced event. Just a weekend 2-3 day event": no live session, no
+  // times to keep; days: open from that day of its week (0: its Tuesday) to that one, Friday 00:00 to Monday 00:00 UTC)
+  weekend: { name: 'Weekend Warriors', stages: 4, where: 'next', days: [3, 6],
+    about: 'Four stages on the next rally\'s roads, open Friday to Sunday: drive it whenever you like. Prize money for the fastest career drivers, no points.',
+    pay: { startMoney: 400, purse: 4000, split: [40, 25, 15, 10, 6, 4] }, rep: 4 },
 };
 export const SIDE_KINDS = ['test', 'fanshow', 'sponsor'];
 export const OFF_WEEKS = [3, 6, 9];
 export const SIDE_DNF_REP = -2;
 /** A season's side events (the same on every look): [{kind, week, opens, closes, rally, sponsor (a Sponsor Day's key),
- *  slots (the friendly's: [{key, name, starts}])}] in calendar order. tierIndex: a Sponsor Day's sponsor is one who
+ *  }] in calendar order. tierIndex: a Sponsor Day's sponsor is one who
  *  looks at that tier (null: drawn from all, the season's plan). */
 export function sideCalendar(s, ti = null) {
   const rand = seeded(`sides:${s.index}`);
   const order = shuffle(SIDE_KINDS, rand);
-  const friendlyWeek = OFF_WEEKS[Math.floor(rand() * OFF_WEEKS.length)];
+  const weekendWeek = OFF_WEEKS[Math.floor(rand() * OFF_WEEKS.length)];
   const rot = ROTATIONS[s.quarter];
   const out = [];
   OFF_WEEKS.forEach((week, i) => {
@@ -120,14 +119,14 @@ export function sideCalendar(s, ti = null) {
       : rot[fnv(`sides:${s.index}:${week}:${k}`) % rot.length]);
     const pick = shuffle(SPONSORS.filter((x) => ti == null || x.tier <= ti), seeded(`sides:${s.index}:${week}:sponsor`))[0];
     out.push({ kind, week, opens, closes, rally: where(kind), ...(kind === 'sponsor' ? { sponsor: pick.key } : {}) });
-    if (week === friendlyWeek) {
-      out.push({ kind: 'friendly', week, opens, closes, rally: where('friendly'),
-        slots: SIDES.friendly.slots.map((x) => ({ key: x.key, name: x.name, starts: opens + x.day * DAY + x.hour * 3600000 })) });
+    if (week === weekendWeek) {
+      const [d0, d1] = SIDES.weekend.days;
+      out.push({ kind: 'weekend', week, opens: opens + d0 * DAY, closes: Math.min(s.ends, opens + d1 * DAY), rally: where('weekend') });
     }
   });
   return out;
 }
-/** A side event's name: "Test Day · Wales", "Kestrel Fuels Day · Greece", "Weekend Friendly · Sweden · Saturday". */
+/** A side event's name: "Test Day · Wales", "Kestrel Fuels Day · Greece", "Weekend Warriors · Sweden". */
 export const sideName = (x, slot = null) => [x.kind === 'sponsor' && sponsorOf(x.sponsor) ? `${sponsorOf(x.sponsor).name} Day` : SIDES[x.kind].name,
   x.rally, ...(slot ? [slot.name] : [])].join(' · ');
 /** What a side event pays a driver (€, before the tier's M is applied by sidePay's caller: here with it). f: {finished,
@@ -142,10 +141,10 @@ export function sidePay(kind, tierId, f, purse = null) {
     if (f.pos && f.pos <= p.crowd.length) out.push({ kind: 'prize', amount: p.crowd[f.pos - 1] * m, note: `Fan Show P${f.pos}` });
   } else if (kind === 'sponsor' && f.finished) {
     out.push({ kind: 'side', amount: p.appearance * m, note: 'Sponsor Day' });
-  } else if (kind === 'friendly' && f.finished) {
-    out.push({ kind: 'startmoney', amount: p.startMoney * m, note: 'Weekend Friendly' });
+  } else if (kind === 'weekend' && f.finished) {
+    out.push({ kind: 'startmoney', amount: p.startMoney * m, note: 'Weekend Warriors' });
     const share = f.pos && f.pos <= p.split.length ? p.split[f.pos - 1] : 0;
-    if (share) out.push({ kind: 'prize', amount: Math.round((purse ?? p.purse * m) * share / 100), note: `Weekend Friendly P${f.pos}` });
+    if (share) out.push({ kind: 'prize', amount: Math.round((purse ?? p.purse * m) * share / 100), note: `Weekend Warriors P${f.pos}` });
   }
   return out.filter((x) => x.amount > 0);
 }

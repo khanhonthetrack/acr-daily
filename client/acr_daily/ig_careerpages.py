@@ -450,7 +450,7 @@ def next_event(ig, d, cr):
     return row(col(*left), sp(GAP), col(*right), va='t')
 
 
-SIDE_LABEL = {'test': _('TEST DAY'), 'fanshow': _('FAN SHOW'), 'sponsor': _('SPONSOR DAY'), 'friendly': _('WEEKEND FRIENDLY')}
+SIDE_LABEL = {'test': _('TEST DAY'), 'fanshow': _('FAN SHOW'), 'sponsor': _('SPONSOR DAY'), 'weekend': _('WEEKEND WARRIORS')}
 
 
 def _side_res(x):
@@ -464,8 +464,6 @@ def _side_res(x):
         return _('DNF'), BAD
     if mine.get('status') in ('running', 'finished'):
         return _('RUNNING') if mine['status'] == 'running' else _('FINISHED'), GOOD
-    if x.get('kind') == 'friendly' and any(y.get('registered') for y in x.get('slots') or []):
-        return _('REGISTERED'), GOOD
     return (_('NOW') if x.get('status') == 'open' else '-'), GOOD if x.get('status') == 'open' else WHITE
 
 
@@ -522,7 +520,7 @@ def _standings_rows(rows, n, sid):
 
 
 def _side_cards(ig, d, cr, now):
-    """The off weeks' side events, one card each: what it is, its week, what it pays, mine; the friendly's two sessions
+    """The off weeks' side events, one card each: what it is, its week, what it pays, mine; Weekend Warriors' (open Friday to Sunday)
     with REGISTER (one of the two)."""
     sides = d.get('sides') or []
     if not sides:
@@ -543,24 +541,7 @@ def _side_cards(ig, d, cr, now):
         res, fg = _side_res(x)
         lines = [txt(x.get('about') or '', 14, 'medium', FG2, wrap=True),
                  txt(x.get('pay') or '', 14, 'bold', GOOD, wrap=True, pad=[0, 6, 0, 0])]
-        if x.get('kind') == 'friendly':
-            mine = next((y for y in x.get('slots') or [] if y.get('registered')), None)
-            for y in x.get('slots') or []:
-                when = _when(y['starts'], '%a %d %b  %H:%M') + ' UTC'
-                if y.get('registered'):
-                    act = chip(_('REGISTERED'), fg=BG, bg=GOOD)
-                elif mine or now >= y['starts']:
-                    act = None
-                elif y.get('series'):
-                    act = primary(tab_id(TAB, 'friendly', '%s:%d' % (y['series'], y['starts'])), _('REGISTER'), sz=14, p=[14, 5, 14, 5])
-                else:
-                    act = txt(_('registration soon'), 13, 'semi', MUTED)
-                lines.append(row(col(txt(y.get('name', '').upper(), 15, 'bold', WHITE), txt(when, 13, 'bold', MUTED, sp=40), fill=1),
-                                 txt(_n(y.get('signups') or 0, _('%d in'), _('%d in')), 13, 'bold', MUTED), sp(10), act,
-                                 va='c', pad=[0, 8, 0, 0]))
-            lines.append(txt(_('One of the two: live, one car at a time, in your career car. RALLIES has it at its start.'),
-                             13, 'medium', MUTED, wrap=True, pad=[0, 6, 0, 0]))
-        elif open_ and not (x.get('me') or {}).get('status'):
+        if open_ and not (x.get('me') or {}).get('status'):
             lines.append(txt(_('Open RALLIES to drive it: your career car, nothing to pay.'), 14, 'semi', SOFT, wrap=True, pad=[0, 6, 0, 0]))
         elif x.get('status') == 'upcoming':
             lines.append(txt(_('OPENS IN %s') % _left(x['opens'] - now), 14, 'bold', MUTED, pad=[0, 6, 0, 0]))
@@ -911,12 +892,6 @@ def _coming(d, now):
     for x in d.get('sides') or []:
         if x.get('closes', 0) <= now:
             continue
-        if x.get('kind') == 'friendly':
-            for y in x.get('slots') or []:
-                if y['starts'] > now:
-                    out.append((y['starts'], _('LIVE'), _('WEEKEND FRIENDLY  ·  %s') % y.get('name', '').upper(),
-                                _when(y['starts'], '%a %d %b %H:%M'), _('REGISTERED') if y.get('registered') else _('REGISTER')))
-            continue
         out.append((x['opens'], _('WEEK %d') % x.get('week', 0), (x.get('name') or '').upper(),
                     _when(x['opens'], '%a %d %b') + ' - ' + _when(x['closes'] - 1, '%a %d %b'), x.get('pay') or ''))
     p = s.get('pitch') or s.get('nextPitch')
@@ -1084,8 +1059,9 @@ def calendar(ig, d, cr):
     head = row(*[size(col(txt('W%d' % wk, 13, 'bold', WHITE if ws <= now < ws + WEEK_MS else MUTED, sp=100),
                           txt(_when(ws, '%d %b'), 12, 'semi', MUTED)), w=cw, pad=[0 if i == 0 else gap, 0, 0, 6])
                  for i, (wk, _k, ws) in enumerate(weeks)])
-    sides = {x.get('week'): x for x in d.get('sides') or [] if x.get('kind') != 'friendly'}
-    friendly = next((x for x in d.get('sides') or [] if x.get('kind') == 'friendly'), None)
+    # (Weekend Warriors shares its week with that week's side event: a strip of its own under it)
+    sides = {x.get('week'): x for x in d.get('sides') or [] if x.get('kind') != 'weekend'}
+    warriors = next((x for x in d.get('sides') or [] if x.get('kind') == 'weekend'), None)
     bars, i = [], 0
     cal = {c.get('no'): c for c in d.get('calendar') or []}
     while i < len(weeks):
@@ -1110,11 +1086,11 @@ def calendar(ig, d, cr):
                                  bg=PANEL2 if x else BLACK, ol=LINE2, p=[8, 8, 8, 8]), w=cw, h=78, pad=[0 if not bars else gap, 0, 0, 0]))
         i += span
     fr = None
-    if friendly:
-        fi = next((k for k, (wk, _k2, _ws) in enumerate(weeks) if wk == friendly.get('week')), None)
+    if warriors:
+        fi = next((k for k, (wk, _k2, _ws) in enumerate(weeks) if wk == warriors.get('week')), None)
         if fi is not None:
-            fr = row(size(sp(), w=fi * (cw + gap)), size(box(col(txt(_('FRIENDLY'), 11, 'bold', GOOD, sp=100),
-                                                                  txt(_('SAT  ·  SUN'), 13, 'bold', WHITE)), bg=BLACK, ol=GOOD, p=[8, 6, 8, 6]),
+            fr = row(size(sp(), w=fi * (cw + gap)), size(box(col(txt(_('WARRIORS'), 11, 'bold', GOOD, sp=100),
+                                                                  txt(_('FRI - SUN'), 13, 'bold', WHITE)), bg=BLACK, ol=GOOD, p=[8, 6, 8, 6]),
                                                           w=cw), pad=[0, gap, 0, 0])
     legend = txt(_('Rallies open two weeks, the Finale one: prize money x2, points x1.5. The best %d of %d count. Side events: money, no points. '
                    'Week 13: the off-season.') % (rules.get('best') or 4, rules.get('rallies') or 5), 14, 'semi', MUTED, wrap=True, pad=[0, 12, 0, 0])
@@ -1541,13 +1517,6 @@ def click(ig, action, arg):
     elif action == 'release':
         ig.ask(_('RELEASE'), [_('End this contract now? It pays nothing more (a works car goes back to its team).')], _('RELEASE'),
                lambda: cr.act('release', {'id': int(arg)}, _('Done: released.')), safe=True)
-    elif action == 'friendly':
-        series, _sep, starts = str(arg or '').partition(':')
-        car = cr.active_car()
-        if not car:
-            cr.msg, cr.ok = _('Buy or rent a car for your championship first (GARAGE).'), False
-        elif starts.isdigit():
-            cr.live_signup(series, int(starts), car.get('name'))
     elif action == 'champ':                      # (Modern <-> Historic, at a season's beginning only)
         c = _champ(d, arg)
         if c:
