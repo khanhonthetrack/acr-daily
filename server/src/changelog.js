@@ -80,6 +80,8 @@ export const CHANGELOG = [
     changes: [
       BETTER(N_("CAREER › LICENCES: BUILD ALL makes up to three stages at once, so a whole licence is ready in about half the time.")),
       NOTE(N_("How many at once depends on your PC's processor and free memory. With little memory free it stays at one.")),
+      BETTER(N_("SETTINGS is in tabs: GENERAL, IN-GAME DISPLAYS, MICROPHONE, WATCH and ABOUT.")),
+      NEW(N_("The post-race interview can be turned off: SETTINGS › GENERAL.")),
     ],
   },
   {

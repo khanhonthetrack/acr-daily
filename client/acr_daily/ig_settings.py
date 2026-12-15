@@ -1,4 +1,5 @@
 """SETTINGS in the game (ingamekit.py says how a page is made): the window's settings page (settingsui.py) in its panels,
+in five sub-tabs (the user, 15 Dec 2026: "it's too long to scroll"): GENERAL, IN-GAME DISPLAYS, MICROPHONE, WATCH, ABOUT;
 each setting's control as small buttons (ON / OFF, the choices, the one on highlighted). Every button calls the app's own
 method, as the window's control does (its questions are asked in the game: ingameapp.questions).
 
@@ -11,9 +12,11 @@ import webbrowser
 from . import __version__, i18n
 from .i18n import _
 from .ingamekit import (ACC, BG, FG2, GOOD, LINE2, MUTED, PANEL, PANEL2, SOFT, WHITE, box, btn, col, edit,
-                        kicker, link, quiet, row, rule, size, sp, tab_id, txt)
+                        kicker, link, quiet, row, rule, size, sp, tab_id, tabs, txt)
 
 TAB = 'settings'
+SUBS = (('general', _('GENERAL')), ('displays', _('In-game displays').upper()), ('mic', _('Microphone').upper()),
+        ('watch', _('WATCH')), ('about', _('About').upper()))
 GAP = 28                             # between the two columns (each half of the page's 1840 less it)
 SIZE_STEP = 1.15                     # (the window's − / +: Overlay.resize)
 NEWS_EARLIER = 4                     # WHAT'S NEW: this many versions before this one
@@ -56,24 +59,62 @@ def setting(name, words, control=None, under=None):
     return col(head, col(under, pad=[0, 10, 0, 0]) if under else None, pad=[0, 16, 0, 0])
 
 
-def panel(title, *rows, first=False):
+def panel(title, *rows):
     return box(col(row(kicker(title), rule(fill=1, va='c', pad=[12, 0, 0, 0])), *rows),
-               bg=PANEL, p=[24, 18, 24, 20], ol=LINE2, pad=[0, 0 if first else 16, 0, 0])
+               bg=PANEL, p=[24, 18, 24, 20], ol=LINE2)
+
+
+def column(*panels):
+    """A column of panels, a gap between them (none over the first: the two columns start level)."""
+    return col(*[dict(p, pad=[0, 16 if i else 0, 0, 0]) for i, p in enumerate(x for x in panels if x)], fill=1)
 
 
 # ---------------------------------------------------------------------- the page
+def sub_of(ig):
+    """The sub-tab on screen: the one last shown (GENERAL at first)."""
+    sub = ig.mem(TAB).get('sub')
+    return sub if sub in dict(SUBS) else 'general'
+
+
+def scroll_key(ig):
+    """(ingameapp.page) Each sub-tab keeps its own place: a short one never opens scrolled down past its end."""
+    return sub_of(ig)
+
+
 def page(ig):
+    sub = sub_of(ig)
+    left, right = columns(ig, sub)
+    return col(row(tabs(_id('sub'), SUBS, sub, va='c'), sp(fill=1), pad=[0, 0, 0, 18]),
+               row(left, sp(GAP), right))
+
+
+def columns(ig, sub):
+    """A sub-tab's panels, in its two columns."""
     a = ig.app
     m = ig.mem(TAB)
     o = a.s.get('overlay') or {}
     # (0.2: no window to size, no AUTO, no Windows sound: DRIVE goes straight to the Service Park, the app sits in the
     # game; the user, 20 Nov 2026: "most settings are outdated")
     from . import ig_copilot
-    left = col(language_panel(a), timer_panel(a, o), ig_copilot.mic_panel(ig), ig_copilot.settings_panel(ig), commentary_panel(a),
-               motion_panel(a), fill=1)   # (COPILOT's voice; WATCH's commentators; a motion rig)
-    right = col(displays_panel(a), replays_panel(a), stream_panel(a), account_panel(a), save_panel(), about_panel(a, m),
-                admin_panel(a), fill=1)
-    return row(left, sp(GAP), right)
+    if sub == 'displays':
+        return column(timer_panel(a, o)), column(displays_panel(a))
+    if sub == 'mic':                     # (the microphone, then what speaks through it: CODRIVER's voice)
+        return column(ig_copilot.mic_panel(ig)), column(ig_copilot.settings_panel(ig))
+    if sub == 'watch':                   # (WATCH's commentators, replays, the overlay for OBS, a motion rig)
+        return column(commentary_panel(a), stream_panel(a)), column(replays_panel(a), motion_panel(a))
+    if sub == 'about':
+        return column(about_panel(a, m)), sp(fill=1)
+    return column(language_panel(a), interview_panel(a)), column(account_panel(a), save_panel(), admin_panel(a))
+
+
+def interview_panel(a):
+    """The post-race interview (questionnaire.py) after a run, or never (a player, 15 Dec 2026: "it's annoying to have to
+    skip everytime during a rally weekend")."""
+    from . import questionnaire
+    return panel(_('POST-RACE INTERVIEW'),
+                 setting(_('Ask me after each stage'),
+                         _('A question, a voice message or a comment about your run. Off: no window to skip.'),
+                         switch('interview', questionnaire.wanted(a))))
 
 
 def replays_panel(a):
@@ -189,7 +230,7 @@ def language_panel(a):
     langs = [(code, name) for code, name in i18n.LANGS]
     return panel(_('Language'),
                  setting(_('Language'), _('ACR Daily restarts to switch.'),
-                         under=choices('lang', langs, i18n.lang(), per_row=5)), first=True)
+                         under=choices('lang', langs, i18n.lang(), per_row=5)))
 
 
 def timer_panel(a, o):
@@ -266,7 +307,7 @@ def displays_panel(a):
     from . import rankedchat
     rows.append(setting(_('Ranked chat'), _('The drivers of your ranked session, on the stage. T to write.'),
                         switch('chat', rankedchat.on(a))))
-    return panel(_('In-game displays'), *rows, first=True)
+    return panel(_('In-game displays'), *rows)
 
 
 def ghost_cfg(a):
@@ -399,8 +440,18 @@ def click(ig, action, arg):
     a = ig.app
     o = a.s.setdefault('overlay', {})
     on = arg == 'on'
-    if action == 'lang':
+    if action == 'sub':
+        if arg in dict(SUBS):
+            ig.mem(TAB)['sub'] = arg
+    elif action == 'lang':
         ask_language(ig, arg)
+    elif action == 'interview':                      # (after a run: questionnaire.py)
+        from . import questionnaire
+        if on != questionnaire.wanted(a):
+            a.s['interview'] = on
+            a.save_settings()
+            if not on:
+                questionnaire.turned_off(a)
     elif action == 'timer':
         if on != bool(o.get('visible', True)):
             a.toggle_overlay(on)

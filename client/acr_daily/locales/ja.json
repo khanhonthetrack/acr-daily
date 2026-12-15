@@ -3157,5 +3157,8 @@
  "BACK FOR SS%d": "SS%dに復帰",
  "short service park before SS%d: 30 min of repairs": "SS%dの前に短いサービスパーク：修理30分",
  "long service park before SS%d: 90 min of repairs": "SS%dの前に長いサービスパーク：修理90分",
- "SS%d is the power stage": "SS%dはパワーステージ"
+ "SS%d is the power stage": "SS%dはパワーステージ",
+ "GENERAL": "一般",
+ "Ask me after each stage": "ステージごとに質問する",
+ "A question, a voice message or a comment about your run. Off: no window to skip.": "走行についての質問、ボイスメッセージ、コメント。オフにすると、スキップするウィンドウは出ません。"
 }

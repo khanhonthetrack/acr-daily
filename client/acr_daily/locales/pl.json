@@ -3261,5 +3261,8 @@
  "BACK FOR SS%d": "WRÓĆ NA OS%d",
  "short service park before SS%d: 30 min of repairs": "krótki serwis przed OS%d: 30 min napraw",
  "long service park before SS%d: 90 min of repairs": "długi serwis przed OS%d: 90 min napraw",
- "SS%d is the power stage": "OS%d to Power Stage"
+ "SS%d is the power stage": "OS%d to Power Stage",
+ "GENERAL": "OGÓLNE",
+ "Ask me after each stage": "Pytaj mnie po każdym odcinku",
+ "A question, a voice message or a comment about your run. Off: no window to skip.": "Pytanie, wiadomość głosowa lub komentarz o twoim przejeździe. Wyłączone: żadnego okna do pomijania."
 }
