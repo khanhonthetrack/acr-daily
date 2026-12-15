@@ -43,6 +43,9 @@ in [remixer/ACRDAILY.md](../remixer/ACRDAILY.md).
 - A version that only makes the same stages faster is used in the older one's place (`remix.MADE_BY`): the stages stay
   the older version's, so nobody builds one again. 0.4.5-acrd.17 does that for acrd.15 and acrd.16.
 - BUILD ALL makes up to three stages at once, as many as the PC's threads and free memory allow (`remix.at_once`).
+- Licence stages stay installed, all 75 if a player builds them (`remix.LC_KEEP`, about 90 GB). Their big files are only in
+  the game's `~mods`; the app keeps each one's layout and offset (`remix._once`). ✕ in the launcher's LICENCES takes a
+  licence out (`remix.take_out`).
 - For development, `ACR_DAILY_REMIXER` points the app at a remixer command line of your own (for example
   `python -m stagegen.cli` with `PYTHONPATH` set to the source).
 

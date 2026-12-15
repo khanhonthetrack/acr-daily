@@ -20,6 +20,7 @@ from . import licencemap, photos
 from .i18n import _
 from .ingamekit import (ACC, ACC_TEXT, banner, BG, img, FG2, GOOD, LINE2, MUTED, PAGE_W, PANEL, PANEL2, SOFT, WHITE, board, box, btn, chip, col, link,
                         conditions, empty, kicker, picture, primary, row, size, sp, stack, tab_id, tabs, txt)
+from .ig_community import bar
 from .licences import _fmt, damage_words, medal_name, stage_timed
 
 TAB = 'career'
@@ -359,6 +360,7 @@ def _build_all(lc, lic, open_):
     return col(row(button, sp(14) if button else None,
                    txt(line or (_('%d of %d stages made on this PC') % (made, n)), 15, 'semi',
                        WHITE if lc.batching() else MUTED, wrap=True, fill=1), va='c'),
+               bar(lc.batch_fraction() or 0.0, GRID_W, 10, pad=[0, 10, 0, 0]) if lc.batching() else None,
                pad=[0, 14, 0, 0])
 
 
@@ -479,7 +481,7 @@ def click(ig, action, arg):
                                  'each, up to three at once.') % (n - made),
                                _('Then they are all put into the game at once (it closes and starts again one time) and the '
                                  'game opens on your first test without gold. After that, no restart between tests.'),
-                               _('Each stage takes up to about 1 GB of disk space.')],
+                               _('Each stage takes up to about 2 GB of disk space.')],
                _('BUILD ALL'), lambda: lc.build_all(arg), safe=True)
     elif action == 'stopall' and lc is not None:
         lc.stop_all()

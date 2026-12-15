@@ -144,7 +144,9 @@ MADE_BY = {'0.4.5-acrd.15': '0.4.5-acrd.17', '0.4.5-acrd.16': '0.4.5-acrd.17'}
 # (acrd.16, 14 Dec 2026, issue #140: its tables writer read 8 bytes of a template row's data as a picture name an
 # earlier stage had added, and broke the copied DT_Tracks row: every licence stage after the first, as the names fell;
 # the game crashed as it started after a whole licence went in)
-INSTALLER = '0.4.5-acrd.16'
+# (acrd.17, 16 Dec 2026: it installs as acrd.16 does, and makes the licences' stages (MADE_BY): one download for both)
+INSTALLER = '0.4.5-acrd.17'
+TABLES_AS = frozenset({'0.4.5-acrd.16'})  # (whose menu tables are INSTALLER's: not made again for its number, tables_due)
 
 # ---------------------------------------------------------------------- versions the server lists (no app update)
 # The server lists ACR DAILY's remixer builds (server src/remixers.js, GET /api/remixers) with their size and SHA-256:
@@ -221,11 +223,14 @@ OFFSET_RE = re.compile(r'placed at offset \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) m'
 PROGRESS_RE = re.compile(r'^@progress ([\d.]+) (.*)$')
 NO_WINDOW = 0x08000000 if os.name == 'nt' else 0
 KEEP = 3                                  # remixed stages kept in the game at most (plus what's being set up)
-# A licence test's stages (SGN...: roads written as pace notes, licences.py) are kept apart: up to a licence's fifteen
-# (BUILD ALL puts a whole licence in at once, so its tests are driven with no restart in between), never pushing out
-# REMIX's stages, nor pushed out by them.
-LC_KEEP = 15
+# A licence test's stages (SGN...: roads written as pace notes, licences.py) are kept apart: all five
+# licences' (the user, 16 Dec 2026: "fix so that i can store all licence stages"; 15 before, as the game crashed as it
+# started with two licences in, 12 Dec: the tables of issue #140, put right since acrd.16), never pushing out REMIX's
+# stages, nor pushed out by them. About 1.2 GB each, 90 GB for all: kept once, in the game (_once), and REMOVE takes a
+# licence's out (take_out).
+LC_KEEP = 75
 LC_PREFIX = 'SGN'
+STAGE_GB = 1.3                            # (a licence's fifteen: 18 GB, 15 Dec 2026)
 
 
 class RemixError(Exception):
@@ -274,11 +279,41 @@ def installed_at(name):
 LEGACY = ('0.4.3', '0.4.5')
 
 
+IN_GAME = 'in-game.json'                   # in a build's folder: {'mods': the folder its big files are in}
+
+
+def _once(game, names):
+    """The licence stages among `names` kept once: in the game, the big files taken off the app's own copy (its layout and
+    offset stay: its route, its name, made by which version). Only once the game's copy is whole."""
+    for n in names:
+        d, c = os.path.join(work_dir(), n), container(n)
+        try:
+            src, dst = os.path.join(d, c + '.ucas'), os.path.join(mods(game), c + '.ucas')
+            if not n.startswith(LC_PREFIX) or not os.path.isfile(src) or not installed(game, n) or \
+                    os.path.getsize(src) != os.path.getsize(dst):
+                continue
+            with open(os.path.join(d, IN_GAME), 'w', encoding='utf-8') as f:
+                json.dump({'mods': mods(game)}, f)
+            for ext in ('.ucas', '.utoc', '.pak'):
+                if os.path.isfile(os.path.join(d, c + ext)):
+                    os.remove(os.path.join(d, c + ext))
+        except OSError:
+            pass                                 # (a file held: both copies stay, taken off the next time)
+
+
 def built(name, version=None):
     """The stage's build in the app's folder (its layout and offset kept), made by `version` when one is given, or
     None."""
     d = os.path.join(work_dir(), name)
     if not (os.path.isfile(os.path.join(d, 'layout.json')) and os.path.isfile(os.path.join(d, 'offset.json'))):
+        return None
+    try:                                         # (its big files are in the game alone: made as long as they are there)
+        with open(os.path.join(d, IN_GAME), encoding='utf-8') as f:
+            if not os.path.isfile(os.path.join(str(json.load(f).get('mods')), container(name) + '.utoc')):
+                return None
+    except FileNotFoundError:
+        pass
+    except (OSError, ValueError, AttributeError):
         return None
     if version:
         try:
@@ -606,6 +641,7 @@ def install(name, game, cmd, keep=(), relist_after=True):
     st['at'][name] = time.time()
     st['stale'] = [x for x in st.get('stale') or [] if x != name]
     _put(st)
+    _once(game, st['installed'])
     if relist_after:
         relist(game)
 
@@ -627,7 +663,7 @@ def install_all(names, game, cmd, say=None):
     names = list(dict.fromkeys(names))
     dirs = {n: built(n) for n in names}
     for n, d in dirs.items():
-        if not d or not os.path.isfile(os.path.join(d, container(n) + '.utoc')):
+        if not d or not (installed(game, n) or os.path.isfile(os.path.join(d, container(n) + '.utoc'))):
             raise RemixError('build', 'the stage %s is not made yet' % n)
     if not names:
         return
@@ -677,6 +713,45 @@ def install_all(names, game, cmd, say=None):
     st['at'].update({n: now for n in names})
     st['stale'] = [x for x in st.get('stale') or [] if x not in names and x not in gone]
     _put(st)
+    _once(game, st['installed'])
+
+
+def take_out(names, game):
+    """Made stages out of the game and off this PC (the launcher's LICENCES: REMOVE; the game closed), the menu tables and
+    the list made again after. Raises RemixError."""
+    from .saveslot import game_running
+    if game_running():
+        raise RemixError('game', 'close the game first: it reads its mods as it starts')
+    try:
+        for n in names:
+            _take_out_files(game, n)
+            shutil.rmtree(os.path.join(work_dir(), n), ignore_errors=True)
+    except OSError as e:
+        raise RemixError('install', str(e)) from None
+    _s, st = _state()
+    st['installed'] = [x for x in st['installed'] if x not in names]
+    st['at'] = {k: v for k, v in st['at'].items() if k not in names}
+    st['stale'] = [x for x in st.get('stale') or [] if x not in names]
+    _put(st)
+    save_guard(names)
+    refresh_tables(game, force=True)
+    relist(game)
+
+
+def short_of_space(n, game):
+    """Room for n licence stages to be made and put in: (GB needed, the drive) of the first drive without it, or None. The
+    app's drive holds them until they are in the game."""
+    need = {}
+    for path in (work_dir(), mods(game)):
+        drive = os.path.splitdrive(os.path.abspath(path))[0] or os.sep
+        need[drive] = need.get(drive, 0) + STAGE_GB * n + 2
+    for drive, gb in need.items():
+        try:
+            if shutil.disk_usage(drive + os.sep).free < gb * 2 ** 30:
+                return round(gb), drive
+        except OSError:
+            pass
+    return None
 
 
 def _gone(name, older, kept=()):
@@ -792,7 +867,7 @@ def tables_due(game):
     if not game or not os.path.isfile(os.path.join(mods(game), REMIXER_TABLES + '.utoc')):
         return False
     _s, st = _state()
-    return st.get(TABLES_BY) != INSTALLER or st.get(TABLES_FROM) != FROM_LIST
+    return (st.get(TABLES_BY) != INSTALLER and st.get(TABLES_BY) not in TABLES_AS) or st.get(TABLES_FROM) != FROM_LIST
 
 
 def relist(game):

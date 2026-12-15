@@ -1,4 +1,10 @@
 {
+ "Each stage takes up to about 2 GB of disk space.": "Ogni prova occupa fino a circa 2 GB di spazio su disco.",
+ "Not enough free disk space: about %d GB needed on %s.": "Spazio libero insufficiente: servono circa %d GB su %s.",
+ "Taking the stages out...": "Rimozione delle prove...",
+ "The stages couldn't be taken out: %s": "Impossibile rimuovere le prove: %s",
+ "Remove the %d stages of this licence from the game and this PC? They can be built again.": "Rimuovere le %d prove di questa licenza dal gioco e da questo PC? Si possono creare di nuovo.",
+ "Close the game first.": "Chiudi prima il gioco.",
  "Every stage of this licence still to make (%d) is made on this PC by ACR Remixer: a minute or two each, up to three at once.": "Ogni prova di questa licenza ancora da creare (%d) viene creata su questo PC da ACR Remixer: un minuto o due ciascuna, fino a tre alla volta.",
  "The game doesn't need to run for this.": "Non serve che il gioco sia aperto.",
  "no server set": "nessun server impostato",

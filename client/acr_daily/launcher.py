@@ -22,6 +22,37 @@ PIC_H = 198                     # (the ACR DAILY banner, 1640 x 624, at the laun
 EVERY_MS = 1500
 
 
+class Bar(tk.Canvas):
+    """How far something is, with a light running along it while it goes on: a build stands at one figure for half a minute,
+    and looked stuck (the user, 15 Dec 2026: "add some progress bar or sth so its clear that its not stuck")."""
+    STEP_MS = 60
+
+    def __init__(self, parent, h=8):
+        super().__init__(parent, height=h, bg=LINE2, highlightthickness=0, bd=0)
+        self.h, self.frac, self.at, self._on = h, None, 0.0, False
+
+    def set(self, frac):
+        self.frac = frac
+        if frac is not None and not self._on:
+            self._on = True
+            self._go()
+
+    def _go(self):
+        try:
+            if self.frac is None or not self.winfo_exists():
+                self._on = False
+                return
+            w = max(1, self.winfo_width())
+            self.at = (self.at + 0.02) % 1.3
+            self.delete('all')
+            self.create_rectangle(0, 0, round(w * self.frac), self.h, fill=GOOD, width=0)
+            x = (self.at - 0.15) * w
+            self.create_rectangle(x, 0, x + w * 0.12, self.h, fill='#8BE8A4' if x < w * self.frac else '#4A4A52', width=0)
+            self.after(self.STEP_MS, self._go)
+        except tk.TclError:                          # (the page put away)
+            self._on = False
+
+
 class Launcher:
     def __init__(self, app):
         self.app = app
@@ -139,6 +170,7 @@ class Launcher:
         self.state = tk.Label(body, text='', bg=BG, fg=MUTED, font=(font, 10), wraplength=SIZE[0] - 56, justify='left',
                               anchor='w')
         self.state.pack(fill='x')
+        self.state_bar = Bar(body)                   # (a licence being made, the page put away: _refresh)
 
         # how to get to it in the game (the user, 22 Nov 2026: the steps, numbered)
         steps = tk.Frame(body, bg=BG)
@@ -220,8 +252,10 @@ class Launcher:
             except Exception:
                 busy = ''
         lc = getattr(a, 'licences', None)
+        far = None
         if not busy and lc is not None and lc.batching():   # (a licence being made, whichever page started it)
-            busy = lc.batch_status()
+            busy, far = lc.batch_status(), lc.batch_fraction()
+        self._show_bar(self.state_bar, far, after=self.state, pady=(6, 0))
         if self.lic is not None:
             self._draw_licences()
         self.state.configure(text=busy or (_('Sign in to use ACR DAILY in the game.') if not signed else ''))
@@ -300,8 +334,18 @@ class Launcher:
         self._lic_box.pack(fill='x', padx=28)
         self._lic_say = tk.Label(p, text='', bg=BG, fg=SOFT, font=(font, 10), anchor='w', justify='left',
                                  wraplength=SIZE[0] - 56)
-        self._lic_say.pack(fill='x', padx=28, pady=(12, 0))
+        self._lic_say.pack(fill='x', padx=28, pady=(10, 0))
+        self._lic_bar = Bar(p)
         self._draw_licences()
+
+    @staticmethod
+    def _show_bar(bar, frac, **pack):
+        bar.set(frac)
+        if frac is None:
+            if bar.winfo_manager():
+                bar.pack_forget()
+        elif not bar.winfo_manager():
+            bar.pack(fill='x', **pack)
 
     def close_licences(self):
         if self.lic is not None:
@@ -325,8 +369,9 @@ class Launcher:
                 count = tk.Label(words, text='', bg=PANEL, fg=FG2, font=(font, 9), anchor='w')
                 count.pack(anchor='w')
                 button = self._button(box, '', lambda i=x['id']: self._licence_click(i), primary=True)
-                row = self._lic_rows[x['id']] = (count, button)
-            count, button = row
+                out = self._button(box, '\u2715', lambda i=x['id']: self._licence_remove(i), size=10)   # (REMOVE: no room in words)
+                row = self._lic_rows[x['id']] = (count, button, out)
+            count, button, out = row
             made, n = lc.built_count(x['id'])
             here = lc.batching() and lc.batch.get('lic') == x['id']
             may = bool(x.get('open') or x.get('earned')) and not x.get('comingSoon') and n and made < n
@@ -338,7 +383,13 @@ class Launcher:
                     button.pack(side='right', padx=14)
             elif button.winfo_manager():
                 button.pack_forget()
+            if made and not lc.busy():
+                if not out.winfo_manager():
+                    out.pack(side='right', padx=(0, 14))
+            elif out.winfo_manager():
+                out.pack_forget()
         self._lic_say.configure(text=lc.batch_status() or lc.msg or ('' if lics else _('Loading…')))
+        self._show_bar(self._lic_bar, lc.batch_fraction(), padx=28, pady=(8, 0))
 
     def _licence_click(self, lic):
         lc = self.app.licences
@@ -349,8 +400,22 @@ class Launcher:
             from tkinter import messagebox
             if messagebox.askyesno('ACR Daily', '\n\n'.join((
                     _('Every stage of this licence still to make (%d) is made on this PC by ACR Remixer: a minute or two '
-                      'each, up to three at once.') % (n - made), _('Each stage takes up to about 1 GB of disk space.')))):
+                      'each, up to three at once.') % (n - made), _('Each stage takes up to about 2 GB of disk space.')))):
                 lc.build_all(lic, drive=False)
+        self._draw_licences()
+
+    def _licence_remove(self, lic):
+        lc = self.app.licences
+        if lc.busy():
+            return
+        from tkinter import messagebox
+        if saveslot.game_running():
+            messagebox.showinfo('ACR Daily', _('Close the game first.'))
+            return
+        made, _n = lc.built_count(lic)
+        if made and messagebox.askyesno('ACR Daily', _('Remove the %d stages of this licence from the game and this PC? They can '
+                                                      'be built again.') % made):
+            lc.remove(lic)
         self._draw_licences()
 
     # ---- what it does

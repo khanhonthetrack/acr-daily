@@ -1,4 +1,10 @@
 {
+ "Each stage takes up to about 2 GB of disk space.": "每个赛段最多占用约 2 GB 磁盘空间。",
+ "Not enough free disk space: about %d GB needed on %s.": "可用磁盘空间不足：约需 %d GB，位于 %s。",
+ "Taking the stages out...": "正在移除赛段...",
+ "The stages couldn't be taken out: %s": "无法移除赛段：%s",
+ "Remove the %d stages of this licence from the game and this PC? They can be built again.": "要从游戏和这台电脑中移除此执照的 %d 个赛段吗？之后可以重新生成。",
+ "Close the game first.": "请先关闭游戏。",
  "Every stage of this licence still to make (%d) is made on this PC by ACR Remixer: a minute or two each, up to three at once.": "此执照尚未生成的每个赛段（%d）都由 ACR Remixer 在这台电脑上生成：每个约一两分钟，最多同时三个。",
  "The game doesn't need to run for this.": "生成时无需运行游戏。",
  "no server set": "未设置服务器",

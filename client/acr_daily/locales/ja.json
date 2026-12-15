@@ -1,4 +1,10 @@
 {
+ "Each stage takes up to about 2 GB of disk space.": "各ステージは最大約2 GBのディスク容量を使います。",
+ "Not enough free disk space: about %d GB needed on %s.": "空き容量が足りません：約 %d GB が %s に必要です。",
+ "Taking the stages out...": "ステージを削除しています...",
+ "The stages couldn't be taken out: %s": "ステージを削除できませんでした: %s",
+ "Remove the %d stages of this licence from the game and this PC? They can be built again.": "このライセンスのステージ %d 個をゲームとこの PC から削除しますか？あとで作り直せます。",
+ "Close the game first.": "先にゲームを終了してください。",
  "Every stage of this licence still to make (%d) is made on this PC by ACR Remixer: a minute or two each, up to three at once.": "このライセンスの未作成のステージ（%d）は、この PC 上で ACR Remixer が作成します。1 つ 1〜2 分、同時に最大 3 つです。",
  "The game doesn't need to run for this.": "ゲームを起動しておく必要はありません。",
  "no server set": "サーバーが設定されていません",

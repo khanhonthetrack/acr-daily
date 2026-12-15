@@ -252,6 +252,7 @@ class Career(unittest.TestCase):
             self.assertEqual(lc.batch['failed'], ['C4 (no)'])
             self.assertEqual(len(ended[0][2]), 8, 'the eight made go into the game')
             self.assertIn('Building 9 of 9', lc.batch_status())
+            self.assertEqual(lc.batch_fraction(), 1.0)
             lc.batch.update(stop=True, i=0)
             order.clear()
             lc._batch('G')
@@ -299,12 +300,13 @@ class Career(unittest.TestCase):
     def test_licence_stages_kept_apart_from_remixs(self):
         older = ['SGN1A', 'SG2B', 'SGN3C', 'SG4D', 'SG5E']
         self.assertEqual(remix._gone('SG9Z', older), ['SG5E'], "REMIX's: three kept; the licences' not counted")
-        self.assertEqual(remix._gone('SGN9Z', older), [], "a licence's: up to fifteen, REMIX's untouched")
-        many = ['SGN%02d' % i for i in range(20)]
-        self.assertEqual(remix._gone('SGN99', many), many[14:])
-        # (a whole licence going in together: the last licence's all go, 15 in all, not 15 + 14)
+        self.assertEqual(remix._gone('SGN9Z', older), [], "a licence's: all five kept, REMIX's untouched")
+        # (the user, 16 Dec 2026: "fix so that i can store all licence stages": 15 before)
+        many = ['SGN%02d' % i for i in range(80)]
+        self.assertEqual(remix._gone('SGN99', many[:74]), [])
+        self.assertEqual(remix._gone('SGN99', many), many[74:], 'past 75: the oldest, of tests that are no more')
         new = ['SGNX%02d' % i for i in range(15)]
-        self.assertEqual(remix._gone(new[0], many, kept=new[1:]), many)
+        self.assertEqual(remix._gone(new[0], many[:60], kept=new[1:]), [])
         self.assertEqual(remix._gone('SG9Z', older, kept=['SGN7A']), ['SG5E'], "a licence's kept: REMIX's not pushed")
 
     def test_the_remixer_builds_a_road_from_notes(self):

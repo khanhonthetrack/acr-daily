@@ -1,4 +1,10 @@
 {
+ "Each stage takes up to about 2 GB of disk space.": "Cada tramo ocupa hasta 2 GB de disco aproximadamente.",
+ "Not enough free disk space: about %d GB needed on %s.": "No hay suficiente espacio libre: hacen falta unos %d GB en %s.",
+ "Taking the stages out...": "Quitando los tramos...",
+ "The stages couldn't be taken out: %s": "No se pudieron quitar los tramos: %s",
+ "Remove the %d stages of this licence from the game and this PC? They can be built again.": "¿Quitar los %d tramos de esta licencia del juego y de este PC? Se pueden volver a crear.",
+ "Close the game first.": "Cierra primero el juego.",
  "Every stage of this licence still to make (%d) is made on this PC by ACR Remixer: a minute or two each, up to three at once.": "Cada tramo de esta licencia que falta (%d) lo crea ACR Remixer en este PC: uno o dos minutos cada uno, hasta tres a la vez.",
  "The game doesn't need to run for this.": "No hace falta que el juego esté abierto.",
  "no server set": "no hay servidor configurado",

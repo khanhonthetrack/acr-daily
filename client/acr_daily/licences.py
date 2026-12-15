@@ -212,11 +212,39 @@ class Licences:
         self.batch = {'lic': lic, 'tests': [dict(t) for t in tests], 'i': 0, 'n': len(tests), 'code': '', 'f': 0.0,
                       'failed': [], 'stop': False, 'done': False, 'installing': False, 'drive': drive}
         self.phase, self.msg = 'idle', ''
+        from . import remix
+        short = remix.short_of_space(sum(1 for t in tests if not remix.built(t['remix']['name'], t['remix'].get('version'))), game)
+        if short:
+            self.batch.update(done=True, said=_('Not enough free disk space: about %d GB needed on %s.') % short)
+            return
         threading.Thread(target=self._batch, args=(game,), daemon=True).start()
 
     def stop_all(self):
         if self.batching():
             self.batch['stop'] = True
+
+    def batch_fraction(self):
+        """How far BUILD ALL is, 0 to 1 (the stages being made, then all of them going into the game), None when none is on."""
+        b = self.batch
+        return min(1.0, max(0.0, b.get('all') or 0.0)) if self.batching() else None
+
+    def remove(self, lic):
+        """Every stage of a licence out of the game and off this PC (the launcher; the game closed)."""
+        from . import remix
+        game = _game()
+        tests = next((x.get('tests') or [] for x in (self.data or {}).get('licences') or [] if x['id'] == lic), [])
+        if self.busy() or not game or not tests:
+            return
+        self.batch, self.phase, self.msg = None, 'installing', _('Taking the stages out...')
+
+        def go():
+            try:
+                remix.take_out([t['remix']['name'] for t in tests], game)
+                said = ''
+            except remix.RemixError as e:
+                said = _("The stages couldn't be taken out: %s") % e.detail
+            self.phase, self.msg = 'idle', said
+        threading.Thread(target=go, daemon=True).start()
 
     def batch_status(self):
         """BUILD ALL's line: where it is, or how it ended ('' when there's none)."""
@@ -242,6 +270,7 @@ class Licences:
             a.root.after(0, self._batch_end, _("ACR Remixer couldn't be fetched: %s") % e.detail)
             return
         on, lock = {}, threading.Lock()              # the ones being made: code -> how far
+        ended = [0]
         names = {t['remix']['name']: threading.Lock() for t in b['tests']}
         # (the levels in turn: three tests of one big level at once would need the most memory)
         seen, order = {}, []
@@ -254,6 +283,7 @@ class Licences:
         def say():
             if on:
                 b.update(code=', '.join(on), f=sum(on.values()) / len(on))
+            b['all'] = (ended[0] + sum(on.values())) / b['n']
 
         def make(t):
             # (the game started meanwhile, or another program: the ones on their way first, then the next)
@@ -273,6 +303,7 @@ class Licences:
             finally:
                 with lock:
                     on.pop(code, None)
+                    ended[0] += 1
                     b['i'] = min(b['i'] + 1, b['n'] - 1)      # (batch_status: "Building <i + 1> of <n>")
                     say()
 
@@ -308,7 +339,7 @@ class Licences:
         without gold."""
         from . import remix, saveslot
         a, b = self.app, self.batch
-        b['installing'] = True
+        b.update(installing=True, all=0.0)           # (the bar from its start again: another step)
         names = list(dict.fromkeys(t['remix']['name'] for t in made))
 
         def put_in():
@@ -330,6 +361,7 @@ class Licences:
                     shown = [None]
 
                     def far(i, of, f):
+                        b['all'] = f
                         t = _('Putting the new stages into the game: %d of %d...') % (i, of) + ' %d%%' % int(f * 100)
                         if t != shown[0]:
                             shown[0] = t

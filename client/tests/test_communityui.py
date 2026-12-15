@@ -1633,6 +1633,7 @@ class GameRunningAndCancel(Harness):
                                                        {'id': 'club', 'name': 'Club', 'open': False, 'tests': tests},
                                                        {'id': 'world', 'name': 'World', 'comingSoon': True, 'tests': []}]}, msg='')
         lc.batching.return_value, lc.busy.return_value, lc.batch_status.return_value = False, False, ''
+        lc.batch_fraction.return_value = None
         lc.built_count.side_effect = lambda i: (4, 15) if i == 'rookie' else (0, 15)
         L = a.launcher = launcher.Launcher(a)
         with mock.patch.object(launcher.saveslot, 'game_running', return_value=False), mock.patch.object(a.root, 'after'), \
@@ -1643,16 +1644,23 @@ class GameRunningAndCancel(Harness):
             page = texts(L.lic)
             self.assertIn('4 of 15 stages made on this PC', page)
             self.assertIn('COMING SOON', page)
-            shown = {i: bool(b.winfo_manager()) for i, (_c, b) in L._lic_rows.items()}
+            shown = {i: bool(b.winfo_manager()) for i, (_c, b, _o) in L._lic_rows.items()}
             self.assertEqual(shown, {'rookie': True, 'club': False, 'world': False}, 'only an open licence')
+            self.assertEqual([i for i, r in L._lic_rows.items() if r[2].winfo_manager()], ['rookie'], 'REMOVE: what is here')
+            self.assertFalse(L._lic_bar.winfo_manager())
+            L._licence_remove('rookie')
+            lc.remove.assert_called_once_with('rookie')
+            ask.reset_mock()
             L._licence_click('rookie')
             ask.assert_called_once()
             lc.build_all.assert_called_once_with('rookie', drive=False)
             lc.batching.return_value, lc.busy.return_value, lc.batch = True, True, {'lic': 'rookie'}
-            lc.batch_status.return_value = 'Building 5 of 15'
+            lc.batch_status.return_value, lc.batch_fraction.return_value = 'Building 5 of 15', 0.3
             L._refresh()
             self.assertEqual(L._lic_rows['rookie'][1].cget('text'), 'STOP')
             self.assertEqual(L.state.cget('text'), 'Building 5 of 15')
+            self.assertTrue(L._lic_bar.winfo_manager() and L.state_bar.winfo_manager(), 'a bar on both')
+            self.assertEqual(L._lic_bar.frac, 0.3)
             L._licence_click('rookie')
             lc.stop_all.assert_called_once_with()
             lc.batch = {'lic': 'rookie', 'installing': True}
