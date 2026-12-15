@@ -4,7 +4,7 @@
 // you vote this stage from 1 to 10 ... and then acr remixer has a ranking and possibility to drive").
 //
 // A driver scores a REMIXED stage 1 to 10 in the post-race interview of a run on it (the app's questionnaire.py): an
-// event's remixed stage, or REMIX's daily ('hc:<date>'). The game's own stages are never scored (the user, 4 Dec 2026:
+// event's remixed stage, or REMIX's daily ('hc:<date>', 2 to 15 Dec 2026: its past days only). The game's own stages are never scored (the user, 4 Dec 2026:
 // "only remixer. Not for daily stages"), and no longer listed: `games` stays, empty, for the apps that read it.
 // Only after driving it (the comments' rule, comments.js mayComment; REMIX: a go that ended). One score per driver per
 // stage, the latest kept, whichever run it came after: a remixed stage is its three numbers ('remix:<level>:<seed>:
@@ -18,8 +18,7 @@
 //      GET  /api/remixer                      the ranking: {top, fresh, games, levels, version, me?}
 
 import { parseTarget, mayComment } from './comments.js';
-import { HC_LEVELS, levelOf, remixerOf } from './hardcore.js';
-import { remixTrack } from './remixstages.js';
+import { REMIX_LEVELS, levelOf, remixerOf, remixTrack } from './remixstages.js';
 
 export const VOTE = {
   prior: 3,          // the ranking's score: the average pulled towards everyone's by 3 scores of it (a stage with one 10
@@ -231,7 +230,7 @@ export async function ranking(env, me, now) {
     }
   }
   return { version: remixerOf(env), prior: VOTE.prior, mean: Math.round(m * 10) / 10, top, fresh, games, mine,
-    levels: HC_LEVELS.map((l) => ({ level: l.level, rally: l.rally, name: l.name, min: l.min, max: l.max })) };
+    levels: REMIX_LEVELS.map((l) => ({ level: l.level, rally: l.rally, name: l.name, min: l.min, max: l.max })) };
 }
 
 /** /api/stages/vote, /api/remixer: a Response, or null. */

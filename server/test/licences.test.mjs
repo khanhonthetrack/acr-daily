@@ -6,7 +6,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { LC, LICENCES, buildFor, fnvTag, licencesApi, medalOf, medalTimes, sectionTime, stageMs, stageNames, testOf } from '../src/licences.js';
-import { levelOf } from '../src/hardcore.js';
+import { levelOf } from '../src/remixstages.js';
 import { carByName } from '../src/cars.js';
 import { fakeD1, sid } from './faked1.mjs';
 

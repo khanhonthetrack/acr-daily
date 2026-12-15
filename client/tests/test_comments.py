@@ -178,8 +178,7 @@ class Offers(unittest.TestCase):
 
     def test_the_stage_scored_1_to_10(self):
         """The user, 3 Dec 2026: "in the post-race interview ... a question how would you vote this stage from 1 to 10",
-        then 4 Dec: "only remixer. Not for daily stages": a remixed stage alone (an event's: above the line; REMIX's, kind
-        'hc', the score alone); a daily's interview has none."""
+        then 4 Dec: "only remixer. Not for daily stages": a remixed stage alone (an event's: above the line); a daily's interview has none."""
         from acr_daily import ingamekit as k, questionnaire
         import json
         kit = {'box': k.box, 'col': k.col, 'row': k.row, 'sp': k.sp, 'size': k.size, 'txt': k.txt, 'edit': k.edit,
@@ -230,22 +229,6 @@ class Offers(unittest.TestCase):
         self.assertIsNone(questionnaire.pending(a))
         a.api.stage_vote.side_effect = None
         a.api.comment.reset_mock()
-        # REMIX: the score alone, no comment, no voice, no box to type in
-        a.api.stage_vote.reset_mock()
-        questionnaire.offer(a, {'on': 'hc:2026-12-03', 'what': 'REMIX · DNF', 'kind': 'hc', 'short': 'REMIX'})
-        page = json.dumps(questionnaire.panel(a, kit))
-        self.assertIn('quiz:rate:3', page)
-        for no in ('quiz.words', 'quiz:rec', 'quiz:pick:'):
-            self.assertNotIn(no, page)
-        self.assertIsNone(questionnaire.hotkey(a))
-        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
-            questionnaire.send(a, lambda fn, *x: fn(*x))
-        self.assertEqual(a.quiz['err'], 'Score the stage first.')
-        questionnaire.rate(a, 9)
-        with mock.patch('acr_daily.questionnaire.threading.Thread', **SYNC):
-            questionnaire.send(a, lambda fn, *x: fn(*x))
-        a.api.stage_vote.assert_called_once_with('hc:2026-12-03', 9)
-        a.api.comment.assert_not_called()
 
     def test_next_on_the_voice_step_stops_a_recording(self):
         from acr_daily import questionnaire

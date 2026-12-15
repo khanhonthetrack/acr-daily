@@ -444,13 +444,12 @@ export async function jobsDone(env, from, to, sids = null) {
   const who = sids ? JSON.stringify(sids) : null;
   const inWho = (col) => (who ? `${col} IN (SELECT value FROM json_each(?3))` : `${col} IN (SELECT steam_id FROM career_drivers)`);
   const q = (sql, a = from, z = to) => (who ? env.DB.prepare(sql).bind(a, z, who) : env.DB.prepare(sql).bind(a, z));
-  const [daily, top, tt, remix, co, sanc, lc] = await env.DB.batch([
+  const [daily, top, tt, co, sanc, lc] = await env.DB.batch([
     q(`SELECT steam_id AS s, COUNT(*) AS n FROM runs WHERE status = 'finished' AND created >= ?1 AND created < ?2 AND ${inWho('steam_id')} GROUP BY steam_id`),
     // (daily_results by date: the week's seven days)
     q(`SELECT steam_id AS s, COUNT(*) AS n FROM daily_results WHERE place IS NOT NULL AND place * 2 <= field AND date >= ?1 AND date < ?2
       AND ${inWho('steam_id')} GROUP BY steam_id`, dayStr(from), dayStr(to)),
     q(`SELECT steam_id AS s, COUNT(*) AS n FROM tt_runs WHERE status = 'finished' AND created >= ?1 AND created < ?2 AND ${inWho('steam_id')} GROUP BY steam_id`),
-    q(`SELECT steam_id AS s, COUNT(*) AS n FROM hc_runs WHERE state = 'finished' AND created >= ?1 AND created < ?2 AND ${inWho('steam_id')} GROUP BY steam_id`),
     q(`SELECT p.s, COUNT(*) AS n FROM (SELECT driver AS s, created, status FROM copilot_runs UNION ALL SELECT codriver AS s, created, status FROM copilot_runs) p
       WHERE p.status = 'finished' AND p.created >= ?1 AND p.created < ?2 AND ${inWho('p.s')} GROUP BY p.s`),
     q(`SELECT r.steam_id AS s, COUNT(*) AS n FROM career_results r JOIN career_rounds x ON x.event_id = r.event_id
@@ -458,7 +457,7 @@ export async function jobsDone(env, from, to, sids = null) {
       WHERE x.kind = 'sanctioned' AND e.status = 'finished' AND e.updated >= ?1 AND e.updated < ?2 AND ${inWho('r.steam_id')} GROUP BY r.steam_id`),
     q(`SELECT steam_id AS s, test, total_ms FROM lc_runs WHERE at >= ?1 AND at < ?2 AND ${inWho('steam_id')}`),
   ]);
-  return { daily, top, tt, remix, co, sanc, lc };
+  return { daily, top, tt, co, sanc, lc };
 }
 /** jobsDone's rows -> Map sid -> Set(job keys done). */
 export function jobsMap(r) {
@@ -467,7 +466,6 @@ export function jobsMap(r) {
   for (const x of r.daily.results) if (x.n >= 3) add(x.s, 'daily3');
   for (const x of r.top.results) if (x.n) add(x.s, 'dailyTop');
   for (const x of r.tt.results) if (x.n) add(x.s, 'tt');
-  for (const x of r.remix.results) if (x.n) add(x.s, 'remix');
   for (const x of r.co.results) if (x.n) add(x.s, 'codriver');
   for (const x of r.sanc.results) if (x.n) add(x.s, 'sanctioned');
   for (const x of r.lc.results) {

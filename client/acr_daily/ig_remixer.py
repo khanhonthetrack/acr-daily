@@ -125,7 +125,7 @@ def _head():
 
 
 def _how():
-    steps = ((_('1 · Drive'), _('REMIX, a new stage every day, or any event with a remixed stage in it.')),
+    steps = ((_('1 · Drive'), _('Any event with a remixed stage in it, or make your own.')),
              (_('2 · Score'), _("1 to 10 in the post-race interview. Only drivers who drove a stage can score it; an "
                                 "event's stages show here once it is over.")),
              (_('3 · Drive it again'), _('DRIVE IT makes a rally of a stage you like, for you and anyone you invite.')))
@@ -141,7 +141,7 @@ def _body(ig, m, sub):
         return empty(m.get('err') or _('Loading…'), pad=[0, 10, 0, 0])
     xs = d.get('top' if sub == 'top' else 'fresh') or []
     if not xs:
-        return empty(_('A remixed stage is listed here once 3 drivers have scored it. Drive REMIX and score it in the '
+        return empty(_('A remixed stage is listed here once 3 drivers have scored it. Drive one in an event and score it in the '
                        'post-race interview.') if sub == 'top' else
                      _('Nothing new: every REMIX stage driven so far is in TOP REMIXES.'), pad=[0, 10, 0, 0])
     cards = [_card(ig, m, x, i + 1 if sub == 'top' else 0) for i, x in enumerate(xs)]

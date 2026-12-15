@@ -1,5 +1,5 @@
-"""ACR Remixer (github.com/vale981/acr-remixer, GPL-3.0-or-later, by hiro98 and its contributors), for REMIX
-(hardcore.py): it makes a stage nobody has driven by cutting one of the game's stages into pieces and joining them in a
+"""ACR Remixer (github.com/vale981/acr-remixer, GPL-3.0-or-later, by hiro98 and its contributors), for the
+licence tests and events' remixed stages: it makes a stage nobody has driven by cutting one of the game's stages into pieces and joining them in a
 new order, on this PC from this PC's own game files (nothing of the game's comes from or goes anywhere).
 
 ACR DAILY runs it as a program of its own (its command line: `build`, `install`, `uninstall`), never as part of the
@@ -10,7 +10,7 @@ app. Which one (backend()):
      into the app's folder, checked, and its backend taken out of it (the window carries it whole: unpack_backend).
 
 The day's stage is three numbers (level, seed, length) and the remixer's version: the same make the same stage, with
-the same name in the game (hardcore.js stageNames): SG<seed>L<length><stage>. Made into the app's folder (remix\\),
+the same name in the game (remixstages.js stageNames): SG<seed>L<length><stage>. Made into the app's folder (remix\\),
 then put into the game's Paks\\~mods (the remixer's install: its files and its shared menu tables), with the game
 closed: the game reads its mods as it starts. ACR DAILY's stage list for all sets (stagelist.py) is made again after,
 so the stage shows with every other set's.
@@ -34,7 +34,7 @@ import time
 
 from . import settings
 
-# The releases the app can fetch (GitHub's own SHA-256 of each asset). A day asks for one by version (hardcore.js
+# The releases the app can fetch (GitHub's own SHA-256 of each asset). A stage asks for one by version (remixstages.js
 # HC.remixer); a version not here can only be made with a backend already on the PC.
 VERSIONS = {
     '0.4.3': {'url': 'https://github.com/vale981/acr-remixer/releases/download/v0.4.3/acr-remixer.exe',
@@ -44,7 +44,7 @@ VERSIONS = {
               'size': 64620544, 'sha256': 'd97d8a1fdaf1ed4f3c35483f8b3983ea46b9d4c666164d81b98ae6024cb1d9e7'},
     # ACR DAILY's own build (remixer/ in its repository, remixer/ACRDAILY.md: the upstream after 0.4.5 and fixes for
     # invisible walls, props without collision, gaps at the joins, builds stuck finishing): the backend alone ('bare'),
-    # from .github/workflows/remixer.yml; REMIX from 12 Dec 2026 (hardcore.js remixerFor), the licences (licences.js LC)
+    # from .github/workflows/remixer.yml; the licences (licences.js LC)
     '0.4.5-acrd.1': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.1/'
                              'stagegen-backend.exe',
                      'size': 58232737, 'sha256': '38aad9a95854e6b85cc69ae5bc279e2b4dcfac3cc05da617d309dd2b22237c38',

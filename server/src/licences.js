@@ -4,7 +4,7 @@
 // explain learning objectives. Each challenge should have the leaderboard.")
 //
 // A licence is a ladder of short tests, each teaching one thing: a car, conditions and a short stage made for it. The
-// stage is ACR Remixer's (github.com/vale981/acr-remixer, GPL-3.0-or-later, run on each driver's PC as REMIX's: client
+// stage is ACR Remixer's (github.com/vale981/acr-remixer, GPL-3.0-or-later, run on each driver's PC: client
 // acr_daily/remix.py) from 0.4.5 on, a road WRITTEN AS PACENOTES ('100 R1 80 L1 tightens 80'): the real stage's start
 // and finish (its surface, trees and road), the road between them drawn from the notes. The same notes and the same
 // remixer version make the same stage on every PC, named after the notes (SGN<FNV-1a of the notes><stage>: cli.py
@@ -54,7 +54,7 @@
 import { carByName } from './cars.js';
 import { SURFACE, describe } from './conditions.js';
 import { validateRun } from './validate.js';
-import { levelOf } from './hardcore.js';
+import { levelOf } from './remixstages.js';
 import { WEEKEND_RULES } from './weekend.js';
 import { N_, t, registerData } from './i18n.js';
 import { timesAt } from './realism.js';
@@ -76,7 +76,7 @@ export const LC = {
   // (acrd.9: the finish arch over the line the clock stops at, Saverne's stood 60 m after it)
   // (acrd.10: Saverne's finish arch, its gantry known by its class: no arch at its finish before)
   // (acrd.11: a mod's versioned packages left out: with JAnVi's stages in the game every build failed)
-  // (acrd.12: a remixed stage's splits in order; the licence tests' as before, one download with the REMIX daily's)
+  // (acrd.12: a remixed stage's splits in order; the licence tests' as before)
   // (acrd.13: a licence test's start and finish lines at the ends of its section: timed start to finish)
   // (acrd.14: the stop control after the moved finish: Elatia's tests never ended, Bollene's ended on the line; the
   // surrounding ground's coarse LODs kept under the road: on Elatia's start the car drove under a grid of ground)
@@ -544,7 +544,7 @@ export function sectionTime(trace, stage) {
 }
 export const medalOf = (times, ms) => (!times || ms == null ? null : MEDALS.find((m) => ms <= times[m]) || null);
 
-/** A test as the app drives it (the time trial's stage: hardcore.js stageOut) and the pages show it. */
+/** A test as the app drives it (a time trial stage's shape: timetrial.js stageOut) and the pages show it. */
 /** The remixer an app makes the tests with: the newest of LC.build and LC.older it can fetch (X-ACR-Remixers), else
  * LC.remixer. */
 export function buildFor(req) {

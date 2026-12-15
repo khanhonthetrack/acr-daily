@@ -71,18 +71,6 @@ drives in the same light). The coming 30 days are fixed ahead.
 The conditions aren't checked: the game doesn't report the weather or the time of day, and its air temperature can't
 stand in for them (the game draws it anew each time it sets a stage up).
 
-## REMIX
-
-A third daily, on a stage made that morning by ACR Remixer on every driver's PC (see [remix.md](remix.md)).
-
-- Hardcore Mode: damage, wear, failures and penalties at Realistic. No manual respawn.
-- No ABS and no traction control. The starting handbrake assist is allowed.
-- One go a day, and it starts when your app starts making the stage, so nobody can build it and practise first. A go
-  with no result after 90 minutes is a DNF. If the stage can't be built on your PC, the go is given back (a few times
-  a day at most).
-- The stage, car and conditions stay hidden until you've driven it or the day is over. Finishing pays 50 credits. Not
-  rated.
-
 ## CODRIVER daily
 
 A daily for a driver and a co-driver, on stages with the game's own pace notes. Hardcore Mode is on, but manual respawn

@@ -29,7 +29,7 @@ import { N_ } from './i18n.js';
 import { CARS, carByName } from './cars.js';
 import { stageParts, SURFACE, WEATHER } from './conditions.js';
 import { menuName } from './stages.js';
-import { HC_LEVELS } from './hardcore.js';
+import { REMIX_LEVELS } from './remixstages.js';
 import { checkPlace } from './realweather.js';
 import { COMMUNITY, itemOfStage } from './community.js';
 
@@ -197,7 +197,7 @@ export function catalog(routes) {
     cars: CARS.map((c) => ({ name: c.name, id: c.id, cls: c.cls, group: c.group })),
     classes,
     // the stages ACR Remixer can cut up for an event (src/remixstages.js: a seed makes a new stage of one; m: lengths)
-    remixLevels: HC_LEVELS.map((l) => ({ level: l.level, rally: l.rally, name: l.name, min: l.min, max: l.max })),
+    remixLevels: REMIX_LEVELS.map((l) => ({ level: l.level, rally: l.rally, name: l.name, min: l.min, max: l.max })),
     weathers: Object.entries(WEATHER).map(([id, w]) => ({ id, label: w.label, game: w.game })),
     rules: { penalty: PENALTIES, levels: LEVELS, assists: ASSISTS, camera: CAMERAS, defaults: DEFAULT_RULES },
     points: { presets: POINTS_PRESETS, power: POWER_PRESET, defaults: DEFAULT_SEASON },
@@ -300,7 +300,7 @@ export function checkEvent(b, cat, now = Date.now(), opts = {}) {
     hardcore: !!r.hardcore,
     assists: ASSISTS.includes(r.assists) ? r.assists : DEFAULT_RULES.assists,
   };
-  // no driving aids = no ABS or traction control: the starting handbrake assist stays allowed, as in REMIX (the user,
+  // no driving aids = no ABS or traction control: the starting handbrake assist stays allowed (the user,
   // 4 Dec 2026, after Sander's 18 km run was thrown out for it; apps from 0.2.8 read startAssist)
   if (rules.assists === 'off') rules.startAssist = true;
   // live splits on its stages (the app's, as the dailies'): off unless the admins turn them on (the user, 28 Nov 2026).

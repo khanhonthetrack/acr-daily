@@ -1,6 +1,6 @@
 // Remixed stages in anything an organizer makes (the user, 2 Dec 2026: "include stage remixer in events and championships
 // and cups 1v1 and others. Organizers e.g. could just put a seed/random number and thats it"): a stage ACR Remixer makes
-// on each driver's PC (as REMIX's, src/hardcore.js), named by three numbers: the game's stage it is cut from, a
+// on each driver's PC, named by three numbers: the game's stage it is cut from, a
 // seed (any 6 digits, or one drawn) and a length. It becomes a route of its own (routes.remix, migration 0063): its
 // track one of ACR DAILY's ('Greece Elatia · remix 418302 · 6.0 km'), its stage id the remixer's
 // (SG418302L6000ElatiaFullForward), no points (each app makes the route with the stage). From then on every event,
@@ -10,10 +10,50 @@
 // 'random' or 0: drawn; length left out: the middle of what the level allows), or the track 'remix:<level>:<seed>:<m>'
 // (a sheet's cell, the public API). resolveStages() makes them routes before checkEvent sees them.
 //
+// REMIX, the hardcore daily on a new remixed stage every day, ran from 2 to 15 Dec 2026 (the user: "just remove acr remixer
+// daily. let people have it": the stages stay for events). Its days and runs are kept (hc_days, hc_runs): the stages they
+// had are still scored and listed on /remixer (src/stagevotes.js).
+//
 // API: GET  /api/remix                 the levels it can cut (each with the lengths it takes) and the remixer's version
 //      POST /api/remix {level, seed?, length?}   (signed in) -> the stage: {track, stageId, name, lengthM, rally, remix}
 
-import { HC_LEVELS, levelOf, remixerOf, stageNames } from './hardcore.js';
+// The stages the remixer cuts up, every one checked in the game. min / max: the length asked for, m (the remixer uses
+// each piece at most once, and makes the stage up to ~10 % longer than asked). Checked 2 Dec 2026: Elatia asked 6000
+// (6.7 km) and Hafren South asked 4500 (4.8 km) load; Elatia asked 8600 (9.5 km) hung the game on its loading screen
+// (as the remixer's notes say long stages may). Checked 3 Dec 2026, each asked 5000 with seed 20261203, built, loaded
+// in the game (33-40 s) and toured: Munster 5.6 km, Saverne 5.2, Loutraki 5.5, Bollene 5.5, Vargasen 4.5,
+// Fredriksberg 5.0, Hafren North 4.6, Elatia 5.4, Hafren South 5.6. Bollene's joins had steps of up to 1.5 m in the
+// remixer's own drive check: an organizer picks and previews it.
+// Monte Carlo Sisteron is not here: remixer 0.4.3 fails to build it ("mesh layout not understood").
+export const REMIX_LEVELS = [
+  { level: 'WalesS4HafrenSouth', rally: 'Wales', name: 'Hafren South', min: 3500, max: 5000 },
+  { level: 'GreeceS3Elatia', rally: 'Greece', name: 'Elatia', min: 4500, max: 6000 },
+  { level: 'WalesS3HafrenNorth', rally: 'Wales', name: 'Hafren North', min: 3500, max: 5000 },
+  { level: 'GreeceS4Loutraki', rally: 'Greece', name: 'Loutraki', min: 3500, max: 5000 },
+  { level: 'AlsaceS2Munster', rally: 'Alsace', name: 'Munster', min: 3500, max: 5000 },
+  { level: 'AlsaceS4Saverne', rally: 'Alsace', name: 'Saverne', min: 3500, max: 5000 },
+  { level: 'SwedenS1Vargasen', rally: 'Sweden', name: 'Vargasen', min: 3500, max: 5000 },
+  { level: 'SwedenS3Fredriksberg', rally: 'Sweden', name: 'Fredriksberg', min: 3500, max: 5000 },
+  { level: 'MonteCarloS1Bollene', rally: 'Monte Carlo', name: 'Bollene', min: 3500, max: 5000 },
+];
+export const levelOf = (level) => REMIX_LEVELS.find((l) => l.level === level) || null;
+
+/** ACR Remixer's version new remixed stages are made with: HC_REMIXER in wrangler.toml, else this one. */
+const REMIXER = '0.4.3', REMIXER_RE = /^\d+\.\d+\.\d+(-[a-z0-9.]+)?$/;
+export const remixerOf = (env) => (env && REMIXER_RE.test(String(env.HC_REMIXER || '')) ? env.HC_REMIXER : REMIXER);
+
+/** A remixed stage, as the remixer and the game name it (cli.py _own_name, _pretty): the level of its own
+ *  ('SG418302L6000Elatia', the game's level and track row), its forward variant (the stage id in the save), and the
+ *  start of its name in the game's telemetry (the location, then the remixer's menu name; the game keeps 32 characters
+ *  of it, so the stage's length in km after it may be cut: only the start is checked). */
+export function stageNames(p) {
+  const lv = levelOf(p.level);
+  const short = String(p.level).replace(/^[A-Z][a-z]+(?:[A-Z][a-z]+)?S\d+/, '');
+  const level = `SG${p.seed}L${p.length | 0}${short}`;
+  const prefix = `${lv ? lv.rally : ''} ${lv ? lv.name : short} · seed ${p.seed}`.slice(0, 32);
+  return { level, stageId: level + 'FullForward', trackPrefix: prefix };
+}
+
 
 export const REMIX_PREFIX = 'remix:';
 
@@ -21,11 +61,11 @@ const randomSeed = (rand = Math.random) => 100000 + Math.floor(rand() * 900000);
 
 /** {level, seed, length} from a form, checked: -> {value: {level, seed, length}} or {error}. Seed: 6 digits (the
  *  game's telemetry keeps 32 characters of a stage's name), drawn when left out; length: in 100 m steps, within what the
- *  level allows (longer stages hung the game's loading screen, hardcore.js HC_LEVELS). */
+ *  level allows (longer stages hung the game's loading screen, REMIX_LEVELS). */
 export function checkRemix(spec, rand = Math.random) {
   const s = spec && typeof spec === 'object' ? spec : {};
   const lv = levelOf(String(s.level || ''));
-  if (!lv) return { error: `remix: pick a stage to cut up (${HC_LEVELS.map((l) => l.level).join(', ')})` };
+  if (!lv) return { error: `remix: pick a stage to cut up (${REMIX_LEVELS.map((l) => l.level).join(', ')})` };
   let seed = s.seed == null || s.seed === '' || s.seed === 'random' || +s.seed === 0 ? randomSeed(rand) : Number(s.seed);
   if (!Number.isInteger(seed) || seed < 1 || seed > 999999) return { error: 'remix: a seed is a number from 1 to 999999' };
   if (seed < 100000) seed += 100000 * Math.ceil((100000 - seed) / 100000);   // (always 6 digits: 42 -> 100042)
@@ -98,7 +138,7 @@ export async function remixApi(req, env, path, me, now, deps) {
   const { json, err } = deps;
   if (req.method !== 'POST') {
     return json({ version: remixerOf(env), credit: 'ACR Remixer by hiro98 (vale981) and contributors: github.com/vale981/acr-remixer',
-      levels: HC_LEVELS.map((l) => ({ level: l.level, rally: l.rally, name: l.name, min: l.min, max: l.max })) });
+      levels: REMIX_LEVELS.map((l) => ({ level: l.level, rally: l.rally, name: l.name, min: l.min, max: l.max })) });
   }
   if (!me) return err('sign in first', 401);
   let b;

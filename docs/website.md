@@ -8,7 +8,7 @@ reaches the site) and keeps a session cookie.
 
 | Page | What |
 |---|---|
-| `/` | Today's dailies (SS1 and SS2, with tabs for REMIX and CODRIVER): the timing sheets, each stage's live map, past days, and the community spotlight. |
+| `/` | Today's dailies (SS1 and SS2, with a tab for CODRIVER): the timing sheets, each stage's live map, past days, and the community spotlight. |
 | `/stage/<date>/<slot>` | A daily's statistics: records, the field, a speed map, the spread of times, section times. |
 | `/run/<id>` | A run's viewer: the map against the day's leader, speed, gap and inputs, section times, and Report this run. |
 | `/tt` | The week's time trial: maps, boards, entering, past weeks. `/tt/p/<code>` is a private time trial. |

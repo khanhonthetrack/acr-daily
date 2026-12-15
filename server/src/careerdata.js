@@ -539,7 +539,6 @@ export const JOBS = [
   { key: 'dailyTop', name: 'Finish a daily in the top half', pay: 350 },
   { key: 'tt', name: 'Set a time in this week\'s time trial', pay: 300 },
   { key: 'licGold', name: 'Earn a licence gold', pay: 400 },
-  { key: 'remix', name: 'Finish a REMIX', pay: 250 },
   { key: 'codriver', name: 'Finish a CODRIVER run', pay: 300 },
   { key: 'sanctioned', name: 'Finish a sanctioned event', pay: 500 },
 ];

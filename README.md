@@ -20,7 +20,7 @@ ACR Daily is a free fan project, open source under the [MIT licence](LICENSE). I
 
 | | |
 |---|---|
-| Dailies | Two new stages every day at 00:00 UTC, each with its own car, weather and time of day. Your first run is the one that counts. SS1 is free; SS2 is driven with a stake of credits. Next to them: REMIX, a hardcore daily on a stage nobody has driven before (built on your PC by ACR Remixer), and the CODRIVER daily, driven by a crew of two. |
+| Dailies | Two new stages every day at 00:00 UTC, each with its own car, weather and time of day. Your first run is the one that counts. SS1 is free; SS2 is driven with a stake of credits. Next to them: the CODRIVER daily, driven by a crew of two. |
 | Time trial | Two stages a week. Drive them as often as you like; your best time counts. |
 | Ranked | A live rally every hour, four car classes in turn. Cars start one at a time, as in a real rally. |
 | Custom events | Live sessions anyone can set up on the website, for solo drivers or crews. |

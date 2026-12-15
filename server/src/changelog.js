@@ -75,6 +75,14 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.2.18', date: '2026-12-15', title: N_("REMIX has ended, remixed stages stay"), photo: 'dailies',
+    changes: [
+      NOTE(N_("REMIX, the hardcore daily, has ended. Remixed stages stay: put them in your own rallies and events, and find the best in COMMUNITY › ACR REMIXER.")),
+      BETTER(N_("WATCH and TV run smoother with many cars on the stage.")),
+      FIX(N_("The streaming overlay shows as soon as ACR Daily starts, not only once WATCH runs.")),
+    ],
+  },
+  {
     // since 0.2.16: MY CALENDAR (src/calendar.js, the user 14 Dec 2026: "a personal calendar directly synced" with Gmail
     // and Outlook); #679's saved time (68a40b4a); the drivers' names in the English and Japanese commentary (packs
     // en-6d06072982, ja-f1609701bd). Translated into the nine languages (14 Dec 2026).

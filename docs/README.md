@@ -10,7 +10,7 @@ and the second half is for anyone working on the code or running a server.
 - [competitions.md](competitions.md): rallies, championships, 1V1s, cups and team competitions
 - [ranked-and-custom.md](ranked-and-custom.md): hourly ranked sessions, special events and custom events
 - [codriver.md](codriver.md): the CODRIVER daily, casual lobbies, crews and voice
-- [remix.md](remix.md): the REMIX daily and ACR Remixer
+- [remix.md](remix.md): ACR Remixer: remixed stages in events, and the licence tests' stages
 - [career.md](career.md): the licence tests, and the career mode still to come
 - [watch.md](watch.md): WATCH, TV, the commentary and the post-race interview
 - [voice-messages.md](voice-messages.md): what happens to your team radio messages

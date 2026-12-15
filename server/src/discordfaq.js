@@ -14,7 +14,7 @@ const SEND_MESSAGES = 1n << 11n, VIEW_CHANNEL = 1n << 10n, EMBED_LINKS = 1n << 1
 export const FAQ = [
   ['What is ACR Daily?',
     'Daily stages, time trials, ranked rallies and championships for Assetto Corsa Rally, with one timing sheet for ' +
-    'everyone. Two new stages every day at 00:00 UTC, plus REMIX and the CODRIVER daily. A free, open-source fan ' +
+    'everyone. Two new stages every day at 00:00 UTC, plus the CODRIVER daily. A free, open-source fan ' +
     'project in beta.'],
   ['How do I start?',
     '1. Download the app from the website, open the zip and run **ACR-Daily-Setup.exe** (Windows warning: ' +

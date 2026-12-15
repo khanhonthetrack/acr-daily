@@ -17,9 +17,9 @@ export const PATHS = {
   app: '%APPDATA%\\ACR Daily',
   backups: '%APPDATA%\\ACR Daily\\save-backups',
 };
-// (the areas are the server's, src/reports.js AREAS; their names say what each takes in now: REMIX and CODRIVER are dailies,
+// (the areas are the server's, src/reports.js AREAS; their names say what each takes in now: CODRIVER is a daily,
 // ranked and custom sessions run as league events, the in-game pages and WATCH are the app)
-const AREA_NAMES = { daily: N_('The dailies (SS1, SS2, REMIX, CODRIVER)'), 'time trial': N_('Time trial'),
+const AREA_NAMES = { daily: N_('The dailies (SS1, SS2, CODRIVER)'), 'time trial': N_('Time trial'),
   league: N_('A rally, championship, ranked or custom event'), '1v1': N_('A 1V1'), cup: N_('A cup match'),
   app: N_('ACR DAILY in the game or the app (DRIVE, the timer, WATCH, COMMUNITY...)'), website: N_('The website'),
   other: N_('Something else') };

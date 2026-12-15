@@ -10,21 +10,20 @@ from .ingamekit import (ACC, BG, FG2, GOOD, MUTED, PAGE_W, PANEL, PANEL2, SOFT, 
 TAB = 'daily'
 
 # ---------------------------------------------------------------------- one grid for every card
-# Every card of DAILIES and TIME TRIAL (SS1, SS2, REMIX, CODRIVER, TT1...) on the same grid (the user, 14 Dec 2026: "Make
+# Every card of DAILIES and TIME TRIAL (SS1, SS2, CODRIVER, TT1...) on the same grid (the user, 14 Dec 2026: "Make
 # the dailies windows align somehow, you can also see some overlap in text, it looks bad"; design canvas "ACR DAILY ·
 # Dailies cards in the game"): the photo HEAD_H tall, the name and ONE meta line at its foot; under it a panel INFO_H
 # tall whatever its words, its buttons on its last line, so DRIVE / DRIVEN and the boards under them start level across
-# the cards. Before, each panel was as tall as its words (REMIX's three lines, CODRIVER's two), and REMIX's rules line,
-# never wrapped, ran on over CODRIVER's card.
-# (300 + 176 until the game check of 14 Dec 2026: REMIX's words need five lines in Spanish / Polish, its rules wrapped
-# too; the card as tall as before, the photo gives the panel what it needs)
+# the cards. Before, each panel was as tall as its words, and a long line ran on over the next card.
+# (300 + 176 until the game check of 14 Dec 2026: five lines of words in Spanish / Polish; the card as tall as before, the
+# photo gives the panel what it needs)
 HEAD_H = 246
 INFO_H = 244
 INFO_PAD = [22, 16, 22, 18]
 BTN_ROW_H = 54                          # (DRIVE's height in the game, primary(): 54 at 1080 high, measured 14 Dec 2026)
 # the words' own room: what's left over the buttons' line, clipped to it, so the buttons sit at the same height on every
-# card whatever the words (in the game 14 Dec 2026: REMIX's three lines pushed its DRIVE half off the panel, and
-# CODRIVER's sat lower than SS1's; WORDS_H 148: the what line + four of 16 / 15)
+# card whatever the words (in the game 14 Dec 2026: three lines pushed a DRIVE half off the panel, and CODRIVER's sat
+# lower than SS1's; WORDS_H 148: the what line + four of 16 / 15)
 WORDS_H = INFO_H - INFO_PAD[1] - INFO_PAD[3] - BTN_ROW_H - 8
 CARD_BTN = dict(p=[14, 8, 14, 8], sz=16)  # (DRIVEN + WATCH · 1 LIVE + my time on one line of a 439 card: at 17 and 20 in
 #                                           they ran into the time; French's ROULÉ + REGARDER · 1 EN DIRECT the longest)
@@ -65,9 +64,6 @@ def card_sheet(b, me, sid, title=None):
 
 def opened(ig):
     ig.app.refresh_board()
-    hc = getattr(ig.app, 'hardcore', None)
-    if hc is not None:
-        hc.refresh(force=True)
     cp = getattr(ig.app, 'copilot', None)
     if cp is not None:
         cp.refresh(force=True)
@@ -80,10 +76,7 @@ def page(ig):
         return col(kicker(_('Today')), txt(msg, 22, 'medium', SOFT, pad=[0, 10, 0, 0]))
     refresh_live(ig, 'daily')
     slots = sorted(a.dailies)
-    hc = getattr(a, 'hardcore', None)
-    if hc is not None:
-        hc.refresh()
-    cards = slots + (['hc'] if hc is not None and hc.on else [])     # (REMIX: the third, the user 2 Dec 2026)
+    cards = list(slots)
     cp = getattr(a, 'copilot', None)
     if cp is not None:                                     # (CODRIVER DAILY: the last, the user 11 Dec 2026)
         cp.refresh()
@@ -94,7 +87,7 @@ def page(ig):
     out = []
     for i, s in enumerate(cards):
         pad = [0 if i == 0 else gap, 0, 0, 0]
-        out.append(hc_card(ig, w, pad=pad) if s == 'hc' else cp_card(ig, w, pad=pad) if s == 'cp' else card(ig, s, w, pad=pad))
+        out.append(cp_card(ig, w, pad=pad) if s == 'cp' else card(ig, s, w, pad=pad))
     return row(*out)
 
 
@@ -126,49 +119,6 @@ def cp_card(ig, w, **o):
     return col(head, info, sheet, fill=1, **o)
 
 
-HC_RED = '8B0A14'                       # REMIX's colour (the website's #C8102E, darker on the game's pictures)
-
-
-def hc_card(ig, w, **o):
-    """REMIX (hardcore.py): a stage nobody has driven, made on this PC by ACR Remixer; one go. The stage, car and
-    weather stay a '?' until I have driven it (the server says)."""
-    a = ig.app
-    hc = a.hardcore
-    day = hc.day or {}
-    st = day.get('stage') if day.get('revealed') else None
-    name = (_('%s, REMIXED') % ('%s %s' % (st.get('rally') or '', st.get('stageName') or '')).strip().upper() if st
-            else _('A STAGE NOBODY HAS DRIVEN'))
-    # (REMIX's own banner, the website's: five remixed stages in slices; the user, 3 Dec 2026)
-    # (picture() is the file's path: a page's node only through img(). The bare path was no node, so the card showed
-    # no banner at all, 3 Dec 2026)
-    # (its rules: HARDCORE · ONE GO on the photo, the assists and respawns in the panel; all six on one line ran over
-    # CODRIVER's card, 14 Dec 2026. Its FINISH +n CR a chip as on the other cards, not a time's place in the panel)
-    head = card_head(w, img(picture('remix', w, HEAD_H), w, HEAD_H), chip('REMIX', bg=HC_RED), day.get('reward'), name,
-                     ' · '.join((_('HARDCORE'), _('ONE GO'))))
-    rules = txt(' · '.join((_('NO ABS · TC · START ASSIST'), _('NO RESPAWNS'))), 15, 'semi', SOFT, sp=40, wrap=True)
-    if st:
-        what = st.get('car', '') + ('  ·  %s' % st['carClass'] if st.get('carClass') else '')
-        cond = ' · '.join(x for x in ('%.1f KM' % (st['lengthM'] / 1000) if st.get('lengthM') else '',
-                                      st.get('weatherLabel') or '') if x)
-    else:
-        what = _('Car and weather: ?')
-        cond = _('Made on your PC by ACR Remixer when you start your go')
-    driven = hc.driven() or hc.phase == 'sent'
-    busy = hc.phase in ('starting', 'fetching', 'building', 'installing')
-    if driven:
-        button = quiet(tab_id(TAB, 'hcboard', 0), _('DRIVEN'), va='c', **CARD_BTN)
-    elif busy:
-        button = quiet(tab_id(TAB, 'hcwait', 0), _('MAKING THE STAGE…'), va='c', **CARD_BTN)
-    else:
-        button = primary(tab_id(TAB, 'hcdrive', 0), _('DRIVE  ›'))
-    status = hc.status()                       # (while the stage is made: in the place of its words)
-    detail = [txt(status, 16, 'semi', SOFT, wrap=True)] if status else [
-        rules, txt(cond, 16, 'medium', FG2, wrap=True, pad=[0, 4, 0, 0]) if cond else None]
-    info = card_info(what, col(*detail), [button], mine({'board': hc.board}, a.s.get('steamId'), none=None))
-    sheet = card_sheet(hc.board, a.s.get('steamId'), 'daily:board:hc', _('Survivors'))
-    return col(head, info, sheet, fill=1, **o)
-
-
 def card(ig, slot, w, **o):
     a = ig.app
     d = a.dailies[slot]
@@ -188,14 +138,14 @@ def card(ig, slot, w, **o):
 
 
 def reward_chip(n):
-    """The credits a finish pays (the event's reward from the server: SS1, a time trial stage, CODRIVER, as REMIX's
-    FINISH +n CR), as a chip; nothing when it pays none."""
+    """The credits a finish pays (the event's reward from the server: SS1, a time trial stage, CODRIVER), as
+    a FINISH +n CR chip; nothing when it pays none."""
     return chip('%s  +%d CR' % (_('FINISH'), n), fg=BG, bg=GOOD) if n else None
 
 
 def drive_btn(a, slot):
     """DRIVE, or DRIVEN once today's daily is started (a result on the board, a run on this PC): one go a day, so
-    no driving it again from here (REMIX's DRIVEN on every daily, the user 3 Dec 2026)."""
+    no driving it again from here (DRIVEN on every daily, the user 3 Dec 2026)."""
     try:
         driven = a._driven(slot)
     except Exception:
@@ -264,16 +214,7 @@ def click(ig, action, arg):
         ig.tab = 'copilot'
         ig.opened()
         return
-    if action == 'hcdrive':                    # REMIX: asked first (it closes the game), then hardcore.drive
-        a = ig.app
-        ig.ask('REMIX',
-               [_('One go. ACR Remixer makes today\'s stage on your PC (a minute or two), then the game starts again on '
-                  'it.'),
-                _('Hardcore Mode, no ABS or traction control, no respawns. Restart, retire or change a setting: DNF.'),
-                _('Your go counts from now: the stage is yours to drive today, once.')],
-               _('DRIVE'), a.hardcore.drive, safe=True)
-        return
-    if action in ('hcboard', 'hcwait', 'driven'):
+    if action == 'driven':
         return
     if action == 'drive':                      # (its set-up screen first: car, tyres, livery, START: ig_prep.py)
         from . import ig_prep

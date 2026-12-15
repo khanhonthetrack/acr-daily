@@ -51,10 +51,9 @@ Settings are the `[vars]` in `server\wrangler.toml`; each has a comment there. C
 | `MIN_APP_VERSION`, `MIN_APP_FROM` | The oldest app whose runs are taken, from that daily on. |
 | `LEAGUES_MIN_APP`, `HIDDEN_MIN_APP`, `COCKPIT_MIN_APP`, `CREDITS_MIN_APP` | The oldest app for events, hidden events, cockpit-only events and the wager daily. |
 | `OFFICIAL_FROM` | From this day, dailies are Rally Weekends timed by the game. Leave it as it is. |
-| `CREDITS_FROM`, `RATING_FROM`, `TIME_TRIAL_FROM`, `COPILOT_FROM`, `HARDCORE_FROM`, `CAREER_FROM`, `LIVE_FROM` | Each switches a part on from a date: credits, the rating, the time trial, CODRIVER, REMIX, the career, ranked sessions. Empty means off. |
+| `CREDITS_FROM`, `RATING_FROM`, `TIME_TRIAL_FROM`, `COPILOT_FROM`, `CAREER_FROM`, `LIVE_FROM` | Each switches a part on from a date: credits, the rating, the time trial, CODRIVER, the career, ranked sessions. Empty means off. |
 | `LIVE_PUBLIC` | `1`: ranked sessions for every app; empty: test builds only. |
-| `HC_REMIXER`, `HC_REMIXER_NEXT`, `HC_REMIXER_NEXT_FROM` | Which ACR Remixer builds REMIX's stages (see [docs/remix.md](docs/remix.md)). |
-| `HARDCORE_TESTERS`, `HARDCORE_TESTERS_FROM` | Steam ids who get REMIX before everyone. |
+| `HC_REMIXER` | Which ACR Remixer builds new remixed stages in events (see [docs/remix.md](docs/remix.md)). |
 | `LIVE_SEND_S`, `LIVE_POLL_S`, `LIVE_IDLE_S`, `BOARD_S`, `BOARD_IDLE_S` | How often apps and pages talk to the server. Raise them if requests get close to the free plan's 100,000 a day; apps follow within 10 minutes. |
 | `DISCORD_GUILD_ID`, `DISCORD_DAILY_EVENTS`, `TWITCH_*` | Discord and Twitch, below. |
 

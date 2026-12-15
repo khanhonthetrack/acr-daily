@@ -1,4 +1,4 @@
-// /guide - how to take part: install, sign in, open ACR DAILY in the game, DRIVE; then the dailies (with REMIX and
+// /guide - how to take part: install, sign in, open ACR DAILY in the game, DRIVE; then the dailies (with
 // CODRIVER), the rules, credits, the time trial, ranked and custom events, championships, 1V1s, cups, licences, WATCH,
 // community content, the rating, the driver page, the shop, the inbox, the app's states and a short FAQ. The numbers come
 // from the code that applies them (credits.js, h2h.js, cups.js, rating.js, timetrial.js), so the page can't drift from the
@@ -141,8 +141,7 @@ ${siteHeader(env, { me: true })}
   <h2 id="dailies">${t('The dailies')}</h2>
   <table>
     <tr><td><b>${t('SS1 · free')}</b></td><td>${t('Finish your first run and get {0}.', cr(CREDITS.finish))}</td></tr>
-    <tr><td><b>${t('SS2 · wager')}</b></td><td>${t('Costs {0} to enter. DRIVE asks for the stake first. The house puts in {0} too. After the day, the faster half get {1} back, the rest lose their stake, and anything left goes to the winner. If nobody finishes, everyone gets their stake back.', cr(WAGER.stake), cr(2 * WAGER.stake))}</td></tr>${env.HARDCORE_FROM ? `
-    <tr><td><b>REMIX</b></td><td>${t("A stage nobody has driven, made on your PC each day by ACR Remixer from pieces of the game's roads. Hardcore Mode, no ABS or traction control, no respawns, one go. A finish pays {0}.", cr(CREDITS.hcFinish))}</td></tr>` : ''}${env.COPILOT_FROM ? `
+    <tr><td><b>${t('SS2 · wager')}</b></td><td>${t('Costs {0} to enter. DRIVE asks for the stake first. The house puts in {0} too. After the day, the faster half get {1} back, the rest lose their stake, and anything left goes to the winner. If nobody finishes, everyone gets their stake back.', cr(WAGER.stake), cr(2 * WAGER.stake))}</td></tr>${env.COPILOT_FROM ? `
     <tr><td><b>CODRIVER</b></td><td>${t('A daily for two: one drives, the other reads the pace notes from the passenger seat or on a phone. Once a day as the driver and once as the co-driver, and {0} each for a finish.', cr(CREDITS.copilotFinish))}</td></tr>` : ''}
   </table>
 
@@ -165,8 +164,7 @@ ${siteHeader(env, { me: true })}
     <tr><td><b>${t('Daily bonus')}</b></td><td>${t('{0} each day you open the app or the website.', cr(CREDITS.daily))}</td></tr>
     <tr><td><b>${t('Finish SS1')}</b></td><td>${cr(CREDITS.finish)}.</td></tr>
     <tr><td><b>${t('Finish a time trial')}</b></td><td>${t('{0} for each stage, once a week (TT1 to TT4).', cr(CREDITS.ttFinish))}</td></tr>
-    <tr><td><b>${t('Finish the CODRIVER daily')}</b></td><td>${t('{0} each for the driver and the co-driver.', cr(CREDITS.copilotFinish))}</td></tr>${env.HARDCORE_FROM ? `
-    <tr><td><b>${t('Finish REMIX')}</b></td><td>${t('{0} for a finish: one go a day, Hardcore, no ABS or traction control, no respawns.', cr(CREDITS.hcFinish))}</td></tr>` : ''}
+    <tr><td><b>${t('Finish the CODRIVER daily')}</b></td><td>${t('{0} each for the driver and the co-driver.', cr(CREDITS.copilotFinish))}</td></tr>
     <tr><td><b>${t('Spend them on')}</b></td><td>${t("The SS2 stake, the {0}'s TT2 entry, 1V1 stakes, cup entry fees and {1}.", `<a href="#tt">${t('time trial')}</a>`, `<a href="#shop">${t('the shop')}</a>`)}</td></tr>
   </table>
   <p class="note">${t("You can't buy credits, sell them or give them away.")}</p>

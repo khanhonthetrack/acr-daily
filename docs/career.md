@@ -218,7 +218,7 @@ Miss the target and the team doesn't come back next season, and your reputation 
 ### Jobs and reputation
 
 Each week every driver of a tier gets the same three side jobs, paid as soon as they're done: finish three dailies, a
-daily in the top half, a time in this week's time trial, a licence gold, a REMIX finished, a CODRIVER run finished, a
+daily in the top half, a time in this week's time trial, a licence gold, a CODRIVER run finished, a
 sanctioned event finished. €250 to €500 × M each.
 
 Reputation is earned rally by rally (starts, finishes, podiums, wins, stage wins, sponsor objectives, promotion) and

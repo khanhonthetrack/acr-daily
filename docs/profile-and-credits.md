@@ -21,8 +21,8 @@ Your Steam id stays your identity. The admin can put a name or picture back to S
 ## Rating and ranking
 
 A rating like iRacing's iRating, with everyone starting at 1500. Only the two official dailies count (and the matches
-of the cups that started by the Mini Challenge of 22 November 2026; no cup since). 1V1s, events, ranked sessions,
-REMIX and CODRIVER aren't rated: friends or a second account could farm them.
+of the cups that started by the Mini Challenge of 22 November 2026; no cup since). 1V1s, events, ranked sessions
+and CODRIVER aren't rated: friends or a second account could farm them.
 
 Each daily is rated once its day is over, as one race of everyone on its board: finishers by place, every DNF last
 together. Each pair of drivers gives the chance one finishes ahead of the other from both ratings, and a driver's change
@@ -56,7 +56,6 @@ daily gambling. `server/src/credits.js`, `/credits` on the website.
 | Daily bonus | 50 each day you open the app or the website |
 | SS1 | 50 for finishing the free daily |
 | Time trial | 50 per stage finished, once a week |
-| REMIX | 50 for a finish |
 | CODRIVER daily | 100 each for the driver and the co-driver |
 | Winnings | SS2, the time trial's TT2 pot, 1V1 stakes, cup pots, and prizes on official cups and special events |
 

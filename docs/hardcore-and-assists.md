@@ -15,10 +15,10 @@ How ACR Daily makes sure a run is driven with the settings its event asks for. T
 | Driving aids | each driver's choice, or none | none means no ABS and no traction control; the starting handbrake assist stays allowed |
 | Camera | each driver's choice, or cockpit only | cockpit means the two interior views (dashboard, and cockpit with the wheel) |
 
-The fixed modes use: dailies and time trials light penalties, respawn on, light damage and wear, no failures; REMIX
-Hardcore with no respawn and no ABS or traction control; the CODRIVER daily Hardcore with respawn allowed; career events
+The fixed modes use: dailies and time trials light penalties, respawn on, light damage and wear, no failures; the
+CODRIVER daily Hardcore with respawn allowed; career events
 Hardcore with no respawn. Server side: `DEFAULT_RULES` and `checkEvent` in `server/src/leagues.js`, `WEEKEND_RULES`
-in `weekend.js`, `HC_RULES` in `hardcore.js`, `COPILOT_RULES` in `copilot.js`, `CAREER_RULES` in `careerdata.js`.
+in `weekend.js`, `COPILOT_RULES` in `copilot.js`, `CAREER_RULES` in `careerdata.js`.
 
 ## How it's applied
 

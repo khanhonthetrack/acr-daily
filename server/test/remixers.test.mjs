@@ -2,7 +2,6 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { BUILDS, INSTALLER, RELEASES, remixersOut } from '../src/remixers.js';
 import { LC } from '../src/licences.js';
-import { readFileSync } from 'node:fs';
 
 test('the ACR Remixer builds apps fetch by themselves: ours only, each with its size and SHA-256', () => {
   const out = remixersOut();
@@ -25,8 +24,4 @@ test('the ACR Remixer builds apps fetch by themselves: ours only, each with its 
 
 test('every remixer the server asks for is one an app can learn here', () => {
   for (const v of [LC.build, ...LC.older]) assert.ok(BUILDS[v], `licences: ${v}`);
-  const toml = readFileSync(new URL('../wrangler.toml', import.meta.url), 'utf8');
-  const next = (toml.match(/^HC_REMIXER_NEXT\s*=\s*"([^"]*)"/m) || [])[1] || '';
-  // (an entry may carry its first day: 'version@YYYY-MM-DD', hardcore.remixerFor)
-  for (const v of next.split(',').map((x) => x.trim().split('@')[0]).filter(Boolean)) assert.ok(BUILDS[v], `REMIX: ${v}`);
 });
