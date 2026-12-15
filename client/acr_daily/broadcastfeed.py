@@ -15,7 +15,7 @@ No commentary of its own (the user, 2 Dec 2026: "remove the AI commentary from t
 one in game"): the game's commentators (commentator.py) are the only voice.
 
 Only on 127.0.0.1 (nothing from another PC), and only while SETTINGS > Streaming overlay is on (settings
-streamOverlay)."""
+streamOverlay): from the app's start (start_if_on), not only once WATCH runs."""
 import http.server
 import json
 import threading
@@ -131,6 +131,15 @@ def start(site):
     _server.daemon_threads = True
     threading.Thread(target=_server.serve_forever, daemon=True).start()
     return True
+
+
+def start_if_on(s, site):
+    """At the app's start: serving when SETTINGS > Streaming overlay is on (settings streamOverlay), so a browser source
+    on this PC (a stream's dailies overlay, /broadcast/dailies?feed=1) loads before WATCH has ever run (15 Dec 2026: after
+    a restart the port stayed shut until WATCH, and the stream's overlay was blank). -> True when serving."""
+    if not (s or {}).get('streamOverlay'):
+        return False
+    return start(site)
 
 
 def stop():

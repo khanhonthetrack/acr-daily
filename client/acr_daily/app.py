@@ -4706,6 +4706,10 @@ def main():
                                          lambda p: ghostui.open_kept(p, binary=True))
     app.root.after(1200, app.ingame_app.tick)
     app.root.after(1500, app.ingame_app.nav_tick)
+    # the stream's overlay from this PC (broadcastfeed.py): open from the start when SETTINGS > Streaming overlay is on,
+    # not only once WATCH runs
+    from . import broadcastfeed
+    broadcastfeed.start_if_on(app.s, app.api.site)
     # ... so the window opens as the launcher: a few settings and PLAY (launcher.py; FULL WINDOW: the whole window)
     from . import launcher
     app.launcher = launcher.Launcher(app)
