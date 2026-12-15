@@ -196,6 +196,7 @@ class Career(unittest.TestCase):
         lc.drive = drove.append
         with mock.patch.object(licences, '_game', return_value='G'), \
                 mock.patch.object(remix, 'fetch', return_value=['rx']), \
+                mock.patch.object(remix, 'at_once', return_value=1), \
                 mock.patch.object(remix, 'build', side_effect=lambda rx, g, c, p: made.add(rx['name'])), \
                 mock.patch.object(remix, 'built', side_effect=lambda n, version=None: n in made), \
                 mock.patch.object(remix, 'route', return_value=([[0, 0]] * 20, 1500.0)), \
@@ -216,6 +217,51 @@ class Career(unittest.TestCase):
         self.assertTrue(lc.batch['done'])
         self.assertIn('ready in the game', lc.batch_status())
         self.assertEqual(drove, ['rookie-01'], 'then the game on the first test without gold (01 has bronze only)')
+
+    def test_build_all_makes_a_few_at_once(self):
+        """The user, 15 Dec 2026: "is there a faster way to build licence tracks?": several at a time, the levels in turn,
+        one that fails leaves the others alone, STOP lets the ones on their way end."""
+        import threading
+        import time
+        lock, now, most, order = threading.Lock(), [0], [0], []
+        gate = threading.Barrier(3, timeout=10)
+
+        def build(rx, g, c, p):
+            with lock:
+                now[0] += 1
+                most[0] = max(most[0], now[0])
+                order.append(rx['level'])
+            p(0.5, 'x')
+            gate.wait()                              # (three inside together, or this times out)
+            with lock:
+                now[0] -= 1
+            if rx['name'] == 'S4':
+                raise remix.RemixError('build', 'no')
+        tests = [{'test': 't%d' % i, 'code': 'C%d' % i, 'remix': {'name': 'S%d' % i, 'level': 'L%d' % (i // 3), 'version': 'v'}} for i in range(9)]
+        sent, ended = [], []
+        lc = licences.Licences(NS(api=NS(licences_route=lambda t, *a: sent.append(t)), root=NS(after=lambda ms, fn, *a: ended.append(a))))
+        lc.batch = {'lic': 'club', 'tests': tests, 'i': 0, 'n': 9, 'code': '', 'f': 0.0, 'failed': [], 'stop': False, 'done': False}
+        with mock.patch.object(remix, 'fetch', return_value=['rx']), mock.patch.object(remix, 'at_once', return_value=3), \
+                mock.patch.object(remix, 'free_gb', return_value=32.0), mock.patch.object(remix, 'build', side_effect=build), \
+                mock.patch.object(remix, 'route', return_value=([], 1.0)), mock.patch.object(remix, 'section', return_value=[1, 2]), \
+                mock.patch.object(remix, 'built', side_effect=lambda n, version=None: n != 'S4'):
+            lc._batch('G')
+            self.assertEqual(most[0], 3)
+            self.assertEqual(sorted(order[:3]), ['L0', 'L1', 'L2'], 'three levels, not one three times')
+            self.assertEqual(len(sent), 8)
+            self.assertEqual(lc.batch['failed'], ['C4 (no)'])
+            self.assertEqual(len(ended[0][2]), 8, 'the eight made go into the game')
+            self.assertIn('Building 9 of 9', lc.batch_status())
+            lc.batch.update(stop=True, i=0)
+            order.clear()
+            lc._batch('G')
+            self.assertEqual(order, [], 'stopped: none started')
+
+    def test_how_many_at_once(self):
+        for cpus, free, want in ((16, 20.7, 3), (16, 14.0, 2), (16, 9.0, 1), (8, 30.0, 2), (4, 30.0, 1), (None, 0.0, 1)):
+            with mock.patch('os.cpu_count', return_value=cpus), mock.patch.object(remix, 'free_gb', return_value=free):
+                self.assertEqual(remix.at_once(), want, (cpus, free))
+        self.assertGreater(remix.free_gb(), 0)
 
     def test_licence_stages_kept_apart_from_remixs(self):
         older = ['SGN1A', 'SG2B', 'SGN3C', 'SG4D', 'SG5E']

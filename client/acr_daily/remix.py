@@ -30,6 +30,7 @@ import shutil
 import struct
 import subprocess
 import sys
+import threading
 import time
 
 from . import settings
@@ -376,12 +377,12 @@ def installer(cmd):
         return cmd
 
 
-def _run(cmd, args, progress=None, timeout=1800):
+def _run(cmd, args, progress=None, timeout=1800, flags=0):
     """The remixer with these arguments; its progress lines to progress(fraction, what). -> its output. Raises
     RemixError('build') with its last lines when it fails."""
     env = dict(os.environ, PYTHONIOENCODING='utf-8', PYTHONUTF8='1')
     p = subprocess.Popen(list(cmd) + list(args), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                         stderr=subprocess.STDOUT, creationflags=NO_WINDOW, env=env)
+                         stderr=subprocess.STDOUT, creationflags=NO_WINDOW | flags, env=env)
     out = []
     try:
         for raw in p.stdout:
@@ -407,16 +408,44 @@ def _run(cmd, args, progress=None, timeout=1800):
 
 # ---------------------------------------------------------------------- the stage
 
+BELOW_NORMAL = 0x4000 if os.name == 'nt' else 0      # (a build's priority: the game may run meanwhile)
+# How many stages are made at once (BUILD ALL). Measured 15 Dec 2026 on 8 cores, six Club stages from five levels: three
+# at a time 430 s with 12.8 GB at most, the same six one by one about 930 s; every file the same either way. One alone
+# takes up to 6.9 GB.
+AT_ONCE = 3
+BUILD_GB, SPARE_GB = 5.0, 3.0
+
+
+def free_gb():
+    """The PC's free memory in GB (0 when it can't be told)."""
+    try:
+        import ctypes
+
+        class Mem(ctypes.Structure):
+            _fields_ = [('size', ctypes.c_ulong), ('load', ctypes.c_ulong)] + [
+                (n, ctypes.c_ulonglong) for n in ('total', 'free', 'page', 'page_free', 'virt', 'virt_free', 'ext')]
+        m = Mem()
+        m.size = ctypes.sizeof(m)
+        return m.free / 2 ** 30 if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m)) else 0.0
+    except Exception:
+        return 0.0
+
+
+def at_once():
+    """How many stages this PC makes at once, by its threads (four each) and its free memory now: 1 to AT_ONCE."""
+    return max(1, min(AT_ONCE, (os.cpu_count() or 1) // 4, int((free_gb() - SPARE_GB) // BUILD_GB)))
+
+
 def build(remix, game, cmd, progress=None):
     """Make the day's stage (remix: {level, seed, length, name}) in the app's folder (the game may run: only its files
     are read). -> the build's folder. Raises RemixError."""
     name = remix['name']
     if built(name, remix.get('version')):
         return built(name, remix.get('version'))
-    out = os.path.join(work_dir(), 'out')
+    out = os.path.join(work_dir(), 'out', name)     # (a folder of its own: BUILD ALL makes several at a time)
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out, exist_ok=True)
-    lines = _run(cmd, build_args(remix) + ['--paks', paks(game), '--out', out], progress)
+    lines = _run(cmd, build_args(remix) + ['--paks', paks(game), '--out', out], progress, flags=BELOW_NORMAL)
     off = next((OFFSET_RE.search(x) for x in lines if OFFSET_RE.search(x)), None)
     made = [d for d in glob.glob(os.path.join(out, '*')) if glob.glob(os.path.join(d, container(name) + '.utoc'))]
     if not made or off is None:
@@ -427,9 +456,10 @@ def build(remix, game, cmd, progress=None):
     with open(os.path.join(dst, 'offset.json'), 'w', encoding='utf-8') as f:
         json.dump({'offset': [float(off.group(i)) for i in (1, 2, 3)], 'log': lines[-60:], 'version': remix.get('version')}, f)
     shutil.rmtree(out, ignore_errors=True)
-    _s, st = _state()                       # (made again: the game's copy, an older build's, goes in again)
-    st['stale'] = sorted(set(st.get('stale') or []) | {name})
-    _put(st)
+    with _state_lock:                       # (made again: the game's copy, an older build's, goes in again)
+        _s, st = _state()
+        st['stale'] = sorted(set(st.get('stale') or []) | {name})
+        _put(st)
     return dst
 
 
@@ -482,6 +512,9 @@ def section(name):
     except (OSError, ValueError, TypeError, KeyError, IndexError):
         return None
     return [round(a, 1), round(b, 1)] if b > a else None
+
+
+_state_lock = threading.Lock()            # (builds ending together: each one's line in the state kept)
 
 
 def _state():

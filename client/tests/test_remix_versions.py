@@ -42,7 +42,7 @@ class Versions(unittest.TestCase):
         self.assertTrue(remix.installed(game, name))
         self.made(name, None)
 
-        def run(cmd, args, progress=None):
+        def run(cmd, args, progress=None, **_k):
             out = args[args.index('--out') + 1]
             d = os.path.join(out, 'x')
             os.makedirs(d)
