@@ -119,7 +119,8 @@ test('a driver away: a "where" bet, closed when they are far enough, settled by 
   assert.equal(s.TW.preds.p1.status, 'RESOLVED');
   assert.equal(s.TW.preds.p1.winning_outcome_id, 'p1o1');
   assert.match(b.result, /Racer 1: P6 on SS1, 4:04\.5/);
-  assert.match(s.TW.chat[0], /"P4-10" wins/);
+  assert.match(s.TW.chat[0], /^🎲 PREDICTION OPEN: Where does Racer 1 finish SS1\? .*prediction above chat.*Closes in 60 s\. Settled on their official place/);
+  assert.match(s.TW.chat[1], /"P4-10" wins/);
   const v = await betsView(s.env, s.at());
   assert.equal(v.bet.status, 'resolved');
   assert.deepEqual(v.leaders.map((x) => ({ ...x })), [{ name: 'GravelGremlin', won: 1500, bets: 1 }]);
@@ -141,7 +142,7 @@ test('decided while betting is open: refunded; a DNF settles a driver\'s bet; ki
   await s.tick();
   assert.equal(s.bet().status, 'canceled');
   assert.equal(s.TW.preds.p1.status, 'CANCELED');
-  assert.match(s.TW.chat[0], /refunded/);
+  assert.match(s.TW.chat[1], /refunded/);
   // the next driver, after the gap: the next kind (line), its line from their rating's place
   s.W.live = [car(2, 1, 0.02, s.at() + 30000)];
   await s.tick(30000);

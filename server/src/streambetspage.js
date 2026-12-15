@@ -60,6 +60,8 @@ export function betsCardPage(q) {
 .ft{display:flex;align-items:center;gap:10px;padding:10px 18px 12px 20px;font-size:17px;font-weight:600;letter-spacing:.04em;color:var(--soft);border-top:1px solid var(--line);margin-top:6px}
 .ft b{color:#fff}
 .ft .tw{color:#BF94FF;font-weight:700}
+.ft.how{display:block;padding-top:9px}.ft.how .h1{display:flex;gap:9px;align-items:baseline;color:#fff;font-size:17px;line-height:1.15}
+.ft.how .h1 .tw{flex:none;letter-spacing:.12em}.ft.how .h2{margin-top:4px;font-size:15px;color:var(--dim);letter-spacing:.03em}
 .lb{padding:8px 18px 12px 20px;display:none}.lb.on{display:block}
 .lb h4{margin:0 0 6px;font-size:18px;letter-spacing:.14em;color:#BF94FF}
 .lr{display:flex;align-items:center;gap:10px;height:30px;font-size:21px;font-weight:700}
@@ -85,6 +87,8 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 function n(v){v=v||0;return v>=10000?(Math.round(v/100)/10)+'k':v>=1000?(Math.round(v/100)/10).toFixed(1)+'k':String(v)}
 function cl(ms){if(ms==null)return '';var t=Math.floor(ms/100),m=Math.floor(t/600),s=Math.floor(t%600/10),d=t%10;return m+':'+String(s).padStart(2,'0')+'.'+d}
 function mmss(ms){ms=Math.max(0,ms);var s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
+var RULE={where:'Official place on the daily board.',line:'Official stage time vs the line.',clean:'Clean = no reset to the finish.',
+  h2h:'Faster official time wins.',record:'Any driver, official board.',count:'New finished times on the board.'};
 var COL2=['#387AFF','#F5009B'],COLN=['#387AFF','#F5009B','#FFB31A','#2BD96B','#A970FF','#8391AB'];
 var B=null,SKEW=0,LV=null,F=null,SHOWN=null,AC=null;
 function chime(){if(!C.sfx)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;
@@ -120,12 +124,14 @@ function draw(){var card=$('card');var now=Date.now()+SKEW;
   var res=$('res');res.className='res';res.textContent='';
   if(B.status==='resolved'||B.status==='canceled'){res.className='res on'+(B.status==='canceled'?' cx':'');res.textContent=(B.status==='canceled'?'Points back: ':'')+(B.result||'')}
   // after a result: its best winners, then the day's best predictors
-  var lb=$('lb');lb.className='lb';lb.innerHTML='';var ft=$('ft');ft.innerHTML='';
+  var lb=$('lb');lb.className='lb';lb.innerHTML='';var ft=$('ft');ft.innerHTML='';ft.className='ft';
   var late=B.settled&&now-B.settled>16000;
   if(B.settled&&late&&LEAD.length){lb.className='lb on';lb.appendChild(el('h4',null,"TODAY'S BEST PREDICTORS"));
     LEAD.slice(0,5).forEach(function(x,i){var r=el('div','lr');r.appendChild(el('span',null,String(i+1)));r.appendChild(el('span','x',x.name));r.appendChild(el('span','w','+'+n(x.won)));lb.appendChild(r)});
     $('os').innerHTML='';res.className='res'}
-  if(B.status==='open'){ft.appendChild(el('span','tw','Predict with Channel Points'));ft.appendChild(el('span',null,'· in chat on Twitch'))}
+  if(B.status==='open'){ft.className='ft how';var h=el('div','h1');h.appendChild(el('span','tw','HOW TO BET'));
+    h.appendChild(el('span',null,'Click the prediction above chat, pick an answer, stake Channel Points'));ft.appendChild(h);
+    ft.appendChild(el('div','h2',(RULE[B.kind]||'')+' Points are free, earned by watching.'))}
   else if(B.status==='locked'){ft.appendChild(el('span',null,'Betting closed ·'));ft.appendChild(el('b',null,n(tot)+' points'));ft.appendChild(el('span',null,'· '+users+' predictor'+(users===1?'':'s')))}
   else if(B.status==='resolved'&&B.top&&B.top[0]&&!late){ft.appendChild(el('span',null,'🏆'));ft.appendChild(el('b',null,B.top[0].name));ft.appendChild(el('span',null,'won '+n(B.top[0].won)+' points'))}
   else if(B.status==='resolved'){ft.appendChild(el('b',null,n(tot)+' points'));ft.appendChild(el('span',null,'paid out'))}

@@ -154,7 +154,10 @@ async function access(env, st, fetcher, now, fresh = false) {
   }
   const t = await channelToken(env, fetcher, row);
   if (!t) return { error: 'the channel\'s Twitch sign-in ended: CONNECT TWITCH again on the admin page' };
-  await env.DB.prepare('UPDATE stream_bets_state SET access = ?, access_exp = ? WHERE id = 1').bind(await sealToken(env, t), now + ACCESS_MS).run();
+  const sealed = await sealToken(env, t);
+  await env.DB.prepare('UPDATE stream_bets_state SET access = ?, access_exp = ? WHERE id = 1').bind(sealed, now + ACCESS_MS).run();
+  // (kept on this tick's state too: the next call in the same tick uses it)
+  if (st) { st.access = sealed; st.access_exp = now + ACCESS_MS; }
   return { token: t, b: row.broadcaster_id };
 }
 /** One call to Twitch's API as the channel (a refused token: a fresh one, once) -> {ok, status, data, b, error?} */
@@ -438,6 +441,24 @@ async function openBet(env, st, w, pick, now, fetcher) {
     env.DB.prepare(`UPDATE stream_bets_state SET last_kind = ?, force = 0, error = NULL, error_at = NULL,
       quiet_slot = CASE WHEN ? IN ('record', 'count') THEN ? ELSE quiet_slot END WHERE id = 1`).bind(pick.kind, pick.kind, pick.slot),
   ]);
+  await chat(env, st, fetcher, now, openLine(pick)).catch(() => null);
+}
+
+/** What each kind is settled on, said in chat when one opens. */
+export const RULES = {
+  where: 'Settled on their official place on the daily board; no time = DNF.',
+  line: 'Their official stage time against the line; no time = No.',
+  clean: 'Clean = no reset all the way to the finish; no time = Reset.',
+  h2h: 'Faster official time wins; a driver with no time loses.',
+  record: 'Any driver on the daily, official board times.',
+  count: 'Times that finish on the daily board in the next minutes.',
+};
+
+/** The chat line when a bet opens: what it is, how to bet, the rule. */
+export function openLine(pick) {
+  return `🎲 PREDICTION OPEN: ${cut(pick.title, MAX_TITLE)} Bet your Channel Points (free, earned by watching) with the`
+    + ` prediction above chat; on the app, tap the banner. Closes in ${pick.window} s. ${RULES[pick.kind] || ''}`
+    + ' A bet decided before betting closes, or a time that never comes in, refunds everyone.';
 }
 
 /** A running bet: Twitch's numbers read, betting closed when its car is far enough, settled when decided. */
