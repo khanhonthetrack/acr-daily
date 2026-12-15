@@ -2,7 +2,7 @@
 // (src/leaguepages.js shell()), the guide (src/guidepage.js) and a daily's statistics (src/statspage.js).
 //
 // The logo, then the parts of the game as the app names them (client tabsui.py NAV): DAILIES, TIME TRIAL, COMPETITIONS
-// and COMMUNITY, the last two drop-downs: COMPETITIONS holds Rallies, 1V1 and Cups (the app's COMPETITIONS tab),
+// and COMMUNITY, the last two drop-downs: COMPETITIONS holds Rallies, 1V1, Cups, Ranked, Custom events and Licences,
 // COMMUNITY holds Ranking, Teams, Liveries, ACR Remixer, Discord and Donate. Each is grey; the part this page is in is underlined in its
 // colour (the game's modes' colours, as in the app), each item of a drop-down has its colour as a bar. On the right:
 // how to play (in words while signed out, a ? signed in), the inbox and the credits (signed in), the language and

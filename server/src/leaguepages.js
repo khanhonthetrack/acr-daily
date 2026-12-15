@@ -1191,11 +1191,11 @@ export function eventPage(id, env, meta = {}) {
     else if(rk){if(e.league.public&&!e.me.entry)add(a,el('span','muted',${tq("Open to every driver: it is in everyone's app, under RALLIES.")}))}
     else if(!e.me.member){var jl=el('a','btn',F(e.league.public?${tq('Join {0} to take part')}:${tq('Ask to join {0} to take part')},e.league.name));jl.href='/l/'+e.league.id;a.appendChild(jl)}
     var how=$('how');how.innerHTML='';
-    [${tq('Open the ACR Daily app, signed in with Steam.')},
-     F(e.car?${tq('Find the event under {0}.')}:${tq('Find the event under {0} and pick a car.')},'<b>'+(hk==='h2h'||hk==='th2h'?'1V1':hk==='cup'||hk==='tcup'?${tq('CUPS')}:${tq('RALLIES')})+'</b>'),
-     ${tq('Press <b>DRIVE</b>. The app sets up the whole rally in the game.')},
-     ${tq('In the game: <b>Racing › Rally › Rally Weekend › Start Rally</b>.')},
-     ${tq('You can stop between stages and carry on later (Rally Weekend › Resume).')}+' '+${tq('Quit the game from a service park: the game keeps its rally only then. Otherwise it takes the rally back and you drive the stages done again (they count only once).')}].forEach(function(x){var li=el('li');li.innerHTML=x;how.appendChild(li)});
+    // (in the game: ACR DAILY's ONLINE RALLIES tab holds RALLIES, 1V1 and CUPS; ranked and custom sessions are MULTIPLAYER's)
+    [${tq('Start the game from the ACR Daily app, signed in with Steam, and open ACR DAILY from its MULTIPLAYER menu.')},
+     F(${tq('Find the event under {0}.')},'<b>'+(hk==='live'?${tq('MULTIPLAYER')}:${tq('ONLINE RALLIES')}+' › '+(hk==='h2h'||hk==='th2h'?'1V1':hk==='cup'||hk==='tcup'?${tq('CUPS')}:${tq('RALLIES')}))+'</b>'),
+     ${tq('Press <b>DRIVE</b>, pick your car if the event lets you, then <b>START</b>: the game goes to the Service Park with the rally set up. Press START STAGE.')},
+     hk==='live'?null:${tq('You can stop between stages and carry on later: <b>CONTINUE</b> on the event puts you on the next stage.')}+' '+${tq('Quit the game from a service park: the game keeps its rally only then. Otherwise it takes the rally back and you drive the stages done again (they count only once).')}].forEach(function(x){if(!x)return;var li=el('li');li.innerHTML=x;how.appendChild(li)});
     var rt=$('rulestext');rt.innerHTML='';
     [${tq('One go: your first start counts.')},${tq("The game's stage times plus penalties.")},
      ${tq('Retire, restart or drive without the app: DNF.')}+(R.retire?' '+F(${tq('A DNF stays in the results: each stage not driven counts as its slowest time + {0} min.')},R.retire):''),${tq('Damage carries over between service parks.')},

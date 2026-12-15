@@ -34,8 +34,8 @@
 //          Google Calendar, Outlook and Apple Calendar subscribe to (src/calendar.js)
 // Time trial: /tt (src/timetrialpage.js), /api/tt... (src/timetrial.js): two stages a week, each driver's best time counts
 // Liveries: /liveries (src/liverypage.js), /api/liveries... (src/liveries.js): the drivers' liveries, published by the admin
-// Live rallies: /api/liverallies... (src/liverallies.js, the app only): two series in turn every 2 hours, sign-up, start list,
-//          a queue per stage
+// Live rallies: /api/liverallies... (src/liverallies.js, the app only): ranked, a session every hour, four series in turn,
+//          sign-up, start list, a queue per stage; special events and CUSTOM events run the same way
 // Discord: a webhook bot keeps a live board and posts each day's results + report (src/discord.js; cron every 5 minutes)
 // Runs, live positions and routes only come from apps >= MIN_APP_VERSION (wrangler.toml); older ones get 426.
 // Boards and the stage stats are built once and kept for a while (src/cache.js), not built per request.

@@ -251,7 +251,7 @@ ${siteHeader(env)}
 </main>
 
 <footer><div class="wrap">
-  <div><h2>${t('The app')}</h2><p>${t('Runs next to the game and times your run. DRIVE sets up the stage for you.')}</p></div>
+  <div><h2>${t('The app')}</h2><p>${t('It lives in the game: MULTIPLAYER › ACR DAILY. DRIVE sets up the stage and the app times your run.')}</p></div>
   <div><h2>${t('The rules')}</h2><p>${t("Your first run counts, the rest is practice. The game's official time and penalties go on the sheet. Restart or retire and it's a DNF.")}</p></div>
   <div><h2>${t('New stages')}</h2><p>${t('Two every day at 00:00 UTC, each with its own car and weather.')}</p></div>
   <div><h2>${t('Something wrong?')}</h2><p>${t("A time that went missing, a stuck game, a page that breaks: tell us, with a screenshot and the game's log.")}</p><a class="oss foot" href="/report"><span>${t('Report a problem')}</span></a></div>

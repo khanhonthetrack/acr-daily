@@ -19,11 +19,13 @@ test('the message fits Discord and answers every question', () => {
   assert.ok(!('username' in m) && !('avatar_url' in m));      // the bot's own name: not a person's
 });
 
-test('the rules: one-stage Rally Weekends, the game\'s own time and penalties', () => {
+test('the rules: Rally Weekends ACR DAILY set up, the game\'s own time and penalties', () => {
   const text = faqMessage(SITE).embeds.map((e) => e.description).join('\n');
-  assert.match(text, /Rally Weekend › Start Rally/);
-  assert.match(text, /game's official time plus penalties/);
-  assert.doesNotMatch(text, /\+60|60 s|Single Rally Stage/);
+  assert.match(text, /\*\*Rally Weekend\*\* mode/);
+  assert.match(text, /a stage DRIVE took you to/);
+  assert.match(text, /game's official time plus its penalties/);
+  // (0.2: DRIVE goes to the Service Park in the running game: no more clicking through the game's menus)
+  assert.doesNotMatch(text, /\+60|60 s|Single Rally Stage|Rally Weekend › Start Rally/);
 });
 
 /** A fake Discord: channels, messages; records what was called. */

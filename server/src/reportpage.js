@@ -17,8 +17,12 @@ export const PATHS = {
   app: '%APPDATA%\\ACR Daily',
   backups: '%APPDATA%\\ACR Daily\\save-backups',
 };
-const AREA_NAMES = { daily: N_('Daily stages'), 'time trial': N_('Time trial'), league: N_('A league event'), '1v1': N_('A 1V1'),
-  cup: N_('A cup match'), app: N_('The app (timer, overlays, DRIVE, AUTO)'), website: N_('The website'), other: N_('Something else') };
+// (the areas are the server's, src/reports.js AREAS; their names say what each takes in now: REMIX and CODRIVER are dailies,
+// ranked and custom sessions run as league events, the in-game pages and WATCH are the app)
+const AREA_NAMES = { daily: N_('The dailies (SS1, SS2, REMIX, CODRIVER)'), 'time trial': N_('Time trial'),
+  league: N_('A rally, championship, ranked or custom event'), '1v1': N_('A 1V1'), cup: N_('A cup match'),
+  app: N_('ACR DAILY in the game or the app (DRIVE, the timer, WATCH, COMMUNITY...)'), website: N_('The website'),
+  other: N_('Something else') };
 const areaNames = () => Object.fromEntries(Object.entries(AREA_NAMES).map(([k, v]) => [k, t(v)]));
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -58,7 +62,8 @@ export function reportPage(env) {
   const AN = areaNames();
   return shell(t('Report a problem') + ' · ACR Daily', `${CSS}
   <div class="top"><div class="kick">ACR Daily</div><h1>${t('Report a problem')}</h1>
-  <p class="note">${t("Something broke, a time went missing, the game got stuck? Tell us what happened and attach what you can: a screenshot, the game's log, the game's save. We look at every report, and you see here (and in your inbox) how far yours has got.")}</p></div>
+  <p class="note">${t("Something broke, a time went missing, the game got stuck? Tell us what happened and attach what you can: a screenshot, the game's log, the game's save. We look at every report, and you see here (and in your inbox) how far yours has got.")}</p>
+  <p class="note">${t("Quickest from the game: SETTINGS › Game save › <b>Send diagnostics</b> sends us the app's notes, what it saw of the game and your save in one go, and gives you the report's number. It shows up below too.")}</p></div>
 
   <div class="rp">
   <div id="signin"></div>
@@ -96,7 +101,9 @@ export function reportPage(env) {
     <li>${t("<b>The game's save</b>, {0}, in {1}", '<code>PlayerDataSaveSlot.sav</code>', path(PATHS.saves))}
       <p>${t('For anything about times, DRIVE, the weather, a Rally Weekend, rallies, championships, 1V1s and cups.')}</p></li>
     <li>${t("<b>ACR Daily's own files</b>, in {0}", path(PATHS.app))}
-      <p>${t("The newest few files in {0} (the game's save as it was before each DRIVE), {1} and {2} (where AUTO stopped), and {3} (runs waiting for the game's official time).", path(PATHS.backups), '<code>autodrive-last.txt</code>', '<code>autodrive-last.jpg</code>', '<code>awaiting.json</code>')}</p></li>
+      <p>${t("The newest few files in {0} (the game's save as it was before each DRIVE), {1} (the app's notes on each run) and the newest files in its {2} folder.", path(PATHS.backups), '<code>official.log</code>', '<code>logs</code>')}</p></li>
+    <li>${t("<b>The game mod's log</b>, {0}, in the game's folder under {1}", '<code>UE4SS.log</code>', '<code>acr\\Binaries\\Win64\\ue4ss</code>')}
+      <p>${t("For anything about ACR DAILY in the game: the tile, its pages, the timer, DRIVE. In Steam: right-click the game › Manage › Browse local files.")}</p></li>
   </ol>
 
   <h2>${t('Your reports')}</h2>

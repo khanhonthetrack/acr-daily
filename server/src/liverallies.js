@@ -1,4 +1,4 @@
-// Ranked rallies (the app's RANKED, its test builds only for now; "live rallies" in the code): ACR Daily's own scheduled
+// Ranked rallies (the app's MULTIPLAYER › RANKED; "live rallies" in the code; docs/ranked-and-custom.md): ACR Daily's own scheduled
 // rallies, in the app only, as iRacing's official races, run as a real rally: one car starting at a time.
 //
 // Four series, each a car class (SERIES): a session every hour from LIVE_FROM, the series in turn, so each series every

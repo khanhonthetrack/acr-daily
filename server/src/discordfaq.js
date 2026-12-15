@@ -13,36 +13,44 @@ const SEND_MESSAGES = 1n << 11n, VIEW_CHANNEL = 1n << 10n, EMBED_LINKS = 1n << 1
 /** [question, answer] pairs, in reading order. Plain Discord markdown. */
 export const FAQ = [
   ['What is ACR Daily?',
-    'Two new Assetto Corsa Rally stages every day at 00:00 UTC. Same car and conditions for everyone, one timing ' +
-    'sheet. A free, open-source fan project in beta.'],
+    'Daily stages, time trials, ranked rallies and championships for Assetto Corsa Rally, with one timing sheet for ' +
+    'everyone. Two new stages every day at 00:00 UTC, plus REMIX and the CODRIVER daily. A free, open-source fan ' +
+    'project in beta.'],
   ['How do I start?',
-    '1. Download the app from the website, open the zip and run **ACR-Daily-Setup.exe**: it installs ACR Daily ' +
-    '(Windows warning: **More info › Run anyway**).\n' +
-    '2. Sign in with Steam in the app.\n' +
-    '3. Click **DRIVE** and race. The game draws the app\'s timer (a small game mod the app adds).\n' +
-    '4. The full guide is under **How to play** on the website.'],
-  ['What is RANKED?',
-    'A ranked rally every hour, four series in turn. Register in the app\'s **RANKED** tab in the 30 minutes before; ' +
-    'one car starts at a time.'],
+    '1. Download the app from the website, open the zip and run **ACR-Daily-Setup.exe** (Windows warning: ' +
+    '**More info › Run anyway**).\n' +
+    '2. Open ACR Daily and sign in with Steam.\n' +
+    '3. Press **PLAY**. In the game\'s main menu go to **MULTIPLAYER** and press the **ACR DAILY** tile.\n' +
+    '4. Pick a daily and press **DRIVE**. The full guide is under **How to play** on the website.'],
   ['What does DRIVE do?',
-    'Sets up the stage, car and conditions in your game and starts it. Then: Racing › Rally › Rally Weekend › Start ' +
-    'Rally › **J** › Confirm › Start Stage. **AUTO** can click through the menus for you.'],
+    'It sets the stage, car and conditions up in the running game and takes you to the Service Park: press ' +
+    '**START STAGE**. Events let you pick your car, tyres and livery first. If the game mod isn\'t running, DRIVE ' +
+    'restarts the game with the stage set up instead.'],
   ['Which run counts?',
-    'Your **first run** of each stage, in **Rally Weekend** mode. The game\'s official time plus penalties goes on the ' +
-    'sheet. Restart, retire or stop for 30 s and it\'s a **DNF**.'],
+    'Your **first run** of each daily, in **Rally Weekend** mode, on a stage DRIVE took you to. The game\'s official ' +
+    'time plus its penalties goes on the sheet. Restart, retire or stop for 30 s and it\'s a **DNF**. The time trial ' +
+    'is the exception: drive it as often as you like, your best time counts.'],
+  ['What is RANKED?',
+    'A ranked rally every hour, four series in turn. Register under **MULTIPLAYER › RANKED** in the 30 minutes ' +
+    'before the hour; one car starts at a time. Anyone can also set up a live event of their own on the website ' +
+    '(**CUSTOM**).'],
   ['Where are the results?',
     'On the website, and in **#live-timing** here (updated every 5 minutes).'],
+  ['My time went missing.',
+    'Most lost finishes come back by themselves through your replay. If yours doesn\'t, open **SETTINGS › Game save › ' +
+    'Send diagnostics** in the game and quote the report number it gives you.'],
+  ['The ACR DAILY tile or the timer doesn\'t show in the game.',
+    'Start the game from the app\'s **PLAY** and keep the app open. The first time, the app adds a small game mod ' +
+    '(UE4SS): if the game was already running, start it again.'],
   ['Does the app change my game?',
-    'The stage setup in your save, when you click DRIVE, with a backup (**Restore save**), and a small game mod ' +
-    '(UE4SS) that draws the app\'s timer and displays.'],
-  ['The timer doesn\'t show in the game.',
-    'Start the game again after the app first adds its mod, and check **SETTINGS › Timer › Show the timer**.'],
-  ['Can I drive without signing in?',
-    'Yes. Your run is sent when you sign in, if the stage is still open.'],
+    'DRIVE sets the stage up in the game (and in your save when the game has to restart, with a backup). The app ' +
+    'adds a small game mod (UE4SS) that draws ACR DAILY in the game. Community tracks and liveries go in only when ' +
+    'you install them.'],
   ['How do I update?',
-    'Click the red **UPDATE** bar in the app.'],
+    'Click **UPDATE** in the ACR Daily window when it shows.'],
   ['Found a bug?',
-    'Post it here: what you did, what you expected, what happened.'],
+    'Post it in **#bug-reports**: what you did, what you expected, what happened. Or use **Report a problem** on ' +
+    'the website.'],
 ];
 
 /** The FAQ message: a heading embed and the questions, split over embeds within Discord's limits. */
