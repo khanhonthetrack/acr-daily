@@ -3839,8 +3839,8 @@ export default {
  "One event a weekend, six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC. World Rally Cars, Hardcore Mode, points to the top 50. Season 1 from 1 January 2027; preseason events before it.": "毎週末1イベント、6セッション：金・土・日の12:00と20:00（UTC）。ワールドラリーカー、ハードコアモード、上位50人にポイント。シーズン1は2027年1月1日から、それまではプレシーズンイベント。",
  "One or two starts: your best total counts. Three or more: the average of all of them.": "1〜2回のスタート：ベストの合計タイムを採用。3回以上：すべての平均を採用。",
  "Pick your car": "車を選ぶ",
- "Points to the top 50 of each event, your best 8 of 12 count. A stage you don't finish counts as 30:00; with three starts or more, your average counts.": "各イベントの上位50人にポイント、12戦中ベスト8戦を採用。完走しなかったステージは30:00、3回以上スタートすると平均を採用。",
- "Points to the top 50 of each event; the season counts your best 8 of 12.": "各イベントの上位50人にポイント。シーズンは12戦中ベスト8戦を採用。",
+ "Points to the top 100 of each event, your best 8 of 12 count. A stage you don't finish counts as 30:00; with three starts or more, your average counts.": "各イベントの上位100人にポイント、12戦中ベスト8戦を採用。完走しなかったステージは30:00、3回以上スタートすると平均を採用。",
+ "Points to the top 100 of each event; the season counts your best 8 of 12.": "各イベントの上位100人にポイント。シーズンは12戦中ベスト8戦を採用。",
  "Preseason": "プレシーズン",
  "Preseason this weekend and next, just for fun and practice. Season 1 starts on Friday 1 January 2027.": "今週末と来週末はプレシーズン、楽しみと練習のためです。シーズン1は2027年1月1日（金）にスタート。",
  "Register in the ACR DAILY app or here, in the 30 minutes before a session. Enter as many sessions as you like.": "ACR DAILYアプリかこのページで、セッション開始30分前からエントリー。いくつのセッションにでも参加できます。",
@@ -3916,6 +3916,6 @@ export default {
  "already past SS{0}": "すでにSS{0}を過ぎています",
  "Three days, six stages: a short service park after SS3, a long one before SS6, the power stage. Hardcore, no ABS, no TC.": "3日間、6ステージ：SS3の後に短いサービスパーク、パワーステージのSS6の前に長いサービスパーク。ハードコア、ABSなし、TCなし。",
  "Preseason on the next three weekends, just for fun and practice. Season 1 starts on Friday 8 January 2027, on Road to Pro's weeks.": "次の3週末はプレシーズン、楽しみと練習のためです。シーズン1は2027年1月8日（金）、Road to Proの週に合わせてスタート。",
- "One event a weekend, six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC. World Rally Cars, Hardcore Mode, points to the top 50. Season 1 from 8 January 2027; three preseason events before it.": "毎週末1イベント、6セッション：金・土・日の12:00と20:00（UTC）。ワールドラリーカー、ハードコアモード、上位50人にポイント。シーズン1は2027年1月8日から、その前に3つのプレシーズンイベント。",
+ "One event a weekend, six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC. World Rally Cars, Hardcore Mode, points to the top 100. Season 1 from 8 January 2027; three preseason events before it.": "毎週末1イベント、6セッション：金・土・日の12:00と20:00（UTC）。ワールドラリーカー、ハードコアモード、上位100人にポイント。シーズン1は2027年1月8日から、その前に3つのプレシーズンイベント。",
  "The year starts on tarmac in one country: vineyard lanes and Vosges forest in Alsace, the last practice before Season 1.": "一年は1か国のターマックで始まる：アルザスのブドウ畑の道とヴォージュの森、シーズン1前の最後の練習。"
 };

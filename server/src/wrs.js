@@ -10,7 +10,7 @@
 //   - Peugeot 206 WRC and Citroen Xsara WRC, one table; Hardcore Mode, no ABS or traction control
 //   - a stage not finished (retired, restarted, not driven) counts as 30:00; a start left unfinished still counts
 //   - a driver's starts in one round: 1 or 2, their best total counts; 3 or more, the average of all of them
-//   - points to the round's top 50 (100, 90, 82 ... 15); the season: each driver's best 8 rounds
+//   - points to the round's top 100 (100, 90, 82 ... 1); the season: each driver's best 8 rounds
 //   - 50 credits for every finished start; a trophy for each round won; the champion's badge
 //   - not counted for the daily rating
 //
@@ -61,8 +61,11 @@ export const WRS = {
   rounds: 12,
   weeks: 12,
   stages: 6,
-  // the points of a round's places 1..50: 100, 90, 82, 76, 71, 67, 64, 61, 58, 55, then one less a place (11th 54 ... 50th 15)
-  points: [100, 90, 82, 76, 71, 67, 64, 61, 58, 55, ...Array.from({ length: 40 }, (_, k) => 54 - k)],
+  // the points of a round's places 1..100 (the user, 15 Dec 2026: "points are for top 100", the power stage's stay top 20):
+  // 100, 90, 82, 76, 71, 67, 64, 61, 58, 55, then one less a place (11th 54 ... 50th 15), then one less every five places
+  // (51st-55th 10 ... 96th-100th 1)
+  points: [100, 90, 82, 76, 71, 67, 64, 61, 58, 55, ...Array.from({ length: 40 }, (_, k) => 54 - k),
+    ...Array.from({ length: 50 }, (_, k) => 10 - Math.floor(k / 5))],
   rules: { hardcore: true, assists: 'off' },
   champion: 'badge:wrs-champion',
 };

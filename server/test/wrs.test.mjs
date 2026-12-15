@@ -1,6 +1,6 @@
 // World Rally Series '27 (src/wrs.js, src/wrsapi.js, its sessions in src/liverallies.js): the calendar (the preseason
 // from 18 Dec 2026, Season 1 from Friday 1 January 2027, six sessions a weekend), the scoring (30:00 a stage not
-// finished, best of up to 2 starts, the average of 3 or more, points to the top 50, best 8 rounds), a session published
+// finished, best of up to 2 starts, the average of 3 or more, points to the top 100, best 8 rounds), a session published
 // with its fixed stages (both WRCs in one table, Hardcore, no ABS/TC, the service park's 5 minutes), the API and the
 // awards. node --test test/*.test.mjs
 import test from 'node:test';
@@ -99,7 +99,7 @@ test('a session key is a special event of liverallies, its round fixed; listed f
   assert.ok(specialsAt(Date.UTC(2026, 11, 18, 1)).some((x) => x.key === 'wrs001a'));
 });
 
-test('the scoring: 30:00 a stage not finished; best of 1 or 2 starts, the average of 3 or more; points to the top 50', () => {
+test('the scoring: 30:00 a stage not finished; best of 1 or 2 starts, the average of 3 or more; points to the top 100, the power stage to its top 20', () => {
   const st = (ms) => ({ totalMs: ms });
   const fin = (k) => ({ status: 'finished', done: 6, stages: Array.from({ length: 6 }, () => st(k)) });
   assert.equal(startTotal(fin(300000), 6).totalMs, 1800000);
@@ -113,8 +113,10 @@ test('the scoring: 30:00 a stage not finished; best of 1 or 2 starts, the averag
   assert.equal(roundScore([100, 90, 110]), 100);
   assert.equal(roundScore([100]), 100);
   assert.deepEqual(WRS.points.slice(0, 11), [100, 90, 82, 76, 71, 67, 64, 61, 58, 55, 54]);
-  assert.equal(WRS.points.length, 50);
-  assert.equal(WRS.points[49], 15);
+  assert.equal(WRS.points.length, 100);
+  assert.deepEqual([50, 51, 55, 56, 95, 96, 100].map((p) => WRS.points[p - 1]), [15, 10, 10, 9, 2, 1, 1]);
+  assert.ok(WRS.points.every((p, i) => i === 0 || p <= WRS.points[i - 1]));
+  assert.deepEqual([WRS.powerPoints.length, WRS.powerPoints[0], WRS.powerPoints[19]], [20, 20, 1]);
   const row = (steamId, k, status = 'finished') => ({ steamId, name: steamId, status, done: 6, stages: Array.from({ length: 6 }, () => st(k)) });
   const cls = classify([
     { key: 'a', label: 'Fri 12:00 UTC', rows: [row('ann', 300000), row('ben', 290000), row('cat', 280000)] },
