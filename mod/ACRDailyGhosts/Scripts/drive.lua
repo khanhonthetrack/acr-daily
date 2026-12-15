@@ -14,7 +14,7 @@
 -- Never: a car id that isn't the game's (the game crashed loading the stage: 'eligible' says yes to anything), the
 -- event's own WeatherOptions written (crashed once: the game copies the stage's with SelectRallyWeekendSubEvent).
 --
--- setup (from the app, ingamedrive.py): {preset, car, stages = [{track, day, service, weather, start, wet}],
+-- setup (from the app, ingamedrive.py): {preset, car, stages = [{track, day, service, zone, weather, start, wet}],
 --   rules = {respawn, damage, collisions, wear, failures, penalty, hardcore}, opponents, order,
 --   tyres = {<compound row>: count} (optional: the game's own otherwise), livery = <livery name> (optional)}
 -- Answers through tell("drive", "<n> ok" | "<n> error <why>" | "<n> step <what>").
@@ -27,6 +27,8 @@ local function log(fmt, ...) print(TAG .. string.format(fmt, ...) .. "\n") end
 local LIB = "/Script/acr.Default__RaceEventUtilsFunctionLibrary"
 local WAIT_EVENT_S = 6.0          -- the Rally Weekend's race event made, at most this long after SetupRaceEvent
 local WAIT_DIALOG_S = 15.0        -- the game's CONTINUE RALLY WEEKEND question up, at most this long (it loads the rally first)
+-- the game's service parks a stage may have before it (DT_PreRaceZoneConfigurations; a stage's zone from the app)
+local PARKS = {ServiceParkDefault = true, ServiceParkShort = true, ServiceParkLong = true}
 
 local job = nil                   -- {n, setup, tell, step, at, t0}
 local livery, livery_world, livery_at, livery_done = nil, nil, 0, 0   -- (dress(): the livery for the rally's stages)
@@ -113,7 +115,9 @@ steps[3] = function(t)
             error(string.format("stage %d is %s, not %s", k, sub.TrackId:ToString(), st.track))
         end
         sub.Day = st.day
-        sub.PreRaceZoneConfigurationId = FName(st.service and "ServiceParkDefault" or "NoZone")
+        -- (the service park's kind, the app's rallyweekend.ZONES: Default 60 min of repairs, Short 30, Long 90)
+        local park = PARKS[st.zone] and st.zone or "ServiceParkDefault"
+        sub.PreRaceZoneConfigurationId = FName(st.service and park or "NoZone")
         local w = sub.WeatherOptions
         local dyn = type(st.dynamic) == "table" and st.dynamic or nil
         w.Preset.WeatherType = st.weather

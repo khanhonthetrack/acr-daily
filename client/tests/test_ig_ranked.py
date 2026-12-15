@@ -128,6 +128,17 @@ class WrsCard(unittest.TestCase):
         self.assertEqual(photos.art_key('rally2'), 'rally2')
         self.assertTrue(photos.has('series:wrs101a'))
 
+    def test_the_service_parks_under_the_itinerary(self):
+        hourly = {'stages': [{'no': 1}, {'no': 2}, {'no': 3}]}
+        self.assertEqual(liverally.service_note(hourly), 'service park before SS1 only: the damage carries')
+        wrs = {'stages': [{'no': 1}, {'no': 2}, {'no': 3}, {'no': 4, 'zone': 'short'}, {'no': 5},
+                          {'no': 6, 'zone': 'long', 'leg': True, 'power': True}]}
+        note = liverally.service_note(wrs)
+        self.assertIn('short service park before SS4', note)
+        self.assertIn('long service park before SS6', note)
+        self.assertIn('SS6 is the power stage', note)
+        self.assertNotIn('damage carries', note)
+
 
 class WatchLive(unittest.TestCase):
     def sessions(self):

@@ -218,6 +218,11 @@ test('a driver who retired comes back for SS6 (the power stage): the stages miss
     .map((x) => [x.stage_no, x.time_ms]), [[0, 300000], [1, 300000], [2, WRS.dnfMs], [3, WRS.dnfMs], [4, WRS.dnfMs]]);
   const slot = f.db.prepare('SELECT * FROM live_slots WHERE event_id = ? AND steam_id = ? AND stage_no = 5').get(evId, BEN);
   assert.equal(slot.slot_at, now + 5 * MIN);          // (the long service park's break)
+  // (out of an earlier stage's queue, his row still says so: not OUT any more, SS6 next; in game 15 Dec 2026)
+  f.db.prepare("UPDATE live_slots SET out = 'dnf' WHERE event_id = ? AND steam_id = ? AND stage_no = 2").run(evId, BEN);
+  const back = (await call(liveApi, f, `/api/liverallies/wrs001a/${T}`, BEN, now + 1000)).body.me;
+  assert.equal(back.out, null);
+  assert.equal(back.next.no, 5);
   assert.equal((await call(liveApi, f, `/api/liverallies/wrs001a/${T}/rejoin`, BEN, now + MIN, {})).status, 409);   // (once)
 });
 

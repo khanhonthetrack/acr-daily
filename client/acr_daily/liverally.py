@@ -267,6 +267,19 @@ def wrs_round(key):
     return str(key)[:6] if is_wrs(key) else None
 
 
+def service_note(ev):
+    """The line under a session's itinerary on its service parks: an hourly session's park before SS1 only, or a World
+    Rally Series event's short and long parks (the stages' zone) and its power stage."""
+    stages = (ev or {}).get('stages') or []
+    words = {'short': _('short service park before SS%d: 30 min of repairs'),
+             'long': _('long service park before SS%d: 90 min of repairs')}
+    parts = [words[s['zone']] % s['no'] for s in stages if s.get('zone') in words]
+    if not parts:
+        return _('service park before SS1 only: the damage carries')
+    parts += [_('SS%d is the power stage') % s['no'] for s in stages if s.get('power')]
+    return '  ·  '.join(parts)
+
+
 def wrs_shown(info, keys):
     """Of these series keys, the ones RANKED shows: every key, but of a World Rally Series round's six sessions only the
     next one not over (one card a round, not six). keys in the server's order."""

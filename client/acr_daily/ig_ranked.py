@@ -590,7 +590,7 @@ def rally_part(ig, key, v, me, now):
                 s.get('weatherLabel') or s.get('weather') or '', s.get('time') or '')
         out.append(row(*[cell(t, w, fg=WHITE if i == 1 else SOFT) for i, (t, w) in enumerate(zip(vals, widths))],
                        pad=[0, 3, 0, 0]))
-    out.append(txt((ev.get('carClass') or '') + '  ·  ' + _('service park before SS1 only: the damage carries'), 15,
+    out.append(txt((ev.get('carClass') or '') + '  ·  ' + liverally.service_note(ev), 15,
                    'medium', MUTED, pad=[0, 6, 0, 0]))
     st = a._lr_bar_state() if me.get('signedUp') else None
     if st and st['key'] == key:                         # my place in it: as the window's bar says, with its button

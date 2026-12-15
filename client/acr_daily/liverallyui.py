@@ -1288,7 +1288,7 @@ class LiveRallyUI:
                                    s.get('weatherLabel') or s.get('weather') or '', s.get('time') or '')):
                 self._lbl(grid, t, fg=c.WHITE if i == 1 else c.SOFT, bg=c.PANEL, font=(c.FONT, 9)).grid(
                     row=r_, column=i, sticky='w', padx=(0, 24))
-        self._lbl(box, (ev.get('carClass') or '') + '  ·  ' + _('service park before SS1 only: the damage carries'),
+        self._lbl(box, (ev.get('carClass') or '') + '  ·  ' + liverally.service_note(ev),
                   fg=c.MUTED, bg=c.PANEL, font=(c.FONT, 8)).pack(anchor='w', padx=16)
         st = self._lr_bar_state() if me.get('signedUp') else None
         if st and st['key'] == key:                       # my place in it: as the bar says, with its button

@@ -1155,7 +1155,9 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
   const near = next && (next.state === 'turn' || (next.state === 'waiting' && next.ahead <= 3) || next.estAt - now < MIN);
   Object.assign(out, { eventId: ev.id, event: o, entrants: only.length, queues, standings, resultsOut,
     me: { signedIn: !!me, signedUp: only.includes(sid), car: myCar, next: slotOut(next),
-      out: sid ? slotOut(slots.find((x) => x.steam_id === sid && x.out && x.out !== 'retired')) : null,
+      // (out of a stage's queue, unless a stage is still to come: back for the rejoin stage, in game 15 Dec 2026, the
+      // app kept saying OUT after BACK FOR SS6 as the SS4 queue's row still said so)
+      out: sid && !next ? slotOut(slots.find((x) => x.steam_id === sid && x.out && x.out !== 'retired')) : null,
       ...(rejoinOf(ev, mineEntry, now) != null ? { rejoin: rejoinOf(ev, mineEntry, now) + 1 } : {}) },
     pollS: phase !== 'running' || !only.includes(sid) ? LIVE.pollS.signup : near ? LIVE.pollS.turn
       : next ? LIVE.pollS.wait : LIVE.pollS.running });

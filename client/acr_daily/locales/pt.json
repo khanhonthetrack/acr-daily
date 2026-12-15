@@ -3209,5 +3209,8 @@
  "WORLD RALLY SERIES": "WORLD RALLY SERIES",
  "3 days, 6 stages, SS6 the power stage": "3 dias, 6 especiais, a PE6 é a power stage",
  "You retired, but the power stage is still yours: the long service park repairs the car, and the stages you missed count as 30:00 each.": "Você abandonou, mas a power stage ainda é sua: o parque de assistência longo conserta o carro, e as especiais perdidas contam 30:00 cada.",
- "BACK FOR SS%d": "VOLTAR PARA A PE%d"
+ "BACK FOR SS%d": "VOLTAR PARA A PE%d",
+ "short service park before SS%d: 30 min of repairs": "parque de assistência curto antes da PE%d: 30 min de reparações",
+ "long service park before SS%d: 90 min of repairs": "parque de assistência longo antes da PE%d: 90 min de reparações",
+ "SS%d is the power stage": "a PE%d é a Power Stage"
 }
