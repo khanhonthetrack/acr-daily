@@ -35,12 +35,14 @@ link shared on Discord shows its name and banner. An address that isn't a page g
 All documented for organizers at `/developers`.
 
 - **`/api/v1`**: read-only JSON, no key, open to every site (CORS): championships, standings, events with full
-  results, live timing and maps, cups, dailies, time trials, the ranking and drivers. Tables also come as CSV
+  results, live timing and maps, cups, dailies, time trials, the ranking, drivers and custom events. Tables also come as CSV
   (`?format=csv`). It shows exactly what the website shows anyone: a private rally needs its code, a hidden event keeps
   what it hides until it closes, and a hidden championship is read with its view key (`?view=`), which can read but not
   join. `server/src/publicapi.js`.
-- **Embeds**: an event's results, its live timing, or a championship's standings in an `<iframe>`, with theme, accent
-  colour and language options. `server/src/embeds.js`.
+- **Embeds**: an `<iframe>` of an event's results or live timing, a championship's standings, every championship, the
+  world ranking (`?country=it&limit=10`), today's dailies or the week's time trial (`?date=`/`?week=`, `slot=`), a cup's
+  rounds, a driver's card, the custom events to come, or one custom event (its results once it runs). Theme, accent
+  colour, `title=0`, `limit=` and language options. `server/src/embeds.js`.
 - **Webhooks**: a championship's owner or a rally's maker can give their site's address, and each event's results are
   POSTed there as JSON once it closes, signed with HMAC-SHA256. Failed deliveries are retried every 5 minutes for a day.
   `server/src/sitehooks.js`.

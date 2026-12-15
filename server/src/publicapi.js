@@ -25,6 +25,8 @@
 //   GET /api/v1/timetrials/<week>/<slot>                a time trial stage's results                                (csv)
 //   GET /api/v1/ranking[?country=&page=]                the world ranking, 100 a page                               (csv)
 //   GET /api/v1/drivers/<steamId>                       a driver: rating, rank, team, recent results
+//   GET /api/v1/custom                                  the custom events to come, under way and of the last week (public)
+//   GET /api/v1/custom/<id>[?code=]                     one: its settings, its stages, its event (results: /events/<eventId>)
 //
 // Documented for people at /developers (src/developerspage.js); embeds that draw these on another site: src/embeds.js.
 
@@ -35,7 +37,7 @@ const seriesOfHolder = (id) => ([...SERIES, ...SPECIALS].find((s) => s.holder ==
 // how long an answer is kept at the edge, seconds: live timing, an event or a table still changing, one over, lists
 export const TTL = { live: 5, open: 30, closed: 600, list: 120, map: 3600 };
 
-const PAGE = { championship: '/l/', event: '/e/', cup: '/cup/', driver: '/d/', rally: '/e/' };
+const PAGE = { championship: '/l/', event: '/e/', cup: '/cup/', driver: '/d/', rally: '/e/', custom: '/c/' };
 
 /** ms -> "1:02.417" (a time as the timing sheets show it), '' for none. */
 export const fmtMs = (ms) => {
@@ -163,6 +165,20 @@ function eventCsv(e) {
     r.gamePenaltyMs ?? '', r.stewardMs ?? '']);
   return [head, ...rows];
 }
+
+// ------------------------------------------------------------------ custom events
+
+/** A custom event (src/customevents.js listOut) as the API gives it: what anyone sees of it on /c/<id>. */
+const customOut = (c, site) => ({ id: c.id, name: c.name, about: c.about || '', url: site + PAGE.custom + c.id,
+  logo: c.logo ? site + c.logo : null, owner: c.owner ? c.owner.name : null, status: c.phase, starts: c.starts,
+  signupOpens: c.signupOpens ?? null, firstStart: c.firstStart ?? null, closes: c.closes ?? null,
+  rally: c.rally || null, stages: c.stages ?? null, car: c.car || null, carClass: c.carClass || null, carClasses: c.carClasses || null,
+  crew: !!c.crew, private: !c.public, maxDrivers: c.maxDrivers ?? null, signups: c.signups ?? 0,
+  gapS: c.gapS ?? null, breakMin: c.breakMin ?? null, eventId: c.eventId || null, eventUrl: c.eventId ? site + PAGE.event + c.eventId : null,
+  championship: c.championship ? { id: c.championship.id, name: c.championship.name, season: c.championship.season || null,
+    url: site + PAGE.championship + c.championship.id } : null,
+  ...(c.winner !== undefined ? { drivers: c.drivers ?? 0, winner: c.winner ? { steamId: c.winner.steamId, name: c.winner.name,
+    country: c.winner.country || null, totalMs: c.winner.totalMs ?? null } : null } : {}) });
 
 // ------------------------------------------------------------------ the router
 
@@ -322,6 +338,26 @@ async function v1(env, url, p, call, site) {
     return out({ week: m[1], slot: +m[2], drivers: rows.length, results: rows }, TTL.open);
   }
 
+  if (p === '/custom') {
+    const r = await ask(call, '/api/custom');
+    if (!r.ok) return passFail(r);
+    // (an anonymous visitor's list: the public ones only)
+    return out({ upcoming: (r.data.upcoming || []).filter((c) => c.public && !c.cancelled).map((c) => customOut(c, site)),
+      recent: (r.data.recent || []).filter((c) => c.public).map((c) => customOut(c, site)) }, TTL.open);
+  }
+  if ((m = p.match(/^\/custom\/(\d{1,9})$/))) {
+    const r = await ask(call, `/api/custom/${m[1]}${q.get('code') ? `?code=${encodeURIComponent(q.get('code'))}` : ''}`);
+    if (!r.ok) return passFail(r);
+    const c = r.data;
+    // (a private one without its code: that it is there, its name and start, as /c/<id> shows)
+    if (!c.canSee) return out({ id: c.id, name: c.name, url: site + PAGE.custom + c.id, logo: c.logo ? site + c.logo : null,
+      owner: c.owner ? c.owner.name : null, status: c.phase, starts: c.starts, private: true, locked: true }, TTL.open);
+    return out({ ...customOut(c, site), locked: false, cancelled: !!c.cancelled, rules: c.rules || null, hidden: c.hide || null,
+      cars: (c.cars || []).map((x) => x.name),
+      stagesList: (c.stagesList || []).map((s) => ({ no: s.no, day: s.day ?? null, name: s.name, rally: s.rally, lengthM: s.lengthM,
+        weather: s.weather, time: s.time })) }, c.phase === 'over' ? TTL.list : TTL.open);
+  }
+
   if (p === '/ranking') {
     const ps = new URLSearchParams();
     if (q.get('country')) ps.set('country', q.get('country'));
@@ -358,6 +394,8 @@ const INDEX = (site) => ({
     '/api/v1/events/{id}', '/api/v1/events/{id}/live', '/api/v1/events/{id}/map', '/api/v1/cups/{id}', '/api/v1/dailies?date={YYYY-MM-DD}',
     '/api/v1/dailies/{date}/{slot}', '/api/v1/dailies/{date}/{slot}/live', '/api/v1/timetrials?week={Monday}',
     '/api/v1/timetrials/{week}/{slot}', '/api/v1/timetrials/{week}/{slot}/live', '/api/v1/ranking?country={cc}&page={n}',
-    '/api/v1/drivers/{steamId}'].map((e) => site + e),
+    '/api/v1/drivers/{steamId}', '/api/v1/custom', '/api/v1/custom/{id}'].map((e) => site + e),
+  embeds: ['/embed/event/{id}', '/embed/event/{id}/live', '/embed/championship/{id}', '/embed/championships', '/embed/ranking',
+    '/embed/daily', '/embed/timetrial', '/embed/cup/{id}', '/embed/driver/{steamId}', '/embed/custom', '/embed/custom/{id}'].map((e) => site + e),
   broadcast: ['/broadcast/daily/{slot}', '/broadcast/tt/{slot}', '/broadcast/event/{id}'].map((e) => site + e),
 });
