@@ -39,6 +39,8 @@ const ENDPOINTS = [
   ['/api/v1/timetrials/{week}/{slot}/live', N_('Who is on a time trial stage right now.')],
   ['/api/v1/ranking?country={cc}&page={n}', N_('The world ranking, 100 a page.'), true],
   ['/api/v1/drivers/{steamId}', N_('A driver: country, team, rating and world rank.')],
+  ['/api/v1/custom', N_('The custom events to come and under way (the public ones), and the last week\'s with their winners.')],
+  ['/api/v1/custom/{id}', N_('A custom event: its settings and stages. Its results: /api/v1/events/{eventId}, once it runs.')],
 ];
 
 export function developersPage(env) {
@@ -55,10 +57,19 @@ export function developersPage(env) {
     <tr><td>/embed/event/{id}</td><td>${esc(t("An event's results, each class and division to pick."))}</td></tr>
     <tr><td>/embed/event/{id}/live</td><td>${esc(t("Live timing: the stage's map and who is on it."))}</td></tr>
     <tr><td>/embed/championship/{id}</td><td>${t("A championship's standings: drivers, classes, divisions, teams. {0} for one season.", code('?season={id}'))}</td></tr>
+    <tr><td>/embed/championships</td><td>${esc(t('Every championship: members, events, how many are open.'))}</td></tr>
+    <tr><td>/embed/ranking</td><td>${t('The world ranking. {0} for one country, {1} for how many drivers (25 by default, 100 at most).', code('?country=it'), code('limit=10'))}</td></tr>
+    <tr><td>/embed/daily</td><td>${t("Today's dailies, both to pick. {0} for another day, {1} for one stage only.", code('?date=YYYY-MM-DD'), code('slot=1'))}</td></tr>
+    <tr><td>/embed/timetrial</td><td>${t("This week's time trial, both stages to pick. {0} for another week (its Monday), {1} for one stage only.", code('?week=YYYY-MM-DD'), code('slot=1'))}</td></tr>
+    <tr><td>/embed/cup/{id}</td><td>${esc(t("A cup: its winner and every round's matches."))}</td></tr>
+    <tr><td>/embed/driver/{steamId}</td><td>${esc(t("A driver's card: world rank, rating, team."))}</td></tr>
+    <tr><td>/embed/custom</td><td>${esc(t("The custom events to come, and the last week's with their winners."))}</td></tr>
+    <tr><td>/embed/custom/{id}</td><td>${t('A custom event: when, the car, the stages, who signed up; its results once it starts. {0} for a private one.', code('?code=XXXX-XXXX'))}</td></tr>
   </table>
   <p class="note">${t('Options: {0} (dark by default), {1} (a colour, no #), {2} (no heading).', code('theme=light'), code('accent=FF4655'), code('title=0'))}
   ${t("{0} for its language (else the visitor's own).", code('lang=pl'))}</p>
   <pre>${esc(embedSnippet(site, '/embed/championship/{id}?theme=light', 560))}</pre>
+  <pre>${esc(embedSnippet(site, '/embed/ranking?country=it&limit=10', 520))}</pre>
 
   <h2 id="broadcast">${esc(t('For broadcasters'))}</h2>
   <p class="note">${esc(t('TV graphics for your stream, ready made: the standings tower with flags, a LIVE bug, the driver on the stage with their time and how far they are, and between cars the full classification and the stage, in turn. Made for 1920 x 1080; the background stays see-through.'))}</p>
