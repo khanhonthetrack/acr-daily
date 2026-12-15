@@ -74,12 +74,12 @@ export function timeTrialPage(env, opts = {}) {
   function how(t){var h=$('how');h.innerHTML='';var li=function(){var l=el('li');add.apply(null,[l].concat([].slice.call(arguments)));h.appendChild(l)};
     if(t.private){if(t.listed)li(F(${tq("Its stages are in the app's TIME TRIAL tab from version {0}.")},t.minApp||''));
       else li(el('b',null,${tq('Private')}),${tq(': only people with this link see this page, and only the newest app shows its stages.')});
-      li(el('b',null,${tq('As many runs as you like')}),${tq(": after each run go on from the game's results screen (it saves its time), then Rally Weekend › Start Rally again. Only your best time counts; restarts and DNFs are not sent.")});
+      li(el('b',null,${tq('As many runs as you like')}),${tq(": after each run, leave the game's results screen (it saves your time there) and press DRIVE again. Only your best time counts; restarts and DNFs are not sent.")});
       li(el('b',null,${tq('Free')}),${tq(': no entry fee and no prizes. Sign in and drive.')});
       if(t.stages.some(function(s){return s.requires}))li(el('b',null,${tq('Community tracks')}),${tq(": install them from the app's COMMUNITY page (one click), then DRIVE.")});
       fin(t,li);li(${tq('Everyone on a stage shows on its map live, as on the dailies. Not rated.')});return}
     li(el('b',null,${tq('Two stages a week')}),${tq(", new every Monday at 00:00 UTC, each with its car, weather and time of day. DRIVE in the app sets it up in the game as a one-stage Rally Weekend; the game's own stage time + penalty goes on the sheet.")});
-    li(el('b',null,${tq('As many runs as you like')}),${tq(": after each run go on from the game's results screen (it saves its time), then Rally Weekend › Start Rally again. Only your best time counts; restarts and DNFs are not sent.")});
+    li(el('b',null,${tq('As many runs as you like')}),${tq(": after each run, leave the game's results screen (it saves your time there) and press DRIVE again. Only your best time counts; restarts and DNFs are not sent.")});
     var free=t.stages.filter(function(s){return !s.fee}),paid=t.stages.filter(function(s){return s.fee});
     if(free.length&&paid.length)li(el('b',null,P(${tqp('{1} is free', '{1} are free')},free.length,names(free))),${tq(': no entry fee and no prizes. Sign in and drive.')});
     paid.forEach(function(s){li(el('b',null,F(${tq('TT{0} entry')},s.slot)+' '),cr(s.fee),${tq(', paid before your first run on it (DRIVE asks, or Enter here).')})});
