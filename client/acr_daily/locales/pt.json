@@ -3201,5 +3201,16 @@
  "Open now  ·  %s left": "Aberto agora  ·  faltam %s",
  "Make a new link for your calendar? The old one stops working: subscribe again with the new one wherever you used it.": "Criar um novo link para o seu calendário? O antigo deixa de funcionar: assine de novo com o novo onde você o usava.",
  "SUBSCRIBE IN": "ASSINAR EM",
- "Calendar link copied.": "Link do calendário copiado."
+ "Calendar link copied.": "Link do calendário copiado.",
+ "6 stages, service park after SS3": "6 especiais, parque de assistência após a PE3",
+ "Hardcore · no ABS · no TC": "Hardcore · sem ABS · sem TC",
+ "Later this weekend: %s": "Mais tarde neste fim de semana: %s",
+ "PRESEASON": "PRÉ-TEMPORADA",
+ "WORLD RALLY SERIES": "WORLD RALLY SERIES",
+ "3 days, 6 stages, SS6 the power stage": "3 dias, 6 especiais, a PE6 é a power stage",
+ "You retired, but the power stage is still yours: the long service park repairs the car, and the stages you missed count as 30:00 each.": "Você abandonou, mas a power stage ainda é sua: o parque de assistência longo conserta o carro, e as especiais perdidas contam 30:00 cada.",
+ "BACK FOR SS%d": "VOLTAR PARA A PE%d",
+ "short service park before SS%d: 30 min of repairs": "parque de assistência curto antes da PE%d: 30 min de reparações",
+ "long service park before SS%d: 90 min of repairs": "parque de assistência longo antes da PE%d: 90 min de reparações",
+ "SS%d is the power stage": "a PE%d é a Power Stage"
 }

@@ -281,9 +281,12 @@ ${STARS_JS()}
   // sessions not over yet, their times (the reader's own) and registrations together, to RANKED's cards
   var SPP=get('/api/liverallies').then(function(j){var live=((j&&j.specials)||[]).filter(function(y){return y.phase!=='over'}),x=live[0];if(!x)return false;
     var all=live.filter(function(y){return y.name===x.name});var s=$('cupstrip');s.className='cupstrip sp';
-    s.href=all.length>1?'/ranked':'/ranked/'+x.key;s.innerHTML='';var im=el('img');im.src='/series/'+x.key+'.webp';im.alt='';s.appendChild(im);
-    s.appendChild(el('span','tag',${tq('SPECIAL EVENT')}));s.appendChild(el('span','cn',x.name));
-    var d=new Date(x.starts),when=d.toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'})+' '+all.map(function(y){return new Date(y.starts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})}).join(' & ');
+    // (a World Rally Series round: its own page and poster, its weekend; src/wrs.js)
+    var wr=x.wrs||null;
+    s.href=wr?wr.page:all.length>1?'/ranked':'/ranked/'+x.key;s.innerHTML='';var im=el('img');im.src=wr?wr.art:'/series/'+x.key+'.webp';im.alt='';s.appendChild(im);
+    s.appendChild(el('span','tag',wr?'WORLD RALLY SERIES':${tq('SPECIAL EVENT')}));s.appendChild(el('span','cn',wr?wr.name:x.name));
+    var d=new Date(x.starts),when=wr?d.toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'})+' · '+all.slice(0,2).map(function(y){return new Date(y.starts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})}).join(' & ')+(all.length>2?' · +'+(all.length-2):'')
+      :d.toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'})+' '+all.map(function(y){return new Date(y.starts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})}).join(' & ');
     // (compact: the date and the times only, the rest on RANKED; the user, 28 Nov 2026: "Just put the date and times")
     s.appendChild(el('span','cs',when));
     s.appendChild(el('span','go',x.phase==='signup'?${tq('Register ›')}:${tq('Watch it live ›')}));s.hidden=false;return true}).catch(function(){return false});

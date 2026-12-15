@@ -162,6 +162,14 @@ def location_preset(stage_id):
     return None
 LENGTHS = ['Short', 'Medium', 'Long']        # the game's presets for 1, 2 and 3 days (more days: Long)
 SERVICE, NO_ZONE = 'ServiceParkDefault', 'NoZone'
+# the game's other service parks (DT_PreRaceZoneConfigurations: Default 60 min of repair time, Short 30, Long 90; probed
+# 14 Dec 2026, issue #141): a calendar stage's 'zone' ('short' / 'long', the World Rally Series' days 2 and 3)
+ZONES = {'short': 'ServiceParkShort', 'long': 'ServiceParkLong'}
+
+
+def zone_of(st):
+    """The zone written before a calendar stage: its service park's kind, else none."""
+    return (ZONES.get(st.get('zone')) or SERVICE) if st.get('service') else NO_ZONE
 MAX_READ_DAYS = 100                          # a day in a calendar read from the save: 0 .. 99 (any the game may keep)
 MAX_DAYS, MAX_STAGES = 4, 16                # what a league event may hold (the game's menus: 3 days; leagues.legs)
 STATE = saveslot._fstring('ERaceEventSerializableContext::RaceEventState')
@@ -458,7 +466,7 @@ def apply_event(b, stages, car_id, rules=None, tail=False):
     for st in stages:
         blk = _put_block(template, st['weather'], st['start'], st.get('turnsTo'), st.get('seed'))
         calendar += (struct.pack('<i', st['day']) + saveslot._fstring(st['stage']) + blk + blk
-                     + saveslot._fstring(SERVICE if st.get('service') else NO_ZONE))
+                     + saveslot._fstring(zone_of(st)))
     body = (bytes(head[4:]) + saveslot._fstring(preset) + struct.pack('<i', len(stages)) + calendar
             + struct.pack('<i', 0) + bytes(tail))
     out = bytearray(b[:d]) + struct.pack('<i', len(body)) + body + b[w['end']:]
@@ -472,7 +480,7 @@ def apply_event(b, stages, car_id, rules=None, tail=False):
             back['next']['random'] or any(s['drawn'] or (s['dynamic'] != (st.get('turnsTo') in WEATHERS))
                                           for s, st in zip(back['stages'], stages)) or \
             got != [(s['stage'], s['day'], WEATHERS.index(s['weather']), float(s['start']),
-                     SERVICE if s.get('service') else NO_ZONE) for s in stages] or \
+                     zone_of(s)) for s in stages] or \
             saveslot.read_setup(out)['car'][1].decode() != car_id:
         raise SaveError('verification failed')
     return out

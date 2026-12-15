@@ -3146,5 +3146,16 @@
  "Open now  ·  %s left": "正在开放  ·  剩余 %s",
  "Make a new link for your calendar? The old one stops working: subscribe again with the new one wherever you used it.": "为你的日历生成新链接？旧链接将失效：在你用过的所有地方，请用新链接重新订阅。",
  "SUBSCRIBE IN": "订阅到",
- "Calendar link copied.": "日历链接已复制。"
+ "Calendar link copied.": "日历链接已复制。",
+ "6 stages, service park after SS3": "6 个赛段，SS3 后进维修区",
+ "Hardcore · no ABS · no TC": "硬核 · 无 ABS · 无 TC",
+ "Later this weekend: %s": "本周末其他场次：%s",
+ "PRESEASON": "季前赛",
+ "WORLD RALLY SERIES": "WORLD RALLY SERIES",
+ "3 days, 6 stages, SS6 the power stage": "3 天，6 个赛段，SS6 是超级赛段",
+ "You retired, but the power stage is still yours: the long service park repairs the car, and the stages you missed count as 30:00 each.": "你已退赛，但超级赛段还可以跑：长维修区会修好赛车，错过的赛段每个按 30:00 计。",
+ "BACK FOR SS%d": "回来跑 SS%d",
+ "short service park before SS%d: 30 min of repairs": "SS%d 前短维修区：维修 30 分钟",
+ "long service park before SS%d: 90 min of repairs": "SS%d 前长维修区：维修 90 分钟",
+ "SS%d is the power stage": "SS%d 是 Power Stage"
 }

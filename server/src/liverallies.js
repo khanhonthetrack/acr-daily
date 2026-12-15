@@ -56,6 +56,7 @@ import { awardStmt, itemOf } from './shop.js';
 import { notesOf, notesToken } from './copilot.js';
 import { friendlyBars } from './careerhooks.js';
 import { friendlyRoundStmt } from './careersides.js';
+import { loadItineraries, withItinerary, WRS, wrsArt, wrsByHolder, wrsDue, wrsListed, wrsSeries } from './wrs.js';
 
 const MIN = 60000, HOUR = 3600000, WEEK = 7 * 24 * HOUR;
 const MONDAY = Date.UTC(1970, 0, 5);          // (a Monday: the weeks start on Mondays, 00:00 UTC, as the time trial's)
@@ -138,14 +139,17 @@ export const isSpecial = (s) => !!(s && s.special);
 /** A CUSTOM event (src/customevents.js): a special event's kind of session, its settings its maker's. */
 export const isCustom = (s) => !!(s && s.custom);
 const ALL_SERIES = () => [...SERIES, ...SPECIALS];
-export const seriesOf = (key) => ALL_SERIES().find((s) => s.key === key) || null;
+// (a World Rally Series session, src/wrs.js: a special event's kind, made from its key: wrs101a)
+export const seriesOf = (key) => ALL_SERIES().find((s) => s.key === key) || wrsSeries(key) || null;
+/** Is it a World Rally Series session (src/wrs.js)? */
+export const isWrs = (s) => !!(s && s.wrs);
 /** A session's event in /api/me/events (src/leaguesapi.js): its series' key and its hour, for the app. */
 export const liveSessionOf = (ev) => {
   const c = /^cust(\d+)$/.exec(String(ev.league_id || ''));          // (a CUSTOM event's holder: src/customevents.js)
   if (c) return { series: `cu${c[1]}`, sessionStarts: ev.opens, special: true, custom: true };
   const lr = liveRulesOf(ev);                                         // (a championship's live round: its rules say whose)
   if (lr && customKey(lr.series)) return { series: lr.series, sessionStarts: ev.opens, special: true, custom: true, championship: true };
-  const s = ALL_SERIES().find((x) => x.holder === ev.league_id);
+  const s = ALL_SERIES().find((x) => x.holder === ev.league_id) || wrsByHolder(ev.league_id, ev.opens);
   return s ? { series: s.key, sessionStarts: ev.opens, ...(isSpecial(s) ? { special: true } : {}) } : {};
 };
 
@@ -187,7 +191,9 @@ export function customSeries(r) {
 export const classesOf = (s) => (s.carClasses && s.carClasses.length ? s.carClasses
   : s.car ? [(carByName(s.car) || {}).cls].filter(Boolean) : s.carClass ? [s.carClass] : []);
 /** The cars a series may be driven in: its one car, else every car of its classes. */
-export const carsOfSeries = (s) => (s.car ? CARS.filter((c) => c.name === s.car) : CARS.filter((c) => classesOf(s).includes(c.cls)));
+export const carsOfSeries = (s) => (s.car ? CARS.filter((c) => c.name === s.car)
+  : s.cars ? CARS.filter((c) => s.cars.includes(c.name))          // (exact cars: the World Rally Series' two WRCs)
+    : CARS.filter((c) => classesOf(s).includes(c.cls)));
 const pickWords = (s) => `pick a ${classesOf(s).join(' or ')} car`;
 export const customKey = (key) => { const m = /^cu(\d{1,9})$/.exec(String(key || '')); return m ? +m[1] : null; };
 /** The CUSTOM event of a series' key ('cu<id>'), or null. */
@@ -278,11 +284,16 @@ export function timingOf(ev) {
   let r = null;
   try { r = ev && ev.rules ? (typeof ev.rules === 'string' ? JSON.parse(ev.rules) : ev.rules).live : null; } catch { r = null; }
   const n = (v, d) => (Number.isFinite(+v) && +v >= 0 ? Math.round(+v) : d);
+  // (breaks: a longer break before some stages, {stage index: ms}: the World Rally Series' service park before SS4)
+  const breaks = {};
+  if (r && r.breaks && typeof r.breaks === 'object') for (const [k, v] of Object.entries(r.breaks)) if (n(v, null) != null) breaks[+k] = n(v, 0);
   return { turnMs: n(r && r.turnMs, LIVE.turnMs) || LIVE.turnMs, earlyMs: LIVE.earlyMs, gapMs: n(r && r.gapMs, 0),
-    breakMs: n(r && r.breakMs, LIVE.breakMs), firstStartMs: n(r && r.firstStartMs, LIVE.firstStartMs), maxMoves: LIVE.maxMoves };
+    breakMs: n(r && r.breakMs, LIVE.breakMs), breaks, firstStartMs: n(r && r.firstStartMs, LIVE.firstStartMs), maxMoves: LIVE.maxMoves };
 }
-/** The special events listed at `now` (from listFrom to their close). */
-export const specialsAt = (now) => SPECIALS.filter((s) => now >= s.listFrom && now < timesOf(s.starts, s).closes);
+/** The break before stage index `no` (1..: SS<no + 1>): its own (breaks), else the session's. */
+export const breakBefore = (T, no) => (T.breaks && T.breaks[no] != null ? T.breaks[no] : T.breakMs);
+/** The special events listed at `now` (from listFrom to their close), the World Rally Series' sessions among them. */
+export const specialsAt = (now) => [...SPECIALS.filter((s) => now >= s.listFrom && now < timesOf(s.starts, s).closes), ...wrsListed(now)];
 
 /** For the testers only, for now: the app's test builds (a four-part version, User-Agent "ACR-Daily/0.1.5.32 public"),
  *  never a release, the website or anyone else, until LIVE_PUBLIC (wrangler.toml) is "1". The app shows LIVE in its test
@@ -348,6 +359,20 @@ export function drawSession(s, starts, routes, rand = Math.random, car = null) {
       firstStartMs: s.timing.firstStartMs, series: s.key } };
     return c.value;
   }
+  if (s.fixed) {                                       // (a World Rally Series session: its round's stages, nothing drawn)
+    const f = s.fixed;
+    const byId = new Map(cat.rallies.flatMap((r) => (r.stages || []).map((x) => [x.stageId, x.track])));
+    const stages = f.stages.map((x) => ({ track: byId.get(x.id), day: x.day || 1, service: !!x.service, weather: x.weather, time: x.time,
+      ...(x.zone ? { zone: x.zone } : {}), ...(x.leg ? { leg: true } : {}), ...(x.power ? { power: true } : {}) }));
+    if (stages.some((x) => !x.track)) return null;
+    const c = checkEvent({ name: s.name, rally: s.rally.split(' · ')[0], cars: s.cars, byClass: false, rules: f.rules, stages,
+      opens: starts, closes: timesOf(starts, s).closes }, cat, starts);
+    if (c.error) return null;
+    // (rejoin: the stage a driver who retired may start again at (rejoinApi); power: the power stage)
+    c.value.rules = { ...c.value.rules, live: { breakMs: f.breakMs, breaks: f.breaks, series: s.key },
+      ...(f.rejoin != null ? { rejoin: f.rejoin } : {}), ...(f.power != null ? { power: f.power } : {}) };
+    return c.value;
+  }
   const home = rallyOfWeek(s, starts);
   const total = TIMES.reduce((a, x) => a + x.weight, 0);
   let r = rand() * total, tod = TIMES[TIMES.length - 1];
@@ -405,7 +430,13 @@ export async function publish(env, s, starts, now, rand = Math.random) {
       WHERE ls.series = ? AND ls.event_id > 0`).bind(s.sister).first() : null;
     car = drawCar(sis && sis.car, rand);
   }
-  const spec = ups.length ? drawSession(s, starts, await routesRows(env), rand, car) : null;
+  // (a World Rally Series session: its round's stages, from the itineraries kept off the repository: src/wrs.js)
+  let drawn = s;
+  if (isWrs(s) && !s.fixed && ups.length) {
+    drawn = withItinerary(s, await loadItineraries(env, now));
+    if (!drawn) console.error('wrs: no itinerary for', s.key, '(table wrs_itineraries)');
+  }
+  const spec = ups.length && drawn ? drawSession(drawn, starts, await routesRows(env), rand, car) : null;
   if (!spec) {
     await done(0);
     return 0;
@@ -417,13 +448,15 @@ export async function publish(env, s, starts, now, rand = Math.random) {
   await env.DB.batch([
     ...(s.champ ? [] : [holderStmt(env, s, now)]),     // (a championship's live round: in the championship itself)
     ...only.map((sid) => holderMemberStmt(env, s.holder, sid, now)),
+    // (exact cars in one table: the World Rally Series' two WRCs, cars + one_table)
     env.DB.prepare(`INSERT INTO league_events (league_id, season_id, name, rally, car, car_class, rules, stages, opens, closes,
-        created, only_ids, hide, car_classes)
-      SELECT ?1, ?13, ?3, ?4, ?5, ?6, ?7, ?8, ?2, ?9, ?10, ?11, NULL, ?12
+        created, only_ids, hide, car_classes, cars, one_table)
+      SELECT ?1, ?13, ?3, ?4, ?5, ?6, ?7, ?8, ?2, ?9, ?10, ?11, NULL, ?12, ?14, ?15
       WHERE NOT EXISTS (SELECT 1 FROM league_events WHERE league_id = ?1 AND opens = ?2 AND only_ids IS NOT NULL)`)
       .bind(s.holder, starts, text(spec.name, 60), spec.rally, spec.car, spec.car_class, JSON.stringify(spec.rules),
         JSON.stringify(spec.stages), timesOf(starts, s).closes, now, JSON.stringify(only),
-        spec.car_classes ? JSON.stringify(spec.car_classes) : null, s.champ ? s.champ.seasonId : null),
+        spec.car_classes ? JSON.stringify(spec.car_classes) : null, s.champ ? s.champ.seasonId : null,
+        spec.cars ? JSON.stringify(spec.cars) : null, spec.one_table ? 1 : 0),
     env.DB.prepare(`INSERT OR IGNORE INTO live_slots (event_id, stage_no, steam_id, slot_at, created)
       SELECT ${evId}, 0, j.value, ?3, ?4 FROM json_each(?5) j ORDER BY j.key`)     // (in the start list's order: the turns')
       .bind(s.holder, starts, starts + LIVE.firstStartMs, now, JSON.stringify(only)),
@@ -659,6 +692,46 @@ export async function outRun(env, s, starts, ev, steamId, no, reason, now) {
   return { status: 'dnf', reason: why };
 }
 
+/** The stage (index) my retired entry may come back for now (rejoin), or null. */
+export function rejoinOf(ev, e, now) {
+  let rules = null;
+  try { rules = JSON.parse(ev.rules || '{}'); } catch { rules = null; }
+  const at = rules && Number.isInteger(rules.rejoin) ? rules.rejoin : null;
+  if (at == null || !e || now >= ev.closes || e.status !== 'dnf' || e.dsq || e.done >= at) return null;
+  return !(e.done > 0) && /^did not start/.test(e.reason || '') ? null : at;
+}
+
+/** A driver who retired comes back for the event's rejoin stage (rules.rejoin: the World Rally Series' SS6, the power
+ *  stage, after the long service park; the user, 15 Dec 2026: "Whoever retires can still take part in the ss 6 ... and
+ *  can repair the car"). Their entry runs again from that stage: each stage they did not finish before it gets a time of
+ *  WRS.dnfMs (so the session's own standings count it as the series does), and they join its queue after the service
+ *  park's break. Once: a driver who retires again stays out. Not for a DSQ, nor one who never started. -> {ok} or {error,
+ *  status}. */
+export async function rejoin(env, ev, steamId, now) {
+  const rules = JSON.parse(ev.rules || '{}') || {};
+  const at = Number.isInteger(rules.rejoin) ? rules.rejoin : null;
+  if (at == null) return { error: 'this event has no rejoin', status: 404 };
+  if (now >= ev.closes) return { error: 'the session is over', status: 410 };
+  const e = await env.DB.prepare('SELECT * FROM league_entries WHERE event_id = ? AND steam_id = ?').bind(ev.id, steamId).first();
+  if (!e) return { error: 'not started', status: 409 };
+  if (e.dsq || e.status === 'dsq') return { error: 'disqualified', status: 403 };
+  if (e.status !== 'dnf') return { error: `this entry is ${e.status}`, status: 409 };
+  if (!(e.done > 0) && /^did not start/.test(e.reason || '')) return { error: 'you never started this rally', status: 409 };
+  if (e.done >= at) return { error: `already past SS${at + 1}`, status: 409 };
+  const missed = Array.from({ length: at - e.done }, (_, k) => e.done + k);
+  await env.DB.batch([
+    ...missed.map((no) => env.DB.prepare(`INSERT OR IGNORE INTO league_stage_times (event_id, steam_id, stage_no, time_ms, penalty_ms, created)
+      VALUES (?, ?, ?, ?, 0, ?)`).bind(ev.id, steamId, no, WRS.dnfMs, now)),
+    env.DB.prepare(`UPDATE league_entries SET status = 'running', done = ?, on_stage = NULL, stage_at = NULL,
+        reason = ?, total_ms = (SELECT COALESCE(SUM(time_ms + penalty_ms), 0) FROM league_stage_times WHERE event_id = ? AND steam_id = ?),
+        updated = ? WHERE event_id = ? AND steam_id = ? AND status = 'dnf'`)
+      .bind(at, text(`back for SS${at + 1} after: ${e.reason || 'retired'}`, 120), ev.id, steamId, now, ev.id, steamId),
+    env.DB.prepare(`INSERT OR IGNORE INTO live_slots (event_id, stage_no, steam_id, slot_at, created) VALUES (?, ?, ?, ?, ?)`)
+      .bind(ev.id, at, steamId, now + breakBefore(timingOf(ev), at), now),
+  ]);
+  return { ok: true };
+}
+
 /** A driver who registered and never started is a DNF (the user, 26 Nov 2026: "if someone signed up but didn't drive at
  *  all, should also be DNF"): the entry made, with no stage, once the session is closed, or sooner when they missed
  *  their turn too often (out: did not start; a start already on its way when that happened is given two minutes).
@@ -700,7 +773,7 @@ export async function queueFor(env, ev, steamId, no, finishedAt, now) {
   if (!(entry.done >= no || entry.on_stage === no - 1)) return { error: `SS${no} not driven yet`, status: 409 };
   const fin = Number.isFinite(+finishedAt) ? Math.max(now - 2 * MIN, Math.min(now, Math.round(+finishedAt))) : now;
   await env.DB.prepare(`INSERT OR IGNORE INTO live_slots (event_id, stage_no, steam_id, slot_at, created) VALUES (?, ?, ?, ?, ?)`)
-    .bind(ev.id, no, steamId, fin + timingOf(ev).breakMs, now).run();
+    .bind(ev.id, no, steamId, fin + breakBefore(timingOf(ev), no), now).run();
   return env.DB.prepare('SELECT * FROM live_slots WHERE event_id = ? AND stage_no = ? AND steam_id = ?').bind(ev.id, no, steamId).first();
 }
 
@@ -714,7 +787,12 @@ const seriesOut = (s, now) => ({ key: s.key, name: s.name, about: s.about, carCl
   ...(isSpecial(s) ? { special: true, starts: s.starts, stages: s.stages, prize: s.prize || 0, free: true,
     ...(s.slot ? { slot: s.slot } : {}), ...(s.mystery ? { mystery: true } : {}), ...(s.award ? { award: awardOut(s.award) } : {}) } : {}),
   ...(isCustom(s) ? { custom: true, id: s.id, crew: s.crew, maxDrivers: s.maxDrivers, public: s.public, logo: customLogoUrl(s),
-    owner: s.owner, cancelled: s.cancelled, free: true } : {}) });
+    owner: s.owner, cancelled: s.cancelled, free: true } : {}),
+  // (a World Rally Series session: its round, and the art the app and the pages show for every session of the series)
+  ...(isWrs(s) ? { wrs: { ...s.wrs, page: `/wrs/${s.wrs.id}`, art: `${wrsArt()}/${s.wrs.id}.jpg`, rules: WRS_RULES }, logoKey: 'wrs' } : {}) });
+/** The World Rally Series' rules as the app and the pages say them. */
+const WRS_RULES = { hardcore: true, assists: 'off', breakS: WRS.breakMs / 1000, serviceS: WRS.serviceMs / 1000,
+  serviceAfter: WRS.serviceAfter, dnfMin: WRS.dnfMs / MIN, bestOf: WRS.bestOf, countRounds: WRS.countRounds };
 /** An award as the pages show it: {id, name, badge}. */
 const awardOut = (id) => { const it = itemOf(id); return it ? { id, name: it.name, badge: it.badge || null } : { id, name: id, badge: null }; };
 
@@ -796,7 +874,7 @@ async function overview(env, me, now, rand) {
     }
   }
   const evIds = [...pub.values()].map((r) => r.event_id).filter(Boolean);
-  const mine = sid && evIds.length ? new Map((await env.DB.prepare(`SELECT event_id, status, done FROM league_entries WHERE steam_id = ?
+  const mine = sid && evIds.length ? new Map((await env.DB.prepare(`SELECT event_id, status, done, reason, dsq FROM league_entries WHERE steam_id = ?
     AND event_id IN (SELECT value FROM json_each(?))`).bind(sid, JSON.stringify(evIds)).all()).results.map((e) => [e.event_id, e])) : new Map();
   // a session under way whose drivers are all done (finished, DNF, DSQ, or out before their first start: the session's
   // own resultsOut) is over, not under way to its close 1:45 after the hour: its results go to RESULTS at once (the
@@ -806,7 +884,10 @@ async function overview(env, me, now, rand) {
     const { results: left } = await env.DB.prepare(`SELECT e.id, json_array_length(e.only_ids) AS n,
         (SELECT COUNT(*) FROM json_each(e.only_ids) j
           WHERE NOT EXISTS (SELECT 1 FROM league_entries le WHERE le.event_id = e.id AND le.steam_id = j.value
-                              AND le.status IN ('finished', 'dnf', 'dsq'))
+                              AND le.status IN ('finished', 'dnf', 'dsq')
+                              -- (a retired driver who may still come back for the rejoin stage: not done yet)
+                              AND NOT (le.status = 'dnf' AND le.dsq IS NULL AND json_extract(e.rules, '$.rejoin') IS NOT NULL
+                                AND le.done < json_extract(e.rules, '$.rejoin') AND NOT (le.done = 0 AND le.reason LIKE 'did not start%')))
             AND NOT EXISTS (SELECT 1 FROM live_slots ls WHERE ls.event_id = e.id AND ls.steam_id = j.value
                               AND ls.stage_no = 0 AND ls.out IS NOT NULL)) AS left_n
       FROM league_events e WHERE e.id IN (SELECT value FROM json_each(?))`).bind(JSON.stringify(evIds)).all();
@@ -822,7 +903,10 @@ async function overview(env, me, now, rand) {
     const e = p && p.event_id ? mine.get(p.event_id) : null;
     return { series: s.key, starts, ...timesOf(starts, s), phase, rally: rallyOfWeek(s, starts), signups: c.n || 0,
       signedUp: !!c.mine, car: c.car || null, eventId: (p && p.event_id) || null,
-      entry: e ? { status: e.status, done: e.done } : null, ...(isSpecial(s) ? { special: true } : {}) };
+      entry: e ? { status: e.status, done: e.done,
+        // (retired, may come back for the World Rally Series' SS6: the app keeps following the session, rejoin)
+        ...(isWrs(s) && e.status === 'dnf' && !e.dsq && e.done < WRS.rejoin && !(!(e.done > 0) && /^did not start/.test(e.reason || '')) && now < timesOf(starts, s).closes
+          ? { rejoin: WRS.rejoin + 1 } : {}) } : null, ...(isSpecial(s) ? { special: true } : {}) };
   }).filter((x) => x.phase !== 'empty');
   // the special events: their own card on RANKED (and the website's), from their listing to their results; a prize
   // paid once the results are out (their drivers all done, or the session over)
@@ -831,7 +915,7 @@ async function overview(env, me, now, rand) {
     const e = p && p.event_id ? mine.get(p.event_id) : null;
     return specialOut(s, now, c, p, e ? { status: e.status, done: e.done } : null, doneEarly);
   });
-  for (const s of SPECIALS) {
+  for (const s of [...SPECIALS, ...wrsDue(now)]) {
     const closes = timesOf(s.starts, s).closes;
     if (!(s.prize || s.award) || now < s.starts || now >= closes + 24 * HOUR) continue;
     const p = pub.get(key(s.key, s.starts)) || (now >= closes ? await sessionRow(env, s.key, s.starts) : null);
@@ -982,7 +1066,9 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
   const sid = me ? me.steam_id : null;
   const phase = phaseOf(starts, now, s);
   const out = { now, series: seriesOut(s, starts), starts, ...t, phase, rally: rallyOfWeek(s, starts),
-    live: isCustom(s) ? customRules(s) : isSpecial(s) ? { ...LIVE_RULES, stages: s.stages || LIVE.stages } : LIVE_RULES,
+    live: isCustom(s) ? customRules(s) : isWrs(s) ? { ...LIVE_RULES, stages: s.stages, breakS: WRS.breakMs / 1000,
+      serviceS: WRS.serviceMs / 1000, serviceAfter: WRS.serviceAfter }
+      : isSpecial(s) ? { ...LIVE_RULES, stages: s.stages || LIVE.stages } : LIVE_RULES,
     ...(isSpecial(s) ? { special: true } : {}), ...(isCustom(s) ? { custom: customOut(s, sid) } : {}) };
   // (a CUSTOM crew event: every sign-up, the co-drivers too, and who rides with whom; my part in it, out.crew)
   const { results: everyone } = await env.DB.prepare(`SELECT u.steam_id, u.car, u.at, u.role, u.partner, u.paired, u.signal, u.notes_token,
@@ -1061,13 +1147,18 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
   const next = sid ? slots.find((x) => x.steam_id === sid && ['turn', 'waiting', 'break'].includes(x.state)) || null : null;
   const myCar = sid ? (who.get(sid) || {}).car || (mineEntry && mineEntry.car) || null : null;
   // the results are out once every driver is done (finished, DNF, DSQ, or out before starting) or the session is over
-  const doneOf = (id) => ['finished', 'dnf', 'dsq'].includes((byDriver.get(id) || {}).status) ||
+  // (a retired driver who may come back for the rejoin stage is not done yet: rejoinOf)
+  const rejoinable = (id) => { const r = byDriver.get(id); return !!r && r.status === 'dnf' && rejoinOf(ev, { status: 'dnf', done: r.done || 0, reason: r.reason, dsq: null }, now) != null; };
+  const doneOf = (id) => (['finished', 'dnf', 'dsq'].includes((byDriver.get(id) || {}).status) && !rejoinable(id)) ||
     slots.some((x) => x.steam_id === id && x.stage_no === 0 && x.out);
   const resultsOut = phase === 'over' || (only.length > 0 && only.every(doneOf));
   const near = next && (next.state === 'turn' || (next.state === 'waiting' && next.ahead <= 3) || next.estAt - now < MIN);
   Object.assign(out, { eventId: ev.id, event: o, entrants: only.length, queues, standings, resultsOut,
     me: { signedIn: !!me, signedUp: only.includes(sid), car: myCar, next: slotOut(next),
-      out: sid ? slotOut(slots.find((x) => x.steam_id === sid && x.out && x.out !== 'retired')) : null },
+      // (out of a stage's queue, unless a stage is still to come: back for the rejoin stage, in game 15 Dec 2026, the
+      // app kept saying OUT after BACK FOR SS6 as the SS4 queue's row still said so)
+      out: sid && !next ? slotOut(slots.find((x) => x.steam_id === sid && x.out && x.out !== 'retired')) : null,
+      ...(rejoinOf(ev, mineEntry, now) != null ? { rejoin: rejoinOf(ev, mineEntry, now) + 1 } : {}) },
     pollS: phase !== 'running' || !only.includes(sid) ? LIVE.pollS.signup : near ? LIVE.pollS.turn
       : next ? LIVE.pollS.wait : LIVE.pollS.running });
   if (phase === 'over' || resultsOut) out.pollS = LIVE.pollS.idle;
@@ -1333,10 +1424,15 @@ export async function liveApi(req, env, path, me, now = Date.now(), rand = Math.
         .bind(s.key, starts, me.steam_id)]);
     return json(await sessionView(env, s, starts, me, now, rand));
   }
-  if (action === 'queue' || action === 'dnf') {
+  if (action === 'queue' || action === 'dnf' || action === 'rejoin') {
     const row = await sessionRow(env, s.key, starts);
     const ev = row && row.event_id ? await env.DB.prepare('SELECT * FROM league_events WHERE id = ?').bind(row.event_id).first() : null;
     if (!ev || !JSON.parse(ev.only_ids || '[]').includes(me.steam_id)) return err('not in this session', 403);
+    if (action === 'rejoin') {                         // (back for the power stage after retiring: rejoin)
+      const r = await rejoin(env, ev, me.steam_id, now);
+      if (r.error) return err(r.error, r.status);
+      return json(await sessionView(env, s, starts, me, now, rand));
+    }
     if (action === 'dnf') {
       const no = Math.round(+b.no);
       if (!(no >= 0 && no < JSON.parse(ev.stages).length)) return err('which stage?');

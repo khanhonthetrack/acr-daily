@@ -263,6 +263,10 @@ class Calendars(unittest.TestCase):
         self.assertEqual((w['intensity'], w['penalty'], w['respawn'], w['damage'], w['opponents'], w['order']),
                          (2, 2, 0, 1, 1, 1))
         self.assertEqual(new[w['tail']:w['tail'] + 4], struct.pack('<i', 1))      # an edited calendar
+        # the game's other service parks: Short (30 min of repair time) and Long (90), the World Rally Series' days 2 and 3
+        kinds = [dict(s, zone=z) for s, z in zip(EVENT, (None, None, 'short', 'long'))]
+        zw = rw.read_weekend(rw.apply_event(fake_save(THREE_DAYS), kinds, 'SkodaFabiaRSRally2'))
+        self.assertEqual([s['zone'] for s in zw['stages']], ['ServiceParkDefault', 'NoZone', 'ServiceParkShort', 'ServiceParkLong'])
         self.assertEqual(saveslot.read_setup(new)['car'][1], b'SkodaFabiaRSRally2')
         # the daily's one-stage weekend is the same writer with one stage
         one = rw.read_weekend(rw.apply_weekend(fake_save(THREE_DAYS), 'AlsaceS4SaverneShort1Forward',

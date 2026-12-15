@@ -31,6 +31,7 @@ import { LOOK_COLS, lookJoin, lookOfRow } from './shop.js';
 import { twitchOfDriverStmt, twitchOut, twitchReady } from './twitchsubs.js';
 import { tmPlain, tmStyled } from './tmtext.js';
 import { driverRanked, driverRankedStmt } from './liverallies.js';
+import { driverWrs, driverWrsStmt } from './wrsapi.js';
 import { holdingsOf, licenceFrom } from './licences.js';
 
 export const NAME = { min: 3, max: 20, everyDays: 7 };
@@ -375,7 +376,7 @@ async function driverPage(env, sid, me, json, err, lite = false) {
       team: p.team_id ? { id: p.team_id, name: p.team_name, tag: p.look_tag, color: p.look_tag_color, tagFmt: p.look_tag_fmt || null } : null,
       rating: rankOut(rk.results[0]), ratingOn: !!env.RATING_FROM, lite: true });
   }
-  const [pl, rk, hist, agg, recent, distance, cars, tracks, leagues, cups, duels, ach, rankedRows, tw, lcRows] = await env.DB.batch([
+  const [pl, rk, hist, agg, recent, distance, cars, tracks, leagues, cups, duels, ach, rankedRows, tw, lcRows, wrsRows] = await env.DB.batch([
     q(`SELECT p.*, ${LOOK_COLS}, lkt.id AS team_id, lkt.name AS team_name, lkt.name_fmt AS team_name_fmt, lkt.captain AS team_captain
        FROM players p ${lookJoin('p.steam_id')} WHERE p.steam_id = ?`, sid),
     q(RANK_SQL, sid),
@@ -399,6 +400,7 @@ async function driverPage(env, sid, me, json, err, lite = false) {
     driverRankedStmt(env, sid),                      // (their ranked rallies: src/liverallies.js)
     twitchOfDriverStmt(env, sid),                    // their linked Twitch (src/twitchsubs.js)
     q('SELECT test, total_ms, at FROM lc_runs WHERE steam_id = ?', sid),   // their licences' tests (src/licences.js)
+    driverWrsStmt(env, sid),                         // their World Rally Series trophies (src/wrsapi.js)
   ]);
   // how rare each achievement is (of the drivers who have signed in): counted once an hour, not for every page
   const rarity = await cached(env, 'ach-rarity', 3600000, async () => {
@@ -445,6 +447,7 @@ async function driverPage(env, sid, me, json, err, lite = false) {
       .sort((a, b) => (a.closes || Infinity) - (b.closes || Infinity)),   // (the soonest to close first: what to drive first)
     cups: cups.results.map((c) => ({ id: c.id, name: c.name, status: c.status, place: c.place, drivers: c.drivers, starts: c.starts })),
     ranked,
+    wrs: driverWrs(wrsRows ? wrsRows.results : []),
     me: mine ? { customName: p.custom_name || null, steamName: p.steam_name || p.name, steamAvatar: p.steam_avatar || null,
       ownAvatar: !!p.avatar_set, nameSet: p.name_set || null, countrySet: !!p.country_set,
       nextNameChange: p.name_set ? p.name_set + NAME.everyDays * 86400000 : null } : null,

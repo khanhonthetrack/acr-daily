@@ -113,7 +113,9 @@ def legs(ev, split=None):
         out = []
         for a, b in [(days[i][0], days[min(i + LEG_DAYS, len(days)) - 1][1]) for i in range(0, len(days), LEG_DAYS)]:
             for k in range(a + 1, b):              # (a rally in several places: a Rally Weekend for each, in order)
-                if location(ev, k) != location(ev, k - 1):
+                # (a stage set up as a rally of its own, 'leg': the World Rally Series' SS6, where a driver who retired
+                # comes back with a repaired car, server src/wrs.js)
+                if location(ev, k) != location(ev, k - 1) or ev['stages'][k].get('leg'):
                     out.append((a, k))
                     a = k
             out.append((a, b))
@@ -177,6 +179,8 @@ def calendar(ev, leg=0, split=None, start=None):
     for k, s in enumerate(ev['stages'][a:b], start=a):
         c = {'stage': s['stageId'], 'weather': s['weatherGame'], 'start': s['startSeconds'], 'day': s['day'] - first,
              'service': bool(s['service']) or k == lead}
+        if c['service'] and s.get('zone') in rallyweekend.ZONES:   # (the service park's kind: the game's Short / Long)
+            c['zone'] = s['zone']
         # (dynamic weather: what it turns to and the server's seed, the same for every driver: ingamedrive.setup_of)
         if s.get('turnsToGame') in rallyweekend.WEATHERS and isinstance(s.get('weatherSeed'), int):
             c.update(turnsTo=s['turnsToGame'], seed=s['weatherSeed'], lengthM=s.get('lengthM') or 0)
@@ -450,7 +454,8 @@ def changed_in_game(w, ev):
             out.append(N_('weather'))
         if any(abs(s['start'] - c['start']) > 60 for s, c in zip(have, cal)):
             out.append(N_('start times'))
-        if any((s['zone'] == rallyweekend.SERVICE) != bool(c['service']) for s, c in zip(have, cal)):
+        # (the kind the app wrote: Default, or the World Rally Series' Short / Long; none)
+        if any(s['zone'] != rallyweekend.zone_of(c) for s, c in zip(have, cal)):
             out.append(N_('service parks'))
         # what the app writes for every stage besides (rallyweekend._put_block), as ACRK checks "track conditions": the
         # game leaves them as written through a run (a daily's save after its stage, report #175: all as written)

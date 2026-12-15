@@ -3146,5 +3146,16 @@
  "Open now  ·  %s left": "開催中  ·  残り %s",
  "Make a new link for your calendar? The old one stops working: subscribe again with the new one wherever you used it.": "カレンダーの新しいリンクを作成しますか？古いリンクは使えなくなります。使っていた場所では、新しいリンクで登録し直してください。",
  "SUBSCRIBE IN": "登録先",
- "Calendar link copied.": "カレンダーのリンクをコピーしました。"
+ "Calendar link copied.": "カレンダーのリンクをコピーしました。",
+ "6 stages, service park after SS3": "6ステージ、SS3の後にサービスパーク",
+ "Hardcore · no ABS · no TC": "ハードコア · ABSなし · TCなし",
+ "Later this weekend: %s": "今週末の他のセッション：%s",
+ "PRESEASON": "プレシーズン",
+ "WORLD RALLY SERIES": "WORLD RALLY SERIES",
+ "3 days, 6 stages, SS6 the power stage": "3日間、6ステージ、SS6はパワーステージ",
+ "You retired, but the power stage is still yours: the long service park repairs the car, and the stages you missed count as 30:00 each.": "リタイアしましたが、パワーステージはまだ走れます：長いサービスパークで車を直せます。走らなかったステージは各30:00です。",
+ "BACK FOR SS%d": "SS%dに復帰",
+ "short service park before SS%d: 30 min of repairs": "SS%dの前に短いサービスパーク：修理30分",
+ "long service park before SS%d: 90 min of repairs": "SS%dの前に長いサービスパーク：修理90分",
+ "SS%d is the power stage": "SS%dはパワーステージ"
 }

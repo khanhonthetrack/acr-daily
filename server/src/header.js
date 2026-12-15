@@ -47,6 +47,8 @@ ${group('comp', t('Competitions'), C.leagues, [
     item('cups', '/cups', t('Cups'), t('Knockouts of 1V1s'), C.cups),
     // RANKED: a page of its own, as the game's (the user, 24 Nov 2026: "a page called RANKED (instead of listing
     // ranked results)"; src/rankedpage.js)
+    // WORLD RALLY SERIES: the season championship of the World Rally Cars (the user, 15 Dec 2026; src/wrspage.js)
+    item('wrs', '/wrs', "World Rally Series '27", t('The season championship: one event a weekend'), '#FF5B1F'),
     item('ranked', '/ranked', t('Ranked'), t('Official rallies every hour: the next sessions'), C.ranking),
     // CUSTOM: the players' own sessions, made here, driven as ranked (the user, 4 Dec 2026; src/customevents.js)
     item('custom', '/custom', t('Custom events'), t('Your own multi-stage event: stages, timing, crews'), C.ranking),
@@ -114,7 +116,7 @@ var headerMe=(function(){var h=document.querySelector('header.site'),LP=h&&h.que
     // the part this page is in, from its address (a page can say otherwise: navOn)
     var p=location.pathname;
     navOn(p==='/'||/^\\/stage\\//.test(p)?'daily':/^\\/tt$/.test(p)?'tt':/^\\/(leagues|rallies|l\\/|e\\/|join\\/)/.test(p)?'leagues':
-      /^\\/1v1/.test(p)?'1v1':/^\\/cups?(\\/|$)/.test(p)?'cups':/^\\/ranked/.test(p)?'ranked':/^\\/licences/.test(p)?'licences':/^\\/liveries/.test(p)?'liveries':/^\\/(ranking|d\\/)/.test(p)?'ranking':
+      /^\\/1v1/.test(p)?'1v1':/^\\/cups?(\\/|$)/.test(p)?'cups':/^\\/wrs/.test(p)?'wrs':/^\\/ranked/.test(p)?'ranked':/^\\/licences/.test(p)?'licences':/^\\/liveries/.test(p)?'liveries':/^\\/(ranking|d\\/)/.test(p)?'ranking':
       /^\\/(teams|t\\/)/.test(p)?'teams':/^\\/inbox/.test(p)?'inbox':/^\\/remixer/.test(p)?'remixer':/^\\/donate/.test(p)?'donate':/^\\/guide/.test(p)?'guide':'')}
   // me: /api/me's answer (signed out: null or {signedIn: false})
   return function(me){var a=document.getElementById('acct');if(!h||!a)return;var inn=!!(me&&me.signedIn);
