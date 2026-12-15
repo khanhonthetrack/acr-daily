@@ -81,9 +81,9 @@ a{color:inherit}
 .cupstrip.sp img{display:block;height:76px;width:auto;aspect-ratio:480/270;object-fit:cover}
 .cupstrip.nat{border-left-color:#FFD60A;padding:0 14px 0 0;overflow:hidden}.cupstrip.nat .tag{background:#FFD60A;color:#1A1400}.cupstrip.nat .go{color:#FFD60A}
 .cupstrip.nat img.bn{display:block;height:76px;width:auto;aspect-ratio:3/1;object-fit:cover}
-.cupstrip.nat{flex-wrap:nowrap}.cupstrip .nt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;flex:1;min-width:0;padding:10px 0}
+.cupstrip.nat,.cupstrip.sp{flex-wrap:nowrap}.cupstrip .nt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;flex:1;min-width:0;padding:10px 0}
 .cupstrip .cfl{display:inline-flex;gap:3px;align-items:center}.cupstrip .cfl img{width:20px;height:14px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
-@media (max-width:640px){.cupstrip.nat img.bn{height:56px}}
+@media (max-width:640px){.cupstrip.nat img.bn{height:56px}.cupstrip.sp img{height:64px}}
 .cupstrip.tw{border-left-color:#9146FF;margin-top:10px}.cupstrip.tw .tag{background:#9146FF;color:#fff;display:inline-flex;align-items:center;gap:6px}
 .cupstrip.tw .tag i{width:7px;height:7px;border-radius:50%;background:#fff;animation:twb 1.4s infinite}.cupstrip.tw .go{color:#BF94FF}
 @keyframes twb{50%{opacity:.25}}
@@ -303,17 +303,21 @@ ${STARS_JS()}
   // the special event bar for skoda on main website, it already finished"; its results stay in RANKED)
   // An event run in several sessions (the Secret Santa Event: 12:00 and 20:00 UTC, the user 28 Nov 2026) is one strip: its
   // sessions not over yet, their times (the reader's own) and registrations together, to RANKED's cards
-  var SPP=get('/api/liverallies').then(function(j){var live=((j&&j.specials)||[]).filter(function(y){return y.phase!=='over'&&!(y.wrs&&y.wrs.itineraryAt)}),x=live[0];if(!x)return false;   // (a World Rally Series round: from its Friday)
+  var SPP=get('/api/liverallies').then(function(j){var live=((j&&j.specials)||[]).filter(function(y){return y.phase!=='over'&&!(y.wrs&&y.wrs.counts&&y.wrs.itineraryAt)}),x=live[0];if(!x)return false;   // (a World Rally Series season's round: from its Friday)
     var all=live.filter(function(y){return y.name===x.name});var s=$('cupstrip');s.className='cupstrip sp';
-    // (a World Rally Series round: its own page and poster, its weekend; src/wrs.js)
-    var wr=x.wrs||null;
-    s.href=wr?wr.page:all.length>1?'/ranked':'/ranked/'+x.key;s.innerHTML='';var im=el('img');im.src=wr?wr.art:'/series/'+x.key+'.webp';im.alt='';s.appendChild(im);
-    s.appendChild(el('span','tag',wr?'WORLD RALLY SERIES':${tq('SPECIAL EVENT')}));s.appendChild(el('span','cn',wr?wr.name:x.name));
-    var d=new Date(x.starts),when=wr?d.toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'})+' · '+all.slice(0,2).map(function(y){return new Date(y.starts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})}).join(' & ')+(all.length>2?' · +'+(all.length-2):'')
+    // (a World Rally Series round: its own page and poster, its weekend; src/wrs.js. A preseason one: all its week, to the
+    // series' page; the user, 15 Dec 2026: "put the strip advertising WRS preseason and linking to the subpage")
+    var wr=x.wrs||null,pre=wr&&!wr.counts;
+    s.href=pre?'/wrs':wr?wr.page:all.length>1?'/ranked':'/ranked/'+x.key;s.innerHTML='';var im=el('img');im.src=wr?wr.art:'/series/'+x.key+'.webp';im.alt='';s.appendChild(im);
+    var bx=el('span','nt');s.appendChild(bx);          // (the words beside the picture, in a box of their own: they wrap there on a phone)
+    bx.appendChild(el('span','tag',wr?'WORLD RALLY SERIES':${tq('SPECIAL EVENT')}));bx.appendChild(el('span','cn',pre?${tq('Preseason')}+' · '+wr.name:wr?wr.name:x.name));
+    // (a World Rally Series round: its days still to come, first to last, and their times)
+    var day=function(v){return new Date(v).toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'})},d0=day(x.starts),d1=day(all[all.length-1].starts);
+    var d=new Date(x.starts),when=wr?d0+(d1===d0?'':' – '+d1)+' · '+all.map(function(y){return new Date(y.starts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})}).filter(function(v,i,a){return a.indexOf(v)===i}).sort().join(' & ')
       :d.toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'})+' '+all.map(function(y){return new Date(y.starts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})}).join(' & ');
     // (compact: the date and the times only, the rest on RANKED; the user, 28 Nov 2026: "Just put the date and times")
-    s.appendChild(el('span','cs',when));
-    s.appendChild(el('span','go',x.phase==='signup'?${tq('Register ›')}:${tq('Watch it live ›')}));s.hidden=false;return true}).catch(function(){return false});
+    bx.appendChild(el('span','cs',when));
+    bx.appendChild(el('span','go',x.phase==='signup'?${tq('Register ›')}:wr&&x.phase==='upcoming'?${tq('Calendar and standings ›')}:${tq('Watch it live ›')}));s.hidden=false;return true}).catch(function(){return false});
   // (a special event in the strip: a nations cup still gets its own strip under it, the others wait; the user, 28 Nov
   // 2026, the Secret Santa Event and the NATIONS CUP taking sign-ups the same week)
   // (a cup: only while it takes entries, none once under way; the user, 7 Dec 2026: "remove that nations cup strip from the
