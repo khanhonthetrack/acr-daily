@@ -48,7 +48,8 @@ week 13 off): each event is that week's Friday to Sunday, and both are off the s
 - `/wrs` (and `/wrs?season=N`): the series, this weekend's sessions, the calendar, the standings, how it works.
 - `/wrs/s1r03`: an event: poster, facts, its six sessions (register here), the itinerary once out, the classification.
 - `/api/wrs`, `/api/wrs/<s1r03>`: the same data as JSON.
-- RANKED (website and app): one card for the round's next session.
+- RANKED (website and app): one card for the round's next session, from its week's Monday 00:00 UTC (`WRS.listAheadMs`;
+  the stages still only from Friday 00:00). The home page's strip: from Friday.
 
 ## Code
 

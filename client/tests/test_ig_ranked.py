@@ -121,6 +121,17 @@ class WrsCard(unittest.TestCase):
         self.assertIn('live.car:wrs001a|0', ids(tree))
         self.assertIn('live.car:wrs001a|1', ids(tree))
 
+    def test_days_ahead_the_card_names_the_day_registration_opens(self):
+        t = NOW + 3 * 86400000
+        sp = [dict(self.WRS, key='wrs001a', starts=t, phase='upcoming', signupOpens=t - 1800000)]
+        a = app([{'series': 'wrs001a', 'starts': t, 'phase': 'upcoming'}], {})
+        a.lr_info['specials'], a.lr_info['series'] = sp, [dict(sp[0])]
+        a._lr_car = lambda k: 'Citroen Xsara WRC'
+        tree = ig_ranked.page(ig_of(a))
+        day = ig_ranked.i18n.strftime('%a %H:%M', ig_ranked.time.localtime((t - 1800000) / 1000))
+        self.assertIn('OPENS ' + day, words(tree))
+        self.assertNotIn('live.register:wrs001a|%d' % t, ids(tree))
+
     def test_the_series_art_for_every_session(self):
         self.assertTrue(liverally.is_wrs('wrs112f') and not liverally.is_wrs('wrs1r01') and not liverally.is_wrs('rally2'))
         from acr_daily import photos

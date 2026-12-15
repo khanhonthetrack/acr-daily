@@ -303,7 +303,7 @@ ${STARS_JS()}
   // the special event bar for skoda on main website, it already finished"; its results stay in RANKED)
   // An event run in several sessions (the Secret Santa Event: 12:00 and 20:00 UTC, the user 28 Nov 2026) is one strip: its
   // sessions not over yet, their times (the reader's own) and registrations together, to RANKED's cards
-  var SPP=get('/api/liverallies').then(function(j){var live=((j&&j.specials)||[]).filter(function(y){return y.phase!=='over'}),x=live[0];if(!x)return false;
+  var SPP=get('/api/liverallies').then(function(j){var live=((j&&j.specials)||[]).filter(function(y){return y.phase!=='over'&&!(y.wrs&&y.wrs.itineraryAt)}),x=live[0];if(!x)return false;   // (a World Rally Series round: from its Friday)
     var all=live.filter(function(y){return y.name===x.name});var s=$('cupstrip');s.className='cupstrip sp';
     // (a World Rally Series round: its own page and poster, its weekend; src/wrs.js)
     var wr=x.wrs||null;

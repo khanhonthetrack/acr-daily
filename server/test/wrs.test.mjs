@@ -77,7 +77,7 @@ test('the calendar: three preseason weekends from 18 Dec, Season 1 from Friday 8
   assert.equal(seasonAt(Date.UTC(2027, 1, 1)).no, 1);
 });
 
-test('a session key is a special event of liverallies, its round fixed; listed from the itinerary (Friday 00:00) to its close', () => {
+test('a session key is a special event of liverallies, its round fixed; listed from the Monday of its week to its close', () => {
   const s = wrsSeries('wrs001a');
   assert.equal(s.starts, Date.UTC(2026, 11, 18, 12));
   assert.equal(s.signupFrom, s.starts - 30 * MIN);
@@ -90,7 +90,10 @@ test('a session key is a special event of liverallies, its round fixed; listed f
   assert.equal(seriesOf('wrs001c').key, 'wrs001c');
   assert.equal(wrsByHolder('wrs0r01', Date.UTC(2026, 11, 19, 20)).key, 'wrs001d');
   assert.deepEqual(liveSessionOf({ league_id: 'wrs0r01', opens: Date.UTC(2026, 11, 19, 20) }), { series: 'wrs001d', sessionStarts: Date.UTC(2026, 11, 19, 20), special: true });
-  assert.equal(wrsListed(Date.UTC(2026, 11, 17, 23, 59)).length, 0);       // (before the itinerary: none)
+  assert.equal(wrsListed(Date.UTC(2026, 11, 13, 23, 59)).length, 0);       // (before its week: none)
+  assert.equal(wrsListed(Date.UTC(2026, 11, 14)).length, 6);               // (from Monday, before the itinerary)
+  assert.deepEqual([...new Set(wrsListed(Date.UTC(2026, 11, 20, 21)).map((x) => x.wrs.id))], ['s0r01']);   // (never two rounds at once)
+  assert.deepEqual([...new Set(wrsListed(Date.UTC(2026, 11, 21)).map((x) => x.wrs.id))], ['s0r02']);
   assert.equal(wrsListed(Date.UTC(2026, 11, 18)).length, 6);
   assert.equal(wrsListed(Date.UTC(2026, 11, 19, 15)).length, 3);           // (Saturday afternoon: Sat 20:00 and Sunday's two... and Sat 12:00 till 14:30)
   assert.ok(specialsAt(Date.UTC(2026, 11, 18, 1)).some((x) => x.key === 'wrs001a'));
