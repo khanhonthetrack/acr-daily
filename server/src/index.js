@@ -113,6 +113,8 @@ import { liveriesApi } from './liveries.js';
 import { liveriesPage } from './liverypage.js';
 import { h2hApi, h2hTick } from './h2h.js';
 import { liveApi, trimChat } from './liverallies.js';
+import { wrsApi, wrsTick } from './wrsapi.js';
+import { wrsPage, wrsRoundPage } from './wrspage.js';
 import { customApi, customEditPage, customListPage, customPage, logoResponse } from './customevents.js';
 import { th2hApi, th2hTick } from './teamh2h.js';
 import { adminTeamCup, tcupsApi, tcupsTick } from './teamcups.js';
@@ -1809,6 +1811,12 @@ async function route(req, env, ctx, L) {
     }
     if (path === '/developers' && req.method === 'GET') return html(inLang(L, () => developersPage(env)));
     if (path === '/ranked' && req.method === 'GET') return html(inLang(L, () => rankedPage(env)));   // (src/rankedpage.js)
+    // World Rally Series '27 (src/wrspage.js): the series and a round's page; a session's /ranked/<key> goes to its round
+    if (path === '/wrs' && req.method === 'GET') return html(inLang(L, () => wrsPage(env, url.searchParams.get('season'))));
+    const wrm = req.method === 'GET' && path.match(/^\/wrs\/s(\d)r(\d\d)$/);
+    if (wrm) { const p = inLang(L, () => wrsRoundPage(env, +wrm[1], +wrm[2])); if (p) return html(p); }
+    const wrk = req.method === 'GET' && path.match(/^\/ranked\/wrs(\d)(\d\d)[a-f]$/);
+    if (wrk) return Response.redirect(new URL(`/wrs/s${wrk[1]}r${wrk[2]}`, url).toString(), 302);
     const spm = req.method === 'GET' && path.match(/^\/ranked\/([a-z0-9]+)$/);     // a special event's own page
     if (spm && SPECIALS.some((s) => s.key === spm[1])) return html(inLang(L, () => specialPage(env, spm[1])));
     // (any series or special event with its images in src/seriesimages.js: santa12, santa20 too)
@@ -2189,6 +2197,10 @@ async function route(req, env, ctx, L) {
       const res = await liveApi(req, env, path, await playerFrom(req, env));
       if (res) return res;
     }
+    if (path === '/api/wrs' || path.startsWith('/api/wrs/')) {   // World Rally Series '27 (src/wrsapi.js)
+      const res = await wrsApi(req, env, path, await playerFrom(req, env));
+      if (res) return res;
+    }
     if (path === '/api/custom' || path.startsWith('/api/custom/')) {   // CUSTOM events (src/customevents.js)
       const res = await customApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url));
       if (res) return res;
@@ -2410,5 +2422,7 @@ export default {
     if (at.getUTCMinutes() === 45) ctx.waitUntil(scheduleAhead(env, t).catch((e) => console.error('schedule ahead', e)));
     // the ranked sessions' chats, erased once a session is over (src/liverallies.js trimChat): once an hour
     if (at.getUTCMinutes() === 55) ctx.waitUntil(trimChat(env, t).catch((e) => console.error('ranked chat trim', e)));
+    // the World Rally Series' podiums and champions once a round or a season is over (src/wrsapi.js): every 30 minutes
+    if (at.getUTCMinutes() % 30 === 20) ctx.waitUntil(wrsTick(env, t).catch((e) => console.error('wrs awards', e)));
   },
 };

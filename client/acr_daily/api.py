@@ -760,6 +760,10 @@ class Api:
         """A private custom event's {id, starts, code} from its code (ApiError 404: none)."""
         return self._req('GET', '/api/custom/code?code=%s' % urllib.parse.quote(code or ''), auth=True, timeout=10)
 
+    def live_rejoin(self, series, starts):
+        """Back for the event's rejoin stage after retiring (the World Rally Series' SS6, the power stage): the session's view."""
+        return self._req('POST', '/api/liverallies/%s/%d/rejoin' % (series, int(starts)), {}, auth=True, timeout=10)
+
     def live_withdraw(self, series, starts):
         return self._req('POST', '/api/liverallies/%s/%d/withdraw' % (series, int(starts)), {}, auth=True, timeout=10)
 

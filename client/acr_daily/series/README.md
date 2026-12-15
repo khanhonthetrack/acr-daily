@@ -8,3 +8,6 @@ Junior Cup), Righteous, Lobster (Group 4 Classics), Alfa Slab One (Sixties Heroe
 - `<key>-logo.png`: the logo alone, transparent, 600 x 340 (the session's and the results' headers)
 
 The keys are the server's (server/src/liverallies.js SERIES): rally2, junior, classic, sixties.
+
+The World Rally Series '27 (server/src/wrs.js): `wrs.png` and `wrs-logo.png`, drawn by tools/wrs_art (its README there:
+docs/wrs.md), shown for every one of its sessions (wrs101a ... : photos.art_key).

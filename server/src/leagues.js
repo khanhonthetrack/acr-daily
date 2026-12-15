@@ -350,6 +350,10 @@ export function checkEvent(b, cat, now = Date.now(), opts = {}) {
     if (prev && prev.day === day && min <= toMin(prev.time)) return { error: `SS${k + 1} starts after SS${k} on the same day` };
     stages.push({ track: st.track, day, service: !prev || prev.day !== day ? true : !!s.service, weather: s.weather,
       ...(turnsTo ? { turnsTo } : {}),
+      // (the World Rally Series' extras, src/wrs.js: the service park's kind (the game's Short 30 / Long 90 min), a stage
+      // set up as a rally of its own (leg), the power stage)
+      ...(['short', 'long'].includes(s.zone) ? { zone: s.zone } : {}), ...(s.leg === true ? { leg: true } : {}),
+      ...(s.power === true ? { power: true } : {}),
       time: `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}` });
   }
   const days = stages[stages.length - 1].day;

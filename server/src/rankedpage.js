@@ -8,6 +8,7 @@ import { N_, t, tq } from './i18n.js';
 import { shell } from './leaguepages.js';
 import { SPECIALS } from './liverallies.js';
 import { itemOf } from './shop.js';
+import { WRS, wrsArt } from './wrs.js';
 
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
@@ -59,10 +60,11 @@ N_('SPECIAL EVENT'); N_('Register ›'); N_('Registration open'); N_('{0} regist
 N_('Watch it live ›'); N_('Free entry'); N_('{0} credits for every driver who finishes'); N_('{0} stages of {1}');
 N_('a secret car, drawn at the start'); N_('The {0} badge for every driver who finishes');
 N_('The stages, the weather and the time of day are drawn at the start: nobody can prepare them.');
+N_('3 days, 6 stages, SS6 the power stage'); N_('Hardcore · no ABS · no TC'); N_('Six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC.');
 
 /** A special event's card (the RANKED page's top, the home page's strip), drawn by the page's script from
  *  /api/liverallies `specials`. */
-const SPECIAL_JS = `
+const specialJs = () => `
   var SW={sp:${tq('SPECIAL EVENT')},reg:${tq('Register ›')},open:${tq('Registration open')},n:${tq('{0} registered')},run:${tq('Under way')},
     res:${tq('Results ›')},free:${tq('Free entry')},prize:${tq('{0} credits for every driver who finishes')},st:${tq('{0} stages of {1}')},
     secret:${tq('a secret car, drawn at the start')},award:${tq('The {0} badge for every driver who finishes')}};
@@ -80,6 +82,11 @@ export function rankedPage(env) {
   <div class="rk">
   <div class="top"><div class="kick">${esc(t('Competitions'))}</div><h1>${esc(t('Ranked'))}</h1>
   <p class="note rkhow">${esc(t('Official rallies every hour, the four series in turn: three stages, one car at a time, 20 s to start on your turn. Register in the ACR DAILY app in the 30 minutes before the hour; your rating moves with every result.'))}</p></div>
+  <a class="sphero" href="/wrs" style="border-top-color:#FF5B1F;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)">
+    <img src="${esc(wrsArt(env))}/banner.jpg" alt="${esc(WRS.name)}" loading="lazy">
+    <div class="b"><div class="k" style="color:#FF5B1F">${esc(t('Season championship'))}</div><div class="n">${esc(WRS.name)}</div>
+    <div class="f">${esc(t('One event a weekend, six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC. World Rally Cars, Hardcore Mode, points to the top 50. Season 1 from 1 January 2027; preseason events before it.'))}</div>
+    <span class="go" style="background:#FF5B1F;color:#fff">${esc(t('Calendar and standings ›'))}</span></div></a>
   <div id="rksp"></div>
   <h2>${esc(t('Next sessions'))}</h2>
   <div class="rkn" id="rkn"><div class="note">${esc(t('Loading…'))}</div></div>
@@ -99,9 +106,17 @@ export function rankedPage(env) {
     closes:${tq('closes in {0}')},none:${tq('No ranked sessions in the next hours.')},win:${tq('Winner')},drivers:${tq('{0} drivers')},res:${tq('Results')},
     mine:${tq('you are in')}};
   var cds=[];
-  ${SPECIAL_JS}
+  ${specialJs()}
   function draw(j){var names={},about={},cls={};(j.series||[]).forEach(function(s){names[s.key]=s.name;about[s.key]=s.about;cls[s.key]=s.carClass});
-    var sp=document.getElementById('rksp');sp.innerHTML='';(j.specials||[]).forEach(function(s){add(sp,spCard(s))});
+    // (the World Rally Series: one card for its round, to its page, however many of its sessions are listed; src/wrs.js)
+    var sp=document.getElementById('rksp');sp.innerHTML='';var wseen={};
+    (j.specials||[]).forEach(function(s){if(!s.wrs){add(sp,spCard(s));return}if(wseen[s.wrs.id])return;wseen[s.wrs.id]=1;
+      var a=el('a','sphero');a.href=s.wrs.page;a.style.borderTopColor='#FF5B1F';var i=el('img');i.src=s.wrs.art;i.alt=s.wrs.name;add(a,i);
+      var ses=(j.specials||[]).filter(function(x){return x.wrs&&x.wrs.id===s.wrs.id}),nx=ses.filter(function(x){return x.phase!=='over'})[0]||s;
+      var b=el('div','b');add(b,el('div','k',"WORLD RALLY SERIES '27"+(s.wrs.counts?'':' · PRESEASON')),el('div','n',s.wrs.name),
+        el('div','w',spWhen(nx.starts)),el('div','f',s.rally+' · '+${tq('3 days, 6 stages, SS6 the power stage')}+' · Peugeot 206 WRC / Citroen Xsara WRC · '+${tq('Hardcore · no ABS · no TC')}),
+        el('div','f',${tq('Six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC.')}),el('span','go',nx.phase==='signup'?SW.reg:nx.phase==='running'?${tq('Watch it live ›')}:'WRS ›'));
+      add(a,b);add(sp,a)});
     var now=Date.now(),list=(j.sessions||[]).filter(function(s){return !s.special&&s.phase!=='over'&&s.closes>now}).sort(function(a,b){return a.starts-b.starts}).slice(0,4);
     var n=document.getElementById('rkn');n.innerHTML='';cds=[];
     if(!list.length)add(n,el('div','note',W.none));

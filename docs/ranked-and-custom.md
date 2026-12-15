@@ -50,6 +50,11 @@ Event** (5 December 2026, two sessions, four stages of Sweden in a mystery car d
 every finisher). Each has a page at `/ranked/<key>`. Specials are defined in `SPECIALS` in `liverallies.js`, with their
 logos in `client/acr_daily/series/`.
 
+## World Rally Series '27
+
+ACR DAILY's season championship for the World Rally Cars, one event a weekend in six ranked-style sessions. Its own
+page: [wrs.md](wrs.md).
+
 ## Custom events
 
 A live session anyone signed in can set up on the website (`/custom/new`), run exactly like a ranked one. The maker

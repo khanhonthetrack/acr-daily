@@ -184,6 +184,9 @@ export function eventOut(ev, routes, now) {
     const p = stageParts(s.track);
     const item = eventItemOf(r.stage_id);           // (a COMMUNITY track's stage: the app asks for it before DRIVE)
     return { no: k + 1, day: s.day, service: s.service, track: s.track, stageId: r.stage_id || null,
+      // (the World Rally Series, src/wrs.js: its service park's kind, a stage driven as a rally of its own (leg: retired
+      // drivers rejoin there), the power stage)
+      ...(s.zone ? { zone: s.zone } : {}), ...(s.leg ? { leg: true } : {}), ...(s.power ? { power: true } : {}),
       name: (r.stage_id && menuName(r.stage_id)) || p.stageName, lengthM: Math.round(r.length || 0),
       // (its own location: an event may take its stages from several, checkEvent)
       rally: p.rally || null, surface: p.surface || (item && item.surface) || null,

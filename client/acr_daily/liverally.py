@@ -16,6 +16,7 @@ the queue in a window over the game that can't be closed (rankedgate.py), sends 
 session, a start on its stage is the ranked run.
 """
 import os
+import re
 import time
 
 from . import __version__
@@ -254,6 +255,31 @@ def pick(info, now, me_in=()):
         if s:
             return s['series'], s['starts']
     return None
+
+
+def is_wrs(key):
+    """A World Rally Series session's key (the server's src/wrs.js: wrs101a = season 1, round 01, Friday 12:00)."""
+    return bool(re.match(r'^wrs\d{3}[a-f]$', str(key or '')))
+
+
+def wrs_round(key):
+    """The round of a World Rally Series session's key ('wrs101a' -> 'wrs101'), or None."""
+    return str(key)[:6] if is_wrs(key) else None
+
+
+def wrs_shown(info, keys):
+    """Of these series keys, the ones RANKED shows: every key, but of a World Rally Series round's six sessions only the
+    next one not over (one card a round, not six). keys in the server's order."""
+    phase = {s.get('series'): s.get('phase') for s in (info or {}).get('sessions') or []}
+    out, seen = [], set()
+    for k in keys:
+        r = wrs_round(k)
+        if r is None:
+            out.append(k)
+        elif r not in seen and phase.get(k) in ('signup', 'upcoming', 'running'):
+            seen.add(r)
+            out.append(k)
+    return out
 
 
 def next_session(info, series, now):

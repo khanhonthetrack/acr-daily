@@ -76,6 +76,8 @@ export const ITEMS = [
   // won, never sold (award: where): listed only to whoever has it; src/liverallies.js SPECIALS gives it (the user, 28
   // Nov 2026: "Every finisher gets a free santa emoji to their inventory")
   { id: 'badge:santa', kind: 'badge', name: N_('Santa'), price: 0, badge: '🎅', award: N_('Secret Santa Event') },
+  // (the World Rally Series champion's, src/wrsapi.js wrsTick: given once a season is over)
+  { id: 'badge:wrs-champion', kind: 'badge', name: N_('WRS Champion'), price: 0, badge: '🏆', award: N_("World Rally Series '27") },
   { id: 'frame:neon', kind: 'frame', name: N_('Neon'), price: 600, ring: '#3DD5F3', width: 3 },
   { id: 'frame:bronze', kind: 'frame', name: N_('Bronze'), price: 400, ring: '#CD7F32', width: 3 },
   { id: 'frame:silver', kind: 'frame', name: N_('Silver'), price: 700, ring: '#D7DCE3', width: 3 },

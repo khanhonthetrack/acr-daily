@@ -75,6 +75,19 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    // World Rally Series '27 (src/wrs.js, the user 15 Dec 2026): the preseason from 18 Dec, Season 1 from 1 Jan 2027;
+    // its sessions in RANKED (a card a round, the car picked once), its pages /wrs and /wrs/<round>. English only so far.
+    version: '0.2.18', date: '2026-12-16', title: N_("World Rally Series '27"), photo: 'leagues',
+    changes: [
+      NEW(N_("World Rally Series '27: a season championship for the World Rally Cars. One event a weekend, six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC.")),
+      NEW(N_("Three days, six stages: a short service park after SS3, a long one before SS6, the power stage. Hardcore, no ABS, no TC.")),
+      NEW(N_("Retired? Come back for the power stage after the long service park. Its top 20 get bonus points.")),
+      NEW(N_("Points to the top 50 of each event, your best 8 of 12 count. A stage you don't finish counts as 30:00; with three starts or more, your average counts.")),
+      NOTE(N_("Preseason this weekend and next, just for fun and practice. Season 1 starts on Friday 1 January 2027.")),
+      NEW(N_("Its calendar, standings and every event's itinerary on acrdaily.com/wrs.")),
+    ],
+  },
+  {
     // since 0.2.16: MY CALENDAR (src/calendar.js, the user 14 Dec 2026: "a personal calendar directly synced" with Gmail
     // and Outlook); #679's saved time (68a40b4a); the drivers' names in the English and Japanese commentary (packs
     // en-6d06072982, ja-f1609701bd). Translated into the nine languages (14 Dec 2026).

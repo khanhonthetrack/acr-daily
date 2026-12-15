@@ -149,7 +149,8 @@ export function driverPage(sid, env, meta = {}) {
     <h2>${t('Career')}</h2><div class="statgrid" id="stats"></div></section>
   <section class="dtab" data-t="results" hidden>
     <h2>${t('Recent dailies')}</h2><div class="tablewrap"><table id="recent"></table></div>
-    <h2>${t('Ranked')}</h2><div class="tablewrap"><table id="ranked"></table></div></section>
+    <h2>${t('Ranked')}</h2><div class="tablewrap"><table id="ranked"></table></div>
+    <div id="wrsw" hidden><h2>World Rally Series ’27</h2><div id="wrs" style="display:flex;flex-wrap:wrap;gap:8px"></div></div></section>
   <section class="dtab" data-t="events" hidden>
     <h2>${t('Championships')}</h2><div id="leagues"></div>
     <h2>${t('Cups')}</h2><div id="cups"></div></section>
@@ -201,7 +202,7 @@ export function driverPage(sid, env, meta = {}) {
     var sp=el('a','btn ghost small',${tq('Steam profile')});sp.href='https://steamcommunity.com/profiles/'+d.steamId;sp.target='_blank';sp.rel='noopener';a.appendChild(sp);
     twitch(d,a,s);
     [].forEach.call(document.querySelectorAll('#dtabs button[data-t="calendar"],#dtabs button[data-t="page"]'),function(b){b.hidden=!d.me});
-    if(d.me){edit(d);calendar()}rating(d);licence(d);achievements(d);stats(d);recent(d);ranked(d);leagues(d);cups(d);
+    if(d.me){edit(d);calendar()}rating(d);licence(d);achievements(d);stats(d);recent(d);ranked(d);wrsT(d);leagues(d);cups(d);
     showTab(location.hash.slice(1))}
 
   // ---- their licence (CAREER > LICENCES, src/licences.js licenceOf): the highest earned, how far into the next
@@ -290,6 +291,10 @@ export function driverPage(sid, env, meta = {}) {
 
   // ---- the ranked rallies they drove (the last 15): when, the series, the rally, where they came, their time; each to
   // its results (/e/<id>)
+  // ---- their World Rally Series trophies (src/wrsapi.js driverWrs): each round on the podium, each season's top three
+  function wrsT(d){var L=d.wrs||[],w=$('wrsw'),b=$('wrs');if(!w||!b)return;b.innerHTML='';w.hidden=!L.length;
+    L.forEach(function(x){var a=document.createElement('a');a.href=x.page;a.style.cssText='display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-left:3px solid '+(x.place===1?'#F5C542':x.place===2?'#D7DCE3':'#CD7F32')+';background:var(--panel);text-decoration:none;color:inherit';
+      a.textContent=(x.round?['🏆','🥈','🥉'][x.place-1]+' ':(x.place===1?'👑 ':'🏅 '))+x.name+(x.round?'':' · '+(x.place===1?'Champion':'P'+x.place));b.appendChild(a)})}
   function ranked(d){var t=$('ranked');t.innerHTML='';var h=el('tr'),L=d.ranked||[];
     [${tq('Day')},${tq('Series')},${tq('Rally')},${tq('Place')},${tq('Time')}].forEach(function(x,i){h.appendChild(el('th',i>=3?'r':null,x))});t.appendChild(h);
     if(!L.length){var tr=el('tr'),td=el('td','empty',${tq('No ranked rallies yet.')});td.colSpan=5;tr.appendChild(td);t.appendChild(tr);return}

@@ -291,7 +291,7 @@ class LiveRallyUI:
         now = self.lr_clock.now_ms()
         for s in (self.lr_info or {}).get('sessions') or []:
             if s.get('signedUp') and s.get('phase') in ('signup', 'running') and s['starts'] - now < liverally.SOON_S * 1000 \
-                    and (s.get('entry') or {}).get('status') not in ('finished', 'dnf', 'dsq'):
+                    and ((s.get('entry') or {}).get('status') not in ('finished', 'dnf', 'dsq') or (s.get('entry') or {}).get('rejoin')):
                 return s['series'], s['starts']
         return None
 
@@ -303,13 +303,28 @@ class LiveRallyUI:
         """The car picked for a series (remembered), else the class's first."""
         s = self._lr_series(series) or {}
         cars = [c['name'] for c in s.get('cars') or []]
-        picked = (self.s.get('liveCars') or {}).get(series)
+        # (a World Rally Series session: the car picked once for the whole series, not for each of its sessions)
+        picked = (self.s.get('liveCars') or {}).get('wrs' if liverally.is_wrs(series) else series)
         return picked if picked in cars else (cars[0] if cars else None)
 
     def lr_pick_car(self, series, name):
-        self.s.setdefault('liveCars', {})[series] = name
+        self.s.setdefault('liveCars', {})['wrs' if liverally.is_wrs(series) else series] = name
         settings.save(self.s)
         self._render_lr()
+
+    def lr_rejoin(self, key):
+        """BACK FOR SS6: a retired driver back for the World Rally Series' power stage (the server's rejoin): the session's
+        view again, my entry running from that stage, my place in its queue; DRIVE then sets that stage up in the game."""
+        if not self.s.get('token'):
+            return
+
+        def go():
+            try:
+                r = self.api.live_rejoin(*key)
+                _c().ui(self.root, self._lr_set_session, key, r, '')
+            except Exception as e:                          # noqa: BLE001 (its words to the player)
+                _c().ui(self.root, messagebox.showinfo, 'ACR Daily', str(e))
+        threading.Thread(target=go, daemon=True).start()
 
     def lr_signup(self, key, withdraw=False):
         if not self.s.get('token'):
@@ -948,8 +963,11 @@ class LiveRallyUI:
         if mine:
             self._lr_session(page, mine, now)
         self._lr_heading(page, _('SERIES'))
-        for s in info.get('series') or []:
-            self._lr_series_row(page, s, info, now)
+        series = info.get('series') or []
+        shown = set(liverally.wrs_shown(info, [s['key'] for s in series]))     # (a World Rally Series round: one row)
+        for s in series:
+            if s['key'] in shown:
+                self._lr_series_row(page, s, info, now)
         r = liverally.rules_of(info)
         self._lr_heading(page, _('HOW IT WORKS'))
         self._lr_para(page, _('One car at a time, as a real rally: %d minutes after the hour the best rated driver\'s turn, '
@@ -973,7 +991,7 @@ class LiveRallyUI:
         now = clock.now_ms() if clock is not None else time.time() * 1000
         for s in sorted((self.lr_info or {}).get('sessions') or [], key=lambda x: x['starts']):
             if s.get('signedUp') and s.get('phase') in ('signup', 'running') \
-                    and (s.get('entry') or {}).get('status') not in ('finished', 'dnf', 'dsq') \
+                    and ((s.get('entry') or {}).get('status') not in ('finished', 'dnf', 'dsq') or (s.get('entry') or {}).get('rejoin')) \
                     and not (s.get('special') and s['phase'] == 'signup' and s['starts'] - now > 3600000):
                 return s['series'], s['starts']
         return None

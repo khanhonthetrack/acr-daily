@@ -93,6 +93,42 @@ class SpecialCard(unittest.TestCase):
         self.assertNotIn('live.register:skoda|1795867200000', ids(tree))
 
 
+class WrsCard(unittest.TestCase):
+    """World Rally Series '27 (the server's src/wrs.js): of a round's six sessions only the next one's card, the series'
+    own look, both WRCs to pick from, the rest of the weekend in a line."""
+    WRS = {'name': "World Rally Series '27 Preseason · Shakedown Wales", 'special': True, 'stages': 6, 'rally': 'Wales',
+           'prize': 50, 'signups': 3, 'signedUp': False, 'logoKey': 'wrs',
+           'cars': [{'name': 'Peugeot 206 WRC', 'id': 'Peugeot206'}, {'name': 'Citroen Xsara WRC', 'id': 'CitroenXsaraWRC'}],
+           'wrs': {'season': 0, 'round': 1, 'id': 's0r01', 'name': 'Shakedown Wales', 'counts': False, 'page': '/wrs/s0r01'}}
+
+    def test_one_card_a_round_its_next_session(self):
+        a_t, b_t, c_t = NOW + 20 * 60000, NOW + 8 * 3600000, NOW + 24 * 3600000
+        sp = [dict(self.WRS, key='wrs001a', starts=a_t, phase='signup', signupOpens=a_t - 1800000),
+              dict(self.WRS, key='wrs001b', starts=b_t, phase='upcoming', signupOpens=b_t - 1800000),
+              dict(self.WRS, key='wrs001c', starts=c_t, phase='upcoming', signupOpens=c_t - 1800000)]
+        a = app([{'series': x['key'], 'starts': x['starts'], 'phase': x['phase']} for x in sp], {})
+        a.lr_info['specials'] = sp
+        a.lr_info['series'] = [dict(x) for x in sp]
+        a._lr_car = lambda k: 'Citroen Xsara WRC'
+        tree = ig_ranked.page(ig_of(a))
+        w = words(tree)
+        self.assertEqual(w.count('SHAKEDOWN WALES'), 1)
+        self.assertIn('WORLD RALLY SERIES  ·  PRESEASON', w)
+        self.assertIn('Hardcore · no ABS · no TC', w)
+        self.assertIn('Later this weekend', w)
+        self.assertIn('live.register:wrs001a|%d' % a_t, ids(tree))
+        self.assertNotIn('live.register:wrs001b|%d' % b_t, ids(tree))
+        self.assertIn('live.car:wrs001a|0', ids(tree))
+        self.assertIn('live.car:wrs001a|1', ids(tree))
+
+    def test_the_series_art_for_every_session(self):
+        self.assertTrue(liverally.is_wrs('wrs112f') and not liverally.is_wrs('wrs1r01') and not liverally.is_wrs('rally2'))
+        from acr_daily import photos
+        self.assertEqual(photos.art_key('wrs101a'), 'wrs')
+        self.assertEqual(photos.art_key('rally2'), 'rally2')
+        self.assertTrue(photos.has('series:wrs101a'))
+
+
 class WatchLive(unittest.TestCase):
     def sessions(self):
         return [{'series': 'rally2', 'starts': RUNNING[1], 'phase': 'running', 'eventId': 77}]

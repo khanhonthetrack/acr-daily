@@ -22,6 +22,12 @@ except ImportError:          # (an app built without Pillow: flat cards)
 
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'photos')
 SERIES_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'series')   # the ranked series' logos (series/README.md)
+
+
+def art_key(series):
+    """The picture key of a series: a World Rally Series session's (wrs101a) is the series' own, 'wrs'."""
+    s = str(series or '')
+    return 'wrs' if len(s) == 7 and s.startswith('wrs') and s[3:6].isdigit() else s
 RED = (227, 6, 19)
 _meta = None
 _raw = {}
@@ -56,7 +62,7 @@ def has(key):
     """Is there a picture for this key (a photo of the app's, a ranked series' tile 'series:<key>', or a banner fetched
     already)?"""
     if key and key.startswith('series:'):
-        return os.path.exists(os.path.join(SERIES_DIR, key[7:] + '.png'))
+        return os.path.exists(os.path.join(SERIES_DIR, art_key(key[7:]) + '.png'))
     return bool(key) and (key in meta() or bool(_raw.get(key)))
 
 
@@ -68,7 +74,7 @@ def logo(widget, series, w, h):
     ck = (id(widget.tk), 'logo', series, w, h)
     if ck not in _cache:
         try:
-            src = Image.open(os.path.join(SERIES_DIR, series + '-logo.png')).convert('RGBA')
+            src = Image.open(os.path.join(SERIES_DIR, art_key(series) + '-logo.png')).convert('RGBA')
         except (OSError, ValueError):
             return None
         k = min(w / src.width, h / src.height)
@@ -133,7 +139,7 @@ def _photo(key):
     if key.startswith('series:'):                # (a ranked series' tile)
         if key not in _raw:
             try:
-                _raw[key] = Image.open(os.path.join(SERIES_DIR, key[7:] + '.png')).convert('RGB')
+                _raw[key] = Image.open(os.path.join(SERIES_DIR, art_key(key[7:]) + '.png')).convert('RGB')
             except (OSError, ValueError):
                 _raw[key] = None
         return _raw[key]
