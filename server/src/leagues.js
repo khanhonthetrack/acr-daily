@@ -17,7 +17,7 @@
 // a class, or several classes (each driver picks a car of one; each class has its own standings, and the championship
 // too); the damage, wear, failure, respawn and penalty settings. The damage is carried from stage to stage and
 // repaired in the service parks by the game itself. The app sets it up in the game's save (client rallyweekend.py).
-// (Hardcore Mode and driving-assist rules were worked out and shelved: docs/hardcore-and-assists.md.)
+// Hardcore Mode, the driving aids and the camera: DEFAULT_RULES and checkEvent below (docs/hardcore-and-assists.md).
 // An entry: one per driver and event, the first start counts. The stages are driven in order, in one go or over
 // several sessions (the game keeps the rally between them) until the event closes; each stage's time is the game's own
 // (its stage time + its penalties), read from its save by the app. A retire, a restart, a stage started a second

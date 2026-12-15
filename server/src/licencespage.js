@@ -1,7 +1,7 @@
 // /licences (/career/licences goes there): LICENCES on the website, a page of its own (src/licences.js): the five licences, Rookie to
 // World, each test with what it teaches, its stage, car and conditions, its medal times, my best, and its board. Driven
-// in the app (the game's CAREER tab): the stage is made on the driver's PC. Hidden for now: linked from nowhere
-// (src/index.js).
+// in the app (the game's CAREER tab): the stage is made on the driver's PC. Linked from the header's Competitions
+// (src/header.js); docs/career.md.
 //
 // The look (the user, 7 Dec 2026: "take inspiration from trackmania menu ... black white"; "put some effort in
 // presentation ... some shots of the stages for each challenge ... the licence banner is a bit too basic"):

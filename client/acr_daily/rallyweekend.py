@@ -13,7 +13,7 @@ The set-up (read from the game's menus, one change at a time, game v0.6.0.100866
      23  u8     wear intensity          the same
      24  u8     mechanical failures     the same
      25  42 B   weather block of the stage to be driven next (below)
-     67  u8     Hardcore Mode           not used yet: see docs/hardcore-and-assists.md
+     67  u8     Hardcore Mode           0 off, 1 on (HARDCORE; docs/hardcore-and-assists.md)
      71  int32  number of opponents     1..
      90  u8     penalty                 1 light, 2 realistic
      91  u8     running order           0 random, 1 custom (start position below)
