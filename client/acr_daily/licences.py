@@ -225,8 +225,8 @@ class Licences:
             return ''
         if b.get('done'):
             return b.get('said') or ''
-        if b.get('installing'):
-            return _('Putting %d stages into the game...') % b['n']
+        if b.get('installing'):                      # (a whole licence is 15 to 20 GB: minutes on a hard drive)
+            return b.get('putting') or _('Putting %d stages into the game...') % b['n']
         if b.get('stop'):
             return _('Stopping after this stage...')
         return _('Building %d of %d · %s · %d%%') % (b['i'] + 1, b['n'], b['code'], round(b['f'] * 100))
@@ -318,6 +318,7 @@ class Licences:
                 pass
 
             def say(text):
+                b['putting'] = text                  # (batch_status: the launcher's page, the game's once it is back)
                 try:
                     a.root.after(0, lambda: a.sub_l.configure(text=text))
                 except Exception:
@@ -326,12 +327,14 @@ class Licences:
             def go():
                 try:
                     # (each stage a minute or so: the window up while the game is closed says how far, 13 Dec 2026)
-                    for i, n in enumerate(names):
-                        say(_('Putting the new stages into the game: %d of %d...') % (i + 1, len(names)))
-                        if remix.installed(game, n):
-                            remix.mark_installed(n)
-                        else:
-                            remix.install(n, game, cmd, keep=names, relist_after=False)
+                    shown = [None]
+
+                    def far(i, of, f):
+                        t = _('Putting the new stages into the game: %d of %d...') % (i, of) + ' %d%%' % int(f * 100)
+                        if t != shown[0]:
+                            shown[0] = t
+                            say(t)
+                    remix.install_all(names, game, cmd, far)
                     say(_('Adding them to the stage list...'))
                     remix.relist(game)
                 except remix.RemixError as e:

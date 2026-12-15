@@ -202,7 +202,7 @@ class Career(unittest.TestCase):
                 mock.patch.object(remix, 'route', return_value=([[0, 0]] * 20, 1500.0)), \
                 mock.patch.object(remix, 'section', return_value=[400, 780]), \
                 mock.patch.object(remix, 'installed', return_value=False), \
-                mock.patch.object(remix, 'install', side_effect=lambda n, g, c, keep=(), relist_after=True: put.append((n, relist_after))), \
+                mock.patch.object(remix, 'install_all', side_effect=lambda ns, g, c, say=None: put.append(list(ns))), \
                 mock.patch.object(remix, 'relist'), \
                 mock.patch.object(saveslot, 'game_running', return_value=False), \
                 mock.patch('threading.Thread', side_effect=lambda target, args=(), daemon=None: NS(start=lambda: target(*args))):
@@ -213,7 +213,7 @@ class Career(unittest.TestCase):
             ig.asked[3]()
         self.assertEqual(len(made), 1, 'the two tests share one stage name here: made once')
         self.assertEqual(routes, ['rookie-01', 'rookie-02'])
-        self.assertEqual([p[1] for p in put], [False], 'into the game together, the list made once after')
+        self.assertEqual([len(p) for p in put], [1], 'into the game together, the list made once after')
         self.assertTrue(lc.batch['done'])
         self.assertIn('ready in the game', lc.batch_status())
         self.assertEqual(drove, ['rookie-01'], 'then the game on the first test without gold (01 has bronze only)')
@@ -282,7 +282,7 @@ class Career(unittest.TestCase):
             lc.drive = drove.append
             made = [t for l in DATA['licences'] for t in l.get('tests') or []][:1]
             lc.batch = {'lic': 'rookie', 'tests': made, 'n': 1, 'failed': [], 'done': False, 'drive': False}
-            with mock.patch.object(remix, 'installed', return_value=True), mock.patch.object(remix, 'mark_installed'), \
+            with mock.patch.object(remix, 'install_all'), \
                     mock.patch.object(remix, 'relist'), mock.patch.object(remix, 'built', return_value='d'), \
                     mock.patch.object(saveslot, 'game_running', return_value=running), \
                     mock.patch('threading.Thread', side_effect=lambda target, args=(), daemon=None: NS(start=lambda: target(*args))):

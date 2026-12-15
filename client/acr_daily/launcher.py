@@ -333,7 +333,7 @@ class Launcher:
             count.configure(text=_('COMING SOON') if x.get('comingSoon') else _('%d of %d stages made on this PC') % (made, n))
             button.configure(text=_('STOP') if here else _('BUILD ALL %d STAGES') % n if not made else
                              _('BUILD THE %d LEFT') % (n - made))
-            if here or (may and not lc.busy()):
+            if (here and not lc.batch.get('installing')) or (may and not lc.busy()):   # (nothing to stop once they go in)
                 if not button.winfo_manager():
                     button.pack(side='right', padx=14)
             elif button.winfo_manager():

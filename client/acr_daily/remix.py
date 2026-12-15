@@ -610,6 +610,75 @@ def install(name, game, cmd, keep=(), relist_after=True):
         relist(game)
 
 
+def _take_out_files(game, name):
+    for p in glob.glob(os.path.join(glob.escape(mods(game)), container(name) + '.*')):
+        os.remove(p)
+
+
+def install_all(names, game, cmd, say=None):
+    """Several made stages into the game together (a licence's, BUILD ALL; the game closed): what the remixer's own
+    install and uninstall do for each, its files copied or taken out, but its menu tables written once, at the end. One
+    at a time they were written again after each stage taken out and each put in: a whole licence in place of another
+    took 9 minutes, 5 of them before the first one went in (the user, 15 Dec 2026: "ive been waiting for a whiile").
+    say(n, of, fraction): the one going in, and how much of them all is in. The list: relist, after. Raises RemixError."""
+    from .saveslot import game_running
+    if game_running():
+        raise RemixError('game', 'close the game first: it reads its mods as it starts')
+    names = list(dict.fromkeys(names))
+    dirs = {n: built(n) for n in names}
+    for n, d in dirs.items():
+        if not d or not os.path.isfile(os.path.join(d, container(n) + '.utoc')):
+            raise RemixError('build', 'the stage %s is not made yet' % n)
+    if not names:
+        return
+    given, cmd = cmd, installer(cmd)
+    _s, st = _state()
+    at = st.get('at') or {}
+    older = sorted((x for x in st['installed'] if x not in names), key=lambda x: at.get(x, 0), reverse=True)
+    gone = _gone(names[0], older, kept=names[1:])
+    new = [n for n in names if not installed(game, n)]
+    try:
+        os.makedirs(mods(game), exist_ok=True)
+        for old in gone:
+            _take_out_files(game, old)
+            shutil.rmtree(os.path.join(work_dir(), old), ignore_errors=True)
+        save_guard(gone)
+        # (the .utoc last: a stage copied half way is none to the game, nor to installed)
+        size = lambda n: os.path.getsize(os.path.join(dirs[n], container(n) + '.ucas'))      # noqa: E731
+        total, done = sum(size(n) for n in new) or 1, 0
+        for i, n in enumerate(new):
+            _take_out_files(game, n)
+            for ext in ('.ucas', '.pak', '.stagegen.json', '.layout.json', '.utoc'):
+                src = os.path.join(dirs[n], 'layout.json' if ext == '.layout.json' else container(n) + ext)
+                if not os.path.isfile(src):
+                    continue
+                dst = os.path.join(mods(game), container(n) + ext)
+                with open(src, 'rb') as f, open(dst, 'wb') as o:
+                    while True:
+                        b = f.read(8 << 20)
+                        if not b:
+                            break
+                        o.write(b)
+                        if ext == '.ucas':
+                            done += len(b)
+                            if say:
+                                say(i + 1, len(new), done / total)
+                shutil.copystat(src, dst)
+    except OSError as e:                             # (the drive full, a file held)
+        raise RemixError('install', str(e)) from None
+    finally:
+        st['installed'] = [x for x in st['installed'] if x not in gone and (x in names or installed(game, x))]
+        st['at'] = {k: v for k, v in at.items() if k in st['installed']}
+        _put(st)
+    _run(cmd, ['tables', '--paks', paks(game), '--force'], timeout=900)
+    _tables_written(st, cmd is not given, game)
+    now = time.time()
+    st['installed'] += [n for n in names if n not in st['installed']]
+    st['at'].update({n: now for n in names})
+    st['stale'] = [x for x in st.get('stale') or [] if x not in names and x not in gone]
+    _put(st)
+
+
 def _gone(name, older, kept=()):
     """The stages to take out as `name` goes in: past KEEP of REMIX's, past LC_KEEP of the licences' (each kind
     counted on its own, `name` and `kept` (going in with it, never taken out) counted with their own kind). older:

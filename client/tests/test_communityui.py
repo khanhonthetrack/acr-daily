@@ -1655,6 +1655,9 @@ class GameRunningAndCancel(Harness):
             self.assertEqual(L.state.cget('text'), 'Building 5 of 15')
             L._licence_click('rookie')
             lc.stop_all.assert_called_once_with()
+            lc.batch = {'lic': 'rookie', 'installing': True}
+            L._refresh()
+            self.assertFalse(L._lic_rows['rookie'][1].winfo_manager(), 'nothing to stop while they go into the game')
             L.close_licences()
             self.assertIsNone(L.lic)
 

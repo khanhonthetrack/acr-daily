@@ -345,7 +345,9 @@ def _build_all(lc, lic, open_):
     all put into the game at once (licences.py build_all); how many are made, and where a build is."""
     made, n = lc.built_count(lic['id'])
     line = lc.batch_status() if lc.batch and lc.batch.get('lic') == lic['id'] else ''
-    if lc.batching():
+    if lc.batching() and lc.batch.get('installing'):
+        button = None                            # (they are going into the game: nothing to stop)
+    elif lc.batching():
         button = btn(tab_id(TAB, 'stopall', lic['id']), _('STOP'), bg=BLACK, hov=PANEL2, fg=WHITE, sz=17, f='bold', sp=100,
                      p=[18, 9, 18, 9], ol=LINE2)
     elif made < n and open_:
