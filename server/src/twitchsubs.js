@@ -37,7 +37,9 @@ export const SOUND_WAIT_MS = 60000;       // a sound that would wait longer than
 export const MAX_SOUNDS = 40;
 export const REWARD_TITLE = 'Play a sound';
 export const SUB_MARK = '💜';             // by a subscriber's name, wherever names are drawn (src/shop.js lookOf)
-export const BROADCASTER_SCOPES = ['channel:read:subscriptions', 'bits:read', 'moderator:read:followers', 'channel:manage:redemptions'];
+// (channel:manage:predictions and user:write:chat: the stream bets, src/streambets.js, 15 Dec 2026)
+export const BROADCASTER_SCOPES = ['channel:read:subscriptions', 'bits:read', 'moderator:read:followers', 'channel:manage:redemptions',
+  'channel:manage:predictions', 'user:write:chat'];
 
 const utf8 = new TextEncoder();
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -129,19 +131,19 @@ async function appToken(env, fetcher) {
   if (!j || !j.access_token) throw new Error(`Twitch refused the app's credentials (${r.status})`);
   return j.access_token;
 }
-const helix = (env, token, fetcher) => (path, init = {}) => fetcher(`${HELIX}${path}`, { ...init,
+export const helix = (env, token, fetcher) => (path, init = {}) => fetcher(`${HELIX}${path}`, { ...init,
   headers: { 'Client-Id': env.TWITCH_CLIENT_ID, Authorization: `Bearer ${token}`, ...(init.headers || {}) } });
-const jsonBody = (method, o) => ({ method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) });
+export const jsonBody = (method, o) => ({ method, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(o) });
 async function twitchUser(env, token, fetcher) {
   const r = await helix(env, token, fetcher)('/users');
   const u = r.ok ? ((await r.json().catch(() => ({}))).data || [])[0] : null;
   return u && u.id ? { id: String(u.id), login: String(u.login || '').toLowerCase(), name: alertName(u.display_name || u.login) } : null;
 }
 
-const channelRow = (env) => env.DB.prepare('SELECT * FROM twitch_channel WHERE id = 1').first();
+export const channelRow = (env) => env.DB.prepare('SELECT * FROM twitch_channel WHERE id = 1').first();
 
 /** The channel's access token now, from its kept refresh token (Twitch may hand a new refresh token: kept) -> token | null. */
-async function channelToken(env, fetcher, row) {
+export async function channelToken(env, fetcher, row) {
   row = row || await channelRow(env);
   const refresh = row && await openToken(env, row.refresh);
   if (!refresh) return null;
