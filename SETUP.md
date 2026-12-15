@@ -93,7 +93,9 @@ Events by default). For the bug bot, see [tools/bugbot/README.md](tools/bugbot/R
 `npx wrangler secret put TWITCH_CLIENT_SECRET`. For subs and alerts, add `https://<your site>/auth/twitch/callback` as
 the application's OAuth redirect URL, `npx wrangler secret put TWITCH_EVENTSUB_SECRET` (10 to 100 characters), then
 CONNECT TWITCH on the admin page's Twitch tab, signed in as the channel. `TWITCH_DISCORD_CHANNEL` and
-`TWITCH_DISCORD_PING` say where the "live now" post goes and whom it pings.
+`TWITCH_DISCORD_PING` say where the "live now" post goes and whom it pings. Stream bets (Twitch Predictions on the
+dailies) use the same sign-in with the predictions and chat permissions: on a server upgraded from before them, press
+CONNECT TWITCH again.
 
 **Buy Me a Coffee supporters** (the app's thank-you bar): point the Buy Me a Coffee webhook at
 `https://<your site>/api/bmc/webhook` and `npx wrangler secret put BMC_WEBHOOK_SECRET` with its signing secret.

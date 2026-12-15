@@ -57,13 +57,14 @@ Browser sources for OBS, Streamlabs or vMix at 1920 × 1080, transparent, in the
 | `/broadcast/dailies` | A frame for a 21:9 game: the game on top, both dailies' boards and highlights underneath. |
 | `/broadcast/soon` | A "starting soon" scene. |
 | `/broadcast/alerts` | Twitch alerts (follows, subs, gifts, Bits, raids) with their own effects and sounds. |
+| `/broadcast/bets?key=` | Twitch Predictions on the dailies, for ACR Daily's own channel: a card that opens, locks and settles each bet by itself. `/broadcast/bets/control?key=` pauses it, starts or refunds a bet, and picks the kinds of bet. |
 
 The standings tower, the LIVE bug and the driver on the stage while cars run; between cars, a studio that cycles
 through the entry list, the queue, stage times, overall standings and the championship table. Options include
 `parts=`, `pages=`, `rotate=`, `accent=`, `lang=`, `bg=1` (a dark backdrop for previewing in a browser) and `code=`
 for a private rally. The app can also serve these from the streamer's PC with the followed car's dial (see
 [watch.md](watch.md#streaming)). Code: `server/src/broadcast.js`, `dailiesoverlay.js`, `startingsoon.js`,
-`twitchalerts.js`.
+`twitchalerts.js`, `streambets.js` and `streambetspage.js`.
 
 ## Discord
 
@@ -89,6 +90,13 @@ The bug bot that turns #bug-reports posts into GitHub issues is separate: see
 While ACR Daily's channel is live, the home page and RANKED show a LIVE ON TWITCH strip (`twitch.js`). Subscribers who
 link their Twitch account on their driver page get a purple name and badge, an achievement that stays, and looks of
 their own (`twitchsubs.js`). Nothing Twitch-related gives credits or changes a time.
+
+On the channel's own stream, the site also runs Twitch Predictions on the dailies while the bets card is on screen:
+where a driver will finish, whether they beat the time their rating suggests, a clean run, which of two drivers on the
+stage is faster, and, when nobody is driving, a new fastest time or how many new times in the next ten minutes. Viewers
+bet Channel Points in Twitch's own box. Each bet is settled from the official timing sheet; one that can't be settled
+fairly is cancelled, which gives everyone their points back (`streambets.js`). The card's and the control page's
+addresses, with their key, come from `GET /api/admin/bets` with the admin key.
 
 ## Languages
 
