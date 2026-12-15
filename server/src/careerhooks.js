@@ -9,7 +9,7 @@
 // can't pay for is patched up for free as a rally starts (careerdata.js patchUp).
 
 import { carByName, CARS } from './cars.js';
-import { CAREER, carTier, champOf, ECON, isFinale, patchUp, recoveryOf, seasonAt, serviceRate } from './careerdata.js';
+import { CAREER, carTier, champOf, ECON, historicOf, isFinale, patchUp, recoveryOf, rentPrice, seasonAt, serviceRate } from './careerdata.js';
 import { beforeStart } from './careersponsor.js';
 
 export const epochOf = (env) => (env && Number(env.CAREER_EPOCH)) || CAREER.epoch;
@@ -23,6 +23,20 @@ export const driverOf = (env, sid) => env.DB.prepare('SELECT * FROM career_drive
 export const carOf = (env, id) => (id ? env.DB.prepare('SELECT * FROM career_cars WHERE id = ? AND gone IS NULL').bind(id).first() : null);
 /** A driver's active car, if it is still theirs and not up for auction. */
 export const raceCarOf = async (env, d) => { const c = await carOf(env, d.car_id); return c && c.steam_id === d.steam_id && !c.listed ? c : null; };
+/** The car a driver drives in a career event: a championship rally, their active car; an off week's side event (the
+ *  tier's historic class: careerdata.js HISTORIC), a historic car of theirs of its class (bought, won or borrowed;
+ *  the newest), not up for auction; or null. */
+export async function eventCarOf(env, d, round) {
+  if (!round || round.kind !== 'side') return raceCarOf(env, d);
+  const h = historicOf(round.tier);
+  const { results } = await env.DB.prepare('SELECT * FROM career_cars WHERE steam_id = ? AND gone IS NULL AND listed IS NULL ORDER BY bought DESC, id DESC')
+    .bind(d.steam_id).all();
+  return results.find((c) => h && h.classes.includes((CARS.find((x) => x.id === c.car) || {}).cls)) || null;
+}
+/** Why a driver has no car for a career event (the app's and the start's words). */
+export const noCarWhy = (round) => (round && round.kind === 'side'
+  ? `the off-week events are driven in historic cars: buy or borrow a ${(historicOf(round.tier) || {}).name || 'historic'} car (CAREER > GARAGE)`
+  : 'you need a car for your championship first (CAREER > GARAGE)');
 
 /** {money, held (by their top bids at the auction house: src/careerauction.js), spendable (money - held)} */
 export async function moneyOf(env, sid) {
@@ -52,6 +66,10 @@ export const newsStmt = (env, sid, kind, text, now, amount = null) => env.DB.pre
 /** A career round's or side event's row (career_rounds), or null. */
 export const roundOf = (env, eventId) => env.DB.prepare('SELECT * FROM career_rounds WHERE event_id = ?').bind(eventId).first();
 
+/** What an event costs as it starts: a historic car borrowed for an off week's side event, its 20 %; else nothing (the
+ *  entry is the sponsor's). */
+export const startCost = (round, car) => (round.kind === 'side' && car && car.source === 'rent' ? rentPrice(car.car) : 0);
+
 /** Is this event a career event? -> {d (null: no career), round, car (their active car, or null)} or null (not a career
  *  round or side event). */
 async function careerCase(env, ev, sid) {
@@ -59,7 +77,7 @@ async function careerCase(env, ev, sid) {
   if (!round) return null;
   const d = await driverOf(env, sid);
   if (!d) return { d: null, round, car: null };
-  return { d, round, car: await raceCarOf(env, d) };
+  return { d, round, car: await eventCarOf(env, d, round) };
 }
 
 /** SS1 of a career round (or a side event) starting: the checks, the round's goals (and a sponsor, if none was picked:
@@ -74,12 +92,17 @@ export async function careerStart(env, ev, sid, car, now) {
     return { refuse: `you race in the ${(champOf(d.champ) || {}).name || d.champ} now, not in this championship` };
   }
   if (!c.car || !car || c.car.car !== car.id) {
-    return { refuse: c.car ? `a career round is driven in your career car: the ${carName(c.car.car)}` : 'you need a car for your championship first (CAREER > GARAGE)' };
+    return { refuse: c.car ? `a career event is driven in your career car: the ${carName(c.car.car)}` : noCarWhy(round) };
+  }
+  const begun = await env.DB.prepare('SELECT 1 AS x FROM career_results WHERE event_id = ? AND steam_id = ?').bind(ev.id, sid).first();
+  const due = begun ? 0 : startCost(round, c.car);
+  if (due && (await moneyOf(env, sid)).spendable < due) {
+    return { refuse: `borrowing the ${carName(c.car.car)} for this event costs ${eur(due)}: you don't have it` };
   }
   if (round.kind === 'round') await beforeStart(env, d, round, now);
-  const patched = await env.DB.prepare('SELECT 1 AS x FROM career_results WHERE event_id = ? AND steam_id = ?').bind(ev.id, sid).first() ? null
-    : patchUp(parse(c.car.condition, {}), (await moneyOf(env, sid)).spendable, carTier(c.car.car));
+  const patched = begun ? null : patchUp(parse(c.car.condition, {}), (await moneyOf(env, sid)).spendable - due, carTier(c.car.car));
   await env.DB.batch([
+    ...(due ? [costStmt(env, sid, seasonAt(now, epochOf(env)).index, 'rent', due, `rent:${ev.id}`, ev.id, carName(c.car.car), now)] : []),
     ...(patched ? [env.DB.prepare('UPDATE career_cars SET condition = ? WHERE id = ?').bind(JSON.stringify(patched), c.car.id),
       newsStmt(env, sid, 'garage', `The mechanics patched up your ${carName(c.car.car)} for free: good enough to start`, now)] : []),
     env.DB.prepare(`UPDATE career_cars SET rounds = rounds + 1 WHERE id = ? AND NOT EXISTS
@@ -147,6 +170,16 @@ export async function careerDnf(env, ev, sid, dmgJson, now, wreck = null) {
   ]);
 }
 
+/** A superrally (leaguesapi.js 'superrally') in a career event: the car as the retirement left it (careerDnf kept it),
+ *  to go on at the Service Park the driver rejoins at, where its repairs are paid by the minute. -> null (not a career
+ *  event for this driver) or {parts: {part: life}, stmts: its news}. */
+export async function careerSuperrally(env, ev, sid, at, now) {
+  const car = await resultCar(env, ev.id, sid);
+  if (!car) return null;
+  const parts = parse(car.condition, {}) || {};
+  return { parts, stmts: [newsStmt(env, sid, 'rally', `${ev.name}: superrally, back in at SS${at + 1}'s Service Park`, now)] };
+}
+
 /** POST /api/events/:id/repairs {no, seconds} of a career event: the Service Park's minutes paid. -> null (not a career
  *  event for this driver: a league's team budget, src/teambudget.js) or {charged, budget}. */
 export async function careerRepairs(env, ev, entry, b, nStages, now) {
@@ -178,24 +211,29 @@ export async function careerForEvents(env, sid, evs, entries, now) {
   if (!rounds.length) return out;
   const d = await driverOf(env, sid);
   if (!d) return out;
-  const car = await raceCarOf(env, d);
+  const race = await raceCarOf(env, d);
   const m = await moneyOf(env, sid);
+  const sideCars = new Map();                      // (each tier's historic car, for its side events)
   const { results: mine } = await env.DB.prepare(`SELECT event_id FROM career_results WHERE steam_id = ? AND event_id IN
     (SELECT value FROM json_each(?))`).bind(sid, JSON.stringify(rounds.map((r) => r.event_id))).all();
   const inCareer = new Set(mine.map((r) => r.event_id));
-  const condition = car ? parse(car.condition, {}) : {};
   for (const round of rounds) {
     const started = inCareer.has(round.event_id);
     if (round.champ !== d.champ && !started) continue;
     const ev = evs.find((e) => e.id === round.event_id);
     const entry = entries.find((e) => e && e.event_id === round.event_id) || null;
+    if (round.kind === 'side' && !sideCars.has(round.tier)) sideCars.set(round.tier, await eventCarOf(env, d, round));
+    const car = round.kind === 'side' ? sideCars.get(round.tier) : race;
+    const condition = car ? parse(car.condition, {}) : {};
     const fits = car && ev && (ev.car ? carName(car.car) === ev.car : (ev.car_classes ? JSON.parse(ev.car_classes) : [ev.car_class]).includes((carByName(car.car) || {}).cls));
-    const why = started || entry ? null : !car ? 'you need a car for your championship first (CAREER > GARAGE)'
-      : !fits ? `your career car, the ${carName(car.car)}, is not one of this event's` : null;
+    const due = started || entry ? 0 : startCost(round, car);
+    const why = started || entry ? null : !car ? noCarWhy(round)
+      : !fits ? `your career car, the ${carName(car.car)}, is not one of this event's`
+        : due > m.spendable ? `borrowing the ${carName(car.car)} costs ${eur(due)}: you don't have it` : null;
     const perMin = serviceRate(round.tier);
     out.set(round.event_id, {
-      budget: { kind: 'career', team: null, balance: m.spendable, money: m.money, fee: 0, perMin,
-        minutes: Math.min(ECON.serviceMaxMin, Math.floor(m.spendable / perMin)), paid: started, canEnter: !why, why },
+      budget: { kind: 'career', team: null, balance: m.spendable, money: m.money, fee: due, perMin,
+        minutes: Math.min(ECON.serviceMaxMin, Math.max(0, Math.floor((m.spendable - due) / perMin))), paid: started, canEnter: !why, why },
       career: { carId: car ? car.car : null, car: car ? carName(car.car) : null, careerCarId: car ? car.id : null,
         condition: (car && !started && patchUp(condition, m.spendable, carTier(car.car))) || condition,
         side: round.kind === 'side' ? round.side : null,

@@ -53,7 +53,7 @@ import { CARS, carByName } from './cars.js';
 import { stageParts, SURFACE, WEATHER } from './conditions.js';
 import { webhook } from './discord.js';
 import { BANNER, bannerUrl, catalog, checkBanner, checkDivisions, checkEvent, checkLeague, checkPenalty, checkSeason,
-  DEFAULT_SEASON, describeSeason, entryState, carFits, eventCars, eventClasses, eventStandings, standingClasses, eventStatus, groupStandings, LIMITS, newCode,
+  DEFAULT_SEASON, describeSeason, entryState, superrallyAt, SUPERRALLY, carFits, eventCars, eventClasses, eventStandings, standingClasses, eventStatus, groupStandings, LIMITS, newCode,
   newLeagueId, normCode, OFFICIAL_OWNER, seasonStandings, showCode, text, COMMUNITY_EVENTS_NEWEST, communityAppFor,
   eventItemOf } from './leagues.js';
 import { duePosts, openMessage, reminderMessage, resultsMessage, testMessage } from './leaguediscord.js';
@@ -78,7 +78,7 @@ import { resolveBody } from './remixstages.js';
 import { applyRealWeather, findPlaces } from './realweather.js';
 import { budgetForApp, budgetOf, chargeRepairs, entryFeeStmt, eventBudget, PAID_SQL, refusal, seasonBudgetAdjust, seasonBudgetField,
   seasonBudgetOut, teamBalance, teamIdOf } from './teambudget.js';
-import { careerDnf, careerForEvents, careerRepairs, careerStage, careerStart, careerWreck } from './careerhooks.js';
+import { careerDnf, careerForEvents, careerRepairs, careerStage, careerStart, careerSuperrally, careerWreck } from './careerhooks.js';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), {
   status, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' } });
@@ -256,8 +256,18 @@ const EMPTY = { entries: [], times: [], penalties: [] };
 // places were ever given: the app's class column said – for everyone)
 const evSpec = (ev) => ({ stages: JSON.parse(ev.stages), opens: ev.opens, closes: ev.closes, car_class: ev.car_class, car_classes: ev.car_classes,
   one_table: ev.one_table || 0,
-  retireMs: ((JSON.parse(ev.rules || '{}') || {}).retire || 0) * 60000 });
+  retireMs: ((JSON.parse(ev.rules || '{}') || {}).retire || 0) * 60000,
+  superMs: ((JSON.parse(ev.rules || '{}') || {}).superrally || 0) * 60000 });
 const standingsOf = (ev, res, now) => eventStandings(evSpec(ev), res.entries, res.times, now, res.penalties);
+/** A retired entry's superrally, if it may (leagues.js superrallyAt): {at (the stage, 0-based), minutes (each stage
+ *  missed counts as these), park (a Service Park of its own there: the Power Stage, no park of the event's)}, or null. */
+function superOffer(ev, entry, now) {
+  if (isLiveEvent(ev, ev.league_kind)) return null;      // (live, on a timed queue: none)
+  const rules = JSON.parse(ev.rules || '{}') || {};
+  const at = superrallyAt(ev, rules, JSON.parse(ev.stages), { ...entry, status: entryState(entry, ev, now).status }, now);
+  const stages = JSON.parse(ev.stages);
+  return at == null ? null : { at, minutes: rules.superrally, park: !(stages[at] && stages[at].service) };
+}
 const divisionsOf = (l) => (l.kind === 'league' && l.divisions ? JSON.parse(l.divisions) : []);
 /** An event's standings within each of its classes and the league's divisions (leagues.js groupStandings). */
 const groupsOf = (ev, res, now, classes, divisions) => groupStandings(evSpec(ev), res.entries, res.times, now, res.penalties, classes, divisions);
@@ -817,7 +827,10 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
       o.entry = entry ? { car: entry.car, ...entryState(entry, ev, now), done: entry.done, totalMs: entry.total_ms, started: entry.started,
         damage: entry.damage ? safeJson(entry.damage) : null,
         // (the whole car, only while it can still be needed: the entry running, or out and its stewards able to take it back)
-        carState: entry.car_state && (entry.status === 'running' || entry.status === 'dnf') ? safeJson(entry.car_state) : null } : null;
+        carState: entry.car_state && (entry.status === 'running' || entry.status === 'dnf') ? safeJson(entry.car_state) : null,
+        // (a superrally: the stage it rejoined at; or, a retirement that may, where and for how much: the app's SUPERRALLY)
+        ...(entry.superrally != null ? { superrally: entry.superrally } : {}),
+        ...(superOffer(ev, entry, now) ? { superrallyOffer: superOffer(ev, entry, now) } : {}) } : null;
       if (budgeted.has(ev.season_id)) {
         o.budget = await budgetForApp(env, { id: ev.league_id, kind: ev.league_kind, teams: ev.league_teams }, ev, entry || null,
           me.steam_id, budgeted.get(ev.season_id));
@@ -1804,6 +1817,32 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
         WHERE event_id = ? AND steam_id = ?`).bind(done, status, now, v, ev.id, me.steam_id),
     ]);
     return json({ done, status, retired: true });
+  }
+  // a superrally (the event's rules.superrally: CAREER's): a retirement back in the rally at the next Service Park, or
+  // else at the Power Stage (with a park of its own there: the app's leagues.calendar), once. The stages missed (the one
+  // retired on and those up to it) each count as the rule's minutes (eventStandings: SUPERRALLY); the entry runs again
+  // from that stage, the car as the retirement left it (its damage on at the park, where the repairs are paid: the
+  // app's leagues.recover, entry.damage {no, parts})
+  if (action === 'superrally') {
+    const at = isLiveEvent(ev, l.kind) ? null : superrallyAt(ev, evRules, JSON.parse(ev.stages), { ...entry, status: entryState(entry, ev, now).status }, now);
+    if (at == null) {
+      return err(!(evRules.superrally > 0) ? 'this event has no superrally' : entry.superrally != null ? 'one superrally a rally: used'
+        : entry.status !== 'dnf' ? `this entry is ${entry.status}` : 'no Service Park left to rejoin at', 409);
+    }
+    const cs = await careerSuperrally(env, ev, me.steam_id, at, now);
+    const parts = cs ? cs.parts : ((safeJson(entry.damage) || {}).parts || {});
+    // (one batch: the entry back in only from its DNF, once; the stages missed and the news only with it)
+    const rows = await env.DB.batch([
+      env.DB.prepare(`UPDATE league_entries SET status = 'running', reason = NULL, done = ?, on_stage = NULL, superrally = ?,
+        damage = ?, car_state = NULL, updated = ? WHERE event_id = ? AND steam_id = ? AND status = 'dnf' AND superrally IS NULL AND done = ?`)
+        .bind(at, at, JSON.stringify({ no: at - 1, parts }), now, ev.id, me.steam_id, entry.done),
+      ...Array.from({ length: at - entry.done }, (_, i) => env.DB.prepare(`INSERT OR IGNORE INTO league_stage_times (event_id, steam_id,
+        stage_no, time_ms, penalty_ms, created, retired) SELECT ?1, ?2, ?3, 0, 0, ?4, ?5 WHERE EXISTS (SELECT 1 FROM league_entries
+        WHERE event_id = ?1 AND steam_id = ?2 AND superrally = ?6 AND updated = ?4)`).bind(ev.id, me.steam_id, entry.done + i, now, SUPERRALLY, at)),
+    ]);
+    if (!rows[0].meta.changes) return err('one superrally a rally: used', 409);
+    if (cs && cs.stmts.length) await env.DB.batch(cs.stmts);
+    return json({ status: 'running', done: at, superrally: at, damage: { no: at - 1, parts } });
   }
   if (action === 'dnf') {
     if (entry.status !== 'running') return json({ status: entry.status });

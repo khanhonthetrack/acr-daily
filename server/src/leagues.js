@@ -307,6 +307,14 @@ export function checkEvent(b, cat, now = Date.now(), opts = {}) {
     if (retire > LIMITS.retireMinutes) return { error: `a retirement counts at most ${LIMITS.retireMinutes} minutes` };
     rules.retire = retire;
   }
+  // a superrally (CAREER's, the user, 14 Dec 2026): a retirement may rejoin once, at the next Service Park or else at
+  // the Power Stage; each stage it missed counts as this many minutes, and it is ranked with the finishers by its total
+  // (eventStandings; leaguesapi.js 'superrally'). Left out or 0: none.
+  const superrally = Math.round(+r.superrally);
+  if (Number.isFinite(superrally) && superrally > 0) {
+    if (superrally > LIMITS.retireMinutes) return { error: `a superrally's stage counts at most ${LIMITS.retireMinutes} minutes` };
+    rules.superrally = superrally;
+  }
   const list = Array.isArray(b.stages) ? b.stages : [];
   if (!list.length) return { error: 'add at least one stage' };
   if (list.length > maxStages) return { error: `at most ${maxStages} stages` };
@@ -429,6 +437,18 @@ const rankBy = (list, key, out) => list.forEach((x, i) => {
   x[out] = i && x[key] === list[i - 1][key] ? list[i - 1][out] : i + 1;
 });
 
+/** The `retired` mark of a stage missed under a superrally (league_stage_times.retired; leaguesapi.js superrally). */
+export const SUPERRALLY = 'superrally';
+/** The stage a retired entry may rejoin at under the event's superrally (rules.superrally): the next stage after the
+ *  one it retired on that opens with a Service Park, else the last stage, the Power Stage (the rejoiner gets a Service
+ *  Park there of its own: the user, 14 Dec 2026, "to let everyone have a go"); or null: none (no superrally, rejoined
+ *  once already, not a DNF, a DSQ, the event closed, retired on the last stage). stages: the event's. */
+export function superrallyAt(ev, rules, stages, entry, now) {
+  if (!rules || !(rules.superrally > 0) || !entry || entry.status !== 'dnf' || entry.dsq || entry.superrally != null) return null;
+  if (now >= ev.closes) return null;
+  for (let k = entry.done + 1; k < stages.length; k++) if (stages[k] && stages[k].service) return k;
+  return entry.done + 1 < stages.length ? stages.length - 1 : null;
+}
 /** An event's standings. ev: {stages, opens, closes}; entries: rows (+ name, country, avatar; dsq = the stewards'
  *  reason); times: rows of league_stage_times; penalties: rows of league_penalties (stage_no null = on the total).
  *  -> {rows: [{steamId, name, country, avatar, car, status, reason, done, totalMs, penaltyMs (the game's), stewardMs,
@@ -440,7 +460,9 @@ const rankBy = (list, key, out) => list.forEach((x, i) => {
  *  totalMs}), and a DNF stays classified (classified: true, a rank and a total, after everyone who finished) with each
  *  stage it did not drive counted the same. Finishers and classified DNFs rank by stages driven, then the total. Not
  *  while a stage to price has no time from anyone yet (totalMs null). The gaps while it runs: cumGapMs on a stage's cell,
- *  liveGapMs / liveGapAfter on a row not finished (below). */
+ *  liveGapMs / liveGapAfter on a row not finished (below). ev.superMs (rules.superrally, in ms): a stage missed under a
+ *  superrally (`retired` SUPERRALLY) counts as superMs flat, whatever the retirement rule, and as driven: a superrally's
+ *  finisher ranks among the finishers by total. */
 export function eventStandings(ev, entries, times, now = Date.now(), penalties = []) {
   const n = ev.stages.length;
   // a stage the stewards cancelled (leaguesapi stewardStage, issue #117): nobody's time, position or penalty on it
@@ -458,6 +480,8 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
     else d.over += p.ms;
   }
   const driven = (x) => x && !x.retired;               // (a stage retired rather than driven: leaguesapi missed)
+  // (a stage missed under a superrally counts as driven for the ranking: its driver ranks with the finishers by total)
+  const counted = (x) => x && (!x.retired || x.retired === SUPERRALLY);
   const stageTotal = (d, k) => d.t[k].time_ms + d.t[k].penalty_ms + d.pen[k];
   // stage positions (each stage on its own) and positions after each stage (the total so far); no DSQ among them
   const stages = [];
@@ -476,8 +500,13 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
   // the retirement rule: a stage retired, or not driven by a DNF, counts as its slowest total + ev.retireMs (none while
   // nobody has a time on it)
   const slowest = stages.map((on) => (ev.retireMs > 0 && on.length ? on[on.length - 1].totalMs + ev.retireMs : null));
-  const standIn = (d, k, x) => ({ retired: true, reason: (x && x.retired) || null, timeMs: null, penaltyMs: 0,
-    stewardMs: d.pen[k], totalMs: slowest[k] == null ? null : slowest[k] + d.pen[k], pos: null, cumPos: null, splits: null });
+  // a superrally's missed stage (a time row `retired` SUPERRALLY: leaguesapi superrally): ev.superMs flat (the user,
+  // 14 Dec 2026: "dont do slowest, just put 30 minutes")
+  const standIn = (d, k, x) => {
+    const base = x && x.retired === SUPERRALLY ? (ev.superMs || 0) : slowest[k];
+    return { retired: true, reason: (x && x.retired) || null, ...(x && x.retired === SUPERRALLY ? { superrally: true } : {}), timeMs: null,
+      penaltyMs: 0, stewardMs: d.pen[k], totalMs: base == null ? null : base + d.pen[k], pos: null, cumPos: null, splits: null };
+  };
   const rows = [...byDriver.values()].map((d) => {
     const { e, t } = d;
     const st = entryState(e, ev, now);
@@ -499,9 +528,10 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
     return {
       steamId: e.steam_id, name: e.name || 'Driver', country: e.country || null, avatar: e.avatar || null, car: e.car,
       cls: (carByName(e.car) || {}).cls || null, division: e.division || null,
-      status: st.status, reason: st.reason, done, driven: t.filter((x, k) => driven(x) && !off[k]).length, totalMs, stewardMs,
+      status: st.status, reason: st.reason, done, driven: t.filter((x, k) => counted(x) && !off[k]).length, totalMs, stewardMs,
       penaltyMs: t.reduce((a, x, k) => a + (driven(x) && !off[k] ? x.penalty_ms : 0), 0), stages: cells,
       ...(cells.some((x) => x && x.retired) ? { retiredStages: cells.filter((x) => x && x.retired).length } : {}),
+      ...(e.superrally != null ? { superrally: e.superrally } : {}),
     };
   });
   for (const r of rows) {                              // a DNF kept in: every stage it did not drive priced as retired

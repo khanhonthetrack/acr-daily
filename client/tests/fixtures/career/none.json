@@ -122,9 +122,34 @@
   "racingWeeks": 12,
   "offWeek": 13,
   "best": 4,
-  "minRounds": 3,
-  "up": 0.2,
-  "down": 0.15,
+  "minRounds": 0,
+  "pyramid": {
+   "world": {
+    "groups": 1,
+    "up": 0,
+    "down": 10
+   },
+   "continental": {
+    "groups": 2,
+    "up": 10,
+    "down": 20
+   },
+   "national": {
+    "groups": 4,
+    "up": 20,
+    "down": 40
+   },
+   "club": {
+    "groups": 8,
+    "up": 40,
+    "down": 80
+   },
+   "rookie": {
+    "groups": null,
+    "up": 80,
+    "down": 0
+   }
+  },
   "points": {
    "table": [
     60,
@@ -172,6 +197,13 @@
    2,
    1
   ],
+  "startMoneys": {
+   "rookie": 25000,
+   "club": 74000,
+   "national": 139000,
+   "continental": 238000,
+   "world": 556000
+  },
   "finale": {
    "purse": 2,
    "points": {
@@ -419,7 +451,8 @@
      "wear": "realistic",
      "failures": "realistic",
      "hardcore": true,
-     "assists": "any"
+     "assists": "any",
+     "superrally": 30
     },
     "days": 1,
     "purse": 15000,
@@ -443,7 +476,12 @@
       "target": 2000,
       "rival": 750
      }
-    }
+    },
+    "groups": null,
+    "places": null,
+    "up": 80,
+    "down": 0,
+    "startMoney": 25000
    },
    {
     "id": "club",
@@ -460,7 +498,8 @@
      "wear": "realistic",
      "failures": "realistic",
      "hardcore": true,
-     "assists": "any"
+     "assists": "any",
+     "superrally": 30
     },
     "days": 2,
     "purse": 30000,
@@ -484,7 +523,12 @@
       "target": 4000,
       "rival": 1500
      }
-    }
+    },
+    "groups": 8,
+    "places": 240,
+    "up": 40,
+    "down": 80,
+    "startMoney": 74000
    },
    {
     "id": "national",
@@ -501,7 +545,8 @@
      "wear": "realistic",
      "failures": "realistic",
      "hardcore": true,
-     "assists": "any"
+     "assists": "any",
+     "superrally": 30
     },
     "days": 2,
     "purse": 60000,
@@ -525,7 +570,12 @@
       "target": 8000,
       "rival": 3000
      }
-    }
+    },
+    "groups": 4,
+    "places": 120,
+    "up": 20,
+    "down": 40,
+    "startMoney": 139000
    },
    {
     "id": "continental",
@@ -542,7 +592,8 @@
      "wear": "realistic",
      "failures": "realistic",
      "hardcore": true,
-     "assists": "any"
+     "assists": "any",
+     "superrally": 30
     },
     "days": 3,
     "purse": 120000,
@@ -566,7 +617,12 @@
       "target": 16000,
       "rival": 6000
      }
-    }
+    },
+    "groups": 2,
+    "places": 60,
+    "up": 10,
+    "down": 20,
+    "startMoney": 238000
    },
    {
     "id": "world",
@@ -583,7 +639,8 @@
      "wear": "realistic",
      "failures": "realistic",
      "hardcore": true,
-     "assists": "any"
+     "assists": "any",
+     "superrally": 30
     },
     "days": 3,
     "purse": 240000,
@@ -607,14 +664,18 @@
       "target": 32000,
       "rival": 12000
      }
-    }
+    },
+    "groups": 1,
+    "places": 30,
+    "up": 0,
+    "down": 10,
+    "startMoney": 556000
    }
   ],
   "champs": [
    {
     "key": "rookie-m",
     "tier": "rookie",
-    "side": "modern",
     "name": "Junior Rally Cup",
     "classes": [
      "Rally4"
@@ -631,44 +692,8 @@
     ]
    },
    {
-    "key": "rookie-h",
-    "tier": "rookie",
-    "side": "historic",
-    "name": "Historic Trophy",
-    "classes": [
-     "H3"
-    ],
-    "cars": [
-     {
-      "id": "AlfaRomeoGTA1300",
-      "name": "Alfa Romeo Giulia GTA Junior 1300",
-      "cls": "H3",
-      "price": 16000,
-      "run": 40,
-      "make": "Alfa Romeo"
-     },
-     {
-      "id": "MiniCooperS1275",
-      "name": "Mini Cooper S 1275",
-      "cls": "H3",
-      "price": 14000,
-      "run": 40,
-      "make": "Mini"
-     },
-     {
-      "id": "LanciaFulviaHF",
-      "name": "Lancia Fulvia Coupe HF",
-      "cls": "H3",
-      "price": 18000,
-      "run": 40,
-      "make": "Lancia"
-     }
-    ]
-   },
-   {
     "key": "club-m",
     "tier": "club",
-    "side": "modern",
     "name": "Kit Car Cup",
     "classes": [
      "K11"
@@ -685,36 +710,8 @@
     ]
    },
    {
-    "key": "club-h",
-    "tier": "club",
-    "side": "historic",
-    "name": "Classic Club Series",
-    "classes": [
-     "H2"
-    ],
-    "cars": [
-     {
-      "id": "AlpineA110",
-      "name": "Alpine A110 1800",
-      "cls": "H2",
-      "price": 38000,
-      "run": 30,
-      "make": "Alpine"
-     },
-     {
-      "id": "Fiat124Abarth",
-      "name": "Fiat 124 Abarth",
-      "cls": "H2",
-      "price": 34000,
-      "run": 30,
-      "make": "Fiat"
-     }
-    ]
-   },
-   {
     "key": "national-m",
     "tier": "national",
-    "side": "modern",
     "name": "National Rally2",
     "classes": [
      "Rally2/R5"
@@ -747,44 +744,8 @@
     ]
    },
    {
-    "key": "national-h",
-    "tier": "national",
-    "side": "historic",
-    "name": "National Historic",
-    "classes": [
-     "H1"
-    ],
-    "cars": [
-     {
-      "id": "AudiQuattroGr4",
-      "name": "Audi Quattro Gr4",
-      "cls": "H1",
-      "price": 84000,
-      "run": 20,
-      "make": "Audi"
-     },
-     {
-      "id": "Fiat131Abarth",
-      "name": "Fiat 131 Abarth",
-      "cls": "H1",
-      "price": 62000,
-      "run": 20,
-      "make": "Fiat"
-     },
-     {
-      "id": "LanciaStratosHF",
-      "name": "Lancia Stratos HF",
-      "cls": "H1",
-      "price": 78000,
-      "run": 20,
-      "make": "Lancia"
-     }
-    ]
-   },
-   {
     "key": "continental-m",
     "tier": "continental",
-    "side": "modern",
     "name": "Group A Masters",
     "classes": [
      "A8 EVO2",
@@ -810,37 +771,8 @@
     ]
    },
    {
-    "key": "continental-h",
-    "tier": "continental",
-    "side": "historic",
-    "name": "Group B Trophy",
-    "classes": [
-     "B2",
-     "B1"
-    ],
-    "cars": [
-     {
-      "id": "LanciaRally037Evo2",
-      "name": "Lancia Rally 037 Evo2",
-      "cls": "B2",
-      "price": 220000,
-      "run": 12,
-      "make": "Lancia"
-     },
-     {
-      "id": "LanciaDeltaS4",
-      "name": "Lancia Delta S4",
-      "cls": "B1",
-      "price": 260000,
-      "run": 12,
-      "make": "Lancia"
-     }
-    ]
-   },
-   {
     "key": "world-m",
     "tier": "world",
-    "side": "modern",
     "name": "World Rally Series",
     "classes": [
      "WR EVO1",
@@ -864,12 +796,144 @@
       "make": "Citroën"
      }
     ]
+   }
+  ],
+  "historic": [
+   {
+    "key": "rookie-h",
+    "tier": "rookie",
+    "name": "Historic H3",
+    "classes": [
+     "H3"
+    ],
+    "cars": [
+     {
+      "id": "AlfaRomeoGTA1300",
+      "name": "Alfa Romeo Giulia GTA Junior 1300",
+      "cls": "H3",
+      "price": 16000,
+      "run": 40,
+      "rent": 3200,
+      "make": "Alfa Romeo"
+     },
+     {
+      "id": "MiniCooperS1275",
+      "name": "Mini Cooper S 1275",
+      "cls": "H3",
+      "price": 14000,
+      "run": 40,
+      "rent": 2800,
+      "make": "Mini"
+     },
+     {
+      "id": "LanciaFulviaHF",
+      "name": "Lancia Fulvia Coupe HF",
+      "cls": "H3",
+      "price": 18000,
+      "run": 40,
+      "rent": 3600,
+      "make": "Lancia"
+     }
+    ]
+   },
+   {
+    "key": "club-h",
+    "tier": "club",
+    "name": "Historic H2",
+    "classes": [
+     "H2"
+    ],
+    "cars": [
+     {
+      "id": "AlpineA110",
+      "name": "Alpine A110 1800",
+      "cls": "H2",
+      "price": 38000,
+      "run": 30,
+      "rent": 7600,
+      "make": "Alpine"
+     },
+     {
+      "id": "Fiat124Abarth",
+      "name": "Fiat 124 Abarth",
+      "cls": "H2",
+      "price": 34000,
+      "run": 30,
+      "rent": 6800,
+      "make": "Fiat"
+     }
+    ]
+   },
+   {
+    "key": "national-h",
+    "tier": "national",
+    "name": "Historic H1",
+    "classes": [
+     "H1"
+    ],
+    "cars": [
+     {
+      "id": "AudiQuattroGr4",
+      "name": "Audi Quattro Gr4",
+      "cls": "H1",
+      "price": 84000,
+      "run": 20,
+      "rent": 16800,
+      "make": "Audi"
+     },
+     {
+      "id": "Fiat131Abarth",
+      "name": "Fiat 131 Abarth",
+      "cls": "H1",
+      "price": 62000,
+      "run": 20,
+      "rent": 12400,
+      "make": "Fiat"
+     },
+     {
+      "id": "LanciaStratosHF",
+      "name": "Lancia Stratos HF",
+      "cls": "H1",
+      "price": 78000,
+      "run": 20,
+      "rent": 15600,
+      "make": "Lancia"
+     }
+    ]
+   },
+   {
+    "key": "continental-h",
+    "tier": "continental",
+    "name": "Group B",
+    "classes": [
+     "B2",
+     "B1"
+    ],
+    "cars": [
+     {
+      "id": "LanciaRally037Evo2",
+      "name": "Lancia Rally 037 Evo2",
+      "cls": "B2",
+      "price": 220000,
+      "run": 12,
+      "rent": 44000,
+      "make": "Lancia"
+     },
+     {
+      "id": "LanciaDeltaS4",
+      "name": "Lancia Delta S4",
+      "cls": "B1",
+      "price": 260000,
+      "run": 12,
+      "rent": 52000,
+      "make": "Lancia"
+     }
+    ]
    },
    {
     "key": "world-h",
     "tier": "world",
-    "side": "historic",
-    "name": "Group S Legends",
+    "name": "Group S",
     "classes": [
      "S"
     ],
@@ -880,6 +944,7 @@
       "cls": "S",
       "price": 520000,
       "run": 8,
+      "rent": 104000,
       "make": "Lancia"
      }
     ]
@@ -917,8 +982,13 @@
    ],
    "promotion": 10000,
    "licence": 4000,
-   "licenceGold": 150,
-   "goldLicence": 3000
+   "goldLicence": 3000,
+   "licenceMedals": {
+    "bronze": 150,
+    "silver": 300,
+    "gold": 550
+   },
+   "historicRentShare": 0.2
   },
   "production": {
    "rookie": 40,
@@ -955,12 +1025,5 @@
   "outlook": "https://outlook.live.com/calendar/0/addfromweb?url=https%3A%2F%2Facrdaily.com%2Fcareer%2Fcal.ics&name=ACR%20Daily%20%C2%B7%20Road%20to%20Pro",
   "office": "https://outlook.office.com/calendar/0/addfromweb?url=https%3A%2F%2Facrdaily.com%2Fcareer%2Fcal.ics&name=ACR%20Daily%20%C2%B7%20Road%20to%20Pro"
  },
- "legends": [],
- "licence": {
-  "id": "rookie",
-  "medalled": 14,
-  "golds": 11,
-  "total": 15,
-  "earned": false
- }
+ "legends": []
 }

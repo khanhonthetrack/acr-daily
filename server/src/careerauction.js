@@ -11,7 +11,6 @@
 import { CARS } from './cars.js';
 import { AUCTION, carFitsChamp, carTier, champsOfCar, estimateOf, guidePrice, HOUSE_STORIES, houseLots, increment, MAKES, repairQuote, runOf, seasonAt,
   seasonByIndex, tierOf, TIERS } from './careerdata.js';
-import { licencesEarned } from './licences.js';
 import { carName, costStmt, epochOf, eur, newsStmt, payStmt } from './careerhooks.js';
 
 export const HOUSE = 'house';
@@ -122,7 +121,9 @@ export async function closeAuctions(env, now, limit = 10) {
         WHERE id = ?`).bind(a.top_sid, a.top, now, a.car_id),
       costStmt(env, a.top_sid, season, 'auction', a.top, `auction:${a.id}`, null, name, now),
       ...(w && !w.driving && carFitsChamp(a.car, w.champ) ? loanBackStmts(env, a.top_sid, now) : []),
-      env.DB.prepare('UPDATE career_drivers SET car_id = ?, updated = ? WHERE steam_id = ? AND car_id IS NULL').bind(a.car_id, now, a.top_sid),
+      // (their active car if they have none and it races in their championship; else a car of their collection)
+      env.DB.prepare(`UPDATE career_drivers SET car_id = ?, updated = ? WHERE steam_id = ? AND car_id IS NULL
+        AND champ IN (SELECT value FROM json_each(?))`).bind(a.car_id, now, a.top_sid, JSON.stringify(champsOfCar(a.car))),
       newsStmt(env, a.top_sid, 'garage', `Won at auction: the ${name}${a.chassis ? ` #${a.chassis}` : ''} for ${eur(a.top)}`, now, -a.top));
       if (!house) {
         stmts.push(payStmt(env, a.seller, season, 'sale', a.top, `auction:${a.id}`, null, name, now),
@@ -159,12 +160,7 @@ export async function placeBid(env, d, b, now) {
   if (!a) return { error: 'no such lot', status: 404 };
   if (a.state !== 'open' || a.closes <= now) return { error: 'this lot has closed', status: 409 };
   if (a.seller === sid) return { error: 'your own car: you can\'t bid on it', status: 409 };
-  // (a tier's licence buys its cars: ROAD TO PRO, the user, 14 Dec 2026)
-  const lotCar = await env.DB.prepare('SELECT car FROM career_cars WHERE id = ?').bind(a.car_id).first();
-  const need = lotCar ? (tierOf(carTier(lotCar.car)) || TIERS[0]).licence : null;
-  if (need && !(await licencesEarned(env, [sid])).get(sid).has(need)) {
-    return { error: `this car needs the ${tierOf(need).name} licence (CAREER > LICENCES)`, status: 403 };
-  }
+  // (any car may be bid on, of any tier: a collection; the user, 14 Dec 2026)
   const amount = Math.round(+b.amount);
   const least = a.top == null ? a.start : a.top + increment(a.top);
   if (!(amount >= least)) return { error: `the least bid now is ${eur(least)}`, status: 409 };
@@ -188,7 +184,7 @@ export async function listCar(env, d, b, now, busy) {
   const sid = d.steam_id;
   const car = await env.DB.prepare('SELECT * FROM career_cars WHERE id = ? AND steam_id = ? AND gone IS NULL').bind(Math.round(+b.id) || 0, sid).first();
   if (!car) return { error: 'no such car', status: 404 };
-  if (car.source === 'loan') return { error: 'the loan car is your sponsor\'s: it isn\'t yours to sell', status: 409 };
+  if (car.source === 'loan' || car.source === 'rent') return { error: 'this car isn\'t yours to sell', status: 409 };
   if (car.listed) return { error: 'up for auction already', status: 409 };
   if (await busy(car.id)) return { error: 'this car is in a rally now: after it', status: 409 };
   const open = await env.DB.prepare(`SELECT COUNT(*) AS n FROM career_auctions WHERE seller = ? AND state = 'open'`).bind(sid).first();

@@ -283,6 +283,8 @@ def event_action(ig, ev, now):
         return label_box(_('OPENS IN %s') % _left((ev.get('opens') or 0) - now).upper())
     if status == 'finished':
         return label_box(_('FINISHED'))
+    if status == 'dnf' and entry.get('superrallyOffer') and ev.get('status') == 'open':
+        return primary(tab_id(TAB, 'superrally', ev['id']), _('SUPERRALLY  ›'))   # (leagueui.league_superrally)
     if status in ('dnf', 'dsq'):
         return label_box(_('DNF') if status == 'dnf' else _('DSQ'))
     if ev.get('status') == 'closed':
@@ -1278,6 +1280,8 @@ def click(ig, action, arg):
             ig_prep.open_(ig, 'event', ev['id'])
         else:
             drive(ig, _int(arg))                 # (CONTINUE, DRIVE AGAIN, a private one's code: straight on)
+    elif action == 'superrally':
+        a.league_superrally(_int(arg))
     elif action == 'code':
         a.rally_code(_int(arg))
     elif action == 'jgo':

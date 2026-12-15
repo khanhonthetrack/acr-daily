@@ -9,7 +9,7 @@
 import { catalog, checkEvent, eventStatus } from './leagues.js';
 import { drawStages } from './cups.js';
 import { routesRows } from './leaguesapi.js';
-import { CAREER_RULES, careerWeather, champsOfTier, seeded, SIDES, sideCalendar, sideName, sidePay, sponsorOf, TIERS,
+import { CAREER_RULES, careerWeather, champsOfTier, historicOf, seeded, SIDES, sideCalendar, sideName, sidePay, sponsorOf, TIERS,
   tierIndex } from './careerdata.js';
 
 const DAY = 86400000, HOUR = 3600000;
@@ -62,7 +62,8 @@ async function makeSingle(env, s, x, now, leagues) {
   for (const tier of TIERS) {
     const mine = { ...x, ...sideCalendar(s, tierIndex(tier.id)).find((y) => y.week === x.week && y.kind === x.kind) };
     for (const c of champsOfTier(tier.id)) {
-      const k = checkEvent({ name: sideName(mine), rally: x.rally, carClasses: c.classes, rules: CAREER_RULES, stages,
+      // (driven in the tier's historic class: the user, 14 Dec 2026, "have historic events instead")
+      const k = checkEvent({ name: sideName(mine), rally: x.rally, carClasses: historicOf(tier.id).classes, rules: CAREER_RULES, stages,
         opens: x.opens, closes: x.closes }, cat, now);
       if (k.error) { console.error('career side', c.key, x.kind, k.error); continue; }
       const v = k.value;

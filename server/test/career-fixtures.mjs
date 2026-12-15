@@ -16,7 +16,7 @@ const NAMES = Object.fromEntries(D.map((s, i) => [s, `Driver ${i + 1}`]));
 const f = fakeD1();
 for (const r of ROUTES) f.db.prepare('INSERT INTO routes (track, points, length, updated, stage_id) VALUES (?, \'[]\', ?, 0, ?)').run(r.track, r.length, r.stage_id);
 for (const [s, n] of Object.entries(NAMES)) f.db.prepare('INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)').run(s, n);
-// (the Rookie licence, a medal on each test: a career starts with it; D[0] has 14 of 15 before the start)
+// (Rookie licence medals before the career: kept as it starts, they pay nothing; D[0] has 14 of 15)
 const rookie = LICENCES.find((l) => l.id === 'rookie');
 const medal = (s, tests) => { for (const t of tests) f.db.prepare('INSERT OR REPLACE INTO lc_runs (test, steam_id, total_ms, at) VALUES (?, ?, ?, 0)').run(testId(rookie, t), s, Math.round(t.gold * 1.2)); };
 for (const s of D.slice(1)) medal(s, rookie.tests);
@@ -39,7 +39,7 @@ const save = (n, o) => fs.writeFileSync(`${out}/${n}.json`, JSON.stringify(o, nu
 await makeSeason(env, seasonAt(NOW), NOW);
 save('none', await call('c', D[0], '/api/career', null, NOW));
 medal(D[0], rookie.tests);
-let o = await call('c', D[0], '/api/career/start', { side: 'modern' }, NOW);
+let o = await call('c', D[0], '/api/career/start', {}, NOW);
 save('started', o);
 o = await call('c', D[0], '/api/career/car/buy', { car: 'Peugeot208Rally4' }, NOW);
 // (the Fair offer signed: 'started' has the three)
@@ -47,7 +47,7 @@ await call('c', D[0], '/api/career/sign', { key: o.sponsor.offers[1].key }, NOW)
 const ev = f.db.prepare("SELECT r.*, e.stages, e.closes FROM career_rounds r JOIN league_events e ON e.id = r.event_id WHERE r.champ = 'rookie-m' AND r.no = 1").get();
 const n = JSON.parse(ev.stages).length;
 for (const [i, s] of D.entries()) {
-  if (i) { await call('c', s, '/api/career/start', { side: 'modern' }, NOW); await call('c', s, '/api/career/car/buy', { car: 'Peugeot208Rally4' }, NOW); }
+  if (i) { await call('c', s, '/api/career/start', {}, NOW); await call('c', s, '/api/career/car/buy', { car: 'Peugeot208Rally4' }, NOW); }
   await call('l', s, `/api/events/${ev.event_id}/start`, { car: 'Peugeot 208 Rally4', at: NOW }, NOW);
   for (let k = 0; k < n; k++) {
     if (k) await call('l', s, `/api/events/${ev.event_id}/begin`, { no: k, at: NOW + k }, NOW);

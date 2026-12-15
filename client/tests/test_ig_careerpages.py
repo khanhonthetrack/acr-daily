@@ -135,7 +135,7 @@ class Pages(unittest.TestCase):
                         self.draw(ig, 'season')                           # (the old tabs' names: to their new pages)
                         self.draw(ig, 'dealer')
                         self.draw(ig, 'money')
-                        for champ in ('rookie-h', 'world-m'):          # (standings not in yet: drawn all the same)
+                        for champ in ('club-m', 'world-m'):          # (standings not in yet: drawn all the same)
                             ig_career.click(ig, 'stchamp', champ)
                             self.draw(ig, 'standings')
 
@@ -245,21 +245,16 @@ class Pages(unittest.TestCase):
         opened.assert_called_once_with(d['calendarLinks']['google'])
         self.assertTrue(d['calendarLinks']['google'].startswith('https://calendar.google.com/'))
 
-    def test_modern_or_historic_switched_only_at_a_seasons_beginning(self):
-        started, settled = load('started'), load('settled')
-        self.assertEqual(started['me']['canChange'], ['rookie-h'], 'week 1, no rally started yet: open')
-        ig = Ig(started, api=Api(started))
-        node = json.dumps(self.draw(ig, 'garage'))
-        self.assertIn('career.champ:rookie-h', node)
-        ig_career.click(ig, 'champ', 'rookie-h')
-        self.assertEqual(ig.asked[0], 'SWITCH CHAMPIONSHIP')
-        self.assertIn('whole season', ig.asked[1][1])
-        ig.asked[3]()
-        self.assertEqual(ig.app.api.posted, [('champ', {'champ': 'rookie-h'})])
-        self.assertEqual(settled['me']['canChange'], [], 'a rally driven: closed until the off-season')
-        node = json.dumps(self.draw(Ig(settled), 'garage'))
+    def test_one_championship_a_tier_and_its_historic_off_weeks(self):
+        started = load('started')
+        self.assertNotIn('canChange', started['me'])
+        self.assertEqual(started['me']['historic']['classes'], ['H3'])
+        node = json.dumps(self.draw(Ig(started), 'garage'))
         self.assertNotIn('career.champ:', node)
-        self.assertIn('switch only at a season', node)
+        self.assertIn('Off weeks: Historic H3', node)
+        rules = started['rules']
+        self.assertEqual([c['key'] for c in rules['champs']], ['rookie-m', 'club-m', 'national-m', 'continental-m', 'world-m'])
+        self.assertEqual([t['groups'] for t in rules['tiers']], [None, 8, 4, 2, 1])
 
     def test_the_press_question_by_question(self):
         d = load('settled')
@@ -301,28 +296,24 @@ class Actions(unittest.TestCase):
         p.start()
         self.addCleanup(p.stop)
 
-    def test_no_start_without_the_rookie_licence(self):
+    def test_start_needs_no_licence_and_medals_pay(self):
         none = load('none')
-        self.assertEqual((none['licence']['medalled'], none['licence']['earned']), (14, False))
         ig = Ig(none, api=Api(load('started')))
         node = ig_career.page(ig)
-        self.assertIn('14 / 15', texts(node), 'the Rookie licence, how far')
+        self.assertIn('LICENCES PAY', texts(node))
+        self.assertTrue(any('bronze €150, silver €300, gold €550' in x for x in texts(node)), 'what each medal pays')
         ig_career.click(ig, 'start', 'modern')
-        self.assertIsNone(ig.asked)
-        self.assertEqual(ig.app.api.posted, [])
-        self.assertEqual(ig.m['career']['sub'], 'licences', 'off to LICENCES')
-        self.assertIn('14 of 15', ig.app.career.msg)
+        self.assertEqual(ig.asked[0], 'START YOUR CAREER', 'no licence asked for first')
 
     def test_start_is_asked_then_posted(self):
         none, started = load('none'), load('started')
-        none['licence'] = dict(none['licence'], medalled=15, earned=True)
         ig = Ig(none, api=Api(started))
         ig_career.click(ig, 'start', 'historic')
         title, lines, go, fn = ig.asked
         self.assertEqual(title, 'START YOUR CAREER')
         self.assertIn('€25,000', lines[0])
         fn()
-        self.assertEqual(ig.app.api.posted, [('start', {'side': 'historic'})])
+        self.assertEqual(ig.app.api.posted, [('start', {})])
         cr = ig.app.career
         self.assertTrue(cr.ok)
         self.assertTrue(cr.started)
@@ -347,6 +338,24 @@ class Actions(unittest.TestCase):
         ig.asked = None
         ig_career.click(ig, 'repair', '999')                       # (not my car: nothing)
         self.assertIsNone(ig.asked)
+
+    def test_a_historic_car_borrowed_for_the_off_weeks(self):
+        d = load('settled')
+        ig = Ig(d, sub='garage', api=Api(d))
+        node = json.dumps(ig_career.page(ig))
+        self.assertIn('career.borrow:MiniCooperS1275', node)
+        self.assertNotIn('career.borrow:Peugeot208Rally4', node)
+        ig_career.click(ig, 'borrow', 'MiniCooperS1275')
+        self.assertIn(career.eur(2800), ig.asked[1][0])
+        ig.asked[3]()
+        self.assertEqual(ig.app.api.posted, [('car/borrow', {'car': 'MiniCooperS1275'})])
+        e = json.loads(json.dumps(d))
+        e['cars'].append(dict(e['cars'][0], id=77, car='MiniCooperS1275', source='rent', active=False, fits=False, historic=True, rent=2800, estimate=None))
+        ig = Ig(e, sub='garage', api=Api(e))
+        self.assertIn('career.return:77', json.dumps(ig_career.page(ig)))
+        ig_career.click(ig, 'return', '77')
+        ig.asked[3]()
+        self.assertEqual(ig.app.api.posted, [('car/return', {'id': 77})])
 
     def test_the_servers_no_said_in_red(self):
         d = load('settled')
@@ -453,6 +462,63 @@ class Money(unittest.TestCase):
         self.assertEqual(career.condition_words({}), 'AS NEW')
         self.assertEqual(career.worst({'Engine': 62.4, 'GearBox': 80}), 62.4)
         self.assertEqual(career.worst(None), 100)
+
+
+class Superrally(unittest.TestCase):
+    """A career rally retired from: SUPERRALLY (its entry's superrallyOffer from the server: leaguesapi.js) asked, posted,
+    the entry running again at the Service Park, and DRIVE going on from there (leagueui.league_superrally)."""
+
+    def ev(self):
+        return {'id': 7, 'name': 'Rally Wales', 'status': 'open', 'stages': [{}] * 8, 'opens': 0, 'closes': 9e15,
+                'entry': {'status': 'dnf', 'done': 1, 'reason': 'crashed', 'superrallyOffer': {'at': 4, 'minutes': 5}}}
+
+    def test_the_button(self):
+        from acr_daily import ig_comp
+        ig = Ig(load('driving'))
+        node = ig_comp.event_action(ig, self.ev(), time.time() * 1000)
+        self.assertIn('SUPERRALLY  ›', json.dumps(node, ensure_ascii=False))
+        self.assertIn('superrally', json.dumps(node), 'its click: ig_comp superrally')
+        ev = self.ev()
+        ev['entry'].pop('superrallyOffer')
+        node = ig_comp.event_action(ig, ev, time.time() * 1000)
+        self.assertNotIn('SUPERRALLY', json.dumps(node, ensure_ascii=False), 'used, or no park left: DNF')
+
+    def test_a_park_of_its_own_at_the_power_stage(self):
+        """Back in at the Power Stage (no park of the event's there): the rally set up from it opens with a Service Park,
+        where the car's damage goes on and the minutes are paid (leagues.calendar, leagues.recover)."""
+        from acr_daily import leagues
+        ids = ['WelesS4HafrenSouthFullForward', 'WelesS4HafrenSouthFullReverse']
+        st = lambda k, service=False: {'stageId': ids[k % 2], 'weatherGame': 'Clear', 'startSeconds': 30000 + k, 'day': 1,
+                                       'service': service}
+        ev = {'id': 7, 'stages': [st(0, True), st(1), st(2), st(3), st(4, True), st(5), st(6), st(7)],
+              'entry': {'status': 'running', 'done': 7, 'superrally': 7, 'damage': {'no': 6, 'parts': {'Engine': 40}}}}
+        rec = leagues.recover(ev, 'none', None)
+        self.assertEqual((rec['start'], rec['damage']), (7, {'Engine': 40}))
+        cal = leagues.calendar(ev, rec['leg'], start=rec['start'])
+        self.assertEqual([c['service'] for c in cal], [True])
+        ev['entry']['superrally'] = None                 # (a plain recovery from SS8: no park the event hasn't)
+        self.assertEqual([c['service'] for c in leagues.calendar(ev, 0, start=7)], [False])
+
+    def test_asked_posted_then_driven_from_the_park(self):
+        ev = self.ev()
+        posted, driven = [], []
+        api = NS(superrally=lambda eid: posted.append(eid) or {'status': 'running', 'done': 4, 'superrally': 4,
+                                                             'damage': {'no': 3, 'parts': {'Engine': 40}}})
+        me = NS(_league_event={7: ev}.get, api=api, root=None, sub_l=NS(configure=lambda **k: None),
+                _render_leagues=lambda: None, league_drive=driven.append)
+        me._league_superrallied = lambda eid, r: leagueui.LeaguesUI._league_superrallied(me, eid, r)
+        with mock.patch.object(leagueui.messagebox, 'askyesno', return_value=True) as asked, \
+                mock.patch.object(leagueui.threading, 'Thread', SyncThread), \
+                mock.patch.object(leagueui, '_c', return_value=NS(ui=lambda root, fn, *a: fn(*a))), \
+                mock.patch.object(leagueui.leagues, 'forget_parked'):
+            leagueui.LeaguesUI.league_superrally(me, 7)
+        self.assertIn('SS5', asked.call_args[0][1])
+        self.assertIn('5 minutes', asked.call_args[0][1])
+        self.assertEqual(posted, [7])
+        e = ev['entry']
+        self.assertEqual((e['status'], e['done'], e['superrally'], e['damage']['no']), ('running', 4, 4, 3))
+        self.assertNotIn('superrallyOffer', e)
+        self.assertEqual(driven, [7])
 
 
 if __name__ == '__main__':

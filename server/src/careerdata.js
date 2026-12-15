@@ -1,13 +1,13 @@
 // CAREER's rules and numbers (docs/career.md), no database: the year (4 seasons of 13 weeks, five rallies each), the
-// ladder (5 tiers, each with a Modern and a Historic championship, like the world championship's classes on one
-// event: every tier drives the same rally, the lower ones fewer of its stages), the money (what comes in, what goes
+// ladder (5 tiers, one championship each, like the world championship's classes on one event: every tier drives the
+// same rally, the lower ones fewer of its stages; a pyramid of groups of 30), the money (what comes in, what goes
 // out), the cars (the dealer's numbered production runs, prices, condition, the auction house's guide prices), the
 // sponsor (one a season: a target and a rival each rally), promotion and relegation. src/career.js uses them with the
 // database; the app gets the numbers it shows from GET /api/career.
 //
 // The user, 15 Dec 2026, on the players' feedback: "Lets cut on management and focus more on rally. I like rivals (beat
 // this rival) and target (set by sponsors btw)"; "i like the thing about damage carrying over"; "i liked paying money for
-// repairs". So: no entry fee (the sponsor's), no crew, insurance, rent, overdraft, pitches, image, teams, jobs or
+// repairs". So: no entry fee (the sponsor's), no crew, insurance, overdraft, pitches, image, teams, jobs or
 // reputation; repairs are the driver's one bill, and nobody goes below zero.
 //
 // The user, 7 Dec 2026: "in the season there should be 5 main rallies (with points) ... Rookies it's 8 stages variant,
@@ -31,10 +31,10 @@ export const CAREER = {
   rallyWeeks: [1, 4, 7, 10, 12],      // the week each opens (on its Tuesday): weeks 3, 6 and 9 are the side events'
   rallyDays: [14, 14, 14, 14, 7],     // how long each is open: the Finale only its week
   startMoney: 25000,                  // a new car (14,000 to 20,000) and money for its repairs (docs/career.md)
-  minRounds: 3,                       // rallies started in a season to be classified for promotion / relegation
+  // rallies started in a season to be classified: none, everyone in a group is (the user, 14 Dec 2026: "whoever is not
+  // active in the group gets 0. Remove requirement on attending 1 event")
+  minRounds: 0,
   best: 4,                            // the best 4 of the 5 count
-  up: 0.2, down: 0.15,                // the top 20 % of a group go up, the bottom 15 % down
-  claimWeeks: 4,                      // a promotion waiting for its licence: taken at once in a season's first 4 weeks
   // every finisher of a full group (30) scores, so every place is worth a fight (players' feedback, 15 Dec 2026: only the
   // top ten of 30 did): 60 for the win, 22 for P10, then one less a place, 1 for P30; a DNF 0. The Power Stage (each
   // tier's last stage): its ten fastest finishers, 10 to 1
@@ -161,11 +161,13 @@ export function sidePay(kind, tierId, f, purse = null) {
 // Hardcore Mode everywhere, no respawn (the user, 7 Dec 2026: "for career mode throughout its hardcore mode and no
 // respawns"): the game locks damage, wear, failures and penalties at Realistic (docs/hardcore-and-assists.md); a car that
 // can't go on is retired (a DNF). The same for every tier: the tiers differ by their share of the route.
+// superrally: a retirement may rejoin once, at the next Service Park or else at the Power Stage (a park of its own
+// there), each stage missed counted as these minutes (the user, 14 Dec 2026; leagues.js eventStandings, superrallyAt)
 export const CAREER_RULES = { penalty: 'realistic', respawn: false, damage: true, damageIntensity: 'realistic', wear: 'realistic',
-  failures: 'realistic', hardcore: true, assists: 'any' };
+  failures: 'realistic', hardcore: true, assists: 'any', superrally: 30 };
 // stages: how much of the rally's route a tier drives (from SS1: Rookie day 1, Club and day 2's morning loop, National
-// days 1 and 2, Continental and day 3's first loop, World all of it); licence: the one needed to race in the tier
-// (Rookie's to start a career: bronze or better on all its tests, the user, 7 Dec 2026)
+// days 1 and 2, Continental and day 3's first loop, World all of it); licence: the tier's licence, whose medals pay
+// the career (none is needed: the user, 14 Dec 2026, "doing licence as mandatory is a bit tough")
 export const TIERS = [
   { id: 'rookie', name: 'Rookie', m: 1, licence: 'rookie', stages: 8, finaleStages: 4, rules: CAREER_RULES },
   { id: 'club', name: 'Club', m: 2, licence: 'club', stages: 12, finaleStages: 6, rules: CAREER_RULES },
@@ -176,27 +178,37 @@ export const TIERS = [
 export const tierOf = (id) => TIERS.find((t) => t.id === id) || null;
 export const tierIndex = (id) => TIERS.findIndex((t) => t.id === id);
 
+// One championship a tier, modern cars (the user, 14 Dec 2026: "I think the 2 classes thing is complicated. Why not just
+// have 1 class ... And have historic events instead"): each tier's historic class (HISTORIC) is raced in its off-week
+// side events (src/careersides.js), in a historic car of the driver's own (bought, won or borrowed).
 export const CHAMPS = [
-  { key: 'rookie-m', tier: 'rookie', side: 'modern', name: 'Junior Rally Cup', classes: ['Rally4'] },
-  { key: 'rookie-h', tier: 'rookie', side: 'historic', name: 'Historic Trophy', classes: ['H3'] },
-  { key: 'club-m', tier: 'club', side: 'modern', name: 'Kit Car Cup', classes: ['K11'] },
-  { key: 'club-h', tier: 'club', side: 'historic', name: 'Classic Club Series', classes: ['H2'] },
-  { key: 'national-m', tier: 'national', side: 'modern', name: 'National Rally2', classes: ['Rally2/R5'] },
-  { key: 'national-h', tier: 'national', side: 'historic', name: 'National Historic', classes: ['H1'] },
-  { key: 'continental-m', tier: 'continental', side: 'modern', name: 'Group A Masters', classes: ['A8 EVO2', 'A8 EVO3'] },
-  { key: 'continental-h', tier: 'continental', side: 'historic', name: 'Group B Trophy', classes: ['B2', 'B1'] },
-  { key: 'world-m', tier: 'world', side: 'modern', name: 'World Rally Series', classes: ['WR EVO1', 'WR EVO2'] },
-  { key: 'world-h', tier: 'world', side: 'historic', name: 'Group S Legends', classes: ['S'] },
+  { key: 'rookie-m', tier: 'rookie', name: 'Junior Rally Cup', classes: ['Rally4'] },
+  { key: 'club-m', tier: 'club', name: 'Kit Car Cup', classes: ['K11'] },
+  { key: 'national-m', tier: 'national', name: 'National Rally2', classes: ['Rally2/R5'] },
+  { key: 'continental-m', tier: 'continental', name: 'Group A Masters', classes: ['A8 EVO2', 'A8 EVO3'] },
+  { key: 'world-m', tier: 'world', name: 'World Rally Series', classes: ['WR EVO1', 'WR EVO2'] },
 ];
+/** Each tier's historic class, for its off-week side events (no championship, no points). */
+export const HISTORIC = [
+  { key: 'rookie-h', tier: 'rookie', name: 'Historic H3', classes: ['H3'] },
+  { key: 'club-h', tier: 'club', name: 'Historic H2', classes: ['H2'] },
+  { key: 'national-h', tier: 'national', name: 'Historic H1', classes: ['H1'] },
+  { key: 'continental-h', tier: 'continental', name: 'Group B', classes: ['B2', 'B1'] },
+  { key: 'world-h', tier: 'world', name: 'Group S', classes: ['S'] },
+];
+const ALL_CLASSES = [...CHAMPS, ...HISTORIC];
 export const champOf = (key) => CHAMPS.find((c) => c.key === key) || null;
 export const champsOfTier = (tier) => CHAMPS.filter((c) => c.tier === tier);
-/** The other championship of the same side one tier up or down (a promotion keeps a driver Modern or Historic). */
+export const historicOf = (tier) => HISTORIC.find((c) => c.tier === tier) || null;
+/** The championship one tier up or down, or null. */
 export function champMoved(key, dir) {
   const c = champOf(key);
-  const t = TIERS[tierIndex(c.tier) + dir];
-  return t ? CHAMPS.find((x) => x.tier === t.id && x.side === c.side).key : null;
+  const t = c && TIERS[tierIndex(c.tier) + dir];
+  return t ? champsOfTier(t.id)[0].key : null;
 }
-export const carsOfChamp = (key) => { const c = champOf(key); return c ? CARS.filter((x) => c.classes.includes(x.cls)) : []; };
+export const carsOfChamp = (key) => { const c = champOf(key) || HISTORIC.find((x) => x.key === key); return c ? CARS.filter((x) => c.classes.includes(x.cls)) : []; };
+/** A tier's cars, its championship's and its historic class's. */
+export const carsOfTier = (tier) => ALL_CLASSES.filter((c) => c.tier === tier).flatMap((c) => carsOfChamp(c.key));
 export const carFitsChamp = (carId, key) => carsOfChamp(key).some((c) => c.id === carId);
 /** The championships a car is raced in (a used car's market, a team's makes). */
 export const champsOfCar = (carId) => CHAMPS.filter((c) => carFitsChamp(carId, c.key)).map((c) => c.key);
@@ -293,7 +305,13 @@ export const ECON = {
   patch: 40,                                          // the free patch-up: the life a part starts a rally with at least
                                                       // when its driver can't pay for it
   seasonPrizes: [15000, 9000, 6000, 4000, 2500], promotion: 10000,
-  licence: 4000, licenceGold: 150, goldLicence: 3000, // a licence earned; a test's gold; gold on all of a licence's tests
+  licence: 4000, goldLicence: 3000,                    // a licence earned (a medal on all its tests); gold on all of them
+  // each licence test's medal, once (the user, 14 Dec 2026: "every test passed (with a medal) gets some kind of money"):
+  // what each medal is worth in all; a better one later pays the difference. x the licence's tier's M
+  licenceMedals: { bronze: 150, silver: 300, gold: 550 },
+  // a historic car borrowed for the off weeks: dearer (the user, 14 Dec 2026: "you can borrow a car (expensive) or you
+  // can use your own (encourages to buy more cars)"): a Rookie's Mini €2,800 an event, about what the event pays
+  historicRentShare: 0.2,
 };
 export const PART_WEIGHT = { engine: 3, gearbox: 2, turbo: 2, radiator: 1 };
 export const partWeight = (part) => {
@@ -357,13 +375,16 @@ export function patchUp(condition, money, tierId) {
 // so could be broken heavily." A model's production run: a new batch each season, numbered (chassis 1 to the run),
 // smaller the higher the car races (its lowest tier).
 export const PRODUCTION = { rookie: 40, club: 30, national: 20, continental: 12, world: 8 };
-/** The lowest tier a car races in (its championships'), or null. */
+/** The lowest tier a car races in (its championship's or historic class's), or null. */
 export const carTier = (carId) => {
-  const ks = CHAMPS.filter((c) => carsOfChamp(c.key).some((x) => x.id === carId)).map((c) => tierIndex(c.tier));
+  const ks = ALL_CLASSES.filter((c) => carsOfChamp(c.key).some((x) => x.id === carId)).map((c) => tierIndex(c.tier));
   return ks.length ? TIERS[Math.min(...ks)].id : null;
 };
 /** A model's run in a season (how many the dealer gets). */
 export const runOf = (carId) => PRODUCTION[carTier(carId)] || 0;
+/** What a historic car borrowed for the off weeks costs an event: 20 % of its price. */
+export const rentPrice = (carId) => Math.round((PRICES[carId] || 0) * ECON.historicRentShare / 10) * 10;
+
 export const AUCTION = {
   hours: [24, 48, 72],              // how long a lot is open
   snipeMs: 5 * 60000,               // a bid in the last 5 minutes: 5 minutes more
@@ -399,7 +420,7 @@ export const increment = (top) => (top < 10000 ? 250 : top < 50000 ? 500 : top <
  *  (seasons old), hours}]. Some are wrecks; some ex-works. */
 export function houseLots(wk, tierId) {
   const rand = seeded(`lots:${wk}:${tierId}`);
-  const pool = [...new Set(champsOfTier(tierId).flatMap((c) => carsOfChamp(c.key).map((x) => x.id)))];
+  const pool = [...new Set(carsOfTier(tierId).map((x) => x.id))];
   const out = [];
   for (let i = 0; i < AUCTION.lots && pool.length; i++) {
     const car = pool[Math.floor(rand() * pool.length)];
@@ -504,12 +525,36 @@ const shuffle = (a, rand) => { const x = [...a]; for (let i = x.length - 1; i > 
 
 // ------------------------------------------------------------------ groups
 
-// The user, 14 Dec 2026: "Figure out a way to distribute people." A championship of more than 30 drivers is split into
-// groups of 20 to 30, dealt at each season's start by driver rating (the strongest to each group in turn, back and
-// forth), so every group's field is as strong as the others; a driver joining mid-season goes into the smallest. Every
+// The pyramid (the user, 14 Dec 2026, for ~300 drivers: groups of 30, "regroup groups to 1,2,4,8, and rookies. But last
+// 10 people get downgrades"): World 1 group, Continental 2, National 4, Club 8, Rookie everyone else. Each tier's drivers
+// are dealt into its groups at each season's start by driver rating (the strongest to each group in turn, back and
+// forth), so a tier's groups are as strong as each other; a driver joining mid-season goes into Rookie's smallest. Every
 // group drives the same rallies on the same roads; points, prize money, promotion, targets and rivals are a group's.
+//   up / down: how many of the tier go up / down at a season's end, shared out between its groups: every group's top 5
+//   up and bottom 10 down (World none up; Rookie's top 80 of the tier up). With these the pyramid stays full: a group
+//   of 30 loses 15 and gets 15 back, 5 from the group above (its 10 down shared between two) and 10 from the two below.
+//   Everyone in a group is in its standings, a season not driven at 0 points (the user: "whoever is not active in the
+//   group gets 0 ... Even if they dont take part at all, they will get degraded").
+//   placesOf: the tier's places (Rookie: no end); empty ones are filled from the best of the tier below (career.js vacancyStmts).
 export const GROUPS = { max: 30 };
-export const groupsFor = (n) => Math.max(1, Math.ceil(n / GROUPS.max));
+export const PYRAMID = {
+  world: { groups: 1, up: 0, down: 10 },
+  continental: { groups: 2, up: 10, down: 20 },
+  national: { groups: 4, up: 20, down: 40 },
+  club: { groups: 8, up: 40, down: 80 },
+  rookie: { groups: null, up: 80, down: 0 },
+};
+export const placesOf = (tierId) => (PYRAMID[tierId].groups ? PYRAMID[tierId].groups * GROUPS.max : Infinity);
+/** How many groups a tier of n drivers is dealt into: groups of 30, at most the tier's (Rookie: as many as it takes). */
+export const groupsFor = (n, tierId = 'rookie') => {
+  const k = Math.max(1, Math.ceil(n / GROUPS.max));
+  return PYRAMID[tierId] && PYRAMID[tierId].groups ? Math.min(PYRAMID[tierId].groups, k) : k;
+};
+/** A tier's up or down shared out between its g groups: [per group] (the remainder to the first). */
+export const shareOf = (total, g) => Array.from({ length: g }, (_, i) => Math.floor(total / g) + (i < total % g ? 1 : 0));
+/** The money a career starts with in a tier (the cheapest championship car of the tier and €11,000 x M to run it;
+ *  Rookie the plain start: the 208 and four rallies): a driver seeded higher as the career opens gets the difference. */
+export const START_MONEY = { rookie: 25000, club: 74000, national: 139000, continental: 238000, world: 556000 };
 export const groupName = (g) => String.fromCharCode(64 + Math.max(1, g || 1));   // 1 -> A
 /** sids strongest first -> Map sid -> group (1..n), dealt back and forth. */
 export function dealGroups(sids, n = groupsFor(sids.length)) {
@@ -525,12 +570,13 @@ export function dealGroups(sids, n = groupsFor(sids.length)) {
 
 /** A championship's season, ended: rows [{steamId, rank, rounds (started)}] in standings order; tierId. -> {classified
  *  (the drivers with CAREER.minRounds or more, in order), up: [steamIds], down: [steamIds]}. */
-export function promotionOf(rows, tierId) {
+export function promotionOf(rows, tierId, nUp = null, nDown = null) {
   const ti = tierIndex(tierId);
   const classified = rows.filter((r) => r.rounds >= CAREER.minRounds);
   const n = classified.length;
-  const up = ti < TIERS.length - 1 && n ? classified.slice(0, Math.max(1, Math.ceil(CAREER.up * n))).map((r) => r.steamId) : [];
-  const nDown = ti > 0 ? Math.floor(CAREER.down * n) : 0;
-  const down = nDown ? classified.slice(n - nDown).map((r) => r.steamId).filter((s) => !up.includes(s)) : [];
+  const u = ti < TIERS.length - 1 ? (nUp == null ? PYRAMID[tierId].up : nUp) : 0;
+  const dn = ti > 0 ? Math.min(nDown == null ? PYRAMID[tierId].down : nDown, Math.max(0, n - u)) : 0;
+  const up = classified.slice(0, u).map((r) => r.steamId);
+  const down = dn ? classified.slice(n - dn).map((r) => r.steamId).filter((x) => !up.includes(x)) : [];
   return { classified, up, down };
 }

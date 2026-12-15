@@ -34,9 +34,11 @@ test('the page: the ladder, the season\'s five rallies, the route, the garage, t
   // ROAD TO PRO: best 4 of 5, the Finale's points, groups, the sponsor market, the press, the calendar buttons
   assert.match(body, /The best 4 of the 5 count/);
   assert.match(body, /Every finisher scores.*90 for the win, 15 for the fastest/);
-  assert.match(body, /split into even groups/);
+  assert.match(body, /Groups of 30, dealt by driver rating/);
   assert.match(body, /P19 or better.*P14 or better.*P9 or better/s, 'the three offers');
   assert.match(body, /You never go below zero/);
+  assert.match(body, /every group's top 5 go up and its bottom 10 go down/);
+  assert.match(body, /No licence is needed to race/);
   assert.doesNotMatch(body, /overdraft|insured|reputation|backer|pitch/i, 'the management that was cut');
   assert.match(body, /The press/);
   assert.doesNotMatch(body, /[Ss]anction/);
