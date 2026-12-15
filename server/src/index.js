@@ -82,7 +82,7 @@ import { setupsApi } from './setups.js';
 import { setupPage, setupsPage } from './setupspage.js';
 import { publicApi } from './publicapi.js';
 import { siteHookTick } from './sitehooks.js';
-import { EMBED_HEADERS, embedPage } from './embeds.js';
+import { EMBED_HEADERS, embedKind, embedPage } from './embeds.js';
 import { developersPage } from './developerspage.js';
 import { donatePage } from './donatepage.js';
 import { broadcastPage, BROADCAST_HEADERS } from './broadcast.js';
@@ -1750,9 +1750,9 @@ async function route(req, env, ctx, L) {
       return publicApi(req, env, ctx, url, path, (p) => route(new Request(url.origin + p), env, ctx, L));
     }
     // embeds (src/embeds.js): pages any site may frame; the developers' page (src/developerspage.js)
-    const em = req.method === 'GET' && path.match(/^\/embed\/(event|championship)\/([a-z0-9]{8}|\d+)(\/live)?$/);
-    if (em && ((em[1] === 'event' && /^\d+$/.test(em[2])) || (em[1] === 'championship' && !em[3] && /^[a-z0-9]{8}$/.test(em[2])))) {
-      return new Response(inLang(L, () => embedPage(em[3] ? 'live' : em[1], em[2], url.searchParams, env.SITE_URL || url.origin)),
+    const ek = req.method === 'GET' && path.startsWith('/embed/') && embedKind(path);
+    if (ek) {
+      return new Response(inLang(L, () => embedPage(ek.kind, ek.id, url.searchParams, env.SITE_URL || url.origin)),
         { headers: EMBED_HEADERS });
     }
     // broadcast overlays (src/broadcast.js): TV graphics for a stream's browser source
