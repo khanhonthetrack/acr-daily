@@ -124,6 +124,11 @@ test('a driver away: a "where" bet, closed when they are far enough, settled by 
   const v = await betsView(s.env, s.at());
   assert.equal(v.bet.status, 'resolved');
   assert.deepEqual(v.leaders.map((x) => ({ ...x })), [{ name: 'GravelGremlin', won: 1500, bets: 1 }]);
+  // all days: summed per viewer, under their latest name
+  s.db.prepare("INSERT INTO stream_bet_wins (twitch_id, date, name, won, bets) VALUES (?, '2026-01-01', 'OldName', 700, 2), ('x9', '2026-01-01', 'Other', 2000, 1)")
+    .run(String(JSON.parse(b.top)[0].id));
+  const v2 = await betsView(s.env, s.at());
+  assert.deepEqual(v2.allTime.map((x) => ({ ...x })), [{ name: 'GravelGremlin', won: 2200, bets: 3 }, { name: 'Other', won: 2000, bets: 1 }]);
   // the same driver never twice on the same daily; and the next bet waits for the result to be seen
   await s.tick();
   assert.equal(s.db.prepare('SELECT COUNT(*) AS n FROM stream_bets').get().n, 1);

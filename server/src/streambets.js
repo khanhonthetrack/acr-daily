@@ -571,12 +571,16 @@ const viewBet = (b) => (b ? { id: b.id, kind: b.kind, date: b.date, slot: b.slot
 
 /** GET /api/broadcast/bets: the bet on the card now (running, or ended in the last SHOW_MS) and today's best predictors. */
 export async function betsView(env, now = Date.now()) {
-  const [cur, st, top] = await env.DB.batch([
+  const [cur, st, top, all] = await env.DB.batch([
     env.DB.prepare(`SELECT * FROM stream_bets WHERE status IN ('open', 'locked') OR settled > ? ORDER BY id DESC LIMIT 1`).bind(now - SHOW_MS),
     env.DB.prepare('SELECT paused FROM stream_bets_state WHERE id = 1'),
     env.DB.prepare('SELECT name, won, bets FROM stream_bet_wins WHERE date = ? ORDER BY won DESC LIMIT 5').bind(dayOf(now)),
+    // (all days: the name of their last win)
+    env.DB.prepare(`SELECT (SELECT name FROM stream_bet_wins x WHERE x.twitch_id = w.twitch_id ORDER BY date DESC LIMIT 1) AS name,
+      SUM(won) AS won, SUM(bets) AS bets FROM stream_bet_wins w GROUP BY twitch_id ORDER BY SUM(won) DESC LIMIT 5`),
   ]);
-  return { now, paused: !!(st.results[0] && st.results[0].paused), bet: viewBet(betRow(cur.results[0])), leaders: top.results };
+  return { now, paused: !!(st.results[0] && st.results[0].paused), bet: viewBet(betRow(cur.results[0])), leaders: top.results,
+    allTime: all.results };
 }
 
 /** The control page's: the state, the bet, the last bets, the last error. */

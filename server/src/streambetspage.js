@@ -20,7 +20,7 @@ const keyOf = (q) => (/^[0-9a-f]{24}$/.test(q.get('key') || '') ? q.get('key') :
 export function betsCardPage(q) {
   const num = (k, d, lo, hi) => Math.max(lo, Math.min(hi, Number.isFinite(+q.get(k)) && q.get(k) !== null && q.get(k) !== '' ? +q.get(k) : d));
   const cfg = { key: keyOf(q), feed: q.get('feed') === '1', x: num('x', 28, 0, 1400), y: num('y', 110, 0, 1000), sfx: q.get('sfx') !== '0',
-    vol: num('vol', 0.5, 0, 1), demo: q.get('demo') === '1', bg: q.get('bg') === '1' };
+    vol: num('vol', 0.5, 0, 1), demo: q.get('demo') === '1', bg: q.get('bg') === '1', board: num('board', 4, 0, 60), demoBoard: q.get('demo') === 'board' };
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>ACR DAILY: Predictions</title><meta name="robots" content="noindex">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&display=swap">
 <style>
@@ -68,6 +68,7 @@ export function betsCardPage(q) {
 .lr span:first-child{width:28px;height:22px;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--navy);font-size:16px;font-weight:800}
 .lr:first-of-type span:first-child{background:#FFD23F}
 .lr .x{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}.lr .w{color:var(--win)}
+.lr .b{font-size:16px;font-weight:600;color:var(--dim)}
 .flash{position:absolute;left:0;right:0;top:-34px;height:30px;display:flex;align-items:center;justify-content:flex-end;opacity:0}
 .flash span{background:#FFD23F;color:var(--navy);font-weight:800;font-size:18px;letter-spacing:.16em;padding:3px 12px;transform:skewX(-10deg)}
 .flash.go{animation:fl 4s ease-out}
@@ -95,7 +96,8 @@ function chime(){if(!C.sfx)return;try{AC=AC||new (window.AudioContext||window.we
   [[880,0],[1175,.09],[1568,.18]].forEach(function(p){var o=AC.createOscillator(),g=AC.createGain();o.type='triangle';o.frequency.value=p[0];
     g.gain.setValueAtTime(0,t+p[1]);g.gain.linearRampToValueAtTime(C.vol*.35,t+p[1]+.02);g.gain.exponentialRampToValueAtTime(.001,t+p[1]+.5);o.connect(g);g.connect(AC.destination);o.start(t+p[1]);o.stop(t+p[1]+.55)})}catch(e){}}
 function draw(){var card=$('card');var now=Date.now()+SKEW;
-  if(!B){card.classList.remove('in');SHOWN=null;return}
+  $('ss').style.display='';
+  if(!B){SHOWN=null;if(!board(now))card.classList.remove('in');return}
   if(SHOWN!==B.id){SHOWN=B.id;if(B.status==='open'){var f=$('flash');f.classList.remove('go');void f.offsetWidth;f.classList.add('go');chime()}}
   card.classList.add('in');card.classList.toggle('lock',B.status!=='open');
   $('ss').textContent='SS'+B.slot;$('ti').textContent=B.title;
@@ -136,17 +138,33 @@ function draw(){var card=$('card');var now=Date.now()+SKEW;
   else if(B.status==='resolved'&&B.top&&B.top[0]&&!late){ft.appendChild(el('span',null,'🏆'));ft.appendChild(el('b',null,B.top[0].name));ft.appendChild(el('span',null,'won '+n(B.top[0].won)+' points'))}
   else if(B.status==='resolved'){ft.appendChild(el('b',null,n(tot)+' points'));ft.appendChild(el('span',null,'paid out'))}
   else if(!late)ft.appendChild(el('span',null,'Everyone gets their points back'))}
-var LEAD=[];
+var LEAD=[],ALL=[];
+// between bets, every C.board minutes for 20 s: the best predictors, today and all time in turn
+function board(now){if(!C.board)return false;var per=C.board*60000,k=Math.floor(now/per);if(now-k*per>=20000)return false;
+  var today=k%2===0&&LEAD.length,list=today?LEAD:ALL;if(!list.length)return false;
+  var card=$('card');card.classList.add('in');card.classList.remove('lock');$('ss').style.display='none';
+  var st=$('st');st.className='st';st.textContent='LEADERBOARD';
+  $('ti').textContent=today?"TODAY'S BEST PREDICTORS":'ALL-TIME BEST PREDICTORS';
+  $('sub').innerHTML='';$('sub').appendChild(el('span',null,'Channel Points won on ACR DAILY predictions'));
+  $('os').innerHTML='';$('res').className='res';
+  var lb=$('lb');lb.className='lb on';lb.innerHTML='';
+  list.slice(0,5).forEach(function(x,i){var r=el('div','lr');r.appendChild(el('span',null,String(i+1)));r.appendChild(el('span','x',x.name));
+    r.appendChild(el('span','b',x.bets+' win'+(x.bets===1?'':'s')));r.appendChild(el('span','w','+'+n(x.won)));lb.appendChild(r)});
+  var ft=$('ft');ft.className='ft';ft.innerHTML='';ft.appendChild(el('span','tw','Next prediction:'));ft.appendChild(el('span',null,'when a driver starts a daily stage'));
+  return true}
 function camQ(){if(!C.feed||!F||!F.on||!F.driver||!F.driver.name)return '';var m=F.page&&String(F.page).match(/\\/broadcast\\/daily\\/(\\d)/);
   return '&cam='+encodeURIComponent(F.driver.name)+(m?'&camslot='+m[1]:'')}
 function poll(){var t0=Date.now();fetch('/api/broadcast/bets?key='+encodeURIComponent(C.key)+camQ(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
-  SKEW=j.now-Date.now()+(Date.now()-t0)/2;var was=B&&B.id;B=j.bet;LEAD=j.leaders||[];
+  SKEW=j.now-Date.now()+(Date.now()-t0)/2;var was=B&&B.id;B=j.bet;LEAD=j.leaders||[];ALL=j.allTime||[];
   if(B&&B.date&&(B.subject.sid)&&!B.settled)liveOf(B);else LV=null;draw()}).catch(function(){}).then(function(){setTimeout(poll,3000)})}
 function liveOf(b){fetch('/api/v1/dailies/'+b.date+'/'+b.slot+'/live',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){LV=j;LV.at=Date.now()}).catch(function(){})}
 function feed(){fetch('/feed.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){F=j}).catch(function(){F=null})}
 if(C.demo){var t=Date.now();B={id:1,kind:'where',slot:1,date:'',title:'Where does KHANH finish SS1?',status:'open',opened:t,locks:t+60000,
   outcomes:[{key:'b1',title:'Top 3',points:12400,users:9},{key:'b2',title:'P4-10',points:8150,users:14},{key:'b3',title:'P11 or lower',points:2300,users:4},{key:'dnf',title:'No time (DNF)',points:900,users:3}],
   subject:{name:'Khanh',country:'fr',sid:'demo'}};LV={at:Date.now(),drivers:[{steamId:'demo',state:'live',progress:.08,totalMs:21400}]};LEAD=[{name:'GravelGremlin',won:15400},{name:'FlatOutFinn',won:9020},{name:'RallyFan_99',won:4100}];draw();setInterval(draw,500);return}
+if(C.demoBoard){LEAD=[{name:'GravelGremlin',won:15400,bets:3},{name:'FlatOutFinn',won:9020,bets:2},{name:'RallyFan_99',won:4100,bets:1}];
+  ALL=[{name:'FlatOutFinn',won:88200,bets:14},{name:'GravelGremlin',won:61950,bets:9},{name:'Sideways_Sam',won:30010,bets:6},{name:'RallyFan_99',won:12500,bets:4},{name:'PaceNotePete',won:7300,bets:2}];
+  C.board=1/3;draw();setInterval(draw,500);return}
 poll();setInterval(draw,500);if(C.feed){feed();setInterval(feed,1000)}
 })();</script></body></html>`;
 }
