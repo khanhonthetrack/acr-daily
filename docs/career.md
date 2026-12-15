@@ -105,7 +105,7 @@ everyone drives, some drive more.
 **The Season Finale** (the user: "last week is a special week event to get money as usual, and the
 delegation/relegation happens"): one day, a loop of 4 roads driven twice (8 stages: an event's most in a day), a Service
 Park before each pass; Rookie drives the first loop (4), Club 6, National and up all 8. Entry ×1.5, prize money ×2,
-points ×1.5 (38-27-23-18-15-12-9-6-3-2, the Power Stage 8-6-5-3-2).
+points ×1.5 (90 for the win, 33 for P10, 2 for P30; the Power Stage 15-14-12-11-9-8-6-5-3-2).
 
 Every career event (the championships' rallies, the side events) is in the game's **Hardcore Mode
 with no respawn** (`CAREER_RULES`; the user, 7 Dec 2026): damage, wear, failures and penalties locked at Realistic, and
@@ -114,7 +114,9 @@ are hidden until a driver's DRIVE; the results show as they come in.
 
 ### Points, promotion, relegation
 
-- Points, the world championship's: 25-18-15-12-10-8-6-4-2-1 to the top ten; the Power Stage 5-4-3-2-1 (the Finale's ×1.5). **The
+- Points to **every finisher** of a group (30 at most), so the midfield and the relegation places are fought for too
+  (players' feedback, 15 Dec 2026): 60-50-43-38-34-31-28-26-24-22 for P1 to P10, then 20 for P11 and one less a place, to
+  1 for P30; a DNF nothing. The Power Stage 10 to 1 for its ten fastest (finishers only). The Finale's ×1.5. **The
   best 4 of the 5 count**: once all five have run, the lowest is dropped (missing one is the drop).
 - At the season's end, of the drivers who started 3 rallies or more, **in each group**:
   - the **top 20 %** (at least one: the champion) go **up** a tier, if they hold the next tier's licence. Without it the

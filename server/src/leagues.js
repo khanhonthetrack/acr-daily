@@ -385,7 +385,10 @@ export function checkSeason(b) {
 /** How a season scores, in words (the website and the Discord posts). */
 export function describeSeason(s) {
   const t = s.points.table;
-  let out = `${t.join('-')} points for P1–P${t.length}` + (s.points.finisher ? `, then ${s.points.finisher} for every finisher` : '');
+  // (a long table going down by one a place after P10, CAREER's: in words, not 30 numbers)
+  const tail = t.length > 11 && t.slice(11).every((x, i) => x === t[10 + i] - 1);
+  let out = (tail ? `${t.slice(0, 10).join('-')} points for P1–P10, then ${t[10]} for P11 and one less a place to ${t[t.length - 1]} for P${t.length}`
+    : `${t.join('-')} points for P1–P${t.length}`) + (s.points.finisher ? `, then ${s.points.finisher} for every finisher` : '');
   if (s.power && s.power.length) out += `; Power Stage (each event's last stage): ${s.power.join('-')} bonus points`;
   if (s.drop) out += `; each driver's ${s.drop === 1 ? 'worst round is' : `${s.drop} worst rounds are`} dropped`;
   return out + '. A DNF or DSQ scores nothing.';

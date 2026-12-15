@@ -277,7 +277,8 @@ def start_page(ig, d, subs):
              'one day of stages: double the prize money, half as many points again. Week 13 is the off-season. The best 4 of the 5 count.'),
            _('Every rally is one 20-stage route over three days. Each tier drives a part of it: Rookie the first 8 '
              'stages, Club 12, National 16, Continental 18, World all 20. Everyone drives; some drive more.'),
-           _('Points as the world championship: 25-18-15-12-10-8-6-4-2-1, and 5-4-3-2-1 on the Power Stage. Past 30 drivers a '
+           _('Every finisher scores: 60 points for the win, 22 for P10, down to 1 for P30, and 10 to 1 for the ten fastest on the '
+             'Power Stage. A retirement scores nothing. Past 30 drivers a '
              'championship is split into even groups; the top 20 %% of a group go up a tier at the season\'s end (with its licence), '
              'the bottom 15 %% down.') % (),
            _('You start with %s of savings and a backer from home: a new Mini and four rallies. Buy from the showroom\'s numbered '
@@ -594,10 +595,11 @@ def standings(ig, d, cr, m):
                                                               16, 'semi', SOFT), va='c'),
                  row(size(box(None, bg=BAD), w=4, h=20), txt(_('  the bottom %d %% go down') % round((rules.get('down') or 0.15) * 100), 16, 'semi', SOFT),
                      va='c', pad=[0, 6, 0, 0]),
-                 txt(_('Points: %s; the Power Stage %s. The Season Finale: %s. The best %d of %d count.') % (
-                     '-'.join(str(x) for x in (rules.get('points') or {}).get('table') or []),
+                 txt(_('Points: %s, then one less a place to P%d: every finisher scores, a retirement nothing. The Power Stage: %s. '
+                       'The Season Finale: half as many again. The best %d of %d count.') % (
+                     '-'.join(str(x) for x in ((rules.get('points') or {}).get('table') or [])[:11]),
+                     len((rules.get('points') or {}).get('table') or []),
                      '-'.join(str(x) for x in rules.get('power') or []),
-                     '-'.join(str(x) for x in ((rules.get('finale') or {}).get('points') or {}).get('table') or []),
                      rules.get('best') or 4, rules.get('rallies') or 5), 15, 'medium', MUTED, wrap=True, pad=[0, 12, 0, 0]),
                  txt(_('Groups: more than %d drivers in a championship are split into even groups, dealt by driver rating each season; '
                        'points, prize money and promotion are a group\'s.') % ((rules.get('groups') or {}).get('max') or 30),

@@ -30,13 +30,16 @@ export const CAREER = {
   best: 4,                            // the best 4 of the 5 count
   up: 0.2, down: 0.15,                // the top 20 % of a group go up, the bottom 15 % down
   claimWeeks: 4,                      // a promotion waiting for its licence: taken at once in a season's first 4 weeks
-  // the world championship's: the top ten score, the Power Stage (each tier's last stage) 5-4-3-2-1
-  points: { table: [25, 18, 15, 12, 10, 8, 6, 4, 2, 1], finisher: 0 }, power: [5, 4, 3, 2, 1],
+  // every finisher of a full group (30) scores, so every place is worth a fight (players' feedback, 15 Dec 2026: only the
+  // top ten of 30 did): 60 for the win, 22 for P10, then one less a place, 1 for P30; a DNF 0. The Power Stage (each
+  // tier's last stage): its ten fastest finishers, 10 to 1
+  points: { table: [60, 50, 43, 38, 34, 31, 28, 26, 24, 22, ...Array.from({ length: 20 }, (_, i) => 20 - i)], finisher: 1 },
+  power: [10, 9, 8, 7, 6, 5, 4, 3, 2, 1],
   // the Season Finale: one day (about half a tier's stages), its entry x1.5, its prize money x2, its points x1.5
   finale: { entry: 1.5, purse: 2, points: 1.5 },
 };
-/** The Finale's points: the table and the Power Stage's x1.5, rounded (38-27-23-18-15-12-9-6-3-2; 8-6-5-3-2). */
-export const FINALE_POINTS = { table: CAREER.points.table.map((x) => Math.round(x * CAREER.finale.points)), finisher: 0 };
+/** The Finale's points: the table and the Power Stage's x1.5, rounded (90-75-65-57-51-47-42-39-36-33, 30 for P11 to 2 for P30; 15-14-12-11-9-8-6-5-3-2). */
+export const FINALE_POINTS = { table: CAREER.points.table.map((x) => Math.round(x * CAREER.finale.points)), finisher: 1 };
 export const FINALE_POWER = CAREER.power.map((x) => Math.round(x * CAREER.finale.points));
 export const isFinale = (no) => no === CAREER.rallies;
 export const QUARTERS = ['Winter', 'Spring', 'Summer', 'Autumn'];

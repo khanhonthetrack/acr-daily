@@ -9,7 +9,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { leaguesApi } from '../src/leaguesapi.js';
 import { careerApi, careerLeagues, careerTick, closePress, dealSeasonGroups, drawRally, endSeason, makeSeason, settleRound } from '../src/career.js';
-import { CAREER, CHAMPS, champMoved, dealGroups, dealSeason, ECON, entryFee, estimateOf, finaleSlots, FINALE_POINTS, goalMet, groupsFor,
+import { CAREER, CHAMPS, champMoved, dealGroups, dealSeason, ECON, entryFee, estimateOf, finaleSlots, FINALE_POINTS, goalMet, GROUPS, groupsFor,
   guidePrice, houseLots, inOffSeason, matchPitches, objectiveUnits, offSeasonOf, pitchScore, pitchWindow, PRICES, promotionOf,
   purseOf, rallyAt, rallyWindow, repairQuote, roundRep, routeLoops, routeSlots, runOf, seasonAt, seasonByIndex, serviceRate, slotsOf,
   sponsorTerms, teamOffers, TIERS, weekIndex, jobsFor, careerWeather, seeded, ROTATIONS, OFF_WEEKS, sideCalendar, sideName, sidePay,
@@ -18,7 +18,7 @@ import { applyAnswers, contextsOf, QUESTIONS, roundQuestions } from '../src/care
 import { calendarEvents, careerCalendar, icsOf } from '../src/careercal.js';
 import { makeSides } from '../src/careersides.js';
 import { customSeries, liveApi, publish } from '../src/liverallies.js';
-import { catalog } from '../src/leagues.js';
+import { catalog, describeSeason } from '../src/leagues.js';
 import { routesRows } from '../src/leaguesapi.js';
 import { LICENCES, medalTimes, testId } from '../src/licences.js';
 import { MENU_NAMES } from '../src/stages.js';
@@ -133,7 +133,13 @@ test('a rally\'s route: three days, each a loop driven twice, 20 stages; each ti
   assert.ok(f.every((x) => x.day === 1));
   assert.deepEqual(f.filter((x) => x.service).map((x) => f.indexOf(x) + 1), [1, 5]);
   assert.deepEqual(TIERS.map((t) => t.finaleStages), [4, 6, 8, 8, 8]);
-  assert.deepEqual(FINALE_POINTS.table, [38, 27, 23, 18, 15, 12, 9, 6, 3, 2], 'the Finale\'s points x1.5');
+  // every finisher of a full group scores, each place more than the next; the Finale's x1.5
+  assert.equal(CAREER.points.table.length, GROUPS.max);
+  assert.deepEqual(CAREER.points.table.slice(0, 12), [60, 50, 43, 38, 34, 31, 28, 26, 24, 22, 20, 19]);
+  assert.equal(CAREER.points.table.at(-1), 1);
+  for (const t of [CAREER.points.table, FINALE_POINTS.table]) assert.ok(t.every((x, i) => x > 0 && (!i || x < t[i - 1])), t.join('-'));
+  assert.deepEqual(FINALE_POINTS.table.slice(0, 10), [90, 75, 65, 57, 51, 47, 42, 39, 36, 33], 'the Finale\'s points x1.5');
+  assert.match(describeSeason({ points: CAREER.points, power: CAREER.power }), /22 points for P1–P10, then 20 for P11 and one less a place to 1 for P30/);
   // no snow outside Winter but in Sweden
   const rand = seeded(5);
   for (let i = 0; i < 200; i++) assert.ok(!/Snow|Blizzard/.test(careerWeather('Monte Carlo', 2, rand)));

@@ -249,7 +249,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   <section class="sec"><h2>${esc(t('The points'))}</h2>
     <div class="two"><div class="box"><h4>${esc(t('Each rally'))}</h4><div class="pts">${R.points.table.map((p, i) => `<div${i < 3 ? ' class="pod"' : ''}><i>P${i + 1}</i><b>${p}</b></div>`).join('')}</div>
       <h4 style="margin-top:14px">${esc(t('Power Stage'))}</h4><div class="pts power">${R.power.map((p, i) => `<div><i>P${i + 1}</i><b>${p}</b></div>`).join('')}</div></div>
-      <div class="box"><h4>${esc(t('The season'))}</h4><p>${esc(t('The best {0} of the {1} count: the worst is dropped once all have run. The Season Finale pays {2} and {3} on its Power Stage. The Power Stage is your tier\'s last stage.', R.best, R.rallies, R.finale.points.table.join('-'), R.finale.power.join('-')))}</p>
+      <div class="box"><h4>${esc(t('The season'))}</h4><p>${esc(t('The best {0} of the {1} count: the worst is dropped once all have run. Every finisher scores; a retirement scores nothing. The Season Finale pays half as many points again: {2} for the win, {3} for the fastest on its Power Stage. The Power Stage is your tier\'s last stage.', R.best, R.rallies, R.finale.points.table[0], R.finale.power[0]))}</p>
         <p>${esc(t('Groups: a championship of more than {0} drivers is split into even groups, dealt by driver rating each season. Points, prize money, promotion and sponsor seats are a group\'s.', R.groups.max))}</p>
         <p>${esc(t('Season prizes: {0} (× the tier). Promotion {1}, a licence {2}, the gold licence {3}.', R.econ.seasonPrizes.map((p, i) => `P${i + 1} ${eur(p)}`).join(' · '), eur(R.econ.promotion), eur(R.econ.licence), eur(R.econ.goldLicence)))}</p></div></div></section>
 

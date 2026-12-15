@@ -30,11 +30,11 @@ test('the page: the ladder, the season\'s five rallies, the route, the garage, t
     const cells = row(name).match(/class="c( off)?"/g).slice(0, 20);
     assert.equal(cells.filter((c) => c === 'class="c"').length, n, name);
   }
-  assert.match(body, /25<\/b>/);
+  assert.match(body, /60<\/b>/);
   assert.match(html, /€25,000/);
   // ROAD TO PRO: best 4 of 5, the Finale's points, groups, the sponsor market, the press, the calendar buttons
   assert.match(body, /The best 4 of the 5 count/);
-  assert.match(body, /38-27-23-18-15-12-9-6-3-2/);
+  assert.match(body, /Every finisher scores.*90 for the win, 15 for the fastest/);
   assert.match(body, /split into even groups/);
   assert.match(body, /pitch to up to 3 of them/);
   assert.match(body, /The press/);
