@@ -1,5 +1,7 @@
 """The launcher (0.2): with ACR DAILY inside the game (ingameapp.py), the app's window is only a small one: a picture of
 today's rally, who you are (or SIGN IN WITH STEAM), PLAY, WHAT'S NEW and an update when there is one (its settings are in the game's SETTINGS).
+LICENCES: a licence's stages made here, the game not running (the user, 15 Dec 2026: "can someone build stages without being
+in game at least?").
 PLAY starts the game (or brings it to the front); ACR DAILY is then a tile on the game's MULTIPLAYER page, where all
 the rest is (the user, 21 Nov 2026: "minimalistic: sign in, what's new and play, and some small settings").
 
@@ -29,6 +31,8 @@ class Launcher:
         self._loop = False            # (its look kept up to date while it is on)
         self._pic_key = None
         self._pic = None              # (the PhotoImage kept: Tk drops one nobody holds)
+        self.lic = None               # LICENCES' page over the launcher, its rows: licence id -> its labels
+        self._lic_rows = {}
 
     # ---- on and off
     def show(self):
@@ -146,15 +150,18 @@ class Launcher:
             tk.Label(line, text=str(k), bg=ACC, fg=WHITE, font=(cond, 10), width=2).pack(side='left')
             tk.Label(line, text=words, bg=BG, fg=SOFT, font=(font, 10), anchor='w').pack(side='left', padx=(8, 0))
 
+        # an update, when there is one: a line of its own (beside the buttons below it has no room in every language)
+        self.upd = self._button(body, '', self.update, primary=True)
+
         low = tk.Frame(f, bg=BG)
         low.pack(side='bottom', fill='x', padx=28, pady=(0, 18))
         self._button(low, _("WHAT'S NEW"), self.whats_new).pack(side='left')
         self._button(low, _('COMMUNITY'), self.open_community).pack(side='left', padx=(8, 0))
+        self._button(low, _('LICENCES'), self.open_licences).pack(side='left', padx=(8, 0))
         # which version this is (the user, 27 Nov 2026: "launcher should specify what version this is")
         from . import __version__
         self.version = tk.Label(low, text='v' + __version__, bg=BG, fg=MUTED, font=(font, 10))
         self.version.pack(side='right')
-        self.upd = self._button(low, '', self.update, primary=True)
         # the supporters on Buy Me a Coffee rolling by, with SUPPORT (supporters.py), over those buttons
         from .supporters import SupportBar
         self.bar = SupportBar(f, a, font, cond, is_on=lambda: self.on)
@@ -212,12 +219,17 @@ class Launcher:
                 busy = a.sub_l.cget('text')
             except Exception:
                 busy = ''
+        lc = getattr(a, 'licences', None)
+        if not busy and lc is not None and lc.batching():   # (a licence being made, whichever page started it)
+            busy = lc.batch_status()
+        if self.lic is not None:
+            self._draw_licences()
         self.state.configure(text=busy or (_('Sign in to use ACR DAILY in the game.') if not signed else ''))
         info = getattr(a, 'update_info', None)
         if info and not busy:
             self.upd.configure(text=_('UPDATE TO %s') % info.get('version', ''))
             if not self.upd.winfo_ismapped():
-                self.upd.pack(side='right')
+                self.upd.pack(fill='x', pady=(8, 0))
         elif self.upd.winfo_ismapped():
             self.upd.pack_forget()
         a.root.after(EVERY_MS, self._refresh)
@@ -268,6 +280,78 @@ class Launcher:
                 self.team.pack(side='left', padx=(0, 8), before=self.who)
         elif self.team.winfo_ismapped():
             self.team.pack_forget()
+
+    # ---- LICENCES: every stage of a licence made and put into the game (licences.build_all), the game not needed
+    def open_licences(self):
+        lc = getattr(self.app, 'licences', None)
+        if lc is None or self.lic is not None:
+            return
+        lc.refresh(force=lc.data is None)
+        font, cond = self._fonts()
+        p = self.lic = tk.Frame(self.f, bg=BG)
+        p.place(x=0, y=0, relwidth=1, relheight=1)
+        top = tk.Frame(p, bg=BG)
+        top.pack(fill='x', padx=28, pady=(22, 0))
+        tk.Label(top, text=_('LICENCES'), bg=BG, fg=WHITE, font=(cond, 24)).pack(side='left')
+        self._button(top, _('BACK'), self.close_licences).pack(side='right')
+        tk.Label(p, text=_("The game doesn't need to run for this."), bg=BG, fg=FG2, font=(font, 10), anchor='w',
+                 wraplength=SIZE[0] - 56, justify='left').pack(fill='x', padx=28, pady=(8, 12))
+        self._lic_box = tk.Frame(p, bg=BG)
+        self._lic_box.pack(fill='x', padx=28)
+        self._lic_say = tk.Label(p, text='', bg=BG, fg=SOFT, font=(font, 10), anchor='w', justify='left',
+                                 wraplength=SIZE[0] - 56)
+        self._lic_say.pack(fill='x', padx=28, pady=(12, 0))
+        self._draw_licences()
+
+    def close_licences(self):
+        if self.lic is not None:
+            self.lic.destroy()
+        self.lic, self._lic_rows = None, {}
+
+    def _draw_licences(self):
+        """The page as it is now: each licence, how many of its stages are made here, its button."""
+        lc = self.app.licences
+        lc.refresh()
+        lics = (lc.data or {}).get('licences') or []
+        font, cond = self._fonts()
+        for x in lics:
+            row = self._lic_rows.get(x['id'])
+            if row is None:
+                box = tk.Frame(self._lic_box, bg=PANEL)
+                box.pack(fill='x', pady=(0, 8))
+                words = tk.Frame(box, bg=PANEL)
+                words.pack(side='left', padx=14, pady=10)
+                tk.Label(words, text=(x.get('name') or '').upper(), bg=PANEL, fg=WHITE, font=(cond, 14), anchor='w').pack(anchor='w')
+                count = tk.Label(words, text='', bg=PANEL, fg=FG2, font=(font, 9), anchor='w')
+                count.pack(anchor='w')
+                button = self._button(box, '', lambda i=x['id']: self._licence_click(i), primary=True)
+                row = self._lic_rows[x['id']] = (count, button)
+            count, button = row
+            made, n = lc.built_count(x['id'])
+            here = lc.batching() and lc.batch.get('lic') == x['id']
+            may = bool(x.get('open') or x.get('earned')) and not x.get('comingSoon') and n and made < n
+            count.configure(text=_('COMING SOON') if x.get('comingSoon') else _('%d of %d stages made on this PC') % (made, n))
+            button.configure(text=_('STOP') if here else _('BUILD ALL %d STAGES') % n if not made else
+                             _('BUILD THE %d LEFT') % (n - made))
+            if here or (may and not lc.busy()):
+                if not button.winfo_manager():
+                    button.pack(side='right', padx=14)
+            elif button.winfo_manager():
+                button.pack_forget()
+        self._lic_say.configure(text=lc.batch_status() or lc.msg or ('' if lics else _('Loading…')))
+
+    def _licence_click(self, lic):
+        lc = self.app.licences
+        if lc.batching():
+            lc.stop_all()
+        elif not lc.busy():
+            made, n = lc.built_count(lic)
+            from tkinter import messagebox
+            if messagebox.askyesno('ACR Daily', '\n\n'.join((
+                    _('Every stage of this licence still to make (%d) is made on this PC by ACR Remixer: a minute or two '
+                      'each, up to three at once.') % (n - made), _('Each stage takes up to about 1 GB of disk space.')))):
+                lc.build_all(lic, drive=False)
+        self._draw_licences()
 
     # ---- what it does
     def play_click(self):

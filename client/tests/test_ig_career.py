@@ -257,6 +257,39 @@ class Career(unittest.TestCase):
             lc._batch('G')
             self.assertEqual(order, [], 'stopped: none started')
 
+    def test_a_faster_remixer_that_makes_the_same_stages(self):
+        """acrd.17 makes acrd.15's stages, file for file: used for them, and they stay acrd.15's (nobody makes one again)."""
+        with mock.patch.object(remix, 'fetch', side_effect=lambda v, p=None: [v]):
+            self.assertEqual(remix.maker('0.4.5-acrd.15'), ['0.4.5-acrd.17'])
+            self.assertEqual(remix.maker('0.4.3'), ['0.4.3'], "the upstream's: another stage")
+
+        def offline(v, p=None):
+            if v == '0.4.5-acrd.17':
+                raise remix.RemixError('backend', 'no network')
+            return [v]
+        with mock.patch.object(remix, 'fetch', side_effect=offline):
+            self.assertEqual(remix.maker('0.4.5-acrd.15'), ['0.4.5-acrd.15'], 'its own, here already')
+        for old, new in remix.MADE_BY.items():
+            self.assertIn(old, remix.VERSIONS)
+            self.assertIn(new, remix.VERSIONS)
+
+    def test_built_from_the_launcher_the_game_stays_closed(self):
+        from acr_daily import saveslot
+        for running, drives in ((False, []), (True, ['rookie-01'])):
+            lc = licences.Licences(NS(api=NS(configured=False), root=NS(after=lambda ms, fn, *a: fn(*a)), sub_l=NS(configure=lambda **k: None),
+                                      _close_game_then=lambda name, then: then()))
+            lc.data, lc._at, drove = DATA, 1e18, []
+            lc.drive = drove.append
+            made = [t for l in DATA['licences'] for t in l.get('tests') or []][:1]
+            lc.batch = {'lic': 'rookie', 'tests': made, 'n': 1, 'failed': [], 'done': False, 'drive': False}
+            with mock.patch.object(remix, 'installed', return_value=True), mock.patch.object(remix, 'mark_installed'), \
+                    mock.patch.object(remix, 'relist'), mock.patch.object(remix, 'built', return_value='d'), \
+                    mock.patch.object(saveslot, 'game_running', return_value=running), \
+                    mock.patch('threading.Thread', side_effect=lambda target, args=(), daemon=None: NS(start=lambda: target(*args))):
+                lc._batch_install('G', ['rx'], made)
+            self.assertTrue(lc.batch['done'])
+            self.assertEqual(drove, drives, 'closed for them: started again' if running else 'not started')
+
     def test_how_many_at_once(self):
         for cpus, free, want in ((16, 20.7, 3), (16, 14.0, 2), (16, 9.0, 1), (8, 30.0, 2), (4, 30.0, 1), (None, 0.0, 1)):
             with mock.patch('os.cpu_count', return_value=cpus), mock.patch.object(remix, 'free_gb', return_value=free):

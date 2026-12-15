@@ -40,6 +40,9 @@ in [remixer/ACRDAILY.md](../remixer/ACRDAILY.md).
   reaches players without an app update.
 - The server decides which version builds a new remixed stage (`HC_REMIXER`, see [../SETUP.md](../SETUP.md)); the stage
   keeps that version.
+- A version that only makes the same stages faster is used in the older one's place (`remix.MADE_BY`): the stages stay
+  the older version's, so nobody builds one again. 0.4.5-acrd.17 does that for acrd.15 and acrd.16.
+- BUILD ALL makes up to three stages at once, as many as the PC's threads and free memory allow (`remix.at_once`).
 - For development, `ACR_DAILY_REMIXER` points the app at a remixer command line of your own (for example
   `python -m stagegen.cli` with `PYTHONPATH` set to the source).
 

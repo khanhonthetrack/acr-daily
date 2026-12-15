@@ -78,8 +78,9 @@ export const CHANGELOG = [
     // (English only so far: translated when it is released)
     version: '0.2.19', date: '2026-12-16', title: N_("Licence stages built faster"), photo: 'remix',
     changes: [
-      BETTER(N_("CAREER › LICENCES: BUILD ALL makes up to three stages at once, so a whole licence is ready in about half the time.")),
-      NOTE(N_("How many at once depends on your PC's processor and free memory. With little memory free it stays at one.")),
+      NEW(N_("LICENCES in the launcher: build a licence's stages without starting the game.")),
+      BETTER(N_("Licence stages are built much faster: each one takes less time, and BUILD ALL makes up to three at once. The stages are the same as before.")),
+      NOTE(N_("How many at once depends on your PC's processor and free memory. With little free memory it stays at one.")),
     ],
   },
   {

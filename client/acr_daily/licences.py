@@ -195,10 +195,11 @@ class Licences:
         return sum(1 for t in tests if remix.built(t['remix']['name'], t['remix'].get('version'))), len(tests)
 
     # ---- BUILD ALL (the user, 7 Dec 2026: "add a button to build all stages ... just press a button and go afk")
-    def build_all(self, lic):
+    def build_all(self, lic, drive=True):
         """Every test's stage of a licence made on this PC, a few at a time (remix.at_once; the game may run meanwhile), then all of
         them put into the game in one go (closed for it once) and the game started on the first test without gold:
-        after that, every test of the licence is driven with no restart in between."""
+        after that, every test of the licence is driven with no restart in between. drive False (the launcher's
+        LICENCES, the game not running): the stages made and put in, the game left closed."""
         if self.busy():
             return
         tests = next((x.get('tests') or [] for x in (self.data or {}).get('licences') or [] if x['id'] == lic), [])
@@ -209,7 +210,7 @@ class Licences:
             self.msg, self.phase = _("Assetto Corsa Rally wasn't found on this PC."), 'failed'
             return
         self.batch = {'lic': lic, 'tests': [dict(t) for t in tests], 'i': 0, 'n': len(tests), 'code': '', 'f': 0.0,
-                      'failed': [], 'stop': False, 'done': False, 'installing': False}
+                      'failed': [], 'stop': False, 'done': False, 'installing': False, 'drive': drive}
         self.phase, self.msg = 'idle', ''
         threading.Thread(target=self._batch, args=(game,), daemon=True).start()
 
@@ -236,7 +237,7 @@ class Licences:
         from . import remix
         a, b = self.app, self.batch
         try:
-            cmd = remix.fetch(LC_REMIXER(b['tests']), lambda f, w: b.update(f=f * 0.1, code=_('ACR Remixer')))
+            cmd = remix.maker(LC_REMIXER(b['tests']), lambda f, w: b.update(f=f * 0.1, code=_('ACR Remixer')))
         except remix.RemixError as e:
             a.root.after(0, self._batch_end, _("ACR Remixer couldn't be fetched: %s") % e.detail)
             return
@@ -339,6 +340,7 @@ class Licences:
                 a.root.after(0, self._batch_end, None)
             threading.Thread(target=go, daemon=True).start()
         if saveslot.game_running():
+            b['drive'] = True                        # (closed for them: started again)
             a._close_game_then(NAME, put_in)
         else:
             put_in()
@@ -359,7 +361,7 @@ class Licences:
         except Exception:
             pass
         self.refresh(force=True)
-        if error:
+        if error or not b.get('drive', True):
             return
         # (the game on the first test without gold of the licence: as DRIVE on it)
         mine = {t['test']: t for t in self.tests()}
@@ -404,7 +406,7 @@ class Licences:
             self.progress = (f, what)
         try:
             self.phase = 'fetching'
-            cmd = remix.fetch(rx['version'], prog)
+            cmd = remix.maker(rx['version'], prog)
             self.phase = 'building'
             remix.build(rx, game, cmd, prog)
             pts, length = remix.route(rx['name'])

@@ -126,7 +126,15 @@ VERSIONS = {
                               'stagegen-backend.exe',
                       'size': 58256899, 'sha256': '22c439a04bfd0b3b58a345d5bbd61d1d6ebf2749d5691eb224bbc6221b193687',
                       'bare': True},
+    # (15 Dec 2026: acrd.15's and .16's stages, file for file, made faster: MADE_BY)
+    '0.4.5-acrd.17': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.17/'
+                              'stagegen-backend.exe',
+                      'size': 58262546, 'sha256': 'b51e77ec189b8c6ced4c4b05317cfdc544d508505e70a94165fbcd0c0df25df3',
+                      'bare': True},
 }
+# A version whose stages a newer one makes faster, every file the same: the newer one makes them, and they stay that
+# version's (built, the server's lists and boards), so nobody makes a stage they have again.
+MADE_BY = {'0.4.5-acrd.15': '0.4.5-acrd.17', '0.4.5-acrd.16': '0.4.5-acrd.17'}
 # What puts a made stage into the game and takes it out (install / uninstall: the stage's files copied, the game's stage
 # tables merged with every set's), whatever version made it: putting it in makes nothing, so the stage stays the same,
 # and an older version's merge read one of the game's own texture rows as two (12 Dec 2026: "DT_TracksTextures: Serial
@@ -366,6 +374,16 @@ def fetch(version, progress=None):
         f.write(exe)
     os.replace(tmp, os.path.join(d, 'stagegen-backend.exe'))
     return [os.path.join(d, 'stagegen-backend.exe')]
+
+
+def maker(version, progress=None):
+    """The command line that makes `version`'s stages: the faster one that makes the same (MADE_BY), else its own."""
+    if version in MADE_BY and not os.environ.get('ACR_DAILY_REMIXER'):
+        try:
+            return fetch(MADE_BY[version], progress)
+        except RemixError:
+            pass                                     # (not to be had now: its own, maybe here already)
+    return fetch(version, progress)
 
 
 def installer(cmd):

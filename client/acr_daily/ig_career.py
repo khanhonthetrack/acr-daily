@@ -473,8 +473,8 @@ def click(ig, action, arg):
         m['test'] = arg
     elif action == 'buildall' and lc is not None:
         made, n = lc.built_count(arg)
-        ig.ask(_('BUILD ALL'), [_('Every stage of this licence still to make (%d) is made on this PC by ACR Remixer, one after '
-                                 'another: a minute or two each, so leave it running.') % (n - made),
+        ig.ask(_('BUILD ALL'), [_('Every stage of this licence still to make (%d) is made on this PC by ACR Remixer: a minute or two '
+                                 'each, up to three at once.') % (n - made),
                                _('Then they are all put into the game at once (it closes and starts again one time) and the '
                                  'game opens on your first test without gold. After that, no restart between tests.'),
                                _('Each stage takes up to about 1 GB of disk space.')],

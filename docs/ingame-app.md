@@ -6,7 +6,7 @@ is drawn by the game itself through the ACR Daily mod. This page covers what's w
 ## The launcher
 
 The app's window: sign in with Steam, your name, flag, team and credits, PLAY (starts the game, or brings it to the
-front), WHAT'S NEW, COMMUNITY, the version and an UPDATE button when there is one, and a thank-you bar for the people
+front), WHAT'S NEW, COMMUNITY, LICENCES (a licence's stages built and put into the game without starting it), the version and an UPDATE button when there is one, and a thank-you bar for the people
 who support ACR Daily on Buy Me a Coffee (`client/acr_daily/launcher.py`, `supporters.py`). The steps it shows are the
 whole set-up: press PLAY, go to MULTIPLAYER in the game's main menu, press the ACR DAILY tile.
 

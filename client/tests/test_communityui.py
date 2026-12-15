@@ -1623,6 +1623,41 @@ class GameRunningAndCancel(Harness):
             launch_game.assert_called_once()
             info.assert_not_called()
 
+    def test_launcher_licences_built_without_the_game(self):
+        """The user, 15 Dec 2026: "can someone build stages without being in game at least?"."""
+        from acr_daily import launcher
+        a = self.a
+        a.s = {}
+        tests = [{'test': 'r%d' % i, 'remix': {'name': 'S%d' % i, 'version': 'v'}} for i in range(15)]
+        lc = a.licences = mock.Mock(data={'licences': [{'id': 'rookie', 'name': 'Rookie', 'open': True, 'tests': tests},
+                                                       {'id': 'club', 'name': 'Club', 'open': False, 'tests': tests},
+                                                       {'id': 'world', 'name': 'World', 'comingSoon': True, 'tests': []}]}, msg='')
+        lc.batching.return_value, lc.busy.return_value, lc.batch_status.return_value = False, False, ''
+        lc.built_count.side_effect = lambda i: (4, 15) if i == 'rookie' else (0, 15)
+        L = a.launcher = launcher.Launcher(a)
+        with mock.patch.object(launcher.saveslot, 'game_running', return_value=False), mock.patch.object(a.root, 'after'), \
+                mock.patch('tkinter.messagebox.askyesno', return_value=True) as ask:
+            L.show()
+            self.assertIn('LICENCES', texts(L.f))
+            L.open_licences()
+            page = texts(L.lic)
+            self.assertIn('4 of 15 stages made on this PC', page)
+            self.assertIn('COMING SOON', page)
+            shown = {i: bool(b.winfo_manager()) for i, (_c, b) in L._lic_rows.items()}
+            self.assertEqual(shown, {'rookie': True, 'club': False, 'world': False}, 'only an open licence')
+            L._licence_click('rookie')
+            ask.assert_called_once()
+            lc.build_all.assert_called_once_with('rookie', drive=False)
+            lc.batching.return_value, lc.busy.return_value, lc.batch = True, True, {'lic': 'rookie'}
+            lc.batch_status.return_value = 'Building 5 of 15'
+            L._refresh()
+            self.assertEqual(L._lic_rows['rookie'][1].cget('text'), 'STOP')
+            self.assertEqual(L.state.cget('text'), 'Building 5 of 15')
+            L._licence_click('rookie')
+            lc.stop_all.assert_called_once_with()
+            L.close_licences()
+            self.assertIsNone(L.lic)
+
     def test_launcher_community_button_and_window_size(self):
         from acr_daily import app as app_mod, launcher
         from acr_daily.app import App
