@@ -10,6 +10,19 @@ ACR DAILY app (MIT): the app downloads its build and runs it as a command line (
   `stagegen-backend.exe` and publishes it as release `remixer-v<version>`; the app fetches it by its SHA-256
   (remix.VERSIONS). A published version is never rebuilt: change VERSION for any change here.
 
+## 0.4.5-acrd.17 (15 Dec 2026): the same stages, made faster
+
+The user: "is there a faster way to build licence tracks?". Every file comes out the same, byte for byte, as 0.4.5-acrd.15's
+and acrd.16's source makes it (six licence tests from five levels and two remixed stages compared), in about half the time
+or less.
+
+27. **Tree spots** (`stagegen/build/scatter.py`): scipy's Poisson disk sampling tested one candidate at a time in Python,
+    a quarter of a licence test's build. The same draws, a centre's 30 candidates tested together: 10 times as fast.
+28. **Ground over points, and trees moved** (`mesh_clip.surface_over`, `foliage.move_hism`): all triangles, all boxes of a
+    component together instead of one by one.
+29. **The game's containers opened once** (`extract/iostore.py`), not for each of a build's 2,000 reads, their indexes read
+    once, and the stage just written opened once to be checked.
+
 ## ACR DAILY's changes (players' reports on REMIX, 3-10 Dec 2026)
 
 1. **Collision follows the actors** (`collision_follows_actors`, on): each prop's baked collision now does what its

@@ -366,6 +366,7 @@ def load_build(build_dir: str):
     if len(utocs) != 1:
         raise SystemExit(f"expected one .utoc in {build_dir}, found {len(utocs)}")
     c = Container(os.path.join(build_dir, utocs[0]))
+    c.keep_open = True  # (hundreds of reads; closed with it)
     # numbered too (Monte Carlo: DA_MonteCarloS1BolleneBakedData2)
     baked = [p for p in c.files if re.search(r"BakedData\d*\.uasset$", p)]
     if not baked:

@@ -1897,8 +1897,8 @@ def build_wp_stage(
             synth_bend["z"] = _ground_z
         if cfg.synthetic_range:  # tree spots, on the strip's final terrain
             from scipy.interpolate import LinearNDInterpolator
-            from scipy.stats import qmc
 
+            from .scatter import poisson_disk
             from .synth import ground_field
 
             a_s, b_s = cfg.synthetic_range
@@ -1910,7 +1910,7 @@ def build_wp_stage(
             mid_ = new_cl[(cl_s >= a_s) & (cl_s <= b_s)]
             lo_, hi_ = mid_[:, :2].min(0) - 70.0, mid_[:, :2].max(0) + 70.0
             rng_ = np.random.default_rng(int(cfg.synthetic_range[1]) % 9973)
-            Q = qmc.PoissonDisk(2, radius=6.0 / float(max(hi_ - lo_)), seed=rng_).fill_space()
+            Q = poisson_disk(6.0 / float(max(hi_ - lo_)), rng_)
             Q = lo_ + Q * float(max(hi_ - lo_))
             d_all, _ = cKDTree(resample(new_cl, 2.0)[:, :2]).query(Q)
             d_mid, _ = cKDTree(mid_[:, :2]).query(Q)
@@ -1927,7 +1927,7 @@ def build_wp_stage(
             all_ = resample(new_cl, 10.0)
             lo2, hi2 = all_[:, :2].min(0) - SYNTH_FOREST_M, all_[:, :2].max(0) + SYNTH_FOREST_M
             span2 = float(max(hi2 - lo2))
-            Q2 = qmc.PoissonDisk(2, radius=SYNTH_FOREST_GAP_M / span2, seed=rng_).fill_space()
+            Q2 = poisson_disk(SYNTH_FOREST_GAP_M / span2, rng_)
             Q2 = lo2 + Q2 * span2
             d2_all, _ = cKDTree(all_[:, :2]).query(Q2)
             d2_mid, _ = cKDTree(mid_[:, :2]).query(Q2)
@@ -4258,6 +4258,7 @@ def verify_wp(
 
     out = []
     c_ = Container(utoc)
+    c_.keep_open = True  # (hundreds of reads; closed with it)
 
     class _C:  # reads by original path (own level: renamed in the container)
         @staticmethod

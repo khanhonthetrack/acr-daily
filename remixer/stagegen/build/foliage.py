@@ -69,9 +69,10 @@ def _box_offsets(b: bytes, limit: int, lo, hi, tol: float):
         arr = np.frombuffer(b, "<f8", n, a)
         with np.errstate(invalid="ignore"):
             c0 = np.flatnonzero(np.abs(arr[: n - 5] - want[0]) < tol)
-        for i in c0:
-            if a + 8 * int(i) >= start and np.all(np.abs(arr[i : i + 6] - want) < tol):
-                out.append(a + 8 * int(i))
+            c0 = c0[a + 8 * c0 >= start]
+            if len(c0):
+                c0 = c0[(np.abs(arr[c0[:, None] + np.arange(6)] - want) < tol).all(1)]
+        out += [a + 8 * int(i) for i in c0]
     return out
 
 
@@ -119,23 +120,31 @@ def move_hism(b: bytes, root_cm, place) -> tuple[bytes, dict]:
     new_lo = new_hi = None
     if tree is not None:
         t0, m = tree
-        for q in range(m):
-            p = t0 + 64 * q
-            lo = np.array(struct.unpack_from("<3f", b, p), np.float64)
-            hi = np.array(struct.unpack_from("<3f", b, p + 16), np.float64)
-            fi, li = struct.unpack_from("<ii", b, p + 32)
-            if not (0 <= fi <= li < n):
-                continue
-            o_lo, o_hi = oldP[fi : li + 1].min(0) - O, oldP[fi : li + 1].max(0) - O
+        # (every node together: a large component has thousands, 15 Dec 2026)
+        F = np.frombuffer(b, "<f4", 16 * m, t0).reshape(m, 16)
+        rng = np.frombuffer(b, "<i4", 16 * m, t0).reshape(m, 16)[:, 8:10].astype(np.int64)
+        q = np.flatnonzero((rng[:, 0] >= 0) & (rng[:, 0] <= rng[:, 1]) & (rng[:, 1] < n))
+        if len(q):
+            lo, hi = F[q, 0:3].astype(np.float64), F[q, 4:7].astype(np.float64)
+            # (reduceat over first, last + 1, first, last + 1...: every second one is a node's own range; a row more at
+            # the end for a range that ends with the last instance)
+            cut = np.c_[rng[q, 0], rng[q, 1] + 1].ravel()
+            o_, n_ = np.vstack([oldP, oldP[-1:]]), np.vstack([newP, newP[-1:]])
+            o_lo, o_hi = np.minimum.reduceat(o_, cut)[::2] - O, np.maximum.reduceat(o_, cut)[::2] - O
             mg = np.maximum(np.maximum(o_lo - lo, hi - o_hi), 0.0)
-            mg[:2] = mg[:2].max()  # rotated meshes: symmetric in xy
-            n_lo = newP[fi : li + 1].min(0) - O - mg
-            n_hi = newP[fi : li + 1].max(0) - O + mg
-            struct.pack_into("<3f", out, p, *n_lo)
-            struct.pack_into("<3f", out, p + 16, *n_hi)
-            st["nodes"] += 1
-            if q == 0:
-                new_lo, new_hi = n_lo + O, n_hi + O
+            mg[:, :2] = mg[:, :2].max(1)[:, None]  # rotated meshes: symmetric in xy
+            n_lo = np.minimum.reduceat(n_, cut)[::2] - O - mg
+            n_hi = np.maximum.reduceat(n_, cut)[::2] - O + mg
+            with np.errstate(over="ignore"):
+                f_lo, f_hi = n_lo.astype("<f4"), n_hi.astype("<f4")
+            if (np.isinf(f_lo) & np.isfinite(n_lo)).any() or (np.isinf(f_hi) & np.isfinite(n_hi)).any():
+                raise OverflowError("float too large to pack with f format")  # (as struct: the caller hides them)
+            N = np.frombuffer(out, "<f4", 16 * m, t0).reshape(m, 16)
+            N[q, 0:3], N[q, 4:7] = f_lo, f_hi
+            del N  # (out is free to be read again)
+            st["nodes"] = len(q)
+            if q[0] == 0:
+                new_lo, new_hi = n_lo[0] + O, n_hi[0] + O
     if fb is not None:
         if new_lo is None:  # no tree: grow the box with the instances
             mg = np.maximum(np.maximum(oldP.min(0) - fb[0], fb[1] - oldP.max(0)), 0.0)
@@ -189,20 +198,16 @@ def _instance_box(b: bytes, limit: int, P):
         arr = np.frombuffer(b, "<f8", n, a)
         with np.errstate(invalid="ignore"):
             c0 = np.flatnonzero((arr[: n - 5] <= lo[0] + 1) & (arr[: n - 5] >= lo[0] - 20000))
-        for i in c0:
-            v = arr[i : i + 6]
-            k = a + 8 * int(i)
-            if k < start:
+            c0 = c0[a + 8 * c0 >= start]
+            if not len(c0):
                 continue
-            if (
-                np.all(v[:3] <= lo + 1)
-                and np.all(v[:3] >= lo - 5000)
-                and np.all(v[3:] >= hi - 1)
-                and np.all(v[3:] <= hi + 5000)
-                and k + 48 < len(b)
-                and b[k + 48] == 1
-            ):  # FBox.IsValid
-                return v[:3].copy(), v[3:].copy()
+            V = arr[c0[:, None] + np.arange(6)]
+            fits = ((V[:, :3] <= lo + 1) & (V[:, :3] >= lo - 5000)).all(1)
+            fits &= ((V[:, 3:] >= hi - 1) & (V[:, 3:] <= hi + 5000)).all(1)
+        for j in np.flatnonzero(fits):
+            k = a + 8 * int(c0[j])
+            if k + 48 < len(b) and b[k + 48] == 1:  # FBox.IsValid
+                return V[j, :3].copy(), V[j, 3:].copy()
     return None
 
 
