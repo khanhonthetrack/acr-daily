@@ -427,6 +427,27 @@ export const GEO_FITS = {
  },
  // Sweden (the game 0.7) and Lousã (a community stage): fitted to OpenStreetMap roads by tools/gamefiles/geo, 24 Nov 2026
  "Portugal (Hattori Rally) Lousã": {"lat": 40.1509334, "lon": -8.160222, "rotDeg": 100.0, "mirror": "x", "medianM": 1.9, "p90M": 3.1, "ok": true},
+  // Neyte's Rallye du Touquet stages (community stages, IGN data): their centre lines, from the stages' own files, fitted to
+  // OpenStreetMap roads (tools/gamefiles/geo/fit_line.py), 16 Dec 2026. Named as the game's telemetry does: 32 characters.
+  "Rallye du Touquet Frencq - Wideh": {"lat": 50.5769824, "lon": 1.6778608, "rotDeg": 180.96, "mirror": "x", "medianM": 4.0, "p90M": 5.8, "ok": true},
+  "Rallye du Touquet Bernieulles -": {"lat": 50.5689506, "lon": 1.7710588, "rotDeg": 180.94, "mirror": "x", "medianM": 2.4, "p90M": 6.7, "ok": true},
+  "Rallye du Touquet Camiers - Long": {"lat": 50.5636044, "lon": 1.6812888, "rotDeg": 181.0, "mirror": "x", "medianM": 3.3, "p90M": 7.7, "ok": true},
+  // ... Seby31's Créquy (the game calls it "Créquy (2025)") and Albert Palahí's Tossa de Mar - Sant Feliu, the same way
+  "Rallye du Touquet Créquy (2025)": {"lat": 50.5033859, "lon": 2.0365312, "rotDeg": 45.16, "mirror": "x", "medianM": 3.4, "p90M": 9.9, "ok": true},
+  "Costa Brava Rally Tram Nord": {"lat": 41.7578287, "lon": 2.9877449, "rotDeg": 180.04, "mirror": "x", "medianM": 1.7, "p90M": 2.8, "ok": true},
+  // ... JAnVi Sim Tech's demo: each place's whole road fitted (11 to 16 km, in the files), its stages the demo's 1.5 km of it
+  "JAnVi Stages Fafe": {"lat": 41.4768851, "lon": -8.0873479, "rotDeg": 179.46, "mirror": "x", "medianM": 1.8, "p90M": 3.2, "ok": true},
+  "JAnVi Stages Ruivães – Vila Pouc": {"lat": 41.4768851, "lon": -8.0873479, "rotDeg": 179.46, "mirror": "x", "medianM": 1.8, "p90M": 3.2, "ok": true},
+  "JAnVi Stages Salto da Pedreira": {"lat": 41.4768851, "lon": -8.0873479, "rotDeg": 179.46, "mirror": "x", "medianM": 1.8, "p90M": 3.2, "ok": true},
+  "JAnVi Stages Confurco – Malhadou": {"lat": 41.4768851, "lon": -8.0873479, "rotDeg": 179.46, "mirror": "x", "medianM": 1.8, "p90M": 3.2, "ok": true},
+  "JAnVi Stages Bassacutena": {"lat": 41.1116043, "lon": 9.3323103, "rotDeg": 179.79, "mirror": "x", "medianM": 2.0, "p90M": 3.2, "ok": true},
+  "JAnVi Stages Bassacutena Sud": {"lat": 41.1116043, "lon": 9.3323103, "rotDeg": 179.79, "mirror": "x", "medianM": 2.0, "p90M": 3.2, "ok": true},
+  "JAnVi Stages Bassacutena Nord": {"lat": 41.1116043, "lon": 9.3323103, "rotDeg": 179.79, "mirror": "x", "medianM": 2.0, "p90M": 3.2, "ok": true},
+  "JAnVi Stages Bessenay - St-Laure": {"lat": 45.7751421, "lon": 4.4928354, "rotDeg": 178.93, "mirror": "x", "medianM": 1.5, "p90M": 2.5, "ok": true},
+  "JAnVi Stages Bessenay - Montrott": {"lat": 45.7751421, "lon": 4.4928354, "rotDeg": 178.93, "mirror": "x", "medianM": 1.5, "p90M": 2.5, "ok": true},
+  "JAnVi Stages Montrottier - St-La": {"lat": 45.7751421, "lon": 4.4928354, "rotDeg": 178.93, "mirror": "x", "medianM": 1.5, "p90M": 2.5, "ok": true},
+  "JAnVi Stages Ouninpohja": {"lat": 61.7530755, "lon": 24.9979033, "rotDeg": 181.79, "mirror": "x", "medianM": 3.2, "p90M": 10.6, "ok": true},
+  "JAnVi Stages Yellow House Jump": {"lat": 61.7530755, "lon": 24.9979033, "rotDeg": 181.79, "mirror": "x", "medianM": 3.2, "p90M": 10.6, "ok": true},
   // Oxmod's Thiérache S1 (a community stage, IGN data: Braye-en-Thiérache - Harcigny): its route from the stage's own files
   // (tools/gamefiles/community_routes.py) fitted to OpenStreetMap roads (tools/gamefiles/geo/fit_community.py), 25 Nov 2026.
   // (Chemin des Érables is made up: its map is the route alone.)
