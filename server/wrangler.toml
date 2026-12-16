@@ -41,8 +41,8 @@ LATEST_VERSION = "0.2.19"
 # and make it public and mandatory from tomorrow"; it has the fix for issue #140, the game not starting after a whole
 # licence went in). 0.2.17 from the same 2026-12-15 dailies (the user, 14 Dec 2026 23:00 UTC: "release 0.2.17 ... make it
 # compulsory from tomorrow"; one rule only, so the 15 Dec dailies keep a check; it has the #679 saved-time fix).
-MIN_APP_VERSION = "0.2.18"
-MIN_APP_FROM = "2026-12-16"
+MIN_APP_VERSION = "0.2.19"
+MIN_APP_FROM = "2026-12-18"
 # From this daily on (YYYY-MM-DD), each daily is a one-stage Rally Weekend in the game, and the game's own stage time +
 # penalty is the board time (src/index.js WEEKEND_RULES). Empty = Single Rally Stage, timed by the app (+60 s a reset).
 # Switch it on with MIN_APP_VERSION = the first app that does Rally Weekends and MIN_APP_FROM = the same day.
