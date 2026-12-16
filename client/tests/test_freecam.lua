@@ -46,6 +46,54 @@ assert(f < 25, "the right button zooms: " .. f)
 h.jump, h.car = "1", {90000, 0, 2000, 0}
 p, r = run(1 / 60)
 near(p[1], 90000 - 1400, 30, "over to another driver, behind them") near(r.Yaw, 0, 0.01, "looking their way")
+-- flown fast into a hill: the ground under it seen from over the hill, as the game's trace does (nothing from inside it)
+do
+    local hill = function(x) return x > 200000 and (x - 200000) * 0.8 or 0 end
+    local was = h.floor
+    h.floor = function(x, _, z, over) local g = hill(x) if z + over >= g then return g end return nil end
+    h.jump, h.car = "2", {150000, 0, 0, 0}
+    run(1 / 60)
+    my = 1 run(0.4) my = 0
+    keys.W, keys.LeftShift = true, true
+    for _ = 1, 300 do
+        p = run(1 / 60)
+        assert(p[3] >= hill(p[1]), "under the hill at " .. p[1])
+    end
+    keys.W, keys.LeftShift = nil, nil
+    h.floor = was
+end
+-- past the last solid ground (a hill that is only a picture; something far under it): the last ground goes on
+do
+    local was = h.floor
+    h.floor = function(x) if x < 300000 then return 1000 end if x < 400000 then return nil end return -90000 end
+    h.jump, h.car = "3", {250000, 0, 1000, 0}
+    run(1 / 60)
+    keys.W, keys.LeftShift = true, true
+    p = run(40)
+    keys.W, keys.LeftShift = nil, nil
+    assert(p[1] > 450000, "flew on: " .. p[1])
+    near(p[3], 1000 + 130, 2, "not under the last ground")
+    h.floor = was
+end
+-- the game's count silent (the pages left the mouse free): by its pointer, put back to the middle near an edge
+do
+    local px, py = 960, 540
+    mx, my = 0, 0
+    StaticFindObject = function() return {IsValid = function() return true end,
+                                         GetMousePositionOnPlatform = function() return {X = px, Y = py} end} end
+    pc.GetViewportSize = function(_, a, b) a.SizeX = 1920 b.SizeY = 1080 end
+    pc.GetMousePosition = function(_, a, b) a.LocationX = px b.LocationY = py return true end
+    pc.SetMouseLocation = function(_, x, y) px, py = x, y end
+    local _, r0 = run(0.2)
+    local turned, last = 0, r0.Yaw
+    for _ = 1, 400 do                                    -- (12000 pixels: six screens)
+        px = px + 30
+        local _, r1 = run(1 / 60)
+        turned = turned + (r1.Yaw - last) % 360 last = r1.Yaw
+    end
+    assert(turned > 800, "turns on and on: " .. turned)
+    assert(px > 400 and px < 1500, "the pointer stays on the screen: " .. px)
+end
 M.stop(pc, me)
 assert(input == true, "the car's keys back")
 real("ok")

@@ -2481,8 +2481,8 @@ function W.free_tick(pc, me, t)
     local c = cars[watching.id]
     if not (c and c.shown and c.actor:IsValid()) then c = nil end
     local h = {frame = frame, jump = watching.cam:match("^free:(%d+)"),
-               floor = function(x, y, z)                 -- (from just over the camera down: under a tree's top, not on it)
-                   local g = AR.ground_down(world, x, y, z + 300, {me})
+               floor = function(x, y, z, over)           -- (from just over the camera down: under a tree's top, not on it)
+                   local g = AR.ground_down(world, x, y, z + (over or 300), {me})
                    return g or AR.ground_top(world, x, y, {me})
                end}
     if c then
