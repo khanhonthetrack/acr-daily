@@ -266,8 +266,9 @@ SYNTH_FOREST_GAP_M = 9.0
 # corner, which on Hafren South was grass on every template (positive: some
 # showed a brown, dotted soil layer)
 # (-1e6 m until 16 Dec 2026: so far apart, the material's depth effect broke up into a net of black cells, on Munster's
-# banks the most; tried in the running game: gone from 3e5 down, the grass even at 1e5. The dotted soil was it too)
-SYNTH_MASK_TILE_M = -1.0e5
+# banks the most. Tried in the running game: no net from 3e5 down; at 1e5 Bollene's dry banks turned to moss, 2e5 and 3e5
+# still brown. The dotted soil was the net too)
+SYNTH_MASK_TILE_M = -2.5e5
 FOLIAGE_OWNERS = (*PCG_FOREST, "PCGGrassContainer", "InstancedFoliageActor", "PCGStamp")
 # instanced trees in the main level whose root is the world origin (stored as
 # default, so it isn't decoded): their instance positions are world positions
