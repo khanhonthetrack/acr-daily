@@ -231,6 +231,14 @@ class Watch:
         now = time.monotonic() if now is None else now
         if self.kind == 'daily':
             return self._daily_ok(d, now)
+        key = self.held().get('session')
+        if key and getattr(d, 'sid', None):
+            # (the same road twice in a session, the World Rally Series' SS1 and SS3: who is on the other one is not
+            # this stage's, though they have a time on it)
+            from . import ig_rtv
+            no = ig_rtv.stage_of((getattr(self.app, 'lr_data', None) or {}).get(key), d.sid)
+            if no is not None and no != self.slot:
+                return False
         if getattr(d, 'standing', False):
             return True
         who = self.event_ids(now)

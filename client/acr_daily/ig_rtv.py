@@ -8,7 +8,8 @@ as one rally (ig_watch.start_ranked), the director picking the driver and the ca
 (the entry list, the session's standings, the stage's times). Nobody driving on the watched stage for EMPTY_S, nobody due
 on it soon, and someone on the NEXT stage: the game's own NEXT STAGE (drive.lua next_stage, as daily TV), never the main
 menu. Someone on a stage further on, or back on an earlier one only: the game back to its menu and the rally set up
-again from that stage. Every entrant with a time or out (or the session over): the event concluded (the booth's
+again from that stage. (The next stage in another country, or a rally of its own as the World Rally Series' SS6: through
+the menu too, same_rally.) Every entrant with a time or out (or the session over): the event concluded (the booth's
 conclusion, the final standings on the studio), TV stays on them. Leaving WATCH by hand ends it."""
 import time
 
@@ -56,12 +57,41 @@ def due(v, no, now_ms):
     return False
 
 
+def _stages(v):
+    return ((v or {}).get('event') or {}).get('stages') or []
+
+
+def same_rally(v, a, b):
+    """Are the session's stages a and b (1..) in one rally of the game's (its NEXT STAGE goes from one to the other)? One
+    place a rally, and a stage with 'leg' starts its own (leagues.legs: a World Rally Series event goes from Wales to
+    Greece before SS4, its SS6 is a rally of its own; the user, 16 Dec 2026: "for WRS, make sure the tv mode works
+    similarly as for normal ranked events")."""
+    from . import leagues
+    st = _stages(v)
+    a, b = min(a, b), max(a, b)
+    if not (1 <= a and b <= len(st)):
+        return False
+    ev = {'stages': st}
+    return all(leagues.location(ev, k) == leagues.location(ev, k - 1) and not st[k].get('leg') for k in range(a, b))
+
+
+def stage_of(v, sid):
+    """The stage (1..) a driver of the session is on now, by its queues, or None."""
+    for k, q in enumerate((v or {}).get('queues') or []):
+        if any(x.get('state') == 'driving' and str(x.get('steamId') or '') == str(sid) for x in q):
+            return k + 1
+    return None
+
+
 def over(v):
-    """The session over: its results out, its phase past running, or every entrant with a time or out."""
+    """The session over: its results out, its phase past running, or every entrant with a time or out. (An event a
+    retired driver may come back in, the World Rally Series' SS6: when the server says so, it knows who may.)"""
     if not v:
         return False
     if v.get('resultsOut') or v.get('phase') in ('over', 'finished', 'closed', 'results'):
         return True
+    if any(x.get('leg') for x in _stages(v) if isinstance(x, dict)):
+        return False
     st = v.get('standings') or []
     n = len((v.get('event') or {}).get('stages') or []) or 1
     return bool(st) and all(s.get('status') in DONE or (s.get('done') or 0) >= n for s in st)
@@ -205,7 +235,7 @@ def _move_on(ig, t, mv, v, now):
         cur = int(w.slot) if w is not None and w.on else None
         if _in_menus(a):
             mv['phase'] = 'menu'
-        elif cur is not None and mv['to'] == cur + 1 and isinstance(cmd, dict):
+        elif cur is not None and mv['to'] == cur + 1 and isinstance(cmd, dict) and same_rally(v, cur, cur + 1):
             # (the next stage of the rally set up: the game's own NEXT STAGE, never the main menu)
             ig.cmd = {'n': cmd['n'] + 1, 'do': 'nextstage'}
             from . import ig_watch

@@ -1733,9 +1733,11 @@ def start_ranked(ig, key, no, routes_ready=False, crew=None):
         return
     stages = []
     n = held['ranked']['stages'] or no
+    from .ig_rtv import same_rally
+    v = (getattr(a, 'lr_data', None) or {}).get(key) or {}
     for k in range(no, n + 1):
         h = _ranked_held(a, key, k)
-        if h is None:
+        if h is None or (k > no and not same_rally(v, no, k)):     # (another country, or a rally of its own: later)
             break
         stages.append(dict(ingamedrive.daily_stages(h['ch'])[0], service=False))
     ch = held['ch']
