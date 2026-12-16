@@ -652,6 +652,19 @@ def _keep_to_own_stretch(C, n, L, half_road, reach, step):
     return out
 
 
+def no_spikes(D, cols, rise: float = 0.8):
+    """Heights (cross-sections, columns) without the peaks narrower than three cross-sections or three columns, where
+    they stand over `rise` m: one or two cross-sections reading the top of a cliff or a wall stood up as a pyramid of
+    ground beside the road (Bollene, 3 m high at 95 m, ACR DAILY 16 Dec 2026). A bank or a cliff is wider: it stays.
+    cols (columns,) bool: the columns looked at (never the road's)."""
+    from scipy.ndimage import grey_opening
+
+    if min(D.shape) < 3:
+        return D
+    low = grey_opening(D, size=(3, 3), mode="nearest")
+    return np.where(cols[None, :] & (D - low > rise), low, D)
+
+
 def road_strip(
     cl: np.ndarray,
     half_road: float = 3.5,
@@ -801,14 +814,7 @@ def road_strip(
             w = np.where(pulled, w * (1.0 - w_out), w)
         Z = (1 - w) * Z + w * (C[:, None, 2] + Ds)
     if fine:
-        # a single cross-section reading the top of a cliff or a wall stood up as a spike of ground beside the road
-        # (Bollene, 3 m high at 95 m, ACR DAILY 16 Dec 2026): what its neighbours along the road don't have goes
-        from scipy.ndimage import median_filter
-
-        off_ = np.abs(lat) > half_road + 0.5
-        k_ = max(int(round(5.0 / step)) | 1, 3)
-        M = median_filter(Z - C[:, None, 2], size=(k_, 1), mode="nearest") + C[:, None, 2]
-        Z = np.where(off_[None, :] & (np.abs(Z - M) > 0.8), M, Z)
+        Z = C[:, None, 2] + no_spikes(Z - C[:, None, 2], np.abs(lat) > half_road + 0.5)
     V = np.c_[P.reshape(-1, 2), Z.reshape(-1)]
     cols = len(lat)
     road_cols = np.flatnonzero(np.abs(lat) <= half_road + 1e-6)

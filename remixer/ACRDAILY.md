@@ -36,7 +36,9 @@ the road. Now none of them.
 35. **No ground through the real verge, no spikes**: the coarser generated ground came through the hollows of the real
     road's verge as a net of dark triangles (Munster), and one cross-section that read a cliff's top stood up as a spike
     (Bollene). What is wholly hidden lies lower, a verge the ground covers isn't drawn, a lone reading goes.
-36. **Every post-race camera at the stage's finish**: Hafren North has four, one was moved, and the results showed trees
+36. **Nothing on the road that grew over or under it**: trees on the hill over Bollene's tunnel came down onto the road
+    (nine of them before National 15's finish, ACR DAILY 16 Dec 2026). The audit names anything but grass on the road.
+37. **Every post-race camera at the stage's finish**: Hafren North has four, one was moved, and the results showed trees
     in an empty sky.
 
 Road, collision along the route, timing lines and pace notes are as acrd.17's: times stay comparable. About as fast to make.

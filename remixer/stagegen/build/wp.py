@@ -1724,6 +1724,22 @@ def build_wp_stage(
         up_n = new_[:, 2] - synth_z_[0](new_)
         return bool(np.nanmax(up_n - up_o, initial=0.0) > limit)
 
+    hw_new_ = np.asarray(layout.widths, np.float64) / 2
+    hw_new_ = hw_new_ if len(hw_new_) == len(new_cl) else np.full(len(new_cl), float(np.max(hw_new_)))
+    src_1m_ = resample(src.points, 1.0)
+    road_new_, road_src_ = cKDTree(new_cl[:, :2]), cKDTree(src_1m_[:, :2])
+
+    def on_new_road(W, NW):
+        """What would stand on the new road and did not stand there on its own: what grew over or under it (nine trees on
+        the hill over Bollene's tunnel, 13 m up, came down onto the road, ACR DAILY 16 Dec 2026), or beside it."""
+        d_, i_ = road_new_.query(NW[:, :2])
+        beside = d_ - hw_new_[i_]
+        near = beside < 2.0
+        if near.any():
+            d_s, i_s = road_src_.query(W[near, :2])
+            near[near] = ((beside[near] < 0.6) & (d_s > d_[near] + 0.4)) | (np.abs(W[near, 2] - src_1m_[i_s, 2]) > 3.0)
+        return near
+
     def instance_rule(W, source_yaw, layer=0):
         """Where foliage instances (world m) go: (keep, new world m, yaw
         delta rad); place_trees' rule without the synthetic stretch, shared
@@ -1750,6 +1766,8 @@ def build_wp_stage(
             if layer == 0 and synth_z_[0] is not None:
                 g_ = np.flatnonzero(m_)[keep[m_]]
                 NW[g_, 2] = synth_reground(W[g_], NW[g_])
+        if layer == 0 and keep.any():
+            keep[np.flatnonzero(keep)[on_new_road(W[keep], NW[keep])]] = False
         return keep, NW, yaw
 
     def place_trees(W, source_yaw, layer=0, plant=False):
@@ -1772,7 +1790,7 @@ def build_wp_stage(
                     P_b[:, 2] = synth_reground(W[idx], P_b)
                 NW[idx] = P_b
                 yaw[idx] = np.arctan2(ex_[:, 1] - P_b[:, 1], ex_[:, 0] - P_b[:, 0])
-                keep[idx] = True
+                keep[idx] = ~on_new_road(W[idx], P_b)
                 rep.moved["instances bent onto the generated stretch"] += len(idx)
         if plant and layer == 0 and synth_slots["P"] is not None and (~keep).any():
             # a generated stretch: trees that fit no piece go to its free slots

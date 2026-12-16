@@ -410,6 +410,11 @@ def audit(build_dir, fs, level, detail=False):
     res["n_things"] = len(things)
     res["floating"] = sorted(flo, key=lambda x: -max(x[0], x[1] / 2))
     n_i = n_f = n_road = 0
+    solid = collections.defaultdict(list)  # what isn't grass on the road
+    for ow, m, L, _M, _S, _L0, _M0 in things:
+        d, j = tree.query(L[:2])
+        if d < 1.8 and abs(L[2] - P[j, 2]) < 2.5 and not re.search("Gantry|Race|Line|Arch|Firework|Start|Finish", ow + m):
+            solid[m.rsplit("/", 1)[-1]].append(float(s[j]))
     fi = collections.defaultdict(list)
     hw = 2.6
     for ow, nm, X, X0 in inst:
@@ -423,10 +428,15 @@ def audit(build_dir, fs, level, detail=False):
         d, j = tree.query(X[:, :2])
         on_r = d < hw
         n_road += int(on_r.sum())
+        if on_r.any() and lab != "foliage tool" and not re.search("grass|^DA_", lab, re.I):
+            solid[lab] += [float(x) for x in s[j[on_r]]]
         for k in np.flatnonzero(bad_):
             fi[(ow.split("_")[0], lab)].append((float(up[k]) if np.isfinite(h1[k]) else 99.0, float(s[j[k]]), float(d[k])))
     res["inst"] = (n_i, n_f, n_road)
     res["inst_float"] = dict(fi)
+    res["solid"] = {k: sorted(v) for k, v in solid.items()}
+    if solid:
+        say("STANDING ON THE ROAD: " + "; ".join(f"{len(v)} {k} at {min(v):.0f}-{max(v):.0f} m" for k, v in solid.items()))
     say(f"objects: {len(things)} within {NEAR_M:.0f} m, {len(flo)} FLOATING" + (": " + "; ".join(
         f"{m or ow} +{u:.1f}/{tp:.1f} m at {a:.0f} m ({d:.0f} m off)" for u, tp, a, d, ow, m in res["floating"][:10]) if flo else ""))
     say(f"instances: {n_i} within {NEAR_M:.0f} m, {n_f} FLOATING; {n_road} ON THE ROAD (within {hw} m of its middle)")

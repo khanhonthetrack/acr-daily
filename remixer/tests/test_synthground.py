@@ -84,3 +84,19 @@ def test_keep_under():
     V = np.array([[0, 0, 5.0], [10, 0, 5], [0, 10, 5]])
     out = keep_under(V, np.array([[0, 1, 2]]), np.array([[2, 2, 4.0]]), 0.5)
     assert Surface(out[None]).top([[2, 2]])[0] <= 3.5 + 1e-6
+
+
+def test_spikes_of_ground_go_and_banks_stay():
+    import numpy as np
+
+    from stagegen.build.synth import no_spikes
+
+    cols = np.array([False] * 4 + [True] * 12)
+    D = np.zeros((30, 16))
+    D[:, 10:] = 5.0  # a cliff all along
+    D[12:14, 5:8] = 3.0  # two cross-sections that read its top
+    D[20:22, 1:3] = 3.0  # (on the road: not looked at)
+    out = no_spikes(D, cols)
+    assert (out[12:14, 5:8] == 0).all()
+    assert (out[:, 10:] == 5.0).all()
+    assert (out[20:22, 1:3] == 3.0).all()
