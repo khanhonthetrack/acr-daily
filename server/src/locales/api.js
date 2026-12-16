@@ -438,6 +438,7 @@ export const API_MESSAGES = [
   "not on your own livery",
   "action: publish, reject, hide, clear or delete",
   "ModsCloud {0}",
+  "method not allowed",
   "remix: pick a stage to cut up ({0})",
   "remix: a seed is a number from 1 to 999999",
   "remix: the length in metres",

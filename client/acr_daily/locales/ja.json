@@ -1,4 +1,15 @@
 {
+ "FREE CAM": "フリーカメラ",
+ "MOUSE": "マウス",
+ "look around": "見回す",
+ "fly": "飛ぶ",
+ "up / down": "上 / 下",
+ "flying speed": "飛行速度",
+ "faster / slower": "速く / 遅く",
+ "RIGHT MOUSE": "右クリック",
+ "zoom": "ズーム",
+ "LEFT / RIGHT: fly to a driver  ·  F: back  ·  ENTER: menu": "左 / 右: ドライバーへ飛ぶ  ·  F: 戻る  ·  ENTER: メニュー",
+ "LEFT / RIGHT: driver  ·  UP / DOWN: camera  ·  F: free cam  ·  ENTER: menu": "左 / 右: ドライバー  ·  上 / 下: カメラ  ·  F: フリーカメラ  ·  ENTER: メニュー",
  "Pick your car.": "車を選んでください。",
  "%d liveries": [
   "%d 種類のカラーリング"

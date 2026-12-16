@@ -1,4 +1,15 @@
 {
+ "FREE CAM": "CÁMARA LIBRE",
+ "MOUSE": "RATÓN",
+ "look around": "mirar alrededor",
+ "fly": "volar",
+ "up / down": "subir / bajar",
+ "flying speed": "velocidad de vuelo",
+ "faster / slower": "más rápido / más lento",
+ "RIGHT MOUSE": "CLIC DERECHO",
+ "zoom": "zoom",
+ "LEFT / RIGHT: fly to a driver  ·  F: back  ·  ENTER: menu": "IZQ. / DER.: volar hasta un piloto  ·  F: volver  ·  ENTER: menú",
+ "LEFT / RIGHT: driver  ·  UP / DOWN: camera  ·  F: free cam  ·  ENTER: menu": "IZQ. / DER.: piloto  ·  ARRIBA / ABAJO: cámara  ·  F: cámara libre  ·  ENTER: menú",
  "Pick your car.": "Elige tu coche.",
  "%d liveries": [
   "%d decoración",

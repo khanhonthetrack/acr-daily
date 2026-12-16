@@ -75,19 +75,18 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
-    // (English only so far: translated when it is released)
     version: '0.2.19', date: '2026-12-16', title: N_("One place for every download"), photo: 'remix',
     changes: [
       NEW(N_("DOWNLOADS in the launcher: commentary, tracks, cars, liveries and licence stages in one place, without starting the game.")),
+      NEW(N_("FREE CAM in WATCH: press F and fly around like a drone, with the mouse and W A S D. Everyone's name is over their car.")),
       NEW(N_("Pick as many as you want: they are done one after another, each with a progress bar, and you can cancel any of them.")),
       BETTER(N_("Liveries in DOWNLOADS are picked by car, and sorted by rating, newest or most downloaded.")),
       NOTE(N_("Tracks, cars, commentary and whole licences are now downloaded in the app. Liveries, and what DRIVE needs, still install in the game.")),
       FIX(N_("Licence times that were never sent: on many Club stages the app took the finish for a DNF.")),
-      FIX(N_("Licence stages rebuilt: no more signs or rocks in the air, grass through the road, or holes beside corners. Build them once more.")),
+      FIX(N_("Licence stages rebuilt: no more signs or rocks in the air, grass through the road, or holes beside corners. Build them once more: your times stay.")),
+      FIX(N_("RANKED TV follows World Rally Series events from one country to the next, and to the last stage.")),
       BETTER(N_("Licence stages are built much faster, and BUILD ALL makes up to three at once.")),
       BETTER(N_("All five licences can stay installed (about 90 GB), each stage stored once. Remove a licence in the launcher to free space.")),
-      BETTER(N_("Putting a licence's stages into the game takes a fraction of the time.")),
-      NOTE(N_("How many at once depends on your PC's processor and free memory. With little free memory it stays at one.")),
       BETTER(N_("SETTINGS is in tabs: GENERAL, IN-GAME DISPLAYS, MICROPHONE, WATCH and ABOUT.")),
       NEW(N_("The post-race interview can be turned off: SETTINGS › GENERAL.")),
     ],

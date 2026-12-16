@@ -1,4 +1,15 @@
 {
+ "FREE CAM": "自由视角",
+ "MOUSE": "鼠标",
+ "look around": "环顾四周",
+ "fly": "飞行",
+ "up / down": "上升 / 下降",
+ "flying speed": "飞行速度",
+ "faster / slower": "加速 / 减速",
+ "RIGHT MOUSE": "鼠标右键",
+ "zoom": "缩放",
+ "LEFT / RIGHT: fly to a driver  ·  F: back  ·  ENTER: menu": "左 / 右：飞到车手处  ·  F：返回  ·  回车：菜单",
+ "LEFT / RIGHT: driver  ·  UP / DOWN: camera  ·  F: free cam  ·  ENTER: menu": "左 / 右：车手  ·  上 / 下：视角  ·  F：自由视角  ·  回车：菜单",
  "Pick your car.": "选择你的赛车。",
  "%d liveries": [
   "%d 款涂装"

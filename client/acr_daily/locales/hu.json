@@ -1,4 +1,15 @@
 {
+ "FREE CAM": "SZABAD KAMERA",
+ "MOUSE": "EGÉR",
+ "look around": "körülnézés",
+ "fly": "repülés",
+ "up / down": "fel / le",
+ "flying speed": "repülési sebesség",
+ "faster / slower": "gyorsabban / lassabban",
+ "RIGHT MOUSE": "JOBB GOMB",
+ "zoom": "nagyítás",
+ "LEFT / RIGHT: fly to a driver  ·  F: back  ·  ENTER: menu": "BALRA / JOBBRA: repülés egy versenyzőhöz  ·  F: vissza  ·  ENTER: menü",
+ "LEFT / RIGHT: driver  ·  UP / DOWN: camera  ·  F: free cam  ·  ENTER: menu": "BALRA / JOBBRA: versenyző  ·  FEL / LE: kamera  ·  F: szabad kamera  ·  ENTER: menü",
  "Pick your car.": "Válaszd ki az autódat.",
  "%d liveries": [
   "%d festés"
