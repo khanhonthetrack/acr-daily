@@ -466,7 +466,7 @@ BELOW_NORMAL = 0x4000 if os.name == 'nt' else 0      # (a build's priority: the 
 # at a time 430 s with 12.8 GB at most, the same six one by one about 930 s; every file the same either way. One alone
 # takes up to 6.9 GB.
 AT_ONCE = 3
-BUILD_GB, SPARE_GB = 5.0, 3.0
+BUILD_GB, SPARE_GB = 5.5, 3.0      # (acrd.18: up to 7.8 GB on Sweden for a moment, 3.4 to 6.8 elsewhere)
 
 
 def free_gb():

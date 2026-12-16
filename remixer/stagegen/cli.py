@@ -639,6 +639,15 @@ def _drive_check_lines(build_dir: str) -> list[str]:
 def _check(a) -> int:
     from .build.drivecheck import drive_check, load_build
 
+    if getattr(a, "seen", None):  # what is drawn: the road on top, nothing in the air, no holes (visualcheck.py)
+        from .build.visualcheck import audit
+        from .extract.iostore import base_game_fs
+        from .extract.real import DEFAULT_PAKS
+
+        res = audit(a.build_dir, base_game_fs(a.paks or DEFAULT_PAKS), a.seen)
+        for line in res["lines"]:
+            print("  seen:", line)
+        return 1 if res["road"] or res["over"] or res["floating"] else 0
     col, routes = load_build(a.build_dir)
     bad = False
     for name, route in routes.items():
@@ -1021,6 +1030,8 @@ def main(argv=None):
     )
     chk.add_argument("build_dir", help="folder written by `build`")
     chk.add_argument("--step", type=float, default=0.25, help="probe spacing along the route (m)")
+    chk.add_argument("--seen", default=None, metavar="LEVEL", help="check what is drawn instead, against the level it was made from")
+    chk.add_argument("--paks", default=None)
     chk.add_argument("--surfaces", action="store_true", help="also list the surface runs under the route line")
     b.add_argument(
         "--override", action="store_true", help="replace the original stage instead of adding a new one (old behaviour)"
