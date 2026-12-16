@@ -274,22 +274,32 @@ class Career(unittest.TestCase):
             self.assertIn(old, remix.VERSIONS)
             self.assertIn(new, remix.VERSIONS)
 
-    def test_built_from_the_launcher_the_game_stays_closed(self):
+    def test_built_from_the_launcher_the_game_is_left_to_the_player(self):
+        """Never closed on a driver, who may be on a stage: they go in once it is closed; not started after."""
         from acr_daily import saveslot
-        for running, drives in ((False, []), (True, ['rookie-01'])):
-            lc = licences.Licences(NS(api=NS(configured=False), root=NS(after=lambda ms, fn, *a: fn(*a)), sub_l=NS(configure=lambda **k: None),
-                                      _close_game_then=lambda name, then: then()))
-            lc.data, lc._at, drove = DATA, 1e18, []
-            lc.drive = drove.append
-            made = [t for l in DATA['licences'] for t in l.get('tests') or []][:1]
-            lc.batch = {'lic': 'rookie', 'tests': made, 'n': 1, 'failed': [], 'done': False, 'drive': False}
-            with mock.patch.object(remix, 'install_all'), \
-                    mock.patch.object(remix, 'relist'), mock.patch.object(remix, 'built', return_value='d'), \
-                    mock.patch.object(saveslot, 'game_running', return_value=running), \
-                    mock.patch('threading.Thread', side_effect=lambda target, args=(), daemon=None: NS(start=lambda: target(*args))):
-                lc._batch_install('G', ['rx'], made)
-            self.assertTrue(lc.batch['done'])
-            self.assertEqual(drove, drives, 'closed for them: started again' if running else 'not started')
+        later, drove = [], []
+        lc = licences.Licences(NS(api=NS(configured=False), root=NS(after=lambda ms, fn, *a: later.append(lambda: fn(*a))),
+                                  sub_l=NS(configure=lambda **k: None), _close_game_then=mock.Mock()))
+        lc.data, lc._at = DATA, 1e18
+        lc.drive = drove.append
+        made = [t for l in DATA['licences'] for t in l.get('tests') or []][:1]
+        lc.batch = {'lic': 'rookie', 'tests': made, 'n': 1, 'failed': [], 'done': False, 'drive': False}
+        with mock.patch.object(remix, 'install_all') as put, mock.patch.object(remix, 'relist'), \
+                mock.patch.object(remix, 'built', return_value='d'), \
+                mock.patch.object(saveslot, 'game_running', side_effect=[True, True, True, False]), \
+                mock.patch('threading.Thread', side_effect=lambda target, args=(), daemon=None: NS(start=lambda: target(*args))):
+            lc._batch_install('G', ['rx'], made)
+            self.assertTrue(lc.batch['waiting'])
+            self.assertEqual(lc.batch_status(), 'Waiting for the game to close')
+            later.pop()()
+            put.assert_not_called()
+            while later:
+                later.pop(0)()
+            put.assert_called_once()
+        self.assertTrue(lc.batch['done'])
+        self.assertFalse(lc.batch['waiting'])
+        lc.app._close_game_then.assert_not_called()
+        self.assertEqual(drove, [])
 
     def test_how_many_at_once(self):
         for cpus, free, want in ((16, 20.7, 3), (16, 14.0, 2), (16, 9.0, 1), (8, 30.0, 2), (4, 30.0, 1), (None, 0.0, 1)):

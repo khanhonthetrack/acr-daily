@@ -172,7 +172,8 @@ def language_rows(a):
                  'ready': _('Downloaded · %d MB') % mb,
                  'update': _('Downloaded · a newer one is out (%d MB)') % mb,
                  'missing': _('%d MB') % mb,
-                 'downloading': _('Downloading %d%% of %d MB') % (int(100 * (st.get('progress') or 0)), mb),
+                 'downloading': _('Unpacking %d%%…') % int(100 * (st.get('progress') or 0)) if st.get('step') == 'unpack' else
+                 _('Downloading %d%% of %d MB') % (int(100 * (st.get('progress') or 0)), mb),
                  'removing': _('Uninstalling…'),
                  'failed': _("Couldn't: %s") % (st.get('error') or '?')}.get(state, '')
         if code == using:

@@ -76,12 +76,13 @@ const NEXT = [
 export const CHANGELOG = [
   {
     // (English only so far: translated when it is released)
-    version: '0.2.19', date: '2026-12-16', title: N_("Licence stages built faster"), photo: 'remix',
+    version: '0.2.19', date: '2026-12-16', title: N_("One place for every download"), photo: 'remix',
     changes: [
-      NEW(N_("LICENCES in the launcher: build a licence's stages without starting the game.")),
+      NEW(N_("DOWNLOADS in the launcher: commentary, tracks, cars, liveries and licence stages in one place, without starting the game.")),
+      NEW(N_("Pick as many as you want: they are done one after another, each with a progress bar, and you can cancel any of them.")),
       BETTER(N_("Licence stages are built much faster: each one takes less time, and BUILD ALL makes up to three at once. The stages are the same as before.")),
       BETTER(N_("All five licences can stay installed (about 90 GB), each stage stored once. Remove a licence in the launcher to free space.")),
-      BETTER(N_("Building a licence shows a progress bar, and putting its stages into the game takes a fraction of the time.")),
+      BETTER(N_("Putting a licence's stages into the game takes a fraction of the time.")),
       NOTE(N_("How many at once depends on your PC's processor and free memory. With little free memory it stays at one.")),
       BETTER(N_("SETTINGS is in tabs: GENERAL, IN-GAME DISPLAYS, MICROPHONE, WATCH and ABOUT.")),
       NEW(N_("The post-race interview can be turned off: SETTINGS › GENERAL.")),

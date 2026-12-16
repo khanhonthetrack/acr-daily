@@ -710,6 +710,12 @@ class CommunityUI:
             p = self._install_progress = InstallProgress(self.root)
         return p
 
+    def _dl_ended(self, kind, ident, e=None):
+        """One of the download manager's (downloads.py) done (e: why not): told there, no window of its own for each.
+        -> True when it was one of its."""
+        d = getattr(self, 'downloads', None)
+        return bool(d is not None and d.ended((kind, str(ident)), e))
+
     def _progress_close(self):
         p = getattr(self, '_install_progress', None)
         if p is not None:
@@ -996,6 +1002,7 @@ class CommunityUI:
         if ig is not None and ig.shown:
             ig.browser()
         words = _('Download %s on its page (your browser opened it): the install goes on by itself.') % it.get('name', it['id'])
+        self._community_paging = set(getattr(self, '_community_paging', ())) | {it['id']}     # (waiting for the player)
         if self._community_cancel is None:
             self._community_cancel = {}
         cancel_ev = self._community_cancel[it['id']] = _Event()
@@ -1010,6 +1017,7 @@ class CommunityUI:
                 return
             mine = getattr(self, '_all_queue', None) is not None and (self._all_now or {}).get('id') == it['id']
             if path:
+                self._community_paging.discard(it['id'])
                 (self._community_cancel or {}).pop(it['id'], None)
                 self._community_say(it['id'], None)
                 self.community_install(it, man, quiet=mine)
@@ -1075,22 +1083,31 @@ class CommunityUI:
                     self.sub_l.configure(text='')
             except Exception:
                 pass
+        if self._dl_ended('item', it['id'], e):
+            if getattr(self, '_community_pending', None) and not community.game_running():
+                self._community_poll_game()
+            return
         if e is None:
             messagebox.showinfo('ACR Daily', _('%s is installed. Start the game: it is in the rally selection.')
                                 % it.get('name', it['id']))
-        elif e.kind == 'running':
-            messagebox.showinfo('ACR Daily', CLOSE_GAME)
-        elif e.kind == 'build':
-            messagebox.showinfo('ACR Daily', _('This package was made for another version of the game (%s). A package '
-                                               'for yours is on its way.') % e.detail)
-        elif e.kind == 'gamefiles':
-            messagebox.showinfo('ACR Daily', _("%s is built from your game's own files, and yours are not the ones it "
-                                               "was made from. Check the game's files in Steam (Properties › Installed "
-                                               "Files › Verify), then install it again.") % it.get('name', it['id']))
         else:
-            messagebox.showwarning('ACR Daily', _("Couldn't install %s: %s") % (it.get('name', it['id']), e))
+            (messagebox.showinfo if e.kind in ('running', 'build', 'gamefiles') else messagebox.showwarning)(
+                'ACR Daily', self._community_why(it, e))
         if getattr(self, '_community_pending', None) and not community.game_running():
             self._community_poll_game()
+
+    @staticmethod
+    def _community_why(it, e):
+        """Why an item couldn't go in, in words."""
+        kind = getattr(e, 'kind', '')
+        if kind == 'running':
+            return CLOSE_GAME
+        if kind == 'build':
+            return _('This package was made for another version of the game (%s). A package for yours is on its way.') % e.detail
+        if kind == 'gamefiles':
+            return _("%s is built from your game's own files, and yours are not the ones it was made from. Check the game's "
+                     'files in Steam (Properties › Installed Files › Verify), then install it again.') % it.get('name', it['id'])
+        return _("Couldn't install %s: %s") % (it.get('name', it['id']), e)
 
     # -------------------------------------------------------------- other tools' stages (community.py)
     def _catalogue_stage_ids(self, data=None):
@@ -1219,6 +1236,9 @@ class CommunityUI:
                 messagebox.showinfo('ACR Daily', words)
             return
         auto = not car and (auto or installing or updating)
+        if self._community_cancel is None:
+            self._community_cancel = {}
+        cancel_ev = self._community_cancel[it['id']] = _Event()
         ui = _c().ui
         last = [-1]
 
@@ -1228,31 +1248,38 @@ class CommunityUI:
                 last[0] = pct
                 ui(self.root, self._community_say, it['id'], _('Downloading %s of %s…') % (
                     community.size_text(done), community.size_text(total)) if total else _('Downloading %s…')
-                    % community.size_text(done))
+                    % community.size_text(done), done / total if total else None)
 
         def unpacking(done, total):
             pct = 100 * done // total if total else 0
             if pct != last[0]:
                 last[0] = pct
-                ui(self.root, self._community_say, it['id'], _('Unpacking %d%%…') % pct)
+                ui(self.root, self._community_say, it['id'], _('Unpacking %d%%…') % pct, pct / 100)
 
         def go():
             try:
-                path = community.download(man, progress=progress)
+                path = community.download(man, progress=progress, cancel=cancel_ev.is_set)
                 last[0] = -1
+                ui(self.root, lambda: (self._community_cancel or {}).pop(it['id'], None))     # (no CANCEL as it unpacks)
                 community.unpack(man, path, progress=unpacking)
                 ui(self.root, self._manager_open, it, man, auto)
             except community.CommunityError as e:
-                ui(self.root, self._manager_failed, it, e)
+                if e.kind == 'download' and e.detail == 'cancelled':
+                    ui(self.root, self._community_cancelled, it)
+                else:
+                    ui(self.root, self._manager_failed, it, e)
             except Exception as e:                     # (anything else: said)
                 ui(self.root, self._manager_failed, it, community.CommunityError('files', str(e)))
         self._community_say(it['id'], _('Starting…'))
         threading.Thread(target=go, daemon=True).start()
 
     def _manager_failed(self, it, e):
+        (self._community_cancel or {}).pop(it['id'], None)
         self._community_say(it['id'], None)
         if getattr(self, '_all_queue', None) is not None:
             self._all_step_done(it, e)                   # (INSTALL ALL: said once at the end)
+            return
+        if self._dl_ended('item', it['id'], e):
             return
         messagebox.showwarning('ACR Daily', _("Couldn't get %s: %s") % (it.get('name', it['id']), e))
 
@@ -1344,7 +1371,8 @@ class CommunityUI:
             return
         if err is not None or not relaunch:
             self._progress_close()
-        if err is not None:
+        told = self._dl_ended('item', it['id'], err)
+        if err is not None and not told:
             messagebox.showwarning('ACR Daily', _("Couldn't install %s: %s") % (it.get('name', it['id']), err))
         if relaunch and err is None:
             self._launch_game_after_lists()
@@ -2587,7 +2615,16 @@ class CommunityUI:
         elif st == 'page':
             self.livery_page(lv)
 
-    def _livery_say(self, livery_id, text):
+    _livery_frac = None            # livery id -> how far (0..1; None: not known)
+    _livery_cancel = None          # livery id -> threading.Event: its download stopped
+
+    def livery_cancel(self, lv):
+        ev = (self._livery_cancel or {}).get(lv['id'])
+        if ev is not None:
+            ev.set()
+
+    def _livery_say(self, livery_id, text, frac=None):
+        self._livery_frac = dict(self._livery_frac or {}, **{str(livery_id): frac})
         if self._livery_busy is None:
             self._livery_busy = {}
         if text:
@@ -2621,11 +2658,11 @@ class CommunityUI:
                 last[0] = pct
                 ui(self.root, self._livery_say, lv['id'], _('Downloading %s of %s…') % (
                     liveries.size_text(done), liveries.size_text(total)) if total else _('Downloading %s…')
-                    % liveries.size_text(done))
+                    % liveries.size_text(done), done / total if total else None)
 
         def go():
             try:
-                path = liveries.download(lv, progress=progress)
+                path = liveries.download(lv, progress=progress, cancel=cancel_ev.is_set)
                 ui(self.root, self._livery_say, lv['id'], _('Unzipping…'))
                 made = liveries.install(lv, path, cars, game=game)
                 ui(self.root, self._livery_done, lv, made, None)
@@ -2633,12 +2670,23 @@ class CommunityUI:
                 ui(self.root, self._livery_done, lv, [], e)
             except Exception as e:                     # (anything else: said; nothing half done is left as ours)
                 ui(self.root, self._livery_done, lv, [], liveries.LiveryError('files', str(e)))
+        if self._livery_cancel is None:
+            self._livery_cancel = {}
+        cancel_ev = self._livery_cancel[lv['id']] = _Event()
         self._livery_say(lv['id'], _('Starting…'))
         threading.Thread(target=go, daemon=True).start()
 
     def _livery_done(self, lv, made, e):
         self._livery_say(lv['id'], None)
+        stopped = (self._livery_cancel or {}).pop(lv['id'], None)
+        if e is not None and stopped is not None and stopped.is_set():
+            self._dl_ended('livery', lv['id'])           # (CANCEL: nothing to say)
+            return
         name = lv.get('title', '')
+        if self._dl_ended('livery', lv['id'], e):
+            if e is None and getattr(self, 'ingame_app', None) is not None and community.game_running():
+                self.ingame_app.cmd = {'n': self.ingame_app.cmd['n'] + 1, 'do': 'liveries'}     # (the game reads them again)
+            return
         if e is None:
             lv['clicks'] = (lv.get('clicks') or 0) + 1
             self._livery_redraw(lv['id'])

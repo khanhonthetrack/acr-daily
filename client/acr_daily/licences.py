@@ -215,7 +215,8 @@ class Licences:
         from . import remix
         short = remix.short_of_space(sum(1 for t in tests if not remix.built(t['remix']['name'], t['remix'].get('version'))), game)
         if short:
-            self.batch.update(done=True, said=_('Not enough free disk space: about %d GB needed on %s.') % short)
+            said = _('Not enough free disk space: about %d GB needed on %s.') % short
+            self.batch.update(done=True, said=said, error=said)
             return
         threading.Thread(target=self._batch, args=(game,), daemon=True).start()
 
@@ -236,6 +237,7 @@ class Licences:
         if self.busy() or not game or not tests:
             return
         self.batch, self.phase, self.msg = None, 'installing', _('Taking the stages out...')
+        self.removing = lic
 
         def go():
             try:
@@ -243,7 +245,7 @@ class Licences:
                 said = ''
             except remix.RemixError as e:
                 said = _("The stages couldn't be taken out: %s") % e.detail
-            self.phase, self.msg = 'idle', said
+            self.phase, self.msg, self.removing = 'idle', said, None
         threading.Thread(target=go, daemon=True).start()
 
     def batch_status(self):
@@ -329,6 +331,9 @@ class Licences:
                 list(ex.map(make, order))
         self._at = -1e9
         made = [t for t in b['tests'] if remix.built(t['remix']['name'], t['remix'].get('version'))]
+        if not made and b['stop']:                   # (STOP before the first one: nothing to say)
+            b.update(done=True, said='')
+            return
         if not made:
             a.root.after(0, self._batch_end, _('No stage could be made: %s') % '; '.join(b['failed']))
             return
@@ -374,15 +379,26 @@ class Licences:
                     return
                 a.root.after(0, self._batch_end, None)
             threading.Thread(target=go, daemon=True).start()
-        if saveslot.game_running():
-            b['drive'] = True                        # (closed for them: started again)
+        def when_closed():
+            # (from the launcher: the game is the player's to close, they may be on a stage; in the game, asked before)
+            if b.get('stop'):
+                b.update(done=True, installing=False, waiting=False, said='')
+            elif saveslot.game_running():
+                b.update(waiting=True, putting=_('Waiting for the game to close'))
+                a.root.after(3000, when_closed)
+            else:
+                b.update(waiting=False, putting='')
+                put_in()
+        if saveslot.game_running() and not b.get('drive', True):
+            when_closed()
+        elif saveslot.game_running():
             a._close_game_then(NAME, put_in)
         else:
             put_in()
 
     def _batch_end(self, error):
         b = self.batch
-        b['done'], b['installing'] = True, False
+        b['done'], b['installing'], b['error'] = True, False, error or None
         from . import remix
         n = sum(1 for t in b['tests'] if remix.built(t['remix']['name'], t['remix'].get('version')))
         if error:
