@@ -3253,5 +3253,6 @@
  "SS%d is the power stage": "el TC%d es el Power Stage",
  "GENERAL": "GENERAL",
  "Ask me after each stage": "Preguntarme después de cada tramo",
- "A question, a voice message or a comment about your run. Off: no window to skip.": "Una pregunta, un mensaje de voz o un comentario sobre tu pasada. Desactivado: ninguna ventana que saltar."
+ "A question, a voice message or a comment about your run. Off: no window to skip.": "Una pregunta, un mensaje de voz o un comentario sobre tu pasada. Desactivado: ninguna ventana que saltar.",
+ "%d LIVE NOW": "%d EN VIVO AHORA"
 }

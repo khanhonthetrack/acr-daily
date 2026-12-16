@@ -185,6 +185,10 @@ class Api:
     def leaderboard(self, date=None, slot=1):
         return self._req('GET', '/api/leaderboard?slot=%d' % slot + ('&date=' + date if date else ''))
 
+    def presence(self, app_id):
+        """This app is open (its own random id): -> {'live': apps open now, 'every': call again in this many s}
+        (server src/presence.js; the footer's LIVE NOW)."""
+        return self._req('POST', '/api/presence', {'id': app_id}, timeout=8)
 
     def live_now(self, date, slot):
         """Who is on a daily's stage right now (the website's live map)."""
