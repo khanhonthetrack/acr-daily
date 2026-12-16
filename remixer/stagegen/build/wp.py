@@ -2163,7 +2163,10 @@ def build_wp_stage(
         strip_tris = np.concatenate([synth_drawn_v[0][0][st0_.road_t], synth_drawn_v[0][1][st0_.terrain_t]])
         strip_pts = np.vstack([synth_drawn_v[0][0], synth_drawn_v[0][1], strip_tris.mean(1)])
 
+        from .mesh_fill import ROAD_SLOT, find_slot, slot_names
+
         cands = []
+        road_kind: dict = {}  # tile key -> its road's material slot: Gravel, Asphalt
         # every track tile of the host can be a template (each has its actor in
         # the level), not only those of the layout's pieces
         for key_ in sorted(tile_files):
@@ -2189,8 +2192,14 @@ def build_wp_stage(
                 continue
             if len(caps_[0]) < 3 or len(caps_[1]) < 3:
                 continue
+            mpk_ = Package(fs.read(road_p))
+            b_ = mpk_.export_bytes(mpk_.exports[mesh_export_index(mpk_)])
+            k_ = find_slot(b_, mpk_.names, ROAD_SLOT)
+            road_kind[key_] = re.sub(r"_?\d+$", "", slot_names(b_, mpk_.names)[k_]) if k_ is not None else ""
             cands.append((key_, road_p, terr_p, caps_))
-        cands.sort(key=lambda c_: -(c_[3][0][0][1] + c_[3][1][0][1]))
+        # the biggest first, of the level's usual road (Elatia: gravel, a few tiles asphalt)
+        usual_ = collections.Counter(road_kind.values()).most_common(1)[0][0] if road_kind else ""
+        cands.sort(key=lambda c_: (road_kind[c_[0]] != usual_, -(c_[3][0][0][1] + c_[3][1][0][1])))
         plan_ = cut_plan(synth_strips, [(list(c_[3][0][:3]), list(c_[3][1][:3])) for c_ in cands])
         for (key_, road_p, terr_p, _caps), rr in zip(cands, plan_):
             if rr[1] > rr[0]:
@@ -3465,7 +3474,7 @@ def build_wp_stage(
     # ---- synthetic ground: the template meshes filled with the ground worked
     # out above (before anything was put on it)
     if cfg.synthetic_ground:
-        from .mesh_fill import fill_payload, strip_geom
+        from .mesh_fill import GROUND_SLOT, ROAD_SLOT, fill_payload, find_slot, strip_geom
         from .synth import coarse, sub_mesh
         from .synthground import keep_under
 
@@ -3517,6 +3526,7 @@ def build_wp_stage(
                 mpk = Package(fs.read(p_))
                 mi = mesh_export_index(mpk)
                 n_lods = len(find_lods(mpk.export_bytes(mpk.exports[mi])))
+                slot_ = find_slot(mpk.export_bytes(mpk.exports[mi]), mpk.names, GROUND_SLOT)
                 if p_ == road_p:  # the road mesh of a ground template shows nothing
                     geoms = [None] * n_lods
                 else:
@@ -3525,7 +3535,7 @@ def build_wp_stage(
                             None if g_ is None else strip_geom(g_[0], g_[1], g_[0][:, :2] / TERRAIN_UV_M, np.zeros(3))
                             for g_ in (what_ + [None] * n_lods)[:n_lods]
                         ]
-                        nb = fill_payload(mpk.export_bytes(mpk.exports[mi]), geoms)
+                        nb = fill_payload(mpk.export_bytes(mpk.exports[mi]), geoms, slot_)
                         new_pkgs[p_] = rewrite_package(mpk, {mi: nb})
                         continue
                     V_g, T_g, uv_g = what_
@@ -3534,9 +3544,10 @@ def build_wp_stage(
                         # (the coarse LODs' big triangles bridged dips: kept under what is drawn over them)
                         V_c, T_c, uv_c = coarse(V_g, uv_g, 70, k_)
                         geoms.append(strip_geom(keep_under(V_c, T_c, under_all, 0.4), T_c, uv_c, np.zeros(3)))
-                nb = fill_payload(mpk.export_bytes(mpk.exports[mi]), geoms)
+                nb = fill_payload(mpk.export_bytes(mpk.exports[mi]), geoms, slot_)
                 new_pkgs[p_] = rewrite_package(mpk, {mi: nb})
             n_filled += 1
+        n_slot = [0, 0]  # generated road and ground meshes: (material slot not told, told)
         for key_, (road_p, terr_p, (r0, r1)) in synth_fill.items():
             s0, s1 = r0 * 2.0, r1 * 2.0  # LOD0 rows are 2 m apart
             for p_, part in ((road_p, "road"), (terr_p, "terrain")):
@@ -3553,10 +3564,16 @@ def build_wp_stage(
                             synth_drawn_v[k_][1], st_.terrain_t, st_.terrain_uv, st_.terrain_row, a_, b_
                         )
                     geoms.append(strip_geom(V_, T_, uv_, np.zeros(3)) if len(T_) else None)
+                # the whole of it in the template's road (or ground) material: shared out over its sections by their
+                # triangle counts, part of the road was drawn as its roadside, whose moss is placed by position
+                # (Elatia, where the level has no road mesh: mossy from 234 m to 1 km, ACR DAILY 16 Dec 2026)
+                b_ = mpk.export_bytes(mpk.exports[mi])
+                slot_ = find_slot(b_, mpk.names, ROAD_SLOT if part == "road" else GROUND_SLOT)
+                n_slot[slot_ is not None] += 1
                 try:
-                    nb = fill_payload(mpk.export_bytes(mpk.exports[mi]), geoms)
+                    nb = fill_payload(b_, geoms, slot_)
                 except ValueError:  # a coarse LOD doesn't fit: the finest level only
-                    nb = fill_payload(mpk.export_bytes(mpk.exports[mi]), [geoms[0], None, None])
+                    nb = fill_payload(b_, [geoms[0], None, None], slot_)
                 new_pkgs[p_] = rewrite_package(mpk, {mi: nb})
                 n_filled += 1
         # The terrain materials place their blend masks (grass, gravel, mud,
@@ -3601,6 +3618,7 @@ def build_wp_stage(
         rep.checks.append(
             f"synthetic ground: {n_filled} template meshes filled with the generated road, terrain and "
             f"surrounding ground"
+            + (f"; {n_slot[0]} of {sum(n_slot)} KEPT THE TEMPLATE'S MIX OF MATERIALS" if n_slot[0] else "")
         )
 
     # ---- baked collision

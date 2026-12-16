@@ -16,6 +16,7 @@ import glob
 import os
 import struct
 import threading
+import time
 import zlib
 from dataclasses import dataclass
 from contextlib import contextmanager
@@ -276,15 +277,33 @@ def _container(utoc: str, _mtime: float, _size: int) -> Container:
     return Container(utoc)
 
 
+def _mods_now(paks_dir: str) -> list[Container]:
+    """The mods' containers. The stage list among them is rewritten whenever a stage is installed, also while another is
+    still being built: a file gone or half written is looked for again for a few seconds, then left out."""
+    for k in range(20):
+        out, again = [], False
+        for p in mod_containers(paks_dir):
+            try:
+                out.append(_container(p, os.path.getmtime(p), os.path.getsize(p)))
+            except (OSError, ValueError, struct.error, IndexError):
+                if os.path.exists(p) and k == 19:
+                    raise
+                again = True
+        if not again:
+            return out
+        time.sleep(0.25)
+    return out
+
+
 class GameFS:
     """All containers of an install, base game first, mods last (mods override), the mods in
     the game's load order (pak_order, then name)."""
 
     def __init__(self, paks_dir: str, include_mods: bool = False):
         paths = sorted(glob.glob(os.path.join(paks_dir, "*.utoc")))
-        if include_mods:
-            paths += mod_containers(paks_dir)
         self.containers = [_container(p, os.path.getmtime(p), os.path.getsize(p)) for p in paths]
+        if include_mods:
+            self.containers += _mods_now(paks_dir)
         self.index: dict[str, tuple[Container, int]] = {}
         self.by_chunk: dict[bytes, tuple[Container, int]] = {}
         for c in self.containers:

@@ -44,6 +44,9 @@ the road. Now none of them.
     effect broke up into a net of black cells (Munster). 250 km (at 100 Bollene turned mossy); found by trying sizes in the running game.
 39. **The car on the village's street, not in it** (acrd.19): Bollene's streets lie 10 to 27 cm over the route line the
     driven surface followed, for the first 44 m: driven at the street's height there.
+40. **The generated road all road** (acrd.19): where the level has no road mesh (Elatia from 234 m to 1 km, every start and
+    finish piece's ends) part of it was drawn in its template's roadside material: moss on the driving line.
+41. **Stages built while another is installed** (acrd.19): the stage list, rewritten then, is waited for; the build stopped.
 
 Road, collision along the route, timing lines and pace notes are as acrd.17's: times stay comparable. About as fast to make.
 
