@@ -47,6 +47,13 @@ the road. Now none of them.
 40. **The generated road all road** (acrd.19): where the level has no road mesh (Elatia from 234 m to 1 km, every start and
     finish piece's ends) part of it was drawn in its template's roadside material: moss on the driving line.
 41. **Stages built while another is installed** (acrd.19): the stage list, rewritten then, is waited for; the build stopped.
+42. **No trench beside the road** (`no_trenches` in build/synth.py, 0.4.5-acrd.19). Where the level's road stands on a
+   wall, the generated road copies the drop beside it; on the inside of a corner the ground farther out comes back to
+   the surrounding ground's height, and a trench up to 6.8 m deep and about 3 m wide was left 4 m from the road. A car
+   going wide at Bollene (World 15, 1850 m) fell into it. Filled along the generated road up to 0.8 m under the lower of
+   its two sides; a slope, or a wall with the valley under it, stays. Measured on all 75 licence stages before: Bollene
+   worst, Saverne and Munster 2 to 4 m. After, World 15: 6.8 m became a 1 m ditch. The build's own drive check reads the
+   route line and the wheels only, so it did not see these.
 
 Road, collision along the route, timing lines and pace notes are as acrd.17's: times stay comparable. About as fast to make.
 

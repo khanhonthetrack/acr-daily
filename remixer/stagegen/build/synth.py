@@ -665,6 +665,38 @@ def no_spikes(D, cols, rise: float = 0.8):
     return np.where(cols[None, :] & (D - low > rise), low, D)
 
 
+def no_trenches(D, X, half, step, deep: float = 0.8, reach: float = 14.0):
+    """Heights over the route line (cross-sections, columns) with the trenches beside the road filled. A road on top of a
+    wall has the drop beside it in its real cross-section; on the inside of a corner the ground farther out comes back
+    to the surrounding ground's height, and between the two lay a trench 6 m deep and 3 m wide, 4 m from the road
+    (Bollene, 1850 m: a car going wide fell into it and did not get out, ACR DAILY 16 Dec 2026). Filled up to `deep` m
+    under the lower of its two sides; ground that goes on down (a slope, a wall with the valley under it) stays.
+    X: the offsets (m, + = left), half (cross-sections,): the road's half width; `reach`: how far out from the road's
+    edge its outer side is looked for."""
+    from scipy.ndimage import gaussian_filter1d, maximum_filter1d
+
+    fill, cap = np.zeros_like(D), np.full_like(D, np.inf)
+    mid = np.abs(X).argmin(1)
+    for i in range(len(D)):
+        for cols in (np.arange(mid[i], D.shape[1]), np.arange(mid[i], -1, -1)):
+            a = np.abs(X[i, cols])
+            edge = a <= half[i] + 1e-6
+            near = a <= half[i] + reach
+            z = D[i, cols]
+            level = float(z[edge][-1]) if edge.any() else float(z[0])
+            inner = np.minimum(np.maximum.accumulate(np.where(edge, level, z)), level)
+            outer = np.maximum.accumulate(np.where(near, z, -np.inf)[::-1])[::-1]
+            beside = near & ~edge
+            fill[i, cols] = np.where(beside, np.maximum(np.minimum(inner, outer) - deep - z, 0.0), 0.0)
+            cap[i, cols] = np.where(beside, np.maximum(level - deep - z, 0.0), 0.0)
+    if not fill.any():
+        return D
+    # running out along the road (~15 m), not a step where the trench ends; never over the road's edge
+    k = max(int(round(8.0 / step)), 1)
+    run = gaussian_filter1d(maximum_filter1d(fill, 2 * k + 1, axis=0, mode="nearest"), 5.0 / step, axis=0, mode="nearest")
+    return D + np.maximum(fill, np.minimum(run, cap))
+
+
 def road_strip(
     cl: np.ndarray,
     half_road: float = 3.5,
@@ -679,6 +711,7 @@ def road_strip(
     section_lat: tuple[float, float] = (22.0, 32.0),
     blend=None,
     fine: bool = False,
+    made=None,
 ) -> Strip:
     """Road and terrain along centreline `cl` (N, 3) in metres, running on
     `extend` m straight past both ends (the start and finish areas reach beyond
@@ -686,7 +719,8 @@ def road_strip(
     line (NaN where it has none): a real cross-section (camber, verges,
     ditches) out to section_lat[0], fading into the generated one by
     section_lat[1]; s is the distance along `cl`. blend(s (R,)) -> (from (R,), to (R,)):
-    blend_from and blend_to per cross-section; fine: more columns beside the road."""
+    blend_from and blend_to per cross-section; fine: more columns beside the road;
+    made(s (R,)) -> (R,) bool: where the road is a generated one (trenches beside it are filled)."""
     cl = np.asarray(cl, np.float64)
     cl_in = cl  # before the extension: the per-point widths refer to it
     if extend > 0:
@@ -815,6 +849,9 @@ def road_strip(
         Z = (1 - w) * Z + w * (C[:, None, 2] + Ds)
     if fine:
         Z = C[:, None, 2] + no_spikes(Z - C[:, None, 2], np.abs(lat) > half_road + 0.5)
+    if made is not None:
+        D_ = Z - C[:, None, 2]
+        Z = np.where(np.asarray(made(s_rows), bool)[:, None], C[:, None, 2] + no_trenches(D_, Lw, hw_rows, step), Z)
     V = np.c_[P.reshape(-1, 2), Z.reshape(-1)]
     cols = len(lat)
     road_cols = np.flatnonzero(np.abs(lat) <= half_road + 1e-6)

@@ -2017,7 +2017,7 @@ def build_wp_stage(
         synth_strips = [
             road_strip(
                 new_cl, half_road=half_, reach=SYNTH_STRIP_M, step=2.0 * 2**k_, ground=G_, blend=_blend, section=synth_section,
-                fine=True,
+                fine=True, made=lambda s: (s > a_syn) & (s < b_syn),
             )
             for k_ in range(3)
         ]
