@@ -217,6 +217,20 @@ def _livery_view(a):
     return {'items': items, 'sts': sts, 'pick': pick}
 
 
+# what is had in the app, not here: its download manager (downloads.py; the user, 16 Dec 2026). Here: what is in the game,
+# taken out, shown, switched; and a track DRIVE asked for (communityui.community_missing) as it comes in.
+IN_APP = ('install', 'update', 'ready', 'link', 'notool', 'nowrcg', 'cantmake')
+
+
+def in_app(a, it, st):
+    """Is the card's button GET IT IN THE APP? Not while it comes in (CANCEL, CLOSE GAME & INSTALL stay)."""
+    i = it['id']
+    if st not in IN_APP or any((getattr(a, k, None) or {}).get(i) for k in (
+            '_community_busy', '_community_cancel', '_community_pending')):
+        return False
+    return not (it.get('install') == 'export' and a._export_mine(it) is not None)
+
+
 # ---------------------------------------------------------------------- an item's button (the window's _community_fill)
 def action(a, it, st):
     """The card's button: (label, fn, primary, game_closed: it changes the game's files), ('window', label) for a file to
@@ -306,7 +320,7 @@ def _tracks(ig, v, cat):
     run = running(ig)
     out = []
     if run:                      # (always, in the game: one plain line, not a warning strip: a review, 21 Nov 2026)
-        out.append(txt(_('Downloads run in the background. Installing or switching tracks restarts the game.'),
+        out.append(txt(_('Tracks and cars are downloaded in the ACR DAILY app. Switching them or taking one out restarts the game.'),
                        17, 'medium', MUTED, pad=[0, 0, 0, 12]))
     if v.get('clash'):
         more = [row(*[quiet(tab_id(TAB, 'showonly', g), _('SHOW ONLY %s') % SWITCH_NAMES[g].upper(),
@@ -338,9 +352,7 @@ def _strip(ig, v, run):
     elif s['hidden'] and not s['lists']:
         btn = primary(tab_id(TAB, 'show', s['hidden'][0]['id']), _('SHOW') + '  ›')
     elif s['todo']:
-        ups, todo = s['ups'], s['todo']
-        label = _('UPDATE ALL') if len(ups) == len(todo) else _('INSTALL / UPDATE ALL') if ups else _('INSTALL ALL')
-        btn = primary(tab_id(TAB, 'all'), label + '  (%d)  ›' % len(todo))
+        btn = primary(tab_id(TAB, 'all'), _('GET THEM IN THE APP') + '  (%d)  ›' % len(s['todo']))
     top = row(txt(_('ALL TRACKS'), 20, 'bold', WHITE, sp=60, va='c'), sp(14), txt(count, 16, 'medium', MUTED, va='c'),
               sp(fill=1), btn)
     lines = []
@@ -406,7 +418,9 @@ def item_card(ig, it, spec_st, run):
         words.append(bar(frac, CARD_W - 48, 8, pad=[0, 10, 0, 0]))
     act = action(a, it, st)
     buttons = []
-    if act is not None and act[0] == 'window':       # (FIND TOOL / FIND GAME: a file picker, the desktop's own)
+    if act is not None and in_app(a, it, st):
+        buttons.append(primary(tab_id(TAB, 'go', it['id']), _('GET IT IN THE APP') + '  ›'))
+    elif act is not None and act[0] == 'window':     # (FIND TOOL / FIND GAME: a file picker, the desktop's own)
         buttons.append(quiet(tab_id(TAB, 'go', it['id']), _('ON THE DESKTOP ›')))
     elif act is not None:
         label, _fn, main = act[0], act[1], act[2]
@@ -725,26 +739,7 @@ def click(ig, action_, arg):
                            lambda relaunch=False, g=arg: _show_and_relaunch(a, lambda: a._community_show_group(g),
                                                                             relaunch=relaunch))
     elif action_ == 'all':
-        items = a._all_todo()
-        if not items:
-            return
-        if not community.game_running():
-            a.community_install_all()
-            return
-        ups = {x['id'] for x in items if a._community_status(x) == 'update'}
-        if len(ups) == len(items):
-            head = _('Update this track?') if len(items) == 1 else _('Update these %d tracks?') % len(items)
-        elif ups:
-            head = _('Install or update these %d tracks?') % len(items)
-        else:
-            head = _('Install this track?') if len(items) == 1 else _('Install these %d tracks?') % len(items)
-        what = '\n'.join('·  %s' % x.get('name', x['id']) for x in items[:8]) + ('\n·  …' if len(items) > 8 else '')
-        msg = head + '\n\n' + what + '\n\n' + _(
-            'Installing closes the game; it restarts by itself when ready.')
-        ig.ask(_('ALL TRACKS'), [msg], _('CLOSE GAME & INSTALL'),
-               lambda: a._community_close_and_run(
-                   lambda relaunch=True: a.community_install_all(confirmed=True, relaunch=relaunch), relaunch=True),
-               _('CANCEL'))
+        ig.downloads('tracks')
     elif action_ == 'stopall':
         a.community_export_stop_all()
     elif action_ == 'car':
@@ -797,6 +792,9 @@ def _go(ig, it):
     st = a._community_status(it)
     act = action(a, it, st)
     if act is None:
+        return
+    if in_app(a, it, st):
+        ig.downloads('cars' if any(x['id'] == it['id'] for x in a._items('cars')) else 'tracks')
         return
     if act[0] == 'window':
         ig.window(TAB)

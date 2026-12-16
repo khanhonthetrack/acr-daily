@@ -207,10 +207,11 @@ class Career(unittest.TestCase):
                 mock.patch.object(saveslot, 'game_running', return_value=False), \
                 mock.patch('threading.Thread', side_effect=lambda target, args=(), daemon=None: NS(start=lambda: target(*args))):
             ig = Ig()
-            ig.app = NS(s={}, licences=lc)
+            ig.app, went = NS(s={}, licences=lc), []
+            ig.downloads = went.append
             ig_career.click(ig, 'buildall', 'rookie')
-            self.assertEqual(ig.asked[2], 'BUILD ALL')
-            ig.asked[3]()
+            self.assertEqual((went, lc.batch), (['lic'], None), 'built from the app (16 Dec 2026)')
+            lc.build_all('rookie')
         self.assertEqual(len(made), 1, 'the two tests share one stage name here: made once')
         self.assertEqual(routes, ['rookie-01', 'rookie-02'])
         self.assertEqual([len(p) for p in put], [1], 'into the game together, the list made once after')

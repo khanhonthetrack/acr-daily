@@ -352,9 +352,8 @@ def _build_all(lc, lic, open_):
         button = btn(tab_id(TAB, 'stopall', lic['id']), _('STOP'), bg=BLACK, hov=PANEL2, fg=WHITE, sz=17, f='bold', sp=100,
                      p=[18, 9, 18, 9], ol=LINE2)
     elif made < n and open_:
-        button = btn(tab_id(TAB, 'buildall', lic['id']), _('BUILD ALL %d STAGES') % n if not made else
-                     _('BUILD THE %d LEFT') % (n - made), bg=WHITE, hov=ACC, fg=BG, hfg=WHITE, sz=17, f='bold', sp=100,
-                     p=[18, 9, 18, 9])
+        button = btn(tab_id(TAB, 'buildall', lic['id']), _('BUILD THEM IN THE APP') + '  (%d)  ›' % (n - made), bg=WHITE, hov=ACC,
+                     fg=BG, hfg=WHITE, sz=17, f='bold', sp=100, p=[18, 9, 18, 9])
     else:
         button = None
     return col(row(button, sp(14) if button else None,
@@ -476,13 +475,7 @@ def click(ig, action, arg):
     elif action == 'test':
         m['test'] = arg
     elif action == 'buildall' and lc is not None:
-        made, n = lc.built_count(arg)
-        ig.ask(_('BUILD ALL'), [_('Every stage of this licence still to make (%d) is made on this PC by ACR Remixer: a minute or two '
-                                 'each, up to three at once.') % (n - made),
-                               _('Then they are all put into the game at once (it closes and starts again one time) and the '
-                                 'game opens on your first test without gold. After that, no restart between tests.'),
-                               _('Each stage takes up to about 2 GB of disk space.')],
-               _('BUILD ALL'), lambda: lc.build_all(arg), safe=True)
+        ig.downloads('lic')                      # (the app's download manager: downloads.py)
     elif action == 'stopall' and lc is not None:
         lc.stop_all()
     elif action == 'pane':

@@ -1,4 +1,14 @@
 {
+ "Pick your car.": "Válaszd ki az autódat.",
+ "%d liveries": [
+  "%d festés"
+ ],
+ "None installed yet.": "Még nincs telepítve egy sem.",
+ "BUILD THEM IN THE APP": "ELKÉSZÍTÉS AZ APPBAN",
+ "Tracks and cars are downloaded in the ACR DAILY app. Switching them or taking one out restarts the game.": "A pályákat és autókat az ACR DAILY appban töltheted le. A váltásukhoz vagy eltávolításukhoz a játék újraindul.",
+ "GET IT IN THE APP": "LETÖLTÉS AZ APPBAN",
+ "GET THEM IN THE APP": "MIND LETÖLTÉSE AZ APPBAN",
+ "DOWNLOADS is open in the ACR DAILY app.": "A LETÖLTÉSEK megnyílt az ACR DAILY appban.",
  "BUILD": "KÉSZÍTÉS",
  "The voices of WATCH and TV. Download the languages you want, then USE one.": "A WATCH és a TV hangjai. Töltsd le a kívánt nyelveket, majd válassz egyet.",
  "Tracks made by the community. They are in the game's rally selection once they are in.": "A közösség által készített pályák. Telepítés után a játék raliválasztójában vannak.",

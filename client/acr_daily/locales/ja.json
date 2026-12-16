@@ -1,4 +1,14 @@
 {
+ "Pick your car.": "車を選んでください。",
+ "%d liveries": [
+  "%d 種類のカラーリング"
+ ],
+ "None installed yet.": "まだ何もインストールされていません。",
+ "BUILD THEM IN THE APP": "アプリで作成",
+ "Tracks and cars are downloaded in the ACR DAILY app. Switching them or taking one out restarts the game.": "コースと車は ACR DAILY アプリでダウンロードします。切り替えや削除をするとゲームが再起動します。",
+ "GET IT IN THE APP": "アプリで入手",
+ "GET THEM IN THE APP": "アプリですべて入手",
+ "DOWNLOADS is open in the ACR DAILY app.": "ACR DAILY アプリでダウンロード画面を開きました。",
  "BUILD": "作成",
  "The voices of WATCH and TV. Download the languages you want, then USE one.": "WATCH と TV の実況音声です。使いたい言語をダウンロードして、1 つ選んでください。",
  "Tracks made by the community. They are in the game's rally selection once they are in.": "コミュニティが作ったコースです。入れるとゲームのラリー選択に表示されます。",
@@ -1157,7 +1167,7 @@
  "WHAT": "内容",
  "SIZE": "サイズ",
  "LIVERY": "カラーリング",
- "DOWNLOADS": "ダウンロード数",
+ "DOWNLOADS": "ダウンロード",
  "Match open": "対戦受付中",
  "%d drivers": [
   "%d 人のドライバー"

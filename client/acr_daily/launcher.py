@@ -331,8 +331,13 @@ class Launcher:
             bar.pack(fill='x', **pack)
 
     # ---- DOWNLOADS: everything downloaded or made on this PC (downloads.py), over the launcher, the window wider for it
-    def open_downloads(self):
+    def open_downloads(self, tab=None):
+        """tab: the one to show (GET IT IN THE APP, from the in-game pages), else the last one."""
+        if tab:
+            self._dl_tab = tab
         if self.dl is not None:
+            if tab and self.dl.tab != tab:
+                self.dl.show(tab)
             return
         a = self.app
         from .downloads import DownloadsPage

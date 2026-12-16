@@ -182,7 +182,7 @@ def language_rows(a):
         if here and code != using:
             buttons.append(choice('comm_use', code, _('USE'), False))
         if state in ('missing', 'failed', 'update'):
-            buttons.append(choice('comm_get', code, _('UPDATE') if state == 'update' else _('DOWNLOAD'), False, GOOD))
+            buttons.append(choice('comm_get', code, _('GET IT IN THE APP'), False, GOOD))
         if state == 'downloading':
             buttons.append(choice('comm_cancel', code, _('CANCEL'), False))
         if state in ('ready', 'update') or state == 'failed' and commentator.pack_version(code):
@@ -505,10 +505,8 @@ def click(ig, action, arg):
         from . import commentator
         if arg not in commentator.LANG_NAMES:
             return
-        if action == 'comm_get':                     # (downloading one = wanting it: USE'd once it is here)
-            if commentator.packs.download(arg):
-                a.s.setdefault('commentary', {})['lang'] = arg
-                a.save_settings()
+        if action == 'comm_get':                     # (the app's download manager: downloads.py)
+            ig.downloads('comm')
         elif action == 'comm_cancel':
             commentator.packs.cancel(arg)
         else:

@@ -41,7 +41,7 @@ installs, and starts it again):
 
 Every download is checked against its SHA-256 before anything is copied. The game's containers go into
 `acr\Content\Paks\~mods`, and the app records exactly what it put there in `~mods\ACRDaily-community.json`, so REMOVE
-takes out exactly that. INSTALL ALL, over the TRACKS list, puts in every track you don't have, one after another,
+takes out exactly that. INSTALL ALL, over the TRACKS list (the app's DOWNLOADS), puts in every track you don't have, one after another,
 after one question.
 
 ### One stage list for all of them

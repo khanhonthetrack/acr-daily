@@ -9,7 +9,11 @@ in line, going (its words, how far, how long still), waiting for the player (the
 here, an update out, or why it failed (no window pops up for each: the row says it).
 
 DownloadsPage: the page over the launcher: the tabs, a row per thing with a bar of its own while it goes, and at the
-bottom what is going on now, seen from every tab.
+bottom what is going on now, seen from every tab. LIVERIES are picked by car, as in the game (the user, 16 Dec 2026: "the
+liveries should be like in game, so you can filter cars etc. not a whole list"): the cars first, then one's liveries.
+
+The in-game pages send here for everything but liveries and what DRIVE needs (the user, the same day): a track DRIVE asks
+for goes at once, beside the line (beside()), and is seen here too.
 """
 import os
 import shutil
@@ -17,7 +21,7 @@ import time
 import tkinter as tk
 
 from . import photos
-from .i18n import _
+from .i18n import _, n_
 
 BG, PANEL, PANEL2, LINE2 = '#0A0A0B', '#141417', '#1C1C21', '#2B2B31'
 WHITE, SOFT, FG2, MUTED = '#F4F4F5', '#D4D4D8', '#A1A1AA', '#85858E'
@@ -27,6 +31,7 @@ TABS = (('comm', _('COMMENTARY')), ('tracks', _('TRACKS')), ('cars', _('CARS')),
 SIZE = (900, 720)
 TICK_MS = 400
 LV_PAGE = 30                    # liveries shown at a time (SHOW MORE)
+TILE, TILES = (268, 151), 3     # LIVERIES: a picture's size, how many beside each other
 THUMB = (112, 63)
 LICENCE_GB = 18                 # a licence's fifteen stages (remix.STAGE_GB)
 
@@ -40,6 +45,7 @@ class Downloads:
         self.now = None              # the one going
         self.waiting = []            # started, and now waiting for the player (the game, a page): the next ones go on
         self.why = {}                # key -> why it failed, until it is tried again
+        self.asked = set()           # the ones DRIVE started (beside): the player is in the game, so what happens is said there
         self._clock = {}             # key -> [time, fraction at that time, the last one]
         self._ticking = False
 
@@ -163,6 +169,9 @@ class Downloads:
                     'stop': not b.get('installing') or bool(b.get('waiting'))}
         if lc.phase == 'installing' and getattr(lc, 'removing', None) == ident:
             return {'state': 'busy', 'words': lc.msg}
+        if lc.phase in ('fetching', 'building', 'installing') and not lc.batching() and any(
+                t.get('test') == lc.test for t in x.get('tests') or []):     # (one test's stage, DRIVE in the game)
+            return {'state': 'busy', 'words': '  ·  '.join(w for w in (words, lc.msg) if w)}
         if b.get('done') and b.get('lic') == ident and b.get('error') and made < n:
             return {'state': 'failed', 'words': b['error'], 'button': _('TRY AGAIN'), 'remove': made > 0}
         if not n or not (x.get('open') or x.get('earned')):
@@ -292,7 +301,32 @@ class Downloads:
         if e is not None:
             it = self.item(key[1]) if key[0] == 'item' else None
             self.why[key] = self.app._community_why(it, e) if it is not None else str(e)
+        if key in self.asked:
+            self.asked.discard(key)
+            return False
         return True
+
+    def beside(self, key, start):
+        """DRIVE needs it (start(): what gets it going): now, not after what is in line, and seen here like the others."""
+        if key in self.queue:
+            self.queue.remove(key)
+        self.why.pop(key, None)
+        self.asked.add(key)
+        start()
+        if key != self.now and key not in self.waiting and self._on(key):
+            self.waiting.append(key)
+        if not self._on(key):
+            self.asked.discard(key)
+        self.go()
+
+    def todo(self, tab):
+        """INSTALL ALL: the tab's tracks or cars that only need pressing."""
+        out = []
+        for x in self.app._items(tab):
+            key = ('item', str(x['id']))
+            if not x.get('install') and self.app._community_status(x) in ('install', 'update') and self.status(key)['button']:
+                out.append(key)
+        return out
 
     def go(self):
         self.step()
@@ -309,6 +343,7 @@ class Downloads:
     def step(self):
         """The line moved on: the one going done or waiting for the player, the next started."""
         self.waiting = [k for k in self.waiting if self._on(k)]
+        self.asked &= set(self.waiting) | {self.now}
         if self.now is not None:
             st = self.status(self.now)['state']
             if st == 'busy':
@@ -400,6 +435,7 @@ class DownloadsPage:
         self.k = launcher.app.root.winfo_fpixels('1i') / 96
         self.tab = getattr(launcher, '_dl_tab', 'comm')
         self.find, self.upto = '', LV_PAGE
+        self.car, self.sort = getattr(launcher, '_dl_car', ''), 'top'    # LIVERIES: '' the cars, 'here' the installed ones
         self.rows, self._shown, self._slow = {}, None, -1e9
         f = self.f = tk.Frame(parent, bg=BG)
         top = tk.Frame(f, bg=BG)
@@ -455,24 +491,112 @@ class DownloadsPage:
         note = {'comm': _('The voices of WATCH and TV. Download the languages you want, then USE one.'),
                 'tracks': _('Tracks made by the community. They are in the game\'s rally selection once they are in.'),
                 'cars': _('Cars made by the community.'),
-                'liveries': _('Painted by the drivers, ready for your car'),
-                'lic': _('The stages of the licence tests, made on your PC from your own game. The game doesn\'t need to run for this.')}[tab]
-        tk.Label(self.head, text=note, bg=BG, fg=FG2, font=(self.font, 10), anchor='w', justify='left',
-                 wraplength=round((480 if tab == 'liveries' else 820) * self.k)).pack(side='left')
+                'lic': _('The stages of the licence tests, made on your PC from your own game. The game doesn\'t need to run for this.')}.get(tab, '')
+        self.every = None
         if tab == 'liveries':
-            e = self.entry = tk.Entry(self.head, bg=PANEL, fg=WHITE, insertbackground=WHITE, relief='flat', font=(self.font, 10),
-                                      width=26, highlightthickness=1, highlightbackground=LINE2, highlightcolor=ACC)
-            e.insert(0, self.find)
-            e.pack(side='right', ipady=4)
-            tk.Label(self.head, text=_('Find a car, livery or painter'), bg=BG, fg=MUTED, font=(self.font, 9)).pack(side='right', padx=(0, 8))
-            e.bind('<KeyRelease>', lambda _e: self._found(e.get()))
+            self._lv_head()
+        else:
+            if tab in ('tracks', 'cars'):
+                self.every = self.L._button(self.head, _('INSTALL ALL'), lambda: self._press_all(tab))
+            tk.Label(self.head, text=note, bg=BG, fg=FG2, font=(self.font, 10), anchor='w', justify='left',
+                     wraplength=round((600 if self.every else 820) * self.k)).pack(side='left')
         self._shown = None
+        self.draw()
+
+    def _press_all(self, tab):
+        for key in self.d.todo(tab):
+            self.d.press(key)
         self.draw()
 
     def _found(self, words):
         if words.strip().lower() != self.find.strip().lower():
             self.find, self.upto = words, LV_PAGE
             self.draw()
+
+    # ---- LIVERIES: the car picked, as on the in-game page
+    def _lv_head(self):
+        one, two = tk.Frame(self.head, bg=BG), tk.Frame(self.head, bg=BG)
+        one.pack(fill='x')
+        self.prev = self.L._button(one, '‹', lambda: self._step_car(-1))
+        self.prev.pack(side='left')
+        self.carname = self.L._button(one, '', self._car_menu, size=12)
+        self.carname.configure(width=26, anchor='w')
+        self.carname.pack(side='left', padx=6)
+        self.L._button(one, '›', lambda: self._step_car(1)).pack(side='left')
+        e = self.entry = tk.Entry(one, bg=PANEL, fg=WHITE, insertbackground=WHITE, relief='flat', font=(self.font, 10),
+                                  width=22, highlightthickness=1, highlightbackground=LINE2, highlightcolor=ACC)
+        e.insert(0, self.find)
+        e.pack(side='right', ipady=4)
+        tk.Label(one, text=_('Find a car, livery or painter'), bg=BG, fg=MUTED, font=(self.font, 9)).pack(side='right', padx=(0, 8))
+        e.bind('<KeyRelease>', lambda _e: self._found(e.get()))
+        two.pack(fill='x', pady=(8, 0))
+        self.hint = tk.Label(two, text=_('Pick your car.'), bg=BG, fg=FG2, font=(self.font, 10))
+        self.sorts = {}
+        from .communityui import LV_SORTS
+        for key, label in LV_SORTS:
+            w = self.sorts[key] = tk.Label(two, text=label, bg=BG, font=(self.font, 10), cursor='hand2')
+            w.bind('<Button-1>', lambda _e, key=key: self._order(key))
+
+    def _order(self, key):
+        self.sort, self.upto = key, LV_PAGE
+        self.draw()
+
+    def cars(self):
+        """[(id, name, how many liveries, its best one's picture)], by name."""
+        out = {}
+        for x in self._sorted((self.app.liveries_data or {}).get('liveries') or [], 'top'):
+            i = x.get('car') or x.get('carName') or ''
+            c = out.setdefault(i, [x.get('carName') or i, 0, None])
+            c[1] += 1
+            c[2] = c[2] or x.get('shot')
+        return sorted(((i, *c) for i, c in out.items()), key=lambda c: c[1].lower())
+
+    def _here(self):
+        from . import liveries
+        return {str(i) for i in liveries.installed()}
+
+    def pick_car(self, car):
+        self.car = self.L._dl_car = car
+        self.upto, self.find = LV_PAGE, ''
+        self.entry.delete(0, 'end')
+        self.draw()
+
+    def _step_car(self, by):
+        ids = [''] + [c[0] for c in self.cars()]
+        self.pick_car(ids[((ids.index(self.car) if self.car in ids else 0) + by) % len(ids)])
+
+    def _car_menu(self):
+        m = tk.Menu(self.f, tearoff=0, bg=PANEL2, fg=SOFT, activebackground=ACC, activeforeground=WHITE, bd=0,
+                    font=(self.font, 10))
+        m.add_command(label=_('All cars (%d)') % len((self.app.liveries_data or {}).get('liveries') or []), command=lambda: self.pick_car(''))
+        m.add_command(label='%s (%d)' % (_('Installed'), len(self._here())), command=lambda: self.pick_car('here'))
+        m.add_separator()
+        for i, name, n, _shot in self.cars():
+            m.add_command(label='%s (%d)' % (name, n), command=lambda i=i: self.pick_car(i))
+        m.tk_popup(self.carname.winfo_rootx(), self.carname.winfo_rooty() + self.carname.winfo_height())
+
+    def _lv_fill(self):
+        """The head as it is: the car's name and how many, the order (not over the cars themselves)."""
+        xs = (self.app.liveries_data or {}).get('liveries') or []
+        name = next(('%s (%d)' % (c[1], c[2]) for c in self.cars() if c[0] == self.car), None)
+        if self.car == 'here':
+            name = '%s (%d)' % (_('Installed'), len(self._here()))
+        self.carname.configure(text=(name or _('All cars (%d)') % len(xs)) + '  ▾')
+        tiles = not self.car and not self.find.strip()
+        for w in (self.hint, *self.sorts.values()):
+            w.pack_forget()
+        if tiles:
+            self.hint.pack(side='left')
+        else:
+            for key, w in self.sorts.items():
+                w.configure(fg=WHITE if key == self.sort else MUTED)
+                w.pack(side='left', padx=(0, 18))
+
+    @staticmethod
+    def _sorted(xs, how):
+        return sorted(xs, key={'top': lambda x: (-(x.get('stars') or 0), -(x.get('votes') or 0), -(x.get('published') or 0)),
+                               'new': lambda x: -(x.get('published') or 0),
+                               'clicks': lambda x: (-(x.get('clicks') or 0), -(x.get('published') or 0))}[how])
 
     def keys(self):
         """The tab's things, in order, and how many more there are."""
@@ -486,12 +610,13 @@ class DownloadsPage:
         if self.tab == 'lic':
             return [('lic', x['id']) for x in (a.licences.data or {}).get('licences') or []], 0
         want = self.find.strip().lower().split()
+        if not self.car and not want:                        # (the cars first, not one long list)
+            return [('car', c[0]) for c in self.cars()], 0
+        here = self._here() if self.car == 'here' else None
         xs = [x for x in (a.liveries_data or {}).get('liveries') or []
-              if all(w in ' '.join(str(x.get(k) or '') for k in ('title', 'carName', 'author')).lower() for w in want)]
-        xs.sort(key=lambda x: (-(x.get('stars') or 0), -(x.get('votes') or 0), -(x.get('published') or 0)))
-        # (the ones going on first: seen without looking for them)
-        on = [k for k in ([self.d.now] if self.d.now else []) + self.d.waiting + self.d.queue if k[0] == 'livery']
-        ks = on + [k for k in (('livery', str(x['id'])) for x in xs) if k not in on]
+              if (not self.car or (str(x['id']) in here if here is not None else (x.get('car') or x.get('carName') or '') == self.car))
+              and all(w in ' '.join(str(x.get(k) or '') for k in ('title', 'carName', 'author')).lower() for w in want)]
+        ks = [('livery', str(x['id'])) for x in self._sorted(xs, self.sort)]
         return ks[:self.upto], max(0, len(ks) - self.upto)
 
     def draw(self):
@@ -499,19 +624,29 @@ class DownloadsPage:
         keys, more = self.keys()
         sig = (self.tab, tuple(keys), more)
         if sig != self._shown:
+            if self.tab == 'liveries':
+                self._lv_fill()
+            if self._shown is None or keys[:1] != list(self._shown[1][:1]):
+                self.area.cv.yview_moveto(0)                 # (another list: from its top)
             self._shown = sig
             for w in self.area.inner.winfo_children():
                 w.destroy()
             self.rows = {}
-            for key in keys:
-                self.rows[key] = self._row(key)
+            if self.tab == 'liveries' and keys:
+                grid = tk.Frame(self.area.inner, bg=BG)
+                grid.pack(fill='x')
+                for i, key in enumerate(keys):
+                    self.rows[key] = self._tile(grid, key, i)
+            else:
+                for key in keys:
+                    self.rows[key] = self._row(key)
             if not keys:
                 a = self.app
                 text = {'tracks': a.community_msg or (_('No tracks yet. They will be here as the community makes them.')
                                                       if a.community_data is not None else _('Loading…')),
                         'cars': a.community_msg or (_('No cars yet. They will be here as the community makes them.')
                                                     if a.community_data is not None else _('Loading…')),
-                        'liveries': a.liveries_msg or (_('Nothing found.') if a.liveries_data is not None else _('Loading…')),
+                        'liveries': a.liveries_msg or (_('Nothing found.') if self.find.strip() else _('None installed yet.') if a.liveries_data is not None else _('Loading…')),
                         }.get(self.tab, _('Loading…'))
                 tk.Label(self.area.inner, text=text, bg=BG, fg=MUTED, font=(self.font, 11), anchor='w').pack(fill='x', pady=20)
             if more:
@@ -520,7 +655,17 @@ class DownloadsPage:
                     self.draw()
                 self.L._button(self.area.inner, _('SHOW MORE') + '  (%d)' % more, on).pack(anchor='w', pady=(4, 16))
         for key, r in self.rows.items():
-            self._fill(key, r)
+            if key[0] != 'car':
+                self._fill(key, r)
+            elif r['key'] is None:
+                self._picture(key, r)
+        if self.every is not None:
+            n = len(self.d.todo(self.tab))
+            self.every.configure(text=_('INSTALL ALL') + '  (%d)' % n)
+            if n > 1 and not self.every.winfo_manager():
+                self.every.pack(side='right')
+            elif n < 2 and self.every.winfo_manager():
+                self.every.pack_forget()
         self._foot()
 
     def _about(self, key):
@@ -583,6 +728,46 @@ class DownloadsPage:
         r['bar'] = Bar(box, h=6)
         return r
 
+    def _tile(self, grid, key, i):
+        """LIVERIES: a car, or one of its liveries: its picture, its name, whose it is, where it stands, its button and bar."""
+        w, h = (round(x * self.k) for x in TILE)
+        box = tk.Frame(grid, bg=PANEL)
+        box.grid(row=i // TILES, column=i % TILES, sticky='nsew', padx=(0, 10), pady=(0, 10))
+        pic = tk.Label(box, bg=PANEL2, bd=0)
+        pic.image = tk.PhotoImage(master=box, width=w, height=h)
+        pic.configure(image=pic.image)
+        pic.pack()
+        r = {'box': box, 'pic': pic, 'key': None, 'size': (w, h)}
+
+        def words(text, fg, font, **o):
+            x = tk.Label(box, text=text, bg=PANEL, fg=fg, font=font, anchor='w', justify='left', wraplength=w - round(20 * self.k))
+            x.pack(fill='x', padx=10, **o)
+            return x
+        if key[0] == 'car':
+            _i, name, n, r['shot'] = next(c for c in self.cars() if c[0] == key[1])
+            words(name, WHITE, (self.cond, 13), pady=(6, 0))
+            words(n_('%d livery', '%d liveries', n) % n, MUTED, (self.font, 9), pady=(0, 8))
+            for x in (box, *box.winfo_children()):
+                x.configure(cursor='hand2')
+                x.bind('<Button-1>', lambda _e: self.pick_car(key[1]))
+            return r
+        from . import liveries
+        x = self.d.livery(key[1]) or {}
+        words(self.d.name(key), WHITE, (self.cond, 12), pady=(6, 0))
+        car = (x.get('carName') or x.get('car') or '') if self.car in ('', 'here') else ''
+        words('  ·  '.join(t for t in (car, _('by %s') % x.get('author', ''), x.get('hostName') or '') if t), FG2, (self.font, 9))
+        if x.get('votes'):
+            words(liveries.stars_text(x), FG2, (self.font, 9))
+        from .launcher import Bar
+        r['bar'] = Bar(box, h=6)
+        low = tk.Frame(box, bg=PANEL)
+        low.pack(side='bottom', fill='x', padx=10, pady=(4, 8))
+        r['out'] = self.L._button(low, '✕', lambda: self.d.remove(key), size=10)
+        r['stop'] = self.L._button(low, _('CANCEL'), lambda: self.d.stop(key), size=10)
+        r['go'] = self.L._button(low, '', lambda: self._press(key), primary=True, size=10)
+        r['words'] = words('', MUTED, (self.font, 9))
+        return r
+
     def _press(self, key):
         self.d.press(key)
         self.draw()
@@ -612,11 +797,12 @@ class DownloadsPage:
             self._picture(key, r)
 
     def _picture(self, key, r):
-        x = self.d.item(key[1]) if key[0] == 'item' else self.d.livery(key[1])
+        x = {'shot': r['shot']} if key[0] == 'car' else self.d.item(key[1]) if key[0] == 'item' else self.d.livery(key[1])
         x = x or {}
+        w, h = r.get('size') or (round(THUMB[0] * self.k), round(THUMB[1] * self.k))
         own = x.get('photo') if photos.has(x.get('photo')) else None
         k = photos.fetch(x.get('image') or x.get('shot')) or own
-        im = photos.thumb(r['pic'], k, round(THUMB[0] * self.k), round(THUMB[1] * self.k)) if k else None
+        im = photos.thumb(r['pic'], k, w, h) if k else None
         if im is not None:
             r['pic'].configure(image=im)
             r['pic'].image, r['key'] = im, k

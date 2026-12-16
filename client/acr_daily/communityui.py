@@ -288,7 +288,11 @@ class CommunityUI:
                 ig.prep = None
                 ig_community.opened(ig)
                 if it is not None:
-                    self._community_start(it)
+                    d = getattr(self, 'downloads', None)     # (seen in the app's download manager as well)
+                    if d is not None:
+                        d.beside(('item', str(it['id'])), lambda: self._community_start(it))
+                    else:
+                        self._community_start(it)
             else:
                 self.open_community('tracks')
                 if it is not None:

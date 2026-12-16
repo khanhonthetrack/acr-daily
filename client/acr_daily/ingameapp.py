@@ -759,6 +759,24 @@ class InGameApp:
             except Exception:
                 pass
 
+    def downloads(self, tab):
+        """GET IT IN THE APP (the user, 16 Dec 2026: downloading "only in the app", liveries and what DRIVE needs aside):
+        the app's download manager on that tab (downloads.py), in front, and said here: it opens over or behind the game."""
+        a = self.app
+        L = getattr(a, 'launcher', None)
+        if L is None:
+            return
+        try:
+            if not L.on:
+                L.show()
+            L.open_downloads(tab)
+        except Exception as e:
+            from . import waiting
+            waiting.note('downloads: %r' % (e,))
+            return
+        a.to_front()
+        self.note(_('DOWNLOADS is open in the ACR DAILY app.'))
+
     def open_window(self, tab):
         """A file to pick (a picture of one's own, a tool's folder): the app's window on that tab, in front, on the
         desktop (the only part of the pages left there: the pages' buttons say ON THE DESKTOP)."""

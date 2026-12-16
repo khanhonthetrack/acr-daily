@@ -1,4 +1,14 @@
 {
+ "Pick your car.": "选择你的赛车。",
+ "%d liveries": [
+  "%d 款涂装"
+ ],
+ "None installed yet.": "尚未安装任何涂装。",
+ "BUILD THEM IN THE APP": "在应用中制作",
+ "Tracks and cars are downloaded in the ACR DAILY app. Switching them or taking one out restarts the game.": "赛道和赛车在 ACR DAILY 应用中下载。切换或移除会重启游戏。",
+ "GET IT IN THE APP": "在应用中获取",
+ "GET THEM IN THE APP": "在应用中全部获取",
+ "DOWNLOADS is open in the ACR DAILY app.": "已在 ACR DAILY 应用中打开下载页面。",
  "BUILD": "生成",
  "The voices of WATCH and TV. Download the languages you want, then USE one.": "WATCH 和 TV 的解说语音。下载想要的语言，然后选用其中一种。",
  "Tracks made by the community. They are in the game's rally selection once they are in.": "社区制作的赛道。安装后会出现在游戏的拉力赛选择中。",
@@ -1157,7 +1167,7 @@
  "WHAT": "内容",
  "SIZE": "大小",
  "LIVERY": "涂装",
- "DOWNLOADS": "下载次数",
+ "DOWNLOADS": "下载",
  "Match open": "比赛进行中",
  "%d drivers": [
   "%d 名车手"

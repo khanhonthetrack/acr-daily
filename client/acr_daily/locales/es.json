@@ -1,4 +1,15 @@
 {
+ "Pick your car.": "Elige tu coche.",
+ "%d liveries": [
+  "%d decoración",
+  "%d decoraciones"
+ ],
+ "None installed yet.": "Aún no hay ninguna instalada.",
+ "BUILD THEM IN THE APP": "CRÉALOS EN LA APP",
+ "Tracks and cars are downloaded in the ACR DAILY app. Switching them or taking one out restarts the game.": "Los tramos y los coches se descargan en la app de ACR DAILY. Cambiarlos o quitar uno reinicia el juego.",
+ "GET IT IN THE APP": "CONSÍGUELO EN LA APP",
+ "GET THEM IN THE APP": "CONSÍGUELOS EN LA APP",
+ "DOWNLOADS is open in the ACR DAILY app.": "DESCARGAS está abierto en la app de ACR DAILY.",
  "BUILD": "CREAR",
  "The voices of WATCH and TV. Download the languages you want, then USE one.": "Las voces de WATCH y TV. Descarga los idiomas que quieras y luego elige uno.",
  "Tracks made by the community. They are in the game's rally selection once they are in.": "Tramos hechos por la comunidad. Una vez instalados, están en la selección de rally del juego.",

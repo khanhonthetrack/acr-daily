@@ -80,6 +80,8 @@ export const CHANGELOG = [
     changes: [
       NEW(N_("DOWNLOADS in the launcher: commentary, tracks, cars, liveries and licence stages in one place, without starting the game.")),
       NEW(N_("Pick as many as you want: they are done one after another, each with a progress bar, and you can cancel any of them.")),
+      BETTER(N_("Liveries in DOWNLOADS are picked by car, and sorted by rating, newest or most downloaded.")),
+      NOTE(N_("Tracks, cars, commentary and whole licences are now downloaded in the app. Liveries, and what DRIVE needs, still install in the game.")),
       BETTER(N_("Licence stages are built much faster: each one takes less time, and BUILD ALL makes up to three at once. The stages are the same as before.")),
       BETTER(N_("All five licences can stay installed (about 90 GB), each stage stored once. Remove a licence in the launcher to free space.")),
       BETTER(N_("Putting a licence's stages into the game takes a fraction of the time.")),
