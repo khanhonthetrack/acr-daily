@@ -20,8 +20,11 @@ def parse(b):
     has_ver, header_size, cooked_header_size, exp_map = f[0], f[1], f[5], f[8]
     exp_end = min(v for v in f[6:15] if v > exp_map)
     o = 60
-    if has_ver:
-        raise ValueError('versioned zen package not handled')
+    if has_ver:                 # (a package that names its versions, as JAnVi Sim Tech's: the zen version, the package's two and the
+                                # licensee's after the 13th number, its custom ones (a guid and a number each), then the header's
+                                # last two numbers)
+        n = struct.unpack_from('<I', b, 68)[0]
+        o = 72 + 20 * n + 8
     names, o = names_batch(b, o)
     nexp = (exp_end - exp_map) // 72
     exports = []
