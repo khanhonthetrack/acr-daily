@@ -82,14 +82,17 @@ export const LC = {
   // surrounding ground's coarse LODs kept under the road: on Elatia's start the car drove under a grid of ground)
   // (acrd.15: room to stop after the finish on Fredriksberg: its last piece, 59 m, ended the stage 9 m after the line;
   // the others' stages as acrd.14's. 14 Dec 2026: Club to World driven start to stop on acrd.14, Fredriksberg's on .15)
-  build: '0.4.5-acrd.15',
+  // (acrd.18, 16 Dec 2026, the user on Club 1: "levitating signs in the air, levitating rocks", "underworld hole bug",
+  // "a mashup of road and grass": the ground as it is drawn put right on every test; its lines as acrd.15's,
+  // so the boards go on, no time taken off. Club and National 1-5 driven start to stop, the rest not yet)
+  build: '0.4.5-acrd.18',
   // the builds before it an app may know instead, newest first: the newest one an app can fetch makes its tests
   // (0.2.13 knows acrd.5, not acrd.6: it keeps making them with acrd.5, not acrd.1; 0.2.14 knows acrd.7)
-  older: ['0.4.5-acrd.14', '0.4.5-acrd.13', '0.4.5-acrd.12', '0.4.5-acrd.11', '0.4.5-acrd.10', '0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6',
+  older: ['0.4.5-acrd.15', '0.4.5-acrd.14', '0.4.5-acrd.13', '0.4.5-acrd.12', '0.4.5-acrd.11', '0.4.5-acrd.10', '0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6',
     '0.4.5-acrd.5'],
   // the builds whose stages are timed start to finish (their lines at the section's ends): only an app making the
   // tests with one of these drives them (stageTimed), the others see them coming soon
-  stageTimed: ['0.4.5-acrd.13', '0.4.5-acrd.14', '0.4.5-acrd.15'],
+  stageTimed: ['0.4.5-acrd.13', '0.4.5-acrd.14', '0.4.5-acrd.15', '0.4.5-acrd.18'],
   launchMs: 2500,               // the standing start's cost on the model's flying-start time (an estimate)
   lineM: 20,                    // the start line 10 m before the section, the finish line 10 m after it
   // the licences not open yet, whatever a driver has earned (the user, 11 Dec 2026: "For licence just keep rookie open

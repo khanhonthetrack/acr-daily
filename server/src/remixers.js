@@ -34,6 +34,10 @@ export const BUILDS = {
   // (its menu tables' pictures found by row handles only: a licence stage's DT_Tracks row was broken by a name an
   // earlier stage added, and the game crashed as it started after a whole licence went in, issue #140. Stages as .15's)
   '0.4.5-acrd.16': [58256899, '22c439a04bfd0b3b58a345d5bbd61d1d6ebf2749d5691eb224bbc6221b193687'],
+  // (acrd.17 makes acrd.15's stages faster: the app's own, client remix.MADE_BY; not listed here)
+  // (a licence stage's ground as it is drawn: signs and rocks hung in the air, grass came through the road, ledges to
+  // look under beside corners, 16 Dec 2026; its lines as before)
+  '0.4.5-acrd.18': [58311387, 'c56cc0cdf1dc9340bdc969d8314a382f9a721e10f1e9d24755b242ac0930190c'],
 };
 
 /** The one an app puts stages into the game with, and takes them out (client remix.INSTALLER): the newest. */
