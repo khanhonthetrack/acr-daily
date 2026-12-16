@@ -131,6 +131,12 @@ VERSIONS = {
                               'stagegen-backend.exe',
                       'size': 58262546, 'sha256': 'b51e77ec189b8c6ced4c4b05317cfdc544d508505e70a94165fbcd0c0df25df3',
                       'bare': True},
+    # (16 Dec 2026: a licence stage's ground as it is drawn: no signs or rocks in the air, no grass through the road, no
+    # holes beside corners, ACRDAILY.md 30-35; its lines as acrd.15's)
+    '0.4.5-acrd.18': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.18/'
+                              'stagegen-backend.exe',
+                      'size': 58311387, 'sha256': 'c56cc0cdf1dc9340bdc969d8314a382f9a721e10f1e9d24755b242ac0930190c',
+                      'bare': True},
 }
 # A version whose stages a newer one makes faster, every file the same: the newer one makes them, and they stay that
 # version's (built, the server's lists and boards), so nobody makes a stage they have again.
@@ -144,9 +150,10 @@ MADE_BY = {'0.4.5-acrd.15': '0.4.5-acrd.17', '0.4.5-acrd.16': '0.4.5-acrd.17'}
 # (acrd.16, 14 Dec 2026, issue #140: its tables writer read 8 bytes of a template row's data as a picture name an
 # earlier stage had added, and broke the copied DT_Tracks row: every licence stage after the first, as the names fell;
 # the game crashed as it started after a whole licence went in)
-# (acrd.17, 16 Dec 2026: it installs as acrd.16 does, and makes the licences' stages (MADE_BY): one download for both)
-INSTALLER = '0.4.5-acrd.17'
-TABLES_AS = frozenset({'0.4.5-acrd.16'})  # (whose menu tables are INSTALLER's: not made again for its number, tables_due)
+# (acrd.17, 16 Dec 2026: it installs as acrd.16 does, and makes the licences' stages (MADE_BY): one download for both;
+# acrd.18 too, and makes them anew: the server's LC.build)
+INSTALLER = '0.4.5-acrd.18'
+TABLES_AS = frozenset({'0.4.5-acrd.16', '0.4.5-acrd.17'})  # (whose menu tables are INSTALLER's: not made again for its number, tables_due)
 
 # ---------------------------------------------------------------------- versions the server lists (no app update)
 # The server lists ACR DAILY's remixer builds (server src/remixers.js, GET /api/remixers) with their size and SHA-256:
