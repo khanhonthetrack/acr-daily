@@ -7,7 +7,7 @@ from scipy.spatial import cKDTree
 
 from stagegen.build.drivecheck import probe
 from stagegen.build.synth import ground_field, road_strip
-from stagegen.build.synthground import OriginalGround, Surface, as_col, keep_under, parts_of, real_field, stitched
+from stagegen.build.synthground import OriginalGround, Surface, as_col, keep_under, on_street, parts_of, real_field, stitched
 from stagegen.geometry import resample
 
 
@@ -100,3 +100,18 @@ def test_spikes_of_ground_go_and_banks_stay():
     assert (out[12:14, 5:8] == 0).all()
     assert (out[:, 10:] == 5.0).all()
     assert (out[20:22, 1:3] == 3.0).all()
+
+
+def test_the_car_on_the_street_not_in_it():
+    road = np.c_[np.arange(0.0, 101.0), np.zeros(101), np.arange(0.0, 101.0) * 0.05]
+    q = lambda x, y, up: [x, y, x * 0.05 + up]  # noqa: E731
+    street = np.array([[q(-5, -6, 0.2), q(44, -6, 0.2), q(44, 6, 0.2)], [q(-5, -6, 0.2), q(44, 6, 0.2), q(-5, 6, 0.2)],
+                       [q(0, 3, 1.4), q(20, 3, 1.4), q(20, 5, 1.4)]])  # (a wall's top over it: not the street)
+    V = np.array([[x, y, x * 0.05] for x in np.arange(0.0, 100.0, 2.0) for y in (-20.0, -4.0, 0.0, 4.0)])
+    up = on_street(V, street, road)[:, 2] - V[:, 2]
+    near, x = np.abs(V[:, 1]) < 9, V[:, 0]
+    np.testing.assert_allclose(up[near & (x < 33)], 0.2, atol=1e-6)
+    assert (up[~near] == 0).all() and (up[x > 44] == 0).all()
+    along = up[(V[:, 1] == 0)]
+    assert np.abs(np.diff(along)).max() < 0.05  # (no step where the street ends)
+

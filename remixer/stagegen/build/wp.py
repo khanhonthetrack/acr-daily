@@ -265,7 +265,9 @@ SYNTH_FOREST_GAP_M = 9.0
 # Huge, the ground shows one corner of each mask; negative, the opposite
 # corner, which on Hafren South was grass on every template (positive: some
 # showed a brown, dotted soil layer)
-SYNTH_MASK_TILE_M = -1.0e6
+# (-1e6 m until 16 Dec 2026: so far apart, the material's depth effect broke up into a net of black cells, on Munster's
+# banks the most; tried in the running game: gone from 3e5 down, the grass even at 1e5. The dotted soil was it too)
+SYNTH_MASK_TILE_M = -1.0e5
 FOLIAGE_OWNERS = (*PCG_FOREST, "PCGGrassContainer", "InstancedFoliageActor", "PCGStamp")
 # instanced trees in the main level whose root is the world origin (stored as
 # default, so it isn't decoded): their instance positions are world positions
@@ -1942,7 +1944,7 @@ def build_wp_stage(
         # (synthground.py; ACR DAILY 16 Dec 2026): the level's real terrain
         # around its start and finish, made-up hills around the generated road
         from .synth import ground_field
-        from .synthground import Drawn, OriginalGround, Surface, coarse_tiles, keep_under, lod_tris, parts_of, real_field, stitched
+        from .synthground import Drawn, OriginalGround, Surface, coarse_tiles, keep_under, lod_tris, on_street, parts_of, real_field, stitched
 
         synth_bend["half"] = half_
         synth_bend["section"] = synth_section
@@ -3227,6 +3229,7 @@ def build_wp_stage(
             + (f"; {n_hid} hidden (the generated ground has their heights)" if n_hid else "")
             + (f"; the start piece's tile: {n_bd_low} corners lowered under the generated road" if n_bd_low else "")
         )
+    street_tris: list = []  # the village streets shown on the route (world m)
     if giant_split:
         # giant meshes carrying the route (main level or cells): per piece a
         # clipped copy (same rule as their baked collision: nearest piece, prop
@@ -3275,7 +3278,10 @@ def build_wp_stage(
                     return ((Wn * 100 - L_) @ M_.T) / S_
 
                 nb, _ = warp_payload(nb, local_fn)
+                n_cov = len(cov_detail)
                 collect_ground(nb, lambda P: ((P * S_) @ M_ + L_) / 100)  # the clone stays at L_
+                if "Street" in mesh_game.rsplit("/", 1)[-1]:
+                    street_tris += cov_detail[n_cov:]  # (the car drives on it: the collision, below)
                 tag = f"G{n_split + len(items) + 1}"
                 old_pkg = mesh_game
                 new_pkg = f"/Game/Stagegen/{cfg.own_level}/{tag}/" + old_pkg[len("/Game/") :]
@@ -3653,7 +3659,16 @@ def build_wp_stage(
             + (pm_name.get(terr_m.material_ref, "?") if terr_m else "none found")
         )
         strip = synth_strips[0]  # the visible strip's finest level: the car drives on what is shown
-        parts_ = [(road_m, strip.road_v, strip.road_t), (terr_m, strip.terrain_v, strip.terrain_t)]
+        road_v_, terr_v_ = strip.road_v, strip.terrain_v
+        if street_tris:
+            st_ = np.concatenate(street_tris)
+            road_v_, terr_v_ = on_street(road_v_, st_, new_cl), on_street(terr_v_, st_, new_cl)
+            up_ = road_v_[:, 2] - strip.road_v[:, 2]
+            rep.checks.append(
+                f"synthetic ground: driven at the height of the village's street on {int((up_ > 0).sum())} road points "
+                f"(up to {up_.max() * 100:.0f} cm)"
+            )
+        parts_ = [(road_m, road_v_, strip.road_t), (terr_m, terr_v_, strip.terrain_t)]
         for _r, _t, what_ in synth_ground.values():  # off the road too
             parts_.append((terr_m, *(what_[0] if isinstance(what_, list) else what_[:2])))
         for ref, V, T in parts_:

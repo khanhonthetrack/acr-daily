@@ -40,6 +40,10 @@ the road. Now none of them.
     (nine of them before National 15's finish, ACR DAILY 16 Dec 2026). The audit names anything but grass on the road.
 37. **Every post-race camera at the stage's finish**: Hafren North has four, one was moved, and the results showed trees
     in an empty sky.
+38. **No net on the banks** (acrd.19): the generated ground's material had its masks stretched to 1000 km, and its depth
+    effect broke up into a net of black cells (Munster). 100 km; found by trying sizes in the running game.
+39. **The car on the village's street, not in it** (acrd.19): Bollene's streets lie 10 to 27 cm over the route line the
+    driven surface followed, for the first 44 m: driven at the street's height there.
 
 Road, collision along the route, timing lines and pace notes are as acrd.17's: times stay comparable. About as fast to make.
 

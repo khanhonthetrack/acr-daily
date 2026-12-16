@@ -244,6 +244,38 @@ def keep_under(V, T, pts, below: float, rounds: int = 6, movable=None):
     return V
 
 
+def on_street(V, street, road, most: float = 0.5, ramp: float = 10.0, reach: float = 9.0):
+    """The driven surface's points (N,3) at the height of a village's street mesh (its triangles (T,3,3)) where that is
+    what is seen there, up to `most` m over them: Bollene's streets lie 10 to 27 cm over the line its route follows, and
+    the cars stood in the road up to their rims (the first 44 m, ACR DAILY 16 Dec 2026). Back to their own height over
+    the last `ramp` m of the street along the road (N,3), nothing `reach` m beside it or farther. -> new V."""
+    V = np.array(V, np.float64)
+    if not len(street) or not len(V):
+        return V
+    sf = Surface(street)
+    top = sf.top(np.c_[road[:, :2], road[:, 2] + most], road[:, 2] + most, 0.0) - road[:, 2]
+    has = np.isfinite(top) & (top > 0.0)
+    if not has.any():
+        return V
+    s = np.r_[0.0, np.cumsum(np.linalg.norm(np.diff(road[:, :2], axis=0), axis=1))]
+    end = s[np.flatnonzero(has)[-1]]
+    d, i = cKDTree(road[:, :2]).query(V[:, :2])
+    k = np.flatnonzero((d < reach) & (s[i] <= end))
+    if not len(k):
+        return V
+    up = sf.top(V[k], V[k, 2], most) - V[k, 2]
+    ok = np.isfinite(up) & (up > 0.0)
+    if ok.any() and not ok.all():  # (where the street ends under a wall, by the car's left wheels: as beside it)
+        dn, jn = cKDTree(V[k[ok], :2]).query(V[k[~ok], :2])
+        near = (dn < 3.5) & (d[k[~ok]] < 5.0)
+        fill = np.flatnonzero(~ok)[near]
+        up[fill] = up[np.flatnonzero(ok)[jn[near]]]
+        ok[fill] = True
+    fade = np.clip((end - s[i[k]]) / max(ramp, 1e-6), 0.0, 1.0)
+    V[k[ok], 2] += (up * fade)[ok]
+    return V
+
+
 def stitched(road: np.ndarray, G, strip_v, strip_t, edge, spacing: float = 8.0, reach: float = 190.0, skirt: float = 6.0,
              under=None):
     """The ground around the road's strip, out to `reach` m from the road, joined to the strip at its own edge points:
