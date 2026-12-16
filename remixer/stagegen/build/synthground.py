@@ -188,24 +188,58 @@ def real_field(H, orig: OriginalGround, ends: list, all_road: np.ndarray, near: 
     return G, lambda xy: np.clip(np.sum(weights(np.atleast_2d(xy)[:, :2]), axis=0), 0.0, 1.0)
 
 
-def keep_under(V, T, pts, below: float, rounds: int = 6):
+def _covering(V, T, xy):
+    """The triangles (seen from above) over each point: (point, triangle, weights of its three corners)."""
+    s = Surface(V[T])
+    P, K, W = [], [], []
+    for tree, sel, R in s.classes:
+        for q0 in range(0, len(xy), 20000):
+            q = xy[q0 : q0 + 20000]
+            hits = tree.query_ball_point(q, R, workers=-1 if len(q) > 3000 else 1)
+            n = np.fromiter(map(len, hits), np.int64, len(hits))
+            if not n.sum():
+                continue
+            qi = np.repeat(np.arange(q0, q0 + len(q)), n)
+            ci = sel[np.concatenate([np.asarray(h, np.int64) for h in hits if h])]
+            v2 = xy[qi] - s.a[ci, :2]
+            v0, v1, den = s.v0[ci], s.v1[ci], s.den[ci]
+            u = (v2[:, 0] * v1[:, 1] - v1[:, 0] * v2[:, 1]) / den
+            v = (v0[:, 0] * v2[:, 1] - v2[:, 0] * v0[:, 1]) / den
+            ok = (u >= -1e-6) & (v >= -1e-6) & (u + v <= 1 + 1e-6)
+            P.append(qi[ok])
+            K.append(ci[ok])
+            W.append(np.c_[1 - u - v, v, u][ok])  # (corners 0, 1, 2: Surface's v0 goes to corner 2)
+    if not P:
+        return np.zeros(0, np.int64), np.zeros(0, np.int64), np.zeros((0, 3))
+    return np.concatenate(P), np.concatenate(K), np.concatenate(W)
+
+
+def keep_under(V, T, pts, below: float, rounds: int = 6, movable=None):
     """A ground mesh kept `below` m under the points (N,3) it covers: the corners of a triangle over one go down by the
-    difference. -> new V."""
+    difference (movable (N,) bool: these corners alone). -> new V. (What covers what is worked out once: only heights change.)"""
     V = np.array(V, np.float64)
     pts = np.asarray(pts, np.float64)
-    if not len(pts):
+    if not len(pts) or not len(T):
         return V
     lo, hi = V[:, :2].min(0), V[:, :2].max(0)
     pts = pts[((pts[:, :2] >= lo) & (pts[:, :2] <= hi)).all(1)]
-    for _ in range(rounds if len(pts) else 0):
-        z, ti = probe(as_col(V[T]), pts[:, :2], np.zeros(len(pts)), above=FAR_UP)
-        over = np.where(ti >= 0, z - (pts[:, 2] - below), -1.0)
-        k = over > 1e-3
-        if not k.any():
+    if not len(pts):
+        return V
+    p, k, w = _covering(V, T, pts[:, :2])
+    c = T[k]
+    most = pts[p, 2] - below
+    for _ in range(rounds):
+        over = (V[c, 2] * w).sum(1) - most
+        b = over > 1e-3
+        if not b.any():
             break
         drop = np.zeros(len(V))
-        for c in range(3):
-            np.maximum.at(drop, T[ti[k], c], over[k])
+        for a in range(3):
+            np.maximum.at(drop, c[b, a], over[b])
+        if movable is not None:
+            drop[~movable] = 0.0
+            if not drop.any():
+                break
         V[:, 2] -= drop
     return V
 

@@ -800,6 +800,15 @@ def road_strip(
         if pulled is not None:
             w = np.where(pulled, w * (1.0 - w_out), w)
         Z = (1 - w) * Z + w * (C[:, None, 2] + Ds)
+    if fine:
+        # a single cross-section reading the top of a cliff or a wall stood up as a spike of ground beside the road
+        # (Bollene, 3 m high at 95 m, ACR DAILY 16 Dec 2026): what its neighbours along the road don't have goes
+        from scipy.ndimage import median_filter
+
+        off_ = np.abs(lat) > half_road + 0.5
+        k_ = max(int(round(5.0 / step)) | 1, 3)
+        M = median_filter(Z - C[:, None, 2], size=(k_, 1), mode="nearest") + C[:, None, 2]
+        Z = np.where(off_[None, :] & (np.abs(Z - M) > 0.8), M, Z)
     V = np.c_[P.reshape(-1, 2), Z.reshape(-1)]
     cols = len(lat)
     road_cols = np.flatnonzero(np.abs(lat) <= half_road + 1e-6)

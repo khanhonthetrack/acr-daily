@@ -288,6 +288,19 @@ def audit(build_dir, fs, level, detail=False):
         say(f"ROAD LOW OR MISSING at {_fmt_runs(res['gaps'], 12)}")
     if res["over"]:
         say(f"CAR UNDER THE GROUND at {_fmt_runs(res['over'], 12)}")
+    # ---- the real road's verge with the generated ground coming through it (a net of dark triangles)
+    rk = is_road[idx] if len(idx) else np.zeros(0, bool)
+    cen = tris[rk].mean(1) if rk.any() else np.zeros((0, 3))
+    if len(cen):
+        dr, jr = tree.query(cen[:, :2], workers=-1)
+        k = (dr > 2.0) & (dr < 22.0)
+        cen, jr = cen[k], jr[k]
+        gr = as_collision(tris[~rk], idx[~rk], names)
+        z, _ = probe(gr, cen[:, :2], cen[:, 2], above=0.8)
+        through = np.isfinite(z) & (z > cen[:, 2] + 0.01)
+        res["net"] = float(through.mean()) if len(cen) else 0.0
+        flag = np.bincount(jr[through], minlength=len(P)) > 2
+        say(f"verge: the ground through {100 * res['net']:.1f} % of it" + (f", at {_fmt_runs(_runs(s, flag, 4.0), 10)}" if flag.any() else ""))
     # ---- holes beside the road, and walls of ground where two surfaces meet
     hole = []
     for lat in np.r_[-60:-3:4, 4:61:4]:

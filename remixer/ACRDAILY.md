@@ -33,7 +33,10 @@ the road. Now none of them.
     through each other.
 34. **The ground beside the road is joined to the road's strip at its own edge points** (`synthground.stitched`): the strip
     is pulled in on the inside of corners, and the coarse ground beyond it lay up to 10 m lower: a ledge to look under.
-35. **Every post-race camera at the stage's finish**: Hafren North has four, one was moved, and the results showed trees
+35. **No ground through the real verge, no spikes**: the coarser generated ground came through the hollows of the real
+    road's verge as a net of dark triangles (Munster), and one cross-section that read a cliff's top stood up as a spike
+    (Bollene). What is wholly hidden lies lower, a verge the ground covers isn't drawn, a lone reading goes.
+36. **Every post-race camera at the stage's finish**: Hafren North has four, one was moved, and the results showed trees
     in an empty sky.
 
 Road, collision along the route, timing lines and pace notes are as acrd.17's: times stay comparable. About as fast to make.

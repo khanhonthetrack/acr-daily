@@ -1924,7 +1924,7 @@ def build_wp_stage(
         # (synthground.py; ACR DAILY 16 Dec 2026): the level's real terrain
         # around its start and finish, made-up hills around the generated road
         from .synth import ground_field
-        from .synthground import Drawn, OriginalGround, coarse_tiles, lod_tris, parts_of, real_field, stitched
+        from .synthground import Drawn, OriginalGround, Surface, coarse_tiles, keep_under, lod_tris, parts_of, real_field, stitched
 
         synth_bend["half"] = half_
         synth_bend["section"] = synth_section
@@ -2084,14 +2084,60 @@ def build_wp_stage(
         # under it (hidden there before: a triangle the coarser level or the
         # bend left out was a hole to look through), and shows where the level
         # has no road mesh
+        road_seen = np.vstack([T_road_b.reshape(-1, 3), T_road_b.mean(1)]) if len(T_road_b) else np.empty((0, 3))
+        if len(road_seen):  # (one point a 40 cm cell: the lowest)
+            c_ = np.round(road_seen[:, :2] / 0.4).astype(np.int64)
+            o_ = np.lexsort((road_seen[:, 2], c_[:, 1], c_[:, 0]))
+            road_seen = road_seen[o_][np.r_[True, (np.diff(c_[o_], axis=0) != 0).any(1)]]
         synth_drawn_v: list = []  # per LOD: (road vertices, terrain vertices) as drawn
         for k_, st_ in enumerate(synth_strips):
             V_r, V_u = st_.road_v.copy(), st_.terrain_v.copy()
+            hidden_: list = []  # (the road's, the terrain's)
             for V_, near_ in ((V_r, np.ones(len(V_r), bool)), (V_u, st_.terrain_vlat <= BEND_LAT_M + 2.0)):
                 ov_ = surface_over(T_road_b, V_[near_])
                 set_ = np.isfinite(ov_) & (ov_ < 20.0)
                 V_[np.flatnonzero(near_)[set_], 2] += ov_[set_] - 0.3
+                hid_ = np.zeros(len(V_), bool)  # (wholly under the real road: every triangle round it)
+                hid_[np.flatnonzero(near_)[set_]] = True
+                T_ = st_.road_t if V_ is V_r else st_.terrain_t
+                hid_[T_[~hid_[T_].all(1)].ravel()] = False
+                hidden_.append(hid_)
+            # ...and between its own points too, 3 to 5 m apart: on a bank the real verge is hollower than that, and the
+            # generated ground came through it, a net of dark triangles (Munster, 240 m, ACR DAILY 16 Dec 2026). Only
+            # what is wholly hidden goes further down: its edge is where the ground beside it begins
+            if len(road_seen):
+                V_u = keep_under(V_u, st_.terrain_t, road_seen, 0.12, movable=hidden_[1])
+                V_r = keep_under(V_r, st_.road_t, road_seen, 0.12, movable=hidden_[0])
             synth_drawn_v.append((V_r, V_u))
+        # the outer edge of the real verge, where the ground beside it begins and its 3 to 5 m triangles still cross it:
+        # what the ground comes through there isn't drawn (the ground is on top of it already). Never where the car drives
+        if len(road_seen):
+            ground0_ = Surface(synth_drawn_v[0][1][synth_strips[0].terrain_t])
+            hw_tree = cKDTree(new_cl[:, :2])
+            w4_ = np.array([[1, 1, 1], [4, 1, 1], [1, 4, 1], [1, 1, 4]], np.float64)
+            w4_ /= w4_.sum(1, keepdims=True)
+            for p_, (mpk, mi, nb) in list(bent_pay.items()):
+                if "_Road_" not in p_:
+                    continue
+                m_ = re.search(r"Track(\d\d)(\d\d)_", p_)
+                pv_ = tile_pv0[tile_key(0, (int(m_.group(1)), int(m_.group(2))))]
+
+                def clear_(T_cm, pv_=pv_):
+                    T_m = (T_cm + pv_) / 100
+                    d_, _ = hw_tree.query(T_m.mean(1)[:, :2])
+                    far_ = np.flatnonzero((d_ > 2.6) & (d_ < BEND_LAT_M + 3.0))
+                    ok_ = np.ones(len(T_m), bool)
+                    if len(far_):
+                        through = np.zeros(len(far_), bool)
+                        for w_ in w4_:
+                            Q_ = np.einsum("k,tkj->tj", w_, T_m[far_])
+                            z_ = ground0_.top(Q_)
+                            through |= np.isfinite(z_) & (z_ > Q_[:, 2] - 0.02) & (z_ < Q_[:, 2] + 3.0)
+                        ok_[far_[through]] = False
+                    return ok_
+
+                nb, _ = clip_mesh_payload(nb, clear_, whole=True)
+                bent_pay[p_] = (mpk, mi, nb)
         st0_ = synth_strips[0]
         strip_tris = np.concatenate([synth_drawn_v[0][0][st0_.road_t], synth_drawn_v[0][1][st0_.terrain_t]])
         strip_pts = np.vstack([synth_drawn_v[0][0], synth_drawn_v[0][1], strip_tris.mean(1)])
