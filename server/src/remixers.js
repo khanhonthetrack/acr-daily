@@ -38,6 +38,8 @@ export const BUILDS = {
   // (a licence stage's ground as it is drawn: signs and rocks hung in the air, grass came through the road, ledges to
   // look under beside corners, 16 Dec 2026; its lines as before)
   '0.4.5-acrd.18': [58311387, 'c56cc0cdf1dc9340bdc969d8314a382f9a721e10f1e9d24755b242ac0930190c'],
+  // (no net on the banks, no deep trench beside the road, no moss on it, 16 Dec 2026)
+  '0.4.5-acrd.19': [58314881, '8eef809644866e370b454ce6af2e51e3e78f4339b72d0b0a5071ea3f00438b7f'],
 };
 
 /** The one an app puts stages into the game with, and takes them out (client remix.INSTALLER): the newest. */

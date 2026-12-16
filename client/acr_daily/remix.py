@@ -137,6 +137,12 @@ VERSIONS = {
                               'stagegen-backend.exe',
                       'size': 58311387, 'sha256': 'c56cc0cdf1dc9340bdc969d8314a382f9a721e10f1e9d24755b242ac0930190c',
                       'bare': True},
+    # (16 Dec 2026: no net on the banks, no trench between the road's wall and the ground behind it, the road in its road
+    # material only, ACRDAILY.md 38-42)
+    '0.4.5-acrd.19': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.19/'
+                              'stagegen-backend.exe',
+                      'size': 58314881, 'sha256': '8eef809644866e370b454ce6af2e51e3e78f4339b72d0b0a5071ea3f00438b7f',
+                      'bare': True},
 }
 # A version whose stages a newer one makes faster, every file the same: the newer one makes them, and they stay that
 # version's (built, the server's lists and boards), so nobody makes a stage they have again.
@@ -151,9 +157,9 @@ MADE_BY = {'0.4.5-acrd.15': '0.4.5-acrd.17', '0.4.5-acrd.16': '0.4.5-acrd.17'}
 # earlier stage had added, and broke the copied DT_Tracks row: every licence stage after the first, as the names fell;
 # the game crashed as it started after a whole licence went in)
 # (acrd.17, 16 Dec 2026: it installs as acrd.16 does, and makes the licences' stages (MADE_BY): one download for both;
-# acrd.18 too, and makes them anew: the server's LC.build)
-INSTALLER = '0.4.5-acrd.18'
-TABLES_AS = frozenset({'0.4.5-acrd.16', '0.4.5-acrd.17'})  # (whose menu tables are INSTALLER's: not made again for its number, tables_due)
+# acrd.18 and .19 too, and make them anew: the server's LC.build)
+INSTALLER = '0.4.5-acrd.19'
+TABLES_AS = frozenset({'0.4.5-acrd.16', '0.4.5-acrd.17', '0.4.5-acrd.18'})  # (whose menu tables are INSTALLER's: not made again for its number, tables_due)
 
 # ---------------------------------------------------------------------- versions the server lists (no app update)
 # The server lists ACR DAILY's remixer builds (server src/remixers.js, GET /api/remixers) with their size and SHA-256:

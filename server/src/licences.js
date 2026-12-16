@@ -85,14 +85,16 @@ export const LC = {
   // (acrd.18, 16 Dec 2026, the user on Club 1: "levitating signs in the air, levitating rocks", "underworld hole bug",
   // "a mashup of road and grass": the ground as it is drawn put right on every test; its lines as acrd.15's,
   // so the boards go on, no time taken off. Club and National 1-5 driven start to stop, the rest not yet)
-  build: '0.4.5-acrd.18',
+  // (acrd.19, the same day: no net on the banks, no deep trench beside the road. All 75 built with it, 13 of them driven
+  // to the finish, the others on the builds just before it; World 15's test car left the road at 2,050 m, not explained)
+  build: '0.4.5-acrd.19',
   // the builds before it an app may know instead, newest first: the newest one an app can fetch makes its tests
   // (0.2.13 knows acrd.5, not acrd.6: it keeps making them with acrd.5, not acrd.1; 0.2.14 knows acrd.7)
-  older: ['0.4.5-acrd.15', '0.4.5-acrd.14', '0.4.5-acrd.13', '0.4.5-acrd.12', '0.4.5-acrd.11', '0.4.5-acrd.10', '0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6',
+  older: ['0.4.5-acrd.18', '0.4.5-acrd.15', '0.4.5-acrd.14', '0.4.5-acrd.13', '0.4.5-acrd.12', '0.4.5-acrd.11', '0.4.5-acrd.10', '0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6',
     '0.4.5-acrd.5'],
   // the builds whose stages are timed start to finish (their lines at the section's ends): only an app making the
   // tests with one of these drives them (stageTimed), the others see them coming soon
-  stageTimed: ['0.4.5-acrd.13', '0.4.5-acrd.14', '0.4.5-acrd.15', '0.4.5-acrd.18'],
+  stageTimed: ['0.4.5-acrd.13', '0.4.5-acrd.14', '0.4.5-acrd.15', '0.4.5-acrd.18', '0.4.5-acrd.19'],
   launchMs: 2500,               // the standing start's cost on the model's flying-start time (an estimate)
   lineM: 20,                    // the start line 10 m before the section, the finish line 10 m after it
   // the licences not open yet, whatever a driver has earned (the user, 11 Dec 2026: "For licence just keep rookie open

@@ -362,9 +362,9 @@ test('every test\'s road can be built: ACR Remixer\'s length, and never back wit
 
 test('an app that can fetch the new remixer makes the tests with it; the stages stay keyed by the old one', () => {
   const req = (v) => ({ headers: new Map(v == null ? [] : [['X-ACR-Remixers', v]]) });
-  assert.equal(buildFor(req('0.4.3,0.4.5,0.4.5-acrd.1,0.4.5-acrd.2,0.4.5-acrd.3,0.4.5-acrd.4,0.4.5-acrd.5,0.4.5-acrd.6,0.4.5-acrd.7,0.4.5-acrd.8,0.4.5-acrd.9,0.4.5-acrd.10,0.4.5-acrd.11,0.4.5-acrd.12,0.4.5-acrd.13,0.4.5-acrd.14,0.4.5-acrd.15,0.4.5-acrd.16,0.4.5-acrd.17,0.4.5-acrd.18')), LC.build);
+  assert.equal(buildFor(req('0.4.3,0.4.5,0.4.5-acrd.1,0.4.5-acrd.2,0.4.5-acrd.3,0.4.5-acrd.4,0.4.5-acrd.5,0.4.5-acrd.6,0.4.5-acrd.7,0.4.5-acrd.8,0.4.5-acrd.9,0.4.5-acrd.10,0.4.5-acrd.11,0.4.5-acrd.12,0.4.5-acrd.13,0.4.5-acrd.14,0.4.5-acrd.15,0.4.5-acrd.16,0.4.5-acrd.17,0.4.5-acrd.18,0.4.5-acrd.19')), LC.build);
   assert.equal(buildFor(req('0.4.5-acrd.1,0.4.5-acrd.14,0.4.5-acrd.15,0.4.5-acrd.16,0.4.5-acrd.17')), '0.4.5-acrd.15',
-    'the 0.2.18 app before it fetches acrd.18: its stages, timed all the same');
+    'the 0.2.18 app before it fetches acrd.19: its stages, timed all the same');
   assert.equal(buildFor(req('0.4.5-acrd.1,0.4.5-acrd.12,0.4.5-acrd.13,0.4.5-acrd.14')), '0.4.5-acrd.14',
     'the 0.2.15 app before it fetches acrd.15: Fredriksberg stops 9 m after the finish, timed all the same');
   assert.equal(buildFor(req('0.4.5-acrd.1,0.4.5-acrd.12,0.4.5-acrd.13')), '0.4.5-acrd.13', 'an app knowing acrd.13 only: timed start to finish all the same');
@@ -378,9 +378,9 @@ test('an app that can fetch the new remixer makes the tests with it; the stages 
     'the 0.2.13 app: the newest build it knows');
   assert.equal(buildFor(req('0.4.3,0.4.5,0.4.5-acrd.1,0.4.5-acrd.2,0.4.5-acrd.3,0.4.5-acrd.4')), LC.remixer, 'an app without it: as before');
   assert.equal(buildFor(req(null)), LC.remixer);
-  assert.equal(LC.build, '0.4.5-acrd.18');
-  assert.deepEqual(LC.stageTimed, ['0.4.5-acrd.13', '0.4.5-acrd.14', '0.4.5-acrd.15', '0.4.5-acrd.18']);
-  assert.deepEqual(LC.older, ['0.4.5-acrd.15', '0.4.5-acrd.14', '0.4.5-acrd.13', '0.4.5-acrd.12', '0.4.5-acrd.11', '0.4.5-acrd.10', '0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6', '0.4.5-acrd.5']);
+  assert.equal(LC.build, '0.4.5-acrd.19');
+  assert.deepEqual(LC.stageTimed, ['0.4.5-acrd.13', '0.4.5-acrd.14', '0.4.5-acrd.15', '0.4.5-acrd.18', '0.4.5-acrd.19']);
+  assert.deepEqual(LC.older, ['0.4.5-acrd.18', '0.4.5-acrd.15', '0.4.5-acrd.14', '0.4.5-acrd.13', '0.4.5-acrd.12', '0.4.5-acrd.11', '0.4.5-acrd.10', '0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6', '0.4.5-acrd.5']);
   assert.equal(LC.remixer, '0.4.5-acrd.1');
 });
 test('an app without the new remixer sees Rookie only, built as before', async () => {
