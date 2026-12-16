@@ -31,6 +31,7 @@ class Strip:
     road_row: np.ndarray | None = None  # (M,) cross-section row of each triangle (for cutting into pieces)
     terrain_row: np.ndarray | None = None
     terrain_lat: np.ndarray | None = None  # (M,) farthest lateral offset of each terrain triangle's columns (m)
+    terrain_edge: np.ndarray | None = None  # (N,) bool: a terrain vertex on the strip's outline
     terrain_vlat: np.ndarray | None = None  # (N,) each terrain vertex's lateral offset (m, unsigned)
 
 
@@ -581,11 +582,15 @@ def cut_plan(strip, caps: list) -> list[tuple[int, int]]:
     return out
 
 
-def profile(half_road: float, reach: float):
+# the columns beside the road with more of them where the real terrain is followed out there (profile's fine)
+FINE_COLS = np.array([5.5, 7.0, 10.0, 13.0, 17.0, 22.0, 27.0, 32.0, 38.0, 45.0, 52.0, 60.0, 70.0, 80.0, 100.0, 125.0])
+
+
+def profile(half_road: float, reach: float, fine: bool = False):
     """Lateral offsets (m, + = left) and heights relative to the route line:
     2 % crown on the road, a verge falling to a 0.6 m ditch, then a bank rising
     gently out to `reach`."""
-    out = np.array([5.5, 7.0, 10.0, 15.0, 22.0, 32.0, 45.0, 60.0, 80.0, 100.0])
+    out = FINE_COLS if fine else np.array([5.5, 7.0, 10.0, 15.0, 22.0, 32.0, 45.0, 60.0, 80.0, 100.0])
     out = out[(out > half_road + 2.0 + 1e-6) & (out < reach - 1e-6)]
     side = np.r_[half_road + 1.0, half_road + 2.0, out, reach]
     road = np.linspace(-half_road, half_road, 7)
@@ -659,13 +664,16 @@ def road_strip(
     blend_to: float | None = None,
     section=None,
     section_lat: tuple[float, float] = (22.0, 32.0),
+    blend=None,
+    fine: bool = False,
 ) -> Strip:
     """Road and terrain along centreline `cl` (N, 3) in metres, running on
     `extend` m straight past both ends (the start and finish areas reach beyond
     the route's ends). section(s (R,), lat (R, C)) -> height above the route
     line (NaN where it has none): a real cross-section (camber, verges,
     ditches) out to section_lat[0], fading into the generated one by
-    section_lat[1]; s is the distance along `cl`."""
+    section_lat[1]; s is the distance along `cl`. blend(s (R,)) -> (from (R,), to (R,)):
+    blend_from and blend_to per cross-section; fine: more columns beside the road."""
     cl = np.asarray(cl, np.float64)
     cl_in = cl  # before the extension: the per-point widths refer to it
     if extend > 0:
@@ -690,12 +698,21 @@ def road_strip(
         hw_rows = np.interp(s_rows, s_in, hw[: len(s_in)] if len(hw) >= len(s_in) else np.resize(hw, len(s_in)))
     else:
         hw_rows = np.full(len(C), half_road)
-    lat, dz = profile(half_road, reach)
+    lat, dz = profile(half_road, reach, fine)
     R = _turn_radius(C)
     # inside of a corner: offsets beyond the road shrink to <= 0.7 R (no folding)
     L = np.repeat(lat[None, :], len(C), axis=0)
     inside = np.sign(L) == np.sign(R)[:, None]
-    lim = np.maximum(0.7 * np.abs(R)[:, None], half_road + 2.5)
+    if fine:  # (changing gently along the road: next to each other, a pulled in cross-section and a wide one fold)
+        from scipy.ndimage import minimum_filter1d, uniform_filter1d
+
+        R_ = np.minimum(np.abs(R), 400.0)
+        k_ = max(int(round(12.0 / step)), 1)
+        lims = [uniform_filter1d(minimum_filter1d(np.where(sg * R > 0, R_, 400.0), 2 * k_ + 1), k_ + 1) for sg in (1, -1)]
+        lim = np.maximum(0.7 * np.where(np.sign(L) > 0, lims[0][:, None], lims[1][:, None]), half_road + 2.5)
+        inside = lim < reach
+    else:
+        lim = np.maximum(0.7 * np.abs(R)[:, None], half_road + 2.5)
     over = inside & (np.abs(L) > half_road + 2.0)
     L = np.where(
         over,
@@ -726,11 +743,27 @@ def road_strip(
     # heights from the actual distance to the road (compressed offsets near
     # another stretch must not squeeze the bank's rise into a wall)
     lat_s = np.sort(lat)
+    pulled = None
     Z = C[:, None, 2] + np.interp(L, lat_s, dz[np.argsort(lat)]) + noise
     if ground is not None:  # beyond blend_from the terrain runs into the surrounding ground (by blend_to)
         b_to = reach if blend_to is None else blend_to
-        w = np.clip((np.abs(L) - blend_from) / max(b_to - blend_from, 1e-6), 0.0, 1.0)
+        if blend is not None:
+            b_from, b_to = (np.asarray(x, np.float64)[:, None] for x in blend(s_rows))
+            # pulled in on the inside of a corner (above), the strip ends 10-40 m
+            # from the road: at the surrounding ground's height there too. It
+            # ended at its own, up to 10 m over the ground beyond it, 3 m from
+            # the road: a ledge to look under (ACR DAILY 16 Dec 2026, "underworld")
+            side_ = np.sign(L)
+            ends_ = np.where(side_ < 0, np.abs(L[:, :1]), np.abs(L[:, -1:]))
+            edge_ = half_road + 2.0
+            b_to = np.minimum(b_to, np.maximum(0.93 * ends_, edge_ + 1.0))
+            b_from = np.minimum(b_from, edge_ + 0.35 * (b_to - edge_))
+            pulled = ends_ < 0.6 * reach
+            w = np.clip((np.abs(L) - b_from) / np.maximum(b_to - b_from, 1e-6), 0.0, 1.0)
+        else:
+            w = np.clip((np.abs(L) - blend_from) / max(b_to - blend_from, 1e-6), 0.0, 1.0)
         w = w * w * (3 - 2 * w)
+        w_out = w
         G = np.asarray(ground(P.reshape(-1, 2)), np.float64).reshape(Z.shape)
         Z = (1 - w) * Z + w * G
     if section is not None:  # the real cross-section near the road
@@ -764,6 +797,8 @@ def road_strip(
         cover = np.clip((den - 0.5) / 0.4, 0.0, 1.0)
         w = np.clip((section_lat[1] - np.abs(Lw)) / max(section_lat[1] - section_lat[0], 1e-6), 0.0, 1.0)
         w = w * w * (3 - 2 * w) * cover * cover * (3 - 2 * cover)
+        if pulled is not None:
+            w = np.where(pulled, w * (1.0 - w_out), w)
         Z = (1 - w) * Z + w * (C[:, None, 2] + Ds)
     V = np.c_[P.reshape(-1, 2), Z.reshape(-1)]
     cols = len(lat)
@@ -806,5 +841,6 @@ def road_strip(
         row_road,
         row_terr,
         lat_terr,
+        np.isin(t_used % cols, (0, cols - 1)) | np.isin(t_used // cols, (0, len(C) - 1)),
         np.abs(Lw).reshape(-1)[t_used],
     )

@@ -10,6 +10,34 @@ ACR DAILY app (MIT): the app downloads its build and runs it as a command line (
   `stagegen-backend.exe` and publishes it as release `remixer-v<version>`; the app fetches it by its SHA-256
   (remix.VERSIONS). A published version is never rebuilt: change VERSION for any change here.
 
+## 0.4.5-acrd.18 (16 Dec 2026): a pace-notes stage's ground as the player sees it
+
+The user, driving the first Club test: "levitating signs in the air, levitating rocks", an "underworld hole bug", "some
+roads which seem like a mashup of road and grass". The drive check passed every stage: it probes the collision under the
+wheels, never what is drawn. `stagegen/build/visualcheck.py` (`check <build> --seen <level>`) reads the finished container
+as the game does, and compares every object's height over the drawn ground with the original level's. On Hafren North C1:
+28 of 80 objects and 10,000 plants and rocks in the air, grass over the road in 17 places, ledges up to 9.9 m, 3 m from
+the road. Now none of them.
+
+30. **The ground takes the level's real terrain around its start and finish** (`build/synthground.py` `real_field`,
+    `OriginalGround`): it had the real cross-section out to 22 m and made-up hills beyond it, so houses and walls stood on
+    hills that were not there. Where the level draws no ground (behind Munster's garden walls), the ground around it. The
+    cliffs and embankments (meshes of their own in Greece, Monte Carlo and Hafren North) are ground too.
+31. **Everything stands as high over the drawn ground as over its own** (`wp.py` `synth_reground`): the old height came
+    from the track tiles' collision alone. Where a start has none (Hafren North's first 267 m), it read another place's
+    and every sign, board and spectator hung 3.0 m up, the cap. A prop at a join whose foot no longer fits is left out.
+32. **The level's own road at the start and the finish too**, not a plain generated one; the generated road carries on
+    30 cm under it everywhere, at every detail level (it was cut away there: holes where a coarser level had no
+    triangle). Along the generated stretch, a verge on top of a wall is left out: the wall isn't there, it hung.
+33. **The backdrop terrain isn't drawn**: at the start it lay at the same height as the generated ground, grass and road
+    through each other.
+34. **The ground beside the road is joined to the road's strip at its own edge points** (`synthground.stitched`): the strip
+    is pulled in on the inside of corners, and the coarse ground beyond it lay up to 10 m lower: a ledge to look under.
+35. **Every post-race camera at the stage's finish**: Hafren North has four, one was moved, and the results showed trees
+    in an empty sky.
+
+Road, collision along the route, timing lines and pace notes are as acrd.17's: times stay comparable. About as fast to make.
+
 ## 0.4.5-acrd.17 (15 Dec 2026): the same stages, made faster
 
 The user: "is there a faster way to build licence tracks?". Every file comes out the same, byte for byte, as 0.4.5-acrd.15's
