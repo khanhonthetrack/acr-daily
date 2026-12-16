@@ -3197,5 +3197,6 @@
  "SS%d is the power stage": "SS%d 是 Power Stage",
  "GENERAL": "常规",
  "Ask me after each stage": "每个赛段后询问我",
- "A question, a voice message or a comment about your run. Off: no window to skip.": "关于本次比赛的问题、语音留言或评论。关闭后不再弹出需要跳过的窗口。"
+ "A question, a voice message or a comment about your run. Off: no window to skip.": "关于本次比赛的问题、语音留言或评论。关闭后不再弹出需要跳过的窗口。",
+ "%d LIVE NOW": "%d 人在线"
 }

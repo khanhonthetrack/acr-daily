@@ -196,6 +196,11 @@ class Launcher:
         from . import __version__
         self.version = tk.Label(low, text='v' + __version__, bg=BG, fg=MUTED, font=(font, 10))
         self.version.pack(side='right')
+        # LIVE NOW: how many ACR Daily apps are open (app.poll_presence); packed once the server has said
+        self.live = tk.Frame(low, bg=BG)
+        tk.Label(self.live, text='●', bg=BG, fg=GOOD, font=(font, 8)).pack(side='left', padx=(0, 5))
+        self.live_l = tk.Label(self.live, text='', bg=BG, fg=FG2, font=(cond, 10))
+        self.live_l.pack(side='left')
         # the supporters on Buy Me a Coffee rolling by, with SUPPORT (supporters.py), over those buttons
         from .supporters import SupportBar
         self.bar = SupportBar(f, a, font, cond, is_on=lambda: self.on)
@@ -272,6 +277,13 @@ class Launcher:
                 self.upd.pack(fill='x', pady=(8, 0))
         elif self.upd.winfo_ismapped():
             self.upd.pack_forget()
+        live = getattr(a, 'presence_n', 0)
+        if live:
+            self.live_l.configure(text=_('%d LIVE NOW') % live)
+            if not self.live.winfo_manager():
+                self.live.pack(side='right', padx=(0, 14))      # (left of the version)
+        elif self.live.winfo_manager():
+            self.live.pack_forget()
         a.root.after(EVERY_MS, self._refresh)
 
     def _show_flag(self, code):

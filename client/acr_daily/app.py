@@ -3,6 +3,7 @@ import ctypes
 import json
 import os
 import re
+import secrets
 import sys
 import threading
 import time
@@ -268,6 +269,7 @@ CHALLENGE_EVERY_MIN = 10   # today's dailies (the new ones are fetched as soon a
 RETRY_S = 15               # ... not fetched (no connection): tried again this often, or at once with RETRY on a card
 ROUTES_EVERY_MIN = 60      # the stages that have a route (a new stage's first clean run is sent)
 CREDITS_EVERY_MIN = 10     # credits: the balance, a new day's bonus
+PRESENCE_S = 120           # LIVE NOW (the apps open): this app says it is open this often, unless the server says (poll_presence)
 WIN_W, WIN_H = 1280, 720  # the window at first start, 16:9 (at the screen's scale, within it); then as the user left it
 # The window's size (Settings › Window size, from 0.1.5.13): fixed, so a page never reflows or cuts off what it shows
 # (a window dragged narrow put the header in two rows and the cards one under another, and hid what didn't fit). At
@@ -1026,6 +1028,37 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         self.root.after(TICK_MS, self.tick)
         self.root.after(60000, self.periodic)
         self.root.after(3000, self.poll_live)
+        self.root.after(2000, self.poll_presence)
+
+    def poll_presence(self):
+        """LIVE NOW, in the footer: this app says it is open and gets back how many are (server src/presence.js),
+        every 2 minutes (or as often as the server says); offline or a server without it: the count hidden."""
+        if not self.api.configured:
+            return
+        app_id = self.s.get('appId')
+        if not (isinstance(app_id, str) and re.fullmatch(r'[0-9a-f]{32}', app_id)):
+            app_id = self.s['appId'] = secrets.token_hex(16)   # (this install's own id: nothing about the player)
+            settings.save(self.s)
+
+        def go():
+            try:
+                r = self.api.presence(app_id) or {}
+            except ApiError:
+                r = {}
+            ui(self.root, self._set_presence, r)
+        threading.Thread(target=go, daemon=True).start()
+
+    def _set_presence(self, r):
+        n, every = r.get('live'), r.get('every')
+        self.presence_n = n if isinstance(n, int) and n > 0 else 0      # (the launcher's too: launcher.py)
+        if self.presence_n:
+            self.presence_l.configure(text=_('%d LIVE NOW') % n)
+            if not self.presence_f.winfo_manager():
+                self.presence_f.pack(side='right', padx=(0, 16), before=self.state_l)
+        else:
+            self.presence_f.pack_forget()
+        every = every if isinstance(every, (int, float)) and 30 <= every <= 3600 else PRESENCE_S
+        self.root.after(int(every * 1000), self.poll_presence)
 
     # the active daily
     @property
@@ -1232,6 +1265,11 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         self.foot_l = self._lbl(bar, '', fg=MUTED, font=(FONT, 8))
         self.foot_l.pack(side='right')
         self._link(bar, _('Website'), self.open_site).pack(side='right', padx=(0, 16))
+        # LIVE NOW: how many ACR Daily apps are open right now, this one too (poll_presence); shown once the server says
+        self.presence_f = tk.Frame(bar, bg=BG)
+        self._lbl(self.presence_f, '●', fg=GOOD, font=(FONT, 8)).pack(side='left', padx=(0, 5))
+        self.presence_l = self._lbl(self.presence_f, '', fg=FG2, font=(FONT_C, 10))
+        self.presence_l.pack(side='left')
         # a new version: one red button, one click (shown only when there is one)
         self.upd = tk.Label(bar, text='', bg=ACC, fg=WHITE, font=(FONT_C, 11), padx=10, pady=2, cursor='hand2')
         self.upd.bind('<Button-1>', lambda _e: self.do_update())

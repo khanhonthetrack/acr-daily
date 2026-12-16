@@ -114,6 +114,7 @@ import { liveriesPage } from './liverypage.js';
 import { h2hApi, h2hTick } from './h2h.js';
 import { liveApi, trimChat } from './liverallies.js';
 import { wrsApi, wrsTick } from './wrsapi.js';
+import { presenceApi, presenceCleanup } from './presence.js';
 import { wrsPage, wrsRoundPage } from './wrspage.js';
 import { customApi, customEditPage, customListPage, customPage, logoResponse } from './customevents.js';
 import { th2hApi, th2hTick } from './teamh2h.js';
@@ -1966,6 +1967,8 @@ async function route(req, env, ctx, L) {
     }
     // the ACR Remixer builds an app fetches by itself, without an update of its own (src/remixers.js)
     if (path === '/api/remixers') return json(remixersOut());
+    // LIVE NOW: how many apps are open (each open app calls every 2 minutes; src/presence.js)
+    if (path === '/api/presence') return presenceApi(req, env, Date.now(), { json, err });
     if (path === '/api/version') {
       // url / sha256: the apps' UPDATE (the one-file exe); download / downloadSha256: the website's (the installer's zip)
       const site = siteDownloadUrl(env);
@@ -2343,6 +2346,7 @@ export default {
     if (at.getUTCMinutes() === 30) {
       ctx.waitUntil(dropExpired(env, t).catch((e) => console.error('cache cleanup', e)));
       ctx.waitUntil(alertsCleanupStmt(env, t).run().catch((e) => console.error('twitch alerts cleanup', e)));   // (a day's kept)
+      ctx.waitUntil(presenceCleanup(env, t).run().catch((e) => console.error('presence cleanup', e)));   // (closed apps' rows)
     }
     if (at.getUTCHours() === 3 && at.getUTCMinutes() === 20) ctx.waitUntil(trimTraces(env, t).catch((e) => console.error('trace trim', e)));
     // ModsCloud's newest liveries, with their authors' credits (src/liveryimport.js): once an hour

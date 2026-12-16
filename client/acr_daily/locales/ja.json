@@ -3197,5 +3197,6 @@
  "SS%d is the power stage": "SS%dはパワーステージ",
  "GENERAL": "一般",
  "Ask me after each stage": "ステージごとに質問する",
- "A question, a voice message or a comment about your run. Off: no window to skip.": "走行についての質問、ボイスメッセージ、コメント。オフにすると、スキップするウィンドウは出ません。"
+ "A question, a voice message or a comment about your run. Off: no window to skip.": "走行についての質問、ボイスメッセージ、コメント。オフにすると、スキップするウィンドウは出ません。",
+ "%d LIVE NOW": "%d 人がオンライン"
 }
