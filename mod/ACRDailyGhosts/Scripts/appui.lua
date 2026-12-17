@@ -931,7 +931,7 @@ end
 
 -- at: {x, y, w} in the viewport's units, where the box goes (the interview's line: over its own row in the panel, the
 -- user, 4 Dec 2026: "the typing window is far below, not inside the post race interview"); nil: the chat's place
-local function chat_open(t, target, words, hint, at)
+local function chat_open(t, target, words, hint, at, up)
     local gi = UEHelpers.GetGameInstance()
     if not (gi and gi:IsValid()) then return end
     local w = K.new("UserWidget", gi)
@@ -955,7 +955,7 @@ local function chat_open(t, target, words, hint, at)
         s:SetAnchors({Minimum = {X = 0.0, Y = 1.0}, Maximum = {X = 0.0, Y = 1.0}})
         s:SetAlignment({X = 0.0, Y = 1.0})
         local _k, _w, _h, sx = ov_scale()                 -- (triple screens: on the middle one, as the overlay)
-        s:SetPosition({X = sx + 36.0, Y = -250.0})
+        s:SetPosition({X = sx + 36.0, Y = -(tonumber(up) or 250.0)})   -- (up: the app's chat_up, the school's)
     end
     local e = P.edits[1]
     if not e then w:RemoveFromParent() return end
@@ -1003,7 +1003,7 @@ local function quiz_anchor()
     return nil
 end
 
-local function chat_tick(t, key, on_stage, quiz_on)
+local function chat_tick(t, key, on_stage, quiz_on, up)
     if chatbox then
         local alive = chatbox.target == "quiz" and quiz_on or chatbox.target ~= "quiz" and on_stage
         if not alive or not (chatbox.w and chatbox.w:IsValid()) then chat_close(t) return end
@@ -1030,7 +1030,7 @@ local function chat_tick(t, key, on_stage, quiz_on)
     -- a T in a comment opened the chat, which took the keyboard, and the comment went)
     if rawget(_G, "ACRDAILY_TYPING") then return end
     if key == "T" then
-        chat_open(t)
+        chat_open(t, nil, nil, nil, nil, up)
     elseif key == "PAGE_UP" or key == "PAGE_DOWN" then
         tell("chatkey", key == "PAGE_UP" and "up" or "down")
     end
@@ -1683,7 +1683,7 @@ function M.tick(t)
             b.pressed = p
         end
     end
-    pcall(chat_tick, t, key, chat_on, quiz ~= nil)
+    pcall(chat_tick, t, key, chat_on, quiz ~= nil, state.data and state.data.chat_up)
     -- ... and its keys (the keyboard's arrows: the driver before / after, the camera; Enter: the spectator menu)
     if want_ov and not chatbox and (key == "LEFT_ARROW" or key == "RIGHT_ARROW" or key == "UP_ARROW" or
                                     key == "DOWN_ARROW" or key == "RETURN" or key == "F") then

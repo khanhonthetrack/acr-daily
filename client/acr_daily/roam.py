@@ -54,11 +54,14 @@ DRIFTS = (
     {'id': 'drift-gravel', 'name': _('GRAVEL HAIRPINS'), 'road': 'gravel loop', 'from': 2379, 'to': 2679},
     {'id': 'drift-snow', 'name': _('SNOW BENDS'), 'road': 'snow loop', 'from': 1467, 'to': 1767},
 )
+# (their start / finish lines where the school's own are, its gates: school_loops.lua's exams TE / GE / SE start 82.5 m,
+# 78.5 m, 95 m along their loops, its HC from 48 m up the connector, DH from 3948 m down it; the user, 17 Dec 2026, could
+# not find the snow loop's start: ours were 80-95 m before the gate)
 RUNS = (
-    {'id': 'climb', 'name': _('HILL CLIMB'), 'road': 'connector', 'from': 5, 'to': -5},
-    {'id': 'lap-tarmac', 'name': _('TARMAC LAP'), 'road': 'tarmac loop', 'lap': True},
-    {'id': 'lap-gravel', 'name': _('GRAVEL LAP'), 'road': 'gravel loop', 'lap': True},
-    {'id': 'lap-snow', 'name': _('SNOW LAP'), 'road': 'snow loop', 'lap': True},
+    {'id': 'climb', 'name': _('HILL CLIMB'), 'road': 'connector', 'from': 48, 'to': -27},
+    {'id': 'lap-tarmac', 'name': _('TARMAC LOOP'), 'road': 'tarmac loop', 'lap': True, 'at': 82.5},
+    {'id': 'lap-gravel', 'name': _('GRAVEL LOOP'), 'road': 'gravel loop', 'lap': True, 'at': 78.5},
+    {'id': 'lap-snow', 'name': _('SNOW LOOP'), 'road': 'snow loop', 'lap': True, 'at': 95.0},
 )
 AIR = {'id': 'airtime', 'name': _('AIRTIME')}
 PLAZAS = (('tarmac_plaza', _('TARMAC PLAZA')), ('gravel_plaza', _('GRAVEL PLAZA')), ('snow_plaza', _('SNOW PLAZA')))
@@ -367,7 +370,7 @@ class Roam:
             if road is None:
                 continue
             if r.get('lap'):
-                a = b = _Gate(road, 0.0)
+                a = b = _Gate(road, r.get('at', 0.0))
             else:
                 a, b = _Gate(road, r['from']), _Gate(road, road.length + r['to'])
             self.runs.append(dict(r, a=a, b=b, length=road.length if r.get('lap') else road.length + r['to'] - r['from']))

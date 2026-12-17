@@ -489,12 +489,22 @@ class InGameApp:
     # ---- over the stage: WATCH's broadcast, RANKED's chat
     _chat_on_stage = False
 
+    def _chat_up(self):
+        """Where the mod's chat box goes (its bottom, units over the screen's) in the school's free drive: over its
+        minimap (hud.lua), under the chat's lines; None: its usual place."""
+        try:
+            from . import ig_chat
+            return ig_chat.ROAM_BOX_UP if ig_chat.roam_ready(self) else None
+        except Exception:
+            return None
+
     def stage_overlay(self):
         """What the mod draws over the stage: WATCH's broadcast (watch_overlay) and RANKED's chat (ig_chat.py), either
         or both (one tree), or None."""
         from . import school
         in_school = school.on_stage(self.app)
         if in_school and school.menu_open(self.app):
+            self._chat_on_stage = False           # (its box put away too: it stayed over the school's menu, 17 Dec 2026)
             return None                           # (the school's own menu: nothing of ours over it, the user 17 Dec 2026)
         watch = self.watch_overlay()
         chat = None
@@ -513,7 +523,9 @@ class InGameApp:
                     from . import waiting
                     waiting.note('copilot overlay: %r' % (e,))
         from . import rankedchat                  # (off: only its TURN ON button shown, T writes nothing)
-        self._chat_on_stage = chat is not None and rankedchat.on(self.app)
+        # (the school's free drive: T opens its chat though nothing of it is drawn yet, ig_chat.roam_overlay)
+        from . import ig_chat as _igc
+        self._chat_on_stage = (chat is not None or (not self._in_menus() and _igc.roam_ready(self))) and rankedchat.on(self.app)
         # the post-race interview over the stage after the finish (the results screen; an event's next stage before its
         # start): the user, 1 Dec 2026, "Design such a window also in the results menu"
         quiz = None
@@ -967,6 +979,7 @@ class InGameApp:
                 # (COPILOT: a crew's stage on, the game's own co-driver kept off: main.lua codriver_off)
                 'copilot': 1 if any(getattr(getattr(self.app, n, None), 'mod_on', lambda: False)() for n in ('copilot', 'casual', 'custom_crew')) else 0,
                 'chat': self._chat_on_stage,       # (RANKED's chat over the stage: T opens the mod's box to write)
+            'chat_up': self._chat_up(),        # (the box's bottom over the screen's: the school's free drive, over its minimap)
                 'world': self._world(),            # (the school's FREE ROAM in the world: props and marks, world.lua)
                 'quiz': self._quiz_state(),        # (the interview over the stage: its TYPE opens that box for it)
                 # (an event without driving aids, its run on the start line: the mod switches them off, main.lua)

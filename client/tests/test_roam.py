@@ -129,7 +129,7 @@ class Activities(Base):
         r = self.roam(roads={'tarmac loop': square()})
         side = 400.0
         loop = line((0, 180), (0, side), 2) + line((0, side), (-side, side), 2) + line((-side, side), (-side, 0), 2) + \
-            line((-side, 0), (0, 0), 2) + line((0, 0), (0, 230), 2)
+            line((-side, 0), (0, 0), 2) + line((0, 0), (0, 330), 2)
         self.drive(r, loop, dt=0.05)
         self.assertIsNotNone(r.best('lap-tarmac'))
         # 1600 m in points 2 m apart, 0.05 s each: 40 s
@@ -183,7 +183,7 @@ class Activities(Base):
         and not sent; another run: its own result as ever."""
         side = 400.0
         loop = line((0, 180), (0, side), 2) + line((0, side), (-side, side), 2) + line((-side, side), (-side, 0), 2) + \
-            line((-side, 0), (0, 0), 2) + line((0, 0), (0, 230), 2)
+            line((-side, 0), (0, 0), 2) + line((0, 0), (0, 330), 2)
         day = {'day': '2026-12-17', 'board': 'daily-20261217', 'run': 'lap-tarmac', 'name': 'TARMAC LOOP',
                'car': 'Peugeot208Rally4', 'car_name': 'Peugeot 208 Rally4'}
         for car_key, run, sent in (('Peugeot208Rally4', 'lap-tarmac', True), ('AlpineA110', 'lap-tarmac', False),
@@ -195,7 +195,7 @@ class Activities(Base):
                 self.drive(r, loop, dt=0.05)
                 ev = r.event
                 if run != 'lap-tarmac':
-                    self.assertEqual(ev['words'], 'TARMAC LAP', "not today's run: its own result")
+                    self.assertEqual(ev['words'], 'TARMAC LOOP', "not today's run: its own result")
                     r._send.assert_not_called()
                     continue
                 self.assertEqual((ev['words'], ev['board']), ('SCHOOL DAILY', 'daily'))
@@ -242,6 +242,31 @@ class Talk(Base):
         self.assertEqual([(x['name'], x['body']) for x in t.shown(now=2)],
                          [('Ben', 'hi there'), ('Cid', 'far away'), ('Dee', 'no place')])
         self.assertEqual(t.shown(now=100), [], 'gone after a minute')
+
+    def test_chat_shows_on_t_or_a_new_line(self):
+        """The user, 17 Dec 2026: "remove the chat strip, unless someone really presses T and then chat shows": nothing
+        drawn in free drive until T (the mod still reads T), a line just written a moment on its own."""
+        from acr_daily import ig_chat
+        a = app()
+        a.roam = NS(on=True)
+        a.roamtalk = t = roamtalk.RoamTalk(a)
+        mem = {}
+        ig = NS(app=a, mem=lambda k: mem.setdefault(k, {}))
+        with mock.patch.object(ig_chat.rankedchat, 'on', return_value=True):
+            self.assertTrue(ig_chat.roam_ready(ig), 'T read all the same')
+            self.assertIsNone(ig_chat.roam_overlay(ig, now=100.0), 'no strip')
+            t.got('2', 'j{"k":"chat","b":"hi there","n":"Ben"}', now=100.0)
+            node = ig_chat.roam_overlay(ig, now=101.0)
+            self.assertIn('hi there', str(node))
+            self.assertNotIn('CHAT', str(node), 'the line alone, no strip')
+            self.assertIsNone(ig_chat.roam_overlay(ig, now=100.0 + ig_chat.NEW_S + 1), 'gone after a moment')
+            mem['chat-stage'] = {'typing': True}
+            node = ig_chat.roam_overlay(ig, now=100.0 + ig_chat.NEW_S + 1)
+            self.assertEqual(ingamekit.check(node), [])
+            self.assertIn('Enter to send', str(node))
+            self.assertIn('hi there', str(node), 'T: the recent lines back')
+            a.roam.on = False
+            self.assertFalse(ig_chat.roam_ready(ig))
 
     def test_voice_falls_off(self):
         self.assertEqual(roamtalk.voice_gain(5), 1.0)

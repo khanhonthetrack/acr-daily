@@ -21,7 +21,7 @@ except ImportError:
 
 PPM = 1.0                     # the minimap's pixels a metre
 MARGIN_M = 90.0
-VERSION = 3
+VERSION = 4
 BG = (12, 18, 30, 235)
 SURFACE = {'tarmac loop': (150, 156, 168), 'connector': (176, 182, 194), 'gravel loop': (196, 150, 96),
            'snow loop': (220, 236, 255)}
