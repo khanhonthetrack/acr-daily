@@ -177,7 +177,10 @@ class Downloads:
             return {'words': _('The game was updated, or files of it are gone: install it again.'), 'button': _('INSTALL'),
                     'remove': True}
         if not school.available():
-            return {'state': 'no', 'words': _('Not public yet.')}
+            # (its package isn't public: those who play get its link from its author or the one who asked them, put the
+            # zip in their Downloads folder, and it is found there: the user, 17 Dec 2026, "keep it link private")
+            return {'state': 'no', 'words': _('Download %s from the link you were given into your Downloads folder: '
+                                              'INSTALL shows here once it is there.') % school.PACKAGE['file']}
         return {'words': _('About a minute, made on your PC from your own game (%d GB free needed meanwhile)') % school.FREE_GB,
                 'button': _('INSTALL')}
 
@@ -651,10 +654,8 @@ class DownloadsPage:
                     or commentator.packs.state(c)['state'] == 'shipped'], 0
         if self.tab in ('tracks', 'cars'):
             ks = [('item', str(x['id'])) for x in a._items(self.tab)]
-            if self.tab == 'tracks':                         # (the school first: its own mode, school.py)
-                from . import school
-                if school.available() or school.of(a).state() != 'none':
-                    ks.insert(0, ('school', 'uzu'))
+            if self.tab == 'tracks':                         # (the school first: its own mode, school.py; always,
+                ks.insert(0, ('school', 'uzu'))              # saying how to get it when its zip isn't here)
             return ks, 0
         if self.tab == 'lic':
             return [('lic', x['id']) for x in (a.licences.data or {}).get('licences') or []], 0

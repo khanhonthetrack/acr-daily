@@ -398,7 +398,10 @@ class DownloadsRow(unittest.TestCase):
         self.assertEqual(d.name(key), school.NAME)
         with mock.patch.object(school, 'available', return_value=False):
             sc.state = lambda: 'none'
-            self.assertEqual(d.status(key)['state'], 'no', 'not public yet: nothing to press')
+            st = d.status(key)
+            self.assertEqual(st['state'], 'no', 'its zip not here: nothing to press')
+            self.assertIn('Downloads folder', st['words'], 'where to put it (its link is private, 17 Dec 2026)')
+            self.assertIn(school.PACKAGE['file'], st['words'])
 
 
 class Who(unittest.TestCase):

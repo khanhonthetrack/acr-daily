@@ -1714,11 +1714,12 @@ class GameRunningAndCancel(Harness):
             p.pick_car('')
             L.open_downloads('comm')
             self.assertEqual(p.tab, 'comm')
-            from acr_daily import school          # (the school's row first, once its package is on this PC: test_school)
+            from acr_daily import school          # (the school's row first, always: how to get it, test_school)
             with mock.patch.object(school, 'available', return_value=False), \
                     mock.patch.object(school, 'state', return_value='none'):
                 p.show('tracks')
-                self.assertEqual(len(p.rows), len(a._items('tracks')))
+                self.assertEqual(len(p.rows), len(a._items('tracks')) + 1)
+                self.assertEqual(list(p.rows)[0], ('school', 'uzu'))
             p.show('lic')
             self.assertIn('BUILD', texts(p.rows[('lic', 'rookie')]['box']))
             self.assertFalse(p.rows[('lic', 'world')]['go'].winfo_manager())

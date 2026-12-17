@@ -140,10 +140,12 @@ def _status(ig, sc):
         have = school_mod.available()
         parts += [kicker(_('Not installed') if st == 'none' else _('Install again'), fg='FFD60A'),
                   txt(why, 18, 'semi', WHITE, wrap=True, pad=[0, 6, 0, 6]),
-                  txt(_('About a minute, with the game closed. 6 GB free needed on the game\'s drive while it is made.')
-                      if have else _('The school is not public yet: its package will come with a later ACR DAILY.'),
+                  # (its package is shared by link only: the player downloads it into Downloads, the app finds it there)
+                  txt(_('About two minutes, with the game closed. 6 GB free needed on the game\'s drive while it is made.')
+                      if have else _('Its package is shared by link only: download %s from the link you were given into '
+                                     'your Downloads folder, then GET IT IN THE APP.') % school_mod.PACKAGE['file'],
                       16, 'medium', MUTED, wrap=True, pad=[0, 0, 0, 14]),
-                  primary(tab_id(TAB, 'get'), _('GET IT IN THE APP  ›')) if have else None]
+                  primary(tab_id(TAB, 'get'), _('GET IT IN THE APP  ›'))]
     if sc is not None and sc.error and not sc.busy:
         parts.append(txt(sc.error, 16, 'semi', 'FF6B6B', wrap=True, pad=[0, 12, 0, 0]))
     # who is driving freely in the school now (the relay's /who; not known: an older relay)
