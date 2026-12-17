@@ -162,14 +162,78 @@ def _cache():
     return os.path.join(settings.DIR, 'community', PACKAGE['file'])
 
 
-def found():
-    """The package's zip on this PC (the app's own download, or the player's Downloads folder), by its name and size (its
-    SHA-256 is checked before it is used), or None."""
+LOCAL_NAMES = ('Downloads', 'Download', 'Pobrane', 'Téléchargements', 'Descargas', 'Transferências', 'Letöltések',
+               'Scaricati', 'ダウンロード', '下载', '下載')
+
+
+def downloads_dirs():
+    """The player's Downloads folders: Windows' own (it can be moved: another drive, OneDrive...) and the usual one."""
+    out = []
+    try:
+        import ctypes
+        from ctypes import wintypes
+        guid = (ctypes.c_ubyte * 16).from_buffer_copy(        # FOLDERID_Downloads {374DE290-123F-4565-9164-39C4925E467B}
+            bytes.fromhex('90E24D373F126545916439C4925E467B'))
+        p = ctypes.c_wchar_p()
+        if ctypes.windll.shell32.SHGetKnownFolderPath(ctypes.byref(guid), 0, None, ctypes.byref(p)) == 0:
+            out.append(p.value)
+            ctypes.windll.ole32.CoTaskMemFree(p)
+    except Exception:
+        pass
     home = os.environ.get('USERPROFILE') or os.path.expanduser('~')
-    for p in (_cache(), os.path.join(home, 'Downloads', PACKAGE['file'])):
+    # (Windows names it in the player's language in Explorer: "Pobrane" is Downloads in Polish; a folder of that name
+    # made by hand is looked in too, and the same in OneDrive)
+    for base in (home, os.path.join(home, 'OneDrive')):
+        out += [os.path.join(base, n) for n in LOCAL_NAMES]
+    seen, dirs = set(), []
+    for d in out:
+        k = os.path.normcase(os.path.abspath(d)) if d else None
+        if k and k not in seen and os.path.isdir(d):
+            seen.add(k)
+            dirs.append(d)
+    return dirs
+
+
+def _named():
+    """Every file in Downloads named like the school's package (a browser's "... (1).zip" too, or one still downloading:
+    .crdownload, .part), newest first."""
+    out = []
+    for d in downloads_dirs():
+        try:
+            names = os.listdir(d)
+        except OSError:
+            continue
+        for n in names:
+            if n.lower().startswith('sapporoteinerallyschool') and n.lower().endswith(('.zip', '.crdownload', '.part')):
+                p = os.path.join(d, n)
+                try:
+                    out.append((os.path.getmtime(p), p))
+                except OSError:
+                    pass
+    return [p for _t, p in sorted(out, reverse=True)]
+
+
+def found():
+    """The package's zip on this PC (the app's own download, or in the player's Downloads folder, wherever Windows has
+    it, under its name or as a browser renamed it: "... (1).zip"), by its size (its SHA-256 is checked before it is
+    used), or None. (A tester's friend, 17 Dec 2026: the zip in Downloads, the school not shown.)"""
+    for p in [_cache()] + [x for x in _named() if x.lower().endswith('.zip')]:
         try:
             if os.path.getsize(p) == PACKAGE['size']:
                 return p
+        except OSError:
+            pass
+    return None
+
+
+def near_miss():
+    """A zip named like the school's in Downloads that is not this package (a download cut short, another version):
+    (its path, its size) to say so, or None."""
+    if found():
+        return None
+    for p in _named():
+        try:
+            return p, os.path.getsize(p)
         except OSError:
             pass
     return None
@@ -584,7 +648,7 @@ class School:
             return True
         now = time.monotonic() if now is None else now
         if now - self._have[1] > 5.0:
-            self._have = (available(), now)
+            self._have = (bool(available() or near_miss()), now)
         return self._have[0]
 
     def _do(self, words, fn):

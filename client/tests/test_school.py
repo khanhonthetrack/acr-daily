@@ -191,6 +191,41 @@ class Script(unittest.TestCase):
         self.assertIn('something broke', str(e.exception))
 
 
+class FindTheZip(unittest.TestCase):
+    """A tester's friend, 17 Dec 2026: the zip in Downloads, the school not shown: a browser renames it ("... (1).zip"),
+    Windows can have Downloads elsewhere, a download can stop short."""
+
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        for p in (mock.patch.object(school, 'downloads_dirs', return_value=[self.d]),
+                  mock.patch.object(school, '_cache', return_value=os.path.join(self.d, 'no', 'cache.zip')),
+                  mock.patch.dict(school.PACKAGE, size=100)):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def put(self, name, n):
+        with open(os.path.join(self.d, name), 'wb') as f:
+            f.write(b'x' * n)
+        return os.path.join(self.d, name)
+
+    def test_renamed_by_the_browser(self):
+        self.assertIsNone(school.found())
+        p = self.put('SapporoTeineRallySchool-0.9.1-acrdaily (1).zip', 100)
+        self.assertEqual(school.found(), p)
+        self.assertIsNone(school.near_miss())
+
+    def test_cut_short_or_still_coming(self):
+        p = self.put('SapporoTeineRallySchool-0.9.1-acrdaily.zip.crdownload', 40)
+        self.assertIsNone(school.found())
+        self.assertEqual(school.near_miss(), (p, 40))
+        sc = school.School(NS(s={}))
+        sc.state = lambda now=None: 'none'
+        self.assertTrue(sc.unlocked(), 'its row shows, to say why')
+        d = downloads.Downloads(NS(school=sc, root=NS(after=lambda *x: None)))
+        self.assertIn('did not finish', d.status(('school', 'uzu'))['words'])
+
+
+
 class Lessons(unittest.TestCase):
     def test_in_a_lesson_and_out(self):
         ls = school.Lessons()

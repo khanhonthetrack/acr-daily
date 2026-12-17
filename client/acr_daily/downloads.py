@@ -185,6 +185,15 @@ class Downloads:
         if st == 'broken':
             return {'words': _('The game was updated, or files of it are gone: install it again.'), 'button': _('INSTALL'),
                     'remove': True}
+        miss = school.near_miss() if not school.available() else None
+        if miss:
+            # (named like it, but not it: cut short, or another version: the user's friend, 17 Dec 2026)
+            mb, want = miss[1] / 1e6, school.PACKAGE['size'] / 1e6
+            why = (_('%s is only %d MB of %d MB: its download did not finish. Download it again.') % (
+                os.path.basename(miss[0]), mb, want)) if miss[1] < school.PACKAGE['size'] else \
+                (_('%s is not the school version %s this app needs (%s).') % (
+                    os.path.basename(miss[0]), school.PACKAGE['version'], school.PACKAGE['file']))
+            return {'state': 'no', 'words': why}
         if not school.available():
             # (its package isn't public: those who play get its link from its author or the one who asked them, put the
             # zip in their Downloads folder, and it is found there: the user, 17 Dec 2026, "keep it link private")
