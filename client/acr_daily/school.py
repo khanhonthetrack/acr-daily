@@ -10,8 +10,9 @@ and level with ACR Remixer's tables. ACR DAILY makes one list for all the sets i
 
     1. every other set's index is set aside for the install (ASIDE: its .utoc renamed, London's table whole): the script
        finds nobody else's tables and puts in its plain one;
-    2. that one is made again as REGISTRY (a container's id is its name's: community.repack_container, with the package's
-       own retoc) and the script's install record told so: its verify / update / uninstall go on working;
+    2. 0.9.0 put it in under the kit's name (PLAIN): made again as REGISTRY (a container's id is its name's:
+       community.repack_container) and the script's install record told so, its verify / update / uninstall go on
+       working. From 0.9.1 the script names it REGISTRY itself and this step is skipped;
     3. the others come back, whatever happened (put_back: also as the app starts, after a crash half way), and the app
        makes its list again (communityui._lists_update).
 
@@ -45,8 +46,10 @@ LEVEL = 'AcrXsUzuSchool'
 # The package: its author's, as they sent it (17 Dec 2026). No address: it isn't public yet (its NOTICE.md: a few files
 # derived from the game still to come out of it), so it is only taken from the player's own Downloads folder, when it is
 # this very file. With its address here, the app downloads it.
-PACKAGE = {'version': '0.9.0', 'file': 'SapporoTeineRallySchool-0.9.0-acrdaily.zip', 'size': 553142070,
-           'sha256': 'cdef72e0eb0e539600fd57a869ecd3f98ae217e73923cea1607cdffa47792292', 'url': None}
+# 0.9.1 (17 Dec 2026, after our notes): its own stage list name (REGISTRY) and ACR_GAME_DIR set by its script itself;
+# own_registry and script_env stay for a 0.9.0 install being updated and for safety.
+PACKAGE = {'version': '0.9.1', 'file': 'SapporoTeineRallySchool-0.9.1-acrdaily.zip', 'size': 553141970,
+           'sha256': 'f8f879166d47c2363f38010b871819c89e34863ffe36b9f1d3ed0e5f411a00be', 'url': None}
 SCRIPT = 'school-install.ps1'
 RECORD = 'SapporoTeineRallySchool.install.json'      # (in ~mods: what the script put in, with each file's SHA-256)
 PLAIN = 'zz_acrxs_registry_P'                        # (the kit's name for a stage list: London's too)
