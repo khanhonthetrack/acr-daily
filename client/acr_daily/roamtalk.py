@@ -57,7 +57,7 @@ def others(app, now=None):
             p = None
         if not sid or p is None:
             continue
-        out[sid] = {'name': getattr(d, 'name', '') or '?', 'x': p[0], 'z': p[2], 'id': getattr(d, 'id', None)}
+        out[sid] = {'name': getattr(d, 'name', '') or '?', 'x': p[0], 'z': p[2], 'h': p[1], 'id': getattr(d, 'id', None)}
     return out
 
 

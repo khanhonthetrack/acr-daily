@@ -696,6 +696,16 @@ class InGameApp:
         from . import ingamedrive
         ingamedrive.note_setup(setup, watching)
 
+    def _world(self):
+        """The school's FREE ROAM drawn in the world (roamworld.py), or None (nothing there: world.lua takes all away)."""
+        try:
+            from . import roamworld
+            return roamworld.world(self)
+        except Exception as e:
+            from . import waiting
+            waiting.note('roam world: %r' % (e,))
+            return None
+
     def school_start(self):
         """PRACTICE > SCHOOL's START (school.py): the pages put away and the school's own card on the game's PROFILE
         page pressed by the mod (appui.lua cmd "school"), as the player would: its entry picker (the car, the tyres)
@@ -953,6 +963,7 @@ class InGameApp:
                 # (COPILOT: a crew's stage on, the game's own co-driver kept off: main.lua codriver_off)
                 'copilot': 1 if any(getattr(getattr(self.app, n, None), 'mod_on', lambda: False)() for n in ('copilot', 'casual', 'custom_crew')) else 0,
                 'chat': self._chat_on_stage,       # (RANKED's chat over the stage: T opens the mod's box to write)
+                'world': self._world(),            # (the school's FREE ROAM in the world: props and marks, world.lua)
                 'quiz': self._quiz_state(),        # (the interview over the stage: its TYPE opens that box for it)
                 # (an event without driving aids, its run on the start line: the mod switches them off, main.lua)
                 'aidsOff': 1 if self._aids_off() else 0,

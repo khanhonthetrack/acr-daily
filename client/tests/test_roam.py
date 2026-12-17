@@ -101,7 +101,7 @@ class Map(unittest.TestCase):
         self.assertEqual((r.x[0], r.z[0], r.h[0]), (-900.0, 1570.0, 590.0), 'map cm -> telemetry m (x, map y as z)')
         self.assertAlmostEqual(r.length, 29 * 4.0)
         sp = roam.parse_lua_spawns('{ name = "gravel_plaza", label = "G", surface = "Gravel", x = -36256, y = 86846, z = 48395, yaw = 257.0 },')
-        self.assertEqual(sp, {'gravel_plaza': (-362.56, 868.46)})
+        self.assertEqual(sp, {'gravel_plaza': (-362.56, 868.46, 483.95)})
 
     def test_way_words(self):
         self.assertEqual(roam.way_word(0.0, 0, 0, (0, 100)), 'AHEAD')
@@ -277,6 +277,53 @@ class Cat(Base):
         cm.state_at -= catmouse.STALE_S + 1
         cm.tick()
         self.assertIsNone(cm.state)
+
+
+class World(Base):
+    """Drawn in the world (roamworld.py, world.lua, hud.lua's marks) and rated with stars (the user, 17 Dec 2026)."""
+
+    def test_stars_either_way(self):
+        self.assertEqual([roam.stars('trap-tarmac', v) for v in (90, 100, 140, 170)], [0, 1, 2, 3])
+        self.assertEqual([roam.stars('lap-tarmac', v) for v in (200000, 140000, 100000, 80000)], [0, 1, 2, 3], 'times: under')
+        self.assertEqual(roam.stars('climb', None), 0)
+        self.assertEqual(sorted(roam.STARS), sorted(roam.BOARDS))
+        self.assertEqual({roam.icon(b) for b in roam.BOARDS}, {'trap', 'drift', 'climb', 'lap', 'air'})
+
+    def test_props_and_marks(self):
+        from acr_daily import roamworld
+        roads = {'tarmac loop': square(n=400, side=1600.0), 'connector': straight(4000.0)}
+        a = app()
+        r = self.roam(a, roads=roads)
+        r.spawns = {'tarmac_plaza': (100.0, 200.0, 420.0)}
+        objs = roamworld.objs(r)
+        kinds = [o['m'] for o in objs]
+        self.assertEqual(kinds.count('timer'), 4, 'a timing post either side of both traps')
+        self.assertEqual(kinds.count('start'), 4, 'the hill climb and the lap: a start sign either side')
+        self.assertEqual((kinds.count('finish'), kinds.count('prefinish')), (2, 2), 'the hill climb only')
+        self.assertGreater(kinds.count('pole'), 15, 'the drift zone lined with poles')
+        self.assertEqual(kinds.count('cone'), 16 + 4, "CAT AND MOUSE's ring, the drift zone's ends")
+        t = next(o for o in objs if o['m'] == 'timer')
+        self.assertTrue(all(isinstance(t[k], (int, float)) for k in ('x', 'y', 'z', 'yaw')))
+        pair = [o for o in objs if o['m'] == 'start'][:2]
+        self.assertEqual(pair[0]['yaw'], pair[1]['yaw'], 'both signs of a line face the drivers coming (in the game)')
+        ring = [o for o in objs if o['m'] == 'cone'][-16:]
+        self.assertTrue(all(abs(math.hypot(o['x'] / 100 - 100, o['y'] / 100 - 200) - catmouse.CIRCLE_M) < 0.05 for o in ring))
+        self.assertEqual(ring[0]['z'], 42000, 'cm, from the spawn point')
+        r.data['best'] = {'trap-tarmac': 150}
+        ms = roamworld.marks(r)
+        tr = next(m for m in ms if m['text'] == 'TARMAC STRAIGHT')
+        self.assertEqual((tr['sub'], tr['stars']), ('150 km/h', 2))
+        self.assertTrue(tr['img'].endswith('.png') and os.path.isfile(tr['img']), 'its badge drawn')
+        self.assertIn('CAT AND MOUSE', [m['text'] for m in ms])
+        a.last_frame = frame(0, 0, 0, 0)                 # (in the school: the world drawn, watching it too)
+        w = roamworld.world(NS(app=dict_app(a, r)))
+        self.assertEqual(len(w['stars']), 2)
+        self.assertIs(w['objs'], roamworld.world(NS(app=dict_app(a, r)))['objs'], 'the props made once')
+
+
+def dict_app(a, r):
+    a.roam, a.catmouse = r, None
+    return a
 
 
 class Pages(Base):

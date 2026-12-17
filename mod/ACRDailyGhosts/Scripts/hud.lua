@@ -594,12 +594,89 @@ local function put_names(S, t)
     end
 end
 
+-- the school's FREE ROAM over its activities (world.lua hands them over: _G.ACRDAILY_MARKS = {list = {{x, y, z (cm),
+-- text, sub, img (the badge's PNG), colour, stars (0..3, -1 none), far (cm)}}}): a board as the open-world games put up
+-- at theirs: its badge, its name in its colour, its stars and my best, how far; smaller the further, gone past `far`
+local MARK_MAX, MARK_ICON, MARK_STAR = 16, 72, 20
+local function build_marks(r)
+    local S = {}
+    for i = 1, MARK_MAX do
+        local col = K.vbox(r.tree)
+        local pic = K.image(r.tree, MARK_ICON, MARK_ICON)
+        K.add(col, pic.box, {h = 2})
+        local name = text(r.tree, 22, "bold", WHITE, {justify = 1, shadow = true, spacing = 60})
+        K.add(col, name, {h = 2, pad = {0, 2, 0, 0}})
+        local line = K.hbox(r.tree)
+        local stars = {}
+        for k = 1, 3 do
+            local st = K.image(r.tree, MARK_STAR, MARK_STAR)
+            K.add(line, st.box, {v = 2, pad = {k == 1 and 0 or 2, 0, 0, 0}})
+            stars[k] = {pic = st, state = {}}
+        end
+        local sub = text(r.tree, 17, "semi", WHITE, {shadow = true})
+        K.add(line, sub, {v = 2, pad = {8, 0, 0, 0}})
+        K.add(col, line, {h = 2})
+        local dist = text(r.tree, 16, "semi", "D4D4D8", {justify = 1, shadow = true})
+        K.add(col, dist, {h = 2})
+        local slot = r.canvas:AddChildToCanvas(col)
+        slot:SetAutoSize(true)
+        slot:SetAlignment({X = 0.5, Y = 1.0})
+        col:SetRenderTransformPivot({X = 0.5, Y = 1.0})
+        col:SetVisibility(K.COLLAPSED)
+        S[i] = {col = col, pic = pic, pic_state = {}, name = name, stars = stars, line = line, sub = sub, dist = dist,
+                slot = slot}
+    end
+    return S
+end
+
+local function put_marks(S, t)
+    local N = rawget(_G, "ACRDAILY_NAMES")
+    local M = rawget(_G, "ACRDAILY_MARKS")
+    local list = {}
+    if M and N and N.cam and N.t and t - N.t < 0.5 then
+        local cam = N.cam
+        for _, m in ipairs(M.list or {}) do
+            local dd = math.sqrt((m.x - cam.X) ^ 2 + (m.y - cam.Y) ^ 2 + (m.z - cam.Z) ^ 2)
+            if dd <= (m.far or 90000) and dd > 800 then
+                local x, y = project(cam, m.x, m.y, m.z)
+                if x and x > -200 and x < screen.w + 200 and y > -100 and y < screen.h + 200 then
+                    list[#list + 1] = {x = x, y = y, d = dd, m = m}
+                end
+            end
+        end
+        table.sort(list, function(a, b) return a.d < b.d end)
+    end
+    for i, s in ipairs(S) do
+        local e = list[i]
+        K.show(c, "mk.on" .. i, s.col, e ~= nil)
+        if e then
+            local m = e.m
+            K.picture(s.pic, s.pic_state, (m.img ~= "" and m.img) or nil)
+            K.say(c, "mk.t" .. i, s.name, m.text)
+            K.tint(c, "mk.c" .. i, s.name, m.colour)
+            K.say(c, "mk.s" .. i, s.sub, m.sub or "")
+            local n = tonumber(m.stars) or -1
+            for k = 1, 3 do
+                local st = s.stars[k]
+                K.show(c, "mk.st" .. i .. "." .. k, st.pic.box, n >= 0)
+                if n >= 0 then K.picture(st.pic, st.state, (k <= n) and M.star_on or M.star_off) end
+            end
+            K.say(c, "mk.d" .. i, s.dist, string.format("%d m", math.floor(e.d / 100 + 0.5)))
+            -- (smaller the further: full size within 60 m, half at 600 m and beyond)
+            local k = math.max(0.5, math.min(1.0, 1.0 - (e.d - 6000) / 108000))
+            K.set(c, "mk.k" .. i, math.floor(k * 20) / 20, function(v) s.col:SetRenderScale({X = v, Y = v}) end)
+            s.slot:SetPosition({X = e.x, Y = e.y})
+        end
+    end
+end
+
 local function build()
     local r = K.root(50)
     if not r then return nil end
     r.col = build_column(r)
     r.gate = build_gate(r)
     r.names = build_names(r)
+    r.marks = build_marks(r)
     for _, x in ipairs({r.col.col, r.col.strip, r.col.note, r.col.board, r.col.card, r.gate.box}) do
         x:SetVisibility(K.COLLAPSED)
     end
@@ -1212,6 +1289,7 @@ function tick(t)
     put_column(ui.col, data.acr, data.note, data.board, data.card, hud, clock, t, dt)
     put_gate(ui.gate, data.gate, clock, t, dt)
     put_names(ui.names, t)
+    if ui.marks then put_marks(ui.marks, t) end
 end
 
 M._game_page = game_page                                -- (tests: test_mod_searches.lua)

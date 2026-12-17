@@ -42,6 +42,7 @@ class CatMouse:
         self.mice = {}                    # Steam id -> rounds as the mouse (the host's, to take turns)
         self._said = -1e9
         self._played = None
+        self.positions_cache = {}         # (where everyone was at the last tick: roamworld's mark over the mouse)
 
     def me(self):
         return str(self.app.s.get('steamId') or '')
@@ -57,10 +58,11 @@ class CatMouse:
     def positions(self, now):
         """{Steam id: (x, z, name)}: me (telemetry) and the others in the room (the relay)."""
         from . import roamtalk
-        out = {sid: (d['x'], d['z'], d['name']) for sid, d in roamtalk.others(self.app, now).items()}
+        out = {sid: (d['x'], d['z'], d['name'], d.get('h', 0.0)) for sid, d in roamtalk.others(self.app, now).items()}
         me = roamtalk.my_pos(self.app)
         if me is not None and self.me():
-            out[self.me()] = (me[0], me[1], self.app.s.get('name') or _('You'))
+            f = getattr(self.app, 'last_frame', None)
+            out[self.me()] = (me[0], me[1], self.app.s.get('name') or _('You'), getattr(f, 'y', 0.0) or 0.0)
         return out
 
     # ---- every tick (ingameapp.step)
@@ -70,7 +72,7 @@ class CatMouse:
         if roam is None or not roam.on:
             self.host, self.gather_since = False, None
             return
-        pos = self.positions(now)
+        pos = self.positions_cache = self.positions(now)
         c = self.centre()
         circle = sorted(sid for sid, p in pos.items() if in_circle(p, c))
         st = self.state

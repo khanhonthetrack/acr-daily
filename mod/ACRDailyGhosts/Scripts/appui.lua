@@ -29,6 +29,12 @@ if not ok_drive or type(drive) ~= "table" then
     print("[ACRDailyApp] no drive.lua: " .. tostring(drive) .. "\n")
     drive = nil
 end
+-- the school's FREE ROAM drawn in the world (world.lua: the game's rally props, marks for hud.lua)
+local ok_world, world_mod = pcall(function() return HERE and dofile(HERE .. "world.lua") or require("world") end)
+if not ok_world or type(world_mod) ~= "table" then
+    print("[ACRDailyApp] no world.lua: " .. tostring(world_mod) .. "\n")
+    world_mod = nil
+end
 
 local M = {}
 local TAG = "[ACRDailyApp] "
@@ -1598,6 +1604,13 @@ function M.tick(t)
     if drive then drive.tick(t) end
     -- WATCH's broadcast over the stage: each new state from the app (not over the pages, not in the game's menus)
     local on_stage = world_name and not world_name:find("MainMenu", 1, true)
+    -- the school's FREE ROAM in the world: the game's own props on its roads, the marks over them (world.lua; on a stage
+    -- only, each new state from the app)
+    if world_mod and (state.rev ~= menu.world_rev or not on_stage) then
+        menu.world_rev = state.rev
+        local okw, ew = pcall(world_mod.tick, on_stage and state.data.world or nil, world_name)
+        if not okw then print("[ACRDailyApp] world: " .. tostring(ew) .. "\n") end
+    end
     if on_stage and frame % 15 == 0 then                 -- (not over the game's PAUSE menu: looked at 4 times a second)
         local ok, p = pcall(function()
             return StaticFindObject("/Script/Engine.Default__GameplayStatics"):IsGamePaused(UEHelpers.GetWorld())

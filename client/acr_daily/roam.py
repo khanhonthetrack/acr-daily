@@ -64,6 +64,31 @@ PLAZAS = (('tarmac_plaza', _('TARMAC PLAZA')), ('gravel_plaza', _('GRAVEL PLAZA'
 BOARDS = {**{t['id']: ('kmh', t['name']) for t in TRAPS}, **{d['id']: ('pts', d['name']) for d in DRIFTS},
           **{r['id']: ('ms', r['name']) for r in RUNS}, AIR['id']: ('ms_hi', AIR['name'])}
 
+# each board's stars, as the open-world games rate their stunts (1 to 3): the values for 1, 2 and 3 stars (times: under)
+STARS = {
+    'trap-connector': (100, 130, 160), 'trap-tarmac': (100, 130, 160), 'trap-gravel': (90, 120, 150),
+    'trap-snow': (80, 105, 130),
+    'drift-tarmac': (800, 1800, 3000), 'drift-gravel': (800, 1800, 3000), 'drift-snow': (800, 1800, 3000),
+    'climb': (225000, 180000, 150000),
+    'lap-tarmac': (148000, 111000, 89000), 'lap-gravel': (192000, 147000, 118000), 'lap-snow': (144000, 111000, 90000),
+    'airtime': (800, 1500, 2500),
+}
+ICON = {'trap': 'trap', 'drift': 'drift', 'climb': 'climb', 'lap': 'lap', 'airtime': 'air'}
+
+
+def stars(board, value):
+    """0 to 3: how many of the board's star values this one reaches."""
+    if value is None or board not in STARS:
+        return 0
+    lower = BOARDS[board][0] == 'ms'
+    return sum(1 for s in STARS[board] if (value <= s if lower else value >= s))
+
+
+def icon(board):
+    """The kind of picture of a board (roamart.py): 'trap', 'drift', 'climb', 'lap', 'air'."""
+    return ICON.get(board.split('-')[0], 'task')
+
+
 # the daily tasks: (kind, what it needs, its words); three a day, picked by the day
 DAILY_POOL = (
     ('speed', 130, _('Reach %d km/h')), ('speed', 150, _('Reach %d km/h')), ('speed', 165, _('Reach %d km/h')),
@@ -135,6 +160,13 @@ class Road:
         tx, tz = (self.x[j] - self.x[i]) / seg, (self.z[j] - self.z[i]) / seg
         return self.x[i] + tx * seg * f, self.z[i] + tz * seg * f, tx, tz
 
+    def height(self, s):
+        """The road's height s metres along (m)."""
+        i, s = self._idx(s)
+        j = min(i + 1, len(self.h) - 1)
+        seg = max(1e-6, self.cum[j] - self.cum[i]) if j != i else 1.0
+        return self.h[i] + (self.h[j] - self.h[i]) * min(1.0, max(0.0, (s - self.cum[i]) / seg))
+
     def nearest(self, x, z, hint=None, span=40):
         """(s, how far off the road in m) for the point x, z: searched around the hint (a point index) when given."""
         n = len(self.x)
@@ -160,10 +192,10 @@ def parse_lua_roads(text):
 
 
 def parse_lua_spawns(text):
-    """school_spawns.lua -> {name: (x, z)} in metres."""
+    """school_spawns.lua -> {name: (x, z, height)} in metres."""
     out = {}
-    for m in re.finditer(r'name = "([^"]+)".*?x = (-?[\d.]+), y = (-?[\d.]+)', text):
-        out[m.group(1)] = (float(m.group(2)) / 100.0, float(m.group(3)) / 100.0)
+    for m in re.finditer(r'name = "([^"]+)".*?x = (-?[\d.]+), y = (-?[\d.]+), z = (-?[\d.]+)', text):
+        out[m.group(1)] = (float(m.group(2)) / 100.0, float(m.group(3)) / 100.0, float(m.group(4)) / 100.0)
     return out
 
 
@@ -461,9 +493,9 @@ class Roam:
                             'off_since': None, 'still_since': None}
 
     # ---- results
-    def _say(self, words, sub, good, now):
+    def _say(self, words, sub, good, now, board=None, n_stars=None):
         """A result to show: after the one on screen (a lap and the daily task it did, in the same frame: both seen)."""
-        e = {'words': words, 'sub': sub, 'good': good, 'at': now}
+        e = {'words': words, 'sub': sub, 'good': good, 'at': now, 'board': board, 'stars': n_stars}
         cur = self.event
         if cur is not None and now - cur['at'] < 1.5:
             self.queue.append(e)
@@ -478,7 +510,7 @@ class Roam:
             self.data.setdefault('best', {})[board] = value
         sub = fmt(kind, value) + ('  ·  ' + _('NEW BEST') if new and best is not None else
                                   '  ·  ' + _('BEST %s') % fmt(kind, best) if best is not None else '')
-        self._say(name, sub, new, now)
+        self._say(name, sub, new, now, board=board, n_stars=stars(board, value))
         self._save()
         if new:
             self._send(board, value)
@@ -550,13 +582,13 @@ class Roam:
         return e if e is not None and now - e['at'] < EVENT_S else None
 
     def nearest_start(self, x, z):
-        """The nearest activity start within 400 m: (name, metres, the way to it in the car's terms) or None."""
+        """The nearest activity start within 400 m: (name, metres, (x, z), its board id) or None."""
         best = None
         for d in [dict(t, g=t['gate']) for t in self.traps] + [dict(d, g=d['a']) for d in self.drifts] + \
                  [dict(r, g=r['a']) for r in self.runs]:
             m = math.hypot(d['g'].x - x, d['g'].z - z)
             if m < 400 and (best is None or m < best[1]):
-                best = (d['name'], m, (d['g'].x, d['g'].z))
+                best = (d['name'], m, (d['g'].x, d['g'].z), d['id'])
         return best
 
 

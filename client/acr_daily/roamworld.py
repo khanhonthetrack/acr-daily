@@ -1,0 +1,149 @@
+"""FREE ROAM drawn in the world (the user, 17 Dec 2026: "continue on drawing the world, use unreal engine stuff", "put
+images as well ... look at forza horizon"): what the game mod puts on the school's roads (world.lua) and floats over
+them (hud.lua's marks), from roam.py's activities.
+
+The props (the game's own rally props, no collision: world.lua MESH): at a SPEED TRAP its timing posts either side
+(the open-world games' cameras on posts); a DRIFT ZONE lined either side with red and white poles every POLE_EVERY m
+(Forza Horizon lines its drift zones with flags), cones at its two ends; a TIMED run's START signs, the HILL CLIMB's
+flying-finish signs and the one before them; CAT AND MOUSE's circle ringed with cones.
+The marks: over each activity, at its start, its badge (roamart.py), its name, my best and its stars, and how far
+(hud.lua works out the distance from the game's camera); shown from FAR_M; the mouse marked for the cats.
+
+All in the game's units: centimetres, x = the telemetry's x, y = its z (the map's y), z up; yaw in degrees.
+"""
+import math
+import os
+
+from . import catmouse, roamart
+from .roam import BOARDS, fmt, icon, stars
+
+EDGE_M = 7.5                  # a sign or post this far either side of the road's middle
+POLE_EVERY = 25.0
+FAR_M = 900.0
+MARK_UP_M = 6.0
+COLOURS = {'trap': 'FF8A00', 'drift': '2E9BFF', 'climb': '30D158', 'lap': '30D158', 'air': 'BF5AF2', 'catmouse': 'FFD60A'}
+VERSION = 1
+
+
+def _yaw(tx, tz):
+    return round(math.degrees(math.atan2(tz, tx)), 1)
+
+
+def _pair(road, s, m, edge=EDGE_M, turn=90.0, **o):
+    """Two props of mesh m either side of the road s metres along, both facing the drivers coming along it: the game's
+    rally signs and its timing post face the way their yaw + 90 points away from (seen in the game, 17 Dec 2026, with
+    ACR_DAILY_WORLD_PROBE: a sign at the driver's yaw + 90 showed its face, one at the driver's yaw its edge)."""
+    x, z, tx, tz = road.at(s)
+    h = road.height(s)
+    nx, nz = -tz, tx
+    out = []
+    for side in (-1, 1):
+        out.append(dict({'m': m, 'x': round((x + nx * edge * side) * 100), 'y': round((z + nz * edge * side) * 100),
+                         'z': round(h * 100), 'yaw': round(_yaw(tx, tz) + turn, 1)}, **o))
+    return out
+
+
+def objs(roam):
+    """Every prop of the school's activities (made once per map: the same list every time)."""
+    out = []
+    for t in roam.traps:
+        out += _pair(roam.roads[t['road']], t['at'], 'timer')
+    for d in roam.drifts:
+        road = roam.roads[d['road']]
+        out += _pair(road, d['from'], 'cone', edge=6.0) + _pair(road, d['to'], 'cone', edge=6.0)
+        s = d['from'] + POLE_EVERY
+        while s < d['to'] - 5:
+            out += _pair(road, s, 'pole', edge=6.5)
+            s += POLE_EVERY
+    for r in roam.runs:
+        road = roam.roads[r['road']]
+        out += _pair(road, r['a'].s, 'start')
+        if not r.get('lap'):
+            out += _pair(road, r['b'].s, 'finish') + _pair(road, r['b'].s - 100, 'prefinish')
+    c = (roam.spawns or {}).get(catmouse.PLAZA)
+    if c:
+        for i in range(16):
+            a = 2 * math.pi * i / 16
+            out.append({'m': 'cone', 'x': round((c[0] + catmouse.CIRCLE_M * math.cos(a)) * 100),
+                        'y': round((c[1] + catmouse.CIRCLE_M * math.sin(a)) * 100), 'z': round(c[2] * 100) if len(c) > 2 else 0,
+                        'yaw': 0.0})
+    return out
+
+
+def _mark(x, z, h, text, kind, sub='', n_stars=-1, far=FAR_M):
+    return {'x': round(x * 100), 'y': round(z * 100), 'z': round((h + MARK_UP_M) * 100), 'text': text, 'sub': sub,
+            'img': roamart.path(kind) or '', 'colour': COLOURS.get(kind, 'FFFFFF'), 'stars': n_stars, 'far': far * 100}
+
+
+def marks(roam, cm=None, me=None):
+    """The boards over the activities, with my bests and stars; the mouse for the cats (cm: catmouse's, me: my id)."""
+    out = []
+
+    def board(bid, road, s, name):
+        x, z, _tx, _tz = road.at(s)
+        best = roam.best(bid)
+        kind = BOARDS[bid][0]
+        out.append(_mark(x, z, road.height(s), name, icon(bid), fmt(kind, best) if best is not None else '',
+                         stars(bid, best) if best is not None else 0))
+    for t in roam.traps:
+        board(t['id'], roam.roads[t['road']], t['at'], t['name'])
+    for d in roam.drifts:
+        board(d['id'], roam.roads[d['road']], d['from'], d['name'])
+    for r in roam.runs:
+        road = roam.roads[r['road']]
+        board(r['id'], road, r['a'].s, r['name'])
+        if not r.get('lap'):
+            x, z, _tx, _tz = road.at(r['b'].s)
+            out.append(_mark(x, z, road.height(r['b'].s), 'FINISH', 'climb', far=400))
+    c = (roam.spawns or {}).get(catmouse.PLAZA)
+    if c:
+        out.append(_mark(c[0], c[1], c[2] if len(c) > 2 else 0, 'CAT AND MOUSE', 'catmouse', far=1200))
+    st = getattr(cm, 'state', None) if cm is not None else None
+    if st and st.get('ph') == 'run' and me in (st.get('cats') or ()):     # (the cats see where the mouse is)
+        p = cm.positions_cache.get(st.get('mouse')) if hasattr(cm, 'positions_cache') else None
+        if p:
+            m = _mark(p[0], p[1], p[3] if len(p) > 3 else 0, 'MOUSE', 'catmouse', far=3000)
+            m['colour'], m['z'] = 'FF2D3A', m['z'] - round((MARK_UP_M - 2.5) * 100)
+            out.append(m)
+    return out
+
+
+def probe(roam, ahead=22.0, gap=5.0):
+    """(ACR_DAILY_WORLD_PROBE, for working on it) every prop in a row across the view of a car on the TARMAC PLAZA's
+    spawn (its yaw 257), twice: turned as the car (back row), turned a quarter more (front row): which way each faces."""
+    c = (roam.spawns or {}).get('tarmac_plaza')
+    if not c:
+        return []
+    yaw = 257.0 - 270.0                     # (the school's spawn yaw is the game's + 270: the car faces -13 there)
+    fx, fy = math.cos(math.radians(yaw)), math.sin(math.radians(yaw))
+    rx, ry = -fy, fx
+    out = []
+    kinds = ('start', 'finish', 'prefinish', 'timer', 'pole', 'cone', 'banner')
+    for i, m in enumerate(kinds):
+        off = (i - (len(kinds) - 1) / 2) * gap
+        for row_, turn in ((0, 0.0), (1, 90.0)):
+            d = ahead - row_ * 8.0
+            out.append({'m': m, 'x': round((c[0] + fx * d + rx * off) * 100), 'y': round((c[1] + fy * d + ry * off) * 100),
+                        'z': round(c[2] * 100), 'yaw': yaw + turn})
+    return out
+
+
+def world(ig):
+    """The mod's data.world while driving freely in the school (world.lua), or None (all taken away)."""
+    a = ig.app
+    roam = getattr(a, 'roam', None)
+    from . import school
+    # (in the school, driving freely or in a lesson or WATCHing it with FREE CAM: its activities are there to see)
+    if roam is None or not roam.roads or not school.on_stage(a):
+        return None
+    key = 'school-%d-%d' % (VERSION, len(roam.roads))
+    cache = roam.__dict__.setdefault('_world_objs', {})
+    if key not in cache:
+        cache.clear()
+        cache[key] = objs(roam)
+    if os.environ.get('ACR_DAILY_WORLD_PROBE') and 'probe' not in cache:
+        cache['probe'] = probe(roam)
+    cm = getattr(a, 'catmouse', None)
+    return {'key': key + ('-probe' + os.environ.get('ACR_DAILY_WORLD_PROBE', '') if 'probe' in cache else ''), 'objs': cache[key] + cache['probe'] if 'probe' in cache else cache[key],
+            'marks': marks(roam, cm, str(a.s.get('steamId') or '')),
+            'stars': [roamart.path('star') or '', roamart.path('star_off') or '']}
