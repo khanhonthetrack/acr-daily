@@ -37,6 +37,14 @@ THUMB = (112, 63)
 LICENCE_GB = 18                 # a licence's fifteen stages (remix.STAGE_GB)
 
 
+def _school_open(app):
+    """The school's row for this player: they have it or its zip (school.School.unlocked); COMING SOON to the others."""
+    from . import school
+    try:
+        return school.of(app).unlocked()
+    except Exception:
+        return False
+
 class Downloads:
     """The line, and where each thing stands. A key: (kind, id), kind 'comm' | 'item' | 'livery' | 'lic'."""
 
@@ -159,6 +167,7 @@ class Downloads:
         if st == 'installed':
             return {'state': 'ready', 'words': _('Installed'), 'remove': True}
         return {'state': 'none' if st in LV_BUTTON else 'no', 'words': _(SHORT.get(st, st)), 'button': LV_BUTTON.get(st)}
+
 
     def _school(self, _ident):
         """SAPPORO TEINE RALLY SCHOOL (school.py): its package checked, unpacked and its script run, all on this PC."""
@@ -654,8 +663,8 @@ class DownloadsPage:
                     or commentator.packs.state(c)['state'] == 'shipped'], 0
         if self.tab in ('tracks', 'cars'):
             ks = [('item', str(x['id'])) for x in a._items(self.tab)]
-            if self.tab == 'tracks':                         # (the school first: its own mode, school.py; always,
-                ks.insert(0, ('school', 'uzu'))              # saying how to get it when its zip isn't here)
+            if self.tab == 'tracks' and _school_open(a):  # (the school first: its own mode, school.py; only for
+                ks.insert(0, ('school', 'uzu'))              # those who have it or its zip: COMING SOON to the others)
             return ks, 0
         if self.tab == 'lic':
             return [('lic', x['id']) for x in (a.licences.data or {}).get('licences') or []], 0

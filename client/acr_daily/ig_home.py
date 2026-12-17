@@ -79,8 +79,13 @@ def spec(ig, key):
         except Exception:
             held = None
         info = [(_('Your licence: %s') % str(held.get('name') or '').upper(), 'info')] if isinstance(held, dict) else []
-        return {'title': _('PRACTICE'), 'photo': 'career-licence', 'badge': None,
-                'lines': [(_('Licences · Sapporo Teine Rally School'), 'sub')] + info}
+        from . import ig_practice, school
+        try:
+            sc = school.of(a)
+        except Exception:
+            sc = None
+        sub = _('Licences · Sapporo Teine Rally School') if ig_practice.soon_open(sc) else _('Licences · School coming soon')
+        return {'title': _('PRACTICE'), 'photo': 'career-licence', 'badge': None, 'lines': [(sub, 'sub')] + info}
     if key == 'copilot':                         # CODRIVER (ig_copilot.py: EVENTS' third sub-tab; a driver and his co-driver)
         # (no stage named: CODRIVER's is a "?" until driven)
         return {'title': _('CODRIVER'), 'photo': 'codriver', 'badge': None,

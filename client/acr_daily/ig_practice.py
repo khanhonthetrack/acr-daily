@@ -73,21 +73,35 @@ def menu(ig):
     st = sc.state() if sc is not None else 'none'
     school_state = {'ready': _('IN THE GAME: CLICK TO DRIVE'), 'update': _('UPDATE READY: CLICK TO DRIVE'), 'broken': _('INSTALL AGAIN')}.get(
         st, _('NOT INSTALLED'))
-    sch = _face('school-uzu', _('PRACTICE'), _('SCHOOL'),
-                [_('SAPPORO TEINE RALLY SCHOOL by %s: lessons with cones and an instructor, and free driving with '
-                   'everyone in it.') % school_mod.AUTHOR, school_state],
-                _('NEW') if st in ('ready', 'update') else school_state, WHITE if st == 'ready' else 'FFD60A', w)
+    # (COMING SOON unless this player has it: in the game, or its zip from the private link on this PC; the user, 17
+    # Dec 2026: "just write COMING SOON. But if someone actually has the zip from google drive they can click it")
+    open_ = soon_open(sc)
+    if open_:
+        sch = _face('school-uzu', _('PRACTICE'), _('SCHOOL'),
+                    [_('SAPPORO TEINE RALLY SCHOOL by %s: lessons with cones and an instructor, and free driving with '
+                       'everyone in it.') % school_mod.AUTHOR, school_state],
+                    _('NEW') if st in ('ready', 'update') else school_state, WHITE if st == 'ready' else 'FFD60A', w)
+    else:
+        sch = _face('school-uzu', _('PRACTICE'), _('SCHOOL'), [_('Coming soon')], _('COMING SOON'), 'A1A1AA', w)
     # (the user, 17 Dec 2026: "why we need another page in acr daily to open the school instead of directly going
     # there": the tile starts the school when it can; WATCH and the boards are the small buttons under it)
     tiles = row(btn(tab_id(TAB, 'sub', 'licences'), c=lic, bg=BG, hov=ACC, p=[3, 3, 3, 3], fill=1),
                 sp(24),
-                btn(tab_id(TAB, 'go', 'school'), c=sch, bg=BG, hov=ACC, p=[3, 3, 3, 3], fill=1), va='t')
+                btn(tab_id(TAB, 'go' if open_ else 'soon', 'school'), c=sch, bg=BG, hov=ACC, p=[3, 3, 3, 3], fill=1), va='t')
     if st not in ('ready', 'update'):
         return tiles
     small = dict(bg=BLACK, hov=ACC, fg=WHITE, hfg=WHITE, sz=16, f='bold', sp=60, p=[18, 7, 18, 7], ol=LINE2)
     under = row(sp(w + 30), btn(tab_id(TAB, 'tv'), _('WATCH  ›'), **small), sp(12),
                 btn(tab_id(TAB, 'sub', 'school'), _('BOARDS AND INFO  ›'), **small), sp(fill=1), va='c', pad=[0, 12, 0, 0])
     return col(tiles, under)
+
+
+def soon_open(sc):
+    """The SCHOOL for this player (school.School.unlocked), else COMING SOON."""
+    try:
+        return bool(sc is not None and sc.unlocked())
+    except Exception:
+        return False
 
 
 # ---------------------------------------------------------------------- the SCHOOL
@@ -300,6 +314,10 @@ def watch_school(ig):
 def click(ig, action, arg):
     m = _mem(ig)
     sc = _school(ig)
+    to_school = action in ('go', 'tv', 'start', 'get') or (action == 'sub' and arg == 'school')
+    if action == 'soon' or (to_school and not soon_open(sc)):
+        ig.say(_('SCHOOL'), [_('Coming soon.')])
+        return
     if action == 'go':
         # the SCHOOL tile: straight into the school when it can (in the game, the game in its menus); else its page,
         # which says what is missing (installing, the game not up)

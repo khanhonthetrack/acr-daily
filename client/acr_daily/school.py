@@ -554,6 +554,7 @@ class School:
         self.who, self.who_at = None, -1e9                    # [{name, car}] or None (not known: an older relay)
         self._asking = False
         self._st = (None, -1e9)
+        self._have = (False, -1e9)
 
     def game(self):
         g = getattr(self.app, '_community_game', None)
@@ -574,6 +575,17 @@ class School:
 
     def ready(self):
         return self.state() in ('ready', 'update')
+
+    def unlocked(self, now=None):
+        """Shown to this player at all: in the game (or was), being installed, or its zip on this PC. Else COMING SOON
+        (the user, 17 Dec 2026: "just write COMING SOON. But if someone actually has the zip from google drive they can
+        click it"). The zip looked for every 5 s at most."""
+        if self.busy or self.error or self.state(now) != 'none':
+            return True
+        now = time.monotonic() if now is None else now
+        if now - self._have[1] > 5.0:
+            self._have = (available(), now)
+        return self._have[0]
 
     def _do(self, words, fn):
         if self.busy:

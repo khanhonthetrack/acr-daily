@@ -269,10 +269,11 @@ class Rooms(unittest.TestCase):
 
 
 class Ig:
-    def __init__(self, state='none', busy=None, up=True, on_stage=False):
+    def __init__(self, state='none', busy=None, up=True, on_stage=False, zip_here=False):
         self.m, self.said, self.notes, self.clicked, self.dl, self.started = {}, None, [], [], [], 0
         self.sc = NS(state=lambda: state, busy=busy, frac=0.4, error=None, who=[{'name': 'Ann', 'car': 'Polo'}],
-                     ready=lambda: state in ('ready', 'update'), refresh_who=lambda: None)
+                     ready=lambda: state in ('ready', 'update'), refresh_who=lambda: None,
+                     unlocked=lambda: bool(busy or state != 'none' or zip_here))
         self.app = NS(s={'school': {}}, licences=None, school=self.sc, watch=watch.Watch(NS(s={})), save_settings=lambda: None)
         self._up, self._stage = up, on_stage
 
@@ -314,7 +315,7 @@ class Practice(unittest.TestCase):
         self.addCleanup(p2.stop)
 
     def test_two_tiles(self):
-        ig = Ig()
+        ig = Ig(zip_here=True)
         node = ig_practice.page(ig)
         self.assertEqual(ingamekit.check(node), [])
         words = str(node)
@@ -337,10 +338,28 @@ class Practice(unittest.TestCase):
         self.assertIn('practice.sub:school', words, 'its boards and info: the page, from a small button')
         ig_practice.click(ig, 'go', 'school')
         self.assertEqual((ig.started, ig.mem('practice').get('sub')), (1, None))
-        for why in (Ig('none'), Ig('ready', up=False), Ig('ready', on_stage=True)):
+        for why in (Ig('none', zip_here=True), Ig('ready', up=False), Ig('ready', on_stage=True)):
             ig_practice.click(why, 'go', 'school')
             self.assertEqual((why.started, why.mem('practice')['sub']), (0, 'school'), 'its page says what is missing')
-        self.assertNotIn('practice.tv', str(ig_practice.page(Ig('none'))))
+        self.assertNotIn('practice.tv', str(ig_practice.page(Ig('none', zip_here=True))))
+
+    def test_coming_soon_without_its_zip(self):
+        """The user, 17 Dec 2026: "just write COMING SOON. But if someone actually has the zip from google drive they
+        can click it"."""
+        ig = Ig('none')
+        words = str(ig_practice.page(ig))
+        self.assertIn('COMING SOON', words)
+        self.assertIn('practice.soon:school', words)
+        self.assertNotIn('Uzu Rally Lab', words)
+        for action, arg in (('soon', 'school'), ('go', 'school'), ('sub', 'school'), ('tv', None)):
+            ig_practice.click(ig, action, arg)
+        self.assertEqual((ig.started, ig.mem('practice').get('sub'), ig.said[1]), (0, None, ['Coming soon.']))
+        ig_practice.click(ig, 'sub', 'licences')
+        self.assertEqual(ig.clicked, ['tab:career'], 'LICENCES as before')
+        here = Ig('none', zip_here=True)
+        self.assertIn('practice.go:school', str(ig_practice.page(here)), 'the zip on this PC: the tile opens')
+        ig_practice.click(here, 'go', 'school')
+        self.assertEqual(here.mem('practice')['sub'], 'school', 'its page: GET IT IN THE APP')
 
     def test_the_school_page_in_each_state(self):
         for state, busy, button in (('none', None, 'practice.get'), ('broken', None, 'practice.get'),
@@ -370,7 +389,7 @@ class Practice(unittest.TestCase):
         ig = Ig('ready', on_stage=True)
         ig_practice.click(ig, 'start', None)
         self.assertEqual(ig.started, 0, 'on a stage: back to the main menu first')
-        ig = Ig('none')
+        ig = Ig('none', zip_here=True)
         ig_practice.click(ig, 'start', None)
         self.assertEqual(ig.started, 0)
         ig_practice.click(ig, 'get', None)
