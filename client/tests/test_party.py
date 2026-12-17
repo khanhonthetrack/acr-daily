@@ -388,19 +388,45 @@ class Official(Case):
 
 
 class Pages(Case):
+    def test_the_tiles_say_where_in_what_and_what_it_costs(self):
+        ch = {'track': 'Wales Hafren South', 'stageName': 'Hafren South', 'rally': 'Wales', 'stageId': 'WelesS4HafrenSouthFullForward', 'car': 'Lancia Stratos HF'}
+        self.a.dailies = {1: {'ch': ch}, 2: {'ch': dict(ch, car='Subaru Impreza S3', wager={'stake': 100})}}
+        self.a.tt.update({1: {'ch': dict(ch, rally='Greece')}, 2: {'ch': dict(ch, fee=50)}})
+        self.a.credits = {'enabled': True}
+        self.p.party = dict(official(), mode=None, official=None)
+        page = self.page()
+        for w in ('Lancia Stratos HF', 'Subaru Impreza S3', 'STAKE 100', 'ENTRY 50', 'FREE', 'ue:stage:WelesS4HafrenSouthFullForward', 'TIME TRIAL 2', 'CODRIVER DAILY'):
+            self.assertIn(w, page)
+        self.p.party = official('ss2')
+        page = self.page()
+        for w in ('DAILY SS2', 'STAKE 100', 'Subaru Impreza S3'):
+            self.assertIn(w, page)
+        self.a.credits = {'enabled': False}
+        self.assertNotIn('STAKE', self.page())
+
     def test_every_state_draws_and_its_buttons(self):
         self.assertIn('party.new', self.page())
         self.a.api.party_new.return_value = {'party': dict(official(), mode=None, official=None)}
         ig_party.click(self.ig, 'new', None)
         page = self.page()
-        for w in ('party.rally', 'party.official:ss1', 'party.ok:30', 'qr2-', 'ABCD2345', 'GUEST', 'HOST'):
+        for w in ('party.setup', 'PARTY RALLY', 'OFFICIAL MODES', 'party.official:ss1', 'DAILY SS1', 'party.ok:30', 'qr2-', 'ABCD2345', 'GUEST', 'HOST'):
             self.assertIn(w, page)
+        for w in ('party.rally', 'party.official:tt1'):      # (the rally's settings on their own page; no time trial here yet: no tile)
+            self.assertNotIn(w, page)
         self.assertEqual(self.p.url(), 'https://acrdaily.com/p/ABCD2345')
         self.a.api.party_act.return_value = {'party': self.p.party}
         ig_party.text(self.ig, 'guest', ' Gran ')
         ig_party.click(self.ig, 'add', None)
         self.a.api.party_act.assert_called_with('ABCD2345', 'guest', {'name': 'Gran'})
         self.assertEqual(self.ig.mem('party')['guest'], '')
+        ig_party.click(self.ig, 'setup', None)
+        page = self.page()
+        for w in ('party.rally', 'party.n:12', 'party.damage:fresh', 'party.owncar', 'party.back'):
+            self.assertIn(w, page)
+        self.assertNotIn('party.official:ss1', page)
+        ig_party.click(self.ig, 'back', None)
+        self.assertIn('party.official:ss1', self.page())
+        ig_party.click(self.ig, 'setup', None)
         ig_party.click(self.ig, 'n', '8')
         ig_party.click(self.ig, 'onecar', None)
         ig_party.click(self.ig, 'pick', 'p0')
@@ -410,6 +436,13 @@ class Pages(Case):
         self.a.api.party_act.side_effect = api_mod.ApiError('this party is full', 409)
         ig_party.click(self.ig, 'official', 'ss1')
         self.assertIn('this party is full', self.page())
+        self.p.party = official('ss2')
+        self.assertIn('DAILY SS2', self.page())
+        ig_party.click(self.ig, 'again', None)
+        self.p.party = official('ss2')                   # (the next answer of the server's: it still has the old one)
+        self.assertIn('party.official:tt1' if 1 in self.a.tt else 'party.official:ss1', self.page())
+        ig_party.click(self.ig, 'official', 'ss2')
+        self.assertNotIn('party.official:ss1', self.page())
         self.p.party = rally(over=True, queue=[])
         self.p.party.pop('turn')
         self.assertIn('ME WINS', self.page())
