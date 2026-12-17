@@ -169,6 +169,51 @@ def _c():
     return app
 
 
+# ---------------------------------------------------------------------- an item's button (the download manager's: downloads.py)
+def action(a, it, st):
+    """The card's button: (label, fn, primary, game_closed: it changes the game's files), ('window', label) for a file to
+    pick in the window, or None."""
+    man = (a._community_man or {}).get(it['id'])
+    busy = (a._community_busy or {}).get(it['id'])
+    how = it.get('install')
+    mine = a._export_mine(it) if how == 'export' else None
+    if (getattr(a, '_community_cancel', None) or {}).get(it['id']):
+        return _('CANCEL'), lambda: a.community_cancel(it), False, False
+    pending = (getattr(a, '_community_pending', None) or {}).get(it['id'])
+    go = '  ›'
+    if pending and not busy:
+        return (_('CLOSE GAME & INSTALL') + go, lambda: a.community_install(it, man), True, False)
+    buttons = {'manager': MANAGER_BUTTON, 'link': LINK_BUTTON, 'export': EXPORT_BUTTON}.get(how, BUTTON)
+    if not (st in buttons and not busy) and mine is None:
+        return None
+    if how == 'manager':
+        if st == 'off':
+            return MANAGER_BUTTON[st] + go, lambda: a.community_show(it), True, True
+        need_closed = bool(community.manager_exe(man)) or st not in ('install', 'update')
+        return (MANAGER_BUTTON[st] + ('' if st == 'installed' else go), lambda: a.community_manager(it, man),
+                st != 'installed', need_closed)
+    if how == 'export':
+        if mine is not None:
+            return _('CANCEL'), lambda: a.community_export_cancel(it), False, False
+        if st == 'installed':
+            return EXPORT_BUTTON[st], lambda: a.community_export_remove(it), False, True
+        if st in ('notool', 'nowrcg'):
+            return 'window', EXPORT_BUTTON[st]
+        if st == 'off':
+            return EXPORT_BUTTON[st] + go, lambda: a.community_show(it), True, True
+        if st == 'stale':
+            return EXPORT_BUTTON[st] + go, lambda: a.community_export_rebuild(it), True, True
+        # (made once the game is closed: put in line now, it starts by itself then, as in the window)
+        return EXPORT_BUTTON[st] + go, lambda: a.community_export(it), True, False
+    if how == 'link':
+        return LINK_BUTTON[st] + ('' if st == 'installed' else go), None, st != 'installed', False
+    if st == 'off':
+        return BUTTON[st] + go, lambda: a.community_show(it), True, True
+    if st == 'installed':
+        return BUTTON[st], lambda: a.community_remove(it), False, True
+    return BUTTON[st] + go, lambda: a.community_install(it, man), True, False
+
+
 class CommunityUI:
     community_view = False
     community_box = None
@@ -264,29 +309,22 @@ class CommunityUI:
 
     def community_missing(self, ch, what):
         """DRIVE on a stage of a community item not installed in the game (ch['requires']): asked whether to install it
-        now; yes: the COMMUNITY page on it and its install started there (what its card's button does: _community_start),
+        now; yes: its install started (_community_start), the app's download manager open on it,
         DRIVE again once it is in. -> True when DRIVE stops here."""
         need = (ch or {}).get('requires')
         if self.community_ready(need, look=True, stage_id=(ch or {}).get('stageId')):
             return False
         it = next((x for x in self._items('tracks') if x['id'] == need), None)
-        words = _("%s is on %s, a community track that isn't in your game yet.\n\nInstall it now? COMMUNITY opens and "
-                  'shows how it goes; when it is in, click DRIVE again.') % (what, self.community_name(need))
+        words = _("%s is on %s, a community track that isn't in your game yet.\n\nInstall it now? DOWNLOADS opens in "
+                  'the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.') % (what, self.community_name(need))
         if it is not None and it.get('install') == 'export':
             words += '\n\n' + _('It is made on your PC from your own WRC Generations: about %d minutes.') % int(
                 (self._exporter(it) or {}).get('minutes') or 40)
         if messagebox.askyesno('ACR Daily', words):
             ig = getattr(self, 'ingame_app', None)
             if ig is not None and ig.shown:
-                from . import ig_community
-                self.community_cat = 'tracks'
-                if it is not None:
-                    if self.community_picks is None:
-                        self.community_picks = {}
-                    self.community_picks['tracks'] = it['id']
-                ig.tab = ig_community.TAB
                 ig.prep = None
-                ig_community.opened(ig)
+                ig.downloads('tracks')
                 if it is not None:
                     d = getattr(self, 'downloads', None)     # (seen in the app's download manager as well)
                     if d is not None:
@@ -1446,7 +1484,7 @@ class CommunityUI:
             self._community_parked = stageswitch.parked_packs(game, ids)
             messagebox.showinfo('ACR Daily', _(
                 "Assetto Corsa Rally was updated, so %s are hidden for now: their stage list was made for the version "
-                "before and could hide the game's own stages. Rebuild them on COMMUNITY › TRACKS.") % self._and(
+                "before and could hide the game's own stages. Rebuild them in DOWNLOADS › TRACKS.") % self._and(
                 [SWITCH_NAMES[g] for g in hid]))
 
     def community_export_rebuild(self, it):
@@ -2194,6 +2232,14 @@ class CommunityUI:
             self._lists_update(force=True)
         else:
             self._community_show_group(group, quiet=True)
+
+    def _lists_after_game(self):
+        """(a thread, once a minute) The game closed since the last look: the one stage list looked at again. It was only
+        as the app started, so an app started (or updated) with the game open left the game without its list until the
+        next start, the community's tracks showing one set at a time (the user's PC, 17 Dec 2026)."""
+        was, self._game_was_on = getattr(self, '_game_was_on', False), community.game_running()
+        if was and not self._game_was_on:
+            _c().ui(self.root, self._lists_update)
 
     def _lists_update(self, force=False):
         """The sets' stage lists kept right, in the background, with the game closed, no stage being made and no

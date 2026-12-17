@@ -3004,6 +3004,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 self.refresh_tt_board()
         threading.Thread(target=self.api.flush, args=(self._runs_sent,), daemon=True).start()
         threading.Thread(target=self.flush_leagues, daemon=True).start()
+        threading.Thread(target=self._lists_after_game, daemon=True).start()
         self.root.after(60000, self.periodic)
 
     def _runs_sent(self):

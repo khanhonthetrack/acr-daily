@@ -176,7 +176,7 @@ def setup_options(ig, car, stage):
 
 
 def setup_section(ig, car, stage):
-    """SETUP: what DRIVE puts on the car, picked here (or in COMMUNITY › SETUPS, the same pick) -> [node]."""
+    """SETUP: what DRIVE puts on the car, picked here -> [node]."""
     from . import setups
     picked = setups.picked(car['id'], stage)
     opts = setup_options(ig, car, stage)
@@ -194,8 +194,8 @@ def setup_section(ig, car, stage):
                  pad=[0, 0 if i == 0 else 10, 0, 0]) for i in range(0, len(btns), 3)]
     busy = ig.prep.get('setups') is None and ig.app.api.configured
     note = (_('Looking for the community\'s setups…') if busy else
-            _('Nobody has shared a setup for this car and stage yet. Share yours: COMMUNITY › SETUPS.') if len(opts) == 1
-            else _('Put on the car by DRIVE. More, and sharing yours: COMMUNITY › SETUPS.'))
+            _('Nobody has shared a setup for this car and stage yet.') if len(opts) == 1
+            else _('Put on the car by DRIVE.'))
     return [kicker(_('Setup'), pad=[0, 22, 0, 8]), col(*lines), txt(ig.prep.get('setup_msg') or note, 15, 'medium',
                                                                    MUTED, pad=[0, 8, 0, 0])]
 

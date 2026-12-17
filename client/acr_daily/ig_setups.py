@@ -1,4 +1,5 @@
-"""COMMUNITY › SETUPS in the game (the user, 29 Nov 2026; setups.py says what a setup is). Car setups the drivers share,
+"""SETUPS (the user, 29 Nov 2026; setups.py says what a setup is). Not shown since 17 Dec 2026: COMMUNITY, whose tab it
+was, left the game (the user), and the app's own place for it isn't made yet; ig_prep.py picks the best ones for DRIVE. Car setups the drivers share,
 for a car and a stage: the list for the car and stage picked (the stage's own and the any-stage ones), the one picked
 as a card (who, for what, its notes) with USE (DRIVE puts it on the car: on this stage, or on any), SAVE FILE (to send
 to someone), VOTE, COPY LINK; over the list SHARE MY SETUP (the setup at one of the last finish lines, a name, notes,

@@ -110,7 +110,7 @@ class Downloads:
 
     def _item(self, ident):
         from .communityui import SHORT, EXPORT_BUTTON
-        from .ig_community import action
+        from .communityui import action
         a, it = self.app, self.item(ident)
         if it is None:
             return {'state': 'no'}
@@ -210,7 +210,7 @@ class Downloads:
         again, its manager...: what the in-game page's button does)."""
         from tkinter import messagebox
         from . import community
-        from .ig_community import action
+        from .communityui import action
         a = self.app
         st, how = a._community_status(it), it.get('install')
         man = (a._community_man or {}).get(it['id'])
