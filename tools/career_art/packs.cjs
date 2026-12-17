@@ -157,12 +157,19 @@ const PACK = {
   gold: { foil: [[0, '#7a4f08'], [0.12, '#ffe680'], [0.24, '#c08a15'], [0.5, '#fff6bd'], [0.72, '#bf8912'], [0.88, '#ffdf6a'], [1, '#6b4405']], deep: '#1b1204', ink: '#fff8d6', accent: '#ffdc5e', word: 'GOLD', n: 5, car: { body: '#9a0510', hi: '#ff5a64', trim: '#ffd23f' }, glow: '#ffd23f' },
 };
 const PW = 380, PH = 560;
-function pack(key) {
+// where a pack is torn: a ragged line under its crimp, the same for both pieces
+const TEAR = (() => { const q = rng(61); return Array.from({ length: 38 }, (_, i) => [i * 10.3, 65 + (i % 2 ? -1 : 1) * (1.5 + q() * 5)]); })();
+/** A pack: whole, or a piece of it ('top': the strip torn off; 'body': the bag left open, dark inside). */
+function pack(key, piece = null) {
   const p = PACK[key];
   const zig = (y, up) => { let d = ''; for (let i = 0; i <= 30; i++) d += `L${P(28 + i * 10.8)} ${y + (i % 2 ? (up ? -7 : 7) : 0)}`; return d; };
   const body = `M28 24${zig(24, true)}L352 24C346 60 350 90 356 130C362 240 362 330 356 440C350 480 346 505 352 536${zig(536, false).split('L').slice(1).reverse().map((x) => 'L' + x).join('')}L28 536C34 505 30 480 24 440C18 330 18 240 24 130C30 90 34 60 28 24Z`;
   const ridges = (y0, y1) => Array.from({ length: 54 }, (_, i) => `<rect x="${P(28 + i * 6)}" y="${y0}" width="2.6" height="${y1 - y0}" fill="${i % 2 ? '#fff' : '#000'}" opacity="${i % 2 ? 0.2 : 0.22}"/>`).join('');
-  return `${FONTS}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${PW} ${PH}" width="${PW}" height="${PH}"><defs>
+  const line = TEAR.map(([x, y]) => `L${P(x)} ${P(y)}`).join('');
+  const cut = piece === 'top' ? `M0 0${line}L380 0Z` : piece === 'body' ? `M0 560${line}L380 560Z` : 'M0 0H380V560H0Z';
+  const inside = piece !== 'body' ? '' : `<path d="M30 70Q190 34 350 70L350 92H30Z" fill="${p.deep}"/><path d="M30 70Q190 34 350 70" fill="none" stroke="${p.accent}" stroke-width="3" opacity=".8"/><path d="M44 72Q190 44 336 72L336 80H44Z" fill="#000" opacity=".55"/>`;
+  const torn = piece ? `<path d="M0 66${line}" fill="none" stroke="#fff" stroke-width="2.600" opacity=".9"/><path d="M0 66${line}" transform="translate(0 ${piece === 'top' ? -2.5 : 2.5})" fill="none" stroke="#000" stroke-width="1.600" opacity=".3"/>` : '';
+  return `${FONTS}<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${PW} ${PH}" width="${PW}" height="${PH}"><defs><clipPath id="cut"><path d="${cut}"/></clipPath></defs>${inside}<g clip-path="url(#cut)"><defs>
     ${lin('foil', p.foil, 0, 0.1, 1, 0.45)}${lin('foilv', [[0, '#fff', 0.35], [0.08, '#fff', 0], [0.1, '#000', 0.32], [0.13, '#fff', 0.15], [0.5, '#fff', 0], [0.87, '#000', 0.12], [0.9, '#000', 0.35], [0.92, '#fff', 0.2], [1, '#000', 0.3]], 0, 0, 0, 1)}
     ${lin('side', [[0, '#000', 0.6], [0.09, '#000', 0.1], [0.14, '#fff', 0.32], [0.2, '#fff', 0], [0.8, '#fff', 0], [0.87, '#fff', 0.22], [0.93, '#000', 0.14], [1, '#000', 0.62]], 0, 0, 1, 0)}
     ${lin('win', [[0, '#0b0d12'], [0.5, p.deep], [1, '#050608']], 0, 0, 0, 1)}${lin('ring', p.foil, 0, 0, 1, 1)}${rad('halo', [[0, p.glow, 0.95], [0.4, p.glow, 0.35], [1, p.glow, 0]], 0.5, 0.5, 0.5)}
@@ -185,7 +192,19 @@ function pack(key) {
     <g font-family="'Barlow Condensed'" text-anchor="middle"><text x="190" y="86" font-size="19" font-weight="700" letter-spacing="7" fill="${key === 'bronze' ? '#2a1307' : '#14181f'}">ROAD TO PRO</text>
       <text x="190" y="486" font-size="64" font-weight="900" font-style="italic" fill="${p.ink}" stroke="#000" stroke-opacity=".35" stroke-width="6" paint-order="stroke" letter-spacing="2">${p.word}</text>
       <text x="190" y="392" font-size="17" font-weight="700" letter-spacing="5" fill="${p.ink}">${p.n} CARDS</text></g>
-    <path d="M330 24L352 24L349 58Z" fill="#000" opacity=".22"/><path d="${body}" fill="none" stroke="#fff" stroke-width="1.4" opacity=".4"/></svg>`;
+    <path d="M330 24L352 24L349 58Z" fill="#000" opacity=".22"/><path d="${body}" fill="none" stroke="#fff" stroke-width="1.4" opacity=".4"/><g clip-path="url(#pc)">${torn}</g></g></svg>`;
+}
+/** The light out of an opened pack: a fan of rays up from its mouth. 900 x 620 */
+function beam(key) {
+  const p = PACK[key], q = rng(19); let out = '';
+  for (let i = 0; i < 26; i++) { const a = q(), w = 8 + q() * 60, x0 = 290 + a * 320, x1 = -120 + a * 1140 + (q() - 0.5) * 120; out += `<path d="M${P(x0)} 620L${P(x1 - w)} 0H${P(x1 + w)}L${P(x0 + 10)} 620Z" fill="#fff" opacity="${P((0.06 + q() * 0.24) * 100) / 100}"/>`; }
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" width="900" height="620"><defs>${lin('v', [[0, '#fff', 0], [0.35, '#fff', 0.35], [1, '#fff', 1]], 0, 0, 0, 1)}${lin('c', [[0, p.glow, 0], [0.5, p.glow, 0.5], [1, '#fff', 1]], 0, 0, 0, 1)}${rad('e', [[0, '#fff', 1], [0.5, p.glow, 0.7], [1, p.glow, 0]], 0.5, 0.5, 0.5)}<mask id="k"><rect width="900" height="620" fill="url(#v)"/></mask><filter id="b" x="-.2" y="-.2" width="1.4" height="1.4"><feGaussianBlur stdDeviation="10"/></filter></defs>
+    <path d="M280 620L-40 0H940L620 620Z" fill="url(#c)" opacity=".75" filter="url(#b)"/><g mask="url(#k)">${out}</g><ellipse cx="450" cy="608" rx="260" ry="60" fill="url(#e)"/></svg>`;
+}
+/** A scrap of a pack's foil. 60 x 60 */
+function scrap(key, i) {
+  const p = PACK[key], q = rng(i * 37 + 5), n = 5 + i, pts = Array.from({ length: n }, (_, k) => { const a = k / n * Math.PI * 2 + q() * 0.6, r = 12 + q() * 16; return `${P(30 + r * Math.cos(a))} ${P(30 + r * Math.sin(a) * 0.7)}`; });
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60" width="60" height="60"><defs>${lin('f', p.foil, 0, 0, 1, 1)}</defs><path d="M${pts.join('L')}Z" fill="url(#f)" stroke="#fff" stroke-width="1" stroke-opacity=".6"/></svg>`;
 }
 
 // ---------------------------------------------------------------- a card's back, in its pack's colours
@@ -248,6 +267,8 @@ const burst = (c1, c2) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 
 const ALL = {
   ...Object.fromEntries(Object.keys(SKINS).map((k) => [`card-${k}`, [CW, CH, () => card(k)]])),
   ...Object.fromEntries(Object.keys(PACK).map((k) => [`pack-${k}`, [PW, PH, () => pack(k)]])),
+  ...Object.fromEntries(Object.keys(PACK).flatMap((k) => [[`packtop-${k}`, [PW, PH, () => pack(k, 'top')]], [`packbody-${k}`, [PW, PH, () => pack(k, 'body')]], [`beam-${k}`, [900, 620, () => beam(k)]],
+    ...[0, 1, 2].map((i) => [`scrap-${k}-${i}`, [60, 60, () => scrap(k, i)]])])),
   ...Object.fromEntries(Object.keys(PACK).map((k) => [`back-${k}`, [CW, CH, () => back(k)]])),
   ...Object.fromEntries(Object.keys(ICONS).map((k) => [`icon-${k}`, [260, 200, () => icon(ICONS[k])]])),
   stage: [1828, 860, stage],
@@ -261,7 +282,7 @@ if (require.main === module) (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'acrd-packs-'));
   for (const n of names) {
-    const [w, h, f] = ALL[n], src = path.join(tmp, n + '.html'), png = path.join(tmp, n + '.png'), K = n === 'stage' || n.startsWith('burst') ? 1 : 2;
+    const [w, h, f] = ALL[n], src = path.join(tmp, n + '.html'), png = path.join(tmp, n + '.png'), K = n === 'stage' || n.startsWith('burst') || n.startsWith('beam') ? 1 : 2;
     fs.writeFileSync(src, `<!doctype html><meta charset="utf-8"><style>html,body{margin:0;background:transparent}svg{display:block}</style>${f()}`);
     const profile = fs.mkdtempSync(path.join(tmp, 'p-'));
     execFileSync(browser, ['--headless=new', '--disable-gpu', '--hide-scrollbars', `--user-data-dir=${profile}`, '--no-first-run', '--no-default-browser-check', '--default-background-color=00000000',
@@ -269,7 +290,7 @@ if (require.main === module) (async () => {
     const img = sharp(png).extract({ left: 0, top: 0, width: w * K, height: h * K });
     const out = path.join(OUT, n + (n === 'stage' ? '.jpg' : '.png'));
     if (n === 'stage') await img.flatten({ background: '#050608' }).jpeg({ quality: 86, mozjpeg: true }).toFile(out);
-    else await img.resize(n.startsWith('card') || n.startsWith('back') ? 495 : n.startsWith('pack') ? 570 : n.startsWith('icon') ? 390 : 560).png({ palette: true, quality: 92, effort: 9, dither: 0.8 }).toFile(out);
+    else await img.resize(n.startsWith('card') || n.startsWith('back') ? 495 : n.startsWith('pack') ? 570 : n.startsWith('icon') ? 390 : n.startsWith('scrap') ? 80 : n.startsWith('beam') ? 900 : 560).png({ palette: true, quality: 92, effort: 9, dither: 0.8 }).toFile(out);
     console.log(n, fs.statSync(out).size);
   }
   fs.rmSync(tmp, { recursive: true, force: true, maxRetries: 3 });

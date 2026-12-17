@@ -5,6 +5,7 @@ each answer is the career as it is after it.
 
 A career round is an event like any other in RALLIES: DRIVE there (or on CAREER's NEXT RALLY) sets it up with the career car
 (leagueui._league_car) and its damage at SS1's Service Park (leagueui.career_damage)."""
+import re
 import threading
 import time
 
@@ -12,7 +13,14 @@ from .api import ApiError
 from .i18n import _
 
 REFRESH_S = 60.0
-PART_NAMES = {'Engine': _('Engine'), 'GearBox': _('Gearbox'), 'Radiator': _('Radiator')}
+# every part the game keeps a life for, by the names it uses (read off a car retired in a career rally, 17 Dec 2026: till
+# then only the first three were known here, and SUSPENSIONFRONTRIGHT was drawn over its own bar)
+PART_NAMES = {'Engine': _('Engine'), 'GearBox': _('Gearbox'), 'Radiator': _('Radiator'), 'Turbo': _('Turbo'), 'Intercooler': _('Intercooler'),
+              'Exhaust': _('Exhaust'), 'Clutch': _('Clutch'), 'Bodywork': _('Bodywork'), 'WindShield': _('Windscreen'), 'Gauge': _('Gauges'),
+              'FrontLights': _('Front lights'), 'RearLights': _('Rear lights'), 'AdditionalLights': _('Extra lights')}
+PART_KINDS = (('WheelGeometry', _('Geometry')), ('Suspension', _('Suspension')), ('Brake', _('Brake')), ('Differential', _('Differential')))
+CORNERS = (('FrontLeft', _('FL')), ('FrontRight', _('FR')), ('RearLeft', _('RL')), ('RearRight', _('RR')), ('Front', _('front')), ('Rear', _('rear')),
+           ('Center', _('centre')))
 LEDGER_NAMES = {
     'start': _('Savings'), 'finish': _('Sponsor: a finish'), 'target': _('Sponsor: the target'), 'rival': _('Sponsor: the rival'),
     'prize': _('Prize money'), 'season': _('Season prize'), 'promotion': _('Promotion'), 'licence': _('Licence'), 'gold': _('Licence gold'),
@@ -32,7 +40,14 @@ def eur(n, sign=False):
 
 
 def part_name(p):
-    return PART_NAMES.get(p, p)
+    """A part's name: 'Gearbox', 'Suspension FL'; one not known here, its own name with its words apart."""
+    if p in PART_NAMES:
+        return PART_NAMES[p]
+    for key, kind in PART_KINDS:
+        if key in p:
+            at = next((w for k, w in CORNERS if k in p), '')
+            return ('%s %s' % (kind, at)).strip()
+    return re.sub(r'(?<=[a-z])(?=[A-Z])', ' ', str(p))
 
 
 def condition_words(cond):

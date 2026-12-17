@@ -348,6 +348,25 @@ car. Or lets put much more money on packs, make them much more expensive"). Pric
   hand, the last pack's cards) and `rules.store` (the odds). The app: STORE, from GARAGE, the cards face down until turned;
   the cards in hand are on NEXT RALLY too. The website's `/career` shows the packs and their odds.
 
+#### The cards and the opening
+
+The user, 17 Dec 2026: packs and cards in the way of EA SPORTS FC's, and an opening that "should feel like you open and get stuff".
+Drawn by us (`tools/career_art/packs.cjs`, rendered to `client/acr_daily/careerart/packs/`; no mark of EA's or a maker's), laid out
+in `client/acr_daily/ig_packs.py`.
+
+- **A car's card** has its rating, its class, its state, the game's own picture of it, six numbers (engine, gearbox, radiator,
+  rallies, kilometres, what it is worth) and a metal: bronze worn, silver used, gold new, rust for a wreck, its own for an ex-works
+  car; from a pack, violet for one above the driver's tier and ivory for a World car then. **The rating** (1 to 99, `carRating`) is the car's price on a scale
+  (a new Mini 62, a 208 65, a Delta S4 Evo2 95) less a quarter of the life its engine, gearbox and radiator have lost. It is a
+  label: nothing is worked out from it. The garage, the auction house and the showroom use the same cards.
+- **The opening**: the pack drops on the table and waits. A click tears its top strip off: light and scraps of foil come out, the
+  cards rise from the bag, the bag falls away and the cards take their places face down. Each is turned by a click, or all at
+  once; a car walks out first (its tier, its state, its rating, the car: 3.5 s, a click skips it). Sounds by
+  `tools/career_art/sounds.py`, with an off switch on the page (`packSound`).
+- **How it moves**: a node of a page may carry `an` (`{id, d, loop, pv, k: [[t, {x, y, s, sx, sy, a, o}, ease], ...]}`), played
+  by the mod (`appui.lua`, `anim_*`) frame by frame. The movement's start is kept by its id, so a page drawn again goes on where
+  it was; two movements on one page never share an id.
+
 ### Cars
 
 | Car | New |
@@ -450,6 +469,16 @@ with them). `/career/cal.ics` is everyone's. The app's CALENDAR and the website 
 (`calendar.google.com/calendar/r?cid=webcal://...`), **Add to Outlook** (`outlook.live.com/calendar/0/addfromweb?url=...`),
 webcal for Apple's and the rest, and a download (a copy that never changes). Google and Outlook look at a followed
 calendar every few hours.
+
+## Pictures
+
+Every page has its own (the user, 17 Dec 2026: "make many more banners, otherwise you just repeat the same picture"): 37 rally
+photos from Wikimedia Commons (CC BY, CC BY-SA), in `client/acr_daily/photos/` with the others, each with its author and
+licence in `photos.json` and `CREDITS.md` and in SETTINGS > About. `RALLY_PHOTOS` has three to five of each rally (another each
+season, another for the rally's card, the strip and the calendar), `PAGE_PHOTOS` the garage's, the podium's, the showroom's, the
+auction house's, the press's and the calendar's, `SIDE_PHOTOS` the side events' (historic cars). A new one: its file, its two
+credits, its key in one of those; `test_ig_careerpages` checks that each is there, credited, and used once on a page. The website
+keeps its five shots (they are in the Worker, which has 3 MB in all).
 
 ## In the game
 

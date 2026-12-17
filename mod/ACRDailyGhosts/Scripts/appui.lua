@@ -604,7 +604,7 @@ local function shape_of(data)
 end
 
 -- Moving parts (CAREER's STORE: a pack dropping in, shaking, bursting; its cards flying out and turned over: the user,
--- 17 Dec 2026, "Otherwise the packs look lame"). A node's an = {id, d, loop, k = {{at, {x, y, s, sx, sy, a, o}, ease}...}}:
+-- 17 Dec 2026, "Otherwise the packs look lame"). A node's an = {id, d, loop, pv, k = {{at, {x, y, s, sx, sy, a, o}, ease}...}}:
 -- keyframes at seconds from its start (d later): x / y moved, s scaled (sx / sy one way), a turned (degrees), o its
 -- opacity; each property goes from one key that has it to the next. It starts when a page with that id is first drawn and
 -- goes on where it was when the page is made again (ANIM_T0 by id), so a redraw never plays it twice.
@@ -630,6 +630,9 @@ local function anim_add(P, w, n)
                 table.insert(tracks[prop], {at, v + 0.0, EASES[k[3]] or EASES.out})
             end
         end
+    end
+    if type(an.pv) == "table" then                     -- (turned and scaled about this point of it: 0..1 across, down)
+        pcall(function() w:SetRenderTransformPivot({X = (an.pv[1] or 0.5) + 0.0, Y = (an.pv[2] or 0.5) + 0.0}) end)
     end
     P.anims = P.anims or {}
     P.anims[#P.anims + 1] = {w = w, id = an.id, d = tonumber(an.d) or 0.0, loop = an.loop and last > 0, len = last,

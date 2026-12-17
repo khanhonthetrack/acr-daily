@@ -394,5 +394,449 @@
    0.5,
    0.6
   ]
+ },
+ "alsace-2": {
+  "file": "alsace-2.jpg",
+  "title": "Sébastien Loeb au rallye d'Alsace 2010.JPG",
+  "author": "Jef132",
+  "licence": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:S%C3%A9bastien_Loeb_au_rallye_d%27Alsace_2010.JPG",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "focus": [
+   0.45,
+   0.5
+  ]
+ },
+ "alsace-3": {
+  "file": "alsace-3.jpg",
+  "title": "Thierry Neuville Rallye de France-Alsace 2013.JPG",
+  "author": "Wastrick",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Thierry_Neuville_Rallye_de_France-Alsace_2013.JPG",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "alsace-4": {
+  "file": "alsace-4.jpg",
+  "title": "Martin Prokop - Rallye de France 2014.JPG",
+  "author": "Christophe DELORME",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Martin_Prokop_-_Rallye_de_France_2014.JPG",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "auction-1": {
+  "file": "auction-1.jpg",
+  "title": "Alpine A110 Rally Car, Rallye Monte-Carlo 2019.jpg",
+  "author": "Iain Cameron from Ellon, Scotland",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Alpine_A110_Rally_Car,_Rallye_Monte-Carlo_2019.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
+ "auction-2": {
+  "file": "auction-2.jpg",
+  "title": "Paris - Retromobile 2012 - Renault Alpine - 014.jpg",
+  "author": "Thesupermat",
+  "licence": "CC BY-SA 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Paris_-_Retromobile_2012_-_Renault_Alpine_-_014.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "auction-3": {
+  "file": "auction-3.jpg",
+  "title": "Talbot and Peugeot 205 rally cars at Coventry Motor Museum.jpg",
+  "author": "Ben Sutherland from Forest Hill, London, European Union",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Talbot_and_Peugeot_205_rally_cars_at_Coventry_Motor_Museum.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "focus": [
+   0.6,
+   0.5
+  ]
+ },
+ "auction-4": {
+  "file": "auction-4.jpg",
+  "title": "1983 Audi Quattro A2 rally car (5963272326).jpg",
+  "author": "sv1ambo",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:1983_Audi_Quattro_A2_rally_car_(5963272326).jpg",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "fans-1": {
+  "file": "fans-1.jpg",
+  "title": "2017 Rallye Automobile Monte Carlo - Dani Sordo.jpg",
+  "author": "Helena El Mokni",
+  "licence": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2017_Rallye_Automobile_Monte_Carlo_-_Dani_Sordo.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "focus": [
+   0.6,
+   0.5
+  ]
+ },
+ "garage-2": {
+  "file": "garage-2.jpg",
+  "title": "Hyundai i20 N Rally1 Rally Finland 2025 Service Park.jpg",
+  "author": "Antti Leppänen",
+  "licence": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Hyundai_i20_N_Rally1_Rally_Finland_2025_Service_Park.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "garage-3": {
+  "file": "garage-3.jpg",
+  "title": "Hyundai Motorsport Service Area Rally Germany 2014 001.jpg",
+  "author": "McKlein / Hyundai Motorsport",
+  "licence": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Hyundai_Motorsport_Service_Area_Rally_Germany_2014_001.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
+ "historic-1": {
+  "file": "historic-1.jpg",
+  "title": "Fiat 124 Abarth Goodwood 2014 001.jpg",
+  "author": "Nic Redhead",
+  "licence": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Fiat_124_Abarth_Goodwood_2014_001.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "historic-2": {
+  "file": "historic-2.jpg",
+  "title": "Subaru Impreza WRC at Goodwood 2014 002.jpg",
+  "author": "Nic Redhead",
+  "licence": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Subaru_Impreza_WRC_at_Goodwood_2014_002.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "focus": [
+   0.45,
+   0.5
+  ]
+ },
+ "historic-3": {
+  "file": "historic-3.jpg",
+  "title": "MG Metro 6R4 at Goodwood 2014 002.jpg",
+  "author": "Nic Redhead",
+  "licence": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:MG_Metro_6R4_at_Goodwood_2014_002.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "historic-4": {
+  "file": "historic-4.jpg",
+  "title": "Renault Alpine A110 - 2008 Rallye Deutschland.jpg",
+  "author": "realname",
+  "licence": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Renault_Alpine_A110_-_2008_Rallye_Deutschland.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "monte-2": {
+  "file": "monte-2.jpg",
+  "title": "2016 Rallye Monte Carlo - Mads Ostberg 01.jpg",
+  "author": "Riccardo Battistella",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2016_Rallye_Monte_Carlo_-_Mads_Ostberg_01.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "focus": [
+   0.65,
+   0.55
+  ]
+ },
+ "monte-3": {
+  "file": "monte-3.jpg",
+  "title": "Monte-Carlo Rally (259), Rallye Monte-Carlo 2019.jpg",
+  "author": "Iain Cameron from Ellon, Scotland",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Monte-Carlo_Rally_(259),_Rallye_Monte-Carlo_2019.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
+ "monte-4": {
+  "file": "monte-4.jpg",
+  "title": "C3 WRC in Monte Carlo - fotocredd Citroën Racing.jpg",
+  "author": "Citroën Racing",
+  "licence": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:C3_WRC_in_Monte_Carlo_-_fotocredd_Citro%C3%ABn_Racing.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "focus": [
+   0.45,
+   0.5
+  ]
+ },
+ "monte-5": {
+  "file": "monte-5.jpg",
+  "title": "Rajd Monte Carlo 2019 - Sébastien Loeb.jpg",
+  "author": "Iain Cameron",
+  "licence": "CC BY 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rajd_Monte_Carlo_2019_-_S%C3%A9bastien_Loeb.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by/2.0",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "podium-1": {
+  "file": "podium-1.jpg",
+  "title": "2014 Rallye Deutschland by 2eight 3SC4021.jpg",
+  "author": "Stefan Brending (2eight)",
+  "licence": "CC BY-SA 3.0 de",
+  "url": "https://commons.wikimedia.org/wiki/File:2014_Rallye_Deutschland_by_2eight_3SC4021.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "podium-2": {
+  "file": "podium-2.jpg",
+  "title": "Neuville & Gilsoul Wins the 2014 Rally Germany 004.jpg",
+  "author": "Tony Welam",
+  "licence": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Neuville_%26_Gilsoul_Wins_the_2014_Rally_Germany_004.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "podium-3": {
+  "file": "podium-3.jpg",
+  "title": "2014 Rallye Deutschland by 2eight 3SC3944.jpg",
+  "author": "Stefan Brending (2eight)",
+  "licence": "CC BY-SA 3.0 de",
+  "url": "https://commons.wikimedia.org/wiki/File:2014_Rallye_Deutschland_by_2eight_3SC3944.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "focus": [
+   0.3,
+   0.6
+  ]
+ },
+ "press-1": {
+  "file": "press-1.jpg",
+  "title": "2024 WRC Rally Croatia Junior WRC Podium.jpg",
+  "author": "BryanToast",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2024_WRC_Rally_Croatia_Junior_WRC_Podium.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.5,
+   0.4
+  ]
+ },
+ "service-1": {
+  "file": "service-1.jpg",
+  "title": "Hyundai Motorsport - Rally Sweden 2018 3.jpg",
+  "author": "hyundai motorsport",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Hyundai_Motorsport_-_Rally_Sweden_2018_3.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.4,
+   0.5
+  ]
+ },
+ "showroom-1": {
+  "file": "showroom-1.jpg",
+  "title": "Rallye de France Alsace 2013 17 Strasbourg Service Park - Sebastian Loeb Citroen Xsara WRC (10225287056).jpg",
+  "author": "Klaus Nahr from Germany",
+  "licence": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rallye_de_France_Alsace_2013_17_Strasbourg_Service_Park_-_Sebastian_Loeb_Citroen_Xsara_WRC_(10225287056).jpg",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "focus": [
+   0.5,
+   0.55
+  ]
+ },
+ "showroom-2": {
+  "file": "showroom-2.jpg",
+  "title": "Rallye de France Alsace 2013 13 Strasbourg Service Park - Sebastian Loeb Citroen Saxo (10225351643).jpg",
+  "author": "Klaus Nahr from Germany",
+  "licence": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rallye_de_France_Alsace_2013_13_Strasbourg_Service_Park_-_Sebastian_Loeb_Citroen_Saxo_(10225351643).jpg",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
+ "side-1": {
+  "file": "side-1.jpg",
+  "title": "Podium finale for Hyundai Motorsport as Neuville claims second in Championship (2).jpg",
+  "author": "Hyundai Motorsport",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Podium_finale_for_Hyundai_Motorsport_as_Neuville_claims_second_in_Championship_(2).jpg",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.3,
+   0.5
+  ]
+ },
+ "sweden-2": {
+  "file": "sweden-2.jpg",
+  "title": "Thierry Neuville - Rally Sweden 2017.jpg",
+  "author": "hyundai motorsport",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Thierry_Neuville_-_Rally_Sweden_2017.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.55,
+   0.6
+  ]
+ },
+ "sweden-3": {
+  "file": "sweden-3.jpg",
+  "title": "Hyundai Motorsport - Rally Sweden 2017.jpg",
+  "author": "hyundai motorsport",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Hyundai_Motorsport_-_Rally_Sweden_2017.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.5,
+   0.7
+  ]
+ },
+ "sweden-4": {
+  "file": "sweden-4.jpg",
+  "title": "Dani Sordo, Rajd Szwecji 2017.jpg",
+  "author": "Helena El Mokni",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Dani_Sordo,_Rajd_Szwecji_2017.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "sweden-5": {
+  "file": "sweden-5.jpg",
+  "title": "Hyundai Motorsport aims to come back fighting in Sweden (2).jpg",
+  "author": "Hyundai Motorsport",
+  "licence": "CC BY-SA 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Hyundai_Motorsport_aims_to_come_back_fighting_in_Sweden_(2).jpg",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "test-1": {
+  "file": "test-1.jpg",
+  "title": "2016 Rally Australia - Neuville 2.jpg",
+  "author": "Hyundai Motorsport",
+  "licence": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2016_Rally_Australia_-_Neuville_2.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "focus": [
+   0.4,
+   0.5
+  ]
+ },
+ "test-2": {
+  "file": "test-2.jpg",
+  "title": "Rally Rias Baixas 2013 (Muñiz).jpg",
+  "author": "https://www.flickr.com/photos/elentir/",
+  "licence": "CC BY-SA 2.0",
+  "url": "https://commons.wikimedia.org/wiki/File:Rally_Rias_Baixas_2013_(Mu%C3%B1iz).jpg",
+  "licence_url": "https://creativecommons.org/licenses/by-sa/2.0",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "test-3": {
+  "file": "test-3.jpg",
+  "title": "2023 Bohemia Rally Mladá Boleslav - Březík.jpg",
+  "author": "Miloslav Rejha",
+  "licence": "CC BY 4.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2023_Bohemia_Rally_Mlad%C3%A1_Boleslav_-_B%C5%99ez%C3%ADk.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by/4.0",
+  "focus": [
+   0.5,
+   0.5
+  ]
+ },
+ "wales-2": {
+  "file": "wales-2.jpg",
+  "title": "Sébastien Ogier Wales Rally GB 2014 001.jpg",
+  "author": "McKlein / Bildagentur Kräling",
+  "licence": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:S%C3%A9bastien_Ogier_Wales_Rally_GB_2014_001.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "focus": [
+   0.55,
+   0.6
+  ]
+ },
+ "wales-3": {
+  "file": "wales-3.jpg",
+  "title": "2016 Wales Rally GB 004.jpg",
+  "author": "Hyundai Motorsport",
+  "licence": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2016_Wales_Rally_GB_004.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "focus": [
+   0.6,
+   0.6
+  ]
+ },
+ "wales-4": {
+  "file": "wales-4.jpg",
+  "title": "2016 Wales Rally GB 003.jpg",
+  "author": "Hyundai Motorsport",
+  "licence": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:2016_Wales_Rally_GB_003.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "focus": [
+   0.6,
+   0.5
+  ]
+ },
+ "wales-5": {
+  "file": "wales-5.jpg",
+  "title": "Sébastien Ogier Wales Rally GB 2013 003.jpg",
+  "author": "Richard Balint / Bildagentur Kräling",
+  "licence": "CC BY 3.0",
+  "url": "https://commons.wikimedia.org/wiki/File:S%C3%A9bastien_Ogier_Wales_Rally_GB_2013_003.jpg",
+  "licence_url": "https://creativecommons.org/licenses/by/3.0",
+  "focus": [
+   0.4,
+   0.75
+  ]
  }
 }

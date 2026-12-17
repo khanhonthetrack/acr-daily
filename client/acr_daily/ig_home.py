@@ -75,6 +75,12 @@ def spec(ig, key):
             held = None
         info = [(_('Your licence: %s') % str(held.get('name') or '').upper(), 'info')] if isinstance(held, dict) else []
         # (its art: the ladder, the licences' five steps to the cup: the user's pick, 13 Dec 2026, tools/career_art)
+        from . import ig_career
+        if ig_career.ROAD_TO_PRO:                # (its seasons open: what is on now)
+            d = getattr(getattr(a, 'career', None), 'data', None) or {}
+            rd = d.get('round') or {}
+            say = _('Open now: %s') % rd.get('rally') if rd.get('status') == 'open' else _('Licences and Road to Pro')
+            return {'title': _('CAREER'), 'photo': 'career-ladder', 'badge': None, 'lines': [(say, 'sub')] + info}
         return {'title': _('CAREER'), 'photo': 'career-ladder', 'badge': None,
                 'lines': [(_('Licences (beta) · Road to Pro coming soon'), 'sub')] + info}
     if key == 'copilot':                         # CODRIVER (ig_copilot.py: EVENTS' third sub-tab; a driver and his co-driver)

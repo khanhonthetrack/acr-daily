@@ -24,11 +24,22 @@ from .ingamekit import (ACC, ACC_TEXT, BAD, BG, FG2, GOOD, LINE2, MUTED, PANEL, 
 TAB = 'career'
 BLACK = '000000'
 HERO_H = 132
+STRIP_X, STRIP_W, STRIP_BG = 520, 880, '0D0D10'     # (the strip's picture: where it starts, how wide)
 # (the page is 1840 wide less its scroll bar: a panel to 1840 lost its right edge under it, seen in the game 17 Dec 2026)
 PAGE_W = 1826
 LEFT_W, RIGHT_W, GAP = 1150, 656, 20
 ART_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'careerart')
-RALLY_PHOTO = {'Monte Carlo': 'monte-carlo', 'Greece': 'greece', 'Alsace': 'alsace', 'Wales': 'wales', 'Sweden': 'livigno'}
+# Pictures (photos/CREDITS.md): several of each rally and of each kind of page, so that no two pages of a week show the
+# same one (the user, 17 Dec 2026: "make many more banners, otherwise you just repeat the same picture").
+RALLY_PHOTOS = {'Monte Carlo': ('monte-carlo', 'monte-2', 'monte-4', 'monte-5', 'monte-3'),
+                'Greece': ('greece', 'h2h', 'side-1'),
+                'Alsace': ('alsace', 'alsace-2', 'alsace-4', 'alsace-3'),
+                'Wales': ('wales', 'wales-2', 'wales-3', 'wales-5', 'wales-4'),
+                'Sweden': ('sweden-3', 'sweden-2', 'sweden-4', 'sweden-5', 'livigno')}
+PAGE_PHOTOS = {'standings': ('podium-1', 'podium-3'), 'garage': ('garage-2', 'service-1', 'garage-3'), 'auctions': ('auction-3', 'auction-2', 'auction-4', 'auction-1'),
+               'showroom': ('showroom-1', 'showroom-2'), 'store': ('podium-2',), 'press': ('press-1',), 'calendar': ('fans-1',)}
+# (the side events are driven in historic cars; a test day is a team's work, a sponsor's day its guests)
+SIDE_PHOTOS = {'test': ('test-1', 'test-3'), 'weekend': ('historic-1', 'historic-3'), 'fanshow': ('historic-2', 'test-2'), 'sponsor': ('historic-4', 'auction-1')}
 TIER_C = {'rookie': '30D158', 'club': '5BA8FF', 'national': 'BF5AF2', 'continental': 'FF9F0A', 'world': 'FFD60A'}
 OWNED = ('new', 'auction', 'pack')              # (a car of the driver's own: theirs to sell)
 SOURCE = {'new': _('BOUGHT NEW'), 'auction': _('BOUGHT AT AUCTION'), 'pack': _('FROM A PACK'), 'loan': _('SPONSOR\'S LOAN CAR'), 'rent': _('BORROWED')}
@@ -125,14 +136,20 @@ def _bar(v, w=180, h=8, fg=None, of=100.0):
     return row(size(box(None, bg=fg), w=max(1, on), h=h), size(box(None, bg=LINE2), w=max(1, w - on), h=h))
 
 
+MOST = 4
+
+
 def _parts(cond, w=220, label_w=110):
     """Each part's life as a bar (the parts not new; 'AS NEW' when none)."""
-    rows = sorted((k, v) for k, v in (cond or {}).items() if isinstance(v, (int, float)) and v < 99.95)
+    rows = sorted(((k, v) for k, v in (cond or {}).items() if isinstance(v, (int, float)) and v < 99.95), key=lambda r: r[1])
     if not rows:
         return txt(_('AS NEW'), 15, 'bold', GOOD, sp=80)
+    more = len(rows) - MOST if len(rows) > MOST else 0     # (a wreck has eighteen: the worst, and how many more)
+    rows = sorted(rows[:MOST - 1], key=lambda r: r[0]) if more else sorted(rows)
     return col(*[row(size(txt(part_name(k).upper(), 14, 'bold', FG2, sp=60), w=label_w), _bar(v, w),
                      txt(' %d %%' % round(v), 15, 'bold', WHITE), va='c', pad=[0, 0 if i == 0 else 6, 0, 0])
-                 for i, (k, v) in enumerate(rows)])
+                 for i, (k, v) in enumerate(rows)],
+               txt(_('and %d more parts') % (more + 1), 14, 'semi', MUTED, pad=[0, 6, 0, 0]) if more else None)
 
 
 def _car_pic(car_id, w, h, brand=True):
@@ -204,14 +221,42 @@ def _route_strip(rules, upto, colour, cell=40):
     return row(*out, va='t')
 
 
+# ---------------------------------------------------------------------- the pictures
+def _turn(keys, n):
+    """The n-th of a list of photo keys, round and round, those this app has only; 'remix' for none."""
+    from . import photos
+    have = [k for k in keys or () if k in photos.meta()]
+    return have[n % len(have)] if have else 'remix'
+
+
+def rally_photo(d, rally, turn=0):
+    """A rally's picture: another each season, and another for each place it is shown in (turn)."""
+    return _turn(RALLY_PHOTOS.get(rally or ''), ((d.get('season') or {}).get('index') or 0) + turn)
+
+
+def page_photo(d, sub):
+    """The strip's picture over a page: the page's own kind (the garage, the podium), another each rally; NEXT RALLY's is
+    the rally's."""
+    s = d.get('season') or {}
+    if sub in PAGE_PHOTOS:
+        return _turn(PAGE_PHOTOS[sub], (s.get('index') or 0) + (s.get('rally') or 0))
+    return rally_photo(d, (d.get('round') or s.get('next') or {}).get('rally'), 1)
+
+
+def side_photo(d, x):
+    return _turn(SIDE_PHOTOS.get(x.get('kind')), (d.get('season') or {}).get('index') or 0)
+
+
 # ---------------------------------------------------------------------- the banner
-def hero(ig, d, subs, on):
+def hero(ig, d, subs, on, sub=None):
     """A strip over every page: the championship's logo, the season, the money and the place, over the rally's photo."""
     me, s = d.get('me') or {}, d.get('season') or {}
-    rd = d.get('round') or s.get('next') or {}
-    pic = picture(RALLY_PHOTO.get(rd.get('rally') or '', 'remix'), PAGE_W, HERO_H, fade=False)
-    back = img(pic, PAGE_W, HERO_H) if pic else size(box(None, bg=BLACK), w=PAGE_W, h=HERO_H)
-    veil = size(box(None, bg=BLACK, a=0.78), w=PAGE_W, h=HERO_H)
+    # (the picture stands between the words on both sides, faded into the black: across the whole page it was a 14:1 cut,
+    # a car's door; careerart/strip-veil.png is its two faded ends)
+    pic = picture(page_photo(d, sub or on), STRIP_W, HERO_H, fade=False)
+    back = size(box(None, bg=STRIP_BG), w=PAGE_W, h=HERO_H)
+    veil = row(size(sp(), w=STRIP_X), size(stack(img(pic, STRIP_W, HERO_H), img(os.path.join(ART_DIR, 'strip-veil.png'), STRIP_W, HERO_H)), w=STRIP_W, h=HERO_H)) \
+        if pic else None
     colour = TIER_C.get(me.get('tier'), ACC)
     mine = next((r for r in d.get('standings') or [] if r.get('me')), None)
     zone = (mine or {}).get('zone') if (mine or {}).get('rounds') else None
@@ -221,6 +266,8 @@ def hero(ig, d, subs, on):
     mark = logo('champ', me.get('champ'), 330)
     held = me.get('held') or 0
     pts = (mine or {}).get('points', 0)
+    # (nobody has a point before the first rally is settled: no place yet, let alone a promotion)
+    scored = any(r.get('points') for r in d.get('standings') or [])
     words = row(size(box(None, bg=colour), w=6, h=HERO_H), sp(20),
                 mark or txt((me.get('champName') or '').upper(), 40, 'bold', WHITE), sp(30),
                 col(txt((s.get('name') or '').upper(), 24, 'bold', WHITE), txt(when, 16, 'bold', ACC_TEXT, sp=80),
@@ -228,8 +275,8 @@ def hero(ig, d, subs, on):
                 sp(fill=1),
                 col(kicker(_('money')), txt(eur(me.get('money')), 40, 'bold', WHITE),
                     txt(_('%s HELD IN BIDS') % eur(held) if held else ' ', 14, 'bold', MUTED)), sp(60),
-                col(kicker(_('championship')), txt(('P%d' % mine['pos']) if mine else '-', 40, 'bold', GOOD if zone == 'up' else BAD if zone == 'down' else WHITE),
-                    txt((_('PROMOTION PLACE') if zone == 'up' else _('RELEGATION PLACE') if zone == 'down' else _('OF %d') % len(d.get('standings') or []))
+                col(kicker(_('championship')), txt(('P%d' % mine['pos']) if mine and scored else '-', 40, 'bold', GOOD if zone == 'up' else BAD if zone == 'down' else WHITE),
+                    txt(_('NO POINTS YET') if not scored else (_('PROMOTION PLACE') if zone == 'up' else _('RELEGATION PLACE') if zone == 'down' else _('OF %d') % len(d.get('standings') or []))
                         + '  ·  ' + _('%d PTS') % pts, 14, 'bold', SOFT)), sp(34), va='c')
     top = size(stack(back, veil, dict(words, al='f', va='f')), w=PAGE_W, h=HERO_H, clip=True)
     return col(top, tabs(tab_id(TAB, 'sub'), subs, on, pad=[0, 12, 0, 16]))
@@ -313,7 +360,7 @@ def _rally_card(ig, d, cr, w):
     h = 340
     nxt = None if rd else s.get('next')
     shown = rd or nxt or {}
-    pic = picture(RALLY_PHOTO.get(shown.get('rally') or '', 'remix'), w, h)
+    pic = picture(rally_photo(d, shown.get('rally')), w, h)
     back = img(pic, w, h) if pic else size(box(None, bg=PANEL2), w=w, h=h)
     if rd:
         mine = rd.get('me') or {}
@@ -444,8 +491,9 @@ def _goals(d, w):
     return row(tbox, sp(GAP), rbox, va='t')
 
 
-def _repairs(d, car, w=200, label_w=110):
-    """A car's parts that aren't new: each one's life, and its price to mend it; all of them at once."""
+def _repairs(d, car, w=200, label_w=150, wide=False):
+    """A car's parts that aren't new: each one's life, and its price to mend it; all of them at once. wide: with room for
+    two columns (the garage), for a car with more than six of them; else the six worst."""
     q = car.get('repair') or {}
     lines = sorted(q.get('lines') or [], key=lambda x: x.get('life') or 0)
     if not lines:
@@ -453,14 +501,24 @@ def _repairs(d, car, w=200, label_w=110):
     locked = bool(car.get('listed'))
     free = (d.get('me') or {}).get('spendable') or 0
     rows = []
-    for i, x in enumerate(lines):
+    two = wide and len(lines) > 6
+    more = len(lines) - 6 if len(lines) > 6 and not wide else 0
+    if two:
+        w = 80
+    for i, x in enumerate(lines[:6] if more else lines):
         pay = x.get('pay', x['cost'])                     # (less the garage cards in hand: the STORE's)
         can = not locked and pay <= free
         rows.append(row(size(txt(part_name(x['part']).upper(), 15, 'bold', FG2, sp=60), w=label_w), _bar(x['life'], w),
                         size(txt(' %d %%' % round(x['life']), 16, 'bold', WHITE), w=70),
-                        quiet(tab_id(TAB, 'fix', '%s:%s' % (car['id'], x['part'])), _('MEND  ·  %s') % eur(pay), sz=14) if can else
+                        quiet(tab_id(TAB, 'fix', '%s:%s' % (car['id'], x['part'])), eur(pay) if two else _('MEND  ·  %s') % eur(pay), sz=14) if can else
                         txt(eur(pay), 15, 'bold', MUTED),
-                        txt('  ' + _('card %s') % eur(pay - x['cost'], True), 14, 'bold', GOOD) if pay < x['cost'] else None, va='c', pad=[0, 0 if i == 0 else 8, 0, 0]))
+                        None if two else txt('  ' + _('card %s') % eur(pay - x['cost'], True), 14, 'bold', GOOD) if pay < x['cost'] else None, va='c', pad=[0, 0 if i == 0 else 8, 0, 0]))
+    if two:
+        half = (len(rows) + 1) // 2
+        rows[half] = dict(rows[half], pad=[0, 0, 0, 0])
+        rows = [row(size(col(*rows[:half]), w=400), sp(30), size(col(*rows[half:]), w=400), va='t')]
+    if more:
+        rows.append(link(tab_id(TAB, 'sub', 'garage'), _('and %d more parts  ›') % more, pad=[0, 8, 0, 0]))
     if len(lines) > 1 and not locked and q.get('pay', q.get('total') or 0) <= free:
         rows.append(row(quiet(tab_id(TAB, 'repair', car['id']), _('MEND IT ALL  ·  %s') % eur(q.get('pay', q.get('total'))), sz=15), pad=[0, 12, 0, 0]))
     if car.get('patch'):
@@ -608,7 +666,7 @@ def _side_cards(ig, d, cr, now):
     for i, x in enumerate(sides):
         open_ = x.get('status') == 'open'
         sp_ = x.get('sponsor') or {}
-        pic = picture(RALLY_PHOTO.get(x.get('rally') or '', 'remix'), cw, ph)
+        pic = picture(side_photo(d, x), cw, ph)
         back = img(pic, cw, ph) if pic else size(box(None, bg=PANEL2), w=cw, h=ph)
         top = row(chip(SIDE_LABEL.get(x.get('kind'), ''), bg=_hex(sp_.get('color')) if sp_ else (ACC if open_ else BLACK)), sp(fill=1),
                   chip(_('OPEN NOW'), fg=BG, bg=GOOD) if open_ else chip(_('WEEK %d') % x.get('week', 0), bg=BLACK))
@@ -735,7 +793,7 @@ def garage(ig, d, cr, m):
             if own and est.get('lo') else col(kicker(_('to borrow')), txt(_('%s an event') % eur(c.get('rent')), 22, 'bold', WHITE), al='r') if c.get('rent') else None
         body = col(row(col(txt(c['name'].upper(), 28, 'bold', WHITE), txt('  ·  '.join(x for x in (c.get('cls'), _chassis(c), _story(c)) if x), 14, 'bold',
                                                                            MUTED, sp=40)), sp(fill=1), worth, va='t'),
-                   size(chips, pad=[0, 8, 0, 14]), _repairs(d, c),
+                   size(chips, pad=[0, 8, 0, 14]), _repairs(d, c, wide=True),
                    row(*acts, pad=[0, 14, 0, 0]) if acts else None, fill=1)
         cards.append(_panel(row(ig_packs.card(ig_packs.of_car(c), 236), sp(26), body, va='t'), w=LEFT_W, pad=[0, 0, 0, 14]))
     if not cr.active_car():
@@ -985,13 +1043,17 @@ def calendar(ig, d, cr):
             fg = BG if kind == 'finale' else WHITE
             face = col(txt((_('FINALE') if kind == 'finale' else _('RALLY %d') % r.get('no', 0)) + ('  ·  P%s' % res if res else ''),
                            12, 'bold', fg, sp=100), txt((r.get('rally') or '').upper(), max(12, min(22, int((span * cw - 22) * 1.5 / max(1, len(r.get('rally') or ''))))), 'bold', fg))
-            bars.append(size(box(face, bg=bg, p=[10, 8, 10, 8]), w=span * cw + (span - 1) * gap, h=78, pad=[0 if not bars else gap, 0, 0, 0]))
+            bw, pad = span * cw + (span - 1) * gap, [0 if not bars else gap, 0, 0, 0]
+            pic = picture(rally_photo(d, r.get('rally'), 2), bw, 118)
+            # (its picture over its name in its colour)
+            bars.append(size(col(size(img(pic, bw, 118) if pic else box(None, bg=PANEL2), w=bw, h=118), size(box(face, bg=bg, p=[10, 8, 10, 8]), w=bw, h=62)),
+                             w=bw, h=180, pad=pad))
         else:
             x = sides.get(wk)
             words = (SIDE_LABEL.get(x.get('kind')) if x else _('OFF-SEASON') if kind == 'off' else '')
             bars.append(size(box(col(txt(_('SIDE') if x else _('WEEK 13') if kind == 'off' else '', 11, 'bold', MUTED, sp=100),
                                      txt(words, 13, 'bold', WHITE, wrap=True)),
-                                 bg=PANEL2 if x else BLACK, ol=LINE2, p=[8, 8, 8, 8]), w=cw, h=78, pad=[0 if not bars else gap, 0, 0, 0]))
+                                 bg=PANEL2 if x else BLACK, ol=LINE2, p=[8, 8, 8, 8]), w=cw, h=180, pad=[0 if not bars else gap, 0, 0, 0]))
         i += span
     fr = None
     if warriors:
@@ -1046,8 +1108,7 @@ def press(ig, d, cr, m):
         store[:] = [None] * len(qs)
     k = min(m.get('pq', 0), len(qs) - 1) if qs else 0
     q = qs[k] if qs else {}
-    rd = d.get('round') or (d.get('season') or {}).get('next') or {}
-    pic = picture(RALLY_PHOTO.get(rd.get('rally') or '', 'remix'), LEFT_W, 230)
+    pic = picture(_turn(('podium-3', 'podium-1'), ((d.get('season') or {}).get('index') or 0) + ((d.get('season') or {}).get('rally') or 0)), LEFT_W, 230)
     back = img(pic, LEFT_W, 230) if pic else size(box(None, bg=PANEL2), w=LEFT_W, h=230)
     top = size(stack(back, size(box(None, bg=BLACK, a=0.7), w=LEFT_W, h=230),
                      col(row(chip(_('PRESS'), bg=ACC), sp(8), chip((pr.get('title') or '').upper(), bg=BLACK), sp(8),
@@ -1169,8 +1230,8 @@ def click(ig, action, arg):
         c = cr.car(int(cid)) if cid.isdigit() else None
         line = next((x for x in ((c or {}).get('repair') or {}).get('lines') or [] if x['part'] == part), None)
         if line:
-            ig.ask(_('MEND'), [_('%s: the %s back to new for %s.') % (c['name'], part_name(part).lower(), eur(line.get('pay', line['cost'])))],
-                   _('MEND'), lambda: cr.act('car/repair', {'id': c['id'], 'parts': [part]}, _('Done: the %s is as new.') % part_name(part).lower()))
+            ig.ask(_('MEND'), [_('%s: the %s back to new for %s.') % (c['name'], part_name(part), eur(line.get('pay', line['cost'])))],
+                   _('MEND'), lambda: cr.act('car/repair', {'id': c['id'], 'parts': [part]}, _('Done: the %s is as new.') % part_name(part)))
     elif action in ('bid', 'bidlo'):
         lot = next((x for x in (d.get('auction') or {}).get('lots') or [] if str(x['id']) == str(arg)), None)
         if lot:
@@ -1202,7 +1263,8 @@ def click(ig, action, arg):
             cr.act('car/select', {'id': c['id']}, _('Done: you race the %s.') % c['name'])
         elif action == 'repair':
             q = c.get('repair') or {}
-            ig.ask(_('MEND IT ALL'), [_('%s: %s back to new for %s.') % (c['name'], ', '.join(part_name(x['part']).lower() for x in q.get('lines') or []),
+            ig.ask(_('MEND IT ALL'), [_('%s: %s back to new for %s.') % (c['name'], ', '.join(part_name(x['part']) for x in q.get('lines') or []) if len(q.get('lines') or []) <= 5
+                                                                  else _('all %d parts') % len(q['lines']),
                                                                          eur(q.get('pay', q.get('total'))))],
                    _('MEND'), lambda: cr.act('car/repair', {'id': c['id']}, _('Done: the %s is as new.') % c['name']))
         elif action == 'sell':
@@ -1220,19 +1282,13 @@ def click(ig, action, arg):
         p = next((x for x in (d.get('store') or {}).get('packs') or [] if x['key'] == arg), None)
         if p:
             def table():
-                m['pack'], m['turned'] = (((cr.data or {}).get('store') or {}).get('last') or {}).get('id'), []
+                ig_packs.opened(ig, m, ((cr.data or {}).get('store') or {}).get('last'))
             ig.ask(_('OPEN A PACK'), [_('A %s pack for %s?') % (p['name'].lower(), eur(p['price'])),
                                       _('What is in it is luck: on average less than it costs.')],
-                   _('OPEN'), lambda: cr.act('pack', {'pack': arg}, _('Your pack is on the table: turn the cards.'), table))
-    elif action == 'turn':
-        cards = ((d.get('store') or {}).get('last') or {}).get('cards') or []
-        turned = m.setdefault('turned', [])
-        for i in range(len(cards)) if arg == 'all' else [int(arg)] if str(arg).isdigit() else []:
-            if i < len(cards) and i not in turned:
-                turned.append(i)
+                   _('OPEN'), lambda: cr.act('pack', {'pack': arg}, '', table))
+    elif action in ('tear', 'turn', 'skipwalk', 'packsound', 'packdone'):
+        ig_packs.click(ig, m, d.get('store') or {}, action, arg)
         cr.msg = ''
-    elif action == 'packdone':
-        m['pack'], m['turned'] = None, []
     elif action == 'gcar':
         m['gcar'] = arg
     elif action == 'stchamp':
@@ -1292,7 +1348,7 @@ def page(ig, sub, subs):
         return col(tabs(tab_id(TAB, 'sub'), subs, sub, pad=[0, 0, 0, 14]), _say(cr), start_page(ig, d, subs))
     m = ig.mem(TAB)
     if sub == 'store' and m.get('pack'):            # (a pack on the table: nothing but it)
-        table = ig_packs.opening(d.get('store') or {}, m, (d.get('me') or {}).get('spendable') or 0)
+        table = ig_packs.opening(d.get('store') or {}, m, (d.get('me') or {}).get('spendable') or 0, ig.app.s.get('packSound', True))
         if table:
             return table
     if sub == 'store':
@@ -1306,4 +1362,4 @@ def page(ig, sub, subs):
     on = {'press': 'event', 'calendar': 'event', 'auctions': 'garage', 'store': 'garage', 'showroom': 'garage'}.get(sub, sub)
     back = row(link(tab_id(TAB, 'sub', on), '‹  ' + dict(subs)[on]), pad=[0, 0, 0, 12]) if on != sub else None
     inner = col(back, inner) if back else inner
-    return col(hero(ig, d, subs, on), _say(cr), inner)
+    return col(hero(ig, d, subs, on, sub), _say(cr), inner)

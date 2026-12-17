@@ -197,6 +197,18 @@ MENU_H = 520                           # CAREER's two tiles (the user, 11 Dec 20
 # and coming soon. Another one is licence")
 
 
+def _pro_state(ig):
+    """ROAD TO PRO's tile: (its chip's words, the chip's colour, locked), and the lines under it when it is open."""
+    if not ROAD_TO_PRO:
+        return _('COMING SOON'), LINE2, True
+    d = getattr(getattr(ig.app, 'career', None), 'data', None) or {}
+    if d.get('closed'):
+        return _('OPENS SOON'), LINE2, False
+    if (d.get('round') or {}).get('status') == 'open':
+        return _('RALLY OPEN NOW'), GOOD, False
+    return (_('YOUR SEASON') if d.get('started') else _('OPEN')), WHITE, False
+
+
 def menu(ig):
     """CAREER's front: ROAD TO PRO (CAREER's seasons, ig_careerpages.py: locked, coming soon) and LICENCE (below)."""
     lc = _lc(ig)
@@ -219,7 +231,7 @@ def menu(ig):
 
     pro = face('career-pro', _('CAREER'), _('ROAD TO PRO'),
                [_('Seasons, a sponsor, a rival to beat and your own cars: from club rallies to the world championship.')],
-               _('COMING SOON'), LINE2, True)
+               *_pro_state(ig))
     if held:
         state = _('YOUR LICENCE: %s') % held['name'].upper() + (' · ' + _('GOLD') if held.get('gold') else '')
     else:

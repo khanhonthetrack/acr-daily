@@ -9,7 +9,10 @@ silver in good shape, gold new, black and gold ex-works, rust a wreck, violet a 
 The frames, packs and pictures are drawn for ACR Daily (tools/career_art/packs.cjs), the movement is the mod's (appui.lua
 anim_tick: a node's `an`)."""
 import os
+import random
+import time
 
+from . import settings
 from .career import eur
 from .i18n import _
 from .ingamekit import (BAD, BG, FG2, LINE2, MUTED, PANEL2, SOFT, WHITE, box, btn, chip, col, empty,
@@ -104,16 +107,18 @@ def of_car(x, tier=None):
     cond = x.get('condition') or {}
     lives = [v for v in cond.values() if isinstance(v, (int, float))]
     low = min(lives) if lives else 100
+    # (a wreck by what drives it: a retirement smashes the bodywork and the lights of a car that is sound under them)
+    core = min(cond.get(p, 100) for p in ('Engine', 'GearBox', 'Radiator'))
     new = not lives and not (x.get('rounds') or 0)
-    state = 'works' if x.get('origin') == 'works' else 'wreck' if low < 40 else 'new' if new else 'good' if low >= 85 else 'worn'
+    state = 'works' if x.get('origin') == 'works' else 'wreck' if core < 40 else 'new' if new else 'good' if low >= 85 else 'worn'
     return {'kind': 'car', 'car': x.get('car'), 'name': x.get('name'), 'cls': x.get('cls'), 'state': state, 'condition': cond, 'rating': x.get('rating'),
             'rounds': x.get('rounds') or 0, 'km': x.get('km') or 0, 'guide': x.get('value') or x.get('guide') or 0}
 
 
 # ---------------------------------------------------------------------- a card
-def card(c, w=CW, key=None, walk=False):
+def card(c, w=CW, key=None, walk=False, d0=0.0):
     """A card face up, w wide. key: its movement's id (turned over as it comes: the mod plays it once); walk: a car's, its
-    parts coming in one after the other."""
+    parts coming in one after the other; d0: all of it that much later."""
     k = w / float(CW)
     h = int(round(CH * k))
     sk = skin(c)
@@ -130,7 +135,7 @@ def card(c, w=CW, key=None, walk=False):
         return at(x, y, size(txt(words_, max(9, u(sz)), f, fg, j=1, wrap=wrap, sh=fg == WHITE), w=u(CW - 2 * x)), **o)
 
     def come(name, d, frames):
-        return {'an': {'id': '%s:%s' % (key, name), 'd': d, 'k': frames}} if key and walk else {}
+        return {'an': {'id': '%s:%s' % (key, name), 'd': d + d0, 'k': frames}} if key and walk else {}
     f = pic('card-%s' % sk)
     parts = [img(f, w, h) if f else size(box(None, bg=PANEL2, ol=GRADE_C.get(c.get('grade'), LINE2), olw=2), w=w, h=h)]
     if car:
@@ -149,7 +154,7 @@ def card(c, w=CW, key=None, walk=False):
         cw = 52
         parts.append(at(35, 332, row(*[size(col(txt(a, u(13), 'bold', 'D4D4D8', j=1, al='f'), txt(b, u(21), 'bold', fg, j=1, al='f', sh=True)), w=u(cw)) for a, b, fg in nums]),
                         **come('stats', 0.9, [[0, {'y': u(12), 'o': 0}], [0.25, {'y': 0, 'o': 1}]])))
-        parts.append(centred(396, _('WORTH %s') % eur(c.get('guide')), 15, 'E4E4E7'))
+        parts.append(centred(396, _('WORTH %s') % eur(c.get('guide')), 15, 'E4E4E7', **come('worth', 0.95, [[0, {'o': 0}], [0.25, {'o': 1}]])))
     else:
         big, what = words(c)[0], brief(c)
         p = pic('icon-%s' % c.get('kind'))
@@ -160,7 +165,7 @@ def card(c, w=CW, key=None, walk=False):
         parts.append(centred(398, GRADE.get(c.get('grade'), ''), 14, GRADE_C.get(c.get('grade'), WHITE)))
     n = size(stack(*[p for p in parts if p]), w=w, h=h)
     if key:
-        n['an'] = {'id': key, 'k': [[0, {'sx': 0.0}], [0.22, {'sx': 1.0}, 'out'], [0.30, {'s': 1.06}], [0.46, {'s': 1.0}]]}
+        n['an'] = {'id': key, 'd': d0, 'k': [[0, {'sx': 0.0}], [0.22, {'sx': 1.0}, 'out'], [0.30, {'s': 1.06}], [0.46, {'s': 1.0}]]}
     return n
 
 
@@ -171,56 +176,193 @@ def back(pack, w=CW):
 
 
 # ---------------------------------------------------------------------- an opening
-T_BURST = 2.05                          # (seconds from its start: the pack dropped, shaken, gone; then its cards)
+SOUNDS = os.path.join(DIR, 'sounds')
+WALK_S = 3.5                            # a car's walk-out (its tier, what it is, its rating, the car), then its card
 
 
-def opening(st, m, free=0):
-    """The pack on the table: None when there is none. The whole of it is one tree: the mod plays it (drop, shake, burst, the
-    cards flying out), a card turned is a new tree with that card face up."""
+def sound(app, name):
+    """One of the opening's sounds (tools/career_art/sounds.py: made for it), unless it is off (its button on the opening)."""
+    if not (getattr(app, 's', None) or {}).get('packSound', True):
+        return
+    p = os.path.join(SOUNDS, name + '.wav')
+    if not os.path.isfile(p):
+        return
+    try:
+        import winsound
+        winsound.PlaySound(p, winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT)
+    except Exception:                                # (no sound card, not Windows: a silent opening)
+        pass
+
+
+def opened(ig, m, last):
+    """A pack just bought: on the table, closed."""
+    m['pack'], m['turned'], m['torn'], m['walk'] = (last or {}).get('id'), [], False, None
+    sound(ig.app, 'drop')
+
+
+def click(ig, m, st, action, arg):
+    """The opening's clicks: the pack torn, a card turned, all of them, a walk-out skipped, the sound on or off."""
+    last = st.get('last') or {}
+    cards = last.get('cards') or []
+    turned = m.setdefault('turned', [])
+    if action == 'tear':
+        if not m.get('torn'):
+            m['torn'] = True
+            sound(ig.app, 'open-%s' % (last.get('pack') or 'gold'))
+    elif action == 'turn':
+        new = [i for i in (range(len(cards)) if arg == 'all' else [int(arg)] if str(arg).isdigit() else []) if i < len(cards) and i not in turned]
+        turned += new
+        car = next((i for i in new if cards[i].get('kind') == 'car'), None)
+        if car is not None:
+            m['walk'] = {'i': car, 't': time.monotonic(), 'd': 0.5 if len(new) > 1 else 0.0}
+            sound(ig.app, 'walk')
+        elif new:
+            sound(ig.app, 'epic' if any(cards[i].get('grade') == 'epic' for i in new) else 'turn')
+    elif action == 'skipwalk':
+        if m.get('walk'):
+            m['walk'] = {'i': m['walk']['i'], 't': -1e9, 'd': 0.0, 'cut': True}
+    elif action == 'packsound':
+        ig.app.s['packSound'] = not ig.app.s.get('packSound', True)
+        try:
+            settings.save(ig.app.s)
+        except Exception:
+            pass
+    elif action == 'packdone':
+        m['pack'], m['turned'], m['torn'], m['walk'] = None, [], False, None
+    else:
+        return False
+    return True
+
+
+def _at(x, y, node, **o):
+    return dict(node, pad=[int(x), int(y), 0, 0], al='l', va='t', **o)
+
+
+def _walk(c, pid, d):
+    """A car's walk-out over the stage: its tier, what it is, its rating, then the car itself coming in (clicked: skipped)."""
+    cx = STAGE_W // 2
+    sk = skin(c)
+    colour = {'wreck': 'E08A52', 'bronze': PACK_C['bronze'], 'silver': PACK_C['silver'], 'gold': PACK_C['gold'], 'works': 'FFD84A', 'hero': 'D68BFF', 'icon': 'FFF2C9'}.get(sk, WHITE)
+    ray = pic('burst-%s' % ('epic' if sk == 'hero' else 'rare' if sk == 'silver' else 'gold'))
+
+    def word(name, w_, sz, t0, t1, fg=WHITE):
+        return _at(cx - 800, 330 - sz // 2, size(txt(w_, sz, 'bold', fg, j=1, sh=True), w=1600), an={'id': '%s:w:%s' % (pid, name), 'd': d, 'k': [
+            [0, {'s': 2.6, 'o': 0, 'x': 0}], [t0, {'s': 2.6, 'o': 0}], [t0 + 0.16, {'s': 1.0, 'o': 1}, 'out'], [t1 - 0.14, {'s': 1.05, 'o': 1, 'x': 0}, 'lin'], [t1, {'o': 0, 'x': -420}, 'in']]})
+    tier = {'rookie': _('ROOKIE'), 'club': _('CLUB'), 'national': _('NATIONAL'), 'continental': _('CONTINENTAL'), 'world': _('WORLD')}.get(c.get('tier'), '')
+    veil = {'id': pid + ':w:veil', 'd': d, 'k': [[0, {'o': 0}], [0.18, {'o': 1}], [3.05, {'o': 1}], [3.4, {'o': 0}]]}
+    out = [dict(btn(tab_id(TAB, 'skipwalk', '1'), c=size(box(None, bg='040507', a=0.93), w=STAGE_W, h=STAGE_H), bg='-', hov='-', foc='-', p=[0, 0, 0, 0]), al='l', va='t', an=veil)]
+    if ray:
+        out.append(_at(cx - 520, 400 - 520, img(ray, 1040, 1040), an={'id': pid + ':w:ray', 'd': d, 'k': [
+            [0, {'s': 0.3, 'o': 0, 'a': 0}], [0.35, {'s': 0.8, 'o': 0.22}], [1.9, {'s': 0.95, 'o': 0.3, 'a': 30}, 'lin'], [2.1, {'s': 1.7, 'o': 0.85}, 'out'], [3.0, {'s': 1.5, 'o': 0.4, 'a': 55}, 'lin'], [3.3, {'o': 0}]]}))
+    out += [word('tier', tier, 150, 0.25, 1.05, colour), word('what', STATE.get(c.get('state'), ''), 150, 1.05, 1.85)]
+    out.append(_at(cx - 900, 90, size(txt('%d' % (c.get('rating') or 0), 300, 'bold', colour, j=1, sh=True), w=1800), an={'id': pid + ':w:ovr', 'd': d, 'k': [
+        [0, {'s': 3, 'o': 0, 'y': 110}], [1.85, {'s': 3, 'o': 0, 'y': 110}], [2.0, {'s': 1, 'o': 1, 'y': 110}, 'out'], [2.2, {'y': 110, 's': 1}], [2.45, {'y': -158, 's': 0.5}, 'io'], [3.05, {'o': 1}], [3.25, {'o': 0}]]}))
+    out.append(_at(cx - 520, 190, img('ue:car:%s' % c.get('car'), 1040, 585), an={'id': pid + ':w:car', 'd': d, 'k': [
+        [0, {'x': 1500, 'o': 0, 's': 1}], [2.1, {'x': 1500, 'o': 1}], [2.6, {'x': 0}, 'out'], [3.02, {'x': -30, 's': 1.03, 'o': 1}, 'lin'], [3.3, {'s': 0.5, 'o': 0}, 'in']]}))
+    out.append(_at(cx - 800, 700, size(txt(SHORT.get(c.get('car')) or (c.get('name') or '').upper(), 64, 'bold', WHITE, j=1, sh=True), w=1600), an={'id': pid + ':w:name', 'd': d, 'k': [
+        [0, {'y': 60, 'o': 0}], [2.35, {'y': 60, 'o': 0}], [2.6, {'y': 0, 'o': 1}], [3.05, {'o': 1}], [3.25, {'o': 0}]]}))
+    return out
+
+
+def opening(st, m, free=0, on=True):
+    """The pack on the table, the whole page: None when there is none. Closed: it drops in and waits for a click. Torn: its top
+    strip peels off, light and scraps of foil come out of it, its cards rise out of the bag, the bag falls away and they take
+    their places, face down, to be turned one by one; a car walks out first (_walk). Each step is one tree the mod plays by itself
+    (an: appui.lua); a click is a new tree, what had moved already staying where it was. on: its sound."""
     last = st.get('last') or {}
     if not last or m.get('pack') != last.get('id'):
         return None
     pack, cards = last.get('pack') or 'gold', last.get('cards') or []
     turned = m.setdefault('turned', [])
+    torn = bool(m.get('torn'))
     pid = 'pk%s' % last.get('id')
     n = len(cards)
+    cx = STAGE_W // 2
+    colour = PACK_C.get(pack, WHITE)
+    layers = [img(pic('stage'), STAGE_W, STAGE_H) if pic('stage') else size(box(None, bg='08090C'), w=STAGE_W, h=STAGE_H)]
+    glow = pic('burst-%s' % ('gold' if pack == 'gold' else 'rare' if pack == 'silver' else 'gold'))
+    title = col(txt(_('%s PACK') % pack.upper(), 44, 'bold', colour, sh=True))
+    layers.append(dict(row(quiet(tab_id(TAB, 'packsound', '1'), _('SOUND ON') if on else _('SOUND OFF'), sz=14, p=[14, 6, 14, 6], bg=BG)), al='r', va='t', pad=[0, 34, 36, 0]))
+    pw, ph = 400, 589
+    if not torn:
+        # ---- closed: it drops, bounces, and breathes until it is clicked
+        if glow:
+            layers.append(_at(cx - 470, 400 - 470, img(glow, 940, 940), an={'id': pid + ':idle', 'loop': True, 'd': 0.6, 'k': [
+                [0, {'o': 0.12, 's': 0.8, 'a': 0}], [1.1, {'o': 0.42, 's': 0.92, 'a': 8}, 'io'], [2.2, {'o': 0.12, 's': 0.8, 'a': 16}, 'io']]}))
+        whole = pic('pack-%s' % pack)
+        face = img(whole, pw, ph) if whole else size(box(txt(pack.upper(), 60, 'bold', BG, j=1), bg=colour, p=[20, 240, 20, 0]), w=pw, h=ph)
+        bob = size(btn(tab_id(TAB, 'tear', '1'), c=face, bg='-', hov='-', foc='-', p=[0, 0, 0, 0]), w=pw, h=ph, an={'id': pid + ':bob', 'loop': True, 'd': 0.9, 'k': [
+            [0, {'a': 0, 'y': 0, 's': 1}], [0.55, {'a': -1.4, 'y': -7}, 'io'], [0.8, {'a': 1.6}, 'io'], [0.95, {'a': -1.6}, 'io'], [1.1, {'a': 1.2, 's': 1.025}, 'io'], [1.3, {'a': 0}, 'io'], [2.2, {'y': 0, 's': 1}, 'io']]})
+        layers.append(_at(cx - pw // 2, 106, size(bob, w=pw, h=ph), an={'id': pid + ':drop', 'k': [
+            [0, {'y': -800, 'a': -9, 's': 1.15}], [0.38, {'y': 0, 'a': 2, 's': 1.0}, 'in'], [0.50, {'y': -34, 'a': -1}], [0.62, {'y': 0, 'a': 0}, 'in'], [0.69, {'y': -9}], [0.76, {'y': 0}, 'in']]}))
+        layers.append(_at(40, 30, title))
+        layers.append(dict(txt(_('CLICK THE PACK TO TEAR IT OPEN'), 24, 'bold', WHITE, sh=True), al='c', va='b', pad=[0, 0, 0, 62], an={'id': pid + ':ask', 'loop': True, 'd': 0.8, 'k': [
+            [0, {'o': 0.35}], [0.6, {'o': 1}, 'io'], [1.2, {'o': 0.35}, 'io']]}))
+        return size(stack(*layers), w=STAGE_W, h=STAGE_H, clip=True)
+    # ---- torn
+    DOWN = 236                                           # (the bag sinks as it opens, room over it for what comes out)
+    px, py = cx - pw // 2, 106
     gap = 24 if n < 5 else 18
     cw = CW if n < 5 else 328
     x0 = (STAGE_W - n * cw - (n - 1) * gap) // 2
     y0 = 196
-    cx = STAGE_W // 2
-
-    def at(x, y, node, **o):
-        return dict(node, pad=[int(x), int(y), 0, 0], al='l', va='t', **o)
-    best = max([('common', 'rare', 'epic').index(c.get('grade')) for c in cards if c.get('grade') in GRADE] or [0])
-    ray = pic('burst-%s' % ('epic' if best == 2 and pack != 'gold' else 'gold' if pack == 'gold' else 'rare'))
-    layers = [img(pic('stage'), STAGE_W, STAGE_H) if pic('stage') else size(box(None, bg='08090C'), w=STAGE_W, h=STAGE_H)]
-    if ray:
-        layers.append(at(cx - 480, 430 - 480, img(ray, 960, 960), an={'id': pid + ':burst', 'k': [
-            [0, {'s': 0.2, 'o': 0, 'a': 0}], [0.7, {'o': 0}], [T_BURST - 0.15, {'s': 0.75, 'o': 0.55, 'a': 8}], [T_BURST + 0.1, {'s': 1.9, 'o': 1, 'a': 12}, 'out'],
-            [T_BURST + 1.1, {'s': 1.5, 'o': 0.0, 'a': 30}]]}))
-    pp = pic('pack-%s' % pack)
-    if pp:
-        shake = [[0.75 + i * 0.075, {'a': (1 if i % 2 else -1) * (0.8 + i * 0.42), 'x': (1 if i % 2 else -1) * (1 + i * 0.55)}, 'io'] for i in range(16)]
-        layers.append(at(cx - 200, 110, img(pp, 400, 589), an={'id': pid + ':pack', 'k': [
-            [0, {'y': -760, 's': 1.15, 'o': 1, 'a': -7, 'x': 0}], [0.42, {'y': 0, 'a': 2, 's': 1.0}, 'in'], [0.52, {'y': -26, 'a': 0}], [0.64, {'y': 0}, 'in'], *shake,
-            [T_BURST - 0.1, {'s': 1.1, 'o': 1}], [T_BURST + 0.14, {'s': 1.9, 'o': 0}, 'out']]}))
+    walk = m.get('walk') or {}
+    walking = bool(walk) and not walk.get('cut') and time.monotonic() - walk.get('t', 0) < WALK_S + walk.get('d', 0) + 0.1
+    if glow:
+        layers.append(_at(cx - 480, 400 - 480, img(glow, 960, 960), an={'id': pid + ':flash', 'k': [
+            [0, {'s': 0.8, 'o': 0.2, 'a': 0}], [0.42, {'s': 0.9, 'o': 0.5}], [0.56, {'s': 1.9, 'o': 1}, 'out'], [1.5, {'s': 1.6, 'o': 0.35, 'a': 20}, 'lin'], [2.1, {'o': 0, 'a': 30}]]}))
+    if pic('beam-%s' % pack):
+        layers.append(_at(cx - 450, py + DOWN + 70 - 620, img(pic('beam-%s' % pack), 900, 620), an={'id': pid + ':beam', 'pv': [0.5, 1.0], 'k': [
+            [0, {'sy': 0.02, 'sx': 0.5, 'o': 0}], [0.24, {'sy': 0.05, 'sx': 0.6, 'o': 0}], [0.5, {'sy': 1.0, 'sx': 1.0, 'o': 1}, 'out'], [1.45, {'sx': 1.12, 'o': 0.9}, 'io'], [1.85, {'o': 0, 'sy': 1.15}]]}))
+    layers.append('cards')                              # (under the bag: they come out of it)
+    body, top = pic('packbody-%s' % pack), pic('packtop-%s' % pack)
+    if body and top:
+        layers.append(_at(px, py, img(body, pw, ph), an={'id': pid + ':body', 'k': [
+            [0, {'y': 0, 'a': 0, 's': 1, 'x': 0}], [0.08, {'a': -2.4, 'x': -5}, 'io'], [0.16, {'a': 2.2, 'x': 5}, 'io'], [0.24, {'a': 0, 'x': 0, 's': 1.05}, 'io'], [0.5, {'y': DOWN, 's': 1.0}, 'back'],
+            [0.75, {'a': -1.2}, 'io'], [0.95, {'a': 1.4}, 'io'], [1.15, {'a': -1.4}, 'io'], [1.35, {'a': 0, 'y': DOWN + 12}, 'io'], [1.5, {'y': DOWN - 14, 'a': 1}, 'io'], [1.95, {'y': 900, 'a': 13, 'x': 60}, 'in']]}))
+        layers.append(_at(px, py, img(top, pw, ph), an={'id': pid + ':top', 'pv': [0.93, 0.1], 'k': [
+            [0, {'a': 0, 'x': 0, 'y': 0, 'o': 1, 's': 1}], [0.08, {'a': 1.5}, 'io'], [0.14, {'a': 0.5}, 'io'], [0.40, {'a': 27, 'y': 40, 'x': 4}, 'in'], [0.52, {'a': 46, 'y': 20, 'x': 30}, 'lin'], [0.95, {'a': 210, 'x': 560, 'y': -330, 's': 1.2}, 'out'], [1.15, {'o': 0, 'y': -260}]]}))
+        rnd = random.Random(last.get('id') or 1)
+        for i in range(26):
+            f = pic('scrap-%s-%d' % (pack, i % 3))
+            if not f:
+                break
+            sx = rnd.uniform(-170, 170)
+            dx, up, t0 = sx * 2.2 + rnd.uniform(-160, 160), rnd.uniform(170, 430), 0.2 + (sx + 170) / 340.0 * 0.22
+            z = rnd.uniform(22, 52)
+            life = rnd.uniform(0.9, 1.5)
+            layers.append(_at(cx + sx, py + DOWN + 40, img(f, int(z), int(z)), an={'id': '%s:bit%d' % (pid, i), 'd': t0, 'k': [
+                [0, {'x': 0, 'y': -DOWN * 0.7, 'a': 0, 'o': 0, 'sx': 1}], [0.03, {'o': 1}], [life * 0.4, {'y': -up, 'sx': -0.3}], [life, {'y': 420, 'a': rnd.uniform(-900, 900), 'x': dx, 'sx': 1}, 'in'], [life + 0.1, {'o': 0}]]}))
+    faces, over = [], []
+    mid = (n - 1) / 2.0
     for i, c in enumerate(cards):
         x = x0 + i * (cw + gap)
-        on = i in turned
+        on_ = i in turned
+        fx, fy = cx - x - cw / 2.0 + (i - mid) * (46 if n > 3 else 70), py + DOWN - y0
+        # out of the bag: up behind its front, a fan over its mouth, then to its own place
+        fly = {'id': '%s:fly%d' % (pid, i), 'k': [
+            [0, {'x': cx - x - cw / 2.0, 'y': fy + 40, 's': 0.86, 'a': 0, 'o': 0}], [0.44, {'y': fy + 40, 'x': cx - x - cw / 2.0, 'a': 0, 'o': 1}],
+            [0.95 + i * 0.07, {'y': fy - 262 + abs(i - mid) * 16, 'x': fx, 'a': (i - mid) * 6.5, 's': 0.86}, 'back'], [1.5 + i * 0.05, {'y': fy - 270 + abs(i - mid) * 16, 'x': fx, 'a': (i - mid) * 6.5, 's': 0.86}, 'io'],
+            [2.05 + i * 0.07, {'x': 0, 'y': 0, 's': 1, 'a': 0}, 'back']]}
         if c.get('grade') == 'epic' and pic('burst-epic'):        # (an epic card glows, face down too)
-            layers.append(at(x + cw / 2 - 330, y0 + 230 - 330, img(pic('burst-epic'), 660, 660), an={'id': '%s:glow%d' % (pid, i), 'd': T_BURST + 0.7, 'k': [
-                [0, {'s': 0.5, 'o': 0}], [0.8, {'s': 0.85, 'o': 0.5 if on else 0.32}]]}))
-        fly = {'id': '%s:fly%d' % (pid, i), 'd': T_BURST + 0.05 + i * 0.11, 'k': [
-            [0, {'x': cx - x - cw / 2, 'y': 60, 's': 0.25, 'a': (i - (n - 1) / 2.0) * 22, 'o': 0}], [0.08, {'o': 1}], [0.55, {'x': 0, 'y': 0, 's': 1, 'a': 0}, 'back']]}
-        if on:
-            layers.append(at(x, y0, card(c, cw, key='%s:c%d' % (pid, i), walk=True)))
+            faces.append(_at(x + cw / 2 - 330, y0 + 230 - 330, img(pic('burst-epic'), 660, 660), an={'id': '%s:glow%d' % (pid, i), 'd': 2.4 + i * 0.07, 'k': [
+                [0, {'s': 0.5, 'o': 0}], [0.8, {'s': 0.85, 'o': 0.5 if on_ else 0.32}]]}))
+        if on_:
+            d0, tag = 0.0, 'c'
+            if walk.get('i') == i:
+                d0, tag = (0.0, 'cut') if walk.get('cut') else (WALK_S - 0.45 + walk.get('d', 0), 'c')
+            elif turned.index(i) and len(turned) == n and walk.get('d'):
+                d0 = 0.07 * i
+            faces.append(_at(x, y0, card(c, cw, key='%s:%s%d' % (pid, tag, i), walk=True, d0=d0)))
         else:
-            layers.append(dict(at(x, y0, size(btn(tab_id(TAB, 'turn', str(i)), c=back(pack, cw), bg='-', hov='-', foc='FFFFFF33', p=[0, 0, 0, 0]), w=cw)), an=fly))
+            faces.append(dict(_at(x, y0, size(btn(tab_id(TAB, 'turn', str(i)), c=back(pack, cw), bg='-', hov='-', foc='-', p=[0, 0, 0, 0]), w=cw)), an=fly))
+        if walk.get('i') == i and walking:
+            over = _walk(c, pid, walk.get('d', 0))
+    k = layers.index('cards')
+    layers[k:k + 1] = faces
     done = all(i in turned for i in range(n))
-    layers.append(at(40, 30, col(txt(_('%s PACK') % (last.get('pack') or '').upper(), 44, 'bold', PACK_C.get(pack, WHITE), sh=True),
-                                 dict(txt(_('It is all yours.') if done else _('Turn your cards.'), 19, 'semi', SOFT, sh=True),
-                                      an={'id': pid + ':say', 'd': T_BURST + 0.9, 'k': [[0, {'o': 0}], [0.3, {'o': 1}]]}))))
+    layers.append(_at(40, 30, col(title, dict(txt(_('It is all yours.') if done else _('Turn your cards.'), 19, 'semi', SOFT, sh=True),
+                                              an={'id': pid + ':say', 'd': 2.5, 'k': [[0, {'o': 0}], [0.3, {'o': 1}]]}))))
     again = next((p for p in st.get('packs') or [] if p.get('key') == pack), None)
     if again and (again.get('price') or 0) > free:
         again = None
@@ -228,8 +370,8 @@ def opening(st, m, free=0):
                            primary(tab_id(TAB, 'turn', 'all'), _('TURN THEM ALL'), sz=18, p=[28, 10, 28, 10]),
                            sp(14) if done and again else None,
                            quiet(tab_id(TAB, 'pack', pack), _('ANOTHER  ·  %s') % eur(again['price']), sz=18, p=[24, 11, 24, 11], bg=BG) if done and again else None),
-                       al='c', va='b', pad=[0, 0, 0, 44], an={'id': pid + ':go', 'd': T_BURST + 1.0, 'k': [[0, {'o': 0}], [0.3, {'o': 1}]]}))
-    return size(stack(*layers), w=STAGE_W, h=STAGE_H, clip=True)
+                       al='c', va='b', pad=[0, 0, 0, 44], an={'id': pid + ':go', 'd': 2.6, 'k': [[0, {'o': 0}], [0.3, {'o': 1}]]}))
+    return size(stack(*layers, *over), w=STAGE_W, h=STAGE_H, clip=True)
 
 
 # ---------------------------------------------------------------------- the cards in hand
@@ -259,10 +401,10 @@ def tile(d, w):
 
 
 # ---------------------------------------------------------------------- the STORE
-def store(d, m, tier, panel, head):
+def store(d, m, tier, panel, head, on=True):
     """The page: an opening when there is one on the table; else the three packs, the cards in hand, what can be in them."""
     st = d.get('store') or {}
-    table = opening(st, m, (d.get('me') or {}).get('spendable') or 0)
+    table = opening(st, m, (d.get('me') or {}).get('spendable') or 0, on)
     if table:
         return table
     rules = (d.get('rules') or {}).get('store') or {}

@@ -91,6 +91,23 @@ def texts(node):
     return out
 
 
+def anims(node):
+    """Every movement (an: appui.lua's) in a tree."""
+    out = []
+
+    def walk(n):
+        if isinstance(n, dict):
+            if isinstance(n.get('an'), dict):
+                out.append(n['an'])
+            for v in n.values():
+                walk(v)
+        elif isinstance(n, (list, tuple)):
+            for v in n:
+                walk(v)
+    walk(node)
+    return out
+
+
 SUBS = [k for k, _label in ig_career.SUBS if k != 'licences'] + list(ig_career.HIDDEN_SUBS)
 
 
@@ -380,8 +397,16 @@ class Actions(unittest.TestCase):
         self.assertEqual(ig.app.api.posted, [], 'asked first')
         ig.asked[3]()
         self.assertEqual(ig.app.api.posted, [('pack', {'pack': 'gold'})])
+        node = ig_career.page(ig)                                  # (closed: torn by a click on it)
+        self.assertEqual(ingamekit.check(node), [])
+        self.assertIn('career.tear:1', json.dumps(node))
+        self.assertNotIn('career.turn:', json.dumps(node))
+        ig_career.click(ig, 'tear', '1')
         node = ig_career.page(ig)                                  # (face down: nothing given away)
+        self.assertEqual(ingamekit.check(node), [])
+        self.assertNotIn('career.tear:', json.dumps(node))
         self.assertEqual(json.dumps(node).count('"career.turn:'), 5 + 1, 'five face down, and TURN THEM ALL')
+        self.assertNotIn(ig_packs.SHORT[last['cards'][4]['car']], texts(node))
         ig_career.click(ig, 'turn', '0')
         node = ig_career.page(ig)
         self.assertEqual(ingamekit.check(node), [])
@@ -392,6 +417,13 @@ class Actions(unittest.TestCase):
         node = ig_career.page(ig)
         self.assertEqual(ingamekit.check(node), [])
         self.assertNotIn('career.turn:', json.dumps(node))
+        self.assertIn('career.skipwalk', json.dumps(node), 'the car walks out first')
+        ids = [a['id'] for a in anims(node)]
+        self.assertEqual(len(ids), len(set(ids)), 'each movement its own name: the mod remembers where each one is by it')
+        ig_career.click(ig, 'skipwalk', '1')
+        node = ig_career.page(ig)
+        self.assertEqual(ingamekit.check(node), [])
+        self.assertNotIn('career.skipwalk', json.dumps(node))
         self.assertIn(ig_packs.SHORT[last['cards'][4]['car']], texts(node))
         self.assertIn('%d' % last['cards'][4]['rating'], texts(node))
         ig_career.click(ig, 'packdone', '1')
@@ -409,10 +441,61 @@ class Actions(unittest.TestCase):
         self.assertTrue(any('Rookie 75 %  ·  Club 20 %' in w for w in texts(node)), 'the car\'s odds')
         e['store']['last']['cards'][4].update(state='new', condition={}, bill=0)
         ig = Ig(e, sub='store')
-        ig.m['career'].update(pack=last['id'], turned=[4])
+        ig.m['career'].update(pack=last['id'], turned=[4], torn=True)
         node = ig_career.page(ig)
         self.assertEqual(ingamekit.check(node), [])
         self.assertIn('BRAND NEW', texts(node))
+
+    def test_every_pack_torn_and_turned(self):
+        """Two, three and five cards, the sound off, a pack without a car."""
+        d = load('store')
+        for pack, n in (('bronze', 2), ('silver', 3), ('gold', 5)):
+            e = json.loads(json.dumps(d))
+            last = e['store']['last']
+            last['pack'], last['cards'] = pack, [c for c in last['cards'] if c['kind'] != 'car'][:n]
+            last['cards'] += [dict(last['cards'][0])] * (n - len(last['cards']))
+            ig = Ig(e, sub='store')
+            ig.app.s['packSound'] = False
+            ig_packs.opened(ig, ig.m['career'], last)
+            for action, arg in (('tear', '1'), ('turn', '0'), ('turn', 'all'), ('packsound', '1'), ('packsound', '1')):
+                ig_career.click(ig, action, arg)
+                self.assertEqual(ingamekit.check(ig_career.page(ig)), [], (pack, action))
+            node = ig_career.page(ig)
+            self.assertIn('career.packdone', json.dumps(node))
+            self.assertNotIn('career.skipwalk', json.dumps(node))
+            for name in ('body', 'top'):
+                self.assertTrue(os.path.isfile(ig_packs.pic('pack%s-%s' % (name, pack))))
+
+    def test_pictures_are_there_and_credited_and_not_repeated(self):
+        """Every picture a page names is in the app with its author and licence, and one page's are all different."""
+        from acr_daily import photos
+        meta = photos.meta()
+        for keys in list(ig_careerpages.RALLY_PHOTOS.values()) + list(ig_careerpages.PAGE_PHOTOS.values()) + list(ig_careerpages.SIDE_PHOTOS.values()):
+            for k in keys:
+                self.assertIn(k, meta)
+                self.assertTrue(os.path.isfile(os.path.join(photos.DIR, meta[k]['file'])), k)
+                self.assertTrue(meta[k]['author'] and meta[k]['licence'] and meta[k]['url'].startswith('https://'), k)
+        for sub in ('event', 'standings', 'garage', 'auctions', 'showroom', 'store', 'press', 'calendar'):
+            used = []
+            with mock.patch.object(ig_careerpages, 'picture', side_effect=lambda k, *a, **o: used.append(k)):
+                ig_career.page(Ig(load('started'), sub=sub))
+            self.assertEqual(len(used), len(set(used)), (sub, used))
+            self.assertNotIn('remix', used)
+
+    def test_every_part_the_game_names(self):
+        """The parts of a car retired in the game (17 Dec 2026), all named, none over its bar."""
+        for p in ('Bodywork', 'Clutch', 'FrontLights', 'Gauge', 'GearBox', 'Intercooler', 'Radiator', 'SuspensionRearLeft', 'Engine', 'RearLights', 'Turbo',
+                  'WheelGeometryFrontLeft', 'WindShield', 'SuspensionFrontRight', 'WheelGeometryRearLeft', 'BrakeFrontLeft', 'FrontDifferential', 'NewThing'):
+            n = career.part_name(p)
+            self.assertLessEqual(len(n), 18, n)
+            self.assertNotRegex(n, r'[a-z][A-Z]')
+        self.assertEqual(career.part_name('SuspensionRearLeft'), 'Suspension RL')
+        d = load('settled')
+        c = d['cars'][0]
+        c['repair']['lines'] = [{'part': 'Part%s' % chr(65 + i), 'life': 50 + i, 'cost': 10} for i in range(18)]
+        node = self.picked(d, c['id'])
+        self.assertEqual(ingamekit.check(node), [])
+        self.assertEqual(json.dumps(node).count('career.fix:'), 18)
 
     def picked(self, d, car):
         """GARAGE with that car picked."""
