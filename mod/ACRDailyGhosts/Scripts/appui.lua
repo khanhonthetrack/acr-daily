@@ -1434,6 +1434,7 @@ end
 
 function M.tick(t)
     frame = frame + 1
+    _G.ACRDAILY_MOUSE_BUSY = nil                         -- (said again below, every frame)
     if frame % 30 == 0 then pcall(dev_probe) end
     local okw, wa, wname = pcall(function()
         local w = UEHelpers.GetWorld()
@@ -1617,6 +1618,8 @@ function M.tick(t)
         end)
         menu.paused = ok and p == true
     end
+    -- (the free camera leaves the mouse alone meanwhile, its arrow shown: freecam.lua)
+    _G.ACRDAILY_MOUSE_BUSY = shown or menu.paused or chatbox ~= nil or rawget(_G, "ACRDAILY_TYPING") or nil
     local want_ov = on_stage and not shown and not menu.paused and state.data.overlay or nil
     if state.rev ~= menu.ov_rev or (want_ov == nil) ~= (ov == nil) then
         menu.ov_rev = state.rev
