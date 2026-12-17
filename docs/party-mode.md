@@ -170,7 +170,15 @@ The host chooses DAMAGE CARRIES OVER with a repair every 2, 3 or 4 stages, or FR
 now and who is next. It stays up afterwards. Signed-in players find the party on their driver page. Party rallies give no
 rating and no credits.
 
-### Changing drivers
+### Changing drivers in a daily (SS1, SS2)
+
+At the **Service Park** (the user, 17 Dec 2026). The driver finishes, stops at the stop control and goes on from the game's
+results to MAIN MENU, as on any daily, so the game's own time counts with every penalty in it. PARTY comes up by itself, names
+the next driver and, if they are READY, sends the game to their Service Park after 5 seconds (HOLD keeps it there). A panel at
+the Service Park says whose go it is: change seats, then START STAGE. Nothing of theirs is used until their clock starts.
+Whoever is READY goes first, in the order they joined. The CODRIVER daily and the time trial are started from PARTY by hand.
+
+### Changing drivers in a party rally
 
 Each stage's first driver starts from PARTY with START, a full load. Everyone after them gets in with the game's own
 **RESTART**: after the finish the line under the timer says "Next: Gran. Pause and RESTART before the stop control.", and

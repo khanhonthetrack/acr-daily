@@ -2814,7 +2814,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         """The timer's line under a finished run waiting for its official time: what saves it, or that it is saving."""
         if isinstance(self._saving(), float):
             return _('Official time next: the game is saving it')
-        return _('Official time next: go on from the results screen')
+        party = getattr(self, 'party', None)
+        return (party.after_line() if party is not None else None) or _('Official time next: go on from the results screen')
 
     def _render_saving(self):
         """The timer window while a finished run's official time is on its way: what saves it with a piece going across

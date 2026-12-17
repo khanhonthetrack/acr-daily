@@ -172,8 +172,34 @@ def _official(ig, p, d):
     return box(col(kicker(_('Counts for everyone'), fg=COLOUR), txt(name, 40, 'bold', WHITE),
                    txt(_('Its stage is a secret until driven: whoever watches now has seen it before their own go.'), 17, 'semi', SLOW, wrap=True,
                        pad=[0, 4, 0, 6]) if o.get('hidden') else None,
-                   txt(_('Not on any more today.'), 18, 'medium', MUTED) if o.get('over') else None, *rows,
+                   txt(_('Not on any more today.'), 18, 'medium', MUTED) if o.get('over') else None, _hand(p), *rows,
                    link(tab_id(TAB, 'again'), _('Pick something else'), pad=[0, 16, 0, 0])), bg=PANEL, p=[26, 20, 26, 22])
+
+
+def _hand(p):
+    """Between two drivers of a daily: who is next, and that the game goes on by itself (party._hand_tick)."""
+    nxt = p.next_seat(p.hand['seat']) if p.hand else None
+    if nxt is None:
+        return None
+    name = nxt.get('name') or '?'
+    if not nxt.get('ready'):
+        return txt(_('Next: %s') % name, 22, 'bold', COLOUR, pad=[0, 8, 0, 4])
+    return row(txt(_('%s takes over: on to the Service Park…') % name, 22, 'bold', COLOUR, va='c', fill=1), quiet(tab_id(TAB, 'hold'), _('HOLD'), va='c'),
+               va='c', pad=[0, 8, 0, 4])
+
+
+def park(ig):
+    """Over the game's Service Park (ingameapp.stage_overlay): whose go it is, to change seats before START STAGE."""
+    p = _p(ig)
+    t = getattr(p, 'turn', None)
+    if not isinstance(t, dict) or t['ran'] or ig._in_menus() or ig.app._on_stage():
+        return None
+    once = t['what'] in ('ss1', 'ss2')
+    card = box(col(kicker(_('Party') + ' · ' + dict(EVENTS).get(t['what'], ''), fg=COLOUR), txt(t['name'], 44, 'bold', WHITE, pad=[0, 2, 0, 0]),
+                   txt(_('Change seats now, then START STAGE.'), 20, 'semi', SOFT, pad=[0, 4, 0, 0]),
+                   txt(_('Their one go today, on their account.') if once else _('The time goes on their account.'), 17, 'medium', MUTED, pad=[0, 4, 0, 0])),
+               bg=BG, a=0.9, p=[26, 18, 30, 20])
+    return col(sp(fill=1), row(sp(fill=1), card, sp(w=70)), sp(h=130), fill=1)
 
 
 # ---------------------------------------------------------------------- clicks
@@ -249,6 +275,8 @@ def click(ig, action, arg):
                                           _('Is %s at the wheel? The time goes on their account.') % (s.get('name') or '?')], _('START'), lambda: p.drive_official(s))
     elif action == 'cancel':
         p.let_go()
+    elif action == 'hold':
+        p.hand = None
 
 
 def text(ig, field, words):

@@ -276,6 +276,74 @@ class Official(Case):
         self.assertEqual((r['driver'], r['seat'], r['host']), (ANNA, '21', HOST))
         self.assertEqual(who.driver(self.a), HOST, 'and what comes next is the host\'s own')
 
+    def over(self, what='ss1', jo=True):
+        """The host's SS1 just driven: Anna and Jo to come, the page up in the game's menus."""
+        self.p.party = official(what, ready=False)
+        seats = self.p.party['official']['seats']
+        seats[0].update(driven=True, status='finished', totalMs=200000)
+        seats.append({'seat': 23, 'name': 'Jo', 'steamId': '76561190000000003', 'ready': jo, 'driven': False, 'status': None, 'totalMs': None})
+        ig = self.a.ingame_app = self.ig
+        ig.shown, ig.tab, ig.dialog, ig.prep, ig._in_menus = True, 'live', None, None, lambda: True
+        ig.mem('live')['mode'] = 'party'
+        self.a._waiting_text = lambda: None
+        self.a.api.party_mine.side_effect = lambda: {'party': self.p.party}
+        self.p.turn = {'seat': 20, 'name': 'Me', 'what': what, 'ran': True, 'over_at': 0}
+        self.p.tick(party.RELEASE_S)
+        return ig
+
+    def test_the_next_driver_takes_over_at_the_service_park(self):
+        ig = self.over()
+        self.assertEqual(self.p.after_line(), 'Stop, then MAIN MENU: Jo takes over at the Service Park')   # (READY before Anna, who is not)
+        self.assertIn('Jo takes over', self.page())
+        ig._in_menus = lambda: False                   # (still on the results screen)
+        self.p.tick(50)
+        self.p.tick(60)
+        ig._in_menus = lambda: True
+        self.a._waiting_text = lambda: 'the last time is still on its way'
+        self.p.tick(61)
+        self.p.tick(70)
+        self.a.drive_click.assert_not_called()
+        self.a._waiting_text = lambda: None
+        self.p.tick(71)
+        self.p.tick(71 + party.HAND_S - 1)
+        self.a.drive_click.assert_not_called()
+        self.p.tick(71 + party.HAND_S)
+        self.a.drive_click.assert_called_once_with(1, confirm=False)
+        self.assertEqual((self.a.api.seat['id'], self.p.turn['name'], self.p.hand), ('23', 'Jo', None))
+        self.a._on_stage = lambda: False
+        self.assertIsNone(ig_party.park(ig), 'not in the menus')
+        ig._in_menus = lambda: False
+        panel = json.dumps(ig_party.park(ig))
+        for w in ('SS1', 'Jo', 'Change seats now', 'START STAGE'):
+            self.assertIn(w, panel)
+        self.a._on_stage = lambda: True
+        self.assertIsNone(ig_party.park(ig), 'nor on the stage')
+
+    def test_held_not_ready_or_another_page_nobody_is_sent_anywhere(self):
+        ig = self.over()
+        ig_party.click(ig, 'hold', None)
+        self.p.tick(100)
+        self.p.tick(200)
+        ig = self.over(jo=False)                       # (nobody READY: the first who hasn't driven, named only)
+        self.assertIn('Next: Anna', self.page())
+        self.p.tick(300)
+        self.p.tick(400)
+        ig = self.over()
+        ig.tab = 'daily'
+        self.p.tick(500)
+        self.p.tick(600)
+        self.over('tt1')                               # (a time trial: as often as they like, nobody's turn is over)
+        self.assertIsNone(self.p.hand)
+        self.a.drive_click.assert_not_called()
+
+    def test_the_last_driver_has_nobody_after_them(self):
+        self.over()
+        for s in self.p.party['official']['seats']:
+            s['driven'] = True
+        self.assertIsNone(self.p.after_line())
+        self.p.tick(100)
+        self.assertIsNone(self.p.hand)
+
     def test_the_host_s_own_go_is_nobody_s_seat(self):
         self.p.party = official('tt1')
         self.p.drive_official(self.p.party['official']['seats'][0])

@@ -15,7 +15,12 @@ service before it.
 
 AN OFFICIAL EVENT (a daily, CODRIVER, a time trial stage), one after another, each on their own account: api.seat is set to
 the driver's seat for their run and nothing else (who.py: the run is stamped as theirs when it ends), and let go again once
-it is over. The server takes a seat's requests only for what that driver pressed READY for on their own phone."""
+it is over. The server takes a seat's requests only for what that driver pressed READY for on their own phone.
+
+SS1 and SS2 change drivers at the SERVICE PARK (the user, 17 Dec 2026: "the driver should finish, stop at the service park and
+then swap places with others"): the stage ends as the game ends it, stop control and results, so its own time counts with every
+penalty in it; back on this page the game goes on by itself to the Service Park of the next driver who is READY (_hand_tick;
+HOLD keeps it here), and a panel there says who gets in (ig_party.park). Nothing of theirs is used until their clock starts."""
 import json
 import os
 import threading
@@ -28,6 +33,7 @@ PT_SLOT = 94                     # the party rally's stage in the app's tt (ttui
 POLL_S = 4.0                     # the party, while one is open and the pages are up
 IDLE_S = 20.0                    # ... otherwise (a run on: nobody looks)
 RELEASE_S = 8.0                  # a seat is let go this long after its run ended (its last position still goes out as theirs)
+HAND_S = 5.0                     # the page up this long, the next driver READY: on to their Service Park
 CARS_FILE = 'party-cars.json'
 
 
@@ -64,6 +70,7 @@ class Party:
         self.busy = False
         self.said = ''               # the last turn, for the page: 'ANNA 4:12.3'
         self.turn = None             # {'seat', 'name', 'what', 'ran', 'over_at'}: an official turn under way
+        self.hand = None             # {'seat', 'what', 'since'}: a daily's turn is over, the next driver's is to come
         self._at = -1e9
         self._polling = False
         self._gen = 0                # an answer older than the last change is dropped
@@ -153,6 +160,7 @@ class Party:
         its run is over."""
         now = time.monotonic() if now is None else now
         self._turn_tick(now)
+        self._hand_tick(now)
         shown = bool(getattr(getattr(self.app, 'ingame_app', None), 'shown', False))
         if self.party is not None and now - self._at >= (POLL_S if shown else IDLE_S):
             self.refresh()
@@ -454,13 +462,55 @@ class Party:
         elif t['ran'] and now - t['over_at'] >= RELEASE_S:
             self.said = t['name']
             self.turn, self.app.api.seat = None, None
+            if t['what'] in ('ss1', 'ss2'):
+                self.hand = {'seat': t['seat'], 'what': t['what'], 'since': None}
             self.refresh(force=True)
+
+    def next_seat(self, after):
+        """Who drives the daily after seat `after`: the first one READY in the order they sit, else the first who hasn't driven
+        it (the host too: at their own PC, but asked: START or READY), or None."""
+        o = (self.party or {}).get('official') or {}
+        rows = [] if o.get('over') else o.get('seats') or []
+        i = next((k for k, s in enumerate(rows) if s.get('seat') == after), -1)
+        left = [s for s in rows[i + 1:] + rows[:max(i, 0)] if not s.get('guest') and not s.get('driven')]
+        return next((s for s in left if s.get('ready')), left[0] if left else None)
+
+    def _page_up(self):
+        """This page on the screen, the game in its main menu behind it, nothing being asked."""
+        ig = getattr(self.app, 'ingame_app', None)
+        return bool(ig is not None and ig.shown and ig.tab == 'live' and ig.mem('live').get('mode') == 'party' and not ig.dialog
+                    and not ig.prep and ig._in_menus())
+
+    def _hand_tick(self, now):
+        """Between two drivers of a daily: on to the next one's Service Park."""
+        h, p = self.hand, self.party or {}
+        if h is None:
+            return
+        nxt = self.next_seat(h['seat'])
+        if self.turn is not None or not self.open() or p.get('mode') != 'official' or nxt is None or \
+                (p.get('official') or {}).get('what') != h['what']:
+            self.hand = None
+            return
+        if not nxt.get('ready') or not self._page_up() or self.app._waiting_text():   # (the last time still on its way)
+            h['since'] = None
+        elif h['since'] is None:
+            h['since'] = now
+        elif now - h['since'] >= HAND_S:
+            self.drive_official(nxt)
+
+    def after_line(self):
+        """(app._next_line) Under a daily's finished run: what comes after its results, when someone is next."""
+        t = self.turn if self.turn is not None and self.turn['ran'] else self.hand
+        if t is None or t['what'] not in ('ss1', 'ss2'):
+            return None
+        nxt = self.next_seat(t['seat'])
+        return None if nxt is None else _('Stop, then MAIN MENU: %s takes over at the Service Park') % (nxt.get('name') or '?')
 
     def let_go(self):
         """Nobody's seat any more (a turn not started after all). Never during a run."""
         if self.turn is not None and self._turn_running():
             return
-        self.turn = None
+        self.turn = self.hand = None
         if getattr(self.app.api, 'seat', None) is not None:
             self.app.api.seat = None
 

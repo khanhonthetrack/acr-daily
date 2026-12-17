@@ -64,7 +64,7 @@ function mine(p){var a=$('act');a.innerHTML='';$('mine').hidden=false;
     else if(o.driven&&o.status==='finished')say(F(${tq('Your time in {0}: {1}. It is on your account.')},what,ms(o.totalMs)));
     else if(o.driven&&o.status)say(F(${tq('A DNF in {0}. It is on your account.')},what));
     else if(o.driven)say(F(${tq('You have driven {0}. Your time is on its way.')},what));
-    else if(o.ready)say(F(${tq('You are ready for {0}. Take the wheel when the host starts your turn.')},what),${tq('Not ready after all')},function(){return post('ready',{on:false})},true);
+    else if(o.ready)say(F(${tq('You are ready for {0}. Take over at the service park when it is your turn.')},what),${tq('Not ready after all')},function(){return post('ready',{on:false})},true);
     else if(o.why&&o.why.pay)say(F(o.why.pay==='tt'?${tq('{0} has an entry fee. It is taken from your credits.')}:${tq('{0} needs a stake. It is taken from your credits.')},what),${tq('Pay and READY')},function(){return pay(o.why)});
     else if(o.why)say(what+': '+o.why.text);
     else say(F(p.official.what.indexOf('tt')===0?${tq('Next up: {0}.')}:${tq('Next up: {0}. You have one go today, and it counts.')},what),${tq('READY')},function(){return post('ready')});

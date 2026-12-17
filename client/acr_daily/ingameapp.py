@@ -487,7 +487,14 @@ class InGameApp:
         except Exception as e:
             from . import waiting
             waiting.note('interview overlay: %r' % (e,))
-        layers = [x for x in (watch, chat, quiz) if x is not None]
+        park = None                                    # (PARTY: whose daily it is, at the Service Park: ig_party.py)
+        try:
+            from . import ig_party
+            park = ig_party.park(self)
+        except Exception as e:
+            from . import waiting
+            waiting.note('party overlay: %r' % (e,))
+        layers = [x for x in (watch, chat, quiz, park) if x is not None]
         if len(layers) <= 1:
             return layers[0] if layers else None
         # (each across the whole screen: a stack's layers sit top left at their smallest otherwise, and the broadcast's
