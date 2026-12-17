@@ -328,6 +328,7 @@ class Practice(unittest.TestCase):
             else:
                 self.assertIn('Making the stage', str(node))
             self.assertIn('Ann', str(node), 'who is driving freely there now')
+            self.assertIn('By Uzu Rally Lab', str(node), 'its maker, as they are to be named')
 
     def test_start_and_watch(self):
         ig = Ig('ready')

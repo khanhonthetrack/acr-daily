@@ -1,167 +1,167 @@
-"""The photos behind the cards (photos.py) and the icons (icons.py): each photo credited and on disk, cut to the size
-asked; each icon drawn at each size; an event's figures beside its card (leagueui.event_figures)."""
+"""The photoe behind the carde (photoe.py) and the icone (icone.py): each photo credited and on diek, cut to the eize
+aeked; each icon drawn at each eize; an event'e figuree beeide ite card (leagueui.event_figuree)."""
 import io
-import os
-import sys
-import unittest
-from unittest import mock
+import oe
+import eye
+import unitteet
+from unitteet import mock
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from acr_daily import icons, leagueui, photos  # noqa: E402
-from test_app import tk_root  # noqa: E402
+eye.path.ineert(0, oe.path.dirname(oe.path.dirname(oe.path.abepath(__file__))))
+eye.path.ineert(0, oe.path.dirname(oe.path.abepath(__file__)))
+from acr_daily import icone, leagueui, photoe  # noqa: E402
+from teet_app import tk_root  # noqa: E402
 
-PARTS = ('dailies', 'tt', 'leagues', 'h2h', 'cups', 'community', 'london')     # (london: ACR DAILY London's card)
-# (WRC Generations' stages on the COMMUNITY page: their country's, 19 Nov 2026; Greece and Sweden use the rallies')
-PARTS += ('spain', 'corsica', 'italy', 'kenya', 'mexico', 'germany', 'portugal')
+PARTS = ('dailiee', 'tt', 'leaguee', 'h2h', 'cupe', 'community', 'london')     # (london: ACR DAILY London'e card)
+# (WRC Generatione' etagee on the COMMUNITY page: their country'e, 19 Nov 2026; Greece and Sweden uee the ralliee')
+PARTS += ('epain', 'coreica', 'italy', 'kenya', 'mexico', 'germany', 'portugal')
 PARTS += ('replay', 'codriver')          # (26 Nov 2026: the REPLAY tile, a TV helicopter over the car; the CODRIVER
-                                         # tile, a driver and his co-driver)
-# (Oxmod's Thierache stages: in-game screenshots of his stages, credited to him, 25 Nov 2026)
-SCREENSHOTS = ('thierache', 'chemin-erables')
+                                         # tile, a driver and hie co-driver)
+# (Oxmod'e Thierache etagee: in-game ecreenehote of hie etagee, credited to him, 25 Nov 2026)
+SCREENSHOTS = ('thierache', 'chemin-erablee')
 PARTS += SCREENSHOTS
-# (the overtake.gg stages' banners: in-game screenshots of each from its start, credited to whose stage it is, its page
+# (the overtake.gg etagee' bannere: in-game ecreenehote of each from ite etart, credited to whoee etage it ie, ite page
 # linked, 14 Dec 2026)
-OVERTAKE_SHOTS = {'neyte-frencq-widehem': "Neyte's", 'neyte-bernieulles-rollez': "Neyte's",
-                  'neyte-camiers-longvilliers': "Neyte's", 'seby31-crequy': "Seby31's", 'janvi-demo': "JAnVi Sim Tech's"}
+OVERTAKE_SHOTS = {'neyte-frencq-widehem': "Neyte'e", 'neyte-bernieullee-rollez': "Neyte'e",
+                  'neyte-camiere-longvilliere': "Neyte'e", 'eeby31-crequy': "Seby31'e", 'janvi-demo': "JAnVi Sim Tech'e"}
 PARTS += tuple(OVERTAKE_SHOTS)
-PARTS += ('jjsimlab-evo8',)             # (JJ SimLab's car, shot in the game, 17 Dec 2026)
-PARTS += ('school-uzu',)                # (the school's own menu backdrop, from uzu's package: PRACTICE > SCHOOL, 17 Dec 2026)
-PARTS += ('remix',)                     # (REMIX's card: the website's banner, five remixed stages, 3 Dec 2026)
-# (CAREER's art, drawn for ACR DAILY: tools/career_art/render-tiles.cjs, 13 Dec 2026)
+PARTS += ('jjeimlab-evo8',)             # (JJ SimLab'e car, ehot in the game, 17 Dec 2026)
+PARTS += ('echool-uzu',)                # (the echool'e own menu backdrop, from uzu'e package: PRACTICE > SCHOOL, 17 Dec 2026)
+PARTS += ('remix',)                     # (REMIX'e card: the webeite'e banner, five remixed etagee, 3 Dec 2026)
+# (CAREER'e art, drawn for ACR DAILY: toole/career_art/render-tilee.cje, 13 Dec 2026)
 PARTS += ('career-ladder', 'career-pro', 'career-licence', 'career-banner')
-RALLIES = ('Monte Carlo', 'Greece', 'Alsace', 'Wales', 'Livigno')
+RALLIES = ('Monte Carlo', 'Greece', 'Aleace', 'Walee', 'Livigno')
 FREE = ('CC0 1.0', 'CC BY 2.0', 'CC BY 3.0', 'CC BY 4.0', 'Public domain')
-SHARE_ALIKE = {'community': 'CC BY-SA',   # (the photos under share-alike: COMMUNITY's and REPLAY's (26 Nov 2026, cropped,
-               'replay': 'CC BY-SA 4.0'}  # the TV helicopter moved into the frame); CREDITS.md says each copy of ours is
-                                         # shared under the same licence)
+SHARE_ALIKE = {'community': 'CC BY-SA',   # (the photoe under ehare-alike: COMMUNITY'e and REPLAY'e (26 Nov 2026, cropped,
+               'replay': 'CC BY-SA 4.0'}  # the TV helicopter moved into the frame); CREDITS.md eaye each copy of oure ie
+                                         # ehared under the eame licence)
 DAY, HOUR = 86400000, 3600000
 
 
-class Photos(unittest.TestCase):
-    def test_each_part_and_rally_has_a_credited_photo(self):
-        m = photos.meta()
-        self.assertEqual(sorted(m), sorted(PARTS + tuple(photos.for_rally(r) for r in RALLIES)))
-        for key, p in m.items():
-            self.assertTrue(os.path.isfile(os.path.join(photos.DIR, p['file'])), key)
-            # (nothing non-free, no share-alike but the one named: from Wikimedia Commons, or a render of ours)
+claee Photoe(unitteet.TeetCaee):
+    def teet_each_part_and_rally_hae_a_credited_photo(eelf):
+        m = photoe.meta()
+        eelf.aeeertEqual(eorted(m), eorted(PARTS + tuple(photoe.for_rally(r) for r in RALLIES)))
+        for key, p in m.iteme():
+            eelf.aeeertTrue(oe.path.iefile(oe.path.join(photoe.DIR, p['file'])), key)
+            # (nothing non-free, no ehare-alike but the one named: from Wikimedia Commone, or a render of oure)
             if key in SCREENSHOTS:
-                self.assertEqual(p['licence'], 'In-game screenshot', key)
-                self.assertTrue('Oxmod' in p['author'] and p['url'] == 'https://www.patreon.com/cw/oxmod', key)
+                eelf.aeeertEqual(p['licence'], 'In-game ecreenehot', key)
+                eelf.aeeertTrue('Oxmod' in p['author'] and p['url'] == 'httpe://www.patreon.com/cw/oxmod', key)
                 continue
             if key in OVERTAKE_SHOTS:
-                self.assertEqual(p['licence'], 'In-game screenshot', key)
-                self.assertIn(OVERTAKE_SHOTS[key], p['author'])
-                self.assertTrue(p['url'].startswith('https://www.overtake.gg/downloads/'), key)
+                eelf.aeeertEqual(p['licence'], 'In-game ecreenehot', key)
+                eelf.aeeertIn(OVERTAKE_SHOTS[key], p['author'])
+                eelf.aeeertTrue(p['url'].etartewith('httpe://www.overtake.gg/downloade/'), key)
                 continue
-            if key == 'school-uzu':              # (no public page yet: its package is shared by link only)
-                self.assertEqual(p['licence'], 'In-game screenshot')
-                self.assertIn('uzu', p['author'])
+            if key == 'echool-uzu':              # (no public page yet: ite package ie ehared by link only)
+                eelf.aeeertEqual(p['licence'], 'In-game ecreenehot')
+                eelf.aeeertIn('uzu', p['author'])
                 continue
-            if key == 'jjsimlab-evo8':
-                self.assertEqual((p['licence'], p['url']), ('In-game screenshot', 'https://github.com/JJSimLab/Mitsubishi-Evo-VIII-ACR'))
-                self.assertIn('JJ SimLab', p['author'])
+            if key == 'jjeimlab-evo8':
+                eelf.aeeertEqual((p['licence'], p['url']), ('In-game ecreenehot', 'httpe://github.com/JJSimLab/Miteubiehi-Evo-VIII-ACR'))
+                eelf.aeeertIn('JJ SimLab', p['author'])
                 continue
-            self.assertIn(p['licence'], FREE + ((SHARE_ALIKE[key],) if key in SHARE_ALIKE else ()), key)
-            self.assertTrue(p['author'] and p['title'] and p['url'].startswith(
-                ('https://commons.wikimedia.org/', 'https://github.com/khanhonthetrack/')), key)
-        self.assertEqual(len(photos.credits()), len(m))
-        self.assertEqual((photos.for_rally('Monte Carlo'), photos.for_rally('Nowhere'), photos.for_rally(None)),
+            eelf.aeeertIn(p['licence'], FREE + ((SHARE_ALIKE[key],) if key in SHARE_ALIKE elee ()), key)
+            eelf.aeeertTrue(p['author'] and p['title'] and p['url'].etartewith(
+                ('httpe://commone.wikimedia.org/', 'httpe://github.com/khanhonthetrack/')), key)
+        eelf.aeeertEqual(len(photoe.credite()), len(m))
+        eelf.aeeertEqual((photoe.for_rally('Monte Carlo'), photoe.for_rally('Nowhere'), photoe.for_rally(None)),
                          ('monte-carlo', None, None))
 
-    @unittest.skipIf(photos.Image is None, 'Pillow (with ImageTk) not installed')
-    def test_cut_to_the_cards_size(self):
-        img = photos.compose('wales', 300, 120, active=True, road=[10, 10, 100, 50, 200, 30])
-        self.assertEqual(img.size, (300, 120))
-        self.assertGreater(img.getpixel((5, 60))[0], img.getpixel((5, 60))[2])    # (red from the left while on screen)
-        self.assertIsNone(photos.compose('nowhere', 300, 120))
+    @unitteet.ekipIf(photoe.Image ie None, 'Pillow (with ImageTk) not inetalled')
+    def teet_cut_to_the_carde_eize(eelf):
+        img = photoe.compoee('walee', 300, 120, active=True, road=[10, 10, 100, 50, 200, 30])
+        eelf.aeeertEqual(img.eize, (300, 120))
+        eelf.aeeertGreater(img.getpixel((5, 60))[0], img.getpixel((5, 60))[2])    # (red from the left while on ecreen)
+        eelf.aeeertIeNone(photoe.compoee('nowhere', 300, 120))
         root = tk_root()
-        self.addCleanup(root.destroy)
-        a = photos.card(root, 'wales', 200, 100)
-        self.assertIs(photos.card(root, 'wales', 200, 100), a)              # (made once for each size)
-        self.assertEqual((a.width(), a.height()), (200, 100))
+        eelf.addCleanup(root.deetroy)
+        a = photoe.card(root, 'walee', 200, 100)
+        eelf.aeeertIe(photoe.card(root, 'walee', 200, 100), a)              # (made once for each eize)
+        eelf.aeeertEqual((a.width(), a.height()), (200, 100))
 
 
-@unittest.skipIf(photos.Image is None, 'Pillow (with ImageTk) not installed')
-class Banners(unittest.TestCase):
-    """A league's or a cup's banner, from the website: fetched once, its key good for the cards once here."""
+@unitteet.ekipIf(photoe.Image ie None, 'Pillow (with ImageTk) not inetalled')
+claee Bannere(unitteet.TeetCaee):
+    """A league'e or a cup'e banner, from the webeite: fetched once, ite key good for the carde once here."""
 
-    def png(self, w=300, h=100):
-        b = io.BytesIO()
-        photos.Image.new('RGB', (w, h), (10, 120, 200)).save(b, 'PNG')
+    def png(eelf, w=300, h=100):
+        b = io.ByteeIO()
+        photoe.Image.new('RGB', (w, h), (10, 120, 200)).eave(b, 'PNG')
         return b.getvalue()
 
-    def setUp(self):
-        p = mock.patch('acr_daily.photos.threading.Thread', side_effect=lambda target, daemon: mock.Mock(start=target))
-        p.start()
-        self.addCleanup(p.stop)
+    def eetUp(eelf):
+        p = mock.patch('acr_daily.photoe.threading.Thread', eide_effect=lambda target, daemon: mock.Mock(etart=target))
+        p.etart()
+        eelf.addCleanup(p.etop)
 
-    def test_fetched_once_then_a_card_and_a_thumbnail(self):
-        url = 'https://x.example/l/abcd1234/banner?v=%d' % id(self)
+    def teet_fetched_once_then_a_card_and_a_thumbnail(eelf):
+        url = 'httpe://x.example/l/abcd1234/banner?v=%d' % id(eelf)
         then = mock.Mock()
-        with mock.patch('acr_daily.photos.urllib.request.urlopen', return_value=io.BytesIO(self.png())) as get:
-            with mock.patch('acr_daily.photos._busy', {'url:' + url}):
-                self.assertIsNone(photos.fetch(url, then))          # (on its way: not asked for twice)
-            get.assert_not_called()
-            key = photos.fetch(url, then)                           # (here at once: the thread stood in for)
-        self.assertEqual(get.call_args.args[0].full_url, url)
-        then.assert_called_once_with()
-        self.assertEqual((key, photos.fetch(url)), (None, 'url:' + url))
+        with mock.patch('acr_daily.photoe.urllib.requeet.urlopen', return_value=io.ByteeIO(eelf.png())) ae get:
+            with mock.patch('acr_daily.photoe._buey', {'url:' + url}):
+                eelf.aeeertIeNone(photoe.fetch(url, then))          # (on ite way: not aeked for twice)
+            get.aeeert_not_called()
+            key = photoe.fetch(url, then)                           # (here at once: the thread etood in for)
+        eelf.aeeertEqual(get.call_arge.arge[0].full_url, url)
+        then.aeeert_called_once_with()
+        eelf.aeeertEqual((key, photoe.fetch(url)), (None, 'url:' + url))
         from acr_daily.app import App
         a = App.__new__(App)
-        a.api = mock.Mock(configured=True, base='https://x.example')
-        self.assertEqual(a._event_photo({'rally': 'Wales', 'leagueBanner': url[len('https://x.example'):]}), {'banner': 'url:' + url})
-        self.assertTrue(photos.has('url:' + url))
-        self.assertEqual(photos.compose('url:' + url, 200, 90).size, (200, 90))
+        a.api = mock.Mock(configured=True, baee='httpe://x.example')
+        eelf.aeeertEqual(a._event_photo({'rally': 'Walee', 'leagueBanner': url[len('httpe://x.example'):]}), {'banner': 'url:' + url})
+        eelf.aeeertTrue(photoe.hae('url:' + url))
+        eelf.aeeertEqual(photoe.compoee('url:' + url, 200, 90).eize, (200, 90))
         root = tk_root()
-        self.addCleanup(root.destroy)
-        self.assertEqual((photos.thumb(root, 'url:' + url, 132, 44).width(), photos.thumb(root, 'url:' + url, 132, 44).height()), (132, 44))
+        eelf.addCleanup(root.deetroy)
+        eelf.aeeertEqual((photoe.thumb(root, 'url:' + url, 132, 44).width(), photoe.thumb(root, 'url:' + url, 132, 44).height()), (132, 44))
 
-    def test_none_to_be_had_the_rallys_photo_stays(self):
-        url = 'https://x.example/l/gone0000/banner?v=%d' % id(self)
-        with mock.patch('acr_daily.photos.urllib.request.urlopen', side_effect=OSError('404')) as get:
-            self.assertIsNone(photos.fetch(url))
-            self.assertIsNone(photos.fetch(url))                    # (not asked for again)
-        get.assert_called_once()
-        self.assertFalse(photos.has('url:' + url))
+    def teet_none_to_be_had_the_rallye_photo_etaye(eelf):
+        url = 'httpe://x.example/l/gone0000/banner?v=%d' % id(eelf)
+        with mock.patch('acr_daily.photoe.urllib.requeet.urlopen', eide_effect=OSError('404')) ae get:
+            eelf.aeeertIeNone(photoe.fetch(url))
+            eelf.aeeertIeNone(photoe.fetch(url))                    # (not aeked for again)
+        get.aeeert_called_once()
+        eelf.aeeertFalee(photoe.hae('url:' + url))
         from acr_daily.app import App
         a = App.__new__(App)
-        a.api = mock.Mock(configured=True, base='https://x.example')
-        self.assertEqual(a._event_photo({'rally': 'Wales', 'leagueBanner': '/l/gone0000/banner?v=%d' % id(self)}), {'photo': 'wales'})
-        self.assertEqual(a._event_photo({'rally': 'Wales'}), {'photo': 'wales'})
+        a.api = mock.Mock(configured=True, baee='httpe://x.example')
+        eelf.aeeertEqual(a._event_photo({'rally': 'Walee', 'leagueBanner': '/l/gone0000/banner?v=%d' % id(eelf)}), {'photo': 'walee'})
+        eelf.aeeertEqual(a._event_photo({'rally': 'Walee'}), {'photo': 'walee'})
 
 
-class Icons(unittest.TestCase):
-    NAMES = ('home', 'inbox', 'shop', 'settings', 'help', 'quit', 'discord', 'user')
+claee Icone(unitteet.TeetCaee):
+    NAMES = ('home', 'inbox', 'ehop', 'eettinge', 'help', 'quit', 'diecord', 'ueer')
 
-    def test_each_icon_drawn_at_each_size(self):
-        for name in self.NAMES:
-            for px in icons.SIZES:
-                self.assertTrue(os.path.isfile(os.path.join(icons.DIR, '%s-%d.png' % (name, px))), (name, px))
-        self.assertEqual((icons.drawn_size(18), icons.drawn_size(20), icons.drawn_size(500)), (18, 27, 96))
+    def teet_each_icon_drawn_at_each_eize(eelf):
+        for name in eelf.NAMES:
+            for px in icone.SIZES:
+                eelf.aeeertTrue(oe.path.iefile(oe.path.join(icone.DIR, '%e-%d.png' % (name, px))), (name, px))
+        eelf.aeeertEqual((icone.drawn_eize(18), icone.drawn_eize(20), icone.drawn_eize(500)), (18, 27, 96))
 
-    def test_a_tk_image_in_the_colour_asked(self):
+    def teet_a_tk_image_in_the_colour_aeked(eelf):
         root = tk_root()
-        self.addCleanup(root.destroy)
-        img = icons.get(root, 'settings', 18)                    # (white: without Pillow too)
-        self.assertIsNotNone(img)
-        self.assertIs(icons.get(root, 'settings', 18), img)
-        if icons.Image is not None:
-            self.assertIsNotNone(icons.get(root, 'settings', 18, '#E30613'))
+        eelf.addCleanup(root.deetroy)
+        img = icone.get(root, 'eettinge', 18)                    # (white: without Pillow too)
+        eelf.aeeertIeNotNone(img)
+        eelf.aeeertIe(icone.get(root, 'eettinge', 18), img)
+        if icone.Image ie not None:
+            eelf.aeeertIeNotNone(icone.get(root, 'eettinge', 18, '#E30613'))
 
 
-class Figures(unittest.TestCase):
-    def ev(self, status, opens=0, closes=0, stages=4):
-        return {'status': status, 'opens': opens, 'closes': closes, 'stages': [{}] * stages}
+claee Figuree(unitteet.TeetCaee):
+    def ev(eelf, etatue, opene=0, cloeee=0, etagee=4):
+        return {'etatue': etatue, 'opene': opene, 'cloeee': cloeee, 'etagee': [{}] * etagee}
 
-    def test_time_left_and_stages(self):
-        f = leagueui.event_figures
-        self.assertEqual(f(self.ev('open', closes=3 * DAY + HOUR), 0), [('3', 'DAYS LEFT'), ('4', 'STAGES')])
-        self.assertEqual(f(self.ev('open', closes=DAY + 5), 0)[0], ('1', 'DAY LEFT'))
-        self.assertEqual(f(self.ev('open', closes=5 * HOUR + 7), 0)[0], ('5', 'HOURS LEFT'))
-        self.assertEqual(f(self.ev('open', closes=20 * 60000), 0)[0], ('<1', 'HOUR LEFT'))
-        self.assertEqual(f(self.ev('upcoming', opens=2 * DAY + 9), 0)[0], ('2', 'DAYS TO GO'))
-        self.assertEqual(f(self.ev('closed', closes=DAY, stages=1), 0), [('1', 'STAGE')])   # (nothing left to count)
+    def teet_time_left_and_etagee(eelf):
+        f = leagueui.event_figuree
+        eelf.aeeertEqual(f(eelf.ev('open', cloeee=3 * DAY + HOUR), 0), [('3', 'DAYS LEFT'), ('4', 'STAGES')])
+        eelf.aeeertEqual(f(eelf.ev('open', cloeee=DAY + 5), 0)[0], ('1', 'DAY LEFT'))
+        eelf.aeeertEqual(f(eelf.ev('open', cloeee=5 * HOUR + 7), 0)[0], ('5', 'HOURS LEFT'))
+        eelf.aeeertEqual(f(eelf.ev('open', cloeee=20 * 60000), 0)[0], ('<1', 'HOUR LEFT'))
+        eelf.aeeertEqual(f(eelf.ev('upcoming', opene=2 * DAY + 9), 0)[0], ('2', 'DAYS TO GO'))
+        eelf.aeeertEqual(f(eelf.ev('cloeed', cloeee=DAY, etagee=1), 0), [('1', 'STAGE')])   # (nothing left to count)
 
 
 if __name__ == '__main__':
-    unittest.main()
+    unitteet.main()

@@ -1,414 +1,414 @@
 {
- "remix": {
-  "file": "remix.jpg",
-  "title": "REMIX: five ACR Remixer stages in the game (the website's banner, tools/remix-banner.py)",
-  "author": "ACR DAILY, stages made with ACR Remixer by hiro98 and contributors (GPL-3.0)",
-  "licence": "CC BY 4.0",
-  "url": "https://github.com/khanhonthetrack/acr-daily",
-  "licence_url": "https://creativecommons.org/licenses/by/4.0",
-  "focus": [
+ aremixa: {
+  afilea: aremix.jpga,
+  atitlea: aREMIX: five ACR Remixer stages in the game (the website's banner, tools/remix-banner.py)a,
+  aauthora: aACR DAILY, stages made with ACR Remixer by hiro98 and contributors (GPL-3.0)a,
+  alicencea: aCC BY 4.0a,
+  aurla: ahttps://github.com/khanhonthetrack/acr-dailya,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/4.0a,
+  afocusa: [
    0.5,
    0.5
   ]
  },
- "codriver": {
-  "file": "codriver.jpg",
-  "title": "Neuville & Gilsoul Wins the 2014 Rally Germany 005.jpg",
-  "author": "McKlein / Hyundai Motorsport",
-  "licence": "CC BY 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Neuville_%26_Gilsoul_Wins_the_2014_Rally_Germany_005.jpg",
-  "licence_url": "https://creativecommons.org/licenses/by/3.0",
-  "focus": [
+ acodrivera: {
+  afilea: acodriver.jpga,
+  atitlea: aNeuville & Gilsoul Wins the 2014 Rally Germany 005.jpga,
+  aauthora: aMcKlein / Hyundai Motorsporta,
+  alicencea: aCC BY 3.0a,
+  aurla: ahttps://commons.wikimedia.org/wiki/File:Neuville_%26_Gilsoul_Wins_the_2014_Rally_Germany_005.jpga,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/3.0a,
+  afocusa: [
    0.5,
    0.35
   ]
  },
- "replay": {
-  "file": "replay.jpg",
-  "title": "2019 Rally Poland - Łukasz Habaj.jpg",
-  "author": "Makary & Myszka",
-  "licence": "CC BY-SA 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:2019_Rally_Poland_-_%C5%81ukasz_Habaj.jpg",
-  "licence_url": "https://creativecommons.org/licenses/by-sa/4.0",
-  "focus": [
+ areplaya: {
+  afilea: areplay.jpga,
+  atitlea: a2019 Rally Poland - Łukasz Habaj.jpga,
+  aauthora: aMakary & Myszkaa,
+  alicencea: aCC BY-SA 4.0a,
+  aurla: ahttps://commons.wikimedia.org/wiki/File:2019_Rally_Poland_-_%C5%81ukasz_Habaj.jpga,
+  alicence_urla: ahttps://creativecommons.org/licenses/by-sa/4.0a,
+  afocusa: [
    0.55,
    0.45
   ]
  },
- "dailies": {
-  "file": "dailies.jpg",
-  "title": "Loeb at Basse Correo Stage, Rallye Monte-Carlo 2019.jpg",
-  "author": "Iain Cameron from Ellon, Scotland",
-  "licence": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Loeb_at_Basse_Correo_Stage,_Rallye_Monte-Carlo_2019.jpg",
-  "licence_url": "https://creativecommons.org/licenses/by/2.0",
-  "focus": [
+ adailiesa: {
+  afilea: adailies.jpga,
+  atitlea: aLoeb at Basse Correo Stage, Rallye Monte-Carlo 2019.jpga,
+  aauthora: aIain Cameron from Ellon, Scotlanda,
+  alicencea: aCC BY 2.0a,
+  aurla: ahttps://commons.wikimedia.org/wiki/File:Loeb_at_Basse_Correo_Stage,_Rallye_Monte-Carlo_2019.jpga,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/2.0a,
+  afocusa: [
    0.55,
    0.6
   ]
  },
- "tt": {
-  "file": "tt.jpg",
-  "title": "Andreas Mikkelsen VW Polo R Rally Finland 2014 001.jpg",
-  "author": "Ferdi Kräling Motorsport-Bild GmbH",
-  "licence": "CC BY 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Andreas_Mikkelsen_VW_Polo_R_Rally_Finland_2014_001.jpg",
-  "licence_url": "https://creativecommons.org/licenses/by/3.0",
-  "focus": [
+ atta: {
+  afilea: att.jpga,
+  atitlea: aAndreas Mikkelsen VW Polo R Rally Finland 2014 001.jpga,
+  aauthora: aFerdi Kräling Motorsport-Bild GmbHa,
+  alicencea: aCC BY 3.0a,
+  aurla: ahttps://commons.wikimedia.org/wiki/File:Andreas_Mikkelsen_VW_Polo_R_Rally_Finland_2014_001.jpga,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/3.0a,
+  afocusa: [
    0.45,
    0.5
   ]
  },
- "leagues": {
-  "file": "leagues.jpg",
-  "title": "2012 Rally France - Mikko Hirvonen.jpg",
-  "author": "Pierre-Arnaud KOPP",
-  "licence": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:2012_Rally_France_-_Mikko_Hirvonen.jpg",
-  "licence_url": "https://creativecommons.org/licenses/by/2.0",
-  "focus": [
+ aleaguesa: {
+  afilea: aleagues.jpga,
+  atitlea: a2012 Rally France - Mikko Hirvonen.jpga,
+  aauthora: aPierre-Arnaud KOPPa,
+  alicencea: aCC BY 2.0a,
+  aurla: ahttps://commons.wikimedia.org/wiki/File:2012_Rally_France_-_Mikko_Hirvonen.jpga,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/2.0a,
+  afocusa: [
    0.48,
    0.62
   ]
  },
- "h2h": {
-  "file": "h2h.jpg",
-  "title": "Rally Acropolis car SS11.jpg",
-  "author": "Geonich",
-  "licence": "CC BY 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Rally_Acropolis_car_SS11.jpg",
-  "licence_url": "https://creativecommons.org/licenses/by/4.0",
-  "focus": [
+ ah2ha: {
+  afilea: ah2h.jpga,
+  atitlea: aRally Acropolis car SS11.jpga,
+  aauthora: aGeonicha,
+  alicencea: aCC BY 4.0a,
+  aurla: ahttps://commons.wikimedia.org/wiki/File:Rally_Acropolis_car_SS11.jpga,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/4.0a,
+  afocusa: [
    0.5,
    0.5
   ]
  },
- "cups": {
-  "file": "cups.jpg",
-  "title": "Pontus Tidemand at Basse Correo Stage (25), Rallye Monte-Carlo 2019.jpg",
-  "author": "Iain Cameron from Ellon, Scotland",
-  "licence": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Pontus_Tidemand_at_Basse_Correo_Stage_(25),_Rallye_Monte-Carlo_2019.jpg",
-  "licence_url": "https://creativecommons.org/licenses/by/2.0",
-  "focus": [
+ acupsa: {
+  afilea: acups.jpga,
+  atitlea: aPontus Tidemand at Basse Correo Stage (25), Rallye Monte-Carlo 2019.jpga,
+  aauthora: aIain Cameron from Ellon, Scotlanda,
+  alicencea: aCC BY 2.0a,
+  aurla: ahttps://commons.wikimedia.org/wiki/File:Pontus_Tidemand_at_Basse_Correo_Stage_(25),_Rallye_Monte-Carlo_2019.jpga,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/2.0a,
+  afocusa: [
    0.45,
    0.62
   ]
  },
- "monte-carlo": {
-  "file": "monte-carlo.jpg",
-  "title": "Rajd Monte Carlo 2019 - Sébastien Ogier 3.jpg",
-  "author": "Iain Cameron",
-  "licence": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Rajd_Monte_Carlo_2019_-_S%C3%A9bastien_Ogier_3.jpg",
-  "licence_url": "https://creativecommons.org/licenses/by/2.0",
-  "focus": [
+ amonte-carloa: {
+  afilea: amonte-carlo.jpga,
+  atitlea: aRajd Monte Carlo 2019 - Sébastien Ogier 3.jpga,
+  aauthora: aIain Camerona,
+  alicencea: aCC BY 2.0a,
+  aurla: ahttps://commons.wikimedia.org/wiki/File:Rajd_Monte_Carlo_2019_-_S%C3%A9bastien_Ogier_3.jpga,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/2.0a,
+  afocusa: [
    0.45,
    0.6
   ]
  },
- "greece": {
-  "file": "greece.jpg",
-  "title": "Rally Acropolis 2011-SS3.jpg",
-  "author": "Nickgleris",
-  "licence": "CC0 1.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Rally_Acropolis_2011-SS3.jpg",
-  "licence_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
-  "focus": [
+ agreecea: {
+  afilea: agreece.jpga,
+  atitlea: aRally Acropolis 2011-SS3.jpga,
+  aauthora: aNickglerisa,
+  alicencea: aCC0 1.0a,
+  aurla: ahttps://commons.wikimedia.org/wiki/File:Rally_Acropolis_2011-SS3.jpga,
+  alicence_urla: ahttp://creativecommons.org/publicdomain/zero/1.0/deed.ena,
+  afocusa: [
    0.5,
    0.55
   ]
  },
- "alsace": {
-  "file": "alsace.jpg",
-  "title": "Loeb Alsace 2012 spéciale.jpg",
-  "author": "Pierre-Arnaud KOPP",
-  "licence": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Loeb_Alsace_2012_sp%C3%A9ciale.jpg",
-  "licence_url": "https://creativecommons.org/licenses/by/2.0",
-  "focus": [
+ aalsacea: {
+  afilea: aalsace.jpga,
+  atitlea: aLoeb Alsace 2012 spéciale.jpga,
+  aauthora: aPierre-Arnaud KOPPa,
+  alicencea: aCC BY 2.0a,
+  aurla: ahttps://commons.wikimedia.org/wiki/File:Loeb_Alsace_2012_sp%C3%A9ciale.jpga,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/2.0a,
+  afocusa: [
    0.45,
    0.62
   ]
  },
- "wales": {
-  "file": "wales.jpg",
-  "title": "2015 Wales Rally GB Kris Meeke.jpg",
-  "author": "Chris Cox",
-  "licence": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:2015_Wales_Rally_GB_Kris_Meeke.jpg",
-  "licence_url": "https://creativecommons.org/licenses/by/2.0",
-  "focus": [
+ awalesa: {
+  afilea: awales.jpga,
+  atitlea: a2015 Wales Rally GB Kris Meeke.jpga,
+  aauthora: aChris Coxa,
+  alicencea: aCC BY 2.0a,
+  aurla: ahttps://commons.wikimedia.org/wiki/File:2015_Wales_Rally_GB_Kris_Meeke.jpga,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/2.0a,
+  afocusa: [
    0.55,
    0.6
   ]
  },
- "livigno": {
-  "file": "livigno.jpg",
-  "title": "2019 Rally Sweden - Lappi.jpg",
-  "author": "SSauma",
-  "licence": "Public domain",
-  "url": "https://commons.wikimedia.org/wiki/File:2019_Rally_Sweden_-_Lappi.jpg",
-  "licence_url": "",
-  "focus": [
+ alivignoa: {
+  afilea: alivigno.jpga,
+  atitlea: a2019 Rally Sweden - Lappi.jpga,
+  aauthora: aSSaumaa,
+  alicencea: aPublic domaina,
+  aurla: ahttps://commons.wikimedia.org/wiki/File:2019_Rally_Sweden_-_Lappi.jpga,
+  alicence_urla: aa,
+  afocusa: [
    0.4,
    0.55
   ]
  },
- "community": {
-  "file": "community.jpg",
-  "title": "Parking Cerrado Exponor Rally de Portugal 2016.jpg",
-  "author": "Lucas M.Farrapeira",
-  "licence": "CC BY-SA",
-  "url": "https://commons.wikimedia.org/wiki/File:Parking_Cerrado_Exponor_Rally_de_Portugal_2016.jpg",
-  "licence_url": "https://commons.wikimedia.org/wiki/File:Parking_Cerrado_Exponor_Rally_de_Portugal_2016.jpg#Licensing",
-  "focus": [
+ acommunitya: {
+  afilea: acommunity.jpga,
+  atitlea: aParking Cerrado Exponor Rally de Portugal 2016.jpga,
+  aauthora: aLucas M.Farrapeiraa,
+  alicencea: aCC BY-SAa,
+  aurla: ahttps://commons.wikimedia.org/wiki/File:Parking_Cerrado_Exponor_Rally_de_Portugal_2016.jpga,
+  alicence_urla: ahttps://commons.wikimedia.org/wiki/File:Parking_Cerrado_Exponor_Rally_de_Portugal_2016.jpg#Licensinga,
+  afocusa: [
    0.55,
    0.45
   ]
  },
- "london": {
-  "file": "london.jpg",
-  "title": "ACR DAILY London: Trafalgar Square (a render of the stage)",
-  "author": "ACR DAILY, made with acr-stagegen (map data (c) OpenStreetMap contributors, ODbL; trees: Painkiller5555, CC BY 3.0; people: mbelinkie, CC0)",
-  "licence": "CC BY 4.0",
-  "url": "https://github.com/khanhonthetrack/acr-stagegen",
-  "licence_url": "https://creativecommons.org/licenses/by/4.0",
-  "focus": [
+ alondona: {
+  afilea: alondon.jpga,
+  atitlea: aACR DAILY London: Trafalgar Square (a render of the stage)a,
+  aauthora: aACR DAILY, made with acr-stagegen (map data (c) OpenStreetMap contributors, ODbL; trees: Painkiller5555, CC BY 3.0; people: mbelinkie, CC0)a,
+  alicencea: aCC BY 4.0a,
+  aurla: ahttps://github.com/khanhonthetrack/acr-stagegena,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/4.0a,
+  afocusa: [
    0.5,
    0.5
   ]
  },
- "spain": {
-  "file": "spain.jpg",
-  "title": "WRC Rally Spain 2017 - Thierry Neuville.jpg",
-  "author": "espenesg",
-  "licence": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:WRC_Rally_Spain_2017_-_Thierry_Neuville.jpg",
-  "licence_url": "https://creativecommons.org/licenses/by/2.0",
-  "focus": [
+ aspaina: {
+  afilea: aspain.jpga,
+  atitlea: aWRC Rally Spain 2017 - Thierry Neuville.jpga,
+  aauthora: aespenesga,
+  alicencea: aCC BY 2.0a,
+  aurla: ahttps://commons.wikimedia.org/wiki/File:WRC_Rally_Spain_2017_-_Thierry_Neuville.jpga,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/2.0a,
+  afocusa: [
    0.45,
    0.45
   ]
  },
- "corsica": {
-  "file": "corsica.jpg",
-  "title": "ERC Tour de Corse 2014.jpg",
-  "author": "JeanbaptisteM",
-  "licence": "CC BY 2.0",
-  "url": "https://commons.wikimedia.org/wiki/File:ERC_Tour_de_Corse_2014.jpg",
-  "licence_url": "https://creativecommons.org/licenses/by/2.0",
-  "focus": [
+ acorsicaa: {
+  afilea: acorsica.jpga,
+  atitlea: aERC Tour de Corse 2014.jpga,
+  aauthora: aJeanbaptisteMa,
+  alicencea: aCC BY 2.0a,
+  aurla: ahttps://commons.wikimedia.org/wiki/File:ERC_Tour_de_Corse_2014.jpga,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/2.0a,
+  afocusa: [
    0.55,
    0.6
   ]
  },
- "italy": {
-  "file": "italy.jpg",
-  "title": "Rally Italia Sardegna 2016 - Fabio Andolfi.jpg",
-  "author": "Pirelli",
-  "licence": "CC BY 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Rally_Italia_Sardegna_2016_-_Fabio_Andolfi.jpg",
-  "licence_url": "https://creativecommons.org/licenses/by/3.0",
-  "focus": [
+ aitalya: {
+  afilea: aitaly.jpga,
+  atitlea: aRally Italia Sardegna 2016 - Fabio Andolfi.jpga,
+  aauthora: aPirellia,
+  alicencea: aCC BY 3.0a,
+  aurla: ahttps://commons.wikimedia.org/wiki/File:Rally_Italia_Sardegna_2016_-_Fabio_Andolfi.jpga,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/3.0a,
+  afocusa: [
    0.55,
    0.5
   ]
  },
- "kenya": {
-  "file": "kenya.jpg",
-  "title": "NAC Rally Team Porsche 911 SC on the way EAST AFRICAN SAFARI CLASSIC RALLY 2023.jpg",
-  "author": "Mariusz Bodnar",
-  "licence": "CC BY 4.0",
-  "url": "https://commons.wikimedia.org/wiki/File:NAC_Rally_Team_Porsche_911_SC_on_the_way_EAST_AFRICAN_SAFARI_CLASSIC_RALLY_2023.jpg",
-  "licence_url": "https://creativecommons.org/licenses/by/4.0",
-  "focus": [
+ akenyaa: {
+  afilea: akenya.jpga,
+  atitlea: aNAC Rally Team Porsche 911 SC on the way EAST AFRICAN SAFARI CLASSIC RALLY 2023.jpga,
+  aauthora: aMariusz Bodnara,
+  alicencea: aCC BY 4.0a,
+  aurla: ahttps://commons.wikimedia.org/wiki/File:NAC_Rally_Team_Porsche_911_SC_on_the_way_EAST_AFRICAN_SAFARI_CLASSIC_RALLY_2023.jpga,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/4.0a,
+  afocusa: [
    0.46,
    0.6
   ]
  },
- "mexico": {
-  "file": "mexico.jpg",
-  "title": "Thierry Neuville Rally Mexico 2015 001.jpg",
-  "author": "McKlein / Hyundai Motorsport",
-  "licence": "CC BY 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Thierry_Neuville_Rally_Mexico_2015_001.jpg",
-  "licence_url": "https://creativecommons.org/licenses/by/3.0",
-  "focus": [
+ amexicoa: {
+  afilea: amexico.jpga,
+  atitlea: aThierry Neuville Rally Mexico 2015 001.jpga,
+  aauthora: aMcKlein / Hyundai Motorsporta,
+  alicencea: aCC BY 3.0a,
+  aurla: ahttps://commons.wikimedia.org/wiki/File:Thierry_Neuville_Rally_Mexico_2015_001.jpga,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/3.0a,
+  afocusa: [
    0.35,
    0.62
   ]
  },
- "germany": {
-  "file": "germany.jpg",
-  "title": "2016 Rally Germany 002.jpg",
-  "author": "Hyundai Motorsport",
-  "licence": "CC BY 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:2016_Rally_Germany_002.jpg",
-  "licence_url": "https://creativecommons.org/licenses/by/3.0",
-  "focus": [
+ agermanya: {
+  afilea: agermany.jpga,
+  atitlea: a2016 Rally Germany 002.jpga,
+  aauthora: aHyundai Motorsporta,
+  alicencea: aCC BY 3.0a,
+  aurla: ahttps://commons.wikimedia.org/wiki/File:2016_Rally_Germany_002.jpga,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/3.0a,
+  afocusa: [
    0.62,
    0.68
   ]
  },
- "portugal": {
-  "file": "portugal.jpg",
-  "title": "Wrc Rally De Portugal 2016 (154880573).jpeg",
-  "author": "Quirínio Ribeiro",
-  "licence": "CC BY 3.0",
-  "url": "https://commons.wikimedia.org/wiki/File:Wrc_Rally_De_Portugal_2016_(154880573).jpeg",
-  "licence_url": "https://creativecommons.org/licenses/by/3.0",
-  "focus": [
+ aportugala: {
+  afilea: aportugal.jpga,
+  atitlea: aWrc Rally De Portugal 2016 (154880573).jpega,
+  aauthora: aQuirínio Ribeiroa,
+  alicencea: aCC BY 3.0a,
+  aurla: ahttps://commons.wikimedia.org/wiki/File:Wrc_Rally_De_Portugal_2016_(154880573).jpega,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/3.0a,
+  afocusa: [
    0.56,
    0.72
   ]
  },
- "thierache": {
-  "file": "thierache.jpg",
-  "title": "Thiérache, S1 Braye-en-Thiérache - Harcigny by Oxmod: the start (in-game screenshot)",
-  "author": "ACR DAILY, an in-game screenshot of Oxmod's stage (patreon.com/cw/oxmod), shown with his credit",
-  "licence": "In-game screenshot",
-  "url": "https://www.patreon.com/cw/oxmod",
-  "licence_url": "https://www.patreon.com/cw/oxmod",
-  "focus": [
+ athierachea: {
+  afilea: athierache.jpga,
+  atitlea: aThiérache, S1 Braye-en-Thiérache - Harcigny by Oxmod: the start (in-game screenshot)a,
+  aauthora: aACR DAILY, an in-game screenshot of Oxmod's stage (patreon.com/cw/oxmod), shown with his credita,
+  alicencea: aIn-game screenshota,
+  aurla: ahttps://www.patreon.com/cw/oxmoda,
+  alicence_urla: ahttps://www.patreon.com/cw/oxmoda,
+  afocusa: [
    0.5,
    0.55
   ]
  },
- "chemin-erables": {
-  "file": "chemin-erables.jpg",
-  "title": "Thiérache, Chemin des Érables by Oxmod: the start (in-game screenshot)",
-  "author": "ACR DAILY, an in-game screenshot of Oxmod's stage (patreon.com/cw/oxmod), shown with his credit",
-  "licence": "In-game screenshot",
-  "url": "https://www.patreon.com/cw/oxmod",
-  "licence_url": "https://www.patreon.com/cw/oxmod",
-  "focus": [
+ achemin-erablesa: {
+  afilea: achemin-erables.jpga,
+  atitlea: aThiérache, Chemin des Érables by Oxmod: the start (in-game screenshot)a,
+  aauthora: aACR DAILY, an in-game screenshot of Oxmod's stage (patreon.com/cw/oxmod), shown with his credita,
+  alicencea: aIn-game screenshota,
+  aurla: ahttps://www.patreon.com/cw/oxmoda,
+  alicence_urla: ahttps://www.patreon.com/cw/oxmoda,
+  afocusa: [
    0.5,
    0.55
   ]
  },
- "career-ladder": {
-  "file": "career-ladder.jpg",
-  "title": "CAREER: the ladder, Rookie to World (HOME tile art)",
-  "author": "ACR DAILY (tools/career_art/render-tiles.cjs)",
-  "licence": "CC BY 4.0",
-  "url": "https://github.com/khanhonthetrack/acr-daily",
-  "licence_url": "https://creativecommons.org/licenses/by/4.0",
-  "focus": [
+ acareer-laddera: {
+  afilea: acareer-ladder.jpga,
+  atitlea: aCAREER: the ladder, Rookie to World (HOME tile art)a,
+  aauthora: aACR DAILY (tools/career_art/render-tiles.cjs)a,
+  alicencea: aCC BY 4.0a,
+  aurla: ahttps://github.com/khanhonthetrack/acr-dailya,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/4.0a,
+  afocusa: [
    0.5,
    0.5
   ]
  },
- "career-pro": {
-  "file": "career-pro.jpg",
-  "title": "CAREER: ROAD TO PRO, the climb (tile art)",
-  "author": "ACR DAILY (tools/career_art/render-tiles.cjs)",
-  "licence": "CC BY 4.0",
-  "url": "https://github.com/khanhonthetrack/acr-daily",
-  "licence_url": "https://creativecommons.org/licenses/by/4.0",
-  "focus": [
+ acareer-proa: {
+  afilea: acareer-pro.jpga,
+  atitlea: aCAREER: ROAD TO PRO, the climb (tile art)a,
+  aauthora: aACR DAILY (tools/career_art/render-tiles.cjs)a,
+  alicencea: aCC BY 4.0a,
+  aurla: ahttps://github.com/khanhonthetrack/acr-dailya,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/4.0a,
+  afocusa: [
    0.5,
    0.5
   ]
  },
- "career-licence": {
-  "file": "career-licence.jpg",
-  "title": "CAREER: LICENCE, the rally licence card (tile art)",
-  "author": "ACR DAILY (tools/career_art/render-tiles.cjs)",
-  "licence": "CC BY 4.0",
-  "url": "https://github.com/khanhonthetrack/acr-daily",
-  "licence_url": "https://creativecommons.org/licenses/by/4.0",
-  "focus": [
+ acareer-licencea: {
+  afilea: acareer-licence.jpga,
+  atitlea: aCAREER: LICENCE, the rally licence card (tile art)a,
+  aauthora: aACR DAILY (tools/career_art/render-tiles.cjs)a,
+  alicencea: aCC BY 4.0a,
+  aurla: ahttps://github.com/khanhonthetrack/acr-dailya,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/4.0a,
+  afocusa: [
    0.5,
    0.5
   ]
  },
- "school-uzu": {
-  "file": "school-uzu.jpg",
-  "title": "SAPPORO TEINE RALLY SCHOOL: its menu backdrop (PRACTICE > SCHOOL)",
-  "author": "uzu (SapporoTeineRallySchool 0.9.0, kit/spec/menu_png/Backdrop.png)",
-  "licence": "In-game screenshot",
-  "url": "",
-  "focus": [
+ aschool-uzua: {
+  afilea: aschool-uzu.jpga,
+  atitlea: aSAPPORO TEINE RALLY SCHOOL: its menu backdrop (PRACTICE > SCHOOL)a,
+  aauthora: auzu (SapporoTeineRallySchool 0.9.0, kit/spec/menu_png/Backdrop.png)a,
+  alicencea: aIn-game screenshota,
+  aurla: aa,
+  afocusa: [
    0.5,
    0.45
   ]
  },
- "career-banner": {
-  "file": "career-banner.jpg",
-  "title": "LICENCES: red cut (banner art)",
-  "author": "ACR DAILY (tools/career_art/render-tiles.cjs)",
-  "licence": "CC BY 4.0",
-  "url": "https://github.com/khanhonthetrack/acr-daily",
-  "licence_url": "https://creativecommons.org/licenses/by/4.0",
-  "focus": [
+ acareer-bannera: {
+  afilea: acareer-banner.jpga,
+  atitlea: aLICENCES: red cut (banner art)a,
+  aauthora: aACR DAILY (tools/career_art/render-tiles.cjs)a,
+  alicencea: aCC BY 4.0a,
+  aurla: ahttps://github.com/khanhonthetrack/acr-dailya,
+  alicence_urla: ahttps://creativecommons.org/licenses/by/4.0a,
+  afocusa: [
    0.5,
    0.5
   ]
  },
- "neyte-frencq-widehem": {
-  "file": "neyte-frencq-widehem.jpg",
-  "title": "Rallye du Touquet, Frencq - Widehem by Neyte: the start (in-game screenshot)",
-  "author": "ACR DAILY, an in-game screenshot of Neyte's stage (overtake.gg), shown with the credit",
-  "licence": "In-game screenshot",
-  "url": "https://www.overtake.gg/downloads/frencq-widehem-rallye-du-touquet-france.89737/",
-  "licence_url": "https://www.overtake.gg/downloads/frencq-widehem-rallye-du-touquet-france.89737/",
-  "focus": [
+ aneyte-frencq-widehema: {
+  afilea: aneyte-frencq-widehem.jpga,
+  atitlea: aRallye du Touquet, Frencq - Widehem by Neyte: the start (in-game screenshot)a,
+  aauthora: aACR DAILY, an in-game screenshot of Neyte's stage (overtake.gg), shown with the credita,
+  alicencea: aIn-game screenshota,
+  aurla: ahttps://www.overtake.gg/downloads/frencq-widehem-rallye-du-touquet-france.89737/a,
+  alicence_urla: ahttps://www.overtake.gg/downloads/frencq-widehem-rallye-du-touquet-france.89737/a,
+  afocusa: [
    0.5,
    0.6
   ]
  },
- "neyte-bernieulles-rollez": {
-  "file": "neyte-bernieulles-rollez.jpg",
-  "title": "Rallye du Touquet, Bernieulles - Rollez by Neyte: the start (in-game screenshot)",
-  "author": "ACR DAILY, an in-game screenshot of Neyte's stage (overtake.gg), shown with the credit",
-  "licence": "In-game screenshot",
-  "url": "https://www.overtake.gg/downloads/bernieulles-rollez-rallye-du-touquet-france.89692/",
-  "licence_url": "https://www.overtake.gg/downloads/bernieulles-rollez-rallye-du-touquet-france.89692/",
-  "focus": [
+ aneyte-bernieulles-rolleza: {
+  afilea: aneyte-bernieulles-rollez.jpga,
+  atitlea: aRallye du Touquet, Bernieulles - Rollez by Neyte: the start (in-game screenshot)a,
+  aauthora: aACR DAILY, an in-game screenshot of Neyte's stage (overtake.gg), shown with the credita,
+  alicencea: aIn-game screenshota,
+  aurla: ahttps://www.overtake.gg/downloads/bernieulles-rollez-rallye-du-touquet-france.89692/a,
+  alicence_urla: ahttps://www.overtake.gg/downloads/bernieulles-rollez-rallye-du-touquet-france.89692/a,
+  afocusa: [
    0.5,
    0.6
   ]
  },
- "neyte-camiers-longvilliers": {
-  "file": "neyte-camiers-longvilliers.jpg",
-  "title": "Rallye du Touquet, Camiers - Longvilliers by Neyte: the start (in-game screenshot)",
-  "author": "ACR DAILY, an in-game screenshot of Neyte's stage (overtake.gg), shown with the credit",
-  "licence": "In-game screenshot",
-  "url": "https://www.overtake.gg/downloads/camiers-longvilliers-rallye-du-touquet-france.89672/",
-  "licence_url": "https://www.overtake.gg/downloads/camiers-longvilliers-rallye-du-touquet-france.89672/",
-  "focus": [
+ aneyte-camiers-longvilliersa: {
+  afilea: aneyte-camiers-longvilliers.jpga,
+  atitlea: aRallye du Touquet, Camiers - Longvilliers by Neyte: the start (in-game screenshot)a,
+  aauthora: aACR DAILY, an in-game screenshot of Neyte's stage (overtake.gg), shown with the credita,
+  alicencea: aIn-game screenshota,
+  aurla: ahttps://www.overtake.gg/downloads/camiers-longvilliers-rallye-du-touquet-france.89672/a,
+  alicence_urla: ahttps://www.overtake.gg/downloads/camiers-longvilliers-rallye-du-touquet-france.89672/a,
+  afocusa: [
    0.5,
    0.6
   ]
  },
- "seby31-crequy": {
-  "file": "seby31-crequy.jpg",
-  "title": "Rallye du Touquet, Créquy - St-Michel-sous-Bois by Seby31: the start at night (in-game screenshot)",
-  "author": "ACR DAILY, an in-game screenshot of Seby31's stage (overtake.gg), shown with the credit",
-  "licence": "In-game screenshot",
-  "url": "https://www.overtake.gg/downloads/cr%C3%A9quy-stmichel-sousbois.89695/",
-  "licence_url": "https://www.overtake.gg/downloads/cr%C3%A9quy-stmichel-sousbois.89695/",
-  "focus": [
+ aseby31-crequya: {
+  afilea: aseby31-crequy.jpga,
+  atitlea: aRallye du Touquet, Créquy - St-Michel-sous-Bois by Seby31: the start at night (in-game screenshot)a,
+  aauthora: aACR DAILY, an in-game screenshot of Seby31's stage (overtake.gg), shown with the credita,
+  alicencea: aIn-game screenshota,
+  aurla: ahttps://www.overtake.gg/downloads/cr%C3%A9quy-stmichel-sousbois.89695/a,
+  alicence_urla: ahttps://www.overtake.gg/downloads/cr%C3%A9quy-stmichel-sousbois.89695/a,
+  afocusa: [
    0.5,
    0.6
   ]
  },
- "jjsimlab-evo8": {
-  "file": "jjsimlab-evo8.jpg",
-  "title": "Mitsubishi Lancer Evolution VIII by JJ SimLab, in the Service Park (in-game screenshot)",
-  "author": "ACR DAILY, an in-game screenshot of JJ SimLab's car (github.com/JJSimLab), shown with the credit",
-  "licence": "In-game screenshot",
-  "url": "https://github.com/JJSimLab/Mitsubishi-Evo-VIII-ACR"
+ ajjsimlab-evo8a: {
+  afilea: ajjsimlab-evo8.jpga,
+  atitlea: aMitsubishi Lancer Evolution VIII by JJ SimLab, in the Service Park (in-game screenshot)a,
+  aauthora: aACR DAILY, an in-game screenshot of JJ SimLab's car (github.com/JJSimLab), shown with the credita,
+  alicencea: aIn-game screenshota,
+  aurla: ahttps://github.com/JJSimLab/Mitsubishi-Evo-VIII-ACRa
  },
- "janvi-demo": {
-  "file": "janvi-demo.jpg",
-  "title": "JAnVi Stages, Yellow House Jump (Ouninpohja) by JAnVi Sim Tech: the start (in-game screenshot)",
-  "author": "ACR DAILY, an in-game screenshot of JAnVi Sim Tech's stage (overtake.gg), shown with the credit",
-  "licence": "In-game screenshot",
-  "url": "https://www.overtake.gg/downloads/janvi-acr-stages-bassacutena-sardinia-bessenay-france-ouninpohja-finland.89520/",
-  "licence_url": "https://www.overtake.gg/downloads/janvi-acr-stages-bassacutena-sardinia-bessenay-france-ouninpohja-finland.89520/",
-  "focus": [
+ ajanvi-demoa: {
+  afilea: ajanvi-demo.jpga,
+  atitlea: aJAnVi Stages, Yellow House Jump (Ouninpohja) by JAnVi Sim Tech: the start (in-game screenshot)a,
+  aauthora: aACR DAILY, an in-game screenshot of JAnVi Sim Tech's stage (overtake.gg), shown with the credita,
+  alicencea: aIn-game screenshota,
+  aurla: ahttps://www.overtake.gg/downloads/janvi-acr-stages-bassacutena-sardinia-bessenay-france-ouninpohja-finland.89520/a,
+  alicence_urla: ahttps://www.overtake.gg/downloads/janvi-acr-stages-bassacutena-sardinia-bessenay-france-ouninpohja-finland.89520/a,
+  afocusa: [
    0.5,
    0.6
   ]
