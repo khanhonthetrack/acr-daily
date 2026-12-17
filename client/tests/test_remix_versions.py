@@ -177,7 +177,7 @@ class RefreshTables(unittest.TestCase):
         # (13 Dec 2026, Discord: the Rookie tests put in with 0.2.13, the game stuck on its loading screen; 0.2.14
         # writes them right but never wrote them again)
         game, work = tempfile.mkdtemp(), tempfile.mkdtemp()
-        with mock.patch.object(remix, 'work_dir', lambda: work), \
+        with mock.patch.object(remix, 'work_dir', lambda: work), mock.patch.object(remix, 'state_dir', lambda: work), \
                 mock.patch.object(remix, 'installer', lambda cmd: ['remixer.exe']), \
                 mock.patch.object(remix, '_run', lambda *a, **k: []):
             self.assertFalse(remix.tables_due(game))                     # (no tables: nothing to do)
@@ -206,7 +206,8 @@ class RefreshTables(unittest.TestCase):
         os.makedirs(remix.mods(game))
         open(os.path.join(remix.mods(game), remix.REMIXER_TABLES + '.utoc'), 'wb').close()
         given = ['made-with.exe']
-        with mock.patch.object(remix, 'work_dir', lambda: work), mock.patch('acr_daily.saveslot.game_running', lambda: False), \
+        with mock.patch.object(remix, 'work_dir', lambda: work), mock.patch.object(remix, 'state_dir', lambda: work), \
+                mock.patch('acr_daily.saveslot.game_running', lambda: False), \
                 mock.patch.object(remix, '_run', lambda *a, **k: []), mock.patch.object(remix, 'relist', lambda g: None):
             with mock.patch.object(remix, 'installer', lambda cmd: cmd):            # (INSTALLER not fetched)
                 remix.install('SGNX1Elatia', game, given)
@@ -230,7 +231,7 @@ class LearnedVersions(unittest.TestCase):
     def setUp(self):
         self.saved = (dict(remix.VERSIONS), remix.INSTALLER)
         self.work = tempfile.mkdtemp()
-        self.p = mock.patch.object(remix, 'work_dir', lambda: self.work)
+        self.p = mock.patch.multiple(remix, work_dir=lambda: self.work, state_dir=lambda: self.work)
         self.p.start()
 
     def tearDown(self):

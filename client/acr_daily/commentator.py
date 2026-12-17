@@ -2427,8 +2427,8 @@ SWAP_WAIT_S = 0.25
 
 
 def pack_root():
-    from . import settings
-    return os.path.join(settings.DIR, 'commentary')
+    from . import dlfolder
+    return dlfolder.path('commentary')
 
 
 def pack_version(code):
@@ -2580,7 +2580,7 @@ def release(code):
 
 def fetch_pack(code, entry, progress=None, url=None, opener=None, cancel=None, swap=None, unpacking=None):
     """Download a pack, check its size and SHA-256 against packs.json, unpack it (only plain relative paths) into
-    <settings>/commentary/<code>, replacing what was there (swap(True) first, swap(False) after: the booth lets go of
+    <downloads>/commentary/<code>, replacing what was there (swap(True) first, swap(False) after: the booth lets go of
     it). unpacking(0..1): its files being unpacked, after the download. cancel(): True stops it (raises Cancelled). Raises on any problem (nothing half-installed is used: VERSION is
     written last)."""
     import hashlib

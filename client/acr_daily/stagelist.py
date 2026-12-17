@@ -26,7 +26,7 @@ import re
 import shutil
 import subprocess
 
-from . import settings
+from . import dlfolder, settings
 
 NAME = 'zz_acrdaily_stagelist_999_P'
 # Our list's names before (made again under NAME, the old copies taken out: remove). _9_P tied with ACR Remixer's own
@@ -385,12 +385,12 @@ def tools(tool=None, game=None):
     his this app has (its files\\bin), else None. game: its build's mappings in the app, if any, in place of his."""
     places = [os.path.join(tool, 'bin')] if tool else []
     try:
-        community = os.path.join(settings.DIR, 'community')
+        community = dlfolder.path('community')
         places += [os.path.join(community, n, 'files', 'bin') for n in sorted(os.listdir(community))]
     except OSError:
         pass
-    try:                     # (his Stage Export Tool unpacked in the app's folder: community.registry_tools, stageexport)
-        own = os.path.join(settings.DIR, 'tools')
+    try:                     # (his Stage Export Tool unpacked in the downloads' folder: community.registry_tools, stageexport)
+        own = dlfolder.path('tools')
         for n in sorted(os.listdir(own)):
             places.append(os.path.join(own, n, 'bin'))
             if os.path.isdir(os.path.join(own, n)):          # (or the one folder its zip held)

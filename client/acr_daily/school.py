@@ -35,7 +35,7 @@ import threading
 import time
 import zipfile
 
-from . import settings
+from . import dlfolder, settings
 from .i18n import _
 
 NAME = 'SAPPORO TEINE RALLY SCHOOL'
@@ -159,7 +159,7 @@ def _sha(path, stop=None, tell=None):
 
 
 def _cache():
-    return os.path.join(settings.DIR, 'community', PACKAGE['file'])
+    return dlfolder.path('community', PACKAGE['file'])
 
 
 def found():
