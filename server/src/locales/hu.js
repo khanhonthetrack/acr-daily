@@ -1,5 +1,17 @@
 // hu: the website's and the API's words (tools/i18n/extract.py check). English -> hu.
 export default {
+ "Sign in by email too": "Bejelentkezés e-maillel is",
+ "Remove your email address? You then sign in with Steam only.": "Eltávolítod az e-mail-címedet? Ezután csak Steammel tudsz bejelentkezni.",
+ "Removed.": "Eltávolítva.",
+ "This address opens your account, as Steam does. Only you see it.": "Ez a cím is megnyitja a fiókodat, akárcsak a Steam. Csak te látod.",
+ "Add an email address": "E-mail-cím hozzáadása",
+ "Then you can sign in without Steam, on any phone or PC. Only you see the address.": "Így Steam nélkül is bejelentkezhetsz, bármilyen telefonon vagy gépen. A címet csak te látod.",
+ "We sent a code to {0}. Type it here.": "Kódot küldtünk ide: {0}. Írd be itt.",
+ "Added: you can sign in with it now.": "Hozzáadva: már bejelentkezhetsz vele.",
+ "Your code to add this address to your ACR Daily account:": "A kódod, amellyel ezt a címet az ACR Daily-fiókodhoz adhatod:",
+ "It works once, for 10 minutes. If you didn't ask for this, ignore it: nothing is added without it.": "Egyszer működik, 10 percig. Ha nem te kérted, hagyd figyelmen kívül: enélkül semmi sem kerül a fiókhoz.",
+ "that address has an account of its own here: sign in with it and press Link Steam, and the two become one": "ennek a címnek saját fiókja van itt: jelentkezz be vele, nyomd meg a Steam összekapcsolása gombot, és a kettőből egy lesz",
+ "that address is on another account already": "ez a cím már egy másik fiókhoz tartozik",
  "COMMUNITY moves out of the game": "A KÖZÖSSÉG kikerül a játékból",
  "COMMUNITY is no longer in the game: tracks, cars and liveries are in DOWNLOADS, in the ACR Daily app.": "A KÖZÖSSÉG már nincs a játékban: a pályák, autók és festések a LETÖLTÉSEK között vannak, az ACR Daily appban.",
  "A community track you don't have yet: DRIVE still offers to install it, and DOWNLOADS shows how it goes.": "Egy közösségi pálya, ami még nincs meg: az INDULÁS továbbra is felajánlja a telepítését, a LETÖLTÉSEK pedig mutatja, hol tart.",

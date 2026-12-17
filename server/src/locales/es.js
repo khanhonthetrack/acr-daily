@@ -1,5 +1,17 @@
 // es: the website's and the API's words (tools/i18n/extract.py check). English -> es.
 export default {
+ "Sign in by email too": "Iniciar sesión también por correo",
+ "Remove your email address? You then sign in with Steam only.": "¿Quitar tu dirección de correo? Después solo iniciarás sesión con Steam.",
+ "Removed.": "Quitada.",
+ "This address opens your account, as Steam does. Only you see it.": "Esta dirección abre tu cuenta, igual que Steam. Solo tú la ves.",
+ "Add an email address": "Añadir una dirección de correo",
+ "Then you can sign in without Steam, on any phone or PC. Only you see the address.": "Así puedes iniciar sesión sin Steam, en cualquier móvil o PC. Solo tú ves la dirección.",
+ "We sent a code to {0}. Type it here.": "Hemos enviado un código a {0}. Escríbelo aquí.",
+ "Added: you can sign in with it now.": "Añadida: ya puedes iniciar sesión con ella.",
+ "Your code to add this address to your ACR Daily account:": "Tu código para añadir esta dirección a tu cuenta de ACR Daily:",
+ "It works once, for 10 minutes. If you didn't ask for this, ignore it: nothing is added without it.": "Funciona una vez, durante 10 minutos. Si no lo has pedido, ignóralo: sin él no se añade nada.",
+ "that address has an account of its own here: sign in with it and press Link Steam, and the two become one": "esa dirección tiene su propia cuenta aquí: inicia sesión con ella y pulsa Vincular Steam, y las dos serán una",
+ "that address is on another account already": "esa dirección ya está en otra cuenta",
  "COMMUNITY moves out of the game": "COMUNIDAD sale del juego",
  "COMMUNITY is no longer in the game: tracks, cars and liveries are in DOWNLOADS, in the ACR Daily app.": "COMUNIDAD ya no está en el juego: pistas, coches y decoraciones están en DESCARGAS, en la app de ACR Daily.",
  "A community track you don't have yet: DRIVE still offers to install it, and DOWNLOADS shows how it goes.": "Una pista de la comunidad que aún no tienes: CONDUCIR sigue ofreciendo instalarla y DESCARGAS muestra cómo va.",

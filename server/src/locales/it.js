@@ -1,5 +1,17 @@
 // it: the website's and the API's words (tools/i18n/extract.py check). English -> it.
 export default {
+ "Sign in by email too": "Accedi anche via e-mail",
+ "Remove your email address? You then sign in with Steam only.": "Rimuovere il tuo indirizzo e-mail? Poi accederai solo con Steam.",
+ "Removed.": "Rimosso.",
+ "This address opens your account, as Steam does. Only you see it.": "Questo indirizzo apre il tuo account, come fa Steam. Lo vedi solo tu.",
+ "Add an email address": "Aggiungi un indirizzo e-mail",
+ "Then you can sign in without Steam, on any phone or PC. Only you see the address.": "Così puoi accedere senza Steam, da qualsiasi telefono o PC. L'indirizzo lo vedi solo tu.",
+ "We sent a code to {0}. Type it here.": "Abbiamo inviato un codice a {0}. Scrivilo qui.",
+ "Added: you can sign in with it now.": "Aggiunto: ora puoi accedere anche così.",
+ "Your code to add this address to your ACR Daily account:": "Il tuo codice per aggiungere questo indirizzo al tuo account ACR Daily:",
+ "It works once, for 10 minutes. If you didn't ask for this, ignore it: nothing is added without it.": "Funziona una volta sola, per 10 minuti. Se non l'hai chiesto tu, ignoralo: senza il codice non viene aggiunto nulla.",
+ "that address has an account of its own here: sign in with it and press Link Steam, and the two become one": "quell'indirizzo ha già un suo account qui: accedi con quello e premi Collega Steam, e i due diventano uno",
+ "that address is on another account already": "quell'indirizzo è già su un altro account",
  "COMMUNITY moves out of the game": "COMMUNITY esce dal gioco",
  "COMMUNITY is no longer in the game: tracks, cars and liveries are in DOWNLOADS, in the ACR Daily app.": "COMMUNITY non è più nel gioco: tracciati, auto e livree sono in DOWNLOAD, nell'app ACR Daily.",
  "A community track you don't have yet: DRIVE still offers to install it, and DOWNLOADS shows how it goes.": "Un tracciato della community che non hai ancora: GUIDA propone sempre di installarlo e DOWNLOAD mostra a che punto è.",

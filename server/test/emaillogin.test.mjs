@@ -99,6 +99,56 @@ test('the link: opening it signs nobody in (mail scanners open links); its butto
   assert.equal((await w.call('/auth/email/link', { body: { link: m.link.slice(12) } })).status, 410);
 });
 
+test('a Steam account with an email too: added by its code, changed, removed; never anyone else\'s', async () => {
+  const w = world();
+  const { createHash } = await import('node:crypto');
+  const steam = (i) => {
+    const token = String(i).repeat(64);
+    w.db.prepare('INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)').run(sid(i), 'S' + i);
+    w.db.prepare('INSERT INTO sessions (token_hash, steam_id, created) VALUES (?, ?, ?)').run(createHash('sha256').update(token).digest('hex'), sid(i), Date.now());
+    return token;
+  };
+  const a = steam(1), b = steam(2);
+  const code = () => w.sent.at(-1).text.match(/\n(\d{6})\n/)[1];
+  const add = async (cookie, email) => {
+    const r = await w.call('/auth/email/start', { body: { email, add: true }, cookie, ip: email });
+    return r.status !== 200 ? r : w.call('/auth/email/add', { body: { ticket: r.data.ticket, code: code() }, cookie });
+  };
+  const mine = async (cookie) => (await w.call('/auth/email/mine', { cookie })).data;
+  assert.deepEqual(await mine(a), { on: true, email: null });
+  assert.equal((await w.call('/auth/email/mine')).status, 401);
+  assert.equal((await add(undefined, 'ann@example.com')).status, 401, 'signed in first');
+  assert.deepEqual((await add(a, 'Ann@example.com')).data, { ok: true, email: 'ann@example.com' });
+  assert.ok(!/https?:/.test(w.sent.at(-1).text), 'no link in that email');
+  assert.equal((await mine(a)).email, 'ann@example.com');
+  const s = await w.signIn('ann@example.com', { app: true });
+  assert.deepEqual([s.data.steamId, s.data.name, s.data.fresh], [sid(1), 'S1', false], 'the address opens the Steam account');
+  // its code signs nobody in, a sign-in's adds nothing, and it is good for who asked only
+  let t = (await w.call('/auth/email/start', { body: { email: 'x@example.com', add: true }, cookie: a })).data.ticket;
+  assert.equal((await w.call('/auth/email/code', { body: { ticket: t, code: code() } })).status, 410);
+  assert.equal((await w.call('/auth/email/add', { body: { ticket: t, code: code() }, cookie: b })).status, 410);
+  t = (await w.call('/auth/email/start', { body: { email: 'x@example.com' } })).data.ticket;
+  assert.equal((await w.call('/auth/email/add', { body: { ticket: t, code: code() }, cookie: a })).status, 410);
+  assert.equal(w.db.prepare('SELECT COUNT(*) AS n FROM emails').get().n, 1);
+  assert.equal((await w.call('/auth/email/add', { body: { ticket: t, code: code() }, cookie: a, origin: 'https://evil.example' })).status, 403);
+  // somebody else's, or one with an account of its own
+  let r = await add(b, 'ann@example.com');
+  assert.deepEqual([r.status, /on another account/.test(r.data.error)], [409, true]);
+  const own = await w.signIn('own@example.com');
+  r = await add(b, 'own@example.com');
+  assert.deepEqual([r.status, /Link Steam/.test(r.data.error)], [409, true]);
+  assert.equal((await w.call('/auth/email/mine', { cookie: own.cookie })).status, 401, 'an email account has no other way in');
+  assert.equal((await w.call('/auth/email/remove', { body: {}, cookie: own.cookie })).status, 401);
+  // another one instead, then none
+  assert.equal((await add(a, 'new@example.com')).status, 200);
+  assert.deepEqual(w.db.prepare('SELECT email FROM emails WHERE steam_id = ?').all(sid(1)).map((x) => x.email), ['new@example.com']);
+  w.later(EM.hourMs);                                  // (its three emails an hour)
+  assert.equal((await add(b, 'ann@example.com')).status, 200, 'the old one is free again');
+  assert.deepEqual((await w.call('/auth/email/remove', { body: {}, cookie: a })).data, { ok: true, email: null });
+  assert.equal((await mine(a)).email, null);
+  assert.ok(isEmailId((await w.signIn('new@example.com', { app: true })).data.steamId), 'it opens the Steam account no more');
+});
+
 test('limits: an address, a PC, a day; an address mail can\'t reach; off without an email service', async () => {
   const w = world({ EMAIL_PER_DAY: '12' });
   const ask = (email, ip) => w.call('/auth/email/start', { body: { email }, ip });

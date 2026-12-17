@@ -203,6 +203,8 @@ export const API_MESSAGES = [
   "one new picture a minute",
   "no such driver",
   "no such team",
+  "that address has an account of its own here: sign in with it and press Link Steam, and the two become one",
+  "that address is on another account already",
   "this account is gone",
   "only an email account can be deleted here",
   "say you are sure",

@@ -1,5 +1,17 @@
 // ja: the website's and the API's words (tools/i18n/extract.py check). English -> ja.
 export default {
+ "Sign in by email too": "メールでもサインイン",
+ "Remove your email address? You then sign in with Steam only.": "メールアドレスを削除しますか？ その後は Steam でのみサインインできます。",
+ "Removed.": "削除しました。",
+ "This address opens your account, as Steam does. Only you see it.": "このアドレスでも Steam と同じようにアカウントに入れます。見えるのはあなただけです。",
+ "Add an email address": "メールアドレスを追加",
+ "Then you can sign in without Steam, on any phone or PC. Only you see the address.": "Steam なしでも、どのスマホや PC からでもサインインできるようになります。アドレスが見えるのはあなただけです。",
+ "We sent a code to {0}. Type it here.": "{0} にコードを送りました。ここに入力してください。",
+ "Added: you can sign in with it now.": "追加しました: これからはこのアドレスでもサインインできます。",
+ "Your code to add this address to your ACR Daily account:": "このアドレスを ACR Daily のアカウントに追加するためのコード:",
+ "It works once, for 10 minutes. If you didn't ask for this, ignore it: nothing is added without it.": "10分間、1回だけ使えます。心当たりがなければ無視してください: コードがなければ何も追加されません。",
+ "that address has an account of its own here: sign in with it and press Link Steam, and the two become one": "そのアドレスには専用のアカウントがあります: そのアドレスでサインインして「Steam を連携」を押すと、2つが1つになります",
+ "that address is on another account already": "そのアドレスはすでに別のアカウントで使われています",
  "COMMUNITY moves out of the game": "コミュニティがゲームの外へ移動",
  "COMMUNITY is no longer in the game: tracks, cars and liveries are in DOWNLOADS, in the ACR Daily app.": "コミュニティはゲーム内からなくなりました: コース、車、カラーリングは ACR Daily アプリの「ダウンロード」にあります。",
  "A community track you don't have yet: DRIVE still offers to install it, and DOWNLOADS shows how it goes.": "まだ持っていないコミュニティコースは、これまで通り「ドライブ」でインストールでき、進み具合は「ダウンロード」に表示されます。",

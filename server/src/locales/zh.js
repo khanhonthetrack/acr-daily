@@ -1,5 +1,17 @@
 // zh: the website's and the API's words (tools/i18n/extract.py check). English -> zh.
 export default {
+ "Sign in by email too": "也可用邮箱登录",
+ "Remove your email address? You then sign in with Steam only.": "要移除你的邮箱地址吗？之后只能通过 Steam 登录。",
+ "Removed.": "已移除。",
+ "This address opens your account, as Steam does. Only you see it.": "此邮箱和 Steam 一样可以打开你的账户。只有你能看到它。",
+ "Add an email address": "添加邮箱地址",
+ "Then you can sign in without Steam, on any phone or PC. Only you see the address.": "这样你无需 Steam 就能在任何手机或电脑上登录。只有你能看到该地址。",
+ "We sent a code to {0}. Type it here.": "我们已向 {0} 发送验证码。请在此输入。",
+ "Added: you can sign in with it now.": "已添加：现在可以用它登录了。",
+ "Your code to add this address to your ACR Daily account:": "将此地址添加到你的 ACR Daily 账户的验证码：",
+ "It works once, for 10 minutes. If you didn't ask for this, ignore it: nothing is added without it.": "只能使用一次，10 分钟内有效。如果不是你本人请求的，请忽略：没有它就不会添加任何内容。",
+ "that address has an account of its own here: sign in with it and press Link Steam, and the two become one": "该地址在这里已有自己的账户：请用它登录并点“关联 Steam”，两个账户就会合二为一",
+ "that address is on another account already": "该地址已在另一个账户上",
  "COMMUNITY moves out of the game": "社区移出游戏",
  "COMMUNITY is no longer in the game: tracks, cars and liveries are in DOWNLOADS, in the ACR Daily app.": "游戏内不再有“社区”：赛道、车辆和涂装都在 ACR Daily 应用的“下载”中。",
  "A community track you don't have yet: DRIVE still offers to install it, and DOWNLOADS shows how it goes.": "你还没有的社区赛道：“出发”仍会提示安装，“下载”中会显示进度。",

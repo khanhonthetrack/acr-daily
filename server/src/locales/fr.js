@@ -1,5 +1,17 @@
 // fr: the website's and the API's words (tools/i18n/extract.py check). English -> fr.
 export default {
+ "Sign in by email too": "Se connecter aussi par e-mail",
+ "Remove your email address? You then sign in with Steam only.": "Retirer ton adresse e-mail ? Tu ne te connecteras plus qu'avec Steam.",
+ "Removed.": "Retirée.",
+ "This address opens your account, as Steam does. Only you see it.": "Cette adresse ouvre ton compte, comme Steam. Toi seul la vois.",
+ "Add an email address": "Ajouter une adresse e-mail",
+ "Then you can sign in without Steam, on any phone or PC. Only you see the address.": "Tu pourras alors te connecter sans Steam, sur n'importe quel téléphone ou PC. Toi seul vois l'adresse.",
+ "We sent a code to {0}. Type it here.": "Nous avons envoyé un code à {0}. Saisis-le ici.",
+ "Added: you can sign in with it now.": "Ajoutée : tu peux maintenant te connecter avec.",
+ "Your code to add this address to your ACR Daily account:": "Ton code pour ajouter cette adresse à ton compte ACR Daily :",
+ "It works once, for 10 minutes. If you didn't ask for this, ignore it: nothing is added without it.": "Il fonctionne une seule fois, pendant 10 minutes. Si tu n'as rien demandé, ignore ce message : sans lui, rien n'est ajouté.",
+ "that address has an account of its own here: sign in with it and press Link Steam, and the two become one": "cette adresse a déjà son propre compte ici : connecte-toi avec et appuie sur Associer Steam, et les deux ne feront plus qu'un",
+ "that address is on another account already": "cette adresse est déjà sur un autre compte",
  "COMMUNITY moves out of the game": "COMMUNAUTÉ quitte le jeu",
  "COMMUNITY is no longer in the game: tracks, cars and liveries are in DOWNLOADS, in the ACR Daily app.": "COMMUNAUTÉ n'est plus dans le jeu : circuits, voitures et livrées sont dans TÉLÉCHARGEMENTS, dans l'appli ACR Daily.",
  "A community track you don't have yet: DRIVE still offers to install it, and DOWNLOADS shows how it goes.": "Un circuit de la communauté que tu n'as pas encore : ROULER propose toujours de l'installer, et TÉLÉCHARGEMENTS montre où il en est.",

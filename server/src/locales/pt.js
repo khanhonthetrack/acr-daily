@@ -1,5 +1,17 @@
 // pt: the website's and the API's words (tools/i18n/extract.py check). English -> pt.
 export default {
+ "Sign in by email too": "Entrar também por e-mail",
+ "Remove your email address? You then sign in with Steam only.": "Remover seu endereço de e-mail? Depois você só entra com a Steam.",
+ "Removed.": "Removido.",
+ "This address opens your account, as Steam does. Only you see it.": "Este endereço abre a sua conta, como a Steam. Só você o vê.",
+ "Add an email address": "Adicionar um endereço de e-mail",
+ "Then you can sign in without Steam, on any phone or PC. Only you see the address.": "Aí você pode entrar sem a Steam, em qualquer celular ou PC. Só você vê o endereço.",
+ "We sent a code to {0}. Type it here.": "Enviamos um código para {0}. Digite-o aqui.",
+ "Added: you can sign in with it now.": "Adicionado: agora você já pode entrar com ele.",
+ "Your code to add this address to your ACR Daily account:": "Seu código para adicionar este endereço à sua conta do ACR Daily:",
+ "It works once, for 10 minutes. If you didn't ask for this, ignore it: nothing is added without it.": "Ele funciona uma vez, por 10 minutos. Se você não pediu isto, ignore: sem ele nada é adicionado.",
+ "that address has an account of its own here: sign in with it and press Link Steam, and the two become one": "esse endereço tem uma conta própria aqui: entre com ele e clique em Vincular a Steam, e as duas viram uma",
+ "that address is on another account already": "esse endereço já está em outra conta",
  "COMMUNITY moves out of the game": "COMUNIDADE sai do jogo",
  "COMMUNITY is no longer in the game: tracks, cars and liveries are in DOWNLOADS, in the ACR Daily app.": "COMUNIDADE não está mais no jogo: pistas, carros e pinturas estão em DOWNLOADS, no app ACR Daily.",
  "A community track you don't have yet: DRIVE still offers to install it, and DOWNLOADS shows how it goes.": "Uma pista da comunidade que você ainda não tem: PILOTAR continua oferecendo a instalação, e DOWNLOADS mostra o andamento.",

@@ -1,5 +1,17 @@
 // de: the website's and the API's words (tools/i18n/extract.py check). English -> de.
 export default {
+ "Sign in by email too": "Auch per E-Mail anmelden",
+ "Remove your email address? You then sign in with Steam only.": "Deine E-Mail-Adresse entfernen? Danach meldest du dich nur noch mit Steam an.",
+ "Removed.": "Entfernt.",
+ "This address opens your account, as Steam does. Only you see it.": "Diese Adresse öffnet dein Konto, genau wie Steam. Nur du siehst sie.",
+ "Add an email address": "E-Mail-Adresse hinzufügen",
+ "Then you can sign in without Steam, on any phone or PC. Only you see the address.": "Dann kannst du dich ohne Steam anmelden, auf jedem Handy oder PC. Nur du siehst die Adresse.",
+ "We sent a code to {0}. Type it here.": "Wir haben einen Code an {0} geschickt. Gib ihn hier ein.",
+ "Added: you can sign in with it now.": "Hinzugefügt: Du kannst dich jetzt damit anmelden.",
+ "Your code to add this address to your ACR Daily account:": "Dein Code, um diese Adresse zu deinem ACR-Daily-Konto hinzuzufügen:",
+ "It works once, for 10 minutes. If you didn't ask for this, ignore it: nothing is added without it.": "Er funktioniert einmal, 10 Minuten lang. Wenn du das nicht angefordert hast, ignoriere es: Ohne ihn wird nichts hinzugefügt.",
+ "that address has an account of its own here: sign in with it and press Link Steam, and the two become one": "diese Adresse hat hier ein eigenes Konto: melde dich damit an und drück Steam verknüpfen, dann wird aus beiden eins",
+ "that address is on another account already": "diese Adresse gehört schon zu einem anderen Konto",
  "COMMUNITY moves out of the game": "COMMUNITY zieht aus dem Spiel aus",
  "COMMUNITY is no longer in the game: tracks, cars and liveries are in DOWNLOADS, in the ACR Daily app.": "COMMUNITY gibt es nicht mehr im Spiel: Strecken, Autos und Lackierungen sind in DOWNLOADS, in der ACR-Daily-App.",
  "A community track you don't have yet: DRIVE still offers to install it, and DOWNLOADS shows how it goes.": "Eine Community-Strecke, die dir noch fehlt: FAHREN bietet weiterhin an, sie zu installieren, und DOWNLOADS zeigt den Stand.",

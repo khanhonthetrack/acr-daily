@@ -1,5 +1,17 @@
 // pl: the website's and the API's words (tools/i18n/extract.py check). English -> pl.
 export default {
+ "Sign in by email too": "Logowanie także przez e-mail",
+ "Remove your email address? You then sign in with Steam only.": "Usunąć twój adres e-mail? Zalogujesz się wtedy tylko przez Steam.",
+ "Removed.": "Usunięto.",
+ "This address opens your account, as Steam does. Only you see it.": "Ten adres otwiera twoje konto, tak samo jak Steam. Widzisz go tylko ty.",
+ "Add an email address": "Dodaj adres e-mail",
+ "Then you can sign in without Steam, on any phone or PC. Only you see the address.": "Wtedy zalogujesz się bez Steama, na każdym telefonie i komputerze. Adres widzisz tylko ty.",
+ "We sent a code to {0}. Type it here.": "Wysłaliśmy kod na {0}. Wpisz go tutaj.",
+ "Added: you can sign in with it now.": "Dodano: możesz się już nim logować.",
+ "Your code to add this address to your ACR Daily account:": "Twój kod do dodania tego adresu do konta ACR Daily:",
+ "It works once, for 10 minutes. If you didn't ask for this, ignore it: nothing is added without it.": "Działa raz, przez 10 minut. Jeśli to nie ty o to prosisz, zignoruj tę wiadomość: bez kodu nic nie zostanie dodane.",
+ "that address has an account of its own here: sign in with it and press Link Steam, and the two become one": "ten adres ma tu własne konto: zaloguj się nim i naciśnij Połącz Steam, a oba konta staną się jednym",
+ "that address is on another account already": "ten adres jest już na innym koncie",
  "COMMUNITY moves out of the game": "SPOŁECZNOŚĆ znika z gry",
  "COMMUNITY is no longer in the game: tracks, cars and liveries are in DOWNLOADS, in the ACR Daily app.": "SPOŁECZNOŚCI nie ma już w grze: trasy, auta i malowania są w POBRANIACH, w aplikacji ACR Daily.",
  "A community track you don't have yet: DRIVE still offers to install it, and DOWNLOADS shows how it goes.": "Trasa społeczności, której jeszcze nie masz: JEDŹ nadal proponuje jej instalację, a POBRANIA pokazują postęp.",

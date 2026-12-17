@@ -87,6 +87,13 @@ PROFILE › LINK STEAM. If that Steam account is new to ACR Daily, the email acc
 has. If it has an account already, the email account's results move over wherever the Steam account has none for that day or
 week. Credits don't move, so spare accounts can't collect daily bonuses for one driver.
 
+### A Steam account with an email address too
+
+On their driver page, YOUR PAGE › SIGN IN BY EMAIL TOO, a driver signed in with Steam adds an address: a code goes to it, and
+typed there the address opens their Steam account from then on (`/auth/email/add`). One address an account; another one
+replaces it, REMOVE takes it away. An address that has an account of its own isn't taken: sign in with it and press LINK
+STEAM, and the two become one.
+
 ### Sending the emails
 
 Through Cloudflare's Email Sending, next to our Worker (the other choice was Resend, free up to 100 a day). It is still in
@@ -259,7 +266,7 @@ Two limits keep it honest: one account per person in a party, and an account can
 | 5 | Party rallies and the party page | 3 and 4 |
 | 6 | Hotseat for the dailies, CODRIVER and the time trial | 3 and 5 |
 
-Migrations, to be run in this order before the server is deployed: `0089_phone_codriver`, `0090_email_signin`,
+Migrations, to be run in this order before the server is deployed (all but `0093_email_add` ran on 17 Dec 2026): `0089_phone_codriver`, `0090_email_signin`,
 `0091_party`. (On main `0088_qr_logins` comes before them.)
 
 | Part | Where |

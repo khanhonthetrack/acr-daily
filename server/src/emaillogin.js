@@ -10,13 +10,17 @@
 //   POST /auth/email/link   {link}              ... pressed -> signed in in that browser
 //   GET  /auth/link/steam                       (an email account) LINK STEAM: Steam's page, back to index.js's callback
 //   POST /auth/email/delete {sure: true}        (an email account) deleted (accounts.js deleteEmailAccount)
+//   GET  /auth/email/mine                       (a Steam account) its own address, on their driver page -> {on, email}
+//   POST /auth/email/start  {email, add: true}  (a Steam account) a code to add that address to it, no link (the user, 17 Dec
+//   POST /auth/email/add    {ticket, code}      2026); typed: the address signs in to it from then on, in place of the one before
+//   POST /auth/email/remove {}                  (a Steam account) its address gone: Steam only again
 //
 // Why so: the link signs in the browser it is opened in, never the one that asked, so a link asked for by someone else and
 // pressed by mistake gives them nothing. The code goes the other way: typed where it was asked for, with the ticket only
 // that page has. Opening the link only shows a button: mail scanners open links by themselves. Each is good for 10 minutes
 // and once; five wrong codes and it is over. Only hashes are kept. Nobody learns whether an address has an account.
 
-import { newEmailId, deleteEmailAccount, isEmailId } from './accounts.js';
+import { newEmailId, deleteEmailAccount, isEmailId, isSteamId } from './accounts.js';
 import { shell } from './leaguepages.js';
 import { mailOn, sendMail } from './mail.js';
 import { t, tq } from './i18n.js';
@@ -57,6 +61,27 @@ function mailOf(code, link) {
 <p style="color:#666;font-size:14px">${esc(lines[2])}</p></div>` };
 }
 
+/** The email with the code that adds the address to a Steam account: no link in it, nobody is signed in by it. */
+function addMailOf(code) {
+  const lines = [t('Your code to add this address to your ACR Daily account:'),
+    t('It works once, for 10 minutes. If you didn\'t ask for this, ignore it: nothing is added without it.')];
+  return { subject: t('{0} is your ACR Daily code', code), text: `${lines[0]}\n\n${code}\n\n${lines[1]}\n\nACR Daily · acrdaily.com`,
+    html: `<div style="font:16px/1.5 Arial,sans-serif;color:#17171b;max-width:460px"><p>${esc(lines[0])}</p>
+<p style="font:700 34px/1 Arial,sans-serif;letter-spacing:8px;margin:18px 0">${code}</p><p style="color:#666;font-size:14px">${esc(lines[1])}</p></div>` };
+}
+
+/** The address proved by a driver signed in with Steam: it opens their account from now on (one address an account: the one
+ *  before goes). -> a Response. */
+async function addTo(env, row, me, now, json, err) {
+  const has = await env.DB.prepare('SELECT steam_id FROM emails WHERE key = ?').bind(row.key).first();
+  if (has && isEmailId(has.steam_id)) return err('that address has an account of its own here: sign in with it and press Link Steam, and the two become one', 409);
+  if (has && has.steam_id !== me.steam_id) return err('that address is on another account already', 409);
+  const [, put] = await env.DB.batch([env.DB.prepare('DELETE FROM emails WHERE steam_id = ?').bind(me.steam_id),
+    env.DB.prepare('INSERT OR IGNORE INTO emails (key, email, steam_id, created) VALUES (?, ?, ?, ?)').bind(row.key, row.email, me.steam_id, now)]);
+  if (!put.meta.changes) return err('that address is on another account already', 409);     // (two at once)
+  return json({ ok: true, email: row.email });
+}
+
 /** The address proved: its account (made the first time), and a new session. -> {token, steamId, name, fresh: no name of
  *  their own picked yet} | {error} */
 async function signIn(env, row, now) {
@@ -79,6 +104,14 @@ async function signIn(env, row, now) {
  *  app: the app's own request (no browser sends its User-Agent)}. -> a Response, or null (not one of these). */
 export async function emailApi(req, env, path, url, me, sameOrigin, now, { json, err, cookie, safeNext, say }) {
   if (path === '/auth/methods') return json({ steam: true, email: mailOn(env) });
+  const steam = !!me && isSteamId(me.steam_id) && !me.banned;
+  if (path === '/auth/email/mine' && req.method === 'GET') {
+    if (!steam) return err('sign in with Steam first', 401);
+    const r = await env.DB.prepare('SELECT email FROM emails WHERE steam_id = ?').bind(me.steam_id).first();
+    const res = json({ on: mailOn(env), email: r ? r.email : null });
+    res.headers.set('Cache-Control', 'no-store');
+    return res;
+  }
   if (!path.startsWith('/auth/email/') || req.method !== 'POST') return null;
   if (!sameOrigin) return err('refused: not from this site', 403);
   const b = await req.json().catch(() => null) || {};
@@ -90,23 +123,30 @@ export async function emailApi(req, env, path, url, me, sameOrigin, now, { json,
     await deleteEmailAccount(env, me.steam_id, now);
     return new Response(JSON.stringify({ ok: true }), { headers: { 'Content-Type': 'application/json', 'Set-Cookie': cookie('') } });
   }
+  if (path === '/auth/email/remove') {               // (the way in by Steam stays: an email account has no other, deleted above)
+    if (!steam) return err('sign in with Steam first', 401);
+    await env.DB.prepare('DELETE FROM emails WHERE steam_id = ?').bind(me.steam_id).run();
+    return json({ ok: true, email: null });
+  }
   if (!mailOn(env)) return err('signing in by email is off: use Steam', 404);
 
   if (path === '/auth/email/start') {
     const a = readEmail(b.email);
     if (!a) return err('that is not an email address');
+    if (b.add === true && !steam) return err('sign in with Steam first', 401);
+    const adds = b.add === true ? me.steam_id : null;
     const ticket = random(), link = random(), code = sixDigits(), id = await sha(ticket);
     const ip = await sha(`ip|${env.ADMIN_KEY || 'dev'}|${req.headers.get('CF-Connecting-IP') || ''}`);
     await env.DB.prepare('DELETE FROM email_logins WHERE created < ?').bind(now - EM.keepMs).run();
     // (the limits in the insert itself: requests sent together can't all pass)
-    const r = await env.DB.prepare(`INSERT INTO email_logins (id, key, email, code, link, ip, next, created)
-      SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8 WHERE (SELECT COUNT(*) FROM email_logins WHERE key = ?2 AND created > ?9) < ?10
+    const r = await env.DB.prepare(`INSERT INTO email_logins (id, key, email, code, link, ip, next, created, adds)
+      SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?13 WHERE (SELECT COUNT(*) FROM email_logins WHERE key = ?2 AND created > ?9) < ?10
         AND (SELECT COUNT(*) FROM email_logins WHERE ip = ?6 AND created > ?9) < ?11
         AND (SELECT COUNT(*) FROM email_logins) < ?12`)
       .bind(id, a.key, a.email, await sha(`${id}|${code}`), await sha(link), ip, safeNext(b.next), now, now - EM.hourMs, EM.perAddress, EM.perIp,
-        Number(env.EMAIL_PER_DAY) || EM.perDay).run();
+        Number(env.EMAIL_PER_DAY) || EM.perDay, adds).run();
     if (!r.meta.changes) return err('too many sign-in emails: wait an hour, or use Steam', 429);
-    const mail = say(() => mailOf(code, `${env.SITE_URL || url.origin}/auth/email/${link}`));
+    const mail = say(() => adds ? addMailOf(code) : mailOf(code, `${env.SITE_URL || url.origin}/auth/email/${link}`));
     const s = await sendMail(env, { to: a.email, ...mail });
     if (!s.ok) {
       await env.DB.prepare('UPDATE email_logins SET used = ? WHERE id = ?').bind(now, id).run();
@@ -116,14 +156,16 @@ export async function emailApi(req, env, path, url, me, sameOrigin, now, { json,
   }
 
   let row = null;
-  if (path === '/auth/email/code') {
+  if (path === '/auth/email/code' || path === '/auth/email/add') {
+    const adds = path === '/auth/email/add' ? (steam ? me.steam_id : '') : null;
+    if (adds === '') return err('sign in with Steam first', 401);
     const ticket = String(b.ticket || ''), code = String(b.code || '').replace(/\D/g, '');
     if (!HEX64.test(ticket)) return err('this code has expired: ask for a new one', 410);
     const id = await sha(ticket);
     // (each try counted before it is looked at)
     await env.DB.prepare('UPDATE email_logins SET tries = tries + 1 WHERE id = ? AND used IS NULL').bind(id).run();
     const got = await env.DB.prepare('SELECT * FROM email_logins WHERE id = ? AND used IS NULL AND created > ?').bind(id, now - EM.ttlMs).first();
-    if (!got || got.tries > EM.tries) return err('this code has expired: ask for a new one', 410);
+    if (!got || got.tries > EM.tries || got.adds !== adds) return err('this code has expired: ask for a new one', 410);
     if (got.code !== await sha(`${id}|${code}`)) return err('that is not the code in the email');
     row = got;
   } else if (path === '/auth/email/link') {
@@ -134,6 +176,7 @@ export async function emailApi(req, env, path, url, me, sameOrigin, now, { json,
 
   const once = await env.DB.prepare('UPDATE email_logins SET used = ? WHERE id = ? AND used IS NULL').bind(now, row.id).run();
   if (!once.meta.changes) return err('this code has expired: ask for a new one', 410);
+  if (row.adds) return addTo(env, row, me, now, json, err);
   const s = await signIn(env, row, now);
   if (s.error) return err(s.error, s.status || 410);
   if (b.app === true && path === '/auth/email/code') return json({ token: s.token, steamId: s.steamId, name: s.name, fresh: s.fresh });
@@ -141,7 +184,7 @@ export async function emailApi(req, env, path, url, me, sameOrigin, now, { json,
     { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store', 'Set-Cookie': cookie(s.token) } });
 }
 
-const linkRow = async (env, link, now) => env.DB.prepare('SELECT * FROM email_logins WHERE link = ? AND used IS NULL AND tries <= ? AND created > ?')
+const linkRow = async (env, link, now) => env.DB.prepare('SELECT * FROM email_logins WHERE link = ? AND adds IS NULL AND used IS NULL AND tries <= ? AND created > ?')
   .bind(await sha(link), EM.tries, now - EM.ttlMs).first();
 /** The email's link opened -> whose it is ('a•••@example.com'), or null (over, used, not ours). */
 export async function linkOf(env, link, now = Date.now()) {

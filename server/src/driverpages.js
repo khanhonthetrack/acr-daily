@@ -349,7 +349,26 @@ export function driverPage(sid, env, meta = {}) {
     add(card,el('h3',null,${tq('Your team')}));var tm=el('div','row');card.appendChild(tm);
     if(d.team){var tl=el('a');tl.href='/t/'+d.team.id;tag(tl,d.team,'tagl');tname(tl,d.team);tl.style.textDecoration='none';add(tm,tl,d.team.captain?el('span','badge owner',${tq('captain')}):null)}
     else{var ct=el('a','btn ghost small',${tq('Create or join a team')});ct.href='/teams';add(tm,el('span','muted',${tq('No team yet.')}),ct)}
+    if(/^7656119/.test(d.steamId)){var ml=el('div');card.appendChild(ml);mailbox(ml)}
     add(card,el('div','msg'));card.lastChild.id='em'}
+  // ---- an email address on my Steam account, to sign in with too (src/emaillogin.js)
+  function mailbox(b){api('/auth/email/mine').then(function(r){if(r.on||r.email)draw(r)},function(){});
+    function err(x){return function(e){x.disabled=false;msg('em',e.message)}}
+    function draw(r){b.innerHTML='';add(b,el('h3',null,${tq('Sign in by email too')}));var row=el('div','row');b.appendChild(row);
+      if(r.email){var rm=el('button','btn ghost small',${tq('Remove')}),ch=el('button','btn ghost small',${tq('Another address')});add(row,el('strong',null,r.email),' ',r.on?ch:null,' ',rm);
+        ch.onclick=function(){ask(r)};
+        rm.onclick=function(){if(!confirm(${tq('Remove your email address? You then sign in with Steam only.')}))return;rm.disabled=true;
+          api('/auth/email/remove',{}).then(function(x){x.on=r.on;draw(x);msg('em',${tq('Removed.')},true)},err(rm))};
+        b.appendChild(el('p','note',${tq('This address opens your account, as Steam does. Only you see it.')}));return}
+      var ad=el('button','btn small',${tq('Add an email address')});row.appendChild(ad);ad.onclick=function(){ask(r)};
+      b.appendChild(el('p','note',${tq('Then you can sign in without Steam, on any phone or PC. Only you see the address.')}))}
+    function ask(r){b.innerHTML='';add(b,el('h3',null,${tq('Sign in by email too')}));
+      var f=el('form','row'),i=el('input'),go=el('button','btn small',${tq('Send me a code')}),no=el('button','btn ghost small',${tq('Cancel')}),n=el('p','note',${tq('Your email address')}),T='';
+      i.type='email';i.style.maxWidth='320px';i.required=true;i.maxLength=254;i.autocomplete='email';i.setAttribute('aria-label',${tq('Your email address')});no.type='button';no.onclick=function(){msg('em','');draw(r)};add(f,i,' ',go,' ',no);add(b,n,f);i.focus();
+      f.onsubmit=function(ev){ev.preventDefault();go.disabled=true;msg('em','');
+        if(!T){var a=i.value.trim();api('/auth/email/start',{email:a,add:true}).then(function(x){T=x.ticket;if(x.dev)console.log(x.dev.text);n.textContent=F(${tq('We sent a code to {0}. Type it here.')},a)+' '+${tq('It can take a minute. Not there? Look in your spam folder.')};
+          i.value='';i.type='text';i.inputMode='numeric';i.autocomplete='one-time-code';i.maxLength=7;i.setAttribute('aria-label',n.textContent);go.textContent=${tq('Done')};go.disabled=false;i.focus()},err(go))}
+        else api('/auth/email/add',{ticket:T,code:i.value}).then(function(x){x.on=true;draw(x);msg('em',${tq('Added: you can sign in with it now.')},true)},err(go))}}}
   // ---- my calendar (src/calendar.js): every event I'm in, as a calendar Google Calendar, Outlook, Apple Calendar... subscribe
   // to (the user, 14 Dec 2026: "a personal calendar directly synced"); the next ones listed here
   var CALK={league:${tq('Championship')},event:${tq('Rally')},h2h:${tq('1V1')},cup:${tq('Cup match')},th2h:${tq('Team 1V1')},tcup:${tq('Team cup match')},

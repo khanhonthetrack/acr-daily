@@ -119,6 +119,7 @@ CREATE TABLE IF NOT EXISTS email_logins (
   next    TEXT,
   tries   INTEGER NOT NULL DEFAULT 0,
   used    INTEGER,
+  adds    TEXT,                                  -- the Steam account to add the address to; NULL: a sign-in
   created INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS email_logins_key ON email_logins (key, created);
