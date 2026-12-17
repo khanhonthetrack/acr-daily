@@ -268,10 +268,10 @@
    "max": 30
   },
   "houseStories": {
-   "barn": "a barn find",
-   "writeoff": "an insurance write-off",
+   "barn": "barn find",
+   "writeoff": "write-off",
    "works": "ex-works",
-   "privateer": "a retired privateer's"
+   "privateer": "private car"
   },
   "sponsors": [
    {
@@ -385,7 +385,7 @@
    {
     "kind": "test",
     "name": "Test Day",
-    "about": "A team's test programme on the next rally's roads: paid by the stage you finish, and more for bringing the car back in one piece.",
+    "about": "Paid for each stage you finish, with a bonus if the car comes back with little damage.",
     "stages": 3,
     "pay": {
      "rookie": "€350 a stage, €600 more for a car with no part under 80 %",
@@ -398,7 +398,7 @@
    {
     "kind": "fanshow",
     "name": "Fan Show",
-    "about": "Two short stages in front of the crowds: an appearance fee, and the fans' prize for the three fastest career drivers.",
+    "about": "Two short stages. A fee for taking part, and a prize for the three fastest drivers.",
     "stages": 2,
     "pay": {
      "rookie": "€1,100 to appear, up to €1,200 more for the fastest",
@@ -411,7 +411,7 @@
    {
     "kind": "sponsor",
     "name": "Sponsor Day",
-    "about": "A sponsor's guest day: finish it for its fee.",
+    "about": "Finish the event to get paid.",
     "stages": 3,
     "pay": {
      "rookie": "€1,600 to finish",
@@ -424,7 +424,7 @@
    {
     "kind": "weekend",
     "name": "Weekend Warriors",
-    "about": "Four stages on the next rally's roads, open Friday to Sunday: drive it whenever you like. Prize money for the fastest career drivers, no points.",
+    "about": "Four stages, open Friday to Sunday. Prize money for the fastest drivers.",
     "stages": 4,
     "pay": {
      "rookie": "€400 to finish, €1,600 to the winner",

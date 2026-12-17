@@ -12,82 +12,82 @@ import { seeded } from './careerdata.js';
 // QUESTIONS: id -> {when (the contexts it fits), q (the question: {rally}, {winner}, {rival}, {pos}, {next}), a: [{t (the
 // quote), rival ('rival' or 'winner': calls them out, and they are told)}]}
 export const QUESTIONS = {
-  win1: { when: ['win'], q: 'A win in {rally}. Where did you find the time?', a: [
-    { t: 'Everywhere. I could have gone faster, honestly, but there was no need.' },
-    { t: 'The second loop. We changed the set-up at the Service Park and the car came alive.' },
-    { t: 'In the noise from the fans. Every corner, they were there. This one is for them.' }] },
-  win2: { when: ['win'], q: 'Is the championship yours to lose now?', a: [
-    { t: 'It was always mine. The others are racing for second.' },
-    { t: 'One rally at a time. Nothing is won until the Finale closes.' },
-    { t: 'I just want to keep enjoying it. If the points come, they come.' }] },
+  win1: { when: ['win'], q: 'You won {rally}. Where did you make the difference?', a: [
+    { t: 'Everywhere. And I still had some left.' },
+    { t: 'The second loop. We changed the setup at service and it worked.' },
+    { t: 'No idea yet. I need to look at the splits.' }] },
+  win2: { when: ['win'], q: 'Can anyone stop you in the championship?', a: [
+    { t: 'No.' },
+    { t: 'Of course. There is a long way to go.' },
+    { t: 'Ask me after the Finale.' }] },
   pod1: { when: ['podium'], q: 'P{pos} in {rally}. Happy with that?', a: [
-    { t: 'Happy? I came here to win. A podium is the least I expect.' },
-    { t: 'It\'s good points. We know where we lost time and we\'ll fix it.' },
-    { t: 'A podium in my first season? I\'ll be smiling all week.' }] },
-  pod2: { when: ['podium', 'points'], q: '{winner} won it. Was it simply quicker than you?', a: [
-    { t: 'Quicker? They had the road open for them. Give me the same luck next time.', rival: 'winner' },
-    { t: 'They were quicker on the second loop. We lost time in the hairpins, and that\'s our homework.' },
-    { t: 'Fair play to them. Great driving, and I\'ll take them on next time.' }] },
-  pts1: { when: ['points'], q: 'P{pos}: a quiet rally for you?', a: [
-    { t: 'Quiet? Wait until you see the onboard. I was flat where others lifted.' },
-    { t: 'We banked points and kept the car in one piece. That matters over a season.' },
-    { t: 'Quiet on the clock maybe, but the crowd at the Service Park was something else.' }] },
-  back1: { when: ['back'], q: 'Down in P{pos}. What went wrong?', a: [
-    { t: 'Nothing went wrong. Wait until the next one, then talk to me.' },
-    { t: 'We got the tyres wrong and paid for it. Lesson learned.' },
-    { t: 'Not my day, but the fans stayed out in the cold for us. I owe them a better one.' }] },
-  dnf1: { when: ['dnf'], q: 'Your rally ended early. What happened?', a: [
-    { t: 'I was pushing for the win. No regrets: that\'s how I drive.' },
-    { t: 'My mistake. I braked too late, and it cost the team a lot of work.' },
-    { t: 'I\'m gutted, mostly for the people who came to watch.' }] },
-  dnf2: { when: ['dnf'], q: 'That\'s a big repair bill. Worried about the money?', a: [
-    { t: 'Money is for spending. Fast cars cost money.' },
-    { t: 'We have a plan for it. The car will be ready for {next}.' },
-    { t: 'The mechanics will be up all night. I\'ll be bringing the coffee.' }] },
-  rivB: { when: ['rivalBeat'], q: 'You finished ahead of {rival} this time. A message sent?', a: [
-    { t: 'Message sent. {rival} knows where to find me: ahead.', rival: 'rival' },
-    { t: 'It\'s one rally. {rival} is quick and we\'ll be close all season.' },
-    { t: 'It makes the fight more fun for everyone watching.' }] },
-  rivL: { when: ['rivalLost'], q: '{rival} beat you again. Is that getting to you?', a: [
-    { t: 'Again? Enjoy it while it lasts, {rival}.', rival: 'rival' },
-    { t: 'We study their times, stage by stage. The gap is getting smaller.' },
-    { t: 'Not at all. I love a proper rivalry, and so do the fans.' }] },
-  gen1: { when: ['any'], q: '{next} is next. What do you expect there?', a: [
-    { t: 'A win. Write it down.' },
-    { t: 'Clean stages and points. The weather will decide a lot there.' },
-    { t: 'Big crowds, I hope. I want to give them a show.' }] },
-  gen2: { when: ['any'], q: 'How do you get on with your crew?', a: [
-    { t: 'They build it, I make it look fast.' },
-    { t: 'They are the reason we finish. Every repair was on time.' },
-    { t: 'They\'re family. We eat together, win together.' }] },
-  gen3: { when: ['any'], q: 'Some say Hardcore Mode is too harsh. Your view?', a: [
-    { t: 'Harsh is good. It sorts the drivers from the passengers.' },
-    { t: 'It rewards preparation. You manage the car, not just drive it.' },
-    { t: 'It\'s why people watch: anything can happen.' }] },
-  fin1: { when: ['finale'], q: 'The Finale is done. How do you sum up the season?', a: [
-    { t: 'A warning to everyone for next season.' },
-    { t: 'We learned a lot, and we know exactly what to work on.' },
-    { t: 'Thank you to everyone who followed us. It meant everything.' }] },
-  med1: { when: ['media'], q: 'A new season. What is the target?', a: [
-    { t: 'The title. Anything else is a failure.' },
-    { t: 'Finish every rally, score every time, and see where it leaves us.' },
-    { t: 'To enjoy it, and to give the fans something to cheer.' }] },
-  med2: { when: ['media'], q: 'Who is the driver to beat in your championship?', a: [
-    { t: 'Me. Next question.' },
-    { t: 'Last season\'s top three. They know the roads and they finish.' },
-    { t: 'Everyone has a chance. That\'s what makes it great to watch.' }] },
-  med3: { when: ['media'], q: 'What would you change about your driving?', a: [
-    { t: 'Nothing. Others should change theirs.' },
-    { t: 'Consistency on the second pass of a loop. The tyres go off.' },
-    { t: 'More time with the fans at the Service Park.' }] },
-  med4: { when: ['media'], q: 'Sponsors are watching. What do you offer them?', a: [
-    { t: 'Headlines. Put your name on my car and people will see it.' },
-    { t: 'Reliability: a car on the podium and in one piece.' },
-    { t: 'People. My supporters will buy what I drive for.' }] },
+    { t: 'No. I came to win.' },
+    { t: 'Yes, good points. We lost time in a few places we can fix.' },
+    { t: 'Very happy. I didn\'t expect it.' }] },
+  pod2: { when: ['podium', 'points'], q: '{winner} won. Were they just faster?', a: [
+    { t: 'They got lucky. It won\'t happen twice.', rival: 'winner' },
+    { t: 'Today, yes. We were too slow in the hairpins.' },
+    { t: 'Yes. Well driven.' }] },
+  pts1: { when: ['points'], q: 'P{pos}. A quiet rally?', a: [
+    { t: 'Not from inside the car.' },
+    { t: 'Quiet is fine. Points and no damage.' },
+    { t: 'Too quiet. I should have pushed more.' }] },
+  back1: { when: ['back'], q: 'Only P{pos}. What went wrong?', a: [
+    { t: 'Nothing. Next question.' },
+    { t: 'Wrong tyres. That was my call.' },
+    { t: 'I was slow. It happens.' }] },
+  dnf1: { when: ['dnf'], q: 'You are out of {rally}. What happened?', a: [
+    { t: 'I was pushing. Sometimes it goes wrong.' },
+    { t: 'I braked too late. My mistake.' },
+    { t: 'I don\'t want to talk about it.' }] },
+  dnf2: { when: ['dnf'], q: 'The car looks bad. Can you afford the repairs?', a: [
+    { t: 'That\'s not your problem.' },
+    { t: 'Yes. It will be ready for {next}.' },
+    { t: 'Not all of it. We will fix what we can.' }] },
+  rivB: { when: ['rivalBeat'], q: 'You beat {rival}. How does that feel?', a: [
+    { t: 'Normal. I\'m faster than {rival}.', rival: 'rival' },
+    { t: 'Good, but it\'s one rally. {rival} will be back.' },
+    { t: 'Great. It was close.' }] },
+  rivL: { when: ['rivalLost'], q: '{rival} beat you. What now?', a: [
+    { t: 'Enjoy it, {rival}. It won\'t last.', rival: 'rival' },
+    { t: 'We look at the splits and find the time.' },
+    { t: 'Nothing. They were better this time.' }] },
+  gen1: { when: ['any'], q: '{next} is next. What do you expect?', a: [
+    { t: 'To win.' },
+    { t: 'A clean rally and some points.' },
+    { t: 'Bad weather, probably.' }] },
+  gen2: { when: ['any'], q: 'How is the team?', a: [
+    { t: 'Tired. I keep breaking the car.' },
+    { t: 'Very good. No mistakes at service.' },
+    { t: 'Fine. Can we talk about the rally?' }] },
+  gen3: { when: ['any'], q: 'Is Hardcore Mode too hard?', a: [
+    { t: 'No. If you can\'t handle it, drive slower.' },
+    { t: 'It\'s fair. Everyone has the same rules.' },
+    { t: 'Sometimes. Ask me after a puncture.' }] },
+  fin1: { when: ['finale'], q: 'The season is over. How was it?', a: [
+    { t: 'Good. Next year will be better.' },
+    { t: 'We learned a lot. Now we need more speed.' },
+    { t: 'Long. I need a holiday.' }] },
+  med1: { when: ['media'], q: 'What is your goal this season?', a: [
+    { t: 'The title.' },
+    { t: 'Finish every rally.' },
+    { t: 'Have fun and keep the car in one piece.' }] },
+  med2: { when: ['media'], q: 'Who is the favourite in your championship?', a: [
+    { t: 'Me.' },
+    { t: 'Last season\'s top three.' },
+    { t: 'No idea. It looks very close.' }] },
+  med3: { when: ['media'], q: 'What do you need to improve?', a: [
+    { t: 'Nothing.' },
+    { t: 'The second pass of a loop. I kill the tyres.' },
+    { t: 'Braking. I\'m always too late.' }] },
+  med4: { when: ['media'], q: 'Why should a sponsor pick you?', a: [
+    { t: 'Because I win.' },
+    { t: 'Because I finish.' },
+    { t: 'Good question. I\'m cheap.' }] },
   med5: { when: ['media'], q: 'Snow, gravel or tarmac?', a: [
-    { t: 'Whatever the others hate most.' },
-    { t: 'Gravel. It rewards a good set-up.' },
-    { t: 'Snow: the crowds in Sweden are the best.' }] },
+    { t: 'Anything. I\'m quick everywhere.' },
+    { t: 'Gravel.' },
+    { t: 'Snow. Until I hit a snowbank.' }] },
 };
 
 /** The contexts of a round's interview from its facts (career.js settleRound's f) and the rival's outcome. */

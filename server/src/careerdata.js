@@ -94,18 +94,18 @@ export const rallyAt = (s, t) => {
 // none counts in the standings (no season). pay: € × the tier's M.
 export const SIDES = {
   test: { name: 'Test Day', stages: 3, where: 'next',
-    about: 'A team\'s test programme on the next rally\'s roads: paid by the stage you finish, and more for bringing the car back in one piece.',
+    about: 'Paid for each stage you finish, with a bonus if the car comes back with little damage.',
     pay: { stage: 350, clean: 600 } },
   fanshow: { name: 'Fan Show', stages: 2, where: 'last', maxKm: 14,
-    about: 'Two short stages in front of the crowds: an appearance fee, and the fans\' prize for the three fastest career drivers.',
+    about: 'Two short stages. A fee for taking part, and a prize for the three fastest drivers.',
     pay: { appearance: 1100, crowd: [1200, 700, 400] } },
   sponsor: { name: 'Sponsor Day', stages: 3, where: 'any',
-    about: 'A sponsor\'s guest day: finish it for its fee.',
+    about: 'Finish the event to get paid.',
     pay: { appearance: 1600 } },
   // (the user, 15 Dec 2026: "Remove weekend friendly synced event. Just a weekend 2-3 day event": no live session, no
   // times to keep; days: open from that day of its week (0: its Tuesday) to that one, Friday 00:00 to Monday 00:00 UTC)
   weekend: { name: 'Weekend Warriors', stages: 4, where: 'next', days: [3, 6],
-    about: 'Four stages on the next rally\'s roads, open Friday to Sunday: drive it whenever you like. Prize money for the fastest career drivers, no points.',
+    about: 'Four stages, open Friday to Sunday. Prize money for the fastest drivers.',
     pay: { startMoney: 400, purse: 4000, split: [40, 25, 15, 10, 6, 4] } },
 };
 export const SIDE_KINDS = ['test', 'fanshow', 'sponsor'];
@@ -462,7 +462,7 @@ export function houseLots(wk, tierId) {
 }
 
 /** The house's lots' stories (the only AI seller, the user, 14 Dec 2026: "some AI offers + human-made offers"). */
-export const HOUSE_STORIES = { barn: 'a barn find', writeoff: 'an insurance write-off', works: 'ex-works', privateer: 'a retired privateer\'s' };
+export const HOUSE_STORIES = { barn: 'barn find', writeoff: 'write-off', works: 'ex-works', privateer: 'private car' };
 
 // ------------------------------------------------------------------ the store's packs
 

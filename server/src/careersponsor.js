@@ -72,11 +72,11 @@ export function signStmts(env, d, season, offer, now, auto = false) {
   return [env.DB.prepare(`INSERT INTO career_contracts (steam_id, kind, key, season, champ, terms, state, signed)
       SELECT ?1, 'sponsor', ?2, ?3, ?4, ?5, 'active', ?6 WHERE NOT EXISTS (SELECT 1 FROM career_contracts WHERE steam_id = ?1 AND season = ?3 AND kind = 'sponsor')`)
     .bind(d.steam_id, offer.key, season, d.champ, JSON.stringify({ offer: offer.offer }), now),
-  newsStmt(env, d.steam_id, 'deal', `${auto ? `No sponsor picked, so ${offer.name} signed you` : `Signed with ${offer.name}`} (${o.name}): ${eur(pay.target)} for its target, ${eur(pay.rival)} for beating your rival`, now)];
+  newsStmt(env, d.steam_id, 'deal', `${auto ? `You picked no sponsor, so ${offer.name} signed you` : `Signed with ${offer.name}`} (${o.name}): ${eur(pay.target)} for the target, ${eur(pay.rival)} for the rival`, now)];
 }
 /** POST /api/career/sign {key}: one of the season's three offers signed (once a season). -> {ok} or {error, status}. */
 export async function signSponsor(env, d, season, key, now) {
-  if (await sponsorOfSeason(env, d.steam_id, season)) return { error: 'you have your sponsor for this season', status: 409 };
+  if (await sponsorOfSeason(env, d.steam_id, season)) return { error: 'you already have a sponsor for this season', status: 409 };
   const offer = sponsorOffers(d.steam_id, season, tierOfChamp(d.champ)).find((o) => o.key === key);
   if (!offer) return { error: 'no such offer now', status: 404 };
   await env.DB.batch(signStmts(env, d, season, offer, now));

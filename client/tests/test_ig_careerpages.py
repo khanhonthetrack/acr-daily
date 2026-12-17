@@ -142,7 +142,7 @@ class Pages(unittest.TestCase):
                     for sub in SUBS:
                         node = self.draw(ig, sub)
                         if not d.get('started'):
-                            self.assertIn('FROM ROOKIE TO WORLD', texts(node), 'before a career: the ladder and the two ways in')
+                            self.assertIn('START HERE  ›', texts(node), 'before a career: the ladder and the way in')
                     if d.get('started'):
                         for f in ('tier', 'all', 'drivers', 'house', 'mine', 'sell'):   # (the auction house's lots, each filter)
                             ig_career.click(ig, 'auf', f)
@@ -233,7 +233,7 @@ class Pages(unittest.TestCase):
         self.assertIn('DONE', texts(self.draw(Ig(d), 'event')))
         for last, line in (({'target': 2, 'targetMet': True, 'rivalBeaten': True, 'standIn': False}, 'Last rally you finished ahead.'),
                            ({'target': 2, 'targetMet': False, 'rivalBeaten': False, 'standIn': True},
-                            'Last rally they stayed away: the driver closest to your pace stood in.'),
+                            'Last rally your rival didn\'t drive. The next closest driver stood in.'),
                            ({'target': 2, 'targetMet': False, 'rivalBeaten': None, 'standIn': False}, 'Last rally: a draw.')):
             e = json.loads(json.dumps(d))
             e['sponsor']['last'] = last
@@ -260,7 +260,7 @@ class Pages(unittest.TestCase):
         e['me']['spendable'], e['cars'][0]['patch'] = 0, True
         node = self.draw(Ig(e), 'event')
         self.assertNotIn('career.fix:', json.dumps(node))
-        self.assertTrue(any('for free as you start' in w for w in texts(node)))
+        self.assertTrue(any('for free at the start' in w for w in texts(node)))
         # no car: the sponsor's loan car
         e['cars'], e['me']['loan'] = [], 'Peugeot208Rally4'
         ig = Ig(e, api=Api(e))
@@ -340,7 +340,7 @@ class Actions(unittest.TestCase):
         self.assertTrue(any('bronze €150, silver €300, gold €550' in x for x in texts(node)), 'what each medal pays')
         n = json.loads(json.dumps(none))                           # (medals won before: what they pay said)
         n['medals'] = {'money': 6250, 'count': 15}
-        self.assertIn('€6,250 IN YOUR CAREER AS IT STARTS', texts(ig_career.page(Ig(n))))
+        self.assertIn('YOUR MEDALS ARE WORTH €6,250', texts(ig_career.page(Ig(n))))
         ig_career.click(ig, 'start', 'modern')
         self.assertEqual(ig.asked[0], 'START YOUR CAREER', 'no licence asked for first')
 
@@ -600,7 +600,7 @@ class Actions(unittest.TestCase):
         line['pay'] = line['cost'] // 2
         ig = Ig(d, sub='garage', api=Api(d))
         node = ig_career.page(ig)
-        self.assertIn('MEND  ·  %s' % career.eur(line['pay']), json.dumps(node, ensure_ascii=False))
+        self.assertIn('REPAIR  ·  %s' % career.eur(line['pay']), json.dumps(node, ensure_ascii=False))
         self.assertIn('  card %s' % career.eur(line['pay'] - line['cost'], True), texts(node))
         ig_career.click(ig, 'fix', '%s:%s' % (d['cars'][0]['id'], line['part']))
         self.assertIn(career.eur(line['pay']), ig.asked[1][0])
@@ -660,7 +660,7 @@ class Actions(unittest.TestCase):
         ig_career.click(ig, 'auf', 'sell')
         node = ig_career.page(ig)
         self.assertEqual(ingamekit.check(node), [])
-        self.assertTrue(any(w.startswith('No car of yours to sell') for w in texts(node)))
+        self.assertTrue(any(w.startswith('You have no car to sell') for w in texts(node)))
 
     def test_logos_ship_with_the_app(self):
         for kind, keys in (('sponsor', ('kestrel', 'halden', 'nordlys', 'bramble', 'ferrovia', 'copperline', 'atlas', 'vireo', 'marlow',

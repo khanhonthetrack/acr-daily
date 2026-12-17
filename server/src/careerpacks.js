@@ -105,7 +105,7 @@ export async function buyPack(env, d, b, now, driving, rand = chance) {
     const r = await env.DB.batch(stmts);
     return { ok: true, id: r[0].meta.last_row_id };
   } catch (e) {
-    if (/UNIQUE|NOT NULL|constraint/i.test(String(e && e.message || e))) return { error: 'something changed meanwhile: look again', status: 409 };
+    if (/UNIQUE|NOT NULL|constraint/i.test(String(e && e.message || e))) return { error: 'something changed, try again', status: 409 };
     throw e;
   }
 }

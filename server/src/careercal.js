@@ -54,11 +54,11 @@ export function calendarEvents(k, champ, epoch = CAREER.epoch, site = 'https://a
     });
     for (const x of sideCalendar(s, tier ? tierIndex(tier) : null)) {
       out.push({ uid: `side-${i}-${x.week}-${x.kind}`, start: x.opens, end: x.closes,
-        title: `${tier || x.kind !== 'sponsor' ? sideName(x) : `Sponsor Day · ${x.rally}`} · Road to Pro`, about: `${SIDES[x.kind].about} Money, no points.` });
+        title: `${tier || x.kind !== 'sponsor' ? sideName(x) : `Sponsor Day · ${x.rally}`} · Road to Pro`, about: `${SIDES[x.kind].about} No points.` });
     }
     const off = offSeasonOf(s);
     out.push({ uid: `off-${i}`, start: off.opens, end: off.closes, title: 'Off-season · Road to Pro',
-      about: `${s.name} is over: promotion and relegation are done. The ${seasonByIndex(i + 1, epoch).name} new cars at the dealer and your sponsor offers for next season.` });
+      about: `${s.name} is over. New cars and sponsor offers for ${seasonByIndex(i + 1, epoch).name}.` });
   }
   return out.sort((a, b) => a.start - b.start);
 }

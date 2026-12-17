@@ -233,7 +233,7 @@ def menu(ig):
         return stack(back, veil, words)
 
     pro = face('career-pro', _('CAREER'), _('ROAD TO PRO'),
-               [_('Seasons, a sponsor, a rival to beat and your own cars: from club rallies to the world championship.')],
+               [_('Rally seasons with your own cars and money. Five tiers, Rookie to World.')],
                *_pro_state(ig))
     if held:
         state = _('YOUR LICENCE: %s') % held['name'].upper() + (' · ' + _('GOLD') if held.get('gold') else '')

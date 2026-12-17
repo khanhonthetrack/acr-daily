@@ -128,13 +128,13 @@ export async function closeAuctions(env, now, limit = 10) {
       if (!house) {
         stmts.push(payStmt(env, a.seller, season, 'sale', a.top, `auction:${a.id}`, null, name, now),
           costStmt(env, a.seller, season, 'commission', fee, `commission:${a.id}`, null, name, now),
-          newsStmt(env, a.seller, 'garage', `Sold at auction: the ${name} for ${eur(a.top)} (the house's ${Math.round(AUCTION.commission * 100)} %: ${eur(fee)})`, now, a.top - fee));
+          newsStmt(env, a.seller, 'garage', `Sold at auction: the ${name} for ${eur(a.top)} (fee: ${eur(fee)})`, now, a.top - fee));
       }
     } else if (house) {
       stmts.push(env.DB.prepare('UPDATE career_cars SET listed = NULL, gone = ? WHERE id = ?').bind(now, a.car_id));
     } else {
       stmts.push(env.DB.prepare('UPDATE career_cars SET listed = NULL WHERE id = ?').bind(a.car_id),
-        newsStmt(env, a.seller, 'garage', `Not sold: the ${name} (${a.top_sid ? `the reserve, ${eur(a.reserve)}, not met` : 'no bids'}); back in your garage`, now));
+        newsStmt(env, a.seller, 'garage', `Not sold: the ${name} (${a.top_sid ? `the reserve of ${eur(a.reserve)} was not met` : 'no bids'}); back in your garage`, now));
     }
     try { await env.DB.batch(stmts); } catch (e) {
       if (/UNIQUE|constraint/i.test(String(e && e.message || e))) continue;   // (settled by another run)
@@ -158,19 +158,19 @@ export async function placeBid(env, d, b, now) {
   const sid = d.steam_id;
   const a = await env.DB.prepare('SELECT * FROM career_auctions WHERE id = ?').bind(Math.round(+b.id) || 0).first();
   if (!a) return { error: 'no such lot', status: 404 };
-  if (a.state !== 'open' || a.closes <= now) return { error: 'this lot has closed', status: 409 };
-  if (a.seller === sid) return { error: 'your own car: you can\'t bid on it', status: 409 };
+  if (a.state !== 'open' || a.closes <= now) return { error: 'this auction has ended', status: 409 };
+  if (a.seller === sid) return { error: 'you can\'t bid on your own car', status: 409 };
   // (any car may be bid on, of any tier: a collection; the user, 14 Dec 2026)
   const amount = Math.round(+b.amount);
   const least = a.top == null ? a.start : a.top + increment(a.top);
-  if (!(amount >= least)) return { error: `the least bid now is ${eur(least)}`, status: 409 };
+  if (!(amount >= least)) return { error: `the lowest bid now is ${eur(least)}`, status: 409 };
   const free = (await ownMoney(env, sid)) - (await heldOf(env, sid, a.id));
   if (amount > free) return { error: `not enough money: you have ${eur(Math.max(0, free))} not held by other bids`, status: 402 };
   const late = a.closes - now < AUCTION.snipeMs;
   const r = await env.DB.prepare(`UPDATE career_auctions SET top = ?1, top_sid = ?2, bids = bids + 1, closes = ?3 WHERE id = ?4 AND state = 'open'
     AND closes > ?5 AND top IS ?6 AND ${freeSql('?2')} + (CASE WHEN top_sid = ?2 THEN top ELSE 0 END) >= ?1`)
     .bind(amount, sid, late ? now + AUCTION.snipeMs : a.closes, a.id, now, a.top).run();
-  if (!r.meta.changes) return { error: 'something changed meanwhile: look again', status: 409 };
+  if (!r.meta.changes) return { error: 'something changed, try again', status: 409 };
   const car = await env.DB.prepare('SELECT car FROM career_cars WHERE id = ?').bind(a.car_id).first();
   const stmts = [env.DB.prepare('INSERT INTO career_bids (auction_id, steam_id, amount, at) VALUES (?, ?, ?, ?)').bind(a.id, sid, amount, now)];
   if (a.top_sid && a.top_sid !== sid) {
@@ -186,16 +186,16 @@ export async function listCar(env, d, b, now, busy) {
   const car = await env.DB.prepare('SELECT * FROM career_cars WHERE id = ? AND steam_id = ? AND gone IS NULL').bind(Math.round(+b.id) || 0, sid).first();
   if (!car) return { error: 'no such car', status: 404 };
   if (car.source === 'loan' || car.source === 'rent') return { error: 'this car isn\'t yours to sell', status: 409 };
-  if (car.listed) return { error: 'up for auction already', status: 409 };
-  if (await busy(car.id)) return { error: 'this car is in a rally now: after it', status: 409 };
+  if (car.listed) return { error: 'already up for auction', status: 409 };
+  if (await busy(car.id)) return { error: 'this car is in a rally now', status: 409 };
   const open = await env.DB.prepare(`SELECT COUNT(*) AS n FROM career_auctions WHERE seller = ? AND state = 'open'`).bind(sid).first();
-  if (open.n >= AUCTION.listings) return { error: `${AUCTION.listings} lots of yours at once at most`, status: 409 };
+  if (open.n >= AUCTION.listings) return { error: `at most ${AUCTION.listings} auctions at once`, status: 409 };
   const hours = AUCTION.hours.includes(Math.round(+b.hours)) ? Math.round(+b.hours) : AUCTION.hours[1];
   const v = valueOf(car, (await storiesOf(env, [car.id])).get(car.id));
   const reserve = b.reserve == null || b.reserve === '' ? v.lo : Math.round(+b.reserve);
-  if (!(reserve >= 0 && reserve <= AUCTION.reserveMax * v.hi)) return { error: `the reserve: €0 to ${eur(AUCTION.reserveMax * v.hi)}` };
+  if (!(reserve >= 0 && reserve <= AUCTION.reserveMax * v.hi)) return { error: `the reserve can be €0 to ${eur(AUCTION.reserveMax * v.hi)}` };
   const r = await insertLot(env, car.id, sid, v, reserve, now + hours * HOUR, now).run();
-  if (!r.meta.changes) return { error: 'up for auction already', status: 409 };
+  if (!r.meta.changes) return { error: 'already up for auction', status: 409 };
   await env.DB.batch([
     env.DB.prepare('UPDATE career_cars SET listed = ? WHERE id = ?').bind(r.meta.last_row_id, car.id),
     env.DB.prepare('UPDATE career_drivers SET car_id = NULL, updated = ? WHERE steam_id = ? AND car_id = ?').bind(now, sid, car.id),
@@ -208,11 +208,11 @@ export async function listCar(env, d, b, now, busy) {
 export async function withdrawLot(env, d, b, now) {
   const a = await env.DB.prepare('SELECT * FROM career_auctions WHERE id = ? AND seller = ?').bind(Math.round(+b.id) || 0, d.steam_id).first();
   if (!a) return { error: 'no such lot of yours', status: 404 };
-  if (a.state !== 'open') return { error: 'this lot has closed', status: 409 };
-  if (a.closes <= now) return { error: 'this lot has closed', status: 409 };
+  if (a.state !== 'open') return { error: 'this auction has ended', status: 409 };
+  if (a.closes <= now) return { error: 'this auction has ended', status: 409 };
   const r = await env.DB.prepare(`UPDATE career_auctions SET state = 'withdrawn', settled = ?1 WHERE id = ?2 AND state = 'open' AND bids = 0
     AND closes > ?1`).bind(now, a.id).run();
-  if (!r.meta.changes) return { error: 'someone has bid: it stays up until it closes', status: 409 };
+  if (!r.meta.changes) return { error: 'someone has bid, so it can\'t be withdrawn', status: 409 };
   await env.DB.prepare('UPDATE career_cars SET listed = NULL WHERE id = ?').bind(a.car_id).run();
   return { ok: true };
 }

@@ -60,35 +60,35 @@ def words(c, m=1):
     the tier)."""
     k, pct, left = c.get('kind'), c.get('pct') or 100, c.get('left') or 0
     if k == 'cash':
-        return eur((c.get('amount') or 0) * m), _('Yours at once.')
+        return eur((c.get('amount') or 0) * m), _('Added to your money.')
     if k in ('garage', 'dealer'):
-        return _('-%d %%') % pct, (_('Off your garage repairs, until it has saved you %s.') if k == 'garage' else
-                                   _('Off new cars at the dealer, until it has saved you %s.')) % eur(left * m)
+        return _('-%d %%') % pct, (_('Off garage repairs. Saves up to %s.') if k == 'garage' else
+                                   _('Off new cars at the dealer. Saves up to %s.')) % eur(left * m)
     if k == 'service':
-        return _('%d MIN') % left, _('The first minutes of repairs at your next Service Parks cost nothing.')
+        return _('%d MIN') % left, _('Free repair minutes at the Service Park.')
     if k == 'truck':
-        return _('FREE'), _('Your next retirement\'s truck costs nothing.') if left == 1 else _('The trucks of your next %d retirements cost nothing.') % left
+        return _('FREE'), _('Your next recovery truck is free.') if left == 1 else _('Your next %d recovery trucks are free.') % left
     if k == 'borrow':
-        return _('FREE'), _('The next off-week event in a borrowed historic car costs nothing to start.') if left == 1 else \
-            _('The next %d off-week events in a borrowed historic car cost nothing to start.') % left
-    return '+%d %%' % pct, _('On all your sponsor pays, for the next rally you start and finish.') if left == 1 else \
-        _('On all your sponsor pays, for the next %d rallies you start and finish.') % left
+        return _('FREE'), _('Borrow a historic car for free, for one event.') if left == 1 else \
+            _('Borrow a historic car for free, for %d events.') % left
+    return '+%d %%' % pct, _('More sponsor money for the next rally you finish.') if left == 1 else \
+        _('More sponsor money for the next %d rallies you finish.') % left
 
 
 def brief(c):
     """What a card does, as it has room for it on its face."""
     k, left = c.get('kind'), c.get('left') or 0
     if k == 'cash':
-        return _('In your account.')
+        return _('Added to your money.')
     if k in ('garage', 'dealer'):
-        return (_('Garage bills. Saves up to %s.') if k == 'garage' else _('New cars. Saves up to %s.')) % eur(left)
+        return (_('Garage repairs. Saves up to %s.') if k == 'garage' else _('New cars. Saves up to %s.')) % eur(left)
     if k == 'service':
-        return _('Free repairs at your next Service Parks.')
+        return _('Free repair minutes at the Service Park.')
     if k == 'truck':
         return _n(left, _('Your next %d recovery truck.'), _('Your next %d recovery trucks.'))
     if k == 'borrow':
-        return _n(left, _('Borrowed for %d off-week event.'), _('Borrowed for %d off-week events.'))
-    return _n(left, _('Sponsor pay, your next %d rally.'), _('Sponsor pay, your next %d rallies.'))
+        return _n(left, _('Free to borrow for %d event.'), _('Free to borrow for %d events.'))
+    return _n(left, _('Sponsor money, next %d rally.'), _('Sponsor money, next %d rallies.'))
 
 
 def skin(c):
@@ -304,7 +304,7 @@ def opening(st, m, free=0, on=True, moves=True):
         layers.append(_at(cx - pw // 2, 106, size(bob, w=pw, h=ph), an={'id': pid + ':drop', 'k': [
             [0, {'y': -800, 'a': -9, 's': 1.15}], [0.38, {'y': 0, 'a': 2, 's': 1.0}, 'in'], [0.50, {'y': -34, 'a': -1}], [0.62, {'y': 0, 'a': 0}, 'in'], [0.69, {'y': -9}], [0.76, {'y': 0}, 'in']]}))
         layers.append(_at(40, 30, title))
-        layers.append(dict(txt(_('CLICK THE PACK TO TEAR IT OPEN'), 24, 'bold', WHITE, sh=True), al='c', va='b', pad=[0, 0, 0, 62], an={'id': pid + ':ask', 'loop': True, 'd': 0.8, 'k': [
+        layers.append(dict(txt(_('CLICK TO OPEN'), 24, 'bold', WHITE, sh=True), al='c', va='b', pad=[0, 0, 0, 62], an={'id': pid + ':ask', 'loop': True, 'd': 0.8, 'k': [
             [0, {'o': 0.35}], [0.6, {'o': 1}, 'io'], [1.2, {'o': 0.35}, 'io']]}))
         return size(stack(*layers), w=STAGE_W, h=STAGE_H, clip=True)
     # ---- torn
@@ -372,13 +372,13 @@ def opening(st, m, free=0, on=True, moves=True):
     k = layers.index('cards')
     layers[k:k + 1] = faces
     done = all(i in turned for i in range(n))
-    layers.append(_at(40, 30, col(title, dict(txt(_('It is all yours.') if done else _('Turn your cards.'), 19, 'semi', SOFT, sh=True),
+    layers.append(_at(40, 30, col(title, dict(txt(' ' if done else _('Turn your cards.'), 19, 'semi', SOFT, sh=True),
                                               an={'id': pid + ':say', 'd': 2.5, 'k': [[0, {'o': 0}], [0.3, {'o': 1}]]}))))
     again = next((p for p in st.get('packs') or [] if p.get('key') == pack), None)
     if again and (again.get('price') or 0) > free:
         again = None
     layers.append(dict(row(primary(tab_id(TAB, 'packdone', '1'), _('DONE'), sz=20, p=[34, 11, 34, 11]) if done else
-                           primary(tab_id(TAB, 'turn', 'all'), _('TURN THEM ALL'), sz=18, p=[28, 10, 28, 10]),
+                           primary(tab_id(TAB, 'turn', 'all'), _('TURN ALL'), sz=18, p=[28, 10, 28, 10]),
                            sp(14) if done and again else None,
                            quiet(tab_id(TAB, 'pack', pack), _('ANOTHER  ·  %s') % eur(again['price']), sz=18, p=[24, 11, 24, 11], bg=BG) if done and again else None),
                        al='c', va='b', pad=[0, 0, 0, 44], an={'id': pid + ':go', 'd': 2.6, 'k': [[0, {'o': 0}], [0.3, {'o': 1}]]}))
@@ -432,7 +432,7 @@ def store(d, m, tier, panel, head, moves=True):
         side = cw - 344 - 22
         words_ = size(col(txt((p.get('name') or '').upper(), 50, 'bold', colour, sh=True), txt(_('%d CARDS') % (r.get('cards') or 0), 18, 'bold', SOFT, sp=80),
                           sp(h=22), *[row(txt(a, 16, 'semi', FG2, fill=1), txt(b, 19, 'bold', fg), pad=[0, 0 if j == 0 else 7, 0, 0]) for j, (a, b, fg) in enumerate(odds)],
-                          txt(_('One is rare or better.') if r.get('sure') else ' ', 14, 'medium', MUTED, wrap=True, pad=[0, 10, 0, 0])), w=side)
+                          txt(_('At least one rare or epic.') if r.get('sure') else ' ', 14, 'medium', MUTED, wrap=True, pad=[0, 10, 0, 0])), w=side)
         shine = pic('burst-%s' % ('gold' if p['key'] == 'gold' else 'rare'))
         tiles.append(size(stack(size(box(None, bg='0D0E12', ol=LINE2), w=cw, h=ch),
                                 dict(img(shine, 440, 440), pad=[-64, 50, 0, 0], al='l', va='t', an={'id': 'st:%s' % p['key'], 'loop': True, 'k': [
@@ -441,12 +441,11 @@ def store(d, m, tier, panel, head, moves=True):
                                     [0, {'y': 0, 'a': -0.6}], [2.4, {'y': -9, 'a': 0.6}, 'io'], [4.8, {'y': 0, 'a': -0.6}, 'io']]}) if art else None,
                                 dict(words_, pad=[344, 34, 0, 0], al='l', va='t'),
                                 dict(row(act), al='l', va='b', pad=[344, 0, 0, 34])), w=cw, h=ch, clip=True, pad=[0 if i == 0 else gap, 0, 0, 0]))
-    top = row(col(txt(_('OPEN A PACK'), 40, 'bold', WHITE), txt(_('Any car of the game, new, used or a wreck. Money off your bills. A better contract. A gamble, for fun: a pack gives '
-                                                                  'back less than it costs on average.'), 17, 'medium', FG2)),
+    top = row(col(txt(_('OPEN A PACK'), 40, 'bold', WHITE), txt(_('Cars, discounts and better sponsor contracts. On average you get back less than you pay.'), 17, 'medium', FG2)),
               sp(fill=1), col(kicker(_('free to spend')), txt(eur(free), 36, 'bold', WHITE), al='r'), va='c', pad=[0, 0, 0, 14])
     perks = st.get('perks') or []
     LW, RW = 1150, 656
-    mine = panel(head(_('your cards')), *(hand(perks, RW - 44) or [empty(_('None yet. A card works by itself, at the next bill or rally it is for.'))]), w=RW)
+    mine = panel(head(_('your cards')), *(hand(perks, RW - 44) or [empty(_('None yet. Cards are used automatically.'))]), w=RW)
     each = (LW - 44 - 2 * 20) // 3
     mult = tier.get('m') or 1
     cols = []
@@ -461,10 +460,9 @@ def store(d, m, tier, panel, head, moves=True):
     cars = rules.get('cars') or {}
     state, tiers = cars.get('state') or {}, (d.get('rules') or {}).get('tiers') or []
     odds = '  ·  '.join('%s %g %%' % (t['name'], x) for t, x in zip(tiers, (cars.get('tier') or {}).get(st.get('tier')) or []))
-    inside = panel(head(_('what can be in them')), row(*cols),
-                   txt(_('The car is any of the game\'s, modern or historic evenly. New %d %%, used %d %%, a wreck %d %%. Its tier: %s.') % (
+    inside = panel(head(_('contents')), row(*cols),
+                   txt(_('Cars: %d %% new, %d %% used, %d %% wrecks. Tier: %s.') % (
                        state.get('new') or 0, sum(state.get(k) or 0 for k in ('works', 'good', 'worn')), state.get('wreck') or 0, odds),
-                       15, 'semi', SOFT, wrap=True, pad=[0, 18, 0, 0]),
-                   txt(_('Race it if it is of your class, keep it, mend it or sell it.'), 15, 'medium', FG2, wrap=True, pad=[0, 4, 0, 0]), w=LW)
+                       15, 'semi', SOFT, wrap=True, pad=[0, 18, 0, 0]), w=LW)
     return col(top, row(*tiles), row(inside, sp(20), mine, pad=[0, 18, 0, 0]))
 

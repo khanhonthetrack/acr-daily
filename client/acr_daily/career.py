@@ -22,7 +22,7 @@ PART_KINDS = (('WheelGeometry', _('Geometry')), ('Suspension', _('Suspension')),
 CORNERS = (('FrontLeft', _('FL')), ('FrontRight', _('FR')), ('RearLeft', _('RL')), ('RearRight', _('RR')), ('Front', _('front')), ('Rear', _('rear')),
            ('Center', _('centre')))
 LEDGER_NAMES = {
-    'start': _('Savings'), 'finish': _('Sponsor: a finish'), 'target': _('Sponsor: the target'), 'rival': _('Sponsor: the rival'),
+    'start': _('Savings'), 'finish': _('Sponsor: finish'), 'target': _('Sponsor: target'), 'rival': _('Sponsor: rival'),
     'prize': _('Prize money'), 'season': _('Season prize'), 'promotion': _('Promotion'), 'licence': _('Licence'), 'gold': _('Licence gold'),
     'bonus': _('Better contract'), 'pack': _('Packs opened'), 'packcash': _('Cash from packs'),
     'medal': _('Licence medal'), 'rent': _('Car borrowed'),

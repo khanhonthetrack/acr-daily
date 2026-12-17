@@ -122,7 +122,7 @@ export async function careerStart(env, ev, sid, car, now) {
     ...(free ? [onceStmt(env, sid, 'borrow', `rent:${ev.id}`, now)] : []),
     ...(rent ? [costStmt(env, sid, seasonAt(now, epochOf(env)).index, 'rent', due, `rent:${ev.id}`, ev.id, carName(c.car.car), now)] : []),
     ...(patched ? [env.DB.prepare('UPDATE career_cars SET condition = ? WHERE id = ?').bind(JSON.stringify(patched), c.car.id),
-      newsStmt(env, sid, 'garage', `The mechanics patched up your ${carName(c.car.car)} for free: good enough to start`, now)] : []),
+      newsStmt(env, sid, 'garage', `The mechanics repaired your ${carName(c.car.car)} for free, enough to start`, now)] : []),
     env.DB.prepare(`UPDATE career_cars SET rounds = rounds + 1 WHERE id = ? AND NOT EXISTS
       (SELECT 1 FROM career_results WHERE event_id = ? AND steam_id = ?)`).bind(c.car.id, ev.id, sid),
     env.DB.prepare(`INSERT OR IGNORE INTO career_results (event_id, steam_id, car_id, champ, started) VALUES (?, ?, ?, ?, ?)`)
@@ -195,7 +195,7 @@ export async function careerSuperrally(env, ev, sid, at, now) {
   const car = await resultCar(env, ev.id, sid);
   if (!car) return null;
   const parts = parse(car.condition, {}) || {};
-  return { parts, stmts: [newsStmt(env, sid, 'rally', `${ev.name}: superrally, back in at SS${at + 1}'s Service Park`, now)] };
+  return { parts, stmts: [newsStmt(env, sid, 'rally', `${ev.name}: rejoined at SS${at + 1} (superrally)`, now)] };
 }
 
 /** POST /api/events/:id/repairs {no, seconds} of a career event: the Service Park's minutes paid. -> null (not a career

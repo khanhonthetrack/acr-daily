@@ -268,10 +268,10 @@
    "max": 30
   },
   "houseStories": {
-   "barn": "a barn find",
-   "writeoff": "an insurance write-off",
+   "barn": "barn find",
+   "writeoff": "write-off",
    "works": "ex-works",
-   "privateer": "a retired privateer's"
+   "privateer": "private car"
   },
   "sponsors": [
    {
@@ -385,7 +385,7 @@
    {
     "kind": "test",
     "name": "Test Day",
-    "about": "A team's test programme on the next rally's roads: paid by the stage you finish, and more for bringing the car back in one piece.",
+    "about": "Paid for each stage you finish, with a bonus if the car comes back with little damage.",
     "stages": 3,
     "pay": {
      "rookie": "€350 a stage, €600 more for a car with no part under 80 %",
@@ -398,7 +398,7 @@
    {
     "kind": "fanshow",
     "name": "Fan Show",
-    "about": "Two short stages in front of the crowds: an appearance fee, and the fans' prize for the three fastest career drivers.",
+    "about": "Two short stages. A fee for taking part, and a prize for the three fastest drivers.",
     "stages": 2,
     "pay": {
      "rookie": "€1,100 to appear, up to €1,200 more for the fastest",
@@ -411,7 +411,7 @@
    {
     "kind": "sponsor",
     "name": "Sponsor Day",
-    "about": "A sponsor's guest day: finish it for its fee.",
+    "about": "Finish the event to get paid.",
     "stages": 3,
     "pay": {
      "rookie": "€1,600 to finish",
@@ -424,7 +424,7 @@
    {
     "kind": "weekend",
     "name": "Weekend Warriors",
-    "about": "Four stages on the next rally's roads, open Friday to Sunday: drive it whenever you like. Prize money for the fastest career drivers, no points.",
+    "about": "Four stages, open Friday to Sunday. Prize money for the fastest drivers.",
     "stages": 4,
     "pay": {
      "rookie": "€400 to finish, €1,600 to the winner",
@@ -1455,7 +1455,7 @@
    "kind": "test",
    "name": "Test Day · Sweden",
    "title": "Test Day",
-   "about": "A team's test programme on the next rally's roads: paid by the stage you finish, and more for bringing the car back in one piece.",
+   "about": "Paid for each stage you finish, with a bonus if the car comes back with little damage.",
    "week": 3,
    "opens": 1800316800000,
    "closes": 1800921600000,
@@ -1471,7 +1471,7 @@
    "kind": "weekend",
    "name": "Weekend Warriors · Sweden",
    "title": "Weekend Warriors",
-   "about": "Four stages on the next rally's roads, open Friday to Sunday: drive it whenever you like. Prize money for the fastest career drivers, no points.",
+   "about": "Four stages, open Friday to Sunday. Prize money for the fastest drivers.",
    "week": 3,
    "opens": 1800576000000,
    "closes": 1800835200000,
@@ -1487,7 +1487,7 @@
    "kind": "fanshow",
    "name": "Fan Show · Sweden",
    "title": "Fan Show",
-   "about": "Two short stages in front of the crowds: an appearance fee, and the fans' prize for the three fastest career drivers.",
+   "about": "Two short stages. A fee for taking part, and a prize for the three fastest drivers.",
    "week": 6,
    "opens": 1802131200000,
    "closes": 1802736000000,
@@ -1503,7 +1503,7 @@
    "kind": "sponsor",
    "name": "Nordlys Tyres Day · Wales",
    "title": "Nordlys Tyres Day",
-   "about": "A sponsor's guest day: finish it for its fee.",
+   "about": "Finish the event to get paid.",
    "week": 9,
    "opens": 1803945600000,
    "closes": 1804550400000,
@@ -2017,7 +2017,7 @@
     "closes": 1800493200000,
     "seller": null,
     "house": true,
-    "tale": "an insurance write-off",
+    "tale": "write-off",
     "mine": false,
     "leading": false,
     "tier": "rookie",
@@ -2097,7 +2097,7 @@
     "closes": 1800493200000,
     "seller": null,
     "house": true,
-    "tale": "a retired privateer's",
+    "tale": "private car",
     "mine": false,
     "leading": false,
     "tier": "national",
@@ -2139,7 +2139,7 @@
     "closes": 1800493200000,
     "seller": null,
     "house": true,
-    "tale": "an insurance write-off",
+    "tale": "write-off",
     "mine": false,
     "leading": false,
     "tier": "national",
@@ -2181,7 +2181,7 @@
     "closes": 1800493200000,
     "seller": null,
     "house": true,
-    "tale": "a retired privateer's",
+    "tale": "private car",
     "mine": false,
     "leading": false,
     "tier": "national",
@@ -2223,7 +2223,7 @@
     "closes": 1800493200000,
     "seller": null,
     "house": true,
-    "tale": "a retired privateer's",
+    "tale": "private car",
     "mine": false,
     "leading": false,
     "tier": "continental",
@@ -2263,7 +2263,7 @@
     "closes": 1800579600000,
     "seller": null,
     "house": true,
-    "tale": "a barn find",
+    "tale": "barn find",
     "mine": false,
     "leading": false,
     "tier": "rookie",
@@ -2303,7 +2303,7 @@
     "closes": 1800579600000,
     "seller": null,
     "house": true,
-    "tale": "a retired privateer's",
+    "tale": "private car",
     "mine": false,
     "leading": false,
     "tier": "club",
@@ -2383,7 +2383,7 @@
     "closes": 1800579600000,
     "seller": null,
     "house": true,
-    "tale": "a retired privateer's",
+    "tale": "private car",
     "mine": false,
     "leading": false,
     "tier": "continental",
@@ -2463,7 +2463,7 @@
     "closes": 1800579600000,
     "seller": null,
     "house": true,
-    "tale": "a barn find",
+    "tale": "barn find",
     "mine": false,
     "leading": false,
     "tier": "world",
@@ -2545,7 +2545,7 @@
     "closes": 1800579600000,
     "seller": null,
     "house": true,
-    "tale": "a retired privateer's",
+    "tale": "private car",
     "mine": false,
     "leading": false,
     "tier": "world",
@@ -2629,54 +2629,54 @@
     "questions": [
      {
       "id": "win1",
-      "q": "A win in Monte Carlo. Where did you find the time?",
+      "q": "You won Monte Carlo. Where did you make the difference?",
       "answers": [
        {
-        "t": "Everywhere. I could have gone faster, honestly, but there was no need.",
+        "t": "Everywhere. And I still had some left.",
         "rival": false
        },
        {
-        "t": "The second loop. We changed the set-up at the Service Park and the car came alive.",
+        "t": "The second loop. We changed the setup at service and it worked.",
         "rival": false
        },
        {
-        "t": "In the noise from the fans. Every corner, they were there. This one is for them.",
+        "t": "No idea yet. I need to look at the splits.",
         "rival": false
        }
       ]
      },
      {
       "id": "rivB",
-      "q": "You finished ahead of Driver 2 this time. A message sent?",
+      "q": "You beat Driver 2. How does that feel?",
       "answers": [
        {
-        "t": "Message sent. Driver 2 knows where to find me: ahead.",
+        "t": "Normal. I'm faster than Driver 2.",
         "rival": true
        },
        {
-        "t": "It's one rally. Driver 2 is quick and we'll be close all season.",
+        "t": "Good, but it's one rally. Driver 2 will be back.",
         "rival": false
        },
        {
-        "t": "It makes the fight more fun for everyone watching.",
+        "t": "Great. It was close.",
         "rival": false
        }
       ]
      },
      {
       "id": "gen2",
-      "q": "How do you get on with your crew?",
+      "q": "How is the team?",
       "answers": [
        {
-        "t": "They build it, I make it look fast.",
+        "t": "Tired. I keep breaking the car.",
         "rival": false
        },
        {
-        "t": "They are the reason we finish. Every repair was on time.",
+        "t": "Very good. No mistakes at service.",
         "rival": false
        },
        {
-        "t": "They're family. We eat together, win together.",
+        "t": "Fine. Can we talk about the rally?",
         "rival": false
        }
       ]
@@ -3143,13 +3143,13 @@
   {
    "at": 1799236800000,
    "kind": "deal",
-   "text": "Signed with Copperline Telecom (Fair): €1,000 for its target, €750 for beating your rival",
+   "text": "Signed with Copperline Telecom (Fair): €1,000 for the target, €750 for the rival",
    "amount": null
   },
   {
    "at": 1799236800000,
    "kind": "garage",
-   "text": "Bought a new Peugeot 208 Rally4: chassis #1 of 40, Winter 2027",
+   "text": "Bought a new Peugeot 208 Rally4, #1 of 40 (Winter 2027)",
    "amount": -20000
   },
   {
@@ -3161,7 +3161,7 @@
   {
    "at": 1799236800000,
    "kind": "career",
-   "text": "Your career starts in the Junior Rally Cup, with €25,000 of savings. Pick your sponsor, buy a car, and drive.",
+   "text": "You start in the Junior Rally Cup with €25,000. Pick a sponsor and buy a car.",
    "amount": null
   }
  ],

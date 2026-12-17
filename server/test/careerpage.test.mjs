@@ -32,13 +32,13 @@ test('the page: the ladder, the season\'s five rallies, the route, the garage, t
   assert.match(body, /60<\/b>/);
   assert.match(html, /€25,000/);
   // ROAD TO PRO: best 4 of 5, the Finale's points, groups, the sponsor market, the press, the calendar buttons
-  assert.match(body, /The best 4 of the 5 count/);
-  assert.match(body, /Every finisher scores.*90 for the win, 15 for the fastest/);
-  assert.match(body, /Groups of 30, dealt by driver rating/);
+  assert.match(body, /Your best 4 of 5 results count/);
+  assert.match(body, /1\.5x points: 90 for the win, 15 for the fastest/);
+  assert.match(body, /Groups of 30, made by driver rating/);
   assert.match(body, /P19 or better.*P14 or better.*P9 or better/s, 'the three offers');
-  assert.match(body, /You never go below zero/);
-  assert.match(body, /every group's top 5 go up and its bottom 10 go down/);
-  assert.match(body, /No licence is needed to race/);
+  assert.match(body, /Your money can't go below zero/);
+  assert.match(body, /the top 5 of each group go up and the bottom 10 go down/);
+  assert.match(body, /You don't need a licence/);
   assert.doesNotMatch(body, /overdraft|insured|reputation|backer|pitch/i, 'the management that was cut');
   assert.match(body, /The press/);
   assert.doesNotMatch(body, /[Ss]anction/);
@@ -47,7 +47,7 @@ test('the page: the ladder, the season\'s five rallies, the route, the garage, t
   assert.match(body, /The auction house/);
   for (const h of ['The dealer', 'Packs', 'The auction house']) assert.match(body, new RegExp(`<h[23]>${h}</h[23]>`));
   for (const x of ['Bronze', 'Silver', 'Gold', '€25,000', 'always', '2 free recovery trucks', 'Rookie 75 %, Club 20 %, National 4 %, Continental 0.8 %, World 0.2 %']) assert.ok(body.includes(x), x);
-  assert.match(body, /those won before your career too/);
+  assert.match(body, /including those you already have/);
   assert.match(body, /a run of 40/, 'the dealer\'s runs');
   assert.doesNotMatch(body, /credits/i, 'euros, never credits');
   assert.match(html, /class="on" href="\/career"/);
