@@ -1611,7 +1611,7 @@ CREATE TABLE IF NOT EXISTS career_packs (       -- (0088) the store's packs, as 
   pack     TEXT NOT NULL,                       -- bronze, silver, gold
   season   INTEGER NOT NULL,
   week     INTEGER NOT NULL,                    -- weeks since the first season's start
-  no       INTEGER NOT NULL,                    -- the driver's pack of that week (1 to careerdata.js PACK_WEEK)
+  no       INTEGER NOT NULL,                    -- the driver's pack of that week (1, 2...: two opened at once can't both be it)
   price    INTEGER NOT NULL,                    -- (NULL when the money isn't there: the purchase is undone)
   cards    TEXT NOT NULL,                       -- JSON: what was in it
   opened   INTEGER NOT NULL,

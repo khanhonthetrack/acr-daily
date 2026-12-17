@@ -1035,7 +1035,6 @@
    "lots": 3
   },
   "store": {
-   "week": 3,
    "grades": [
     "common",
     "rare",
@@ -1045,9 +1044,9 @@
     {
      "key": "bronze",
      "name": "Bronze",
-     "price": 2000,
+     "price": 5000,
      "cards": 2,
-     "car": 0.06,
+     "car": 0.15,
      "odds": {
       "common": 80,
       "rare": 18,
@@ -1058,9 +1057,9 @@
     {
      "key": "silver",
      "name": "Silver",
-     "price": 5000,
+     "price": 12000,
      "cards": 3,
-     "car": 0.25,
+     "car": 0.5,
      "odds": {
       "common": 54,
       "rare": 40,
@@ -1071,13 +1070,13 @@
     {
      "key": "gold",
      "name": "Gold",
-     "price": 12000,
-     "cards": 4,
+     "price": 25000,
+     "cards": 5,
      "car": 1,
      "odds": {
-      "common": 25,
-      "rare": 53,
-      "epic": 22
+      "common": 30,
+      "rare": 52,
+      "epic": 18
      },
      "sure": null
     }
@@ -1086,117 +1085,130 @@
     "common": [
      {
       "kind": "cash",
-      "amount": 500
+      "amount": 1000
      },
      {
       "kind": "garage",
       "pct": 25,
-      "left": 500
-     },
-     {
-      "kind": "service",
-      "left": 15
-     },
-     {
-      "kind": "truck",
-      "left": 1
-     },
-     {
-      "kind": "dealer",
-      "pct": 5,
-      "left": 750
-     },
-     {
-      "kind": "contract",
-      "pct": 25,
-      "left": 1
-     }
-    ],
-    "rare": [
-     {
-      "kind": "cash",
-      "amount": 1200
-     },
-     {
-      "kind": "garage",
-      "pct": 50,
-      "left": 1200
+      "left": 800
      },
      {
       "kind": "service",
       "left": 30
      },
      {
+      "kind": "truck",
+      "left": 2
+     },
+     {
+      "kind": "dealer",
+      "pct": 5,
+      "left": 1500
+     },
+     {
+      "kind": "contract",
+      "pct": 25,
+      "left": 2
+     }
+    ],
+    "rare": [
+     {
+      "kind": "cash",
+      "amount": 2500
+     },
+     {
+      "kind": "garage",
+      "pct": 50,
+      "left": 2000
+     },
+     {
+      "kind": "service",
+      "left": 60
+     },
+     {
       "kind": "borrow",
-      "left": 1
+      "left": 2
      },
      {
       "kind": "dealer",
       "pct": 10,
-      "left": 2000
-     },
-     {
-      "kind": "contract",
-      "pct": 50,
-      "left": 1
-     }
-    ],
-    "epic": [
-     {
-      "kind": "cash",
-      "amount": 3500
-     },
-     {
-      "kind": "garage",
-      "pct": 100,
-      "left": 2500
-     },
-     {
-      "kind": "dealer",
-      "pct": 20,
       "left": 4000
      },
      {
       "kind": "contract",
       "pct": 50,
+      "left": 2
+     }
+    ],
+    "epic": [
+     {
+      "kind": "cash",
+      "amount": 7000
+     },
+     {
+      "kind": "garage",
+      "pct": 100,
+      "left": 4000
+     },
+     {
+      "kind": "dealer",
+      "pct": 20,
+      "left": 8000
+     },
+     {
+      "kind": "contract",
+      "pct": 100,
       "left": 3
      }
     ]
    },
    "cars": {
     "tier": {
-     "rookie": {
-      "own": 96,
-      "above": 4
-     },
-     "club": {
-      "own": 45,
-      "below": 52,
-      "above": 3
-     },
-     "national": {
-      "own": 45,
-      "below": 52,
-      "above": 3
-     },
-     "continental": {
-      "own": 34,
-      "below": 64,
-      "above": 2
-     },
-     "world": {
-      "own": 26,
-      "below": 74
-     }
+     "rookie": [
+      75,
+      20,
+      4,
+      0.8,
+      0.2
+     ],
+     "club": [
+      30,
+      46,
+      19,
+      4,
+      1
+     ],
+     "national": [
+      10,
+      27,
+      43,
+      16,
+      4
+     ],
+     "continental": [
+      5,
+      12,
+      27,
+      38,
+      18
+     ],
+     "world": [
+      2,
+      5,
+      13,
+      30,
+      50
+     ]
     },
     "state": {
-     "wreck": 40,
-     "worn": 42,
-     "good": 13,
-     "works": 5
+     "new": 35,
+     "works": 4,
+     "good": 11,
+     "worn": 25,
+     "wreck": 25
     },
     "rounds": [
-     8,
+     4,
      24
     ]
    }
@@ -1430,23 +1442,20 @@
    {
     "key": "bronze",
     "name": "Bronze",
-    "price": 2000
+    "price": 5000
    },
    {
     "key": "silver",
     "name": "Silver",
-    "price": 5000
+    "price": 12000
    },
    {
     "key": "gold",
     "name": "Gold",
-    "price": 12000
+    "price": 25000
    }
   ],
   "tier": "rookie",
-  "left": 3,
-  "resets": 1799712000000,
-  "open": false,
   "perks": [],
   "last": null
  },

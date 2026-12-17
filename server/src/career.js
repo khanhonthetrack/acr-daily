@@ -26,7 +26,7 @@ import { makeSides, payText, sidesOut } from './careersides.js';
 import { auctionOut, chassisText, closeAuctions, houseWeek, listCar, loanBackStmts, placeBid, relistHouse, sellToHouse, storiesOf,
   valueOf, withdrawLot } from './careerauction.js';
 import { carName, carOf, costStmt, driverOf, epochOf, eur, moneyOf, newsStmt, payStmt, tierOfChamp, truckStmts, wreckOf } from './careerhooks.js';
-import { buyPack, lastPacksStmt, packsOut, storeOut } from './careerpacks.js';
+import { buyPack, lastPackStmt, packsOut, storeOut } from './careerpacks.js';
 import { perksOf, perksStmt, useStmts, withCards } from './careerperks.js';
 
 const DAY = 86400000, WEEK = 7 * DAY, HOUR = 3600000;
@@ -790,8 +790,8 @@ export async function careerOverview(env, sid, now) {
   const grp = d.grp || 1, ds = dealSeason(s, now);
   const m = await moneyOf(env, sid);
   const { results: cars } = await env.DB.prepare('SELECT * FROM career_cars WHERE steam_id = ? AND gone IS NULL ORDER BY bought').bind(sid).all();
-  // (the cards in hand from the store's packs, and the packs)
-  const [{ results: perks }, { results: packs }] = await env.DB.batch([perksStmt(env, sid), lastPacksStmt(env, sid)]);
+  // (the cards in hand from the store's packs, and the last pack)
+  const [{ results: perks }, { results: [pack] }] = await env.DB.batch([perksStmt(env, sid), lastPackStmt(env, sid)]);
   const members = await groupSids(env, d.champ, grp);
   const cs = await champSeason(env, leagues.get(d.champ), s, now, members);
   const { results: mine } = await env.DB.prepare(`SELECT r.*, x.kind, x.no, x.tier FROM career_results r JOIN career_rounds x ON x.event_id = r.event_id
@@ -843,7 +843,7 @@ export async function careerOverview(env, sid, now) {
     zones: { up: p.up.length, down: p.down.length, classified: p.classified.length },
     sides: await sidesOut(env, s, d.champ, tier, leagues.get(d.champ), sid, now),
     cars: await carsOut(env, cars, d, m.spendable, epoch, perks),
-    store: storeOut(env, d, cars, perks, packs, now),
+    store: storeOut(d, perks, pack),
     dealer: { new: (await dealerOut(env, s, tier, now)).map((c) => ({ ...c, pay: withCards(perks, 'dealer', c.price).pay })), batch: seasonByIndex(ds, epoch).name },
     auction: await auctionOut(env, d, now),
     sponsor,
@@ -982,8 +982,7 @@ export async function careerApi(req, env, path, url, me, sameOrigin, now, { json
     return r.error ? err(r.error, r.status || 400) : done();
   }
   if (path === '/api/career/pack') {                     // a pack bought and opened (src/careerpacks.js): store.last is it
-    const { results: cars } = await env.DB.prepare('SELECT car, source FROM career_cars WHERE steam_id = ? AND gone IS NULL').bind(sid).all();
-    const r = await buyPack(env, d, cars, b, now, await driving(env, sid));
+    const r = await buyPack(env, d, b, now, await driving(env, sid));
     return r.error ? err(r.error, r.status || 400) : done();
   }
   if (path === '/api/career/press') {                    // an interview answered (src/careerpress.js)

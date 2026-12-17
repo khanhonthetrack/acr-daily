@@ -1035,7 +1035,6 @@
    "lots": 3
   },
   "store": {
-   "week": 3,
    "grades": [
     "common",
     "rare",
@@ -1045,9 +1044,9 @@
     {
      "key": "bronze",
      "name": "Bronze",
-     "price": 2000,
+     "price": 5000,
      "cards": 2,
-     "car": 0.06,
+     "car": 0.15,
      "odds": {
       "common": 80,
       "rare": 18,
@@ -1058,9 +1057,9 @@
     {
      "key": "silver",
      "name": "Silver",
-     "price": 5000,
+     "price": 12000,
      "cards": 3,
-     "car": 0.25,
+     "car": 0.5,
      "odds": {
       "common": 54,
       "rare": 40,
@@ -1071,13 +1070,13 @@
     {
      "key": "gold",
      "name": "Gold",
-     "price": 12000,
-     "cards": 4,
+     "price": 25000,
+     "cards": 5,
      "car": 1,
      "odds": {
-      "common": 25,
-      "rare": 53,
-      "epic": 22
+      "common": 30,
+      "rare": 52,
+      "epic": 18
      },
      "sure": null
     }
@@ -1086,117 +1085,130 @@
     "common": [
      {
       "kind": "cash",
-      "amount": 500
+      "amount": 1000
      },
      {
       "kind": "garage",
       "pct": 25,
-      "left": 500
-     },
-     {
-      "kind": "service",
-      "left": 15
-     },
-     {
-      "kind": "truck",
-      "left": 1
-     },
-     {
-      "kind": "dealer",
-      "pct": 5,
-      "left": 750
-     },
-     {
-      "kind": "contract",
-      "pct": 25,
-      "left": 1
-     }
-    ],
-    "rare": [
-     {
-      "kind": "cash",
-      "amount": 1200
-     },
-     {
-      "kind": "garage",
-      "pct": 50,
-      "left": 1200
+      "left": 800
      },
      {
       "kind": "service",
       "left": 30
      },
      {
+      "kind": "truck",
+      "left": 2
+     },
+     {
+      "kind": "dealer",
+      "pct": 5,
+      "left": 1500
+     },
+     {
+      "kind": "contract",
+      "pct": 25,
+      "left": 2
+     }
+    ],
+    "rare": [
+     {
+      "kind": "cash",
+      "amount": 2500
+     },
+     {
+      "kind": "garage",
+      "pct": 50,
+      "left": 2000
+     },
+     {
+      "kind": "service",
+      "left": 60
+     },
+     {
       "kind": "borrow",
-      "left": 1
+      "left": 2
      },
      {
       "kind": "dealer",
       "pct": 10,
-      "left": 2000
-     },
-     {
-      "kind": "contract",
-      "pct": 50,
-      "left": 1
-     }
-    ],
-    "epic": [
-     {
-      "kind": "cash",
-      "amount": 3500
-     },
-     {
-      "kind": "garage",
-      "pct": 100,
-      "left": 2500
-     },
-     {
-      "kind": "dealer",
-      "pct": 20,
       "left": 4000
      },
      {
       "kind": "contract",
       "pct": 50,
+      "left": 2
+     }
+    ],
+    "epic": [
+     {
+      "kind": "cash",
+      "amount": 7000
+     },
+     {
+      "kind": "garage",
+      "pct": 100,
+      "left": 4000
+     },
+     {
+      "kind": "dealer",
+      "pct": 20,
+      "left": 8000
+     },
+     {
+      "kind": "contract",
+      "pct": 100,
       "left": 3
      }
     ]
    },
    "cars": {
     "tier": {
-     "rookie": {
-      "own": 96,
-      "above": 4
-     },
-     "club": {
-      "own": 45,
-      "below": 52,
-      "above": 3
-     },
-     "national": {
-      "own": 45,
-      "below": 52,
-      "above": 3
-     },
-     "continental": {
-      "own": 34,
-      "below": 64,
-      "above": 2
-     },
-     "world": {
-      "own": 26,
-      "below": 74
-     }
+     "rookie": [
+      75,
+      20,
+      4,
+      0.8,
+      0.2
+     ],
+     "club": [
+      30,
+      46,
+      19,
+      4,
+      1
+     ],
+     "national": [
+      10,
+      27,
+      43,
+      16,
+      4
+     ],
+     "continental": [
+      5,
+      12,
+      27,
+      38,
+      18
+     ],
+     "world": [
+      2,
+      5,
+      13,
+      30,
+      50
+     ]
     },
     "state": {
-     "wreck": 40,
-     "worn": 42,
-     "good": 13,
-     "works": 5
+     "new": 35,
+     "works": 4,
+     "good": 11,
+     "worn": 25,
+     "wreck": 25
     },
     "rounds": [
-     8,
+     4,
      24
     ]
    }
@@ -1228,9 +1240,9 @@
   },
   "grp": 1,
   "group": "A",
-  "money": 43980,
+  "money": 67980,
   "held": 0,
-  "spendable": 43980,
+  "spendable": 67980,
   "started": 1799236800000,
   "carId": 1,
   "loan": null
@@ -1547,17 +1559,17 @@
       "part": "Engine",
       "life": 70,
       "cost": 360,
-      "pay": 0
+      "pay": 360
      },
      {
       "part": "Radiator",
       "life": 85,
       "cost": 60,
-      "pay": 0
+      "pay": 60
      }
     ],
     "total": 420,
-    "pay": 0
+    "pay": 420
    },
    "patch": false
   },
@@ -1599,17 +1611,17 @@
       "part": "Engine",
       "life": 41,
       "cost": 708,
-      "pay": 0
+      "pay": 708
      },
      {
       "part": "GearBox",
       "life": 77,
       "cost": 184,
-      "pay": 0
+      "pay": 184
      }
     ],
     "total": 892,
-    "pay": 0
+    "pay": 892
    },
    "patch": false
   },
@@ -1622,53 +1634,53 @@
    "source": "pack",
    "paid": 0,
    "condition": {
-    "Engine": 79,
-    "GearBox": 83,
-    "Radiator": 73
+    "Engine": 38,
+    "GearBox": 29,
+    "Radiator": 21
    },
-   "km": 1745,
-   "rounds": 16,
+   "km": 3113,
+   "rounds": 11,
    "active": false,
    "fits": false,
    "historic": true,
-   "chassis": "Spring 2026",
+   "chassis": "Summer 2026",
    "origin": "house",
    "story": {
     "starts": 0,
     "wins": 0,
     "podiums": 0
    },
-   "value": 8900,
+   "value": 10000,
    "estimate": {
-    "lo": 7600,
-    "hi": 9800
+    "lo": 8500,
+    "hi": 11000
    },
-   "house": 5300,
+   "house": 6000,
    "listed": null,
    "rent": 0,
    "repair": {
     "lines": [
      {
       "part": "Engine",
-      "life": 79,
-      "cost": 252,
-      "pay": 0
+      "life": 38,
+      "cost": 744,
+      "pay": 744
      },
      {
       "part": "GearBox",
-      "life": 83,
-      "cost": 136,
-      "pay": 0
+      "life": 29,
+      "cost": 568,
+      "pay": 568
      },
      {
       "part": "Radiator",
-      "life": 73,
-      "cost": 108,
-      "pay": 0
+      "life": 21,
+      "cost": 316,
+      "pay": 316
      }
     ],
-    "total": 496,
-    "pay": 0
+    "total": 1628,
+    "pay": 1628
    },
    "patch": false
   }
@@ -1678,92 +1690,92 @@
    {
     "key": "bronze",
     "name": "Bronze",
-    "price": 2000
+    "price": 5000
    },
    {
     "key": "silver",
     "name": "Silver",
-    "price": 5000
+    "price": 12000
    },
    {
     "key": "gold",
     "name": "Gold",
-    "price": 12000
+    "price": 25000
    }
   ],
   "tier": "rookie",
-  "left": 2,
-  "resets": 1800921600000,
-  "open": true,
   "perks": [
    {
-    "id": 3,
-    "kind": "garage",
-    "grade": "epic",
-    "pct": 100,
-    "left": 2500,
-    "full": 2500
-   },
-   {
     "id": 1,
-    "kind": "contract",
-    "grade": "rare",
-    "pct": 50,
-    "left": 1,
-    "full": 1
+    "kind": "service",
+    "grade": "common",
+    "pct": 100,
+    "left": 30,
+    "full": 30
    },
    {
     "id": 2,
-    "kind": "garage",
+    "kind": "service",
     "grade": "rare",
-    "pct": 50,
-    "left": 1200,
-    "full": 1200
+    "pct": 100,
+    "left": 60,
+    "full": 60
+   },
+   {
+    "id": 3,
+    "kind": "contract",
+    "grade": "epic",
+    "pct": 100,
+    "left": 3,
+    "full": 3
    }
   ],
   "last": {
    "id": 1,
    "pack": "gold",
-   "price": 12000,
+   "price": 25000,
    "at": 1800320400000,
    "cards": [
     {
-     "grade": "rare",
-     "kind": "contract",
-     "pct": 50,
-     "left": 1
+     "grade": "common",
+     "kind": "service",
+     "left": 30
     },
     {
      "grade": "rare",
-     "kind": "garage",
-     "pct": 50,
-     "left": 1200
+     "kind": "service",
+     "left": 60
     },
     {
      "grade": "epic",
-     "kind": "garage",
+     "kind": "cash",
+     "amount": 7000
+    },
+    {
+     "grade": "epic",
+     "kind": "contract",
      "pct": 100,
-     "left": 2500
+     "left": 3
     },
     {
      "kind": "car",
-     "grade": "rare",
+     "grade": "common",
      "car": "LanciaFulviaHF",
-     "state": "worn",
+     "state": "wreck",
      "condition": {
-      "Engine": 79,
-      "GearBox": 83,
-      "Radiator": 73
+      "Engine": 38,
+      "GearBox": 29,
+      "Radiator": 21
      },
-     "rounds": 16,
-     "km": 1745,
+     "rounds": 11,
+     "km": 3113,
      "origin": "house",
-     "batchBack": 3,
+     "batchBack": 2,
      "name": "Lancia Fulvia Coupe HF",
      "tier": "rookie",
-     "guide": 8900,
-     "house": 5300,
-     "bill": 496
+     "guide": 10000,
+     "house": 6000,
+     "bill": 1628
     }
    ]
   }
@@ -2822,7 +2834,7 @@
  "money": {
   "ledger": [
    {
-    "id": 240,
+    "id": 241,
     "kind": "auction",
     "amount": -4700,
     "note": "Mini Cooper S 1275",
@@ -2830,9 +2842,17 @@
     "at": 1800320400000
    },
    {
+    "id": 240,
+    "kind": "packcash",
+    "amount": 7000,
+    "note": "Gold pack",
+    "eventId": null,
+    "at": 1800320400000
+   },
+   {
     "id": 239,
     "kind": "pack",
-    "amount": -12000,
+    "amount": -25000,
     "note": "Gold pack",
     "eventId": null,
     "at": 1800320400000
@@ -3224,7 +3244,7 @@
    {
     "id": 238,
     "kind": "adjust",
-    "amount": 30000,
+    "amount": 60000,
     "note": null,
     "eventId": null,
     "at": 0
@@ -3241,7 +3261,7 @@
   "season": [
    {
     "kind": "adjust",
-    "amount": 40000
+    "amount": 70000
    },
    {
     "kind": "auction",
@@ -3269,7 +3289,11 @@
    },
    {
     "kind": "pack",
-    "amount": -12000
+    "amount": -25000
+   },
+   {
+    "kind": "packcash",
+    "amount": 7000
    },
    {
     "kind": "prize",
@@ -3299,8 +3323,8 @@
   {
    "at": 1800320400000,
    "kind": "store",
-   "text": "Opened a Gold pack: the sponsor's pay +50 % for a rally; 50 % off garage repairs (up to €1,200); 100 % off garage repairs (up to €2,500); a Lancia Fulvia Coupe HF (worn)",
-   "amount": -12000
+   "text": "Opened a Gold pack: 30 free Service Park minutes; 60 free Service Park minutes; €7,000 in cash; the sponsor's pay +100 % for 3 rallies; a Lancia Fulvia Coupe HF (a wreck)",
+   "amount": -25000
   },
   {
    "at": 1800320400000,

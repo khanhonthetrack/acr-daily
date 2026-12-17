@@ -457,49 +457,56 @@ export const HOUSE_STORIES = { barn: 'a barn find', writeoff: 'an insurance writ
 // The user, 17 Dec 2026: "introducing a notion of a store where players can buy packs. Bronze, silver or gold (with money
 // euro). Each pack may contain some form of (broken potentially) random car, some repair discounts, some other discount,
 // some better contract, you name it. Its for fun". Career euros only (never bought with real money, nor ACR Daily's
-// credits), the odds shown on every pack, a few a week. A pack's price and its cards are x the tier's M; on average a pack
-// gives back less than it costs (test/careerpacks.test.mjs), so it is a treat and never a way to make money.
+// credits), the odds shown on every pack. No limit on them, and no car needed first: a pack may be how a driver without the
+// money for a car gets one (the user, 17 Dec 2026: "Why limit? One may not have enough money to buy a car. Or lets put much
+// more money on packs, make them much more expensive"). A pack's price and its cards are x the tier's M; on average a pack
+// gives back less than it costs (test/careerpacks.test.mjs), so it is a gamble and never a way to make money.
 // car: the chance that one of the cards is a car; odds: the other cards' grades; sure: one card of this grade at least.
 export const PACKS = [
-  { key: 'bronze', name: 'Bronze', price: 2000, cards: 2, car: 0.06, odds: { common: 80, rare: 18, epic: 2 }, sure: null },
-  { key: 'silver', name: 'Silver', price: 5000, cards: 3, car: 0.25, odds: { common: 54, rare: 40, epic: 6 }, sure: 'rare' },
-  { key: 'gold', name: 'Gold', price: 12000, cards: 4, car: 1, odds: { common: 25, rare: 53, epic: 22 }, sure: null },
+  { key: 'bronze', name: 'Bronze', price: 5000, cards: 2, car: 0.15, odds: { common: 80, rare: 18, epic: 2 }, sure: null },
+  { key: 'silver', name: 'Silver', price: 12000, cards: 3, car: 0.5, odds: { common: 54, rare: 40, epic: 6 }, sure: 'rare' },
+  { key: 'gold', name: 'Gold', price: 25000, cards: 5, car: 1, odds: { common: 30, rare: 52, epic: 18 }, sure: null },
 ];
-export const PACK_WEEK = 3;                           // packs a driver may open a week
 export const GRADES = ['common', 'rare', 'epic'];
 // The cards. left: € x M it can save in all (garage, dealer), free minutes (service), or how many times it works (truck,
 // borrow, contract); pct: how much it takes off, or adds. Each is used by itself, at the next bill or rally it is for.
 export const CARDS = {
   common: [
-    { kind: 'cash', amount: 500 },
-    { kind: 'garage', pct: 25, left: 500 },
-    { kind: 'service', left: 15 },
-    { kind: 'truck', left: 1 },
-    { kind: 'dealer', pct: 5, left: 750 },
-    { kind: 'contract', pct: 25, left: 1 },
+    { kind: 'cash', amount: 1000 },
+    { kind: 'garage', pct: 25, left: 800 },
+    { kind: 'service', left: 30 },
+    { kind: 'truck', left: 2 },
+    { kind: 'dealer', pct: 5, left: 1500 },
+    { kind: 'contract', pct: 25, left: 2 },
   ],
   rare: [
-    { kind: 'cash', amount: 1200 },
-    { kind: 'garage', pct: 50, left: 1200 },
-    { kind: 'service', left: 30 },
-    { kind: 'borrow', left: 1 },
-    { kind: 'dealer', pct: 10, left: 2000 },
-    { kind: 'contract', pct: 50, left: 1 },
+    { kind: 'cash', amount: 2500 },
+    { kind: 'garage', pct: 50, left: 2000 },
+    { kind: 'service', left: 60 },
+    { kind: 'borrow', left: 2 },
+    { kind: 'dealer', pct: 10, left: 4000 },
+    { kind: 'contract', pct: 50, left: 2 },
   ],
   epic: [
-    { kind: 'cash', amount: 3500 },
-    { kind: 'garage', pct: 100, left: 2500 },
-    { kind: 'dealer', pct: 20, left: 4000 },
-    { kind: 'contract', pct: 50, left: 3 },
+    { kind: 'cash', amount: 7000 },
+    { kind: 'garage', pct: 100, left: 4000 },
+    { kind: 'dealer', pct: 20, left: 8000 },
+    { kind: 'contract', pct: 100, left: 3 },
   ],
 };
-// A pack's car: the driver's tier, the one below it or, with luck, the one above (weights); used and tired, some of them
-// wrecks, a few ex-works. Cars cost more for their tier's M the higher it is, so the higher tiers get the one below more
+// A pack's car: any car of the game (the user, 17 Dec 2026: "Cars from packs should either be used or new. Historic or
+// modern. Random"): its tier by the driver's own (weights, Rookie to World: mostly near it, a World car in a Rookie's pack
+// 1 in 500), modern or historic evenly, then new or used: worn, a wreck, in good shape or ex-works.
 export const PACK_CARS = {
-  tier: { rookie: { own: 96, above: 4 }, club: { own: 45, below: 52, above: 3 }, national: { own: 45, below: 52, above: 3 },
-    continental: { own: 34, below: 64, above: 2 }, world: { own: 26, below: 74 } },
-  state: { wreck: 40, worn: 42, good: 13, works: 5 },
-  rounds: [8, 24],
+  tier: {
+    rookie: [75, 20, 4, 0.8, 0.2],
+    club: [30, 46, 19, 4, 1],
+    national: [10, 27, 43, 16, 4],
+    continental: [5, 12, 27, 38, 18],
+    world: [2, 5, 13, 30, 50],
+  },
+  state: { new: 35, works: 4, good: 11, worn: 25, wreck: 25 },
+  rounds: [4, 24],                                    // (a used one's rallies)
 };
 
 // ------------------------------------------------------------------ the sponsor

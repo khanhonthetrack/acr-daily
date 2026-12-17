@@ -4,12 +4,13 @@
 // PACKS, CARDS and PACK_CARS; the odds are shown on the pack. What a card does, and how it is used up: src/careerperks.js.
 //
 // The cards are drawn here, on the server, as the pack is paid for (one batch: the money, the pack, its cards and its car,
-// or nothing), from real randomness: nothing a driver does or reads tells what is next. A few packs a week
-// (PACK_WEEK), and only with a car of one's own for the championship: the start money is for a car first.
+// or nothing), from real randomness: nothing a driver does or reads tells what is next. No limit on them, and no car needed
+// first (the user, 17 Dec 2026: "One may not have enough money to buy a car").
 
-import { CARDS, carFitsChamp, carTier, carsOfTier, GRADES, guidePrice, PACK_CARS, PACK_WEEK, PACKS, AUCTION, repairQuote, seasonAt, tierIndex,
+import { CARDS, carFitsChamp, carsOfChamp, carTier, GRADES, guidePrice, PACK_CARS, PACKS, AUCTION, repairQuote, seasonAt, tierIndex,
   tierOf, TIERS, weekIndex } from './careerdata.js';
 import { carName, epochOf, eur, newsStmt, tierOfChamp } from './careerhooks.js';
+import { loanBackStmts } from './careerauction.js';
 
 /** A number in [0, 1) nobody can foresee. */
 export function chance() {
@@ -28,13 +29,14 @@ const between = (rand, lo, hi) => Math.round(lo + (hi - lo) * rand());
 
 /** A pack's car for a driver of a tier: {kind: 'car', grade, car, state, condition, rounds, km, origin, batchBack}. */
 export function drawCar(tierId, rand = chance) {
-  const step = { own: 0, below: -1, above: 1 }[pickOf(PACK_CARS.tier[tierId], rand)];
-  const tier = TIERS[tierIndex(tierId) + step].id;
-  const pool = [...new Set(carsOfTier(tier).map((x) => x.id))];
-  const car = pool[Math.floor(rand() * pool.length)], state = pickOf(PACK_CARS.state, rand);
+  const ti = +pickOf(PACK_CARS.tier[tierId], rand);
+  const pool = carsOfChamp(`${TIERS[ti].id}-${rand() < 0.5 ? 'm' : 'h'}`).map((x) => x.id);   // (its championship's cars, or its historic class's)
+  const car = pool[Math.floor(rand() * pool.length)], state = pickOf(PACK_CARS.state, rand), up = ti - tierIndex(tierId);
+  const grade = up > 0 || state === 'works' || (state === 'new' && !up) ? 'epic' : state === 'wreck' || up < -1 ? 'common' : 'rare';
+  if (state === 'new') return { kind: 'car', grade, car, state, condition: {}, rounds: 0, km: 0, origin: 'dealer', batchBack: 0 };
   const life = { wreck: [3, 40], worn: [45, 85], good: [85, 99], works: [92, 100] }[state];
   const condition = Object.fromEntries(['Engine', 'GearBox', 'Radiator'].map((p) => [p, between(rand, ...life)]).filter(([, v]) => v < 100));
-  return { kind: 'car', grade: step > 0 || state === 'works' ? 'epic' : state === 'wreck' ? 'common' : 'rare', car, state, condition,
+  return { kind: 'car', grade, car, state, condition,
     rounds: between(rand, ...PACK_CARS.rounds), km: between(rand, 400, 4200), origin: state === 'works' ? 'works' : 'house', batchBack: 1 + Math.floor(rand() * 3) };
 }
 /** A card of a grade, at a tier's prices: {kind, grade, pct, left, amount}. */
@@ -60,17 +62,15 @@ function cardOut(c) {
   return { ...c, name: carName(c.car), tier: carTier(c.car), guide, house: hundred(guide * AUCTION.houseShare), bill: repairQuote(c.condition, null, carTier(c.car)).total };
 }
 
-/** POST /api/career/pack {pack}: a pack paid for and opened. cars: the driver's. -> {ok, id} or {error, status}. */
-export async function buyPack(env, d, cars, b, now, driving, rand = chance) {
+/** POST /api/career/pack {pack}: a pack paid for and opened. driving: in a rally now. -> {ok, id} or {error, status}. */
+export async function buyPack(env, d, b, now, driving, rand = chance) {
   const sid = d.steam_id, p = PACKS.find((x) => x.key === String(b.pack || ''));
   if (!p) return { error: 'no such pack', status: 404 };
-  if (!ownsRaceCar(cars, d.champ)) return { error: 'buy a car for your championship first: the store is for after it', status: 409 };
   const tier = tierOfChamp(d.champ), price = p.price * tierOf(tier).m, season = seasonAt(now, epochOf(env)).index, week = weekIndex(now, epochOf(env));
   const [{ results: [w] }, { results: [m] }] = await env.DB.batch([
     env.DB.prepare('SELECT COUNT(*) AS n FROM career_packs WHERE steam_id = ? AND week = ?').bind(sid, week),
     env.DB.prepare(`SELECT (SELECT COALESCE(SUM(amount), 0) FROM career_ledger WHERE steam_id = ?1)
       - (SELECT COALESCE(SUM(top), 0) FROM career_auctions WHERE top_sid = ?1 AND state = 'open') AS free`).bind(sid)]);
-  if (w.n >= PACK_WEEK) return { error: `${PACK_WEEK} packs a week: the next ones on Tuesday`, status: 409 };
   if (m.free < price) return { error: `not enough money: the pack is ${eur(price)}, you have ${eur(Math.max(0, m.free))}`, status: 402 };
   const cards = drawPack(p.key, tier, rand);
   const ref = `pack:${week}:${w.n + 1}`, note = `${p.name} pack`;
@@ -90,10 +90,12 @@ export async function buyPack(env, d, cars, b, now, driving, rand = chance) {
       .bind(sid, c.kind, c.grade, c.pct || 100, c.kind === 'service' ? c.left * 60 : c.left, now));
   }
   if (car) {
+    // (one that races in their championship: the sponsor's loan car goes back, as when they buy one)
+    const races = !driving && carFitsChamp(car.car, d.champ);
+    if (races) stmts.push(...loanBackStmts(env, sid, now));
     stmts.push(env.DB.prepare(`INSERT INTO career_cars (steam_id, car, source, paid, condition, km, rounds, bought, batch, origin) VALUES (?, ?, 'pack', 0, ?, ?, ?, ?, ?, ?)`)
       .bind(sid, car.car, JSON.stringify(car.condition), car.km, car.rounds, now, season - car.batchBack, car.origin));
-    // (the active car, if they have none now and it races in their championship: theirs is up for auction)
-    if (!driving && carFitsChamp(car.car, d.champ)) {
+    if (races) {                                         // (the active car, if they have none now)
       stmts.push(env.DB.prepare('UPDATE career_drivers SET car_id = last_insert_rowid(), updated = ? WHERE steam_id = ? AND car_id IS NULL').bind(now, sid));
     }
   }
@@ -108,10 +110,8 @@ export async function buyPack(env, d, cars, b, now, driving, rand = chance) {
 }
 const ledger = (env, sid, season, kind, amount, ref, note, now) => env.DB.prepare(`INSERT INTO career_ledger (steam_id, season, kind, amount, ref, note, created)
   VALUES (?, ?, ?, ?, ?, ?, ?)`).bind(sid, season, kind, amount, ref, note, now);
-/** A car of one's own for the championship (one up for auction too), not the sponsor's loan car. */
-export const ownsRaceCar = (cars, champ) => cars.some((c) => c.source !== 'loan' && c.source !== 'rent' && carFitsChamp(c.car, champ));
 
-const STATE_WORDS = { wreck: 'a wreck', worn: 'worn', good: 'in good shape', works: 'ex-works' };
+const STATE_WORDS = { new: 'new', wreck: 'a wreck', worn: 'worn', good: 'in good shape', works: 'ex-works' };
 /** A card in a few words (the news). */
 export function cardWords(c) {
   if (c.kind === 'cash') return `${eur(c.amount)} in cash`;
@@ -119,25 +119,22 @@ export function cardWords(c) {
   if (c.kind === 'garage') return `${c.pct} % off garage repairs (up to ${eur(c.left)})`;
   if (c.kind === 'dealer') return `${c.pct} % off a new car (up to ${eur(c.left)})`;
   if (c.kind === 'service') return `${c.left} free Service Park minutes`;
-  if (c.kind === 'truck') return 'a free recovery truck';
-  if (c.kind === 'borrow') return 'a historic car borrowed for nothing, once';
+  if (c.kind === 'truck') return c.left === 1 ? 'a free recovery truck' : `${c.left} free recovery trucks`;
+  if (c.kind === 'borrow') return `a historic car borrowed for nothing, ${c.left === 1 ? 'once' : `${c.left} times`}`;
   return `the sponsor's pay +${c.pct} % for ${c.left === 1 ? 'a rally' : `${c.left} rallies`}`;
 }
 
 /** The packs' rules as everyone sees them: each pack's price in Rookie, its cards and the odds. */
-export const packsOut = () => ({ week: PACK_WEEK, grades: GRADES, packs: PACKS, cards: CARDS, cars: PACK_CARS });
+export const packsOut = () => ({ grades: GRADES, packs: PACKS, cards: CARDS, cars: PACK_CARS });
 
-/** A driver's last packs (a week's at most): the statement. */
-export const lastPacksStmt = (env, sid) => env.DB.prepare('SELECT id, pack, week, price, cards, opened FROM career_packs WHERE steam_id = ? ORDER BY id DESC LIMIT ?').bind(sid, PACK_WEEK);
-/** The store as a driver sees it: {packs: [{key, name, price}], left (this week), resets, open (a car of their own), perks
- *  (the cards in hand), last (the pack opened last, its cards)}. results: their last packs (lastPacksStmt). */
-export function storeOut(env, d, cars, perks, results, now) {
-  const tier = tierOfChamp(d.champ), m = tierOf(tier).m, week = weekIndex(now, epochOf(env));
-  const last = results[0];
+/** A driver's last pack: the statement. */
+export const lastPackStmt = (env, sid) => env.DB.prepare('SELECT id, pack, price, cards, opened FROM career_packs WHERE steam_id = ? ORDER BY id DESC LIMIT 1').bind(sid);
+/** The store as a driver sees it: {packs: [{key, name, price}], tier, perks (the cards in hand), last (the pack opened last,
+ *  its cards)}. last: its row (lastPackStmt) or undefined. */
+export function storeOut(d, perks, last) {
+  const tier = tierOfChamp(d.champ), m = tierOf(tier).m;
   return {
     packs: PACKS.map((p) => ({ key: p.key, name: p.name, price: p.price * m })), tier,
-    left: Math.max(0, PACK_WEEK - results.filter((r) => r.week === week).length), resets: epochOf(env) + (week + 1) * 7 * 86400000,
-    open: ownsRaceCar(cars, d.champ),
     perks: perks.map((p) => ({ id: p.id, kind: p.kind, grade: p.grade, pct: p.pct, left: p.kind === 'service' ? Math.floor(p.left / 60) : p.left,
       full: p.kind === 'service' ? p.full / 60 : p.full })).filter((p) => p.left > 0),
     last: last ? { id: last.id, pack: last.pack, price: last.price, at: last.opened, cards: JSON.parse(last.cards).map(cardOut) } : null,

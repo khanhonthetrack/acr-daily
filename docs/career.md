@@ -225,7 +225,7 @@ below).
 | The season | Top five of a championship: €15,000 / 9,000 / 6,000 / 4,000 / 2,500 × M. Promoted: €10,000 × the new tier's M. |
 | Licences | Each licence test's medal once, whenever it was won (those from before are paid as the career starts): bronze €150, silver €300, gold €550 in all (a better medal later pays the difference: silver +150, gold +250); €4,000 a licence (a medal on all its tests), €3,000 the gold licence. × the licence's own step, whoever wins them (`ECON.licenceM`: Rookie 1, Club 1.5, National 2, Continental 2.5, World 3). A licence in bronze: €6,250 to 18,750; in gold: €15,250 to 45,750; all five €62,500 and €152,500 (`licenceMoney`). |
 | Side events | Below. |
-| A better contract | A card from a pack: the sponsor's finish, target and rival money +25 or +50 %. |
+| A better contract | A card from a pack: the sponsor's finish, target and rival money +25, +50 or +100 %. |
 | Cars | A sale at the auction house (less the house's 5 %), or the house's 60 % at once. |
 
 ### What goes out: repairs, and cars
@@ -272,35 +272,46 @@ World licence in gold paid a Rookie €244,000.
 
 ### The store
 
-For fun. Three packs, opened at once, for career euros (never real money, never ACR Daily's credits), the odds shown on
-each; **three packs a week** (Tuesday to Tuesday), and only with **a car of one's own for the championship** (so the start
-money is not spent on packs for a loan car after). Prices and amounts × M.
+A gamble, for fun. Three packs, opened at once, for career euros (never real money, never ACR Daily's credits), the odds
+shown on each. **No limit and no car needed first** (the user, 17 Dec 2026: "Why limit? One may not have enough money to buy a
+car. Or lets put much more money on packs, make them much more expensive"). Prices and amounts × M.
 
 | Pack | Price | Cards | A car in it | The other cards: common / rare / epic |
 |---|---|---|---|---|
-| Bronze | €2,000 | 2 | 6 % | 80 / 18 / 2 % |
-| Silver | €5,000 | 3 | 25 % | 54 / 40 / 6 %, one rare or better |
-| Gold | €12,000 | 4 | always | 25 / 53 / 22 % |
+| Bronze | €5,000 | 2 | 15 % | 80 / 18 / 2 % |
+| Silver | €12,000 | 3 | 50 % | 54 / 40 / 6 %, one rare or better |
+| Gold | €25,000 | 5 | always | 30 / 52 / 18 % |
 
 | Card | Common | Rare | Epic |
 |---|---|---|---|
-| Cash | €500 | €1,200 | €3,500 |
-| Garage repairs | 25 % off, up to €500 saved | 50 %, €1,200 | 100 %, €2,500 |
-| New cars at the showroom | 5 % off, up to €750 saved | 10 %, €2,000 | 20 %, €4,000 |
-| The sponsor's pay | +25 %, one rally | +50 %, one | +50 %, three |
-| Service Park | 15 free minutes | 30 | |
-| Recovery truck | one free | | |
-| Historic car borrowed | | one event free | |
+| Cash | €1,000 | €2,500 | €7,000 |
+| Garage repairs | 25 % off, up to €800 saved | 50 %, €2,000 | 100 %, €4,000 |
+| New cars at the showroom | 5 % off, up to €1,500 saved | 10 %, €4,000 | 20 %, €8,000 |
+| The sponsor's pay | +25 %, two rallies | +50 %, two | +100 %, three |
+| Service Park | 30 free minutes | 60 | |
+| Recovery truck | two free | | |
+| Historic car borrowed | | two events free | |
 
-- **The car** is used (8 to 24 rallies) and of the driver's tier, the one below or, 2 to 4 in 100, the one above
-  (`PACK_CARS`); 40 % are wrecks (every part 3 to 40 %), 42 % worn, 13 % good, 5 % ex-works. It goes to the garage
-  (`source` = `pack`): raced if it is of the championship's class, mended, auctioned or sold to the house.
+- **The car** is any of the game's (the user, 17 Dec 2026: "Cars from packs should either be used or new. Historic or modern.
+  Random"; `PACK_CARS`): modern or historic evenly; new 35 %, used 40 % (worn, in good shape, 4 % ex-works; 4 to 24 rallies),
+  a wreck 25 % (every part 3 to 40 %). Its tier, by the driver's:
+
+  | Driver | Rookie car | Club | National | Continental | World |
+  |---|---|---|---|---|---|
+  | Rookie | 75 % | 20 % | 4 % | 0.8 % | 0.2 % |
+  | Club | 30 % | 46 % | 19 % | 4 % | 1 % |
+  | National | 10 % | 27 % | 43 % | 16 % | 4 % |
+  | Continental | 5 % | 12 % | 27 % | 38 % | 18 % |
+  | World | 2 % | 5 % | 13 % | 30 % | 50 % |
+
+  It goes to the garage (`source` = `pack`): raced if it is of the championship's class (at once by a driver without a car,
+  the sponsor's loan car given back), kept, mended, auctioned or sold to the house.
 - **A card works by itself**, at the next bill or rally it is for, and one that saves money lasts until it has saved all it
   can. A contract card is for the rallies started after it, and only a finish uses it.
-- **Less than it costs on average**: about 75 to 90 % of the price with every card used to the full and the car sold to the
+- **Less than it costs on average**: about 75 to 86 % of the price with every card used to the full and the car sold to the
   house at once; about the price with the car sold at the auction house. `careerpacks.test.mjs` keeps it under 95 %.
 - Drawn on the server from `crypto.getRandomValues`, in one batch with the money: paid and opened, or neither.
-- `POST /api/career/pack {pack}`; `GET /api/career` has `store` (the prices, how many are left this week, the cards in
+- `POST /api/career/pack {pack}`; `GET /api/career` has `store` (the prices, the cards in
   hand, the last pack's cards) and `rules.store` (the odds). The app: STORE, from GARAGE, the cards face down until turned;
   the cards in hand are on NEXT RALLY too. The website's `/career` shows the packs and their odds.
 

@@ -221,7 +221,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   const GN = { common: t('Common'), rare: t('Rare'), epic: t('Epic') };
   const cardText = (c) => ({ cash: () => t('{0} in cash', eur(c.amount)), garage: () => t('{0} % off garage repairs, until it has saved {1}', c.pct, eur(c.left)),
     dealer: () => t('{0} % off new cars, until it has saved {1}', c.pct, eur(c.left)), service: () => t('{0} free minutes at the Service Park', c.left),
-    truck: () => t('a free recovery truck'), borrow: () => t('a historic car borrowed for nothing, once'),
+    truck: () => t('{0} free recovery trucks', c.left), borrow: () => t('a historic car borrowed for nothing, {0} times', c.left),
     contract: () => (c.left === 1 ? t('the sponsor pays {0} % more for your next rally', c.pct) : t('the sponsor pays {0} % more for your next {1} rallies', c.pct, c.left)) })[c.kind]();
   const packs = R.store.packs.map((p) => `<div class="pk" style="--c:${PC[p.key]}"><div class="hd"><span>${esc(t(p.name))}</span><small>${esc(t('{0} cards', p.cards))}</small></div>
     <div class="bd"><div><span>${esc(t('Price in Rookie'))}</span><b>${eur(p.price)}</b></div><div><span>${esc(t('A car in it'))}</span><b>${p.car >= 1 ? esc(t('always')) : pct(p.car)}</b></div>
@@ -289,9 +289,9 @@ export function careerPage(env, now = Date.now(), on = true) {
     <div class="box"><h4>${esc(t('Up for auction now'))}</h4><div id="lots" class="lots"><div class="note">${esc(t('Loading…'))}</div></div><div id="lotsmore" class="note"></div></div></section>
 
   <section class="sec"><h2>${esc(t('The store'))}</h2>
-    <p class="lead">${esc(t('Packs, for fun: a used car that may be a wreck, money off your bills, a better contract. Bought with your career\'s euros (never real money), {0} a week at most, once you have a car for your championship. On average a pack gives back less than it costs. The prices grow with the tier, and so does what is in them.', R.store.week))}</p>
+    <p class="lead">${esc(t('Packs, a gamble for fun: any car of the game, new or used, modern or historic, or a wreck; money off your bills; a better contract. Bought with your career\'s euros, never real money. On average a pack gives back less than it costs. The prices grow with the tier, and so does what is in them.'))}</p>
     <div class="packs">${packs}</div><div class="packs" style="margin-top:8px">${inPacks}</div>
-    <p class="note">${esc(t('The amounts are Rookie\'s. A pack\'s car is of your tier, the one below or, rarely, the one above; {0} in 100 are wrecks, {1} ex-works. A card works by itself, at the next bill or rally it is for.', R.store.cars.state.wreck, R.store.cars.state.works))}</p></section>
+    <p class="note">${esc(t('The amounts are Rookie\'s. The car is modern or historic evenly; new {0} %, used {1} %, a wreck {2} %. For a Rookie its tier is {3}; a higher tier\'s driver gets higher ones more. A card works by itself, at the next bill or rally it is for.', R.store.cars.state.new, R.store.cars.state.works + R.store.cars.state.good + R.store.cars.state.worn, R.store.cars.state.wreck, R.tiers.map((x, i) => `${tierName[x.id]} ${R.store.cars.tier.rookie[i]} %`).join(', ')))}</p></section>
 
   <section class="sec"><h2>${esc(t('The money'))}</h2>
     <p class="lead">${esc(t('Repairs are your one bill: every minute at the Service Park (an hour at most), the garage between rallies, part by part, and the truck after a retirement. What you don\'t mend starts the next rally as it is. Rookie pays half price, and a little more each tier. What you keep buys your next car.'))}</p>

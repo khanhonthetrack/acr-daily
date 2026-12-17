@@ -46,7 +46,7 @@ test('the page: the ladder, the season\'s five rallies, the route, the garage, t
   assert.match(html, /outlook\.live\.com\/calendar\/0\/addfromweb/);
   assert.match(body, /The auction house/);
   assert.match(body, /The store/);
-  for (const x of ['Bronze', 'Silver', 'Gold', '€12,000', 'always', 'a free recovery truck']) assert.ok(body.includes(x), x);
+  for (const x of ['Bronze', 'Silver', 'Gold', '€25,000', 'always', '2 free recovery trucks', 'Rookie 75 %, Club 20 %, National 4 %, Continental 0.8 %, World 0.2 %']) assert.ok(body.includes(x), x);
   assert.match(body, /those won before your career too/);
   assert.match(body, /a run of 40/, 'the dealer\'s runs');
   assert.doesNotMatch(body, /credits/i, 'euros, never credits');

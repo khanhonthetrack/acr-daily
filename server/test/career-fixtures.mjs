@@ -77,9 +77,9 @@ for (let k = 0; k < 2; k++) await careerTick(env, after);   // (the off week's s
 const mid = await call('c', D[0], '/api/career', null, after);
 save('settled', mid);
 // (the store: a gold pack opened, the same one each time; its cards in hand)
-f.db.prepare("INSERT INTO career_ledger (steam_id, season, kind, amount, created) VALUES (?, 0, 'adjust', 30000, 0)").run(D[0]);
+f.db.prepare("INSERT INTO career_ledger (steam_id, season, kind, amount, created) VALUES (?, 0, 'adjust', 60000, 0)").run(D[0]);
 const me = f.db.prepare('SELECT * FROM career_drivers WHERE steam_id = ?').get(D[0]);
-const pack = await buyPack(env, me, mid.cars, { pack: 'gold' }, after, false, seeded('fixture 1'));
+const pack = await buyPack(env, me, { pack: 'gold' }, after, false, seeded(process.env.PACK_SEED || 'fixture 1'));
 if (!pack.ok) throw new Error(pack.error);
 const q1 = f.count.queries;
 save('store', await call('c', D[0], '/api/career', null, after));
