@@ -32,7 +32,7 @@ export const BY_ID = ['live', 'attempts', 'league_members', 'league_bans', 'leag
   'live_chat', 'league_nominations', 'league_budget', 'team_lineups', 'team_cup_roster', 'copilot_tries', 'casual_members', 'replay_keys',
   'replay_runs', 'replay_files', 'replay_requests', 'setups', 'setup_votes', 'hc_runs', 'twitch_links', 'stage_votes', 'lc_runs',
   'career_drivers', 'career_ledger', 'career_cars', 'career_bids', 'career_contracts', 'career_results', 'career_seasons', 'career_news',
-  'calendar_feeds', 'wrs_awards', 'emails', 'sessions', 'wagers'];
+  'calendar_feeds', 'wrs_awards', 'emails', 'sessions', 'wagers', 'party_seats'];
 /** Handled on their own below (runs: a day's first run counts; credits never move to an account that has some). */
 export const APART = ['players', 'runs', 'credits', 'credit_ledger', 'logins', 'qr_logins'];
 /** The other columns that hold a driver's id. */
@@ -44,7 +44,7 @@ export const COLUMNS = [['reports', 'who'], ['leagues', 'owner'], ['league_bans'
   ['team_h2h', 'answered_by'], ['team_lineups', 'by'], ['team_cups', 'owner'], ['team_cup_entries', 'by'], ['copilot_lobbies', 'host'],
   ['copilot_lobbies', 'guest'], ['copilot_runs', 'driver'], ['copilot_runs', 'codriver'], ['casual_lobbies', 'host'],
   ['casual_signals', 'from_id'], ['casual_signals', 'to_id'], ['replay_requests', 'by'], ['career_auctions', 'seller'],
-  ['career_auctions', 'top_sid']];
+  ['career_auctions', 'top_sid'], ['parties', 'host']];
 
 /** The email account `from` becomes the Steam account `to` (prof: {name, avatar} as Steam has them). A Steam account new
  *  here: it is the email account, whole. One that is here already: it gets what it has no row of its own for; not the

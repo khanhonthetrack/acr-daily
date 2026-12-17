@@ -145,6 +145,8 @@ import { qrApi, qrPage, readCode } from './qrlogin.js';
 import { emailApi, emailLinkPage, linkOf, privacyPage, signInPage } from './emaillogin.js';
 import { isEmailId, linkSteam } from './accounts.js';
 import { mailOn } from './mail.js';
+import { actingFor, cleanCode, partyApi, partyTick, seatGate } from './party.js';
+import { partyPage } from './partypage.js';
 import { careerApi, careerTick } from './career.js';
 import { licencesPage } from './licencespage.js';
 import { careerPage, careerSoonPage } from './careerpage.js';
@@ -743,7 +745,7 @@ async function postLive(req, env) {
       .bind(player.steam_id, c.date, c.slot, startedMs(b.startedAt, Date.now())).run();
     if (ins.meta.changes) await dropCached(env, [boardKey(c.date, c.slot)]);   // a start that never ends is a DNF on it
   }
-  if (b.country) await setCountry(env, player.steam_id, b.country);
+  if (b.country && !player.seat) await setCountry(env, player.steam_id, b.country);   // (a seat: the game's profile is the host's)
   // only the run that counts is on the stage for the others (the map, the stream overlay, WATCH): a run after the
   // first start (practice: the daily driven again, after a finish or a DNF) is not shown (the user, 29 Nov 2026: "I
   // only want to see people on stage who are doing a VALID daily")
@@ -860,6 +862,8 @@ const bearerToken = (req) => ((req.headers.get('Authorization') || '').match(/^B
 
 /** The signed-in player: the app's Bearer token, or the website's session cookie (src/leaguepages.js pages). */
 async function playerFrom(req, env) {
+  const seat = actingFor(req);                         // (a hotseat party's: the host's app, for this driver: src/party.js)
+  if (seat) return seat;
   const token = bearerToken(req) || cookieToken(req);
   if (!token) return null;
   return env.DB.prepare(
@@ -1061,7 +1065,7 @@ async function submitRun(req, env) {
       status === 'finished' ? JSON.stringify(cleanJumps(sub.jumps, v.clockMs, routeInfo(ch.route).length)) : null)
     .run();
   const id = res.meta.last_row_id;
-  await setCountry(env, player.steam_id, sub.country);
+  if (!player.seat) await setCountry(env, player.steam_id, sub.country);
   await dropDaily(env, date, slot);     // a first run goes on the board; any run changes its run count
   const mine = (await countedRuns(env, date, slot)).counted.get(player.steam_id);
   const counted = !!(mine && mine.run && mine.run.id === id);
@@ -1765,6 +1769,11 @@ async function route(req, env, ctx, L) {
     if (req.method === 'OPTIONS') {
       return new Response(null, { headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Access-Control-Allow-Methods': 'GET, POST' } });
     }
+    // a hotseat party's host driving for someone who joined it (X-ACR-Seat): that driver's request from here on, or refused
+    if (req.headers.has('X-ACR-Seat')) {
+      const no = await seatGate(req, env, path, await playerFrom(req, env), Date.now());
+      if (no) return err(no.error, no.status);
+    }
     // the public API (src/publicapi.js): the site's own endpoints asked as an anonymous visitor (a request of its own: no
     // cookie, no token), reshaped and kept at the edge
     if (path === '/api/v1' || path.startsWith('/api/v1/')) {
@@ -2133,6 +2142,17 @@ async function route(req, env, ctx, L) {
       const res = await copilotApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
       if (res) return res;
     }
+    if (path === '/api/party' || path.startsWith('/api/party/')) {   // PARTY: hotseat (src/party.js)
+      const res = await partyApi(req, env, path, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
+      if (res) return res;
+    }
+    lm = path.match(/^\/p\/([A-Za-z0-9-]{8,9})$/);
+    if (lm && req.method === 'GET') {
+      const code = cleanCode(lm[1]), there = code && await env.DB.prepare('SELECT 1 AS x FROM parties WHERE code = ?').bind(code).first();
+      const res = html(inLang(L, () => partyPage(env, there ? code : null)), there ? 200 : 404);
+      res.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return res;
+    }
     if (path === '/api/casual' || path.startsWith('/api/casual/') || path.startsWith('/api/n/')) {   // CASUAL: lobbies of up to 4 (src/casual.js)
       const res = await casualApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
       if (res) return res;
@@ -2452,6 +2472,7 @@ export default {
       ctx.waitUntil(hardcoreTick(env, t, ttDeps(env)).catch((e) => console.error('hardcore', e)));
       // CASUAL: stale lobbies closed (src/casual.js)
       ctx.waitUntil(casualTick(env, t).catch((e) => console.error('casual', e)));
+      ctx.waitUntil(partyTick(env, t).catch((e) => console.error('party', e)));   // (hotseat parties past their time: src/party.js)
       // achievements: the drivers who did something since their last check (src/achievements.js)
       ctx.waitUntil(achievementsTick(env, t).catch((e) => console.error('achievements', e)));
       // events with real-world weather: looked up a few hours before they open (src/realweather.js)
