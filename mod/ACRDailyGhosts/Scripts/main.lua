@@ -2509,6 +2509,8 @@ function W.free_tick(pc, me, t)
     cam:K2_SetActorLocationAndRotation({X = loc[1], Y = loc[2], Z = loc[3]}, rot, false, {}, false)
     pcall(function() cam.CameraComponent:SetFieldOfView(fov + 0.0) end)
     W.loc = {X = loc[1], Y = loc[2], Z = loc[3]}
+    W.free_was = W.free_cam
+    W.free_cam = {X = loc[1], Y = loc[2], Z = loc[3], P = rot.Pitch, Yw = rot.Yaw, R = 0.0, fov = fov}
     W.shot, W.last, W.aim, W.fov, W.heli, W.miss_t = nil, nil, nil, nil, nil, nil
     _G.ACRDAILY_SHOT = "free"
     if c then pcall(sound_tick, c, watching.id, t, dt) else pcall(sound_off) end
@@ -2520,6 +2522,7 @@ end
 function W.free_off(pc, me)
     if W.free and W.free.on then
         W.free.stop(pc, me)
+        W.free_cam, W.free_was = nil, nil
         W.heli, W.aim, W.yaw = nil, nil, nil
     end
 end
@@ -2994,13 +2997,20 @@ local function tick()
     -- nor one out of sight, as the app says)
     if cam and names_by_game then
         local list = {}
+        -- (the free camera: the names placed with where it is put for this frame. `cam` is the last frame's: turned or
+        -- flown, every name trailed its car. Not while the view still glides over to it: `cam` is elsewhere then)
+        local free = W.free and W.free.on and W.free_cam
+        local was = free and W.free_was
+        if was and (cam.X - was.X) ^ 2 + (cam.Y - was.Y) ^ 2 + (cam.Z - was.Z) ^ 2 < 50 ^ 2 then cam = free end
         for id, c in pairs(cars) do
             local n = ghost_names[id]
             -- (WATCH: not over the car followed: the camera is on it, so its name sat in the middle of the screen, and
             -- the broadcast's driver bar says it; the user, 28 Nov 2026)
             local followed = W.on and watching and watching.id == id and not (W.free and W.free.on)
             if n and n.shown and c.shown and not c.near and not followed then
-                list[#list + 1] = {x = c.shown[1], y = c.shown[2], z = c.shown[3] + NAME_UP, text = n.text,
+                local x, y, z = c.shown[1], c.shown[2], c.shown[3] + NAME_UP
+                if free then x, y, z = W.free.over(cam, c.shown) end
+                list[#list + 1] = {x = x, y = y, z = z, text = n.text,
                                    colour = n.colour, flag = ghost_names["\0flag:" .. id]}
             end
         end

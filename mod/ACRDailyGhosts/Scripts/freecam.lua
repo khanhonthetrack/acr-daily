@@ -18,9 +18,31 @@ local function key(n)
     if not k then k = {KeyName = FName(n)} names[n] = k end
     return k
 end
+-- Really held on the keyboard? The game only knows what its own view was told: a key let go while the keyboard was on
+-- one of the pages' buttons (clicked, or put there by them) never came up for it, and the camera flew on for ever (the
+-- user, 17 Dec 2026: "it will get stuck going up"). So Windows is asked too (acrnative.dll "key": 1 / 0, 0 with another
+-- window in front; nil from an older DLL: the game's word alone)
+local VK = {W = 0x57, A = 0x41, S = 0x53, D = 0x44, E = 0x45, Q = 0x51, C = 0x43, SpaceBar = 0x20, LeftShift = 0xA0,
+            LeftControl = 0xA2, RightMouseButton = 0x02}
+local N = nil
+local function native()
+    if N == nil then
+        N = rawget(_G, "ACRDAILY_NATIVE") or false       -- (stopsave.lua's, loaded before)
+        if not N then
+            local dir = (debug.getinfo(1, "S").source or ""):match("^@(.*[\\/])")
+            local ok, f = pcall(function() return dir and package.loadlib(dir .. "acrnative.dll", "acr_native") end)
+            N = ok and f or false
+        end
+    end
+    return N
+end
+local function let_go(n)
+    local f = VK[n] and native()
+    return f and f("key", VK[n]) == 0 or false
+end
 local function down(pc, n)
     local ok, v = pcall(function() return pc:IsInputKeyDown(key(n)) end)
-    return ok and v == true
+    return ok and v == true and not let_go(n)
 end
 local function pressed(pc, n)
     local ok, v = pcall(function() return pc:WasInputKeyJustPressed(key(n)) end)
@@ -179,9 +201,22 @@ function M.tick(pc, me, t, dt, h)
     return {S.x, S.y, S.z}, {Pitch = S.pitch, Yaw = S.yaw, Roll = 0.0}, S.fov
 end
 
+-- Where a car's name goes, seen by this camera: over the car on the screen, whichever way it looks. A point over its
+-- roof in the world is beside or under the car on the screen once the camera looks down on it (the user, 17 Dec 2026: "the
+-- username will no longer stay above the car"): so from the car's middle up the screen, past as much of the car as is seen
+-- that way (its height from the side, its length from above). Level: 170 cm over its root, as every other camera's.
+-- cam {P, Yw (degrees)}, p {x, y, z (its root)} -> x, y, z
+function M.over(cam, p)
+    local P, Yw = math.rad(cam.P), math.rad(cam.Yw)
+    local s, c = math.sin(P), math.cos(P)
+    local r = 200 * math.abs(s) + 72 * math.abs(c) + 28
+    return p[1] - s * math.cos(Yw) * r, p[2] - s * math.sin(Yw) * r, p[3] + 70 + c * r
+end
+
 function M.speed() return S and S.speed or SPEED.start end
 -- (for the tests)
 M._state = function() return S end
+M._native = function(f) N = f end
 M._forget = function() S = nil M.on = false end
 
 return M

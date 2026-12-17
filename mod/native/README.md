@@ -13,6 +13,7 @@ error. It has its own copy of Lua's code, the same version as UE4SS's (5.4.7), a
 | `call`, fn, a1..a4 | `fn(a1, a2, a3, a4)` (x64: rcx, rdx, r8, r9) on the calling thread (the game thread, from a frame loop) |
 | `alloc`, size / `free`, p | memory of its own, zeroed |
 | `same`, a, b, n | the n bytes at a and b equal |
+| `key`, vk | 1 while that key (a Windows virtual key) is held and the game is in front, else 0 |
 | `watch`, addr, len, rw / `hits` / `hit`, i, frame | testing: a hardware breakpoint on the game thread, each new call stack kept |
 
 Addresses are plain Lua integers (`object:GetAddress()`).
@@ -25,6 +26,9 @@ lua-5.4.7.tar.gz from lua.org and checks its hash). The DLL is committed beside 
 
 `stopsave.lua`: the game's NEXT STAGE save made on the results screen, the car stopped (see its header). Its four game
 functions are found by their bytes (`SIG`); a game update that changes any of them turns it off, nothing else.
+
+`freecam.lua`: `key`, whether a key the game thinks is down really is (one let go while a page's button had the
+keyboard never came up for the game).
 
 ## How the game's functions were found (29 Nov 2026, build 26756580)
 

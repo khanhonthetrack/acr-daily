@@ -11,6 +11,7 @@
  *   f("call", fn, a1, a2, a3, a4)    -> fn(a1, a2, a3, a4)'s rax (x64: rcx, rdx, r8, r9), on the calling thread
  *   f("alloc", size) / f("free", p)  -> zeroed memory of our own (out structs for a call), and back
  *   f("same", a, b, n)               -> true when the n bytes at a and b are the same
+ *   f("key", vk)                     -> 1 while that key (a Windows virtual key) is held, the game in front; else 0
  * Every address is a plain Lua integer (UE4SS: object:GetAddress()). */
 #include <windows.h>
 #include <string.h>
@@ -182,6 +183,15 @@ __declspec(dllexport) int acr_native(lua_State *L) {
         u64 a = i_arg(L, 2), b = i_arg(L, 3), n = i_arg(L, 4);
         if (!n || n > (1u << 24) || !can(a, n, 0) || !can(b, n, 0)) { lua_pushnil(L); return 1; }
         lua_pushboolean(L, memcmp((void *)a, (void *)b, n) == 0);
+        return 1;
+    }
+    if (!strcmp(op, "key")) {
+        int vk = (int)i_arg(L, 2);
+        DWORD pid = 0;
+        GetWindowThreadProcessId(GetForegroundWindow(), &pid);
+        /* (left and right swapped in Windows: the game gets them swapped, GetAsyncKeyState doesn't) */
+        if ((vk == VK_LBUTTON || vk == VK_RBUTTON) && GetSystemMetrics(SM_SWAPBUTTON)) vk ^= VK_LBUTTON | VK_RBUTTON;
+        lua_pushinteger(L, pid == GetCurrentProcessId() && (GetAsyncKeyState(vk) & 0x8000) ? 1 : 0);
         return 1;
     }
     if (!strcmp(op, "call")) {
