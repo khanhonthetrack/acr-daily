@@ -71,15 +71,23 @@ def menu(ig):
                    'licence to earn it.'), state], _('OPEN · BETA'), WHITE, w)
     sc = _school(ig)
     st = sc.state() if sc is not None else 'none'
-    school_state = {'ready': _('IN THE GAME'), 'update': _('UPDATE READY'), 'broken': _('INSTALL AGAIN')}.get(
+    school_state = {'ready': _('IN THE GAME: CLICK TO DRIVE'), 'update': _('UPDATE READY: CLICK TO DRIVE'), 'broken': _('INSTALL AGAIN')}.get(
         st, _('NOT INSTALLED'))
     sch = _face('school-uzu', _('PRACTICE'), _('SCHOOL'),
                 [_('SAPPORO TEINE RALLY SCHOOL by %s: lessons with cones and an instructor, and free driving with '
                    'everyone in it.') % school_mod.AUTHOR, school_state],
                 _('NEW') if st in ('ready', 'update') else school_state, WHITE if st == 'ready' else 'FFD60A', w)
-    return row(btn(tab_id(TAB, 'sub', 'licences'), c=lic, bg=BG, hov=ACC, p=[3, 3, 3, 3], fill=1),
-               sp(24),
-               btn(tab_id(TAB, 'sub', 'school'), c=sch, bg=BG, hov=ACC, p=[3, 3, 3, 3], fill=1), va='t')
+    # (the user, 17 Dec 2026: "why we need another page in acr daily to open the school instead of directly going
+    # there": the tile starts the school when it can; WATCH and the boards are the small buttons under it)
+    tiles = row(btn(tab_id(TAB, 'sub', 'licences'), c=lic, bg=BG, hov=ACC, p=[3, 3, 3, 3], fill=1),
+                sp(24),
+                btn(tab_id(TAB, 'go', 'school'), c=sch, bg=BG, hov=ACC, p=[3, 3, 3, 3], fill=1), va='t')
+    if st not in ('ready', 'update'):
+        return tiles
+    small = dict(bg=BLACK, hov=ACC, fg=WHITE, hfg=WHITE, sz=16, f='bold', sp=60, p=[18, 7, 18, 7], ol=LINE2)
+    under = row(sp(w + 30), btn(tab_id(TAB, 'tv'), _('WATCH  ›'), **small), sp(12),
+                btn(tab_id(TAB, 'sub', 'school'), _('BOARDS AND INFO  ›'), **small), sp(fill=1), va='c', pad=[0, 12, 0, 0])
+    return col(tiles, under)
 
 
 # ---------------------------------------------------------------------- the SCHOOL
@@ -183,14 +191,22 @@ def _free_roam(ig):
     how = [kicker(_('Together'), fg=ACC_TEXT)]
     for head, words in ((_('CAT AND MOUSE'), _('Park in the circle on the TARMAC PLAZA with at least one friend. One is the '
                                               'mouse, the others hunt it for 3 minutes: get within 10 m to catch it.')),
-                        (_('NEARBY CHAT'), _('T to write: seen by drivers within 250 m.')),
-                        (_('NEARBY VOICE'), _('Hold V to talk (as CODRIVER, SETTINGS): heard louder the nearer, up to 120 m.'))):
+                        (_('CHAT'), _('T to write: everyone driving freely in the school sees it.')),
+                        (_('NEARBY VOICE'), _('Hold V to talk (as CODRIVER, SETTINGS): heard louder the nearer, up to '
+                                              '120 m. Who is talking shows at the top left.'))):
         how.append(col(txt(head, 14, 'bold', WHITE, sp=80), txt(words, 15, 'medium', FG2, wrap=True), pad=[0, 8, 0, 0]))
     boards = roam.boards or {}
     cells = []
     for i, (bid, (kind, name)) in enumerate(BOARDS.items()):
         top = boards.get(bid) or []
-        lines = [txt(name, 14, 'bold', WHITE, sp=60)]
+        from . import roamart
+        from .roam import icon, stars
+        badge = roamart.path(icon(bid))
+        n = stars(bid, roam.best(bid))
+        star_row = row(*[img(roamart.path('star' if k < n else 'star_off'), 14, 14) for k in range(3)]) \
+            if roamart.path('star') else None
+        lines = [row(img(badge, 26, 26) if badge else None, sp(8), col(txt(name, 14, 'bold', WHITE, sp=60), star_row),
+                     va='c', pad=[0, 0, 0, 4])]
         for r in top[:3]:
             lines.append(row(txt('%d  %s' % (r['rank'], r['name'][:14]), 14, 'semi', SOFT, fill=1),
                              txt(fmt(kind, r['value']), 14, 'bold', WHITE)))
@@ -203,8 +219,33 @@ def _free_roam(ig):
     grid = col(*[row(*cells[k:k + 4], va='t') for k in range(0, len(cells), 4)])
     return col(kicker(_('Free roam'), fg=ACC_TEXT, pad=[0, 26, 0, 4]),
                txt(_('Drive freely in the school: speed traps, drift zones, the HILL CLIMB and flying laps, each with its '
-                     'leaderboard. Their starts show at the top left as you get near.'), 17, 'medium', FG2, wrap=True),
+                     'leaderboard. Their badges are on the minimap: drive through a start line to begin.'), 17, 'medium',
+                   FG2, wrap=True),
+               _map(roam),
                row(size(col(*tasks), w=380), sp(30), size(col(*how), w=380), sp(30), grid, va='t', pad=[0, 14, 0, 0]))
+
+
+MAP_PPM = 0.72                         # (the school 2.5 km long with its edges: about the page's width)
+LEGEND = (('trap', _('SPEED TRAP')), ('drift', _('DRIFT ZONE')), ('climb', _('HILL CLIMB')), ('lap', _('FLYING LAP')),
+          ('catmouse', _('CAT AND MOUSE')))
+
+
+def _map(roam):
+    """The school's map (roammap.py, on its side), its badges explained, and my stars of all (the open-world games'
+    completion: 3 for each activity)."""
+    # (no map picture here: "The map in the menu is not needed", the user, 17 Dec 2026: the minimap on the stage is the
+    # map; the badges explained and my stars stay)
+    from . import roamart
+    from .roam import BOARDS, stars
+    have = sum(stars(b, roam.best(b)) for b in BOARDS)
+    legend = []
+    for kind, name in LEGEND:
+        p = roamart.path(kind)
+        legend.append(row(img(p, 28, 28) if p else None, sp(8), txt(name, 14, 'bold', SOFT, sp=80, va='c'), sp(26), va='c'))
+    star = roamart.path('star')
+    return col(sp(h=12),
+               row(*legend, sp(fill=1), img(star, 26, 26) if star else None, sp(8),
+                   txt(_('%d / %d STARS') % (have, 3 * len(BOARDS)), 16, 'bold', WHITE, va='c'), va='c'))
 
 
 def school_page(ig):
@@ -259,6 +300,14 @@ def watch_school(ig):
 def click(ig, action, arg):
     m = _mem(ig)
     sc = _school(ig)
+    if action == 'go':
+        # the SCHOOL tile: straight into the school when it can (in the game, the game in its menus); else its page,
+        # which says what is missing (installing, the game not up)
+        if sc is not None and sc.ready() and ig.game_up() and not ig._on_a_stage():
+            ig.school_start()
+            ig.note(_("The school's screen is up: pick the car and the tyres, then START."))
+            return
+        action, arg = 'sub', 'school'
     if action == 'sub':
         if arg == 'licences':
             ig.mem('career')['sub'] = 'licences'       # (ig_career.py's licences page, as from CAREER before)

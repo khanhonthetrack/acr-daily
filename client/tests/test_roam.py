@@ -187,13 +187,16 @@ class Activities(Base):
 
 
 class Talk(Base):
-    def test_chat_seen_near_only(self):
+    def test_chat_seen_by_everyone(self):
+        """The user, 17 Dec 2026: "Nearby chat is bad. Have a global chat": however far they are."""
         a = app()
         a.last_frame = frame(0, 0, 0, 0)
         t = roamtalk.RoamTalk(a)
         t.got('2', 'j{"k":"chat","b":"hi there","x":100,"z":0,"n":"Ben"}', now=1)
         t.got('3', 'j{"k":"chat","b":"far away","x":900,"z":0,"n":"Cid"}', now=1)
-        self.assertEqual([(x['name'], x['body'], round(x['m'])) for x in t.shown(now=2)], [('Ben', 'hi there', 100)])
+        t.got('4', 'j{"k":"chat","b":"no place","n":"Dee"}', now=1)
+        self.assertEqual([(x['name'], x['body']) for x in t.shown(now=2)],
+                         [('Ben', 'hi there'), ('Cid', 'far away'), ('Dee', 'no place')])
         self.assertEqual(t.shown(now=100), [], 'gone after a minute')
 
     def test_voice_falls_off(self):
@@ -319,6 +322,41 @@ class World(Base):
         w = roamworld.world(NS(app=dict_app(a, r)))
         self.assertEqual(len(w['stars']), 2)
         self.assertIs(w['objs'], roamworld.world(NS(app=dict_app(a, r)))['objs'], 'the props made once')
+        # the boards and the minimap: in the free drive only (the user, 17 Dec 2026: "When in the menu of the school,
+        # hide all our menus ... Only show in the free drive mode"); the props stay
+        r.on = False
+        w = roamworld.world(NS(app=dict_app(a, r)))
+        self.assertEqual((w['marks'], w['map']), ([], None))
+        self.assertTrue(w['objs'])
+        r.on = True
+        self.assertTrue(roamworld.world(NS(app=dict_app(a, r)))['marks'])
+
+
+class Maps(Base):
+    """The school's map (roammap.py; the user, 17 Dec 2026: "Start from world map"): the minimap's picture and its
+    place in the world for hud.lua, the page's map on its side, every activity's badge on it."""
+
+    def test_minimap_and_page_map(self):
+        from acr_daily import roammap, roamworld
+        from PIL import Image
+        roads = {'tarmac loop': square(n=400, side=1600.0), 'connector': straight(4000.0)}
+        r = self.roam(roads=roads)
+        r.spawns = {'tarmac_plaza': (-800.0, 800.0, 420.0)}
+        m = roammap.minimap(r)
+        im = Image.open(m['img'])
+        self.assertEqual(im.size, (m['w'], m['h']))
+        # the connector's x is 0 and it starts at z -1000: its start in the picture is MARGIN_M in from the left edge
+        # of the roads' bounds (x from -1600 - 90), at y 90
+        self.assertEqual((m['x0'], m['y0'], m['ppm']), (round((-1600 - roammap.MARGIN_M) * 100),
+                                                        round((-1000 - roammap.MARGIN_M) * 100), roammap.PPM))
+        kinds = sorted(k for k, _x, _z in roammap.places(r))
+        self.assertEqual(kinds, sorted(['trap', 'trap', 'drift', 'climb', 'lap', 'catmouse']))
+        p, w, h = roammap.page_map(r)
+        self.assertGreater(w, h, 'on its side: wider than tall')
+        self.assertEqual(Image.open(p).size, (w, h))
+        self.assertEqual(roammap.minimap(r)['img'], m['img'], 'made once')
+        mm = roamworld._minimap(r)
+        self.assertTrue(all(os.path.isfile(mm[k]) for k in ('img', 'arrow', 'dot', 'mouse')))
 
 
 def dict_app(a, r):
@@ -339,6 +377,11 @@ class Pages(Base):
         self.assertEqual(ingamekit.check(node), [])
         self.assertIn('PINE STRAIGHT', str(node))
         self.assertIn('DAILY TASKS', str(node))
+        self.assertNotIn(' m  ', str(node), "no nearest start's distance (the user: \"whats the point of it?\")")
+        a.roamtalk.speaking = lambda: ['Ben']
+        node = ig_roam.overlay(ig, now=r.prev[0])
+        self.assertIn('Ben', str(node))
+        self.assertNotIn('VOICE', str(node), 'who talks, and that is it')
         r.on = False
         self.assertIsNone(ig_roam.overlay(ig))
         r.boards = {'trap-connector': [{'rank': 1, 'name': 'Ben', 'value': 160}]}

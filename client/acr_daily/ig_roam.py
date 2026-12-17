@@ -1,7 +1,6 @@
 """FREE ROAM over the stage in the school (roam.py, catmouse.py, roamtalk.py): at the top in the middle, a result just
 made (a speed trap, a drift zone, a lap, a daily task done) or the run going (its clock, its points); under it, CAT AND
-MOUSE's word for me; at the right, the day's three tasks; at the top left, under the game's own bar, the nearest
-activity's start and who is talking. The game's own displays (its gauge at the bottom right, the school's keys at the
+MOUSE's word for me; at the right, the day's three tasks; at the top left, under the game's own bar, who is talking. The game's own displays (its gauge at the bottom right, the school's keys at the
 bottom) are left free.
 
 Pictures, not words alone (the user, 17 Dec 2026: "Can you put images as well? Writing 'speed trap' ... is just boring.
@@ -74,7 +73,7 @@ def overlay(ig, now=None):
     roam = getattr(a, 'roam', None)
     if roam is None or not roam.on:
         return None
-    from .roam import icon, way_word
+    from .roam import icon
     now = time.monotonic() if now is None else now
     top = []
     ev = roam.recent(now)
@@ -94,20 +93,16 @@ def overlay(ig, now=None):
     if v is not None:
         top.append(size(_banner(v['title'], v['line'], v['colour'], 'catmouse'), pad=[0, 10 if top else 0, 0, 0]))
     middle = col(*top, al='c') if top else None
-    # the top left: the nearest start, and who is talking
+    # the top left: who is talking now, one name each, and nobody else (the user, 17 Dec 2026: "shows who speaks at
+    # that time (and thats it, dont show who doesnt speak)"). (The nearest activity's start, "GRAVEL STRAIGHT 104 m",
+    # is gone: "whats the point of it?": the minimap's badges show them.)
     left = []
-    f = getattr(a, 'last_frame', None)
-    near = roam.nearest_start(f.x, f.z) if f is not None and roam.run is None and roam.zone is None else None
-    if near is not None:
-        left.append(box(row(_pic(icon(near[3]), 34), sp(8), txt(near[0], 15, 'bold', GOLD, sp=80, va='c'), sp(10),
-                            txt('%d m  %s' % (near[1], way_word(getattr(f, 'heading', 0.0), f.x, f.z, near[2])), 15, 'semi',
-                                WHITE, va='c', lv=True), va='c'),
-                        bg=NAVY, a=NA, p=[8, 4, 12, 4]))
     talk = getattr(a, 'roamtalk', None)
     who = talk.speaking() if talk is not None else []
-    if who:
-        left.append(box(txt(_('VOICE  ') + ', '.join(who), 15, 'bold', GREEN, lv=True), bg=NAVY, a=NA, p=[12, 4, 12, 4],
-                        pad=[0, 6, 0, 0]))
+    for k, name in enumerate(who[:6]):
+        left.append(box(row(size(box(None, bg=GREEN), w=10, h=10), sp(10), txt(name[:20], 16, 'bold', WHITE, va='c'),
+                            va='c'),
+                        bg=NAVY, a=NA, p=[12, 4, 14, 4], pad=[0, 0 if k == 0 else 4, 0, 0]))
     left_col = col(*left) if left else None
     return col(sp(h=24),
                # (the left one under the game's own bar, its flag and place: over it in the game, 17 Dec 2026)

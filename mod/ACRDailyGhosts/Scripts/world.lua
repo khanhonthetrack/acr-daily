@@ -114,7 +114,8 @@ function M.tick(data, level)
         return
     end
     _G.ACRDAILY_MARKS = {list = data.marks or {}, t = os.clock(),
-                         star_on = data.stars and data.stars[1] or nil, star_off = data.stars and data.stars[2] or nil}
+                         star_on = data.stars and data.stars[1] or nil, star_off = data.stars and data.stars[2] or nil,
+                         map = type(data.map) == "table" and data.map or nil}       -- (the minimap: hud.lua)
     local key = tostring(data.key or "")
     if key == key_now then return end
     clear()

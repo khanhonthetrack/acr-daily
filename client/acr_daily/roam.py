@@ -363,7 +363,7 @@ class Roam:
         now = time.monotonic() if now is None else now
         w = getattr(self.app, 'watch', None)
         free = (f is not None and school.is_track(getattr(f, 'track', None)) and not (w is not None and w.on)
-                and school.room(self.app) == school.ROAM)
+                and school.room(self.app) == school.ROAM and not school.menu_open(self.app))
         self.on = bool(free)
         if not free:
             self.prev, self.run, self.zone, self.air_since, self.drift_since = None, None, None, None, None

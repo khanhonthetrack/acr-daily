@@ -144,6 +144,23 @@ def world(ig):
     if os.environ.get('ACR_DAILY_WORLD_PROBE') and 'probe' not in cache:
         cache['probe'] = probe(roam)
     cm = getattr(a, 'catmouse', None)
+    # the boards over the road and the minimap: in the free drive only (the user, 17 Dec 2026: "When in the menu of the
+    # school, hide all our menus ... Only show in the free drive mode"); WATCHing it, the boards (not my minimap); the
+    # props stay in the world throughout (the scenery: taking them away and back costs a spawn each time)
+    free = getattr(roam, 'on', False) is True
+    w = getattr(a, 'watch', None)
+    watching = bool(w is not None and getattr(w, 'kind', None) == 'school' and getattr(w, 'on', False)) \
+        and not school.menu_open(a)
     return {'key': key + ('-probe' + os.environ.get('ACR_DAILY_WORLD_PROBE', '') if 'probe' in cache else ''), 'objs': cache[key] + cache['probe'] if 'probe' in cache else cache[key],
-            'marks': marks(roam, cm, str(a.s.get('steamId') or '')),
-            'stars': [roamart.path('star') or '', roamart.path('star_off') or '']}
+            'marks': marks(roam, cm, str(a.s.get('steamId') or '')) if free or watching else [],
+            'stars': [roamart.path('star') or '', roamart.path('star_off') or ''], 'map': _minimap(roam) if free else None}
+
+
+def _minimap(roam):
+    """The minimap for hud.lua (roammap.py): its picture and place, my arrow, the dots' pictures; None without Pillow."""
+    from . import roammap
+    m = roammap.minimap(roam)
+    if m is None:
+        return None
+    return dict(m, arrow=roammap.arrow_path() or '', dot=roammap.dot_path('green') or '', mouse=roammap.dot_path('red') or '',
+                ring=roammap.ring_path() or '', north=roammap.north_path() or '')

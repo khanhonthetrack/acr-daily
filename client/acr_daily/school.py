@@ -442,19 +442,28 @@ def uninstall(game, popen=subprocess.Popen):
 # ---------------------------------------------------------------------- in a lesson, or driving freely
 _LESSON = re.compile(r'\[UZUQS\] SCHOOL (\S+) (.*)')
 _LEFT = re.compile(r'\[UZUQS\] (?:LEAVING the stage|MENU exit|STATE (?:menu|setup|travel))')
+# its own menu over the stage (17 Dec 2026, in the game: "MENU open (from driving)" as it comes up, "MENU trees far off: 26
+# restored" as it goes, whichever way: RESUME DRIVE, DRIVE FROM HERE, a plaza, a lesson)
+_MENU_ON = re.compile(r'\[UZUQS\] MENU open\b')
+_MENU_OFF = re.compile(r'\[UZUQS\] (?:MENU (?:trees far off|RESUME DRIVE|DRIVE FROM HERE)|LEAVING the stage)')
 
 
 class Lessons:
     """Whether the player is in a lesson, from the school's own lines in UE4SS.log, read on from where it was last:
     "SCHOOL T1 <mode> (12 cones laid)" as one is set out, "SCHOOL T1 ended (<why>)" as it is over. Nothing said (another
     version of the school, a log that can't be read): not in one."""
-    LOOK_S = 1.0
+    LOOK_S = 0.3
 
     def __init__(self, path=None):
         self.path, self.at, self.lesson, self._looked = path, None, None, -1e9
+        self.menu = False                    # (the school's own menu over the stage: _MENU_ON / _MENU_OFF)
 
     def feed(self, text):
         for line in text.splitlines():
+            if _MENU_ON.search(line):
+                self.menu = True
+            elif _MENU_OFF.search(line):
+                self.menu = False
             m = _LESSON.search(line)
             if m:
                 ident, rest = m.groups()
@@ -473,7 +482,7 @@ class Lessons:
         try:
             n = os.path.getsize(self.path)
             if self.at is None or n < self.at:           # (the first look, or the game started again)
-                self.at, self.lesson = max(0, n - 256 * 1024), None
+                self.at, self.lesson, self.menu = max(0, n - 256 * 1024), None, False
             if n > self.at:
                 with open(self.path, 'rb') as f:
                     f.seek(self.at)
@@ -504,6 +513,15 @@ def _lesson(app):
         ls = Lessons(os.path.join(g, 'acr', 'Binaries', 'Win64', 'ue4ss', 'UE4SS.log') if g else None)
         app._school_lessons = ls
     return ls.look()
+
+
+def menu_open(app):
+    """The school's own menu up over the stage now (its log says so): nothing of ours over it (the user, 17 Dec 2026:
+    "When in the menu of the school, hide all our menus ... Only show in the free drive mode")"""
+    if not on_stage(app):
+        return False
+    _lesson(app)
+    return bool(getattr(app.__dict__.get('_school_lessons'), 'menu', False))
 
 
 def room(app):

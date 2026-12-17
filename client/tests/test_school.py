@@ -209,9 +209,23 @@ class Lessons(unittest.TestCase):
         self.assertIsNone(ls.look(now=10))
         with open(path, 'a') as f:
             f.write('[UZUQS] SCHOOL T2 figure8 (8 cones laid)\n[UZUQS] SCHOOL T2 half')
-        self.assertIsNone(ls.look(now=10.5), 'looked at once a second at most')
+        self.assertIsNone(ls.look(now=10.1), 'looked at every LOOK_S at most')
         self.assertEqual(ls.look(now=12), 'T2')
         self.assertEqual(ls.at, os.path.getsize(path) - len('[UZUQS] SCHOOL T2 half'), 'a half line waits')
+
+
+    def test_the_schools_menu_up_and_down(self):
+        """Its menu over the stage (the user, 17 Dec 2026: "When in the menu of the school, hide all our menus"): its
+        log's MENU lines, and back to driving."""
+        ls = school.Lessons()
+        self.assertFalse(ls.menu)
+        ls.feed('[UZUQS] MENU open (from driving)\n')
+        self.assertTrue(ls.menu)
+        ls.feed('[UZUQS] MENU trees far off: 12 restored\n')
+        self.assertFalse(ls.menu)
+        for out in ('[UZUQS] MENU RESUME DRIVE\n', '[UZUQS] MENU DRIVE FROM HERE\n', '[UZUQS] LEAVING the stage\n'):
+            ls.feed('[UZUQS] MENU open (from driving)\n' + out)
+            self.assertFalse(ls.menu, out)
 
 
 def app_on(track, steam='76561198000000001', lesson=None):
@@ -305,7 +319,7 @@ class Practice(unittest.TestCase):
         self.assertEqual(ingamekit.check(node), [])
         words = str(node)
         self.assertIn('practice.sub:licences', words)
-        self.assertIn('practice.sub:school', words)
+        self.assertIn('practice.go:school', words)
         ig_practice.click(ig, 'sub', 'licences')
         self.assertEqual((ig.clicked, ig.mem('career')['sub']), (['tab:career'], 'licences'), "LICENCES: CAREER's page as before")
         ig_practice.click(ig, 'sub', 'school')
@@ -313,6 +327,20 @@ class Practice(unittest.TestCase):
         ig.tab, ig.clicked = 'career', []                   # (LICENCES' "‹ PRACTICE": did nothing in the game, 17 Dec 2026)
         ig_practice.click(ig, 'sub', 'menu')
         self.assertEqual((ig.mem('practice')['sub'], ig.clicked), ('menu', ['tab:practice']))
+
+    def test_the_school_tile_starts_the_school(self):
+        """The user, 17 Dec 2026: "why we need another page in acr daily to open the school instead of directly going
+        there": in the game and the game in its menus, the tile starts it; WATCH and the boards under it."""
+        ig = Ig('ready')
+        words = str(ig_practice.page(ig))
+        self.assertIn('practice.tv', words)
+        self.assertIn('practice.sub:school', words, 'its boards and info: the page, from a small button')
+        ig_practice.click(ig, 'go', 'school')
+        self.assertEqual((ig.started, ig.mem('practice').get('sub')), (1, None))
+        for why in (Ig('none'), Ig('ready', up=False), Ig('ready', on_stage=True)):
+            ig_practice.click(why, 'go', 'school')
+            self.assertEqual((why.started, why.mem('practice')['sub']), (0, 'school'), 'its page says what is missing')
+        self.assertNotIn('practice.tv', str(ig_practice.page(Ig('none'))))
 
     def test_the_school_page_in_each_state(self):
         for state, busy, button in (('none', None, 'practice.get'), ('broken', None, 'practice.get'),

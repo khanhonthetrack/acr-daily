@@ -2,7 +2,7 @@
 between the drivers there, through the live relay's room of the school (school.ROAM: its 'x' messages go to everyone in
 it, live/relay.py X_ROOMS), each message 'S' + a kind:
 
-    Sj<json>     a game's or the chat's: {'k': 'chat', 'b': words, 'x', 'z'} (CHAT_M around the sender sees it),
+    Sj<json>     a game's or the chat's: {'k': 'chat', 'b': words} (everyone in the school's free drive sees it),
                  {'k': 'cm', ...} CAT AND MOUSE's round (catmouse.py)
     Sv<base64>   voice: voice.py's packets, heard louder the nearer (VOICE_NEAR_M full, VOICE_FAR_M silent)
 
@@ -17,7 +17,6 @@ from collections import deque
 
 from .i18n import _
 
-CHAT_M = 250.0                     # a line is seen by those this near the one who wrote it
 VOICE_NEAR_M, VOICE_FAR_M = 15.0, 120.0
 KEEP = 40
 SHOWN_S = 60.0                     # a line on screen this long
@@ -113,15 +112,9 @@ class RoamTalk:
         if not isinstance(d, dict):
             return
         name = self.names.get(sid) or str(d.get('n') or '?')[:24]
-        if d.get('k') == 'chat':
-            me = my_pos(self.app)
-            try:
-                m = math.hypot(float(d['x']) - me[0], float(d['z']) - me[1]) if me else None
-            except (KeyError, TypeError, ValueError):
-                m = None
-            if m is None or m > CHAT_M:
-                return
-            self.lines.append({'sid': sid, 'name': name, 'body': str(d.get('b') or '')[:200], 'm': m, 'at': now})
+        if d.get('k') == 'chat':                 # (everyone in the school's free drive: the user, 17 Dec 2026, "Have a
+            #                                       global chat. But proximity VOICECHAT")
+            self.lines.append({'sid': sid, 'name': name, 'body': str(d.get('b') or '')[:200], 'at': now})
             return
         fn = self.handlers.get(d.get('k'))
         if fn is not None:

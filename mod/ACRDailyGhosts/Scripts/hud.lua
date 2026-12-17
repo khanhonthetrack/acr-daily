@@ -670,6 +670,202 @@ local function put_marks(S, t)
     end
 end
 
+-- the school's minimap (the user, 17 Dec 2026: "a circular map which follows where you are, shows circles of other
+-- players around etc, add a nice border around the minimap"): the app's map picture (roammap.py; world.lua hands it
+-- over in _G.ACRDAILY_MARKS.map = {img, x0, y0 (cm: the picture's top left), ppm (its pixels a metre), w, h, arrow,
+-- dot, mouse, ring, north}) drawn as a round brush (Slate's rounded box, fully round: no material needed), only the
+-- part round my car (the brush's UV region), turned so the way I look is up (the open-world games' minimaps); my arrow
+-- in its middle pointing up; the others as dots where they are (on the rim, pointing their way, when further); the
+-- mouse red; the ring over it all, the north badge going round it. M: the whole map.
+local MAP_D, MAP_RANGE_M, MAP_DOTS = 300, 220.0, 12        -- (its width; the metres from its middle to its rim)
+local MAP_RING = 332                                       -- (the ring's picture: roammap.ring_path's size)
+
+local function set_pic(img, state, path)
+    -- a picture on a plain image (its size given by its slot), only when it changed
+    if state.path == path and state.tex and state.tex:IsValid() then return true end
+    state.path = path
+    local tex = K.texture(path)
+    state.tex = tex
+    if tex then pcall(function() img:SetBrushFromTexture(tex, false) end) end
+    return tex ~= nil
+end
+
+local function img_in(cv, w, h, ax, ay)
+    local i = K.new("Image", rawget(_G, "ACRDAILY_TREE_FOR_MAP"))
+    local s = cv:AddChildToCanvas(i)
+    s:SetSize({X = w, Y = h})
+    s:SetAlignment({X = ax or 0.5, Y = ay or 0.5})
+    return i, s
+end
+
+local function build_minimap(r)
+    _G.ACRDAILY_TREE_FOR_MAP = r.tree
+    local cv = K.new("CanvasPanel", r.tree)
+    local slot = r.canvas:AddChildToCanvas(cv)
+    slot:SetSize({X = MAP_RING, Y = MAP_RING})
+    slot:SetAlignment({X = 0.0, Y = 1.0})
+    local off = (MAP_RING - MAP_D) / 2
+    local map, map_slot = img_in(cv, MAP_D, MAP_D, 0, 0)
+    map_slot:SetPosition({X = off, Y = off})
+    map:SetRenderTransformPivot({X = 0.5, Y = 0.5})
+    local dots = {}
+    for i = 1, MAP_DOTS do
+        local d, s = img_in(cv, 18, 18)
+        d:SetVisibility(K.COLLAPSED)
+        dots[i] = {img = d, slot = s, state = {}}
+    end
+    local me, me_slot = img_in(cv, 30, 30)
+    me_slot:SetPosition({X = MAP_RING / 2, Y = MAP_RING / 2})
+    me:SetRenderTransformPivot({X = 0.5, Y = 0.5})
+    me:SetRenderTransformAngle(-90.0)                      -- (its picture points right: up, the way I look)
+    local ring, ring_slot = img_in(cv, MAP_RING, MAP_RING, 0, 0)
+    ring_slot:SetPosition({X = 0, Y = 0})
+    local north, north_slot = img_in(cv, 30, 30)
+    local hint = text(r.tree, 14, "semi", "D4D4D8", {shadow = true, justify = 1})
+    hint:SetText(FText("M  MAP"))
+    local hs = cv:AddChildToCanvas(hint)
+    hs:SetAutoSize(true)
+    hs:SetAlignment({X = 0.5, Y = 0.0})
+    hs:SetPosition({X = MAP_RING / 2, Y = -24})
+    cv:SetVisibility(K.COLLAPSED)
+    -- the whole map, M (the open-world games' map): the picture fitted to the screen's height, me and the others on it
+    local big = K.panel(r.tree, {fill = "0A1428", alpha = 0.92, radius = 8, pad = {10, 10, 10, 10}})
+    local bcol = K.vbox(r.tree)
+    big:SetContent(bcol)
+    local bsize = K.size(r.tree, nil, 400, 400)
+    K.add(bcol, bsize)
+    local bcv = K.new("CanvasPanel", r.tree)
+    bsize:SetContent(bcv)
+    local bmap, bmap_slot = img_in(bcv, 400, 400, 0, 0)
+    local bdots = {}
+    for i = 1, MAP_DOTS do
+        local d, s = img_in(bcv, 18, 18)
+        d:SetVisibility(K.COLLAPSED)
+        bdots[i] = {img = d, slot = s, state = {}}
+    end
+    local bme, bme_slot = img_in(bcv, 34, 34)
+    bme:SetRenderTransformPivot({X = 0.5, Y = 0.5})
+    local bhint = text(r.tree, 16, "semi", "D4D4D8", {justify = 1})
+    bhint:SetText(FText("M  CLOSE THE MAP"))
+    K.add(bcol, bhint, {h = 2, pad = {0, 8, 0, 0}})
+    local bslot = r.canvas:AddChildToCanvas(big)
+    bslot:SetAutoSize(true)
+    bslot:SetAlignment({X = 0.5, Y = 0.5})
+    big:SetVisibility(K.COLLAPSED)
+    return {cv = cv, slot = slot, map = map, map_state = {}, brush = nil, me = me, me_state = {}, dots = dots,
+            ring = ring, ring_state = {}, north = north, north_slot = north_slot, north_state = {},
+            big = big, bslot = bslot, bsize = bsize, bmap = bmap, bmap_slot = bmap_slot, bmap_state = {},
+            bme = bme, bme_slot = bme_slot, bme_state = {}, bdots = bdots}
+end
+
+-- M: the whole map on and off (only while the school's map is there: put_minimap)
+if not rawget(_G, "ACRDAILY_KEYS_MAP") and type(RegisterKeyBind) == "function" and Key and Key.M then
+    _G.ACRDAILY_KEYS_MAP = true
+    pcall(RegisterKeyBind, Key.M, function() _G.ACRDAILY_BIGMAP = not rawget(_G, "ACRDAILY_BIGMAP") end)
+end
+
+-- the round brush: the map texture, its UV region the square round me, drawn as a fully rounded box (a circle)
+local function round_brush(Mm, m, u0, v0, u1, v1)
+    local ok, e = pcall(function()
+        local b = Mm.map.Brush
+        b.DrawAs = 4                                       -- (ESlateBrushDrawType::RoundedBox)
+        b.UVRegion = {Min = {X = u0, Y = v0}, Max = {X = u1, Y = v1}, bIsValid = true}
+        b.OutlineSettings.RoundingType = 1                 -- (ESlateBrushRoundingType::HalfHeightRadius: a circle)
+        b.OutlineSettings.Width = 0.0
+        Mm.map:SetBrush(b)
+    end)
+    if not ok and not Mm.said then
+        Mm.said = true
+        log("minimap brush: %s", tostring(e))
+    end
+end
+
+local function put_bigmap(Mm, m, cam, list)
+    local s = (screen.h * 0.8) / m.h
+    local W, H = math.floor(m.w * s), math.floor(m.h * s)
+    K.set(c, "bm.size", W .. "x" .. H, function()
+        Mm.bsize:SetWidthOverride(W + 0.0)
+        Mm.bsize:SetHeightOverride(H + 0.0)
+        Mm.bmap_slot:SetSize({X = W, Y = H})
+        Mm.bmap_slot:SetPosition({X = 0, Y = 0})
+    end)
+    K.set(c, "bm.at", screen.w .. "x" .. screen.h, function()
+        Mm.bslot:SetPosition({X = screen.w / 2, Y = screen.h / 2})
+    end)
+    set_pic(Mm.bmap, Mm.bmap_state, m.img)
+    local k = (m.ppm or 1) * s / 100
+    if m.arrow then set_pic(Mm.bme, Mm.bme_state, m.arrow) end
+    Mm.bme_slot:SetPosition({X = (cam.X - m.x0) * k, Y = (cam.Y - m.y0) * k})
+    Mm.bme:SetRenderTransformAngle(cam.Yw)
+    for i, d in ipairs(Mm.bdots) do
+        local e = list[i]
+        K.show(c, "bm.d" .. i, d.img, e ~= nil)
+        if e then
+            set_pic(d.img, d.state, e.pic)
+            d.slot:SetPosition({X = (e.x - m.x0) * k, Y = (e.y - m.y0) * k})
+        end
+    end
+end
+
+local function put_minimap(Mm, t)
+    local N = rawget(_G, "ACRDAILY_NAMES")
+    local W = rawget(_G, "ACRDAILY_MARKS")
+    local m = W and W.map
+    local cam = N and N.cam and N.t and t - N.t < 0.5 and N.cam or nil
+    local on = m ~= nil and cam ~= nil and m.img ~= nil
+    local big = on and rawget(_G, "ACRDAILY_BIGMAP") == true
+    K.show(c, "mm.on", Mm.cv, on and not big)
+    K.show(c, "bm.on", Mm.big, big)
+    if not on then return end
+    -- the others (where their cars are drawn: the names' list), the mouse from its mark
+    local list = {}
+    for _, n in ipairs((N and N.list) or {}) do list[#list + 1] = {x = n.x, y = n.y, pic = m.dot} end
+    for _, mk in ipairs((W and W.list) or {}) do
+        if mk.text == "MOUSE" then list[#list + 1] = {x = mk.x, y = mk.y, pic = m.mouse} end
+    end
+    if big then
+        put_bigmap(Mm, m, cam, list)
+        return
+    end
+    K.set(c, "mm.at", screen.left .. "x" .. screen.h, function()
+        -- (right of the game's own icon column at the left: under it at + 24, 17 Dec 2026)
+        Mm.slot:SetPosition({X = screen.left + 110, Y = screen.h - 24})
+    end)
+    if m.ring then set_pic(Mm.ring, Mm.ring_state, m.ring) end
+    if m.arrow then set_pic(Mm.me, Mm.me_state, m.arrow) end
+    if m.north then set_pic(Mm.north, Mm.north_state, m.north) end
+    if not set_pic(Mm.map, Mm.map_state, m.img) then return end
+    -- the square of the picture round me, as UV (0..1), and the turn that puts the way I look up
+    local ppm = m.ppm or 1
+    local px, py = (cam.X - m.x0) / 100 * ppm, (cam.Y - m.y0) / 100 * ppm
+    local half = MAP_RANGE_M * ppm
+    round_brush(Mm, m, (px - half) / m.w, (py - half) / m.h, (px + half) / m.w, (py + half) / m.h)
+    local turn = -90.0 - cam.Yw                            -- (the camera's yaw: its way, clockwise from +x, y down)
+    Mm.map:SetRenderTransformAngle(turn)
+    local a = math.rad(turn)
+    local ca, sa = math.cos(a), math.sin(a)
+    local R = MAP_D / 2
+    local k = R / (MAP_RANGE_M * 100)                      -- (cm -> pixels of the circle)
+    local cx, cy = MAP_RING / 2, MAP_RING / 2
+    -- north: the picture's up (-y), turned, on the rim
+    local na = math.rad(-90.0 + turn)
+    Mm.north_slot:SetPosition({X = cx + (R + 10) * math.cos(na), Y = cy + (R + 10) * math.sin(na)})
+    for i, d in ipairs(Mm.dots) do
+        local e = list[i]
+        K.show(c, "mm.d" .. i, d.img, e ~= nil)
+        if e then
+            local dx, dy = (e.x - cam.X) * k, (e.y - cam.Y) * k
+            local x, y = dx * ca - dy * sa, dx * sa + dy * ca
+            local far = math.sqrt(x * x + y * y)
+            if far > R - 9 then                            -- (further than the map shows: on its rim, their way)
+                x, y = x / far * (R - 9), y / far * (R - 9)
+            end
+            set_pic(d.img, d.state, e.pic)
+            d.slot:SetPosition({X = cx + x, Y = cy + y})
+        end
+    end
+end
+
 local function build()
     local r = K.root(50)
     if not r then return nil end
@@ -677,6 +873,7 @@ local function build()
     r.gate = build_gate(r)
     r.names = build_names(r)
     r.marks = build_marks(r)
+    r.minimap = build_minimap(r)
     for _, x in ipairs({r.col.col, r.col.strip, r.col.note, r.col.board, r.col.card, r.gate.box}) do
         x:SetVisibility(K.COLLAPSED)
     end
@@ -1290,6 +1487,7 @@ function tick(t)
     put_gate(ui.gate, data.gate, clock, t, dt)
     put_names(ui.names, t)
     if ui.marks then put_marks(ui.marks, t) end
+    if ui.minimap then put_minimap(ui.minimap, t) end
 end
 
 M._game_page = game_page                                -- (tests: test_mod_searches.lua)
