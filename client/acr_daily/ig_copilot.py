@@ -374,7 +374,8 @@ def click(ig, action, arg):
     elif action == 'create':
         tries = (cp.day or {}).get('tries') or {}
         role = m.get('role') or ('codriver' if tries.get('driver') else 'driver')
-        from . import ig_casual
+        from . import ig_casual, party
+        party.release(ig.app)                  # (the host's own go: nobody else's seat)
         cp.create(role, bool(m.get('private')), list(ig_casual.chosen(ig, 'lang')))
     elif action == 'join' and arg:
         x = next((l for l in (cp.day or {}).get('lobbies') or [] if str(l.get('id')) == str(arg)), None)

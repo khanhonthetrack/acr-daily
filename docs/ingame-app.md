@@ -25,7 +25,7 @@ DLL the game is using, so if the game was already running, the mod starts with t
 |---|---|
 | HOME | A photo tile for each part, with what's new or waiting for you. |
 | EVENTS | DAILIES (SS1, SS2 and the CODRIVER daily, each a card with DRIVE and the times) and TIME TRIAL. |
-| MULTIPLAYER | RANKED (the series, your session, the start list and queues, RESULTS, WATCH LIVE), CUSTOM and CODRIVER (casual lobbies). |
+| MULTIPLAYER | RANKED (the series, your session, the start list and queues, RESULTS, WATCH LIVE), CUSTOM, CODRIVER (casual lobbies) and PARTY (people taking turns on this PC: [party-mode.md](party-mode.md)). |
 | ONLINE RALLIES | RALLIES (rallies and championship rounds in one list, with filters), 1V1 and CUPS. |
 | CAREER | LICENCE (75 tests) and ROAD TO PRO (coming soon). |
 | WATCH | LIVE, REPLAY and INTERVIEWS. |

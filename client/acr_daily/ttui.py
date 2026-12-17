@@ -49,11 +49,12 @@ def _c():
 
 from .copilot import CP_SLOT, is_cp  # noqa: E402  (COPILOT's crew stage: in tt under CP_SLOT, never a time trial's)
 from .hardcore import HC_SLOT, is_hc  # noqa: E402  (REMIX's stage: in tt under HC_SLOT, never a time trial's)
+from .party import PT_SLOT, is_pt  # noqa: E402  (a party rally's stage: in tt under PT_SLOT, never a time trial's)
 from .licences import LC_SLOT, is_lc, stretch  # noqa: E402  (a licence test's stage: in tt under LC_SLOT, never a time trial's)
 
 # The stages kept in tt that are no time trial's: one go each, sent to their own board by their owner (crew_for):
 # COPILOT's crew stage, REMIX's.
-ONE_GO = (CP_SLOT, HC_SLOT, LC_SLOT)     # (a licence test: as many goes as you like, but its own board: licences.py)
+ONE_GO = (CP_SLOT, HC_SLOT, LC_SLOT, PT_SLOT)     # (a licence test: as many goes as you like, but its own board: licences.py)
 
 
 def listed(tt):
@@ -62,7 +63,7 @@ def listed(tt):
 
 
 def label(slot):
-    return 'CODRIVER' if slot == CP_SLOT else 'REMIX' if slot == HC_SLOT else 'LICENCE' if slot == LC_SLOT else 'TT%d' % slot
+    return 'PARTY' if slot == PT_SLOT else 'CODRIVER' if slot == CP_SLOT else 'REMIX' if slot == HC_SLOT else 'LICENCE' if slot == LC_SLOT else 'TT%d' % slot
 
 
 def parse_id(cid):
@@ -74,6 +75,8 @@ def parse_id(cid):
         return HC_SLOT
     if is_lc(cid):
         return LC_SLOT
+    if is_pt(cid):
+        return PT_SLOT
     s = str(cid or '')
     if not s.startswith('tt:') or '/' not in s:
         return None
@@ -202,6 +205,8 @@ class TimeTrialUI:
             return getattr(self, 'hardcore', None)
         if is_lc(cid):                                # (a licence test: its own board: licences.py)
             return getattr(self, 'licences', None)
+        if is_pt(cid):                                # (a party rally: its own standings: party.py)
+            return getattr(self, 'party', None)
         return self.crew_owner()
 
     def _tt_judged(self):
@@ -218,6 +223,8 @@ class TimeTrialUI:
     def _tt_entered(self, slot):
         t = self.tt.get(slot) or {}
         ch = t.get('ch') or {}
+        if who.seated(self):   # (a party's seat: paid on the driver's own phone before READY)
+            return True
         return not ch.get('fee') or bool((ch.get('me') or {}).get('entered')) or bool(t.get('entered'))
 
     # -------------------------------------------------------------- the tab
@@ -505,6 +512,8 @@ class TimeTrialUI:
             setup.update(gear.for_daily(self.s, ch['carId']))     # (the livery picked: gear.py; the tyres the game's)
             if ch.get('damage'):                       # (a licence test that starts broken: on its start line only)
                 setup.update(damage=dict(ch['damage']), damageOnLine=True)
+            if t.get('whole'):                         # (a party rally: this driver's car as it finished their last stage)
+                setup['whole'] = t['whole']
         except saveslot.SaveError:
             return False
         self._tt_start_damage(ch)
@@ -518,6 +527,9 @@ class TimeTrialUI:
             if slot == CP_SLOT:                        # (COPILOT: one go, your co-driver waiting on the stage)
                 self.sub_l.configure(text=_('CODRIVER: your stage is set up. At the Service Park: START STAGE. Your '
                                             'co-driver watches your car from the start line.'))
+                return
+            if slot == PT_SLOT:
+                self.sub_l.configure(text=_('PARTY: %s\'s stage is set up. At the Service Park: START STAGE.') % (ch.get('who') or '?'))
                 return
             if slot == HC_SLOT:
                 self.sub_l.configure(text=_('REMIX: your stage is set up. At the Service Park: START STAGE. One go.'))
@@ -710,7 +722,7 @@ class TimeTrialUI:
                     why = (self.problems_hint('CODRIVER', t['changed']) if t.get('changed') else
                            _("it wasn't started from ACR DAILY") if t.get('here') is False else
                            _("the game's own co-driver was on at the start"))
-                    self.sub_l.configure(text=_('CODRIVER: not counted: %s') % why)
+                    self.sub_l.configure(text=_('CODRIVER: not counted: %s') % why if slot != PT_SLOT else 'PARTY: %s' % why)
                     cp.on_result(dict(j.result, status='dnf', reason=str(why), totalMs=None))
                 elif ev == 'finished':
                     if not t.get('counts', True):
@@ -744,7 +756,7 @@ class TimeTrialUI:
                                          else 'TT%d: %s' % (slot, c.PRACTICE_HINT))
                 elif ev in ('dnf', 'invalid') and cp is not None:   # (COPILOT: the crew's DNF goes on its board)
                     self._clear_standing()
-                    self.sub_l.configure(text=_('CODRIVER: %s (%s).') % (_('DNF') if ev == 'dnf' else _('INVALID'),
+                    self.sub_l.configure(text=('PARTY: %s (%s).' if slot == PT_SLOT else _('CODRIVER: %s (%s).')) % (_('DNF') if ev == 'dnf' else _('INVALID'),
                                                                          local((j.result or {}).get('reason') or '')))
                     cp.on_result(dict(j.result or {}, status='dnf', totalMs=None))
                 elif ev in ('dnf', 'invalid'):
@@ -775,7 +787,7 @@ class TimeTrialUI:
                         pass
                 threading.Thread(target=hc_go, daemon=True).start()
             return
-        if slot == LC_SLOT:                     # (a licence test: no live map)
+        if slot in (LC_SLOT, PT_SLOT):          # (a licence test, a party rally: no live map)
             return
         if slot == CP_SLOT:                     # (a COPILOT crew's stage: on no time trial's map; the relay has the car)
             # the daily crew's driver: on the website's CODRIVER DAILY map (only those who have driven it see it: the
@@ -848,7 +860,7 @@ class TimeTrialUI:
     def on_tt_result(self, result):
         """A time trial run with the game's official time (or a DNF without it): sent, or queued for later."""
         settings.append_result(result)
-        if (is_cp(result.get('challengeId')) or is_hc(result.get('challengeId')) or is_lc(result.get('challengeId'))) and \
+        if (is_cp(result.get('challengeId')) or is_hc(result.get('challengeId')) or is_lc(result.get('challengeId')) or is_pt(result.get('challengeId'))) and \
                 self.crew_for(result.get('challengeId')) is not None:
             # (a COPILOT crew's run, REMIX's: its own board, finished or not)
             self.crew_for(result.get('challengeId')).on_result(result)
@@ -992,6 +1004,7 @@ class TimeTrialUI:
         t = self.tt[slot]
         j, ch = t.get('judge'), t['ch']
         stage = (('%s · %s' % (ch.get('code') or 'LICENCE', (ch.get('title') or '').upper())) if slot == LC_SLOT else
+                 '%s · SS%s' % ((ch.get('who') or '?').upper(), ch.get('no') or '?') if slot == PT_SLOT else
                  label(slot) if slot in ONE_GO else 'TT%d · %s' % (slot, c.stage_name(ch, short=True).upper()))
         if not j:
             return _('TT%d has no route yet') % slot, '', ('offline', stage, 0, 0, _('No route for this stage yet'), c.MUTED)
@@ -1005,7 +1018,7 @@ class TimeTrialUI:
                 lc = c.SLOW if gap > 0 else c.GOOD
             else:
                 line, lc = (_('CODRIVER · %d%%') if slot == CP_SLOT else _('REMIX · %d%%') if slot == HC_SLOT
-                            else _('LICENCE TEST · %d%%') if slot == LC_SLOT
+                            else 'PARTY · %d%%' if slot == PT_SLOT else _('LICENCE TEST · %d%%') if slot == LC_SLOT
                             else _('Time trial · %d%%')) % round(j.progress * 100), c.SOFT
             shown = j.total_ms
             lic = getattr(self, 'licences', None) if slot == LC_SLOT else None
@@ -1039,7 +1052,7 @@ class TimeTrialUI:
             r = j.result or {}
             return j.message, '', (j.state, stage, r.get('clockMs', 0), r.get('resets', 0),
                                    (('%s' if str((t.get('ch') or {}).get('id', '')).startswith('cx:') else _('%s · the crew\'s DNF'))
-                                    if slot == CP_SLOT else _('%s · over until tomorrow') if slot == HC_SLOT
+                                    if slot == CP_SLOT else '%s' if slot == PT_SLOT else _('%s · over until tomorrow') if slot == HC_SLOT
                                     else _('%s · not sent'))
                                    % i18n.cap(local(r.get('reason') or j.state)), c.BAD)
         if j.state == 'armed':

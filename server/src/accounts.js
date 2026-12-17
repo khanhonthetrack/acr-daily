@@ -50,7 +50,7 @@ export const COLUMNS = [['reports', 'who'], ['leagues', 'owner'], ['league_bans'
  *  here: it is the email account, whole. One that is here already: it gets what it has no row of its own for; not the
  *  credits (spare accounts would collect the daily bonuses for one driver). */
 export async function linkSteam(env, from, to, prof, now) {
-  if (!isEmailId(from) || !isSteamId(to)) throw new Error('linkSteam: an email account and a Steam one');
+  if (!isEmailId(from) || !isSteamId(to)) throw new TypeError('linkSteam: an email account and a Steam one');
   const had = !!(await env.DB.prepare('SELECT 1 AS x FROM players WHERE steam_id = ?').bind(to).first());
   const q = (sql, ...a) => env.DB.prepare(sql).bind(...a);
   await env.DB.batch([
@@ -72,7 +72,7 @@ export async function linkSteam(env, from, to, prof, now) {
 /** An email account deleted at its driver's word: the address, the sign-ins, the messages and what they set go; their
  *  results stay on the boards under a name that says nothing, or everyone else's places would change. */
 export async function deleteEmailAccount(env, id, now) {
-  if (!isEmailId(id)) throw new Error('deleteEmailAccount: an email account');
+  if (!isEmailId(id)) throw new TypeError('deleteEmailAccount: an email account');
   const q = (sql, ...a) => env.DB.prepare(sql).bind(...a);
   await env.DB.batch([
     q('DELETE FROM email_logins WHERE key IN (SELECT key FROM emails WHERE steam_id = ?)', id),

@@ -17,6 +17,11 @@ def _seat(app):
     return s if isinstance(s, dict) and s.get('id') and s.get('steamId') else None
 
 
+def seated(app):
+    """Is this turn somebody else's, from their party seat?"""
+    return _seat(app) is not None
+
+
 def driver(app):
     """The id of whoever drives now: this turn's in a hotseat party, else the one signed in ('' when nobody is)."""
     seat = _seat(app)

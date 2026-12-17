@@ -518,7 +518,7 @@ class Api:
         """Where we are on a time trial stage (the /tt page's live map): body {challengeId, x, z, progress, totalMs,
         state, others}. -> the server's answer (with the other drivers on the stage when body['others']), or None."""
         try:
-            return self._req('POST', '/api/tt/live', body, auth=True, timeout=5)
+            return self._req('POST', '/api/tt/live', body, auth=True, timeout=5, seat=self._seat_id())
         except ApiError:
             return None
 
@@ -547,7 +547,7 @@ class Api:
         body = {'role': role, 'private': bool(private)}
         if langs:
             body['langs'] = list(langs)
-        return self._req('POST', '/api/copilot/lobbies', body, auth=True)
+        return self._req('POST', '/api/copilot/lobbies', body, auth=True, seat=self._seat_id())
 
     def copilot_join(self, lobby_id=None, code=None):
         """Join a lobby: from the list (lobby_id; a private one with its code too), or by its code alone."""
@@ -565,21 +565,34 @@ class Api:
 
     def copilot_lobby(self, lobby_id):
         """My lobby: its state, the other's link details; once started its stage (ch) and, for the co-driver, notes."""
-        return self._req('GET', '/api/copilot/lobbies/%d' % int(lobby_id), auth=True, timeout=6)
+        return self._req('GET', '/api/copilot/lobbies/%d' % int(lobby_id), auth=True, timeout=6, seat=self._seat_id())
 
     def copilot_ready(self, lobby_id, ready=True):
-        return self._req('POST', '/api/copilot/lobbies/%d/ready' % int(lobby_id), {'ready': bool(ready)}, auth=True)
+        return self._req('POST', '/api/copilot/lobbies/%d/ready' % int(lobby_id), {'ready': bool(ready)}, auth=True, seat=self._seat_id())
 
     def copilot_leave(self, lobby_id):
-        return self._req('POST', '/api/copilot/lobbies/%d/leave' % int(lobby_id), {}, auth=True)
+        return self._req('POST', '/api/copilot/lobbies/%d/leave' % int(lobby_id), {}, auth=True, seat=self._seat_id())
 
     def copilot_alone(self, lobby_id):
         """DRIVE ALONE: my lobby's stage started with nobody joined (the notes from a phone: the lobby's QR, or none)."""
-        return self._req('POST', '/api/copilot/lobbies/%d/alone' % int(lobby_id), {}, auth=True)
+        return self._req('POST', '/api/copilot/lobbies/%d/alone' % int(lobby_id), {}, auth=True, seat=self._seat_id())
 
     def copilot_remove(self, lobby_id):
         """My co-driver on a phone (sat in from the QR's page) out of the seat again -> {lobby}."""
-        return self._req('POST', '/api/copilot/lobbies/%d/remove' % int(lobby_id), {}, auth=True)
+        return self._req('POST', '/api/copilot/lobbies/%d/remove' % int(lobby_id), {}, auth=True, seat=self._seat_id())
+
+    # ---------------------------------------------------------------- PARTY, hotseat (server src/party.js, party.py)
+    def party_new(self):
+        """A new party of mine (an earlier one ends) -> {party}."""
+        return self._req('POST', '/api/party', {}, auth=True)
+
+    def party_mine(self):
+        """{party: mine, with the turn to drive (its stage, its route), or None}."""
+        return self._req('GET', '/api/party/mine', auth=True, timeout=8)
+
+    def party_act(self, code, action, body):
+        """One of the host's steps (guest, ok, remove, car, rally, official, time, skip, end) -> {party}."""
+        return self._req('POST', '/api/party/%s/%s' % (code, action), body, auth=True, timeout=10)
 
     def copilot_live(self, body):
         """The crew driver's position on the stage, for the website's CODRIVER DAILY map (src/copilot.js postLive)."""

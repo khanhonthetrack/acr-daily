@@ -1,7 +1,23 @@
 # Party mode: email sign-in, phone co-drivers and hotseat
 
-Status: a design, 17 Dec 2026, being built on the branch `party-mode`. Built so far: part 2, the co-driver on a phone.
-Where it says "today", it describes main at 3db2f4bd.
+Status, 17 Dec 2026: built on the branch `party-mode`, not merged, deployed or released. Where it says "today", it describes
+main at 3db2f4bd.
+
+| Part | State |
+|---|---|
+| 1. Email sign-in | Built and tested on a local server. Off until Cloudflare sending is set up ([SETUP.md](../SETUP.md)). |
+| 2. Phone co-driver | Built and tested on a local server. Translated. |
+| 3. Party rallies | Built: server, party page, the PARTY page in the game. **Never run in the game.** |
+| 4. Hotseat for official events | Built: the same. **Never run in the game.** |
+
+Still to do:
+
+- **The two game tests** below. Until then each turn sets its stage up with DRIVE, a full load, as a daily does.
+- **PARTY and READY in the game**: the page has only been checked by the page checker, never seen on screen.
+- **Translations** of parts 1, 3 and 4 (about 150 texts; they show in English until then).
+- **Picking the stages** of a party rally by hand. The server takes a list; the page offers a random rally only.
+- **Ghosts and WATCH** still show the host's name while someone else drives from a seat.
+- A party stage whose time the game loses is a DNF, with no way for the host to put it right.
 
 Four parts, each useful on its own and built in this order:
 
@@ -110,7 +126,7 @@ the apps people already have; only DRIVE WITH <name> and REMOVE need the new one
 
 ## 3. Party rallies
 
-MULTIPLAYER gets a third page next to RANKED, CUSTOM and CODRIVER: **PARTY**.
+MULTIPLAYER has a fourth page next to RANKED, CUSTOM and CODRIVER: **PARTY**.
 
 ### Setting up
 
@@ -140,7 +156,7 @@ MULTIPLAYER gets a third page next to RANKED, CUSTOM and CODRIVER: **PARTY**.
 - **DNF**: the stage counts as its slowest time plus one minute, and the driver goes on with a repaired car. Nobody sits
   out for the rest of the evening.
 - **SKIP TURN** moves someone to the end of that stage's queue; a second skip counts as a DNF.
-- Someone can join late, and gets that same DNF time for the stages missed.
+- Someone can join late. They get that same DNF time for the stages missed and go on with everyone.
 
 ### Damage
 
@@ -228,8 +244,15 @@ Two limits keep it honest: one account per person in a party, and an account can
 | 5 | Party rallies and the party page | 3 and 4 |
 | 6 | Hotseat for the dailies, CODRIVER and the time trial | 3 and 5 |
 
-New tables: `emails`, `email_logins`, `parties`, `party_seats`, `party_stages`, `party_times`. Migrations start at the next
-free number when each step is built (0089 is the phone co-driver's). Every new text goes into all ten languages.
+Migrations, to be run in this order before the server is deployed: `0089_phone_codriver`, `0090_email_signin`,
+`0091_party`. (On main `0088_qr_logins` comes before them.)
+
+| Part | Where |
+|---|---|
+| Email sign-in | `server/src/emaillogin.js`, `accounts.js` (the two kinds of account, LINK STEAM), `mail.js`; `client/acr_daily/emailsignin.py` |
+| Phone co-driver | `server/src/copilot.js` (`takeSeat`), `casual.js` (`seatFor`), `liverallies.js` (`takeCrewSeat`), `casualpage.js` |
+| Parties | `server/src/party.js` (turns, standings, seats, `seatGate`), `partypage.js`; `client/acr_daily/party.py`, `ig_party.py` |
+| Whose run it is | `client/acr_daily/who.py` |
 
 Each step can be released by itself. The server part of steps 1 and 2 goes live first; apps that don't know them keep
 working as they do now.

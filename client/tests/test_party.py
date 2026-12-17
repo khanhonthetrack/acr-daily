@@ -1,0 +1,236 @@
+"""PARTY (party.py, ig_party.py; server src/party.js): the host's side of a hotseat party: the turns of a party rally and each
+driver's car, an official event driven from someone's seat and let go again, the pages."""
+import json
+import os
+import tempfile
+import types
+import unittest
+from unittest import mock
+
+from acr_daily import api as api_mod, app as app_mod, ig_party, party, settings, ttui, who
+from acr_daily.ingamekit import check
+
+try:
+    from tests.test_copilot import app_stub
+except ImportError:                          # (run by unittest discover -s tests)
+    from test_copilot import app_stub
+
+HOST, ANNA = '1', '76561190000000002'
+CH = {'id': 'pt:7/2/21', 'kind': 'party', 'track': 'Wales A', 'car': 'Car', 'carId': 'CarId', 'stageId': 'WelesS1XForward', 'no': 2,
+      'weatherGame': 'WT_CLEAR', 'startSeconds': 43200, 'weekend': {}, 'route': [[i * 10, 0] for i in range(200)], 'penaltyMs': 0,
+      'mode': 'weekend', 'splits': [0.25, 0.5, 0.75], 'timing': {}}
+SEATS = [{'seat': 20, 'name': 'Me', 'steamId': HOST}, {'seat': 21, 'name': 'Anna', 'steamId': ANNA}, {'seat': 22, 'name': 'Gran', 'steamId': None}]
+
+
+def stages(service=False):
+    return [{'no': 1, 'name': 'A', 'rally': 'Wales', 'lengthM': 8000, 'service': False}, {'no': 2, 'name': 'B', 'rally': 'Wales', 'lengthM': 9000, 'service': service}]
+
+
+def rally(**kw):
+    r = dict({'car': 'Car', 'damage': 'carry', 'repair': 3, 'no': 2, 'over': False, 'stages': stages(), 'queue': [SEATS[1], SEATS[0]],
+              'times': [{'seat': 22, 'no': 2, 'status': 'finished', 'totalMs': 250000}],
+              'standings': [dict(SEATS[0], place=1, totalMs=200000, gapMs=0, dnfs=0, stages=[{'no': 1, 'ms': 200000, 'dnf': False}]),
+                            dict(SEATS[1], place=2, totalMs=270000, gapMs=70000, dnfs=1, stages=[{'no': 1, 'ms': 270000, 'dnf': True}])]}, **kw)
+    return {'code': 'ABCD2345', 'state': 'open', 'max': 8, 'seats': SEATS, 'knocking': [], 'mode': 'rally', 'rally': r,
+            'turn': dict(SEATS[1], no=2, skipped=False, ch=CH)}
+
+
+def official(what='ss1', **anna):
+    return {'code': 'ABCD2345', 'state': 'open', 'max': 8, 'seats': SEATS, 'knocking': [{'seat': 30, 'name': 'Jo'}], 'mode': 'official',
+            'official': {'what': what, 'id': 'x', 'over': False, 'hidden': what == 'cp', 'seats': [
+                dict(SEATS[0], ready=False, driven=False, status=None, totalMs=None), dict(SEATS[1], **dict(dict(ready=True, driven=False, status=None, totalMs=None), **anna)),
+                dict(SEATS[2], guest=True)]}}
+
+
+class Case(unittest.TestCase):
+    def setUp(self):
+        self.dir = tempfile.mkdtemp()
+        for p in (mock.patch.object(settings, 'DIR', self.dir),
+                  mock.patch.object(party.threading, 'Thread', lambda target, daemon=None: types.SimpleNamespace(start=target))):
+            p.start()
+            self.addCleanup(p.stop)
+        a = self.a = app_stub()
+        a.api.base, a.api.seat = 'https://acrdaily.com', None
+        a.dailies, a._tt_running = {}, lambda: False
+        a.casual = types.SimpleNamespace(options={'cars': [{'id': 'CarId', 'name': 'Car', 'cls': 'Rally2'}, {'id': 'Other', 'name': 'Other', 'cls': 'Rally4'}]}, refresh=lambda force=False: None)
+        a.party = self.p = party.Party(a)
+        self.p._at = float('inf')                  # (no polling by itself)
+        mem = {}
+        self.ig = mock.Mock()
+        self.ig.app, self.ig.mem = a, lambda t: mem.setdefault(t, {})
+
+    def page(self):
+        n = ig_party.page(self.ig)
+        self.assertEqual(check(n), [])
+        return json.dumps(n, ensure_ascii=False)
+
+
+class Rally(Case):
+    def test_the_next_driver_s_stage_goes_to_the_game_under_their_name(self):
+        self.p.party = rally()
+        self.assertIn('ANNA', self.page())
+        ig_party.click(self.ig, 'start', None)
+        self.a._tt_drive_go.assert_called_once_with(party.PT_SLOT)
+        t = self.a.tt[party.PT_SLOT]
+        self.assertEqual((t['ch']['who'], t['ch']['id'], t['whole']), ('Anna', CH['id'], None))
+        self.assertEqual([e['name'] for e in t['board']['entries']], ['Gran'], 'the stage\'s times so far, to stand against at the line')
+        self.assertEqual((ttui.parse_id(CH['id']), ttui.label(party.PT_SLOT), ttui.listed(self.a.tt)), (party.PT_SLOT, 'PARTY', {}))
+        self.assertIs(ttui.TimeTrialUI.crew_for(self.a, CH['id']), self.p)
+
+    def test_the_time_goes_to_the_party_again_until_it_is_there(self):
+        self.p.party = rally()
+        self.a.api.party_act.side_effect = api_mod.ApiError('no connection', unreachable=True)
+        done = {'challengeId': CH['id'], 'status': 'finished', 'totalMs': 245000, 'official': {'penaltyMs': 5000}}
+        self.p.on_result(done)
+        self.p.on_result(dict(done))                 # (the result told twice: once is enough)
+        self.assertEqual(len(self.p.unsent), 1)
+        ig_party.click(self.ig, 'start', None)
+        self.a._tt_drive_go.assert_not_called()      # (not the same driver's turn again while their time is on its way)
+        self.a.api.party_act.side_effect = None
+        self.a.api.party_act.return_value = {'party': rally(no=2, queue=[SEATS[0]])}
+        self.p._send()
+        self.a.api.party_act.assert_called_with('ABCD2345', 'time', {'seat': 21, 'no': 2, 'status': 'finished', 'totalMs': 245000, 'penaltyMs': 5000})
+        self.assertEqual((self.p.unsent, self.p.said), ([], 'Anna · 4:05.000'))
+        self.p.on_result({'challengeId': CH['id'], 'status': 'dnf', 'totalMs': None, 'reason': 'restarted'})
+        self.assertEqual(self.a.api.party_act.call_args[0][2], {'seat': 21, 'no': 2, 'status': 'dnf'})
+        self.a.api.copilot_runs.assert_not_called()
+
+    def test_each_driver_goes_on_with_their_own_car(self):
+        whole = {'v': 1, 'at': 1, 'car': {'dents': 1}}
+        with mock.patch('acr_daily.ingamedrive.read_finish_car', return_value=whole):
+            self.p.watch_run({'ch': dict(CH, id='pt:7/1/21')}, None, ['finished'])
+        again = party.Party(self.a)                  # (the app started again: nothing lost)
+        r = rally()['rally']
+        two, served = stages()[1], stages(True)[1]
+        self.assertEqual(again.car_for(21, 'CarId', r, two), whole)
+        self.assertIsNone(again.car_for(22, 'CarId', r, two), 'somebody else\'s is not mine')
+        self.assertIsNone(again.car_for(21, 'CarId', r, served), 'a service: repaired')
+        self.assertIsNone(again.car_for(21, 'Other', r, two), 'another car')
+        self.assertIsNone(again.car_for(21, 'CarId', dict(r, damage='fresh'), two))
+        self.assertIsNone(again.car_for(21, 'CarId', r, dict(two, no=3)), 'a DNF in between: a repaired car')
+        again.rally({'random': 3})
+        self.assertIsNone(again.car_for(21, 'CarId', r, two), 'a new rally')
+
+    def test_a_car_of_one_s_own_and_a_skip(self):
+        d = rally(car=None)
+        d['turn'] = dict(SEATS[1], no=2, skipped=False, needsCar=True)
+        self.p.party = d
+        self.assertIn('party.turncar', self.page())
+        ig_party.click(self.ig, 'turncar', None)
+        self.assertIn('Other', self.page())
+        self.a.api.party_act.return_value = {'party': d}
+        ig_party.click(self.ig, 'pick', 'p1')
+        self.a.api.party_act.assert_called_with('ABCD2345', 'car', {'seat': 21, 'car': 'Other'})
+        ig_party.click(self.ig, 'skip', None)
+        self.a.api.party_act.assert_called_with('ABCD2345', 'skip', {'seat': 21})
+        d['turn']['skipped'] = True
+        n = self.a.api.party_act.call_count
+        ig_party.click(self.ig, 'skip', None)
+        self.assertEqual(self.a.api.party_act.call_count, n, 'asked first: it is a DNF')
+        self.ig.ask.assert_called_once()
+
+
+class Official(Case):
+    def anna(self):
+        return self.p.party['official']['seats'][1]
+
+    def test_a_daily_from_a_seat_and_let_go_once_it_is_over(self):
+        self.p.party = official()
+        page = self.page()
+        self.assertIn('party.drive:21', page)
+        self.assertIn('party.drive:20', page, 'the host\'s own needs no phone')
+        self.assertNotIn('party.drive:22', page, 'a guest has no account')
+        ig_party.click(self.ig, 'drive', '21')
+        self.a.drive_click.assert_not_called()       # (asked first: are they at the wheel)
+        self.ig.ask.call_args[0][3]()
+        self.a.drive_click.assert_called_once_with(1, confirm=False)
+        self.assertEqual((self.a.api.seat['id'], who.driver(self.a)), ('21', ANNA))
+        j = types.SimpleNamespace(state='running')
+        self.a.dailies = {1: {'judge': j}}
+        self.p.tick(100)
+        party.release(self.a)
+        self.assertIsNotNone(self.a.api.seat, 'never during a run')
+        j.state = 'finished'
+        r = who.stamp(self.a, {'challengeId': 'x'})
+        self.p.tick(101)
+        self.p.tick(101 + party.RELEASE_S - 1)
+        self.assertIsNotNone(self.a.api.seat)
+        self.p.tick(101 + party.RELEASE_S)
+        self.assertEqual((self.a.api.seat, self.p.turn), (None, None))
+        self.assertEqual((r['driver'], r['seat'], r['host']), (ANNA, '21', HOST))
+        self.assertEqual(who.driver(self.a), HOST, 'and what comes next is the host\'s own')
+
+    def test_the_host_s_own_go_is_nobody_s_seat(self):
+        self.p.party = official('tt1')
+        self.p.drive_official(self.p.party['official']['seats'][0])
+        self.a.tt_drive.assert_called_once_with(1, confirm=False)
+        self.assertIsNone(self.a.api.seat)
+
+    def test_not_started_after_all(self):
+        self.p.party = official()
+        self.p.drive_official(self.anna())
+        self.assertIn('party.cancel', self.page())
+        ig_party.click(self.ig, 'cancel', None)
+        self.assertEqual((self.a.api.seat, self.p.turn), (None, None))
+        # a DRIVE of the host's own from DAILIES: not for Anna
+        self.p.drive_official(self.anna())
+        from acr_daily import ig_daily
+        ig_daily.click(self.ig, 'drive', '1')
+        self.assertIsNone(self.a.api.seat)
+
+    def test_codriver_makes_the_driver_s_lobby(self):
+        self.p.party = official('cp')
+        self.a.copilot = mock.Mock()
+        self.assertIn('secret', self.page())
+        self.p.drive_official(self.anna())
+        self.a.copilot.create.assert_called_once_with('driver', True)
+        self.assertEqual(self.ig.tab if self.ig is self.a.ingame_app else self.a.ingame_app.tab, 'copilot')
+
+    def test_a_stake_paid_on_the_phone_is_not_asked_for_here(self):
+        x = types.SimpleNamespace(api=types.SimpleNamespace(seat=None, configured=True), s={'token': 't', 'steamId': HOST},
+                                  credits={'enabled': True, 'signedIn': True, 'balance': 0}, dailies={2: {'ch': {'wager': {'stake': 100}, 'slot': 2}}})
+        x._wager_entered = lambda ch: False
+        self.assertTrue(app_mod.App._needs_stake(x, 2))
+        self.assertEqual(app_mod.App._stake_offer(x, 2)[0], 'no', 'the host has no credits')
+        x.api.seat = {'id': '21', 'steamId': ANNA}
+        self.assertFalse(app_mod.App._needs_stake(x, 2))
+        self.assertIsNone(app_mod.App._stake_offer(x, 2))
+
+
+class Pages(Case):
+    def test_every_state_draws_and_its_buttons(self):
+        self.assertIn('party.new', self.page())
+        self.a.api.party_new.return_value = {'party': dict(official(), mode=None, official=None)}
+        ig_party.click(self.ig, 'new', None)
+        page = self.page()
+        for w in ('party.rally', 'party.official:ss1', 'party.ok:30', 'qr2-', 'ABCD2345', 'GUEST', 'HOST'):
+            self.assertIn(w, page)
+        self.assertEqual(self.p.url(), 'https://acrdaily.com/p/ABCD2345')
+        self.a.api.party_act.return_value = {'party': self.p.party}
+        ig_party.text(self.ig, 'guest', ' Gran ')
+        ig_party.click(self.ig, 'add', None)
+        self.a.api.party_act.assert_called_with('ABCD2345', 'guest', {'name': 'Gran'})
+        self.assertEqual(self.ig.mem('party')['guest'], '')
+        ig_party.click(self.ig, 'n', '8')
+        ig_party.click(self.ig, 'onecar', None)
+        ig_party.click(self.ig, 'pick', 'p0')
+        ig_party.click(self.ig, 'damage', 'carry0')
+        ig_party.click(self.ig, 'rally', None)
+        self.a.api.party_act.assert_called_with('ABCD2345', 'rally', {'random': 8, 'car': 'CarId', 'damage': 'carry', 'repair': 0})
+        self.a.api.party_act.side_effect = api_mod.ApiError('this party is full', 409)
+        ig_party.click(self.ig, 'official', 'ss1')
+        self.assertIn('this party is full', self.page())
+        self.p.party = rally(over=True, queue=[])
+        self.p.party.pop('turn')
+        self.assertIn('ME WINS', self.page())
+        for kw in ({'driven': True, 'status': 'finished', 'totalMs': 200000}, {'driven': True, 'status': 'dnf'}, {'driven': True}, {'ready': False}):
+            self.p.party = official(**kw)
+            self.page()
+        self.a.api.party_act.side_effect = None
+        self.a.api.party_act.return_value = {'party': {'state': 'over'}}
+        self.p.end()
+        self.assertIn('party.new', self.page())
+
+
+if __name__ == '__main__':
+    unittest.main()

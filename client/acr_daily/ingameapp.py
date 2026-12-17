@@ -57,7 +57,7 @@ TABS = (('home', _('HOME')), ('events', _('EVENTS'))) + (
     ('comp', _('ONLINE RALLIES')), ('career', _('CAREER')), ('watch', _('WATCH')),
     ('inbox', _('INBOX')), ('profile', _('PROFILE')), ('settings', _('SETTINGS')))
 # each tab's page (ig_<name>.py); 'daily' and 'tt' are EVENTS' sub-tabs, each its own page still
-PAGES = {'home': 'ig_home', 'events': 'ig_events', 'daily': 'ig_daily', 'tt': 'ig_tt', 'copilot': 'ig_copilot', 'casual': 'ig_casual',
+PAGES = {'home': 'ig_home', 'events': 'ig_events', 'daily': 'ig_daily', 'tt': 'ig_tt', 'copilot': 'ig_copilot', 'casual': 'ig_casual', 'party': 'ig_party',
          'live': 'ig_ranked', 'comp': 'ig_comp', 'watch': 'ig_watchlist', 'interviews': 'ig_interviews',
          'watchtabs': 'ig_watchtabs', 'inbox': 'ig_inbox',
          'profile': 'ig_profile', 'settings': 'ig_settings', 'replay': 'ig_replay',
@@ -266,6 +266,9 @@ class InGameApp:
         if getattr(app, 'casual', None) is None:     # CASUAL, up to four (casual.py, ig_casual.py)
             from .casual import Casual
             app.casual = Casual(app)
+        if getattr(app, 'party', None) is None:      # PARTY, hotseat (party.py, ig_party.py)
+            from .party import Party
+            app.party = Party(app)
         if getattr(app, 'hardcore', None) is None:   # REMIX, the hardcore daily (hardcore.py, ig_daily.py's 3rd card)
             from .hardcore import Hardcore
             app.hardcore = Hardcore(app)
@@ -371,7 +374,7 @@ class InGameApp:
             self.event(what, rest)
         self.drives.check(now)
         self._dialog_upkeep()
-        for name in ('copilot', 'casual', 'custom_crew'):   # (COPILOT, CASUAL, a CUSTOM crew: its link and voice)
+        for name in ('copilot', 'casual', 'custom_crew', 'party'):   # (COPILOT, CASUAL, a CUSTOM crew: its link and voice; PARTY)
             cp = getattr(self.app, name, None)
             if cp is not None:
                 try:
