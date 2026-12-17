@@ -46,13 +46,10 @@ def _banner(title, line, colour, kind=None, n_stars=None):
 
 
 def _toast(words):
-    """A daily task done: a note at the right (the user, 17 Dec 2026: "Remove 'Daily Tasks' on the right hand side, it
-    looks bad. If a daily task is done, show a notification on the right saying it's done")."""
-    return box(row(_pic('task', 34), sp(10),
-                   col(txt(_('DAILY TASK DONE'), 13, 'bold', GOLD, sp=140), txt(words, 16, 'semi', WHITE, wrap=True)),
-                   va='c'),
-               bg=NAVY, a=NA, p=[10, 6, 16, 6])
-
+    """A daily task done: a tick and the task, at the right (the user, 17 Dec 2026: "it should be the name of the daily
+    task and some TICK")."""
+    return box(row(_pic('tick', 40), sp(12), txt(words, 19, 'bold', WHITE, wrap=True, fill=1, va='c'), va='c'),
+               bg=NAVY, a=NA, p=[10, 8, 18, 8])
 
 def overlay(ig, now=None):
     """-> the free roam's tree over the stage, or None (not driving freely in the school). At the top in the middle a

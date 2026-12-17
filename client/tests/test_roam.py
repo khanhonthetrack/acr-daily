@@ -433,7 +433,9 @@ class Pages(Base):
         r.toasts = [{'words': 'Reach 130 km/h', 'at': r.prev[0]}]
         node = ig_roam.overlay(ig, now=r.prev[0])
         self.assertEqual(ingamekit.check(node), [])
-        self.assertIn('DAILY TASK DONE', str(node))
+        self.assertIn('Reach 130 km/h', str(node), 'the task by its name')
+        self.assertIn('tick-v', str(node), 'and a tick')
+        self.assertNotIn('DAILY TASK DONE', str(node))
         r.on = False
         self.assertIsNone(ig_roam.overlay(ig))
         ds = r.daily()

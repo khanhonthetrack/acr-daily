@@ -17,7 +17,8 @@ except ImportError:                       # (no Pillow: no pictures, the words s
 
 SIZE = 256
 COLOURS = {'trap': (255, 138, 0), 'drift': (46, 155, 255), 'climb': (48, 209, 88), 'lap': (48, 209, 88),
-           'air': (191, 90, 242), 'catmouse': (255, 214, 10), 'task': (255, 214, 10), 'daily': (227, 6, 19)}
+           'air': (191, 90, 242), 'catmouse': (255, 214, 10), 'task': (255, 214, 10), 'daily': (227, 6, 19),
+           'tick': (48, 209, 88)}
 KINDS = tuple(COLOURS) + ('star', 'star_off', 'mic')
 VERSION = 1                               # (a new drawing: a new file, the game's cached texture not reused)
 
@@ -156,6 +157,9 @@ def draw(kind):
         d.line(P(128, 142, 128, 100), fill=W, width=10 * k)
         d.line(P(128, 142, 160, 118), fill=W, width=10 * k)
         d.ellipse(P(118, 132, 138, 152), fill=W)
+    elif kind == 'tick':
+        # a big tick: a daily task done (the user, 17 Dec 2026: "the name of the daily task and some TICK")
+        d.line(P(74, 132, 112, 170, 184, 92), fill=W, width=26 * k, joint='curve')
     elif kind == 'task':
         # a ticked box: the day's tasks
         d.rounded_rectangle(P(66, 66, 190, 190), radius=16 * k, outline=W, width=10 * k)
