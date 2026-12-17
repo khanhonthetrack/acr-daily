@@ -1,40 +1,44 @@
-# The installer, and antivirus false alarms
+# The installer, signing and antivirus false alarms
 
-The user, 24 Nov 2026: "Work on the app being not clearly seen as virus for browsers and windows. The end product should
-be a zip. Consider building an app as an installer (which installs things, and ask to make a desktop copy etc). Signing /
-having a certificate is for later."
+Unknown programs from small projects get flagged by heuristic antivirus engines and by browsers' download checks. The
+release is shaped to look like an ordinary Windows program.
 
-## What a release has now (.github/workflows/release.yml)
+## What players get
 
-| File | What | Who uses it |
-|---|---|---|
-| `ACR-Daily-<version>.zip` | `ACR-Daily-Setup.exe` + `README.txt` | the website's download (switch `DOWNLOAD_URL` in server/wrangler.toml to it with the first release that has it) |
-| `ACR-Daily-Setup.exe` | Inno Setup installer (client/installer.iss) of the one-dir build (client/build_folder.bat) | new players; installed apps' UPDATE (updater.py `download_setup` / `run_setup`, silent, `/UPDATE=1`) |
-| `ACR-Daily.exe` | the one-file exe, as before | the apps already out there: their UPDATE swaps this file in |
+The website's download is a zip holding `ACR-Daily-Setup.exe` and a README. The installer (Inno Setup,
+`client/installer.iss`) installs for the current user only, into `%LOCALAPPDATA%\Programs\ACR Daily`: no administrator
+rights, no UAC prompt. It adds a Start menu entry, a desktop shortcut if the player ticks it, and an uninstaller in
+Windows' Apps list. Installed apps update by running the next version's installer silently.
 
-Each with its `.sha256` and a GitHub build attestation (`gh attestation verify <file> --repo khanhonthetrack/acr-daily`).
+## Why it's built this way
 
-The installer: per user (`{localappdata}\Programs\ACR Daily`, no administrator, no UAC prompt), Start menu entry, a
-**desktop shortcut if the player ticks it** (asked on its Tasks page), an uninstaller in Windows' Apps list.
+- **No self-extracting one-file exe.** PyInstaller's `--onefile` unpacks a Python runtime into `%TEMP%` at every start,
+  which is the most-flagged pattern of all. The installed app is a `--onedir` build (`client/build_folder.bat`), so
+  nothing is unpacked at start. The one-file exe is still published for apps that update by swapping it.
+- **No packer.** UPX is off (`--noupx`).
+- **Version information.** The exe and the installer both carry it (`client/make_version_info.py`).
+- **A known installer.** Inno Setup is one of the most common installers on Windows, and engines know it.
+- **The same file for everyone.** SmartScreen and Chrome build reputation per file, from downloads.
 
-## Why this helps
+## Signing
 
-Heuristic antivirus engines (and Chrome / Edge's download checks) weigh, among others:
+The release workflow signs the app, the installed exe and the installer with Authenticode (SHA-256, timestamped)
+when the repository has the secrets `SIGN_PFX_BASE64` and `SIGN_PFX_PASSWORD` (`tools/signing/sign.ps1`); without them
+it builds unsigned. `tools/signing/new-certificate.ps1` makes a self-signed code-signing certificate and prints the
+secrets.
 
-1. **Self-extracting one-file exes** (PyInstaller `--onefile` unpacks a Python runtime into `%TEMP%` at every start):
-   the most-flagged pattern. The installed app is `--onedir`: nothing unpacked at start.
-2. **Packers** (UPX): not used (`--noupx`).
-3. **No version info**: the exe carries it (make_version_info.py); the installer too.
-4. **Unknown installers vs known ones**: Inno Setup is one of the most common installers on Windows; engines know it.
-5. **Reputation** (SmartScreen, Chrome): grows with downloads of the *same* file; signing carries it across versions.
+A self-signed signature proves a file hasn't been changed, but Windows doesn't trust it: SmartScreen's "Windows
+protected your PC" stays until the program has a reputation, and the publisher still reads "Unknown". Only a
+certificate from a trusted authority changes that: an OV certificate, Certum's open-source certificate, Azure Trusted
+Signing, or SignPath Foundation's free plan for open-source projects. `sign.ps1` takes any `.pfx`, so only the secret
+would change.
 
-## Next steps (in this order)
+Until then, players see SmartScreen the first time and click **More info › Run anyway**. The website's guide says so.
 
-1. **Release with the installer**, then point the website's download (`DOWNLOAD_URL`) at the zip.
-2. **Report false positives** for each release the day it is out (free, usually cleared in 1-3 days):
-   - Microsoft Defender: https://www.microsoft.com/wdsi/filesubmission (as "Software developer", "Incorrectly detected")
-   - VirusTotal: upload the zip, then use each flagging vendor's false-positive form (the VirusTotal page links them).
-3. **Code signing (later)**: **SignPath Foundation** signs open-source projects for free (https://signpath.org: apply
-   with the GitHub repository; signing then runs in the release workflow). Otherwise Azure Trusted Signing (about
-   USD 10 a month) or an OV certificate. A signed installer + signed exe removes "Unknown publisher" and builds
-   SmartScreen reputation across versions.
+## When a release gets flagged
+
+Report false positives the day a release is out; it's free and usually cleared in one to three days.
+
+- Microsoft Defender: <https://www.microsoft.com/wdsi/filesubmission> (as a software developer, "incorrectly
+  detected").
+- VirusTotal: upload the zip, then use each flagging vendor's false-positive form (VirusTotal links them).

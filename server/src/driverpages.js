@@ -79,6 +79,25 @@ td.up{color:var(--good)}td.down{color:var(--bad)}
 tr.me td{background:#1A0B0C}
 td.drv a{text-decoration:none}td.drv a:hover{text-decoration:underline}
 .av{width:22px;height:22px;border-radius:50%;object-fit:cover;vertical-align:-6px;margin-right:8px}
+nav.dtabs{display:flex;gap:2px;margin:26px 0 0;border-bottom:1px solid var(--line2);overflow-x:auto;scrollbar-width:none}
+nav.dtabs::-webkit-scrollbar{display:none}
+nav.dtabs button{flex:none;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--fg2);
+  font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:13px 16px;cursor:pointer;white-space:nowrap}
+nav.dtabs button:hover{color:var(--fg)}nav.dtabs button.on{color:var(--fg);border-bottom-color:var(--acc)}
+/* a phone (the user, 14 Dec 2026: how the tabs look on a phone): a visitor's four fit; more (my own page) scroll sideways,
+   faded at the edge that has more */
+@media(max-width:560px){nav.dtabs button{font-size:13.5px;letter-spacing:.07em;padding:12px 9px}}
+nav.dtabs.mr{-webkit-mask-image:linear-gradient(90deg,#000 80%,transparent);mask-image:linear-gradient(90deg,#000 80%,transparent)}
+nav.dtabs.ml{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%);mask-image:linear-gradient(90deg,transparent,#000 20%)}
+nav.dtabs.ml.mr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)}
+section.dtab>h2:first-child{margin-top:26px}section.dtab .editcard:first-child{margin-top:22px}
+.calbtns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}.calbtns.more{margin-top:8px}
+.calbtns .lbl{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--fg2);margin-right:4px}
+.callist{margin-top:14px;border-top:1px solid var(--line)}
+.callist .item .t{font-size:18px;text-transform:none}
+.callist .badge.now{color:var(--good);border-color:var(--good)}
+.callist .s .badge{margin-right:6px;vertical-align:1px}
+.calhow{margin:14px 0 0;padding-left:18px;color:var(--fg2);font-size:13.5px;line-height:1.5;max-width:760px}
 @media (max-width:760px){.dhead{gap:14px}.bigav{width:64px;height:64px}}
 </style>`;
 
@@ -117,16 +136,44 @@ export function driverPage(sid, env, meta = {}) {
     <div class="dhead"><img class="bigav" id="av" alt="" hidden><div style="min-width:0"><h1 id="name">…</h1><div class="sub" id="sub"></div></div></div>
     <div class="facts" id="facts"></div>
     <div class="row" style="margin-top:18px" id="acts"></div><div class="msg" id="m"></div></div>
-  <div id="edit"></div>
-  <h2>${t('Rating')}</h2><div id="rating"></div>
-  <h2>${t('Licence')} <small style="font-size:.55em;letter-spacing:.15em;color:var(--fg3)">${t('BETA')}</small></h2><div class="lic" id="licence"></div>
-  <h2 id="achievements">${t('Achievements')} <span class="achn" id="achn"></span></h2><div class="achgrid" id="ach"></div>
-  <h2>${t('Career')}</h2><div class="statgrid" id="stats"></div>
-  <h2>${t('Recent dailies')}</h2><div class="tablewrap"><table id="recent"></table></div>
-  <h2>${t('Ranked')}</h2><div class="tablewrap"><table id="ranked"></table></div>
-  <h2>${t('Championships')}</h2><div id="leagues"></div>
-  <h2>${t('Cups')}</h2><div id="cups"></div>`, `${DRV_JS()}${COUNTRY_JS()}
+  <nav class="dtabs" id="dtabs" role="tablist">
+    <button type="button" role="tab" data-t="overview" class="on">${t('Overview')}</button>
+    <button type="button" role="tab" data-t="results">${t('Results')}</button>
+    <button type="button" role="tab" data-t="events">${t('Events')}</button>
+    <button type="button" role="tab" data-t="achievements">${t('Achievements')}</button>
+    <button type="button" role="tab" data-t="calendar" hidden>${t('Calendar')}</button>
+    <button type="button" role="tab" data-t="page" hidden>${t('Your page')}</button></nav>
+  <section class="dtab" data-t="overview">
+    <h2>${t('Rating')}</h2><div id="rating"></div>
+    <h2>${t('Licence')} <small style="font-size:.55em;letter-spacing:.15em;color:var(--fg3)">${t('BETA')}</small></h2><div class="lic" id="licence"></div>
+    <h2>${t('Career')}</h2><div class="statgrid" id="stats"></div></section>
+  <section class="dtab" data-t="results" hidden>
+    <h2>${t('Recent dailies')}</h2><div class="tablewrap"><table id="recent"></table></div>
+    <h2>${t('Ranked')}</h2><div class="tablewrap"><table id="ranked"></table></div>
+    <div id="wrsw" hidden><h2>World Rally Series ’27</h2><div id="wrs" style="display:flex;flex-wrap:wrap;gap:8px"></div></div></section>
+  <section class="dtab" data-t="events" hidden>
+    <h2>${t('Championships')}</h2><div id="leagues"></div>
+    <h2>${t('Cups')}</h2><div id="cups"></div></section>
+  <section class="dtab" data-t="achievements" hidden>
+    <h2 id="achievements">${t('Achievements')} <span class="achn" id="achn"></span></h2><div class="achgrid" id="ach"></div></section>
+  <section class="dtab" data-t="calendar" hidden><div id="cal"></div></section>
+  <section class="dtab" data-t="page" hidden><div id="edit"></div></section>`, `${DRV_JS()}${COUNTRY_JS()}
   var SID=${JSON.stringify(sid)},D=null;
+  // ---- the page in tabs (the user, 14 Dec 2026: "the website feels a bit too long"): the tab in the address (#results...),
+  // so a link opens it; the old links' #calendar and #achievements too; Calendar and Your page on my own page only
+  function showTab(k,keep){var bs=[].slice.call(document.querySelectorAll('#dtabs button'));
+    if(!bs.some(function(b){return b.dataset.t===k&&!b.hidden}))k='overview';
+    bs.forEach(function(b){var on=b.dataset.t===k;b.className=on?'on':'';b.setAttribute('aria-selected',on?'true':'false')});
+    [].forEach.call(document.querySelectorAll('section.dtab'),function(s){s.hidden=s.dataset.t!==k});
+    var on=bs.filter(function(b){return b.dataset.t===k})[0],n=$('dtabs');
+    if(on&&n.scrollWidth>n.clientWidth)n.scrollLeft=Math.max(0,on.offsetLeft-n.offsetLeft-(n.clientWidth-on.offsetWidth)/2);
+    edges();
+    if(keep)history.replaceState(null,'',location.pathname+location.search+(k==='overview'?'':'#'+k))}
+  // (the faded edges: where the row has more to scroll to)
+  function edges(){var n=$('dtabs');n.classList.toggle('ml',n.scrollLeft>2);n.classList.toggle('mr',n.scrollLeft+n.clientWidth<n.scrollWidth-2)}
+  $('dtabs').addEventListener('scroll',edges,{passive:true});window.addEventListener('resize',edges);
+  [].forEach.call(document.querySelectorAll('#dtabs button'),function(b){b.onclick=function(){showTab(b.dataset.t,true)}});
+  window.addEventListener('hashchange',function(){showTab(location.hash.slice(1))});
   function fact(k){var d=el('div'),b=el('b');for(var i=1;i<arguments.length;i++)add(b,arguments[i]);add(d,el('span','k',k),b);$('facts').appendChild(d)}
   ${ACH_PAGE_JS()}
   function load(){return api('/api/drivers/'+SID).then(render,function(e){$('name').textContent=e.status===404?${tq('No such driver')}:${tq('Driver')};msg('m',e.message)})}
@@ -154,7 +201,9 @@ export function driverPage(sid, env, meta = {}) {
       var ch=el('a','btn',${tq('Challenge to a 1V1')});ch.href='/1v1?to='+d.steamId+'&name='+encodeURIComponent(d.name);add(a,mg,ch)}
     var sp=el('a','btn ghost small',${tq('Steam profile')});sp.href='https://steamcommunity.com/profiles/'+d.steamId;sp.target='_blank';sp.rel='noopener';a.appendChild(sp);
     twitch(d,a,s);
-    if(d.me)edit(d);rating(d);licence(d);achievements(d);stats(d);recent(d);ranked(d);leagues(d);cups(d);if(location.hash==='#achievements'&&!SCROLLED){SCROLLED=true;$('achievements').scrollIntoView()}}
+    [].forEach.call(document.querySelectorAll('#dtabs button[data-t="calendar"],#dtabs button[data-t="page"]'),function(b){b.hidden=!d.me});
+    if(d.me){edit(d);calendar()}rating(d);licence(d);achievements(d);stats(d);recent(d);ranked(d);wrsT(d);leagues(d);cups(d);
+    showTab(location.hash.slice(1))}
 
   // ---- their licence (CAREER > LICENCES, src/licences.js licenceOf): the highest earned, how far into the next
   function licence(d){var b=$('licence'),L=d.licence;b.innerHTML='';if(!L){b.hidden=true;return}b.hidden=false;
@@ -180,7 +229,6 @@ export function driverPage(sid, env, meta = {}) {
 
   // ---- achievements, as Steam shows them: the unlocked ones first (newest first), each its tile, name, what it takes,
   // when, and how many drivers have it; the rest greyed with a lock
-  var SCROLLED=false;
   function achievements(d){var box=$('ach');box.innerHTML='';var got={},n=0;(d.achievements||[]).forEach(function(a){got[a.id]=a;if(a.at)n++});
     $('achn').textContent=F(${tq('{0} of {1}')},n,ACH.length);
     var list=ACH.slice().sort(function(x,y){var a=got[x.id]||{},b=got[y.id]||{};return (b.at||0)-(a.at||0)});
@@ -243,6 +291,10 @@ export function driverPage(sid, env, meta = {}) {
 
   // ---- the ranked rallies they drove (the last 15): when, the series, the rally, where they came, their time; each to
   // its results (/e/<id>)
+  // ---- their World Rally Series trophies (src/wrsapi.js driverWrs): each round on the podium, each season's top three
+  function wrsT(d){var L=d.wrs||[],w=$('wrsw'),b=$('wrs');if(!w||!b)return;b.innerHTML='';w.hidden=!L.length;
+    L.forEach(function(x){var a=document.createElement('a');a.href=x.page;a.style.cssText='display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-left:3px solid '+(x.place===1?'#F5C542':x.place===2?'#D7DCE3':'#CD7F32')+';background:var(--panel);text-decoration:none;color:inherit';
+      a.textContent=(x.round?['🏆','🥈','🥉'][x.place-1]+' ':(x.place===1?'👑 ':'🏅 '))+x.name+(x.round?'':' · '+(x.place===1?'Champion':'P'+x.place));b.appendChild(a)})}
   function ranked(d){var t=$('ranked');t.innerHTML='';var h=el('tr'),L=d.ranked||[];
     [${tq('Day')},${tq('Series')},${tq('Rally')},${tq('Place')},${tq('Time')}].forEach(function(x,i){h.appendChild(el('th',i>=3?'r':null,x))});t.appendChild(h);
     if(!L.length){var tr=el('tr'),td=el('td','empty',${tq('No ranked rallies yet.')});td.colSpan=5;tr.appendChild(td);t.appendChild(tr);return}
@@ -293,6 +345,46 @@ export function driverPage(sid, env, meta = {}) {
     if(d.team){var tl=el('a');tl.href='/t/'+d.team.id;tag(tl,d.team,'tagl');tname(tl,d.team);tl.style.textDecoration='none';add(tm,tl,d.team.captain?el('span','badge owner',${tq('captain')}):null)}
     else{var ct=el('a','btn ghost small',${tq('Create or join a team')});ct.href='/teams';add(tm,el('span','muted',${tq('No team yet.')}),ct)}
     add(card,el('div','msg'));card.lastChild.id='em'}
+  // ---- my calendar (src/calendar.js): every event I'm in, as a calendar Google Calendar, Outlook, Apple Calendar... subscribe
+  // to (the user, 14 Dec 2026: "a personal calendar directly synced"); the next ones listed here
+  var CALK={league:${tq('Championship')},event:${tq('Rally')},h2h:${tq('1V1')},cup:${tq('Cup match')},th2h:${tq('Team 1V1')},tcup:${tq('Team cup match')},
+    live:${tq('Live rally')},custom:${tq('CUSTOM event')},cupround:${tq('Cup round')},tcupround:${tq('Team cup round')}};
+  // each kind in its part's colour, as the app's tags (client ingamekit.COLOUR)
+  var CALC={league:'#5BA8FF',event:'#FF7AC6',h2h:'#FF9F43',th2h:'#FF9F43',cup:'#FFD60A',tcup:'#FFD60A',cupround:'#FFD60A',tcupround:'#FFD60A',live:'#FF4655',custom:'#30D158'};
+  var CALALL=false;
+  function calendar(){var box=$('cal');box.innerHTML='';var card=el('div','card editcard');card.id='calendar';box.appendChild(card);
+    add(card,el('h3',null,${tq('Your calendar')}),el('p','note',${tq('Every event you are in, in your own calendar: championship rounds, rallies, 1V1s, cups, live rallies and CUSTOM events. Subscribe once: it keeps itself up to date as you enter events and as their times change.')}));
+    // (subscribing first: a calendar that fetches it again by itself; the copy to download below, small)
+    var bt=el('div','calbtns');var bm=el('div','calbtns more');add(card,bt,bm);var lst=el('div','callist');var how=el('ul','calhow');var cm=el('div','msg');cm.id='cm';
+    add(card,lst,how,cm);
+    api('/api/me/calendar').then(function(c){var f=c.feed;
+      function b(t,h,cls,own,to){var a=el('a','btn small'+(cls?' '+cls:''),t);a.href=h;if(!own){a.target='_blank';a.rel='noopener'}(to||bt).appendChild(a);return a}
+      bt.appendChild(el('span','lbl',${tq('Subscribe in')}));
+      b(${tq('Google Calendar')},f.google);b(${tq('Outlook.com')},f.outlook,'ghost');b(${tq('Outlook (work or school)')},f.office,'ghost');
+      b(${tq('Apple Calendar')},f.webcal,'ghost',true);
+      var cp=el('button','btn ghost small',${tq('Copy the link')});bm.appendChild(cp);
+      cp.onclick=function(){(navigator.clipboard?navigator.clipboard.writeText(f.ics):Promise.reject()).then(function(){msg('cm',${tq('Link copied. In your calendar app, add a calendar from the internet (a subscription) and paste it.')},true)},function(){prompt(${tq('Your calendar link')},f.ics)})};
+      b(${tq('Download a copy (.ics)')},f.download,'ghost',true,bm);
+      var nw=el('button','btn ghost small',${tq('New link')});bm.appendChild(nw);
+      nw.onclick=function(){if(!confirm(${tq('Make a new link? The old one stops working: subscribe again with the new one wherever you used it.')}))return;
+        nw.disabled=true;api('/api/me/calendar/reset',{}).then(function(){calendar();msg('cm',${tq('A new link: subscribe again with it.')},true)},function(e){nw.disabled=false;msg('cm',e.message)})};
+      how.innerHTML='';[${tq('Google Calendar: opens it on a computer and adds this calendar (Android phones then show it too).')},
+        ${tq('Outlook: Outlook.com for a personal account, work or school for Microsoft 365.')},
+        ${tq('Apple Calendar: on a Mac, an iPhone or an iPad. Thunderbird and other apps: copy the link and add it as a calendar from the internet.')},
+        ${tq('Subscribed, it updates by itself: Apple Calendar and Outlook every few hours, Google Calendar up to once a day. A downloaded copy never changes.')},
+        ${tq('The link is yours alone: anyone who has it sees your events. Shared it by mistake? Make a new one.')}].forEach(function(x){how.appendChild(el('li',null,x))});
+      calList(lst,c.events||[])},function(e){msg('cm',e.message)})}
+  function calWhen(e){var day=e.end-e.start<=86400000;
+    return day?FDATETIME(e.start)+' – '+new Date(e.end).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}):F(${tq('{0} to {1}')},FDATETIME(e.start),FDATETIME(e.end))}
+  function calList(b,L){b.innerHTML='';var now=Date.now();
+    if(!L.length){var l=el('a',null,${tq('rallies page')});l.href='/rallies';b.appendChild(add(el('div','empty'),FN(${tq('Nothing coming yet. Enter a championship, a rally, a cup or a live rally: it shows here and in your calendar. Find one on the {0}.')},l)));return}
+    (CALALL?L:L.slice(0,8)).forEach(function(e){var a=el('a','item');a.href=e.url;var g=el('div','grow');
+      var kb=el('span','badge',CALK[e.kind]||'');if(CALC[e.kind]){kb.style.color=CALC[e.kind];kb.style.borderColor=CALC[e.kind]}
+      add(g,el('div','t',e.title),add(el('div','s'),kb,' ',[e.where,e.car,calWhen(e)].filter(Boolean).join(' · ')));
+      var r=el('div','r');if(e.start<=now)add(r,el('span','badge now',${tq('open now')}),' ',F(${tq('{0} left')},left(e.end)));else add(r,F(${tq('in {0}')},left(e.start)));
+      add(a,g,r);b.appendChild(a)});
+    if(L.length>8){var mo=el('button','btn ghost small',CALALL?${tq('Show fewer')}:F(${tq('Show all {0}')},L.length));mo.style.marginTop='12px';
+      mo.onclick=function(){CALALL=!CALALL;calList(b,L)};b.appendChild(mo)}}
   // a picture cut to its middle square, 256 x 256 JPEG, small enough to send
   function square(f){return new Promise(function(ok,no){var u=URL.createObjectURL(f),i=new Image();i.onload=function(){URL.revokeObjectURL(u);
       var s=Math.min(i.naturalWidth,i.naturalHeight),c=document.createElement('canvas');c.width=c.height=256;

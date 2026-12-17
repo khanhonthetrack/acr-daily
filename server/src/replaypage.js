@@ -25,7 +25,7 @@ export function replayPage(code, meta = null) {
     notLive: t('Not followed by the server while driven'), signed: t('Signed by its driver\'s ACR DAILY, unchanged since'),
     km: t('km driven'), top: t('top speed'), avg: t('average'), resets: t('jumps (resets)'), off: t('off the road'),
     cps: t('checkpoints passed'), gap: t('gap'), download: t('DOWNLOAD'), copy: t('COPY LINK'), copied: t('COPIED'),
-    share: t('MAKE PUBLIC'), unshare: t('MAKE PRIVATE'), ingame: t('In the game: ACR DAILY > REPLAY > OPEN A CODE:'),
+    share: t('MAKE PUBLIC'), unshare: t('MAKE PRIVATE'), ingame: t('In the game: ACR DAILY › WATCH › REPLAY › OPEN A CODE:'),
     speed: t('SPEED'), pedals: t('THROTTLE / BRAKE'), noRoad: t('No road known for this stage: the run is drawn alone.'),
     views: t('views'), action: t('What it did'), finish: t('FINISH'), dnf: t('NOT FINISHED'), penalty: t('penalty'),
   };

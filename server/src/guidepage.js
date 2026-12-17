@@ -1,6 +1,8 @@
-// /guide - how to take part: install, sign in, set up, drive; then the two dailies, the rules, credits, the time trial, 1V1s, cups,
-// leagues, the rating, the driver page, the shop and the inbox, the badges and a short FAQ. The numbers come from the
-// code that applies them (credits.js, h2h.js, cups.js, rating.js, drivers.js), so the page can't drift from the rules.
+// /guide - how to take part: install, sign in, open ACR DAILY in the game, DRIVE; then the dailies (with
+// CODRIVER), the rules, credits, the time trial, ranked and custom events, championships, 1V1s, cups, licences, WATCH,
+// community content, the rating, the driver page, the shop, the inbox, the app's states and a short FAQ. The numbers come
+// from the code that applies them (credits.js, h2h.js, cups.js, rating.js, timetrial.js), so the page can't drift from the
+// rules. The longer version is docs/ in the repository.
 
 // the Steam logo mark (Simple Icons); Steam is a trademark of Valve Corporation
 const STEAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>';
@@ -99,7 +101,8 @@ ${siteHeader(env, { me: true })}
   </div>
   <nav class="toc" aria-label="${t('Contents')}">
     <a href="#start">${t('Set up')}</a><a href="#dailies">${t('The dailies')}</a><a href="#rules">${t('Rules')}</a><a href="#credits">${t('Credits')}</a>
-    <a class="mode m-tt" href="#tt">${t('Time trial')}</a><a class="mode m-1v1" href="#1v1">1V1</a><a class="mode m-cups" href="#cups">${t('Cups')}</a><a class="mode m-ranked" href="#ranked">${t('RANKED')}</a><a class="mode m-leagues" href="#leagues">${t('Championships')}</a><a href="#community">${t('Community tracks')}</a>
+    <a class="mode m-tt" href="#tt">${t('Time trial')}</a><a class="mode m-ranked" href="#ranked">${t('RANKED')}</a><a class="mode m-leagues" href="#leagues">${t('Championships')}</a><a class="mode m-1v1" href="#1v1">1V1</a><a class="mode m-cups" href="#cups">${t('Cups')}</a>
+    <a href="#licences">${t('Licences')}</a><a href="#watch">${t('Watch')}</a><a href="#community">${t('Community')}</a>
     <a href="#rating">${t('Rating')}</a><a href="#driver">${t('Your page')}</a><a href="#shop">${t('Shop')}</a><a class="mode m-inbox" href="#inbox">${t('Inbox')}</a>
     <a href="#app">${t('The app')}</a><a href="#faq">${t('FAQ')}</a>
   </nav>
@@ -114,20 +117,20 @@ ${siteHeader(env, { me: true })}
     </div></li>
     <li><div>
       <h3>${t('Sign in with Steam')}</h3>
-      <p>${t("Click the Steam button at the bottom of the app and sign in on Steam's page. We never see your password.")}</p>
+      <p>${t("Open ACR Daily and click <b>SIGN IN WITH STEAM</b>. With Steam running, it's one click on Steam's own page. We never see your password.")}</p>
       <span class="btn steam">${STEAM} ${t('Sign in with Steam')}</span>
     </div></li>
-
     <li><div>
-      <h3>${t('Click DRIVE')}</h3>
-      <p>${t('The app sets up the stage, car and conditions in your game and starts it. Your old setup is backed up (<b>Restore save</b>).')}</p>
-      <p>${t('Then in the game:')}</p>
-      <p class="path">${t('any key')} <i>›</i> Racing <i>›</i> Rally <i>›</i> Rally Weekend <i>›</i> Start Rally <i>›</i> ${t('J (automatic tyres)')} <i>›</i> Confirm and start rally <i>›</i> Start Stage</p>
-      <p>${t("The app shows {0} when you're on the right stage in the right car.", `<span class="badge ready">${t('READY')}</span>`)}</p>
+      <h3>${t('Open ACR DAILY in the game')}</h3>
+      <p>${t("Press <b>PLAY</b> in the app to start the game. In the game's main menu, go to MULTIPLAYER and press the <b>ACR DAILY</b> tile. Everything is in there, and your wheel, pad or keyboard work in it.")}</p>
+      <p class="path">MULTIPLAYER <i>›</i> ACR DAILY</p>
+      <p>${t('The first time, the app adds a small game mod (UE4SS) that draws ACR DAILY, its timer and its displays in the game, in VR too. If the game was already running, start it again once.')}</p>
     </div></li>
     <li><div>
-      <h3>${t('The game draws the timer')}</h3>
-      <p>${t("The app adds a small game mod (UE4SS) the first time. The game then draws ACR Daily's timer and displays next to its own HUD, in VR too. Their place: SETTINGS › Timer.")}</p>
+      <h3>${t('Press DRIVE')}</h3>
+      <p>${t('Pick the daily, or any event, and press <b>DRIVE</b>. Choose your car, tyres and livery if the event lets you, then <b>START</b>: the game goes straight to the Service Park with the stage, car and conditions set. Press START STAGE.')}</p>
+      <p>${t("The app shows {0} when you're on the right stage in the right car.", `<span class="badge ready">${t('READY')}</span>`)}</p>
+      <p class="small">${t("If ACR DAILY's game mod isn't running, DRIVE restarts the game with the stage set up instead. Your save is backed up first: SETTINGS › Game save › Restore the save puts it back.")}</p>
     </div></li>
     <li><div>
       <h3>${t('Drive')}</h3>
@@ -138,13 +141,15 @@ ${siteHeader(env, { me: true })}
   <h2 id="dailies">${t('The dailies')}</h2>
   <table>
     <tr><td><b>${t('SS1 · free')}</b></td><td>${t('Finish your first run and get {0}.', cr(CREDITS.finish))}</td></tr>
-    <tr><td><b>${t('SS2 · wager')}</b></td><td>${t('Costs {0} to enter. DRIVE asks for the stake first. The house puts in {0} too. After the day, the faster half get {1} back, the rest lose their stake, and anything left goes to the winner. If nobody finishes, everyone gets their stake back.', cr(WAGER.stake), cr(2 * WAGER.stake))}</td></tr>
+    <tr><td><b>${t('SS2 · wager')}</b></td><td>${t('Costs {0} to enter. DRIVE asks for the stake first. The house puts in {0} too. After the day, the faster half get {1} back, the rest lose their stake, and anything left goes to the winner. If nobody finishes, everyone gets their stake back.', cr(WAGER.stake), cr(2 * WAGER.stake))}</td></tr>${env.COPILOT_FROM ? `
+    <tr><td><b>CODRIVER</b></td><td>${t('A daily for two: one drives, the other reads the pace notes from the passenger seat or on a phone. Once a day as the driver and once as the co-driver, and {0} each for a finish.', cr(CREDITS.copilotFinish))}</td></tr>` : ''}
   </table>
 
   <h2 id="rules">${t('Rules')}</h2>
   <table>
     <tr><td><b>${t('First run counts')}</b></td><td>${t('Later runs are practice.')}</td></tr>
     <tr><td><b>${t('Rally Weekend only')}</b></td><td>${t("Runs in other modes are practice. Changing the game's settings or driving aids the event doesn't allow during a stage is a DNF.")}</td></tr>
+    <tr><td><b>${t('Set up by ACR DAILY')}</b></td><td>${t("Only a stage DRIVE took you to counts. A Rally Weekend set up by hand in the game's menus is practice, even with the same settings.")}</td></tr>
     <tr><td><b>${t('Your time')}</b></td><td>${t("The game's official time plus its penalties (Light).")}</td></tr>
     <tr><td><b>${t('Damage')}</b></td><td>${t('Light damage and wear, no failures, manual respawn on.')}</td></tr>
     <tr><td><b>${t('DNF')}</b></td><td>${t('Restart, retire, quit or stop for 30 seconds. A run never finished is a DNF after an hour.')}</td></tr>
@@ -159,16 +164,30 @@ ${siteHeader(env, { me: true })}
     <tr><td><b>${t('Daily bonus')}</b></td><td>${t('{0} each day you open the app or the website.', cr(CREDITS.daily))}</td></tr>
     <tr><td><b>${t('Finish SS1')}</b></td><td>${cr(CREDITS.finish)}.</td></tr>
     <tr><td><b>${t('Finish a time trial')}</b></td><td>${t('{0} for each stage, once a week (TT1 to TT4).', cr(CREDITS.ttFinish))}</td></tr>
-    <tr><td><b>${t('Finish the CODRIVER daily')}</b></td><td>${t('{0} each for the driver and the co-driver.', cr(CREDITS.copilotFinish))}</td></tr>${env.HARDCORE_FROM ? `
-    <tr><td><b>${t('Finish REMIX')}</b></td><td>${t('{0} for a finish: one go a day, Hardcore, no ABS or traction control, no respawns.', cr(CREDITS.hcFinish))}</td></tr>` : ''}
+    <tr><td><b>${t('Finish the CODRIVER daily')}</b></td><td>${t('{0} each for the driver and the co-driver.', cr(CREDITS.copilotFinish))}</td></tr>
     <tr><td><b>${t('Spend them on')}</b></td><td>${t("The SS2 stake, the {0}'s TT2 entry, 1V1 stakes, cup entry fees and {1}.", `<a href="#tt">${t('time trial')}</a>`, `<a href="#shop">${t('the shop')}</a>`)}</td></tr>
   </table>
   <p class="note">${t("You can't buy credits, sell them or give them away.")}</p>
 
   <h2 id="tt"><span class="tag m-tt">${t('TIME TRIAL')}</span>${t('Hotlap all week')}</h2>
   <div class="part">
-    <p>${t("Two stages a week, new every Monday at 00:00 UTC, each with its own car and conditions. Pick one in the app's <b>TIME TRIAL</b> tab and drive it as often as you like until the week ends: only your best time goes on the {0}. After a run, go on from the game's results screen (it saves its time), then Rally Weekend › Start Rally again for another go.", `<a href="/tt">${t('sheet')}</a>`)}</p>
+    <p>${t("Two stages a week, new every Monday at 00:00 UTC, each with its own car and conditions. Find them under <b>EVENTS › TIME TRIAL</b> and drive them as often as you like until the week ends: only your best time goes on the {0}. After a run, leave the game's results screen (it saves your time there) and press <b>DRIVE</b> again for another go.", `<a href="/tt">${t('sheet')}</a>`)}</p>
     ${env.CREDITS_FROM ? `<p>${t("TT{0} is free: no entry fee, no prizes. The other stage's entry is {1}, before your first run on it. When the week is over the top half of its drivers with a time win: their fee back plus a share of everyone else's fees, more for each place higher up. No time set: your fee comes back.", TT.freeSlot, cr(TT.fee))}</p>` : ''}
+  </div>
+
+  <h2 id="ranked"><span class="tag m-ranked">${t('RANKED')}</span>${t('Ranked rallies')}</h2>
+  <div class="part">
+    <p>${t("A ranked rally every hour, four series in turn: Rally2, Rally4 Junior Cup, Group 4 Classics and Sixties Heroes. Register in the app's <b>RANKED</b> tab in the 30 minutes before the hour.")}</p>
+    <p>${t("At the hour its 3 stages are drawn. One car starts at a time: the game shows your place, red while you wait, green when it's your turn. Each rally gets its results page.")}</p>
+    <p>${t('Anyone can set up a live event of their own ({0}): its stages, cars, start time and the gap between cars, for solo drivers or crews of driver and co-driver. Drivers register under <b>MULTIPLAYER › CUSTOM</b> or on the event\'s page.', `<a href="/custom">${t('Custom events')}</a>`)}</p>
+  </div>
+
+  <h2 id="leagues"><span class="tag m-leagues">${t('RALLIES')}</span>${t('Championships')}</h2>
+  <div class="part">
+    <p>${t('Clubs that run their own multi-stage rallies and championships. Free, no credits.')}</p>
+    <p>${t('Anyone can create a rally ({0}); championships are run by Community organizers. In the game they are all under <b>ONLINE RALLIES</b>, with your 1V1s and cups.', `<a href="/rallies/new">${t('Create a rally')}</a>`)}</p>
+    <p>${t('Every championship is listed. Join a public one; ask to join a private one, and its admins accept you. A private rally needs its code.')}</p>
+    <p>${t('An event can have several car classes, and a championship can have divisions such as PRO and AM. Each class and division gets its own standings, in each event and over the season.')}</p>
   </div>
 
   <h2 id="1v1"><span class="tag m-1v1">1V1</span>${t('Challenge a driver')}</h2>
@@ -184,22 +203,22 @@ ${siteHeader(env, { me: true })}
     <p>${t('Anyone can run a cup and decide how the pot is shared: a % for each place, down the bracket. <b>Official</b> cups are ours: prize credits on top, sometimes new stages each round, and posts on {0}.', '<a href="/discord">Discord</a>')}</p>
   </div>
 
-  <h2 id="ranked"><span class="tag m-ranked">${t('RANKED')}</span>${t('Ranked rallies')}</h2>
+  <h2 id="licences">${t('Licences')}</h2>
   <div class="part">
-    <p>${t("A ranked rally every hour, four series in turn: Rally2, Rally4 Junior Cup, Group 4 Classics and Sixties Heroes. Register in the app's <b>RANKED</b> tab in the 30 minutes before the hour.")}</p>
-    <p>${t("At the hour its 3 stages are drawn. One car starts at a time: the game shows your place, red while you wait, green when it's your turn. Each rally gets its results page.")}</p>
+    <p>${t("Five licences, Rookie to World: 75 short tests, each teaching one thing (braking, pace notes, crests, snow, the Scandinavian flick...) with its own car, conditions and a stage made on your PC. Drive a test as often as you like. A medal on every test of a licence earns it, and it shows on your profile.")}</p>
+    <p>${t('In the game: <b>CAREER › LICENCE</b>. Every test, its medal times and its board: {0}.', `<a href="/licences">${t('Licences')}</a>`)}</p>
   </div>
 
-  <h2 id="leagues"><span class="tag m-leagues">${t('RALLIES')}</span>${t('Championships')}</h2>
+  <h2 id="watch">${t('Watch')}</h2>
   <div class="part">
-    <p>${t('Clubs that run their own multi-stage rallies and championships. Free, no credits.')}</p>
-    <p>${t('Every championship is listed. Join a public one; ask to join a private one, and its admins accept you. A private rally needs its code.')}</p>
-    <p>${t('An event can have several car classes, and a championship can have divisions such as PRO and AM. Each class and division gets its own standings, in each event and over the season.')}</p>
+    <p>${t('<b>WATCH</b> shows everyone on a stage right now as a TV broadcast, with commentary in your language: roadside, in-car and helicopter cameras, a live tower and splits. Your replays are under <b>WATCH › REPLAY</b>, and the drivers\' team radio messages under <b>INTERVIEWS</b>.')}</p>
+    <p>${t('Every run is kept on your PC as a replay. If the game loses a finish (it freezes or closes after the line), your replay usually takes the DNF back by itself.')}</p>
   </div>
 
-  <h2 id="community">${t('Community tracks')}</h2>
+  <h2 id="community">${t('Community')}</h2>
   <div class="part">
-    <p>${t("ACR DAILY London: two stages through Westminster. Install it in one click in the app's <b>COMMUNITY</b> tab; DRIVE on a London event offers it if you don't have it.")}</p>
+    <p>${t("Tracks made by the community install in one click from <b>COMMUNITY › TRACKS</b>: London, Lousã, Thiérache, Tossa de Mar, the Côte d'Opale and Créquy stages, and JAnVi's demo. Rallies, championships and time trials can use them, and DRIVE offers to install one you don't have.")}</p>
+    <p>${t("<b>COMMUNITY</b> also has the drivers' liveries ({0}), installed in one click, car setups to share and use ({1}), and the remixed stages drivers liked best ({2}).", `<a href="/liveries">${t('Liveries')}</a>`, `<a href="/setups">${t('Setups')}</a>`, '<a href="/remixer">ACR Remixer</a>')}</p>
   </div>
 
   <h2 id="rating">${t('Rating')}</h2>
@@ -210,6 +229,7 @@ ${siteHeader(env, { me: true })}
   <h2 id="driver">${t('Your page and teams')}</h2>
   <div class="part">
     <p>${t("Every driver has a page ({0}) with their rating, results, stats and achievements. On yours you can set a name (one change a week), a picture, your flag and a team. A team's coloured tag shows next to its drivers' names ({1}).", `<a href="/me">${t('yours')}</a>`, `<a href="/teams">${t('teams')}</a>`)}</p>
+    <p>${t("<b>PROFILE › CALENDAR</b> puts every event you've entered in Google Calendar, Outlook or Apple Calendar, and keeps it up to date.")}</p>
   </div>
 
   <h2 id="shop">${t('Shop')}</h2>
@@ -227,7 +247,8 @@ ${siteHeader(env, { me: true })}
     <tr><td><span class="badge muted">${t('STANDBY')}</span></td><td>${t('Waiting for the game, stage or car.')}</td></tr>
     <tr><td><span class="badge ready">${t('READY')}</span></td><td>${t('Right stage and car. Timing starts with the stage clock.')}</td></tr>
     <tr><td><span class="badge live">${t('LIVE')}</span></td><td>${t('On the stage.')}</td></tr>
-    <tr><td><span class="badge">${t('FINISHED')}</span></td><td>${t("Your time is sent 3 seconds after the finish line: the stage clock at the line plus the game's penalties.")}</td></tr>
+    <tr><td><span class="badge muted">${t('NOT COUNTING')}</span></td><td>${t("On a stage, but this run won't count: practice, or not set up by ACR DAILY. The strip says why.")}</td></tr>
+    <tr><td><span class="badge">${t('FINISHED')}</span></td><td>${t('Your time is sent once the game saves it on the results screen: its stage time plus its penalties, including any given just after the line.')}</td></tr>
     <tr><td><span class="badge live">${t('DNF')}</span> / <span class="badge live">${t('INVALID')}</span></td><td>${t('Restarted or quit / missed part of the route.')}</td></tr>
   </table>
   <p class="lead">${t('In the game: a stage strip with you, the leaders and anyone else on the stage, and ghost cars of the drivers on it right now.')}</p>
@@ -248,15 +269,17 @@ ${siteHeader(env, { me: true })}
     <dt>${t('Why is DRIVE locked on SS2?')}</dt>
     <dd>${t('It needs a {0} credit stake. Short? Finish SS1 ({1}) and come back tomorrow ({2}).', WAGER.stake, CREDITS.finish, CREDITS.daily)}</dd>
     <dt>${t('Where are my 1V1 and cup matches?')}</dt>
-    <dd>${t("In the app's <b>1V1</b> and <b>CUPS</b> tabs.")}</dd>
+    <dd>${t('In ACR DAILY, under <b>ONLINE RALLIES › 1V1</b> and <b>CUPS</b>.')}</dd>
+    <dt>${t("The ACR DAILY tile isn't in the game.")}</dt>
+    <dd>${t("Start the game with the app's <b>PLAY</b> and keep the app open while you play. The first time, the app adds its game mod: if the game was already running, start it again.")}</dd>
     <dt>${t('How do I update?')}</dt>
-    <dd>${t('Click the red <b>UPDATE</b> bar in the app.')}</dd>
+    <dd>${t('Click <b>UPDATE</b> in the ACR Daily window when it shows. The app installs the new version by itself.')}</dd>
     <dt>${t("The timer doesn't show in the game.")}</dt>
     <dd>${t('Start the game again after the app first adds its mod, and check SETTINGS › Timer › Show the timer.')}</dd>
-    <dt>${t('Can I drive without signing in?')}</dt>
-    <dd>${t('Yes. Your run is sent when you sign in, if the stage is still open.')}</dd>
+    <dt>${t('My time went missing.')}</dt>
+    <dd>${t('Most lost finishes come back by themselves through your replay. If yours doesn\'t, open SETTINGS › Game save › <b>Send diagnostics</b> in the game: it sends us the app\'s notes and your save.')}</dd>
     <dt>${t('Does the app change my game?')}</dt>
-    <dd>${t('The stage setup in your save, when you click DRIVE, with a backup, and a small game mod (UE4SS) that draws its displays. A rally you had in progress is set aside and <b>PUT BACK</b> returns it. <b>AUTO</b> (off by default) clicks through the menus for you and stops when you touch the keyboard or mouse.')}</dd>
+    <dd>${t('DRIVE sets the stage up in the game, and writes it into your save when the game has to restart (with a backup). The app adds a small game mod (UE4SS) that draws ACR DAILY in the game. A rally you had in progress is set aside and <b>PUT BACK</b> returns it. Community tracks and liveries go in only when you install them.')}</dd>
     <dt>${t('Can I see how a run was driven?')}</dt>
     <dd>${t('Click a time on the timing sheet.')}</dd>
     <dt>${t('Something went wrong. Where do I tell you?')}</dt>

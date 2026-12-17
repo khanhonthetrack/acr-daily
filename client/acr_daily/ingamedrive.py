@@ -98,6 +98,8 @@ def setup_of(stages, car_id, rules=None, tail=False, own_setup=False):
         s = {'track': st['stage'], 'day': int(st['day']), 'service': bool(st.get('service')),
              'weather': rallyweekend.WEATHERS.index(st['weather']), 'start': float(st['start']),
              'wet': rallyweekend.WETNESS.get(st['weather'], 0.0)}
+        if s['service']:                                # (its service park's kind: the game's Default, Short or Long)
+            s['zone'] = rallyweekend.zone_of(st)
         # dynamic weather (an event's turnsTo): the game's own, from the server's seed, its time at 1x and held by the
         # mod until the stage clock starts (drive.lua weather_hold): the same change at the same second of
         # everyone's run

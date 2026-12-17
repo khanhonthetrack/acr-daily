@@ -1,5 +1,5 @@
-"""ACR Remixer (github.com/vale981/acr-remixer, GPL-3.0-or-later, by hiro98 and its contributors), for REMIX
-(hardcore.py): it makes a stage nobody has driven by cutting one of the game's stages into pieces and joining them in a
+"""ACR Remixer (github.com/vale981/acr-remixer, GPL-3.0-or-later, by hiro98 and its contributors), for the
+licence tests and events' remixed stages: it makes a stage nobody has driven by cutting one of the game's stages into pieces and joining them in a
 new order, on this PC from this PC's own game files (nothing of the game's comes from or goes anywhere).
 
 ACR DAILY runs it as a program of its own (its command line: `build`, `install`, `uninstall`), never as part of the
@@ -10,7 +10,7 @@ app. Which one (backend()):
      into the app's folder, checked, and its backend taken out of it (the window carries it whole: unpack_backend).
 
 The day's stage is three numbers (level, seed, length) and the remixer's version: the same make the same stage, with
-the same name in the game (hardcore.js stageNames): SG<seed>L<length><stage>. Made into the app's folder (remix\\),
+the same name in the game (remixstages.js stageNames): SG<seed>L<length><stage>. Made into the app's folder (remix\\),
 then put into the game's Paks\\~mods (the remixer's install: its files and its shared menu tables), with the game
 closed: the game reads its mods as it starts. ACR DAILY's stage list for all sets (stagelist.py) is made again after,
 so the stage shows with every other set's.
@@ -30,11 +30,12 @@ import shutil
 import struct
 import subprocess
 import sys
+import threading
 import time
 
 from . import settings
 
-# The releases the app can fetch (GitHub's own SHA-256 of each asset). A day asks for one by version (hardcore.js
+# The releases the app can fetch (GitHub's own SHA-256 of each asset). A stage asks for one by version (remixstages.js
 # HC.remixer); a version not here can only be made with a backend already on the PC.
 VERSIONS = {
     '0.4.3': {'url': 'https://github.com/vale981/acr-remixer/releases/download/v0.4.3/acr-remixer.exe',
@@ -44,7 +45,7 @@ VERSIONS = {
               'size': 64620544, 'sha256': 'd97d8a1fdaf1ed4f3c35483f8b3983ea46b9d4c666164d81b98ae6024cb1d9e7'},
     # ACR DAILY's own build (remixer/ in its repository, remixer/ACRDAILY.md: the upstream after 0.4.5 and fixes for
     # invisible walls, props without collision, gaps at the joins, builds stuck finishing): the backend alone ('bare'),
-    # from .github/workflows/remixer.yml; REMIX from 12 Dec 2026 (hardcore.js remixerFor), the licences (licences.js LC)
+    # from .github/workflows/remixer.yml; the licences (licences.js LC)
     '0.4.5-acrd.1': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.1/'
                              'stagegen-backend.exe',
                      'size': 58232737, 'sha256': '38aad9a95854e6b85cc69ae5bc279e2b4dcfac3cc05da617d309dd2b22237c38',
@@ -114,14 +115,51 @@ VERSIONS = {
                               'stagegen-backend.exe',
                       'size': 58255868, 'sha256': 'eb02ae669d48143c39333f7a3f62bc30f38ac342cad22d608ad56d395624d503',
                       'bare': True},
+    # (14 Dec 2026: room to stop after a licence test's finish on Fredriksberg, ACRDAILY.md 23-25: 9 m before)
+    '0.4.5-acrd.15': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.15/'
+                              'stagegen-backend.exe',
+                      'size': 58256277, 'sha256': '3fadb86388d9f783fe43f831ec0e46a1bf170e78fa7accb93cfb102ee4985903',
+                      'bare': True},
+    # (14 Dec 2026: the menu tables' pictures found by row handles only: a licence stage's DT_Tracks row was broken by
+    # a name an earlier stage added, and the game crashed as it started, issue #140; its stages are acrd.15's)
+    '0.4.5-acrd.16': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.16/'
+                              'stagegen-backend.exe',
+                      'size': 58256899, 'sha256': '22c439a04bfd0b3b58a345d5bbd61d1d6ebf2749d5691eb224bbc6221b193687',
+                      'bare': True},
+    # (15 Dec 2026: acrd.15's and .16's stages, file for file, made faster: MADE_BY)
+    '0.4.5-acrd.17': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.17/'
+                              'stagegen-backend.exe',
+                      'size': 58262546, 'sha256': 'b51e77ec189b8c6ced4c4b05317cfdc544d508505e70a94165fbcd0c0df25df3',
+                      'bare': True},
+    # (16 Dec 2026: a licence stage's ground as it is drawn: no signs or rocks in the air, no grass through the road, no
+    # holes beside corners, ACRDAILY.md 30-35; its lines as acrd.15's)
+    '0.4.5-acrd.18': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.18/'
+                              'stagegen-backend.exe',
+                      'size': 58311387, 'sha256': 'c56cc0cdf1dc9340bdc969d8314a382f9a721e10f1e9d24755b242ac0930190c',
+                      'bare': True},
+    # (16 Dec 2026: no net on the banks, no trench between the road's wall and the ground behind it, the road in its road
+    # material only, ACRDAILY.md 38-42)
+    '0.4.5-acrd.19': {'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v0.4.5-acrd.19/'
+                              'stagegen-backend.exe',
+                      'size': 58314881, 'sha256': '8eef809644866e370b454ce6af2e51e3e78f4339b72d0b0a5071ea3f00438b7f',
+                      'bare': True},
 }
+# A version whose stages a newer one makes faster, every file the same: the newer one makes them, and they stay that
+# version's (built, the server's lists and boards), so nobody makes a stage they have again.
+MADE_BY = {'0.4.5-acrd.15': '0.4.5-acrd.17', '0.4.5-acrd.16': '0.4.5-acrd.17'}
 # What puts a made stage into the game and takes it out (install / uninstall: the stage's files copied, the game's stage
 # tables merged with every set's), whatever version made it: putting it in makes nothing, so the stage stays the same,
 # and an older version's merge read one of the game's own texture rows as two (12 Dec 2026: "DT_TracksTextures: Serial
 # size mismatch", the game stopped as it started with the fifteen Rookie stages in).
 # (acrd.11, 13 Dec 2026: acrd.7's install failed with JAnVi's stages in the game, their tables versioned: ACRDAILY.md 18;
-# one download with the licences' again; acrd.12's, acrd.13's and acrd.14's install is acrd.11's)
-INSTALLER = '0.4.5-acrd.14'
+# one download with the licences' again; acrd.12's to acrd.15's install is acrd.11's)
+# (acrd.16, 14 Dec 2026, issue #140: its tables writer read 8 bytes of a template row's data as a picture name an
+# earlier stage had added, and broke the copied DT_Tracks row: every licence stage after the first, as the names fell;
+# the game crashed as it started after a whole licence went in)
+# (acrd.17, 16 Dec 2026: it installs as acrd.16 does, and makes the licences' stages (MADE_BY): one download for both;
+# acrd.18 and .19 too, and make them anew: the server's LC.build)
+INSTALLER = '0.4.5-acrd.19'
+TABLES_AS = frozenset({'0.4.5-acrd.16', '0.4.5-acrd.17', '0.4.5-acrd.18'})  # (whose menu tables are INSTALLER's: not made again for its number, tables_due)
 
 # ---------------------------------------------------------------------- versions the server lists (no app update)
 # The server lists ACR DAILY's remixer builds (server src/remixers.js, GET /api/remixers) with their size and SHA-256:
@@ -198,11 +236,14 @@ OFFSET_RE = re.compile(r'placed at offset \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) m'
 PROGRESS_RE = re.compile(r'^@progress ([\d.]+) (.*)$')
 NO_WINDOW = 0x08000000 if os.name == 'nt' else 0
 KEEP = 3                                  # remixed stages kept in the game at most (plus what's being set up)
-# A licence test's stages (SGN...: roads written as pace notes, licences.py) are kept apart: up to a licence's fifteen
-# (BUILD ALL puts a whole licence in at once, so its tests are driven with no restart in between), never pushing out
-# REMIX's stages, nor pushed out by them.
-LC_KEEP = 15
+# A licence test's stages (SGN...: roads written as pace notes, licences.py) are kept apart: all five
+# licences' (the user, 16 Dec 2026: "fix so that i can store all licence stages"; 15 before, as the game crashed as it
+# started with two licences in, 12 Dec: the tables of issue #140, put right since acrd.16), never pushing out REMIX's
+# stages, nor pushed out by them. About 1.2 GB each, 90 GB for all: kept once, in the game (_once), and REMOVE takes a
+# licence's out (take_out).
+LC_KEEP = 75
 LC_PREFIX = 'SGN'
+STAGE_GB = 1.3                            # (a licence's fifteen: 18 GB, 15 Dec 2026)
 
 
 class RemixError(Exception):
@@ -251,11 +292,41 @@ def installed_at(name):
 LEGACY = ('0.4.3', '0.4.5')
 
 
+IN_GAME = 'in-game.json'                   # in a build's folder: {'mods': the folder its big files are in}
+
+
+def _once(game, names):
+    """The licence stages among `names` kept once: in the game, the big files taken off the app's own copy (its layout and
+    offset stay: its route, its name, made by which version). Only once the game's copy is whole."""
+    for n in names:
+        d, c = os.path.join(work_dir(), n), container(n)
+        try:
+            src, dst = os.path.join(d, c + '.ucas'), os.path.join(mods(game), c + '.ucas')
+            if not n.startswith(LC_PREFIX) or not os.path.isfile(src) or not installed(game, n) or \
+                    os.path.getsize(src) != os.path.getsize(dst):
+                continue
+            with open(os.path.join(d, IN_GAME), 'w', encoding='utf-8') as f:
+                json.dump({'mods': mods(game)}, f)
+            for ext in ('.ucas', '.utoc', '.pak'):
+                if os.path.isfile(os.path.join(d, c + ext)):
+                    os.remove(os.path.join(d, c + ext))
+        except OSError:
+            pass                                 # (a file held: both copies stay, taken off the next time)
+
+
 def built(name, version=None):
     """The stage's build in the app's folder (its layout and offset kept), made by `version` when one is given, or
     None."""
     d = os.path.join(work_dir(), name)
     if not (os.path.isfile(os.path.join(d, 'layout.json')) and os.path.isfile(os.path.join(d, 'offset.json'))):
+        return None
+    try:                                         # (its big files are in the game alone: made as long as they are there)
+        with open(os.path.join(d, IN_GAME), encoding='utf-8') as f:
+            if not os.path.isfile(os.path.join(str(json.load(f).get('mods')), container(name) + '.utoc')):
+                return None
+    except FileNotFoundError:
+        pass
+    except (OSError, ValueError, AttributeError):
         return None
     if version:
         try:
@@ -353,6 +424,16 @@ def fetch(version, progress=None):
     return [os.path.join(d, 'stagegen-backend.exe')]
 
 
+def maker(version, progress=None):
+    """The command line that makes `version`'s stages: the faster one that makes the same (MADE_BY), else its own."""
+    if version in MADE_BY and not os.environ.get('ACR_DAILY_REMIXER'):
+        try:
+            return fetch(MADE_BY[version], progress)
+        except RemixError:
+            pass                                     # (not to be had now: its own, maybe here already)
+    return fetch(version, progress)
+
+
 def installer(cmd):
     """The remixer to put stages in and take them out with: INSTALLER (fetched once), else `cmd` (the one that made it)
     when it can't be had."""
@@ -362,12 +443,12 @@ def installer(cmd):
         return cmd
 
 
-def _run(cmd, args, progress=None, timeout=1800):
+def _run(cmd, args, progress=None, timeout=1800, flags=0):
     """The remixer with these arguments; its progress lines to progress(fraction, what). -> its output. Raises
     RemixError('build') with its last lines when it fails."""
     env = dict(os.environ, PYTHONIOENCODING='utf-8', PYTHONUTF8='1')
     p = subprocess.Popen(list(cmd) + list(args), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
-                         stderr=subprocess.STDOUT, creationflags=NO_WINDOW, env=env)
+                         stderr=subprocess.STDOUT, creationflags=NO_WINDOW | flags, env=env)
     out = []
     try:
         for raw in p.stdout:
@@ -393,16 +474,44 @@ def _run(cmd, args, progress=None, timeout=1800):
 
 # ---------------------------------------------------------------------- the stage
 
+BELOW_NORMAL = 0x4000 if os.name == 'nt' else 0      # (a build's priority: the game may run meanwhile)
+# How many stages are made at once (BUILD ALL). Measured 15 Dec 2026 on 8 cores, six Club stages from five levels: three
+# at a time 430 s with 12.8 GB at most, the same six one by one about 930 s; every file the same either way. One alone
+# takes up to 6.9 GB.
+AT_ONCE = 3
+BUILD_GB, SPARE_GB = 5.5, 3.0      # (acrd.18: up to 7.8 GB on Sweden for a moment, 3.4 to 6.8 elsewhere)
+
+
+def free_gb():
+    """The PC's free memory in GB (0 when it can't be told)."""
+    try:
+        import ctypes
+
+        class Mem(ctypes.Structure):
+            _fields_ = [('size', ctypes.c_ulong), ('load', ctypes.c_ulong)] + [
+                (n, ctypes.c_ulonglong) for n in ('total', 'free', 'page', 'page_free', 'virt', 'virt_free', 'ext')]
+        m = Mem()
+        m.size = ctypes.sizeof(m)
+        return m.free / 2 ** 30 if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(m)) else 0.0
+    except Exception:
+        return 0.0
+
+
+def at_once():
+    """How many stages this PC makes at once, by its threads (four each) and its free memory now: 1 to AT_ONCE."""
+    return max(1, min(AT_ONCE, (os.cpu_count() or 1) // 4, int((free_gb() - SPARE_GB) // BUILD_GB)))
+
+
 def build(remix, game, cmd, progress=None):
     """Make the day's stage (remix: {level, seed, length, name}) in the app's folder (the game may run: only its files
     are read). -> the build's folder. Raises RemixError."""
     name = remix['name']
     if built(name, remix.get('version')):
         return built(name, remix.get('version'))
-    out = os.path.join(work_dir(), 'out')
+    out = os.path.join(work_dir(), 'out', name)     # (a folder of its own: BUILD ALL makes several at a time)
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out, exist_ok=True)
-    lines = _run(cmd, build_args(remix) + ['--paks', paks(game), '--out', out], progress)
+    lines = _run(cmd, build_args(remix) + ['--paks', paks(game), '--out', out], progress, flags=BELOW_NORMAL)
     off = next((OFFSET_RE.search(x) for x in lines if OFFSET_RE.search(x)), None)
     made = [d for d in glob.glob(os.path.join(out, '*')) if glob.glob(os.path.join(d, container(name) + '.utoc'))]
     if not made or off is None:
@@ -413,9 +522,10 @@ def build(remix, game, cmd, progress=None):
     with open(os.path.join(dst, 'offset.json'), 'w', encoding='utf-8') as f:
         json.dump({'offset': [float(off.group(i)) for i in (1, 2, 3)], 'log': lines[-60:], 'version': remix.get('version')}, f)
     shutil.rmtree(out, ignore_errors=True)
-    _s, st = _state()                       # (made again: the game's copy, an older build's, goes in again)
-    st['stale'] = sorted(set(st.get('stale') or []) | {name})
-    _put(st)
+    with _state_lock:                       # (made again: the game's copy, an older build's, goes in again)
+        _s, st = _state()
+        st['stale'] = sorted(set(st.get('stale') or []) | {name})
+        _put(st)
     return dst
 
 
@@ -468,6 +578,9 @@ def section(name):
     except (OSError, ValueError, TypeError, KeyError, IndexError):
         return None
     return [round(a, 1), round(b, 1)] if b > a else None
+
+
+_state_lock = threading.Lock()            # (builds ending together: each one's line in the state kept)
 
 
 def _state():
@@ -532,7 +645,7 @@ def install(name, game, cmd, keep=(), relist_after=True):
         shutil.rmtree(os.path.join(work_dir(), old), ignore_errors=True)
     save_guard(gone)
     _run(cmd, ['install', d, '--paks', paks(game)])
-    _tables_written(st, cmd is not given)
+    _tables_written(st, cmd is not given, game)
     st['installed'] = [x for x in st['installed'] if x == name or x in keep or installed(game, x)]
     if name not in st['installed']:
         st['installed'].append(name)
@@ -541,8 +654,117 @@ def install(name, game, cmd, keep=(), relist_after=True):
     st['at'][name] = time.time()
     st['stale'] = [x for x in st.get('stale') or [] if x != name]
     _put(st)
+    _once(game, st['installed'])
     if relist_after:
         relist(game)
+
+
+def _take_out_files(game, name):
+    for p in glob.glob(os.path.join(glob.escape(mods(game)), container(name) + '.*')):
+        os.remove(p)
+
+
+def install_all(names, game, cmd, say=None):
+    """Several made stages into the game together (a licence's, BUILD ALL; the game closed): what the remixer's own
+    install and uninstall do for each, its files copied or taken out, but its menu tables written once, at the end. One
+    at a time they were written again after each stage taken out and each put in: a whole licence in place of another
+    took 9 minutes, 5 of them before the first one went in (the user, 15 Dec 2026: "ive been waiting for a whiile").
+    say(n, of, fraction): the one going in, and how much of them all is in. The list: relist, after. Raises RemixError."""
+    from .saveslot import game_running
+    if game_running():
+        raise RemixError('game', 'close the game first: it reads its mods as it starts')
+    names = list(dict.fromkeys(names))
+    dirs = {n: built(n) for n in names}
+    for n, d in dirs.items():
+        if not d or not (installed(game, n) or os.path.isfile(os.path.join(d, container(n) + '.utoc'))):
+            raise RemixError('build', 'the stage %s is not made yet' % n)
+    if not names:
+        return
+    given, cmd = cmd, installer(cmd)
+    _s, st = _state()
+    at = st.get('at') or {}
+    older = sorted((x for x in st['installed'] if x not in names), key=lambda x: at.get(x, 0), reverse=True)
+    gone = _gone(names[0], older, kept=names[1:])
+    new = [n for n in names if not installed(game, n)]
+    try:
+        os.makedirs(mods(game), exist_ok=True)
+        for old in gone:
+            _take_out_files(game, old)
+            shutil.rmtree(os.path.join(work_dir(), old), ignore_errors=True)
+        save_guard(gone)
+        # (the .utoc last: a stage copied half way is none to the game, nor to installed)
+        size = lambda n: os.path.getsize(os.path.join(dirs[n], container(n) + '.ucas'))      # noqa: E731
+        total, done = sum(size(n) for n in new) or 1, 0
+        for i, n in enumerate(new):
+            _take_out_files(game, n)
+            for ext in ('.ucas', '.pak', '.stagegen.json', '.layout.json', '.utoc'):
+                src = os.path.join(dirs[n], 'layout.json' if ext == '.layout.json' else container(n) + ext)
+                if not os.path.isfile(src):
+                    continue
+                dst = os.path.join(mods(game), container(n) + ext)
+                with open(src, 'rb') as f, open(dst, 'wb') as o:
+                    while True:
+                        b = f.read(8 << 20)
+                        if not b:
+                            break
+                        o.write(b)
+                        if ext == '.ucas':
+                            done += len(b)
+                            if say:
+                                say(i + 1, len(new), done / total)
+                shutil.copystat(src, dst)
+    except OSError as e:                             # (the drive full, a file held)
+        raise RemixError('install', str(e)) from None
+    finally:
+        st['installed'] = [x for x in st['installed'] if x not in gone and (x in names or installed(game, x))]
+        st['at'] = {k: v for k, v in at.items() if k in st['installed']}
+        _put(st)
+    _run(cmd, ['tables', '--paks', paks(game), '--force'], timeout=900)
+    _tables_written(st, cmd is not given, game)
+    now = time.time()
+    st['installed'] += [n for n in names if n not in st['installed']]
+    st['at'].update({n: now for n in names})
+    st['stale'] = [x for x in st.get('stale') or [] if x not in names and x not in gone]
+    _put(st)
+    _once(game, st['installed'])
+
+
+def take_out(names, game):
+    """Made stages out of the game and off this PC (the launcher's LICENCES: REMOVE; the game closed), the menu tables and
+    the list made again after. Raises RemixError."""
+    from .saveslot import game_running
+    if game_running():
+        raise RemixError('game', 'close the game first: it reads its mods as it starts')
+    try:
+        for n in names:
+            _take_out_files(game, n)
+            shutil.rmtree(os.path.join(work_dir(), n), ignore_errors=True)
+    except OSError as e:
+        raise RemixError('install', str(e)) from None
+    _s, st = _state()
+    st['installed'] = [x for x in st['installed'] if x not in names]
+    st['at'] = {k: v for k, v in st['at'].items() if k not in names}
+    st['stale'] = [x for x in st.get('stale') or [] if x not in names]
+    _put(st)
+    save_guard(names)
+    refresh_tables(game, force=True)
+    relist(game)
+
+
+def short_of_space(n, game):
+    """Room for n licence stages to be made and put in: (GB needed, the drive) of the first drive without it, or None. The
+    app's drive holds them until they are in the game."""
+    need = {}
+    for path in (work_dir(), mods(game)):
+        drive = os.path.splitdrive(os.path.abspath(path))[0] or os.sep
+        need[drive] = need.get(drive, 0) + STAGE_GB * n + 2
+    for drive, gb in need.items():
+        try:
+            if shutil.disk_usage(drive + os.sep).free < gb * 2 ** 30:
+                return round(gb), drive
+        except OSError:
+            pass
+    return None
 
 
 def _gone(name, older, kept=()):
@@ -567,7 +789,7 @@ def remove(game, cmd, name=None):
     for old in gone:
         try:
             _run(cmd, ['uninstall', '--stage', old, '--paks', paks(game)])
-            _tables_written(st, cmd is not given)
+            _tables_written(st, cmd is not given, game)
         except RemixError:
             pass
         st['installed'].remove(old)
@@ -597,20 +819,22 @@ def save_guard(gone):
 REMIXER_TABLES = 'pakchunk99-Tables_Stagegen_9999_P'   # (the remixer's menu tables: above every other list in the game)
 
 
-def refresh_tables(game):
+def refresh_tables(game, force=False):
     """ACR Remixer's menu tables made again when other sets' tables changed (its own `tables`, which its window runs as
     it starts): they hold a copy of every set's rows and rank above every other list, so a community stage put in or
     taken out by the app wasn't in the game's menu until the next remixed stage went in (13 Dec 2026: Neyte's stages
-    installed, the Single Rally Stage set on one fell back to the game's Wales). -> True when it ran. Never raises."""
+    installed, the Single Rally Stage set on one fell back to the game's Wales). force: made again even when the sets'
+    tables are the ones it noted (it says "up to date" without looking at what it wrote). -> True when it ran. Never
+    raises."""
     if not game or not os.path.isfile(os.path.join(mods(game), REMIXER_TABLES + '.utoc')):
         return False
     try:
         cmd = installer(None)
         if not cmd:
             return False
-        _run(cmd, ['tables', '--paks', paks(game)], timeout=900)
+        _run(cmd, ['tables', '--paks', paks(game)] + (['--force'] if force else []), timeout=900)
         _s, st = _state()
-        _tables_written(st, True)
+        _tables_written(st, True, force=force)       # (not forced, "up to date" writes nothing: as they were)
         _put(st)
         return True
     except (RemixError, OSError):
@@ -623,30 +847,60 @@ def refresh_tables(game):
 # put the Rookie tests in with 0.2.13: updating didn't help (13 Dec 2026, Discord: Perma_Bronze, Blah). Tables not known
 # to be INSTALLER's are made again once, with the game closed (tables_due, communityui._lists_update).
 TABLES_BY = 'tablesBy'
+# Tables written from a list of ours that carried their own rows (an app before 0.2.16, stagelist.remixer_above): every
+# remixed stage twice, and stages taken out since named still (issue #140). Made again once, whatever the sets' tables
+# say (refresh_tables force): FROM_LIST in the state (TABLES_FROM) once they are.
+TABLES_FROM = 'tablesFrom'
+FROM_LIST = 2
 
 
-def _tables_written(st, by_installer):
+def _tables_written(st, by_installer, game=None, force=False):
+    """The remixer's tables just written (by INSTALLER or not): from our list as it is now (game: when it's the one for
+    the game, or there's none, they are right: FROM_LIST), or made again whatever the sets say (force)."""
     st[TABLES_BY] = INSTALLER if by_installer else None
+    if by_installer and (force or (game and _list_current(game))):
+        st[TABLES_FROM] = FROM_LIST
+    elif not by_installer or game:
+        st.pop(TABLES_FROM, None)
+
+
+def _list_current(game):
+    """Our list isn't in the game, or it is the one for the sets there now (a list of before, with the remixer's rows
+    in, isn't: stagelist.remixer_above)."""
+    from . import stagelist
+    try:
+        return not stagelist.present(game) or not stagelist.stale(game)
+    except OSError:
+        return False
 
 
 def tables_due(game):
-    """ACR Remixer's menu tables are in the game but weren't written by INSTALLER (an older app's, or not known)."""
+    """ACR Remixer's menu tables are in the game but weren't written by INSTALLER (an older app's, or not known), or
+    not made again since our list leaves their rows out (FROM_LIST)."""
     if not game or not os.path.isfile(os.path.join(mods(game), REMIXER_TABLES + '.utoc')):
         return False
     _s, st = _state()
-    return st.get(TABLES_BY) != INSTALLER
+    return (st.get(TABLES_BY) != INSTALLER and st.get(TABLES_BY) not in TABLES_AS) or st.get(TABLES_FROM) != FROM_LIST
 
 
 def relist(game):
-    """ACR DAILY's one stage list for every set (stagelist.py), made again for the stages in the game now: our list
-    loads over the remixer's tables, so without it a new stage wouldn't show. Quiet when it can't be made (the sets
-    then show one at a time, as before)."""
+    """ACR DAILY's one stage list for every set (stagelist.py) made again when it isn't the one for the game now, then
+    ACR Remixer's menu tables made again from it. Its install writes them from the list in the game as it runs, and
+    they load over every list: written from a list made before, they named the stages taken out since, and the game
+    crashed as it started (a whole licence put in at once, 14 Dec 2026, issue #140). Quiet when the list can't be made
+    (the sets then show one at a time, as before)."""
     from . import stagelist
     try:
-        if stagelist.present(game) or stagelist.needed(game):
+        need, have = stagelist.needed(game), stagelist.present(game)
+        if need == have and not (have and stagelist.stale(game)):
+            return                               # (the list the game has is the one for it: the tables were made from it)
+        try:
             stagelist.build(game)
-    except stagelist.ListError:
-        pass
+        except stagelist.ListError:
+            pass
+    except OSError:
+        return
+    refresh_tables(game, force=True)             # (our list made again, or taken out: the remixer's from it)
 
 
 # ---------------------------------------------------------------------- a remixed stage anywhere (events, cups, 1V1s...)

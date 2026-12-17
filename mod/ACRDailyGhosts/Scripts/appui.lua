@@ -209,6 +209,10 @@ if not rawget(_G, "ACRDAILY_APPKEYS3") and type(RegisterKeyBind) == "function" a
         pcall(RegisterKeyBind, Key[k], function() _G.ACRDAILY_APPKEY = k end)
     end
 end
+if not rawget(_G, "ACRDAILY_APPKEYS4") and type(RegisterKeyBind) == "function" and Key then
+    _G.ACRDAILY_APPKEYS4 = true                         -- (WATCH: F, its free camera, 16 Dec 2026)
+    pcall(RegisterKeyBind, Key["F"], function() _G.ACRDAILY_APPKEY = "F" end)
+end
 if not rawget(_G, "ACRDAILY_APPCLICK_ON") and type(RegisterKeyBind) == "function" and Key and Key.LEFT_MOUSE_BUTTON then
     _G.ACRDAILY_APPCLICK_ON = true                      -- (a click on RANKED's chat on the stage, 28 Nov 2026: chat_hit)
     pcall(RegisterKeyBind, Key.LEFT_MOUSE_BUTTON, function() _G.ACRDAILY_APPCLICK = true end)
@@ -1638,9 +1642,9 @@ function M.tick(t)
     pcall(chat_tick, t, key, chat_on, quiz ~= nil)
     -- ... and its keys (the keyboard's arrows: the driver before / after, the camera; Enter: the spectator menu)
     if want_ov and not chatbox and (key == "LEFT_ARROW" or key == "RIGHT_ARROW" or key == "UP_ARROW" or
-                                    key == "DOWN_ARROW" or key == "RETURN") then
+                                    key == "DOWN_ARROW" or key == "RETURN" or key == "F") then
         tell("watchkey", ({LEFT_ARROW = "left", RIGHT_ARROW = "right", UP_ARROW = "up", DOWN_ARROW = "down",
-                           RETURN = "select"})[key])
+                           RETURN = "select", F = "free"})[key])
     end
     -- back from a stage: ACR DAILY opened once the game's menu (and so the tile) is up
     if menu.open_on_menu and not shown and tile_ok() and t - menu.open_on_menu > 1.0 then

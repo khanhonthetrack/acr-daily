@@ -17,7 +17,7 @@
 // a class, or several classes (each driver picks a car of one; each class has its own standings, and the championship
 // too); the damage, wear, failure, respawn and penalty settings. The damage is carried from stage to stage and
 // repaired in the service parks by the game itself. The app sets it up in the game's save (client rallyweekend.py).
-// (Hardcore Mode and driving-assist rules were worked out and shelved: docs/hardcore-and-assists.md.)
+// Hardcore Mode, the driving aids and the camera: DEFAULT_RULES and checkEvent below (docs/hardcore-and-assists.md).
 // An entry: one per driver and event, the first start counts. The stages are driven in order, in one go or over
 // several sessions (the game keeps the rally between them) until the event closes; each stage's time is the game's own
 // (its stage time + its penalties), read from its save by the app. A retire, a restart, a stage started a second
@@ -29,7 +29,7 @@ import { N_ } from './i18n.js';
 import { CARS, carByName } from './cars.js';
 import { stageParts, SURFACE, WEATHER } from './conditions.js';
 import { menuName } from './stages.js';
-import { HC_LEVELS } from './hardcore.js';
+import { REMIX_LEVELS } from './remixstages.js';
 import { checkPlace } from './realweather.js';
 import { COMMUNITY, itemOfStage } from './community.js';
 
@@ -131,6 +131,28 @@ export function normCode(s) {
 }
 export const showCode = (c) => `${c.slice(0, 4)}-${c.slice(4)}`;
 
+// A hidden championship's view key (issue #107): what its embeds and the public API carry to show its page, standings
+// and results to whoever reads them, as its code does, but nobody joins with it (joining takes the code: carrying the
+// code, an embed put the invite on the organizer's own site, for anyone reading its page). An HMAC of its id and its
+// code (a new code: a new key) under the server's secret, as the sign-in's and the relay's: the code can't be worked
+// back from it. 20 hex characters.
+export async function viewKey(env, l) {
+  const utf8 = new TextEncoder();
+  const key = await crypto.subtle.importKey('raw', utf8.encode(`league-view|${(env.ADMIN_KEY || 'dev').trim()}`),
+    { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
+  const sig = new Uint8Array(await crypto.subtle.sign('HMAC', key, utf8.encode(`${l.id}|${l.code}`)));
+  return [...sig.slice(0, 10)].map((b) => b.toString(16).padStart(2, '0')).join('');
+}
+
+/** A reader who isn't a member may see a hidden league's page and events (a GET): its code or its view key asked
+ *  (q: the request's URLSearchParams). */
+export async function keyOpens(env, l, q) {
+  if (!l || !l.code) return false;
+  if (normCode(q.get('code')) === l.code) return true;
+  const v = String(q.get('view') || '').trim().toLowerCase();
+  return /^[0-9a-f]{20}$/.test(v) && v === await viewKey(env, l);
+}
+
 export const text = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 
 // ------------------------------------------------------------------ what an event can be made of
@@ -175,7 +197,7 @@ export function catalog(routes) {
     cars: CARS.map((c) => ({ name: c.name, id: c.id, cls: c.cls, group: c.group })),
     classes,
     // the stages ACR Remixer can cut up for an event (src/remixstages.js: a seed makes a new stage of one; m: lengths)
-    remixLevels: HC_LEVELS.map((l) => ({ level: l.level, rally: l.rally, name: l.name, min: l.min, max: l.max })),
+    remixLevels: REMIX_LEVELS.map((l) => ({ level: l.level, rally: l.rally, name: l.name, min: l.min, max: l.max })),
     weathers: Object.entries(WEATHER).map(([id, w]) => ({ id, label: w.label, game: w.game })),
     rules: { penalty: PENALTIES, levels: LEVELS, assists: ASSISTS, camera: CAMERAS, defaults: DEFAULT_RULES },
     points: { presets: POINTS_PRESETS, power: POWER_PRESET, defaults: DEFAULT_SEASON },
@@ -278,7 +300,7 @@ export function checkEvent(b, cat, now = Date.now(), opts = {}) {
     hardcore: !!r.hardcore,
     assists: ASSISTS.includes(r.assists) ? r.assists : DEFAULT_RULES.assists,
   };
-  // no driving aids = no ABS or traction control: the starting handbrake assist stays allowed, as in REMIX (the user,
+  // no driving aids = no ABS or traction control: the starting handbrake assist stays allowed (the user,
   // 4 Dec 2026, after Sander's 18 km run was thrown out for it; apps from 0.2.8 read startAssist)
   if (rules.assists === 'off') rules.startAssist = true;
   // live splits on its stages (the app's, as the dailies'): off unless the admins turn them on (the user, 28 Nov 2026).
@@ -336,6 +358,10 @@ export function checkEvent(b, cat, now = Date.now(), opts = {}) {
     if (prev && prev.day === day && min <= toMin(prev.time)) return { error: `SS${k + 1} starts after SS${k} on the same day` };
     stages.push({ track: st.track, day, service: !prev || prev.day !== day ? true : !!s.service, weather: s.weather,
       ...(turnsTo ? { turnsTo } : {}),
+      // (the World Rally Series' extras, src/wrs.js: the service park's kind (the game's Short 30 / Long 90 min), a stage
+      // set up as a rally of its own (leg), the power stage)
+      ...(['short', 'long'].includes(s.zone) ? { zone: s.zone } : {}), ...(s.leg === true ? { leg: true } : {}),
+      ...(s.power === true ? { power: true } : {}),
       time: `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}` });
   }
   const days = stages[stages.length - 1].day;

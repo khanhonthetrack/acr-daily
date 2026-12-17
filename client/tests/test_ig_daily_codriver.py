@@ -37,6 +37,42 @@ if __name__ == '__main__':
     unittest.main()
 
 
+class ProfileCalendar(unittest.TestCase):
+    """PROFILE › CALENDAR in the game (ig_profile.part_calendar): its links open the browser, an event its page."""
+
+    def test_the_calendar_part(self):
+        import os
+        import sys
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        from test_profileui import calendar
+        from acr_daily import ig_profile
+        app = NS(calendar_data=calendar(), profile_msg='', shop_data=None, calendar_open=mock.Mock(return_value=True),
+                 calendar_copy=mock.Mock(return_value='https://acrdaily.com/cal/x.ics'), calendar_new=mock.Mock(), open_page=mock.Mock())
+        ig = NS(mem=lambda k: ig.m.setdefault(k, {}), m={}, app=app, browser=mock.Mock())
+        node = ig_profile.part_calendar(ig, {})
+        self.assertEqual(ingamekit.check(node), [])
+        for x in ('profile.cal:google', 'profile.cal:outlook', 'profile.cal:office', 'profile.cal:webcal', 'profile.cal:download',
+                  'profile.calcopy', 'profile.calnew', 'profile.calev:0', 'profile.calev:1', 'Rally Alsace · Club Championship',
+                  'SUBSCRIBE IN', 'DOWNLOAD A COPY'):
+            self.assertIn(x, str(node))
+        ig_profile.click(ig, 'cal', 'google')
+        app.calendar_open.assert_called_with('google')
+        ig.browser.assert_called_once()
+        ig_profile.click(ig, 'calcopy', None)
+        self.assertIn('Link copied', ig.m['profile']['calmsg'])
+        self.assertIn('Link copied', str(ig_profile.part_calendar(ig, {})))
+        ig_profile.click(ig, 'calev', '1')
+        app.open_page.assert_called_with('/ranked')
+        ig_profile.click(ig, 'calev', '9')                     # (none such: nothing)
+        self.assertEqual(app.open_page.call_count, 1)
+        ig_profile.click(ig, 'calnew', None)
+        app.calendar_new.assert_called_once()
+        app.calendar_data = dict(calendar(), events=[])
+        self.assertIn('Nothing coming yet', str(ig_profile.part_calendar(ig, {})))
+        app.calendar_data = None
+        self.assertIn('Loading your calendar', str(ig_profile.part_calendar(ig, {})))
+
+
 class ProfileLicence(unittest.TestCase):
     def test_the_licence_panel(self):
         from acr_daily import ig_profile

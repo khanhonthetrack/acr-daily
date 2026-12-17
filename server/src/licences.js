@@ -4,7 +4,7 @@
 // explain learning objectives. Each challenge should have the leaderboard.")
 //
 // A licence is a ladder of short tests, each teaching one thing: a car, conditions and a short stage made for it. The
-// stage is ACR Remixer's (github.com/vale981/acr-remixer, GPL-3.0-or-later, run on each driver's PC as REMIX's: client
+// stage is ACR Remixer's (github.com/vale981/acr-remixer, GPL-3.0-or-later, run on each driver's PC: client
 // acr_daily/remix.py) from 0.4.5 on, a road WRITTEN AS PACENOTES ('100 R1 80 L1 tightens 80'): the real stage's start
 // and finish (its surface, trees and road), the road between them drawn from the notes. The same notes and the same
 // remixer version make the same stage on every PC, named after the notes (SGN<FNV-1a of the notes><stage>: cli.py
@@ -54,7 +54,7 @@
 import { carByName } from './cars.js';
 import { SURFACE, describe } from './conditions.js';
 import { validateRun } from './validate.js';
-import { levelOf } from './hardcore.js';
+import { levelOf } from './remixstages.js';
 import { WEEKEND_RULES } from './weekend.js';
 import { N_, t, registerData } from './i18n.js';
 import { timesAt } from './realism.js';
@@ -76,18 +76,25 @@ export const LC = {
   // (acrd.9: the finish arch over the line the clock stops at, Saverne's stood 60 m after it)
   // (acrd.10: Saverne's finish arch, its gantry known by its class: no arch at its finish before)
   // (acrd.11: a mod's versioned packages left out: with JAnVi's stages in the game every build failed)
-  // (acrd.12: a remixed stage's splits in order; the licence tests' as before, one download with the REMIX daily's)
+  // (acrd.12: a remixed stage's splits in order; the licence tests' as before)
   // (acrd.13: a licence test's start and finish lines at the ends of its section: timed start to finish)
   // (acrd.14: the stop control after the moved finish: Elatia's tests never ended, Bollene's ended on the line; the
   // surrounding ground's coarse LODs kept under the road: on Elatia's start the car drove under a grid of ground)
-  build: '0.4.5-acrd.14',
+  // (acrd.15: room to stop after the finish on Fredriksberg: its last piece, 59 m, ended the stage 9 m after the line;
+  // the others' stages as acrd.14's. 14 Dec 2026: Club to World driven start to stop on acrd.14, Fredriksberg's on .15)
+  // (acrd.18, 16 Dec 2026, the user on Club 1: "levitating signs in the air, levitating rocks", "underworld hole bug",
+  // "a mashup of road and grass": the ground as it is drawn put right on every test; its lines as acrd.15's,
+  // so the boards go on, no time taken off. Club and National 1-5 driven start to stop, the rest not yet)
+  // (acrd.19, the same day: no net on the banks, no deep trench beside the road. All 75 built with it, 13 of them driven
+  // to the finish, the others on the builds just before it; World 15's test car left the road at 2,050 m, not explained)
+  build: '0.4.5-acrd.19',
   // the builds before it an app may know instead, newest first: the newest one an app can fetch makes its tests
   // (0.2.13 knows acrd.5, not acrd.6: it keeps making them with acrd.5, not acrd.1; 0.2.14 knows acrd.7)
-  older: ['0.4.5-acrd.13', '0.4.5-acrd.12', '0.4.5-acrd.11', '0.4.5-acrd.10', '0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6',
+  older: ['0.4.5-acrd.18', '0.4.5-acrd.15', '0.4.5-acrd.14', '0.4.5-acrd.13', '0.4.5-acrd.12', '0.4.5-acrd.11', '0.4.5-acrd.10', '0.4.5-acrd.9', '0.4.5-acrd.8', '0.4.5-acrd.7', '0.4.5-acrd.6',
     '0.4.5-acrd.5'],
   // the builds whose stages are timed start to finish (their lines at the section's ends): only an app making the
   // tests with one of these drives them (stageTimed), the others see them coming soon
-  stageTimed: ['0.4.5-acrd.13', '0.4.5-acrd.14'],
+  stageTimed: ['0.4.5-acrd.13', '0.4.5-acrd.14', '0.4.5-acrd.15', '0.4.5-acrd.18', '0.4.5-acrd.19'],
   launchMs: 2500,               // the standing start's cost on the model's flying-start time (an estimate)
   lineM: 20,                    // the start line 10 m before the section, the finish line 10 m after it
   // the licences not open yet, whatever a driver has earned (the user, 11 Dec 2026: "For licence just keep rookie open
@@ -110,7 +117,10 @@ export const LC = {
   // the model against real runs, test by test (the same fit: each test's time over every driver who drove it, against
   // their other tests; shrunk where few drove it): R1's 200 m straight is quicker than the model has it, the Mini's
   // and the Fulvia's standing starts slower. Tests not here: 1.
-  tune: { 'rookie-01': 0.95, 'rookie-02': 1.01, 'rookie-03': 1.03, 'rookie-04': 1.03 },
+  // (14 Dec 2026, 61 best times of 21 drivers, the fit centred on R1-R4, server/tools/licence-tune.mjs --min 5: R1-R4 as
+  // they were, within 2 %; R5's two blind crests 17 % slower than the model for all three who drove it: no gold, no
+  // silver. Made easier only: a medal once shown stays.)
+  tune: { 'rookie-01': 0.95, 'rookie-02': 1.01, 'rookie-03': 1.03, 'rookie-04': 1.03, 'rookie-05': 1.11 },
 };
 export const MEDALS = ['gold', 'silver', 'bronze'];
 
@@ -539,7 +549,7 @@ export function sectionTime(trace, stage) {
 }
 export const medalOf = (times, ms) => (!times || ms == null ? null : MEDALS.find((m) => ms <= times[m]) || null);
 
-/** A test as the app drives it (the time trial's stage: hardcore.js stageOut) and the pages show it. */
+/** A test as the app drives it (a time trial stage's shape: timetrial.js stageOut) and the pages show it. */
 /** The remixer an app makes the tests with: the newest of LC.build and LC.older it can fetch (X-ACR-Remixers), else
  * LC.remixer. */
 export function buildFor(req) {
@@ -549,11 +559,16 @@ export function buildFor(req) {
 
 /** The licences coming soon for this app: none for a test build or one from LC.openApp on that makes the tests with
  *  LC.build or LC.older, else LC.soon. deps: licencesApi's (appVersion, olderThan). */
+/** A request from the website: neither the app's version nor its remixers (X-ACR-Remixers). */
+const isSite = (req, deps) => !(deps && deps.appVersion && deps.appVersion(req)) && !(req && req.headers && req.headers.get('X-ACR-Remixers'));
 export function soonFor(req, deps) {
   const v = deps && deps.appVersion ? deps.appVersion(req) : null;
   // (an app that times only the section: every licence coming soon, update first (LC.stageTimed); the website, no app,
   // as before)
   if (v && !stageTimed(req)) return new Set(LICENCES.map((l) => l.id));
+  // the website (no app): as the newest public app sees them (the user, 14 Dec 2026, 0.2.16 out: "the licences should
+  // already be open for outside of rookies"; it showed Club to World as coming soon)
+  if (isSite(req, deps)) return LC.openApp ? new Set() : LC.soon;
   const test = /^\d+\.\d+\.\d+\.\d+$/.test(v || '');
   if (LC.openApp && v && (test || !deps.olderThan(v, LC.openApp)) && buildFor(req) !== LC.remixer) return new Set();
   return LC.soon;
@@ -649,7 +664,8 @@ export function licenceFrom(h) {
   let held = null, next = null;
   LICENCES.forEach((lic, i) => {
     if (h.earned.has(lic.id)) held = { id: lic.id, name: lic.name, gold: h.gold.has(lic.id), tier: i + 1 };
-    else if (!next && lic.tests.length && !LC.soon.has(lic.id)) next = { id: lic.id, name: lic.name, ...h.progress.get(lic.id) };
+    // (the licence after Rookie too, once the public app has them all: LC.openApp)
+    else if (!next && lic.tests.length && (LC.openApp || !LC.soon.has(lic.id))) next ={ id: lic.id, name: lic.name, ...h.progress.get(lic.id) };
   });
   return { ...(held || { id: null, name: null, gold: false, tier: 0 }), next };
 }
@@ -794,7 +810,8 @@ export async function licencesApi(req, env, path, url, me, sameOrigin, now, deps
   const { json, err } = deps;
   const post = req.method === 'POST';
   const soon = soonFor(req, deps);
-  if (path === '/api/licences' && !post) return json(await overview(env, me, buildFor(req), soon));
+  // (the website, no app: the tests as LC.build makes them, see soonFor)
+  if (path === '/api/licences' && !post) return json(await overview(env, me, isSite(req, deps) && LC.openApp ? LC.build : buildFor(req), soon));
   if (path === '/api/licences/board' && !post) {
     const id = url.searchParams.get('test');
     if (!testOf(id, soon)) return err('no such test', 404);

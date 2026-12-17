@@ -1,49 +1,70 @@
-# Live relay (ghost cars)
+# The live relay
 
-`relay.py` passes each driver's position on to everyone else on the same stage, so the app can draw them
-where they are right now. Every signed-in app sends its car while on a stage, ghost cars on or off: with them on
-you see every driver; with them off the app only sends (`"watch": false` in its hello) and the relay sends it nobody
-else's. Standard library only (Python 3.9+), nothing stored. The protocol is at the top of
-`relay.py`; the app's side is `client/acr_daily/livelink.py`.
+`relay.py` passes each driver's position on to everyone else on the same stage, so the app can show them where they
+are right now: ghost cars, WATCH, and the voice fallback for CODRIVER crews. It's a small WebSocket server in
+standard-library Python (3.9 or newer) that stores nothing. The protocol is described at the top of `relay.py`; the
+app's side is `client/acr_daily/livelink.py`.
 
-## Stage names in every language
-
-The game reports each stage in its player's language ("Grèce Elatia inversé", "希腊 埃拉蒂亚反向"). The relay loads
-the server's `/api/stagenames` (learned from the replays) at start and every hour, and keys its rooms by the stage's
-own name, so every driver on a stage sees every other whatever their game's language. It keeps the last copy in
-`stagenames.json` beside `relay.py`. `--stage-names <url>` (or `RELAY_STAGE_NAMES`) points elsewhere; empty turns it off.
+Every signed-in app sends its car while on a stage. With ghost cars off it only sends (`"watch": false` in its hello),
+and the relay sends it nobody else's.
 
 ## Run it
 
 ```bash
-python3 relay.py --host 0.0.0.0 --port 8765
+python3 relay.py --key-file ~/acr-live/live.key --host 127.0.0.1 --port 8765
 ```
 
-`GET /` answers how many drivers are connected. The app connects to `ws://<host>:8765/live` (the "Live server"
-in the ghost car set-up; the default is the Raspberry Pi on the local network).
+Apps connect to `ws://<host>:8765/live` (or `wss://` behind a TLS proxy). `GET /` answers with how many drivers are
+connected. The address the app uses is `LIVE_SERVER` in `client/acr_daily/ghostcars.py`; a player can override it in
+SETTINGS, and `ACR_DAILY_LIVE_SERVER` overrides it while developing.
 
-## On the Raspberry Pi, for good
-
-Copy `relay.py` to `~/acr-live/` and `acr-live.service` to `~/.config/systemd/user/`, then:
+**Names are checked.** Before connecting, the app gets a ticket from the ACR Daily server (`POST /api/live/ticket`):
+its driver's Steam id and name, signed, valid for six hours (`server/src/livetickets.js`). The relay checks the
+signature with a key derived from the server's admin key, which lets it check tickets and nothing else. Make the key
+file once:
 
 ```bash
-systemctl --user daemon-reload && systemctl --user enable --now acr-live.service
-sudo loginctl enable-linger indycheck      # keeps it running without anyone logged in
+read -rs -p 'ADMIN_KEY: ' K; echo
+printf 'live-relay|%s' "$K" | sha256sum | cut -d' ' -f1 > ~/acr-live/live.key
+unset K
 ```
 
-## For players outside the local network
+Changing `ADMIN_KEY` means updating this file. Without a key the relay takes the names it's told, which is only for
+testing on one PC. One connection per driver: a new one closes the old.
 
-Tailscale Funnel can publish it over HTTPS on the Pi's existing name (443 and 8443 are already Immich's):
+## Keeping it running (systemd)
+
+Copy `relay.py` and `live.key` to `~/acr-live/` and `acr-live.service` to `~/.config/systemd/user/`, then:
 
 ```bash
-sudo tailscale funnel --bg --https=10000 http://127.0.0.1:8765
+systemctl --user daemon-reload
+systemctl --user enable --now acr-live.service
+sudo loginctl enable-linger "$USER"     # keeps it running without anyone logged in
 ```
 
-The app's live server is then `wss://immich.tail0d617f.ts.net:10000/live`. Anyone can connect: names are
-not checked yet (a ticket from the ACR Daily server would do it).
+After updating `relay.py`: `systemctl --user restart acr-live.service`.
 
-## Rooms of their own
+The official relay runs on a Raspberry Pi and is published over HTTPS with Tailscale Funnel
+(`sudo tailscale funnel --bg --https=10000 http://127.0.0.1:8765`). Any TLS reverse proxy works the same way.
 
-A `track` or `s` message may carry `"room": "<tag>"`: the driver is then in a room of that tag on the stage, apart from
-everyone else on it (only the drivers with the same tag hear each other). A relay without this puts everyone in the
-stage's own room: update `relay.py` on the Pi and restart it (`systemctl --user restart acr-live.service`).
+## How it behaves
+
+- **Rooms.** Drivers are grouped by stage. A message can carry a `room` tag (a ranked session, a custom event, a CODRIVER
+  crew as `cp:<lobby>`), and then only drivers with the same tag on that stage hear each other.
+- **Stage names in every language.** The game reports each stage in its player's language ("Grèce Elatia inversé",
+  "希腊 埃拉蒂亚反向"). The relay loads the server's `/api/stagenames` at start and every hour, keeps a copy in
+  `stagenames.json`, and keys its rooms by the stage itself, so every driver sees every other whatever their game's
+  language. `--stage-names <url>` points elsewhere; empty turns it off.
+- **Bandwidth.** Each driver gets the 12 nearest drivers within 600 m in full and everyone else once a second. Thirty
+  drivers on one stage take about 0.8 MB/s out and 14 % of a Pi 5 core.
+- **WATCH** can ask for one driver's every message however far away (`follow`), or a list of drivers whatever room
+  they're in (`want`), which is how TV follows an event's drivers.
+- **Slow connections.** Each connection has its own bounded send queue that drops the oldest frames, so one slow player
+  can't stall anyone else.
+
+## Several regions
+
+Relays can form a mesh so players connect to one near them: `--node-id` (a unique id), `--peer-port` (a port for other
+relays only, on a private network), and `--peer ws://<other relay>:<peer port>/live` for each other relay. Peers
+authenticate with a key derived from the same key file. `--drain-peer` hands drivers over to another relay when this one
+is stopped.

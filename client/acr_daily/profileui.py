@@ -2,9 +2,12 @@
 driver page (/d/<me>), its shop and the driver's own settings, in the view's place while open. Opened from the
 driver's card on the left (Profile ›, Shop ›, their picture, their credits).
 
-    [ PROFILE | ACHIEVEMENTS | SHOP | CUSTOMIZE ]                               Your page on the website ›
+    [ PROFILE | CALENDAR | ACHIEVEMENTS | SHOP | CUSTOMIZE ]                    Your page on the website ›
     PROFILE        who they are (picture, name in their colour with their badge, team, flag, since when), their rating
                    and world rank with its history, their career numbers, their last results, their leagues and cups
+    CALENDAR       every event they are in (server src/calendar.js), the next ones listed, and its links: Google
+                   Calendar, Outlook, Apple Calendar subscribe to it and keep it up to date; copy the link, download it,
+                   or a new link (the old one stops)
     ACHIEVEMENTS   every one, as on the website: a tile in its tier's colours (grey and locked until unlocked), what it
                    takes, when it was unlocked, how rare it is
     SHOP           the looks (a colour for their name and their dot on the live map, a badge, a frame round their
@@ -17,16 +20,75 @@ differently.
 """
 import datetime as dt
 import io
+import re
 import threading
+import time
 import tkinter as tk
+import webbrowser
 from tkinter import filedialog, messagebox, ttk
 
 from . import avatars, icons, tiles
 from . import i18n
 from .api import ApiError
 from .i18n import N_, _, n_
+from .ingamekit import COLOUR
 
-PARTS = (('profile', _('PROFILE')), ('achievements', _('ACHIEVEMENTS')), ('shop', _('SHOP')), ('customize', _('CUSTOMIZE')))
+PARTS = (('profile', _('PROFILE')), ('calendar', _('CALENDAR')), ('achievements', _('ACHIEVEMENTS')), ('shop', _('SHOP')),
+         ('customize', _('CUSTOMIZE')))
+# MY CALENDAR (server src/calendar.js): what each event is, and the calendar apps it goes into (the feed's link of each)
+CAL_KINDS = {'league': _('Championship'), 'event': _('Rally'), 'h2h': _('1V1'), 'cup': _('Cup match'), 'th2h': _('Team 1V1'),
+             'tcup': _('Team cup match'), 'live': _('Live rally'), 'custom': _('CUSTOM event'), 'cupround': _('Cup round'),
+             'tcupround': _('Team cup round')}
+# each kind in its part's colour, the app's tabs' and the website's (ingamekit.COLOUR): the game's tags and the window's words
+CAL_PART = {'league': 'league', 'event': 'event', 'h2h': 'h2h', 'th2h': 'h2h', 'cup': 'cup', 'tcup': 'cup', 'cupround': 'cup',
+            'tcupround': 'cup', 'live': 'live', 'custom': 'community'}
+CAL_COLOUR = {k: COLOUR.get(p, 'F4F4F5') for k, p in CAL_PART.items()}
+CAL_APPS = (('google', _('GOOGLE CALENDAR')), ('outlook', _('OUTLOOK.COM')), ('office', _('OUTLOOK (WORK OR SCHOOL)')),
+            ('webcal', _('APPLE CALENDAR')))
+CAL_HOW = (_('Every event you are in, in your own calendar: championship rounds, rallies, 1V1s, cups, live rallies and '
+             'CUSTOM events. Subscribe once: it keeps itself up to date as you enter events and as their times change.'),
+           _('Google Calendar and Outlook open in your browser to subscribe. Apple Calendar: on a Mac, an iPhone or an iPad. '
+             'Other apps: copy the link and add it as a calendar from the internet. Subscribed, it updates by itself '
+             '(Google Calendar up to once a day); a downloaded copy never changes.'),
+           _('The link is yours alone: anyone who has it sees your events. Shared it by mistake? Make a new one.'))
+
+
+def _day(t):
+    """'Wed 6 Jan 17:32' (the PC's time; no 0 before a day: '06 Jan' read oddly, the in-game review 14 Dec 2026)."""
+    return re.sub(r'(?<=\s)0(\d)(?=[\s.])', r'\1', i18n.strftime(_('%a %d %b %H:%M'), t.timetuple()))
+
+
+def cal_when(e):
+    """An event's time in words, in the PC's time: 'Mon 14 Dec 20:00 – 22:00' (a day or less), else from – to."""
+    a = dt.datetime.fromtimestamp((e.get('start') or 0) / 1000)
+    b = dt.datetime.fromtimestamp((e.get('end') or 0) / 1000)
+    if (e.get('end') or 0) - (e.get('start') or 0) <= 86400000:
+        return '%s – %s' % (_day(a), b.strftime('%H:%M'))
+    return _('%s to %s') % (_day(a), _day(b))
+
+
+def cal_line(e, kind=True):
+    """What an event is and when: 'Championship · Alsace · Rally4 · Wed 16 Dec 17:32 to Wed 23 Dec 17:32' (kind=False:
+    without its kind, shown on its own tag)."""
+    return '  ·  '.join(x for x in (CAL_KINDS.get(e.get('kind'), '') if kind else '', e.get('where'), e.get('car'), cal_when(e))
+                        if x)
+
+
+def cal_span(ms):
+    """A time to go, short: '3 days', '5 h 20 min', '12 min'."""
+    m = max(0, int(ms // 60000))
+    if m >= 48 * 60:
+        return n_('%d day', '%d days', m // 1440) % (m // 1440)
+    if m >= 60:
+        return _('%d h %d min') % (m // 60, m % 60)
+    return _('%d min') % m
+
+
+def cal_status(e, now_ms):
+    """Where an event stands now -> (words, open): ('Open now · 5 h 20 min left', True), ('in 3 days', False)."""
+    if (e.get('start') or 0) <= now_ms:
+        return _('Open now  ·  %s left') % cal_span((e.get('end') or 0) - now_ms), True
+    return _('in %s') % cal_span((e.get('start') or 0) - now_ms), False
 # the achievements' tiles: their tier's colours (top, bottom, rim), as the website's (server src/achievements.js TIERS)
 TIERS = {'bronze': ('#D9955A', '#7A4A22', '#F0B98A'), 'silver': ('#D5DBE3', '#6B727D', '#F2F5F8'),
          'gold': ('#FFD86B', '#A26F00', '#FFE9A6'), 'platinum': ('#A9E4FA', '#2F6380', '#D9F4FF')}
@@ -106,6 +168,7 @@ class ProfileUI:
     profile_data = None            # GET /api/drivers/<me>?full=1
     profile_msg = ''               # why it could not be loaded
     shop_data = None               # GET /api/shop
+    calendar_data = None           # GET /api/me/calendar: {feed, events}
     countries = None               # GET /api/countries: [[code, name]]
     _profile_hid = ()
     _profile_tries = 0
@@ -167,10 +230,13 @@ class ProfileUI:
             try:
                 if part == 'shop':
                     _c().ui(self.root, self._profile_in, 'shop_data', self.api.shop(), '')
+                elif part == 'calendar':
+                    _c().ui(self.root, self._profile_in, 'calendar_data', self.api.my_calendar(), '')
                 elif part == 'customize' and self.countries is None:
                     _c().ui(self.root, self._profile_in, 'countries', self.api.countries(), '')
             except ApiError as e:
-                _c().ui(self.root, self._profile_in, None, None, '%s: %s' % (_('The shop') if part == 'shop' else _('The flags'), e))
+                what = {'shop': _('The shop'), 'calendar': _('Your calendar')}.get(part, _('The flags'))
+                _c().ui(self.root, self._profile_in, None, None, '%s: %s' % (what, e))
         threading.Thread(target=go, daemon=True).start()
 
     def _profile_in(self, key, value, msg):
@@ -242,7 +308,7 @@ class ProfileUI:
             self._lbl(body, self.profile_msg or _('Loading your driver page…'), fg=c.SOFT, font=(c.FONT, 10)).grid(
                 row=0, column=0, columnspan=2, sticky='nw', padx=20, pady=10)
             return
-        {'profile': self._render_profile_part, 'achievements': self._render_achievements,
+        {'profile': self._render_profile_part, 'calendar': self._render_calendar, 'achievements': self._render_achievements,
          'shop': self._render_shop, 'customize': self._render_customize}[self.profile_part](body)
 
     def _panel(self, parent, title, row=0, col=0, colspan=1, sticky='new', right=None):
@@ -419,6 +485,92 @@ class ProfileUI:
             return ''
         names = dict(self.countries or [])
         return names.get(code) or code.upper()
+
+    # -------------------------------------------------------------- CALENDAR
+    def calendar_open(self, which):
+        """One of my calendar's links (CAL_APPS' keys, 'download') opened: the browser, or the calendar app that takes
+        webcal:// addresses. -> whether there was one."""
+        url = ((self.calendar_data or {}).get('feed') or {}).get(which)
+        if not url:
+            return False
+        webbrowser.open(url)
+        return True
+
+    def calendar_copy(self):
+        """My calendar's address to the clipboard (any calendar app: 'from the internet' / 'subscribe'). -> it, or None."""
+        url = ((self.calendar_data or {}).get('feed') or {}).get('ics')
+        if not url:
+            return None
+        self.root.clipboard_clear()
+        self.root.clipboard_append(url)
+        self.profile_msg = ''
+        return url
+
+    def calendar_new(self):
+        """A new address for my calendar, asked first (the old one stops working)."""
+        if not messagebox.askyesno('ACR Daily', _('Make a new link for your calendar? The old one stops working: subscribe '
+                                                  'again with the new one wherever you used it.')):
+            return
+        self._profile_did(_('Not changed'), self.api.calendar_reset, _('A new calendar link: subscribe again with it.'))
+
+    def _render_calendar(self, body):
+        c = _c()
+        k = self.root.winfo_fpixels('1i') / 96
+        d = self.calendar_data
+        if d is None:
+            self._lbl(body, self.profile_msg or _('Loading your calendar…'), fg=c.SOFT, font=(c.FONT, 10)).grid(
+                row=0, column=0, columnspan=2, sticky='nw', padx=20, pady=10)
+            return
+        # (the in-game review, 14 Dec 2026: what it is first, the buttons, then the notes; each event where it stands now)
+        p = self._panel(body, _('Your calendar'), colspan=2)
+        tk.Label(p, text=CAL_HOW[0], bg=c.PANEL, fg=c.SOFT, font=(c.FONT, 10), justify='left',
+                 wraplength=round(860 * k)).pack(anchor='w', padx=14, pady=(0, 8))
+        acts = tk.Frame(p, bg=c.PANEL)
+        acts.pack(anchor='w', padx=14, pady=(0, 8))
+        # (subscribing first: the calendar fetches it again by itself; the copy to download, which never changes, below)
+        tk.Label(acts, text=_('SUBSCRIBE IN'), bg=c.PANEL, fg=c.FG2, font=(c.FONT, 9, 'bold')).pack(side='left', padx=(0, 10))
+        for i, (key, label) in enumerate(CAL_APPS):
+            self._btn(acts, label, lambda key=key: self.calendar_open(key), primary=i == 0, surface=c.PANEL).pack(side='left', padx=(0 if i == 0 else 8, 0))
+        more = tk.Frame(p, bg=c.PANEL)
+        more.pack(anchor='w', padx=14, pady=(0, 10))
+        self._btn(more, _('COPY THE LINK'), lambda: self.calendar_copy() and self.sub_l.configure(text=_('Calendar link copied.')),
+                  surface=c.PANEL).pack(side='left')
+        self._btn(more, _('DOWNLOAD A COPY'), lambda: self.calendar_open('download'), surface=c.PANEL).pack(side='left', padx=(8, 0))
+        self._btn(more, _('NEW LINK'), self.calendar_new, surface=c.PANEL).pack(side='left', padx=(8, 0))
+        for line in CAL_HOW[1:]:
+            tk.Label(p, text=line, bg=c.PANEL, fg=c.FG2, font=(c.FONT, 9), justify='left',
+                     wraplength=round(860 * k)).pack(anchor='w', padx=14, pady=(0, 4))
+        tk.Frame(p, bg=c.PANEL, height=6).pack()
+        p = self._panel(body, _('Coming up'), row=1, colspan=2)
+        evs = d.get('events') or []
+        if not evs:
+            tk.Label(p, text=_('Nothing coming yet. Enter a championship, a rally, a cup or a live rally: it shows here and in your '
+                               'calendar.'), bg=c.PANEL, fg=c.FG2, font=(c.FONT, 10), justify='left',
+                     wraplength=round(860 * k)).pack(anchor='w', padx=14, pady=(0, 12))
+            return
+        now = time.time() * 1000
+        for i, e in enumerate(evs[:20]):
+            if i:
+                tk.Frame(p, bg=c.LINE, height=1).pack(fill='x', padx=14, pady=(0, 7))
+            f = tk.Frame(p, bg=c.PANEL)
+            f.pack(fill='x', padx=14, pady=(0, 7))
+            words, live = cal_status(e, now)
+            tk.Label(f, text=words.upper() if live else words, bg=c.PANEL, fg=c.GOOD if live else c.FG2,
+                     font=(c.FONT_C, 10) if live else (c.FONT, 9)).pack(side='right', anchor='n', pady=(3, 0))
+            left = tk.Frame(f, bg=c.PANEL)
+            left.pack(side='left', fill='x', expand=True)
+            ln = self._link(left, (e.get('title') or '') + '  ›', lambda u=e.get('url'): u and self.open_page(u))
+            ln.configure(bg=c.PANEL, anchor='w', font=(c.FONT_C, 12))
+            ln.pack(anchor='w')
+            under = tk.Frame(left, bg=c.PANEL)
+            under.pack(anchor='w')
+            tk.Label(under, text=CAL_KINDS.get(e.get('kind'), '').upper(), bg=c.PANEL, fg='#' + CAL_COLOUR.get(e.get('kind'), 'F4F4F5'),
+                     font=(c.FONT_C, 9)).pack(side='left', padx=(0, 8))
+            tk.Label(under, text=cal_line(e, kind=False), bg=c.PANEL, fg=c.FG2, font=(c.FONT, 9), anchor='w').pack(side='left')
+        if len(evs) > 20:
+            tk.Label(p, text=n_('And %d more: all of them in your calendar.', 'And %d more: all of them in your calendar.',
+                                len(evs) - 20) % (len(evs) - 20), bg=c.PANEL, fg=c.MUTED, font=(c.FONT, 9)).pack(anchor='w', padx=14)
+        tk.Frame(p, bg=c.PANEL, height=4).pack()
 
     # -------------------------------------------------------------- ACHIEVEMENTS
     def _render_achievements(self, body):

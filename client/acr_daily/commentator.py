@@ -2533,6 +2533,7 @@ class Packs:
     def _fetch(self, code, entry):
         try:
             fetch_pack(code, entry, progress=lambda p: self._set(code, progress=p),
+                       unpacking=lambda p: self._set(code, progress=p, step='unpack'),
                        cancel=lambda: self._cancelled(code), swap=lambda on: self._swap(code, on))
             with self.lock:
                 self.jobs.pop(code, None)
@@ -2577,10 +2578,10 @@ def release(code):
         time.sleep(SWAP_WAIT_S)                          # (the player's thread closes the clip it had open)
 
 
-def fetch_pack(code, entry, progress=None, url=None, opener=None, cancel=None, swap=None):
+def fetch_pack(code, entry, progress=None, url=None, opener=None, cancel=None, swap=None, unpacking=None):
     """Download a pack, check its size and SHA-256 against packs.json, unpack it (only plain relative paths) into
     <settings>/commentary/<code>, replacing what was there (swap(True) first, swap(False) after: the booth lets go of
-    it). cancel(): True stops it (raises Cancelled). Raises on any problem (nothing half-installed is used: VERSION is
+    it). unpacking(0..1): its files being unpacked, after the download. cancel(): True stops it (raises Cancelled). Raises on any problem (nothing half-installed is used: VERSION is
     written last)."""
     import hashlib
     import shutil
@@ -2619,7 +2620,14 @@ def fetch_pack(code, entry, progress=None, url=None, opener=None, cancel=None, s
                 name = info.filename
                 if name.startswith(('/', '\\')) or '..' in name.replace('\\', '/').split('/') or ':' in name:
                     raise ValueError('a file in the pack has an unsafe name')
-            z.extractall(tmp)
+            infos = z.infolist()
+            for i, info in enumerate(infos):
+                if i % 64 == 0:
+                    if cancel and cancel():
+                        raise Cancelled()
+                    if unpacking:
+                        unpacking(i / max(1, len(infos)))
+                z.extract(info, tmp)
         if not os.path.exists(os.path.join(tmp, 'bank.json')):
             raise ValueError('the pack has no bank.json')
         with open(os.path.join(tmp, 'VERSION'), 'w', encoding='utf-8') as f:

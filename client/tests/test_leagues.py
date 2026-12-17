@@ -252,6 +252,15 @@ class Legs(TempDirs):
         self.assertEqual(legs([1, 1, 1, 1]), [(0, 3), (3, 4)])
         self.assertEqual(legs([4, 4, 4, 4]), [(0, 12), (12, 16)])
         self.assertEqual(legs([1] * 7), [(0, 3), (3, 6), (6, 7)])       # (more days than the server allows: the same)
+        # (a stage set up as a rally of its own, 'leg': the World Rally Series' SS6 on day 3, where a driver who retired comes back)
+        wrs = event(1, (A_IDS * 2)[:6], days=[0, 0, 0, 1, 1, 2])
+        wrs['stages'][5]['leg'] = True
+        self.assertEqual(leagues.legs(wrs), [(0, 5), (5, 6)])
+        self.assertEqual(leagues.leg_of(wrs, 5), 1)
+        wrs['stages'][3].update(service=True, zone='short')
+        wrs['stages'][5].update(service=True, zone='long')
+        self.assertEqual([c.get('zone') for c in leagues.calendar(wrs, 0)], [None, None, None, 'short', None])
+        self.assertEqual([(c['day'], c['service'], c.get('zone')) for c in leagues.calendar(wrs, 1)], [(0, True, 'long')])
         ev = event(1, LONG_IDS, days=LONG_DAYS)
         self.assertEqual([leagues.leg_of(ev, k) for k in (0, 6, 7, 13, 14)], [0, 0, 1, 1, 1])
         self.assertEqual([k for k in range(14) if leagues.leg_starts(ev, k)], [0, 7])
@@ -396,6 +405,21 @@ class ChangedInGame(TempDirs):
         ev2 = dict(ev, stages=[dict(s, weatherGame='WT_HEAVY_RAIN') if s['no'] == 2 else s for s in ev['stages']])
         self.assertEqual(leagues.changed_in_game(rw.read_weekend(bytes(b)), ev2), ['damage', 'penalties', 'weather'])
         self.assertEqual(leagues.changed_in_game(rw.read_weekend(fake_save(THREE_DAYS)), ev)[-1], 'stages')
+
+    def test_the_turns_to_weather_left_random_without_dynamic_weather_is_no_change(self):
+        # (report #679, 14 Dec 2026: after a daily's run the game's save held the stage's TargetPreset as 8 + bRandom,
+        # bDynamicWeather off, its own weather as set: the run was set aside as "random weather". The mod's live check
+        # saw it right: Preset.bRandom off, no dynamic weather)
+        ev = event(2, B_IDS)
+        b = bytearray(leagues.apply_plan(ev, CAR, 'setup', None, fake_save(THREE_DAYS)))
+        name = rw.read_weekend(bytes(b))['stages'][0]['stage'].encode() + b'\x00'
+        o = b.index(name) + len(name)                              # the stage's weather block (as set)
+        b[o + rw.W_TARGET], b[o + rw.W_RANDOM[1]] = 8, 1
+        self.assertEqual(leagues.changed_in_game(rw.read_weekend(bytes(b)), ev), [])
+        b[o + rw.W_RANDOM[0]] = 1                                  # its own weather drawn at random: changed
+        self.assertEqual(leagues.changed_in_game(rw.read_weekend(bytes(b)), ev), ['random weather'])
+        b[o + rw.W_RANDOM[0]], b[o + rw.W_DYNAMIC] = 0, 1          # dynamic weather the event hasn't: changed
+        self.assertIn('random weather', leagues.changed_in_game(rw.read_weekend(bytes(b)), ev))
 
     def test_dynamic_weather_written_as_the_event_says_and_checked(self):
         # (a stage that turns to a storm: the game's switch, its target and the server's seed in the save, time at 1x)

@@ -421,7 +421,7 @@ export function stageOut(env, week, p, route, deps) {
     startsAt: start, endsAt: end,
     lengthM: route ? Math.round(route.length) : null,
     fee: feeOf(env, week, p.slot),
-    ...(env.CREDITS_FROM ? { reward: CREDITS.ttFinish } : {}),   // a finish's credits (once a week a stage), shown as REMIX's
+    ...(env.CREDITS_FROM ? { reward: CREDITS.ttFinish } : {}),   // a finish's credits (once a week a stage)
     ...(route && route.points ? { route: JSON.parse(route.points) } : {}),
   };
 }

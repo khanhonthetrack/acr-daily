@@ -1646,3 +1646,94 @@ CREATE TABLE IF NOT EXISTS career_press (       -- interviews (src/careerpress.j
 );
 CREATE INDEX IF NOT EXISTS career_press_open ON career_press (done, closes);
 CREATE INDEX IF NOT EXISTS career_press_driver ON career_press (steam_id, opened);
+
+-- MY CALENDAR (src/calendar.js, migration 0083): each driver's private calendar feed, /cal/<token>.ics
+CREATE TABLE IF NOT EXISTS calendar_feeds (
+  steam_id TEXT PRIMARY KEY,
+  token    TEXT NOT NULL UNIQUE,        -- 32 characters, base64url: the feed's address, its only key
+  created  INTEGER NOT NULL             -- ms: when this token was made
+);
+-- Stream bets (src/streambets.js): Twitch Predictions on the dailies for the channel's own stream, opened, closed and
+-- settled by the site; the state of it all (one row), and today's best predictors (points won, from Twitch's top
+-- predictors of each settled bet).
+CREATE TABLE IF NOT EXISTS stream_bets (
+  id        INTEGER PRIMARY KEY AUTOINCREMENT,
+  kind      TEXT NOT NULL,                      -- where | line | clean | h2h | record | count
+  date      TEXT NOT NULL,                      -- the dailies' day
+  slot      INTEGER NOT NULL,                   -- SS1 / SS2
+  title     TEXT NOT NULL,
+  outcomes  TEXT NOT NULL,                      -- JSON [{key, title, id (Twitch's), points, users, top, from?, to?}]
+  subject   TEXT NOT NULL,                      -- JSON: the driver(s) {sid, name, country, seen}, the line
+  twitch_id TEXT,                               -- the prediction on Twitch
+  status    TEXT NOT NULL,                      -- open | locked | resolved | canceled
+  opened    INTEGER NOT NULL,                   -- ms
+  locks     INTEGER NOT NULL,                   -- ms: betting closes (or closed)
+  deadline  INTEGER,                            -- ms: a quiet bet's end
+  winner    TEXT,                               -- the winning outcome's key
+  result    TEXT,                               -- what happened, in words
+  top       TEXT,                               -- JSON: the best winners [{id, name, won}]
+  settled   INTEGER                             -- ms
+);
+CREATE INDEX IF NOT EXISTS stream_bets_status ON stream_bets (status);
+CREATE INDEX IF NOT EXISTS stream_bets_date ON stream_bets (date);
+CREATE TABLE IF NOT EXISTS stream_bets_state (
+  id         INTEGER PRIMARY KEY CHECK (id = 1),
+  paused     INTEGER NOT NULL DEFAULT 0,
+  kinds      TEXT NOT NULL DEFAULT '["where","line","clean","h2h","record","count"]',
+  tick       INTEGER NOT NULL DEFAULT 0,        -- ms: the last time the bets moved on
+  idle_since INTEGER NOT NULL DEFAULT 0,        -- ms: nobody on a stage since
+  next_at    INTEGER NOT NULL DEFAULT 0,        -- ms: no new bet before
+  force      INTEGER NOT NULL DEFAULT 0,        -- "a bet now" pressed
+  last_kind  TEXT,
+  quiet_slot INTEGER,
+  cam        TEXT,                              -- the driver TV shows (the card on the streamer's PC says)
+  cam_slot   INTEGER,
+  cam_at     INTEGER,
+  access     TEXT,                              -- the channel's access token, sealed (src/twitchsubs.js sealToken)
+  access_exp INTEGER,
+  error      TEXT,                              -- what Twitch said last time it refused
+  error_at   INTEGER
+);
+CREATE TABLE IF NOT EXISTS stream_bet_wins (
+  twitch_id TEXT NOT NULL,
+  date      TEXT NOT NULL,                      -- the day (UTC) of the stream
+  name      TEXT NOT NULL,
+  won       INTEGER NOT NULL DEFAULT 0,         -- Channel Points won that day
+  bets      INTEGER NOT NULL DEFAULT 0,         -- bets won that day
+  PRIMARY KEY (twitch_id, date)
+);
+
+-- World Rally Series '27 (src/wrs.js, src/wrsapi.js wrsTick): each counted round's podium (round 1..12) and each
+-- season's top three (round 0), written once the round or the season is over. A round's winner: a trophy on their
+-- driver page; the season's champion also gets the badge:wrs-champion shop item.
+CREATE TABLE IF NOT EXISTS wrs_awards (
+  season INTEGER NOT NULL,
+  round INTEGER NOT NULL,
+  steam_id TEXT NOT NULL,
+  place INTEGER NOT NULL,
+  points INTEGER NOT NULL DEFAULT 0,
+  score_ms INTEGER,
+  at INTEGER NOT NULL,
+  PRIMARY KEY (season, round, steam_id)
+);
+CREATE INDEX IF NOT EXISTS wrs_awards_driver ON wrs_awards (steam_id);
+
+
+-- World Rally Series '27 (src/wrs.js loadItineraries): each event's six stages, kept off the public repository so they
+-- stay secret until the event's itinerary is out (its Friday 00:00 UTC). stages: JSON [{id, weather, time}] (game stage
+-- id, weather key of src/conditions.js WEATHER, 'HH:MM'). Filled by tools/wrs_itinerary.mjs from a private file.
+CREATE TABLE IF NOT EXISTS wrs_itineraries (
+  season INTEGER NOT NULL,
+  round INTEGER NOT NULL,
+  stages TEXT NOT NULL,
+  updated INTEGER NOT NULL,
+  PRIMARY KEY (season, round)
+);
+
+
+-- LIVE NOW in the app (src/presence.js): one row per open app, its own random id and when it last said it was open.
+CREATE TABLE IF NOT EXISTS app_presence (
+  id TEXT PRIMARY KEY,
+  seen INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS app_presence_seen ON app_presence (seen);

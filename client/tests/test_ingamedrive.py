@@ -19,10 +19,20 @@ class SetUp(unittest.TestCase):
         self.assertEqual(s['preset'], 'GreeceWeekendShort')
         self.assertEqual(s['car'], 'Peugeot306IIMaxiKitCar')
         self.assertEqual(s['stages'], [{'track': 'GreeceS3ElatiaCut2Forward', 'day': 0, 'service': True, 'weather': 1,
-                                        'start': 57600.0, 'wet': 0.0}])
+                                        'start': 57600.0, 'wet': 0.0, 'zone': 'ServiceParkDefault'}])
         self.assertEqual(s['rules'], {'respawn': 1, 'damage': 1, 'collisions': 1, 'wear': 1, 'failures': 0, 'penalty': 1,
                                       'hardcore': 0})
         self.assertEqual((s['opponents'], s['order_type'], s['order']), (1, 1, 1))
+
+    def test_the_service_parks_kind_goes_to_the_mod(self):
+        """A World Rally Series leg: its Short / Long service park reaches drive.lua (found in the game 15 Dec 2026: the
+        mod wrote the Default park, 60 min of repairs, for every leg)."""
+        stages = [dict(d.daily_stages(DAILY)[0], zone='short'),
+                  dict(d.daily_stages(DAILY)[0], service=False, start=59400)]
+        got = d.setup_of(stages, DAILY['carId'])['stages']
+        self.assertEqual([s.get('zone') for s in got], ['ServiceParkShort', None])
+        stages[0]['zone'] = 'long'
+        self.assertEqual(d.setup_of(stages, DAILY['carId'])['stages'][0]['zone'], 'ServiceParkLong')
 
     def test_a_car_id_the_game_wouldnt_take(self):
         from acr_daily import saveslot

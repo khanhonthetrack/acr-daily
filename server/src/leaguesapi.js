@@ -55,7 +55,7 @@ import { webhook } from './discord.js';
 import { BANNER, bannerUrl, catalog, checkBanner, checkDivisions, checkEvent, checkLeague, checkPenalty, checkSeason,
   DEFAULT_SEASON, describeSeason, entryState, superrallyAt, SUPERRALLY, carFits, eventCars, eventClasses, eventStandings, standingClasses, eventStatus, groupStandings, LIMITS, newCode,
   newLeagueId, normCode, OFFICIAL_OWNER, seasonStandings, showCode, text, COMMUNITY_EVENTS_NEWEST, communityAppFor,
-  eventItemOf } from './leagues.js';
+  eventItemOf, keyOpens, viewKey } from './leagues.js';
 import { duePosts, openMessage, reminderMessage, resultsMessage, testMessage } from './leaguediscord.js';
 import { hookView, siteHookSetting } from './sitehooks.js';
 import { capErrors, exportEvents, goodZone, importEvents, MODES, norm as sheetNorm, placeNames, readUpload, SHEET, templateCsv, templateXlsx } from './eventsheet.js';
@@ -184,6 +184,9 @@ export function eventOut(ev, routes, now) {
     const p = stageParts(s.track);
     const item = eventItemOf(r.stage_id);           // (a COMMUNITY track's stage: the app asks for it before DRIVE)
     return { no: k + 1, day: s.day, service: s.service, track: s.track, stageId: r.stage_id || null,
+      // (the World Rally Series, src/wrs.js: its service park's kind, a stage driven as a rally of its own (leg: retired
+      // drivers rejoin there), the power stage)
+      ...(s.zone ? { zone: s.zone } : {}), ...(s.leg ? { leg: true } : {}), ...(s.power ? { power: true } : {}),
       name: (r.stage_id && menuName(r.stage_id)) || p.stageName, lengthM: Math.round(r.length || 0),
       // (its own location: an event may take its stages from several, checkEvent)
       rally: p.rally || null, surface: p.surface || (item && item.surface) || null,
@@ -693,8 +696,9 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     const l = await leagueRow(env, m[1]);
     if (!l || l.kind !== 'league') return err('no such league', 404);   // (a head-to-head's or a cup's holder: theirs)
     const role = await roleIn(env, l, me);
-    // a hidden one (0058): no such league to whoever isn't in it, unless they bring its code (its invite)
-    if (!post && l.unlisted && !role && normCode(url.searchParams.get('code')) !== l.code) return err('no such league', 404);
+    // a hidden one (0058): no such league to whoever isn't in it, unless they bring its code (its invite) or its view key
+    // (its embeds', #107: reads only)
+    if (!post && l.unlisted && !role && !(await keyOpens(env, l, url.searchParams))) return err('no such league', 404);
     const action = m[2] || '';
     if (!action && !post) return leagueOut(env, l, role, me, url, now);
     if (!post) return err('not found', 404);
@@ -898,9 +902,9 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
     // ?code=: a private rally's invite code shows its results to whoever has it, as it lets a driver in (the public API
     // and its embeds: src/publicapi.js; its maker puts its results on their own page)
     const codeOk = !post && l.kind === RALLY && !l.public && !!l.code && normCode(url.searchParams.get('code')) === l.code;
-    // a hidden rally's or championship's event (0058): no such event to whoever isn't in it and has no code
-    // (a POST: its own checks, the code in a join's body, a member's for the rest)
-    if (!post && l.unlisted && !role && normCode(url.searchParams.get('code')) !== l.code) return err('no such event', 404);
+    // a hidden rally's or championship's event (0058): no such event to whoever isn't in it and has no code or view key
+    // (#107; a POST: its own checks, the code in a join's body, a member's for the rest)
+    if (!post && l.unlisted && !role && !(await keyOpens(env, l, url.searchParams))) return err('no such event', 404);
     if (!action && !post) return eventView(env, ev, l, role, me, now, codeOk);
     if (action === 'live' && !post) {                    // who is on its stages right now (a cup match followed live)
       if (!canSee(l, role) && !codeOk) return err('no such event', 404);   // (a private rally: with its code)
@@ -1001,6 +1005,8 @@ async function leagueOut(env, l, role, me, url, now) {
     id: l.id, name: l.name, about: l.about, public: !!l.public, official: !!l.official, created: l.created, banner: bannerUrl(l.id, l.banner),
     // hidden (0058): on no list; its staff get its invite (the code, the link /join/<code>), the only way in
     hidden: !!l.unlisted, code: staff && l.unlisted ? showCode(l.code) : undefined,
+    // its view key (#107): what its embeds carry, so its invite isn't on the organizer's site
+    view: staff && l.unlisted ? await viewKey(env, l) : undefined,
     // an official league (src/officialleagues.js): ACR Daily's own, run by no driver
     owner: l.official ? { steamId: null, name: OFFICIAL_OWNER.name } : { steamId: l.owner, name: ownerName },
     discord: role === 'owner' ? (l.discord ? { set: true, hint: l.discord.slice(-4) } : { set: false }) : undefined,

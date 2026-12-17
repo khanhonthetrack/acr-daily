@@ -18,6 +18,7 @@ float2; NumTexCoords per vertex), then colours.
 
 from __future__ import annotations
 
+import re
 import struct
 from dataclasses import dataclass
 
@@ -90,9 +91,69 @@ def _pack_tangents(N: np.ndarray, T: np.ndarray, elem: int) -> bytes:
     return out.tobytes()
 
 
-def fill_payload(b: bytes, geoms: list[LodGeom | None]) -> bytes:
+# the material slots of a level's track tiles, as their authors named them: the driven surface (beside "AsphaltRoadside",
+# "Asphalt_side_override"...), and the ground
+ROAD_SLOT = r"(Asphalt|Gravel)(_?\d+)?$"
+GROUND_SLOT = r"(Terrain|default_material)$"
+
+
+def slot_names(b: bytes, names: list[str]) -> list[str]:
+    """The material slots of a tile mesh export (slot k: the material's import at 11 + 43 k, then its name)."""
+    (n,) = struct.unpack_from("<i", b, 4)
+    out: list[str] = []
+    for k in range(n if 0 < n <= 64 else 0):
+        o = 11 + 43 * k
+        if o + 12 > len(b):
+            break
+        mat, name, _ = struct.unpack_from("<iII", b, o)
+        if mat >= 0 or name >= len(names):
+            break
+        out.append(str(names[name]))
+    return out
+
+
+def mesh_sections(b: bytes) -> list[list[tuple[int, int, int]]]:
+    """Per LOD its sections: (offset of the material slot's number, the slot, triangles). Found by their shape: a count,
+    then 40 bytes each whose triangles follow on from one another to the index buffer's end; none: []."""
+    out, prev = [], 0
+    for lod in find_lods(b):
+        total = max((cnt // w for _, cnt, w in lod.index_bufs), default=0)
+        found: list[tuple[int, int, int]] = []
+        for o in range(max(prev, lod.pos_off - 700), lod.pos_off - 24):
+            (n,) = struct.unpack_from("<i", b, o)
+            if not 1 <= n <= 14 or o + 4 + 40 * n > lod.pos_off:
+                continue
+            first, secs = 0, []
+            for k in range(n):
+                q = o + 4 + 40 * k
+                mat, f, t, v0, v1 = struct.unpack_from("<5i", b, q)
+                if not 0 <= mat < 64 or f != first or t < 0 or not 0 <= v0 <= v1 <= lod.n:
+                    break
+                secs.append((q, mat, t))
+                first += 3 * t
+            if len(secs) == n and first == total:
+                found = secs
+                break
+        out.append(found)
+        prev = lod.pos_off
+    return out
+
+
+def find_slot(b: bytes, names: list[str], kind: str) -> int | None:
+    """The material slot of a tile mesh whose name matches `kind`, the one with the most triangles; None: no such."""
+    slots, secs = slot_names(b, names), mesh_sections(b)
+    tris: dict[int, int] = {}
+    for _, mat, t in secs[0] if secs else ():
+        if mat < len(slots) and re.match(kind, slots[mat]):
+            tris[mat] = tris.get(mat, 0) + t
+    return max(tris, key=lambda m: tris[m]) if tris else None
+
+
+def fill_payload(b: bytes, geoms: list[LodGeom | None], slot: int | None = None) -> bytes:
     """New geometry for every LOD of mesh export `b` (None: that LOD shows
-    nothing). Raises ValueError when a LOD's geometry doesn't fit."""
+    nothing). Raises ValueError when a LOD's geometry doesn't fit. slot: the
+    material slot all of it takes (None: the template's sections as they are,
+    each with its share of the triangles, whatever they are)."""
     from .hlod import _bounds_offsets, _extent_only_offsets
 
     lods = find_lods(b)
@@ -106,10 +167,14 @@ def fill_payload(b: bytes, geoms: list[LodGeom | None]) -> bytes:
     new_lo = new_hi = None
     for li, (lod, g) in enumerate(zip(lods, geoms)):
         lay = vertex_layout(b, lod.pos_off, lod.n)
-        if lay is None:
+        empty = g is None or not len(g.tris)
+        # (a LOD that shows nothing needs only its positions and indices: one point, no triangles. Tangents, UVs and
+        # colours of a layout not understood are left as they were, never drawn. Fredriksberg's template tiles for a
+        # long finish piece, ACR DAILY 14 Dec 2026: "LOD 1: vertex data layout not understood" stopped the build)
+        if lay is None and not empty:
             raise ValueError(f"LOD {li}: vertex data layout not understood")
         n = lod.n
-        if g is None or not len(g.tris):
+        if empty:
             P = np.repeat(np.frombuffer(b, "<f4", 3, lod.pos_off).astype(np.float64)[None], n, axis=0)
             g = LodGeom(
                 P, np.tile([0, 0, 1.0], (n, 1)), np.tile([1.0, 0, 0], (n, 1)), np.zeros((n, 2)), np.zeros((0, 3), int)
@@ -123,11 +188,12 @@ def fill_payload(b: bytes, geoms: list[LodGeom | None]) -> bytes:
         T = np.vstack([g.tangents, np.repeat(g.tangents[:1], pad, axis=0)])
         UV = np.vstack([g.uvs, np.repeat(g.uvs[:1], pad, axis=0)])
         out[lod.pos_off : lod.pos_off + 12 * n] = P.astype("<f4").tobytes()
-        out[lay.tan_off : lay.tan_off + lay.tan_elem * n] = _pack_tangents(N, T, lay.tan_elem)
-        uv_all = np.repeat(UV[:, None, :], lay.num_tex, axis=1)  # every channel: the same UVs
-        dt = "<f2" if lay.uv_elem == 4 else "<f4"
-        out[lay.uv_off : lay.uv_off + lay.uv_elem * n * lay.num_tex] = uv_all.astype(dt).tobytes()
-        if lay.color_off >= 0:
+        if lay is not None:
+            out[lay.tan_off : lay.tan_off + lay.tan_elem * n] = _pack_tangents(N, T, lay.tan_elem)
+            uv_all = np.repeat(UV[:, None, :], lay.num_tex, axis=1)  # every channel: the same UVs
+            dt = "<f2" if lay.uv_elem == 4 else "<f4"
+            out[lay.uv_off : lay.uv_off + lay.uv_elem * n * lay.num_tex] = uv_all.astype(dt).tobytes()
+        if lay is not None and lay.color_off >= 0:
             # every vertex the original's most common colour: left as they were,
             # each vertex got some original vertex's colour (Sweden's snow
             # material reads them: a pattern of triangles in the snow)
@@ -143,6 +209,10 @@ def fill_payload(b: bytes, geoms: list[LodGeom | None]) -> bytes:
             out[off : off + cnt] = tri.astype("<u4" if w == 4 else "<u2").tobytes()
         if li == 0:
             new_lo, new_hi = g.positions.min(0), g.positions.max(0)
+    if slot is not None:
+        for secs in mesh_sections(b):
+            for q, _, _ in secs:
+                struct.pack_into("<i", out, q, slot)
     full = _bounds_offsets(b, lo0, hi0, lods[0].pos_off)
     for k_ in full:
         ctr, ext = (new_lo + new_hi) / 2, (new_hi - new_lo) / 2

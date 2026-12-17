@@ -81,9 +81,11 @@ a{color:inherit}
 .cupstrip.sp img{display:block;height:76px;width:auto;aspect-ratio:480/270;object-fit:cover}
 .cupstrip.nat{border-left-color:#FFD60A;padding:0 14px 0 0;overflow:hidden}.cupstrip.nat .tag{background:#FFD60A;color:#1A1400}.cupstrip.nat .go{color:#FFD60A}
 .cupstrip.nat img.bn{display:block;height:76px;width:auto;aspect-ratio:3/1;object-fit:cover}
-.cupstrip.nat{flex-wrap:nowrap}.cupstrip .nt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;flex:1;min-width:0;padding:10px 0}
+.cupstrip.nat,.cupstrip.sp{flex-wrap:nowrap}.cupstrip .nt{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;flex:1;min-width:0;padding:10px 0}
 .cupstrip .cfl{display:inline-flex;gap:3px;align-items:center}.cupstrip .cfl img{width:20px;height:14px;object-fit:cover;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
-@media (max-width:640px){.cupstrip.nat img.bn{height:56px}}
+.cupstrip.pre{display:block;padding:9px 14px;border:0;background:#78FAAE;color:#04140E;text-align:center;font:700 15px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.cupstrip.pre[hidden]{display:none}.cupstrip.pre:hover{background:#A4FCC9}
+@media (max-width:640px){.cupstrip.nat img.bn{height:56px}.cupstrip.sp img{height:64px}}
 .cupstrip.tw{border-left-color:#9146FF;margin-top:10px}.cupstrip.tw .tag{background:#9146FF;color:#fff;display:inline-flex;align-items:center;gap:6px}
 .cupstrip.tw .tag i{width:7px;height:7px;border-radius:50%;background:#fff;animation:twb 1.4s infinite}.cupstrip.tw .go{color:#BF94FF}
 @keyframes twb{50%{opacity:.25}}
@@ -251,7 +253,7 @@ ${siteHeader(env)}
 </main>
 
 <footer><div class="wrap">
-  <div><h2>${t('The app')}</h2><p>${t('Runs next to the game and times your run. DRIVE sets up the stage for you.')}</p></div>
+  <div><h2>${t('The app')}</h2><p>${t('It lives in the game: MULTIPLAYER › ACR DAILY. DRIVE sets up the stage and the app times your run.')}</p></div>
   <div><h2>${t('The rules')}</h2><p>${t("Your first run counts, the rest is practice. The game's official time and penalties go on the sheet. Restart or retire and it's a DNF.")}</p></div>
   <div><h2>${t('New stages')}</h2><p>${t('Two every day at 00:00 UTC, each with its own car and weather.')}</p></div>
   <div><h2>${t('Something wrong?')}</h2><p>${t("A time that went missing, a stuck game, a page that breaks: tell us, with a screenshot and the game's log.")}</p><a class="oss foot" href="/report"><span>${t('Report a problem')}</span></a></div>
@@ -303,14 +305,27 @@ ${STARS_JS()}
   // the special event bar for skoda on main website, it already finished"; its results stay in RANKED)
   // An event run in several sessions (the Secret Santa Event: 12:00 and 20:00 UTC, the user 28 Nov 2026) is one strip: its
   // sessions not over yet, their times (the reader's own) and registrations together, to RANKED's cards
-  var SPP=get('/api/liverallies').then(function(j){var live=((j&&j.specials)||[]).filter(function(y){return y.phase!=='over'}),x=live[0];if(!x)return false;
+  var SPP=get('/api/liverallies').then(function(j){var live=((j&&j.specials)||[]).filter(function(y){return y.phase!=='over'&&!(y.wrs&&y.wrs.counts&&y.wrs.itineraryAt)}),x=live[0];if(!x)return false;   // (a World Rally Series season's round: from its Friday)
     var all=live.filter(function(y){return y.name===x.name});var s=$('cupstrip');s.className='cupstrip sp';
-    s.href=all.length>1?'/ranked':'/ranked/'+x.key;s.innerHTML='';var im=el('img');im.src='/series/'+x.key+'.webp';im.alt='';s.appendChild(im);
-    s.appendChild(el('span','tag',${tq('SPECIAL EVENT')}));s.appendChild(el('span','cn',x.name));
-    var d=new Date(x.starts),when=d.toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'})+' '+all.map(function(y){return new Date(y.starts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})}).join(' & ');
+    // (a World Rally Series round: its own page and poster, its weekend; src/wrs.js. A preseason one: all its week, to the
+    // series' page; the user, 15 Dec 2026: "put the strip advertising WRS preseason and linking to the subpage")
+    var wr=x.wrs||null,pre=wr&&!wr.counts;
+    // (the preseason: one slim green line, no picture; the user: "too fat, just a green strip saying world rally series
+    // preseason starting friday". Its 2nd and 3rd events by name)
+    if(pre){var sd=new Date(x.starts);s.className='cupstrip pre';s.href='/wrs';
+      s.textContent=["World Rally Series '27",${tq('Preseason')},wr.round>1?wr.name:'',x.phase==='signup'?${tq('Register ›')}:x.phase==='running'?${tq('Watch it live ›')}
+        :F(${tq('Starts {0}')},sd.toLocaleDateString(LOC,{weekday:'long'})+(wr.itineraryAt?'':' '+sd.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})))+' ›'].filter(Boolean).join(' · ');
+      s.hidden=false;return true}
+    s.href=wr?wr.page:all.length>1?'/ranked':'/ranked/'+x.key;s.innerHTML='';var im=el('img');im.src=wr?wr.art:'/series/'+x.key+'.webp';im.alt='';s.appendChild(im);
+    var bx=el('span','nt');s.appendChild(bx);          // (the words beside the picture, in a box of their own: they wrap there on a phone)
+    bx.appendChild(el('span','tag',wr?'WORLD RALLY SERIES':${tq('SPECIAL EVENT')}));bx.appendChild(el('span','cn',wr?wr.name:x.name));
+    // (a World Rally Series round: its days still to come, first to last, and their times)
+    var day=function(v){return new Date(v).toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'})},d0=day(x.starts),d1=day(all[all.length-1].starts);
+    var d=new Date(x.starts),when=wr?d0+(d1===d0?'':' – '+d1)+' · '+all.map(function(y){return new Date(y.starts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})}).filter(function(v,i,a){return a.indexOf(v)===i}).sort().join(' & ')
+      :d.toLocaleDateString(LOC,{weekday:'short',day:'numeric',month:'short'})+' '+all.map(function(y){return new Date(y.starts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'})}).join(' & ');
     // (compact: the date and the times only, the rest on RANKED; the user, 28 Nov 2026: "Just put the date and times")
-    s.appendChild(el('span','cs',when));
-    s.appendChild(el('span','go',x.phase==='signup'?${tq('Register ›')}:${tq('Watch it live ›')}));s.hidden=false;return true}).catch(function(){return false});
+    bx.appendChild(el('span','cs',when));
+    bx.appendChild(el('span','go',x.phase==='signup'?${tq('Register ›')}:wr&&x.phase==='upcoming'?${tq('Calendar and standings ›')}:${tq('Watch it live ›')}));s.hidden=false;return true}).catch(function(){return false});
   // (a special event in the strip: a nations cup still gets its own strip under it, the others wait; the user, 28 Nov
   // 2026, the Secret Santa Event and the NATIONS CUP taking sign-ups the same week)
   // (a cup: only while it takes entries, none once under way; the user, 7 Dec 2026: "remove that nations cup strip from the
@@ -464,6 +479,7 @@ ${STAGE_MAP_JS()}
     var day=cur;
     Promise.all([get('/api/hardcore?date='+day),get('/api/hardcore/board?date='+day)]).then(function(a){
       if(day!==cur)return;
+      if(a[0]&&a[0].on===false&&day===today){$('tab-remix').hidden=true;setTab('official');return}   // (over since: HARDCORE_UNTIL)
       var d=a[0]||{},b=a[1]||{},box=$('hcday');box.innerHTML='';
       box.appendChild(hcBanner());
       if(d.on===false||d.error){box.appendChild(el('p','empty',${tq('No stages for this day.')}));return}

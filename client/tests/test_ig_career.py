@@ -20,6 +20,14 @@ def test(n, medal=None):
             'me': {'bestMs': 80000, 'runs': 2, 'medal': medal} if medal else None, 'drivers': 3}
 
 
+def walk(n):
+    """Every node of a page tree."""
+    yield n
+    c = n.get('c') if isinstance(n, dict) else None
+    for x in (c if isinstance(c, list) else [c] if isinstance(c, dict) else []):
+        yield from walk(x)
+
+
 DATA = {'licences': [{'id': 'rookie', 'name': 'Rookie', 'about': 'Your first licence.', 'open': True, 'earned': False,
                       'passed': 1, 'golds': 0, 'total': 2, 'tests': [test(1, 'bronze'), test(2)]},
                      {'id': 'club', 'name': 'Club', 'about': 'Club rallies.', 'open': False, 'comingSoon': True, 'tests': []}],
@@ -104,6 +112,29 @@ class Career(unittest.TestCase):
         ig.m['career'] = {}
         self.assertIn('YOUR LICENCE: ROOKIE', str(ig_career.page(ig)))
 
+    def test_tiles_hold_three_lines_and_the_picked_one_reads(self):
+        """In the game 14 Dec 2026: three-line titles ("THE SCANDINAVIAN FLICK", "REAR-WHEEL DRIVE IN THE WET") ran out
+        of their tiles; the picked tile and licence turned PANEL2 / red under the mouse or focus, their dark words
+        unreadable; the map's legend read TIMEDCREST."""
+        self.assertGreaterEqual(ig_career.TILE_H, 136)
+        self.assertEqual(ig_career.TITLE_LINES, 3)
+        t = dict(test(1), title='The Scandinavian flick')
+        on = ig_career._tile(t, True, True)
+        off = ig_career._tile(t, False, True)
+        btn_on = next(n for n in walk(on) if n.get('t') == 'btn')
+        btn_off = next(n for n in walk(off) if n.get('t') == 'btn')
+        self.assertEqual((btn_on['hov'], btn_on['foc']), (ig_career.ON_HOV, ig_career.ON_HOV))
+        self.assertEqual(btn_off['hov'], ingamekit.PANEL2)
+        lic = ig_career._licence_block(dict(DATA['licences'][0]), True)
+        b = next(n for n in walk(lic) if n.get('t') == 'btn')
+        self.assertEqual((b['hov'], b['foc']), (ig_career.ON_HOV, ig_career.ON_HOV))
+        ig = Ig()
+        with mock.patch.object(ig_career, 'picture', return_value=None):
+            node = ig_career.page(ig)
+        legend = next(n for n in walk(node) if n.get('t') == 'col' and any(
+            c.get('t') == 'row' and any(x.get('s') == 'CREST' for x in c.get('c') or []) for c in n.get('c') or []))
+        self.assertEqual(legend.get('al'), 'f', 'the rows across the map: TIMED and CREST apart')
+
     def test_drive_is_asked_first(self):
         ig = Ig()
         with mock.patch('acr_daily.ingamedrive.ready', return_value=False):
@@ -165,36 +196,128 @@ class Career(unittest.TestCase):
         lc.drive = drove.append
         with mock.patch.object(licences, '_game', return_value='G'), \
                 mock.patch.object(remix, 'fetch', return_value=['rx']), \
+                mock.patch.object(remix, 'at_once', return_value=1), \
                 mock.patch.object(remix, 'build', side_effect=lambda rx, g, c, p: made.add(rx['name'])), \
                 mock.patch.object(remix, 'built', side_effect=lambda n, version=None: n in made), \
                 mock.patch.object(remix, 'route', return_value=([[0, 0]] * 20, 1500.0)), \
                 mock.patch.object(remix, 'section', return_value=[400, 780]), \
                 mock.patch.object(remix, 'installed', return_value=False), \
-                mock.patch.object(remix, 'install', side_effect=lambda n, g, c, keep=(), relist_after=True: put.append((n, relist_after))), \
+                mock.patch.object(remix, 'install_all', side_effect=lambda ns, g, c, say=None: put.append(list(ns))), \
                 mock.patch.object(remix, 'relist'), \
                 mock.patch.object(saveslot, 'game_running', return_value=False), \
                 mock.patch('threading.Thread', side_effect=lambda target, args=(), daemon=None: NS(start=lambda: target(*args))):
             ig = Ig()
-            ig.app = NS(s={}, licences=lc)
+            ig.app, went = NS(s={}, licences=lc), []
+            ig.downloads = went.append
             ig_career.click(ig, 'buildall', 'rookie')
-            self.assertEqual(ig.asked[2], 'BUILD ALL')
-            ig.asked[3]()
+            self.assertEqual((went, lc.batch), (['lic'], None), 'built from the app (16 Dec 2026)')
+            lc.build_all('rookie')
         self.assertEqual(len(made), 1, 'the two tests share one stage name here: made once')
         self.assertEqual(routes, ['rookie-01', 'rookie-02'])
-        self.assertEqual([p[1] for p in put], [False], 'into the game together, the list made once after')
+        self.assertEqual([len(p) for p in put], [1], 'into the game together, the list made once after')
         self.assertTrue(lc.batch['done'])
         self.assertIn('ready in the game', lc.batch_status())
         self.assertEqual(drove, ['rookie-01'], 'then the game on the first test without gold (01 has bronze only)')
 
+    def test_build_all_makes_a_few_at_once(self):
+        """The user, 15 Dec 2026: "is there a faster way to build licence tracks?": several at a time, the levels in turn,
+        one that fails leaves the others alone, STOP lets the ones on their way end."""
+        import threading
+        import time
+        lock, now, most, order = threading.Lock(), [0], [0], []
+        gate = threading.Barrier(3, timeout=10)
+
+        def build(rx, g, c, p):
+            with lock:
+                now[0] += 1
+                most[0] = max(most[0], now[0])
+                order.append(rx['level'])
+            p(0.5, 'x')
+            gate.wait()                              # (three inside together, or this times out)
+            with lock:
+                now[0] -= 1
+            if rx['name'] == 'S4':
+                raise remix.RemixError('build', 'no')
+        tests = [{'test': 't%d' % i, 'code': 'C%d' % i, 'remix': {'name': 'S%d' % i, 'level': 'L%d' % (i // 3), 'version': 'v'}} for i in range(9)]
+        sent, ended = [], []
+        lc = licences.Licences(NS(api=NS(licences_route=lambda t, *a: sent.append(t)), root=NS(after=lambda ms, fn, *a: ended.append(a))))
+        lc.batch = {'lic': 'club', 'tests': tests, 'i': 0, 'n': 9, 'code': '', 'f': 0.0, 'failed': [], 'stop': False, 'done': False}
+        with mock.patch.object(remix, 'fetch', return_value=['rx']), mock.patch.object(remix, 'at_once', return_value=3), \
+                mock.patch.object(remix, 'free_gb', return_value=32.0), mock.patch.object(remix, 'build', side_effect=build), \
+                mock.patch.object(remix, 'route', return_value=([], 1.0)), mock.patch.object(remix, 'section', return_value=[1, 2]), \
+                mock.patch.object(remix, 'built', side_effect=lambda n, version=None: n != 'S4'):
+            lc._batch('G')
+            self.assertEqual(most[0], 3)
+            self.assertEqual(sorted(order[:3]), ['L0', 'L1', 'L2'], 'three levels, not one three times')
+            self.assertEqual(len(sent), 8)
+            self.assertEqual(lc.batch['failed'], ['C4 (no)'])
+            self.assertEqual(len(ended[0][2]), 8, 'the eight made go into the game')
+            self.assertIn('Building 9 of 9', lc.batch_status())
+            self.assertEqual(lc.batch_fraction(), 1.0)
+            lc.batch.update(stop=True, i=0)
+            order.clear()
+            lc._batch('G')
+            self.assertEqual(order, [], 'stopped: none started')
+
+    def test_a_faster_remixer_that_makes_the_same_stages(self):
+        """acrd.17 makes acrd.15's stages, file for file: used for them, and they stay acrd.15's (nobody makes one again)."""
+        with mock.patch.object(remix, 'fetch', side_effect=lambda v, p=None: [v]):
+            self.assertEqual(remix.maker('0.4.5-acrd.15'), ['0.4.5-acrd.17'])
+            self.assertEqual(remix.maker('0.4.3'), ['0.4.3'], "the upstream's: another stage")
+
+        def offline(v, p=None):
+            if v == '0.4.5-acrd.17':
+                raise remix.RemixError('backend', 'no network')
+            return [v]
+        with mock.patch.object(remix, 'fetch', side_effect=offline):
+            self.assertEqual(remix.maker('0.4.5-acrd.15'), ['0.4.5-acrd.15'], 'its own, here already')
+        for old, new in remix.MADE_BY.items():
+            self.assertIn(old, remix.VERSIONS)
+            self.assertIn(new, remix.VERSIONS)
+
+    def test_built_from_the_launcher_the_game_is_left_to_the_player(self):
+        """Never closed on a driver, who may be on a stage: they go in once it is closed; not started after."""
+        from acr_daily import saveslot
+        later, drove = [], []
+        lc = licences.Licences(NS(api=NS(configured=False), root=NS(after=lambda ms, fn, *a: later.append(lambda: fn(*a))),
+                                  sub_l=NS(configure=lambda **k: None), _close_game_then=mock.Mock()))
+        lc.data, lc._at = DATA, 1e18
+        lc.drive = drove.append
+        made = [t for l in DATA['licences'] for t in l.get('tests') or []][:1]
+        lc.batch = {'lic': 'rookie', 'tests': made, 'n': 1, 'failed': [], 'done': False, 'drive': False}
+        with mock.patch.object(remix, 'install_all') as put, mock.patch.object(remix, 'relist'), \
+                mock.patch.object(remix, 'built', return_value='d'), \
+                mock.patch.object(saveslot, 'game_running', side_effect=[True, True, True, False]), \
+                mock.patch('threading.Thread', side_effect=lambda target, args=(), daemon=None: NS(start=lambda: target(*args))):
+            lc._batch_install('G', ['rx'], made)
+            self.assertTrue(lc.batch['waiting'])
+            self.assertEqual(lc.batch_status(), 'Waiting for the game to close')
+            later.pop()()
+            put.assert_not_called()
+            while later:
+                later.pop(0)()
+            put.assert_called_once()
+        self.assertTrue(lc.batch['done'])
+        self.assertFalse(lc.batch['waiting'])
+        lc.app._close_game_then.assert_not_called()
+        self.assertEqual(drove, [])
+
+    def test_how_many_at_once(self):
+        for cpus, free, want in ((16, 20.7, 3), (16, 14.0, 2), (16, 9.0, 1), (8, 30.0, 2), (4, 30.0, 1), (None, 0.0, 1)):
+            with mock.patch('os.cpu_count', return_value=cpus), mock.patch.object(remix, 'free_gb', return_value=free):
+                self.assertEqual(remix.at_once(), want, (cpus, free))
+        self.assertGreater(remix.free_gb(), 0)
+
     def test_licence_stages_kept_apart_from_remixs(self):
         older = ['SGN1A', 'SG2B', 'SGN3C', 'SG4D', 'SG5E']
         self.assertEqual(remix._gone('SG9Z', older), ['SG5E'], "REMIX's: three kept; the licences' not counted")
-        self.assertEqual(remix._gone('SGN9Z', older), [], "a licence's: up to fifteen, REMIX's untouched")
-        many = ['SGN%02d' % i for i in range(20)]
-        self.assertEqual(remix._gone('SGN99', many), many[14:])
-        # (a whole licence going in together: the last licence's all go, 15 in all, not 15 + 14)
+        self.assertEqual(remix._gone('SGN9Z', older), [], "a licence's: all five kept, REMIX's untouched")
+        # (the user, 16 Dec 2026: "fix so that i can store all licence stages": 15 before)
+        many = ['SGN%02d' % i for i in range(80)]
+        self.assertEqual(remix._gone('SGN99', many[:74]), [])
+        self.assertEqual(remix._gone('SGN99', many), many[74:], 'past 75: the oldest, of tests that are no more')
         new = ['SGNX%02d' % i for i in range(15)]
-        self.assertEqual(remix._gone(new[0], many, kept=new[1:]), many)
+        self.assertEqual(remix._gone(new[0], many[:60], kept=new[1:]), [])
         self.assertEqual(remix._gone('SG9Z', older, kept=['SGN7A']), ['SG5E'], "a licence's kept: REMIX's not pushed")
 
     def test_the_remixer_builds_a_road_from_notes(self):

@@ -87,6 +87,13 @@ class OneGrid(unittest.TestCase):
             head, info, _sheet = c['c']
             self.assertEqual((head['t'], head.get('h'), head.get('clip')), ('size', ig_daily.HEAD_H, True))
             self.assertEqual((info['t'], info.get('h')), ('size', ig_daily.INFO_H))
+            # (the words in a room of their own over the buttons, clipped to it: DRIVE at the same height on every card
+            # whatever the words; in the game 14 Dec 2026 REMIX's pushed its DRIVE half off the panel)
+            words, filler, buttons = info['c']['c']['c']
+            self.assertEqual((words['t'], words.get('h'), words.get('clip')), ('size', ig_daily.WORDS_H, True))
+            self.assertEqual(filler.get('fill'), 1)
+            self.assertEqual(buttons['t'], 'row')
+        self.assertGreaterEqual(ig_daily.WORDS_H, 148, 'five lines: REMIX\'s in Spanish and Polish')
 
     def test_remix_rules_off_the_photo(self):
         # (HARDCORE · NO ABS · TC · START ASSIST · NO RESPAWNS · ONE GO on one line ran over CODRIVER's card)

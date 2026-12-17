@@ -1,4 +1,5 @@
-// REMIX (HARDCORE_FROM in wrangler.toml, the first day; empty = off): the community's hardcore daily, a third one
+// REMIX (HARDCORE_FROM in wrangler.toml, the first day; empty = off; HARDCORE_UNTIL: its last day, after it off by itself:
+// the user ended it on 15 Dec 2026, "will stay until the end of today". A run of that day is taken until HC.lateMs after it): the community's hardcore daily, a third one
 // beside the two official dailies (the user, 2 Dec 2026: "every day a new stage is picked by remixer, random ... hardcore
 // on enforced, assists are OFF, manual respawn is off. 50 credits for finish").
 //
@@ -34,6 +35,7 @@ import { validateRun } from './validate.js';
 import { timesAt } from './realism.js';
 import { cached, dropCached } from './cache.js';
 import { CREDITS, payOnce } from './credits.js';
+import { REMIX_LEVELS, levelOf, remixerOf, stageNames } from './remixstages.js';
 
 export const NAME = 'REMIX';
 export const HC = {
@@ -46,26 +48,8 @@ export const HC_RULES = { penalty: 'realistic', respawn: false, damage: true, da
   failures: 'realistic', hardcore: true, assists: 'off', startAssist: true };
 // (startAssist: the starting handbrake assist allowed, only ABS and TC off (the user, 4 Dec 2026); apps released
 // before it read 'off' whole and still forbid it)
-// The stages the remixer cuts up, every one checked in the game. min / max: the length asked for, m (the remixer uses
-// each piece at most once, and makes the stage up to ~10 % longer than asked). Checked 2 Dec 2026: Elatia asked 6000
-// (6.7 km) and Hafren South asked 4500 (4.8 km) load; Elatia asked 8600 (9.5 km) hung the game on its loading screen
-// (as the remixer's notes say long stages may). Checked 3 Dec 2026, each asked 5000 with seed 20261203, built, loaded
-// in the game (33-40 s) and toured: Munster 5.6 km, Saverne 5.2, Loutraki 5.5, Bollene 5.5, Vargasen 4.5,
-// Fredriksberg 5.0, Hafren North 4.6, Elatia 5.4, Hafren South 5.6. Bollene's joins had steps of up to 1.5 m in the
-// remixer's own drive check: in events (an organizer picks and previews it), not in the daily (daily: false).
-// Monte Carlo Sisteron is not here: remixer 0.4.3 fails to build it ("mesh layout not understood").
-export const HC_LEVELS = [
-  { level: 'WalesS4HafrenSouth', rally: 'Wales', name: 'Hafren South', min: 3500, max: 5000 },
-  { level: 'GreeceS3Elatia', rally: 'Greece', name: 'Elatia', min: 4500, max: 6000 },
-  { level: 'WalesS3HafrenNorth', rally: 'Wales', name: 'Hafren North', min: 3500, max: 5000 },
-  { level: 'GreeceS4Loutraki', rally: 'Greece', name: 'Loutraki', min: 3500, max: 5000 },
-  { level: 'AlsaceS2Munster', rally: 'Alsace', name: 'Munster', min: 3500, max: 5000 },
-  { level: 'AlsaceS4Saverne', rally: 'Alsace', name: 'Saverne', min: 3500, max: 5000 },
-  { level: 'SwedenS1Vargasen', rally: 'Sweden', name: 'Vargasen', min: 3500, max: 5000 },
-  { level: 'SwedenS3Fredriksberg', rally: 'Sweden', name: 'Fredriksberg', min: 3500, max: 5000 },
-  { level: 'MonteCarloS1Bollene', rally: 'Monte Carlo', name: 'Bollene', min: 3500, max: 5000, daily: false },
-];
-const DAILY_LEVELS = HC_LEVELS.filter((l) => l.daily !== false);
+// (La Bollene: its joins had steps of up to 1.5 m, in events only)
+const DAILY_LEVELS = REMIX_LEVELS.filter((l) => l.level !== 'MonteCarloS1Bollene');
 const DAY = 86400000;
 
 const dayOf = (ms) => new Date(ms).toISOString().slice(0, 10);
@@ -74,6 +58,8 @@ const isDate = (d) => /^\d{4}-\d{2}-\d{2}$/.test(String(d)) && dayOf(dayStart(d)
 
 /** REMIX's first day (HARDCORE_FROM), or null: off. */
 export const firstDay = (env) => (env && isDate(env.HARDCORE_FROM) ? env.HARDCORE_FROM : null);
+/** Over: the day is after its last one (HARDCORE_UNTIL; empty: no end). */
+export const ended = (env, date) => !!env && isDate(env.HARDCORE_UNTIL) && date > env.HARDCORE_UNTIL;
 /** Testers (HARDCORE_TESTERS: Steam ids, commas; HARDCORE_TESTERS_FROM: their first day; the user, 2 Dec 2026: REMIX
  *  tried on the live site by a few before everyone): they see and drive REMIX from that day, the rest only from
  *  HARDCORE_FROM. */
@@ -81,10 +67,9 @@ const testersFrom = (env) => (env && isDate(env.HARDCORE_TESTERS_FROM) ? env.HAR
 export const isTester = (env, sid) => !!sid && !!testersFrom(env)
   && String(env.HARDCORE_TESTERS || '').split(',').map((s) => s.trim()).includes(String(sid));
 /** REMIX on that day: for everyone, or (with `sid`) for a tester. */
-export const hardcoreOn = (env, date, sid = null) => (!!firstDay(env) && date >= firstDay(env))
-  || (isTester(env, sid) && date >= testersFrom(env));
+export const hardcoreOn = (env, date, sid = null) => !ended(env, date) && ((!!firstDay(env) && date >= firstDay(env))
+  || (isTester(env, sid) && date >= testersFrom(env)));
 const REMIXER_RE = /^\d+\.\d+\.\d+(-[a-z0-9.]+)?$/;
-export const remixerOf = (env) => (env && REMIXER_RE.test(String(env.HC_REMIXER || '')) ? env.HC_REMIXER : HC.remixer);
 /** The remixer an app's go is made with (11 Dec 2026): the day's own (p.remixer), or from HC_REMIXER_NEXT_FROM on the
  *  next one (HC_REMIXER_NEXT: ACR DAILY's own build of ACR Remixer, remixer/ in the repository: its fixes for invisible
  *  walls, props without collision, gaps at the joins) for an app that can fetch it (it lists the versions it knows in
@@ -111,19 +96,6 @@ export function parseHcId(id) {
   return m && isDate(m[1]) ? { date: m[1] } : null;
 }
 
-export const levelOf = (level) => HC_LEVELS.find((l) => l.level === level) || null;
-
-/** The day's stage, as the remixer and the game name it (cli.py _own_name, _pretty): the level of its own
- *  ('SG418302L6000Elatia', the game's level and track row), its forward variant (the stage id in the save), and the
- *  start of its name in the game's telemetry (the location, then the remixer's menu name; the game keeps 32 characters
- *  of it, so the stage's length in km after it may be cut: only the start is checked). */
-export function stageNames(p) {
-  const lv = levelOf(p.level);
-  const short = String(p.level).replace(/^[A-Z][a-z]+(?:[A-Z][a-z]+)?S\d+/, '');
-  const level = `SG${p.seed}L${p.length | 0}${short}`;
-  const prefix = `${lv ? lv.rally : ''} ${lv ? lv.name : short} · seed ${p.seed}`.slice(0, 32);
-  return { level, stageId: level + 'FullForward', trackPrefix: prefix };
-}
 
 /** Is this the day's stage as the game's telemetry names it ('Wales Hafren South · seed 418302' ...)? */
 export const isDayTrack = (p, track) => {
@@ -417,6 +389,7 @@ export async function hardcoreApi(req, env, path, url, me, sameOrigin, now, deps
     const date = url.searchParams.get('date') || today;
     if (!isDate(date)) return err('bad date');
     if (date > today) return err('no peeking', 403);
+    if (ended(env, date)) return json({ on: false });
     if (!hardcoreOn(env, date, sid)) return json({ on: false, date, name: NAME, startsAt: dayStart(firstDay(env) || testersFrom(env)) });
     await tidy(env, now);
     const p = await dayPick(env, date, deps, now, sid);
@@ -467,6 +440,6 @@ export async function hardcoreApi(req, env, path, url, me, sameOrigin, now, deps
 export async function hardcoreTick(env, now, deps) {
   const date = dayOf(now);
   if (hardcoreOn(env, date)) await dayPick(env, date, deps, now);
-  else if (!testersFrom(env)) return;
+  else if (!testersFrom(env) && !ended(env, date)) return;   // (its last goes still end as DNFs)
   await tidy(env, now);   // (testers only: the day is picked at their first look)
 }

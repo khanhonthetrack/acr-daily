@@ -159,7 +159,7 @@ def line_bg(i, mine):
 
 def logo(series, w, h, tile=False):
     """A series' logo (series/<key>-logo.png) or its tile (series/<key>.png), fitted in w x h, or None."""
-    p = os.path.join(photos.SERIES_DIR, series + ('.png' if tile else '-logo.png')) if series else None
+    p = os.path.join(photos.SERIES_DIR, photos.art_key(series) + ('.png' if tile else '-logo.png')) if series else None
     return img(p, w, h, va='c') if p and os.path.isfile(p) else None
 
 
@@ -212,8 +212,12 @@ def series_page(ig, info):
     a = ig.app
     now = a.lr_clock.now_ms()
     out = [txt(_('A rally every hour, four series in turn. Register in the 30 minutes before; stages and weather are drawn on the hour.'), 17, 'medium', FG2, wrap=True)]
-    for spc in info.get('specials') or []:           # a special event: its own card, first
-        out.append(special_card(ig, spc, now))
+    specials = info.get('specials') or []
+    shown = set(liverally.wrs_shown(info, [x['key'] for x in specials]))
+    for spc in specials:                              # a special event: its own card, first
+        if spc['key'] not in shown:                   # (a World Rally Series round: its next session's card only)
+            continue
+        out.append(wrs_card(ig, spc, now) if spc.get('wrs') else special_card(ig, spc, now))
     mine = a._lr_registered()
     if mine and not is_custom(mine[0]):               # (a CUSTOM event's: on CUSTOM)
         out.append(session(ig, mine, now))
@@ -335,6 +339,68 @@ def special_card(ig, spc, now):
                txt(n_('%d driver registered', '%d drivers registered', n) % n, 16, 'medium', FG2, pad=[0, 4, 0, 0]),
                fill=1, va='c', pad=[22, 14, 22, 14])
     return box(col(size(box(None, bg=SP_COLOUR), h=4),
+                   row(lg and size(lg, pad=[16, 14, 0, 14], va='c'), body, size(clock, w=260, va='c'),
+                       size(row(sp(fill=1), act, va='c'), w=ACT_W + 40, va='c', pad=[10, 0, 24, 0]))),
+               bg=PANEL, pad=[0, 18, 0, 0])
+
+
+# ---- a World Rally Series round (the server's src/wrs.js): its next session's card; the car picked once for the series
+WRS_COLOUR = 'FF5B1F'
+
+
+def wrs_card(ig, spc, now):
+    """A World Rally Series session's card: the series' tile, the round, this session's day and time, the format (6
+    stages, the service park after SS3, Hardcore with no ABS or TC), both WRCs to pick from, REGISTER / WITHDRAW, and
+    the round's other sessions this weekend in one line."""
+    a = ig.app
+    w = spc.get('wrs') or {}
+    key = (spc['key'], int(spc['starts']))
+    phase = spc.get('phase')
+    when = i18n.strftime(_('%A %d %B · %H:%M'), time.localtime(spc['starts'] / 1000))
+    cars = [c['name'] for c in spc.get('cars') or []]
+    picked = a._lr_car(spc['key'])
+    n = spc.get('signups') or 0
+    if phase == 'signup' and spc.get('signedUp'):
+        act = row(hairline_chip(_('REGISTERED'), GOOD), sp(12), quiet(tab_id(TAB, 'withdraw', _key_arg(key)), _('WITHDRAW'), va='c'),
+                  va='c')
+    elif phase == 'signup':
+        act = btn(tab_id(TAB, 'register', _key_arg(key)), _('REGISTER  ›'), bg=WRS_COLOUR, hov=WHITE, fg=WHITE, hfg=BG, sz=20,
+                  f='bold', p=[22, 8, 22, 8], r=2)
+    elif phase == 'running':
+        act = hairline_chip(_('UNDER WAY'), WRS_COLOUR)
+    else:
+        opens = spc.get('signupOpens') or spc['starts']      # (days ahead: its day too, 'OPENS Fri 11:30')
+        day = lambda ms: time.localtime(ms / 1000)[:3]
+        act = hairline_chip(_('OPENS %s') % (liverally.hm(opens) if day(opens) == day(now)
+                                             else i18n.strftime('%a %H:%M', time.localtime(opens / 1000))), MUTED)
+    clock = col(kicker(_('STARTS IN') if phase in ('signup', 'upcoming') else _('STARTED'), j=2),
+                txt(liverally.left(spc['starts'] - now) if phase in ('signup', 'upcoming') else liverally.hm(spc['starts']), 34,
+                    'bold', WHITE, j=2), va='c')
+    others = [s for s in (ig.app.lr_info or {}).get('sessions') or []
+              if liverally.wrs_round(s.get('series')) == liverally.wrs_round(spc['key']) and s.get('phase') in ('signup', 'upcoming')
+              and s['series'] != spc['key']]
+    later = '   '.join(i18n.strftime('%a %H:%M', time.localtime(s['starts'] / 1000)) for s in sorted(others, key=lambda s: s['starts']))
+    pick = None
+    if phase in ('signup', 'upcoming') and not spc.get('signedUp') and cars:
+        pick = row(kicker(_('CAR'), va='c', pad=[0, 0, 10, 0]),
+                   *[size(btn(tab_id(TAB, 'car', '%s|%d' % (spc['key'], k)), name,
+                              bg=WHITE if name == picked else '-', hov=WHITE, fg=BG if name == picked else SOFT, hfg=BG, sz=16,
+                              f='semi', p=[14, 5, 14, 5], r=2, ol=None if name == picked else LINE2), pad=[0 if k == 0 else 8, 0, 0, 0])
+                     for k, name in enumerate(cars)], pad=[0, 10, 0, 0])
+    tag = _('WORLD RALLY SERIES') + ('' if w.get('counts') else '  ·  ' + _('PRESEASON'))
+    body = col(row(box(txt(tag, 14, 'bold', WHITE, sp=80), bg=WRS_COLOUR, p=[8, 2, 8, 2], va='c'),
+                   txt(when, 17, 'semi', SOFT, va='c', pad=[12, 0, 0, 0])),
+               txt((w.get('name') or spc.get('name') or '').upper(), 34, 'bold', WHITE, pad=[0, 8, 0, 0]),
+               txt('   ·   '.join((spc.get('rally') or '', _('3 days, 6 stages, SS6 the power stage'), _('Hardcore · no ABS · no TC'))),
+                   17, 'medium', SOFT, wrap=True, pad=[0, 4, 0, 0]),
+               txt((_('%d credits for every driver who finishes') % spc['prize']) if spc.get('prize') else '', 17, 'semi', WRS_COLOUR,
+                   pad=[0, 4, 0, 0]) if spc.get('prize') else None,
+               txt(n_('%d driver registered', '%d drivers registered', n) % n + (('   ·   ' + _('Later this weekend: %s') % later) if later else ''),
+                   16, 'medium', FG2, wrap=True, pad=[0, 4, 0, 0]),
+               pick,
+               fill=1, va='c', pad=[22, 14, 22, 14])
+    lg = logo(spc['key'], 320, 180, tile=True)
+    return box(col(size(box(None, bg=WRS_COLOUR), h=4),
                    row(lg and size(lg, pad=[16, 14, 0, 14], va='c'), body, size(clock, w=260, va='c'),
                        size(row(sp(fill=1), act, va='c'), w=ACT_W + 40, va='c', pad=[10, 0, 24, 0]))),
                bg=PANEL, pad=[0, 18, 0, 0])
@@ -514,12 +580,20 @@ def rally_part(ig, key, v, me, now):
     widths = (90, 520, 160, 280, 280)
     out = [row(*[head_cell(h, w) for h, w in zip((_('SS'), _('STAGE'), _('LENGTH'), _('WEATHER'), _('TIME OF DAY')),
                                                   widths)], pad=[0, 14, 0, 4])]
+    if me.get('rejoin'):                                # (retired: back for the World Rally Series' power stage, the server's rejoin)
+        out.insert(0, box(row(col(txt(_('BACK FOR SS%d') % me['rejoin'], 22, 'bold', WHITE),
+                                  txt(_('You retired, but the power stage is still yours: the long service park repairs the car, '
+                                        'and the stages you missed count as 30:00 each.'), 16, 'medium', SOFT, wrap=True,
+                                      pad=[0, 4, 0, 0]), fill=1, va='c'),
+                              primary(tab_id(TAB, 'rejoin', _key_arg(key)), _('BACK FOR SS%d') % me['rejoin'] + '  ›', va='c',
+                                      pad=[20, 0, 0, 0])),
+                          bg=PANEL2, ol=WRS_COLOUR, olw=2, p=[18, 12, 18, 12], pad=[0, 14, 0, 0]))
     for s in ev.get('stages') or []:
         vals = ('SS%d' % s['no'], s.get('name') or '', '%.1f km' % ((s.get('lengthM') or 0) / 1000),
                 s.get('weatherLabel') or s.get('weather') or '', s.get('time') or '')
         out.append(row(*[cell(t, w, fg=WHITE if i == 1 else SOFT) for i, (t, w) in enumerate(zip(vals, widths))],
                        pad=[0, 3, 0, 0]))
-    out.append(txt((ev.get('carClass') or '') + '  ·  ' + _('service park before SS1 only: the damage carries'), 15,
+    out.append(txt((ev.get('carClass') or '') + '  ·  ' + liverally.service_note(ev), 15,
                    'medium', MUTED, pad=[0, 6, 0, 0]))
     st = a._lr_bar_state() if me.get('signedUp') else None
     if st and st['key'] == key:                         # my place in it: as the window's bar says, with its button
@@ -770,6 +844,10 @@ def click(ig, action, arg):
         key = _key_of(arg)
         if key:
             a.lr_drive(key)
+    elif action == 'rejoin':                # BACK FOR SS6 (the World Rally Series' power stage, after retiring)
+        key = _key_of(arg)
+        if key:
+            a.lr_rejoin(key)
     elif action == 'watch':                 # WATCH LIVE: a stage of a session under way
         series, _sep, rest = (arg or '').partition('|')
         starts, _sep, no = rest.partition('|')

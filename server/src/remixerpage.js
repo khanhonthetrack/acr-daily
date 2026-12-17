@@ -61,7 +61,7 @@ export function remixerPage(env) {
     <p>${esc(t("Stages made from pieces of the game's own roads, joined in an order nobody had driven. Drivers score each one after driving it: the best are here, ready to drive again."))}</p>
     <div class="cite">${esc(t('Stages made with ACR Remixer by hiro98 and contributors (GPL-3.0):'))} <a href="https://github.com/vale981/acr-remixer" target="_blank" rel="noopener">github.com/vale981/acr-remixer</a></div></div>
   <div class="how">
-    <div><b>1 · ${esc(t('Drive'))}</b>${esc(t('REMIX, a new stage every day, or any event with a remixed stage in it.'))}</div>
+    <div><b>1 · ${esc(t('Drive'))}</b>${esc(t('Any event with a remixed stage in it, or make your own.'))}</div>
     <div><b>2 · ${esc(t('Score'))}</b>${esc(t('1 to 10 in the post-race interview. Only drivers who drove a stage can score it; an event\'s stages show here once it is over.'))}</div>
     <div><b>3 · ${esc(t('Drive it again'))}</b>${esc(t('DRIVE IT makes a rally of a stage you like, for you and anyone you invite.'))}</div>
   </div>
@@ -104,7 +104,7 @@ export function remixerPage(env) {
     add(acts,go,cp);b.appendChild(acts);c.appendChild(b);return c}
   function draw(){var L=$('list');L.innerHTML='';if(!D)return;
     var xs=TAB==='top'?D.top:D.fresh;
-    if(!xs.length){L.appendChild(el('div','empty',TAB==='top'?${tq('A remixed stage is listed here once 3 drivers have scored it. Drive REMIX and score it in the post-race interview.')}:${tq('Nothing new: every REMIX stage driven so far is in TOP REMIXES.')}));return}
+    if(!xs.length){L.appendChild(el('div','empty',TAB==='top'?${tq('A remixed stage is listed here once 3 drivers have scored it. Drive one in an event and score it in the post-race interview.')}:${tq('Nothing new: every REMIX stage driven so far is in TOP REMIXES.')}));return}
     var g=el('div','cards');xs.forEach(function(x,i){g.appendChild(card(x,TAB==='top'?i+1:0))});L.appendChild(g)}
   [].forEach.call(document.querySelectorAll('.rtabs button'),function(b){b.onclick=function(){TAB=b.dataset.t;
     [].forEach.call(document.querySelectorAll('.rtabs button'),function(y){y.classList.toggle('on',y===b)});draw()}});

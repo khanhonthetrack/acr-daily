@@ -1,4 +1,37 @@
-# CAREER
+# Licences and career
+
+CAREER in the game has two parts. **LICENCE** is open: 75 short tests from Rookie to World. **ROAD TO PRO**, the career
+itself (seasons, championships, money, cars, sponsors and teams), is built but not switched on yet: its tile in the
+game says it's coming soon.
+
+## Licences
+
+Five licences, Rookie, Club, National, Continental and World, with 15 tests each: three in each of the game's five
+countries. Each test teaches one thing (braking before a corner, listening to the notes, hairpins, crests, weight
+transfer, snow, rain, the Scandinavian flick...), with its own car, conditions and a short stage made for it. They get
+longer and harder up the ladder: gold times run from about 15 seconds in Rookie to 90 seconds in World, in faster cars
+and worse weather.
+
+| | |
+|---|---|
+| The stage | Built on your PC by ACR Remixer from a road written as pace notes (`100 R1 80 L1 tightens 80`), placed between the start and the finish of one of the game's stages, so the surface, trees and scenery are the real stage's. The same notes make the same stage on every PC. |
+| Timing | The game's own clock, from the start line (a standing start) to the finish line. |
+| Driving it | A Single Rally Stage. Drive a test as often as you like: RESTART after the finish for another go. Your best time goes on the test's board. |
+| Rules | The dailies' settings. A run with a respawn doesn't count. Driving aids are up to you. Not rated, no credits. |
+| Medals | Each test has a model time for a quick driver. Gold is within 4 % of it, silver within 14 %, bronze within 38 %. |
+| A licence | A medal (bronze or better) on all 15 of its tests. Gold on all 15 is the gold licence. Your licence shows on your profile, in the game and on the website. |
+
+All 75 tests are open to everyone; a licence still needs a medal on each of its own tests.
+
+In the game: CAREER › LICENCE. Pick a test to see what it teaches, its stage, the medal times and your best (the
+OBJECTIVE tab) or its board (LEADERBOARD). The first DRIVE on a test builds its stage (a minute or two) and restarts
+the game with it. On the website, `/licences` shows the same: every test with its road drawn from the notes, its medal
+times and its board.
+
+Code: `server/src/licences.js` (the tests, medals and boards), `licencespage.js`, `licencemap.js` (the road drawn from
+the notes); `client/acr_daily/licences.py`, `ig_career.py`, `licencemap.py`.
+
+# Road to Pro
 
 A driver's career in ACR Daily: championships season after season, from Rookie to World, with money to manage
 between them. Built on what is there already: the licences (CAREER › LICENCES, `server/src/licences.js`), ACR Daily's

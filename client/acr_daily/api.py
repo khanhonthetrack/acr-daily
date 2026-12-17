@@ -185,6 +185,10 @@ class Api:
     def leaderboard(self, date=None, slot=1):
         return self._req('GET', '/api/leaderboard?slot=%d' % slot + ('&date=' + date if date else ''))
 
+    def presence(self, app_id):
+        """This app is open (its own random id): -> {'live': apps open now, 'every': call again in this many s}
+        (server src/presence.js; the footer's LIVE NOW)."""
+        return self._req('POST', '/api/presence', {'id': app_id}, timeout=8)
 
     def live_now(self, date, slot):
         """Who is on a daily's stage right now (the website's live map)."""
@@ -765,6 +769,10 @@ class Api:
         """A private custom event's {id, starts, code} from its code (ApiError 404: none)."""
         return self._req('GET', '/api/custom/code?code=%s' % urllib.parse.quote(code or ''), auth=True, timeout=10)
 
+    def live_rejoin(self, series, starts):
+        """Back for the event's rejoin stage after retiring (the World Rally Series' SS6, the power stage): the session's view."""
+        return self._req('POST', '/api/liverallies/%s/%d/rejoin' % (series, int(starts)), {}, auth=True, timeout=10)
+
     def live_withdraw(self, series, starts):
         return self._req('POST', '/api/liverallies/%s/%d/withdraw' % (series, int(starts)), {}, auth=True, timeout=10)
 
@@ -965,6 +973,16 @@ class Api:
     def countries(self):
         """The flags a driver can pick: [[code, name], ...]."""
         return self._req('GET', '/api/countries')
+
+    def my_calendar(self):
+        """My calendar (server src/calendar.js): every event I'm in, the next ones first, and the links that put it in a
+        calendar app: {now, feed: {ics, webcal, download, google, outlook, office}, events: [{uid, kind, title, start, end
+        (ms), url (a path on the website), where, car, mine, about}]}."""
+        return self._req('GET', '/api/me/calendar', auth=True)
+
+    def calendar_reset(self):
+        """A new address for my calendar (the old one stops working): {ok, feed}."""
+        return self._req('POST', '/api/me/calendar/reset', {}, auth=True)
 
     def set_name(self, name):
         """A name of my own (None / '': my Steam name again); one change a week."""

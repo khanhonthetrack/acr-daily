@@ -1,0 +1,539 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- World Rally Series '27: its logo and each event's poster, drawn for ACR Daily (original artwork, no brand's emblem).
+     Fonts from Google Fonts (SIL Open Font License): Saira Condensed, Barlow Condensed. Each poster is a scene of its
+     places (landmarks of each country, a time of day, a weather, a road and a World Rally Car on it), as RECIPES below
+     direct it: art, not the event's itinerary (its stages, weather and times stay secret until its Friday; data.js holds
+     only the events' names, places and dates). Rendered by render.ps1 (headless Edge): ?only=logo|logo-light|tile|banner|
+     hero, or ?r=<round id> (s1r03) for a poster (1600 x 900). -->
+<link href="https://fonts.googleapis.com/css2?family=Saira+Condensed:wght@500;700;800;900&family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,700;1,800&display=block" rel="stylesheet">
+<script src="data.js"></script>
+<style>html,body{margin:0;background:transparent;overflow:hidden}svg{display:block}</style>
+</head><body>
+<div id="out"></div>
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const C = { navy: '#081634', navy2: '#0E2552', orange: '#FF5B1F', cyan: '#2AD4F0', white: '#FFFFFF', gold: '#F5C542' };
+const D = window.WRS_DATA;
+const q = new URLSearchParams(location.search);
+
+// ------------------------------------------------------------------ helpers
+function h(tag, attrs, kids) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs || {}) if (attrs[k] != null) e.setAttribute(k, attrs[k]);
+  for (const c of [].concat(kids || [])) if (c != null) e.appendChild(typeof c === 'string' ? document.createTextNode(c) : c);
+  return e;
+}
+function rng(seed) {                      // a small seeded random (mulberry32): a poster is always the same
+  let a = 0; for (const ch of String(seed)) a = (a * 31 + ch.charCodeAt(0)) | 0;
+  return () => { a |= 0; a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+let uid = 0; const id = (p) => `${p}${++uid}`;
+function grad(defs, stops, x2 = 0, y2 = 1, extra = {}) {
+  const g = h('linearGradient', { id: id('g'), x1: 0, y1: 0, x2, y2, ...extra });
+  stops.forEach(([o, c, a]) => g.appendChild(h('stop', { offset: o, 'stop-color': c, 'stop-opacity': a ?? 1 })));
+  defs.appendChild(g); return `url(#${g.id})`;
+}
+function radial(defs, color, a0 = 0.8) {
+  const g = h('radialGradient', { id: id('r') }, [h('stop', { offset: 0, 'stop-color': color, 'stop-opacity': a0 }), h('stop', { offset: 1, 'stop-color': color, 'stop-opacity': 0 })]);
+  defs.appendChild(g); return `url(#${g.id})`;
+}
+function blur(defs, sd) { const f = h('filter', { id: id('b'), x: '-50%', y: '-50%', width: '200%', height: '200%' }, [h('feGaussianBlur', { stdDeviation: sd })]); defs.appendChild(f); return `url(#${f.id})`; }
+const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16));
+function mix(a, b, t) { const x = hex(a), y = hex(b); return '#' + x.map((v, i) => Math.round(v + (y[i] - v) * t).toString(16).padStart(2, '0')).join(''); }
+const P = (pts) => pts.map((p) => p.map((v) => v.toFixed(1)).join(',')).join(' ');
+
+// ------------------------------------------------------------------ the logo: a rally door plate, slanted for speed
+function plate(x, y, s, light) {
+  const g = h('g', { transform: `translate(${x},${y}) scale(${s})` });
+  const defs = h('defs'); g.appendChild(defs);
+  const face = grad(defs, [[0, light ? '#FFFFFF' : C.navy2], [1, light ? '#E9EEF7' : C.navy]]);
+  const clip = h('clipPath', { id: id('c') }, [h('rect', { x: 34, y: 40, width: 532, height: 220, rx: 34 })]);
+  defs.appendChild(clip);
+  const sk = h('g', { transform: 'skewX(-12) translate(36,0)' });
+  sk.appendChild(h('rect', { x: 34, y: 48, width: 532, height: 220, rx: 34, fill: '#000', opacity: 0.35 }));
+  sk.appendChild(h('rect', { x: 26, y: 32, width: 548, height: 236, rx: 40, fill: light ? C.navy : '#FFFFFF' }));
+  sk.appendChild(h('rect', { x: 34, y: 40, width: 532, height: 220, rx: 34, fill: face }));
+  const st = h('g', { 'clip-path': `url(#${clip.id})` });
+  [[C.orange, 0], ['#FFFFFF', 34], [C.cyan, 60]].forEach(([c, dx]) =>
+    st.appendChild(h('polygon', { points: `${20 + dx},270 ${92 + dx},30 ${112 + dx},30 ${40 + dx},270`, fill: c })));
+  sk.appendChild(st);
+  sk.appendChild(h('text', { x: 336, y: 176, 'text-anchor': 'middle', 'font-family': 'Saira Condensed', 'font-weight': 900,
+    'font-size': 156, 'letter-spacing': 6, fill: light ? C.navy : '#FFFFFF' }, 'WRS'));
+  sk.appendChild(h('rect', { x: 150, y: 196, width: 380, height: 4, fill: C.orange }));
+  sk.appendChild(h('text', { x: 340, y: 236, 'text-anchor': 'middle', 'font-family': 'Barlow Condensed', 'font-weight': 700,
+    'font-size': 30, 'letter-spacing': 7.5, fill: light ? C.navy2 : '#DCE6F7' }, 'WORLD RALLY SERIES'));
+  sk.appendChild(h('rect', { x: 452, y: 14, width: 124, height: 58, rx: 10, fill: C.orange }));
+  sk.appendChild(h('text', { x: 514, y: 59, 'text-anchor': 'middle', 'font-family': 'Saira Condensed', 'font-weight': 900,
+    'font-size': 50, fill: '#FFFFFF' }, '’27'));
+  g.appendChild(sk);
+  return g;
+}
+
+// ------------------------------------------------------------------ light: the time of day
+// sky (top, middle, horizon), the sun or moon (x, y, colour, size), how lit the land is (lit: 1 day .. 0.15 night),
+// the land's tint toward the dark (shade), stars
+const MOODS = {
+  dawn:      { sky: ['#1B2A4A', '#6B6F9A', '#F2B48A'], sun: [0.78, 0.62, '#FFE2B8', 46], lit: 0.7, shade: '#2A2340', stars: 0.15 },
+  morning:   { sky: ['#3C6EA8', '#8DB4D8', '#E6EEF2'], sun: [0.8, 0.3, '#FFF6DA', 50], lit: 0.95, shade: '#1E2A3A', stars: 0 },
+  midday:    { sky: ['#1559A8', '#4C93D6', '#BFE0F4'], sun: [0.74, 0.16, '#FFFBEA', 56], lit: 1, shade: '#20304A', stars: 0 },
+  afternoon: { sky: ['#2F64A0', '#86AED2', '#F6E2BC'], sun: [0.82, 0.38, '#FFF0C8', 54], lit: 0.9, shade: '#2A2A40', stars: 0 },
+  sunset:    { sky: ['#2A1C4E', '#B0507A', '#FFB070'], sun: [0.76, 0.58, '#FFD39A', 62], lit: 0.6, shade: '#2A1830', stars: 0.1 },
+  dusk:      { sky: ['#0C1428', '#33405E', '#C96A4A'], sun: null, lit: 0.38, shade: '#0E1424', stars: 0.4 },
+  night:     { sky: ['#03060F', '#0B1530', '#1E2C52'], sun: [0.8, 0.2, '#EEF2FF', 26], moon: true, lit: 0.18, shade: '#05080F', stars: 1 },
+  storm:     { sky: ['#14161E', '#363A48', '#6C6A70'], sun: null, lit: 0.45, shade: '#14161E', stars: 0 },
+  grey:      { sky: ['#4A5560', '#7D8A94', '#B8C0C4'], sun: null, lit: 0.6, shade: '#1E262C', stars: 0 },
+};
+const land = (m, c) => mix(m.shade, c, Math.max(0.12, m.lit));        // a land colour in this light
+
+function ridge(r, x0, x1, base, amp, rough, n = 48) {
+  const pts = []; const ph = r() * 9, ph2 = r() * 9;
+  for (let i = 0; i <= n; i++) {
+    const t = i / n, x = x0 + (x1 - x0) * t;
+    pts.push([x, base - amp * (0.6 * Math.sin(t * Math.PI * (1.1 + rough) + ph) + 0.35 * Math.sin(t * Math.PI * (3.1 + rough * 2.2) + ph2) + 0.12 * (r() - 0.5) * rough)]);
+  }
+  return pts;
+}
+const fillUnder = (pts, H) => `M${pts[0][0]},${H} L${P(pts).replace(/ /g, ' L')} L${pts[pts.length - 1][0]},${H} Z`;
+const yAt = (pts, x) => { for (let i = 1; i < pts.length; i++) if (pts[i][0] >= x) { const a = pts[i - 1], b = pts[i]; return a[1] + (b[1] - a[1]) * ((x - a[0]) / (b[0] - a[0] || 1)); } return pts[pts.length - 1][1]; };
+
+// a mountain range: peaks of jagged slopes, a lit side and a shaded side, snow on the tops (cap: how far down, 0 none)
+function range(g, r, W, H, o) {
+  const peaks = []; let x = -80;
+  while (x < W + 120) { peaks.push(x); x += o.gap[0] + r() * (o.gap[1] - o.gap[0]); }
+  for (const px of peaks) {
+    const w = o.width[0] + r() * (o.width[1] - o.width[0]), top = H * (o.top[0] + r() * (o.top[1] - o.top[0])), base = H * o.base;
+    const cx = px + w * (0.38 + r() * 0.24);
+    const slope = (x0, y0, x1, y1, n) => { const out = []; for (let k = 1; k < n; k++) { const t = k / n; out.push([x0 + (x1 - x0) * t + (r() - 0.5) * w * 0.05, y0 + (y1 - y0) * t + (r() - 0.5) * (base - top) * 0.09]); } return out; };
+    const left = slope(px, base, cx, top, 6), right = slope(cx, top, px + w, base, 6);
+    g.appendChild(h('polygon', { points: P([[px, base], ...left, [cx, top], ...right, [px + w, base]]), fill: o.lit }));
+    // the shaded side: from the top down a ridge line to the base, right of it in shade
+    const mid = slope(cx, top, cx + w * 0.08, base, 5);
+    g.appendChild(h('polygon', { points: P([[cx, top], ...right, [px + w, base], [cx + w * 0.08, base], ...mid.reverse()]), fill: o.shade }));
+    if (o.cap) {
+      const cy = top + (base - top) * o.cap;
+      const capL = left.filter((p) => p[1] < cy), capR = right.filter((p) => p[1] < cy);
+      g.appendChild(h('polygon', { points: P([[cx - (cx - px) * o.cap * 0.9, cy], ...capL, [cx, top], ...capR, [cx + (px + w - cx) * o.cap * 0.9, cy], [cx + w * 0.03, cy - (base - top) * o.cap * 0.25], [cx - w * 0.04, cy + (base - top) * 0.02]]), fill: o.snow }));
+    }
+  }
+}
+
+// ------------------------------------------------------------------ the sky
+function sky(g, defs, m, W, H, r, extra) {
+  g.appendChild(h('rect', { x: 0, y: 0, width: W, height: H, fill: grad(defs, [[0, m.sky[0]], [0.58, m.sky[1]], [1, m.sky[2]]]) }));
+  if (m.stars) {
+    const s = h('g', { fill: '#FFFFFF' });
+    for (let i = 0; i < 260 * m.stars; i++) s.appendChild(h('circle', { cx: r() * W, cy: r() * H * 0.55, r: 0.5 + r() * r() * 1.8, opacity: 0.3 + r() * 0.6 }));
+    g.appendChild(s);
+  }
+  if (extra.aurora) {
+    const ag = h('g', { filter: blur(defs, 20), opacity: 0.85 });
+    [['#3BF0A0', 0.14, 80, 60], ['#2BC4D9', 0.24, 60, 44], ['#B07BFF', 0.08, 40, 30]].forEach(([c, yy, amp, w], i) => {
+      let d = `M-60,${H * yy}`;
+      for (let x = -60; x <= W + 60; x += 30) d += ` L${x},${H * yy + Math.sin(x / 150 + i * 2) * amp + Math.sin(x / 41 + i) * 14}`;
+      ag.appendChild(h('path', { d, fill: 'none', stroke: c, 'stroke-width': w, 'stroke-opacity': 0.8 }));
+    });
+    g.appendChild(ag);
+  }
+  if (m.sun) {
+    const [sx, sy, sc, sr] = m.sun;
+    g.appendChild(h('circle', { cx: sx * W, cy: sy * H, r: sr * (m.moon ? 4 : 6), fill: radial(defs, sc, m.moon ? 0.35 : 0.7) }));
+    g.appendChild(h('circle', { cx: sx * W, cy: sy * H, r: sr, fill: sc, opacity: 0.96 }));
+    if (m.moon) g.appendChild(h('circle', { cx: sx * W + sr * 0.38, cy: sy * H - sr * 0.2, r: sr * 0.92, fill: m.sky[0], opacity: 0.85 }));
+  }
+  // clouds: soft bands, more and darker in bad weather
+  const n = extra.cloudy ? 9 : 4;
+  const cg = h('g', { filter: blur(defs, extra.cloudy ? 26 : 18) });
+  for (let i = 0; i < n; i++) {
+    const cx = r() * W, cy = H * (0.08 + r() * 0.3), w = 260 + r() * 420;
+    cg.appendChild(h('ellipse', { cx, cy, rx: w, ry: 26 + r() * 36, fill: extra.cloudy ? mix(m.sky[1], '#0A0C12', 0.35) : '#FFFFFF', opacity: extra.cloudy ? 0.75 : 0.22 * (m.lit + 0.2) }));
+  }
+  g.appendChild(cg);
+}
+
+// ------------------------------------------------------------------ the places
+const SPRUCE = (x, y, s, fill, snow) => {
+  const g = h('g');
+  const tiers = 5;
+  for (let k = 0; k < tiers; k++) {
+    const w = s * (0.95 - k * 0.15), top = y - s * (0.35 + k * 0.42), bot = y - s * (k * 0.42) + s * 0.05;
+    g.appendChild(h('polygon', { points: P([[x - w, bot], [x, top - s * 0.12], [x + w, bot]]), fill }));
+    if (snow) g.appendChild(h('polygon', { points: P([[x - w * 0.62, bot - s * 0.12], [x, top - s * 0.12], [x + w * 0.62, bot - s * 0.12], [x, top + s * 0.18]]), fill: snow, opacity: 0.9 }));
+  }
+  g.appendChild(h('rect', { x: x - s * 0.06, y, width: s * 0.12, height: s * 0.18, fill }));
+  return g;
+};
+function forest(g, r, pts, x0, x1, density, size, fill, snow, H) {
+  for (let x = x0; x < x1; x += size * density * (0.6 + r() * 0.7)) {
+    const y = yAt(pts, x) + 6 + r() * 10, s = size * (0.7 + r() * 0.6);
+    g.appendChild(SPRUCE(x, y, s, fill, snow));
+  }
+  void H;
+}
+function house(x, y, w, hh, wall, roof, lit, timber) {
+  const g = h('g');
+  g.appendChild(h('rect', { x, y: y - hh, width: w, height: hh, fill: wall }));
+  g.appendChild(h('polygon', { points: P([[x - w * 0.08, y - hh], [x + w / 2, y - hh - w * 0.62], [x + w * 1.08, y - hh]]), fill: roof }));
+  if (timber) {
+    const t = h('g', { stroke: timber, 'stroke-width': Math.max(1.2, w / 26) });
+    t.appendChild(h('line', { x1: x, y1: y - hh * 0.5, x2: x + w, y2: y - hh * 0.5 }));
+    for (let k = 0; k <= 3; k++) t.appendChild(h('line', { x1: x + (w * k) / 3, y1: y - hh, x2: x + (w * k) / 3, y2: y }));
+    t.appendChild(h('line', { x1: x, y1: y - hh, x2: x + w / 3, y2: y - hh * 0.5 }));
+    t.appendChild(h('line', { x1: x + w, y1: y - hh, x2: x + (w * 2) / 3, y2: y - hh * 0.5 }));
+    g.appendChild(t);
+  }
+  const win = lit ? '#FFD27A' : '#2A3040';
+  g.appendChild(h('rect', { x: x + w * 0.15, y: y - hh * 0.38, width: w * 0.2, height: hh * 0.22, fill: win, opacity: lit ? 0.95 : 0.7 }));
+  g.appendChild(h('rect', { x: x + w * 0.62, y: y - hh * 0.38, width: w * 0.2, height: hh * 0.22, fill: win, opacity: lit ? 0.95 : 0.7 }));
+  return g;
+}
+
+const PLACES = {
+  Wales(g, defs, m, W, H, r, extra) {
+    const far = ridge(r, -20, W + 20, H * 0.46, H * 0.05, 0.4), mid = ridge(r, -20, W + 20, H * 0.58, H * 0.07, 0.6);
+    g.appendChild(h('path', { d: fillUnder(far, H), fill: land(m, '#5F7F6A') }));
+    g.appendChild(h('path', { d: fillUnder(mid, H), fill: land(m, '#3E6A44') }));
+    // conifer plantations: dark blocks on the hill, their tree tops on the edge
+    for (let k = 0; k < 5; k++) {
+      const x = W * (0.42 + r() * 0.55), w = 90 + r() * 170, y = yAt(mid, x + w / 2);
+      const blk = h('g', { fill: land(m, '#1E3A26') });
+      blk.appendChild(h('polygon', { points: P([[x, yAt(mid, x) + 4], [x + w, yAt(mid, x + w) + 4], [x + w * 0.96, y + 60], [x + w * 0.04, y + 60]]) }));
+      for (let t = x; t < x + w; t += 7) blk.appendChild(h('polygon', { points: P([[t - 5, yAt(mid, t) + 6], [t, yAt(mid, t) - 9], [t + 5, yAt(mid, t) + 6]]) }));
+      g.appendChild(blk);
+    }
+    // dry stone walls and sheep on the near pasture
+    const near = ridge(r, -20, W + 20, H * 0.7, H * 0.05, 0.5);
+    g.appendChild(h('path', { d: fillUnder(near, H), fill: land(m, '#4F7F45') }));
+    const walls = h('g', { stroke: land(m, '#8A8A7A'), 'stroke-width': 2.2, fill: 'none', opacity: 0.8 });
+    for (let k = 0; k < 4; k++) { const y0 = H * (0.72 + k * 0.05); walls.appendChild(h('path', { d: `M${W * 0.3},${y0 + r() * 10} Q${W * 0.65},${y0 - 18 + r() * 20} ${W},${y0 + r() * 16}` })); }
+    g.appendChild(walls);
+    if (m.lit > 0.5) for (let k = 0; k < 9; k++) {
+      const x = W * (0.45 + r() * 0.5), y = yAt(near, x) + 24 + r() * 60;
+      g.appendChild(h('ellipse', { cx: x, cy: y, rx: 7, ry: 4.5, fill: '#F2F0E8' }));
+      g.appendChild(h('circle', { cx: x + 7, cy: y - 1, r: 2.4, fill: '#1A1A1A' }));
+    }
+    // the forest close by, both sides of the road
+    const edge = ridge(r, -20, W + 20, H * 0.8, H * 0.03, 0.8);
+    forest(g, r, edge, -20, W * 0.32, 0.55, 70, land(m, '#122818'), null, H);
+    forest(g, r, edge, W * 0.88, W + 30, 0.55, 80, land(m, '#122818'), null, H);
+    return { surface: 'wetgravel', horizon: H * 0.6 };
+  },
+  Greece(g, defs, m, W, H, r, extra) {
+    // the sea far off, glittering in the sun
+    g.appendChild(h('rect', { x: 0, y: H * 0.5, width: W, height: H * 0.08, fill: land(m, '#2E6FA8') }));
+    if (m.lit > 0.7) { const gl = h('g', { stroke: '#FFFFFF', 'stroke-width': 1.5, opacity: 0.55 }); for (let k = 0; k < 40; k++) { const x = W * (0.5 + r() * 0.45), y = H * (0.505 + r() * 0.07); gl.appendChild(h('line', { x1: x, y1: y, x2: x + 8 + r() * 24, y2: y })); } g.appendChild(gl); }
+    // rocky mountains, far and hazy, then nearer and sunlit
+    range(g, r, W, H, { base: 0.56, top: [0.26, 0.36], width: [300, 520], gap: [200, 340], lit: land(m, '#B08A74'), shade: land(m, '#8A6A5E'), cap: 0 });
+    range(g, r, W, H, { base: 0.6, top: [0.34, 0.44], width: [260, 420], gap: [180, 300], lit: land(m, '#A27448'), shade: land(m, '#72502F'), cap: 0 });
+    // the ridge with the temple
+    const mid = ridge(r, -20, W + 20, H * 0.62, H * 0.06, 0.4);
+    g.appendChild(h('path', { d: fillUnder(mid, H), fill: land(m, '#B88A56') }));
+    const tx = W * (0.62 + r() * 0.12), ty = yAt(mid, tx + 80) - 2, col = land(m, '#F4EBDD'), sh = land(m, '#C9B89E');
+    const tg = h('g');
+    tg.appendChild(h('rect', { x: tx - 14, y: ty - 10, width: 196, height: 10, fill: sh }));
+    tg.appendChild(h('rect', { x: tx - 6, y: ty - 18, width: 180, height: 8, fill: col }));
+    for (let k = 0; k < 7; k++) { const cx = tx + 4 + k * 26, broken = k === 5; tg.appendChild(h('rect', { x: cx, y: ty - (broken ? 58 : 100), width: 12, height: broken ? 40 : 82, fill: col })); }
+    tg.appendChild(h('rect', { x: tx - 8, y: ty - 112, width: 140, height: 12, fill: col }));
+    tg.appendChild(h('polygon', { points: P([[tx - 8, ty - 112], [tx + 66, ty - 146], [tx + 132, ty - 112]]), fill: col }));
+    g.appendChild(tg);
+    // olive trees and cypresses on the near slope
+    const near = ridge(r, -20, W + 20, H * 0.74, H * 0.04, 0.6);
+    g.appendChild(h('path', { d: fillUnder(near, H), fill: land(m, '#C79A64') }));
+    for (let k = 0; k < 14; k++) {
+      const ox = W * (0.35 + r() * 0.65), oy = yAt(near, ox) + 10 + r() * 60, s = 18 + r() * 16;
+      if (r() < 0.35) g.appendChild(h('ellipse', { cx: ox, cy: oy - s * 2.2, rx: s * 0.32, ry: s * 2, fill: land(m, '#23361E') }));
+      else { g.appendChild(h('rect', { x: ox - 2, y: oy - s * 0.6, width: 4, height: s * 0.7, fill: land(m, '#4A3A2A') })); g.appendChild(h('ellipse', { cx: ox, cy: oy - s, rx: s * 1.2, ry: s * 0.75, fill: land(m, '#7C8C60') })); }
+    }
+    if (extra.lightning) {
+      const lx = W * 0.8; let d = `M${lx},0`; let y = 0, xx = lx;
+      while (y < H * 0.4) { y += 30 + r() * 40; xx += (r() - 0.5) * 60; d += ` L${xx},${y}`; }
+      g.appendChild(h('path', { d, stroke: '#E8F0FF', 'stroke-width': 9, fill: 'none', filter: blur(defs, 8), opacity: 0.8 }));
+      g.appendChild(h('path', { d, stroke: '#FFFFFF', 'stroke-width': 3, fill: 'none' }));
+    }
+    return { surface: 'gravel', horizon: H * 0.6 };
+  },
+  'Monte Carlo'(g, defs, m, W, H, r, extra) {
+    const night = m.lit < 0.45;
+    // the Alps: a far range and a near one, snow on the tops
+    range(g, r, W, H, { base: 0.52, top: [0.14, 0.24], width: [320, 520], gap: [220, 360], lit: land(m, '#7A84A0'), shade: land(m, '#5A6480'), cap: 0.32, snow: land(m, '#EEF2F8') });
+    range(g, r, W, H, { base: 0.57, top: [0.26, 0.36], width: [280, 440], gap: [200, 320], lit: land(m, '#5A6476'), shade: land(m, '#3E4658'), cap: 0.22, snow: land(m, '#E6ECF4') });
+    // the Riviera below: the sea and the town's lights
+    g.appendChild(h('rect', { x: W * 0.55, y: H * 0.555, width: W * 0.45, height: H * 0.03, fill: land(m, '#2A4C7A') }));
+    if (night || m.lit < 0.7) { const tl = h('g', { fill: '#FFD27A' }); for (let k = 0; k < 70; k++) tl.appendChild(h('circle', { cx: W * (0.56 + r() * 0.43), cy: H * (0.552 + r() * 0.01), r: 0.9 + r() * 1.3, opacity: 0.85 })); g.appendChild(tl); }
+    // the mountain face with its hairpins
+    const face = ridge(r, W * 0.35, W + 30, H * 0.62, H * 0.16, 0.5);
+    g.appendChild(h('path', { d: fillUnder(face, H), fill: land(m, '#4C5A4A') }));
+    const hp = []; let yy = H * 0.86, xx = W * 0.62;
+    for (let k = 0; k < 7; k++) { hp.push([k % 2 ? W * 0.95 : W * 0.6, yy]); yy -= H * 0.045; }
+    hp.forEach((p, k) => { if (k) xx = p[0]; });
+    let d = `M${hp[0][0]},${hp[0][1]}`;
+    for (let k = 1; k < hp.length; k++) { const a = hp[k - 1], b = hp[k]; const side = k % 2 ? 1 : -1; d += ` C${a[0] + side * 40},${a[1]} ${b[0] - side * 60},${b[1]} ${b[0]},${b[1]}`; }
+    g.appendChild(h('path', { d, fill: 'none', stroke: land(m, '#C4C0B4'), 'stroke-width': 7, opacity: 0.85 }));
+    if (night) { const l = h('path', { d, fill: 'none', stroke: '#FFE7A8', 'stroke-width': 2.5, 'stroke-dasharray': '3 18', opacity: 0.9 }); g.appendChild(l); }
+    // a stone village on the col
+    for (let k = 0; k < 6; k++) { const hx = W * 0.72 + k * 34 + r() * 8, hy = H * 0.5 + r() * 10; g.appendChild(house(hx, hy + 30, 30, 22, land(m, '#D9CBB0'), land(m, '#8C4A32'), night || m.lit < 0.6, null)); }
+    g.appendChild(h('rect', { x: W * 0.72 + 210, y: H * 0.5 - 40, width: 14, height: 70, fill: land(m, '#D9CBB0') }));
+    g.appendChild(h('polygon', { points: P([[W * 0.72 + 207, H * 0.5 - 40], [W * 0.72 + 217, H * 0.5 - 66], [W * 0.72 + 227, H * 0.5 - 40]]), fill: land(m, '#8C4A32') }));
+    if (extra.snow) { const sn = h('g', { fill: land(m, '#EEF2F8'), opacity: 0.8 }); for (let k = 0; k < 30; k++) { const sx = W * (0.4 + r() * 0.6); sn.appendChild(h('ellipse', { cx: sx, cy: yAt(face, sx) + 6 + r() * 40, rx: 30 + r() * 50, ry: 4 + r() * 4 })); } g.appendChild(sn); }
+    return { surface: extra.snow ? 'snowtarmac' : 'tarmac', horizon: H * 0.56 };
+  },
+  Alsace(g, defs, m, W, H, r, extra) {
+    // the Vosges, a castle on a summit
+    const far = ridge(r, -20, W + 20, H * 0.44, H * 0.08, 0.5);
+    g.appendChild(h('path', { d: fillUnder(far, H), fill: land(m, '#3E5A58') }));
+    const cx = W * (0.7 + r() * 0.15), cy = yAt(far, cx);
+    const cas = h('g', { fill: land(m, '#7A6A66') });
+    cas.appendChild(h('rect', { x: cx - 50, y: cy - 34, width: 100, height: 40 }));
+    cas.appendChild(h('rect', { x: cx - 64, y: cy - 58, width: 22, height: 64 }));
+    cas.appendChild(h('rect', { x: cx + 30, y: cy - 70, width: 26, height: 76 }));
+    cas.appendChild(h('polygon', { points: P([[cx + 26, cy - 70], [cx + 43, cy - 96], [cx + 60, cy - 70]]) }));
+    g.appendChild(cas);
+    // vineyard hills: rows of vines down the slope
+    const vine = ridge(r, -20, W + 20, H * 0.58, H * 0.09, 0.5);
+    const clip = h('clipPath', { id: id('v') }, [h('path', { d: fillUnder(vine, H) })]); defs.appendChild(clip);
+    const vg = h('g', { 'clip-path': `url(#${clip.id})` });
+    vg.appendChild(h('rect', { x: 0, y: 0, width: W, height: H, fill: land(m, extra.autumn ? '#B08A3A' : '#6E8A3A') }));
+    const rows = h('g', { stroke: land(m, extra.autumn ? '#7A4A22' : '#3E5A22'), 'stroke-width': 4, opacity: 0.85 });
+    for (let k = -40; k < 80; k++) rows.appendChild(h('line', { x1: k * 26, y1: H, x2: k * 26 + 260, y2: H * 0.4 }));
+    vg.appendChild(rows); g.appendChild(vg);
+    // the village: half-timbered houses and the church spire
+    const vy = yAt(vine, W * 0.75) + 70, lit = m.lit < 0.6;
+    const walls = ['#E8C9A0', '#D88C7A', '#9CB8C8', '#E6D27A', '#C8D8A8', '#F0E0D0'];
+    for (let k = 0; k < 8; k++) g.appendChild(house(W * 0.56 + k * 62, vy + (k % 3) * 6, 54, 50 + (k % 2) * 14, land(m, walls[k % walls.length]), land(m, '#8A3A2A'), lit, land(m, '#4A2A1A')));
+    const sx = W * 0.56 + 4 * 62 + 20;
+    g.appendChild(h('rect', { x: sx, y: vy - 150, width: 26, height: 150, fill: land(m, '#E0D4C0') }));
+    g.appendChild(h('polygon', { points: P([[sx - 4, vy - 150], [sx + 13, vy - 230], [sx + 30, vy - 150]]), fill: land(m, '#5A3A3A') }));
+    // the forest by the road
+    const edge = ridge(r, -20, W + 20, H * 0.8, H * 0.03, 0.8);
+    forest(g, r, edge, -20, W * 0.3, 0.6, 64, land(m, '#1A2E22'), null, H);
+    return { surface: 'tarmac', horizon: H * 0.58 };
+  },
+  Sweden(g, defs, m, W, H, r, extra) {
+    const far = ridge(r, -20, W + 20, H * 0.5, H * 0.04, 0.4);
+    g.appendChild(h('path', { d: fillUnder(far, H), fill: land(m, '#C8D6E4') }));
+    forest(g, r, far, -20, W + 20, 0.45, 26, land(m, '#2C4050'), land(m, '#E8EEF4'), H);
+    // the frozen lake, a red cottage on its shore
+    g.appendChild(h('ellipse', { cx: W * 0.7, cy: H * 0.6, rx: W * 0.36, ry: H * 0.05, fill: land(m, '#D8E8F4') }));
+    const ice = h('g', { stroke: land(m, '#FFFFFF'), 'stroke-width': 1.2, opacity: 0.6 }); for (let k = 0; k < 12; k++) { const x = W * (0.4 + r() * 0.55); ice.appendChild(h('line', { x1: x, y1: H * (0.58 + r() * 0.04), x2: x + 60, y2: H * (0.585 + r() * 0.04) })); } g.appendChild(ice);
+    const lit = m.lit < 0.7 || extra.christmas;
+    const hx = W * 0.62, hy = H * 0.58;
+    g.appendChild(house(hx, hy, 92, 56, land(m, '#9E2A22'), land(m, '#F2F5FA'), lit, null));
+    g.appendChild(h('rect', { x: hx, y: hy - 56, width: 4, height: 56, fill: land(m, '#FFFFFF') }));
+    g.appendChild(h('rect', { x: hx + 88, y: hy - 56, width: 4, height: 56, fill: land(m, '#FFFFFF') }));
+    g.appendChild(house(hx + 130, hy + 4, 58, 38, land(m, '#9E2A22'), land(m, '#F2F5FA'), lit, null));
+    if (extra.christmas) {
+      const lights = h('g'); const cols = ['#FF4A4A', '#FFD24A', '#4AFF8A', '#4AB4FF'];
+      for (let k = 0; k < 14; k++) lights.appendChild(h('circle', { cx: hx - 6 + k * 7.6, cy: hy - 56 - Math.sin((k / 13) * Math.PI) * 30 - 2, r: 2.6, fill: cols[k % 4] }));
+      g.appendChild(lights);
+      g.appendChild(SPRUCE(hx + 240, hy + 6, 46, land(m, '#1E3A2A'), land(m, '#E8EEF4')));
+      g.appendChild(h('polygon', { points: P([[hx + 240, hy - 210], [hx + 245, hy - 198], [hx + 258, hy - 198], [hx + 248, hy - 190], [hx + 252, hy - 177], [hx + 240, hy - 185], [hx + 228, hy - 177], [hx + 232, hy - 190], [hx + 222, hy - 198], [hx + 235, hy - 198]]), fill: '#FFD24A' }));
+    }
+    // the near forest, deep in snow
+    const edge = ridge(r, -20, W + 20, H * 0.78, H * 0.03, 0.7);
+    g.appendChild(h('path', { d: fillUnder(edge, H), fill: land(m, '#E6EEF6') }));
+    forest(g, r, edge, -20, W * 0.34, 0.5, 90, land(m, '#1C2E38'), land(m, '#F2F6FA'), H);
+    forest(g, r, edge, W * 0.9, W + 40, 0.5, 100, land(m, '#1C2E38'), land(m, '#F2F6FA'), H);
+    return { surface: 'snow', horizon: H * 0.58 };
+  },
+};
+
+// ------------------------------------------------------------------ the road and the car
+const ROAD = { gravel: ['#C8A27A', '#A8845E'], wetgravel: ['#6E5A46', '#5A4836'], tarmac: ['#3C3F46', '#2C2F36'],
+  snowtarmac: ['#8C939C', '#6C737C'], snow: ['#EEF3F8', '#C8D2DC'] };
+const SPRAY = { gravel: '#D8B48A', wetgravel: '#C8C8C0', tarmac: null, snowtarmac: null, snow: '#FFFFFF' };
+function road(g, defs, m, W, H, info, r) {
+  const [c1, c2] = ROAD[info.surface];
+  const vx = W * 0.74, vy = info.horizon + 6;
+  const L = [[W * 0.58, H + 10], [W * 0.72, H * 0.82], [W * 0.66, H * 0.7], [vx - 6, vy]];
+  const R = [[W * 1.04, H + 10], [W * 0.98, H * 0.82], [W * 0.8, H * 0.7], [vx + 6, vy]];
+  const d = `M${L[0]} C${L[1]} ${L[2]} ${L[3]} L${R[3]} C${R[2]} ${R[1]} ${R[0]} Z`;
+  g.appendChild(h('path', { d, fill: grad(defs, [[0, land(m, c2)], [1, land(m, c1)]], 0, 1) }));
+  if (info.surface === 'snow' || info.surface === 'snowtarmac') {
+    for (const f of [0.38, 0.62]) {
+      const lerp = (a, b) => [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+      g.appendChild(h('path', { d: `M${lerp(L[0], R[0])} C${lerp(L[1], R[1])} ${lerp(L[2], R[2])} ${lerp(L[3], R[3])}`, fill: 'none', stroke: land(m, '#9AA6B4'), 'stroke-width': 7, opacity: 0.5 }));
+    }
+  }
+  if (info.surface === 'wetgravel') for (let k = 0; k < 7; k++) g.appendChild(h('ellipse', { cx: W * (0.74 + r() * 0.16), cy: H * (0.8 + r() * 0.16), rx: 24 + r() * 30, ry: 4 + r() * 3, fill: land(m, '#9AB0C0'), opacity: 0.5 }));
+  return { at: [W * 0.79, H * 0.84], slope: -0.22 };
+}
+// a World Rally Car of no make: hatchback, wide arches, a big rear wing, a roof scoop
+function car(g, defs, m, place, accent, surface, scale = 1.25, dark = false) {
+  const [x, y] = place.at;
+  const cg = h('g', { transform: `translate(${x},${y}) rotate(${place.slope * 57.3 * 0.55}) scale(${-scale},${scale}) translate(-100,-56)` });
+  // spray / dust behind it (its back: the right on screen)
+  const sp = SPRAY[surface];
+  if (sp) { const s = h('g', { filter: blur(defs, 7) }); for (let k = 0; k < 8; k++) s.appendChild(h('ellipse', { cx: 20 - k * 22, cy: 58 - k * 3.5, rx: 16 + k * 7, ry: 9 + k * 3.5, fill: sp, opacity: 0.5 - k * 0.055 })); cg.appendChild(s); }
+  if (dark) cg.appendChild(h('polygon', { points: P([[196, 40], [520, 6], [520, 92]]), fill: radial(defs, '#FFF6D8', 0.5), opacity: 0.85 }));
+  cg.appendChild(h('ellipse', { cx: 102, cy: 70, rx: 104, ry: 8, fill: '#000', opacity: 0.35 }));
+  const body = land(m, accent);
+  cg.appendChild(h('path', { d: 'M8,50 L10,40 Q12,34 22,33 L44,31 L66,18 Q72,14 84,14 L128,14 Q138,14 146,22 L158,31 L186,35 Q196,37 197,46 L197,52 Q197,55 193,55 L178,55 A15,15 0 0,0 148,55 L66,55 A15,15 0 0,0 36,55 L12,55 Q8,55 8,50 Z', fill: body }));
+  // the livery: a white sweep from the front wheel up over the roof's back, a navy roof, a door plate
+  cg.appendChild(h('path', { d: 'M150,55 L178,36 L196,38 L197,46 L176,46 L160,55 Z', fill: land(m, '#FFFFFF') }));
+  cg.appendChild(h('path', { d: 'M60,52 L120,22 L136,22 L76,54 Z', fill: land(m, '#FFFFFF'), opacity: 0.95 }));
+  cg.appendChild(h('path', { d: 'M66,18 Q72,14 84,14 L128,14 Q138,14 146,22 L142,22 Q134,17 126,17 L84,17 Q74,17 70,20 Z', fill: C.navy2 }));
+  cg.appendChild(h('path', { d: 'M40,31 L66,18 L72,18 L48,31 Z', fill: C.navy2 }));
+  cg.appendChild(h('path', { d: 'M70,20 L84,17 L104,17 L104,30 L64,30 Z', fill: land(m, '#1A2232') }));
+  cg.appendChild(h('path', { d: 'M108,17 L128,17 Q136,18 142,24 L150,30 L108,30 Z', fill: land(m, '#1A2232') }));
+  cg.appendChild(h('path', { d: 'M4,24 L38,24 L38,28 L10,29 Z', fill: C.navy2 }));
+  cg.appendChild(h('rect', { x: 26, y: 28, width: 3, height: 5, fill: C.navy2 }));
+  cg.appendChild(h('rect', { x: 90, y: 10, width: 18, height: 4, rx: 1, fill: C.navy2 }));
+  for (const wx of [51, 163]) { cg.appendChild(h('circle', { cx: wx, cy: 55, r: 13, fill: '#111' })); cg.appendChild(h('circle', { cx: wx, cy: 55, r: 7, fill: land(m, '#C8CCD4') })); }
+  cg.appendChild(h('rect', { x: 186, y: 38, width: 9, height: 5, rx: 1.5, fill: dark ? '#FFF6D8' : '#E8ECF2' }));
+  cg.appendChild(h('rect', { x: 9, y: 38, width: 5, height: 5, fill: '#D02020' }));
+  cg.appendChild(h('rect', { x: 100, y: 34, width: 22, height: 13, rx: 2, fill: '#FFFFFF' }));
+  cg.appendChild(h('rect', { x: 103, y: 37, width: 16, height: 7, fill: C.navy2 }));
+  g.appendChild(cg);
+}
+
+// ------------------------------------------------------------------ the weather on top
+function weather(g, defs, m, W, H, r, wx) {
+  if (wx.fog) for (let k = 0; k < 4; k++) g.appendChild(h('rect', { x: 0, y: H * (0.5 + k * 0.08), width: W, height: H * 0.1, fill: grad(defs, [[0, '#FFFFFF', 0], [0.5, mix('#FFFFFF', m.sky[2], 0.4), 0.3 + m.lit * 0.15], [1, '#FFFFFF', 0]]) }));
+  if (wx.rain) { const rg = h('g', { stroke: '#D8E6F2', 'stroke-width': 1.4, opacity: 0.3 }); for (let i = 0; i < 320; i++) { const x = r() * (W + 200) - 100, y = r() * H, l = 18 + r() * 30; rg.appendChild(h('line', { x1: x, y1: y, x2: x - l * 0.28, y2: y + l })); } g.appendChild(rg); }
+  if (wx.snow) { const sg = h('g', { fill: '#FFFFFF' }); for (let i = 0; i < (wx.blizzard ? 520 : 240); i++) sg.appendChild(h('circle', { cx: r() * W, cy: r() * H, r: 0.8 + r() * r() * 4, opacity: 0.35 + r() * 0.5 })); g.appendChild(sg); }
+}
+
+// one place's scene, whole width: the sky, the land, the road and the car (car: false for a mixed poster's first half)
+function scene(g, defs, place, look, W, H, seed, accent, withCar) {
+  const r = rng(seed + place);
+  const m = MOODS[look.mood];
+  sky(g, defs, m, W, H, r, { aurora: look.aurora, cloudy: look.rain || look.storm || look.cloudy });
+  const info = PLACES[place](g, defs, m, W, H, r, look);
+  if (withCar) {
+    const at = road(g, defs, m, W, H, info, r);
+    car(g, defs, m, at, accent, info.surface, 1.6, m.lit < 0.5);
+  }
+  weather(g, defs, m, W, H, r, look);
+}
+
+// ------------------------------------------------------------------ each event's look (art direction, not its itinerary)
+const RECIPES = {
+  s0r01: [{ mood: 'morning', fog: true, cloudy: true }, { mood: 'midday' }],
+  s0r02: [{ mood: 'dusk', snow: true, christmas: true }, { mood: 'night', snow: true }],
+  s0r03: [{ mood: 'dawn', fog: true }],
+  s1r01: [{ mood: 'night', snow: true }],
+  s1r02: [{ mood: 'grey', rain: true, fog: true }],
+  s1r03: [{ mood: 'midday' }],
+  s1r04: [{ mood: 'dawn', fog: true, autumn: true }],
+  s1r05: [{ mood: 'afternoon', autumn: false }, { mood: 'sunset' }],
+  s1r06: [{ mood: 'morning' }],
+  s1r07: [{ mood: 'grey', rain: true }, { mood: 'afternoon' }],
+  s1r08: [{ mood: 'grey', snow: true, blizzard: true }, { mood: 'dusk', snow: true }],
+  s1r09: [{ mood: 'storm', storm: true, lightning: true, rain: true }],
+  s1r10: [{ mood: 'dusk', fog: true, rain: true }],
+  s1r11: [{ mood: 'night', aurora: true }],
+  s1r12: [{ mood: 'dawn', snow: true }, { mood: 'sunset', rain: false, cloudy: true }],
+};
+
+// ------------------------------------------------------------------ a poster (1600 x 900)
+const MONTHS = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+function dates(from) {
+  const a = new Date(from), b = new Date(from + 2 * 86400000);
+  return a.getUTCMonth() === b.getUTCMonth() ? `${a.getUTCDate()}–${b.getUTCDate()} ${MONTHS[a.getUTCMonth()]} ${a.getUTCFullYear()}`
+    : `${a.getUTCDate()} ${MONTHS[a.getUTCMonth()]} – ${b.getUTCDate()} ${MONTHS[b.getUTCMonth()]} ${b.getUTCFullYear()}`;
+}
+function splitName(s) {
+  const w = s.toUpperCase().split(' ');
+  if (s.length <= 14 || w.length < 2) return [s.toUpperCase()];
+  let best = null;
+  for (let i = 1; i < w.length; i++) { const a = w.slice(0, i).join(' '), b = w.slice(i).join(' '); const d = Math.abs(a.length - b.length);
+    if (!best || d < best.d) best = { d, l: [a, b] }; }
+  return best.l;
+}
+function poster(rd) {
+  const W = 1600, H = 900;
+  const svg = h('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
+  const defs = h('defs'); svg.appendChild(defs);
+  const looks = RECIPES[rd.id] || rd.places.map(() => ({ mood: 'afternoon' }));
+  if (rd.places.length > 1) {
+    const a = h('clipPath', { id: id('ca') }, [h('polygon', { points: `0,0 ${W * 0.56},0 ${W * 0.4},${H} 0,${H}` })]);
+    const b = h('clipPath', { id: id('cb') }, [h('polygon', { points: `${W * 0.56},0 ${W},0 ${W},${H} ${W * 0.4},${H}` })]);
+    defs.appendChild(a); defs.appendChild(b);
+    const ga = h('g', { 'clip-path': `url(#${a.id})` }), gb = h('g', { 'clip-path': `url(#${b.id})` });
+    svg.appendChild(ga); svg.appendChild(gb);
+    // (the first place shifted left, so its landmarks show in its half)
+    const sa = h('g', { transform: `translate(${-W * 0.36},0)` }); ga.appendChild(sa);
+    scene(sa, defs, rd.places[0], looks[0], W, H, rd.id, rd.accent, false);
+    scene(gb, defs, rd.places[1], looks[1] || looks[0], W, H, rd.id + 'b', rd.accent, true);
+    svg.appendChild(h('polygon', { points: `${W * 0.56 - 7},0 ${W * 0.56 + 7},0 ${W * 0.4 + 7},${H} ${W * 0.4 - 7},${H}`, fill: rd.accent }));
+    svg.appendChild(h('polygon', { points: `${W * 0.56 + 12},0 ${W * 0.56 + 16},0 ${W * 0.4 + 16},${H} ${W * 0.4 + 12},${H}`, fill: '#FFFFFF', opacity: 0.8 }));
+  } else {
+    scene(svg, defs, rd.places[0], looks[0], W, H, rd.id, rd.accent, true);
+  }
+  // the text side, darkened
+  svg.appendChild(h('rect', { x: 0, y: 0, width: W, height: H, fill: grad(defs, [[0, '#040812', 0.84], [0.34, '#040812', 0.55], [0.56, '#040812', 0.1], [1, '#040812', 0]], 1, 0) }));
+  svg.appendChild(h('rect', { x: 0, y: H - 200, width: W, height: 200, fill: grad(defs, [[0, '#040812', 0], [1, '#040812', 0.66]]) }));
+  const sp = h('g', { transform: 'skewX(-24)' });
+  [[rd.accent, 0, 14], ['#FFFFFF', 24, 5], [rd.accent, 36, 5]].forEach(([c, dx, wd]) => sp.appendChild(h('rect', { x: 150 + dx, y: 0, width: wd, height: 118, fill: c })));
+  svg.appendChild(sp);
+  svg.appendChild(plate(56, 4, 0.36));
+  const kick = rd.counts ? `SEASON ${rd.season}  ·  ROUND ${String(rd.no).padStart(2, '0')} OF 12` : `PRESEASON  ·  EVENT ${rd.no}  ·  NOT COUNTED`;
+  svg.appendChild(h('text', { x: 84, y: 214, 'font-family': 'Barlow Condensed', 'font-weight': 700, 'font-size': 30, 'letter-spacing': 6, fill: rd.accent }, kick));
+  const lines = splitName(rd.name);
+  const size = lines.some((l) => l.length > 12) ? 118 : 134;
+  lines.forEach((l, i) => svg.appendChild(h('text', { x: 78, y: 330 + i * (size * 0.92), 'font-family': 'Saira Condensed', 'font-weight': 900,
+    'font-style': 'italic', 'font-size': size, 'letter-spacing': 1, fill: '#FFFFFF', transform: 'skewX(-6)', 'transform-origin': '78 300' }, l)));
+  const yAfter = 330 + (lines.length - 1) * (size * 0.92) + 34;
+  svg.appendChild(h('rect', { x: 84, y: yAfter, width: 120, height: 8, fill: rd.accent }));
+  svg.appendChild(h('rect', { x: 212, y: yAfter, width: 26, height: 8, fill: '#FFFFFF' }));
+  svg.appendChild(h('text', { x: 84, y: yAfter + 66, 'font-family': 'Saira Condensed', 'font-weight': 700, 'font-size': 46, 'letter-spacing': 3, fill: '#FFFFFF' },
+    rd.places.map((p) => p.toUpperCase()).join('  →  ')));
+  svg.appendChild(h('text', { x: 84, y: yAfter + 112, 'font-family': 'Barlow Condensed', 'font-weight': 600, 'font-size': 32, 'letter-spacing': 2.5, fill: '#C9D4E8' },
+    `${dates(rd.from)}  ·  FRI–SUN  12:00 & 20:00 UTC`));
+  const facts = ['3 DAYS · 6 STAGES', 'POWER STAGE SS6', rd.surfaces.map((s) => s.toUpperCase()).join(' + '), 'WORLD RALLY CARS', 'HARDCORE · NO ABS · NO TC'];
+  let fx = 84;
+  for (const f of facts) {
+    const wdt = 22 + f.length * 13.2;
+    svg.appendChild(h('rect', { x: fx, y: H - 104, width: wdt, height: 46, rx: 6, fill: '#040812', 'fill-opacity': 0.45, stroke: '#FFFFFF', 'stroke-opacity': 0.4 }));
+    svg.appendChild(h('text', { x: fx + wdt / 2, y: H - 72, 'text-anchor': 'middle', 'font-family': 'Barlow Condensed', 'font-weight': 700, 'font-size': 22, 'letter-spacing': 2, fill: '#FFFFFF' }, f));
+    fx += wdt + 12;
+  }
+  svg.appendChild(h('text', { x: W - 40, y: 150, 'text-anchor': 'end', 'font-family': 'Saira Condensed', 'font-weight': 900, 'font-style': 'italic',
+    'font-size': 130, fill: '#FFFFFF', opacity: 0.16 }, rd.counts ? `R${String(rd.no).padStart(2, '0')}` : `P${rd.no}`));
+  return svg;
+}
+
+// ------------------------------------------------------------------ the series' tile, banner and hero: the five places
+function montage(svg, defs, W, H, seed) {
+  const looks = [['Monte Carlo', { mood: 'sunset', snow: true }], ['Wales', { mood: 'grey', fog: true }], ['Greece', { mood: 'midday' }],
+    ['Alsace', { mood: 'afternoon', autumn: true }], ['Sweden', { mood: 'morning' }]];
+  const bw = W / looks.length, sk = H * 0.25;
+  looks.forEach(([p, look], i) => {
+    const L = i === 0 ? -W : null, R = i === looks.length - 1 ? 2 * W : null;
+    const c = h('clipPath', { id: id('m') }, [h('polygon', { points: `${L ?? i * bw + sk},0 ${R ?? (i + 1) * bw + sk + 2},0 ${R ?? (i + 1) * bw - sk + 2},${H} ${L ?? i * bw - sk},${H}` })]);
+    defs.appendChild(c);
+    const g = h('g', { 'clip-path': `url(#${c.id})` }); svg.appendChild(g);
+    // (each place shifted so its landmarks fall in its band)
+    const sg = h('g', { transform: `translate(${(i + 0.5) * bw - W * 0.72},0)` }); g.appendChild(sg);
+    scene(sg, defs, p, look, W, H, seed + p, C.orange, false);
+  });
+  [1, 2, 3, 4].forEach((i) => svg.appendChild(h('line', { x1: i * bw + sk, y1: 0, x2: i * bw - sk, y2: H, stroke: '#FFFFFF', 'stroke-opacity': 0.4, 'stroke-width': 2 })));
+}
+function banner(W, H, opts = {}) {
+  const svg = h('svg', { width: W, height: H, viewBox: `0 0 ${W} ${H}` });
+  const defs = h('defs'); svg.appendChild(defs);
+  montage(svg, defs, W, H, 'wrs');
+  svg.appendChild(h('rect', { x: 0, y: 0, width: W, height: H, fill: grad(defs, [[0, '#040812', 0.1], [0.55, '#040812', 0.42], [1, '#040812', 0.85]]) }));
+  const s = opts.scale || Math.min(W / 760, H / 470);
+  if (opts.plate !== false) svg.appendChild(plate(W / 2 - 300 * s, H * (opts.y ?? 0.42) - 170 * s, s));
+  if (opts.line) svg.appendChild(h('text', { x: W / 2, y: H * (opts.y ?? 0.42) + 175 * s, 'text-anchor': 'middle', 'font-family': 'Barlow Condensed', 'font-weight': 700,
+    'font-size': 30 * s, 'letter-spacing': 6 * s, fill: '#FFFFFF' }, opts.line));
+  if (opts.sub) svg.appendChild(h('text', { x: W / 2, y: H * (opts.y ?? 0.42) + 218 * s, 'text-anchor': 'middle', 'font-family': 'Barlow Condensed', 'font-weight': 600,
+    'font-size': 22 * s, 'letter-spacing': 4 * s, fill: '#C9D4E8' }, opts.sub));
+  return svg;
+}
+
+// ------------------------------------------------------------------ what this page draws
+document.fonts.ready.then(() => {
+  const out = document.getElementById('out');
+  const only = q.get('only'), r = q.get('r');
+  if (r) out.appendChild(poster(D.rounds.find((x) => x.id === r)));
+  else if (only === 'logo' || only === 'logo-light') {
+    const svg = h('svg', { width: 600, height: 340, viewBox: '0 0 600 340' }); svg.appendChild(plate(0, 10, 0.95, only === 'logo-light')); out.appendChild(svg);
+  } else if (only === 'tile') out.appendChild(banner(640, 360, { scale: 0.86, y: 0.5 }));
+  else if (only === 'banner') out.appendChild(banner(1200, 630, { scale: 1.25, y: 0.42, line: 'SEASON 1 FROM 8 JANUARY 2027  ·  PRESEASON NOW', sub: 'FRI · SAT · SUN  12:00 & 20:00 UTC  ·  WORLD RALLY CARS  ·  HARDCORE' }));
+  else if (only === 'hero') out.appendChild(banner(1920, 640, { plate: false }));
+  else { document.body.style.overflow = 'auto'; for (const rd of D.rounds) out.appendChild(poster(rd)); }
+  document.title = 'ready';
+});
+</script>
+</body></html>

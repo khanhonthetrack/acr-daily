@@ -1,6 +1,10 @@
-# Assetto Corsa Rally: what the game offers (read from the menus, 2026-10-05)
+# What Assetto Corsa Rally offers
 
-## Stages: 4 rallies, 8 stages, 40 variants
+The game's stages, cars, weather and times, as its menus name them, up to its 0.7 update (Sweden and the two Lancia
+Delta S4s). The server's copies are `server/src/stages.js` (stage names by the game's stage id), `server/src/cars.js`
+and `server/src/conditions.js`.
+
+## Stages: 5 rallies, 10 stages, 58 variants
 
 | Rally | Stage | Variant | Length | Surface |
 |---|---|---|---|---|
@@ -40,6 +44,20 @@
 | | | 4 Mézien - Sisteron | 7 km | Tarmac |
 | | | 5 Mézien - St. Geniez | 5 km | Tarmac |
 | | | 6 St. Geniez - Mézien | 5 km | Tarmac |
+| Sweden | Vargasen | Vargåsvägen | 19 km | Snow |
+| | | Ransbysätter | 19 km | Snow |
+| | | Vargåsvägen East | 12 km | Snow |
+| | | Ransbysätter East | 12 km | Snow |
+| | | Vargåsvägen West | 12 km | Snow |
+| | | Ransbysätter West | 12 km | Snow |
+| | | Vargåsvägen South | 11 km | Snow |
+| | | Ransbysätter South | 11 km | Snow |
+| | Fredriksberg | Yxtjärnshöjden | 12 km | Snow |
+| | | Gravendal | 12 km | Snow |
+| | | Yxtjärnshöjden West | 7 km | Snow |
+| | | Gravendal West | 7 km | Snow |
+| | | Yxtjärnshöjden East | 6 km | Snow |
+| | | Gravendal East | 6 km | Snow |
 | Wales | Hafren North | 1 Cwmbiga - Afon Biga | 11 km | Gravel |
 | | | 2 Afon Biga - Cwmbiga | 11 km | Gravel |
 | | | 3 Cwmbiga - Fedw Fain | 6 km | Gravel |
@@ -49,10 +67,11 @@
 | | Hafren South | 1 Afon Bidno - Severn | 4 km | Gravel |
 | | | 2 Severn - Afon Bidno | 4 km | Gravel |
 
-(Alsace's menu says "2 stages, 10 variants".) The telemetry reports a shorter name, e.g. "Wales Afon Bidno" for
-Afon Bidno - Severn, so each stage's telemetry name is confirmed when its route is recorded.
+The lengths are the menus' (Sweden's are the driven routes', rounded). The telemetry reports a shorter name, such as
+"Wales Afon Bidno" for Afon Bidno - Severn, and in the player's language, so each stage is matched by the game's stage
+id (`AlsaceS4SaverneFullForward` and so on), which the save carries.
 
-## Cars: 18
+## Cars: 20
 
 | Menu name | Year | Group | Class |
 |---|---|---|---|
@@ -65,6 +84,8 @@ Afon Bidno - Severn, so each stage's telemetry name is confirmed when its route 
 | Fiat 131 Abarth | 1976 | Group 2/4 | H1 |
 | Audi Quattro Gr.4 | 1981 | Group 2/4 | H1 |
 | Lancia Rally 037 Evoluzione 2 | 1984 | Group B | B2 |
+| Lancia Delta S4 | | Group B | B1 |
+| Lancia Delta S4 Evo2 Italtecnica | | Group S | S |
 | Lancia Delta Integrale Evoluzione | 1992 | Group A | A8 EVO2 |
 | Subaru Impreza S3 | 1993 | Group A | A8 EVO3 |
 | Peugeot 306 II Maxi | 1997 | Group A | K11 |
@@ -75,11 +96,16 @@ Afon Bidno - Severn, so each stage's telemetry name is confirmed when its route 
 | Škoda Fabia RS Rally2 | 2022 | Group R | Rally2/R5 |
 | Peugeot 208 Rally4 | 2020 | Group R | Rally4 |
 
-## Weather & Time (Single Rally Stage)
+The telemetry reports both Delta S4s as "Lancia Delta S4"; which one was driven is read from the save's car id.
 
-- Start time: 00:00 to 23:30 in 30-minute steps.
-- Time acceleration: Fixed (0x), Realistic (1x), Accelerated (2x), Fast (10x), Very fast (25x), Unrealistic (60x).
-- Starting weather, in menu order: Clear, Light Clouds, Clouds, Light Fog, Fog, Light Rain, Rain, Storm, Light Snow,
-  Snow, Snow Blizzard, Random. All rallies offer the same list.
-- Dynamic weather, forecast, probability and persistence are locked in this mode.
-- Track condition: starting road wetness, snow level (both 0 by default) and grip level (Optimal).
+## Weather and time
+
+- Start time: 00:00 to 23:30 in 30-minute steps. Time speed: fixed (0×), realistic (1×), accelerated (2×), fast (10×),
+  very fast (25×), unrealistic (60×). ACR Daily always uses fixed, so everyone drives in the same light.
+- Weather, in menu order: Clear, Light Clouds, Clouds, Light Fog, Fog, Light Rain, Rain, Storm, Light Snow, Snow, Snow
+  Blizzard, Random. Every rally offers the whole list. A Rally Weekend stage can also turn to another weather during
+  the stage (the game's dynamic weather).
+- Track condition: starting road wetness, snow level and grip level.
+
+Which weather comes up how often on each rally in the dailies is ACR Daily's choice (`RALLY_WEATHER` in
+`server/src/conditions.js`): snow only in Monte Carlo, Wales and Sweden, and never rain in Sweden.

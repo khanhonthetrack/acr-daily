@@ -1,0 +1,122 @@
+# Community content: tracks, cars, liveries and setups
+
+COMMUNITY in the game has five tabs: TRACKS, CARS, LIVERIES, SETUPS and ACR REMIXER (the last is covered in
+[remix.md](remix.md)). The list of tracks and cars comes from the server (`server/src/community.js`, served at
+`GET /api/community`); the app does the installing (`client/acr_daily/community.py`, `communityui.py`,
+`ig_community.py`).
+
+## Tracks
+
+| Track | By | Where it comes from |
+|---|---|---|
+| ACR DAILY London: Westminster, both ways | ACR Daily | A package on this repository's releases |
+| Lousã (Portugal, gravel) | Hattori Rally | Hattori Rally's installer kit, built on your PC |
+| Thiérache: Le Bois du Mont, and Chemin des Érables (with and without ruts) | Oxmod | Oxmod's Patreon posts |
+| Tossa de Mar - Sant Feliu (Costa Brava, tarmac) | Albert Palahí | His demo installer |
+| Frencq - Widehem, Camiers - Longvilliers, Bernieulles - Rollez (Côte d'Opale) | Neyte | overtake.gg |
+| Créquy - St-Michel-sous-Bois (Rallye du Touquet) | Seby31 | overtake.gg |
+| JAnVi Stages demo: twelve stages in Portugal, Sardinia, France and Finland | JAnVi Sim Tech | overtake.gg |
+
+All of them can be used in rallies, championships, cups, 1V1s, custom events and time trials, which get a Rally
+Weekend set up on them. DRIVE on an event that needs a track you don't have offers to install it. The dailies never use
+community tracks, since not everyone has them.
+
+Test builds also get stages made from the player's own copy of WRC Generations (through Albert Palahí's Stage
+Exporter and Sando Rally's Stage Export Tool, about 40 minutes per stage; nothing made leaves the PC), and Sando Rally's
+Chile BioBio, which is switched off for now.
+
+### How installing works
+
+Every item says what it needs, and INSTALL does all of it with the game closed (in the game, it closes the game,
+installs, and starts it again):
+
+- **Packages** (London) are a GitHub release: a manifest, the zip and a card picture. London's package holds only its
+  own files plus binary deltas against the game's files, put back together on the player's PC with `retoc`, so the
+  download contains nothing of the game's.
+- **Downloads from the maker's site** are taken from where the maker publishes them. When the site only lets a browser
+  download (Patreon, overtake.gg), the app opens the page and then finds the file in your Downloads folder by its size
+  and SHA-256.
+- **Kits** (Lousã) are built on the PC with the maker's own script, which reads your game and needs about 15 GB of
+  temporary space while it runs.
+
+Every download is checked against its SHA-256 before anything is copied. The game's containers go into
+`acr\Content\Paks\~mods`, and the app records exactly what it put there in `~mods\ACRDaily-community.json`, so REMOVE
+takes out exactly that. INSTALL ALL, over the TRACKS list (the app's DOWNLOADS), puts in every track you don't have, one after another,
+after one question.
+
+### One stage list for all of them
+
+The game lists its stages in nine data tables (levels, tracks, variants, locations, their pictures, the Rally Weekend
+calendars and the loading screens). Every stage set carries its own copy of those tables with its rows added, and the
+game only loads one copy, so on their own only one set's stages would show. With two sets or more, the app makes one
+more copy, `~mods\zz_acrdaily_stagelist_999_P`: the game's own tables with every set's rows added. The game loads it
+last. No set's files are changed; they're only read.
+
+It's built on the PC with retoc, UaTool and the game's mappings (Sando Rally's tools; the app downloads an archived
+copy of his Stage Export Tool, checked by SHA-256, if they aren't already there), and rebuilt whenever a set is added,
+removed or rebuilt. Sets that only come with Free Practice (the overtake.gg ones) are opened to the offline Rally
+Weekend in it, with three calendars per location. `client/acr_daily/stagelist.py`, `stagecalendars.py`.
+
+When the list can't be made (a game build whose tables the mappings don't read yet), the app shows one set at a time
+instead, renaming the others' files so the game skips them (`stageswitch.py`). Nothing is deleted or rebuilt for a
+switch.
+
+### After a game update
+
+A stage set's copy of the tables is made for one version of the game, and an old copy can hide or break the game's own
+stages. So after a game update the app takes out the sets made for the version before until they're rebuilt for the
+new one, and the TRACKS page says which.
+
+## Cars
+
+JJ SimLab's **Mitsubishi Lancer Evolution VIII**, installed by its own installer, which the app runs for you. It's for
+offline practice: dailies, events and CAREER use the game's own cars.
+
+## Liveries
+
+The website's `/liveries` page and COMMUNITY › LIVERIES in the game. In the game a livery is a folder,
+`Documents\My Games\acr\Liveries\<car>\<name>\` (what [ACR Livery Tool](https://github.com/agastal/AcrLiveryTool-Release)
+exports), 25 per car at most.
+
+- **On the website**, each livery is a card with its preview, car, painter, description, rating (1 to 5 stars, signed
+  in, not your own) and a download link. Pick a car and an order (top rated, newest, most downloaded).
+- **Sending one**: signed in with Steam, give the car, a name, who painted it, the link (Overtake.gg, Google Drive,
+  Dropbox, MEGA, a GitHub release...), a description and a preview. The file stays where its author put it. It's
+  published once the admin has looked at it; you're told in your inbox. Five a day and five waiting at most.
+- **In the game**, INSTALL downloads and unzips it into the car's folder when the link gives a zip directly (a GitHub
+  release, a Dropbox or Google Drive file, an address ending in `.zip`), and REMOVE takes exactly that out again
+  (`%APPDATA%\ACR Daily\liveries.json` keeps track). Other links open in the browser. RAR and 7z files are unpacked
+  with the 7-Zip the app ships with. A new livery works without restarting the game.
+- **From ModsCloud.net**: its Assetto Corsa Rally skins are listed too, credited to their authors, with ModsCloud's own
+  preview and a link to the post. Nothing is copied. The server picks up new ones every hour (`liveryimport.js`).
+- Which livery goes on the car is picked on DRIVE's set-up screen: the game's pick, the official one, or one of your
+  own folders.
+
+Moderation is on the admin page's Liveries tab or `admin.py liveries` / `admin.py livery` (see [admin.md](admin.md)).
+Code: `server/src/liveries.js`, `liverypage.js`; `client/acr_daily/liveries.py`, `gear.py`.
+
+## Setups
+
+Car setups shared by the drivers, for a car and a stage (or any stage of a surface). COMMUNITY › SETUPS in the game,
+`/setups` on the website.
+
+- SHARE MY SETUP reads your car's setup from the game (the mod reads every setting) after a run.
+- USE puts one on your car for the next DRIVE, which applies it when it sets up a daily or an event.
+- A setup is also a file (`.acrsetup`) to send to someone. Public setups are listed, best voted first; private ones are
+  reached by their code (`/setups/<code>`, or OPEN A CODE in the game).
+
+Code: `server/src/setups.js`, `setupspage.js`; `client/acr_daily/setups.py`, `ig_setups.py`.
+
+## Credits and terms
+
+Every item names its maker on its card and lists everyone it owes: the stage's author, the tools it was made with and
+the data it uses (OpenStreetMap, Copernicus, ESA WorldCover and others, as the packages' own credits files say). Cards
+link to the maker's Patreon, Ko-fi or page where they have one. Each maker's terms apply: link to their page, never
+re-upload their files.
+
+## Adding an item
+
+An item is an entry in `server/src/community.js`: its id, kind, name, author and credits, the stage ids it adds, the
+first app version that can install it, and where its files come from (a package release, a direct download, or a page
+plus each file's name, size and SHA-256). A package release holds `manifest.json`, the zip (or its parts) and
+`card.jpg`. A new version is a higher `version` in the manifest; apps then show UPDATE.

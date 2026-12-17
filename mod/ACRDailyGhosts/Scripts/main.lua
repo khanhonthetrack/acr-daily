@@ -2297,6 +2297,21 @@ function AR.ground_top(world, x, y, ignore)
     return hz
 end
 
+-- the first thing under a point (x, y, z), or nil (nothing: the point is under the ground)
+function AR.ground_down(world, x, y, z, ignore)
+    if not (KSL and KSL:IsValid()) then KSL = StaticFindObject("/Script/Engine.Default__KismetSystemLibrary") end
+    local out = {}
+    local ok, got = pcall(function()
+        return KSL:LineTraceSingle(world, {X = x, Y = y, Z = z}, {X = x, Y = y, Z = z - 200000.0}, 0, false,
+                                   ignore, 0, out, true, {R = 0, G = 0, B = 0, A = 0}, {R = 0, G = 0, B = 0, A = 0}, 0.0)
+    end)
+    if not (ok and got) then return nil end
+    local hz = nil
+    pcall(function() hz = out.OutHit.ImpactPoint.Z end)
+    if hz == nil then pcall(function() hz = out.ImpactPoint.Z end) end
+    return hz
+end
+
 function AR.cum_of(R)
     local key = string.format("%d %.0f %.0f %.0f %.0f", #R, R[1][1], R[1][2], R[#R][1], R[#R][2])
     if AR.key ~= key then
@@ -2447,7 +2462,79 @@ function aerial_tick(pc, me, t)
     return true
 end
 
+-- WATCH's free camera (freecam.lua): flown with the mouse and W A S D, on nobody. The app's camera word is "free", or
+-- "free:<n>" (n moves on: over to the driver it names now). The nearest driver's car is the one `watching` names: its
+-- engine is heard, from where it is. -> whether it has the view
+function W.free_tick(pc, me, t)
+    if not (pc and pc:IsValid() and me and me:IsValid()) then return false end
+    if W.free == nil then
+        local ok, m = pcall(require, "freecam")
+        W.free = ok and type(m) == "table" and m or false
+        if not W.free then log("no freecam.lua (%s)", tostring(m)) end
+    end
+    if not W.free then return false end
+    local cam = watch_camera()
+    if not cam then return false end
+    local world = UEHelpers.GetWorld()
+    local dt = W.t and math.min(0.1, math.max(0, t - W.t)) or 0
+    W.t = t
+    local c = cars[watching.id]
+    if not (c and c.shown and c.actor:IsValid()) then c = nil end
+    local h = {frame = frame, jump = watching.cam:match("^free:(%d+)"),
+               floor = function(x, y, z, over)           -- (from just over the camera down: under a tree's top, not on it)
+                   local g = AR.ground_down(world, x, y, z + (over or 300), {me})
+                   return g or AR.ground_top(world, x, y, {me})
+               end}
+    if c then
+        local v = c.vel or {0, 0, 0}
+        local yaw = (v[1] * v[1] + v[2] * v[2]) > 300 * 300 and math.deg(math.atan(v[2], v[1])) or W.yaw or c.shown[5]
+        h.car = {c.shown[1], c.shown[2], c.shown[3], yaw}
+    end
+    if not W.free.on then
+        if W.on and W.loc and W.loc.X then               -- (from the camera on now, looking where it looks)
+            local okr, r = pcall(function() return cam:K2_GetActorRotation() end)
+            h.from, h.look = {W.loc.X, W.loc.Y, W.loc.Z}, okr and r and {Pitch = r.Pitch, Yaw = r.Yaw} or nil
+            if W.shot and (CAR_CAMS[W.shot.name] or MOUNTS[W.shot.name]) then h.from[3] = h.from[3] + 400 end
+        end
+        local okl, l = pcall(function() return me:K2_GetActorLocation() end)
+        h.home = okl and l and {l.X, l.Y, l.Z + 1200} or {0, 0, 0}
+        if W.drv_car and W.drv_car.driver_hidden then pcall(driver_visible, W.drv_car, true) W.drv_car.driver_hidden = false end
+        if W.drv_car and W.drv_car.codriver_hidden then
+            pcall(driver_visible, W.drv_car, true, true)
+            W.drv_car.codriver_hidden = false
+        end
+        if NOTES.on then pcall(notes_follow, pc, me, nil) end
+    end
+    local loc, rot, fov = W.free.tick(pc, me, t, dt, h)
+    cam:K2_SetActorLocationAndRotation({X = loc[1], Y = loc[2], Z = loc[3]}, rot, false, {}, false)
+    pcall(function() cam.CameraComponent:SetFieldOfView(fov + 0.0) end)
+    W.loc = {X = loc[1], Y = loc[2], Z = loc[3]}
+    W.shot, W.last, W.aim, W.fov, W.heli, W.miss_t = nil, nil, nil, nil, nil, nil
+    _G.ACRDAILY_SHOT = "free"
+    if c then pcall(sound_tick, c, watching.id, t, dt) else pcall(sound_off) end
+    AR.car_away(me)
+    AR.view_on(pc, cam, t)
+    return true
+end
+
+function W.free_off(pc, me)
+    if W.free and W.free.on then
+        W.free.stop(pc, me)
+        W.heli, W.aim, W.yaw = nil, nil, nil
+    end
+end
+
 function watch_tick(pc, me, t)
+    if watching and watching.cam and watching.cam:sub(1, 4) == "free" then
+        local okf, shown = pcall(W.free_tick, pc, me, t)
+        if okf and shown then return end
+        if not okf then
+            W.free_err = (W.free_err or 0) + 1
+            if W.free_err <= 3 then log("watch: free camera failed: %s", tostring(shown)) end
+        end
+    else
+        W.free_off(pc, me)
+    end
     if not watching then                                 -- (no WATCH: the race display back, if it was put away)
         watch_off(pc, me)
         if hud_was ~= nil then game_hud(true) end
@@ -2804,6 +2891,7 @@ local function tick()
     end
     if ghosts_f and t - math.max(last_new_t or 0, ghosts_opened or 0) > 2.0 then reopen_ghosts() end
     if not me then                                     -- (no car of yours: a menu, another stage loading)
+        W.free_off(nil, nil)
         watch_off(nil, nil)
         hud_was = nil                                  -- (a new level: its own race display)
         for k in pairs(classes) do classes[k] = nil end   -- (the cars' classes: looked up again on the next stage)
@@ -2818,6 +2906,7 @@ local function tick()
         pool_leader = me_at
     end
     if last_new_t and t - last_new_t > STALE_S then
+        W.free_off(pc, me)
         watch_off(pc, me)
         for id in pairs(cars) do remove(id, t) end     -- (the app stopped telling: kept for when it tells again)
         return
@@ -2885,6 +2974,11 @@ local function tick()
                     c.near = false
                     c.actor:SetActorHiddenInGame(false)
                 end
+            elseif W.free and W.free.on then              -- (the free camera: your own car is out of sight, none hidden near it)
+                if c.near then
+                    c.near = false
+                    c.actor:SetActorHiddenInGame(false)
+                end
             elseif here then
                 near_hide(c, cam, here)
             end
@@ -2904,7 +2998,7 @@ local function tick()
             local n = ghost_names[id]
             -- (WATCH: not over the car followed: the camera is on it, so its name sat in the middle of the screen, and
             -- the broadcast's driver bar says it; the user, 28 Nov 2026)
-            local followed = W.on and watching and watching.id == id
+            local followed = W.on and watching and watching.id == id and not (W.free and W.free.on)
             if n and n.shown and c.shown and not c.near and not followed then
                 list[#list + 1] = {x = c.shown[1], y = c.shown[2], z = c.shown[3] + NAME_UP, text = n.text,
                                    colour = n.colour, flag = ghost_names["\0flag:" .. id]}

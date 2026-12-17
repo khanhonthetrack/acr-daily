@@ -759,6 +759,24 @@ class InGameApp:
             except Exception:
                 pass
 
+    def downloads(self, tab):
+        """GET IT IN THE APP (the user, 16 Dec 2026: downloading "only in the app", liveries and what DRIVE needs aside):
+        the app's download manager on that tab (downloads.py), in front, and said here: it opens over or behind the game."""
+        a = self.app
+        L = getattr(a, 'launcher', None)
+        if L is None:
+            return
+        try:
+            if not L.on:
+                L.show()
+            L.open_downloads(tab)
+        except Exception as e:
+            from . import waiting
+            waiting.note('downloads: %r' % (e,))
+            return
+        a.to_front()
+        self.note(_('DOWNLOADS is open in the ACR DAILY app.'))
+
     def open_window(self, tab):
         """A file to pick (a picture of one's own, a tool's folder): the app's window on that tab, in front, on the
         desktop (the only part of the pages left there: the pages' buttons say ON THE DESKTOP)."""
@@ -920,8 +938,9 @@ class InGameApp:
             body = col(ig_watchtabs.bar(self), body)
         if getattr(m, 'OWN_SCROLL', False) and body.get('fill'):   # (its lists scroll on their own: ig_comp)
             return col(self.header(), rule(pad=[0, 14, 0, 0]), self.status(), self.card_bar(), sp(h=18), body)
+        part = m.scroll_key(self) if hasattr(m, 'scroll_key') else None   # (a page's sub-tabs, each its own place)
         return col(self.header(), rule(pad=[0, 14, 0, 0]), self.status(), self.card_bar(), sp(h=18),
-                   scroll(body, id='main:' + ('prep' if self.prep else self.tab), fill=1))
+                   scroll(body, id='main:' + ('prep' if self.prep else self.tab) + (':' + part if part else ''), fill=1))
 
     def _card(self):
         """The card up now (the comment on a run, the next daily / time trial: app._cards_up), or None."""

@@ -13,7 +13,7 @@ The set-up (read from the game's menus, one change at a time, game v0.6.0.100866
      23  u8     wear intensity          the same
      24  u8     mechanical failures     the same
      25  42 B   weather block of the stage to be driven next (below)
-     67  u8     Hardcore Mode           not used yet: see docs/hardcore-and-assists.md
+     67  u8     Hardcore Mode           0 off, 1 on (HARDCORE; docs/hardcore-and-assists.md)
      71  int32  number of opponents     1..
      90  u8     penalty                 1 light, 2 realistic
      91  u8     running order           0 random, 1 custom (start position below)
@@ -122,7 +122,7 @@ WRCG_LOCATIONS = {'Es': 'WrcgSpain', 'Fr': 'WrcgFrance', 'Gr': 'WrcgGreece', 'It
 ACRXS_RE = re.compile(r'^AcrXs([A-Z][a-z]{1,2})(?=[A-Z0-9])[A-Za-z0-9]*$')
 
 
-# A stage ACR Remixer made (REMIX, hardcore.py: SG418302L6000ElatiaFullForward, remix.py) is listed under the
+# A stage ACR Remixer made (SG418302L6000ElatiaFullForward, remix.py) is listed under the
 # location of the stage it was cut from: that location's calendar (checked in the game 2 Dec 2026).
 REMIX_RE = re.compile(r'^SG[A-Za-z0-9]*?(HafrenSouth|HafrenNorth|Elatia|Loutraki|Munster|Saverne|Bollene|Sisteron|'
                       r'Vargasen|Fredriksberg)(?:Full)?(?:Forward|Reverse)$')
@@ -162,6 +162,14 @@ def location_preset(stage_id):
     return None
 LENGTHS = ['Short', 'Medium', 'Long']        # the game's presets for 1, 2 and 3 days (more days: Long)
 SERVICE, NO_ZONE = 'ServiceParkDefault', 'NoZone'
+# the game's other service parks (DT_PreRaceZoneConfigurations: Default 60 min of repair time, Short 30, Long 90; probed
+# 14 Dec 2026, issue #141): a calendar stage's 'zone' ('short' / 'long', the World Rally Series' days 2 and 3)
+ZONES = {'short': 'ServiceParkShort', 'long': 'ServiceParkLong'}
+
+
+def zone_of(st):
+    """The zone written before a calendar stage: its service park's kind, else none."""
+    return (ZONES.get(st.get('zone')) or SERVICE) if st.get('service') else NO_ZONE
 MAX_READ_DAYS = 100                          # a day in a calendar read from the save: 0 .. 99 (any the game may keep)
 MAX_DAYS, MAX_STAGES = 4, 16                # what a league event may hold (the game's menus: 3 days; leagues.legs)
 STATE = saveslot._fstring('ERaceEventSerializableContext::RaceEventState')
@@ -210,6 +218,9 @@ def _block(b, o):
          # (an event's dynamic weather, leagues turnsTo: the weather it turns to, the game's switch and its seed; the
          # weather drawn at random is the two bRandom switches alone)
          'drawn': bool(b[o + W_RANDOM[0]] or b[o + W_RANDOM[1]]), 'dynamic': bool(b[o + W_DYNAMIC]),
+         # (the stage's own weather drawn at random: Preset.bRandom alone. The weather it turns to and its bRandom count
+         # only with dynamic weather on; the game can leave them as 8 + random after a run, report #679, 14 Dec 2026)
+         'start_random': bool(b[o + W_RANDOM[0]]),
          'target': b[o + W_TARGET], 'seed': struct.unpack_from('<i', b, o + W_SEED)[0]}
     if not (w['weather'] < len(WEATHERS) + 1 and 0 <= w['start'] < 86400 and 0 <= w['wetness'] <= 1
             and 0 <= w['snow'] <= 1 and w['accel'] <= ACCEL_MAX and w['grip'] <= 4):
@@ -455,7 +466,7 @@ def apply_event(b, stages, car_id, rules=None, tail=False):
     for st in stages:
         blk = _put_block(template, st['weather'], st['start'], st.get('turnsTo'), st.get('seed'))
         calendar += (struct.pack('<i', st['day']) + saveslot._fstring(st['stage']) + blk + blk
-                     + saveslot._fstring(SERVICE if st.get('service') else NO_ZONE))
+                     + saveslot._fstring(zone_of(st)))
     body = (bytes(head[4:]) + saveslot._fstring(preset) + struct.pack('<i', len(stages)) + calendar
             + struct.pack('<i', 0) + bytes(tail))
     out = bytearray(b[:d]) + struct.pack('<i', len(body)) + body + b[w['end']:]
@@ -469,7 +480,7 @@ def apply_event(b, stages, car_id, rules=None, tail=False):
             back['next']['random'] or any(s['drawn'] or (s['dynamic'] != (st.get('turnsTo') in WEATHERS))
                                           for s, st in zip(back['stages'], stages)) or \
             got != [(s['stage'], s['day'], WEATHERS.index(s['weather']), float(s['start']),
-                     SERVICE if s.get('service') else NO_ZONE) for s in stages] or \
+                     zone_of(s)) for s in stages] or \
             saveslot.read_setup(out)['car'][1].decode() != car_id:
         raise SaveError('verification failed')
     return out

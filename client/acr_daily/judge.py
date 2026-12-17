@@ -1,4 +1,4 @@
-﻿"""Judges one challenge run from telemetry frames.
+"""Judges one challenge run from telemetry frames.
 
 Rules
   - the run counts only on the challenge stage + car, and only if the app saw the clock start
@@ -274,6 +274,8 @@ class Judge:
         i, d = self.route.nearest(f.x, f.z)
         if d <= self.ANCHOR_WITHIN_M and self.route.cum[i] <= self.ANCHOR_FIRST_M and i < len(self.route.points) - 10:
             if i > 0:
+                if self.section_end is not None:         # (measured on the whole road: from the cut one's start now. Not
+                    self.section_end -= self.route.cum[i]   # moved, C1-C3 and C7-C9 finished as DNFs, 16 Dec 2026)
                 self.route = Route(self.route.points[i:])
                 self.ghost = None
             self._anchored = True

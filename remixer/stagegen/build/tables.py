@@ -455,28 +455,49 @@ def set_variant_stats(row: bytearray, length_km: float, z_min: float, z_max: flo
     return False
 
 
+def _texture_handles(tab: Table, tx: Table, row) -> list[str]:
+    """The DT_TracksTextures rows a row of another table names through its row handles
+    (`00 05 <FName TracksTextures> <FName row>`), in order, each once.
+
+    Never by any 8 bytes that read as a name of one (ACR DAILY, 14 Dec 2026, issue #140): a stage put in
+    before adds names to the table (SGN10BAC40CSaverneTrack, index 267); the next stage's template row,
+    the game's Bollene, holds the bytes 0b 01 00 00 00 00 00 00 in its data, read as that name; its copy
+    was "renamed" there, the row broken, and the game crashed as it started. Every licence stage after
+    the first in ~mods' order was, once the names fell that way."""
+    if "TracksTextures" not in tab.names:
+        return []
+    ti = tab.names.index("TracksTextures")
+    rows = {n for n, _ in tx.rows}
+    out = []
+    k = 0
+    while k <= len(row) - 18:
+        if row[k] == 0 and row[k + 1] == 5 and struct.unpack_from("<ii", row, k + 2) == (ti, 0):
+            ri, rn = struct.unpack_from("<ii", row, k + 10)
+            if 0 <= ri < len(tab.names) and rn == 0:
+                n = tab.names[ri]
+                if n in rows and n not in out:
+                    out.append(n)
+                k += 18
+                continue
+        k += 1
+    return out
+
+
 def _texture_rows(va: Table, tx: Table, variant_row) -> tuple[str, str] | None:
     """The route map and elevation rows of DT_TracksTextures a variant row
-    shows (<prefix>_VariantMap, <prefix>_Elevation), or None."""
+    shows (<prefix>_VariantMap, <prefix>_Elevation: row handles), or None."""
     rows = {n for n, _ in tx.rows}
-    for k in range(0, len(variant_row) - 7):
-        ni, nn = struct.unpack_from("<ii", variant_row, k)
-        if 0 <= ni < len(va.names) and nn == 0 and va.names[ni].endswith("_VariantMap") and va.names[ni] in rows:
-            prefix = va.names[ni][: -len("_VariantMap")]
+    for n in _texture_handles(va, tx, variant_row):
+        if n.endswith("_VariantMap"):
+            prefix = n[: -len("_VariantMap")]
             if prefix + "_Elevation" in rows:
-                return va.names[ni], prefix + "_Elevation"
+                return n, prefix + "_Elevation"
     return None
 
 
 def _texture_refs(tab: Table, tx: Table, row) -> list[str]:
-    """The DT_TracksTextures rows a row of another table names, in order."""
-    rows = {n for n, _ in tx.rows}
-    out = []
-    for k in range(0, len(row) - 7):
-        ni, nn = struct.unpack_from("<ii", row, k)
-        if 0 <= ni < len(tab.names) and nn == 0 and tab.names[ni] in rows and tab.names[ni] not in out:
-            out.append(tab.names[ni])
-    return out
+    """The DT_TracksTextures rows a row of another table names (row handles), in order."""
+    return _texture_handles(tab, tx, row)
 
 
 def _texture_path(tx: Table, row_name: str) -> tuple[str, str] | None:

@@ -26,7 +26,7 @@ crons = ["*/5 * * * *"]
 
 [vars]
 # The app version people get. Bump it only once GitHub has published that release (see SETUP.md).
-LATEST_VERSION = "0.2.15"
+LATEST_VERSION = "0.2.19"
 # The oldest app whose runs, live positions and routes the server takes (older ones get 426 and their UPDATE bar),
 # for the dailies from MIN_APP_FROM on: a day already under way keeps the apps it started with.
 # 0.1.6 from the 2026-11-21 dailies (the user, 20 Nov 2026): the game's 0.7 content (Sweden, the two Lancia Delta S4s)
@@ -37,9 +37,12 @@ LATEST_VERSION = "0.2.15"
 # 0.2.3 from the 2026-11-28 dailies. 0.2.4 from the 2026-12-03 dailies (the user, 2 Dec 2026: "Yes, require it"),
 # then 0.2.5 from the same day (the user, 2 Dec 2026 evening: one rule only, so the 3 Dec dailies keep a check).
 # 0.2.6 from the 2026-12-04 dailies (the user, 3 Dec 2026: "Yes"). 0.2.10 from the 2026-12-07 dailies (the user, 6 Dec
-# 2026: "make it compulsory from tomorrow").
-MIN_APP_VERSION = "0.2.15"
-MIN_APP_FROM = "2026-12-14"
+# 2026: "make it compulsory from tomorrow"). 0.2.16 from the 2026-12-15 dailies (the user, 14 Dec 2026: "release 0.2.16
+# and make it public and mandatory from tomorrow"; it has the fix for issue #140, the game not starting after a whole
+# licence went in). 0.2.17 from the same 2026-12-15 dailies (the user, 14 Dec 2026 23:00 UTC: "release 0.2.17 ... make it
+# compulsory from tomorrow"; one rule only, so the 15 Dec dailies keep a check; it has the #679 saved-time fix).
+MIN_APP_VERSION = "0.2.19"
+MIN_APP_FROM = "2026-12-18"
 # From this daily on (YYYY-MM-DD), each daily is a one-stage Rally Weekend in the game, and the game's own stage time +
 # penalty is the board time (src/index.js WEEKEND_RULES). Empty = Single Rally Stage, timed by the app (+60 s a reset).
 # Switch it on with MIN_APP_VERSION = the first app that does Rally Weekends and MIN_APP_FROM = the same day.
@@ -71,11 +74,12 @@ RATING_FROM = "2026-10-12"
 TIME_TRIAL_FROM = "2026-11-09"
 # COPILOT (src/copilot.js): from this day (YYYY-MM-DD) a daily for two, a driver and a co-driver, in lobbies, each
 # day's stage hidden until driven, Hardcore Mode, once a day in each role. Empty = off. Needs migration 0048.
-COPILOT_FROM = "2026-11-24"   # (on for the test build 0.2.1.1: the public app has no COPILOT tab yet)
+COPILOT_FROM = "2026-11-24"   # (the CODRIVER daily and CASUAL lobbies: docs/codriver.md)
 # REMIX (src/hardcore.js): from this day (YYYY-MM-DD) the hardcore daily, a stage made each day by ACR Remixer on
 # the drivers' PCs, one go, Hardcore Mode, no aids, no respawns. Empty = off. Needs migration 0062 and an app that has it.
 # HC_REMIXER: the remixer version new days are made with (empty: src/hardcore.js HC.remixer).
 HARDCORE_FROM = "2026-12-03"   # (live for everyone from 3 Dec 2026, the user)
+HARDCORE_UNTIL = "2026-12-15"  # (its last day, the user 15 Dec 2026: off by itself from 00:00 UTC after it)
 HC_REMIXER = ""
 # The next remixer (11 Dec 2026): ACR DAILY's own build of ACR Remixer (remixer/ in the repository: the upstream's work
 # since 0.4.5 and fixes for invisible walls, props without collision and gaps at the joins), from HC_REMIXER_NEXT_FROM
@@ -91,10 +95,10 @@ HARDCORE_TESTERS_FROM = "2026-12-02"
 # CAREER (src/career.js, docs/career.md): the first day its championships run (their leagues and rounds made by the cron,
 # GET /api/career answered); empty = off. The seasons count from CAREER_EPOCH (ms; empty: Monday 7 Dec 2026, Winter 2027).
 CAREER_FROM = ""
-# Live rallies (src/liverallies.js, in the app's test builds only for now: LIVE_PUBLIC): from this day (YYYY-MM-DD, its
-# 00:00 UTC) or this time (YYYY-MM-DDTHH:MM:SSZ: the first session, Rally2's) a session every 2 hours, the two series
-# (Rally2, Group 4 Classics) in turn: sign-up 30 minutes before the hour, the rally drawn at the hour, car 1 five minutes
-# later, one every 30 s. Not rated. Empty = off. Needs migration 0039.
+# Live rallies, the app's RANKED (src/liverallies.js, docs/ranked-and-custom.md): from this day (YYYY-MM-DD, its 00:00
+# UTC) or this time (YYYY-MM-DDTHH:MM:SSZ: the first session, Rally2's) a session every hour, the four series (Rally2,
+# Rally4 Junior Cup, Group 4 Classics, Sixties Heroes) in turn: sign-up 30 minutes before the hour, the rally drawn at
+# the hour, car 1 three minutes later, one car at a time (a 20 s turn each). Not rated. Empty = off. Needs migration 0039.
 LIVE_FROM = "2026-11-17T17:30:00Z"
 # "1": live rallies for every app; empty: the testers' only (the app's test builds, a four-part version), nothing said to
 # anyone else (src/liverallies.js testersOnly)

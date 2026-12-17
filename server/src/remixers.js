@@ -5,7 +5,7 @@
 // builds (remixer/ in the repository, .github/workflows/remixer.yml: one GitHub release each, never rebuilt) with their
 // size and SHA-256, and the one to put stages in with (installer). The app adds the ones it hasn't (only from this
 // repository's remixer releases, each checked by its size and SHA-256 as it downloads: client remix.learn), names them in
-// X-ACR-Remixers, and the server's picks (licences.js buildFor, hardcore.js remixerFor) take the newest it then has.
+// X-ACR-Remixers, and the server's picks (licences.js buildFor, remixstages.js remixerOf) take the newest it then has.
 // A new remixer: its release made, its line added here, the server deployed. Nothing else.
 
 export const RELEASES = 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v';
@@ -29,6 +29,17 @@ export const BUILDS = {
   '0.4.5-acrd.13': [58250817, 'eac5fa50bc69f855adb0eed37b65086c9f7793517c9a3fc0f82cb6574132b73e'],
   // (a licence test's stop control after its finish; no ground over the road: Elatia's never ended, R6 under the ground)
   '0.4.5-acrd.14': [58255868, 'eb02ae669d48143c39333f7a3f62bc30f38ac342cad22d608ad56d395624d503'],
+  // (room to stop after a licence test's finish on Fredriksberg: its stage ended 9 m after the line)
+  '0.4.5-acrd.15': [58256277, '3fadb86388d9f783fe43f831ec0e46a1bf170e78fa7accb93cfb102ee4985903'],
+  // (its menu tables' pictures found by row handles only: a licence stage's DT_Tracks row was broken by a name an
+  // earlier stage added, and the game crashed as it started after a whole licence went in, issue #140. Stages as .15's)
+  '0.4.5-acrd.16': [58256899, '22c439a04bfd0b3b58a345d5bbd61d1d6ebf2749d5691eb224bbc6221b193687'],
+  // (acrd.17 makes acrd.15's stages faster: the app's own, client remix.MADE_BY; not listed here)
+  // (a licence stage's ground as it is drawn: signs and rocks hung in the air, grass came through the road, ledges to
+  // look under beside corners, 16 Dec 2026; its lines as before)
+  '0.4.5-acrd.18': [58311387, 'c56cc0cdf1dc9340bdc969d8314a382f9a721e10f1e9d24755b242ac0930190c'],
+  // (no net on the banks, no deep trench beside the road, no moss on it, 16 Dec 2026)
+  '0.4.5-acrd.19': [58314881, '8eef809644866e370b454ce6af2e51e3e78f4339b72d0b0a5071ea3f00438b7f'],
 };
 
 /** The one an app puts stages into the game with, and takes them out (client remix.INSTALLER): the newest. */

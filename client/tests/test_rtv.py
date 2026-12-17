@@ -211,3 +211,67 @@ class RankedTv(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class WrsTv(unittest.TestCase):
+    """The World Rally Series' sessions on RANKED TV (16 Dec 2026): two countries, SS6 a rally of its own, SS3 = SS1."""
+    KEY = ('wrs001a', 1)
+    IDS = ['WalesS3HafrenNorthFullForward', 'WalesS4HafrenSouthFullForward', 'WalesS3HafrenNorthFullForward',
+           'GreeceS3ElatiaFullForward', 'GreeceS1ZeliFullForward', 'GreeceS3ElatiaFullForward']
+
+    def view(self, driving=None, **more):
+        st = [{'stageId': s, 'track': s, 'name': s} for s in self.IDS]
+        st[5]['leg'] = True
+        qs = [[] for _ in st]
+        for no, sid in driving or ():
+            qs[no - 1].append(q('driving', steamId=sid, name='D' + sid))
+        return dict({'event': {'id': 9, 'stages': st, 'cars': [{'id': 'Peugeot206WRC', 'name': 'Peugeot 206 WRC'}]},
+                     'standings': [], 'queues': qs, 'phase': 'running', 'now': 0}, **more)
+
+    def test_its_rallies(self):
+        v = self.view()
+        self.assertTrue(ig_rtv.same_rally(v, 1, 3))
+        self.assertFalse(ig_rtv.same_rally(v, 3, 4))                        # (Wales, then Greece)
+        self.assertTrue(ig_rtv.same_rally(v, 4, 5))
+        self.assertFalse(ig_rtv.same_rally(v, 5, 6))                        # (SS6: a rally of its own)
+
+    def test_only_the_stages_of_one_rally_set_up(self):
+        from unittest import mock
+        from acr_daily import ig_watch, ingamedrive
+        for no, want in ((1, 3), (3, 1), (4, 2), (6, 1)):
+            a = SimpleNamespace(lr_data={self.KEY: self.view()})
+            got = []
+            with mock.patch.object(ingamedrive, 'setup_of', lambda stages, *x, **k: got.append(stages) or {}), \
+                    mock.patch.object(ig_watch, '_when_ready', lambda ig, fn: None):
+                ig_watch.start_ranked(SimpleNamespace(app=a, say=self.fail), self.KEY, no, routes_ready=True)
+            self.assertEqual([x['stage'] for x in got[0]], self.IDS[no - 1:no - 1 + want], no)
+
+    def move(self, cur, to):
+        from unittest import mock
+        w = SimpleNamespace(on=True, kind='event', slot=cur, rows=lambda now: [])
+        a = SimpleNamespace(watch=w, _pulse=lambda: SimpleNamespace(in_menus=lambda: False))
+        t = {'on': True, 'key': self.KEY, 'empty_at': 1.0, 'move': {'to': to, 'at': 0.0, 'phase': 'notice'}}
+        ig = SimpleNamespace(app=a, cmd={'n': 3, 'do': None})
+        with mock.patch.object(ig_tv, '_talking', lambda now: False), \
+                mock.patch('acr_daily.ig_watch.rewatch_ranked', lambda *x: None):
+            ig_rtv._move_on(ig, t, t['move'], self.view([(to, '1')]), 20.0)
+        return ig.cmd['do']
+
+    def test_next_stage_within_a_rally_the_menu_between_two(self):
+        self.assertEqual([self.move(k, k + 1) for k in range(1, 6)], ['nextstage', 'nextstage', 'menu', 'nextstage', 'menu'])
+
+    def test_not_over_while_a_retired_driver_may_come_back(self):
+        out = [{'status': 'dnf', 'done': 2}, {'status': 'dnf', 'done': 4}]
+        self.assertFalse(ig_rtv.over(self.view(standings=out)))
+        self.assertTrue(ig_rtv.over(self.view(standings=out, resultsOut=True)))
+
+    def test_the_same_road_twice_each_stage_its_own_drivers(self):
+        from acr_daily.watch import Watch
+        a = SimpleNamespace(lr_data={self.KEY: self.view([(3, '7'), (1, '8')])})
+        w = Watch(a)
+        w.on, w.kind, w.slot = True, 'event', 1
+        w.event = {'session': self.KEY, 'live': [], 'board': {'entries': [{'steamId': '7', 'totalMs': 1000}]}, 'cars': []}
+        d7, d8 = (SimpleNamespace(sid=x, name='D' + x, standing=False, born=0) for x in '78')
+        self.assertEqual((w.in_event(d7, 100.0), w.in_event(d8, 100.0)), (False, True))
+        w.slot = 3
+        self.assertEqual((w.in_event(d7, 100.0), w.in_event(d8, 100.0)), (True, False))

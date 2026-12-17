@@ -115,6 +115,94 @@ class TestCommunity(Base):
         self.assertEqual(e.exception.kind, 'checksum')
         self.assertFalse(os.path.exists(cm.cache_path(man)))
 
+    @staticmethod
+    def utoc(made_as, says=None, size=144):
+        """A container index: its header (size), saying the id `says` (made_as's by default), then two chunk ids: an
+        export bundle and the header chunk, which carries the id it was made with."""
+        head = bytearray(cm.UTOC_MAGIC + bytes(size - len(cm.UTOC_MAGIC)))
+        head[cm.HEADER_SIZE_AT:cm.HEADER_SIZE_AT + 4] = size.to_bytes(4, 'little')
+        head[cm.ENTRIES_AT:cm.ENTRIES_AT + 4] = (2).to_bytes(4, 'little')
+        head[cm.CONTAINER_ID_AT:cm.CONTAINER_ID_AT + 8] = (says if says is not None else made_as).to_bytes(8, 'little')
+        return bytes(head) + b'\x11' * 8 + b'\0\x01\0\x01' + made_as.to_bytes(8, 'little') + b'\0\0\0\x06' + b'meta' * 8
+
+    def test_a_container_under_a_name_of_its_own_is_made_again_under_it(self):
+        """14 Dec 2026, in the game: Bernieulles - Rollez's CoteOpaleMenu_20_P put in as CoteOpaleMenu_21_P with only its
+        index's id changed: the game found no header for it (the header chunk's id is the old one), none of its own
+        packages loaded, its pictures were white. It is made again under its name with retoc (repack_container); a
+        container left the old way is known (header_mismatch) and made again (repair_renamed)."""
+        paks = os.path.join(self.game, 'acr', 'Content', 'Paks')
+        os.makedirs(os.path.join(paks, '~mods'))
+        for n in ('global.utoc', 'global.ucas'):
+            with open(os.path.join(paks, n), 'wb') as f:
+                f.write(b'global')
+        work = os.path.join(self.tmp, 'repack')
+        p = mock.patch.object(cm, 'repack_dir', lambda game: work)
+        p.start()
+        self.addCleanup(p.stop)
+        OLD, NEW = 0xb21693b2053ebacb, 0x2c172a67bbce445a
+        good = self.utoc(OLD)
+        self.assertFalse(cm.header_mismatch(self.write(paks, 'good.utoc', good)))
+        patched = self.utoc(OLD, says=cm.container_id('CoteOpaleMenu_21_P.utoc'))
+        self.assertTrue(cm.header_mismatch(self.write(paks, 'patched.utoc', patched)))
+        self.assertFalse(cm.header_mismatch(self.write(paks, 'not.utoc', b'not a container index')))
+        seen = []
+
+        def retoc(args, what):
+            seen.append(args[1])
+            if args[1] == 'to-legacy':
+                src = args[-2]
+                stem = seen_stem[0]                      # (put in: its own name; repaired: the name it is under)
+                self.assertEqual(sorted(os.listdir(src)), [stem + '.pak', stem + '.ucas', stem + '.utoc', 'global.ucas',
+                                                           'global.utoc'])
+                self.assertFalse(cm.header_mismatch(os.path.join(src, stem + '.utoc')),
+                                 'retoc reads it with its own id put back')
+                os.makedirs(os.path.join(args[-1], 'acr'))
+            else:
+                out = args[-1][:-len('.utoc')]
+                self.assertEqual(os.path.basename(out), 'CoteOpaleMenu_21_P')
+                for x, b in (('utoc', self.utoc(NEW)), ('ucas', b'new ucas'), ('pak', b'new pak')):
+                    self.write(os.path.dirname(out), os.path.basename(out) + '.' + x, b)
+        tools = {'retoc': 'retoc.exe'}
+        seen_stem = ['CoteOpaleMenu_20_P']
+        # put in: its .part files made again under the new name
+        parts = {x: self.write(paks, 'CoteOpaleMenu_21_P.%s.part' % x, b) for x, b in
+                 (('utoc', good), ('ucas', b'old ucas'), ('pak', b'old pak'))}
+        self.assertTrue(cm.repack_container(self.game, parts, 'CoteOpaleMenu_20_P', 'CoteOpaleMenu_21_P', tools, retoc))
+        self.assertEqual(seen, ['to-legacy', 'to-zen'])
+        self.assertEqual([self.read(parts[x]) for x in ('utoc', 'ucas', 'pak')], [self.utoc(NEW), b'new ucas', b'new pak'])
+        self.assertFalse(os.path.exists(work), 'its work folder goes')
+        # an older app's (its index's id only): found and made again in its place
+        mods = os.path.join(paks, '~mods')
+        for x, b in (('utoc', patched), ('ucas', b'old ucas'), ('pak', b'old pak')):
+            self.write(mods, 'CoteOpaleMenu_21_P.' + x, b)
+        cm._save_installed(self.game, {'neyte-bernieulles-rollez': {'version': '0.1', 'files': [
+            'CoteOpaleMenu_21_P.pak', 'CoteOpaleMenu_21_P.ucas', 'CoteOpaleMenu_21_P.utoc']}})
+        self.assertEqual(cm.renamed_broken(self.game), [os.path.join(mods, 'CoteOpaleMenu_21_P')])
+        seen_stem[0] = 'CoteOpaleMenu_21_P'
+        with mock.patch('acr_daily.stagelist.tools', lambda *a, **k: tools), mock.patch('acr_daily.stagelist._run', retoc):
+            self.assertEqual(cm.repair_renamed(self.game), 1)
+        self.assertEqual(self.read(os.path.join(mods, 'CoteOpaleMenu_21_P.utoc')), self.utoc(NEW))
+        self.assertEqual(cm.renamed_broken(self.game), [])
+        # retoc failing, or no tools: the files as they were
+        def fails(args, what):
+            from acr_daily import stagelist
+            raise stagelist.ListError('build', 'retoc failed')
+        parts = {x: self.write(paks, 'X_21_P.%s.part' % x, b) for x, b in (('utoc', good), ('ucas', b'u'))}
+        self.assertFalse(cm.repack_container(self.game, parts, 'X_20_P', 'X_21_P', tools, fails))
+        self.assertFalse(cm.repack_container(self.game, parts, 'X_20_P', 'X_21_P', None, retoc))
+        self.assertEqual(self.read(parts['utoc']), good)
+
+    def write(self, d, n, b):
+        p = os.path.join(d, n)
+        with open(p, 'wb') as f:
+            f.write(b)
+        return p
+
+    @staticmethod
+    def read(p):
+        with open(p, 'rb') as f:
+            return f.read()
+
     def test_a_7zip_archive_and_a_container_under_a_name_of_its_own(self):
         """Seby31's Créquy comes as a 7-Zip archive (Windows' own tar reads it); Neyte's Bernieulles - Rollez's
         CoteOpaleMenu_20_P goes in as CoteOpaleMenu_21_P (Frencq - Widehem brings one of that name), its index then

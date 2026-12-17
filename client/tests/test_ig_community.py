@@ -96,7 +96,7 @@ class InGameCommunity(Harness):
     def test_page_offers_install_all_and_showonly_while_game_runs(self):
         self.load_catalog()
         btns = _buttons(ig_community.page(self.ig))
-        self.assertEqual(btns['community.go:acrdaily-london']['s'], 'INSTALL  ›')
+        self.assertEqual(btns['community.go:acrdaily-london']['s'], 'GET IT IN THE APP  ›')
 
         from test_stageswitch import game_with_both
         game, _paks = game_with_both()
@@ -112,7 +112,7 @@ class InGameCommunity(Harness):
         self.root.update()
         btns = _buttons(ig_community.page(self.ig))
         self.assertIn('community.all', btns)
-        self.assertIn('INSTALL ALL', btns['community.all']['s'])
+        self.assertEqual(btns['community.all']['s'], 'GET THEM IN THE APP  (1)  ›')
         self.assertEqual(btns['community.showonly:acrdaily']['s'], 'SHOW ONLY LONDON')
         self.assertEqual(btns['community.showonly:wrcg']['s'], 'SHOW ONLY WRC GENERATIONS')
 
@@ -122,7 +122,7 @@ class InGameCommunity(Harness):
                 mock.patch.object(communityui.community, 'download', return_value='/cache/London.zip'), \
                 mock.patch.object(communityui.community, 'install') as inst, \
                 mock.patch.object(self.a, '_community_poll_game'):
-            self.ig.click('community.go:acrdaily-london')
+            self.a.community_install(self.a._items('tracks')[0], dict(MAN))     # (DRIVE's, or the app's while the game runs)
         inst.assert_not_called()
         self.assertIn('acrdaily-london', self.a._community_pending)
         self.assertIsNotNone(self.ig.dialog)
@@ -137,7 +137,20 @@ class InGameCommunity(Harness):
 
         self.ig.click('community.cancel:acrdaily-london')
         self.assertNotIn('acrdaily-london', self.a._community_pending)
-        self.assertEqual(_buttons(ig_community.page(self.ig))['community.go:acrdaily-london']['s'], 'INSTALL  ›')
+        self.assertEqual(_buttons(ig_community.page(self.ig))['community.go:acrdaily-london']['s'], 'GET IT IN THE APP  ›')
+
+    def test_downloads_are_in_the_app(self):
+        """The user, 16 Dec 2026: downloading only in the app: the card, all of them and the cars open its download manager."""
+        self.load_catalog()
+        L = self.a.launcher = mock.Mock(on=False)
+        self.a.to_front = mock.Mock()
+        with mock.patch.object(self.a, 'community_install') as inst:
+            self.ig.click('community.go:acrdaily-london')
+            self.ig.click('community.all')
+        inst.assert_not_called()
+        L.show.assert_called()
+        self.assertEqual(L.open_downloads.call_args_list, [mock.call('tracks')] * 2)
+        self.assertEqual(self.a.to_front.call_count, 2)
 
     def test_remove_show_showonly_and_all_confirm_close_and_relaunch(self):
         cat = {'categories': [{'id': 'tracks', 'name': 'Tracks',
@@ -190,19 +203,6 @@ class InGameCommunity(Harness):
             show_grp.assert_called_once_with('acrdaily')
             self.assertEqual(launch_game.call_count, 3)
 
-            # 4) ALL TRACKS -> CLOSE GAME & INSTALL -> community_install_all(confirmed=True, relaunch=True)
-            self.game_running = True
-            self.status_map = {'acrdaily-london': 'install', 'sando-chile-biobio': 'installed'}
-            self.ig.click('community.all')
-            self.assertEqual(self.ig.dialog['go'][0], 'CLOSE GAME & INSTALL')
-            with mock.patch.object(self.a, 'community_install_all') as inst_all:
-                self.ig.click('go')
-                self.game_running = False
-                while after_jobs:
-                    after_jobs.pop(0)()
-            inst_all.assert_called_once_with(confirmed=True, relaunch=True)
-            self.assertEqual(launch_game.call_count, 3)
-
     def test_community_missing_switches_ingame_tab_and_starts_install(self):
         self.load_catalog()
         self.ig.tab = 'daily'
@@ -216,6 +216,23 @@ class InGameCommunity(Harness):
         start.assert_called_once()
         self.assertEqual(start.call_args.args[0]['id'], 'acrdaily-london')
 
+    def test_what_drive_needs_is_in_the_apps_line_too(self):
+        from acr_daily.downloads import Downloads
+        self.load_catalog()
+        a, key = self.a, ('item', 'acrdaily-london')
+        d = a.downloads = Downloads(a)
+        d.queue.append(('comm', 'de'))
+
+        def start(it):
+            a._community_busy = {it['id']: 'Step 1 of 2'}
+        with mock.patch.object(communityui.community, 'requires_ok', return_value=False), \
+                mock.patch.object(communityui.messagebox, 'askyesno', return_value=True), mock.patch.object(d, 'go'), \
+                mock.patch.object(a, '_community_start', side_effect=start):
+            a.community_missing({'requires': 'acrdaily-london'}, 'TT1')
+        self.assertEqual(d.waiting, [key], 'at once, not after the line')
+        self.assertEqual(d.status(key)['state'], 'busy')
+        a._community_busy = {}
+        self.assertFalse(d.ended(key), 'told in the game, where the player is')
 
     def test_liveries_a_car_picked_from_its_list_filters_and_a_page_at_a_time(self):
         """LIVERIES in the game: the car picked from its list narrows them, LV_PAGE tiles at a time (issue #110)."""

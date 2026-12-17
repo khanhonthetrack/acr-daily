@@ -2,7 +2,7 @@
 // (src/leaguepages.js shell()), the guide (src/guidepage.js) and a daily's statistics (src/statspage.js).
 //
 // The logo, then the parts of the game as the app names them (client tabsui.py NAV): DAILIES, TIME TRIAL, COMPETITIONS
-// and COMMUNITY, the last two drop-downs: COMPETITIONS holds Rallies, 1V1 and Cups (the app's COMPETITIONS tab),
+// and COMMUNITY, the last two drop-downs: COMPETITIONS holds Rallies, World Rally Series, Cups, Ranked, Custom events, 1V1 and Licences,
 // COMMUNITY holds Ranking, Teams, Liveries, ACR Remixer, Discord and Donate. Each is grey; the part this page is in is underlined in its
 // colour (the game's modes' colours, as in the app), each item of a drop-down has its colour as a bar. On the right:
 // how to play (in words while signed out, a ? signed in), the inbox and the credits (signed in), the language and
@@ -27,7 +27,7 @@ const BURGER = '<svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><path d=
 // the parts' colours: the game's modes (client tabsui.py TABS, NAV_COLOUR); COMMUNITY's green; Ranking red, Teams turquoise
 const C = { daily: '#F4F4F5', tt: '#BF5AF2', leagues: '#5BA8FF', '1v1': '#FF9F43', cups: '#FFD60A', comm: '#30D158',
   liveries: '#30D158', ranking: '#FF453A', teams: '#40E0D0', discord: '#8C9EFF',
-  donate: '#FFDD00', remixer: '#E30613' };
+  donate: '#FFDD00', remixer: '#E30613', licences: '#FF4655' };
 
 /** The header's HTML (with HEADER_FIT and its script after it). opts.me: fetch /api/me here (the page doesn't). */
 export function siteHeader(env = {}, opts = {}) {
@@ -42,14 +42,20 @@ export function siteHeader(env = {}, opts = {}) {
 <a class="l" href="/" data-k="daily" style="--m:${C.daily}">${t('Dailies')}</a>
 <a class="l" href="/tt" data-k="tt" style="--m:${C.tt}">${t('Time trial')}</a>
 ${group('comp', t('Competitions'), C.leagues, [
+    // (the order is the user's, 15 Dec 2026)
     item('leagues', '/rallies', t('Rallies'), t('Rallies anyone made, and championships'), C.leagues),
-    item('1v1', '/1v1', '1V1', t('Challenge a driver, stake credits'), C['1v1']),
+    // WORLD RALLY SERIES: the season championship of the World Rally Cars (the user, 15 Dec 2026; src/wrspage.js)
+    item('wrs', '/wrs', "World Rally Series '27", t('The season championship: one event a weekend'), '#FF5B1F'),
     item('cups', '/cups', t('Cups'), t('Knockouts of 1V1s'), C.cups),
     // RANKED: a page of its own, as the game's (the user, 24 Nov 2026: "a page called RANKED (instead of listing
     // ranked results)"; src/rankedpage.js)
     item('ranked', '/ranked', t('Ranked'), t('Official rallies every hour: the next sessions'), C.ranking),
     // CUSTOM: the players' own sessions, made here, driven as ranked (the user, 4 Dec 2026; src/customevents.js)
-    item('custom', '/custom', t('Custom events'), t('Your own multi-stage event: stages, timing, crews'), C.ranking)])}
+    item('custom', '/custom', t('Custom events'), t('Your own multi-stage event: stages, timing, crews'), C.ranking),
+    item('1v1', '/1v1', '1V1', t('Challenge a driver, stake credits'), C['1v1']),
+    // LICENCES: under Competitions for now (the user, 14 Dec 2026: "the licences should be linked to the main page, maybe
+    // competitions for now"; src/licencespage.js)
+    item('licences', '/licences', t('Licences'), t('Rookie to World: short tests, a medal on each'), C.licences)])}
 ${group('comm', t('Community'), C.comm, [
     item('ranking', '/ranking', t('Ranking'), t('Driver rating and world rank'), C.ranking),
     item('teams', '/teams', t('Teams'), t('Teams and their drivers'), C.teams),
@@ -111,7 +117,7 @@ var headerMe=(function(){var h=document.querySelector('header.site'),LP=h&&h.que
     // the part this page is in, from its address (a page can say otherwise: navOn)
     var p=location.pathname;
     navOn(p==='/'||/^\\/stage\\//.test(p)?'daily':/^\\/tt$/.test(p)?'tt':/^\\/(leagues|rallies|l\\/|e\\/|join\\/)/.test(p)?'leagues':
-      /^\\/1v1/.test(p)?'1v1':/^\\/cups?(\\/|$)/.test(p)?'cups':/^\\/ranked/.test(p)?'ranked':/^\\/liveries/.test(p)?'liveries':/^\\/(ranking|d\\/)/.test(p)?'ranking':
+      /^\\/1v1/.test(p)?'1v1':/^\\/cups?(\\/|$)/.test(p)?'cups':/^\\/wrs/.test(p)?'wrs':/^\\/ranked/.test(p)?'ranked':/^\\/licences/.test(p)?'licences':/^\\/liveries/.test(p)?'liveries':/^\\/(ranking|d\\/)/.test(p)?'ranking':
       /^\\/(teams|t\\/)/.test(p)?'teams':/^\\/inbox/.test(p)?'inbox':/^\\/remixer/.test(p)?'remixer':/^\\/donate/.test(p)?'donate':/^\\/guide/.test(p)?'guide':'')}
   // me: /api/me's answer (signed out: null or {signedIn: false})
   return function(me){var a=document.getElementById('acct');if(!h||!a)return;var inn=!!(me&&me.signedIn);
@@ -126,6 +132,7 @@ var headerMe=(function(){var h=document.querySelector('header.site'),LP=h&&h.que
     var d=el('div','dd right'),who=el('a','who');who.href='/d/'+encodeURIComponent(me.steamId);who.appendChild(pic(me,'big'));
     var w=el('span');w.appendChild(el('b',null,me.name||''));w.appendChild(el('small',null,${tq('Your driver page')}));who.appendChild(w);d.appendChild(who);
     if(me.credits){var cs=el('a');cs.href='/credits';cs.appendChild(el('b',null,${tq('Credits and shop')}));d.appendChild(cs)}
+    var ca=el('a');ca.href='/d/'+encodeURIComponent(me.steamId)+'#calendar';ca.appendChild(el('b',null,${tq('Your calendar')}));d.appendChild(ca);   // (src/calendar.js)
     if(LP){var lr=el('div','lrow');lr.appendChild(el('b',null,${tq('Language')}));lr.appendChild(LP);d.appendChild(lr)}
     var f=el('form');f.method='post';f.action='/logout?next='+encodeURIComponent(location.pathname);var o=el('button','out',${tq('sign out')});o.type='submit';
     f.appendChild(o);d.appendChild(f);g.appendChild(b);g.appendChild(d);a.appendChild(g);

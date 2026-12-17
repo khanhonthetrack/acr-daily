@@ -13,6 +13,7 @@ one the game was set up with, is out of sight while another is followed (mod mai
 Nothing counts while watching: a run started meanwhile is practice (app._daily_started, ttui). Leaving the stage (the
 game's pause menu, MAIN MENU) ends it.
 """
+import math
 import time
 
 from . import eventroom
@@ -20,10 +21,15 @@ from .i18n import _
 
 # the cameras (mod main.lua): auto = the director cutting between them, as a rally's TV broadcast (the user, 21 Nov
 # 2026: "As default, the camera should be like TV (sometimes TV sometimes cockpit etc.)")
-CAMS = ('auto', 'tv', 'incar', 'seat', 'cockpit', 'onboard', 'bonnet', 'wheel', 'chase', 'far', 'heli', 'side')
+CAMS = ('auto', 'tv', 'incar', 'seat', 'cockpit', 'onboard', 'bonnet', 'wheel', 'chase', 'far', 'heli', 'side',
+        'free')
 CAM_NAMES = {'auto': _('AUTO'), 'tv': _('TV'), 'incar': _('IN-CAR'), 'seat': _('PASSENGER SEAT'), 'cockpit': _('COCKPIT'), 'onboard': _('ONBOARD'), 'bonnet': _('BONNET'), 'wheel': _('WHEEL'),
              'chase': _('CHASE'), 'far': _('FAR'), 'heli': _('HELICOPTER'), 'side': _('SIDE'), 'high': _('HIGH'),
-             'front': _('FRONT')}
+             'front': _('FRONT'), 'free': _('FREE CAM')}
+# FREE CAM (mod freecam.lua; the user, 16 Dec 2026: "fly around like drone and watch people driving, seeing usernames"):
+# flown with the mouse and W A S D, on nobody; F goes to it and back, LEFT / RIGHT fly over to the next driver. The
+# driver nearest to it counts as the one followed (their engine, the commentators): this much nearer (m) to take over.
+FREE_STICK_M = 30.0
 GRAPHICS = ('full', 'clean', 'off')        # all of the broadcast / the driver bar and dash only / nothing
 GRAPHICS_NAMES = {'full': _('FULL'), 'clean': _('CLEAN'), 'off': _('OFF')}
 FALLBACK_S = 3.0                  # the followed driver gone from the relay this long: the next one
@@ -85,6 +91,10 @@ class Watch:
         self.shot = None                      # the camera on now, as the mod says (main.lua: tv, onboard...)
         self.shot_at = 0.0                    # (when it changed: its name shown a moment)
         self.replay = None                    # a REPLAY watched: its car the only one (replayplay.ReplayDriver)
+        self.cam_at = None                    # where the game's camera is (x, y, z in m, as a driver's pose: ghostui)
+        self.free_from = 0                    # (FREE CAM: the camera it was on before, F's way back)
+        self.hops = 0                         # (FREE CAM: how many times over to another driver: the mod moves on a new one)
+        self._hop_until = 0.0
 
     # ---- on / off
     def start(self, kind, slot, event=None, prefer=None):
@@ -103,6 +113,7 @@ class Watch:
         self.tv = False                       # (TV's: ig_tv.py, set by ig_watch.start)
         self.start_parked = False             # (TV: every car waiting at its start: the studio meanwhile, followed())
         self._parked_since = None
+        self.cam_at, self.free_from, self._hop_until = None, 0, 0.0
         if self.copilot():                    # (COPILOT's co-driver: in the car, beside the driver, as the real one)
             self.cam = CAMS.index('seat')     # (the passenger seat: next to the driver, not between the headrests)
             self.graphics = 'off'
@@ -220,6 +231,14 @@ class Watch:
         now = time.monotonic() if now is None else now
         if self.kind == 'daily':
             return self._daily_ok(d, now)
+        key = self.held().get('session')
+        if key and getattr(d, 'sid', None):
+            # (the same road twice in a session, the World Rally Series' SS1 and SS3: who is on the other one is not
+            # this stage's, though they have a time on it)
+            from . import ig_rtv
+            no = ig_rtv.stage_of((getattr(self.app, 'lr_data', None) or {}).get(key), d.sid)
+            if no is not None and no != self.slot:
+                return False
         if getattr(d, 'standing', False):
             return True
         who = self.event_ids(now)
@@ -356,7 +375,7 @@ class Watch:
         j = self.judge()
         if pose is None or ms is None or j is None or not getattr(j, 'route', None) or not j.route.length:
             return None
-        idx, _dist = j.route.nearest(pose[0], pose[2])
+        idx = self._route_idx(d, j.route, pose, ms)
         progress = j.route.cum[idx] / j.route.length
         # (their time held at the finish: past it their samples' clock runs on, the car rolling to a stop; the user,
         # 26 Nov 2026: "the times are still running even if the car already finished". Their app says where it
@@ -381,6 +400,21 @@ class Watch:
             else:
                 self._ask_board(d)
         return {'progress': progress, 'ms': ms, 'gap': gap, 'km': j.route.cum[idx] / 1000.0}
+
+    @staticmethod
+    def _route_idx(d, route, pose, ms):
+        """Where on the route a car is drawn: searched around where it was last time (route.nearest's hint), the
+        whole route only when that isn't near, or the car's clock went back or far ahead (a replay, a new run). Each
+        car is placed many times a frame (followed, the rows, the director, the commentators): the whole route every
+        time took a CPU core on a long stage with a few cars on it (TV stuttering, py-spy, 15 Dec 2026)."""
+        last = d.__dict__.get('_route_at')
+        hint = None
+        if last is not None and last[0] is route and last[2] is not None and ms is not None \
+                and -1000 <= ms - last[2] <= 10000:
+            hint = last[1]
+        idx, _dist = route.nearest(pose[0], pose[2], hint)
+        d.__dict__['_route_at'] = (route, idx, ms)
+        return idx
 
     def _ask_board(self, d, now=None):
         """A daily's car just finished and its run not on the board yet: the board asked again now and then (every
@@ -421,6 +455,8 @@ class Watch:
         # the stage is still left at once, below)
         from . import commentator
         hold = commentator.talking(now)
+        if self.free():
+            return self._nearest_to_cam(ds, now)
         if self._parked_at_start(ds, now, hold):
             return None                              # (TV: the studio and the flyover while they wait; start_parked)
         if self.auto_driver and ds and now - self._auto_at >= AUTO_DRIVER_S and not hold:
@@ -464,6 +500,31 @@ class Watch:
             self.target, self._lost_at = ds[0].id, None
             return ds[0]
         return None
+
+    def free(self):
+        """FREE CAM on (not on a COPILOT co-driver's seat, nor during TV's own replay of a moment)."""
+        return CAMS[self.cam] == 'free' and not self.copilot() and not getattr(getattr(self, 'replay', None), 'tv_clip', False)
+
+    def _nearest_to_cam(self, ds, now):
+        """FREE CAM's driver: the one nearest to the camera (the one it just flew over to, for a moment); None with
+        nobody on the stage."""
+        if not ds:
+            return None
+        cur = next((d for d in ds if d.id == self.target), None)
+        if cur is not None and (now < self._hop_until or self.cam_at is None):
+            return cur
+        at = {}
+        for d in ds:
+            p = d.pose(now) if self.cam_at is not None else None
+            if p is not None:
+                at[d.id] = math.dist(self.cam_at, p[:3])
+        if not at:
+            self.target = (cur or ds[0]).id
+            return cur or ds[0]
+        best = min(at, key=at.get)
+        if cur is None or cur.id not in at or at[best] < at[cur.id] - FREE_STICK_M:
+            self.target, self._lost_at = best, None
+        return next(d for d in ds if d.id == self.target)
 
     def _parked_at_start(self, ds, now, hold):
         """TV: every car on the stage standing still at its start line (not timed yet, not moving) for PARKED_S: not
@@ -516,7 +577,21 @@ class Watch:
         self._lost_at = None
 
     def camera(self, d):
+        was = self.cam
         self.cam = (self.cam + d) % len(CAMS)
+        if CAMS[self.cam] == 'free':
+            self.free_from = was
+
+    def toggle_free(self):
+        """F: to the FREE CAM, and back to the camera before it."""
+        if CAMS[self.cam] == 'free':
+            self.cam = self.free_from if CAMS[self.free_from % len(CAMS)] != 'free' else 0
+        else:
+            self.free_from, self.cam = self.cam, CAMS.index('free')
+
+    def cam_word(self):
+        """The camera as the mod is told it ('free:<n>' moves it over to the driver named, when n is a new one)."""
+        return 'free:%d' % self.hops if self.free() else self.cam_name()
 
     def cam_name(self):
         return CAMS[self.cam]
@@ -564,6 +639,9 @@ class Watch:
         if rp is not None and self.menu is None and k in ('left', 'right'):
             rp.jump(-1 if k == 'left' else 1)        # (a REPLAY: 10 s back / on; its menu plays / pauses, its speed)
             return True
+        if k == 'free':
+            self.toggle_free()
+            return True
         if k == 'select':
             self.menu = None if self.menu is not None else 0
             return True
@@ -571,6 +649,9 @@ class Watch:
             if k in ('left', 'right'):
                 self.auto_driver = False             # (picked by hand: the director leaves the driver be)
                 self.step(-1 if k == 'left' else 1)
+                if self.free() and self.drivers():
+                    self.hops += 1                   # (FREE CAM: over to them; theirs till the camera has got there)
+                    self._hop_until = time.monotonic() + 2.0
             elif k in ('up', 'down'):
                 self.camera(-1 if k == 'up' else 1)
             else:

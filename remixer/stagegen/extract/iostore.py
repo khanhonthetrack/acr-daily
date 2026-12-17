@@ -15,8 +15,11 @@ import ctypes
 import glob
 import os
 import struct
+import threading
+import time
 import zlib
 from dataclasses import dataclass
+from contextlib import contextmanager
 from functools import lru_cache
 
 MAGIC = b"-==--==--==--==-"
@@ -33,6 +36,9 @@ OODLE_CANDIDATES = [
     os.path.join(_BUNDLE, "oo2core_shim.dll") if _BUNDLE else "",
     os.path.join(_HERE, "..", "..", "oodle_shim", "target", "release", "oo2core_shim.dll"),
 ]
+
+
+_READING = threading.Lock()
 
 
 @lru_cache(maxsize=1)
@@ -182,12 +188,28 @@ class Container:
             if sib != NONE:
                 stack.append((sib, path))
 
+    keep_open = False  # (the base game's, GameFS of base_game_fs: opened once, not for every read)
+    _file = None
+
+    @contextmanager
+    def _opened(self):
+        """The .ucas to read from, for one reader at a time when it is kept open. Opening and closing the game's large
+        containers for every one of a build's 2,000 reads cost 9 s (15 Dec 2026)."""
+        if not self.keep_open:
+            with open(self.ucas, "rb") as f:
+                yield f
+            return
+        with _READING:
+            if self._file is None:
+                self._file = open(self.ucas, "rb")
+            yield self._file
+
     def read_entry(self, idx: int) -> bytes:
         off, length = self.offlen[idx]
         bs = self.block_size
         first, last = off // bs, (off + length - 1) // bs
         parts = []
-        with open(self.ucas, "rb") as f:
+        with self._opened() as f:
             for bi in range(first, last + 1):
                 b = self.blocks[bi]
                 f.seek(b.offset)
@@ -248,15 +270,40 @@ def mod_containers(paks_dir: str) -> list[str]:
     )
 
 
+@lru_cache(maxsize=512)
+def _container(utoc: str, _mtime: float, _size: int) -> Container:
+    """A container's index, read once as long as its file stays the same (a build opens the game twice: without its
+    mods, then with them)."""
+    return Container(utoc)
+
+
+def _mods_now(paks_dir: str) -> list[Container]:
+    """The mods' containers. The stage list among them is rewritten whenever a stage is installed, also while another is
+    still being built: a file gone or half written is looked for again for a few seconds, then left out."""
+    for k in range(20):
+        out, again = [], False
+        for p in mod_containers(paks_dir):
+            try:
+                out.append(_container(p, os.path.getmtime(p), os.path.getsize(p)))
+            except (OSError, ValueError, struct.error, IndexError):
+                if os.path.exists(p) and k == 19:
+                    raise
+                again = True
+        if not again:
+            return out
+        time.sleep(0.25)
+    return out
+
+
 class GameFS:
     """All containers of an install, base game first, mods last (mods override), the mods in
     the game's load order (pak_order, then name)."""
 
     def __init__(self, paks_dir: str, include_mods: bool = False):
         paths = sorted(glob.glob(os.path.join(paks_dir, "*.utoc")))
+        self.containers = [_container(p, os.path.getmtime(p), os.path.getsize(p)) for p in paths]
         if include_mods:
-            paths += mod_containers(paks_dir)
-        self.containers = [Container(p) for p in paths]
+            self.containers += _mods_now(paks_dir)
         self.index: dict[str, tuple[Container, int]] = {}
         self.by_chunk: dict[bytes, tuple[Container, int]] = {}
         for c in self.containers:
@@ -276,7 +323,10 @@ class GameFS:
 
 @lru_cache(maxsize=4)
 def _base_game_fs(paks_dir: str) -> GameFS:
-    return GameFS(paks_dir, include_mods=False)
+    fs = GameFS(paks_dir, include_mods=False)
+    for c in fs.containers:
+        c.keep_open = True
+    return fs
 
 
 def base_game_fs(paks_dir: str) -> GameFS:

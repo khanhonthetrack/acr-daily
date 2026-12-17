@@ -2,9 +2,20 @@
 // public API, src/publicapi.js, for those who do). Each is a small page of its own that reads /api/v1 (so the edge keeps
 // its answers) and draws one thing:
 //
-//   /embed/event/<id>[?code=]            an event's results (each class and division to pick, if it has them)
-//   /embed/event/<id>/live[?code=]       its live timing: the map of the stage and who is on it, every few seconds
-//   /embed/championship/<id>[?season=]   a championship's standings (drivers, each class and division, teams)
+//   /embed/event/<id>[?code=|view=]      an event's results (each class and division to pick, if it has them)
+//   /embed/event/<id>/live[?code=|view=] its live timing: the map of the stage and who is on it, every few seconds
+//   /embed/championship/<id>[?season=&view=]  a championship's standings (drivers, each class and division, teams)
+//   /embed/championships                 every championship: members, events, how many open
+//   /embed/ranking[?country=&limit=]     the world ranking (one country's; its top limit, 1-100, 25 by default)
+//   /embed/daily[?date=&slot=]           a day's daily (today's; both to pick unless slot= fixes one)
+//   /embed/timetrial[?week=&slot=]       a week's time trial stage (this week's; both to pick unless slot=)
+//   /embed/cup/<id>                      a cup: its winner, each round's matches and who went through
+//   /embed/driver/<steamId>              a driver's card: rating, world rank, team, a link to their page
+//   /embed/custom                        the custom events to come and under way, and the last week's with winners
+//   /embed/custom/<id>[?code=]           one: when, where, which car, who signed up; its results once it runs
+//
+// code: a private rally's (its password). view: a hidden championship's view key (src/leagues.js viewKey, #107): reads
+// it, lets nobody join it.
 //
 // Options on all of them: theme=dark|light, accent=RRGGBB, title=0 (no heading: the organizer's page has its own).
 // Unlike every other page they may be framed by any site (frame-ancestors *): they only read, sign no one in and hold
@@ -13,6 +24,7 @@
 // language (WORDS below: ?lang=xx fixes one, else the cookie and the browser's, as the site's pages).
 
 import { DATA, N_, forms, lang, langTag, t } from './i18n.js';
+import { WEATHER } from './conditions.js';
 
 export const EMBED_HEADERS = { 'Content-Type': 'text/html; charset=utf-8', 'X-Content-Type-Options': 'nosniff',
   'Content-Security-Policy': "frame-ancestors *; base-uri 'none'; object-src 'none'; form-action 'none'; connect-src 'self'",
@@ -23,18 +35,31 @@ const WORDS = [N_('Loading…'), N_('Overall'), N_('Pos'), N_('Driver'), N_('Car
   N_('Team'), N_('Points'), N_('Wins'), N_('Stage'), N_('Time'), N_('Progress'), N_('finished'), N_('retired'), N_('No results yet.'),
   N_('No season yet.'), N_('Not available'), N_('open'), N_('closed'), N_('upcoming'), N_('LIVE'), N_('open until {0}'),
   N_('Stage map'), N_('Results from {0}'), N_('Standings from {0}'), N_('Live timing from {0}'), N_('Nobody on a stage right now.'),
-  N_('Times are hidden until the event closes.'), N_('The map is hidden until the event closes.'), N_("This private rally's results need its code.")];
+  N_('Times are hidden until the event closes.'), N_('The map is hidden until the event closes.'), N_("This private rally's results need its code."),
+  N_('World ranking'), N_('Rating'), N_('Races'), N_('Peak'), N_('World rank'), N_('Runs'), N_('Time trial'), N_('Dailies'), N_('Winner'),
+  N_('Seed'), N_('Championships'), N_('Events'), N_('Official'), N_('Custom events'), N_('Coming up'), N_('Upcoming'),
+  N_('registration open'), N_('under way'), N_('over'), N_('Starts {0}'), N_('Round {0}'), N_('Weather'), N_('Stages'),
+  N_('Ranking from {0}'), N_('Members'), N_('Last 7 days'), N_('Called off'), N_('Signed up'), N_('Nothing here right now.'),
+  N_("This private event needs its code."), N_('Profile on {0}'), N_('Crews'), N_('Bye')];
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
 
-/** An embed's page. kind: 'event' | 'live' | 'championship'; id; q: its URLSearchParams; site: the site's address. */
+/** An embed's page. kind: 'event' | 'live' | 'championship' | 'championships' | 'ranking' | 'daily' | 'timetrial' | 'cup' |
+ *  'driver' | 'custom' | 'customone'; id (or ''); q: its URLSearchParams; site: the site's address. */
 export function embedPage(kind, id, q, site) {
   // (and the rallies' names, as the site says them: src/i18n.js DATA; a plural: its forms and the language's rule)
   const words = Object.fromEntries([...WORDS, ...DATA].map((w) => [w, t(w)]));
   const stagesForms = forms('{0} stage', '{0} stages');
+  // (the weather as the API names it, LightCloud..., in the reader's words)
+  const wxWords = Object.fromEntries(Object.entries(WEATHER).map(([k, w]) => [k, t(w.label)]));
   const theme = q.get('theme') === 'light' ? 'light' : 'dark';
   const accent = /^[0-9a-fA-F]{6}$/.test(q.get('accent') || '') ? '#' + q.get('accent') : '#FF4655';
-  const cfg = { kind, id: String(id), code: q.get('code') || '', season: q.get('season') || '', title: q.get('title') !== '0', site };
+  const day = (k) => (/^\d{4}-\d{2}-\d{2}$/.test(q.get(k) || '') ? q.get(k) : '');
+  const limit = Math.round(+q.get('limit'));
+  const cfg = { kind, id: String(id || ''), code: q.get('code') || '', view: q.get('view') || '', season: q.get('season') || '',
+    title: q.get('title') !== '0', site, country: /^[a-zA-Z]{2}$/.test(q.get('country') || '') ? q.get('country').toLowerCase() : '',
+    limit: limit >= 1 && limit <= 100 ? limit : 0, date: day('date'), week: day('week'),
+    slot: ['1', '2'].includes(q.get('slot')) ? +q.get('slot') : 0 };
   return `<!doctype html><html lang="${esc(langTag())}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ACR Daily</title><meta name="robots" content="noindex">
 <style>
@@ -53,6 +78,13 @@ td.n,th.n{text-align:right}td.pos{color:var(--acct);font-weight:700;width:1%}.dr
 .tag{color:var(--fg2);font-weight:700;margin-right:4px}.muted{color:var(--fg3)}.dnf{color:var(--bad)}.p1 td{background:color-mix(in srgb,var(--acc) 9%,transparent)}
 .foot{margin-top:8px;font-size:11px;color:var(--fg3)}.foot a{color:var(--fg2)}
 .empty{padding:18px;text-align:center;color:var(--fg2)}
+.card{display:flex;gap:14px;align-items:center;border:1px solid var(--line);border-radius:8px;background:var(--panel);padding:12px 14px}
+.big{font-size:26px;font-weight:800;color:var(--acct);line-height:1}.kv{display:flex;gap:18px;flex-wrap:wrap;margin-top:6px}.kv b{display:block;font-size:15px}
+.kv span{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--fg3)}.logo{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none}
+h2{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--fg3);margin:14px 0 6px;font-weight:600}
+.pill{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:4px;padding:1px 5px;
+  background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--fg);margin-left:6px}.won{font-weight:700}.lost{color:var(--fg3)}
+td a,.drv a{color:inherit;text-decoration:none}td a:hover{text-decoration:underline}
 .map{border:1px solid var(--line);border-radius:8px;background:var(--panel);margin:0 0 8px}.map svg{display:block;width:100%;height:auto}
 .route{fill:none;stroke:var(--fg3);stroke-width:3;stroke-linejoin:round;stroke-linecap:round}.car{stroke:var(--bg);stroke-width:2}
 .lbl{font:600 11px system-ui,sans-serif;fill:var(--fg);paint-order:stroke;stroke:var(--panel);stroke-width:3px}
@@ -61,7 +93,7 @@ td.n,th.n{text-align:right}td.pos{color:var(--acct);font-weight:700;width:1%}.dr
 </style></head><body><div class="wrap" id="root"><div class="empty">${esc(words['Loading…'])}</div></div>
 <script>
 (function(){
-var C=${JSON.stringify(cfg).replace(/</g, '\\u003c')},W=${JSON.stringify(words).replace(/</g, '\\u003c')},LANG=${JSON.stringify(langTag())},CODE=${JSON.stringify(lang())},STAGES=${JSON.stringify(stagesForms).replace(/</g, '\\u003c')};
+var C=${JSON.stringify(cfg).replace(/</g, '\\u003c')},W=${JSON.stringify(words).replace(/</g, '\\u003c')},LANG=${JSON.stringify(langTag())},CODE=${JSON.stringify(lang())},STAGES=${JSON.stringify(stagesForms).replace(/</g, '\\u003c')},WX=${JSON.stringify(wxWords).replace(/</g, '\\u003c')};
 // a plural's form for n, by the language's rule (src/i18n.js pluralIndex)
 function P(f,n){var i=CODE==='ja'||CODE==='zh'||CODE==='hu'?0:CODE==='pl'?(n===1?0:[2,3,4].indexOf(n%10)>=0&&[12,13,14].indexOf(n%100)<0?1:2)
   :CODE==='fr'||CODE==='pt'?(n<=1?0:1):(n===1?0:1);return f[Math.min(i,f.length-1)].split('{0}').join(n)}
@@ -73,13 +105,13 @@ function add(p){for(var i=1;i<arguments.length;i++)if(arguments[i]!=null)p.appen
 function ms(v){if(v==null)return '';var t=Math.round(v),m=Math.floor(t/60000),s=((t%60000)/1000).toFixed(3);var h=Math.floor(m/60);
   return h?h+':'+String(m%60).padStart(2,'0')+':'+s.padStart(6,'0'):m+':'+s.padStart(6,'0')}
 function api(p){return fetch('/api/v1'+p).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||('error '+r.status));return j})})}
-function q(){var a=[];if(C.code)a.push('code='+encodeURIComponent(C.code));if(C.season)a.push('season='+encodeURIComponent(C.season));return a.length?'?'+a.join('&'):''}
+function q(){var a=[];if(C.code)a.push('code='+encodeURIComponent(C.code));if(C.view)a.push('view='+encodeURIComponent(C.view));if(C.season)a.push('season='+encodeURIComponent(C.season));return a.length?'?'+a.join('&'):''}
 function link(href,text){var a=el('a',null,text);a.href=href;a.target='_blank';a.rel='noopener';return a}
 // "Results from ACR Daily": the words around the link, in the reader's language
 function foot(url,txt){var f=el('div','foot'),w=T(txt||'Results from {0}'),k=w.indexOf('{0}');
   add(f,document.createTextNode(k<0?w+' ':w.slice(0,k)),link(url,'ACR Daily'),k<0?null:document.createTextNode(w.slice(k+3)));return f}
 function head(t,s){if(!C.title)return;add(root,el('h1',null,t));if(s)add(root,el('p','sub',s))}
-function drv(td,r){var tg=r.team&&(r.team.tag||r.team.name);if(tg)add(td,el('span','tag','['+tg+']'));add(td,el('span','drv',r.name));
+function drv(td,r){var tg=r.team&&(r.team.tag||r.team.name);if(tg)add(td,el('span','tag','['+tg+']'));add(td,r.steamId&&/^\d{17}$/.test(r.steamId)?add(el('span','drv'),link(C.site+'/d/'+r.steamId,r.name)):el('span','drv',r.name));
   if(r.country)add(td,el('span','cc',String(r.country).toUpperCase()));return td}
 function fail(e){root.innerHTML='';add(root,el('div','empty',e.message||T('Not available')))}
 var timer=null;function again(f,s){clearTimeout(timer);timer=setTimeout(f,s*1000)}
@@ -156,9 +188,123 @@ function drawMap(st,cars){var NS='http://www.w3.org/2000/svg',W=640,H=300,pad=22
     var t=sv('text',{class:'lbl',x:q[0]+9,y:q[1]+4});t.textContent=d.name;svg.appendChild(t)});
   var box=el('div','map');box.appendChild(svg);return box}
 
-({event:results,championship:standings,live:live})[C.kind]();
+// ---- a table of rows: cols [[heading, class, (row)->text or node]]
+function table(cols,rows,hot){var t=el('table'),hr=el('tr'),tb=el('tbody');cols.forEach(function(c){add(hr,el('th',c[1]||null,c[0]?T(c[0]):''))});
+  rows.forEach(function(r){var tr=el('tr',hot&&hot(r)?'p1':null);cols.forEach(function(c){var v=c[2](r),td=el('td',c[1]||null);
+    if(v!=null&&typeof v==='object')add(td,v);else td.textContent=v==null?'':String(v);add(tr,td)});add(tb,tr)});
+  return add(t,add(el('thead'),hr),tb)}
+function box(rows,cols,hot){var tw=el('div','tw');if(!rows.length)add(tw,el('div','empty',T('No results yet.')));else add(tw,table(cols,rows,hot));return tw}
+// the weather (LightCloud) or time of day (afternoon, 09:00), in the reader's words
+function wx(v){return v?WX[v]||T(String(v).charAt(0).toUpperCase()+String(v).slice(1)):''}
+// a table's rows, its top limit= of them if asked
+function top(r){return C.limit?r.slice(0,C.limit):r}
+function when(v){return v?new Date(v).toLocaleString(LANG,{weekday:'short',day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):''}
+function phase(p){return {upcoming:T('Upcoming'),signup:T('registration open'),running:T('under way'),over:T('over'),cancelled:T('Called off'),
+  open:T('open'),closed:T('closed'),finished:T('over')}[p]||p||''}
+var POS=['Pos','pos',function(r){return r.rank==null?'–':r.rank}],WHO=['Driver',null,function(r){return drv(el('span'),r)}];
+
+// ---- the world ranking
+function ranking(){api('/ranking'+(C.country?'?country='+C.country:'')).then(function(d){root.innerHTML='';
+  head(T('World ranking')+(C.country?' · '+C.country.toUpperCase():''));
+  add(root,box((d.rows||[]).slice(0,C.limit||25),[POS,WHO,['Rating','n',function(r){return r.rating}],['Races','n wide muted',function(r){return r.races}],
+    ['Peak','n wide muted',function(r){return r.peak}]],function(r){return r.rank===1}),foot(C.site+'/ranking','Ranking from {0}'));
+  again(ranking,600)}).catch(fail)}
+
+// ---- a day's dailies, a week's time trial: the stage, then its results (both stages to pick unless slot= fixed one)
+function stageBoard(tt){var list=tt?'/timetrials'+(C.week?'?week='+C.week:''):'/dailies'+(C.date?'?date='+C.date:'');
+  api(list).then(function(d){var all=(tt?d.stages:d.dailies)||[],key=tt?d.week:d.date;
+    if(!all.length){root.innerHTML='';head(T(tt?'Time trial':'Dailies'));add(root,el('div','empty',T('Nothing here right now.')));return}
+    var cur=C.slot||(all[0]&&all[0].slot)||1;
+    function one(){var s=all.filter(function(x){return x.slot===cur})[0]||all[0];
+      api((tt?'/timetrials/':'/dailies/')+key+'/'+s.slot).then(function(b){root.innerHTML='';
+        head((tt?T('Time trial'):T('Dailies'))+' · SS'+s.slot+' · '+(s.stage||''),[T(s.rally),s.car||s.carClass,wx(s.weather),wx(s.time)].filter(Boolean).join(' · '));
+        if(!C.slot&&all.length>1){var bar=el('div','bar'),sel=el('select');all.forEach(function(x){var o=el('option',null,'SS'+x.slot+' · '+(x.stage||''));o.value=x.slot;o.selected=x.slot===s.slot;sel.appendChild(o)});
+          sel.onchange=function(){cur=+sel.value;one()};add(root,add(bar,sel))}
+        var cols=[POS,WHO,['Time','n',function(r){return r.status&&r.status!=='finished'?String(r.status).toUpperCase():ms(r.totalMs)}],
+          ['Gap','n muted',function(r){return r.rank>1&&r.gapMs!=null?'+'+ms(r.gapMs):''}]];
+        if(tt)cols.push(['Runs','n wide muted',function(r){return r.runs}]);
+        add(root,box(top(b.results||[]),cols,function(r){return r.rank===1}),foot(C.site+(tt?'/tt':'/')));
+        again(one,60)}).catch(fail)}
+    one()}).catch(fail)}
+
+// ---- a cup: its winner, then each round's matches
+function cup(){api('/cups/'+C.id).then(function(c){root.innerHTML='';
+  head(c.name,[T(c.rally),c.car||c.carClass,c.status==='open'||c.status==='signup'?T('Starts {0}',when(c.starts)):phase(c.status),(c.entrants||[]).length+' / '+c.size].filter(Boolean).join(' · '));
+  var byId={};(c.entrants||[]).forEach(function(e){byId[e.steamId]=e});
+  var champ=(c.entrants||[]).filter(function(e){return e.place===1})[0];
+  if(champ)add(root,add(el('div','card'),add(el('div'),el('div','sub',T('Winner')),drv(el('div'),champ))));
+  var rounds={};(c.matches||[]).forEach(function(m){(rounds[m.round]=rounds[m.round]||[]).push(m)});
+  Object.keys(rounds).map(Number).sort(function(a,b){return b-a}).forEach(function(r){var ms0=rounds[r];
+    add(root,el('h2',null,ms0[0].name||T('Round {0}',r)));
+    function side(x,m){var s=el('span',m.winner?(m.winner===x.steamId?'won':'lost'):null);drv(s,x);if(x.totalMs!=null)add(s,el('span','cc',ms(x.totalMs)));return s}
+    add(root,box(ms0.sort(function(a,b){return a.slot-b.slot}),[['',null,function(m){return m.a?side(m.a,m):''}],['',null,function(m){return m.b?side(m.b,m):T('Bye')}],
+      ['','n muted',function(m){return m.eventId?link(C.site+'/e/'+m.eventId,'›'):''}]]))});
+  if(!(c.matches||[]).length){add(root,el('h2',null,T('Drivers')));
+    var seeded=(c.entrants||[]).some(function(e){return e.seed!=null});
+    add(root,box(top((c.entrants||[]).slice().sort(function(a,b){return (a.seed||999)-(b.seed||999)||(b.rating||0)-(a.rating||0)})),
+      (seeded?[['Seed','pos',function(e){return e.seed==null?'–':e.seed}]]:[]).concat([WHO,['Rating','n muted',function(e){return e.rating}]])))}
+  add(root,foot(c.url));if(c.status!=='finished'&&c.status!=='cancelled')again(cup,120)}).catch(fail)}
+
+// ---- a driver's card
+function driver(){api('/drivers/'+C.id).then(function(d){root.innerHTML='';var g=d.rating||{},card=el('div','card'),body=el('div');
+  var bg=el('div','big',g.rank?'#'+g.rank:'–');bg.title=T('World rank');add(card,bg,body);add(body,drv(el('div'),{name:d.name,country:d.country,team:d.team}));
+  var kv=el('div','kv');[['Rating',g.rating],['Peak',g.peak],['Races',g.races]].forEach(function(x){
+    if(x[1]!=null)add(kv,add(el('div'),el('b',null,String(x[1])),el('span',null,T(x[0]))))});add(body,kv);
+  add(root,card,foot(d.url,'Profile on {0}'));again(driver,600)}).catch(fail)}
+
+// ---- every championship
+function championships(){api('/championships').then(function(d){root.innerHTML='';head(T('Championships'));
+  var rows=(d.championships||[]).slice().sort(function(a,b){return (b.official-a.official)||(b.openEvents-a.openEvents)||(b.members-a.members)});
+  add(root,box(rows,[['Championships',null,function(l){var s=el('span');add(s,link(l.url,l.name));if(l.official)add(s,el('span','pill',T('Official')));return s}],
+    ['Members','n muted',function(l){return l.members}],['Events','n muted',function(l){return l.events}],
+    ['open','n wide',function(l){return l.openEvents||''}]]),foot(C.site+'/rallies'));again(championships,600)}).catch(fail)}
+
+// ---- custom events: the ones to come and under way, the last week's with their winners
+function custom(){api('/custom').then(function(d){root.innerHTML='';head(T('Custom events'));
+  var name=function(e){var s=el('span');add(s,link(e.url,e.name));if(e.crew)add(s,el('span','pill',T('Crews')));return s};
+  add(root,el('h2',null,T('Coming up')),box(d.upcoming||[],[[null,'muted',function(e){return when(e.starts)}],['Custom events',null,name],['Car','wide muted',function(e){return e.car||e.carClass||''}],
+    ['Stages','n wide muted',function(e){return e.stages}],['Signed up','n',function(e){return e.signups+(e.maxDrivers?' / '+e.maxDrivers:'')}],
+    ['','muted',function(e){return phase(e.status)}]]));
+  add(root,el('h2',null,T('Last 7 days')),box(d.recent||[],[[null,'muted',function(e){return when(e.starts)}],['Custom events',null,name],
+    ['Winner',null,function(e){return e.winner?drv(el('span'),e.winner):''}],['Total','n muted',function(e){return e.winner?ms(e.winner.totalMs):''}],
+    ['','n',function(e){return e.eventUrl?link(e.eventUrl,'›'):''}]]));
+  add(root,foot(C.site+'/custom'));again(custom,120)}).catch(fail)}
+
+// ---- one custom event: before it, when and what; once it runs, its results (as an event's embed)
+function customOne(){api('/custom/'+C.id+(C.code?'?code='+encodeURIComponent(C.code):'')).then(function(e){
+  if(e.eventId&&(e.status==='running'||e.status==='over')){C.id=String(e.eventId);return results()}
+  root.innerHTML='';var card=el('div','card'),body=el('div');
+  if(e.logo){var im=el('img','logo');im.src=e.logo;im.alt='';add(card,im)}
+  if(C.title)add(body,el('h1',null,e.name));add(body,el('p','sub',[when(e.starts),phase(e.status)].filter(Boolean).join(' · ')));add(card,body);add(root,card);
+  if(e.locked){add(root,el('div','empty',T('This private event needs its code.')),foot(e.url));return}
+  var kv=el('div','kv');[['Car',e.car||e.carClass||(e.cars||[]).join(', ')],['Stages',e.stages],['Signed up',e.signups+(e.maxDrivers?' / '+e.maxDrivers:'')]].forEach(function(x){
+    if(x[1]!=null&&x[1]!=='')add(kv,add(el('div'),el('b',null,String(x[1])),el('span',null,T(x[0]))))});add(body,kv);
+  if(e.about){var ab=el('p','sub',e.about);ab.style.marginTop='8px';add(root,ab)}
+  if((e.stagesList||[]).length){add(root,el('h2',null,T('Stages')),box(e.stagesList,[['','pos',function(s){return 'SS'+s.no}],
+    ['Stage',null,function(s){return [T(s.rally),s.name].filter(Boolean).join(' · ')||'–'}],
+    ['','n muted',function(s){return s.lengthM?(s.lengthM/1000).toFixed(1)+' km':''}],['Weather','wide muted',function(s){return [wx(s.weather),wx(s.time)].filter(Boolean).join(' · ')}]]))}
+  add(root,foot(e.url));again(customOne,60)}).catch(fail)}
+
+({event:results,championship:standings,live:live,ranking:ranking,daily:function(){stageBoard(false)},timetrial:function(){stageBoard(true)},
+  cup:cup,driver:driver,championships:championships,custom:custom,customone:customOne})[C.kind]();
 })();
 </script></body></html>`;
+}
+
+/** An embed's address -> {kind, id} (embedPage's), or null: no such embed. */
+export function embedKind(path) {
+  const ROUTES = [
+    [/^\/embed\/event\/(\d{1,9})$/, 'event'], [/^\/embed\/event\/(\d{1,9})\/live$/, 'live'],
+    [/^\/embed\/championship\/([a-z0-9]{8})$/, 'championship'], [/^\/embed\/championships$/, 'championships'],
+    [/^\/embed\/ranking$/, 'ranking'], [/^\/embed\/daily$/, 'daily'], [/^\/embed\/timetrial$/, 'timetrial'],
+    [/^\/embed\/cup\/([a-z0-9]{8})$/, 'cup'], [/^\/embed\/driver\/(\d{17})$/, 'driver'],
+    [/^\/embed\/custom$/, 'custom'], [/^\/embed\/custom\/(\d{1,9})$/, 'customone'],
+  ];
+  for (const [re, kind] of ROUTES) {
+    const m = path.match(re);
+    if (m) return { kind, id: m[1] || '' };
+  }
+  return null;
 }
 
 /** The snippet an organizer copies: an <iframe> of an embed, sized for it. */

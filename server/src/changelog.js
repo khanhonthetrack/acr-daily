@@ -75,14 +75,71 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
-    // since 0.2.15 (14 Dec 2026): Club to World open (licences.js LC.openApp 0.2.16), driven again on acrd.14; medals
-    // eased on the first real runs; DAILIES' cards on one grid. English only: translate at release.
+    version: '0.2.19', date: '2026-12-16', title: N_("One place for every download"), photo: 'remix',
+    changes: [
+      NEW(N_("DOWNLOADS in the launcher: commentary, tracks, cars, liveries and licence stages in one place, without starting the game.")),
+      NEW(N_("FREE CAM in WATCH: press F and fly around like a drone, with the mouse and W A S D. Everyone's name is over their car.")),
+      NEW(N_("Pick as many as you want: they are done one after another, each with a progress bar, and you can cancel any of them.")),
+      BETTER(N_("Liveries in DOWNLOADS are picked by car, and sorted by rating, newest or most downloaded.")),
+      NOTE(N_("Tracks, cars, commentary and whole licences are now downloaded in the app. Liveries, and what DRIVE needs, still install in the game.")),
+      FIX(N_("Licence times that were never sent: on many Club stages the app took the finish for a DNF.")),
+      FIX(N_("Licence stages rebuilt: no more signs or rocks in the air, grass through the road, or holes beside corners. Build them once more: your times stay.")),
+      FIX(N_("RANKED TV follows World Rally Series events from one country to the next, and to the last stage.")),
+      BETTER(N_("Licence stages are built much faster, and BUILD ALL makes up to three at once.")),
+      BETTER(N_("All five licences can stay installed (about 90 GB), each stage stored once. Remove a licence in the launcher to free space.")),
+      BETTER(N_("SETTINGS is in tabs: GENERAL, IN-GAME DISPLAYS, MICROPHONE, WATCH and ABOUT.")),
+      NEW(N_("The post-race interview can be turned off: SETTINGS › GENERAL.")),
+    ],
+  },
+  {
+    // World Rally Series '27 (src/wrs.js, the user 15 Dec 2026): the preseason from 18 Dec, Season 1 from 8 Jan 2027;
+    // its sessions in RANKED (a card a round, the car picked once), its pages /wrs and /wrs/<round>.
+    version: '0.2.18', date: '2026-12-15', title: N_("World Rally Series '27"), photo: 'leagues',
+    changes: [
+      NEW(N_("World Rally Series '27: a season championship for the World Rally Cars. One event a weekend, six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC.")),
+      NEW(N_("Three days, six stages: a short service park after SS3, a long one before SS6, the power stage. Hardcore, no ABS, no TC.")),
+      NEW(N_("Retired? Come back for the power stage after the long service park. Its top 20 get bonus points.")),
+      NEW(N_("Points to the top 100 of each event, your best 8 of 12 count. A stage you don't finish counts as 30:00; with three starts or more, your average counts.")),
+      NOTE(N_("Preseason on the next three weekends, just for fun and practice. Season 1 starts on Friday 8 January 2027, on Road to Pro's weeks.")),
+      NEW(N_("Its calendar, standings and every event's itinerary on acrdaily.com/wrs.")),
+      NOTE(N_("REMIX, the hardcore daily, ends after 15 December. Remixed stages stay for your own rallies and events: the best are in COMMUNITY › ACR REMIXER.")),
+      BETTER(N_("WATCH and TV run smoother with many cars on the stage.")),
+      FIX(N_("The streaming overlay shows as soon as ACR Daily starts, not only once WATCH runs.")),
+    ],
+  },
+  {
+    // since 0.2.16: MY CALENDAR (src/calendar.js, the user 14 Dec 2026: "a personal calendar directly synced" with Gmail
+    // and Outlook); #679's saved time (68a40b4a); the drivers' names in the English and Japanese commentary (packs
+    // en-6d06072982, ja-f1609701bd). Translated into the nine languages (14 Dec 2026).
+    version: '0.2.17', date: '2026-12-14', title: N_("Your events in your own calendar"), photo: 'leagues',
+    changes: [
+      NEW(N_("PROFILE › CALENDAR: every event you are in, championship rounds, rallies, 1V1s, cups, live rallies and CUSTOM events, the next ones listed.")),
+      NEW(N_("Subscribe in Google Calendar, Outlook or Apple Calendar in one click: it keeps itself up to date as you enter events and as their times change.")),
+      NOTE(N_("Your calendar's link is yours alone. Shared it by mistake? NEW LINK makes another and the old one stops working.")),
+      // (issue #679: the game sets its "turns to" weather to random after the run; leagues.changed_in_game)
+      FIX(N_("A daily's time the game saved is no longer set aside as \"random weather\" after the run.")),
+      BETTER(N_("The English and Japanese commentators say the names of over 1,300 drivers.")),
+    ],
+  },
+  {
+    // since 0.2.15 (14 Dec 2026): Club to World open (licences.js LC.openApp 0.2.16), driven again on acrd.14 (and
+    // Fredriksberg's seven on acrd.15, LC.build: room to stop after the finish); medals
+    // eased on the first real runs; DAILIES' cards on one grid; the in-game check of 14 Dec (modstart.py, the stage list,
+    // the community banners). Translated into the nine languages (14 Dec 2026).
     version: '0.2.16', date: '2026-12-14', title: N_("All five licences open, and medals within reach"), photo: 'remix',
     changes: [
       NEW(N_("LICENCES: Club, National, Continental and World are open: 60 more tests, each timed from its start line to its finish line.")),
       BETTER(N_("LICENCES: the medal times are easier, set on your first runs: a good club driver now gets gold, and bronze is there for everyone.")),
+      // (issue #140: remixer acrd.16 as the installer, our list without the remixer's rows: stagelist.remixer_above)
+      FIX(N_("The game starts again after a whole licence goes in at once: the game's stage list is written right, with only the stages that are in the game.")),
       FIX(N_("DAILIES and TIME TRIAL: the cards line up, with their buttons and times level, and REMIX's rules no longer run over the next card.")),
       NEW(N_("Rallies, championships, cups, 1V1s and private time trials can be set on Neyte's, Seby31's and JAnVi's stages: the app gives them a Rally Weekend in the game.")),
+      FIX(N_("CAREER › LICENCES: long test names fit on their tiles, and the test you pick stays readable.")),
+      FIX(N_("COMMUNITY: Neyte's Bernieulles - Rollez now shows its own pictures in the game's menus.")),
+      BETTER(N_("COMMUNITY: Neyte's, Seby31's and JAnVi's stages have pictures of their own on their cards.")),
+      FIX(N_("COMMUNITY: two tracks put in at once both make it into the game's stage list, and the list is no longer made again every time the app starts.")),
+      FIX(N_("When ACR DAILY's game mod doesn't start with the game (now and then, after big installs), the app starts the game again if it started it, or tells you.")),
+      FIX(N_("A DRIVE the game turns down no longer leaves ACR DAILY stuck in the game until you answer its question in the app's window.")),
     ],
   },
   {
@@ -118,6 +175,8 @@ export const CHANGELOG = [
   {
     // since 0.2.12 (5f659d4f..): CAREER > LICENCES (career-licences, CAREER's seasons off: ROAD TO PRO soon), the menu
     // (CAREER on HOME, CODRIVER split), licences on profiles, ACR DAILY's own remixer build (remixer/), #113-#121.
+    // (Its line on splits, the dailies rated in groups of about 30, was taken out on 15 Dec 2026: splits were reverted
+    // on 13 Dec 2026 and each daily is one race again, migrations/0074_splits.sql.)
     version: '0.2.13', date: '2026-12-12', title: N_("CAREER opens with LICENCES, and a cleaner REMIX"), photo: 'remix',
     changes: [
       NEW(N_("CAREER on the home screen: LICENCE is open now, ROAD TO PRO (seasons, a team, your own cars) is coming soon.")),
@@ -127,7 +186,6 @@ export const CHANGELOG = [
       NEW(N_("Your licence on your profile, in the app and on the website.")),
       BETTER(N_("CODRIVER is split: its daily is a card on DAILIES, its casual lobbies are MULTIPLAYER's CODRIVER tab next to RANKED and CUSTOM.")),
       FIX(N_("REMIX: made by ACR DAILY's own build of ACR Remixer, with fixes for invisible walls and rocks, props without collision and gaps at the joins.")),
-      NEW(N_("Splits: each daily's drivers are cut into groups of about 30 by rating, and each group is rated as a race of its own.")),
       NEW(N_("Results: star drivers, and show All, My team or Starred on timing sheets and standings.")),
       BETTER(N_("Hide a rally you are not interested in from the lists, and show it again whenever you like.")),
       BETTER(N_("CUSTOM events make their REMIX stages when you register, not when you press DRIVE.")),

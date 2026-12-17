@@ -86,6 +86,26 @@ class Feed(unittest.TestCase):
         self.assertEqual(bf._server.server_address[0], '127.0.0.1')
 
 
+class AtTheStart(unittest.TestCase):
+    """At the app's start the overlay serves when SETTINGS > Streaming overlay is on, before WATCH ever runs (15 Dec 2026:
+    the stream's dailies overlay at 127.0.0.1:8833 was blank after a restart)."""
+    def setUp(self):
+        bf.stop()
+        p = mock.patch.object(bf, 'PORT', 0)
+        p.start()
+        self.addCleanup(p.stop)
+        self.addCleanup(bf.stop)
+
+    def test_on_serves_off_does_not(self):
+        self.assertFalse(bf.start_if_on({}, 'http://127.0.0.1:1/'))
+        self.assertFalse(bf.start_if_on({'streamOverlay': False}, 'http://127.0.0.1:1/'))
+        self.assertIsNone(bf._server)
+        self.assertTrue(bf.start_if_on({'streamOverlay': True}, 'http://127.0.0.1:1/'))
+        self.assertIsNotNone(bf._server)
+        r = _local.open('http://127.0.0.1:%d/feed.json' % bf._server.server_address[1], timeout=5)
+        self.assertEqual(json.loads(r.read()), {'on': False, 'page': None})
+
+
 
 if __name__ == '__main__':
     unittest.main()

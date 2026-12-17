@@ -1,5 +1,6 @@
 """The launcher (0.2): with ACR DAILY inside the game (ingameapp.py), the app's window is only a small one: a picture of
 today's rally, who you are (or SIGN IN WITH STEAM), PLAY, WHAT'S NEW and an update when there is one (its settings are in the game's SETTINGS).
+DOWNLOADS: the download manager (downloads.py), in the place of COMMUNITY and LICENCES (the user, 16 Dec 2026).
 PLAY starts the game (or brings it to the front); ACR DAILY is then a tile on the game's MULTIPLAYER page, where all
 the rest is (the user, 21 Nov 2026: "minimalistic: sign in, what's new and play, and some small settings").
 
@@ -10,7 +11,7 @@ import re
 import tkinter as tk
 
 from . import ghostui, saveslot
-from .i18n import _
+from .i18n import _, n_
 
 BG, PANEL, LINE2 = '#0A0A0B', '#141417', '#2B2B31'
 WHITE, SOFT, FG2, MUTED = '#F4F4F5', '#D4D4D8', '#A1A1AA', '#85858E'
@@ -18,6 +19,40 @@ ACC, GOOD = '#E30613', '#30D158'
 SIZE = (520, 680)               # (with the supporters' card: supporters.py)
 PIC_H = 198                     # (the ACR DAILY banner, 1640 x 624, at the launcher's width)
 EVERY_MS = 1500
+DL_EVERY_MS = 500               # (DOWNLOADS' page drawn again)
+
+
+class Bar(tk.Canvas):
+    """How far something is, with a light running along it while it goes on: a build stands at one figure for half a minute,
+    and looked stuck (the user, 15 Dec 2026: "add some progress bar or sth so its clear that its not stuck")."""
+    STEP_MS = 60
+
+    def __init__(self, parent, h=8):
+        super().__init__(parent, height=h, bg=LINE2, highlightthickness=0, bd=0)
+        self.h, self.frac, self.at, self._on = h, None, 0.0, False
+        self.still = False                           # (one in line: an empty bar, no light)
+
+    def set(self, frac):
+        self.frac = frac
+        if frac is not None and not self._on:
+            self._on = True
+            self._go()
+
+    def _go(self):
+        try:
+            if self.frac is None or not self.winfo_exists():
+                self._on = False
+                return
+            w = max(1, self.winfo_width())
+            self.at = (self.at + 0.02) % 1.3
+            self.delete('all')
+            self.create_rectangle(0, 0, round(w * self.frac), self.h, fill=GOOD, width=0)
+            x = (self.at - 0.15) * w
+            if not self.still:
+                self.create_rectangle(x, 0, x + w * 0.12, self.h, fill='#8BE8A4' if x < w * self.frac else '#4A4A52', width=0)
+            self.after(self.STEP_MS, self._go)
+        except tk.TclError:                          # (the page put away)
+            self._on = False
 
 
 class Launcher:
@@ -29,6 +64,10 @@ class Launcher:
         self._loop = False            # (its look kept up to date while it is on)
         self._pic_key = None
         self._pic = None              # (the PhotoImage kept: Tk drops one nobody holds)
+        self.dl = None                # DOWNLOADS' page over the launcher
+        if getattr(app, 'downloads', None) is None:
+            from .downloads import Downloads
+            app.downloads = Downloads(app)
 
     # ---- on and off
     def show(self):
@@ -49,16 +88,13 @@ class Launcher:
                 pass
         if self._zoomed:
             a.root.state('normal')
-        k = a.root.winfo_fpixels('1i') / 96                  # (the screen's scale: 150 % is 1.5)
-        w, h = round(SIZE[0] * k), round(SIZE[1] * k)
-        a.root.minsize(w, h)
-        a.root.geometry('%dx%d' % (w, h))
+        self._fit()
         if a.root.state() == 'withdrawn':                   # (the app's start: on the screen only now, as the launcher)
             a.root.deiconify()
             a.root.update_idletasks()
         # (the app puts its saved size back as it starts: the launcher's size set again once that is done)
         for ms in (600, 1500):
-            a.root.after(ms, lambda: self.on and a.root.geometry('%dx%d' % (w, h)))
+            a.root.after(ms, lambda: self.on and self._fit())
         a.root.bind('<Return>', lambda _e: self.on and self.play_click())
         if not self._loop:
             self._loop = True
@@ -69,6 +105,7 @@ class Launcher:
         """The whole window back, its size as it was (a desktop-only thing from the in-game pages)."""
         if not self.on:
             return
+        self.close_downloads()
         self.on = False
         self.f.place_forget()
         r = self.app.root
@@ -135,6 +172,7 @@ class Launcher:
         self.state = tk.Label(body, text='', bg=BG, fg=MUTED, font=(font, 10), wraplength=SIZE[0] - 56, justify='left',
                               anchor='w')
         self.state.pack(fill='x')
+        self.state_bar = Bar(body)                   # (a licence being made, the page put away: _refresh)
 
         # how to get to it in the game (the user, 22 Nov 2026: the steps, numbered)
         steps = tk.Frame(body, bg=BG)
@@ -146,15 +184,23 @@ class Launcher:
             tk.Label(line, text=str(k), bg=ACC, fg=WHITE, font=(cond, 10), width=2).pack(side='left')
             tk.Label(line, text=words, bg=BG, fg=SOFT, font=(font, 10), anchor='w').pack(side='left', padx=(8, 0))
 
+        # an update, when there is one: a line of its own (beside the buttons below it has no room in every language)
+        self.upd = self._button(body, '', self.update, primary=True)
+
         low = tk.Frame(f, bg=BG)
         low.pack(side='bottom', fill='x', padx=28, pady=(0, 18))
         self._button(low, _("WHAT'S NEW"), self.whats_new).pack(side='left')
-        self._button(low, _('COMMUNITY'), self.open_community).pack(side='left', padx=(8, 0))
+        self.dl_button = self._button(low, _('DOWNLOADS'), self.open_downloads)
+        self.dl_button.pack(side='left', padx=(8, 0))
         # which version this is (the user, 27 Nov 2026: "launcher should specify what version this is")
         from . import __version__
         self.version = tk.Label(low, text='v' + __version__, bg=BG, fg=MUTED, font=(font, 10))
         self.version.pack(side='right')
-        self.upd = self._button(low, '', self.update, primary=True)
+        # LIVE NOW: how many ACR Daily apps are open (app.poll_presence); packed once the server has said
+        self.live = tk.Frame(low, bg=BG)
+        tk.Label(self.live, text='●', bg=BG, fg=GOOD, font=(font, 8)).pack(side='left', padx=(0, 5))
+        self.live_l = tk.Label(self.live, text='', bg=BG, fg=FG2, font=(cond, 10))
+        self.live_l.pack(side='left')
         # the supporters on Buy Me a Coffee rolling by, with SUPPORT (supporters.py), over those buttons
         from .supporters import SupportBar
         self.bar = SupportBar(f, a, font, cond, is_on=lambda: self.on)
@@ -212,14 +258,32 @@ class Launcher:
                 busy = a.sub_l.cget('text')
             except Exception:
                 busy = ''
+        lc = getattr(a, 'licences', None)
+        far = None
+        if not busy and lc is not None and lc.batching():   # (a licence being made, whichever page started it)
+            busy, far = lc.batch_status(), lc.batch_fraction()
+        going = a.downloads.current()
+        if going is not None:                               # (the same as DOWNLOADS' foot)
+            name, words, far, more = going
+            busy, far = name + '  ·  ' + words + ('  (+%d)' % more if more else ''), far or 0.0
+        self._show_bar(self.state_bar, far, after=self.state, pady=(6, 0))
+        n = a.downloads.updates()
+        self.dl_button.configure(text=_('DOWNLOADS') + ('  (%s)' % (n_('%d update', '%d updates', n) % n) if n else ''))
         self.state.configure(text=busy or (_('Sign in to use ACR DAILY in the game.') if not signed else ''))
         info = getattr(a, 'update_info', None)
         if info and not busy:
             self.upd.configure(text=_('UPDATE TO %s') % info.get('version', ''))
             if not self.upd.winfo_ismapped():
-                self.upd.pack(side='right')
+                self.upd.pack(fill='x', pady=(8, 0))
         elif self.upd.winfo_ismapped():
             self.upd.pack_forget()
+        live = getattr(a, 'presence_n', 0)
+        if live:
+            self.live_l.configure(text=_('%d LIVE NOW') % live)
+            if not self.live.winfo_manager():
+                self.live.pack(side='right', padx=(0, 14))      # (left of the version)
+        elif self.live.winfo_manager():
+            self.live.pack_forget()
         a.root.after(EVERY_MS, self._refresh)
 
     def _show_flag(self, code):
@@ -269,6 +333,58 @@ class Launcher:
         elif self.team.winfo_ismapped():
             self.team.pack_forget()
 
+    @staticmethod
+    def _show_bar(bar, frac, **pack):
+        bar.set(frac)
+        if frac is None:
+            if bar.winfo_manager():
+                bar.pack_forget()
+        elif not bar.winfo_manager():
+            bar.pack(fill='x', **pack)
+
+    # ---- DOWNLOADS: everything downloaded or made on this PC (downloads.py), over the launcher, the window wider for it
+    def open_downloads(self, tab=None):
+        """tab: the one to show (GET IT IN THE APP, from the in-game pages), else the last one."""
+        if tab:
+            self._dl_tab = tab
+        if self.dl is not None:
+            if tab and self.dl.tab != tab:
+                self.dl.show(tab)
+            return
+        a = self.app
+        from .downloads import DownloadsPage
+        lc = getattr(a, 'licences', None)
+        if lc is not None:
+            lc.refresh()
+        if a.liveries_data is None or a.community_data is None:
+            a.refresh_community()
+        self.dl = DownloadsPage(self, self.f)
+        self.dl.f.place(x=0, y=0, relwidth=1, relheight=1)
+        self._fit()
+        self._refresh_downloads()
+
+    def close_downloads(self):
+        if self.dl is not None:
+            self.dl.f.destroy()
+        self.dl = None
+        if self.on:
+            self._fit()
+
+    def _refresh_downloads(self):
+        if self.dl is None or not self.on:
+            return
+        self.dl.draw()
+        self.app.root.after(DL_EVERY_MS, self._refresh_downloads)
+
+    def _fit(self):
+        """The window as big as what is on it."""
+        from .downloads import SIZE as wide
+        r = self.app.root
+        k = r.winfo_fpixels('1i') / 96                       # (the screen's scale: 150 % is 1.5)
+        w, h = (round(x * k) for x in (wide if self.dl is not None else SIZE))
+        r.minsize(w, h)
+        r.geometry('%dx%d' % (w, h))
+
     # ---- what it does
     def play_click(self):
         if saveslot.game_running():
@@ -292,10 +408,6 @@ class Launcher:
     def whats_new(self):
         from . import whatsnew
         whatsnew.reopen(self.app)
-
-    def open_community(self):
-        self.hide()
-        self.app.open_community('tracks')
 
     def update(self):
         try:

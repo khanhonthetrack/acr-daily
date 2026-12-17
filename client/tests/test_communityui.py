@@ -1623,30 +1623,78 @@ class GameRunningAndCancel(Harness):
             launch_game.assert_called_once()
             info.assert_not_called()
 
-    def test_launcher_community_button_and_window_size(self):
-        from acr_daily import app as app_mod, launcher
+    def test_launcher_downloads_page(self):
+        """One DOWNLOADS in the place of COMMUNITY and LICENCES (the user, 16 Dec 2026): five tabs, a row and a bar for each
+        thing, what goes on now under all of them; the window wider for it, and back."""
+        from acr_daily import app as app_mod, commentator, launcher, liveries as lvs
         from acr_daily.app import App
         a = self.a
         a.s = {}
-        L = a.launcher = launcher.Launcher(a)
         a._save_window = App._save_window.__get__(a, App)
+        a.liveries_data = {'liveries': [{'id': i, 'title': 'Livery %d' % i, 'author': 'Ann', 'carName': 'VW Polo' if i % 2 else 'Delta',
+                                         'go': 'x', 'direct': True} for i in range(50)]}
+        lc = a.licences = mock.Mock(data={'licences': [{'id': 'rookie', 'name': 'Rookie', 'open': True},
+                                                       {'id': 'world', 'name': 'World', 'comingSoon': True}]}, batch=None, phase='idle')
+        lc.batching.return_value = lc.busy.return_value = False
+        lc.built_count.return_value = (4, 15)
+        a.downloads = None
+        L = a.launcher = launcher.Launcher(a)
         a.root.geometry('1200x800+10+20')
-        with mock.patch.object(launcher.saveslot, 'game_running', return_value=False), \
-                mock.patch.object(app_mod.settings, 'save') as save_cfg, \
-                mock.patch.object(a.root, 'after'):
+        jobs = {}
+        packs = mock.Mock()
+        packs.manifest.return_value = {'en': {'size': 1_300_000_000, 'label': 'DAVID'}, 'de': {'size': 200_000_000, 'label': 'FLORIAN'}}
+        packs.state.side_effect = lambda c: jobs.get(c) or {'state': 'missing'}
+        packs.download.side_effect = lambda c: jobs.update({c: {'state': 'downloading', 'progress': 0.4}}) or True
+        with mock.patch.object(launcher.saveslot, 'game_running', return_value=False), mock.patch.object(app_mod.settings, 'save'), \
+                mock.patch.object(commentator, 'packs', packs), mock.patch.object(lvs, 'installed', return_value={}), \
+                mock.patch.object(commentator, 'bank_folder', return_value='x'), mock.patch.object(a.root, 'after'):
             L.show()
-            self.assertTrue(L.on)
-            self.assertIn('COMMUNITY', texts(L.f))
-            a._save_window()
-            save_cfg.assert_not_called()
+            for gone in ('COMMUNITY', 'LICENCES'):
+                self.assertNotIn(gone, texts(L.f))
+            L.open_downloads()
+            p, k = L.dl, a.root.winfo_fpixels('1i') / 96
+            self.assertEqual(a.root.minsize(), (round(900 * k), round(720 * k)))
+            page = texts(p.f)
+            for tab in ('COMMENTARY', 'TRACKS', 'CARS', 'LIVERIES', 'LICENCES', 'ENGLISH', 'DEUTSCH', 'Nothing is downloading'):
+                self.assertIn(tab, page)
+            p._press(('comm', 'en'))
+            p._press(('comm', 'de'))
+            en, de = p.rows[('comm', 'en')], p.rows[('comm', 'de')]
+            self.assertTrue(en['bar'].winfo_manager() and de['bar'].winfo_manager() and p.bar.winfo_manager())
+            self.assertEqual((en['bar'].frac, en['bar'].still, de['bar'].still), (0.4, False, True))
+            self.assertEqual(p.now_name.cget('text'), 'ENGLISH')
+            self.assertIn('COMMENTARY  2', texts(p.f))
+            p.show('liveries')
+            self.assertEqual(set(p.rows), {('car', 'VW Polo'), ('car', 'Delta')}, 'the cars first, not one long list')
+            p.pick_car('Delta')
+            self.assertEqual(len(p.rows), 25)
+            self.assertEqual({p.d.livery(i)['carName'] for _k, i in p.rows}, {'Delta'})
+            p._step_car(1)
+            self.assertEqual(p.car, 'VW Polo')
+            p.pick_car('')
+            self.assertEqual(p.bar.frac, 0.4, 'seen from every tab')
+            p._found('polo 1')
+            self.assertEqual({p.d.livery(i)['carName'] for _k, i in p.rows}, {'VW Polo'})
+            p._press(('livery', '1'))
+            self.assertTrue(p.rows[('livery', '1')]['bar'].winfo_manager())
+            with mock.patch.object(lvs, 'installed', return_value={'4': {}}):
+                p.pick_car('here')
+                self.assertEqual(list(p.rows), [('livery', '4')])
+            p.pick_car('')
+            L.open_downloads('comm')
+            self.assertEqual(p.tab, 'comm')
+            p.show('tracks')
+            self.assertEqual(len(p.rows), len(a._items('tracks')))
+            p.show('lic')
+            self.assertIn('BUILD', texts(p.rows[('lic', 'rookie')]['box']))
+            self.assertFalse(p.rows[('lic', 'world')]['go'].winfo_manager())
+            L.close_downloads()
+            self.assertEqual(a.root.minsize(), (round(520 * k), round(680 * k)))
+            L._refresh()
+            self.assertIn('ENGLISH', L.state.cget('text'), 'on the front as well')
+            self.assertEqual(L.state_bar.frac, 0.4)
             L._geom = '520x610+10+20'
-            k = a.root.winfo_fpixels('1i') / 96
-            with mock.patch.object(a.root, 'geometry', wraps=a.root.geometry) as geom:
-                L.open_community()
+            L.hide()
             self.assertFalse(L.on)
-            self.assertTrue(a.community_view)
-            self.assertEqual(a.community_cat, 'tracks')
-            restored = next(c.args[0] for c in geom.call_args_list if c.args)
-            w, h = (int(x) for x in restored.split('+')[0].split('x'))
-            self.assertGreaterEqual(w, round(960 * k))
-            self.assertGreaterEqual(h, round(720 * k))
+            self.assertGreaterEqual(a.root.minsize()[0], 1)
+

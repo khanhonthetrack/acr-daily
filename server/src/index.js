@@ -30,10 +30,12 @@
 //          /api/admin/liveries... (liveries to publish, src/liveries.js);
 //          the page /admin (src/adminpage.js) uses them with the key typed in
 // Drivers: /d/<steamId> (src/drivers.js, driverpages.js), /ranking, /teams, /t/<id>; results and the rating: src/rating.js
+// Calendar: GET /api/me/calendar, POST /api/me/calendar/reset, GET /cal/<token>.ics: every event I'm in as a feed that
+//          Google Calendar, Outlook and Apple Calendar subscribe to (src/calendar.js)
 // Time trial: /tt (src/timetrialpage.js), /api/tt... (src/timetrial.js): two stages a week, each driver's best time counts
 // Liveries: /liveries (src/liverypage.js), /api/liveries... (src/liveries.js): the drivers' liveries, published by the admin
-// Live rallies: /api/liverallies... (src/liverallies.js, the app only): two series in turn every 2 hours, sign-up, start list,
-//          a queue per stage
+// Live rallies: /api/liverallies... (src/liverallies.js, the app only): ranked, a session every hour, four series in turn,
+//          sign-up, start list, a queue per stage; special events and CUSTOM events run the same way
 // Discord: a webhook bot keeps a live board and posts each day's results + report (src/discord.js; cron every 5 minutes)
 // Runs, live positions and routes only come from apps >= MIN_APP_VERSION (wrangler.toml); older ones get 426.
 // Boards and the stage stats are built once and kept for a while (src/cache.js), not built per request.
@@ -80,11 +82,13 @@ import { setupsApi } from './setups.js';
 import { setupPage, setupsPage } from './setupspage.js';
 import { publicApi } from './publicapi.js';
 import { siteHookTick } from './sitehooks.js';
-import { EMBED_HEADERS, embedPage } from './embeds.js';
+import { EMBED_HEADERS, embedKind, embedPage } from './embeds.js';
 import { developersPage } from './developerspage.js';
 import { donatePage } from './donatepage.js';
 import { broadcastPage, BROADCAST_HEADERS } from './broadcast.js';
 import { dailiesOverlayPage } from './dailiesoverlay.js';
+import { betsAdmin, betsControl, betsCron, betsTick, betsView, keyOk as betsKeyOk } from './streambets.js';
+import { BETS_HEADERS, betsCardPage, betsControlPage } from './streambetspage.js';
 import { rankedPage, specialPage } from './rankedpage.js';
 import { SPECIALS } from './liverallies.js';
 import { twitchStatus } from './twitch.js';
@@ -109,6 +113,9 @@ import { liveriesApi } from './liveries.js';
 import { liveriesPage } from './liverypage.js';
 import { h2hApi, h2hTick } from './h2h.js';
 import { liveApi, trimChat } from './liverallies.js';
+import { wrsApi, wrsTick } from './wrsapi.js';
+import { presenceApi, presenceCleanup } from './presence.js';
+import { wrsPage, wrsRoundPage } from './wrspage.js';
 import { customApi, customEditPage, customListPage, customPage, logoResponse } from './customevents.js';
 import { th2hApi, th2hTick } from './teamh2h.js';
 import { adminTeamCup, tcupsApi, tcupsTick } from './teamcups.js';
@@ -121,6 +128,7 @@ import { cupPage, cupsPage, h2hPage, inboxPage } from './socialpages.js';
 import { teamCupPage, teamCupsPage, teamH2hPage } from './teampages.js';
 import { adminDeleteTeam, adminResetDriver, avatarResponse, driversApi, withTeams } from './drivers.js';
 import { driverPage, rankingPage, teamPage, teamsPage } from './driverpages.js';
+import { calendarApi } from './calendar.js';
 import { resultsTick } from './rating.js';
 import { isPrivateWeek, privateListed, rejectTtRun, setTtPrivate, setTtSlot, ttApi, ttTick } from './timetrial.js';
 import { timeTrialPage } from './timetrialpage.js';
@@ -1484,6 +1492,8 @@ async function adminCall(req, env, path) {
   }
   // Twitch (src/twitchsubs.js): what is set up, and the channel's sign-in (subscribers read, EventSub set up)
   if (path === '/api/admin/twitch' && req.method === 'GET') return json(await adminTwitch(env, new URL(req.url).origin));
+  // the stream's Twitch Predictions (src/streambets.js): the card's and the control page's addresses, with their key
+  if (path === '/api/admin/bets' && req.method === 'GET') return json(await betsAdmin(env, env.SITE_URL || new URL(req.url).origin));
   if (path === '/api/admin/twitch/connect' && req.method === 'POST') {
     const r = await connectStart(env, new URL(req.url).origin);
     return r.error ? err(r.error, 409) : json(r);
@@ -1742,9 +1752,9 @@ async function route(req, env, ctx, L) {
       return publicApi(req, env, ctx, url, path, (p) => route(new Request(url.origin + p), env, ctx, L));
     }
     // embeds (src/embeds.js): pages any site may frame; the developers' page (src/developerspage.js)
-    const em = req.method === 'GET' && path.match(/^\/embed\/(event|championship)\/([a-z0-9]{8}|\d+)(\/live)?$/);
-    if (em && ((em[1] === 'event' && /^\d+$/.test(em[2])) || (em[1] === 'championship' && !em[3] && /^[a-z0-9]{8}$/.test(em[2])))) {
-      return new Response(inLang(L, () => embedPage(em[3] ? 'live' : em[1], em[2], url.searchParams, env.SITE_URL || url.origin)),
+    const ek = req.method === 'GET' && path.startsWith('/embed/') && embedKind(path);
+    if (ek) {
+      return new Response(inLang(L, () => embedPage(ek.kind, ek.id, url.searchParams, env.SITE_URL || url.origin)),
         { headers: EMBED_HEADERS });
     }
     // broadcast overlays (src/broadcast.js): TV graphics for a stream's browser source
@@ -1763,6 +1773,29 @@ async function route(req, env, ctx, L) {
     if (req.method === 'GET' && path === '/broadcast/alerts') {
       return new Response(inLang(L, () => alertsPage(url.searchParams)), { headers: BROADCAST_HEADERS });
     }
+    // ...the stream's Twitch Predictions: the card and its control page (src/streambetspage.js, src/streambets.js)
+    if (req.method === 'GET' && path === '/broadcast/bets') return new Response(betsCardPage(url.searchParams), { headers: BETS_HEADERS });
+    if (req.method === 'GET' && path === '/broadcast/bets/control') return new Response(betsControlPage(url.searchParams), { headers: BETS_HEADERS });
+    if (path === '/api/broadcast/bets' && req.method === 'GET') {
+      // with the key: the bets moved on first (at most every few seconds); without it, only what the card shows
+      const q = url.searchParams;
+      if (await betsKeyOk(env, q.get('key'))) {
+        const slot = +q.get('camslot');
+        await betsTick(env, { call: (p) => route(new Request(url.origin + p), env, ctx, L),
+          cam: q.get('cam') ? { name: q.get('cam'), slot: slot === 1 || slot === 2 ? slot : null } : null });
+      }
+      return new Response(JSON.stringify(await betsView(env)), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+    }
+    if (path === '/api/broadcast/bets/admin' && req.method === 'GET') {
+      if (!(await betsKeyOk(env, url.searchParams.get('key')))) return err('wrong key', 403);
+      return new Response(JSON.stringify(await betsAdmin(env, env.SITE_URL || url.origin)), { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } });
+    }
+    if (path === '/api/broadcast/bets/control' && req.method === 'POST') {
+      const b = await req.json().catch(() => null);
+      if (!b || !(await betsKeyOk(env, b.key))) return err('wrong key', 403);
+      const r = await betsControl(env, b);
+      return r.error ? err(r.error, 409) : json(r);
+    }
     if (req.method === 'GET' && path === '/broadcast/soon') {
       return new Response(inLang(L, () => startingSoonPage(url.searchParams, env.SITE_URL || url.origin)), { headers: BROADCAST_HEADERS });
     }
@@ -1780,6 +1813,12 @@ async function route(req, env, ctx, L) {
     }
     if (path === '/developers' && req.method === 'GET') return html(inLang(L, () => developersPage(env)));
     if (path === '/ranked' && req.method === 'GET') return html(inLang(L, () => rankedPage(env)));   // (src/rankedpage.js)
+    // World Rally Series '27 (src/wrspage.js): the series and a round's page; a session's /ranked/<key> goes to its round
+    if (path === '/wrs' && req.method === 'GET') return html(inLang(L, () => wrsPage(env, url.searchParams.get('season'))));
+    const wrm = req.method === 'GET' && path.match(/^\/wrs\/s(\d)r(\d\d)$/);
+    if (wrm) { const p = inLang(L, () => wrsRoundPage(env, +wrm[1], +wrm[2])); if (p) return html(p); }
+    const wrk = req.method === 'GET' && path.match(/^\/ranked\/wrs(\d)(\d\d)[a-f]$/);
+    if (wrk) return Response.redirect(new URL(`/wrs/s${wrk[1]}r${wrk[2]}`, url).toString(), 302);
     const spm = req.method === 'GET' && path.match(/^\/ranked\/([a-z0-9]+)$/);     // a special event's own page
     if (spm && SPECIALS.some((s) => s.key === spm[1])) return html(inLang(L, () => specialPage(env, spm[1])));
     // (any series or special event with its images in src/seriesimages.js: santa12, santa20 too)
@@ -1929,6 +1968,8 @@ async function route(req, env, ctx, L) {
     }
     // the ACR Remixer builds an app fetches by itself, without an update of its own (src/remixers.js)
     if (path === '/api/remixers') return json(remixersOut());
+    // LIVE NOW: how many apps are open (each open app calls every 2 minutes; src/presence.js)
+    if (path === '/api/presence') return presenceApi(req, env, Date.now(), { json, err });
     if (path === '/api/version') {
       // url / sha256: the apps' UPDATE (the one-file exe); download / downloadSha256: the website's (the installer's zip)
       const site = siteDownloadUrl(env);
@@ -2120,10 +2161,21 @@ async function route(req, env, ctx, L) {
       const me = await playerFrom(req, env);
       return Response.redirect(url.origin + (me ? '/d/' + me.steam_id : '/login?next=/me'), 302);
     }
+    if (path === '/calendar') {                        // my calendar: on my own page (src/calendar.js)
+      const me = await playerFrom(req, env);
+      return Response.redirect(url.origin + (me ? `/d/${me.steam_id}#calendar` : '/login?next=/calendar'), 302);
+    }
     if (path.startsWith('/api/drivers/') || path === '/api/ranking' || path.startsWith('/api/teams') || path === '/api/me/name' ||
         path === '/api/me/avatar' || path === '/api/me/country' || path === '/api/countries') {
       const res = await driversApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(),
         { json, err, site: url.origin, namesChanged: () => dropRecentBoards(env) });
+      if (res) return res;
+    }
+    // ---- my calendar: every event I'm in, as a feed calendar apps subscribe to (src/calendar.js); the feed itself
+    // needs no sign-in (its token is its key)
+    if (path === '/api/me/calendar' || path === '/api/me/calendar/reset' || path.startsWith('/cal/')) {
+      const res = await calendarApi(req, env, path, url, path.startsWith('/cal/') ? null : await playerFrom(req, env), sameSite(req, url),
+        Date.now(), { json, err });
       if (res) return res;
     }
     if (path === '/api/players' || path.startsWith('/api/inbox') || path.startsWith('/api/h2h') || path.startsWith('/api/cups') ||
@@ -2152,6 +2204,10 @@ async function route(req, env, ctx, L) {
       // (the website registers for a special event with its cookie: from this site's own pages only)
       if (req.method === 'POST' && !sameSite(req, url)) return err('not from this site', 403);
       const res = await liveApi(req, env, path, await playerFrom(req, env));
+      if (res) return res;
+    }
+    if (path === '/api/wrs' || path.startsWith('/api/wrs/')) {   // World Rally Series '27 (src/wrsapi.js)
+      const res = await wrsApi(req, env, path, await playerFrom(req, env));
       if (res) return res;
     }
     if (path === '/api/custom' || path.startsWith('/api/custom/')) {   // CUSTOM events (src/customevents.js)
@@ -2296,6 +2352,7 @@ export default {
     if (at.getUTCMinutes() === 30) {
       ctx.waitUntil(dropExpired(env, t).catch((e) => console.error('cache cleanup', e)));
       ctx.waitUntil(alertsCleanupStmt(env, t).run().catch((e) => console.error('twitch alerts cleanup', e)));   // (a day's kept)
+      ctx.waitUntil(presenceCleanup(env, t).run().catch((e) => console.error('presence cleanup', e)));   // (closed apps' rows)
     }
     if (at.getUTCHours() === 3 && at.getUTCMinutes() === 20) ctx.waitUntil(trimTraces(env, t).catch((e) => console.error('trace trim', e)));
     // ModsCloud's newest liveries, with their authors' credits (src/liveryimport.js): once an hour
@@ -2353,6 +2410,11 @@ export default {
       const site = env.SITE_URL || 'https://acrdaily.com', L = pickLang(new Request(site));
       ctx.waitUntil(siteHookTick(env, t, (p) => route(new Request(site + p), env, ctx, L))
         .catch((e) => console.error('site webhooks', e)));
+      // the stream's Twitch Predictions (src/streambets.js): a bet left running when the stream stopped, settled
+      // (one query when there is none)
+      ctx.waitUntil(env.DB.prepare(`SELECT 1 AS x FROM stream_bets WHERE status IN ('open', 'locked') LIMIT 1`).first()
+        .then((r) => r && betsCron(env, (p) => route(new Request(site + p), env, ctx, L), t))
+        .catch((e) => console.error('stream bets', e)));
     }
     // credits (CREDITS_FROM): a finished day's wager daily
     ctx.waitUntil(settleDays(env, t, (d, s) => buildLeaderboard(env, d, s)).catch((e) => console.error('credits', e)));
@@ -2370,5 +2432,7 @@ export default {
     if (at.getUTCMinutes() === 45) ctx.waitUntil(scheduleAhead(env, t).catch((e) => console.error('schedule ahead', e)));
     // the ranked sessions' chats, erased once a session is over (src/liverallies.js trimChat): once an hour
     if (at.getUTCMinutes() === 55) ctx.waitUntil(trimChat(env, t).catch((e) => console.error('ranked chat trim', e)));
+    // the World Rally Series' podiums and champions once a round or a season is over (src/wrsapi.js): every 30 minutes
+    if (at.getUTCMinutes() % 30 === 20) ctx.waitUntil(wrsTick(env, t).catch((e) => console.error('wrs awards', e)));
   },
 };

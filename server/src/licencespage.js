@@ -1,7 +1,7 @@
 // /licences (/career/licences goes there): LICENCES on the website, a page of its own (src/licences.js): the five licences, Rookie to
 // World, each test with what it teaches, its stage, car and conditions, its medal times, my best, and its board. Driven
-// in the app (the game's CAREER tab): the stage is made on the driver's PC. Hidden for now: linked from nowhere
-// (src/index.js).
+// in the app (the game's CAREER tab): the stage is made on the driver's PC. Linked from the header's Competitions
+// (src/header.js); docs/career.md.
 //
 // The look (the user, 7 Dec 2026: "take inspiration from trackmania menu ... black white"; "put some effort in
 // presentation ... some shots of the stages for each challenge ... the licence banner is a bit too basic"):
@@ -140,6 +140,25 @@ const CSS = `<style>
 .medal.bronze{background:#C8814A;color:#140A02;border-color:#C8814A}
 .lb{width:100%;border-collapse:collapse;margin-top:6px}.lb td,.lb th{border-top:1px solid #1f1f23;padding:6px 8px 6px 0;text-align:left;font-size:14px}
 .lb th{color:var(--fg2);font-weight:600;font-size:12px}.lb .r{text-align:right}
+/* a phone (the user, 14 Dec 2026: "the licences page looks bad on the phone"): nothing wider than the screen (minmax(0,1fr):
+   a column no wider than its share, whatever its longest word), the big words smaller, the card's lines closer */
+@media(max-width:900px){.lhero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:620px){
+  .csub{width:auto;max-width:100%;overflow-x:auto}.csub a{padding:9px 12px;letter-spacing:.12em;white-space:nowrap}
+  .lhero{padding:22px 16px 18px;min-height:0;gap:18px}.lhero .road{width:520px;height:240px}
+  .lhero h1{font-size:54px}.lhero h1 i.beta{font-size:13px;margin-left:10px;padding:4px 8px 3px}
+  .lhero h1 span{font-size:15px;letter-spacing:.22em}.lhero p{font-size:15px}
+  .steps div{padding:7px 10px;font-size:12px}
+  .lcard .band{height:36px;padding:0 14px;font-size:12px}.lcard .em{left:14px;top:50px;transform:scale(.8);transform-origin:0 0}
+  .lcard .cls{left:80px;top:46px}.lcard .cls b{font-size:34px}.lcard .who{left:80px;top:104px}.lcard .who b{font-size:16px}
+  .lcard .row{left:14px;right:14px;bottom:12px}.lcard .no{left:14px;bottom:30px}
+  .lcard .stamp{right:14px;bottom:50px;transform:rotate(-12deg) scale(.8);transform-origin:100% 100%}
+  .lics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lic{padding:10px;gap:0 8px}.lic span{font-size:17px;letter-spacing:.04em;overflow:hidden;text-overflow:ellipsis}.lic i{font-size:11px}
+  .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .sheet .top{grid-template-columns:90px minmax(0,1fr);min-height:0}.sheet .hd{padding:14px}.sheet h2{font-size:30px}
+  .sheet .no{font-size:20px}.sheet .in{padding:14px}.brk{padding:9px 14px}
+}
 </style>`;
 
 const SHOT = { Wales: 'wales', Greece: 'greece', Alsace: 'alsace', Sweden: 'sweden', 'Monte Carlo': 'monte-carlo' };

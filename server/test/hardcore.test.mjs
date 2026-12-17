@@ -4,8 +4,8 @@
 // node --test test/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { HC, HC_LEVELS, HC_RULES, NAME, hardcoreApi, hardcoreTick, isDayTrack, parseHcId, pickHardcore, splitsOf, stageNames }
-  from '../src/hardcore.js';
+import { HC, HC_RULES, NAME, hardcoreApi, hardcoreTick, isDayTrack, parseHcId, pickHardcore, splitsOf } from '../src/hardcore.js';
+import { REMIX_LEVELS as HC_LEVELS, stageNames } from '../src/remixstages.js';
 import { CREDITS, LABELS } from '../src/credits.js';
 import { fakeD1, sid } from './faked1.mjs';
 
@@ -37,7 +37,7 @@ test('the day\'s pick: a checked level, a 6-digit seed, a length the road allows
     assert.deepEqual(p, pickHardcore(date, hash));
     seen.add(p.level);
   }
-  assert.equal(seen.size, HC_LEVELS.filter((l) => l.daily !== false).length, 'every level comes up');
+  assert.equal(seen.size, HC_LEVELS.filter((l) => l.level !== 'MonteCarloS1Bollene').length, 'every level comes up');
   assert.ok(!seen.has('MonteCarloS1Bollene'), 'Bollene: in events only (steps at its joins)');
 });
 
@@ -45,7 +45,7 @@ test('the days vary: never one rally two days running, every stage once in each 
   const lv = (d) => HC_LEVELS.find((l) => l.level === pickHardcore(new Date(T0 + d * D).toISOString().slice(0, 10), hash).level);
   const days = Array.from({ length: 400 }, (_, d) => lv(d));
   for (let d = 1; d < days.length; d++) assert.notEqual(days[d].rally, days[d - 1].rally, `day ${d}`);
-  const daily = HC_LEVELS.filter((l) => l.daily !== false).length;
+  const daily = HC_LEVELS.filter((l) => l.level !== 'MonteCarloS1Bollene').length;
   const start = days.findIndex((_, d) => Math.floor((T0 / D + d) / 4) % 2 === 0 && (T0 / D + d) % 4 === 0);
   for (let d = start; d + daily <= days.length; d += daily) {
     assert.equal(new Set(days.slice(d, d + daily).map((l) => l.level)).size, daily, `8 days from ${d}`);
@@ -300,4 +300,20 @@ test('the next remixer (ACR DAILY\'s own build) from its day, for apps that can 
   assert.equal(remixerFor(dated, '2026-12-14', p, newApp), '0.4.5-acrd.14');
   assert.equal(remixerFor(dated, '2026-12-14', p, req('0.4.3,0.4.5-acrd.1,0.4.5-acrd.12')), '0.4.5-acrd.12');
   assert.equal(remixerFor({ ...env, HC_REMIXER_NEXT: '0.4.5-acrd.14@not-a-day' }, '2026-12-14', p, newApp), '0.4.3');
+});
+
+test('its last day (HARDCORE_UNTIL): on to the end of it, then off by itself, testers too; a run of it still taken for half an hour', async () => {
+  const w = world({ HARDCORE_UNTIL: DAY, HARDCORE_TESTERS: sid(1), HARDCORE_TESTERS_FROM: DAY });
+  const end = Date.parse(DAY + 'T00:00:00Z') + D;
+  assert.equal((await w.call('GET', '/api/hardcore', { who: 1, now: end - 1000 })).data.on, true);
+  const ch = (await w.call('POST', '/api/hardcore/start', { who: 1, body: {}, now: end - H / 4 })).data.ch;
+  await w.call('POST', '/api/hardcore/start', { who: 2, body: {}, now: end - H / 4 });
+  for (const who of [null, 1, 2]) assert.deepEqual((await w.call('GET', '/api/hardcore', { who, now: end })).data, { on: false });
+  assert.equal((await w.call('POST', '/api/hardcore/start', { who: 1, body: {}, now: end })).status, 409, 'no new go');
+  const r = await w.call('POST', '/api/hardcore/runs', { who: 1, body: run(ch, 300000), now: end + H / 4 });
+  assert.equal(r.data.status, 'finished', JSON.stringify(r.data));
+  assert.equal((await w.call('POST', '/api/hardcore/runs', { who: 2, body: run(ch, 300000), now: end + H })).status, 409, 'too late');
+  await hardcoreTick(w.env, end + 2 * H, {});
+  assert.equal(w.db.prepare('SELECT state FROM hc_runs WHERE steam_id = ?').get(sid(2)).state, 'dnf');
+  assert.equal(w.db.prepare('SELECT COUNT(*) AS n FROM hc_days WHERE date > ?').get(DAY).n, 0, 'no stage for the day after');
 });

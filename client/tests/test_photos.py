@@ -19,7 +19,12 @@ PARTS += ('replay', 'codriver')          # (26 Nov 2026: the REPLAY tile, a TV h
 # (Oxmod's Thierache stages: in-game screenshots of his stages, credited to him, 25 Nov 2026)
 SCREENSHOTS = ('thierache', 'chemin-erables')
 PARTS += SCREENSHOTS
-PARTS += ('remix',)                      # (REMIX's card: the website's banner, five remixed stages, 3 Dec 2026)
+# (the overtake.gg stages' banners: in-game screenshots of each from its start, credited to whose stage it is, its page
+# linked, 14 Dec 2026)
+OVERTAKE_SHOTS = {'neyte-frencq-widehem': "Neyte's", 'neyte-bernieulles-rollez': "Neyte's",
+                  'neyte-camiers-longvilliers': "Neyte's", 'seby31-crequy': "Seby31's", 'janvi-demo': "JAnVi Sim Tech's"}
+PARTS += tuple(OVERTAKE_SHOTS)
+PARTS += ('remix',)                     # (REMIX's card: the website's banner, five remixed stages, 3 Dec 2026)
 # (CAREER's art, drawn for ACR DAILY: tools/career_art/render-tiles.cjs, 13 Dec 2026)
 PARTS += ('career-ladder', 'career-pro', 'career-licence', 'career-banner')
 RALLIES = ('Monte Carlo', 'Greece', 'Alsace', 'Wales', 'Livigno')
@@ -40,6 +45,11 @@ class Photos(unittest.TestCase):
             if key in SCREENSHOTS:
                 self.assertEqual(p['licence'], 'In-game screenshot', key)
                 self.assertTrue('Oxmod' in p['author'] and p['url'] == 'https://www.patreon.com/cw/oxmod', key)
+                continue
+            if key in OVERTAKE_SHOTS:
+                self.assertEqual(p['licence'], 'In-game screenshot', key)
+                self.assertIn(OVERTAKE_SHOTS[key], p['author'])
+                self.assertTrue(p['url'].startswith('https://www.overtake.gg/downloads/'), key)
                 continue
             self.assertIn(p['licence'], FREE + ((SHARE_ALIKE[key],) if key in SHARE_ALIKE else ()), key)
             self.assertTrue(p['author'] and p['title'] and p['url'].startswith(

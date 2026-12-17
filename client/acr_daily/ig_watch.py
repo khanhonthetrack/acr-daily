@@ -566,6 +566,18 @@ def _driver_bar(w, fol, now, codes, country, team=None, car_id=None, pop_below=F
     return size(col(row(sp(fill=1), pop, pad=[0, 0, 0, 6]) if pop else None, bar), w=BAR_W)
 
 
+def _free_keys():
+    """FREE CAM's keys, bottom right (mod freecam.lua): what each does, one under the other."""
+    def line(keys, what):
+        return row(size(txt(keys, 14, 'bold', WHITE, sp=60, va='c'), w=150), txt(what, 14, 'semi', SOFT, va='c'),
+                   pad=[0, 3, 0, 0])
+    return box(col(txt(_('FREE CAM'), 18, 'bold', WHITE, sp=120),
+                   line(_('MOUSE'), _('look around')), line('W A S D', _('fly')), line('E / Q', _('up / down')),
+                   line(_('WHEEL'), _('flying speed')), line('SHIFT / CTRL', _('faster / slower')),
+                   line(_('RIGHT MOUSE'), _('zoom')), al='l'),
+               bg=NAVY, a=NA, p=[18, 12, 22, 14], va='b')
+
+
 def _menu(w, fol):
     """The spectator menu: its lines, the one on lit (Up / Down), each changed with Left / Right."""
     vals = {
@@ -1418,12 +1430,16 @@ def overlay(ig):
     hint = None
     if menu is None and not w.copilot():
         hint = txt(_('LEFT / RIGHT: replay 10 s  ·  ENTER: menu') if getattr(w, 'replay', None) is not None else
-                   _('LEFT / RIGHT: driver  ·  UP / DOWN: camera  ·  ENTER: menu'), 12, 'semi', SOFT, pad=[0, 6, 0, 0])
+                   _('LEFT / RIGHT: fly to a driver  ·  F: back  ·  ENTER: menu') if w.free() else
+                   _('LEFT / RIGHT: driver  ·  UP / DOWN: camera  ·  F: free cam  ·  ENTER: menu'), 12, 'semi', SOFT,
+                   pad=[0, 6, 0, 0])
     # (no words of the commentators on screen: the user, 1 Dec 2026: "you don't need to write transcripts of what
     # commentators say. It's annoying")
     # (who the two are: on the titles now, not over the coverage; tvshow.hosts_cards)
     corner = col(menu, sp(h=14) if menu else None, mark, hint, va='b')
-    if fol is not None:
+    if w.free():                                   # (FREE CAM: on nobody: no driver's bar or dash, how to fly it instead)
+        bottom = row(corner, sp(fill=1), _free_keys(), va='b')
+    elif fol is not None:
         dash = w and fol.dash_at(now)
         car_id = (w.ch() or {}).get('carId')
         for c in held.get('cars') or ():           # (an event of many cars: the followed one's own)
@@ -1717,9 +1733,11 @@ def start_ranked(ig, key, no, routes_ready=False, crew=None):
         return
     stages = []
     n = held['ranked']['stages'] or no
+    from .ig_rtv import same_rally
+    v = (getattr(a, 'lr_data', None) or {}).get(key) or {}
     for k in range(no, n + 1):
         h = _ranked_held(a, key, k)
-        if h is None:
+        if h is None or (k > no and not same_rally(v, no, k)):     # (another country, or a rally of its own: later)
             break
         stages.append(dict(ingamedrive.daily_stages(h['ch'])[0], service=False))
     ch = held['ch']

@@ -333,6 +333,53 @@ class Built(unittest.TestCase):
         self.assertIn('SG418302L6000HafrenSouth', json.dumps(wales))   # (the game's row it adds its stage to: kept)
         self.assertTrue(sl.REMIXER.match('pakchunk99-Tables_Stagegen_9999_P'))    # (its later name)
         self.assertFalse(sl.REMIXER.match('pakchunk99-SG418302L6000HafrenSouth_Stagegen_9_P'))
+        # its tables made again right after the list (remix.refresh_tables), from the same sets: the list noted as
+        # theirs still (resign), not made again at every start of the app (14 Dec 2026)
+        self.assertFalse(sl.stale(self.game))
+        with open(os.path.join(self.mods, remixer + '.ucas'), 'ab') as f:
+            f.write(b' made again')
+        self.assertTrue(sl.stale(self.game))
+        sl.resign(self.game)
+        self.assertFalse(sl.stale(self.game))
+
+    def test_acr_remixers_tables_above_ours_are_left_out_of_it(self):
+        # (issue #140, 14 Dec 2026: a whole licence put in at once, then the game crashed as it started, on 0.2.15 and
+        # on this PC. ACR Remixer's _9999_P loads over our list and its install writes its tables from ours: with its
+        # rows in ours, every remixed stage was in the game's tables twice, and the last licence's stages, taken out as
+        # the new ones went in, came back from the list made before)
+        for stem in ('zz_acrxs_lousa_registry_P', 'pakchunk99-SandoRegistry_2_P', 'pakchunk99-WrcgStages_P'):
+            for x in sl.EXTS:
+                os.remove(os.path.join(self.sets[stem][0], stem + '.' + x))
+            del self.sets[stem]
+        remixer = 'pakchunk99-Tables_Stagegen_9999_P'
+        self.sets[remixer] = (self.mods, [TRACKS, LEVELS], [
+            row('Wales', 'W', 'SGNEBCD1D14HafrenSouth'), row('SGNEBCD1D14HafrenSouth', 'Wales'),
+            row('AcrXsLn02r0', 'London')])
+        self.put(self.mods, remixer, index(TRACKS, LEVELS))
+        self.put(self.mods, 'pakchunk99-SGNEBCD1D14HafrenSouth_Stagegen_9_P', b'a stage')
+        found = sl.carriers(self.game)
+        self.assertTrue(sl.remixer_above(found))
+        self.assertFalse(sl.remixer_above([(os.path.join(self.mods, 'pakchunk99-Tables_Stagegen_9_P'), [TRACKS])]))
+        self.assertFalse(sl.needed(self.game), 'its tables and one set: the game takes its copy, no list needed')
+        self.sets['tossasantfeliudemo_P'] = (self.mods, [TRACKS, LEVELS], 'WrcgTossa')
+        self.put(self.mods, 'tossasantfeliudemo_P', index(TRACKS, LEVELS))
+        self.assertTrue(sl.needed(self.game), 'two sets: our list (the copy its tables are written from)')
+        sl.build(self.game, self.tool, run=self.fake)
+        self.assertNotIn([remixer], [stems for stems, _n in self.read], 'its tables never read into our list')
+        tracks = [r['Name'] for r in sl._rows(self.written['DT_Tracks.uasset'])]
+        self.assertEqual(tracks, ['Wales', 'AcrXsLn02r0', 'WrcgTossa'], 'no row of its own in our list')
+        self.assertEqual(sl._rows(self.written['DT_Tracks.uasset'])[0], row('Wales', 'W'))
+        self.assertFalse(sl.stale(self.game))
+        # its tables written again (a stage put in or taken out: its install) don't make our list stale
+        with open(os.path.join(self.mods, remixer + '.ucas'), 'ab') as f:
+            f.write(b' made again')
+        self.put(self.mods, 'pakchunk99-SGN0000BEEFHafrenSouth_Stagegen_9_P', b'another stage')
+        self.assertFalse(sl.stale(self.game))
+        # a list made before (its rows in it, its signature without 'remixer:above'): made again once
+        s = settings.load()
+        s[sl.SETTING] = s[sl.SETTING].replace(';remixer:above', ';remixed:SGNEBCD1D14HafrenSouth')
+        settings.save(s)
+        self.assertTrue(sl.stale(self.game))
 
     def test_a_remixed_stage_not_whole_in_the_game_is_left_out(self):
         # (a driver, 11 Dec 2026: ACR Remixer building 15 stages at once, stopped and the game closed under it; then no

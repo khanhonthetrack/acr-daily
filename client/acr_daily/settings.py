@@ -34,6 +34,8 @@ DEFAULTS = {
     'autoDrive': False,
     # replays (replays.py): every run kept as one (on), the newest `keep`; a steward's request sent by itself or asked
     'replays': {'on': True, 'keep': 100, 'send': 'auto'},
+    # the post-race interview after a run (questionnaire.py): asked, or never
+    'interview': True,
     'admin': False,
     'adminKey': '',
 }

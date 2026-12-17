@@ -224,22 +224,26 @@ def surface_over(T: np.ndarray, pts: np.ndarray) -> np.ndarray:
     C = T[:, :, :2].mean(1)
     R = np.linalg.norm(T[:, :, :2] - C[:, None], axis=2).max(1)
     tree = cKDTree(pts[:, :2])
-    for i in np.flatnonzero(R > 0):
-        ii = np.asarray(tree.query_ball_point(C[i], R[i]), int)
-        if not len(ii):
+    # (many triangles at a time, each step as it was for one: the same numbers to the last bit)
+    v0, v1 = T[:, 1, :2] - T[:, 0, :2], T[:, 2, :2] - T[:, 0, :2]
+    den = v0[:, 0] * v1[:, 1] - v1[:, 0] * v0[:, 1]
+    todo = np.flatnonzero((R > 0) & (den != 0))
+    for at in range(0, len(todo), 20000):
+        tri = todo[at : at + 20000]
+        hits = tree.query_ball_point(C[tri], R[tri])
+        n = np.fromiter(map(len, hits), np.int64, len(hits))
+        if not n.sum():
             continue
-        a, b_, c = T[i]
-        v0, v1, v2 = b_[:2] - a[:2], c[:2] - a[:2], pts[ii, :2] - a[:2]
-        den = v0[0] * v1[1] - v1[0] * v0[1]
-        if den == 0:
-            continue
-        u = (v2[:, 0] * v1[1] - v1[0] * v2[:, 1]) / den
-        v = (v0[0] * v2[:, 1] - v2[:, 0] * v0[1]) / den
+        ii = np.fromiter((x for h in hits for x in h), np.int64, int(n.sum()))
+        t = np.repeat(tri, n)
+        a, e0, e1, dt = T[t, 0], v0[t], v1[t], den[t]
+        v2 = pts[ii, :2] - a[:, :2]
+        u = (v2[:, 0] * e1[:, 1] - e1[:, 0] * v2[:, 1]) / dt
+        v = (e0[:, 0] * v2[:, 1] - v2[:, 0] * e0[:, 1]) / dt
         inside = (u >= 0) & (v >= 0) & (u + v <= 1)
-        if inside.any():
-            z = a[2] + u * (b_[2] - a[2]) + v * (c[2] - a[2])
-            k = ii[inside]
-            out[k] = np.maximum(out[k], z[inside] - pts[k, 2])
+        z = a[:, 2] + u * (T[t, 1, 2] - a[:, 2]) + v * (T[t, 2, 2] - a[:, 2])
+        k = ii[inside]
+        np.maximum.at(out, k, z[inside] - pts[k, 2])
     return out
 
 

@@ -613,7 +613,10 @@ class GhostOverlay:
             names = {cid: (label, colour, bool(seen or cfg.get('always')), self._flag_png(countries.get(cid)))
                      for cid, _p, colour, label, seen, _c in cars}
             cmp = self._compare_colours() if self._watching() else {}
-            if self._watching() and not cmp:         # (WATCH: no name over the car followed, the broadcast says who it
+            free = self._watching() and self.app.watch.free()
+            if free:                                 # (FREE CAM: everyone's name, wherever they are: that's what it is for)
+                names = {cid: (n[0], n[1], True, n[3]) for cid, n in names.items()}
+            elif self._watching() and not cmp:         # (WATCH: no name over the car followed, the broadcast says who it
                 names.pop(self.app.watch.ghost_id(), None)   # is: the user, 21 Nov 2026)
             for cid, colour in cmp.items():          # (TV's comparison: both named over their cars, red and blue, seen
                 if cid in names:                     # through anything: the user, 3 Dec 2026, "highlight the two cars")
@@ -748,6 +751,8 @@ class GhostOverlay:
         for cid, pose, _c, _l, _s, _car in cars:
             if cid == target:
                 centre = pose[:3]
+        if target is not None and self.app.watch.free() and self.app.watch.cam_at is not None:
+            centre = self.app.watch.cam_at               # (FREE CAM: the cars round the camera)
         for cid, pose, _c, _l, _s, car in cars:
             d = -1e9 if cid == target else math.dist(centre, pose[:3])
             if d <= gc.MAX_DRAW_M or (cid in shown and d <= DRAW_OUT_M):
@@ -802,6 +807,7 @@ class GhostOverlay:
                 wt = getattr(getattr(self, 'app', None), 'watch', None)
                 if wt is not None and wt.on:              # (WATCH: the camera shot the mod's director is on)
                     wt.seen_shot((groups.get('W') or [None])[0])
+                    wt.cam_at = (vals[0] / 100.0, vals[2] / 100.0, vals[1] / 100.0)   # (the game's X, Y, Z in cm)
         except (ValueError, IndexError):
             pass
         vals = getattr(self, '_cam_vals', None)
@@ -855,7 +861,7 @@ class GhostOverlay:
             target = w.ghost_id()
             if not (target and any(c[0] == target for c in cars)):
                 target = '-'                            # (nobody to follow yet: the game's race display away all the same)
-            cam = w.cam_name()
+            cam = w.cam_word()
             if cam == 'auto':                           # (TV's replay: one camera from outside the car, all through it;
                 from . import tvshow                    # AUTO picked the bonnet over a car stuck in a snow bank: the
                 clip = tvshow.director.clip             # replay showed a snow bank, 1 Dec 2026)

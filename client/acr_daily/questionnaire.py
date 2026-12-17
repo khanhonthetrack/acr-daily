@@ -59,6 +59,18 @@ def by_id(qid):
     return next((q for q in pool() if q['id'] == qid), None)
 
 
+def wanted(app):
+    """SETTINGS > Post-race interview: asked after a run (on at first), or never."""
+    return (getattr(app, 's', None) or {}).get('interview', True) is not False
+
+
+def turned_off(app):
+    """Switched off in SETTINGS: the one up goes, as LATER does it (one being sent still goes)."""
+    z = pending(app)
+    if z is not None and z.get('state') in ('ask', 'failed'):
+        later(app)
+
+
 def offer(app, o, title=None, early=False):
     """A run that can be answered on (commentui.offer_comment's offer: {on, what, kind, short}): the post-race
     interview, on the stage after the finish (stage_panel) and on the menu's pages. early: offered at the finish line,
@@ -76,6 +88,8 @@ def offer(app, o, title=None, early=False):
             z['ready'] = True
             if z.get('state') == 'queued':            # (SEND pressed before the run was in: sent now)
                 pump(app)
+        return
+    if not wanted(app):                               # (off in SETTINGS: no window after a run, of any kind)
         return
     rate_only = o.get('kind') in RATE_ONLY
     full = o.get('kind') in FULL_KINDS

@@ -433,12 +433,25 @@ export function leaguesPage(env) {
   <p class="note">${t("Drive a rally anyone made, or the rounds of a championship. One go per driver, the game's times count. Every rally is in everyone's app, under RALLIES: a private one needs its code.")}</p>
   <div class="row" style="margin-top:16px" id="topb"></div>
   <div class="legend"><span class="kindtag champ">${t('Championship')}</span><span class="kindtag rally">${t('Rally')}</span></div></div>
+  <style>
+  /* a phone (the user, 14 Dec 2026: how the rallies page looks on a phone): the open rallies and the championships in two
+     tabs (the championships were 20 rallies down), as the driver page's; both lists as before on a wider screen */
+  nav.rtabs{display:none}
+  @media(max-width:700px){
+    nav.rtabs{display:flex;gap:2px;margin:30px 0 0;border-bottom:1px solid var(--line2)}
+    nav.rtabs button{flex:1;background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--fg2);
+      font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:13px 6px;cursor:pointer}
+    nav.rtabs button.on{color:var(--fg);border-bottom-color:var(--acc)}nav.rtabs i{font-style:normal;color:var(--fg3);margin-left:4px}
+    section.rsec>h2{display:none}section.rsec{margin-top:14px}section.rsec.off{display:none}}
+  </style>
   <h2>${t('Yours')}</h2><div id="mine"></div>
-  <h2>${t('Open rallies')}</h2><div id="ral"></div>
-  <h2>${t('Championships')}</h2><div id="pub"></div>
+  <nav class="rtabs" id="rtabs" role="tablist"><button type="button" role="tab" data-t="ral" class="on">${t('Open rallies')}<i id="nral"></i></button>
+    <button type="button" role="tab" data-t="pub">${t('Championships')}<i id="npub"></i></button></nav>
+  <section class="rsec" data-t="ral"><h2>${t('Open rallies')}</h2><div id="ral"></div></section>
+  <section class="rsec off" data-t="pub"><h2>${t('Championships')}</h2><div id="pub"></div></section>
   <div class="grid" style="margin-top:22px">
     <div class="card" id="champcard"><h3>${t('Create a championship')}</h3><div id="create"></div></div>
-    <div class="card"><h3>${t('Private rally code')}</h3>
+    <div class="card" id="codecard"><h3>${t('Private rally code')}</h3>
       <label><span>${t('Code')}</span><input type="text" id="code" placeholder="ABCD-EFGH" maxlength="12" autocomplete="off"></label>
       <div class="row" style="margin-top:12px"><button class="btn" id="joinb">${t('Enter code')}</button></div><div class="msg" id="joinmsg"></div></div>
   </div>`, `
@@ -449,7 +462,16 @@ export function leaguesPage(env) {
     {k:'by',h:${tq('Organizer')},w:'minmax(0,1fr)',mid:1},{k:'drivers',h:${tq('Drivers')},w:'70px',cls:'num',desc:1},{k:'when',h:${tq('Status')},w:'184px',cls:'st'}];
   var CCOLS=[{k:'name',h:${tq('Name')},w:'minmax(0,2.4fr)',cls:'nm'},{k:'by',h:${tq('Organizer')},w:'minmax(0,1.2fr)'},
     {k:'events',h:${tq('Events')},w:'70px',cls:'num',desc:1},{k:'drivers',h:${tq('Drivers')},w:'70px',cls:'num',desc:1},{k:'when',h:${tq('Status')},w:'176px',cls:'st'}];
-  function rallyRow(x){var car=x.car||x.carClass;
+  // (a phone's tabs: the list in the address, #championships)
+  function rtab(k,keep){[].forEach.call(document.querySelectorAll('#rtabs button'),function(b){var on=b.dataset.t===k;b.className=on?'on':'';b.setAttribute('aria-selected',on?'true':'false')});
+    [].forEach.call(document.querySelectorAll('section.rsec'),function(s){s.classList.toggle('off',s.dataset.t!==k)});
+    if(keep)history.replaceState(null,'',location.pathname+location.search+(k==='pub'?'#championships':''))}
+  [].forEach.call(document.querySelectorAll('#rtabs button'),function(b){b.onclick=function(){rtab(b.dataset.t,true)}});
+  if(location.hash==='#championships')rtab('pub');
+  // a long list of classes ("H3 or H2 or H1 or B2 ..."): the first two and how many more (the whole list on its page and
+  // in the tooltip)
+  function shortCar(c){var p=String(c||'').split(' or ');return p.length>3?p.slice(0,2).join(' or ')+' +'+(p.length-2):c}
+  function rallyRow(x){var car=x.car||shortCar(x.carClass);
     return {href:'/e/'+x.id,cls:'k-rally',
       v:{name:x.name,rally:TD(x.rally),car:car,stages:x.stages,by:x.owner,drivers:x.drivers,when:x.status==='open'?x.closes:x.status==='upcoming'?1e14+x.opens:2e14},
       c:{name:nameCell(x.name,x.public?null:lockBadge(${tq('Private: drivers need its code')})),rally:TD(x.rally),car:car,
@@ -500,12 +522,15 @@ export function leaguesPage(env) {
     // every championship, public and private (0043): ACR Daily's own first, then the most drivers
     var all=j.public.concat(j.private||[]).sort(function(a,b){return (b.official?1:0)-(a.official?1:0)||b.members-a.members});
     champs($('pub'),all,${tq('No championships yet.')});
+    $('nral').textContent=j.rallies.length?String(j.rallies.length):'';$('npub').textContent=all.length?String(all.length):'';
     // mine: my rallies, then my championships, a list each (their columns differ)
     if(me){var m=$('mine');m.innerHTML='';
       if(!j.myRallies.length&&!j.mine.length)m.appendChild(el('div','empty',${tq('Nothing yet: create a rally, or join a championship below.')}));
       else{if(j.myRallies.length)rallies(m.appendChild(el('div')),j.myRallies);if(j.mine.length)champs(m.appendChild(el('div','sbgap')),j.mine)}}
     var tb=$('topb');tb.innerHTML='';var cr=el('a','btn',${tq('Create a rally')});cr.href='/rallies/new';tb.appendChild(cr);
     if(j.organizer){var cc=el('a','btn ghost',${tq('Create a championship')});cc.href='#champcard';tb.appendChild(cc)}
+    // (a private rally's code: its box is at the foot of the page, far down on a phone)
+    var ec=el('a','btn ghost',${tq('Enter a code')});ec.href='#codecard';ec.onclick=function(e){e.preventDefault();$('codecard').scrollIntoView({behavior:'smooth'});setTimeout(function(){$('code').focus({preventScroll:true})},400)};tb.appendChild(ec);
     create(me,j.organizer)})}
   account().then(function(me){
     if(!me){$('mine').innerHTML='';add($('mine'),el('div','empty',${tq('Sign in with Steam to see your rallies and championships, or create a rally.')}+' '),steamBtn());
@@ -695,6 +720,7 @@ export function leaguePage(id, env, meta = {}) {
   // ---- on the organizers' own site (src/embeds.js, src/publicapi.js): an embed's code to copy, and the same as data
   function embedBox(c,l){add(c,el('h3',null,${tq('On your own site')}));
     add(c,el('p','note',${tq("Put the standings, an event's results or its live timing on your own page: copy the code into it. It keeps itself up to date.")}));
+    if(l.hidden)add(c,el('p','note',${tq("This championship is hidden: the code carries a key that shows its standings and results to whoever sees your page. Nobody can join with it.")}));
     var f=el('div','row'),what=el('select'),pick=el('select'),th=el('select');
     [['standings',${tq('Standings')}],['results',${tq('Results')}],['live',${tq('Live timing')}]].forEach(function(x){var o=el('option',null,x[1]);o.value=x[0];what.appendChild(o)});
     [['dark',${tq('Dark')}],['light',${tq('Light')}]].forEach(function(x){var o=el('option',null,x[1]);o.value=x[0];th.appendChild(o)});
@@ -707,9 +733,9 @@ export function leaguePage(id, env, meta = {}) {
     function show(){var site=location.origin,p,api;
       if(what.value==='standings'){p='/embed/championship/'+id+(pick.value?'?season='+pick.value:'');api='/api/v1/championships/'+id+'/standings'+(pick.value?'?season='+pick.value:'')}
       else{if(!pick.value){code.value='';data.textContent='';return}p='/embed/event/'+pick.value+(what.value==='live'?'/live':'');api='/api/v1/events/'+pick.value+(what.value==='live'?'/live':'')}
-      // a hidden or private one's code in it (its staff see it): without, the embed is an anonymous visitor, who gets
-      // nothing of a hidden championship (#107, 11 Dec 2026)
-      if(l.code&&!l.public){var cq='code='+encodeURIComponent(l.code);p+=(p.indexOf('?')<0?'?':'&')+cq;api+=(api.indexOf('?')<0?'?':'&')+cq}
+      // a hidden one's view key in it (its staff get it): without, the embed is an anonymous visitor, who gets nothing of
+      // a hidden championship; not its code, which would let whoever reads the organizer's page join (#107, 14 Dec 2026)
+      if(l.view){var cq='view='+encodeURIComponent(l.view);p+=(p.indexOf('?')<0?'?':'&')+cq;api+=(api.indexOf('?')<0?'?':'&')+cq}
       if(th.value==='light')p+=(p.indexOf('?')<0?'?':'&')+'theme=light';
       code.value='<iframe src="'+site+p+'" width="100%" height="'+(what.value==='live'?640:560)+'" style="border:0;max-width:100%" loading="lazy" title="ACR Daily"></iframe>';
       data.innerHTML='';add(data,document.createTextNode(${tq('As data:')}+' '));var j=el('a',null,'JSON');j.href=api;j.target='_blank';add(data,j);
@@ -1163,11 +1189,11 @@ export function eventPage(id, env, meta = {}) {
     else if(rk){if(e.league.public&&!e.me.entry)add(a,el('span','muted',${tq("Open to every driver: it is in everyone's app, under RALLIES.")}))}
     else if(!e.me.member){var jl=el('a','btn',F(e.league.public?${tq('Join {0} to take part')}:${tq('Ask to join {0} to take part')},e.league.name));jl.href='/l/'+e.league.id;a.appendChild(jl)}
     var how=$('how');how.innerHTML='';
-    [${tq('Open the ACR Daily app, signed in with Steam.')},
-     F(e.car?${tq('Find the event under {0}.')}:${tq('Find the event under {0} and pick a car.')},'<b>'+(hk==='h2h'||hk==='th2h'?'1V1':hk==='cup'||hk==='tcup'?${tq('CUPS')}:${tq('RALLIES')})+'</b>'),
-     ${tq('Press <b>DRIVE</b>. The app sets up the whole rally in the game.')},
-     ${tq('In the game: <b>Racing › Rally › Rally Weekend › Start Rally</b>.')},
-     ${tq('You can stop between stages and carry on later (Rally Weekend › Resume).')}+' '+${tq('Quit the game from a service park: the game keeps its rally only then. Otherwise it takes the rally back and you drive the stages done again (they count only once).')}].forEach(function(x){var li=el('li');li.innerHTML=x;how.appendChild(li)});
+    // (in the game: ACR DAILY's ONLINE RALLIES tab holds RALLIES, 1V1 and CUPS; ranked and custom sessions are MULTIPLAYER's)
+    [${tq('Start the game from the ACR Daily app, signed in with Steam, and open ACR DAILY from its MULTIPLAYER menu.')},
+     F(${tq('Find the event under {0}.')},'<b>'+(hk==='live'?${tq('MULTIPLAYER')}:${tq('ONLINE RALLIES')}+' › '+(hk==='h2h'||hk==='th2h'?'1V1':hk==='cup'||hk==='tcup'?${tq('CUPS')}:${tq('RALLIES')}))+'</b>'),
+     ${tq('Press <b>DRIVE</b>, pick your car if the event lets you, then <b>START</b>: the game goes to the Service Park with the rally set up. Press START STAGE.')},
+     hk==='live'?null:${tq('You can stop between stages and carry on later: <b>CONTINUE</b> on the event puts you on the next stage.')}+' '+${tq('Quit the game from a service park: the game keeps its rally only then. Otherwise it takes the rally back and you drive the stages done again (they count only once).')}].forEach(function(x){if(!x)return;var li=el('li');li.innerHTML=x;how.appendChild(li)});
     var rt=$('rulestext');rt.innerHTML='';
     [${tq('One go: your first start counts.')},${tq("The game's stage times plus penalties.")},
      ${tq('Retire, restart or drive without the app: DNF.')}+(R.retire?' '+F(${tq('A DNF stays in the results: each stage not driven counts as its slowest time + {0} min.')},R.retire):''),${tq('Damage carries over between service parks.')},
