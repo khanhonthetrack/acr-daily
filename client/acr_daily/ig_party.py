@@ -135,7 +135,7 @@ def _rally(ig, p, d):
         go = (primary(tab_id(TAB, 'turncar'), _('PICK A CAR  ›')) if (t or {}).get('needsCar') else
               primary(tab_id(TAB, 'start'), _('ONE MOMENT…') if wait else _('START  ›')))
         top = box(col(kicker(place, fg=COLOUR), txt(str((t or {}).get('name') or '?').upper(), 56, 'bold', WHITE),
-                      txt(_('Service before this stage: a repaired car.'), 17, 'semi', GOOD) if stage.get('service') else None,
+                      txt(_('Service before this stage: a repaired car.'), 17, 'semi', GOOD) if stage.get('service') else None, _hand(p),
                       row(go, sp(12), quiet(tab_id(TAB, 'skip'), _('LAST CHANCE: SKIP = DNF') if (t or {}).get('skipped') else _('SKIP TURN')), sp(16),
                           txt(_('Then: %s') % ', '.join(then), 17, 'medium', MUTED, va='c', wrap=True, fill=1) if then else None, va='c',
                           pad=[0, 14, 0, 0]),
@@ -177,29 +177,36 @@ def _official(ig, p, d):
 
 
 def _hand(p):
-    """Between two drivers of a daily: who is next, and that the game goes on by itself (party._hand_tick)."""
-    nxt = p.next_seat(p.hand['seat']) if p.hand else None
-    if nxt is None:
+    """Between two drivers: who is next, and that the game goes on by itself (party._hand_tick)."""
+    who, go = p._hand_next()
+    name = (who or {}).get('name')
+    if not name:
         return None
-    name = nxt.get('name') or '?'
-    if not nxt.get('ready'):
+    if go is None:
         return txt(_('Next: %s') % name, 22, 'bold', COLOUR, pad=[0, 8, 0, 4])
     return row(txt(_('%s takes over: on to the Service Park…') % name, 22, 'bold', COLOUR, va='c', fill=1), quiet(tab_id(TAB, 'hold'), _('HOLD'), va='c'),
                va='c', pad=[0, 8, 0, 4])
 
 
 def park(ig):
-    """Over the game's Service Park (ingameapp.stage_overlay): whose go it is, to change seats before START STAGE."""
+    """Over the game's Service Park (ingameapp.stage_overlay): whose turn it is, to change seats before START STAGE."""
     p = _p(ig)
     t = getattr(p, 'turn', None)
-    if not isinstance(t, dict) or t['ran'] or ig._in_menus() or ig.app._on_stage():
+    if p is None or ig._in_menus() or ig.app._on_stage():
         return None
-    once = t['what'] in ('ss1', 'ss2')
-    card = box(col(kicker(_('Party') + ' · ' + dict(EVENTS).get(t['what'], ''), fg=COLOUR), txt(t['name'], 44, 'bold', WHITE, pad=[0, 2, 0, 0]),
-                   txt(_('Change seats now, then START STAGE.'), 20, 'semi', SOFT, pad=[0, 4, 0, 0]),
-                   txt(_('Their one go today, on their account.') if once else _('The time goes on their account.'), 17, 'medium', MUTED, pad=[0, 4, 0, 0])),
-               bg=BG, a=0.9, p=[26, 18, 30, 20])
-    return col(sp(fill=1), row(sp(fill=1), card, sp(w=70)), sp(h=130), fill=1)
+    if isinstance(t, dict) and not t['ran']:
+        what, name = dict(EVENTS).get(t['what'], ''), t['name']
+        more = _('Their one go today, on their account.') if t['what'] in ('ss1', 'ss2') else _('The time goes on their account.')
+    elif p.rally_at():
+        ch = p.rally_at()['ch']
+        what, name, more = 'SS%s' % ch.get('no'), ch.get('who') or '?', _('The damage stays: no repairs here.') if p.service() else None
+    else:
+        return None
+    # (at the right edge, narrow: beside the game's own screens there, its CAR SERVICE and repairs, on a wide screen)
+    card = box(col(kicker(_('Party') + ' · ' + what, fg=COLOUR), txt(name, 36, 'bold', WHITE, wrap=True, pad=[0, 2, 0, 0]),
+                   txt(_('Change seats now, then START STAGE.'), 19, 'semi', SOFT, wrap=True, pad=[0, 4, 0, 0]),
+                   txt(more, 16, 'medium', MUTED, wrap=True, pad=[0, 6, 0, 0]) if more else None), bg=BG, a=0.9, p=[22, 16, 22, 18])
+    return col(sp(fill=1), row(sp(fill=1), size(card, w=330), sp(w=40)), sp(h=130), fill=1)
 
 
 # ---------------------------------------------------------------------- clicks

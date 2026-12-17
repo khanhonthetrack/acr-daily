@@ -487,7 +487,7 @@ class InGameApp:
         except Exception as e:
             from . import waiting
             waiting.note('interview overlay: %r' % (e,))
-        park = None                                    # (PARTY: whose daily it is, at the Service Park: ig_party.py)
+        park = None                                    # (PARTY: whose turn it is, at the Service Park: ig_party.py)
         try:
             from . import ig_party
             park = ig_party.park(self)
@@ -653,14 +653,6 @@ class InGameApp:
             self.cmd['watch'] = True
         from . import ingamedrive
         ingamedrive.note_setup(setup, watching)
-
-    def read_car(self):
-        """The whole car on the start line, read by the mod into ingame-car.json (party.py: a new car, for later)."""
-        self.cmd = {'n': self.cmd['n'] + 1, 'do': 'readcar'}
-
-    def put_car(self, whole):
-        """This whole car put on the one standing on the start line (party.py: the next driver's, after a RESTART)."""
-        self.cmd = {'n': self.cmd['n'] + 1, 'do': 'putcar', 'whole': whole}
 
     def switch_tab(self, d):
         """The tab before (d -1) / after (+1) the one on screen: the game's tab keys and buttons (ingamenav.py)."""
@@ -923,6 +915,9 @@ class InGameApp:
     def _service(self):
         try:
             from . import leagueui
+            party = getattr(self.app, 'party', None)   # (a party rally whose damage stays: no repairs: party.py)
+            if party is not None and party.service():
+                return party.service()
             run = getattr(self.app, 'league_run', None)
             if not run or getattr(self.app, 'drive_target', None) != 'league':
                 return None

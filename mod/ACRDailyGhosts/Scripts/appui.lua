@@ -1558,16 +1558,6 @@ function M.tick(t)
             local ok, e = pcall(drive.put_setup, cmd.n, cmd.setup)
             if not ok then print("[ACRDailyApp] setup: " .. tostring(e) .. "\n") end
         end
-        -- "readcar" / "putcar": the whole car on the start line read, or one put on it (PARTY: each driver their own car on a
-        -- stage started again with RESTART: drive.lua read_car / put_car)
-        if not first and cmd["do"] == "readcar" and drive and drive.read_car then
-            local ok, e = pcall(drive.read_car)
-            if not ok then print("[ACRDailyApp] readcar: " .. tostring(e) .. "\n") end
-        end
-        if not first and cmd["do"] == "putcar" and drive and drive.put_car then
-            local ok, e = pcall(drive.put_car, cmd.n, cmd.whole, tell, t)
-            if not ok then print("[ACRDailyApp] putcar: " .. tostring(e) .. "\n") end
-        end
         if not first and cmd["do"] == "drive" then
             if not drive then
                 tell("drive", tostring(cmd.n) .. " error no drive.lua")

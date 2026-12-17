@@ -32,7 +32,6 @@ _G.ACRDAILY_FLOW_ON("FSM.Flow.RequestNextRace")
 check(_G.ACRDAILY_FINISH ~= nil, "kept for the next stage")
 _G.ACRDAILY_FLOW_ON("FSM.Flow.Restart")
 check(_G.ACRDAILY_FINISH == nil, "let go at a restart")
-check(D.put_car(1, {tyres = {}}, print, 0) == false and D.put_car(1, {car = {}}, print, 0) == true, "only a whole car is put on")
 print = say
 
 -- the car at the line: engine 0.5, one bent bone, a cracked windscreen

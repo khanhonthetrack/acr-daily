@@ -321,7 +321,6 @@ def read_look(path=None):
     return '' if re.sub(r'[DPZ\s]', '', body) == '' else body
 
 
-START_CAR_FILE = 'ingame-car.json'          # the whole car on a start line (drive.lua read_car: party.py)
 FINISH_CAR_FILE = 'ingame-finishcar.json'   # the whole car as it crossed the last finish line (drive.lua capture)
 FINISH_CAR_FRESH_S = 180                     # one older than this isn't the stage just finished
 

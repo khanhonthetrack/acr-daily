@@ -7,7 +7,7 @@ main at 3db2f4bd.
 |---|---|
 | 1. Email sign-in | Built and tested on a local server. Cloudflare sends for acrdaily.com since 17 Dec 2026, and `wrangler.toml` has the address. A test email sent with wrangler arrived; the website itself has not sent one yet. |
 | 2. Phone co-driver | Built and tested on a local server. Translated. |
-| 3. Party rallies | Built and run in the game (17 Dec 2026) with an autopilot: the PARTY page, START, finishes, DNFs and driver swaps. |
+| 3. Party rallies | Built and run in the game (17 Dec 2026) with an autopilot: the PARTY page, a finish with the game's own time, the next driver's Service Park by itself, a damaged car carried on with no repairs there. |
 | 4. Hotseat for official events | Built. SS1 driven in the game from a guest's seat (17 Dec 2026): signed in by email, let in, READY, and the time on their own account, the host's SS1 still open. SS2, CODRIVER and the time trial not yet. |
 
 Still to do:
@@ -170,32 +170,29 @@ The host chooses DAMAGE CARRIES OVER with a repair every 2, 3 or 4 stages, or FR
 now and who is next. It stays up afterwards. Signed-in players find the party on their driver page. Party rallies give no
 rating and no credits.
 
-### Changing drivers in a daily (SS1, SS2)
+### Changing drivers
 
-At the **Service Park** (the user, 17 Dec 2026). The driver finishes, stops at the stop control and goes on from the game's
-results to MAIN MENU, as on any daily, so the game's own time counts with every penalty in it. PARTY comes up by itself, names
-the next driver and, if they are READY, sends the game to their Service Park after 5 seconds (HOLD keeps it there). A panel at
-the Service Park says whose go it is: change seats, then START STAGE. Nothing of theirs is used until their clock starts.
-Whoever is READY goes first, in the order they joined. The CODRIVER daily and the time trial are started from PARTY by hand.
+At the **Service Park** (the user, 17 Dec 2026), in a party rally and in SS1 and SS2 alike:
 
-### Changing drivers in a party rally
+1. The driver finishes, stops at the stop control and goes on from the game's results to MAIN MENU, as always, so the game's
+   own time counts with every penalty in it.
+2. PARTY comes up by itself, names the next driver and sends the game to their Service Park after 5 seconds. HOLD keeps it
+   there. In a daily only a driver who is READY is sent on, in the order they joined; a party rally needs no READY.
+3. A panel at the Service Park says whose turn it is: change seats, then START STAGE.
 
-Each stage's first driver starts from PARTY with START, a full load. Everyone after them gets in with the game's own
-**RESTART**: after the finish the line under the timer says "Next: Gran. Pause and RESTART before the stop control.", and
-the car is back on the start line about 6 seconds later. Past the stop control the game shows its results, which have no
-RESTART: then it's MAIN MENU, and START in PARTY. The app sees the restart and puts the next driver in: their name, a run of their own, and
-their car. Once everyone has driven, the line says so and PARTY has the next stage. With a car each, the game can't change
-the car on a restart, so every turn then starts from PARTY.
+A DNF hands over the same way. The CODRIVER daily and the time trial are started from PARTY by hand.
 
-What the tests in the game showed, and what came of it (`party.py` `_swap`, `drive.lua` `read_car` / `put_car`):
+In a rally whose damage stays, each driver's own car is put on at their Service Park, and the park has no repair time: it is
+there to change seats, not for a free repair. Tyres can be changed. A stage with a service before it starts with a repaired
+car.
 
-| Seen | So |
-|---|---|
-| RESTART gives back the car the stage first started with. | Each driver's own car is put on from the app. A new one is read on the first start line and kept for whoever has none. |
-| After a finish, the mod gave the finished car to the game's next start, so the third driver got the first one's wreck. | The mod lets the finished car go when the game restarts. |
-| RESTART throws the game's result away before it is saved: a finished run became a DNF. | The time at the finish line counts as soon as the stage restarts, with the penalties as they stood at the line. The game adds 15 s for standing still after it. |
-| Calling the game's restart from the mod crashed the game. | The host presses RESTART. |
-| RESTART during a run | It is that driver's DNF, and the next one is in. |
+A stage costs each driver a load, about 35 seconds. Until 17 Dec 2026 the next driver got in with the game's RESTART, in
+about 6 seconds. That lost the game's own result and the penalties after the line. From those tests:
+
+- RESTART throws the game's result away before it is saved. Pressed after a finish all the same, the time at the finish line
+  counts (`party.py` `_settle`), and what is driven after it doesn't.
+- After a finish, the mod gave the finished car to the game's start after the next: the mod now lets it go on a restart.
+- Calling the game's restart from the mod crashed the game.
 
 ## 4. Hotseat for official events
 

@@ -2836,9 +2836,6 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             else:
                 self.overlay.set_alert('')
             self.overlay.set_progress(None)
-        elif s == 'wait' and getattr(self, 'party', None) is not None and self.party.handing_over():
-            self.overlay.set_alert('')             # (a party rally: RESTART is how the next driver gets in, party.py)
-            self.overlay.set_progress(None)
         elif s == 'wait':
             self.overlay.set_alert(OFFICIAL_HEAD, OFFICIAL_ALERT, 'warn')
             self.overlay.set_progress('wait', colour=SLOW)
