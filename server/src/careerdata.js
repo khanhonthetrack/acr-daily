@@ -321,6 +321,9 @@ export const ECON = {
   // 20 %, more than any of them pays: 17 Dec 2026)
   historicRentShare: 0.1,
 };
+/** A repair's parts in words ('Gearbox, Front lights'; more than four: 'all 18 parts'), from the game's own names. */
+export const partName = (p) => (p === 'GearBox' ? 'Gearbox' : String(p).replace(/(?<=[a-z])(?=[A-Z])/g, ' ').replace(/(?<=.)([A-Z])/g, (c) => c.toLowerCase()));
+export const partWords = (lines) => (lines.length > 4 ? `${lines.length} parts` : lines.map((l) => partName(l.part)).join(', '));
 export const PART_WEIGHT = { engine: 3, gearbox: 2, turbo: 2, radiator: 1 };
 export const partWeight = (part) => {
   const p = String(part).toLowerCase();

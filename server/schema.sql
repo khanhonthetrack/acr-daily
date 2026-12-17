@@ -89,6 +89,16 @@ CREATE TABLE IF NOT EXISTS logins (
   code      TEXT                        -- sha256 (hex) of the one-time code the browser takes back to the app
 );
 
+-- Signing in the PC with a phone (src/qrlogin.js): a code the phone said yes to. h: sha256 (hex) of the secret only the
+-- PC knows; token: the PC's new session, until the PC has picked it up (then NULL). Kept 15 minutes, so a code is
+-- approved once only.
+CREATE TABLE IF NOT EXISTS qr_logins (
+  h        TEXT PRIMARY KEY,
+  steam_id TEXT NOT NULL,
+  token    TEXT,
+  created  INTEGER NOT NULL
+);
+
 CREATE TABLE IF NOT EXISTS runs (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   date        TEXT NOT NULL,
@@ -1605,7 +1615,7 @@ CREATE TABLE IF NOT EXISTS career_goals (       -- a rally's goals for a driver,
   PRIMARY KEY (event_id, steam_id)
 );
 
-CREATE TABLE IF NOT EXISTS career_packs (       -- (0088) the store's packs, as opened (src/careerpacks.js)
+CREATE TABLE IF NOT EXISTS career_packs (       -- (0089) the store's packs, as opened (src/careerpacks.js)
   id       INTEGER PRIMARY KEY AUTOINCREMENT,
   steam_id TEXT NOT NULL,
   pack     TEXT NOT NULL,                       -- bronze, silver, gold
@@ -1617,7 +1627,7 @@ CREATE TABLE IF NOT EXISTS career_packs (       -- (0088) the store's packs, as 
   opened   INTEGER NOT NULL,
   UNIQUE (steam_id, week, no)
 );
-CREATE TABLE IF NOT EXISTS career_perks (       -- (0088) the cards in hand from them (src/careerperks.js)
+CREATE TABLE IF NOT EXISTS career_perks (       -- (0089) the cards in hand from them (src/careerperks.js)
   id       INTEGER PRIMARY KEY AUTOINCREMENT,
   steam_id TEXT NOT NULL,
   kind     TEXT NOT NULL,                       -- garage, dealer, service, truck, borrow, contract

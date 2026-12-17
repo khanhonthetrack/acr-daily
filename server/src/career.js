@@ -14,7 +14,7 @@ import { catalog, checkEvent, eventStatus, LIMITS, newCode, newLeagueId, OFFICIA
 import { eventsStandings, routesRows } from './leaguesapi.js';
 import { LICENCES, MEDALS, testId, medalOf, medalTimes } from './licences.js';
 import { CAREER, CHAMPS, champMoved, champOf, carFitsChamp, carsOfChamp, careerWeather, ECON, expectedPlace, finishPay, MAKES, OFFERS, offerPay, pairRivals,
-  patchUp, PRICES, prizeOf, promotionOf, purseOf, recoveryOf, repairQuote, ROTATIONS, seasonAt, seasonByIndex, seeded, SPONSORS,
+  partWords, patchUp, PRICES, prizeOf, promotionOf, purseOf, recoveryOf, repairQuote, ROTATIONS, seasonAt, seasonByIndex, seeded, SPONSORS,
   targetOf, tierIndex, tierOf, TIERS, weekIndex, serviceRate,
   champsOfTier, carsOfTier, historicOf, HISTORIC, PYRAMID, placesOf, rentPrice, shareOf, START_MONEY, rallyAt, rallyName, rallyWindow, routeLoops, routeSlots, ROUTE_LOOPS, AUCTION, carTier, PRODUCTION,
   runOf, OFF_WEEKS, sideCalendar, sideName, sidePay, SIDES, FINALE_POINTS, FINALE_POWER, FINALE_LOOP, finaleSlots,
@@ -25,7 +25,7 @@ import { calendarLinks } from './careercal.js';
 import { makeSides, payText, sidesOut } from './careersides.js';
 import { auctionOut, chassisText, closeAuctions, houseWeek, listCar, loanBackStmts, placeBid, relistHouse, sellToHouse, storiesOf,
   valueOf, withdrawLot } from './careerauction.js';
-import { carName, carOf, costStmt, driverOf, epochOf, eur, moneyOf, newsStmt, payStmt, tierOfChamp, truckStmts, wreckOf } from './careerhooks.js';
+import { billStmt, carName, carOf, driverOf, epochOf, eur, freeSql, moneyOf, newsStmt, payStmt, tierOfChamp, truckStmts, wreckOf } from './careerhooks.js';
 import { buyPack, lastPackStmt, packsOut, storeOut } from './careerpacks.js';
 import { perksOf, perksStmt, useStmts, withCards } from './careerperks.js';
 
@@ -1009,8 +1009,10 @@ export async function careerApi(req, env, path, url, me, sameOrigin, now, { json
       if (await env.DB.prepare("SELECT 1 AS x FROM career_cars WHERE steam_id = ? AND source = 'rent' AND gone IS NULL").bind(sid).first()) {
         return err('you have a borrowed car: give it back first', 409);
       }
+      const r = await env.DB.prepare(`INSERT INTO career_cars (steam_id, car, source, paid, km, rounds, bought) SELECT ?1, ?2, 'rent', 0, 0, 0, ?3
+        WHERE NOT EXISTS (SELECT 1 FROM career_cars WHERE steam_id = ?1 AND source = 'rent' AND gone IS NULL)`).bind(sid, car, now).run();
+      if (!r.meta.changes) return err('you have a borrowed car: give it back first', 409);
       await env.DB.batch([
-        env.DB.prepare("INSERT INTO career_cars (steam_id, car, source, paid, km, rounds, bought) VALUES (?, ?, 'rent', 0, 0, 0, ?)").bind(sid, car, now),
         newsStmt(env, sid, 'garage', `Borrowed a ${carName(car)} for the off weeks: ${eur(rentPrice(car))} each event you start in it`, now)]);
       return done();
     }
@@ -1026,13 +1028,27 @@ export async function careerApi(req, env, path, url, me, sameOrigin, now, { json
       if (money.spendable < price) {
         return err(`not enough money: the car is ${eur(price)}, you have ${eur(money.spendable)}${money.held ? ' not held by your bids' : ''}`, 402);
       }
-      // the next of this season's numbered run, while there is one (one statement: two buyers can't take the same
-      // number, nor one past the run)
-      const r = await env.DB.prepare(`INSERT INTO career_cars (steam_id, car, source, paid, km, rounds, bought, batch, chassis, origin)
+      // the next of this season's numbered run, while there is one and the money and the card for it are still there (one
+      // statement: two buyers can't take the same number, nor one past the run, nor one driver pay two with the same money),
+      // and its price in the same batch
+      const use = deal.uses[0] || { id: 0, n: 0 };
+      const made_ = `EXISTS (SELECT 1 FROM career_cars c WHERE c.id = last_insert_rowid() AND c.steam_id = ?1 AND c.source = 'new' AND c.bought = ?2
+          AND NOT EXISTS (SELECT 1 FROM career_ledger l WHERE l.steam_id = ?1 AND l.ref = 'car:' || c.id))`;
+      const [r] = await env.DB.batch([
+        env.DB.prepare(`INSERT INTO career_cars (steam_id, car, source, paid, km, rounds, bought, batch, chassis, origin)
           SELECT ?1, ?2, 'new', ?3, 0, 0, ?4, ?5, (SELECT COUNT(*) FROM career_cars WHERE car = ?2 AND batch = ?5 AND chassis IS NOT NULL) + 1, 'dealer'
-          WHERE (SELECT COUNT(*) FROM career_cars WHERE car = ?2 AND batch = ?5 AND chassis IS NOT NULL) < ?6`)
-        .bind(sid, car, price, now, bi, runOf(car)).run();
+          WHERE (SELECT COUNT(*) FROM career_cars WHERE car = ?2 AND batch = ?5 AND chassis IS NOT NULL) < ?6
+          AND ${freeSql('?1')} >= ?3 AND (?7 = 0 OR EXISTS (SELECT 1 FROM career_perks WHERE id = ?7 AND left >= ?8))`)
+          .bind(sid, car, price, now, bi, runOf(car), use.id, use.n),
+        env.DB.prepare(`UPDATE career_perks SET left = left - ?3, used = ?2, ref = 'car:' || last_insert_rowid() WHERE id = ?4 AND steam_id = ?1 AND ${made_}`)
+          .bind(sid, now, use.n, use.id),
+        env.DB.prepare(`INSERT INTO career_ledger (steam_id, season, kind, amount, ref, note, created)
+          SELECT ?1, ?3, 'car', 0 - ?4, 'car:' || last_insert_rowid(), ?5, ?2 WHERE ${made_}`).bind(sid, now, s.index, price, carName(car)),
+      ]);
       if (!r.meta.changes) {
+        const left = await moneyOf(env, sid);
+        if (left.spendable < price) return err(`not enough money: the car is ${eur(price)}, you have ${eur(left.spendable)}`, 402);
+        if (use.id && !(await perksOf(env, sid)).some((p) => p.id === use.id && p.left >= use.n)) return err('something changed meanwhile: look again', 409);
         return err(`sold out: all ${runOf(car)} of ${batch.name}'s ${carName(car)} are gone. The next batch comes with the next off-season; meanwhile, the auction house`, 409);
       }
       const id = r.meta.last_row_id;
@@ -1042,8 +1058,6 @@ export async function careerApi(req, env, path, url, me, sameOrigin, now, { json
       // (the active car: a car of the championship, when the driver has none of their own that is; a collection car never)
       const activate = !busy && fits && (!cur || cur.source === 'loan' || !carFitsChamp(cur.car, d.champ));
       await env.DB.batch([
-        ...useStmts(env, sid, deal.uses, now, `car:${id}`),
-        costStmt(env, sid, s.index, 'car', price, `car:${id}`, null, carName(car), now),
         ...(fits && !busy ? loanBackStmts(env, sid, now) : []),
         ...(activate ? [env.DB.prepare('UPDATE career_drivers SET car_id = ?, updated = ? WHERE steam_id = ?').bind(id, now, sid)] : []),
         newsStmt(env, sid, 'garage', `Bought a new ${carName(car)}: chassis #${made.chassis} of ${runOf(car)}, ${batch.name}`, now, -price),
@@ -1068,19 +1082,18 @@ export async function careerApi(req, env, path, url, me, sameOrigin, now, { json
       const money = await moneyOf(env, sid), deal = withCards(await perksOf(env, sid), 'garage', q.total);   // (less their garage cards)
       if (money.spendable < deal.pay) return err(`not enough money: the repairs are ${eur(deal.pay)}, you have ${eur(money.spendable)}`, 402);
       for (const l of q.lines) delete cond[l.part];
-      const ref = `garage:${car.id}:${now}:${q.lines.map((l) => l.part).join('+')}`;
+      // (its reference is the damage itself: the same repair sent twice is paid once; billStmt: never below zero)
+      const ref = `garage:${car.id}:${car.rounds}:${q.lines.map((l) => `${l.part}=${l.life}`).join('+')}`;
       await env.DB.batch([
         ...useStmts(env, sid, deal.uses, now, ref),
-        costStmt(env, sid, s.index, 'garage', deal.pay, ref, null,
-          `${carName(car.car)}: ${q.lines.map((l) => l.part).join(', ')}`, now),
+        billStmt(env, sid, s.index, 'garage', deal.pay, ref, null, `${carName(car.car)}: ${partWords(q.lines)}`, now),
         env.DB.prepare('UPDATE career_cars SET condition = ? WHERE id = ?').bind(Object.keys(cond).length ? JSON.stringify(cond) : null, car.id),
-        newsStmt(env, sid, 'garage', `${carName(car.car)} repaired: ${q.lines.map((l) => l.part).join(', ')}`, now, -deal.pay)]);
+        newsStmt(env, sid, 'garage', `${carName(car.car)} repaired: ${partWords(q.lines)}`, now, -deal.pay)]);
       return done();
     }
     if (act === 'sell') {                                // (to the auction house at once, as it is: it puts the car up)
       if (car.source === 'loan' || car.source === 'rent') return err('this car isn\'t yours to sell', 409);
-      await sellToHouse(env, d, car, now);
-      return done();
+      return await sellToHouse(env, d, car, now) == null ? err('no such car', 404) : done();
     }
     if (act === 'return') {                              // (a borrowed historic car: once its repairs are paid, the user, 14 Dec 2026)
       if (car.source !== 'rent') return err('only a borrowed car goes back', 409);
@@ -1088,7 +1101,7 @@ export async function careerApi(req, env, path, url, me, sameOrigin, now, { json
       const money = await moneyOf(env, sid), deal = withCards(await perksOf(env, sid), 'garage', q.total);
       if (deal.pay > money.spendable) return err(`repair it before it goes back: its damage is ${eur(deal.pay)}, you have ${eur(money.spendable)}`, 402);
       await env.DB.batch([
-        ...(q.total ? [...useStmts(env, sid, deal.uses, now, `garage:${car.id}:return`), costStmt(env, sid, s.index, 'garage', deal.pay, `garage:${car.id}:return`, null, carName(car.car), now)] : []),
+        ...(q.total ? [...useStmts(env, sid, deal.uses, now, `garage:${car.id}:return`), billStmt(env, sid, s.index, 'garage', deal.pay, `garage:${car.id}:return`, null, carName(car.car), now)] : []),
         env.DB.prepare('UPDATE career_cars SET gone = ? WHERE id = ?').bind(now, car.id),
         newsStmt(env, sid, 'garage', `Gave the ${carName(car.car)} back${q.total ? ': its damage paid' : ''}`, now, deal.pay ? -deal.pay : null)]);
       return done();

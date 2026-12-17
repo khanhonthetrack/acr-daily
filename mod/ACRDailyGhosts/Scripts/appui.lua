@@ -1228,7 +1228,7 @@ function show(on)               -- (the local declared above)
         game_menu(false)
         if page then page.w:SetVisibility(K.SELF_HIT) end
         pcall(focus_on, nil)
-        tell("open")
+        tell("open", "an")                     -- (an: this mod moves what a page gives a movement to, anim_add)
     else
         if page then page.w:SetVisibility(K.COLLAPSED) end
         game_menu(true)

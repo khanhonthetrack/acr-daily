@@ -66,7 +66,7 @@ bonus. Migration 0083 (`league_entries.superrally`).
 
 **The store and the balance** (the user, 17 Dec 2026: "Balance the money by also introducing a notion of a store where
 players can buy packs. Bronze, silver or gold (with money euro) ... Its for fun"): The store and The balance, below.
-Migration 0088 (`career_packs`, `career_perks`).
+Migration 0089 (`career_packs`, `career_perks`).
 
 Server: `server/src/careerdata.js` (the rules and numbers, no database), `server/src/career.js` (the database, the
 cron, the API), `server/src/careersponsor.js` (the sponsor, the target, the rival), `server/src/careerauction.js` (the auction house), `server/src/careerpacks.js` (the store's packs), `server/src/careerperks.js`

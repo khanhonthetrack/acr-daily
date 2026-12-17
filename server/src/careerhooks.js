@@ -47,6 +47,12 @@ export async function moneyOf(env, sid) {
   return { money, held, spendable: Math.max(0, money - held) };
 }
 
+/** What a driver can spend, in a statement (`p`: where their Steam id is bound): the money less their top bids. A purchase asks it
+ *  again in the statement that makes it, so two sent at once (a double click) are never both paid with the same money
+ *  (found by a run of random careers, 17 Dec 2026: -€33,630 after two cars bought together). */
+export const freeSql = (p) => `((SELECT COALESCE(SUM(amount), 0) FROM career_ledger WHERE steam_id = ${p})
+    - (SELECT COALESCE(SUM(top), 0) FROM career_auctions WHERE top_sid = ${p} AND state = 'open'))`;
+
 const ledgerStmt = (env, sid, season, kind, amount, ref, eventId, note, now) => env.DB.prepare(`INSERT OR IGNORE
   INTO career_ledger (steam_id, season, kind, amount, event_id, ref, note, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`)
   .bind(sid, season, kind, Math.round(amount), eventId || null, ref || null, note || null, now);

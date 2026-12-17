@@ -96,6 +96,8 @@ const JJSIMLAB_EVO8 = {
   tool: "JJ SimLab's Evo 8 installer",
   name: 'Mitsubishi Lancer Evolution VIII',
   subtitle: 'JJ SimLab · Evo VIII full build · offline practice',
+  photo: 'jjsimlab-evo8',                      // (in the Service Park, shot in the game: as Neyte's)
+  image: `${PHOTOS_URL}/jjsimlab-evo8.jpg`,
   description: 'A free custom Evo VIII: its own engine, gearbox and suspension setup, cameras, rally wheels and '
     + "sound, in JJ SimLab's own livery. ACR Daily downloads the official release from GitHub and opens "
     + "JJ SimLab's installer, which backs up your saves and settings before it adds the car, and takes it out again. "

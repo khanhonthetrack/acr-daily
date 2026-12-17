@@ -304,3 +304,45 @@ test('every card is one the store knows how to use', () => {
   const known = ['cash', 'garage', 'service', 'truck', 'dealer', 'borrow', 'contract'];
   for (const g of Object.values(CARDS)) for (const c of g) assert.ok(known.includes(c.kind));
 });
+
+test('two requests at once (a double click): one purchase, one bid, one sale, one borrowed car, and never below zero', async () => {
+  const { env, db } = setup();
+  await begin(env, db, ANN, 15000);                                     // (about 20,000 with the savings left: one Mini, not two)
+  const cash = money(db, ANN), twice = (path, body) => Promise.all([0, 1].map((i) => career(env, ANN, path, body, NOW + i)));
+  assert.ok(cash >= 14000 && cash < 28000, String(cash));
+  let r = await twice('/api/career/car/buy', { car: 'MiniCooperS1275' });
+  assert.deepEqual(r.map((x) => x.status).sort(), [200, 402]);
+  assert.equal(money(db, ANN), cash - 14000);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM career_cars WHERE steam_id = ? AND car = 'MiniCooperS1275'").get(ANN).n, 1);
+  // a showroom card is used once
+  give(db, ANN, 50000);
+  const p = perk(db, ANN, 'dealer', 20, 2800);
+  r = await twice('/api/career/car/buy', { car: 'MiniCooperS1275' });
+  assert.equal(left(db, p), 0);
+  const paid = db.prepare("SELECT amount FROM career_ledger WHERE steam_id = ? AND kind = 'car' ORDER BY id DESC LIMIT 2").all(ANN).map((x) => -x.amount);
+  assert.ok(paid.filter((x) => x === 11200).length === 1, JSON.stringify(paid));
+  // a repair, a sale
+  const mini = db.prepare("SELECT id FROM career_cars WHERE steam_id = ? AND car = 'MiniCooperS1275' ORDER BY id LIMIT 1").get(ANN).id;
+  db.prepare('UPDATE career_cars SET condition = ? WHERE id = ?').run(JSON.stringify({ Engine: 40, SuspensionFrontLeft: 70 }), mini);
+  let before = money(db, ANN);
+  await twice('/api/career/car/repair', { id: mini });
+  const bill = before - money(db, ANN);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM career_ledger WHERE steam_id = ? AND kind = 'garage'").get(ANN).n, 1);
+  assert.ok(bill > 0);
+  assert.match(db.prepare("SELECT note FROM career_ledger WHERE steam_id = ? AND kind = 'garage'").get(ANN).note, /Engine, Suspension front left/);
+  before = money(db, ANN);
+  r = await twice('/api/career/car/sell', { id: mini });
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM career_ledger WHERE steam_id = ? AND kind = 'sale'").get(ANN).n, 1);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM career_auctions WHERE car_id = ? AND state = 'open'").get(mini).n, 1, 'the house puts it up once');
+  // a borrowed car
+  r = await twice('/api/career/car/borrow', { car: 'MiniCooperS1275' });
+  assert.deepEqual(r.map((x) => x.status).sort(), [200, 409]);
+  // two lots bid on with the same money
+  await makeSeason(env, seasonAt(NOW, CAREER.epoch), NOW);
+  for (let i = 0; i < 4; i++) await careerTick(env, NOW + i);
+  const lots = db.prepare("SELECT id, start FROM career_auctions WHERE state = 'open' AND seller <> ? ORDER BY start DESC LIMIT 2").all(ANN);
+  assert.equal(lots.length, 2);
+  give(db, ANN, lots[0].start + 10 - money(db, ANN));
+  r = await Promise.all(lots.map((l) => career(env, ANN, '/api/career/auction/bid', { id: l.id, amount: l.start }, NOW + H)));
+  assert.equal(r.filter((x) => x.status === 200).length, 1, JSON.stringify(r.map((x) => [x.status, x.body.error])));
+});

@@ -504,9 +504,9 @@ class Home(unittest.TestCase):
         ig.app.credits = {'balance': 50}
         node = ig_home.page(ig)
         self.assertEqual(check(node), [])
-        # (11 Dec 2026: CAREER, ONLINE RALLIES, WATCH and COMMUNITY under the two big ones; CODRIVER split between
+        # (11 Dec 2026: CAREER, ONLINE RALLIES and WATCH under the two big ones; CODRIVER split between
         # DAILIES and MULTIPLAYER)
-        for key in ('events', 'career', 'comp', 'watch', 'community'):
+        for key in ('events', 'career', 'comp', 'watch'):
             self.assertIn('home.go:%s' % key, str(node))
         self.assertNotIn('home.go:replay', str(node))
         self.assertNotIn('home.go:copilot', str(node))
@@ -515,7 +515,7 @@ class Home(unittest.TestCase):
         s = str(node)                                # (in this order, left to right)
         self.assertLess(s.index('home.go:career'), s.index('home.go:comp'))
         self.assertLess(s.index('home.go:comp'), s.index('home.go:watch'))
-        self.assertLess(s.index('home.go:watch'), s.index('home.go:community'))
+        self.assertNotIn('home.go:community', s)     # (the app's DOWNLOADS only: the user, 17 Dec 2026)
 
 
 class EventsTab(unittest.TestCase):

@@ -21,7 +21,7 @@ test('every item photo is one of the app\'s, credited', () => {
 
 test('the new community stages: a banner of their own, from GitHub for apps without it', () => {
   const ours = ITEMS.filter((x) => typeof x.image === 'string' && x.image.startsWith(RAW));
-  assert.deepEqual(ours.map((x) => x.id).sort(), ['janvi-demo', 'neyte-bernieulles-rollez', 'neyte-camiers-longvilliers',
+  assert.deepEqual(ours.map((x) => x.id).sort(), ['janvi-demo', 'jjsimlab-evo8', 'neyte-bernieulles-rollez', 'neyte-camiers-longvilliers',
     'neyte-frencq-widehem', 'seby31-crequy']);
   for (const it of ours) {
     assert.equal(it.photo, it.id);

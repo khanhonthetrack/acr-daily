@@ -17,6 +17,8 @@
 //          127.0.0.1:port with a one-time code; POST /auth/exchange {state, code, verifier} -> the app's token
 //          POST /auth/logout
 //          GET  /login?next=/leagues       website sign-in (Steam) -> a session cookie; POST /logout
+//          POST /auth/qr/start {h}, /auth/qr/poll {d}; GET /q/<code>, POST /auth/qr/approve {code}: the app signed in
+//          from a phone, by a QR code (src/qrlogin.js)
 // Leagues: GET  /leagues, /l/:id, /l/:id/new, /e/:id, /e/:id/edit, /join/:code (pages: a private rally's invite; a
 //          championship's old code -> its page); /l/:id/banner (its picture);
 //          /api/leagues..., /api/seasons..., /api/events..., /api/me/events, /api/catalog (src/leaguesapi.js)
@@ -138,6 +140,7 @@ import { remixApi } from './remixstages.js';
 import { stageVotesApi } from './stagevotes.js';
 import { remixerPage } from './remixerpage.js';
 import { licencesApi } from './licences.js';
+import { qrApi, qrPage, readCode } from './qrlogin.js';
 import { careerApi, careerTick } from './career.js';
 import { licencesPage } from './licencespage.js';
 import { careerPage, careerSoonPage } from './careerpage.js';
@@ -2226,6 +2229,16 @@ async function route(req, env, ctx, L) {
           `&name=${encodeURIComponent(url.searchParams.get('name') || 'Dev Driver')}`, 302);
       }
       return Response.redirect(steamLoginUrl(url.origin, ticket), 302);
+    }
+    // ---- signing in the PC with a phone (src/qrlogin.js): the page the app's QR opens, and its API
+    lm = path.match(/^\/q\/([\w-]{64})$/);
+    if (lm && req.method === 'GET') {
+      const me = await playerFrom(req, env), c = await readCode(env, lm[1]);
+      return html(inLang(L, () => qrPage(env, lm[1], c, me)));
+    }
+    if (path.startsWith('/auth/qr/')) {
+      const res = await qrApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), { json, err });
+      if (res) return res;
     }
     if (path === '/logout' && req.method === 'POST') {
       const t = cookieToken(req);

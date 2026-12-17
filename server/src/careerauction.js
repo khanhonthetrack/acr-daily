@@ -11,7 +11,7 @@
 import { CARS } from './cars.js';
 import { AUCTION, carFitsChamp, carRating, carTier, champsOfCar, estimateOf, guidePrice, HOUSE_STORIES, houseLots, increment, MAKES, repairQuote, runOf, seasonAt,
   seasonByIndex, tierOf, TIERS } from './careerdata.js';
-import { carName, costStmt, epochOf, eur, newsStmt, payStmt } from './careerhooks.js';
+import { carName, costStmt, epochOf, eur, freeSql, newsStmt, payStmt } from './careerhooks.js';
 
 export const HOUSE = 'house';
 const HOUR = 3600000;
@@ -167,9 +167,10 @@ export async function placeBid(env, d, b, now) {
   const free = (await ownMoney(env, sid)) - (await heldOf(env, sid, a.id));
   if (amount > free) return { error: `not enough money: you have ${eur(Math.max(0, free))} not held by other bids`, status: 402 };
   const late = a.closes - now < AUCTION.snipeMs;
-  const r = await env.DB.prepare(`UPDATE career_auctions SET top = ?, top_sid = ?, bids = bids + 1, closes = ? WHERE id = ? AND state = 'open'
-    AND closes > ? AND top IS ?`).bind(amount, sid, late ? now + AUCTION.snipeMs : a.closes, a.id, now, a.top).run();
-  if (!r.meta.changes) return { error: 'someone bid meanwhile: look again', status: 409 };
+  const r = await env.DB.prepare(`UPDATE career_auctions SET top = ?1, top_sid = ?2, bids = bids + 1, closes = ?3 WHERE id = ?4 AND state = 'open'
+    AND closes > ?5 AND top IS ?6 AND ${freeSql('?2')} + (CASE WHEN top_sid = ?2 THEN top ELSE 0 END) >= ?1`)
+    .bind(amount, sid, late ? now + AUCTION.snipeMs : a.closes, a.id, now, a.top).run();
+  if (!r.meta.changes) return { error: 'something changed meanwhile: look again', status: 409 };
   const car = await env.DB.prepare('SELECT car FROM career_cars WHERE id = ?').bind(a.car_id).first();
   const stmts = [env.DB.prepare('INSERT INTO career_bids (auction_id, steam_id, amount, at) VALUES (?, ?, ?, ?)').bind(a.id, sid, amount, now)];
   if (a.top_sid && a.top_sid !== sid) {
@@ -220,12 +221,16 @@ export async function withdrawLot(env, d, b, now) {
 export async function sellToHouse(env, d, car, now) {
   const v = valueOf(car, (await storiesOf(env, [car.id])).get(car.id));
   const season = seasonAt(now, epochOf(env)).index;
-  await env.DB.batch([
+  // (led by its mark, as a lot's: the same sale sent twice is one)
+  const stmts = [env.DB.prepare('INSERT INTO career_marks (key, at) VALUES (?, ?)').bind(`house:${car.id}:${car.bought}`, now),
     toHouseStmt(env, car.id),
     env.DB.prepare('UPDATE career_drivers SET car_id = NULL, updated = ? WHERE steam_id = ? AND car_id = ?').bind(now, d.steam_id, car.id),
     payStmt(env, d.steam_id, season, 'sale', v.house, `sale:${car.id}:${now}`, null, carName(car.car), now),
-    newsStmt(env, d.steam_id, 'garage', `Sold the ${carName(car.car)} to the auction house for ${eur(v.house)}`, now, v.house),
-  ]);
+    newsStmt(env, d.steam_id, 'garage', `Sold the ${carName(car.car)} to the auction house for ${eur(v.house)}`, now, v.house)];
+  try { await env.DB.batch(stmts); } catch (e) {
+    if (/UNIQUE|constraint/i.test(String(e && e.message || e))) return null;
+    throw e;
+  }
   await houseList(env, { ...car, steam_id: HOUSE }, AUCTION.hours[2], now);
   return v.house;
 }

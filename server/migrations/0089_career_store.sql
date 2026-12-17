@@ -1,6 +1,6 @@
 -- ROAD TO PRO's STORE (docs/career.md, the user, 17 Dec 2026): packs bought with the career's euros, and the cards in hand.
 -- Needs 0083 first. Apply:
---   npx wrangler d1 execute acr-daily --remote --file migrations/0088_career_store.sql
+--   npx wrangler d1 execute acr-daily --remote --file migrations/0089_career_store.sql
 CREATE TABLE IF NOT EXISTS career_packs (       -- the store's packs, as opened (src/careerpacks.js)
   id       INTEGER PRIMARY KEY AUTOINCREMENT,
   steam_id TEXT NOT NULL,

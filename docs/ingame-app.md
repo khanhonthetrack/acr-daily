@@ -13,6 +13,9 @@ goes at once beside the line, `Downloads.beside`), the version and an UPDATE but
 who support ACR Daily on Buy Me a Coffee (`client/acr_daily/launcher.py`, `supporters.py`). The steps it shows are the
 whole set-up: press PLAY, go to MULTIPLAYER in the game's main menu, press the ACR DAILY tile.
 
+Signing in: SIGN IN WITH STEAM opens Steam's own page, in the Steam app or the browser. SIGN IN WITH YOUR PHONE shows a
+QR code instead (see [Signing in with a phone](#signing-in-with-a-phone)).
+
 The first time, the app installs UE4SS and the mod into the game's `acr\Binaries\Win64` folder. Windows won't replace a
 DLL the game is using, so if the game was already running, the mod starts with the next launch.
 
@@ -44,8 +47,29 @@ ranked chat), the microphone, CODRIVER voice, commentary languages, replays, a m
 language, account, the game save (restore the save from before the last DRIVE, send diagnostics) and About (how to
 play, the website, Discord, what's new, photo credits).
 
-A few things stay in the desktop window, because the game can't do them: signing in, picking a picture file, and the
-folder pickers some community installs ask for.
+A few things stay in the desktop window, because the game can't do them: signing in with Steam, picking a picture
+file, and the folder pickers some community installs ask for. Signing in with a phone works in the game too.
+
+## Signing in with a phone
+
+Signed out, the launcher's sign-in screen and PROFILE in the game offer SIGN IN WITH YOUR PHONE. The app shows a QR code
+with a four-digit check code and the time it has left (5 minutes). Scanned with the phone's camera, it opens
+`acrdaily.com/q/<code>`: the driver signs in there with Steam if the phone isn't signed in yet, checks the four digits
+match, and taps SIGN IN MY PC. Within a few seconds the app is signed in, as after Steam. There's no browser on the PC
+and no need to leave a fullscreen game.
+
+What makes it safe to show on a stream:
+- The QR carries only the hash of a secret that never leaves the PC. The app picks up its session with the secret
+  itself, so whoever scans the QR can sign *their own* account into the PC, but nobody can take an account from it.
+- The PC gets a session of its own, never the phone's.
+- A code works once, and the driver gets an inbox notice each time a PC is signed in this way.
+
+The page says what approving does, shows the PC's country and how old the code is, and warns against confirming a
+code somebody else sent.
+
+Code: `client/acr_daily/qrsignin.py` (shared by `signinui.py` and `ig_profile.py`, QR made by `qrcode_min.py`) and
+`server/src/qrlogin.js`. Opening a code writes nothing to the database; only the phone's yes does (`qr_logins`). For a
+local server, set `SITE_URL` in `.dev.vars` to its address, or the QR leads to acrdaily.com.
 
 ## While you drive
 

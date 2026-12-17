@@ -1623,8 +1623,39 @@ class GameRunningAndCancel(Harness):
             launch_game.assert_called_once()
             info.assert_not_called()
 
+    def _setups_tab(self, L, p):
+        """SETUPS in DOWNLOADS, not in the game (the user, 17 Dec 2026): the list, one opened and put on the car, a code."""
+        from acr_daily import setups, setupsui
+        a, d = self.a, tempfile.mkdtemp()
+        one = {'code': 'abcd2345ef', 'car': 'Peugeot208Rally4', 'track': None, 'surface': 'Gravel', 'title': 'Safe one',
+               'notes': 'Soft rear.', 'votes': 3, 'downloads': 7, 'author': {'name': 'Ann'}}
+        api = mock.Mock(configured=True, site='https://acrdaily.com')
+        api.setups.return_value, api.setup.return_value = [one], dict(one, data={'by': {'x': '1'}})
+        api.catalog.return_value = {}
+        ig = mock.Mock(cmd={'n': 1})
+        with mock.patch.object(a, 'api', api), mock.patch.object(a, 'ingame_app', ig, create=True), \
+                mock.patch.object(setups, 'DIR', d), mock.patch.object(setups, 'PICKS', os.path.join(d, 'picks.json')), \
+                mock.patch.object(setups, 'LAST', os.path.join(d, 'last.json')), \
+                mock.patch.object(setupsui.threading, 'Thread', side_effect=lambda target, daemon: mock.Mock(start=target)):
+            p.show('setups')
+            p.draw()
+            words = ' '.join(texts(p.f))
+            for w in ('Safe one', 'Soft rear.', 'LOAD ON MY CAR', 'SHARE MY SETUP', 'OPEN A CODE', 'MY FILES'):
+                self.assertIn(w, words)
+            p.pane.do('setuse', 'abcd2345ef')
+            self.assertIn('TAKE OFF', ' '.join(texts(p.f)))
+            for mode in ('share', 'code', 'files', 'list'):
+                p.pane.do('setmode', mode)
+            p.pane.mem(None)['setups']['form'] = {'setup': {'by': {'x': '1'}}, 'car': one['car'], 'stage': 'S1', 'stage0': 'S1'}
+            p.pane.mem(None)['setups']['mode'] = 'share'
+            p.draw()
+            self.assertIn('PRIVATE: BY CODE ONLY', texts(p.f))
+            p.show('tracks')
+            self.assertIsNone(p.pane)
+            self.assertNotIn('SHARE MY SETUP', texts(p.f))
+
     def test_launcher_downloads_page(self):
-        """One DOWNLOADS in the place of COMMUNITY and LICENCES (the user, 16 Dec 2026): five tabs, a row and a bar for each
+        """One DOWNLOADS in the place of COMMUNITY and LICENCES (the user, 16 Dec 2026): a tab each, a row and a bar for each
         thing, what goes on now under all of them; the window wider for it, and back."""
         from acr_daily import app as app_mod, commentator, launcher, liveries as lvs
         from acr_daily.app import App
@@ -1688,6 +1719,7 @@ class GameRunningAndCancel(Harness):
             p.show('lic')
             self.assertIn('BUILD', texts(p.rows[('lic', 'rookie')]['box']))
             self.assertFalse(p.rows[('lic', 'world')]['go'].winfo_manager())
+            self._setups_tab(L, p)
             L.close_downloads()
             self.assertEqual(a.root.minsize(), (round(520 * k), round(680 * k)))
             L._refresh()

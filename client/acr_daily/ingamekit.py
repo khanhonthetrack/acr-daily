@@ -421,3 +421,10 @@ def board(b, me, rows=12, title=None, sid='board'):
         if is_me and pos > rows:
             pinned = line_row(line, True, fid='%s:me' % sid)
     return col(head, sheet(lines, rows, sid, pinned))
+
+
+def bar(frac, w, h=8, fg=COLOUR['community'], **o):
+    """How far: a track, the done part over it (a box in a size node as wide as the fraction)."""
+    f = min(1.0, max(0.0, float(frac or 0)))
+    done = int(round(w * f))
+    return stack(size(box(None, bg=LINE2), w=w, h=h), size(box(None, bg=fg), w=done, h=h, al='l', lv=True), **o)

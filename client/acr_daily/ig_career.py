@@ -20,7 +20,6 @@ from . import licencemap, photos
 from .i18n import _
 from .ingamekit import (ACC, ACC_TEXT, banner, BG, img, FG2, GOOD, LINE2, MUTED, PAGE_W, PANEL, PANEL2, SOFT, WHITE, board, box, btn, chip, col, link,
                         conditions, empty, kicker, picture, primary, row, size, sp, stack, tab_id, tabs, txt)
-from .ig_community import bar
 from .licences import _fmt, damage_words, medal_name, stage_timed
 
 TAB = 'career'

@@ -680,7 +680,7 @@ def _side_cards(ig, d, cr, now):
             lines.append(txt(_('Open RALLIES to drive it, in a historic car of your tier\'s class.'), 14, 'semi', SOFT, wrap=True, pad=[0, 6, 0, 0]))
         elif x.get('status') == 'upcoming':
             lines.append(txt(_('OPENS IN %s') % _left(x['opens'] - now), 14, 'bold', MUTED, pad=[0, 6, 0, 0]))
-        body = box(col(row(txt(res, 20, 'bold', fg), sp(fill=1), txt(_n(x.get('stages') or 0, _('%d stage'), _('%d stages')), 14, 'bold', MUTED),
+        body = box(col(row(txt(res, 20, 'bold', fg) if res != '-' else None, sp(fill=1), txt(_n(x.get('stages') or 0, _('%d stage'), _('%d stages')), 14, 'bold', MUTED),
                            va='c'), *lines),
                    bg=PANEL, ol=WHITE if open_ else LINE2, p=[14, 10, 14, 12])
         cards.append(size(col(face, body), w=cw, pad=[0 if i == 0 else 15, 0, 0, 0]))
@@ -1348,11 +1348,11 @@ def page(ig, sub, subs):
         return col(tabs(tab_id(TAB, 'sub'), subs, sub, pad=[0, 0, 0, 14]), _say(cr), start_page(ig, d, subs))
     m = ig.mem(TAB)
     if sub == 'store' and m.get('pack'):            # (a pack on the table: nothing but it)
-        table = ig_packs.opening(d.get('store') or {}, m, (d.get('me') or {}).get('spendable') or 0, ig.app.s.get('packSound', True))
+        table = ig_packs.opening(d.get('store') or {}, m, (d.get('me') or {}).get('spendable') or 0, ig.app.s.get('packSound', True), getattr(ig, 'moves', False))
         if table:
             return table
     if sub == 'store':
-        inner = ig_packs.store(d, m, _tier(d), _panel, _head)
+        inner = ig_packs.store(d, m, _tier(d), _panel, _head, getattr(ig, 'moves', False))
     elif sub == 'garage':
         inner = garage(ig, d, cr, m)
     elif sub in ('event', 'calendar'):

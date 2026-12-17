@@ -63,6 +63,7 @@ class Ig:
         app.career = career.Career(app)
         app.career.data = data
         self.app = app
+        self.moves = True
 
     def _refresh(self):
         self.refreshed += 1
@@ -465,6 +466,20 @@ class Actions(unittest.TestCase):
             self.assertNotIn('career.skipwalk', json.dumps(node))
             for name in ('body', 'top'):
                 self.assertTrue(os.path.isfile(ig_packs.pic('pack%s-%s' % (name, pack))))
+
+    def test_an_older_mod_shows_the_pack_still(self):
+        """The app updated while the game is open: its mod plays no movement, so nothing is drawn that has to leave."""
+        d = load('store')
+        ig = Ig(d, sub='store')
+        ig.moves = False
+        ig_packs.opened(ig, ig.m['career'], d['store']['last'])
+        ig_career.click(ig, 'tear', '1')
+        ig_career.click(ig, 'turn', 'all')
+        node = ig_career.page(ig)
+        self.assertEqual(ingamekit.check(node), [])
+        for x in ('packbody-', 'packtop-', 'beam-', 'scrap-', 'career.skipwalk'):
+            self.assertNotIn(x, json.dumps(node))
+        self.assertIn(ig_packs.SHORT[d['store']['last']['cards'][4]['car']], texts(node))
 
     def test_pictures_are_there_and_credited_and_not_repeated(self):
         """Every picture a page names is in the app with its author and licence, and one page's are all different."""

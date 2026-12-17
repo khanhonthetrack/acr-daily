@@ -264,11 +264,12 @@ def _walk(c, pid, d):
     return out
 
 
-def opening(st, m, free=0, on=True):
+def opening(st, m, free=0, on=True, moves=True):
     """The pack on the table, the whole page: None when there is none. Closed: it drops in and waits for a click. Torn: its top
     strip peels off, light and scraps of foil come out of it, its cards rise out of the bag, the bag falls away and they take
     their places, face down, to be turned one by one; a car walks out first (_walk). Each step is one tree the mod plays by itself
-    (an: appui.lua); a click is a new tree, what had moved already staying where it was. on: its sound."""
+    (an: appui.lua); a click is a new tree, what had moved already staying where it was. on: its sound. moves: False with
+    an older mod in the running game (ingameapp.py): no bag, no light, no walk-out, the cards as they end up."""
     last = st.get('last') or {}
     if not last or m.get('pack') != last.get('id'):
         return None
@@ -308,15 +309,18 @@ def opening(st, m, free=0, on=True):
     y0 = 196
     walk = m.get('walk') or {}
     walking = bool(walk) and not walk.get('cut') and time.monotonic() - walk.get('t', 0) < WALK_S + walk.get('d', 0) + 0.1
-    if glow:
+    if not moves:
+        m['walk'] = walk = {}
+        walking = False
+    if glow and moves:
         layers.append(_at(cx - 480, 400 - 480, img(glow, 960, 960), an={'id': pid + ':flash', 'k': [
             [0, {'s': 0.8, 'o': 0.2, 'a': 0}], [0.42, {'s': 0.9, 'o': 0.5}], [0.56, {'s': 1.9, 'o': 1}, 'out'], [1.5, {'s': 1.6, 'o': 0.35, 'a': 20}, 'lin'], [2.1, {'o': 0, 'a': 30}]]}))
-    if pic('beam-%s' % pack):
+    if moves and pic('beam-%s' % pack):
         layers.append(_at(cx - 450, py + DOWN + 70 - 620, img(pic('beam-%s' % pack), 900, 620), an={'id': pid + ':beam', 'pv': [0.5, 1.0], 'k': [
             [0, {'sy': 0.02, 'sx': 0.5, 'o': 0}], [0.24, {'sy': 0.05, 'sx': 0.6, 'o': 0}], [0.5, {'sy': 1.0, 'sx': 1.0, 'o': 1}, 'out'], [1.45, {'sx': 1.12, 'o': 0.9}, 'io'], [1.85, {'o': 0, 'sy': 1.15}]]}))
     layers.append('cards')                              # (under the bag: they come out of it)
     body, top = pic('packbody-%s' % pack), pic('packtop-%s' % pack)
-    if body and top:
+    if moves and body and top:
         layers.append(_at(px, py, img(body, pw, ph), an={'id': pid + ':body', 'k': [
             [0, {'y': 0, 'a': 0, 's': 1, 'x': 0}], [0.08, {'a': -2.4, 'x': -5}, 'io'], [0.16, {'a': 2.2, 'x': 5}, 'io'], [0.24, {'a': 0, 'x': 0, 's': 1.05}, 'io'], [0.5, {'y': DOWN, 's': 1.0}, 'back'],
             [0.75, {'a': -1.2}, 'io'], [0.95, {'a': 1.4}, 'io'], [1.15, {'a': -1.4}, 'io'], [1.35, {'a': 0, 'y': DOWN + 12}, 'io'], [1.5, {'y': DOWN - 14, 'a': 1}, 'io'], [1.95, {'y': 900, 'a': 13, 'x': 60}, 'in']]}))
@@ -401,12 +405,9 @@ def tile(d, w):
 
 
 # ---------------------------------------------------------------------- the STORE
-def store(d, m, tier, panel, head, on=True):
-    """The page: an opening when there is one on the table; else the three packs, the cards in hand, what can be in them."""
+def store(d, m, tier, panel, head, moves=True):
+    """The page: the three packs, the cards in hand, what can be in them (a pack on the table: ig_careerpages.page shows opening())."""
     st = d.get('store') or {}
-    table = opening(st, m, (d.get('me') or {}).get('spendable') or 0, on)
-    if table:
-        return table
     rules = (d.get('rules') or {}).get('store') or {}
     info = {p['key']: p for p in rules.get('packs') or []}
     free = (d.get('me') or {}).get('spendable') or 0
@@ -428,7 +429,7 @@ def store(d, m, tier, panel, head, on=True):
         shine = pic('burst-%s' % ('gold' if p['key'] == 'gold' else 'rare'))
         tiles.append(size(stack(size(box(None, bg='0D0E12', ol=LINE2), w=cw, h=ch),
                                 dict(img(shine, 520, 520), pad=[-90, 20, 0, 0], al='l', va='t', an={'id': 'st:%s' % p['key'], 'loop': True, 'k': [
-                                    [0, {'o': 0.16, 'a': 0}], [3, {'o': 0.30}, 'io'], [6, {'o': 0.16}, 'io']]}) if shine else None,
+                                    [0, {'o': 0.16, 'a': 0}], [3, {'o': 0.30}, 'io'], [6, {'o': 0.16}, 'io']]}) if shine and moves else None,          # (faint only as it moves: an older mod draws it whole)
                                 dict(img(art, 320, 472), pad=[8, 18, 0, 0], al='l', va='t', an={'id': 'fl:%s' % p['key'], 'loop': True, 'd': i * 0.5, 'k': [
                                     [0, {'y': 0, 'a': -0.6}], [2.4, {'y': -9, 'a': 0.6}, 'io'], [4.8, {'y': 0, 'a': -0.6}, 'io']]}) if art else None,
                                 dict(words_, pad=[322, 34, 0, 0], al='l', va='t'),

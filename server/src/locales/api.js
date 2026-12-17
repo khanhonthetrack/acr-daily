@@ -439,6 +439,8 @@ export const API_MESSAGES = [
   "action: publish, reject, hide, clear or delete",
   "ModsCloud {0}",
   "method not allowed",
+  "this code has expired: show a new one on your PC",
+  "this code was used already: show a new one on your PC",
   "remix: pick a stage to cut up ({0})",
   "remix: a seed is a number from 1 to 999999",
   "remix: the length in metres",
