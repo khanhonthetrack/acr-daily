@@ -81,7 +81,7 @@ function seatBox(token, seat, me, where) {
   if (!me) {
     const back = encodeURIComponent(`/n/${token}?lang=${lang()}`);
     return box(say(t('Sign in to be named as {0}\'s co-driver in the results. You can read the notes without it.')),
-      `<a class="b" href="/login?next=${back}">${esc(t('Sign in with Steam'))}</a>`);
+      `<a class="b" href="/login?next=${back}">${esc(seat.byEmail ? t('Sign in') : t('Sign in with Steam'))}</a>`);
   }
   return box(`${say(t('Be named as {0}\'s co-driver in the results?'))} ${esc(t('You are signed in as {0}.', me.name))}`,
     `<button type="button" data-on="1">${esc(t('Sit in as co-driver'))}</button>`);
@@ -146,7 +146,8 @@ const picker = () => `<label class="lp" title="Language"><span aria-hidden="true
 
 /** The notes page for a lobby's stage, in the language being made (inLang). info: {stage: {stageName, menuName, rally},
  *  car: {name}, notes: [{n, at, text, k (the game's tokens)}]}. */
-export function notesPage(token, info, seat = null, me = null) {
+export function notesPage(token, info, seat = null, me = null, byEmail = false) {
+  if (seat) seat.byEmail = byEmail;
   if (info.wait) return waitPage(token, info, seat, me);
   const notes = info.notes || [];
   const name = info.stage.menuName || info.stage.stageName || info.stage.track || '';

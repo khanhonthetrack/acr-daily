@@ -13,7 +13,8 @@
 //          GET  /discord                  -> the Discord invite (the server widget's, else DISCORD_URL)
 //          POST /discord/interactions     Discord's calls for /event and its buttons (signed; src/discordrsvp.js)
 //          GET  /brand/acr-daily-icon-512.png  the logo as a PNG (the Discord bot's avatar)
-// Auth:    GET  /auth/steam/start?state=&port=&challenge=  -> Steam sign-in; /auth/steam/callback -> back to the app on
+// Auth:    /auth/email/..., /auth/methods, /login's page: signing in by email (src/emaillogin.js)
+//          GET  /auth/steam/start?state=&port=&challenge=  -> Steam sign-in; /auth/steam/callback -> back to the app on
 //          127.0.0.1:port with a one-time code; POST /auth/exchange {state, code, verifier} -> the app's token
 //          POST /auth/logout
 //          GET  /login?next=/leagues       website sign-in (Steam) -> a session cookie; POST /logout
@@ -141,6 +142,9 @@ import { stageVotesApi } from './stagevotes.js';
 import { remixerPage } from './remixerpage.js';
 import { licencesApi } from './licences.js';
 import { qrApi, qrPage, readCode } from './qrlogin.js';
+import { emailApi, emailLinkPage, linkOf, privacyPage, signInPage } from './emaillogin.js';
+import { isEmailId, linkSteam } from './accounts.js';
+import { mailOn } from './mail.js';
 import { careerApi, careerTick } from './career.js';
 import { licencesPage } from './licencespage.js';
 import { careerPage, careerSoonPage } from './careerpage.js';
@@ -944,6 +948,19 @@ async function completeLogin(env, steamId, devName) {
   const token = randomToken();
   await env.DB.prepare('INSERT INTO sessions (token_hash, steam_id, created) VALUES (?, ?, ?)').bind(await sha256(token), steamId, now).run();
   return { ...shown, steamId, token };
+}
+
+/** LINK STEAM's way back (the ticket has the email account, l): that account becomes the Steam one just proved. Only for
+ *  the browser still signed in to it: a link started by someone else and finished here moves nothing. -> why not, or null. */
+async function linkTicket(req, env, t, steamId) {
+  if (!t.l) return null;
+  const me = await playerFrom(req, env);
+  if (!me || me.steam_id !== t.l) return 'Sign in to your email account first, then link Steam from your driver page.';
+  const there = await env.DB.prepare('SELECT banned FROM players WHERE steam_id = ?').bind(steamId).first();
+  if (me.banned || (there && there.banned)) return 'This account is banned.';
+  await linkSteam(env, t.l, steamId, await steamProfile(steamId, env), Date.now());
+  await looksChanged(env)();                           // (today's timing sheets have the old id in them)
+  return null;
 }
 
 /** A sign-in started on the website: the session goes into a cookie, and back to the page. */
@@ -2216,7 +2233,35 @@ async function route(req, env, ctx, L) {
       const res = await leaguesApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url));
       if (res) return res;
     }
-    if (path === '/login') {                           // the website's Steam sign-in, back to `next` afterwards
+    // ---- by email (src/emaillogin.js): /login asks which, /login/steam is Steam's; off, /login is Steam's as ever
+    if (path === '/privacy') return html(inLang(L, () => privacyPage(env)));
+    if (path === '/auth/methods' || path.startsWith('/auth/email/')) {
+      lm = path.match(/^\/auth\/email\/([0-9a-f]{64})$/);
+      if (lm && req.method === 'GET') {
+        const who = await linkOf(env, lm[1]);
+        const res = html(inLang(L, () => emailLinkPage(env, lm[1], who)));
+        res.headers.set('Referrer-Policy', 'same-origin');      // (the link is a key: never in another site's log)
+        res.headers.set('Cache-Control', 'no-store');
+        return res;
+      }
+      const res = await emailApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(),
+        { json, err, safeNext, say: (fn) => inLang(L, fn), cookie: (token) => (token ? sessionCookie(token, url) : `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`) });
+      if (res) return res;
+    }
+    if (path === '/auth/link/steam') {                 // LINK STEAM: an email account to its driver's Steam account
+      const me = await playerFrom(req, env);
+      if (!me || !isEmailId(me.steam_id)) return Response.redirect(url.origin + '/me', 302);
+      const ticket = await signInTicket(env, { s: randomToken().slice(0, 40), n: '/me', l: me.steam_id });
+      if (env.DEV_LOGIN === '1' && url.searchParams.get('dev')) {
+        return Response.redirect(`${url.origin}/auth/dev?t=${ticket}&steamId=${encodeURIComponent(url.searchParams.get('dev'))}` +
+          `&name=${encodeURIComponent(url.searchParams.get('name') || 'Dev Driver')}`, 302);
+      }
+      return Response.redirect(steamLoginUrl(url.origin, ticket), 302);
+    }
+    if (path === '/login' && mailOn(env) && !url.searchParams.get('dev')) {
+      return html(inLang(L, () => signInPage(env, safeNext(url.searchParams.get('next')))));
+    }
+    if (path === '/login' || path === '/login/steam') {  // the website's Steam sign-in, back to `next` afterwards
       const ticket = await signInTicket(env, { s: randomToken().slice(0, 40), n: safeNext(url.searchParams.get('next')) });
       if (env.DEV_LOGIN === '1' && url.searchParams.get('dev')) {   // local testing: no Steam
         return Response.redirect(`${url.origin}/auth/dev?t=${ticket}&steamId=${encodeURIComponent(url.searchParams.get('dev'))}` +
@@ -2283,6 +2328,8 @@ async function route(req, env, ctx, L) {
         return page(L, 'Steam sign-in failed', 'Steam did not confirm this sign-in. {0}', again);
       }
       if (!await firstAnswer(env, t)) return page(L, 'Sign-in expired', 'Start again from the ACR Daily app or the website.');
+      const linked = await linkTicket(req, env, t, v.steamId);
+      if (linked) return page(L, 'Steam sign-in failed', linked);
       const prof = await completeLogin(env, v.steamId);
       return t.n ? webSignedIn(prof.token, t.n, url) : appSignedIn(env, t.s, t.p, prof);
     }
@@ -2302,6 +2349,8 @@ async function route(req, env, ctx, L) {
       if (url.searchParams.get('t')) {                     // a sign-in started as a real one (app or website)
         const t = await readTicket(env, url.searchParams.get('t'));
         if (!t || !await firstAnswer(env, t)) return page(L, 'Sign-in expired', 'dev login');
+        const linked = await linkTicket(req, env, t, steamId);
+        if (linked) return page(L, 'Steam sign-in failed', linked);
         const prof = await completeLogin(env, steamId, name);
         return t.n ? webSignedIn(prof.token, t.n, url) : appSignedIn(env, t.s, t.p, prof);
       }

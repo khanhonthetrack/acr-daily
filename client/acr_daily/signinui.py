@@ -10,7 +10,7 @@ import time
 import tkinter as tk
 from tkinter import messagebox
 
-from . import __version__, photos, qrsignin
+from . import __version__, emailsignin, photos, qrsignin
 from .i18n import _
 
 
@@ -81,6 +81,17 @@ class SignInUI:
         qs = qrsignin.of(self)
         if self._gate_qr_draw not in qs.listeners:
             qs.listeners.append(self._gate_qr_draw)
+        # ...or an email with a code (emailsignin.py), where the server sends them
+        self._gate_mail_b = e = tk.Label(box, text=_('SIGN IN BY EMAIL'), bg=c.PANEL, fg=c.WHITE, font=(c.FONT_C, 12),
+                                         padx=14, pady=6, cursor='hand2', highlightthickness=1, highlightbackground=c.LINE2)
+        e.bind('<Button-1>', lambda _e: self._gate_mail_click())
+        e.bind('<Enter>', lambda _e: e.configure(bg=c.PANEL2))
+        e.bind('<Leave>', lambda _e: e.configure(bg=c.PANEL))
+        self._gate_mail = tk.Frame(box, bg=c.PANEL)
+        self._gate_mail.pack(anchor='w', fill='x', padx=28)
+        em = emailsignin.of(self)
+        if self._gate_qr_draw not in em.listeners:
+            em.listeners.append(self._gate_qr_draw)
         self._gate_qr_draw()
         self._gate_msg = tk.Label(box, text='', bg=c.PANEL, fg=c.FG2, font=(c.FONT, 9), justify='left', anchor='w',
                                   wraplength=round(380 * k))
@@ -125,11 +136,18 @@ class SignInUI:
         parts = ((self._gate_desc, {}), (self._gate_b, {'pady': (20, 8)}), (self._gate_qr_b, {'pady': (0, 8)}))
         for w, _o in parts:
             w.pack_forget()
+        em = emailsignin.of(self)
+        mail_b = getattr(self, '_gate_mail_b', None)
+        if mail_b is not None:
+            mail_b.pack_forget()
         if qs.state == 'showing' and qs.png:
             self._gate_qr_b.pack(anchor='w', padx=28, pady=(0, 8), after=fr)
-        else:
+        elif em.state not in ('address', 'code'):
             for w, o in parts:
                 w.pack(anchor='w', padx=28, before=fr, **o)
+            if mail_b is not None and em.available():
+                mail_b.pack(anchor='w', padx=28, pady=(0, 8), after=self._gate_qr_b)
+        self._gate_mail_draw(em)
         if qs.state == 'starting':
             tk.Label(fr, text=_('Getting a code…'), bg=c.PANEL, fg=c.FG2, font=(c.FONT, 9)).pack(anchor='w', pady=(0, 8))
         elif qs.state in ('expired', 'failed'):
@@ -156,6 +174,51 @@ class SignInUI:
             fr._left = tk.Label(words, text='', bg=c.PANEL, fg=c.MUTED, font=(c.FONT, 8))
             fr._left.pack(anchor='w', pady=(6, 0))
             self._gate_qr_tick()
+
+    def _gate_mail_click(self):
+        qrsignin.of(self).stop()
+        emailsignin.of(self).open()
+
+    def _gate_mail_draw(self, em):
+        """The email part of the screen: the address, then the code; alone on it, as the QR."""
+        fr = getattr(self, '_gate_mail', None)
+        if fr is None or not fr.winfo_exists():
+            return
+        typed = getattr(fr, '_entry', None)
+        key = (em.state, em.busy, em.msg)
+        if getattr(fr, '_key', None) == key:          # (nothing new: what is being typed stays)
+            return
+        was = typed.get() if typed is not None and typed.winfo_exists() and getattr(fr, '_key', (None,))[0] == em.state else ''
+        for w in fr.winfo_children():
+            w.destroy()
+        fr._key, fr._entry = key, None
+        if em.state not in ('address', 'code'):
+            return
+        c = _c()
+        k = self.root.winfo_fpixels('1i') / 96
+        address = em.state == 'address'
+        say = _('Your email address. You get a code to type here.') if address else \
+            _('We sent a code to %s. It can take a minute; look in the spam folder too.') % em.email
+        tk.Label(fr, text=say, bg=c.PANEL, fg=c.SOFT, font=(c.FONT, 10), justify='left', anchor='w',
+                 wraplength=round(380 * k)).pack(anchor='w', pady=(6, 8))
+        e = fr._entry = tk.Entry(fr, bg=c.PANEL2, fg=c.WHITE, insertbackground=c.WHITE, relief='flat', width=30 if address else 10,
+                                 font=(c.FONT, 12 if address else 18))
+        e.insert(0, was or (em.email if address else ''))
+        e.pack(anchor='w', ipady=6, ipadx=6)
+        go = (lambda _e=None: em.send(e.get())) if address else (lambda _e=None: em.enter(e.get()))
+        e.bind('<Return>', go)
+        e.focus_set()
+        if em.msg:
+            tk.Label(fr, text=em.msg, bg=c.PANEL, fg=c.BAD, font=(c.FONT, 9), justify='left', anchor='w',
+                     wraplength=round(380 * k)).pack(anchor='w', pady=(8, 0))
+        bar = tk.Frame(fr, bg=c.PANEL)
+        bar.pack(anchor='w', pady=(12, 8))
+        words = _('ONE MOMENT…') if em.busy else _('SEND ME A CODE') if address else _('SIGN IN')
+        for text, bg, cmd in ((words, c.ACC, go), (_('CANCEL') if address else _('ANOTHER ADDRESS'), c.PANEL2,
+                                                   lambda _e=None: em.stop() if address else em.open())):
+            b = tk.Label(bar, text=text, bg=bg, fg=c.WHITE, font=(c.FONT_C, 12), padx=14, pady=6, cursor='hand2')
+            b.bind('<Button-1>', cmd)
+            b.pack(side='left', padx=(0, 10))
 
     def _gate_qr_tick(self):
         """The time the QR has left, each second while it is up."""

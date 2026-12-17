@@ -33,6 +33,7 @@ import { WEEKEND_RULES } from './weekend.js';
 import { CP, copilotOn, firstDay, notesOf, parseLangs, seatOf, stageOut, takeSeat } from './copilot.js';
 import { notesGonePage, notesPage } from './casualpage.js';
 import { N_, inLang } from './i18n.js';
+import { mailOn } from './mail.js';
 import { crewNotesFor, crewSeatOf, takeCrewSeat } from './liverallies.js';
 
 export const CX = {
@@ -368,7 +369,7 @@ async function sit(env, token, me, on, now, deps) {
 export async function casualPage(env, token, now = Date.now(), L = 'en', ss = null, me = null) {
   const info = firstDay(env) && copilotOn(env, new Date(now).toISOString().slice(0, 10)) ? await notesFor(env, token, now, ss) : null;
   const seat = info ? await seatFor(env, token, me, now) : null;
-  return info ? { status: 200, body: inLang(L, () => notesPage(token, info, seat, me)) } : { status: 404, body: inLang(L, () => notesGonePage()) };
+  return info ? { status: 200, body: inLang(L, () => notesPage(token, info, seat, me, mailOn(env))) } : { status: 404, body: inLang(L, () => notesGonePage()) };
 }
 
 // ------------------------------------------------------------------ the API

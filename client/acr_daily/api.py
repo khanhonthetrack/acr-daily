@@ -364,6 +364,20 @@ class Api:
         """Has the phone said yes? d: the secret -> {token, steamId, name} (once), or {waiting: true}."""
         return self._req('POST', '/auth/qr/poll', {'d': d}, timeout=10)
 
+    # ---------------------------------------------------------------- signing in by email (emailsignin.py)
+
+    def auth_methods(self):
+        """{steam: True, email}: does the server send sign-in emails?"""
+        return self._req('GET', '/auth/methods', timeout=8)
+
+    def email_start(self, email):
+        """An email with a six-digit code to this address -> {ticket, expiresIn}."""
+        return self._req('POST', '/auth/email/start', {'email': email}, timeout=15)
+
+    def email_code(self, ticket, code):
+        """The code typed -> {token, steamId, name, fresh: a new account, no name picked yet}."""
+        return self._req('POST', '/auth/email/code', {'ticket': ticket, 'code': code, 'app': True}, timeout=15)
+
     def signed_in(self, r):
         """A sign-in's answer {token, steamId, name} kept (Steam's, or a phone's)."""
         self.s.update(token=r['token'], steamId=r.get('steamId') or '', name=r.get('name') or '')

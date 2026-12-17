@@ -22,6 +22,7 @@
 
 import { shell } from './leaguepages.js';
 import { noticeStmt } from './social.js';
+import { mailOn } from './mail.js';
 import { t, tq } from './i18n.js';
 
 export const QR = { ttlS: 300, pollS: 3, keepMs: 15 * 60000 };
@@ -155,8 +156,8 @@ export function qrPage(env, code, c, me) {
   }
   if (!me) {
     return shell(title, `${CSS}<div class="qr"><div class="top">${kick}<h1>${esc(t('Sign in ACR Daily on your PC'))}</h1>
-  <p class="lead">${esc(t('First sign in here with Steam, on this phone. Then one tap signs in your PC.'))}</p></div>
-  <div class="go"><a class="steam" href="/login?next=${encodeURIComponent('/q/' + code)}">${esc(t('Sign in with Steam'))}</a></div></div>`,
+  <p class="lead">${esc(mailOn(env) ? t('First sign in here, on this phone. Then one tap signs in your PC.') : t('First sign in here with Steam, on this phone. Then one tap signs in your PC.'))}</p></div>
+  <div class="go"><a class="steam" href="/login?next=${encodeURIComponent('/q/' + code)}">${esc(mailOn(env) ? t('Sign in') : t('Sign in with Steam'))}</a></div></div>`,
     'account().catch(function(){});', env);
   }
   const data = JSON.stringify({ code, name: me.name, cc: c.country, shown: c.expires - QR.ttlS * 1000 }).replace(/</g, '\\u003c');
