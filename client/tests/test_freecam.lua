@@ -142,6 +142,26 @@ do
         end
     end
 end
+-- the mouse's arrow: out of sight while flying, whatever the game does; back, and the mouse left alone, in a menu
+do
+    pc.bShowMouseCursor, pc.CurrentMouseCursor = true, 1
+    run(0.1)
+    assert(pc.bShowMouseCursor == false and pc.CurrentMouseCursor == 0, "hidden while flying")
+    ACRDAILY_MOUSE_BUSY = true
+    local _, r0 = run(0.1)
+    assert(pc.bShowMouseCursor == true and pc.CurrentMouseCursor == 1, "shown in a menu")
+    mx = 5
+    local _, r1 = run(0.5)
+    mx = 0
+    near(r1.Yaw, r0.Yaw, 0.001, "the mouse in a menu turns nothing")
+    ACRDAILY_MOUSE_BUSY = nil
+    pc.bShowMouseCursor = false                          -- (the game hid it itself, out of its menu)
+    run(0.1)
+    pc.bShowMouseCursor = true                           -- (... and its pause menu shows it: hidden till that is known)
+    run(0.1)
+    assert(pc.bShowMouseCursor == false, "hidden again")
+end
 M.stop(pc, me)
 assert(input == true, "the car's keys back")
+assert(pc.bShowMouseCursor == true and pc.CurrentMouseCursor == 1, "the arrow back as the game last wanted it")
 real("ok")

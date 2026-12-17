@@ -116,6 +116,27 @@ local function axis(pc, n)
     return ok and tonumber(v) or 0
 end
 
+-- The mouse's arrow out of sight while it flies (the user, 17 Dec 2026), looked at every frame: the game's menus may show
+-- it again. What the game last wanted is kept and given back: in a menu, and when the free camera goes off.
+local arrow = nil                                        -- {show, kind}: the game's own, while ours is hidden
+local function hide_arrow(pc)
+    pcall(function()
+        local show, kind = pc.bShowMouseCursor, pc.CurrentMouseCursor
+        if not arrow then arrow = {show = show, kind = kind} end
+        if show then arrow.show = true pc.bShowMouseCursor = false end
+        if kind ~= 0 then arrow.kind = kind pc.CurrentMouseCursor = 0 end      -- (EMouseCursor: 0 none, 1 the arrow)
+    end)
+end
+local function show_arrow(pc)
+    local a = arrow
+    arrow = nil
+    if not (a and pc and pc:IsValid()) then return end   -- (another level: its own controller, never hidden)
+    pcall(function()
+        pc.bShowMouseCursor = a.show
+        pc.CurrentMouseCursor = a.kind == 0 and 1 or a.kind
+    end)
+end
+
 -- your own car, parked at the start: W A S D are its keys too
 local function car_input(pc, me, on)
     if not (pc and me and pc:IsValid() and me:IsValid()) then return end
@@ -125,6 +146,7 @@ end
 function M.stop(pc, me)
     if not M.on then return end
     M.on = false
+    show_arrow(pc)
     car_input(pc, me, true)
     print("[ACRDailyGhosts] watch: free camera off\n")
 end
@@ -154,7 +176,15 @@ function M.tick(pc, me, t, dt, h)
         end
     end
     -- looking
-    local mx, my = mouse(pc)
+    -- (a menu, a page or a box to type in up, appui.lua: the mouse is theirs, its arrow shown and left where it is)
+    local mx, my = 0, 0
+    if rawget(_G, "ACRDAILY_MOUSE_BUSY") then
+        show_arrow(pc)
+        at = nil
+    else
+        hide_arrow(pc)
+        mx, my = mouse(pc)
+    end
     local rx, ry = stick(pc, 1)
     local zoomed = S.fov / FOV                           -- (zoomed in: the same hand turns it less)
     S.yaw = (S.yaw + mx * LOOK * zoomed + rx * 110 * dt * zoomed) % 360
