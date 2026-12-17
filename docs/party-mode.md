@@ -14,7 +14,6 @@ Still to do:
 
 - **SS2, CODRIVER and the time trial** from someone's seat, driven in the game.
 - **The migrations' numbers**: branch road-to-pro has a 0089 and a 0090 too. Whichever is merged second renumbers its own.
-- **Translations** of parts 1, 3 and 4 (about 150 texts; they show in English until then).
 - **Picking the stages** of a party rally by hand. The server takes a list; the page offers a random rally only.
 - **Ghosts and WATCH** still show the host's name while someone else drives from a seat.
 - A party stage whose time the game loses is a DNF, with no way for the host to put it right.

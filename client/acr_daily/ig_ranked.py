@@ -594,7 +594,7 @@ def rally_part(ig, key, v, me, now):
                           bg=PANEL2, ol=WRS_COLOUR, olw=2, p=[18, 12, 18, 12], pad=[0, 14, 0, 0]))
     for s in ev.get('stages') or []:
         vals = ('SS%d' % s['no'], s.get('name') or '', '%.1f km' % ((s.get('lengthM') or 0) / 1000),
-                s.get('weatherLabel') or s.get('weather') or '', s.get('time') or '')
+                i18n.data(s.get('weatherLabel') or s.get('weather') or ''), s.get('time') or '')
         out.append(row(*[cell(t, w, fg=WHITE if i == 1 else SOFT) for i, (t, w) in enumerate(zip(vals, widths))],
                        pad=[0, 3, 0, 0]))
     out.append(txt((ev.get('carClass') or '') + '  ·  ' + liverally.service_note(ev), 15,
