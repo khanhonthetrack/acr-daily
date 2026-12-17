@@ -1094,13 +1094,11 @@ def press(ig, d, cr, m):
         store[:] = [None] * len(qs)
     k = min(m.get('pq', 0), len(qs) - 1) if qs else 0
     q = qs[k] if qs else {}
-    pic = picture(_turn(('podium-3', 'podium-1'), ((d.get('season') or {}).get('index') or 0) + ((d.get('season') or {}).get('rally') or 0)), LEFT_W, 230)
-    back = img(pic, LEFT_W, 230) if pic else size(box(None, bg=PANEL2), w=LEFT_W, h=230)
-    top = size(stack(back, size(box(None, bg=BLACK, a=0.7), w=LEFT_W, h=230),
-                     col(row(chip(_('PRESS'), bg=ACC), sp(8), chip((pr.get('title') or '').upper(), bg=BLACK), sp(8),
-                             chip(_('QUESTION %d OF %d') % (k + 1, len(qs)), bg=BLACK), va='c'),
-                         sp(h=1, fill=1), txt('"%s"' % (q.get('q') or '').upper(), 44, 'bold', WHITE, wrap=True, sh=True),
-                         pad=[26, 20, 26, 20], al='f', va='f')), w=LEFT_W, h=230)
+    # (plain, with a newspaper: over a photo the question couldn't be read; the user, 17 Dec 2026)
+    icon = art('icon-press.png')
+    top = _panel(row(img(icon, 126, 120) if icon else None, sp(26) if icon else None,
+                     col(kicker('%s  ·  %s' % (pr.get('title') or '', _('question %d of %d') % (k + 1, len(qs)))),
+                         txt(q.get('q') or '', 34, 'bold', WHITE, wrap=True, pad=[0, 8, 0, 0]), fill=1), va='c'), w=LEFT_W, p=[26, 24, 26, 24])
     answers = []
     letters = 'ABCD'
     for i, a in enumerate(q.get('answers') or []):

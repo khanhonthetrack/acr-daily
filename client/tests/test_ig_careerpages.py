@@ -298,6 +298,8 @@ class Pages(unittest.TestCase):
         ig = Ig(d, api=Api(d))
         node = json.dumps(self.draw(ig, 'press'))
         self.assertIn('QUESTION 1 OF %d' % len(pr['questions']), node)
+        self.assertIn(pr['questions'][0]['q'], node)
+        self.assertIn('icon-press.png', node, 'a plain banner: no photo behind the question')
         for k in range(len(pr['questions'])):
             ig_career.click(ig, 'answer', '%d:%d' % (k, 0 if k else -1))
         node = json.dumps(self.draw(ig, 'press'))
