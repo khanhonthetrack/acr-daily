@@ -5,6 +5,7 @@ ones with their code); today's results, one table: place, driver, co-driver, tim
 settings are in SETTINGS (settings_panel). Over the stage: the co-driver's notes to scroll, the rules (what is a DNF);
 for the driver, the co-driver's voice and the link."""
 from .copilot import CP_SLOT, NOTES_SIDES, ROLE_NAMES, TALK_MODES, TALK_NAMES, settings_of
+from . import i18n
 from .i18n import _, n_
 from .ingamekit import (ACC, ACC_TEXT, BAD, BG, FG2, GOOD, LINE2, MUTED, PANEL, PANEL2, SLOW, SOFT, WHITE, box, btn, chip,
                         col, edit, empty, fmt_ms, img, kicker, line_row, primary, quiet, row, sheet, size, sp, tab_id, tabs, txt)
@@ -72,7 +73,7 @@ def _stage_card(d):
         s = d['stage']
         mark = box(txt('OK', 40, 'bold', GOOD, j=1), bg=PANEL2, p=[26, 4, 26, 4], va='c')
         title = (s.get('menuName') or s.get('stageName') or '').upper()
-        sub = ' · '.join(x for x in (s.get('rally'), s.get('car'), s.get('weatherLabel'), s.get('timeLabel')) if x)
+        sub = ' · '.join(i18n.data(x) for x in (s.get('rally'), s.get('car'), s.get('weatherLabel'), s.get('timeLabel')) if x)
     else:
         mark = box(txt('?', 70, 'bold', BG, j=1), bg=COLOUR, p=[30, 0, 30, 0], va='c')
         title = _('HIDDEN UNTIL YOU DRIVE IT')

@@ -14,7 +14,6 @@ Still to do:
 
 - **SS2, CODRIVER and the time trial** from someone's seat, driven in the game.
 - **The migrations' numbers**: branch road-to-pro has a 0089 and a 0090 too. Whichever is merged second renumbers its own.
-- **Translations** of parts 1, 3 and 4 (about 150 texts; they show in English until then).
 - **Picking the stages** of a party rally by hand. The server takes a list; the page offers a random rally only.
 - **Ghosts and WATCH** still show the host's name while someone else drives from a seat.
 - A party stage whose time the game loses is a DNF, with no way for the host to put it right.
@@ -87,6 +86,13 @@ last would give rating to everyone above it.
 PROFILE › LINK STEAM. If that Steam account is new to ACR Daily, the email account simply becomes it, with everything it
 has. If it has an account already, the email account's results move over wherever the Steam account has none for that day or
 week. Credits don't move, so spare accounts can't collect daily bonuses for one driver.
+
+### A Steam account with an email address too
+
+On their driver page, YOUR PAGE › SIGN IN BY EMAIL TOO, a driver signed in with Steam adds an address: a code goes to it, and
+typed there the address opens their Steam account from then on (`/auth/email/add`). One address an account; another one
+replaces it, REMOVE takes it away. An address that has an account of its own isn't taken: sign in with it and press LINK
+STEAM, and the two become one.
 
 ### Sending the emails
 
@@ -260,8 +266,8 @@ Two limits keep it honest: one account per person in a party, and an account can
 | 5 | Party rallies and the party page | 3 and 4 |
 | 6 | Hotseat for the dailies, CODRIVER and the time trial | 3 and 5 |
 
-Migrations, to be run in this order before the server is deployed: `0089_phone_codriver`, `0090_email_signin`,
-`0091_party`. (On main `0088_qr_logins` comes before them.)
+Migrations, to be run in this order before the server is deployed (all ran on 17 Dec 2026): `0089_phone_codriver`, `0090_email_signin`,
+`0091_party`, `0093_email_add` (0092 is the school's). (On main `0088_qr_logins` comes before them.)
 
 | Part | Where |
 |---|---|
