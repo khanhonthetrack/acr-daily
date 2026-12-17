@@ -142,6 +142,8 @@ def budget_line(ev):
         if b.get('fee') and not b.get('paid') and not ev.get('entry'):
             parts.append(_('start %s') % eur(b['fee']))
         parts.append(_('service %s/min') % eur(b.get('perMin')))
+        if b.get('freeMin'):                     # (ROAD TO PRO's STORE: free minutes from a pack)
+            parts.append(_('first %d min free') % int(b['freeMin']))
         if (b.get('team') or {}).get('name'):
             parts.append(_('%s pays first') % b['team']['name'])
         return ' · '.join(parts)
@@ -160,7 +162,7 @@ def service_minutes(ev):
     if not isinstance(b, dict) or not b.get('perMin'):
         return None
     left = int(b.get('balance') or 0) - (0 if b.get('paid') or ev.get('entry') else int(b.get('fee') or 0))
-    n = max(0, left // int(b['perMin']))
+    n = max(0, left // int(b['perMin'])) + int(b.get('freeMin') or 0)
     return min(n, 60) if b.get('kind') == 'career' else n     # (a CAREER park: an hour at most)
 
 

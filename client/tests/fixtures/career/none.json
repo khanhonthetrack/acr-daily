@@ -401,11 +401,11 @@
     "about": "Two short stages in front of the crowds: an appearance fee, and the fans' prize for the three fastest career drivers.",
     "stages": 2,
     "pay": {
-     "rookie": "€700 to appear, up to €1,200 more for the fastest",
-     "club": "€1,400 to appear, up to €2,400 more for the fastest",
-     "national": "€2,800 to appear, up to €4,800 more for the fastest",
-     "continental": "€5,600 to appear, up to €9,600 more for the fastest",
-     "world": "€11,200 to appear, up to €19,200 more for the fastest"
+     "rookie": "€1,100 to appear, up to €1,200 more for the fastest",
+     "club": "€2,200 to appear, up to €2,400 more for the fastest",
+     "national": "€4,400 to appear, up to €4,800 more for the fastest",
+     "continental": "€8,800 to appear, up to €9,600 more for the fastest",
+     "world": "€17,600 to appear, up to €19,200 more for the fastest"
     }
    },
    {
@@ -414,11 +414,11 @@
     "about": "A sponsor's guest day: finish it for its fee.",
     "stages": 3,
     "pay": {
-     "rookie": "€1,200 to finish",
-     "club": "€2,400 to finish",
-     "national": "€4,800 to finish",
-     "continental": "€9,600 to finish",
-     "world": "€19,200 to finish"
+     "rookie": "€1,600 to finish",
+     "club": "€3,200 to finish",
+     "national": "€6,400 to finish",
+     "continental": "€12,800 to finish",
+     "world": "€25,600 to finish"
     }
    },
    {
@@ -504,8 +504,8 @@
     "days": 2,
     "purse": 30000,
     "finalePurse": 60000,
-    "service": 100,
-    "recovery": 1000,
+    "service": 55,
+    "recovery": 550,
     "finish": 2000,
     "offers": {
      "safe": {
@@ -551,8 +551,8 @@
     "days": 2,
     "purse": 60000,
     "finalePurse": 120000,
-    "service": 200,
-    "recovery": 2000,
+    "service": 120,
+    "recovery": 1200,
     "finish": 4000,
     "offers": {
      "safe": {
@@ -598,8 +598,8 @@
     "days": 3,
     "purse": 120000,
     "finalePurse": 240000,
-    "service": 400,
-    "recovery": 4000,
+    "service": 260,
+    "recovery": 2600,
     "finish": 8000,
     "offers": {
      "safe": {
@@ -645,8 +645,8 @@
     "days": 3,
     "purse": 240000,
     "finalePurse": 480000,
-    "service": 800,
-    "recovery": 8000,
+    "service": 560,
+    "recovery": 5600,
     "finish": 16000,
     "offers": {
      "safe": {
@@ -813,7 +813,7 @@
       "cls": "H3",
       "price": 16000,
       "run": 40,
-      "rent": 3200,
+      "rent": 1600,
       "make": "Alfa Romeo"
      },
      {
@@ -822,7 +822,7 @@
       "cls": "H3",
       "price": 14000,
       "run": 40,
-      "rent": 2800,
+      "rent": 1400,
       "make": "Mini"
      },
      {
@@ -831,7 +831,7 @@
       "cls": "H3",
       "price": 18000,
       "run": 40,
-      "rent": 3600,
+      "rent": 1800,
       "make": "Lancia"
      }
     ]
@@ -850,7 +850,7 @@
       "cls": "H2",
       "price": 38000,
       "run": 30,
-      "rent": 7600,
+      "rent": 3800,
       "make": "Alpine"
      },
      {
@@ -859,7 +859,7 @@
       "cls": "H2",
       "price": 34000,
       "run": 30,
-      "rent": 6800,
+      "rent": 3400,
       "make": "Fiat"
      }
     ]
@@ -878,7 +878,7 @@
       "cls": "H1",
       "price": 84000,
       "run": 20,
-      "rent": 16800,
+      "rent": 8400,
       "make": "Audi"
      },
      {
@@ -887,7 +887,7 @@
       "cls": "H1",
       "price": 62000,
       "run": 20,
-      "rent": 12400,
+      "rent": 6200,
       "make": "Fiat"
      },
      {
@@ -896,7 +896,7 @@
       "cls": "H1",
       "price": 78000,
       "run": 20,
-      "rent": 15600,
+      "rent": 7800,
       "make": "Lancia"
      }
     ]
@@ -916,7 +916,7 @@
       "cls": "B2",
       "price": 220000,
       "run": 12,
-      "rent": 44000,
+      "rent": 22000,
       "make": "Lancia"
      },
      {
@@ -925,7 +925,7 @@
       "cls": "B1",
       "price": 260000,
       "run": 12,
-      "rent": 52000,
+      "rent": 26000,
       "make": "Lancia"
      }
     ]
@@ -944,7 +944,7 @@
       "cls": "S",
       "price": 520000,
       "run": 8,
-      "rent": 104000,
+      "rent": 52000,
       "make": "Lancia"
      }
     ]
@@ -955,23 +955,35 @@
    "purse": 15000,
    "finalePurse": 2,
    "split": [
-    25,
-    18,
-    15,
-    12,
-    10,
+    20,
+    14,
+    11,
+    9,
     8,
+    7,
     6,
+    5,
     4,
+    4,
+    3,
+    3,
+    2,
+    2,
     2
    ],
    "fieldBase": 0.4,
-   "fieldPer": 0.06,
+   "fieldPer": 0.04,
    "recovery": 500,
    "serviceMin": 50,
    "serviceMaxMin": 60,
    "garagePoint": 8,
-   "rookie": 0.5,
+   "repairShare": {
+    "rookie": 0.5,
+    "club": 0.55,
+    "national": 0.6,
+    "continental": 0.65,
+    "world": 0.7
+   },
    "patch": 40,
    "seasonPrizes": [
     15000,
@@ -988,7 +1000,14 @@
     "silver": 300,
     "gold": 550
    },
-   "historicRentShare": 0.2
+   "licenceM": {
+    "rookie": 1,
+    "club": 1.5,
+    "national": 2,
+    "continental": 2.5,
+    "world": 3
+   },
+   "historicRentShare": 0.1
   },
   "production": {
    "rookie": 40,
@@ -1014,6 +1033,173 @@
    "reserveMax": 2,
    "listings": 3,
    "lots": 3
+  },
+  "store": {
+   "week": 3,
+   "grades": [
+    "common",
+    "rare",
+    "epic"
+   ],
+   "packs": [
+    {
+     "key": "bronze",
+     "name": "Bronze",
+     "price": 2000,
+     "cards": 2,
+     "car": 0.06,
+     "odds": {
+      "common": 80,
+      "rare": 18,
+      "epic": 2
+     },
+     "sure": null
+    },
+    {
+     "key": "silver",
+     "name": "Silver",
+     "price": 5000,
+     "cards": 3,
+     "car": 0.25,
+     "odds": {
+      "common": 54,
+      "rare": 40,
+      "epic": 6
+     },
+     "sure": "rare"
+    },
+    {
+     "key": "gold",
+     "name": "Gold",
+     "price": 12000,
+     "cards": 4,
+     "car": 1,
+     "odds": {
+      "common": 25,
+      "rare": 53,
+      "epic": 22
+     },
+     "sure": null
+    }
+   ],
+   "cards": {
+    "common": [
+     {
+      "kind": "cash",
+      "amount": 500
+     },
+     {
+      "kind": "garage",
+      "pct": 25,
+      "left": 500
+     },
+     {
+      "kind": "service",
+      "left": 15
+     },
+     {
+      "kind": "truck",
+      "left": 1
+     },
+     {
+      "kind": "dealer",
+      "pct": 5,
+      "left": 750
+     },
+     {
+      "kind": "contract",
+      "pct": 25,
+      "left": 1
+     }
+    ],
+    "rare": [
+     {
+      "kind": "cash",
+      "amount": 1200
+     },
+     {
+      "kind": "garage",
+      "pct": 50,
+      "left": 1200
+     },
+     {
+      "kind": "service",
+      "left": 30
+     },
+     {
+      "kind": "borrow",
+      "left": 1
+     },
+     {
+      "kind": "dealer",
+      "pct": 10,
+      "left": 2000
+     },
+     {
+      "kind": "contract",
+      "pct": 50,
+      "left": 1
+     }
+    ],
+    "epic": [
+     {
+      "kind": "cash",
+      "amount": 3500
+     },
+     {
+      "kind": "garage",
+      "pct": 100,
+      "left": 2500
+     },
+     {
+      "kind": "dealer",
+      "pct": 20,
+      "left": 4000
+     },
+     {
+      "kind": "contract",
+      "pct": 50,
+      "left": 3
+     }
+    ]
+   },
+   "cars": {
+    "tier": {
+     "rookie": {
+      "own": 96,
+      "above": 4
+     },
+     "club": {
+      "own": 45,
+      "below": 52,
+      "above": 3
+     },
+     "national": {
+      "own": 45,
+      "below": 52,
+      "above": 3
+     },
+     "continental": {
+      "own": 34,
+      "below": 64,
+      "above": 2
+     },
+     "world": {
+      "own": 26,
+      "below": 74
+     }
+    },
+    "state": {
+     "wreck": 40,
+     "worn": 42,
+     "good": 13,
+     "works": 5
+    },
+    "rounds": [
+     8,
+     24
+    ]
+   }
   }
  },
  "started": false,
@@ -1025,5 +1211,9 @@
   "outlook": "https://outlook.live.com/calendar/0/addfromweb?url=https%3A%2F%2Facrdaily.com%2Fcareer%2Fcal.ics&name=ACR%20Daily%20%C2%B7%20Road%20to%20Pro",
   "office": "https://outlook.office.com/calendar/0/addfromweb?url=https%3A%2F%2Facrdaily.com%2Fcareer%2Fcal.ics&name=ACR%20Daily%20%C2%B7%20Road%20to%20Pro"
  },
- "legends": []
+ "legends": [],
+ "medals": {
+  "money": 6950,
+  "count": 14
+ }
 }

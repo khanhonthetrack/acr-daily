@@ -401,11 +401,11 @@
     "about": "Two short stages in front of the crowds: an appearance fee, and the fans' prize for the three fastest career drivers.",
     "stages": 2,
     "pay": {
-     "rookie": "€700 to appear, up to €1,200 more for the fastest",
-     "club": "€1,400 to appear, up to €2,400 more for the fastest",
-     "national": "€2,800 to appear, up to €4,800 more for the fastest",
-     "continental": "€5,600 to appear, up to €9,600 more for the fastest",
-     "world": "€11,200 to appear, up to €19,200 more for the fastest"
+     "rookie": "€1,100 to appear, up to €1,200 more for the fastest",
+     "club": "€2,200 to appear, up to €2,400 more for the fastest",
+     "national": "€4,400 to appear, up to €4,800 more for the fastest",
+     "continental": "€8,800 to appear, up to €9,600 more for the fastest",
+     "world": "€17,600 to appear, up to €19,200 more for the fastest"
     }
    },
    {
@@ -414,11 +414,11 @@
     "about": "A sponsor's guest day: finish it for its fee.",
     "stages": 3,
     "pay": {
-     "rookie": "€1,200 to finish",
-     "club": "€2,400 to finish",
-     "national": "€4,800 to finish",
-     "continental": "€9,600 to finish",
-     "world": "€19,200 to finish"
+     "rookie": "€1,600 to finish",
+     "club": "€3,200 to finish",
+     "national": "€6,400 to finish",
+     "continental": "€12,800 to finish",
+     "world": "€25,600 to finish"
     }
    },
    {
@@ -504,8 +504,8 @@
     "days": 2,
     "purse": 30000,
     "finalePurse": 60000,
-    "service": 100,
-    "recovery": 1000,
+    "service": 55,
+    "recovery": 550,
     "finish": 2000,
     "offers": {
      "safe": {
@@ -551,8 +551,8 @@
     "days": 2,
     "purse": 60000,
     "finalePurse": 120000,
-    "service": 200,
-    "recovery": 2000,
+    "service": 120,
+    "recovery": 1200,
     "finish": 4000,
     "offers": {
      "safe": {
@@ -598,8 +598,8 @@
     "days": 3,
     "purse": 120000,
     "finalePurse": 240000,
-    "service": 400,
-    "recovery": 4000,
+    "service": 260,
+    "recovery": 2600,
     "finish": 8000,
     "offers": {
      "safe": {
@@ -645,8 +645,8 @@
     "days": 3,
     "purse": 240000,
     "finalePurse": 480000,
-    "service": 800,
-    "recovery": 8000,
+    "service": 560,
+    "recovery": 5600,
     "finish": 16000,
     "offers": {
      "safe": {
@@ -813,7 +813,7 @@
       "cls": "H3",
       "price": 16000,
       "run": 40,
-      "rent": 3200,
+      "rent": 1600,
       "make": "Alfa Romeo"
      },
      {
@@ -822,7 +822,7 @@
       "cls": "H3",
       "price": 14000,
       "run": 40,
-      "rent": 2800,
+      "rent": 1400,
       "make": "Mini"
      },
      {
@@ -831,7 +831,7 @@
       "cls": "H3",
       "price": 18000,
       "run": 40,
-      "rent": 3600,
+      "rent": 1800,
       "make": "Lancia"
      }
     ]
@@ -850,7 +850,7 @@
       "cls": "H2",
       "price": 38000,
       "run": 30,
-      "rent": 7600,
+      "rent": 3800,
       "make": "Alpine"
      },
      {
@@ -859,7 +859,7 @@
       "cls": "H2",
       "price": 34000,
       "run": 30,
-      "rent": 6800,
+      "rent": 3400,
       "make": "Fiat"
      }
     ]
@@ -878,7 +878,7 @@
       "cls": "H1",
       "price": 84000,
       "run": 20,
-      "rent": 16800,
+      "rent": 8400,
       "make": "Audi"
      },
      {
@@ -887,7 +887,7 @@
       "cls": "H1",
       "price": 62000,
       "run": 20,
-      "rent": 12400,
+      "rent": 6200,
       "make": "Fiat"
      },
      {
@@ -896,7 +896,7 @@
       "cls": "H1",
       "price": 78000,
       "run": 20,
-      "rent": 15600,
+      "rent": 7800,
       "make": "Lancia"
      }
     ]
@@ -916,7 +916,7 @@
       "cls": "B2",
       "price": 220000,
       "run": 12,
-      "rent": 44000,
+      "rent": 22000,
       "make": "Lancia"
      },
      {
@@ -925,7 +925,7 @@
       "cls": "B1",
       "price": 260000,
       "run": 12,
-      "rent": 52000,
+      "rent": 26000,
       "make": "Lancia"
      }
     ]
@@ -944,7 +944,7 @@
       "cls": "S",
       "price": 520000,
       "run": 8,
-      "rent": 104000,
+      "rent": 52000,
       "make": "Lancia"
      }
     ]
@@ -955,23 +955,35 @@
    "purse": 15000,
    "finalePurse": 2,
    "split": [
-    25,
-    18,
-    15,
-    12,
-    10,
+    20,
+    14,
+    11,
+    9,
     8,
+    7,
     6,
+    5,
     4,
+    4,
+    3,
+    3,
+    2,
+    2,
     2
    ],
    "fieldBase": 0.4,
-   "fieldPer": 0.06,
+   "fieldPer": 0.04,
    "recovery": 500,
    "serviceMin": 50,
    "serviceMaxMin": 60,
    "garagePoint": 8,
-   "rookie": 0.5,
+   "repairShare": {
+    "rookie": 0.5,
+    "club": 0.55,
+    "national": 0.6,
+    "continental": 0.65,
+    "world": 0.7
+   },
    "patch": 40,
    "seasonPrizes": [
     15000,
@@ -988,7 +1000,14 @@
     "silver": 300,
     "gold": 550
    },
-   "historicRentShare": 0.2
+   "licenceM": {
+    "rookie": 1,
+    "club": 1.5,
+    "national": 2,
+    "continental": 2.5,
+    "world": 3
+   },
+   "historicRentShare": 0.1
   },
   "production": {
    "rookie": 40,
@@ -1014,6 +1033,173 @@
    "reserveMax": 2,
    "listings": 3,
    "lots": 3
+  },
+  "store": {
+   "week": 3,
+   "grades": [
+    "common",
+    "rare",
+    "epic"
+   ],
+   "packs": [
+    {
+     "key": "bronze",
+     "name": "Bronze",
+     "price": 2000,
+     "cards": 2,
+     "car": 0.06,
+     "odds": {
+      "common": 80,
+      "rare": 18,
+      "epic": 2
+     },
+     "sure": null
+    },
+    {
+     "key": "silver",
+     "name": "Silver",
+     "price": 5000,
+     "cards": 3,
+     "car": 0.25,
+     "odds": {
+      "common": 54,
+      "rare": 40,
+      "epic": 6
+     },
+     "sure": "rare"
+    },
+    {
+     "key": "gold",
+     "name": "Gold",
+     "price": 12000,
+     "cards": 4,
+     "car": 1,
+     "odds": {
+      "common": 25,
+      "rare": 53,
+      "epic": 22
+     },
+     "sure": null
+    }
+   ],
+   "cards": {
+    "common": [
+     {
+      "kind": "cash",
+      "amount": 500
+     },
+     {
+      "kind": "garage",
+      "pct": 25,
+      "left": 500
+     },
+     {
+      "kind": "service",
+      "left": 15
+     },
+     {
+      "kind": "truck",
+      "left": 1
+     },
+     {
+      "kind": "dealer",
+      "pct": 5,
+      "left": 750
+     },
+     {
+      "kind": "contract",
+      "pct": 25,
+      "left": 1
+     }
+    ],
+    "rare": [
+     {
+      "kind": "cash",
+      "amount": 1200
+     },
+     {
+      "kind": "garage",
+      "pct": 50,
+      "left": 1200
+     },
+     {
+      "kind": "service",
+      "left": 30
+     },
+     {
+      "kind": "borrow",
+      "left": 1
+     },
+     {
+      "kind": "dealer",
+      "pct": 10,
+      "left": 2000
+     },
+     {
+      "kind": "contract",
+      "pct": 50,
+      "left": 1
+     }
+    ],
+    "epic": [
+     {
+      "kind": "cash",
+      "amount": 3500
+     },
+     {
+      "kind": "garage",
+      "pct": 100,
+      "left": 2500
+     },
+     {
+      "kind": "dealer",
+      "pct": 20,
+      "left": 4000
+     },
+     {
+      "kind": "contract",
+      "pct": 50,
+      "left": 3
+     }
+    ]
+   },
+   "cars": {
+    "tier": {
+     "rookie": {
+      "own": 96,
+      "above": 4
+     },
+     "club": {
+      "own": 45,
+      "below": 52,
+      "above": 3
+     },
+     "national": {
+      "own": 45,
+      "below": 52,
+      "above": 3
+     },
+     "continental": {
+      "own": 34,
+      "below": 64,
+      "above": 2
+     },
+     "world": {
+      "own": 26,
+      "below": 74
+     }
+    },
+    "state": {
+     "wreck": 40,
+     "worn": 42,
+     "good": 13,
+     "works": 5
+    },
+    "rounds": [
+     8,
+     24
+    ]
+   }
   }
  },
  "started": true,
@@ -1042,9 +1228,9 @@
   },
   "grp": 1,
   "group": "A",
-  "money": 25000,
+  "money": 36250,
   "held": 0,
-  "spendable": 25000,
+  "spendable": 36250,
   "started": 1799236800000,
   "carId": null,
   "loan": null
@@ -1210,7 +1396,7 @@
    "opens": 1802131200000,
    "closes": 1802736000000,
    "rally": "Sweden",
-   "pay": "€700 to appear, up to €1,200 more for the fastest",
+   "pay": "€1,100 to appear, up to €1,200 more for the fastest",
    "stages": 2,
    "sponsor": null,
    "eventId": null,
@@ -1226,7 +1412,7 @@
    "opens": 1803945600000,
    "closes": 1804550400000,
    "rally": "Wales",
-   "pay": "€1,200 to finish",
+   "pay": "€1,600 to finish",
    "stages": 3,
    "sponsor": {
     "key": "nordlys",
@@ -1239,6 +1425,31 @@
   }
  ],
  "cars": [],
+ "store": {
+  "packs": [
+   {
+    "key": "bronze",
+    "name": "Bronze",
+    "price": 2000
+   },
+   {
+    "key": "silver",
+    "name": "Silver",
+    "price": 5000
+   },
+   {
+    "key": "gold",
+    "name": "Gold",
+    "price": 12000
+   }
+  ],
+  "tier": "rookie",
+  "left": 3,
+  "resets": 1799712000000,
+  "open": false,
+  "perks": [],
+  "last": null
+ },
  "dealer": {
   "new": [
    {
@@ -1251,11 +1462,12 @@
     "left": 40,
     "batch": "Winter 2027",
     "tier": "rookie",
-    "rent": 4000,
+    "rent": 2000,
     "champs": [
      "rookie-m"
     ],
-    "historic": null
+    "historic": null,
+    "pay": 20000
    },
    {
     "car": "AlfaRomeoGTA1300",
@@ -1267,9 +1479,10 @@
     "left": 40,
     "batch": "Winter 2027",
     "tier": "rookie",
-    "rent": 3200,
+    "rent": 1600,
     "champs": [],
-    "historic": "rookie"
+    "historic": "rookie",
+    "pay": 16000
    },
    {
     "car": "MiniCooperS1275",
@@ -1281,9 +1494,10 @@
     "left": 40,
     "batch": "Winter 2027",
     "tier": "rookie",
-    "rent": 2800,
+    "rent": 1400,
     "champs": [],
-    "historic": "rookie"
+    "historic": "rookie",
+    "pay": 14000
    },
    {
     "car": "LanciaFulviaHF",
@@ -1295,9 +1509,10 @@
     "left": 40,
     "batch": "Winter 2027",
     "tier": "rookie",
-    "rent": 3600,
+    "rent": 1800,
     "champs": [],
-    "historic": "rookie"
+    "historic": "rookie",
+    "pay": 18000
    },
    {
     "car": "Peugeot306IIMaxiKitCar",
@@ -1309,11 +1524,12 @@
     "left": 30,
     "batch": "Winter 2027",
     "tier": "club",
-    "rent": 10400,
+    "rent": 5200,
     "champs": [
      "club-m"
     ],
-    "historic": null
+    "historic": null,
+    "pay": 52000
    },
    {
     "car": "AlpineA110",
@@ -1325,9 +1541,10 @@
     "left": 30,
     "batch": "Winter 2027",
     "tier": "club",
-    "rent": 7600,
+    "rent": 3800,
     "champs": [],
-    "historic": "club"
+    "historic": "club",
+    "pay": 38000
    },
    {
     "car": "Fiat124Abarth",
@@ -1339,9 +1556,10 @@
     "left": 30,
     "batch": "Winter 2027",
     "tier": "club",
-    "rent": 6800,
+    "rent": 3400,
     "champs": [],
-    "historic": "club"
+    "historic": "club",
+    "pay": 34000
    },
    {
     "car": "VWPoloGTIR5",
@@ -1353,11 +1571,12 @@
     "left": 20,
     "batch": "Winter 2027",
     "tier": "national",
-    "rent": 19000,
+    "rent": 9500,
     "champs": [
      "national-m"
     ],
-    "historic": null
+    "historic": null,
+    "pay": 95000
    },
    {
     "car": "HyundaiI20NRally2",
@@ -1369,11 +1588,12 @@
     "left": 20,
     "batch": "Winter 2027",
     "tier": "national",
-    "rent": 22000,
+    "rent": 11000,
     "champs": [
      "national-m"
     ],
-    "historic": null
+    "historic": null,
+    "pay": 110000
    },
    {
     "car": "SkodaFabiaRSRally2",
@@ -1385,11 +1605,12 @@
     "left": 20,
     "batch": "Winter 2027",
     "tier": "national",
-    "rent": 23000,
+    "rent": 11500,
     "champs": [
      "national-m"
     ],
-    "historic": null
+    "historic": null,
+    "pay": 115000
    },
    {
     "car": "AudiQuattroGr4",
@@ -1401,9 +1622,10 @@
     "left": 20,
     "batch": "Winter 2027",
     "tier": "national",
-    "rent": 16800,
+    "rent": 8400,
     "champs": [],
-    "historic": "national"
+    "historic": "national",
+    "pay": 84000
    },
    {
     "car": "Fiat131Abarth",
@@ -1415,9 +1637,10 @@
     "left": 20,
     "batch": "Winter 2027",
     "tier": "national",
-    "rent": 12400,
+    "rent": 6200,
     "champs": [],
-    "historic": "national"
+    "historic": "national",
+    "pay": 62000
    },
    {
     "car": "LanciaStratosHF",
@@ -1429,9 +1652,10 @@
     "left": 20,
     "batch": "Winter 2027",
     "tier": "national",
-    "rent": 15600,
+    "rent": 7800,
     "champs": [],
-    "historic": "national"
+    "historic": "national",
+    "pay": 78000
    },
    {
     "car": "LanciaDeltaIntegraleEvo",
@@ -1443,11 +1667,12 @@
     "left": 12,
     "batch": "Winter 2027",
     "tier": "continental",
-    "rent": 30000,
+    "rent": 15000,
     "champs": [
      "continental-m"
     ],
-    "historic": null
+    "historic": null,
+    "pay": 150000
    },
    {
     "car": "SubaruImprezaS3",
@@ -1459,11 +1684,12 @@
     "left": 12,
     "batch": "Winter 2027",
     "tier": "continental",
-    "rent": 32000,
+    "rent": 16000,
     "champs": [
      "continental-m"
     ],
-    "historic": null
+    "historic": null,
+    "pay": 160000
    },
    {
     "car": "LanciaRally037Evo2",
@@ -1475,9 +1701,10 @@
     "left": 12,
     "batch": "Winter 2027",
     "tier": "continental",
-    "rent": 44000,
+    "rent": 22000,
     "champs": [],
-    "historic": "continental"
+    "historic": "continental",
+    "pay": 220000
    },
    {
     "car": "LanciaDeltaS4",
@@ -1489,9 +1716,10 @@
     "left": 12,
     "batch": "Winter 2027",
     "tier": "continental",
-    "rent": 52000,
+    "rent": 26000,
     "champs": [],
-    "historic": "continental"
+    "historic": "continental",
+    "pay": 260000
    },
    {
     "car": "Peugeot206",
@@ -1503,11 +1731,12 @@
     "left": 8,
     "batch": "Winter 2027",
     "tier": "world",
-    "rent": 76000,
+    "rent": 38000,
     "champs": [
      "world-m"
     ],
-    "historic": null
+    "historic": null,
+    "pay": 380000
    },
    {
     "car": "CitroenXsaraWRC",
@@ -1519,11 +1748,12 @@
     "left": 8,
     "batch": "Winter 2027",
     "tier": "world",
-    "rent": 88000,
+    "rent": 44000,
     "champs": [
      "world-m"
     ],
-    "historic": null
+    "historic": null,
+    "pay": 440000
    },
    {
     "car": "LanciaDeltaS4Evo2",
@@ -1535,9 +1765,10 @@
     "left": 8,
     "batch": "Winter 2027",
     "tier": "world",
-    "rent": 104000,
+    "rent": 52000,
     "champs": [],
-    "historic": "world"
+    "historic": "world",
+    "pay": 520000
    }
   ],
   "batch": "Winter 2027"
@@ -1730,6 +1961,342 @@
  "money": {
   "ledger": [
    {
+    "id": 43,
+    "kind": "licence",
+    "amount": 4000,
+    "note": "Rookie licence",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 42,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R15 silver",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 41,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R15 bronze",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 40,
+    "kind": "gold",
+    "amount": 250,
+    "note": "R14 gold",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 39,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R14 silver",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 38,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R14 bronze",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 37,
+    "kind": "gold",
+    "amount": 250,
+    "note": "R13 gold",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 36,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R13 silver",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 35,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R13 bronze",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 34,
+    "kind": "gold",
+    "amount": 250,
+    "note": "R12 gold",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 33,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R12 silver",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 32,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R12 bronze",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 31,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R11 silver",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 30,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R11 bronze",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 29,
+    "kind": "gold",
+    "amount": 250,
+    "note": "R10 gold",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 28,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R10 silver",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 27,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R10 bronze",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 26,
+    "kind": "gold",
+    "amount": 250,
+    "note": "R9 gold",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 25,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R9 silver",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 24,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R9 bronze",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 23,
+    "kind": "gold",
+    "amount": 250,
+    "note": "R8 gold",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 22,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R8 silver",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 21,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R8 bronze",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 20,
+    "kind": "gold",
+    "amount": 250,
+    "note": "R7 gold",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 19,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R7 silver",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 18,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R7 bronze",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 17,
+    "kind": "gold",
+    "amount": 250,
+    "note": "R6 gold",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 16,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R6 silver",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 15,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R6 bronze",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 14,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R5 silver",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 13,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R5 bronze",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 12,
+    "kind": "gold",
+    "amount": 250,
+    "note": "R4 gold",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 11,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R4 silver",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 10,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R4 bronze",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 9,
+    "kind": "gold",
+    "amount": 250,
+    "note": "R3 gold",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 8,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R3 silver",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 7,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R3 bronze",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 6,
+    "kind": "gold",
+    "amount": 250,
+    "note": "R2 gold",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 5,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R2 silver",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 4,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R2 bronze",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 3,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R1 silver",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 2,
+    "kind": "medal",
+    "amount": 150,
+    "note": "R1 bronze",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
     "id": 1,
     "kind": "start",
     "amount": 25000,
@@ -1740,12 +2307,30 @@
   ],
   "season": [
    {
+    "kind": "gold",
+    "amount": 2750
+   },
+   {
+    "kind": "licence",
+    "amount": 4000
+   },
+   {
+    "kind": "medal",
+    "amount": 4500
+   },
+   {
     "kind": "start",
     "amount": 25000
    }
   ]
  },
  "news": [
+  {
+   "at": 1799236800000,
+   "kind": "licence",
+   "text": "Licence money: 41 medals, the Rookie licence",
+   "amount": 11250
+  },
   {
    "at": 1799236800000,
    "kind": "career",

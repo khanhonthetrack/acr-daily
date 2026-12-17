@@ -98,10 +98,10 @@ export const SIDES = {
     pay: { stage: 350, clean: 600 } },
   fanshow: { name: 'Fan Show', stages: 2, where: 'last', maxKm: 14,
     about: 'Two short stages in front of the crowds: an appearance fee, and the fans\' prize for the three fastest career drivers.',
-    pay: { appearance: 700, crowd: [1200, 700, 400] } },
+    pay: { appearance: 1100, crowd: [1200, 700, 400] } },
   sponsor: { name: 'Sponsor Day', stages: 3, where: 'any',
     about: 'A sponsor\'s guest day: finish it for its fee.',
-    pay: { appearance: 1200 } },
+    pay: { appearance: 1600 } },
   // (the user, 15 Dec 2026: "Remove weekend friendly synced event. Just a weekend 2-3 day event": no live session, no
   // times to keep; days: open from that day of its week (0: its Tuesday) to that one, Friday 00:00 to Monday 00:00 UTC)
   weekend: { name: 'Weekend Warriors', stages: 4, where: 'next', days: [3, 6],
@@ -296,22 +296,30 @@ export function finaleSlots() {
 export const ECON = {
   finish: 1000,                                       // a rally finished: the sponsor's
   purse: 15000, finalePurse: CAREER.finale.purse,
-  split: [25, 18, 15, 12, 10, 8, 6, 4, 2],           // % of the purse, P1 to P9
-  fieldBase: 0.4, fieldPer: 0.06,                    // a purse × (0.4 + 0.06 a finisher), at most × 1
+  // % of the purse, P1 to P15: half a full group is paid (the user, 17 Dec 2026: "Balance the money"; it was the top nine,
+  // so the midfield lived on the sponsor alone)
+  split: [20, 14, 11, 9, 8, 7, 6, 5, 4, 4, 3, 3, 2, 2, 2],
+  fieldBase: 0.4, fieldPer: 0.04,                    // a purse × (0.4 + 0.04 a finisher), at most × 1 (15 finishers)
   recovery: 500,                                      // a DNF
   serviceMin: 50, serviceMaxMin: 60,                  // a minute of the game's mechanics; a park's most
   garagePoint: 8,                                     // a point of a part's life, × its weight
-  rookie: 0.5,                                        // Rookie's repairs and truck at half price
+  // what share of the full price (x M) a tier pays for repairs and the truck: half in Rookie, rising a little a tier. Full
+  // price from Club up made two crashes a season cost more than the midfield earns (17 Dec 2026)
+  repairShare: { rookie: 0.5, club: 0.55, national: 0.6, continental: 0.65, world: 0.7 },
   patch: 40,                                          // the free patch-up: the life a part starts a rally with at least
                                                       // when its driver can't pay for it
   seasonPrizes: [15000, 9000, 6000, 4000, 2500], promotion: 10000,
   licence: 4000, goldLicence: 3000,                    // a licence earned (a medal on all its tests); gold on all of them
   // each licence test's medal, once (the user, 14 Dec 2026: "every test passed (with a medal) gets some kind of money"):
-  // what each medal is worth in all; a better one later pays the difference. x the licence's tier's M
+  // what each medal is worth in all; a better one later pays the difference. Medals won before the career started pay too
+  // (the user, 17 Dec 2026: "Medals won before should also count!! To encourage using licence mode"). x licenceM, the
+  // licence's own steps and not the tier's M: at x16 the World licence in gold paid a Rookie 244,000
   licenceMedals: { bronze: 150, silver: 300, gold: 550 },
+  licenceM: { rookie: 1, club: 1.5, national: 2, continental: 2.5, world: 3 },
   // a historic car borrowed for the off weeks: dearer (the user, 14 Dec 2026: "you can borrow a car (expensive) or you
-  // can use your own (encourages to buy more cars)"): a Rookie's Mini €2,800 an event, about what the event pays
-  historicRentShare: 0.2,
+  // can use your own (encourages to buy more cars)"): a Rookie's Mini €1,400 an event, most of what the event pays (it was
+  // 20 %, more than any of them pays: 17 Dec 2026)
+  historicRentShare: 0.1,
 };
 export const PART_WEIGHT = { engine: 3, gearbox: 2, turbo: 2, radiator: 1 };
 export const partWeight = (part) => {
@@ -339,8 +347,8 @@ export const MAKES = {
 export const makeOf = (car) => { const c = carByName(car) || CARS.find((x) => x.id === car); return c ? MAKES[c.id] || null : null; };
 
 const M = (tierId) => (tierOf(tierId) || TIERS[0]).m;
-/** What repairs and the truck cost a tier: its M, half of it in Rookie. */
-export const repairM = (tierId) => M(tierId) * (tierIndex(tierId) <= 0 ? ECON.rookie : 1);
+/** What repairs and the truck cost a tier: its M, the tier's share of it (ECON.repairShare). */
+export const repairM = (tierId) => M(tierId) * (ECON.repairShare[tierId] || ECON.repairShare.rookie);
 export const serviceRate = (tierId) => Math.round(ECON.serviceMin * repairM(tierId));
 export const recoveryOf = (tierId) => Math.round(ECON.recovery * repairM(tierId));
 export const finishPay = (tierId) => ECON.finish * M(tierId);
@@ -349,6 +357,8 @@ export function purseOf(tierId, finishers, finale = false) {
   const f = Math.min(1, ECON.fieldBase + ECON.fieldPer * Math.max(0, finishers));
   return Math.round(ECON.purse * M(tierId) * (finale ? ECON.finalePurse : 1) * f);
 }
+/** A licence's medals' multiplier (ECON.licenceM). */
+export const licenceM = (licId) => ECON.licenceM[licId] || 1;
 export const prizeOf = (pos, purse) => (pos >= 1 && pos <= ECON.split.length ? Math.round(purse * ECON.split[pos - 1] / 100) : 0);
 
 /** A garage bill: parts (names, or null: every part not new) of a car's condition ({part: life 0-100}) put back to new.
@@ -362,10 +372,11 @@ export function repairQuote(condition, parts, tierId) {
   return { lines, total: lines.reduce((a, l) => a + l.cost, 0) };
 }
 /** The free patch-up (nobody is kept out of a rally by a bill): the parts under ECON.patch, when the driver can't pay to
- *  mend them, brought up to it as a rally starts. -> the condition then, or null (none needed). */
-export function patchUp(condition, money, tierId) {
+ *  mend them, brought up to it as a rally starts. priced: the bill as the driver pays it (their garage cards:
+ *  careerperks.js). -> the condition then, or null (none needed). */
+export function patchUp(condition, money, tierId, priced = (x) => x) {
   const low = Object.keys(condition || {}).filter((p) => typeof condition[p] === 'number' && condition[p] < ECON.patch);
-  if (!low.length || money >= repairQuote(condition, low, tierId).total) return null;
+  if (!low.length || money >= priced(repairQuote(condition, low, tierId).total)) return null;
   return { ...condition, ...Object.fromEntries(low.map((p) => [p, ECON.patch])) };
 }
 // ------------------------------------------------------------------ cars: the dealer and the auction house
@@ -382,7 +393,7 @@ export const carTier = (carId) => {
 };
 /** A model's run in a season (how many the dealer gets). */
 export const runOf = (carId) => PRODUCTION[carTier(carId)] || 0;
-/** What a historic car borrowed for the off weeks costs an event: 20 % of its price. */
+/** What a historic car borrowed for the off weeks costs an event: ECON.historicRentShare of its price. */
 export const rentPrice = (carId) => Math.round((PRICES[carId] || 0) * ECON.historicRentShare / 10) * 10;
 
 export const AUCTION = {
@@ -440,6 +451,56 @@ export function houseLots(wk, tierId) {
 
 /** The house's lots' stories (the only AI seller, the user, 14 Dec 2026: "some AI offers + human-made offers"). */
 export const HOUSE_STORIES = { barn: 'a barn find', writeoff: 'an insurance write-off', works: 'ex-works', privateer: 'a retired privateer\'s' };
+
+// ------------------------------------------------------------------ the store's packs
+
+// The user, 17 Dec 2026: "introducing a notion of a store where players can buy packs. Bronze, silver or gold (with money
+// euro). Each pack may contain some form of (broken potentially) random car, some repair discounts, some other discount,
+// some better contract, you name it. Its for fun". Career euros only (never bought with real money, nor ACR Daily's
+// credits), the odds shown on every pack, a few a week. A pack's price and its cards are x the tier's M; on average a pack
+// gives back less than it costs (test/careerpacks.test.mjs), so it is a treat and never a way to make money.
+// car: the chance that one of the cards is a car; odds: the other cards' grades; sure: one card of this grade at least.
+export const PACKS = [
+  { key: 'bronze', name: 'Bronze', price: 2000, cards: 2, car: 0.06, odds: { common: 80, rare: 18, epic: 2 }, sure: null },
+  { key: 'silver', name: 'Silver', price: 5000, cards: 3, car: 0.25, odds: { common: 54, rare: 40, epic: 6 }, sure: 'rare' },
+  { key: 'gold', name: 'Gold', price: 12000, cards: 4, car: 1, odds: { common: 25, rare: 53, epic: 22 }, sure: null },
+];
+export const PACK_WEEK = 3;                           // packs a driver may open a week
+export const GRADES = ['common', 'rare', 'epic'];
+// The cards. left: € x M it can save in all (garage, dealer), free minutes (service), or how many times it works (truck,
+// borrow, contract); pct: how much it takes off, or adds. Each is used by itself, at the next bill or rally it is for.
+export const CARDS = {
+  common: [
+    { kind: 'cash', amount: 500 },
+    { kind: 'garage', pct: 25, left: 500 },
+    { kind: 'service', left: 15 },
+    { kind: 'truck', left: 1 },
+    { kind: 'dealer', pct: 5, left: 750 },
+    { kind: 'contract', pct: 25, left: 1 },
+  ],
+  rare: [
+    { kind: 'cash', amount: 1200 },
+    { kind: 'garage', pct: 50, left: 1200 },
+    { kind: 'service', left: 30 },
+    { kind: 'borrow', left: 1 },
+    { kind: 'dealer', pct: 10, left: 2000 },
+    { kind: 'contract', pct: 50, left: 1 },
+  ],
+  epic: [
+    { kind: 'cash', amount: 3500 },
+    { kind: 'garage', pct: 100, left: 2500 },
+    { kind: 'dealer', pct: 20, left: 4000 },
+    { kind: 'contract', pct: 50, left: 3 },
+  ],
+};
+// A pack's car: the driver's tier, the one below it or, with luck, the one above (weights); used and tired, some of them
+// wrecks, a few ex-works. Cars cost more for their tier's M the higher it is, so the higher tiers get the one below more
+export const PACK_CARS = {
+  tier: { rookie: { own: 96, above: 4 }, club: { own: 45, below: 52, above: 3 }, national: { own: 45, below: 52, above: 3 },
+    continental: { own: 34, below: 64, above: 2 }, world: { own: 26, below: 74 } },
+  state: { wreck: 40, worn: 42, good: 13, works: 5 },
+  rounds: [8, 24],
+};
 
 // ------------------------------------------------------------------ the sponsor
 

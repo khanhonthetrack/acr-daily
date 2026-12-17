@@ -45,6 +45,9 @@ test('the page: the ladder, the season\'s five rallies, the route, the garage, t
   assert.match(html, /calendar\.google\.com\/calendar\/r\?cid=webcal%3A%2F%2Facrdaily\.com%2Fcareer%2Fcal\.ics/);
   assert.match(html, /outlook\.live\.com\/calendar\/0\/addfromweb/);
   assert.match(body, /The auction house/);
+  assert.match(body, /The store/);
+  for (const x of ['Bronze', 'Silver', 'Gold', '€12,000', 'always', 'a free recovery truck']) assert.ok(body.includes(x), x);
+  assert.match(body, /those won before your career too/);
   assert.match(body, /a run of 40/, 'the dealer\'s runs');
   assert.doesNotMatch(body, /credits/i, 'euros, never credits');
   assert.match(html, /class="on" href="\/career"/);

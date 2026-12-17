@@ -1,7 +1,7 @@
 [
  {
   "id": 1,
-  "leagueId": "whmh29zg",
+  "leagueId": "5zvphc7p",
   "seasonId": 1,
   "name": "Rally 1 · Monte Carlo",
   "rally": "Monte Carlo",
@@ -195,10 +195,11 @@
   "budget": {
    "kind": "career",
    "team": null,
-   "balance": 10300,
-   "money": 15000,
+   "balance": 21550,
+   "money": 26250,
    "fee": 0,
    "perMin": 25,
+   "freeMin": 0,
    "minutes": 60,
    "paid": true,
    "canEnter": true,

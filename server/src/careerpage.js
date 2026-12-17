@@ -1,7 +1,7 @@
 // /career: CAREER on the website (src/career.js, docs/career.md): the ladder from Rookie to World (each championship's
 // logo, its cars and the size of their runs), this season's five rallies, the one 20-stage route each tier drives a part
 // of, the points, any championship's standings, the sponsor (a target and a rival each rally), the garage (the dealer's
-// runs, the auction house and its lots), the money, the legends; the signed-in driver's own career at the top. Driven in
+// runs, the auction house and its lots), the store's packs and their odds, the money, the legends; the signed-in driver's own career at the top. Driven in
 // the app (the game's CAREER tab). Hidden for now, like LICENCES beside it (/licences): linked from nowhere, out
 // of search engines (src/index.js).
 //
@@ -124,6 +124,9 @@ table.mt th{font:600 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;t
 .sp b{display:block;font:700 20px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.04em}
 .sp .o{font-size:14px;color:#d4d4d8;margin:6px 0}.sp .t{font-size:12px;color:#a1a1aa;line-height:1.5}
 .sp .q{font:600 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#85858e;margin-top:8px}
+.packs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}@media(max-width:800px){.packs{grid-template-columns:minmax(0,1fr)}}
+.pk{background:#000;border:1px solid #2b2b31}.pk .hd{background:var(--c);color:#000;padding:14px 18px;display:flex;justify-content:space-between;align-items:end;font:700 40px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.pk .hd small{font-size:15px;letter-spacing:.14em}.pk .bd{padding:12px 18px 14px}.pk .bd div{display:flex;justify-content:space-between;font-size:14px;color:#d4d4d8;padding:4px 0}.pk .bd div b{font:700 17px/1 'Barlow Condensed',sans-serif;color:var(--g,#f4f4f5)}
 .legends{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
 .leg{background:#000;border:1px solid #2b2b31;padding:12px 14px}.leg .s{font:600 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.16em;color:#85858e;text-transform:uppercase}
 .leg ol{margin:8px 0 0;padding-left:22px;font-size:14px}
@@ -213,6 +216,18 @@ export function careerPage(env, now = Date.now(), on = true) {
   const brands = R.sponsors.map((x) => `<div class="sp" style="--c:${esc(x.color)}">${art(`sponsor-${x.key}`, x.name)}<b>${esc(x.name)}</b>
     <div class="q">${esc(t('From {0}', tierName[x.tier]))}</div></div>`).join('');
 
+  // the store: the three packs, their price in Rookie and their odds, and every card by its grade
+  const PC = { bronze: '#C8814A', silver: '#C9CED6', gold: '#FFD60A' }, GC = { common: '#a1a1aa', rare: '#5BA8FF', epic: '#BF5AF2' };
+  const GN = { common: t('Common'), rare: t('Rare'), epic: t('Epic') };
+  const cardText = (c) => ({ cash: () => t('{0} in cash', eur(c.amount)), garage: () => t('{0} % off garage repairs, until it has saved {1}', c.pct, eur(c.left)),
+    dealer: () => t('{0} % off new cars, until it has saved {1}', c.pct, eur(c.left)), service: () => t('{0} free minutes at the Service Park', c.left),
+    truck: () => t('a free recovery truck'), borrow: () => t('a historic car borrowed for nothing, once'),
+    contract: () => (c.left === 1 ? t('the sponsor pays {0} % more for your next rally', c.pct) : t('the sponsor pays {0} % more for your next {1} rallies', c.pct, c.left)) })[c.kind]();
+  const packs = R.store.packs.map((p) => `<div class="pk" style="--c:${PC[p.key]}"><div class="hd"><span>${esc(t(p.name))}</span><small>${esc(t('{0} cards', p.cards))}</small></div>
+    <div class="bd"><div><span>${esc(t('Price in Rookie'))}</span><b>${eur(p.price)}</b></div><div><span>${esc(t('A car in it'))}</span><b>${p.car >= 1 ? esc(t('always')) : pct(p.car)}</b></div>
+    ${R.store.grades.map((g) => `<div style="--g:${GC[g]}"><span>${esc(t('Other cards: {0}', GN[g]))}</span><b>${p.odds[g]} %</b></div>`).join('')}</div></div>`).join('');
+  const inPacks = R.store.grades.map((g) => `<div class="box" style="margin:0;border-top:4px solid ${GC[g]}"><h4>${esc(GN[g])}</h4><ul>${R.store.cards[g].map((c) => `<li>${esc(cardText(c))}</li>`).join('')}</ul></div>`).join('');
+
   const shot = `/career/shot/${SHOT[rot[shown - 1]]}.webp`;
   const A = R.auction;
   const kick = live ? t('{0} · open now', rallyName(live, rot[live - 1])) : next ? t('Next: {0}', rallyName(next, rot[next - 1])) : t('The season is over');
@@ -223,7 +238,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   <div class="chero"><div class="bg" style="background-image:url(${shot})"></div>
     <div class="txt"><div class="kick">${esc(t('Career'))} · ${esc(s.name)} · ${esc(kick)}</div>
       <h1>${esc(t('From Rookie to World'))}<span>${esc(t('Your own money · your own cars'))}</span></h1>
-      <p>${esc(t('Road to Pro: seasons of 13 weeks from Tuesday 5 January 2027, five events in each (four rallies of one 20-stage route, Rookies the first 8 stages, World all 20, and a Season Finale open all of week 12 on a shorter route), the best four counting. Start in Rookie with {0} of savings (at the opening, seeded by driver rating, with the start money of your tier). No licence is needed: every licence medal you win pays. Buy a car new or at the auction house, and pick one sponsor for the season. Each rally it sets you a target and a rival to beat. The car keeps the damage you bring home, and its repairs are your one bill. At the season\'s end the top 5 of each group go up a tier and the bottom 10 go down.', eur(R.startMoney)))}</p>
+      <p>${esc(t('Road to Pro: seasons of 13 weeks from Tuesday 5 January 2027, five events in each (four rallies of one 20-stage route, Rookies the first 8 stages, World all 20, and a Season Finale open all of week 12 on a shorter route), the best four counting. Start in Rookie with {0} of savings (at the opening, seeded by driver rating, with the start money of your tier). No licence is needed: every licence medal pays, those you have won already too. Buy a car new or at the auction house, and pick one sponsor for the season. Each rally it sets you a target and a rival to beat. The car keeps the damage you bring home, and its repairs are your one bill. At the season\'s end the top 5 of each group go up a tier and the bottom 10 go down.', eur(R.startMoney)))}</p>
       <div class="steps"><div><b>5</b>${esc(t('Events a season'))}</div><div><b>${R.best}</b>${esc(t('Best results count'))}</div><div><b>5</b>${esc(t('Tiers'))}</div><div><b>5</b>${esc(t('Championships'))}</div></div>
       <div class="cal"><a class="btn small" href="${esc(CAL.google)}" target="_blank" rel="noopener">${esc(t('Add to Google Calendar'))}</a><a class="btn small" href="${esc(CAL.outlook)}" target="_blank" rel="noopener">${esc(t('Add to Outlook'))}</a><a class="btn ghost small" href="${esc(CAL.webcal)}">${esc(t('Apple Calendar'))}</a><a class="btn ghost small" href="${esc(CAL.download)}">${esc(t('Download .ics'))}</a></div>
       <p style="font-size:14px;color:#a1a1aa">${esc(t('Driven in the app: the game\'s CAREER tab.'))}${on ? '' : ' ' + esc(t('CAREER opens soon.'))}</p></div>
@@ -252,7 +267,7 @@ export function careerPage(env, now = Date.now(), on = true) {
       <div class="box"><h4>${esc(t('The season'))}</h4><p>${esc(t('The best {0} of the {1} count: the worst is dropped once all have run. Every finisher scores; a retirement that doesn\'t rejoin scores nothing. The Season Finale pays half as many points again: {2} for the win, {3} for the fastest on its Power Stage. The Power Stage is your tier\'s last stage.', R.best, R.rallies, R.finale.points.table[0], R.finale.power[0]))}</p>
         <p>${esc(t('Groups of {0}, dealt by driver rating at each season\'s start so a tier\'s groups are as strong as each other. Points, prize money, promotion, targets and rivals are a group\'s.', R.groups.max))}</p>
         <p>${esc(t('Season prizes: {0} (× the tier). Promotion {1}, a licence {2}, the gold licence {3}.', R.econ.seasonPrizes.map((p, i) => `P${i + 1} ${eur(p)}`).join(' · '), eur(R.econ.promotion), eur(R.econ.licence), eur(R.econ.goldLicence)))}</p>
-        <p>${esc(t('Every licence medal won during your career pays once: bronze {0}, silver {1}, gold {2} (× the licence\'s tier). No licence is needed to race.', eur(R.econ.licenceMedals.bronze), eur(R.econ.licenceMedals.silver), eur(R.econ.licenceMedals.gold)))}</p></div></div></section>
+        <p>${esc(t('Every licence medal pays once, those won before your career too: bronze {0}, silver {1}, gold {2} in the Rookie licence, up to {3} times that in World\'s. No licence is needed to race.', eur(R.econ.licenceMedals.bronze), eur(R.econ.licenceMedals.silver), eur(R.econ.licenceMedals.gold), R.econ.licenceM.world))}</p></div></div></section>
 
   <section class="sec"><h2>${esc(t('Your sponsor, your target, your rival'))}</h2>
     <p class="lead">${esc(t('Once a season you pick one of three offers. The sponsor pays your entries, and money for each rally you finish. Before each rally it sets two goals: a target, a place worked out from your pace against your group (easier if more drivers turn up, never harder), and a rival, the driver closest to your pace. Each pays a bonus; missing one costs nothing. The rival is yours all season, with a running score; if they skip a rally, the driver closest to your pace stands in.'))}</p>
@@ -273,8 +288,13 @@ export function careerPage(env, now = Date.now(), on = true) {
       <li>${esc(t('The house buys any car at once for {0} of its value, and puts its own lots up every week.', pct(A.houseShare)))}</li></ul></div>
     <div class="box"><h4>${esc(t('Up for auction now'))}</h4><div id="lots" class="lots"><div class="note">${esc(t('Loading…'))}</div></div><div id="lotsmore" class="note"></div></div></section>
 
+  <section class="sec"><h2>${esc(t('The store'))}</h2>
+    <p class="lead">${esc(t('Packs, for fun: a used car that may be a wreck, money off your bills, a better contract. Bought with your career\'s euros (never real money), {0} a week at most, once you have a car for your championship. On average a pack gives back less than it costs. The prices grow with the tier, and so does what is in them.', R.store.week))}</p>
+    <div class="packs">${packs}</div><div class="packs" style="margin-top:8px">${inPacks}</div>
+    <p class="note">${esc(t('The amounts are Rookie\'s. A pack\'s car is of your tier, the one below or, rarely, the one above; {0} in 100 are wrecks, {1} ex-works. A card works by itself, at the next bill or rally it is for.', R.store.cars.state.wreck, R.store.cars.state.works))}</p></section>
+
   <section class="sec"><h2>${esc(t('The money'))}</h2>
-    <p class="lead">${esc(t('Repairs are your one bill: every minute at the Service Park (an hour at most), the garage between rallies, part by part, and the truck after a retirement. What you don\'t mend starts the next rally as it is. Rookie pays half price. What you keep buys your next car.'))}</p>
+    <p class="lead">${esc(t('Repairs are your one bill: every minute at the Service Park (an hour at most), the garage between rallies, part by part, and the truck after a retirement. What you don\'t mend starts the next rally as it is. Rookie pays half price, and a little more each tier. What you keep buys your next car.'))}</p>
     <div class="mtw"><table class="mt"><tr><th>${esc(t('Tier'))}</th><th>${esc(t('Prize money'))}</th><th>${esc(t('Each finish'))}</th>
       <th>${esc(t('Target'))}</th><th>${esc(t('Rival'))}</th><th>${esc(t('Service / min'))}</th><th>${esc(t('Truck'))}</th></tr>${moneyRows}</table></div>
     <p class="note">${esc(t('Target: safe / fair / bold. The Finale\'s prize money is {0}×.', R.econ.finalePurse))}</p>

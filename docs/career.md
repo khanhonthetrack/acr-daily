@@ -26,12 +26,18 @@ insurance, renting a championship car, the overdraft, sponsor pitches and seats,
 
 **No licence is needed** (the user, 14 Dec 2026: "doing licence as mandatory is a bit tough ... every test passed (with a
 medal) gets some kind of money for career instead"): anyone starts a career, promotion is by results alone, and any car
-can be bought. The licences pay instead: once a career is on, **every licence test's medal pays once** (Money, below). A
+can be bought. The licences pay instead: **every licence test's medal pays once, those won before the career started too**
+(Money, below; the user, 17 Dec 2026: "Medals won before should also count!! To encourage using licence mode"). A
 licence is still earned the same way, a medal on all its tests; gold on all of them is the **gold licence**; each pays a
-bonus. Migration 0083 (`career_drivers.lic_start`, `league_entries.superrally`).
+bonus. Migration 0083 (`league_entries.superrally`).
+
+**The store and the balance** (the user, 17 Dec 2026: "Balance the money by also introducing a notion of a store where
+players can buy packs. Bronze, silver or gold (with money euro) ... Its for fun"): The store and The balance, below.
+Migration 0088 (`career_packs`, `career_perks`).
 
 Server: `server/src/careerdata.js` (the rules and numbers, no database), `server/src/career.js` (the database, the
-cron, the API), `server/src/careersponsor.js` (the sponsor, the target, the rival), `server/src/careerauction.js` (the auction house), `server/src/careerhooks.js` (the event hooks: the
+cron, the API), `server/src/careersponsor.js` (the sponsor, the target, the rival), `server/src/careerauction.js` (the auction house), `server/src/careerpacks.js` (the store's packs), `server/src/careerperks.js`
+(the cards in hand: how a bill is paid with them), `server/src/careerhooks.js` (the event hooks: the
 start, each stage, the Service Park, the money), `server/src/careerpage.js` (the website), `server/src/careerart.js`
 (the logos the website serves at `/career/art/<key>.webp`). App: `client/acr_daily/career.py` (its data),
 `client/acr_daily/ig_careerpages.py` (the pages), `client/acr_daily/ig_career.py` (the tab, LICENCES),
@@ -207,7 +213,7 @@ Career money is euros, a currency of its own: it is never ACR Daily's credits, c
 
 A new career starts with **€25,000** of savings: a new 208 Rally4 (€20,000) and money for its repairs (a driver
 seeded higher at the opening: the start money of their tier, The ladder). A historic H3 car for the off weeks (a Mini,
-€14,000) comes later, or is borrowed. Everything below is scaled by the tier: Rookie ×1, Club ×2, National ×4, Continental ×8, World ×16 (the *M*
+€14,000) comes later, or is borrowed. Everything below but the licences is scaled by the tier: Rookie ×1, Club ×2, National ×4, Continental ×8, World ×16 (the *M*
 below).
 
 ### What comes in
@@ -215,15 +221,17 @@ below).
 | | |
 |---|---|
 | The sponsor | €1,000 × M a rally finished; the target met €500 / 1,000 / 2,000 × M (Safe / Fair / Bold); the rival beaten €750 × M. |
-| Prize money | A rally's purse, €15,000 × M (Finale ×2), 25-18-15-12-10-8-6-4-2 % to the top nine. A small field gets less: × (0.4 + 0.06 a finisher), at most × 1 (10 finishers). |
+| Prize money | A rally's purse, €15,000 × M (Finale ×2), 20-14-11-9-8-7-6-5-4-4-3-3-2-2-2 % to the top fifteen. A small field gets less: × (0.4 + 0.04 a finisher), at most × 1 (15 finishers). |
 | The season | Top five of a championship: €15,000 / 9,000 / 6,000 / 4,000 / 2,500 × M. Promoted: €10,000 × the new tier's M. |
-| Licences | Each licence test's medal once, won while the career is on: bronze €150, silver €300, gold €550 in all (a better medal later pays the difference: silver +150, gold +250); €4,000 a licence (a medal on all its tests), €3,000 the gold licence. × the licence's tier's M (a Club licence's medals pay twice a Rookie's, whoever wins them). Medals held as the career starts (`lic_start`) pay nothing, only a better one after (`licenceMoney`). |
+| Licences | Each licence test's medal once, whenever it was won (those from before are paid as the career starts): bronze €150, silver €300, gold €550 in all (a better medal later pays the difference: silver +150, gold +250); €4,000 a licence (a medal on all its tests), €3,000 the gold licence. × the licence's own step, whoever wins them (`ECON.licenceM`: Rookie 1, Club 1.5, National 2, Continental 2.5, World 3). A licence in bronze: €6,250 to 18,750; in gold: €15,250 to 45,750; all five €62,500 and €152,500 (`licenceMoney`). |
 | Side events | Below. |
+| A better contract | A card from a pack: the sponsor's finish, target and rival money +25 or +50 %. |
 | Cars | A sale at the auction house (less the house's 5 %), or the house's 60 % at once. |
 
 ### What goes out: repairs, and cars
 
-**Rookie pays half** for its repairs and its truck (× 0.5); full price from Club.
+**Each tier pays a share** of its repairs and its truck (`ECON.repairShare`): Rookie 50 %, Club 55 %, National 60 %,
+Continental 65 %, World 70 %. The prices below are before it.
 
 | | |
 |---|---|
@@ -231,7 +239,8 @@ below).
 | Garage repairs | Between rallies, part by part, back to new: €8 × M a point of the part's life × the part's weight (engine 3, gearbox and turbo 2, the rest 1), at the **car's own** tier's price. Not repaired, the car starts the next rally as it ended the last one: the damage is put back on it in the first Service Park (its repair there by the minute). |
 | The truck | €500 × M for a DNF. |
 | Cars | Bought new at the dealer, or won at the auction house. |
-| A historic car borrowed | 20 % of its price each off-week event started in it (a Rookie's Mini €2,800); one at a time, given back once its repairs are paid (402 without the money). |
+| Packs | The store, below. |
+| A historic car borrowed | 10 % of its price each off-week event started in it (a Rookie's Mini €1,400); one at a time, given back once its repairs are paid (402 without the money). |
 
 **Nobody goes broke:**
 
@@ -241,11 +250,59 @@ below).
 - **The loan car** (`loanFor`, POST /api/career/car/loan): no car of the championship's class and not the money for its
   cheapest: the sponsor lends that one, until the driver has one of their own or the season ends. It can't be sold.
 
-What it comes to, with the Fair offer (a clean rally: 16 minutes of service and a light garage bill, about €640 in Rookie;
-a crash about €1,770): P15 with two retirements and half the goals met ends a Rookie season about level; P5 makes about
-€19,000, and promoted has about €61,000 with the savings, the promotion, the licence and the old car sold, for a Club car
-of 52,000. In Club and up, two crashes a season cost more than the midfield earns: the
-savings, then the patch-up.
+### The balance
+
+A season's money left over, × M, with the Fair offer, half the goals met, a full group, 16 minutes of service and a light
+garage bill a clean rally (17 Dec 2026; kept by a test, `career.test.mjs` "the balance"):
+
+| Place, retirements | Rookie | World |
+|---|---|---|
+| P1, none | €39,300 | €38,100 |
+| P5, none | €16,000 | €14,800 |
+| P10, one | €6,100 | €4,400 |
+| P15, none | €8,100 | €6,900 |
+| P15, one | €4,600 | €2,900 |
+| P15, two | €1,100 | -€1,200 |
+| P28, two | -€100 | -€2,400 |
+
+A P5 promoted has the money for the next tier's cheapest car new with the season's money, the promotion, what was left of the
+start money and the old car sold (from Rookie to Club at the auction house, or with a licence's medals). What changed for it: the prize money went to the top nine only, repairs were full price from Club (two
+crashes a season cost more than the midfield earned), a borrowed historic car cost more than any side event paid, and the
+World licence in gold paid a Rookie €244,000.
+
+### The store
+
+For fun. Three packs, opened at once, for career euros (never real money, never ACR Daily's credits), the odds shown on
+each; **three packs a week** (Tuesday to Tuesday), and only with **a car of one's own for the championship** (so the start
+money is not spent on packs for a loan car after). Prices and amounts × M.
+
+| Pack | Price | Cards | A car in it | The other cards: common / rare / epic |
+|---|---|---|---|---|
+| Bronze | €2,000 | 2 | 6 % | 80 / 18 / 2 % |
+| Silver | €5,000 | 3 | 25 % | 54 / 40 / 6 %, one rare or better |
+| Gold | €12,000 | 4 | always | 25 / 53 / 22 % |
+
+| Card | Common | Rare | Epic |
+|---|---|---|---|
+| Cash | €500 | €1,200 | €3,500 |
+| Garage repairs | 25 % off, up to €500 saved | 50 %, €1,200 | 100 %, €2,500 |
+| New cars at the showroom | 5 % off, up to €750 saved | 10 %, €2,000 | 20 %, €4,000 |
+| The sponsor's pay | +25 %, one rally | +50 %, one | +50 %, three |
+| Service Park | 15 free minutes | 30 | |
+| Recovery truck | one free | | |
+| Historic car borrowed | | one event free | |
+
+- **The car** is used (8 to 24 rallies) and of the driver's tier, the one below or, 2 to 4 in 100, the one above
+  (`PACK_CARS`); 40 % are wrecks (every part 3 to 40 %), 42 % worn, 13 % good, 5 % ex-works. It goes to the garage
+  (`source` = `pack`): raced if it is of the championship's class, mended, auctioned or sold to the house.
+- **A card works by itself**, at the next bill or rally it is for, and one that saves money lasts until it has saved all it
+  can. A contract card is for the rallies started after it, and only a finish uses it.
+- **Less than it costs on average**: about 75 to 90 % of the price with every card used to the full and the car sold to the
+  house at once; about the price with the car sold at the auction house. `careerpacks.test.mjs` keeps it under 95 %.
+- Drawn on the server from `crypto.getRandomValues`, in one batch with the money: paid and opened, or neither.
+- `POST /api/career/pack {pack}`; `GET /api/career` has `store` (the prices, how many are left this week, the cards in
+  hand, the last pack's cards) and `rules.store` (the odds). The app: STORE, from GARAGE, the cards face down until turned;
+  the cards in hand are on NEXT RALLY too. The website's `/career` shows the packs and their odds.
 
 ### Cars
 
@@ -324,16 +381,16 @@ next; one of the three weeks (drawn too) also has **Weekend Warriors**, open its
 championship, driven in **the tier's historic class** (the user: "have historic events instead"; `HISTORIC`, `eventCarOf`):
 a historic car of the driver's own (bought, won or borrowed: the newest of the class; the championship car stays the active
 one), Hardcore Mode with no respawn, the car's damage in and out, the Service Park by the minute, a DNF's truck paid.
-Nothing is paid to enter; a borrowed historic car costs **20 % of its price** an event
+Nothing is paid to enter; a borrowed historic car costs **10 % of its price** an event
 (`ECON.historicRentShare`; the user: "you can borrow a car (expensive) or you can use
-your own (encourages to buy more cars)"): a Rookie's Mini €2,800, about what the event pays. None counts in the standings (the
+your own (encourages to buy more cars)"): a Rookie's Mini €1,400, most of what the event pays. None counts in the standings (the
 events have no season). The pay is × the tier's M (Rookie's below).
 
 | Event | What | Pays (Rookie) |
 |---|---|---|
 | **Test Day** | 3 stages on the next rally's roads: a team's test programme. | €350 a stage finished (a DNF keeps the stages before it), €600 more for a car back with no part under 80 %. |
-| **Fan Show** | 2 short stages (14 km at most) on the last rally's roads, in front of the crowds. | An appearance fee of €700, and €1,200 / €700 / €400 to the three fastest career drivers. |
-| **Sponsor Day** | 3 stages hosted by a sponsor who looks at the tier (its name on the event: *Nordlys Tyres Day · Wales*). | €1,200 to finish. |
+| **Fan Show** | 2 short stages (14 km at most) on the last rally's roads, in front of the crowds. | An appearance fee of €1,100, and €1,200 / €700 / €400 to the three fastest career drivers. |
+| **Sponsor Day** | 3 stages hosted by a sponsor who looks at the tier (its name on the event: *Nordlys Tyres Day · Wales*). | €1,600 to finish. |
 | **Weekend Warriors** | 4 stages on the next rally's roads, single player like the others, open from its **Friday 00:00 to its Monday 00:00 UTC** (a live Weekend Friendly at two set times until 15 Dec 2026: the user wanted no synced event). | €400 to finish, and €4,000 split 40-25-15-10-6-4 % among the career finishers. |
 
 A DNF in any of them costs the truck. They are made a week before they open, one kind each run of
@@ -375,7 +432,7 @@ ROAD TO PRO's tabs, three (the user, 15 Dec 2026: "focus more on rally"): **NEXT
 season, the rally open now with DRIVE, the target and the rival, my car and each part's repair, what the rally pays, where
 I stand, the season), **STANDINGS** (the five championships, a tab per group, the promotion and relegation places) and
 **GARAGE** (the cars, the money, my championship, the showroom). From them: the **CALENDAR** (the 13 weeks, what comes
-next, the calendar links, the side events), the **AUCTION HOUSE** and the **PRESS**. Before a career, START HERE
+next, the calendar links, the side events), the **AUCTION HOUSE**, the **STORE** and the **PRESS**. Before a career, START HERE
 starts it (no licence needed) and a panel says what the licence medals pay.
 
 ## Not in this build

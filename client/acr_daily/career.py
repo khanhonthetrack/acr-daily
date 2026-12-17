@@ -16,6 +16,7 @@ PART_NAMES = {'Engine': _('Engine'), 'GearBox': _('Gearbox'), 'Radiator': _('Rad
 LEDGER_NAMES = {
     'start': _('Savings'), 'finish': _('Sponsor: a finish'), 'target': _('Sponsor: the target'), 'rival': _('Sponsor: the rival'),
     'prize': _('Prize money'), 'season': _('Season prize'), 'promotion': _('Promotion'), 'licence': _('Licence'), 'gold': _('Licence gold'),
+    'bonus': _('Better contract'), 'pack': _('Packs opened'), 'packcash': _('Cash from packs'),
     'medal': _('Licence medal'), 'rent': _('Car borrowed'),
     'goldlicence': _('Gold licence'), 'side': _('Side event'), 'sale': _('Car sold'),
     'service': _('Service Park'), 'garage': _('Garage'), 'recovery': _('Recovery truck'), 'car': _('Car bought'),

@@ -24,9 +24,9 @@ from .licences import _fmt, damage_words, medal_name, stage_timed
 
 TAB = 'career'
 # (CAREER's own pages: ig_careerpages.py; LICENCES: here). ROAD TO PRO's tabs: three (the user, 15 Dec 2026: "cut on
-# management and focus more on rally"); the calendar, the auction house and the press are reached from them
+# management and focus more on rally"); the calendar, the auction house, the store and the press are reached from them
 SUBS = (('event', _('NEXT RALLY')), ('standings', _('STANDINGS')), ('garage', _('GARAGE')))
-HIDDEN_SUBS = ('calendar', 'auctions', 'press')
+HIDDEN_SUBS = ('calendar', 'auctions', 'press', 'store')
 # (the tabs of before, sent to their new pages)
 OLD_SUBS = {'hq': 'event', 'season': 'calendar', 'dealer': 'garage', 'deals': 'event', 'market': 'event', 'manage': 'garage', 'money': 'garage'}
 MEDAL_BG = {'gold': 'FFD60A', 'silver': 'C9CED6', 'bronze': 'C8814A'}

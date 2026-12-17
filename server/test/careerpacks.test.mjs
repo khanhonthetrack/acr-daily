@@ -1,0 +1,273 @@
+// ROAD TO PRO's STORE (src/careerpacks.js, src/careerperks.js) on a real SQLite (schema.sql): what is in a pack and how
+// often, what it gives back on average (less than it costs), a pack bought and opened (the money, the cards, the car), the
+// refusals (no car of one's own, no money, three a week, two at once), and each card used: the garage, the showroom, the
+// Service Park, the truck, a borrowed historic car, a better contract.
+// node --test test/*.test.mjs
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { leaguesApi } from '../src/leaguesapi.js';
+import { careerApi, careerLeagues, careerTick, makeSeason, settleRound } from '../src/career.js';
+import { CARDS, CAREER, carsOfChamp, carsOfTier, carTier, guidePrice, historicOf, offerPay, PACK_WEEK, PACKS, PRICES, recoveryOf, rentPrice, seasonAt, seeded,
+  serviceRate, sideCalendar, TIERS, tierOf } from '../src/careerdata.js';
+import { buyPack, chance, drawPack } from '../src/careerpacks.js';
+import { withCards } from '../src/careerperks.js';
+import { makeSides } from '../src/careersides.js';
+import { MENU_NAMES } from '../src/stages.js';
+import { fakeD1, sid } from './faked1.mjs';
+
+const H = 3600000, DAY = 24 * H, WEEK = 7 * DAY;
+const NOW = CAREER.epoch + DAY + 12 * H;
+const RALLY_OF = { Alsace: 'Alsace', Greece: 'Greece', MonteCarlo: 'Monte Carlo', Weles: 'Wales', Sweden: 'Sweden' };
+const [ANN, BEN] = [sid(1), sid(2)];
+const UA = { 'User-Agent': 'ACR-Daily/0.2.12 public' };
+function setup() {
+  const f = fakeD1();
+  for (const [id, name] of Object.entries(MENU_NAMES)) {
+    f.db.prepare('INSERT INTO routes (track, points, length, updated, stage_id) VALUES (?, \'[]\', 6000, 0, ?)').run(`${RALLY_OF[id.match(/^[A-Z][a-z]+(?:Carlo)?/)[0]]} ${name}`, id);
+  }
+  for (const s of [ANN, BEN]) f.db.prepare('INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)').run(s, `Driver ${s.slice(-1)}`);
+  return f;
+}
+async function call(api, env, who, path, body, now) {
+  const url = new URL(`https://acrdaily.com${path}`);
+  const req = new Request(url, body ? { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json', ...UA } } : { headers: UA });
+  const me = { steam_id: who, name: 'Driver' };
+  const res = api === careerApi
+    ? await careerApi(req, env, url.pathname, url, me, true, now, { json: (o, status = 200) => Response.json(o, { status }), err: (e, status = 400) => Response.json({ error: e }, { status }) })
+    : await leaguesApi(req, env, url.pathname, url, me, true, now);
+  return { status: res.status, body: await res.json() };
+}
+const career = (env, who, path, body = null, now = NOW) => call(careerApi, env, who, path, body, now);
+const league = (env, who, path, body = null, now = NOW) => call(leaguesApi, env, who, path, body, now);
+const ok = async (p) => { const r = await p; assert.ok(r.status < 300, JSON.stringify(r.body)); return r.body; };
+const money = (db, s) => db.prepare('SELECT COALESCE(SUM(amount), 0) AS m FROM career_ledger WHERE steam_id = ?').get(s).m;
+const give = (db, s, n) => db.prepare("INSERT INTO career_ledger (steam_id, season, kind, amount, created) VALUES (?, 0, 'adjust', ?, 0)").run(s, n);
+const perk = (db, s, kind, pct, left, created = 0) => Number(db.prepare(`INSERT INTO career_perks (steam_id, kind, grade, pct, full, left, created)
+  VALUES (?, ?, 'rare', ?, ?, ?, ?)`).run(s, kind, pct, left, left, created).lastInsertRowid);
+const left = (db, id) => db.prepare('SELECT left FROM career_perks WHERE id = ?').get(id).left;
+/** A career with a 208 and `extra` euros. */
+async function begin(env, db, who, extra = 0) {
+  await ok(career(env, who, '/api/career/start', {}));
+  await ok(career(env, who, '/api/career/car/buy', { car: 'Peugeot208Rally4' }));
+  if (extra) give(db, who, extra);
+}
+const roundOf = (db, no) => db.prepare(`SELECT r.*, e.stages, e.opens, e.closes FROM career_rounds r JOIN league_events e ON e.id = r.event_id
+  WHERE r.champ = 'rookie-m' AND r.no = ?`).get(no);
+
+test('a pack: its cards and its odds; a gold one always has a car, a silver one a rare card or better', () => {
+  const rand = seeded('packs');
+  for (const t of TIERS) {
+    for (const p of PACKS) {
+      const n = 4000, grades = { common: 0, rare: 0, epic: 0 };
+      let cars = 0, others = 0;
+      for (let i = 0; i < n; i++) {
+        const cards = drawPack(p.key, t.id, rand);
+        assert.equal(cards.length, p.cards);
+        const car = cards.filter((c) => c.kind === 'car');
+        assert.ok(car.length <= 1);
+        if (car.length) {
+          cars++;
+          assert.equal(cards[cards.length - 1], car[0], 'the car last');
+          assert.ok(PRICES[car[0].car]);
+          assert.ok(Object.values(car[0].condition).every((v) => v >= 3 && v < 100));
+          assert.ok(Math.abs(TIERS.findIndex((x) => x.id === carTier(car[0].car)) - TIERS.indexOf(t)) <= 1, 'their tier, or one off');
+        }
+        if (p.sure) assert.ok(cards.some((c) => c.kind !== 'car' && c.grade !== 'common'));
+        for (const c of cards) if (c.kind !== 'car') { grades[c.grade]++; others++; }
+      }
+      assert.ok(Math.abs(cars / n - p.car) < 0.03, `${t.id} ${p.key}: a car in ${cars / n}`);
+      if (!p.sure) for (const g of Object.keys(grades)) assert.ok(Math.abs(grades[g] / others - p.odds[g] / 100) < 0.03, `${p.key} ${g}: ${grades[g] / others}`);
+    }
+  }
+  for (const p of PACKS) assert.equal(Object.values(p.odds).reduce((a, x) => a + x, 0), 100);
+  for (let i = 0; i < 1000; i++) { const x = chance(); assert.ok(x >= 0 && x < 1); }
+});
+
+test('a pack gives back less than it costs on average, in every tier: never a way to make money', () => {
+  const rand = seeded('worth');
+  for (const t of TIERS) {
+    const fair = offerPay('fair', t.id), hist = carsOfChamp(historicOf(t.id).key);
+    // (every card at its most, the car at what the house pays for it at once)
+    const worth = (c) => ({ cash: c.amount, garage: c.left, dealer: c.left, service: c.left * serviceRate(t.id), truck: recoveryOf(t.id),
+      borrow: hist.reduce((a, x) => a + rentPrice(x.id), 0) / hist.length, contract: c.left * c.pct / 100 * (fair.finish + (fair.target + fair.rival) / 2),
+      car: c.kind === 'car' ? guidePrice(c) * 0.6 : 0 })[c.kind];
+    for (const p of PACKS) {
+      let sum = 0;
+      for (let i = 0; i < 6000; i++) sum += drawPack(p.key, t.id, rand).reduce((a, c) => a + worth(c), 0);
+      const share = sum / 6000 / (p.price * t.m);
+      assert.ok(share > 0.65 && share < 0.95, `${t.id} ${p.key}: ${Math.round(share * 100)} %`);
+    }
+  }
+});
+
+test('a card pays its share of a bill until it has saved all it can', () => {
+  const ps = [{ id: 1, kind: 'garage', pct: 100, left: 300 }, { id: 2, kind: 'garage', pct: 50, left: 1000 }, { id: 3, kind: 'dealer', pct: 10, left: 2000 }];
+  assert.deepEqual(withCards(ps, 'garage', 200), { pay: 0, off: 200, uses: [{ id: 1, n: 200 }] });
+  assert.deepEqual(withCards(ps, 'garage', 1300), { pay: 500, off: 800, uses: [{ id: 1, n: 300 }, { id: 2, n: 500 }] });
+  assert.deepEqual(withCards(ps, 'dealer', 52000), { pay: 50000, off: 2000, uses: [{ id: 3, n: 2000 }] });
+  assert.deepEqual(withCards([], 'garage', 80), { pay: 80, off: 0, uses: [] });
+});
+
+test('the store: a pack paid for and opened at once, its cards kept; not without a car, the money, or a fourth a week', async () => {
+  const { env, db, count } = setup();
+  await ok(career(env, ANN, '/api/career/start', {}));
+  let r = await career(env, ANN, '/api/career/pack', { pack: 'bronze' });
+  assert.equal(r.status, 409);
+  assert.match(r.body.error, /buy a car for your championship first/);
+  let o = await ok(career(env, ANN, '/api/career/car/buy', { car: 'Peugeot208Rally4' }));
+  assert.deepEqual([o.store.open, o.store.left, o.store.last, o.store.perks.length], [true, PACK_WEEK, null, 0]);
+  assert.deepEqual(o.store.packs.map((p) => p.price), [2000, 5000, 12000]);
+  assert.equal(o.store.resets, CAREER.epoch + WEEK);
+  assert.equal((await career(env, ANN, '/api/career/pack', { pack: 'platinum' })).status, 404);
+  r = await career(env, ANN, '/api/career/pack', { pack: 'gold' });
+  assert.equal(r.status, 402);
+  assert.equal(money(db, ANN), 5000, 'nothing paid');
+  give(db, ANN, 45000);
+  const before = money(db, ANN), q = count.queries;
+  o = await ok(career(env, ANN, '/api/career/pack', { pack: 'gold' }));
+  assert.ok(count.queries - q <= 44, `${count.queries - q} D1 queries (the free plan: 50 a request)`);
+  const last = o.store.last, cash = last.cards.filter((c) => c.kind === 'cash').reduce((a, c) => a + c.amount, 0);
+  assert.deepEqual([last.pack, last.cards.length, o.store.left], ['gold', 4, PACK_WEEK - 1]);
+  assert.equal(o.me.money, before - 12000 + cash);
+  assert.equal(o.store.perks.length, last.cards.filter((c) => !['cash', 'car'].includes(c.kind)).length);
+  const car = last.cards[3], mine = o.cars.find((c) => c.source === 'pack');
+  assert.deepEqual([mine.car, mine.condition, mine.active], [car.car, car.condition, false], 'the car as it was drawn, the 208 still raced');
+  assert.equal(mine.value, car.guide);
+  assert.match(o.news[0].text, /^Opened a Gold pack: /);
+  // theirs to sell, as it is
+  const m0 = money(db, ANN);
+  o = await ok(career(env, ANN, '/api/career/car/sell', { id: mine.id }));
+  assert.equal(o.me.money, m0 + car.house);
+  for (let i = 1; i < PACK_WEEK; i++) await ok(career(env, ANN, '/api/career/pack', { pack: 'bronze' }));
+  r = await career(env, ANN, '/api/career/pack', { pack: 'bronze' });
+  assert.equal(r.status, 409);
+  assert.match(r.body.error, /3 packs a week/);
+  assert.equal((await ok(career(env, ANN, '/api/career', null, NOW + WEEK))).store.left, PACK_WEEK, 'the week after');
+  // a career started again: its packs and cards gone with it
+  await ok(career(env, ANN, '/api/career/retire', { confirm: 'RETIRE' }));
+  assert.equal(db.prepare('SELECT (SELECT COUNT(*) FROM career_packs) + (SELECT COUNT(*) FROM career_perks) AS n').get().n, 0);
+});
+
+test('the store: the sponsor\'s loan car is not enough; money held by a bid is not there; two packs at once never pay below zero', async () => {
+  const { env, db } = setup();
+  await ok(career(env, BEN, '/api/career/start', {}));
+  give(db, BEN, -15000);
+  await ok(career(env, BEN, '/api/career/car/loan', {}));
+  assert.equal((await career(env, BEN, '/api/career/pack', { pack: 'bronze' })).status, 409, 'the start money spent on packs, a loan car instead: no');
+  await begin(env, db, ANN, -2500);                     // (2,500 left: one bronze pack)
+  const d = db.prepare('SELECT * FROM career_drivers WHERE steam_id = ?').get(ANN), cars = [{ car: 'Peugeot208Rally4', source: 'new' }];
+  const no = () => 0;                                   // (cash, twice: 500 each)
+  const all = await Promise.all([1, 2, 3].map(() => buyPack(env, d, cars, { pack: 'bronze' }, NOW, false, no)));
+  assert.equal(all.filter((x) => x.ok).length, 1, JSON.stringify(all));
+  assert.ok(all.filter((x) => !x.ok).every((x) => [402, 409].includes(x.status)));
+  assert.ok(money(db, ANN) >= 0);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM career_packs WHERE steam_id = ?').get(ANN).n, 1);
+  // (the rest of it in a bid: not to spend)
+  give(db, ANN, 3000 - money(db, ANN));
+  db.prepare("INSERT INTO career_auctions (car_id, seller, lo, hi, start, closes, state, top, top_sid, bids, created) VALUES (0, 'house', 1, 2, 1, ?, 'open', 2000, ?, 1, 0)").run(NOW + DAY, ANN);
+  assert.equal((await buyPack(env, d, cars, { pack: 'bronze' }, NOW, false)).status, 402);
+});
+
+test('garage and showroom cards: the price shown is the price paid, and what is left stays for the next bill', async () => {
+  const { env, db } = setup();
+  await begin(env, db, ANN, 40000);
+  const car = db.prepare('SELECT id FROM career_cars WHERE steam_id = ?').get(ANN).id;
+  const g = perk(db, ANN, 'garage', 50, 500), w = perk(db, ANN, 'dealer', 10, 2000);
+  db.prepare('UPDATE career_cars SET condition = ? WHERE id = ?').run(JSON.stringify({ Engine: 50, GearBox: 90 }), car);   // (600 and 80)
+  let o = await ok(career(env, ANN, '/api/career'));
+  assert.deepEqual(o.cars[0].repair, { lines: [{ part: 'Engine', life: 50, cost: 600, pay: 300 }, { part: 'GearBox', life: 90, cost: 80, pay: 40 }], total: 680, pay: 340 });
+  let m = money(db, ANN);
+  o = await ok(career(env, ANN, '/api/career/car/repair', { id: car, parts: ['Engine'] }));
+  assert.deepEqual([m - o.me.money, left(db, g)], [300, 200]);
+  // the showroom: the Mini at 10 % off (1,400), then the Fulvia with the 600 left of it
+  assert.equal(o.dealer.new.find((c) => c.car === 'MiniCooperS1275').pay, 12600);
+  m = money(db, ANN);
+  o = await ok(career(env, ANN, '/api/career/car/buy', { car: 'MiniCooperS1275' }));
+  assert.deepEqual([m - o.me.money, left(db, w)], [12600, 600]);
+  assert.equal(o.cars.find((c) => c.car === 'MiniCooperS1275').paid, 12600);
+  m = money(db, ANN);
+  o = await ok(career(env, ANN, '/api/career/car/buy', { car: 'LanciaFulviaHF' }));
+  assert.equal(m - o.me.money, 18000 - 600);
+  assert.deepEqual(o.store.perks.map((p) => [p.kind, p.left]), [['garage', 200]], 'the used-up one is gone');
+  // a wreck the cards make affordable: no free patch-up
+  db.prepare('UPDATE career_cars SET condition = ? WHERE id = ?').run(JSON.stringify({ Engine: 30 }), car);      // (840: 640 with the card)
+  give(db, ANN, 700 - money(db, ANN));
+  o = await ok(career(env, ANN, '/api/career'));
+  assert.equal(o.cars.find((c) => c.id === car).patch, false);
+});
+
+test('Service Park minutes, the truck and a better contract: used by the rally they are for, once', async () => {
+  const { env, db } = setup();
+  await makeSeason(env, seasonAt(NOW), NOW);
+  await begin(env, db, ANN);
+  await begin(env, db, BEN);
+  const ev = roundOf(db, 1), n = JSON.parse(ev.stages).length;
+  const free = perk(db, ANN, 'service', 100, 10 * 60), deal = perk(db, ANN, 'contract', 50, 1, NOW - H), truck = perk(db, BEN, 'truck', 100, 1);
+  const late = perk(db, BEN, 'contract', 50, 1, NOW + DAY);
+  const mine = (await ok(league(env, ANN, '/api/me/events'))).events.find((e) => e.id === ev.event_id);
+  assert.deepEqual([mine.budget.freeMin, mine.budget.minutes], [10, 60]);
+  for (const [i, who] of [ANN, BEN].entries()) {
+    await ok(league(env, who, `/api/events/${ev.event_id}/start`, { car: 'Peugeot 208 Rally4', at: NOW }));
+    for (let k = 0; k < n; k++) {
+      if (k) await ok(league(env, who, `/api/events/${ev.event_id}/begin`, { no: k, at: NOW + k }));
+      if (i && k === 2) { await ok(league(env, who, `/api/events/${ev.event_id}/dnf`, { no: k, reason: 'crashed', damage: { Engine: 10 } })); break; }
+      await ok(league(env, who, `/api/events/${ev.event_id}/stage`, { no: k, timeMs: 300000, penaltyMs: 0, damage: { Engine: 80 } }));
+      if (!i && k === 0) {                                // 14 minutes: 10 free, 4 at 25
+        const m = money(db, ANN);
+        const r = await ok(league(env, ANN, `/api/events/${ev.event_id}/repairs`, { no: 0, seconds: 14 * 60 }));
+        assert.deepEqual([r.charged, m - money(db, ANN), left(db, free)], [100, 100, 0]);
+        await league(env, ANN, `/api/events/${ev.event_id}/repairs`, { no: 0, seconds: 14 * 60 });
+        assert.equal(m - money(db, ANN), 100, 'once a park');
+      }
+    }
+  }
+  // Ben's truck for nothing, and not asked for as the rally settles
+  assert.deepEqual([money(db, BEN), left(db, truck)], [5000, 0]);
+  await settleRound(env, db.prepare('SELECT * FROM career_rounds WHERE event_id = ?').get(ev.event_id), ev.closes + H);
+  assert.equal(money(db, BEN), 5000);
+  assert.equal(left(db, late), 1, 'a retirement uses no contract card');
+  // Ann: the sponsor's finish, target and rival, and half as much again (not of the prize money)
+  const paid = Object.fromEntries(db.prepare('SELECT kind, amount FROM career_ledger WHERE steam_id = ? AND event_id = ?').all(ANN, ev.event_id).map((r) => [r.kind, r.amount]));
+  assert.equal(paid.bonus, Math.round((paid.finish + (paid.target || 0) + (paid.rival || 0)) / 2));
+  assert.ok(paid.prize > 0);
+  assert.equal(left(db, deal), 0);
+});
+
+test('a contract card bought after the start of a rally is for the next one; a full car is never charged twice', async () => {
+  const { env, db } = setup();
+  await makeSeason(env, seasonAt(NOW), NOW);
+  await begin(env, db, ANN);
+  const ev = roundOf(db, 1), n = JSON.parse(ev.stages).length;
+  await ok(league(env, ANN, `/api/events/${ev.event_id}/start`, { car: 'Peugeot 208 Rally4', at: NOW }));
+  const card = perk(db, ANN, 'contract', 50, 3, NOW + H);
+  for (let k = 0; k < n; k++) {
+    if (k) await ok(league(env, ANN, `/api/events/${ev.event_id}/begin`, { no: k, at: NOW + k }));
+    await ok(league(env, ANN, `/api/events/${ev.event_id}/stage`, { no: k, timeMs: 300000, penaltyMs: 0 }));
+  }
+  await careerTick(env, ev.closes + H);
+  assert.equal(left(db, card), 3);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM career_ledger WHERE kind = 'bonus'").get().n, 0);
+});
+
+test('a historic car borrowed for nothing with a card, once', async () => {
+  const { env, db } = setup();
+  const s = seasonAt(NOW);
+  await makeSeason(env, s, NOW);
+  await begin(env, db, ANN, -5000);                     // (no money at all)
+  await ok(career(env, ANN, '/api/career/car/borrow', { car: 'MiniCooperS1275' }));
+  const x = sideCalendar(s)[0], open = x.opens + H;
+  await makeSides(env, s, x.opens - 6 * DAY, await careerLeagues(env, NOW));
+  const ev = db.prepare("SELECT event_id FROM career_rounds WHERE kind = 'side' AND side = ? AND champ = 'rookie-m'").get(x.kind).event_id;
+  const look = async () => (await ok(league(env, ANN, '/api/me/events', null, open))).events.find((e) => e.id === ev).budget;
+  assert.deepEqual([(await look()).canEnter, (await look()).fee], [false, 1400]);
+  const card = perk(db, ANN, 'borrow', 100, 1);
+  assert.deepEqual([(await look()).canEnter, (await look()).fee], [true, 0]);
+  await ok(league(env, ANN, `/api/events/${ev}/start`, { car: 'Mini Cooper S 1275', at: open }, open));
+  assert.deepEqual([left(db, card), money(db, ANN)], [0, 0]);
+});
+
+test('every card is one the store knows how to use, and the pool of every tier has cars', () => {
+  const known = ['cash', 'garage', 'service', 'truck', 'dealer', 'borrow', 'contract'];
+  for (const g of Object.values(CARDS)) for (const c of g) assert.ok(known.includes(c.kind));
+  for (const t of TIERS) assert.ok(carsOfTier(tierOf(t.id).id).length);
+});

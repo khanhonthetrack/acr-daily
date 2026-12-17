@@ -116,7 +116,7 @@ class Pages(unittest.TestCase):
         open(pic, 'wb').close()
         for photo in (None, pic):                          # (no Pillow: no picture; with it, a file)
             with mock.patch.object(ig_careerpages, 'picture', return_value=photo):
-                for name in ('none', 'started', 'driving', 'settled'):
+                for name in ('none', 'started', 'driving', 'settled', 'store'):
                     d = load(name)
                     events = load('events') if name == 'driving' else ()
                     ig = Ig(d, events=events)
@@ -302,6 +302,9 @@ class Actions(unittest.TestCase):
         node = ig_career.page(ig)
         self.assertIn('LICENCES PAY', texts(node))
         self.assertTrue(any('bronze €150, silver €300, gold €550' in x for x in texts(node)), 'what each medal pays')
+        n = json.loads(json.dumps(none))                           # (medals won before: what they pay said)
+        n['medals'] = {'money': 6250, 'count': 15}
+        self.assertIn('€6,250 IN YOUR CAREER AS IT STARTS', texts(ig_career.page(Ig(n))))
         ig_career.click(ig, 'start', 'modern')
         self.assertEqual(ig.asked[0], 'START YOUR CAREER', 'no licence asked for first')
 
@@ -346,16 +349,73 @@ class Actions(unittest.TestCase):
         self.assertIn('career.borrow:MiniCooperS1275', node)
         self.assertNotIn('career.borrow:Peugeot208Rally4', node)
         ig_career.click(ig, 'borrow', 'MiniCooperS1275')
-        self.assertIn(career.eur(2800), ig.asked[1][0])
+        self.assertIn(career.eur(1400), ig.asked[1][0])
         ig.asked[3]()
         self.assertEqual(ig.app.api.posted, [('car/borrow', {'car': 'MiniCooperS1275'})])
         e = json.loads(json.dumps(d))
-        e['cars'].append(dict(e['cars'][0], id=77, car='MiniCooperS1275', source='rent', active=False, fits=False, historic=True, rent=2800, estimate=None))
+        e['cars'].append(dict(e['cars'][0], id=77, car='MiniCooperS1275', source='rent', active=False, fits=False, historic=True, rent=1400, estimate=None))
         ig = Ig(e, sub='garage', api=Api(e))
         self.assertIn('career.return:77', json.dumps(ig_career.page(ig)))
         ig_career.click(ig, 'return', '77')
         ig.asked[3]()
         self.assertEqual(ig.app.api.posted, [('car/return', {'id': 77})])
+
+    def test_the_store_a_pack_opened_card_by_card(self):
+        d, before = load('store'), load('settled')
+        last = d['store']['last']
+        e = json.loads(json.dumps(before))
+        e['me']['spendable'] = 13000
+        ig = Ig(e, sub='garage', api=Api(d))
+        self.assertIn('career.sub:store', json.dumps(ig_career.page(ig)), 'reached from GARAGE')
+        ig.m['career']['sub'] = 'store'
+        node = ig_career.page(ig)
+        self.assertEqual(ingamekit.check(node), [])
+        words = texts(node)
+        for w in ('BRONZE', 'SILVER', 'GOLD', 'ALWAYS', '6 %', '25 %', '53 %'):
+            self.assertIn(w, words, 'every pack with its odds')
+        for k in ('bronze', 'silver', 'gold'):
+            self.assertIn('career.pack:%s' % k, json.dumps(node))
+        ig_career.click(ig, 'pack', 'gold')
+        self.assertIn('€12,000', ig.asked[1][0])
+        self.assertEqual(ig.app.api.posted, [], 'asked first')
+        ig.asked[3]()
+        self.assertEqual(ig.app.api.posted, [('pack', {'pack': 'gold'})])
+        node = ig_career.page(ig)                                  # (face down: nothing given away)
+        self.assertEqual(texts(node).count('TURN IT'), 4)
+        ig_career.click(ig, 'turn', '0')
+        node = ig_career.page(ig)
+        self.assertEqual(ingamekit.check(node), [])
+        self.assertEqual(texts(node).count('TURN IT'), 3)
+        self.assertNotIn('career.packdone', json.dumps(node))
+        ig_career.click(ig, 'turn', 'all')
+        ig_career.click(ig, 'turn', '9')
+        node = ig_career.page(ig)
+        self.assertEqual(ingamekit.check(node), [])
+        self.assertNotIn('TURN IT', texts(node))
+        self.assertIn(last['cards'][3]['name'].upper(), texts(node))
+        ig_career.click(ig, 'packdone', '1')
+        self.assertNotIn('YOUR GOLD PACK', texts(ig_career.page(ig)))
+        self.assertTrue(d['store']['perks'])
+        self.assertIn('YOUR CARDS', texts(ig_career.page(Ig(d, sub='event'))), 'the cards in hand on NEXT RALLY too')
+        mine = next(c for c in d['cars'] if c['source'] == 'pack')
+        self.assertIn('career.sell:%d' % mine['id'], json.dumps(ig_career.page(Ig(d, sub='garage'))), 'a pack\'s car is theirs to sell')
+        for st, word in (({'open': False}, 'BUY A CAR FOR YOUR CHAMPIONSHIP FIRST'), ({'left': 0}, 'MORE ON TUESDAY')):
+            e = json.loads(json.dumps(d))
+            e['store'].update(st)
+            node = ig_career.page(Ig(e, sub='store'))
+            self.assertIn(word, texts(node))
+            self.assertNotIn('career.pack:', json.dumps(node))
+
+    def test_a_garage_card_takes_its_share_of_a_bill(self):
+        d = load('settled')
+        line = d['cars'][0]['repair']['lines'][0]
+        line['pay'] = line['cost'] // 2
+        ig = Ig(d, sub='garage', api=Api(d))
+        node = ig_career.page(ig)
+        self.assertIn('MEND  ·  %s' % career.eur(line['pay']), json.dumps(node, ensure_ascii=False))
+        self.assertIn('  card %s' % career.eur(line['pay'] - line['cost'], True), texts(node))
+        ig_career.click(ig, 'fix', '%s:%s' % (d['cars'][0]['id'], line['part']))
+        self.assertIn(career.eur(line['pay']), ig.asked[1][0])
 
     def test_the_servers_no_said_in_red(self):
         d = load('settled')
@@ -436,11 +496,16 @@ class Drive(unittest.TestCase):
 
     def test_budget_line_and_service_minutes(self):
         ev = load('events')[0]
-        self.assertEqual(leagueui.budget_line(ev), '€10,300 to spend · service €25/min', 'the money less what the bids hold')
+        free = career.eur(ev['budget']['balance'])
+        self.assertLess(ev['budget']['balance'], ev['budget']['money'], 'the money less what the bids hold')
+        self.assertEqual(leagueui.budget_line(ev), '%s to spend · service €25/min' % free)
         fresh = dict(ev, entry=None, budget=dict(ev['budget'], paid=False))
-        self.assertEqual(leagueui.budget_line(fresh), '€10,300 to spend · service €25/min', 'no entry: the sponsor pays it')
+        self.assertEqual(leagueui.budget_line(fresh), '%s to spend · service €25/min' % free, 'no entry: the sponsor pays it')
         self.assertEqual(leagueui.service_minutes(ev), 60, 'a CAREER park: an hour at most')
         self.assertEqual(leagueui.service_minutes(dict(ev, budget=dict(ev['budget'], balance=1000))), 40)
+        card = dict(ev, budget=dict(ev['budget'], balance=0, freeMin=15))      # (free minutes from a pack of the STORE)
+        self.assertEqual(leagueui.service_minutes(card), 15)
+        self.assertIn('first 15 min free', leagueui.budget_line(card))
 
     def test_pending_damage_at_the_park(self):
         p = os.path.join(tempfile.mkdtemp(), 'sd.txt')

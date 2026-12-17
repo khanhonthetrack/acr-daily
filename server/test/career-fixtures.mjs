@@ -3,7 +3,8 @@
 import fs from 'node:fs';
 import { leaguesApi } from '../src/leaguesapi.js';
 import { careerApi, careerTick, makeSeason } from '../src/career.js';
-import { CAREER, seasonAt } from '../src/careerdata.js';
+import { CAREER, seasonAt, seeded } from '../src/careerdata.js';
+import { buyPack } from '../src/careerpacks.js';
 import { MENU_NAMES } from '../src/stages.js';
 import { LICENCES, testId } from '../src/licences.js';
 import { fakeD1, sid } from './faked1.mjs';
@@ -75,4 +76,12 @@ await careerTick(env, after);
 for (let k = 0; k < 2; k++) await careerTick(env, after);   // (the off week's side events: one kind a run)
 const mid = await call('c', D[0], '/api/career', null, after);
 save('settled', mid);
+// (the store: a gold pack opened, the same one each time; its cards in hand)
+f.db.prepare("INSERT INTO career_ledger (steam_id, season, kind, amount, created) VALUES (?, 0, 'adjust', 30000, 0)").run(D[0]);
+const me = f.db.prepare('SELECT * FROM career_drivers WHERE steam_id = ?').get(D[0]);
+const pack = await buyPack(env, me, mid.cars, { pack: 'gold' }, after, false, seeded('fixture 1'));
+if (!pack.ok) throw new Error(pack.error);
+const q1 = f.count.queries;
+save('store', await call('c', D[0], '/api/career', null, after));
+console.error('with a pack:', f.count.queries - q1, 'D1 queries;', JSON.parse(fs.readFileSync(`${out}/store.json`)).store.last.cards.map((x) => `${x.grade} ${x.kind}`).join(', '));
 save('standings', await call('c', D[0], `/api/career/standings?champ=${mid.me.champ}`, null, after));
