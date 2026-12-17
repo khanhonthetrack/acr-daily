@@ -67,7 +67,20 @@ const CSS = `<style>
 .ach:not(.on){opacity:.75}.ach:not(.on) b{color:var(--fg2)}
 td.up{color:var(--good)}td.down{color:var(--bad)}
 .editcard{margin-top:28px}
-.editcard .twocol{align-items:start}
+/* my own page: a card for each thing, across the page (the user, 17 Dec 2026): the email first, twice as wide */
+.egrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.egrid .card{display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:20px}
+.egrid .card.wide{grid-column:span 2}
+.egrid h3,.egrid .note{margin:0}
+.egrid .row{gap:10px}
+.egrid input[type=text],.egrid input[type=email],.egrid select{width:100%;box-sizing:border-box}
+.egrid .msg{margin:0}.egrid .msg:empty{display:none}
+.egrid form.row{width:100%}.egrid form.row input{flex:1 1 220px;width:auto}
+.avset .none{display:flex;align-items:center;justify-content:center;width:72px;height:72px;border-radius:50%;background:var(--acc);font:700 26px/1 'Barlow Condensed',sans-serif;letter-spacing:.04em}
+.egrid .addr{font-size:20px;overflow-wrap:anywhere}
+@media(max-width:980px){.egrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.egrid{grid-template-columns:minmax(0,1fr);gap:12px}.egrid .card.wide{grid-column:auto}}
+@media(min-width:981px){.calgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}.calgrid .callist{margin-top:14px}}
 .avset{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:6px}
 .avset img{width:72px;height:72px;border-radius:50%;object-fit:cover;border:1px solid var(--line2);background:#0E0E10}
 .colors{display:flex;gap:6px;flex-wrap:wrap}
@@ -322,40 +335,47 @@ export function driverPage(sid, env, meta = {}) {
       add(a,g,el('div','r',c.place?nth(c.place):c.status==='running'?${tq('under way')}:c.status==='open'?${tq('entered')}:''));b.appendChild(a)})}
 
   // ---- my own page: my name, my picture, my team
-  function edit(d){var box=$('edit');box.innerHTML='';var me=d.me;var card=el('div','card editcard');box.appendChild(card);
-    add(card,el('h3',null,${tq('Your page')}));var g=el('div','twocol');card.appendChild(g);
-    var nl=el('label');add(nl,el('span',null,${tq('Your name on ACR Daily')}));var ni=el('input');ni.type='text';ni.maxLength=${NAME.max};ni.value=me.customName||'';if(me.steamName)ni.placeholder=F(${tq('{0} (your Steam name)')},me.steamName);nl.appendChild(ni);g.appendChild(nl);
-    var nb=el('div');g.appendChild(nb);nb.style.marginTop='30px';var sv=el('button','btn small',${tq('Save the name')});var rs=el('button','btn ghost small',${tq('Use my Steam name')});add(nb,sv,' ',me.customName?rs:null);
+  function edit(d){var box=$('edit');box.innerHTML='';var me=d.me,grid=el('div','egrid'),card,em=el('div','msg');em.id='em';box.appendChild(grid);
+    function sec(title,wide){card=el('div','card'+(wide?' wide':''));if(title)card.appendChild(el('h3',null,title));grid.appendChild(card);return card}
+    // (what came of a click is said in the card it was made in)
+    ['click','submit','change'].forEach(function(k){grid.addEventListener(k,function(ev){var c=ev.target.closest&&ev.target.closest('.card');if(c&&em.parentNode!==c){em.textContent='';c.appendChild(em)}},true)});
+    sec(null,true).appendChild(em);var first=el('div');first.style.display='contents';card.insertBefore(first,em);
+    if(/^7656119/.test(d.steamId))mailbox(first);
+    else{var lk=el('a','btn small',${tq('Link Steam')});lk.href='/auth/link/steam';add(first,el('h3',null,${tq('Link Steam')}),lk,el('p','note',${tq('Then you are rated, and can stake credits. Your results come along.')}))}
+    sec(${tq('Your name on ACR Daily')});var ni=el('input');ni.type='text';ni.maxLength=${NAME.max};ni.value=me.customName||'';ni.setAttribute('aria-label',${tq('Your name on ACR Daily')});if(me.steamName)ni.placeholder=F(${tq('{0} (your Steam name)')},me.steamName);card.appendChild(ni);
+    var nb=el('div','row');card.appendChild(nb);var sv=el('button','btn small',${tq('Save the name')});var rs=el('button','btn ghost small',${tq('Use my Steam name')});add(nb,sv,me.customName?rs:null);
     var soon=me.nextNameChange&&me.nextNameChange>Date.now();
     card.appendChild(el('p','note',F(${tq('{0} to {1} characters, not taken by anyone else.')},${NAME.min},${NAME.max})+' '+(soon?F(${tq('One change a week (next: {0}).')},FDATE(me.nextNameChange)):${tq('One change a week.')})));
     if(soon){sv.disabled=true;rs.disabled=true}
     sv.onclick=function(){if(!ni.value.trim()&&!me.customName){msg('em',${tq('Type a name first.')});return}sv.disabled=true;api('/api/me/name',{name:ni.value}).then(function(){msg('em',${tq('Saved.')},true);load();account()},function(e){sv.disabled=false;msg('em',e.message)})};
     rs.onclick=function(){if(!confirm(${tq('Go back to your Steam name? That counts as your change for the week.')}))return;rs.disabled=true;api('/api/me/name',{name:null}).then(function(){load();account()},function(e){rs.disabled=false;msg('em',e.message)})};
-    add(card,el('h3',null,${tq('Your picture')}));var av=el('div','avset');card.appendChild(av);var img=el('img');img.alt='';if(d.avatar)img.src=d.avatar;av.appendChild(img);
+    sec(${tq('Your picture')});var av=el('div','avset');card.appendChild(av);if(d.avatar){var img=el('img');img.alt='';img.src=d.avatar;av.appendChild(img)}else av.appendChild(el('span','none',d.name.slice(0,2).toUpperCase()));
     var fb=el('span','btn ghost small filebtn',${tq('Upload a picture')});var fi=el('input');fi.type='file';fi.accept='image/png,image/jpeg,image/webp';fb.appendChild(fi);av.appendChild(fb);
     if(me.ownAvatar){var sa=el('button','btn ghost small',${tq('Use my Steam picture')});sa.onclick=function(){sa.disabled=true;
       api('/api/me/avatar',{remove:true}).then(function(){load();account()},function(e){sa.disabled=false;msg('em',e.message)})};av.appendChild(sa)}
     card.appendChild(el('p','note',${tq('Any picture, cropped to a square.')}));
-    add(card,el('h3',null,${tq('Your flag')}));var fr=el('div','row');card.appendChild(fr);var fs=el('select');fs.style.width='auto';
+    sec(${tq('Your flag')});var fs=el('select');fs.setAttribute('aria-label',${tq('Your flag')});card.appendChild(fs);var fr=el('div','row');card.appendChild(fr);
     var no=el('option',null,${tq('No flag')});no.value='';fs.appendChild(no);
     COUNTRIES.forEach(function(c){var o=el('option',null,c[1]);o.value=c[0];fs.appendChild(o)});fs.value=d.country||'';
-    var fv=el('button','btn small',${tq('Save the flag')});fv.disabled=me.countrySet;var fp=el('span');flag(fp,d.country);add(fr,fp,fs,' ',fv);
+    var fv=el('button','btn small',${tq('Save the flag')});fv.disabled=me.countrySet;var fp=el('span');flag(fp,d.country);add(fr,fv,fp);
     fs.onchange=function(){fp.innerHTML='';flag(fp,fs.value);fv.disabled=me.countrySet&&fs.value===(d.country||'')};
     fv.onclick=function(){fv.disabled=true;api('/api/me/country',{country:fs.value||null}).then(function(){msg('em',${tq('Saved.')},true);load()},function(e){fv.disabled=false;msg('em',e.message)})};
     if(!me.countrySet)card.appendChild(el('p','note',d.country?${tq('From your in-game driver profile until you pick one.')}:${tq('None yet: pick yours.')}));
     fi.onchange=function(){var f=fi.files&&fi.files[0];if(!f)return;square(f).then(function(b){
       return fetch('/api/me/avatar',{method:'POST',credentials:'same-origin',headers:{'Content-Type':'image/jpeg'},body:b}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||'error '+r.status);return j})})})
       .then(function(){msg('em',${tq('Your picture is up.')},true);load();account()},function(e){msg('em',e.message)});fi.value=''};
-    add(card,el('h3',null,${tq('Your team')}));var tm=el('div','row');card.appendChild(tm);
+    sec(${tq('Your team')});var tm=el('div','row');card.appendChild(tm);
     if(d.team){var tl=el('a');tl.href='/t/'+d.team.id;tag(tl,d.team,'tagl');tname(tl,d.team);tl.style.textDecoration='none';add(tm,tl,d.team.captain?el('span','badge owner',${tq('captain')}):null)}
     else{var ct=el('a','btn ghost small',${tq('Create or join a team')});ct.href='/teams';add(tm,el('span','muted',${tq('No team yet.')}),ct)}
-    if(/^7656119/.test(d.steamId)){var ml=el('div');card.appendChild(ml);mailbox(ml)}
-    add(card,el('div','msg'));card.lastChild.id='em'}
+  }
   // ---- an email address on my Steam account, to sign in with too (src/emaillogin.js)
   function mailbox(b){api('/auth/email/mine').then(function(r){if(r.on||r.email)draw(r)},function(){});
     function err(x){return function(e){x.disabled=false;msg('em',e.message)}}
-    function draw(r){b.innerHTML='';add(b,el('h3',null,${tq('Sign in by email too')}));var row=el('div','row');b.appendChild(row);
-      if(r.email){var rm=el('button','btn ghost small',${tq('Remove')}),ch=el('button','btn ghost small',${tq('Another address')});add(row,el('strong',null,r.email),' ',r.on?ch:null,' ',rm);
+    // (at the top of the page too, whatever the tab, until there is one: it opens the form here)
+    function top(r){var t=$('admail');if(t)t.remove();if(!r.on||r.email)return;t=el('button','btn small',${tq('Add an email address')});t.id='admail';t.type='button';
+      t.onclick=function(){showTab('page',true);ask(r);b.parentNode.scrollIntoView({block:'center'})};$('acts').insertBefore(t,$('acts').firstChild)}
+    function draw(r){top(r);b.innerHTML='';add(b,el('h3',null,${tq('Sign in by email too')}));var row=el('div','row');b.appendChild(row);
+      if(r.email){var rm=el('button','btn ghost small',${tq('Remove')}),ch=el('button','btn ghost small',${tq('Another address')});b.insertBefore(el('strong','addr',r.email),row);add(row,r.on?ch:null,rm);
         ch.onclick=function(){ask(r)};
         rm.onclick=function(){if(!confirm(${tq('Remove your email address? You then sign in with Steam only.')}))return;rm.disabled=true;
           api('/auth/email/remove',{}).then(function(x){x.on=r.on;draw(x);msg('em',${tq('Removed.')},true)},err(rm))};
@@ -364,7 +384,7 @@ export function driverPage(sid, env, meta = {}) {
       b.appendChild(el('p','note',${tq('Then you can sign in without Steam, on any phone or PC. Only you see the address.')}))}
     function ask(r){b.innerHTML='';add(b,el('h3',null,${tq('Sign in by email too')}));
       var f=el('form','row'),i=el('input'),go=el('button','btn small',${tq('Send me a code')}),no=el('button','btn ghost small',${tq('Cancel')}),n=el('p','note',${tq('Your email address')}),T='';
-      i.type='email';i.style.maxWidth='320px';i.required=true;i.maxLength=254;i.autocomplete='email';i.setAttribute('aria-label',${tq('Your email address')});no.type='button';no.onclick=function(){msg('em','');draw(r)};add(f,i,' ',go,' ',no);add(b,n,f);i.focus();
+      i.type='email';i.required=true;i.maxLength=254;i.autocomplete='email';i.setAttribute('aria-label',${tq('Your email address')});no.type='button';no.onclick=function(){msg('em','');draw(r)};add(f,i,go,no);add(b,n,f);i.focus();
       f.onsubmit=function(ev){ev.preventDefault();go.disabled=true;msg('em','');
         if(!T){var a=i.value.trim();api('/auth/email/start',{email:a,add:true}).then(function(x){T=x.ticket;if(x.dev)console.log(x.dev.text);n.textContent=F(${tq('We sent a code to {0}. Type it here.')},a)+' '+${tq('It can take a minute. Not there? Look in your spam folder.')};
           i.value='';i.type='text';i.inputMode='numeric';i.autocomplete='one-time-code';i.maxLength=7;i.setAttribute('aria-label',n.textContent);go.textContent=${tq('Done')};go.disabled=false;i.focus()},err(go))}
@@ -379,8 +399,8 @@ export function driverPage(sid, env, meta = {}) {
   function calendar(){var box=$('cal');box.innerHTML='';var card=el('div','card editcard');card.id='calendar';box.appendChild(card);
     add(card,el('h3',null,${tq('Your calendar')}),el('p','note',${tq('Every event you are in, in your own calendar: championship rounds, rallies, 1V1s, cups, live rallies and CUSTOM events. Subscribe once: it keeps itself up to date as you enter events and as their times change.')}));
     // (subscribing first: a calendar that fetches it again by itself; the copy to download below, small)
-    var bt=el('div','calbtns');var bm=el('div','calbtns more');add(card,bt,bm);var lst=el('div','callist');var how=el('ul','calhow');var cm=el('div','msg');cm.id='cm';
-    add(card,lst,how,cm);
+    var bt=el('div','calbtns'),bm=el('div','calbtns more'),lst=el('div','callist'),how=el('ul','calhow'),cm=el('div','msg'),two=el('div','calgrid');cm.id='cm';
+    card.appendChild(add(two,add(el('div'),bt,bm,cm,how),lst));
     api('/api/me/calendar').then(function(c){var f=c.feed;
       function b(t,h,cls,own,to){var a=el('a','btn small'+(cls?' '+cls:''),t);a.href=h;if(!own){a.target='_blank';a.rel='noopener'}(to||bt).appendChild(a);return a}
       bt.appendChild(el('span','lbl',${tq('Subscribe in')}));
