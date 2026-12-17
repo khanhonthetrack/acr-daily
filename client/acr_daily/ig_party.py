@@ -18,6 +18,7 @@ TAB = 'party'
 COLOUR = 'FF9F0A'
 PEOPLE_W, GAP = 430, 14
 W = PAGE_W - PEOPLE_W - 38       # the page's own column, beside who is in (and the scroll bar)
+HERO_H = 240                     # the banner on top, the same on every page (the user, 17 Dec 2026)
 STAGES = (3, 5, 8, 12)
 DAMAGE = (('carry3', _('DAMAGE STAYS'), _('A service every 3 stages'), 'greece'), ('carry0', _('DAMAGE STAYS'), _('No service at all'), 'wales'),
           ('fresh', _('FRESH CAR'), _('A new one on every stage'), 'dailies'))
@@ -125,7 +126,7 @@ def _start(p):
     cards = [box(size(col(txt(str(i + 1), 34, 'bold', COLOUR, j=1, al='c'), txt(a, 22, 'bold', WHITE, j=1, al='c', pad=[0, 2, 0, 0]),
                           txt(b, 17, 'medium', SOFT, wrap=True, j=1, al='c', pad=[0, 4, 0, 0])),
                       w=w - 48, h=160), bg=PANEL, p=[24, 18, 24, 18]) for i, (a, b) in enumerate(steps)]
-    return col(_over(img(picture('community', PAGE_W, 330), PAGE_W, 330), PAGE_W, 330, sp(h=1, fill=1), kicker(_('Party'), fg=COLOUR),
+    return col(_over(img(picture('community', PAGE_W, HERO_H), PAGE_W, HERO_H), PAGE_W, HERO_H, sp(h=1, fill=1), kicker(_('Party'), fg=COLOUR),
                      txt(_('TAKE TURNS ON THIS PC'), 48, 'bold', WHITE, sh=True)),
                sp(h=GAP), _spread(cards), primary(tab_id(TAB, 'new'), _('ONE MOMENT…') if p.busy else _('NEW PARTY  ›'), al='l', pad=[0, 24, 0, 0]))
 
@@ -169,7 +170,7 @@ def _pick(ig):
         a, b, cost = _facts(ig, what)
         return _tile(tab_id(TAB, 'official', what), w, h, _picture(ig, what, w - 6, h - 6), EVENTS[what], a, b, badge=cost, sz=sz,
                      veil=0.3 if what == 'cp' else 0.0)
-    return col(_tile(tab_id(TAB, 'setup'), W, 240, img(picture('community', W - 6, 234), W - 6, 234), _('PARTY RALLY'),
+    return col(_tile(tab_id(TAB, 'setup'), W, HERO_H, img(picture('community', W - 6, HERO_H - 6), W - 6, HERO_H - 6), _('PARTY RALLY'),
                      _('A rally of your own: everyone drives each stage in turn, the last one drives first'), sz=40),
                row(kicker(_('Official modes'), fg=COLOUR, va='c'), sp(14), txt(_('Each on their own account: their place on the board, their credits'), 16, 'medium', FG2, va='c'),
                    va='c', pad=[0, 20, 0, 10]),
@@ -182,9 +183,9 @@ def _settings(ig):
     n, dmg, car = m.get('n') or 5, m.get('damage') or 'carry3', m.get('car')
     head = lambda s: kicker(s, fg=COLOUR, pad=[0, 18, 0, 8])      # noqa: E731
     cut = lambda key, w, h: img(picture(key, w - 6, h - 6), w - 6, h - 6)      # noqa: E731
-    two, three, h = _across(2), _across(3), 150
+    two, three, h = _across(2), _across(3), 126
     one = stack(size(box(None, bg=PANEL2), w=two - 6, h=h - 6), row(sp(w=two - 206), img('ue:car:%s' % car, 190, h - 6))) if car else cut('h2h', two, h)
-    return col(_over(img(picture('community', W, 130), W, 130), W, 130, sp(h=1, fill=1), txt(_('PARTY RALLY'), 38, 'bold', WHITE, sh=True)),
+    return col(_over(img(picture('community', W, HERO_H), W, HERO_H), W, HERO_H, sp(h=1, fill=1), txt(_('PARTY RALLY'), 40, 'bold', WHITE, sh=True)),
                head(_('How many stages')), _spread([_number(x, _across(len(STAGES)), 64, x == n) for x in STAGES]),
                head(_('The car')), _spread([_choice('onecar', None, two, h, one, _('ONE CAR FOR ALL'), _car_name(ig, car) or _('Pick it'), bool(car)),
                                             _choice('owncar', None, two, h, cut('community', two, h), _('EACH THEIR OWN'), _('Everyone picks before their first stage'), not car)]),
@@ -216,7 +217,7 @@ def _rally(ig, p, d):
     stage = next((s for s in r.get('stages') or [] if s.get('no') == r.get('no')), {})
     if r.get('over'):
         w = (r.get('standings') or [{}])[0]
-        top = _over(img(picture('community', W, 260), W, 260), W, 260, sp(h=1, fill=1), kicker(_('Final standings'), fg=COLOUR),
+        top = _over(img(picture('community', W, HERO_H), W, HERO_H), W, HERO_H, sp(h=1, fill=1), kicker(_('Final standings'), fg=COLOUR),
                     txt(_('%s WINS') % str(w.get('name') or '?').upper(), 50, 'bold', WHITE, sh=True),
                     row(primary(tab_id(TAB, 'again'), _('SOMETHING ELSE  ›')), pad=[0, 12, 0, 0]))
     else:
@@ -227,10 +228,10 @@ def _rally(ig, p, d):
         wait = p.unsent or p.busy
         go = (primary(tab_id(TAB, 'turncar'), _('PICK A CAR  ›')) if (t or {}).get('needsCar') else
               primary(tab_id(TAB, 'start'), _('ONE MOMENT…') if wait else _('START  ›')))
-        h = 330
+        h = HERO_H
         pic = banner(stage.get('stageId'), W, h, picture(photos.for_rally(stage.get('rally')) or 'community', W, h))
-        top = _over(pic, W, h, kicker(place, fg=COLOUR), sp(h=1, fill=1), txt(_("%s'S TURN") % str((t or {}).get('name') or '?').upper(), 60, 'bold', WHITE, sh=True),
-                    txt(_('Service before this stage: a repaired car.'), 17, 'semi', GOOD, sh=True) if stage.get('service') else None, _hand(p),
+        top = _over(pic, W, h, row(kicker(place, fg=COLOUR, va='c'), sp(fill=1), chip(_('SERVICE: A REPAIRED CAR'), bg=GOOD, fg=BG) if stage.get('service') else None, va='c'),
+                    sp(h=1, fill=1), txt(_("%s'S TURN") % str((t or {}).get('name') or '?').upper(), 48, 'bold', WHITE, sh=True), _hand(p),
                     row(go, sp(12), quiet(tab_id(TAB, 'skip'), _('LAST CHANCE: SKIP = DNF') if (t or {}).get('skipped') else _('SKIP TURN'), bg=PANEL), sp(16),
                         txt(' · '.join(x for x in (_('Then: %s') % ', '.join(then) if then else '', _('Last: %s') % p.said if p.said else '') if x), 17, 'semi', SOFT,
                             va='c', wrap=True, sh=True, fill=1) if then or p.said else None, va='c', pad=[0, 12, 0, 0]), veil=0.35)
@@ -264,7 +265,7 @@ def _official(ig, p, d):
             right = txt(_('READY on their phone first'), 16, 'medium', MUTED, va='c')
         rows.append(box(row(txt(s.get('name') or '?', 22, 'bold', WHITE, va='c', fill=1), right, va='c'), bg=PANEL2, p=[18, 10, 14, 10], pad=[0, 6, 0, 0]))
     a, b, cost = _facts(ig, what)
-    h = 210
+    h = HERO_H
     top = _over(_picture(ig, what, W, h), W, h, row(sp(fill=1), chip(cost[0], bg=cost[1], fg=cost[2])), sp(h=1, fill=1),
                 txt(EVENTS.get(what, ''), 44, 'bold', WHITE, sh=True), txt(' · '.join(x for x in (a, b) if x), 18, 'semi', SOFT, sh=True))
     return col(top, txt(_('Whoever watches now has seen the stage before their own go.'), 17, 'semi', SLOW, wrap=True, pad=[0, 12, 0, 0]) if o.get('hidden') else None,

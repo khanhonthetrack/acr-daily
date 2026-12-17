@@ -388,6 +388,34 @@ class Official(Case):
 
 
 class Pages(Case):
+    def test_the_banner_is_as_high_on_every_page(self):
+        def banner(n):
+            """The page's first picture: its height (a tile's with its frame)."""
+            if isinstance(n, dict):
+                if n.get('t') == 'img' and not str(n.get('src')).startswith('ue:car:'):
+                    return n['h']
+                n = n.get('c')
+            for x in n if isinstance(n, list) else [n] if n else []:
+                h = banner(x)
+                if h:
+                    return h + 6 if x.get('t') == 'btn' else h
+        seen = {}
+
+        def look(name, party_, **mem):
+            self.ig.mem('party').clear()
+            self.ig.mem('party').update(mem)
+            self.p.party = party_
+            seen[name] = banner(ig_party.page(self.ig))
+        none = dict(official(), mode=None, official=None)
+        look('start', None)
+        look('pick', none)
+        look('settings', none, view='rally')
+        look('rally', rally())
+        look('won', dict(rally(over=True, queue=[]), turn=None))
+        for what in ig_party.EVENTS:
+            look(what, official(what))
+        self.assertEqual(set(seen.values()), {ig_party.HERO_H}, seen)
+
     def test_the_tiles_say_where_in_what_and_what_it_costs(self):
         ch = {'track': 'Wales Hafren South', 'stageName': 'Hafren South', 'rally': 'Wales', 'stageId': 'WelesS4HafrenSouthFullForward', 'car': 'Lancia Stratos HF'}
         self.a.dailies = {1: {'ch': ch}, 2: {'ch': dict(ch, car='Subaru Impreza S3', wager={'stake': 100})}}

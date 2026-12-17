@@ -196,7 +196,7 @@ about 6 seconds. That lost the game's own result and the penalties after the lin
 
 ## 4. Hotseat for official events
 
-The same party, another choice of what to drive: **TODAY'S DAILIES**, **CODRIVER DAILY** or **TIME TRIAL**.
+The same party, another choice of what to drive, under OFFICIAL MODES: **DAILY SS1**, **DAILY SS2**, **CODRIVER DAILY**, **TIME TRIAL 1** or **TIME TRIAL 2**. The host picks.
 
 ```
  SS1 · TODAY                       Anna    DRIVEN   4:12.8   P37
