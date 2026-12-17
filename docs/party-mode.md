@@ -267,7 +267,7 @@ Two limits keep it honest: one account per person in a party, and an account can
 | 6 | Hotseat for the dailies, CODRIVER and the time trial | 3 and 5 |
 
 Migrations, to be run in this order before the server is deployed (all but `0093_email_add` ran on 17 Dec 2026): `0089_phone_codriver`, `0090_email_signin`,
-`0091_party`. (On main `0088_qr_logins` comes before them.)
+`0091_party`, `0093_email_add` (0092 is the school's). (On main `0088_qr_logins` comes before them.)
 
 | Part | Where |
 |---|---|
