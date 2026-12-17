@@ -42,6 +42,19 @@ def official(what='ss1', **anna):
                 dict(SEATS[2], guest=True)]}}
 
 
+class StartCard(unittest.TestCase):
+    def card(self, seat, loud=('THIS RUN COUNTS', ('Restart or quit is a DNF',), 'warn')):
+        ov = mock.Mock()
+        app_mod.App._render_saving(types.SimpleNamespace(_saved_at=None, _saving=lambda: None, _rules_alert=lambda: loud, overlay=ov,
+                                                         api=types.SimpleNamespace(seat=seat)))
+        return ov.set_alert.call_args[0]
+
+    def test_whose_run_it_is(self):
+        self.assertEqual(self.card({'name': 'Anna'}), ('THIS RUN COUNTS', ("Anna's run, on their own account", 'Restart or quit is a DNF'), 'warn'))
+        self.assertEqual(self.card(None)[1], ('Restart or quit is a DNF',))
+        self.assertEqual(self.card({'name': 'Anna'}, None), ('',))
+
+
 class Case(unittest.TestCase):
     def setUp(self):
         self.dir = tempfile.mkdtemp()

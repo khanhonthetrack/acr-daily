@@ -2827,6 +2827,9 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         s = self._saving()
         if s is None:
             loud = self._rules_alert()            # (on a daily's start line: what makes the run count, RULES_LOUD)
+            seat = getattr(getattr(self, 'api', None), 'seat', None) if loud else None
+            if seat and seat.get('name'):         # (PARTY: someone else at this wheel, on their own account)
+                loud = (loud[0], (_("%s's run, on their own account") % seat['name'],) + tuple(loud[1])) + tuple(loud[2:])
             if loud:
                 self.overlay.set_alert(*loud)
             else:

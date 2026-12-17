@@ -60,7 +60,11 @@ function mine(p){var a=$('act');a.innerHTML='';$('mine').hidden=false;
   if(!p.me.ok){say(${tq('You asked to join. The host lets you in on their screen.')},${tq('Never mind')},function(){return post('leave')},true);return}
   var o=p.official&&p.official.mine;
   if(o){var what=MODE[p.official.what]||'';
-    if(o.ready)say(F(${tq('You are ready for {0}. Take the wheel when the host starts your turn.')},what),${tq('Not ready after all')},function(){return post('ready',{on:false})},true);
+    if(o.driving)say(F(${tq('You are driving {0} now. Good luck!')},what));
+    else if(o.driven&&o.status==='finished')say(F(${tq('Your time in {0}: {1}. It is on your account.')},what,ms(o.totalMs)));
+    else if(o.driven&&o.status)say(F(${tq('A DNF in {0}. It is on your account.')},what));
+    else if(o.driven)say(F(${tq('You have driven {0}. Your time is on its way.')},what));
+    else if(o.ready)say(F(${tq('You are ready for {0}. Take the wheel when the host starts your turn.')},what),${tq('Not ready after all')},function(){return post('ready',{on:false})},true);
     else if(o.why&&o.why.pay)say(F(o.why.pay==='tt'?${tq('{0} has an entry fee. It is taken from your credits.')}:${tq('{0} needs a stake. It is taken from your credits.')},what),${tq('Pay and READY')},function(){return pay(o.why)});
     else if(o.why)say(what+': '+o.why.text);
     else say(F(p.official.what.indexOf('tt')===0?${tq('Next up: {0}.')}:${tq('Next up: {0}. You have one go today, and it counts.')},what),${tq('READY')},function(){return post('ready')});
@@ -82,8 +86,8 @@ function draw(p){var k=JSON.stringify(p,function(n,v){return n==='now'?undefined
       r.standings.forEach(function(x){var tr=el('tr',p.me&&p.me.seat===x.seat?'me':null);add(tr,el('td',null,String(x.place)),el('td',null,x.name+(x.left?' · '+${tq('left')}:'')));
         x.stages.forEach(function(y){tr.appendChild(el('td','n st',y.ms==null?'–':y.dnf?'DNF':ms(y.ms)))});add(tr,el('td','n',ms(x.totalMs)),el('td','n',gap(x.gapMs)));tb.appendChild(tr)});B.appendChild(tb)}}
   else if(o){B.hidden=false;B.appendChild(el('h2',null,MODE[o.what]||''));var t2=el('table');
-    o.seats.forEach(function(x){var tr=el('tr',p.me&&p.me.seat===x.seat?'me':null),st=x.guest?${tq('needs an account')}:x.status?(x.status==='finished'?ms(x.totalMs):'DNF'):x.driven?${tq('driven')}:x.ready?${tq('ready')}:${tq('not ready')};
-      add(tr,el('td',null,x.name),el('td','n tag'+(x.ready&&!x.driven?' on':''),st));t2.appendChild(tr)});B.appendChild(t2);
+    o.seats.forEach(function(x){var tr=el('tr',p.me&&p.me.seat===x.seat?'me':null),st=x.guest?${tq('needs an account')}:x.driving?${tq('driving')}:x.status?(x.status==='finished'?ms(x.totalMs):'DNF'):x.driven?${tq('driven')}:x.ready?${tq('ready')}:${tq('not ready')};
+      add(tr,el('td',null,x.name),el('td','n tag'+(x.driving||x.ready&&!x.driven?' on':''),st));t2.appendChild(tr)});B.appendChild(t2);
     if(o.hidden)B.appendChild(el('p','then',${tq('Its stage is a secret until driven: whoever watches now has seen it before their own go.')}))}
   if(!r){W.hidden=false;W.appendChild(el('h2',null,P(${tqp('{0} driver', '{0} drivers')},p.seats.length)));W.appendChild(el('p','then',p.seats.map(function(x){return x.name}).join(', ')))}}`, env);
 }

@@ -5,14 +5,15 @@ main at 3db2f4bd.
 
 | Part | State |
 |---|---|
-| 1. Email sign-in | Built and tested on a local server. Off until Cloudflare sending is set up ([SETUP.md](../SETUP.md)). |
+| 1. Email sign-in | Built and tested on a local server. Cloudflare sends for acrdaily.com since 17 Dec 2026, and `wrangler.toml` has the address; no real email sent yet. |
 | 2. Phone co-driver | Built and tested on a local server. Translated. |
 | 3. Party rallies | Built and run in the game (17 Dec 2026) with an autopilot: the PARTY page, START, finishes, DNFs and driver swaps. |
-| 4. Hotseat for official events | Built, run through the app's code and a local server. Not yet driven in the game. |
+| 4. Hotseat for official events | Built. SS1 driven in the game from a guest's seat (17 Dec 2026): signed in by email, let in, READY, and the time on their own account, the host's SS1 still open. SS2, CODRIVER and the time trial not yet. |
 
 Still to do:
 
-- **An official event from someone's seat** driven in the game.
+- **SS2, CODRIVER and the time trial** from someone's seat, driven in the game.
+- **The migrations' numbers**: branch road-to-pro has a 0089 and a 0090 too. Whichever is merged second renumbers its own.
 - **Translations** of parts 1, 3 and 4 (about 150 texts; they show in English until then).
 - **Picking the stages** of a party rally by hand. The server takes a list; the page offers a random rally only.
 - **Ghosts and WATCH** still show the host's name while someone else drives from a seat.

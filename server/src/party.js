@@ -26,7 +26,7 @@
 import { isEmailId, NEEDS_STEAM } from './accounts.js';
 import { POOL_CARS, carByName } from './cars.js';
 import { MENU_TIMES, TIMES, WEATHER, describe } from './conditions.js';
-import { copilotOn, stageOut } from './copilot.js';
+import { LIVE_SLOT, copilotOn, stageOut } from './copilot.js';
 import { feeOf, ttOn, weekOf } from './timetrial.js';
 import { creditsOn } from './credits.js';
 import { checkName } from './drivers.js';
@@ -141,9 +141,11 @@ async function seatsOf(env, id) {
 const person = (s) => ({ seat: s.id, name: s.steam_id ? s.pname || s.name : s.name, steamId: s.steam_id || null, avatar: s.avatar || null, country: s.country || null,
   ...(s.car ? { car: s.car } : {}), ...(s.left_at ? { left: true } : {}) });
 
-/** What each seat has done in the official event on now: Map seat id -> {ready, driven, status, totalMs}. The boards' own
- *  rows, asked for by account. */
-async function officialState(env, what, cid, seats) {
+const DRIVING_MS = 30000;      // a position newer than this: at the wheel now (the app sends one every 5 s)
+
+/** What each seat has done in the official event on now: Map seat id -> {ready, driving, driven, status, totalMs}. The boards'
+ *  own rows, asked for by account. */
+async function officialState(env, what, cid, seats, now) {
   const people = seats.filter((s) => s.steam_id), ids = JSON.stringify(people.map((s) => s.steam_id));
   const IN = '(SELECT value FROM json_each(?))';
   const { results: ready } = await env.DB.prepare(`SELECT seat_id FROM party_ready WHERE cid = ? AND seat_id IN ${IN}`).bind(cid, JSON.stringify(seats.map((s) => s.id))).all();
@@ -166,7 +168,14 @@ async function officialState(env, what, cid, seats) {
       AND steam_id IN ${IN} GROUP BY steam_id`).bind(week, +slot, ids).all();
     for (const r of results) got.set(r.sid, { driven: false, status: 'finished', totalMs: r.ms });   // (as often as they like)
   }
-  return new Map(people.map((s) => [s.id, { ready: on.has(s.id), driven: false, status: null, totalMs: null, ...got.get(s.steam_id) }]));
+  const [, when, slot] = cid.match(/^(?:tt:|cp:)?([^/]+)(?:\/(\d))?$/), tt = /^tt/.test(what);
+  const { results: at } = await env.DB.prepare(`SELECT steam_id AS sid FROM ${tt ? 'tt_live' : 'live'} WHERE ${tt ? 'week' : 'date'} = ? AND slot = ?
+    AND state = 'live' AND updated > ? AND steam_id IN ${IN}`).bind(when, what === 'cp' ? LIVE_SLOT : +slot, now - DRIVING_MS, ids).all();
+  const wheel = new Set(at.map((r) => r.sid));
+  return new Map(people.map((s) => {
+    const g = got.get(s.steam_id);
+    return [s.id, { ready: on.has(s.id), driven: false, status: null, totalMs: null, ...g, driving: wheel.has(s.steam_id) && !(g && g.driven && g.status) }];
+  }));
 }
 
 /** A party as its page and the host's app show it. me: whoever asks (their own seat). host: the host's app: with the turn
@@ -206,7 +215,7 @@ async function view(env, p, me, now, deps, host = false) {
     }
   } else if (p.mode === 'official') {
     const cid = officialId(env, sp.what, now);
-    const st = cid ? await officialState(env, sp.what, cid, inn) : new Map();
+    const st = cid ? await officialState(env, sp.what, cid, inn, now) : new Map();
     out.official = { what: sp.what, id: cid, over: !cid, hidden: sp.what === 'cp',
       seats: inn.map((s) => ({ ...person(s), ...(st.get(s.id) || { guest: true }) })) };
     if (mine && mine.ok && cid) out.official.mine = { ...st.get(mine.id), why: await whyNot(env, sp.what, cid, me, now) };

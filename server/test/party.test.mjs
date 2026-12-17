@@ -193,6 +193,15 @@ test('the host\'s PC drives for a seat: only once they pressed READY, only that 
   assert.deepEqual(v.official.seats.map((s) => [s.name, s.ready, s.driven]), [['Driver 1', false, false], ['Driver 2', true, true]]);
   assert.match(v.official.mine.why.text, /driven it already/);
   assert.equal((await w.call(`${P}/ready`, 2, {})).status, 409);
+  // (what their phone says: at the wheel, then on its way, then the time)
+  const mine = async () => { const m = (await w.call(P, 2)).data.party.official.mine; return [m.driving, m.driven, m.totalMs]; };
+  assert.deepEqual(await mine(), [true, true, null]);
+  assert.equal(v.official.seats[0].driving, false);
+  w.db.exec('UPDATE live SET updated = updated - 40000');
+  assert.deepEqual(await mine(), [false, true, null]);
+  w.db.exec('UPDATE live SET updated = updated + 40000');
+  w.db.prepare("INSERT INTO runs (date, slot, steam_id, track, car, status, total_ms, created) VALUES (?, 1, ?, 'T', 'C', 'finished', 391623, 1)").run(today(), sid(2));
+  assert.deepEqual(await mine(), [false, true, 391623], 'the time, though the last position is fresh');
 });
 
 test('a seat is never more than driving, and never anyone else\'s', async () => {
