@@ -110,7 +110,7 @@ def marks(roam, cm=None, me=None):
     if st and st.get('ph') == 'run' and me in (st.get('cats') or ()):     # (the cats see where the mouse is)
         p = cm.positions_cache.get(st.get('mouse')) if hasattr(cm, 'positions_cache') else None
         if p:
-            m = _mark(p[0], p[1], p[3] if len(p) > 3 else 0, 'MOUSE', 'catmouse', far=3000)
+            m = _mark(p[0], p[1], p[3] if len(p) > 3 else 0, 'MOUSE', 'catmouse')   # (within FAR_M too, the user 17 Dec 2026)
             m['colour'], m['z'] = 'FF2D3A', m['z'] - round((MARK_UP_M - 2.5) * 100)
             out.append(m)
     return out

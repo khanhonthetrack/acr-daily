@@ -305,8 +305,8 @@ def _how(ig):
         (_('CAT AND MOUSE'), _('Two or more park in the ring of cones on the TARMAC PLAZA for %(gather)d s: the round is on. '
                                '%(count)d s to go, then one of you, the mouse, runs; the cats go %(head)d s later. A cat '
                                'within %(catch)d m catches the mouse; the mouse wins if still free after %(round)d minutes. '
-                               'Back in the ring for the next round, with the next mouse. The cats see the mouse marked '
-                               'over its car and on the minimap.')
+                               'Back in the ring for the next round, with the next mouse. Within 100 m the cats see the '
+                               'mouse marked over its car.')
          % {'gather': catmouse.GATHER_S, 'count': catmouse.COUNT_S, 'head': catmouse.HEAD_S, 'catch': catmouse.CATCH_M,
             'round': catmouse.ROUND_S // 60}),
     )
