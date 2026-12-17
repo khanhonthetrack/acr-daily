@@ -218,6 +218,8 @@ def click(ig, action, arg):
         m['sub'] = 'school' if arg == 'school' else 'menu'
         if m['sub'] == 'school' and sc is not None:
             sc.refresh_who()
+        if getattr(ig, 'tab', TAB) != TAB:           # (LICENCES' "‹ PRACTICE": its page is CAREER's tab, in the game
+            ig.click('tab:' + TAB)                   # 17 Dec 2026 the link did nothing)
     elif action == 'get':
         ig.downloads('tracks')                        # (the app's DOWNLOADS > TRACKS: the school's row, downloads.py)
     elif action == 'start' and sc is not None:

@@ -668,7 +668,7 @@ class InGameApp:
         page pressed by the mod (appui.lua cmd "school"), as the player would: its entry picker (the car, the tyres)
         comes up, its START takes the game to the school. The mod answers "school <n> ok" / "school <n> error <why>"."""
         from . import school
-        self.cmd = {'n': self.cmd['n'] + 1, 'do': 'school', 'id': school.TILE_ID}
+        self.cmd = {'n': self.cmd['n'] + 1, 'do': 'school', 'id': school.TILE_ID, 'label': school.NAME}
 
     def switch_tab(self, d):
         """The tab before (d -1) / after (+1) the one on screen: the game's tab keys and buttons (ingamenav.py)."""

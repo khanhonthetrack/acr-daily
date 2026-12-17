@@ -303,7 +303,7 @@ def _hero(ig, lic):
     left_w = PAGE_W - CARD_W - 34
     pic = picture('career-banner', PAGE_W, HERO_H, fade=False)
     back = img(pic, PAGE_W, HERO_H) if pic else size(box(None, bg=BG), w=PAGE_W, h=HERO_H)
-    words = col(txt(_('CAREER') + '  ·  ' + _('BETA'), 16, 'bold', ACC_TEXT, sp=240),
+    words = col(txt(_('PRACTICE') + '  ·  ' + _('BETA'), 16, 'bold', ACC_TEXT, sp=240),
                 txt(_('LICENCES'), 76, 'bold', WHITE),
                 txt(_('ROOKIE TO WORLD  ·  75 TESTS  ·  A MEDAL ON EACH TO PASS'), 17, 'bold', SOFT, sp=220, pad=[0, 4, 0, 0]),
                 sp(h=1, fill=1),

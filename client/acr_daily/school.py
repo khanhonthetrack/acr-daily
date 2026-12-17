@@ -284,12 +284,25 @@ def _powershell():
                         'powershell.exe')
 
 
+def script_env(game, work=None):
+    """The script's environment. ACR_GAME_DIR: the kit's stage build opens the game a second time with no --game, from
+    that variable alone, and stopped with "The game directory could not be found" where it isn't set (the in-game test,
+    17 Dec 2026, a game in D:\\SteamLibrary: its author's PC has it set): the kit's own view of the game's stock
+    containers, which it makes before that step (mods/common/vanilla.ps1, build-custom.ps1: work\\acr\\additive\\vanilla),
+    so no mod is read in. PSModulePath: not PowerShell 7's (an app started from it): Windows PowerShell 5.1 then finds
+    none of its own commands (Get-FileHash, at the copy)."""
+    env = {k: v for k, v in os.environ.items() if k.upper() != 'PSMODULEPATH'}
+    root = work or os.path.join(game, '_SapporoTeineSchool_work')
+    env['ACR_GAME_DIR'] = os.path.join(root, 'kit', 'work', 'acr', 'additive', 'vanilla')
+    return env
+
+
 def run_script(pkg, action, game, work=None, on=None, popen=subprocess.Popen):
     """school-install.ps1 run on this game; on(event) for each line it says. -> its last word ('result'). Raises
     SchoolError with its code."""
     cmd = [_powershell(), '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', os.path.join(pkg, SCRIPT),
            '-Action', action, '-Game', game, '-Json'] + (['-Work', work] if work else [])
-    p = popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=pkg,
+    p = popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=pkg, env=script_env(game, work),
               creationflags=0x08000000 if os.name == 'nt' else 0)
     last, said = None, ''
     for raw in p.stdout:
@@ -324,6 +337,24 @@ def _build(game):
 def _running():
     from . import community
     return community.game_running()
+
+
+def _keep_log(work):
+    """The script's build log kept in the app's logs (school-install.log) before its scratch folder goes: why a build
+    failed is in it (the kit's own tools' words). The script removes its own scratch folder; a failed one's log it copies
+    beside itself first (school-install.failed.log, in the package unpacked)."""
+    src = None
+    for d, _dirs, names in os.walk(os.path.join(work, 'package')):
+        if 'school-install.failed.log' in names:
+            src = os.path.join(d, 'school-install.failed.log')
+            break
+    if src is None:
+        return
+    try:
+        os.makedirs(os.path.join(settings.DIR, 'logs'), exist_ok=True)
+        shutil.copy2(src, os.path.join(settings.DIR, 'logs', 'school-install.log'))
+    except OSError:
+        pass
 
 
 def install(game, tell=None, stop=None, popen=subprocess.Popen, run=None):
@@ -384,6 +415,7 @@ def install(game, tell=None, stop=None, popen=subprocess.Popen, run=None):
         raise SchoolError('error', str(e))
     finally:
         put_back(game)
+        _keep_log(work)
         shutil.rmtree(work, ignore_errors=True)
         try:
             os.rmdir(os.path.dirname(work))

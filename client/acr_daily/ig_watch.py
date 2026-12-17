@@ -1513,9 +1513,11 @@ def school_overlay(ig, w, now=None):
         bottom = box(txt(_('Nobody is driving freely in the school right now. FREE CAM still flies: F.'), 18,
                          'semi', WHITE), bg=NAVY, a=NA, p=[18, 10, 18, 10])
     menu = _menu(w, fol) if w.menu is not None else None
+    # (the bottom line in the middle: the school's own menu covers the screen's left third as the stage starts, and
+    # hid it there, in the game 17 Dec 2026)
     return col(row(left, sp(fill=1), right, va='t'), sp(fill=1),
                row(menu, sp(fill=1)) if menu else None,
-               row(bottom, sp(fill=1), va='b') if bottom else None, pad=[30, 30, 30, 40])
+               row(sp(fill=1), bottom, sp(fill=1), va='b') if bottom else None, pad=[30, 30, 30, 40])
 
 
 def start(ig, kind, slot, prefer=None, tv=False):

@@ -1563,18 +1563,23 @@ function M.tick(t)
         -- hook on HandleButtonClicked opens its entry picker, whose START takes the game to the school. Answer:
         -- "school <n> ok" / "school <n> error <why>" (no card: not installed, or not in the main menu)
         if not first and cmd["do"] == "school" then
+            -- (found by its id, or by its words: its id is set in a pcall the game can refuse, and in the game 17 Dec
+            -- 2026 no card had it; the school knows its card by its full name)
             local want = type(cmd.id) == "string" and cmd.id or "UZUSchool"
+            local label = type(cmd.label) == "string" and cmd.label or "SAPPORO TEINE RALLY SCHOOL"
             local ok, e = pcall(function()
-                local hit = nil
+                local hit, seen = nil, {}
                 for _, b in ipairs(FindAllOf("WB_MainMenuListButton_C") or {}) do
                     local okn, n = pcall(function() return b:GetFullName() end)
                     if okn and b:IsValid() and n:find("/Engine/Transient", 1, true) and not n:find("Default__", 1, true) then
-                        local id = ""
+                        local id, words = "", ""
                         pcall(function() id = b.MenuButtonId:ToString() end)
-                        if id == want then hit = b end
+                        pcall(function() words = b.TextBlock:GetText():ToString() end)
+                        seen[#seen + 1] = id .. "|" .. words
+                        if id == want or (words ~= "" and words:upper() == label:upper()) then hit = b end
                     end
                 end
-                if not hit then error("no card") end
+                if not hit then error("no card (" .. table.concat(seen, ", ") .. ")") end
                 if shown then show(false) end
                 hit:HandleButtonClicked()
             end)

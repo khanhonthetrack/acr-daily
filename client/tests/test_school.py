@@ -310,6 +310,9 @@ class Practice(unittest.TestCase):
         self.assertEqual((ig.clicked, ig.mem('career')['sub']), (['tab:career'], 'licences'), "LICENCES: CAREER's page as before")
         ig_practice.click(ig, 'sub', 'school')
         self.assertEqual(ig.mem('practice')['sub'], 'school')
+        ig.tab, ig.clicked = 'career', []                   # (LICENCES' "‹ PRACTICE": did nothing in the game, 17 Dec 2026)
+        ig_practice.click(ig, 'sub', 'menu')
+        self.assertEqual((ig.mem('practice')['sub'], ig.clicked), ('menu', ['tab:practice']))
 
     def test_the_school_page_in_each_state(self):
         for state, busy, button in (('none', None, 'practice.get'), ('broken', None, 'practice.get'),
