@@ -11,6 +11,7 @@ here, an update out, or why it failed (no window pops up for each: the row says 
 DownloadsPage: the page over the launcher: the tabs, a row per thing with a bar of its own while it goes, and at the
 bottom what is going on now, seen from every tab. LIVERIES are picked by car, as in the game (the user, 16 Dec 2026: "the
 liveries should be like in game, so you can filter cars etc. not a whole list"): the cars first, then one's liveries.
+SETUPS: the car setups the drivers share (setupsui.py).
 
 The in-game pages send here for everything but liveries and what DRIVE needs (the user, the same day): a track DRIVE asks
 for goes at once, beside the line (beside()), and is seen here too.
@@ -27,7 +28,7 @@ BG, PANEL, PANEL2, LINE2 = '#0A0A0B', '#141417', '#1C1C21', '#2B2B31'
 WHITE, SOFT, FG2, MUTED = '#F4F4F5', '#D4D4D8', '#A1A1AA', '#85858E'
 ACC, GOOD, BAD, WAIT = '#E30613', '#30D158', '#FF6961', '#FFD60A'
 TABS = (('comm', _('COMMENTARY')), ('tracks', _('TRACKS')), ('cars', _('CARS')), ('liveries', _('LIVERIES')),
-        ('lic', _('LICENCES')))
+        ('setups', _('SETUPS')), ('lic', _('LICENCES')))
 SIZE = (900, 720)
 TICK_MS = 400
 LV_PAGE = 30                    # liveries shown at a time (SHOW MORE)
@@ -493,7 +494,13 @@ class DownloadsPage:
                 'cars': _('Cars made by the community.'),
                 'lic': _('The stages of the licence tests, made on your PC from your own game. The game doesn\'t need to run for this.')}.get(tab, '')
         self.every = None
-        if tab == 'liveries':
+        self.pane = None
+        if tab == 'setups':                                  # (car setups: picked, not downloaded; setupsui.py)
+            from .setupsui import SetupsPane
+            for w in self.area.inner.winfo_children():
+                w.destroy()
+            self.rows, self.pane = {}, SetupsPane(self)
+        elif tab == 'liveries':
             self._lv_head()
         else:
             if tab in ('tracks', 'cars'):
@@ -621,6 +628,10 @@ class DownloadsPage:
 
     def draw(self):
         """The page as it is now (every half second, launcher._refresh_downloads)."""
+        if self.pane is not None:
+            self.pane.draw()
+            self._foot()
+            return
         keys, more = self.keys()
         sig = (self.tab, tuple(keys), more)
         if sig != self._shown:

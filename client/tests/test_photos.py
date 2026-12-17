@@ -24,6 +24,7 @@ PARTS += SCREENSHOTS
 OVERTAKE_SHOTS = {'neyte-frencq-widehem': "Neyte's", 'neyte-bernieulles-rollez': "Neyte's",
                   'neyte-camiers-longvilliers': "Neyte's", 'seby31-crequy': "Seby31's", 'janvi-demo': "JAnVi Sim Tech's"}
 PARTS += tuple(OVERTAKE_SHOTS)
+PARTS += ('jjsimlab-evo8',)             # (JJ SimLab's car, shot in the game, 17 Dec 2026)
 PARTS += ('remix',)                     # (REMIX's card: the website's banner, five remixed stages, 3 Dec 2026)
 # (CAREER's art, drawn for ACR DAILY: tools/career_art/render-tiles.cjs, 13 Dec 2026)
 PARTS += ('career-ladder', 'career-pro', 'career-licence', 'career-banner')
@@ -50,6 +51,10 @@ class Photos(unittest.TestCase):
                 self.assertEqual(p['licence'], 'In-game screenshot', key)
                 self.assertIn(OVERTAKE_SHOTS[key], p['author'])
                 self.assertTrue(p['url'].startswith('https://www.overtake.gg/downloads/'), key)
+                continue
+            if key == 'jjsimlab-evo8':
+                self.assertEqual((p['licence'], p['url']), ('In-game screenshot', 'https://github.com/JJSimLab/Mitsubishi-Evo-VIII-ACR'))
+                self.assertIn('JJ SimLab', p['author'])
                 continue
             self.assertIn(p['licence'], FREE + ((SHARE_ALIKE[key],) if key in SHARE_ALIKE else ()), key)
             self.assertTrue(p['author'] and p['title'] and p['url'].startswith(

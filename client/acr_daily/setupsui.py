@@ -1,31 +1,27 @@
-"""SETUPS (the user, 29 Nov 2026; setups.py says what a setup is). Not shown since 17 Dec 2026: COMMUNITY, whose tab it
-was, left the game (the user), and the app's own place for it isn't made yet; ig_prep.py picks the best ones for DRIVE. Car setups the drivers share,
-for a car and a stage: the list for the car and stage picked (the stage's own and the any-stage ones), the one picked
-as a card (who, for what, its notes) with USE (DRIVE puts it on the car: on this stage, or on any), SAVE FILE (to send
-to someone), VOTE, COPY LINK; over the list SHARE MY SETUP (the setup at one of the last finish lines, a name, notes,
-public or private), OPEN A CODE (a private one) and MY FILES (the .acrsetup files in the folder, a friend's to open)."""
+"""SETUPS, a tab of the app's DOWNLOADS (the user, 17 Dec 2026: "move setups to the outside app"; before: COMMUNITY › SETUPS
+in the game, 29 Nov 2026; setups.py says what a setup is). Car setups the drivers share, for a car and a stage: the list for
+the car and stage picked (the stage's own and the any-stage ones), the one picked opened (its notes) with LOAD ON MY CAR
+(DRIVE puts it on the car: on this stage, or on any), SAVE FILE (to send to someone), VOTE, COPY LINK; over the list SHARE
+MY SETUP (the setup at one of the last finish lines, a name, notes, public or private), OPEN A CODE (a private one) and
+MY FILES (the .acrsetup files in the folder, a friend's to open). The first part says and does (tk-free), SetupsPane draws."""
 import os
 import re
 import threading
 import time
+import tkinter as tk
 
 from . import gear, setups
 from .i18n import _, n_
-from .ingamekit import (BG, COLOUR, LINE2, MUTED, PAGE_W, PANEL, PANEL2, SOFT, WHITE, box, btn, col, edit, empty,
-                        pick_list, primary, quiet, row, scroll, size, sp, stage_name, tab_id, txt)
+from .ingamekit import stage_name
 
-TAB = 'community'
-GREEN = COLOUR['community']
-LIST_W, GAP = 760, 28
-CARD_W = PAGE_W - LIST_W - GAP
+TAB = 'setups'
 REFRESH_S = 30.0                          # the list asked for again at most this often (or on a change of filter)
 SURFACE_OF = {'wales': 'Gravel', 'weles': 'Gravel', 'greece': 'Gravel', 'alsace': 'Tarmac', 'monte': 'Tarmac', 'london': 'Tarmac',
               'sweden': 'Snow', 'portugal': 'Gravel', 'livigno': 'Snow'}
 
 
 def _mem(ig):
-    m = ig.mem(TAB)
-    return m.setdefault('setups', {'car': None, 'stage': None, 'sort': 'top', 'list': None, 'at': -1e9, 'key': None,
+    return ig.mem(TAB).setdefault('setups', {'car': None, 'stage': None, 'sort': 'top', 'list': None, 'at': -1e9, 'key': None,
                                    'pick': None, 'detail': {}, 'msg': '', 'mode': 'list', 'form': {}, 'files': None})
 
 
@@ -157,171 +153,6 @@ def _detail(ig, code):
     return d if isinstance(d, dict) else None
 
 
-# ---------------------------------------------------------------------- the page
-def part(ig):
-    """The SETUPS part under COMMUNITY's tabs."""
-    a, s = ig.app, _mem(ig)
-    cars, stages = _filters(ig)
-    refresh(ig)
-    stage_label = dict(stages).get(s['stage'], _('Any stage'))
-    pick = setups.picked(s['car'], s['stage'])
-    bar = row(cyc('setcar', car_name(a, s['car']), 340), sp(14), cyc('setstage', stage_label, 380), sp(14),
-              _toggle('setsort:top', _('BEST'), s['sort'] == 'top'), sp(6), _toggle('setsort:new', _('NEWEST'), s['sort'] == 'new'),
-              sp(fill=1), quiet(tab_id(TAB, 'setmode', 'files'), _('MY FILES')), sp(8),
-              quiet(tab_id(TAB, 'setmode', 'code'), _('OPEN A CODE')), sp(8),
-              primary(tab_id(TAB, 'setmode', 'share'), _('SHARE MY SETUP')), va='c', pad=[0, 0, 0, 14])
-    opened = s.get('open')
-    if opened == 'setcar':                       # (the name clicked: every car to pick from, scrolling)
-        bar = col(bar, row(pick_list(TAB, 'setcar', [car_name(a, c) for c in cars],
-                                     cars.index(s['car']) if s['car'] in cars else -1, 340 + 2 * 46), pad=[0, 0, 0, 14]))
-    elif opened == 'setstage':
-        keys = [k for k, _n in stages]
-        bar = col(bar, row(sp(w=340 + 2 * 46 + 14, h=1),
-                           pick_list(TAB, 'setstage', [n for _k, n in stages],
-                                     keys.index(s['stage']) if s['stage'] in keys else -1, 380 + 2 * 46),
-                           pad=[0, 0, 0, 14]))
-    using = txt(_('DRIVE puts on: %s') % pick['title'] if pick else _('On your car: your own setup. Pick one below, then LOAD ON MY CAR.'), 17,
-                'medium', GREEN if pick else MUTED, pad=[0, 0, 0, 12])
-    if s['mode'] == 'share':
-        body = _share_form(ig, stages)
-    elif s['mode'] == 'code':
-        body = _code_form(ig)
-    elif s['mode'] == 'files':
-        body = _files(ig)
-    else:
-        body = _list_and_card(ig)
-    return col(bar, using, txt(s['msg'], 16, 'medium', MUTED, wrap=True, pad=[0, 0, 0, 10]) if s['msg'] else None, body)
-
-
-def cyc(field, label, w):
-    """‹ name ›: the arrows step through; the name opens the whole list (pick_list)."""
-    return row(quiet(tab_id(TAB, field, '-1'), '‹', p=[14, 8, 14, 8], va='c'),
-               size(btn(tab_id(TAB, field, 'open'), label, bg=PANEL2, hov=LINE2, fg=WHITE, hfg=WHITE, sz=18,
-                        f='semi', p=[10, 9, 10, 9], al='f'), w=w, va='c'),
-               quiet(tab_id(TAB, field, '1'), '›', p=[14, 8, 14, 8], va='c'))
-
-
-def _toggle(arg, label, on):
-    return btn(tab_id(TAB, *arg.split(':', 1)), label, bg=WHITE if on else PANEL2, hov=WHITE, fg=BG if on else SOFT,
-               hfg=BG, sz=16, f='semi', p=[12, 8, 12, 8])
-
-
-def _row(x, on):
-    where = x.get('track') and _('this stage') or (x.get('surface') or _('any stage'))
-    # (in words: the game's font has no ▲ or ↓, they showed as "?", the user 29 Nov 2026)
-    votes, dls = x.get('votes', 0) or 0, x.get('downloads', 0) or 0
-    line = '%s · %s · %s · %s' % ((x.get('author') or {}).get('name') or '?', where,
-                                  n_('%d vote', '%d votes', votes) % votes, n_('%d download', '%d downloads', dls) % dls)
-    return btn(tab_id(TAB, 'setpick', x['code']), c=col(txt(x['title'], 19, 'semi', WHITE),
-                                                         txt(line, 15, 'medium', MUTED)),
-               bg=PANEL2 if on else PANEL, hov=PANEL2, p=[16, 10, 16, 10], pad=[0, 0, 0, 4], al='f')
-
-
-def _list_and_card(ig):
-    a, s = ig.app, _mem(ig)
-    lst = s['list']
-    if lst is None:
-        left = empty(_('Couldn\'t load the setups.') if s['msg'] and not s.get('busy') else _('Loading…'))
-    elif not lst:
-        left = empty(_('No setups for this car and stage yet. Share yours: SHARE MY SETUP.'))
-    else:
-        left = col(*[_row(x, x['code'] == s['pick']) for x in lst])
-    card = _card(ig, next((x for x in lst or () if x['code'] == s['pick']), None)) if lst else None
-    # (no scroll bar standing alone beside an empty list)
-    return row(size(scroll(left, id='setups:list', **({} if lst else {'bar': False})), w=LIST_W, fill=1),
-               sp(GAP), size(card or sp(), w=CARD_W), fill=1)
-
-
-def _card(ig, x):
-    if not x:
-        return None
-    a, s = ig.app, _mem(ig)
-    d = _detail(ig, x['code'])
-    picked = setups.picked(x['car'], x.get('track') or s['stage'])
-    used = picked and picked.get('code') == x['code']
-    who = (x.get('author') or {}).get('name') or '?'
-    where = stage_label(a, x['track']) if x.get('track') else (x.get('surface') or _('Any stage'))
-    head = col(txt(x['title'], 30, 'bold', WHITE, wrap=True),
-               txt('%s · %s · %s' % (car_name(a, x['car']), where, who), 17, 'medium', SOFT, wrap=True, pad=[0, 4, 0, 0]),
-               txt(_('%d votes · %d downloads') % (x.get('votes', 0), x.get('downloads', 0)), 15, 'medium', MUTED,
-                   pad=[0, 4, 0, 0]))
-    notes = txt(x.get('notes') or '', 17, 'medium', SOFT, wrap=True, pad=[0, 14, 0, 0]) if x.get('notes') else None
-    n = len(((d or {}).get('data') or {}).get('by') or {})
-    count = txt(_('%d settings') % n if d else _('Couldn\'t load its settings.') if s['detail'].get(x['code']) is False
-                else _('Loading its settings…'), 15, 'medium', MUTED, pad=[0, 10, 0, 0])
-    use = (primary(tab_id(TAB, 'setunuse', x['code']), _('ON MY CAR  (TAKE OFF)')) if used else
-           primary(tab_id(TAB, 'setuse', x['code']), _('LOAD ON MY CAR')))
-    more = row(quiet(tab_id(TAB, 'setfile', x['code']), _('SAVE FILE')), sp(8),
-               quiet(tab_id(TAB, 'setcopy', x['code']), _('COPY LINK')), sp(8),
-               None if x.get('mine') else quiet(tab_id(TAB, 'setvote', x['code']), _('VOTED') if x.get('voted') else _('VOTE')),
-               quiet(tab_id(TAB, 'setdel', x['code']), _('DELETE')) if x.get('mine') else None, pad=[0, 10, 0, 0])
-    tip = txt(_("LOAD ON MY CAR: DRIVE puts it on your car (already at the Service Park or on the start line: at "
-                "once). DRIVE's own screen offers it too, under SETUP."), 15, 'medium', MUTED,
-              wrap=True, pad=[0, 12, 0, 0])
-    return box(col(head, notes, count, row(use, pad=[0, 16, 0, 0]), more, tip), bg=PANEL, p=[22, 18, 22, 18])
-
-
-def _share_form(ig, stages):
-    a, s = ig.app, _mem(ig)
-    f = s['form']
-    got = f.get('setup')
-    if got is None:
-        last = setups.recent()[:8]
-        rows = [btn(tab_id(TAB, 'setlast', str(i)), c=col(txt('%s · %s' % (car_name(a, x['car']), stage_label(a, x.get('stage'))),
-                                                            19, 'semi', WHITE),
-                                                        txt(_('Your setup at the finish, %s') % time.strftime('%d %b %H:%M', time.localtime(x['at'])),
-                                                            15, 'medium', MUTED)),
-                    bg=PANEL2, hov=WHITE, hfg=BG, p=[16, 10, 16, 10], pad=[0, 0, 0, 4], al='f')
-                for i, x in enumerate(last)]
-        read = col(txt(_('Pick a stage you finished: its setup at the finish line is shared.'), 18, 'medium', SOFT, wrap=True),
-                   col(*rows, pad=[0, 12, 0, 0]) if rows else
-                   txt(_('Finish a stage with ACR DAILY first: its setup is kept at the line.'), 16, 'medium', MUTED,
-                       wrap=True, pad=[0, 10, 0, 0]),
-                   row(quiet(tab_id(TAB, 'setmode', 'list'), _('BACK')), pad=[0, 14, 0, 0]))
-        return box(read, bg=PANEL, p=[22, 18, 22, 18])
-    pub = f.get('public', True)
-    where = stage_label(a, f.get('stage')) if 'stage' in f else dict(stages).get(s['stage'], _('Any stage'))
-    return box(col(
-        txt(_('%d settings, %s') % (len(got.get('by') or {}), car_name(a, f.get('car') or s['car'])), 18, 'medium', GREEN),
-        txt(_('For: %s') % where, 16, 'medium', MUTED, pad=[0, 6, 0, 0]),
-        row(_toggle('setwhere:stage', _('THIS STAGE'), f.get('stage') is not None), sp(6),
-            _toggle('setwhere:any', _('ANY STAGE'), f.get('stage') is None), pad=[0, 10, 0, 0]) if f.get('stage0') else None,
-        txt(_('NAME'), 14, 'semi', MUTED, pad=[0, 16, 0, 4]),
-        size(box(edit(tab_id(TAB, 'settitle'), f.get('title') or '', _('Safe and stable'), fill=1), bg=PANEL2,
-                 p=[12, 8, 12, 8], ol=LINE2), w=640),
-        txt(_('NOTES'), 14, 'semi', MUTED, pad=[0, 14, 0, 4]),
-        size(box(edit(tab_id(TAB, 'setnotes'), f.get('notes') or '', _('What it is good for'), multi=True, fill=1),
-                 bg=PANEL2, p=[12, 8, 12, 8], ol=LINE2), w=640, h=120),
-        row(_toggle('setpub:1', _('PUBLIC'), pub), sp(6), _toggle('setpub:0', _('PRIVATE: BY CODE ONLY'), not pub),
-            pad=[0, 14, 0, 0]),
-        row(primary(tab_id(TAB, 'setsend'), _('SHARE')), sp(8), quiet(tab_id(TAB, 'setsave'), _('SAVE FILE ONLY')), sp(8),
-            quiet(tab_id(TAB, 'setmode', 'list'), _('BACK')), pad=[0, 16, 0, 0])), bg=PANEL, p=[22, 18, 22, 18])
-
-
-def _code_form(ig):
-    s = _mem(ig)
-    return box(col(txt(_('A setup\'s code is the end of its link: acrdaily.com/setups/<code>.'), 18, 'medium', SOFT, wrap=True),
-                   size(box(edit(tab_id(TAB, 'setcode'), s.get('code') or '', 'abcd2345ef', fill=1), bg=PANEL2,
-                            p=[12, 8, 12, 8], ol=LINE2), w=420, pad=[0, 12, 0, 0]),
-                   row(primary(tab_id(TAB, 'setopen'), _('OPEN')), sp(8), quiet(tab_id(TAB, 'setmode', 'list'), _('BACK')),
-                       pad=[0, 14, 0, 0])), bg=PANEL, p=[22, 18, 22, 18])
-
-
-def _files(ig):
-    s = _mem(ig)
-    if s['files'] is None:
-        s['files'] = setups.files()
-    rows = [btn(tab_id(TAB, 'setfileuse', str(i)), c=col(txt(x['title'], 19, 'semi', WHITE),
-                                                        txt('%s · %s' % (x['car'], os.path.basename(p)), 15, 'medium', MUTED)),
-                bg=PANEL, hov=PANEL2, p=[16, 10, 16, 10], pad=[0, 0, 0, 4], al='f')
-            for i, (p, x) in enumerate(s['files'])]
-    return col(txt(_('Setup files in your folder (a friend\'s: put the .acrsetup file there). Click one to USE it.'), 17,
-                   'medium', SOFT, wrap=True, pad=[0, 0, 0, 10]),
-               row(quiet(tab_id(TAB, 'setfolder'), _('OPEN FOLDER')), sp(8), quiet(tab_id(TAB, 'setmode', 'list'), _('BACK')),
-                   pad=[0, 0, 0, 12]),
-               scroll(col(*rows), id='setups:files') if rows else empty(_('No setup files yet.')))
-
-
 # ---------------------------------------------------------------------- what is clicked, typed
 def click(ig, action, arg):
     a, s = ig.app, _mem(ig)
@@ -373,7 +204,7 @@ def click(ig, action, arg):
         _open_code(ig, (s.get('code') or '').strip().lower())
     elif action == 'setfolder':
         os.makedirs(setups.DIR, exist_ok=True)
-        os.startfile(setups.DIR)          # noqa (Windows: the folder in Explorer, over the game)
+        os.startfile(setups.DIR)          # noqa (Windows: the folder in Explorer, in front)
     elif action == 'setfileuse':
         try:
             _p, x = s['files'][int(arg)]
@@ -510,3 +341,241 @@ def _open_code(ig, code):
         except Exception as e:
             s['msg'] = str(e)
     threading.Thread(target=go, daemon=True).start()
+
+
+# ---------------------------------------------------------------------- the page
+class SetupsPane:
+    """The tab's head and list, in the DOWNLOADS page (downloads.DownloadsPage): drawn again when what it shows changes."""
+
+    def __init__(self, page):
+        self.page, self.app, self.L = page, page.app, page.L
+        self.font, self.cond, self.k = page.font, page.cond, page.k
+        self._shown = None
+
+    # (what click() and the rest take: the app, what is kept, and the game mod's command)
+    def mem(self, _tab):
+        m = getattr(self.L, '_setups', None)
+        if m is None:
+            m = self.L._setups = {}
+        return m
+
+    @property
+    def cmd(self):
+        return self.app.ingame_app.cmd
+
+    @cmd.setter
+    def cmd(self, v):
+        self.app.ingame_app.cmd = v
+
+    def do(self, action, arg=None):
+        click(self, action, arg)
+        self.draw()
+
+    def draw(self):
+        s = _mem(self)
+        cars, stages = _filters(self)
+        refresh(self)
+        pick = setups.picked(s['car'], s['stage'])
+        f = s['form']
+        lst = s['list']
+        if s['mode'] == 'list' and s['pick'] and lst:
+            _detail(self, s['pick'])
+        sig = (s['mode'], s['car'], s['stage'], s['sort'], s['pick'], s['msg'], bool(s.get('busy')) if lst is None else None,
+               None if lst is None else tuple((x['code'], x.get('votes'), x.get('voted')) for x in lst),
+               type(s['detail'].get(s['pick'])).__name__, (pick or {}).get('title'), (pick or {}).get('code'),
+               f.get('setup') is None, f.get('public'), f.get('stage'), None if s['files'] is None else len(s['files']),
+               len(_names(self.app)['cars']), len(stages))
+        if sig == self._shown:
+            return
+        again = self._shown is not None and sig[:4] == self._shown[:4]
+        self._shown = sig
+        for w in self.page.head.winfo_children() + self.page.area.inner.winfo_children():
+            w.destroy()
+        self._head(s, cars, stages, pick)
+        {'share': self._share, 'code': self._code, 'files': self._files}.get(s['mode'], self._list)(s)
+        if not again:
+            self.page.area.cv.yview_moveto(0)
+
+    # ---- pieces
+    def _label(self, parent, text, fg, size=10, font=None, bg=None, **o):
+        w = tk.Label(parent, text=text, bg=bg or parent['bg'], fg=fg, font=(font or self.font, size), anchor='w', justify='left',
+                     wraplength=round(790 * self.k))
+        w.pack(fill='x', **o)
+        return w
+
+    def _chips(self, parent, items, **o):
+        """Words to pick one of: [(words, on, what it does)]."""
+        from .downloads import MUTED, WHITE
+        r = tk.Frame(parent, bg=parent['bg'])
+        r.pack(anchor='w', **o)
+        for words, on, fn in items:
+            w = tk.Label(r, text=words, bg=parent['bg'], fg=WHITE if on else MUTED, cursor='hand2',
+                         font=(self.font, 10, 'underline' if on else 'normal'))
+            w.pack(side='left', padx=(0, 18))
+            w.bind('<Button-1>', lambda _e, fn=fn: fn())
+        return r
+
+    def _picker(self, parent, field, name, names, width):
+        b = self.L._button
+        b(parent, '‹', lambda: self.do(field, '-1')).pack(side='left')
+
+        def menu():
+            m = tk.Menu(self.page.f, tearoff=0, bg='#1C1C21', fg='#D4D4D8', activebackground='#E30613', activeforeground='#F4F4F5',
+                        bd=0, font=(self.font, 10))
+            for i, n in enumerate(names):
+                m.add_command(label=n, command=lambda i=i: self.do(field, 'p%d' % i))
+            m.tk_popup(w.winfo_rootx(), w.winfo_rooty() + w.winfo_height())
+        w = b(parent, name + '  ▾', menu, size=11)
+        w.configure(width=width, anchor='w')
+        w.pack(side='left', padx=4)
+        b(parent, '›', lambda: self.do(field, '1')).pack(side='left', padx=(0, 12))
+
+    def _entry(self, parent, field, words, width):
+        from .downloads import ACC, BG, LINE2, WHITE
+        e = tk.Entry(parent, bg=BG, fg=WHITE, insertbackground=WHITE, relief='flat', font=(self.font, 11), width=width,
+                     highlightthickness=1, highlightbackground=LINE2, highlightcolor=ACC)
+        e.insert(0, words)
+        e.bind('<KeyRelease>', lambda _e: text(self, field, e.get()))
+        e.pack(anchor='w', ipady=4)
+        return e
+
+    def _panel(self):
+        from .downloads import PANEL
+        p = tk.Frame(self.page.area.inner, bg=PANEL)
+        p.pack(fill='x', padx=(0, 6), pady=(0, 8))
+        i = tk.Frame(p, bg=PANEL)
+        i.pack(fill='x', padx=16, pady=14)
+        return i
+
+    def _buttons(self, parent, items, **o):
+        r = tk.Frame(parent, bg=parent['bg'])
+        r.pack(anchor='w', **o)
+        for words, fn, main in items:
+            self.L._button(r, words, fn, primary=main, size=10).pack(side='left', padx=(0, 8))
+
+    # ---- the head, the list, the forms
+    def _head(self, s, cars, stages, pick):
+        from .downloads import FG2, GOOD, WAIT
+        a, h = self.app, self.page.head
+        one, two = tk.Frame(h, bg=h['bg']), tk.Frame(h, bg=h['bg'])
+        one.pack(fill='x')
+        two.pack(fill='x', pady=(8, 0))
+        self._picker(one, 'setcar', car_name(a, s['car']), [car_name(a, c) for c in cars], 26)
+        self._picker(one, 'setstage', dict(stages).get(s['stage'], _('Any stage')), [n for _k, n in stages], 30)
+        for words, mode, main in ((_('SHARE MY SETUP'), 'share', True), (_('OPEN A CODE'), 'code', False), (_('MY FILES'), 'files', False)):
+            self.L._button(two, words, lambda mode=mode: self.do('setmode', mode), primary=main, size=10).pack(side='right', padx=(8, 0))
+        self._chips(two, [(_('BEST'), s['sort'] == 'top', lambda: self.do('setsort', 'top')),
+                          (_('NEWEST'), s['sort'] == 'new', lambda: self.do('setsort', 'new'))], side='left')
+        self._label(h, _('DRIVE puts on: %s') % pick['title'] if pick else
+                    _('On your car: your own setup. Pick one below, then LOAD ON MY CAR.'), GOOD if pick else FG2, pady=(8, 0))
+        if s['msg']:
+            self._label(h, s['msg'], WAIT, pady=(4, 0))
+
+    def _list(self, s):
+        from .downloads import FG2, MUTED, PANEL, PANEL2, WHITE
+        lst, inner = s['list'], self.page.area.inner
+        if not lst:
+            self._label(inner, (_('Couldn\'t load the setups.') if s['msg'] and not s.get('busy') else _('Loading…')) if lst is None
+                        else _('No setups for this car and stage yet. Share yours: SHARE MY SETUP.'), MUTED, 11, pady=20)
+            return
+        for x in lst:
+            on = x['code'] == s['pick']
+            bg = PANEL2 if on else PANEL
+            p = tk.Frame(inner, bg=bg, cursor='' if on else 'hand2')
+            p.pack(fill='x', padx=(0, 6), pady=(0, 6))
+            i = tk.Frame(p, bg=bg)
+            i.pack(fill='x', padx=16, pady=10)
+            where = stage_label(self.app, x['track']) if x.get('track') else _(x['surface']) if x.get('surface') else _('Any stage')
+            votes, dls = x.get('votes', 0) or 0, x.get('downloads', 0) or 0
+            self._label(i, x['title'], WHITE, 13, self.cond)
+            self._label(i, '  ·  '.join(((x.get('author') or {}).get('name') or '?', where, n_('%d vote', '%d votes', votes) % votes,
+                                         n_('%d download', '%d downloads', dls) % dls)), FG2, 9)
+            if on:
+                self._opened(i, s, x)
+            else:
+                for w in (p, i, *i.winfo_children()):
+                    w.bind('<Button-1>', lambda _e, c=x['code']: self.do('setpick', c))
+
+    def _opened(self, p, s, x):
+        from .downloads import MUTED, SOFT
+        c = x['code']
+        d = s['detail'].get(c)
+        if x.get('notes'):
+            self._label(p, x['notes'], SOFT, pady=(8, 0))
+        n = len(((d or {}).get('data') or {}).get('by') or {}) if d else 0
+        self._label(p, _('%d settings') % n if d else _('Couldn\'t load its settings.') if d is False else _('Loading its settings…'),
+                    MUTED, 9, pady=(6, 0))
+        got = setups.picked(x['car'], x.get('track') or s['stage'])
+        used = got and got.get('code') == c
+        self._buttons(p, [
+            (_('ON MY CAR  (TAKE OFF)'), lambda: self.do('setunuse', c), True) if used else
+            (_('LOAD ON MY CAR'), lambda: self.do('setuse', c), True),
+            (_('SAVE FILE'), lambda: self.do('setfile', c), False), (_('COPY LINK'), lambda: self.do('setcopy', c), False),
+            (_('DELETE'), lambda: self._delete(x), False) if x.get('mine') else
+            (_('VOTED') if x.get('voted') else _('VOTE'), lambda: self.do('setvote', c), False)], pady=(10, 0))
+        self._label(p, _("LOAD ON MY CAR: DRIVE puts it on your car (already at the Service Park or on the start line: at "
+                         "once). DRIVE's own screen offers it too, under SETUP."), MUTED, 9, pady=(8, 0))
+
+    def _delete(self, x):
+        from tkinter import messagebox
+        if messagebox.askyesno('ACR Daily', '%s: %s' % (_('DELETE'), x['title'])):
+            self.do('setdel', x['code'])
+
+    def _back(self):
+        return (_('BACK'), lambda: self.do('setmode', 'list'), False)
+
+    def _share(self, s):
+        from .downloads import GOOD, MUTED, PANEL, SOFT, WHITE
+        a, f, p = self.app, s['form'], self._panel()
+        if f.get('setup') is None:
+            last = setups.recent()[:8]
+            self._label(p, _('Pick a stage you finished: its setup at the finish line is shared.') if last else
+                        _('Finish a stage with ACR DAILY first: its setup is kept at the line.'), SOFT, pady=(0, 8))
+            for i, x in enumerate(last):
+                r = tk.Frame(p, bg=PANEL, cursor='hand2')
+                r.pack(fill='x', pady=(0, 6))
+                self._label(r, '%s  ·  %s' % (car_name(a, x['car']), stage_label(a, x.get('stage'))), WHITE, 12, self.cond)
+                self._label(r, _('Your setup at the finish, %s') % time.strftime('%d %b %H:%M', time.localtime(x['at'])), MUTED, 9)
+                for w in (r, *r.winfo_children()):
+                    w.bind('<Button-1>', lambda _e, i=i: self.do('setlast', str(i)))
+            self._buttons(p, [self._back()], pady=(8, 0))
+            return
+        pub = f.get('public', True)
+        self._label(p, _('%d settings, %s') % (len(f['setup'].get('by') or {}), car_name(a, f.get('car') or s['car'])), GOOD, 11)
+        self._label(p, _('For: %s') % stage_label(a, f.get('stage')), SOFT, pady=(4, 0))
+        if f.get('stage0'):
+            self._chips(p, [(_('THIS STAGE'), f.get('stage') is not None, lambda: self.do('setwhere', 'stage')),
+                            (_('ANY STAGE'), f.get('stage') is None, lambda: self.do('setwhere', 'any'))], pady=(6, 0))
+        self._label(p, _('NAME'), MUTED, 9, pady=(12, 3))
+        self._entry(p, 'settitle', f.get('title') or '', 50)
+        self._label(p, _('NOTES'), MUTED, 9, pady=(10, 3))
+        self._entry(p, 'setnotes', f.get('notes') or '', 80)
+        self._chips(p, [(_('PUBLIC'), pub, lambda: self.do('setpub', '1')),
+                        (_('PRIVATE: BY CODE ONLY'), not pub, lambda: self.do('setpub', '0'))], pady=(12, 0))
+        self._buttons(p, [(_('SHARE'), lambda: self.do('setsend'), True), (_('SAVE FILE ONLY'), lambda: self.do('setsave'), False),
+                          self._back()], pady=(14, 0))
+
+    def _code(self, s):
+        from .downloads import SOFT
+        p = self._panel()
+        self._label(p, _('A setup\'s code is the end of its link: acrdaily.com/setups/<code>.'), SOFT, pady=(0, 8))
+        e = self._entry(p, 'setcode', s.get('code') or '', 24)
+        e.bind('<Return>', lambda _e: self.do('setopen'))
+        self._buttons(p, [(_('OPEN'), lambda: self.do('setopen'), True), self._back()], pady=(12, 0))
+
+    def _files(self, s):
+        from .downloads import MUTED, PANEL, SOFT, WHITE
+        if s['files'] is None:
+            s['files'] = setups.files()
+        p = self._panel()
+        self._label(p, _('Setup files in your folder (a friend\'s: put the .acrsetup file there). Click one to USE it.'), SOFT)
+        self._buttons(p, [(_('OPEN FOLDER'), lambda: self.do('setfolder'), False), self._back()], pady=(10, 0))
+        if not s['files']:
+            self._label(self.page.area.inner, _('No setup files yet.'), MUTED, 11, pady=16)
+        for i, (path, x) in enumerate(s['files']):
+            r = tk.Frame(self.page.area.inner, bg=PANEL, cursor='hand2')
+            r.pack(fill='x', padx=(0, 6), pady=(0, 6))
+            self._label(r, x['title'], WHITE, 12, self.cond, padx=16, pady=(8, 0))
+            self._label(r, '%s  ·  %s' % (car_name(self.app, x['car']), os.path.basename(path)), MUTED, 9, padx=16, pady=(0, 8))
+            for w in (r, *r.winfo_children()):
+                w.bind('<Button-1>', lambda _e, i=i: self.do('setfileuse', str(i)))

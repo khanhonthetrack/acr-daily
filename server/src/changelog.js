@@ -81,6 +81,7 @@ export const CHANGELOG = [
       BETTER(N_("COMMUNITY is no longer in the game: tracks, cars and liveries are in DOWNLOADS, in the ACR Daily app.")),
       BETTER(N_("A community track you don't have yet: DRIVE still offers to install it, and DOWNLOADS shows how it goes.")),
       FIX(N_("Community tracks missing from the game's menu after an update with the game open: the stage list is made once it closes.")),
+      NEW(N_("Car setups are in DOWNLOADS › SETUPS: find one for your car and stage, load it, or share your own.")),
       NOTE(N_("DRIVE's set-up screen still offers the drivers' best setups for your car and stage.")),
     ],
   },
