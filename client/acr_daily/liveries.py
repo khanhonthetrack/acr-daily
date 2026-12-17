@@ -26,7 +26,7 @@ import urllib.error
 import urllib.request
 import zipfile
 
-from . import USER_AGENT, settings
+from . import USER_AGENT, dlfolder, settings
 from .i18n import _, n_
 from .names import same_car
 
@@ -157,7 +157,7 @@ def status(lv):
 # ---------------------------------------------------------------------- download
 
 def cache_path(lv):
-    return os.path.join(settings.DIR, 'liveries', '%s.zip' % int(lv['id']))
+    return dlfolder.path('liveries', '%s.zip' % int(lv['id']))
 
 
 def download(lv, progress=None, cancel=None, timeout=60):
@@ -167,7 +167,10 @@ def download(lv, progress=None, cancel=None, timeout=60):
     if not url or not lv.get('direct'):
         raise LiveryError('page')
     path = cache_path(lv)
-    os.makedirs(os.path.dirname(path), exist_ok=True)
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+    except OSError as e:                             # (the downloads' drive isn't there)
+        raise LiveryError('download', dlfolder.ready() or str(e))
     tmp = path + '.part'
     done = 0
     try:

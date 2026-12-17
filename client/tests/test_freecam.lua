@@ -12,6 +12,7 @@ local me = {IsValid = function() return true end, DisableInput = function() inpu
 local real = print
 print = function() end
 local M = dofile(arg[1])
+M._native(false)                                         -- (not this PC's own keyboard)
 local floor = 1000
 local h = {from = {0, 0, 5000}, look = {Pitch = 0, Yaw = 0}, home = {0, 0, 0}, frame = 0, jump = "0",
            floor = function() return floor end}
@@ -93,6 +94,53 @@ do
     end
     assert(turned > 800, "turns on and on: " .. turned)
     assert(px > 400 and px < 1500, "the pointer stays on the screen: " .. px)
+end
+-- a key let go that the game never heard of (the keyboard on a page's button then): Windows says so, it drifts to a stop
+do
+    h.jump, h.car = "4", {0, 0, 500000, 0}
+    run(1 / 60)
+    local held = {[0x45] = 1}
+    local N = function(op, vk) assert(op == "key") return held[vk] or 0 end
+    M._native(N)
+    keys.E = true
+    local z0 = run(1 / 60)[3]
+    local z1 = run(1)[3]
+    assert(z1 > z0 + 1000, "E held: up " .. z1 - z0)
+    held[0x45] = nil                                     -- (keys.E stays: the game still thinks it is down)
+    local z2 = run(3)[3]
+    near(run(2)[3], z2, 1, "let go: no longer going up")
+    held[0x45] = 1
+    assert(run(1)[3] > z2 + 1000, "pressed again: up again")
+    M._native(function() return nil end)                 -- (an older DLL: the game's word)
+    z2 = run(1 / 60)[3]
+    assert(run(1)[3] > z2 + 1000, "an older DLL: as before")
+    keys.E = nil
+    M._native(false)
+end
+-- a name over its car on the screen, from the side, from above, from below, whichever way it looks
+do
+    local function seen(cam, x, y, z)                    -- (hud.lua's project, without roll: right, up, as a share of depth)
+        local P, Y = math.rad(cam.P), math.rad(cam.Yw)
+        local sp, cp, sy, cy = math.sin(P), math.cos(P), math.sin(Y), math.cos(Y)
+        x, y, z = x - cam.X, y - cam.Y, z - cam.Z
+        local d = x * cp * cy + y * cp * sy + z * sp
+        return (-x * sy + y * cy) / d, (-x * sp * cy - y * sp * sy + z * cp) / d
+    end
+    local ox, oy, oz = M.over({P = 0, Yw = 30}, {5, 6, 7})
+    near(ox, 5, 0.01, "level: x") near(oy, 6, 0.01, "level: y") near(oz, 177, 0.01, "level: 170 over its root")
+    for _, P in ipairs({-89, -60, -30, 0, 25}) do
+        for Yw = 0, 315, 45 do
+            for _, off in ipairs({-12, 0, 12}) do        -- (the car in the middle of the picture, left / right of it, low / high)
+                local cam = {X = 0, Y = 0, Z = 0, P = P, Yw = Yw}
+                local a, b = math.rad(P + off), math.rad(Yw + off)
+                local car = {2000 * math.cos(a) * math.cos(b), 2000 * math.cos(a) * math.sin(b), 2000 * math.sin(a) - 70}
+                local cx, cy = seen(cam, car[1], car[2], car[3] + 70)
+                local nx, ny = seen(cam, M.over(cam, car))
+                near(nx, cx, 0.001, "over its middle at " .. P .. " / " .. Yw)
+                assert(ny - cy > 0.04, "above it at " .. P .. " / " .. Yw .. ": " .. ny - cy)
+            end
+        end
+    end
 end
 M.stop(pc, me)
 assert(input == true, "the car's keys back")

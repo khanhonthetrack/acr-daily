@@ -54,7 +54,7 @@ import urllib.error
 import urllib.request
 import zipfile
 
-from . import USER_AGENT, settings
+from . import USER_AGENT, dlfolder, settings
 from .i18n import _
 from .saveslot import STEAM_APP
 
@@ -404,7 +404,7 @@ def _beside(where, name):
 
 
 def cache_path(man):
-    return os.path.join(settings.DIR, 'community', '%s-%s.zip' % (man['id'], man['version']))
+    return dlfolder.path('community', '%s-%s.zip' % (man['id'], man['version']))
 
 
 def _parts(man):
@@ -434,7 +434,10 @@ def download(man, progress=None, cancel=None, timeout=60):
         found = find_page_download(man)
         if found:
             return found
-    os.makedirs(os.path.dirname(path), exist_ok=True)
+    try:
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+    except OSError as e:                            # (the downloads' drive isn't there)
+        raise CommunityError('download', dlfolder.ready() or str(e))
     tmp = path + '.part'
     h, done = hashlib.sha256(), 0
     parts = _parts(man)
@@ -823,8 +826,8 @@ def apply_delta(base_path, delta_path, out_path):
 
 
 def build_dir():
-    """Where a package is built (the app's folder, community/build): emptied before and after."""
-    return os.path.join(settings.DIR, 'community', 'build')
+    """Where a package is built (the downloads' folder, community/build): emptied before and after."""
+    return dlfolder.path('community', 'build')
 
 
 _OWN = re.compile(r'^(global|pakchunk\d+(optional)?-windows)\.(utoc|ucas|pak)$', re.I)
@@ -1310,7 +1313,7 @@ def uninstall(game, item_id):
 # own name (manifest registry: {name, group, variants: {'<item>[+<item>]': '<path in the zip, no extension>'}, sha256:
 # {'<path>.<ext>': sha}, tools: Sando's tool's download}), with retoc (Sando's, as the stage list's: stagelist.tools).
 
-def registry_dir(reg):
+def registry_dir(reg):           # (small, and needed whatever drive is there: never moved, dlfolder._kept)
     return os.path.join(settings.DIR, 'community', 'registry-%s' % reg['group'])
 
 
@@ -1576,8 +1579,8 @@ def older(a, b):
 
 
 def unpacked_dir(man):
-    """Where its download is unpacked for its manager: the app's folder, community/<id>-<version>."""
-    return os.path.join(settings.DIR, 'community', '%s-%s' % (man['id'], man['version']))
+    """Where its download is unpacked for its manager: the downloads' folder, community/<id>-<version>."""
+    return dlfolder.path('community', '%s-%s' % (man['id'], man['version']))
 
 
 def manager_exe(man):
@@ -1592,10 +1595,10 @@ def space_needed(man, game):
     """What its download needs that isn't free: [(the folder, bytes short)]: the zip and its unpacked files in the
     app's folder (the zip goes once unpacked), and the stage again in the game's (its manager puts it there)."""
     size = int(man['zip']['size'])
-    want = [(settings.DIR, 2 * size + (256 << 20)), (game, max(size, int(man.get('gameSize') or 0)) + (256 << 20))]
+    want = [(dlfolder.root(), 2 * size + (256 << 20)), (game, max(size, int(man.get('gameSize') or 0)) + (256 << 20))]
     try:
         if os.path.isfile(cache_path(man)):
-            want[0] = (settings.DIR, want[0][1] - size)       # (downloaded already)
+            want[0] = (dlfolder.root(), want[0][1] - size)       # (downloaded already)
     except OSError:
         pass
     short = []
