@@ -105,7 +105,7 @@ class Career(unittest.TestCase):
                 ig_career.click(ig, 'sub', 'hq')                     # (its pages: not while it is off)
                 self.assertEqual(ig.mem('career')['sub'], 'menu')
                 ig_career.click(ig, 'sub', 'licences')
-                self.assertIn('career.sub:menu', str(ig_career.page(ig)))
+                self.assertIn('practice.sub:menu', str(ig_career.page(ig)), 'back to PRACTICE (17 Dec 2026)')
         ig = Ig()
         ig.app.licences.data = {'licences': [dict(DATA['licences'][0], earned=True)]}
         self.assertEqual(ig.app.licences.current(), {'id': 'rookie', 'name': 'Rookie', 'gold': False})

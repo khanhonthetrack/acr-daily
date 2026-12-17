@@ -53,7 +53,7 @@ import ssl
 import struct
 import time
 import unicodedata
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 GUID = '258EAFA5-E914-47DA-95CA-C5AB0DC85B11'
 MAX_MSG = 16 * 1024
@@ -62,6 +62,8 @@ MAX_RATE = 25            # messages a second (a second's bucket, for player conn
 MAX_CREW_RATE = 260      # a COPILOT crew's own messages ('x': its voice when the apps can't reach each other directly):
                          # a CASUAL driver passes on up to 3 co-drivers' voices besides their own (4 x 50 a second)
 CREW_ROOM = re.compile(r'^cp:[0-9]{1,12}$')   # a crew's room on the relay (copilot.py: cp:<lobby>, cp:<1000000+lobby>)
+ROOM_TAGS_PUBLIC = ('school:roam',)          # rooms anyone may ask who is in (GET /who?room=): SAPPORO TEINE RALLY
+                                              # SCHOOL's free drive (the app's school.py)
 MAX_WANT = 128           # WATCH's drivers asked for by Steam id ('want')
 MAX_CREW_B = 4000        # ... and their size (characters of their payload)
 MAX_SAMPLES = 30
@@ -893,6 +895,23 @@ class Relay:
                 body = b'draining\n' if self.draining else b'ready\n'
                 writer.write(b'HTTP/1.1 %s\r\nContent-Type: text/plain\r\nContent-Length: %d\r\nConnection: close\r\n\r\n'
                              % (status, len(body)) + body)
+                await writer.drain()
+                writer.close()
+                return
+            if clean_path == '/who':
+                # who is in one room now (the app's PRACTICE > SCHOOL: "n driving freely"), by its tag: names and cars
+                # of the drivers on this node only; ?room= one of the tags in ROOM_TAGS_PUBLIC alone (not a crew's,
+                # nor an event's: those stay the relay's)
+                q = parse_qs(path.split('?', 1)[1] if '?' in path else '')
+                want = clean((q.get('room') or [''])[0], 40).lower()
+                if want not in ROOM_TAGS_PUBLIC:
+                    status, body = b'404 Not Found', b'{"drivers":[]}'
+                else:
+                    who = [{'name': c.name, 'car': c.car} for c in list(self.conns)
+                           if c.hello and not c.is_peer and c.raw_track and (c.raw_room_tag or '').lower() == want]
+                    status, body = b'200 OK', json.dumps({'room': want, 'drivers': who[:64]}).encode()
+                writer.write(b'HTTP/1.1 %s\r\nContent-Type: application/json\r\nContent-Length: %d\r\n'
+                             b'Access-Control-Allow-Origin: *\r\nConnection: close\r\n\r\n' % (status, len(body)) + body)
                 await writer.drain()
                 writer.close()
                 return

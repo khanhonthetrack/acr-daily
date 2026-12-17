@@ -1325,6 +1325,8 @@ def overlay(ig):
     w = getattr(a, 'watch', None)
     if w is None or not w.on:
         return None
+    if w.kind == 'school':                       # (WATCH SCHOOL: its own, no stage, clock or board: school_overlay)
+        return school_overlay(ig, w)
     if w.kind == 'event':                        # (an event's stage: WATCH's list, its drivers on this stage)
         from . import ig_watchlist
         ig_watchlist.refresh(ig)
@@ -1477,6 +1479,44 @@ def overlay(ig):
     if wipe is not None:
         return stack(dict(whole, al='f', va='f'), dict(wipe, al='f', va='f'))
     return whole
+
+def school_overlay(ig, w, now=None):
+    """WATCH SCHOOL over the stage (ig_practice.watch_school): the school's free drive, no timing. Top right: LIVE (or
+    STANDBY with nobody there) and SCHOOL · FREE DRIVE, the camera's name; top left: who is driving there (8 at most);
+    bottom left: the driver followed (not on FREE CAM: the names are over every car there, freecam.lua); the spectator
+    menu when open."""
+    ds = w.drivers()
+    fol = w.followed()
+    anyone = bool(ds)
+    live = box(row(size(box(None, bg=WHITE, r=5), w=10, h=10, va='c'), sp(8),
+                   txt(_('LIVE'), 18, 'bold', WHITE, sp=120, va='c')), bg=RED, p=[12, 5, 14, 5]) if anyone else \
+        box(txt(_('STANDBY'), 18, 'bold', WHITE, sp=120, va='c'), bg=NAVY3, p=[12, 5, 14, 5])
+    name = box(txt(_('SCHOOL · FREE DRIVE'), 15, 'bold', WHITE, sp=100, va='c'), bg=NAVY, a=NA, p=[12, 6, 14, 6])
+    cam = box(txt(watch_mod.CAM_NAMES.get(w.cam_name(), w.cam_name().upper()), 14, 'bold', WHITE, sp=120), bg=NAVY,
+              a=NA, p=[12, 4, 12, 4], al='r')
+    right = col(row(sp(fill=1), live, name), row(sp(fill=1), cam, pad=[0, 6, 0, 0]), al='r') \
+        if w.graphics != 'off' else None
+    lines = []
+    if w.graphics == 'full':
+        for d in ds[:8]:
+            on = fol is not None and d.id == fol.id
+            lines.append(box(txt(_fit(d.name or _('Driver'), 22), 15, 'bold' if on else 'semi', WHITE if on else SOFT),
+                             bg=RED if on else NAVY, a=1.0 if on else NA, p=[12, 4, 12, 4], pad=[0, 2, 0, 0]))
+    left = col(box(txt(_('IN THE SCHOOL NOW'), 13, 'bold', SOFT, sp=120), bg=NAVY3, p=[12, 4, 12, 4]), *lines) \
+        if lines else None
+    bottom = None
+    if fol is not None and not w.free() and w.graphics != 'off':
+        bottom = box(row(txt(_fit(fol.name or _('Driver'), 26), 24, 'bold', WHITE, va='c'),
+                         txt('  ' + (getattr(fol, 'car', '') or ''), 16, 'semi', SOFT, va='c')),
+                     bg=NAVY, a=NA, p=[18, 8, 18, 8])
+    elif not anyone and w.graphics != 'off':
+        bottom = box(txt(_('Nobody is driving freely in the school right now. FREE CAM still flies: F.'), 18,
+                         'semi', WHITE), bg=NAVY, a=NA, p=[18, 10, 18, 10])
+    menu = _menu(w, fol) if w.menu is not None else None
+    return col(row(left, sp(fill=1), right, va='t'), sp(fill=1),
+               row(menu, sp(fill=1)) if menu else None,
+               row(bottom, sp(fill=1), va='b') if bottom else None, pad=[30, 30, 30, 40])
+
 
 def start(ig, kind, slot, prefer=None, tv=False):
     """WATCH on a daily / a time trial: its stage set up in the game, the game on to the Service Park; at the start line

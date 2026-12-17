@@ -1,0 +1,474 @@
+"""SAPPORO TEINE RALLY SCHOOL in ACR DAILY (school.py, ig_practice.py; the user, 17 Dec 2026): its install record read,
+the other sets' stage lists set aside for its script and put back, its stage list given a name of its own, its script's
+JSON lines, lessons read from the game's log, its relay rooms (free drive together, a lesson alone), PRACTICE's pages,
+WATCH SCHOOL, the DOWNLOADS row and the relay's /who."""
+import asyncio
+import io
+import json
+import os
+import sys
+import tempfile
+import threading
+import time
+import unittest
+import urllib.request
+from types import SimpleNamespace as NS
+from unittest import mock
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), 'live'))
+from acr_daily import (downloads, eventroom, ig_home, ig_practice, ig_watch, ingamekit, livelink, school,  # noqa: E402
+                       settings, stagelist, watch)
+from test_livelink import frame, free_port, wait  # noqa: E402
+import relay  # noqa: E402
+
+
+def game_with(tmp, files=(), record=None, stock=('global', 'pakchunk0-Windows')):
+    """A game folder: the stock containers (their sizes make the fingerprint), ~mods with `files`, the script's record."""
+    paks = os.path.join(tmp, 'acr', 'Content', 'Paks')
+    mods = os.path.join(paks, '~mods')
+    os.makedirs(mods)
+    for i, n in enumerate(stock):
+        with open(os.path.join(paks, n + '.utoc'), 'wb') as f:
+            f.write(b'x' * (10 + i))
+    for n in files:
+        with open(os.path.join(mods, n), 'wb') as f:
+            f.write(b'mod')
+    if record is not None:
+        with open(os.path.join(mods, school.RECORD), 'w', encoding='utf-8') as f:
+            json.dump(record, f)
+    return tmp
+
+
+def record_for(game, version=school.PACKAGE['version'], files=None, **o):
+    files = files if files is not None else ['acr\\Content\\Paks\\~mods\\zz_acrxs_s_acrxsuzuschool_P.utoc']
+    return dict({'version': version, 'game_fingerprint': school.fingerprint(game), 'registry': school.PLAIN,
+                 'files': [{'path': p, 'sha256': 'x', 'size': 3} for p in files]}, **o)
+
+
+class State(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+
+    def test_not_in_the_game(self):
+        g = game_with(self.tmp)
+        self.assertEqual(school.state(g), 'none')
+        self.assertEqual(school.state(None), 'none')
+
+    def test_ready_update_and_broken(self):
+        g = game_with(self.tmp, files=['zz_acrxs_s_acrxsuzuschool_P.utoc'])
+        rec = record_for(g)
+        with open(os.path.join(school._mods(g), school.RECORD), 'w') as f:
+            json.dump(rec, f)
+        self.assertEqual(school.state(g), 'ready')
+        with open(os.path.join(school._mods(g), school.RECORD), 'w') as f:
+            json.dump(dict(rec, version='0.8.0'), f)
+        self.assertEqual(school.state(g), 'update', 'an older school than the package the app has')
+        with open(os.path.join(school._paks(g), 'global.utoc'), 'ab') as f:
+            f.write(b'game update')
+        self.assertEqual(school.state(g), 'broken', 'the game updated since: its fingerprint changed')
+
+    def test_a_file_gone_is_broken_but_one_set_aside_is_not(self):
+        g = game_with(self.tmp)
+        with open(os.path.join(school._mods(g), school.RECORD), 'w') as f:
+            json.dump(record_for(g), f)
+        self.assertEqual(school.state(g), 'broken')
+        open(os.path.join(school._mods(g), 'zz_acrxs_s_acrxsuzuschool_P.utoc' + school.ASIDE), 'wb').close()
+        self.assertEqual(school.state(g), 'ready', '(an install cut short: put back as the app starts)')
+
+    def test_its_track_as_the_telemetry_names_it(self):
+        self.assertTrue(school.is_track('Hokkaido Japan Rally School (Free'))       # (cut at 32 letters)
+        self.assertTrue(school.is_track('SAPPORO TEINE RALLY SCHOOL'))
+        self.assertFalse(school.is_track('Wales Hafren South'))
+        self.assertFalse(school.is_track(None))
+
+
+class Aside(unittest.TestCase):
+    """The script finds another set's table and merges it (correct only for that moment): every other set's index is
+    out of its sight while it runs, London's whole (its name is the script's own), and all of it back after."""
+
+    def test_set_aside_and_put_back(self):
+        g = game_with(tempfile.mkdtemp(), files=[n + '.' + x for n in ('zz_acrxs_registry_P', 'zz_acrxs_lousa_registry_P',
+                                                                         stagelist.NAME) for x in school.EXTS])
+        mods = school._mods(g)
+        carriers = [(os.path.join(mods, 'zz_acrxs_registry_P'), ['DT_Levels']),
+                    (os.path.join(mods, 'zz_acrxs_lousa_registry_P'), ['DT_Levels']),
+                    (os.path.join(school._paks(g), 'pakchunk99-SandoRegistry_2_P'), ['DT_Levels'])]   # (Paks root: not seen)
+        with mock.patch.object(stagelist, 'carriers', return_value=carriers):
+            gone = school.set_aside(g)
+        left = sorted(os.listdir(mods))
+        self.assertNotIn('zz_acrxs_registry_P.pak', left, "London's whole: the script's own name")
+        self.assertNotIn('zz_acrxs_registry_P.ucas', left)
+        self.assertIn('zz_acrxs_lousa_registry_P.pak', left, 'the others: their index only')
+        self.assertNotIn('zz_acrxs_lousa_registry_P.utoc', left)
+        self.assertNotIn(stagelist.NAME + '.utoc', left, "ACR DAILY's one list too")
+        self.assertEqual(len(gone), 5)
+        self.assertEqual(school.put_back(g), 5)
+        self.assertEqual(sorted(os.listdir(mods)), sorted(n + '.' + x for n in ('zz_acrxs_registry_P', 'zz_acrxs_lousa_registry_P',
+                                                                                stagelist.NAME) for x in school.EXTS))
+
+    def test_the_schools_own_list_from_its_last_install_is_left_to_its_script(self):
+        g = game_with(tempfile.mkdtemp(), files=[school.PLAIN + '.' + x for x in school.EXTS])
+        rec = record_for(g, files=['acr\\Content\\Paks\\~mods\\%s.%s' % (school.PLAIN, x) for x in school.EXTS])
+        with open(os.path.join(school._mods(g), school.RECORD), 'w') as f:
+            json.dump(rec, f)
+        with mock.patch.object(stagelist, 'carriers', return_value=[(os.path.join(school._mods(g), school.PLAIN), ['DT_Levels'])]):
+            self.assertEqual(school.set_aside(g), [])
+
+
+class OwnRegistry(unittest.TestCase):
+    def test_made_again_under_its_own_name_and_the_record_told(self):
+        g = game_with(tempfile.mkdtemp(), files=[school.PLAIN + '.' + x for x in school.EXTS] + ['zz_acrxs_s_acrxsuzuschool_P.utoc'])
+        files = ['acr\\Content\\Paks\\~mods\\%s.%s' % (school.PLAIN, x) for x in school.EXTS] + \
+                ['acr\\Content\\Paks\\~mods\\zz_acrxs_s_acrxsuzuschool_P.utoc']
+        with open(os.path.join(school._mods(g), school.RECORD), 'w') as f:
+            json.dump(record_for(g, files=files), f)
+        seen = {}
+
+        def repack(game, parts, old, new, tools=None, run=None):
+            seen.update(old=old, new=new, tools=tools)
+            for p in parts.values():
+                with open(p, 'wb') as f:
+                    f.write(b'renamed')
+            return True
+        from acr_daily import community
+        with mock.patch.object(community, 'repack_container', side_effect=repack), \
+                mock.patch.object(stagelist, 'tools', return_value={'retoc': 'mine\\retoc.exe', 'uatool': 'x'}):
+            school.own_registry(g, 'retoc.exe')
+        self.assertEqual(seen['tools']['retoc'], 'mine\\retoc.exe', "the app's own retoc first: its Oodle is there")
+        for x in school.EXTS:                                # (again, with no tools of the app's: the package's)
+            os.replace(os.path.join(school._mods(g), '%s.%s' % (school.REGISTRY, x)),
+                       os.path.join(school._mods(g), '%s.%s' % (school.PLAIN, x)))
+        with open(os.path.join(school._mods(g), school.RECORD), 'w') as f:
+            json.dump(record_for(g, files=files), f)
+        with mock.patch.object(community, 'repack_container', side_effect=repack), \
+                mock.patch.object(stagelist, 'tools', return_value=None):
+            school.own_registry(g, 'retoc.exe')
+        self.assertEqual((seen['old'], seen['new'], seen['tools']), (school.PLAIN, school.REGISTRY, {'retoc': 'retoc.exe'}))
+        names = os.listdir(school._mods(g))
+        self.assertFalse(any(n.startswith(school.PLAIN + '.') for n in names), 'no zz_acrxs_registry_P left: London\'s name')
+        self.assertTrue(all('%s.%s' % (school.REGISTRY, x) in names for x in school.EXTS))
+        rec = school.record(g)
+        self.assertEqual(rec['registry'], school.REGISTRY)
+        paths = [f['path'] for f in rec['files']]
+        self.assertIn('acr\\Content\\Paks\\~mods\\%s.utoc' % school.REGISTRY, paths, 'its uninstall / verify find them')
+        mine = next(f for f in rec['files'] if f['path'].endswith(school.REGISTRY + '.pak'))
+        self.assertEqual((mine['size'], len(mine['sha256'])), (7, 64))
+        self.assertEqual(school.state(g), 'ready')
+
+
+class Script(unittest.TestCase):
+    def run_lines(self, lines, code=0):
+        out = '\n'.join(json.dumps(x) if isinstance(x, dict) else x for x in lines).encode() + b'\n'
+        p = NS(stdout=io.BytesIO(out), wait=lambda: code)
+        seen = []
+        popen = mock.Mock(return_value=p)
+        return school.run_script('C:\\pkg', 'install', 'D:\\Game', 'D:\\work', seen.append, popen), seen, popen
+
+    def test_steps_and_its_result(self):
+        got, seen, popen = self.run_lines([{'event': 'step', 'id': 'check'}, 'a line that is not JSON',
+                                           {'event': 'step', 'id': 'stage'}, {'event': 'result', 'ok': True, 'files': 9}])
+        self.assertEqual(got['files'], 9)
+        self.assertEqual([x['id'] for x in seen], ['check', 'stage'])
+        cmd = popen.call_args[0][0]
+        self.assertEqual(cmd[cmd.index('-File') + 1], os.path.join('C:\\pkg', 'school-install.ps1'))
+        self.assertEqual((cmd[cmd.index('-Action') + 1], cmd[cmd.index('-Game') + 1]), ('install', 'D:\\Game'))
+        self.assertIn('-Json', cmd)
+        self.assertIn('-NonInteractive', cmd)
+        self.assertEqual(cmd[cmd.index('-Work') + 1], 'D:\\work')
+
+    def test_its_failure_code(self):
+        with self.assertRaises(school.SchoolError) as e:
+            self.run_lines([{'event': 'result', 'ok': False, 'code': 'game_build', 'text': 'another build'}], 1)
+        self.assertEqual(e.exception.kind, 'game_build')
+        self.assertIn('another version', school.why(e.exception))
+
+    def test_no_result_at_all(self):
+        with self.assertRaises(school.SchoolError) as e:
+            self.run_lines(['Exception: something broke'], 1)
+        self.assertIn('something broke', str(e.exception))
+
+
+class Lessons(unittest.TestCase):
+    def test_in_a_lesson_and_out(self):
+        ls = school.Lessons()
+        ls.feed('[UZUQS] SCHOOL T1 slalom (12 cones laid)\n')
+        self.assertEqual(ls.lesson, 'T1')
+        ls.feed('[UZUQS] SCHOOL T1 ended (finished)\n')
+        self.assertIsNone(ls.lesson)
+        ls.feed('[UZUQS] SCHOOL T3 running\n[UZUQS] LEAVING the stage\n')
+        self.assertIsNone(ls.lesson)
+
+    def test_read_on_from_the_log(self):
+        path = os.path.join(tempfile.mkdtemp(), 'UE4SS.log')
+        with open(path, 'w') as f:
+            f.write('old line\n')
+        ls = school.Lessons(path)
+        self.assertIsNone(ls.look(now=10))
+        with open(path, 'a') as f:
+            f.write('[UZUQS] SCHOOL T2 figure8 (8 cones laid)\n[UZUQS] SCHOOL T2 half')
+        self.assertIsNone(ls.look(now=10.5), 'looked at once a second at most')
+        self.assertEqual(ls.look(now=12), 'T2')
+        self.assertEqual(ls.at, os.path.getsize(path) - len('[UZUQS] SCHOOL T2 half'), 'a half line waits')
+
+
+def app_on(track, steam='76561198000000001', lesson=None):
+    a = NS(last_frame=NS(track=track), s={'steamId': steam, 'school': {}})
+    a._school_lessons = NS(look=lambda: lesson)
+    return a
+
+
+class Rooms(unittest.TestCase):
+    def test_free_drive_together_a_lesson_alone(self):
+        self.assertEqual(school.room(app_on('Hokkaido Japan Rally School')), school.ROAM)
+        self.assertEqual(school.room(app_on('Hokkaido Japan Rally School', lesson='T1')), 'school:76561198000000001')
+        self.assertTrue(school.roaming(app_on('Hokkaido Japan Rally School')))
+        a = app_on('Hokkaido Japan Rally School')
+        a.s['school']['cars'] = False
+        self.assertFalse(school.roaming(a), "the others' cars switched off")
+        self.assertFalse(school.roaming(app_on('Wales Hafren South')))
+
+    def test_eventroom_says_the_schools(self):
+        a = app_on('Hokkaido Japan Rally School')
+        a.set_up_here = lambda: False                 # (the school's mod set it up, not ACR DAILY: 'free' before)
+        self.assertEqual(eventroom.of(a), school.ROAM)
+        self.assertEqual(eventroom.tag('school', 'roam'), school.ROAM, 'a tag the relay keeps as it is')
+
+    def test_no_start_line_said_in_a_school_room(self):
+        link = livelink.LiveLink.__new__(livelink.LiveLink)
+        sent = []
+        link.__dict__.update(_at_track=None, _at=None, _track=None, _run=None, _last_clock=0, _joined=None, state='live',
+                             room=school.ROAM, spectating=False, car='Peugeot 208 Rally4', _wait_id=None, _pre=None,
+                             _was_on_stage=False, _batch=[], root=None, _stand_sent=0.0)
+        link._put = sent.append
+        link._tee = lambda m: None
+        link.feed(frame(0, -480.0, 12.0, track='Hokkaido Japan Rally School', car='Peugeot 208 Rally4'))
+        joined = next(m for m in sent if m.get('t') == 'track')
+        self.assertIsNone(joined['at'])
+        self.assertEqual(joined['room'], school.ROAM)
+
+    def test_who_url(self):
+        self.assertEqual(school.who_url('wss://relay.example:10000/live'), 'https://relay.example:10000/who?room=school:roam')
+        self.assertEqual(school.who_url('ws://127.0.0.1:8765/live'), 'http://127.0.0.1:8765/who?room=school:roam')
+
+
+class Ig:
+    def __init__(self, state='none', busy=None, up=True, on_stage=False):
+        self.m, self.said, self.notes, self.clicked, self.dl, self.started = {}, None, [], [], [], 0
+        self.sc = NS(state=lambda: state, busy=busy, frac=0.4, error=None, who=[{'name': 'Ann', 'car': 'Polo'}],
+                     ready=lambda: state in ('ready', 'update'), refresh_who=lambda: None)
+        self.app = NS(s={'school': {}}, licences=None, school=self.sc, watch=watch.Watch(NS(s={})), save_settings=lambda: None)
+        self._up, self._stage = up, on_stage
+
+    def mem(self, k):
+        return self.m.setdefault(k, {})
+
+    def say(self, title, lines):
+        self.said = (title, lines)
+
+    def ask(self, *a, **k):
+        self.said = a
+
+    def note(self, w):
+        self.notes.append(w)
+
+    def click(self, id_):
+        self.clicked.append(id_)
+
+    def downloads(self, tab):
+        self.dl.append(tab)
+
+    def game_up(self):
+        return self._up
+
+    def _on_a_stage(self):
+        return self._stage
+
+    def school_start(self):
+        self.started += 1
+
+
+class Practice(unittest.TestCase):
+    def setUp(self):
+        p = mock.patch.object(settings, 'DIR', tempfile.mkdtemp())
+        p.start()
+        self.addCleanup(p.stop)
+        p2 = mock.patch.object(ig_practice, 'picture', return_value=None)
+        p2.start()
+        self.addCleanup(p2.stop)
+
+    def test_two_tiles(self):
+        ig = Ig()
+        node = ig_practice.page(ig)
+        self.assertEqual(ingamekit.check(node), [])
+        words = str(node)
+        self.assertIn('practice.sub:licences', words)
+        self.assertIn('practice.sub:school', words)
+        ig_practice.click(ig, 'sub', 'licences')
+        self.assertEqual((ig.clicked, ig.mem('career')['sub']), (['tab:career'], 'licences'), "LICENCES: CAREER's page as before")
+        ig_practice.click(ig, 'sub', 'school')
+        self.assertEqual(ig.mem('practice')['sub'], 'school')
+
+    def test_the_school_page_in_each_state(self):
+        for state, busy, button in (('none', None, 'practice.get'), ('broken', None, 'practice.get'),
+                                    ('ready', None, 'practice.start'), ('update', None, 'practice.tv'),
+                                    ('none', 'Making the stage on your PC…', None)):
+            ig = Ig(state, busy)
+            ig.mem('practice')['sub'] = 'school'
+            with mock.patch.object(school, 'available', return_value=True):
+                node = ig_practice.page(ig)
+            self.assertEqual(ingamekit.check(node), [], state)
+            if button:
+                self.assertIn(button, str(node), state)
+            else:
+                self.assertIn('Making the stage', str(node))
+            self.assertIn('Ann', str(node), 'who is driving freely there now')
+
+    def test_start_and_watch(self):
+        ig = Ig('ready')
+        ig_practice.click(ig, 'start', None)
+        self.assertEqual(ig.started, 1)
+        ig_practice.click(ig, 'tv', None)
+        self.assertEqual(ig.started, 2)
+        w = ig.app.watch
+        self.assertTrue(w.on)
+        self.assertEqual((w.kind, watch.CAMS[w.cam], w.room()), ('school', 'free', school.ROAM))
+        ig = Ig('ready', on_stage=True)
+        ig_practice.click(ig, 'start', None)
+        self.assertEqual(ig.started, 0, 'on a stage: back to the main menu first')
+        ig = Ig('none')
+        ig_practice.click(ig, 'start', None)
+        self.assertEqual(ig.started, 0)
+        ig_practice.click(ig, 'get', None)
+        self.assertEqual(ig.dl, ['tracks'], "the app's DOWNLOADS: downloading only in the app")
+
+    def test_others_cars_switch(self):
+        ig = Ig('ready')
+        ig_practice.click(ig, 'cars', None)
+        self.assertFalse(ig.app.s['school']['cars'])
+
+    def test_home_career_is_coming_soon(self):
+        self.assertEqual(ig_home.SMALL, ('career', 'practice', 'comp', 'watch'))
+        ig = Ig()
+        ig.app._home_spec = lambda k: {}
+        self.assertEqual(ig_home.spec(ig, 'career')['badge'][0], 'COMING SOON')
+        ig_home.click(ig, 'go', 'career')
+        self.assertEqual((ig.clicked, ig.said[0]), ([], 'CAREER'))
+        ig_home.click(ig, 'go', 'practice')
+        self.assertEqual(ig.clicked, ['tab:practice'])
+
+
+class WatchSchool(unittest.TestCase):
+    def test_everyone_there_any_car(self):
+        d = NS(id=7, name='Ann', car='VW Polo', sid='1', standing=False, pre=False, run=5,
+               pose=lambda now: (0.0, 0.0, 0.0, 0.0, 0.0, 0.0), clock_now=lambda now: 1000, born=0.0)
+        live = NS(others=lambda: [d], set_want=lambda s: None)
+        w = watch.Watch(NS(s={}, ghostcars=NS(live=live)))
+        w.start('school', None)
+        w.cam = watch.CAMS.index('free')
+        self.assertEqual([x.name for x in w.drivers()], ['Ann'])
+        self.assertEqual(w.held(), {})
+        ig = NS(app=NS(watch=w, s={}))
+        node = ig_watch.overlay(ig)
+        self.assertEqual(ingamekit.check(node), [])
+        self.assertIn('SCHOOL', str(node))
+
+
+class DownloadsRow(unittest.TestCase):
+    def test_its_row(self):
+        sc = NS(busy=None, frac=None, error=None, state=lambda: 'none', can_stop=lambda: False,
+                install=mock.Mock(), uninstall=mock.Mock(), stop=mock.Mock())
+        a = NS(school=sc, root=NS(after=lambda *x: None))
+        d = downloads.Downloads(a)
+        key = ('school', 'uzu')
+        with mock.patch.object(school, 'available', return_value=True):
+            self.assertEqual(d.status(key)['button'], 'INSTALL')
+            d.press(key)
+        sc.install.assert_called_once()
+        sc.busy, sc.frac = 'Making the stage on your PC…', 0.35
+        self.assertEqual((d.status(key)['state'], d.status(key)['frac']), ('busy', 0.35))
+        sc.busy, sc.state = None, (lambda: 'ready')
+        self.assertEqual((d.status(key)['state'], d.status(key)['remove']), ('ready', True))
+        self.assertEqual(d.name(key), school.NAME)
+        with mock.patch.object(school, 'available', return_value=False):
+            sc.state = lambda: 'none'
+            self.assertEqual(d.status(key)['state'], 'no', 'not public yet: nothing to press')
+
+
+class Who(unittest.TestCase):
+    """The relay's GET /who?room=school:roam: the names and cars of those driving freely in the school (and only that
+    room: a crew's or an event's are the relay's own)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.port = free_port()
+        cls.loop = asyncio.new_event_loop()
+        started = threading.Event()
+
+        def run():
+            asyncio.set_event_loop(cls.loop)
+
+            async def go():
+                cls.server = await asyncio.start_server(relay.Relay(None).handle, '127.0.0.1', cls.port)
+                started.set()
+            cls.loop.run_until_complete(go())
+            cls.loop.run_forever()
+        threading.Thread(target=run, daemon=True).start()
+        started.wait(5)
+        cls.url = 'ws://127.0.0.1:%d/live' % cls.port
+
+    @classmethod
+    def tearDownClass(cls):
+        async def stop():
+            cls.server.close()
+            await cls.server.wait_closed()
+            for t in [t for t in asyncio.all_tasks() if t is not asyncio.current_task()]:
+                t.cancel()
+        asyncio.run_coroutine_threadsafe(stop(), cls.loop).result(5)
+        cls.loop.call_soon_threadsafe(cls.loop.stop)
+
+    def get(self, room):
+        try:
+            r = urllib.request.urlopen('http://127.0.0.1:%d/who?room=%s' % (self.port, room), timeout=5)
+            return r.status, json.loads(r.read().decode())
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read().decode())
+
+    def test_who_is_in_the_school(self):
+        a = livelink.LiveLink(self.url, 'Alice')
+        b = livelink.LiveLink(self.url, 'Bob')
+        try:
+            self.assertTrue(wait(lambda: a.state == b.state == 'live'))
+            a.room, b.room = school.ROAM, 'free'
+            for _ in range(5):
+                a.feed(frame(0, -480.0, 0.0, track='Hokkaido Japan Rally School', car='Peugeot 208 Rally4'))
+                b.feed(frame(0, 0.0, 0.0, track='Hokkaido Japan Rally School'))
+                time.sleep(0.05)
+            self.assertTrue(wait(lambda: [x['name'] for x in self.get(school.ROAM)[1]['drivers']] == ['Alice']))
+            self.assertEqual(self.get(school.ROAM)[1]['drivers'][0]['car'], 'Peugeot 208 Rally4')
+            self.assertEqual(self.get('free')[0], 404, 'only the rooms anyone may ask about')
+            self.assertEqual(self.get('cp:12')[0], 404)
+        finally:
+            a.close()
+            b.close()
+
+    def test_the_school_drivers_meet_wherever_they_came_in(self):
+        a = livelink.LiveLink(self.url, 'Ann')
+        b = livelink.LiveLink(self.url, 'Ben')
+        try:
+            self.assertTrue(wait(lambda: a.state == b.state == 'live'))
+            a.room = b.room = school.ROAM
+            def met():                                  # (the entrance and the snow plaza: 2.2 km apart)
+                a.feed(frame(0, 0.0, 0.0, track='Hokkaido Japan Rally School'))
+                b.feed(frame(0, 2200.0, 0.0, track='Hokkaido Japan Rally School'))
+                return [x.name for x in a.others()] == ['Ben'] and [x.name for x in b.others()] == ['Ann']
+            self.assertTrue(wait(met, timeout=10.0))
+        finally:
+            a.close()
+            b.close()
+
+
+if __name__ == '__main__':
+    unittest.main()

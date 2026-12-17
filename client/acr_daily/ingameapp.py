@@ -52,17 +52,20 @@ QUIZ_W, QUIZ_TOP = 860, 150             # the post-race interview over the stage
 # (the user, 22 Nov 2026: EVENTS (the dailies and the time trials, two sub-tabs: ig_events.py), RANKED, ONLINE RALLIES
 # (championships, 1V1s, cups), WATCH (everyone on a stage now); no COMMUNITY
 # since 17 Dec 2026: the app's DOWNLOADS only, downloads.py)
+# (17 Dec 2026, the user: CAREER "coming soon", a new PRACTICE with two tiles, LICENCES and the SCHOOL: PRACTICE in
+# CAREER's place; LICENCES is still ig_career.py's page, under PRACTICE)
 TABS = (('home', _('HOME')), ('events', _('EVENTS'))) + (
     (('live', _('MULTIPLAYER')),) if liverally.ON else ()) + (
-    ('comp', _('ONLINE RALLIES')), ('career', _('CAREER')), ('watch', _('WATCH')),
+    ('comp', _('ONLINE RALLIES')), ('practice', _('PRACTICE')), ('watch', _('WATCH')),
     ('inbox', _('INBOX')), ('profile', _('PROFILE')), ('settings', _('SETTINGS')))
 # each tab's page (ig_<name>.py); 'daily' and 'tt' are EVENTS' sub-tabs, each its own page still
 PAGES = {'home': 'ig_home', 'events': 'ig_events', 'daily': 'ig_daily', 'tt': 'ig_tt', 'copilot': 'ig_copilot', 'casual': 'ig_casual',
          'live': 'ig_ranked', 'comp': 'ig_comp', 'watch': 'ig_watchlist', 'interviews': 'ig_interviews',
          'watchtabs': 'ig_watchtabs', 'inbox': 'ig_inbox',
          'profile': 'ig_profile', 'settings': 'ig_settings', 'replay': 'ig_replay',
-         'prep': 'ig_prep', 'career': 'ig_career'}                 # (DRIVE's set-up screen: no tab of its own)
+         'prep': 'ig_prep', 'career': 'ig_career', 'practice': 'ig_practice'}   # (prep: DRIVE's set-up screen, no tab)
 EVENT_SUBS = ('daily', 'tt', 'copilot')
+PRACTICE_SUBS = ('career',)             # (LICENCES, ig_career.py: PRACTICE lit in the header)
 # WATCH's sub-tabs (the user, 4 Dec 2026: "Inside Watch you can have three tabs. One is LIVE. Next is REPLAY (instead of
 # having 2 separate pages). The third one can be interviews"): ig_watchtabs.py; 'watch' itself is LIVE's page
 WATCH_SUBS = ('watch', 'replay', 'interviews')
@@ -275,6 +278,11 @@ class InGameApp:
         if getattr(app, 'career', None) is None:     # CAREER: seasons, money, garage (career.py, ig_careerpages.py)
             from .career import Career
             app.career = Career(app)
+        try:                                         # PRACTICE > SCHOOL (school.py, ig_practice.py)
+            from . import school
+            school.of(app)
+        except Exception:
+            pass
 
     # ---- what a page has to hand
     def mem(self, tab):
@@ -426,6 +434,17 @@ class InGameApp:
             self.text(id_, words)
         elif what == 'drive':
             self.drives.answer(rest)
+        elif what == 'school':                     # (the school's card pressed, or not: school_start)
+            words = rest.split(' ', 2)
+            if len(words) > 1 and words[1] == 'error':
+                w = getattr(self.app, 'watch', None)
+                if w is not None and w.on and getattr(w, 'kind', None) == 'school':
+                    w.stop()                       # (WATCH SCHOOL: never got there)
+                self.shown = False
+                self.say(_('SCHOOL'), [_("The school's card was not found in the game's menu: is the school installed "
+                                         "and the game in its main menu?"),
+                                       _('You can also start it yourself: PROFILE, SAPPORO TEINE RALLY SCHOOL.')])
+                self.ask_open = True
         elif what == 'service':                    # (a team budget's service park: drive.lua service_tick)
             f = getattr(self.app, 'league_service', None)
             if f:
@@ -644,6 +663,13 @@ class InGameApp:
         from . import ingamedrive
         ingamedrive.note_setup(setup, watching)
 
+    def school_start(self):
+        """PRACTICE > SCHOOL's START (school.py): the pages put away and the school's own card on the game's PROFILE
+        page pressed by the mod (appui.lua cmd "school"), as the player would: its entry picker (the car, the tyres)
+        comes up, its START takes the game to the school. The mod answers "school <n> ok" / "school <n> error <why>"."""
+        from . import school
+        self.cmd = {'n': self.cmd['n'] + 1, 'do': 'school', 'id': school.TILE_ID}
+
     def switch_tab(self, d):
         """The tab before (d -1) / after (+1) the one on screen: the game's tab keys and buttons (ingamenav.py)."""
         if self.dialog:                      # (a question up: answered first, not dropped by a tab key: a review)
@@ -659,6 +685,8 @@ class InGameApp:
         """The header's tab lit for the page on screen (EVENTS for its sub-tabs)."""
         if self.tab in EVENT_SUBS:
             return 'events'
+        if self.tab in PRACTICE_SUBS:
+            return 'practice'
         return 'watch' if self.tab in WATCH_SUBS else self.tab
 
     def _sub_of(self, tab):

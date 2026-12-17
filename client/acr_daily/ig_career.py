@@ -240,7 +240,8 @@ def page(ig):
         from . import ig_careerpages
         return ig_careerpages.page(ig, sub, SUBS)
     lc = _lc(ig)
-    strip = row(link(tab_id(TAB, 'sub', 'menu'), '‹  ' + _('CAREER')), sp(fill=1), pad=[0, 0, 0, 12])
+    # (back to PRACTICE, the licences' tab since 17 Dec 2026: CAREER is "coming soon", ig_practice.py)
+    strip = row(link(tab_id('practice', 'sub', 'menu'), '‹  ' + _('PRACTICE')), sp(fill=1), pad=[0, 0, 0, 12])
     head = col(kicker(_('Career')), sp(h=6), strip, pad=[0, 0, 0, 14])
     if lc is not None and lc.data and lc.data.get('licences'):
         head = None                              # (the banner says it: _hero below)

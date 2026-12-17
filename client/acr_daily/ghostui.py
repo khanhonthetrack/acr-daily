@@ -351,12 +351,23 @@ class GhostOverlay:
         w = getattr(getattr(self, 'app', None), 'watch', None)
         return bool(w is not None and w.on)
 
+    def _roaming(self):
+        """Driving freely in SAPPORO TEINE RALLY SCHOOL with its "others' cars" on (school.py): everyone there shown,
+        whatever the ghost cars' own switch (the user, 17 Dec 2026: "in free roam mode you could drive and hangout with
+        everyone, see the ghosts")."""
+        try:
+            from . import school
+            return school.roaming(self.app)
+        except Exception:
+            return False
+
     def _ingame_cfg(self):
-        """Real cars in the game: the setting, or WATCH (the camera follows one of them)."""
-        return bool(self.cfg.get('ingame')) or self._watching()
+        """Real cars in the game: the setting, or WATCH (the camera follows one of them), or the school's free drive."""
+        return bool(self.cfg.get('ingame')) or self._watching() or self._roaming()
 
     def _frame(self):
-        if not self.cfg.get('on') and not self._watching():      # (WATCH: the others' cars, whatever the setting)
+        # (WATCH and the school's free drive: the others' cars, whatever the setting)
+        if not self.cfg.get('on') and not self._watching() and not self._roaming():
             self.status = _('Off')
             self._show(False)
             return self._share()

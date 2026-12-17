@@ -14,7 +14,8 @@ BIG = ('events', 'live')
 # after it, WATCH in the header; 5 Dec 2026: WATCH in REPLAY's place, replays are WATCH's REPLAY sub-tab)
 # (11 Dec 2026, the user: "below now, Career, online rallies, watch and community": CODRIVER's daily is a card on
 # DAILIES, its casual lobbies MULTIPLAYER's CODRIVER tab; 17 Dec 2026, the user: COMMUNITY "in the outside app only")
-SMALL = ('career', 'comp', 'watch')
+# (17 Dec 2026, the user: CAREER "just write coming soon", and a new tile PRACTICE: LICENCES and the SCHOOL, ig_practice.py)
+SMALL = ('career', 'practice', 'comp', 'watch')
 
 
 def opened(ig):
@@ -66,7 +67,11 @@ def spec(ig, key):
                                      (_('%d credits') % credits) if credits is not None else '') if x)
         return {'title': _('PROFILE'), 'photo': 'portugal', 'badge': None,
                 'lines': [(_('Your page, flag, team and achievements'), 'sub')] + ([(who, 'info')] if who else [])}
-    if key == 'career':                          # CAREER (ig_career.py): LICENCES, ROAD TO PRO coming soon
+    if key == 'career':                          # CAREER: coming soon (its licences are PRACTICE's now)
+        # (its art: the ladder, the licences' five steps to the cup: the user's pick, 13 Dec 2026, tools/career_art)
+        return {'title': _('CAREER'), 'photo': 'career-ladder', 'badge': (_('COMING SOON'), '3F3F46'),
+                'lines': [(_('Coming soon'), 'sub')]}
+    if key == 'practice':                        # PRACTICE (ig_practice.py): LICENCES and the SCHOOL
         lc = getattr(a, 'licences', None)
         held = None
         try:
@@ -74,9 +79,8 @@ def spec(ig, key):
         except Exception:
             held = None
         info = [(_('Your licence: %s') % str(held.get('name') or '').upper(), 'info')] if isinstance(held, dict) else []
-        # (its art: the ladder, the licences' five steps to the cup: the user's pick, 13 Dec 2026, tools/career_art)
-        return {'title': _('CAREER'), 'photo': 'career-ladder', 'badge': None,
-                'lines': [(_('Licences (beta) · Road to Pro coming soon'), 'sub')] + info}
+        return {'title': _('PRACTICE'), 'photo': 'career-licence', 'badge': None,
+                'lines': [(_('Licences · Sapporo Teine Rally School'), 'sub')] + info}
     if key == 'copilot':                         # CODRIVER (ig_copilot.py: EVENTS' third sub-tab; a driver and his co-driver)
         # (no stage named: CODRIVER's is a "?" until driven)
         return {'title': _('CODRIVER'), 'photo': 'codriver', 'badge': None,
@@ -145,5 +149,8 @@ def short_lines(key, lines):
 
 def click(ig, action, arg):
     if action != 'go' or not arg:
+        return
+    if arg == 'career':                          # (coming soon: nothing behind it yet)
+        ig.say(_('CAREER'), [_('Coming soon.'), _('Licences and the school are in PRACTICE.')])
         return
     ig.click('tab:' + arg)

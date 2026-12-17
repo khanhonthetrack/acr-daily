@@ -1558,6 +1558,29 @@ function M.tick(t)
             local ok, e = pcall(drive.put_setup, cmd.n, cmd.setup)
             if not ok then print("[ACRDailyApp] setup: " .. tostring(e) .. "\n") end
         end
+        -- "school": PRACTICE > SCHOOL (the app's school.py): the pages away and the school's own card (uzu's
+        -- SapporoTeineRallySchool mod, its MenuButtonId "UZUSchool", on the game's PROFILE page) pressed as a click: its
+        -- hook on HandleButtonClicked opens its entry picker, whose START takes the game to the school. Answer:
+        -- "school <n> ok" / "school <n> error <why>" (no card: not installed, or not in the main menu)
+        if not first and cmd["do"] == "school" then
+            local want = type(cmd.id) == "string" and cmd.id or "UZUSchool"
+            local ok, e = pcall(function()
+                local hit = nil
+                for _, b in ipairs(FindAllOf("WB_MainMenuListButton_C") or {}) do
+                    local okn, n = pcall(function() return b:GetFullName() end)
+                    if okn and b:IsValid() and n:find("/Engine/Transient", 1, true) and not n:find("Default__", 1, true) then
+                        local id = ""
+                        pcall(function() id = b.MenuButtonId:ToString() end)
+                        if id == want then hit = b end
+                    end
+                end
+                if not hit then error("no card") end
+                if shown then show(false) end
+                hit:HandleButtonClicked()
+            end)
+            tell("school", tostring(cmd.n) .. (ok and " ok" or (" error " .. tostring(e))))
+            if not ok then print("[ACRDailyApp] school: " .. tostring(e) .. "\n") end
+        end
         if not first and cmd["do"] == "drive" then
             if not drive then
                 tell("drive", tostring(cmd.n) .. " error no drive.lua")

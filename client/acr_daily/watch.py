@@ -167,6 +167,9 @@ class Watch:
         # free practice on the same stage, the user, 26 Nov 2026: eventroom.py)
         if not self.on:
             return None
+        if self.kind == 'school':                 # (WATCH SCHOOL: everyone driving freely there, school.py)
+            from . import school
+            return school.ROAM
         if self.kind in ('daily', 'tt'):
             return eventroom.for_challenge(self.kind, self.ch())
         return eventroom.for_event(ev) if ev else None
@@ -229,6 +232,8 @@ class Watch:
         cars shown are the event's alone, "not anything else"). A car standing, at the start or after the finish, is
         the room's; a run just begun is given GRACE_S for the website's list to name it."""
         now = time.monotonic() if now is None else now
+        if self.kind == 'school':                 # (the school's free drive: its room is everyone's, no list to ask)
+            return True
         if self.kind == 'daily':
             return self._daily_ok(d, now)
         key = self.held().get('session')
@@ -308,6 +313,8 @@ class Watch:
         """The watched daily's / time trial's own dict (its 'live' list: the website's, ig_daily.refresh_live)."""
         if self.kind == 'daily':
             return (self.app.dailies or {}).get(self.slot) or {}
+        if self.kind == 'school':                 # (no challenge, board or car rule: any car, any road)
+            return {}
         if self.kind == 'event':
             return getattr(self, 'event', None) or {}
         return (getattr(self.app, 'tt', None) or {}).get(self.slot) or {}

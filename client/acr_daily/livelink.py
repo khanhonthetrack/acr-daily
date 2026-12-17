@@ -687,6 +687,11 @@ class LiveLink:
             if self._at is None or math.dist(start, self._at) > 50:
                 self._at = start
         room = self.room
+        if str(room or '').startswith('school:'):
+            # (SAPPORO TEINE RALLY SCHOOL: no start line in its free drive, drivers come in at its entrance or its snow
+            # plaza, 2.2 km apart, and drive anywhere: none said, so the relay keeps everyone of its room together,
+            # school.py)
+            self._at = None
         # WATCH (a spectator, never driving): no start line said. The relay keeps a room per stage name AND start line
         # (two drivers whose starts are 1.5 km apart are on two stages): a watcher first on an empty stage, its car's
         # first place on the stage loaded straight (no Service Park, 29 Nov 2026) taken as the start, put the drivers

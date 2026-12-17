@@ -1,0 +1,239 @@
+"""PRACTICE in the game (the user, 17 Dec 2026: "For career tile just write coming soon. Create a new tile called
+practice. Make 2 tiles. One is licences. One is the school."): two tiles, LICENCES (ig_career.py's licences page, as
+before) and the SCHOOL, SAPPORO TEINE RALLY SCHOOL (uzu's, school.py): its own mode, not a stage of the dailies.
+
+The SCHOOL page: what it is, whether it is in the game (school.state), how far its install is (the app's DOWNLOADS >
+TRACKS does it: downloading only in the app, the user 16 Dec 2026), START (the school's own card on the game's PROFILE
+page pressed by the mod: its entry picker, the car and the tyres, then the school), WATCH (the others driving freely
+there, FREE CAM first: watch.py's kind 'school') and who is driving freely there now (the live relay)."""
+from . import school as school_mod
+from .i18n import _
+from .ingamekit import (ACC, ACC_TEXT, BG, FG2, GOOD, LINE2, MUTED, PAGE_W, SOFT, WHITE, bar, box, btn, chip, col, img,
+                        kicker, link, picture, primary, row, size, sp, stack, tab_id, txt)
+
+TAB = 'practice'
+MENU_H = 520
+HERO_H = 300
+BLACK = '000000'
+SIDE_W = 640                           # the SCHOOL page's right column: its state, START, WATCH, who is there
+
+
+def _mem(ig):
+    return ig.mem(TAB)
+
+
+def _school(ig):
+    try:
+        return school_mod.of(ig.app)
+    except Exception:
+        return None
+
+
+def opened(ig):
+    lc = getattr(ig.app, 'licences', None)
+    if lc is not None:
+        try:
+            lc.refresh(force=True)
+        except Exception:
+            pass
+    sc = _school(ig)
+    if sc is not None and _mem(ig).get('sub') == 'school':
+        sc.refresh_who()
+
+
+# ---------------------------------------------------------------------- the two tiles
+def _face(photo, kick, title, lines, chip_words, chip_bg, w):
+    pic = picture(photo, w, MENU_H)
+    back = img(pic, w, MENU_H) if pic else size(box(None, bg=BLACK), w=w, h=MENU_H)
+    words = col(row(chip(chip_words, fg=BG, bg=chip_bg), sp(fill=1)),
+                sp(h=1, fill=1),
+                txt(kick, 16, 'bold', ACC_TEXT, sp=240, sh=True),
+                txt(title, 60, 'bold', WHITE, sh=True),
+                *[txt(x, 18, 'semi', SOFT, wrap=True, sh=True, pad=[0, 4, 0, 0]) for x in lines if x],
+                pad=[30, 24, 30, 26], al='f', va='f')
+    return stack(back, words)
+
+
+def menu(ig):
+    w = int((PAGE_W - 24) / 2)
+    lc = getattr(ig.app, 'licences', None)
+    held = None
+    try:
+        held = lc.current() if lc is not None else None
+    except Exception:
+        held = None
+    if held:
+        state = _('YOUR LICENCE: %s') % str(held.get('name') or '').upper() + (' · ' + _('GOLD') if held.get('gold') else '')
+    else:
+        state = _('NO LICENCE YET: START WITH ROOKIE')
+    lic = _face('career-licence', _('PRACTICE'), _('LICENCES'),
+                [_('Five licences, Rookie to World: 75 short tests, one thing to learn each, a medal on every test of a '
+                   'licence to earn it.'), state], _('OPEN · BETA'), WHITE, w)
+    sc = _school(ig)
+    st = sc.state() if sc is not None else 'none'
+    school_state = {'ready': _('IN THE GAME'), 'update': _('UPDATE READY'), 'broken': _('INSTALL AGAIN')}.get(
+        st, _('NOT INSTALLED'))
+    sch = _face('school-uzu', _('PRACTICE'), _('SCHOOL'),
+                [_('SAPPORO TEINE RALLY SCHOOL by %s: lessons with cones and an instructor, and free driving with '
+                   'everyone in it.') % school_mod.AUTHOR, school_state],
+                _('NEW') if st in ('ready', 'update') else school_state, WHITE if st == 'ready' else 'FFD60A', w)
+    return row(btn(tab_id(TAB, 'sub', 'licences'), c=lic, bg=BG, hov=ACC, p=[3, 3, 3, 3], fill=1),
+               sp(24),
+               btn(tab_id(TAB, 'sub', 'school'), c=sch, bg=BG, hov=ACC, p=[3, 3, 3, 3], fill=1), va='t')
+
+
+# ---------------------------------------------------------------------- the SCHOOL
+def _hero(ig):
+    pic = picture('school-uzu', PAGE_W, HERO_H)
+    back = img(pic, PAGE_W, HERO_H) if pic else size(box(None, bg=BLACK), w=PAGE_W, h=HERO_H)
+    words = col(txt(_('PRACTICE') + '  ·  ' + _('SCHOOL'), 16, 'bold', ACC_TEXT, sp=240, sh=True),
+                sp(h=1, fill=1),
+                txt(school_mod.NAME, 62, 'bold', WHITE, sh=True),
+                txt(_('By %s · Hokkaido, Japan · its own mode: nothing here counts for the dailies') % school_mod.AUTHOR,
+                    18, 'semi', SOFT, sh=True, pad=[0, 4, 0, 0]),
+                pad=[34, 24, 34, 22], al='f', va='f')
+    return size(stack(back, words), w=PAGE_W, h=HERO_H, pad=[0, 0, 0, 18])
+
+
+def _about():
+    lines = [
+        (_('LESSONS'), _("Short lessons on the school's own ground: cones, gates and an instructor's run to beat. Your "
+                         "best runs and medals are kept by the school.")),
+        (_('FREE DRIVE'), _('Drive anywhere in the school, with no clock. Everyone driving freely there sees each '
+                            "other's cars live, as ghost cars: a hangout. In a lesson you are on your own.")),
+        (_('WATCH'), _('Watch the others drive freely there, from their car or with FREE CAM: fly around with the '
+                       'mouse and W A S D, names over every car.')),
+        (_('HOW IT GETS IN'), _("The stage is put together on your PC from your own game files (about a minute), with "
+                                "the school's own mod. Nothing of the game is downloaded.")),
+    ]
+    out = []
+    for i, (head, words) in enumerate(lines):
+        out.append(col(kicker(head, fg=ACC_TEXT), txt(words, 18, 'medium', FG2, wrap=True, pad=[0, 4, 0, 0]),
+                       pad=[0, 0 if i == 0 else 18, 0, 0]))
+    out.append(txt(_('Stage and school: %s. Built with the ACR Extra Stages kit (MIT / Apache-2.0) and retoc (MIT). '
+                     'A fan-made mod: not made or endorsed by the game\'s makers.') % school_mod.AUTHOR,
+                   14, 'medium', MUTED, wrap=True, pad=[0, 22, 0, 0]))
+    return col(*out)
+
+
+def _status(ig, sc):
+    """The right column: in the game or not, the install's progress, START / WATCH, who is driving freely now."""
+    a = ig.app
+    st = sc.state() if sc is not None else 'none'
+    parts = []
+    if sc is not None and sc.busy:
+        parts += [kicker(_('Installing'), fg=GOOD), txt(sc.busy, 20, 'semi', WHITE, wrap=True, pad=[0, 6, 0, 10]),
+                  bar(sc.frac or 0.0, SIDE_W - 48, 10)]
+    elif st in ('ready', 'update'):
+        parts += [kicker(_('In the game'), fg=GOOD),
+                  txt(_("Start it here: the school's own screen asks for the car and the tyres, then you are there."),
+                      17, 'medium', FG2, wrap=True, pad=[0, 6, 0, 14]),
+                  row(primary(tab_id(TAB, 'start'), _('START  ›')), sp(14),
+                      btn(tab_id(TAB, 'tv'), _('WATCH  ›'), bg=BLACK, hov=ACC, fg=WHITE, hfg=WHITE, sz=20, f='bold',
+                          sp=60, p=[28, 10, 28, 10], ol=LINE2), va='c')]
+        if st == 'update':
+            parts.append(row(txt(_('A newer school is ready.'), 16, 'semi', 'FFD60A'), sp(12),
+                             link(tab_id(TAB, 'get'), _('UPDATE IN THE APP  ›')), va='c', pad=[0, 14, 0, 0]))
+    else:
+        why = {'broken': _('The game was updated, or files of the school are gone: install it again.')}.get(
+            st, _('Not in your game yet.'))
+        have = school_mod.available()
+        parts += [kicker(_('Not installed') if st == 'none' else _('Install again'), fg='FFD60A'),
+                  txt(why, 18, 'semi', WHITE, wrap=True, pad=[0, 6, 0, 6]),
+                  txt(_('About a minute, with the game closed. 6 GB free needed on the game\'s drive while it is made.')
+                      if have else _('The school is not public yet: its package will come with a later ACR DAILY.'),
+                      16, 'medium', MUTED, wrap=True, pad=[0, 0, 0, 14]),
+                  primary(tab_id(TAB, 'get'), _('GET IT IN THE APP  ›')) if have else None]
+    if sc is not None and sc.error and not sc.busy:
+        parts.append(txt(sc.error, 16, 'semi', 'FF6B6B', wrap=True, pad=[0, 12, 0, 0]))
+    # who is driving freely in the school now (the relay's /who; not known: an older relay)
+    who = sc.who if sc is not None else None
+    if who is not None:
+        names = ', '.join(x['name'] for x in who[:8] if x.get('name')) + (' …' if len(who) > 8 else '')
+        parts.append(col(kicker(_('Free drive now'), fg=ACC_TEXT),
+                         txt((_('%d driving freely: %s') % (len(who), names)) if who else _('Nobody right now.'),
+                             17, 'semi', WHITE if who else MUTED, wrap=True, pad=[0, 4, 0, 0]),
+                         pad=[0, 22, 0, 0]))
+    on = school_mod.opts(a.s)['cars']
+    parts.append(row(txt(_("Others' cars in free drive"), 17, 'semi', SOFT, fill=1, va='c'),
+                     btn(tab_id(TAB, 'cars'), _('ON') if on else _('OFF'), bg=WHITE if on else BLACK, hov=ACC,
+                         fg=BG if on else MUTED, hfg=WHITE, sz=16, f='bold', sp=80, p=[16, 6, 16, 6], ol=None if on else LINE2),
+                     va='c', pad=[0, 22, 0, 0]))
+    return size(box(col(*[x for x in parts if x is not None]), bg=BLACK, ol=LINE2, p=[24, 20, 24, 22]), w=SIDE_W)
+
+
+def school_page(ig):
+    sc = _school(ig)
+    if sc is not None:
+        sc.refresh_who()
+    strip = row(link(tab_id(TAB, 'sub', 'menu'), '‹  ' + _('PRACTICE')), sp(fill=1), pad=[0, 0, 0, 12])
+    return col(strip, _hero(ig), row(size(_about(), fill=1), sp(30), _status(ig, sc), va='t'))
+
+
+def page(ig):
+    sub = _mem(ig).get('sub', 'menu')
+    if sub == 'school':
+        return school_page(ig)
+    return col(kicker(_('Practice')), sp(h=10), menu(ig))
+
+
+# ---------------------------------------------------------------------- the buttons
+def _can_start(ig):
+    """The game running with the mod, in its menus (the school's card is on its main menu): else said why not."""
+    if not ig.game_up():
+        ig.say(_('SCHOOL'), [_('Start the game first and wait for its main menu.')])
+        return False
+    if ig._on_a_stage():
+        ig.say(_('SCHOOL'), [_("Go back to the game's main menu first: the school starts from there.")])
+        return False
+    return True
+
+
+def watch_school(ig):
+    """WATCH SCHOOL (the user, 17 Dec 2026: "a tv mode where people could watch people in school free roam and also use
+    the freecam"): WATCH in the school's free-drive room, FREE CAM first, the game taken there by the school's card."""
+    a = ig.app
+    w = getattr(a, 'watch', None)
+    if w is None:
+        return
+    from . import ig_rtv, ig_tv
+    ig_rtv.stop(a)
+    ig_tv.stop(a)
+    from .watch import CAMS
+    w.start('school', None)
+    w.cam = CAMS.index('free')
+    w.graphics = 'clean'
+    ig.school_start()
+    ig.note(_("The school's screen is up: pick any car, START, then you watch."))
+
+
+def click(ig, action, arg):
+    m = _mem(ig)
+    sc = _school(ig)
+    if action == 'sub':
+        if arg == 'licences':
+            ig.mem('career')['sub'] = 'licences'       # (ig_career.py's licences page, as from CAREER before)
+            ig.click('tab:career')
+            return
+        m['sub'] = 'school' if arg == 'school' else 'menu'
+        if m['sub'] == 'school' and sc is not None:
+            sc.refresh_who()
+    elif action == 'get':
+        ig.downloads('tracks')                        # (the app's DOWNLOADS > TRACKS: the school's row, downloads.py)
+    elif action == 'start' and sc is not None:
+        if not sc.ready():
+            ig.say(_('SCHOOL'), [_('The school is not in the game yet: GET IT IN THE APP.')])
+        elif _can_start(ig):
+            ig.school_start()
+            ig.note(_("The school's screen is up: pick the car and the tyres, then START."))
+    elif action == 'tv' and sc is not None:
+        if not sc.ready():
+            ig.say(_('SCHOOL'), [_('The school is not in the game yet: GET IT IN THE APP.')])
+        elif _can_start(ig):
+            watch_school(ig)
+    elif action == 'cars':
+        o = school_mod.opts(ig.app.s)
+        o['cars'] = not o['cars']
+        save = getattr(ig.app, 'save_settings', None)
+        if save:
+            save()

@@ -11,6 +11,8 @@ The tags (the relay lowercases them and keeps [a-z0-9:_-], 40 characters):
     tt:<challenge>      a time trial stage
     ev:<event id>       a league / cup / 1V1 / championship event's stage
     live:<event id>     a ranked session's (liverallyui.py, as before)    cp:<lobby>  a COPILOT crew's (copilot.py)
+    school:roam         SAPPORO TEINE RALLY SCHOOL's free drive: everyone there together (school.py)
+    school:<steam id>   a lesson in the school: on your own
     free                anything else: free practice, a single stage, a Rally Weekend set up by hand in the game
 
 An app from before this sent no tag at all: its drivers are in the stage's old shared room, apart from every tag above.
@@ -55,6 +57,12 @@ def _held(held, slot, kind, here):
 def of(app):
     """The room the app's driver is in now, as far as the app can tell (not a ranked session's or a crew's: liverallyui.
     _lr_room asks those first). `app`: drive_target, league_run, dailies, active, tt, tt_active, set_up_here()."""
+    try:                                 # (SAPPORO TEINE RALLY SCHOOL: free drive together, a lesson alone: school.py)
+        from . import school
+        if school.on_stage(app):
+            return school.room(app)
+    except Exception:
+        pass
     try:
         here = app.set_up_here()         # True: ACR DAILY took the game to the stage loaded; False: set up by hand; None: unknown
     except Exception:

@@ -60,6 +60,9 @@ class Downloads:
 
     def name(self, key):
         kind, ident = key
+        if kind == 'school':
+            from . import school
+            return school.NAME
         if kind == 'comm':
             from . import commentator
             return commentator.LANG_NAMES.get(ident, ident)
@@ -76,7 +79,8 @@ class Downloads:
     def status(self, key):
         """{state, words, frac, button, remove, stop}: state 'none' | 'update' | 'ready' | 'busy' | 'queued' | 'waiting' |
         'failed' | 'no' (nothing to press); button: the main button's words or None; remove, stop: can it be."""
-        s = {'comm': self._comm, 'item': self._item, 'livery': self._livery, 'lic': self._licence}[key[0]](key[1])
+        s = {'comm': self._comm, 'item': self._item, 'livery': self._livery, 'lic': self._licence,
+             'school': self._school}[key[0]](key[1])
         s = dict({'state': 'none', 'words': '', 'frac': None, 'button': None, 'remove': False, 'stop': False}, **s)
         if key in self.queue and s['state'] not in ('busy', 'waiting'):
             s.update(state='queued', words=_('Waiting for its turn'), button=None, remove=False, stop=True)
@@ -155,6 +159,27 @@ class Downloads:
         if st == 'installed':
             return {'state': 'ready', 'words': _('Installed'), 'remove': True}
         return {'state': 'none' if st in LV_BUTTON else 'no', 'words': _(SHORT.get(st, st)), 'button': LV_BUTTON.get(st)}
+
+    def _school(self, _ident):
+        """SAPPORO TEINE RALLY SCHOOL (school.py): its package checked, unpacked and its script run, all on this PC."""
+        from . import school
+        sc = school.of(self.app)
+        if sc.busy:
+            return {'state': 'busy', 'words': sc.busy, 'frac': sc.frac, 'stop': sc.can_stop()}
+        st = sc.state()
+        if sc.error and st != 'ready':
+            return {'state': 'failed', 'words': sc.error, 'button': _('TRY AGAIN'), 'remove': st != 'none'}
+        if st == 'ready':
+            return {'state': 'ready', 'words': _('Installed') + '  ·  ' + _('in the game: PRACTICE > SCHOOL'), 'remove': True}
+        if st == 'update':
+            return {'state': 'update', 'words': _('An update is ready.'), 'button': _('UPDATE'), 'remove': True}
+        if st == 'broken':
+            return {'words': _('The game was updated, or files of it are gone: install it again.'), 'button': _('INSTALL'),
+                    'remove': True}
+        if not school.available():
+            return {'state': 'no', 'words': _('Not public yet.')}
+        return {'words': _('About a minute, made on your PC from your own game (%d GB free needed meanwhile)') % school.FREE_GB,
+                'button': _('INSTALL')}
 
     def _licence(self, ident):
         lc, x = self.app.licences, self._lic(ident)
@@ -251,6 +276,12 @@ class Downloads:
             from . import commentator
             if messagebox.askyesno('ACR Daily', _('Uninstall %s?') % self.name(key)):
                 commentator.packs.uninstall(ident)
+        elif kind == 'school':
+            from . import school
+            if saveslot.game_running():
+                messagebox.showinfo('ACR Daily', _('Close the game first.'))
+            elif messagebox.askyesno('ACR Daily', _('Uninstall %s? Your progress in it stays.') % self.name(key)):
+                school.of(a).uninstall()
         elif a.licences.busy():
             messagebox.showinfo('ACR Daily', _('Wait until the stages being made are done.'))
         elif saveslot.game_running():
@@ -278,6 +309,9 @@ class Downloads:
             a.livery_cancel(self.livery(ident))
         elif kind == 'lic':
             a.licences.stop_all()
+        elif kind == 'school':
+            from . import school
+            school.of(a).stop()
         else:
             it = self.item(ident)
             if it.get('install') == 'export' and a._export_mine(it):
@@ -378,6 +412,9 @@ class Downloads:
             a.livery_install(self.livery(ident))
         elif kind == 'lic':
             a.licences.build_all(ident, drive=False)
+        elif kind == 'school':
+            from . import school
+            school.of(a).install()
         else:
             it = self.item(ident)
             man = (a._community_man or {}).get(it['id'])
@@ -613,7 +650,12 @@ class DownloadsPage:
             return [('comm', c) for c in commentator.LANG_NAMES if c in commentator.packs.manifest()
                     or commentator.packs.state(c)['state'] == 'shipped'], 0
         if self.tab in ('tracks', 'cars'):
-            return [('item', str(x['id'])) for x in a._items(self.tab)], 0
+            ks = [('item', str(x['id'])) for x in a._items(self.tab)]
+            if self.tab == 'tracks':                         # (the school first: its own mode, school.py)
+                from . import school
+                if school.available() or school.of(a).state() != 'none':
+                    ks.insert(0, ('school', 'uzu'))
+            return ks, 0
         if self.tab == 'lic':
             return [('lic', x['id']) for x in (a.licences.data or {}).get('licences') or []], 0
         want = self.find.strip().lower().split()
@@ -696,6 +738,9 @@ class DownloadsPage:
             from . import liveries
             return '  ·  '.join(w for w in (x.get('carName') or x.get('car') or '', _('by %s') % x.get('author', ''),
                                             liveries.stars_text(x) if x.get('votes') else '', x.get('hostName') or '') if w)
+        if kind == 'school':
+            from . import school
+            return _('by %s') % school.AUTHOR + '  ·  ' + _('Hokkaido, Japan: lessons and free driving with everyone. Its own mode, not a daily stage.')
         about = (self.d._lic(ident) or {}).get('about') or ''
         return about.split('. ')[0].rstrip('.') + '.' if '. ' in about else about
 
@@ -850,7 +895,7 @@ class DownloadsPage:
             if kind == 'item':
                 n += any(str(x['id']) == ident for x in self.app._items(tab)) if tab in ('tracks', 'cars') else 0
             else:
-                n += {'comm': 'comm', 'livery': 'liveries', 'lic': 'lic'}[kind] == tab
+                n += {'comm': 'comm', 'livery': 'liveries', 'lic': 'lic', 'school': 'tracks'}[kind] == tab
         return n
 
     def _free(self):
