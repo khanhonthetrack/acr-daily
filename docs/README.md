@@ -26,6 +26,8 @@ and the second half is for anyone working on the code or running a server.
 - [hardcore-and-assists.md](hardcore-and-assists.md): how event settings, driving aids and the camera are checked
 - [website.md](website.md): the website's pages, the public API, embeds, broadcast overlays and the Discord bot
 - [mobile-app.md](mobile-app.md): a study: ACR Daily as an iPhone and Android app, and signing the game in with a QR code
+- [party-mode.md](party-mode.md): email sign-in, co-drivers on a phone, party rallies and hotseat dailies: how they work and
+  what is still to do
 - [translations.md](translations.md): the ten languages and the translation workflow
 - [releasing.md](releasing.md): releases, test builds and the other things published on GitHub
 - [installer.md](installer.md): the installer, signing and antivirus false alarms

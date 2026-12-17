@@ -47,6 +47,8 @@ def page(ig):
 
 def click(ig, action, arg):
     if action == 'drive':                      # (its set-up screen first: car, tyres, livery, START: ig_prep.py)
+        from . import party
+        party.release(ig.app)                  # (the host's own go: nobody else's seat)
         from . import ig_prep
         ig_prep.open_(ig, 'tt', int(arg))
     elif action == 'watch':                    # (WATCH: the others on its stage now, ig_watch.py)

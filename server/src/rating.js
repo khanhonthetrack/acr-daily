@@ -19,6 +19,8 @@
 // or a cup match is taken once (daily_done, rating_done: a second go clashes on their keys and changes nothing). The
 // free plan allows 50 D1 queries a cron run: a few dailies a run, each a handful of bulk statements.
 
+import { isEmailId } from './accounts.js';
+
 export const RATING = { start: 1500, br1: 1600 / Math.LN2, perRace: 200 };
 /** The last start of a cup whose matches are rated (the MINI CHALLENGE's): a cup starting later doesn't move ratings. */
 export const CUPS_RATED_UNTIL = Date.parse('2026-11-22T18:00:00Z');
@@ -134,17 +136,20 @@ export async function resultsTick(env, now, board, { first, slots = 2, perRun = 
 /** One daily taken: its results kept, rated from RATING_FROM, marked done, all in one batch (a second go: nothing). */
 export async function takeDaily(env, date, slot, now, b) {
   const entries = (b && b.entries) || [];
-  const rated = ratingOn(env, date) && entries.length >= 2;
-  const places = racePlaces(entries);
-  const posOf = new Map(places.map((p) => [p.steamId, p.pos]));
-  const have = rated ? await ratingsOf(env, entries.map((e) => e.steamId)) : new Map();
+  // rated: the race of those with a Steam account. Anyone can make several email ones, and each would hand rating to
+  // everyone above it (src/accounts.js); their places on the board are as everyone's
+  const racing = entries.filter((e) => !isEmailId(e.steamId));
+  const rated = ratingOn(env, date) && racing.length >= 2;
+  const posOf = new Map(racePlaces(entries).map((p) => [p.steamId, p.pos]));
+  const places = racePlaces(racing);
+  const have = rated ? await ratingsOf(env, racing.map((e) => e.steamId)) : new Map();
   const deltas = rated ? raceDeltas(places.map((p) => ({ ...p, ...(have.get(p.steamId) || {}) }))) : new Map();
   const st = entries.length ? await env.DB.prepare('SELECT track, car FROM runs WHERE date = ? AND slot = ? LIMIT 1').bind(date, slot).first() : null;
   const ref = `daily:${date}/${slot}`;
   const rows = entries.map((e) => {
     const fin = e.status === 'finished' && e.totalMs != null;
     return { id: e.steamId, place: fin ? posOf.get(e.steamId) : null, status: fin ? 'finished' : 'dnf', t: fin ? e.totalMs : null,
-      gap: fin ? e.gapMs : null, run: e.runId || null, d: rated ? deltas.get(e.steamId) : null };
+      gap: fin ? e.gapMs : null, run: e.runId || null, d: rated ? deltas.get(e.steamId) ?? null : null };
   });
   try {
     await env.DB.batch([
@@ -155,7 +160,7 @@ export async function takeDaily(env, date, slot, now, b) {
           json_extract(j.value, '$.t'), json_extract(j.value, '$.gap'), json_extract(j.value, '$.run'), ?4, ?5, json_extract(j.value, '$.d')
         FROM json_each(?6) j`).bind(date, slot, entries.length, st ? st.track : null, st ? st.car : null, JSON.stringify(rows))] : []),
       ...(rated ? [env.DB.prepare('INSERT INTO rating_done (ref, created) VALUES (?, ?)').bind(ref, now),
-        ...ratingStmts(env, entries.map((e) => ({ steamId: e.steamId, delta: deltas.get(e.steamId),
+        ...ratingStmts(env, racing.map((e) => ({ steamId: e.steamId, delta: deltas.get(e.steamId),
           before: (have.get(e.steamId) || {}).rating })), ref, now)] : []),
     ]);
   } catch (e) {

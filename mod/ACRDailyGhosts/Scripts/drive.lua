@@ -326,6 +326,12 @@ local function pending_damage()
 end
 
 _G.ACRDAILY_FLOW_ON = function(name)
+    -- (RESTART after a finish: the car at the line is the finished run's. Left, the game's store of the new start was given
+    -- it, and the restart after that one came with a wreck: seen in the game 17 Dec 2026)
+    if name == "FSM.Flow.Restart" and rawget(_G, "ACRDAILY_FINISH") then
+        _G.ACRDAILY_FINISH = nil
+        log("restart: the car at the last finish line let go")
+    end
     if name ~= "FSM.Flow.StartRaceEvent" or job then return end   -- (DRIVE puts its own on: steps[6] and 7)
     local ok, e = pcall(pending_tyres)
     if not ok then log("tyres: %s", tostring(e)) end

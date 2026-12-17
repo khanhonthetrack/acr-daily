@@ -21,6 +21,7 @@
 // can't be another driver's name; the Steam id stays who they are. Names and pictures can be reset by the site's admins
 // (POST /api/admin/driver). Everything a driver writes is put in pages with textContent, never as HTML.
 
+import { isEmailId } from './accounts.js';
 import { stageParts } from './conditions.js';
 import { COUNTRIES, countryName } from './countries.js';
 import { newCode, newLeagueId, normCode, showCode, sniffImage, text } from './leagues.js';
@@ -420,7 +421,7 @@ async function driverPage(env, sid, me, json, err, lite = false) {
   const a = agg.results[0] || {};
   const d = duels.results[0] || {};
   return json({
-    steamId: p.steam_id, name: p.name, steamName: p.custom_name ? p.steam_name : null, avatar: p.avatar || null,
+    steamId: p.steam_id, name: p.name, steamName: p.custom_name && !isEmailId(p.steam_id) ? p.steam_name : null, avatar: p.avatar || null,
     country: p.country || null, since: p.created, look: lookOfRow(p),
     team: p.team_id ? { id: p.team_id, name: p.team_name, tag: p.look_tag, color: p.look_tag_color, tagFmt: p.look_tag_fmt || null,
       nameFmt: p.team_name_fmt || null, captain: p.team_captain === sid } : null,
@@ -448,7 +449,7 @@ async function driverPage(env, sid, me, json, err, lite = false) {
     cups: cups.results.map((c) => ({ id: c.id, name: c.name, status: c.status, place: c.place, drivers: c.drivers, starts: c.starts })),
     ranked,
     wrs: driverWrs(wrsRows ? wrsRows.results : []),
-    me: mine ? { customName: p.custom_name || null, steamName: p.steam_name || p.name, steamAvatar: p.steam_avatar || null,
+    me: mine ? { customName: p.custom_name || null, steamName: isEmailId(p.steam_id) ? null : p.steam_name || p.name, steamAvatar: p.steam_avatar || null,
       ownAvatar: !!p.avatar_set, nameSet: p.name_set || null, countrySet: !!p.country_set,
       nextNameChange: p.name_set ? p.name_set + NAME.everyDays * 86400000 : null } : null,
     signedIn: !!me,

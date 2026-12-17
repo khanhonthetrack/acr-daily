@@ -19,6 +19,7 @@
 // Every signed-in driver gets the welcome bonus with their first daily bonus (the user's choice, 2026-10-12: no
 // finished run needed first, existing drivers too).
 
+import { NEEDS_STEAM, isEmailId } from './accounts.js';
 import { N_ } from './i18n.js';
 // ttFinish: each time trial stage (TT1-TT4, community ones too) finished, once per driver, stage and week (user,
 // 2026-11-26: "more incentives in participation vs money"); copilotFinish: a finished CODRIVER daily, to each crew member
@@ -275,6 +276,7 @@ export async function creditsApi(req, env, path, url, me, sameOrigin, now, { jso
     const date = b.date || today, slot = +(b.slot || WAGER.slot);
     if (date !== today || slot !== WAGER.slot) return err('only today\'s wager daily (SS' + WAGER.slot + ') takes stakes', 409);
     if (!creditsOn(env, date)) return err('credits are not on for this daily', 409);
+    if (isEmailId(me.steam_id)) return err(NEEDS_STEAM, 403);
     if (await env.DB.prepare('SELECT 1 AS x FROM wagers WHERE date = ? AND slot = ? AND steam_id = ?').bind(date, slot, me.steam_id).first()) {
       return json({ entered: true, already: true, ...(await wagerOf(date, slot)), balance: (await balanceOf(env, me.steam_id)).balance });
     }

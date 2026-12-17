@@ -43,6 +43,7 @@
 // app, a run on one of its stages before the driver's run on it that belongs to no mode (practice: not this session's,
 // not a counted daily's, not the time trial's): a DNF, before the entry is made too (outRun).
 
+import { N_ } from './i18n.js';
 import { CARS, carByName } from './cars.js';
 import { TIMES } from './conditions.js';
 import { drawStages } from './cups.js';
@@ -258,6 +259,71 @@ export async function crewNotesFor(env, token, now, ss = null) {
     stages: st.map((y) => ({ no: y.no, name: y.name })), no, cur };
 }
 
+/** A crew event driver's notes link, for its SIT IN: as copilot.js seatOf. The seat is open until the event starts, as
+ *  its registration. */
+export async function crewSeatOf(env, token, me, now) {
+  const u = await env.DB.prepare(`SELECT u.*, p.name, c.name AS co_name, x.phone AS co_phone FROM live_signups u
+    JOIN players p ON p.steam_id = u.steam_id LEFT JOIN players c ON c.steam_id = u.partner AND u.paired = 1
+    LEFT JOIN live_signups x ON x.series = u.series AND x.starts = u.starts AND x.steam_id = u.partner AND u.paired = 1
+    WHERE u.notes_token = ?`).bind(token).first();
+  if (!u || (u.role || 'driver') !== 'driver') return null;
+  const s = await customOf(env, u.series);
+  if (!s || !s.crew) return null;
+  const sid = me ? me.steam_id : null;
+  const mine = !!(sid && u.paired && u.partner === sid && u.co_phone);
+  const out = { kind: 'crew', s, row: u, driver: u.name, codriver: u.paired ? u.co_name || null : null, mine,
+    open: !s.cancelled && now < u.starts, why: null };
+  if (!out.open || mine) return out;
+  if (sid && u.steam_id === sid) return { ...out, why: N_('this is your own link: someone else reads the notes for you') };
+  if (u.paired) return { ...out, why: N_('this crew has a co-driver already') };
+  if (sid) {
+    const r = await env.DB.prepare('SELECT role, paired FROM live_signups WHERE series = ? AND starts = ? AND steam_id = ?').bind(s.key, u.starts, sid).first();
+    if (r && (r.role || 'driver') === 'driver') return { ...out, why: N_('you are registered as a driver in this event') };
+    if (r && r.paired) return { ...out, why: N_('you are in another crew of this event already') };
+  }
+  return out;
+}
+
+/** SIT IN (on) or leave the seat of a crew event's driver: registered as their co-driver and a crew at once (the event's
+ *  own rules on who may register hold; the driver's link stands for its code). -> {ok} | {error, status} | null. */
+export async function takeCrewSeat(env, token, me, on, now) {
+  const c = await crewSeatOf(env, token, me, now);
+  if (!c) return null;
+  if (!c.open) return { error: 'registration closed at the start: you can still read the notes', status: 409 };
+  const { s, row: u } = c, sid = me.steam_id;
+  if (!on) {
+    if (c.mine) await env.DB.batch(outOfCrew(env, s, u.starts, sid));
+    return { ok: true };
+  }
+  if (c.mine) return { ok: true };
+  if (c.why) return { error: c.why, status: 409 };
+  const r = await customAction(env, s, u.starts, me, 'signup', { role: 'codriver', code: s.code }, now);
+  if (r.error) return r;
+  await env.DB.batch([
+    ...pairStmts(env, s, u.starts, sid, u.steam_id),
+    env.DB.prepare(`UPDATE live_signups SET phone = 1 WHERE series = ?1 AND starts = ?2 AND steam_id = ?3 AND paired = 1 AND partner = ?4`)
+      .bind(s.key, u.starts, sid, u.steam_id),
+    // (someone else was faster: not left registered on their own, with no game)
+    env.DB.prepare(`DELETE FROM live_signups WHERE series = ?1 AND starts = ?2 AND steam_id = ?3 AND paired = 0`).bind(s.key, u.starts, sid)]);
+  const after = await crewSeatOf(env, token, me, now);
+  return after && after.mine ? { ok: true } : { error: 'this crew has a co-driver already', status: 409 };
+}
+
+/** A driver and a co-driver made one crew; anyone else who asked either of them is on their own again. Only when neither
+ *  is in a crew. */
+const pairStmts = (env, s, starts, a, b) => [
+  env.DB.prepare(`UPDATE live_signups SET partner = NULL WHERE series = ?1 AND starts = ?2 AND paired = 0 AND partner IN (?3, ?4)
+    AND steam_id NOT IN (?3, ?4)`).bind(s.key, starts, a, b),
+  env.DB.prepare(`UPDATE live_signups SET partner = CASE steam_id WHEN ?3 THEN ?4 ELSE ?3 END, paired = 1
+    WHERE series = ?1 AND starts = ?2 AND steam_id IN (?3, ?4)
+      AND (SELECT COUNT(*) FROM live_signups WHERE series = ?1 AND starts = ?2 AND steam_id IN (?3, ?4) AND paired = 0) = 2`)
+    .bind(s.key, starts, a, b)];
+/** Out of the event: the sign-up gone, the partner (or the one asked) on their own again. */
+const outOfCrew = (env, s, starts, sid) => [
+  env.DB.prepare('DELETE FROM live_signups WHERE series = ? AND starts = ? AND steam_id = ?').bind(s.key, starts, sid),
+  env.DB.prepare('UPDATE live_signups SET partner = NULL, paired = 0, signal = NULL WHERE series = ? AND starts = ? AND partner = ?')
+    .bind(s.key, starts, sid)];
+
 /** A crew event's sign-ups as one of them sees it: my role, my partner (asked or paired), who asked me, who is still
  *  looking (drivers, co-drivers), the crews, and my partner's link details (voice). */
 function crewView(all, bySid, sid, person) {
@@ -266,7 +332,9 @@ function crewView(all, bySid, sid, person) {
     .map((u) => ({ ...person(u), asked: u.partner || null }));
   const partner = mine && mine.partner ? bySid.get(mine.partner) : null;
   return {
-    role: mine ? mine.role || 'driver' : null, paired: !!(mine && mine.paired), partner: person(partner),
+    role: mine ? mine.role || 'driver' : null, paired: !!(mine && mine.paired),
+    // (phone: a co-driver on a phone, sat in from the notes page: no game, so no voice link)
+    partner: partner && partner.phone ? { ...person(partner), phone: true } : person(partner),
     askedMe: mine && !mine.paired ? all.filter((u) => u.partner === sid && !u.paired && u.steam_id !== sid).map(person) : [],
     drivers: look('driver'), codrivers: look('codriver'),
     crews: all.filter((u) => (u.role || 'driver') === 'driver' && u.paired && bySid.get(u.partner))
@@ -1073,7 +1141,7 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
       : isSpecial(s) ? { ...LIVE_RULES, stages: s.stages || LIVE.stages } : LIVE_RULES,
     ...(isSpecial(s) ? { special: true } : {}), ...(isCustom(s) ? { custom: customOut(s, sid) } : {}) };
   // (a CUSTOM crew event: every sign-up, the co-drivers too, and who rides with whom; my part in it, out.crew)
-  const { results: everyone } = await env.DB.prepare(`SELECT u.steam_id, u.car, u.at, u.role, u.partner, u.paired, u.signal, u.notes_token,
+  const { results: everyone } = await env.DB.prepare(`SELECT u.steam_id, u.car, u.at, u.role, u.partner, u.paired, u.signal, u.notes_token, u.phone,
       p.name, p.country, p.avatar, r.rating,
       CASE WHEN r.rating IS NULL THEN NULL ELSE (SELECT COUNT(*) FROM ratings r2 JOIN players p2 ON p2.steam_id = r2.steam_id
         WHERE p2.banned = 0 AND r2.rating > r.rating) + 1 END AS rank
@@ -1322,7 +1390,7 @@ async function customAction(env, s, starts, me, action, b, now) {
     }
     // (a crew event's driver: their private notes link, for a co-driver on a phone: crewView's notesUrl, the app's QR)
     stmts.push(env.DB.prepare(`INSERT INTO live_signups (series, starts, steam_id, car, at, role, notes_token) VALUES (?, ?, ?, ?, ?, ?, ?)
-      ON CONFLICT(series, starts, steam_id) DO UPDATE SET car = excluded.car, role = excluded.role,
+      ON CONFLICT(series, starts, steam_id) DO UPDATE SET car = excluded.car, role = excluded.role, phone = 0,
         notes_token = COALESCE(live_signups.notes_token, excluded.notes_token)`)
       .bind(s.key, starts, sid, car, now, s.crew ? role : null, s.crew && role === 'driver' ? notesToken() : null));
     await env.DB.batch(stmts);
@@ -1331,17 +1399,14 @@ async function customAction(env, s, starts, me, action, b, now) {
   if (!s.crew) return { error: 'not a crew event', status: 404 };
   if (!row) return { error: 'register first', status: 409 };
   if (action === 'unpair') {
-    await freeOf([sid]).run();
+    // (a co-driver on a phone goes with the crew: they have no game to look for another driver in)
+    await env.DB.batch([env.DB.prepare(`DELETE FROM live_signups WHERE series = ? AND starts = ? AND partner = ? AND paired = 1 AND phone = 1`)
+      .bind(s.key, starts, sid), freeOf([sid])]);
     return { done: true };
   }
   const other = b && typeof b.steamId === 'string' ? await rowOf(b.steamId) : null;
   if (!other || other.steam_id === sid) return { error: 'no such driver in this event', status: 404 };
-  const pair = () => env.DB.batch([
-    // (anyone else who asked either of us: on their own again; then the two of us a crew)
-    env.DB.prepare(`UPDATE live_signups SET partner = NULL WHERE series = ? AND starts = ? AND paired = 0 AND partner IN (?, ?)
-      AND steam_id NOT IN (?, ?)`).bind(s.key, starts, sid, other.steam_id, sid, other.steam_id),
-    env.DB.prepare(`UPDATE live_signups SET partner = CASE steam_id WHEN ?3 THEN ?4 ELSE ?3 END, paired = 1
-      WHERE series = ?1 AND starts = ?2 AND steam_id IN (?3, ?4) AND paired = 0`).bind(s.key, starts, sid, other.steam_id)]);
+  const pair = () => env.DB.batch(pairStmts(env, s, starts, sid, other.steam_id));
   if (action === 'ask') {
     if ((other.role || 'driver') === (row.role || 'driver')) {
       return { error: (row.role || 'driver') === 'driver' ? 'ask a co-driver' : 'ask a driver', status: 409 };
@@ -1420,10 +1485,9 @@ export async function liveApi(req, env, path, me, now = Date.now(), rand = Math.
   if (action === 'withdraw') {
     if (now >= starts) return err('the start list is out: just don\'t start', 409);
     await env.DB.batch([
-      env.DB.prepare('DELETE FROM live_signups WHERE series = ? AND starts = ? AND steam_id = ?').bind(s.key, starts, me.steam_id),
-      // (a crew event: my partner, or the one I asked, is on their own again)
-      env.DB.prepare('UPDATE live_signups SET partner = NULL, paired = 0, signal = NULL WHERE series = ? AND starts = ? AND partner = ?')
-        .bind(s.key, starts, me.steam_id)]);
+      // (a crew event: a driver's co-driver on a phone goes with them; anyone else they were with is on their own again)
+      env.DB.prepare('DELETE FROM live_signups WHERE series = ? AND starts = ? AND partner = ? AND paired = 1 AND phone = 1')
+        .bind(s.key, starts, me.steam_id), ...outOfCrew(env, s, starts, me.steam_id)]);
     return json(await sessionView(env, s, starts, me, now, rand));
   }
   if (action === 'queue' || action === 'dnf' || action === 'rejoin') {

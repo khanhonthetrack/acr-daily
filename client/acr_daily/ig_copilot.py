@@ -90,7 +90,8 @@ def _person(p, label):
     if not p:
         return box(col(kicker(label), txt(_('Waiting for someone to join…'), 20, 'semi', MUTED)), bg=PANEL2, p=[18, 12, 18, 12],
                    fill=1)
-    ready = chip(_('READY'), bg=GOOD, fg=BG) if p.get('ready') else chip(_('NOT READY'), bg=LINE2, fg=SOFT)
+    ready = (chip(_('ON A PHONE'), bg=GOOD, fg=BG) if p.get('phone') else
+             chip(_('READY'), bg=GOOD, fg=BG) if p.get('ready') else chip(_('NOT READY'), bg=LINE2, fg=SOFT))
     return box(col(row(kicker(ROLE_NAMES.get(p.get('role'), '')), sp(fill=1), ready),
                    txt(p.get('name') or '?', 22, 'bold', WHITE, pad=[0, 4, 0, 0])), bg=PANEL2, p=[18, 12, 18, 12], fill=1)
 
@@ -124,6 +125,8 @@ def _lobby_part(ig, cp, d):
         driver = cp.role() == 'driver'
         say = (_('Your stage is on, alone: the game\'s own co-driver is off. A co-driver on a phone reads the notes from the QR code.')
                if driver and cp.alone() else
+               _('Your stage is on. Drive it: %s reads the notes from their phone. The game\'s own co-driver is off.')
+               % ((cp.partner() or {}).get('name') or '?') if cp.on_phone() else
                _('Your stage is on. Drive it: your co-driver watches your car from inside it and reads the notes.')
                if driver else _("Your driver's stage is on. Up / Down: the notes (Left / Right: five at a time)."))
         go = primary(tab_id(TAB, 'go'), _('DRIVE  ›') if driver else _('TO THE CAR  ›'))
@@ -132,7 +135,7 @@ def _lobby_part(ig, cp, d):
                                     txt(RULES, 16, 'semi', SLOW, wrap=True, pad=[0, 8, 0, 0]), note,
                                     row(go, sp(14), quiet(tab_id(TAB, 'leave'), _('LEAVE')), sp(16),
                                         txt(warn, 15, 'semi', MUTED, va='c'), pad=[0, 14, 0, 0]),
-                                    None if cp.alone() else _voice_line(ig, cp)),
+                                    None if cp.alone() or cp.on_phone() else _voice_line(ig, cp)),
                                 bg=PANEL, p=[24, 18, 24, 20]))
     if l and l.get('state') == 'open':
         me = l.get('host') if l.get('me') == 'host' else l.get('guest')
@@ -148,11 +151,16 @@ def _lobby_part(ig, cp, d):
                 _('Waiting for a co-driver to join, or drive alone.'))
         # (the driver with nobody joined: DRIVE ALONE, the user 4 Dec 2026; the notes then from a phone, the QR beside)
         solo = quiet(tab_id(TAB, 'alone'), _('DRIVE ALONE')) if cp.role() == 'driver' and not other else None
+        # (a co-driver on a phone, sat in from the QR's page: ready already, so one press starts; or sent away again)
+        if cp.on_phone():
+            ready = primary(tab_id(TAB, 'phonego'), _('DRIVE WITH %s  ›') % (other.get('name') or '?').upper())
+            solo = quiet(tab_id(TAB, 'phoneout'), _('REMOVE'))
+            hint = _('They are your co-driver in the results and read the notes from their phone.')
         return _with_qr(cp, box(col(kicker(_('Your lobby'), fg=COLOUR), code, note,
                                     row(_person(me, _('You')), sp(14), _person(other, _('Your partner')), pad=[0, 6, 0, 0]),
                                     row(ready, sp(14), solo, sp(14) if solo else None, quiet(tab_id(TAB, 'leave'), _('LEAVE')), sp(16),
                                         txt(hint, 16, 'semi', MUTED, va='c', wrap=True, fill=1), pad=[0, 14, 0, 0]),
-                                    _voice_line(ig, cp)),
+                                    None if cp.on_phone() else _voice_line(ig, cp)),
                                 bg=PANEL, p=[24, 18, 24, 20]))
     # no lobby: set one up, or join one with its code
     tries = d.get('tries') or {}
@@ -194,7 +202,8 @@ def _with_qr(cp, part):
     if not path:
         return part
     qr = size(box(col(kicker(_('Co-driver on a phone'), fg=COLOUR),
-                      txt(_('Scan it: the notes show on the phone as your stage starts. Private: only who has this code.'),
+                      txt(_('Scan it, sign in and sit in: your co-driver in the results, without the game. The notes show on the phone '
+                            'as your stage starts. Private: only who has this code.'),
                           15, 'medium', SOFT, wrap=True, pad=[0, 6, 0, 10]),
                       img(path, 220, 220, al='c')), bg=PANEL, p=[18, 16, 18, 18]), w=280)
     return row(col(part, fill=1), sp(16), qr, al='f')
@@ -365,7 +374,8 @@ def click(ig, action, arg):
     elif action == 'create':
         tries = (cp.day or {}).get('tries') or {}
         role = m.get('role') or ('codriver' if tries.get('driver') else 'driver')
-        from . import ig_casual
+        from . import ig_casual, party
+        party.release(ig.app)                  # (the host's own go: nobody else's seat)
         cp.create(role, bool(m.get('private')), list(ig_casual.chosen(ig, 'lang')))
     elif action == 'join' and arg:
         x = next((l for l in (cp.day or {}).get('lobbies') or [] if str(l.get('id')) == str(arg)), None)
@@ -381,6 +391,11 @@ def click(ig, action, arg):
         ig.ask(_('DRIVE ALONE'), [_('Your one go as the driver today, with nobody in the game beside you. The game\'s own co-driver '
                                     'stays off: no notes, unless someone reads them from a phone (scan the QR code).')],
                _('DRIVE ALONE'), cp.drive_alone, safe=True)
+    elif action == 'phonego':
+        ig.ask(_('DRIVE'), [_('The stage starts now: your one go as the driver today, and %s\'s as the co-driver.')
+                            % ((cp.partner() or {}).get('name') or '?')], _('DRIVE'), lambda: cp.on_phone() and cp.ready(True), safe=True)
+    elif action == 'phoneout':
+        cp.remove_phone()
     elif action == 'ready':
         cp.ready(True)
     elif action == 'unready':

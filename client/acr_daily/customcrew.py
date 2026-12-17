@@ -136,14 +136,21 @@ def _on(view):
     but from a phone, their QR)."""
     v = view or {}
     c = v.get('crew') or {}
-    paired = c.get('paired') and (c.get('partner') or {}).get('steamId')
-    alone = not c.get('paired') and c.get('role') == 'driver'
+    paired = linked(c)
+    alone = not paired and c.get('role') == 'driver'
     if not (paired or alone) or v.get('resultsOut'):
         return False
     if v.get('phase') == 'running':
         return True
     starts, now = v.get('starts') or v.get('firstStart'), v.get('now')
     return v.get('phase') == 'signup' and bool(starts and now) and starts - now <= EARLY_MS
+
+
+def linked(c):
+    """The partner of a crew who is in the game too, with a voice to link to: {steamId, name}, or {} (no partner yet, or a
+    co-driver on a phone: docs/party-mode.md)."""
+    p = (c or {}).get('partner') or {}
+    return p if (c or {}).get('paired') and p.get('steamId') and not p.get('phone') else {}
 
 
 def sync(a, key, view):
@@ -159,7 +166,7 @@ def sync(a, key, view):
         return
     c = view['crew']
     role = c.get('role') or 'driver'
-    p = (c.get('partner') or {}) if c.get('paired') else {}       # (alone: nobody; the one asked is no partner yet)
+    p = linked(c)                                # (alone: nobody; the one asked is no partner yet)
     if mine is not None and (mine.role_ != role or mine.mate.get('steamId') != p.get('steamId')):
         mine.close()
         mine = None

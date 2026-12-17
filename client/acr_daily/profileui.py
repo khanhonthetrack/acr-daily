@@ -829,7 +829,7 @@ class ProfileUI:
                  font=(c.FONT, 11), highlightthickness=1, highlightbackground=c.LINE2, highlightcolor=c.FG2).pack(
             side='left', fill='x', expand=True, ipady=4)
         self._btn(row, _('SAVE'), lambda: self._set_name(self._name_var.get().strip()), primary=True, surface=c.PANEL).pack(side='left', padx=(8, 0))
-        if me.get('customName'):
+        if me.get('customName') and me.get('steamName'):
             ln = self._link(p, _('Use my Steam name again  ›'), lambda: self._set_name(None))
             ln.configure(bg=c.PANEL)
             ln.pack(anchor='w', padx=14)

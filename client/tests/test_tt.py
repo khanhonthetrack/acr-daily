@@ -109,7 +109,7 @@ class Requests(unittest.TestCase):
             a.tt_enter(1, WEEK)
             self.assertEqual(req.call_args, mock.call('POST', '/api/tt/enter', {'slot': 1, 'week': WEEK}, auth=True))
             a.tt_live({'challengeId': 'tt:%s/1' % WEEK})
-            self.assertEqual(req.call_args, mock.call('POST', '/api/tt/live', {'challengeId': 'tt:%s/1' % WEEK}, auth=True, timeout=5))
+            self.assertEqual(req.call_args, mock.call('POST', '/api/tt/live', {'challengeId': 'tt:%s/1' % WEEK}, auth=True, timeout=5, seat=None))
             a.tt_live_now(WEEK, 2)
             self.assertEqual(req.call_args, mock.call('GET', '/api/tt/live?week=2026-11-09&slot=2', timeout=5))
         with mock.patch.object(a, '_req', side_effect=ApiError('server not reachable')):

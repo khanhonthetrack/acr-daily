@@ -18,6 +18,10 @@ import { donatePage } from '../src/donatepage.js';
 import { teamH2hPage, teamCupsPage, teamCupPage } from '../src/teampages.js';
 import { qrPage } from '../src/qrlogin.js';
 
+import { emailLinkPage, privacyPage, signInPage } from '../src/emaillogin.js';
+import { partyPage } from '../src/partypage.js';
+import { notesPage } from '../src/casualpage.js';
+
 const env = { CREDITS_FROM: '2026-10-12', SOURCE_URL: 'https://github.com/x/y', DISCORD_URL: 'https://discord.gg/x', LATEST_VERSION: '0.0.30',
   DOWNLOAD_URL: 'https://example.com/ACR-Daily.exe', TIME_TRIAL_FROM: '2026-11-09' };
 const QRC = { h: 'a'.repeat(64), expires: Date.now() + 200000, country: 'PL', check: '0427' };
@@ -32,6 +36,11 @@ const pages = {
   // signing in the PC with a phone (src/qrlogin.js): signed in, signed out, a code out of time
   qr: () => qrPage(env, 'A'.repeat(64), QRC, { name: 'Ann "<x>"' }), qrSignedOut: () => qrPage(env, 'A'.repeat(64), QRC, null),
   qrExpired: () => qrPage(env, 'A'.repeat(64), null, null),
+  // signing in by email (src/emaillogin.js), a hotseat party (src/partypage.js), the notes page's SIT IN (src/casualpage.js)
+  signIn: () => signInPage(env, '/me'), emailLink: () => emailLinkPage(env, 'a'.repeat(64), 'a•••@x.com'), emailLinkOver: () => emailLinkPage(env, 'a'.repeat(64), null),
+  privacy: () => privacyPage(env), party: () => partyPage(env, 'ABCD2345'), partyGone: () => partyPage(env, null),
+  sitIn: () => notesPage('abcdefghijkl', { wait: true, title: 'CODRIVER' }, { driver: '<x>', open: true }, { name: 'Ann "<x>"' }),
+  sitInOut: () => notesPage('abcdefghijkl', { wait: true, title: 'CODRIVER' }, { driver: '<x>', open: true }, null),
 };
 let bad = 0;
 // pseudo: every word in Polish with quotes, a backslash and a < around it (a translation must not break a page's script)

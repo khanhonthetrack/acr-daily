@@ -19,17 +19,22 @@
 //   POST /api/casual/lobbies/:id/start     the host's
 //   POST /api/casual/lobbies/:id/leave     the host: open -> closed, started -> finished; a member: out
 //   POST /api/casual/lobbies/:id/signal    {to: <member's Steam id>, data} -> that member's signals[<my Steam id>]
+//   POST /api/casual/lobbies/:id/remove    {steamId}: the host, a co-driver on a phone out again
 //   GET  /api/n/<token>                    {stage, car, notes} (no login)
+//   POST /api/n/<token>/sit                {on}: signed in, the driver's co-driver from this phone (or no longer), before
+//                                          the start: a CASUAL lobby, the CODRIVER daily's (copilot.js takeSeat) or a crew
+//                                          event's (liverallies.js takeCrewSeat) (17 Dec 2026, docs/party-mode.md)
 
 import { POOL_CARS, carByName } from './cars.js';
 import { MENU_TIMES, TIMES, WEATHER, describe, stageParts } from './conditions.js';
 import { menuName } from './stages.js';
 import { PACENOTES } from './pacenotes.js';
 import { WEEKEND_RULES } from './weekend.js';
-import { CP, copilotOn, firstDay, notesOf, parseLangs, stageOut } from './copilot.js';
+import { CP, copilotOn, firstDay, notesOf, parseLangs, seatOf, stageOut, takeSeat } from './copilot.js';
 import { notesGonePage, notesPage } from './casualpage.js';
-import { inLang } from './i18n.js';
-import { crewNotesFor } from './liverallies.js';
+import { N_, inLang } from './i18n.js';
+import { mailOn } from './mail.js';
+import { crewNotesFor, crewSeatOf, takeCrewSeat } from './liverallies.js';
 
 export const CX = {
   max: 4,                       // people in a lobby, the host included
@@ -93,7 +98,8 @@ export async function optionsOut(env, deps) {
  *  (track, length, stage_id) and signals (the ones for me: {from_id, data}). me: my Steam id, or null. */
 export function lobbyOut(l, me) {
   const members = (l.members || []).slice().sort((a, b) => a.seat - b.seat).map((m) => ({ steamId: m.steam_id, name: m.name,
-    avatar: m.avatar || null, country: m.country || null, role: m.seat === 0 ? 'driver' : 'codriver', seat: m.seat, ready: !!m.ready }));
+    avatar: m.avatar || null, country: m.country || null, role: m.seat === 0 ? 'driver' : 'codriver', seat: m.seat, ready: !!m.ready,
+    ...(m.phone ? { phone: true } : {}) }));
   const host = members.find((m) => m.seat === 0) || null;
   const out = {
     id: l.id, private: !!l.code, state: l.state, created: l.created, started: l.started || null, max: CX.max,
@@ -119,7 +125,7 @@ async function hydrate(env, rows, me) {
   const ids = JSON.stringify(rows.map((r) => r.id));
   const tracks = JSON.stringify([...new Set(rows.map((r) => r.track))]);
   const stmts = [
-    env.DB.prepare(`SELECT m.lobby_id, m.steam_id, m.seat, m.ready, p.name, p.avatar, p.country FROM casual_members m
+    env.DB.prepare(`SELECT m.lobby_id, m.steam_id, m.seat, m.ready, m.phone, p.name, p.avatar, p.country FROM casual_members m
       JOIN players p ON p.steam_id = m.steam_id WHERE m.lobby_id IN (SELECT value FROM json_each(?))`).bind(ids),
     env.DB.prepare(`SELECT track, length, stage_id FROM routes WHERE track IN (SELECT value FROM json_each(?))`).bind(tracks),
   ];
@@ -203,7 +209,8 @@ async function createLobby(env, me, b, now, deps) {
   return json({ ok: true, lobby: await lobbyFor(env, row.id, me, deps) });
 }
 
-async function joinLobby(env, me, b, now, deps) {
+/** phone: sat in from the notes page, without the game (no voice link, READY from the start). */
+async function joinLobby(env, me, b, now, deps, phone = false) {
   const { json, err } = deps;
   await tidy(env, now);
   const code = typeof b.code === 'string' ? b.code.trim().toUpperCase() : '';
@@ -212,17 +219,21 @@ async function joinLobby(env, me, b, now, deps) {
   if (!l || (l.state !== 'open' && l.state !== 'started')) return err(code && !b.id ? 'no open lobby with that code' : 'that lobby is gone', 404);
   if (l.code && l.code !== code) return err(code ? 'wrong code' : 'a private lobby: join it with its code', 403);
   const members = (await env.DB.prepare('SELECT steam_id, seat FROM casual_members WHERE lobby_id = ?').bind(l.id).all()).results;
-  if (members.some((m) => m.steam_id === me.steam_id)) return json({ ok: true, lobby: await lobbyFor(env, l.id, me, deps) });
+  if (members.some((m) => m.steam_id === me.steam_id)) {
+    // (in from a phone, now from the game: the link and the notes there)
+    if (!phone) await env.DB.prepare('UPDATE casual_members SET phone = 0 WHERE lobby_id = ? AND steam_id = ?').bind(l.id, me.steam_id).run();
+    return json({ ok: true, lobby: await lobbyFor(env, l.id, me, deps) });
+  }
   if (l.state !== 'open') return err('that lobby has already started', 409);
   if (members.length >= CX.max) return err('that lobby is full', 409);
   try {
     const res = await env.DB.batch([
       ...leaveOthers(env, me.steam_id, l.id, now),
       // (the lowest free seat, 1..3; none free or the lobby no longer open: nothing inserted or the constraint refuses)
-      env.DB.prepare(`INSERT INTO casual_members (lobby_id, steam_id, seat, ready, joined)
+      env.DB.prepare(`INSERT INTO casual_members (lobby_id, steam_id, seat, ready, joined, phone)
         SELECT ?1, ?2, (SELECT MIN(s) FROM (SELECT 1 AS s UNION ALL SELECT 2 UNION ALL SELECT 3)
-          WHERE s NOT IN (SELECT seat FROM casual_members WHERE lobby_id = ?1)), 0, ?3
-        WHERE EXISTS (SELECT 1 FROM casual_lobbies WHERE id = ?1 AND state = 'open')`).bind(l.id, me.steam_id, now),
+          WHERE s NOT IN (SELECT seat FROM casual_members WHERE lobby_id = ?1)), ?4, ?3, ?4
+        WHERE EXISTS (SELECT 1 FROM casual_lobbies WHERE id = ?1 AND state = 'open')`).bind(l.id, me.steam_id, now, phone ? 1 : 0),
     ]);
     if (!res[res.length - 1].meta.changes) return err('that lobby has already started', 409);
   } catch {
@@ -316,23 +327,69 @@ async function dailyNotes(env, token, now) {
   return { title: 'CODRIVER', stage: stageShort(p.track, route), car: carOut(p.car), notes: (route && notesOf(route.stage_id)) || [] };
 }
 
+/** The seat beside the driver of a notes link (the page's SIT IN), as `me` finds it: {driver, codriver, mine, open, why}
+ *  (copilot.js seatOf), or null. */
+export async function seatFor(env, token, me, now) {
+  if (!TOKEN_RE.test(String(token || ''))) return null;
+  const l = await env.DB.prepare('SELECT * FROM casual_lobbies WHERE token = ?').bind(token).first();
+  if (!l) return (await seatOf(env, token, me, now)) || crewSeatOf(env, token, me, now);
+  const { results } = await env.DB.prepare(`SELECT m.steam_id, m.seat, m.phone, p.name FROM casual_members m JOIN players p ON p.steam_id = m.steam_id
+    WHERE m.lobby_id = ? ORDER BY m.seat`).bind(l.id).all();
+  const mine = me ? results.find((m) => m.steam_id === me.steam_id) : null;
+  const driver = results.find((m) => m.seat === 0);
+  const out = { kind: 'casual', row: l, driver: driver ? driver.name : null, codriver: results.filter((m) => m.seat > 0).map((m) => m.name).join(', ') || null,
+    mine: !!(mine && mine.phone), open: l.state === 'open', why: null };
+  if (!out.open || out.mine) return out;
+  if (mine) return { ...out, why: mine.seat === 0 ? N_('this is your own lobby: someone else reads the notes for you') : N_('you are in this lobby in the game already') };
+  return results.length >= CX.max ? { ...out, why: N_('that lobby is full') } : out;
+}
+
+async function sit(env, token, me, on, now, deps) {
+  const { json, err } = deps;
+  const c = await seatFor(env, token, me, now);
+  if (!c) return err('these pacenotes are no longer available', 404);
+  let r;
+  if (c.kind === 'daily') r = await takeSeat(env, token, me, on, now, deps);
+  else if (c.kind === 'crew') r = await takeCrewSeat(env, token, me, on, now);
+  else if (!c.open) r = { error: 'that lobby has already started', status: 409 };
+  else if (!on) {
+    if (c.mine) await env.DB.prepare('DELETE FROM casual_members WHERE lobby_id = ? AND steam_id = ? AND phone = 1').bind(c.row.id, me.steam_id).run();
+    r = { ok: true };
+  } else if (c.mine) r = { ok: true };
+  else if (c.why) r = { error: c.why, status: 409 };
+  else {
+    r = await joinLobby(env, me, { id: c.row.id, code: c.row.code || '' }, now,
+      { ...deps, json: () => ({ ok: true }), err: (error, status = 400) => ({ error, status }) }, true);
+  }
+  return r && r.ok ? json({ ok: true }) : err((r && r.error) || 'these pacenotes are no longer available', (r && r.status) || 404);
+}
+
 /** /n/<token> -> {status, body}: the page, or a small friendly one (404), in language L (the app's QR: ?lang=). ss: a
  *  CUSTOM crew event's stage asked for (?ss=). */
-export async function casualPage(env, token, now = Date.now(), L = 'en', ss = null) {
+export async function casualPage(env, token, now = Date.now(), L = 'en', ss = null, me = null) {
   const info = firstDay(env) && copilotOn(env, new Date(now).toISOString().slice(0, 10)) ? await notesFor(env, token, now, ss) : null;
-  return info ? { status: 200, body: inLang(L, () => notesPage(token, info)) } : { status: 404, body: inLang(L, () => notesGonePage()) };
+  const seat = info ? await seatFor(env, token, me, now) : null;
+  return info ? { status: 200, body: inLang(L, () => notesPage(token, info, seat, me, mailOn(env))) } : { status: 404, body: inLang(L, () => notesGonePage()) };
 }
 
 // ------------------------------------------------------------------ the API
 
 /** /api/casual..., /api/n/<token>: a Response, or null when the path isn't one. deps: as copilotApi's. */
 export async function casualApi(req, env, path, url, me, sameOrigin, now, deps) {
-  const nm = path.match(/^\/api\/n\/([^/]+)$/);
+  const nm = path.match(/^\/api\/n\/([^/]+?)(\/sit)?$/);
   if (path !== '/api/casual' && !path.startsWith('/api/casual/') && !nm) return null;
   const { json, err } = deps;
   const post = req.method === 'POST';
   if (!firstDay(env) || !copilotOn(env, new Date(now).toISOString().slice(0, 10))) return err('CASUAL is off on this server', 404);
 
+  if (nm && nm[2]) {
+    if (!post) return err('not found', 404);
+    if (!me) return err('sign in first', 401);
+    if (me.banned) return err('this account is banned', 403);
+    if (!sameOrigin) return err('refused: not from this site', 403);
+    const b = await req.json().catch(() => null);
+    return sit(env, nm[1], me, !(b && b.on === false), now, deps);
+  }
   if (nm) {
     if (post) return err('not found', 404);
     const info = await notesFor(env, nm[1], now, url.searchParams.get('ss'));
@@ -358,7 +415,7 @@ export async function casualApi(req, env, path, url, me, sameOrigin, now, deps) 
       .map((o) => { const { signals, notesUrl, code, ...pub } = o; return pub; });
     return json({ on: true, signedIn: !!me, lobbies: listed, lobby });
   }
-  const lm = path.match(/^\/api\/casual\/lobbies\/(\d+)(?:\/(ready|start|leave|signal))?$/);
+  const lm = path.match(/^\/api\/casual\/lobbies\/(\d+)(?:\/(ready|start|leave|signal|remove))?$/);
   if (lm && !post && !lm[2]) {
     if (!me) return err('sign in with Steam first', 401);
     const l = await lobbyFor(env, +lm[1], me, deps);
@@ -373,6 +430,12 @@ export async function casualApi(req, env, path, url, me, sameOrigin, now, deps) 
   if (path === '/api/casual/join') return joinLobby(env, me, await body(), now, deps);
   if (lm && lm[2] === 'ready') return setReady(env, me, +lm[1], await body(), now, deps);
   if (lm && lm[2] === 'start') return startLobby(env, me, +lm[1], now, deps);
+  if (lm && lm[2] === 'remove') {                      // (anyone can scan a code on a stream: the host sends them out)
+    const l = await memberRow(env, +lm[1], me.steam_id), b = await body();
+    if (!l || l.host !== me.steam_id) return err('not your lobby', 404);
+    await env.DB.prepare('DELETE FROM casual_members WHERE lobby_id = ? AND steam_id = ? AND phone = 1 AND seat > 0').bind(l.id, String(b.steamId || '')).run();
+    return json({ ok: true, lobby: await lobbyFor(env, l.id, me, deps) });
+  }
   if (lm && lm[2] === 'leave') return leaveLobby(env, me, +lm[1], now, deps);
   if (lm && lm[2] === 'signal') return setSignal(env, me, +lm[1], await body(), now, deps);
   return err('not found', 404);

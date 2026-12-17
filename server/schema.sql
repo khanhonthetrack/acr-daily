@@ -99,6 +99,31 @@ CREATE TABLE IF NOT EXISTS qr_logins (
   created  INTEGER NOT NULL
 );
 
+-- Signing in by email (17 Dec 2026, src/emaillogin.js, docs/party-mode.md).
+-- emails: an address and its account. key: the address folded (Gmail's dots and +words are one mailbox). Never in players:
+-- an address there could end up in an answer by mistake.
+CREATE TABLE IF NOT EXISTS emails (
+  key      TEXT PRIMARY KEY,
+  email    TEXT NOT NULL,
+  steam_id TEXT NOT NULL UNIQUE,
+  created  INTEGER NOT NULL
+);
+-- Sign-in emails sent, a day of them (the limits count them). Only hashes: id of the asking page's ticket, the code, the link.
+CREATE TABLE IF NOT EXISTS email_logins (
+  id      TEXT PRIMARY KEY,
+  key     TEXT NOT NULL,
+  email   TEXT NOT NULL,
+  code    TEXT NOT NULL,
+  link    TEXT NOT NULL UNIQUE,
+  ip      TEXT NOT NULL,
+  next    TEXT,
+  tries   INTEGER NOT NULL DEFAULT 0,
+  used    INTEGER,
+  created INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS email_logins_key ON email_logins (key, created);
+CREATE INDEX IF NOT EXISTS email_logins_ip ON email_logins (ip, created);
+
 CREATE TABLE IF NOT EXISTS runs (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   date        TEXT NOT NULL,
@@ -897,6 +922,7 @@ CREATE TABLE IF NOT EXISTS live_signups (
   paired   INTEGER NOT NULL DEFAULT 0,
   signal   TEXT,                          -- ...a crew's link details for the partner (voice: client crew.py)
   notes_token TEXT,                       -- ...a crew event driver's private notes link /n/<token> (0069)
+  phone    INTEGER NOT NULL DEFAULT 0,    -- ...1: a co-driver on a phone, without the game (0089)
   PRIMARY KEY (series, starts, steam_id)
 );
 CREATE UNIQUE INDEX IF NOT EXISTS live_signups_notes ON live_signups (notes_token);
@@ -1142,7 +1168,8 @@ CREATE TABLE IF NOT EXISTS copilot_lobbies (
   host_signal  TEXT,
   guest_signal TEXT,
   langs        TEXT,                              -- JSON list of language codes (0050)
-  notes_token  TEXT                               -- the driver's private notes link /n/<token>, a phone co-driver (0069)
+  notes_token  TEXT,                              -- the driver's private notes link /n/<token>, a phone co-driver (0069)
+  guest_phone  INTEGER NOT NULL DEFAULT 0         -- 1: the guest is a co-driver on a phone, without the game (0089)
 );
 CREATE INDEX IF NOT EXISTS copilot_lobbies_open ON copilot_lobbies (date, state);
 CREATE INDEX IF NOT EXISTS copilot_lobbies_code ON copilot_lobbies (code);
@@ -1202,6 +1229,7 @@ CREATE TABLE IF NOT EXISTS casual_members (
   seat     INTEGER NOT NULL CHECK (seat BETWEEN 0 AND 3),   -- 0 the host (the driver)
   ready    INTEGER NOT NULL DEFAULT 0,
   joined   INTEGER NOT NULL,
+  phone    INTEGER NOT NULL DEFAULT 0,           -- 1: a co-driver on a phone, without the game (0089)
   PRIMARY KEY (lobby_id, steam_id),
   UNIQUE (lobby_id, seat)
 );
@@ -1700,3 +1728,50 @@ CREATE TABLE IF NOT EXISTS roam_scores (
   PRIMARY KEY (board, steam_id)
 );
 CREATE INDEX IF NOT EXISTS roam_scores_board ON roam_scores (board, value);
+
+-- PARTY: hotseat, several people on one PC (17 Dec 2026, src/party.js, docs/party-mode.md).
+CREATE TABLE IF NOT EXISTS parties (
+  id      INTEGER PRIMARY KEY AUTOINCREMENT,
+  code    TEXT NOT NULL UNIQUE,                  -- /p/<code>, the QR on the host's screen
+  host    TEXT NOT NULL,                         -- whose app runs it
+  state   TEXT NOT NULL DEFAULT 'open',          -- open | over
+  mode    TEXT,                                  -- rally (a party rally) | official (a daily...); NULL: not picked yet
+  spec    TEXT,                                  -- JSON: the rally (checkRally), or {what: 'ss1'...}
+  created INTEGER NOT NULL,
+  expires INTEGER NOT NULL,
+  ended   INTEGER
+);
+CREATE INDEX IF NOT EXISTS parties_host ON parties (host, state);
+-- Who takes turns. steam_id NULL: a guest, a name the host typed. ok: the host let them in. left_at: out (kept: the
+-- standings have them). skipped: the stage they asked to drive later.
+CREATE TABLE IF NOT EXISTS party_seats (
+  id       INTEGER PRIMARY KEY AUTOINCREMENT,
+  party_id INTEGER NOT NULL,
+  steam_id TEXT,
+  name     TEXT NOT NULL,
+  joined   INTEGER NOT NULL,
+  ok       INTEGER NOT NULL DEFAULT 0,
+  left_at  INTEGER,
+  car      TEXT,
+  skipped  INTEGER
+);
+CREATE INDEX IF NOT EXISTS party_seats_party ON party_seats (party_id);
+CREATE UNIQUE INDEX IF NOT EXISTS party_seats_one ON party_seats (steam_id) WHERE left_at IS NULL AND steam_id IS NOT NULL;
+-- A party rally's stage times.
+CREATE TABLE IF NOT EXISTS party_times (
+  party_id   INTEGER NOT NULL,
+  seat_id    INTEGER NOT NULL,
+  no         INTEGER NOT NULL,
+  status     TEXT NOT NULL,                      -- finished | dnf
+  total_ms   INTEGER,
+  penalty_ms INTEGER,
+  created    INTEGER NOT NULL,
+  PRIMARY KEY (party_id, seat_id, no)
+);
+-- READY, pressed on the driver's own phone, for one official event: without it the host's PC can't drive it for them.
+CREATE TABLE IF NOT EXISTS party_ready (
+  seat_id INTEGER NOT NULL,
+  cid     TEXT NOT NULL,                         -- '2026-12-18/1', 'cp:2026-12-18', 'tt:2026-12-14/1'
+  at      INTEGER NOT NULL,
+  PRIMARY KEY (seat_id, cid)
+);

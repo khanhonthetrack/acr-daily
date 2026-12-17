@@ -1,4 +1,13 @@
 {
+ "ON A PHONE": "AM HANDY",
+ "A co-driver without the game: scan this, read this stage's notes, and sign in to sit in with you.": "Ein Beifahrer ohne das Spiel: Scanne das, lies den Aufschrieb dieser Prüfung und melde dich an, um mit einzusteigen.",
+ "They are your co-driver in the results and read the notes from their phone.": "In den Ergebnissen dein Beifahrer, der Aufschrieb kommt vom Handy.",
+ "Your stage is on. Drive it: %s reads the notes from their phone. The game's own co-driver is off.": "Deine Prüfung läuft. Fahr sie: %s liest den Aufschrieb vom Handy. Der Beifahrer des Spiels ist aus.",
+ "DRIVE WITH %s  ›": "FAHREN MIT %s  ›",
+ "Scan it, sign in and sit in: your co-driver in the results, without the game. The notes show on the phone as your stage starts. Private: only who has this code.": "Scannen, anmelden, einsteigen: dein Beifahrer in den Ergebnissen, ohne das Spiel. Der Aufschrieb erscheint am Handy, sobald deine Prüfung startet. Privat: nur wer diesen Code hat.",
+ "The stage starts now: your one go as the driver today, and %s's as the co-driver.": "Die Prüfung startet jetzt: dein einziger Versuch heute als Fahrer und der von %s als Beifahrer.",
+ "Scan it: your notes for each stage on a phone, as your stage comes up. Signed in there before the start, they are your co-driver in the results. Private: only who has this code.": "Scannen: dein Aufschrieb für jede Prüfung am Handy, sobald sie dran ist. Wer sich dort vor dem Start anmeldet, ist in den Ergebnissen dein Beifahrer. Privat: nur wer diesen Code hat.",
+ "They read the notes from their phone: the game's own co-driver is kept off on this rally's stages.": "Der Aufschrieb kommt vom Handy: Der Beifahrer des Spiels bleibt auf den Prüfungen dieser Rallye aus.",
  "Not signed in.": "Nicht angemeldet.",
  "Getting a code…": "Code wird geholt…",
  "SHOW A NEW CODE": "NEUEN CODE ZEIGEN",

@@ -180,9 +180,10 @@ def page(ig):
     # the tile RANKED into MULTIPLAYER. In multiplayer have two tabs, one is ranked and one is custom."
     # (11 Dec 2026, the user: CODRIVER's casual lobbies "moves to a page in multiplayer (next to ranked, custom events)":
     # ig_casual.py, up to four in a lobby)
-    custom = m['mode'] in ('custom', 'codriver')
+    # (17 Dec 2026: PARTY, people taking turns on this PC: ig_party.py)
+    custom = m['mode'] in ('custom', 'codriver', 'party')
     top = row(txt(_('MULTIPLAYER'), 34, 'bold', WHITE, va='c'), sp(28),
-              tabs(tab_id(TAB, 'mode'), [('ranked', _('RANKED')), ('custom', _('CUSTOM')), ('codriver', _('CODRIVER'))],
+              tabs(tab_id(TAB, 'mode'), [('ranked', _('RANKED')), ('custom', _('CUSTOM')), ('codriver', _('CODRIVER')), ('party', _('PARTY'))],
                    m['mode'], va='c'),
               sp(28),
               None if custom else hairline_chip(_('NOT RATED YET'), LIVE),
@@ -196,6 +197,9 @@ def page(ig):
     if m['mode'] == 'codriver':
         from . import ig_casual
         return col(top, ig_casual.page(ig))
+    if m['mode'] == 'party':
+        from . import ig_party
+        return col(top, ig_party.page(ig))
     if custom:
         from . import ig_custom
         return col(top, ig_custom.page(ig, m))
@@ -801,13 +805,16 @@ def click(ig, action, arg):
     m = _mem(ig)
     from . import ig_custom
     if action == 'mode':                    # MULTIPLAYER: RANKED / CUSTOM
-        m['mode'], m['report'] = (arg if arg in ('ranked', 'custom', 'codriver') else 'ranked'), None
+        m['mode'], m['report'] = (arg if arg in ('ranked', 'custom', 'codriver', 'party') else 'ranked'), None
         if m['mode'] == 'custom':
             ig_custom.refresh(a, force=True)
         elif m['mode'] == 'codriver':
             cs = getattr(a, 'casual', None)
             if cs is not None:
                 cs.refresh(force=True)
+        elif m['mode'] == 'party':
+            from . import ig_party
+            ig_party.opened(ig)
     elif action.startswith('cu_'):          # CUSTOM's own (ig_custom.py)
         ig_custom.click(ig, m, action, arg)
     elif action == 'page':                  # SERIES / RESULTS
