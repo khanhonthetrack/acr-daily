@@ -3746,6 +3746,12 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             f = None
         self.last_frame = f
         now = time.monotonic()
+        roam = getattr(self, 'roam', None)            # (the school's FREE ROAM: its activities judged, roam.py)
+        if roam is not None:
+            try:
+                roam.feed(f, now)
+            except Exception:
+                pass
         if f is not None or getattr(self.shm, 'unloaded', False):
             self._game_at = now            # the game is open: on a stage or in its menus (_game_open)
         self.auto_rec.feed(f, now)

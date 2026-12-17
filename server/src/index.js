@@ -140,6 +140,7 @@ import { remixApi } from './remixstages.js';
 import { stageVotesApi } from './stagevotes.js';
 import { remixerPage } from './remixerpage.js';
 import { licencesApi } from './licences.js';
+import { roamApi } from './roam.js';
 import { qrApi, qrPage, readCode } from './qrlogin.js';
 import { careerApi, careerTick } from './career.js';
 import { licencesPage } from './licencespage.js';
@@ -2097,6 +2098,10 @@ async function route(req, env, ctx, L) {
     }
     if (path === '/api/remix') {                         // remixed stages for organizers (src/remixstages.js)
       const res = await remixApi(req, env, path, await playerFrom(req, env), Date.now(), ttDeps(env));
+      if (res) return res;
+    }
+    if (path === '/api/roam' || path.startsWith('/api/roam/')) {   // the school's FREE ROAM boards (src/roam.js)
+      const res = await roamApi(req, env, path, await playerFrom(req, env), sameSite(req, url), Date.now(), { json, err });
       if (res) return res;
     }
     if (path === '/api/licences' || path.startsWith('/api/licences/')) {   // CAREER > LICENCES (src/licences.js)

@@ -1,0 +1,309 @@
+"""FREE ROAM in the school (roam.py, catmouse.py, roamtalk.py, ig_roam.py; the user, 17 Dec 2026): the day's tasks,
+the school's roads read from its mod, a speed trap, a timed lap, a drift zone, airtime, a teleport that stops a run,
+CAT AND MOUSE from the circle to the catch, the proximity chat's reach, the voice's fall-off, the overlay and the page."""
+import math
+import os
+import sys
+import tempfile
+import unittest
+from types import SimpleNamespace as NS
+from unittest import mock
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from acr_daily import catmouse, ig_practice, ig_roam, ingamekit, roam, roamtalk, school, settings  # noqa: E402
+from acr_daily.telemetry import Frame  # noqa: E402
+
+TRACK = 'Hokkaido Japan Rally School (Fre'
+
+
+def square(n=100, side=400.0):
+    """A square loop, side m, n points a side, counter-clockwise, starting mid-side at (0, side / 2) going +z (a real
+    loop's start line is on a straight)."""
+    pts = []
+    corners = [(0, 0), (0, side), (-side, side), (-side, 0)]
+    for k in range(4):
+        (x0, z0), (x1, z1) = corners[k], corners[(k + 1) % 4]
+        for i in range(n):
+            f = i / n
+            pts.append((x0 + (x1 - x0) * f, z0 + (z1 - z0) * f, 400.0))
+    pts = pts[n // 2:] + pts[:n // 2]
+    pts.append(pts[0])
+    return roam.Road('tarmac loop', pts, True)
+
+
+def straight(length=1500.0):
+    return roam.Road('connector', [(0.0, -1000.0 + i * 4.0, 350.0) for i in range(int(length / 4) + 1)], False)
+
+
+def frame(t, x, z, speed, heading=0.0, air=False, track=TRACK):
+    return Frame(t, 0, 1000, x, z, speed, 'Peugeot 208 Rally4', track, heading=heading, airborne=air)
+
+
+def app(sid='1', name='Ann'):
+    a = NS(s={'steamId': sid, 'name': name, 'school': {}}, watch=None, last_frame=None, api=None, ghostcars=None)
+    a._school_lessons = NS(look=lambda: None)
+    return a
+
+
+def heading_for(dx, dz):
+    """The telemetry's heading of a car pointing along (dx, dz): forward = (-sin h, cos h)."""
+    return math.atan2(-dx, dz)
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        p = mock.patch.object(settings, 'DIR', tempfile.mkdtemp())
+        p.start()
+        self.addCleanup(p.stop)
+
+    def roam(self, a=None, roads=None):
+        roads = roads if roads is not None else {'tarmac loop': square(), 'connector': straight()}
+        r = roam.Roam(a or app(), roads=roads, spawns={'tarmac_plaza': (5000.0, 5000.0)})
+        return r
+
+    def drive(self, r, pts, speed=100.0, t0=0.0, dt=0.05, heading=None, air=None):
+        """Feed frames along pts (x, z), each dt apart; heading follows the path unless given."""
+        t = t0
+        for i, (x, z) in enumerate(pts):
+            if heading is not None:
+                h = heading
+            elif i + 1 < len(pts):
+                h = heading_for(pts[i + 1][0] - x, pts[i + 1][1] - z)
+            r.app.last_frame = f = frame(t, x, z, speed, h, air(i) if air else False)
+            r.feed(f, now=t)
+            t += dt
+        return t
+
+
+def line(a, b, step):
+    n = max(1, int(math.dist(a, b) / step))
+    return [(a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n) for i in range(n + 1)]
+
+
+class Tasks(unittest.TestCase):
+    def test_three_of_different_kinds_the_same_for_everyone(self):
+        for day in ('2026-12-17', '2026-12-18', '2027-01-01'):
+            t = roam.daily_tasks(day)
+            self.assertEqual(len(t), 3)
+            self.assertEqual(len({x['kind'] for x in t}), 3)
+            self.assertEqual(t, roam.daily_tasks(day))
+        self.assertNotEqual(roam.daily_tasks('2026-12-17'), roam.daily_tasks('2026-12-18'))
+
+
+class Map(unittest.TestCase):
+    def test_the_schools_lua_read(self):
+        lua = ('return {\n    { name = "snow loop", len = 2001.0, step = 4.0, loop = true, pts = { %s } },\n}' %
+               ', '.join('%d, %d, 59000' % (-90000 + i * 400, 157000) for i in range(30)))
+        roads = roam.parse_lua_roads(lua)
+        self.assertEqual(list(roads), ['snow loop'])
+        r = roads['snow loop']
+        self.assertTrue(r.loop)
+        self.assertEqual((r.x[0], r.z[0], r.h[0]), (-900.0, 1570.0, 590.0), 'map cm -> telemetry m (x, map y as z)')
+        self.assertAlmostEqual(r.length, 29 * 4.0)
+        sp = roam.parse_lua_spawns('{ name = "gravel_plaza", label = "G", surface = "Gravel", x = -36256, y = 86846, z = 48395, yaw = 257.0 },')
+        self.assertEqual(sp, {'gravel_plaza': (-362.56, 868.46)})
+
+    def test_way_words(self):
+        self.assertEqual(roam.way_word(0.0, 0, 0, (0, 100)), 'AHEAD')
+        self.assertEqual(roam.way_word(0.0, 0, 0, (0, -100)), 'BEHIND')
+        self.assertEqual(roam.way_word(0.0, 0, 0, (100, 0)), 'LEFT', 'telemetry.py: left of a car going +z is +x')
+        self.assertEqual(roam.way_word(0.0, 0, 0, (-100, 0)), 'RIGHT')
+
+    def test_slip(self):
+        self.assertLess(roam.slip_deg(heading_for(0, 1), 0, 1), 0.01)
+        self.assertAlmostEqual(roam.slip_deg(heading_for(1, 1), 0, 1), 45, places=3)
+
+
+class Activities(Base):
+    def test_speed_trap_best_and_result(self):
+        r = self.roam()
+        self.drive(r, line((0, 0), (0, 60), 4) , speed=50)          # (connector at 1030 m = z 30: crossed at 50)
+        self.assertEqual(r.best('trap-connector'), 50)
+        self.assertEqual(r.recent(r.prev[0])['words'], 'PINE STRAIGHT')
+        self.drive(r, line((0, 60), (0, 0), 4), speed=80, t0=20)   # (the other way counts too)
+        self.assertEqual(r.best('trap-connector'), 80)
+        self.assertIn('NEW BEST', r.recent(r.prev[0])['sub'])
+        self.assertEqual(r.day()['trap'], 80)
+
+    def test_a_flying_lap_timed_and_a_second_one_started(self):
+        r = self.roam(roads={'tarmac loop': square()})
+        side = 400.0
+        loop = line((0, 180), (0, side), 2) + line((0, side), (-side, side), 2) + line((-side, side), (-side, 0), 2) + \
+            line((-side, 0), (0, 0), 2) + line((0, 0), (0, 230), 2)
+        self.drive(r, loop, dt=0.05)
+        self.assertIsNotNone(r.best('lap-tarmac'))
+        # 1600 m in points 2 m apart, 0.05 s each: 40 s
+        self.assertAlmostEqual(r.best('lap-tarmac') / 1000.0, 40.0, delta=0.3)
+        self.assertIsNotNone(r.run, 'the next flying lap already going')
+        self.assertEqual(r.day()['lap'], 1)
+
+    def test_a_shortcut_is_not_a_lap(self):
+        r = self.roam(roads={'tarmac loop': square()})
+        self.drive(r, line((0, 180), (0, 380), 2) + line((0, 380), (0, 180), 2) + line((0, 180), (0, 260), 2))   # (out, back, out)
+        self.assertIsNone(r.best('lap-tarmac'))
+
+    def test_a_teleport_stops_a_run(self):
+        r = self.roam(roads={'tarmac loop': square()})
+        self.drive(r, line((0, 180), (0, 300), 2))
+        self.assertIsNotNone(r.run)
+        self.drive(r, [(-400, 200), (-400, 202)], t0=100)
+        self.assertIsNone(r.run)
+
+    def test_drift_zone_points_only_sideways(self):
+        # (6400 m from (0, 800) going +z: the zone, 1051..1351 m along, on the top side, x -251..-551, going -x)
+        r = self.roam(roads={'tarmac loop': square(n=400, side=1600.0)})
+        pts = line((-200, 1600), (-600, 1600), 2)
+        self.drive(r, pts, speed=60, heading=heading_for(-1, 1))          # (45 deg off the road all the way)
+        self.assertGreater(r.best('drift-tarmac'), 1000)
+        self.assertGreater(r.day()['drift'], 5)
+        with mock.patch.object(settings, 'DIR', tempfile.mkdtemp()):         # (a driver of their own)
+            r2 = self.roam(roads={'tarmac loop': square(n=400, side=1600.0)})
+            self.drive(r2, pts, speed=60)                                    # (straight: no points)
+            self.assertEqual(r2.recent(r2.prev[0])['sub'], '0 pts')
+
+    def test_airtime(self):
+        r = self.roam()
+        self.drive(r, line((5000, 5000), (5000, 5100), 2), air=lambda i: 5 <= i < 30)   # (25 frames: 1.25 s)
+        self.assertAlmostEqual(r.best('airtime'), 1250, delta=60)
+
+    def test_daily_task_done(self):
+        r = self.roam()
+        with mock.patch.object(roam, 'daily_tasks', return_value=[{'id': 'speed-130', 'kind': 'speed', 'need': 130, 'words': 'Reach 130 km/h'},
+                                                                  {'id': 'visit-3', 'kind': 'visit', 'need': 3, 'words': 'Visit'},
+                                                                  {'id': 'air-1', 'kind': 'air', 'need': 1, 'words': 'Fly'}]):
+            self.drive(r, line((5000, 4000), (5000, 4100), 4), speed=140)
+            self.assertEqual([t['done'] for t in r.tasks()], [True, False, False])
+            self.assertEqual(r.recent(r.prev[0])['words'], 'DAILY TASK DONE')
+
+    def test_not_in_the_school_or_watching_nothing(self):
+        r = self.roam()
+        self.drive(r, line((0, 0), (0, 60), 4), speed=50, t0=0) if False else None
+        f = frame(0, 0, 0, 50, track='Wales Hafren South')
+        r.feed(f, now=0)
+        self.assertFalse(r.on)
+        r.app.watch = NS(on=True)
+        r.feed(frame(1, 0, 0, 50), now=1)
+        self.assertFalse(r.on)
+
+
+class Talk(Base):
+    def test_chat_seen_near_only(self):
+        a = app()
+        a.last_frame = frame(0, 0, 0, 0)
+        t = roamtalk.RoamTalk(a)
+        t.got('2', 'j{"k":"chat","b":"hi there","x":100,"z":0,"n":"Ben"}', now=1)
+        t.got('3', 'j{"k":"chat","b":"far away","x":900,"z":0,"n":"Cid"}', now=1)
+        self.assertEqual([(x['name'], x['body'], round(x['m'])) for x in t.shown(now=2)], [('Ben', 'hi there', 100)])
+        self.assertEqual(t.shown(now=100), [], 'gone after a minute')
+
+    def test_voice_falls_off(self):
+        self.assertEqual(roamtalk.voice_gain(5), 1.0)
+        self.assertEqual(roamtalk.voice_gain(roamtalk.VOICE_FAR_M), 0.0)
+        self.assertEqual(roamtalk.voice_gain(None), 0.0)
+        self.assertTrue(0 < roamtalk.voice_gain(60) < 1)
+
+    def test_other_messages_pass_on_to_a_crew(self):
+        got = []
+        link = NS(on_crew=lambda sid, b: got.append(b), room=school.ROAM)
+        a = app()
+        a.ghostcars = NS(live=link)
+        t = roamtalk.RoamTalk(a)
+        t._wire(link)
+        link.on_crew('2', 'vAAAA')                  # (a COPILOT crew's voice: theirs)
+        link.on_crew('2', 'Sj{"k":"chat","b":"x","x":0,"z":0}')
+        self.assertEqual(got, ['vAAAA'])
+
+
+class Cat(Base):
+    def test_a_round_from_the_circle_to_the_catch(self):
+        a = app('1', 'Ann')
+        r = self.roam(a)
+        r.on = True
+        said = []
+        talk = NS(handlers={}, send=lambda d: said.append(dict(d)))
+        cm = catmouse.CatMouse(a, talk, r)
+        here = {'1': (5000.0, 5000.0, 'Ann'), '2': (5005.0, 5000.0, 'Ben')}
+        cm.positions = lambda now: dict(here)
+        cm.tick(0)
+        cm.tick(catmouse.GATHER_S + 0.1)
+        st = cm.state
+        self.assertEqual(st['ph'], 'count')
+        self.assertTrue(cm.host)
+        self.assertEqual(sorted([st['mouse']] + st['cats']), ['1', '2'])
+        t0 = catmouse.GATHER_S + 0.1
+        mouse, cat = st['mouse'], st['cats'][0]
+        cm.tick(t0 + catmouse.COUNT_S + 1)
+        self.assertEqual(cm.state['ph'], 'run')
+        here[mouse] = (5300.0, 5000.0, 'm')            # (the mouse away; the cat still waiting out its head start)
+        cm.tick(t0 + catmouse.COUNT_S + 5)
+        self.assertGreater(cm.state['free_in'], 0)
+        here[cat] = (5295.0, 5000.0, 'c')              # (caught after the head start)
+        cm.tick(t0 + catmouse.COUNT_S + catmouse.HEAD_S + 1)
+        self.assertEqual((cm.state['ph'], cm.state['win'], cm.state['by']), ('end', 'cats', cat))
+        self.assertIn('caught', cm.view(t0 + 30)['line'])
+        cm.tick(t0 + catmouse.COUNT_S + catmouse.HEAD_S + 1 + catmouse.END_S + 1)
+        self.assertEqual(cm.state['ph'], 'done')
+        self.assertTrue(any(s['ph'] == 'end' for s in said), 'the end said to everyone')
+        self.assertEqual(r.day()['catmouse'], 1)
+
+    def test_the_mouse_escapes(self):
+        a = app('1', 'Ann')
+        r = self.roam(a)
+        r.on = True
+        cm = catmouse.CatMouse(a, NS(handlers={}, send=lambda d: None), r)
+        cm.positions = lambda now: {'1': (5000.0, 5000.0, 'Ann'), '2': (5000.0, 5010.0, 'Ben')}
+        cm.tick(0)
+        cm.tick(catmouse.GATHER_S + 0.1)
+        t0 = catmouse.GATHER_S + 0.1
+        mouse = cm.state['mouse']
+        far = {'1': (5000.0, 5000.0, 'Ann'), '2': (5000.0, 5010.0, 'Ben')}
+        far[mouse] = (9000.0, 9000.0, 'm')
+        cm.positions = lambda now: dict(far)
+        cm.tick(t0 + catmouse.COUNT_S + 1)
+        cm.tick(t0 + catmouse.COUNT_S + catmouse.ROUND_S + 1)
+        self.assertEqual(cm.state['win'], 'mouse')
+
+    def test_a_guest_shows_what_the_host_says_and_forgets_a_silent_host(self):
+        a = app('2', 'Ben')
+        r = self.roam(a)
+        r.on = True
+        talk = NS(handlers={}, send=lambda d: None)
+        cm = catmouse.CatMouse(a, talk, r)
+        cm.positions = lambda now: {'2': (5000.0, 5000.0, 'Ben'), '1': (5100.0, 5000.0, 'Ann')}
+        talk.handlers['cm']('1', 'Ann', {'k': 'cm', 'r': '1-1', 'ph': 'run', 'mouse': '1', 'cats': ['2'], 'left': 90000,
+                                         'free_in': 0, 'names': {'1': 'Ann', '2': 'Ben'}})
+        v = cm.view()
+        self.assertEqual(v['title'], 'CATCH ANN')
+        cm.state_at -= catmouse.STALE_S + 1
+        cm.tick()
+        self.assertIsNone(cm.state)
+
+
+class Pages(Base):
+    def test_overlay_and_page_draw(self):
+        a = app()
+        r = self.roam(a)
+        a.roam, a.roamtalk = r, roamtalk.RoamTalk(a)
+        a.catmouse = catmouse.CatMouse(a, a.roamtalk, r)
+        a.catmouse.positions = lambda now: {}
+        self.drive(r, line((0, 0), (0, 60), 4), speed=50)
+        ig = NS(app=a)
+        node = ig_roam.overlay(ig, now=r.prev[0])
+        self.assertEqual(ingamekit.check(node), [])
+        self.assertIn('PINE STRAIGHT', str(node))
+        self.assertIn('DAILY TASKS', str(node))
+        r.on = False
+        self.assertIsNone(ig_roam.overlay(ig))
+        r.boards = {'trap-connector': [{'rank': 1, 'name': 'Ben', 'value': 160}]}
+        a.licences, a.save_settings = None, lambda: None
+        ig2 = NS(app=a, m={'practice': {'sub': 'school'}}, mem=lambda k: ig2.m.setdefault(k, {}))
+        a.school = NS(state=lambda: 'ready', busy=None, frac=None, error=None, who=None, ready=lambda: True, refresh_who=lambda: None)
+        with mock.patch.object(ig_practice, 'picture', return_value=None):
+            page = ig_practice.page(ig2)
+        self.assertEqual(ingamekit.check(page), [])
+        self.assertIn('Ben', str(page))
+        self.assertIn('CAT AND MOUSE', str(page))
+
+
+if __name__ == '__main__':
+    unittest.main()

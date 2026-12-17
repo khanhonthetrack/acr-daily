@@ -1,0 +1,574 @@
+"""FREE ROAM in SAPPORO TEINE RALLY SCHOOL (the user, 17 Dec 2026: "in free roam mode only design and add activities
+similar to Forza Horizon ... some daily tasks (reach some speed), no credits yet; timed stage challenges which go on
+some leaderboard for fun; cat and mouse; more", then "a proximity based chat"). Everything is judged by the app from the
+game's telemetry (20 frames a second: where the car is, its speed, its heading, whether it is in the air) and the school's
+own map of its roads, read from its installed mod (school_roads.lua: uzu's, in map centimetres; the telemetry's metres
+are those / 100, its z the map's y).
+
+The activities (only while driving freely in the school: not in a lesson, not while watching):
+  SPEED TRAPS   a point on a straight: your speed as you pass it (either way).
+  DRIFT ZONES   300 m of the loops' twistiest roads, in the loop's own direction: points for every metre driven sideways
+                (the car's heading at least DRIFT_DEG off its path, at DRIFT_KMH or more), times the speed.
+  TIMED         the HILL CLIMB (the road from the entrance up to the snow plaza, 4 km, 240 m up) and a flying lap of
+                each loop (tarmac, gravel, snow), from their own start lines, every quarter passed in order.
+  AIRTIME       the longest time with all four wheels off the ground, anywhere.
+  DAILY TASKS   three a day (UTC), the same for everyone (DAILY_POOL, picked by the day): reach a speed, drive so far,
+                drift so long, pass a trap so fast, finish a lap, visit the plazas, fly so long, play cat and mouse.
+Each result is the driver's own best (kept in roam.json) and, signed in, sent to the server's boards (src/roam.js).
+
+CAT AND MOUSE (catmouse.py) and the proximity chat and voice (roamtalk.py) go through the live relay's room of the
+school's free drive (school.ROAM).
+"""
+import hashlib
+import json
+import math
+import os
+import re
+import threading
+import time
+
+from . import settings
+from .i18n import _
+
+DRIFT_DEG, DRIFT_KMH = 15.0, 30.0
+GATE_HALF_W = 14.0                    # a line across the road: this far either side of its middle counts
+OFF_ROAD_M, OFF_ROAD_S = 25.0, 3.0    # a timed run is over when the car is this far off its road this long
+JUMP_M = 60.0                         # the car moved this far between two frames: a respawn or the school's teleport
+STILL_S = 30.0                        # a timed run standing this long: over
+VISIT_M = 45.0
+EVENT_S = 6.0                         # a result shown this long
+FILE = 'roam.json'
+
+# where they are: road, metres along it (the school's own roads, school_roads.lua; their lengths 17 Dec 2026: connector
+# 3975 m from the entrance up to the snow plaza, tarmac loop 2472, gravel loop 2939, snow loop 2000)
+TRAPS = (
+    {'id': 'trap-connector', 'name': _('PINE STRAIGHT'), 'road': 'connector', 'at': 1030},
+    {'id': 'trap-tarmac', 'name': _('TARMAC STRAIGHT'), 'road': 'tarmac loop', 'at': 1030},
+    {'id': 'trap-gravel', 'name': _('GRAVEL STRAIGHT'), 'road': 'gravel loop', 'at': 135},
+    {'id': 'trap-snow', 'name': _('SNOW STRAIGHT'), 'road': 'snow loop', 'at': 170},
+)
+DRIFTS = (
+    {'id': 'drift-tarmac', 'name': _('TARMAC ESSES'), 'road': 'tarmac loop', 'from': 1051, 'to': 1351},
+    {'id': 'drift-gravel', 'name': _('GRAVEL HAIRPINS'), 'road': 'gravel loop', 'from': 2379, 'to': 2679},
+    {'id': 'drift-snow', 'name': _('SNOW BENDS'), 'road': 'snow loop', 'from': 1467, 'to': 1767},
+)
+RUNS = (
+    {'id': 'climb', 'name': _('HILL CLIMB'), 'road': 'connector', 'from': 5, 'to': -5},
+    {'id': 'lap-tarmac', 'name': _('TARMAC LAP'), 'road': 'tarmac loop', 'lap': True},
+    {'id': 'lap-gravel', 'name': _('GRAVEL LAP'), 'road': 'gravel loop', 'lap': True},
+    {'id': 'lap-snow', 'name': _('SNOW LAP'), 'road': 'snow loop', 'lap': True},
+)
+AIR = {'id': 'airtime', 'name': _('AIRTIME')}
+PLAZAS = (('tarmac_plaza', _('TARMAC PLAZA')), ('gravel_plaza', _('GRAVEL PLAZA')), ('snow_plaza', _('SNOW PLAZA')))
+# the boards: kind ('kmh' the higher the better, 'ms' the lower, 'pts' the higher), their names
+BOARDS = {**{t['id']: ('kmh', t['name']) for t in TRAPS}, **{d['id']: ('pts', d['name']) for d in DRIFTS},
+          **{r['id']: ('ms', r['name']) for r in RUNS}, AIR['id']: ('ms_hi', AIR['name'])}
+
+# the daily tasks: (kind, what it needs, its words); three a day, picked by the day
+DAILY_POOL = (
+    ('speed', 130, _('Reach %d km/h')), ('speed', 150, _('Reach %d km/h')), ('speed', 165, _('Reach %d km/h')),
+    ('distance', 5, _('Drive %d km in the school')), ('distance', 10, _('Drive %d km in the school')),
+    ('drift', 20, _('Drift for %d seconds in all')), ('drift', 45, _('Drift for %d seconds in all')),
+    ('trap', 120, _('Pass any speed trap at %d km/h')), ('trap', 140, _('Pass any speed trap at %d km/h')),
+    ('lap', 1, _('Finish a lap of any loop')), ('climb', 1, _('Finish the HILL CLIMB')),
+    ('visit', 3, _('Visit all three plazas')), ('air', 1, _('Fly for %d second')),
+    ('driftzone', 1500, _('Score %d in a drift zone')), ('catmouse', 1, _('Play a round of CAT AND MOUSE')),
+)
+
+
+def today(now=None):
+    return time.strftime('%Y-%m-%d', time.gmtime(now))
+
+
+def daily_tasks(day):
+    """The day's three tasks (the same for everyone): [{'id', 'kind', 'need', 'words'}], three of different kinds."""
+    seed = int(hashlib.sha256(('acr-roam|' + day).encode()).hexdigest(), 16)
+    order = sorted(range(len(DAILY_POOL)), key=lambda i: hashlib.sha256(('%d|%d' % (seed, i)).encode()).hexdigest())
+    out, kinds = [], set()
+    for i in order:
+        kind, need, words = DAILY_POOL[i]
+        if kind in kinds:
+            continue
+        kinds.add(kind)
+        out.append({'id': '%s-%s' % (kind, need), 'kind': kind, 'need': need,
+                    'words': words % need if '%d' in words else words})
+        if len(out) == 3:
+            break
+    return out
+
+
+# ---------------------------------------------------------------------- the school's map
+class Road:
+    """A road as a line of points (x, z, height in metres), every ~4 m."""
+
+    def __init__(self, name, pts, loop):
+        self.name, self.loop = name, loop
+        self.x = [p[0] for p in pts]
+        self.z = [p[1] for p in pts]
+        self.h = [p[2] for p in pts]
+        self.cum = [0.0]
+        for i in range(1, len(pts)):
+            self.cum.append(self.cum[-1] + math.hypot(self.x[i] - self.x[i - 1], self.z[i] - self.z[i - 1]))
+        self.length = self.cum[-1]
+
+    def _idx(self, s):
+        if self.loop:
+            s %= self.length
+        s = min(max(s, 0.0), self.length)
+        lo, hi = 0, len(self.cum) - 1
+        while lo < hi - 1:
+            mid = (lo + hi) // 2
+            if self.cum[mid] <= s:
+                lo = mid
+            else:
+                hi = mid
+        return lo, s
+
+    def at(self, s):
+        """(x, z, tx, tz): the point s metres along and the road's way there (a unit vector)."""
+        i, s = self._idx(s)
+        j = min(i + 1, len(self.x) - 1)
+        if j == i:
+            i, j = i - 1, i
+        seg = max(1e-6, self.cum[j] - self.cum[i])
+        f = (s - self.cum[i]) / seg
+        tx, tz = (self.x[j] - self.x[i]) / seg, (self.z[j] - self.z[i]) / seg
+        return self.x[i] + tx * seg * f, self.z[i] + tz * seg * f, tx, tz
+
+    def nearest(self, x, z, hint=None, span=40):
+        """(s, how far off the road in m) for the point x, z: searched around the hint (a point index) when given."""
+        n = len(self.x)
+        rng = range(n) if hint is None else (k % n if self.loop else min(max(k, 0), n - 1)
+                                             for k in range(hint - span, hint + span))
+        best, bi = 1e18, 0
+        for k in rng:
+            d = (self.x[k] - x) ** 2 + (self.z[k] - z) ** 2
+            if d < best:
+                best, bi = d, k
+        return self.cum[bi], math.sqrt(best), bi
+
+
+def parse_lua_roads(text):
+    """school_roads.lua -> {name: Road} (its points in map cm: x, y, height)."""
+    out = {}
+    for m in re.finditer(r'name = "([^"]+)", len = [\d.]+, step = [\d.]+, loop = (true|false), pts = \{([^}]*)\}', text):
+        nums = [float(v) for v in m.group(3).split(',') if v.strip()]
+        pts = [(nums[i] / 100.0, nums[i + 1] / 100.0, nums[i + 2] / 100.0) for i in range(0, len(nums) - 2, 3)]
+        if len(pts) > 10:
+            out[m.group(1)] = Road(m.group(1), pts, m.group(2) == 'true')
+    return out
+
+
+def parse_lua_spawns(text):
+    """school_spawns.lua -> {name: (x, z)} in metres."""
+    out = {}
+    for m in re.finditer(r'name = "([^"]+)".*?x = (-?[\d.]+), y = (-?[\d.]+)', text):
+        out[m.group(1)] = (float(m.group(2)) / 100.0, float(m.group(3)) / 100.0)
+    return out
+
+
+def load_map(game):
+    """The school's roads and spawn points from its installed mod: ({name: Road}, {spawn: (x, z)}), or ({}, {})."""
+    d = os.path.join(game or '', 'acr', 'Binaries', 'Win64', 'ue4ss', 'Mods', 'SapporoTeineRallySchool', 'Scripts')
+    try:
+        with open(os.path.join(d, 'school_roads.lua'), encoding='utf-8') as f:
+            roads = parse_lua_roads(f.read())
+    except OSError:
+        roads = {}
+    try:
+        with open(os.path.join(d, 'school_spawns.lua'), encoding='utf-8') as f:
+            spawns = parse_lua_spawns(f.read())
+    except OSError:
+        spawns = {}
+    return roads, spawns
+
+
+# ---------------------------------------------------------------------- the car, frame to frame
+def slip_deg(heading, dx, dz):
+    """The angle between where the car points (telemetry.py: forward = (-sin h, cos h)) and where it goes, 0..180."""
+    if dx * dx + dz * dz < 1e-6:
+        return 0.0
+    fx, fz = -math.sin(heading), math.cos(heading)
+    move = math.atan2(dx, dz)
+    point = math.atan2(fx, fz)
+    return abs(math.degrees((move - point + math.pi) % (2 * math.pi) - math.pi))
+
+
+def fmt_ms(ms):
+    ms = int(ms)
+    return '%d:%02d.%d' % (ms // 60000, ms // 1000 % 60, ms // 100 % 10)
+
+
+def fmt(kind, v):
+    if kind == 'kmh':
+        return _('%d km/h') % v
+    if kind == 'pts':
+        return _('%d pts') % v
+    if kind == 'ms_hi':
+        return '%.1f s' % (v / 1000.0)
+    return fmt_ms(v)
+
+
+def better(kind, new, old):
+    if old is None:
+        return True
+    return new < old if kind == 'ms' else new > old
+
+
+class _Gate:
+    """A line across a road at s: crossed between two frames when the car's side of it changes, near its middle."""
+
+    def __init__(self, road, s):
+        self.road, self.s = road, s
+        self.x, self.z, self.tx, self.tz = road.at(s)
+
+    def side(self, x, z):
+        return (x - self.x) * self.tx + (z - self.z) * self.tz
+
+    def crossed(self, a, b):
+        """a, b: (x, z) before and now -> +1 crossed the road's way, -1 against it, 0 not; and the fraction between."""
+        sa, sb = self.side(*a), self.side(*b)
+        if (sa < 0) == (sb < 0) or sa == sb:
+            return 0, 0.0
+        f = sa / (sa - sb)
+        px, pz = a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f
+        lat = abs((px - self.x) * -self.tz + (pz - self.z) * self.tx)
+        if lat > GATE_HALF_W:
+            return 0, 0.0
+        return (1 if sb > sa else -1), f
+
+
+class Roam:
+    """The app's free roam: fed every frame (App._tick), judges the activities, keeps the day's tasks and bests."""
+
+    def __init__(self, app, game=None, roads=None, spawns=None):
+        self.app = app
+        self._map_at = time.monotonic()
+        if roads is None:
+            roads, spawns = load_map(game)
+        self.set_map(roads, spawns)
+        self.prev = None                  # the last frame: (t, x, z, speed)
+        self.run = None                   # a timed run going: {'def', 't0', 'quarters': set, 'hint', 'off_since', 'still'}
+        self.zone = None                  # a drift zone going: {'def', 'pts', 'hint'}
+        self.air_since = None
+        self.event = None                 # the result on screen: {'words', 'sub', 'good', 'at'}
+        self.queue = []                   # ... and the ones waiting their turn (recent)
+        self.drift_since = None
+        self.on = False                   # driving freely in the school now (fed() decides)
+        self.data = self._load()
+        self.boards = None                # the server's: {id: [{'name', 'value', ...}]}, fetched now and then
+        self._boards_at = -1e9
+        self._sending = False
+
+    def set_map(self, roads, spawns):
+        """The school's roads and spawn points (load_map), and the activities placed on them."""
+        self.roads, self.spawns = roads or {}, spawns or {}
+        roads = self.roads
+        self.traps = [dict(t, gate=_Gate(roads[t['road']], t['at'])) for t in TRAPS if t['road'] in roads]
+        self.drifts = []
+        for d in DRIFTS:
+            if d['road'] in roads:
+                self.drifts.append(dict(d, a=_Gate(roads[d['road']], d['from']), b=_Gate(roads[d['road']], d['to'])))
+        self.runs = []
+        for r in RUNS:
+            road = roads.get(r['road'])
+            if road is None:
+                continue
+            if r.get('lap'):
+                a = b = _Gate(road, 0.0)
+            else:
+                a, b = _Gate(road, r['from']), _Gate(road, road.length + r['to'])
+            self.runs.append(dict(r, a=a, b=b, length=road.length if r.get('lap') else road.length + r['to'] - r['from']))
+        self.run = self.zone = None
+
+    # ---- what is kept: the day's progress and my bests
+    def _path(self):
+        return os.path.join(settings.DIR, FILE)
+
+    def _load(self):
+        try:
+            with open(self._path(), encoding='utf-8') as f:
+                d = json.load(f)
+            return d if isinstance(d, dict) else {}
+        except (OSError, ValueError):
+            return {}
+
+    def _save(self):
+        try:
+            os.makedirs(settings.DIR, exist_ok=True)
+            with open(self._path() + '.tmp', 'w', encoding='utf-8') as f:
+                json.dump(self.data, f)
+            os.replace(self._path() + '.tmp', self._path())
+        except OSError:
+            pass
+
+    def day(self, when=None):
+        """Today's progress: {'date', 'speed', 'distance', 'drift', 'trap', 'lap', 'climb', 'visit': [...], 'air',
+        'driftzone', 'catmouse', 'done': [task ids]}, a new one each day."""
+        d = today(when)                   # (when: the wall clock's seconds; None: now. Never the monotonic one)
+        p = self.data.get('day')
+        if not isinstance(p, dict) or p.get('date') != d:
+            p = self.data['day'] = {'date': d, 'speed': 0, 'distance': 0.0, 'drift': 0.0, 'trap': 0, 'lap': 0,
+                                    'climb': 0, 'visit': [], 'air': 0.0, 'driftzone': 0, 'catmouse': 0, 'done': []}
+        return p
+
+    def tasks(self):
+        """The day's tasks with how far: [{'id', 'words', 'done', 'have', 'need'}]."""
+        p = self.day()
+        out = []
+        for t in daily_tasks(p['date']):
+            have = len(p['visit']) if t['kind'] == 'visit' else p.get(t['kind'], 0)
+            out.append(dict(t, have=have, done=t['id'] in p['done']))
+        return out
+
+    def best(self, board):
+        return (self.data.get('best') or {}).get(board)
+
+    # ---- every frame
+    def feed(self, f, now=None):
+        """A telemetry frame (App._tick, 20 a second): judged when driving freely in the school."""
+        from . import school
+        now = time.monotonic() if now is None else now
+        w = getattr(self.app, 'watch', None)
+        free = (f is not None and school.is_track(getattr(f, 'track', None)) and not (w is not None and w.on)
+                and school.room(self.app) == school.ROAM)
+        self.on = bool(free)
+        if not free:
+            self.prev, self.run, self.zone, self.air_since, self.drift_since = None, None, None, None, None
+            return
+        if not self.roads and now - self._map_at > 60:
+            self._map_at = now                 # (the school put in since the app started: its map read now)
+            self.set_map(*load_map(school.of(self.app).game()))
+        t = getattr(f, 't', now) or now
+        cur = (t, f.x, f.z, f.speed)
+        prev, self.prev = self.prev, cur
+        p = self.day()
+        if prev is None:
+            self.run = self.zone = None            # (where the car was is not known: nothing goes on across it)
+            return
+        dt = max(0.0, t - prev[0])
+        dist = math.hypot(f.x - prev[1], f.z - prev[2])
+        if dist > JUMP_M or dt > 1.0:          # (a respawn, the school's teleport, a pause: nothing across it counts)
+            self.run, self.zone, self.air_since, self.drift_since = None, None, None, None
+            return
+        a, b = (prev[1], prev[2]), (f.x, f.z)
+        p['distance'] += dist / 1000.0
+        if f.speed > p['speed']:
+            p['speed'] = int(f.speed)
+        # drifting: the car's heading off its path
+        sideways = f.speed >= DRIFT_KMH and dist > 0.05 and slip_deg(getattr(f, 'heading', 0.0), b[0] - a[0], b[1] - a[1]) >= DRIFT_DEG
+        if sideways:
+            p['drift'] += dt
+        # in the air
+        if getattr(f, 'airborne', False):
+            if self.air_since is None:
+                self.air_since = t
+        elif self.air_since is not None:
+            ms = int((t - self.air_since) * 1000)
+            self.air_since = None
+            if ms >= 500:
+                p['air'] = max(p['air'], ms / 1000.0)
+                self._result(AIR['id'], ms, now)
+        # the plazas
+        for key, _name in PLAZAS:
+            sp = self.spawns.get(key)
+            if sp and key not in p['visit'] and math.hypot(f.x - sp[0], f.z - sp[1]) < VISIT_M:
+                p['visit'].append(key)
+        # speed traps
+        for tr in self.traps:
+            d, _f = tr['gate'].crossed(a, b)
+            if d:
+                kmh = int(max(prev[3], f.speed))
+                p['trap'] = max(p['trap'], kmh)
+                self._result(tr['id'], kmh, now)
+        self._drift_zone(a, b, f, dt, dist, sideways, now)
+        self._timed(a, b, prev, cur, f, now)
+        self._check_tasks(now)
+
+    def _drift_zone(self, a, b, f, dt, dist, sideways, now):
+        z = self.zone
+        if z is None:
+            for d in self.drifts:
+                way, _f = d['a'].crossed(a, b)
+                if way > 0:
+                    self.zone = {'def': d, 'pts': 0.0, 'hint': None}
+                    return
+            return
+        d = z['def']
+        road = self.roads[d['road']]
+        s, off, z['hint'] = road.nearest(f.x, f.z, z['hint'])
+        if off > OFF_ROAD_M:
+            self.zone = None
+            self._say(_('DRIFT ZONE'), _('%s: off the road') % d['name'], False, now)
+            return
+        if sideways:
+            z['pts'] += dist * f.speed / 10.0
+        way, _f = d['b'].crossed(a, b)
+        if way > 0:
+            self.zone = None
+            pts = int(z['pts'])
+            p = self.day()
+            p['driftzone'] = max(p['driftzone'], pts)
+            self._result(d['id'], pts, now)
+        elif d['a'].crossed(a, b)[0] < 0:
+            self.zone = None                   # (back out the way it came)
+
+    def _timed(self, a, b, prev, cur, f, now):
+        r = self.run
+        if r is None:
+            for d in self.runs:
+                way, frac = d['a'].crossed(a, b)
+                if way > 0:
+                    self.run = {'def': d, 't0': prev[0] + (cur[0] - prev[0]) * frac, 'quarters': set(), 'hint': None,
+                                'off_since': None, 'still_since': None}
+                    return
+            return
+        d = r['def']
+        road = self.roads[d['road']]
+        s, off, r['hint'] = road.nearest(f.x, f.z, r['hint'])
+        t = cur[0]
+        if off > OFF_ROAD_M:
+            if r['off_since'] is None:
+                r['off_since'] = t
+            if t - r['off_since'] > OFF_ROAD_S:
+                self.run = None
+                self._say(d['name'], _('Off the road: run over'), False, now)
+                return
+        else:
+            r['off_since'] = None
+        if f.speed < 3:
+            if r['still_since'] is None:
+                r['still_since'] = t
+            if t - r['still_since'] > STILL_S:
+                self.run = None
+                return
+        else:
+            r['still_since'] = None
+        start = d['a'].s
+        rel = (s - start) % road.length if road.loop else s - start
+        q = int(4 * rel / max(1.0, d['length']))
+        if 1 <= q <= 3 and (q - 1 in r['quarters'] or q == 1):
+            r['quarters'].add(q)
+        way, frac = d['b'].crossed(a, b)
+        if way > 0 and {1, 2, 3} <= r['quarters']:
+            ms = int(((prev[0] + (cur[0] - prev[0]) * frac) - r['t0']) * 1000)
+            self.run = None
+            p = self.day()
+            p['lap' if d.get('lap') else 'climb'] = 1
+            self._result(d['id'], ms, now)
+            if d.get('lap'):                     # (a flying lap: the next one starts here)
+                self.run = {'def': d, 't0': prev[0] + (cur[0] - prev[0]) * frac, 'quarters': set(), 'hint': r['hint'],
+                            'off_since': None, 'still_since': None}
+
+    # ---- results
+    def _say(self, words, sub, good, now):
+        """A result to show: after the one on screen (a lap and the daily task it did, in the same frame: both seen)."""
+        e = {'words': words, 'sub': sub, 'good': good, 'at': now}
+        cur = self.event
+        if cur is not None and now - cur['at'] < 1.5:
+            self.queue.append(e)
+        else:
+            self.event = e
+
+    def _result(self, board, value, now):
+        kind, name = BOARDS[board]
+        best = self.best(board)
+        new = better(kind, value, best)
+        if new:
+            self.data.setdefault('best', {})[board] = value
+        sub = fmt(kind, value) + ('  ·  ' + _('NEW BEST') if new and best is not None else
+                                  '  ·  ' + _('BEST %s') % fmt(kind, best) if best is not None else '')
+        self._say(name, sub, new, now)
+        self._save()
+        if new:
+            self._send(board, value)
+
+    def _check_tasks(self, now):
+        p = self.day()
+        for t in self.tasks():
+            if not t['done'] and t['have'] >= t['need']:
+                p['done'].append(t['id'])
+                self._say(_('DAILY TASK DONE'), t['words'], True, now)
+                self._save()
+
+    def catmouse_played(self, now=None):
+        self.day()['catmouse'] = 1
+        self._check_tasks(time.monotonic() if now is None else now)
+
+    # ---- the server's boards
+    def _send(self, board, value):
+        api = getattr(self.app, 'api', None)
+        if api is None or not self.app.s.get('token') or not hasattr(api, 'roam_score'):
+            return
+        car = getattr(getattr(self.app, 'last_frame', None), 'car', '') or ''
+
+        def go():
+            try:
+                api.roam_score(board, value, car)
+                self._boards_at = -1e9            # (asked again: mine on it)
+            except Exception:
+                pass
+        threading.Thread(target=go, daemon=True, name='roam-score').start()
+
+    def refresh_boards(self, now=None, every=30.0):
+        now = time.monotonic() if now is None else now
+        api = getattr(self.app, 'api', None)
+        if self._sending or api is None or not hasattr(api, 'roam_boards') or now - self._boards_at < every:
+            return
+        self._boards_at, self._sending = now, True
+
+        def go():
+            try:
+                d = api.roam_boards()
+                self.boards = d.get('boards') if isinstance(d, dict) else None
+            except Exception:
+                pass
+            finally:
+                self._sending = False
+        threading.Thread(target=go, daemon=True, name='roam-boards').start()
+
+    # ---- for the overlay
+    def now_line(self, now=None):
+        """What is going on: (title, words) of a run / zone going, or None."""
+        now = time.monotonic() if now is None else now
+        r = self.run
+        if r is not None:
+            ms = int((self.prev[0] - r['t0']) * 1000) if self.prev else 0
+            best = self.best(r['def']['id'])
+            return r['def']['name'], fmt_ms(max(0, ms)) + ('   ' + _('BEST %s') % fmt_ms(best) if best else '')
+        z = self.zone
+        if z is not None:
+            return z['def']['name'], _('%d pts') % int(z['pts'])
+        return None
+
+    def recent(self, now=None):
+        """The result on screen now (each EVENT_S, the next waiting one after it), or None."""
+        now = time.monotonic() if now is None else now
+        e = self.event
+        if e is not None and now - e['at'] >= EVENT_S and self.queue:
+            e = self.event = dict(self.queue.pop(0), at=now)
+        return e if e is not None and now - e['at'] < EVENT_S else None
+
+    def nearest_start(self, x, z):
+        """The nearest activity start within 400 m: (name, metres, the way to it in the car's terms) or None."""
+        best = None
+        for d in [dict(t, g=t['gate']) for t in self.traps] + [dict(d, g=d['a']) for d in self.drifts] + \
+                 [dict(r, g=r['a']) for r in self.runs]:
+            m = math.hypot(d['g'].x - x, d['g'].z - z)
+            if m < 400 and (best is None or m < best[1]):
+                best = (d['name'], m, (d['g'].x, d['g'].z))
+        return best
+
+
+def way_word(heading, x, z, to):
+    """Where `to` is from the car: AHEAD / AHEAD LEFT / LEFT / BEHIND ..."""
+    fx, fz = -math.sin(heading), math.cos(heading)       # (telemetry.py: forward; left = (cos h, sin h) = (fz, -fx))
+    dx, dz = to[0] - x, to[1] - z
+    ang = math.degrees(math.atan2(dx * fz - dz * fx, fx * dx + fz * dz))   # (+: to the left)
+    a = abs(ang)
+    if a < 30:
+        return _('AHEAD')
+    if a > 150:
+        return _('BEHIND')
+    side = _('LEFT') if ang > 0 else _('RIGHT')
+    return (_('AHEAD %s') % side) if a < 75 else side

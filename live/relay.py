@@ -62,6 +62,8 @@ MAX_RATE = 25            # messages a second (a second's bucket, for player conn
 MAX_CREW_RATE = 260      # a COPILOT crew's own messages ('x': its voice when the apps can't reach each other directly):
                          # a CASUAL driver passes on up to 3 co-drivers' voices besides their own (4 x 50 a second)
 CREW_ROOM = re.compile(r'^cp:[0-9]{1,12}$')   # a crew's room on the relay (copilot.py: cp:<lobby>, cp:<1000000+lobby>)
+X_ROOMS = ('cp:', 'school:roam')             # rooms whose drivers' 'x' messages go to the others in them (a crew's;
+                                              # the school's free drive: its games, proximity chat and voice)
 ROOM_TAGS_PUBLIC = ('school:roam',)          # rooms anyone may ask who is in (GET /who?room=): SAPPORO TEINE RALLY
                                               # SCHOOL's free drive (the app's school.py)
 MAX_WANT = 128           # WATCH's drivers asked for by Steam id ('want')
@@ -1278,9 +1280,10 @@ class Relay:
                 for o in list(self.crews.get(c.crew, ())):
                     if o is not c:
                         frame = await self._send_one(o, out, frame)
-        elif t == 'x' and c.hello and c.room and str(c.room[0]).startswith('cp:'):
+        elif t == 'x' and c.hello and c.room and str(c.room[0]).startswith(X_ROOMS):
             # a COPILOT crew's own message (its voice, when the two apps can't reach each other directly: the app's
             # copilotlink.py): passed on in the crew's room locally AND across peer relays if split across regions!
+            # (and the school's free drive: its games, chat and voice, the app's catmouse.py / roamtalk.py)
             b = m.get('b')
             if isinstance(b, str) and 0 < len(b) <= MAX_CREW_B:
                 out = json.dumps({'t': 'x', 'id': c.id, 'sid': c.sid, 'b': b}, separators=(',', ':'))

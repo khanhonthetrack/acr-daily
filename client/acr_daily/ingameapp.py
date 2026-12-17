@@ -280,7 +280,14 @@ class InGameApp:
             app.career = Career(app)
         try:                                         # PRACTICE > SCHOOL (school.py, ig_practice.py)
             from . import school
-            school.of(app)
+            sc = school.of(app)
+            if getattr(app, 'roam', None) is None:   # its FREE ROAM: activities, CAT AND MOUSE, proximity chat / voice
+                from .catmouse import CatMouse
+                from .roam import Roam
+                from .roamtalk import RoamTalk
+                app.roam = Roam(app, game=sc.game())
+                app.roamtalk = RoamTalk(app)
+                app.catmouse = CatMouse(app, app.roamtalk, app.roam)
         except Exception:
             pass
 
@@ -405,6 +412,14 @@ class InGameApp:
         except Exception as e:
             from . import waiting
             waiting.note('commentary: %r' % (e,))
+        for name in ('roamtalk', 'catmouse'):        # (the school's free drive together: roamtalk.py, catmouse.py)
+            part = getattr(self.app, name, None)
+            if part is not None:
+                try:
+                    part.tick()
+                except Exception as e:
+                    from . import waiting
+                    waiting.note('%s: %r' % (name, e))
         try:                                         # (a motion rig's seat with the car watched: motion.py)
             from . import motion
             motion.tick(self.app)
@@ -503,7 +518,15 @@ class InGameApp:
         except Exception as e:
             from . import waiting
             waiting.note('interview overlay: %r' % (e,))
-        layers = [x for x in (watch, chat, quiz) if x is not None]
+        roam = None                               # (the school's free drive: its activities over the stage, ig_roam.py)
+        if watch is None and not self._in_menus():
+            try:
+                from . import ig_roam
+                roam = ig_roam.overlay(self)
+            except Exception as e:
+                from . import waiting
+                waiting.note('roam overlay: %r' % (e,))
+        layers = [x for x in (roam, watch, chat, quiz) if x is not None]
         if len(layers) <= 1:
             return layers[0] if layers else None
         # (each across the whole screen: a stack's layers sit top left at their smallest otherwise, and the broadcast's

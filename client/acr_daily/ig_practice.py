@@ -162,12 +162,59 @@ def _status(ig, sc):
     return size(box(col(*[x for x in parts if x is not None]), bg=BLACK, ol=LINE2, p=[24, 20, 24, 22]), w=SIDE_W)
 
 
+def _free_roam(ig):
+    """FREE ROAM (roam.py): today's tasks, how to play together, and each activity's board (the server's top 3, my
+    best)."""
+    a = ig.app
+    roam = getattr(a, 'roam', None)
+    if roam is None:
+        return None
+    roam.refresh_boards(every=20.0)
+    from .roam import BOARDS, fmt
+    tasks = [kicker(_("Today's tasks"), fg=ACC_TEXT)]
+    for t in roam.tasks():
+        tasks.append(row(txt(_('DONE') if t['done'] else '', 14, 'bold', GOOD, va='c'), sp(8 if t['done'] else 0),
+                         txt(t['words'], 17, 'semi', MUTED if t['done'] else WHITE, wrap=True, fill=1, va='c'),
+                         pad=[0, 6, 0, 0], va='c'))
+    tasks.append(txt(_('The same three for everyone, new each day. No credits: for fun.'), 14, 'medium', MUTED, wrap=True,
+                     pad=[0, 10, 0, 0]))
+    how = [kicker(_('Together'), fg=ACC_TEXT)]
+    for head, words in ((_('CAT AND MOUSE'), _('Park in the circle on the TARMAC PLAZA with at least one friend. One is the '
+                                              'mouse, the others hunt it for 3 minutes: get within 10 m to catch it.')),
+                        (_('NEARBY CHAT'), _('T to write: seen by drivers within 250 m.')),
+                        (_('NEARBY VOICE'), _('Hold V to talk (as CODRIVER, SETTINGS): heard louder the nearer, up to 120 m.'))):
+        how.append(col(txt(head, 14, 'bold', WHITE, sp=80), txt(words, 15, 'medium', FG2, wrap=True), pad=[0, 8, 0, 0]))
+    boards = roam.boards or {}
+    cells = []
+    for i, (bid, (kind, name)) in enumerate(BOARDS.items()):
+        top = boards.get(bid) or []
+        lines = [txt(name, 14, 'bold', WHITE, sp=60)]
+        for r in top[:3]:
+            lines.append(row(txt('%d  %s' % (r['rank'], r['name'][:14]), 14, 'semi', SOFT, fill=1),
+                             txt(fmt(kind, r['value']), 14, 'bold', WHITE)))
+        if not top:
+            lines.append(txt(_('Nobody yet'), 14, 'medium', MUTED))
+        mine = roam.best(bid)
+        lines.append(txt(_('You: %s') % fmt(kind, mine) if mine is not None else _('You: not yet'), 13, 'semi', GOOD if mine else MUTED,
+                         pad=[0, 2, 0, 0]))
+        cells.append(size(box(col(*lines), bg=BLACK, ol=LINE2, p=[12, 8, 12, 8]), w=240, pad=[0 if i % 4 == 0 else 10, 10, 0, 0]))
+    grid = col(*[row(*cells[k:k + 4], va='t') for k in range(0, len(cells), 4)])
+    return col(kicker(_('Free roam'), fg=ACC_TEXT, pad=[0, 26, 0, 4]),
+               txt(_('Drive freely in the school: speed traps, drift zones, the HILL CLIMB and flying laps, each with its '
+                     'leaderboard. Their starts show at the top left as you get near.'), 17, 'medium', FG2, wrap=True),
+               row(size(col(*tasks), w=380), sp(30), size(col(*how), w=380), sp(30), grid, va='t', pad=[0, 14, 0, 0]))
+
+
 def school_page(ig):
     sc = _school(ig)
     if sc is not None:
         sc.refresh_who()
     strip = row(link(tab_id(TAB, 'sub', 'menu'), '‹  ' + _('PRACTICE')), sp(fill=1), pad=[0, 0, 0, 12])
-    return col(strip, _hero(ig), row(size(_about(), fill=1), sp(30), _status(ig, sc), va='t'))
+    try:
+        roam = _free_roam(ig)
+    except Exception:
+        roam = None
+    return col(strip, _hero(ig), row(size(_about(), fill=1), sp(30), _status(ig, sc), va='t'), roam)
 
 
 def page(ig):

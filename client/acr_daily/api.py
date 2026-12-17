@@ -596,6 +596,15 @@ class Api:
     def licences_run(self, result):
         return self._req('POST', '/api/licences/runs', dict(result, appVersion=__version__), auth=True, timeout=15)
 
+    # ---- the school's FREE ROAM boards (roam.py; server src/roam.js)
+    def roam_boards(self):
+        """{'boards': {board id: [{'rank', 'steamId', 'name', 'value', 'car', 'at'}]}, 'mine': {board id: value}}."""
+        return self._req('GET', '/api/roam', auth=True, timeout=8)
+
+    def roam_score(self, board, value, car=''):
+        return self._req('POST', '/api/roam/score', {'board': board, 'value': int(value), 'car': car or '',
+                                                     'appVersion': __version__}, auth=True, timeout=10)
+
     # ---------------------------------------------------------------- CAREER (server src/career.js)
     def career(self):
         """A driver's career: {season, rules, started, me, round, calendar, standings, cars, dealer, deals, jobs, money,

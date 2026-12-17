@@ -458,6 +458,27 @@ class Who(unittest.TestCase):
             a.close()
             b.close()
 
+    def test_messages_go_between_the_drivers_in_the_school(self):
+        """The school's room passes its drivers' 'x' messages on (relay X_ROOMS: CAT AND MOUSE, the chat, the voice)."""
+        a = livelink.LiveLink(self.url, 'Ann')
+        b = livelink.LiveLink(self.url, 'Ben')
+        heard = []
+        b.on_crew = lambda sid, body: heard.append(body)
+        try:
+            self.assertTrue(wait(lambda: a.state == b.state == 'live'))
+            a.room = b.room = school.ROAM
+
+            def sent():
+                a.feed(frame(0, 0.0, 0.0, track='Hokkaido Japan Rally School'))
+                b.feed(frame(0, 50.0, 0.0, track='Hokkaido Japan Rally School'))
+                a.send_crew('Sj{"k":"chat","b":"hello"}')
+                return heard
+            self.assertTrue(wait(sent, timeout=10.0))
+            self.assertIn('Sj{"k":"chat","b":"hello"}', heard)
+        finally:
+            a.close()
+            b.close()
+
     def test_the_school_drivers_meet_wherever_they_came_in(self):
         a = livelink.LiveLink(self.url, 'Ann')
         b = livelink.LiveLink(self.url, 'Ben')

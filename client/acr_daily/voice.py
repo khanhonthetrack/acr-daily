@@ -416,6 +416,8 @@ class Voice:
         self.mic_name = mic_name or ''
         self.mic_gain = mic_gain
         self.seat = seat                  # mine, when in a crew (what I send is tagged with it by the link; my own coming back is dropped)
+        self.seat_gain = {}               # seat -> its own volume, 0..1 (the school's proximity voice: by distance)
+        self.seat_default = 1.0           # ... a seat not in it (the proximity voice: 0, nobody heard from nowhere)
         self.on = True
         self.talking = False              # sending now
         self.level = 0.0                  # the microphone's level now (0..1), whatever the mode
@@ -485,7 +487,10 @@ class Voice:
                 waiting.discard(seat)
             seq, pkt = q.popleft()
             self._last[seat] = seq
-            frames.append(decode(pkt, gain=self.gain))
+            g = self.seat_gain.get(seat, self.seat_default)   # (the school's proximity voice: quieter the further, roamtalk.py)
+            if g <= 0.01:
+                continue
+            frames.append(decode(pkt, gain=self.gain * g))
         if not frames:
             return None
         if len(frames) == 1:

@@ -37,7 +37,7 @@ def overlay(ig):
     a = ig.app
     key = session_key(a)
     if not key:
-        return None
+        return roam_overlay(ig)
     watching = bool(getattr(getattr(a, 'watch', None), 'on', False))
     if not rankedchat.on(a):
         # (turned off by its TURN OFF: a small button where it was, to bring it back; the user, 6 Dec 2026 "there is a
@@ -81,6 +81,35 @@ def overlay(ig):
     return col(sp(fill=1), row(panel, sp(fill=1)), sp(h=BOTTOM_WATCHING if watching else BOTTOM))
 
 
+def roam_overlay(ig):
+    """The school's free drive (roamtalk.py; the user, 17 Dec 2026: "a proximity based chat for the freeroam"): the lines
+    of those within roamtalk.CHAT_M of me when they wrote, how far they were; T writes one, as the ranked chat's. Off
+    (its TURN OFF, as the ranked chat's switch): nothing over the stage."""
+    a = ig.app
+    roam, talk = getattr(a, 'roam', None), getattr(a, 'roamtalk', None)
+    if roam is None or talk is None or getattr(roam, 'on', False) is not True or not rankedchat.on(a):
+        return None
+    from .roamtalk import CHAT_M
+    m = ig.mem('chat-stage')
+    lines = talk.shown()[-SHOWN:]
+    head = box(row(txt(_('NEARBY CHAT'), 15, 'bold', 'FFFFFF', sp=120, va='c'), sp(fill=1),
+                   txt(_('T to write · seen within %d m') % CHAT_M if not m.get('typing') else _('Enter send · Esc cancel'),
+                       12, 'semi', 'FFFFFF', va='c')),
+               bg=LIVE_C, p=[12, 4, 12, 4])
+    me = str(a.s.get('steamId') or '')
+    out = []
+    for x in lines:
+        mine = x.get('sid') == me
+        far = '' if mine else '  %d m' % x.get('m', 0)
+        out.append(box(row(txt((x.get('name') or '?')[:16] + far, 15, 'bold', LIVE_C if mine else 'FFFFFF', va='t'), sp(8),
+                           txt(x.get('body') or '', 15, 'medium', SOFT_C, wrap=True, fill=1),
+                           txt(x['note'], 12, 'semi', 'FF9F0A') if x.get('note') else None),
+                       bg=NAVY, a=0.78, p=[12, 3, 12, 3]))
+    # (nothing said near me: its head alone, so T still opens the box: the mod reads T only while a chat is up)
+    panel = size(col(head, btn('chat:open', c=col(*out)) if out else None), w=W)
+    return col(sp(fill=1), row(panel, sp(fill=1)), sp(h=BOTTOM))
+
+
 def key(ig, what):
     """The mod's keys for the chat on the stage: 'up' / 'down' (Page Up / Down), 'typing' / 'idle' (the box opened /
     put away)."""
@@ -102,6 +131,10 @@ def send(ig, words):
     """A line typed on the stage (Enter in the mod's box): sent to my session's chat."""
     a = ig.app
     key_ = session_key(a)
+    if not key_ and getattr(getattr(a, 'roam', None), 'on', False) is True and getattr(a, 'roamtalk', None) is not None:
+        a.roamtalk.say(words)               # (the school's free drive: to those near me, roam_overlay)
+        ig.mem('chat-stage')['typing'] = False
+        return
     if not key_ or not ' '.join((words or '').split()):
         return
     st = rankedchat.state(ig.mem('live'), key_)
