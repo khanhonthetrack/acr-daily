@@ -36,6 +36,7 @@ from .tabsui import DRIVER_EVERY_MIN, EXTRAS_EVERY_MIN, TabsUI
 from .ttui import TT_EVERY_MIN, TimeTrialUI
 from .remixui import RemixUI
 from .commentui import CommentUI
+from . import who
 from .names import norm, same_car, same_track
 from .recorder import RouteRecorder
 from .standings import standing
@@ -476,9 +477,15 @@ def daily_waits():
             for x in waiting.load() if x['kind'] in ('daily', 'tt')]
 
 
+def ran(r):
+    """A run as _driven asks for it: (challengeId, whose it is: its driver (who.py), or from an older app the game's
+    Steam accounts)."""
+    return r.get('challengeId'), ((r['driver'],) if r.get('driver') else tuple(r.get('gameSteamIds') or ()))
+
+
 def local_runs():
     """The dailies driven on this PC, sent or not (results.jsonl keeps every run, the queued ones too):
-    ((challengeId, the game's Steam accounts), ...)."""
+    ((challengeId, whose), ...): ran()."""
     out = []
     try:
         with open(settings.RESULTS, encoding='utf-8') as f:
@@ -489,7 +496,7 @@ def local_runs():
                     continue
                 cid = r.get('challengeId') if isinstance(r, dict) else None
                 if cid and not str(cid).startswith(('league:', 'tt:')):
-                    out.append((cid, tuple(r.get('gameSteamIds') or ())))
+                    out.append(ran(r))
     except OSError:
         pass
     return tuple(out)
@@ -3027,8 +3034,9 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         return any(d['ch'].get('endsAt') and d['ch']['endsAt'] <= now for d in self.dailies.values())
 
     def on_result(self, result):
+        who.stamp(self, result)
         settings.append_result(result)
-        self.local_runs = (*self.local_runs, (result.get('challengeId'), tuple(result.get('gameSteamIds') or ())))
+        self.local_runs = (*self.local_runs, ran(result))
         if not self.api.configured:
             return
         if not self.s.get('token'):
@@ -3825,12 +3833,12 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                         # case the save misled the check at the start: found, it counts; lost, it is dropped
                         if ev == 'finished':
                             accounts = (d.get('accounts') or set()) | {steam_account()}
-                            result = dict(j.result, gameSteamIds=sorted(a for a in accounts if a), country=self.country)
+                            result = who.stamp(self, dict(j.result, gameSteamIds=sorted(a for a in accounts if a), country=self.country))
                             self._await_official(slot, result, d.get('known'), practice=True)
                         self.sub_l.configure(text=PRACTICE_HINT)
                 elif ev in ('finished', 'dnf', 'invalid'):
                     accounts = (d.get('accounts') or set()) | {steam_account()}
-                    result = dict(j.result, gameSteamIds=sorted(a for a in accounts if a), country=self.country)
+                    result = who.stamp(self, dict(j.result, gameSteamIds=sorted(a for a in accounts if a), country=self.country))
                     self._daily_ended(slot, d, ev, result)
                     self._send_live(slot, j, f, 'finished' if ev == 'finished' else 'dnf')
                     other = self._next_to_offer(slot)
@@ -3870,6 +3878,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         which Steam account the game runs under (checked against the sign-in); a run outside the daily's Rally Weekend
         (norally: practice, only a run there counts, in_rally); and whether the daily was driven before (practice: the
         first start is the one that counts)."""
+        d['driver'] = who.driver(self)                 # (whose run it is: a hotseat's turns, another sign-in: who.py)
         d['unstaked'] = self._needs_stake(slot)
         d['accounts'] = {steam_account()}
         b = self._game_save() if is_weekend(d['ch']) else None
@@ -4287,8 +4296,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         """Has this daily already been started (by this app, a run on this PC not sent yet included, or is there a
         result on the board)?"""
         d = self.dailies.get(slot) or {}
-        me = self.s.get('steamId')
-        if d.get('started_once'):
+        me = who.driver(self)
+        if d.get('started_once') and d.get('started_by', me) == me:   # (another driver's start here is not mine)
             return True
         board = d.get('board')
         on_board = any(e.get('steamId') == me for e in (board or {}).get('entries', [])) if me else False
@@ -4298,7 +4307,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         # (a practice run outside the Rally Weekend waiting in case the game saved it after all: not a start)
         ran_here = bool(cid) and any(c == cid and (not me or not ids or me in ids) for c, ids in self.local_runs)
         waits = bool(cid) and (any((a.get('result') or {}).get('challengeId') == cid for a in self.awaiting
-                                   if not a.get('practice')) or cid in self._pending_ids())
+                                   if not a.get('practice') and (a.get('result') or {}).get('driver') in (None, '', me))
+                               or cid in self._pending_ids())
         # A run on this PC that was sent is the board's to tell: one the server refused (an app too old for the day,
         # updated after it: SteamboatJoe, 28 Nov 2026, "it said I had already done it") never counted, and the next
         # run is the first there. Before the board is in, the PC's record decides, but only for now: not kept.
@@ -4308,7 +4318,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         # (a run without the stake the wager daily needs never counted: not a start)
         d['started_once'] = on_board or here or \
             bool(d.get('judge') and d['judge'].state in ('running', 'finished', 'dnf', 'invalid') and not d.get('unstaked')
-             and not d.get('norally'))
+             and not d.get('norally') and d.get('driver', me) == me)
+        d['started_by'] = me
         return on_board or here
 
     def _pending_ids(self):

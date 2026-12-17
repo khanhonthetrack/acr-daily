@@ -27,7 +27,7 @@ import time
 import tkinter as tk
 from tkinter import messagebox
 
-from . import autodrive, nextcard, photos, rallyweekend, saveslot, settings, tiles, waiting, widgets
+from . import autodrive, nextcard, photos, rallyweekend, saveslot, settings, tiles, waiting, who, widgets
 from .api import TOO_OLD, ApiError, refused
 from .ghosts import GhostSet
 from .judge import Judge, fmt_ms
@@ -725,7 +725,7 @@ class TimeTrialUI:
                                                     'DRIVE in ACR DAILY.') % slot)
                         continue
                     accounts = (t.get('accounts') or set()) | {c.steam_account()}
-                    result = dict(j.result, gameSteamIds=sorted(a for a in accounts if a), country=self.country)
+                    result = who.stamp(self, dict(j.result, gameSteamIds=sorted(a for a in accounts if a), country=self.country))
                     if slot == LC_SLOT:                 # (a licence test, a Single Rally Stage: sent at once, no
                         if t.get('norally'):            # result of the game's to wait for; RESTART for another go)
                             self.sub_l.configure(text=_('LICENCE: not counted: drive it as a Single Rally Stage.'))
