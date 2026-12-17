@@ -17,7 +17,7 @@ from collections import deque
 
 from .i18n import _
 
-VOICE_NEAR_M, VOICE_FAR_M = 15.0, 120.0
+VOICE_NEAR_M, VOICE_FAR_M = 40.0, 300.0     # (wider: the user, 17 Dec 2026, "Increase proximity of the voice chat")
 KEEP = 40
 SHOWN_S = 60.0                     # a line on screen this long
 
@@ -192,6 +192,17 @@ class RoamTalk:
             self.voice.seat_gain, self.voice.seat_default = {}, 0.0
         except Exception:
             self.voice = None
+
+    def talking_ids(self, now=None):
+        """The live cars (their ghost ids) whose drivers are heard now: a mic beside their name over the car (ghostui
+        _write_ingame, hud.lua; the user, 17 Dec 2026: "the nickname of the person is like 'MaybeIWill <mic>'")."""
+        v = self.voice
+        if v is None:
+            return set()
+        heard = {s for s in v.speaking() if s != 'me' and v.seat_gain.get(s, 0) > 0.01}
+        if not heard:
+            return set()
+        return {o['id'] for sid, o in others(self.app, now).items() if sid in heard and o.get('id') is not None}
 
     def speaking(self):
         """The names heard now (and 'You' while I talk)."""

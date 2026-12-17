@@ -226,6 +226,10 @@ local function read_ghosts(t)
             if w[3] ~= seq then return nil end
             local path = line:match("^flag %S+ %S+ (.+)$")
             if path then names_now["\0flag:" .. w[2]] = path end
+        elseif w[1] == "mic" then                                        -- mic <id> <seq> <path>: they talk now
+            if w[3] ~= seq then return nil end
+            local path = line:match("^mic %S+ %S+ (.+)$")
+            if path then names_now["\0mic:" .. w[2]] = path end
         elseif w[1] == "path" and #w >= 10 then                          -- path <id> <seq> <dt ms> X Y Z P Yw R ...
             if w[3] ~= seq then return nil end
             local poses = {}
@@ -3011,7 +3015,8 @@ local function tick()
                 local x, y, z = c.shown[1], c.shown[2], c.shown[3] + NAME_UP
                 if free then x, y, z = W.free.over(cam, c.shown) end
                 list[#list + 1] = {x = x, y = y, z = z, text = n.text,
-                                   colour = n.colour, flag = ghost_names["\0flag:" .. id]}
+                                   colour = n.colour, flag = ghost_names["\0flag:" .. id],
+                                   mic = ghost_names["\0mic:" .. id]}
             end
         end
         _G.ACRDAILY_NAMES = {cam = cam, list = list, t = t}

@@ -44,7 +44,7 @@ def _key(roam):
     return '%d-%d' % (VERSION, round(sum(r.length for r in roam.roads.values())))
 
 
-def _draw(roam, ppm, rotate):
+def _draw(roam, ppm, rotate, icon_px=None, daily=None):
     """The map at ppm pixels a metre (rotate: the school on its side, x across from z). -> (image, to_px)."""
     x0, z0, x1, z1 = _bounds(roam)
     if rotate:
@@ -95,8 +95,8 @@ def _draw(roam, ppm, rotate):
             d.line([a, b], fill=(255, 255, 255, 255), width=3 * k)
     im = im.resize((w, h), Image.LANCZOS)
     # the badges over their places (each the size of ICON_M, at least 26 px)
-    s = max(26, int(ICON_M * ppm))
-    for kind, x, z in places(roam):
+    s = icon_px or max(26, int(ICON_M * ppm))
+    for kind, x, z in places(roam, daily):
         p = roamart.path(kind)
         if not p:
             continue
@@ -106,8 +106,9 @@ def _draw(roam, ppm, rotate):
     return im, (x0, z0, x1, z1, w, h)
 
 
-def places(roam):
-    """[(badge kind, x, z)]: each activity where it starts, a little off its road so the line stays seen."""
+def places(roam, daily=None):
+    """[(badge kind, x, z)]: each activity where it starts, a little off its road so the line stays seen (daily: the run
+    id of today's SCHOOL DAILY, its badge instead of the lap's)."""
     from .roam import icon
     out = []
     for t in roam.traps:
@@ -119,7 +120,7 @@ def places(roam):
         out.append((icon(dz['id']), g.x + g.tz * 34, g.z - g.tx * 34))
     for r in roam.runs:
         g = r['a']
-        out.append((icon(r['id']), g.x - g.tz * 30, g.z + g.tx * 30))
+        out.append(('daily' if r['id'] == daily else icon(r['id']), g.x - g.tz * 30, g.z + g.tx * 30))
     from . import catmouse
     c = (roam.spawns or {}).get(catmouse.PLAZA)
     if c:
@@ -131,7 +132,7 @@ def _path(name, roam):
     return os.path.join(settings.DIR, 'hud', 'roam', 'map-%s-%s.png' % (name, _key(roam)))
 
 
-def _made(name, roam, ppm, rotate):
+def _made(name, roam, ppm, rotate, icon_px=None, daily=None):
     if Image is None or not roam.roads:
         return None, None
     p = _path(name, roam)
@@ -140,7 +141,7 @@ def _made(name, roam, ppm, rotate):
         return p, cache[p]
     try:
         os.makedirs(os.path.dirname(p), exist_ok=True)
-        im, b = _draw(roam, ppm, rotate)
+        im, b = _draw(roam, ppm, rotate, icon_px, daily)
         im.save(p + '.tmp.png')
         os.replace(p + '.tmp.png', p)
     except OSError:
@@ -159,8 +160,10 @@ def minimap(roam):
 
 
 def page_map(roam, ppm=0.5):
-    """The SCHOOL page's map (on its side): (png path, w, h) or None."""
-    p, b = _made('page', roam, ppm, True)
+    """The SCHOOL page's map (on its side), its badges big enough to read, today's SCHOOL DAILY marked on it: (png
+    path, w, h) or None."""
+    ds = roam.daily() if hasattr(roam, 'daily') else None
+    p, b = _made('page-' + (ds['board'] if ds else 'x'), roam, ppm, True, icon_px=44, daily=ds['run'] if ds else None)
     if not p:
         return None
     return p, b[4], b[5]

@@ -8,6 +8,7 @@ import sys
 import tempfile
 import types
 import unittest
+from types import SimpleNamespace as NS
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from acr_daily import ghostcars as gc  # noqa: E402
@@ -234,6 +235,26 @@ class TheGamesShare(unittest.TestCase):
             fh.write((line.replace('CAM 7', 'CAM 10').replace(' 7', ' 10') + ' M weekend 10 H L4 10').ljust(159) + '\n')
         self.ov._game_camera(1920, 1080)
         self.assertEqual((self.ov._cam_seq, self.ov._cam_hidden), (10, {'L4'}))
+
+    def test_a_mic_beside_who_talks_in_the_school(self):
+        """The school's free drive (the user, 17 Dec 2026: "the nickname of the person is like 'MaybeIWill <mic>'"):
+        "mic <id> <seq> <path>" after the name of a car whose driver is heard now; none outside the free drive."""
+        car = ('Skoda Fabia RS Rally2', None)
+        app = getattr(self.ov, 'app', None)
+        self.ov.app = NS(roamtalk=NS(talking_ids=lambda now=None: {'L1'}), roam=NS(on=True))
+        try:
+            for on, want in ((True, True), (False, False)):
+                self.ov.app.roam.on = on
+                self.ov._write_ingame([('L1', (1.0, 2.0, 3.0, 0.1, 0.0, 0.0), None, car),
+                                       ('L2', (1.0, 2.0, 3.0, 0.1, 0.0, 0.0), None, car)], 100.0, None,
+                                      {'L1': ('Ann', '#FFFFFF', True), 'L2': ('Bob', '#FFFFFF', True)})
+                with open(os.path.join(self.d, 'ingame-ghosts.txt'), newline='') as fh:
+                    mics = [x for x in fh.read().split('\n') if x.startswith('mic ')]
+                self.assertEqual([x.split()[1] for x in mics], ['L1'] if want else [], on)
+                if want:
+                    self.assertTrue(mics[0].endswith('.png'))
+        finally:
+            self.ov.app = app
 
     def test_the_game_draws_the_names(self):
         """(19 Nov 2026, the user: the names over the ghosts weren't drawn by the game.) Each car's name goes in the

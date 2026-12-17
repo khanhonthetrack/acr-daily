@@ -364,19 +364,20 @@ class Practice(unittest.TestCase):
         ig_practice.click(ig, 'sub', 'menu')
         self.assertEqual((ig.mem('practice')['sub'], ig.clicked), ('menu', ['tab:practice']))
 
-    def test_the_school_tile_starts_the_school(self):
-        """The user, 17 Dec 2026: "why we need another page in acr daily to open the school instead of directly going
-        there": in the game and the game in its menus, the tile starts it; WATCH and the boards under it."""
+    def test_the_school_tile_opens_its_page(self):
+        """The user, 17 Dec 2026: "create a page for school, which allows to drive, watch ... If too much content,
+        split it into tabs": the tile opens it; DRIVE and WATCH on it; its tabs."""
         ig = Ig('ready')
-        words = str(ig_practice.page(ig))
-        self.assertIn('practice.tv', words)
-        self.assertIn('practice.sub:school', words, 'its boards and info: the page, from a small button')
         ig_practice.click(ig, 'go', 'school')
-        self.assertEqual((ig.started, ig.mem('practice').get('sub')), (1, None))
-        for why in (Ig('none', zip_here=True), Ig('ready', up=False), Ig('ready', on_stage=True)):
-            ig_practice.click(why, 'go', 'school')
-            self.assertEqual((why.started, why.mem('practice')['sub']), (0, 'school'), 'its page says what is missing')
-        self.assertNotIn('practice.tv', str(ig_practice.page(Ig('none', zip_here=True))))
+        self.assertEqual((ig.started, ig.mem('practice').get('sub')), (0, 'school'))
+        words = str(ig_practice.page(ig))
+        for must in ('practice.start', 'practice.tv', 'practice.stab:today', 'practice.stab:map', 'practice.stab:how'):
+            self.assertIn(must, words)
+        ig_practice.click(ig, 'stab', 'how')
+        self.assertEqual(ig.mem('practice')['stab'], 'how')
+        ig_practice.click(ig, 'start', None)
+        self.assertEqual(ig.started, 1, 'DRIVE')
+        self.assertNotIn('practice.tv', str(ig_practice.page(Ig('none', zip_here=True))), 'not in the game: how to get it')
 
     def test_coming_soon_without_its_zip(self):
         """The user, 17 Dec 2026: "just write COMING SOON. But if someone actually has the zip from google drive they

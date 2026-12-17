@@ -17,8 +17,8 @@ except ImportError:                       # (no Pillow: no pictures, the words s
 
 SIZE = 256
 COLOURS = {'trap': (255, 138, 0), 'drift': (46, 155, 255), 'climb': (48, 209, 88), 'lap': (48, 209, 88),
-           'air': (191, 90, 242), 'catmouse': (255, 214, 10), 'task': (255, 214, 10)}
-KINDS = tuple(COLOURS) + ('star', 'star_off')
+           'air': (191, 90, 242), 'catmouse': (255, 214, 10), 'task': (255, 214, 10), 'daily': (227, 6, 19)}
+KINDS = tuple(COLOURS) + ('star', 'star_off', 'mic')
 VERSION = 1                               # (a new drawing: a new file, the game's cached texture not reused)
 
 
@@ -70,6 +70,22 @@ def draw(kind):
         d = ImageDraw.Draw(im)
         _star(d, SIZE * k / 2, SIZE * k / 2 + 6 * k, 118 * k, (10, 20, 40, 220))
         _star(d, SIZE * k / 2, SIZE * k / 2 + 6 * k, 100 * k, (255, 214, 10, 255) if kind == 'star' else (90, 96, 110, 255))
+        return im.resize((SIZE, SIZE), Image.LANCZOS)
+    if kind == 'mic':
+        # a microphone, white on nothing, beside a name over a car while its driver talks (the user, 17 Dec 2026:
+        # "the nickname of the person is like 'MaybeIWill <mic emoji>'"): the game's font has no emoji
+        k = 4
+        im = Image.new('RGBA', (SIZE * k, SIZE * k), (0, 0, 0, 0))
+        d = ImageDraw.Draw(im)
+        G = (48, 209, 88, 255)
+        for wdt, col in ((30, (10, 20, 40, 200)), (0, G)):           # (a dark edge, then the green mic over it)
+            d.rounded_rectangle([(88 - wdt / 3) * k, (28 - wdt / 3) * k, (168 + wdt / 3) * k, (156 + wdt / 3) * k],
+                                radius=40 * k, fill=col)
+            d.arc([(56 - wdt / 3) * k, (70 - wdt / 3) * k, (200 + wdt / 3) * k, (190 + wdt / 3) * k], 0, 180, fill=col,
+                  width=int((14 + wdt / 2) * k))
+            d.rectangle([(120 - wdt / 3) * k, 188 * k, (136 + wdt / 3) * k, (224 + wdt / 3) * k], fill=col)
+            d.rounded_rectangle([(84 - wdt / 3) * k, (216 - wdt / 3) * k, (172 + wdt / 3) * k, (232 + wdt / 3) * k],
+                                radius=8 * k, fill=col)
         return im.resize((SIZE, SIZE), Image.LANCZOS)
     im, d, k = _badge(COLOURS[kind])
 
@@ -132,6 +148,14 @@ def draw(kind):
         d.ellipse(P(186, 120, 210, 144), fill=W)
         d.ellipse(P(164, 136, 206, 176), fill=W)
         d.arc(P(150, 160, 214, 214), 30, 150, fill=W, width=5 * k)
+    elif kind == 'daily':
+        # SCHOOL DAILY: a stopwatch, its hand at the top right, on ACR DAILY's red
+        d.ellipse(P(62, 76, 194, 208), outline=W, width=12 * k)
+        d.rounded_rectangle(P(110, 44, 146, 62), radius=5 * k, fill=W)
+        d.rectangle(P(122, 58, 134, 78), fill=W)
+        d.line(P(128, 142, 128, 100), fill=W, width=10 * k)
+        d.line(P(128, 142, 160, 118), fill=W, width=10 * k)
+        d.ellipse(P(118, 132, 138, 152), fill=W)
     elif kind == 'task':
         # a ticked box: the day's tasks
         d.rounded_rectangle(P(66, 66, 190, 190), radius=16 * k, outline=W, width=10 * k)

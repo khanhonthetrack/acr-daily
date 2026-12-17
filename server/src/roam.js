@@ -22,19 +22,28 @@ export const BOARDS = {
 };
 export const TOP = 10;
 
-const lower = (b) => BOARDS[b].kind === 'ms';
+// SCHOOL DAILY (the user, 17 Dec 2026: "the daily stage to do ... call it SCHOOL DAILY ... remove other leaderboards"):
+// one board a day, 'daily-YYYYMMDD' (UTC), a flying lap of the day's loop in the day's car (the app's roam.daily_stage).
+// Today's and yesterday's are taken (a lap ending just past midnight) and shown; the older ones stay in the table.
+export const DAILY = { kind: 'ms', lo: 28000, hi: 3600000 };
+export function dailyIds(now) {
+  const day = (ms) => new Date(ms).toISOString().slice(0, 10).replace(/-/g, '');
+  return ['daily-' + day(now), 'daily-' + day(now - 86400000)];
+}
+const defOf = (id, now) => BOARDS[id] || (dailyIds(now).includes(id) ? DAILY : null);
+const lower = (b) => (BOARDS[b] || DAILY).kind === 'ms';
 
 export async function roamApi(req, env, path, me, sameOrigin, now, deps) {
   if (path !== '/api/roam' && !path.startsWith('/api/roam/')) return null;
   const { json, err } = deps;
-  if (path === '/api/roam' && req.method === 'GET') return json(await boards(env, me));
+  if (path === '/api/roam' && req.method === 'GET') return json(await boards(env, me, now));
   if (path === '/api/roam/score' && req.method === 'POST') {
     if (!me) return err('sign in first', 401);
     if (!sameOrigin) return err('forbidden', 403);
     let b;
     try { b = await req.json(); } catch { return err('bad json'); }
     const id = b && typeof b.board === 'string' ? b.board : '';
-    const def = BOARDS[id];
+    const def = defOf(id, now);
     if (!def) return err('no such board', 404);
     const v = Math.round(Number(b.value));
     if (!Number.isFinite(v) || v < def.lo || v > def.hi) return err('not a value this board takes');
@@ -48,13 +57,13 @@ export async function roamApi(req, env, path, me, sameOrigin, now, deps) {
   return err('not found', 404);
 }
 
-/** Every board's TOP, in one query, and my own bests. */
-export async function boards(env, me) {
+/** Every board's TOP (the activities' and today's and yesterday's SCHOOL DAILY), in one query, and my own bests. */
+export async function boards(env, me, now = Date.now()) {
   const rows = (await env.DB.prepare(`SELECT r.board, r.steam_id, r.value, r.car, r.at, p.name FROM roam_scores r
     JOIN players p ON p.steam_id = r.steam_id WHERE p.banned = 0`).all()).results || [];
   const out = {};
   const mine = {};
-  for (const id of Object.keys(BOARDS)) out[id] = [];
+  for (const id of [...Object.keys(BOARDS), ...dailyIds(now)]) out[id] = [];
   for (const r of rows) {
     if (!out[r.board]) continue;
     out[r.board].push(r);

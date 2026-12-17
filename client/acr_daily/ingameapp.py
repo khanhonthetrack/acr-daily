@@ -492,6 +492,10 @@ class InGameApp:
     def stage_overlay(self):
         """What the mod draws over the stage: WATCH's broadcast (watch_overlay) and RANKED's chat (ig_chat.py), either
         or both (one tree), or None."""
+        from . import school
+        in_school = school.on_stage(self.app)
+        if in_school and school.menu_open(self.app):
+            return None                           # (the school's own menu: nothing of ours over it, the user 17 Dec 2026)
         watch = self.watch_overlay()
         chat = None
         if not self._in_menus() and self.app._on_stage():
@@ -515,7 +519,7 @@ class InGameApp:
         quiz = None
         try:
             from . import questionnaire
-            q = questionnaire.stage_panel(self.app, self._quiz_kit()) if not self._in_menus() else None
+            q = questionnaire.stage_panel(self.app, self._quiz_kit()) if not self._in_menus() and not in_school else None
             if q is not None:
                 quiz = col(sp(h=QUIZ_TOP), row(sp(w=24), size(q, w=QUIZ_W), sp(fill=1)), sp(fill=1), fill=1)
         except Exception as e:

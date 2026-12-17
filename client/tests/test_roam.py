@@ -173,8 +173,52 @@ class Activities(Base):
                                                                   {'id': 'air-1', 'kind': 'air', 'need': 1, 'words': 'Fly'}]):
             self.drive(r, line((5000, 4000), (5000, 4100), 4), speed=140)
             self.assertEqual([t['done'] for t in r.tasks()], [True, False, False])
-            self.assertEqual(r.recent(r.prev[0])['words'], 'DAILY TASK DONE')
+            # (a note at the right a moment, not the middle's banner: the user, 17 Dec 2026)
+            self.assertEqual([x['words'] for x in r.toasts_now(r.prev[0])], ['Reach 130 km/h'])
+            self.assertEqual(r.toasts_now(r.prev[0] + roam.EVENT_S + 1), [])
 
+    def test_school_daily_in_free_drive(self):
+        """SCHOOL DAILY (the user, 17 Dec 2026: "treat it as time attack but for 24 hours only", "i like when people do
+        the daily inside free roam"): today's timed run in today's car goes on the day's board; in another car, said so
+        and not sent; another run: its own result as ever."""
+        side = 400.0
+        loop = line((0, 180), (0, side), 2) + line((0, side), (-side, side), 2) + line((-side, side), (-side, 0), 2) + \
+            line((-side, 0), (0, 0), 2) + line((0, 0), (0, 230), 2)
+        day = {'day': '2026-12-17', 'board': 'daily-20261217', 'run': 'lap-tarmac', 'name': 'TARMAC LOOP',
+               'car': 'Peugeot208Rally4', 'car_name': 'Peugeot 208 Rally4'}
+        for car_key, run, sent in (('Peugeot208Rally4', 'lap-tarmac', True), ('AlpineA110', 'lap-tarmac', False),
+                                   ('Peugeot208Rally4', 'climb', False)):
+            settings.DIR = tempfile.mkdtemp()            # (each its own roam.json; the patch in setUp puts it back)
+            r = self.roam(roads={'tarmac loop': square()})
+            r._send = mock.Mock()
+            with mock.patch.object(roam, 'daily_stage', return_value=dict(day, car=car_key, run=run)):
+                self.drive(r, loop, dt=0.05)
+                ev = r.event
+                if run != 'lap-tarmac':
+                    self.assertEqual(ev['words'], 'TARMAC LAP', "not today's run: its own result")
+                    r._send.assert_not_called()
+                    continue
+                self.assertEqual((ev['words'], ev['board']), ('SCHOOL DAILY', 'daily'))
+                if sent:
+                    r._send.assert_called_once()
+                    self.assertEqual(r._send.call_args[0][0], 'daily-20261217')
+                    self.assertAlmostEqual(r.daily()['mine'] / 1000.0, 40.0, delta=0.3)
+                else:
+                    r._send.assert_not_called()
+                    self.assertIn("not in today's car", ev['sub'])
+                    self.assertIsNone(r.daily()['mine'])
+            self.assertIsNotNone(r.best('lap-tarmac'), "the run's own best kept all the same")
+    def test_daily_stage_and_cars(self):
+        a, b = roam.daily_stage('2026-12-17'), roam.daily_stage('2026-12-18')
+        self.assertEqual(a, roam.daily_stage('2026-12-17'), 'the same for everyone')
+        self.assertIn(a['run'], [r for r, _n in roam.DAILY_RUNS])
+        self.assertTrue(a['board'] == 'daily-20261217' and b['board'] == 'daily-20261218')
+        days = {roam.daily_stage('2026-12-%02d' % d)['run'] for d in range(1, 29)}
+        self.assertEqual(days, {r for r, _n in roam.DAILY_RUNS}, 'every run comes round')
+        self.assertTrue(roam.car_is('Škoda Fabia RS Rally2', 'SkodaFabiaRSRally2'))
+        self.assertTrue(roam.car_is('Volkswagen Polo GTI R5', 'VWPoloGTIR5'))
+        self.assertFalse(roam.car_is('VW Polo GTI R5', 'Peugeot208Rally4'))
+        self.assertFalse(roam.car_is('', 'Peugeot208Rally4'))
     def test_not_in_the_school_or_watching_nothing(self):
         r = self.roam()
         self.drive(r, line((0, 0), (0, 60), 4), speed=50, t0=0) if False else None
@@ -291,6 +335,7 @@ class World(Base):
         self.assertEqual(roam.stars('climb', None), 0)
         self.assertEqual(sorted(roam.STARS), sorted(roam.BOARDS))
         self.assertEqual({roam.icon(b) for b in roam.BOARDS}, {'trap', 'drift', 'climb', 'lap', 'air'})
+        self.assertEqual(roam.icon('daily'), 'daily')
 
     def test_props_and_marks(self):
         from acr_daily import roamworld
@@ -376,23 +421,42 @@ class Pages(Base):
         node = ig_roam.overlay(ig, now=r.prev[0])
         self.assertEqual(ingamekit.check(node), [])
         self.assertIn('PINE STRAIGHT', str(node))
-        self.assertIn('DAILY TASKS', str(node))
-        self.assertNotIn(' m  ', str(node), "no nearest start's distance (the user: \"whats the point of it?\")")
+        self.assertNotIn('DAILY TASKS', str(node), 'no list of tasks on screen (the user: "it looks bad")')
         a.roamtalk.speaking = lambda: ['Ben']
         node = ig_roam.overlay(ig, now=r.prev[0])
-        self.assertIn('Ben', str(node))
-        self.assertNotIn('VOICE', str(node), 'who talks, and that is it')
+        self.assertNotIn('Ben', str(node), 'who talks: a mic over their car (hud.lua), nothing at the top left')
+        a.catmouse.view = lambda now=None: {'title': 'YOU ARE THE MOUSE', 'line': 'run', 'colour': 'FF0000'}
+        self.assertNotIn('MOUSE', str(ig_roam.overlay(ig, now=r.prev[0])), 'no CAT AND MOUSE words over the stage')
+        r.toasts = [{'words': 'Reach 130 km/h', 'at': r.prev[0]}]
+        node = ig_roam.overlay(ig, now=r.prev[0])
+        self.assertEqual(ingamekit.check(node), [])
+        self.assertIn('DAILY TASK DONE', str(node))
         r.on = False
         self.assertIsNone(ig_roam.overlay(ig))
-        r.boards = {'trap-connector': [{'rank': 1, 'name': 'Ben', 'value': 160}]}
+        ds = r.daily()
+        r.boards = {ds['board']: [{'rank': 1, 'name': 'Ben', 'value': 101234, 'steamId': '2'}]}
         a.licences, a.save_settings = None, lambda: None
         ig2 = NS(app=a, m={'practice': {'sub': 'school'}}, mem=lambda k: ig2.m.setdefault(k, {}))
-        a.school = NS(state=lambda: 'ready', busy=None, frac=None, error=None, who=None, ready=lambda: True, refresh_who=lambda: None)
+        a.school = NS(state=lambda: 'ready', busy=None, frac=None, error=None, who=[{'name': 'Cid'}], ready=lambda: True,
+                      refresh_who=lambda: None, unlocked=lambda: True)
+        pages = {}
         with mock.patch.object(ig_practice, 'picture', return_value=None):
-            page = ig_practice.page(ig2)
-        self.assertEqual(ingamekit.check(page), [])
-        self.assertIn('Ben', str(page))
-        self.assertIn('CAT AND MOUSE', str(page))
+            for tab in ('today', 'map', 'how'):
+                ig_practice.click(ig2, 'stab', tab)
+                pages[tab] = ig_practice.page(ig2)
+                self.assertEqual(ingamekit.check(pages[tab]), [], tab)
+                for must in ('practice.start', 'practice.tv', 'practice.stab:map', 'Cid'):
+                    self.assertIn(must, str(pages[tab]), (tab, must))
+        self.assertIn('SCHOOL DAILY', str(pages['today']))
+        self.assertIn(ds['car_name'], str(pages['today']))
+        self.assertIn(ds['name'], str(pages['today']))
+        self.assertIn('Ben', str(pages['today']), "the day's board")
+        self.assertIn('1:41.234', str(pages['today']))
+        self.assertIn("TODAY'S TASKS".title()[:5], str(pages['today']).title())
+        for sign in ('SPEED TRAP', 'DRIFT ZONE', 'START arch', 'Blue poles'):
+            self.assertIn(sign, str(pages['map']))
+        self.assertIn('CAT AND MOUSE', str(pages['how']))
+        self.assertIn('300 m', str(pages['how']), 'the voice reach')
 
 
 if __name__ == '__main__':

@@ -534,11 +534,15 @@ local function build_names(r)
         K.add(box, flag.box, {v = 2, pad = {0, 0, FLAG_GAP, 0}})
         local tb = text(r.tree, NAME_SIZE, "semi", WHITE, {justify = 1})
         K.add(box, tb, {v = 2})
+        -- (the school's free drive: a mic after the name while they talk, the user 17 Dec 2026)
+        local mic = K.image(r.tree, FLAG_H, FLAG_H)
+        mic.box:SetVisibility(K.COLLAPSED)
+        K.add(box, mic.box, {v = 2, pad = {FLAG_GAP, 0, 0, 0}})
         local slot = r.canvas:AddChildToCanvas(box)
         slot:SetAutoSize(true)
         slot:SetAlignment({X = 0.5, Y = 1.0})
         box:SetVisibility(K.COLLAPSED)
-        S[i] = {box = box, flag = flag, flag_state = {}, tb = tb, slot = slot}
+        S[i] = {box = box, flag = flag, flag_state = {}, tb = tb, mic = mic, mic_state = {}, slot = slot}
     end
     return S
 end
@@ -575,7 +579,9 @@ local function put_names(S, t)
         K.show(c, "nm.on" .. i, s.box, e ~= nil)
         if e then
             local has_flag = K.picture(s.flag, s.flag_state, e.n.flag)
+            local has_mic = K.picture(s.mic, s.mic_state, e.n.mic)
             local half = 0.28 * NAME_SIZE * (utf8.len(e.n.text) or #e.n.text) + (has_flag and (FLAG_W + FLAG_GAP) / 2 or 0)
+                + (has_mic and (FLAG_H + FLAG_GAP) / 2 or 0)
             local y = e.y
             local moved = true
             while moved do                             -- (out of the way of a nearer one's)

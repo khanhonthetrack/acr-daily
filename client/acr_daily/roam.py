@@ -14,7 +14,9 @@ The activities (only while driving freely in the school: not in a lesson, not wh
   AIRTIME       the longest time with all four wheels off the ground, anywhere.
   DAILY TASKS   three a day (UTC), the same for everyone (DAILY_POOL, picked by the day): reach a speed, drive so far,
                 drift so long, pass a trap so fast, finish a lap, visit the plazas, fly so long, play cat and mouse.
-Each result is the driver's own best (kept in roam.json) and, signed in, sent to the server's boards (src/roam.js).
+  SCHOOL DAILY  one of these timed runs and one car a day: its time in that car goes on the day's board (src/roam.js).
+Each other result is the driver's own best (kept in roam.json), with its stars: no board of everyone's (the user, 17 Dec
+2026: "remove other leaderboards we had, it's too complicated").
 
 CAT AND MOUSE (catmouse.py) and the proximity chat and voice (roamtalk.py) go through the live relay's room of the
 school's free drive (school.ROAM).
@@ -73,7 +75,64 @@ STARS = {
     'lap-tarmac': (148000, 111000, 89000), 'lap-gravel': (192000, 147000, 118000), 'lap-snow': (144000, 111000, 90000),
     'airtime': (800, 1500, 2500),
 }
-ICON = {'trap': 'trap', 'drift': 'drift', 'climb': 'climb', 'lap': 'lap', 'airtime': 'air'}
+ICON = {'trap': 'trap', 'drift': 'drift', 'climb': 'climb', 'lap': 'lap', 'airtime': 'air', 'daily': 'daily'}
+
+# SCHOOL DAILY (the user, 17 Dec 2026: "the daily stage to do ... and some particular car, call it SCHOOL DAILY ...
+# remove other leaderboards we had, it's too complicated", "treat it as time attack but for 24 hours only", then "i like
+# when people do the daily inside free roam"): one of the free drive's timed runs and one car a day (UTC), the same for
+# everyone, timed by the app from its START arch as any run; a time in that car goes on the day's board (the server's
+# daily-YYYYMMDD). The other activities keep only my own bests and stars.
+DAILY_RUNS = (('climb', _('HILL CLIMB')), ('lap-tarmac', _('TARMAC LOOP')), ('lap-gravel', _('GRAVEL LOOP')),
+              ('lap-snow', _('SNOW LOOP')))
+DAILY_CARS = (                         # (the game's car key, cameras.json; its name as the school's own picker says it)
+    ('Peugeot208Rally4', 'Peugeot 208 Rally4'), ('VWPoloGTIR5', 'VW Polo GTI R5'),
+    ('SkodaFabiaRSRally2', 'Skoda Fabia RS Rally2'), ('HyundaiI20NRally2', 'Hyundai i20 N Rally2'),
+    ('SubaruImprezaS3', 'Subaru Impreza S3'), ('LanciaDeltaHFIntegraleEvo', 'Lancia Delta Integrale Evo'),
+    ('Peugeot206WRC', 'Peugeot 206 WRC'), ('CitroenXsaraWRC', 'Citroen Xsara WRC'), ('AlpineA110', 'Alpine A110 1.8'),
+    ('Fiat131Abarth', 'Fiat 131 Abarth'), ('LanciaStratosHF', 'Lancia Stratos HF'), ('AudiQuattroGr4', 'Audi Quattro Gr.4'),
+    ('LanciaDeltaS4GroupB', 'Lancia Delta S4'), ('MiniCooperS1275', 'Mini Cooper S'),
+    ('LanciaFulviaCoupeHF', 'Lancia Fulvia Coupe HF'), ('Peugeot306IIMaxi', 'Peugeot 306 Maxi'),
+    ('LanciaRally037Evo2', 'Lancia 037 Evo2'), ('Fiat124Abarth', 'Fiat 124 Abarth'),
+)
+
+
+def daily_stage(day):
+    """The day's SCHOOL DAILY: {'day', 'board', 'run' (its timed run's id, RUNS), 'name', 'car', 'car_name'}."""
+    seed = int(hashlib.sha256(('acr-school-daily|' + day).encode()).hexdigest(), 16)
+    run, name = DAILY_RUNS[seed % len(DAILY_RUNS)]
+    car, car_name = DAILY_CARS[(seed // len(DAILY_RUNS)) % len(DAILY_CARS)]
+    return {'day': day, 'board': 'daily-' + day.replace('-', ''), 'run': run, 'name': name, 'car': car,
+            'car_name': car_name}
+
+
+def _norm(s):
+    import unicodedata
+    s = unicodedata.normalize('NFKD', str(s or '')).encode('ascii', 'ignore').decode().lower()
+    return re.sub(r'[^a-z0-9]', '', s)
+
+
+_CAR_NAMES = {}
+
+
+def car_names(key):
+    """Every name a car goes by (the game's telemetry says one of them: cameras.json's), normalised."""
+    if not _CAR_NAMES:
+        try:
+            with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'cameras.json'), encoding='utf-8') as f:
+                cars = json.load(f).get('cars') or {}
+            for k, v in cars.items():
+                _CAR_NAMES[k] = {_norm(n) for n in ([k] + list((v or {}).get('names') or []))}
+        except (OSError, ValueError):
+            _CAR_NAMES[''] = set()
+    out = set(_CAR_NAMES.get(key) or ())
+    out |= {_norm(key)} | {_norm(n) for k, n in DAILY_CARS if k == key}
+    return out
+
+
+def car_is(telemetry_name, key):
+    """Is the car the game says (telemetry: "Peugeot 208 Rally4") this one (DAILY_CARS' key)?"""
+    n = _norm(telemetry_name)
+    return bool(n) and n in car_names(key)
 
 
 def stars(board, value):
@@ -285,6 +344,7 @@ class Roam:
         self.air_since = None
         self.event = None                 # the result on screen: {'words', 'sub', 'good', 'at'}
         self.queue = []                   # ... and the ones waiting their turn (recent)
+        self.toasts = []                  # daily tasks done: {'words', 'at'}, at the right a moment (toasts)
         self.drift_since = None
         self.on = False                   # driving freely in the school now (fed() decides)
         self.data = self._load()
@@ -362,6 +422,7 @@ class Roam:
         from . import school
         now = time.monotonic() if now is None else now
         w = getattr(self.app, 'watch', None)
+
         free = (f is not None and school.is_track(getattr(f, 'track', None)) and not (w is not None and w.on)
                 and school.room(self.app) == school.ROAM and not school.menu_open(self.app))
         self.on = bool(free)
@@ -487,7 +548,8 @@ class Roam:
             self.run = None
             p = self.day()
             p['lap' if d.get('lap') else 'climb'] = 1
-            self._result(d['id'], ms, now)
+            if not self._daily(d, ms, now):
+                self._result(d['id'], ms, now)
             if d.get('lap'):                     # (a flying lap: the next one starts here)
                 self.run = {'def': d, 't0': prev[0] + (cur[0] - prev[0]) * frac, 'quarters': set(), 'hint': r['hint'],
                             'off_since': None, 'still_since': None}
@@ -503,6 +565,7 @@ class Roam:
             self.event = e
 
     def _result(self, board, value, now):
+        """A result: my own best kept, its stars; no board of everyone's (only SCHOOL DAILY has one)."""
         kind, name = BOARDS[board]
         best = self.best(board)
         new = better(kind, value, best)
@@ -512,16 +575,53 @@ class Roam:
                                   '  ·  ' + _('BEST %s') % fmt(kind, best) if best is not None else '')
         self._say(name, sub, new, now, board=board, n_stars=stars(board, value))
         self._save()
-        if new:
-            self._send(board, value)
 
+    def daily(self, when=None):
+        """Today's SCHOOL DAILY (daily_stage) with my best of the day: + 'mine' (ms or None)."""
+        ds = daily_stage(today(when))
+        mine = self.data.get('daily') if isinstance(self.data.get('daily'), dict) else {}
+        return dict(ds, mine=mine.get('ms') if mine.get('day') == ds['day'] else None)
+
+    def _daily(self, run, ms, now):
+        """A timed run just done: today's SCHOOL DAILY's? In today's car its time goes on the day's board (my best of
+        the day sent). -> True when it was today's run (its banner is the daily's), False for any other."""
+        ds = self.daily()
+        if run['id'] != ds['run']:
+            return False
+        best = self.best(run['id'])
+        if better('ms', ms, best):
+            self.data.setdefault('best', {})[run['id']] = ms       # (the run's own best, as any)
+        car = getattr(getattr(self.app, 'last_frame', None), 'car', '') or ''
+        if not car_is(car, ds['car']):
+            self._say(_('SCHOOL DAILY'), fmt_ms(ms) + '  ·  ' + _("not in today's car: %s") % ds['car_name'], False, now,
+                      board='daily')
+            self._save()
+            return True
+        new = ds['mine'] is None or ms < ds['mine']
+        if new:
+            self.data['daily'] = {'day': ds['day'], 'ms': ms}
+        sub = fmt_ms(ms) + ('  ·  ' + _('NEW BEST') if new and ds['mine'] is not None else
+                            '  ·  ' + _('BEST %s') % fmt_ms(ds['mine']) if ds['mine'] is not None else '')
+        self._say(_('SCHOOL DAILY'), sub, new, now, board='daily')
+        self._save()
+        if new:
+            self._send(ds['board'], ms)
+        return True
     def _check_tasks(self, now):
+        """A task done: a note at the right a moment (toasts; the user, 17 Dec 2026: "If a daily task is done, show a
+        notification on the right saying it's done"), no list on screen."""
         p = self.day()
         for t in self.tasks():
             if not t['done'] and t['have'] >= t['need']:
                 p['done'].append(t['id'])
-                self._say(_('DAILY TASK DONE'), t['words'], True, now)
+                self.toasts.append({'words': t['words'], 'at': now})
                 self._save()
+
+    def toasts_now(self, now=None):
+        """The tasks done in the last EVENT_S: [{'words', 'at'}]."""
+        now = time.monotonic() if now is None else now
+        self.toasts = [x for x in self.toasts if now - x['at'] < EVENT_S]
+        return list(self.toasts)
 
     def catmouse_played(self, now=None):
         self.day()['catmouse'] = 1

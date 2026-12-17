@@ -19,9 +19,11 @@ from .roam import BOARDS, fmt, icon, stars
 
 EDGE_M = 7.5                  # a sign or post this far either side of the road's middle
 POLE_EVERY = 25.0
-FAR_M = 900.0
+FAR_M = 100.0                 # (the activities' boards: only this near, the user 17 Dec 2026: "only show them if in the range of
+                              # 100 meters"; the mouse for the cats from further)
 MARK_UP_M = 6.0
-COLOURS = {'trap': 'FF8A00', 'drift': '2E9BFF', 'climb': '30D158', 'lap': '30D158', 'air': 'BF5AF2', 'catmouse': 'FFD60A'}
+COLOURS = {'trap': 'FF8A00', 'drift': '2E9BFF', 'climb': '30D158', 'lap': '30D158', 'air': 'BF5AF2', 'catmouse': 'FFD60A',
+           'daily': 'FF4655'}
 VERSION = 1
 
 
@@ -89,15 +91,21 @@ def marks(roam, cm=None, me=None):
         board(t['id'], roam.roads[t['road']], t['at'], t['name'])
     for d in roam.drifts:
         board(d['id'], roam.roads[d['road']], d['from'], d['name'])
+    ds = roam.daily() if hasattr(roam, 'daily') else None
     for r in roam.runs:
         road = roam.roads[r['road']]
-        board(r['id'], road, r['a'].s, r['name'])
+        if ds is not None and r['id'] == ds['run']:          # (today's SCHOOL DAILY: its START arch says so)
+            x, z, _tx, _tz = road.at(r['a'].s)
+            out.append(_mark(x, z, road.height(r['a'].s), 'SCHOOL DAILY', 'daily',
+                             ds['car_name'] + ('  ·  ' + fmt('ms', ds['mine']) if ds.get('mine') else '')))
+        else:
+            board(r['id'], road, r['a'].s, r['name'])
         if not r.get('lap'):
             x, z, _tx, _tz = road.at(r['b'].s)
             out.append(_mark(x, z, road.height(r['b'].s), 'FINISH', 'climb', far=400))
     c = (roam.spawns or {}).get(catmouse.PLAZA)
     if c:
-        out.append(_mark(c[0], c[1], c[2] if len(c) > 2 else 0, 'CAT AND MOUSE', 'catmouse', far=1200))
+        out.append(_mark(c[0], c[1], c[2] if len(c) > 2 else 0, 'CAT AND MOUSE', 'catmouse'))
     st = getattr(cm, 'state', None) if cm is not None else None
     if st and st.get('ph') == 'run' and me in (st.get('cats') or ()):     # (the cats see where the mouse is)
         p = cm.positions_cache.get(st.get('mouse')) if hasattr(cm, 'positions_cache') else None
