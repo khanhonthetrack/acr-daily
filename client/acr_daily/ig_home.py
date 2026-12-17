@@ -1,6 +1,6 @@
 """HOME in the game (ingamekit.py says how a page is made): a photo tile for each part of ACR Daily, the big ones over
 the small ones (the user, 22 Nov 2026: EVENTS and RANKED on top; under them, from 11 Dec 2026: CAREER, ONLINE RALLIES,
-WATCH and COMMUNITY; PROFILE in the header). Each tile says what it is, what is on now and its badge (the window's tiles' words where it has them:
+WATCH; PROFILE in the header). Each tile says what it is, what is on now and its badge (the window's tiles' words where it has them:
 homeui._home_spec); a click goes to that tab."""
 from . import liverally
 from .i18n import _
@@ -13,8 +13,8 @@ BIG = ('events', 'live')
 # (the user, 26 Nov 2026: REPLAY in PROFILE's place, PROFILE in the header; then CODRIVER where WATCH was, REPLAY
 # after it, WATCH in the header; 5 Dec 2026: WATCH in REPLAY's place, replays are WATCH's REPLAY sub-tab)
 # (11 Dec 2026, the user: "below now, Career, online rallies, watch and community": CODRIVER's daily is a card on
-# DAILIES, its casual lobbies MULTIPLAYER's CODRIVER tab)
-SMALL = ('career', 'comp', 'watch', 'community')
+# DAILIES, its casual lobbies MULTIPLAYER's CODRIVER tab; 17 Dec 2026, the user: COMMUNITY "in the outside app only")
+SMALL = ('career', 'comp', 'watch')
 
 
 def opened(ig):

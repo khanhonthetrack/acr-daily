@@ -859,7 +859,7 @@ class Api:
         return self._req('POST', '/api/stages/vote', {'on': on, 'score': int(score)}, auth=True)
 
     def remixer(self):
-        """ACR Remixer's ranking (the website's /remixer, COMMUNITY > ACR REMIXER in the game: ig_remixer.py): {top,
+        """ACR Remixer's ranking (the website's /remixer): {top,
         fresh, games, mine?, levels, version}."""
         return self._req('GET', '/api/remixer', auth=True)
 

@@ -1,5 +1,5 @@
-"""SETUPS (setups.py, ig_setups.py): the .acrsetup file, the setup picked for a car (and a stage) and DRIVE's preload,
-the game mod's answer, and the in-game page drawn and clicked (no game, the server faked)."""
+"""SETUPS (setups.py, setupsui.py): the .acrsetup file, the setup picked for a car (and a stage) and DRIVE's preload,
+the game mod's answer, and what the app's SETUPS page says and does (no game, the server faked)."""
 import json
 import os
 import sys
@@ -8,7 +8,7 @@ import unittest
 from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-from acr_daily import ig_setups, ingamedrive, setups  # noqa: E402
+from acr_daily import setupsui, ingamedrive, setups  # noqa: E402
 
 DATA = {'id': 'Custom', 'by': {'Suspension.Front.Spring': '62000', 'Brakes.Bias': '0.58'}}
 ONE = {'code': 'abcd2345ef', 'car': 'HyundaiI20NRally2', 'track': 'GreeceS4LoutrakiFullForward', 'surface': 'Gravel',
@@ -92,24 +92,11 @@ class FakeIg:
         self.app.api.setup.return_value = dict(ONE, data=DATA)
         self.app.root.after.side_effect = lambda ms, fn: fn()
         self.cmd = {'n': 10}
+        self.app.ingame_app.cmd = self.cmd
         self._mem = {}
 
     def mem(self, tab):
         return self._mem.setdefault(tab, {})
-
-
-def walk(n, out):
-    if isinstance(n, dict):
-        if n.get('t') in ('txt', 'btn') and n.get('s'):
-            out.append(n['s'])
-        if n.get('t') == 'btn' and n.get('id'):
-            out.append('#' + n['id'])
-        for v in n.values():
-            walk(v, out)
-    elif isinstance(n, list):
-        for v in n:
-            walk(v, out)
-    return out
 
 
 class Page(unittest.TestCase):
@@ -119,60 +106,50 @@ class Page(unittest.TestCase):
             p = mock.patch.object(setups, name, value)
             p.start()
             self.addCleanup(p.stop)
-        p = mock.patch.object(ig_setups.threading, 'Thread', side_effect=lambda target, daemon: mock.Mock(start=target))
+        p = mock.patch.object(setupsui.threading, 'Thread', side_effect=lambda target, daemon: mock.Mock(start=target))
         p.start()
         self.addCleanup(p.stop)
 
     def test_the_list_the_card_and_use(self):
-        ig = FakeIg()
-        out = walk(ig_setups.part(ig), [])
-        ig.app.api.setups.assert_called_once_with(car='HyundaiI20NRally2', track=None, surface=None, sort='top')
-        self.assertIn('Hyundai i20 N Rally2', out)
-        self.assertIn('Loutraki safe', out)
-        self.assertIn('On your car: your own setup. Pick one below, then LOAD ON MY CAR.', out)
-        ig_setups.click(ig, 'setstage', '1')                           # today's daily's stage
-        ig.app.api.setups.assert_called_with(car='HyundaiI20NRally2', track='GreeceS4LoutrakiFullForward',
-                                             surface='Gravel', sort='top')
-        out = walk(ig_setups.part(ig), [])
-        self.assertIn('Aghii Theodori - Loutraki', out)
-        self.assertIn('#community.setuse:abcd2345ef', out)
-        ig_setups.click(ig, 'setuse', 'abcd2345ef')
-        self.assertEqual(setups.picked('HyundaiI20NRally2', 'GreeceS4LoutrakiFullForward')['code'], 'abcd2345ef')
+        ig, car, stage = FakeIg(), 'HyundaiI20NRally2', 'GreeceS4LoutrakiFullForward'
+        setupsui._filters(ig)
+        setupsui.refresh(ig)
+        ig.app.api.setups.assert_called_once_with(car=car, track=None, surface=None, sort='top')
+        self.assertEqual(setupsui.car_name(ig.app, car), 'Hyundai i20 N Rally2')
+        self.assertEqual(setupsui._mem(ig)['list'], [ONE])
+        setupsui.click(ig, 'setstage', '1')                           # today's daily's stage
+        ig.app.api.setups.assert_called_with(car=car, track=stage, surface='Gravel', sort='top')
+        self.assertEqual(setupsui.stage_label(ig.app, stage), 'Aghii Theodori - Loutraki')
+        setupsui.click(ig, 'setuse', 'abcd2345ef')
+        self.assertEqual(setups.picked(car, stage)['code'], 'abcd2345ef')
         self.assertEqual(ig.cmd, {'n': 11, 'do': 'putsetup', 'setup': DATA}, 'on the car now too, if it is there')
-        out = walk(ig_setups.part(ig), [])
-        self.assertIn('DRIVE puts on: Loutraki safe', out)
-        self.assertIn('#community.setunuse:abcd2345ef', out)
-        ig_setups.click(ig, 'setunuse', 'abcd2345ef')
-        self.assertIsNone(setups.picked('HyundaiI20NRally2', 'GreeceS4LoutrakiFullForward'))
-        ig_setups.click(ig, 'setfile', 'abcd2345ef')
+        setupsui.click(ig, 'setunuse', 'abcd2345ef')
+        self.assertIsNone(setups.picked(car, stage))
+        setupsui.click(ig, 'setfile', 'abcd2345ef')
         self.assertEqual(len(setups.files(self.d)), 1)
 
     def test_share_my_setup_named_by_the_driver(self):
         ig = FakeIg()
-        ig_setups.click(ig, 'setmode', 'share')
+        setupsui.click(ig, 'setmode', 'share')
         last = [{'car': 'HyundaiI20NRally2', 'stage': None, 'at': 0, 'setup': DATA}]
         with mock.patch.object(setups, 'recent', return_value=last):
-            self.assertNotIn('READ FROM THE CAR NOW', walk(ig_setups.part(ig), []))
-            ig_setups.click(ig, 'setlast', '0')
-        out = walk(ig_setups.part(ig), [])
-        self.assertIn('#community.setsend', out)
-        ig_setups.click(ig, 'setsend', None)
-        self.assertIn('name', ig_setups._mem(ig)['msg'])                # (a name first)
-        ig_setups.text(ig, 'settitle', 'My Loutraki')
-        ig_setups.text(ig, 'setnotes', 'Fast')
-        ig_setups.click(ig, 'setpub', '0')
+            setupsui.click(ig, 'setlast', '0')
+        setupsui.click(ig, 'setsend', None)
+        self.assertIn('name', setupsui._mem(ig)['msg'])                # (a name first)
+        setupsui.text(ig, 'settitle', 'My Loutraki')
+        setupsui.text(ig, 'setnotes', 'Fast')
+        setupsui.click(ig, 'setpub', '0')
         ig.app.api.setup_share.return_value = {'code': 'zzzz2345ef'}
-        ig_setups.click(ig, 'setsend', None)
+        setupsui.click(ig, 'setsend', None)
         body = ig.app.api.setup_share.call_args.args[0]
         self.assertEqual((body['car'], body['title'], body['notes'], body['public'], body['data']),
                          ('HyundaiI20NRally2', 'My Loutraki', 'Fast', False, DATA))
-        self.assertIn('zzzz2345ef', ig_setups._mem(ig)['msg'])
+        self.assertIn('zzzz2345ef', setupsui._mem(ig)['msg'])
         self.assertEqual(setups.files(self.d)[0][1]['code'], 'zzzz2345ef', 'kept as a file too')
         # (the list shows it at once, picked, private as it is: not in the public list the refresh brings)
-        s = ig_setups._mem(ig)
+        s = setupsui._mem(ig)
         self.assertEqual((s['mode'], s['car'], s['pick']), ('list', 'HyundaiI20NRally2', 'zzzz2345ef'))
         self.assertIn('zzzz2345ef', [x['code'] for x in s['list']])
-        self.assertIn('My Loutraki', walk(ig_setups.part(ig), []))
 
     def test_shared_from_a_finish_its_car_and_stage_with_it(self):
         # (the pages are in the game's menus: no car to read; the setup at each finish line is kept instead)
@@ -186,52 +163,49 @@ class Page(unittest.TestCase):
             setups.remember('Peugeot208Rally4', 'WelesS4HafrenSouthFullForward', finish_file=finish)   # (the same: once)
             self.assertEqual([(x['car'], x['stage']) for x in setups.recent()], [('Peugeot208Rally4', 'WelesS4HafrenSouthFullForward')])
             ig = FakeIg()
-            ig_setups.click(ig, 'setmode', 'share')
-            out = walk(ig_setups.part(ig), [])
-            self.assertIn('#community.setlast:0', out)
-            ig_setups.click(ig, 'setlast', '0')
-            ig_setups.click(ig, 'setwhere', 'any')
-            ig_setups.text(ig, 'settitle', 'Hafren 208')
+            setupsui.click(ig, 'setmode', 'share')
+            setupsui.click(ig, 'setlast', '0')
+            setupsui.click(ig, 'setwhere', 'any')
+            setupsui.text(ig, 'settitle', 'Hafren 208')
             ig.app.api.setup_share.return_value = {'code': 'yyyy2345ef'}
-            ig_setups.click(ig, 'setsend', None)
+            setupsui.click(ig, 'setsend', None)
         body = ig.app.api.setup_share.call_args.args[0]
         self.assertEqual((body['car'], body['track'], body['surface'], body['data']),
                          ('Peugeot208Rally4', None, 'Gravel', DATA))
 
     def test_a_private_one_by_its_code(self):
         ig = FakeIg()
-        ig_setups.click(ig, 'setopen', None)
-        self.assertIn('10 letters', ig_setups._mem(ig)['msg'])
-        ig_setups.text(ig, 'setcode', 'ABCD2345EF ')
-        ig_setups.click(ig, 'setopen', None)
+        setupsui.click(ig, 'setopen', None)
+        self.assertIn('10 letters', setupsui._mem(ig)['msg'])
+        setupsui.text(ig, 'setcode', 'ABCD2345EF ')
+        setupsui.click(ig, 'setopen', None)
         ig.app.api.setup.assert_called_with('abcd2345ef')
-        self.assertEqual(ig_setups._mem(ig)['pick'], 'abcd2345ef')
+        self.assertEqual(setupsui._mem(ig)['pick'], 'abcd2345ef')
         # (private: not in the public list the refresh brings, kept listed all the same)
         ig.app.api.setups.return_value = []
-        ig_setups.refresh(ig, force=True)
-        self.assertEqual([x['code'] for x in ig_setups._mem(ig)['list']], ['abcd2345ef'])
+        setupsui.refresh(ig, force=True)
+        self.assertEqual([x['code'] for x in setupsui._mem(ig)['list']], ['abcd2345ef'])
 
     def test_a_code_for_a_car_the_filters_don_t_offer(self):
         ig = FakeIg()
         ig.app.api.setup.return_value = dict(ONE, car='ModCarXyz', data=DATA)
-        ig_setups.text(ig, 'setcode', 'abcd2345ef')
-        ig_setups.click(ig, 'setopen', None)
-        ig_setups.part(ig)
-        self.assertEqual(ig_setups._mem(ig)['car'], 'ModCarXyz')
+        setupsui.text(ig, 'setcode', 'abcd2345ef')
+        setupsui.click(ig, 'setopen', None)
+        setupsui._filters(ig)
+        self.assertEqual(setupsui._mem(ig)['car'], 'ModCarXyz')
 
     def test_a_setup_that_fails_to_load_isn_t_asked_for_every_frame(self):
         ig = FakeIg()
         ig.app.api.setup.side_effect = RuntimeError('offline')
-        ig_setups.part(ig)
-        ig_setups.part(ig)
-        ig_setups.part(ig)
+        for _ in range(3):
+            self.assertIsNone(setupsui._detail(ig, 'abcd2345ef'))
         self.assertEqual(ig.app.api.setup.call_count, 1)
-        self.assertIn("Couldn't load its settings.", walk(ig_setups.part(ig), []))
 
     def test_use_with_any_stage_goes_on_the_setup_s_stage(self):
         ig = FakeIg()
-        ig_setups.part(ig)
-        ig_setups.click(ig, 'setuse', 'abcd2345ef')
+        setupsui._filters(ig)
+        setupsui.refresh(ig)
+        setupsui.click(ig, 'setuse', 'abcd2345ef')
         self.assertEqual(setups.picked('HyundaiI20NRally2', 'GreeceS4LoutrakiFullForward')['code'], 'abcd2345ef')
         self.assertIsNone(setups.picked('HyundaiI20NRally2', 'WelesS4HafrenSouthFullForward'), 'not on every stage')
 
