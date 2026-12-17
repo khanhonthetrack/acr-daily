@@ -474,5 +474,47 @@ class Who(unittest.TestCase):
             b.close()
 
 
+class BesideTheOthers(unittest.TestCase):
+    """The school beside ACR DAILY London, whose files start alike (zz_acrxs_), and a watcher never a driver there."""
+
+    def test_london_leaves_the_school_alone(self):
+        from acr_daily import community, stageswitch
+        g = tempfile.mkdtemp()
+        mods = os.path.join(g, 'acr', 'Content', 'Paks', '~mods')
+        os.makedirs(mods)
+        ours = ['%s.%s' % (n, x) for n in ('zz_acrxs_s_acrxsuzuschool_P', school.REGISTRY, 'pakchunk77-UZU_P') for x in school.EXTS]
+        london = ['%s.%s' % (n, x) for n in ('zz_acrxs_registry_P', 'zz_acrxs_s_acrxslondon_P') for x in school.EXTS]
+        for n in ours + london:
+            open(os.path.join(mods, n), 'wb').close()
+        with open(os.path.join(mods, school.RECORD), 'w', encoding='utf-8') as f:
+            json.dump({'files': [{'path': 'acr\\Content\\Paks\\~mods\\' + n} for n in ours]}, f)
+        clash = community.clashes(g, {'id': 'london', 'files': [{'name': n} for n in london]})
+        self.assertEqual(sorted(clash), sorted(london), 'only its own older files are in its way')
+        stageswitch.park(g, 'acrdaily')
+        self.assertTrue(set(ours) <= set(os.listdir(mods)), 'London hidden, the school stays')
+        self.assertEqual({stageswitch._group_of(n) for n in ours}, {'uzuschool'})
+
+    def test_a_watcher_sends_no_car(self):
+        import queue
+        from types import SimpleNamespace as NS
+        from acr_daily import livelink
+
+        def sent(spectating):
+            ln = livelink.LiveLink.__new__(livelink.LiveLink)
+            ln.__dict__.update(name='W', car='X', watch=True, state='live', drivers={}, _ticket=None, _out=queue.Queue(), _batch=[],
+                               _last_sample=-1, _last_send=0.0, _track=None, _run=None, _was_on_stage=False, _last_clock=-1,
+                               _clock_wall=0.0, _roll=None, _wait_id=None, spectating=spectating, _joined=None, room=school.ROAM,
+                               _at=None, _at_track=None, root=None)
+            at = [1000.0]
+            with mock.patch.object(livelink, 'time', NS(monotonic=lambda: at[0], time=lambda: 1.0)):
+                for i in range(100):
+                    at[0] += 0.02
+                    ln.feed(NS(track='Hokkaido Japan Rally School (Fre', clock_ms=1000 + i * 20, x=0.0, y=0.0, z=0.0, heading=0.0,
+                               pitch=0.0, roll=0.0, car='X', speed=0))
+            return [m['t'] for m in map(json.loads, list(ln._out.queue))]
+        self.assertEqual(sent(True), ['track'], 'in the room, no car')
+        self.assertIn('s', sent(False), 'a driver: their car as ever')
+
+
 if __name__ == '__main__':
     unittest.main()

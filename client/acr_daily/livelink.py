@@ -710,6 +710,12 @@ class LiveLink:
         if not track:
             self._was_on_stage, self._batch, self._wait_id = False, [], None
             return
+        if self.spectating and str(room or '').startswith('school:'):
+            # (WATCH SCHOOL: the stage clock runs in its free drive, so the watcher's own parked car went out as a
+            # driver's, seen by everyone there; and the relay, told where it stood, sent the watcher one message in ten
+            # of every car further than 600 m from it: FREE CAM saw them jump)
+            self._was_on_stage, self._batch = False, []
+            return
         if f.clock_ms <= 0:
             # at the start line, the clock not running yet: your car shown standing there (STAND_S), never while you
             # only WATCH (your car then waits at the start for good)

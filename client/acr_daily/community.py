@@ -712,6 +712,10 @@ def clashes(game, man):
     # (a set's stage list we packed under its own name: ours too, place_registry)
     ours |= {'%s.%s' % (it['registry']['name'], x) for it in installed(game).values() if (it.get('registry') or {}).get('name')
              for x in ('pak', 'ucas', 'utoc')}
+    # (SAPPORO TEINE RALLY SCHOOL's, put in by its own script with the app, school.py: a stage list of its own name, in
+    # nobody's way. Taken for another tool's, installing London or Thierache took half of it out)
+    from . import school
+    ours |= {re.split(r'[\\/]', str(f.get('path') or ''))[-1] for f in (school.record(game) or {}).get('files') or ()}
     names = {f['name'] for f in man['files']}
     try:
         present = os.listdir(mods_dir(game))

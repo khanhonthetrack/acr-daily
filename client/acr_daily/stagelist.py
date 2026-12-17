@@ -58,7 +58,7 @@ SETTING = 'stageList'                            # settings: the containers the 
 # and Lousã, with the very same rows; why is not known). First, they and every other set's after them work (London,
 # Lousã and Arena Panzerplatte checked in a Rally Weekend). The others keep the game's own load order. (Oxmod's Thierache:
 # ACR Extra Stages' too.)
-FIRST = ('acrdaily', 'lousa', 'oxmod')
+FIRST = ('acrdaily', 'lousa', 'oxmod', 'uzuschool')
 WORK = 'ACRDaily-build'
 _STOCK = re.compile(r'^(global|pakchunk\d+(optional)?-windows)$', re.I)
 # ACR Remixer's tables (remix.py, REMIX): written by its install from the copy of the tables that wins in ~mods then (its
