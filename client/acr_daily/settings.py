@@ -49,18 +49,40 @@ def _file():
     return os.path.join(DIR, 'settings.json')
 
 
+def write_durable(path, data):
+    """`data` (bytes) written as `path` so that a hard crash (the PC itself going down) leaves the old file or the new
+    one, never an empty one: a temp file, flushed to the disk, then swapped in. Without the flush Windows keeps the new
+    file's bytes in its cache for a while, and a PC that dies meanwhile can come back with the file there but empty or
+    zeroed (#146: a crash that took the PC down signed the player out and put the app in Windows' language)."""
+    tmp = path + '.tmp'
+    with open(tmp, 'wb') as f:
+        f.write(data)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
+
+
+def _read(path):
+    """-> the settings in `path` (a dict), else None: missing, unreadable, or not settings (an empty or zeroed file
+    after a crash)."""
+    try:
+        with open(path, encoding='utf-8') as f:
+            data = json.load(f)
+    except (OSError, ValueError):
+        return None
+    return data if isinstance(data, dict) else None
+
+
 def load():
     s = json.loads(json.dumps(DEFAULTS))
-    try:
-        with open(_file(), encoding='utf-8') as f:
-            data = json.load(f)
-        for k, v in data.items():
-            if isinstance(v, dict) and isinstance(s.get(k), dict):
-                s[k].update(v)
-            else:
-                s[k] = v
-    except (OSError, ValueError):
-        pass
+    data = _read(_file())
+    if data is None and os.path.exists(_file()):     # (there but broken: the copy save() keeps, as it was last saved)
+        data = _read(_file() + '.bak')
+    for k, v in (data or {}).items():
+        if isinstance(v, dict) and isinstance(s.get(k), dict):
+            s[k].update(v)
+        else:
+            s[k] = v
     if isinstance(s.get('overlay'), dict):
         for k in OLD_OVERLAY:                  # (the windows over the game's settings: gone in 0.1.6)
             s['overlay'].pop(k, None)
@@ -69,11 +91,12 @@ def load():
 
 
 def save(s):
+    """settings.json, then the same as settings.json.bak (load's when settings.json is broken): one after the other,
+    each flushed to the disk, so whenever the PC goes down one of the two is whole."""
     os.makedirs(DIR, exist_ok=True)
-    tmp = _file() + '.tmp'
-    with open(tmp, 'w', encoding='utf-8') as f:
-        json.dump(s, f, indent=2)
-    os.replace(tmp, _file())
+    data = json.dumps(s, indent=2).encode('utf-8')
+    write_durable(_file(), data)
+    write_durable(_file() + '.bak', data)
 
 
 def server_url(s):
