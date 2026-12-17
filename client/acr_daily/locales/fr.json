@@ -1,4 +1,13 @@
 {
+ "ON A PHONE": "SUR TÉLÉPHONE",
+ "A co-driver without the game: scan this, read this stage's notes, and sign in to sit in with you.": "Un copilote sans le jeu : scanne ceci, lis les notes de cette spéciale et connecte-toi pour monter à bord.",
+ "They are your co-driver in the results and read the notes from their phone.": "Dans les résultats, c'est ton copilote ; les notes sont lues sur son téléphone.",
+ "Your stage is on. Drive it: %s reads the notes from their phone. The game's own co-driver is off.": "Ta spéciale est lancée. Roule : %s lit les notes sur son téléphone. Le copilote du jeu est désactivé.",
+ "DRIVE WITH %s  ›": "ROULER AVEC %s  ›",
+ "Scan it, sign in and sit in: your co-driver in the results, without the game. The notes show on the phone as your stage starts. Private: only who has this code.": "Scanne, connecte-toi et monte à bord : copilote dans les résultats, sans le jeu. Les notes s'affichent sur le téléphone au départ de ta spéciale. Privé : seulement ceux qui ont ce code.",
+ "The stage starts now: your one go as the driver today, and %s's as the co-driver.": "La spéciale part maintenant : ton seul essai du jour comme pilote, et celui de %s comme copilote.",
+ "Scan it: your notes for each stage on a phone, as your stage comes up. Signed in there before the start, they are your co-driver in the results. Private: only who has this code.": "Scanne : tes notes de chaque spéciale sur un téléphone, au fil du rallye. Qui s'y connecte avant le départ est ton copilote dans les résultats. Privé : seulement ceux qui ont ce code.",
+ "They read the notes from their phone: the game's own co-driver is kept off on this rally's stages.": "Les notes sont lues sur son téléphone : le copilote du jeu reste désactivé sur les spéciales de ce rallye.",
  "Not signed in.": "Non connecté.",
  "Getting a code…": "Récupération d'un code…",
  "SHOW A NEW CODE": "AFFICHER UN NOUVEAU CODE",

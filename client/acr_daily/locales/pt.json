@@ -1,4 +1,13 @@
 {
+ "ON A PHONE": "NO CELULAR",
+ "A co-driver without the game: scan this, read this stage's notes, and sign in to sit in with you.": "Um navegador sem o jogo: escaneie isto, leia as notas desta especial e entre na conta para sentar ao lado.",
+ "They are your co-driver in the results and read the notes from their phone.": "Nos resultados é o seu navegador e lê as notas no celular.",
+ "Your stage is on. Drive it: %s reads the notes from their phone. The game's own co-driver is off.": "Sua especial começou. Pilote: %s lê as notas no celular. O navegador do jogo está desligado.",
+ "DRIVE WITH %s  ›": "PILOTAR COM %s  ›",
+ "Scan it, sign in and sit in: your co-driver in the results, without the game. The notes show on the phone as your stage starts. Private: only who has this code.": "Escaneie, entre na conta e sente ao lado: navegador nos resultados, sem o jogo. As notas aparecem no celular quando sua especial começa. Privado: só quem tem este código.",
+ "The stage starts now: your one go as the driver today, and %s's as the co-driver.": "A especial começa agora: sua única tentativa de hoje como piloto e a de %s como navegador.",
+ "Scan it: your notes for each stage on a phone, as your stage comes up. Signed in there before the start, they are your co-driver in the results. Private: only who has this code.": "Escaneie: suas notas de cada especial em um celular, quando chegar a vez dela. Quem entrar na conta ali antes da largada é seu navegador nos resultados. Privado: só quem tem este código.",
+ "They read the notes from their phone: the game's own co-driver is kept off on this rally's stages.": "Lê as notas no celular: o navegador do jogo fica desligado nas especiais deste rali.",
  "Not signed in.": "Sem login.",
  "Getting a code…": "Gerando um código…",
  "SHOW A NEW CODE": "MOSTRAR UM NOVO CÓDIGO",

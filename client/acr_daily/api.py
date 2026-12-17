@@ -542,6 +542,10 @@ class Api:
         """DRIVE ALONE: my lobby's stage started with nobody joined (the notes from a phone: the lobby's QR, or none)."""
         return self._req('POST', '/api/copilot/lobbies/%d/alone' % int(lobby_id), {}, auth=True)
 
+    def copilot_remove(self, lobby_id):
+        """My co-driver on a phone (sat in from the QR's page) out of the seat again -> {lobby}."""
+        return self._req('POST', '/api/copilot/lobbies/%d/remove' % int(lobby_id), {}, auth=True)
+
     def copilot_live(self, body):
         """The crew driver's position on the stage, for the website's CODRIVER DAILY map (src/copilot.js postLive)."""
         return self._req('POST', '/api/copilot/live', body, auth=True, timeout=6)
@@ -642,6 +646,10 @@ class Api:
 
     def casual_leave(self, lobby_id):
         return self._req('POST', '/api/casual/lobbies/%d/leave' % int(lobby_id), {}, auth=True)
+
+    def casual_remove(self, lobby_id, sid):
+        """A co-driver on a phone out of my lobby -> {lobby}."""
+        return self._req('POST', '/api/casual/lobbies/%d/remove' % int(lobby_id), {'steamId': str(sid)}, auth=True)
 
     def casual_signal(self, lobby_id, to, data):
         """My side's link details for one member (copilotlink.py)."""

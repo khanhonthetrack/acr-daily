@@ -231,13 +231,14 @@ def speakers(cs, small=False):
     return row(kicker(_('Voice'), va='c'), sp(12), *[size(i, h=24) for i in items], va='c')
 
 
-def _member(m, me):
-    ready = chip(_('READY'), bg=GOOD, fg=BG) if m.get('ready') or m.get('seat') == 0 else chip(_('NOT READY'), bg=LINE2, fg=SOFT)
+def _member(m, me, out=None):
+    """out: the host's button that sends a co-driver on a phone away (None: not one, or not the host)."""
+    ready = chip(_('ON A PHONE'), bg=GOOD, fg=BG) if m.get('phone') else chip(_('READY'), bg=GOOD, fg=BG) if m.get('ready') or m.get('seat') == 0 else chip(_('NOT READY'), bg=LINE2, fg=SOFT)
     role = _('DRIVER') if m.get('role') == 'driver' else _('CO-DRIVER')
     mine = m.get('steamId') == me.get('steamId')
     return box(row(kicker(role, fg=COLOUR if m.get('seat') == 0 else MUTED, va='c'), sp(14),
                    txt((m.get('name') or '?') + ('  ·  ' + _('YOU') if mine else ''), 20, 'bold', WHITE), sp(fill=1), ready,
-                   va='c'), bg=PANEL2, p=[18, 10, 18, 10], pad=[0, 6, 0, 0])
+                   sp(10) if out else None, out, va='c'), bg=PANEL2, p=[18, 10, 18, 10], pad=[0, 6, 0, 0])
 
 
 def _lobby(ig, cs):
@@ -255,7 +256,9 @@ def _lobby(ig, cs):
     code = row(kicker(_('Private · code'), va='c'), sp(10),
                box(txt(l['code'], 26, 'bold', WHITE, sp=200), bg=BG, p=[14, 2, 14, 2], ol=COLOUR),
                sp(12), txt(_('Give it to your co-drivers.'), 15, 'semi', MUTED, va='c'), pad=[0, 10, 0, 0]) if l.get('code') else None
-    members = col(*[_member(m, me) for m in cs.members()],
+    away = lambda m: (quiet(tab_id(TAB, 'phoneout', m['steamId']), _('REMOVE'), va='c')
+                      if host and not started and m.get('phone') else None)
+    members = col(*[_member(m, me, away(m)) for m in cs.members()],
                   txt(n_('%d free seat', '%d free seats', l.get('free') or 0) % (l.get('free') or 0), 15, 'medium', MUTED,
                       pad=[0, 8, 0, 0]) if not started else None)
     if started:
@@ -291,7 +294,7 @@ def _qr_panel(cs):
     if not path:
         return None
     return size(box(col(kicker(_('Notes on a phone'), fg=COLOUR),
-                        txt(_('A co-driver without the game: scan this, and read this stage\'s notes.'), 16, 'medium', SOFT,
+                        txt(_('A co-driver without the game: scan this, read this stage\'s notes, and sign in to sit in with you.'), 16, 'medium', SOFT,
                             wrap=True, pad=[0, 6, 0, 10]),
                         img(path, 300, 300, al='c'), txt(url.replace('https://', ''), 13, 'semi', MUTED, wrap=True, j=1,
                                                          pad=[0, 8, 0, 0])), bg=PANEL, p=[22, 18, 22, 20]), w=380)
@@ -322,6 +325,8 @@ def click(ig, action, arg):
         else:
             m.setdefault('sel', {})[field] = arg
             m['pick'] = None
+    elif action == 'phoneout' and arg:
+        cs.remove_phone(arg)
     elif action == 'priv':
         m['private'] = arg == 'private'
     elif action == 'create':

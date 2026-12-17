@@ -1,4 +1,13 @@
 {
+ "ON A PHONE": "スマホ",
+ "A co-driver without the game: scan this, read this stage's notes, and sign in to sit in with you.": "ゲームなしのコ・ドライバー: これをスキャンするとこのステージのノートが読めます。サインインすれば隣に乗れます。",
+ "They are your co-driver in the results and read the notes from their phone.": "リザルトにはあなたのコ・ドライバーとして載り、スマホでノートを読みます。",
+ "Your stage is on. Drive it: %s reads the notes from their phone. The game's own co-driver is off.": "あなたのステージが始まりました。走ってください: %sがスマホでノートを読みます。ゲームのコ・ドライバーはオフです。",
+ "DRIVE WITH %s  ›": "%sと走る  ›",
+ "Scan it, sign in and sit in: your co-driver in the results, without the game. The notes show on the phone as your stage starts. Private: only who has this code.": "スキャンしてサインインし、隣に乗ってください。ゲームがなくてもリザルトにコ・ドライバーとして載ります。ステージが始まるとスマホにノートが表示されます。非公開: このコードを持つ人だけ。",
+ "The stage starts now: your one go as the driver today, and %s's as the co-driver.": "ステージが今始まります。今日のドライバーとしての1回と、%sのコ・ドライバーとしての1回を使います。",
+ "Scan it: your notes for each stage on a phone, as your stage comes up. Signed in there before the start, they are your co-driver in the results. Private: only who has this code.": "スキャンすると、各ステージのノートが順番にスマホに表示されます。スタート前にそこでサインインした人は、リザルトにコ・ドライバーとして載ります。非公開: このコードを持つ人だけ。",
+ "They read the notes from their phone: the game's own co-driver is kept off on this rally's stages.": "スマホでノートを読みます。このラリーのステージではゲームのコ・ドライバーはオフのままです。",
  "Not signed in.": "サインインしていません。",
  "Getting a code…": "コードを取得中…",
  "SHOW A NEW CODE": "新しいコードを表示",

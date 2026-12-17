@@ -1,4 +1,13 @@
 {
+ "ON A PHONE": "用手机",
+ "A co-driver without the game: scan this, read this stage's notes, and sign in to sit in with you.": "没有游戏的领航员：扫描这个，读本赛段的路书，登录后即可坐上副驾。",
+ "They are your co-driver in the results and read the notes from their phone.": "成绩中会显示为你的领航员，用手机读路书。",
+ "Your stage is on. Drive it: %s reads the notes from their phone. The game's own co-driver is off.": "你的赛段已开始。开吧：%s 用手机读路书。游戏自带的领航员已关闭。",
+ "DRIVE WITH %s  ›": "与 %s 出发  ›",
+ "Scan it, sign in and sit in: your co-driver in the results, without the game. The notes show on the phone as your stage starts. Private: only who has this code.": "扫码、登录、坐上副驾：没有游戏也能作为领航员出现在成绩中。赛段开始时路书会显示在手机上。私密：只有持有此码的人可用。",
+ "The stage starts now: your one go as the driver today, and %s's as the co-driver.": "赛段现在开始：这将用掉你今天唯一一次车手机会，以及 %s 今天唯一一次领航员机会。",
+ "Scan it: your notes for each stage on a phone, as your stage comes up. Signed in there before the start, they are your co-driver in the results. Private: only who has this code.": "扫码：轮到每个赛段时，路书会显示在手机上。发车前在那里登录的人，会作为你的领航员出现在成绩中。私密：只有持有此码的人可用。",
+ "They read the notes from their phone: the game's own co-driver is kept off on this rally's stages.": "用手机读路书：本场拉力赛的赛段上，游戏自带的领航员保持关闭。",
  "Not signed in.": "未登录。",
  "Getting a code…": "正在获取代码…",
  "SHOW A NEW CODE": "显示新代码",

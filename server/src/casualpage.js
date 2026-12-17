@@ -51,7 +51,47 @@ nav button:active{filter:brightness(1.25)}
 .ss a{flex:0 0 auto;padding:8px 14px;border:1px solid var(--line);border-radius:6px;color:var(--fg2);text-decoration:none;font:700 18px 'Barlow Condensed',Arial,sans-serif}
 .ss a.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
 .ss a.now{border-color:#FF9F0A;color:#FF9F0A}.ss a.on.now{background:#FF9F0A;color:#0b0b0d}
+/* SIT IN: over the buttons on the notes, in the middle of the waiting page */
+.sit{background:var(--bg2);border-top:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.sit .w{flex:1 1 180px;min-width:0;font-size:18px;line-height:1.25;color:var(--fg2)}
+.sit .w b{display:inline;margin:0;font-size:inherit;letter-spacing:0;color:var(--fg)}
+.sit .bad{flex:1 1 100%;color:#FF6961;font-size:17px;margin:0}
+.sit .bad:empty{display:none}
+.sit a.b,.sit button{flex:0 0 auto;min-height:48px;padding:0 18px;display:inline-flex;align-items:center;border:0;border-radius:6px;background:var(--acc);color:#fff;
+  font:800 19px 'Barlow Condensed','Arial Narrow',Arial,sans-serif;letter-spacing:.03em;text-transform:uppercase;text-decoration:none;cursor:pointer}
+.sit button.q{background:#26262e;color:var(--fg)}
+.sit button:disabled{opacity:.5}
+.sit.low{position:fixed;left:0;right:0;bottom:calc(85px + env(safe-area-inset-bottom));z-index:4}
+.sit.mid{margin:26px auto 0;max-width:420px;border:1px solid var(--line);border-radius:8px;flex-direction:column;align-items:stretch;text-align:center;padding:20px}
+.sit.mid .w{flex:0 0 auto;font-size:20px}
+.sit.mid a.b,.sit.mid button{justify-content:center}
 `;
+
+/** The seat beside the driver (casual.js seatFor): sign in, sit in, or leave it again, before the start; '' when there is
+ *  nothing to say. where: 'mid' (the waiting page) | 'low' (over the notes' buttons). */
+function seatBox(token, seat, me, where) {
+  if (!seat || !seat.open) return '';
+  const box = (words, button = '') => `<div class="sit ${where}" id="sit"><span class="w">${words}</span>${button}<p class="bad" id="sitbad"></p></div>`;
+  const who = `<b>${esc(seat.driver || '?')}</b>`;
+  const say = (text) => esc(text).replace('{0}', () => who);
+  if (seat.mine) {
+    return box(say(t('You are {0}\'s co-driver. They can start now.')), `<button type="button" class="q" data-on="0">${esc(t('Leave the seat'))}</button>`);
+  }
+  if (seat.why) return me ? box(esc(t(seat.why))) : '';
+  if (!me) {
+    const back = encodeURIComponent(`/n/${token}?lang=${lang()}`);
+    return box(say(t('Sign in to be named as {0}\'s co-driver in the results. You can read the notes without it.')),
+      `<a class="b" href="/login?next=${back}">${esc(t('Sign in with Steam'))}</a>`);
+  }
+  return box(`${say(t('Be named as {0}\'s co-driver in the results?'))} ${esc(t('You are signed in as {0}.', me.name))}`,
+    `<button type="button" data-on="1">${esc(t('Sit in as co-driver'))}</button>`);
+}
+
+const SIT_SCRIPT = (token) => `(function(){var s=document.getElementById('sit'),b=s&&s.querySelector('button');if(!b)return;
+b.onclick=function(){b.disabled=true;window.SITTING=true;document.getElementById('sitbad').textContent='';
+fetch('/api/n/${token}/sit',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({on:b.getAttribute('data-on')==='1'})})
+.then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||r.status);location.reload()})})
+.catch(function(e){b.disabled=false;window.SITTING=false;document.getElementById('sitbad').textContent=e.message})}})();`;
 
 const SCRIPT = `
 (function(){
@@ -106,11 +146,12 @@ const picker = () => `<label class="lp" title="Language"><span aria-hidden="true
 
 /** The notes page for a lobby's stage, in the language being made (inLang). info: {stage: {stageName, menuName, rally},
  *  car: {name}, notes: [{n, at, text, k (the game's tokens)}]}. */
-export function notesPage(token, info) {
-  if (info.wait) return waitPage(info);
+export function notesPage(token, info, seat = null, me = null) {
+  if (info.wait) return waitPage(token, info, seat, me);
   const notes = info.notes || [];
   const name = info.stage.menuName || info.stage.stageName || info.stage.track || '';
-  const sub = [info.stage.rally && t(info.stage.rally), info.car && info.car.name].filter(Boolean).join(' · ');
+  const sub = [seat && seat.mine && me && t('Co-driver: {0}', me.name), info.stage.rally && t(info.stage.rally), info.car && info.car.name]
+    .filter(Boolean).join(' · ');
   const rows = notes.map((x, i) => {
     const next = notes[i + 1];
     const d = next ? Math.max(0, Math.round(next.at - x.at)) : null;
@@ -127,14 +168,15 @@ export function notesPage(token, info) {
 <header><span class="mark">ACR DAILY</span><div class="t"><b>${esc((many ? 'SS' + info.no + ' · ' : '') + name)}</b><span>${esc(sub)}</span></div>${picker()}</header>
 ${ssBar}<ol>${rows}</ol>
 <nav><button id="back" type="button">${esc(t('Back'))}</button><button id="jump" type="button">${esc(t('Jump'))}</button><button id="next" class="next" type="button">${esc(t('Next'))}</button></nav>
-<script>${SCRIPT}</script></body></html>`;
+${seatBox(token, seat, me, 'low')}
+<script>${SCRIPT}</script><script>${SIT_SCRIPT(token)}</script></body></html>`;
 }
 
 /** Before the stage starts (a CODRIVER lobby still open, a crew event's stages not drawn yet): the notes come at the start
  *  (the daily's stage is hidden until it is driven); the page looks again every 10 s. */
-function waitPage(info) {
-  return `${head(t('Pacenotes'))}<body><div class="gone"><b>${esc(info.title || 'ACR DAILY')}</b><p>${esc(t('Your driver\'s notes appear here as their stage starts. Keep this page open.'))}</p></div>
-<script>setTimeout(function(){location.reload()},10000)</script></body></html>`;
+function waitPage(token, info, seat, me) {
+  return `${head(t('Pacenotes'))}<body><div class="gone"><b>${esc(info.title || 'ACR DAILY')}</b><p>${esc(t('Your driver\'s notes appear here as their stage starts. Keep this page open.'))}</p>${seatBox(token, seat, me, 'mid')}</div>
+<script>setInterval(function(){if(!window.SITTING)location.reload()},10000);${SIT_SCRIPT(token)}</script></body></html>`;
 }
 
 /** The friendly page for a token that is unknown or past its time. */

@@ -1,4 +1,13 @@
 {
+ "ON A PHONE": "NA TELEFONIE",
+ "A co-driver without the game: scan this, read this stage's notes, and sign in to sit in with you.": "Pilot bez gry: zeskanuj to, czytaj opis tego odcinka, a po zalogowaniu usiądź obok kierowcy.",
+ "They are your co-driver in the results and read the notes from their phone.": "W wynikach jest twoim pilotem, a opis czyta z telefonu.",
+ "Your stage is on. Drive it: %s reads the notes from their phone. The game's own co-driver is off.": "Twój odcinek ruszył. Jedź: %s czyta opis z telefonu. Pilot z gry jest wyłączony.",
+ "DRIVE WITH %s  ›": "JEDŹ Z PILOTEM: %s  ›",
+ "Scan it, sign in and sit in: your co-driver in the results, without the game. The notes show on the phone as your stage starts. Private: only who has this code.": "Zeskanuj, zaloguj się i usiądź obok: pilot w wynikach, bez gry. Opis pojawi się na telefonie, gdy ruszy odcinek. Prywatne: tylko dla osób z tym kodem.",
+ "The stage starts now: your one go as the driver today, and %s's as the co-driver.": "Odcinek rusza teraz: to twój jedyny przejazd dziś jako kierowca i jedyny jako pilot dla: %s.",
+ "Scan it: your notes for each stage on a phone, as your stage comes up. Signed in there before the start, they are your co-driver in the results. Private: only who has this code.": "Zeskanuj: opis każdego odcinka na telefonie, gdy przychodzi jego kolej. Kto zaloguje się tam przed startem, jest twoim pilotem w wynikach. Prywatne: tylko dla osób z tym kodem.",
+ "They read the notes from their phone: the game's own co-driver is kept off on this rally's stages.": "Opis czyta z telefonu: pilot z gry pozostaje wyłączony na odcinkach tego rajdu.",
  "Not signed in.": "Nie zalogowano.",
  "Getting a code…": "Pobieranie kodu…",
  "SHOW A NEW CODE": "POKAŻ NOWY KOD",

@@ -1,4 +1,13 @@
 {
+ "ON A PHONE": "EN EL MÓVIL",
+ "A co-driver without the game: scan this, read this stage's notes, and sign in to sit in with you.": "Un copiloto sin el juego: escanea esto, lee las notas de este tramo e inicia sesión para subir al coche.",
+ "They are your co-driver in the results and read the notes from their phone.": "En los resultados es tu copiloto y lee las notas en su móvil.",
+ "Your stage is on. Drive it: %s reads the notes from their phone. The game's own co-driver is off.": "Tu tramo está en marcha. Condúcelo: %s lee las notas en su móvil. El copiloto del juego está desactivado.",
+ "DRIVE WITH %s  ›": "CORRER CON %s  ›",
+ "Scan it, sign in and sit in: your co-driver in the results, without the game. The notes show on the phone as your stage starts. Private: only who has this code.": "Escanea, inicia sesión y sube: copiloto en los resultados, sin el juego. Las notas salen en el móvil cuando empieza tu tramo. Privado: solo quien tenga este código.",
+ "The stage starts now: your one go as the driver today, and %s's as the co-driver.": "El tramo empieza ahora: tu único intento de hoy como piloto y el de %s como copiloto.",
+ "Scan it: your notes for each stage on a phone, as your stage comes up. Signed in there before the start, they are your co-driver in the results. Private: only who has this code.": "Escanea: tus notas de cada tramo en un móvil, cuando te toca. Quien inicie sesión allí antes de la salida es tu copiloto en los resultados. Privado: solo quien tenga este código.",
+ "They read the notes from their phone: the game's own co-driver is kept off on this rally's stages.": "Lee las notas en su móvil: el copiloto del juego sigue desactivado en los tramos de este rally.",
  "Not signed in.": "Sin sesión iniciada.",
  "Getting a code…": "Obteniendo un código…",
  "SHOW A NEW CODE": "MOSTRAR UN CÓDIGO NUEVO",

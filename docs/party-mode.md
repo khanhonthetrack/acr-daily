@@ -1,6 +1,7 @@
 # Party mode: email sign-in, phone co-drivers and hotseat
 
-Status: a design, 17 Dec 2026. Nothing here is built yet. Where it says "today", it describes main at 3db2f4bd.
+Status: a design, 17 Dec 2026, being built on the branch `party-mode`. Built so far: part 2, the co-driver on a phone.
+Where it says "today", it describes main at 3db2f4bd.
 
 Four parts, each useful on its own and built in this order:
 
@@ -18,6 +19,9 @@ Four parts, each useful on its own and built in this order:
 | Hotseat runs on a daily's board | They count fully, with no mark. |
 | Official events in the first version | SS1, SS2, the CODRIVER daily and the time trial. Rallies and championships later. |
 | Turns in a party rally | Stage by stage. From SS2 on, last place drives first and the leader drives last. |
+| Guests without an account in a party rally | Yes, with a name the host types. Nothing is kept for them. |
+| Before an official hotseat run | READY on the driver's own phone, every turn. |
+| Who sends the emails | Cloudflare. |
 
 ## 1. Email sign-in
 
@@ -70,13 +74,10 @@ week. Credits don't move, so spare accounts can't collect daily bonuses for one 
 
 ### Sending the emails
 
-| | Cost | Notes |
-|---|---|---|
-| **Resend** (recommended to start) | Free up to 100 a day and 3,000 a month | Stops sending at the limit. |
-| Cloudflare Email Sending | Needs the Workers Paid plan | Still in beta. Already next to our Worker. |
-
-Both need DNS records on acrdaily.com. The sending sits behind one function (`server/src/mail.js`), so changing later is one
-file. At 100 a day, the daily total above stops at 90 and the page then says to use Steam.
+Through Cloudflare's Email Sending, next to our Worker (the other choice was Resend, free up to 100 a day). It is still in
+beta and needs the Workers Paid plan and DNS records on acrdaily.com. The sending sits behind one function
+(`server/src/mail.js`), so changing later is one file. Without it set up, email sign-in stays off and every page offers
+Steam only.
 
 Storing addresses also means we need a **privacy page** and a way to **delete an email account**. The site has neither today.
 
@@ -101,11 +102,11 @@ sign-in. The board then says "alone".
 | Scans after the start | Can read the notes, but isn't named. |
 | Scans their own lobby's code | Refused: you can't co-drive yourself. |
 
-**Crew events** work the same way: a driver signed up without a partner is paired with whoever sits in before their first
-stage. **CASUAL** shows the name in the lobby; it has no results.
+**Crew events** work the same way: a driver signed up without a partner is paired with whoever sits in before the event
+starts, when its registration closes. **CASUAL** shows the name in the lobby; it has no results.
 
-Server: `copilot_lobbies` gets `guest_phone`. The app reads "nobody joined" as both *no name on the board* and *no voice
-link*; these become two separate things, since a phone co-driver has a name but no link.
+A phone co-driver counts as READY from the moment they sit in. The driver's READY then starts the stage, so this works in
+the apps people already have; only DRIVE WITH <name> and REMOVE need the new one. More in [codriver.md](codriver.md).
 
 ## 3. Party rallies
 
@@ -221,14 +222,14 @@ Two limits keep it honest: one account per person in a party, and an account can
 | Step | What | Depends on |
 |---|---|---|
 | 1 | Email sign-in: accounts, emails, all sign-in screens, the limits for email-only drivers, LINK STEAM, the privacy page, deleting an email account | an email service |
-| 2 | Phone co-driver: CODRIVER daily, crew events, CASUAL | works with Steam before step 1 is live |
+| 2 | Phone co-driver: CODRIVER daily, crew events, CASUAL. **Built.** | works with Steam before step 1 is live |
 | 3 | The app's state per driver (the table above) | nothing |
 | 4 | The two tests in the game | the PC, with the game free |
 | 5 | Party rallies and the party page | 3 and 4 |
 | 6 | Hotseat for the dailies, CODRIVER and the time trial | 3 and 5 |
 
 New tables: `emails`, `email_logins`, `parties`, `party_seats`, `party_stages`, `party_times`. Migrations start at the next
-free number when each step is built (0089 today). Every new text goes into all ten languages.
+free number when each step is built (0089 is the phone co-driver's). Every new text goes into all ten languages.
 
 Each step can be released by itself. The server part of steps 1 and 2 goes live first; apps that don't know them keep
 working as they do now.

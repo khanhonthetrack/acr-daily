@@ -1,4 +1,13 @@
 {
+ "ON A PHONE": "AL TELEFONO",
+ "A co-driver without the game: scan this, read this stage's notes, and sign in to sit in with you.": "Un navigatore senza il gioco: scansiona questo, leggi le note di questa prova e accedi per salire a bordo.",
+ "They are your co-driver in the results and read the notes from their phone.": "Nei risultati è il tuo navigatore e legge le note dal suo telefono.",
+ "Your stage is on. Drive it: %s reads the notes from their phone. The game's own co-driver is off.": "La tua prova è partita. Guidala: %s legge le note dal telefono. Il navigatore del gioco è spento.",
+ "DRIVE WITH %s  ›": "GUIDA CON %s  ›",
+ "Scan it, sign in and sit in: your co-driver in the results, without the game. The notes show on the phone as your stage starts. Private: only who has this code.": "Scansiona, accedi e sali: navigatore nei risultati, senza il gioco. Le note compaiono sul telefono quando parte la tua prova. Privato: solo chi ha questo codice.",
+ "The stage starts now: your one go as the driver today, and %s's as the co-driver.": "La prova parte ora: il tuo unico tentativo di oggi come pilota e quello di %s come navigatore.",
+ "Scan it: your notes for each stage on a phone, as your stage comes up. Signed in there before the start, they are your co-driver in the results. Private: only who has this code.": "Scansiona: le tue note di ogni prova su un telefono, quando tocca a te. Chi accede lì prima della partenza è il tuo navigatore nei risultati. Privato: solo chi ha questo codice.",
+ "They read the notes from their phone: the game's own co-driver is kept off on this rally's stages.": "Legge le note dal telefono: il navigatore del gioco resta spento nelle prove di questo rally.",
  "Not signed in.": "Non hai effettuato l'accesso.",
  "Getting a code…": "Richiesta del codice…",
  "SHOW A NEW CODE": "MOSTRA UN NUOVO CODICE",

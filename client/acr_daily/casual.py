@@ -58,7 +58,8 @@ class Casual(Copilot):
         return [m for m in self.members() if m.get('steamId') != sid]
 
     def solo(self):
-        return len(self.members()) <= 1
+        """Nobody else here in the game (co-drivers on a phone have no voice to link to)."""
+        return not any(not m.get('phone') for m in self.others())
 
     def is_host(self):
         return self.me().get('seat') == 0
@@ -134,7 +135,7 @@ class Casual(Copilot):
     def peers(self):
         me = self.me()
         if me.get('seat') == 0:
-            return [(m['steamId'], m['seat']) for m in self.others() if m.get('steamId')]
+            return [(m['steamId'], m['seat']) for m in self.others() if m.get('steamId') and not m.get('phone')]
         d = self.partner()
         return [(d['steamId'], 0)] if d and d.get('steamId') else []
 
@@ -164,7 +165,7 @@ class Casual(Copilot):
         """The icons' data: [(name, seat, speaking now)] for everyone in the lobby but me, then me (seat 'me')."""
         v = self.voice
         now = v.speaking() if v is not None else set()
-        out = [(m.get('name') or '?', m.get('seat'), m.get('seat') in now) for m in self.others()]
+        out = [(m.get('name') or '?', m.get('seat'), m.get('seat') in now) for m in self.others() if not m.get('phone')]
         out.append((_('You'), 'me', 'me' in now))
         return out
 
@@ -189,6 +190,12 @@ class Casual(Copilot):
         l = self.lobby or {}
         if l.get('id') and self.is_host():
             self._bg(lambda: self.app.api.casual_start(l['id']), lambda r: self._take_lobby(r.get('lobby')))
+
+    def remove_phone(self, sid):
+        """The host sends a co-driver on a phone out of the lobby."""
+        l = self.lobby or {}
+        if l.get('id') and self.is_host():
+            self._bg(lambda: self.app.api.casual_remove(l['id'], sid), lambda r: self._take_lobby(r.get('lobby')))
 
     def leave(self):
         l = self.lobby or {}

@@ -897,6 +897,7 @@ CREATE TABLE IF NOT EXISTS live_signups (
   paired   INTEGER NOT NULL DEFAULT 0,
   signal   TEXT,                          -- ...a crew's link details for the partner (voice: client crew.py)
   notes_token TEXT,                       -- ...a crew event driver's private notes link /n/<token> (0069)
+  phone    INTEGER NOT NULL DEFAULT 0,    -- ...1: a co-driver on a phone, without the game (0089)
   PRIMARY KEY (series, starts, steam_id)
 );
 CREATE UNIQUE INDEX IF NOT EXISTS live_signups_notes ON live_signups (notes_token);
@@ -1142,7 +1143,8 @@ CREATE TABLE IF NOT EXISTS copilot_lobbies (
   host_signal  TEXT,
   guest_signal TEXT,
   langs        TEXT,                              -- JSON list of language codes (0050)
-  notes_token  TEXT                               -- the driver's private notes link /n/<token>, a phone co-driver (0069)
+  notes_token  TEXT,                              -- the driver's private notes link /n/<token>, a phone co-driver (0069)
+  guest_phone  INTEGER NOT NULL DEFAULT 0         -- 1: the guest is a co-driver on a phone, without the game (0089)
 );
 CREATE INDEX IF NOT EXISTS copilot_lobbies_open ON copilot_lobbies (date, state);
 CREATE INDEX IF NOT EXISTS copilot_lobbies_code ON copilot_lobbies (code);
@@ -1202,6 +1204,7 @@ CREATE TABLE IF NOT EXISTS casual_members (
   seat     INTEGER NOT NULL CHECK (seat BETWEEN 0 AND 3),   -- 0 the host (the driver)
   ready    INTEGER NOT NULL DEFAULT 0,
   joined   INTEGER NOT NULL,
+  phone    INTEGER NOT NULL DEFAULT 0,           -- 1: a co-driver on a phone, without the game (0089)
   PRIMARY KEY (lobby_id, steam_id),
   UNIQUE (lobby_id, seat)
 );

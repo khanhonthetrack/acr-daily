@@ -1,4 +1,13 @@
 {
+ "ON A PHONE": "TELEFONON",
+ "A co-driver without the game: scan this, read this stage's notes, and sign in to sit in with you.": "Navigátor a játék nélkül: olvasd be ezt, olvasd a szakasz itinerét, és bejelentkezve ülj be a pilóta mellé.",
+ "They are your co-driver in the results and read the notes from their phone.": "Az eredményekben ő a navigátorod, és a telefonjáról olvassa az itinert.",
+ "Your stage is on. Drive it: %s reads the notes from their phone. The game's own co-driver is off.": "A szakaszod elindult. Vezesd: %s a telefonjáról olvassa az itinert. A játék saját navigátora ki van kapcsolva.",
+ "DRIVE WITH %s  ›": "INDULÁS, NAVIGÁTOR: %s  ›",
+ "Scan it, sign in and sit in: your co-driver in the results, without the game. The notes show on the phone as your stage starts. Private: only who has this code.": "Olvasd be, jelentkezz be, és ülj be: navigátor az eredményekben, játék nélkül. Az itiner a szakasz indulásakor jelenik meg a telefonon. Privát: csak akinek megvan ez a kód.",
+ "The stage starts now: your one go as the driver today, and %s's as the co-driver.": "A szakasz most indul: ez a mai egyetlen próbálkozásod pilótaként, és navigátorként az övé is: %s.",
+ "Scan it: your notes for each stage on a phone, as your stage comes up. Signed in there before the start, they are your co-driver in the results. Private: only who has this code.": "Olvasd be: minden szakaszod itinere a telefonon, amikor sorra kerül. Aki a rajt előtt ott bejelentkezik, az eredményekben a navigátorod. Privát: csak akinek megvan ez a kód.",
+ "They read the notes from their phone: the game's own co-driver is kept off on this rally's stages.": "A telefonjáról olvassa az itinert: a játék saját navigátora ki van kapcsolva ennek a ralinak a szakaszain.",
  "Not signed in.": "Nincs bejelentkezve.",
  "Getting a code…": "Kód kérése…",
  "SHOW A NEW CODE": "ÚJ KÓD MEGJELENÍTÉSE",
