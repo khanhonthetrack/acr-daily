@@ -603,10 +603,82 @@ local function shape_of(data)
     return table.concat(shape({page = data.page, dialog = data.dialog or false}, {}))
 end
 
+-- Moving parts (CAREER's STORE: a pack dropping in, shaking, bursting; its cards flying out and turned over: the user,
+-- 17 Dec 2026, "Otherwise the packs look lame"). A node's an = {id, d, loop, k = {{at, {x, y, s, sx, sy, a, o}, ease}...}}:
+-- keyframes at seconds from its start (d later): x / y moved, s scaled (sx / sy one way), a turned (degrees), o its
+-- opacity; each property goes from one key that has it to the next. It starts when a page with that id is first drawn and
+-- goes on where it was when the page is made again (ANIM_T0 by id), so a redraw never plays it twice.
+local ANIM_T0, ANIM_N = {}, 0
+local PROPS = {x = 0.0, y = 0.0, s = 1.0, sx = 1.0, sy = 1.0, a = 0.0, o = 1.0}
+local EASES = {
+    lin = function(u) return u end,
+    out = function(u) return 1 - (1 - u) ^ 3 end,
+    ["in"] = function(u) return u ^ 3 end,
+    io = function(u) return u < 0.5 and 4 * u ^ 3 or 1 - (2 - 2 * u) ^ 3 / 2 end,
+    back = function(u) local v = u - 1 return 1 + 2.70158 * v ^ 3 + 1.70158 * v ^ 2 end,
+}
+local function anim_add(P, w, n)
+    local an = n.an
+    if type(an) ~= "table" or type(an.k) ~= "table" then return end
+    local tracks, last = {}, 0.0
+    for _, k in ipairs(an.k) do
+        local at = tonumber(k[1]) or 0.0
+        if at > last then last = at end
+        for prop, v in pairs(type(k[2]) == "table" and k[2] or {}) do
+            if PROPS[prop] then
+                tracks[prop] = tracks[prop] or {}
+                table.insert(tracks[prop], {at, v + 0.0, EASES[k[3]] or EASES.out})
+            end
+        end
+    end
+    P.anims = P.anims or {}
+    P.anims[#P.anims + 1] = {w = w, id = an.id, d = tonumber(an.d) or 0.0, loop = an.loop and last > 0, len = last,
+                             tracks = tracks, sk = n.sk or 0.0}
+end
+local function anim_at(track, t)
+    local prev = track[1]
+    if t <= prev[1] then return prev[2] end
+    for i = 2, #track do
+        local k = track[i]
+        if t < k[1] then return prev[2] + (k[2] - prev[2]) * k[3]((t - prev[1]) / (k[1] - prev[1])) end
+        prev = k
+    end
+    return prev[2]
+end
+local function anim_tick(P, t)
+    for _, m in ipairs(P and P.anims or {}) do
+        if not m.done then
+            local t0 = t
+            if m.id then
+                if not ANIM_T0[m.id] then
+                    ANIM_N = ANIM_N + 1
+                    if ANIM_N > 600 then ANIM_T0, ANIM_N = {}, 1 end       -- (an evening of packs: the old ones forgotten)
+                    ANIM_T0[m.id] = t
+                end
+                t0 = ANIM_T0[m.id]
+            else
+                m.t0 = m.t0 or t
+                t0 = m.t0
+            end
+            local at = t - t0 - m.d
+            if m.loop and at > 0 then at = at % m.len end
+            local v = {}
+            for prop, rest in pairs(PROPS) do v[prop] = m.tracks[prop] and anim_at(m.tracks[prop], at) or rest end
+            local ok = pcall(function()
+                m.w:SetRenderTransform({Translation = {X = v.x, Y = v.y}, Scale = {X = v.s * v.sx, Y = v.s * v.sy},
+                                        Shear = {X = m.sk + 0.0, Y = 0.0}, Angle = v.a})
+                if m.tracks.o then m.w:SetRenderOpacity(v.o) end
+            end)
+            if not ok or (not m.loop and at >= m.len) then m.done = true end
+        end
+    end
+end
+
 local build_raw
 function build(P, n)
-    -- a node -> its widget (nil: nothing); sk: slanted (degrees: WATCH's broadcast's slashes)
+    -- a node -> its widget (nil: nothing); sk: slanted (degrees: WATCH's broadcast's slashes); an: moving (anim_add)
     local w = build_raw(P, n)
+    if w and type(n) == "table" and n.an then anim_add(P, w, n) end
     if w and type(n) == "table" and n.sk then
         pcall(function() w:SetRenderShear({X = n.sk + 0.0, Y = 0.0}) end)
     end
@@ -1224,6 +1296,7 @@ local function redraw()
     -- page jumping up when a car was picked, the user 22 Nov 2026)
     if next(offsets) or page.bottoms then page.keep = {offsets = offsets, n = 6} end
     page.w:SetVisibility(shown and K.SELF_HIT or K.COLLAPSED)
+    if shown and page.anims then pcall(anim_tick, page, menu.now or os.clock()) end   -- (its first look is where it starts)
 end
 
 local function keep_scrolls()
@@ -1453,6 +1526,8 @@ function M.tick(t)
     -- the car at the finish line kept (drive.lua): whether the app is there or not at that moment
     if drive and drive.finish_tick then pcall(drive.finish_tick) end
     pcall(keep_scrolls)
+    menu.now = t
+    if shown and page and page.anims then pcall(anim_tick, page, t) end
     if frame % 6 == 0 then poll_file(t) end
     local alive = app_alive(t)
     -- COPILOT (the app's copilot.py): a crew's stage on, the game's own co-driver off (main.lua codriver_off)

@@ -1240,9 +1240,9 @@
   },
   "grp": 1,
   "group": "A",
-  "money": 16250,
+  "money": 16500,
   "held": 0,
-  "spendable": 16250,
+  "spendable": 16500,
   "started": 1799236800000,
   "carId": 1,
   "loan": null
@@ -1558,6 +1558,7 @@
     "Engine": 70,
     "Radiator": 85
    },
+   "rating": 62,
    "km": 48,
    "rounds": 1,
    "active": true,
@@ -1629,6 +1630,7 @@
     "cls": "Rally4",
     "make": "Peugeot",
     "price": 20000,
+    "rating": 65,
     "run": 40,
     "left": 35,
     "batch": "Winter 2027",
@@ -1646,6 +1648,7 @@
     "cls": "H3",
     "make": "Alfa Romeo",
     "price": 16000,
+    "rating": 63,
     "run": 40,
     "left": 40,
     "batch": "Winter 2027",
@@ -1661,6 +1664,7 @@
     "cls": "H3",
     "make": "Mini",
     "price": 14000,
+    "rating": 62,
     "run": 40,
     "left": 39,
     "batch": "Winter 2027",
@@ -1676,6 +1680,7 @@
     "cls": "H3",
     "make": "Lancia",
     "price": 18000,
+    "rating": 64,
     "run": 40,
     "left": 40,
     "batch": "Winter 2027",
@@ -1691,6 +1696,7 @@
     "cls": "K11",
     "make": "Peugeot",
     "price": 52000,
+    "rating": 74,
     "run": 30,
     "left": 30,
     "batch": "Winter 2027",
@@ -1708,6 +1714,7 @@
     "cls": "H2",
     "make": "Alpine",
     "price": 38000,
+    "rating": 71,
     "run": 30,
     "left": 30,
     "batch": "Winter 2027",
@@ -1723,6 +1730,7 @@
     "cls": "H2",
     "make": "Fiat",
     "price": 34000,
+    "rating": 70,
     "run": 30,
     "left": 30,
     "batch": "Winter 2027",
@@ -1738,6 +1746,7 @@
     "cls": "Rally2/R5",
     "make": "Volkswagen",
     "price": 95000,
+    "rating": 79,
     "run": 20,
     "left": 20,
     "batch": "Winter 2027",
@@ -1755,6 +1764,7 @@
     "cls": "Rally2/R5",
     "make": "Hyundai",
     "price": 110000,
+    "rating": 81,
     "run": 20,
     "left": 20,
     "batch": "Winter 2027",
@@ -1772,6 +1782,7 @@
     "cls": "Rally2/R5",
     "make": "Škoda",
     "price": 115000,
+    "rating": 81,
     "run": 20,
     "left": 20,
     "batch": "Winter 2027",
@@ -1789,6 +1800,7 @@
     "cls": "H1",
     "make": "Audi",
     "price": 84000,
+    "rating": 78,
     "run": 20,
     "left": 20,
     "batch": "Winter 2027",
@@ -1804,6 +1816,7 @@
     "cls": "H1",
     "make": "Fiat",
     "price": 62000,
+    "rating": 76,
     "run": 20,
     "left": 20,
     "batch": "Winter 2027",
@@ -1819,6 +1832,7 @@
     "cls": "H1",
     "make": "Lancia",
     "price": 78000,
+    "rating": 78,
     "run": 20,
     "left": 20,
     "batch": "Winter 2027",
@@ -1834,6 +1848,7 @@
     "cls": "A8 EVO2",
     "make": "Lancia",
     "price": 150000,
+    "rating": 84,
     "run": 12,
     "left": 12,
     "batch": "Winter 2027",
@@ -1851,6 +1866,7 @@
     "cls": "A8 EVO3",
     "make": "Subaru",
     "price": 160000,
+    "rating": 84,
     "run": 12,
     "left": 12,
     "batch": "Winter 2027",
@@ -1868,6 +1884,7 @@
     "cls": "B2",
     "make": "Lancia",
     "price": 220000,
+    "rating": 87,
     "run": 12,
     "left": 12,
     "batch": "Winter 2027",
@@ -1883,6 +1900,7 @@
     "cls": "B1",
     "make": "Lancia",
     "price": 260000,
+    "rating": 89,
     "run": 12,
     "left": 12,
     "batch": "Winter 2027",
@@ -1898,6 +1916,7 @@
     "cls": "WR EVO1",
     "make": "Peugeot",
     "price": 380000,
+    "rating": 92,
     "run": 8,
     "left": 8,
     "batch": "Winter 2027",
@@ -1915,6 +1934,7 @@
     "cls": "WR EVO2",
     "make": "Citroën",
     "price": 440000,
+    "rating": 93,
     "run": 8,
     "left": 8,
     "batch": "Winter 2027",
@@ -1932,6 +1952,7 @@
     "cls": "S",
     "make": "Lancia",
     "price": 520000,
+    "rating": 95,
     "run": 8,
     "left": 8,
     "batch": "Winter 2027",
@@ -1960,6 +1981,7 @@
      "GearBox": 85,
      "Radiator": 98
     },
+    "rating": 60,
     "km": 807,
     "rounds": 5,
     "story": {
@@ -1969,6 +1991,7 @@
     },
     "lo": 11600,
     "hi": 15100,
+    "guide": 13600,
     "start": 5800,
     "top": null,
     "bids": 0,
@@ -1998,6 +2021,7 @@
      "GearBox": 74,
      "Radiator": 94
     },
+    "rating": 57,
     "km": 2379,
     "rounds": 2,
     "story": {
@@ -2007,6 +2031,7 @@
     },
     "lo": 9900,
     "hi": 12800,
+    "guide": 11600,
     "start": 5000,
     "top": null,
     "bids": 0,
@@ -2036,6 +2061,7 @@
      "GearBox": 75,
      "Radiator": 96
     },
+    "rating": 74,
     "km": 1046,
     "rounds": 10,
     "story": {
@@ -2045,6 +2071,7 @@
     },
     "lo": 53000,
     "hi": 68500,
+    "guide": 62400,
     "start": 26500,
     "top": null,
     "bids": 0,
@@ -2074,6 +2101,7 @@
      "GearBox": 83,
      "Radiator": 99
     },
+    "rating": 84,
     "km": 1919,
     "rounds": 11,
     "story": {
@@ -2083,6 +2111,7 @@
     },
     "lo": 137400,
     "hi": 177800,
+    "guide": 161600,
     "start": 68700,
     "top": null,
     "bids": 0,
@@ -2112,6 +2141,7 @@
      "GearBox": 68,
      "Radiator": 91
     },
+    "rating": 89,
     "km": 2045,
     "rounds": 8,
     "story": {
@@ -2121,6 +2151,7 @@
     },
     "lo": 259600,
     "hi": 335900,
+    "guide": 305400,
     "start": 129800,
     "top": null,
     "bids": 0,
@@ -2152,6 +2183,7 @@
      "GearBox": 34,
      "Radiator": 35
     },
+    "rating": 76,
     "km": 1309,
     "rounds": 14,
     "story": {
@@ -2161,6 +2193,7 @@
     },
     "lo": 180100,
     "hi": 233100,
+    "guide": 211900,
     "start": 90100,
     "top": null,
     "bids": 0,
@@ -2191,6 +2224,7 @@
      "Engine": 41,
      "GearBox": 77
     },
+    "rating": 55,
     "km": 0,
     "rounds": 3,
     "story": {
@@ -2200,6 +2234,7 @@
     },
     "lo": 9300,
     "hi": 12000,
+    "guide": 10900,
     "start": 4700,
     "top": null,
     "bids": 0,
@@ -2229,6 +2264,7 @@
      "GearBox": 74,
      "Radiator": 84
     },
+    "rating": 58,
     "km": 1849,
     "rounds": 4,
     "story": {
@@ -2238,6 +2274,7 @@
     },
     "lo": 10700,
     "hi": 13900,
+    "guide": 12600,
     "start": 5400,
     "top": null,
     "bids": 0,
@@ -2267,6 +2304,7 @@
      "GearBox": 67,
      "Radiator": 97
     },
+    "rating": 64,
     "km": 2158,
     "rounds": 12,
     "story": {
@@ -2276,6 +2314,7 @@
     },
     "lo": 16600,
     "hi": 21500,
+    "guide": 19500,
     "start": 8300,
     "top": null,
     "bids": 0,
@@ -2305,6 +2344,7 @@
      "GearBox": 92,
      "Radiator": 97
     },
+    "rating": 71,
     "km": 1418,
     "rounds": 3,
     "story": {
@@ -2314,6 +2354,7 @@
     },
     "lo": 36600,
     "hi": 47400,
+    "guide": 43100,
     "start": 18300,
     "top": null,
     "bids": 0,
@@ -2345,6 +2386,7 @@
      "GearBox": 49,
      "Radiator": 22
     },
+    "rating": 53,
     "km": 2484,
     "rounds": 8,
     "story": {
@@ -2354,6 +2396,7 @@
     },
     "lo": 23000,
     "hi": 29700,
+    "guide": 27100,
     "start": 11500,
     "top": null,
     "bids": 0,
@@ -2383,6 +2426,7 @@
      "GearBox": 92,
      "Radiator": 87
     },
+    "rating": 75,
     "km": 2264,
     "rounds": 2,
     "story": {
@@ -2392,6 +2436,7 @@
     },
     "lo": 68000,
     "hi": 88000,
+    "guide": 80000,
     "start": 34000,
     "top": null,
     "bids": 0,
@@ -2423,6 +2468,7 @@
      "GearBox": 67,
      "Radiator": 99
     },
+    "rating": 75,
     "km": 1543,
     "rounds": 12,
     "story": {
@@ -2432,6 +2478,7 @@
     },
     "lo": 42800,
     "hi": 55300,
+    "guide": 50400,
     "start": 21400,
     "top": null,
     "bids": 0,
@@ -2461,6 +2508,7 @@
      "GearBox": 71,
      "Radiator": 88
     },
+    "rating": 80,
     "km": 772,
     "rounds": 13,
     "story": {
@@ -2470,6 +2518,7 @@
     },
     "lo": 72900,
     "hi": 94400,
+    "guide": 85800,
     "start": 36500,
     "top": null,
     "bids": 0,
@@ -2501,6 +2550,7 @@
      "GearBox": 25,
      "Radiator": 12
     },
+    "rating": 64,
     "km": 1557,
     "rounds": 13,
     "story": {
@@ -2510,6 +2560,7 @@
     },
     "lo": 64400,
     "hi": 83400,
+    "guide": 75800,
     "start": 32200,
     "top": null,
     "bids": 0,
@@ -2541,6 +2592,7 @@
      "GearBox": 48,
      "Radiator": 49
     },
+    "rating": 80,
     "km": 824,
     "rounds": 5,
     "story": {
@@ -2550,6 +2602,7 @@
     },
     "lo": 271300,
     "hi": 351100,
+    "guide": 319200,
     "start": 135700,
     "top": null,
     "bids": 0,
@@ -2737,7 +2790,7 @@
  "money": {
   "ledger": [
    {
-    "id": 44,
+    "id": 45,
     "kind": "car",
     "amount": -20000,
     "note": "Peugeot 208 Rally4",
@@ -2745,7 +2798,7 @@
     "at": 1799236800000
    },
    {
-    "id": 43,
+    "id": 44,
     "kind": "licence",
     "amount": 4000,
     "note": "Rookie licence",
@@ -2753,7 +2806,7 @@
     "at": 1799236800000
    },
    {
-    "id": 42,
+    "id": 43,
     "kind": "medal",
     "amount": 150,
     "note": "R15 silver",
@@ -2761,7 +2814,7 @@
     "at": 1799236800000
    },
    {
-    "id": 41,
+    "id": 42,
     "kind": "medal",
     "amount": 150,
     "note": "R15 bronze",
@@ -2769,7 +2822,7 @@
     "at": 1799236800000
    },
    {
-    "id": 40,
+    "id": 41,
     "kind": "gold",
     "amount": 250,
     "note": "R14 gold",
@@ -2777,7 +2830,7 @@
     "at": 1799236800000
    },
    {
-    "id": 39,
+    "id": 40,
     "kind": "medal",
     "amount": 150,
     "note": "R14 silver",
@@ -2785,7 +2838,7 @@
     "at": 1799236800000
    },
    {
-    "id": 38,
+    "id": 39,
     "kind": "medal",
     "amount": 150,
     "note": "R14 bronze",
@@ -2793,7 +2846,7 @@
     "at": 1799236800000
    },
    {
-    "id": 37,
+    "id": 38,
     "kind": "gold",
     "amount": 250,
     "note": "R13 gold",
@@ -2801,7 +2854,7 @@
     "at": 1799236800000
    },
    {
-    "id": 36,
+    "id": 37,
     "kind": "medal",
     "amount": 150,
     "note": "R13 silver",
@@ -2809,7 +2862,7 @@
     "at": 1799236800000
    },
    {
-    "id": 35,
+    "id": 36,
     "kind": "medal",
     "amount": 150,
     "note": "R13 bronze",
@@ -2817,7 +2870,7 @@
     "at": 1799236800000
    },
    {
-    "id": 34,
+    "id": 35,
     "kind": "gold",
     "amount": 250,
     "note": "R12 gold",
@@ -2825,7 +2878,7 @@
     "at": 1799236800000
    },
    {
-    "id": 33,
+    "id": 34,
     "kind": "medal",
     "amount": 150,
     "note": "R12 silver",
@@ -2833,7 +2886,7 @@
     "at": 1799236800000
    },
    {
-    "id": 32,
+    "id": 33,
     "kind": "medal",
     "amount": 150,
     "note": "R12 bronze",
@@ -2841,7 +2894,7 @@
     "at": 1799236800000
    },
    {
-    "id": 31,
+    "id": 32,
     "kind": "medal",
     "amount": 150,
     "note": "R11 silver",
@@ -2849,7 +2902,7 @@
     "at": 1799236800000
    },
    {
-    "id": 30,
+    "id": 31,
     "kind": "medal",
     "amount": 150,
     "note": "R11 bronze",
@@ -2857,7 +2910,7 @@
     "at": 1799236800000
    },
    {
-    "id": 29,
+    "id": 30,
     "kind": "gold",
     "amount": 250,
     "note": "R10 gold",
@@ -2865,7 +2918,7 @@
     "at": 1799236800000
    },
    {
-    "id": 28,
+    "id": 29,
     "kind": "medal",
     "amount": 150,
     "note": "R10 silver",
@@ -2873,7 +2926,7 @@
     "at": 1799236800000
    },
    {
-    "id": 27,
+    "id": 28,
     "kind": "medal",
     "amount": 150,
     "note": "R10 bronze",
@@ -2881,7 +2934,7 @@
     "at": 1799236800000
    },
    {
-    "id": 26,
+    "id": 27,
     "kind": "gold",
     "amount": 250,
     "note": "R9 gold",
@@ -2889,7 +2942,7 @@
     "at": 1799236800000
    },
    {
-    "id": 25,
+    "id": 26,
     "kind": "medal",
     "amount": 150,
     "note": "R9 silver",
@@ -2897,7 +2950,7 @@
     "at": 1799236800000
    },
    {
-    "id": 24,
+    "id": 25,
     "kind": "medal",
     "amount": 150,
     "note": "R9 bronze",
@@ -2905,7 +2958,7 @@
     "at": 1799236800000
    },
    {
-    "id": 23,
+    "id": 24,
     "kind": "gold",
     "amount": 250,
     "note": "R8 gold",
@@ -2913,7 +2966,7 @@
     "at": 1799236800000
    },
    {
-    "id": 22,
+    "id": 23,
     "kind": "medal",
     "amount": 150,
     "note": "R8 silver",
@@ -2921,7 +2974,7 @@
     "at": 1799236800000
    },
    {
-    "id": 21,
+    "id": 22,
     "kind": "medal",
     "amount": 150,
     "note": "R8 bronze",
@@ -2929,7 +2982,7 @@
     "at": 1799236800000
    },
    {
-    "id": 20,
+    "id": 21,
     "kind": "gold",
     "amount": 250,
     "note": "R7 gold",
@@ -2937,7 +2990,7 @@
     "at": 1799236800000
    },
    {
-    "id": 19,
+    "id": 20,
     "kind": "medal",
     "amount": 150,
     "note": "R7 silver",
@@ -2945,7 +2998,7 @@
     "at": 1799236800000
    },
    {
-    "id": 18,
+    "id": 19,
     "kind": "medal",
     "amount": 150,
     "note": "R7 bronze",
@@ -2953,7 +3006,7 @@
     "at": 1799236800000
    },
    {
-    "id": 17,
+    "id": 18,
     "kind": "gold",
     "amount": 250,
     "note": "R6 gold",
@@ -2961,7 +3014,7 @@
     "at": 1799236800000
    },
    {
-    "id": 16,
+    "id": 17,
     "kind": "medal",
     "amount": 150,
     "note": "R6 silver",
@@ -2969,10 +3022,18 @@
     "at": 1799236800000
    },
    {
-    "id": 15,
+    "id": 16,
     "kind": "medal",
     "amount": 150,
     "note": "R6 bronze",
+    "eventId": null,
+    "at": 1799236800000
+   },
+   {
+    "id": 15,
+    "kind": "gold",
+    "amount": 250,
+    "note": "R5 gold",
     "eventId": null,
     "at": 1799236800000
    },
@@ -3096,7 +3157,7 @@
    },
    {
     "kind": "gold",
-    "amount": 2750
+    "amount": 3000
    },
    {
     "kind": "licence",
@@ -3128,8 +3189,8 @@
   {
    "at": 1799236800000,
    "kind": "licence",
-   "text": "Licence money: 41 medals, the Rookie licence",
-   "amount": 11250
+   "text": "Licence money: 42 medals, the Rookie licence",
+   "amount": 11500
   },
   {
    "at": 1799236800000,

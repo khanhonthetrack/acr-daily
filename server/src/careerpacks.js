@@ -7,7 +7,8 @@
 // or nothing), from real randomness: nothing a driver does or reads tells what is next. No limit on them, and no car needed
 // first (the user, 17 Dec 2026: "One may not have enough money to buy a car").
 
-import { CARDS, carFitsChamp, carsOfChamp, carTier, GRADES, guidePrice, PACK_CARS, PACKS, AUCTION, repairQuote, seasonAt, tierIndex,
+import { CARS } from './cars.js';
+import { CARDS, carFitsChamp, carRating, carsOfChamp, carTier, GRADES, guidePrice, PACK_CARS, PACKS, AUCTION, repairQuote, seasonAt, tierIndex,
   tierOf, TIERS, weekIndex } from './careerdata.js';
 import { carName, epochOf, eur, newsStmt, tierOfChamp } from './careerhooks.js';
 import { loanBackStmts } from './careerauction.js';
@@ -33,10 +34,10 @@ export function drawCar(tierId, rand = chance) {
   const pool = carsOfChamp(`${TIERS[ti].id}-${rand() < 0.5 ? 'm' : 'h'}`).map((x) => x.id);   // (its championship's cars, or its historic class's)
   const car = pool[Math.floor(rand() * pool.length)], state = pickOf(PACK_CARS.state, rand), up = ti - tierIndex(tierId);
   const grade = up > 0 || state === 'works' || (state === 'new' && !up) ? 'epic' : state === 'wreck' || up < -1 ? 'common' : 'rare';
-  if (state === 'new') return { kind: 'car', grade, car, state, condition: {}, rounds: 0, km: 0, origin: 'dealer', batchBack: 0 };
+  if (state === 'new') return { kind: 'car', grade, up, car, state, condition: {}, rounds: 0, km: 0, origin: 'dealer', batchBack: 0 };
   const life = { wreck: [3, 40], worn: [45, 85], good: [85, 99], works: [92, 100] }[state];
   const condition = Object.fromEntries(['Engine', 'GearBox', 'Radiator'].map((p) => [p, between(rand, ...life)]).filter(([, v]) => v < 100));
-  return { kind: 'car', grade, car, state, condition,
+  return { kind: 'car', grade, up, car, state, condition,
     rounds: between(rand, ...PACK_CARS.rounds), km: between(rand, 400, 4200), origin: state === 'works' ? 'works' : 'house', batchBack: 1 + Math.floor(rand() * 3) };
 }
 /** A card of a grade, at a tier's prices: {kind, grade, pct, left, amount}. */
@@ -55,11 +56,11 @@ export function drawPack(key, tierId, rand = chance) {
 }
 
 const hundred = (x) => Math.round(x / 100) * 100;
-/** A card as it is shown: with a car's name, guide price, the house's price at once and the bill to mend it. */
+/** A card as it is shown: with a car's name, class, rating, guide price, the house's price at once and the bill to mend it. */
 function cardOut(c) {
   if (c.kind !== 'car') return c;
   const guide = guidePrice({ car: c.car, condition: c.condition, rounds: c.rounds, origin: c.origin });
-  return { ...c, name: carName(c.car), tier: carTier(c.car), guide, house: hundred(guide * AUCTION.houseShare), bill: repairQuote(c.condition, null, carTier(c.car)).total };
+  return { ...c, name: carName(c.car), cls: (CARS.find((x) => x.id === c.car) || {}).cls || null, tier: carTier(c.car), rating: carRating(c.car, c.condition), guide, house: hundred(guide * AUCTION.houseShare), bill: repairQuote(c.condition, null, carTier(c.car)).total };
 }
 
 /** POST /api/career/pack {pack}: a pack paid for and opened. driving: in a rally now. -> {ok, id} or {error, status}. */

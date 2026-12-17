@@ -337,6 +337,15 @@ export const PRICES = {
   LanciaDeltaIntegraleEvo: 150000, SubaruImprezaS3: 160000, LanciaRally037Evo2: 220000, LanciaDeltaS4: 260000,
   Peugeot206: 380000, CitroenXsaraWRC: 440000, LanciaDeltaS4Evo2: 520000,
 };
+/** A car's rating, 1 to 99 (the number on its card: the user, 17 Dec 2026, cards as EA SPORTS FC's): what the car is, from its
+ *  price (a new Mini 62, a 208 65, a Xsara WRC 94, a Delta S4 Evo2 95), less a quarter of the life its parts have lost. */
+export function carRating(carId, condition = {}) {
+  const p = PRICES[carId];
+  if (!p) return 0;
+  const lives = ['Engine', 'GearBox', 'Radiator'].map((k) => (typeof (condition || {})[k] === 'number' ? condition[k] : 100));
+  const lost = 100 - lives.reduce((a, x) => a + x, 0) / lives.length;
+  return Math.max(1, Math.min(99, Math.round(62 + 33 * Math.log(p / 14000) / Math.log(520000 / 14000) - lost / 4)));
+}
 export const MAKES = {
   MiniCooperS1275: 'Mini', AlfaRomeoGTA1300: 'Alfa Romeo', LanciaFulviaHF: 'Lancia', Peugeot208Rally4: 'Peugeot',
   Fiat124Abarth: 'Fiat', AlpineA110: 'Alpine', Peugeot306IIMaxiKitCar: 'Peugeot', Fiat131Abarth: 'Fiat',

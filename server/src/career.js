@@ -18,7 +18,7 @@ import { CAREER, CHAMPS, champMoved, champOf, carFitsChamp, carsOfChamp, careerW
   targetOf, tierIndex, tierOf, TIERS, weekIndex, serviceRate,
   champsOfTier, carsOfTier, historicOf, HISTORIC, PYRAMID, placesOf, rentPrice, shareOf, START_MONEY, rallyAt, rallyName, rallyWindow, routeLoops, routeSlots, ROUTE_LOOPS, AUCTION, carTier, PRODUCTION,
   runOf, OFF_WEEKS, sideCalendar, sideName, sidePay, SIDES, FINALE_POINTS, FINALE_POWER, FINALE_LOOP, finaleSlots,
-  isFinale, licenceM, offSeasonOf, inOffSeason, dealSeason, GROUPS, groupsFor, groupName, dealGroups, HOUSE_STORIES } from './careerdata.js';
+  carRating, isFinale, licenceM, offSeasonOf, inOffSeason, dealSeason, GROUPS, groupsFor, groupName, dealGroups, HOUSE_STORIES } from './careerdata.js';
 import { contextsOf, mediaQuestions, pressOut, quotesOf, readAnswers, roundQuestions } from './careerpress.js';
 import { closest, offerKeyOf, signSponsor, sponsorOut } from './careersponsor.js';
 import { calendarLinks } from './careercal.js';
@@ -707,7 +707,7 @@ async function carsOut(env, cars, d, spendable, epoch, perks) {
     const own = c.source !== 'loan' && c.source !== 'rent';
     const v = own ? valueOf(c, stories.get(c.id)) : null;
     return { id: c.id, car: c.car, name: info.name || c.car, cls: info.cls || null, make: MAKES[c.car] || null, source: c.source,
-      paid: c.paid, condition, km: Math.round(c.km * 10) / 10, rounds: c.rounds, active: d.car_id === c.id,
+      paid: c.paid, condition, rating: carRating(c.car, condition), km: Math.round(c.km * 10) / 10, rounds: c.rounds, active: d.car_id === c.id,
       fits: carFitsChamp(c.car, d.champ), historic: carFitsChamp(c.car, (historicOf(tierOfChamp(d.champ)) || {}).key), chassis: chassisText(c, epoch), origin: c.origin || null, story: stories.get(c.id),
       value: v ? v.guide : 0, estimate: v ? { lo: v.lo, hi: v.hi } : null, house: v ? v.house : 0, listed: c.listed || null,
       rent: c.source === 'rent' ? rentPrice(c.car) : 0, repair: priced(repairQuote(condition, null, carTier(c.car)), garage), patch: !!patchUp(condition, spendable, carTier(c.car), garage) };
@@ -726,7 +726,7 @@ async function dealerOut(env, s, tier, now) {
   const ti = tierIndex(tier);
   const order = [ti, ti + 1, ti - 1, ...TIERS.map((_, i) => i)].filter((i, j, a) => TIERS[i] && a.indexOf(i) === j);
   const ids = [...new Set(order.flatMap((i) => carsOfTier(TIERS[i].id).map((x) => x.id)))];
-  return ids.map((id) => ({ car: id, name: carName(id), cls: (CARS.find((x) => x.id === id) || {}).cls, make: MAKES[id], price: PRICES[id],
+  return ids.map((id) => ({ car: id, name: carName(id), cls: (CARS.find((x) => x.id === id) || {}).cls, make: MAKES[id], price: PRICES[id], rating: carRating(id),
     run: runOf(id), left: Math.max(0, runOf(id) - (sold.get(id) || 0)), batch: batch.name, tier: carTier(id),
     rent: rentPrice(id), champs: CHAMPS.filter((c) => carFitsChamp(id, c.key)).map((c) => c.key),
     historic: (HISTORIC.find((h) => carsOfChamp(h.key).some((x) => x.id === id)) || {}).tier || null }));

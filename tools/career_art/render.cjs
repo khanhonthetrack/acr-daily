@@ -7,7 +7,6 @@
 // The keys are the server's (src/careerdata.js SPONSORS, TEAMS, CHAMPS).
 const fs = require('fs');
 const path = require('path');
-const { chromium } = require('playwright');
 const sharp = require(path.join(__dirname, '../../server/node_modules/sharp'));
 
 const ROOT = path.join(__dirname, '../..');
@@ -135,7 +134,7 @@ function sheet() {
   }).join('');
   const ch = CHAMPS.map((c) => `<div class="cell" id="champ-${c.key}"><div class="logo champ" style="--t:${TIER_C[c.tier]}">
       <svg class="crest" viewBox="0 0 100 110">${badge(c)}</svg>
-      <div class="word"><b class="${c.historic ? 'h' : ''}">${c.name.toUpperCase()}</b><i>${c.tier.toUpperCase()}  ·  ${c.historic ? 'HISTORIC' : 'MODERN'}</i></div></div></div>`).join('');
+      <div class="word"><b class="${c.historic ? 'h' : ''}">${c.name.toUpperCase()}</b><i>${c.tier.toUpperCase()}${c.historic ? '  ·  HISTORIC' : ''}</i></div></div></div>`).join('');
   return `<!doctype html><html><head><meta charset="utf-8">
 <link href="https://fonts.googleapis.com/css2?${FONTS.map((f) => 'family=' + f).join('&')}&display=block" rel="stylesheet">
 <style>
@@ -161,7 +160,10 @@ ${sp}${tm}${ch}
 </body></html>`;
 }
 
-(async () => {
+module.exports = { sheet, CHAMPS, OUT };
+
+if (require.main === module) (async () => {
+  const { chromium } = require('playwright');
   fs.mkdirSync(OUT, { recursive: true });
   const html = sheet();
   fs.writeFileSync(path.join(__dirname, 'sheet.html'), html);

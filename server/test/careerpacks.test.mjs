@@ -126,6 +126,12 @@ test('a card pays its share of a bill until it has saved all it can', () => {
   assert.deepEqual(withCards(ps, 'garage', 200), { pay: 0, off: 200, uses: [{ id: 1, n: 200 }] });
   assert.deepEqual(withCards(ps, 'garage', 1300), { pay: 500, off: 800, uses: [{ id: 1, n: 300 }, { id: 2, n: 500 }] });
   assert.deepEqual(withCards(ps, 'dealer', 52000), { pay: 50000, off: 2000, uses: [{ id: 3, n: 2000 }] });
+  // one showroom card a car: no pile of them buys a car for less than the house pays for it
+  const pile = [{ id: 1, kind: 'dealer', pct: 20, left: 8000 }, { id: 2, kind: 'dealer', pct: 20, left: 8000 }, { id: 3, kind: 'dealer', pct: 10, left: 4000 }];
+  assert.deepEqual(withCards(pile, 'dealer', 20000), { pay: 16000, off: 4000, uses: [{ id: 1, n: 4000 }] });
+  for (const [car, price] of Object.entries(PRICES)) {
+    assert.ok(withCards(pile.map((p) => ({ ...p, left: 1e9 })), 'dealer', price).pay > guidePrice({ car, condition: {}, rounds: 0 }) * 0.6, car);
+  }
   assert.deepEqual(withCards([], 'garage', 80), { pay: 80, off: 0, uses: [] });
 });
 

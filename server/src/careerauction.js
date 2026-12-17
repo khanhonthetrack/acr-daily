@@ -9,7 +9,7 @@
 // src/career.js has the API's routes and the cron.
 
 import { CARS } from './cars.js';
-import { AUCTION, carFitsChamp, carTier, champsOfCar, estimateOf, guidePrice, HOUSE_STORIES, houseLots, increment, MAKES, repairQuote, runOf, seasonAt,
+import { AUCTION, carFitsChamp, carRating, carTier, champsOfCar, estimateOf, guidePrice, HOUSE_STORIES, houseLots, increment, MAKES, repairQuote, runOf, seasonAt,
   seasonByIndex, tierOf, TIERS } from './careerdata.js';
 import { carName, costStmt, epochOf, eur, newsStmt, payStmt } from './careerhooks.js';
 
@@ -245,8 +245,8 @@ export async function auctionOut(env, d, now) {
     const condition = parse(a.condition, {});
     const mine = !!sid && a.seller === sid;
     return { id: a.id, carId: a.car_id, car: a.car, name: info.name || a.car, cls: info.cls || null, make: MAKES[a.car] || null,
-      chassis: chassisText(a, epoch), origin: a.origin || null, condition, km: Math.round(a.km * 10) / 10, rounds: a.rounds,
-      story: stories.get(a.car_id), lo: a.lo, hi: a.hi, start: a.start, top: a.top, bids: a.bids,
+      chassis: chassisText(a, epoch), origin: a.origin || null, condition, rating: carRating(a.car, condition), km: Math.round(a.km * 10) / 10, rounds: a.rounds,
+      story: stories.get(a.car_id), lo: a.lo, hi: a.hi, guide: r100(a.lo / AUCTION.estimate[0]), start: a.start, top: a.top, bids: a.bids,
       next: a.top == null ? a.start : a.top + increment(a.top), reserveMet: a.top != null && a.top >= a.reserve,
       reserve: mine ? a.reserve : undefined, closes: a.closes, seller: a.seller === HOUSE ? null : a.seller_name || 'Driver',
       house: a.seller === HOUSE, tale: a.seller === HOUSE && a.note ? HOUSE_STORIES[a.note] || null : null,

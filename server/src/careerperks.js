@@ -11,7 +11,8 @@
 export const perksStmt = (env, sid) => env.DB.prepare('SELECT * FROM career_perks WHERE steam_id = ? AND left > 0 ORDER BY pct DESC, id').bind(sid);
 export const perksOf = async (env, sid) => (await perksStmt(env, sid).all()).results || [];
 
-/** A bill paid with the cards of a kind: {pay, off, uses: [{id, n}]}. */
+/** A bill paid with the cards of a kind: {pay, off, uses: [{id, n}]}. One showroom card a car, the best: several at once made a
+ *  new car cheaper than what the house pays for it (found in the game, 17 Dec 2026: 35 % off a 208, then sold at a profit). */
 export function withCards(perks, kind, amount) {
   let pay = Math.max(0, Math.round(amount || 0));
   const uses = [];
@@ -21,6 +22,7 @@ export function withCards(perks, kind, amount) {
     if (n <= 0) continue;
     uses.push({ id: p.id, n });
     pay -= n;
+    if (kind === 'dealer') break;
   }
   return { pay, off: Math.round(amount || 0) - pay, uses };
 }

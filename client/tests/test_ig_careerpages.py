@@ -10,7 +10,7 @@ import unittest
 from types import SimpleNamespace as NS
 from unittest import mock
 
-from acr_daily import career, ig_career, ig_careerpages, ingamedrive, ingamekit, leagueui, settings
+from acr_daily import career, ig_career, ig_careerpages, ig_packs, ingamedrive, ingamekit, leagueui, settings
 from acr_daily.api import ApiError
 
 FIX = os.path.join(os.path.dirname(__file__), 'fixtures', 'career')
@@ -146,7 +146,7 @@ class Pages(unittest.TestCase):
         self.assertIn(career.eur(d['me']['money']), words)
         mine = next(r for r in d['standings'] if r.get('me'))
         self.assertIn('P%d' % mine['pos'], words)
-        self.assertTrue(any('JUNIOR RALLY CUP' in w for w in words), words[:20])
+        self.assertIn('champ-rookie-m.png', json.dumps(node), 'the championship\'s logo')
 
     def test_next_event_drives_this_weeks_round(self):
         d, events = load('driving'), load('events')
@@ -344,7 +344,7 @@ class Actions(unittest.TestCase):
 
     def test_a_historic_car_borrowed_for_the_off_weeks(self):
         d = load('settled')
-        ig = Ig(d, sub='garage', api=Api(d))
+        ig = Ig(d, sub='showroom', api=Api(d))
         node = json.dumps(ig_career.page(ig))
         self.assertIn('career.borrow:MiniCooperS1275', node)
         self.assertNotIn('career.borrow:Peugeot208Rally4', node)
@@ -355,7 +355,7 @@ class Actions(unittest.TestCase):
         e = json.loads(json.dumps(d))
         e['cars'].append(dict(e['cars'][0], id=77, car='MiniCooperS1275', source='rent', active=False, fits=False, historic=True, rent=1400, estimate=None))
         ig = Ig(e, sub='garage', api=Api(e))
-        self.assertIn('career.return:77', json.dumps(ig_career.page(ig)))
+        self.assertIn('career.return:77', json.dumps(self.picked(e, 77)))
         ig_career.click(ig, 'return', '77')
         ig.asked[3]()
         self.assertEqual(ig.app.api.posted, [('car/return', {'id': 77})])
@@ -381,24 +381,25 @@ class Actions(unittest.TestCase):
         ig.asked[3]()
         self.assertEqual(ig.app.api.posted, [('pack', {'pack': 'gold'})])
         node = ig_career.page(ig)                                  # (face down: nothing given away)
-        self.assertEqual(texts(node).count('TURN IT'), 5)
+        self.assertEqual(json.dumps(node).count('"career.turn:'), 5 + 1, 'five face down, and TURN THEM ALL')
         ig_career.click(ig, 'turn', '0')
         node = ig_career.page(ig)
         self.assertEqual(ingamekit.check(node), [])
-        self.assertEqual(texts(node).count('TURN IT'), 4)
+        self.assertEqual(json.dumps(node).count('"career.turn:'), 4 + 1)
         self.assertNotIn('career.packdone', json.dumps(node))
         ig_career.click(ig, 'turn', 'all')
         ig_career.click(ig, 'turn', '9')
         node = ig_career.page(ig)
         self.assertEqual(ingamekit.check(node), [])
-        self.assertNotIn('TURN IT', texts(node))
-        self.assertIn(last['cards'][4]['name'].upper(), texts(node))
+        self.assertNotIn('career.turn:', json.dumps(node))
+        self.assertIn(ig_packs.SHORT[last['cards'][4]['car']], texts(node))
+        self.assertIn('%d' % last['cards'][4]['rating'], texts(node))
         ig_career.click(ig, 'packdone', '1')
-        self.assertNotIn('YOUR GOLD PACK', texts(ig_career.page(ig)))
+        self.assertNotIn('GOLD PACK', texts(ig_career.page(ig)))
         self.assertTrue(d['store']['perks'])
         self.assertIn('YOUR CARDS', texts(ig_career.page(Ig(d, sub='event'))), 'the cards in hand on NEXT RALLY too')
         mine = next(c for c in d['cars'] if c['source'] == 'pack')
-        self.assertIn('career.sell:%d' % mine['id'], json.dumps(ig_career.page(Ig(d, sub='garage'))), 'a pack\'s car is theirs to sell')
+        self.assertIn('career.sell:%d' % mine['id'], json.dumps(self.picked(d, mine['id'])), 'a pack\'s car is theirs to sell')
         e = json.loads(json.dumps(d))                              # (no car, no limit: only the money counts)
         e['cars'], e['me']['spendable'] = [], 5000
         node = ig_career.page(Ig(e, sub='store'))
@@ -411,7 +412,13 @@ class Actions(unittest.TestCase):
         ig.m['career'].update(pack=last['id'], turned=[4])
         node = ig_career.page(ig)
         self.assertEqual(ingamekit.check(node), [])
-        self.assertIn('AS NEW', texts(node))
+        self.assertIn('BRAND NEW', texts(node))
+
+    def picked(self, d, car):
+        """GARAGE with that car picked."""
+        ig = Ig(d, sub='garage')
+        ig_career.click(ig, 'gcar', str(car))
+        return ig_career.page(ig)
 
     def test_a_garage_card_takes_its_share_of_a_bill(self):
         d = load('settled')

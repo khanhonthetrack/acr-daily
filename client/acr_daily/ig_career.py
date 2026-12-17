@@ -27,9 +27,9 @@ TAB = 'career'
 # (CAREER's own pages: ig_careerpages.py; LICENCES: here). ROAD TO PRO's tabs: three (the user, 15 Dec 2026: "cut on
 # management and focus more on rally"); the calendar, the auction house, the store and the press are reached from them
 SUBS = (('event', _('NEXT RALLY')), ('standings', _('STANDINGS')), ('garage', _('GARAGE')))
-HIDDEN_SUBS = ('calendar', 'auctions', 'press', 'store')
+HIDDEN_SUBS = ('calendar', 'auctions', 'press', 'store', 'showroom')
 # (the tabs of before, sent to their new pages)
-OLD_SUBS = {'hq': 'event', 'season': 'calendar', 'dealer': 'garage', 'deals': 'event', 'market': 'event', 'manage': 'garage', 'money': 'garage'}
+OLD_SUBS = {'hq': 'event', 'season': 'calendar', 'dealer': 'showroom', 'deals': 'event', 'market': 'event', 'manage': 'garage', 'money': 'garage'}
 MEDAL_BG = {'gold': 'FFD60A', 'silver': 'C9CED6', 'bronze': 'C8814A'}
 RANK = {'bronze': 1, 'silver': 2, 'gold': 3}
 # (TILE_H 112 until 14 Dec 2026: room for two lines of title under the number, while _lines_cut allows three; in the
@@ -230,6 +230,12 @@ def menu(ig):
     return row(btn(tab_id(TAB, 'sub', 'pro'), c=pro, bg=BG, hov=LINE2, p=[3, 3, 3, 3], fill=1),
                sp(24),
                btn(tab_id(TAB, 'sub', 'licences'), c=lic, bg=BG, hov=ACC, p=[3, 3, 3, 3], fill=1), va='t')
+
+
+def scroll_key(ig):
+    """Each of CAREER's pages scrolled on its own (one opened where the last one was: seen in the game, 17 Dec 2026)."""
+    m = _mem(ig)
+    return '%s%s' % (m.get('sub', 'menu'), ':pack' if m.get('sub') == 'store' and m.get('pack') else '')
 
 
 def page(ig):
