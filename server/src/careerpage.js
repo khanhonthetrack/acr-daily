@@ -347,8 +347,8 @@ export function careerPage(env, now = Date.now(), on = true) {
         add(c,el('b',null,x.name),el('div','c',(x.chassis||'')+' · '+F(${tq('{0} km')},Math.round(x.km))));
         var tg=el('div');add(tg,el('span','tg',x.house?${tq('The house')}:x.seller||''));if(x.origin==='works')add(tg,el('span','tg w',${tq('Ex-works')}));
         add(tg,el('span','tg',TN[x.tier]||x.tier));c.appendChild(tg);
-        var bars=el('div','bars');Object.keys(x.condition||{}).forEach(function(k){var v=Math.round(x.condition[k]);if(v>=100)return;var r=el('div'),i=el('i'),s=el('s');
-          s.style.width=v+'%';i.style.setProperty('--b',v>=80?'#30D158':v>=50?'#FF9F0A':'#FF453A');i.appendChild(s);add(r,el('span',null,k),i,el('span',null,v+' %'));bars.appendChild(r)});
+        var bars=el('div','bars');Object.keys(x.condition||{}).filter(function(k){return x.condition[k]<99.5}).sort(function(p,q){return x.condition[p]-x.condition[q]}).slice(0,6).forEach(function(k){var v=Math.round(x.condition[k]);var r=el('div'),i=el('i'),s=el('s');
+          s.style.width=v+'%';i.style.setProperty('--b',v>=80?'#30D158':v>=50?'#FF9F0A':'#FF453A');i.appendChild(s);add(r,el('span',null,k==='GearBox'?'Gearbox':k.replace(/([a-z])([A-Z])/g,'$1 $2')),i,el('span',null,v+' %'));bars.appendChild(r)});
         if(bars.children.length)c.appendChild(bars);
         var pr=el('div','pr');var sp=el('span',null,x.top?F(${tq('{0} bids')},x.bids):${tq('Opening bid')});add(sp,el('br'),el('em',null,${tq('estimate')}+' '+eur(x.lo)+'–'+eur(x.hi)));add(pr,el('strong',null,eur(x.top||x.start)),sp);c.appendChild(pr);
         box.appendChild(c)})},function(e){box.innerHTML='';add(box,el('div','note',e.message))})}

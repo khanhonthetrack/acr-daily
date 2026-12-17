@@ -39,7 +39,13 @@ DAY, HOUR = 86400000, 3600000
 class Photos(unittest.TestCase):
     def test_each_part_and_rally_has_a_credited_photo(self):
         m = photos.meta()
-        self.assertEqual(sorted(m), sorted(PARTS + tuple(photos.for_rally(r) for r in RALLIES)))
+        # (CAREER's own, 17 Dec 2026: ig_careerpages names them; a share-alike one's copy says so in CREDITS.md)
+        from acr_daily import ig_careerpages as cp
+        known = PARTS + tuple(photos.for_rally(r) for r in RALLIES)
+        career = {k for group in (cp.RALLY_PHOTOS, cp.PAGE_PHOTOS, cp.SIDE_PHOTOS) for keys in group.values() for k in keys} - set(known)
+        with open(os.path.join(photos.DIR, 'CREDITS.md'), encoding='utf-8') as f:
+            credit = {ln.split('`')[1]: ln for ln in f if ln.startswith('- `')}
+        self.assertEqual(sorted(m), sorted(set(known) | career))
         for key, p in m.items():
             self.assertTrue(os.path.isfile(os.path.join(photos.DIR, p['file'])), key)
             # (nothing non-free, no share-alike but the one named: from Wikimedia Commons, or a render of ours)
@@ -55,6 +61,11 @@ class Photos(unittest.TestCase):
             if key == 'jjsimlab-evo8':
                 self.assertEqual((p['licence'], p['url']), ('In-game screenshot', 'https://github.com/JJSimLab/Mitsubishi-Evo-VIII-ACR'))
                 self.assertIn('JJ SimLab', p['author'])
+                continue
+            if key in career:
+                self.assertRegex(p['licence'], r'^(CC BY(-SA)? [234]\.0( de)?|CC0.*)$', key)
+                self.assertEqual('SA' in p['licence'], 'this copy under the same licence' in credit[p['file']], key)
+                self.assertTrue(p['author'] and p['author'] in credit[p['file']] and p['url'].startswith('https://commons.wikimedia.org/'), key)
                 continue
             self.assertIn(p['licence'], FREE + ((SHARE_ALIKE[key],) if key in SHARE_ALIKE else ()), key)
             self.assertTrue(p['author'] and p['title'] and p['url'].startswith(
