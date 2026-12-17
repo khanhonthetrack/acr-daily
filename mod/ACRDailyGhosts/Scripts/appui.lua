@@ -917,7 +917,21 @@ end
 -- The same box writes the post-race interview's line on the stage (the app's questionnaire.py, its TYPE button: the
 -- user, 1 Dec 2026, "Design such a window also in the results menu"): its words go to the app as the pages' own box's
 -- ("text quiz.words ..."), and are kept when the box goes for any reason (a level loading took them before).
+-- (a box being typed in on a stage: %APPDATA%\ACR Daily\typing.on is there meanwhile, for other mods to leave the
+-- keys alone: SAPPORO TEINE RALLY SCHOOL's Esc opened its menu as the chat's Esc put the box away, 17 Dec 2026)
+local TYPING_FLAG = DIR .. "typing.on"
+local function typing_flag(on)
+    if on then
+        local f = io.open(TYPING_FLAG, "w")
+        if f then f:write("1") f:close() end
+    else
+        os.remove(TYPING_FLAG)
+    end
+end
+typing_flag(false)                                     -- (one left by a game that closed while typing)
+
 local function chat_close(t)
+    typing_flag(false)
     if chatbox and chatbox.target == "quiz" then
         local ok, words = pcall(function() return chatbox.e:GetText():ToString() end)
         if ok and words then tell("text", "quiz.words " .. words) end
@@ -960,6 +974,7 @@ local function chat_open(t, target, words, hint, at, up)
     local e = P.edits[1]
     if not e then w:RemoveFromParent() return end
     chatbox = {w = w, e = e.w, had = false, t = t, target = target}
+    typing_flag(true)
     pcall(function() w:SetIsFocusable(true) end)
     chat_input(UEHelpers.GetPlayerController(), e.w)
     pcall(function() e.w:SetKeyboardFocus() end)
@@ -1378,6 +1393,7 @@ function M.unload()
     if shown then show(false) end
     drop_page()
     drop_overlay()                                       -- (WATCH's broadcast: not left behind by a dev reload)
+    if chatbox then pcall(chat_close, os.clock()) end   -- (the chat's box too: one stayed on screen after a reload)
     if f then f:close() f = nil end
     if ev_f then ev_f:close() ev_f = nil end
 end
