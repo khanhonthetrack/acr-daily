@@ -143,9 +143,7 @@ def page(ig):
     m = ig.mem(TAB)
     part = a.profile_part if a.profile_part in dict(PARTS) else 'profile'
     if not a.s.get('token'):
-        return col(kicker(_('Profile')),
-                   txt(_('Not signed in. Sign in from the ACR Daily launcher.'), 22, 'medium', SOFT, wrap=True,
-                       pad=[0, 10, 0, 0]), al='l')
+        return signed_out(ig)
     head = row(tabs(tab_id(TAB, 'part'), PARTS, part, va='c'), sp(fill=1),
                txt(a.profile_msg, 16, 'medium', BAD, va='c', pad=[0, 0, 18, 0]) if a.profile_msg else None,
                link(tab_id(TAB, 'site'), _('Your page on the website  ›'), va='c'), pad=[0, 0, 0, 18])
@@ -157,6 +155,35 @@ def page(ig):
     body = {'profile': part_profile, 'calendar': part_calendar, 'achievements': part_achievements, 'shop': part_shop,
             'customize': part_customize}[part](ig, d)
     return col(head, body)
+
+
+def signed_out(ig):
+    """Not signed in: a QR the driver scans with their phone, which signs this PC in (qrsignin.py), or the launcher's
+    Steam button."""
+    from . import qrsignin
+    qs = qrsignin.of(ig.app)
+    head = col(kicker(_('Profile')), txt(_('Not signed in.'), 30, 'bold', WHITE, pad=[0, 8, 0, 0]))
+    if qs.state == 'showing' and qs.png and os.path.isfile(qs.png):
+        steps = col(txt(_('Scan it with your phone\'s camera'), 26, 'bold', WHITE),
+                    txt(_('The website opens. Sign in there with Steam, then tap SIGN IN MY PC.'), 20, 'medium', SOFT,
+                        wrap=True, pad=[0, 10, 0, 0]),
+                    kicker(_('The same code on your phone:'), pad=[0, 28, 0, 0]),
+                    txt(qs.check or '', 64, 'bold', WHITE, sp=180),
+                    txt(_('Expires in %s') % qs.left_text(), 18, 'medium', MUTED, pad=[0, 6, 0, 0]),
+                    quiet(tab_id(TAB, 'qrstop'), _('CANCEL'), al='l', pad=[0, 26, 0, 0]))
+        body = row(box(img(qs.png, 360, 360), bg='FFFFFF', p=[0, 0, 0, 0]), sp(40), size(steps, maxw=700), va='t')
+        return col(head, body, gap=26, al='l')
+    if qs.state == 'starting':
+        note = txt(_('Getting a code…'), 20, 'medium', FG2)
+    elif qs.state == 'expired':
+        note = txt(_('The code has expired.'), 20, 'medium', FG2)
+    elif qs.state == 'failed':
+        note = txt(_('%s. Try again.') % str(qs.msg).rstrip('.'), 20, 'medium', BAD, wrap=True)
+    else:
+        note = txt(_('Scan a QR code with your phone: no browser here, no leaving the game.'), 20, 'medium', SOFT, wrap=True)
+    go = primary(tab_id(TAB, 'qr'), _('SHOW A NEW CODE') if qs.state in ('expired', 'failed') else _('SIGN IN WITH YOUR PHONE'), al='l')
+    return col(head, size(note, maxw=900), go,
+               txt(_('Or sign in with Steam from the ACR Daily launcher.'), 18, 'medium', MUTED), gap=18, al='l')
 
 
 # ---- PROFILE
@@ -653,6 +680,11 @@ def click(ig, action, arg):
     m = ig.mem(TAB)
     shop = a.shop_data or {}
     item = next((x for x in shop.get('items') or [] if x.get('id') == arg), None)
+    if action in ('qr', 'qrstop'):               # signing in with a phone (signed_out)
+        from . import qrsignin
+        qs = qrsignin.of(a)
+        qs.start() if action == 'qr' else qs.stop()
+        return
     if action == 'part':
         m['pick'] = None
         if arg in dict(PARTS):

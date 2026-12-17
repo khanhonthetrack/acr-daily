@@ -346,6 +346,22 @@ class Api:
                 on_done(False, got.get('error') or _('Steam sign-in timed out'))
         threading.Thread(target=wait, daemon=True).start()
 
+    # ---------------------------------------------------------------- signing in with a phone (qrsignin.py)
+
+    def qr_start(self, h):
+        """A code for the QR (server src/qrlogin.js): h is the sha256 of the secret only this app knows ->
+        {code, url, check, expiresIn, poll}."""
+        return self._req('POST', '/auth/qr/start', {'h': h}, timeout=10)
+
+    def qr_poll(self, d):
+        """Has the phone said yes? d: the secret -> {token, steamId, name} (once), or {waiting: true}."""
+        return self._req('POST', '/auth/qr/poll', {'d': d}, timeout=10)
+
+    def signed_in(self, r):
+        """A sign-in's answer {token, steamId, name} kept (Steam's, or a phone's)."""
+        self.s.update(token=r['token'], steamId=r.get('steamId') or '', name=r.get('name') or '')
+        settings.save(self.s)
+
     def logout(self):
         try:
             self._req('POST', '/auth/logout', {}, auth=True)

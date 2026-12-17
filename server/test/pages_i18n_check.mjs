@@ -16,9 +16,11 @@ import { changelogPage } from '../src/changelogpage.js';
 import { liveriesPage } from '../src/liverypage.js';
 import { donatePage } from '../src/donatepage.js';
 import { teamH2hPage, teamCupsPage, teamCupPage } from '../src/teampages.js';
+import { qrPage } from '../src/qrlogin.js';
 
 const env = { CREDITS_FROM: '2026-10-12', SOURCE_URL: 'https://github.com/x/y', DISCORD_URL: 'https://discord.gg/x', LATEST_VERSION: '0.0.30',
   DOWNLOAD_URL: 'https://example.com/ACR-Daily.exe', TIME_TRIAL_FROM: '2026-11-09' };
+const QRC = { h: 'a'.repeat(64), expires: Date.now() + 200000, country: 'PL', check: '0427' };
 const pages = {
   site: () => sitePage(env), guide: () => guidePage(env), stats: () => statsPage('2026-11-10', 1), viewer: () => viewerPage(5),
   lab: () => labMapPage(), leagues: () => leaguesPage(env), league: () => leaguePage('7', env), event: () => eventPage(3, env),
@@ -27,6 +29,9 @@ const pages = {
   h2h: () => h2hPage(env), cups: () => cupsPage(env), cup: () => cupPage('abcd1234', env), driver: () => driverPage('76561198000000000', env),
   ranking: () => rankingPage(env), teams: () => teamsPage(env), team: () => teamPage('12', env), changelog: () => changelogPage(env), liveries: () => liveriesPage(env), donate: () => donatePage(env),
   teamH2h: () => teamH2hPage(env), teamCups: () => teamCupsPage(env), teamCup: () => teamCupPage('abcd1234', env),
+  // signing in the PC with a phone (src/qrlogin.js): signed in, signed out, a code out of time
+  qr: () => qrPage(env, 'A'.repeat(64), QRC, { name: 'Ann "<x>"' }), qrSignedOut: () => qrPage(env, 'A'.repeat(64), QRC, null),
+  qrExpired: () => qrPage(env, 'A'.repeat(64), null, null),
 };
 let bad = 0;
 // pseudo: every word in Polish with quotes, a backslash and a < around it (a translation must not break a page's script)

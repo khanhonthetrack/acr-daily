@@ -26,6 +26,7 @@ reaches the site) and keeps a session cookie.
 | `/admin` | The moderation page (see [admin.md](admin.md)). |
 | `/lab/map` | Experimental: the stages on satellite imagery, with the drivers on them. |
 | `/n/<token>` | A CODRIVER lobby's pace notes for a phone. |
+| `/q/<code>` | Signing in ACR Daily on a PC from a phone: the page the app's QR code opens (see [ingame-app.md](ingame-app.md#signing-in-with-a-phone)). |
 
 A page about one thing (an event, a championship, a cup, a driver, a team) has its own title and Open Graph tags, so a
 link shared on Discord shows its name and banner. An address that isn't a page gets a proper 404.

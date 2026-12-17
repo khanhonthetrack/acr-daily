@@ -1,6 +1,7 @@
 # ACR Daily on phones (iPhone and Android): feasibility
 
-Status: a study, 17 Dec 2026. Nothing here is built yet.
+Status: a study, 17 Dec 2026. The native app was put aside for its cost. Of this plan, only §3.2 was built, through
+the phone's browser with no app: see [ingame-app.md](ingame-app.md#signing-in-with-a-phone).
 
 **Verdict: feasible, with no technical blockers.** The server already does almost everything a phone app needs. What
 is missing is small and self-contained: a sign-in that returns to a phone, a QR sign-in, push notifications, a list of

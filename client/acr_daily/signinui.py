@@ -10,7 +10,7 @@ import time
 import tkinter as tk
 from tkinter import messagebox
 
-from . import __version__, photos
+from . import __version__, photos, qrsignin
 from .i18n import _
 
 
@@ -56,11 +56,12 @@ class SignInUI:
         tk.Label(box, text=_('SIGN IN TO START'), bg=c.PANEL, fg=c.ACC_TEXT, font=(c.FONT, 8, 'bold')).pack(anchor='w', padx=28, pady=(18, 4))
         # (where the sign-in happens, said plainly: Steam's own page, in the Steam app when it runs, never a password
         # here; a player, Nov 2026: "wary about signing into steam through some unsigned .exe")
-        tk.Label(box, text=_('ACR Daily runs on your Steam account: your times on the boards, your profile, credits, '
+        self._gate_desc = tk.Label(box, text=_('ACR Daily runs on your Steam account: your times on the boards, your profile, credits, '
                            'leagues, 1V1s and cups. Steam confirms it is you on its own page, in the Steam app (or your '
                            'browser): one click if you are signed in there. ACR Daily never sees your password.'),
-                 bg=c.PANEL, fg=c.SOFT, font=(c.FONT, 10), justify='left', anchor='w',
-                 wraplength=round(380 * k)).pack(anchor='w', padx=28)
+                                   bg=c.PANEL, fg=c.SOFT, font=(c.FONT, 10), justify='left', anchor='w',
+                                   wraplength=round(380 * k))
+        self._gate_desc.pack(anchor='w', padx=28)
         self._gate_b = b = tk.Label(box, text=('  ' + _('SIGN IN WITH STEAM')), image=getattr(self, '_steam_img', None) or '',
                                     compound='left', bg=c.STEAM_BG, fg=c.WHITE, font=(c.FONT_C, 13), padx=16, pady=8,
                                     cursor='hand2')
@@ -68,6 +69,19 @@ class SignInUI:
         b.bind('<Enter>', lambda _e: b.configure(bg=c.STEAM_HOVER))
         b.bind('<Leave>', lambda _e: b.configure(bg=c.STEAM_BG))
         b.pack(anchor='w', padx=28, pady=(20, 8))
+        # ...or a phone: a QR the driver scans, the website signs this PC in (qrsignin.py; the user, 17 Dec 2026)
+        self._gate_qr_b = q = tk.Label(box, text=_('SIGN IN WITH YOUR PHONE'), bg=c.PANEL, fg=c.WHITE, font=(c.FONT_C, 12),
+                                       padx=14, pady=6, cursor='hand2', highlightthickness=1, highlightbackground=c.LINE2)
+        q.bind('<Button-1>', lambda _e: self._gate_qr_click())
+        q.bind('<Enter>', lambda _e: q.configure(bg=c.PANEL2))
+        q.bind('<Leave>', lambda _e: q.configure(bg=c.PANEL))
+        q.pack(anchor='w', padx=28, pady=(0, 8))
+        self._gate_qr = tk.Frame(box, bg=c.PANEL)
+        self._gate_qr.pack(anchor='w', fill='x', padx=28)
+        qs = qrsignin.of(self)
+        if self._gate_qr_draw not in qs.listeners:
+            qs.listeners.append(self._gate_qr_draw)
+        self._gate_qr_draw()
         self._gate_msg = tk.Label(box, text='', bg=c.PANEL, fg=c.FG2, font=(c.FONT, 9), justify='left', anchor='w',
                                   wraplength=round(380 * k))
         self._gate_msg.pack(anchor='w', fill='x', padx=28)
@@ -83,6 +97,79 @@ class SignInUI:
         self._gate_box = cv.create_window(0, 0, window=box, anchor='w')
         cv.bind('<Configure>', lambda e: self._gate_later(e.width, e.height))
         self._gate_drawn(max(r.winfo_width(), 2), max(r.winfo_height(), 2))
+
+    # -------------------------------------------------------------- the phone's way (qrsignin.py)
+    def _gate_qr_click(self):
+        qs = qrsignin.of(self)
+        if qs.state == 'showing':
+            qs.stop()
+        else:
+            qs.start()
+
+    def _gate_qr_draw(self):
+        """(Tk thread) The QR part of the screen, as the QR sign-in stands: nothing, the code coming, the QR with the
+        check code and the time left, or why not."""
+        fr = getattr(self, '_gate_qr', None)
+        if self._gate is None or fr is None or not fr.winfo_exists():
+            return
+        c = _c()
+        k = self.root.winfo_fpixels('1i') / 96
+        qs = qrsignin.of(self)
+        for w in fr.winfo_children():
+            w.destroy()
+        fr._img = None
+        label = {'showing': _('CANCEL'), 'expired': _('SHOW A NEW CODE'), 'failed': _('TRY AGAIN')}
+        self._gate_qr_b.configure(text=label.get(qs.state, _('SIGN IN WITH YOUR PHONE')))
+        # the QR up: the screen is about it alone (Steam's words and button away: it fits a small window), CANCEL under
+        # it; otherwise as it was, Steam first
+        parts = ((self._gate_desc, {}), (self._gate_b, {'pady': (20, 8)}), (self._gate_qr_b, {'pady': (0, 8)}))
+        for w, _o in parts:
+            w.pack_forget()
+        if qs.state == 'showing' and qs.png:
+            self._gate_qr_b.pack(anchor='w', padx=28, pady=(0, 8), after=fr)
+        else:
+            for w, o in parts:
+                w.pack(anchor='w', padx=28, before=fr, **o)
+        if qs.state == 'starting':
+            tk.Label(fr, text=_('Getting a code…'), bg=c.PANEL, fg=c.FG2, font=(c.FONT, 9)).pack(anchor='w', pady=(0, 8))
+        elif qs.state in ('expired', 'failed'):
+            why = _('The code has expired.') if qs.state == 'expired' else _('%s. Try again.') % str(qs.msg).rstrip('.')
+            tk.Label(fr, text=why, bg=c.PANEL, fg=c.FG2 if qs.state == 'expired' else c.BAD, font=(c.FONT, 9),
+                     justify='left', wraplength=round(380 * k)).pack(anchor='w', pady=(0, 8))
+        elif qs.state == 'showing' and qs.png:
+            try:
+                fr._img = tk.PhotoImage(file=qs.png)
+            except tk.TclError:
+                fr._img = None
+            row = tk.Frame(fr, bg=c.PANEL)
+            row.pack(anchor='w', pady=(4, 8))
+            if fr._img is not None:
+                tk.Label(row, image=fr._img, bg=c.PANEL, bd=0).pack(side='left', anchor='n')
+            words = tk.Frame(row, bg=c.PANEL)
+            words.pack(side='left', anchor='n', padx=(16, 0))
+            tk.Label(words, text=_('Scan it with your phone\'s camera'), bg=c.PANEL, fg=c.WHITE,
+                     font=(c.FONT, 10, 'bold'), justify='left', anchor='w', wraplength=round(170 * k)).pack(anchor='w')
+            tk.Label(words, text=_('The website opens. Sign in there with Steam, then tap SIGN IN MY PC.'), bg=c.PANEL,
+                     fg=c.SOFT, font=(c.FONT, 9), justify='left', anchor='w', wraplength=round(170 * k)).pack(anchor='w', pady=(6, 0))
+            tk.Label(words, text=_('The same code on your phone:'), bg=c.PANEL, fg=c.FG2, font=(c.FONT, 8)).pack(anchor='w', pady=(12, 0))
+            tk.Label(words, text=qs.check or '', bg=c.PANEL, fg=c.WHITE, font=(c.FONT_C, 24)).pack(anchor='w')
+            fr._left = tk.Label(words, text='', bg=c.PANEL, fg=c.MUTED, font=(c.FONT, 8))
+            fr._left.pack(anchor='w', pady=(6, 0))
+            self._gate_qr_tick()
+
+    def _gate_qr_tick(self):
+        """The time the QR has left, each second while it is up."""
+        fr = getattr(self, '_gate_qr', None)
+        lab = getattr(fr, '_left', None) if fr is not None else None
+        if self._gate is None or lab is None or not lab.winfo_exists():
+            return
+        qs = qrsignin.of(self)
+        if qs.state != 'showing':
+            return
+        lab.configure(text=_('Expires in %s') % qs.left_text())
+        if getattr(fr, '_job', None):
+            fr.after_cancel(fr._job)
+        fr._job = fr.after(1000, self._gate_qr_tick)
 
     def _gate_later(self, w, h):
         """The window resized: the box moved now, the photo drawn again once it stops (a big photo takes a moment)."""
