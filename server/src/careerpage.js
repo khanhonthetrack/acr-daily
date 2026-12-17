@@ -282,7 +282,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   <section class="sec"><h2>${esc(t('The dealer'))}</h2>
     <p class="lead">${esc(t('A limited number of new cars each season, per model: {0}.', Object.entries(R.production).map(([k, v]) => `${t(k[0].toUpperCase() + k.slice(1))} ${v}`).join(', ')))}</p>
     <h3>${esc(t('Packs'))}</h3>
-    <p class="lead">${esc(t('A pack can contain a car, discounts, cash or a better sponsor contract. You buy packs with career money, never real money. On average you get back less than you pay. Higher tiers pay more and get more.'))}</p>
+    <p class="lead">${esc(t('A pack can contain a car, discounts, cash or a better sponsor contract. You buy packs with career money, never real money. Higher tiers pay more and get more.'))}</p>
     <div class="packs">${packs}</div><div class="packs" style="margin-top:8px">${inPacks}</div>
     <p class="note">${esc(t('Amounts are for Rookie. Cars: {0} % new, {1} % used, {2} % wrecks. A Rookie\'s car is from: {3}. Higher tiers get better cars more often. Cards are used automatically.', R.store.cars.state.new, R.store.cars.state.works + R.store.cars.state.good + R.store.cars.state.worn, R.store.cars.state.wreck, R.tiers.map((x, i) => `${tierName[x.id]} ${R.store.cars.tier.rookie[i]} %`).join(', ')))}</p></section>
 

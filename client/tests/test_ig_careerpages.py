@@ -697,6 +697,9 @@ class Actions(unittest.TestCase):
         ig_career.click(ig, 'stchamp', 'club-m')
         self.assertEqual((ig.m['career']['auf'], ig.m['career']['stchamp']), ('all', 'club-m'))
         self.assertFalse(ig_careerpages.click(ig, 'nope', ''))
+        ig.app.career.msg = 'Done: answers sent.'
+        ig_career.click(ig, 'sub', 'garage')
+        self.assertEqual(ig.app.career.msg, '', 'another page: the last word gone')
         ig_career.click(ig, 'sub', 'licences')
         self.assertEqual(ig.m['career']['sub'], 'licences')
 

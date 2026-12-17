@@ -300,6 +300,11 @@ def picture(key, w, h, fade=True):
     # (the file's name: a photo's key as it is; a series' or a fetched banner's ('url:...': GitHub's all start alike)
     # by a hash of the whole key)
     name = key if m else 'k-' + hashlib.md5(key.encode('utf-8')).hexdigest()[:16]
+    if m and m.get('file'):                      # (and its file's size: a photo drawn anew in an update is cut anew, not the
+        try:                                     # old cut shown for good: CAREER's tile, seen in the game 17 Dec 2026)
+            name += '.%x' % os.path.getsize(os.path.join(photos.DIR, m['file']))
+        except OSError:
+            pass
     out_dir = os.path.join(settings.DIR, PICS_DIR)
     out = os.path.join(out_dir, '%s-%dx%d%s.png' % (name, w, h, '-f' if fade else ''))
     if os.path.exists(out):

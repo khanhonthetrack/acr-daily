@@ -263,7 +263,7 @@ def _walk(c, pid, d):
             [0, {'s': 0.3, 'o': 0, 'a': 0}], [0.35, {'s': 0.8, 'o': 0.22}], [1.9, {'s': 0.95, 'o': 0.3, 'a': 30}, 'lin'], [2.1, {'s': 1.7, 'o': 0.85}, 'out'], [3.0, {'s': 1.5, 'o': 0.4, 'a': 55}, 'lin'], [3.3, {'o': 0}]]}))
     out += [word('tier', tier, 150, 0.25, 1.05, colour), word('what', STATE.get(c.get('state'), ''), 150, 1.05, 1.85)]
     out.append(_at(cx - 900, 90, size(txt('%d' % (c.get('rating') or 0), 300, 'bold', colour, j=1, sh=True), w=1800), an={'id': pid + ':w:ovr', 'd': d, 'k': [
-        [0, {'s': 3, 'o': 0, 'y': 110}], [1.85, {'s': 3, 'o': 0, 'y': 110}], [2.0, {'s': 1, 'o': 1, 'y': 110}, 'out'], [2.2, {'y': 110, 's': 1}], [2.45, {'y': -285, 's': 0.5}, 'io'], [3.05, {'o': 1}], [3.25, {'o': 0}]]}))
+        [0, {'s': 3, 'o': 0, 'y': 110}], [1.85, {'s': 3, 'o': 0, 'y': 110}], [2.0, {'s': 1, 'o': 1, 'y': 110}, 'out'], [2.2, {'y': 110, 's': 1}], [2.45, {'y': -225, 's': 0.5}, 'io'], [3.05, {'o': 1}], [3.25, {'o': 0}]]}))
     out.append(_at(cx - 520, 190, img('ue:car:%s' % c.get('car'), 1040, 585), an={'id': pid + ':w:car', 'd': d, 'k': [
         [0, {'x': 1500, 'o': 0, 's': 1}], [2.1, {'x': 1500, 'o': 1}], [2.6, {'x': 0}, 'out'], [3.02, {'x': -30, 's': 1.03, 'o': 1}, 'lin'], [3.3, {'s': 0.5, 'o': 0}, 'in']]}))
     out.append(_at(cx - 800, 700, size(txt(SHORT.get(c.get('car')) or (c.get('name') or '').upper(), 64, 'bold', WHITE, j=1, sh=True), w=1600), an={'id': pid + ':w:name', 'd': d, 'k': [
@@ -418,7 +418,7 @@ def store(d, m, tier, panel, head, moves=True):
     rules = (d.get('rules') or {}).get('store') or {}
     info = {p['key']: p for p in rules.get('packs') or []}
     free = (d.get('me') or {}).get('spendable') or 0
-    cw, ch, gap = (PAGE_W - 2 * 20) // 3, 560, 20
+    cw, ch, gap = (PAGE_W - 2 * 20) // 3, 510, 20      # (as high as the page shows without a scroll: OPEN in sight)
     tiles = []
     for i, p in enumerate(st.get('packs') or []):
         r, colour = info.get(p['key']) or {}, PACK_C.get(p['key'], WHITE)
@@ -435,13 +435,13 @@ def store(d, m, tier, panel, head, moves=True):
                           txt(_('At least one rare or epic.') if r.get('sure') else ' ', 14, 'medium', MUTED, wrap=True, pad=[0, 10, 0, 0])), w=side)
         shine = pic('burst-%s' % ('gold' if p['key'] == 'gold' else 'rare'))
         tiles.append(size(stack(size(box(None, bg='0D0E12', ol=LINE2), w=cw, h=ch),
-                                dict(img(shine, 440, 440), pad=[-64, 50, 0, 0], al='l', va='t', an={'id': 'st:%s' % p['key'], 'loop': True, 'k': [
+                                dict(img(shine, 440, 440), pad=[-64, 30, 0, 0], al='l', va='t', an={'id': 'st:%s' % p['key'], 'loop': True, 'k': [
                                     [0, {'o': 0.16, 'a': 0}], [3, {'o': 0.30}, 'io'], [6, {'o': 0.16}, 'io']]}) if shine and moves else None,          # (faint only as it moves: an older mod draws it whole)
-                                dict(img(art, 312, 460), pad=[8, 22, 0, 0], al='l', va='t', an={'id': 'fl:%s' % p['key'], 'loop': True, 'd': i * 0.5, 'k': [
+                                dict(img(art, 300, 442), pad=[14, 20, 0, 0], al='l', va='t', an={'id': 'fl:%s' % p['key'], 'loop': True, 'd': i * 0.5, 'k': [
                                     [0, {'y': 0, 'a': -0.6}], [2.4, {'y': -9, 'a': 0.6}, 'io'], [4.8, {'y': 0, 'a': -0.6}, 'io']]}) if art else None,
-                                dict(words_, pad=[344, 34, 0, 0], al='l', va='t'),
-                                dict(row(act), al='l', va='b', pad=[344, 0, 0, 34])), w=cw, h=ch, clip=True, pad=[0 if i == 0 else gap, 0, 0, 0]))
-    top = row(col(txt(_('OPEN A PACK'), 40, 'bold', WHITE), txt(_('Cars, discounts and better sponsor contracts. On average you get back less than you pay.'), 17, 'medium', FG2)),
+                                dict(words_, pad=[344, 26, 0, 0], al='l', va='t'),
+                                dict(row(act), al='l', va='b', pad=[344, 0, 0, 26])), w=cw, h=ch, clip=True, pad=[0 if i == 0 else gap, 0, 0, 0]))
+    top = row(txt(_('OPEN A PACK'), 40, 'bold', WHITE),
               sp(fill=1), col(kicker(_('free to spend')), txt(eur(free), 36, 'bold', WHITE), al='r'), va='c', pad=[0, 0, 0, 14])
     perks = st.get('perks') or []
     LW, RW = 1150, 656

@@ -502,6 +502,8 @@ def click(ig, action, arg):
         m['sub'] = arg if arg in ('menu', 'licences') or (ROAD_TO_PRO and (arg in dict(SUBS) or arg in HIDDEN_SUBS)) else 'menu'
         cr = getattr(ig.app, 'career', None)
         if cr is not None and arg != 'licences':
+            if not cr.busy:
+                cr.msg = ''                       # (the last page's word: not over this one, seen in the game 17 Dec 2026)
             cr.refresh()
     elif action == 'lic':
         m['lic'], m['test'] = arg, None

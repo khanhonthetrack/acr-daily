@@ -183,6 +183,7 @@ class Events:
         self.opener = opener
         self.fh = None
         self.last = None             # (session, n) of the last event taken
+        self.before = []             # [(what, rest)]: what the first look found, not told as news
 
     def poll(self):
         try:
@@ -212,6 +213,7 @@ class Events:
             return []                                  # (half written, or nothing: the next look)
         if self.last is None:
             self.last = events[-1][0]
+            self.before = [(what, rest) for _k, what, rest in events]
             return []
         session, n = self.last
         new = [e for e in events if e[0][0] != session or e[0][1] > n]
@@ -368,7 +370,12 @@ class InGameApp:
 
     def step(self, now=None):
         self.questions()
-        for what, rest in self.events.poll():
+        new = self.events.poll()
+        if self.events.before:
+            # (the app started again with its pages up in the game: what this mod can do was said as they opened)
+            self.moves = self.moves or any(what == 'open' and 'an' in (rest or '').split() for what, rest in self.events.before)
+            self.events.before = []
+        for what, rest in new:
             self.event(what, rest)
         self.drives.check(now)
         self._dialog_upkeep()

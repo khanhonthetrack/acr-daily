@@ -181,7 +181,10 @@ local function tell(what, id)
     ev_n = ev_n + 1
     ev_lines[#ev_lines + 1] = string.format("ACRAPP %s.%d %s %s", SESSION, ev_n, what,
                                             (tostring(id or ""):gsub("[\r\n]+", " ")))
-    while #ev_lines > KEEP do table.remove(ev_lines, 1) end
+    while #ev_lines > KEEP do           -- (the last "open" kept: an app started again meanwhile reads there what this mod can do)
+        local first, second = ev_lines[1], ev_lines[2]
+        table.remove(ev_lines, first:find("^%S+ %S+ open ") and not second:find("^%S+ %S+ open ") and 2 or 1)
+    end
     local body = table.concat(ev_lines, "\n") .. string.format("\nend %s.%d\n", SESSION, ev_n)
     ev_f:seek("set", 0)
     ev_f:write(body .. string.rep(" ", math.max(0, ev_size - #body)))
