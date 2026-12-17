@@ -643,7 +643,7 @@ local function put_marks(S, t)
         local cam = N.cam
         for _, m in ipairs(M.list or {}) do
             local dd = math.sqrt((m.x - cam.X) ^ 2 + (m.y - cam.Y) ^ 2 + (m.z - cam.Z) ^ 2)
-            if dd <= (m.far or 90000) and dd > 800 then
+            if dd <= (m.far or 10000) and dd > 800 then          -- (100 m unless said: the user, 17 Dec 2026)
                 local x, y = project(cam, m.x, m.y, m.z)
                 if x and x > -200 and x < screen.w + 200 and y > -100 and y < screen.h + 200 then
                     list[#list + 1] = {x = x, y = y, d = dd, m = m}
