@@ -144,14 +144,15 @@ class Pages(unittest.TestCase):
                         if not d.get('started'):
                             self.assertIn('FROM ROOKIE TO WORLD', texts(node), 'before a career: the ladder and the two ways in')
                     if d.get('started'):
-                        for f in ('tier', 'all', 'drivers', 'house', 'mine'):   # (the auction house's lots, each filter)
+                        for f in ('tier', 'all', 'drivers', 'house', 'mine', 'sell'):   # (the auction house's lots, each filter)
                             ig_career.click(ig, 'auf', f)
                             self.draw(ig, 'auctions')
                         for k, v in (('lh', '24'), ('lr', 'none'), ('lr', 'hi'), ('lcar', str(d['cars'][0]['id']) if d['cars'] else '0')):
                             ig_career.click(ig, k, v)
                             self.draw(ig, 'auctions')
                         self.draw(ig, 'season')                           # (the old tabs' names: to their new pages)
-                        self.draw(ig, 'dealer')
+                        self.draw(ig, 'showroom')
+                        self.draw(ig, 'store')
                         self.draw(ig, 'money')
                         for champ in ('club-m', 'world-m'):          # (standings not in yet: drawn all the same)
                             ig_career.click(ig, 'stchamp', champ)
@@ -173,13 +174,30 @@ class Pages(unittest.TestCase):
         node = self.draw(Ig(d, events=[ev]), 'event')
         self.assertIn('comp.drive:%d' % ev['id'], json.dumps(node), 'DRIVE on NEXT EVENT is the RALLIES card\'s own button')
 
-    def test_three_tabs_and_what_they_lead_to(self):
-        self.assertEqual([k for k, _l in ig_career.SUBS], ['event', 'standings', 'garage'])
+    def test_the_tabs_and_what_they_lead_to(self):
+        self.assertEqual([k for k, _l in ig_career.SUBS], ['event', 'standings', 'garage', 'dealer', 'auctions'])
         d = load('driving')
         node = json.dumps(self.draw(Ig(d), 'event'))
         for sub in ('standings', 'garage', 'calendar', 'press'):
             self.assertIn('career.sub:%s' % sub, node, sub)
-        self.assertIn('career.sub:auctions', json.dumps(self.draw(Ig(d), 'garage')))
+        # (GARAGE is mine alone: nothing is bought or bid for there; the user, 17 Dec 2026)
+        garage = json.dumps(self.draw(Ig(load('store')), 'garage'))
+        for x in ('career.buy:', 'career.bid:', 'career.pack:', 'career.sub:store', 'career.sub:showroom', 'career.sell:'):
+            self.assertNotIn(x, garage)
+        # DEALER: the new cars or the packs, a counter each, both always there to pick
+        for shop, has, hasnt in (('cars', 'career.buy:', 'career.pack:'), ('packs', 'career.pack:', 'career.buy:')):
+            ig = Ig(d, sub='dealer')
+            ig_career.click(ig, 'shop', shop)
+            node = json.dumps(self.draw(ig))
+            self.assertIn(has, node)
+            self.assertNotIn(hasnt, node)
+            for k in ('cars', 'packs'):
+                self.assertIn('career.shop:%s' % k, node)
+        for old, shop in (('showroom', 'cars'), ('store', 'packs')):      # (the ways to each from the other pages)
+            ig = Ig(d)
+            ig_career.click(ig, 'sub', old)
+            self.assertEqual((ig.m['career']['sub'], ig.m['career']['shop']), ('dealer', shop))
+            self.assertEqual(ig_career.scroll_key(ig), 'dealer:%s' % shop)
         for old, new in (('hq', 'event'), ('manage', 'garage'), ('market', 'event'), ('money', 'garage')):
             ig = Ig(d)
             ig_career.click(ig, 'sub', old)
@@ -383,8 +401,8 @@ class Actions(unittest.TestCase):
         last = d['store']['last']
         e = json.loads(json.dumps(before))
         e['me']['spendable'] = 26000
-        ig = Ig(e, sub='garage', api=Api(d))
-        self.assertIn('career.sub:store', json.dumps(ig_career.page(ig)), 'reached from GARAGE')
+        ig = Ig(e, sub='event', api=Api(d))
+        self.assertIn('career.sub:store', json.dumps(ig_career.page(ig)), 'reached from NEXT RALLY too')
         ig.m['career']['sub'] = 'store'
         node = ig_career.page(ig)
         self.assertEqual(ingamekit.check(node), [])
@@ -432,7 +450,7 @@ class Actions(unittest.TestCase):
         self.assertTrue(d['store']['perks'])
         self.assertIn('YOUR CARDS', texts(ig_career.page(Ig(d, sub='event'))), 'the cards in hand on NEXT RALLY too')
         mine = next(c for c in d['cars'] if c['source'] == 'pack')
-        self.assertIn('career.sell:%d' % mine['id'], json.dumps(self.picked(d, mine['id'])), 'a pack\'s car is theirs to sell')
+        self.assertIn('career.auctionit:%d' % mine['id'], json.dumps(self.picked(d, mine['id'])), 'a pack\'s car is theirs to sell')
         e = json.loads(json.dumps(d))                              # (no car, no limit: only the money counts)
         e['cars'], e['me']['spendable'] = [], 5000
         node = ig_career.page(Ig(e, sub='store'))
@@ -496,6 +514,64 @@ class Actions(unittest.TestCase):
                 ig_career.page(Ig(load('started'), sub=sub))
             self.assertEqual(len(used), len(set(used)), (sub, used))
             self.assertNotIn('remix', used)
+
+    def test_no_words_over_others_on_a_card(self):
+        """Every card, at every width it is drawn: each word measured (as wide and as high as the game draws it: seen in its
+        screenshots, 17 Dec 2026, a capital about 0.63 of the size wide) with room around it, none over another, over a picture of a card that isn't a
+        car, over the frame's line at 327, or out of the frame (the user, 17 Dec 2026: "Some cards have overlapping text")."""
+        def boxes(n, w):
+            out = []
+
+            def walk(x, left, top, width):
+                pad = x.get('pad') or [0, 0, 0, 0]
+                left, top, width = left + pad[0], top + pad[1], x.get('w', width)
+                if x['t'] == 'size':
+                    walk(x['c'], left, top, width)
+                elif x['t'] == 'txt':
+                    sz, s = x['sz'], x['s']
+                    ems = sum(0.32 if c in ' .,:' else 0.63 if c.upper() == c else 0.53 for c in s) * sz
+                    lines = 1
+                    if x.get('wrap'):
+                        lines = -(-int(ems * 1.08) // width)
+                        ems = min(ems, width)
+                    gap = (width - ems) * (0.5 if x.get('j') == 1 else 1 if x.get('j') == 2 else 0)
+                    out.append((s, left + gap, top + 0.15 * sz, left + gap + ems, top + 1.35 * sz + (lines - 1) * 1.65 * sz))
+                elif x['t'] == 'img' and 'icon-' in str(x['src']):
+                    out.append(('picture', left, top + 0.06 * x['h'], left + x['w'], top + 0.98 * x['h']))
+                elif x['t'] == 'row':
+                    at = left
+                    for k in x['c']:
+                        walk(k, at, top, k['w'])
+                        at += k['w']
+                elif x['t'] == 'col':
+                    for k in x['c']:
+                        walk(k, left, top, width)
+                        top += 1.8 * k['sz']
+                elif x['t'] == 'stack':
+                    for k in x['c']:
+                        walk(k, left, top, width)
+            walk(n, 0, 0, w)
+            return out + [('the line', 45 * w / 330.0, 326.5 * w / 330.0, 285 * w / 330.0, 329 * w / 330.0)]
+        d = load('store')
+        ours = [c for c in d['store']['last']['cards'] if c['kind'] == 'car'][0]
+        cards = []
+        for car in ig_packs.SHORT:
+            for state, cls in zip(('works', 'good', 'worn', 'wreck', 'new'), ('Rally2/R5', 'Group A', 'Rally4', 'K11', 'WRC')):
+                cards.append(dict(ours, car=car, state=state, cls=cls, rating=100, km=12345 if state == 'works' else 9876, rounds=48, guide=1250000))
+        for grade, xs in d['rules']['store']['cards'].items():
+            for c in xs:                                             # (as a Rookie's and as a World driver's)
+                for m in (1, 16):
+                    cards.append(dict(c, grade=grade, **{k: c[k] * m for k in ('amount',) if k in c}, **({'left': c['left'] * m} if c['kind'] in ('garage', 'dealer') else {})))
+        for c in cards:
+            for w in (330, 328, 258, 236, 190):
+                bs, room = boxes(ig_packs.card(c, w), w), 2.5 * w / 330.0
+                self.assertGreaterEqual(len(bs), 6, 'its words found')
+                for i, a in enumerate(bs):
+                    if a[0] != 'the line':
+                        self.assertGreaterEqual(a[1], 20 * w / 330.0, (w, a))
+                        self.assertLessEqual(a[3], 310 * w / 330.0, (w, a))
+                    for b in bs[i + 1:]:
+                        self.assertFalse(a[1] < b[3] and b[1] < a[3] and a[2] < b[4] + room and b[2] < a[4] + room, (w, a, b))
 
     def test_every_part_the_game_names(self):
         """The parts of a car retired in the game (17 Dec 2026), all named, none over its bar."""
@@ -571,8 +647,20 @@ class Actions(unittest.TestCase):
             ('auction/list', {'id': car['id'], 'hours': 72, 'reserve': 0}),
             ('auction/list', {'id': car['id'], 'hours': 72, 'reserve': car['estimate']['hi']}),
             ('car/sell', {'id': car['id']}), ('auction/withdraw', {'id': 7})])
-        ig_career.click(ig, 'auctionit', str(car['id']))               # (GARAGE's AUCTION IT: to AUCTIONS, the car picked)
-        self.assertEqual((ig.m['career']['sub'], ig.m['career']['lcar']), ('auctions', car['id']))
+        ig_career.click(ig, 'auctionit', str(car['id']))               # (GARAGE's SELL IT: to the AUCTION HOUSE's SELL A CAR, the car picked)
+        self.assertEqual([ig.m['career'][k] for k in ('sub', 'auf', 'lcar')], ['auctions', 'sell', car['id']])
+        node = json.dumps(ig_career.page(ig))
+        for x in ('career.list:%d', 'career.sell:%d'):
+            self.assertIn(x % car['id'], node)
+        ig_career.click(ig, 'mylots', '1')                             # (its SEE THE LOT)
+        self.assertEqual([ig.m['career'][k] for k in ('sub', 'auf')], ['auctions', 'mine'])
+        e = json.loads(json.dumps(d))                                  # (nothing of mine to sell: said)
+        e['cars'] = []
+        ig = Ig(e, sub='auctions')
+        ig_career.click(ig, 'auf', 'sell')
+        node = ig_career.page(ig)
+        self.assertEqual(ingamekit.check(node), [])
+        self.assertTrue(any(w.startswith('No car of yours to sell') for w in texts(node)))
 
     def test_logos_ship_with_the_app(self):
         for kind, keys in (('sponsor', ('kestrel', 'halden', 'nordlys', 'bramble', 'ferrovia', 'copperline', 'atlas', 'vireo', 'marlow',

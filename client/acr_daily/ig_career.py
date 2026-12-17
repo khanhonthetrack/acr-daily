@@ -23,12 +23,16 @@ from .ingamekit import (ACC, ACC_TEXT, banner, BG, img, FG2, GOOD, LINE2, MUTED,
 from .licences import _fmt, damage_words, medal_name, stage_timed
 
 TAB = 'career'
-# (CAREER's own pages: ig_careerpages.py; LICENCES: here). ROAD TO PRO's tabs: three (the user, 15 Dec 2026: "cut on
-# management and focus more on rally"); the calendar, the auction house, the store and the press are reached from them
-SUBS = (('event', _('NEXT RALLY')), ('standings', _('STANDINGS')), ('garage', _('GARAGE')))
-HIDDEN_SUBS = ('calendar', 'auctions', 'press', 'store', 'showroom')
+# (CAREER's own pages: ig_careerpages.py; LICENCES: here). ROAD TO PRO's tabs: the rally first (the user, 15 Dec 2026: "cut
+# on management and focus more on rally"), then a place each for what I own, what is sold new and what is sold used (the
+# user, 17 Dec 2026: "Garage should be one tab and auction house should be one ... Similar with store/dealer (which can
+# contain packs)"); the calendar and the press are reached from NEXT RALLY
+SUBS = (('event', _('NEXT RALLY')), ('standings', _('STANDINGS')), ('garage', _('GARAGE')), ('dealer', _('DEALER')), ('auctions', _('AUCTION HOUSE')))
+HIDDEN_SUBS = ('calendar', 'press')
 # (the tabs of before, sent to their new pages)
-OLD_SUBS = {'hq': 'event', 'season': 'calendar', 'dealer': 'showroom', 'deals': 'event', 'market': 'event', 'manage': 'garage', 'money': 'garage'}
+OLD_SUBS = {'hq': 'event', 'season': 'calendar', 'deals': 'event', 'market': 'event', 'manage': 'garage', 'money': 'garage'}
+# (the DEALER's two counters, each with a way of its own)
+SHOPS = {'showroom': 'cars', 'store': 'packs'}
 MEDAL_BG = {'gold': 'FFD60A', 'silver': 'C9CED6', 'bronze': 'C8814A'}
 RANK = {'bronze': 1, 'silver': 2, 'gold': 3}
 # (TILE_H 112 until 14 Dec 2026: room for two lines of title under the number, while _lines_cut allows three; in the
@@ -246,13 +250,21 @@ def menu(ig):
 def scroll_key(ig):
     """Each of CAREER's pages scrolled on its own (one opened where the last one was: seen in the game, 17 Dec 2026)."""
     m = _mem(ig)
-    return '%s%s' % (m.get('sub', 'menu'), ':pack' if m.get('sub') == 'store' and m.get('pack') else '')
+    sub = m.get('sub', 'menu')
+    return '%s%s' % (sub, '' if sub != 'dealer' else ':pack' if m.get('pack') else ':%s' % m.get('shop', 'cars'))
+
+
+def _place(m, sub):
+    """A page's name, the old ones' too; the DEALER's counter (its new cars, its packs) set on the way."""
+    sub = OLD_SUBS.get(sub, sub)
+    if sub in SHOPS:
+        m['shop'], sub = SHOPS[sub], 'dealer'
+    return sub
 
 
 def page(ig):
     m = _mem(ig)
-    sub = m.get('sub', 'menu')
-    sub = m['sub'] = OLD_SUBS.get(sub, sub)
+    sub = m['sub'] = _place(m, m.get('sub', 'menu'))
     if sub not in ('menu', 'licences') and not (ROAD_TO_PRO and (sub in dict(SUBS) or sub in HIDDEN_SUBS)):   # (ROAD TO PRO's: not open yet)
         sub = m['sub'] = 'menu'
     if sub == 'menu':
@@ -486,7 +498,7 @@ def click(ig, action, arg):
                                         'CAREER will ask for them.')], _('LICENCE'),
                    lambda: click(ig, 'sub', 'licences'), safe=True)
             return
-        arg = OLD_SUBS.get(arg, arg)
+        arg = _place(m, arg)
         m['sub'] = arg if arg in ('menu', 'licences') or (ROAD_TO_PRO and (arg in dict(SUBS) or arg in HIDDEN_SUBS)) else 'menu'
         cr = getattr(ig.app, 'career', None)
         if cr is not None and arg != 'licences':

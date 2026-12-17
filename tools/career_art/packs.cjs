@@ -152,9 +152,9 @@ function carFront(c = {}) {
 
 // ---------------------------------------------------------------- the packs: 380 x 560
 const PACK = {
-  bronze: { foil: [[0, '#5a3015'], [0.12, '#d99a5c'], [0.24, '#8b5226'], [0.5, '#e9b27a'], [0.72, '#8d5429'], [0.88, '#d5965a'], [1, '#4d2810']], deep: '#2c1508', ink: '#fff0dc', accent: '#f6c08a', word: 'BRONZE', n: 2, car: { body: '#8c4a1e', hi: '#f0b27c', trim: '#1a0d05' }, glow: '#ffb066' },
-  silver: { foil: [[0, '#535c69'], [0.12, '#eef2f8'], [0.24, '#8e98a7'], [0.5, '#ffffff'], [0.72, '#8b95a4'], [0.88, '#e4e9f1'], [1, '#49515d']], deep: '#1a2029', ink: '#ffffff', accent: '#dfe8f4', word: 'SILVER', n: 3, car: { body: '#7f8a99', hi: '#ffffff', trim: '#e30613' }, glow: '#cfe2ff' },
-  gold: { foil: [[0, '#7a4f08'], [0.12, '#ffe680'], [0.24, '#c08a15'], [0.5, '#fff6bd'], [0.72, '#bf8912'], [0.88, '#ffdf6a'], [1, '#6b4405']], deep: '#1b1204', ink: '#fff8d6', accent: '#ffdc5e', word: 'GOLD', n: 5, car: { body: '#9a0510', hi: '#ff5a64', trim: '#ffd23f' }, glow: '#ffd23f' },
+  bronze: { foil: [[0, '#5a3015'], [0.12, '#d99a5c'], [0.24, '#8b5226'], [0.5, '#e9b27a'], [0.72, '#8d5429'], [0.88, '#d5965a'], [1, '#4d2810']], deep: '#2c1508', ink: '#fff0dc', accent: '#f6c08a', word: 'BRONZE', car: { body: '#8c4a1e', hi: '#f0b27c', trim: '#1a0d05' }, glow: '#ffb066' },
+  silver: { foil: [[0, '#535c69'], [0.12, '#eef2f8'], [0.24, '#8e98a7'], [0.5, '#ffffff'], [0.72, '#8b95a4'], [0.88, '#e4e9f1'], [1, '#49515d']], deep: '#1a2029', ink: '#ffffff', accent: '#dfe8f4', word: 'SILVER', car: { body: '#7f8a99', hi: '#ffffff', trim: '#e30613' }, glow: '#cfe2ff' },
+  gold: { foil: [[0, '#7a4f08'], [0.12, '#ffe680'], [0.24, '#c08a15'], [0.5, '#fff6bd'], [0.72, '#bf8912'], [0.88, '#ffdf6a'], [1, '#6b4405']], deep: '#1b1204', ink: '#fff8d6', accent: '#ffdc5e', word: 'GOLD', car: { body: '#9a0510', hi: '#ff5a64', trim: '#ffd23f' }, glow: '#ffd23f' },
 };
 const PW = 380, PH = 560;
 // where a pack is torn: a ragged line under its crimp, the same for both pieces
@@ -190,8 +190,7 @@ function pack(key, piece = null) {
       <g transform="translate(70 218) scale(.8)">${carFront(p.car)}</g><rect x="60" y="356" width="260" height="70" fill="#000" opacity=".5"/></g>
     <path d="M74 160L190 100L306 160V352L190 420L74 352Z" fill="none" stroke="#fff" stroke-width="1.500" opacity=".35"/>
     <g font-family="'Barlow Condensed'" text-anchor="middle"><text x="190" y="86" font-size="19" font-weight="700" letter-spacing="7" fill="${key === 'bronze' ? '#2a1307' : '#14181f'}">ROAD TO PRO</text>
-      <text x="190" y="486" font-size="64" font-weight="900" font-style="italic" fill="${p.ink}" stroke="#000" stroke-opacity=".35" stroke-width="6" paint-order="stroke" letter-spacing="2">${p.word}</text>
-      <text x="190" y="392" font-size="17" font-weight="700" letter-spacing="5" fill="${p.ink}">${p.n} CARDS</text></g>
+      <text x="190" y="486" font-size="64" font-weight="900" font-style="italic" fill="${p.ink}" stroke="#000" stroke-opacity=".35" stroke-width="6" paint-order="stroke" letter-spacing="2">${p.word}</text></g>
     <path d="M330 24L352 24L349 58Z" fill="#000" opacity=".22"/><path d="${body}" fill="none" stroke="#fff" stroke-width="1.4" opacity=".4"/><g clip-path="url(#pc)">${torn}</g></g></svg>`;
 }
 /** The light out of an opened pack: a fan of rays up from its mouth. 900 x 620 */

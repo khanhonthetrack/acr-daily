@@ -22,12 +22,13 @@ TAB = 'career'
 DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'careerart', 'packs')
 PAGE_W = 1826                           # (as ig_careerpages: the page less its scroll bar)
 CW, CH = 330, 470                       # a card as it is drawn (packs.cjs), every place on it in these units
+SMALL = 280                             # narrower than this, a card says less, bigger (the page says the rest beside it)
 STAGE_W, STAGE_H = PAGE_W, 866
 PACK_C = {'bronze': 'E9A86B', 'silver': 'DDE5F0', 'gold': 'FFD84A'}
 GRADE_C = {'common': 'C5CDD9', 'rare': '7CC4FF', 'epic': 'D68BFF'}
 GRADE = {'common': _('COMMON'), 'rare': _('RARE'), 'epic': _('EPIC')}
 STATE = {'new': _('BRAND NEW'), 'wreck': _('WRECK'), 'worn': _('WORN'), 'good': _('GOOD SHAPE'), 'works': _('EX-WORKS')}
-NAME = {'cash': _('CASH'), 'garage': _('GARAGE'), 'service': _('SERVICE PARK'), 'truck': _('RECOVERY TRUCK'), 'dealer': _('SHOWROOM'),
+NAME = {'cash': _('CASH'), 'garage': _('GARAGE'), 'service': _('SERVICE PARK'), 'truck': _('RECOVERY TRUCK'), 'dealer': _('DEALER'),
         'borrow': _('HISTORIC CAR'), 'contract': _('BETTER CONTRACT'), 'car': _('A CAR')}
 TIERS = ('rookie', 'club', 'national', 'continental', 'world')
 # a car's name as a card has room for it (its maker's badge is over it)
@@ -62,7 +63,7 @@ def words(c, m=1):
         return eur((c.get('amount') or 0) * m), _('Yours at once.')
     if k in ('garage', 'dealer'):
         return _('-%d %%') % pct, (_('Off your garage repairs, until it has saved you %s.') if k == 'garage' else
-                                   _('Off new cars at the showroom, until it has saved you %s.')) % eur(left * m)
+                                   _('Off new cars at the dealer, until it has saved you %s.')) % eur(left * m)
     if k == 'service':
         return _('%d MIN') % left, _('The first minutes of repairs at your next Service Parks cost nothing.')
     if k == 'truck':
@@ -118,7 +119,9 @@ def of_car(x, tier=None):
 # ---------------------------------------------------------------------- a card
 def card(c, w=CW, key=None, walk=False, d0=0.0):
     """A card face up, w wide. key: its movement's id (turned over as it comes: the mod plays it once); walk: a car's, its
-    parts coming in one after the other; d0: all of it that much later."""
+    parts coming in one after the other; d0: all of it that much later. Every word has its own room (the user, 17 Dec 2026:
+    "Some cards have overlapping text"; test_ig_careerpages measures them): the picture between the top words and the name,
+    the frame's line under the name; a SMALL one without the five numbers, unreadable at that size."""
     k = w / float(CW)
     h = int(round(CH * k))
     sk = skin(c)
@@ -140,27 +143,31 @@ def card(c, w=CW, key=None, walk=False, d0=0.0):
     parts = [img(f, w, h) if f else size(box(None, bg=PANEL2, ol=GRADE_C.get(c.get('grade'), LINE2), olw=2), w=w, h=h)]
     if car:
         cond = c.get('condition') or {}
-        parts.append(at(6, 108, img('ue:car:%s' % c.get('car'), u(318), u(179)) if c.get('car') else sp(u(318), u(179)),
+        small = w < SMALL
+        parts.append(at(6, 108 if small else 112, img('ue:car:%s' % c.get('car'), u(318), u(179)) if c.get('car') else sp(u(318), u(179)),
                         **come('car', 0.30, [[0, {'x': u(150), 'o': 0}], [0.45, {'x': 0, 'o': 1}, 'back']])))
-        parts.append(at(34, 34, txt('%d' % (c.get('rating') or 0), u(54), 'bold', ink),
+        parts.append(at(34, 22 if small else 25, txt('%d' % (c.get('rating') or 0), u(58 if small else 52), 'bold', ink),
                         **come('ovr', 0.62, [[0, {'s': 2.4, 'o': 0}], [0.28, {'s': 1, 'o': 1}, 'back']])))
-        parts.append(at(36, 104, txt((c.get('cls') or '').upper().replace('RALLY2/R5', 'RALLY2'), u(16), 'bold', dim), **come('cls', 0.75, [[0, {'o': 0}], [0.2, {'o': 1}]])))
-        parts.append(at(36, 128, img('ue:brand:%s' % c.get('car'), u(34), u(34)) if c.get('car') else sp(u(34), u(34)), **come('brand', 0.8, [[0, {'o': 0}], [0.2, {'o': 1}]])))
-        parts.append(at(150, 50, size(txt(STATE.get(c.get('state'), ''), u(16), 'bold', ink, j=2), w=u(140)), **come('st', 0.85, [[0, {'o': 0}], [0.2, {'o': 1}]])))
-        parts.append(centred(281, SHORT.get(c.get('car')) or (c.get('name') or '').upper(), 26, WHITE, **come('name', 0.7, [[0, {'y': u(14), 'o': 0}], [0.25, {'y': 0, 'o': 1}]])))
+        parts.append(at(36, 104 if small else 99, txt((c.get('cls') or '').upper().replace('RALLY2/R5', 'RALLY2'), u(20 if small else 16), 'bold', dim), **come('cls', 0.75, [[0, {'o': 0}], [0.2, {'o': 1}]])))
+        parts.append(at(255, 78, img('ue:brand:%s' % c.get('car'), u(36), u(36)) if c.get('car') else sp(u(36), u(36)), **come('brand', 0.8, [[0, {'o': 0}], [0.2, {'o': 1}]])))
+        parts.append(at(130, 46 if small else 49, size(txt(STATE.get(c.get('state'), ''), u(20 if small else 16), 'bold', ink, j=2), w=u(161)), **come('st', 0.85, [[0, {'o': 0}], [0.2, {'o': 1}]])))
+        parts.append(centred(282 if small else 285, SHORT.get(c.get('car')) or (c.get('name') or '').upper(), 27 if small else 26, WHITE, **come('name', 0.7, [[0, {'y': u(14), 'o': 0}], [0.25, {'y': 0, 'o': 1}]])))
         nums = [(a, '%d' % round(cond.get(p, 100)), BAD if cond.get(p, 100) < 40 else WHITE) for p, a in (('Engine', _('ENG')), ('GearBox', _('GBX')), ('Radiator', _('RAD')))]
         km = c.get('km') or 0
-        nums += [(_('RAL'), '%d' % (c.get('rounds') or 0), WHITE), (_('KM'), '%d' % km if km < 1000 else '%.1fK' % (km / 1000.0), WHITE)]
-        cw = 52
-        parts.append(at(35, 332, row(*[size(col(txt(a, u(13), 'bold', 'D4D4D8', j=1, al='f'), txt(b, u(21), 'bold', fg, j=1, al='f', sh=True)), w=u(cw)) for a, b, fg in nums]),
-                        **come('stats', 0.9, [[0, {'y': u(12), 'o': 0}], [0.25, {'y': 0, 'o': 1}]])))
-        parts.append(centred(396, _('WORTH %s') % eur(c.get('guide')), 15, 'E4E4E7', **come('worth', 0.95, [[0, {'o': 0}], [0.25, {'o': 1}]])))
+        nums += [(_('RAL'), '%d' % (c.get('rounds') or 0), WHITE), (_('KM'), '%d' % km if km < 1000 else '%.1fK' % (km / 1000.0) if km < 9950 else '%dK' % round(km / 1000.0), WHITE)]
+        cw = 53
+        if not small:
+            parts.append(at(32, 332, row(*[size(col(txt(a, u(13), 'bold', 'D4D4D8', j=1, al='f'), txt(b, u(20), 'bold', fg, j=1, al='f', sh=True)), w=u(cw)) for a, b, fg in nums]),
+                            **come('stats', 0.9, [[0, {'y': u(12), 'o': 0}], [0.25, {'y': 0, 'o': 1}]])))
+        if small:
+            parts.append(centred(336, _('WORTH'), 17, 'E4E4E7'))
+        parts.append(centred(*((358, eur(c.get('guide')), 30, WHITE) if small else (398, _('WORTH %s') % eur(c.get('guide')), 15, 'E4E4E7')), **come('worth', 0.95, [[0, {'o': 0}], [0.25, {'o': 1}]])))
     else:
         big, what = words(c)[0], brief(c)
         p = pic('icon-%s' % c.get('kind'))
-        parts.append(at(48, 108, img(p, u(234), u(180)) if p else sp(u(234), u(180)), **come('car', 0.25, [[0, {'s': 0.4, 'o': 0}], [0.4, {'s': 1, 'o': 1}, 'back']])))
-        parts.append(at(34, 48, txt(big, u(46 if len(big) < 7 else 38), 'bold', ink, sh=True)))
-        parts.append(centred(282, NAME.get(c.get('kind'), ''), 25, WHITE))
+        parts.append(at(67, 108, img(p, u(196), u(151)) if p else sp(u(196), u(151)), **come('car', 0.25, [[0, {'s': 0.4, 'o': 0}], [0.4, {'s': 1, 'o': 1}, 'back']])))
+        parts.append(at(34, 40, txt(big, u(44 if len(big) < 7 else 36), 'bold', ink, sh=True)))
+        parts.append(centred(285, NAME.get(c.get('kind'), ''), 25, WHITE))
         parts.append(centred(333, what, 16, 'F4F4F5', 'semi', wrap=True, x=40))
         parts.append(centred(398, GRADE.get(c.get('grade'), ''), 14, GRADE_C.get(c.get('grade'), WHITE)))
     n = size(stack(*[p for p in parts if p]), w=w, h=h)
@@ -256,7 +263,7 @@ def _walk(c, pid, d):
             [0, {'s': 0.3, 'o': 0, 'a': 0}], [0.35, {'s': 0.8, 'o': 0.22}], [1.9, {'s': 0.95, 'o': 0.3, 'a': 30}, 'lin'], [2.1, {'s': 1.7, 'o': 0.85}, 'out'], [3.0, {'s': 1.5, 'o': 0.4, 'a': 55}, 'lin'], [3.3, {'o': 0}]]}))
     out += [word('tier', tier, 150, 0.25, 1.05, colour), word('what', STATE.get(c.get('state'), ''), 150, 1.05, 1.85)]
     out.append(_at(cx - 900, 90, size(txt('%d' % (c.get('rating') or 0), 300, 'bold', colour, j=1, sh=True), w=1800), an={'id': pid + ':w:ovr', 'd': d, 'k': [
-        [0, {'s': 3, 'o': 0, 'y': 110}], [1.85, {'s': 3, 'o': 0, 'y': 110}], [2.0, {'s': 1, 'o': 1, 'y': 110}, 'out'], [2.2, {'y': 110, 's': 1}], [2.45, {'y': -158, 's': 0.5}, 'io'], [3.05, {'o': 1}], [3.25, {'o': 0}]]}))
+        [0, {'s': 3, 'o': 0, 'y': 110}], [1.85, {'s': 3, 'o': 0, 'y': 110}], [2.0, {'s': 1, 'o': 1, 'y': 110}, 'out'], [2.2, {'y': 110, 's': 1}], [2.45, {'y': -285, 's': 0.5}, 'io'], [3.05, {'o': 1}], [3.25, {'o': 0}]]}))
     out.append(_at(cx - 520, 190, img('ue:car:%s' % c.get('car'), 1040, 585), an={'id': pid + ':w:car', 'd': d, 'k': [
         [0, {'x': 1500, 'o': 0, 's': 1}], [2.1, {'x': 1500, 'o': 1}], [2.6, {'x': 0}, 'out'], [3.02, {'x': -30, 's': 1.03, 'o': 1}, 'lin'], [3.3, {'s': 0.5, 'o': 0}, 'in']]}))
     out.append(_at(cx - 800, 700, size(txt(SHORT.get(c.get('car')) or (c.get('name') or '').upper(), 64, 'bold', WHITE, j=1, sh=True), w=1600), an={'id': pid + ':w:name', 'd': d, 'k': [
@@ -392,19 +399,19 @@ def hand(perks, w, n=None):
 
 
 def tile(d, w):
-    """The way into the STORE: its three packs, what they cost (NEXT RALLY and GARAGE)."""
+    """The way to the DEALER's packs: the three, what they cost (NEXT RALLY)."""
     st = d.get('store') or {}
     h = 150
     prices = [p.get('price') or 0 for p in st.get('packs') or []]
     arts = [dict(img(pic('pack-%s' % k), 112, 165), pad=[x, y, 0, 0], al='l', va='t') for k, x, y in (('bronze', w - 318, 26), ('silver', w - 226, 14), ('gold', w - 134, 4))
             if pic('pack-%s' % k)]
     face = stack(size(box(None, bg='0D0E12'), w=w - 4, h=h), *arts,
-                 dict(col(kicker(_('bronze, silver, gold')), txt(_('THE STORE  ›'), 32, 'bold', WHITE),
+                 dict(col(kicker(_('bronze, silver, gold')), txt(_('OPEN A PACK  ›'), 32, 'bold', WHITE),
                           txt(_('Packs from %s') % eur(min(prices or [0])), 16, 'semi', PACK_C['gold'])), pad=[22, 26, 0, 0], al='l', va='t'))
     return size(btn(tab_id(TAB, 'sub', 'store'), c=size(face, w=w - 4, h=h, clip=True), bg=PANEL2, hov=LINE2, foc=WHITE, ol=LINE2, p=[2, 2, 2, 2]), w=w)
 
 
-# ---------------------------------------------------------------------- the STORE
+# ---------------------------------------------------------------------- the DEALER's packs
 def store(d, m, tier, panel, head, moves=True):
     """The page: the three packs, the cards in hand, what can be in them (a pack on the table: ig_careerpages.page shows opening())."""
     st = d.get('store') or {}
@@ -422,18 +429,18 @@ def store(d, m, tier, panel, head, moves=True):
         odds = [(_('A car'), _('ALWAYS') if car >= 100 else '%d %%' % car, WHITE)] + \
                [(GRADE[g], '%d %%' % ((r.get('odds') or {}).get(g) or 0), GRADE_C[g]) for g in ('common', 'rare', 'epic')]
         art = pic('pack-%s' % p['key'])
-        side = cw - 336
+        side = cw - 344 - 22
         words_ = size(col(txt((p.get('name') or '').upper(), 50, 'bold', colour, sh=True), txt(_('%d CARDS') % (r.get('cards') or 0), 18, 'bold', SOFT, sp=80),
                           sp(h=22), *[row(txt(a, 16, 'semi', FG2, fill=1), txt(b, 19, 'bold', fg), pad=[0, 0 if j == 0 else 7, 0, 0]) for j, (a, b, fg) in enumerate(odds)],
                           txt(_('One is rare or better.') if r.get('sure') else ' ', 14, 'medium', MUTED, wrap=True, pad=[0, 10, 0, 0])), w=side)
         shine = pic('burst-%s' % ('gold' if p['key'] == 'gold' else 'rare'))
         tiles.append(size(stack(size(box(None, bg='0D0E12', ol=LINE2), w=cw, h=ch),
-                                dict(img(shine, 520, 520), pad=[-90, 20, 0, 0], al='l', va='t', an={'id': 'st:%s' % p['key'], 'loop': True, 'k': [
+                                dict(img(shine, 440, 440), pad=[-64, 50, 0, 0], al='l', va='t', an={'id': 'st:%s' % p['key'], 'loop': True, 'k': [
                                     [0, {'o': 0.16, 'a': 0}], [3, {'o': 0.30}, 'io'], [6, {'o': 0.16}, 'io']]}) if shine and moves else None,          # (faint only as it moves: an older mod draws it whole)
-                                dict(img(art, 320, 472), pad=[8, 18, 0, 0], al='l', va='t', an={'id': 'fl:%s' % p['key'], 'loop': True, 'd': i * 0.5, 'k': [
+                                dict(img(art, 312, 460), pad=[8, 22, 0, 0], al='l', va='t', an={'id': 'fl:%s' % p['key'], 'loop': True, 'd': i * 0.5, 'k': [
                                     [0, {'y': 0, 'a': -0.6}], [2.4, {'y': -9, 'a': 0.6}, 'io'], [4.8, {'y': 0, 'a': -0.6}, 'io']]}) if art else None,
-                                dict(words_, pad=[322, 34, 0, 0], al='l', va='t'),
-                                dict(row(act), al='l', va='b', pad=[322, 0, 0, 34])), w=cw, h=ch, clip=True, pad=[0 if i == 0 else gap, 0, 0, 0]))
+                                dict(words_, pad=[344, 34, 0, 0], al='l', va='t'),
+                                dict(row(act), al='l', va='b', pad=[344, 0, 0, 34])), w=cw, h=ch, clip=True, pad=[0 if i == 0 else gap, 0, 0, 0]))
     top = row(col(txt(_('OPEN A PACK'), 40, 'bold', WHITE), txt(_('Any car of the game, new, used or a wreck. Money off your bills. A better contract. A gamble, for fun: a pack gives '
                                                                   'back less than it costs on average.'), 17, 'medium', FG2)),
               sp(fill=1), col(kicker(_('free to spend')), txt(eur(free), 36, 'bold', WHITE), al='r'), va='c', pad=[0, 0, 0, 14])

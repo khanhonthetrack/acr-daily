@@ -1,10 +1,12 @@
-"""CAREER's own pages in the game, ROAD TO PRO (docs/career.md; server src/career.js), three tabs (the user, 15 Dec 2026:
-"cut on management and focus more on rally. I like rivals (beat this rival) and target (set by sponsors btw)"):
+"""CAREER's own pages in the game, ROAD TO PRO (docs/career.md; server src/career.js), the rally first (the user, 15 Dec
+2026: "cut on management and focus more on rally. I like rivals (beat this rival) and target (set by sponsors btw)"), and a
+place each for what is mine, what is new and what is used (the user, 17 Dec 2026):
 NEXT RALLY (the rally open now and DRIVE, the sponsor's target and the rival, my car and its repairs, this rally's
-money; the sponsor picked there once a season), STANDINGS (any championship, any group) and GARAGE (my cars: each part's
-life and its price, the money, the showroom's numbered runs). Reached from them: the CALENDAR (the 13 weeks, the side
-events, the feed for Google Calendar and Outlook), the AUCTION HOUSE (used cars as they are), the STORE (packs, for fun)
-and the PRESS (interviews, for fun). Before a career: the ladder (a pyramid of groups of 30), and the way in: no licence needed.
+money; the sponsor picked there once a season), STANDINGS (any championship, any group), GARAGE (my cars and nothing else:
+each part's life and its price, the money), DEALER (its new cars' numbered runs; its packs, for fun) and AUCTION HOUSE (used
+cars as they are, to buy and to sell). Reached from NEXT RALLY: the CALENDAR (the 13 weeks, the side events, the feed for
+Google Calendar and Outlook) and the PRESS (interviews, for fun). Before a career: the ladder (a pyramid of groups of 30),
+and the way in: no licence needed.
 
 The look (the user, 7 Dec 2026: "put some effort in graphics ... Images for sponsors, nice looking modern 2026 menu"):
 LICENCES' black and white with hard edges and big numbers, the rally's photo behind, the game's own pictures of the
@@ -37,7 +39,7 @@ RALLY_PHOTOS = {'Monte Carlo': ('monte-carlo', 'monte-2', 'monte-4', 'monte-5', 
                 'Wales': ('wales', 'wales-2', 'wales-3', 'wales-5', 'wales-4'),
                 'Sweden': ('sweden-3', 'sweden-2', 'sweden-4', 'sweden-5', 'livigno')}
 PAGE_PHOTOS = {'standings': ('podium-1', 'podium-3'), 'garage': ('garage-2', 'service-1', 'garage-3'), 'auctions': ('auction-3', 'auction-2', 'auction-4', 'auction-1'),
-               'showroom': ('showroom-1', 'showroom-2'), 'store': ('podium-2',), 'press': ('press-1',), 'calendar': ('fans-1',)}
+               'cars': ('showroom-1', 'showroom-2'), 'packs': ('podium-2',), 'press': ('press-1',), 'calendar': ('fans-1',)}
 # (the side events are driven in historic cars; a test day is a team's work, a sponsor's day its guests)
 SIDE_PHOTOS = {'test': ('test-1', 'test-3'), 'weekend': ('historic-1', 'historic-3'), 'fanshow': ('historic-2', 'test-2'), 'sponsor': ('historic-4', 'auction-1')}
 TIER_C = {'rookie': '30D158', 'club': '5BA8FF', 'national': 'BF5AF2', 'continental': 'FF9F0A', 'world': 'FFD60A'}
@@ -506,7 +508,7 @@ def _repairs(d, car, w=200, label_w=150, wide=False):
     if two:
         w = 80
     for i, x in enumerate(lines[:6] if more else lines):
-        pay = x.get('pay', x['cost'])                     # (less the garage cards in hand: the STORE's)
+        pay = x.get('pay', x['cost'])                     # (less the garage cards in hand: a pack's)
         can = not locked and pay <= free
         rows.append(row(size(txt(part_name(x['part']).upper(), 15, 'bold', FG2, sp=60), w=label_w), _bar(x['life'], w),
                         size(txt(' %d %%' % round(x['life']), 16, 'bold', WHITE), w=70),
@@ -535,9 +537,9 @@ def _no_car(d, w):
     loan = (d.get('me') or {}).get('loan')
     return _panel(_head(_('your car')), txt(_('NO CAR'), 34, 'bold', BAD),
                   txt(_('Your sponsor lends you the %s until you can buy one, or the season ends.') % _car_name(d, loan) if loan else
-                      _('Buy one new from the showroom, or used at the auction house.'), 17, 'medium', FG2, wrap=True),
+                      _('Buy one new from the dealer, or used at the auction house.'), 17, 'medium', FG2, wrap=True),
                   row(primary(tab_id(TAB, 'loan', '1'), _('TAKE THE LOAN CAR'), sz=16, p=[20, 8, 20, 8]) if loan else
-                      primary(tab_id(TAB, 'sub', 'showroom'), _('SHOWROOM'), sz=16, p=[20, 8, 20, 8]), sp(10),
+                      primary(tab_id(TAB, 'sub', 'showroom'), _('DEALER'), sz=16, p=[20, 8, 20, 8]), sp(10),
                       quiet(tab_id(TAB, 'sub', 'auctions'), _('AUCTION HOUSE'), sz=16), pad=[0, 12, 0, 0]), w=w)
 
 
@@ -570,8 +572,8 @@ def next_event(ig, d, cr):
                     txt(_('No entry fee: your sponsor pays it.'), 14, 'medium', MUTED, pad=[0, 8, 0, 0]),
                     txt(why, 15, 'semi', BAD, wrap=True, pad=[0, 8, 0, 0]) if why else None, w=RIGHT_W), sp(h=14)]
     perks = (d.get('store') or {}).get('perks') or []
-    if perks:                                    # (the STORE's cards in hand: they work by themselves)
-        right += [_panel(_head(_('your cards'), _more('store', _('STORE  ›'))), *ig_packs.hand(perks, RIGHT_W - 44, 4),
+    if perks:                                    # (the packs' cards in hand: they work by themselves)
+        right += [_panel(_head(_('your cards'), _more('store', _('PACKS  ›'))), *ig_packs.hand(perks, RIGHT_W - 44, 4),
                          txt(_('and %d more') % (len(perks) - 4), 14, 'bold', MUTED, pad=[0, 8, 0, 0]) if len(perks) > 4 else None, w=RIGHT_W), sp(h=14)]
     else:
         right += [ig_packs.tile(d, RIGHT_W), sp(h=14)]
@@ -761,7 +763,8 @@ def _story(c):
 
 def garage(ig, d, cr, m):
     """GARAGE: the car picked (each part's life and price, race, sell) and all my cars as cards under it, to pick from; the
-    money, the ways to the STORE, the showroom and the auction house, my championship."""
+    money, the cards in hand for its repairs, my championship. Nothing is bought here: that is the DEALER and the AUCTION
+    HOUSE, each its own tab."""
     me = d.get('me') or {}
     lots = {x['id']: x for x in (d.get('auction') or {}).get('lots') or []}
     cards = []
@@ -773,15 +776,14 @@ def garage(ig, d, cr, m):
         own = c.get('source') in OWNED
         if listed:
             lot = lots.get(listed) or {}
-            acts.append(quiet(tab_id(TAB, 'sub', 'auctions'), _('SEE THE LOT  ›'), sz=15, pad=[0, 0, 8, 0]))
+            acts.append(quiet(tab_id(TAB, 'mylots', '1'), _('SEE THE LOT  ›'), sz=15, pad=[0, 0, 8, 0]))
             if lot and not lot.get('bids'):
                 acts.append(quiet(tab_id(TAB, 'withdraw', listed), _('WITHDRAW'), sz=15))
         else:
             if c.get('fits') and not c.get('active'):
                 acts.append(quiet(tab_id(TAB, 'select', c['id']), _('RACE THIS CAR'), sz=15, pad=[0, 0, 8, 0]))
             if own:
-                acts.append(quiet(tab_id(TAB, 'auctionit', c['id']), _('AUCTION IT'), sz=15, pad=[0, 0, 8, 0]))
-                acts.append(quiet(tab_id(TAB, 'sell', c['id']), _('SELL NOW  ·  %s') % eur(c.get('house')), sz=15))
+                acts.append(quiet(tab_id(TAB, 'auctionit', c['id']), _('SELL IT  ›'), sz=15))     # (at the auction house)
             elif c.get('source') == 'rent':
                 acts.append(quiet(tab_id(TAB, 'return', c['id']), _('GIVE BACK'), sz=15))
         est = c.get('estimate') or {}
@@ -822,23 +824,16 @@ def garage(ig, d, cr, m):
                     *bars(sorted([x for x in sums if x[1] > 0], key=lambda x: -x[1]), GOOD), *bars(sorted([x for x in sums if x[1] < 0], key=lambda x: x[1]), BAD),
                     txt(_('Repairs are your one bill, and you never go below zero. What you keep buys your next car.'), 14, 'medium', MUTED, wrap=True,
                         pad=[0, 10, 0, 0]), w=RIGHT_W)
-    mine_lots = [x for x in lots.values() if x.get('tier') == me.get('tier')]
-    used = size(btn(tab_id(TAB, 'sub', 'auctions'), c=col(kicker(_('used cars  ·  damage and all')), txt(_('THE AUCTION HOUSE  ›'), 28, 'bold', WHITE),
-                                                           txt(_n(len(mine_lots), _('%d lot in your tier now'), _('%d lots in your tier now')), 15, 'medium', FG2)),
-                    bg=PANEL2, hov=LINE2, ol=LINE2, p=[22, 14, 22, 16], r=2, al='f'), w=RIGHT_W, pad=[0, 14, 0, 0])
-    packs = size(ig_packs.tile(d, RIGHT_W), pad=[0, 14, 0, 0])
-    new = [c for c in (d.get('dealer') or {}).get('new') or [] if me.get('champ') in (c.get('champs') or []) or c.get('historic') == me.get('tier')]
-    show = size(btn(tab_id(TAB, 'sub', 'showroom'), c=col(kicker(_('new cars  ·  numbered runs')), txt(_('THE SHOWROOM  ›'), 28, 'bold', WHITE),
-                                                           txt(_('Your class from %s') % eur(min([c.get('price') or 0 for c in new] or [0])), 15, 'medium', FG2)),
-                    bg=PANEL2, hov=LINE2, ol=LINE2, p=[22, 14, 22, 16], r=2, al='f'), w=RIGHT_W, pad=[0, 14, 0, 0])
+    cuts = [p for p in (d.get('store') or {}).get('perks') or [] if p.get('kind') == 'garage']     # (they come off these bills)
+    cutp = _panel(_head(_('your cards for repairs')), *ig_packs.hand(cuts, RIGHT_W - 44, 4), w=RIGHT_W, pad=[0, 14, 0, 0]) if cuts else None
     # my championship (one a tier: it changes only by promotion and relegation) and my off weeks' historic class
     hist = me.get('historic') or {}
     champp = _panel(_head(_('your championship')),
                     row(logo('champ', me.get('champ'), 240) or txt((me.get('champName') or '').upper(), 20, 'bold', WHITE), sp(fill=1),
                         chip(_('GROUP %s') % (me.get('group') or 'A'), bg=PANEL2), va='c'),
-                    txt(_('Off weeks: %s, in a historic car of your own, or one borrowed from the showroom.') % (hist.get('name') or ''), 14,
+                    txt(_('Off weeks: %s, in a historic car of your own, or one borrowed from the dealer.') % (hist.get('name') or ''), 14,
                         'medium', MUTED, wrap=True, pad=[0, 6, 0, 0]), w=RIGHT_W, pad=[0, 14, 0, 0])
-    return row(col(*cards), sp(GAP), col(moneyp, packs, show, used, champp), va='t')
+    return row(col(*cards), sp(GAP), col(moneyp, cutp, champp), va='t')
 
 
 # ---------------------------------------------------------------------- AUCTIONS
@@ -881,6 +876,7 @@ def _lot(d, x, now, w):
 
 
 def auctions(ig, d, cr, m):
+    """AUCTION HOUSE: the lots (my tier's, all, the drivers', the house's, mine) and SELL A CAR, a view of its own."""
     now = time.time() * 1000
     me = d.get('me') or {}
     au = d.get('auction') or {}
@@ -890,9 +886,10 @@ def auctions(ig, d, cr, m):
     pick = {'tier': lambda x: x.get('tier') == me.get('tier'), 'all': lambda x: True,
             'drivers': lambda x: not x.get('house'), 'house': lambda x: bool(x.get('house')),
             'mine': lambda x: bool(x.get('mine') or x.get('leading'))}
-    f = f if f in pick else 'tier'
+    mine_cars = [c for c in d.get('cars') or [] if c.get('source') in OWNED and not c.get('listed')]
+    f = f if f in pick or f == 'sell' else 'tier'
     counts = {k: sum(1 for x in lots if fn(x)) for k, fn in pick.items()}
-    shown = [x for x in lots if pick[f](x)]
+    shown = [x for x in lots if pick[f](x)] if f in pick else []
     shown.sort(key=lambda x: (not x.get('leading'), not x.get('mine'), me.get('champ') not in (x.get('champs') or []), x.get('closes') or 0))
     w = (PAGE_W - GAP) // 2
     grid = []
@@ -913,11 +910,13 @@ def auctions(ig, d, cr, m):
                   w=PAGE_W, pad=[0, 0, 0, 14])
     bar = row(tabs(tab_id(TAB, 'auf'), [('tier', _('YOUR TIER'), counts['tier']), ('all', _('ALL TIERS'), counts['all']),
                                          ('drivers', _('FROM DRIVERS'), counts['drivers']), ('house', _('FROM THE HOUSE'), counts['house']),
-                                         ('mine', _('LEADING  ·  YOUR LOTS'), counts['mine'])], f, count_bg=LINE2), pad=[0, 0, 0, 12])
+                                         ('mine', _('LEADING  ·  YOUR LOTS'), counts['mine']), ('sell', _('SELL A CAR'), len(mine_cars))], f, count_bg=LINE2),
+              pad=[0, 0, 0, 12])
     # selling: a car of mine up for auction, or to the house now
-    mine_cars = [c for c in d.get('cars') or [] if c.get('source') in OWNED and not c.get('listed')]
     sell = []
-    if mine_cars:
+    if f == 'sell' and not mine_cars:
+        sell = [_panel(_head(_('sell a car')), empty(_('No car of yours to sell: a borrowed car, a loan car and one already up for auction can\'t be.')), w=LEFT_W)]
+    elif f == 'sell':
         hours = m.get('lh', 48)
         res = m.get('lr', 'lo')
         car_id = m.get('lcar') if any(c['id'] == m.get('lcar') for c in mine_cars) else mine_cars[0]['id']
@@ -928,22 +927,27 @@ def auctions(ig, d, cr, m):
                           pad=[0 if i == 0 else 6, 0, 0, 0]) for i, x in enumerate(mine_cars)])
         reserve = 0 if res == 'none' else est.get('hi') if res == 'hi' else est.get('lo')
         sell = [_panel(_head(_('sell a car')), picks,
-                       row(col(kicker(_('estimate')), txt('%s - %s' % (eur(est.get('lo')), eur(est.get('hi'))), 26, 'bold', WHITE)), sp(30),
-                           col(kicker(_('runs for')), tabs(tab_id(TAB, 'lh'), [(str(h), _('%d H') % h) for h in rules.get('hours') or [24, 48, 72]], str(hours))),
+                       row(size(ig_packs.card(ig_packs.of_car(c), 236), pad=[0, 0, 26, 0]), col(
+                       col(kicker(_('estimate')), txt('%s - %s' % (eur(est.get('lo')), eur(est.get('hi'))), 30, 'bold', WHITE)),
+                       row(col(kicker(_('runs for')), tabs(tab_id(TAB, 'lh'), [(str(h), _('%d H') % h) for h in rules.get('hours') or [24, 48, 72]], str(hours))),
                            sp(30),
                            col(kicker(_('reserve')), tabs(tab_id(TAB, 'lr'), list(RESERVES), res)),
                            va='t', pad=[0, 14, 0, 0]),
                        row(primary(tab_id(TAB, 'list', car_id), _('PUT IT UP  ·  RESERVE %s') % (eur(reserve) if reserve else _('NONE')), sz=16,
                                    p=[20, 8, 20, 8]), sp(12),
-                           quiet(tab_id(TAB, 'sell', car_id), _('SELL TO THE HOUSE NOW  ·  %s') % eur(c.get('house')), sz=15), sp(fill=1),
-                           txt(_('up to %d lots at once') % (rules.get('listings') or 3), 14, 'bold', MUTED, sp=40), va='c', pad=[0, 16, 0, 0]),
+                           quiet(tab_id(TAB, 'sell', car_id), _('SELL TO THE HOUSE NOW  ·  %s') % eur(c.get('house')), sz=15),
+                           va='c', pad=[0, 22, 0, 0]),
+                       txt(_('Up for auction it is locked until the close, as it is: mend it first, or not. Up to %d lots at once.') % (rules.get('listings') or 3),
+                           15, 'medium', MUTED, wrap=True, pad=[0, 18, 0, 0]), fill=1), va='t', pad=[0, 16, 0, 0]),
                        w=LEFT_W)]
     recent = au.get('recent') or []
     sold = _panel(_head(_('recent sales')),
                   *[row(txt(r.get('name') or '', 16, 'semi', SOFT, fill=1), txt(_('est. %s') % eur(r.get('lo')), 14, 'bold', MUTED), sp(14),
                         txt(eur(r.get('price')), 17, 'bold', WHITE), pad=[0, 0 if i == 0 else 6, 0, 0], va='c') for i, r in enumerate(recent[:8])]
                   or [empty(_('No sales yet.'))], w=RIGHT_W if sell else PAGE_W)
-    lower = row(*(sell + [sp(GAP)] if sell else []), sold, va='t', pad=[0, 16, 0, 0])
+    if sell:
+        return col(head, bar, row(*sell, sp(GAP), sold, va='t'))
+    lower = row(sold, va='t', pad=[0, 16, 0, 0])
     return col(head, bar, *(grid or [_panel(empty(_('No lots here now. The house puts up new ones every week.')), w=PAGE_W)]), lower)
 
 
@@ -1140,9 +1144,33 @@ def press(ig, d, cr, m):
     return row(col(top, *answers, size(nav, w=LEFT_W)), sp(GAP), likes, va='t')
 
 
-# ---------------------------------------------------------------------- the showroom (from GARAGE)
+# ---------------------------------------------------------------------- DEALER
+def _counters(d, shop):
+    """The DEALER's two counters across the top, the one picked white: its NEW CARS, its PACKS."""
+    me = d.get('me') or {}
+    new = [c for c in (d.get('dealer') or {}).get('new') or [] if me.get('champ') in (c.get('champs') or [])]
+    packs = (d.get('store') or {}).get('packs') or []
+    w = (PAGE_W - GAP) // 2
+    out = []
+    for i, (k, name, what) in enumerate((
+            ('cars', _('NEW CARS'), _('Your class from %s') % eur(min(c.get('pay', c.get('price') or 0) for c in new)) if new else _('Numbered runs, each season')),
+            ('packs', _('PACKS'), _('Bronze, silver, gold: from %s') % eur(min(p.get('price') or 0 for p in packs)) if packs else _('Bronze, silver, gold')))):
+        on = k == shop
+        out.append(size(btn(tab_id(TAB, 'shop', k), c=row(txt(name, 26, 'bold', BG if on else WHITE), sp(fill=1), txt(what, 16, 'semi', '3F3F46' if on else FG2), va='c'),
+                            bg=WHITE if on else PANEL2, hov='D4D4D8' if on else LINE2, foc='D4D4D8' if on else None, ol=None if on else LINE2,
+                            p=[22, 9, 22, 9], r=2, al='f'), w=w, pad=[0 if i == 0 else GAP, 0, 0, 0]))
+    return row(*out, pad=[0, 0, 0, 16])
+
+
+def dealer(ig, d, cr, m):
+    """DEALER: its new cars (showroom) or its packs (ig_packs.store), a counter each."""
+    shop = m.get('shop', 'cars')
+    inner = ig_packs.store(d, m, _tier(d), _panel, _head, getattr(ig, 'moves', False)) if shop == 'packs' else showroom(ig, d, cr, m)
+    return col(_counters(d, shop), inner)
+
+
 def showroom(ig, d, cr, m):
-    """The showroom: the batch on sale (the off-season: the next season's), each model's numbered run and how many are
+    """Its new cars: the batch on sale (the off-season: the next season's), each model's numbered run and how many are
     left; every tier's (my championship's cars first, then my off weeks' historic ones, to buy or to borrow; the rest for a
     collection, bought but never raced: the user, 14 Dec 2026)."""
     me = d.get('me') or {}
@@ -1157,7 +1185,7 @@ def showroom(ig, d, cr, m):
         left, run = c.get('left', 0), c.get('run') or 1
         gone, hist = left <= 0, c.get('historic') == me.get('tier')
         colour = TIER_C.get(c.get('tier'), ACC)
-        pay = c.get('pay', c.get('price') or 0)          # (less the showroom cards in hand)
+        pay = c.get('pay', c.get('price') or 0)          # (less the dealer cards in hand)
         short = pay - free
         acts = row(box(txt(_('SOLD OUT'), 15, 'bold', MUTED, sp=80), ol=LINE2, p=[16, 8, 16, 8]) if gone else
                    primary(tab_id(TAB, 'buy', c['car']), _('BUY  ·  %s') % eur(pay), sz=15, p=[16, 7, 16, 7]) if short <= 0 else
@@ -1180,10 +1208,9 @@ def showroom(ig, d, cr, m):
     for i in range(0, len(cards), n):
         grid.append(row(*[size(x, pad=[0 if j == 0 else GAP, 0, 0, 0]) for j, x in enumerate(cards[i:i + n])], va='t', pad=[0, 0 if i == 0 else GAP, 0, 0]))
     prod = (d.get('rules') or {}).get('production') or {}
-    head = row(txt(_('SHOWROOM'), 44, 'bold', WHITE), sp(16),
-               kicker(_('the %s batch  ·  numbered runs: %s') % (
-                   (dl.get('batch') or '').lower(), ', '.join('%s %d' % (k, v) for k, v in prod.items()))), va='c', pad=[0, 0, 0, 12])
-    return col(head, *(grid or [empty(_('Nothing at the showroom for your tier.'))]))
+    head = row(kicker(_('the %s batch  ·  numbered runs: %s') % (
+                   (dl.get('batch') or '').lower(), ', '.join('%s %d' % (k, v) for k, v in prod.items()))), pad=[0, 0, 0, 12])
+    return col(head, *(grid or [empty(_('No new cars at the dealer now.'))]))
 
 
 # ---------------------------------------------------------------------- clicks
@@ -1253,7 +1280,7 @@ def click(ig, action, arg):
             ig.ask(_('PUT IT UP'), [_('The %s at auction for %d hours, as it is: estimate %s to %s.') % (c['name'], hours, eur(est.get('lo')), eur(est.get('hi'))),
                                     _('Reserve: %s. The house takes %d %% of the sale; it is locked until the close.') % (
                                         eur(reserve) if reserve else _('none'), round(((d.get('auction') or {}).get('rules') or {}).get('commission', 0.05) * 100))],
-                   _('PUT IT UP'), lambda: cr.act('auction/list', {'id': c['id'], 'hours': hours, 'reserve': reserve}, _('Done: it is up for auction.')),
+                   _('PUT IT UP'), lambda: cr.act('auction/list', {'id': c['id'], 'hours': hours, 'reserve': reserve}, _('Done: it is up for auction.'), lambda: m.update(auf='mine')),
                    safe=True)
     elif action in ('select', 'repair', 'sell', 'return', 'auctionit'):
         c = cr.car(int(arg)) if str(arg or '').isdigit() else None
@@ -1277,8 +1304,12 @@ def click(ig, action, arg):
             ig.ask(_('GIVE BACK'), [_('Give the %s back? Its damage is paid: %s.') % (c['name'], eur(q.get('pay', q.get('total'))))], _('GIVE BACK'),
                    lambda: cr.act('car/return', {'id': c['id']}, _('Done: given back.')), safe=True)
         else:
-            m['sub'], m['lcar'] = 'auctions', c['id']
-    elif action == 'pack':                       # (a pack of the STORE: asked, paid, its cards face down on the table)
+            m['sub'], m['auf'], m['lcar'] = 'auctions', 'sell', c['id']
+    elif action == 'mylots':
+        m['sub'], m['auf'] = 'auctions', 'mine'
+    elif action == 'shop':
+        m['shop'] = 'packs' if arg == 'packs' else 'cars'
+    elif action == 'pack':                       # (a pack of the DEALER's: asked, paid, its cards face down on the table)
         p = next((x for x in (d.get('store') or {}).get('packs') or [] if x['key'] == arg), None)
         if p:
             def table():
@@ -1320,7 +1351,7 @@ def click(ig, action, arg):
             m['pq'] = 0
             cr.act('press', {'id': pr['id'], 'answers': store}, _('Done: your answers are out.'))
     elif action == 'auf':
-        m['auf'] = arg if arg in ('tier', 'all', 'drivers', 'house', 'mine') else 'tier'
+        m['auf'] = arg if arg in ('tier', 'all', 'drivers', 'house', 'mine', 'sell') else 'tier'
     elif action == 'lh':
         m['lh'] = int(arg) if str(arg).isdigit() else 48
     elif action == 'lr':
@@ -1347,19 +1378,17 @@ def page(ig, sub, subs):
     if not d.get('started'):
         return col(tabs(tab_id(TAB, 'sub'), subs, sub, pad=[0, 0, 0, 14]), _say(cr), start_page(ig, d, subs))
     m = ig.mem(TAB)
-    if sub == 'store' and m.get('pack'):            # (a pack on the table: nothing but it)
+    if sub == 'dealer' and m.get('pack'):           # (a pack on the table: nothing but it)
         table = ig_packs.opening(d.get('store') or {}, m, (d.get('me') or {}).get('spendable') or 0, ig.app.s.get('packSound', True), getattr(ig, 'moves', False))
         if table:
             return table
-    if sub == 'store':
-        inner = ig_packs.store(d, m, _tier(d), _panel, _head, getattr(ig, 'moves', False))
-    elif sub == 'garage':
+    if sub == 'garage':
         inner = garage(ig, d, cr, m)
     elif sub in ('event', 'calendar'):
         inner = (next_event if sub == 'event' else calendar)(ig, d, cr)
     else:
-        inner = {'auctions': auctions, 'press': press, 'showroom': showroom}.get(sub, standings)(ig, d, cr, m)
-    on = {'press': 'event', 'calendar': 'event', 'auctions': 'garage', 'store': 'garage', 'showroom': 'garage'}.get(sub, sub)
+        inner = {'auctions': auctions, 'press': press, 'dealer': dealer}.get(sub, standings)(ig, d, cr, m)
+    on = {'press': 'event', 'calendar': 'event'}.get(sub, sub)
     back = row(link(tab_id(TAB, 'sub', on), '‹  ' + dict(subs)[on]), pad=[0, 0, 0, 12]) if on != sub else None
     inner = col(back, inner) if back else inner
-    return col(hero(ig, d, subs, on, sub), _say(cr), inner)
+    return col(hero(ig, d, subs, on, m.get('shop', 'cars') if sub == 'dealer' else sub), _say(cr), inner)

@@ -65,7 +65,7 @@ licence is still earned the same way, a medal on all its tests; gold on all of t
 bonus. Migration 0083 (`league_entries.superrally`).
 
 **The store and the balance** (the user, 17 Dec 2026: "Balance the money by also introducing a notion of a store where
-players can buy packs. Bronze, silver or gold (with money euro) ... Its for fun"): The store and The balance, below.
+players can buy packs. Bronze, silver or gold (with money euro) ... Its for fun"): The dealer's packs and The balance, below.
 Migration 0089 (`career_packs`, `career_perks`).
 
 Server: `server/src/careerdata.js` (the rules and numbers, no database), `server/src/career.js` (the database, the
@@ -94,7 +94,7 @@ short or made twice never pays or makes anything twice. A season's rallies are m
 | Events | **Five** a season, the championship's rounds: rallies in weeks **1-2, 4-5, 7-8 and 10-11** (open two weeks each), and the **Season Finale in week 12** (open one week). **The best 4 of the 5 count** (the user: "It's 1-12 and 13 is free. So 1-2, 4-5, 7-8, 10-11 and 12. Only performance from best 4 out of 5 events is counted"). |
 | Off weeks | Weeks 3, 6 and 9: the **side events** (below). No points. |
 | The season's end | As the Finale closes (week 12's end): the standings are final, prize money paid, drivers promoted and relegated, contracts end. |
-| The off-season | **Week 13**, no event: the next season's showroom batch on sale and its sponsor offers, the media day's interview. The groups and the rivals are dealt as the next season starts. |
+| The off-season | **Week 13**, no event: the next season's new cars on sale at the dealer and its sponsor offers, the media day's interview. The groups and the rivals are dealt as the next season starts. |
 
 Every season drives each of the game's five countries once, the order turning with the seasons (`ROTATIONS`: Winter
 Monte Carlo, Sweden, Wales, Alsace, Greece; Spring Alsace, Greece, Sweden, Wales, Monte Carlo; Summer Greece, Wales,
@@ -144,7 +144,7 @@ than its groups has as many groups of 30 as it fills (`groupsFor`). Every group 
 (one event a championship); its results are placed among the group (`groupView`), so points, prize money (a group's
 purse by its own finishers), promotion and relegation, targets and rivals are a group's.
 
-**Any car can be bought**, of any tier and class, at the showroom and at the auction house (the user: "allow to buy cars
+**Any car can be bought**, of any tier and class, at the dealer and at the auction house (the user: "allow to buy cars
 outside of your class, just as collection"): only a car of the championship's class races in its rallies (the active
 car); a historic car of the tier's class drives its off weeks; the rest are a collection. Only the
 tier's historic cars can be borrowed, for the off weeks.
@@ -272,7 +272,7 @@ Continental 65 %, World 70 %. The prices below are before it.
 | Garage repairs | Between rallies, part by part, back to new: €8 × M a point of the part's life × the part's weight (engine 3, gearbox and turbo 2, the rest 1), at the **car's own** tier's price. Not repaired, the car starts the next rally as it ended the last one: the damage is put back on it in the first Service Park (its repair there by the minute). |
 | The truck | €500 × M for a DNF. |
 | Cars | Bought new at the dealer, or won at the auction house. |
-| Packs | The store, below. |
+| Packs | The dealer's, below. |
 | A historic car borrowed | 10 % of its price each off-week event started in it (a Rookie's Mini €1,400); one at a time, given back once its repairs are paid (402 without the money). |
 
 **Nobody goes broke:**
@@ -303,7 +303,7 @@ start money and the old car sold (from Rookie to Club at the auction house, or w
 crashes a season cost more than the midfield earned), a borrowed historic car cost more than any side event paid, and the
 World licence in gold paid a Rookie €244,000.
 
-### The store
+### The dealer's packs ("the store" in the code)
 
 A gamble, for fun. Three packs, opened at once, for career euros (never real money, never ACR Daily's credits), the odds
 shown on each. **No limit and no car needed first** (the user, 17 Dec 2026: "Why limit? One may not have enough money to buy a
@@ -319,7 +319,7 @@ car. Or lets put much more money on packs, make them much more expensive"). Pric
 |---|---|---|---|
 | Cash | €1,000 | €2,500 | €7,000 |
 | Garage repairs | 25 % off, up to €800 saved | 50 %, €2,000 | 100 %, €4,000 |
-| New cars at the showroom | 5 % off, up to €1,500 saved | 10 %, €4,000 | 20 %, €8,000 |
+| New cars at the dealer | 5 % off, up to €1,500 saved | 10 %, €4,000 | 20 %, €8,000 |
 | The sponsor's pay | +25 %, two rallies | +50 %, two | +100 %, three |
 | Service Park | 30 free minutes | 60 | |
 | Recovery truck | two free | | |
@@ -345,7 +345,7 @@ car. Or lets put much more money on packs, make them much more expensive"). Pric
   house at once; about the price with the car sold at the auction house. `careerpacks.test.mjs` keeps it under 95 %.
 - Drawn on the server from `crypto.getRandomValues`, in one batch with the money: paid and opened, or neither.
 - `POST /api/career/pack {pack}`; `GET /api/career` has `store` (the prices, the cards in
-  hand, the last pack's cards) and `rules.store` (the odds). The app: STORE, from GARAGE, the cards face down until turned;
+  hand, the last pack's cards) and `rules.store` (the odds). The app: DEALER, PACKS, the cards face down until turned;
   the cards in hand are on NEXT RALLY too. The website's `/career` shows the packs and their odds.
 
 #### The cards and the opening
@@ -358,7 +358,8 @@ in `client/acr_daily/ig_packs.py`.
   rallies, kilometres, what it is worth) and a metal: bronze worn, silver used, gold new, rust for a wreck, its own for an ex-works
   car; from a pack, violet for one above the driver's tier and ivory for a World car then. **The rating** (1 to 99, `carRating`) is the car's price on a scale
   (a new Mini 62, a 208 65, a Delta S4 Evo2 95) less a quarter of the life its engine, gearbox and radiator have lost. It is a
-  label: nothing is worked out from it. The garage, the auction house and the showroom use the same cards.
+  label: nothing is worked out from it. The garage and the auction house use the same cards, smaller: under 280 wide a card leaves out its five
+  numbers (the page says them beside it). No word of a card may touch another: `test_ig_careerpages.py` measures them.
 - **The opening**: the pack drops on the table and waits. A click tears its top strip off: light and scraps of foil come out, the
   cards rise from the bag, the bag falls away and the cards take their places face down. Each is turned by a click, or all at
   once; a car walks out first (its tier, its state, its rating, the car: 3.5 s, a click skips it). Sounds by
@@ -475,7 +476,7 @@ calendar every few hours.
 Every page has its own (the user, 17 Dec 2026: "make many more banners, otherwise you just repeat the same picture"): 37 rally
 photos from Wikimedia Commons (CC BY, CC BY-SA), in `client/acr_daily/photos/` with the others, each with its author and
 licence in `photos.json` and `CREDITS.md` and in SETTINGS > About. `RALLY_PHOTOS` has three to five of each rally (another each
-season, another for the rally's card, the strip and the calendar), `PAGE_PHOTOS` the garage's, the podium's, the showroom's, the
+season, another for the rally's card, the strip and the calendar), `PAGE_PHOTOS` the garage's, the podium's, the dealer's two, the
 auction house's, the press's and the calendar's, `SIDE_PHOTOS` the side events' (historic cars). A new one: its file, its two
 credits, its key in one of those; `test_ig_careerpages` checks that each is there, credited, and used once on a page. The website
 keeps its five shots (they are in the Worker, which has 3 MB in all).
@@ -501,11 +502,14 @@ line (or a retirement) the car's damage is what the car keeps for the next rally
 
 ## The app
 
-ROAD TO PRO's tabs, three (the user, 15 Dec 2026: "focus more on rally"): **NEXT RALLY** (the sponsor to pick once a
-season, the rally open now with DRIVE, the target and the rival, my car and each part's repair, what the rally pays, where
-I stand, the season), **STANDINGS** (the five championships, a tab per group, the promotion and relegation places) and
-**GARAGE** (the cars, the money, my championship, the showroom). From them: the **CALENDAR** (the 13 weeks, what comes
-next, the calendar links, the side events), the **AUCTION HOUSE**, the **STORE** and the **PRESS**. Before a career, START HERE
+ROAD TO PRO's tabs: the rally first (the user, 15 Dec 2026: "focus more on rally"), then a place each for what is mine,
+what is new and what is used (the user, 17 Dec 2026: "Garage should be one tab and auction house should be one ... Similar
+with store/dealer (which can contain packs)"): **NEXT RALLY** (the sponsor to pick once a season, the rally open now with
+DRIVE, the target and the rival, my car and each part's repair, what the rally pays, where I stand, the season),
+**STANDINGS** (the five championships, a tab per group, the promotion and relegation places), **GARAGE** (my cars, their
+repairs, the money, my championship: nothing is bought there), **DEALER** (two counters: NEW CARS and PACKS) and **AUCTION
+HOUSE** (the lots, and SELL A CAR, where GARAGE's SELL IT leads). From NEXT RALLY: the **CALENDAR** (the 13 weeks, what
+comes next, the calendar links, the side events) and the **PRESS**. Before a career, START HERE
 starts it (no licence needed) and a panel says what the licence medals pay.
 
 ## Not in this build

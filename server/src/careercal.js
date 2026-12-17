@@ -58,7 +58,7 @@ export function calendarEvents(k, champ, epoch = CAREER.epoch, site = 'https://a
     }
     const off = offSeasonOf(s);
     out.push({ uid: `off-${i}`, start: off.opens, end: off.closes, title: 'Off-season · Road to Pro',
-      about: `${s.name} is over: promotion and relegation are done. The ${seasonByIndex(i + 1, epoch).name} showroom batch and your sponsor offers for next season.` });
+      about: `${s.name} is over: promotion and relegation are done. The ${seasonByIndex(i + 1, epoch).name} new cars at the dealer and your sponsor offers for next season.` });
   }
   return out.sort((a, b) => a.start - b.start);
 }
