@@ -553,6 +553,9 @@ export const OFFERS = [
   { key: 'fair', name: 'Fair', shift: 0, min: 2, bonus: 1000 },
   { key: 'bold', name: 'Bold', shift: -0.15, min: 1, bonus: 2000 },
 ];
+/** What interview answers do to the sponsor's pay at the next rally, in % (src/careerpress.js): a bold one or a call-out, a
+ *  careful one, and the most they can come to either way. */
+export const PRESS = { bold: 20, careful: 5, max: 60 };
 export const offerOf = (key) => OFFERS.find((o) => o.key === key) || OFFERS[1];
 export const RIVAL_BONUS = 750;                       // € × M: the rival beaten
 /** The target an offer sets: a place, from the one expected (1..field). */

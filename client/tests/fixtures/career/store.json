@@ -2833,15 +2833,27 @@
       "answers": [
        {
         "t": "Everywhere. And I still had some left.",
-        "rival": false
+        "rival": false,
+        "effect": {
+         "on": "target",
+         "pct": 20
+        }
        },
        {
         "t": "The second loop. We changed the setup at service and it worked.",
-        "rival": false
+        "rival": false,
+        "effect": {
+         "on": "sure",
+         "pct": 5
+        }
        },
        {
         "t": "No idea yet. I need to look at the splits.",
-        "rival": false
+        "rival": false,
+        "effect": {
+         "on": "sure",
+         "pct": 5
+        }
        }
       ]
      },
@@ -2851,15 +2863,28 @@
       "answers": [
        {
         "t": "Normal. I'm faster than Driver 2.",
-        "rival": true
+        "rival": true,
+        "effect": {
+         "on": "beat",
+         "pct": 20,
+         "name": "Driver 2"
+        }
        },
        {
         "t": "Good, but it's one rally. Driver 2 will be back.",
-        "rival": false
+        "rival": false,
+        "effect": {
+         "on": "sure",
+         "pct": 5
+        }
        },
        {
         "t": "Great. It was close.",
-        "rival": false
+        "rival": false,
+        "effect": {
+         "on": "sure",
+         "pct": 5
+        }
        }
       ]
      },
@@ -2868,16 +2893,28 @@
       "q": "How is the team?",
       "answers": [
        {
-        "t": "Tired. I keep breaking the car.",
-        "rival": false
+        "t": "The best one here.",
+        "rival": false,
+        "effect": {
+         "on": "target",
+         "pct": 20
+        }
        },
        {
         "t": "Very good. No mistakes at service.",
-        "rival": false
+        "rival": false,
+        "effect": {
+         "on": "sure",
+         "pct": 5
+        }
        },
        {
         "t": "Fine. Can we talk about the rally?",
-        "rival": false
+        "rival": false,
+        "effect": {
+         "on": "sure",
+         "pct": 5
+        }
        }
       ]
      }
@@ -2885,7 +2922,12 @@
     "answers": null
    }
   ],
-  "quotes": []
+  "quotes": [],
+  "next": {
+   "target": 0,
+   "sure": 0,
+   "beat": []
+  }
  },
  "money": {
   "ledger": [

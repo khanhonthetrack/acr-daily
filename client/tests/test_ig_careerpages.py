@@ -307,6 +307,22 @@ class Pages(unittest.TestCase):
         ig_career.click(ig, 'presssend', str(pr['id']))
         self.assertEqual(ig.app.api.posted, [('press', {'id': pr['id'], 'answers': [-1] + [0] * (len(pr['questions']) - 1)})])
 
+    def test_interview_answers_say_what_they_do_to_the_money(self):
+        d = load('settled')
+        pr = d['press']['open'][0]
+        pr['questions'][0]['answers'] = [{'t': 'Enjoy it, Ben.', 'rival': True, 'effect': {'on': 'beat', 'pct': 20, 'name': 'Ben'}},
+                                         {'t': 'To win.', 'rival': False, 'effect': {'on': 'target', 'pct': 20}},
+                                         {'t': 'A clean rally.', 'rival': False, 'effect': {'on': 'sure', 'pct': 5}}]
+        words = texts(self.draw(Ig(d), 'press'))
+        for w in ('+20 % if you beat Ben', '+20 % if you reach your target', "-20 % if you don't", '+5 %', 'CALLS OUT A RIVAL'):
+            self.assertIn(w, words)
+        d['press']['next'] = {'target': 40, 'sure': 5, 'beat': [{'name': 'Ben', 'pct': 20}]}
+        words = texts(self.draw(Ig(d), 'event'))
+        for w in ('Interview: reach your target', '+40 %', '  /  -40 %', 'Interview: beat Ben', 'Interview', '+5 %'):
+            self.assertIn(w, words)
+        d['press'].pop('next')                                        # (a server from before: nothing said)
+        self.assertFalse(any(w.startswith('Interview') for w in texts(self.draw(Ig(d), 'event'))))
+
     def test_not_open_yet(self):
         class Closed(Api):
             configured = True

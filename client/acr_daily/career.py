@@ -28,7 +28,7 @@ LEDGER_NAMES = {
     'medal': _('Licence medal'), 'rent': _('Car borrowed'),
     'goldlicence': _('Gold licence'), 'side': _('Side event'), 'sale': _('Car sold'),
     'service': _('Service Park'), 'garage': _('Garage'), 'recovery': _('Recovery truck'), 'car': _('Car bought'),
-    'auction': _('Won at auction'), 'commission': _('Auction house commission'), 'adjust': _('Adjustment'),
+    'press': _('Interview'), 'auction': _('Won at auction'), 'commission': _('Auction house commission'), 'adjust': _('Adjustment'),
 }
 
 

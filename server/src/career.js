@@ -19,13 +19,13 @@ import { CAREER, CHAMPS, champMoved, champOf, carFitsChamp, carsOfChamp, careerW
   champsOfTier, carsOfTier, historicOf, HISTORIC, PYRAMID, placesOf, rentPrice, shareOf, START_MONEY, rallyAt, rallyName, rallyWindow, routeLoops, routeSlots, ROUTE_LOOPS, AUCTION, carTier, PRODUCTION,
   runOf, OFF_WEEKS, sideCalendar, sideName, sidePay, SIDES, FINALE_POINTS, FINALE_POWER, FINALE_LOOP, finaleSlots,
   carRating, isFinale, licenceM, offSeasonOf, inOffSeason, dealSeason, GROUPS, groupsFor, groupName, dealGroups, HOUSE_STORIES } from './careerdata.js';
-import { contextsOf, mediaQuestions, pressOut, quotesOf, readAnswers, roundQuestions } from './careerpress.js';
+import { contextsOf, mediaQuestions, pressOut, promisesOf, promisesPct, quotesOf, readAnswers, roundQuestions } from './careerpress.js';
 import { closest, offerKeyOf, signSponsor, sponsorOut } from './careersponsor.js';
 import { calendarLinks } from './careercal.js';
 import { makeSides, payText, sidesOut } from './careersides.js';
 import { auctionOut, chassisText, closeAuctions, houseWeek, listCar, loanBackStmts, placeBid, relistHouse, sellToHouse, storiesOf,
   valueOf, withdrawLot } from './careerauction.js';
-import { billStmt, carName, carOf, driverOf, epochOf, eur, freeSql, moneyOf, newsStmt, payStmt, tierOfChamp, truckStmts, wreckOf } from './careerhooks.js';
+import { billStmt, carName, carOf, costStmt, driverOf, epochOf, eur, freeSql, moneyOf, newsStmt, payStmt, tierOfChamp, truckStmts, wreckOf } from './careerhooks.js';
 import { buyPack, lastPackStmt, packsOut, storeOut } from './careerpacks.js';
 import { perksOf, perksStmt, useStmts, withCards } from './careerperks.js';
 
@@ -291,15 +291,18 @@ export async function settleRound(env, round, now) {
   const groupOf = new Map(), views = new Map();
   let goals = new Map(), offers = new Map();
   const deals = new Map();                              // (each driver's contract cards: careerperks.js)
+  const said = new Map();                               // (each driver's answered interviews not counted yet: careerpress.js)
   if (champRound && inCareer.size) {
     const sids = JSON.stringify([...inCareer]);
-    const [{ results: all }, { results: gs }, { results: cs }, { results: ks }] = await env.DB.batch([
+    const [{ results: all }, { results: gs }, { results: cs }, { results: ks }, { results: ps }] = await env.DB.batch([
       env.DB.prepare(`SELECT d.steam_id, COALESCE(d.grp, 1) AS grp, d.rival, d.rival_season, COALESCE(r.rating, 1500) AS rating FROM career_drivers d
         LEFT JOIN ratings r ON r.steam_id = d.steam_id WHERE d.champ = ?`).bind(round.champ),
       env.DB.prepare('SELECT * FROM career_goals WHERE event_id = ?').bind(ev.id),
       env.DB.prepare(`SELECT steam_id, terms FROM career_contracts WHERE kind = 'sponsor' AND season = ? AND steam_id IN (SELECT value FROM json_each(?))`)
         .bind(round.season, sids),
-      env.DB.prepare(`SELECT * FROM career_perks WHERE kind = 'contract' AND left > 0 AND steam_id IN (SELECT value FROM json_each(?)) ORDER BY pct DESC, id`).bind(sids)]);
+      env.DB.prepare(`SELECT * FROM career_perks WHERE kind = 'contract' AND left > 0 AND steam_id IN (SELECT value FROM json_each(?)) ORDER BY pct DESC, id`).bind(sids),
+      env.DB.prepare('SELECT id, steam_id, questions, answers, done FROM career_press WHERE done IS NOT NULL AND used IS NULL AND steam_id IN (SELECT value FROM json_each(?))').bind(sids)]);
+    for (const p of ps) said.set(p.steam_id, [...(said.get(p.steam_id) || []), p]);
     for (const k of ks) deals.set(k.steam_id, [...(deals.get(k.steam_id) || []), k]);
     for (const d of all) { groupOf.set(d.steam_id, d.grp); form.members.set(d.steam_id, { rating: d.rating, rival: d.rival_season === round.season ? d.rival : null }); }
     for (const g of new Set(all.map((d) => d.grp))) views.set(g, groupView(x0, new Set(all.filter((d) => d.grp === g).map((d) => d.steam_id))));
@@ -352,6 +355,15 @@ export async function settleRound(env, round, now) {
       }
       f.rival = rivalRow ? rivalRow.steamId : null;
       const theyFinished = rivalRow && rivalRow.status === 'finished';
+      // what was said to the press before this rally was started: counted here, once
+      const words_ = (said.get(sid) || []).filter((p) => p.done <= r.started);
+      if (words_.length) {
+        stmts.push(env.DB.prepare('UPDATE career_press SET used = ? WHERE id IN (SELECT value FROM json_each(?))').bind(ev.id, JSON.stringify(words_.map((p) => p.id))));
+        f.press = promisesPct(promisesOf(words_), f.targetMet, (who) => {
+          const y = rows.find((z) => z.steamId === who);
+          return !y ? null : finished && (y.status !== 'finished' || y.rank > row.rank);
+        });
+      }
       f.rivalBeaten = !rivalRow || (!finished && !theyFinished) ? null : finished && (!theyFinished || rivalRow.rank > row.rank);
       if (finished) {
         pays.push({ kind: 'finish', amount: pay.finish, ref: `finish:${ev.id}` });
@@ -359,19 +371,21 @@ export async function settleRound(env, round, now) {
         if (prize) pays.push({ kind: 'prize', amount: prize, ref: `prize:${ev.id}`, note: `P${pos}` });
         if (f.targetMet) pays.push({ kind: 'target', amount: pay.target, ref: `target:${ev.id}`, note: `P${f.target} or better` });
         if (f.rivalBeaten) pays.push({ kind: 'rival', amount: pay.rival, ref: `rival:${ev.id}`, note: rivalRow.name });
+        // the interview's % of the sponsor's pay: more, or less (never more than it: PRESS.max)
+        const sum = pays.filter((p) => p.kind !== 'prize').reduce((a, p) => a + p.amount, 0);
+        if (f.press) pays.push({ kind: 'press', amount: Math.round(sum * f.press / 100), ref: `press:${ev.id}`, note: `${f.press > 0 ? '+' : ''}${f.press} % of the sponsor's pay` });
         // a better contract from a pack: the sponsor's pay and its %, for a rally started with the card in hand
         const deal = (deals.get(sid) || []).find((k) => k.created <= r.started);
         if (deal) {
-          const sum = pays.filter((p) => p.kind !== 'prize').reduce((a, p) => a + p.amount, 0);
           pays.push({ kind: 'bonus', amount: Math.round(sum * deal.pct / 100), ref: `bonus:${ev.id}`, note: `the sponsor's pay +${deal.pct} %` });
           stmts.push(...useStmts(env, sid, [{ id: deal.id, n: 1 }], now, `bonus:${ev.id}`));
         }
       }
       words = `. Target P${f.target}: ${f.targetMet ? 'met' : 'missed'}${rivalRow && f.rivalBeaten != null
-        ? `; ${rivalRow.name}${f.standIn ? ' (standing in for your rival)' : ''} ${f.rivalBeaten ? 'beaten' : 'was ahead'}` : ''}`;
+        ? `; ${rivalRow.name}${f.standIn ? ' (standing in for your rival)' : ''} ${f.rivalBeaten ? 'beaten' : 'was ahead'}` : ''}${finished && f.press ? `. Interview: ${f.press > 0 ? '+' : ''}${f.press} %` : ''}`;
     }
     const earned = pays.reduce((a, p) => a + p.amount, 0);
-    for (const p of pays) stmts.push(payStmt(env, sid, round.season, p.kind, p.amount, p.ref, ev.id, p.note, now));
+    for (const p of pays) stmts.push((p.amount < 0 ? costStmt : payStmt)(env, sid, round.season, p.kind, p.amount, p.ref, ev.id, p.note, now));
     if (!finished) {                                     // (retired, or not finished in time: the truck, if the retirement didn't pay it)
       // left on a stage (no finish, no DNF: the app or the PC gone): the car as the app last saw it there (a DNF used
       // its reading and cleared it: careerDnf)
@@ -615,7 +629,7 @@ export async function catchUp(env, d, now) {
 
 // ------------------------------------------------------------------ the press
 
-/** The media day (once a season, as the off-season starts): 5 questions for every career driver, open until the next
+/** The media day (once a season, as the off-season starts): 3 questions for every career driver, open until the next
  *  season starts. -> how many. */
 export async function mediaDay(env, s, now) {
   const next = seasonByIndex(s.index + 1, epochOf(env));
@@ -645,11 +659,10 @@ export async function answerPress(env, d, b, now) {
   const answers = qs.map((_, i) => { const k = Math.round(+((b.answers || [])[i])); return Number.isInteger(k) && k >= -1 ? k : -1; });
   const res = await env.DB.prepare('UPDATE career_press SET answers = ?, done = ? WHERE id = ? AND done IS NULL').bind(JSON.stringify(answers), now, r.id).run();
   if (!res.meta.changes) return { error: 'this interview is over', status: 409 };
-  const a = readAnswers(qs, answers);
-  if (a.rival && a.rival !== d.steam_id) {
+  const calls = readAnswers(qs, answers).calls.filter((c) => c.sid !== d.steam_id);
+  if (calls.length) {
     const me = await env.DB.prepare('SELECT name FROM players WHERE steam_id = ?').bind(d.steam_id).first();
-    const quote = a.quotes.find((x) => x.t) || {};
-    await newsStmt(env, a.rival, 'press', `${(me && me.name) || 'A driver'} called you out (${r.title.replace(/^After /, 'after ')}): "${quote.t || ''}"`, now).run();
+    await env.DB.batch(calls.map((c) => newsStmt(env, c.sid, 'press', `${(me && me.name) || 'A driver'} called you out (${r.title.replace(/^After /, 'after ')}): "${c.t}"`, now)));
   }
   return { ok: true };
 }
@@ -822,8 +835,11 @@ export async function careerOverview(env, sid, now) {
     view: thisRally ? cs.events.find((e) => e.id === thisRally.eventId) : null,
     facts: mine.filter((r) => r.kind === 'round' && r.facts).sort((a, b) => a.no - b.no).map((r) => ({ event_id: r.event_id, facts: parse(r.facts) })) });
   // the press: open interviews, the last answered, my public quotes
-  const { results: press } = await env.DB.prepare(`SELECT * FROM career_press WHERE steam_id = ? AND (done IS NULL OR done > ?)
-    ORDER BY opened DESC LIMIT 6`).bind(sid, now - 21 * DAY).all();
+  const { results: press } = await env.DB.prepare(`SELECT * FROM career_press WHERE steam_id = ? AND (done IS NULL OR used IS NULL OR done > ?)
+    ORDER BY opened DESC LIMIT 8`).bind(sid, now - 21 * DAY).all();
+  // (what I said that counts at the rally open now, or the next one: all that was answered before I started it)
+  const going = thisRally && mine.find((r) => r.event_id === thisRally.eventId);
+  const promises = promisesOf(press.filter((r) => r.done && r.used == null && (!going || r.done <= going.started)));
   const { results: answered } = await env.DB.prepare(`SELECT p.*, pl.name FROM career_press p LEFT JOIN players pl ON pl.steam_id = p.steam_id
     WHERE p.steam_id = ? AND p.answers IS NOT NULL ORDER BY p.done DESC LIMIT 4`).bind(sid).all();
   // money
@@ -848,7 +864,8 @@ export async function careerOverview(env, sid, now) {
     auction: await auctionOut(env, d, now),
     sponsor,
     press: { open: press.filter((r) => !r.done && now < r.closes).map((r) => pressOut(r, now)),
-      quotes: quotesOf(answered).slice(0, 6) },
+      quotes: quotesOf(answered).slice(0, 6),
+      next: { target: promises.target, sure: promises.sure, beat: promises.beat.map((b) => ({ name: b.name, pct: b.pct })) } },
     calendarLinks: calendarLinks(siteOf(env), sid),
     money: { ledger: ledger.map((r) => ({ id: r.id, kind: r.kind, amount: r.amount, note: r.note, eventId: r.event_id, at: r.created })),
       season: sums },

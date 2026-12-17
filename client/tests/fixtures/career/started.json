@@ -1897,15 +1897,27 @@
       "answers": [
        {
         "t": "Me.",
-        "rival": false
+        "rival": false,
+        "effect": {
+         "on": "target",
+         "pct": 20
+        }
        },
        {
         "t": "Last season's top three.",
-        "rival": false
+        "rival": false,
+        "effect": {
+         "on": "sure",
+         "pct": 5
+        }
        },
        {
         "t": "No idea. It looks very close.",
-        "rival": false
+        "rival": false,
+        "effect": {
+         "on": "sure",
+         "pct": 5
+        }
        }
       ]
      },
@@ -1915,15 +1927,27 @@
       "answers": [
        {
         "t": "The title.",
-        "rival": false
+        "rival": false,
+        "effect": {
+         "on": "target",
+         "pct": 20
+        }
        },
        {
         "t": "Finish every rally.",
-        "rival": false
+        "rival": false,
+        "effect": {
+         "on": "sure",
+         "pct": 5
+        }
        },
        {
         "t": "Have fun and keep the car in one piece.",
-        "rival": false
+        "rival": false,
+        "effect": {
+         "on": "sure",
+         "pct": 5
+        }
        }
       ]
      },
@@ -1933,51 +1957,27 @@
       "answers": [
        {
         "t": "Nothing.",
-        "rival": false
+        "rival": false,
+        "effect": {
+         "on": "target",
+         "pct": 20
+        }
        },
        {
         "t": "The second pass of a loop. I kill the tyres.",
-        "rival": false
+        "rival": false,
+        "effect": {
+         "on": "sure",
+         "pct": 5
+        }
        },
        {
         "t": "Braking. I'm always too late.",
-        "rival": false
-       }
-      ]
-     },
-     {
-      "id": "med5",
-      "q": "Snow, gravel or tarmac?",
-      "answers": [
-       {
-        "t": "Anything. I'm quick everywhere.",
-        "rival": false
-       },
-       {
-        "t": "Gravel.",
-        "rival": false
-       },
-       {
-        "t": "Snow. Until I hit a snowbank.",
-        "rival": false
-       }
-      ]
-     },
-     {
-      "id": "med4",
-      "q": "Why should a sponsor pick you?",
-      "answers": [
-       {
-        "t": "Because I win.",
-        "rival": false
-       },
-       {
-        "t": "Because I finish.",
-        "rival": false
-       },
-       {
-        "t": "Good question. I'm cheap.",
-        "rival": false
+        "rival": false,
+        "effect": {
+         "on": "sure",
+         "pct": 5
+        }
        }
       ]
      }
@@ -1985,7 +1985,12 @@
     "answers": null
    }
   ],
-  "quotes": []
+  "quotes": [],
+  "next": {
+   "target": 0,
+   "sure": 0,
+   "beat": []
+  }
  },
  "money": {
   "ledger": [

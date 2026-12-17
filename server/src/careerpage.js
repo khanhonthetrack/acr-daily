@@ -303,7 +303,7 @@ export function careerPage(env, now = Date.now(), on = true) {
     <div class="box"><h4>${esc(t('If you run out of money'))}</h4><p>${esc(t('Your money can\'t go below zero. If you can\'t afford to repair a part under {0} %, the mechanics repair it to {0} % for free. If you have no car and can\'t buy one, your sponsor lends you one.', R.econ.patch))}</p></div></section>
 
   <section class="sec"><h2>${esc(t('The press'))}</h2>
-    <p class="lead">${esc(t('After each rally you can answer three questions. Your answers are public. If you call out a rival, they are told.'))}</p>
+    <p class="lead">${esc(t('After each rally you can answer three questions. Your answers are public. If you call out a rival, they are told. Answers change your sponsor money at your next rally: a bold one by 20 % up or down, depending on your target, and a careful one by 5 % up.'))}</p>
     <div class="quotes" id="quotes"><div class="note">${esc(t('Loading…'))}</div></div></section>
 
   <section class="sec"><h2>${esc(t('Legends'))}</h2><div class="legends" id="legends"><div class="note">${esc(t('World podiums of each season.'))}</div></div></section>

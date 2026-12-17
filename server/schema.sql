@@ -1652,6 +1652,7 @@ CREATE TABLE IF NOT EXISTS career_press (       -- interviews (src/careerpress.j
   opened    INTEGER NOT NULL,
   closes    INTEGER NOT NULL,
   done      INTEGER,
+  used      INTEGER,                            -- (0090) the rally (event id) its answers were paid or charged at
   UNIQUE (steam_id, ref)
 );
 CREATE INDEX IF NOT EXISTS career_press_open ON career_press (done, closes);

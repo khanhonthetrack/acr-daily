@@ -236,7 +236,7 @@ test('ROAD TO PRO\'s rules: groups dealt evenly, interviews, the calendar', () =
   assert.deepEqual(qs, roundQuestions('x', ['win', 'rivalBeat'], { rally: 'Wales', rival: 'Ben', rivalSid: BEN }));
   assert.ok(QUESTIONS[qs[0].id].when.includes('win') && QUESTIONS[qs[1].id].when.includes('rivalBeat'));
   const a = readAnswers(qs, [0, 0, -1]);
-  assert.equal(a.rival, BEN, 'the rival called out');
+  assert.deepEqual(a.calls.map((c) => c.sid), [BEN], 'the rival called out');
   assert.equal(a.quotes.length, 2);
   assert.deepEqual(contextsOf({ finished: false, rivalBeaten: null }, { rival: 'Ben' }), ['dnf'], 'a draw: no word of the rival');
   // the calendar: the season's five rallies, its side events (Weekend Warriors among them), the off-season

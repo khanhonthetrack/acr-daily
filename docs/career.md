@@ -430,8 +430,23 @@ Northwind) or National and up (Marlow, Granite).
 ### The press
 
 After each championship rally (as it settles: 3 questions picked for how it went) and at the media day (as the off-season
-and a career start: 5), multiple-choice interviews whose answers are public quotes (`GET /api/career/quotes`, the website's
-career page); a rival or a winner called out is told. For fun: nothing depends on it.
+and a career start: 3), multiple-choice interviews whose answers are public quotes (`GET /api/career/quotes`, the website's
+career page); a rival or a winner called out is told.
+
+What is said counts at the next rally the driver starts (the user, 17 Dec 2026: "Maybe we can make them affect sponsor money"
+... "20 % per bold answer and calling out your rival. Careful is 5%"; `careerdata.js` `PRESS`, `careerpress.js`, `settleRound`):
+
+| Answer | The sponsor's pay at that rally (the finish, the target, the rival; not the prize money) |
+| --- | --- |
+| Bold (the first of each question) | +20 % with the target met, -20 % with it missed |
+| A call-out | +20 % finishing ahead of the driver called out, -20 % behind; nothing if they don't drive |
+| Careful (the other two) | +5 % |
+| No comment | Nothing |
+
+Three questions, so 60 % at most either way (`PRESS.max`, for two interviews before one rally too). Answered after the start of
+a rally: for the one after it (`career_press.used`, migration 0090). A retirement is paid nothing, so nothing is taken. It
+adds to a better contract's card, each of the same pay. NEXT RALLY's money lists what is at stake; the ledger's line is
+Interview.
 
 ## Side events (the off weeks)
 

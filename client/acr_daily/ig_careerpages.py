@@ -558,10 +558,17 @@ def next_event(ig, d, cr):
     lines = [(_('Prize money (top 15)'), eur(tier.get('finalePurse') if rd.get('finale') else tier.get('purse'))), (_('Finishing'), eur(tier.get('finish'))),
              (_('Target'), eur(pay.get('target')) if pay else '-'), (_('Rival'), eur(pay.get('rival')) if pay else '-'),
              (_('Service Park'), _('%s a minute') % eur(tier.get('service'))), (_('Recovery truck, if you retire'), eur(tier.get('recovery')))]
+    # (what was said to the press: its share of the sponsor's pay at this rally)
+    said = (d.get('press') or {}).get('next') or {}
+    talk = [(_('Interview: reach your target'), said['target'], True)] if said.get('target') else []
+    talk += [(_('Interview: beat %s') % b.get('name', ''), b.get('pct') or 0, True) for b in said.get('beat') or []]
+    talk += [(_('Interview'), said['sure'], False)] if said.get('sure') else []
     why = ((cr.round_event() or {}).get('budget') or {}).get('why')
     right = [_panel(_head(_('this rally\'s money')),
                     *[row(txt(k, 16, 'semi', FG2, fill=1), txt(v, 16, 'bold', GOOD if i < 4 else WHITE), pad=[0, 0 if i == 0 else 6, 0, 0])
                       for i, (k, v) in enumerate(lines)],
+                    *[row(txt(k, 16, 'semi', FG2, fill=1), txt('+%d %%' % v, 16, 'bold', GOOD), txt('  /  -%d %%' % v, 16, 'bold', BAD) if both else None, pad=[0, 6, 0, 0])
+                      for k, v, both in talk],
                     txt(_('No entry fee.'), 14, 'medium', MUTED, pad=[0, 8, 0, 0]),
                     txt(why, 15, 'semi', BAD, wrap=True, pad=[0, 8, 0, 0]) if why else None, w=RIGHT_W), sp(h=14)]
     perks = (d.get('store') or {}).get('perks') or []
@@ -1076,8 +1083,8 @@ def calendar(ig, d, cr):
 
 # ---------------------------------------------------------------------- the press
 def press(ig, d, cr, m):
-    """The press: an interview's questions one at a time, sent at the end; for fun, and the answers are public quotes
-    (server src/careerpress.js)."""
+    """The press: an interview's questions one at a time, sent at the end; each answer says what it does to the sponsor's pay
+    at the next rally, and is a public quote (server src/careerpress.js)."""
     pr = cr.open_press()
     quotes = (d.get('press') or {}).get('quotes') or []
     likes = _panel(_head(_('your answers')),
@@ -1098,17 +1105,27 @@ def press(ig, d, cr, m):
     icon = art('icon-press.png')
     top = _panel(row(img(icon, 126, 120) if icon else None, sp(26) if icon else None,
                      col(kicker('%s  ·  %s' % (pr.get('title') or '', _('question %d of %d') % (k + 1, len(qs)))),
-                         txt(q.get('q') or '', 34, 'bold', WHITE, wrap=True, pad=[0, 8, 0, 0]), fill=1), va='c'), w=LEFT_W, p=[26, 24, 26, 24])
+                         txt(q.get('q') or '', 34, 'bold', WHITE, wrap=True, pad=[0, 8, 0, 0]),
+                         txt(_('Your answers change your sponsor money at your next rally.'), 15, 'semi', FG2, pad=[0, 8, 0, 0]), fill=1), va='c'), w=LEFT_W, p=[26, 24, 26, 24])
     answers = []
     letters = 'ABCD'
     for i, a in enumerate(q.get('answers') or []):
         on = store[k] == i
         chips = []
         if a.get('rival'):
-            chips.append(chip(_('CALLS OUT A RIVAL'), bg=BAD))
+            chips.append(size(row(chip(_('CALLS OUT A RIVAL'), bg=BAD)), pad=[0, 0, 0, 4]))
+        e = a.get('effect') or {}
+        pct = e.get('pct') or 0
+        if e.get('on') == 'sure':
+            pays = [txt('+%d %%' % pct, 15, 'bold', GOOD)]
+        elif e:
+            pays = [txt((_('+%d %% if you beat %s') % (pct, e.get('name') or '')) if e.get('on') == 'beat' else _('+%d %% if you reach your target') % pct, 15, 'bold', GOOD),
+                    txt(_('-%d %% if you don\'t') % pct, 15, 'bold', BAD, pad=[0, 2, 0, 0])]
+        else:
+            pays = []
         face = row(size(txt(letters[i], 36, 'bold', WHITE if on else MUTED), w=50),
                    txt('"%s"' % a.get('t', ''), 19, 'semi', WHITE, wrap=True, fill=1), sp(14),
-                   col(*[size(c_, pad=[0, 0 if j == 0 else 4, 0, 0]) for j, c_ in enumerate(chips)], al='r'), va='c')
+                   size(col(*chips, *pays), w=330), va='c')
         answers.append(size(btn(tab_id(TAB, 'answer', '%d:%d' % (k, i)), c=face, bg=PANEL2 if on else PANEL, hov=PANEL2, ol=WHITE if on else LINE2,
                                 olw=2 if on else 1, p=[18, 14, 18, 14], al='f'), w=LEFT_W, pad=[0, 10, 0, 0]))
     nocom = store[k] == -1
