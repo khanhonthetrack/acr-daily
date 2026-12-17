@@ -2,8 +2,14 @@
 The page is ig_party.py, MULTIPLAYER's fourth tab.
 
 A PARTY RALLY: the server says whose turn it is and on which stage; START takes the game there as DRIVE does for a time
-trial stage (the app's tt under PT_SLOT, judged and timed the same way: ttui.py), and the time goes back to the party. Each
-driver's car goes on from stage to stage: the whole car at their finish line (the mod's ingame-finishcar.json) is kept for
+trial stage (the app's tt under PT_SLOT, judged and timed the same way: ttui.py), and the time goes back to the party.
+
+The next driver on the SAME stage needs no loading: after the finish the host presses the game's own RESTART (pause menu),
+and the car is back on the start line in about 6 s instead of a minute (tried in the game, 17 Dec 2026). The app sees the
+restart and puts the next driver in: their name, their judge, their car (_swap). Calling the game's restart from the mod
+crashed it, so the button stays the host's.
+
+Each driver's car goes on from stage to stage: the whole car at their finish line (the mod's ingame-finishcar.json) is kept for
 them here and put on their next start line (DRIVE's setup['whole']), unless the party wants a fresh car or the stage has a
 service before it.
 
@@ -43,6 +49,11 @@ def release(app):
         p.let_go()
 
 
+def ingamedrive_file():
+    from .ingamedrive import START_CAR_FILE
+    return START_CAR_FILE
+
+
 class Party:
     SLOT = PT_SLOT
 
@@ -58,6 +69,8 @@ class Party:
         self._gen = 0                # an answer older than the last change is dropped
         self.unsent = []             # party rally times not at the server yet: (path, body)
         self._sending = False
+        self.line = {}               # a finished turn's penalties (ms) at the finish line: {challenge id: ms}
+        self.did = set()             # (seat, stage) driven in this rally, as this app saw it (the server's word may be a moment late)
         self.cars = self._load_cars()
 
     # ---- the party
@@ -131,7 +144,7 @@ class Party:
         self.act('end')
 
     def rally(self, body):
-        self.cars, self.said = {}, ''                  # (a new rally: everyone with a whole car)
+        self.cars, self.said, self.did = {}, '', set()  # (a new rally: everyone with a whole car)
         self._save_cars()
         self.act('rally', body)
 
@@ -160,7 +173,6 @@ class Party:
             self.msg = _('The last time is still on its way: one moment.')
             self._send()
             return
-        from .judge import Judge
         if not ch.get('route'):
             self.msg = _('The stage has no route: it can\'t be driven from here.')
             return
@@ -168,10 +180,103 @@ class Party:
         ch = dict(ch, who=t.get('name') or '?')
         r = (self.party or {}).get('rally') or {}
         seat, stage = t['seat'], next((s for s in r.get('stages') or [] if s.get('no') == t.get('no')), {})
-        a.tt[PT_SLOT] = {'ch': ch, 'judge': Judge(ch), 'board': self._board(r, t.get('no')), 'ghost_for': None, 'ghost_name': None,
-                         'ghosts': None, 'ghost_loading': set(), 'whole': self.car_for(seat, ch.get('carId'), r, stage)}
+        whole = self.car_for(seat, ch.get('carId'), r, stage)
+        a.tt[PT_SLOT] = self._stage(ch, r, whole)
+        a.tt[PT_SLOT]['read'] = whole is None          # (a new car: read on the start line, to give one back later)
         self.msg = ''
         a._tt_drive_go(PT_SLOT)
+
+    def _stage(self, ch, r, whole):
+        from .judge import Judge
+        return {'ch': ch, 'judge': Judge(ch), 'board': self._board(r, ch.get('no')), 'ghost_for': None, 'ghost_name': None, 'ghosts': None,
+                'ghost_loading': set(), 'whole': whole}
+
+    # ---- the next driver on the same stage, by the game's RESTART
+    def _after(self, ch):
+        """Who drives this stage after `ch`'s driver, from what the app knows now (the server may not have the time yet): their
+        row, or None (nobody left on it)."""
+        ids, r = seat_of(ch.get('id')), (self.party or {}).get('rally') or {}
+        if ids is None or r.get('no') != ids[1]:
+            return None                                # (the server is past this stage: everyone has driven it)
+        done = {t['seat'] for t in r.get('times') or [] if t.get('no') == ids[1]} | {ids[2]} | \
+               {seat for seat, no in self.did if no == ids[1]}
+        return next((q for q in r.get('queue') or [] if q.get('seat') not in done), None)
+
+    def handing_over(self):
+        """(app._render_saving) A finished turn with someone next: what to do is under the timer (next_line); the card that
+        says never to restart is for everyone else."""
+        t = (getattr(self.app, 'tt', None) or {}).get(PT_SLOT) or {}
+        return self._waits((t.get('ch') or {}).get('id')) is not None and self.next_line(t) is not None
+
+    def _waits(self, cid):
+        """The run of this turn still waiting for the game's saved time (app._await_official), or None."""
+        return next((x for x in getattr(self.app, 'awaiting', None) or [] if (x.get('result') or {}).get('challengeId') == cid), None)
+
+    def _settle(self, cid):
+        """RESTART throws the game's result away before it is saved: the time at the finish line counts now (the stage clock
+        and the penalties the mod read there), not a DNF half a minute later. The penalties as they stood at the line: the
+        game charges 15 s for standing still after it, which is what handing over means (seen in the game, 17 Dec 2026)."""
+        a, x = self.app, self._waits(cid)
+        if x is None:
+            return
+        if x.get('live') and self.line.get(cid) is not None:
+            x['live']['penaltyMs'] = self.line[cid]
+        o = a._live_result(x)
+        if o == 'dq':
+            a._official_in(x, None, _('disqualified by the game'))
+        elif o:
+            x['result']['officialSource'] = 'finish'
+            a._official_in(x, o)
+
+    def _swap(self, t):
+        """The stage started again after a run on it: the next driver's now."""
+        self._settle(t['ch'].get('id'))
+        a, ch, r = self.app, t['ch'], (self.party or {}).get('rally') or {}
+        nxt = self._after(ch)
+        if nxt is None or not r.get('car'):            # (nobody left, or each their own car: the game can't change it here)
+            t['over'] = _('Everyone has driven this stage: PARTY has the next one.') if nxt is None else \
+                _('%s has another car: START their turn in PARTY.') % (nxt.get('name') or '?')
+            return
+        stage = next((s for s in r.get('stages') or [] if s.get('no') == ch.get('no')), {})
+        new = dict(ch, id='pt:%d/%d/%d' % (seat_of(ch['id'])[0], ch['no'], nxt['seat']), who=nxt.get('name') or '?')
+        whole = self.car_for(nxt['seat'], ch.get('carId'), r, stage) or self._new_car(ch.get('carId'))
+        a.tt[PT_SLOT] = self._stage(new, r, None)
+        a.tt[PT_SLOT]['ingame_setup'] = t.get('ingame_setup')     # (still the stage DRIVE set up: the finish is checked against it)
+        ig = getattr(a, 'ingame_app', None)
+        if whole and ig is not None:
+            ig.put_car(whole)
+        a.sub_l.configure(text=_('PARTY: %s drives now.') % new['who'])
+
+    def _new_car(self, car_id):
+        k = self.cars.get('new') or {}
+        return k.get('whole') if k.get('carId') == car_id else None
+
+    def _read_new(self, t):
+        """The stage's first driver on the line in a new car: kept, for whoever needs one later (the game's RESTART gives the
+        first driver's car back, damage and all)."""
+        ig, car_id = getattr(self.app, 'ingame_app', None), t['ch'].get('carId')
+        t['read'] = False
+        if ig is None or self._new_car(car_id):
+            return
+        path = os.path.join(settings.DIR, ingamedrive_file())
+        try:
+            was = os.stat(path).st_mtime_ns
+        except OSError:
+            was = None
+        ig.read_car()
+
+        def take(tries=8):
+            try:
+                if os.stat(path).st_mtime_ns != was:
+                    with open(path, encoding='utf-8') as f:
+                        self.cars['new'] = {'carId': car_id, 'whole': json.load(f)}
+                    self._save_cars()
+                    return
+            except (OSError, ValueError):
+                pass
+            if tries:
+                self.app.root.after(500, lambda: take(tries - 1))
+        self.app.root.after(500, take)
 
     def _driving(self):
         a = self.app
@@ -193,6 +298,13 @@ class Party:
             return None
         return kept.get('whole')
 
+    def _at_line(self, cid, car_id):
+        """A moment after the finish: this driver's car and penalties as they were at the line."""
+        x, ids = self._waits(cid), seat_of(cid)
+        if x is not None and x.get('live'):
+            self.line = {cid: x['live'].get('penaltyMs') or 0}
+        self._keep_car(ids[2], ids[1], car_id)
+
     def _keep_car(self, seat, no, car_id):
         from . import ingamedrive
         whole = ingamedrive.read_finish_car()
@@ -205,13 +317,34 @@ class Party:
 
     def armed_line(self):
         from .ttui import _c
-        return _('%s, good luck!') % (((self.app.tt.get(PT_SLOT) or {}).get('ch') or {}).get('who') or '?'), _c().SOFT
+        t = self.app.tt.get(PT_SLOT) or {}
+        if t.get('over'):
+            return t['over'], _c().SLOW
+        return _('%s, good luck!') % ((t.get('ch') or {}).get('who') or '?'), _c().SOFT
+
+    def next_line(self, t):
+        """(ttui) Under a run that is over: how the next driver gets in. (Before the stop control: past it the game has its
+        results screen up, with no RESTART on it, only MAIN MENU, and the next turn starts from PARTY.)"""
+        nxt = self._after(t.get('ch') or {})
+        if nxt is None or not ((self.party or {}).get('rally') or {}).get('car'):
+            return None
+        return _('Next: %s. Pause and RESTART before the stop control.') % (nxt.get('name') or '?')
 
     def watch_run(self, t, j, evs):
+        if j is not None and not evs and j.state == 'armed':
+            if t.get('ended') and not t.get('over'):
+                self._swap(t)
+                return []
+            if t.get('read'):
+                at = t.setdefault('armed_at', time.monotonic())
+                if time.monotonic() - at >= 3:         # (the car has stood a moment)
+                    self._read_new(t)
+        if 'finished' in evs or 'dnf' in evs or 'invalid' in evs:
+            t['ended'] = True
         if 'finished' in evs:                          # (the mod writes the car as it crosses the line: a moment for it)
-            ids, car = seat_of((t.get('ch') or {}).get('id')), (t.get('ch') or {}).get('carId')
-            if ids:
-                self.app.root.after(2500, lambda: self._keep_car(ids[2], ids[1], car))
+            cid, car = (t.get('ch') or {}).get('id'), (t.get('ch') or {}).get('carId')
+            if seat_of(cid):
+                self.app.root.after(2500, lambda: self._at_line(cid, car))
         return []
 
     def on_result(self, result):
@@ -219,6 +352,7 @@ class Party:
         ids = seat_of(result.get('challengeId'))
         if ids is None or any(b.get('seat') == ids[2] and b.get('no') == ids[1] for _p, b in self.unsent):
             return
+        self.did.add((ids[2], ids[1]))
         done = result.get('status') == 'finished' and result.get('totalMs')
         name = next((s.get('name') for s in (self.party or {}).get('seats') or [] if s.get('seat') == ids[2]), None) or '?'
         from .judge import fmt_ms
@@ -233,7 +367,7 @@ class Party:
 
         def shown():
             t = (getattr(self.app, 'tt', None) or {}).get(PT_SLOT)
-            if t is not None:
+            if t is not None and (t.get('ch') or {}).get('id') == result.get('challengeId'):   # (not the next driver's)
                 t['said'] = self.said
             self.app.sub_l.configure(text='PARTY: %s' % self.said)
         self.app.root.after(0, shown)

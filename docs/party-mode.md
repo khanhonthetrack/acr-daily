@@ -7,13 +7,12 @@ main at 3db2f4bd.
 |---|---|
 | 1. Email sign-in | Built and tested on a local server. Off until Cloudflare sending is set up ([SETUP.md](../SETUP.md)). |
 | 2. Phone co-driver | Built and tested on a local server. Translated. |
-| 3. Party rallies | Built: server, party page, the PARTY page in the game. **Never run in the game.** |
-| 4. Hotseat for official events | Built: the same. **Never run in the game.** |
+| 3. Party rallies | Built and run in the game (17 Dec 2026) with an autopilot: the PARTY page, START, finishes, DNFs and driver swaps. |
+| 4. Hotseat for official events | Built, run through the app's code and a local server. Not yet driven in the game. |
 
 Still to do:
 
-- **The two game tests** below. Until then each turn sets its stage up with DRIVE, a full load, as a daily does.
-- **PARTY and READY in the game**: the page has only been checked by the page checker, never seen on screen.
+- **An official event from someone's seat** driven in the game.
 - **Translations** of parts 1, 3 and 4 (about 150 texts; they show in English until then).
 - **Picking the stages** of a party rally by hand. The server takes a list; the page offers a random rally only.
 - **Ghosts and WATCH** still show the host's name while someone else drives from a seat.
@@ -170,13 +169,24 @@ The host chooses DAMAGE CARRIES OVER with a repair every 2, 3 or 4 stages, or FR
 now and who is next. It stays up afterwards. Signed-in players find the party on their driver page. Party rallies give no
 rating and no credits.
 
-### To find out in the game first
+### Changing drivers
 
-1. **How long a swap takes.** Going through the menu and setting the same stage up again loads it again. Licence tests use
-   the game's RESTART for another go without that. If it works here, only each stage's first driver waits for a load.
-2. **Whether the next driver's car can be put on after a RESTART**, or only after a full load.
+Each stage's first driver starts from PARTY with START, a full load. Everyone after them gets in with the game's own
+**RESTART**: after the finish the line under the timer says "Next: Gran. Pause and RESTART before the stop control.", and
+the car is back on the start line about 6 seconds later. Past the stop control the game shows its results, which have no
+RESTART: then it's MAIN MENU, and START in PARTY. The app sees the restart and puts the next driver in: their name, a run of their own, and
+their car. Once everyone has driven, the line says so and PARTY has the next stage. With a car each, the game can't change
+the car on a restart, so every turn then starts from PARTY.
 
-Both need a short test in the game before building the turns, because they decide how a swap is made.
+What the tests in the game showed, and what came of it (`party.py` `_swap`, `drive.lua` `read_car` / `put_car`):
+
+| Seen | So |
+|---|---|
+| RESTART gives back the car the stage first started with. | Each driver's own car is put on from the app. A new one is read on the first start line and kept for whoever has none. |
+| After a finish, the mod gave the finished car to the game's next start, so the third driver got the first one's wreck. | The mod lets the finished car go when the game restarts. |
+| RESTART throws the game's result away before it is saved: a finished run became a DNF. | The time at the finish line counts as soon as the stage restarts, with the penalties as they stood at the line. The game adds 15 s for standing still after it. |
+| Calling the game's restart from the mod crashed the game. | The host presses RESTART. |
+| RESTART during a run | It is that driver's DNF, and the next one is in. |
 
 ## 4. Hotseat for official events
 

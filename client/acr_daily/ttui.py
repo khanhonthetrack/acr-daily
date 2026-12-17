@@ -1040,6 +1040,9 @@ class TimeTrialUI:
         if j.state == 'finished':
             if not t.get('counts', True):
                 return j.message, '', ('finished', stage, j.total_ms, j.resets, _('Not counted: enter TT%d first (DRIVE)') % slot, c.BAD)
+            after = self.party.next_line(t) if slot == PT_SLOT else None     # (a party rally: the next driver by RESTART)
+            if after:
+                return j.message, '', ('finished', stage, j.total_ms, j.resets, after, c.ACC_TEXT)
             if self._tt_waiting(slot, (j.result or {}).get('startedAt')):
                 return j.message, '', ('finished', stage, j.total_ms, j.resets, self._next_line(), c.SOFT)
             lic = getattr(self, 'licences', None) if slot == LC_SLOT else None

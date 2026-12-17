@@ -23,6 +23,18 @@ local function car(parts, bones, glass)
 end
 local function check(c, msg) if not c then error(msg, 2) end end
 
+-- RESTART after a finish: the finished car is let go (the game's store of the new start is not given it); any other flow:
+-- kept for NEXT STAGE
+local say = print
+print = function() end                                  -- (its log lines)
+_G.ACRDAILY_FINISH = {world = "w"}
+_G.ACRDAILY_FLOW_ON("FSM.Flow.RequestNextRace")
+check(_G.ACRDAILY_FINISH ~= nil, "kept for the next stage")
+_G.ACRDAILY_FLOW_ON("FSM.Flow.Restart")
+check(_G.ACRDAILY_FINISH == nil, "let go at a restart")
+check(D.put_car(1, {tyres = {}}, print, 0) == false and D.put_car(1, {car = {}}, print, 0) == true, "only a whole car is put on")
+print = say
+
 -- the car at the line: engine 0.5, one bent bone, a cracked windscreen
 local at_line = S.read(car({part("Engine", 0.5), part("Radiator", 0.7)}, {bone("Bumper_F", 0.2)}, 0.6), S.CAR)
 -- the game's store at NEXT STAGE, after a crash past the line: worse engine, front lights broken, more bones bent

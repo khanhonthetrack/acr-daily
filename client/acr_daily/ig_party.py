@@ -96,8 +96,8 @@ def _setup(ig):
     n, dmg, car = m.get('n') or 5, m.get('damage') or 'carry3', m.get('car')
     rally = box(col(kicker(_('Party rally'), fg=COLOUR), txt(_('Everyone drives SS1, then everyone SS2. Whoever is last drives first.'), 18, 'medium', SOFT,
                                                            wrap=True, pad=[0, 6, 0, 14]),
-                    row(txt(_('Stages'), 17, 'semi', FG2, va='c'), sp(14), *[_choice('n', x, str(x), x == n) for x in STAGES], va='c'),
-                    row(txt(_('Car'), 17, 'semi', FG2, va='c'), sp(14), _choice('onecar', None, _car_name(ig, car) or _('ONE CAR FOR ALL'), bool(car)),
+                    row(txt(_('Stages'), 17, 'semi', FG2, va='c', pad=[0, 0, 0, 8]), sp(14), *[_choice('n', x, str(x), x == n) for x in STAGES], va='c'),
+                    row(txt(_('Car'), 17, 'semi', FG2, va='c', pad=[0, 0, 0, 8]), sp(14), _choice('onecar', None, _car_name(ig, car) or _('ONE CAR FOR ALL'), bool(car)),
                         _choice('owncar', None, _('EACH THEIR OWN'), not car), va='c'),
                     row(*[_choice('damage', k, w, k == dmg) for k, w in DAMAGE]),
                     primary(tab_id(TAB, 'rally'), _('START THE RALLY  ›'), al='l', pad=[0, 10, 0, 0])), bg=PANEL, p=[24, 18, 24, 22])

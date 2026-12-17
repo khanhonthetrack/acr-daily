@@ -647,6 +647,14 @@ class InGameApp:
         from . import ingamedrive
         ingamedrive.note_setup(setup, watching)
 
+    def read_car(self):
+        """The whole car on the start line, read by the mod into ingame-car.json (party.py: a new car, for later)."""
+        self.cmd = {'n': self.cmd['n'] + 1, 'do': 'readcar'}
+
+    def put_car(self, whole):
+        """This whole car put on the one standing on the start line (party.py: the next driver's, after a RESTART)."""
+        self.cmd = {'n': self.cmd['n'] + 1, 'do': 'putcar', 'whole': whole}
+
     def switch_tab(self, d):
         """The tab before (d -1) / after (+1) the one on screen: the game's tab keys and buttons (ingamenav.py)."""
         if self.dialog:                      # (a question up: answered first, not dropped by a tab key: a review)

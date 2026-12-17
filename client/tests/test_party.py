@@ -51,7 +51,7 @@ class Case(unittest.TestCase):
             self.addCleanup(p.stop)
         a = self.a = app_stub()
         a.api.base, a.api.seat = 'https://acrdaily.com', None
-        a.dailies, a._tt_running = {}, lambda: False
+        a.dailies, a._tt_running, a.awaiting = {}, (lambda: False), []
         a.casual = types.SimpleNamespace(options={'cars': [{'id': 'CarId', 'name': 'Car', 'cls': 'Rally2'}, {'id': 'Other', 'name': 'Other', 'cls': 'Rally4'}]}, refresh=lambda force=False: None)
         a.party = self.p = party.Party(a)
         self.p._at = float('inf')                  # (no polling by itself)
@@ -128,6 +128,109 @@ class Rally(Case):
         ig_party.click(self.ig, 'skip', None)
         self.assertEqual(self.a.api.party_act.call_count, n, 'asked first: it is a DNF')
         self.ig.ask.assert_called_once()
+
+
+class Swap(Case):
+    """The next driver on the same stage by the game's RESTART (tried in the game, 17 Dec 2026)."""
+
+    NEW, WRECK = {'v': 1, 'car': {'new': 1}}, {'v': 1, 'car': {'dents': 9}}
+
+    def on_stage(self, **kw):
+        d = rally(no=2, times=[], queue=[SEATS[1], SEATS[0], SEATS[2]], **kw)
+        self.p.party = d
+        self.p.start()
+        self.a.api.party_act.return_value = {'party': d}     # (the server slower than the restart: it knows nothing yet)
+        return self.a.tt[party.PT_SLOT]
+
+    def again(self, t, *evs):
+        """The run over (evs), then the car back on the start line."""
+        with mock.patch('acr_daily.ingamedrive.read_finish_car', return_value=self.WRECK):
+            self.p.watch_run(t, types.SimpleNamespace(state=evs[0]), list(evs))
+        self.p.on_result({'challengeId': t['ch']['id'], 'status': 'finished' if evs[0] == 'finished' else 'dnf', 'totalMs': 250000})
+        self.p.watch_run(t, types.SimpleNamespace(state='armed'), [])
+        return self.a.tt[party.PT_SLOT]
+
+    def test_everyone_in_turn_each_in_their_own_car(self):
+        self.p.cars = {'20': {'no': 1, 'carId': 'CarId', 'whole': self.WRECK}, 'new': {'carId': 'CarId', 'whole': self.NEW}}
+        t = self.on_stage()
+        j = t['judge']
+        self.assertEqual(self.p.next_line(t), 'Next: Me. Pause and RESTART before the stop control.')
+        t['ingame_setup'] = {'stages': [1]}
+        t2 = self.again(t, 'finished')
+        self.assertEqual(t2['ingame_setup'], {'stages': [1]}, 'or the finish is not known to be the stage DRIVE set up')
+        self.assertEqual((t2['ch']['who'], t2['ch']['id']), ('Me', 'pt:7/2/20'))
+        self.assertIsNot(t2['judge'], j, 'a run of their own')
+        self.a.ingame_app.put_car.assert_called_once_with(self.WRECK)
+        self.assertEqual(self.a.api.party_act.call_args[0][2], {'seat': 21, 'no': 2, 'status': 'finished', 'totalMs': 250000, 'penaltyMs': 0})
+        t3 = self.again(t2, 'dnf')
+        self.assertEqual(t3['ch']['who'], 'Gran')
+        self.a.ingame_app.put_car.assert_called_with(self.NEW)      # (none kept for Gran: not the first driver's, a new one)
+        self.assertNotIn('said', t3, 'the last one\'s time is not Gran\'s')
+        self.assertIsNone(self.p.next_line(t3))
+        t4 = self.again(t3, 'finished')
+        self.assertIs(t4, t3)
+        self.assertIn('Everyone has driven', self.p.armed_line()[0])
+        n = self.a.api.party_act.call_count
+        self.p.watch_run(t4, types.SimpleNamespace(state='armed'), [])
+        self.assertEqual((self.a.tt[party.PT_SLOT], self.a.api.party_act.call_count), (t4, n))
+
+    def test_restart_before_the_game_saved_the_time_the_one_at_the_line_counts(self):
+        """17 Dec 2026, in the game: 5:28.799 +36 went down as a DNF, the stage started again before its result was saved."""
+        t = self.on_stage()
+        a, cid = self.a, t['ch']['id']
+        x = {'kind': 'tt', 'slot': party.PT_SLOT, 'id': 'w', 'ingameChanged': [], 'result': {'challengeId': cid, 'status': 'finished', 'clockMs': 328799},
+             'live': {'penaltyMs': 36000, 'dq': False}}
+        a.awaiting = [x]
+        self.assertTrue(self.p.handing_over(), 'no card against restarting')
+        a.awaiting = [dict(x, result={'challengeId': 'tt:1/1'})]
+        self.assertFalse(self.p.handing_over())
+        a.awaiting = [x]
+        a._live_result = lambda i: app_mod.App._live_result(a, i)
+
+        def official_in(i, o, why=''):
+            a.awaiting.remove(i)
+            r = dict(i['result'], totalMs=int(1000 * (o['time'] + o['penalty'])), official={'penaltyMs': int(1000 * o['penalty'])}) if o else \
+                dict(i['result'], status='dnf', totalMs=None)
+            self.p.on_result(r)
+        a._official_in = official_in
+        with mock.patch('acr_daily.ingamedrive.read_finish_car', return_value=self.WRECK):
+            self.p.watch_run(t, types.SimpleNamespace(state='finished'), ['finished'])
+        x['live']['penaltyMs'] = 51000                       # (15 s more for standing still past the line)
+        self.p.watch_run(t, types.SimpleNamespace(state='armed'), [])
+        self.assertEqual(a.api.party_act.call_args[0][2], {'seat': 21, 'no': 2, 'status': 'finished', 'totalMs': 364799, 'penaltyMs': 36000})
+        self.assertEqual((a.tt[party.PT_SLOT]['ch']['who'], a.awaiting), ('Me', []))
+        # disqualified at the line: a DNF, and the next driver all the same
+        t = a.tt[party.PT_SLOT]
+        a.awaiting = [dict(x, result={'challengeId': t['ch']['id'], 'status': 'finished', 'clockMs': 1}, live={'penaltyMs': 0, 'dq': True})]
+        with mock.patch('acr_daily.ingamedrive.read_finish_car', return_value=self.WRECK):
+            self.p.watch_run(t, types.SimpleNamespace(state='finished'), ['finished'])
+        self.p.watch_run(t, types.SimpleNamespace(state='armed'), [])
+        self.assertEqual(a.api.party_act.call_args[0][2], {'seat': 20, 'no': 2, 'status': 'dnf'})
+
+    def test_an_own_car_each_can_t_be_swapped_here(self):
+        t = self.on_stage(car=None)
+        self.assertIsNone(self.p.next_line(t))
+        self.assertIs(self.again(t, 'finished'), t)
+        self.assertIn('START their turn in PARTY', self.p.armed_line()[0])
+        self.a.ingame_app.put_car.assert_not_called()
+
+    def test_the_first_new_car_is_read_once_on_the_start_line(self):
+        t = self.on_stage()
+        self.assertTrue(t['read'])
+        armed = types.SimpleNamespace(state='armed')
+        self.p.watch_run(t, armed, [])
+        self.a.ingame_app.read_car.assert_not_called()     # (it has only just come)
+
+        def mod():
+            with open(os.path.join(self.dir, party.ingamedrive_file()), 'w', encoding='utf-8') as f:
+                json.dump(self.NEW, f)
+        self.a.ingame_app.read_car.side_effect = mod
+        t['armed_at'] -= 4
+        self.p.watch_run(t, armed, [])
+        self.p.watch_run(t, armed, [])
+        self.a.ingame_app.read_car.assert_called_once_with()
+        self.assertEqual(party.Party(self.a)._new_car('CarId'), self.NEW)
+        self.assertIsNone(self.p._new_car('Other'))
 
 
 class Official(Case):

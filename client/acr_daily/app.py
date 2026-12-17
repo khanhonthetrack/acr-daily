@@ -2832,6 +2832,9 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             else:
                 self.overlay.set_alert('')
             self.overlay.set_progress(None)
+        elif s == 'wait' and getattr(self, 'party', None) is not None and self.party.handing_over():
+            self.overlay.set_alert('')             # (a party rally: RESTART is how the next driver gets in, party.py)
+            self.overlay.set_progress(None)
         elif s == 'wait':
             self.overlay.set_alert(OFFICIAL_HEAD, OFFICIAL_ALERT, 'warn')
             self.overlay.set_progress('wait', colour=SLOW)
@@ -3654,7 +3657,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         else:
             r.update(status='dnf', reason=why, totalMs=None)
         tt = a.get('kind') == 'tt'
-        label = ('TT%d' if tt else 'SS%d') % a['slot']
+        label = 'PARTY' if tt and a['slot'] == PT_SLOT else ('TT%d' if tt else 'SS%d') % a['slot']
         if o:                                 # (where the driver is looking: notify.py)
             self._saved_at = time.monotonic()     # (the timer window: saved, in green, for a moment)
             self._notify(True, _('Official time saved'), (_('%s: %s (%s + %d s penalty)') % (

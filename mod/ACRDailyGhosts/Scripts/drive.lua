@@ -326,6 +326,12 @@ local function pending_damage()
 end
 
 _G.ACRDAILY_FLOW_ON = function(name)
+    -- (RESTART after a finish: the car at the line is the finished run's. Left, the game's store of the new start was given
+    -- it, and the restart after that one came with a wreck: seen in the game 17 Dec 2026, a party's next driver)
+    if name == "FSM.Flow.Restart" and rawget(_G, "ACRDAILY_FINISH") then
+        _G.ACRDAILY_FINISH = nil
+        log("restart: the car at the last finish line let go")
+    end
     if name ~= "FSM.Flow.StartRaceEvent" or job then return end   -- (DRIVE puts its own on: steps[6] and 7)
     local ok, e = pcall(pending_tyres)
     if not ok then log("tyres: %s", tostring(e)) end
@@ -1016,7 +1022,7 @@ local function on_finish(self)
     _G.ACRDAILY_FINISH = {world = world_name_now(), at = os.clock(), pending = true}
 end
 
-local function capture(f)
+local function capture(f, file)                           -- (file: another than FINISH_FILE: D.read_car)
     -- the game's own snapshot calls, made at the finish line (the frame after it): ServerSnapshotStored is called from
     -- inside each, and on_stored keeps what it gets
     f.pending = false
@@ -1040,12 +1046,13 @@ local function capture(f)
         nt, f.setup and (tostring(f.setup.id) .. " " .. f.setup.n) or "NOT kept", tostring(f.held))
     if f.car then                                        -- (on disk for the app: FINISH_FILE above)
         local ok, e = pcall(function()
-            local h = assert(io.open(FINISH_FILE .. ".tmp", "w"))
+            file = file or FINISH_FILE
+            local h = assert(io.open(file .. ".tmp", "w"))
             h:write(to_json({v = 1, at = f.stamp, world = f.world, car = f.car, tyres = f.tyres, lights = f.lights,
                              setup = f.setup}))
             h:close()
-            os.remove(FINISH_FILE)
-            assert(os.rename(FINISH_FILE .. ".tmp", FINISH_FILE))
+            os.remove(file)
+            assert(os.rename(file .. ".tmp", file))
         end)
         if not ok then log("finish: the car not written to disk: %s", tostring(e)) end
     end
@@ -1294,6 +1301,25 @@ do
     local dir = (debug.getinfo(1, "S").source or ""):match("^@(.*[\\/])")
     local ok, m = pcall(function() return dir and dofile(dir .. "stopsave.lua") end)
     if ok and type(m) == "table" then STOP = m else log("no stopsave.lua: %s", tostring(m)) end
+end
+
+-- PARTY (the app's party.py): the same stage started again with the game's RESTART for the next driver. The game gives
+-- the car as the stage first started with it, which is the first driver's: each one's own is put on from here.
+local CAR_FILE = (os.getenv("APPDATA") or ".") .. "\\ACR Daily\\ingame-car.json"
+--- the car on this start line as it is now, whole, to CAR_FILE (a new car, to give one back to a later driver)
+function D.read_car()
+    local was = rawget(_G, "ACRDAILY_FINISH")
+    local f = {world = world_name_now(), at = os.clock()}
+    _G.ACRDAILY_FINISH = f                                -- (the store hooks fill the one that is capturing)
+    local ok, e = pcall(capture, f, CAR_FILE)
+    _G.ACRDAILY_FINISH = was
+    if not ok then error(tostring(e)) end
+end
+--- a whole car (as read_car or a finish line kept it) put on the one standing on this start line
+function D.put_car(n, whole, tell, t)
+    if type(whole) ~= "table" or type(whole.car) ~= "table" then return false end
+    car_damage = {whole = whole, n = n, tell = tell, at = t, line_only = true}
+    return true
 end
 
 --- every frame (appui.lua, before anything else: the app may be gone)
