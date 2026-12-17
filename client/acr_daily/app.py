@@ -215,19 +215,29 @@ OFFICIAL_WAIT_S = 30 * 60     # how long at most (the game still running)
 # the game save, so penalties after the finish line still count"). Its time at the finish line (the stage clock stopped
 # there + the game's penalties as the mod reads them till then) goes only where the game saved none: the stage left
 # for FINISH_LEFT_S (its save comes before that: the results screen's), or FINISH_FALLBACK_S after the line with the
-# game still on it (frozen on the loading after the finish, Turini: issue #101).
+# game still on it (frozen on the loading after the finish, Turini: issue #101). A save written and not read yet is
+# waited for first, FINISH_SETTLE_S at most: the results screen left within SETTLE_S of it sent +31 where the game had
+# given +48 (17 Dec 2026: the game takes the car at the stop control, and the mod reads no penalties from then on).
 FINISH_SAVE_S = 10.0          # the game's save after the line, as usual (the "sending" bar fills over it: an older mod)
 RESULTS_SAVE_S = 4.0          # from the results screen (the mod tells it, stopsave.lua v2): the bar fills over this
 FINISH_LEFT_S = 2.0
+FINISH_SETTLE_S = 16.0        # (over SETTLE_S and a look; under BACK_IN_MENUS_S, when a run without a time is given up)
 FINISH_FALLBACK_S = 90.0
 
 
-def finish_due(a, left):
+def finish_due(a, left, watch=None):
     """Is it time to send a waiting run's time at its finish line (a: its item, its 'live' read at the line), the game
-    having saved none? left: the game has gone on from the stage now (_left_stage)."""
+    having saved none? left: the game has gone on from the stage now (_left_stage). watch: the save's SaveWatch: what the
+    game has written there and the app has not read yet is waited for (the run's result, likely)."""
     now = time.time()
     if left:
-        return now - a.setdefault('leftAt', now) >= FINISH_LEFT_S
+        gone = now - a.setdefault('leftAt', now)
+        if watch is not None and watch.pending() and gone < FINISH_SETTLE_S:
+            if not a.get('settleNoted'):
+                a['settleNoted'] = True
+                waiting.note('%s: the stage left, the game\'s save just written: waiting to read it' % a.get('id'))
+            return False
+        return gone >= FINISH_LEFT_S
     a.pop('leftAt', None)
     at = (a.get('live') or {}).get('at')
     return bool(at) and now - at >= FINISH_FALLBACK_S
@@ -3370,7 +3380,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             # (since 29 Nov 2026: only where the game saved none, the save read first above, its penalties after the
             # line in it: finish_due; a game left on its results screen 21 minutes, then closed, lost a championship's
             # SS2, report #559: the fallback covers it)
-            if a.get('live') is not None and not a.get('other') and finish_due(a, self._left_stage(a)):
+            if a.get('live') is not None and not a.get('other') and finish_due(a, self._left_stage(a), watch):
                 live = self._live_result(a)
                 if live == 'dq':
                     why = said('disqualified by the game')

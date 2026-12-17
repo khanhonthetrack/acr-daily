@@ -1994,7 +1994,8 @@ class LeaguesUI:
         # (only where the game saved none: its save, read first, has the penalties after the line in it; the user,
         # 29 Nov 2026. The stage left a moment, or the game still on it FINISH_FALLBACK_S: frozen, issue #101; a game
         # left on its results screen 21 minutes lost a championship's SS2, report #559)
-        if not finish_due(w, self._left_stage(w, w.get('track'))):
+        # (its own watch, or the one for the runs that waited when the app closed: _league_restored)
+        if not finish_due(w, self._left_stage(w, w.get('track')), w.get('watch') or getattr(self, '_restored_watch', None)):
             return None
         live = self._live_result(w)
         if live == 'dq':

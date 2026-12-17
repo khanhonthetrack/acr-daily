@@ -1355,6 +1355,43 @@ class OfficialResult(unittest.TestCase):
         r = self.a.on_result.call_args.args[0]
         self.assertEqual((r['totalMs'], r['official']['penaltyMs'], r['officialSource']), (208284, 5000, 'finish'))
 
+    def left_as_the_save_settles(self):
+        """The stage left (the menus) with 31 s read at the line, the game's save with 48 s written a moment ago."""
+        with mock.patch.object(App, '_live_penalty', return_value=(31000, False)):
+            self.finish()
+        self.a.awaiting[0]['ingameChanged'] = []
+        pulse = mock.Mock()
+        pulse.alive.return_value, pulse.mode.return_value, pulse.in_menus.return_value = True, 'none', False
+        self.a._pulse = lambda: pulse
+        self.check()                                             # (the save from before the stage: read)
+        t = self.t
+        self.write([self.old, t.entry('WelesS4HafrenSouthFullForward',
+                                      [t.run('HyundaiI20NRally2', [87.618, 160.034, 203.284], 48)], self.T0)])
+        self.a.awaiting[0]['leftAt'] = time.time() - 3           # (over FINISH_LEFT_S)
+        with mock.patch('acr_daily.saveslot.SETTLE_S', 10):
+            self.check()
+
+    def test_left_before_the_save_is_read_waits_for_its_penalties(self):
+        """17 Dec 2026, in the game: the results screen left 12 s after it came up; sent with the 31 s of the finish line
+        while the save, with the game's 48 s, was still settling."""
+        self.left_as_the_save_settles()
+        self.a.on_result.assert_not_called()
+        self.check()                                             # (settled: read)
+        r = self.a.on_result.call_args.args[0]
+        self.assertEqual((r['totalMs'], r['official']['penaltyMs'], r.get('officialSource')), (251284, 48000, None))
+        self.assertEqual(self.a.awaiting, [])
+
+    def test_a_save_that_never_settles_is_not_waited_for_longer(self):
+        from acr_daily import app as app_mod
+        self.assertLess(app_mod.FINISH_SETTLE_S, app_mod.BACK_IN_MENUS_S)
+        self.left_as_the_save_settles()
+        self.a.on_result.assert_not_called()
+        self.a.awaiting[0]['leftAt'] = time.time() - app_mod.FINISH_SETTLE_S - 1
+        with mock.patch('acr_daily.saveslot.SETTLE_S', 60):
+            self.check()
+        r = self.a.on_result.call_args.args[0]
+        self.assertEqual((r['totalMs'], r['official']['penaltyMs'], r['officialSource']), (234284, 31000, 'finish'))
+
     def test_the_games_save_still_wins(self):
         with mock.patch.object(App, '_live_penalty', return_value=(10000, False)):
             self.finish()

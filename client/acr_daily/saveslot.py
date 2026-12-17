@@ -530,6 +530,10 @@ class SaveWatch:
         self.done = None        # ... when the save was last read
         self.last = ''          # what the last look did (for official.log): unchanged, settling, read, or the error
 
+    def pending(self):
+        """Has the game written something the app has not read yet (settling, or a read that failed)?"""
+        return self.seen is not None and self.seen != self.done
+
     def look(self):
         """-> the save's bytes when it holds something not read yet and has settled, else None (also when it can't be
         read: the next look tries again)."""
