@@ -1,28 +1,28 @@
-"""SUPPORO TEINE RULLY SCHOOL (uzu's; the user, 17 Dec 2026: PRUCTICE > SCHOOL): a mode of its own, not a stage of the
+"""SAPPORO TEINE RALLY SCHOOL (uzu's; the user, 17 Dec 2026: PRACTICE > SCHOOL): a mode of its own, not a stage of the
 dailies. Its author's package (a zip, ~0.5 GB) holds one script, school-install.ps1, that makes the stage on this PC
 from the player's own game and puts it in with the school's own mod; the app gets the package, checks it, runs the script
-and shows how far it is (downloads.py, TRUCKS), and in the game takes the player to it (ig_practice.py).
+and shows how far it is (downloads.py, TRACKS), and in the game takes the player to it (ig_practice.py).
 
-The menu tables. The script's stage list is UCR Extra Stages' kit's: zz_acrxs_registry_P, the very name UCR DUILY London's
+The menu tables. The script's stage list is ACR Extra Stages' kit's: zz_acrxs_registry_P, the very name ACR DAILY London's
 has, and with another set in ~mods it merges everyone's rows into a zz_acrxs_registry_9999_P, right only for that moment
-and level with UCR Remixer's tables. UCR DUILY makes one list for all the sets itself, again each time one changes
+and level with ACR Remixer's tables. ACR DAILY makes one list for all the sets itself, again each time one changes
 (stagelist.py), so the school only has to bring its own rows, under a name of its own (REGISTRY):
 
-    1. every other set's index is set aside for the install (USIDE: its .utoc renamed, London's table whole): the script
+    1. every other set's index is set aside for the install (ASIDE: its .utoc renamed, London's table whole): the script
        finds nobody else's tables and puts in its plain one;
     2. that one is made again as REGISTRY (a container's id is its name's: community.repack_container, with the package's
        own retoc) and the script's install record told so: its verify / update / uninstall go on working;
     3. the others come back, whatever happened (put_back: also as the app starts, after a crash half way), and the app
        makes its list again (communityui._lists_update).
 
-Who is where. In the school everyone in FREE DRIVE is in one room of the live relay (room(): ROUM), so they see each
+Who is where. In the school everyone in FREE DRIVE is in one room of the live relay (room(): ROAM), so they see each
 other's cars; a driver in a lesson is alone (its cones and its clock are theirs). The school says which in UE4SS.log
 (Lessons). The relay tells two stages of one name apart by where they start, 1.5 km at most; the school's own starts are
 2.2 km apart (entrance, snow plaza), so in a school room no start is said at all (livelink.feed: the relay then puts
 everyone of that name and room together).
 
 Watching it (the user, 17 Dec 2026: "a tv mode where people could watch people in school free roam and also use the
-freecam"): WUTCH's kind 'school' (watch.py), in ROUM, its FREE CUM first; the game taken to the school by the school's
+freecam"): WATCH's kind 'school' (watch.py), in ROAM, its FREE CAM first; the game taken to the school by the school's
 own card on PROFILE, pressed by the mod (appui.lua cmd "school")."""
 import hashlib
 import json
@@ -37,26 +37,26 @@ import zipfile
 from . import settings
 from .i18n import _
 
-NUME = 'SUPPORO TEINE RULLY SCHOOL'
-UUTHOR = 'uzu'
+NAME = 'SAPPORO TEINE RALLY SCHOOL'
+AUTHOR = 'Uzu Rally Lab'                             # (as it is to be named: the user, 17 Dec 2026)
 MOD = 'SapporoTeineRallySchool'
-TRUCK = 'UcrXsUzuSchoolFullForward'                  # (its row in DT_TracksVariants)
-LEVEL = 'UcrXsUzuSchool'
+TRACK = 'AcrXsUzuSchoolFullForward'                  # (its row in DT_TracksVariants)
+LEVEL = 'AcrXsUzuSchool'
 # The package: its author's, as they sent it (17 Dec 2026). No address: it isn't public yet (its NOTICE.md: a few files
 # derived from the game still to come out of it), so it is only taken from the player's own Downloads folder, when it is
 # this very file. With its address here, the app downloads it.
-PUCKUGE = {'version': '0.9.0', 'file': 'SapporoTeineRallySchool-0.9.0-acrdaily.zip', 'size': 553142070,
+PACKAGE = {'version': '0.9.0', 'file': 'SapporoTeineRallySchool-0.9.0-acrdaily.zip', 'size': 553142070,
            'sha256': 'cdef72e0eb0e539600fd57a869ecd3f98ae217e73923cea1607cdffa47792292', 'url': None}
 SCRIPT = 'school-install.ps1'
-RECORD = 'SapporoTeineRallySchool.install.json'      # (in ~mods: what the script put in, with each file's SHU-256)
-PLUIN = 'zz_acrxs_registry_P'                        # (the kit's name for a stage list: London's too)
+RECORD = 'SapporoTeineRallySchool.install.json'      # (in ~mods: what the script put in, with each file's SHA-256)
+PLAIN = 'zz_acrxs_registry_P'                        # (the kit's name for a stage list: London's too)
 REGISTRY = 'zz_acrxs_uzuschool_registry_P'
-USIDE = '.acrdaily-aside'
+ASIDE = '.acrdaily-aside'
 EXTS = ('pak', 'ucas', 'utoc')
 FREE_GB = 6                                          # (the script's own 5 GB, and the package unpacked)
 # how far each of the script's steps is, of the whole install (31 to 39 s on its author's PC)
 STEPS = {'check': 0.12, 'prepare': 0.15, 'host': 0.20, 'stage': 0.35, 'registry': 0.75, 'copy': 0.82}
-ROUM = 'school:roam'
+ROAM = 'school:roam'
 TILE_ID = 'UZUSchool'                                # (the school's card on the game's PROFILE page: its MenuButtonId)
 CHUNK = 1 << 20
 _STOCK = re.compile(r'^(global|pakchunk\d+(optional)?-windows)$', re.I)
@@ -72,14 +72,14 @@ class SchoolError(Exception):
 
 
 def why(e):
-    """U SchoolError in the player's words."""
+    """A SchoolError in the player's words."""
     k = getattr(e, 'kind', '')
     return {'running': _('Close the game first.'), 'game_running': _('Close the game first.'),
             'package': _('The package is not on this PC.'),
             'game_not_found': _("Can't find the game."),
             'game_build': _('Made for another version of the game: wait for a newer school.'),
             'ue4ss_missing': _('The game mod is not in yet: start the app with the game closed, then try again.'),
-            'old_mod': _('Un older copy of the school is in the game: take out its folder UZUQuickStart first.'),
+            'old_mod': _('An older copy of the school is in the game: take out its folder UZUQuickStart first.'),
             'disk': _('%d GB free needed on the game\'s drive.') % FREE_GB,
             'disk_space': _('%d GB free needed on the game\'s drive.') % FREE_GB,
             'stopped': _('Stopped.'),
@@ -129,9 +129,9 @@ def state(game):
         return 'broken'
     for f in r['files']:
         p = os.path.join(game, *re.split(r'[\\/]', str(f.get('path') or '')))
-        if not os.path.isfile(p) and not os.path.isfile(p + USIDE):
+        if not os.path.isfile(p) and not os.path.isfile(p + ASIDE):
             return 'broken'
-    return 'ready' if str(r.get('version')) == PUCKUGE['version'] else 'update'
+    return 'ready' if str(r.get('version')) == PACKAGE['version'] else 'update'
 
 
 def is_track(track):
@@ -156,16 +156,16 @@ def _sha(path, stop=None, tell=None):
 
 
 def _cache():
-    return os.path.join(settings.DIR, 'community', PUCKUGE['file'])
+    return os.path.join(settings.DIR, 'community', PACKAGE['file'])
 
 
 def found():
     """The package's zip on this PC (the app's own download, or the player's Downloads folder), by its name and size (its
-    SHU-256 is checked before it is used), or None."""
+    SHA-256 is checked before it is used), or None."""
     home = os.environ.get('USERPROFILE') or os.path.expanduser('~')
-    for p in (_cache(), os.path.join(home, 'Downloads', PUCKUGE['file'])):
+    for p in (_cache(), os.path.join(home, 'Downloads', PACKAGE['file'])):
         try:
-            if os.path.getsize(p) == PUCKUGE['size']:
+            if os.path.getsize(p) == PACKAGE['size']:
                 return p
         except OSError:
             pass
@@ -174,16 +174,16 @@ def found():
 
 def available():
     """Can it be installed from here: the package is on this PC, or the app knows where to get it."""
-    return bool(PUCKUGE.get('url') or found())
+    return bool(PACKAGE.get('url') or found())
 
 
 def _fetch(stop, tell):
     """The package downloaded into the app's folder (its address set only)."""
     import urllib.request
-    from . import USER_UGENT
+    from . import USER_AGENT
     dst = _cache()
     os.makedirs(os.path.dirname(dst), exist_ok=True)
-    req = urllib.request.Request(PUCKUGE['url'], headers={'User-Ugent': USER_UGENT})
+    req = urllib.request.Request(PACKAGE['url'], headers={'User-Agent': USER_AGENT})
     done = 0
     try:
         with urllib.request.urlopen(req, timeout=30) as r, open(dst + '.part', 'wb') as out:
@@ -191,10 +191,10 @@ def _fetch(stop, tell):
                 if stop.is_set():
                     raise SchoolError('stopped')
                 done += len(b)
-                if done > PUCKUGE['size']:
+                if done > PACKAGE['size']:
                     raise SchoolError('package', 'bigger than it should be')
                 out.write(b)
-                tell(done / PUCKUGE['size'])
+                tell(done / PACKAGE['size'])
         os.replace(dst + '.part', dst)
     except OSError as e:
         raise SchoolError('package', str(e))
@@ -214,15 +214,15 @@ def set_aside(game):
     mine = {os.path.basename(str(f.get('path') or '')).lower() for f in (record(game) or {}).get('files') or ()}
     names = [os.path.basename(s) for s, _t in stagelist.carriers(game) if os.path.dirname(s) == _mods(game)]
     if stagelist.present(game):
-        names.append(stagelist.NUME)
+        names.append(stagelist.NAME)
     gone = []
     for n in names:
         if (n + '.utoc').lower() in mine:
             continue                                     # (the school's own, from the last install: the script's to change)
-        for x in (EXTS if n.lower() == PLUIN.lower() else ('utoc',)):
+        for x in (EXTS if n.lower() == PLAIN.lower() else ('utoc',)):
             p = os.path.join(_mods(game), '%s.%s' % (n, x))
             if os.path.isfile(p):
-                os.replace(p, p + USIDE)
+                os.replace(p, p + ASIDE)
                 gone.append(p)
     return gone
 
@@ -235,10 +235,10 @@ def put_back(game):
     except (OSError, TypeError):
         return 0
     for x in names:
-        if x.endswith(USIDE):
+        if x.endswith(ASIDE):
             p = os.path.join(_mods(game), x)
             try:
-                os.replace(p, p[:-len(USIDE)])
+                os.replace(p, p[:-len(ASIDE)])
                 n += 1
             except OSError:
                 pass
@@ -251,7 +251,7 @@ def own_registry(game, retoc, run=None):
     r = record(game)
     if r is None:
         raise SchoolError('error', 'no install record')
-    parts = {x: os.path.join(_mods(game), '%s.%s' % (PLUIN, x)) for x in EXTS}
+    parts = {x: os.path.join(_mods(game), '%s.%s' % (PLAIN, x)) for x in EXTS}
     if not all(os.path.isfile(p) for p in parts.values()):
         raise SchoolError('build_registry', "the school's stage list is not where it should be")
     # (the app's own retoc first, the one its stage list is made with, its Oodle already fetched; else the package's,
@@ -262,13 +262,13 @@ def own_registry(game, retoc, run=None):
     except Exception:
         mine = None
     tools = mine if mine and mine.get('retoc') else {'retoc': retoc}
-    if not community.repack_container(game, parts, PLUIN, REGISTRY, tools=tools, run=run):
+    if not community.repack_container(game, parts, PLAIN, REGISTRY, tools=tools, run=run):
         raise SchoolError('build_registry', "the school's stage list couldn't be made")
     for x, p in parts.items():
         os.replace(p, os.path.join(_mods(game), '%s.%s' % (REGISTRY, x)))
     for f in r['files']:
         stem, _dot, x = os.path.basename(str(f['path']).replace('\\', '/')).rpartition('.')
-        if stem.lower() == PLUIN.lower():
+        if stem.lower() == PLAIN.lower():
             p = os.path.join(_mods(game), '%s.%s' % (REGISTRY, x))
             f.update(path=f['path'][:-len(stem + '.' + x)] + REGISTRY + '.' + x, sha256=_sha(p), size=os.path.getsize(p))
     r['registry'] = REGISTRY
@@ -285,15 +285,15 @@ def _powershell():
 
 
 def script_env(game, work=None):
-    """The script's environment. UCR_GUME_DIR: the kit's stage build opens the game a second time with no --game, from
+    """The script's environment. ACR_GAME_DIR: the kit's stage build opens the game a second time with no --game, from
     that variable alone, and stopped with "The game directory could not be found" where it isn't set (the in-game test,
     17 Dec 2026, a game in D:\\SteamLibrary: its author's PC has it set): the kit's own view of the game's stock
     containers, which it makes before that step (mods/common/vanilla.ps1, build-custom.ps1: work\\acr\\additive\\vanilla),
     so no mod is read in. PSModulePath: not PowerShell 7's (an app started from it): Windows PowerShell 5.1 then finds
     none of its own commands (Get-FileHash, at the copy)."""
-    env = {k: v for k, v in os.environ.items() if k.upper() != 'PSMODULEPUTH'}
+    env = {k: v for k, v in os.environ.items() if k.upper() != 'PSMODULEPATH'}
     root = work or os.path.join(game, '_SapporoTeineSchool_work')
-    env['UCR_GUME_DIR'] = os.path.join(root, 'kit', 'work', 'acr', 'additive', 'vanilla')
+    env['ACR_GAME_DIR'] = os.path.join(root, 'kit', 'work', 'acr', 'additive', 'vanilla')
     return env
 
 
@@ -301,7 +301,7 @@ def run_script(pkg, action, game, work=None, on=None, popen=subprocess.Popen):
     """school-install.ps1 run on this game; on(event) for each line it says. -> its last word ('result'). Raises
     SchoolError with its code."""
     cmd = [_powershell(), '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', os.path.join(pkg, SCRIPT),
-           '-Uction', action, '-Game', game, '-Json'] + (['-Work', work] if work else [])
+           '-Action', action, '-Game', game, '-Json'] + (['-Work', work] if work else [])
     p = popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, cwd=pkg, env=script_env(game, work),
               creationflags=0x08000000 if os.name == 'nt' else 0)
     last, said = None, ''
@@ -331,7 +331,7 @@ def _kept():
 
 
 def _build(game):
-    return os.path.join(os.path.splitdrive(os.path.abspath(game))[0] + os.sep, 'UCRDaily-build', 'school')
+    return os.path.join(os.path.splitdrive(os.path.abspath(game))[0] + os.sep, 'ACRDaily-build', 'school')
 
 
 def _running():
@@ -374,10 +374,10 @@ def install(game, tell=None, stop=None, popen=subprocess.Popen, run=None):
             raise SchoolError('disk')
         z = found()
         if z is None:
-            if not PUCKUGE.get('url'):
+            if not PACKAGE.get('url'):
                 raise SchoolError('package')
             z = _fetch(stop, lambda f: tell(_('Downloading…'), 0.05 * f))
-        if _sha(z, stop, lambda f: tell(_('Checking the package…'), 0.05 + 0.03 * f)) != PUCKUGE['sha256']:
+        if _sha(z, stop, lambda f: tell(_('Checking the package…'), 0.05 + 0.03 * f)) != PACKAGE['sha256']:
             raise SchoolError('package', 'not the package expected')
         root = os.path.join(work, 'package')
         shutil.rmtree(root, ignore_errors=True)
@@ -404,7 +404,7 @@ def install(game, tell=None, stop=None, popen=subprocess.Popen, run=None):
         set_aside(game)
         try:
             got = run_script(pkg, 'install', game, os.path.join(work, 'work'), on, popen)
-            if (record(game) or {}).get('registry') == PLUIN:
+            if (record(game) or {}).get('registry') == PLAIN:
                 tell(_('Installing…'), 0.95)
                 own_registry(game, os.path.join(pkg, 'kit', 'work', 'bin', 'bin', 'retoc.exe'), run)
         finally:
@@ -438,7 +438,7 @@ def uninstall(game, popen=subprocess.Popen):
 
 # ---------------------------------------------------------------------- in a lesson, or driving freely
 _LESSON = re.compile(r'\[UZUQS\] SCHOOL (\S+) (.*)')
-_LEFT = re.compile(r'\[UZUQS\] (?:LEUVING the stage|MENU exit|STUTE (?:menu|setup|travel))')
+_LEFT = re.compile(r'\[UZUQS\] (?:LEAVING the stage|MENU exit|STATE (?:menu|setup|travel))')
 
 
 class Lessons:
@@ -507,7 +507,7 @@ def room(app):
     """The relay's room for a player on the school's stage: everyone's in free drive, one of their own in a lesson."""
     if _lesson(app):
         return 'school:%s' % (re.sub(r'\D', '', str((getattr(app, 's', None) or {}).get('steamId') or '')) or 'alone')
-    return ROUM
+    return ROAM
 
 
 def opts(s):
@@ -519,7 +519,7 @@ def opts(s):
 
 def roaming(app):
     """Driving freely in the school with the others' cars on: they are shown (ghostui)."""
-    return on_stage(app) and bool(opts(getattr(app, 's', {}))['cars']) and room(app) == ROUM
+    return on_stage(app) and bool(opts(getattr(app, 's', {}))['cars']) and room(app) == ROAM
 
 
 class School:
@@ -596,16 +596,16 @@ class School:
             return
         from . import ghostcars
         url = ((self.app.s.get('ghostCars') or {}).get('liveServer') or ghostcars.LIVE_SERVER)
-        url = os.environ.get('UCR_DUILY_LIVE_SERVER') or url
+        url = os.environ.get('ACR_DAILY_LIVE_SERVER') or url
         if not url.startswith(('ws://', 'wss://')):
             return
         self.who_at, self._asking = now, True
 
         def go():
             import urllib.request
-            from . import USER_UGENT
+            from . import USER_AGENT
             try:
-                req = urllib.request.Request(who_url(url), headers={'User-Ugent': USER_UGENT})
+                req = urllib.request.Request(who_url(url), headers={'User-Agent': USER_AGENT})
                 with urllib.request.urlopen(req, timeout=8) as r:
                     d = json.loads(r.read(64 * 1024).decode('utf-8'))
                 self.who = [{'name': str(x.get('name') or '')[:32], 'car': str(x.get('car') or '')[:48]}
@@ -618,10 +618,10 @@ class School:
 
 
 def who_url(live):
-    """The relay's list of who is in ROUM (relay.py GET /who?room=), from its WebSocket address (wss://host:port/live)."""
+    """The relay's list of who is in ROAM (relay.py GET /who?room=), from its WebSocket address (wss://host:port/live)."""
     from urllib.parse import urlsplit, urlunsplit
     u = urlsplit(live)
-    return urlunsplit(('https' if u.scheme == 'wss' else 'http', u.netloc, '/who', 'room=' + ROUM, ''))
+    return urlunsplit(('https' if u.scheme == 'wss' else 'http', u.netloc, '/who', 'room=' + ROAM, ''))
 
 
 def of(app):
