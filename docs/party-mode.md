@@ -5,7 +5,7 @@ main at 3db2f4bd.
 
 | Part | State |
 |---|---|
-| 1. Email sign-in | Built and tested on a local server. Cloudflare sends for acrdaily.com since 17 Dec 2026, and `wrangler.toml` has the address; no real email sent yet. |
+| 1. Email sign-in | Built and tested on a local server. Cloudflare sends for acrdaily.com since 17 Dec 2026, and `wrangler.toml` has the address. A test email sent with wrangler arrived; the website itself has not sent one yet. |
 | 2. Phone co-driver | Built and tested on a local server. Translated. |
 | 3. Party rallies | Built and run in the game (17 Dec 2026) with an autopilot: the PARTY page, START, finishes, DNFs and driver swaps. |
 | 4. Hotseat for official events | Built. SS1 driven in the game from a guest's seat (17 Dec 2026): signed in by email, let in, READY, and the time on their own account, the host's SS1 still open. SS2, CODRIVER and the time trial not yet. |
