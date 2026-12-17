@@ -50,7 +50,7 @@ class StartCard(unittest.TestCase):
         return ov.set_alert.call_args[0]
 
     def test_whose_run_it_is(self):
-        self.assertEqual(self.card({'name': 'Anna'}), ('THIS RUN COUNTS', ("Anna's run, on their own account", 'Restart or quit is a DNF'), 'warn'))
+        self.assertEqual(self.card({'name': 'Anna'}), ('ANNA · THIS RUN COUNTS', ('Restart or quit is a DNF',), 'warn'))
         self.assertEqual(self.card(None)[1], ('Restart or quit is a DNF',))
         self.assertEqual(self.card({'name': 'Anna'}, None), ('',))
 
