@@ -6,6 +6,7 @@ import os
 import struct
 import sys
 import tempfile
+import time
 import unittest
 from unittest import mock
 
@@ -1367,6 +1368,26 @@ class LastStageReloaded(TempDirs):
             run_['wait']['live']['at'] -= 91
             a._league_check_official()
         self.assert_finished(run_, 250705, 2000)
+
+    def test_the_stage_left_as_the_save_settles_waits_for_its_penalties(self):
+        # (as a daily's: test_app.py test_left_before_the_save_is_read_waits_for_its_penalties)
+        a, run_ = self.drive_ss4()
+        w = run_['wait']
+        w['live'], w['ingameChanged'] = {'penaltyMs': 2000, 'dq': False, 'at': time.time()}, []
+        a._left_stage, a._still_there = (lambda *x: True), (lambda x: False)
+        with mock.patch('acr_daily.saveslot.game_running', return_value=True), \
+                mock.patch('acr_daily.settings.append_result'):
+            w['leftAt'] = time.time() - 1
+            a._league_check_official()                                  # (the save from before: read)
+            with open(self.save, 'wb') as f:
+                f.write(fake_save(self.cal, done=4, results=self.done + [
+                    entry(self.B, [run(CAR['id'], [120.0, 250.705], 17)], self.T0 + 260)]))
+            w['leftAt'] = time.time() - 3
+            with mock.patch('acr_daily.saveslot.SETTLE_S', 10):
+                a._league_check_official()
+            self.assertEqual([x['kind'] for x in self.sent()], ['begin'])
+            a._league_check_official()
+        self.assert_finished(run_, 250705, 17000)
 
 
 class Matches(TempDirs):
