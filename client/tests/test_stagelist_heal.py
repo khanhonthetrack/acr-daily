@@ -95,7 +95,9 @@ class Heal(unittest.TestCase):
             self.assertTrue(p._lists_fetch_tools('/games/ACR'))
         self.assertEqual(got.call_args.args[1], {'tools': 'https://x/tools.zip'})
         p._lists_tools_tried, p._community_man = False, {}
-        self.assertFalse(p._lists_fetch_tools('/games/ACR'))          # (no url yet: the next look)
+        with mock.patch.object(communityui.community, 'registry_tools') as got:
+            self.assertTrue(p._lists_fetch_tools('/games/ACR'))       # (none named anywhere: the app's own copy)
+        self.assertEqual(got.call_args.args[1], {'tools': communityui.stageexport.BASE_DOWNLOAD})
 
     def test_nothing_when_not_needed_or_the_game_runs(self):
         p = self.p

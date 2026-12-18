@@ -2409,7 +2409,7 @@ class CommunityUI:
         tools = ((getattr(self, 'community_data', None) or {}).get('tools') or {}).values()
         url = next((t['base']['download'] for t in tools if (t.get('base') or {}).get('download')), None)
         return url or next((m['tools'] for m in (getattr(self, '_community_man', None) or {}).values()
-                            if isinstance(m, dict) and m.get('tools')), None)
+                            if isinstance(m, dict) and m.get('tools')), None) or stageexport.BASE_DOWNLOAD
 
     def _lists_fetch_tools(self, game, force=False):
         """The one list is needed (an OPEN set in the game) and Sando's tools to make it aren't on this PC: fetched in

@@ -1300,8 +1300,11 @@ class SwitchSets(ToolsHarness):
                                                               'zz_acrxs_registry_P.pak']}})
         self.cat = {'categories': [{'id': 'tracks', 'name': 'Tracks', 'items': [self.london, RIUDECANYES, SAVALLA]},
                                    {'id': 'cars', 'name': 'Cars', 'items': []}], 'tools': {'stage-exporter': EXPORTER}}
+        # (two sets and no tools: the app fetches Sando's tools, from its own address if no one names one; never in a test)
+        no_tools = communityui.community.CommunityError('tools', 'not in a test')
         for p in (mock.patch.object(communityui.stageexport, 'current_run', return_value=None),
-                  mock.patch.object(communityui.community, 'game_build', return_value='25170642')):
+                  mock.patch.object(communityui.community, 'game_build', return_value='25170642'),
+                  mock.patch.object(communityui.community, 'registry_tools', side_effect=no_tools)):
             p.start()
             self.addCleanup(p.stop)
 

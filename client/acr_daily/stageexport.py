@@ -237,6 +237,16 @@ def find_tool_zip(places=None):
     return next((p for _t, p in sorted(found, reverse=True) if zip_has_tool(p)), None)
 
 
+# Sando's tool's zip, as the server's catalogue names it (server src/community.js STAGE_EXPORTER.base.download): the app's
+# own copy of the address, for a PC whose catalogue and installed sets name none (ACR DAILY London alone and the school,
+# Uzu Rally Lab, 18 Dec 2026: no one stage list could be made, the school's rows were lost). Checked byte for byte.
+BASE_DOWNLOAD = {'name': 'Sando-Rally-Stage-Export-Tool-0.3.7.zip',
+                 'url': 'https://web.archive.org/web/20261104103223id_/https://sandorally.com/downloads/'
+                        'Sando-Rally-Stage-Export-Tool-0.3.7.zip',
+                 'size': 84427633,
+                 'sha256': '2b54bcc50e5fe308782684254d56227108120cee30171e33bfcf79f55dc446ce'}
+
+
 def fetch_tool(dl, progress=None, timeout=60):
     """Sando's tool's zip, downloaded from the catalogue's copy of it (its exporter's base.download: {url, name, size,
     sha256}) into the app's folder and checked against its size and SHA-256 -> the zip's path. progress(done, total).
