@@ -893,6 +893,29 @@ def tables_due(game):
     return (st.get(TABLES_BY) != INSTALLER and st.get(TABLES_BY) not in TABLES_AS) or st.get(TABLES_FROM) != FROM_LIST
 
 
+def tables_behind(game):
+    """ACR Remixer's menu tables older than a stage list below them (a set put in or made again since: ACR DAILY's one
+    list, a set's own): they rank above every list and hold a copy of every set's rows, so that set's rows aren't in
+    the game. Their own check says "up to date" from its notes. SAPPORO TEINE RALLY SCHOOL installed beside remixed
+    stages: its row only in its own list, the Remixer's tables winning, and the game crashed on its way to the school
+    ("no row AcrXsUzuSchoolFullForward", a player on 0.2.21, 18 Dec 2026)."""
+    if not game:
+        return False
+    p = os.path.join(mods(game), REMIXER_TABLES + '.utoc')
+    try:
+        t = os.path.getmtime(p)
+    except OSError:
+        return False
+    from . import stagelist
+    try:
+        stems = [s for s, _have in stagelist.carriers(game) if os.path.basename(s).lower() != REMIXER_TABLES.lower()]
+        if stagelist.present(game):
+            stems.append(os.path.join(mods(game), stagelist.NAME))
+        return any(os.path.getmtime(s + '.utoc') > t + 2 for s in stems if os.path.isfile(s + '.utoc'))
+    except OSError:
+        return False
+
+
 def relist(game):
     """ACR DAILY's one stage list for every set (stagelist.py) made again when it isn't the one for the game now, then
     ACR Remixer's menu tables made again from it. Its install writes them from the list in the game as it runs, and

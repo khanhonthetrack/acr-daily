@@ -730,6 +730,27 @@ class BesideTheOthers(unittest.TestCase):
                          "ACR Remixer's tables, above every list, made before the school")
         self.assertIsNone(school.table_without_row(None))
 
+    def test_remixer_tables_older_than_the_school_are_made_again(self):
+        """The player's ~mods (18 Dec 2026, 0.2.21): remixed stages, ACR Remixer's menu tables, the school; no London,
+        no list of ours. The Remixer's tables, written before the school, won: no row, and the game crashed."""
+        from acr_daily import remix
+        g = tempfile.mkdtemp()
+        paks = os.path.join(g, 'acr', 'Content', 'Paks')
+        mods = os.path.join(paks, '~mods')
+        os.makedirs(mods)
+        open(os.path.join(paks, 'pakchunk0-Windows.utoc'), 'wb').close()
+        chunk = stagelist._CHUNKS[school.VARIANTS]
+        for name, rows, at in ((remix.REMIXER_TABLES, ['SGN010D7419BolleneFullForward'], 1000), (school.REGISTRY, [school.TRACK], 5000)):
+            for x, data in (('utoc', b'h' + chunk), ('ucas', b'\x00'.join(r.encode() for r in rows))):
+                p = os.path.join(mods, '%s.%s' % (name, x))
+                with open(p, 'wb') as f:
+                    f.write(data)
+                os.utime(p, (at, at))
+        self.assertEqual(school.table_without_row(g), remix.REMIXER_TABLES)
+        self.assertTrue(remix.tables_behind(g), 'made again at the next look, the game closed')
+        os.utime(os.path.join(mods, remix.REMIXER_TABLES + '.utoc'), (9000, 9000))
+        self.assertFalse(remix.tables_behind(g))
+
     def test_practice_refuses_to_start_it_without_its_row(self):
         said = []
         app = NS(s={}, root=None)
