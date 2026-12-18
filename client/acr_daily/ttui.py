@@ -502,12 +502,13 @@ class TimeTrialUI:
         else:
             self._tt_setup_and_launch(slot)
 
-    def _tt_drive_in_game(self, slot):
+    def _tt_drive_in_game(self, slot, allow_rally=False):
         """The time trial's stage set up in the running game, the game on to the Service Park (ingamedrive.py).
-        -> False when it can't be tried."""
+        allow_rally: over a Rally Weekend in progress in the save (the player asked: a licence test, #154). -> False
+        when it can't be tried."""
         from . import ingamedrive
         t = self.tt.get(slot)
-        if not t or not ingamedrive.ready(self):
+        if not t or not ingamedrive.ready(self, allow_rally=allow_rally):
             return False
         ch = t['ch']
         try:

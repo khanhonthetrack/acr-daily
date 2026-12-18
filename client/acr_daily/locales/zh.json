@@ -3546,5 +3546,9 @@
  "The school isn't in the game's list of stages yet: the game would crash on the way there.": "学校还不在游戏的赛段列表中：前往时游戏会崩溃。",
  "Close the game: ACR Daily adds it (a few minutes the first time). Then start the game again.": "请关闭游戏：ACR Daily 会把它加进去（第一次需要几分钟）。然后重新启动游戏。",
  "Any weather and time of day": "任意天气和时段",
- "One run and one car each day (TODAY shows them), in any weather and time of day. Pick that car on the school's screen, then drive through the run's START arch (the red stopwatch on the road and the map). On a loop the clock stops when you pass the arch again; on the hill climb, at the FINISH arch. Your best time of the day goes on the leaderboard, with the weather and time of day you drove it in.": "每天一条路线、一辆车（“今天”中显示），天气和时段不限。在学校的画面中选择那辆车，然后穿过路线的 START 拱门（道路和地图上的红色秒表）。环形路线在你再次经过拱门时停表；爬坡赛在 FINISH 拱门停表。你当天的最好成绩会进入排行榜，并标出你跑出它时的天气和时段。"
+ "One run and one car each day (TODAY shows them), in any weather and time of day. Pick that car on the school's screen, then drive through the run's START arch (the red stopwatch on the road and the map). On a loop the clock stops when you pass the arch again; on the hill climb, at the FINISH arch. Your best time of the day goes on the leaderboard, with the weather and time of day you drove it in.": "每天一条路线、一辆车（“今天”中显示），天气和时段不限。在学校的画面中选择那辆车，然后穿过路线的 START 拱门（道路和地图上的红色秒表）。环形路线在你再次经过拱门时停表；爬坡赛在 FINISH 拱门停表。你当天的最好成绩会进入排行榜，并标出你跑出它时的天气和时段。",
+ "DRIVE ANYWAY": "仍然出发",
+ "Drive the test anyway?": "仍然进行测试吗？",
+ "Your rally in progress in the game (%d of %d stages driven) will be closed: the test sets up its own stage. The stages you drove stay counted.": "游戏中正在进行的拉力赛（已跑 %d / %d 个赛段）将被关闭：测试会设置它自己的赛段。已跑的赛段仍然计入。",
+ "Your rally in progress in the game will be closed: the test sets up its own stage.": "游戏中正在进行的拉力赛将被关闭：测试会设置它自己的赛段。"
 }

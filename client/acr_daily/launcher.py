@@ -28,7 +28,9 @@ class Bar(tk.Canvas):
     STEP_MS = 60
 
     def __init__(self, parent, h=8):
-        super().__init__(parent, height=h, bg=LINE2, highlightthickness=0, bd=0)
+        # (width 1: it fills what it is packed in, and asks no width of its own. A canvas asks for Tk's default, about
+        # 380 px: a DOWNLOADS › LIVERIES card in the queue grew to it and pushed the next one out of the window, #155)
+        super().__init__(parent, height=h, width=1, bg=LINE2, highlightthickness=0, bd=0)
         self.h, self.frac, self.at, self._on = h, None, 0.0, False
         self.still = False                           # (one in line: an empty bar, no light)
 

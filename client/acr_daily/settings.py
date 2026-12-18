@@ -1,6 +1,7 @@
 """Settings and local files, in %APPDATA%\\ACR Daily."""
 import json
 import os
+import threading
 
 # The server the app talks to: build.bat <url> writes it into _server.txt (bundled in the exe).
 # A "server" entry in settings.json overrides it on one PC.
@@ -73,7 +74,26 @@ def _read(path):
     return data if isinstance(data, dict) else None
 
 
+class Settings(dict):
+    """The settings as load() read them, with what they held then (_base): save() writes only what was changed in this
+    copy since, and keeps the rest as the file has it now. The app keeps one copy for its whole run (app.s) while other
+    parts of it write their own keys straight to the file (the one stage list's record of the stages it put in the
+    game, the calendars', the exporter's...): the app's next save of its old copy put those back as they were at its
+    start, and a community stage in the game was "not in the game" after a time trial (#156, 18 Dec 2026)."""
+    _base = None
+
+
+def _copy(d):
+    return json.loads(json.dumps(d))
+
+
 def load():
+    s = Settings(_load())
+    s._base = _copy(s)
+    return s
+
+
+def _load():
     s = json.loads(json.dumps(DEFAULTS))
     data = _read(_file())
     if data is None and os.path.exists(_file()):     # (there but broken: the copy save() keeps, as it was last saved)
@@ -90,13 +110,34 @@ def load():
     return s
 
 
+_LOCK = threading.Lock()
+
+
 def save(s):
     """settings.json, then the same as settings.json.bak (load's when settings.json is broken): one after the other,
-    each flushed to the disk, so whenever the PC goes down one of the two is whole."""
-    os.makedirs(DIR, exist_ok=True)
-    data = json.dumps(s, indent=2).encode('utf-8')
-    write_durable(_file(), data)
-    write_durable(_file() + '.bak', data)
+    each flushed to the disk, so whenever the PC goes down one of the two is whole. A copy from load() (Settings): only
+    the keys it changed since are written over the file as it is now; it then holds the file's other keys too."""
+    with _LOCK:
+        os.makedirs(DIR, exist_ok=True)
+        out = s
+        base = getattr(s, '_base', None)
+        if isinstance(base, dict):
+            now = _load()
+            out = dict(now)
+            for k in set(s) | set(base):
+                if k in s and (k not in base or s[k] != base[k]):
+                    out[k] = s[k]                       # (changed here)
+                elif k not in s and k in base:
+                    out.pop(k, None)                    # (taken out here)
+            for k in [k for k in s if k not in out]:
+                del s[k]
+            for k, v in out.items():                    # (this copy as the file is now: the others' keys in it too)
+                if k not in s or s[k] != v:
+                    s[k] = _copy(v)
+            s._base = _copy(out)
+        data = json.dumps(out, indent=2).encode('utf-8')
+        write_durable(_file(), data)
+        write_durable(_file() + '.bak', data)
 
 
 def server_url(s):

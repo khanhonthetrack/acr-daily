@@ -870,6 +870,8 @@ class DownloadsPage:
             if self.tab == 'liveries' and keys:
                 grid = tk.Frame(self.area.inner, bg=BG)
                 grid.pack(fill='x')
+                for c in range(TILES):                   # (the cards' columns alike, whatever one holds: #155)
+                    grid.columnconfigure(c, uniform='tile')
                 for i, key in enumerate(keys):
                     self.rows[key] = self._tile(grid, key, i)
             else:
