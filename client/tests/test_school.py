@@ -340,6 +340,31 @@ class Ig:
         self.started += 1
 
 
+class BackToItsPage(unittest.TestCase):
+    def test_leaving_the_school_opens_its_page(self):
+        """The user, 17 Dec 2026: "When leaving the school after coming from acr daily, it should go back to the school
+        page in acr daily"; not when it was started some other way."""
+        from acr_daily import ingameapp
+        where = {'stage': True, 'menus': False}
+        m = {}
+        clicked = []
+        ig = NS(_school_from_app=True, _was_in_school=False, ask_open=False, app=NS(last_frame=NS(track='Hokkaido Japan Rally School')),
+                _on_a_stage=lambda: where['stage'], _in_menus=lambda: where['menus'], click=clicked.append,
+                mem=lambda k: m.setdefault(k, {}))
+        back = ingameapp.InGameApp._school_back
+        back(ig)
+        self.assertFalse(ig.ask_open, 'in the school: nothing yet')
+        where.update(stage=False, menus=True)
+        back(ig)
+        self.assertEqual((clicked, m['practice']['sub'], ig.ask_open), (['tab:practice'], 'school', True))
+        ig.ask_open, clicked[:] = False, []
+        where.update(stage=True, menus=False)
+        back(ig)
+        where.update(stage=False, menus=True)
+        back(ig)
+        self.assertEqual((clicked, ig.ask_open), ([], False), 'once: the next time the school is started from here')
+
+
 class Practice(unittest.TestCase):
     def setUp(self):
         p = mock.patch.object(settings, 'DIR', tempfile.mkdtemp())

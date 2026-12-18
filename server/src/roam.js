@@ -52,7 +52,16 @@ export async function roamApi(req, env, path, me, sameOrigin, now, deps) {
     const r = await env.DB.prepare(`INSERT INTO roam_scores (board, steam_id, value, car, at) VALUES (?, ?, ?, ?, ?)
       ON CONFLICT (board, steam_id) DO UPDATE SET value = excluded.value, car = excluded.car, at = excluded.at
       WHERE ${better}`).bind(id, me.steam_id, v, car, now).run();
-    return json({ ok: true, best: (r.meta && r.meta.changes) > 0 });
+    // (my place on the board now, with my best on it: the app says it as the time goes on the board, the user 17 Dec
+    // 2026 "there should be a notification that daily has been submitted/updated and current position")
+    const mine = await env.DB.prepare('SELECT value FROM roam_scores WHERE board = ? AND steam_id = ?').bind(id, me.steam_id).first();
+    const cmp = lower(id) ? '<' : '>';
+    const ahead = await env.DB.prepare(`SELECT COUNT(*) AS n FROM roam_scores r JOIN players p ON p.steam_id = r.steam_id
+      WHERE r.board = ? AND p.banned = 0 AND r.value ${cmp} ?`).bind(id, mine ? mine.value : v).first();
+    const all = await env.DB.prepare(`SELECT COUNT(*) AS n FROM roam_scores r JOIN players p ON p.steam_id = r.steam_id
+      WHERE r.board = ? AND p.banned = 0`).bind(id).first();
+    return json({ ok: true, best: (r.meta && r.meta.changes) > 0, rank: ((ahead && ahead.n) || 0) + 1,
+      of: (all && all.n) || 1, mine: mine ? mine.value : v });
   }
   return err('not found', 404);
 }

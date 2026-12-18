@@ -389,6 +389,11 @@ class InGameApp:
             self.event(what, rest)
         self.drives.check(now)
         self._dialog_upkeep()
+        try:
+            self._school_back()
+        except Exception as e:
+            from . import waiting
+            waiting.note('school back: %r' % (e,))
         for name in ('copilot', 'casual', 'custom_crew', 'party'):   # (COPILOT, CASUAL, a CUSTOM crew: its link and voice; PARTY)
             cp = getattr(self.app, name, None)
             if cp is not None:
@@ -478,6 +483,13 @@ class InGameApp:
         elif what == 'chat':                      # (RANKED's chat on the stage: a line typed in the mod's box)
             from . import ig_chat
             ig_chat.send(self, rest)
+        elif what == 'screen':                    # (the game's screen in the overlay's units: appui.lua ov_scale)
+            try:
+                w, h, k = (float(x) for x in rest.split()[:3])
+                if w > 0 and h > 0 and k > 0:
+                    self.screen = (w, h, k)
+            except ValueError:
+                pass
         elif what == 'chatkey':                   # (its Page Up / Down, its box opened / put away)
             from . import ig_chat
             ig_chat.key(self, rest.strip())
@@ -488,6 +500,7 @@ class InGameApp:
 
     # ---- over the stage: WATCH's broadcast, RANKED's chat
     _chat_on_stage = False
+    screen = (1920.0, 1080.0, 1.0)              # (the overlay's screen: width, height (units), its scale; 'screen')
 
     def _chat_up(self):
         """Where the mod's chat box goes (its bottom, units over the screen's) in the school's free drive: over its
@@ -728,6 +741,25 @@ class InGameApp:
         comes up, its START takes the game to the school. The mod answers "school <n> ok" / "school <n> error <why>"."""
         from . import school
         self.cmd = {'n': self.cmd['n'] + 1, 'do': 'school', 'id': school.TILE_ID, 'label': school.NAME}
+        self._school_from_app = True             # (left again: back to its page, _school_back)
+
+    _school_from_app = False
+    _was_in_school = False
+
+    def _school_back(self):
+        """The school left (EXIT SCHOOL: the game's menus again) after it was started here: ACR DAILY opens on its page
+        (the user, 17 Dec 2026: "When leaving the school after coming from acr daily, it should go back to the school
+        page in acr daily")."""
+        from . import school
+        if not self._school_from_app:
+            return
+        if self._on_a_stage() and school.on_stage(self.app):
+            self._was_in_school = True
+        elif self._was_in_school and self._in_menus():
+            self._was_in_school = self._school_from_app = False
+            self.click('tab:practice')
+            self.mem('practice')['sub'] = 'school'
+            self.ask_open = True
 
     def switch_tab(self, d):
         """The tab before (d -1) / after (+1) the one on screen: the game's tab keys and buttons (ingamenav.py)."""

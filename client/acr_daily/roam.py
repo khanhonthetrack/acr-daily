@@ -607,9 +607,39 @@ class Roam:
                             '  ·  ' + _('BEST %s') % fmt_ms(ds['mine']) if ds['mine'] is not None else '')
         self._say(_('SCHOOL DAILY'), sub, new, now, board='daily')
         self._save()
-        if new:
-            self._send(ds['board'], ms)
+        self._send_daily(ds, ms, first=ds['mine'] is None)
         return True
+
+    def _send_daily(self, ds, ms, first):
+        """The lap to the day's board (every one: the server keeps the best), then what became of it said, with my
+        place (the user, 17 Dec 2026: "there should be a notification that daily has been submitted/updated and
+        current position"): SUBMITTED / UPDATED / NOT FASTER · P2 OF 5; or why it did not go."""
+        api = getattr(self.app, 'api', None)
+        if api is None or not hasattr(api, 'roam_score'):
+            return
+        if not self.app.s.get('token'):
+            self._say(_('SCHOOL DAILY'), _('Not on the board: sign in to ACR Daily first'), False, time.monotonic(),
+                      board='daily')
+            return
+        car = getattr(getattr(self.app, 'last_frame', None), 'car', '') or ''
+
+        def go():
+            try:
+                r = api.roam_score(ds['board'], ms, car) or {}
+            except Exception:
+                self._say(_('SCHOOL DAILY'), _('Not on the board: no connection'), False, time.monotonic(), board='daily')
+                return
+            self._boards_at = -1e9                       # (the page's board asked again: mine on it)
+            place = _('P%d OF %d') % (r['rank'], r['of']) if r.get('rank') and r.get('of') else ''
+            if r.get('best'):
+                words = _('SUBMITTED') if first else _('UPDATED')
+            else:
+                words = _('NOT FASTER')
+                if r.get('mine'):
+                    place = (_('still %s') % place if place else '') + '  ·  ' + _('BEST %s') % fmt_ms(r['mine'])
+            self._say(_('SCHOOL DAILY') + '  ·  ' + words, place.strip(' ·'), bool(r.get('best')), time.monotonic(),
+                      board='daily')
+        threading.Thread(target=go, daemon=True, name='roam-daily').start()
     def _check_tasks(self, now):
         """A task done: a note at the right a moment (toasts; the user, 17 Dec 2026: "If a daily task is done, show a
         notification on the right saying it's done"), no list on screen."""

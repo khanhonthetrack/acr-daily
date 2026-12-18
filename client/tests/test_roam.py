@@ -190,24 +190,48 @@ class Activities(Base):
                                    ('Peugeot208Rally4', 'climb', False)):
             settings.DIR = tempfile.mkdtemp()            # (each its own roam.json; the patch in setUp puts it back)
             r = self.roam(roads={'tarmac loop': square()})
-            r._send = mock.Mock()
+            r._send_daily = mock.Mock()
             with mock.patch.object(roam, 'daily_stage', return_value=dict(day, car=car_key, run=run)):
                 self.drive(r, loop, dt=0.05)
                 ev = r.event
                 if run != 'lap-tarmac':
                     self.assertEqual(ev['words'], 'TARMAC LOOP', "not today's run: its own result")
-                    r._send.assert_not_called()
+                    r._send_daily.assert_not_called()
                     continue
                 self.assertEqual((ev['words'], ev['board']), ('SCHOOL DAILY', 'daily'))
                 if sent:
-                    r._send.assert_called_once()
-                    self.assertEqual(r._send.call_args[0][0], 'daily-20261217')
+                    r._send_daily.assert_called_once()
+                    self.assertEqual(r._send_daily.call_args[0][0]['board'], 'daily-20261217')
                     self.assertAlmostEqual(r.daily()['mine'] / 1000.0, 40.0, delta=0.3)
                 else:
-                    r._send.assert_not_called()
+                    r._send_daily.assert_not_called()
                     self.assertIn("not in today's car", ev['sub'])
                     self.assertIsNone(r.daily()['mine'])
             self.assertIsNotNone(r.best('lap-tarmac'), "the run's own best kept all the same")
+    def test_school_daily_says_what_became_of_it(self):
+        """The user, 17 Dec 2026: "there should be a notification that daily has been submitted/updated and current
+        position": the server's answer said with my place."""
+        import threading as th
+        r = self.roam()
+        ds = r.daily()
+        said = []
+        r._say = lambda words, sub, good, now, board=None, n_stars=None: said.append((words, sub, good))
+        r.app.s['token'] = 't'
+        for answer, first, want in (({'ok': True, 'best': True, 'rank': 3, 'of': 7, 'mine': 130000}, True,
+                                     ('SCHOOL DAILY  ·  SUBMITTED', 'P3 OF 7', True)),
+                                    ({'ok': True, 'best': True, 'rank': 2, 'of': 7, 'mine': 129000}, False,
+                                     ('SCHOOL DAILY  ·  UPDATED', 'P2 OF 7', True)),
+                                    ({'ok': True, 'best': False, 'rank': 2, 'of': 7, 'mine': 129000}, False,
+                                     ('SCHOOL DAILY  ·  NOT FASTER', 'still P2 OF 7  ·  BEST 2:09.0', False))):
+            r.app.api = NS(roam_score=lambda b, v, car='', a=answer: a)
+            said.clear()
+            with mock.patch.object(th, 'Thread', side_effect=lambda target, **k: NS(start=target)):
+                r._send_daily(ds, 130000, first)
+            self.assertEqual(said, [want])
+        r.app.s['token'] = None
+        said.clear()
+        r._send_daily(ds, 130000, True)
+        self.assertIn('sign in', said[0][1])
     def test_daily_stage_and_cars(self):
         a, b = roam.daily_stage('2026-12-17'), roam.daily_stage('2026-12-18')
         self.assertEqual(a, roam.daily_stage('2026-12-17'), 'the same for everyone')
@@ -242,6 +266,24 @@ class Talk(Base):
         self.assertEqual([(x['name'], x['body']) for x in t.shown(now=2)],
                          [('Ben', 'hi there'), ('Cid', 'far away'), ('Dee', 'no place')])
         self.assertEqual(t.shown(now=100), [], 'gone after a minute')
+
+    def test_run_clock_under_the_games_bar(self):
+        """The user, 17 Dec 2026: "the windows should be more on the left hand side, the time could be at the place
+        where orginial ACR time stop is": the left column starts under the game's top-left bar, in the middle 16:9."""
+        self.assertEqual(ig_roam.left_at(NS(screen=(1920.0, 1080.0, 1.0))), (5, 48))
+        self.assertEqual(ig_roam.left_at(NS(screen=(2580.0, 1080.0, 1.0))), (335, 48), '21:9: the 16:9 in the middle')
+        x, y = ig_roam.left_at(NS(screen=(2580.0, 1080.0, 0.8)))
+        self.assertEqual((x, y), (int(335 / 0.8), int(48 / 0.8)), 'the overlay drawn smaller: its own units')
+        a = app()
+        r = self.roam(a)
+        a.roam = r
+        self.drive(r, line((5000, 4000), (5000, 4010), 4), speed=50)
+        r.run = {'def': {'id': 'climb', 'name': 'HILL CLIMB'}, 't0': r.prev[0] - 12.5}
+        node = ig_roam.overlay(NS(app=a, screen=(2580.0, 1080.0, 1.0)), now=r.prev[0])
+        self.assertEqual(ingamekit.check(node), [])
+        self.assertIn('HILL CLIMB', str(node))
+        self.assertIn('0:12.5', str(node))
+        self.assertIn("'w': 335", str(node), 'its column at the bar')
 
     def test_chat_shows_on_t_or_a_new_line(self):
         """The user, 17 Dec 2026: "remove the chat strip, unless someone really presses T and then chat shows": nothing
