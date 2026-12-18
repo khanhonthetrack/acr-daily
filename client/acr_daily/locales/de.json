@@ -3598,5 +3598,7 @@
  "break: %s in %s is a new rally, main menu then CONTINUE": "Pause: %s in %s ist eine neue Rallye, Hauptmenü, dann FORTSETZEN",
  "SS%d is in %s, a new rally in the game: leave the results to the main menu, then CONTINUE on RANKED. ACR Daily sets it up and takes you to its Service Park. You join its queue in %s.": "SS%d ist in %s, eine neue Rallye im Spiel: geh vom Ergebnisbildschirm ins Hauptmenü, dann FORTSETZEN unter GEWERTET. ACR Daily richtet sie ein und bringt dich in ihren Service-Park. Du kommst in %s in ihre Warteschlange.",
  "BREAK · %s next: main menu, then CONTINUE on RANKED": "PAUSE · als Nächstes %s: Hauptmenü, dann FORTSETZEN unter GEWERTET",
- "Next: SS%d in %s · a break, its queue in %s · main menu, then CONTINUE on RANKED": "Als Nächstes: SS%d in %s · Pause, Warteschlange in %s · Hauptmenü, dann FORTSETZEN unter GEWERTET"
+ "Next: SS%d in %s · a break, its queue in %s · main menu, then CONTINUE on RANKED": "Als Nächstes: SS%d in %s · Pause, Warteschlange in %s · Hauptmenü, dann FORTSETZEN unter GEWERTET",
+ "The school isn't in the game's list of stages yet: the game would crash on the way there.": "Die Schule ist noch nicht in der Prüfungsliste des Spiels: Das Spiel würde auf dem Weg dorthin abstürzen.",
+ "Close the game: ACR Daily adds it (a few minutes the first time). Then start the game again.": "Schließe das Spiel: ACR Daily fügt sie hinzu (beim ersten Mal ein paar Minuten). Starte das Spiel dann neu."
 }

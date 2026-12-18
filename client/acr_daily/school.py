@@ -152,6 +152,39 @@ def version_key(v):
         return ()
 
 
+VARIANTS = 'Database/Main/TrackSelection/DT_TracksVariants'   # (the table the school's row must be in: stagelist.TABLES)
+
+
+def table_without_row(game):
+    """The game's stage table as it will load it, without the school's row: the name of the container whose
+    DT_TracksVariants wins (the highest in the game's load order; tied ones all checked) when it doesn't name TRACK,
+    else None. A whole table comes from one container: London's stage list beside the school's with no one list of
+    ACR DAILY's for both, or ACR Remixer's menu tables (above every list) made before the school went in, and the
+    school's row is gone; starting it then crashed the game on its way there (EXCEPTION_ACCESS_VIOLATION reading
+    0x0, a player on 0.2.21, 18 Dec 2026; Uzu Rally Lab's "no row AcrXsUzuSchoolFullForward"). The rows' names are
+    plain in each container's .ucas. Not known (no game, a file not read): None."""
+    from . import stagelist
+    if not game:
+        return None
+    try:
+        found = [(s, have) for s, have in stagelist.carriers(game)]
+        if stagelist.present(game):
+            found.append((os.path.join(_mods(game), stagelist.NAME), [VARIANTS]))
+        with_table = [s for s, have in found if VARIANTS in have]
+        if not with_table:
+            return None
+        top = max(stagelist.pak_order(s) for s in with_table)
+        for s in with_table:
+            if stagelist.pak_order(s) != top:
+                continue
+            with open(s + '.ucas', 'rb') as f:
+                if TRACK.encode('ascii') not in f.read():
+                    return os.path.basename(s)
+        return None
+    except (OSError, ValueError, KeyError):
+        return None
+
+
 def is_track(track):
     """Is this the school, as the game's telemetry names it: its place and its variant ("Hokkaido Japan Rally School (Free
     Drive)"), cut short at 32 letters?"""

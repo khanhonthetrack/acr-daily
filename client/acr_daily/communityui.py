@@ -2264,7 +2264,11 @@ class CommunityUI:
         next start, the community's tracks showing one set at a time (the user's PC, 17 Dec 2026)."""
         was, self._game_was_on = getattr(self, '_game_was_on', False), community.game_running()
         if was and not self._game_was_on:
-            _c().ui(self.root, self._lists_update)
+            # (the school refused for its row missing from the game's stage table, ig_practice._can_start: made again)
+            if getattr(self, '_school_relist', False):
+                _c().ui(self.root, lambda: self._lists_update(force=True))
+            else:
+                _c().ui(self.root, self._lists_update)
 
     def _lists_update(self, force=False):
         """The sets' stage lists kept right, in the background, with the game closed, no stage being made and no
@@ -2285,6 +2289,10 @@ class CommunityUI:
             pass
         from . import remix
         tables_due = remix.tables_due(game)             # (ACR Remixer's menu tables written by an older app: remix.py)
+        # (the school's row missing from the table the game loads, said as it was started (ig_practice._can_start): our
+        # list and ACR Remixer's tables made again, whatever their notes say; the remixer's say "up to date" without
+        # looking at what they hold)
+        relist = bool(getattr(self, '_school_relist', False))
         lt = stagelist.tools(tool) if stagelist.supported(game) else None
         if not lt:
             if self._lists_fetch_tools(game, force):    # (Sando's tools fetched first, then this again)
@@ -2294,8 +2302,9 @@ class CommunityUI:
                 stagelist.remove(game)                  # (no tools to make it again: an old one would name gone stages)
                 self._community_list = False
                 gone = True                             # (ACR Remixer's tables were written from it: made again too)
-            if (tables_due or gone) and not community.game_running():
+            if (tables_due or gone or relist) and not community.game_running():
                 self._lists_busy = True
+                self._school_relist = False
 
                 def tables():
                     try:
@@ -2322,11 +2331,12 @@ class CommunityUI:
                 (not stagecalendars.present(game, k) or stagecalendars.stale(game, k))
         need, have = stagelist.needed(game), stagelist.present(game)
         if not hidden and not any(cal_due(k) for k in stagecalendars.PACKS) and not tables_due and not broken and \
-                (need == have) and not (have and stagelist.stale(game)):
+                (need == have) and not (have and stagelist.stale(game)) and not relist:
             return                                      # (all as it should be: no thread started for nothing)
         if community.game_running():
             return
         self._lists_busy = True
+        self._school_relist = False
         ui, failed = _c().ui, []
 
         def go():
@@ -2369,7 +2379,7 @@ class CommunityUI:
                 # or a set just put in or taken out wasn't in the game's menu until the next remixed stage; made from
                 # the same sets, the list stays theirs: stagelist.resign)
                 if not community.game_running():
-                    if remix.refresh_tables(game, force=tables_due) and made:
+                    if remix.refresh_tables(game, force=tables_due or relist) and made:
                         try:
                             stagelist.resign(game)
                         except OSError:

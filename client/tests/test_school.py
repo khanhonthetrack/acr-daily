@@ -705,6 +705,45 @@ class BesideTheOthers(unittest.TestCase):
             self.assertTrue(school.list_tools(g, 'https://x/tools.zip'))
             got.assert_not_called()
 
+    def test_its_row_in_the_stage_table_the_game_loads(self):
+        """A player on 0.2.21 (18 Dec 2026): PRACTICE > SCHOOL, DRIVE, START, and the game crashed on its way there
+        (EXCEPTION_ACCESS_VIOLATION reading 0x0): the school's row was not in the stage table the game loads."""
+        g = tempfile.mkdtemp()
+        paks = os.path.join(g, 'acr', 'Content', 'Paks')
+        mods = os.path.join(paks, '~mods')
+        os.makedirs(mods)
+        open(os.path.join(paks, 'pakchunk0-Windows.utoc'), 'wb').close()
+        chunk = stagelist._CHUNKS[school.VARIANTS]
+
+        def put(name, rows):
+            with open(os.path.join(mods, name + '.utoc'), 'wb') as f:
+                f.write(b'head' + chunk + b'tail')
+            with open(os.path.join(mods, name + '.ucas'), 'wb') as f:
+                f.write(b'\x00'.join(r.encode() for r in rows))
+        put('zz_acrxs_registry_P', ['AcrXsLn02r0FullForward'])
+        put(school.REGISTRY, [school.TRACK])
+        self.assertIn(school.table_without_row(g), ('zz_acrxs_registry_P',), 'two lists side by side: London\'s may win')
+        put(stagelist.NAME, ['AcrXsLn02r0FullForward', school.TRACK])
+        self.assertIsNone(school.table_without_row(g), 'our one list for both, above them')
+        put('pakchunk99-Tables_Stagegen_9999_P', ['AcrXsLn02r0FullForward'])
+        self.assertEqual(school.table_without_row(g), 'pakchunk99-Tables_Stagegen_9999_P',
+                         "ACR Remixer's tables, above every list, made before the school")
+        self.assertIsNone(school.table_without_row(None))
+
+    def test_practice_refuses_to_start_it_without_its_row(self):
+        said = []
+        app = NS(s={}, root=None)
+        ig = NS(app=app, game_up=lambda: True, _on_a_stage=lambda: False, say=lambda t, lines: said.append(lines))
+        sc = NS(game=lambda: 'D:\\Game')
+        with mock.patch.object(ig_practice, '_school', return_value=sc), \
+                mock.patch.object(school, 'table_without_row', return_value='zz_acrxs_registry_P'):
+            self.assertFalse(ig_practice._can_start(ig))
+        self.assertIn('crash', said[0][0])
+        self.assertTrue(app._school_relist, 'the lists made again once the game is closed')
+        with mock.patch.object(ig_practice, '_school', return_value=sc), \
+                mock.patch.object(school, 'table_without_row', return_value=None):
+            self.assertTrue(ig_practice._can_start(ig))
+
     def test_installed_it_is_shown_with_the_others_or_alone(self):
         shown, lists = mock.Mock(), mock.Mock()
         app = NS(s={}, root=None, _show_installed=shown, _lists_update=lists, _tools_url=lambda: 'https://x/t.zip')

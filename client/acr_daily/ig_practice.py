@@ -394,6 +394,18 @@ def _can_start(ig):
     if ig._on_a_stage():
         ig.say(_('SCHOOL'), [_("Go back to the game's main menu first: the school starts from there.")])
         return False
+    # (its row not in the stage table the game loads: the game crashed on the way there, EXCEPTION_ACCESS_VIOLATION
+    # reading 0x0, a player on 0.2.21, 18 Dec 2026. Said, and the lists made again once the game is closed)
+    sc = _school(ig)
+    game = sc.game() if sc is not None and hasattr(sc, 'game') else None
+    bad = school_mod.table_without_row(game) if game else None
+    if bad:
+        from . import waiting
+        waiting.note('school: its row is not in %s, the stage table the game loads: not started' % bad)
+        ig.app._school_relist = True
+        ig.say(_('SCHOOL'), [_("The school isn't in the game's list of stages yet: the game would crash on the way there."),
+                             _('Close the game: ACR Daily adds it (a few minutes the first time). Then start the game again.')])
+        return False
     return True
 
 
