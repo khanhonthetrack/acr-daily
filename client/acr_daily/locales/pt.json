@@ -3578,6 +3578,6 @@
  "%d / %d STARS": "%d / %d ESTRELAS",
  "Pick your car and start surface on the school's screen.": "Escolha seu carro e a superfície de largada na tela da escola.",
  "Reinstall needed: the game or the school changed.": "Precisa reinstalar: o jogo ou a escola mudou.",
- "%d driving now: %s": "%d dirigindo agora: %s",
- "Update available.": "Atualização disponível."
+ "Update available.": "Atualização disponível.",
+ "%d players driving now": ["%d jogador dirigindo agora", "%d jogadores dirigindo agora"]
 }

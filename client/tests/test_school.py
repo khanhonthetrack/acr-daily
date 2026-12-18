@@ -472,7 +472,8 @@ class Practice(unittest.TestCase):
                 self.assertIn(button, str(node), state)
             else:
                 self.assertIn('Making the stage', str(node))
-            self.assertIn('Ann', str(node), 'who is driving freely there now')
+            self.assertIn('1 player driving now', str(node), 'how many drive freely there now')
+            self.assertNotIn('Ann', str(node), 'a number, no names (the user, 18 Dec 2026)')
             self.assertIn('By Uzu Rally Lab', str(node), 'its maker, as they are to be named')
 
     def test_start_and_watch(self):

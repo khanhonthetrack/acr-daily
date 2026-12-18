@@ -3522,6 +3522,6 @@
  "%d / %d STARS": "%d / %d CSILLAG",
  "Pick your car and start surface on the school's screen.": "Válaszd ki az autót és a rajt talaját az iskola képernyőjén.",
  "Reinstall needed: the game or the school changed.": "Újratelepítés kell: megváltozott a játék vagy az iskola.",
- "%d driving now: %s": "%d vezet most: %s",
- "Update available.": "Frissítés érhető el."
+ "Update available.": "Frissítés érhető el.",
+ "%d players driving now": ["%d játékos vezet most"]
 }

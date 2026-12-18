@@ -3522,6 +3522,6 @@
  "%d / %d STARS": "%d / %d 颗星",
  "Pick your car and start surface on the school's screen.": "在学校界面选择赛车和起步路面。",
  "Reinstall needed: the game or the school changed.": "需要重新安装：游戏或学校有变化。",
- "%d driving now: %s": "现在有 %d 人在驾驶：%s",
- "Update available.": "有可用更新。"
+ "Update available.": "有可用更新。",
+ "%d players driving now": ["现在有 %d 人在驾驶"]
 }

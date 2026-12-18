@@ -3522,6 +3522,6 @@
  "%d / %d STARS": "%d / %d 星",
  "Pick your car and start surface on the school's screen.": "スクールの画面で車とスタートの路面を選びます。",
  "Reinstall needed: the game or the school changed.": "再インストールが必要です：ゲームかスクールが変わりました。",
- "%d driving now: %s": "%d人が走行中：%s",
- "Update available.": "アップデートがあります。"
+ "Update available.": "アップデートがあります。",
+ "%d players driving now": ["%d人が走行中"]
 }

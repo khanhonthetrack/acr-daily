@@ -526,7 +526,7 @@ class Pages(Base):
                 ig_practice.click(ig2, 'stab', tab)
                 pages[tab] = ig_practice.page(ig2)
                 self.assertEqual(ingamekit.check(pages[tab]), [], tab)
-                for must in ('practice.start', 'practice.tv', 'practice.stab:map', 'Cid'):
+                for must in ('practice.start', 'practice.tv', 'practice.stab:map', '1 player driving now'):
                     self.assertIn(must, str(pages[tab]), (tab, must))
         self.assertIn('SCHOOL DAILY', str(pages['today']))
         self.assertIn(ds['car_name'], str(pages['today']))

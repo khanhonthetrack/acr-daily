@@ -9,7 +9,7 @@ there, FREE CAM first: watch.py's kind 'school') and who is driving freely there
 import os
 
 from . import school as school_mod
-from .i18n import _
+from .i18n import _, n_
 from .ingamekit import (ACC, ACC_TEXT, BG, FG2, GOOD, LINE2, MUTED, PAGE_W, SOFT, WHITE, bar, box, btn, chip, col, img,
                         kicker, link, picture, primary, row, size, sp, stack, tab_id, tabs, txt)
 
@@ -200,10 +200,9 @@ def _actions(ig, sc):
         left.append(txt(sc.error, 16, 'semi', 'FF6B6B', wrap=True, pad=[0, 10, 0, 0]))
     who = sc.who if sc is not None else None
     right = []
-    if who is not None:
-        names = ', '.join(x['name'] for x in who[:6] if x.get('name')) + (' …' if len(who) > 6 else '')
-        right.append(txt((_('%d driving now: %s') % (len(who), names)) if who else _('Nobody driving right now.'),
-                         16, 'semi', WHITE if who else MUTED, wrap=True))
+    if who is not None:                    # (how many, no names: the user, 18 Dec 2026)
+        right.append(txt((n_('%d player driving now', '%d players driving now', len(who)) % len(who)) if who
+                         else _('Nobody driving right now.'), 16, 'semi', WHITE if who else MUTED, wrap=True))
     on = school_mod.opts(a.s)['cars']
     right.append(row(txt(_("Show other drivers' cars"), 16, 'semi', SOFT, fill=1, va='c'),
                      btn(tab_id(TAB, 'cars'), _('ON') if on else _('OFF'), bg=WHITE if on else BLACK, hov=ACC,
