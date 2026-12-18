@@ -4100,5 +4100,8 @@ export default {
  "Nothing here right now.": "目前没有内容。",
  "This private event needs its code.": "此私人赛事需要邀请码。",
  "Profile on {0}": "{0} 上的资料",
- "Bye": "轮空"
+ "Bye": "轮空",
+ "Keep your downloads on any drive: DOWNLOADS › CHANGE FOLDER. What you have already is moved there.": "下载内容可以放在任意磁盘：下载 › 更改文件夹。你已有的内容会移到那里。",
+ "no such board": "没有这个排行榜",
+ "not a value this board takes": "这个排行榜不接受这个值"
 };

@@ -48,8 +48,9 @@ LEVEL = 'AcrXsUzuSchool'
 # this very file. With its address here, the app downloads it.
 # 0.9.1 (17 Dec 2026, after our notes): its own stage list name (REGISTRY) and ACR_GAME_DIR set by its script itself;
 # own_registry and script_env stay for a 0.9.0 install being updated and for safety.
-PACKAGE = {'version': '0.9.1', 'file': 'SapporoTeineRallySchool-0.9.1-acrdaily.zip', 'size': 553141970,
-           'sha256': 'f8f879166d47c2363f38010b871819c89e34863ffe36b9f1d3ed0e5f411a00be', 'url': None}
+# (0.9.3, uzu 18 Dec 2026: the time attack's clock fixed, lessons stutter less; its installer as 0.9.1's)
+PACKAGE = {'version': '0.9.3', 'file': 'SapporoTeineRallySchool-0.9.3-acrdaily.zip', 'size': 553145580,
+           'sha256': 'a33f9bf342836c2343880c137b589acce5a918035b16b9dc057f83b20c1a6040', 'url': None}
 SCRIPT = 'school-install.ps1'
 RECORD = 'SapporoTeineRallySchool.install.json'      # (in ~mods: what the script put in, with each file's SHA-256)
 PLAIN = 'zz_acrxs_registry_P'                        # (the kit's name for a stage list: London's too)
@@ -134,7 +135,17 @@ def state(game):
         p = os.path.join(game, *re.split(r'[\\/]', str(f.get('path') or '')))
         if not os.path.isfile(p) and not os.path.isfile(p + ASIDE):
             return 'broken'
-    return 'ready' if str(r.get('version')) == PACKAGE['version'] else 'update'
+    # (a newer one than this app knows, put in by the school's own installer: up to date, not "update"; uzu, 18 Dec
+    # 2026: 0.2.19.14 offered an update over his 0.9.3 and then looked for the 0.9.1 zip)
+    return 'ready' if version_key(r.get('version')) >= version_key(PACKAGE['version']) else 'update'
+
+
+def version_key(v):
+    """'0.9.3' -> (0, 9, 3); anything else sorts first."""
+    try:
+        return tuple(int(x) for x in str(v or '').split('.'))
+    except ValueError:
+        return ()
 
 
 def is_track(track):
@@ -509,7 +520,7 @@ _LEFT = re.compile(r'\[UZUQS\] (?:LEAVING the stage|MENU exit|STATE (?:menu|setu
 # its own menu over the stage (17 Dec 2026, in the game: "MENU open (from driving)" as it comes up, "MENU trees far off: 26
 # restored" as it goes, whichever way: RESUME DRIVE, DRIVE FROM HERE, a plaza, a lesson)
 _MENU_ON = re.compile(r'\[UZUQS\] MENU open\b')
-_MENU_OFF = re.compile(r'\[UZUQS\] (?:MENU (?:trees far off|RESUME DRIVE|DRIVE FROM HERE)|LEAVING the stage)')
+_MENU_OFF = re.compile(r'\[UZUQS\] (?:MENU (?:closed|trees far off|RESUME DRIVE|DRIVE FROM HERE)|LEAVING the stage)')
 
 
 class Lessons:

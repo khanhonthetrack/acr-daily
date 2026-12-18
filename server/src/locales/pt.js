@@ -4136,5 +4136,8 @@ export default {
  "Nothing here right now.": "Nada aqui no momento.",
  "This private event needs its code.": "Este evento privado precisa do código.",
  "Profile on {0}": "Perfil no {0}",
- "Bye": "Folga"
+ "Bye": "Folga",
+ "Keep your downloads on any drive: DOWNLOADS › CHANGE FOLDER. What you have already is moved there.": "Guarde seus downloads em qualquer disco: DOWNLOADS › MUDAR PASTA. O que você já tem é movido para lá.",
+ "no such board": "esse placar não existe",
+ "not a value this board takes": "um valor que esse placar não aceita"
 };

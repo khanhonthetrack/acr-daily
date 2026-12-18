@@ -448,6 +448,12 @@ class World(Base):
         self.assertTrue(w['objs'])
         r.on = True
         self.assertTrue(roamworld.world(NS(app=dict_app(a, r)))['marks'])
+        # a lesson on (its "count (n cones laid)" to its "ended"): nothing of ours in the world, props and the cat and
+        # mouse ring's cones neither (uzu, 18 Dec 2026)
+        a._school_lessons = NS(look=lambda: 'T1')
+        self.assertIsNone(roamworld.world(NS(app=dict_app(a, r))))
+        a._school_lessons = NS(look=lambda: None)
+        self.assertTrue(roamworld.world(NS(app=dict_app(a, r)))['objs'], 'back once it ends')
 
 
 class Maps(Base):

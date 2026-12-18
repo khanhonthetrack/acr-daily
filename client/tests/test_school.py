@@ -191,6 +191,32 @@ class Script(unittest.TestCase):
         self.assertIn('something broke', str(e.exception))
 
 
+class Versions(unittest.TestCase):
+    def test_a_newer_school_is_up_to_date(self):
+        """uzu, 18 Dec 2026: 0.2.19.14 offered an update over his 0.9.3 (it knew 0.9.1) and then looked for 0.9.1's zip."""
+        self.assertGreater(school.version_key('0.9.10'), school.version_key('0.9.3'))
+        self.assertEqual(school.version_key('x'), ())
+        for v, want in (('0.9.1', 'update'), (school.PACKAGE['version'], 'ready'), ('0.9.9', 'ready')):
+            with mock.patch.object(school, 'record', return_value={'version': v, 'files': [], 'game_fingerprint': 'f'}), \
+                    mock.patch.object(school, 'fingerprint', return_value='f'):
+                self.assertEqual(school.state('G'), want, v)
+
+    def test_an_update_without_its_zip_says_which(self):
+        sc = NS(busy=None, frac=None, error=None, state=lambda: 'update', can_stop=lambda: False)
+        d = downloads.Downloads(NS(school=sc, root=NS(after=lambda *x: None)))
+        with mock.patch.object(school, 'available', return_value=False):
+            st = d.status(('school', 'uzu'))
+        self.assertFalse(st.get('button'), 'nothing to press yet')
+        self.assertIn(school.PACKAGE['file'], st['words'])
+        with mock.patch.object(school, 'available', return_value=True):
+            self.assertEqual(d.status(('school', 'uzu'))['button'], 'UPDATE')
+
+    def test_the_menu_closed_line(self):
+        ls = school.Lessons()
+        ls.feed('[UZUQS] MENU open (from driving)\n[UZUQS] MENU closed\n')
+        self.assertFalse(ls.menu)
+
+
 class FindTheZip(unittest.TestCase):
     """A tester's friend, 17 Dec 2026: the zip in Downloads, the school not shown: a browser renames it ("... (1).zip"),
     Windows can have Downloads elsewhere, a download can stop short."""
@@ -214,8 +240,19 @@ class FindTheZip(unittest.TestCase):
         self.assertEqual(school.found(), p)
         self.assertIsNone(school.near_miss())
 
+    def test_an_older_versions_zip(self):
+        """0.9.1's zip still in Downloads, 0.9.3 wanted: another version, not a download cut short (18 Dec 2026)."""
+        with mock.patch.dict(school.PACKAGE, version='0.9.3', file='SapporoTeineRallySchool-0.9.3-acrdaily.zip'):
+            self.put('SapporoTeineRallySchool-0.9.1-acrdaily.zip', 99)
+            sc = school.School(NS(s={}))
+            sc.state = lambda now=None: 'none'
+            d = downloads.Downloads(NS(school=sc, root=NS(after=lambda *x: None)))
+            words = d.status(('school', 'uzu'))['words']
+        self.assertIn('not the school version 0.9.3', words)
+        self.assertNotIn('did not finish', words)
+
     def test_cut_short_or_still_coming(self):
-        p = self.put('SapporoTeineRallySchool-0.9.1-acrdaily.zip.crdownload', 40)
+        p = self.put('SapporoTeineRallySchool-%s-acrdaily.zip.crdownload' % school.PACKAGE['version'], 40)
         self.assertIsNone(school.found())
         self.assertEqual(school.near_miss(), (p, 40))
         sc = school.School(NS(s={}))
@@ -504,7 +541,8 @@ class DownloadsRow(unittest.TestCase):
         sc.busy, sc.state = None, (lambda: 'ready')
         self.assertEqual((d.status(key)['state'], d.status(key)['remove']), ('ready', True))
         self.assertEqual(d.name(key), school.NAME)
-        with mock.patch.object(school, 'available', return_value=False):
+        with mock.patch.object(school, 'available', return_value=False), \
+                mock.patch.object(school, 'downloads_dirs', return_value=[]):     # (not this PC's own Downloads)
             sc.state = lambda: 'none'
             st = d.status(key)
             self.assertEqual(st['state'], 'no', 'its zip not here: nothing to press')
