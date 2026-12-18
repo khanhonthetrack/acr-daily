@@ -6,6 +6,8 @@ The SCHOOL page: what it is, whether it is in the game (school.state), how far i
 TRACKS does it: downloading only in the app, the user 16 Dec 2026), START (the school's own card on the game's PROFILE
 page pressed by the mod: its entry picker, the car and the tyres, then the school), WATCH (the others driving freely
 there, FREE CAM first: watch.py's kind 'school') and who is driving freely there now (the live relay)."""
+import os
+
 from . import school as school_mod
 from .i18n import _
 from .ingamekit import (ACC, ACC_TEXT, BG, FG2, GOOD, LINE2, MUTED, PAGE_W, SOFT, WHITE, bar, box, btn, chip, col, img,
@@ -54,6 +56,58 @@ def _face(photo, kick, title, lines, chip_words, chip_bg, w):
     return stack(back, words)
 
 
+SIGN = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'photos', 'school-sign.png')
+ART_V = 1                              # (a new drawing: a new file, the game's cached texture not reused)
+
+
+def school_art(w, h, sign_w=0.74, sign_top=0.16, dim=0.38, sign_x=None):
+    """The SCHOOL's picture (the user, 18 Dec 2026: "Redesign the sign of the school tile ... Merge or use the new one
+    how you see fit"): the school's photo (cones, its Peugeot), darkened, with the school's own sign (photos/school-sign
+    .png: SAPPORO TEINE, RALLY SCHOOL, MT. TEINE) over its upper middle, a soft shadow under it. -> the PNG's path, made
+    once; None without Pillow or the photo."""
+    try:
+        from PIL import Image, ImageFilter
+    except ImportError:
+        return None
+    from . import settings
+    out = os.path.join(settings.DIR, 'pics', 'school-art-v%d-%dx%d-%d-%d-%s.png' % (ART_V, w, h, round(sign_w * 100),
+                                                                                   round(sign_top * 100), sign_x))
+    if os.path.exists(out):
+        return out
+    base = picture('school-uzu', w, h)
+    if not base or not os.path.isfile(SIGN):
+        return None
+    try:
+        im = Image.open(base).convert('RGBA')
+        im = Image.blend(im, Image.new('RGBA', im.size, (0, 0, 0, 255)), dim)
+        sign = Image.open(SIGN).convert('RGBA')
+        sw = round(w * sign_w)
+        sign = sign.resize((sw, round(sign.height * sw / sign.width)), Image.LANCZOS)
+        x, y = ((w - sign.width) // 2 if sign_x is None else int(sign_x)), round(h * sign_top)
+        shadow = Image.new('RGBA', im.size, (0, 0, 0, 0))
+        shadow.paste((0, 0, 0, 170), (x + 6, y + 10, x + sign.width + 6, y + sign.height + 10), sign.split()[3])
+        im.alpha_composite(shadow.filter(ImageFilter.GaussianBlur(10)))
+        im.alpha_composite(sign, (x, y))
+        os.makedirs(os.path.dirname(out), exist_ok=True)
+        im.convert('RGB').save(out + '.tmp.png')
+        os.replace(out + '.tmp.png', out)
+        return out
+    except OSError:
+        return None
+
+
+def _school_face(lines, chip_words, chip_bg, w):
+    """The SCHOOL tile: its sign on the photo says what it is; under it whose it is and what is in it."""
+    art = school_art(w, MENU_H)
+    back = img(art, w, MENU_H) if art else size(box(None, bg=BLACK), w=w, h=MENU_H)
+    words = col(row(chip(chip_words, fg=BG, bg=chip_bg), sp(fill=1)),
+                sp(h=1, fill=1),
+                txt(_('PRACTICE') + '  ·  ' + _('BY %s') % school_mod.AUTHOR.upper(), 16, 'bold', ACC_TEXT, sp=240, sh=True),
+                *[txt(x, 18, 'semi', SOFT, wrap=True, sh=True, pad=[0, 4, 0, 0]) for x in lines if x],
+                pad=[30, 24, 30, 26], al='f', va='f')
+    return stack(back, words)
+
+
 def menu(ig):
     w = int((PAGE_W - 24) / 2)
     lc = getattr(ig.app, 'licences', None)
@@ -77,12 +131,11 @@ def menu(ig):
     # Dec 2026: "just write COMING SOON. But if someone actually has the zip from google drive they can click it")
     open_ = soon_open(sc)
     if open_:
-        sch = _face('school-uzu', _('PRACTICE'), _('SCHOOL'),
-                    [_('SAPPORO TEINE RALLY SCHOOL by %s: lessons with cones and an instructor, and free driving with '
-                       'everyone in it.') % school_mod.AUTHOR, school_state],
-                    _('NEW') if st in ('ready', 'update') else school_state, WHITE if st == 'ready' else 'FFD60A', w)
+        sch = _school_face([_('Lessons with cones and an instructor, free driving with everyone, SCHOOL DAILY and the '
+                              "day's tasks."), school_state],
+                           _('NEW') if st in ('ready', 'update') else school_state, WHITE if st == 'ready' else 'FFD60A', w)
     else:
-        sch = _face('school-uzu', _('PRACTICE'), _('SCHOOL'), [_('Coming soon')], _('COMING SOON'), 'A1A1AA', w)
+        sch = _school_face([_('Coming soon')], _('COMING SOON'), 'A1A1AA', w)
     # (the tile opens the SCHOOL page: DRIVE, WATCH, SCHOOL DAILY, the tasks, the map and its signs; the user, 17 Dec
     # 2026, "create a page for school")
     return row(btn(tab_id(TAB, 'sub', 'licences'), c=lic, bg=BG, hov=ACC, p=[3, 3, 3, 3], fill=1),
@@ -107,13 +160,16 @@ HALF_W = int((PAGE_W - 30) / 2)
 
 
 def _hero(ig):
-    pic = picture('school-uzu', PAGE_W, HERO_H)
-    back = img(pic, PAGE_W, HERO_H) if pic else size(box(None, bg=BLACK), w=PAGE_W, h=HERO_H)
-    words = col(txt(_('PRACTICE') + '  ·  ' + _('SCHOOL'), 16, 'bold', ACC_TEXT, sp=240, sh=True),
+    """The school's sign on its photo, and whose it is, plainly (the user, 18 Dec 2026: "remember to write credits to
+    Uzu Rally Lab")."""
+    art = school_art(PAGE_W, HERO_H, sign_w=0.25, sign_top=0.08, dim=0.45, sign_x=34)
+    back = img(art, PAGE_W, HERO_H) if art else size(box(None, bg=BLACK), w=PAGE_W, h=HERO_H)
+    credit = col(txt(_('SCHOOL, STAGE AND LESSONS BY'), 14, 'bold', SOFT, sp=200, sh=True, al='r'),
+                 txt(school_mod.AUTHOR, 40, 'bold', WHITE, sh=True, al='r'))
+    words = col(row(sp(fill=1), credit, va='t'),       # (the top left is the sign's)
                 sp(h=1, fill=1),
-                txt(school_mod.NAME, 58, 'bold', WHITE, sh=True),
                 txt(_('By %s · Hokkaido, Japan · its own mode: nothing here counts for the dailies') % school_mod.AUTHOR,
-                    18, 'semi', SOFT, sh=True, pad=[0, 4, 0, 0]),
+                    18, 'semi', SOFT, sh=True),
                 pad=[34, 22, 34, 20], al='f', va='f')
     return size(stack(back, words), w=PAGE_W, h=HERO_H)
 

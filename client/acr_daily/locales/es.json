@@ -3586,5 +3586,8 @@
  "%d GB free needed on the game's drive.": "Hacen falta %d GB libres en el disco del juego.",
  "Downloading…": "Descargando…",
  "Making the stage on your PC…": "Creando el tramo en tu PC…",
- "School %s is out: download %s from the link you were given into your Downloads folder, then UPDATE shows here.": "Ya está la escuela %s: descarga %s desde el enlace que te dieron en tu carpeta Descargas y aquí aparecerá ACTUALIZAR."
+ "School %s is out: download %s from the link you were given into your Downloads folder, then UPDATE shows here.": "Ya está la escuela %s: descarga %s desde el enlace que te dieron en tu carpeta Descargas y aquí aparecerá ACTUALIZAR.",
+ "SCHOOL, STAGE AND LESSONS BY": "ESCUELA, TRAMO Y LECCIONES DE",
+ "Lessons with cones and an instructor, free driving with everyone, SCHOOL DAILY and the day's tasks.": "Lecciones con conos e instructor, conducción libre con todos, el SCHOOL DAILY y las tareas del día.",
+ "BY %s": "DE %s"
 }

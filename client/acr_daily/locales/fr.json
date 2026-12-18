@@ -3586,5 +3586,8 @@
  "%d GB free needed on the game's drive.": "%d Go libres nécessaires sur le disque du jeu.",
  "Downloading…": "Téléchargement…",
  "Making the stage on your PC…": "Fabrication de la spéciale sur ton PC…",
- "School %s is out: download %s from the link you were given into your Downloads folder, then UPDATE shows here.": "L'école %s est sortie : télécharge %s depuis le lien que tu as reçu dans ton dossier Téléchargements, puis METTRE À JOUR apparaît ici."
+ "School %s is out: download %s from the link you were given into your Downloads folder, then UPDATE shows here.": "L'école %s est sortie : télécharge %s depuis le lien que tu as reçu dans ton dossier Téléchargements, puis METTRE À JOUR apparaît ici.",
+ "SCHOOL, STAGE AND LESSONS BY": "ÉCOLE, SPÉCIALE ET LEÇONS PAR",
+ "Lessons with cones and an instructor, free driving with everyone, SCHOOL DAILY and the day's tasks.": "Des leçons avec cônes et instructeur, de la conduite libre avec tout le monde, le SCHOOL DAILY et les tâches du jour.",
+ "BY %s": "PAR %s"
 }

@@ -3530,5 +3530,8 @@
  "%d GB free needed on the game's drive.": "%d GB szabad hely kell a játék meghajtóján.",
  "Downloading…": "Letöltés…",
  "Making the stage on your PC…": "A szakasz készül a gépeden…",
- "School %s is out: download %s from the link you were given into your Downloads folder, then UPDATE shows here.": "Megjelent az iskola %s verziója: töltsd le a %s fájlt a kapott linkről a Letöltések mappádba, és itt megjelenik a FRISSÍTÉS."
+ "School %s is out: download %s from the link you were given into your Downloads folder, then UPDATE shows here.": "Megjelent az iskola %s verziója: töltsd le a %s fájlt a kapott linkről a Letöltések mappádba, és itt megjelenik a FRISSÍTÉS.",
+ "SCHOOL, STAGE AND LESSONS BY": "AZ ISKOLA, A SZAKASZ ÉS A LECKÉK KÉSZÍTŐJE",
+ "Lessons with cones and an instructor, free driving with everyone, SCHOOL DAILY and the day's tasks.": "Leckék bójákkal és oktatóval, szabad vezetés mindenkivel, SCHOOL DAILY és a nap feladatai.",
+ "BY %s": "KÉSZÍTETTE: %s"
 }

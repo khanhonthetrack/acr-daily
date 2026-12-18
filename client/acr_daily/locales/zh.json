@@ -3530,5 +3530,8 @@
  "%d GB free needed on the game's drive.": "游戏所在磁盘需要 %d GB 可用空间。",
  "Downloading…": "正在下载…",
  "Making the stage on your PC…": "正在你的电脑上制作赛段…",
- "School %s is out: download %s from the link you were given into your Downloads folder, then UPDATE shows here.": "学校 %s 已发布：请通过你收到的链接把 %s 下载到你的“下载”文件夹，然后这里会出现更新。"
+ "School %s is out: download %s from the link you were given into your Downloads folder, then UPDATE shows here.": "学校 %s 已发布：请通过你收到的链接把 %s 下载到你的“下载”文件夹，然后这里会出现更新。",
+ "SCHOOL, STAGE AND LESSONS BY": "学校、赛段与课程制作",
+ "Lessons with cones and an instructor, free driving with everyone, SCHOOL DAILY and the day's tasks.": "有锥桶和教练的课程、和大家一起自由驾驶、SCHOOL DAILY 以及当天的任务。",
+ "BY %s": "制作：%s"
 }

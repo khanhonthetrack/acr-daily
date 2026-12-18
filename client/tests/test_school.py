@@ -225,7 +225,7 @@ class FindTheZip(unittest.TestCase):
         self.d = tempfile.mkdtemp()
         for p in (mock.patch.object(school, 'downloads_dirs', return_value=[self.d]),
                   mock.patch.object(school, '_cache', return_value=os.path.join(self.d, 'no', 'cache.zip')),
-                  mock.patch.dict(school.PACKAGE, size=100)):
+                  mock.patch.dict(school.PACKAGE, size=100, url=None)):     # (as before it had a link)
             p.start()
             self.addCleanup(p.stop)
 

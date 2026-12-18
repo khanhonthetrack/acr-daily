@@ -3530,5 +3530,8 @@
  "%d GB free needed on the game's drive.": "ゲームのドライブに%d GBの空きが必要です。",
  "Downloading…": "ダウンロード中…",
  "Making the stage on your PC…": "PC上でステージを作成しています…",
- "School %s is out: download %s from the link you were given into your Downloads folder, then UPDATE shows here.": "スクール%sが出ました：受け取ったリンクから%sをダウンロードフォルダーにダウンロードすると、ここにアップデートが表示されます。"
+ "School %s is out: download %s from the link you were given into your Downloads folder, then UPDATE shows here.": "スクール%sが出ました：受け取ったリンクから%sをダウンロードフォルダーにダウンロードすると、ここにアップデートが表示されます。",
+ "SCHOOL, STAGE AND LESSONS BY": "スクール・ステージ・レッスン制作",
+ "Lessons with cones and an instructor, free driving with everyone, SCHOOL DAILY and the day's tasks.": "コーンとインストラクターのレッスン、みんなでのフリー走行、SCHOOL DAILY、その日のタスク。",
+ "BY %s": "制作：%s"
 }

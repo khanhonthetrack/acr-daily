@@ -48,9 +48,12 @@ LEVEL = 'AcrXsUzuSchool'
 # this very file. With its address here, the app downloads it.
 # 0.9.1 (17 Dec 2026, after our notes): its own stage list name (REGISTRY) and ACR_GAME_DIR set by its script itself;
 # own_registry and script_env stay for a 0.9.0 install being updated and for safety.
-# (0.9.3, uzu 18 Dec 2026: the time attack's clock fixed, lessons stutter less; its installer as 0.9.1's)
+# (0.9.3, uzu 18 Dec 2026: the time attack's clock fixed, lessons stutter less; its installer as 0.9.1's. Hosted by
+# ACR Daily on its GitHub releases, uzu's thumbs up the same day: INSTALL downloads it, no private link any more)
 PACKAGE = {'version': '0.9.3', 'file': 'SapporoTeineRallySchool-0.9.3-acrdaily.zip', 'size': 553145580,
-           'sha256': 'a33f9bf342836c2343880c137b589acce5a918035b16b9dc057f83b20c1a6040', 'url': None}
+           'sha256': 'a33f9bf342836c2343880c137b589acce5a918035b16b9dc057f83b20c1a6040',
+           'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/school-0.9.3/'
+                  'SapporoTeineRallySchool-0.9.3-acrdaily.zip'}
 SCRIPT = 'school-install.ps1'
 RECORD = 'SapporoTeineRallySchool.install.json'      # (in ~mods: what the script put in, with each file's SHA-256)
 PLAIN = 'zz_acrxs_registry_P'                        # (the kit's name for a stage list: London's too)
@@ -255,6 +258,13 @@ def available():
     return bool(PACKAGE.get('url') or found())
 
 
+def _drop(p):
+    try:
+        os.remove(p)
+    except OSError:
+        pass
+
+
 def _fetch(stop, tell):
     """The package downloaded into the app's folder (its address set only)."""
     import urllib.request
@@ -456,6 +466,8 @@ def install(game, tell=None, stop=None, popen=subprocess.Popen, run=None):
                 raise SchoolError('package')
             z = _fetch(stop, lambda f: tell(_('Downloading…'), 0.05 * f))
         if _sha(z, stop, lambda f: tell(_('Checking the package…'), 0.05 + 0.03 * f)) != PACKAGE['sha256']:
+            if z == _cache():
+                _drop(z)                           # (the app's own download, spoilt: fetched afresh next time)
             raise SchoolError('package', 'not the package expected')
         root = os.path.join(work, 'package')
         shutil.rmtree(root, ignore_errors=True)
@@ -488,6 +500,8 @@ def install(game, tell=None, stop=None, popen=subprocess.Popen, run=None):
         finally:
             put_back(game)
         tell(_('Installing…'), 1.0)
+        if z == _cache():
+            _drop(z)                               # (the app's own download: in the game now, 553 MB not kept)
         return got
     except (zipfile.BadZipFile, OSError) as e:
         raise SchoolError('error', str(e))
