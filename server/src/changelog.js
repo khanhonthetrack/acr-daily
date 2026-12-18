@@ -75,6 +75,13 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.2.22', date: '2026-12-18', title: N_("The rally school starts with remixed stages"), photo: 'school-uzu',
+    changes: [
+      FIX(N_("SAPPORO TEINE RALLY SCHOOL with remixed stages installed: the app brings ACR Remixer's tables up to date, so the school starts instead of crashing.")),
+      BETTER(N_("If the school isn't in the game's list of stages yet, PRACTICE says so instead of starting it: close the game and ACR Daily adds it.")),
+    ],
+  },
+  {
     version: '0.2.21', date: '2026-12-18', title: N_("Service parks that repair, CUSTOM events in sessions"), photo: 'greece',
     changes: [
       FIX(N_("World Rally Series: your car reaches the service parks before SS4 and SS6 with its damage, and their time goes on repairs.")),

@@ -4163,5 +4163,8 @@ export default {
  "The break's countdown no longer jumps straight to your turn when your PC's clock is corrected.": "电脑时钟被校正时，休息的倒计时不再直接跳到你的出发时间。",
  "SAPPORO TEINE RALLY SCHOOL with London installed: both go in the game's stage list, and the school starts instead of crashing.": "同时安装伦敦和 SAPPORO TEINE RALLY SCHOOL：两者都进入游戏的赛段列表，学校能正常启动而不再崩溃。",
  "CUSTOM events in several sessions: the results add up across them, by each driver's best start or average. Set it up on the website.": "分多场进行的 CUSTOM 赛事：各场成绩合并，按每位车手最好的一次出发或平均计算。在网站上设置。",
- "CUSTOM events can send their results to the maker's own website, as rallies and championships do.": "CUSTOM 赛事可以把成绩发送到创建者自己的网站，与拉力赛和锦标赛相同。"
+ "CUSTOM events can send their results to the maker's own website, as rallies and championships do.": "CUSTOM 赛事可以把成绩发送到创建者自己的网站，与拉力赛和锦标赛相同。",
+ "The rally school starts with remixed stages": "装了混编赛段也能启动拉力学校",
+ "SAPPORO TEINE RALLY SCHOOL with remixed stages installed: the app brings ACR Remixer's tables up to date, so the school starts instead of crashing.": "安装了混编赛段的 SAPPORO TEINE RALLY SCHOOL：应用会更新 ACR Remixer 的表格，学校能正常启动而不再崩溃。",
+ "If the school isn't in the game's list of stages yet, PRACTICE says so instead of starting it: close the game and ACR Daily adds it.": "如果学校还不在游戏的赛段列表中，PRACTICE 会提示而不是启动它：关闭游戏，ACR Daily 会把它加进去。"
 };

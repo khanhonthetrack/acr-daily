@@ -4163,5 +4163,8 @@ export default {
  "The break's countdown no longer jumps straight to your turn when your PC's clock is corrected.": "PC の時計が修正されたときに、休憩のカウントダウンがいきなり自分の番に飛ばなくなりました。",
  "SAPPORO TEINE RALLY SCHOOL with London installed: both go in the game's stage list, and the school starts instead of crashing.": "ロンドンと一緒に SAPPORO TEINE RALLY SCHOOL を入れても、両方がゲームのステージ一覧に入り、スクールはクラッシュせずに始まります。",
  "CUSTOM events in several sessions: the results add up across them, by each driver's best start or average. Set it up on the website.": "複数セッションの CUSTOM イベント: 各ドライバーのベスト出走または平均で、セッションをまたいで結果を合算します。設定はウェブサイトで。",
- "CUSTOM events can send their results to the maker's own website, as rallies and championships do.": "CUSTOM イベントの結果を作成者のウェブサイトに送れるようになりました。ラリーや選手権と同じです。"
+ "CUSTOM events can send their results to the maker's own website, as rallies and championships do.": "CUSTOM イベントの結果を作成者のウェブサイトに送れるようになりました。ラリーや選手権と同じです。",
+ "The rally school starts with remixed stages": "リミックスステージがあってもラリースクールが起動",
+ "SAPPORO TEINE RALLY SCHOOL with remixed stages installed: the app brings ACR Remixer's tables up to date, so the school starts instead of crashing.": "リミックスステージを入れた状態の SAPPORO TEINE RALLY SCHOOL: アプリが ACR Remixer のテーブルを最新にするので、スクールはクラッシュせずに始まります。",
+ "If the school isn't in the game's list of stages yet, PRACTICE says so instead of starting it: close the game and ACR Daily adds it.": "スクールがまだゲームのステージ一覧に入っていないときは、PRACTICE が起動せずにそう伝えます: ゲームを閉じれば ACR Daily が追加します。"
 };

@@ -4199,5 +4199,8 @@ export default {
  "The break's countdown no longer jumps straight to your turn when your PC's clock is corrected.": "La cuenta atrás de la pausa ya no salta directamente a tu turno cuando se corrige el reloj de tu PC.",
  "SAPPORO TEINE RALLY SCHOOL with London installed: both go in the game's stage list, and the school starts instead of crashing.": "SAPPORO TEINE RALLY SCHOOL con Londres instalado: los dos entran en la lista de tramos del juego y la escuela arranca en vez de bloquearse.",
  "CUSTOM events in several sessions: the results add up across them, by each driver's best start or average. Set it up on the website.": "Eventos CUSTOM en varias sesiones: los resultados se suman entre ellas, por la mejor salida o la media de cada piloto. Se configura en la web.",
- "CUSTOM events can send their results to the maker's own website, as rallies and championships do.": "Los eventos CUSTOM pueden enviar sus resultados a la web de su creador, como hacen los rallys y los campeonatos."
+ "CUSTOM events can send their results to the maker's own website, as rallies and championships do.": "Los eventos CUSTOM pueden enviar sus resultados a la web de su creador, como hacen los rallys y los campeonatos.",
+ "The rally school starts with remixed stages": "La escuela de rally arranca con tramos remezclados",
+ "SAPPORO TEINE RALLY SCHOOL with remixed stages installed: the app brings ACR Remixer's tables up to date, so the school starts instead of crashing.": "SAPPORO TEINE RALLY SCHOOL con tramos remezclados instalados: la app pone al día las tablas de ACR Remixer y la escuela arranca en vez de bloquearse.",
+ "If the school isn't in the game's list of stages yet, PRACTICE says so instead of starting it: close the game and ACR Daily adds it.": "Si la escuela aún no está en la lista de tramos del juego, PRACTICE lo dice en vez de abrirla: cierra el juego y ACR Daily la añade."
 };

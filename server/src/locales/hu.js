@@ -4163,5 +4163,8 @@ export default {
  "The break's countdown no longer jumps straight to your turn when your PC's clock is corrected.": "A szünet visszaszámlálása már nem ugrik egyből a te körödre, ha a géped óráját korrigálják.",
  "SAPPORO TEINE RALLY SCHOOL with London installed: both go in the game's stage list, and the school starts instead of crashing.": "SAPPORO TEINE RALLY SCHOOL Londonnal együtt telepítve: mindkettő bekerül a játék gyorsasági listájába, és az iskola elindul összeomlás helyett.",
  "CUSTOM events in several sessions: the results add up across them, by each driver's best start or average. Set it up on the website.": "CUSTOM események több futamban: az eredmények összeadódnak, minden versenyző legjobb rajtja vagy átlaga szerint. A weboldalon állítható be.",
- "CUSTOM events can send their results to the maker's own website, as rallies and championships do.": "A CUSTOM események elküldhetik az eredményeiket a készítő saját weboldalára, ahogy a ralik és a bajnokságok."
+ "CUSTOM events can send their results to the maker's own website, as rallies and championships do.": "A CUSTOM események elküldhetik az eredményeiket a készítő saját weboldalára, ahogy a ralik és a bajnokságok.",
+ "The rally school starts with remixed stages": "A raliiskola remixelt gyorsaságikkal is elindul",
+ "SAPPORO TEINE RALLY SCHOOL with remixed stages installed: the app brings ACR Remixer's tables up to date, so the school starts instead of crashing.": "SAPPORO TEINE RALLY SCHOOL telepített remixelt gyorsaságikkal: az app frissíti az ACR Remixer táblázatait, így az iskola elindul összeomlás helyett.",
+ "If the school isn't in the game's list of stages yet, PRACTICE says so instead of starting it: close the game and ACR Daily adds it.": "Ha az iskola még nincs a játék gyorsasági listájában, a PRACTICE ezt jelzi indítás helyett: zárd be a játékot, és az ACR Daily hozzáadja."
 };
