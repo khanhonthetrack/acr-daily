@@ -71,7 +71,8 @@ export const hookView = (l) => (l.site_hook ? { set: true, url: l.site_hook, key
 export const testPayload = (l, site, now) => ({ type: 'test', delivery: `test-${l.id}-${now}`, sent: new Date(now).toISOString(),
   message: 'ACR Daily: this address will get each event\'s results once it closes.',
   championship: l.kind === 'league' ? { id: l.id, name: l.name, url: `${site}/l/${l.id}` } : null,
-  rally: l.kind === 'event' ? { id: l.id, name: l.name } : null });
+  // (a CUSTOM event's holder, kind 'live': cust<id>, #153)
+  rally: l.kind === 'event' || l.kind === 'live' ? { id: l.id, name: l.name } : null });
 
 /** {url} sets the address (a key made the first time; {newKey: true} makes another), {test} sends a test delivery,
  *  {remove} stops them. l: the leagues row (a championship, or a rally's holder). -> [status, body]. */

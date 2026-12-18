@@ -95,6 +95,50 @@ test('made on the website, listed; a private one: its code to see and register; 
   assert.equal((await custom(f, '/api/custom', ANN, NOW, form())).status, 409);
 });
 
+test('its results to its maker\'s website (#153): only the maker sets it and sees it; sent once it has closed', async () => {
+  const { createHmac } = await import('node:crypto');
+  const { siteHookTick } = await import('../src/sitehooks.js');
+  const worker = (await import('../src/index.js')).default;
+  const f = world();
+  f.env.SITE_URL = 'https://acrdaily.com';
+  const got = [];
+  const fetchFn = async (u, o) => { got.push({ url: u, headers: o.headers, body: o.body }); return new Response('', { status: 200 }); };
+  const hook = async (me, body, now = NOW) => {
+    const { url, req: r } = req(`/api/custom/${id}/sitehook`, body);
+    const res = await customApi(r, f.env, url.pathname, url, player(f.db, me), true, now, fetchFn);
+    return { status: res.status, body: await res.json() };
+  };
+  const id = (await custom(f, '/api/custom', ANN, NOW, form({ public: false, name: 'Locke Cup R1' }))).body.id;
+  assert.deepEqual((await custom(f, `/api/custom/${id}`, ANN)).body.siteHook, { set: false });
+  assert.equal((await hook(BEN, { url: 'https://cup.example.org/acr' })).status, 403);
+  assert.equal((await hook(ANN, { url: 'http://cup.example.org/acr' })).status, 400);
+  const set = await hook(ANN, { url: 'https://cup.example.org/acr' });
+  assert.equal(set.status, 200, JSON.stringify(set.body));
+  assert.equal(set.body.siteHook.url, 'https://cup.example.org/acr');
+  assert.deepEqual((await custom(f, `/api/custom/${id}`, ANN)).body.siteHook, set.body.siteHook);
+  assert.equal((await custom(f, `/api/custom/${id}`, BEN)).body.siteHook, undefined, 'nobody else sees it');
+  const t = await hook(ANN, { test: true });
+  assert.equal(t.status, 200);
+  assert.equal(got[0].headers['X-ACR-Signature'], 'sha256=' + createHmac('sha256', set.body.siteHook.key).update(got[0].body).digest('hex'));
+  assert.equal(JSON.parse(got[0].body).rally.name, 'Locke Cup R1');
+  // run: Ben in, the session published at the start; after its close (and grace) the results go, once
+  const code = (await custom(f, `/api/custom/${id}`, ANN)).body.code;
+  const S = `/api/liverallies/cu${id}/${START}`;
+  assert.equal((await live(f, `${S}/signup`, BEN, NOW, { car: 'Skoda Fabia RS Rally2', code })).status, 200);
+  const evId = (await live(f, S, BEN, START + MIN)).body.eventId;
+  assert.ok(evId);
+  const call = (p) => worker.fetch(new Request('https://acrdaily.com' + p), f.env, { waitUntil() {} });
+  assert.deepEqual(await siteHookTick(f.env, START + MIN, call, fetchFn), [], 'still under way');
+  f.db.prepare('UPDATE league_events SET closes = ? WHERE id = ?').run(START + MIN, evId);
+  const later = START + 4 * H;
+  assert.deepEqual(await siteHookTick(f.env, later, call, fetchFn), [{ event: evId, status: 200, done: true }]);
+  const d = got.at(-1);
+  assert.equal(d.url, 'https://cup.example.org/acr');
+  assert.equal(d.headers['X-ACR-Event'], 'event.results');
+  assert.equal(JSON.parse(d.body).event.id, evId);
+  assert.deepEqual(await siteHookTick(f.env, later + 5 * MIN, call, fetchFn), [], 'once');
+});
+
 test('TV for everyone (the user, 6 Dec 2026): a public one under way in WATCH LIVE; a private one: its code to watch', async () => {
   const f = world();
   const pub = (await custom(f, '/api/custom', ANN, NOW, form())).body.id;

@@ -471,7 +471,7 @@ export const DRIVER_ROW = "COALESCE(u.role, 'driver') = 'driver'";
 const sessionRow = (env, key, starts) => env.DB.prepare('SELECT * FROM live_sessions WHERE series = ? AND starts = ?').bind(key, starts).first();
 
 /** The series' holder (a hidden league of kind 'live', run by ACR Daily), made the first time. */
-const holderStmt = (env, s, now) => env.DB.prepare(`INSERT OR IGNORE INTO leagues (id, name, about, owner, public, code, created, kind, official)
+export const holderStmt = (env, s, now) => env.DB.prepare(`INSERT OR IGNORE INTO leagues (id, name, about, owner, public, code, created, kind, official)
   VALUES (?, ?, ?, ?, 0, ?, ?, 'live', 1)`).bind(s.holder, s.name, s.about, OFFICIAL_OWNER.id, newCode(), now);
 
 /** Publish a session at (or after) its hour, once: its rally drawn, its event made for the drivers signed up, SS1's start

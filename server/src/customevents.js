@@ -28,7 +28,8 @@ import { stageParts } from './conditions.js';
 import { menuName } from './stages.js';
 import { LIMITS, newCode, normCode, showCode, sniffImage, text } from './leagues.js';
 import { checkWithRemix, eventsRows, routesRows } from './leaguesapi.js';
-import { carsOfSeries, classesOf, customLogoUrl, customSeries, DRIVER_ROW, phaseOf, timesOf } from './liverallies.js';
+import { carsOfSeries, classesOf, customLogoUrl, customSeries, DRIVER_ROW, holderStmt, phaseOf, timesOf } from './liverallies.js';
+import { hookView, siteHookSetting } from './sitehooks.js';
 import { localNotes } from './copilot.js';
 import { lang, registerData, t, tq, ts } from './i18n.js';
 import { BUILDER_JS, IMPORT_JS, shell } from './leaguepages.js';
@@ -145,6 +146,10 @@ async function oneOut(env, id, sid, now, code) {
   out.hide = hide;
   out.cars = carsOfSeries(s).map((c) => ({ name: c.name, id: c.id, cls: c.cls }));
   if (mine) { out.code = s.code; out.showCode = showCode(s.code); out.form = { event: { name: s.name, ...specForm(s.spec) } }; }
+  if (mine && !s.champ) {                              // (its results sent to its maker's website: theirs only, #153)
+    const l = await env.DB.prepare('SELECT site_hook, site_hook_key FROM leagues WHERE id = ?').bind(s.holder).first();
+    out.siteHook = l ? hookView(l) : { set: false };
+  }
   return out;
 }
 /** The builder's event from a spec (to edit it). */
@@ -195,7 +200,7 @@ export async function champFor(env, sid, b) {
 }
 
 /** /api/custom...: a Response, or null when the path isn't one. me: the signed-in player row or null. */
-export async function customApi(req, env, path, url, me, sameOrigin, now = Date.now()) {
+export async function customApi(req, env, path, url, me, sameOrigin, now = Date.now(), fetchFn = fetch) {
   if (path !== '/api/custom' && !path.startsWith('/api/custom/')) return null;
   const post = req.method === 'POST';
   const sid = me ? me.steam_id : null;
@@ -258,6 +263,17 @@ export async function customApi(req, env, path, url, me, sameOrigin, now = Date.
         .bind(id, c.value.type, bytes.buffer.slice(bytes.byteOffset, bytes.byteOffset + bytes.byteLength), now),
       env.DB.prepare('UPDATE custom_events SET logo = ?, updated = ? WHERE id = ?').bind(now, now, id)]);
     return json({ logo: customLogoUrl({ id, logo: now }) });
+  }
+  // its results sent to its maker's own website once it closes (#153, lockekazumaru, 18 Dec 2026: "Webhook support for
+  // Custom Events"): kept on its holder as a rally's (src/sitehooks.js; siteHookTick sends them), any time, before or
+  // after its start. A championship's round goes to the championship's website, set on the championship.
+  if (action === 'sitehook') {
+    if (s.champ) return err('a championship\'s round: its results go to the championship\'s website (its settings)', 409);
+    const b = await readBody(req);
+    await holderStmt(env, s, now).run();               // (the holder is made at the start: the setting may come before)
+    const l = await env.DB.prepare('SELECT * FROM leagues WHERE id = ?').bind(s.holder).first();
+    const [status, body] = await siteHookSetting(env, l, b, now, env.SITE_URL || url.origin, fetchFn);
+    return json(body, status);
   }
   if (now >= s.starts) return err('it has started: nothing can change now', 409);
   if (action === 'cancel') {
@@ -457,7 +473,7 @@ export function customPage(env, id) {
   return shell(t('Custom event') + ' · ACR Daily', `${CSS}
   <div class="cu" id="p"><div class="empty">${t('Loading…')}</div></div>`, `${LIST_JS()}
   navOn('ranked');
-  var ID=${JSON.stringify(id)},Q=new URLSearchParams(location.search),CODE=Q.get('code')||'',E=null,V=null;function QC(){return CODE?'?code='+encodeURIComponent(CODE):''}
+  var ID=${JSON.stringify(id)},Q=new URLSearchParams(location.search),CODE=Q.get('code')||'',E=null,V=null,SHD=null;function QC(){return CODE?'?code='+encodeURIComponent(CODE):''}
   function base(){return '/api/liverallies/'+E.key+'/'+E.starts}
   function act(path,body){return api(base()+'/'+path,body).then(function(v){V=v;draw()},function(e){alert(e.message)})}
   function who(p){var s=el('span');if(!p)return s;var a=el('a',null,p.name||'?');a.href='/d/'+p.steamId;s.appendChild(a);return s}
@@ -475,11 +491,28 @@ export function customPage(env, id) {
       if(e.phase!=='running'&&e.phase!=='over'&&!e.cancelled){var ed=el('a','btn ghost small',${tq('Edit')});ed.href='/c/'+e.id+'/edit';tools.appendChild(ed);
         var cn=el('button','btn ghost small',${tq('Call it off')});cn.onclick=function(){if(confirm(${tq('Call this event off? Nobody can register or drive it.')}))api('/api/custom/'+e.id+'/cancel',{}).then(load)};tools.appendChild(cn)}
       if(!e.public&&e.code){var inv=location.origin+'/c/'+e.id+'?code='+e.code;add(tools,el('span','note',F(${tq('Code {0} · invite link: {1}')},e.showCode,inv)))}
-      p.appendChild(tools)}
+      p.appendChild(tools);if(e.siteHook)siteBox(p,e)}
     if(e.stagesList){add(p,el('h2',null,${tq('Stages')}));var st=el('table','cut');add(st,add(el('tr'),el('th',null,'SS'),el('th',null,${tq('Stage')}),el('th',null,${tq('Length')}),el('th',null,${tq('Weather')}),el('th',null,${tq('Time of day')})));
       e.stagesList.forEach(function(s){add(st,add(el('tr'),el('td',null,'SS'+s.no),el('td',null,s.name||${tq('hidden until the start')}),el('td',null,s.lengthM?km(s.lengthM):'–'),el('td',null,s.weather?TD(s.weather):'–'),el('td',null,s.time||'–')))});p.appendChild(st)}
     if(V&&V.eventId){var r=el('a','btn',${tq('Standings ›')});r.href='/e/'+V.eventId;r.style.marginTop='16px';p.appendChild(r)}
     signup(p);people(p)}
+  // (its maker: its results sent to their own website once it closes, src/sitehooks.js, #153; as a rally's)
+  function siteBox(p,e){var h=e.siteHook,to='/api/custom/'+e.id+'/sitehook',c=el('div','card');c.style.margin='14px 0';p.appendChild(c);
+    add(c,el('h3',null,${tq('Your website')}),el('p','note',${tq('Sends the rally\'s final results to your site as JSON once it closes. Your site gets a POST signed with the key below.')}));
+    var dl=el('a',null,${tq('How it works')});dl.href='/developers#webhooks';c.appendChild(dl);
+    var r=el('div','row');r.style.cssText='display:flex;gap:10px;flex-wrap:wrap;margin-top:8px';var inp=el('input');inp.type='text';inp.placeholder='https://';inp.style.cssText='flex:1;min-width:240px';
+    inp.value=SHD!=null?SHD:h.set?h.url:'';inp.oninput=function(){SHD=this.value};   // (kept through the page's redraws)
+    var sb=el('button','btn small',h.set?${tq('Save')}:${tq('Connect')});
+    sb.onclick=function(){sb.disabled=true;api(to,{url:inp.value}).then(function(){SHD=null;return load()},function(x){sb.disabled=false;msg('shm',x.message)})};add(r,inp,sb);
+    if(h.set){var tb=el('button','btn ghost small',${tq('Send a test')});tb.onclick=function(){tb.disabled=true;
+        api(to,{test:true}).then(function(){tb.disabled=false;msg('shm',${tq('Sent: your site answered.')},true)},function(x){tb.disabled=false;msg('shm',x.message)})};
+      var rm=el('button','btn ghost small',${tq('Disconnect')});rm.onclick=function(){if(!confirm(${tq('Stop sending results to your website?')}))return;
+        api(to,{remove:true}).then(load,function(x){msg('shm',x.message)})};add(r,tb,rm)}
+    c.appendChild(r);
+    if(h.set){var k=el('div','row');k.style.cssText='display:flex;gap:10px;align-items:center;margin-top:8px';add(k,el('span','muted',${tq('Signing key')}),el('code',null,h.key));
+      var nk=el('button','btn ghost small',${tq('New key')});nk.onclick=function(){if(!confirm(${tq('Make a new key? Your site must use it from now on.')}))return;
+        api(to,{url:h.url,newKey:true}).then(load,function(x){msg('shm',x.message)})};k.appendChild(nk);c.appendChild(k)}
+    add(c,el('div','msg'));c.lastChild.id='shm'}
   function signup(p){if(!V||E.phase!=='signup'&&E.phase!=='upcoming')return;var me=V.me||{},c=V.crew||{};add(p,el('h2',null,${tq('Register')}));
     if(!ME){p.appendChild(steamBtn());return}
     if(E.phase==='upcoming'){add(p,el('p','note',F(${tq('Registration opens {0}.')},hm(E.signupOpens))));return}
