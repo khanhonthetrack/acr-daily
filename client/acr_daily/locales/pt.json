@@ -3592,5 +3592,11 @@
  "It's in the game's ACR DAILY menu.": "Fica no menu ACR DAILY do jogo.",
  "A time on the SCHOOL DAILY leaderboard: +%(daily)d credits. Each daily task: +%(task)d. Up to +%(all)d a day.": "Um tempo no placar SCHOOL DAILY: +%(daily)d créditos. Cada tarefa diária: +%(task)d. Até +%(all)d por dia.",
  "+%d": "+%d",
- "+%d CREDITS": "+%d CRÉDITOS"
+ "+%d CREDITS": "+%d CRÉDITOS",
+ "a new place": "um lugar novo",
+ "BREAK · SS%d is a new rally: main menu, then CONTINUE on RANKED": "PAUSA · a SS%d é um rali novo: menu principal, depois CONTINUAR em RANQUEADO",
+ "break: %s in %s is a new rally, main menu then CONTINUE": "pausa: a %s em %s é um rali novo, menu principal e depois CONTINUAR",
+ "SS%d is in %s, a new rally in the game: leave the results to the main menu, then CONTINUE on RANKED. ACR Daily sets it up and takes you to its Service Park. You join its queue in %s.": "A SS%d é em %s, um rali novo no jogo: saia dos resultados para o menu principal e depois CONTINUAR em RANQUEADO. O ACR Daily prepara e leva você ao parque de assistência. Você entra na fila em %s.",
+ "BREAK · %s next: main menu, then CONTINUE on RANKED": "PAUSA · depois %s: menu principal, então CONTINUAR em RANQUEADO",
+ "Next: SS%d in %s · a break, its queue in %s · main menu, then CONTINUE on RANKED": "Próxima: SS%d em %s · uma pausa, a fila em %s · menu principal, depois CONTINUAR em RANQUEADO"
 }

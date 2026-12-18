@@ -46,13 +46,20 @@ class Clock:
 
     def learn(self, server_ms, sent, got):
         """An answer with the server's `now` (ms), asked at `sent` and in at `got` (time.time()): the offset, kept when
-        its round trip is the quickest so far (or the last one is ten minutes old: clocks drift)."""
+        its round trip is the quickest so far (or the last one is ten minutes old: clocks drift), or when it can't be
+        the same clock any more: the PC's clock set again meanwhile (Windows' time sync), the two offsets further apart
+        than both round trips allow. The break's countdown ran that far behind the server until then: "it jumped from
+        00:20 in break straight into the ready countdown" (issue #151, 18 Dec 2026)."""
         if not isinstance(server_ms, (int, float)) or got < sent:
             return
         rtt = got - sent
-        if self._rtt is None or rtt <= self._rtt or got - self._at > 600:
-            self.offset_ms = server_ms - (sent + got) / 2 * 1000
+        off = server_ms - (sent + got) / 2 * 1000
+        moved = self.known and abs(off - self.offset_ms) > (rtt + (self._rtt or 0)) * 500 + self.SET_AGAIN_MS
+        if self._rtt is None or rtt <= self._rtt or got - self._at > 600 or moved:
+            self.offset_ms = off
             self._rtt, self._at, self.known = rtt, got, True
+
+    SET_AGAIN_MS = 1000            # (more than both round trips' doubt, and this: the PC's clock was set again)
 
     def now_ms(self, wall=None):
         """The server's time now (ms)."""
@@ -326,6 +333,23 @@ def card_line(s, now):
     return ''
 
 
+def new_rally(view, no):
+    """Stage `no` (0-based) of a session opens a rally of its own in the game (leagues.legs: a new place, the World
+    Rally Series' SS6): the game's NEXT STAGE can't go there, the app sets it up from the main menu (CONTINUE on
+    RANKED). -> its place ('Greece'; '' not known), or None when it is the same rally. Nothing said of it at the World
+    Rally Series' change of country: "I didnt trust leaving wales -> menu -> Greece in the breaks" (issue #151)."""
+    stages = ((view or {}).get('event') or {}).get('stages') or []
+    if not 0 < no < len(stages) or not all(isinstance(s, dict) for s in stages):
+        return None
+    try:
+        from . import leagues
+        if not leagues.leg_starts({'stages': stages}, no):
+            return None
+    except Exception:                                  # (a stage the app doesn't know: said as before)
+        return None
+    return str(stages[no].get('rally') or '')
+
+
 def overlay(view, no, now):
     """The timer window before stage `no` of a session (not driving it yet): (status, ms shown, line, colour key) or
     None (no turn known). status: 'wait' (red: the time to my turn at the latest), 'go' (my turn: its time left),
@@ -340,6 +364,8 @@ def overlay(view, no, now):
     if st['phase'] == 'break':
         if no == 0:
             return 'wait', st['left'], _('SS1 · the first turn in %s · get ready') % left(st['left']), 'bad'
+        if new_rally(view, no) is not None:
+            return 'break', st['left'], _('BREAK · SS%d is a new rally: main menu, then CONTINUE on RANKED') % (no + 1), 'slow'
         return 'break', st['left'], _('BREAK · then the SS%d queue') % (no + 1), 'slow'
     ahead = st['ahead']
     words = _("You're next") if ahead <= 1 else n_('%d driver before you', '%d drivers before you', ahead) % ahead
@@ -406,6 +432,14 @@ def gate(view, me, now, following=True, stage_name=None):
             return dict(out, mode='wait', head=_('WAIT'), big=left(st['left']), rule=red,
                         line=_('Get the game ready on SS1: the first turn in %s. You are %s on the start list.') % (
                             left(st['left']), _('first') if not st['ahead'] else '#%d' % (st['ahead'] + 1)))
+        place = new_rally(view, no)
+        if place is not None:                          # (a new rally in the game: from the main menu, issue #151)
+            where = place or _('a new place')
+            return dict(out, mode='break', head=_('BREAK'), big=left(st['left']),
+                        line=_('SS%d is in %s, a new rally in the game: leave the results to the main menu, then '
+                               'CONTINUE on RANKED. ACR Daily sets it up and takes you to its Service Park. You join '
+                               'its queue in %s.') % (no + 1, where, left(st['left'])),
+                        short=_('BREAK · %s next: main menu, then CONTINUE on RANKED') % where)
         return dict(out, mode='break', head=_('BREAK'), big=left(st['left']),
                     line=_('Load SS%d. You join its queue in %s.') % (no + 1, left(st['left'])),
                     short=_('BREAK · then the SS%d queue') % (no + 1))
@@ -498,9 +532,14 @@ def bar_state(info, views, now, follow=None, driving=None, name_of=lambda k: k, 
     if st['phase'] == 'late':
         return dict(out, chip=ss, tone='bad', words=title + '  ·  ' + _('turn missed: to the end of the queue'))
     if st['phase'] == 'break':
-        return dict(out, chip=ss, tone='slow', words=title + '  ·  ' + (_('the first turn comes soon: get ready') if st['no'] == 0
-                                                                           else _('break, then the %s queue') % ss),
-                    label=_('IN'), time=left(st['left']))
+        place = new_rally(v, st['no'])
+        if st['no'] == 0:
+            say = _('the first turn comes soon: get ready')
+        elif place is not None:                         # (a new rally in the game: from the main menu, issue #151)
+            say = _('break: %s in %s is a new rally, main menu then CONTINUE') % (ss, place or _('a new place'))
+        else:
+            say = _('break, then the %s queue') % ss
+        return dict(out, chip=ss, tone='slow', words=title + '  ·  ' + say, label=_('IN'), time=left(st['left']))
     ahead = st['ahead']
     return dict(out, chip=ss, tone='bad', words=title + '  ·  ' + (_("wait: you're next") if ahead <= 1 else
                                                                      _('wait: %d drivers before you') % ahead),

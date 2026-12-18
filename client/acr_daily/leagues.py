@@ -149,6 +149,26 @@ def carried(ev, k):
         location(ev, k) != location(ev, k - 1)
 
 
+REJOIN = 'back for SS'                             # (the server's reason on an entry back for its rejoin stage: liverallies.rejoin)
+
+
+def car_goes_on(ev, k, entry=None):
+    """Stage k starts a leg after the event's first, and the car there is the one that crossed the last finish line:
+    carried() (a new place on the same day: on at the start line) and any later leg (a new place on a new day, a stage
+    set up as a rally of its own: on at that leg's Service Park, where it can be repaired, drive.lua damage_where). The
+    World Rally Series changes country at SS4's short service park and opens SS6 with a long one: the car came fresh to
+    both, nothing to repair ("it just default full repairs between countries", issue #150, 18 Dec 2026). Not for a
+    driver back for the rejoin stage after retiring (the server's rejoin: a repaired car, as the series' rules say)."""
+    if not 0 < k < len(ev.get('stages') or []):
+        return False
+    if carried(ev, k):
+        return True
+    if not leg_starts(ev, k):
+        return False
+    e = (ev.get('entry') or {}) if entry is None else entry
+    return not str(e.get('reason') or '').startswith(REJOIN)
+
+
 def leg_of(ev, k, split=None):
     """The leg (an index of legs()) stage k is in; past the last stage, the last leg."""
     ls = legs(ev, split)
@@ -265,7 +285,7 @@ def recover(ev, state, p):
         return None
     if state == 'none':
         ev['_split'] = setup_split(ev, done)
-    if leg_starts(ev, done) and not carried(ev, done):
+    if leg_starts(ev, done) and not car_goes_on(ev, done, e):
         return None
     out = {'start': done, 'leg': leg_of(ev, done), 'damage': dict(d['parts'])}
     whole = kept_car(ev['id'], done - 1, e)       # (the whole car at that line: this PC's, else the server's)

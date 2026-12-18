@@ -3536,5 +3536,11 @@
  "It's in the game's ACR DAILY menu.": "它在游戏的 ACR DAILY 菜单中。",
  "A time on the SCHOOL DAILY leaderboard: +%(daily)d credits. Each daily task: +%(task)d. Up to +%(all)d a day.": "在 SCHOOL DAILY 排行榜上留下成绩：+%(daily)d 积分。每个每日任务：+%(task)d。每天最多 +%(all)d。",
  "+%d": "+%d",
- "+%d CREDITS": "+%d 积分"
+ "+%d CREDITS": "+%d 积分",
+ "a new place": "新地点",
+ "BREAK · SS%d is a new rally: main menu, then CONTINUE on RANKED": "休息 · SS%d 是新的拉力赛：回主菜单，然后在“排位赛”点“继续”",
+ "break: %s in %s is a new rally, main menu then CONTINUE": "休息：%s（%s）是新的拉力赛，回主菜单后点“继续”",
+ "SS%d is in %s, a new rally in the game: leave the results to the main menu, then CONTINUE on RANKED. ACR Daily sets it up and takes you to its Service Park. You join its queue in %s.": "SS%d 在%s，游戏里是新的拉力赛：从成绩画面回到主菜单，然后在“排位赛”点“继续”。ACR Daily 会设置好并带你到它的维修区。%s 后进入它的队列。",
+ "BREAK · %s next: main menu, then CONTINUE on RANKED": "休息 · 接下来是%s：回主菜单，然后在“排位赛”点“继续”",
+ "Next: SS%d in %s · a break, its queue in %s · main menu, then CONTINUE on RANKED": "下一个：SS%d（%s） · 休息，%s 后进入队列 · 回主菜单，然后在“排位赛”点“继续”"
 }

@@ -1158,17 +1158,19 @@ class LeaguesUI:
             entry = ev.get('entry') or {}
             done = entry.get('done', 0)
             leg = leagues.leg_of(ev, done)
+            goes_on = leagues.car_goes_on(ev, done, entry)
             setup = ingamedrive.setup_of(leagues.calendar(ev, leg), car['id'], ev.get('rules'),
-                                         tail=leagues.starts_mid_day(ev, leg), own_setup=not leagues.carried(ev, done))
+                                         tail=leagues.starts_mid_day(ev, leg), own_setup=not goes_on)
             setup.update(gear.for_setup(self.s, ev, car['id'], leg))   # (the tyres and livery picked: gear.py)
             d = entry.get('damage')
-            if leagues.carried(ev, done) and isinstance(d, dict) and d.get('no') == done - 1 and \
-                    isinstance(d.get('parts'), dict):
+            # (a later leg, the car as it finished the stage before: at the leg's Service Park when it opens with one,
+            # where it is repaired, else at the start line; issue #150, the World Rally Series' SS4 and SS6)
+            if goes_on and isinstance(d, dict) and d.get('no') == done - 1 and isinstance(d.get('parts'), dict):
                 setup['damage'] = dict(d['parts'])
                 whole = leagues.kept_car(ev['id'], done - 1, entry)
                 if whole is not None:
                     setup['whole'] = whole
-                waiting.note('%s: SS%d in a new place, the car as it finished SS%d (%s)' % (
+                waiting.note('%s: SS%d starts a new leg, the car as it finished SS%d (%s)' % (
                     ev['name'], done + 1, done, ', '.join('%s %g' % x for x in sorted(d['parts'].items())) or 'intact'))
             wear = career_damage(ev, car) if done == 0 else None
             if wear:                                   # (a CAREER car: its last rally's damage, at SS1's Service Park)

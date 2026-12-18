@@ -3536,5 +3536,11 @@
  "It's in the game's ACR DAILY menu.": "Ez a játék ACR DAILY menüjében van.",
  "A time on the SCHOOL DAILY leaderboard: +%(daily)d credits. Each daily task: +%(task)d. Up to +%(all)d a day.": "Idő a SCHOOL DAILY ranglistán: +%(daily)d kredit. Minden napi feladat: +%(task)d. Naponta legfeljebb +%(all)d.",
  "+%d": "+%d",
- "+%d CREDITS": "+%d KREDIT"
+ "+%d CREDITS": "+%d KREDIT",
+ "a new place": "új helyszín",
+ "BREAK · SS%d is a new rally: main menu, then CONTINUE on RANKED": "SZÜNET · az SS%d új rali: főmenü, aztán FOLYTATÁS a RANGSOROLT alatt",
+ "break: %s in %s is a new rally, main menu then CONTINUE": "szünet: a %s (%s) új rali, főmenü, aztán FOLYTATÁS",
+ "SS%d is in %s, a new rally in the game: leave the results to the main menu, then CONTINUE on RANKED. ACR Daily sets it up and takes you to its Service Park. You join its queue in %s.": "Az SS%d helyszíne %s, új rali a játékban: az eredményekből lépj a főmenübe, aztán FOLYTATÁS a RANGSOROLT alatt. Az ACR Daily beállítja, és a szervizparkjába visz. %s múlva kerülsz a sorába.",
+ "BREAK · %s next: main menu, then CONTINUE on RANKED": "SZÜNET · következik: %s – főmenü, aztán FOLYTATÁS a RANGSOROLT alatt",
+ "Next: SS%d in %s · a break, its queue in %s · main menu, then CONTINUE on RANKED": "Következő: SS%d, %s · szünet, a sora %s múlva · főmenü, aztán FOLYTATÁS a RANGSOROLT alatt"
 }

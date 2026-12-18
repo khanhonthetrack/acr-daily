@@ -3536,5 +3536,11 @@
  "It's in the game's ACR DAILY menu.": "ゲームのACR DAILYメニューにあります。",
  "A time on the SCHOOL DAILY leaderboard: +%(daily)d credits. Each daily task: +%(task)d. Up to +%(all)d a day.": "SCHOOL DAILYのランキングにタイム：+%(daily)dクレジット。デイリータスク1つごと：+%(task)d。1日最大+%(all)d。",
  "+%d": "+%d",
- "+%d CREDITS": "+%dクレジット"
+ "+%d CREDITS": "+%dクレジット",
+ "a new place": "新しい場所",
+ "BREAK · SS%d is a new rally: main menu, then CONTINUE on RANKED": "休憩 · SS%d は新しいラリー: メインメニューから「ランク戦」の「続ける」",
+ "break: %s in %s is a new rally, main menu then CONTINUE": "休憩: %s（%s）は新しいラリー、メインメニューから「続ける」",
+ "SS%d is in %s, a new rally in the game: leave the results to the main menu, then CONTINUE on RANKED. ACR Daily sets it up and takes you to its Service Park. You join its queue in %s.": "SS%d は %s、ゲームでは新しいラリーです: リザルトからメインメニューに戻り、「ランク戦」の「続ける」を押してください。ACR Daily が設定してサービスパークへ連れて行きます。列に入るまで %s。",
+ "BREAK · %s next: main menu, then CONTINUE on RANKED": "休憩 · 次は %s: メインメニューから「ランク戦」の「続ける」",
+ "Next: SS%d in %s · a break, its queue in %s · main menu, then CONTINUE on RANKED": "次: SS%d（%s） · 休憩、列まで %s · メインメニューから「ランク戦」の「続ける」"
 }

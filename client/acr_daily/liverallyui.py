@@ -564,6 +564,10 @@ class LiveRallyUI:
         if not st or st['no'] != run['no'] + 1:
             return None
         if st['phase'] == 'break':
+            place = liverally.new_rally(self.lr_data.get(key), st['no'])
+            if place is not None:                        # (a new rally in the game: not NEXT STAGE, issue #151)
+                return _('Next: SS%d in %s · a break, its queue in %s · main menu, then CONTINUE on RANKED') % (
+                    st['no'] + 1, place or _('a new place'), liverally.left(st['left']))
             return _('Next: SS%d · a break, its queue in %s · go on from the results screen') % (
                 st['no'] + 1, liverally.left(st['left']))
         return _('Next: SS%d · your turn in %s at the latest') % (st['no'] + 1, liverally.left(st['left']))
