@@ -75,6 +75,15 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.2.23', date: '2026-12-18', title: N_("SCHOOL DAILY in any weather"), photo: 'school-uzu',
+    changes: [
+      NEW(N_("SCHOOL DAILY counts in any weather and time of day. The leaderboard shows each time's weather as an icon, and its time of day.")),
+      BETTER(N_("A licence test's DRIVE says what is in its way: a rally in progress is asked about, and a changed stage starts the game again on the test.")),
+      FIX(N_("A community stage no longer goes missing from the app after a time trial on it.")),
+      FIX(N_("DOWNLOADS: the cards in the queue keep their width and no longer push the others out of the window.")),
+    ],
+  },
+  {
     version: '0.2.22', date: '2026-12-18', title: N_("The rally school starts with remixed stages"), photo: 'school-uzu',
     changes: [
       FIX(N_("SAPPORO TEINE RALLY SCHOOL with remixed stages installed: the app brings ACR Remixer's tables up to date, so the school starts instead of crashing.")),

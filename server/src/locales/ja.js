@@ -4170,5 +4170,10 @@ export default {
  "Any": "自由",
  "Conditions": "コンディション",
  "Overcast": "曇り",
- "In ACR Daily: PRACTICE › SCHOOL. Pick the car, any weather and time of day, then drive the run from its START arch. The board shows the weather and time of day of each time.": "ACR Daily で: PRACTICE › SCHOOL。車を選び、天候と時間帯は自由に、コースの START アーチから走ってください。ボードには各タイムの天候と時間帯が表示されます。"
+ "In ACR Daily: PRACTICE › SCHOOL. Pick the car, any weather and time of day, then drive the run from its START arch. The board shows the weather and time of day of each time.": "ACR Daily で: PRACTICE › SCHOOL。車を選び、天候と時間帯は自由に、コースの START アーチから走ってください。ボードには各タイムの天候と時間帯が表示されます。",
+ "SCHOOL DAILY in any weather": "どんな天候でも SCHOOL DAILY",
+ "SCHOOL DAILY counts in any weather and time of day. The leaderboard shows each time's weather as an icon, and its time of day.": "SCHOOL DAILY はどの天候・時間帯でも記録されます。リーダーボードには各タイムの天候がアイコンで、時間帯と一緒に表示されます。",
+ "A licence test's DRIVE says what is in its way: a rally in progress is asked about, and a changed stage starts the game again on the test.": "ライセンステストの DRIVE が、何が妨げているかを伝えます: 進行中のラリーは確認し、変更されたステージはゲームを再起動してテストへ。",
+ "A community stage no longer goes missing from the app after a time trial on it.": "タイムトライアルを走ったあと、コミュニティのステージがアプリから消えなくなりました。",
+ "DOWNLOADS: the cards in the queue keep their width and no longer push the others out of the window.": "ダウンロード: 待機中のカードの幅が変わらず、ほかのカードを画面の外へ押し出さなくなりました。"
 };

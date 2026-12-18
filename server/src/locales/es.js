@@ -4206,5 +4206,10 @@ export default {
  "Any": "Cualquiera",
  "Conditions": "Condiciones",
  "Overcast": "Nublado",
- "In ACR Daily: PRACTICE › SCHOOL. Pick the car, any weather and time of day, then drive the run from its START arch. The board shows the weather and time of day of each time.": "En ACR Daily: PRACTICE › SCHOOL. Elige el coche, cualquier clima y hora del día, y corre el recorrido desde su arco de START. La tabla muestra el clima y la hora del día de cada tiempo."
+ "In ACR Daily: PRACTICE › SCHOOL. Pick the car, any weather and time of day, then drive the run from its START arch. The board shows the weather and time of day of each time.": "En ACR Daily: PRACTICE › SCHOOL. Elige el coche, cualquier clima y hora del día, y corre el recorrido desde su arco de START. La tabla muestra el clima y la hora del día de cada tiempo.",
+ "SCHOOL DAILY in any weather": "SCHOOL DAILY con cualquier clima",
+ "SCHOOL DAILY counts in any weather and time of day. The leaderboard shows each time's weather as an icon, and its time of day.": "SCHOOL DAILY cuenta con cualquier clima y a cualquier hora. La tabla muestra el clima de cada tiempo con un icono, y su hora del día.",
+ "A licence test's DRIVE says what is in its way: a rally in progress is asked about, and a changed stage starts the game again on the test.": "DRIVE en una prueba de licencia dice qué lo impide: pregunta por un rally en curso, y un tramo cambiado reinicia el juego en la prueba.",
+ "A community stage no longer goes missing from the app after a time trial on it.": "Un tramo de la comunidad ya no desaparece de la app tras una contrarreloj en él.",
+ "DOWNLOADS: the cards in the queue keep their width and no longer push the others out of the window.": "DESCARGAS: las tarjetas en cola mantienen su ancho y ya no empujan a las demás fuera de la ventana."
 };

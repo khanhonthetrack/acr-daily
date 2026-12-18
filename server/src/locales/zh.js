@@ -4170,5 +4170,10 @@ export default {
  "Any": "不限",
  "Conditions": "条件",
  "Overcast": "阴天",
- "In ACR Daily: PRACTICE › SCHOOL. Pick the car, any weather and time of day, then drive the run from its START arch. The board shows the weather and time of day of each time.": "在 ACR Daily 中：PRACTICE › SCHOOL。选择车辆，天气和时段不限，然后从路线的 START 拱门开跑。排行榜会显示每个成绩的天气和时段。"
+ "In ACR Daily: PRACTICE › SCHOOL. Pick the car, any weather and time of day, then drive the run from its START arch. The board shows the weather and time of day of each time.": "在 ACR Daily 中：PRACTICE › SCHOOL。选择车辆，天气和时段不限，然后从路线的 START 拱门开跑。排行榜会显示每个成绩的天气和时段。",
+ "SCHOOL DAILY in any weather": "任意天气的 SCHOOL DAILY",
+ "SCHOOL DAILY counts in any weather and time of day. The leaderboard shows each time's weather as an icon, and its time of day.": "SCHOOL DAILY 在任意天气和时段都计入。排行榜用图标显示每个成绩的天气，并标出时段。",
+ "A licence test's DRIVE says what is in its way: a rally in progress is asked about, and a changed stage starts the game again on the test.": "驾照测试的 DRIVE 会说明是什么挡住了它：正在进行的拉力赛会先询问，赛段有变化时会重启游戏进入测试。",
+ "A community stage no longer goes missing from the app after a time trial on it.": "在社区赛段上跑完计时赛后，它不会再从应用中消失。",
+ "DOWNLOADS: the cards in the queue keep their width and no longer push the others out of the window.": "下载：排队中的卡片保持宽度，不再把其他卡片挤出窗口。"
 };

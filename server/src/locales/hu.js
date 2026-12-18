@@ -4170,5 +4170,10 @@ export default {
  "Any": "Bármilyen",
  "Conditions": "Körülmények",
  "Overcast": "Borult",
- "In ACR Daily: PRACTICE › SCHOOL. Pick the car, any weather and time of day, then drive the run from its START arch. The board shows the weather and time of day of each time.": "Az ACR Daily-ben: PRACTICE › SCHOOL. Válaszd ki az autót, bármilyen időjárást és napszakot, aztán fusd le a szakaszt a START kapujától. A ranglista minden idő időjárását és napszakát mutatja."
+ "In ACR Daily: PRACTICE › SCHOOL. Pick the car, any weather and time of day, then drive the run from its START arch. The board shows the weather and time of day of each time.": "Az ACR Daily-ben: PRACTICE › SCHOOL. Válaszd ki az autót, bármilyen időjárást és napszakot, aztán fusd le a szakaszt a START kapujától. A ranglista minden idő időjárását és napszakát mutatja.",
+ "SCHOOL DAILY in any weather": "SCHOOL DAILY bármilyen időben",
+ "SCHOOL DAILY counts in any weather and time of day. The leaderboard shows each time's weather as an icon, and its time of day.": "A SCHOOL DAILY bármilyen időjárásban és napszakban számít. A ranglista ikonnal mutatja minden idő időjárását, és a napszakát.",
+ "A licence test's DRIVE says what is in its way: a rally in progress is asked about, and a changed stage starts the game again on the test.": "Egy licencteszt DRIVE gombja megmondja, mi áll az útjában: rákérdez a folyamatban lévő ralira, egy megváltozott szakasz újraindítja a játékot.",
+ "A community stage no longer goes missing from the app after a time trial on it.": "Egy közösségi szakasz már nem tűnik el az appból egy időfutam után.",
+ "DOWNLOADS: the cards in the queue keep their width and no longer push the others out of the window.": "LETÖLTÉSEK: a sorban álló kártyák megtartják a szélességüket, és nem tolják ki a többit az ablakból."
 };
