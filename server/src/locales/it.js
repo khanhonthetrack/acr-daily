@@ -4136,5 +4136,8 @@ export default {
  "Nothing here right now.": "Niente qui per ora.",
  "This private event needs its code.": "Questo evento privato richiede il suo codice.",
  "Profile on {0}": "Profilo su {0}",
- "Bye": "Bye"
+ "Bye": "Bye",
+ "Keep your downloads on any drive: DOWNLOADS › CHANGE FOLDER. What you have already is moved there.": "Tieni i tuoi download su qualsiasi disco: DOWNLOAD › CAMBIA CARTELLA. Quello che hai già viene spostato lì.",
+ "no such board": "questa classifica non esiste",
+ "not a value this board takes": "un valore che questa classifica non accetta"
 };

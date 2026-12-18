@@ -505,6 +505,8 @@ export const API_MESSAGES = [
   "a picture (JPEG, PNG, WebP) or a gzipped file: the page packs them",
   "{0} files a report at most",
   "no room for files right now: the report is in, without this one",
+  "no such board",
+  "not a value this board takes",
   "which car?",
   "give it a name",
   "please keep it clean",

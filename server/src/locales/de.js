@@ -4136,5 +4136,8 @@ export default {
  "Nothing here right now.": "Hier ist gerade nichts.",
  "This private event needs its code.": "Dieses private Event braucht seinen Code.",
  "Profile on {0}": "Profil auf {0}",
- "Bye": "Freilos"
+ "Bye": "Freilos",
+ "Keep your downloads on any drive: DOWNLOADS › CHANGE FOLDER. What you have already is moved there.": "Bewahre deine Downloads auf einem beliebigen Laufwerk auf: DOWNLOADS › ORDNER ÄNDERN. Was du schon hast, wird dorthin verschoben.",
+ "no such board": "diese Tabelle gibt es nicht",
+ "not a value this board takes": "kein Wert, den diese Tabelle annimmt"
 };

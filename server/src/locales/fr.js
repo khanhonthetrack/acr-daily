@@ -4136,5 +4136,8 @@ export default {
  "Nothing here right now.": "Rien pour le moment.",
  "This private event needs its code.": "Cette épreuve privée demande son code.",
  "Profile on {0}": "Profil sur {0}",
- "Bye": "Exempt"
+ "Bye": "Exempt",
+ "Keep your downloads on any drive: DOWNLOADS › CHANGE FOLDER. What you have already is moved there.": "Garde tes téléchargements sur n'importe quel disque : TÉLÉCHARGEMENTS › CHANGER DE DOSSIER. Ce que tu as déjà y est déplacé.",
+ "no such board": "ce classement n'existe pas",
+ "not a value this board takes": "une valeur que ce classement n'accepte pas"
 };

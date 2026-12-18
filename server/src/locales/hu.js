@@ -4100,5 +4100,8 @@ export default {
  "Nothing here right now.": "Most nincs itt semmi.",
  "This private event needs its code.": "Ehhez a privát eseményhez kell a kódja.",
  "Profile on {0}": "Profil: {0}",
- "Bye": "Erőnyerő"
+ "Bye": "Erőnyerő",
+ "Keep your downloads on any drive: DOWNLOADS › CHANGE FOLDER. What you have already is moved there.": "Tartsd a letöltéseidet bármelyik meghajtón: LETÖLTÉSEK › MAPPA MÓDOSÍTÁSA. Ami már megvan, oda kerül át.",
+ "no such board": "nincs ilyen tábla",
+ "not a value this board takes": "ezt az értéket ez a tábla nem fogadja el"
 };

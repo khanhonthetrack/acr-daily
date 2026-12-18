@@ -4100,5 +4100,8 @@ export default {
  "Nothing here right now.": "今は何もありません。",
  "This private event needs its code.": "この非公開イベントにはコードが必要です。",
  "Profile on {0}": "{0} のプロフィール",
- "Bye": "不戦勝"
+ "Bye": "不戦勝",
+ "Keep your downloads on any drive: DOWNLOADS › CHANGE FOLDER. What you have already is moved there.": "ダウンロードはどのドライブにも保存できます：ダウンロード › フォルダーを変更。すでにあるものはそこへ移動されます。",
+ "no such board": "そのボードはありません",
+ "not a value this board takes": "このボードが受け付けない値です"
 };
