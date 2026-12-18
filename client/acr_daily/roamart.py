@@ -19,7 +19,10 @@ SIZE = 256
 COLOURS = {'trap': (255, 138, 0), 'drift': (46, 155, 255), 'climb': (48, 209, 88), 'lap': (48, 209, 88),
            'air': (191, 90, 242), 'catmouse': (255, 214, 10), 'task': (255, 214, 10), 'daily': (227, 6, 19),
            'tick': (48, 209, 88)}
-KINDS = tuple(COLOURS) + ('star', 'star_off', 'mic')
+# a SCHOOL DAILY time's weather on its board, as the school names it (the user, 18 Dec 2026: "for leaderboard you could
+# use icons to show weather"): white pictograms on nothing, as 'mic'
+WEATHER_KINDS = ('wx_clear', 'wx_overcast', 'wx_drizzle', 'wx_rain', 'wx_fog')
+KINDS = tuple(COLOURS) + ('star', 'star_off', 'mic') + WEATHER_KINDS
 VERSION = 1                               # (a new drawing: a new file, the game's cached texture not reused)
 
 
@@ -62,6 +65,54 @@ def _star(d, cx, cy, r, fill, k=1):
     d.polygon(pts, fill=fill)
 
 
+def weather_path(weather):
+    """The icon of a weather as the school's log names it ('clear', 'overcast', 'drizzle', 'rain', 'fog'), or None."""
+    return path('wx_' + weather) if weather and 'wx_' + str(weather) in WEATHER_KINDS else None
+
+
+def _weather(w):
+    """A weather pictogram: the sun, a cloud, a cloud with a few drops or many, lines of fog; white with a dark edge
+    (readable over the game's pictures), drawn 4x and shrunk."""
+    k = 4
+    s = SIZE * k
+    im = Image.new('RGBA', (s, s), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    EDGE, W, SUN, DROP = (10, 20, 40, 210), (255, 255, 255, 255), (255, 214, 10, 255), (100, 190, 255, 255)
+
+    def P(*xy):
+        return [(x * k, y * k) for x, y in zip(xy[::2], xy[1::2])]
+
+    def cloud(dy, fill, grow=0):
+        for x0, y0, x1, y1 in ((52, 104, 132, 184), (96, 72, 196, 172), (150, 112, 218, 180)):
+            d.ellipse(P(x0 - grow, y0 + dy - grow, x1 + grow, y1 + dy + grow), fill=fill)
+        d.rounded_rectangle(P(52 - grow, 140 + dy - grow, 218 + grow, 184 + dy + grow), radius=(22 + grow) * k, fill=fill)
+    if w == 'clear':
+        for a in range(0, 360, 45):
+            r = math.radians(a)
+            x0, y0 = 128 + 62 * math.cos(r), 128 + 62 * math.sin(r)
+            x1, y1 = 128 + 104 * math.cos(r), 128 + 104 * math.sin(r)
+            d.line(P(x0, y0, x1, y1), fill=EDGE, width=26 * k)
+            d.line(P(x0, y0, x1, y1), fill=SUN, width=14 * k)
+        d.ellipse(P(78, 78, 178, 178), fill=EDGE)
+        d.ellipse(P(86, 86, 170, 170), fill=SUN)
+    elif w in ('overcast', 'drizzle', 'rain'):
+        dy = 0 if w == 'overcast' else -26
+        cloud(dy, EDGE, grow=8)
+        cloud(dy, W)
+        drops = {'drizzle': ((96, 186), (150, 196)), 'rain': ((80, 180), (118, 196), (156, 180), (194, 196))}.get(w, ())
+        for x, y in drops:
+            d.line(P(x + 8, y, x - 6, y + 40), fill=EDGE, width=22 * k)
+            d.line(P(x + 8, y, x - 6, y + 40), fill=DROP, width=12 * k)
+    elif w == 'fog':
+        # (a cloud low over lines of mist: lines alone looked like a menu button)
+        cloud(-40, EDGE, grow=8)
+        cloud(-40, (205, 214, 224, 255))
+        for x0, x1, y in ((44, 196, 178), (70, 222, 210)):
+            d.rounded_rectangle(P(x0 - 6, y - 14, x1 + 6, y + 14), radius=14 * k, fill=EDGE)
+            d.rounded_rectangle(P(x0, y - 8, x1, y + 8), radius=8 * k, fill=W)
+    return im.resize((SIZE, SIZE), Image.LANCZOS)
+
+
 def draw(kind):
     """The picture of a kind (SIZE x SIZE, RGBA)."""
     W = (255, 255, 255, 255)
@@ -88,6 +139,8 @@ def draw(kind):
             d.rounded_rectangle([(84 - wdt / 3) * k, (216 - wdt / 3) * k, (172 + wdt / 3) * k, (232 + wdt / 3) * k],
                                 radius=8 * k, fill=col)
         return im.resize((SIZE, SIZE), Image.LANCZOS)
+    if kind in WEATHER_KINDS:
+        return _weather(kind[3:])
     im, d, k = _badge(COLOURS[kind])
 
     def P(*xy):                                   # (points on a 256 grid, drawn at 4x)

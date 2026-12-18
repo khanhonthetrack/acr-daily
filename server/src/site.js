@@ -476,6 +476,13 @@ ${STAGE_MAP_JS()}
   // SCHOOL DAILY (src/roam.js): SAPPORO TEINE RALLY SCHOOL's daily, driven in its free drive in ACR Daily (the user, 18
   // Dec 2026: "a subpage of dailies to show the school daily after codriver daily")
   $('dtabs').hidden=false;$('tab-school').onclick=function(){setTab('school')};if(location.hash==='#school')setTab('school');
+  // (a time's weather as an icon, its name on hover, then its time of day: the user, 18 Dec 2026 "for leaderboard you
+  // could use icons to show weather")
+  var SCWX={clear:['\\u2600\\ufe0f',${tq('Clear')}],overcast:['\\u2601\\ufe0f',${tq('Overcast')}],drizzle:['\\ud83c\\udf26\\ufe0f',${tq('Light rain')}],
+    rain:['\\ud83c\\udf27\\ufe0f',${tq('Rain')}],fog:['\\ud83c\\udf2b\\ufe0f',${tq('Fog')}]};
+  function scCond(e){var td=el('td','cond');var w=SCWX[e.weather];
+    if(w){var i=el('span','wx',w[0]);i.title=w[1];i.setAttribute('aria-label',w[1]);i.style.cssText='font-size:18px;margin-right:6px;vertical-align:-2px';td.appendChild(i)}
+    td.appendChild(el('span','muted',e.tod||(w?'':'—')));return td}
   function scLoad(){
     var day=cur;
     get('/api/roam/daily?date='+day).then(function(d){
@@ -486,20 +493,23 @@ ${STAGE_MAP_JS()}
       plate.appendChild(el('span','where',${tq('SAPPORO TEINE RALLY SCHOOL by Uzu Rally Lab')}));
       var rw=el('span','reward');coined(rw,'+40');rw.title=${tq('Credits for a time on the board, once a day')};plate.appendChild(rw);
       s.appendChild(plate);s.appendChild(el('h2','name',({'HILL CLIMB':${tq('HILL CLIMB')},'TARMAC LOOP':${tq('TARMAC LOOP')},'GRAVEL LOOP':${tq('GRAVEL LOOP')},'SNOW LOOP':${tq('SNOW LOOP')}})[d.name]||d.name));
-      var spec=el('div','spec');
-      [[${tq('Car')},d.car],[${tq('Weather')},d.weather],[${tq('Start')},d.time],[${tq('Where')},${tq('Free drive')}]].forEach(function(p){
+      var spec=el('div','spec'),anyc=!!d.anyConditions;
+      // (from 19 Dec 2026 any weather and time of day count, each time's on the board: the user, 18 Dec 2026)
+      [[${tq('Car')},d.car],[${tq('Weather')},anyc?${tq('Any')}:d.weather],[${tq('Start')},anyc?${tq('Any')}:d.time],[${tq('Where')},${tq('Free drive')}]].forEach(function(p){
         var x=el('div');x.appendChild(el('div','k',p[0]));x.appendChild(el('div','v',p[1]||'—'));spec.appendChild(x)});
       s.appendChild(spec);
-      s.appendChild(el('p','muted',${tq('In ACR Daily: PRACTICE › SCHOOL. Pick the car, set the weather and time in the school\'s WEATHER & TIME, then drive the run from its START arch.')}));
+      s.appendChild(el('p','muted',anyc?${tq('In ACR Daily: PRACTICE › SCHOOL. Pick the car, any weather and time of day, then drive the run from its START arch. The board shows the weather and time of day of each time.')}
+        :${tq('In ACR Daily: PRACTICE › SCHOOL. Pick the car, set the weather and time in the school\'s WEATHER & TIME, then drive the run from its START arch.')}));
       var sh=el('div','sheet');var hd=el('div','sheethead');hd.appendChild(el('div','k',${tq('Standings')}));
       var stats=el('div','stats');stats.textContent=P(${tqp('{0} driver','{0} drivers')},(d.entries||[]).length);hd.appendChild(stats);sh.appendChild(hd);
-      var t=el('table','cptab');t.innerHTML='<thead><tr><th>${ts('Pos')}</th><th>${ts('Driver')}</th><th class="r">${ts('Time')}</th><th class="r gaph">${ts('Gap')}</th></tr></thead>';
+      var t=el('table','cptab');t.innerHTML='<thead><tr><th>${ts('Pos')}</th><th>${ts('Driver')}</th>'+(anyc?'<th>${ts('Conditions')}</th>':'')+'<th class="r">${ts('Time')}</th><th class="r gaph">${ts('Gap')}</th></tr></thead>';
       var tb=el('tbody');t.appendChild(tb);sh.appendChild(t);s.appendChild(sh);box.appendChild(s);
-      if(!d.entries||!d.entries.length){var tr=el('tr');var td=el('td','empty',${tq('No times yet.')});td.colSpan=4;tr.appendChild(td);tb.appendChild(tr);return}
+      if(!d.entries||!d.entries.length){var tr=el('tr');var td=el('td','empty',${tq('No times yet.')});td.colSpan=anyc?5:4;tr.appendChild(td);tb.appendChild(tr);return}
       MEP.then(function(me){var mid=me&&me.signedIn?me.steamId:null;
         d.entries.forEach(function(e){var tr=el('tr',e.rank===1?'p1':'');if(mid&&e.steamId===mid)tr.classList.add('me');
           tr.appendChild(el('td','pos',String(e.rank)));
           var c=el('td','drv');flag(c,e.country);var a=el('a',null,e.name||'?');a.href='/d/'+e.steamId;c.appendChild(a);tr.appendChild(c);
+          if(anyc)tr.appendChild(scCond(e));
           tr.appendChild(el('td','t r',fmt(e.totalMs)));
           tr.appendChild(el('td','gap r',e.rank===1?'':'+'+(e.gapMs/1000).toFixed(3)));tb.appendChild(tr)});
         paginate(tb,'sc'+day,tb.parentNode)});

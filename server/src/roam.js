@@ -61,10 +61,15 @@ export async function roamApi(req, env, path, me, sameOrigin, now, deps) {
     const v = Math.round(Number(b.value));
     if (!Number.isFinite(v) || v < def.lo || v > def.hi) return err('not a value this board takes');
     const car = typeof b.car === 'string' ? b.car.slice(0, 48) : '';
+    // (the weather and time of day it was driven in, the school's as the app read them: shown on the board, 0095)
+    const weather = WEATHERS.includes(b.weather) ? b.weather : null;
+    const t = Math.round(Number(b.tod));
+    const tod = b.tod != null && Number.isFinite(t) && t >= 0 && t < 1440 ? t : null;
     const better = lower(id) ? 'excluded.value < roam_scores.value' : 'excluded.value > roam_scores.value';
-    const r = await env.DB.prepare(`INSERT INTO roam_scores (board, steam_id, value, car, at) VALUES (?, ?, ?, ?, ?)
-      ON CONFLICT (board, steam_id) DO UPDATE SET value = excluded.value, car = excluded.car, at = excluded.at
-      WHERE ${better}`).bind(id, me.steam_id, v, car, now).run();
+    const r = await env.DB.prepare(`INSERT INTO roam_scores (board, steam_id, value, car, at, weather, tod) VALUES (?, ?, ?, ?, ?, ?, ?)
+      ON CONFLICT (board, steam_id) DO UPDATE SET value = excluded.value, car = excluded.car, at = excluded.at,
+        weather = excluded.weather, tod = excluded.tod
+      WHERE ${better}`).bind(id, me.steam_id, v, car, now, weather, tod).run();
     // (my place on the board now, with my best on it: the app says it as the time goes on the board, the user 17 Dec
     // 2026 "there should be a notification that daily has been submitted/updated and current position")
     const mine = await env.DB.prepare('SELECT value FROM roam_scores WHERE board = ? AND steam_id = ?').bind(id, me.steam_id).first();
@@ -105,6 +110,13 @@ export const DAILY_CARS = ['Peugeot 208 Rally4', 'VW Polo GTI R5', 'Skoda Fabia 
   'Peugeot 306 Maxi', 'Lancia 037 Evo2', 'Fiat 124 Abarth'];
 export const DAILY_WEATHERS = ['CLEAR', 'OVERCAST', 'LIGHT RAIN', 'RAIN', 'FOG'];   // (the school's own names)
 export const DAILY_TIMES = [480, 600, 720, 840, 960, 1050];
+// (the school's log's names for them, in that order: a time's weather as the app sends it)
+export const WEATHERS = ['clear', 'overcast', 'drizzle', 'rain', 'fog'];
+// From this day SCHOOL DAILY counts in any weather and time of day, each time's shown on the board (the user, 18 Dec
+// 2026: "School daily should count for any time and weather condition, but in the leaderboard it should give this
+// info(so people are free to compare with each other)"; before it, 18 Dec only: the day's own)
+export const ANY_CONDITIONS_FROM = '2026-12-19';
+const hhmm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
 
 export async function dailyStage(day) {
   const seed = BigInt('0x' + await sha256hex('acr-school-daily|' + day));
@@ -114,21 +126,26 @@ export async function dailyStage(day) {
   const car = DAILY_CARS[Number((seed / nr) % BigInt(DAILY_CARS.length))];
   const weather = DAILY_WEATHERS[Number(more % nw)];
   const time = DAILY_TIMES[Number((more / nw) % BigInt(DAILY_TIMES.length))];
-  const hhmm = `${String(Math.floor(time / 60)).padStart(2, '0')}:${String(time % 60).padStart(2, '0')}`;
-  // (the weather and time count from 18 Dec 2026 on, when the app began checking them: none before)
-  const old = day < '2026-12-18';
-  return { day, board: 'daily-' + day.replace(/-/g, ''), run, name, car, weather: old ? null : weather, time: old ? null : hhmm };
+  // (the day's own weather and time counted on 18 Dec 2026 only, when the app began checking them: none before; any
+  // from ANY_CONDITIONS_FROM on, the board saying each time's)
+  const set = day >= '2026-12-18' && day < ANY_CONDITIONS_FROM;
+  return { day, board: 'daily-' + day.replace(/-/g, ''), run, name, car, weather: set ? weather : null, time: set ? hhmm(time) : null,
+    anyConditions: day >= ANY_CONDITIONS_FROM };
 }
 
 /** A day's SCHOOL DAILY and its whole board (the best of each driver, the fastest first). */
 export async function dailyDay(env, day) {
   const d = await dailyStage(day);
-  const rows = (await env.DB.prepare(`SELECT r.steam_id, r.value, r.car, r.at, p.name, p.country FROM roam_scores r
+  const rows = (await env.DB.prepare(`SELECT r.steam_id, r.value, r.car, r.at, r.weather, r.tod, p.name, p.country FROM roam_scores r
     JOIN players p ON p.steam_id = r.steam_id WHERE r.board = ? AND p.banned = 0 ORDER BY r.value, r.at`).bind(d.board).all())
     .results || [];
   const best = rows.length ? rows[0].value : 0;
   return { ...d, entries: rows.map((r, i) => ({ rank: i + 1, steamId: r.steam_id, name: r.name, country: r.country || null,
-    totalMs: r.value, car: r.car || '', gapMs: r.value - best })) };
+    totalMs: r.value, car: r.car || '', gapMs: r.value - best, ...conditionsOf(r) })) };
+}
+/** A time's weather ('rain'...) and time of day ('17:30') as it was driven, each null when not known. */
+function conditionsOf(r) {
+  return { weather: r.weather || null, tod: r.tod != null ? hhmm(r.tod) : null };
 }
 
 // the day's three tasks, as the app picks them (client/acr_daily/roam.py DAILY_POOL, daily_tasks): (kind, need) in its
@@ -160,7 +177,7 @@ export async function dailyTasks(day) {
 
 /** Every board's TOP (the activities' and today's and yesterday's SCHOOL DAILY), in one query, and my own bests. */
 export async function boards(env, me, now = Date.now()) {
-  const rows = (await env.DB.prepare(`SELECT r.board, r.steam_id, r.value, r.car, r.at, p.name FROM roam_scores r
+  const rows = (await env.DB.prepare(`SELECT r.board, r.steam_id, r.value, r.car, r.at, r.weather, r.tod, p.name FROM roam_scores r
     JOIN players p ON p.steam_id = r.steam_id WHERE p.banned = 0`).all()).results || [];
   const out = {};
   const mine = {};
@@ -172,7 +189,7 @@ export async function boards(env, me, now = Date.now()) {
   }
   for (const id of Object.keys(out)) {
     out[id] = out[id].sort((a, b) => (lower(id) ? a.value - b.value : b.value - a.value) || a.at - b.at).slice(0, TOP)
-      .map((r, i) => ({ rank: i + 1, steamId: r.steam_id, name: r.name, value: r.value, car: r.car || '', at: r.at }));
+      .map((r, i) => ({ rank: i + 1, steamId: r.steam_id, name: r.name, value: r.value, car: r.car || '', at: r.at, ...conditionsOf(r) }));
   }
   return { boards: out, mine };
 }

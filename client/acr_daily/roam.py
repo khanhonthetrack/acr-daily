@@ -111,18 +111,28 @@ def hhmm(minutes):
     return '%02d:%02d' % (minutes // 60, minutes % 60)
 
 
+# From this day SCHOOL DAILY counts in any weather and time of day; each time's are on the board (the user, 18 Dec
+# 2026: "School daily should count for any time and weather condition, but in the leaderboard it should give this info
+# (so people are free to compare with each other)"; server src/roam.js ANY_CONDITIONS_FROM). Before it: the day's own.
+ANY_CONDITIONS_FROM = '2026-12-19'
+WEATHER_NAMES = dict(DAILY_WEATHERS)
+
+
 def daily_stage(day):
     """The day's SCHOOL DAILY: {'day', 'board', 'run' (its timed run's id, RUNS), 'name', 'car', 'car_name', 'weather',
-    'weather_name', 'time' (minutes from midnight), 'when' ("CLEAR · 12:00")}."""
+    'weather_name', 'time' (minutes from midnight), 'when' ("CLEAR · 12:00")}. From ANY_CONDITIONS_FROM: weather,
+    weather_name and time None, when '' (any count)."""
     seed = int(hashlib.sha256(('acr-school-daily|' + day).encode()).hexdigest(), 16)
     run, name = DAILY_RUNS[seed % len(DAILY_RUNS)]
     car, car_name = DAILY_CARS[(seed // len(DAILY_RUNS)) % len(DAILY_CARS)]
+    out = {'day': day, 'board': 'daily-' + day.replace('-', ''), 'run': run, 'name': name, 'car': car,
+           'car_name': car_name, 'weather': None, 'weather_name': None, 'time': None, 'when': ''}
+    if day >= ANY_CONDITIONS_FROM:
+        return out
     more = int(hashlib.sha256(('acr-school-daily-conditions|' + day).encode()).hexdigest(), 16)
     weather, weather_name = DAILY_WEATHERS[more % len(DAILY_WEATHERS)]
     clock = DAILY_TIMES[(more // len(DAILY_WEATHERS)) % len(DAILY_TIMES)]
-    return {'day': day, 'board': 'daily-' + day.replace('-', ''), 'run': run, 'name': name, 'car': car,
-            'car_name': car_name, 'weather': weather, 'weather_name': weather_name, 'time': clock,
-            'when': '%s · %s' % (weather_name, hhmm(clock))}
+    return dict(out, weather=weather, weather_name=weather_name, time=clock, when='%s · %s' % (weather_name, hhmm(clock)))
 
 
 def _norm(s):
@@ -619,7 +629,7 @@ class Roam:
             return True
         from . import school
         weather, clock = school.conditions(self.app)
-        if weather != ds['weather'] or clock != ds['time']:
+        if ds['weather'] is not None and (weather != ds['weather'] or clock != ds['time']):
             # (another weather or time of day than the day's, or none set on the school's WEATHER & TIME page)
             self._say(_('SCHOOL DAILY'), fmt_ms(ms) + '  ·  ' + _("not in today's weather and time: %s") % ds['when'],
                       False, now, board='daily')
@@ -632,10 +642,10 @@ class Roam:
                             '  ·  ' + _('BEST %s') % fmt_ms(ds['mine']) if ds['mine'] is not None else '')
         self._say(_('SCHOOL DAILY'), sub, new, now, board='daily')
         self._save()
-        self._send_daily(ds, ms, first=ds['mine'] is None)
+        self._send_daily(ds, ms, first=ds['mine'] is None, weather=weather, clock=clock)
         return True
 
-    def _send_daily(self, ds, ms, first):
+    def _send_daily(self, ds, ms, first, weather=None, clock=None):
         """The lap to the day's board (every one: the server keeps the best), then what became of it said, with my
         place (the user, 17 Dec 2026: "there should be a notification that daily has been submitted/updated and
         current position"): SUBMITTED / UPDATED / NOT FASTER · P2 OF 5; or why it did not go."""
@@ -650,7 +660,8 @@ class Roam:
 
         def go():
             try:
-                r = api.roam_score(ds['board'], ms, car) or {}
+                # (the weather and time of day it was driven in, the school's log's: on the board beside it)
+                r = api.roam_score(ds['board'], ms, car, weather=weather, tod=clock) or {}
             except Exception:
                 self._say(_('SCHOOL DAILY'), _('Not on the board: no connection'), False, time.monotonic(), board='daily')
                 return

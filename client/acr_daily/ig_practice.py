@@ -226,11 +226,18 @@ def _daily_card(ig, roam):
                col(row(kicker(_('School daily'), fg=ACC_TEXT, va='c'), sp(fill=1),
                        txt(_('Updated at 00:00 UTC'), 13, 'semi', MUTED, va='c'), va='c'),
                    txt(ds['name'], 36, 'bold', WHITE),
-                   txt(ds['car_name'] + '  ·  ' + ds['when'], 19, 'semi', SOFT), fill=1),
+                   txt(ds['car_name'] + '  ·  ' + (ds['when'] or _('Any weather and time of day')), 19, 'semi', SOFT),
+                   fill=1),
                va='c', pad=[0, 0, 0, 14])
     rows = (roam.boards or {}).get(ds['board']) if roam.boards is not None else None
-    b = None if roam.boards is None else {'entries': [{'name': r.get('name') or '?', 'steamId': r.get('steamId'),
-                                                       'totalMs': r.get('value')} for r in rows or []]}
+    # (from 19 Dec 2026 any weather and time count: each time's weather as an icon, its time of day beside it, the user
+    # 18 Dec 2026 "in the leaderboard it should give this info ... you could use icons to show weather")
+    any_wx = not ds['when']
+    b = None if roam.boards is None else {'entries': [dict({'name': r.get('name') or '?', 'steamId': r.get('steamId'),
+                                                            'totalMs': r.get('value')},
+                                                           **({'icon': roamart.weather_path(r.get('weather')),
+                                                               'note': r.get('tod') or ''} if any_wx else {}))
+                                                      for r in rows or []]}
     me = str(ig.app.s.get('steamId') or '')
     from .ingamekit import board
     return box(col(head, board(b, me, rows=10, title=_('Leaderboard'), sid='school-daily')),
@@ -318,7 +325,8 @@ def _map_signs(ig, roam):
 
 def _how(ig):
     from . import catmouse, roamtalk
-    from .roam import DAILY_CREDITS, TASK_CREDITS
+    from .roam import DAILY_CREDITS, TASK_CREDITS, daily_stage, today
+    set_conditions = bool(daily_stage(today())['when'])     # (the day's own weather and time: 18 Dec 2026 only)
     parts = (
         (_('LESSONS'), _("Short drills with cones and gates. Beat the instructor's time to earn medals. You drive alone.")),
         (_('FREE DRIVE'), _('No clock. Drive anywhere and see everyone else in free drive.')),
@@ -326,7 +334,12 @@ def _how(ig):
                               'on the school\'s screen, set the weather and time in the school\'s WEATHER & TIME, then drive '
                               'through the run\'s START arch (the red stopwatch on the road and the map). On a loop the '
                               'clock stops when you pass the arch again; on the hill climb, at the FINISH arch. Your best '
-                              'time of the day goes on the leaderboard.')),
+                              'time of the day goes on the leaderboard.') if set_conditions else
+                            _('One run and one car each day (TODAY shows them), in any weather and time of day. Pick that '
+                              'car on the school\'s screen, then drive through the run\'s START arch (the red stopwatch on '
+                              'the road and the map). On a loop the clock stops when you pass the arch again; on the hill '
+                              'climb, at the FINISH arch. Your best time of the day goes on the leaderboard, with the '
+                              'weather and time of day you drove it in.')),
         (_('CREDITS'), _('A time on the SCHOOL DAILY leaderboard: +%(daily)d credits. Each daily task: +%(task)d. Up to '
                          '+%(all)d a day.') % {'daily': DAILY_CREDITS, 'task': TASK_CREDITS,
                                                 'all': DAILY_CREDITS + 3 * TASK_CREDITS}),

@@ -4166,5 +4166,9 @@ export default {
  "CUSTOM events can send their results to the maker's own website, as rallies and championships do.": "CUSTOM イベントの結果を作成者のウェブサイトに送れるようになりました。ラリーや選手権と同じです。",
  "The rally school starts with remixed stages": "リミックスステージがあってもラリースクールが起動",
  "SAPPORO TEINE RALLY SCHOOL with remixed stages installed: the app brings ACR Remixer's tables up to date, so the school starts instead of crashing.": "リミックスステージを入れた状態の SAPPORO TEINE RALLY SCHOOL: アプリが ACR Remixer のテーブルを最新にするので、スクールはクラッシュせずに始まります。",
- "If the school isn't in the game's list of stages yet, PRACTICE says so instead of starting it: close the game and ACR Daily adds it.": "スクールがまだゲームのステージ一覧に入っていないときは、PRACTICE が起動せずにそう伝えます: ゲームを閉じれば ACR Daily が追加します。"
+ "If the school isn't in the game's list of stages yet, PRACTICE says so instead of starting it: close the game and ACR Daily adds it.": "スクールがまだゲームのステージ一覧に入っていないときは、PRACTICE が起動せずにそう伝えます: ゲームを閉じれば ACR Daily が追加します。",
+ "Any": "自由",
+ "Conditions": "コンディション",
+ "Overcast": "曇り",
+ "In ACR Daily: PRACTICE › SCHOOL. Pick the car, any weather and time of day, then drive the run from its START arch. The board shows the weather and time of day of each time.": "ACR Daily で: PRACTICE › SCHOOL。車を選び、天候と時間帯は自由に、コースの START アーチから走ってください。ボードには各タイムの天候と時間帯が表示されます。"
 };

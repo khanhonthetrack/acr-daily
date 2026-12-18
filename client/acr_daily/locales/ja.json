@@ -3544,5 +3544,7 @@
  "BREAK · %s next: main menu, then CONTINUE on RANKED": "休憩 · 次は %s: メインメニューから「ランク戦」の「続ける」",
  "Next: SS%d in %s · a break, its queue in %s · main menu, then CONTINUE on RANKED": "次: SS%d（%s） · 休憩、列まで %s · メインメニューから「ランク戦」の「続ける」",
  "The school isn't in the game's list of stages yet: the game would crash on the way there.": "スクールはまだゲームのステージ一覧に入っていません: このまま向かうとゲームがクラッシュします。",
- "Close the game: ACR Daily adds it (a few minutes the first time). Then start the game again.": "ゲームを閉じてください: ACR Daily が追加します（初回は数分）。そのあとゲームをもう一度起動してください。"
+ "Close the game: ACR Daily adds it (a few minutes the first time). Then start the game again.": "ゲームを閉じてください: ACR Daily が追加します（初回は数分）。そのあとゲームをもう一度起動してください。",
+ "Any weather and time of day": "天候・時間帯は自由",
+ "One run and one car each day (TODAY shows them), in any weather and time of day. Pick that car on the school's screen, then drive through the run's START arch (the red stopwatch on the road and the map). On a loop the clock stops when you pass the arch again; on the hill climb, at the FINISH arch. Your best time of the day goes on the leaderboard, with the weather and time of day you drove it in.": "毎日1つのコースと1台の車（「今日」に表示）。天候と時間帯は自由です。スクールの画面でその車を選び、コースの START アーチをくぐってください（道路とマップの赤いストップウォッチ）。周回コースはもう一度アーチを通るとタイムが止まり、ヒルクライムは FINISH アーチで止まります。その日のベストタイムが、走ったときの天候と時間帯と一緒にリーダーボードに載ります。"
 }

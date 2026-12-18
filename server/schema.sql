@@ -1730,6 +1730,8 @@ CREATE TABLE IF NOT EXISTS roam_scores (
   value INTEGER NOT NULL,
   car TEXT,
   at INTEGER NOT NULL,
+  weather TEXT,                -- (0095) the best's weather: clear, overcast, drizzle, rain, fog (NULL: not known)
+  tod INTEGER,                 -- (0095) and its time of day, minutes from midnight
   PRIMARY KEY (board, steam_id)
 );
 CREATE INDEX IF NOT EXISTS roam_scores_board ON roam_scores (board, value);

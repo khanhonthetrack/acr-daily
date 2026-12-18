@@ -4202,5 +4202,9 @@ export default {
  "CUSTOM events can send their results to the maker's own website, as rallies and championships do.": "Los eventos CUSTOM pueden enviar sus resultados a la web de su creador, como hacen los rallys y los campeonatos.",
  "The rally school starts with remixed stages": "La escuela de rally arranca con tramos remezclados",
  "SAPPORO TEINE RALLY SCHOOL with remixed stages installed: the app brings ACR Remixer's tables up to date, so the school starts instead of crashing.": "SAPPORO TEINE RALLY SCHOOL con tramos remezclados instalados: la app pone al día las tablas de ACR Remixer y la escuela arranca en vez de bloquearse.",
- "If the school isn't in the game's list of stages yet, PRACTICE says so instead of starting it: close the game and ACR Daily adds it.": "Si la escuela aún no está en la lista de tramos del juego, PRACTICE lo dice en vez de abrirla: cierra el juego y ACR Daily la añade."
+ "If the school isn't in the game's list of stages yet, PRACTICE says so instead of starting it: close the game and ACR Daily adds it.": "Si la escuela aún no está en la lista de tramos del juego, PRACTICE lo dice en vez de abrirla: cierra el juego y ACR Daily la añade.",
+ "Any": "Cualquiera",
+ "Conditions": "Condiciones",
+ "Overcast": "Nublado",
+ "In ACR Daily: PRACTICE › SCHOOL. Pick the car, any weather and time of day, then drive the run from its START arch. The board shows the weather and time of day of each time.": "En ACR Daily: PRACTICE › SCHOOL. Elige el coche, cualquier clima y hora del día, y corre el recorrido desde su arco de START. La tabla muestra el clima y la hora del día de cada tiempo."
 };

@@ -4166,5 +4166,9 @@ export default {
  "CUSTOM events can send their results to the maker's own website, as rallies and championships do.": "CUSTOM 赛事可以把成绩发送到创建者自己的网站，与拉力赛和锦标赛相同。",
  "The rally school starts with remixed stages": "装了混编赛段也能启动拉力学校",
  "SAPPORO TEINE RALLY SCHOOL with remixed stages installed: the app brings ACR Remixer's tables up to date, so the school starts instead of crashing.": "安装了混编赛段的 SAPPORO TEINE RALLY SCHOOL：应用会更新 ACR Remixer 的表格，学校能正常启动而不再崩溃。",
- "If the school isn't in the game's list of stages yet, PRACTICE says so instead of starting it: close the game and ACR Daily adds it.": "如果学校还不在游戏的赛段列表中，PRACTICE 会提示而不是启动它：关闭游戏，ACR Daily 会把它加进去。"
+ "If the school isn't in the game's list of stages yet, PRACTICE says so instead of starting it: close the game and ACR Daily adds it.": "如果学校还不在游戏的赛段列表中，PRACTICE 会提示而不是启动它：关闭游戏，ACR Daily 会把它加进去。",
+ "Any": "不限",
+ "Conditions": "条件",
+ "Overcast": "阴天",
+ "In ACR Daily: PRACTICE › SCHOOL. Pick the car, any weather and time of day, then drive the run from its START arch. The board shows the weather and time of day of each time.": "在 ACR Daily 中：PRACTICE › SCHOOL。选择车辆，天气和时段不限，然后从路线的 START 拱门开跑。排行榜会显示每个成绩的天气和时段。"
 };

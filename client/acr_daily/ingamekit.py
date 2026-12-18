@@ -400,7 +400,8 @@ def sheet(lines, rows, sid, pinned=None):
 def board(b, me, rows=12, title=None, sid='board'):
     """A timing sheet: its title, then every time in a list that scrolls (my own row pinned under it when I'm further
     down than it shows at first). b: the server's board ({'entries': [{name, steamId, totalMs}]}), None while
-    loading."""
+    loading. An entry's 'icon' (a picture's path) and 'note' (a few words) go before its time: SCHOOL DAILY's weather
+    and time of day it was driven in (ig_practice._daily_card)."""
     title = title or _('Today\'s times')
     entries = [e for e in (b or {}).get('entries', []) if e.get('totalMs') is not None]
     if b is None:
@@ -413,10 +414,16 @@ def board(b, me, rows=12, title=None, sid='board'):
     for pos, e in enumerate(entries, 1):
         is_me = e.get('steamId') == me
         fg = WHITE if is_me else SOFT
+        extra = []
+        if e.get('icon'):
+            extra += [img(e['icon'], 24, 24, va='c'), sp(6)]
+        if e.get('note'):
+            extra += [size(txt(e['note'], 15, 'semi', MUTED, va='c'), w=56), sp(10)]
         line = row(size(txt('%d' % pos, 17, 'bold', ACC_TEXT if pos == 1 else MUTED, j=2), w=40),
                    sp(14),
                    txt(shown_name(e), 17, 'bold' if is_me else 'semi', fg, fill=1),
-                   txt(fmt_ms(e['totalMs']), 17, 'semi', fg, j=2))
+                   *extra,
+                   txt(fmt_ms(e['totalMs']), 17, 'semi', fg, j=2), va='c')
         lines.append(line_row(line, is_me, fid='%s:%d' % (sid, pos)))
         if is_me and pos > rows:
             pinned = line_row(line, True, fid='%s:me' % sid)

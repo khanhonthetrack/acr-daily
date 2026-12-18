@@ -107,7 +107,7 @@ test("SCHOOL DAILY's day for the website: the app's run, car, weather and time; 
     db.prepare('INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)').run(sid, name);
   }
   assert.deepEqual(await dailyStage('2026-12-18'), { day: '2026-12-18', board: 'daily-20261218', run: 'lap-tarmac',
-    name: 'TARMAC LOOP', car: 'Citroen Xsara WRC', weather: 'FOG', time: '10:00' }, 'as roam.py daily_stage');
+    name: 'TARMAC LOOP', car: 'Citroen Xsara WRC', weather: 'FOG', time: '10:00', anyConditions: false }, 'as roam.py daily_stage');
   const now = Date.UTC(2026, 11, 18, 12, 0, 0);
   const call = async (req, me) => {
     const r = await roamApi(req, env, new URL(req.url).pathname, me, true, now, { json, err });
@@ -119,4 +119,29 @@ test("SCHOOL DAILY's day for the website: the app's run, car, weather and time; 
   assert.equal(st, 200);
   assert.deepEqual(d.entries.map((e) => [e.rank, e.name, e.totalMs, e.gapMs]), [[1, 'Ben', 120500, 0], [2, 'Ann', 125000, 4500]]);
   assert.equal((await call(new Request('https://x/api/roam/daily?date=2026-12-25'), null))[0], 400, 'not a day to come');
+});
+
+test('SCHOOL DAILY from 19 Dec 2026: any weather and time of day count, each time\'s on the board', async () => {
+  const { env, db } = fakeD1();
+  for (const [sid, name] of [['1', 'Ann'], ['2', 'Ben'], ['3', 'Cat']]) {
+    db.prepare('INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)').run(sid, name);
+  }
+  const d19 = await dailyStage('2026-12-19');
+  assert.deepEqual([d19.weather, d19.time, d19.anyConditions], [null, null, true]);
+  const now = Date.UTC(2026, 11, 19, 12, 0, 0);
+  const call = async (req, me) => {
+    const r = await roamApi(req, env, new URL(req.url).pathname, me, true, now, { json, err });
+    return [r.status, await r.json()];
+  };
+  await call(post({ board: 'daily-20261219', value: 125000, weather: 'rain', tod: 1050 }), { steam_id: '1' });
+  await call(post({ board: 'daily-20261219', value: 120500, weather: 'clear', tod: 720 }), { steam_id: '2' });
+  await call(post({ board: 'daily-20261219', value: 130000, weather: 'snowstorm', tod: 99999 }), { steam_id: '3' });
+  await call(post({ board: 'daily-20261219', value: 128000, weather: 'fog', tod: 480 }), { steam_id: '1' });   // (slower: not kept)
+  const [, d] = await call(new Request('https://x/api/roam/daily?date=2026-12-19'), null);
+  assert.deepEqual(d.entries.map((e) => [e.name, e.totalMs, e.weather, e.tod]),
+    [['Ben', 120500, 'clear', '12:00'], ['Ann', 125000, 'rain', '17:30'], ['Cat', 130000, null, null]],
+    'the best time\'s own conditions; ones the school has no name for: none');
+  const [, b] = await call(new Request('https://x/api/roam'), null);
+  assert.deepEqual(b.boards['daily-20261219'].map((r) => [r.name, r.weather, r.tod]), [['Ben', 'clear', '12:00'],
+    ['Ann', 'rain', '17:30'], ['Cat', null, null]]);
 });

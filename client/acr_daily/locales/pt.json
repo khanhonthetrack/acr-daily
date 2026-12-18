@@ -3600,5 +3600,7 @@
  "BREAK · %s next: main menu, then CONTINUE on RANKED": "PAUSA · depois %s: menu principal, então CONTINUAR em RANQUEADO",
  "Next: SS%d in %s · a break, its queue in %s · main menu, then CONTINUE on RANKED": "Próxima: SS%d em %s · uma pausa, a fila em %s · menu principal, depois CONTINUAR em RANQUEADO",
  "The school isn't in the game's list of stages yet: the game would crash on the way there.": "A escola ainda não está na lista de especiais do jogo: o jogo travaria no caminho.",
- "Close the game: ACR Daily adds it (a few minutes the first time). Then start the game again.": "Feche o jogo: o ACR Daily a adiciona (alguns minutos na primeira vez). Depois abra o jogo de novo."
+ "Close the game: ACR Daily adds it (a few minutes the first time). Then start the game again.": "Feche o jogo: o ACR Daily a adiciona (alguns minutos na primeira vez). Depois abra o jogo de novo.",
+ "Any weather and time of day": "Qualquer clima e hora do dia",
+ "One run and one car each day (TODAY shows them), in any weather and time of day. Pick that car on the school's screen, then drive through the run's START arch (the red stopwatch on the road and the map). On a loop the clock stops when you pass the arch again; on the hill climb, at the FINISH arch. Your best time of the day goes on the leaderboard, with the weather and time of day you drove it in.": "Um percurso e um carro por dia (HOJE mostra quais), em qualquer clima e hora do dia. Escolha esse carro na tela da escola e passe pelo arco de START do percurso (o cronômetro vermelho na estrada e no mapa). Numa volta o relógio para quando você passa de novo pelo arco; na subida, no arco de FINISH. O seu melhor tempo do dia vai para a tabela, com o clima e a hora do dia em que você o fez."
 }

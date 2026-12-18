@@ -658,9 +658,15 @@ class Api:
         return self._req('POST', '/api/roam/task', {'day': day, 'task': task, 'appVersion': __version__}, auth=True,
                          timeout=10)
 
-    def roam_score(self, board, value, car=''):
-        return self._req('POST', '/api/roam/score', {'board': board, 'value': int(value), 'car': car or '',
-                                                     'appVersion': __version__}, auth=True, timeout=10)
+    def roam_score(self, board, value, car='', weather=None, tod=None):
+        """A time on a school board; weather ('rain'...) and tod (its time of day, minutes from midnight): SCHOOL
+        DAILY's conditions, shown beside it (server src/roam.js, 0095)."""
+        body = {'board': board, 'value': int(value), 'car': car or '', 'appVersion': __version__}
+        if weather:
+            body['weather'] = weather
+        if tod is not None:
+            body['tod'] = int(tod)
+        return self._req('POST', '/api/roam/score', body, auth=True, timeout=10)
 
     # ---------------------------------------------------------------- CAREER (server src/career.js)
     def career(self):

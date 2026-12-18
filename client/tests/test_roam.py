@@ -233,7 +233,7 @@ class Activities(Base):
                                      ('SCHOOL DAILY  ·  UPDATED', 'P2 OF 7', True)),
                                     ({'ok': True, 'best': False, 'rank': 2, 'of': 7, 'mine': 129000}, False,
                                      ('SCHOOL DAILY  ·  NOT FASTER', 'still P2 OF 7  ·  BEST 2:09.0', False))):
-            r.app.api = NS(roam_score=lambda b, v, car='', a=answer: a)
+            r.app.api = NS(roam_score=lambda b, v, car='', a=answer, **kw: a)
             said.clear()
             with mock.patch.object(th, 'Thread', side_effect=lambda target, **k: NS(start=target)):
                 r._send_daily(ds, 130000, first)
@@ -242,13 +242,39 @@ class Activities(Base):
         said.clear()
         r._send_daily(ds, 130000, True)
         self.assertIn('sign in', said[0][1])
+    def test_school_daily_in_any_weather_from_19_dec(self):
+        """The user, 18 Dec 2026: "School daily should count for any time and weather condition, but in the leaderboard
+        it should give this info": from 19 Dec the day sets none; the time goes with the weather and time it was in."""
+        from acr_daily import roam as roam_mod, roamart, school
+        old, new = roam_mod.daily_stage('2026-12-18'), roam_mod.daily_stage('2026-12-19')
+        self.assertTrue(old['weather'] and old['when'])
+        self.assertEqual((new['weather'], new['time'], new['when']), (None, None, ''))
+        self.assertEqual(new['car'], roam_mod.daily_stage('2026-12-19')['car'], 'the run and the car as before')
+        import threading as th
+        r = self.roam()
+        sent = []
+        r.app.s['token'] = 't'
+        r.app.api = NS(roam_score=lambda b, v, car='', **kw: sent.append((b, v, kw)) or {'ok': True, 'best': True,
+                                                                                         'rank': 1, 'of': 1, 'mine': v})
+        r.app.last_frame = NS(car=new['car_name'])
+        r._say = lambda *a, **k: None
+        r._save = lambda: None
+        run = next(x for x in roam_mod.RUNS if x['id'] == new['run']) if hasattr(roam_mod, 'RUNS') else {'id': new['run']}
+        with mock.patch.object(roam_mod, 'today', return_value='2026-12-19'), \
+                mock.patch.object(school, 'conditions', return_value=('rain', 1050)), \
+                mock.patch.object(th, 'Thread', side_effect=lambda target, **k: NS(start=target)):
+            self.assertTrue(r._daily(run, 130000, 0.0))
+        self.assertEqual(sent, [(new['board'], 130000, {'weather': 'rain', 'tod': 1050})])
+        self.assertTrue(all(roamart.weather_path(w) for w in ('clear', 'overcast', 'drizzle', 'rain', 'fog')))
+        self.assertIsNone(roamart.weather_path('snowstorm'))
+
     def test_credits_for_the_daily_and_the_tasks(self):
         """The user, 18 Dec 2026: "+40 credits" for a time on SCHOOL DAILY's board, "+20 for each of small daily task"."""
         import threading as th
         r = self.roam()
         r.app.s['token'] = 't'
         r.app.api = NS(roam_task=mock.Mock(return_value={'ok': True, 'paid': 20}),
-                       roam_score=lambda b, v, car='': {'ok': True, 'best': True, 'rank': 1, 'of': 2, 'mine': v, 'paid': 40})
+                       roam_score=lambda b, v, car='', **kw: {'ok': True, 'best': True, 'rank': 1, 'of': 2, 'mine': v, 'paid': 40})
         said = []
         r._say = lambda words, sub, good, now, board=None, n_stars=None: said.append(sub)
         toast = {'words': 'Reach 130 km/h', 'at': 0}

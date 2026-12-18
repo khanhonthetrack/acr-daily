@@ -99,7 +99,7 @@ def marks(roam, cm=None, me=None):
             x, z, _tx, _tz = road.at(r['a'].s)
             # (its own name on it, SCHOOL DAILY's badge: "there should be a sign 'snow loop' at the start", the user)
             out.append(_mark(x, z, road.height(r['a'].s), r['name'], 'daily',
-                             _('SCHOOL DAILY') + '  ·  ' + ds['car_name'] + '  ·  ' + ds['when'] +
+                             _('SCHOOL DAILY') + '  ·  ' + ds['car_name'] + ('  ·  ' + ds['when'] if ds['when'] else '') +
                              ('  ·  ' + fmt('ms', ds['mine']) if ds.get('mine') else '')))
         else:
             board(r['id'], road, r['a'].s, r['name'])
