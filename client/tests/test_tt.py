@@ -183,7 +183,7 @@ class Tab(Harness):
         a = self.a
         a.show_tab('tt')
         self.assertEqual(self.shown(), ['tt'])
-        self.assertEqual(a._tab_parts['tt'][1].cget('bg'), ttui.TT_COLOUR)
+        self.assertEqual(a._tab_parts['events'][1].cget('bg'), ttui.TT_COLOUR)
         self.assertEqual(sorted(a.tt), [1, 2])
         self.assertTrue(all(t['judge'] for t in a.tt.values()), 'each stage judged with its route')
         a.api.tt_board.assert_called()                           # (both boards: the cards say my place)

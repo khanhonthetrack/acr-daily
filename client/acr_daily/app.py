@@ -1151,7 +1151,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
     def _page_on(self):
         """Is a page (HOME, the inbox, the settings, the driver page, the community's) in the view's place?"""
         return bool(self.home_view or self.inbox_view or self.settings_view or self.profile_view or self.community_view
-                    or self.lr_view)
+                    or self.lr_view or getattr(self, 'ig_view', None))
 
     def _pages_leave(self):
         """Whichever page is open makes way (the view clicked packs its own cards; a page opened, its own box)."""
@@ -1161,6 +1161,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         self._profile_leave()
         self._community_leave()
         self._lr_leave()
+        self._ig_leave()                             # (CUSTOM, CODRIVER, PARTY, PRACTICE, WATCH: the game's, tabsui.py)
 
     def _page_show(self, box):
         """A page (its flag set) in the view's place: the view's cards and the first start's steps put away. -> what to
@@ -1187,7 +1188,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         intro = getattr(self, '_intro_box', None)
         if intro is None or not intro.winfo_exists():
             return
-        on = getattr(self, '_tab_on', None) == 'daily'
+        on = getattr(self, '_tab_on', None) == 'events' and not self.tt_view    # (EVENTS > DAILIES)
         if on and not intro.winfo_manager():
             intro.pack(fill='x', padx=20, pady=(14, 0), after=self._view_end)   # (the view's end is always there)
         elif not on and intro.winfo_manager():
@@ -1341,6 +1342,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         # today's two special stages, a card each side by side (tiles.py); the active one (driven / loaded) filled red
         self.daily_box = tk.Frame(main, bg=BG)
         self.daily_box.pack(fill='x')
+        from .tabsui import EVENT_SUBS
+        self._sub_row(self.daily_box, EVENT_SUBS, self._events_sub)   # (EVENTS: DAILIES, TIME TRIAL, as in the game)
         if RULES_LOUD:                             # (the test builds: over the cards, in red, what makes a daily count)
             self._rules_banner(self.daily_box, k)
         grid = tk.Frame(self.daily_box, bg=BG)     # (the cards' grid: tiles.TileRow)

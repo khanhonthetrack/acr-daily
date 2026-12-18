@@ -286,6 +286,16 @@ class Lessons(unittest.TestCase):
         self.assertEqual(ls.at, os.path.getsize(path) - len('[UZUQS] SCHOOL T2 half'), 'a half line waits')
 
 
+    def test_its_weather_and_time(self):
+        """SCHOOL DAILY counts in the day's weather and time only: the school's log says what was set."""
+        ls = school.Lessons()
+        self.assertEqual((ls.weather, ls.clock), (None, None))
+        ls.feed('[2026-12-18 10:00:00.1] [Lua] [UZUQS] MENU time 10:00\n[2026-12-18 10:00:00.2] [Lua] [UZUQS] TIME 10:00\n'
+                '[2026-12-18 10:00:01.0] [Lua] [UZUQS] WEATHER fog\n[x] [Lua] [UZUQS] WEATHER rain ERR no actor\n')
+        self.assertEqual((ls.weather, ls.clock), ('fog', 600))
+        ls.feed('[UZUQS] LEAVING the stage (exit)\n')
+        self.assertEqual((ls.weather, ls.clock), (None, None))
+
     def test_the_schools_menu_up_and_down(self):
         """Its menu over the stage (the user, 17 Dec 2026: "When in the menu of the school, hide all our menus"): its
         log's MENU lines, and back to driving."""
@@ -499,13 +509,14 @@ class Practice(unittest.TestCase):
         ig_practice.click(ig, 'cars', None)
         self.assertFalse(ig.app.s['school']['cars'])
 
-    def test_home_career_is_coming_soon(self):
-        self.assertEqual(ig_home.SMALL, ('career', 'practice', 'comp', 'watch'))
+    def test_home_its_bottom_row(self):
+        """The user, 18 Dec 2026: CAREER's tile out; ONLINE RALLIES, WATCH, PRACTICE (a learner car's L plates)."""
+        self.assertEqual(ig_home.SMALL, ('comp', 'watch', 'practice'))
         ig = Ig()
         ig.app._home_spec = lambda k: {}
-        self.assertEqual(ig_home.spec(ig, 'career')['badge'][0], 'COMING SOON')
-        ig_home.click(ig, 'go', 'career')
-        self.assertEqual((ig.clicked, ig.said[0]), ([], 'CAREER'))
+        self.assertEqual(ig_home.spec(ig, 'practice')['photo'], 'practice-l')
+        from acr_daily import photos
+        self.assertTrue(photos.has('practice-l'), 'its photo and its licence in photos.json')
         ig_home.click(ig, 'go', 'practice')
         self.assertEqual(ig.clicked, ['tab:practice'])
 

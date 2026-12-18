@@ -3505,7 +3505,6 @@
  "Badges show over the road within 100 m, and on the minimap.": "在 100 米内，徽章会显示在道路上方和小地图上。",
  "Short drills with cones and gates. Beat the instructor's time to earn medals. You drive alone.": "用锥桶和门进行的短练习。打败教练的成绩赢得奖牌。你一个人驾驶。",
  "No clock. Drive anywhere and see everyone else in free drive.": "没有计时。随处驾驶，看到所有在自由驾驶的人。",
- "One run and one car each day. Pick that car on the school's screen and drive through the run's START arch (the red stopwatch on the road and the map). On a loop the clock stops when you pass the arch again; on the hill climb, at the FINISH arch. Your best time of the day goes on the leaderboard.": "每天一个赛段和一辆赛车。在学校界面选择这辆车，从赛段的 START 拱门下开过（道路和地图上的红色秒表）。环线上再次穿过拱门时计时停止；爬山赛在 FINISH 拱门停止。你当天的最佳成绩会登上排行榜。",
  "Watch free drive from any car, or fly around with FREE CAM (mouse and W A S D).": "从任意赛车观看自由驾驶，或用自由视角飞来飞去（鼠标和 W A S D）。",
  "The app builds the stage from your own game files in about two minutes. Nothing from the game is downloaded.": "应用用你自己的游戏文件制作赛段，大约两分钟。不会下载游戏的任何内容。",
  "Press T to write. Everyone in free drive sees it.": "按 T 输入。所有自由驾驶的人都能看到。",
@@ -3523,5 +3522,16 @@
  "Pick your car and start surface on the school's screen.": "在学校界面选择赛车和起步路面。",
  "Reinstall needed: the game or the school changed.": "需要重新安装：游戏或学校有变化。",
  "Update available.": "有可用更新。",
- "%d players driving now": ["现在有 %d 人在驾驶"]
+ "%d players driving now": ["现在有 %d 人在驾驶"],
+ "One run, one car, one weather and time of day each day (TODAY shows them). Pick that car on the school's screen, set the weather and time in the school's WEATHER & TIME, then drive through the run's START arch (the red stopwatch on the road and the map). On a loop the clock stops when you pass the arch again; on the hill climb, at the FINISH arch. Your best time of the day goes on the leaderboard.": "每天一个赛段、一辆赛车、一种天气和时间（今天标签页会显示）。在学校界面选择这辆车，在学校的 WEATHER & TIME 中设置天气和时间，然后从赛段的 START 拱门下开过（道路和地图上的红色秒表）。环线上再次穿过拱门时计时停止；爬山赛在 FINISH 拱门停止。你当天的最佳成绩会登上排行榜。",
+ "not in today's weather and time: %s": "不是今天的天气和时间：%s",
+ "Events made by players. Join one, or make your own.": "玩家创建的赛事。加入一个，或者自己创建。",
+ "Drive with a friend reading your pace notes. Open lobbies for up to four.": "和朋友一起开，由他为你读路书。开放大厅，最多四人。",
+ "Take turns on one PC with friends.": "和朋友在一台电脑上轮流玩。",
+ "Licences, and SAPPORO TEINE RALLY SCHOOL by Uzu Rally Lab.": "执照，以及 Uzu Rally Lab 的 SAPPORO TEINE RALLY SCHOOL。",
+ "Watch drivers live, replays and interviews.": "观看车手直播、回放和采访。",
+ "Open in the game now: switch to the game's window.": "已在游戏中打开：请切换到游戏窗口。",
+ "Start the game first, then press OPEN IN THE GAME again.": "请先启动游戏，然后再按一次在游戏中打开。",
+ "OPEN IN THE GAME": "在游戏中打开",
+ "It's in the game's ACR DAILY menu.": "它在游戏的 ACR DAILY 菜单中。"
 }

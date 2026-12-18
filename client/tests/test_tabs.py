@@ -157,7 +157,7 @@ class Harness(unittest.TestCase):
 class Tabs(Harness):
     def test_each_tab_underlined_in_its_colour_and_its_view_on_screen(self):
         a = self.a
-        self.assertEqual(self.underlined(), {'daily': tabsui._c().WHITE})
+        self.assertEqual(self.underlined(), {'events': tabsui._c().WHITE})
         a.show_tab('h2h')                                    # COMPETITIONS, in the colour of the kind shown
         self.assertEqual((a.league_view, a.league_kind, self.underlined()), (True, 'h2h', {'comp': '#FF9F43'}))
         a.api.h2h.assert_called_once()                      # (its challenges)
@@ -169,7 +169,7 @@ class Tabs(Harness):
         a.toggle_inbox_view()                                # the letter: a tab too
         self.assertEqual(self.underlined(), {'inbox': inboxui.INBOX_COLOUR})
         a.show_tab('daily')
-        self.assertEqual((a.league_view, a.inbox_view, self.underlined()), (False, False, {'daily': tabsui._c().WHITE}))
+        self.assertEqual((a.league_view, a.inbox_view, self.underlined()), (False, False, {'events': tabsui._c().WHITE}))
         self.assertEqual(a.daily_box.winfo_manager(), 'pack')
 
     def test_the_letter_is_filled_while_something_is_unread(self):
@@ -204,12 +204,13 @@ class Nav(Harness):
         self.assertEqual(self.underlined(), {'home': tabsui._c().WHITE})
         self.assertEqual(['pack' if w.winfo_manager() else '' for w in (a.home_box, a.daily_box, a._side)],
                          ['pack', '', ''])
-        live = ['RANKED'] if liverally.ON else []                        # (RANKED: the test builds only)
-        self.assertEqual([t.spec['title'] for t in a._home_tiles.values()], ['DAILIES', 'TIME TRIAL'] + live + ['RALLIES', '1V1',
-                                                                                 'CUPS', 'COMMUNITY'])
-        self.assertEqual([t.spec['photo'] for t in a._home_tiles.values()], ['dailies', 'tt'] + ['greece'] * len(live) + [
-            'leagues', 'h2h', 'cups', 'community'])   # (LIVE: its rally's once known)
-        click(a._home_tiles['h2h'].cv)                       # a tile: that part, the driver's panel back
+        live = ['MULTIPLAYER'] if liverally.ON else []                   # (the in-game HOME's tiles: the user, 18 Dec 2026)
+        self.assertEqual([t.spec['title'] for t in a._home_tiles.values()], ['EVENTS'] + live + ['ONLINE RALLIES', 'WATCH',
+                                                                                                 'PRACTICE'])
+        self.assertEqual([t.spec['photo'] for t in a._home_tiles.values()], ['dailies'] + ['greece'] * len(live) + [
+            'leagues', 'monte-carlo', 'practice-l'])   # (MULTIPLAYER: its rally's once known)
+        a.league_kind = 'h2h'
+        click(a._home_tiles['comp'].cv)                      # a tile: that part, the driver's panel back
         self.assertEqual((a.home_view, a.league_view, a.league_kind, self.underlined()), (False, True, 'h2h', {'comp': '#FF9F43'}))
         self.assertEqual(['pack' if w.winfo_manager() else '' for w in (a.home_box, a.league_box, a._side)],
                          ['', 'pack', 'pack'])
@@ -217,9 +218,44 @@ class Nav(Harness):
         a.nav('comp')                                        # COMPETITIONS: the kind shown last
         self.assertEqual((a.home_view, a.league_kind), (False, 'h2h'))
         a.nav('home')
-        click(a._home_tiles['daily'].cv)
-        self.assertEqual((a.home_view, a.league_view, self.underlined()), (False, False, {'daily': tabsui._c().WHITE}))
+        click(a._home_tiles['events'].cv)
+        self.assertEqual((a.home_view, a.league_view, self.underlined()), (False, False, {'events': tabsui._c().WHITE}))
         self.assertEqual(a.daily_box.winfo_manager(), 'pack')
+
+    def test_as_the_in_game_menu(self):
+        """The user, 18 Dec 2026: the window "as consistent to the ingame menu as possible": its tabs, no COMMUNITY;
+        what only the game has opens there."""
+        a = self.a
+        live = ['MULTIPLAYER'] if liverally.ON else []
+        self.assertEqual([t for _k, t in tabsui.NAV if t], ['EVENTS'] + live + ['ONLINE RALLIES', 'PRACTICE', 'WATCH'])
+        self.assertNotIn('community', dict(tabsui.NAV))
+        opened = []
+        fake = mock.Mock()
+        fake.game_up.return_value = False
+        fake.mem.side_effect = lambda k: opened.append(k) or {}
+        a.ingame_app = fake
+        a.nav('practice')
+        self.assertEqual((a.ig_view, self.underlined()), ('practice', {'practice': tabsui.NAV_COLOUR['practice']}))
+        self.assertIn('OPEN IN THE GAME', texts(a.ig_box))
+        a._open_in_game('practice')
+        self.assertIn('Start the game first', a._ig_said.cget('text'))
+        fake.game_up.return_value = True
+        a._open_in_game('practice')
+        fake.click.assert_called_with('tab:practice')
+        self.assertTrue(fake.ask_open)
+        a.open_in_game('codriver')                           # (MULTIPLAYER's: its tab lit, its sub-tabs)
+        self.assertEqual((a.ig_view, a._tab_on), ('codriver', 'live'))
+        for w in ('RANKED', 'CUSTOM', 'CODRIVER', 'PARTY'):
+            self.assertIn(w, texts(a.ig_box))
+        a.nav('home')
+        self.assertEqual((a.ig_view, a.ig_box), (None, None))
+
+    def test_events_has_its_sub_tabs(self):
+        a = self.a
+        a._sub_row(a.daily_box, tabsui.EVENT_SUBS, a._events_sub)
+        a.nav('events')
+        (l_daily, _u), (l_tt, _u2) = (a._sub_rows[-1][1][k] for k in ('daily', 'tt'))
+        self.assertEqual((l_daily.cget('fg'), l_tt.cget('fg')), (tabsui._c().WHITE, tabsui._c().FG2))
 
     def test_each_tile_says_what_is_on_now(self):
         a = self.a
@@ -321,25 +357,25 @@ class FirstStart(Harness):
         shown = lambda *ws: ['pack' if w.winfo_manager() else '' for w in ws]   # noqa: E731
         a.open_home()
         self.assertEqual(shown(a.home_box, a._intro_box, a.daily_box), ['pack', '', ''])
-        click(a._home_tiles['daily'].cv)
+        click(a._home_tiles['events'].cv)
         self.assertEqual((a.home_view, shown(a.home_box, a._intro_box, a.daily_box)),
                          (False, ['', 'pack', 'pack']))
         order = self.root.pack_slaves()                      # under the cards, in the timing sheet's place
         self.assertEqual(order.index(a._intro_box), order.index(a._view_end) + 1)
-        for go in (lambda: a.nav('home'), lambda: click(a._home_tiles['league'].cv), lambda: a.nav('home'),
+        for go in (lambda: a.nav('home'), lambda: click(a._home_tiles['comp'].cv), lambda: a.nav('home'),
                    lambda: a.nav('comp'), lambda: a.toggle_inbox_view(True), lambda: a.show_tab('daily')):
             go()
         self.assertEqual(shown(a.home_box, a._intro_box, a.daily_box), ['', 'pack', 'pack'])
         a.nav('comp')                                        # the dailies' steps: not under COMPETITIONS' events
         self.assertEqual(shown(a._intro_box, a.league_box), ['', 'pack'])
-        a.nav('daily')
+        a.nav('events')
         self.assertEqual(shown(a._intro_box), ['pack'])
         self.assertEqual(self.root.pack_slaves().index(a._intro_box), self.root.pack_slaves().index(a._view_end) + 1)
         with mock.patch('acr_daily.app.settings.save'):
             click(find(a._intro_box, 'GOT IT'))              # dismissed: the timing sheet in their place
         self.assertEqual(shown(a.daily_box), ['pack'])
         a.nav('home')
-        a.nav('daily')
+        a.nav('events')
         self.assertEqual(shown(a.home_box, a.daily_box), ['', 'pack'])
 
 
@@ -432,7 +468,7 @@ class Settings(Harness):
         click(a.settings_l)                                  # closed: the view back as it was
         self.assertFalse(a.settings_view)
         self.assertEqual(self.shown(a.daily_box, a.settings_box), ['pack', ''])
-        self.assertEqual(self.underlined(), {'daily': tabsui._c().WHITE})
+        self.assertEqual(self.underlined(), {'events': tabsui._c().WHITE})
 
     def test_a_tab_or_the_inbox_closes_it(self):
         a = self.a

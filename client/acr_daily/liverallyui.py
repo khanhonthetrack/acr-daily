@@ -101,6 +101,9 @@ class LiveRallyUI:
     def _build_lr_box(self):
         c = _c()
         self.lr_box = tk.Frame(getattr(self, '_main', self.root), bg=c.BG)
+        if hasattr(self, '_sub_row'):                # (MULTIPLAYER: RANKED, CUSTOM, CODRIVER, PARTY, as in the game)
+            from .tabsui import MP_SUBS
+            self._sub_row(self.lr_box, MP_SUBS, self._mp_sub)
         self._lr_scroll = tiles.ScrollArea(self.lr_box, c.BG)    # (a full start list: it scrolls)
         self._lr_scroll.outer.pack(fill='both', expand=True)
         self._lr_page = self._lr_scroll.inner

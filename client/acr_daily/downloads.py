@@ -937,7 +937,7 @@ class DownloadsPage:
         line = tk.Frame(box, bg=PANEL)
         line.pack(fill='x')
         r = {'box': box, 'pic': None, 'key': None}
-        if key[0] in ('item', 'livery'):
+        if key[0] in ('item', 'livery', 'school'):
             r['pic'] = tk.Label(line, bg=PANEL2, bd=0)
             blank = tk.PhotoImage(master=box, width=round(THUMB[0] * self.k), height=round(THUMB[1] * self.k))
             r['pic'].configure(image=blank)
@@ -1035,9 +1035,18 @@ class DownloadsPage:
             self._picture(key, r)
 
     def _picture(self, key, r):
+        w, h = r.get('size') or (round(THUMB[0] * self.k), round(THUMB[1] * self.k))
+        if key[0] == 'school':                    # (its sign on its photo, as its tile: the user, 18 Dec 2026, "it has
+            from . import ig_practice             # no pic")
+            art = ig_practice.school_art(w, h, sign_w=0.9, sign_top=max(0.0, 0.5 - 0.45 * (w * 459 / 1443) / h),
+                                         dim=0.3)
+            im = photos.thumb(r['pic'], 'file:' + art, w, h) if art else None
+            if im is not None:
+                r['pic'].configure(image=im)
+                r['pic'].image, r['key'] = im, art
+            return
         x = {'shot': r['shot']} if key[0] == 'car' else self.d.item(key[1]) if key[0] == 'item' else self.d.livery(key[1])
         x = x or {}
-        w, h = r.get('size') or (round(THUMB[0] * self.k), round(THUMB[1] * self.k))
         own = x.get('photo') if photos.has(x.get('photo')) else None
         k = photos.fetch(x.get('image') or x.get('shot')) or own
         im = photos.thumb(r['pic'], k, w, h) if k else None

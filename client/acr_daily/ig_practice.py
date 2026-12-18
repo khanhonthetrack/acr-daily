@@ -226,7 +226,7 @@ def _daily_card(ig, roam):
                col(row(kicker(_('School daily'), fg=ACC_TEXT, va='c'), sp(fill=1),
                        txt(_('Updated at 00:00 UTC'), 13, 'semi', MUTED, va='c'), va='c'),
                    txt(ds['name'], 36, 'bold', WHITE),
-                   txt(ds['car_name'], 19, 'semi', SOFT), fill=1),
+                   txt(ds['car_name'] + '  ·  ' + ds['when'], 19, 'semi', SOFT), fill=1),
                va='c', pad=[0, 0, 0, 14])
     rows = (roam.boards or {}).get(ds['board']) if roam.boards is not None else None
     b = None if roam.boards is None else {'entries': [{'name': r.get('name') or '?', 'steamId': r.get('steamId'),
@@ -321,10 +321,11 @@ def _how(ig):
     parts = (
         (_('LESSONS'), _("Short drills with cones and gates. Beat the instructor's time to earn medals. You drive alone.")),
         (_('FREE DRIVE'), _('No clock. Drive anywhere and see everyone else in free drive.')),
-        (_('SCHOOL DAILY'), _('One run and one car each day. Pick that car on the school\'s screen and drive through the '
-                              'run\'s START arch (the red stopwatch on the road and the map). On a loop the clock stops '
-                              'when you pass the arch again; on the hill climb, at the FINISH arch. Your best time of the '
-                              'day goes on the leaderboard.')),
+        (_('SCHOOL DAILY'), _('One run, one car, one weather and time of day each day (TODAY shows them). Pick that car '
+                              'on the school\'s screen, set the weather and time in the school\'s WEATHER & TIME, then drive '
+                              'through the run\'s START arch (the red stopwatch on the road and the map). On a loop the '
+                              'clock stops when you pass the arch again; on the hill climb, at the FINISH arch. Your best '
+                              'time of the day goes on the leaderboard.')),
         (_('WATCH'), _('Watch free drive from any car, or fly around with FREE CAM (mouse and W A S D).')),
         (_('INSTALL'), _('The app builds the stage from your own game files in about two minutes. Nothing from the game is '
                          'downloaded.')),

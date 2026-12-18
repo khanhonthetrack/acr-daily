@@ -136,6 +136,13 @@ def thumb(widget, key, w, h):
 def _photo(key):
     if key.startswith('url:'):                   # (a banner: only once fetch() has it)
         return _raw.get(key)
+    if key.startswith('file:'):                  # (a picture the app made: the school's, ig_practice.school_art)
+        if key not in _raw:
+            try:
+                _raw[key] = Image.open(key[5:]).convert('RGB')
+            except (OSError, ValueError):
+                _raw[key] = None
+        return _raw[key]
     if key.startswith('series:'):                # (a ranked series' tile)
         if key not in _raw:
             try:

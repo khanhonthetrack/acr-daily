@@ -3561,7 +3561,6 @@
  "Badges show over the road within 100 m, and on the minimap.": "Les badges s'affichent au-dessus de la route à moins de 100 m, et sur la mini-carte.",
  "Short drills with cones and gates. Beat the instructor's time to earn medals. You drive alone.": "De courts exercices avec cônes et portes. Bats le temps de l'instructeur pour gagner des médailles. Tu roules seul.",
  "No clock. Drive anywhere and see everyone else in free drive.": "Pas de chrono. Roule partout et vois tous les autres en conduite libre.",
- "One run and one car each day. Pick that car on the school's screen and drive through the run's START arch (the red stopwatch on the road and the map). On a loop the clock stops when you pass the arch again; on the hill climb, at the FINISH arch. Your best time of the day goes on the leaderboard.": "Un parcours et une voiture par jour. Choisis cette voiture sur l'écran de l'école et passe sous l'arche START du parcours (le chrono rouge sur la route et sur la carte). Sur une boucle, le chrono s'arrête quand tu repasses sous l'arche ; sur la course de côte, à l'arche FINISH. Ton meilleur temps du jour va au classement.",
  "Watch free drive from any car, or fly around with FREE CAM (mouse and W A S D).": "Regarde la conduite libre depuis n'importe quelle voiture, ou vole avec la CAMÉRA LIBRE (souris et W A S D).",
  "The app builds the stage from your own game files in about two minutes. Nothing from the game is downloaded.": "L'appli construit la spéciale à partir de tes propres fichiers de jeu en deux minutes environ. Rien du jeu n'est téléchargé.",
  "Press T to write. Everyone in free drive sees it.": "Appuie sur T pour écrire. Tout le monde en conduite libre le voit.",
@@ -3579,5 +3578,16 @@
  "Pick your car and start surface on the school's screen.": "Choisis ta voiture et la surface de départ sur l'écran de l'école.",
  "Reinstall needed: the game or the school changed.": "Réinstallation nécessaire : le jeu ou l'école a changé.",
  "Update available.": "Mise à jour disponible.",
- "%d players driving now": ["%d joueur roule en ce moment", "%d joueurs roulent en ce moment"]
+ "%d players driving now": ["%d joueur roule en ce moment", "%d joueurs roulent en ce moment"],
+ "One run, one car, one weather and time of day each day (TODAY shows them). Pick that car on the school's screen, set the weather and time in the school's WEATHER & TIME, then drive through the run's START arch (the red stopwatch on the road and the map). On a loop the clock stops when you pass the arch again; on the hill climb, at the FINISH arch. Your best time of the day goes on the leaderboard.": "Un parcours, une voiture, une météo et une heure par jour (AUJOURD'HUI les affiche). Choisis cette voiture sur l'écran de l'école, règle la météo et l'heure dans WEATHER & TIME de l'école, puis passe sous l'arche START du parcours (le chrono rouge sur la route et sur la carte). Sur une boucle, le chrono s'arrête quand tu repasses sous l'arche ; sur la course de côte, à l'arche FINISH. Ton meilleur temps du jour va au classement.",
+ "not in today's weather and time: %s": "pas avec la météo et l'heure du jour : %s",
+ "Events made by players. Join one, or make your own.": "Des épreuves créées par les joueurs. Rejoins-en une ou crée la tienne.",
+ "Drive with a friend reading your pace notes. Open lobbies for up to four.": "Roule avec un ami qui lit tes notes. Des salons ouverts jusqu'à quatre.",
+ "Take turns on one PC with friends.": "Jouez chacun votre tour sur un même PC entre amis.",
+ "Licences, and SAPPORO TEINE RALLY SCHOOL by Uzu Rally Lab.": "Les licences et SAPPORO TEINE RALLY SCHOOL par Uzu Rally Lab.",
+ "Watch drivers live, replays and interviews.": "Regarde les pilotes en direct, les replays et les interviews.",
+ "Open in the game now: switch to the game's window.": "Ouvert dans le jeu : passe sur la fenêtre du jeu.",
+ "Start the game first, then press OPEN IN THE GAME again.": "Lance d'abord le jeu, puis appuie à nouveau sur OUVRIR DANS LE JEU.",
+ "OPEN IN THE GAME": "OUVRIR DANS LE JEU",
+ "It's in the game's ACR DAILY menu.": "C'est dans le menu ACR DAILY du jeu."
 }

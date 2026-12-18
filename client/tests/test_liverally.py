@@ -360,7 +360,7 @@ class Page(Harness):
 
     def test_in_the_nav_and_on_home(self):
         a = self.a
-        self.assertEqual(a._tab_parts['live'][0].cget('text'), 'RANKED')
+        self.assertEqual(a._tab_parts['live'][0].cget('text'), 'MULTIPLAYER')
         a.nav('live')
         self.assertTrue(a.lr_view)
         self.assertEqual(self.underlined(), {'live': liverally.COLOUR})
@@ -377,7 +377,7 @@ class Page(Harness):
         self.assertEqual((a.lr_view, a.lr_box.winfo_manager(), a._side.winfo_manager()), (False, '', 'pack'))
         a.nav('home')
         spec = a._home_tiles['live'].spec
-        self.assertEqual((spec['title'], spec['badge'][0], spec['photo']), ('RANKED', 'REGISTRATION OPEN', 'wales'))
+        self.assertEqual((spec['title'], spec['badge'][0], spec['photo']), ('MULTIPLAYER', 'REGISTRATION OPEN', 'wales'))
         click(a._home_tiles['live'].cv)
         self.assertTrue(a.lr_view)
 

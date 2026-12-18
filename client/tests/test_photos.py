@@ -26,6 +26,7 @@ OVERTAKE_SHOTS = {'neyte-frencq-widehem': "Neyte's", 'neyte-bernieulles-rollez':
 PARTS += tuple(OVERTAKE_SHOTS)
 PARTS += ('jjsimlab-evo8',)             # (JJ SimLab's car, shot in the game, 17 Dec 2026)
 PARTS += ('school-uzu',)                # (the school's own menu backdrop, from uzu's package: PRACTICE > SCHOOL, 17 Dec 2026)
+PARTS += ('practice-l',)                # (PRACTICE's tile: a driving school's Polo with its L plates, CC0, 18 Dec 2026)
 PARTS += ('remix',)                     # (REMIX's card: the website's banner, five remixed stages, 3 Dec 2026)
 # (CAREER's art, drawn for ACR DAILY: tools/career_art/render-tiles.cjs, 13 Dec 2026)
 PARTS += ('career-ladder', 'career-pro', 'career-licence', 'career-banner')

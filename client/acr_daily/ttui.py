@@ -233,6 +233,8 @@ class TimeTrialUI:
     def _build_tt_box(self):
         c = _c()
         self.tt_box = tk.Frame(getattr(self, '_main', self.root), bg=c.BG)   # (in the view, on the right)
+        from .tabsui import EVENT_SUBS
+        self._sub_row(self.tt_box, EVENT_SUBS, self._events_sub)      # (EVENTS: DAILIES, TIME TRIAL, as in the game)
 
     def toggle_tt_view(self, on):
         """The TIME TRIAL tab on (in the place of the dailies or the events), or back to the dailies."""

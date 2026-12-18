@@ -3611,7 +3611,6 @@
  "Badges show over the road within 100 m, and on the minimap.": "Odznaki widać nad drogą w promieniu 100 m i na minimapie.",
  "Short drills with cones and gates. Beat the instructor's time to earn medals. You drive alone.": "Krótkie ćwiczenia z pachołkami i bramkami. Pobij czas instruktora, by zdobyć medale. Jedziesz sam.",
  "No clock. Drive anywhere and see everyone else in free drive.": "Bez zegara. Jeździj gdzie chcesz i widź wszystkich w swobodnej jeździe.",
- "One run and one car each day. Pick that car on the school's screen and drive through the run's START arch (the red stopwatch on the road and the map). On a loop the clock stops when you pass the arch again; on the hill climb, at the FINISH arch. Your best time of the day goes on the leaderboard.": "Każdego dnia jeden przejazd i jedno auto. Wybierz to auto na ekranie szkoły i przejedź przez łuk START przejazdu (czerwony stoper na drodze i na mapie). Na pętli zegar staje, gdy znów przejedziesz pod łukiem, na wjeździe pod górę pod łukiem FINISH. Twój najlepszy czas dnia trafia do tabeli.",
  "Watch free drive from any car, or fly around with FREE CAM (mouse and W A S D).": "Oglądaj swobodną jazdę z dowolnego auta albo lataj WOLNĄ KAMERĄ (mysz i W A S D).",
  "The app builds the stage from your own game files in about two minutes. Nothing from the game is downloaded.": "Aplikacja buduje odcinek z twoich własnych plików gry w około dwie minuty. Nic z gry nie jest pobierane.",
  "Press T to write. Everyone in free drive sees it.": "Naciśnij T, by pisać. Widzą to wszyscy w swobodnej jeździe.",
@@ -3629,5 +3628,16 @@
  "Pick your car and start surface on the school's screen.": "Wybierz auto i nawierzchnię startu na ekranie szkoły.",
  "Reinstall needed: the game or the school changed.": "Potrzebna ponowna instalacja: zmieniła się gra albo szkoła.",
  "Update available.": "Dostępna aktualizacja.",
- "%d players driving now": ["%d gracz jeździ teraz", "%d gracze jeżdżą teraz", "%d graczy jeździ teraz"]
+ "%d players driving now": ["%d gracz jeździ teraz", "%d gracze jeżdżą teraz", "%d graczy jeździ teraz"],
+ "One run, one car, one weather and time of day each day (TODAY shows them). Pick that car on the school's screen, set the weather and time in the school's WEATHER & TIME, then drive through the run's START arch (the red stopwatch on the road and the map). On a loop the clock stops when you pass the arch again; on the hill climb, at the FINISH arch. Your best time of the day goes on the leaderboard.": "Każdego dnia jeden przejazd, jedno auto, jedna pogoda i pora dnia (pokazuje je zakładka DZIŚ). Wybierz to auto na ekranie szkoły, ustaw pogodę i godzinę w WEATHER & TIME szkoły, potem przejedź przez łuk START przejazdu (czerwony stoper na drodze i na mapie). Na pętli zegar staje, gdy znów przejedziesz pod łukiem, na wjeździe pod górę pod łukiem FINISH. Twój najlepszy czas dnia trafia do tabeli.",
+ "not in today's weather and time: %s": "nie w dzisiejszej pogodzie i porze: %s",
+ "Events made by players. Join one, or make your own.": "Wydarzenia tworzone przez graczy. Dołącz do jednego albo zrób własne.",
+ "Drive with a friend reading your pace notes. Open lobbies for up to four.": "Jedź z kolegą, który czyta ci opis trasy. Otwarte lobby do czterech osób.",
+ "Take turns on one PC with friends.": "Graj na zmianę z przyjaciółmi na jednym PC.",
+ "Licences, and SAPPORO TEINE RALLY SCHOOL by Uzu Rally Lab.": "Licencje i SAPPORO TEINE RALLY SCHOOL od Uzu Rally Lab.",
+ "Watch drivers live, replays and interviews.": "Oglądaj kierowców na żywo, powtórki i wywiady.",
+ "Open in the game now: switch to the game's window.": "Otwarte w grze: przełącz się na okno gry.",
+ "Start the game first, then press OPEN IN THE GAME again.": "Najpierw uruchom grę, potem znów naciśnij OTWÓRZ W GRZE.",
+ "OPEN IN THE GAME": "OTWÓRZ W GRZE",
+ "It's in the game's ACR DAILY menu.": "To jest w menu ACR DAILY w grze."
 }

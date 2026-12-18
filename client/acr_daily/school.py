@@ -535,6 +535,11 @@ _LEFT = re.compile(r'\[UZUQS\] (?:LEAVING the stage|MENU exit|STATE (?:menu|setu
 # restored" as it goes, whichever way: RESUME DRIVE, DRIVE FROM HERE, a plaza, a lesson)
 _MENU_ON = re.compile(r'\[UZUQS\] MENU open\b')
 _MENU_OFF = re.compile(r'\[UZUQS\] (?:MENU (?:closed|trees far off|RESUME DRIVE|DRIVE FROM HERE)|LEAVING the stage)')
+# the weather and the time of day set on the stage (its Main.lua set_weather / set_time: the WEATHER & TIME page, a
+# lesson's own): "WEATHER clear" (clear, overcast, drizzle = LIGHT RAIN, rain, fog), "TIME 12:30"; SCHOOL DAILY counts in
+# the day's only (the user, 18 Dec 2026)
+_WEATHER = re.compile(r'\[UZUQS\] WEATHER (\w+)$')
+_TIME = re.compile(r'\[UZUQS\] TIME (\d\d):(\d\d)$')
 
 
 class Lessons:
@@ -546,9 +551,20 @@ class Lessons:
     def __init__(self, path=None):
         self.path, self.at, self.lesson, self._looked = path, None, None, -1e9
         self.menu = False                    # (the school's own menu over the stage: _MENU_ON / _MENU_OFF)
+        self.weather = None                  # the weather last set on the stage ('clear'...), None: not said
+        self.clock = None                    # the time of day last set (minutes from midnight), None: not said
 
     def feed(self, text):
         for line in text.splitlines():
+            line = line.rstrip()
+            w = _WEATHER.search(line)
+            if w:
+                self.weather = w.group(1)
+            tm = _TIME.search(line)
+            if tm:
+                self.clock = int(tm.group(1)) * 60 + int(tm.group(2))
+            if _LEFT.search(line) and 'LEAVING' in line:
+                self.weather = self.clock = None         # (the stage left: the next one's set afresh)
             if _MENU_ON.search(line):
                 self.menu = True
             elif _MENU_OFF.search(line):
@@ -602,6 +618,16 @@ def _lesson(app):
         ls = Lessons(os.path.join(g, 'acr', 'Binaries', 'Win64', 'ue4ss', 'UE4SS.log') if g else None)
         app._school_lessons = ls
     return ls.look()
+
+
+def conditions(app):
+    """(weather, time of day in minutes) last set on the school's stage, as its log says; (None, None) not known."""
+    try:
+        _lesson(app)
+    except Exception:
+        return None, None
+    ls = app.__dict__.get('_school_lessons') if hasattr(app, '__dict__') else None
+    return getattr(ls, 'weather', None), getattr(ls, 'clock', None)
 
 
 def menu_open(app):

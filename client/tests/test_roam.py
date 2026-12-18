@@ -185,13 +185,19 @@ class Activities(Base):
         loop = line((0, 180), (0, side), 2) + line((0, side), (-side, side), 2) + line((-side, side), (-side, 0), 2) + \
             line((-side, 0), (0, 0), 2) + line((0, 0), (0, 330), 2)
         day = {'day': '2026-12-17', 'board': 'daily-20261217', 'run': 'lap-tarmac', 'name': 'TARMAC LOOP',
-               'car': 'Peugeot208Rally4', 'car_name': 'Peugeot 208 Rally4'}
-        for car_key, run, sent in (('Peugeot208Rally4', 'lap-tarmac', True), ('AlpineA110', 'lap-tarmac', False),
-                                   ('Peugeot208Rally4', 'climb', False)):
+               'car': 'Peugeot208Rally4', 'car_name': 'Peugeot 208 Rally4', 'weather': 'fog', 'weather_name': 'FOG',
+               'time': 600, 'when': 'FOG · 10:00'}
+        for car_key, run, set_, sent in (('Peugeot208Rally4', 'lap-tarmac', ('fog', 600), True),
+                                         ('AlpineA110', 'lap-tarmac', ('fog', 600), False),
+                                         ('Peugeot208Rally4', 'climb', ('fog', 600), False),
+                                         ('Peugeot208Rally4', 'lap-tarmac', ('clear', 600), 'conditions'),
+                                         ('Peugeot208Rally4', 'lap-tarmac', ('fog', 720), 'conditions'),
+                                         ('Peugeot208Rally4', 'lap-tarmac', (None, None), 'conditions')):
             settings.DIR = tempfile.mkdtemp()            # (each its own roam.json; the patch in setUp puts it back)
             r = self.roam(roads={'tarmac loop': square()})
             r._send_daily = mock.Mock()
-            with mock.patch.object(roam, 'daily_stage', return_value=dict(day, car=car_key, run=run)):
+            with mock.patch.object(roam, 'daily_stage', return_value=dict(day, car=car_key, run=run)), \
+                    mock.patch.object(school, 'conditions', return_value=set_):
                 self.drive(r, loop, dt=0.05)
                 ev = r.event
                 if run != 'lap-tarmac':
@@ -199,7 +205,11 @@ class Activities(Base):
                     r._send_daily.assert_not_called()
                     continue
                 self.assertEqual((ev['words'], ev['board']), ('SCHOOL DAILY', 'daily'))
-                if sent:
+                if sent == 'conditions':                 # (the day's weather and time only: the user, 18 Dec 2026)
+                    r._send_daily.assert_not_called()
+                    self.assertIn("not in today's weather and time: FOG · 10:00", ev['sub'])
+                    self.assertIsNone(r.daily()['mine'])
+                elif sent:
                     r._send_daily.assert_called_once()
                     self.assertEqual(r._send_daily.call_args[0][0]['board'], 'daily-20261217')
                     self.assertAlmostEqual(r.daily()['mine'] / 1000.0, 40.0, delta=0.3)
@@ -236,6 +246,10 @@ class Activities(Base):
         a, b = roam.daily_stage('2026-12-17'), roam.daily_stage('2026-12-18')
         self.assertEqual(a, roam.daily_stage('2026-12-17'), 'the same for everyone')
         self.assertIn(a['run'], [r for r, _n in roam.DAILY_RUNS])
+        self.assertIn(a['weather'], [w for w, _n in roam.DAILY_WEATHERS])
+        self.assertIn(a['time'], roam.DAILY_TIMES)
+        self.assertTrue(all(t % 30 == 0 for t in roam.DAILY_TIMES), "the school's WEATHER & TIME steps: 30 min")
+        self.assertEqual(roam.daily_stage('2026-12-18')['when'], 'FOG · 10:00')
         self.assertTrue(a['board'] == 'daily-20261217' and b['board'] == 'daily-20261218')
         days = {roam.daily_stage('2026-12-%02d' % d)['run'] for d in range(1, 29)}
         self.assertEqual(days, {r for r, _n in roam.DAILY_RUNS}, 'every run comes round')

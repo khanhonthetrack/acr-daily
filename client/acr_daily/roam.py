@@ -99,13 +99,29 @@ DAILY_CARS = (                         # (the game's car key, cameras.json; its 
 )
 
 
+# its weather and time of day (the user, 18 Dec 2026: "in the school one can pick weather and time. So, a school daily
+# can only count for particular setting"): set on the school's WEATHER & TIME page (its names, as the school shows them;
+# its log's: school.conditions), the time in its 30 min steps
+DAILY_WEATHERS = (('clear', 'CLEAR'), ('overcast', 'OVERCAST'), ('drizzle', 'LIGHT RAIN'), ('rain', 'RAIN'), ('fog', 'FOG'))
+DAILY_TIMES = (8 * 60, 10 * 60, 12 * 60, 14 * 60, 16 * 60, 17 * 60 + 30)
+
+
+def hhmm(minutes):
+    return '%02d:%02d' % (minutes // 60, minutes % 60)
+
+
 def daily_stage(day):
-    """The day's SCHOOL DAILY: {'day', 'board', 'run' (its timed run's id, RUNS), 'name', 'car', 'car_name'}."""
+    """The day's SCHOOL DAILY: {'day', 'board', 'run' (its timed run's id, RUNS), 'name', 'car', 'car_name', 'weather',
+    'weather_name', 'time' (minutes from midnight), 'when' ("CLEAR · 12:00")}."""
     seed = int(hashlib.sha256(('acr-school-daily|' + day).encode()).hexdigest(), 16)
     run, name = DAILY_RUNS[seed % len(DAILY_RUNS)]
     car, car_name = DAILY_CARS[(seed // len(DAILY_RUNS)) % len(DAILY_CARS)]
+    more = int(hashlib.sha256(('acr-school-daily-conditions|' + day).encode()).hexdigest(), 16)
+    weather, weather_name = DAILY_WEATHERS[more % len(DAILY_WEATHERS)]
+    clock = DAILY_TIMES[(more // len(DAILY_WEATHERS)) % len(DAILY_TIMES)]
     return {'day': day, 'board': 'daily-' + day.replace('-', ''), 'run': run, 'name': name, 'car': car,
-            'car_name': car_name}
+            'car_name': car_name, 'weather': weather, 'weather_name': weather_name, 'time': clock,
+            'when': '%s · %s' % (weather_name, hhmm(clock))}
 
 
 def _norm(s):
@@ -598,6 +614,14 @@ class Roam:
         if not car_is(car, ds['car']):
             self._say(_('SCHOOL DAILY'), fmt_ms(ms) + '  ·  ' + _("not in today's car: %s") % ds['car_name'], False, now,
                       board='daily')
+            self._save()
+            return True
+        from . import school
+        weather, clock = school.conditions(self.app)
+        if weather != ds['weather'] or clock != ds['time']:
+            # (another weather or time of day than the day's, or none set on the school's WEATHER & TIME page)
+            self._say(_('SCHOOL DAILY'), fmt_ms(ms) + '  ·  ' + _("not in today's weather and time: %s") % ds['when'],
+                      False, now, board='daily')
             self._save()
             return True
         new = ds['mine'] is None or ms < ds['mine']

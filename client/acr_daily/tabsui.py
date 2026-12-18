@@ -25,12 +25,26 @@ TABS = (('daily', _('DAILIES'), None), ('tt', _('TIME TRIAL'), '#BF5AF2'), ('lea
         ('cup', _('CUPS'), '#FFD60A'))
 COLOUR = {k: col for k, _t, col in TABS}
 COLOUR['event'] = '#FF7AC6'           # a rally (anyone's, from 0.1.6) on RALLIES, beside a championship's round in blue
-# the header's nav, as RaceRoom's (HOME its house; COMPETITIONS: the leagues, 1V1s and cups, their own tabs under it;
-# COMMUNITY: tracks, cars and liveries to install, communityui.py); PROFILE after them (profileui.py)
-NAV = (('home', ''), ('daily', _('DAILIES')), ('tt', _('TIME TRIAL'))) + ((('live', _('RANKED')),) if liverally.ON else ()) + (
-    ('comp', _('COMPETITIONS')), ('community', _('COMMUNITY')))      # (RANKED: liverallyui.py; the test builds only)
-NAV_EN = ('DAILIES', 'TIME TRIAL') + (('RANKED',) if liverally.ON else ()) + ('COMPETITIONS', 'COMMUNITY')   # (app.py nav_extra)
-NAV_COLOUR = {'home': None, 'daily': None, 'tt': '#BF5AF2', 'live': liverally.COLOUR, 'community': '#30D158'}
+# the header's nav: the in-game menu's (ingameapp.TABS; the user, 18 Dec 2026: "as consistent to the ingame menu as
+# possible"): HOME (its house), EVENTS (DAILIES, TIME TRIAL), MULTIPLAYER (RANKED, CUSTOM, CODRIVER, PARTY), ONLINE RALLIES
+# (RALLIES, 1V1, CUPS), PRACTICE, WATCH; PROFILE after them (profileui.py), the inbox and the settings as icons. No
+# COMMUNITY: the launcher has it. What only the game has (CUSTOM, CODRIVER, PARTY, PRACTICE, WATCH): a page that
+# opens it there (IN_GAME)
+NAV = (('home', ''), ('events', _('EVENTS'))) + ((('live', _('MULTIPLAYER')),) if liverally.ON else ()) + (
+    ('comp', _('ONLINE RALLIES')), ('practice', _('PRACTICE')), ('watch', _('WATCH')))
+NAV_EN = ('EVENTS',) + (('MULTIPLAYER',) if liverally.ON else ()) + ('ONLINE RALLIES', 'PRACTICE', 'WATCH')   # (app.py nav_extra)
+NAV_COLOUR = {'home': None, 'events': None, 'live': liverally.COLOUR, 'practice': '#30D158', 'watch': '#FF2D3A'}
+EVENT_SUBS = (('daily', _('DAILIES')), ('tt', _('TIME TRIAL')))
+MP_SUBS = (('ranked', _('RANKED')), ('custom', _('CUSTOM')), ('codriver', _('CODRIVER')), ('party', _('PARTY')))
+# the parts only the game's menu has: (its title, what it is, the in-game page: its tab and what to set on it)
+IN_GAME = {
+    'custom': (_('CUSTOM'), _('Events made by players. Join one, or make your own.'), ('live', {'mode': 'custom'})),
+    'codriver': (_('CODRIVER'), _('Drive with a friend reading your pace notes. Open lobbies for up to four.'),
+                 ('live', {'mode': 'codriver'})),
+    'party': (_('PARTY'), _('Take turns on one PC with friends.'), ('live', {'mode': 'party'})),
+    'practice': (_('PRACTICE'), _('Licences, and SAPPORO TEINE RALLY SCHOOL by Uzu Rally Lab.'), ('practice', {'sub': 'menu'})),
+    'watch': (_('WATCH'), _('Watch drivers live, replays and interviews.'), ('watch', {})),
+}
 NAV_PADX = 10 if liverally.ON else 20   # a block's room either side of its word (a wide window): with RANKED closer, so the
                                         # header is as wide as before (NARROW_W); a narrow one: 12 anyway
 COMP = (('league', _('RALLIES')), ('h2h', '1V1'), ('cup', _('CUPS')))
@@ -165,17 +179,139 @@ class TabsUI:
         self._profile_badge()                        # (the name shorter)
 
     def nav(self, kind):
-        """A block of the nav clicked: HOME, or a part (COMPETITIONS: the kind of events last shown)."""
+        """A block of the nav clicked: HOME, or a part (EVENTS: DAILIES or TIME TRIAL, the one last shown; ONLINE RALLIES:
+        the kind of events last shown; PRACTICE, WATCH: the game's, IN_GAME)."""
         if kind == 'home':
             self.open_home()
+        elif kind == 'events':
+            self.show_tab(getattr(self, '_events_last', None) or 'daily')
         elif kind == 'community':
             self.open_community()
         elif kind == 'live':
             self.open_live_rallies()
         elif kind == 'comp':
             self.show_tab(self.league_kind)
+        elif kind in IN_GAME:
+            self.open_in_game(kind)
         else:
             self.show_tab(kind)
+
+    # -------------------------------------------------------------- the sub-tabs (EVENTS', MULTIPLAYER's)
+    def _sub_row(self, box, items, click):
+        """A row of sub-tabs at the top of a view, as ONLINE RALLIES' (leagueui._build_comp_tabs): words on a hairline,
+        the one shown white and underlined (_mark_subs)."""
+        c = _c()
+        bar = tk.Frame(box, bg=c.BG)
+        bar.pack(fill='x', padx=20, pady=(2, 8))
+        row = tk.Frame(bar, bg=c.BG)
+        row.pack(fill='x')
+        parts = {}
+        for kind, text in items:
+            f = tk.Frame(row, bg=c.BG, cursor='hand2')
+            f.pack(side='left', padx=(0, 22))
+            l = tk.Label(f, text=text, bg=c.BG, fg=c.FG2, font=(c.FONT_C, 14), pady=4, cursor='hand2')
+            l.pack()
+            u = tk.Frame(f, bg=c.BG, height=3)
+            u.pack(fill='x')
+            for w in (f, l):
+                w.bind('<Button-1>', lambda _e, k=kind: click(k))
+            l.bind('<Enter>', lambda _e, w=l: w.configure(fg=c.WHITE))
+            l.bind('<Leave>', lambda _e: self._mark_subs())
+            parts[kind] = (l, u)
+        tk.Frame(bar, bg=c.LINE2, height=1).pack(fill='x')
+        self.__dict__.setdefault('_sub_rows', []).append((items, parts))
+        self._mark_subs()
+        return bar
+
+    def _events_sub(self, kind):
+        self.show_tab(kind)
+
+    def _mp_sub(self, kind):
+        if kind == 'ranked':
+            self.open_live_rallies()
+        else:
+            self.open_in_game(kind)
+
+    def _sub_on(self, items):
+        if items is EVENT_SUBS:
+            return 'tt' if self.tt_view else 'daily'
+        if items is MP_SUBS:
+            return getattr(self, 'ig_view', None) or 'ranked'
+        return None
+
+    def _mark_subs(self):
+        c = _c()
+        for items, parts in getattr(self, '_sub_rows', None) or ():
+            on = self._sub_on(items)
+            for kind, (l, u) in parts.items():
+                try:
+                    l.configure(fg=c.WHITE if kind == on else c.FG2)
+                    u.configure(bg=c.WHITE if kind == on else c.BG)
+                except tk.TclError:
+                    pass
+
+    # -------------------------------------------------------------- what only the game's menu has
+    ig_view = None
+    ig_box = None
+    _ig_hid = ()
+
+    def open_in_game(self, kind):
+        """CUSTOM, CODRIVER, PARTY, PRACTICE, WATCH: the game's own (its ACR DAILY menu): a page saying what it is, and
+        OPEN IN THE GAME (the in-game page asked open, ingameapp.py)."""
+        c = _c()
+        if self.ig_view != kind or self.ig_box is None:
+            if self.ig_box is not None:
+                self._ig_leave()
+            self._pages_leave()
+            self.ig_view = kind
+            end = getattr(self, '_view_end', None)       # (where the other pages go: just over the view's end)
+            self.ig_box = box = tk.Frame(end.master if end is not None else getattr(self, '_main', self.root), bg=c.BG)
+            if kind in dict(MP_SUBS):
+                self._sub_row(box, MP_SUBS, self._mp_sub)
+            title, words, _target = IN_GAME[kind]
+            inner = tk.Frame(box, bg=c.PANEL)
+            inner.pack(fill='x', padx=20, pady=(10, 0))
+            tk.Label(inner, text=title, bg=c.PANEL, fg=c.WHITE, font=(c.FONT_C, 26), anchor='w').pack(fill='x', padx=24,
+                                                                                                    pady=(20, 4))
+            tk.Label(inner, text=words, bg=c.PANEL, fg=c.SOFT, font=(c.FONT, 12), anchor='w', justify='left').pack(
+                fill='x', padx=24)
+            tk.Label(inner, text=_("It's in the game's ACR DAILY menu."), bg=c.PANEL, fg=c.FG2, font=(c.FONT, 11),
+                     anchor='w').pack(fill='x', padx=24, pady=(10, 14))
+            self._ig_said = tk.Label(inner, text='', bg=c.PANEL, fg=c.SOFT, font=(c.FONT, 11), anchor='w')
+            self._btn(inner, _('OPEN IN THE GAME'), lambda k=kind: self._open_in_game(k), primary=True,
+                      surface=c.PANEL).pack(anchor='w', padx=24, pady=(0, 8))
+            self._ig_said.pack(fill='x', padx=24, pady=(0, 20))
+            self._ig_hid = self._page_show(box)
+            side = getattr(self, '_side', None)
+            if side is not None and side.winfo_manager():
+                side.pack_forget()
+        self._mark_tabs()
+
+    def _open_in_game(self, kind):
+        ig = getattr(self, 'ingame_app', None)
+        if ig is None or not ig.game_up():
+            self._ig_said.configure(text=_('Start the game first, then press OPEN IN THE GAME again.'))
+            return
+        tab, mem = IN_GAME[kind][2]
+        ig.click('tab:' + tab)
+        ig.mem(tab).update(mem)
+        ig.ask_open = True
+        self._ig_said.configure(text=_("Open in the game now: switch to the game's window."))
+
+    def _ig_leave(self):
+        if self.ig_view is None:
+            return
+        self.ig_view = None
+        box, self.ig_box = self.ig_box, None
+        if box is not None:
+            self._page_hide(box, self._ig_hid)
+            box.destroy()
+        self._ig_hid = ()
+        self.__dict__['_sub_rows'] = [x for x in getattr(self, '_sub_rows', None) or ()
+                                      if all(l.winfo_exists() for l, _u in x[1].values())]
+        if getattr(self, '_side', None) is not None:
+            self._pack_side()
+        self._mark_tabs()
 
     def _paint_tab(self, kind, hover=False):
         """A block of the nav: solid white with black letters while on screen, underlined in its colour; else dark
@@ -185,14 +321,15 @@ class TabsUI:
         on = kind == self._tab_on
         if on:
             l.configure(bg=c.WHITE, fg=c.BG)
-            u.configure(bg=(COLOUR[self.league_kind] if kind == 'comp' else NAV_COLOUR.get(kind)) or c.WHITE)
+            u.configure(bg=(COLOUR[self.league_kind] if kind == 'comp' else COLOUR['tt'] if kind == 'events' and
+                            self.tt_view else NAV_COLOUR.get(kind)) or c.WHITE)
         else:
             l.configure(bg=c.PANEL2 if hover else c.PANEL, fg=c.WHITE if hover else c.SOFT)
             u.configure(bg=c.BG)
         if kind == 'home':                           # (its house, black on white while on screen; as tall as the words)
             img = icons.get(l, 'home', 18, c.BG if on else c.WHITE if hover else c.SOFT)
             if img:
-                ref = self._tab_parts['daily'][0]
+                ref = self._tab_parts['events'][0]
                 edge = 2 * (int(l.cget('bd')) + int(l.cget('highlightthickness')))
                 l.configure(image=img, text='', pady=0, padx=0, height=ref.winfo_reqheight() - edge,
                             width=img.width() + round(28 * l.winfo_fpixels('1i') / 96))
@@ -372,12 +509,16 @@ class TabsUI:
     def _mark_tabs(self):
         """The block on screen solid white, underlined in its colour; COMPETITIONS' own tab (leagueui.py); the inbox's
         letter, the settings and PROFILE as they are."""
-        self._tab_on = 'home' if getattr(self, 'home_view', False) else 'community' if getattr(
-            self, 'community_view', False) else 'live' if getattr(self, 'lr_view', False) else None if self._page_on() else (
-            'comp' if self.league_view else 'tt' if self.tt_view else 'daily')
+        ig = getattr(self, 'ig_view', None)
+        self._tab_on = 'home' if getattr(self, 'home_view', False) else (
+            ('live' if ig in dict(MP_SUBS) else ig) if ig else 'live' if getattr(self, 'lr_view', False) else
+            None if self._page_on() else 'comp' if self.league_view else 'events')
+        if self._tab_on == 'events':
+            self._events_last = 'tt' if self.tt_view else 'daily'
         for kind in self._tab_parts or {}:
             self._paint_tab(kind)
         self._mark_comp()
+        self._mark_subs()
         self._place_intro()                          # (the first start's steps: DAILIES only, app.py)
         self._inbox_badge()
         self._settings_badge()
@@ -398,7 +539,9 @@ class TabsUI:
     def show_tab(self, kind):
         """A tab clicked: the dailies, the time trial (ttui.py), my events of one kind (and that kind's own parts), or the
         community's content (communityui.py)."""
-        if kind == 'community':
+        if kind in ('events', 'comp') or kind in IN_GAME:
+            self.nav(kind)
+        elif kind == 'community':
             self.open_community()
         elif kind == 'live':                         # live rallies (liverallyui.py)
             self.open_live_rallies()

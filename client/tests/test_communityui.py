@@ -121,7 +121,7 @@ class Community(Harness):
         a = self.a
         a.nav('community')
         self.assertTrue(a.community_view)
-        self.assertEqual(self.underlined(), {'community': communityui.COMMUNITY_COLOUR})
+        self.assertEqual(self.underlined(), {}, 'no COMMUNITY tab in the window: the launcher has it (18 Dec 2026)')
         self.assertEqual(['pack' if w.winfo_manager() else '' for w in (a.community_box, a.daily_box, a._side)],
                          ['pack', '', ''])
         a.refresh_community.assert_called_once_with()
@@ -130,12 +130,11 @@ class Community(Harness):
         self.assertEqual((a.community_view, a.home_view, a.community_box.winfo_manager()), (False, True, ''))
         a.nav('community')
         a.show_tab('daily')
-        self.assertEqual((a.community_view, self.underlined()), (False, {'daily': tabsui._c().WHITE}))
+        self.assertEqual((a.community_view, self.underlined()), (False, {'events': tabsui._c().WHITE}))
         self.assertEqual(['pack' if w.winfo_manager() else '' for w in (a.community_box, a.daily_box, a._side)],
                          ['', 'pack', 'pack'])
-        a.nav('home')                                        # its tile on HOME
-        click(a._home_tiles['community'].cv)
-        self.assertTrue(a.community_view)
+        a.nav('home')                                        # (no tile on HOME: the launcher has it, 18 Dec 2026)
+        self.assertNotIn('community', a._home_tiles)
 
     def test_categories_and_an_items_card(self):
         a = self.a

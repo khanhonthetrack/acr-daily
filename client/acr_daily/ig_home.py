@@ -15,7 +15,9 @@ BIG = ('events', 'live')
 # (11 Dec 2026, the user: "below now, Career, online rallies, watch and community": CODRIVER's daily is a card on
 # DAILIES, its casual lobbies MULTIPLAYER's CODRIVER tab; 17 Dec 2026, the user: COMMUNITY "in the outside app only")
 # (17 Dec 2026, the user: CAREER "just write coming soon", and a new tile PRACTICE: LICENCES and the SCHOOL, ig_practice.py)
-SMALL = ('career', 'practice', 'comp', 'watch')
+# (18 Dec 2026, the user: CAREER's tile out (\"if its not even there\"), the row ONLINE RALLIES, WATCH, PRACTICE; PRACTICE's
+# picture a learner car with its L plates, photos/practice-l.jpg)
+SMALL = ('comp', 'watch', 'practice')
 
 
 def opened(ig):
@@ -85,7 +87,7 @@ def spec(ig, key):
         except Exception:
             sc = None
         sub = _('Licences · Sapporo Teine Rally School') if ig_practice.soon_open(sc) else _('Licences · School coming soon')
-        return {'title': _('PRACTICE'), 'photo': 'career-licence', 'badge': None, 'lines': [(sub, 'sub')] + info}
+        return {'title': _('PRACTICE'), 'photo': 'practice-l', 'badge': None, 'lines': [(sub, 'sub')] + info}
     if key == 'copilot':                         # CODRIVER (ig_copilot.py: EVENTS' third sub-tab; a driver and his co-driver)
         # (no stage named: CODRIVER's is a "?" until driven)
         return {'title': _('CODRIVER'), 'photo': 'codriver', 'badge': None,
