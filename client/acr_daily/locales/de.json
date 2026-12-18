@@ -3385,5 +3385,16 @@
  "GENERAL": "ALLGEMEIN",
  "Ask me after each stage": "Nach jeder Prüfung fragen",
  "A question, a voice message or a comment about your run. Off: no window to skip.": "Eine Frage, eine Sprachnachricht oder ein Kommentar zu deiner Fahrt. Aus: kein Fenster zum Überspringen.",
- "%d LIVE NOW": "%d JETZT LIVE"
+ "%d LIVE NOW": "%d JETZT LIVE",
+ "This stage isn't in the game on this PC yet (%s).": "Diese Prüfung ist auf diesem PC noch nicht im Spiel (%s).",
+ "This version of Assetto Corsa Rally is one ACR Daily can't add these stages to yet.": "Zu dieser Version von Assetto Corsa Rally kann ACR Daily diese Prüfungen noch nicht hinzufügen.",
+ "Couldn't get the tools that add it to the game: %s": "Die Werkzeuge, die sie ins Spiel bringen, konnten nicht geladen werden: %s",
+ "Getting the tools that add it to the game…": "Die Werkzeuge, die sie ins Spiel bringen, werden geladen…",
+ "Adding it to the game…": "Wird ins Spiel gebracht…",
+ "Installed, but not in the game yet.": "Installiert, aber noch nicht im Spiel.",
+ "Close Assetto Corsa Rally: ACR Daily then adds it to the game.": "Schließe Assetto Corsa Rally: ACR Daily bringt sie dann ins Spiel.",
+ "%s is on %s: it is installed, but not in the game yet.\n\nClose Assetto Corsa Rally: ACR Daily then adds it to the game (DOWNLOADS shows how it goes). Then click DRIVE again.": "%s ist auf %s: installiert, aber noch nicht im Spiel.\n\nSchließe Assetto Corsa Rally: ACR Daily bringt sie dann ins Spiel (DOWNLOADS zeigt, wie es läuft). Klicke dann erneut auf FAHREN.",
+ "%s is on %s: it is installed, but not in the game yet. ACR Daily is adding it now (DOWNLOADS shows how it goes): click DRIVE again once it is done.": "%s ist auf %s: installiert, aber noch nicht im Spiel. ACR Daily bringt sie gerade ins Spiel (DOWNLOADS zeigt, wie es läuft): Klicke erneut auf FAHREN, sobald es fertig ist.",
+ "%s is on %s: it is installed, but not in the game yet.\n\n%s": "%s ist auf %s: installiert, aber noch nicht im Spiel.\n\n%s",
+ "If it is a community track, DOWNLOADS installs it and adds it to the game. Then click DRIVE again.": "Ist es eine Community-Strecke, installiert DOWNLOADS sie und bringt sie ins Spiel. Klicke dann erneut auf FAHREN."
 }

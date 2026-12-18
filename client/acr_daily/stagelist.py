@@ -311,6 +311,13 @@ def needed(game, found=None):
         any(group_of(s) in OPEN for s, _t in found)
 
 
+def open_present(game, found=None):
+    """An OPEN set is in the game: its stages are in the game's Rally Weekend only through our list, whatever the
+    game's build (needed is False on a build the list can't be made for)."""
+    found = carriers(game) if found is None else found
+    return any(group_of(s) in OPEN for s, _t in found)
+
+
 def signature(game, found=None):
     """What the list is made from (the sets' containers' and the game's own index sizes and times), or None without
     the game."""

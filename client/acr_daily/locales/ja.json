@@ -3329,5 +3329,16 @@
  "GENERAL": "一般",
  "Ask me after each stage": "ステージごとに質問する",
  "A question, a voice message or a comment about your run. Off: no window to skip.": "走行についての質問、ボイスメッセージ、コメント。オフにすると、スキップするウィンドウは出ません。",
- "%d LIVE NOW": "%d 人がオンライン"
+ "%d LIVE NOW": "%d 人がオンライン",
+ "This stage isn't in the game on this PC yet (%s).": "このステージはこの PC のゲームにまだ入っていません（%s）。",
+ "This version of Assetto Corsa Rally is one ACR Daily can't add these stages to yet.": "このバージョンの Assetto Corsa Rally には、ACR Daily はまだこれらのステージを追加できません。",
+ "Couldn't get the tools that add it to the game: %s": "ゲームに追加するためのツールを取得できませんでした: %s",
+ "Getting the tools that add it to the game…": "ゲームに追加するためのツールを取得中…",
+ "Adding it to the game…": "ゲームに追加中…",
+ "Installed, but not in the game yet.": "インストール済みですが、まだゲームに入っていません。",
+ "Close Assetto Corsa Rally: ACR Daily then adds it to the game.": "Assetto Corsa Rally を閉じてください。ACR Daily がゲームに追加します。",
+ "%s is on %s: it is installed, but not in the game yet.\n\nClose Assetto Corsa Rally: ACR Daily then adds it to the game (DOWNLOADS shows how it goes). Then click DRIVE again.": "%s は %s です。インストール済みですが、まだゲームに入っていません。\n\nAssetto Corsa Rally を閉じてください。ACR Daily がゲームに追加します（進み具合はダウンロードで確認できます）。その後、もう一度「ドライブ」をクリックしてください。",
+ "%s is on %s: it is installed, but not in the game yet. ACR Daily is adding it now (DOWNLOADS shows how it goes): click DRIVE again once it is done.": "%s は %s です。インストール済みですが、まだゲームに入っていません。ACR Daily が今追加しています（進み具合はダウンロードで確認できます）。終わったら、もう一度「ドライブ」をクリックしてください。",
+ "%s is on %s: it is installed, but not in the game yet.\n\n%s": "%s は %s です。インストール済みですが、まだゲームに入っていません。\n\n%s",
+ "If it is a community track, DOWNLOADS installs it and adds it to the game. Then click DRIVE again.": "コミュニティのコースなら、ダウンロードでインストールしてゲームに追加できます。その後、もう一度「ドライブ」をクリックしてください。"
 }
