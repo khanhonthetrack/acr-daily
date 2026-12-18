@@ -6,6 +6,7 @@
 // 'ms_hi' (airtime: the higher). Values out of what the school's roads allow are refused (BOARDS' lo / hi).
 
 import { payOnce } from './credits.js';
+import { N_ } from './i18n.js';
 
 // Credits (the user, 18 Dec 2026: "for driving school daily (putting a time on leaderboard) you get +40 credits, and +20
 // for each of small daily task (so +100 in total)"): once a day each, payOnce (credits off: nothing)
@@ -44,6 +45,11 @@ export async function roamApi(req, env, path, me, sameOrigin, now, deps) {
   if (path !== '/api/roam' && !path.startsWith('/api/roam/')) return null;
   const { json, err } = deps;
   if (path === '/api/roam' && req.method === 'GET') return json(await boards(env, me, now));
+  if (path === '/api/roam/daily' && req.method === 'GET') {
+    const q = new URL(req.url).searchParams.get('date') || new Date(now).toISOString().slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(q) || q > new Date(now).toISOString().slice(0, 10)) return err('bad date');
+    return json(await dailyDay(env, q));
+  }
   if (path === '/api/roam/score' && req.method === 'POST') {
     if (!me) return err('sign in first', 401);
     if (!sameOrigin) return err('forbidden', 403);
@@ -86,6 +92,43 @@ export async function roamApi(req, env, path, me, sameOrigin, now, deps) {
     return json({ ok: true, paid });
   }
   return err('not found', 404);
+}
+
+// SCHOOL DAILY's run, car, weather and time of a day, as the app picks them (client/acr_daily/roam.py daily_stage):
+// for the website's SCHOOL tab on its dailies (the user, 18 Dec 2026: "a subpage of dailies to show the school daily
+// after codriver daily")
+export const DAILY_RUNS = [['climb', N_('HILL CLIMB')], ['lap-tarmac', N_('TARMAC LOOP')], ['lap-gravel', N_('GRAVEL LOOP')],
+  ['lap-snow', N_('SNOW LOOP')]];
+export const DAILY_CARS = ['Peugeot 208 Rally4', 'VW Polo GTI R5', 'Skoda Fabia RS Rally2', 'Hyundai i20 N Rally2',
+  'Subaru Impreza S3', 'Lancia Delta Integrale Evo', 'Peugeot 206 WRC', 'Citroen Xsara WRC', 'Alpine A110 1.8',
+  'Fiat 131 Abarth', 'Lancia Stratos HF', 'Audi Quattro Gr.4', 'Lancia Delta S4', 'Mini Cooper S', 'Lancia Fulvia Coupe HF',
+  'Peugeot 306 Maxi', 'Lancia 037 Evo2', 'Fiat 124 Abarth'];
+export const DAILY_WEATHERS = ['CLEAR', 'OVERCAST', 'LIGHT RAIN', 'RAIN', 'FOG'];   // (the school's own names)
+export const DAILY_TIMES = [480, 600, 720, 840, 960, 1050];
+
+export async function dailyStage(day) {
+  const seed = BigInt('0x' + await sha256hex('acr-school-daily|' + day));
+  const more = BigInt('0x' + await sha256hex('acr-school-daily-conditions|' + day));
+  const nr = BigInt(DAILY_RUNS.length), nw = BigInt(DAILY_WEATHERS.length);
+  const [run, name] = DAILY_RUNS[Number(seed % nr)];
+  const car = DAILY_CARS[Number((seed / nr) % BigInt(DAILY_CARS.length))];
+  const weather = DAILY_WEATHERS[Number(more % nw)];
+  const time = DAILY_TIMES[Number((more / nw) % BigInt(DAILY_TIMES.length))];
+  const hhmm = `${String(Math.floor(time / 60)).padStart(2, '0')}:${String(time % 60).padStart(2, '0')}`;
+  // (the weather and time count from 18 Dec 2026 on, when the app began checking them: none before)
+  const old = day < '2026-12-18';
+  return { day, board: 'daily-' + day.replace(/-/g, ''), run, name, car, weather: old ? null : weather, time: old ? null : hhmm };
+}
+
+/** A day's SCHOOL DAILY and its whole board (the best of each driver, the fastest first). */
+export async function dailyDay(env, day) {
+  const d = await dailyStage(day);
+  const rows = (await env.DB.prepare(`SELECT r.steam_id, r.value, r.car, r.at, p.name, p.country FROM roam_scores r
+    JOIN players p ON p.steam_id = r.steam_id WHERE r.board = ? AND p.banned = 0 ORDER BY r.value, r.at`).bind(d.board).all())
+    .results || [];
+  const best = rows.length ? rows[0].value : 0;
+  return { ...d, entries: rows.map((r, i) => ({ rank: i + 1, steamId: r.steam_id, name: r.name, country: r.country || null,
+    totalMs: r.value, car: r.car || '', gapMs: r.value - best })) };
 }
 
 // the day's three tasks, as the app picks them (client/acr_daily/roam.py DAILY_POOL, daily_tasks): (kind, need) in its

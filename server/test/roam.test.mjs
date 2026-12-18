@@ -3,7 +3,7 @@
 // node --test test/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BOARDS, ROAM_CREDITS, dailyIds, dailyTasks, roamApi } from '../src/roam.js';
+import { BOARDS, ROAM_CREDITS, dailyIds, dailyStage, dailyTasks, roamApi } from '../src/roam.js';
 import { fakeD1 } from './faked1.mjs';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json' } });
@@ -99,4 +99,24 @@ test('credits: SCHOOL DAILY +40 the first time on the day\'s board, each daily t
   assert.equal(total, ROAM_CREDITS.daily + 3 * ROAM_CREDITS.task, '+100 in all');
   delete env.CREDITS_FROM;
   assert.equal((await at(post({ board: 'daily-20261217', value: 130000 })))[1].paid, 0, 'credits off');
+});
+
+test("SCHOOL DAILY's day for the website: the app's run, car, weather and time; its board, the fastest first", async () => {
+  const { env, db } = fakeD1();
+  for (const [sid, name] of [['1', 'Ann'], ['2', 'Ben']]) {
+    db.prepare('INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)').run(sid, name);
+  }
+  assert.deepEqual(await dailyStage('2026-12-18'), { day: '2026-12-18', board: 'daily-20261218', run: 'lap-tarmac',
+    name: 'TARMAC LOOP', car: 'Citroen Xsara WRC', weather: 'FOG', time: '10:00' }, 'as roam.py daily_stage');
+  const now = Date.UTC(2026, 11, 18, 12, 0, 0);
+  const call = async (req, me) => {
+    const r = await roamApi(req, env, new URL(req.url).pathname, me, true, now, { json, err });
+    return [r.status, await r.json()];
+  };
+  await call(post({ board: 'daily-20261218', value: 125000 }), { steam_id: '1' });
+  await call(post({ board: 'daily-20261218', value: 120500 }), { steam_id: '2' });
+  const [st, d] = await call(new Request('https://x/api/roam/daily?date=2026-12-18'), null);
+  assert.equal(st, 200);
+  assert.deepEqual(d.entries.map((e) => [e.rank, e.name, e.totalMs, e.gapMs]), [[1, 'Ben', 120500, 0], [2, 'Ann', 125000, 4500]]);
+  assert.equal((await call(new Request('https://x/api/roam/daily?date=2026-12-25'), null))[0], 400, 'not a day to come');
 });

@@ -75,15 +75,20 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
-    // (English only so far: translated when it is released)
-    version: '0.2.20', date: '2026-12-17', title: N_("COMMUNITY moves out of the game"), photo: 'community',
+    version: '0.2.20', date: '2026-12-18', title: N_("A rally school, PARTY mode and a new HOME"), photo: 'school-uzu',
     changes: [
-      BETTER(N_("COMMUNITY is no longer in the game: tracks, cars and liveries are in DOWNLOADS, in the ACR Daily app.")),
-      BETTER(N_("A community track you don't have yet: DRIVE still offers to install it, and DOWNLOADS shows how it goes.")),
-      FIX(N_("Community tracks missing from the game's menu after an update with the game open: the stage list is made once it closes.")),
-      NEW(N_("Car setups are in DOWNLOADS › SETUPS: find one for your car and stage, load it, or share your own.")),
-      NEW(N_("Keep your downloads on any drive: DOWNLOADS › CHANGE FOLDER. What you have already is moved there.")),
-      NOTE(N_("DRIVE's set-up screen still offers the drivers' best setups for your car and stage.")),
+      NEW(N_("PRACTICE: SAPPORO TEINE RALLY SCHOOL by Uzu Rally Lab. Install it in DOWNLOADS, then take its lessons or drive freely with everyone online.")),
+      NEW(N_("SCHOOL DAILY: a new run, car, weather and time each day in the school's free drive. A time on its board: +40 credits, each daily task +20.")),
+      NEW(N_("PARTY: friends on one PC take turns at the Service Park, in a party rally or the dailies. Each driver's time counts as their own.")),
+      NEW(N_("Sign in with your phone: scan the QR code in the launcher or the game. You can also sign in by email, or add an email on your driver page.")),
+      NEW(N_("A co-driver on a phone: scan the driver's QR code, sit in, and be named in the results without the game.")),
+      NEW(N_("RANKED: a small WAIT / GO board top right in the pause menu, the results and the Service Park, for when the game starts you by itself.")),
+      BETTER(N_("HOME in the game: CAREER is out for now; the bottom row is ONLINE RALLIES, WATCH and PRACTICE.")),
+      BETTER(N_("COMMUNITY is no longer in the game: tracks, cars, liveries and car setups are in DOWNLOADS, in the ACR Daily app.")),
+      NEW(N_("Keep your downloads on any drive: DOWNLOADS › CHANGE FOLDER. LEGACY MENU opens the app's whole window, with the game's tabs.")),
+      FIX(N_("Penalties given after the finish line are counted, even when you leave the results screen quickly.")),
+      FIX(N_("FREE CAM no longer keeps flying after a key is let go, and names stay over their cars.")),
+      FIX(N_("A PC crash no longer signs you out or resets the app.")),
     ],
   },
   {

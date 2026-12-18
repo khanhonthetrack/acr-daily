@@ -245,10 +245,11 @@ ${siteHeader(env)}
 <a class="cupstrip tw" id="twstrip" hidden target="_blank" rel="noopener"></a>
   <a class="cupstrip" id="tcupstrip" hidden></a>
   <div class="dayline"><nav class="datenav"><button id="prev" aria-label="${t('Previous day')}" title="${t('The day before')}">‹</button><h1 id="dayname">${t("Today's stages")}</h1><button id="next" aria-label="${t('Next day')}" title="${t('The day after')}">›</button></nav><div id="ends"></div></div>
-  <nav class="dtabs" id="dtabs" hidden><button id="tab-official" class="on">${t('Official')}</button><button id="tab-remix" class="hct" hidden>${t('Remix')}</button><button id="tab-codriver" hidden>${t('Codriver')}</button></nav>
+  <nav class="dtabs" id="dtabs" hidden><button id="tab-official" class="on">${t('Official')}</button><button id="tab-remix" class="hct" hidden>${t('Remix')}</button><button id="tab-codriver" hidden>${t('Codriver')}</button><button id="tab-school">${t('School')}</button></nav>
   <div class="stages" id="stages"></div>
   <div id="hcday" hidden></div>
   <div id="cpday" hidden></div>
+  <div id="scday" hidden></div>
   ${spotlight()}
 </main>
 
@@ -461,16 +462,48 @@ ${STAGE_MAP_JS()}
   // 2026 "we should be able to see the history, like yesterday, just like normal daily")
   function dayHead(){$('dayname').textContent=tab==='official'?(cur===today?${tq("Today's stages")}:F(${tq('Stages of {0}')},dayLabel(cur))):
     tab==='remix'?(cur===today?${tq("Today's REMIX")}:${tq('REMIX')}+' · '+dayLabel(cur)):
+    tab==='school'?(cur===today?${tq("Today's SCHOOL DAILY")}:${tq('SCHOOL DAILY')}+' · '+dayLabel(cur)):
     (cur===today?${tq("Today's CODRIVER DAILY")}:${tq('CODRIVER')}+' · '+dayLabel(cur))}
   // (the tabs: OFFICIAL, REMIX, CODRIVER; the user, 2 Dec 2026: the hardcore daily "between official and codriver")
   function setTab(t){tab=t;$('tab-official').className=t==='official'?'on':'';$('tab-codriver').className=t==='codriver'?'on':'';
-    $('tab-remix').className='hct'+(t==='remix'?' on':'');
-    $('stages').hidden=t!=='official';$('cpday').hidden=t!=='codriver';$('hcday').hidden=t!=='remix';dayHead();
+    $('tab-remix').className='hct'+(t==='remix'?' on':'');$('tab-school').className=t==='school'?'on':'';
+    $('stages').hidden=t!=='official';$('cpday').hidden=t!=='codriver';$('hcday').hidden=t!=='remix';$('scday').hidden=t!=='school';dayHead();
     try{history.replaceState(null,'',t==='official'?location.pathname:'#'+t)}catch(e){}
-    if(t==='codriver')cpLoad();if(t==='remix')hcLoad()}
+    if(t==='codriver')cpLoad();if(t==='remix')hcLoad();if(t==='school')scLoad()}
   $('tab-official').onclick=function(){setTab('official')};
   $('tab-codriver').onclick=function(){setTab('codriver')};
   $('tab-remix').onclick=function(){setTab('remix')};
+  // SCHOOL DAILY (src/roam.js): SAPPORO TEINE RALLY SCHOOL's daily, driven in its free drive in ACR Daily (the user, 18
+  // Dec 2026: "a subpage of dailies to show the school daily after codriver daily")
+  $('dtabs').hidden=false;$('tab-school').onclick=function(){setTab('school')};if(location.hash==='#school')setTab('school');
+  function scLoad(){
+    var day=cur;
+    get('/api/roam/daily?date='+day).then(function(d){
+      if(day!==cur)return;
+      var box=$('scday');box.innerHTML='';
+      if(!d||d.error){box.appendChild(el('p','empty',${tq('No stages for this day.')}));return}
+      var s=el('section','stage');var plate=el('div','plate');plate.appendChild(el('span','ss',${tq('SCHOOL DAILY')}));
+      plate.appendChild(el('span','where',${tq('SAPPORO TEINE RALLY SCHOOL by Uzu Rally Lab')}));
+      var rw=el('span','reward');coined(rw,'+40');rw.title=${tq('Credits for a time on the board, once a day')};plate.appendChild(rw);
+      s.appendChild(plate);s.appendChild(el('h2','name',({'HILL CLIMB':${tq('HILL CLIMB')},'TARMAC LOOP':${tq('TARMAC LOOP')},'GRAVEL LOOP':${tq('GRAVEL LOOP')},'SNOW LOOP':${tq('SNOW LOOP')}})[d.name]||d.name));
+      var spec=el('div','spec');
+      [[${tq('Car')},d.car],[${tq('Weather')},d.weather],[${tq('Start')},d.time],[${tq('Where')},${tq('Free drive')}]].forEach(function(p){
+        var x=el('div');x.appendChild(el('div','k',p[0]));x.appendChild(el('div','v',p[1]||'—'));spec.appendChild(x)});
+      s.appendChild(spec);
+      s.appendChild(el('p','muted',${tq('In ACR Daily: PRACTICE › SCHOOL. Pick the car, set the weather and time in the school\'s WEATHER & TIME, then drive the run from its START arch.')}));
+      var sh=el('div','sheet');var hd=el('div','sheethead');hd.appendChild(el('div','k',${tq('Standings')}));
+      var stats=el('div','stats');stats.textContent=P(${tqp('{0} driver','{0} drivers')},(d.entries||[]).length);hd.appendChild(stats);sh.appendChild(hd);
+      var t=el('table','cptab');t.innerHTML='<thead><tr><th>${ts('Pos')}</th><th>${ts('Driver')}</th><th class="r">${ts('Time')}</th><th class="r gaph">${ts('Gap')}</th></tr></thead>';
+      var tb=el('tbody');t.appendChild(tb);sh.appendChild(t);s.appendChild(sh);box.appendChild(s);
+      if(!d.entries||!d.entries.length){var tr=el('tr');var td=el('td','empty',${tq('No times yet.')});td.colSpan=4;tr.appendChild(td);tb.appendChild(tr);return}
+      MEP.then(function(me){var mid=me&&me.signedIn?me.steamId:null;
+        d.entries.forEach(function(e){var tr=el('tr',e.rank===1?'p1':'');if(mid&&e.steamId===mid)tr.classList.add('me');
+          tr.appendChild(el('td','pos',String(e.rank)));
+          var c=el('td','drv');flag(c,e.country);var a=el('a',null,e.name||'?');a.href='/d/'+e.steamId;c.appendChild(a);tr.appendChild(c);
+          tr.appendChild(el('td','t r',fmt(e.totalMs)));
+          tr.appendChild(el('td','gap r',e.rank===1?'':'+'+(e.gapMs/1000).toFixed(3)));tb.appendChild(tr)});
+        paginate(tb,'sc'+day,tb.parentNode)});
+    }).catch(function(){})}
   get('/api/copilot').then(function(d){if(!d||!d.on)return;cpOn=true;$('dtabs').hidden=false;$('tab-codriver').hidden=false;if(location.hash==='#codriver')setTab('codriver')}).catch(function(){});
   get('/api/hardcore').then(function(d){if(!d||!d.on)return;$('dtabs').hidden=false;$('tab-remix').hidden=false;if(location.hash==='#remix')setTab('remix')}).catch(function(){});
   // ---- REMIX (src/hardcore.js): a stage made each day by ACR Remixer, on nobody's map before; Hardcore, no aids, no
@@ -492,7 +525,7 @@ ${STAGE_MAP_JS()}
         s.appendChild(el('h2','name',F(${tq('{0}, remixed')},TD(st.rally)+' '+st.stageName)));
         var spec=el('div','spec');
         [[${tq('Car')},st.car||'–'],[${tq('Length')},km(st.lengthM)||'–'],[${tq('Weather')},TD(st.weatherLabel)||'–'],[${tq('Start')},(st.timeLabel||'').replace(/^.*\\((.*)\\)$/,'$1')||'–']].forEach(function(p){
-          var x=el('div');x.appendChild(el('div','k',p[0]));x.appendChild(el('div','v',p[1]));spec.appendChild(x)});
+          var x=el('div');x.appendChild(el('div','k',p[0]));x.appendChild(el('div','v',p[1]||'—'));spec.appendChild(x)});
         s.appendChild(spec);
       }else{
         var h=el('div','cphide');h.appendChild(el('div','q','?'));var w=el('div');
@@ -554,7 +587,7 @@ ${STAGE_MAP_JS()}
         s.appendChild(el('h2','name',st.menuName||st.stageName||st.track));
         var spec=el('div','spec');
         [[${tq('Car')},st.car||'–'],[${tq('Weather')},TD(st.weatherLabel)||'–'],[${tq('Start')},(st.timeLabel||'').replace(/^.*\\((.*)\\)$/,'$1')||'–'],[${tq('Mode')},${tq('Hardcore')}]].forEach(function(p){
-          var x=el('div');x.appendChild(el('div','k',p[0]));x.appendChild(el('div','v',p[1]));spec.appendChild(x)});
+          var x=el('div');x.appendChild(el('div','k',p[0]));x.appendChild(el('div','v',p[1]||'—'));spec.appendChild(x)});
         s.appendChild(spec);
         var mb=el('div','map');s.appendChild(mb);
         get('/api/route?track='+encodeURIComponent(st.track)).then(function(r){if(!r||!r.route||!mb.isConnected)return;
@@ -588,8 +621,8 @@ ${STAGE_MAP_JS()}
     get('/api/copilot/live').then(function(d){if(d&&d.drivers&&maps.cp)drawLive(maps.cp,{drivers:d.drivers},d.now)}).catch(function(){})}
   setInterval(cpPoll,1000);
   setInterval(function(){if(tab==='codriver'&&cur===today&&!document.hidden)cpLoad()},60000);
-  $('prev').onclick=function(){cur=shift(cur,-1);load();if(tab==='codriver'){dayHead();cpLoad()}if(tab==='remix'){dayHead();hcLoad()}};
-  $('next').onclick=function(){if(cur<today){cur=shift(cur,1);load();if(tab==='codriver'){dayHead();cpLoad()}if(tab==='remix'){dayHead();hcLoad()}}};
+  $('prev').onclick=function(){cur=shift(cur,-1);load();if(tab==='codriver'){dayHead();cpLoad()}if(tab==='remix'){dayHead();hcLoad()}if(tab==='school'){dayHead();scLoad()}};
+  $('next').onclick=function(){if(cur<today){cur=shift(cur,1);load();if(tab==='codriver'){dayHead();cpLoad()}if(tab==='remix'){dayHead();hcLoad()}if(tab==='school'){dayHead();scLoad()}}};
   load();tick();setInterval(tick,1000);setInterval(pollLive,1000);setInterval(refresh,60000);
 })();
 </script>
