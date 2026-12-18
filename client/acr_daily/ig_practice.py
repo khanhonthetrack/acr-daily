@@ -131,8 +131,7 @@ def menu(ig):
     # Dec 2026: "just write COMING SOON. But if someone actually has the zip from google drive they can click it")
     open_ = soon_open(sc)
     if open_:
-        sch = _school_face([_('Lessons with cones and an instructor, free driving with everyone, SCHOOL DAILY and the '
-                              "day's tasks."), school_state],
+        sch = _school_face([_('Lessons, free drive with everyone, a daily leaderboard and daily tasks.'), school_state],
                            _('NEW') if st in ('ready', 'update') else school_state, WHITE if st == 'ready' else 'FFD60A', w)
     else:
         sch = _school_face([_('Coming soon')], _('COMING SOON'), 'A1A1AA', w)
@@ -168,7 +167,7 @@ def _hero(ig):
                  txt(school_mod.AUTHOR, 40, 'bold', WHITE, sh=True, al='r'))
     words = col(row(sp(fill=1), credit, va='t'),       # (the top left is the sign's)
                 sp(h=1, fill=1),
-                txt(_('By %s · Hokkaido, Japan · its own mode: nothing here counts for the dailies') % school_mod.AUTHOR,
+                txt(_('By %s · Hokkaido, Japan') % school_mod.AUTHOR,
                     18, 'semi', SOFT, sh=True),
                 pad=[34, 22, 34, 20], al='f', va='f')
     return size(stack(back, words), w=PAGE_W, h=HERO_H)
@@ -186,21 +185,16 @@ def _actions(ig, sc):
         left.append(row(primary(tab_id(TAB, 'start'), _('DRIVE  ›')), sp(14),
                         btn(tab_id(TAB, 'tv'), _('WATCH  ›'), bg=BLACK, hov=ACC, fg=WHITE, hfg=WHITE, sz=20, f='bold',
                             sp=60, p=[28, 10, 28, 10], ol=LINE2), sp(22),
-                        txt(_("The school's screen asks for the car and the start surface, then START."), 16, 'medium',
+                        txt(_("Pick your car and start surface on the school's screen."), 16, 'medium',
                             FG2, wrap=True, fill=1, va='c'), va='c'))
         if st == 'update':
-            left.append(row(txt(_('A newer school is ready.'), 16, 'semi', 'FFD60A'), sp(12),
+            left.append(row(txt(_('Update available.'), 16, 'semi', 'FFD60A'), sp(12),
                             link(tab_id(TAB, 'get'), _('UPDATE IN THE APP  ›')), va='c', pad=[0, 10, 0, 0]))
     else:
-        why = {'broken': _('The game was updated, or files of the school are gone: install it again.')}.get(
-            st, _('Not in your game yet.'))
-        have = school_mod.available()
+        why = {'broken': _('Reinstall needed: the game or the school changed.')}.get(st, _('Not installed.'))
         left += [row(txt(why, 18, 'semi', WHITE, va='c'), sp(18), primary(tab_id(TAB, 'get'), _('GET IT IN THE APP  ›')),
                      va='c'),
-                 # (its package is shared by link only: the player downloads it into Downloads, the app finds it there)
-                 txt(_('About two minutes, with the game closed. 6 GB free needed on the game\'s drive while it is made.')
-                     if have else _('Its package is shared by link only: download %s from the link you were given into '
-                                    'your Downloads folder, then GET IT IN THE APP.') % school_mod.PACKAGE['file'],
+                 txt(_('Takes about two minutes with the game closed. Needs 6 GB free on the game drive.'),
                      15, 'medium', MUTED, wrap=True, pad=[0, 8, 0, 0])]
     if sc is not None and sc.error and not sc.busy:
         left.append(txt(sc.error, 16, 'semi', 'FF6B6B', wrap=True, pad=[0, 10, 0, 0]))
@@ -208,10 +202,10 @@ def _actions(ig, sc):
     right = []
     if who is not None:
         names = ', '.join(x['name'] for x in who[:6] if x.get('name')) + (' …' if len(who) > 6 else '')
-        right.append(txt((_('%d driving freely now: %s') % (len(who), names)) if who else _('Nobody driving freely now.'),
+        right.append(txt((_('%d driving now: %s') % (len(who), names)) if who else _('Nobody driving right now.'),
                          16, 'semi', WHITE if who else MUTED, wrap=True))
     on = school_mod.opts(a.s)['cars']
-    right.append(row(txt(_("Others' cars in free drive"), 16, 'semi', SOFT, fill=1, va='c'),
+    right.append(row(txt(_("Show other drivers' cars"), 16, 'semi', SOFT, fill=1, va='c'),
                      btn(tab_id(TAB, 'cars'), _('ON') if on else _('OFF'), bg=WHITE if on else BLACK, hov=ACC,
                          fg=BG if on else MUTED, hfg=WHITE, sz=15, f='bold', sp=80, p=[14, 5, 14, 5],
                          ol=None if on else LINE2), va='c', pad=[0, 8 if who is not None else 0, 0, 0]))
@@ -223,41 +217,24 @@ def _panel(c):
     return box(c, bg=BLACK, ol=LINE2, p=[22, 18, 22, 18])
 
 
-def _until_midnight():
-    import time as _t
-    left = 86400 - int(_t.time()) % 86400
-    return _('%d h %02d min') % (left // 3600, left % 3600 // 60)
-
-
 def _daily_card(ig, roam):
-    """SCHOOL DAILY: today's loop and car, how it works, my best, the day's board (the server's)."""
+    """SCHOOL DAILY: today's run and car, and the day's board (the server's); a leaderboard, nothing else (the user,
+    18 Dec 2026: "The school daily should just be a leaderboard"; how it goes: HOW IT WORKS)."""
     from . import roamart
-    from .roam import fmt_ms
     ds = roam.daily()
     badge = roamart.path('daily')
-    head = row(img(badge, 84, 84) if badge else None, sp(16),
-               col(kicker(_('School daily'), fg=ACC_TEXT),
-                   txt(ds['name'], 40, 'bold', WHITE),
-                   row(chip(_('IN FREE DRIVE'), fg=BG, bg=WHITE), sp(10),
-                       txt(ds['car_name'], 20, 'semi', SOFT, va='c'), va='c', pad=[0, 4, 0, 0])),
-               va='c')
-    # (the user, 17 Dec 2026: "treat it as time attack but for 24 hours only", "i like when people do the daily inside
-    # free roam": a timed run of the free drive, today's board)
-    run_words = (_('the clock stops at its FINISH arch at the top') if ds['run'] == 'climb' else
-                 _('a flying lap: the clock stops when you pass the arch again'))
-    how = txt(_("A time attack for today only, in free drive: pick the %(car)s on the school's screen, then drive under "
-                "the START arch of the %(name)s (the red stopwatch over the road, and on the map); %(run)s. Stay on the "
-                "road. Your best time today goes on the board. A new run and car in %(left)s (00:00 UTC).")
-              % {'car': ds['car_name'], 'name': ds['name'], 'run': run_words, 'left': _until_midnight()},
-              16, 'medium', FG2, wrap=True, pad=[0, 14, 0, 10])
-    mine = txt(_('Your best today: %s') % fmt_ms(ds['mine']) if ds['mine'] else _('Your best today: no lap yet'), 17,
-               'bold', GOOD if ds['mine'] else MUTED)
+    head = row(img(badge, 72, 72) if badge else None, sp(16),
+               col(row(kicker(_('School daily'), fg=ACC_TEXT, va='c'), sp(fill=1),
+                       txt(_('Updated at 00:00 UTC'), 13, 'semi', MUTED, va='c'), va='c'),
+                   txt(ds['name'], 36, 'bold', WHITE),
+                   txt(ds['car_name'], 19, 'semi', SOFT), fill=1),
+               va='c', pad=[0, 0, 0, 14])
     rows = (roam.boards or {}).get(ds['board']) if roam.boards is not None else None
     b = None if roam.boards is None else {'entries': [{'name': r.get('name') or '?', 'steamId': r.get('steamId'),
                                                        'totalMs': r.get('value')} for r in rows or []]}
     me = str(ig.app.s.get('steamId') or '')
     from .ingamekit import board
-    return box(col(head, how, mine, sp(h=12), board(b, me, rows=8, title=_("Today's board"), sid='school-daily')),
+    return box(col(head, board(b, me, rows=10, title=_('Leaderboard'), sid='school-daily')),
                bg=BLACK, ol=LINE2, p=[22, 18, 22, 18])
 
 
@@ -281,8 +258,7 @@ def _tasks_card(roam):
             state = None
         lines.append(box(row(txt(t['words'], 18, 'semi', MUTED if t['done'] else WHITE, wrap=True, fill=1, va='c'), sp(12),
                              state, va='c'), bg='111114', p=[14, 10, 14, 10], pad=[0, 8, 0, 0]))
-    lines.append(txt(_('The same three for everyone, new each day at 00:00 UTC. Done ones pop up at the right while you '
-                       'drive. No credits: for fun.'), 15, 'medium', MUTED, wrap=True, pad=[0, 12, 0, 0]))
+    lines.append(txt(_('Updated at 00:00 UTC'), 14, 'semi', MUTED, pad=[0, 12, 0, 0]))
     return box(col(*lines), bg=BLACK, ol=LINE2, p=[22, 18, 22, 18])
 
 
@@ -291,18 +267,18 @@ def _today(ig, roam):
     return row(size(_daily_card(ig, roam), w=HALF_W), sp(30), size(_tasks_card(roam), w=HALF_W), va='t')
 
 
-SIGNS = (('daily', _('SCHOOL DAILY'), _("Today's timed run: its START arch. In today's car, your time goes on the day's board.")),
-         ('trap', _('SPEED TRAP'), _('A camera on a straight: your speed as you pass it, either way.')),
-         ('drift', _('DRIFT ZONE'), _('300 m lined with blue poles: points for every metre sideways, more the faster.')),
-         ('climb', _('HILL CLIMB'), _('From the entrance up to the snow plaza, 4 km: START arch to FINISH arch.')),
-         ('lap', _('FLYING LAP'), _("A loop's START arch: the clock runs until you pass it again (every quarter on the way).")),
-         ('air', _('AIRTIME'), _('Anywhere: all four wheels off the ground for half a second or more.')),
-         ('catmouse', _('CAT AND MOUSE'), _('The ring of cones on the TARMAC PLAZA: park in it with friends to play.')))
-ROADSIDE = ((_('START arch'), _('A red and white arch over the road: a timed run starts as you drive under it.')),
-            (_('FINISH arch'), _('The HILL CLIMB ends under it; a board 100 m before it warns you.')),
-            (_('Timing posts'), _('Either side of a speed trap: the line your speed is taken on.')),
-            (_('Blue poles'), _("Both sides of a drift zone, from its start to its end.")),
-            (_('Ring of cones'), _('CAT AND MOUSE\'s circle, 30 m across.')))
+SIGNS = (('daily', _('SCHOOL DAILY'), _("Start of today's timed run.")),
+         ('trap', _('SPEED TRAP'), _('Your speed past the camera.')),
+         ('drift', _('DRIFT ZONE'), _('Points for sliding between the blue poles.')),
+         ('climb', _('HILL CLIMB'), _('4 km from the entrance up to the snow plaza.')),
+         ('lap', _('FLYING LAP'), _('One lap of a loop, arch to arch.')),
+         ('air', _('AIRTIME'), _('All four wheels off the ground.')),
+         ('catmouse', _('CAT AND MOUSE'), _('Park in the cone ring with friends to play.')))
+ROADSIDE = ((_('START arch'), _('Your time starts here.')),
+            (_('FINISH arch'), _('End of the hill climb. A sign warns you 100 m before.')),
+            (_('Timing posts'), _('Where a speed trap measures you.')),
+            (_('Blue poles'), _('They mark a drift zone.')),
+            (_('Ring of cones'), _('Cat and mouse meeting point, 30 m wide.')))
 
 
 def _map_signs(ig, roam):
@@ -320,15 +296,14 @@ def _map_signs(ig, roam):
         k = min(1.0, (HALF_W - 44) / float(w), 560 / float(h))
         left.append(box(img(p, int(w * k), int(h * k)), bg='0C121E', ol=LINE2, p=[0, 0, 0, 0]))
     else:
-        left.append(txt(_('The map shows once the school is in your game.'), 16, 'medium', MUTED))
+        left.append(txt(_('The map appears once the school is installed.'), 16, 'medium', MUTED))
     have = sum(stars(b, roam.best(b)) for b in BOARDS)
     star = roamart.path('star')
     left.append(row(img(star, 24, 24) if star else None, sp(8),
-                    txt(_('%d / %d STARS: up to 3 on each activity, for your own bests') % (have, 3 * len(BOARDS)), 16,
-                        'semi', WHITE, va='c'), sp(fill=1),
-                    txt(_('In the game: M for the whole map'), 15, 'medium', MUTED, va='c'), va='c', pad=[0, 12, 0, 0]))
+                    txt(_('%d / %d STARS') % (have, 3 * len(BOARDS)), 16, 'semi', WHITE, va='c'), sp(fill=1),
+                    txt(_('Press M in game for the full map'), 15, 'medium', MUTED, va='c'), va='c', pad=[0, 12, 0, 0]))
     right = [kicker(_('Over the road'), fg=ACC_TEXT, pad=[0, 0, 0, 4]),
-             txt(_('Each activity has its badge over the road when you are within 100 m, and on the minimap.'), 15,
+             txt(_('Badges show over the road within 100 m, and on the minimap.'), 15,
                  'medium', MUTED, wrap=True, pad=[0, 0, 0, 6])]
     for kind, name, words in SIGNS:
         p = roamart.path(kind)
@@ -345,25 +320,25 @@ def _map_signs(ig, roam):
 def _how(ig):
     from . import catmouse, roamtalk
     parts = (
-        (_('LESSONS'), _("Short lessons on the school's own ground: cones, gates and an instructor's run to beat. Your best "
-                         "runs and medals are kept by the school. In a lesson you are on your own.")),
-        (_('FREE DRIVE'), _("Drive anywhere in the school with no clock. Everyone driving freely sees each other's cars "
-                            "live: a hangout, with the activities, the daily tasks and SCHOOL DAILY.")),
-        (_('WATCH'), _('Watch the others drive freely, from their car or with FREE CAM: fly around with the mouse and '
-                       'W A S D, names over every car.')),
-        (_('HOW IT GETS IN'), _("The stage is put together on your PC from your own game files (about a minute), with the "
-                                "school's own mod. Nothing of the game is downloaded.")),
+        (_('LESSONS'), _("Short drills with cones and gates. Beat the instructor's time to earn medals. You drive alone.")),
+        (_('FREE DRIVE'), _('No clock. Drive anywhere and see everyone else in free drive.')),
+        (_('SCHOOL DAILY'), _('One run and one car each day. Pick that car on the school\'s screen and drive through the '
+                              'run\'s START arch (the red stopwatch on the road and the map). On a loop the clock stops '
+                              'when you pass the arch again; on the hill climb, at the FINISH arch. Your best time of the '
+                              'day goes on the leaderboard.')),
+        (_('WATCH'), _('Watch free drive from any car, or fly around with FREE CAM (mouse and W A S D).')),
+        (_('INSTALL'), _('The app builds the stage from your own game files in about two minutes. Nothing from the game is '
+                         'downloaded.')),
     )
     together = (
-        (_('CHAT'), _('T to write: everyone driving freely in the school sees it.')),
-        (_('VOICE'), _('Hold V to talk (as CODRIVER, SETTINGS): heard by those within %d m, louder the nearer. A mic shows '
-                       'next to the name over a car while its driver talks.') % int(roamtalk.VOICE_FAR_M)),
-        (_('CAT AND MOUSE'), _('Two or more park in the ring of cones on the TARMAC PLAZA for %(gather)d s: the round is on. '
-                               '%(count)d s to go, then one of you, the mouse, runs; the cats go %(head)d s later. A cat '
-                               'within %(catch)d m catches the mouse; the mouse wins if still free after %(round)d minutes. '
-                               'Back in the ring for the next round, with the next mouse. Within 100 m the cats see the '
-                               'mouse marked over its car.')
-         % {'gather': catmouse.GATHER_S, 'count': catmouse.COUNT_S, 'head': catmouse.HEAD_S, 'catch': catmouse.CATCH_M,
+        (_('CHAT'), _('Press T to write. Everyone in free drive sees it.')),
+        (_('VOICE'), _('Hold V to talk (the key is in CODRIVER settings). Players within %d m hear you, louder when '
+                       'closer. A mic shows next to whoever is talking.') % int(roamtalk.VOICE_FAR_M)),
+        (_('CAT AND MOUSE'), _('Two or more players park in the cone ring on the TARMAC PLAZA for %(gather)d s to start. '
+                               'One is the mouse and gets a %(head)d s head start; the others are cats. A cat within '
+                               '%(catch)d m catches the mouse. The mouse wins if still free after %(round)d minutes. Cats '
+                               'see a marker over the mouse within 100 m.')
+         % {'gather': catmouse.GATHER_S, 'head': catmouse.HEAD_S, 'catch': catmouse.CATCH_M,
             'round': catmouse.ROUND_S // 60}),
     )
 
@@ -372,8 +347,8 @@ def _how(ig):
         for head, words in items:
             out.append(col(txt(head, 15, 'bold', WHITE, sp=80), txt(words, 17, 'medium', FG2, wrap=True), pad=[0, 12, 0, 0]))
         return col(*out)
-    credit = txt(_('Stage and school: %s. Built with the ACR Extra Stages kit (MIT / Apache-2.0) and retoc (MIT). '
-                   'A fan-made mod: not made or endorsed by the game\'s makers.') % school_mod.AUTHOR,
+    credit = txt(_('Stage and school by %s. Built with the ACR Extra Stages kit (MIT / Apache-2.0) and retoc (MIT). '
+                   'Fan-made: not made or endorsed by the game\'s developers.') % school_mod.AUTHOR,
                  14, 'medium', MUTED, wrap=True, pad=[0, 22, 0, 0])
     return row(size(_panel(col(block(_('The school'), parts), credit)), w=HALF_W), sp(30),
                size(_panel(block(_('Together'), together)), w=HALF_W), va='t')

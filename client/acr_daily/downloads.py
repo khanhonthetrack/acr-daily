@@ -219,7 +219,7 @@ class Downloads:
             # zip in their Downloads folder, and it is found there: the user, 17 Dec 2026, "keep it link private")
             return {'state': 'no', 'words': _('Download %s from the link you were given into your Downloads folder: '
                                               'INSTALL shows here once it is there.') % school.PACKAGE['file']}
-        return {'words': _('About a minute, made on your PC from your own game (%d GB free needed meanwhile)') % school.FREE_GB,
+        return {'words': _('Built on your PC from your own game in about two minutes. Needs %d GB free.') % school.FREE_GB,
                 'button': _('INSTALL')}
 
     def _licence(self, ident):
@@ -922,7 +922,7 @@ class DownloadsPage:
                                             liveries.stars_text(x) if x.get('votes') else '', x.get('hostName') or '') if w)
         if kind == 'school':
             from . import school
-            return _('by %s') % school.AUTHOR + '  ·  ' + _('Hokkaido, Japan: lessons and free driving with everyone. Its own mode, not a daily stage.')
+            return _('by %s') % school.AUTHOR + '  ·  ' + _('Hokkaido, Japan. Lessons, free drive with everyone and a daily leaderboard.')
         about = (self.d._lic(ident) or {}).get('about') or ''
         return about.split('. ')[0].rstrip('.') + '.' if '. ' in about else about
 
