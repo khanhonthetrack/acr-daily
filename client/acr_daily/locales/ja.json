@@ -3340,5 +3340,8 @@
  "%s is on %s: it is installed, but not in the game yet.\n\nClose Assetto Corsa Rally: ACR Daily then adds it to the game (DOWNLOADS shows how it goes). Then click DRIVE again.": "%s は %s です。インストール済みですが、まだゲームに入っていません。\n\nAssetto Corsa Rally を閉じてください。ACR Daily がゲームに追加します（進み具合はダウンロードで確認できます）。その後、もう一度「ドライブ」をクリックしてください。",
  "%s is on %s: it is installed, but not in the game yet. ACR Daily is adding it now (DOWNLOADS shows how it goes): click DRIVE again once it is done.": "%s は %s です。インストール済みですが、まだゲームに入っていません。ACR Daily が今追加しています（進み具合はダウンロードで確認できます）。終わったら、もう一度「ドライブ」をクリックしてください。",
  "%s is on %s: it is installed, but not in the game yet.\n\n%s": "%s は %s です。インストール済みですが、まだゲームに入っていません。\n\n%s",
- "If it is a community track, DOWNLOADS installs it and adds it to the game. Then click DRIVE again.": "コミュニティのコースなら、ダウンロードでインストールしてゲームに追加できます。その後、もう一度「ドライブ」をクリックしてください。"
+ "If it is a community track, DOWNLOADS installs it and adds it to the game. Then click DRIVE again.": "コミュニティのコースなら、ダウンロードでインストールしてゲームに追加できます。その後、もう一度「ドライブ」をクリックしてください。",
+ "LEGACY MENU": "旧メニュー",
+ "LAUNCHER": "ランチャー",
+ "Back to the launcher": "ランチャーに戻る"
 }

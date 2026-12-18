@@ -129,7 +129,21 @@ class TabsUI:
         self._icon_btn(side, 'help', _('Help'), lambda: self._help_menu())   # how to play, Discord: a drop-down
         self._build_settings_button(side)         # (settingsui.py)
         self._build_inbox_button(side)            # the letter (inboxui.py)
+        # LAUNCHER: back to the launcher's small window (this whole window is its LEGACY MENU, launcher.py)
+        back = tk.Label(side, text='‹  ' + _('LAUNCHER'), bg=c.PANEL, fg=c.SOFT, font=(c.FONT_C, 11), padx=12, pady=5,
+                        cursor='hand2')
+        back.pack(side='right', padx=(0, 10))
+        back.bind('<Button-1>', lambda _e: self.back_to_launcher())
+        back.bind('<Enter>', lambda _e: back.configure(bg=c.PANEL2, fg=c.WHITE))
+        back.bind('<Leave>', lambda _e: back.configure(bg=c.PANEL, fg=c.SOFT))
+        self._tip(back, _('Back to the launcher'))
         self._mark_tabs()
+
+    def back_to_launcher(self):
+        """The header's LAUNCHER: the launcher over the window again (its LEGACY MENU opened this window)."""
+        L = getattr(self, 'launcher', None)
+        if L is not None:
+            L.show()
 
     def _header_layout(self):
         """(app.py _layout) The header for the window's width: one row (a wide window); else the logo and the icons on

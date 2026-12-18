@@ -3396,5 +3396,8 @@
  "%s is on %s: it is installed, but not in the game yet.\n\nClose Assetto Corsa Rally: ACR Daily then adds it to the game (DOWNLOADS shows how it goes). Then click DRIVE again.": "%s es en %s: está instalado, pero aún no está en el juego.\n\nCierra Assetto Corsa Rally: ACR Daily lo añadirá entonces al juego (DESCARGAS muestra cómo va). Luego haz clic de nuevo en CONDUCIR.",
  "%s is on %s: it is installed, but not in the game yet. ACR Daily is adding it now (DOWNLOADS shows how it goes): click DRIVE again once it is done.": "%s es en %s: está instalado, pero aún no está en el juego. ACR Daily lo está añadiendo ahora (DESCARGAS muestra cómo va): haz clic de nuevo en CONDUCIR cuando termine.",
  "%s is on %s: it is installed, but not in the game yet.\n\n%s": "%s es en %s: está instalado, pero aún no está en el juego.\n\n%s",
- "If it is a community track, DOWNLOADS installs it and adds it to the game. Then click DRIVE again.": "Si es un tramo de la comunidad, DESCARGAS lo instala y lo añade al juego. Luego haz clic de nuevo en CONDUCIR."
+ "If it is a community track, DOWNLOADS installs it and adds it to the game. Then click DRIVE again.": "Si es un tramo de la comunidad, DESCARGAS lo instala y lo añade al juego. Luego haz clic de nuevo en CONDUCIR.",
+ "LEGACY MENU": "MENÚ CLÁSICO",
+ "LAUNCHER": "LANZADOR",
+ "Back to the launcher": "Volver al lanzador"
 }

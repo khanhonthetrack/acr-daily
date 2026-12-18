@@ -3340,5 +3340,8 @@
  "%s is on %s: it is installed, but not in the game yet.\n\nClose Assetto Corsa Rally: ACR Daily then adds it to the game (DOWNLOADS shows how it goes). Then click DRIVE again.": "%s pályája: %s. Telepítve van, de még nincs a játékban.\n\nZárd be az Assetto Corsa Rallyt: az ACR Daily ezután hozzáadja a játékhoz (a LETÖLTÉSEK mutatja, hogy áll). Utána kattints újra a INDULÁS gombra.",
  "%s is on %s: it is installed, but not in the game yet. ACR Daily is adding it now (DOWNLOADS shows how it goes): click DRIVE again once it is done.": "%s pályája: %s. Telepítve van, de még nincs a játékban. Az ACR Daily most hozzáadja (a LETÖLTÉSEK mutatja, hogy áll): ha kész, kattints újra a INDULÁS gombra.",
  "%s is on %s: it is installed, but not in the game yet.\n\n%s": "%s pályája: %s. Telepítve van, de még nincs a játékban.\n\n%s",
- "If it is a community track, DOWNLOADS installs it and adds it to the game. Then click DRIVE again.": "Ha közösségi pálya, a LETÖLTÉSEK telepíti és hozzáadja a játékhoz. Utána kattints újra a INDULÁS gombra."
+ "If it is a community track, DOWNLOADS installs it and adds it to the game. Then click DRIVE again.": "Ha közösségi pálya, a LETÖLTÉSEK telepíti és hozzáadja a játékhoz. Utána kattints újra a INDULÁS gombra.",
+ "LEGACY MENU": "RÉGI MENÜ",
+ "LAUNCHER": "INDÍTÓ",
+ "Back to the launcher": "Vissza az indítóhoz"
 }
