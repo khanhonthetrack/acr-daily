@@ -34,51 +34,79 @@ def _stars(n, s=26):
     return row(*cells) if cells else None
 
 
-def _banner(title, line, colour, kind=None, n_stars=None):
-    """The activity's badge on the left; its title on its colour, its line on navy, its stars under."""
-    head = box(txt(title, 17, 'bold', NAVY if colour in (GOLD, GREEN) else WHITE, sp=160, j=1), bg=colour, p=[22, 4, 22, 4])
-    body = box(col(txt(line, 26, 'bold', WHITE, j=1, lv=True) if line else None,
-                   row(sp(fill=1), _stars(n_stars), sp(fill=1), pad=[0, 6, 0, 0]) if n_stars is not None else None, al='c'),
-               bg=NAVY, a=NA, p=[22, 6, 22, 8]) if line or n_stars is not None else None
-    words = col(head, body, al='f')
-    pic = _pic(kind, 84) if kind else None
-    return row(pic, sp(10) if pic else None, words, va='c') if pic else words
-
-
 def _toast(words):
     """A daily task done: a tick and the task, at the right (the user, 17 Dec 2026: "it should be the name of the daily
     task and some TICK")."""
     return box(row(_pic('tick', 40), sp(12), txt(words, 19, 'bold', WHITE, wrap=True, fill=1, va='c'), va='c'),
                bg=NAVY, a=NA, p=[10, 8, 18, 8])
 
+# where the game's own top-left bar is (flag · place · FP · its clock: where its stage timer is on a stage), in the
+# overlay's units: from the left of the screen's middle 16:9, measured in the game 17 Dec 2026 (3440 x 1440): 41 in,
+# down to 68. The run's clock goes right under it, the rest under the clock (the user, 17 Dec 2026: "the windows should
+# be more on the left hand side, the time could be at the place where orginial ACR time stop is")
+BAR_X, BAR_BOTTOM = 41.0, 68.0
+OV_LEFT, OV_TOP = 36.0, 30.0                  # (appui.lua's overlay: its tree this far in from the screen's corner)
+LEFT_W = 440
+
+
+def left_at(ig):
+    """(x, y) of the left column's top left, in the overlay tree's own units (ingameapp.screen: the mod's 'screen')."""
+    w, h, k = getattr(ig, 'screen', None) or (1920.0, 1080.0, 1.0)
+    mid = max(0.0, (w - h * 16.0 / 9.0) / 2.0)
+    return max(0, int((mid + BAR_X - OV_LEFT) / k)), max(0, int((BAR_BOTTOM + 10.0 - OV_TOP) / k))
+
+
+def _clock(title, value, sub, kind):
+    """A run going: its badge, its name, its clock (or points) big, my best under it."""
+    return box(row(_pic(kind, 58) if kind else None, sp(12) if kind else None,
+                   col(txt(title, 15, 'bold', GOLD, sp=120),
+                       txt(value, 34, 'bold', WHITE, lv=True),
+                       txt(sub, 14, 'semi', SOFT) if sub else None), va='c'),
+               bg=NAVY, a=NA, p=[10, 8, 18, 8])
+
+
+def _result(ev):
+    """A result just made: its badge, its name on its colour, the line, its stars."""
+    from .roam import icon
+    b = ev.get('board')
+    colour = GOLD if ev.get('good') else NAVY3
+    head = box(txt(ev['words'], 15, 'bold', NAVY if colour == GOLD else WHITE, sp=120), bg=colour, p=[12, 3, 12, 3])
+    body = col(txt(ev['sub'], 22, 'bold', WHITE, wrap=True) if ev.get('sub') else None,
+               size(_stars(ev.get('stars'), 22), pad=[0, 4, 0, 0]) if ev.get('stars') is not None else None)
+    return box(row(_pic(icon(b) if b else 'task', 58), sp(12), col(head, size(body, pad=[0, 4, 0, 0])), va='c'),
+               bg=NAVY, a=NA, p=[10, 8, 18, 8])
+
+
 def overlay(ig, now=None):
-    """-> the free roam's tree over the stage, or None (not driving freely in the school). At the top in the middle a
-    result just made or the run going; at the right a daily task just done. Nothing else: no task list, no voice list
-    (a mic over the talker's car, hud.lua), no CAT AND MOUSE words (its rules are on the SCHOOL page: the user, 17 Dec
-    2026, "dont show these stupid notifications anymore")."""
+    """-> the free roam's tree over the stage, or None (not driving freely in the school). At the top left, right under
+    the game's own bar: the run going (its clock) and a result just made; at the right a daily task just done. Nothing
+    else: no task list, no voice list (a mic over the talker's car, hud.lua), no CAT AND MOUSE words (its rules are on
+    the SCHOOL page: the user, 17 Dec 2026, "dont show these stupid notifications anymore")."""
     a = ig.app
     roam = getattr(a, 'roam', None)
-    if roam is None:
+    if roam is None or not roam.on:
         return None
     from .roam import icon
     now = time.monotonic() if now is None else now
-    if not roam.on:
-        return None
-    top = None
-    ev = roam.recent(now)
+    left = []
     going = roam.now_line(now)
-    if ev is not None:
-        b = ev.get('board')
-        top = _banner(ev['words'], ev['sub'], GOLD if ev.get('good') else NAVY3, icon(b) if b else 'task', ev.get('stars'))
-    elif going is not None:
+    if going is not None:
         r = roam.run or roam.zone
-        top = _banner(going[0], going[1], RED, icon(r['def']['id']) if r else None)
+        value, _s, sub = going[1].partition('   ')
+        title, kind = going[0], icon(r['def']['id']) if r else None
+        if r is roam.run and r is not None and hasattr(roam, 'daily') and r['def']['id'] == roam.daily()['run']:
+            title, kind = title + '  ·  ' + _('SCHOOL DAILY'), 'daily'
+        left.append(_clock(title, value, sub, kind))
+    ev = roam.recent(now)
+    if ev is not None:
+        left.append(size(_result(ev), pad=[0, 8 if left else 0, 0, 0]))
     toasts = roam.toasts_now(now) if hasattr(roam, 'toasts_now') else []
     right = col(*[size(_toast(x['words']), w=TOASTS_W, pad=[0, 0 if k == 0 else 8, 0, 0])
                   for k, x in enumerate(toasts[-3:])]) if toasts else None
-    if top is None and right is None:
+    if not left and right is None:
         return None
-    return col(sp(h=24),
-               row(sp(w=24 + TOASTS_W), sp(fill=1), top if top else sp(1), sp(fill=1),
+    x, y = left_at(ig)
+    return col(sp(h=y),
+               row(sp(w=x), size(col(*left), w=LEFT_W) if left else sp(w=LEFT_W), sp(fill=1),
                    right if right else sp(w=TOASTS_W), sp(w=24), va='t', al='f'),
                sp(fill=1), al='f')

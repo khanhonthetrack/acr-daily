@@ -39,6 +39,8 @@ from . import i18n
 TT_COLOUR = '#BF5AF2'          # the time trial's colour, as on the website (purple: the fastest sector)
 TT_EVERY_MIN = 30              # the week's stages and pots, now and then (the boards: while the tab is open or driving)
 SPLIT_SHOW_S = 5              # (as a daily's: app.SPLIT_SHOW_S)
+# DRIVE on a stage the game hasn't (rallyweekend.NotInGame): what to do, in place of "set it up by hand"
+NOT_IN_GAME_HINT = _('If it is a community track, DOWNLOADS installs it and adds it to the game. Then click DRIVE again.')
 
 
 def _c():
@@ -568,6 +570,11 @@ class TimeTrialUI:
         t['ingame_setup'] = None                   # (set up in the save: the save's check)
         try:
             rallyweekend.write_daily(ch)
+        except rallyweekend.NotInGame as e:          # (not "set it up by hand": the game hasn't it either)
+            messagebox.showwarning('ACR Daily', '%s\n\n%s' % (e, NOT_IN_GAME_HINT))
+            if hasattr(self, 'lists_retry'):
+                self.lists_retry()
+            return
         except saveslot.SaveError as e:
             messagebox.showwarning('ACR Daily', _('%s\n\nSet it up by hand as a one-stage Rally Weekend: %s · %s · %s')
                                    % (e, ch.get('track'), ch.get('car'), c.conditions(ch)))

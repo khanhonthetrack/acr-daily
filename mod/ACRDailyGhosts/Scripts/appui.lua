@@ -841,6 +841,20 @@ local function drop_overlay()
     ov = nil
 end
 
+-- the screen in the overlay's units, told to the app when it changes (the school's free drive lines its clock up with
+-- the game's own timer block, in the middle 16:9: ig_roam.py; the user, 17 Dec 2026)
+local screen_said, screen_at = nil, -1e9
+local function screen_tell(t)
+    if t - screen_at < 2.0 then return end
+    screen_at = t
+    local k, sw, shh, sx = ov_scale()
+    local s = string.format("%.0f %.0f %.3f %.0f", sw, shh, k, sx)
+    if s ~= screen_said then
+        screen_said = s
+        tell("screen", s)
+    end
+end
+
 local function overlay(node)
     if type(node) ~= "table" then
         if ov then drop_overlay() end
@@ -1636,6 +1650,7 @@ function M.tick(t)
     end
     -- (the free camera leaves the mouse alone meanwhile, its arrow shown: freecam.lua)
     _G.ACRDAILY_MOUSE_BUSY = shown or menu.paused or chatbox ~= nil or rawget(_G, "ACRDAILY_TYPING") or nil
+    if on_stage then pcall(screen_tell, t) end
     local want_ov = on_stage and not shown and not menu.paused and state.data.overlay or nil
     if state.rev ~= menu.ov_rev or (want_ov == nil) ~= (ov == nil) then
         menu.ov_rev = state.rev

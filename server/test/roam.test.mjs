@@ -27,11 +27,11 @@ const call = async (env, req, me, same = true) => {
 test('bests kept the right way round, refused out of range, the boards with names and mine', async () => {
   const env = await setup();
   const ann = { steam_id: '1' }, ben = { steam_id: '2' };
-  assert.deepEqual(await call(env, post({ board: 'trap-tarmac', value: 150, car: 'Polo' }), ann), [200, { ok: true, best: true }]);
-  assert.deepEqual(await call(env, post({ board: 'trap-tarmac', value: 140 }), ann), [200, { ok: true, best: false }], 'slower: not kept');
+  assert.deepEqual(await call(env, post({ board: 'trap-tarmac', value: 150, car: 'Polo' }), ann), [200, { ok: true, best: true, rank: 1, of: 1, mine: 150 }]);
+  assert.deepEqual(await call(env, post({ board: 'trap-tarmac', value: 140 }), ann), [200, { ok: true, best: false, rank: 1, of: 1, mine: 150 }], 'slower: not kept');
   await call(env, post({ board: 'trap-tarmac', value: 162 }), ben);
   await call(env, post({ board: 'climb', value: 190000 }), ann);
-  assert.deepEqual(await call(env, post({ board: 'climb', value: 180000 }), ann), [200, { ok: true, best: true }], 'faster: kept');
+  assert.deepEqual(await call(env, post({ board: 'climb', value: 180000 }), ann), [200, { ok: true, best: true, rank: 1, of: 1, mine: 180000 }], 'faster: kept');
   await call(env, post({ board: 'climb', value: 185000 }), ben);
   assert.equal((await call(env, post({ board: 'climb', value: 20000 }), ben))[0], 400, 'faster than the road allows');
   assert.equal((await call(env, post({ board: 'nope', value: 1 }), ben))[0], 404);
@@ -63,9 +63,10 @@ test('SCHOOL DAILY: today\'s and yesterday\'s boards taken and shown, the lower 
     return [r.status, await r.json()];
   };
   const ann = { steam_id: '1' }, ben = { steam_id: '2' };
-  assert.deepEqual(await at(post({ board: 'daily-20261217', value: 120000, car: 'Alpine A110 1.8' }), ann), [200, { ok: true, best: true }]);
-  assert.deepEqual(await at(post({ board: 'daily-20261217', value: 125000 }), ann), [200, { ok: true, best: false }], 'slower');
-  await at(post({ board: 'daily-20261217', value: 110000 }), ben);
+  assert.deepEqual(await at(post({ board: 'daily-20261217', value: 120000, car: 'Alpine A110 1.8' }), ann), [200, { ok: true, best: true, rank: 1, of: 1, mine: 120000 }]);
+  assert.deepEqual(await at(post({ board: 'daily-20261217', value: 125000 }), ann), [200, { ok: true, best: false, rank: 1, of: 1, mine: 120000 }], 'slower');
+  assert.deepEqual(await at(post({ board: 'daily-20261217', value: 110000 }), ben), [200, { ok: true, best: true, rank: 1, of: 2, mine: 110000 }]);
+  assert.deepEqual((await at(post({ board: 'daily-20261217', value: 121000 }), ann))[1], { ok: true, best: false, rank: 2, of: 2, mine: 120000 }, 'my place: second');
   assert.equal((await at(post({ board: 'daily-20261216', value: 110000 }), ben))[0], 200, 'yesterday: a lap past midnight');
   assert.equal((await at(post({ board: 'daily-20261215', value: 110000 }), ben))[0], 404, 'older: no');
   assert.equal((await at(post({ board: 'daily-20261217', value: 9000 }), ben))[0], 400, 'too fast');

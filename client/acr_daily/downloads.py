@@ -157,6 +157,13 @@ class Downloads:
         act = action(a, it, st)
         label = EXPORT_BUTTON.get(st) if act and act[0] == 'window' else act[0].rstrip(' ›') if act else None
         if st == 'installed' and it.get('install') not in ('manager', 'link'):
+            miss = a._list_missing(it)                   # (an overtake.gg set the game's Rally Weekend hasn't yet)
+            if miss is not None:
+                if getattr(a, '_lists_tools_busy', False) or getattr(a, '_lists_busy', False):
+                    return {'state': 'busy', 'words': _('Installed') + '  ·  ' + miss}
+                return {'state': 'failed', 'remove': True, 'button': _('TRY AGAIN'), 'listfix': True,
+                        'words': _('Installed, but not in the game yet.') + '  ' + (
+                            miss or _('Close Assetto Corsa Rally: ACR Daily then adds it to the game.'))}
             return {'state': 'ready', 'words': words, 'remove': True}
         return {'state': {'installed': 'ready', 'update': 'update'}.get(st, 'none' if label else 'no'), 'words': words, 'button': label}
 
@@ -244,6 +251,15 @@ class Downloads:
             return
         if kind == 'comm' and st['state'] == 'ready':        # (USE)
             self._use(ident)
+            return
+        if kind == 'item' and st.get('listfix'):             # (installed, not in the game yet: the tools and the list)
+            from tkinter import messagebox
+            from . import community
+            from .communityui import CLOSE_GAME
+            if community.game_running():
+                messagebox.showinfo('ACR Daily', CLOSE_GAME)
+                return
+            a.lists_retry()
             return
         if not self.moving and dlfolder.ready():             # (its drive isn't plugged in)
             self.why[key] = dlfolder.ready()
