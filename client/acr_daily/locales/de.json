@@ -3385,5 +3385,8 @@
  "GENERAL": "ALLGEMEIN",
  "Ask me after each stage": "Nach jeder Prüfung fragen",
  "A question, a voice message or a comment about your run. Off: no window to skip.": "Eine Frage, eine Sprachnachricht oder ein Kommentar zu deiner Fahrt. Aus: kein Fenster zum Überspringen.",
- "%d LIVE NOW": "%d JETZT LIVE"
+ "%d LIVE NOW": "%d JETZT LIVE",
+ "LEGACY MENU": "KLASSISCHES MENÜ",
+ "LAUNCHER": "LAUNCHER",
+ "Back to the launcher": "Zurück zum Launcher"
 }

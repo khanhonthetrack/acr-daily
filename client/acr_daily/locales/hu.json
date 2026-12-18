@@ -3329,5 +3329,8 @@
  "GENERAL": "ÁLTALÁNOS",
  "Ask me after each stage": "Kérdezz minden szakasz után",
  "A question, a voice message or a comment about your run. Off: no window to skip.": "Egy kérdés, hangüzenet vagy megjegyzés a futamodról. Kikapcsolva: nincs átugrandó ablak.",
- "%d LIVE NOW": "%d MOST ÉLŐBEN"
+ "%d LIVE NOW": "%d MOST ÉLŐBEN",
+ "LEGACY MENU": "RÉGI MENÜ",
+ "LAUNCHER": "INDÍTÓ",
+ "Back to the launcher": "Vissza az indítóhoz"
 }

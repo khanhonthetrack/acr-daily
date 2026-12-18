@@ -3329,5 +3329,8 @@
  "GENERAL": "一般",
  "Ask me after each stage": "ステージごとに質問する",
  "A question, a voice message or a comment about your run. Off: no window to skip.": "走行についての質問、ボイスメッセージ、コメント。オフにすると、スキップするウィンドウは出ません。",
- "%d LIVE NOW": "%d 人がオンライン"
+ "%d LIVE NOW": "%d 人がオンライン",
+ "LEGACY MENU": "旧メニュー",
+ "LAUNCHER": "ランチャー",
+ "Back to the launcher": "ランチャーに戻る"
 }

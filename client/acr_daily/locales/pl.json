@@ -3435,5 +3435,8 @@
  "GENERAL": "OGÓLNE",
  "Ask me after each stage": "Pytaj mnie po każdym odcinku",
  "A question, a voice message or a comment about your run. Off: no window to skip.": "Pytanie, wiadomość głosowa lub komentarz o twoim przejeździe. Wyłączone: żadnego okna do pomijania.",
- "%d LIVE NOW": "%d TERAZ NA ŻYWO"
+ "%d LIVE NOW": "%d TERAZ NA ŻYWO",
+ "LEGACY MENU": "STARE MENU",
+ "LAUNCHER": "LAUNCHER",
+ "Back to the launcher": "Wróć do launchera"
 }

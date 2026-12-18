@@ -3329,5 +3329,8 @@
  "GENERAL": "常规",
  "Ask me after each stage": "每个赛段后询问我",
  "A question, a voice message or a comment about your run. Off: no window to skip.": "关于本次比赛的问题、语音留言或评论。关闭后不再弹出需要跳过的窗口。",
- "%d LIVE NOW": "%d 人在线"
+ "%d LIVE NOW": "%d 人在线",
+ "LEGACY MENU": "旧版菜单",
+ "LAUNCHER": "启动器",
+ "Back to the launcher": "返回启动器"
 }

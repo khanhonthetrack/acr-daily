@@ -122,6 +122,21 @@ class Launcher:
         if getattr(self, '_zoomed', False):
             r.state('zoomed')
 
+    def open_legacy(self):
+        """LEGACY MENU: the app's whole window, as the launcher's COMMUNITY opened it before 0.2.19 (6d09b2cd put
+        DOWNLOADS in its place): HOME, DAILIES, TIME TRIAL, COMPETITIONS and COMMUNITY browsed and DRIVE started from
+        the desktop, the game not needed first (a player, 18 Dec 2026: the in-game menu's RANKED had trouble in Japanese,
+        the desktop's DRIVE still worked). Its header's LAUNCHER comes back here (tabsui)."""
+        self.hide()
+        a = self.app
+        try:
+            a.open_home()
+        except Exception:
+            pass
+        to_front = getattr(a, 'to_front', None)
+        if to_front:
+            to_front()
+
     # ---- the window
     def _fonts(self):
         try:
@@ -177,6 +192,10 @@ class Launcher:
         # how to get to it in the game (the user, 22 Nov 2026: the steps, numbered)
         steps = tk.Frame(body, bg=BG)
         steps.pack(fill='x', pady=(14, 0))
+        # LEGACY MENU: the app's whole window as before 0.2.19 (open_legacy), beside the steps: the row of buttons at the
+        # foot is full in French already, and a line more doesn't fit 680 px while an update is offered
+        self.legacy = self._button(steps, _('LEGACY MENU'), self.open_legacy, size=10)
+        self.legacy.pack(side='right', anchor='s', pady=(0, 3))
         for k, words in enumerate((_('Press PLAY to start the game.'), _('In its main menu, go to MULTIPLAYER.'),
                                    _('Press the ACR DAILY tile.')), start=1):
             line = tk.Frame(steps, bg=BG)
