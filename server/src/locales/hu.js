@@ -4156,5 +4156,12 @@ export default {
  "each session after the first starts after it": "minden futam az első után kezdődik",
  "{0} sessions at most": "legfeljebb {0} futam",
  "each session starts once the one before is over ({0} min)": "minden futam csak az előző vége után kezdődhet ({0} perc)",
- "every session starts within {0} days": "minden futam {0} napon belül kezdődik"
+ "every session starts within {0} days": "minden futam {0} napon belül kezdődik",
+ "Service parks that repair, CUSTOM events in sessions": "Javító szervizparkok, CUSTOM események futamokban",
+ "World Rally Series: your car reaches the service parks before SS4 and SS6 with its damage, and their time goes on repairs.": "World Rally Series: az autód a sérüléseivel érkezik az SS4 és az SS6 előtti szervizparkba, és az ottani idő javításra megy.",
+ "RANKED: at a change of country the break says what to do: back to the main menu, then CONTINUE on RANKED.": "RANGSOROLT: országváltáskor a szünet megmondja, mi a teendő: vissza a főmenübe, aztán FOLYTATÁS a RANGSOROLT alatt.",
+ "The break's countdown no longer jumps straight to your turn when your PC's clock is corrected.": "A szünet visszaszámlálása már nem ugrik egyből a te körödre, ha a géped óráját korrigálják.",
+ "SAPPORO TEINE RALLY SCHOOL with London installed: both go in the game's stage list, and the school starts instead of crashing.": "SAPPORO TEINE RALLY SCHOOL Londonnal együtt telepítve: mindkettő bekerül a játék gyorsasági listájába, és az iskola elindul összeomlás helyett.",
+ "CUSTOM events in several sessions: the results add up across them, by each driver's best start or average. Set it up on the website.": "CUSTOM események több futamban: az eredmények összeadódnak, minden versenyző legjobb rajtja vagy átlaga szerint. A weboldalon állítható be.",
+ "CUSTOM events can send their results to the maker's own website, as rallies and championships do.": "A CUSTOM események elküldhetik az eredményeiket a készítő saját weboldalára, ahogy a ralik és a bajnokságok."
 };

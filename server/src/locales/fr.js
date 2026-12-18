@@ -4192,5 +4192,12 @@ export default {
  "each session after the first starts after it": "chaque session après la première commence après elle",
  "{0} sessions at most": "{0} sessions au plus",
  "each session starts once the one before is over ({0} min)": "chaque session commence une fois la précédente terminée ({0} min)",
- "every session starts within {0} days": "chaque session commence dans les {0} jours"
+ "every session starts within {0} days": "chaque session commence dans les {0} jours",
+ "Service parks that repair, CUSTOM events in sessions": "Des parcs d'assistance qui réparent, des événements CUSTOM en sessions",
+ "World Rally Series: your car reaches the service parks before SS4 and SS6 with its damage, and their time goes on repairs.": "World Rally Series : ta voiture arrive aux parcs d'assistance avant la SS4 et la SS6 avec ses dégâts, et leur temps sert aux réparations.",
+ "RANKED: at a change of country the break says what to do: back to the main menu, then CONTINUE on RANKED.": "CLASSÉ : à un changement de pays, la pause dit quoi faire : retour au menu principal, puis CONTINUER dans CLASSÉ.",
+ "The break's countdown no longer jumps straight to your turn when your PC's clock is corrected.": "Le compte à rebours de la pause ne saute plus directement à ton tour quand l'horloge de ton PC est corrigée.",
+ "SAPPORO TEINE RALLY SCHOOL with London installed: both go in the game's stage list, and the school starts instead of crashing.": "SAPPORO TEINE RALLY SCHOOL avec Londres installé : les deux vont dans la liste des spéciales du jeu, et l'école démarre au lieu de planter.",
+ "CUSTOM events in several sessions: the results add up across them, by each driver's best start or average. Set it up on the website.": "Événements CUSTOM en plusieurs sessions : les résultats s'additionnent, par le meilleur départ ou la moyenne de chaque pilote. À régler sur le site.",
+ "CUSTOM events can send their results to the maker's own website, as rallies and championships do.": "Les événements CUSTOM peuvent envoyer leurs résultats au site de leur créateur, comme les rallyes et les championnats."
 };

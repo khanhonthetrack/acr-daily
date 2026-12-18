@@ -4228,5 +4228,12 @@ export default {
  "each session after the first starts after it": "każda sesja po pierwszej zaczyna się po niej",
  "{0} sessions at most": "najwyżej {0} sesji",
  "each session starts once the one before is over ({0} min)": "każda sesja zaczyna się dopiero po zakończeniu poprzedniej ({0} min)",
- "every session starts within {0} days": "każda sesja zaczyna się w ciągu {0} dni"
+ "every session starts within {0} days": "każda sesja zaczyna się w ciągu {0} dni",
+ "Service parks that repair, CUSTOM events in sessions": "Parki serwisowe, które naprawiają, wydarzenia CUSTOM w sesjach",
+ "World Rally Series: your car reaches the service parks before SS4 and SS6 with its damage, and their time goes on repairs.": "World Rally Series: twój samochód dojeżdża do parków serwisowych przed SS4 i SS6 z uszkodzeniami, a ich czas idzie na naprawy.",
+ "RANKED: at a change of country the break says what to do: back to the main menu, then CONTINUE on RANKED.": "RANKINGOWE: przy zmianie kraju przerwa mówi, co zrobić: wróć do menu głównego, potem KONTYNUUJ w RANKINGOWE.",
+ "The break's countdown no longer jumps straight to your turn when your PC's clock is corrected.": "Odliczanie przerwy nie przeskakuje już od razu do twojej kolejki, gdy zegar twojego PC zostanie poprawiony.",
+ "SAPPORO TEINE RALLY SCHOOL with London installed: both go in the game's stage list, and the school starts instead of crashing.": "SAPPORO TEINE RALLY SCHOOL z zainstalowanym Londynem: oba trafiają na listę odcinków gry, a szkoła startuje zamiast się wysypać.",
+ "CUSTOM events in several sessions: the results add up across them, by each driver's best start or average. Set it up on the website.": "Wydarzenia CUSTOM w kilku sesjach: wyniki sumują się z nich wszystkich, według najlepszego startu lub średniej każdego kierowcy. Ustawisz to na stronie.",
+ "CUSTOM events can send their results to the maker's own website, as rallies and championships do.": "Wydarzenia CUSTOM mogą wysyłać wyniki na własną stronę twórcy, tak jak rajdy i mistrzostwa."
 };

@@ -4192,5 +4192,12 @@ export default {
  "each session after the first starts after it": "jede Session nach der ersten startet nach ihr",
  "{0} sessions at most": "höchstens {0} Sessions",
  "each session starts once the one before is over ({0} min)": "jede Session startet erst, wenn die vorige vorbei ist ({0} Min.)",
- "every session starts within {0} days": "jede Session startet innerhalb von {0} Tagen"
+ "every session starts within {0} days": "jede Session startet innerhalb von {0} Tagen",
+ "Service parks that repair, CUSTOM events in sessions": "Service-Parks, die reparieren, CUSTOM-Events in Sessions",
+ "World Rally Series: your car reaches the service parks before SS4 and SS6 with its damage, and their time goes on repairs.": "World Rally Series: Dein Auto erreicht die Service-Parks vor SS4 und SS6 mit seinen Schäden, und ihre Zeit geht in Reparaturen.",
+ "RANKED: at a change of country the break says what to do: back to the main menu, then CONTINUE on RANKED.": "GEWERTET: Bei einem Länderwechsel sagt die Pause, was zu tun ist: zurück ins Hauptmenü, dann FORTSETZEN unter GEWERTET.",
+ "The break's countdown no longer jumps straight to your turn when your PC's clock is corrected.": "Der Countdown der Pause springt nicht mehr direkt zu deinem Zug, wenn die Uhr deines PCs korrigiert wird.",
+ "SAPPORO TEINE RALLY SCHOOL with London installed: both go in the game's stage list, and the school starts instead of crashing.": "SAPPORO TEINE RALLY SCHOOL mit London installiert: Beide kommen in die Prüfungsliste des Spiels, und die Schule startet, statt abzustürzen.",
+ "CUSTOM events in several sessions: the results add up across them, by each driver's best start or average. Set it up on the website.": "CUSTOM-Events in mehreren Sessions: Die Ergebnisse werden zusammengezählt, nach bestem Start oder Durchschnitt jedes Fahrers. Einrichten auf der Website.",
+ "CUSTOM events can send their results to the maker's own website, as rallies and championships do.": "CUSTOM-Events können ihre Ergebnisse an die eigene Website des Erstellers senden, wie Rallyes und Meisterschaften."
 };

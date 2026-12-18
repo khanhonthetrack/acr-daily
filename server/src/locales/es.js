@@ -4192,5 +4192,12 @@ export default {
  "each session after the first starts after it": "cada sesión después de la primera empieza después de ella",
  "{0} sessions at most": "{0} sesiones como máximo",
  "each session starts once the one before is over ({0} min)": "cada sesión empieza cuando ha terminado la anterior ({0} min)",
- "every session starts within {0} days": "cada sesión empieza dentro de {0} días"
+ "every session starts within {0} days": "cada sesión empieza dentro de {0} días",
+ "Service parks that repair, CUSTOM events in sessions": "Parques de asistencia que reparan, eventos CUSTOM en sesiones",
+ "World Rally Series: your car reaches the service parks before SS4 and SS6 with its damage, and their time goes on repairs.": "World Rally Series: tu coche llega a los parques de asistencia antes del SS4 y el SS6 con sus daños, y su tiempo se usa en reparaciones.",
+ "RANKED: at a change of country the break says what to do: back to the main menu, then CONTINUE on RANKED.": "RANKING: en un cambio de país la pausa dice qué hacer: vuelve al menú principal y luego CONTINUAR en RANKING.",
+ "The break's countdown no longer jumps straight to your turn when your PC's clock is corrected.": "La cuenta atrás de la pausa ya no salta directamente a tu turno cuando se corrige el reloj de tu PC.",
+ "SAPPORO TEINE RALLY SCHOOL with London installed: both go in the game's stage list, and the school starts instead of crashing.": "SAPPORO TEINE RALLY SCHOOL con Londres instalado: los dos entran en la lista de tramos del juego y la escuela arranca en vez de bloquearse.",
+ "CUSTOM events in several sessions: the results add up across them, by each driver's best start or average. Set it up on the website.": "Eventos CUSTOM en varias sesiones: los resultados se suman entre ellas, por la mejor salida o la media de cada piloto. Se configura en la web.",
+ "CUSTOM events can send their results to the maker's own website, as rallies and championships do.": "Los eventos CUSTOM pueden enviar sus resultados a la web de su creador, como hacen los rallys y los campeonatos."
 };

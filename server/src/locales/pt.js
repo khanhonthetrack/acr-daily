@@ -4192,5 +4192,12 @@ export default {
  "each session after the first starts after it": "cada sessão depois da primeira começa depois dela",
  "{0} sessions at most": "no máximo {0} sessões",
  "each session starts once the one before is over ({0} min)": "cada sessão começa quando a anterior terminar ({0} min)",
- "every session starts within {0} days": "cada sessão começa dentro de {0} dias"
+ "every session starts within {0} days": "cada sessão começa dentro de {0} dias",
+ "Service parks that repair, CUSTOM events in sessions": "Parques de assistência que reparam, eventos CUSTOM em sessões",
+ "World Rally Series: your car reaches the service parks before SS4 and SS6 with its damage, and their time goes on repairs.": "World Rally Series: o seu carro chega aos parques de assistência antes da SS4 e da SS6 com os danos, e o tempo deles vai para reparos.",
+ "RANKED: at a change of country the break says what to do: back to the main menu, then CONTINUE on RANKED.": "RANQUEADO: numa troca de país, a pausa diz o que fazer: volte ao menu principal e depois CONTINUAR em RANQUEADO.",
+ "The break's countdown no longer jumps straight to your turn when your PC's clock is corrected.": "A contagem regressiva da pausa não pula mais direto para a sua vez quando o relógio do seu PC é corrigido.",
+ "SAPPORO TEINE RALLY SCHOOL with London installed: both go in the game's stage list, and the school starts instead of crashing.": "SAPPORO TEINE RALLY SCHOOL com Londres instalado: os dois entram na lista de especiais do jogo e a escola começa em vez de travar.",
+ "CUSTOM events in several sessions: the results add up across them, by each driver's best start or average. Set it up on the website.": "Eventos CUSTOM em várias sessões: os resultados somam entre elas, pela melhor largada ou a média de cada piloto. Configure no site.",
+ "CUSTOM events can send their results to the maker's own website, as rallies and championships do.": "Os eventos CUSTOM podem enviar os resultados para o site do criador, como fazem os ralis e os campeonatos."
 };

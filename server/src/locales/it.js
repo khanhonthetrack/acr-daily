@@ -4192,5 +4192,12 @@ export default {
  "each session after the first starts after it": "ogni sessione dopo la prima inizia dopo di essa",
  "{0} sessions at most": "al massimo {0} sessioni",
  "each session starts once the one before is over ({0} min)": "ogni sessione inizia quando la precedente è finita ({0} min)",
- "every session starts within {0} days": "ogni sessione inizia entro {0} giorni"
+ "every session starts within {0} days": "ogni sessione inizia entro {0} giorni",
+ "Service parks that repair, CUSTOM events in sessions": "Parchi assistenza che riparano, eventi CUSTOM in sessioni",
+ "World Rally Series: your car reaches the service parks before SS4 and SS6 with its damage, and their time goes on repairs.": "World Rally Series: la tua auto arriva ai parchi assistenza prima della SS4 e della SS6 con i suoi danni, e il loro tempo va in riparazioni.",
+ "RANKED: at a change of country the break says what to do: back to the main menu, then CONTINUE on RANKED.": "RANKING: a un cambio di paese la pausa dice cosa fare: torna al menu principale, poi CONTINUA in RANKING.",
+ "The break's countdown no longer jumps straight to your turn when your PC's clock is corrected.": "Il conto alla rovescia della pausa non salta più direttamente al tuo turno quando l'orologio del PC viene corretto.",
+ "SAPPORO TEINE RALLY SCHOOL with London installed: both go in the game's stage list, and the school starts instead of crashing.": "SAPPORO TEINE RALLY SCHOOL con Londra installata: entrambe vanno nella lista delle prove del gioco e la scuola parte invece di bloccarsi.",
+ "CUSTOM events in several sessions: the results add up across them, by each driver's best start or average. Set it up on the website.": "Eventi CUSTOM in più sessioni: i risultati si sommano, per la migliore partenza o la media di ogni pilota. Si imposta sul sito.",
+ "CUSTOM events can send their results to the maker's own website, as rallies and championships do.": "Gli eventi CUSTOM possono inviare i loro risultati al sito di chi li ha creati, come fanno rally e campionati."
 };

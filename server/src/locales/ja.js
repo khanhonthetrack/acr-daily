@@ -4156,5 +4156,12 @@ export default {
  "each session after the first starts after it": "2つ目以降のセッションは最初のセッションより後に始まります",
  "{0} sessions at most": "セッションは最大 {0} 個",
  "each session starts once the one before is over ({0} min)": "各セッションは前のセッションが終わってから始まります（{0} 分）",
- "every session starts within {0} days": "各セッションは {0} 日以内に始まります"
+ "every session starts within {0} days": "各セッションは {0} 日以内に始まります",
+ "Service parks that repair, CUSTOM events in sessions": "修理できるサービスパーク、セッション制の CUSTOM イベント",
+ "World Rally Series: your car reaches the service parks before SS4 and SS6 with its damage, and their time goes on repairs.": "World Rally Series: SS4 と SS6 の前のサービスパークに、車はダメージを受けたまま到着し、その時間で修理できます。",
+ "RANKED: at a change of country the break says what to do: back to the main menu, then CONTINUE on RANKED.": "ランク戦: 国が変わるときの休憩で、やることが表示されます: メインメニューに戻り、「ランク戦」の「続ける」を押します。",
+ "The break's countdown no longer jumps straight to your turn when your PC's clock is corrected.": "PC の時計が修正されたときに、休憩のカウントダウンがいきなり自分の番に飛ばなくなりました。",
+ "SAPPORO TEINE RALLY SCHOOL with London installed: both go in the game's stage list, and the school starts instead of crashing.": "ロンドンと一緒に SAPPORO TEINE RALLY SCHOOL を入れても、両方がゲームのステージ一覧に入り、スクールはクラッシュせずに始まります。",
+ "CUSTOM events in several sessions: the results add up across them, by each driver's best start or average. Set it up on the website.": "複数セッションの CUSTOM イベント: 各ドライバーのベスト出走または平均で、セッションをまたいで結果を合算します。設定はウェブサイトで。",
+ "CUSTOM events can send their results to the maker's own website, as rallies and championships do.": "CUSTOM イベントの結果を作成者のウェブサイトに送れるようになりました。ラリーや選手権と同じです。"
 };

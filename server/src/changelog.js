@@ -75,6 +75,17 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.2.21', date: '2026-12-18', title: N_("Service parks that repair, CUSTOM events in sessions"), photo: 'greece',
+    changes: [
+      FIX(N_("World Rally Series: your car reaches the service parks before SS4 and SS6 with its damage, and their time goes on repairs.")),
+      BETTER(N_("RANKED: at a change of country the break says what to do: back to the main menu, then CONTINUE on RANKED.")),
+      FIX(N_("The break's countdown no longer jumps straight to your turn when your PC's clock is corrected.")),
+      FIX(N_("SAPPORO TEINE RALLY SCHOOL with London installed: both go in the game's stage list, and the school starts instead of crashing.")),
+      NEW(N_("CUSTOM events in several sessions: the results add up across them, by each driver's best start or average. Set it up on the website.")),
+      NEW(N_("CUSTOM events can send their results to the maker's own website, as rallies and championships do.")),
+    ],
+  },
+  {
     version: '0.2.20', date: '2026-12-18', title: N_("A rally school, PARTY mode and a new HOME"), photo: 'school-uzu',
     changes: [
       NEW(N_("PRACTICE: SAPPORO TEINE RALLY SCHOOL by Uzu Rally Lab. Install it in DOWNLOADS, then take its lessons or drive freely with everyone online.")),

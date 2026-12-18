@@ -4156,5 +4156,12 @@ export default {
  "each session after the first starts after it": "第一场之后的每一场都要在它之后开始",
  "{0} sessions at most": "最多 {0} 场",
  "each session starts once the one before is over ({0} min)": "每一场要在上一场结束后才开始（{0} 分钟）",
- "every session starts within {0} days": "每一场都在 {0} 天内开始"
+ "every session starts within {0} days": "每一场都在 {0} 天内开始",
+ "Service parks that repair, CUSTOM events in sessions": "能维修的维修区，分场次的 CUSTOM 赛事",
+ "World Rally Series: your car reaches the service parks before SS4 and SS6 with its damage, and their time goes on repairs.": "World Rally Series：你的车带着损伤到达 SS4 和 SS6 之前的维修区，那里的时间用于维修。",
+ "RANKED: at a change of country the break says what to do: back to the main menu, then CONTINUE on RANKED.": "排位赛：更换国家时，休息会告诉你该做什么：回到主菜单，然后在“排位赛”点“继续”。",
+ "The break's countdown no longer jumps straight to your turn when your PC's clock is corrected.": "电脑时钟被校正时，休息的倒计时不再直接跳到你的出发时间。",
+ "SAPPORO TEINE RALLY SCHOOL with London installed: both go in the game's stage list, and the school starts instead of crashing.": "同时安装伦敦和 SAPPORO TEINE RALLY SCHOOL：两者都进入游戏的赛段列表，学校能正常启动而不再崩溃。",
+ "CUSTOM events in several sessions: the results add up across them, by each driver's best start or average. Set it up on the website.": "分多场进行的 CUSTOM 赛事：各场成绩合并，按每位车手最好的一次出发或平均计算。在网站上设置。",
+ "CUSTOM events can send their results to the maker's own website, as rallies and championships do.": "CUSTOM 赛事可以把成绩发送到创建者自己的网站，与拉力赛和锦标赛相同。"
 };
