@@ -591,17 +591,28 @@ def write_daily(ch):
     return _('Set up: %s · %s · %s') % (ch['stageId'], ch['carId'], ch.get('weatherLabel') or ch['weatherGame'])
 
 
+def _copy_durable(src, dst):
+    """src copied to dst and flushed to the disk (a PC that goes down right after must not find an empty copy)."""
+    shutil.copy2(src, dst)
+    with open(dst, 'r+b') as f:
+        os.fsync(f.fileno())
+
+
 def replace(new):
-    """Write `new` as the game's save, keeping a backup of the old one first."""
+    """Write `new` as the game's save, keeping a backup of the old one first. Both are flushed to the disk before the
+    new save is swapped in: a PC that goes down meanwhile finds the old save or the new one, never an empty one, and
+    the backup whole (#146: a crash that took the PC down right after DRIVE)."""
     os.makedirs(backup_dir(), exist_ok=True)
     stamp = time.strftime('%Y%m%d-%H%M%S')
-    shutil.copy2(SAVE, os.path.join(backup_dir(), 'PlayerDataSaveSlot-%s.sav' % stamp))
+    _copy_durable(SAVE, os.path.join(backup_dir(), 'PlayerDataSaveSlot-%s.sav' % stamp))
     olds = sorted(n for n in os.listdir(backup_dir()) if n.endswith('.sav'))
     for n in olds[:-15]:   # keep the last 15
         os.remove(os.path.join(backup_dir(), n))
     tmp = SAVE + '.acrdaily.tmp'
     with open(tmp, 'wb') as f:
         f.write(new)
+        f.flush()
+        os.fsync(f.fileno())
     os.replace(tmp, SAVE)
 
 
@@ -612,7 +623,7 @@ def restore_latest():
     olds = sorted(n for n in os.listdir(backup_dir()) if n.endswith('.sav')) if os.path.isdir(backup_dir()) else []
     if not olds:
         raise SaveError(_('No backup yet.'))
-    shutil.copy2(os.path.join(backup_dir(), olds[-1]), SAVE)
+    _copy_durable(os.path.join(backup_dir(), olds[-1]), SAVE)
     return _('Restored the save from %s') % olds[-1][len('PlayerDataSaveSlot-'):-4]
 
 
