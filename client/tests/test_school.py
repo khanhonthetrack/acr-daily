@@ -676,6 +676,55 @@ class BesideTheOthers(unittest.TestCase):
         self.assertTrue(set(ours) <= set(os.listdir(mods)), 'London hidden, the school stays')
         self.assertEqual({stageswitch._group_of(n) for n in ours}, {'uzuschool'})
 
+    def _beside_london(self):
+        g = tempfile.mkdtemp()
+        mods = os.path.join(g, 'acr', 'Content', 'Paks', '~mods')
+        os.makedirs(mods)
+        for n in ('zz_acrxs_registry_P', 'zz_acrxs_s_acrxslondon_P'):
+            for x in school.EXTS:
+                open(os.path.join(mods, '%s.%s' % (n, x)), 'wb').close()
+        return g
+
+    def test_the_tools_for_one_list_are_fetched_before_it_goes_in_beside_london(self):
+        """Uzu Rally Lab, 18 Dec 2026: a clean game with London, no Sando's tools on the PC: no list for both, the two
+        stage lists side by side, the school's rows lost, the game crashed on its way to the school."""
+        from acr_daily import community
+        g = self._beside_london()
+        self.assertEqual(school.others_on(g), ['acrdaily'])
+        with mock.patch.object(stagelist, 'tools', return_value=None), \
+                mock.patch.object(stagelist, 'supported', return_value=True), \
+                mock.patch.object(community, 'registry_tools') as got:
+            self.assertTrue(school.list_tools(g, 'https://x/tools.zip'))
+            got.assert_called_once()
+            self.assertEqual(got.call_args.args[1], {'tools': 'https://x/tools.zip'})
+            got.side_effect = community.CommunityError('tools', '404')
+            self.assertFalse(school.list_tools(g, 'https://x/tools.zip'), 'not got: the app shows the school alone')
+            self.assertFalse(school.list_tools(g, None))
+        with mock.patch.object(stagelist, 'tools', return_value={'retoc': 'r'}), \
+                mock.patch.object(community, 'registry_tools') as got:
+            self.assertTrue(school.list_tools(g, 'https://x/tools.zip'))
+            got.assert_not_called()
+
+    def test_installed_it_is_shown_with_the_others_or_alone(self):
+        shown, lists = mock.Mock(), mock.Mock()
+        app = NS(s={}, root=None, _show_installed=shown, _lists_update=lists, _tools_url=lambda: 'https://x/t.zip')
+        sc = school.School(app)
+        seen = {}
+
+        def fake(game, tell, stop, tools_url=None):
+            seen['url'] = tools_url
+        with mock.patch.object(school, 'install', side_effect=fake), \
+                mock.patch.object(school, 'state', return_value='ready'), \
+                mock.patch.object(school.threading, 'Thread', side_effect=lambda target, **k: NS(start=target)), \
+                mock.patch('acr_daily.app.ui', side_effect=lambda _root, fn: fn()):
+            sc.install()
+            self.assertEqual(seen['url'], 'https://x/t.zip')
+            shown.assert_called_once_with('uzuschool')
+            lists.assert_not_called()
+            with mock.patch.object(school, 'uninstall'):
+                sc.uninstall()
+            lists.assert_called_once_with(force=True)
+
     def test_a_watcher_sends_no_car(self):
         import queue
         from types import SimpleNamespace as NS

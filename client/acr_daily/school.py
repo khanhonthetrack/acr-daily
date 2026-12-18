@@ -58,6 +58,7 @@ SCRIPT = 'school-install.ps1'
 RECORD = 'SapporoTeineRallySchool.install.json'      # (in ~mods: what the script put in, with each file's SHA-256)
 PLAIN = 'zz_acrxs_registry_P'                        # (the kit's name for a stage list: London's too)
 REGISTRY = 'zz_acrxs_uzuschool_registry_P'
+GROUP = 'uzuschool'                                  # (its set in stageswitch.GROUPS)
 ASIDE = '.acrdaily-aside'
 EXTS = ('pak', 'ucas', 'utoc')
 FREE_GB = 6                                          # (the script's own 5 GB, and the package unpacked)
@@ -445,9 +446,34 @@ def _keep_log(work):
         pass
 
 
-def install(game, tell=None, stop=None, popen=subprocess.Popen, run=None):
+def others_on(game):
+    """The other stage sets in the game now (not parked): [group]."""
+    from . import stageswitch
+    return [g for g, s in stageswitch.state(game).items() if s == 'on' and g != GROUP]
+
+
+def list_tools(game, tools_url, tell=None):
+    """Sando's tools, which make ACR DAILY's one list for all the sets (stagelist.py), on this PC before the school goes
+    in beside another set: fetched if they aren't. Without them there is no such list, the school's table and the other
+    set's (London's zz_acrxs_registry_P) are both in ~mods, a whole table comes from one container, and the school's rows
+    were gone: travel to it crashed the game ("no row AcrXsUzuSchoolFullForward", Uzu Rally Lab, 18 Dec 2026, a clean
+    game with London). -> whether they are here."""
+    from . import community, stagelist
+    if stagelist.tools(None, game):
+        return True
+    if not tools_url or not stagelist.supported(game):
+        return False
+    try:
+        community.registry_tools(game, {'tools': tools_url}, (lambda w: tell(w, 0.08)) if tell else None)
+        return True
+    except Exception:                                    # (no internet, a 404: the app then shows the school alone)
+        return False
+
+
+def install(game, tell=None, stop=None, popen=subprocess.Popen, run=None, tools_url=None):
     """The school put in the game: the package found (or had), checked, unpacked on the game's drive, its script run with
-    the other sets' tables aside, its stage list given its own name. tell(words, fraction)."""
+    the other sets' tables aside, its stage list given its own name. tell(words, fraction). tools_url: where Sando's
+    tools come from (list_tools), when another set is in the game."""
     tell = tell or (lambda _w, _f: None)
     stop = stop or threading.Event()
     if not game:
@@ -488,6 +514,8 @@ def install(game, tell=None, stop=None, popen=subprocess.Popen, run=None):
             if ev.get('event') == 'step':
                 tell(_('Making the stage on your PC…') if ev.get('id') != 'copy' else _('Installing…'),
                      STEPS.get(ev.get('id'), 0.12))
+        if others_on(game):
+            list_tools(game, tools_url, tell)
         if _running():
             raise SchoolError('running')
         # (from here on the game's folder changes: no stopping half way, under a minute)
@@ -702,7 +730,7 @@ class School:
             self._have = (bool(available() or near_miss()), now)
         return self._have[0]
 
-    def _do(self, words, fn):
+    def _do(self, words, fn, show=False):
         if self.busy:
             return
         self.busy, self.frac, self.error = words, None, None
@@ -717,16 +745,29 @@ class School:
                 self.error = why(SchoolError('error', str(e)))
             finally:
                 self.busy, self.frac, self._st = None, None, (None, -1e9)
+                from .app import ui
+                shown = getattr(self.app, '_show_installed', None)
                 lists = getattr(self.app, '_lists_update', None)
-                if lists is not None:                         # (one list for all the sets, with or without the school)
-                    from .app import ui
+                if show and shown is not None and self.state() != 'none':
+                    # (in the game with the others, one list for all, or, with no way to make that list here, alone:
+                    # two stage lists side by side, the school's rows were lost, Uzu Rally Lab, 18 Dec 2026)
+                    ui(self.app.root, lambda: shown(GROUP))
+                elif lists is not None:                       # (one list for all the sets, with or without the school)
                     ui(self.app.root, lambda: lists(force=True))
         threading.Thread(target=go, daemon=True, name='school').start()
+
+    def _tools_url(self):
+        f = getattr(self.app, '_tools_url', None)
+        try:
+            return f() if f is not None else None
+        except Exception:
+            return None
 
     def install(self):
         def tell(words, frac):
             self.busy, self.frac = words, frac
-        self._do(_('Checking the package…'), lambda: install(self.game(), tell, self._stop))
+        self._do(_('Checking the package…'),
+                 lambda: install(self.game(), tell, self._stop, tools_url=self._tools_url()), show=True)
 
     def uninstall(self):
         self._do(_('Uninstalling…'), lambda: uninstall(self.game()))

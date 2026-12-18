@@ -106,6 +106,20 @@ class Heal(unittest.TestCase):
             self.assertFalse(p._lists_fetch_tools('/games/ACR'))
             got.assert_not_called()
 
+    def test_two_sets_with_no_open_one_need_it_too(self):
+        """London and SAPPORO TEINE RALLY SCHOOL alone (Uzu Rally Lab, 18 Dec 2026): no tools were fetched, no list was
+        made, the two stage lists sat side by side and the school's rows were lost."""
+        p = self.p
+        with mock.patch.object(communityui.stagelist, 'open_present', return_value=False), \
+                mock.patch.object(communityui.community, 'registry_tools') as got:
+            with mock.patch.object(communityui.stageswitch, 'state', return_value={'acrdaily': 'on'}):
+                self.assertFalse(p._lists_fetch_tools('/games/ACR'))
+            got.assert_not_called()
+            with mock.patch.object(communityui.stageswitch, 'state',
+                                   return_value={'acrdaily': 'off', 'uzuschool': 'on'}):
+                self.assertTrue(p._lists_fetch_tools('/games/ACR'))
+            got.assert_called_once_with('/games/ACR', {'tools': TOOLS_URL})
+
     def test_a_build_the_list_cant_be_made_for_is_said_once(self):
         p = self.p
         with mock.patch.object(communityui.stagelist, 'supported', return_value=False), \
