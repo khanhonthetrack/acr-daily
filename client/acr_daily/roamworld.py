@@ -139,6 +139,15 @@ def probe(roam, ahead=22.0, gap=5.0):
     return out
 
 
+def in_lesson(app):
+    """A lesson (or a time attack) running in the school now, as its log says (school.Lessons)."""
+    from . import school
+    try:
+        return bool(school._lesson(app))
+    except Exception:
+        return False
+
+
 def world(ig):
     """The mod's data.world while driving freely in the school (world.lua), or None (all taken away)."""
     a = ig.app
@@ -146,6 +155,10 @@ def world(ig):
     from . import school
     # (in the school, driving freely or in a lesson or WATCHing it with FREE CAM: its activities are there to see)
     if roam is None or not roam.roads or not school.on_stage(a):
+        return None
+    # (a lesson on, from its "SCHOOL <id> count (<n> cones laid)" to its "ended": the plazas and roads are the lesson's,
+    # nothing of ours on them, the cat and mouse ring's cones neither: uzu, 18 Dec 2026; all back once it ends)
+    if in_lesson(a):
         return None
     key = 'school-%d-%d' % (VERSION, len(roam.roads))
     cache = roam.__dict__.setdefault('_world_objs', {})

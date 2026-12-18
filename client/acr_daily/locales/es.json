@@ -3585,5 +3585,6 @@
  "Couldn't make the stage. It needs the internet once, for its tools.": "No se pudo crear el tramo. Necesita internet una vez, para sus herramientas.",
  "%d GB free needed on the game's drive.": "Hacen falta %d GB libres en el disco del juego.",
  "Downloading…": "Descargando…",
- "Making the stage on your PC…": "Creando el tramo en tu PC…"
+ "Making the stage on your PC…": "Creando el tramo en tu PC…",
+ "School %s is out: download %s from the link you were given into your Downloads folder, then UPDATE shows here.": "Ya está la escuela %s: descarga %s desde el enlace que te dieron en tu carpeta Descargas y aquí aparecerá ACTUALIZAR."
 }

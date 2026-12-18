@@ -3585,5 +3585,6 @@
  "Couldn't make the stage. It needs the internet once, for its tools.": "Não foi possível montar a especial. Ela precisa de internet uma vez, para as ferramentas dela.",
  "%d GB free needed on the game's drive.": "Precisa de %d GB livres no disco do jogo.",
  "Downloading…": "Baixando…",
- "Making the stage on your PC…": "Montando a especial no seu PC…"
+ "Making the stage on your PC…": "Montando a especial no seu PC…",
+ "School %s is out: download %s from the link you were given into your Downloads folder, then UPDATE shows here.": "A escola %s saiu: baixe %s pelo link que você recebeu na sua pasta Downloads e então ATUALIZAR aparece aqui."
 }

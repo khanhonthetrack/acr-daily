@@ -194,16 +194,23 @@ class Downloads:
         if st == 'ready':
             return {'state': 'ready', 'words': _('Installed') + '  ·  ' + _('in the game: PRACTICE > SCHOOL'), 'remove': True}
         if st == 'update':
+            if not school.available():
+                # (its new zip not here yet: say which, not an UPDATE that then can't find it; uzu, 18 Dec 2026)
+                return {'state': 'update', 'remove': True,
+                        'words': _('School %s is out: download %s from the link you were given into your Downloads '
+                                   'folder, then UPDATE shows here.') % (school.PACKAGE['version'], school.PACKAGE['file'])}
             return {'state': 'update', 'words': _('An update is ready.'), 'button': _('UPDATE'), 'remove': True}
         if st == 'broken':
             return {'words': _('The game was updated, or files of it are gone: install it again.'), 'button': _('INSTALL'),
                     'remove': True}
         miss = school.near_miss() if not school.available() else None
         if miss:
-            # (named like it, but not it: cut short, or another version: the user's friend, 17 Dec 2026)
+            # (named like it, but not it: this version cut short, or another version's zip, e.g. 0.9.1's still in
+            # Downloads after 0.9.3: the user's friend, 17 Dec 2026; 18 Dec 2026)
             mb, want = miss[1] / 1e6, school.PACKAGE['size'] / 1e6
             why = (_('%s is only %d MB of %d MB: its download did not finish. Download it again.') % (
-                os.path.basename(miss[0]), mb, want)) if miss[1] < school.PACKAGE['size'] else \
+                os.path.basename(miss[0]), mb, want)) if miss[1] < school.PACKAGE['size'] and \
+                school.PACKAGE['version'] in os.path.basename(miss[0]) else \
                 (_('%s is not the school version %s this app needs (%s).') % (
                     os.path.basename(miss[0]), school.PACKAGE['version'], school.PACKAGE['file']))
             return {'state': 'no', 'words': why}

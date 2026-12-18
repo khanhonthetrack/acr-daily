@@ -3635,5 +3635,6 @@
  "Couldn't make the stage. It needs the internet once, for its tools.": "Nie udało się zbudować odcinka. Raz potrzebuje internetu, dla swoich narzędzi.",
  "%d GB free needed on the game's drive.": "Na dysku gry potrzeba %d GB wolnego miejsca.",
  "Downloading…": "Pobieranie…",
- "Making the stage on your PC…": "Buduję odcinek na twoim PC…"
+ "Making the stage on your PC…": "Buduję odcinek na twoim PC…",
+ "School %s is out: download %s from the link you were given into your Downloads folder, then UPDATE shows here.": "Szkoła %s jest już dostępna: pobierz %s z linku, który dostałeś, do folderu Pobrane, a tutaj pojawi się AKTUALIZUJ."
 }

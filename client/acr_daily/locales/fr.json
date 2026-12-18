@@ -3585,5 +3585,6 @@
  "Couldn't make the stage. It needs the internet once, for its tools.": "Impossible de fabriquer la spéciale. Elle a besoin d'internet une fois, pour ses outils.",
  "%d GB free needed on the game's drive.": "%d Go libres nécessaires sur le disque du jeu.",
  "Downloading…": "Téléchargement…",
- "Making the stage on your PC…": "Fabrication de la spéciale sur ton PC…"
+ "Making the stage on your PC…": "Fabrication de la spéciale sur ton PC…",
+ "School %s is out: download %s from the link you were given into your Downloads folder, then UPDATE shows here.": "L'école %s est sortie : télécharge %s depuis le lien que tu as reçu dans ton dossier Téléchargements, puis METTRE À JOUR apparaît ici."
 }

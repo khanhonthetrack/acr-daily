@@ -3529,5 +3529,6 @@
  "Couldn't make the stage. It needs the internet once, for its tools.": "无法制作赛段。它需要联网一次，用于获取工具。",
  "%d GB free needed on the game's drive.": "游戏所在磁盘需要 %d GB 可用空间。",
  "Downloading…": "正在下载…",
- "Making the stage on your PC…": "正在你的电脑上制作赛段…"
+ "Making the stage on your PC…": "正在你的电脑上制作赛段…",
+ "School %s is out: download %s from the link you were given into your Downloads folder, then UPDATE shows here.": "学校 %s 已发布：请通过你收到的链接把 %s 下载到你的“下载”文件夹，然后这里会出现更新。"
 }

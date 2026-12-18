@@ -3529,5 +3529,6 @@
  "Couldn't make the stage. It needs the internet once, for its tools.": "ステージを作成できませんでした。ツールのために一度だけインターネットが必要です。",
  "%d GB free needed on the game's drive.": "ゲームのドライブに%d GBの空きが必要です。",
  "Downloading…": "ダウンロード中…",
- "Making the stage on your PC…": "PC上でステージを作成しています…"
+ "Making the stage on your PC…": "PC上でステージを作成しています…",
+ "School %s is out: download %s from the link you were given into your Downloads folder, then UPDATE shows here.": "スクール%sが出ました：受け取ったリンクから%sをダウンロードフォルダーにダウンロードすると、ここにアップデートが表示されます。"
 }
