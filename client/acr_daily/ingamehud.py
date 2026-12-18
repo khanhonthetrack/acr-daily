@@ -13,7 +13,8 @@ stand down and the game draws these instead:
   - under it, a note (what must be done now: save your time, this run won't count) and the split's standings: short
     cards that come and go.
   - RANKED's start board (rankedgate.py), top middle under the game's km bar: the series' logo, one word, one
-    countdown, whose turn, at most three of the queue.
+    countdown, whose turn, at most three of the queue. Where it isn't (the Service Park, the results screen, a stage
+    loading, the game paused), a small one in the top right corner: the stage, one word, the countdown, one line.
   - the other drivers on the stage and the ghosts as ticks under the game's km bar (the stage strip, widgets.py).
 
 The app says WHAT is shown (its words, in the app's language, and its colours); the mod decides how it looks. Its
@@ -163,6 +164,8 @@ def gate(g, logo=None):
         out['drive'] = _t(g.get('drive_words'))
     if g.get('side'):            # (WATCH on: smaller, at the right edge, off the broadcast; the user, 28 Nov 2026)
         out['side'] = '1'
+    if g.get('mini'):            # (off the stage: the small board in the top right corner, hud.lua put_mini; the mod
+        out['mini'] = '1'        # shows it too while the game is paused on the stage)
     return out
 
 

@@ -396,8 +396,10 @@ class GameMode(unittest.TestCase):
                 text = f.read().splitlines()
             self.assertEqual({ln.split()[1] for ln in text if ln.startswith('3 ')}, {'hud', 'acr', 'board'})
 
-    def test_rankeds_start_board_only_on_the_stage(self):
-        """19 Nov 2026, the user: the WAIT / GO board appeared as soon as the game opened; only on the stage."""
+    def test_rankeds_start_board_big_on_the_stage_small_off_it_none_in_the_main_menu(self):
+        """19 Nov 2026, the user: the WAIT / GO board appeared as soon as the game opened (the main menu: none there,
+        its RANKED page says it). 18 Dec 2026: off the stage (the Service Park, the results screen, a stage loading)
+        a small one in the top right corner (gate mini 1), so the time to your turn is always in sight."""
         from acr_daily import settings
         with tempfile.TemporaryDirectory() as d, mock.patch.object(settings, 'DIR', d), \
                 mock.patch.object(app_mod.ghostui, 'open_kept', lambda p, write=False, binary=False: open(p, 'w+b')):
@@ -408,14 +410,26 @@ class GameMode(unittest.TestCase):
             a._overlays_allowed = lambda f: True
             a._widget_on = lambda k: True
             a._mod_pulse = mock.Mock(alive=mock.Mock(return_value=True), in_menus=mock.Mock(return_value=False))
-            for now, frame, want in ((1.0, None, False), (2.0, mock.Mock(track='Wales Afon Bidno'), True)):
+            stage = mock.Mock(track='Wales Afon Bidno')
+            for now, menus, frame, want in ((1.0, True, None, None),            # the main menu: none
+                                            (2.0, False, None, 'mini'),         # Service Park / results: small
+                                            (3.0, False, stage, 'big')):        # on the stage: big
+                a._mod_pulse.in_menus.return_value = menus
                 a.last_frame = frame
                 a._ingame_feed(now=now)
                 a._hud_feed.close()
                 a._hud_actions.close()
                 with open(os.path.join(d, hud.FILE), encoding='utf-8') as f:
-                    text = f.read().splitlines()
-                self.assertEqual('gate' in {ln.split()[1] for ln in text if ln.startswith('%d ' % now)}, want, now)
+                    text = [ln for ln in f.read().splitlines() if ln.startswith('%d ' % now)]
+                has = 'gate' in {ln.split()[1] for ln in text}
+                self.assertEqual(has, want is not None, now)
+                if has:
+                    self.assertEqual('%d gate mini 1' % now in text, want == 'mini', now)
+
+    def test_the_small_board_said_to_the_mod(self):
+        g = hud.gate(dict(GATE, mini=True))
+        self.assertEqual(g['mini'], '1')
+        self.assertNotIn('mini', hud.gate(dict(GATE)))
 
 
 class StripRows(unittest.TestCase):
