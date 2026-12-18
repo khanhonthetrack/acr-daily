@@ -3589,5 +3589,8 @@
  "Open in the game now: switch to the game's window.": "Abierto en el juego: cambia a la ventana del juego.",
  "Start the game first, then press OPEN IN THE GAME again.": "Abre primero el juego y vuelve a pulsar ABRIR EN EL JUEGO.",
  "OPEN IN THE GAME": "ABRIR EN EL JUEGO",
- "It's in the game's ACR DAILY menu.": "Está en el menú ACR DAILY del juego."
+ "It's in the game's ACR DAILY menu.": "Está en el menú ACR DAILY del juego.",
+ "A time on the SCHOOL DAILY leaderboard: +%(daily)d credits. Each daily task: +%(task)d. Up to +%(all)d a day.": "Un tiempo en la clasificación SCHOOL DAILY: +%(daily)d créditos. Cada tarea diaria: +%(task)d. Hasta +%(all)d al día.",
+ "+%d": "+%d",
+ "+%d CREDITS": "+%d CRÉDITOS"
 }

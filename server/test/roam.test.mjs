@@ -3,7 +3,7 @@
 // node --test test/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { BOARDS, dailyIds, roamApi } from '../src/roam.js';
+import { BOARDS, ROAM_CREDITS, dailyIds, dailyTasks, roamApi } from '../src/roam.js';
 import { fakeD1 } from './faked1.mjs';
 
 const json = (data, status = 200) => new Response(JSON.stringify(data), { status, headers: { 'content-type': 'application/json' } });
@@ -27,11 +27,11 @@ const call = async (env, req, me, same = true) => {
 test('bests kept the right way round, refused out of range, the boards with names and mine', async () => {
   const env = await setup();
   const ann = { steam_id: '1' }, ben = { steam_id: '2' };
-  assert.deepEqual(await call(env, post({ board: 'trap-tarmac', value: 150, car: 'Polo' }), ann), [200, { ok: true, best: true, rank: 1, of: 1, mine: 150 }]);
-  assert.deepEqual(await call(env, post({ board: 'trap-tarmac', value: 140 }), ann), [200, { ok: true, best: false, rank: 1, of: 1, mine: 150 }], 'slower: not kept');
+  assert.deepEqual(await call(env, post({ board: 'trap-tarmac', value: 150, car: 'Polo' }), ann), [200, { ok: true, best: true, rank: 1, of: 1, mine: 150, paid: 0 }]);
+  assert.deepEqual(await call(env, post({ board: 'trap-tarmac', value: 140 }), ann), [200, { ok: true, best: false, rank: 1, of: 1, mine: 150, paid: 0 }], 'slower: not kept');
   await call(env, post({ board: 'trap-tarmac', value: 162 }), ben);
   await call(env, post({ board: 'climb', value: 190000 }), ann);
-  assert.deepEqual(await call(env, post({ board: 'climb', value: 180000 }), ann), [200, { ok: true, best: true, rank: 1, of: 1, mine: 180000 }], 'faster: kept');
+  assert.deepEqual(await call(env, post({ board: 'climb', value: 180000 }), ann), [200, { ok: true, best: true, rank: 1, of: 1, mine: 180000, paid: 0 }], 'faster: kept');
   await call(env, post({ board: 'climb', value: 185000 }), ben);
   assert.equal((await call(env, post({ board: 'climb', value: 20000 }), ben))[0], 400, 'faster than the road allows');
   assert.equal((await call(env, post({ board: 'nope', value: 1 }), ben))[0], 404);
@@ -63,10 +63,10 @@ test('SCHOOL DAILY: today\'s and yesterday\'s boards taken and shown, the lower 
     return [r.status, await r.json()];
   };
   const ann = { steam_id: '1' }, ben = { steam_id: '2' };
-  assert.deepEqual(await at(post({ board: 'daily-20261217', value: 120000, car: 'Alpine A110 1.8' }), ann), [200, { ok: true, best: true, rank: 1, of: 1, mine: 120000 }]);
-  assert.deepEqual(await at(post({ board: 'daily-20261217', value: 125000 }), ann), [200, { ok: true, best: false, rank: 1, of: 1, mine: 120000 }], 'slower');
-  assert.deepEqual(await at(post({ board: 'daily-20261217', value: 110000 }), ben), [200, { ok: true, best: true, rank: 1, of: 2, mine: 110000 }]);
-  assert.deepEqual((await at(post({ board: 'daily-20261217', value: 121000 }), ann))[1], { ok: true, best: false, rank: 2, of: 2, mine: 120000 }, 'my place: second');
+  assert.deepEqual(await at(post({ board: 'daily-20261217', value: 120000, car: 'Alpine A110 1.8' }), ann), [200, { ok: true, best: true, rank: 1, of: 1, mine: 120000, paid: 0 }]);
+  assert.deepEqual(await at(post({ board: 'daily-20261217', value: 125000 }), ann), [200, { ok: true, best: false, rank: 1, of: 1, mine: 120000, paid: 0 }], 'slower');
+  assert.deepEqual(await at(post({ board: 'daily-20261217', value: 110000 }), ben), [200, { ok: true, best: true, rank: 1, of: 2, mine: 110000, paid: 0 }]);
+  assert.deepEqual((await at(post({ board: 'daily-20261217', value: 121000 }), ann))[1], { ok: true, best: false, rank: 2, of: 2, mine: 120000, paid: 0 }, 'my place: second');
   assert.equal((await at(post({ board: 'daily-20261216', value: 110000 }), ben))[0], 200, 'yesterday: a lap past midnight');
   assert.equal((await at(post({ board: 'daily-20261215', value: 110000 }), ben))[0], 404, 'older: no');
   assert.equal((await at(post({ board: 'daily-20261217', value: 9000 }), ben))[0], 400, 'too fast');
@@ -74,4 +74,29 @@ test('SCHOOL DAILY: today\'s and yesterday\'s boards taken and shown, the lower 
   assert.deepEqual(d.boards['daily-20261217'].map((r) => [r.rank, r.name, r.value]), [[1, 'Ben', 110000], [2, 'Ann', 120000]]);
   assert.equal(d.mine['daily-20261217'], 120000);
   assert.ok('daily-20261216' in d.boards);
+});
+
+test('credits: SCHOOL DAILY +40 the first time on the day\'s board, each daily task +20 once; credits off: none', async () => {
+  const { env, db } = fakeD1();
+  db.prepare('INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)').run('1', 'Ann');
+  env.CREDITS_FROM = '2026-01-01';
+  const now = Date.UTC(2026, 11, 18, 12, 0, 0);
+  const at = async (req, me = { steam_id: '1' }) => {
+    const r = await roamApi(req, env, new URL(req.url).pathname, me, true, now, { json, err });
+    return [r.status, await r.json()];
+  };
+  const task = (body) => new Request('https://x/api/roam/task', { method: 'POST', body: JSON.stringify(body) });
+  assert.equal((await at(post({ board: 'daily-20261218', value: 130000 })))[1].paid, ROAM_CREDITS.daily);
+  assert.equal((await at(post({ board: 'daily-20261218', value: 120000 })))[1].paid, 0, 'once a day');
+  assert.equal((await at(post({ board: 'trap-tarmac', value: 150 })))[1].paid, 0, 'the other boards: nothing');
+  const ids = (await dailyTasks('2026-12-18')).map((t) => t.id);
+  assert.deepEqual(ids, ['lap-1', 'air-1', 'catmouse-1'], "the app's own pick (roam.py daily_tasks)");
+  for (const id of ids) assert.deepEqual(await at(task({ day: '2026-12-18', task: id })), [200, { ok: true, paid: ROAM_CREDITS.task }]);
+  assert.equal((await at(task({ day: '2026-12-18', task: 'lap-1' })))[1].paid, 0, 'each once');
+  assert.equal((await at(task({ day: '2026-12-18', task: 'speed-165' })))[0], 400, "not one of the day's");
+  assert.equal((await at(task({ day: '2026-12-10', task: 'lap-1' })))[0], 400, 'an old day');
+  const total = db.prepare("SELECT SUM(delta) AS n FROM credit_ledger WHERE steam_id = '1'").get().n;
+  assert.equal(total, ROAM_CREDITS.daily + 3 * ROAM_CREDITS.task, '+100 in all');
+  delete env.CREDITS_FROM;
+  assert.equal((await at(post({ board: 'daily-20261217', value: 130000 })))[1].paid, 0, 'credits off');
 });

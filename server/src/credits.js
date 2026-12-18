@@ -176,7 +176,7 @@ export const LABELS = { welcome: N_('Welcome bonus'), daily: N_('Daily bonus'), 
   'cup-fee': N_('Cup entry'), 'cup-refund': N_('Cup entry back'), 'cup-prize': N_('Cup prize'), 'daily-set': N_('A daily of your own'),
   'tt-fee': N_('Time trial entry'), 'tt-prize': N_('Time trial prize'), 'tt-refund': N_('Time trial entry back'),
   'special-prize': N_('Special event finished'), 'tt-finish': N_('Time trial finished'), 'cp-finish': N_('CODRIVER daily finished'),
-  'hc-finish': N_('REMIX finished') };
+  'hc-finish': N_('REMIX finished'), 'school-daily': N_('SCHOOL DAILY time set'), 'school-task': N_('School daily task done') };
 
 /** A participation prize, once per driver and ref (kind 'tt-finish' / 'cp-finish'): `amount` when nothing of that kind
  *  and ref was paid to the driver yet. Credits off: nothing. -> what was paid (0: paid before, or off). */

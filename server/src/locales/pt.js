@@ -4139,5 +4139,9 @@ export default {
  "Bye": "Folga",
  "Keep your downloads on any drive: DOWNLOADS › CHANGE FOLDER. What you have already is moved there.": "Guarde seus downloads em qualquer disco: DOWNLOADS › MUDAR PASTA. O que você já tem é movido para lá.",
  "no such board": "esse placar não existe",
- "not a value this board takes": "um valor que esse placar não aceita"
+ "not a value this board takes": "um valor que esse placar não aceita",
+ "SCHOOL DAILY time set": "Tempo no SCHOOL DAILY",
+ "School daily task done": "Tarefa diária da escola feita",
+ "not a day of these tasks": "não é um dia dessas tarefas",
+ "not one of that day's tasks": "não é uma tarefa desse dia"
 };

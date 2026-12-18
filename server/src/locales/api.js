@@ -507,6 +507,8 @@ export const API_MESSAGES = [
   "no room for files right now: the report is in, without this one",
   "no such board",
   "not a value this board takes",
+  "not a day of these tasks",
+  "not one of that day's tasks",
   "which car?",
   "give it a name",
   "please keep it clean",

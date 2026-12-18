@@ -3533,5 +3533,8 @@
  "Open in the game now: switch to the game's window.": "ゲームで開きました：ゲームのウィンドウに切り替えてください。",
  "Start the game first, then press OPEN IN THE GAME again.": "先にゲームを起動してから、もう一度ゲームで開くを押してください。",
  "OPEN IN THE GAME": "ゲームで開く",
- "It's in the game's ACR DAILY menu.": "ゲームのACR DAILYメニューにあります。"
+ "It's in the game's ACR DAILY menu.": "ゲームのACR DAILYメニューにあります。",
+ "A time on the SCHOOL DAILY leaderboard: +%(daily)d credits. Each daily task: +%(task)d. Up to +%(all)d a day.": "SCHOOL DAILYのランキングにタイム：+%(daily)dクレジット。デイリータスク1つごと：+%(task)d。1日最大+%(all)d。",
+ "+%d": "+%d",
+ "+%d CREDITS": "+%dクレジット"
 }

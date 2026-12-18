@@ -4103,5 +4103,9 @@ export default {
  "Bye": "不戦勝",
  "Keep your downloads on any drive: DOWNLOADS › CHANGE FOLDER. What you have already is moved there.": "ダウンロードはどのドライブにも保存できます：ダウンロード › フォルダーを変更。すでにあるものはそこへ移動されます。",
  "no such board": "そのボードはありません",
- "not a value this board takes": "このボードが受け付けない値です"
+ "not a value this board takes": "このボードが受け付けない値です",
+ "SCHOOL DAILY time set": "SCHOOL DAILYのタイム",
+ "School daily task done": "スクールのデイリータスク達成",
+ "not a day of these tasks": "これらのタスクの日ではありません",
+ "not one of that day's tasks": "その日のタスクではありません"
 };

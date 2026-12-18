@@ -653,6 +653,11 @@ class Api:
         """{'boards': {board id: [{'rank', 'steamId', 'name', 'value', 'car', 'at'}]}, 'mine': {board id: value}}."""
         return self._req('GET', '/api/roam', auth=True, timeout=8)
 
+    def roam_task(self, day, task):
+        """A daily task of the school's free drive done: its credits (+20, once: server src/roam.js)."""
+        return self._req('POST', '/api/roam/task', {'day': day, 'task': task, 'appVersion': __version__}, auth=True,
+                         timeout=10)
+
     def roam_score(self, board, value, car=''):
         return self._req('POST', '/api/roam/score', {'board': board, 'value': int(value), 'car': car or '',
                                                      'appVersion': __version__}, auth=True, timeout=10)

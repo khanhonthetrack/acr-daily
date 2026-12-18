@@ -4139,5 +4139,9 @@ export default {
  "Bye": "Pase directo",
  "Keep your downloads on any drive: DOWNLOADS › CHANGE FOLDER. What you have already is moved there.": "Guarda tus descargas en cualquier disco: DESCARGAS › CAMBIAR CARPETA. Lo que ya tienes se mueve allí.",
  "no such board": "no existe esa tabla",
- "not a value this board takes": "un valor que esta tabla no admite"
+ "not a value this board takes": "un valor que esta tabla no admite",
+ "SCHOOL DAILY time set": "Tiempo en SCHOOL DAILY",
+ "School daily task done": "Tarea diaria de la escuela hecha",
+ "not a day of these tasks": "no es un día de estas tareas",
+ "not one of that day's tasks": "no es una tarea de ese día"
 };

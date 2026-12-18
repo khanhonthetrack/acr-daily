@@ -4139,5 +4139,9 @@ export default {
  "Bye": "Bye",
  "Keep your downloads on any drive: DOWNLOADS › CHANGE FOLDER. What you have already is moved there.": "Tieni i tuoi download su qualsiasi disco: DOWNLOAD › CAMBIA CARTELLA. Quello che hai già viene spostato lì.",
  "no such board": "questa classifica non esiste",
- "not a value this board takes": "un valore che questa classifica non accetta"
+ "not a value this board takes": "un valore che questa classifica non accetta",
+ "SCHOOL DAILY time set": "Tempo SCHOOL DAILY registrato",
+ "School daily task done": "Compito giornaliero della scuola fatto",
+ "not a day of these tasks": "non è un giorno di questi compiti",
+ "not one of that day's tasks": "non è un compito di quel giorno"
 };

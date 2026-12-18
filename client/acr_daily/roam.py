@@ -102,6 +102,7 @@ DAILY_CARS = (                         # (the game's car key, cameras.json; its 
 # its weather and time of day (the user, 18 Dec 2026: "in the school one can pick weather and time. So, a school daily
 # can only count for particular setting"): set on the school's WEATHER & TIME page (its names, as the school shows them;
 # its log's: school.conditions), the time in its 30 min steps
+DAILY_CREDITS, TASK_CREDITS = 40, 20      # (server src/roam.js ROAM_CREDITS: a time on SCHOOL DAILY's board, a task)
 DAILY_WEATHERS = (('clear', 'CLEAR'), ('overcast', 'OVERCAST'), ('drizzle', 'LIGHT RAIN'), ('rain', 'RAIN'), ('fog', 'FOG'))
 DAILY_TIMES = (8 * 60, 10 * 60, 12 * 60, 14 * 60, 16 * 60, 17 * 60 + 30)
 
@@ -655,6 +656,9 @@ class Roam:
                 return
             self._boards_at = -1e9                       # (the page's board asked again: mine on it)
             place = _('P%d OF %d') % (r['rank'], r['of']) if r.get('rank') and r.get('of') else ''
+            if r.get('paid'):
+                place = (place + '  ·  ' if place else '') + _('+%d CREDITS') % r['paid']
+                self._credits_changed()
             if r.get('best'):
                 words = _('SUBMITTED') if first else _('UPDATED')
             else:
@@ -671,8 +675,35 @@ class Roam:
         for t in self.tasks():
             if not t['done'] and t['have'] >= t['need']:
                 p['done'].append(t['id'])
-                self.toasts.append({'words': t['words'], 'at': now})
+                toast = {'words': t['words'], 'at': now}
+                self.toasts.append(toast)
                 self._save()
+                self._send_task(p['date'], t['id'], toast)
+
+    def _send_task(self, day, task, toast):
+        """A task done to the server: its +20 credits (TASK_CREDITS, once); the note at the right says so when paid."""
+        api = getattr(self.app, 'api', None)
+        if api is None or not hasattr(api, 'roam_task') or not self.app.s.get('token'):
+            return
+
+        def go():
+            try:
+                r = api.roam_task(day, task) or {}
+            except Exception:
+                return
+            if r.get('paid'):
+                toast['paid'] = r['paid']
+                self._credits_changed()
+        threading.Thread(target=go, daemon=True, name='roam-task').start()
+
+    def _credits_changed(self):
+        fn = getattr(self.app, 'refresh_credits', None)
+        if fn is not None:
+            try:
+                ui = getattr(self.app, 'root', None)
+                ui.after(0, fn) if ui is not None else fn()
+            except Exception:
+                pass
 
     def toasts_now(self, now=None):
         """The tasks done in the last EVENT_S: [{'words', 'at'}]."""

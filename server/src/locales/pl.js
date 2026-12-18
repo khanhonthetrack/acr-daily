@@ -4175,5 +4175,9 @@ export default {
  "Bye": "Wolny los",
  "Keep your downloads on any drive: DOWNLOADS › CHANGE FOLDER. What you have already is moved there.": "Trzymaj pobrane pliki na dowolnym dysku: POBRANIA › ZMIEŃ FOLDER. To, co już masz, zostanie tam przeniesione.",
  "no such board": "nie ma takiej tablicy",
- "not a value this board takes": "ta tablica nie przyjmuje takiej wartości"
+ "not a value this board takes": "ta tablica nie przyjmuje takiej wartości",
+ "SCHOOL DAILY time set": "Czas w SCHOOL DAILY",
+ "School daily task done": "Zadanie dnia w szkole wykonane",
+ "not a day of these tasks": "to nie dzień tych zadań",
+ "not one of that day's tasks": "to nie jest zadanie tego dnia"
 };

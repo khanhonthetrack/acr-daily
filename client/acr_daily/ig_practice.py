@@ -318,6 +318,7 @@ def _map_signs(ig, roam):
 
 def _how(ig):
     from . import catmouse, roamtalk
+    from .roam import DAILY_CREDITS, TASK_CREDITS
     parts = (
         (_('LESSONS'), _("Short drills with cones and gates. Beat the instructor's time to earn medals. You drive alone.")),
         (_('FREE DRIVE'), _('No clock. Drive anywhere and see everyone else in free drive.')),
@@ -326,6 +327,9 @@ def _how(ig):
                               'through the run\'s START arch (the red stopwatch on the road and the map). On a loop the '
                               'clock stops when you pass the arch again; on the hill climb, at the FINISH arch. Your best '
                               'time of the day goes on the leaderboard.')),
+        (_('CREDITS'), _('A time on the SCHOOL DAILY leaderboard: +%(daily)d credits. Each daily task: +%(task)d. Up to '
+                         '+%(all)d a day.') % {'daily': DAILY_CREDITS, 'task': TASK_CREDITS,
+                                                'all': DAILY_CREDITS + 3 * TASK_CREDITS}),
         (_('WATCH'), _('Watch free drive from any car, or fly around with FREE CAM (mouse and W A S D).')),
         (_('INSTALL'), _('The app builds the stage from your own game files in about two minutes. Nothing from the game is '
                          'downloaded.')),

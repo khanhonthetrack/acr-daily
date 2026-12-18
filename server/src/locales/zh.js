@@ -4103,5 +4103,9 @@ export default {
  "Bye": "轮空",
  "Keep your downloads on any drive: DOWNLOADS › CHANGE FOLDER. What you have already is moved there.": "下载内容可以放在任意磁盘：下载 › 更改文件夹。你已有的内容会移到那里。",
  "no such board": "没有这个排行榜",
- "not a value this board takes": "这个排行榜不接受这个值"
+ "not a value this board takes": "这个排行榜不接受这个值",
+ "SCHOOL DAILY time set": "SCHOOL DAILY 成绩",
+ "School daily task done": "学校每日任务完成",
+ "not a day of these tasks": "不是这些任务的日期",
+ "not one of that day's tasks": "不是那天的任务"
 };

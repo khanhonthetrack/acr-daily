@@ -5,6 +5,13 @@
 // A board's kind: 'kmh' (a speed trap: the higher), 'pts' (a drift zone: the higher), 'ms' (a timed run: the lower),
 // 'ms_hi' (airtime: the higher). Values out of what the school's roads allow are refused (BOARDS' lo / hi).
 
+import { payOnce } from './credits.js';
+
+// Credits (the user, 18 Dec 2026: "for driving school daily (putting a time on leaderboard) you get +40 credits, and +20
+// for each of small daily task (so +100 in total)"): once a day each, payOnce (credits off: nothing)
+export const ROAM_CREDITS = { daily: 40, task: 20 };
+//   POST /api/roam/task     {day, task}: one of that day's three tasks done (the app's roam.daily_tasks, mirrored here)
+
 export const BOARDS = {
   'trap-connector': { kind: 'kmh', lo: 20, hi: 320 },
   'trap-tarmac': { kind: 'kmh', lo: 20, hi: 320 },
@@ -60,10 +67,52 @@ export async function roamApi(req, env, path, me, sameOrigin, now, deps) {
       WHERE r.board = ? AND p.banned = 0 AND r.value ${cmp} ?`).bind(id, mine ? mine.value : v).first();
     const all = await env.DB.prepare(`SELECT COUNT(*) AS n FROM roam_scores r JOIN players p ON p.steam_id = r.steam_id
       WHERE r.board = ? AND p.banned = 0`).bind(id).first();
+    // (SCHOOL DAILY: its first time on the day's board, +40 once)
+    const paid = def === DAILY ? await payOnce(env, me.steam_id, ROAM_CREDITS.daily, 'school-daily', id, now) : 0;
     return json({ ok: true, best: (r.meta && r.meta.changes) > 0, rank: ((ahead && ahead.n) || 0) + 1,
-      of: (all && all.n) || 1, mine: mine ? mine.value : v });
+      of: (all && all.n) || 1, mine: mine ? mine.value : v, paid });
+  }
+  if (path === '/api/roam/task' && req.method === 'POST') {
+    if (!me) return err('sign in first', 401);
+    if (!sameOrigin) return err('forbidden', 403);
+    let b;
+    try { b = await req.json(); } catch { return err('bad json'); }
+    const d = b && typeof b.day === 'string' ? b.day : '';
+    const today = new Date(now).toISOString().slice(0, 10), yesterday = new Date(now - 86400000).toISOString().slice(0, 10);
+    if (d !== today && d !== yesterday) return err('not a day of these tasks');
+    const ids = (await dailyTasks(d)).map((t) => t.id);
+    if (!ids.includes(b.task)) return err('not one of that day\'s tasks');
+    const paid = await payOnce(env, me.steam_id, ROAM_CREDITS.task, 'school-task', `${d}/${b.task}`, now);
+    return json({ ok: true, paid });
   }
   return err('not found', 404);
+}
+
+// the day's three tasks, as the app picks them (client/acr_daily/roam.py DAILY_POOL, daily_tasks): (kind, need) in its
+// order; three of different kinds, the order a SHA-256 of the day's seed with each index
+export const DAILY_POOL = [['speed', 130], ['speed', 150], ['speed', 165], ['distance', 5], ['distance', 10], ['drift', 20],
+  ['drift', 45], ['trap', 120], ['trap', 140], ['lap', 1], ['climb', 1], ['visit', 3], ['air', 1], ['driftzone', 1500],
+  ['catmouse', 1]];
+
+async function sha256hex(s) {
+  const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s));
+  return [...new Uint8Array(h)].map((x) => x.toString(16).padStart(2, '0')).join('');
+}
+
+/** The day's three tasks: [{id: 'kind-need', kind, need}]. */
+export async function dailyTasks(day) {
+  const seed = BigInt('0x' + await sha256hex('acr-roam|' + day)).toString();
+  const keyed = await Promise.all(DAILY_POOL.map(async (_p, i) => [await sha256hex(`${seed}|${i}`), i]));
+  keyed.sort((a, b) => (a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0));
+  const out = [], kinds = new Set();
+  for (const [, i] of keyed) {
+    const [kind, need] = DAILY_POOL[i];
+    if (kinds.has(kind)) continue;
+    kinds.add(kind);
+    out.push({ id: `${kind}-${need}`, kind, need });
+    if (out.length === 3) break;
+  }
+  return out;
 }
 
 /** Every board's TOP (the activities' and today's and yesterday's SCHOOL DAILY), in one query, and my own bests. */

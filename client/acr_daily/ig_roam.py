@@ -34,10 +34,11 @@ def _stars(n, s=26):
     return row(*cells) if cells else None
 
 
-def _toast(words):
+def _toast(words, paid=None):
     """A daily task done: a tick and the task, at the right (the user, 17 Dec 2026: "it should be the name of the daily
     task and some TICK")."""
-    return box(row(_pic('tick', 40), sp(12), txt(words, 19, 'bold', WHITE, wrap=True, fill=1, va='c'), va='c'),
+    return box(row(_pic('tick', 40), sp(12), txt(words, 19, 'bold', WHITE, wrap=True, fill=1, va='c'),
+                   txt(_('+%d') % paid, 19, 'bold', GOLD, va='c') if paid else None, va='c'),
                bg=NAVY, a=NA, p=[10, 8, 18, 8])
 
 # where the game's own top-left bar is (flag · place · FP · its clock: where its stage timer is on a stage), in the
@@ -101,7 +102,7 @@ def overlay(ig, now=None):
     if ev is not None:
         left.append(size(_result(ev), pad=[0, 8 if left else 0, 0, 0]))
     toasts = roam.toasts_now(now) if hasattr(roam, 'toasts_now') else []
-    right = col(*[size(_toast(x['words']), w=TOASTS_W, pad=[0, 0 if k == 0 else 8, 0, 0])
+    right = col(*[size(_toast(x['words'], x.get('paid')), w=TOASTS_W, pad=[0, 0 if k == 0 else 8, 0, 0])
                   for k, x in enumerate(toasts[-3:])]) if toasts else None
     if not left and right is None:
         return None

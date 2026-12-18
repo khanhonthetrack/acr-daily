@@ -242,6 +242,26 @@ class Activities(Base):
         said.clear()
         r._send_daily(ds, 130000, True)
         self.assertIn('sign in', said[0][1])
+    def test_credits_for_the_daily_and_the_tasks(self):
+        """The user, 18 Dec 2026: "+40 credits" for a time on SCHOOL DAILY's board, "+20 for each of small daily task"."""
+        import threading as th
+        r = self.roam()
+        r.app.s['token'] = 't'
+        r.app.api = NS(roam_task=mock.Mock(return_value={'ok': True, 'paid': 20}),
+                       roam_score=lambda b, v, car='': {'ok': True, 'best': True, 'rank': 1, 'of': 2, 'mine': v, 'paid': 40})
+        said = []
+        r._say = lambda words, sub, good, now, board=None, n_stars=None: said.append(sub)
+        toast = {'words': 'Reach 130 km/h', 'at': 0}
+        with mock.patch.object(th, 'Thread', side_effect=lambda target, **k: NS(start=target)):
+            r._send_task('2026-12-18', 'speed-130', toast)
+            r._send_daily(r.daily(), 130000, True)
+        r.app.api.roam_task.assert_called_once_with('2026-12-18', 'speed-130')
+        self.assertEqual(toast['paid'], 20)
+        self.assertIn('+40 CREDITS', said[-1])
+        node = ig_roam._toast(toast['words'], toast['paid'])
+        self.assertIn('+20', str(node))
+        self.assertEqual(roam.DAILY_CREDITS + 3 * roam.TASK_CREDITS, 100)
+
     def test_daily_stage_and_cars(self):
         a, b = roam.daily_stage('2026-12-17'), roam.daily_stage('2026-12-18')
         self.assertEqual(a, roam.daily_stage('2026-12-17'), 'the same for everyone')
@@ -552,6 +572,8 @@ class Pages(Base):
             self.assertIn(sign, str(pages['map']))
         self.assertIn('CAT AND MOUSE', str(pages['how']))
         self.assertIn('300 m', str(pages['how']), 'the voice reach')
+        self.assertIn('+40 credits', str(pages['how']))
+        self.assertIn('+100 a day', str(pages['how']))
 
 
 if __name__ == '__main__':

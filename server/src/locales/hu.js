@@ -4103,5 +4103,9 @@ export default {
  "Bye": "Erőnyerő",
  "Keep your downloads on any drive: DOWNLOADS › CHANGE FOLDER. What you have already is moved there.": "Tartsd a letöltéseidet bármelyik meghajtón: LETÖLTÉSEK › MAPPA MÓDOSÍTÁSA. Ami már megvan, oda kerül át.",
  "no such board": "nincs ilyen tábla",
- "not a value this board takes": "ezt az értéket ez a tábla nem fogadja el"
+ "not a value this board takes": "ezt az értéket ez a tábla nem fogadja el",
+ "SCHOOL DAILY time set": "SCHOOL DAILY idő",
+ "School daily task done": "Iskolai napi feladat teljesítve",
+ "not a day of these tasks": "nem ezeknek a feladatoknak a napja",
+ "not one of that day's tasks": "nem annak a napnak a feladata"
 };

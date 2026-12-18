@@ -3533,5 +3533,8 @@
  "Open in the game now: switch to the game's window.": "Megnyitva a játékban: válts a játék ablakára.",
  "Start the game first, then press OPEN IN THE GAME again.": "Előbb indítsd el a játékot, aztán nyomd meg újra a MEGNYITÁS A JÁTÉKBAN gombot.",
  "OPEN IN THE GAME": "MEGNYITÁS A JÁTÉKBAN",
- "It's in the game's ACR DAILY menu.": "Ez a játék ACR DAILY menüjében van."
+ "It's in the game's ACR DAILY menu.": "Ez a játék ACR DAILY menüjében van.",
+ "A time on the SCHOOL DAILY leaderboard: +%(daily)d credits. Each daily task: +%(task)d. Up to +%(all)d a day.": "Idő a SCHOOL DAILY ranglistán: +%(daily)d kredit. Minden napi feladat: +%(task)d. Naponta legfeljebb +%(all)d.",
+ "+%d": "+%d",
+ "+%d CREDITS": "+%d KREDIT"
 }

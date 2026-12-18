@@ -3533,5 +3533,8 @@
  "Open in the game now: switch to the game's window.": "已在游戏中打开：请切换到游戏窗口。",
  "Start the game first, then press OPEN IN THE GAME again.": "请先启动游戏，然后再按一次在游戏中打开。",
  "OPEN IN THE GAME": "在游戏中打开",
- "It's in the game's ACR DAILY menu.": "它在游戏的 ACR DAILY 菜单中。"
+ "It's in the game's ACR DAILY menu.": "它在游戏的 ACR DAILY 菜单中。",
+ "A time on the SCHOOL DAILY leaderboard: +%(daily)d credits. Each daily task: +%(task)d. Up to +%(all)d a day.": "在 SCHOOL DAILY 排行榜上留下成绩：+%(daily)d 积分。每个每日任务：+%(task)d。每天最多 +%(all)d。",
+ "+%d": "+%d",
+ "+%d CREDITS": "+%d 积分"
 }
