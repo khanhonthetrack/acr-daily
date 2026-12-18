@@ -950,9 +950,13 @@ CREATE TABLE IF NOT EXISTS custom_events (
   created     INTEGER NOT NULL,
   updated     INTEGER NOT NULL,
   league_id   TEXT,               -- a championship's live round: its championship (0073), and its season (none: a one-off)
-  season_id   INTEGER
+  season_id   INTEGER,
+  group_id    INTEGER,            -- one event in several sessions (0094): the first session's id; NULL: a one-off
+  count_mode  TEXT,               -- how a driver's starts count across them: 'best' | 'average' | 'best2'
+  dnf_ms      INTEGER             -- a stage not finished counts as this (NULL: 30 min)
 );
 CREATE INDEX IF NOT EXISTS custom_events_starts ON custom_events (starts);
+CREATE INDEX IF NOT EXISTS custom_events_group ON custom_events (group_id, starts);
 CREATE INDEX IF NOT EXISTS custom_events_league ON custom_events (league_id, starts);
 CREATE INDEX IF NOT EXISTS custom_events_owner ON custom_events (owner, starts);
 CREATE TABLE IF NOT EXISTS custom_logos (

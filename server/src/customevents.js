@@ -34,6 +34,7 @@ import { localNotes } from './copilot.js';
 import { lang, registerData, t, tq, ts } from './i18n.js';
 import { BUILDER_JS, IMPORT_JS, shell } from './leaguepages.js';
 import { autoOpen, checkCustom, CUSTOM } from './customrules.js';
+import { checkGroup, combine, GROUP, spacedError } from './customgroups.js';
 
 const MIN = 60000, DAY = 24 * 3600000;
 
@@ -82,6 +83,9 @@ function listOut(s, r, now, sid) {
     crew: s.crew, public: s.public, maxDrivers: s.maxDrivers, signups: r.n || 0, myRole: r.my_role || null,
     eventId: r.event_id || null, gapS: s.timing.gapMs / 1000, turnS: s.timing.turnMs / 1000, breakMin: s.timing.breakMs / MIN,
     firstMin: s.timing.firstStartMs / MIN, openMin: Math.round(s.openMs / MIN), cancelled: s.cancelled,
+    // (one of an event's sessions, its results added up: src/customgroups.js; its number of how many)
+    group: r.group_id ? { id: r.group_id, no: r.group_no || 1, of: r.group_n || 1, count: r.count_mode || GROUP.modeDefault,
+      dnfMin: Math.round((r.dnf_ms || GROUP.dnfDefault * MIN) / MIN) } : null,
     // (a championship's live round: whose, and the season it counts in; null: a one-off of the championship)
     championship: s.champ ? { id: s.champ.leagueId, name: r.champ_name || null, seasonId: s.champ.seasonId,
       season: r.season_name || null, page: `/l/${s.champ.leagueId}` } : null };
@@ -90,7 +94,10 @@ function listOut(s, r, now, sid) {
 const LIST_SQL = `SELECT c.*, p.name AS owner_name, ls.event_id, cl.name AS champ_name, cs.name AS season_name,
     EXISTS (SELECT 1 FROM league_members cm WHERE cm.league_id = c.league_id AND cm.steam_id = ?1) AS champ_member,
     (SELECT COUNT(*) FROM live_signups u WHERE u.series = 'cu' || c.id AND u.starts = c.starts AND ${DRIVER_ROW}) AS n,
-    (SELECT COALESCE(u.role, 'driver') FROM live_signups u WHERE u.series = 'cu' || c.id AND u.starts = c.starts AND u.steam_id = ?1) AS my_role
+    (SELECT COALESCE(u.role, 'driver') FROM live_signups u WHERE u.series = 'cu' || c.id AND u.starts = c.starts AND u.steam_id = ?1) AS my_role,
+    (SELECT COUNT(*) FROM custom_events g WHERE c.group_id IS NOT NULL AND g.group_id = c.group_id AND g.cancelled = 0) AS group_n,
+    (SELECT COUNT(*) FROM custom_events g WHERE c.group_id IS NOT NULL AND g.group_id = c.group_id AND g.cancelled = 0
+      AND g.starts <= c.starts) AS group_no
   FROM custom_events c LEFT JOIN players p ON p.steam_id = c.owner
     LEFT JOIN live_sessions ls ON ls.series = 'cu' || c.id AND ls.starts = c.starts
     LEFT JOIN leagues cl ON cl.id = c.league_id LEFT JOIN league_seasons cs ON cs.id = c.season_id`;
@@ -146,12 +153,34 @@ async function oneOut(env, id, sid, now, code) {
   out.hide = hide;
   out.cars = carsOfSeries(s).map((c) => ({ name: c.name, id: c.id, cls: c.cls }));
   if (mine) { out.code = s.code; out.showCode = showCode(s.code); out.form = { event: { name: s.name, ...specForm(s.spec) } }; }
+  if (r.group_id) out.group = { ...out.group, ...(await groupOut(env, r, s, now)) };
+  if (mine && r.group_id) Object.assign(out.form, { count: r.count_mode || GROUP.modeDefault,
+    dnfMin: Math.round((r.dnf_ms || GROUP.dnfDefault * MIN) / MIN) });
   if (mine && !s.champ) {                              // (its results sent to its maker's website: theirs only, #153)
     const l = await env.DB.prepare('SELECT site_hook, site_hook_key FROM leagues WHERE id = ?').bind(s.holder).first();
     out.siteHook = l ? hookView(l) : { set: false };
   }
   return out;
 }
+/** An event's sessions (src/customgroups.js): each one's start, phase and rally, and the results across them as they
+ *  stand (a session's start counted once it is over). r: one session's row. -> {sessions, standings} */
+async function groupOut(env, r, s, now) {
+  const { results: rows } = await env.DB.prepare(`SELECT c.*, ls.event_id FROM custom_events c
+    LEFT JOIN live_sessions ls ON ls.series = 'cu' || c.id AND ls.starts = c.starts
+    WHERE c.group_id = ? ORDER BY c.starts, c.id`).bind(r.group_id).all();
+  let no = 0;
+  const sessions = rows.map((x) => {
+    const sx = customSeries(x);
+    return { id: x.id, no: x.cancelled ? null : ++no, starts: x.starts, page: `/c/${x.id}`, eventId: x.event_id > 0 ? x.event_id : null,
+      phase: x.cancelled ? 'cancelled' : sx ? phaseOf(x.starts, now, sx) : 'over', cancelled: !!x.cancelled };
+  });
+  const ids = sessions.filter((x) => x.eventId && !x.cancelled).map((x) => x.eventId);
+  const table = ids.length ? await eventsRows(env, ids, now) : new Map();
+  const standings = combine(sessions.filter((x) => !x.cancelled).map((x) => ({ ...x, rows: x.eventId ? table.get(x.eventId) || [] : [] })),
+    s.spec.stages.length, r.count_mode || GROUP.modeDefault, r.dnf_ms || GROUP.dnfDefault * MIN);
+  return { sessions, standings };
+}
+
 /** The builder's event from a spec (to edit it). */
 const specForm = (sp) => ({ rally: (sp.rally || '').split(' · ')[0],
   ...(sp.car ? { car: sp.car } : sp.car_classes && sp.car_classes.length > 1 ? { carClasses: sp.car_classes } : { carClass: sp.car_class }),
@@ -208,7 +237,9 @@ export async function customApi(req, env, path, url, me, sameOrigin, now = Date.
   if (path === '/api/custom' && !post) return json(await listAll(env, sid, now));
   if (path === '/api/custom/code' && !post) {
     const code = normCode(url.searchParams.get('code'));
-    const r = code && await env.DB.prepare('SELECT id, starts FROM custom_events WHERE code = ? AND cancelled = 0').bind(code).first();
+    // (an event in several sessions has one code: its next session not over, else its first)
+    const r = code && await env.DB.prepare(`SELECT id, starts FROM custom_events WHERE code = ? AND cancelled = 0
+      ORDER BY CASE WHEN starts + open_ms > ? THEN 0 ELSE 1 END, starts LIMIT 1`).bind(code, now).first();
     return r ? json({ id: r.id, starts: r.starts, code }) : err('no event with that code', 404);
   }
   const m = path.match(/^\/api\/custom(?:\/(\d{1,9}))?(?:\/([a-z]+))?$/);
@@ -225,21 +256,35 @@ export async function customApi(req, env, path, url, me, sameOrigin, now = Date.
     const b = await readBody(req);
     const c = checkCustom(b, now);
     if (c.error) return err(c.error);
-    const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM custom_events WHERE owner = ? AND cancelled = 0 AND starts + open_ms > ?')
-      .bind(sid, now).first();
+    // (an event in several sessions counts once: its sessions share group_id)
+    const n = await env.DB.prepare(`SELECT COUNT(DISTINCT COALESCE(group_id, id)) AS n FROM custom_events WHERE owner = ? AND cancelled = 0
+      AND starts + open_ms > ?`).bind(sid, now).first();
     if (n.n >= CUSTOM.perOwner) return err(`you have ${CUSTOM.perOwner} events to come or under way already`, 409);
     const v = c.value;
+    const g = checkGroup(b, v.starts);                 // (more sessions, their results added up: src/customgroups.js)
+    if (g.error) return err(g.error);
     const ch = b.championship ? await champFor(env, sid, b.championship) : null;
     if (ch && ch.error) return err(ch.error, ch.status || 400);
+    if (ch && g.value.more.length) return err('a championship\'s live round is one session: add a round for each', 400);
     if (ch) v.public = ch.public;                      // (seen and entered as its championship is: champBars)
     const sp = await checkSpec(env, b.event, v, now);
     if (sp.error) return err(sp.error);
-    const r = await env.DB.prepare(`INSERT INTO custom_events (owner, name, about, spec, starts, signup_from, open_ms, first_ms, turn_ms,
-        gap_ms, break_ms, max_drivers, public, code, crew, created, updated, league_id, season_id)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
-      .bind(sid, v.name, v.about, JSON.stringify(sp.value), v.starts, v.signupFrom, v.openMs, v.firstMs, v.turnMs, v.gapMs, v.breakMs,
-        v.maxDrivers, v.public, newCode(), v.crew, now, now, ch ? ch.leagueId : null, ch ? ch.seasonId : null).run();
-    return json({ id: r.meta.last_row_id, starts: v.starts });
+    const gap = spacedError(v.starts, g.value.more, v.openMs, now, CUSTOM.aheadDays);
+    if (gap) return err(gap);
+    const several = g.value.more.length > 0, code = newCode();
+    const insert = (starts, group) => env.DB.prepare(`INSERT INTO custom_events (owner, name, about, spec, starts, signup_from, open_ms,
+        first_ms, turn_ms, gap_ms, break_ms, max_drivers, public, code, crew, created, updated, league_id, season_id, group_id,
+        count_mode, dnf_ms) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      .bind(sid, v.name, v.about, JSON.stringify(sp.value), starts, Math.min(v.signupFrom, starts), v.openMs, v.firstMs, v.turnMs,
+        v.gapMs, v.breakMs, v.maxDrivers, v.public, code, v.crew, now, now, ch ? ch.leagueId : null, ch ? ch.seasonId : null,
+        group, several ? g.value.mode : null, several ? g.value.dnfMs : null);
+    const r = await insert(v.starts, null).run();
+    const id = r.meta.last_row_id;
+    if (several) {                                     // (the others: the same event at their own starts, one code for all)
+      await env.DB.batch([env.DB.prepare('UPDATE custom_events SET group_id = ? WHERE id = ?').bind(id, id),
+        ...g.value.more.map((t) => insert(t, id))]);
+    }
+    return json({ id, starts: v.starts, sessions: 1 + g.value.more.length });
   }
   const row = await env.DB.prepare('SELECT * FROM custom_events WHERE id = ?').bind(id).first();
   const s = customSeries(row);
@@ -296,9 +341,26 @@ export async function customApi(req, env, path, url, me, sameOrigin, now = Date.
     }
     const sp = await checkSpec(env, b.event, v, now);
     if (sp.error) return err(sp.error);
-    const ups = await env.DB.prepare(`SELECT COUNT(*) AS n FROM live_signups u WHERE series = ? AND starts = ? AND ${DRIVER_ROW}`)
-      .bind(s.key, s.starts).first();
-    if (ups.n) {                                       // (drivers in: their cars and their crews stay what they signed up for)
+    // (one of an event's sessions, src/customgroups.js: what changes goes to every session still to come; once one has
+    // run, its stages and how the starts count stay as they are: everyone's starts are counted alike)
+    let others = [], mode = row.count_mode, dnfMs = row.dnf_ms;
+    if (row.group_id) {
+      const { results: rest } = await env.DB.prepare('SELECT * FROM custom_events WHERE group_id = ? AND id != ? AND cancelled = 0 ORDER BY starts')
+        .bind(row.group_id, id).all();
+      const g = checkGroup({ count: b.count ?? row.count_mode, dnfMin: b.dnfMin ?? (row.dnf_ms || GROUP.dnfDefault * MIN) / MIN }, v.starts).value;
+      ({ mode, dnfMs } = g);
+      if (rest.some((x) => x.starts <= now) && (JSON.stringify(sp.value) !== row.spec || mode !== row.count_mode || dnfMs !== row.dnf_ms)) {
+        return err('a session has run: the stages and how the starts count stay as they are', 409);
+      }
+      const all = [...rest.map((x) => x.starts), v.starts].sort((a, c2) => a - c2);
+      const gap = spacedError(all[0], all.slice(1), v.openMs, now, CUSTOM.aheadDays);
+      if (gap) return err(gap);
+      others = rest.filter((x) => x.starts > now);
+    }
+    for (const x of [{ key: s.key, starts: s.starts }, ...others.map((o) => ({ key: `cu${o.id}`, starts: o.starts }))]) {
+      const ups = await env.DB.prepare(`SELECT COUNT(*) AS n FROM live_signups u WHERE series = ? AND starts = ? AND ${DRIVER_ROW}`)
+        .bind(x.key, x.starts).first();
+      if (!ups.n) continue;                            // (drivers in: their cars and their crews stay what they signed up for)
       const carNow = sp.value.car || null;
       const clsNow = (sp.value.car ? [(carByName(sp.value.car) || {}).cls] : sp.value.car_classes || [sp.value.car_class]).join('|');
       if (carNow !== s.car || clsNow !== classesOf(s).join('|')) return err('drivers have registered: the car stays as it is', 409);
@@ -307,9 +369,16 @@ export async function customApi(req, env, path, url, me, sameOrigin, now = Date.
     }
     await env.DB.batch([
       env.DB.prepare(`UPDATE custom_events SET name = ?, about = ?, spec = ?, starts = ?, signup_from = ?, open_ms = ?, first_ms = ?,
-          turn_ms = ?, gap_ms = ?, break_ms = ?, max_drivers = ?, public = ?, crew = ?, updated = ?, season_id = ? WHERE id = ?`)
+          turn_ms = ?, gap_ms = ?, break_ms = ?, max_drivers = ?, public = ?, crew = ?, updated = ?, season_id = ?, count_mode = ?,
+          dnf_ms = ? WHERE id = ?`)
         .bind(v.name, v.about, JSON.stringify(sp.value), v.starts, v.signupFrom, v.openMs, v.firstMs, v.turnMs, v.gapMs, v.breakMs,
-          v.maxDrivers, v.public, v.crew, now, seasonId, id),
+          v.maxDrivers, v.public, v.crew, now, seasonId, mode, dnfMs, id),
+      ...others.flatMap((o) => [
+        env.DB.prepare(`UPDATE custom_events SET name = ?, about = ?, spec = ?, open_ms = ?, first_ms = ?, turn_ms = ?, gap_ms = ?,
+            break_ms = ?, max_drivers = ?, public = ?, crew = ?, count_mode = ?, dnf_ms = ?, updated = ? WHERE id = ?`)
+          .bind(v.name, v.about, JSON.stringify(sp.value), v.openMs, v.firstMs, v.turnMs, v.gapMs, v.breakMs, v.maxDrivers, v.public,
+            v.crew, mode, dnfMs, now, o.id),
+        env.DB.prepare('UPDATE leagues SET name = ? WHERE id = ?').bind(v.name, `cust${o.id}`)]),
       // (a new start: its sign-ups and chat go with it)
       env.DB.prepare('UPDATE live_signups SET starts = ? WHERE series = ? AND starts = ?').bind(v.starts, s.key, s.starts),
       env.DB.prepare('UPDATE live_chat SET starts = ? WHERE series = ? AND starts = ?').bind(v.starts, s.key, s.starts),
@@ -360,7 +429,8 @@ function phaseChip(e){var p=e.phase;return el('span','chip'+(p==='signup'?' open
   p==='signup'?${tq('registration open')}:p==='running'?${tq('under way')}:p==='upcoming'?${tq('registration soon')}:p==='cancelled'?${tq('called off')}:${tq('over')})}
 function logoOf(e,cls){if(e.logo){var i=el('img',cls||'lg');i.src=e.logo;i.alt='';return i}var d=el('div','ph','C');return d}
 function card(e){var a=el('a','cuc'+(e.phase==='running'?' run':'')+(e.phase==='cancelled'?' off':''));a.href=e.page;
-  var b=el('div','b');add(b,add(el('div'),phaseChip(e),e.championship?el('span','chip',e.championship.name||${tq('Championship')}):null,e.crew?el('span','chip crew',${tq('crews')}):null,e.public?null:el('span','chip',${tq('private')})),
+  var b=el('div','b');add(b,add(el('div'),phaseChip(e),e.group&&e.group.of>1?el('span','chip',F(${tq('session {0} of {1}')},e.group.no,e.group.of)):null,
+    e.championship?el('span','chip',e.championship.name||${tq('Championship')}):null,e.crew?el('span','chip crew',${tq('crews')}):null,e.public?null:el('span','chip',${tq('private')})),
     el('div','nm',e.name),el('div','ln',hm(e.starts)+' · '+PL(e)),
     el('div','ln',CR(e)+' · '+F(${tq('{0} stages')},e.stages)),
     el('div','ln',F(e.crew?${tq('{0} / {1} crews')}:${tq('{0} / {1} drivers')},e.signups,e.maxDrivers)+(e.owner&&e.owner.name?' · '+F(${tq('by {0}')},e.owner.name):'')));
@@ -404,7 +474,8 @@ export function customEditPage(env, id = null) {
   function pad2(n){return String(n).padStart(2,'0')}
   function loc(t){var d=new Date(t);return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate())+'T'+pad2(d.getHours())+':'+pad2(d.getMinutes())}
   var start=Math.ceil((Date.now()+3600000)/900000)*900000;
-  var C={starts:start,signupFrom:Date.now(),maxDrivers:20,gapS:30,turnS:20,breakMin:3,firstMin:3,openMin:0,public:true,crew:false,about:''};
+  var C={starts:start,signupFrom:Date.now(),maxDrivers:20,gapS:30,turnS:20,breakMin:3,firstMin:3,openMin:0,public:true,crew:false,about:'',
+    sessions:[],count:'best2',dnfMin:30};
   var S={name:'',rally:'Wales',carMode:'car',car:'',carClass:'',carClasses:[],rules:null,days:[[]],hide:{weather:false,times:false,stages:true}};
   function field(box,label,input,note){var l=el('label');add(l,el('span',null,label),input);if(note)add(l,el('small',null,note));box.appendChild(l);return input}
   function choose(values,names,cur,set,unit){var s=el('select');
@@ -433,12 +504,31 @@ export function customEditPage(env, id = null) {
     if(!LG)field(g,${tq('Who can register')},choose(['1','0'],[${tq('Public: in everyone\'s app')},${tq('Private: its code or invite link')}],C.public?'1':'0',function(v){C.public=v==='1'}));
     field(g,${tq('Drivers')},choose(['0','1'],[${tq('Solo')},${tq('Crews: a driver and a co-driver sign up as a pair')}],C.crew?'1':'0',function(v){C.crew=v==='1'}),
       ${tq('Crews: a driver and a co-driver sign up as a pair; a driver without one drives alone. The co-driver reads the notes from inside the car, in the app, or from a phone.')});
+    sessions(b);
     var ab=el('textarea');ab.maxLength=600;ab.value=C.about;ab.oninput=function(){C.about=this.value};
     var al=el('label');add(al,el('span',null,${tq('About (optional)')}),ab);al.style.marginTop='12px';b.appendChild(al);
     add(b,el('h3',null,${tq('Logo (optional)')}));var lf=el('input');lf.type='file';lf.accept='image/png,image/jpeg,image/webp';
     lf.onchange=function(){LOGO=lf.files[0]||null};add(b,lf,el('p','note',${tq('A PNG, JPEG or WebP, about square, 64 to 1024 pixels, 200 KB at most.')}));
     if(ID&&EV&&EV.logo){var rm=el('button','btn ghost small',${tq('Remove the logo')});rm.onclick=function(){api('/api/custom/'+ID+'/logo',{remove:true}).then(function(){rm.textContent=${tq('Removed')}})};b.appendChild(rm)}
     var sv=el('button','btn',ID?${tq('Save changes')}:${tq('Create the event')});sv.style.marginTop='22px';sv.onclick=save;b.appendChild(sv);add(b,el('div','msg'));b.lastChild.id='fm'}
+  // (the same event in more sessions, its results added up across them: src/customgroups.js, #153)
+  function sessions(b){if(LG)return;var grouped=EV&&EV.group;if(ID&&!grouped)return;
+    add(b,el('h3',null,${tq('Sessions')}));var box=el('div');b.appendChild(box);
+    function draw(){box.innerHTML='';
+      if(grouped)add(box,el('p','note',F(${tq('One of {0} sessions: what you change goes to every session still to come.')},EV.group.of)));
+      else{add(box,el('p','note',${tq('Run it more than once: drivers register for each session, and the results add up across them.')}));
+        C.sessions.forEach(function(t,i){var r=el('div','row');r.style.cssText='display:flex;gap:10px;align-items:center;margin:6px 0';
+          var x=el('input');x.type='datetime-local';x.value=loc(t);x.onchange=function(){C.sessions[i]=new Date(this.value).getTime()};
+          var rm=el('button','btn ghost small',${tq('Remove')});rm.onclick=function(){C.sessions.splice(i,1);draw()};
+          add(r,el('span',null,F(${tq('Session {0}')},i+2)),x,rm);box.appendChild(r)});
+        if(C.sessions.length<${GROUP.maxSessions - 1}){var ad=el('button','btn ghost small',${tq('Add a session')});
+          ad.onclick=function(){var last=C.sessions.length?C.sessions[C.sessions.length-1]:C.starts;C.sessions.push(last+24*3600000);draw()};box.appendChild(ad)}}
+      if(grouped||C.sessions.length){var g=el('div','cuf');g.style.marginTop='10px';box.appendChild(g);
+        field(g,${tq('Each driver\'s result')},choose(['best2','best','average'],[${tq('Best of 1 or 2 starts, the average of 3 or more (as the World Rally Series)')},
+          ${tq('Their best start')},${tq('The average of all their starts')}],C.count,function(v){C.count=v}));
+        field(g,${tq('A stage not finished counts as')},choose([10,15,20,30,45,60],['10:00','15:00','20:00','30:00','45:00','60:00'],C.dnfMin,function(v){C.dnfMin=+v},' min'),
+          ${tq('Retired, not driven or disqualified: so a start that ends early still counts.')})}}
+    draw()}
   function save(){var bt=this;bt.disabled=true;var body=Object.assign({},C,{name:S.name,event:B.body()});
     api(ID?'/api/custom/'+ID+'/edit':'/api/custom',body).then(function(j){var id=ID||j.id;
       if(!LOGO){location.href='/c/'+id;return}
@@ -452,7 +542,8 @@ export function customEditPage(env, id = null) {
         C.championship={id:l.id,season:EV&&EV.championship?EV.championship.seasonId:(l.seasons&&l.seasons.length?l.seasons[l.seasons.length-1].id:null)}}):null}).then(function(){
       if(EV){if(!EV.mine){fail(${tq('Only its maker can change it.')});return}
         Object.assign(C,{starts:EV.starts,signupFrom:EV.signupOpens,maxDrivers:EV.maxDrivers,gapS:EV.gapS,turnS:EV.turnS,breakMin:EV.breakMin,
-          firstMin:EV.firstMin,openMin:EV.openMin,public:EV.public,crew:EV.crew,about:EV.about||''});
+          firstMin:EV.firstMin,openMin:EV.openMin,public:EV.public,crew:EV.crew,about:EV.about||'',
+          count:EV.form.count||'best2',dnfMin:EV.form.dnfMin||30});
         builderFrom(S,EV.form.event);S.name=EV.name;var hs=EV.form.event.hide;S.hide=hs?{weather:!!hs.weather,times:!!hs.times,stages:!!hs.stages}:{weather:false,times:false,stages:false}}
       B=eventBuilder($('b'),{cat:CAT,state:S,seasons:null,window:false,multi:true,name:{label:${tq('Event name')},placeholder:${tq('e.g. Friday Night Rally')}},after:settings});
       B.draw();
@@ -495,7 +586,28 @@ export function customPage(env, id) {
     if(e.stagesList){add(p,el('h2',null,${tq('Stages')}));var st=el('table','cut');add(st,add(el('tr'),el('th',null,'SS'),el('th',null,${tq('Stage')}),el('th',null,${tq('Length')}),el('th',null,${tq('Weather')}),el('th',null,${tq('Time of day')})));
       e.stagesList.forEach(function(s){add(st,add(el('tr'),el('td',null,'SS'+s.no),el('td',null,s.name||${tq('hidden until the start')}),el('td',null,s.lengthM?km(s.lengthM):'–'),el('td',null,s.weather?TD(s.weather):'–'),el('td',null,s.time||'–')))});p.appendChild(st)}
     if(V&&V.eventId){var r=el('a','btn',${tq('Standings ›')});r.href='/e/'+V.eventId;r.style.marginTop='16px';p.appendChild(r)}
+    if(e.group&&e.group.sessions)groupPart(p,e);
     signup(p);people(p)}
+  // (the same event in several sessions, src/customgroups.js, #153: each session, and each driver's result across them)
+  function groupPart(p,e){var g=e.group;add(p,el('h2',null,${tq('Sessions')}));
+    var how={best2:${tq('Each driver\'s result: their best of 1 or 2 starts, the average of 3 or more.')},best:${tq('Each driver\'s result: their best start.')},
+      average:${tq('Each driver\'s result: the average of all their starts.')}}[g.count]||'';
+    add(p,el('p','note',how+' '+F(${tq('A stage not finished counts as {0}:00.')},g.dnfMin)));
+    var st=el('table','cut');add(st,add(el('tr'),el('th',null,'#'),el('th',null,${tq('Starts')}),el('th',null,'')));
+    g.sessions.forEach(function(x){var a=el('a',null,x.id===e.id?'› '+hm(x.starts):hm(x.starts));a.href=x.page+QC();
+      add(st,add(el('tr'),el('td',null,x.no?String(x.no):'–'),add(el('td'),a),el('td',null,x.cancelled?${tq('called off')}:x.phase==='running'?${tq('under way')}:x.phase==='over'?${tq('over')}:'')))});
+    p.appendChild(st);
+    var live=g.sessions.filter(function(x){return !x.cancelled});
+    add(p,el('h2',null,${tq('Results across the sessions')}));
+    if(!g.standings.length){add(p,el('p','note',${tq('None yet: a start counts once its session is over.')}));return}
+    var tb=el('table','cut');var hr=add(el('tr'),el('th',null,'#'),el('th',null,${tq('Driver')}));
+    live.forEach(function(x){hr.appendChild(el('th',null,F(${tq('Session {0}')},x.no)))});add(hr,el('th',null,${tq('Result')}));tb.appendChild(hr);
+    g.standings.forEach(function(d){var tr=add(el('tr'),el('td',null,String(d.place)),add(el('td'),who(d)));
+      live.forEach(function(x){var s=d.starts.filter(function(y){return y.id===x.id})[0];tr.appendChild(el('td',null,s?cuMs(s.totalMs)+(s.finished?'':' · DNF'):'–'))});
+      add(tr,el('td',null,cuMs(d.scoreMs)+(d.average?' ('+${tq('average')}+')':'')));tb.appendChild(tr)});
+    p.appendChild(tb)}
+  function cuMs(ms){var t=Math.round(ms/100)/10,h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=(t%60).toFixed(1);
+    return (h?h+':'+(m<10?'0':'')+m:m)+':'+(s<10?'0':'')+s}
   // (its maker: its results sent to their own website once it closes, src/sitehooks.js, #153; as a rally's)
   function siteBox(p,e){var h=e.siteHook,to='/api/custom/'+e.id+'/sitehook',c=el('div','card');c.style.margin='14px 0';p.appendChild(c);
     add(c,el('h3',null,${tq('Your website')}),el('p','note',${tq('Sends the rally\'s final results to your site as JSON once it closes. Your site gets a POST signed with the key below.')}));

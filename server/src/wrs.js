@@ -257,7 +257,7 @@ export function wrsDue(now) {
  *  standingsOf): each stage finished its time (with its penalties), a stage cancelled by the stewards nothing, any other
  *  stage WRS.dnfMs; a DSQ every stage WRS.dnfMs. -> {totalMs, stages: [ms], finished} or null: not a start (registered
  *  and never started) or not over yet (still running). */
-export function startTotal(row, n) {
+export function startTotal(row, n, dnfMs = WRS.dnfMs) {
   if (!row) return null;
   if (row.status === 'running') return null;
   if (row.status === 'dnf' && !(row.done > 0) && /^did not start/.test(row.reason || '')) return null;
@@ -267,7 +267,7 @@ export function startTotal(row, n) {
     const c = (row.stages || [])[k];
     if (c && c.cancelled) stages.push(0);
     else if (k < counted && c && c.totalMs != null && !c.retired) stages.push(c.totalMs);
-    else stages.push(WRS.dnfMs);
+    else stages.push(dnfMs);                 // (a CUSTOM event's own, src/customgroups.js; the series' 30:00 otherwise)
   }
   // (the power stage's time, for its points: driven to the finish, not a stage counted as WRS.dnfMs)
   const pc = (row.stages || [])[WRS.power];

@@ -139,6 +139,86 @@ test('its results to its maker\'s website (#153): only the maker sets it and see
   assert.deepEqual(await siteHookTick(f.env, later + 5 * MIN, call, fetchFn), [], 'once');
 });
 
+test('several sessions, their results added up (#153): how each driver\'s starts count', async () => {
+  const { combine, scoreOf, checkGroup, spacedError } = await import('../src/customgroups.js');
+  assert.equal(scoreOf([300, 200], 'best2'), 200);
+  assert.equal(scoreOf([300, 200, 400], 'best2'), 300, 'three starts: the average');
+  assert.equal(scoreOf([300, 200, 400], 'best'), 200);
+  assert.equal(scoreOf([300, 200], 'average'), 250);
+  assert.equal(scoreOf([], 'best'), null);
+  assert.equal(checkGroup({ sessions: [START - 1] }, START).error, 'each session after the first starts after it');
+  assert.match(checkGroup({ sessions: [1, 2, 3, 4, 5, 6].map((k) => START + k * 10 * H) }, START).error, /6 sessions/);
+  assert.deepEqual(checkGroup({ sessions: [START + 5 * H, START + 2 * H, ''], count: 'x', dnfMin: 99 }, START).value,
+    { more: [START + 2 * H, START + 5 * H], mode: 'best2', dnfMs: 60 * MIN });
+  assert.match(spacedError(START, [START + H], 2 * H, NOW, 60), /once the one before is over/);
+  assert.equal(spacedError(START, [START + 2 * H], 2 * H, NOW, 60), null);
+  const row = (sid, name, status, stages, extra = {}) => ({ steamId: sid, name, status, done: stages.length,
+    stages: stages.map((ms) => (ms == null ? null : { totalMs: ms })), ...extra });
+  const sessions = [
+    { id: 1, no: 1, rows: [row(ANN, 'Ann', 'finished', [100, 100]), row(BEN, 'Ben', 'dnf', [90])] },
+    { id: 2, no: 2, rows: [row(ANN, 'Ann', 'finished', [120, 120]), row(CAT, 'Cat', 'finished', [110, 110]),
+      row(DAN, 'Dan', 'running', [50]), row(EVE, 'Eve', 'dnf', [], { reason: 'did not start' })] }];
+  const out = combine(sessions, 2, 'best2', 1000);
+  assert.deepEqual(out.map((d) => [d.place, d.name, d.scoreMs, d.starts.length]),
+    [[1, 'Ann', 200, 2], [2, 'Cat', 220, 1], [3, 'Ben', 1090, 1]], 'a stage not finished: its own time; running, never started: no start');
+  assert.deepEqual(combine(sessions, 2, 'average', 1000).map((d) => [d.name, d.scoreMs, d.average]),
+    [['Ann', 220, true], ['Cat', 220, false], ['Ben', 1090, false]], 'equal: the more starts finished first');
+  assert.deepEqual(combine(sessions, 2, 'average', 1000).map((d) => d.place), [1, 1, 3]);
+});
+
+test('several sessions through the API (#153): made at once with one code, listed, edited together, results across them', async () => {
+  const f = world();
+  const S2 = START + 4 * H, S3 = START + 28 * H;
+  assert.match((await custom(f, '/api/custom', ANN, NOW, form({ sessions: [START + 30 * MIN] }))).body.error, /once the one before is over/);
+  const made = await custom(f, '/api/custom', ANN, NOW, form({ public: false, sessions: [S3, S2], count: 'best', dnfMin: 20 }));
+  assert.equal(made.status, 200, JSON.stringify(made.body));
+  assert.equal(made.body.sessions, 3);
+  const id = made.body.id;
+  const rows = f.db.prepare('SELECT id, starts, group_id, code, count_mode, dnf_ms FROM custom_events ORDER BY starts').all();
+  assert.deepEqual(rows.map((r) => [r.starts, r.group_id, r.count_mode, r.dnf_ms]),
+    [[START, id, 'best', 20 * MIN], [S2, id, 'best', 20 * MIN], [S3, id, 'best', 20 * MIN]]);
+  assert.equal(new Set(rows.map((r) => r.code)).size, 1, 'one code for all its sessions');
+  const one = (await custom(f, `/api/custom/${rows[1].id}`, ANN)).body;
+  assert.deepEqual([one.group.no, one.group.of, one.group.count, one.group.dnfMin], [2, 3, 'best', 20]);
+  assert.deepEqual(one.group.sessions.map((x) => x.no), [1, 2, 3]);
+  assert.deepEqual([one.form.count, one.form.dnfMin], ['best', 20]);
+  assert.equal((await custom(f, `/api/custom/code?code=${rows[0].code}`, BEN)).body.id, id, 'the code: its next session');
+  // a maker's limit counts the event once
+  for (let k = 0; k < 2; k++) assert.equal((await custom(f, '/api/custom', ANN, NOW, form({ starts: START + (k + 1) * 3 * H }))).status, 200);
+  assert.equal((await custom(f, '/api/custom', ANN, NOW, form())).status, 409);
+  // edited from its second session: the name and the rules to every session still to come; its own start only its own
+  const ed = await custom(f, `/api/custom/${rows[1].id}/edit`, ANN, NOW, { ...form({ name: 'Locke Cup', starts: S2 + H }), count: 'average' });
+  assert.equal(ed.status, 200, JSON.stringify(ed.body));
+  const after = f.db.prepare('SELECT name, starts, count_mode FROM custom_events WHERE group_id = ? ORDER BY starts').all(id);
+  assert.deepEqual(after.map((r) => [r.name, r.starts, r.count_mode]),
+    [['Locke Cup', START, 'average'], ['Locke Cup', S2 + H, 'average'], ['Locke Cup', S3, 'average']]);
+  // the first two run: Ben in both, Cat in the second; results across them as they stand
+  const code = rows[0].code;
+  for (const [sess, at, who] of [[rows[0], START, [BEN]], [rows[1], S2 + H, [BEN, CAT]]]) {
+    for (const w of who) {
+      const r = await live(f, `/api/liverallies/cu${sess.id}/${at}/signup`, w, NOW, { car: 'Skoda Fabia RS Rally2', code });
+      assert.equal(r.status, 200, JSON.stringify(r.body));
+    }
+    const evId = (await live(f, `/api/liverallies/cu${sess.id}/${at}`, BEN, at + MIN)).body.eventId;
+    assert.ok(evId);
+    const times = { [BEN]: sess === rows[0] ? [300000, 310000] : [290000, 300000], [CAT]: [280000, 285000] };
+    for (const w of who) {
+      f.db.prepare(`INSERT INTO league_entries (event_id, steam_id, car, status, done, total_ms, started, updated)
+        VALUES (?, ?, 'Skoda Fabia RS Rally2', 'finished', 2, ?, 0, 0)`).run(evId, w, times[w][0] + times[w][1]);
+      times[w].forEach((ms, k) => f.db.prepare(`INSERT INTO league_stage_times (event_id, steam_id, stage_no, time_ms, penalty_ms, created)
+        VALUES (?, ?, ?, ?, 0, 0)`).run(evId, w, k, ms));
+    }
+  }
+  const g = (await custom(f, `/api/custom/${id}?code=${code}`, DAN, S3 - H)).body.group;
+  assert.deepEqual(g.standings.map((d) => [d.place, d.name, d.scoreMs, d.starts.length, d.average]),
+    [[1, 'Cat', 565000, 1, false], [2, 'Ben', 600000, 2, true]], 'average: Ben (610 + 590) / 2');
+  // a session has run: the stages and how they count stay
+  const late = await custom(f, `/api/custom/${rows[2].id}/edit`, ANN, S3 - H, { ...form({ starts: S3 }), count: 'best' });
+  assert.equal(late.status, 409);
+  assert.match(late.body.error, /a session has run/);
+  assert.equal((await custom(f, '/api/custom', ANN, NOW, form({ championship: { id: 'x' }, sessions: [S3] }))).status >= 400, true);
+});
+
 test('TV for everyone (the user, 6 Dec 2026): a public one under way in WATCH LIVE; a private one: its code to watch', async () => {
   const f = world();
   const pub = (await custom(f, '/api/custom', ANN, NOW, form())).body.id;
