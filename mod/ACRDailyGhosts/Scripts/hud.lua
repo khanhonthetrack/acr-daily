@@ -10,7 +10,8 @@
 --   note    under it: what must be done now (save your time...), with a bar while the time is on its way
 --   board   under it: the split's standings, its rows one after another
 --   gate    RANKED's start board, top middle under the game's km bar: the series' logo, one word, the time left
---           draining, whose turn, three of the queue
+--           draining, whose turn, three of the queue; off the stage or with the game paused (gate mini = 1), a small
+--           one in the top right corner instead (put_mini), so the time to your turn is always in sight
 --   (track, the ticks under the game's km bar for the others and the ghosts: taken out 19 Nov 2026, the user: "remove
 --   this stage addon trackers altogether"; a feed that still sends it is ignored)
 --
@@ -1386,6 +1387,97 @@ local function put_gate(G, p, clock, t, dt)
     if drive then K.say(c, "g.drive_t", G.drive_t, p.drive) end
 end
 
+-- RANKED's small board: where the big one isn't (the game's PAUSE menu over the stage, the results screen, the Service
+-- Park, a stage loading: the app says mini = 1 off the stage), a small one in the top right corner, so the time to your
+-- turn is always in sight (the user, 18 Dec 2026: "you should always see the timer and know when you're next", above
+-- all with the game's automatic start, no drive from the Service Park to the line). On triple screens (wider than 3:1)
+-- the top right of the middle screen. Its own widget, over the game's menus (z MINI_Z), so it stays up while the game
+-- is paused and everything else of ours is put away. The stage, one word, the countdown, its bar, one line.
+local MINI_W, MINI_Z, MINI_EDGE = 320, 60, 24
+local mini = nil
+local function build_mini()
+    local r = K.root(MINI_Z)
+    if not r then return nil end
+    local tree = r.tree
+    local box = K.panel(tree, {fill = PANEL, alpha = 0.9, radius = 6, outline = RED, outline_w = 2})
+    local slot = r.canvas:AddChildToCanvas(box)
+    slot:SetAutoSize(true)
+    slot:SetAnchors({Minimum = {X = 0.0, Y = 0.0}, Maximum = {X = 0.0, Y = 0.0}})
+    slot:SetAlignment({X = 1.0, Y = 0.0})
+    slot:SetPosition({X = 1920.0 - MINI_EDGE, Y = MINI_EDGE + 0.0})
+    box:SetRenderTransformPivot({X = 1.0, Y = 0.0})
+    local body = K.vbox(tree)
+    box:SetContent(K.size(tree, body, MINI_W, nil))
+    local m = {w = r.w, box = box, slot = slot, anim = anim(30, 0, 0.3, 0.2), c = {}}
+    m.stage = text(tree, 15, "semi", FG2, {spacing = 60})
+    K.add(body, m.stage, {pad = {14, 10, 14, 0}})
+    local mid = K.hbox(tree)
+    K.add(body, mid, {pad = {14, 0, 14, 2}})
+    m.head = text(tree, 38, "bold", RED, {spacing = 30})
+    K.add(mid, m.head, {fill = true, v = 2})
+    m.big = text(tree, 38, "bold", WHITE)
+    K.add(mid, m.big, {v = 2, pad = {10, 0, 0, 0}})
+    m.bar = K.bar(tree, MINI_W - 28, 4, RULE, RED)
+    K.add(body, m.bar.outer, {pad = {14, 0, 14, 6}, h = 1})
+    m.line = text(tree, 15, "semi", SOFT, {wrap = true})
+    K.add(body, m.line, {pad = {14, 0, 14, 10}})
+    box:SetVisibility(K.COLLAPSED)
+    _G.ACRDAILY_MINI_WIDGET = r.w                   -- (for working on it: the reload below takes it off first)
+    log("small board made")
+    return m
+end
+
+local function put_mini(p, hud, clock, t, dt)
+    if mini and not (mini.w:IsValid() and mini.w:IsInViewport()) then mini = nil end   -- (a level load emptied it)
+    if not mini then
+        if not p or frame % 15 ~= 0 then return end
+        mini = build_mini()
+        if not mini then return end
+    end
+    local m, mc = mini, mini.c
+    m.anim.want = p and 1 or 0
+    anim_step(m.anim, m.box, dt)
+    if not p then
+        m.mode = nil
+        return
+    end
+    -- the screen's top right; a triple screen's (wider than 3:1): its middle one's, where the game's HUD is
+    local right = screen.w / screen.h > 3.0 and screen.w - screen.left or screen.w
+    local sc = math.max(0.6, math.min(3.0, num(hud.scale, 1)))
+    K.set(mc, "pos", string.format("%.0f/%.2f", right, sc), function()
+        m.slot:SetPosition({X = right - MINI_EDGE, Y = MINI_EDGE + 0.0})
+        m.box:SetRenderScale({X = sc, Y = sc})
+    end)
+    local accent = p.accent ~= "-" and p.accent or MODE[p.mode] or RED
+    if m.mode ~= p.mode then m.mode, m.mode_t = p.mode, t end
+    local turn = p.mode == "turn"
+    local glow = turn and (0.5 + 0.5 * math.sin(t * math.pi * 2)) or 0            -- (your turn: the edge breathes)
+    K.set(mc, "edge", accent .. string.format("/%.1f", glow), function()
+        K.outline(m.box, K.lin(accent), 2.0 + 2.0 * glow)
+    end)
+    K.set(mc, "accent", accent, function(v)
+        m.head:SetColorAndOpacity(K.slate(K.lin(v)))
+        m.bar.fill:SetBrushColor(K.lin(v))
+    end)
+    pop(m.head, m.mode_t, t, 0.2, 0.4)
+    K.say(mc, "stage", m.stage, p.stage)
+    local n = utf8.len(p.head or "") or #(p.head or "")
+    K.set(mc, "head_size", n <= 7 and 38 or (n <= 12 and 28 or 20), function(v) K.font(m.head, v, "bold", 30) end)
+    K.say(mc, "head", m.head, p.head)
+    local big = p.big
+    if p.left and clock.when then
+        local left = num(p.left, 0) - math.max(0, t - clock.here) * 1000
+        big = K.left(left)
+        K.bar_set(m.bar, left / num(p.span, 1))
+    end
+    K.show(mc, "bar", m.bar.outer, p.left ~= nil)
+    K.show(mc, "big", m.big, big ~= nil and big ~= "")
+    K.say(mc, "big_t", m.big, big)
+    K.tint(mc, "big_c", m.big, (turn or p.mode == "late") and accent or WHITE)
+    K.show(mc, "line", m.line, p.line ~= nil and p.line ~= "")
+    K.say(mc, "line_t", m.line, p.line)
+end
+
 -- ---------------------------------------------------------------------- for working on it (never for players)
 -- While %APPDATA%\ACR Daily\hud-dev.on exists, hud.lua and hudkit.lua are loaded again when they change on disk (their
 -- widget taken off first), without restarting the game. (Not UE4SS's own hot reload: that one crashed the game.)
@@ -1414,7 +1506,11 @@ local function dev_reload()
     local shown = rawget(_G, "ACRDAILY_HUD_WIDGET")         -- (the one on screen, whichever copy made it)
     if shown and shown:IsValid() then shown:RemoveFromParent() end
     _G.ACRDAILY_HUD_WIDGET = nil
+    local small = rawget(_G, "ACRDAILY_MINI_WIDGET")
+    if small and small:IsValid() then small:RemoveFromParent() end
+    _G.ACRDAILY_MINI_WIDGET = nil
     ui = nil
+    mini = nil
     package.loaded["hudkit"] = nil
     _G.ACRDAILY_HUD_COPY = true
     local ok, fresh = pcall(dofile, HERE .. "hud.lua")
@@ -1469,6 +1565,12 @@ function tick(t)
         _G.ACRDAILY_KEY = nil
         if k then _G.ACRDAILY_FREEKEY = {k = k, at = os.clock()} end
     end
+    -- RANKED's board: the big one on the stage; the small one where it isn't (the app's mini, or the game paused)
+    local gate_p = fresh and data.gate or nil
+    local small = gate_p and (gate_p.mini == "1" or paused(t)) and gate_p or nil
+    if small then measure(t) end
+    put_mini(small, fresh and data.hud or {}, clock, t, dt)
+    if small then gate_p = nil end
     if not fresh or paused(t) then
         if ui and ui.on then
             ui.w:SetVisibility(K.COLLAPSED)
@@ -1490,7 +1592,7 @@ function tick(t)
     local hud = data.hud or {}
     hud.place, hud.scale = hud.place or "dock", hud.scale or "1"
     put_column(ui.col, data.acr, data.note, data.board, data.card, hud, clock, t, dt)
-    put_gate(ui.gate, data.gate, clock, t, dt)
+    put_gate(ui.gate, gate_p, clock, t, dt)
     put_names(ui.names, t)
     if ui.marks then put_marks(ui.marks, t) end
     if ui.minimap then put_minimap(ui.minimap, t) end
