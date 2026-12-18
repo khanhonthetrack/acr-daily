@@ -3435,5 +3435,16 @@
  "GENERAL": "OGÓLNE",
  "Ask me after each stage": "Pytaj mnie po każdym odcinku",
  "A question, a voice message or a comment about your run. Off: no window to skip.": "Pytanie, wiadomość głosowa lub komentarz o twoim przejeździe. Wyłączone: żadnego okna do pomijania.",
- "%d LIVE NOW": "%d TERAZ NA ŻYWO"
+ "%d LIVE NOW": "%d TERAZ NA ŻYWO",
+ "This stage isn't in the game on this PC yet (%s).": "Tego odcinka nie ma jeszcze w grze na tym PC (%s).",
+ "This version of Assetto Corsa Rally is one ACR Daily can't add these stages to yet.": "ACR Daily nie potrafi jeszcze dodać tych odcinków do tej wersji Assetto Corsa Rally.",
+ "Couldn't get the tools that add it to the game: %s": "Nie udało się pobrać narzędzi, które dodają go do gry: %s",
+ "Getting the tools that add it to the game…": "Pobieranie narzędzi, które dodają go do gry…",
+ "Adding it to the game…": "Dodawanie do gry…",
+ "Installed, but not in the game yet.": "Zainstalowany, ale jeszcze nie w grze.",
+ "Close Assetto Corsa Rally: ACR Daily then adds it to the game.": "Zamknij Assetto Corsa Rally: ACR Daily doda go wtedy do gry.",
+ "%s is on %s: it is installed, but not in the game yet.\n\nClose Assetto Corsa Rally: ACR Daily then adds it to the game (DOWNLOADS shows how it goes). Then click DRIVE again.": "%s jest na %s: jest zainstalowany, ale jeszcze nie w grze.\n\nZamknij Assetto Corsa Rally: ACR Daily doda go wtedy do gry (POBRANIA pokazuje postęp). Potem kliknij ponownie JEDŹ.",
+ "%s is on %s: it is installed, but not in the game yet. ACR Daily is adding it now (DOWNLOADS shows how it goes): click DRIVE again once it is done.": "%s jest na %s: jest zainstalowany, ale jeszcze nie w grze. ACR Daily dodaje go teraz (POBRANIA pokazuje postęp): kliknij ponownie JEDŹ, gdy skończy.",
+ "%s is on %s: it is installed, but not in the game yet.\n\n%s": "%s jest na %s: jest zainstalowany, ale jeszcze nie w grze.\n\n%s",
+ "If it is a community track, DOWNLOADS installs it and adds it to the game. Then click DRIVE again.": "Jeśli to trasa społeczności, POBRANIA ją zainstaluje i doda do gry. Potem kliknij ponownie JEDŹ."
 }

@@ -3329,5 +3329,16 @@
  "GENERAL": "常规",
  "Ask me after each stage": "每个赛段后询问我",
  "A question, a voice message or a comment about your run. Off: no window to skip.": "关于本次比赛的问题、语音留言或评论。关闭后不再弹出需要跳过的窗口。",
- "%d LIVE NOW": "%d 人在线"
+ "%d LIVE NOW": "%d 人在线",
+ "This stage isn't in the game on this PC yet (%s).": "这个赛段在这台电脑的游戏里还没有（%s）。",
+ "This version of Assetto Corsa Rally is one ACR Daily can't add these stages to yet.": "ACR Daily 还无法把这些赛段加入这个版本的 Assetto Corsa Rally。",
+ "Couldn't get the tools that add it to the game: %s": "无法获取把它加入游戏的工具：%s",
+ "Getting the tools that add it to the game…": "正在获取把它加入游戏的工具…",
+ "Adding it to the game…": "正在加入游戏…",
+ "Installed, but not in the game yet.": "已安装，但还没有加入游戏。",
+ "Close Assetto Corsa Rally: ACR Daily then adds it to the game.": "关闭 Assetto Corsa Rally：ACR Daily 随后会把它加入游戏。",
+ "%s is on %s: it is installed, but not in the game yet.\n\nClose Assetto Corsa Rally: ACR Daily then adds it to the game (DOWNLOADS shows how it goes). Then click DRIVE again.": "%s 在 %s 上：已安装，但还没有加入游戏。\n\n关闭 Assetto Corsa Rally：ACR Daily 随后会把它加入游戏（“下载”会显示进度）。然后再次点击“出发”。",
+ "%s is on %s: it is installed, but not in the game yet. ACR Daily is adding it now (DOWNLOADS shows how it goes): click DRIVE again once it is done.": "%s 在 %s 上：已安装，但还没有加入游戏。ACR Daily 正在把它加入游戏（“下载”会显示进度）：完成后再次点击“出发”。",
+ "%s is on %s: it is installed, but not in the game yet.\n\n%s": "%s 在 %s 上：已安装，但还没有加入游戏。\n\n%s",
+ "If it is a community track, DOWNLOADS installs it and adds it to the game. Then click DRIVE again.": "如果是社区赛道，“下载”会安装它并把它加入游戏。然后再次点击“出发”。"
 }

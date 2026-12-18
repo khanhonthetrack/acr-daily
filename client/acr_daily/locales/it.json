@@ -3385,5 +3385,16 @@
  "GENERAL": "GENERALE",
  "Ask me after each stage": "Chiedimi dopo ogni prova",
  "A question, a voice message or a comment about your run. Off: no window to skip.": "Una domanda, un messaggio vocale o un commento sulla tua prova. Disattivato: nessuna finestra da saltare.",
- "%d LIVE NOW": "%d LIVE ORA"
+ "%d LIVE NOW": "%d LIVE ORA",
+ "This stage isn't in the game on this PC yet (%s).": "Questa prova non è ancora nel gioco su questo PC (%s).",
+ "This version of Assetto Corsa Rally is one ACR Daily can't add these stages to yet.": "ACR Daily non può ancora aggiungere queste prove a questa versione di Assetto Corsa Rally.",
+ "Couldn't get the tools that add it to the game: %s": "Impossibile scaricare gli strumenti che la aggiungono al gioco: %s",
+ "Getting the tools that add it to the game…": "Download degli strumenti che la aggiungono al gioco…",
+ "Adding it to the game…": "Aggiunta al gioco…",
+ "Installed, but not in the game yet.": "Installata, ma non ancora nel gioco.",
+ "Close Assetto Corsa Rally: ACR Daily then adds it to the game.": "Chiudi Assetto Corsa Rally: ACR Daily la aggiungerà allora al gioco.",
+ "%s is on %s: it is installed, but not in the game yet.\n\nClose Assetto Corsa Rally: ACR Daily then adds it to the game (DOWNLOADS shows how it goes). Then click DRIVE again.": "%s è su %s: è installata, ma non ancora nel gioco.\n\nChiudi Assetto Corsa Rally: ACR Daily la aggiungerà allora al gioco (DOWNLOAD mostra come procede). Poi clicca di nuovo su GUIDA.",
+ "%s is on %s: it is installed, but not in the game yet. ACR Daily is adding it now (DOWNLOADS shows how it goes): click DRIVE again once it is done.": "%s è su %s: è installata, ma non ancora nel gioco. ACR Daily la sta aggiungendo ora (DOWNLOAD mostra come procede): clicca di nuovo su GUIDA quando ha finito.",
+ "%s is on %s: it is installed, but not in the game yet.\n\n%s": "%s è su %s: è installata, ma non ancora nel gioco.\n\n%s",
+ "If it is a community track, DOWNLOADS installs it and adds it to the game. Then click DRIVE again.": "Se è una prova della community, DOWNLOAD la installa e la aggiunge al gioco. Poi clicca di nuovo su GUIDA."
 }

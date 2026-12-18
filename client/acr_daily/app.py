@@ -2310,6 +2310,12 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         d['ingame_setup'] = None                   # (set up in the save: the save's check, _official_found)
         try:
             (rallyweekend if weekend else saveslot).write_daily(ch)
+        except rallyweekend.NotInGame as e:            # (not "set it up by hand": the game hasn't it either)
+            from .ttui import NOT_IN_GAME_HINT
+            messagebox.showwarning('ACR Daily', '%s\n\n%s%s' % (e, NOT_IN_GAME_HINT, self._stake_stands(slot, '\n\n')))
+            if hasattr(self, 'lists_retry'):
+                self.lists_retry()
+            return
         except saveslot.SaveError as e:
             messagebox.showwarning('ACR Daily', _('%s\n\nSet it up by hand: %s · %s · %s%s') % (e, ch['track'], ch['car'], conditions(ch),
                                                                                       self._stake_stands(slot, '\n\n')))
