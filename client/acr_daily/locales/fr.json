@@ -3606,5 +3606,8 @@
  "DRIVE ANYWAY": "ROULER QUAND MÊME",
  "Drive the test anyway?": "Faire le test quand même ?",
  "Your rally in progress in the game (%d of %d stages driven) will be closed: the test sets up its own stage. The stages you drove stay counted.": "Ton rallye en cours dans le jeu (%d spéciales sur %d faites) sera fermé : le test prépare sa propre spéciale. Les spéciales faites restent comptées.",
- "Your rally in progress in the game will be closed: the test sets up its own stage.": "Ton rallye en cours dans le jeu sera fermé : le test prépare sa propre spéciale."
+ "Your rally in progress in the game will be closed: the test sets up its own stage.": "Ton rallye en cours dans le jeu sera fermé : le test prépare sa propre spéciale.",
+ "OPEN GAME FOLDER": "OUVRIR LE DOSSIER DU JEU",
+ "Downloads, commentary and licence stages: %s": "Téléchargements, commentaires et spéciales de licence : %s",
+ "Installed tracks, cars and liveries stay in the game's folder: %s": "Les tracés, voitures et livrées installés restent dans le dossier du jeu : %s"
 }

@@ -281,8 +281,10 @@ def result_row(ig, e, i):
     else:
         you, fg = '–', MUTED
     cell = _ig_ranked().cell
+    # (each in its column: a long name or list of places ran over the next ones, #157)
     return box(row(cell(liverally.day_hm(e['starts']), 200, f='bold', fg=WHITE), cell(e.get('name') or '', 380, fg=WHITE),
-                   cell(e.get('rally') or '', 200), cell(str(e.get('drivers') or 0), 100, j=2), sp(30), size(win, fill=1),
+                   sp(16), _ig_ranked().place_cell(e.get('rally') or '', 200), cell(str(e.get('drivers') or 0), 100, j=2),
+                   sp(30), size(win, fill=1, clip=True),
                    cell(you, 180, f='bold', fg=fg),
                    size(row(sp(fill=1), quiet(tab_id(T, 'report', _key_arg(key)), _('RESULTS  ›'))), w=200), va='c'),
                bg=_ig_ranked().line_bg(i, bool(me)), p=[12, 6, 12, 6])

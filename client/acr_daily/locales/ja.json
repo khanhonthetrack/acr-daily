@@ -3550,5 +3550,8 @@
  "DRIVE ANYWAY": "それでも走る",
  "Drive the test anyway?": "それでもテストを走りますか？",
  "Your rally in progress in the game (%d of %d stages driven) will be closed: the test sets up its own stage. The stages you drove stay counted.": "ゲームで進行中のラリー (%d / %d ステージ走行済み) は閉じられます: テストは専用のステージを設定します。走行済みのステージは記録されたままです。",
- "Your rally in progress in the game will be closed: the test sets up its own stage.": "ゲームで進行中のラリーは閉じられます: テストは専用のステージを設定します。"
+ "Your rally in progress in the game will be closed: the test sets up its own stage.": "ゲームで進行中のラリーは閉じられます: テストは専用のステージを設定します。",
+ "OPEN GAME FOLDER": "ゲームのフォルダーを開く",
+ "Downloads, commentary and licence stages: %s": "ダウンロード、実況、ライセンスのステージ：%s",
+ "Installed tracks, cars and liveries stay in the game's folder: %s": "インストール済みのコース、車、カラーリングはゲームのフォルダーに残ります：%s"
 }

@@ -3606,5 +3606,8 @@
  "DRIVE ANYWAY": "CORRER DE TODOS MODOS",
  "Drive the test anyway?": "¿Correr la prueba de todos modos?",
  "Your rally in progress in the game (%d of %d stages driven) will be closed: the test sets up its own stage. The stages you drove stay counted.": "Se cerrará tu rally en curso en el juego (%d de %d tramos hechos): la prueba prepara su propio tramo. Los tramos que hiciste siguen contando.",
- "Your rally in progress in the game will be closed: the test sets up its own stage.": "Se cerrará tu rally en curso en el juego: la prueba prepara su propio tramo."
+ "Your rally in progress in the game will be closed: the test sets up its own stage.": "Se cerrará tu rally en curso en el juego: la prueba prepara su propio tramo.",
+ "OPEN GAME FOLDER": "ABRIR CARPETA DEL JUEGO",
+ "Downloads, commentary and licence stages: %s": "Descargas, comentarios y tramos de licencia: %s",
+ "Installed tracks, cars and liveries stay in the game's folder: %s": "Los trazados, coches y decoraciones instalados se quedan en la carpeta del juego: %s"
 }

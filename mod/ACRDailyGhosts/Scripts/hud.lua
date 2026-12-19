@@ -9,9 +9,9 @@
 --           Daily's red D, whether the run counts, the place at the last split, one line (the gap to P1)
 --   note    under it: what must be done now (save your time...), with a bar while the time is on its way
 --   board   under it: the split's standings, its rows one after another
---   gate    RANKED's start board, top middle under the game's km bar: the series' logo, one word, the time left
---           draining, whose turn, three of the queue; off the stage or with the game paused (gate mini = 1), a small
---           one in the top right corner instead (put_mini), so the time to your turn is always in sight
+--   gate    RANKED's start board, top right: the series' logo, one word, the time left draining, whose turn, three of
+--           the queue; off the stage or with the game paused (gate mini = 1), a small one in the bottom right corner
+--           instead (put_mini), so the time to your turn is always in sight
 --   (track, the ticks under the game's km bar for the others and the ghosts: taken out 19 Nov 2026, the user: "remove
 --   this stage addon trackers altogether"; a feed that still sends it is ignored)
 --
@@ -460,10 +460,10 @@ local function build_gate(r)
     local box = K.panel(tree, {fill = PANEL, alpha = 0.86, radius = 6, outline = RED, outline_w = 2})
     local slot = r.canvas:AddChildToCanvas(box)
     slot:SetAutoSize(true)
-    slot:SetAnchors({Minimum = {X = 0.5, Y = 0.0}, Maximum = {X = 0.5, Y = 0.0}})
-    slot:SetAlignment({X = 0.5, Y = 0.0})
-    slot:SetPosition({X = 0.0, Y = BAR.y + 30.0})
-    local G = {box = box, slot = slot, anim = anim(0, -40, 0.42, 0.25)}
+    slot:SetAnchors({Minimum = {X = 0.0, Y = 0.0}, Maximum = {X = 0.0, Y = 0.0}})    -- (placed by place_gate)
+    slot:SetAlignment({X = 1.0, Y = 0.0})
+    slot:SetPosition({X = 1920.0 - 24.0, Y = 24.0})
+    local G = {box = box, slot = slot, anim = anim(40, 0, 0.42, 0.25)}
     local body = K.vbox(tree)
     box:SetContent(K.size(tree, body, GATE_W, nil))
     -- logo | the series, the stage
@@ -1288,9 +1288,17 @@ local MODE = {ready = RED, wait = RED, turn = GREEN, ["break"] = AMBER, late = O
 -- WATCH on meanwhile (p.side): the board smaller at the right edge, a little under the middle, not over the broadcast's
 -- driver bar or its tower (the user, 28 Nov 2026: "could be a bit smaller, on the side ... not to cover the main screen")
 local GATE_SIDE = 0.6
+-- On the stage (the start line, after the finish, the break): the top right corner, a little smaller. In the middle
+-- under the km bar it covered the road and the game's start countdown ("I can't see shit especially if i am trying to
+-- stop at the marshal", #158, 18 Dec 2026). A triple screen's (wider than 3:1): its middle one's, as the small board.
+local GATE_TOP, GATE_EDGE = 0.8, 24
+local function gate_right()
+    return screen.w / screen.h > 3.0 and screen.w - screen.left or screen.w
+end
 local function place_gate(G, side)
-    if G.side == side then return end
-    G.side = side
+    local right = gate_right()
+    if G.side == side and (side or G.right == right) then return end
+    G.side, G.right = side, right
     pcall(function()
         if side then
             G.slot:SetAnchors({Minimum = {X = 1.0, Y = 0.5}, Maximum = {X = 1.0, Y = 0.5}})
@@ -1300,12 +1308,12 @@ local function place_gate(G, side)
             G.box:SetRenderScale({X = GATE_SIDE, Y = GATE_SIDE})
             G.anim.dx, G.anim.dy = 40, 0
         else
-            G.slot:SetAnchors({Minimum = {X = 0.5, Y = 0.0}, Maximum = {X = 0.5, Y = 0.0}})
-            G.slot:SetAlignment({X = 0.5, Y = 0.0})
-            G.slot:SetPosition({X = 0.0, Y = BAR.y + 30.0})
-            G.box:SetRenderTransformPivot({X = 0.5, Y = 0.0})
-            G.box:SetRenderScale({X = 1.0, Y = 1.0})
-            G.anim.dx, G.anim.dy = 0, -40
+            G.slot:SetAnchors({Minimum = {X = 0.0, Y = 0.0}, Maximum = {X = 0.0, Y = 0.0}})
+            G.slot:SetAlignment({X = 1.0, Y = 0.0})
+            G.slot:SetPosition({X = right - GATE_EDGE, Y = GATE_EDGE + 0.0})
+            G.box:SetRenderTransformPivot({X = 1.0, Y = 0.0})
+            G.box:SetRenderScale({X = GATE_TOP, Y = GATE_TOP})
+            G.anim.dx, G.anim.dy = 40, 0
         end
         G.anim.drawn = nil                             -- (its slide set again from the new side)
     end)
@@ -1388,10 +1396,10 @@ local function put_gate(G, p, clock, t, dt)
 end
 
 -- RANKED's small board: where the big one isn't (the game's PAUSE menu over the stage, the results screen, the Service
--- Park, a stage loading: the app says mini = 1 off the stage), a small one in the top right corner, so the time to your
+-- Park, a stage loading: the app says mini = 1 off the stage), a small one in the bottom right corner, so the time to your
 -- turn is always in sight (the user, 18 Dec 2026: "you should always see the timer and know when you're next", above
 -- all with the game's automatic start, no drive from the Service Park to the line). On triple screens (wider than 3:1)
--- the top right of the middle screen. Its own widget, over the game's menus (z MINI_Z), so it stays up while the game
+-- the bottom right of the middle screen. Its own widget, over the game's menus (z MINI_Z), so it stays up while the game
 -- is paused and everything else of ours is put away. The stage, one word, the countdown, its bar, one line.
 local MINI_W, MINI_Z, MINI_EDGE = 320, 60, 24
 local mini = nil
@@ -1403,9 +1411,9 @@ local function build_mini()
     local slot = r.canvas:AddChildToCanvas(box)
     slot:SetAutoSize(true)
     slot:SetAnchors({Minimum = {X = 0.0, Y = 0.0}, Maximum = {X = 0.0, Y = 0.0}})
-    slot:SetAlignment({X = 1.0, Y = 0.0})
-    slot:SetPosition({X = 1920.0 - MINI_EDGE, Y = MINI_EDGE + 0.0})
-    box:SetRenderTransformPivot({X = 1.0, Y = 0.0})
+    slot:SetAlignment({X = 1.0, Y = 1.0})
+    slot:SetPosition({X = 1920.0 - MINI_EDGE, Y = 1080.0 - MINI_EDGE})
+    box:SetRenderTransformPivot({X = 1.0, Y = 1.0})
     local body = K.vbox(tree)
     box:SetContent(K.size(tree, body, MINI_W, nil))
     local m = {w = r.w, box = box, slot = slot, anim = anim(30, 0, 0.3, 0.2), c = {}}
@@ -1441,11 +1449,12 @@ local function put_mini(p, hud, clock, t, dt)
         m.mode = nil
         return
     end
-    -- the screen's top right; a triple screen's (wider than 3:1): its middle one's, where the game's HUD is
-    local right = screen.w / screen.h > 3.0 and screen.w - screen.left or screen.w
+    -- the screen's bottom right; a triple screen's (wider than 3:1): its middle one's, where the game's HUD is. (Top
+    -- right, it covered the Service Park's repair times: "bottom right seems clear of info", #158, 19 Dec 2026)
+    local right = gate_right()
     local sc = math.max(0.6, math.min(3.0, num(hud.scale, 1)))
-    K.set(mc, "pos", string.format("%.0f/%.2f", right, sc), function()
-        m.slot:SetPosition({X = right - MINI_EDGE, Y = MINI_EDGE + 0.0})
+    K.set(mc, "pos", string.format("%.0f/%.0f/%.2f", right, screen.h, sc), function()
+        m.slot:SetPosition({X = right - MINI_EDGE, Y = screen.h - MINI_EDGE})
         m.box:SetRenderScale({X = sc, Y = sc})
     end)
     local accent = p.accent ~= "-" and p.accent or MODE[p.mode] or RED

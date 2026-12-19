@@ -3550,5 +3550,8 @@
  "DRIVE ANYWAY": "仍然出发",
  "Drive the test anyway?": "仍然进行测试吗？",
  "Your rally in progress in the game (%d of %d stages driven) will be closed: the test sets up its own stage. The stages you drove stay counted.": "游戏中正在进行的拉力赛（已跑 %d / %d 个赛段）将被关闭：测试会设置它自己的赛段。已跑的赛段仍然计入。",
- "Your rally in progress in the game will be closed: the test sets up its own stage.": "游戏中正在进行的拉力赛将被关闭：测试会设置它自己的赛段。"
+ "Your rally in progress in the game will be closed: the test sets up its own stage.": "游戏中正在进行的拉力赛将被关闭：测试会设置它自己的赛段。",
+ "OPEN GAME FOLDER": "打开游戏文件夹",
+ "Downloads, commentary and licence stages: %s": "下载内容、解说和执照赛段：%s",
+ "Installed tracks, cars and liveries stay in the game's folder: %s": "已安装的赛道、赛车和涂装保留在游戏文件夹中：%s"
 }

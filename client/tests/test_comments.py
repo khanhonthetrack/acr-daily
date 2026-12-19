@@ -294,6 +294,52 @@ class Offers(unittest.TestCase):
         a.api.comment.assert_called_once_with('event:7/0', None, mock.ANY, 0)
         self.assertEqual(a.quiz['on'], 'event:7/1')
 
+    def test_a_ranked_sessions_interviews_after_it(self):
+        """#159: no interview in a ranked session's break; once it is over, each stage's, SS1 first."""
+        from acr_daily import questionnaire
+        a = bare_app()
+        run = a.league_run = {'ev': {'id': 7, 'kind': 'live', 'stages': [{}, {}, {}]}, 'no': 0}
+
+        def stage(k, early=False):
+            questionnaire.offer(a, {'on': 'event:7/%d' % k, 'what': 'SS%d' % (k + 1), 'kind': 'live',
+                                    'short': 'SS%d' % (k + 1)}, early=early)
+        stage(0, early=True)
+        stage(0)
+        self.assertIsNone(questionnaire.pending(a), 'SS1 done, SS2 to come: none in the break')
+        stage(1)
+        self.assertIsNone(questionnaire.pending(a))
+        self.assertEqual([o['on'] for o, _t in a.quiz_held], ['event:7/0', 'event:7/1'])
+        self.assertFalse(a.quiz_held[0][0]['_early'], 'the run on the server by now')
+        stage(2)                                                   # (the last: the session over)
+        self.assertEqual(questionnaire.pending(a)['on'], 'event:7/0')
+        self.assertTrue(a.quiz['ready'])
+        questionnaire.later(a)
+        self.assertEqual(questionnaire.pending(a)['on'], 'event:7/1')
+        questionnaire.later(a)
+        self.assertEqual(questionnaire.pending(a)['on'], 'event:7/2')
+        questionnaire.later(a)
+        self.assertIsNone(questionnaire.pending(a))
+        self.assertIsNotNone(run)
+
+    def test_a_ranked_dnf_ends_the_wait(self):
+        from acr_daily import questionnaire
+        a = bare_app()
+        a.league_run = {'ev': {'id': 7, 'kind': 'live', 'stages': [{}, {}, {}]}, 'no': 0}
+        questionnaire.offer(a, {'on': 'event:7/0', 'what': 'SS1', 'kind': 'live', 'short': 'SS1'})
+        questionnaire.offer(a, {'on': 'event:7/1', 'what': 'SS2 · DNF', 'kind': 'live', 'short': 'SS2'})
+        self.assertIsNone(questionnaire.pending(a))
+        a.league_run['over'] = True                                # (leagueui._league_failed)
+        self.assertEqual(questionnaire.pending(a)['on'], 'event:7/0')
+
+    def test_a_ranked_sessions_interviews_off_in_settings(self):
+        from acr_daily import questionnaire
+        a = bare_app()
+        a.s['interview'] = False
+        a.league_run = {'ev': {'id': 7, 'kind': 'live', 'stages': [{}, {}]}, 'no': 0}
+        questionnaire.offer(a, {'on': 'event:7/0', 'what': 'SS1', 'kind': 'live', 'short': 'SS1'})
+        a.league_run['over'] = True
+        self.assertIsNone(questionnaire.pending(a))
+
     def test_over_the_stage_after_the_finish_not_while_driving(self):
         """Over the results screen (the stage overlay), with the line typed in the mod's box (TYPE); never while a run
         is on, nor in WATCH."""

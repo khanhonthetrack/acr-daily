@@ -36,6 +36,7 @@ TABS = (('comm', _('COMMENTARY')), ('tracks', _('TRACKS')), ('cars', _('CARS')),
 SIZE = (900, 720)
 TICK_MS = 400
 LV_PAGE = 30                    # liveries shown at a time (SHOW MORE)
+SIZES_S = 30                    # what the downloads' folder and the game's ~mods hold: measured again at most this often
 TILE, TILES = (268, 151), 3     # LIVERIES: a picture's size, how many beside each other
 THUMB = (112, 63)
 LICENCE_GB = 18                 # a licence's fifteen stages (remix.STAGE_GB)
@@ -638,6 +639,11 @@ class DownloadsPage:
         self.change = launcher._button(where, _('CHANGE FOLDER'), self.change_folder, size=10)
         self.change.pack(side='right', padx=(8, 0))
         launcher._button(where, _('OPEN'), self.open_folder, size=10).pack(side='right', padx=(12, 0))
+        # (and where what's installed is: the game's own folder; a player who moved the downloads off a full C: found
+        # the community folder empty and asked where the tracks were, #160)
+        self.open_game = launcher._button(where, _('OPEN GAME FOLDER'), self.open_game_folder, size=10)
+        self.open_game.pack(side='right', padx=(12, 0))
+        self._sizes, self._sized = None, -1e9
         self.where = tk.Label(where, text='', bg=BG, fg=SOFT, font=(self.font, 10), anchor='w', justify='left',
                               wraplength=round(560 * self.k))
         self.where.pack(side='left', fill='x', expand=True)
@@ -668,6 +674,38 @@ class DownloadsPage:
         except (AttributeError, OSError):
             self.d.moved = (dlfolder.ready() or _("Couldn't open %s.") % dlfolder.root(), False)
             self._foot()
+
+    def _mods(self):
+        """The game's folder of what is installed (its ~mods), or None (no game found)."""
+        game = getattr(self.app, '_community_game', None)
+        return os.path.join(game, 'acr', 'Content', 'Paks', '~mods') if game else None
+
+    def open_game_folder(self):
+        p = self._mods()
+        try:
+            os.startfile(p if p and os.path.isdir(p) else os.path.dirname(p or ''))
+        except (AttributeError, OSError, TypeError):
+            self.d.moved = (_("Couldn't open %s.") % (p or '~mods'), False)
+            self._foot()
+
+    def _measure(self):
+        """(a thread, every SIZES_S at most) What the downloads' folder and the game's ~mods hold, for the line."""
+        mods = self._mods()
+        try:
+            here = sum(e.stat().st_size for e in os.scandir(mods) if e.is_file()) if mods and os.path.isdir(mods) else 0
+        except OSError:
+            here = 0
+        self._sizes = (dlfolder.size(), mods, here)
+
+    def where_text(self):
+        """Where the downloads are, and where what is installed is (#160), with what each holds."""
+        s = getattr(self, '_sizes', None)
+        dl = _size(s[0]) if s else ''
+        words = _('Downloads, commentary and licence stages: %s') % dlfolder.root() + ('  (%s)' % dl if dl else '')
+        if s and s[1]:
+            words += '\n' + _("Installed tracks, cars and liveries stay in the game's folder: %s") % s[1] + \
+                ('  (%s)' % _size(s[2]) if s[2] else '')
+        return words
 
     def change_folder(self):
         from tkinter import filedialog, messagebox
@@ -1060,7 +1098,10 @@ class DownloadsPage:
         c = self.d.current()
         gone = dlfolder.ready()
         said, well = self.d.moved or ('', True)
-        self.where.configure(text=gone or said or _('Downloads folder: %s') % dlfolder.root(), fg=BAD if gone or not well else SOFT)
+        if time.monotonic() - self._sized > SIZES_S and not self.d.active():
+            self._sized = time.monotonic()
+            threading.Thread(target=self._measure, daemon=True).start()
+        self.where.configure(text=gone or said or self.where_text(), fg=BAD if gone or not well else SOFT)
         if c is None:
             self.now_name.configure(text=_('Nothing is downloading'), fg=FG2)
             self.now_words.configure(text=_('Pick as many as you want: they are done one after another.'))

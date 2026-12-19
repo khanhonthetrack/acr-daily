@@ -3550,5 +3550,8 @@
  "DRIVE ANYWAY": "VEZESS MÉGIS",
  "Drive the test anyway?": "Mégis lefutod a tesztet?",
  "Your rally in progress in the game (%d of %d stages driven) will be closed: the test sets up its own stage. The stages you drove stay counted.": "A játékban folyamatban lévő ralid (%d / %d szakasz kész) bezárul: a teszt saját szakaszt állít be. A teljesített szakaszaid számítanak.",
- "Your rally in progress in the game will be closed: the test sets up its own stage.": "A játékban folyamatban lévő ralid bezárul: a teszt saját szakaszt állít be."
+ "Your rally in progress in the game will be closed: the test sets up its own stage.": "A játékban folyamatban lévő ralid bezárul: a teszt saját szakaszt állít be.",
+ "OPEN GAME FOLDER": "JÁTÉKMAPPA MEGNYITÁSA",
+ "Downloads, commentary and licence stages: %s": "Letöltések, kommentár és licencszakaszok: %s",
+ "Installed tracks, cars and liveries stay in the game's folder: %s": "A telepített pályák, autók és festések a játék mappájában maradnak: %s"
 }

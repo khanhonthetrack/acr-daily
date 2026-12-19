@@ -160,6 +160,32 @@ class Folder(Base):
         self.assertEqual((dlfolder.root(), dlfolder.ready()), (third, None))
 
 
+class Where(Base):
+    """#160: the line by CHANGE FOLDER says where the downloads are and where what's installed is (the game's folder),
+    with what each holds."""
+
+    def test_both_places_and_their_sizes(self):
+        game = os.path.join(self.top, 'game')
+        self.put(game, {'acr/Content/Paks/~mods/zz_london_P.pak': b'p' * 3000, 'acr/Content/Paks/~mods/zz_london_P.utoc': b'u'})
+        page = downloads.DownloadsPage.__new__(downloads.DownloadsPage)
+        page.app = NS(_community_game=game)
+        self.assertIn(self.home, page.where_text())           # (not measured yet: the folders without sizes)
+        page._measure()
+        mods = os.path.join(game, 'acr', 'Content', 'Paks', '~mods')
+        self.assertEqual(page._sizes, (dlfolder.size(), mods, 3001))
+        lines = page.where_text().split('\n')
+        self.assertEqual(len(lines), 2)
+        self.assertIn(self.home, lines[0])
+        self.assertIn(mods, lines[1])
+        self.assertIn("game's folder", lines[1])
+
+    def test_no_game_found(self):
+        page = downloads.DownloadsPage.__new__(downloads.DownloadsPage)
+        page.app = NS(_community_game=None)
+        page._measure()
+        self.assertEqual(len(page.where_text().split('\n')), 1)
+
+
 class Page(Base):
     """The download manager's side: not while something goes, the line waiting for it."""
     def setUp(self):

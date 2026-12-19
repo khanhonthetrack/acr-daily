@@ -140,8 +140,60 @@ def driver(d, fg=SOFT, bold=False, sz=17):
     return row(mark, team, txt(d.get('name') or '?', sz, 'bold' if bold else 'semi', fg, va='c'))
 
 
+def _em(c):
+    """About how wide a letter is in the game's font (Rajdhani), in em: on the wide side, so what's said to fit fits."""
+    if '⺀' <= c <= '鿿' or '＀' <= c <= '￯' or '　' <= c <= '〿' or '가' <= c <= '힯':
+        return 1.0                               # (Japanese, Chinese, Korean)
+    if c in ' .,:;·\'!|il1jtfrI()[]':
+        return 0.3
+    if c in 'mwMW@%#&':
+        return 0.8
+    if c.isupper() or c.isdigit():
+        return 0.58
+    return 0.48
+
+
+def fit(s, w, sz=17, f='semi'):
+    """s cut to what fits w (the game's units) at size sz, ending in '…' when cut. The mod's words don't stop at their
+    box, so a long event name ran over the next column (#157, strandedcomrade, 19 Dec 2026)."""
+    s = '' if s is None else str(s)
+    # (the game draws a size larger than its number: both names of #157, ~325 by the letters' widths, ran just over
+    # their 380)
+    k = 1.25 * (1.06 if f == 'bold' else 1.0)
+    room = w / (sz * k)
+    if sum(_em(c) for c in s) <= room:
+        return s
+    out, used = '', _em('…')
+    for c in s:
+        if used + _em(c) > room:
+            break
+        out, used = out + c, used + _em(c)
+    return out.rstrip(' ·,-') + '…'
+
+
+def places(s, w, sz=17, f='semi'):
+    """A list of places ("Alsace · Costa Brava · London") as it fits w: whole, or the first and how many more ("Alsace
+    +5"), or that cut (#157)."""
+    s = '' if s is None else str(s)
+    if fit(s, w, sz, f) == s:
+        return s
+    parts = [p.strip() for p in s.split('·') if p.strip()]
+    if len(parts) < 2:
+        return fit(s, w, sz, f)
+    more = '  +%d' % (len(parts) - 1)
+    return fit(parts[0], w - 1.25 * sz * sum(_em(c) for c in more), sz, f) + more
+
+
 def cell(s, w, sz=17, f='semi', fg=SOFT, j=0, **o):
+    """Words in a column w wide: cut to fit it (fit), and the box clips anything still over its edge."""
+    if w:
+        return size(txt(fit(s, w, sz, f), sz, f, fg, j=j), w=w, clip=True, **o)
     return size(txt(s, sz, f, fg, j=j), w=w, **o)
+
+
+def place_cell(s, w, sz=17, f='semi', fg=SOFT, **o):
+    """An event's places in a column w wide (places)."""
+    return size(txt(places(s, w, sz, f), sz, f, fg), w=w, clip=True, **o)
 
 
 def head_cell(s, w, j=0, **o):
@@ -676,10 +728,11 @@ def results_list(ig, info):
             you, fg = {'dnf': _('DNF'), 'dsq': _('DSQ')}.get(me.get('status'), '–'), BAD
         else:
             you, fg = '–', MUTED
-        series = row(logo(s['series'], 64, 36) and size(logo(s['series'], 64, 36), pad=[0, 0, 10, 0]),
-                     txt(a._lr_series_name(s['series']), 17, 'semi', SOFT, va='c'))
+        pic = logo(s['series'], 64, 36)
+        series = row(pic and size(pic, pad=[0, 0, 10, 0]),
+                     txt(fit(a._lr_series_name(s['series']), 320 - (74 if pic else 0) - 10), 17, 'semi', SOFT, va='c'))
         out.append(box(row(cell(('• ' if mine else '') + when, 200, f='bold', fg=GOOD if mine else WHITE),
-                           size(series, w=320), cell(s.get('rally') or '', 200),
+                           size(series, w=320, clip=True), place_cell(s.get('rally') or '', 200),
                            cell(str(s.get('drivers') or 0), 120, j=2), sp(30), size(win, fill=1),
                            cell(you, 180, f='bold', fg=fg),
                            size(row(sp(fill=1), quiet(tab_id(TAB, 'report', _key_arg(key)), _('RESULTS  ›'))), w=200),
