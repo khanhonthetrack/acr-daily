@@ -628,11 +628,21 @@ def restore_latest():
 
 
 SET_UP_AT = None      # when the app last started the game with a set-up of its own in the save (launch_game(set_up=True))
+# DRIVE pressed on the phone's pages (phonelink.py): the game started once the phone's stream is up, on its screen.
+# fn(start) -> True when it holds the start (start() then later), else the game starts now.
+LAUNCH_GATE = None
 
 
 def launch_game(set_up=False):
     """Start the game through Steam. set_up: the app has just put a set-up in the save (DRIVE / CONTINUE the old way):
     the stages the game is then taken to count (the mod takes it from ingame-app.txt's 'own': appui.lua)."""
+    gate = LAUNCH_GATE
+    if gate is not None and gate(lambda: _launch(set_up)):
+        return
+    _launch(set_up)
+
+
+def _launch(set_up):
     global SET_UP_AT, LAUNCHED_AT
     import time
     LAUNCHED_AT = time.time()                     # (restartwin.py: the game started again by the app)

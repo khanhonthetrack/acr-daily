@@ -2241,8 +2241,15 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         """Send a DRIVE to the running game (ingamedrive.py). If it can't be done there, why is said and the old way
         offered (close the game, set it up in the save, start it again): in the game when DRIVE was pressed there,
         else in the window."""
+        if phonelink.hold(self, lambda: self.ingame_drive(setup, ok, what, old_way, offer_restart), what):
+            return                                 # (pressed on the phone's pages: once its stream is up, phonelink.py)
         ig = self.ingame_app
         from_game = ig.shown or phonelink.pending(self)   # (a phone's DRIVE: asked in the game, which the phone streams)
+        done = ok
+
+        def ok():
+            done()
+            phonelink.note(self, 'ready', _('%s set up in the game. At the Service Park: START STAGE.') % what)
 
         def fail(why):
             if phonelink.retry(self, why):         # (a phone's, the game just started: not in its main menu yet)

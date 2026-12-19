@@ -63,7 +63,8 @@ PAGES = {'home': 'ig_home', 'events': 'ig_events', 'daily': 'ig_daily', 'tt': 'i
          'live': 'ig_ranked', 'comp': 'ig_comp', 'watch': 'ig_watchlist', 'interviews': 'ig_interviews',
          'watchtabs': 'ig_watchtabs', 'inbox': 'ig_inbox',
          'profile': 'ig_profile', 'settings': 'ig_settings', 'replay': 'ig_replay',
-         'prep': 'ig_prep', 'career': 'ig_career', 'practice': 'ig_practice'}   # (prep: DRIVE's set-up screen, no tab)
+         'prep': 'ig_prep', 'career': 'ig_career', 'practice': 'ig_practice',   # (prep: DRIVE's set-up screen, no tab)
+         'downloads': 'ig_downloads'}   # (the phone's DOWNLOADS, phonelink.py: not a tab in the game, its downloads are the app's)
 EVENT_SUBS = ('daily', 'tt', 'copilot')
 PRACTICE_SUBS = ('career',)             # (LICENCES, ig_career.py: PRACTICE lit in the header)
 # WATCH's sub-tabs (the user, 4 Dec 2026: "Inside Watch you can have three tabs. One is LIVE. Next is REPLAY (instead of
@@ -263,6 +264,9 @@ class InGameApp:
         self.nav = None              # the game's menu buttons on the wheel / pad (ingamenav.py), once the pages show
         self._front_at, self._front = -1e9, False
         self._stage_n, self._was_on_stage, self._down_since = 0, False, None   # (_dialog_upkeep)
+        # the phone working these pages (phonelink.py: the ACR Daily app for Android draws them): the app's questions
+        # are put on them meanwhile, as in the game, not in a window on the PC's desktop nobody looks at
+        self.phone_until = 0.0
         if getattr(app, 'copilot', None) is None:    # COPILOT, the daily for two (copilot.py, ig_copilot.py)
             from .copilot import Copilot
             app.copilot = Copilot(app)
@@ -306,7 +310,8 @@ class InGameApp:
         since it was asked, or has been closed (_dialog_upkeep)."""
         self.dialog = {'title': title, 'lines': [str(x) for x in lines], 'go': (go_label, fn),
                        'cancel': cancel or _('CANCEL'), 'safe': bool(safe), 'stage_n': self._stage_n,
-                       'until': (time.monotonic() + expires_s) if expires_s else None}
+                       'until': (time.monotonic() + expires_s) if expires_s else None,
+                       'up': self.game_up()}     # (asked with the game closed, on the phone: not dropped for that)
 
     STALE_DOWN_S = 5.0               # the game gone this long: a question that does something is dropped
 
@@ -329,7 +334,7 @@ class InGameApp:
         d = self.dialog
         if not d or not d.get('go'):
             return
-        gone = self._down_since is not None and now - self._down_since > self.STALE_DOWN_S
+        gone = d.get('up', True) and self._down_since is not None and now - self._down_since > self.STALE_DOWN_S
         if d.get('stage_n', self._stage_n) != self._stage_n or gone or (d.get('until') and now > d['until']):
             self.dialog = None
             self.ask_open = False
@@ -348,6 +353,10 @@ class InGameApp:
     def browser(self):
         """A page just opened in the browser: said, since the browser opens behind the game (22 Nov 2026)."""
         self.note(_('Opened in your browser.'))
+
+    def phone_on(self):
+        """The phone works these pages now (phonelink.py)."""
+        return time.monotonic() < self.phone_until
 
     def game_up(self):
         """The game running with the mod in it (its pulse): a note is kept for the pages then, not put in a window."""
@@ -935,7 +944,7 @@ class InGameApp:
             orig = getattr(tk_messagebox, name)
 
             def said(title=None, message=None, **kw):
-                if not page.shown and not page.game_up():
+                if not page.shown and not page.phone_on() and not page.game_up():
                     return orig(title, message, **kw)
                 # (the pages away but the game up: kept for them, no window behind the game and no Windows sound)
                 page.say(title or 'ACR Daily', [message or ''])
@@ -946,7 +955,7 @@ class InGameApp:
             orig = getattr(tk_messagebox, name)
 
             def asked(title=None, message=None, **kw):
-                if not page.shown:
+                if not page.shown and not page.phone_on():
                     return orig(title, message, **kw)
                 key = (title, str(message))
                 if key in page._agreed:
@@ -973,7 +982,7 @@ class InGameApp:
         orig_ask = simpledialog.askstring
 
         def askstring(title=None, prompt=None, **kw):
-            if not page.shown:
+            if not page.shown and not page.phone_on():
                 return orig_ask(title, prompt, **kw)
             key = ('words', title, str(prompt))
             if key in page._agreed:
@@ -1048,7 +1057,9 @@ class InGameApp:
         except Exception:
             return False
 
-    def page(self):
+    def inner(self):
+        """The tab's page under the header (its sub-tabs' bar over it) -> (its module, the node). The phone draws it under
+        a header of its own (phonelink.py)."""
         m = self.module('prep' if self.prep else self.tab)       # (DRIVE's set-up screen over the tab: ig_prep.py)
         try:
             body = m.page(self)
@@ -1061,6 +1072,10 @@ class InGameApp:
         elif self.tab in WATCH_SUBS and not self.prep:   # (WATCH: its LIVE / REPLAY / INTERVIEWS bar)
             from . import ig_watchtabs
             body = col(ig_watchtabs.bar(self), body)
+        return m, body
+
+    def page(self):
+        m, body = self.inner()
         if getattr(m, 'OWN_SCROLL', False) and body.get('fill'):   # (its lists scroll on their own: ig_comp)
             return col(self.header(), rule(pad=[0, 14, 0, 0]), self.status(), self.card_bar(), sp(h=18), body)
         part = m.scroll_key(self) if hasattr(m, 'scroll_key') else None   # (a page's sub-tabs, each its own place)

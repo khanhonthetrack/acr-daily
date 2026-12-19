@@ -13,7 +13,22 @@ from Steam on the phone): the server says whose it is (/api/me), and only this P
     GET  /phone/v1/hello    {app, version, link}                                   (no sign-in: is the app there?)
     GET  /phone/v1/state    {name, steamId, game {running, ready}, status, drive, dailies [...], pairing}
     POST /phone/v1/drive    {kind: 'daily', slot}  -> {ok, drive}   or 409 {error: words}
+                            {kind: 'held'}         (the phone's stream is up: the DRIVE held for it goes on)
+                            {kind: 'cancel'}       (the phone's DRIVE screen left before its stream: the held one dropped)
     POST /phone/v1/pair     {pin, name}            -> {ok}          (the PIN typed into Sunshine for the phone)
+    GET  /phone/v1/page[?rev=]  the in-game pages' tab on now: {rev, tab, sub, tabs, page, dialog, drive, game, ...}
+                            ({rev, same: true, drive} when it is the rev the phone has)
+    POST /phone/v1/click    {id}                   -> the page       (a button on the phone's page: the game's click)
+    POST /phone/v1/text     {id, words}            -> the page       (a box typed in)
+    GET  /phone/v1/pic/<key>                        a picture of the pages (only the ones they showed)
+
+THE PAGES (the user, 19 Dec 2026: "I want the app to do all the menu stuff and the only thing streaming is when
+driving"): the phone draws ACR DAILY's in-game pages (ingameapp.py: RANKED, custom events, ONLINE RALLIES, SETTINGS... and
+DOWNLOADS, ig_downloads.py) from the same tree the game mod draws, and its buttons are the same clicks: one InGameApp, so
+the phone and the game show the same page. The app's questions while the phone works them are put on them (ig.phone_on).
+A DRIVE pressed there is held (hold(): the in-game DRIVE, app.ingame_drive, or the game's start, saveslot.LAUNCH_GATE)
+and the phone told (drive state 'stream'): it opens its stream first (the game on its screen), then says so ('held'),
+and the DRIVE goes on.
 
 A phone's DRIVE is the window's DRIVE (app.drive_click, no 'restart the game?' question: the phone asked), after
 the game is started if it isn't running and its mod answers: then the in-game DRIVE takes it to the Service Park
@@ -50,6 +65,12 @@ START_WAIT_S = 240               # the game started for a phone's DRIVE: this lo
 TICK_MS = 2000                   # while waiting for it: looked at this often
 TK_WAIT_S = 6.0                  # a request's look at the app (on its own thread): at most this long
 PENDING = ('starting', 'working', 'asked')
+HOLD_ARM_S = 120                 # a click on the phone's pages: a DRIVE it leads to this long after is held for its stream
+HOLD_S = 180                     # a DRIVE held: the phone's stream up within this long, else dropped
+PHONE_ON_S = 90                  # the phone's pages looked at: the app's questions put on them this long after
+PIC_KEEP = 4000                  # the pictures the pages showed, the phone may ask for (the last ones)
+PIC_MAX = 8 << 20
+BODY_MAX = 16384
 CREATE_NO_WINDOW = 0x08000000
 
 _link = None                     # the Link while serving
@@ -93,6 +114,27 @@ def retry(app, why):
     did = lk.drive['id']
     app.root.after(3000, lambda: lk.drive['id'] == did and lk.drive['state'] == 'starting' and lk.go(did))
     return True
+
+
+def hold(app, fn, what='', kind='ingame'):
+    """(app.ingame_drive, the game's start: saveslot.LAUNCH_GATE) A DRIVE pressed on the phone's pages, its stream not up
+    yet: kept (fn() once it is: Link.release) and the phone told to open its stream. -> True when held."""
+    lk = _link
+    if lk is None or lk.app is not app or lk.streaming or time.monotonic() > lk.armed_until:
+        return False
+    lk.armed_until = 0.0                             # (one DRIVE a click)
+    lk.held = {'fn': fn, 'kind': kind, 'what': str(what or ''), 'at': time.monotonic()}
+    words = (_('Opening the stream to start the game…') if kind == 'launch' else
+             (_('Opening the stream for %s…') % what) if what else _('Opening the stream…'))
+    lk.drive = dict(new_drive(), id=lk.drive['id'] + 1, kind='held', state='stream', words=words, at=int(time.time()),
+                    what=str(what or ''))
+    return True
+
+
+def _gate(start):
+    """saveslot.LAUNCH_GATE: the game started from the phone's pages waits for its stream (on its screen, then)."""
+    lk = _link
+    return lk is not None and hold(lk.app, start, '', 'launch')
 
 
 def why_not(app, slot):
@@ -144,10 +186,78 @@ def snapshot(app):
     except Exception:
         status = ''
     lk = _link
+    if lk is not None:
+        lk.expire()
     return {'app': 'ACR Daily', 'version': __version__, 'name': app.s.get('name') or '', 'steamId': app.s.get('steamId') or '',
             'game': {'running': bool(running), 'ready': ready}, 'status': status,
             'drive': dict(lk.drive) if lk else new_drive(), 'dailies': dailies,
             'pairing': {'sunshine': bool(sunshine_login(app.s))}}
+
+
+# ---------------------------------------------------------------------- the pages on the phone (the Tk thread)
+PAGE_KEYS = ('t', 'c', 's', 'sz', 'f', 'fg', 'wrap', 'j', 'sp', 'sh', 'max', 'bg', 'a', 'r', 'ol', 'olw', 'p', 'al', 'va',
+             'fill', 'pad', 'gap', 'w', 'h', 'minw', 'minh', 'maxw', 'id', 'hov', 'hfg', 'foc', 'cal', 'hint', 'multi',
+             'src', 'fill_crop', 'stretch', 'clip', 'bar', 'sk')
+
+
+def tabs_of():
+    """The phone's header: the game's tabs (HOME is the phone's own TODAY), then DOWNLOADS (ig_downloads.py)."""
+    from .ingameapp import TABS
+    return [[k, label] for k, label in TABS if k != 'home'] + [['downloads', _('DOWNLOADS')]]
+
+
+def page_of(app):
+    """What the phone draws: the tab on now under its own header, the question over it, where a DRIVE is."""
+    from . import ingamedrive, saveslot
+    from .ingamekit import col, sp
+    lk = _link
+    ig = app.ingame_app
+    ig.phone_until = time.monotonic() + PHONE_ON_S
+    lk.streaming = False                             # (the phone looks at its pages: not at its stream)
+    lk.expire()
+    _m, body = ig.inner()
+    node = col(ig.status(), ig.card_bar(), sp(h=12), body)
+    d = ig.dialog
+    dialog = None
+    if d:
+        dialog = {'title': str(d.get('title') or ''), 'lines': [str(x) for x in d.get('lines') or [] if x],
+                  'go': str(d['go'][0]) if d.get('go') else None, 'cancel': str(d.get('cancel') or _('CANCEL')),
+                  'field': str(d.get('field') or '') if 'field' in d else None, 'safe': bool(d.get('safe'))}
+    running = saveslot.game_running()
+    try:
+        ready = bool(running and ingamedrive.ready(app))
+    except Exception:
+        ready = False
+    drv = getattr(app, 'driver', None) or {}
+    credits = (getattr(app, 'credits', None) or {}).get('balance')
+    out = {'tab': ig.head_tab(), 'sub': ig.tab, 'prep': bool(ig.prep), 'tabs': tabs_of(), 'page': lk.tree(node),
+           'dialog': dialog, 'game': {'running': bool(running), 'ready': ready},
+           'name': drv.get('name') or app.s.get('name') or '', 'credits': credits}
+    out['rev'] = hashlib.sha1(json.dumps(out, sort_keys=True, ensure_ascii=False).encode('utf-8')).hexdigest()[:16]
+    out['drive'] = dict(lk.drive)
+    return out
+
+
+def click_of(app, id_):
+    """A button pressed on the phone's page: the game's own click (ingameapp.click), the app's questions on the page."""
+    lk = _link
+    ig = app.ingame_app
+    ig.phone_until = time.monotonic() + PHONE_ON_S
+    lk.streaming = False
+    lk.armed_until = time.monotonic() + HOLD_ARM_S   # (a DRIVE it leads to waits for the phone's stream: hold)
+    if id_ and id_ != 'close':                       # (the game's ×: the game's menu back, nothing on the phone)
+        ig.click(id_)
+    return page_of(app)
+
+
+def text_of(app, id_, words):
+    lk = _link
+    ig = app.ingame_app
+    ig.phone_until = time.monotonic() + PHONE_ON_S
+    lk.streaming = False
+    lk.armed_until = time.monotonic() + HOLD_ARM_S
+    ig.text(id_, words)
+    return page_of(app)
 
 
 # ---------------------------------------------------------------------- the link
@@ -161,18 +271,119 @@ class Link:
         self._auth = {}              # sha256(token) -> (steamId or None, until)
         self._asked = []             # when the server was last asked (AUTH_PER_MIN)
         self._lock = threading.Lock()
+        self.streaming = False       # the phone's stream up (its DRIVE sent after it; its pages looked at: down)
+        self.armed_until = 0.0       # a click on the phone's pages: a DRIVE until then is held (hold())
+        self.held = None             # {fn, kind ('ingame' | 'launch'), what, at}: the DRIVE waiting for the stream
+        self.pics = {}               # key -> a picture file the pages showed (only those are served)
+        self._pics_lock = threading.Lock()
+
+    # ---- the pages' tree for the phone (Tk thread)
+    def tree(self, n):
+        """A page's node as the phone gets it: its pictures as keys of this link's (pic), the game's own pictures
+        ('ue:...') as their fallback file, or room."""
+        if not isinstance(n, dict):
+            return None
+        out = {k: v for k, v in n.items() if k in PAGE_KEYS and k != 'c'}
+        if n.get('t') == 'img':
+            src = str(n.get('src') or '')
+            if src.startswith('ue:'):
+                src = str(n.get('alt') or '')
+            key = self.pic_key(src) if src else None
+            if key is None:
+                out['t'] = 'sp'
+                out.pop('src', None)
+            else:
+                out['src'] = key
+        c = n.get('c')
+        if isinstance(c, list):
+            out['c'] = [x for x in (self.tree(x) for x in c) if x]
+        elif isinstance(c, dict):
+            out['c'] = self.tree(c)
+        return out
+
+    def pic_key(self, path):
+        if not os.path.isfile(path):
+            return None
+        ext = os.path.splitext(path)[1].lower()
+        if ext not in ('.png', '.jpg', '.jpeg', '.webp', '.bmp'):
+            return None
+        key = hashlib.md5(os.path.abspath(path).encode('utf-8')).hexdigest()[:20] + ext
+        with self._pics_lock:
+            self.pics.pop(key, None)
+            self.pics[key] = path
+            while len(self.pics) > PIC_KEEP:
+                self.pics.pop(next(iter(self.pics)))
+        return key
+
+    def pic(self, key):
+        """-> (bytes, content type), or None: a picture the pages showed."""
+        with self._pics_lock:
+            path = self.pics.get(key)
+        if not path:
+            return None
+        try:
+            if os.path.getsize(path) > PIC_MAX:
+                return None
+            with open(path, 'rb') as f:
+                data = f.read()
+        except OSError:
+            return None
+        ext = os.path.splitext(path)[1].lower()
+        return data, {'.png': 'image/png', '.webp': 'image/webp', '.bmp': 'image/bmp'}.get(ext, 'image/jpeg')
 
     # ---- a DRIVE (Tk thread)
     def set(self, state, words=''):
         self.drive = dict(self.drive, state=state, words=str(words or ''), at=int(time.time()))
+
+    def expire(self):
+        """A DRIVE held too long (the phone's stream never came): dropped."""
+        h = self.held
+        if h is not None and time.monotonic() - h['at'] > HOLD_S:
+            self.held = None
+            if self.drive['state'] == 'stream':
+                self.set('failed', _('The stream did not start: nothing was driven. DRIVE again.'))
+
+    def release(self):
+        """(the phone: its stream is up) The DRIVE held for it goes on. -> None, or words (why not)."""
+        self.streaming = True
+        self.expire()
+        h, self.held = self.held, None
+        if h is None:
+            return _('Nothing is waiting to be driven: press DRIVE again.')
+        self.app.ingame_app.phone_until = 0.0        # (its questions now in the game, which the phone streams)
+        self.set('working', _('Starting the game…') if h['kind'] == 'launch' else
+                 (_('Setting up %s in the game…') % h['what']) if h['what'] else _('Setting up in the game…'))
+        try:
+            h['fn']()
+        except OSError:
+            self.set('failed', _('The game did not start. Start it from Steam, then DRIVE again.'))
+            return None
+        if h['kind'] == 'launch' and self.drive['state'] in PENDING:
+            try:
+                status = str(self.app.sub_l.cget('text'))
+            except Exception:
+                status = ''
+            self.set('launched', status or _('The game is starting.'))
+        return None
+
+    def cancel(self):
+        if self.held is not None:
+            self.held = None
+            self.set('failed', _('Not driven: the stream was left.'))
 
     def start_drive(self, kind, slot):
         """-> None (on its way) or words (why not)."""
         from . import ingamedrive, saveslot
         from .app import is_weekend
         a = self.app
+        if kind == 'held':
+            return self.release()
+        if kind == 'cancel':
+            self.cancel()
+            return None
         if kind != 'daily':
             return _('Only the dailies can be driven from the phone for now.')
+        self.streaming = True                        # (the phone sends its DRIVE once its stream is up)
         try:
             slot = int(slot)
         except (TypeError, ValueError):
@@ -381,10 +592,31 @@ def _handler(lk):
 
         def _body(self):
             try:
-                n = min(int(self.headers.get('Content-Length') or 0), 4096)
+                n = min(int(self.headers.get('Content-Length') or 0), BODY_MAX)
                 return json.loads(self.rfile.read(n).decode('utf-8') or '{}') if n else {}
             except (ValueError, OSError):
                 return None
+
+        def _tk(self, fn):
+            """fn() on the app's thread, its answer sent (busy: 503; failed: 500)."""
+            try:
+                return self._send(200, _on_tk(lk.app, fn))
+            except TimeoutError:
+                return self._send(503, {'error': _('ACR Daily on the PC is busy: try again.')})
+            except Exception as e:                   # noqa: BLE001
+                return self._send(500, {'error': str(e)})
+
+        def _pic(self, key):
+            got = lk.pic(key) if re.fullmatch(r'[0-9a-f]{20}\.[a-z]{3,4}', key or '') else None
+            if got is None:
+                return self._send(404, {'error': 'not found'})
+            data, kind = got
+            self.send_response(200)
+            self.send_header('Content-Type', kind)
+            self.send_header('Cache-Control', 'private, max-age=3600')
+            self.send_header('Content-Length', str(len(data)))
+            self.end_headers()
+            self.wfile.write(data)
 
         def _signed(self):
             code, words = lk.allowed(self.headers.get('Authorization'))
@@ -394,23 +626,27 @@ def _handler(lk):
             return True
 
         def do_GET(self):
-            path = self.path.split('?')[0]
+            path, _sep, query = self.path.partition('?')
             if path == '/phone/v1/hello':
                 return self._send(200, {'app': 'ACR Daily', 'version': __version__, 'link': 1})
-            if path != '/phone/v1/state':
+            if path not in ('/phone/v1/state', '/phone/v1/page') and not path.startswith('/phone/v1/pic/'):
                 return self._send(404, {'error': 'not found'})
             if not self._signed():
                 return
-            try:
-                return self._send(200, _on_tk(lk.app, lambda: snapshot(lk.app)))
-            except TimeoutError:
-                return self._send(503, {'error': _('ACR Daily on the PC is busy: try again.')})
-            except Exception as e:                   # noqa: BLE001
-                return self._send(500, {'error': str(e)})
+            if path.startswith('/phone/v1/pic/'):
+                return self._pic(path[len('/phone/v1/pic/'):])
+            if path == '/phone/v1/page':
+                rev = (re.search(r'(?:^|&)rev=([0-9a-f]{1,32})', query) or [None, None])[1]
+
+                def page():
+                    p = page_of(lk.app)
+                    return {'rev': p['rev'], 'same': True, 'drive': p['drive']} if rev and p['rev'] == rev else p
+                return self._tk(page)
+            return self._tk(lambda: snapshot(lk.app))
 
         def do_POST(self):
             path = self.path.split('?')[0]
-            if path not in ('/phone/v1/drive', '/phone/v1/pair'):
+            if path not in ('/phone/v1/drive', '/phone/v1/pair', '/phone/v1/click', '/phone/v1/text'):
                 return self._send(404, {'error': 'not found'})
             if not self._signed():
                 return
@@ -420,6 +656,14 @@ def _handler(lk):
             if path == '/phone/v1/pair':
                 code, obj = pair(lk.app.s, b.get('pin'), b.get('name'))
                 return self._send(code, obj)
+            if path in ('/phone/v1/click', '/phone/v1/text'):
+                id_ = b.get('id')
+                if not isinstance(id_, str) or not id_ or len(id_) > 400:
+                    return self._send(400, {'error': 'bad request'})
+                if path == '/phone/v1/click':
+                    return self._tk(lambda: click_of(lk.app, id_))
+                words = b.get('words')
+                return self._tk(lambda: text_of(lk.app, id_, words if isinstance(words, str) else ''))
             try:
                 why = _on_tk(lk.app, lambda: lk.start_drive(str(b.get('kind') or 'daily'), b.get('slot')))
             except TimeoutError:
@@ -442,6 +686,8 @@ def start(app):
     if not lk.start():
         return False
     _link = lk
+    from . import saveslot
+    saveslot.LAUNCH_GATE = _gate                     # (the game started from the phone's pages: after its stream is up)
     return True
 
 
@@ -452,6 +698,9 @@ def start_if_on(app):
 def stop():
     global _link
     lk, _link = _link, None
+    from . import saveslot
+    if saveslot.LAUNCH_GATE is _gate:
+        saveslot.LAUNCH_GATE = None
     if lk is not None:
         lk.stop()
 

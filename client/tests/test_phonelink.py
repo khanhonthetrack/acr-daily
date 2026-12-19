@@ -15,7 +15,9 @@ from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from acr_daily import ingamedrive, phonelink, saveslot  # noqa: E402
+from acr_daily.ingamekit import col, img, primary, txt  # noqa: E402
 
+REAL_LAUNCH = saveslot.launch_game
 TOKEN = 'a' * 64
 OTHER = 'b' * 64
 ME = '76561190000000001'
@@ -257,6 +259,232 @@ class Http(Base):
     def test_unknown_paths(self):
         self.assertEqual(self.call('/phone/v1/nothing')[0], 404)
         self.assertEqual(self.call('/phone/v1/nothing', {})[0], 404)
+
+
+class PageIg(Ig):
+    """The in-game pages (ingameapp.InGameApp) as phonelink uses them."""
+    def __init__(self, pics):
+        super().__init__()
+        self.tab, self.prep, self.dialog, self.phone_until = 'live', None, None, 0.0
+        self.clicks, self.texts, self.on_click = [], [], None
+        self.pics = pics
+
+    def head_tab(self):
+        return self.tab
+
+    def status(self):
+        return None
+
+    def card_bar(self):
+        return None
+
+    def inner(self):
+        game_pic = {'t': 'img', 'src': 'ue:stage:7', 'alt': self.pics[1], 'w': 200, 'h': 100}
+        return None, col(txt('RANKED', 20), img(self.pics[0], 100, 50), game_pic, img(r'C:\no\such.png', 10, 10),
+                         primary('live.drive:x', 'DRIVE'))
+
+    def click(self, id_):
+        self.clicks.append(id_)
+        if self.on_click:
+            self.on_click(id_)
+
+    def text(self, id_, words):
+        self.texts.append((id_, words))
+
+
+class Pages(Base):
+    """The in-game pages on the phone (the user, 19 Dec 2026: "the app to do all the menu stuff and the only thing
+    streaming is when driving")."""
+
+    def setUp(self):
+        super().setUp()
+        d = tempfile.mkdtemp()
+        self.addCleanup(__import__('shutil').rmtree, d, True)
+        self.pics = [os.path.join(d, 'a.png'), os.path.join(d, 'b.jpg')]
+        for i, p in enumerate(self.pics):
+            with open(p, 'wb') as f:
+                f.write(b'picture %d' % i)
+        self.app.ingame_app = PageIg(self.pics)
+        self.ran = []
+
+    def test_the_page_its_pictures_only_as_keys(self):
+        p = phonelink.page_of(self.app)
+        text = json.dumps(p)
+        self.assertNotIn(os.path.dirname(self.pics[0]).replace('\\', '\\\\'), text)    # (no path of the PC's)
+        imgs = []
+
+        def walk(n):
+            if isinstance(n, dict):
+                if n.get('t') == 'img':
+                    imgs.append(n['src'])
+                for c in n.get('c') or [] if isinstance(n.get('c'), list) else [n.get('c')]:
+                    walk(c)
+        walk(p['page'])
+        self.assertEqual(len(imgs), 2)                                  # (the game's own: its fallback; none: room)
+        self.assertEqual([self.lk.pic(k)[0] for k in imgs], [b'picture 0', b'picture 1'])
+        self.assertEqual(self.lk.pic(imgs[1])[1], 'image/jpeg')
+        self.assertIsNone(self.lk.pic('0' * 20 + '.png'))
+        self.assertEqual((p['tab'], p['dialog'], p['drive']['state']), ('live', None, 'idle'))
+        self.assertEqual(p['tabs'][-1][0], 'downloads')
+        self.assertNotIn('home', [k for k, _l in p['tabs']])
+        self.assertGreater(self.app.ingame_app.phone_until, 0)        # (the app's questions on the phone's page now)
+        self.assertEqual(phonelink.page_of(self.app)['rev'], p['rev'])
+
+    def test_the_question_over_the_page(self):
+        self.app.ingame_app.dialog = {'title': 'SS1', 'lines': ['Stake 100 credits?'], 'go': ('DRIVE', lambda: None),
+                                      'cancel': 'CANCEL', 'safe': False}
+        d = phonelink.page_of(self.app)['dialog']
+        self.assertEqual(d, {'title': 'SS1', 'lines': ['Stake 100 credits?'], 'go': 'DRIVE', 'cancel': 'CANCEL',
+                             'field': None, 'safe': False})
+
+    def test_a_drive_pressed_there_waits_for_the_phones_stream(self):
+        ig = self.app.ingame_app
+        ig.on_click = lambda id_: phonelink.hold(self.app, lambda: self.ran.append(id_), 'SS1')
+        self.assertFalse(phonelink.hold(self.app, lambda: None, 'x'))       # (nothing pressed on the phone: as before)
+        p = phonelink.click_of(self.app, 'go')
+        self.assertEqual(ig.clicks, ['go'])
+        self.assertEqual((p['drive']['state'], p['drive']['kind'], self.ran), ('stream', 'held', []))
+        self.assertIsNone(self.lk.start_drive('held', None))              # (the phone: its stream is up)
+        self.assertEqual(self.ran, ['go'])
+        self.assertEqual(self.lk.drive['state'], 'working')
+        self.assertEqual(ig.phone_until, 0.0)                              # (its questions in the game now)
+        phonelink.note(self.app, 'ready', 'SS1 set up in the game.')
+        self.assertEqual(self.lk.drive['state'], 'ready')
+        self.assertTrue(self.lk.start_drive('held', None))                 # (nothing more held)
+        phonelink.click_of(self.app, 'x')
+        self.lk.streaming = True                                           # (the stream up: driven at once)
+        self.assertFalse(phonelink.hold(self.app, lambda: None, 'x'))
+
+    def test_one_drive_a_click(self):
+        phonelink.click_of(self.app, 'x')
+        self.assertTrue(phonelink.hold(self.app, lambda: None, 'a'))
+        self.assertFalse(phonelink.hold(self.app, lambda: None, 'b'))
+
+    def test_the_games_start_waits_for_the_stream_too(self):
+        launched = []
+        saveslot.LAUNCH_GATE = phonelink._gate
+        self.addCleanup(setattr, saveslot, 'LAUNCH_GATE', None)
+        with mock.patch.object(saveslot, '_launch', lambda set_up: launched.append(set_up)):
+            REAL_LAUNCH(set_up=True)                                       # (not from the phone: at once)
+            self.assertEqual(launched, [True])
+            self.app.ingame_app.on_click = lambda id_: REAL_LAUNCH(set_up=True)
+            self.app.sub_l.text = 'Starting the game... In the game: Racing › Rally.'
+            self.assertEqual(phonelink.click_of(self.app, 'go')['drive']['state'], 'stream')
+            self.assertEqual(launched, [True])
+            self.lk.start_drive('held', None)
+        self.assertEqual(launched, [True, True])
+        self.assertEqual(self.lk.drive['state'], 'launched')
+        self.assertIn('Racing', self.lk.drive['words'])
+
+    def test_held_too_long_or_left(self):
+        phonelink.click_of(self.app, 'x')
+        phonelink.hold(self.app, lambda: self.ran.append(1), 'SS1')
+        self.lk.held['at'] -= phonelink.HOLD_S + 1
+        phonelink.page_of(self.app)
+        self.assertEqual((self.lk.drive['state'], self.lk.held), ('failed', None))
+        phonelink.click_of(self.app, 'x')
+        phonelink.hold(self.app, lambda: self.ran.append(1), 'SS1')
+        self.lk.start_drive('cancel', None)
+        self.assertEqual((self.lk.drive['state'], self.lk.held, self.ran), ('failed', None, []))
+
+    def test_typed(self):
+        phonelink.text_of(self.app, 'downloads.find', 'skoda')
+        self.assertEqual(self.app.ingame_app.texts, [('downloads.find', 'skoda')])
+
+
+class PagesHttp(Http):
+    def setUp(self):
+        super().setUp()
+        d = tempfile.mkdtemp()
+        self.addCleanup(__import__('shutil').rmtree, d, True)
+        self.pics = [os.path.join(d, 'a.png'), os.path.join(d, 'b.png')]
+        for p in self.pics:
+            with open(p, 'wb') as f:
+                f.write(b'\x89PNG')
+        self.app.ingame_app = PageIg(self.pics)
+
+    def test_page_click_text_and_pictures(self):
+        code, p = self.call('/phone/v1/page')
+        self.assertEqual(code, 200)
+        self.assertEqual(self.call('/phone/v1/page?rev=' + p['rev'])[1], {'rev': p['rev'], 'same': True,
+                                                                          'drive': p['drive']})
+        self.assertEqual(self.call('/phone/v1/page', token=OTHER)[0], 403)
+        code, p2 = self.call('/phone/v1/click', {'id': 'live.sub:custom'})
+        self.assertEqual((code, self.app.ingame_app.clicks), (200, ['live.sub:custom']))
+        self.assertIn('page', p2)
+        self.assertEqual(self.call('/phone/v1/click', {'id': 5})[0], 400)
+        self.assertEqual(self.call('/phone/v1/text', {'id': 'x.find', 'words': 'abc'})[0], 200)
+        key = next(iter(self.lk.pics))
+        req = urllib.request.Request(self.base + '/phone/v1/pic/' + key, headers={'Authorization': 'Bearer ' + TOKEN})
+        with urllib.request.urlopen(req, timeout=5) as r:
+            self.assertEqual((r.read(), r.headers['Content-Type']), (b'\x89PNG', 'image/png'))
+        for bad in ('0' * 20 + '.png', '..%2F..%2Fsecret.txt', key + '/x'):
+            self.assertEqual(self.call('/phone/v1/pic/' + bad)[0], 404)
+        self.assertEqual(self.call('/phone/v1/pic/' + key, token=None)[0], 401)
+
+
+class PhoneQuestions(unittest.TestCase):
+    def test_asked_on_the_phone_with_the_game_closed_is_kept(self):
+        from acr_daily import ingameapp
+        ig = ingameapp.InGameApp.__new__(ingameapp.InGameApp)
+        ig.dialog, ig.ask_open, ig.prep = None, False, None
+        ig._stage_n, ig._was_on_stage, ig._down_since = 0, False, None
+        ig._on_a_stage = lambda: False
+        ig.game_up = lambda: False
+        ig.ask('SS1', ['Stake?'], 'DRIVE', lambda: None)
+        ig._dialog_upkeep(100.0)
+        ig._dialog_upkeep(200.0)
+        self.assertIsNotNone(ig.dialog)
+        ig.phone_until = 0.0
+        self.assertFalse(ig.phone_on())
+
+
+class Downloads(unittest.TestCase):
+    """DOWNLOADS on the phone (ig_downloads.py): the app's download manager as a page."""
+
+    def test_the_page(self):
+        import types
+        from acr_daily import ig_downloads
+        from acr_daily.ingamekit import check
+
+        class D:
+            now, waiting, queue, moved = ('lic', 'rookie'), [], [('lic', 'pro')], None
+
+            def status(self, key):
+                return {'state': 'busy', 'words': 'Making 3 of 15', 'frac': 0.2, 'button': None, 'remove': False,
+                        'stop': True} if key == self.now else {'state': 'none', 'words': '', 'frac': None,
+                                                               'button': 'BUILD', 'remove': False, 'stop': False}
+
+            def name(self, key):
+                return key[1].upper()
+
+            def left(self, key, frac):
+                return None
+
+            def current(self):
+                return ('ROOKIE', 'Making 3 of 15', 0.2, 1)
+
+            def _lic(self, ident):
+                return {'about': 'Fifteen stages. Made here.'}
+
+            def press(self, key):
+                pressed.append(key)
+
+            def todo(self, tab):
+                return []
+        pressed = []
+        mem = {}
+        a = types.SimpleNamespace(downloads=D(), licences=types.SimpleNamespace(data={'licences': [{'id': 'rookie'}, {'id': 'pro'}]}),
+                                  community_msg='', community_data={}, liveries_msg='', liveries_data={})
+        ig = types.SimpleNamespace(app=a, mem=lambda t: mem.setdefault(t, {}), browser=lambda: None)
+        ig_downloads.click(ig, 'sub', 'lic')
+        p = ig_downloads.page(ig)
+        self.assertEqual(check(p), [])
+        text = json.dumps(p)
+        for words in ('ROOKIE', 'PRO', 'BUILD', 'downloads.go:lic|pro', 'downloads.stop:lic|rookie', 'downloads.stopall'):
+            self.assertIn(words, text)
+        ig_downloads.click(ig, 'go', 'lic|pro')
+        self.assertEqual(pressed, [('lic', 'pro')])
 
 
 class Pairing(unittest.TestCase):
