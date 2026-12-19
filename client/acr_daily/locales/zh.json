@@ -3554,5 +3554,7 @@
  "OPEN GAME FOLDER": "打开游戏文件夹",
  "Downloads, commentary and licence stages": "下载内容、解说和执照赛段",
  "Installed tracks, cars and liveries stay in the game's folder": "已安装的赛道、赛车和涂装保留在游戏文件夹中",
- "Or open:": "或打开："
+ "Or open:": "或打开：",
+ "Lessons, free drive with everyone and daily tasks.": "课程、和大家一起自由驾驶和每日任务。",
+ "Each daily task: +%(task)d credits. Up to +%(all)d a day.": "每个每日任务：+%(task)d 积分。每天最多 +%(all)d。"
 }

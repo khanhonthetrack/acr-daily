@@ -124,6 +124,16 @@ class Map(unittest.TestCase):
 
 
 class Activities(Base):
+    def test_no_school_daily(self):
+        """19 Dec 2026, the user: "Remove the school daily, it's too hard to set up": no day's run, nothing sent."""
+        a = app()
+        r = self.roam(a)
+        a.api = mock.Mock()
+        self.assertIsNone(r.daily())
+        for run in roam.RUNS:
+            self.assertFalse(r._daily(run, 100000, 0.0))
+        a.api.roam_score.assert_not_called()
+
     def test_speed_trap_best_and_result(self):
         r = self.roam()
         self.drive(r, line((0, 0), (0, 60), 4) , speed=50)          # (connector at 1030 m = z 30: crossed at 50)
@@ -186,6 +196,7 @@ class Activities(Base):
             self.assertEqual([x['words'] for x in r.toasts_now(r.prev[0])], ['Reach 130 km/h'])
             self.assertEqual(r.toasts_now(r.prev[0] + roam.EVENT_S + 1), [])
 
+    @mock.patch.object(roam, 'SCHOOL_DAILY', True)        # (the daily as it was, while it ran: 17-19 Dec 2026)
     def test_school_daily_in_free_drive(self):
         """SCHOOL DAILY (the user, 17 Dec 2026: "treat it as time attack but for 24 hours only", "i like when people do
         the daily inside free roam"): today's timed run in today's car goes on the day's board; in another car, said so
@@ -227,6 +238,7 @@ class Activities(Base):
                     self.assertIn("not in today's car", ev['sub'])
                     self.assertIsNone(r.daily()['mine'])
             self.assertIsNotNone(r.best('lap-tarmac'), "the run's own best kept all the same")
+    @mock.patch.object(roam, 'SCHOOL_DAILY', True)        # (the daily as it was, while it ran: 17-19 Dec 2026)
     def test_school_daily_says_what_became_of_it(self):
         """The user, 17 Dec 2026: "there should be a notification that daily has been submitted/updated and current
         position": the server's answer said with my place."""
@@ -251,6 +263,7 @@ class Activities(Base):
         said.clear()
         r._send_daily(ds, 130000, True)
         self.assertIn('sign in', said[0][1])
+    @mock.patch.object(roam, 'SCHOOL_DAILY', True)        # (the daily as it was, while it ran: 17-19 Dec 2026)
     def test_school_daily_in_any_weather_from_19_dec(self):
         """The user, 18 Dec 2026: "School daily should count for any time and weather condition, but in the leaderboard
         it should give this info": from 19 Dec the day sets none; the time goes with the weather and time it was in."""
@@ -277,6 +290,7 @@ class Activities(Base):
         self.assertTrue(all(roamart.weather_path(w) for w in ('clear', 'overcast', 'drizzle', 'rain', 'fog')))
         self.assertIsNone(roamart.weather_path('snowstorm'))
 
+    @mock.patch.object(roam, 'SCHOOL_DAILY', True)        # (the daily as it was, while it ran: 17-19 Dec 2026)
     def test_credits_for_the_daily_and_the_tasks(self):
         """The user, 18 Dec 2026: "+40 credits" for a time on SCHOOL DAILY's board, "+20 for each of small daily task"."""
         import threading as th
@@ -583,8 +597,7 @@ class Pages(Base):
         self.assertNotIn('DAILY TASK DONE', str(node))
         r.on = False
         self.assertIsNone(ig_roam.overlay(ig))
-        ds = r.daily()
-        r.boards = {ds['board']: [{'rank': 1, 'name': 'Ben', 'value': 101234, 'steamId': '2'}]}
+        self.assertIsNone(r.daily(), 'SCHOOL DAILY taken out (19 Dec 2026)')
         a.licences, a.save_settings = None, lambda: None
         ig2 = NS(app=a, m={'practice': {'sub': 'school'}}, mem=lambda k: ig2.m.setdefault(k, {}))
         a.school = NS(state=lambda: 'ready', busy=None, frac=None, error=None, who=[{'name': 'Cid'}], ready=lambda: True,
@@ -597,18 +610,16 @@ class Pages(Base):
                 self.assertEqual(ingamekit.check(pages[tab]), [], tab)
                 for must in ('practice.start', 'practice.tv', 'practice.stab:map', '1 player driving now'):
                     self.assertIn(must, str(pages[tab]), (tab, must))
-        self.assertIn('SCHOOL DAILY', str(pages['today']))
-        self.assertIn(ds['car_name'], str(pages['today']))
-        self.assertIn(ds['name'], str(pages['today']))
-        self.assertIn('Ben', str(pages['today']), "the day's board")
-        self.assertIn('1:41.234', str(pages['today']))
+        for tab in ('today', 'map', 'how'):                # (SCHOOL DAILY taken out: the user, 19 Dec 2026)
+            self.assertNotIn('SCHOOL DAILY', str(pages[tab]).upper(), tab)
+        self.assertIn('Each daily task', str(pages['how']))
         self.assertIn("TODAY'S TASKS".title()[:5], str(pages['today']).title())
         for sign in ('SPEED TRAP', 'DRIFT ZONE', 'START arch', 'Blue poles'):
             self.assertIn(sign, str(pages['map']))
         self.assertIn('CAT AND MOUSE', str(pages['how']))
         self.assertIn('300 m', str(pages['how']), 'the voice reach')
-        self.assertIn('+40 credits', str(pages['how']))
-        self.assertIn('+100 a day', str(pages['how']))
+        self.assertIn('+20 credits', str(pages['how']))
+        self.assertIn('+60 a day', str(pages['how']))       # (the tasks only, SCHOOL DAILY's +40 gone)
 
 
 if __name__ == '__main__':

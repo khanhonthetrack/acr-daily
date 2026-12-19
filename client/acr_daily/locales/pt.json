@@ -3610,5 +3610,7 @@
  "OPEN GAME FOLDER": "ABRIR PASTA DO JOGO",
  "Downloads, commentary and licence stages": "Downloads, narração e especiais de licença",
  "Installed tracks, cars and liveries stay in the game's folder": "Traçados, carros e pinturas instalados ficam na pasta do jogo",
- "Or open:": "Ou abra:"
+ "Or open:": "Ou abra:",
+ "Lessons, free drive with everyone and daily tasks.": "Aulas, direção livre com todo mundo e tarefas diárias.",
+ "Each daily task: +%(task)d credits. Up to +%(all)d a day.": "Cada tarefa diária: +%(task)d créditos. Até +%(all)d por dia."
 }

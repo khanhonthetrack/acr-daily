@@ -3554,5 +3554,7 @@
  "OPEN GAME FOLDER": "JÁTÉKMAPPA MEGNYITÁSA",
  "Downloads, commentary and licence stages": "Letöltések, kommentár és licencszakaszok",
  "Installed tracks, cars and liveries stay in the game's folder": "A telepített pályák, autók és festések a játék mappájában maradnak",
- "Or open:": "Vagy nyisd meg:"
+ "Or open:": "Vagy nyisd meg:",
+ "Lessons, free drive with everyone and daily tasks.": "Leckék, szabad vezetés mindenkivel és napi feladatok.",
+ "Each daily task: +%(task)d credits. Up to +%(all)d a day.": "Minden napi feladat: +%(task)d kredit. Naponta legfeljebb +%(all)d."
 }

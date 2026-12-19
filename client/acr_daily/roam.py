@@ -99,6 +99,11 @@ DAILY_CARS = (                         # (the game's car key, cameras.json; its 
 )
 
 
+# SCHOOL DAILY taken out (the user, 19 Dec 2026: "Remove the school daily, it's too hard to set up"): no day's run on
+# the SCHOOL page, the map or its START arch, and no time sent to a board; the daily tasks stay. (The server keeps its
+# boards for the apps before.)
+SCHOOL_DAILY = False
+
 # its weather and time of day (the user, 18 Dec 2026: "in the school one can pick weather and time. So, a school daily
 # can only count for particular setting"): set on the school's WEATHER & TIME page (its names, as the school shows them;
 # its log's: school.conditions), the time in its 30 min steps
@@ -618,7 +623,10 @@ class Roam:
         self._save()
 
     def daily(self, when=None):
-        """Today's SCHOOL DAILY (daily_stage) with my best of the day: + 'mine' (ms or None)."""
+        """Today's SCHOOL DAILY (daily_stage) with my best of the day: + 'mine' (ms or None); None while SCHOOL_DAILY
+        is off."""
+        if not SCHOOL_DAILY:
+            return None
         ds = daily_stage(today(when))
         mine = self.data.get('daily') if isinstance(self.data.get('daily'), dict) else {}
         return dict(ds, mine=mine.get('ms') if mine.get('day') == ds['day'] else None)
@@ -627,7 +635,7 @@ class Roam:
         """A timed run just done: today's SCHOOL DAILY's? In today's car its time goes on the day's board (my best of
         the day sent). -> True when it was today's run (its banner is the daily's), False for any other."""
         ds = self.daily()
-        if run['id'] != ds['run']:
+        if ds is None or run['id'] != ds['run']:
             return False
         best = self.best(run['id'])
         if better('ms', ms, best):

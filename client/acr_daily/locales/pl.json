@@ -3660,5 +3660,7 @@
  "OPEN GAME FOLDER": "OTWÓRZ FOLDER GRY",
  "Downloads, commentary and licence stages": "Pobrane pliki, komentarz i odcinki licencji",
  "Installed tracks, cars and liveries stay in the game's folder": "Zainstalowane trasy, samochody i malowania zostają w folderze gry",
- "Or open:": "Lub otwórz:"
+ "Or open:": "Lub otwórz:",
+ "Lessons, free drive with everyone and daily tasks.": "Lekcje, swobodna jazda ze wszystkimi i zadania dnia.",
+ "Each daily task: +%(task)d credits. Up to +%(all)d a day.": "Każde zadanie dnia: +%(task)d kredytów. Do +%(all)d dziennie."
 }

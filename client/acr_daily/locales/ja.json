@@ -3554,5 +3554,7 @@
  "OPEN GAME FOLDER": "ゲームのフォルダーを開く",
  "Downloads, commentary and licence stages": "ダウンロード、実況、ライセンスのステージ",
  "Installed tracks, cars and liveries stay in the game's folder": "インストール済みのコース、車、カラーリングはゲームのフォルダーに残ります",
- "Or open:": "またはこちらを開く："
+ "Or open:": "またはこちらを開く：",
+ "Lessons, free drive with everyone and daily tasks.": "レッスン、みんなでのフリー走行、デイリータスク。",
+ "Each daily task: +%(task)d credits. Up to +%(all)d a day.": "デイリータスク1つにつき +%(task)d クレジット。1日最大 +%(all)d。"
 }

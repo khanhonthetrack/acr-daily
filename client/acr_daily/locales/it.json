@@ -3610,5 +3610,7 @@
  "OPEN GAME FOLDER": "APRI CARTELLA DEL GIOCO",
  "Downloads, commentary and licence stages": "Download, telecronaca e prove delle licenze",
  "Installed tracks, cars and liveries stay in the game's folder": "Tracciati, auto e livree installati restano nella cartella del gioco",
- "Or open:": "Oppure apri:"
+ "Or open:": "Oppure apri:",
+ "Lessons, free drive with everyone and daily tasks.": "Lezioni, guida libera con tutti e compiti giornalieri.",
+ "Each daily task: +%(task)d credits. Up to +%(all)d a day.": "Ogni compito giornaliero: +%(task)d crediti. Fino a +%(all)d al giorno."
 }

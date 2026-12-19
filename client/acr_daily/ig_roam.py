@@ -95,7 +95,8 @@ def overlay(ig, now=None):
         r = roam.run or roam.zone
         value, _s, sub = going[1].partition('   ')
         title, kind = going[0], icon(r['def']['id']) if r else None
-        if r is roam.run and r is not None and hasattr(roam, 'daily') and r['def']['id'] == roam.daily()['run']:
+        ds = roam.daily() if r is roam.run and r is not None and hasattr(roam, 'daily') else None
+        if ds is not None and r['def']['id'] == ds['run']:
             title, kind = title + '  ·  ' + _('SCHOOL DAILY'), 'daily'
         left.append(_clock(title, value, sub, kind))
     ev = roam.recent(now)

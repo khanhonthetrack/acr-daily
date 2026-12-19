@@ -245,7 +245,7 @@ ${siteHeader(env)}
 <a class="cupstrip tw" id="twstrip" hidden target="_blank" rel="noopener"></a>
   <a class="cupstrip" id="tcupstrip" hidden></a>
   <div class="dayline"><nav class="datenav"><button id="prev" aria-label="${t('Previous day')}" title="${t('The day before')}">‹</button><h1 id="dayname">${t("Today's stages")}</h1><button id="next" aria-label="${t('Next day')}" title="${t('The day after')}">›</button></nav><div id="ends"></div></div>
-  <nav class="dtabs" id="dtabs" hidden><button id="tab-official" class="on">${t('Official')}</button><button id="tab-remix" class="hct" hidden>${t('Remix')}</button><button id="tab-codriver" hidden>${t('Codriver')}</button><button id="tab-school">${t('School')}</button></nav>
+  <nav class="dtabs" id="dtabs" hidden><button id="tab-official" class="on">${t('Official')}</button><button id="tab-remix" class="hct" hidden>${t('Remix')}</button><button id="tab-codriver" hidden>${t('Codriver')}</button><button id="tab-school" hidden>${t('School')}</button></nav>
   <div class="stages" id="stages"></div>
   <div id="hcday" hidden></div>
   <div id="cpday" hidden></div>
@@ -475,7 +475,9 @@ ${STAGE_MAP_JS()}
   $('tab-remix').onclick=function(){setTab('remix')};
   // SCHOOL DAILY (src/roam.js): SAPPORO TEINE RALLY SCHOOL's daily, driven in its free drive in ACR Daily (the user, 18
   // Dec 2026: "a subpage of dailies to show the school daily after codriver daily")
-  $('dtabs').hidden=false;$('tab-school').onclick=function(){setTab('school')};if(location.hash==='#school')setTab('school');
+  // (taken out, the user 19 Dec 2026: "Remove the school daily, it's too hard to set up": its tab hidden, the tabs
+  // shown only for REMIX / CODRIVER as before it)
+  $('tab-school').onclick=function(){setTab('school')};
   // (a time's weather as an icon, its name on hover, then its time of day: the user, 18 Dec 2026 "for leaderboard you
   // could use icons to show weather")
   var SCWX={clear:['\\u2600\\ufe0f',${tq('Clear')}],overcast:['\\u2601\\ufe0f',${tq('Overcast')}],drizzle:['\\ud83c\\udf26\\ufe0f',${tq('Light rain')}],
