@@ -271,12 +271,23 @@ class Road:
 
 def parse_lua_roads(text):
     """school_roads.lua -> {name: Road} (its points in map cm: x, y, height)."""
+    # (each road's fields read on their own, in any order: the school's 0.9.3 put "surf" between "loop" and "pts", and
+    # a reader that wanted them side by side found no road at all)
     out = {}
-    for m in re.finditer(r'name = "([^"]+)", len = [\d.]+, step = [\d.]+, loop = (true|false), pts = \{([^}]*)\}', text):
-        nums = [float(v) for v in m.group(3).split(',') if v.strip()]
+    starts = [m for m in re.finditer(r'\bname\s*=\s*"([^"]+)"', text)]
+    for k, m in enumerate(starts):
+        part = text[m.end():starts[k + 1].start() if k + 1 < len(starts) else len(text)]
+        pm = re.search(r'\bpts\s*=\s*\{([^}]*)\}', part)
+        if not pm:
+            continue
+        lm = re.search(r'\bloop\s*=\s*(true|false)\b', part)
+        try:
+            nums = [float(v) for v in pm.group(1).split(',') if v.strip()]
+        except ValueError:
+            continue
         pts = [(nums[i] / 100.0, nums[i + 1] / 100.0, nums[i + 2] / 100.0) for i in range(0, len(nums) - 2, 3)]
         if len(pts) > 10:
-            out[m.group(1)] = Road(m.group(1), pts, m.group(2) == 'true')
+            out[m.group(1)] = Road(m.group(1), pts, bool(lm) and lm.group(1) == 'true')
     return out
 
 

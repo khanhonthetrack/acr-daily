@@ -140,10 +140,13 @@ def probe(roam, ahead=22.0, gap=5.0):
 
 
 def in_lesson(app):
-    """A lesson (or a time attack) running in the school now, as its log says (school.Lessons)."""
+    """A lesson (or a time attack) running in the school now, or the school's replay of one playing (its briefing
+    before the lesson), as its log says (school.Lessons)."""
     from . import school
     try:
-        return bool(school._lesson(app))
+        if school._lesson(app):
+            return True
+        return bool(getattr(app.__dict__.get('_school_lessons'), 'replay', False))
     except Exception:
         return False
 

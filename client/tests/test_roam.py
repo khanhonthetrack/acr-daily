@@ -100,6 +100,15 @@ class Map(unittest.TestCase):
         self.assertTrue(r.loop)
         self.assertEqual((r.x[0], r.z[0], r.h[0]), (-900.0, 1570.0, 590.0), 'map cm -> telemetry m (x, map y as z)')
         self.assertAlmostEqual(r.length, 29 * 4.0)
+        # the school's 0.9.3 (a field between loop and pts) and 0.9.4 (more fields after pts): the same roads
+        pts = ', '.join('%d, %d, 59000' % (-90000 + i * 400, 157000) for i in range(30))
+        for lua in ('{ name = "snow loop", len = 2001.0, step = 4.0, loop = true, surf = { 0, "snow" }, pts = { %s } },' % pts,
+                    '{ name = "snow loop", len = 2001.0, step = 4.0, loop = true, pts = { %s\n}, w = { 5.0, 5.0\n}, '
+                    'surf = { 0, "tarmac", 1141.0, "gravel" } },\n{ name = "c", loop = false, pts = { %s } },' % (pts, pts)):
+            roads = roam.parse_lua_roads(lua)
+            self.assertTrue(roads['snow loop'].loop, lua[:80])
+            self.assertEqual(roads['snow loop'].x[0], -900.0)
+        self.assertFalse(roads['c'].loop)
         sp = roam.parse_lua_spawns('{ name = "gravel_plaza", label = "G", surface = "Gravel", x = -36256, y = 86846, z = 48395, yaw = 257.0 },')
         self.assertEqual(sp, {'gravel_plaza': (-362.56, 868.46, 483.95)})
 

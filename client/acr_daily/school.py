@@ -592,6 +592,9 @@ def uninstall(game, popen=subprocess.Popen):
 # ---------------------------------------------------------------------- in a lesson, or driving freely
 _LESSON = re.compile(r'\[UZUQS\] SCHOOL (\S+) (.*)')
 _LEFT = re.compile(r'\[UZUQS\] (?:LEAVING the stage|MENU exit|STATE (?:menu|setup|travel))')
+# the school's own replay of a lesson (its briefing before the lesson, or a run watched again): "REPLAY plays T1: ..."
+# as it starts, "REPLAY over: ..." as it ends; it plays before the lesson's "count (n cones laid)"
+_REPLAY = re.compile(r'\[UZUQS\] REPLAY (plays|over)\b')
 # its own menu over the stage (17 Dec 2026, in the game: "MENU open (from driving)" as it comes up, "MENU trees far off: 26
 # restored" as it goes, whichever way: RESUME DRIVE, DRIVE FROM HERE, a plaza, a lesson)
 _MENU_ON = re.compile(r'\[UZUQS\] MENU open\b')
@@ -612,6 +615,7 @@ class Lessons:
     def __init__(self, path=None):
         self.path, self.at, self.lesson, self._looked = path, None, None, -1e9
         self.menu = False                    # (the school's own menu over the stage: _MENU_ON / _MENU_OFF)
+        self.replay = False                  # (the school's own replay playing: _REPLAY)
         self.weather = None                  # the weather last set on the stage ('clear'...), None: not said
         self.clock = None                    # the time of day last set (minutes from midnight), None: not said
 
@@ -626,6 +630,9 @@ class Lessons:
                 self.clock = int(tm.group(1)) * 60 + int(tm.group(2))
             if _LEFT.search(line) and 'LEAVING' in line:
                 self.weather = self.clock = None         # (the stage left: the next one's set afresh)
+            r = _REPLAY.search(line)
+            if r:
+                self.replay = r.group(1) == 'plays'
             if _MENU_ON.search(line):
                 self.menu = True
             elif _MENU_OFF.search(line):
@@ -639,6 +646,7 @@ class Lessons:
                     self.lesson = ident
             elif _LEFT.search(line):
                 self.lesson = None
+                self.replay = False
 
     def look(self, now=None):
         now = time.monotonic() if now is None else now
@@ -648,7 +656,7 @@ class Lessons:
         try:
             n = os.path.getsize(self.path)
             if self.at is None or n < self.at:           # (the first look, or the game started again)
-                self.at, self.lesson, self.menu = max(0, n - 256 * 1024), None, False
+                self.at, self.lesson, self.menu, self.replay = max(0, n - 256 * 1024), None, False, False
             if n > self.at:
                 with open(self.path, 'rb') as f:
                     f.seek(self.at)

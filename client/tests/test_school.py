@@ -309,6 +309,19 @@ class Lessons(unittest.TestCase):
             ls.feed('[UZUQS] MENU open (from driving)\n' + out)
             self.assertFalse(ls.menu, out)
 
+    def test_its_briefing_replay(self):
+        """uzu, 19 Dec 2026: picking a lesson plays a replay before its count; our props go for it too."""
+        ls = school.Lessons()
+        self.assertFalse(ls.replay)
+        ls.feed('[UZUQS] REPLAY plays T1: 10.0 s, 2 cameras (laid along the line)\n')
+        self.assertTrue(ls.replay)
+        ls.feed('[UZUQS] REPLAY over: the grass of 44 components back to its distance\n'
+                '[UZUQS] SCHOOL T1 count (20 cones laid)\n')
+        self.assertFalse(ls.replay)
+        self.assertEqual(ls.lesson, 'T1')
+        ls.feed('[UZUQS] REPLAY plays T2: 8.0 s\n[UZUQS] LEAVING the stage\n')
+        self.assertFalse(ls.replay, 'the stage left mid-replay')
+
 
 def app_on(track, steam='76561198000000001', lesson=None):
     a = NS(last_frame=NS(track=track), s={'steamId': steam, 'school': {}})
