@@ -50,10 +50,12 @@ LEVEL = 'AcrXsUzuSchool'
 # own_registry and script_env stay for a 0.9.0 install being updated and for safety.
 # (0.9.3, uzu 18 Dec 2026: the time attack's clock fixed, lessons stutter less; its installer as 0.9.1's. Hosted by
 # ACR Daily on its GitHub releases, uzu's thumbs up the same day: INSTALL downloads it, no private link any more)
-PACKAGE = {'version': '0.9.3', 'file': 'SapporoTeineRallySchool-0.9.3-acrdaily.zip', 'size': 553145580,
-           'sha256': 'a33f9bf342836c2343880c137b589acce5a918035b16b9dc057f83b20c1a6040',
-           'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/school-0.9.3/'
-                  'SapporoTeineRallySchool-0.9.3-acrdaily.zip'}
+# (0.9.4, uzu 19 Dec 2026: school_roads.lua's "surf" after "pts" again, no crash when its stage row is missing. uzu sent
+# the 14 changed files; the full zip is 0.9.3's with those over it, every file checked against 0.9.4's school.json)
+PACKAGE = {'version': '0.9.4', 'file': 'SapporoTeineRallySchool-0.9.4-acrdaily.zip', 'size': 547730979,
+           'sha256': '11fd679a954b2e4536db49df389bdf4566c049511b1a8fb8c6616f8397989e5a',
+           'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/school-0.9.4/'
+                  'SapporoTeineRallySchool-0.9.4-acrdaily.zip'}
 SCRIPT = 'school-install.ps1'
 RECORD = 'SapporoTeineRallySchool.install.json'      # (in ~mods: what the script put in, with each file's SHA-256)
 PLAIN = 'zz_acrxs_registry_P'                        # (the kit's name for a stage list: London's too)
