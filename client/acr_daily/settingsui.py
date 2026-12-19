@@ -182,6 +182,9 @@ class SettingsUI:
                             lambda r: self._btn(r, _('SIGN OUT'), lambda: self.login_click(), surface=c.PANEL))
         self.set_acct_l, self.set_acct_b = row
 
+        p = self._set_panel(right, _('Phone'))
+        self._phone_setup_ui(p)
+
         p = self._set_panel(right, _('Game save'))
         self._set_row(p, _('Restore the save'), _('DRIVE keeps a backup of the game\'s save before each set-up: this puts back the '
                       'one from before the last.'), lambda r: self._btn(r, _('RESTORE'), lambda: self.restore_click(), surface=c.PANEL))
@@ -329,6 +332,101 @@ class SettingsUI:
         self._link(row, _('7-Zip by Igor Pavlov · GNU LGPL, unRAR restriction · unpacks .rar and .7z liveries') + '  ›',
                    lambda: c.webbrowser.open('https://www.7-zip.org/license.txt')).pack(side='left', anchor='w')
         self._btn(w, _('CLOSE'), w.destroy).pack(anchor='e', padx=20, pady=(0, 16))
+
+    # -------------------------------------------------------------- PHONE: streaming set up (streamsetup.py)
+    def _phone_setup_ui(self, p):
+        """Each part phone streaming needs here, ready or not, and SET UP WHAT IS MISSING (the user, 19 Dec 2026: ACR
+        Daily's own "sunshine-adapter")."""
+        c = _c()
+        from . import streamsetup
+        self._lbl(p, _('Menus on your phone, the game streamed to it when you drive: the ACR Daily app for Android. '
+                       'ACR Daily sets up what it needs here, from the makers\' own downloads.'),
+                  font=(c.FONT, 9), fg=c.FG2, bg=c.PANEL, wraplength=self._text_w).pack(anchor='w', padx=14, pady=(2, 6))
+        self._ps_rows = {}
+        for key in streamsetup.STEPS:
+            row = tk.Frame(p, bg=c.PANEL)
+            row.pack(fill='x', padx=14, pady=(2, 2))
+            mark = tk.Label(row, text='·', width=2, anchor='w', bg=c.PANEL, fg=c.MUTED, font=(c.FONT_C, 12))
+            mark.pack(side='left')
+            body = tk.Frame(row, bg=c.PANEL)
+            body.pack(side='left', fill='x', expand=True)
+            tk.Label(body, text=streamsetup.NAMES[key], bg=c.PANEL, fg=c.WHITE, font=(c.FONT_C, 12), anchor='w').pack(anchor='w')
+            words = tk.Label(body, text=streamsetup.ABOUT[key], bg=c.PANEL, fg=c.FG2, font=(c.FONT, 9), anchor='w',
+                             justify='left', wraplength=self._text_w)
+            words.pack(anchor='w')
+            self._ps_rows[key] = (mark, words)
+        bar = tk.Frame(p, bg=c.PANEL)
+        bar.pack(fill='x', padx=14, pady=(10, 4))
+        self._ps_go = self._btn(bar, _('SET UP WHAT IS MISSING'), self._phone_setup_click, surface=c.PANEL)
+        self._ps_go.pack(side='left')
+        self._btn(bar, _('CHECK AGAIN'), lambda: streamsetup.refresh(self, self._phone_setup_draw),
+                  surface=c.PANEL).pack(side='left', padx=(8, 0))
+        self._ps_words = self._lbl(p, '', font=(c.FONT, 9), fg=c.SOFT, bg=c.PANEL, wraplength=self._text_w)
+        self._ps_words.pack(anchor='w', padx=14, pady=(2, 12))
+        streamsetup.refresh(self, self._phone_setup_draw)
+
+    def _phone_setup_draw(self):
+        """Each part as it stands (the last check), and where a set-up under way is."""
+        c = _c()
+        from . import streamsetup
+        rows = getattr(self, '_ps_rows', None)
+        if not rows:
+            return
+        st = streamsetup.cached() or {}
+        for key, (mark, words) in rows.items():
+            s = st.get(key)
+            if s is None:
+                continue
+            try:
+                mark.configure(text='✓' if s['ok'] else '✕', fg=c.GOOD if s['ok'] else c.ACC_TEXT)
+                words.configure(text=s['words'], fg=c.FG2 if s['ok'] else c.SOFT)
+            except tk.TclError:
+                return
+        job = streamsetup.last_setup()
+        missing = streamsetup.missing(st) if st else []
+        if job is not None and not job.over:
+            pct = '  %d%%' % int(100 * job.frac) if job.frac is not None else ''
+            text, fg = job.words + pct, c.WHITE
+            self.root.after(500, self._phone_setup_draw)
+        elif job is not None and job.error:
+            text, fg = job.error, c.ACC_TEXT
+        elif st and not missing:
+            text, fg = _('All set. On your phone: the ACR Daily app, Tailscale with the same account, then pair this PC.'), c.GOOD
+        elif job is not None:
+            text, fg = job.words, c.SOFT
+        else:
+            text, fg = '', c.SOFT
+        try:
+            self._ps_words.configure(text=text, fg=fg)
+            busy = job is not None and not job.over
+            self._ps_go.configure(text=_('SETTING UP…') if busy else _('SET UP WHAT IS MISSING'))
+        except (tk.TclError, AttributeError):
+            pass
+
+    def _phone_setup_click(self):
+        from . import streamsetup
+        if streamsetup.running() is not None:
+            return
+        st = streamsetup.cached()
+        if st is None:
+            streamsetup.refresh(self, self._phone_setup_draw)
+            return
+        need = streamsetup.missing(st)
+        if not need:
+            messagebox.showinfo('ACR Daily', _('Everything is set up on this PC.'))
+            return
+        gets = streamsetup.plan_words(st)
+        lines = [_('ACR Daily sets up: %s.') % ', '.join(streamsetup.NAMES[k] for k in need)]
+        if gets:
+            lines.append(_('It downloads, from their makers, and checks before running:') + '\n• ' + '\n• '.join(gets))
+        lines.append(_('Windows asks once for permission (press Yes).') +
+                     (' ' + _("The gamepad driver's own window opens: press Install.") if 'gamepad' in need else ''))
+        if not streamsetup.exe_path():
+            lines.append(_('(Running from the source: Sunshine\'s ACR Daily app is left as it is.)'))
+        if not messagebox.askyesno('ACR Daily', '\n\n'.join(lines) + '\n\n' + _('Go?')):
+            return
+        streamsetup.start(self, self._phone_setup_draw)
+        self.root.after(300, self._phone_setup_draw)
 
     def _set_panel(self, col, title):
         """A panel of the page: its title spaced out, a hairline after it (as the status box)."""

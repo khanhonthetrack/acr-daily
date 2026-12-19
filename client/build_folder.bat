@@ -19,6 +19,7 @@ if exist acr_daily\7zip\7z.exe set SEVENZIP=--add-binary "acr_daily\7zip\7z.exe;
 python -m PyInstaller --noconfirm --clean --onedir --windowed --name ACR-Daily %SEVENZIP% ^
   --icon acr_daily\icon.ico --version-file version_info.txt --noupx --collect-submodules acr_daily ^
   --add-data "acr_daily\icon.ico;acr_daily" ^
+  --add-data "acr_daily\icon-256.png;acr_daily" ^
   --add-data "acr_daily\steam-*.png;acr_daily" ^
   --add-data "acr_daily\logo-*.png;acr_daily" ^
   --add-data "acr_daily\dcar-*.png;acr_daily" ^

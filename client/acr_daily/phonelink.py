@@ -277,6 +277,20 @@ class Link:
         self.pics = {}               # key -> a picture file the pages showed (only those are served)
         self._pics_lock = threading.Lock()
 
+    def screen(self, value):
+        """The phone's screen ('2340x1080', the long side first), as it says it: kept (settings phoneScreen) for the
+        phone-sized screen the stream is on (streamsetup.py)."""
+        m = re.fullmatch(r'\s*(\d{3,5})x(\d{3,5})\s*', value or '')
+        if not m:
+            return
+        w, h = int(m.group(1)), int(m.group(2))
+        size = '%dx%d' % (max(w, h), min(w, h))
+        if self.app.s.get('phoneScreen') != size:
+            def keep():
+                self.app.s['phoneScreen'] = size
+                self.app.save_settings()
+            self.app.root.after(0, keep)
+
     # ---- the pages' tree for the phone (Tk thread)
     def tree(self, n):
         """A page's node as the phone gets it: its pictures as keys of this link's (pic), the game's own pictures
@@ -623,6 +637,7 @@ def _handler(lk):
             if code != 200:
                 self._send(code, {'error': words})
                 return False
+            lk.screen(self.headers.get('X-ACR-Screen'))
             return True
 
         def do_GET(self):

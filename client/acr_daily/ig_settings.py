@@ -7,11 +7,12 @@ Not as the window: picking a language asks first, in the game (YES starts the ap
 ghost cars switched on don't open the SET UP window (it would sit behind the game): its settings are here, under the
 switch; WHAT'S NEW and the photo credits open in the page; signing in is the launcher's."""
 import threading
+import time
 import webbrowser
 
 from . import __version__, i18n
 from .i18n import _
-from .ingamekit import (ACC, BG, FG2, GOOD, LINE2, MUTED, PANEL, PANEL2, SOFT, WHITE, box, btn, col, edit,
+from .ingamekit import (ACC, ACC_TEXT, BG, FG2, GOOD, LINE2, MUTED, PANEL, PANEL2, SOFT, WHITE, box, btn, col, edit,
                         kicker, link, quiet, row, rule, size, sp, tab_id, tabs, txt)
 
 TAB = 'settings'
@@ -111,10 +112,37 @@ def columns(ig, sub):
 def phone_panel(a):
     """DRIVE from a phone (phonelink.py): the ACR Daily app for Android drives this PC over the player's own Tailscale
     network, and streams the game with Sunshine."""
-    from . import phonelink
+    from . import phonelink, streamsetup
     on = phonelink.on(a.s)
     where = phonelink.serve_words() if on and phonelink.running() else ''
     has_login = bool(phonelink.sunshine_login(a.s))
+    # phone streaming on this PC (streamsetup.py): each part, from the last look (looked at again now and then)
+    st = streamsetup.cached()
+    if st is None or time.time() - streamsetup._last['at'] > 30:
+        streamsetup.refresh(a)
+    job = streamsetup.last_setup()
+    parts = []
+    for key in streamsetup.STEPS:
+        s = (st or {}).get(key)
+        if s is None:
+            continue
+        parts.append(row(size(txt(_('READY') if s['ok'] else _('MISSING'), 13, 'bold', GOOD if s['ok'] else ACC_TEXT, sp=60,
+                                  va='c'), w=110),
+                         txt(streamsetup.NAMES[key], 16, 'bold', WHITE, va='c'), sp(12),
+                         txt(s['words'], 15, 'medium', FG2, wrap=True, fill=1, va='c'), va='c', pad=[0, 6, 0, 0]))
+    busy = streamsetup.running() is not None
+    if busy:
+        note = job.words + ('  %d%%' % int(100 * job.frac) if job.frac is not None else '')
+    elif job is not None and job.error:
+        note = job.error
+    else:
+        note = ''
+    need = streamsetup.missing(st) if st else []
+    streaming = col(txt(_('PHONE STREAMING ON THIS PC'), 14, 'bold', MUTED, sp=120, pad=[0, 18, 0, 2]), *parts,
+                    txt(note, 15, 'medium', WHITE if busy else ACC_TEXT, wrap=True, pad=[0, 8, 0, 0]) if note else None,
+                    row(quiet(_id('phonesetup'), _('SETTING UP…') if busy else _('SET UP WHAT IS MISSING')) if need or busy else
+                        txt(_('All set on this PC.'), 15, 'medium', GOOD), sp(10),
+                        quiet(_id('phonecheck'), _('CHECK AGAIN')), pad=[0, 10, 0, 0]) if st else None)
     return panel(_('PHONE'),
                  setting(_('Drive from my phone'),
                          _('The ACR Daily app on your phone gets a stage ready here and streams the game. Needs '
@@ -125,7 +153,8 @@ def phone_panel(a):
                  setting(_('Sunshine login'),
                          _('The phone pairs with Sunshine by itself. Kept encrypted on this PC. Opens a small window on '
                            'the desktop.') + (' ' + _('Given.') if has_login else ''),
-                         quiet(_id('sunlogin'), _('CHANGE') if has_login else _('GIVE IT'))) if on else None)
+                         quiet(_id('sunlogin'), _('CHANGE') if has_login else _('GIVE IT'))) if on else None,
+                 streaming)
 
 
 def interview_panel(a):
@@ -580,6 +609,23 @@ def click(ig, action, arg):
     elif action == 'sunlogin':
         from . import phonelink
         phonelink.ask_sunshine_login(a)
+    elif action == 'phonecheck':                     # (phone streaming on this PC: streamsetup.py)
+        from . import streamsetup
+        streamsetup.refresh(a)
+    elif action == 'phonesetup':
+        from . import streamsetup
+        st = streamsetup.cached()
+        if st is None or streamsetup.running() is not None or not streamsetup.missing(st):
+            return
+        need = streamsetup.missing(st)
+        gets = streamsetup.plan_words(st)
+        lines = [_('ACR Daily sets up: %s.') % ', '.join(streamsetup.NAMES[k] for k in need)]
+        if gets:
+            lines.append(_('It downloads, from their makers, and checks before running: %s.') % '; '.join(gets))
+        lines.append(_('Windows asks once for permission ON THIS PC (press Yes there), and a window for a Sunshine login '
+                       'opens on its desktop.') +
+                     (' ' + _("The gamepad driver's own window opens: press Install.") if 'gamepad' in need else ''))
+        ig.ask(_('PHONE STREAMING'), lines, _('SET UP'), lambda: streamsetup.start(a))
     elif action == 'always':
         cfg = ghost_cfg(a)
         if on != bool(cfg.get('always')):
