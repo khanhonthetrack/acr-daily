@@ -172,7 +172,7 @@ class Where(Base):
         self.assertIn(self.home, page.where_text())           # (not measured yet: the folders without sizes)
         page._measure()
         mods = os.path.join(game, 'acr', 'Content', 'Paks', '~mods')
-        self.assertEqual(page._sizes, (dlfolder.size(), mods, 3001))
+        self.assertEqual(page._sizes, (dlfolder.size(), mods, 3001), 'the fast count = dlfolder.size')
         lines = page.where_text().split('\n')
         self.assertEqual(len(lines), 2)
         self.assertIn(self.home, lines[0])

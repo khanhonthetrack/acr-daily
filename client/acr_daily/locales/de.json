@@ -3608,6 +3608,6 @@
  "Your rally in progress in the game (%d of %d stages driven) will be closed: the test sets up its own stage. The stages you drove stay counted.": "Deine laufende Rallye im Spiel (%d von %d Prüfungen gefahren) wird geschlossen: Der Test richtet seine eigene Prüfung ein. Die gefahrenen Prüfungen bleiben gewertet.",
  "Your rally in progress in the game will be closed: the test sets up its own stage.": "Deine laufende Rallye im Spiel wird geschlossen: Der Test richtet seine eigene Prüfung ein.",
  "OPEN GAME FOLDER": "SPIELORDNER ÖFFNEN",
- "Downloads, commentary and licence stages: %s": "Downloads, Kommentar und Lizenzprüfungen: %s",
- "Installed tracks, cars and liveries stay in the game's folder: %s": "Installierte Strecken, Autos und Lackierungen bleiben im Ordner des Spiels: %s"
+ "Downloads, commentary and licence stages": "Downloads, Kommentar und Lizenzprüfungen",
+ "Installed tracks, cars and liveries stay in the game's folder": "Installierte Strecken, Autos und Lackierungen bleiben im Ordner des Spiels"
 }

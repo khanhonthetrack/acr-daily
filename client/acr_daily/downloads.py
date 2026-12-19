@@ -593,6 +593,33 @@ class Downloads:
         return n
 
 
+_SIZES = {}                     # the downloads' folder -> its bytes, as last measured (DownloadsPage._measure)
+
+
+def _tree_size(top):
+    """Bytes in the downloads' folders under top (dlfolder.FOLDERS, the files it keeps in the app's folder left out as
+    dlfolder.files does), by scandir: its entries' sizes come with the listing on Windows, no look at each file."""
+    total = 0
+    for name in dlfolder.FOLDERS:
+        base = os.path.join(top, name)
+        stack = [base]
+        while stack:
+            d = stack.pop()
+            try:
+                with os.scandir(d) as it:
+                    for e in it:
+                        try:
+                            if e.is_dir(follow_symlinks=False):
+                                stack.append(e.path)
+                            elif not dlfolder._kept(name, os.path.relpath(e.path, base)):
+                                total += e.stat(follow_symlinks=False).st_size
+                        except OSError:
+                            pass
+            except OSError:
+                pass
+    return total
+
+
 def _size(n):
     from .community import size_text
     return size_text(int(n)) if n else ''
@@ -647,6 +674,8 @@ class DownloadsPage:
         self.where = tk.Label(where, text='', bg=BG, fg=SOFT, font=(self.font, 10), anchor='w', justify='left',
                               wraplength=round(560 * self.k))
         self.where.pack(side='left', fill='x', expand=True)
+        # (wrapped to the room it has beside its buttons, not a set width: three buttons left it less, #160)
+        self.where.bind('<Configure>', lambda e: self.where.configure(wraplength=max(200, e.width - 4)))
         line = tk.Frame(low, bg=PANEL2)
         line.pack(fill='x', padx=16, pady=(12, 0))
         self.now_name = tk.Label(line, bg=PANEL2, fg=WHITE, font=(self.cond, 14), anchor='w')
@@ -689,22 +718,29 @@ class DownloadsPage:
             self._foot()
 
     def _measure(self):
-        """(a thread, every SIZES_S at most) What the downloads' folder and the game's ~mods hold, for the line."""
+        """(a thread, every SIZES_S at most) What the downloads' folder and the game's ~mods hold, for the line: the game's
+        first (one folder: at once), then the downloads' (thousands of commentary files: dlfolder.size took a minute on
+        the user's PC, 19 Dec 2026; scandir's sizes come with the listing). Kept for the page opened again (_SIZES)."""
         mods = self._mods()
         try:
             here = sum(e.stat().st_size for e in os.scandir(mods) if e.is_file()) if mods and os.path.isdir(mods) else 0
         except OSError:
             here = 0
-        self._sizes = (dlfolder.size(), mods, here)
+        before = _SIZES.get(dlfolder.root())
+        self._sizes = (before, mods, here)
+        n = _tree_size(dlfolder.root())
+        _SIZES[dlfolder.root()] = n
+        self._sizes = (n, mods, here)
 
     def where_text(self):
         """Where the downloads are, and where what is installed is (#160), with what each holds."""
         s = getattr(self, '_sizes', None)
-        dl = _size(s[0]) if s else ''
-        words = _('Downloads, commentary and licence stages: %s') % dlfolder.root() + ('  (%s)' % dl if dl else '')
+
+        def line(label, n, where):                  # (the size by its words, the path after: a long path wraps alone)
+            return '%s%s:  %s' % (label, '  (%s)' % _size(n) if n else '', where)
+        words = line(_('Downloads, commentary and licence stages'), s and s[0], dlfolder.root())
         if s and s[1]:
-            words += '\n' + _("Installed tracks, cars and liveries stay in the game's folder: %s") % s[1] + \
-                ('  (%s)' % _size(s[2]) if s[2] else '')
+            words += '\n' + line(_("Installed tracks, cars and liveries stay in the game's folder"), s[2], s[1])
         return words
 
     def change_folder(self):

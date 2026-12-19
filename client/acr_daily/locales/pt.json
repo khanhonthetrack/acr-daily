@@ -3608,6 +3608,6 @@
  "Your rally in progress in the game (%d of %d stages driven) will be closed: the test sets up its own stage. The stages you drove stay counted.": "Seu rali em andamento no jogo (%d de %d especiais feitas) será fechado: o teste prepara a própria especial. As especiais que você fez continuam valendo.",
  "Your rally in progress in the game will be closed: the test sets up its own stage.": "Seu rali em andamento no jogo será fechado: o teste prepara a própria especial.",
  "OPEN GAME FOLDER": "ABRIR PASTA DO JOGO",
- "Downloads, commentary and licence stages: %s": "Downloads, narração e especiais de licença: %s",
- "Installed tracks, cars and liveries stay in the game's folder: %s": "Traçados, carros e pinturas instalados ficam na pasta do jogo: %s"
+ "Downloads, commentary and licence stages": "Downloads, narração e especiais de licença",
+ "Installed tracks, cars and liveries stay in the game's folder": "Traçados, carros e pinturas instalados ficam na pasta do jogo"
 }

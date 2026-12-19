@@ -3658,6 +3658,6 @@
  "Your rally in progress in the game (%d of %d stages driven) will be closed: the test sets up its own stage. The stages you drove stay counted.": "Twój rajd w toku w grze (%d z %d odcinków przejechanych) zostanie zamknięty: test przygotowuje własny odcinek. Przejechane odcinki nadal się liczą.",
  "Your rally in progress in the game will be closed: the test sets up its own stage.": "Twój rajd w toku w grze zostanie zamknięty: test przygotowuje własny odcinek.",
  "OPEN GAME FOLDER": "OTWÓRZ FOLDER GRY",
- "Downloads, commentary and licence stages: %s": "Pobrane pliki, komentarz i odcinki licencji: %s",
- "Installed tracks, cars and liveries stay in the game's folder: %s": "Zainstalowane trasy, samochody i malowania zostają w folderze gry: %s"
+ "Downloads, commentary and licence stages": "Pobrane pliki, komentarz i odcinki licencji",
+ "Installed tracks, cars and liveries stay in the game's folder": "Zainstalowane trasy, samochody i malowania zostają w folderze gry"
 }
