@@ -57,7 +57,15 @@ import { awardStmt, itemOf } from './shop.js';
 import { notesOf, notesToken } from './copilot.js';
 import { friendlyBars } from './careerhooks.js';
 import { friendlyRoundStmt } from './careersides.js';
-import { itineraryAt, loadItineraries, withItinerary, WRS, wrsArt, wrsByHolder, wrsDue, wrsListed, wrsSeries } from './wrs.js';
+import { countedStandings, itineraryAt, loadItineraries, withItinerary, WRS, wrsArt, wrsByHolder, wrsDue, wrsListed, wrsSeries } from './wrs.js';
+
+/** An event row's stage count (league_events.stages: JSON, or already parsed). */
+function stagesOf(ev) {
+  try {
+    const v = typeof ev.stages === 'string' ? JSON.parse(ev.stages || '[]') : ev.stages;
+    return Array.isArray(v) ? v.length : 0;
+  } catch { return 0; }
+}
 
 const MIN = 60000, HOUR = 3600000, WEEK = 7 * 24 * HOUR;
 const MONDAY = Date.UTC(1970, 0, 5);          // (a Monday: the weeks start on Mondays, 00:00 UTC, as the time trial's)
@@ -1014,7 +1022,7 @@ async function overview(env, me, now, rand) {
   const table = await eventsRows(env, past.map((r) => r.event_id), now);
   const recent = past.map((r) => {
     const s = seriesOf(r.series), only = JSON.parse(r.only_ids || '[]');
-    const rows = table.get(r.event_id) || [];
+    const rows = isWrs(s) ? countedStandings(table.get(r.event_id) || [], stagesOf(r)) : table.get(r.event_id) || [];
     const won = rows.find((x) => x.rank === 1), me = sid ? rows.find((x) => x.steamId === sid) : null;
     return s ? { series: s.key, starts: r.starts, rally: rallyOfWeek(s, r.starts), eventId: r.event_id, drivers: only.length,
       mine: !!sid && only.includes(sid),
@@ -1181,7 +1189,7 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
   const ev = await env.DB.prepare('SELECT * FROM league_events WHERE id = ?').bind(row.event_id).first();
   const turns = await settle(env, ev, now);
   await dnsEntries(env, [ev.id], now);
-  const [{ results: people }, standings, routes, mineEntry] = await Promise.all([
+  let [{ results: people }, standings, routes, mineEntry] = await Promise.all([
     env.DB.prepare(`SELECT p.steam_id, p.name, p.country, p.avatar, u.car FROM json_each(?) j JOIN players p ON p.steam_id = j.value
         LEFT JOIN live_signups u ON u.series = ? AND u.starts = ? AND u.steam_id = p.steam_id`)
       .bind(ev.only_ids || '[]', s.key, starts).all(),
@@ -1189,6 +1197,8 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
     routesRows(env),
     sid ? env.DB.prepare('SELECT * FROM league_entries WHERE event_id = ? AND steam_id = ?').bind(ev.id, sid).first() : null,
   ]);
+  // (WRS: a stage not finished counts as 30:00 here too, every start over ranked by it, as the series counts it)
+  if (isWrs(s)) standings = countedStandings(standings, stagesOf(ev));
   const only = JSON.parse(ev.only_ids || '[]');
   const who = new Map(people.map((p) => [p.steam_id, p]));
   const byDriver = new Map(standings.map((r) => [r.steamId, r]));
