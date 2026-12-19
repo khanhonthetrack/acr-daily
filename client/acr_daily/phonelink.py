@@ -36,8 +36,8 @@ the game is started if it isn't running and its mod answers: then the in-game DR
 (set up being done), asked (a question in the game: the stake), ready (on the way to the Service Park), launched (the
 old way: the game started on a set-up save), failed (words say why). The app's hooks (note, retry) say each step.
 
-SETTINGS > PHONE (settings phoneLink): off until turned on. The Sunshine login for pairing is kept encrypted for this
-Windows user (DPAPI), never in plain text."""
+SETTINGS > PHONE (settings phoneLink): off until turned on. The Sunshine login for pairing (made by ACR Daily's SET UP:
+streamsetup.py) is kept encrypted for this Windows user (DPAPI), never in plain text."""
 import base64
 import ctypes
 import hashlib
@@ -813,76 +813,16 @@ def check_sunshine_login(user, password, opener=None):
         return 'off'
 
 
-def ask_sunshine_login(app):
-    """SETTINGS > PHONE > Sunshine login: a small window on the desktop (a password is never typed into the game's
-    pages), checked with Sunshine before it is kept."""
-    import tkinter as tk
-    root = app.root
-    BG, PANEL, FG, FG2, RED = '#0A0A0C', '#16161A', '#FFFFFF', '#A6A6B0', '#E30613'
-    w = tk.Toplevel(root)
-    w.title(_('ACR Daily · Sunshine login'))
-    w.configure(bg=BG, padx=18, pady=16)
-    w.resizable(False, False)
-    try:
-        w.attributes('-topmost', True)
-    except tk.TclError:
-        pass
-    tk.Frame(w, bg=RED, height=4).pack(fill='x', pady=(0, 12))
-    tk.Label(w, text=_('Your Sunshine login: the one for its page on this PC (https://localhost:47990). The phone '
-                       'then pairs by itself.'), bg=BG, fg=FG, wraplength=380, justify='left',
-             font=('Segoe UI', 10)).pack(anchor='w')
-    had = sunshine_login(app.s)
-    user, pw = tk.StringVar(value=had[0] if had else ''), tk.StringVar()
-    for label, var, show in ((_('User name'), user, ''), (_('Password'), pw, '•')):
-        tk.Label(w, text=label, bg=BG, fg=FG2, font=('Segoe UI', 9, 'bold')).pack(anchor='w', pady=(10, 2))
-        tk.Entry(w, textvariable=var, show=show, width=40, bg=PANEL, fg=FG, insertbackground=FG, relief='flat',
-                 font=('Segoe UI', 11)).pack(anchor='w', ipady=4)
-    msg = tk.Label(w, text='', bg=BG, fg=RED, wraplength=380, justify='left', font=('Segoe UI', 9))
-    msg.pack(anchor='w', pady=(8, 0))
-    bar = tk.Frame(w, bg=BG)
-    bar.pack(fill='x', pady=(10, 0))
-
-    def save():
-        u, p = user.get().strip(), pw.get()
-        if not u:
-            msg.configure(text=_('Type the user name.'))
-            return
-        said = check_sunshine_login(u, p)
-        if said == 'wrong':
-            msg.configure(text=_('Sunshine turned that login down.'))
-            return
-        if said == 'off':
-            msg.configure(text=_('Sunshine is not answering on this PC: is it running?'))
-            return
-        if not set_sunshine_login(app.s, u, p):
-            msg.configure(text=_('It could not be kept on this PC.'))
-            return
-        app.save_settings()
-        w.destroy()
-
-    def forget():
-        app.s.pop('sunshineLogin', None)
-        app.save_settings()
-        w.destroy()
-    for label, fn, bg in ((_('SAVE'), save, RED), (_('FORGET IT'), forget, PANEL), (_('CANCEL'), w.destroy, PANEL)):
-        tk.Button(bar, text=label, command=fn, bg=bg, fg=FG, activebackground=bg, activeforeground=FG, relief='flat',
-                  font=('Segoe UI', 10, 'bold'), padx=14, pady=6).pack(side='left', padx=(0, 8))
-    w.bind('<Return>', lambda _e: save())
-    w.bind('<Escape>', lambda _e: w.destroy())
-    w.lift()
-    w.focus_force()
-
-
 def pair(s, pin, name, opener=None):
-    """The phone's Moonlight PIN typed into Sunshine on this PC (its local page's API, with the login kept).
-    -> (HTTP status, answer)."""
+    """The phone's Moonlight PIN typed into Sunshine on this PC (its local page's API, with the login ACR Daily made).
+    -> (HTTP status, answer). 'retry': Sunshine had no pairing request open yet (the phone's own request on its way:
+    the phone sends the PIN again a moment later)."""
     pin = str(pin or '').strip()
     if not re.fullmatch(r'\d{4,8}', pin):
         return 400, {'error': _('That PIN is not 4 digits.')}
     login = sunshine_login(s)
     if not login:
-        return 409, {'error': _("ACR Daily on the PC hasn't got your Sunshine login: SETTINGS › PHONE on the PC. Or type "
-                                "the PIN in Sunshine yourself.")}
+        return 409, {'error': _("ACR Daily hasn't set up Sunshine on the PC yet: SET UP in SETTINGS › PHONE there.")}
     name = re.sub(r'[^\w .\-()]', '', str(name or 'Phone'))[:40] or 'Phone'
     auth = base64.b64encode(('%s:%s' % login).encode('utf-8')).decode('ascii')
     req = urllib.request.Request(SUNSHINE + '/api/pin', data=json.dumps({'pin': pin, 'name': name}).encode('utf-8'),
@@ -892,14 +832,15 @@ def pair(s, pin, name, opener=None):
             got = json.loads(r.read().decode('utf-8') or '{}')
     except urllib.error.HTTPError as e:
         if e.code == 401:
-            return 409, {'error': _('Sunshine turned down the login ACR Daily has: give it again in SETTINGS › PHONE.')}
+            return 409, {'error': _("Sunshine no longer takes ACR Daily's login: SET UP again in SETTINGS › PHONE on the "
+                                    "PC.")}
         return 502, {'error': _('Sunshine answered %d.') % e.code}
     except (OSError, ValueError):
         return 502, {'error': _('Sunshine is not running on the PC.')}
     ok = got.get('status') if isinstance(got, dict) else None
     if ok in (True, 'true', 1):
         return 200, {'ok': True}
-    return 409, {'error': _('Sunshine did not take the PIN: pair again on the phone.')}
+    return 409, {'error': _('Sunshine did not take the PIN: pair again on the phone.'), 'retry': True}
 
 
 # ---------------------------------------------------------------------- the second copy started by Sunshine

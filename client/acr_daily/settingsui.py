@@ -362,7 +362,11 @@ class SettingsUI:
         self._btn(bar, _('CHECK AGAIN'), lambda: streamsetup.refresh(self, self._phone_setup_draw),
                   surface=c.PANEL).pack(side='left', padx=(8, 0))
         self._ps_words = self._lbl(p, '', font=(c.FONT, 9), fg=c.SOFT, bg=c.PANEL, wraplength=self._text_w)
-        self._ps_words.pack(anchor='w', padx=14, pady=(2, 12))
+        self._ps_words.pack(anchor='w', padx=14, pady=(2, 4))
+        login = self._link(p, _("Sunshine's login (for its own page, never needed for the phone)") + '  ›',
+                           self._phone_show_login)
+        login.configure(bg=c.PANEL)
+        login.pack(anchor='w', padx=14, pady=(0, 12))
         streamsetup.refresh(self, self._phone_setup_draw)
 
     def _phone_setup_draw(self):
@@ -420,6 +424,7 @@ class SettingsUI:
         lines = [_('ACR Daily sets up: %s.') % ', '.join(streamsetup.NAMES[k] for k in need)]
         if gets:
             lines.append(_('It downloads, from their makers, and checks before running:') + '\n• ' + '\n• '.join(gets))
+        lines += streamsetup.plan_notes(st)
         lines.append(_('Windows asks once for permission (press Yes).'))
         if not streamsetup.exe_path():
             lines.append(_('(Running from the source: Sunshine\'s ACR Daily app is left as it is.)'))
@@ -427,6 +432,19 @@ class SettingsUI:
             return
         streamsetup.start(self, self._phone_setup_draw)
         self.root.after(300, self._phone_setup_draw)
+
+    def _phone_show_login(self):
+        """The login ACR Daily made for Sunshine, for Sunshine's own page (never needed for the phone). Only here, in
+        the window on the desktop: never on the game's pages or the phone's."""
+        from . import phonelink
+        login = phonelink.sunshine_login(self.s)
+        if not login:
+            messagebox.showinfo('ACR Daily', _("ACR Daily hasn't made Sunshine's login yet: SET UP WHAT IS MISSING makes "
+                                               "it."))
+            return
+        messagebox.showinfo('ACR Daily', _("Sunshine's page on this PC: %s\n\nUser name: %s\nPassword: %s\n\nACR Daily "
+                                           "pairs your phone with it; you never need to type it.")
+                            % (phonelink.SUNSHINE, login[0], login[1]))
 
     def _set_panel(self, col, title):
         """A panel of the page: its title spaced out, a hairline after it (as the status box)."""

@@ -189,7 +189,7 @@ class Flow(unittest.TestCase):
 
     def test_only_the_link_missing_no_permission_asked(self):
         with mock.patch.object(streamsetup, 'run_elevated', side_effect=AssertionError('asked')):
-            s = streamsetup.Setup(self.app, self.st(link=1), lambda then: then(None))
+            s = streamsetup.Setup(self.app, self.st(link=1))
             s._go()
         self.assertEqual(s.error, '')
         self.assertTrue(self.app.s['phoneLink'])
@@ -203,7 +203,7 @@ class Flow(unittest.TestCase):
                                   os.path.join(folder, 'v.exe')), \
                 mock.patch.object(streamsetup, 'check_signed', lambda key, path: None), \
                 mock.patch.object(streamsetup, 'run_elevated', return_value=False) as run:
-            s = streamsetup.Setup(self.app, self.st(gamepad=1), lambda then: then(None))
+            s = streamsetup.Setup(self.app, self.st(gamepad=1))
             s._go()
         self.assertEqual(len(gets), 1)
         run.assert_called_once()
@@ -213,7 +213,7 @@ class Flow(unittest.TestCase):
         self.assertIn('refused', s.error)
         self.assertNotIn('phoneLink', self.app.s)
 
-    def test_a_new_sunshine_login_given_kept_once_set(self):
+    def test_sunshine_login_made_by_acr_daily_kept_once_set(self):
         logins = []
 
         def elevated(script, pfile):
@@ -227,13 +227,51 @@ class Flow(unittest.TestCase):
         kept = []
         with mock.patch.object(streamsetup, 'run_elevated', elevated), \
                 mock.patch.object(phonelink, 'set_sunshine_login', lambda s, u, p: kept.append((u, p)) or True):
-            s = streamsetup.Setup(self.app, self.st(login=1), lambda then: then('acrdaily', 'pässword1'))
+            s = streamsetup.Setup(self.app, self.st(login=1))           # (no window, nothing asked: made here)
             s._go()
         self.assertEqual(s.error, '')
         import base64
-        self.assertEqual(base64.b64decode(logins[0]['p']).decode(), 'pässword1')
-        self.assertEqual(kept, [('acrdaily', 'pässword1')])
+        user, password = base64.b64decode(logins[0]['u']).decode(), base64.b64decode(logins[0]['p']).decode()
+        self.assertEqual(user, 'acrdaily')
+        self.assertGreaterEqual(len(password), 30)
+        self.assertRegex(password, r'^[A-Za-z0-9_-]+$')                       # (safe in the script's quotes)
+        self.assertEqual(kept, [(user, password)])
         self.assertFalse(os.path.exists(os.path.join(self.d, streamsetup.SETUP_DIR, 'creds.json')))   # (never left)
+
+    def test_login_not_kept_when_its_step_failed(self):
+        def elevated(script, pfile):
+            with open(pfile, encoding='utf-8') as f:
+                p = json.load(f)
+            with open(p['result'], 'w', encoding='utf-8') as f:
+                json.dump({'login': 'failed: sunshine --creds stopped (1)', 'done': 'ok'}, f)
+            return True
+        kept = []
+        with mock.patch.object(streamsetup, 'run_elevated', elevated), \
+                mock.patch.object(phonelink, 'set_sunshine_login', lambda s, u, p: kept.append((u, p)) or True):
+            s = streamsetup.Setup(self.app, self.st(login=1), make_login=lambda: ('acrdaily', 'x' * 32))
+            s._go()
+        self.assertEqual(kept, [])
+        self.assertIn(streamsetup.NAMES['login'], s.words)
+
+    def test_each_login_new(self):
+        a, b = streamsetup.new_login(), streamsetup.new_login()
+        self.assertNotEqual(a[1], b[1])
+
+    def test_login_state(self):
+        self.assertFalse(streamsetup.login_state(None, True)['ok'])
+        self.assertTrue(streamsetup.login_state(('acrdaily', 'p'), True, check=lambda u, p: 'ok')['ok'])
+        self.assertFalse(streamsetup.login_state(('acrdaily', 'p'), True, check=lambda u, p: 'wrong')['ok'])
+        self.assertTrue(streamsetup.login_state(('acrdaily', 'p'), True, check=lambda u, p: 'off')['ok'])
+        asked = []
+        self.assertTrue(streamsetup.login_state(('acrdaily', 'p'), False, check=lambda u, p: asked.append(1))['ok'])
+        self.assertEqual(asked, [])                                            # (Sunshine not running: not asked)
+
+    def test_plan_says_the_old_login_goes(self):
+        with mock.patch.object(streamsetup.os.path, 'exists', lambda p: p == streamsetup.SUNSHINE):
+            notes = streamsetup.plan_notes(self.st(login=1))
+        self.assertEqual(len(notes), 1)
+        self.assertIn('stops working', notes[0])
+        self.assertEqual(streamsetup.plan_notes(self.st(gamepad=1)), [])
 
     @unittest.skipUnless(os.name == 'nt', "Windows PowerShell's parser")
     def test_the_elevated_script_parses(self):

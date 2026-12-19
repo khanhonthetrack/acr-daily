@@ -512,7 +512,15 @@ class Pairing(unittest.TestCase):
 
             def refused(req, timeout=None, context=None):
                 raise urllib.error.HTTPError(req.full_url, 401, 'no', {}, io.BytesIO(b''))
-            self.assertEqual(phonelink.pair(s, '1234', 'S22', opener=refused)[0], 409)
+            code, said = phonelink.pair(s, '1234', 'S22', opener=refused)
+            self.assertEqual(code, 409)
+            self.assertNotIn('retry', said)                                         # (a login gone: no use again)
+
+            def no_request_yet(req, timeout=None, context=None):                    # (the phone's request not there yet)
+                return Answer(b'{"status": false}')
+            code, said = phonelink.pair(s, '1234', 'S22', opener=no_request_yet)
+            self.assertEqual(code, 409)
+            self.assertTrue(said['retry'])
 
     @unittest.skipUnless(os.name == 'nt', 'Windows DPAPI')
     def test_login_kept_encrypted(self):

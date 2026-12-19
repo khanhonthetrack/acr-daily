@@ -115,7 +115,6 @@ def phone_panel(a):
     from . import phonelink, streamsetup
     on = phonelink.on(a.s)
     where = phonelink.serve_words() if on and phonelink.running() else ''
-    has_login = bool(phonelink.sunshine_login(a.s))
     # phone streaming on this PC (streamsetup.py): each part, from the last look (looked at again now and then)
     st = streamsetup.cached()
     if st is None or time.time() - streamsetup._last['at'] > 30:
@@ -150,10 +149,6 @@ def phone_panel(a):
                          switch('phone', on)),
                  txt(where, 15, 'medium', GOOD if phonelink.serve_ok() else ACC, wrap=True,
                      pad=[0, 10, 0, 0]) if where else None,
-                 setting(_('Sunshine login'),
-                         _('The phone pairs with Sunshine by itself. Kept encrypted on this PC. Opens a small window on '
-                           'the desktop.') + (' ' + _('Given.') if has_login else ''),
-                         quiet(_id('sunlogin'), _('CHANGE') if has_login else _('GIVE IT'))) if on else None,
                  streaming)
 
 
@@ -606,9 +601,6 @@ def click(ig, action, arg):
                 phonelink.start(a)
             else:
                 phonelink.stop()
-    elif action == 'sunlogin':
-        from . import phonelink
-        phonelink.ask_sunshine_login(a)
     elif action == 'phonecheck':                     # (phone streaming on this PC: streamsetup.py)
         from . import streamsetup
         streamsetup.refresh(a)
@@ -622,8 +614,8 @@ def click(ig, action, arg):
         lines = [_('ACR Daily sets up: %s.') % ', '.join(streamsetup.NAMES[k] for k in need)]
         if gets:
             lines.append(_('It downloads, from their makers, and checks before running: %s.') % '; '.join(gets))
-        lines.append(_('Windows asks once for permission ON THIS PC (press Yes there), and a window for a Sunshine login '
-                       'opens on its desktop.'))
+        lines += streamsetup.plan_notes(st)
+        lines.append(_('Windows asks once for permission ON THIS PC (press Yes there).'))
         ig.ask(_('PHONE STREAMING'), lines, _('SET UP'), lambda: streamsetup.start(a))
     elif action == 'always':
         cfg = ghost_cfg(a)

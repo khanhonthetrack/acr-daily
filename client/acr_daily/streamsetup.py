@@ -10,12 +10,14 @@ permission prompt.
     SCREEN     a screen the phone's shape: the Virtual Display Driver's driver zip from GitHub (SHA-256), its sizes the
                phone's (it says its size: phonelink, X-ACR-Screen) and the usual phones'
     APP        Sunshine's "ACR Daily" app (this exe --phone), the stream on the virtual screen alone, at the phone's size
-    LOGIN      Sunshine's own login: the player picks it (a window on the desktop), set with `sunshine --creds`, kept here
-               encrypted (DPAPI) so that the phone's PIN goes in by itself
+    LOGIN      Sunshine's own login: made by ACR Daily, a long random one nobody types (the user, 19 Dec 2026: "set up
+               all necessary sunshine settings, without looking at sunshine"), set with `sunshine --creds` (the paired
+               devices stay), kept here encrypted (DPAPI) so that the phone's PIN goes in by itself (phonelink.pair).
+               SETTINGS > PHONE in the window shows it, for Sunshine's own page
     LINK       SETTINGS > PHONE on, Tailscale passing port 8834 to this app
 
 state(app) says where each stands (a thread: it asks tailscale.exe); Setup(app).start() does the rest in a thread: the
-downloads (settings.DIR/phone-setup), their checks, the login asked, then one elevated PowerShell script
+downloads (settings.DIR/phone-setup), their checks, the login made, then one elevated PowerShell script
 (phone-setup.ps1) for everything that needs the administrator (installs, the driver, Program Files\\Sunshine\\config),
 its steps written to result.json as it goes; then Tailscale's sign-in (its own window) and the link."""
 import base64
@@ -24,6 +26,7 @@ import hashlib
 import json
 import os
 import re
+import secrets
 import subprocess
 import sys
 import threading
@@ -203,11 +206,36 @@ def state(app):
         out['screen'] = {'ok': True, 'words': screen_words(phone)}
     ok, words = app_state()
     out['app'] = {'ok': ok, 'words': words}
-    has = bool(phonelink.sunshine_login(app.s))
-    out['login'] = {'ok': has, 'words': _('Kept on this PC (encrypted).') if has else _('Not given yet.')}
+    out['login'] = login_state(phonelink.sunshine_login(app.s), out['sunshine']['ok'])
     on = phonelink.on(app.s) and phonelink.running()
     out['link'] = {'ok': on and phonelink.serve_ok(), 'words': phonelink.serve_words() if on else _('Off.')}
     return out
+
+
+def login_state(kept, sunshine_up, check=None):
+    """Sunshine's login kept here, and whether Sunshine still takes it (asked only while it runs) -> {'ok', 'words'}."""
+    if not kept:
+        return {'ok': False, 'words': _('Not made yet: ACR Daily makes one and keeps it.')}
+    if sunshine_up:
+        from . import phonelink
+        if (check or phonelink.check_sunshine_login)(*kept) == 'wrong':
+            return {'ok': False, 'words': _("Sunshine no longer takes the one kept here: ACR Daily makes a new one.")}
+    return {'ok': True, 'words': _('Made by ACR Daily, kept on this PC (encrypted).')}
+
+
+def new_login():
+    """A login for Sunshine nobody types: (user, a long random password; letters, digits, - and _ only)."""
+    return 'acrdaily', secrets.token_urlsafe(24)
+
+
+def plan_notes(st):
+    """Said before SET UP starts, after what it downloads: Sunshine's login, when ACR Daily makes one."""
+    if 'login' not in missing(st):
+        return []
+    if os.path.exists(SUNSHINE):
+        return [_("ACR Daily makes Sunshine's login and keeps it: the phone pairs without Sunshine's page. A login you "
+                  "had for that page stops working (SETTINGS › PHONE in ACR Daily's window shows the new one).")]
+    return [_("ACR Daily makes Sunshine's login and keeps it: the phone pairs without Sunshine's page.")]
 
 
 def missing(st):
@@ -219,7 +247,7 @@ NAMES = {'tailscale': _('Tailscale'), 'sunshine': _('Sunshine'), 'gamepad': _('G
          'link': _('Phone link')}
 ABOUT = {'tailscale': _('Your phone reaches this PC anywhere.'), 'sunshine': _('Streams the game to the phone.'),
          'gamepad': _("ViGEmBus: your phone's pad in the game."), 'screen': _('Virtual Display Driver.'),
-         'app': _('The stream on the phone-sized screen.'), 'login': _('So the phone pairs by itself.'),
+         'app': _('The stream on the phone-sized screen.'), 'login': _('So the phone pairs without Sunshine\'s page.'),
          'link': _('DRIVE and the menus from the phone.')}
 
 
@@ -430,8 +458,17 @@ if ($p.creds) { Step 'login' {
     Remove-Item -LiteralPath $p.creds -Force
     $u = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($c.u))
     $w = [Text.Encoding]::UTF8.GetString([Convert]::FromBase64String($c.p))
-    $x = Start-Process -FilePath (Join-Path $env:ProgramFiles 'Sunshine\sunshine.exe') -ArgumentList @('--creds', ('"' + $u + '"'), ('"' + $w + '"')) -Wait -PassThru -WindowStyle Hidden
+    # (the paired devices live in the same file: --creds keeps them; a copy first all the same)
+    $state = Join-Path $conf 'sunshine_state.json'
+    if (Test-Path $state) { Copy-Item $state ($state + '.acr-daily.bak') -Force }
+    $sun = Join-Path $env:ProgramFiles 'Sunshine'
+    $x = Start-Process -FilePath (Join-Path $sun 'sunshine.exe') -WorkingDirectory $sun -ArgumentList @('--creds', ('"' + $u + '"'), ('"' + $w + '"')) -Wait -PassThru -WindowStyle Hidden
     if ($x.ExitCode -ne 0) { throw ('sunshine --creds stopped (' + $x.ExitCode + ')') }
+    # (it ends with 0 even when it could not write: the file says; seen 19 Dec 2026)
+    $now = Get-Content -LiteralPath $state -Raw | ConvertFrom-Json
+    if ($now.username -ne $u) { throw 'Sunshine did not take the new login' }
+    # (a running Sunshine reads its login when it starts; the app step below restarts it anyway)
+    if (-not $p.exe -and (Get-Service SunshineService -ErrorAction SilentlyContinue).Status -eq 'Running') { Restart-Service SunshineService }
 } }
 if ($p.exe) { Step 'app' {
     New-Item -ItemType Directory -Force $conf | Out-Null
@@ -527,10 +564,10 @@ class Setup:
     """What is missing, set up (a thread). words: where it is now; frac: a download's share done (or None); over:
     finished (result: {step: 'ok' | 'failed: ...' | 'skipped'}), error: why it stopped (words)."""
 
-    def __init__(self, app, st, ask_login):
+    def __init__(self, app, st, make_login=new_login):
         self.app = app
         self.st = st
-        self.ask_login = ask_login               # (fn(then(user, password) or then(None)): on the Tk thread)
+        self.make_login = make_login
         self.words, self.frac = _('Getting ready…'), None
         self.over, self.error = False, ''
         self.result = {}
@@ -542,17 +579,6 @@ class Setup:
 
     def _say(self, words, frac=None):
         self.words, self.frac = words, frac
-
-    def _login(self):
-        """A login for Sunshine's page, from the player (a window on the Tk thread) -> (user, password) or None."""
-        box, ev = {}, threading.Event()
-
-        def then(user, password=None):
-            box['v'] = (user, password) if user else None
-            ev.set()
-        self.app.root.after(0, lambda: self.ask_login(then))
-        ev.wait(900)
-        return box.get('v')
 
     def _go(self):
         try:
@@ -600,18 +626,15 @@ class Setup:
                 params['vddXml'] = vdd_xml(self._vdd_template(params['vddDir']), phone)
             else:
                 params[key] = path
-        # 2. Sunshine's login (a new Sunshine, or none kept here): the player picks it
+        # 2. Sunshine's login (a new Sunshine, none kept here, or one Sunshine no longer takes): ACR Daily makes it
         from . import phonelink
         if 'login' in need:
-            self._say(_('Pick a login for Sunshine (a window on the desktop)…'))
-            got = self._login()
-            if got:
-                user, password = got
-                creds = os.path.join(self.dir, 'creds.json')
-                with open(creds, 'w', encoding='utf-8') as f:
-                    json.dump({'u': base64.b64encode(user.encode()).decode(), 'p': base64.b64encode(password.encode()).decode()}, f)
-                params['creds'] = creds
-                self._pending_login = (user, password)
+            user, password = self.make_login()
+            creds = os.path.join(self.dir, 'creds.json')
+            with open(creds, 'w', encoding='utf-8') as f:
+                json.dump({'u': base64.b64encode(user.encode()).decode(), 'p': base64.b64encode(password.encode()).decode()}, f)
+            params['creds'] = creds
+            self._pending_login = (user, password)
         # 3. Sunshine's "ACR Daily" app and its screen (whenever something changed there, or it isn't right)
         exe = exe_path()
         if exe and ('app' in need or any(k in params for k in ('sunshine', 'vddDir'))):
@@ -744,7 +767,7 @@ def start(app, done=None):
     if running() is not None:
         return running()
     st = cached() or state(app)
-    s = _job['setup'] = Setup(app, st, lambda then: ask_new_login(app, then)).start()
+    s = _job['setup'] = Setup(app, st).start()
 
     def watch():
         if not s.over:
@@ -753,61 +776,6 @@ def start(app, done=None):
         refresh(app, done)
     app.root.after(500, watch)
     return s
-
-
-def ask_new_login(app, then):
-    """A login for Sunshine's own page (it is set to this: a new Sunshine has none, and nobody else needs the old one),
-    on the desktop (a password is never typed into the game's pages). then(user, password), or then(None)."""
-    import tkinter as tk
-    BG, PANEL, FG, FG2, RED = '#0A0A0C', '#16161A', '#FFFFFF', '#A6A6B0', '#E30613'
-    w = tk.Toplevel(app.root)
-    w.title(_('ACR Daily · a login for Sunshine'))
-    w.configure(bg=BG, padx=18, pady=16)
-    w.resizable(False, False)
-    try:
-        w.attributes('-topmost', True)
-    except tk.TclError:
-        pass
-    tk.Frame(w, bg=RED, height=4).pack(fill='x', pady=(0, 12))
-    tk.Label(w, text=_('Sunshine (the stream) has a page of its own on this PC, behind a login. Pick one: ACR Daily keeps it '
-                       'here, encrypted, to pair your phone by itself.'), bg=BG, fg=FG, wraplength=380, justify='left',
-             font=('Segoe UI', 10)).pack(anchor='w')
-    user, pw, pw2 = tk.StringVar(value='acrdaily'), tk.StringVar(), tk.StringVar()
-    for label, var, show in ((_('User name'), user, ''), (_('Password'), pw, '•'), (_('Password again'), pw2, '•')):
-        tk.Label(w, text=label, bg=BG, fg=FG2, font=('Segoe UI', 9, 'bold')).pack(anchor='w', pady=(10, 2))
-        tk.Entry(w, textvariable=var, show=show, width=40, bg=PANEL, fg=FG, insertbackground=FG, relief='flat',
-                 font=('Segoe UI', 11)).pack(anchor='w', ipady=4)
-    msg = tk.Label(w, text='', bg=BG, fg=RED, wraplength=380, justify='left', font=('Segoe UI', 9))
-    msg.pack(anchor='w', pady=(8, 0))
-    said = {'done': False}
-
-    def finish(*v):
-        if not said['done']:
-            said['done'] = True
-            then(*v)
-        w.destroy()
-
-    def save():
-        u, p = user.get().strip(), pw.get()
-        if not u or any(c in u for c in '" '):
-            msg.configure(text=_('A user name without spaces or quotes.'))
-            return
-        if len(p) < 8 or '"' in p:
-            msg.configure(text=_('A password of 8 characters or more, without quotes.'))
-            return
-        if p != pw2.get():
-            msg.configure(text=_("The two passwords aren't the same."))
-            return
-        finish(u, p)
-    bar = tk.Frame(w, bg=BG)
-    bar.pack(fill='x', pady=(10, 0))
-    for label, fn, bg in ((_('SAVE'), save, RED), (_('SKIP'), lambda: finish(None), PANEL)):
-        tk.Button(bar, text=label, command=fn, bg=bg, fg=FG, activebackground=bg, activeforeground=FG, relief='flat',
-                  font=('Segoe UI', 10, 'bold'), padx=14, pady=6).pack(side='left', padx=(0, 8))
-    w.protocol('WM_DELETE_WINDOW', lambda: finish(None))
-    w.bind('<Return>', lambda _e: save())
-    w.lift()
-    w.focus_force()
 
 
 def plan_words(st):
