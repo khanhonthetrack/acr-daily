@@ -4247,5 +4247,12 @@ export default {
  "SCHOOL DAILY counts in any weather and time of day. The leaderboard shows each time's weather as an icon, and its time of day.": "SCHOOL DAILY liczy się przy każdej pogodzie i o każdej porze dnia. Tabela pokazuje pogodę każdego czasu ikoną, i jego porę dnia.",
  "A licence test's DRIVE says what is in its way: a rally in progress is asked about, and a changed stage starts the game again on the test.": "DRIVE w teście licencji mówi, co przeszkadza: pyta o rajd w toku, a zmieniony odcinek uruchamia grę od nowa na teście.",
  "A community stage no longer goes missing from the app after a time trial on it.": "Odcinek społeczności nie znika już z aplikacji po przejeździe na czas.",
- "DOWNLOADS: the cards in the queue keep their width and no longer push the others out of the window.": "POBIERANIE: karty w kolejce zachowują szerokość i nie wypychają już innych poza okno."
+ "DOWNLOADS: the cards in the queue keep their width and no longer push the others out of the window.": "POBIERANIE: karty w kolejce zachowują szerokość i nie wypychają już innych poza okno.",
+ "The school's map is back, RANKED out of your way": "Mapa szkoły wróciła, RANKINGOWE nie zasłaniają",
+ "SAPPORO TEINE RALLY SCHOOL 0.9.4 in DOWNLOADS: FREE DRIVE's map, minimap and activities are back, and no crash when its stage is missing.": "SAPPORO TEINE RALLY SCHOOL 0.9.4 w POBRANIACH: mapa, minimapa i aktywności SWOBODNEJ JAZDY wróciły, bez awarii, gdy brakuje jej odcinka.",
+ "The school's replay before a lesson no longer shows ACR Daily's cones and props on the plaza.": "Powtórka szkoły przed lekcją nie pokazuje już pachołków i obiektów ACR Daily na placu.",
+ "RANKED: the big board is now top right on the stage, off the road and the countdown. The small one is bottom right, off the repair times.": "RANKINGOWE: duża tablica na odcinku jest teraz w prawym górnym rogu, z dala od drogi i odliczania. Mała jest w prawym dolnym, z dala od czasów napraw.",
+ "RANKED: no interview in the break between stages. Once your session is over, each stage's interview comes one after another.": "RANKINGOWE: żadnego wywiadu w przerwie między odcinkami. Gdy twoja sesja się skończy, wywiady z każdego odcinka pojawią się jeden po drugim.",
+ "MULTIPLAYER results: long event names and lists of places stay in their column.": "Wyniki MULTIPLAYER: długie nazwy wydarzeń i listy miejsc zostają w swojej kolumnie.",
+ "DOWNLOADS says where installed tracks, cars and liveries are (the game's own folder) and how much each folder holds. OPEN GAME FOLDER opens it.": "POBRANIA pokazują, gdzie są zainstalowane trasy, samochody i malowania (we własnym folderze gry) i ile zajmuje każdy folder. OTWÓRZ FOLDER GRY go otwiera."
 };

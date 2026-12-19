@@ -75,6 +75,17 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.2.24', date: '2026-12-19', title: N_("The school's map is back, RANKED out of your way"), photo: 'school-uzu',
+    changes: [
+      FIX(N_("SAPPORO TEINE RALLY SCHOOL 0.9.4 in DOWNLOADS: FREE DRIVE's map, minimap and activities are back, and no crash when its stage is missing.")),
+      FIX(N_("The school's replay before a lesson no longer shows ACR Daily's cones and props on the plaza.")),
+      BETTER(N_("RANKED: the big board is now top right on the stage, off the road and the countdown. The small one is bottom right, off the repair times.")),
+      BETTER(N_("RANKED: no interview in the break between stages. Once your session is over, each stage's interview comes one after another.")),
+      FIX(N_("MULTIPLAYER results: long event names and lists of places stay in their column.")),
+      BETTER(N_("DOWNLOADS says where installed tracks, cars and liveries are (the game's own folder) and how much each folder holds. OPEN GAME FOLDER opens it.")),
+    ],
+  },
+  {
     version: '0.2.23', date: '2026-12-18', title: N_("SCHOOL DAILY in any weather"), photo: 'school-uzu',
     changes: [
       NEW(N_("SCHOOL DAILY counts in any weather and time of day. The leaderboard shows each time's weather as an icon, and its time of day.")),

@@ -4175,5 +4175,12 @@ export default {
  "SCHOOL DAILY counts in any weather and time of day. The leaderboard shows each time's weather as an icon, and its time of day.": "SCHOOL DAILY 在任意天气和时段都计入。排行榜用图标显示每个成绩的天气，并标出时段。",
  "A licence test's DRIVE says what is in its way: a rally in progress is asked about, and a changed stage starts the game again on the test.": "驾照测试的 DRIVE 会说明是什么挡住了它：正在进行的拉力赛会先询问，赛段有变化时会重启游戏进入测试。",
  "A community stage no longer goes missing from the app after a time trial on it.": "在社区赛段上跑完计时赛后，它不会再从应用中消失。",
- "DOWNLOADS: the cards in the queue keep their width and no longer push the others out of the window.": "下载：排队中的卡片保持宽度，不再把其他卡片挤出窗口。"
+ "DOWNLOADS: the cards in the queue keep their width and no longer push the others out of the window.": "下载：排队中的卡片保持宽度，不再把其他卡片挤出窗口。",
+ "The school's map is back, RANKED out of your way": "学校地图回来了，排位赛面板不再挡视线",
+ "SAPPORO TEINE RALLY SCHOOL 0.9.4 in DOWNLOADS: FREE DRIVE's map, minimap and activities are back, and no crash when its stage is missing.": "下载中的 SAPPORO TEINE RALLY SCHOOL 0.9.4：自由驾驶的地图、小地图和活动回来了，赛段缺失时也不再崩溃。",
+ "The school's replay before a lesson no longer shows ACR Daily's cones and props on the plaza.": "上课前学校的回放不再显示广场上 ACR Daily 的锥桶和物体。",
+ "RANKED: the big board is now top right on the stage, off the road and the countdown. The small one is bottom right, off the repair times.": "排位赛：赛段上的大面板移到右上角，不再挡住道路和倒计时。小面板移到右下角，不再挡住修理时间。",
+ "RANKED: no interview in the break between stages. Once your session is over, each stage's interview comes one after another.": "排位赛：赛段之间的休息时间不再弹出采访。你的场次结束后，各赛段的采访会依次出现。",
+ "MULTIPLAYER results: long event names and lists of places stay in their column.": "多人游戏结果：过长的活动名称和地点列表不再超出所在的列。",
+ "DOWNLOADS says where installed tracks, cars and liveries are (the game's own folder) and how much each folder holds. OPEN GAME FOLDER opens it.": "下载页面会显示已安装的赛道、赛车和涂装所在的位置（游戏自己的文件夹），以及每个文件夹占用的空间。点“打开游戏文件夹”即可打开。"
 };

@@ -4175,5 +4175,12 @@ export default {
  "SCHOOL DAILY counts in any weather and time of day. The leaderboard shows each time's weather as an icon, and its time of day.": "SCHOOL DAILY はどの天候・時間帯でも記録されます。リーダーボードには各タイムの天候がアイコンで、時間帯と一緒に表示されます。",
  "A licence test's DRIVE says what is in its way: a rally in progress is asked about, and a changed stage starts the game again on the test.": "ライセンステストの DRIVE が、何が妨げているかを伝えます: 進行中のラリーは確認し、変更されたステージはゲームを再起動してテストへ。",
  "A community stage no longer goes missing from the app after a time trial on it.": "タイムトライアルを走ったあと、コミュニティのステージがアプリから消えなくなりました。",
- "DOWNLOADS: the cards in the queue keep their width and no longer push the others out of the window.": "ダウンロード: 待機中のカードの幅が変わらず、ほかのカードを画面の外へ押し出さなくなりました。"
+ "DOWNLOADS: the cards in the queue keep their width and no longer push the others out of the window.": "ダウンロード: 待機中のカードの幅が変わらず、ほかのカードを画面の外へ押し出さなくなりました。",
+ "The school's map is back, RANKED out of your way": "スクールのマップが復活、ランク戦の表示は邪魔にならない位置へ",
+ "SAPPORO TEINE RALLY SCHOOL 0.9.4 in DOWNLOADS: FREE DRIVE's map, minimap and activities are back, and no crash when its stage is missing.": "ダウンロードに SAPPORO TEINE RALLY SCHOOL 0.9.4：フリー走行のマップ、ミニマップ、アクティビティが復活。ステージがなくてもクラッシュしません。",
+ "The school's replay before a lesson no longer shows ACR Daily's cones and props on the plaza.": "レッスン前のスクールのリプレイに、広場の ACR Daily のコーンやオブジェクトが映らなくなりました。",
+ "RANKED: the big board is now top right on the stage, off the road and the countdown. The small one is bottom right, off the repair times.": "ランク戦：ステージ上の大きいボードは右上に移り、道路やカウントダウンを隠しません。小さいボードは右下に移り、修理時間を隠しません。",
+ "RANKED: no interview in the break between stages. Once your session is over, each stage's interview comes one after another.": "ランク戦：ステージ間の休憩中にインタビューは出ません。セッションが終わったら、各ステージのインタビューが順番に出ます。",
+ "MULTIPLAYER results: long event names and lists of places stay in their column.": "マルチプレイヤーの結果：長いイベント名や開催地のリストが自分の列からはみ出さなくなりました。",
+ "DOWNLOADS says where installed tracks, cars and liveries are (the game's own folder) and how much each folder holds. OPEN GAME FOLDER opens it.": "ダウンロードに、インストール済みのコース、車、カラーリングの場所（ゲーム自身のフォルダー）と、各フォルダーの使用量が表示されます。「ゲームのフォルダーを開く」で開けます。"
 };
