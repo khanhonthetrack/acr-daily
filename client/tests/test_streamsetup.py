@@ -130,6 +130,23 @@ class Downloads(unittest.TestCase):
             with self.assertRaises(streamsetup.SetupError):
                 streamsetup.check_signed('gamepad', 'C:\\x.exe', ran(who))
 
+    def test_a_signature_windows_could_not_check_is_said_so(self):
+        """19 Dec 2026, the user's PC: Windows PowerShell loaded PowerShell 7's security module and failed; it was told
+        as "not signed by its maker"."""
+        failed = lambda args, **kw: subprocess.CompletedProcess(args, 0, stdout='{"who":"","ok":false}', stderr='')  # noqa: E731
+        with self.assertRaises(streamsetup.SetupError):
+            streamsetup.check_signed('gamepad', 'C:\\x.exe', failed)
+        broken = lambda args, **kw: subprocess.CompletedProcess(args, 1, stdout='', stderr="Get-AuthenticodeSignature : could not be loaded")  # noqa: E731
+        with self.assertRaises(streamsetup.SetupError) as e:
+            streamsetup.check_signed('gamepad', 'C:\\x.exe', broken)
+        self.assertIn('could not check', str(e.exception))
+        with mock.patch.dict(os.environ, {'PSModulePath': r'C:\Program Files\PowerShell\7\Modules'}):
+            env = streamsetup.ps_env()
+        paths = [v for k, v in env.items() if k.upper() == 'PSMODULEPATH']
+        self.assertEqual(len(paths), 1)
+        self.assertNotIn('PowerShell\\7', paths[0])
+        self.assertIn('WindowsPowerShell', paths[0])
+
     def test_the_driver_zip_unpacked_safely(self):
         z = os.path.join(self.d, 'vdd.zip')
         with zipfile.ZipFile(z, 'w') as f:

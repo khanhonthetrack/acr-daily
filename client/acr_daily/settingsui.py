@@ -408,8 +408,9 @@ class SettingsUI:
         if streamsetup.running() is not None:
             return
         st = streamsetup.cached()
-        if st is None:
-            streamsetup.refresh(self, self._phone_setup_draw)
+        if st is None:                               # (not looked at yet: looked at, then this press again)
+            streamsetup.refresh(self, lambda: (self._phone_setup_draw(), streamsetup.cached() is not None and
+                                               self._phone_setup_click()))
             return
         need = streamsetup.missing(st)
         if not need:

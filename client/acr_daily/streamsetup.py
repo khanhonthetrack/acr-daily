@@ -281,19 +281,40 @@ def download(asset, folder, progress=None, opener=urllib.request.urlopen):
     return path
 
 
-def signer(path, run=_run):
-    """Windows' word on a file's code signature -> (valid, the signer's name)."""
-    ps = ("$s = Get-AuthenticodeSignature -LiteralPath '%s'; "
+def ps_env():
+    """The environment for Windows PowerShell, its module path its own: PowerShell 7's folders in it (an app started from
+    a pwsh window, or PowerShell 7 installed for the user: in their own environment) and Windows PowerShell loads 7's
+    Microsoft.PowerShell.Security, which fails ("could not be loaded", seen on the user's PC 19 Dec 2026)."""
+    env = {k: v for k, v in os.environ.items() if k.upper() != 'PSMODULEPATH'}
+    root = os.environ.get('SystemRoot') or r'C:\WINDOWS'
+    env['PSModulePath'] = ';'.join((os.path.join(PROGRAMS, 'WindowsPowerShell', 'Modules'),
+                                    os.path.join(root, 'system32', 'WindowsPowerShell', 'v1.0', 'Modules')))
+    return env
+
+
+def signer(path, run=None):
+    """Windows' word on a file's code signature -> (valid, the signer's name); SetupError when it couldn't be asked."""
+    ps = ("$ErrorActionPreference = 'Stop'; $s = Get-AuthenticodeSignature -LiteralPath '%s'; "
           "@{ok = ($s.Status -eq 'Valid'); who = [string]$s.SignerCertificate.Subject} | ConvertTo-Json -Compress") % path.replace("'", "''")
     try:
-        r = run(['powershell', '-NoProfile', '-NonInteractive', '-Command', ps], timeout=60)
-        d = json.loads((r.stdout or '').strip() or '{}')
+        if run is None:
+            r = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-Command', ps], capture_output=True,
+                               timeout=60, env=ps_env(), creationflags=CREATE_NO_WINDOW if os.name == 'nt' else 0)
+            out = (r.stdout or b'').decode('utf-8', 'replace')
+            err = (r.stderr or b'').decode('utf-8', 'replace')
+        else:
+            r = run(['powershell', '-NoProfile', '-NonInteractive', '-Command', ps], timeout=60)
+            out, err = r.stdout or '', r.stderr or ''
+        d = json.loads(out.strip() or 'null')
     except (OSError, ValueError, subprocess.SubprocessError):
-        return False, ''
+        d, err = None, 'no answer'
+    if not isinstance(d, dict):
+        line = next((x.strip() for x in (err or '').splitlines() if x.strip()), '') or 'no answer'
+        raise SetupError(_("Windows could not check the installer's signature: %s") % line[:160])
     return bool(d.get('ok')), str(d.get('who') or '')
 
 
-def check_signed(key, path, run=_run):
+def check_signed(key, path, run=None):
     ok, who = signer(path, run)
     want = SIGNERS.get(key)
     if want and (not ok or want.lower() not in who.lower()):
@@ -339,6 +360,8 @@ def vdd_xml(template, phone=''):
 # ---------------------------------------------------------------------- the part that needs the administrator
 ELEVATED = r'''param([string]$Params)
 $ErrorActionPreference = 'Stop'
+# Windows PowerShell's own modules (Get-PnpDevice...), never PowerShell 7's, whatever the environment it was given
+$env:PSModulePath = (Join-Path $env:ProgramFiles 'WindowsPowerShell\Modules') + ';' + (Join-Path $PSHOME 'Modules')
 $p = Get-Content -LiteralPath $Params -Raw | ConvertFrom-Json
 $res = [ordered]@{}
 function Save { $res | ConvertTo-Json -Depth 4 | Set-Content -LiteralPath $p.result -Encoding utf8 }
