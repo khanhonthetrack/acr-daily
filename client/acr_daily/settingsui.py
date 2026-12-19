@@ -420,8 +420,7 @@ class SettingsUI:
         lines = [_('ACR Daily sets up: %s.') % ', '.join(streamsetup.NAMES[k] for k in need)]
         if gets:
             lines.append(_('It downloads, from their makers, and checks before running:') + '\n• ' + '\n• '.join(gets))
-        lines.append(_('Windows asks once for permission (press Yes).') +
-                     (' ' + _("The gamepad driver's own window opens: press Install.") if 'gamepad' in need else ''))
+        lines.append(_('Windows asks once for permission (press Yes).'))
         if not streamsetup.exe_path():
             lines.append(_('(Running from the source: Sunshine\'s ACR Daily app is left as it is.)'))
         if not messagebox.askyesno('ACR Daily', '\n\n'.join(lines) + '\n\n' + _('Go?')):

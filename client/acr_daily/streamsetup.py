@@ -5,8 +5,8 @@ permission prompt.
 
     TAILSCALE  the phone reaches this PC anywhere: Tailscale Inc.'s MSI (its Windows code signature checked); signed in
     SUNSHINE   streams the game: LizardByte's MSI from GitHub (its SHA-256 as GitHub lists it); its service running
-    GAMEPAD    the phone's pad reaches the game: ViGEmBus, Nefarius' installer (its code signature checked; its own window
-               opens: press Install). Without it Sunshine says "No gamepad input is available" (seen 19 Dec 2026)
+    GAMEPAD    the phone's pad reaches the game: ViGEmBus, Nefarius' installer (its code signature checked), installed
+               without its window. Without it Sunshine says "No gamepad input is available" (seen 19 Dec 2026)
     SCREEN     a screen the phone's shape: the Virtual Display Driver's driver zip from GitHub (SHA-256), its sizes the
                phone's (it says its size: phonelink, X-ACR-Screen) and the usual phones'
     APP        Sunshine's "ACR Daily" app (this exe --phone), the stream on the virtual screen alone, at the phone's size
@@ -379,8 +379,12 @@ $conf = Join-Path $env:ProgramFiles 'Sunshine\config'
 if ($p.tailscale) { Step 'tailscale' { Msi $p.tailscale } }
 if ($p.sunshine) { Step 'sunshine' { Msi $p.sunshine } }
 if ($p.gamepad) { Step 'gamepad' {
-    $x = Start-Process -FilePath $p.gamepad -Wait -PassThru
+    # (an Advanced Installer package: /exenoui /qn installs it without its window)
+    $x = Start-Process -FilePath $p.gamepad -ArgumentList @('/exenoui', '/qn', '/norestart') -Wait -PassThru
     if ($x.ExitCode -ne 0 -and $x.ExitCode -ne 3010 -and $x.ExitCode -ne 1641) { throw ('the installer stopped (' + $x.ExitCode + ')') }
+    if (-not (Get-Service ViGEmBus -ErrorAction SilentlyContinue)) { throw 'the driver is not there after its installer' }
+    # (Sunshine looks for it when it starts)
+    if ((Get-Service SunshineService -ErrorAction SilentlyContinue).Status -eq 'Running') { Restart-Service SunshineService }
 } }
 if ($p.vddXml) { Step 'screen' {
     New-Item -ItemType Directory -Force 'C:\VirtualDisplayDriver' | Out-Null
@@ -622,8 +626,7 @@ class Setup:
             pfile = os.path.join(self.dir, 'params.json')
             with open(pfile, 'w', encoding='utf-8') as f:
                 json.dump(params, f)
-            self._say(_('Windows asks for permission on this PC: press Yes.') +
-                      (' ' + _("Then the gamepad driver's own window: press Install.") if 'gamepad' in params else ''))
+            self._say(_('Windows asks for permission on this PC: press Yes.'))
             try:
                 ran = run_elevated(script, pfile)
             finally:

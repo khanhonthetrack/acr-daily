@@ -623,8 +623,7 @@ def click(ig, action, arg):
         if gets:
             lines.append(_('It downloads, from their makers, and checks before running: %s.') % '; '.join(gets))
         lines.append(_('Windows asks once for permission ON THIS PC (press Yes there), and a window for a Sunshine login '
-                       'opens on its desktop.') +
-                     (' ' + _("The gamepad driver's own window opens: press Install.") if 'gamepad' in need else ''))
+                       'opens on its desktop.'))
         ig.ask(_('PHONE STREAMING'), lines, _('SET UP'), lambda: streamsetup.start(a))
     elif action == 'always':
         cfg = ghost_cfg(a)
