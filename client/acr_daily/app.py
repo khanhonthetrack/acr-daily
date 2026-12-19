@@ -16,7 +16,7 @@ from .i18n import N_, _, local, n_, said
 from .api import TOO_OLD, Api, ApiError, refused
 from .judge import Judge, fmt_ms
 from . import (autodrive, gamelog, gamewatch, ghostui, ingamedrive, ingamehud, leagues, liverally, notify, modinstall,
-               nextcard, photos,
+               nextcard, phonelink, photos,
                rallyweekend, saveslot, single, tiles, tmtext, updater, waiting, whatsnew, widgets)
 from .ghosts import GhostSet
 from .copilot import CP_SLOT
@@ -2232,6 +2232,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 path = COUNTS_HINT + ' ' + path
             self.sub_l.configure(text=(_('SS%d set up in the game.') % slot) + ' ' + path)
             self.commit_offer(slot)
+            phonelink.note(self, 'ready', (_('SS%d set up in the game.') % slot) + ' ' + path)   # (a phone's DRIVE)
         self.sub_l.configure(text=_('Setting up SS%d in the game...') % slot)
         self.ingame_drive(setup, ok, 'SS%d' % slot, lambda: self._restart_into(slot))
         return True
@@ -2241,12 +2242,15 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         offered (close the game, set it up in the save, start it again): in the game when DRIVE was pressed there,
         else in the window."""
         ig = self.ingame_app
-        from_game = ig.shown
+        from_game = ig.shown or phonelink.pending(self)   # (a phone's DRIVE: asked in the game, which the phone streams)
 
         def fail(why):
+            if phonelink.retry(self, why):         # (a phone's, the game just started: not in its main menu yet)
+                return
             words = _('Not set up in the game: %s.') % ingamedrive.why_words(why)
             waiting.note('in-game DRIVE %s failed: %s' % (what, why))
             self.sub_l.configure(text=words)
+            phonelink.note(self, 'failed', words)
             if not offer_restart:                  # (CONTINUE: its old way is the game's own RESUME, no restart)
                 old_way()
             elif from_game:
@@ -2267,6 +2271,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         """Close the game (WM_CLOSE, like its X button), wait for it to exit and save, then set up + start.
         While it waits, that daily's DRIVE button reads CANCEL and takes the app back (_cancel_restart)."""
         self._restarting = slot
+        phonelink.note(self, 'working', _('Closing the game to set up SS%d…') % slot)
         self.cards[slot]['drive'].configure(text=_('CANCEL  ✕'))
         from .communityui import quit_game
         quit_game(self)                       # (the mod asked to quit too: the close message alone opened the
@@ -2343,6 +2348,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             saveslot.launch_game(set_up=True)
         except OSError:
             self.sub_l.configure(text=(_('Daily set up. Start the game from Steam.') + ' ') + path)
+        phonelink.note(self, 'launched', self.sub_l.cget('text'))   # (a phone's DRIVE: the game starting, set up)
         if self.s.get('autoDrive'):
             if getattr(self, 'auto', None):
                 self.auto.cancel()
@@ -4779,7 +4785,10 @@ def main():
     # one copy at a time (single.py): the updater's new one waits for the old one to quit
     again = '--updated' in sys.argv or '--restarted' in sys.argv     # (--restarted: a new language, settingsui.py)
     if not single.acquire(wait_s=20.0 if again else 0.0):
-        single.tell_running()
+        if '--phone' in sys.argv:              # (Sunshine's "ACR Daily", streamed to a phone: no box over the stream,
+            phonelink.show_running()           # the copy that runs to the front: phonelink.py)
+        else:
+            single.tell_running()
         return
     App.start_hidden = True                          # (seen first as the launcher: launcher.show puts it on the screen)
     app = App()
@@ -4797,6 +4806,8 @@ def main():
     # not only once WATCH runs
     from . import broadcastfeed
     broadcastfeed.start_if_on(app.s, app.api.site)
+    # DRIVE from a phone (phonelink.py): its link from the start when SETTINGS > PHONE is on
+    phonelink.start_if_on(app)
     # ... so the window opens as the launcher: a few settings and PLAY (launcher.py; FULL WINDOW: the whole window)
     from . import launcher
     app.launcher = launcher.Launcher(app)

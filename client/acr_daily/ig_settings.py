@@ -104,7 +104,28 @@ def columns(ig, sub):
         return column(commentary_panel(a), stream_panel(a)), column(replays_panel(a), motion_panel(a))
     if sub == 'about':
         return column(about_panel(a, m)), sp(fill=1)
-    return column(language_panel(a), interview_panel(a)), column(account_panel(a), save_panel(), admin_panel(a))
+    return column(language_panel(a), interview_panel(a)), column(account_panel(a), phone_panel(a), save_panel(),
+                                                                  admin_panel(a))
+
+
+def phone_panel(a):
+    """DRIVE from a phone (phonelink.py): the ACR Daily app for Android drives this PC over the player's own Tailscale
+    network, and streams the game with Sunshine."""
+    from . import phonelink
+    on = phonelink.on(a.s)
+    where = phonelink.serve_words() if on and phonelink.running() else ''
+    has_login = bool(phonelink.sunshine_login(a.s))
+    return panel(_('PHONE'),
+                 setting(_('Drive from my phone'),
+                         _('The ACR Daily app on your phone gets a stage ready here and streams the game. Needs '
+                           'Tailscale on the phone and this PC, and Sunshine on this PC.'),
+                         switch('phone', on)),
+                 txt(where, 15, 'medium', GOOD if phonelink.serve_ok() else ACC, wrap=True,
+                     pad=[0, 10, 0, 0]) if where else None,
+                 setting(_('Sunshine login'),
+                         _('The phone pairs with Sunshine by itself. Kept encrypted on this PC. Opens a small window on '
+                           'the desktop.') + (' ' + _('Given.') if has_login else ''),
+                         quiet(_id('sunlogin'), _('CHANGE') if has_login else _('GIVE IT'))) if on else None)
 
 
 def interview_panel(a):
@@ -547,6 +568,18 @@ def click(ig, action, arg):
             broadcastfeed.start(a.api.site)
         else:
             broadcastfeed.stop()
+    elif action == 'phone':                          # (DRIVE from a phone: phonelink.py)
+        from . import phonelink
+        if on != phonelink.on(a.s):
+            a.s['phoneLink'] = on
+            a.save_settings()
+            if on:
+                phonelink.start(a)
+            else:
+                phonelink.stop()
+    elif action == 'sunlogin':
+        from . import phonelink
+        phonelink.ask_sunshine_login(a)
     elif action == 'always':
         cfg = ghost_cfg(a)
         if on != bool(cfg.get('always')):

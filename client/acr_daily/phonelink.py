@@ -1,0 +1,666 @@
+"""DRIVE from a phone: the ACR Daily app for Android (its own repo, acr-daily-android: Moonlight for Android with ACR
+Daily's menus) asks this app, over the player's own Tailscale network, to get a daily's stage ready, while the phone
+streams the PC (Sunshine on the PC, Moonlight on the phone). The user, 19 Dec 2026: "run all menus on the phone but
+driving from pc remotely anywhere on earth".
+
+    phone ──Tailscale──> tailscaled on this PC (tailscale serve --tcp 8834) ──> 127.0.0.1:8834, here
+
+Only on 127.0.0.1: nothing from the LAN or the internet reaches it, and no firewall question is asked. Tailscale's
+Serve passes the player's own tailnet to it (ensure_serve: `tailscale serve --bg --tcp 8834 tcp://127.0.0.1:8834`, kept
+by Tailscale across restarts). Every request but /hello carries the phone's own ACR Daily sign-in (its Bearer token,
+from Steam on the phone): the server says whose it is (/api/me), and only this PC's own driver is let in.
+
+    GET  /phone/v1/hello    {app, version, link}                                   (no sign-in: is the app there?)
+    GET  /phone/v1/state    {name, steamId, game {running, ready}, status, drive, dailies [...], pairing}
+    POST /phone/v1/drive    {kind: 'daily', slot}  -> {ok, drive}   or 409 {error: words}
+    POST /phone/v1/pair     {pin, name}            -> {ok}          (the PIN typed into Sunshine for the phone)
+
+A phone's DRIVE is the window's DRIVE (app.drive_click, no 'restart the game?' question: the phone asked), after
+the game is started if it isn't running and its mod answers: then the in-game DRIVE takes it to the Service Park
+(ingamedrive.py), no restart. What it does is told back as drive {state, words}: starting (the game starting), working
+(set up being done), asked (a question in the game: the stake), ready (on the way to the Service Park), launched (the
+old way: the game started on a set-up save), failed (words say why). The app's hooks (note, retry) say each step.
+
+SETTINGS > PHONE (settings phoneLink): off until turned on. The Sunshine login for pairing is kept encrypted for this
+Windows user (DPAPI), never in plain text."""
+import base64
+import ctypes
+import hashlib
+import http.server
+import json
+import os
+import re
+import ssl
+import subprocess
+import threading
+import time
+import urllib.error
+import urllib.request
+
+from . import USER_AGENT, __version__
+from .i18n import _
+
+PORT = 8834
+TAILSCALE = os.path.join(os.environ.get('ProgramFiles') or r'C:\Program Files', 'Tailscale', 'tailscale.exe')
+SUNSHINE = 'https://localhost:47990'
+AUTH_OK_S = 600                  # a phone's sign-in checked with the server: trusted this long
+AUTH_BAD_S = 30                  # ... a refused one: not asked again for this long
+AUTH_PER_MIN = 20                # at most this many checks with the server a minute (nobody hammers it through here)
+START_WAIT_S = 240               # the game started for a phone's DRIVE: this long for it and its mod to be ready
+TICK_MS = 2000                   # while waiting for it: looked at this often
+TK_WAIT_S = 6.0                  # a request's look at the app (on its own thread): at most this long
+PENDING = ('starting', 'working', 'asked')
+CREATE_NO_WINDOW = 0x08000000
+
+_link = None                     # the Link while serving
+
+
+def on(s):
+    """SETTINGS > PHONE: Drive from my phone."""
+    return bool((s or {}).get('phoneLink'))
+
+
+# ---------------------------------------------------------------------- the app's side (its Tk thread)
+def new_drive():
+    return {'id': 0, 'kind': '', 'slot': None, 'state': 'idle', 'words': '', 'at': 0}
+
+
+def pending(app):
+    """A phone's DRIVE on its way (the app's questions are asked in the game then, not in a window behind it)."""
+    lk = _link
+    return lk is not None and lk.app is app and lk.drive['state'] in PENDING
+
+
+def note(app, state, words=''):
+    """(the app's hooks) A step of the DRIVE in progress: told to the phone, if it is a phone's."""
+    lk = _link
+    if lk is None or lk.app is not app or lk.drive['state'] not in PENDING:
+        return
+    lk.set(state, words)
+
+
+def retry(app, why):
+    """(the app's in-game DRIVE failed with `why`) A phone's DRIVE right after the game started: the game not in its
+    main menu yet (its intro, a title screen) is no failure, the DRIVE is sent again shortly. -> True when it will be."""
+    lk = _link
+    if lk is None or lk.app is not app or lk.drive['state'] not in PENDING:
+        return False
+    if not str(why or '').startswith("not in the game's main menu"):
+        return False
+    if time.time() - lk.started_game_at > START_WAIT_S:
+        return False
+    lk.set('starting', _('Waiting for the game\'s main menu…'))
+    did = lk.drive['id']
+    app.root.after(3000, lambda: lk.drive['id'] == did and lk.drive['state'] == 'starting' and lk.go(did))
+    return True
+
+
+def why_not(app, slot):
+    """Why daily `slot` can't be driven from the phone now (words), or ''."""
+    if not app.s.get('token'):
+        return _('ACR Daily on the PC is signed out: sign in there first.')
+    if slot not in getattr(app, 'dailies', {}):
+        return _('There is no SS%d today.') % slot
+    if getattr(app, '_restarting', False):
+        return _('The game is restarting.')
+    if getattr(app, '_drive_wait', None):
+        return str(app._drive_wait)
+    try:
+        if any(x.get('judge') and x['judge'].state == 'running' for x in app.dailies.values()) or app._tt_running():
+            return _('Finish or leave the stage you are on first.')
+        if app._waiting_text():
+            return _("Your last run is waiting for the game's official time.")
+        offer = app._stake_offer(slot)
+    except Exception:
+        offer = None
+    if offer and offer[0] == 'no':
+        return str(offer[1])
+    return ''
+
+
+def snapshot(app):
+    """What the phone shows (on the Tk thread)."""
+    from . import ingamedrive, saveslot
+    from .app import conditions, is_weekend, stage_name
+    running = saveslot.game_running()
+    try:
+        ready = bool(running and ingamedrive.ready(app))
+    except Exception:
+        ready = False
+    dailies = []
+    for slot in sorted(getattr(app, 'dailies', {})):
+        ch = app.dailies[slot].get('ch') or {}
+        why = why_not(app, slot)
+        try:
+            driven = bool(app._driven(slot))
+        except Exception:
+            driven = False
+        dailies.append({'slot': slot, 'title': 'SS%d' % slot, 'stage': stage_name(ch), 'rally': ch.get('rally') or '',
+                        'car': ch.get('car') or '', 'conditions': conditions(ch), 'weekend': is_weekend(ch),
+                        'driven': driven, 'stake': int((ch.get('wager') or {}).get('stake') or 0),
+                        'canDrive': not why, 'why': why})
+    try:
+        status = str(app.sub_l.cget('text'))
+    except Exception:
+        status = ''
+    lk = _link
+    return {'app': 'ACR Daily', 'version': __version__, 'name': app.s.get('name') or '', 'steamId': app.s.get('steamId') or '',
+            'game': {'running': bool(running), 'ready': ready}, 'status': status,
+            'drive': dict(lk.drive) if lk else new_drive(), 'dailies': dailies,
+            'pairing': {'sunshine': bool(sunshine_login(app.s))}}
+
+
+# ---------------------------------------------------------------------- the link
+class Link:
+    def __init__(self, app):
+        self.app = app
+        self.drive = new_drive()
+        self.started_game_at = 0.0
+        self.server = None
+        self.serve = ''              # what `tailscale serve` said ('' not tried, 'ok', or why not)
+        self._auth = {}              # sha256(token) -> (steamId or None, until)
+        self._asked = []             # when the server was last asked (AUTH_PER_MIN)
+        self._lock = threading.Lock()
+
+    # ---- a DRIVE (Tk thread)
+    def set(self, state, words=''):
+        self.drive = dict(self.drive, state=state, words=str(words or ''), at=int(time.time()))
+
+    def start_drive(self, kind, slot):
+        """-> None (on its way) or words (why not)."""
+        from . import ingamedrive, saveslot
+        from .app import is_weekend
+        a = self.app
+        if kind != 'daily':
+            return _('Only the dailies can be driven from the phone for now.')
+        try:
+            slot = int(slot)
+        except (TypeError, ValueError):
+            return _('There is no such daily.')
+        why = why_not(a, slot)
+        if why:
+            return why
+        d = self.drive
+        if d['state'] in PENDING and d['slot'] == slot and time.time() - d['at'] < 60:
+            return None                                  # (the same DRIVE asked again: the phone retries)
+        self.drive = dict(new_drive(), id=d['id'] + 1, kind=kind, slot=slot, at=int(time.time()))
+        did = self.drive['id']
+        ch = a.dailies[slot]['ch']
+        if not saveslot.game_running():
+            if not is_weekend(ch):                       # (no in-game DRIVE for it: set up in the save, game started)
+                self.set('working', _('Setting up SS%d…') % slot)
+                a.drive_click(slot, confirm=False)
+                return None
+            self.started_game_at = time.time()
+            saveslot.launch_game()
+            self.set('starting', _('Starting the game…'))
+            a.root.after(TICK_MS, lambda: self._wait(did))
+            return None
+        if ingamedrive.ready(a) or ingamedrive.not_ready_why(a) != 'mod':
+            self.go(did)                                 # (ready, or the old way: drive_click knows what to do)
+            return None
+        self.started_game_at = self.started_game_at or time.time()
+        self.set('starting', _('Waiting for ACR DAILY in the game…'))
+        a.root.after(TICK_MS, lambda: self._wait(did))
+        return None
+
+    def _wait(self, did):
+        """The game starting for DRIVE `did`: on once its mod answers (or given up)."""
+        from . import ingamedrive, saveslot
+        d = self.drive
+        if d['id'] != did or d['state'] != 'starting':
+            return
+        waited = time.time() - (self.started_game_at or time.time())
+        if waited > START_WAIT_S:
+            self.set('failed', _('The game was not ready in time. Press DRIVE in the game.'))
+            return
+        if not saveslot.game_running() and waited > 90:
+            self.set('failed', _('The game did not start. Start it from Steam, then DRIVE again.'))
+            return
+        if saveslot.game_running() and ingamedrive.ready(self.app):
+            self.go(did)
+            return
+        self.app.root.after(TICK_MS, lambda: self._wait(did))
+
+    def go(self, did):
+        """The DRIVE itself, the game up: the window's DRIVE; a stake asked in the game first (the phone can't)."""
+        a = self.app
+        d = self.drive
+        if d['id'] != did:
+            return
+        slot = d['slot']
+        why = why_not(a, slot)
+        if why:
+            self.set('failed', why)
+            return
+        try:
+            offer = a._stake_offer(slot)
+        except Exception:
+            offer = None
+        ig = getattr(a, 'ingame_app', None)
+        if offer and offer[0] == 'stake' and ig is not None:
+            from . import ig_daily
+            ig_daily.ask_drive(ig, slot)                 # (its DRIVE does drive_click with the stake agreed)
+            ig.ask_open = True                           # (the pages over the game, the question on them)
+            self.set('asked', _('Answer in the game: SS%d has a stake.') % slot)
+            return
+        self.set('working', _('Setting up SS%d in the game…') % slot)
+        n0 = ig.cmd.get('n') if ig is not None else None
+        a.drive_click(slot, confirm=False)
+        sent = ig is not None and ig.cmd.get('n') != n0
+        if self.drive['id'] == did and self.drive['state'] == 'working' and not sent and not getattr(a, '_restarting', False):
+            # (nothing sent to the game, no restart: DRIVE stopped at a question of its own, a download first...)
+            try:
+                status = str(a.sub_l.cget('text'))
+            except Exception:
+                status = ''
+            self.set('asked', (_('ACR Daily on the PC is asking something: answer it on the stream.') + ' ' + status).strip())
+
+    # ---- who is asking (the server's thread)
+    def allowed(self, header):
+        """-> (status, words): 200 for this PC's own driver."""
+        s = self.app.s
+        m = re.match(r'^Bearer\s+([0-9a-f]{64})$', header or '')
+        if not m:
+            return 401, _('Sign in on the phone first.')
+        mine = str(s.get('steamId') or '')
+        if not s.get('token') or not mine:
+            return 403, _('ACR Daily on the PC is signed out: sign in there first.')
+        token = m.group(1)
+        key = hashlib.sha256(token.encode()).hexdigest()
+        now = time.monotonic()
+        with self._lock:
+            got = self._auth.get(key)
+            if got is None or got[1] < now:
+                self._asked = [t for t in self._asked if now - t < 60]
+                if len(self._asked) >= AUTH_PER_MIN:
+                    return 429, _('Too many tries: wait a minute.')
+                self._asked.append(now)
+                got = None
+        if got is None:
+            who = self._whose(token)
+            if who is False:                             # (no answer from the server: not cached)
+                return 503, _('The ACR Daily server did not answer: try again.')
+            got = (who, now + (AUTH_OK_S if who else AUTH_BAD_S))
+            with self._lock:
+                self._auth[key] = got
+        if not got[0]:
+            return 401, _('Your sign-in on the phone has ended: sign in again.')
+        if got[0] != mine:
+            return 403, _('The PC is signed in as another driver.')
+        return 200, ''
+
+    def _whose(self, token):
+        """The server's word on a token: its Steam id, None (no one's), or False (no answer)."""
+        req = urllib.request.Request(self.app.api.base + '/api/me', headers={
+            'User-Agent': USER_AGENT, 'Accept': 'application/json', 'Authorization': 'Bearer ' + token})
+        try:
+            with urllib.request.urlopen(req, timeout=10) as r:
+                me = json.loads(r.read().decode('utf-8') or 'null') or {}
+        except urllib.error.HTTPError as e:
+            return None if e.code in (401, 403) else False
+        except (OSError, ValueError):
+            return False
+        return str(me.get('steamId') or '') or None if me.get('signedIn') else None
+
+    # ---- serving
+    def start(self):
+        if self.server is not None:
+            return True
+        try:
+            self.server = http.server.ThreadingHTTPServer(('127.0.0.1', PORT), _handler(self))
+        except OSError:
+            self.server = None
+            return False
+        self.server.daemon_threads = True
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
+        threading.Thread(target=self._ensure_serve, args=(ensure_serve,), daemon=True).start()
+        return True
+
+    def stop(self):
+        s, self.server = self.server, None
+        if s is not None:
+            s.shutdown()
+            s.server_close()
+
+    def _ensure_serve(self, fn):
+        self.serve = fn()
+
+
+def ensure_serve(run=subprocess.run, exe=TAILSCALE):
+    """Tailscale passing the tailnet's port PORT to this app (127.0.0.1:PORT): set once if it isn't (Tailscale keeps it).
+    -> 'ok', or why not ('no tailscale', its words)."""
+    if not os.path.exists(exe):
+        return 'no tailscale'
+    kw = {'capture_output': True, 'text': True, 'timeout': 20, 'creationflags': CREATE_NO_WINDOW if os.name == 'nt' else 0}
+    try:
+        st = run([exe, 'serve', 'status'], **kw)
+        if '127.0.0.1:%d' % PORT in (st.stdout or '') and ':%d' % PORT in (st.stdout or ''):
+            return 'ok'
+        r = run([exe, 'serve', '--bg', '--tcp', str(PORT), 'tcp://127.0.0.1:%d' % PORT], **kw)
+    except (OSError, subprocess.SubprocessError) as e:
+        return str(e)
+    out = ((r.stdout or '') + (r.stderr or '')).strip()
+    return 'ok' if r.returncode == 0 else (out.splitlines()[-1] if out else 'exit %d' % r.returncode)
+
+
+def _on_tk(app, fn, wait=TK_WAIT_S):
+    """fn() on the app's Tk thread, its answer back here (the server's thread); TimeoutError when the app is busy."""
+    box, ev = {}, threading.Event()
+
+    def run():
+        try:
+            box['r'] = fn()
+        except Exception as e:                       # noqa: BLE001  (said to the phone, not lost)
+            box['e'] = e
+        ev.set()
+    app.root.after(0, run)
+    if not ev.wait(wait):
+        raise TimeoutError('busy')
+    if 'e' in box:
+        raise box['e']
+    return box.get('r')
+
+
+def _handler(lk):
+    class H(http.server.BaseHTTPRequestHandler):
+        timeout = 10
+        protocol_version = 'HTTP/1.1'
+
+        def log_message(self, *a):
+            pass
+
+        def _send(self, code, obj):
+            body = json.dumps(obj, ensure_ascii=False).encode('utf-8')
+            self.send_response(code)
+            self.send_header('Content-Type', 'application/json; charset=utf-8')
+            self.send_header('Cache-Control', 'no-store')
+            self.send_header('Content-Length', str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+
+        def _body(self):
+            try:
+                n = min(int(self.headers.get('Content-Length') or 0), 4096)
+                return json.loads(self.rfile.read(n).decode('utf-8') or '{}') if n else {}
+            except (ValueError, OSError):
+                return None
+
+        def _signed(self):
+            code, words = lk.allowed(self.headers.get('Authorization'))
+            if code != 200:
+                self._send(code, {'error': words})
+                return False
+            return True
+
+        def do_GET(self):
+            path = self.path.split('?')[0]
+            if path == '/phone/v1/hello':
+                return self._send(200, {'app': 'ACR Daily', 'version': __version__, 'link': 1})
+            if path != '/phone/v1/state':
+                return self._send(404, {'error': 'not found'})
+            if not self._signed():
+                return
+            try:
+                return self._send(200, _on_tk(lk.app, lambda: snapshot(lk.app)))
+            except TimeoutError:
+                return self._send(503, {'error': _('ACR Daily on the PC is busy: try again.')})
+            except Exception as e:                   # noqa: BLE001
+                return self._send(500, {'error': str(e)})
+
+        def do_POST(self):
+            path = self.path.split('?')[0]
+            if path not in ('/phone/v1/drive', '/phone/v1/pair'):
+                return self._send(404, {'error': 'not found'})
+            if not self._signed():
+                return
+            b = self._body()
+            if not isinstance(b, dict):
+                return self._send(400, {'error': 'bad request'})
+            if path == '/phone/v1/pair':
+                code, obj = pair(lk.app.s, b.get('pin'), b.get('name'))
+                return self._send(code, obj)
+            try:
+                why = _on_tk(lk.app, lambda: lk.start_drive(str(b.get('kind') or 'daily'), b.get('slot')))
+            except TimeoutError:
+                return self._send(503, {'error': _('ACR Daily on the PC is busy: try again.')})
+            except Exception as e:                   # noqa: BLE001
+                return self._send(500, {'error': str(e)})
+            if why:
+                return self._send(409, {'error': why})
+            return self._send(200, {'ok': True, 'drive': dict(lk.drive)})
+    return H
+
+
+# ---------------------------------------------------------------------- start / stop (the app)
+def start(app):
+    """Serving for this app (once). -> True when it is (the port taken by another program: False)."""
+    global _link
+    if _link is not None:
+        return True
+    lk = Link(app)
+    if not lk.start():
+        return False
+    _link = lk
+    return True
+
+
+def start_if_on(app):
+    return start(app) if on(app.s) else False
+
+
+def stop():
+    global _link
+    lk, _link = _link, None
+    if lk is not None:
+        lk.stop()
+
+
+def running():
+    return _link is not None
+
+
+def serve_ok():
+    return _link is not None and _link.serve == 'ok'
+
+
+def serve_words():
+    """How the tailnet reaches it, for SETTINGS: '' (not known yet), or words."""
+    lk = _link
+    if lk is None:
+        return ''
+    if lk.serve == 'ok':
+        return _('Reachable on your Tailscale network, port %d.') % PORT
+    if lk.serve == 'no tailscale':
+        return _('Tailscale is not installed on this PC: the phone reaches it only through Tailscale.')
+    return (_('Tailscale did not pass the port on: %s') % lk.serve) if lk.serve else ''
+
+
+# ---------------------------------------------------------------------- Sunshine: the phone's PIN typed in for it
+class _Blob(ctypes.Structure):
+    _fields_ = [('cbData', ctypes.c_uint32), ('pbData', ctypes.POINTER(ctypes.c_char))]
+
+
+def _dpapi(data, protect):
+    """Windows' DPAPI: data (bytes) encrypted for this Windows user, or decrypted. -> bytes, or None."""
+    if os.name != 'nt':
+        return None
+    crypt = ctypes.WinDLL('crypt32', use_last_error=True)
+    kernel = ctypes.WinDLL('kernel32', use_last_error=True)
+    kernel.LocalFree.argtypes = (ctypes.c_void_p,)
+    buf = ctypes.create_string_buffer(data, len(data))
+    src = _Blob(len(data), ctypes.cast(buf, ctypes.POINTER(ctypes.c_char)))
+    out = _Blob()
+    fn = crypt.CryptProtectData if protect else crypt.CryptUnprotectData
+    fn.argtypes = (ctypes.POINTER(_Blob), ctypes.c_wchar_p, ctypes.c_void_p, ctypes.c_void_p, ctypes.c_void_p,
+                   ctypes.c_uint32, ctypes.POINTER(_Blob))
+    fn.restype = ctypes.c_int
+    if not fn(ctypes.byref(src), 'ACR Daily' if protect else None, None, None, None, 0x1, ctypes.byref(out)):
+        return None                                       # (0x1: CRYPTPROTECT_UI_FORBIDDEN)
+    try:
+        return ctypes.string_at(out.pbData, out.cbData)
+    finally:
+        kernel.LocalFree(ctypes.cast(out.pbData, ctypes.c_void_p))
+
+
+def set_sunshine_login(s, user, password):
+    """Kept in the settings encrypted for this Windows user (no one else, no other PC can read it)."""
+    if not user:
+        s.pop('sunshineLogin', None)
+        return True
+    blob = _dpapi(json.dumps({'u': user, 'p': password or ''}).encode('utf-8'), True)
+    if blob is None:
+        return False
+    s['sunshineLogin'] = base64.b64encode(blob).decode('ascii')
+    return True
+
+
+def sunshine_login(s):
+    """-> (user, password), or None."""
+    v = (s or {}).get('sunshineLogin')
+    if not v:
+        return None
+    try:
+        raw = _dpapi(base64.b64decode(v), False)
+        d = json.loads(raw.decode('utf-8')) if raw else None
+    except (ValueError, TypeError):
+        return None
+    return (d.get('u') or '', d.get('p') or '') if isinstance(d, dict) and d.get('u') else None
+
+
+def _ssl_local():
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False                       # (Sunshine's own certificate, on this PC only: localhost)
+    ctx.verify_mode = ssl.CERT_NONE
+    return ctx
+
+
+def check_sunshine_login(user, password, opener=None):
+    """Sunshine's answer to a login: 'ok', 'wrong' (it turned it down) or 'off' (Sunshine not running)."""
+    auth = base64.b64encode(('%s:%s' % (user, password)).encode('utf-8')).decode('ascii')
+    req = urllib.request.Request(SUNSHINE + '/api/apps', headers={'Authorization': 'Basic ' + auth})
+    try:
+        with (opener or urllib.request.urlopen)(req, timeout=8, context=_ssl_local()) as r:
+            r.read()
+        return 'ok'
+    except urllib.error.HTTPError as e:
+        return 'wrong' if e.code in (401, 403) else 'off'
+    except (OSError, ValueError):
+        return 'off'
+
+
+def ask_sunshine_login(app):
+    """SETTINGS > PHONE > Sunshine login: a small window on the desktop (a password is never typed into the game's
+    pages), checked with Sunshine before it is kept."""
+    import tkinter as tk
+    root = app.root
+    BG, PANEL, FG, FG2, RED = '#0A0A0C', '#16161A', '#FFFFFF', '#A6A6B0', '#E30613'
+    w = tk.Toplevel(root)
+    w.title(_('ACR Daily · Sunshine login'))
+    w.configure(bg=BG, padx=18, pady=16)
+    w.resizable(False, False)
+    try:
+        w.attributes('-topmost', True)
+    except tk.TclError:
+        pass
+    tk.Frame(w, bg=RED, height=4).pack(fill='x', pady=(0, 12))
+    tk.Label(w, text=_('Your Sunshine login: the one for its page on this PC (https://localhost:47990). The phone '
+                       'then pairs by itself.'), bg=BG, fg=FG, wraplength=380, justify='left',
+             font=('Segoe UI', 10)).pack(anchor='w')
+    had = sunshine_login(app.s)
+    user, pw = tk.StringVar(value=had[0] if had else ''), tk.StringVar()
+    for label, var, show in ((_('User name'), user, ''), (_('Password'), pw, '•')):
+        tk.Label(w, text=label, bg=BG, fg=FG2, font=('Segoe UI', 9, 'bold')).pack(anchor='w', pady=(10, 2))
+        tk.Entry(w, textvariable=var, show=show, width=40, bg=PANEL, fg=FG, insertbackground=FG, relief='flat',
+                 font=('Segoe UI', 11)).pack(anchor='w', ipady=4)
+    msg = tk.Label(w, text='', bg=BG, fg=RED, wraplength=380, justify='left', font=('Segoe UI', 9))
+    msg.pack(anchor='w', pady=(8, 0))
+    bar = tk.Frame(w, bg=BG)
+    bar.pack(fill='x', pady=(10, 0))
+
+    def save():
+        u, p = user.get().strip(), pw.get()
+        if not u:
+            msg.configure(text=_('Type the user name.'))
+            return
+        said = check_sunshine_login(u, p)
+        if said == 'wrong':
+            msg.configure(text=_('Sunshine turned that login down.'))
+            return
+        if said == 'off':
+            msg.configure(text=_('Sunshine is not answering on this PC: is it running?'))
+            return
+        if not set_sunshine_login(app.s, u, p):
+            msg.configure(text=_('It could not be kept on this PC.'))
+            return
+        app.save_settings()
+        w.destroy()
+
+    def forget():
+        app.s.pop('sunshineLogin', None)
+        app.save_settings()
+        w.destroy()
+    for label, fn, bg in ((_('SAVE'), save, RED), (_('FORGET IT'), forget, PANEL), (_('CANCEL'), w.destroy, PANEL)):
+        tk.Button(bar, text=label, command=fn, bg=bg, fg=FG, activebackground=bg, activeforeground=FG, relief='flat',
+                  font=('Segoe UI', 10, 'bold'), padx=14, pady=6).pack(side='left', padx=(0, 8))
+    w.bind('<Return>', lambda _e: save())
+    w.bind('<Escape>', lambda _e: w.destroy())
+    w.lift()
+    w.focus_force()
+
+
+def pair(s, pin, name, opener=None):
+    """The phone's Moonlight PIN typed into Sunshine on this PC (its local page's API, with the login kept).
+    -> (HTTP status, answer)."""
+    pin = str(pin or '').strip()
+    if not re.fullmatch(r'\d{4,8}', pin):
+        return 400, {'error': _('That PIN is not 4 digits.')}
+    login = sunshine_login(s)
+    if not login:
+        return 409, {'error': _("ACR Daily on the PC hasn't got your Sunshine login: SETTINGS › PHONE on the PC. Or type "
+                                "the PIN in Sunshine yourself.")}
+    name = re.sub(r'[^\w .\-()]', '', str(name or 'Phone'))[:40] or 'Phone'
+    auth = base64.b64encode(('%s:%s' % login).encode('utf-8')).decode('ascii')
+    req = urllib.request.Request(SUNSHINE + '/api/pin', data=json.dumps({'pin': pin, 'name': name}).encode('utf-8'),
+                                 method='POST', headers={'Content-Type': 'application/json', 'Authorization': 'Basic ' + auth})
+    try:
+        with (opener or urllib.request.urlopen)(req, timeout=10, context=_ssl_local()) as r:
+            got = json.loads(r.read().decode('utf-8') or '{}')
+    except urllib.error.HTTPError as e:
+        if e.code == 401:
+            return 409, {'error': _('Sunshine turned down the login ACR Daily has: give it again in SETTINGS › PHONE.')}
+        return 502, {'error': _('Sunshine answered %d.') % e.code}
+    except (OSError, ValueError):
+        return 502, {'error': _('Sunshine is not running on the PC.')}
+    ok = got.get('status') if isinstance(got, dict) else None
+    if ok in (True, 'true', 1):
+        return 200, {'ok': True}
+    return 409, {'error': _('Sunshine did not take the PIN: pair again on the phone.')}
+
+
+# ---------------------------------------------------------------------- the second copy started by Sunshine
+def show_running():
+    """(a second copy, started with --phone: Sunshine's app opens the app it streams) The copy that runs, to the
+    front, and no question on the screen (a stream would show it): the second copy then quits quietly."""
+    if os.name != 'nt':
+        return False
+    try:
+        user32 = ctypes.WinDLL('user32', use_last_error=True)
+        found = []
+        proto = ctypes.WINFUNCTYPE(ctypes.c_bool, ctypes.c_void_p, ctypes.c_void_p)
+
+        def each(h, _l):
+            n = user32.GetWindowTextLengthW(ctypes.c_void_p(h))
+            if n > 0:
+                b = ctypes.create_unicode_buffer(n + 1)
+                user32.GetWindowTextW(ctypes.c_void_p(h), b, n + 1)
+                if b.value.startswith('ACR Daily') and user32.IsWindowVisible(ctypes.c_void_p(h)):
+                    found.append(h)
+            return True
+        user32.EnumWindows(proto(each), None)
+        for h in found[:1]:
+            user32.ShowWindow(ctypes.c_void_p(h), 9)          # SW_RESTORE
+            user32.SetForegroundWindow(ctypes.c_void_p(h))
+        return bool(found)
+    except (AttributeError, OSError):
+        return False
