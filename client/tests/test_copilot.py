@@ -558,6 +558,12 @@ class Pages(unittest.TestCase):
         self.assertIn('copilot.alone', words)
         self.assertIn('qr2-', words, 'the QR beside the lobby')
         self.assertEqual(cp.notes_url(), 'https://acrdaily.com/n/abcdefghijkl')
+        # (19 Dec 2026: the link in words under the QR too, and COPY LINK, for whoever can't scan it)
+        self.assertIn('acrdaily.com/n/abcdefghijkl', words)
+        self.assertIn('copilot.copylink', words)
+        ig_copilot.click(ig, 'copylink', None)
+        ig.app.root.clipboard_append.assert_called_with('https://acrdaily.com/n/abcdefghijkl')
+        self.assertIn('COPIED', json.dumps(ig_copilot.page(ig)))
         self.assertIn('"alone"', json.dumps(ig_copilot._standings(ig, cp)))
         # with a co-driver in: no DRIVE ALONE; the co-driver never gets the QR
         cp.lobby = lobby(notesUrl='/n/abcdefghijkl')

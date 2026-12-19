@@ -137,7 +137,7 @@ def _lobby_part(ig, cp, d):
                                     row(go, sp(14), quiet(tab_id(TAB, 'leave'), _('LEAVE')), sp(16),
                                         txt(warn, 15, 'semi', MUTED, va='c'), pad=[0, 14, 0, 0]),
                                     None if cp.alone() or cp.on_phone() else _voice_line(ig, cp)),
-                                bg=PANEL, p=[24, 18, 24, 20]))
+                                bg=PANEL, p=[24, 18, 24, 20]), m)
     if l and l.get('state') == 'open':
         me = l.get('host') if l.get('me') == 'host' else l.get('guest')
         other = l.get('guest') if l.get('me') == 'host' else l.get('host')
@@ -162,7 +162,7 @@ def _lobby_part(ig, cp, d):
                                     row(ready, sp(14), solo, sp(14) if solo else None, quiet(tab_id(TAB, 'leave'), _('LEAVE')), sp(16),
                                         txt(hint, 16, 'semi', MUTED, va='c', wrap=True, fill=1), pad=[0, 14, 0, 0]),
                                     None if cp.on_phone() else _voice_line(ig, cp)),
-                                bg=PANEL, p=[24, 18, 24, 20]))
+                                bg=PANEL, p=[24, 18, 24, 20]), m)
     # no lobby: set one up, or join one with its code
     tries = d.get('tries') or {}
     both = tries.get('driver') and tries.get('codriver')
@@ -195,18 +195,35 @@ def _lobby_part(ig, cp, d):
     return box(col(kicker(_('Your lobby'), fg=COLOUR), note, final, setup, speak, code), bg=PANEL, p=[24, 18, 24, 20])
 
 
-def _with_qr(cp, part):
+def copy_text(app, s):
+    """s on the PC's clipboard (the app's window: clicks come on its thread) -> done."""
+    try:
+        app.root.clipboard_clear()
+        app.root.clipboard_append(s)
+        return True
+    except Exception:
+        return False
+
+
+def _with_qr(cp, part, m=None):
     """The driver's lobby with its private notes QR beside it (a co-driver on a phone, without the game: beside the
-    driver or on a call); the co-driver's without."""
+    driver or on a call); the co-driver's without. Under the QR its link in words and COPY LINK, for whoever can't scan
+    it (on a call, the phone the screen: the user, 19 Dec 2026)."""
     from . import ig_casual
-    path = ig_casual.qr_file(cp.notes_url()) if cp.role() == 'driver' else None
+    url = cp.notes_url() if cp.role() == 'driver' else ''
+    path = ig_casual.qr_file(url) if url else None
     if not path:
         return part
+    copied = (m or {}).get('copied') == url
     qr = size(box(col(kicker(_('Co-driver on a phone'), fg=COLOUR),
                       txt(_('Scan it, sign in and sit in: your co-driver in the results, without the game. The notes show on the phone '
                             'as your stage starts. Private: only who has this code.'),
                           15, 'medium', SOFT, wrap=True, pad=[0, 6, 0, 10]),
-                      img(path, 220, 220, al='c')), bg=PANEL, p=[18, 16, 18, 18]), w=280)
+                      img(path, 220, 220, al='c'),
+                      txt(_('Or open:'), 13, 'semi', MUTED, pad=[0, 10, 0, 2]),
+                      txt(url.replace('https://', ''), 14, 'semi', FG2, wrap=True),
+                      row(quiet(tab_id(TAB, 'copylink'), _('COPIED') if copied else _('COPY LINK')), pad=[0, 10, 0, 0])),
+                  bg=PANEL, p=[18, 16, 18, 18]), w=280)
     return row(col(part, fill=1), sp(16), qr, al='f')
 
 
@@ -355,6 +372,10 @@ def click(ig, action, arg):
         ig.opened()
     elif action == 'langs':
         ig.mem('casual')['pick'] = 'lang'
+    elif action == 'copylink':              # (the notes link under the QR, to paste on a call / in a message)
+        url = cp.notes_url()
+        if url and copy_text(ig.app, url):
+            m['copied'] = url
     elif action == 'mic':
         cp.next_mic()
     elif action == 'micgain' and arg in ('-', '+'):
