@@ -4232,5 +4232,14 @@ export default {
  "{0}: not known": "{0}: desconhecido",
  "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · controle de tração · visão do cockpit. Aceso: usado (cockpit: o tempo todo na visão do cockpit)",
  "TARMAC CLIMB": "SUBIDA DE ASFALTO",
- "GRAVEL CLIMB": "SUBIDA DE TERRA"
+ "GRAVEL CLIMB": "SUBIDA DE TERRA",
+ "Assists on the results, everyone on the school's map": "Ajudas nos resultados, todos no mapa da escola",
+ "Results show what each run was driven with: ABS, traction control and cockpit view, lit when used. Dailies once the day is over, time trials once the week is.": "Os resultados mostram com o que cada passagem foi feita: ABS, controle de tração e visão do cockpit, acesos quando usados. Diários após o fim do dia, contrarrelógio após a semana.",
+ "SCHOOL: the big map (M) shows every driver free roaming and the SCHOOL DAILY's start. The minimap keeps the daily at its edge.": "ESCOLA: o mapa grande (M) mostra cada piloto em direção livre e a largada do SCHOOL DAILY. O minimapa mantém o diário na borda.",
+ "SCHOOL DAILY: from 22 Dec the hill climb is two times, TARMAC CLIMB and GRAVEL CLIMB, split where the road turns to gravel. Finish marks show from 300 m.": "SCHOOL DAILY: a partir de 22 dez. a subida tem dois tempos, SUBIDA DE ASFALTO e SUBIDA DE TERRA, divididos onde a estrada vira terra. As chegadas aparecem a 300 m.",
+ "No more crash on DRIVE into the school while the other drivers' cars were still loading.": "Chega de travamento ao PILOTAR para a escola enquanto os carros dos outros pilotos ainda carregavam.",
+ "The school is no longer reported missing from the game's list of stages after every restart.": "A escola não aparece mais como ausente da lista de especiais do jogo após cada reinício.",
+ "SCHOOL with no WEATHER & TIME picked: its weather and time of day now come from the school itself.": "ESCOLA sem CLIMA E HORÁRIO escolhidos: o clima e a hora do dia agora vêm da própria escola.",
+ "RANKED results with six stages: the drivers' names keep their room. CODRIVER: the phone's QR code also shows its link, with COPY LINK.": "Resultados RANQUEADO com seis especiais: os nomes dos pilotos mantêm seu espaço. CODRIVER: o QR code do celular também mostra o link, com COPIAR LINK.",
+ "Freezes: Send diagnostics now includes the game mod's frame timings, and the mod no longer opens its files again while you drive.": "Engasgos: Enviar diagnóstico agora inclui os tempos de quadro do mod do jogo, e o mod não reabre mais seus arquivos enquanto você pilota."
 };

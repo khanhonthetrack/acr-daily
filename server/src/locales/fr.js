@@ -4232,5 +4232,14 @@ export default {
  "{0}: not known": "{0} : inconnu",
  "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · antipatinage · vue cockpit. Allumé : utilisé (cockpit : toute la spéciale en vue cockpit)",
  "TARMAC CLIMB": "CÔTE ASPHALTE",
- "GRAVEL CLIMB": "CÔTE TERRE"
+ "GRAVEL CLIMB": "CÔTE TERRE",
+ "Assists on the results, everyone on the school's map": "Les aides dans les résultats, tout le monde sur la carte de l'école",
+ "Results show what each run was driven with: ABS, traction control and cockpit view, lit when used. Dailies once the day is over, time trials once the week is.": "Les résultats montrent avec quoi chaque run a été roulé : ABS, antipatinage et vue cockpit, allumés si utilisés. Défis du jour une fois la journée finie, contre-la-montre une fois la semaine.",
+ "SCHOOL: the big map (M) shows every driver free roaming and the SCHOOL DAILY's start. The minimap keeps the daily at its edge.": "ÉCOLE : la grande carte (M) montre chaque pilote en conduite libre et le départ du SCHOOL DAILY. La mini-carte garde le défi du jour sur son bord.",
+ "SCHOOL DAILY: from 22 Dec the hill climb is two times, TARMAC CLIMB and GRAVEL CLIMB, split where the road turns to gravel. Finish marks show from 300 m.": "SCHOOL DAILY : dès le 22 déc., la côte compte deux temps, CÔTE ASPHALTE et CÔTE TERRE, séparés là où la route passe à la terre. Les arrivées se voient à 300 m.",
+ "No more crash on DRIVE into the school while the other drivers' cars were still loading.": "Plus de plantage en faisant ROULER vers l'école pendant que les voitures des autres pilotes chargeaient encore.",
+ "The school is no longer reported missing from the game's list of stages after every restart.": "L'école n'est plus signalée absente de la liste des spéciales du jeu à chaque redémarrage.",
+ "SCHOOL with no WEATHER & TIME picked: its weather and time of day now come from the school itself.": "ÉCOLE sans MÉTÉO ET HEURE choisies : la météo et l'heure de la journée viennent maintenant de l'école elle-même.",
+ "RANKED results with six stages: the drivers' names keep their room. CODRIVER: the phone's QR code also shows its link, with COPY LINK.": "Résultats CLASSÉ à six spéciales : les noms des pilotes gardent leur place. CODRIVER : le QR code du téléphone affiche aussi son lien, avec COPIER LE LIEN.",
+ "Freezes: Send diagnostics now includes the game mod's frame timings, and the mod no longer opens its files again while you drive.": "Saccades : Envoyer le diagnostic inclut maintenant les temps d'image du mod du jeu, et le mod ne rouvre plus ses fichiers pendant que vous roulez."
 };

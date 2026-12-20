@@ -4268,5 +4268,14 @@ export default {
  "{0}: not known": "{0}: nieznane",
  "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · kontrola trakcji · widok z kokpitu. Podświetlone: używane (kokpit: cały odcinek w widoku z kokpitu)",
  "TARMAC CLIMB": "WJAZD ASFALTOWY",
- "GRAVEL CLIMB": "WJAZD SZUTROWY"
+ "GRAVEL CLIMB": "WJAZD SZUTROWY",
+ "Assists on the results, everyone on the school's map": "Wspomagania w wynikach, wszyscy na mapie szkoły",
+ "Results show what each run was driven with: ABS, traction control and cockpit view, lit when used. Dailies once the day is over, time trials once the week is.": "Wyniki pokazują, z czym jechano każdy przejazd: ABS, kontrola trakcji i widok z kokpitu, podświetlone, gdy użyte. Wyzwania dnia po końcu dnia, time trial po końcu tygodnia.",
+ "SCHOOL: the big map (M) shows every driver free roaming and the SCHOOL DAILY's start. The minimap keeps the daily at its edge.": "SZKOŁA: duża mapa (M) pokazuje każdego kierowcę w swobodnej jeździe i start SCHOOL DAILY. Minimapa trzyma wyzwanie dnia przy krawędzi.",
+ "SCHOOL DAILY: from 22 Dec the hill climb is two times, TARMAC CLIMB and GRAVEL CLIMB, split where the road turns to gravel. Finish marks show from 300 m.": "SCHOOL DAILY: od 22 grudnia wjazd ma dwa czasy, WJAZD ASFALTOWY i WJAZD SZUTROWY, podzielone tam, gdzie zaczyna się szuter. Mety widać z 300 m.",
+ "No more crash on DRIVE into the school while the other drivers' cars were still loading.": "Koniec z awarią po JEDŹ do szkoły, gdy auta innych kierowców jeszcze się wczytywały.",
+ "The school is no longer reported missing from the game's list of stages after every restart.": "Szkoła nie jest już zgłaszana jako brakująca na liście odcinków gry po każdym restarcie.",
+ "SCHOOL with no WEATHER & TIME picked: its weather and time of day now come from the school itself.": "SZKOŁA bez wybranej POGODY I PORY: pogoda i pora dnia pochodzą teraz z samej szkoły.",
+ "RANKED results with six stages: the drivers' names keep their room. CODRIVER: the phone's QR code also shows its link, with COPY LINK.": "Wyniki RANKINGOWE z sześcioma odcinkami: nazwiska kierowców mają swoje miejsce. CODRIVER: kod QR na telefon pokazuje też link, z KOPIUJ LINK.",
+ "Freezes: Send diagnostics now includes the game mod's frame timings, and the mod no longer opens its files again while you drive.": "Przycięcia: Wyślij diagnostykę zawiera teraz czasy klatek moda gry, a mod nie otwiera już ponownie swoich plików podczas jazdy."
 };

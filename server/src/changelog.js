@@ -75,6 +75,19 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.2.25', date: '2026-12-20', title: N_("Assists on the results, everyone on the school's map"), photo: 'dailies',
+    changes: [
+      NEW(N_("Results show what each run was driven with: ABS, traction control and cockpit view, lit when used. Dailies once the day is over, time trials once the week is.")),
+      NEW(N_("SCHOOL: the big map (M) shows every driver free roaming and the SCHOOL DAILY's start. The minimap keeps the daily at its edge.")),
+      BETTER(N_("SCHOOL DAILY: from 22 Dec the hill climb is two times, TARMAC CLIMB and GRAVEL CLIMB, split where the road turns to gravel. Finish marks show from 300 m.")),
+      FIX(N_("No more crash on DRIVE into the school while the other drivers' cars were still loading.")),
+      FIX(N_("The school is no longer reported missing from the game's list of stages after every restart.")),
+      FIX(N_("SCHOOL with no WEATHER & TIME picked: its weather and time of day now come from the school itself.")),
+      BETTER(N_("RANKED results with six stages: the drivers' names keep their room. CODRIVER: the phone's QR code also shows its link, with COPY LINK.")),
+      BETTER(N_("Freezes: Send diagnostics now includes the game mod's frame timings, and the mod no longer opens its files again while you drive.")),
+    ],
+  },
+  {
     version: '0.2.24', date: '2026-12-19', title: N_("The school's map is back, RANKED out of your way"), photo: 'school-uzu',
     changes: [
       FIX(N_("SAPPORO TEINE RALLY SCHOOL 0.9.4 in DOWNLOADS: FREE DRIVE's map, minimap and activities are back, and no crash when its stage is missing.")),

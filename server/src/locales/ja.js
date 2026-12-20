@@ -4196,5 +4196,14 @@ export default {
  "{0}: not known": "{0}: 不明",
  "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · トラクションコントロール · コクピット視点。点灯: 使用 (コクピット: 最後までコクピット視点で走行)",
  "TARMAC CLIMB": "ターマックヒルクライム",
- "GRAVEL CLIMB": "グラベルヒルクライム"
+ "GRAVEL CLIMB": "グラベルヒルクライム",
+ "Assists on the results, everyone on the school's map": "リザルトにアシスト表示、スクールのマップに全員",
+ "Results show what each run was driven with: ABS, traction control and cockpit view, lit when used. Dailies once the day is over, time trials once the week is.": "リザルトに各走行のアシストを表示：ABS、トラクションコントロール、コクピット視点（使用時に点灯）。デイリーはその日の終了後、タイムトライアルは週の終了後。",
+ "SCHOOL: the big map (M) shows every driver free roaming and the SCHOOL DAILY's start. The minimap keeps the daily at its edge.": "スクール：大きなマップ（M）にフリー走行中の全ドライバーとSCHOOL DAILYのスタートを表示。ミニマップはデイリーを端に表示します。",
+ "SCHOOL DAILY: from 22 Dec the hill climb is two times, TARMAC CLIMB and GRAVEL CLIMB, split where the road turns to gravel. Finish marks show from 300 m.": "SCHOOL DAILY：12月22日からヒルクライムはターマックヒルクライムとグラベルヒルクライムの2つのタイムに。路面がグラベルに変わる地点で分割。フィニッシュは300 mから見えます。",
+ "No more crash on DRIVE into the school while the other drivers' cars were still loading.": "他のドライバーの車の読み込み中にスクールへドライブするとクラッシュする問題を修正。",
+ "The school is no longer reported missing from the game's list of stages after every restart.": "再起動のたびにスクールがゲームのステージ一覧にないと表示される問題を修正。",
+ "SCHOOL with no WEATHER & TIME picked: its weather and time of day now come from the school itself.": "天候と時間帯を選んでいないスクール：天候と時間帯はスクール自体から取得するようになりました。",
+ "RANKED results with six stages: the drivers' names keep their room. CODRIVER: the phone's QR code also shows its link, with COPY LINK.": "6ステージのランク戦リザルト：ドライバー名の幅を確保。CODRIVER：スマホ用QRコードにリンクも表示し、リンクをコピーできます。",
+ "Freezes: Send diagnostics now includes the game mod's frame timings, and the mod no longer opens its files again while you drive.": "カクつき対策：診断情報を送信にゲームMODのフレーム時間を追加。走行中にMODがファイルを開き直すことはなくなりました。"
 };

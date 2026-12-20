@@ -4196,5 +4196,14 @@ export default {
  "{0}: not known": "{0}：未知",
  "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · 牵引力控制 · 驾驶舱视角。亮起：已使用（驾驶舱：全程使用驾驶舱视角）",
  "TARMAC CLIMB": "柏油爬山赛",
- "GRAVEL CLIMB": "砂石爬山赛"
+ "GRAVEL CLIMB": "砂石爬山赛",
+ "Assists on the results, everyone on the school's map": "成绩显示辅助，所有人都在学校地图上",
+ "Results show what each run was driven with: ABS, traction control and cockpit view, lit when used. Dailies once the day is over, time trials once the week is.": "成绩显示每次跑的辅助：ABS、牵引力控制和驾驶舱视角，使用时点亮。每日挑战在当天结束后显示，计时赛在当周结束后显示。",
+ "SCHOOL: the big map (M) shows every driver free roaming and the SCHOOL DAILY's start. The minimap keeps the daily at its edge.": "学校：大地图（M）显示所有自由驾驶的车手和 SCHOOL DAILY 的起点。小地图把每日挑战固定在边缘。",
+ "SCHOOL DAILY: from 22 Dec the hill climb is two times, TARMAC CLIMB and GRAVEL CLIMB, split where the road turns to gravel. Finish marks show from 300 m.": "SCHOOL DAILY：从12月22日起爬山赛分为两个成绩，柏油爬山赛和砂石爬山赛，在路面变为砂石处分段。终点在300米外即可看到。",
+ "No more crash on DRIVE into the school while the other drivers' cars were still loading.": "修复：在其他车手的车辆仍在加载时出发前往学校会崩溃。",
+ "The school is no longer reported missing from the game's list of stages after every restart.": "修复：每次重启后都提示游戏赛段列表中缺少学校。",
+ "SCHOOL with no WEATHER & TIME picked: its weather and time of day now come from the school itself.": "未选择天气和时段的学校：天气和时段现在由学校本身决定。",
+ "RANKED results with six stages: the drivers' names keep their room. CODRIVER: the phone's QR code also shows its link, with COPY LINK.": "六个赛段的排位赛成绩：车手名字保留足够空间。CODRIVER：手机二维码也显示链接，并可复制链接。",
+ "Freezes: Send diagnostics now includes the game mod's frame timings, and the mod no longer opens its files again while you drive.": "卡顿：发送诊断信息现在包含游戏模组的帧时间，驾驶时模组不再重新打开其文件。"
 };

@@ -4196,5 +4196,14 @@ export default {
  "{0}: not known": "{0}: nem ismert",
  "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · kipörgésgátló · pilótafülke-nézet. Világos: használva (pilótafülke: végig pilótafülke-nézetben vezetve)",
  "TARMAC CLIMB": "ASZFALT HEGYIVERSENY",
- "GRAVEL CLIMB": "MURVÁS HEGYIVERSENY"
+ "GRAVEL CLIMB": "MURVÁS HEGYIVERSENY",
+ "Assists on the results, everyone on the school's map": "Segítségek az eredményekben, mindenki az iskola térképén",
+ "Results show what each run was driven with: ABS, traction control and cockpit view, lit when used. Dailies once the day is over, time trials once the week is.": "Az eredmények mutatják, mivel ment minden futam: ABS, kipörgésgátló és pilótafülke-nézet, kivilágítva, ha használták. Napi kihívások a nap végén, időfutamok a hét végén.",
+ "SCHOOL: the big map (M) shows every driver free roaming and the SCHOOL DAILY's start. The minimap keeps the daily at its edge.": "ISKOLA: a nagy térkép (M) minden szabadon vezető pilótát és a SCHOOL DAILY rajtját mutatja. A minitérkép a szélén tartja a napi kihívást.",
+ "SCHOOL DAILY: from 22 Dec the hill climb is two times, TARMAC CLIMB and GRAVEL CLIMB, split where the road turns to gravel. Finish marks show from 300 m.": "SCHOOL DAILY: december 22-től a hegyiverseny két idő, ASZFALT HEGYIVERSENY és MURVÁS HEGYIVERSENY, ott elválasztva, ahol murvára vált az út. A célok 300 m-ről látszanak.",
+ "No more crash on DRIVE into the school while the other drivers' cars were still loading.": "Nincs több összeomlás az INDULÁS után az iskolába, amíg a többi pilóta autója még töltődött.",
+ "The school is no longer reported missing from the game's list of stages after every restart.": "Az iskola már nem hiányzik minden újraindítás után a játék szakaszlistájából.",
+ "SCHOOL with no WEATHER & TIME picked: its weather and time of day now come from the school itself.": "ISKOLA kiválasztott IDŐJÁRÁS ÉS NAPSZAK nélkül: az időjárás és a napszak most magától az iskolától jön.",
+ "RANKED results with six stages: the drivers' names keep their room. CODRIVER: the phone's QR code also shows its link, with COPY LINK.": "RANGSOROLT eredmények hat szakasszal: a pilóták nevei megtartják a helyüket. CODRIVER: a telefon QR-kódja a linket is mutatja, LINK MÁSOLÁSA gombbal.",
+ "Freezes: Send diagnostics now includes the game mod's frame timings, and the mod no longer opens its files again while you drive.": "Akadások: a Diagnosztika küldése most a játékmod képkockaidőit is tartalmazza, és a mod vezetés közben már nem nyitja meg újra a fájljait."
 };

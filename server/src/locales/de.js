@@ -4232,5 +4232,14 @@ export default {
  "{0}: not known": "{0}: nicht bekannt",
  "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · Traktionskontrolle · Cockpit-Ansicht. Hell: benutzt (Cockpit: die ganze Zeit in der Cockpit-Ansicht gefahren)",
  "TARMAC CLIMB": "ASPHALT-BERGRENNEN",
- "GRAVEL CLIMB": "SCHOTTER-BERGRENNEN"
+ "GRAVEL CLIMB": "SCHOTTER-BERGRENNEN",
+ "Assists on the results, everyone on the school's map": "Fahrhilfen in den Ergebnissen, alle auf der Karte der Schule",
+ "Results show what each run was driven with: ABS, traction control and cockpit view, lit when used. Dailies once the day is over, time trials once the week is.": "Die Ergebnisse zeigen, womit jeder Lauf gefahren wurde: ABS, Traktionskontrolle und Cockpit-Ansicht, leuchtend wenn benutzt. Dailies nach Tagesende, Zeitfahren nach Wochenende.",
+ "SCHOOL: the big map (M) shows every driver free roaming and the SCHOOL DAILY's start. The minimap keeps the daily at its edge.": "SCHULE: Die große Karte (M) zeigt alle frei fahrenden Fahrer und den Start des SCHOOL DAILY. Die Minikarte hält das Daily an ihrem Rand.",
+ "SCHOOL DAILY: from 22 Dec the hill climb is two times, TARMAC CLIMB and GRAVEL CLIMB, split where the road turns to gravel. Finish marks show from 300 m.": "SCHOOL DAILY: Ab 22. Dez. hat das Bergrennen zwei Zeiten, ASPHALT-BERGRENNEN und SCHOTTER-BERGRENNEN, geteilt, wo die Straße zu Schotter wird. Ziele sieht man ab 300 m.",
+ "No more crash on DRIVE into the school while the other drivers' cars were still loading.": "Kein Absturz mehr bei FAHREN in die Schule, während die Autos der anderen Fahrer noch luden.",
+ "The school is no longer reported missing from the game's list of stages after every restart.": "Die Schule wird nicht mehr nach jedem Neustart als fehlend in der Etappenliste des Spiels gemeldet.",
+ "SCHOOL with no WEATHER & TIME picked: its weather and time of day now come from the school itself.": "SCHULE ohne gewähltes WETTER & TAGESZEIT: Wetter und Tageszeit kommen jetzt von der Schule selbst.",
+ "RANKED results with six stages: the drivers' names keep their room. CODRIVER: the phone's QR code also shows its link, with COPY LINK.": "GEWERTET-Ergebnisse mit sechs Etappen: Die Fahrernamen behalten ihren Platz. CODRIVER: Der QR-Code fürs Handy zeigt auch seinen Link, mit LINK KOPIEREN.",
+ "Freezes: Send diagnostics now includes the game mod's frame timings, and the mod no longer opens its files again while you drive.": "Ruckler: Diagnose senden enthält jetzt die Frame-Zeiten der Spiel-Mod, und die Mod öffnet ihre Dateien während der Fahrt nicht mehr neu."
 };
