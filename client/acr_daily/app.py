@@ -4793,7 +4793,9 @@ def main():
     again = '--updated' in sys.argv or '--restarted' in sys.argv     # (--restarted: a new language, settingsui.py)
     if not single.acquire(wait_s=20.0 if again else 0.0):
         if '--phone' in sys.argv:              # (Sunshine's "ACR Daily", streamed to a phone: no box over the stream,
-            phonelink.show_running()           # the copy that runs to the front: phonelink.py)
+            slot = phonelink.drive_arg(sys.argv)   # its "ACR Daily SS1": the DRIVE handed to the copy that runs;
+            if not (slot and phonelink.tell_drive(slot)):
+                phonelink.show_running()       # else the copy that runs to the front: phonelink.py)
         else:
             single.tell_running()
         return
@@ -4813,8 +4815,11 @@ def main():
     # not only once WATCH runs
     from . import broadcastfeed
     broadcastfeed.start_if_on(app.s, app.api.site)
-    # DRIVE from a phone (phonelink.py): its link from the start when SETTINGS > PHONE is on
+    # DRIVE from a phone (phonelink.py): its link from the start when SETTINGS > PHONE is on; started by Sunshine's
+    # "ACR Daily SS1" (none ran before): that DRIVE once the dailies are in
     phonelink.start_if_on(app)
+    if '--phone' in sys.argv and phonelink.drive_arg(sys.argv):
+        phonelink.drive_later(app, phonelink.drive_arg(sys.argv))
     # ... so the window opens as the launcher: a few settings and PLAY (launcher.py; FULL WINDOW: the whole window)
     from . import launcher
     app.launcher = launcher.Launcher(app)

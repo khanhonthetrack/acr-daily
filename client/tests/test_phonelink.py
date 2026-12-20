@@ -203,6 +203,106 @@ class Drives(Base):
         self.assertEqual(st['steamId'], ME)
 
 
+class WithTheStream(Base):
+    """Sunshine's "ACR Daily SS1": the phone's DRIVE comes with its stream (no answer from the link needed)."""
+    def setUp(self):
+        super().setUp()
+        self.covers = []
+        p = mock.patch.object(phonelink, 'Cover', lambda lk, slot: self.covers.append(slot) or mock.Mock())
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_the_argument(self):
+        self.assertEqual(phonelink.drive_arg(['x.exe', '--phone', '--drive', '2']), 2)
+        self.assertEqual(phonelink.drive_arg(['x.exe', '--drive=1']), 1)
+        self.assertIsNone(phonelink.drive_arg(['x.exe', '--phone']))
+        self.assertIsNone(phonelink.drive_arg(['x.exe', '--drive', 'rm -rf']))
+        self.assertIsNone(phonelink.drive_arg(['x.exe', '--drive']))
+
+    def test_driven_as_the_phones_would_be(self):
+        self.app.ingame_app.phone_until = 1e12
+        self.assertIsNone(self.lk.local_drive(1))
+        self.assertEqual(self.app.drives, [(1, False)])
+        self.assertEqual((self.lk.drive['via'], self.lk.drive['slot'], self.lk.drive['state']), ('app', 1, 'working'))
+        self.assertGreater(self.lk.drive['started'], 0)
+        self.assertEqual(self.app.ingame_app.phone_until, 0.0)            # (its questions in the game, on the stream)
+        self.assertEqual(self.covers, [])                                 # (the game on the stream already)
+
+    def test_the_game_not_running_the_stage_shown_while_it_starts(self):
+        self.game.update(running=False, ready=False)
+        self.lk.local_drive(1)
+        self.assertEqual(self.game['launched'], 1)
+        self.assertEqual(self.covers, [1])
+
+    def test_the_app_just_started_waits_for_its_dailies(self):
+        dailies, self.app.dailies = self.app.dailies, {}
+        self.assertIsNone(self.lk.local_drive(1))
+        self.assertEqual(self.app.drives, [])
+        self.app.root.run_later()                                         # (still none: looks again)
+        self.assertEqual(self.app.drives, [])
+        self.app.dailies = dailies
+        self.app.root.run_later()
+        self.assertEqual(self.app.drives, [(1, False)])
+
+    def test_why_not_is_said_on_the_stream_and_to_the_phone(self):
+        self.app.dailies[1]['judge'] = Judge()
+        self.assertIn('Finish', self.lk.local_drive(1))
+        self.assertEqual((self.lk.drive['state'], self.lk.drive['via']), ('failed', 'app'))
+        self.assertIn('Finish', self.lk.drive['words'])
+        self.assertEqual(self.covers, [1])
+        self.assertEqual(self.app.drives, [])
+
+    def test_drive_later_in_the_copy_sunshine_started(self):
+        self.assertTrue(phonelink.drive_later(self.app, 2))
+        self.app.stake = None
+        self.app.root.run_later()
+        self.assertEqual(self.app.drives, [(2, False)])
+        phonelink._link = None
+        self.assertFalse(phonelink.drive_later(self.app, 1))
+
+
+class CoverGoes(unittest.TestCase):
+    """When the stage over the stream's desktop goes (its window itself is Tk's)."""
+    def cover(self, state='starting'):
+        app = FakeApp()
+        lk = phonelink.Link(app)
+        lk.drive = dict(phonelink.new_drive(), id=3, state=state)
+        c = object.__new__(phonelink.Cover)
+        c.lk, c.did, c.t0, c.game_at, c.failed_at = lk, 3, __import__('time').monotonic(), None, None
+        c.top = mock.Mock()
+        c.words = mock.Mock()
+        lk.cover = c
+        return c, lk, app
+
+    def test_rules(self):
+        with mock.patch.object(saveslot, 'game_running', lambda: False):
+            c, lk, app = self.cover()
+            c.tick()
+            self.assertIsNotNone(c.top)                                   # (the game starting: stays)
+            self.assertEqual(len(app.root.later), 1)
+            lk.drive['state'] = 'ready'
+            c.tick()
+            self.assertIsNone(c.top)
+            self.assertIsNone(lk.cover)
+            c, lk, app = self.cover('failed')
+            c.tick()
+            self.assertIsNotNone(c.top)                                   # (why, a while)
+            c.failed_at -= phonelink.COVER_FAILED_S + 1
+            c.tick()
+            self.assertIsNone(c.top)
+            c, lk, app = self.cover()
+            lk.drive['id'] = 4                                            # (another DRIVE)
+            c.tick()
+            self.assertIsNone(c.top)
+        with mock.patch.object(saveslot, 'game_running', lambda: True):
+            c, lk, app = self.cover()
+            c.tick()
+            self.assertIsNotNone(c.top)                                   # (the game up: its window a moment later)
+            c.game_at -= phonelink.COVER_GAME_S + 1
+            c.tick()
+            self.assertIsNone(c.top)
+
+
 class Http(Base):
     def setUp(self):
         super().setUp()
@@ -212,6 +312,10 @@ class Http(Base):
             self.asked.append(token)
             return {TOKEN: ME, OTHER: '76561190000000099'}.get(token)
         self.lk._whose = whose
+        self.key_file = os.path.join(tempfile.mkdtemp(), phonelink.KEY_FILE)
+        p = mock.patch.object(phonelink, '_key_path', lambda: self.key_file)
+        p.start()
+        self.addCleanup(p.stop)
         with mock.patch.object(phonelink, 'PORT', 0), mock.patch.object(phonelink, 'ensure_serve', lambda: 'ok'):
             self.assertTrue(self.lk.start())
         self.addCleanup(self.lk.stop)
@@ -259,6 +363,51 @@ class Http(Base):
     def test_unknown_paths(self):
         self.assertEqual(self.call('/phone/v1/nothing')[0], 404)
         self.assertEqual(self.call('/phone/v1/nothing', {})[0], 404)
+
+    def local(self, slot, key):
+        req = urllib.request.Request(self.base + '/phone/v1/local', data=json.dumps({'slot': slot}).encode(), method='POST',
+                                     headers=dict({'Content-Type': 'application/json'}, **({'X-ACR-Local': key} if key else {})))
+        try:
+            with urllib.request.urlopen(req, timeout=5) as r:
+                return r.status, json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read())
+
+    def test_this_pcs_second_copy_only(self):
+        with open(self.key_file, encoding='ascii') as f:
+            key = f.read()
+        self.assertEqual(key, self.lk.local_key)
+        self.assertEqual(len(key), 64)
+        self.assertEqual(self.local(1, None)[0], 403)
+        self.assertEqual(self.local(1, 'f' * 64)[0], 403)
+        self.assertEqual(self.app.drives, [])
+        with mock.patch.object(phonelink, 'Cover', lambda lk, slot: mock.Mock()):
+            code, got = self.local(1, key)
+        self.assertEqual((code, got['drive']['via']), (200, 'app'))
+        self.assertEqual(self.app.drives, [(1, False)])
+        code, st = self.call('/phone/v1/state')                           # (the phone follows it, if it reaches here)
+        self.assertEqual((st['drive']['via'], st['drive']['slot']), ('app', 1))
+
+    def test_handed_over_by_the_second_copy(self):
+        sent = []
+
+        def opener(req, timeout=0):
+            sent.append((req.full_url, req.get_header('X-acr-local'), json.loads(req.data)))
+            return io.BytesIO(b'{}')
+        self.assertTrue(phonelink.tell_drive(2, opener, self.key_file))
+        self.assertEqual(sent, [('http://127.0.0.1:8834/phone/v1/local', self.lk.local_key, {'slot': 2})])
+        self.assertFalse(phonelink.tell_drive(2, opener, self.key_file + '.none'))   # (no copy wrote one)
+
+        def refused(code):
+            def op(req, timeout=0):
+                raise urllib.error.HTTPError(req.full_url, code, 'x', {}, io.BytesIO(b'{}'))
+            return op
+        self.assertFalse(phonelink.tell_drive(1, refused(403), self.key_file))      # (an old key: not that copy's)
+        self.assertTrue(phonelink.tell_drive(1, refused(409), self.key_file))       # (taken, and said why not)
+
+        def down(req, timeout=0):
+            raise urllib.error.URLError('refused')
+        self.assertFalse(phonelink.tell_drive(1, down, self.key_file))
 
 
 class PageIg(Ig):
@@ -568,6 +717,19 @@ class SecondCopy(unittest.TestCase):
                 mock.patch.object(sys, 'argv', ['ACR-Daily.exe']):
             app_mod.main()
         self.assertEqual(told, [1])
+
+    def test_sunshines_ss1_hands_the_drive_over(self):
+        from acr_daily import app as app_mod
+        handed, shown = [], []
+        for took in (True, False):
+            with mock.patch.object(app_mod.single, 'acquire', lambda wait_s=0.0: False), \
+                    mock.patch.object(app_mod.phonelink, 'tell_drive', lambda slot: handed.append(slot) or took), \
+                    mock.patch.object(app_mod.phonelink, 'show_running', lambda: shown.append(1)), \
+                    mock.patch.object(app_mod, 'record_crashes', lambda: None), \
+                    mock.patch.object(sys, 'argv', ['ACR-Daily.exe', '--phone', '--drive', '1']):
+                app_mod.main()
+        self.assertEqual(handed, [1, 1])
+        self.assertEqual(shown, [1])                                      # (only when no copy took it)
 
 
 if __name__ == '__main__':

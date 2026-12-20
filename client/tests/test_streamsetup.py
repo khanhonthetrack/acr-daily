@@ -64,13 +64,26 @@ class Where(unittest.TestCase):
         apps = {'apps': [{'name': 'Desktop'}, {'name': 'ACR Daily', 'cmd': '"%s" --phone' % exe}]}
         with open(os.path.join(self.d, 'apps.json'), 'w') as f:
             json.dump(apps, f)
-        ok, words = streamsetup.app_state(self.d, exe)
-        self.assertFalse(ok)                                              # (the stream not on the virtual screen yet)
         with open(os.path.join(self.d, 'sunshine.conf'), 'w') as f:
             f.write('gamepad = x360\noutput_name = {9acd}\ndd_configuration_option = ensure_only_display\n')
+        ok, words = streamsetup.app_state(self.d, exe)
+        self.assertFalse(ok)                                              # (no DRIVE with the stream: SS1, SS2)
+        self.assertIn('straight to the stage', words)
+        apps['apps'] += [{'name': 'ACR Daily SS%d' % n, 'cmd': '"%s" --phone --drive %d' % (exe, n)} for n in (1, 2)]
+        with open(os.path.join(self.d, 'apps.json'), 'w') as f:
+            json.dump(apps, f)
         self.assertTrue(streamsetup.app_state(self.d, exe)[0])
         self.assertFalse(streamsetup.app_state(self.d, r'D:\other\ACR-Daily.exe')[0])   # (another copy's)
         self.assertEqual(streamsetup.read_conf(os.path.join(self.d, 'sunshine.conf'))['output_name'], '{9acd}')
+        ok, words = streamsetup.app_state(self.d, exe, '2340x1080')      # (the phone's size: whatever Moonlight asks)
+        self.assertFalse(ok)
+        self.assertIn('2340x1080', words)
+        with open(os.path.join(self.d, 'sunshine.conf'), 'a') as f:
+            f.write('dd_resolution_option = manual\ndd_manual_resolution = 2340x1080\n')
+        self.assertTrue(streamsetup.app_state(self.d, exe, '2340x1080')[0])
+        with open(os.path.join(self.d, 'sunshine.conf'), 'w') as f:
+            f.write('output_name = {9acd}\n')
+        self.assertFalse(streamsetup.app_state(self.d, exe)[0])          # (the stream not on the virtual screen yet)
 
     def test_the_virtual_screens_sizes(self):
         template = ("<vdd_settings>\n<monitors><count>1</count></monitors>\n<resolutions>\n<resolution><width>800</width>"
@@ -272,6 +285,60 @@ class Flow(unittest.TestCase):
         self.assertEqual(len(notes), 1)
         self.assertIn('stops working', notes[0])
         self.assertEqual(streamsetup.plan_notes(self.st(gamepad=1)), [])
+
+    def test_the_apps_step_gets_the_dailies_and_the_phones_size(self):
+        def elevated(script, pfile):
+            with open(pfile, encoding='utf-8') as f:
+                self.params = json.load(f)
+            return True
+        conf = os.path.join(self.d, 'conf')
+        os.makedirs(conf)
+        with open(os.path.join(conf, 'sunshine.conf'), 'w') as f:
+            f.write('output_name = {9acd}\n')
+        with mock.patch.object(streamsetup, 'run_elevated', elevated), \
+                mock.patch.object(streamsetup, 'exe_path', lambda: r'C:\X\ACR-Daily.exe'), \
+                mock.patch.object(streamsetup, 'SUNSHINE_CONF', conf):
+            streamsetup.Setup(self.app, self.st(app=1))._go()
+        p = self.params
+        self.assertEqual(p['exe'], r'C:\X\ACR-Daily.exe')
+        self.assertEqual(p['drives'], [{'slot': 1, 'name': 'ACR Daily SS1'}, {'slot': 2, 'name': 'ACR Daily SS2'}])
+        self.assertEqual((p['phone'], p['outputName']), ('2340x1080', '{9acd}'))   # (the same screen: not looked for)
+
+    @unittest.skipUnless(os.name == 'nt', 'Windows PowerShell')
+    def test_the_apps_step_writes_sunshines_apps_and_screen(self):
+        """The elevated script's app step itself, on a copy of Sunshine's config here (no service restarted)."""
+        conf = os.path.join(self.d, 'conf')
+        os.makedirs(conf)
+        with open(os.path.join(conf, 'apps.json'), 'w', encoding='utf-8') as f:
+            json.dump({'env': {}, 'apps': [{'name': 'Desktop'}, {'name': 'ACR Daily', 'cmd': 'old'},
+                                           {'name': 'ACR Daily SS1', 'cmd': 'old'}]}, f)
+        with open(os.path.join(conf, 'sunshine.conf'), 'w', encoding='ascii') as f:
+            f.write('gamepad = xone\noutput_name = {9acd}\ndd_resolution_option = auto\nencoder = nvenc\n')
+        script = streamsetup.ELEVATED.replace("$conf = Join-Path $env:ProgramFiles 'Sunshine\\config'", "$conf = '%s'" % conf)
+        self.assertNotEqual(script, streamsetup.ELEVATED)
+        script = script.replace('param([string]$Params)', 'param([string]$Params)\nfunction Restart-Service { }', 1)
+        path = os.path.join(self.d, 's.ps1')
+        with open(path, 'w', encoding='utf-8-sig') as f:
+            f.write(script)
+        exe = r'C:\X\ACR Daily\ACR-Daily.exe'
+        pfile = os.path.join(self.d, 'p.json')
+        result = os.path.join(self.d, 'result.json')
+        with open(pfile, 'w', encoding='utf-8') as f:
+            json.dump({'result': result, 'exe': exe, 'icon': '', 'phone': '2340x1080', 'outputName': '{9acd}',
+                       'drives': [{'slot': 1, 'name': 'ACR Daily SS1'}, {'slot': 2, 'name': 'ACR Daily SS2'}]}, f)
+        r = subprocess.run(['powershell', '-NoProfile', '-NonInteractive', '-ExecutionPolicy', 'Bypass', '-File', path,
+                            '-Params', pfile], capture_output=True, text=True, timeout=120)
+        with open(result, encoding='utf-8-sig') as f:
+            self.assertEqual(json.load(f).get('app'), 'ok', r.stdout + r.stderr)
+        with open(os.path.join(conf, 'apps.json'), encoding='utf-8-sig') as f:
+            apps = json.load(f)['apps']
+        self.assertEqual([a['name'] for a in apps], ['ACR Daily', 'ACR Daily SS1', 'ACR Daily SS2', 'Desktop'])
+        self.assertEqual(apps[1]['cmd'], '"%s" --phone --drive 1' % exe)
+        self.assertEqual(apps[2]['working-dir'], r'C:\X\ACR Daily')
+        c = streamsetup.read_conf(os.path.join(conf, 'sunshine.conf'))
+        self.assertEqual((c['dd_resolution_option'], c['dd_manual_resolution'], c['output_name'], c['encoder']),
+                         ('manual', '2340x1080', '{9acd}', 'nvenc'))
+        self.assertTrue(streamsetup.app_state(conf, exe, '2340x1080')[0])
 
     @unittest.skipUnless(os.name == 'nt', "Windows PowerShell's parser")
     def test_the_elevated_script_parses(self):

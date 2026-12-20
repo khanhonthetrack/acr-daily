@@ -9,7 +9,12 @@ permission prompt.
                without its window. Without it Sunshine says "No gamepad input is available" (seen 19 Dec 2026)
     SCREEN     a screen the phone's shape: the Virtual Display Driver's driver zip from GitHub (SHA-256), its sizes the
                phone's (it says its size: phonelink, X-ACR-Screen) and the usual phones'
-    APP        Sunshine's "ACR Daily" app (this exe --phone), the stream on the virtual screen alone, at the phone's size
+    APP        Sunshine's "ACR Daily" app (this exe --phone), the stream on the virtual screen alone, at the phone's size;
+               and "ACR Daily SS1" / "SS2" (this exe --phone --drive 1): the phone's daily DRIVE comes with its stream,
+               straight to the stage, no click on the PC (the user, 20 Dec 2026: "it should directly go to the stage
+               ... DIRECTLY!"; phonelink.local_drive). The virtual screen is set to the phone's own size whatever size
+               the phone's Moonlight asks for (dd_resolution_option manual: on 19 Dec 2026 it asked for 1280x720, which
+               the virtual screen did not have, and Sunshine streamed the PC's own 3440x1440 desktop instead)
     LOGIN      Sunshine's own login: made by ACR Daily, a long random one nobody types (the user, 19 Dec 2026: "set up
                all necessary sunshine settings, without looking at sunshine"), set with `sunshine --creds` (the paired
                devices stay), kept here encrypted (DPAPI) so that the phone's PIN goes in by itself (phonelink.pair).
@@ -44,6 +49,7 @@ TAILSCALE_GUI = os.path.join(PROGRAMS, 'Tailscale', 'tailscale-ipn.exe')
 SUNSHINE = os.path.join(PROGRAMS, 'Sunshine', 'sunshine.exe')
 SUNSHINE_CONF = os.path.join(PROGRAMS, 'Sunshine', 'config')
 APP_NAME = 'ACR Daily'
+DRIVE_APPS = ((1, 'ACR Daily SS1'), (2, 'ACR Daily SS2'))    # (the dailies' slots: app.py, phonelink.drive_arg)
 TAILSCALE_MSI = 'https://pkgs.tailscale.com/stable/tailscale-setup-latest-amd64.msi'
 REPOS = {'sunshine': ('LizardByte/Sunshine', r'^Sunshine-Windows-AMD64-installer\.msi$'),
          'gamepad': ('nefarius/ViGEmBus', r'^ViGEmBus_.*x64.*\.exe$'),
@@ -147,23 +153,34 @@ def read_conf(path):
     return out
 
 
-def app_state(conf_dir=SUNSHINE_CONF, exe=None):
-    """Sunshine's "ACR Daily" app and the stream on the virtual screen -> (ok, words)."""
+def app_state(conf_dir=SUNSHINE_CONF, exe=None, phone=''):
+    """Sunshine's "ACR Daily" apps (the stream; a daily's DRIVE with it) and the stream on the virtual screen at the
+    phone's size ('2340x1080', when the phone said it) -> (ok, words)."""
     exe = exe_path() if exe is None else exe
     try:
         with open(os.path.join(conf_dir, 'apps.json'), encoding='utf-8-sig') as f:
             apps = (json.load(f) or {}).get('apps') or []
     except (OSError, ValueError):
         return False, _('Not there yet.')
-    mine = next((x for x in apps if (x.get('name') or '').strip().lower() == APP_NAME.lower()), None)
-    if mine is None:
+
+    def cmd_of(name):
+        x = next((x for x in apps if (x.get('name') or '').strip().lower() == name.lower()), None)
+        return None if x is None else str(x.get('cmd') or '')
+    cmd = cmd_of(APP_NAME)
+    if cmd is None:
         return False, _('Not there yet.')
-    cmd = str(mine.get('cmd') or '')
     if '--phone' not in cmd or (exe and os.path.normcase(exe) not in os.path.normcase(cmd)):
         return False, _('There, but not starting this ACR Daily.')
+    for slot, name in DRIVE_APPS:
+        c = cmd_of(name)
+        if c is None or '--phone' not in c or '--drive %d' % slot not in c or (exe and os.path.normcase(exe) not in
+                                                                              os.path.normcase(c)):
+            return False, _("There; a daily's DRIVE from the phone doesn't go straight to the stage yet.")
     conf = read_conf(os.path.join(conf_dir, 'sunshine.conf'))
     if not conf.get('output_name') or conf.get('dd_configuration_option') != 'ensure_only_display':
         return False, _("There; the stream isn't on the phone's screen yet.")
+    if phone and (conf.get('dd_resolution_option') != 'manual' or conf.get('dd_manual_resolution') != phone):
+        return False, _("There; the stream isn't at your phone's size yet (%s).") % phone
     return True, _('Ready: the stream on a screen the phone\'s size.')
 
 
@@ -204,7 +221,7 @@ def state(app):
         out['screen'] = {'ok': False, 'words': _("Installed, without your phone's size (%s).") % phone}
     else:
         out['screen'] = {'ok': True, 'words': screen_words(phone)}
-    ok, words = app_state()
+    ok, words = app_state(phone=phone if re.fullmatch(r'\d{3,5}x\d{3,5}', phone) else '')
     out['app'] = {'ok': ok, 'words': words}
     out['login'] = login_state(phonelink.sunshine_login(app.s), out['sunshine']['ok'])
     on = phonelink.on(app.s) and phonelink.running()
@@ -477,18 +494,22 @@ if ($p.exe) { Step 'app' {
     else { $doc = [pscustomobject]@{ apps = @(); env = [pscustomobject]@{} } }
     $image = ''
     if ($p.icon -and (Test-Path -LiteralPath $p.icon)) { $image = Join-Path $conf 'acr-daily.png'; Copy-Item -LiteralPath $p.icon $image -Force }
-    $mine = [pscustomobject][ordered]@{
-        name = 'ACR Daily'; cmd = ('"' + $p.exe + '" --phone'); 'working-dir' = (Split-Path -Parent $p.exe)
-        'image-path' = $image; 'auto-detach' = $true; 'wait-all' = $true; elevated = $false; 'exit-timeout' = 5
+    $dir = Split-Path -Parent $p.exe
+    function App([string]$name, [string]$cmd) {
+        [pscustomobject][ordered]@{ name = $name; cmd = $cmd; 'working-dir' = $dir; 'image-path' = $image;
+                                    'auto-detach' = $true; 'wait-all' = $true; elevated = $false; 'exit-timeout' = 5 }
     }
-    $doc.apps = @($mine) + @($doc.apps | Where-Object { $_.name -ne 'ACR Daily' })
+    # "ACR Daily": the stream; "ACR Daily SS1"...: a daily's DRIVE that comes with it (phonelink.local_drive)
+    $mine = @(App 'ACR Daily' ('"' + $p.exe + '" --phone'))
+    foreach ($d in @($p.drives)) { if ($d) { $mine += App $d.name ('"' + $p.exe + '" --phone --drive ' + [int]$d.slot) } }
+    $names = @($mine | ForEach-Object { $_.name })
+    $doc.apps = @($mine) + @($doc.apps | Where-Object { $names -notcontains $_.name })
     $doc | ConvertTo-Json -Depth 8 | Set-Content -LiteralPath $appsFile -Encoding utf8
 
-    # the virtual screen's id, as Sunshine lists the screens after a start
+    # the virtual screen's id: the one sunshine.conf has (the same screen), else as Sunshine lists the screens after a start
     $log = Join-Path $conf 'sunshine.log'
-    $since = Get-Date
-    Restart-Service SunshineService
-    $id = $null
+    $id = $p.outputName
+    if (-not $id) { $since = Get-Date; Restart-Service SunshineService }
     for ($t = 0; $t -lt 40 -and -not $id; $t++) {
         Start-Sleep 1
         if (-not (Test-Path $log) -or (Get-Item $log).LastWriteTime -lt $since) { continue }
@@ -509,6 +530,8 @@ if ($p.exe) { Step 'app' {
     $confFile = Join-Path $conf 'sunshine.conf'
     $want = [ordered]@{ output_name = $id; dd_configuration_option = 'ensure_only_display'; dd_resolution_option = 'auto';
                         dd_refresh_rate_option = 'auto' }
+    # (the phone's own size, whatever size its Moonlight asks for: one the virtual screen has)
+    if ($p.phone) { $want['dd_resolution_option'] = 'manual'; $want['dd_manual_resolution'] = $p.phone }
     $lines = @()
     if (Test-Path $confFile) { Copy-Item $confFile ($confFile + '.acr-daily.bak') -Force; $lines = @(Get-Content -LiteralPath $confFile) }
     $out = @()
@@ -641,6 +664,11 @@ class Setup:
             params['exe'] = exe
             icon = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'icon-256.png')
             params['icon'] = icon if os.path.exists(icon) else ''
+            params['drives'] = [{'slot': slot, 'name': name} for slot, name in DRIVE_APPS]
+            if re.fullmatch(r'\d{3,5}x\d{3,5}', phone):
+                params['phone'] = phone
+            if not any(k in params for k in ('sunshine', 'vddDir')):    # (the same screen: its id as Sunshine has it)
+                params['outputName'] = read_conf(os.path.join(SUNSHINE_CONF, 'sunshine.conf')).get('output_name') or ''
         # 4. all that needs the administrator, at once
         if any(k in params for k in ('tailscale', 'sunshine', 'gamepad', 'vddXml', 'creds', 'exe')):
             script = os.path.join(self.dir, 'phone-setup.ps1')

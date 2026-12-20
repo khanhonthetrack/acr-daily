@@ -15,6 +15,7 @@ from Steam on the phone): the server says whose it is (/api/me), and only this P
     POST /phone/v1/drive    {kind: 'daily', slot}  -> {ok, drive}   or 409 {error: words}
                             {kind: 'held'}         (the phone's stream is up: the DRIVE held for it goes on)
                             {kind: 'cancel'}       (the phone's DRIVE screen left before its stream: the held one dropped)
+    POST /phone/v1/local    {slot}  X-ACR-Local: <key>  (this PC's second copy: Sunshine's "ACR Daily SS<slot>")
     POST /phone/v1/pair     {pin, name}            -> {ok}          (the PIN typed into Sunshine for the phone)
     GET  /phone/v1/page[?rev=]  the in-game pages' tab on now: {rev, tab, sub, tabs, page, dialog, drive, game, ...}
                             ({rev, same: true, drive} when it is the rev the phone has)
@@ -30,6 +31,15 @@ A DRIVE pressed there is held (hold(): the in-game DRIVE, app.ingame_drive, or t
 and the phone told (drive state 'stream'): it opens its stream first (the game on its screen), then says so ('held'),
 and the DRIVE goes on.
 
+DRIVE WITH THE STREAM (the user, 20 Dec 2026: "I want to drive SS1 daily. instead it opens a desktop with open acr
+daily app that i need to click play. it should directly go to the stage ... DIRECTLY!"): the phone's daily DRIVE
+streams Sunshine's "ACR Daily SS1" (or SS2) app, set up by streamsetup.py: this exe --phone --drive 1. Sunshine starts it
+as the stream opens, on the phone's screen; that second copy hands the DRIVE to the one running (POST /phone/v1/local,
+with the key only this PC's own copy can read: phonelink.key) or, when none runs, it is the app and drives once its
+dailies are in (drive_later). So a DRIVE needs no answer from this link over Tailscale (seen 19 Dec 2026: the phone
+found the PC on the home Wi-Fi and never reached it). While the game starts, the stream shows the stage over the
+desktop (Cover), not ACR Daily's window.
+
 A phone's DRIVE is the window's DRIVE (app.drive_click, no 'restart the game?' question: the phone asked), after
 the game is started if it isn't running and its mod answers: then the in-game DRIVE takes it to the Service Park
 (ingamedrive.py), no restart. What it does is told back as drive {state, words}: starting (the game starting), working
@@ -41,10 +51,12 @@ streamsetup.py) is kept encrypted for this Windows user (DPAPI), never in plain 
 import base64
 import ctypes
 import hashlib
+import hmac
 import http.server
 import json
 import os
 import re
+import secrets
 import ssl
 import subprocess
 import threading
@@ -72,6 +84,11 @@ PIC_KEEP = 4000                  # the pictures the pages showed, the phone may 
 PIC_MAX = 8 << 20
 BODY_MAX = 16384
 CREATE_NO_WINDOW = 0x08000000
+KEY_FILE = 'phonelink.key'       # (settings.DIR) the key of /phone/v1/local: this PC's own copies only
+LOCAL_WAIT_S = 90                # a DRIVE that came with the stream, the app just started: this long for its dailies
+COVER_MAX_S = 300                # the stage over the stream's desktop at most this long
+COVER_GAME_S = 4                 # ... gone this long after the game is up (its own window then)
+COVER_FAILED_S = 12              # ... a DRIVE that could not be done: why, this long
 
 _link = None                     # the Link while serving
 
@@ -83,7 +100,9 @@ def on(s):
 
 # ---------------------------------------------------------------------- the app's side (its Tk thread)
 def new_drive():
-    return {'id': 0, 'kind': '', 'slot': None, 'state': 'idle', 'words': '', 'at': 0}
+    """started: when it was asked (the phone knows its own from an older one by it); via: 'phone' (its POST), 'app'
+    (with the stream: Sunshine's "ACR Daily SS<slot>"), 'held' (pressed on the phone's pages)."""
+    return {'id': 0, 'kind': '', 'slot': None, 'state': 'idle', 'words': '', 'at': 0, 'started': 0, 'via': ''}
 
 
 def pending(app):
@@ -127,7 +146,7 @@ def hold(app, fn, what='', kind='ingame'):
     words = (_('Opening the stream to start the game…') if kind == 'launch' else
              (_('Opening the stream for %s…') % what) if what else _('Opening the stream…'))
     lk.drive = dict(new_drive(), id=lk.drive['id'] + 1, kind='held', state='stream', words=words, at=int(time.time()),
-                    what=str(what or ''))
+                    started=int(time.time()), via='held', what=str(what or ''))
     return True
 
 
@@ -276,6 +295,8 @@ class Link:
         self.held = None             # {fn, kind ('ingame' | 'launch'), what, at}: the DRIVE waiting for the stream
         self.pics = {}               # key -> a picture file the pages showed (only those are served)
         self._pics_lock = threading.Lock()
+        self.local_key = secrets.token_hex(32)   # (/phone/v1/local: written to KEY_FILE for this PC's second copy)
+        self.cover = None            # the stage shown over the stream's desktop while the game starts (Cover)
 
     def screen(self, value):
         """The phone's screen ('2340x1080', the long side first), as it says it: kept (settings phoneScreen) for the
@@ -385,7 +406,7 @@ class Link:
             self.held = None
             self.set('failed', _('Not driven: the stream was left.'))
 
-    def start_drive(self, kind, slot):
+    def start_drive(self, kind, slot, via='phone'):
         """-> None (on its way) or words (why not)."""
         from . import ingamedrive, saveslot
         from .app import is_weekend
@@ -408,7 +429,8 @@ class Link:
         d = self.drive
         if d['state'] in PENDING and d['slot'] == slot and time.time() - d['at'] < 60:
             return None                                  # (the same DRIVE asked again: the phone retries)
-        self.drive = dict(new_drive(), id=d['id'] + 1, kind=kind, slot=slot, at=int(time.time()))
+        now = int(time.time())
+        self.drive = dict(new_drive(), id=d['id'] + 1, kind=kind, slot=slot, at=now, started=now, via=via)
         did = self.drive['id']
         ch = a.dailies[slot]['ch']
         if not saveslot.game_running():
@@ -428,6 +450,40 @@ class Link:
         self.set('starting', _('Waiting for ACR DAILY in the game…'))
         a.root.after(TICK_MS, lambda: self._wait(did))
         return None
+
+    def local_drive(self, slot, waited=0):
+        """(Sunshine's "ACR Daily SS<slot>": the phone's DRIVE came with its stream, this PC's second copy said so, or
+        this copy was started with it) The DRIVE, as the phone's POST would have made it; the app just started: once its
+        dailies are in. Said to the phone through its state, and on the stream (Cover). -> None, or words (why not)."""
+        from . import saveslot
+        try:
+            slot = int(slot)
+        except (TypeError, ValueError):
+            return _('There is no such daily.')
+        a = self.app
+        if slot not in (getattr(a, 'dailies', None) or {}) and waited < LOCAL_WAIT_S:
+            a.root.after(1000, lambda: self.local_drive(slot, waited + 1))
+            return None
+        ig = getattr(a, 'ingame_app', None)
+        if ig is not None:
+            ig.phone_until = 0.0                         # (its questions in the game: on the stream, not on the pages)
+        game_up = saveslot.game_running()
+        why = self.start_drive('daily', slot, via='app')
+        if why:
+            now = int(time.time())
+            self.drive = dict(new_drive(), id=self.drive['id'] + 1, kind='daily', slot=slot, state='failed', words=why,
+                              at=now, started=now, via='app')
+        if not game_up or why:
+            self.show_cover(slot)
+        return why or None
+
+    def show_cover(self, slot):
+        if self.cover is not None:
+            self.cover.close()
+        try:
+            self.cover = Cover(self, slot)
+        except Exception:                            # noqa: BLE001  (no screen to show it on: the DRIVE goes on)
+            self.cover = None
 
     def _wait(self, did):
         """The game starting for DRIVE `did`: on once its mod answers (or given up)."""
@@ -540,6 +596,14 @@ class Link:
         self.server.daemon_threads = True
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
         threading.Thread(target=self._ensure_serve, args=(ensure_serve,), daemon=True).start()
+        try:                                         # (this PC's second copy reads it: /phone/v1/local)
+            p = _key_path()
+            os.makedirs(os.path.dirname(p), exist_ok=True)
+            with open(p + '.tmp', 'w', encoding='ascii') as f:
+                f.write(self.local_key)
+            os.replace(p + '.tmp', p)
+        except OSError:
+            pass
         return True
 
     def stop(self):
@@ -547,6 +611,8 @@ class Link:
         if s is not None:
             s.shutdown()
             s.server_close()
+        if self.cover is not None:
+            self.cover.close()
 
     def _ensure_serve(self, fn):
         self.serve = fn()
@@ -659,8 +725,27 @@ def _handler(lk):
                 return self._tk(page)
             return self._tk(lambda: snapshot(lk.app))
 
+        def _local(self):
+            """This PC's second copy (Sunshine's "ACR Daily SS<slot>"): the DRIVE that came with the stream."""
+            if not hmac.compare_digest((self.headers.get('X-ACR-Local') or '').encode(), lk.local_key.encode()):
+                return self._send(403, {'error': 'not this PC'})
+            b = self._body()
+            if not isinstance(b, dict):
+                return self._send(400, {'error': 'bad request'})
+            try:
+                why = _on_tk(lk.app, lambda: lk.local_drive(b.get('slot')))
+            except TimeoutError:
+                return self._send(503, {'error': _('ACR Daily on the PC is busy: try again.')})
+            except Exception as e:                   # noqa: BLE001
+                return self._send(500, {'error': str(e)})
+            if why:
+                return self._send(409, {'error': why})
+            return self._send(200, {'ok': True, 'drive': dict(lk.drive)})
+
         def do_POST(self):
             path = self.path.split('?')[0]
+            if path == '/phone/v1/local':
+                return self._local()
             if path not in ('/phone/v1/drive', '/phone/v1/pair', '/phone/v1/click', '/phone/v1/text'):
                 return self._send(404, {'error': 'not found'})
             if not self._signed():
@@ -843,7 +928,132 @@ def pair(s, pin, name, opener=None):
     return 409, {'error': _('Sunshine did not take the PIN: pair again on the phone.'), 'retry': True}
 
 
+# ---------------------------------------------------------------------- the stream's screen while the game starts
+class Cover:
+    """The stage over the stream's desktop while the DRIVE that came with it starts the game (the user, 20 Dec 2026: "it
+    opens a desktop with open acr daily app ... DIRECTLY!"): a plain full-screen window on the screen Sunshine streams
+    (the phone-sized one, the only screen during the stream), not on top of everything: the game's own window comes
+    over it, and it goes a moment after the game is up, when the DRIVE is done, or with why it could not be."""
+
+    def __init__(self, lk, slot):
+        import tkinter as tk
+        from .app import stage_name
+        try:
+            from .app import FONT, FONT_C
+        except ImportError:
+            FONT = FONT_C = 'Segoe UI'
+        a = lk.app
+        self.lk, self.did = lk, lk.drive['id']
+        self.t0 = time.monotonic()
+        self.game_at = None
+        self.failed_at = None
+        ch = ((getattr(a, 'dailies', None) or {}).get(slot) or {}).get('ch') or {}
+        bg = '#0A0A0C'
+        self.top = t = tk.Toplevel(a.root)
+        t.overrideredirect(True)
+        t.configure(bg=bg)
+        t.geometry('%dx%d+0+0' % (t.winfo_screenwidth(), t.winfo_screenheight()))
+        box = tk.Frame(t, bg=bg)
+        box.place(relx=0.5, rely=0.5, anchor='center')
+        tk.Label(box, text='ACR DAILY', bg=bg, fg='#E30613', font=(FONT_C, 16)).pack()
+        stage = stage_name(ch) if ch else ''
+        tk.Label(box, text=('SS%d · %s' % (slot, stage)) if stage else 'SS%d' % slot, bg=bg, fg='#FFFFFF',
+                 font=(FONT_C, 40)).pack(pady=(10, 6))
+        bits = [x for x in (ch.get('rally'), ch.get('car')) if x]
+        if bits:
+            tk.Label(box, text=' · '.join(bits), bg=bg, fg='#B8B8C0', font=(FONT, 15)).pack()
+        self.words = tk.Label(box, text='', bg=bg, fg='#FFFFFF', font=(FONT, 18), wraplength=900, justify='center')
+        self.words.pack(pady=(26, 0))
+        t.lift()
+        self.tick()
+
+    def tick(self):
+        from . import saveslot
+        if self.top is None:
+            return
+        lk, d = self.lk, self.lk.drive
+        now = time.monotonic()
+        try:
+            self.words.configure(text=d.get('words') or _('Starting the game…'))
+        except Exception:                            # noqa: BLE001  (gone with the app)
+            self.top = None
+            return
+        if saveslot.game_running():
+            self.game_at = self.game_at or now
+        if d['state'] == 'failed':
+            self.failed_at = self.failed_at or now
+        if (d['id'] != self.did or now - self.t0 > COVER_MAX_S
+                or (self.game_at and now - self.game_at > COVER_GAME_S)
+                or (self.failed_at and now - self.failed_at > COVER_FAILED_S)
+                or d['state'] in ('ready', 'launched', 'idle')):
+            self.close()
+            return
+        lk.app.root.after(1000, self.tick)
+
+    def close(self):
+        t, self.top = self.top, None
+        if self.lk.cover is self:
+            self.lk.cover = None
+        if t is not None:
+            try:
+                t.destroy()
+            except Exception:                        # noqa: BLE001
+                pass
+
+
 # ---------------------------------------------------------------------- the second copy started by Sunshine
+def _key_path():
+    from . import settings
+    return os.path.join(settings.DIR, KEY_FILE)
+
+
+def drive_arg(argv):
+    """`--drive N` (Sunshine's "ACR Daily SS<N>": the phone's DRIVE with its stream) -> N, or None."""
+    for i, x in enumerate(argv or []):
+        if x == '--drive' and i + 1 < len(argv):
+            v = argv[i + 1]
+        elif str(x).startswith('--drive='):
+            v = x.split('=', 1)[1]
+        else:
+            continue
+        return int(v) if re.fullmatch(r'\s*[1-9]\s*', str(v)) else None
+    return None
+
+
+def tell_drive(slot, opener=None, path=None):
+    """(the second copy, started by Sunshine's "ACR Daily SS<slot>") The DRIVE handed to the copy that runs, on this PC
+    (with the key that copy wrote: only this Windows user can read it). -> True when it took it, or said why not (on
+    the stream: Cover); False when nothing answered (no copy with its link on)."""
+    try:
+        with open(path or _key_path(), encoding='ascii') as f:
+            key = f.read().strip()
+    except OSError:
+        return False
+    if not key:
+        return False
+    req = urllib.request.Request('http://127.0.0.1:%d/phone/v1/local' % PORT,
+                                 data=json.dumps({'slot': int(slot)}).encode('utf-8'), method='POST',
+                                 headers={'Content-Type': 'application/json', 'X-ACR-Local': key})
+    op = opener or urllib.request.build_opener(urllib.request.ProxyHandler({})).open
+    try:
+        with op(req, timeout=10) as r:
+            r.read()
+        return True
+    except urllib.error.HTTPError as e:
+        return e.code not in (403, 404)
+    except (OSError, ValueError):
+        return False
+
+
+def drive_later(app, slot):
+    """(this copy started by Sunshine's "ACR Daily SS<slot>": none ran before) The DRIVE, once its dailies are in."""
+    lk = _link
+    if lk is None or lk.app is not app:
+        return False
+    app.root.after(1500, lambda: lk.local_drive(slot))
+    return True
+
+
 def show_running():
     """(a second copy, started with --phone: Sunshine's app opens the app it streams) The copy that runs, to the
     front, and no question on the screen (a stream would show it): the second copy then quits quietly."""
