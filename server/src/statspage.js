@@ -8,6 +8,7 @@ import { TM_JS } from './tmtext.js';
 import { I18N_JS, LANG_CSS, langTag, t, tq, tqp } from './i18n.js';
 import { HEADER_CSS, siteHeader } from './header.js';
 import { metaTags } from './pagemeta.js';
+import { ASSISTS_CSS, ASSISTS_JS } from './assists.js';
 
 export function statsPage(date, slot, env = {}) {
   return `<!doctype html>
@@ -77,6 +78,14 @@ tr.ideal td:first-child{font-weight:600}
 .sat:hover{color:var(--acct,#FF4655)}
 .sat i{font:700 10px/1 'Barlow Condensed',sans-serif;font-style:normal;letter-spacing:.12em;color:var(--acct,#FF4655);border:1px solid var(--acc);border-radius:3px;padding:2px 4px}
 @media (max-width:900px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile:nth-child(odd){padding-left:0;border-left:0}.tile:nth-child(n+3){border-top:1px solid var(--line)}.grid2{grid-template-columns:1fr;gap:20px}.wrap{padding:0 16px 48px}}
+table.results td.pos{color:var(--fg3);width:40px}
+table.results td.drv{text-align:left;color:var(--fg);font:500 14px/1.2 Barlow,sans-serif}
+table.results th:nth-child(2){text-align:left}
+table.results tr.p1 td.pos{color:var(--acct,#FF4655)}
+table.results tr.dnf td{color:var(--fg3)}
+table.results td a{text-decoration:none}
+table.results th.asth{text-align:center}
+${ASSISTS_CSS}
 ${LANG_CSS}
 ${HEADER_CSS}
 </style>
@@ -107,9 +116,28 @@ ${I18N_JS()}
   // sequential ramp: #2B2B31 (slow) -> #E30613 (fast)
   function ramp(t){t=Math.max(0,Math.min(1,t));var a=[43,43,49],b=[227,6,19];return'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*Math.pow(t,0.85))}).join(',')+')'}
 
-  fetch('/api/stats?date='+DATE+'&slot='+SLOT,{cache:'no-store'}).then(function(r){return r.json()}).then(render);
+  ${ASSISTS_JS(tq)}
+  // the results with what each run was driven with (src/assists.js), once the day is over: until then the timing sheet
+  // on the main page (the user, 20 Dec 2026)
+  var OVER=new Date().toISOString().slice(0,10)>DATE;
+  function getj(u){return fetch(u,{cache:'no-store'}).then(function(r){return r.json()})}
+  Promise.all([getj('/api/stats?date='+DATE+'&slot='+SLOT),OVER?getj('/api/leaderboard?date='+DATE+'&slot='+SLOT).catch(function(){return null}):null])
+    .then(function(a){render(a[0],a[1])});
 
-  function render(d){
+  function results(app,b){
+    app.appendChild(el('h2',null,${tq('Results')}));
+    var es=(b&&b.entries)||[];if(!es.length){app.appendChild(el('p','empty',${tq('No finishers yet.')}));return}
+    var tw=el('div','tablewrap'),t=el('table','results'),hr=el('tr');
+    [[${tq('Pos')}],[${tq('Driver')}],[${tq('Time')}],[${tq('Gap')}],[${tq('Assists')},'asth']].forEach(function(h){var th=el('th',h[1]||null,h[0]);
+      if(h[1])th.title=${tq('ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)')};hr.appendChild(th)});t.appendChild(hr);
+    es.forEach(function(e){var dnf=e.status==='dnf',tr=el('tr',e.rank===1?'p1':(dnf?'dnf':''));tr.appendChild(el('td','pos',dnf?'–':String(e.rank)));
+      var n=el('td','drv'),a=el('a',null,e.name||'?');a.href='/d/'+e.steamId;flag(n,e.country);n.appendChild(a);tr.appendChild(n);
+      var tm=el('td');if(dnf){tm.textContent=${tq('DNF')};tm.title=e.reason||''}else{var ta=el('a',null,fmt(e.totalMs));ta.href='/run/'+e.runId;tm.appendChild(ta)}tr.appendChild(tm);
+      tr.appendChild(el('td',null,dnf||e.rank===1||e.gapMs==null?'':'+'+(e.gapMs/1000).toFixed(3)));
+      tr.appendChild(assistIcons(e.assists));t.appendChild(tr)});
+    tw.appendChild(t);app.appendChild(tw)}
+
+  function render(d,board){
     var app=$('app');app.innerHTML='';
     if(d.error){app.appendChild(el('p','empty',${tq('No stage for this day.')}));return}
     var ch=d.challenge;document.title=(ch.menuName||ch.stageName||ch.track)+' · '+${tq('Stage statistics')};
@@ -138,6 +166,9 @@ ${I18N_JS()}
     [[${tq('drivers')},FL.drivers],[${tq('finished')},FL.finishers],[${tq('DNF')},FL.dnfs],[${tq('clean runs (no reset)')},FL.cleanRuns],[${tq('median')},fmt(FL.medianMs)]].forEach(function(x){
       var s=el('span');s.appendChild(el('b',null,String(x[1])));s.appendChild(document.createTextNode(' '+x[0]));fl.appendChild(s)});
     app.appendChild(fl);
+
+    // ---- results, with each run's assists (the day over)
+    if(OVER)results(app,board);
 
     // ---- speed map
     app.appendChild(el('h2',null,${tq('Where it is fast')}));

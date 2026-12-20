@@ -4218,5 +4218,17 @@ export default {
  "RANKED: the big board is now top right on the stage, off the road and the countdown. The small one is bottom right, off the repair times.": "CLASSÉ : en spéciale, le grand panneau est en haut à droite, loin de la route et du compte à rebours. Le petit est en bas à droite, loin des temps de réparation.",
  "RANKED: no interview in the break between stages. Once your session is over, each stage's interview comes one after another.": "CLASSÉ : plus d'interview pendant la pause entre les spéciales. Une fois ta session terminée, les interviews de chaque spéciale arrivent l'une après l'autre.",
  "MULTIPLAYER results: long event names and lists of places stay in their column.": "Résultats MULTIJOUEUR : les longs noms d'épreuves et les listes de lieux restent dans leur colonne.",
- "DOWNLOADS says where installed tracks, cars and liveries are (the game's own folder) and how much each folder holds. OPEN GAME FOLDER opens it.": "TÉLÉCHARGEMENTS indique où sont les tracés, voitures et livrées installés (dans le dossier du jeu) et la place prise par chaque dossier. OUVRIR LE DOSSIER DU JEU l'ouvre."
+ "DOWNLOADS says where installed tracks, cars and liveries are (the game's own folder) and how much each folder holds. OPEN GAME FOLDER opens it.": "TÉLÉCHARGEMENTS indique où sont les tracés, voitures et livrées installés (dans le dossier du jeu) et la place prise par chaque dossier. OUVRIR LE DOSSIER DU JEU l'ouvre.",
+ "Assists": "Aides",
+ "ABS": "ABS",
+ "Traction control": "Antipatinage",
+ "Cockpit view": "Vue cockpit",
+ "Not known: driven with an older app": "Inconnu : conduit avec une ancienne version de l'app",
+ "Cockpit view the whole way": "Vue cockpit tout du long",
+ "Not in the cockpit view the whole way": "Pas en vue cockpit tout du long",
+ "Cockpit view: not known": "Vue cockpit : inconnu",
+ "{0}: used": "{0} : utilisé",
+ "{0}: off": "{0} : désactivé",
+ "{0}: not known": "{0} : inconnu",
+ "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · antipatinage · vue cockpit. Allumé : utilisé (cockpit : toute la spéciale en vue cockpit)"
 };

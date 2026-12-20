@@ -4218,5 +4218,17 @@ export default {
  "RANKED: the big board is now top right on the stage, off the road and the countdown. The small one is bottom right, off the repair times.": "GEWERTET: Die große Tafel steht auf der Prüfung jetzt oben rechts, weg von Straße und Countdown. Die kleine steht unten rechts, weg von den Reparaturzeiten.",
  "RANKED: no interview in the break between stages. Once your session is over, each stage's interview comes one after another.": "GEWERTET: kein Interview in der Pause zwischen den Prüfungen. Ist deine Session vorbei, kommen die Interviews der einzelnen Prüfungen nacheinander.",
  "MULTIPLAYER results: long event names and lists of places stay in their column.": "MULTIPLAYER-Ergebnisse: lange Eventnamen und Ortslisten bleiben in ihrer Spalte.",
- "DOWNLOADS says where installed tracks, cars and liveries are (the game's own folder) and how much each folder holds. OPEN GAME FOLDER opens it.": "DOWNLOADS zeigt, wo installierte Strecken, Autos und Lackierungen liegen (im Ordner des Spiels) und wie viel jeder Ordner belegt. SPIELORDNER ÖFFNEN öffnet ihn."
+ "DOWNLOADS says where installed tracks, cars and liveries are (the game's own folder) and how much each folder holds. OPEN GAME FOLDER opens it.": "DOWNLOADS zeigt, wo installierte Strecken, Autos und Lackierungen liegen (im Ordner des Spiels) und wie viel jeder Ordner belegt. SPIELORDNER ÖFFNEN öffnet ihn.",
+ "Assists": "Fahrhilfen",
+ "ABS": "ABS",
+ "Traction control": "Traktionskontrolle",
+ "Cockpit view": "Cockpit-Ansicht",
+ "Not known: driven with an older app": "Nicht bekannt: mit einer älteren App gefahren",
+ "Cockpit view the whole way": "Die ganze Zeit in der Cockpit-Ansicht",
+ "Not in the cockpit view the whole way": "Nicht die ganze Zeit in der Cockpit-Ansicht",
+ "Cockpit view: not known": "Cockpit-Ansicht: nicht bekannt",
+ "{0}: used": "{0}: benutzt",
+ "{0}: off": "{0}: aus",
+ "{0}: not known": "{0}: nicht bekannt",
+ "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · Traktionskontrolle · Cockpit-Ansicht. Hell: benutzt (Cockpit: die ganze Zeit in der Cockpit-Ansicht gefahren)"
 };

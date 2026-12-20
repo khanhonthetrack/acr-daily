@@ -4218,5 +4218,17 @@ export default {
  "RANKED: the big board is now top right on the stage, off the road and the countdown. The small one is bottom right, off the repair times.": "RANKING: in prova il pannello grande è in alto a destra, lontano da strada e conto alla rovescia. Quello piccolo è in basso a destra, lontano dalle riparazioni.",
  "RANKED: no interview in the break between stages. Once your session is over, each stage's interview comes one after another.": "RANKING: nessuna intervista nella pausa tra le prove. Finita la tua sessione, le interviste di ogni prova arrivano una dopo l'altra.",
  "MULTIPLAYER results: long event names and lists of places stay in their column.": "Risultati MULTIGIOCATORE: i nomi lunghi degli eventi e gli elenchi di luoghi restano nella loro colonna.",
- "DOWNLOADS says where installed tracks, cars and liveries are (the game's own folder) and how much each folder holds. OPEN GAME FOLDER opens it.": "DOWNLOAD indica dove sono tracciati, auto e livree installati (nella cartella del gioco) e quanto occupa ogni cartella. APRI CARTELLA DEL GIOCO la apre."
+ "DOWNLOADS says where installed tracks, cars and liveries are (the game's own folder) and how much each folder holds. OPEN GAME FOLDER opens it.": "DOWNLOAD indica dove sono tracciati, auto e livree installati (nella cartella del gioco) e quanto occupa ogni cartella. APRI CARTELLA DEL GIOCO la apre.",
+ "Assists": "Aiuti",
+ "ABS": "ABS",
+ "Traction control": "Controllo di trazione",
+ "Cockpit view": "Visuale abitacolo",
+ "Not known: driven with an older app": "Non noto: guidato con un'app più vecchia",
+ "Cockpit view the whole way": "Visuale abitacolo per tutta la prova",
+ "Not in the cockpit view the whole way": "Non in visuale abitacolo per tutta la prova",
+ "Cockpit view: not known": "Visuale abitacolo: non noto",
+ "{0}: used": "{0}: usato",
+ "{0}: off": "{0}: disattivato",
+ "{0}: not known": "{0}: non noto",
+ "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · controllo di trazione · visuale abitacolo. Acceso: usato (abitacolo: tutta la prova in visuale abitacolo)"
 };

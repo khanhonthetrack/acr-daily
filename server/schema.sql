@@ -150,7 +150,8 @@ CREATE TABLE IF NOT EXISTS runs (
   splits      TEXT,               -- JSON time incl. penalties at 25 / 50 / 75 % (live split standings)
   temps       TEXT,               -- JSON air temperature (K) at 10 %, 20 % ... (kept, not checked: the game draws it anew)
   jumps       TEXT,               -- JSON [[clockMs, airtime ms, metres along the route, km/h], ...]
-  profile     TEXT                -- JSON what the stats page needs from the trace (src/stats.js runProfile; counted runs)
+  profile     TEXT,               -- JSON what the stats page needs from the trace (src/stats.js runProfile; counted runs)
+  assists     TEXT                -- ABS / TC / cockpit as the app read them: '1' / '0' / '-' each (src/assists.js, 0096)
 );
 CREATE INDEX IF NOT EXISTS runs_board ON runs (date, status, total_ms);
 CREATE INDEX IF NOT EXISTS runs_board2 ON runs (date, slot, status, total_ms);
@@ -692,7 +693,8 @@ CREATE TABLE IF NOT EXISTS tt_runs (
   app_version TEXT,
   started_at  INTEGER,
   created     INTEGER NOT NULL,
-  trace       TEXT
+  trace       TEXT,
+  assists     TEXT                -- as runs.assists (src/assists.js, 0096)
 );
 CREATE INDEX IF NOT EXISTS tt_runs_board ON tt_runs (week, slot, status, total_ms);
 CREATE INDEX IF NOT EXISTS tt_runs_player ON tt_runs (steam_id, week, slot);

@@ -4182,5 +4182,17 @@ export default {
  "RANKED: the big board is now top right on the stage, off the road and the countdown. The small one is bottom right, off the repair times.": "ランク戦：ステージ上の大きいボードは右上に移り、道路やカウントダウンを隠しません。小さいボードは右下に移り、修理時間を隠しません。",
  "RANKED: no interview in the break between stages. Once your session is over, each stage's interview comes one after another.": "ランク戦：ステージ間の休憩中にインタビューは出ません。セッションが終わったら、各ステージのインタビューが順番に出ます。",
  "MULTIPLAYER results: long event names and lists of places stay in their column.": "マルチプレイヤーの結果：長いイベント名や開催地のリストが自分の列からはみ出さなくなりました。",
- "DOWNLOADS says where installed tracks, cars and liveries are (the game's own folder) and how much each folder holds. OPEN GAME FOLDER opens it.": "ダウンロードに、インストール済みのコース、車、カラーリングの場所（ゲーム自身のフォルダー）と、各フォルダーの使用量が表示されます。「ゲームのフォルダーを開く」で開けます。"
+ "DOWNLOADS says where installed tracks, cars and liveries are (the game's own folder) and how much each folder holds. OPEN GAME FOLDER opens it.": "ダウンロードに、インストール済みのコース、車、カラーリングの場所（ゲーム自身のフォルダー）と、各フォルダーの使用量が表示されます。「ゲームのフォルダーを開く」で開けます。",
+ "Assists": "アシスト",
+ "ABS": "ABS",
+ "Traction control": "トラクションコントロール",
+ "Cockpit view": "コクピット視点",
+ "Not known: driven with an older app": "不明: 古いアプリで走行",
+ "Cockpit view the whole way": "最後までコクピット視点",
+ "Not in the cockpit view the whole way": "最後までコクピット視点ではない",
+ "Cockpit view: not known": "コクピット視点: 不明",
+ "{0}: used": "{0}: 使用",
+ "{0}: off": "{0}: オフ",
+ "{0}: not known": "{0}: 不明",
+ "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · トラクションコントロール · コクピット視点。点灯: 使用 (コクピット: 最後までコクピット視点で走行)"
 };

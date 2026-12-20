@@ -4218,5 +4218,17 @@ export default {
  "RANKED: the big board is now top right on the stage, off the road and the countdown. The small one is bottom right, off the repair times.": "RANQUEADO: o painel grande fica no canto superior direito na especial, longe da estrada e da contagem. O pequeno fica embaixo à direita, longe dos reparos.",
  "RANKED: no interview in the break between stages. Once your session is over, each stage's interview comes one after another.": "RANQUEADO: nenhuma entrevista na pausa entre especiais. Quando sua sessão termina, as entrevistas de cada especial vêm uma depois da outra.",
  "MULTIPLAYER results: long event names and lists of places stay in their column.": "Resultados do MULTIJOGADOR: nomes longos de eventos e listas de lugares ficam na sua coluna.",
- "DOWNLOADS says where installed tracks, cars and liveries are (the game's own folder) and how much each folder holds. OPEN GAME FOLDER opens it.": "DOWNLOADS mostra onde ficam os traçados, carros e pinturas instalados (na pasta do próprio jogo) e quanto ocupa cada pasta. ABRIR PASTA DO JOGO abre ela."
+ "DOWNLOADS says where installed tracks, cars and liveries are (the game's own folder) and how much each folder holds. OPEN GAME FOLDER opens it.": "DOWNLOADS mostra onde ficam os traçados, carros e pinturas instalados (na pasta do próprio jogo) e quanto ocupa cada pasta. ABRIR PASTA DO JOGO abre ela.",
+ "Assists": "Ajudas",
+ "ABS": "ABS",
+ "Traction control": "Controle de tração",
+ "Cockpit view": "Visão do cockpit",
+ "Not known: driven with an older app": "Desconhecido: pilotado com um app antigo",
+ "Cockpit view the whole way": "Visão do cockpit o tempo todo",
+ "Not in the cockpit view the whole way": "Não na visão do cockpit o tempo todo",
+ "Cockpit view: not known": "Visão do cockpit: desconhecido",
+ "{0}: used": "{0}: usado",
+ "{0}: off": "{0}: desligado",
+ "{0}: not known": "{0}: desconhecido",
+ "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · controle de tração · visão do cockpit. Aceso: usado (cockpit: o tempo todo na visão do cockpit)"
 };

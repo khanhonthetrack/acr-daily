@@ -4218,5 +4218,17 @@ export default {
  "RANKED: the big board is now top right on the stage, off the road and the countdown. The small one is bottom right, off the repair times.": "RANKING: el panel grande está arriba a la derecha en el tramo, lejos de la carretera y la cuenta atrás. El pequeño, abajo a la derecha, lejos de las reparaciones.",
  "RANKED: no interview in the break between stages. Once your session is over, each stage's interview comes one after another.": "RANKING: ninguna entrevista en la pausa entre tramos. Cuando termina tu sesión, las entrevistas de cada tramo llegan una tras otra.",
  "MULTIPLAYER results: long event names and lists of places stay in their column.": "Resultados de MULTIJUGADOR: los nombres largos de eventos y las listas de lugares se quedan en su columna.",
- "DOWNLOADS says where installed tracks, cars and liveries are (the game's own folder) and how much each folder holds. OPEN GAME FOLDER opens it.": "DESCARGAS dice dónde están los trazados, coches y decoraciones instalados (en la carpeta del propio juego) y cuánto ocupa cada carpeta. ABRIR CARPETA DEL JUEGO la abre."
+ "DOWNLOADS says where installed tracks, cars and liveries are (the game's own folder) and how much each folder holds. OPEN GAME FOLDER opens it.": "DESCARGAS dice dónde están los trazados, coches y decoraciones instalados (en la carpeta del propio juego) y cuánto ocupa cada carpeta. ABRIR CARPETA DEL JUEGO la abre.",
+ "Assists": "Ayudas",
+ "ABS": "ABS",
+ "Traction control": "Control de tracción",
+ "Cockpit view": "Vista de cabina",
+ "Not known: driven with an older app": "Desconocido: conducido con una app antigua",
+ "Cockpit view the whole way": "Vista de cabina todo el tramo",
+ "Not in the cockpit view the whole way": "No en vista de cabina todo el tramo",
+ "Cockpit view: not known": "Vista de cabina: desconocido",
+ "{0}: used": "{0}: usado",
+ "{0}: off": "{0}: desactivado",
+ "{0}: not known": "{0}: desconocido",
+ "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · control de tracción · vista de cabina. Encendido: usado (cabina: todo el tramo en vista de cabina)"
 };

@@ -15,7 +15,7 @@ from . import __version__, i18n, settings
 from .i18n import N_, _, local, n_, said
 from .api import TOO_OLD, Api, ApiError, refused
 from .judge import Judge, fmt_ms
-from . import (autodrive, gamelog, gamewatch, ghostui, ingamedrive, ingamehud, leagues, liverally, notify, modinstall,
+from . import (assists, autodrive, gamelog, gamewatch, ghostui, ingamedrive, ingamehud, leagues, liverally, notify, modinstall,
                nextcard, photos,
                rallyweekend, saveslot, single, tiles, tmtext, updater, waiting, whatsnew, widgets)
 from .ghosts import GhostSet
@@ -1759,6 +1759,26 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         return CAMERA_LINE, BAD
 
     def _watch_run(self, holder, j, evs, rules):
+        """_watch_rules, and what the run is driven with (assists.py: ABS, TC, the camera, as the game mod reads them
+        while its clock runs), put into its result as it ends: the website shows them on the results once the daily
+        or the time trial week is over. -> the events to handle after evs."""
+        if 'start' in evs:
+            holder['assists'] = assists.Noted()
+        noted = holder.get('assists')
+        if noted is not None and getattr(j, 'state', None) == 'running':
+            try:
+                p = self._pulse()
+                noted.note(p.aids(), p.dash(), p.camera())
+            except Exception:                      # (never the run's end: the icons are only shown)
+                pass
+        out = self._watch_rules(holder, j, evs, rules)
+        ended = any(e in ('finished', 'dnf', 'invalid') for e in list(evs) + list(out))
+        if noted is not None and ended and getattr(j, 'result', None) is not None:
+            j.result['assists'] = noted.result()
+            holder['assists'] = None
+        return out
+
+    def _watch_rules(self, holder, j, evs, rules):
         """Rule of thumb (the user, 19 Nov 2026): during a stage, switching to what the event doesn't allow (its
         settings changed, driving aids it forbids, external camera on cockpit-only events) is a DNF; a change it allows
         is fine. While the run goes (from its start: holder, a daily's, a time trial stage's or a league run's dict),

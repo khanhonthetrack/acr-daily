@@ -68,6 +68,7 @@ import { MENU_NAMES, menuName } from './stages.js';
 import { catalog, COMMUNITY_STAGE_IDS, itemOfStage } from './community.js';
 import { remixersOut } from './remixers.js';
 import { cached, dropCached, dropExpired } from './cache.js';
+import { packAssists, unpackAssists } from './assists.js';
 import { getTrace, packTrace, putTrace, traceText, trimTraces } from './traces.js';
 import { boardMessage, dayMessage, webhook } from './discord.js';
 import { eventsApi, removeEvents, syncEvents } from './discordevents.js';
@@ -463,7 +464,7 @@ async function buildLeaderboard(env, date, slot = 1) {
   for (const part of chunks(ids)) {
     rows.push(...(await env.DB.prepare(
       `SELECT r.id AS runId, r.steam_id AS steamId, p.name, p.avatar, p.country, r.status, r.reason, r.total_ms AS totalMs,
-              r.clock_ms AS clockMs, r.resets, r.created, r.splits, r.flags, ${LOOK_COLS}
+              r.clock_ms AS clockMs, r.resets, r.created, r.splits, r.flags, r.assists, ${LOOK_COLS}
          FROM runs r JOIN players p ON p.steam_id = r.steam_id ${lookJoin('r.steam_id')}
         WHERE r.id IN (${part.map(() => '?').join(',')}) AND p.banned = 0`).bind(...part).all()).results);
   }
@@ -471,16 +472,18 @@ async function buildLeaderboard(env, date, slot = 1) {
   const finished = rows.filter((r) => r.status === 'finished').sort((a, b) => a.totalMs - b.totalMs || a.created - b.created);
   const entries = [];
   for (const r of finished) {
-    const { splits, reason, flags, ...e } = unlooked(r);
+    const { splits, reason, flags, assists, ...e } = unlooked(r);
     // (an app time, src/apptime.js, is not shown: only the admin sees it, in the review's flags)
-    entries.push({ ...e, rank: entries.length + 1, splits: splits ? JSON.parse(splits) : null, ...looked(r) });
+    entries.push({ ...e, rank: entries.length + 1, splits: splits ? JSON.parse(splits) : null,
+      assists: unpackAssists(assists), ...looked(r) });
   }
   const leader = entries[0] ? entries[0].totalMs : null;
   for (const e of entries) e.gapMs = e.totalMs - leader;
   // DNF / invalid first runs, and starts that never finished, at the bottom (no rank)
   for (const r of rows.filter((x) => x.status !== 'finished' && x.status !== 'rejected')) {
     entries.push({ runId: r.runId, steamId: r.steamId, name: r.name, avatar: r.avatar, country: r.country,
-      status: 'dnf', reason: r.reason, rank: null, totalMs: null, gapMs: null, resets: r.resets, splits: null, ...looked(r) });
+      status: 'dnf', reason: r.reason, rank: null, totalMs: null, gapMs: null, resets: r.resets, splits: null,
+      assists: unpackAssists(r.assists), ...looked(r) });
   }
   const abandoned = [...counted.entries()].filter(([, c]) => c.dnf).map(([sid]) => sid);
   if (abandoned.length) {
@@ -1056,14 +1059,15 @@ async function submitRun(req, env) {
   }
   const res = await env.DB.prepare(
     `INSERT INTO runs (date, slot, steam_id, track, car, status, reason, clock_ms, resets, total_ms, flags, app_version, created,
-                       started_at, sections, checks, splits, temps, jumps)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+                       started_at, sections, checks, splits, temps, jumps, assists)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
     .bind(date, slot, player.steam_id, ch.track, ch.car, status, reason, v.ok ? v.clockMs : sub.clockMs | 0,
       v.ok ? v.resets : sub.resets | 0, v.ok ? v.totalMs : null, JSON.stringify(flags),
       String(sub.appVersion || '').slice(0, 20), now, startedMs(sub.startedAt, now),
       secs ? JSON.stringify(secs) : null, v.checks ? JSON.stringify(v.checks) : null,
       splits ? JSON.stringify(splits) : null, temps ? JSON.stringify(temps) : null,
-      status === 'finished' ? JSON.stringify(cleanJumps(sub.jumps, v.clockMs, routeInfo(ch.route).length)) : null)
+      status === 'finished' ? JSON.stringify(cleanJumps(sub.jumps, v.clockMs, routeInfo(ch.route).length)) : null,
+      packAssists(sub.assists))   // (ABS / TC / cockpit as the app read them: src/assists.js)
     .run();
   const id = res.meta.last_row_id;
   if (!player.seat) await setCountry(env, player.steam_id, sub.country);

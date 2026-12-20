@@ -4254,5 +4254,17 @@ export default {
  "RANKED: the big board is now top right on the stage, off the road and the countdown. The small one is bottom right, off the repair times.": "RANKINGOWE: duża tablica na odcinku jest teraz w prawym górnym rogu, z dala od drogi i odliczania. Mała jest w prawym dolnym, z dala od czasów napraw.",
  "RANKED: no interview in the break between stages. Once your session is over, each stage's interview comes one after another.": "RANKINGOWE: żadnego wywiadu w przerwie między odcinkami. Gdy twoja sesja się skończy, wywiady z każdego odcinka pojawią się jeden po drugim.",
  "MULTIPLAYER results: long event names and lists of places stay in their column.": "Wyniki MULTIPLAYER: długie nazwy wydarzeń i listy miejsc zostają w swojej kolumnie.",
- "DOWNLOADS says where installed tracks, cars and liveries are (the game's own folder) and how much each folder holds. OPEN GAME FOLDER opens it.": "POBRANIA pokazują, gdzie są zainstalowane trasy, samochody i malowania (we własnym folderze gry) i ile zajmuje każdy folder. OTWÓRZ FOLDER GRY go otwiera."
+ "DOWNLOADS says where installed tracks, cars and liveries are (the game's own folder) and how much each folder holds. OPEN GAME FOLDER opens it.": "POBRANIA pokazują, gdzie są zainstalowane trasy, samochody i malowania (we własnym folderze gry) i ile zajmuje każdy folder. OTWÓRZ FOLDER GRY go otwiera.",
+ "Assists": "Asysty",
+ "ABS": "ABS",
+ "Traction control": "Kontrola trakcji",
+ "Cockpit view": "Widok z kokpitu",
+ "Not known: driven with an older app": "Nieznane: jazda starszą wersją aplikacji",
+ "Cockpit view the whole way": "Cały czas w widoku z kokpitu",
+ "Not in the cockpit view the whole way": "Nie cały czas w widoku z kokpitu",
+ "Cockpit view: not known": "Widok z kokpitu: nieznane",
+ "{0}: used": "{0}: używane",
+ "{0}: off": "{0}: wyłączone",
+ "{0}: not known": "{0}: nieznane",
+ "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · kontrola trakcji · widok z kokpitu. Podświetlone: używane (kokpit: cały odcinek w widoku z kokpitu)"
 };
