@@ -2295,7 +2295,19 @@ class CommunityUI:
         # list and ACR Remixer's tables made again, whatever their notes say; the remixer's say "up to date" without
         # looking at what they hold)
         relist = bool(getattr(self, '_school_relist', False))
-        lt = stagelist.tools(tool) if stagelist.supported(game) else None
+        # (or found here: the flag above is only in memory, so an app closed with the game (a PC restarted) forgot it and
+        # the next start found nothing to do; the player was told "close the game: ACR Daily adds it" again and again,
+        # Christian Grave, 19 Dec 2026. Looked at once a run (each look reads a container's .ucas); the refusal sets the
+        # flag again)
+        if not relist and not getattr(self, '_school_row_looked', False) and not community.game_running():
+            self._school_row_looked = True
+            try:
+                from . import school as school_mod
+                if school_mod.state(game) in ('ready', 'update') and school_mod.table_without_row(game):
+                    relist = True
+            except Exception:
+                pass
+        lt =stagelist.tools(tool) if stagelist.supported(game) else None
         if not lt:
             if self._lists_fetch_tools(game, force):    # (Sando's tools fetched first, then this again)
                 return
@@ -2386,6 +2398,15 @@ class CommunityUI:
                             stagelist.resign(game)
                         except OSError:
                             pass
+                if relist:                              # (still without the school's row: which container, in the log)
+                    try:
+                        from . import school as school_mod
+                        still = school_mod.table_without_row(game)
+                        if still:
+                            self._lists_log("school: its row is still not in %s, the stage table the game loads"
+                                            % still)
+                    except Exception:
+                        pass
             finally:
                 self._lists_busy = False
                 ui(self.root, self._lists_done, failed)

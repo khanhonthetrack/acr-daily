@@ -50,6 +50,13 @@ local last_seq, last_new_t = nil, nil
 local frame = 0
 local cam_seq = 0
 local spawned_this_frame = false
+-- No car is made for a ghost until your own car has been on the stage SETTLE.S seconds. The game sets the race up
+-- (FSM_PlayerRaceClient InitRace: FsmActionWaitCars, FlowExecutePlayers) after your car is in the world, and a car of
+-- ours made meanwhile is one it takes for a driver of its race: EXCEPTION_ACCESS_VIOLATION reading 0x8, every time it
+-- happened. Seen in the school's free drive, where other drivers are always there as it loads (the user's 17 Dec 2026
+-- evening test with friends, twice; Doktor.cz and others on 0.2.24, 19 Dec 2026: crash stack DEB2C927...). Driving alone
+-- there never crashed. (A global table: main.lua is at Lua's 200-locals limit.)
+SETTLE = {S = 10, leader = nil, t = 0}
 
 local function log(fmt, ...) print(TAG .. string.format(fmt, ...) .. "\n") end
 log("loaded")
@@ -2912,6 +2919,8 @@ local function tick()
         empty_pool()
         pool_leader = me_at
     end
+    if SETTLE.leader ~= me_at then SETTLE.leader, SETTLE.t = me_at, t end
+    local settled = t - SETTLE.t >= SETTLE.S          -- (no car made while the game sets its race up: SETTLE)
     if last_new_t and t - last_new_t > STALE_S then
         W.free_off(pc, me)
         watch_off(pc, me)
@@ -2940,7 +2949,7 @@ local function tick()
             end
             if not c then
                 c = take(g.cls, me_at)                 -- (one kept: at once, no hitch)
-                if not c and not spawned_this_frame then
+                if not c and not spawned_this_frame and settled then
                     c = make(me, g, me_at)             -- (else one new car a frame at most: the next file brings it)
                     spawned_this_frame = true
                 end
@@ -2952,7 +2961,7 @@ local function tick()
             end
         end
     end
-    warm_up(me, me_at, t)
+    if settled then warm_up(me, me_at, t) end
     if frame % 60 == 0 then empty_pool(POOL_KEEP_S, t) end
     local me_loc = frame % 15 == 0 and (W.on and W.loc or me:K2_GetActorLocation()) or nil   -- (near or far: a few
     -- times a second; WATCH: from its camera)

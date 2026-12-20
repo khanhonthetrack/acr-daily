@@ -778,6 +778,36 @@ class BesideTheOthers(unittest.TestCase):
                 mock.patch.object(school, 'table_without_row', return_value=None):
             self.assertTrue(ig_practice._can_start(ig))
 
+    def test_a_missing_row_is_found_again_after_a_restart(self):
+        """Christian Grave, 19 Dec 2026: "I've ... restarted my PC several times, but every time I select Drive" the
+        school said its row was missing. The refusal's flag lived only in memory: the next start found nothing to do."""
+        from acr_daily import communityui, remix
+        p = communityui.CommunityUI.__new__(communityui.CommunityUI)
+        p.root, p._community_game = None, 'D:\\Game'
+        p._tool_dir = lambda: None
+        p._export_ahead = lambda: None
+        p._lists_fetch_tools = lambda game, force=False: False
+        made = []
+        with mock.patch.object(communityui.community, 'game_running', return_value=False), \
+                mock.patch.object(communityui.community, 'drop_orphan_registries'), \
+                mock.patch.object(remix, 'tables_due', return_value=False), \
+                mock.patch.object(remix, 'tables_behind', return_value=False), \
+                mock.patch.object(remix, 'refresh_tables', side_effect=lambda g, force=False: made.append(force)), \
+                mock.patch.object(communityui.stagelist, 'supported', return_value=True), \
+                mock.patch.object(communityui.stagelist, 'tools', return_value=None), \
+                mock.patch.object(communityui.stagelist, 'present', return_value=False), \
+                mock.patch.object(communityui.threading, 'Thread', side_effect=lambda target, **k: NS(start=target)), \
+                mock.patch.object(school, 'state', return_value='ready'):
+            with mock.patch.object(school, 'table_without_row', return_value=remix.REMIXER_TABLES):
+                p._lists_update()
+                self.assertEqual(made, [True], "ACR Remixer's tables made again, forced, at the app's start")
+                p._lists_update()
+                self.assertEqual(made, [True], 'looked at once a run')
+            p._school_row_looked = False
+            with mock.patch.object(school, 'table_without_row', return_value=None):
+                p._lists_update()
+            self.assertEqual(made, [True], 'the row there: nothing to do')
+
     def test_installed_it_is_shown_with_the_others_or_alone(self):
         shown, lists = mock.Mock(), mock.Mock()
         app = NS(s={}, root=None, _show_installed=shown, _lists_update=lists, _tools_url=lambda: 'https://x/t.zip')
