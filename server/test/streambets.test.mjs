@@ -13,8 +13,8 @@ const T0 = Date.parse('2026-12-15T18:00:00Z');
 const ENDS = Date.parse('2026-12-16T00:00:00Z');
 
 /** A pretend world: today's dailies, who is on them, their boards; and a pretend Twitch that keeps its predictions. */
-async function setup() {
-  const { env, db } = fakeD1({ TWITCH_CLIENT_ID: 'cid', TWITCH_CLIENT_SECRET: 'sec', TWITCH_CHANNEL: 'acrdaily', ADMIN_KEY: 'adm' });
+async function setup(chatOn = true) {
+  const { env, db } = fakeD1({ TWITCH_CLIENT_ID: 'cid', TWITCH_CLIENT_SECRET: 'sec', TWITCH_CHANNEL: 'acrdaily', ADMIN_KEY: 'adm', BETS_CHAT: chatOn ? 'on' : undefined });
   db.prepare(`INSERT INTO twitch_channel (id, broadcaster_id, login, refresh, updated) VALUES (1, '999', 'acrdaily', ?, 0)`)
     .run(await sealToken(env, 'refresh-1'));
   const W = { live: [], boards: { 1: [], 2: [] } };
@@ -419,4 +419,21 @@ test('the win bet: the leader holds on when SS6 is over for everyone', async () 
   const b = s.bet();
   assert.equal(b.winner, 'yes');
   assert.match(b.result, /Racer 1 wins tonight/);
+});
+
+test('no lines in the chat unless BETS_CHAT is on (the bets still open and settle)', async () => {
+  const s = await setup(false);
+  s.W.boards[1] = board(20);
+  s.W.live = [car(1, 1, 0.03, s.at() + TICK_MS)];
+  await s.tick();
+  assert.equal(s.bet().status, 'open');
+  s.W.live = [car(1, 1, 0.4, s.at() + TICK_MS)];
+  await s.tick();
+  assert.equal(s.bet().status, 'locked');
+  s.W.live = [car(1, 1, 1, s.at() + TICK_MS, { state: 'finished' })];
+  s.W.boards[1] = [...board(5), { steamId: sid(1), name: 'Racer 1', status: 'finished', totalMs: 244500, created: s.at(), resets: 0 }, ...board(15, 5)];
+  await s.tick();
+  assert.equal(s.bet().status, 'resolved');
+  assert.deepEqual(s.TW.chat, []);
+  assert.ok(!s.TW.calls.some((c) => c.endsWith('/chat/messages')));
 });

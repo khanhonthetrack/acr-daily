@@ -269,8 +269,11 @@ async function tw(env, st, fetcher, now, path, init) {
 const twError = (env, msg, now) => env.DB.prepare('UPDATE stream_bets_state SET error = ?, error_at = ? WHERE id = 1')
   .bind(msg ? String(msg).slice(0, 300) : null, msg ? now : null).run();
 
-/** A message in the channel's chat, as the channel (user:write:chat); nothing if Twitch refuses. */
+/** A message in the channel's chat, as the channel (user:write:chat); nothing if Twitch refuses. Off unless BETS_CHAT is
+ *  'on' (the user, 20 Dec 2026: "i dont want the bot/me to post bets in the chat, as it spams the chat too much": the
+ *  prediction box on Twitch and the stream's banner say it all). */
 async function chat(env, st, fetcher, now, message) {
+  if (env.BETS_CHAT !== 'on') return false;
   const r = await tw(env, st, fetcher, now, '/chat/messages', jsonBody('POST', { broadcaster_id: '{b}', sender_id: '{b}', message: cut(message, 480) }));
   return r.ok;
 }
