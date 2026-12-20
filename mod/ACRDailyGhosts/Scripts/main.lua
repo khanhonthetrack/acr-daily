@@ -90,6 +90,12 @@ function SLOW.note(what, ms)                     -- (something in this frame tha
         SLOW.say("slow: %s %.0f ms (outside the frame loop)", what, ms)
     end
 end
+function SLOW.run(what, fn, ...)                -- (a part of the frame, timed: SLOW.note)
+    local t0 = os.clock()
+    local ok, e = pcall(fn, ...)
+    SLOW.note(what, (os.clock() - t0) * 1000)
+    return ok, e
+end
 function SLOW.missed(what)                       -- (a search that found nothing: told, not every time)
     local n = (SLOW.miss[what] or 0) + 1
     SLOW.miss[what] = n
@@ -130,6 +136,37 @@ function SLOW.frame(t0, parts)
             SLOW.moving and ", driving" or "")
     end
     SLOW.last, SLOW.mod_ms, SLOW.list, SLOW.in_step = t1, ms, {}, false
+    SLOW.sum(t0, ms, parts)
+end
+-- Every SUM_S on a stage, one line: the game's frames (how many, the long ones), this mod's share of them (its average
+-- and its longest, each part's longest). A freeze report then says whether it was the mod's own frames or not.
+SLOW.SUM_S = 10
+SLOW.REOPEN_S = 10                               -- (the app's files opened again at most this often: never driving)
+function SLOW.sum(t0, ms, parts)
+    local s = SLOW.win
+    if not s or SLOW.stage_frames <= 300 then
+        SLOW.win = {t = t0, n = 0, mod = 0, mod_max = 0, gap_max = 0, g33 = 0, g50 = 0, g100 = 0, parts = {}, last = t0}
+        return
+    end
+    local gap = (t0 - s.last) * 1000
+    s.last = t0
+    s.n, s.mod = s.n + 1, s.mod + ms
+    if ms > s.mod_max then s.mod_max = ms end
+    if gap > s.gap_max then s.gap_max = gap end
+    if gap >= 33 then s.g33 = s.g33 + 1 end
+    if gap >= 50 then s.g50 = s.g50 + 1 end
+    if gap >= 100 then s.g100 = s.g100 + 1 end
+    for _, x in ipairs(parts) do
+        if x[2] > (s.parts[x[1]] or 0) then s.parts[x[1]] = x[2] end
+    end
+    if t0 - s.t >= SLOW.SUM_S then
+        local p = {}
+        for _, x in ipairs(parts) do p[#p + 1] = string.format("%s %.1f", x[1], s.parts[x[1]] or 0) end
+        SLOW.say("frames: %d in %.0f s (%.0f a second), longest %.0f ms, %d of 33+ ms, %d of 50+, %d of 100+; this mod: " ..
+                 "%.2f ms a frame, longest %.1f (%s)%s", s.n, t0 - s.t, s.n / (t0 - s.t), s.gap_max, s.g33, s.g50, s.g100,
+                 s.mod / math.max(1, s.n), s.mod_max, table.concat(p, ", "), SLOW.moving and ", driving" or "")
+        SLOW.win = {t = t0, n = 0, mod = 0, mod_max = 0, gap_max = 0, g33 = 0, g50 = 0, g100 = 0, parts = {}, last = t0}
+    end
 end
 
 -- This mod's clock (seconds, wall time since the game started: the C library's clock() on Windows), and the app's
@@ -2856,7 +2893,9 @@ end
 local function tick()
     frame = frame + 1
     spawned_this_frame = false
+    local t_pawn = os.clock()
     local me, pc = pawn()
+    SLOW.note("pawn", (os.clock() - t_pawn) * 1000)
     local t = frame_clock(me or pc)
     if me then                                         -- (slow frames: on a stage, and driving or not)
         SLOW.stage_frames = SLOW.stage_frames + 1
@@ -2868,20 +2907,24 @@ local function tick()
         SLOW.stage_frames, SLOW.moving, SLOW.miss = 0, false, {}
     end
     if me then
-        pcall(read_penalty, t)
-        pcall(tell_livery, me, t)
-        pcall(codriver_off, t)                         -- (COPILOT: the game's co-driver kept off)
-        pcall(COCKPIT.tick, pc, t)                     -- (COCKPIT: enforce interior cameras + report K tag)
+        SLOW.run("penalty", read_penalty, t)
+        SLOW.run("livery", tell_livery, me, t)
+        SLOW.run("co-driver", codriver_off, t)                         -- (COPILOT: the game's co-driver kept off)
+        SLOW.run("cockpit", COCKPIT.tick, pc, t)                     -- (COCKPIT: enforce interior cameras + report K tag)
     else
         penalty_now = nil
         codriver_now = nil
         cockpit_now = nil
     end
-    pcall(write_damage, me, t)
-    if not watching then pcall(LOOK.write, me, t) end   -- (your own car only: WATCH moves other cars, not yours)
+    SLOW.run("damage", write_damage, me, t)
+    if not watching then SLOW.run("look", LOOK.write, me, t) end   -- (your own car only: WATCH moves other cars, not yours)
+    local t_cam = os.clock()
     local cam = write_camera(pc)
+    SLOW.note("camera", (os.clock() - t_cam) * 1000)
     _G.ACRDAILY_NAMES = nil                            -- (the names over the cars, for hud.lua: set again below)
+    t_cam = os.clock()
     local seq, when, ghosts, warm_now, names_now = read_ghosts(t)
+    SLOW.note("ghosts file", (os.clock() - t_cam) * 1000)
     local fresh = seq and seq ~= last_seq
     if fresh then
         last_seq, last_new_t, warm, ghost_names = seq, t, warm_now, names_now or {}
@@ -2903,7 +2946,13 @@ local function tick()
         ghost_names["\0wlook"] = nil
         if not watching then watch_route = nil end
     end
-    if ghosts_f and t - math.max(last_new_t or 0, ghosts_opened or 0) > 2.0 then reopen_ghosts() end
+    -- (opened again after a while with nothing new, for an older app that made the file anew each time; the app writes
+    -- it in place now, and with ghost cars off it writes nothing, so this was an open every 2 s for the whole stage,
+    -- on the game's thread: 37 ms once on the user's PC, 19 Dec 2026, an antivirus' look at it more on players'. Not
+    -- while your car moves, and every REOPEN_S)
+    if ghosts_f and not SLOW.moving and t - math.max(last_new_t or 0, ghosts_opened or 0) > SLOW.REOPEN_S then
+        reopen_ghosts()
+    end
     if not me then                                     -- (no car of yours: a menu, another stage loading)
         W.free_off(nil, nil)
         watch_off(nil, nil)
@@ -2961,7 +3010,11 @@ local function tick()
             end
         end
     end
-    if settled then warm_up(me, me_at, t) end
+    if settled then
+        local t_warm = os.clock()
+        warm_up(me, me_at, t)
+        SLOW.note("warm up", (os.clock() - t_warm) * 1000)
+    end
     if frame % 60 == 0 then empty_pool(POOL_KEEP_S, t) end
     local me_loc = frame % 15 == 0 and (W.on and W.loc or me:K2_GetActorLocation()) or nil   -- (near or far: a few
     -- times a second; WATCH: from its camera)
@@ -3005,7 +3058,9 @@ local function tick()
             end
         end
     end
+    local t_watch = os.clock()
     watch_tick(pc, me, t)
+    SLOW.note("watch", (os.clock() - t_watch) * 1000)
     -- the drivers' names over their cars, drawn by hud.lua with the game's camera (not over one hidden in your car,
     -- nor one out of sight, as the app says)
     if cam and names_by_game then

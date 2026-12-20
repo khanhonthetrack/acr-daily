@@ -305,6 +305,38 @@ class SentByTheDriver(unittest.TestCase):
         self.assertIn('Rally Weekend results: 0', diag)
         self.assertIsNone(gamelog.send_manual(FakeApi(token=''), 'x'))          # signed out: nothing
 
+    LOG = ('[2026-12-20 01:13:27.6] [Lua] [ACRDailyGhosts] loaded\n'
+           '[2026-12-20 01:16:33.3] [Lua] [ACRDailyGhosts] slow: game frame 323 ms (this mod\'s frame before it: 2 ms)\n'
+           '[2026-12-20 01:16:40.1] [Lua] [ACRDailyApp] tile: made again (none): ok\n'
+           '[2026-12-20 01:16:43.4] [Lua] [ACRDailyGhosts] frames: 498 in 10 s (50 a second), longest 327 ms, 2 of 33+ ms, '
+           '2 of 50+, 2 of 100+; this mod: 1.36 ms a frame, longest 4.0 (ghost cars 2.0, displays 1.0, pages 3.0)\r\n'
+           '[2026-12-20 01:19:52.0] [Lua] [ACRDailyGhosts] slow frame 40 ms (ghost cars 38, pages 2): ghosts file 37 ms\n')
+
+    def test_the_mods_frame_timings_go_with_it(self):
+        # (a driver's "freezes" report, 19 Dec 2026, #715: UE4SS.log had the mod's slow frames, the report didn't)
+        t = gamelog.ue4ss_timing(text=self.LOG)
+        lines = t.split('\n')
+        self.assertEqual(lines[0], "1 game frames of 150 ms or more while the mod's own frame was quick; 1 of the mod's "
+                                   'own frames of 20 ms or more; 1 summaries (10 s each, on a stage)')
+        self.assertEqual(len(lines), 4)                                          # (not the others' lines)
+        self.assertTrue(lines[2].endswith('pages 3.0)'))                         # (no \r left)
+        self.assertEqual(gamelog.ue4ss_timing(text='[Lua] [ACRDailyGhosts] loaded\n'), '')
+        self.assertEqual(gamelog.ue4ss_timing(text=self.LOG * 300, limit=5).count('\n'), 5)   # (the last ones only)
+        d = tempfile.mkdtemp()
+        with open(os.path.join(d, 'UE4SS.log'), 'w', encoding='utf-8') as f:
+            f.write(self.LOG)
+        api, got = FakeApi(), []
+        with mock.patch.dict(os.environ, ENV), mock.patch.object(gamelog, 'ue4ss_dir', lambda exe=None: d):
+            gamelog.send_manual(api, 'freezes', 'App 0.2.23: ghost cars off.', None,
+                                lambda rid, e: got.append((rid, e))).join(5)
+        self.assertEqual(got, [(41, None)])
+        self.assertIn("The game mod's frame timings: 1 game frames of 150 ms", api.reports[0]['body'])
+        diag = {x[2]: x for x in api.files}['acr-daily-diagnostics.txt'][1]
+        self.assertIn("== The game mod's frame timings (UE4SS.log) ==", diag)
+        self.assertIn('ghosts file 37 ms', diag)
+        with mock.patch.object(gamelog, 'ue4ss_dir', lambda exe=None: None):
+            self.assertEqual(gamelog.ue4ss_timing(), '')                         # (no game found: nothing)
+
     def test_a_failure_is_said(self):
         api, got = FakeApi(), []
         api.report = mock.Mock(side_effect=OSError('offline'))

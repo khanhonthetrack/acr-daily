@@ -1560,7 +1560,9 @@ function tick(t)
         end
         last_seq = seq
     end
-    if f and t - math.max(last_new_t or 0, f_opened or 0) > 5.0 then     -- (the file made again: opened again)
+    -- (the file made again: opened again; never while your car moves, an open on the game's thread can stall it)
+    local slow = rawget(_G, "SLOW")
+    if f and not (slow and slow.moving) and t - math.max(last_new_t or 0, f_opened or 0) > 10.0 then
         f:close()
         f = nil
     end

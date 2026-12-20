@@ -150,8 +150,15 @@ local function read_file()
     return f:read("a")
 end
 
+local function note(what, t0)                       -- (main.lua's slow-frame log: what took time in this frame)
+    local slow = rawget(_G, "SLOW")
+    if slow and slow.note then slow.note(what, (os.clock() - t0) * 1000) end
+end
+
 local function poll_file(t)
+    local t0 = os.clock()
     local text = read_file()
+    note("pages file read", t0)
     if not text then return end
     local seq, rev, body = text:match("^ACRAPP 1 (%d+) (%S+)\r?\n(.*)$")
     if not seq then return end
@@ -162,7 +169,9 @@ local function poll_file(t)
     if rev ~= state.rev then
         local json, tail = body:match("^(.-)\r?\nend (%d+)")
         if tail ~= seq then return end                      -- (read in the middle of a write: next time)
+        local t1 = os.clock()
         local data = json_decode(json)
+        note(string.format("pages decoded (%d KB)", #json // 1024), t1)
         if data then
             state.rev, state.data = rev, data
             state.changed = true
@@ -1543,7 +1552,9 @@ function M.tick(t)
             -- (on a stage the app sends no page: none kept either, made anew in the menus: 21 Nov 2026)
             if page and not shown then drop_page() end
         elseif page or shown then
+            local t_rd = os.clock()
             redraw()
+            note("page drawn", t_rd)
         end
         if state.data.open and not shown and state.data.page ~= nil then
             if not page then redraw() end
@@ -1654,7 +1665,9 @@ function M.tick(t)
     local want_ov = on_stage and not shown and not menu.paused and state.data.overlay or nil
     if state.rev ~= menu.ov_rev or (want_ov == nil) ~= (ov == nil) then
         menu.ov_rev = state.rev
+        local t_ov = os.clock()
         pcall(overlay, want_ov)
+        note("overlay", t_ov)
     end
     -- RANKED's chat on the stage: T to write, Page Up / Down to scroll back (chat_tick); or a click on it (its button
     -- "chat:open" in the overlay: the overlay then lets the mouse through to its buttons alone)

@@ -137,7 +137,8 @@ def pad_b_pressed(holder):
 
 # ---------------------------------------------------------------------- the files
 class Writer:
-    """ingame-app.txt, kept open and overwritten in place (opening a changed file costs the game ms: ghostui.open_kept)."""
+    """ingame-app.txt, kept open and overwritten in place (opening a changed file costs the game ms: ghostui.open_kept),
+    cut to what was just written."""
 
     def __init__(self, path, opener=None):
         self.path = path
@@ -159,8 +160,12 @@ class Writer:
         if self.fh is None:
             os.makedirs(os.path.dirname(self.path), exist_ok=True)
             self.fh = self.opener(self.path) if self.opener else open(self.path, 'w+b')
+        # (cut to its length: the mod reads the whole file every few frames on the game's thread, and a file only ever
+        # padded kept the length of the biggest page ever sent, 218 KB read 8 times a second during a stage whose
+        # update is 6 KB, measured 19 Dec 2026. A read between the write and the cut still stops at its "end <seq>")
         self.fh.seek(0)
-        self.fh.write(data + b' ' * max(0, self.size - len(data)))
+        self.fh.write(data)
+        self.fh.truncate()
         self.fh.flush()
         self.size = len(data)
         self.rev, self.last_t = rev, now
