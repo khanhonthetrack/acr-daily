@@ -90,6 +90,8 @@ function cl(ms){if(ms==null)return '';var t=Math.floor(ms/100),m=Math.floor(t/60
 function mmss(ms){ms=Math.max(0,ms);var s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')}
 var RULE={where:'Official place on the daily board.',line:'Official stage time vs the line.',clean:'Clean = no reset to the finish.',
   h2h:'Faster official time wins.',record:'Any driver, official board.',count:'New finished times on the board.'};
+var RULE_EV={where:"Place in tonight's times for the stage.",line:'Official stage time vs the line.',h2h:'Faster official stage time wins.',
+  win:"Tops tonight's session after the power stage."};
 var COL2=['#387AFF','#F5009B'],COLN=['#387AFF','#F5009B','#FFB31A','#2BD96B','#A970FF','#8391AB'];
 var B=null,SKEW=0,LV=null,F=null,SHOWN=null,AC=null;
 function chime(){if(!C.sfx)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;
@@ -110,7 +112,7 @@ function draw(){var card=$('card');var now=Date.now()+SKEW;
   function fl(c){if(!c)return null;var i=el('img');i.src='https://flagcdn.com/w80/'+String(c).toLowerCase()+'.png';return i}
   function live(sid){return LV&&LV.drivers?LV.drivers.filter(function(d){return d.steamId===sid})[0]:null}
   if(s.sid){var d=live(s.sid);var f1=fl(s.country);if(f1)sub.appendChild(f1);sub.appendChild(el('span',null,String(s.name||'').toUpperCase()));
-    if(B.kind==='line')sub.appendChild(el('span',null,'· LINE '+cl(s.line)));
+    if(B.kind==='line')sub.appendChild(el('span',null,'· LINE '+cl(s.line)));if(B.kind==='win'&&s.gap!=null)sub.appendChild(el('span',null,'· LEADS BY '+cl(s.gap)));
     if(d&&d.state==='live'&&!B.settled){var pb=el('span','pb'),bb=el('b');bb.style.width=Math.round((d.progress||0)*100)+'%';pb.appendChild(bb);sub.appendChild(pb);
       var ck=el('span','ck',cl((d.totalMs||0)+(Date.now()-LV.at)));sub.appendChild(ck)}}
   else if(s.drivers&&s.drivers.length){s.drivers.forEach(function(x,i){if(i)sub.appendChild(el('span',null,'vs'));var f2=fl(x.country);if(f2)sub.appendChild(f2);sub.appendChild(el('span',null,String(x.name).toUpperCase()))})}
@@ -133,7 +135,7 @@ function draw(){var card=$('card');var now=Date.now()+SKEW;
     $('os').innerHTML='';res.className='res'}
   if(B.status==='open'){ft.className='ft how';var h=el('div','h1');h.appendChild(el('span','tw','HOW TO BET'));
     h.appendChild(el('span',null,'Click the prediction above chat, pick an answer, stake Channel Points'));ft.appendChild(h);
-    ft.appendChild(el('div','h2',(RULE[B.kind]||'')+' Points are free, earned by watching.'))}
+    ft.appendChild(el('div','h2',(((B.subject&&B.subject.event)?RULE_EV:RULE)[B.kind]||'')+' Points are free, earned by watching.'))}
   else if(B.status==='locked'){ft.appendChild(el('span',null,'Betting closed ·'));ft.appendChild(el('b',null,n(tot)+' points'));ft.appendChild(el('span',null,'· '+users+' predictor'+(users===1?'':'s')))}
   else if(B.status==='resolved'&&B.top&&B.top[0]&&!late){ft.appendChild(el('span',null,'🏆'));ft.appendChild(el('b',null,B.top[0].name));ft.appendChild(el('span',null,'won '+n(B.top[0].won)+' points'))}
   else if(B.status==='resolved'){ft.appendChild(el('b',null,n(tot)+' points'));ft.appendChild(el('span',null,'paid out'))}
@@ -150,14 +152,14 @@ function board(now){if(!C.board)return false;var per=C.board*60000,k=Math.floor(
   var lb=$('lb');lb.className='lb on';lb.innerHTML='';
   list.slice(0,5).forEach(function(x,i){var r=el('div','lr');r.appendChild(el('span',null,String(i+1)));r.appendChild(el('span','x',x.name));
     r.appendChild(el('span','b',x.bets+' win'+(x.bets===1?'':'s')));r.appendChild(el('span','w','+'+n(x.won)));lb.appendChild(r)});
-  var ft=$('ft');ft.className='ft';ft.innerHTML='';ft.appendChild(el('span','tw','Next prediction:'));ft.appendChild(el('span',null,'when a driver starts a daily stage'));
+  var ft=$('ft');ft.className='ft';ft.innerHTML='';ft.appendChild(el('span','tw','Next prediction:'));ft.appendChild(el('span',null,'when a driver starts a stage'));
   return true}
 function camQ(){if(!C.feed||!F||!F.on||!F.driver||!F.driver.name)return '';var m=F.page&&String(F.page).match(/\\/broadcast\\/daily\\/(\\d)/);
   return '&cam='+encodeURIComponent(F.driver.name)+(m?'&camslot='+m[1]:'')}
 function poll(){var t0=Date.now();fetch('/api/broadcast/bets?key='+encodeURIComponent(C.key)+camQ(),{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){
   SKEW=j.now-Date.now()+(Date.now()-t0)/2;var was=B&&B.id;B=j.bet;LEAD=j.leaders||[];ALL=j.allTime||[];
   if(B&&B.date&&(B.subject.sid)&&!B.settled)liveOf(B);else LV=null;draw()}).catch(function(){}).then(function(){setTimeout(poll,3000)})}
-function liveOf(b){fetch('/api/v1/dailies/'+b.date+'/'+b.slot+'/live',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){LV=j;LV.at=Date.now()}).catch(function(){})}
+function liveOf(b){var ev=b.subject&&b.subject.event;fetch(ev?'/api/v1/events/'+ev+'/live':'/api/v1/dailies/'+b.date+'/'+b.slot+'/live',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){if(ev)j.drivers=(j.drivers||[]).filter(function(d){return d.stageNo===b.slot});LV=j;LV.at=Date.now()}).catch(function(){})}
 function feed(){fetch('/feed.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(j){F=j}).catch(function(){F=null})}
 if(C.demo){var t=Date.now();B={id:1,kind:'where',slot:1,date:'',title:'Where does KHANH finish SS1?',status:'open',opened:t,locks:t+60000,
   outcomes:[{key:'b1',title:'Top 3',points:12400,users:9},{key:'b2',title:'P4-10',points:8150,users:14},{key:'b3',title:'P11 or lower',points:2300,users:4},{key:'dnf',title:'No time (DNF)',points:900,users:3}],
