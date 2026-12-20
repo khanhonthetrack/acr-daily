@@ -4230,5 +4230,7 @@ export default {
  "{0}: used": "{0}: usato",
  "{0}: off": "{0}: disattivato",
  "{0}: not known": "{0}: non noto",
- "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · controllo di trazione · visuale abitacolo. Acceso: usato (abitacolo: tutta la prova in visuale abitacolo)"
+ "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · controllo di trazione · visuale abitacolo. Acceso: usato (abitacolo: tutta la prova in visuale abitacolo)",
+ "TARMAC CLIMB": "CRONOSCALATA ASFALTO",
+ "GRAVEL CLIMB": "CRONOSCALATA STERRATO"
 };

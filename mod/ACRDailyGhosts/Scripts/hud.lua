@@ -684,7 +684,7 @@ end
 -- part round my car (the brush's UV region), turned so the way I look is up (the open-world games' minimaps); my arrow
 -- in its middle pointing up; the others as dots where they are (on the rim, pointing their way, when further); the
 -- mouse red; the ring over it all, the north badge going round it. M: the whole map.
-local MAP_D, MAP_RANGE_M, MAP_DOTS = 300, 220.0, 12        -- (its width; the metres from its middle to its rim)
+local MAP_D, MAP_RANGE_M, MAP_DOTS = 300, 220.0, 32       -- (its width; the metres from its middle to its rim)
 local MAP_RING = 332                                       -- (the ring's picture: roammap.ring_path's size)
 
 local function set_pic(img, state, path)
@@ -721,6 +721,9 @@ local function build_minimap(r)
         d:SetVisibility(K.COLLAPSED)
         dots[i] = {img = d, slot = s, state = {}}
     end
+    -- today's SCHOOL DAILY's start, its badge (on the rim, its way, when further than the minimap shows)
+    local daily, daily_slot = img_in(cv, 30, 30)
+    daily:SetVisibility(K.COLLAPSED)
     local me, me_slot = img_in(cv, 30, 30)
     me_slot:SetPosition({X = MAP_RING / 2, Y = MAP_RING / 2})
     me:SetRenderTransformPivot({X = 0.5, Y = 0.5})
@@ -750,6 +753,8 @@ local function build_minimap(r)
         d:SetVisibility(K.COLLAPSED)
         bdots[i] = {img = d, slot = s, state = {}}
     end
+    local bdaily, bdaily_slot = img_in(bcv, 40, 40)
+    bdaily:SetVisibility(K.COLLAPSED)
     local bme, bme_slot = img_in(bcv, 34, 34)
     bme:SetRenderTransformPivot({X = 0.5, Y = 0.5})
     local bhint = text(r.tree, 16, "semi", "D4D4D8", {justify = 1})
@@ -762,7 +767,9 @@ local function build_minimap(r)
     return {cv = cv, slot = slot, map = map, map_state = {}, brush = nil, me = me, me_state = {}, dots = dots,
             ring = ring, ring_state = {}, north = north, north_slot = north_slot, north_state = {},
             big = big, bslot = bslot, bsize = bsize, bmap = bmap, bmap_slot = bmap_slot, bmap_state = {},
-            bme = bme, bme_slot = bme_slot, bme_state = {}, bdots = bdots}
+            bme = bme, bme_slot = bme_slot, bme_state = {}, bdots = bdots,
+            daily = daily, daily_slot = daily_slot, daily_state = {},
+            bdaily = bdaily, bdaily_slot = bdaily_slot, bdaily_state = {}}
 end
 
 -- M: the whole map on and off (only while the school's map is there: put_minimap)
@@ -804,6 +811,12 @@ local function put_bigmap(Mm, m, cam, list)
     if m.arrow then set_pic(Mm.bme, Mm.bme_state, m.arrow) end
     Mm.bme_slot:SetPosition({X = (cam.X - m.x0) * k, Y = (cam.Y - m.y0) * k})
     Mm.bme:SetRenderTransformAngle(cam.Yw)
+    local dl = type(m.daily) == "table" and m.daily_img and m.daily_img ~= "" and m.daily or nil
+    K.show(c, "bm.daily", Mm.bdaily, dl ~= nil)
+    if dl then
+        set_pic(Mm.bdaily, Mm.bdaily_state, m.daily_img)
+        Mm.bdaily_slot:SetPosition({X = (dl.x - m.x0) * k, Y = (dl.y - m.y0) * k})
+    end
     for i, d in ipairs(Mm.bdots) do
         local e = list[i]
         K.show(c, "bm.d" .. i, d.img, e ~= nil)
@@ -825,8 +838,12 @@ local function put_minimap(Mm, t)
     K.show(c, "bm.on", Mm.big, big)
     if not on then return end
     -- the others (where their cars are drawn: the names' list), the mouse from its mark
+    -- (everyone driving freely, wherever they are, when the app says: the user, 20 Dec 2026, "the map ... should show
+    -- players currently freeroaming"; the name tags' list, the cars drawn near me, from an app before)
+    -- (the whole map: everyone, the app's list every 2 s; the minimap: the cars drawn near me, every frame)
     local list = {}
-    for _, n in ipairs((N and N.list) or {}) do list[#list + 1] = {x = n.x, y = n.y, pic = m.dot} end
+    local everyone = big and type(m.players) == "table" and m.players or nil
+    for _, n in ipairs(everyone or (N and N.list) or {}) do list[#list + 1] = {x = n.x, y = n.y, pic = m.dot} end
     for _, mk in ipairs((W and W.list) or {}) do
         if mk.text == "MOUSE" then list[#list + 1] = {x = mk.x, y = mk.y, pic = m.mouse} end
     end
@@ -857,6 +874,16 @@ local function put_minimap(Mm, t)
     -- north: the picture's up (-y), turned, on the rim
     local na = math.rad(-90.0 + turn)
     Mm.north_slot:SetPosition({X = cx + (R + 10) * math.cos(na), Y = cy + (R + 10) * math.sin(na)})
+    local dl = type(m.daily) == "table" and m.daily_img and m.daily_img ~= "" and m.daily or nil
+    K.show(c, "mm.daily", Mm.daily, dl ~= nil)
+    if dl then
+        local dx, dy = (dl.x - cam.X) * k, (dl.y - cam.Y) * k
+        local x, y = dx * ca - dy * sa, dx * sa + dy * ca
+        local far = math.sqrt(x * x + y * y)
+        if far > R - 14 then x, y = x / far * (R - 14), y / far * (R - 14) end
+        set_pic(Mm.daily, Mm.daily_state, m.daily_img)
+        Mm.daily_slot:SetPosition({X = cx + x, Y = cy + y})
+    end
     for i, d in ipairs(Mm.dots) do
         local e = list[i]
         K.show(c, "mm.d" .. i, d.img, e ~= nil)

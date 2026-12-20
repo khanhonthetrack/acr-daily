@@ -4230,5 +4230,7 @@ export default {
  "{0}: used": "{0}: benutzt",
  "{0}: off": "{0}: aus",
  "{0}: not known": "{0}: nicht bekannt",
- "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · Traktionskontrolle · Cockpit-Ansicht. Hell: benutzt (Cockpit: die ganze Zeit in der Cockpit-Ansicht gefahren)"
+ "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · Traktionskontrolle · Cockpit-Ansicht. Hell: benutzt (Cockpit: die ganze Zeit in der Cockpit-Ansicht gefahren)",
+ "TARMAC CLIMB": "ASPHALT-BERGRENNEN",
+ "GRAVEL CLIMB": "SCHOTTER-BERGRENNEN"
 };

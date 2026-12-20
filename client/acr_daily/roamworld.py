@@ -22,10 +22,11 @@ EDGE_M = 7.5                  # a sign or post this far either side of the road'
 POLE_EVERY = 25.0
 FAR_M = 100.0                 # (the activities' boards: only this near, the user 17 Dec 2026: "only show them if in the range of
                               # 100 meters"; the mouse for the cats from further)
+FINISH_FAR_M = 300.0          # (a climb's FINISH: from further, so its end is seen coming)
 MARK_UP_M = 6.0
 COLOURS = {'trap': 'FF8A00', 'drift': '2E9BFF', 'climb': '30D158', 'lap': '30D158', 'air': 'BF5AF2', 'catmouse': 'FFD60A',
            'daily': 'FF4655'}
-VERSION = 2                    # (2: the runs' lines at the school's own gates, 17 Dec 2026)
+VERSION = 3                    # (2: the runs' lines at the school's own gates, 17 Dec 2026; 3: the hill climb in two)
 
 
 def _yaw(tx, tz):
@@ -104,8 +105,9 @@ def marks(roam, cm=None, me=None):
         else:
             board(r['id'], road, r['a'].s, r['name'])
         if not r.get('lap'):
+            # (its run named on it, seen from further: "unclear where it ends", the user 20 Dec 2026)
             x, z, _tx, _tz = road.at(r['b'].s)
-            out.append(_mark(x, z, road.height(r['b'].s), 'FINISH', 'climb'))
+            out.append(_mark(x, z, road.height(r['b'].s), 'FINISH', 'climb', r['name'], far=FINISH_FAR_M))
     c = (roam.spawns or {}).get(catmouse.PLAZA)
     if c:
         out.append(_mark(c[0], c[1], c[2] if len(c) > 2 else 0, 'CAT AND MOUSE', 'catmouse'))
@@ -163,7 +165,8 @@ def world(ig):
     # nothing of ours on them, the cat and mouse ring's cones neither: uzu, 18 Dec 2026; all back once it ends)
     if in_lesson(a):
         return None
-    key = 'school-%d-%d' % (VERSION, len(roam.roads))
+    # (the runs' props: the day's, the whole HILL CLIMB's only on a day of before roam.SPLIT_FROM that is its daily)
+    key = 'school-%d-%d-%d' % (VERSION, len(roam.roads), len(roam.runs))
     cache = roam.__dict__.setdefault('_world_objs', {})
     if key not in cache:
         cache.clear()
@@ -180,14 +183,56 @@ def world(ig):
         and not school.menu_open(a)
     return {'key': key + ('-probe' + os.environ.get('ACR_DAILY_WORLD_PROBE', '') if 'probe' in cache else ''), 'objs': cache[key] + cache['probe'] if 'probe' in cache else cache[key],
             'marks': marks(roam, cm, str(a.s.get('steamId') or '')) if free or watching else [],
-            'stars': [roamart.path('star') or '', roamart.path('star_off') or ''], 'map': _minimap(roam) if free else None}
+            'stars': [roamart.path('star') or '', roamart.path('star_off') or ''],
+            'map': _minimap(roam, a) if free else None}
 
 
-def _minimap(roam):
-    """The minimap for hud.lua (roammap.py): its picture and place, my arrow, the dots' pictures; None without Pillow."""
+PLAYERS_S = 2.0               # (the whole map's dots: taken again this often. The world goes to the mod whole, its
+                              # props too, read again each time it changes: not every frame for cars moving)
+
+
+def players(app, now=None):
+    """[{x, y} (cm)]: everyone else driving freely in the school now, wherever they are (the relay's room), for the
+    whole map, M (the user, 20 Dec 2026: "the map (in game by clicking M) should show players currently freeroaming":
+    its dots were the name tags' only, the cars drawn near me). The same list for PLAYERS_S."""
+    import time
+    now = time.monotonic() if now is None else now
+    keep = app.__dict__.setdefault('_roam_players', {}) if hasattr(app, '__dict__') else {}
+    if keep.get('at') is not None and now - keep['at'] < PLAYERS_S:
+        return keep['list']
+    from . import roamtalk
+    try:
+        others = roamtalk.others(app, now)
+    except Exception:
+        others = {}
+    out = [{'x': round(d['x'] * 100), 'y': round(d['z'] * 100)} for d in others.values()
+           if isinstance(d, dict) and d.get('x') is not None and d.get('z') is not None]
+    keep.update(at=now, list=out)
+    return out
+
+
+def daily_spot(roam):
+    """Where today's SCHOOL DAILY starts: {x, y} (cm), or None (the user, 20 Dec 2026: the map should show "where the
+    daily is")."""
+    ds = roam.daily() if hasattr(roam, 'daily') else None
+    if ds is None:
+        return None
+    for r in roam.runs:
+        if r['id'] == ds['run']:
+            x, z, _tx, _tz = roam.roads[r['road']].at(r['a'].s)
+            return {'x': round(x * 100), 'y': round(z * 100)}
+    return None
+
+
+def _minimap(roam, app=None):
+    """The minimap for hud.lua (roammap.py): its picture and place, my arrow, the dots' pictures, everyone driving
+    freely (players) and today's SCHOOL DAILY's start (daily, its badge: on the minimap's rim when further); None
+    without Pillow."""
     from . import roammap
     m = roammap.minimap(roam)
     if m is None:
         return None
     return dict(m, arrow=roammap.arrow_path() or '', dot=roammap.dot_path('green') or '', mouse=roammap.dot_path('red') or '',
-                ring=roammap.ring_path() or '', north=roammap.north_path() or '')
+                ring=roammap.ring_path() or '', north=roammap.north_path() or '',
+                players=players(app) if app is not None else [], daily=daily_spot(roam),
+                daily_img=roamart.path('daily') or '')

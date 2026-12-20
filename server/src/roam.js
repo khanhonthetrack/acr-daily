@@ -23,6 +23,9 @@ export const BOARDS = {
   'drift-snow': { kind: 'pts', lo: 1, hi: 200000 },
   // (the roads' lengths at 250 km/h are the shortest times allowed: 3965 m, 2472 m, 2939 m, 2000 m)
   climb: { kind: 'ms', lo: 57000, hi: 3600000 },
+  // (the hill climb in two from 0.2.25, at the surface's change: 1093 m of tarmac, 2794 m of gravel; the user, 20 Dec 2026)
+  'climb-tarmac': { kind: 'ms', lo: 15000, hi: 3600000 },
+  'climb-gravel': { kind: 'ms', lo: 40000, hi: 3600000 },
   'lap-tarmac': { kind: 'ms', lo: 35000, hi: 3600000 },
   'lap-gravel': { kind: 'ms', lo: 42000, hi: 3600000 },
   'lap-snow': { kind: 'ms', lo: 28000, hi: 3600000 },
@@ -33,7 +36,7 @@ export const TOP = 10;
 // SCHOOL DAILY (the user, 17 Dec 2026: "the daily stage to do ... call it SCHOOL DAILY ... remove other leaderboards"):
 // one board a day, 'daily-YYYYMMDD' (UTC), a flying lap of the day's loop in the day's car (the app's roam.daily_stage).
 // Today's and yesterday's are taken (a lap ending just past midnight) and shown; the older ones stay in the table.
-export const DAILY = { kind: 'ms', lo: 28000, hi: 3600000 };
+export const DAILY = { kind: 'ms', lo: 15000, hi: 3600000 };   // (15 s: the TARMAC CLIMB at 250 km/h)
 export function dailyIds(now) {
   const day = (ms) => new Date(ms).toISOString().slice(0, 10).replace(/-/g, '');
   return ['daily-' + day(now), 'daily-' + day(now - 86400000)];
@@ -102,7 +105,12 @@ export async function roamApi(req, env, path, me, sameOrigin, now, deps) {
 // SCHOOL DAILY's run, car, weather and time of a day, as the app picks them (client/acr_daily/roam.py daily_stage):
 // for the website's SCHOOL tab on its dailies (the user, 18 Dec 2026: "a subpage of dailies to show the school daily
 // after codriver daily")
-export const DAILY_RUNS = [['climb', N_('HILL CLIMB')], ['lap-tarmac', N_('TARMAC LOOP')], ['lap-gravel', N_('GRAVEL LOOP')],
+export const DAILY_RUNS = [['climb-tarmac', N_('TARMAC CLIMB')], ['climb-gravel', N_('GRAVEL CLIMB')],
+  ['lap-tarmac', N_('TARMAC LOOP')], ['lap-gravel', N_('GRAVEL LOOP')], ['lap-snow', N_('SNOW LOOP')]];
+// (the hill climb in two from this day, the app's roam.SPLIT_FROM: the days before pick from the runs as they were, as
+// the apps before pick them)
+export const SPLIT_FROM = '2026-12-22';
+export const OLD_DAILY_RUNS = [['climb', N_('HILL CLIMB')], ['lap-tarmac', N_('TARMAC LOOP')], ['lap-gravel', N_('GRAVEL LOOP')],
   ['lap-snow', N_('SNOW LOOP')]];
 export const DAILY_CARS = ['Peugeot 208 Rally4', 'VW Polo GTI R5', 'Skoda Fabia RS Rally2', 'Hyundai i20 N Rally2',
   'Subaru Impreza S3', 'Lancia Delta Integrale Evo', 'Peugeot 206 WRC', 'Citroen Xsara WRC', 'Alpine A110 1.8',
@@ -121,8 +129,9 @@ const hhmm = (m) => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m %
 export async function dailyStage(day) {
   const seed = BigInt('0x' + await sha256hex('acr-school-daily|' + day));
   const more = BigInt('0x' + await sha256hex('acr-school-daily-conditions|' + day));
-  const nr = BigInt(DAILY_RUNS.length), nw = BigInt(DAILY_WEATHERS.length);
-  const [run, name] = DAILY_RUNS[Number(seed % nr)];
+  const runs = day >= SPLIT_FROM ? DAILY_RUNS : OLD_DAILY_RUNS;
+  const nr = BigInt(runs.length), nw = BigInt(DAILY_WEATHERS.length);
+  const [run, name] = runs[Number(seed % nr)];
   const car = DAILY_CARS[Number((seed / nr) % BigInt(DAILY_CARS.length))];
   const weather = DAILY_WEATHERS[Number(more % nw)];
   const time = DAILY_TIMES[Number((more / nw) % BigInt(DAILY_TIMES.length))];

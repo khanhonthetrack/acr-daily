@@ -145,3 +145,12 @@ test('SCHOOL DAILY from 19 Dec 2026: any weather and time of day count, each tim
   assert.deepEqual(b.boards['daily-20261219'].map((r) => [r.name, r.weather, r.tod]), [['Ben', 'clear', '12:00'],
     ['Ann', 'rain', '17:30'], ['Cat', null, null]]);
 });
+
+test('the hill climb in two from SPLIT_FROM, as roam.py picks: the days before as the apps before pick', async () => {
+  // (the user, 20 Dec 2026: "Maybe split into tarmac part and gravel part")
+  const picks = await Promise.all(['2026-12-21', '2026-12-22', '2027-01-05'].map(dailyStage));
+  assert.deepEqual(picks.map((d) => [d.run, d.car]), [['climb', 'Citroen Xsara WRC'], ['climb-tarmac', 'Peugeot 208 Rally4'],
+    ['lap-tarmac', 'Peugeot 306 Maxi']], 'the app\'s own picks for these days');
+  assert.equal(picks[1].name, 'TARMAC CLIMB');
+  assert.ok(BOARDS['climb-tarmac'] && BOARDS['climb-gravel'] && BOARDS.climb, 'the old board kept for the apps before');
+});

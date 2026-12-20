@@ -4194,5 +4194,7 @@ export default {
  "{0}: used": "{0}: 使用",
  "{0}: off": "{0}: オフ",
  "{0}: not known": "{0}: 不明",
- "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · トラクションコントロール · コクピット視点。点灯: 使用 (コクピット: 最後までコクピット視点で走行)"
+ "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · トラクションコントロール · コクピット視点。点灯: 使用 (コクピット: 最後までコクピット視点で走行)",
+ "TARMAC CLIMB": "ターマックヒルクライム",
+ "GRAVEL CLIMB": "グラベルヒルクライム"
 };

@@ -124,16 +124,6 @@ class Map(unittest.TestCase):
 
 
 class Activities(Base):
-    def test_no_school_daily(self):
-        """19 Dec 2026, the user: "Remove the school daily, it's too hard to set up": no day's run, nothing sent."""
-        a = app()
-        r = self.roam(a)
-        a.api = mock.Mock()
-        self.assertIsNone(r.daily())
-        for run in roam.RUNS:
-            self.assertFalse(r._daily(run, 100000, 0.0))
-        a.api.roam_score.assert_not_called()
-
     def test_speed_trap_best_and_result(self):
         r = self.roam()
         self.drive(r, line((0, 0), (0, 60), 4) , speed=50)          # (connector at 1030 m = z 30: crossed at 50)
@@ -196,7 +186,6 @@ class Activities(Base):
             self.assertEqual([x['words'] for x in r.toasts_now(r.prev[0])], ['Reach 130 km/h'])
             self.assertEqual(r.toasts_now(r.prev[0] + roam.EVENT_S + 1), [])
 
-    @mock.patch.object(roam, 'SCHOOL_DAILY', True)        # (the daily as it was, while it ran: 17-19 Dec 2026)
     def test_school_daily_in_free_drive(self):
         """SCHOOL DAILY (the user, 17 Dec 2026: "treat it as time attack but for 24 hours only", "i like when people do
         the daily inside free roam"): today's timed run in today's car goes on the day's board; in another car, said so
@@ -238,7 +227,6 @@ class Activities(Base):
                     self.assertIn("not in today's car", ev['sub'])
                     self.assertIsNone(r.daily()['mine'])
             self.assertIsNotNone(r.best('lap-tarmac'), "the run's own best kept all the same")
-    @mock.patch.object(roam, 'SCHOOL_DAILY', True)        # (the daily as it was, while it ran: 17-19 Dec 2026)
     def test_school_daily_says_what_became_of_it(self):
         """The user, 17 Dec 2026: "there should be a notification that daily has been submitted/updated and current
         position": the server's answer said with my place."""
@@ -263,7 +251,6 @@ class Activities(Base):
         said.clear()
         r._send_daily(ds, 130000, True)
         self.assertIn('sign in', said[0][1])
-    @mock.patch.object(roam, 'SCHOOL_DAILY', True)        # (the daily as it was, while it ran: 17-19 Dec 2026)
     def test_school_daily_in_any_weather_from_19_dec(self):
         """The user, 18 Dec 2026: "School daily should count for any time and weather condition, but in the leaderboard
         it should give this info": from 19 Dec the day sets none; the time goes with the weather and time it was in."""
@@ -281,7 +268,7 @@ class Activities(Base):
         r.app.last_frame = NS(car=new['car_name'])
         r._say = lambda *a, **k: None
         r._save = lambda: None
-        run = next(x for x in roam_mod.RUNS if x['id'] == new['run']) if hasattr(roam_mod, 'RUNS') else {'id': new['run']}
+        run = next(x for x in roam_mod.RUNS + (roam_mod.OLD_CLIMB,) if x['id'] == new['run'])
         with mock.patch.object(roam_mod, 'today', return_value='2026-12-19'), \
                 mock.patch.object(school, 'conditions', return_value=('rain', 1050)), \
                 mock.patch.object(th, 'Thread', side_effect=lambda target, **k: NS(start=target)):
@@ -290,7 +277,6 @@ class Activities(Base):
         self.assertTrue(all(roamart.weather_path(w) for w in ('clear', 'overcast', 'drizzle', 'rain', 'fog')))
         self.assertIsNone(roamart.weather_path('snowstorm'))
 
-    @mock.patch.object(roam, 'SCHOOL_DAILY', True)        # (the daily as it was, while it ran: 17-19 Dec 2026)
     def test_credits_for_the_daily_and_the_tasks(self):
         """The user, 18 Dec 2026: "+40 credits" for a time on SCHOOL DAILY's board, "+20 for each of small daily task"."""
         import threading as th
@@ -314,14 +300,19 @@ class Activities(Base):
     def test_daily_stage_and_cars(self):
         a, b = roam.daily_stage('2026-12-17'), roam.daily_stage('2026-12-18')
         self.assertEqual(a, roam.daily_stage('2026-12-17'), 'the same for everyone')
-        self.assertIn(a['run'], [r for r, _n in roam.DAILY_RUNS])
+        self.assertIn(a['run'], [r for r, _n in roam.OLD_DAILY_RUNS])
         self.assertIn(a['weather'], [w for w, _n in roam.DAILY_WEATHERS])
         self.assertIn(a['time'], roam.DAILY_TIMES)
         self.assertTrue(all(t % 30 == 0 for t in roam.DAILY_TIMES), "the school's WEATHER & TIME steps: 30 min")
         self.assertEqual(roam.daily_stage('2026-12-18')['when'], 'FOG · 10:00')
         self.assertTrue(a['board'] == 'daily-20261217' and b['board'] == 'daily-20261218')
-        days = {roam.daily_stage('2026-12-%02d' % d)['run'] for d in range(1, 29)}
-        self.assertEqual(days, {r for r, _n in roam.DAILY_RUNS}, 'every run comes round')
+        days = {roam.daily_stage('2026-12-%02d' % d)['run'] for d in range(1, 22)}
+        self.assertEqual(days, {r for r, _n in roam.OLD_DAILY_RUNS}, 'every run comes round (as the apps before pick)')
+        later = {roam.daily_stage('2027-01-%02d' % d)['run'] for d in range(1, 29)}
+        self.assertEqual(later, {r for r, _n in roam.DAILY_RUNS}, 'the hill climb in two from SPLIT_FROM')
+        # (the apps before pick so: the same run for a day as before the split, whatever the day)
+        self.assertEqual(roam.daily_stage('2026-12-21')['run'], 'climb')
+        self.assertEqual(roam.SPLIT_FROM, '2026-12-22')
         self.assertTrue(roam.car_is('Škoda Fabia RS Rally2', 'SkodaFabiaRSRally2'))
         self.assertTrue(roam.car_is('Volkswagen Polo GTI R5', 'VWPoloGTIR5'))
         self.assertFalse(roam.car_is('VW Polo GTI R5', 'Peugeot208Rally4'))
@@ -496,8 +487,8 @@ class World(Base):
         objs = roamworld.objs(r)
         kinds = [o['m'] for o in objs]
         self.assertEqual(kinds.count('timer'), 4, 'a timing post either side of both traps')
-        self.assertEqual(kinds.count('start'), 4, 'the hill climb and the lap: a start sign either side')
-        self.assertEqual((kinds.count('finish'), kinds.count('prefinish')), (2, 2), 'the hill climb only')
+        self.assertEqual(kinds.count('start'), 6, 'the two climbs and the lap: a start sign either side')
+        self.assertEqual((kinds.count('finish'), kinds.count('prefinish')), (4, 4), 'the climbs only')
         self.assertGreater(kinds.count('pole'), 15, 'the drift zone lined with poles')
         self.assertEqual(kinds.count('cone'), 16 + 4, "CAT AND MOUSE's ring, the drift zone's ends")
         t = next(o for o in objs if o['m'] == 'timer')
@@ -518,7 +509,11 @@ class World(Base):
         self.assertEqual(mouse['far'], 100 * 100, 'the mouse over its car only within 100 m too (the user, 17 Dec 2026)')
         every = roamworld.marks(r, cm, '1')
         self.assertEqual({m['text'] for m in every} >= {'TARMAC STRAIGHT', 'CAT AND MOUSE', 'MOUSE'}, True)
-        self.assertEqual({m['far'] for m in every}, {100 * 100}, 'every sign over the road: only within 100 m (cm)')
+        self.assertEqual({m['far'] for m in every if m['text'] != 'FINISH'}, {100 * 100},
+                         'every sign over the road: only within 100 m (cm)')
+        fin = [m for m in every if m['text'] == 'FINISH']
+        self.assertEqual(sorted(m['sub'] for m in fin), ['GRAVEL CLIMB', 'TARMAC CLIMB'], 'which climb ends there')
+        self.assertEqual({m['far'] for m in fin}, {300 * 100}, 'a climb\'s end seen from 300 m (the user, 20 Dec 2026)')
         a.last_frame = frame(0, 0, 0, 0)                 # (in the school: the world drawn, watching it too)
         w = roamworld.world(NS(app=dict_app(a, r)))
         self.assertEqual(len(w['stars']), 2)
@@ -557,13 +552,55 @@ class Maps(Base):
         self.assertEqual((m['x0'], m['y0'], m['ppm']), (round((-1600 - roammap.MARGIN_M) * 100),
                                                         round((-1000 - roammap.MARGIN_M) * 100), roammap.PPM))
         kinds = sorted(k for k, _x, _z in roammap.places(r))
-        self.assertEqual(kinds, sorted(['trap', 'trap', 'drift', 'climb', 'lap', 'catmouse']))
+        self.assertEqual(kinds, sorted(['trap', 'trap', 'drift', 'climb', 'climb', 'lap', 'catmouse']))
         p, w, h = roammap.page_map(r)
         self.assertGreater(w, h, 'on its side: wider than tall')
         self.assertEqual(Image.open(p).size, (w, h))
         self.assertEqual(roammap.minimap(r)['img'], m['img'], 'made once')
         mm = roamworld._minimap(r)
         self.assertTrue(all(os.path.isfile(mm[k]) for k in ('img', 'arrow', 'dot', 'mouse')))
+
+    def test_the_whole_map_shows_everyone_and_the_daily(self):
+        """The user, 20 Dec 2026: "the map (in game by clicking M) should show players currently freeroaming and also
+        where the daily is": everyone in the room wherever they are (not only the cars drawn near me), every 2 s; today's
+        SCHOOL DAILY's start, its badge."""
+        from acr_daily import roamtalk, roamworld
+        roads = {'tarmac loop': square(n=400, side=1600.0), 'connector': straight(4000.0)}
+        a = app()
+        r = self.roam(a, roads=roads)
+        far = {'7': {'name': 'Ann', 'x': 1500.0, 'z': -900.0, 'h': 0.0}, '8': {'name': 'Ben', 'x': -3.0, 'z': 2.5, 'h': 0.0}}
+        with mock.patch.object(roamtalk, 'others', return_value=far) as others, \
+                mock.patch.object(roam, 'today', return_value='2027-01-05'):
+            mm = roamworld._minimap(r, a)
+            self.assertEqual(sorted((p['x'], p['y']) for p in mm['players']), [(-300, 250), (150000, -90000)])
+            ds = roam.daily_stage('2027-01-05')
+            run = next(x for x in r.runs if x['id'] == ds['run'])
+            x, z, _tx, _tz = roads[run['road']].at(run['a'].s)
+            self.assertEqual(mm['daily'], {'x': round(x * 100), 'y': round(z * 100)})
+            self.assertTrue(os.path.isfile(mm['daily_img']), "SCHOOL DAILY's badge")
+            roamworld._minimap(r, a)
+            self.assertEqual(others.call_count, 1, 'the same list for 2 s: the world goes to the mod whole when it changes')
+
+    def test_the_hill_climb_in_two(self):
+        """The user, 20 Dec 2026: "the hill climb track is unclear where it ends, i think it combines both gravel tarmac
+        ... Maybe split into tarmac part and gravel part": the TARMAC CLIMB ends where the gravel starts (1141 m, the
+        school's own surf), the GRAVEL CLIMB starts 20 m on and ends at the top."""
+        r = self.roam(roads={'connector': straight(4000.0)})
+        road = r.roads['connector']
+        with mock.patch.object(roam, 'today', return_value='2027-01-05'):
+            runs = {x['id']: x for x in r.runs}
+        self.assertEqual(sorted(runs), ['climb-gravel', 'climb-tarmac'], 'the whole one no more')
+        t, g = runs['climb-tarmac'], runs['climb-gravel']
+        self.assertEqual((t['a'].s, t['b'].s), (48, 1141.0))
+        self.assertAlmostEqual(t['length'], 1093.0)
+        self.assertEqual((g['a'].s, g['b'].s), (1161.0, road.length - 27))
+        self.assertEqual(roam.icon('climb-tarmac'), 'climb')
+        # (a day of before the split whose SCHOOL DAILY is the whole climb: it is timed then, from the start the tarmac
+        # one shares, as the apps before time it)
+        with mock.patch.object(roam, 'today', return_value='2026-12-21'):
+            self.assertEqual([x['id'] for x in r.runs][0], 'climb')
+        with mock.patch.object(roam, 'today', return_value='2026-12-20'):
+            self.assertNotIn('climb', [x['id'] for x in r.runs])
 
 
 def dict_app(a, r):
@@ -597,7 +634,8 @@ class Pages(Base):
         self.assertNotIn('DAILY TASK DONE', str(node))
         r.on = False
         self.assertIsNone(ig_roam.overlay(ig))
-        self.assertIsNone(r.daily(), 'SCHOOL DAILY taken out (19 Dec 2026)')
+        ds = r.daily()
+        r.boards = {ds['board']: [{'rank': 1, 'name': 'Ben', 'value': 101234, 'steamId': '2'}]}
         a.licences, a.save_settings = None, lambda: None
         ig2 = NS(app=a, m={'practice': {'sub': 'school'}}, mem=lambda k: ig2.m.setdefault(k, {}))
         a.school = NS(state=lambda: 'ready', busy=None, frac=None, error=None, who=[{'name': 'Cid'}], ready=lambda: True,
@@ -610,16 +648,18 @@ class Pages(Base):
                 self.assertEqual(ingamekit.check(pages[tab]), [], tab)
                 for must in ('practice.start', 'practice.tv', 'practice.stab:map', '1 player driving now'):
                     self.assertIn(must, str(pages[tab]), (tab, must))
-        for tab in ('today', 'map', 'how'):                # (SCHOOL DAILY taken out: the user, 19 Dec 2026)
-            self.assertNotIn('SCHOOL DAILY', str(pages[tab]).upper(), tab)
-        self.assertIn('Each daily task', str(pages['how']))
+        self.assertIn('SCHOOL DAILY', str(pages['today']))
+        self.assertIn(ds['car_name'], str(pages['today']))
+        self.assertIn(ds['name'], str(pages['today']))
+        self.assertIn('Ben', str(pages['today']), "the day's board")
+        self.assertIn('1:41.234', str(pages['today']))
         self.assertIn("TODAY'S TASKS".title()[:5], str(pages['today']).title())
         for sign in ('SPEED TRAP', 'DRIFT ZONE', 'START arch', 'Blue poles'):
             self.assertIn(sign, str(pages['map']))
         self.assertIn('CAT AND MOUSE', str(pages['how']))
         self.assertIn('300 m', str(pages['how']), 'the voice reach')
-        self.assertIn('+20 credits', str(pages['how']))
-        self.assertIn('+60 a day', str(pages['how']))       # (the tasks only, SCHOOL DAILY's +40 gone)
+        self.assertIn('+40 credits', str(pages['how']))
+        self.assertIn('+100 a day', str(pages['how']))
 
 
 if __name__ == '__main__':

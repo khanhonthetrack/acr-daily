@@ -3611,6 +3611,9 @@
  "Downloads, commentary and licence stages": "Descargas, comentarios y tramos de licencia",
  "Installed tracks, cars and liveries stay in the game's folder": "Los trazados, coches y decoraciones instalados se quedan en la carpeta del juego",
  "Or open:": "O abre:",
- "Lessons, free drive with everyone and daily tasks.": "Lecciones, conducción libre con todos y tareas diarias.",
- "Each daily task: +%(task)d credits. Up to +%(all)d a day.": "Cada tarea diaria: +%(task)d créditos. Hasta +%(all)d al día."
+ "TARMAC CLIMB": "SUBIDA DE ASFALTO",
+ "GRAVEL CLIMB": "SUBIDA DE TIERRA",
+ "Finish the TARMAC or GRAVEL CLIMB": "Termina la SUBIDA DE ASFALTO o la SUBIDA DE TIERRA",
+ "Up to the snow plaza in two runs: TARMAC CLIMB (1.1 km), then GRAVEL CLIMB (2.8 km).": "Hasta la plaza de nieve en dos tramos: SUBIDA DE ASFALTO (1,1 km) y luego SUBIDA DE TIERRA (2,8 km).",
+ "End of a climb. A sign warns you 100 m before.": "Final de una subida. Un cartel te avisa 100 m antes."
 }

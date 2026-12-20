@@ -296,6 +296,31 @@ class Lessons(unittest.TestCase):
         ls.feed('[UZUQS] LEAVING the stage (exit)\n')
         self.assertEqual((ls.weather, ls.clock), (None, None))
 
+    def test_conditions_with_nothing_picked(self):
+        """The user, 20 Dec 2026: "the current daily entries dont show conditions (only -), any reasons? Bug?": the
+        school logs WEATHER / TIME only for a pick on its WEATHER & TIME page. Its own start weather is its config's
+        (weather=0: clear), the time of day ACR Daily's mod logs on its level (DAYTIME, as the clock's minute changes)."""
+        d = tempfile.mkdtemp()
+        cfg = os.path.join(d, 'Mods', 'SapporoTeineRallySchool')
+        os.makedirs(cfg)
+        with open(os.path.join(cfg, 'config.txt'), 'w') as f:
+            f.write('track=AcrXsUzuSchoolFullForward\nfree_drive=1\nweather=0\nwet=0.15\n')
+        log = os.path.join(d, 'UE4SS.log')
+        with open(log, 'w') as f:
+            f.write('[2026-12-20 10:00:00.1] [Lua] [ACRDailyGhosts] DAYTIME 12:00\n'
+                    '[2026-12-20 10:01:00.1] [Lua] [ACRDailyGhosts] DAYTIME 12:01\n')
+        a = NS(last_frame=NS(track='Hokkaido Japan Rally School'), s={})
+        a._school_lessons = school.Lessons(log)
+        self.assertEqual(school.conditions(a), ('clear', 721), 'its start weather, the clock now')
+        with open(log, 'a') as f:
+            f.write('[x] [Lua] [UZUQS] WEATHER rain\n[x] [Lua] [UZUQS] TIME 17:30\n')
+        a._school_lessons._looked = -1e9
+        self.assertEqual(school.conditions(a), ('rain', 1050), 'a pick wins')
+        self.assertIsNone(school.start_weather(os.path.join(d, 'nothing.txt')))
+        with open(os.path.join(cfg, 'config.txt'), 'w') as f:
+            f.write('weather=4\n')
+        self.assertIsNone(school.start_weather(os.path.join(cfg, 'config.txt')), 'one of the game\'s not known: none')
+
     def test_the_schools_menu_up_and_down(self):
         """Its menu over the stage (the user, 17 Dec 2026: "When in the menu of the school, hide all our menus"): its
         log's MENU lines, and back to driving."""

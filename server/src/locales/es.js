@@ -4230,5 +4230,7 @@ export default {
  "{0}: used": "{0}: usado",
  "{0}: off": "{0}: desactivado",
  "{0}: not known": "{0}: desconocido",
- "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · control de tracción · vista de cabina. Encendido: usado (cabina: todo el tramo en vista de cabina)"
+ "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · control de tracción · vista de cabina. Encendido: usado (cabina: todo el tramo en vista de cabina)",
+ "TARMAC CLIMB": "SUBIDA DE ASFALTO",
+ "GRAVEL CLIMB": "SUBIDA DE TIERRA"
 };

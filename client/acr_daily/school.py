@@ -606,6 +606,11 @@ _MENU_OFF = re.compile(r'\[UZUQS\] (?:MENU (?:closed|trees far off|RESUME DRIVE|
 # the day's only (the user, 18 Dec 2026)
 _WEATHER = re.compile(r'\[UZUQS\] WEATHER (\w+)$')
 _TIME = re.compile(r'\[UZUQS\] TIME (\d\d):(\d\d)$')
+# the game's clock on the school's level, as ACR Daily's mod logs it when its minute changes (drive.lua school_daytime):
+# the school says TIME only for a time picked, a run in its own start time went without one (20 Dec 2026)
+_DAYTIME = re.compile(r'\[ACRDailyGhosts\] DAYTIME (\d\d):(\d\d)$')
+# the weather the school's session starts in (its config.txt weather=, the game's weather types): until one is picked
+_CFG_WEATHER = {'0': 'clear'}
 
 
 class Lessons:
@@ -627,7 +632,7 @@ class Lessons:
             w = _WEATHER.search(line)
             if w:
                 self.weather = w.group(1)
-            tm = _TIME.search(line)
+            tm = _TIME.search(line) or _DAYTIME.search(line)
             if tm:
                 self.clock = int(tm.group(1)) * 60 + int(tm.group(2))
             if _LEFT.search(line) and 'LEAVING' in line:
@@ -698,7 +703,24 @@ def conditions(app):
     except Exception:
         return None, None
     ls = app.__dict__.get('_school_lessons') if hasattr(app, '__dict__') else None
-    return getattr(ls, 'weather', None), getattr(ls, 'clock', None)
+    weather = getattr(ls, 'weather', None)
+    if weather is None and getattr(ls, 'path', None):
+        weather = start_weather(os.path.join(os.path.dirname(ls.path), 'Mods', 'SapporoTeineRallySchool', 'config.txt'))
+    return weather, getattr(ls, 'clock', None)
+
+
+def start_weather(cfg):
+    """The weather the school's session starts in, from its config.txt (weather=0: 'clear'); None when not known. A
+    run with none picked on its WEATHER & TIME page is driven in it (no line in the log says so)."""
+    try:
+        with open(cfg, encoding='utf-8-sig') as f:
+            for line in f:
+                k, _sep, v = line.strip().partition('=')
+                if k.strip() == 'weather':
+                    return _CFG_WEATHER.get(v.strip())
+    except OSError:
+        pass
+    return None
 
 
 def menu_open(app):

@@ -3661,6 +3661,9 @@
  "Downloads, commentary and licence stages": "Pobrane pliki, komentarz i odcinki licencji",
  "Installed tracks, cars and liveries stay in the game's folder": "Zainstalowane trasy, samochody i malowania zostają w folderze gry",
  "Or open:": "Lub otwórz:",
- "Lessons, free drive with everyone and daily tasks.": "Lekcje, swobodna jazda ze wszystkimi i zadania dnia.",
- "Each daily task: +%(task)d credits. Up to +%(all)d a day.": "Każde zadanie dnia: +%(task)d kredytów. Do +%(all)d dziennie."
+ "TARMAC CLIMB": "WJAZD ASFALTOWY",
+ "GRAVEL CLIMB": "WJAZD SZUTROWY",
+ "Finish the TARMAC or GRAVEL CLIMB": "Ukończ WJAZD ASFALTOWY lub SZUTROWY",
+ "Up to the snow plaza in two runs: TARMAC CLIMB (1.1 km), then GRAVEL CLIMB (2.8 km).": "Na plac śnieżny w dwóch przejazdach: WJAZD ASFALTOWY (1,1 km), potem WJAZD SZUTROWY (2,8 km).",
+ "End of a climb. A sign warns you 100 m before.": "Koniec wjazdu. Tablica ostrzega 100 m wcześniej."
 }

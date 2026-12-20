@@ -4194,5 +4194,7 @@ export default {
  "{0}: used": "{0}：已使用",
  "{0}: off": "{0}：关闭",
  "{0}: not known": "{0}：未知",
- "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · 牵引力控制 · 驾驶舱视角。亮起：已使用（驾驶舱：全程使用驾驶舱视角）"
+ "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · 牵引力控制 · 驾驶舱视角。亮起：已使用（驾驶舱：全程使用驾驶舱视角）",
+ "TARMAC CLIMB": "柏油爬山赛",
+ "GRAVEL CLIMB": "砂石爬山赛"
 };

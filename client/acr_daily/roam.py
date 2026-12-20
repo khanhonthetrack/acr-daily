@@ -9,8 +9,9 @@ The activities (only while driving freely in the school: not in a lesson, not wh
   SPEED TRAPS   a point on a straight: your speed as you pass it (either way).
   DRIFT ZONES   300 m of the loops' twistiest roads, in the loop's own direction: points for every metre driven sideways
                 (the car's heading at least DRIFT_DEG off its path, at DRIFT_KMH or more), times the speed.
-  TIMED         the HILL CLIMB (the road from the entrance up to the snow plaza, 4 km, 240 m up) and a flying lap of
-                each loop (tarmac, gravel, snow), from their own start lines, every quarter passed in order.
+  TIMED         the TARMAC CLIMB and the GRAVEL CLIMB (the road from the entrance up to the snow plaza, 4 km, 240 m up,
+                in two at the surface's change: 1.1 km of tarmac, then 2.8 km of gravel) and a flying lap of each loop
+                (tarmac, gravel, snow), from their own start lines, every quarter passed in order.
   AIRTIME       the longest time with all four wheels off the ground, anywhere.
   DAILY TASKS   three a day (UTC), the same for everyone (DAILY_POOL, picked by the day): reach a speed, drive so far,
                 drift so long, pass a trap so fast, finish a lap, visit the plazas, fly so long, play cat and mouse.
@@ -57,12 +58,22 @@ DRIFTS = (
 # (their start / finish lines where the school's own are, its gates: school_loops.lua's exams TE / GE / SE start 82.5 m,
 # 78.5 m, 95 m along their loops, its HC from 48 m up the connector, DH from 3948 m down it; the user, 17 Dec 2026, could
 # not find the snow loop's start: ours were 80-95 m before the gate)
+# The hill climb in two, a run for each surface (the user, 20 Dec 2026: "the hill climb track is unclear where it ends, i
+# think it combines both gravel tarmac so it isnhard. Maybe split into tarmac part and gravel part"): the connector is
+# tarmac to SURFACE_AT m, gravel from there (school_roads.lua surf = { 0, "tarmac", 1141.0, "gravel" }). The TARMAC CLIMB
+# ends at that line; the GRAVEL CLIMB starts GRAVEL_GAP m on and ends at the top as the whole one did. ('to': metres along
+# the road; one below 0 from its end.)
+SURFACE_AT, GRAVEL_GAP = 1141.0, 20.0
 RUNS = (
-    {'id': 'climb', 'name': _('HILL CLIMB'), 'road': 'connector', 'from': 48, 'to': -27},
+    {'id': 'climb-tarmac', 'name': _('TARMAC CLIMB'), 'road': 'connector', 'from': 48, 'to': SURFACE_AT},
+    {'id': 'climb-gravel', 'name': _('GRAVEL CLIMB'), 'road': 'connector', 'from': SURFACE_AT + GRAVEL_GAP, 'to': -27},
     {'id': 'lap-tarmac', 'name': _('TARMAC LOOP'), 'road': 'tarmac loop', 'lap': True, 'at': 82.5},
     {'id': 'lap-gravel', 'name': _('GRAVEL LOOP'), 'road': 'gravel loop', 'lap': True, 'at': 78.5},
     {'id': 'lap-snow', 'name': _('SNOW LOOP'), 'road': 'snow loop', 'lap': True, 'at': 95.0},
 )
+# the whole HILL CLIMB, as before SPLIT_FROM: only on a day of before whose SCHOOL DAILY it is (an app and the ones before
+# it pick the same run for a day), nowhere else (Roam.runs)
+OLD_CLIMB = {'id': 'climb', 'name': _('HILL CLIMB'), 'road': 'connector', 'from': 48, 'to': -27, 'old': True}
 AIR = {'id': 'airtime', 'name': _('AIRTIME')}
 PLAZAS = (('tarmac_plaza', _('TARMAC PLAZA')), ('gravel_plaza', _('GRAVEL PLAZA')), ('snow_plaza', _('SNOW PLAZA')))
 # the boards: kind ('kmh' the higher the better, 'ms' the lower, 'pts' the higher), their names
@@ -74,7 +85,7 @@ STARS = {
     'trap-connector': (100, 130, 160), 'trap-tarmac': (100, 130, 160), 'trap-gravel': (90, 120, 150),
     'trap-snow': (80, 105, 130),
     'drift-tarmac': (800, 1800, 3000), 'drift-gravel': (800, 1800, 3000), 'drift-snow': (800, 1800, 3000),
-    'climb': (225000, 180000, 150000),
+    'climb-tarmac': (64000, 51000, 42000), 'climb-gravel': (162000, 129000, 108000),
     'lap-tarmac': (148000, 111000, 89000), 'lap-gravel': (192000, 147000, 118000), 'lap-snow': (144000, 111000, 90000),
     'airtime': (800, 1500, 2500),
 }
@@ -85,8 +96,13 @@ ICON = {'trap': 'trap', 'drift': 'drift', 'climb': 'climb', 'lap': 'lap', 'airti
 # when people do the daily inside free roam"): one of the free drive's timed runs and one car a day (UTC), the same for
 # everyone, timed by the app from its START arch as any run; a time in that car goes on the day's board (the server's
 # daily-YYYYMMDD). The other activities keep only my own bests and stars.
-DAILY_RUNS = (('climb', _('HILL CLIMB')), ('lap-tarmac', _('TARMAC LOOP')), ('lap-gravel', _('GRAVEL LOOP')),
-              ('lap-snow', _('SNOW LOOP')))
+DAILY_RUNS = (('climb-tarmac', _('TARMAC CLIMB')), ('climb-gravel', _('GRAVEL CLIMB')), ('lap-tarmac', _('TARMAC LOOP')),
+              ('lap-gravel', _('GRAVEL LOOP')), ('lap-snow', _('SNOW LOOP')))
+# the days before SPLIT_FROM pick from the runs as they were (server src/roam.js: the same): the apps before this one
+# pick so, and a day's board is one run for everyone. SPLIT_FROM: the first day this app is required (the release).
+SPLIT_FROM = '2026-12-22'
+OLD_DAILY_RUNS = (('climb', _('HILL CLIMB')), ('lap-tarmac', _('TARMAC LOOP')), ('lap-gravel', _('GRAVEL LOOP')),
+                  ('lap-snow', _('SNOW LOOP')))
 DAILY_CARS = (                         # (the game's car key, cameras.json; its name as the school's own picker says it)
     ('Peugeot208Rally4', 'Peugeot 208 Rally4'), ('VWPoloGTIR5', 'VW Polo GTI R5'),
     ('SkodaFabiaRSRally2', 'Skoda Fabia RS Rally2'), ('HyundaiI20NRally2', 'Hyundai i20 N Rally2'),
@@ -98,11 +114,6 @@ DAILY_CARS = (                         # (the game's car key, cameras.json; its 
     ('LanciaRally037Evo2', 'Lancia 037 Evo2'), ('Fiat124Abarth', 'Fiat 124 Abarth'),
 )
 
-
-# SCHOOL DAILY taken out (the user, 19 Dec 2026: "Remove the school daily, it's too hard to set up"): no day's run on
-# the SCHOOL page, the map or its START arch, and no time sent to a board; the daily tasks stay. (The server keeps its
-# boards for the apps before.)
-SCHOOL_DAILY = False
 
 # its weather and time of day (the user, 18 Dec 2026: "in the school one can pick weather and time. So, a school daily
 # can only count for particular setting"): set on the school's WEATHER & TIME page (its names, as the school shows them;
@@ -128,8 +139,9 @@ def daily_stage(day):
     'weather_name', 'time' (minutes from midnight), 'when' ("CLEAR · 12:00")}. From ANY_CONDITIONS_FROM: weather,
     weather_name and time None, when '' (any count)."""
     seed = int(hashlib.sha256(('acr-school-daily|' + day).encode()).hexdigest(), 16)
-    run, name = DAILY_RUNS[seed % len(DAILY_RUNS)]
-    car, car_name = DAILY_CARS[(seed // len(DAILY_RUNS)) % len(DAILY_CARS)]
+    runs = DAILY_RUNS if day >= SPLIT_FROM else OLD_DAILY_RUNS
+    run, name = runs[seed % len(runs)]
+    car, car_name = DAILY_CARS[(seed // len(runs)) % len(DAILY_CARS)]
     out = {'day': day, 'board': 'daily-' + day.replace('-', ''), 'run': run, 'name': name, 'car': car,
            'car_name': car_name, 'weather': None, 'weather_name': None, 'time': None, 'when': ''}
     if day >= ANY_CONDITIONS_FROM:
@@ -189,7 +201,7 @@ DAILY_POOL = (
     ('distance', 5, _('Drive %d km in the school')), ('distance', 10, _('Drive %d km in the school')),
     ('drift', 20, _('Drift for %d seconds in all')), ('drift', 45, _('Drift for %d seconds in all')),
     ('trap', 120, _('Pass any speed trap at %d km/h')), ('trap', 140, _('Pass any speed trap at %d km/h')),
-    ('lap', 1, _('Finish a lap of any loop')), ('climb', 1, _('Finish the HILL CLIMB')),
+    ('lap', 1, _('Finish a lap of any loop')), ('climb', 1, _('Finish the TARMAC or GRAVEL CLIMB')),
     ('visit', 3, _('Visit all three plazas')), ('air', 1, _('Fly for %d second')),
     ('driftzone', 1500, _('Score %d in a drift zone')), ('catmouse', 1, _('Play a round of CAT AND MOUSE')),
 )
@@ -407,17 +419,31 @@ class Roam:
         for d in DRIFTS:
             if d['road'] in roads:
                 self.drifts.append(dict(d, a=_Gate(roads[d['road']], d['from']), b=_Gate(roads[d['road']], d['to'])))
-        self.runs = []
-        for r in RUNS:
+        self._runs = []
+        for r in (OLD_CLIMB,) + RUNS:           # (the old one first: on its day it is timed from the shared start)
             road = roads.get(r['road'])
             if road is None:
                 continue
             if r.get('lap'):
                 a = b = _Gate(road, r.get('at', 0.0))
+                length = road.length
             else:
-                a, b = _Gate(road, r['from']), _Gate(road, road.length + r['to'])
-            self.runs.append(dict(r, a=a, b=b, length=road.length if r.get('lap') else road.length + r['to'] - r['from']))
+                end = r['to'] if r['to'] > 0 else road.length + r['to']
+                a, b = _Gate(road, r['from']), _Gate(road, end)
+                length = end - r['from']
+            self._runs.append(dict(r, a=a, b=b, length=length))
         self.run = self.zone = None
+
+    @property
+    def runs(self):
+        """The timed runs today: the whole HILL CLIMB (OLD_CLIMB) only on a day of before SPLIT_FROM whose SCHOOL DAILY it
+        is."""
+        old = daily_stage(today())['run']
+        return [r for r in getattr(self, '_runs', []) if not r.get('old') or r['id'] == old]
+
+    @runs.setter
+    def runs(self, v):
+        self._runs = list(v)
 
     # ---- what is kept: the day's progress and my bests
     def _path(self):
@@ -623,10 +649,7 @@ class Roam:
         self._save()
 
     def daily(self, when=None):
-        """Today's SCHOOL DAILY (daily_stage) with my best of the day: + 'mine' (ms or None); None while SCHOOL_DAILY
-        is off."""
-        if not SCHOOL_DAILY:
-            return None
+        """Today's SCHOOL DAILY (daily_stage) with my best of the day: + 'mine' (ms or None)."""
         ds = daily_stage(today(when))
         mine = self.data.get('daily') if isinstance(self.data.get('daily'), dict) else {}
         return dict(ds, mine=mine.get('ms') if mine.get('day') == ds['day'] else None)
@@ -635,7 +658,7 @@ class Roam:
         """A timed run just done: today's SCHOOL DAILY's? In today's car its time goes on the day's board (my best of
         the day sent). -> True when it was today's run (its banner is the daily's), False for any other."""
         ds = self.daily()
-        if ds is None or run['id'] != ds['run']:
+        if run['id'] != ds['run']:
             return False
         best = self.best(run['id'])
         if better('ms', ms, best):

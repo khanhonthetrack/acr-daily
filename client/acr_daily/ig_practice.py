@@ -131,7 +131,7 @@ def menu(ig):
     # Dec 2026: "just write COMING SOON. But if someone actually has the zip from google drive they can click it")
     open_ = soon_open(sc)
     if open_:
-        sch = _school_face([_('Lessons, free drive with everyone and daily tasks.'), school_state],
+        sch = _school_face([_('Lessons, free drive with everyone, a daily leaderboard and daily tasks.'), school_state],
                            _('NEW') if st in ('ready', 'update') else school_state, WHITE if st == 'ready' else 'FFD60A', w)
     else:
         sch = _school_face([_('Coming soon')], _('COMING SOON'), 'A1A1AA', w)
@@ -269,20 +269,20 @@ def _tasks_card(roam):
 
 
 def _today(ig, roam):
-    if roam.daily() is None:                 # (SCHOOL DAILY taken out, 19 Dec 2026: the tasks only)
-        return size(_tasks_card(roam), w=HALF_W)
     roam.refresh_boards(every=20.0)
     return row(size(_daily_card(ig, roam), w=HALF_W), sp(30), size(_tasks_card(roam), w=HALF_W), va='t')
 
 
-SIGNS = (('trap', _('SPEED TRAP'), _('Your speed past the camera.')),
+SIGNS = (('daily', _('SCHOOL DAILY'), _("Start of today's timed run.")),
+         ('trap', _('SPEED TRAP'), _('Your speed past the camera.')),
          ('drift', _('DRIFT ZONE'), _('Points for sliding between the blue poles.')),
-         ('climb', _('HILL CLIMB'), _('4 km from the entrance up to the snow plaza.')),
+         ('climb', _('HILL CLIMB'), _('Up to the snow plaza in two runs: TARMAC CLIMB (1.1 km), then GRAVEL CLIMB '
+                                      '(2.8 km).')),
          ('lap', _('FLYING LAP'), _('One lap of a loop, arch to arch.')),
          ('air', _('AIRTIME'), _('All four wheels off the ground.')),
          ('catmouse', _('CAT AND MOUSE'), _('Park in the cone ring with friends to play.')))
 ROADSIDE = ((_('START arch'), _('Your time starts here.')),
-            (_('FINISH arch'), _('End of the hill climb. A sign warns you 100 m before.')),
+            (_('FINISH arch'), _('End of a climb. A sign warns you 100 m before.')),
             (_('Timing posts'), _('Where a speed trap measures you.')),
             (_('Blue poles'), _('They mark a drift zone.')),
             (_('Ring of cones'), _('Cat and mouse meeting point, 30 m wide.')))
@@ -326,13 +326,24 @@ def _map_signs(ig, roam):
 
 def _how(ig):
     from . import catmouse, roamtalk
-    from .roam import TASK_CREDITS
-    # (SCHOOL DAILY taken out, the user 19 Dec 2026: "too hard to set up"; the daily tasks' credits stay)
+    from .roam import DAILY_CREDITS, TASK_CREDITS, daily_stage, today
+    set_conditions = bool(daily_stage(today())['when'])     # (the day's own weather and time: 18 Dec 2026 only)
     parts = (
         (_('LESSONS'), _("Short drills with cones and gates. Beat the instructor's time to earn medals. You drive alone.")),
         (_('FREE DRIVE'), _('No clock. Drive anywhere and see everyone else in free drive.')),
-        (_('CREDITS'), _('Each daily task: +%(task)d credits. Up to +%(all)d a day.') % {'task': TASK_CREDITS,
-                                                                                   'all': 3 * TASK_CREDITS}),
+        (_('SCHOOL DAILY'), _('One run, one car, one weather and time of day each day (TODAY shows them). Pick that car '
+                              'on the school\'s screen, set the weather and time in the school\'s WEATHER & TIME, then drive '
+                              'through the run\'s START arch (the red stopwatch on the road and the map). On a loop the '
+                              'clock stops when you pass the arch again; on the hill climb, at the FINISH arch. Your best '
+                              'time of the day goes on the leaderboard.') if set_conditions else
+                            _('One run and one car each day (TODAY shows them), in any weather and time of day. Pick that '
+                              'car on the school\'s screen, then drive through the run\'s START arch (the red stopwatch on '
+                              'the road and the map). On a loop the clock stops when you pass the arch again; on the hill '
+                              'climb, at the FINISH arch. Your best time of the day goes on the leaderboard, with the '
+                              'weather and time of day you drove it in.')),
+        (_('CREDITS'), _('A time on the SCHOOL DAILY leaderboard: +%(daily)d credits. Each daily task: +%(task)d. Up to '
+                         '+%(all)d a day.') % {'daily': DAILY_CREDITS, 'task': TASK_CREDITS,
+                                                'all': DAILY_CREDITS + 3 * TASK_CREDITS}),
         (_('WATCH'), _('Watch free drive from any car, or fly around with FREE CAM (mouse and W A S D).')),
         (_('INSTALL'), _('The app builds the stage from your own game files in about two minutes. Nothing from the game is '
                          'downloaded.')),

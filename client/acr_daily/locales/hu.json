@@ -3555,6 +3555,9 @@
  "Downloads, commentary and licence stages": "Letöltések, kommentár és licencszakaszok",
  "Installed tracks, cars and liveries stay in the game's folder": "A telepített pályák, autók és festések a játék mappájában maradnak",
  "Or open:": "Vagy nyisd meg:",
- "Lessons, free drive with everyone and daily tasks.": "Leckék, szabad vezetés mindenkivel és napi feladatok.",
- "Each daily task: +%(task)d credits. Up to +%(all)d a day.": "Minden napi feladat: +%(task)d kredit. Naponta legfeljebb +%(all)d."
+ "TARMAC CLIMB": "ASZFALT HEGYIVERSENY",
+ "GRAVEL CLIMB": "MURVÁS HEGYIVERSENY",
+ "Finish the TARMAC or GRAVEL CLIMB": "Teljesítsd az ASZFALT vagy a MURVÁS HEGYIVERSENYT",
+ "Up to the snow plaza in two runs: TARMAC CLIMB (1.1 km), then GRAVEL CLIMB (2.8 km).": "Fel a havas térig két szakaszban: ASZFALT HEGYIVERSENY (1,1 km), majd MURVÁS HEGYIVERSENY (2,8 km).",
+ "End of a climb. A sign warns you 100 m before.": "Egy hegyiverseny vége. Egy tábla 100 méterrel előtte figyelmeztet."
 }

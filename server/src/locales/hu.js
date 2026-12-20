@@ -4194,5 +4194,7 @@ export default {
  "{0}: used": "{0}: használva",
  "{0}: off": "{0}: kikapcsolva",
  "{0}: not known": "{0}: nem ismert",
- "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · kipörgésgátló · pilótafülke-nézet. Világos: használva (pilótafülke: végig pilótafülke-nézetben vezetve)"
+ "ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)": "ABS · kipörgésgátló · pilótafülke-nézet. Világos: használva (pilótafülke: végig pilótafülke-nézetben vezetve)",
+ "TARMAC CLIMB": "ASZFALT HEGYIVERSENY",
+ "GRAVEL CLIMB": "MURVÁS HEGYIVERSENY"
 };
