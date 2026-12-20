@@ -416,6 +416,24 @@ export async function countedRuns(env, date, slot, now = Date.now()) {
   return { counted: out, runCount: runs.length };
 }
 
+/** A run sent without a start time the server can use (startedAt missing, or the PC's clock hours off: startedMs then
+ *  gives the time it arrived) can't be matched to its driver's first start, so a finish sent minutes after that start
+ *  was left off the board for an hour and then shown as a DNF (DAWID SZPOT 2013, four finishes 13-20 Dec 2026). The
+ *  server's own record of the start (attempts) stands in when the run can be that start's: the start came no later than
+ *  the run's stage clock allows (to ATTEMPT_MATCH_MS), no longer before it than a Rally Weekend's official result takes
+ *  (LATE_RESULT_MS), and no run of that start is in yet. -> that start (ms), or null. */
+const LATE_RESULT_MS = 40 * 60000;   // app.py OFFICIAL_WAIT_S (30 min) and slack
+export async function attemptStart(env, steamId, date, slot, clockMs, now) {
+  const a = await env.DB.prepare('SELECT started FROM attempts WHERE steam_id = ? AND date = ? AND slot = ?')
+    .bind(steamId, date, slot).first();
+  if (!a) return null;
+  const began = now - Math.max(0, clockMs | 0);
+  if (a.started > began + ATTEMPT_MATCH_MS || a.started < began - LATE_RESULT_MS) return null;
+  const taken = await env.DB.prepare(`SELECT 1 AS x FROM runs WHERE steam_id = ? AND date = ? AND slot = ?
+      AND started_at BETWEEN ? AND ?`).bind(steamId, date, slot, a.started - START_SAME_MS, a.started + START_SAME_MS).first();
+  return taken ? null : a.started;
+}
+
 /** Is run `id` (a row with date, slot, steam_id) its driver's counted run on the free daily, with credits on? (Its
  *  finish bonus: src/credits.js.) */
 async function freeDailyCounted(env, run, id) {
@@ -1057,13 +1075,17 @@ async function submitRun(req, env) {
     secs = sections(v.trace, { points: ch.route });
     temps = tempProfile(v.trace, { points: ch.route });
   }
+  let startedAt = startedMs(sub.startedAt, now);
+  if (startedAt === now) {   // (no start time it could use: the server's record of the start, when it is this run's)
+    startedAt = (await attemptStart(env, player.steam_id, date, slot, v.ok ? v.clockMs : sub.clockMs, now)) ?? now;
+  }
   const res = await env.DB.prepare(
     `INSERT INTO runs (date, slot, steam_id, track, car, status, reason, clock_ms, resets, total_ms, flags, app_version, created,
                        started_at, sections, checks, splits, temps, jumps, assists)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
     .bind(date, slot, player.steam_id, ch.track, ch.car, status, reason, v.ok ? v.clockMs : sub.clockMs | 0,
       v.ok ? v.resets : sub.resets | 0, v.ok ? v.totalMs : null, JSON.stringify(flags),
-      String(sub.appVersion || '').slice(0, 20), now, startedMs(sub.startedAt, now),
+      String(sub.appVersion || '').slice(0, 20), now, startedAt,
       secs ? JSON.stringify(secs) : null, v.checks ? JSON.stringify(v.checks) : null,
       splits ? JSON.stringify(splits) : null, temps ? JSON.stringify(temps) : null,
       status === 'finished' ? JSON.stringify(cleanJumps(sub.jumps, v.clockMs, routeInfo(ch.route).length)) : null,
