@@ -715,15 +715,16 @@ local function build_minimap(r)
     local map, map_slot = img_in(cv, MAP_D, MAP_D, 0, 0)
     map_slot:SetPosition({X = off, Y = off})
     map:SetRenderTransformPivot({X = 0.5, Y = 0.5})
+    -- today's SCHOOL DAILY's start, its badge (on the rim, its way, when further than the minimap shows); under the
+    -- dots, made before them: those waiting at its start were hidden under it (game test, 20 Dec 2026)
+    local daily, daily_slot = img_in(cv, 30, 30)
+    daily:SetVisibility(K.COLLAPSED)
     local dots = {}
     for i = 1, MAP_DOTS do
         local d, s = img_in(cv, 18, 18)
         d:SetVisibility(K.COLLAPSED)
         dots[i] = {img = d, slot = s, state = {}}
     end
-    -- today's SCHOOL DAILY's start, its badge (on the rim, its way, when further than the minimap shows)
-    local daily, daily_slot = img_in(cv, 30, 30)
-    daily:SetVisibility(K.COLLAPSED)
     local me, me_slot = img_in(cv, 30, 30)
     me_slot:SetPosition({X = MAP_RING / 2, Y = MAP_RING / 2})
     me:SetRenderTransformPivot({X = 0.5, Y = 0.5})
@@ -747,14 +748,14 @@ local function build_minimap(r)
     local bcv = K.new("CanvasPanel", r.tree)
     bsize:SetContent(bcv)
     local bmap, bmap_slot = img_in(bcv, 400, 400, 0, 0)
+    local bdaily, bdaily_slot = img_in(bcv, 40, 40)        -- (under the dots, as the minimap's)
+    bdaily:SetVisibility(K.COLLAPSED)
     local bdots = {}
     for i = 1, MAP_DOTS do
         local d, s = img_in(bcv, 18, 18)
         d:SetVisibility(K.COLLAPSED)
         bdots[i] = {img = d, slot = s, state = {}}
     end
-    local bdaily, bdaily_slot = img_in(bcv, 40, 40)
-    bdaily:SetVisibility(K.COLLAPSED)
     local bme, bme_slot = img_in(bcv, 34, 34)
     bme:SetRenderTransformPivot({X = 0.5, Y = 0.5})
     local bhint = text(r.tree, 16, "semi", "D4D4D8", {justify = 1})
