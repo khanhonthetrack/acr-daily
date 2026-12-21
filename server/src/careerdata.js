@@ -176,7 +176,23 @@ export const PRESEASON = {
   // rallyweekend.ZONES: Short 30, Long 90 minutes; null: the game's Default, 60): the repairs are free, so the app leaves
   // the park's time as it is. Before day 1 (a new car; the game makes one each day): the short one. longest: the
   // country's longest road.
-  days: [{ rally: 'Sweden', stages: 4, zone: 'short' }, { rally: 'Alsace', stages: 3, zone: null }, { rally: 'Greece', stages: 1, zone: 'long', longest: true }],
+  // roads: set by hand, not drawn (the user: "one sweden should be (ss1 and ss3) the same, but different conditions. So
+  // like A to B, then B to C (through A) then A to B type thing", then "the same with Alsace"; picked from two layouts):
+  // a road driven twice in other weather and light, the stage between on the same roads. By the game's stage id (the
+  // names differ: "Alsace Sommet" on the live routes, "Sommet de Munster" in the game's menu)
+  days: [
+    { rally: 'Sweden', stages: 4, zone: 'short', roads: [
+      { stageId: 'SwedenS1VargasenCut3Forward', weather: 'Clear', time: '09:30' },        // Vargåsvägen South
+      { stageId: 'SwedenS1VargasenCut2Reverse', weather: 'LightCloud', time: '11:00' },   // Ransbysätter West
+      { stageId: 'SwedenS1VargasenCut3Forward', weather: 'LightSnow', time: '14:00' },    // Vargåsvägen South again
+      { stageId: 'SwedenS3FredriksbergCut2Forward', weather: 'HeavyCloud', time: '15:30' }] },   // Yxtjärnshöjden East
+    { rally: 'Alsace', stages: 3, zone: null, roads: [
+      { stageId: 'AlsaceS2MunsterShort2Forward', weather: 'Clear', time: '09:00' },       // Sommet
+      { stageId: 'AlsaceS2MunsterFullReverse', weather: 'HeavyCloud', time: '12:30' },    // Descente
+      { stageId: 'AlsaceS2MunsterShort2Forward', weather: 'HeavyRain', time: '18:00' }] },   // Sommet again
+    { rally: 'Greece', stages: 1, zone: 'long', longest: true, roads: [
+      { stageId: 'GreeceS3ElatiaFullReverse', weather: 'Clear', time: '14:00' }] },       // Zeli - Elatia, the longest
+  ],
   car: 'Peugeot208Rally4',
   // (the user, 21 Dec 2026: "open from tomorrow 00:00 utc", then "Switch the rally to today actually": open on its day)
   opens: Date.UTC(2026, 11, 21),

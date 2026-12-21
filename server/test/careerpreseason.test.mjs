@@ -66,14 +66,21 @@ test('the preseason\'s route: Sweden 4, Alsace 3, Greece\'s longest road the Pow
   assert.equal(st.length, 8);
   assert.deepEqual(st.map((s) => s.track.split(' ')[0]), ['Sweden', 'Sweden', 'Sweden', 'Sweden', 'Alsace', 'Alsace', 'Alsace', 'Greece']);
   assert.deepEqual(st.map((s) => s.day), [1, 1, 1, 1, 2, 2, 2, 3]);
-  assert.equal(new Set(st.slice(0, 4).map((s) => s.track)).size + new Set(st.slice(4, 7).map((s) => s.track)).size, 7, 'different roads in a day');
+  // (set by hand, the user's picks: SS1 = SS3 and SS5 = SS7, the same road in other conditions, the stage between on its roads)
+  const id = Object.fromEntries(cat.rallies.flatMap((r) => r.stages.map((x) => [x.track, x.stageId])));
+  assert.deepEqual(st.map((s) => id[s.track]), ['SwedenS1VargasenCut3Forward', 'SwedenS1VargasenCut2Reverse', 'SwedenS1VargasenCut3Forward',
+    'SwedenS3FredriksbergCut2Forward', 'AlsaceS2MunsterShort2Forward', 'AlsaceS2MunsterFullReverse', 'AlsaceS2MunsterShort2Forward', 'GreeceS3ElatiaFullReverse']);
+  assert.deepEqual(st.map((s) => s.weather), ['Clear', 'LightCloud', 'LightSnow', 'HeavyCloud', 'Clear', 'HeavyCloud', 'HeavyRain', 'Clear']);
+  assert.notEqual(st[0].time, st[2].time, 'SS3 later in the day than SS1');
+  assert.notEqual(st[4].time, st[6].time, 'SS7 later in the day than SS5');
   assert.deepEqual(st.map((s, i) => (s.service ? i + 1 : null)).filter(Boolean), [1, 5, 8], 'a park before each day');
   // (the user: 60 after Sweden, 90 after Alsace; before SS1 the short one)
   assert.deepEqual([0, 4, 7].map((i) => st[i].zone || 'default'), ['short', 'default', 'long']);
   assert.equal(st[7].power, true);
-  const greece = cat.rallies.find((r) => r.name === 'Greece').stages;
-  assert.equal(st[7].track, [...greece].sort((a, b) => (b.lengthM || 0) - (a.lengthM || 0) || (a.track < b.track ? -1 : 1))[0].track, 'Greece\'s longest');
-  assert.ok(!st.slice(4).some((s) => /SNOW|BLIZZARD/.test(s.weather)), 'snow only in Sweden');
+  // (Zeli - Elatia, 11.7 km, Greece's longest on the live routes, 21 Dec 2026; this test's roads are all 6 km)
+  // (a road set by hand missing from the game's list: no route at all, rather than a wrong one)
+  const less = { ...cat, rallies: cat.rallies.map((r) => (r.name === 'Alsace' ? { ...r, stages: r.stages.filter((x) => x.stageId !== 'AlsaceS2MunsterShort2Forward') } : r)) };
+  assert.equal(preseasonStages(less), null);
 });
 
 test('what it pays: €5,000 to finish, P1 €10,000 down €100 a place to P100, the Power Stage P1 €2,000 to P20 €100', () => {

@@ -104,7 +104,7 @@ mode". One rally before the first season (`PRESEASON` in `server/src/careerdata.
 
 | | |
 |---|---|
-| Route | 8 stages, a country a day: **Sweden** ×4, **Alsace** ×3, **Greece** ×1, the **Power Stage**, Greece's longest road. Winter weather (snow only in Sweden). |
+| Route | 8 stages, a country a day, set by hand (`PRESEASON.days[].roads`, by the game's stage id; the user: "one sweden should be (ss1 and ss3) the same, but different conditions", then the same in Alsace): **Sweden** SS1 Vargåsvägen South (clear, 09:30), SS2 Ransbysätter West (light clouds, 11:00), SS3 Vargåsvägen South again (light snow, 14:00), SS4 Yxtjärnshöjden East (clouds, 15:30); **Alsace** SS5 Sommet (clear, 09:00), SS6 Descente (clouds, 12:30), SS7 Sommet again (rain, 18:00); **Greece** SS8 Zeli - Elatia (11.7 km, Greece's longest, clear, 14:00), the **Power Stage**. Live event 943's stages were replaced by hand to this (no entries yet). |
 | Service Parks | After Sweden **60 min**, after Alsace (before the Power Stage) **90 min** (the user: "60 then 90"); before SS1 the short one, 30 min (a new car; the game makes a park each day). The game's own parks (`zone`: Short 30, Default 60, Long 90). |
 | Rules | Hardcore Mode, no respawn, one superrally (30 minutes a stage missed): `CAREER_RULES`. |
 | Open | **Monday 21 December 2026** (the user: "open from tomorrow 00:00 utc", then "Switch the rally to today actually"; made by the cron's first run with `CAREER_FROM` set, open from then; live event 943 moved by hand to 21 Dec 00:00 UTC) until **Friday 1 January 2027, 00:00 UTC**; settled by the cron after it closes. |

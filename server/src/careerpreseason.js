@@ -28,6 +28,14 @@ export function preseasonStages(cat, rand = seeded(PRESEASON.key)) {
   for (const [i, day] of PRESEASON.days.entries()) {
     const r = cat.rallies.find((x) => x.name === day.rally);
     const pool = r ? r.stages.map((x) => ({ track: x.track, stageId: x.stageId, lengthM: x.lengthM })) : [];
+    if (day.roads) {                                    // (set by hand, by the game's stage id: each road there, else no route)
+      const byId = new Map(pool.filter((x) => x.stageId).map((x) => [x.stageId, x.track]));
+      if (!day.roads.every((x) => byId.has(x.stageId))) return null;
+      const set = day.roads.map((x, j) => ({ track: byId.get(x.stageId), day: i + 1, service: j === 0, weather: x.weather, time: x.time }));
+      if (day.zone) set[0].zone = day.zone;
+      out.push(...set);
+      continue;
+    }
     const weather = careerWeather(day.rally, 0, rand);
     const template = Array.from({ length: day.stages }, (_, j) => ({ day: i + 1, service: j === 0, weather, time: hhmm(10 * 60 + j * 25) }));
     const picks = day.longest
