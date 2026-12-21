@@ -349,7 +349,7 @@ export function careerPage(env, now = Date.now(), on = true) {
 
   <div class="tp" id="t-sponsor">
   <section class="sec"><h2>${esc(t('Your sponsor, your target, your rival'))}</h2>
-    <p class="lead">${esc(t('You pick one of three sponsors each season. The sponsor pays you for every rally you finish. Before each rally you get a target, based on your pace in your group, and a rival, the driver closest to your pace. Both pay a bonus. Missing one costs nothing. You keep the same rival all season. If they skip a rally, the next closest driver stands in.'))}</p>
+    <p class="lead">${esc(t('You pick one of three sponsors each season. The sponsor pays you for every rally you finish. Before each rally you get a target, based on your pace in your group, and a rival, the driver closest to your pace. Both pay a bonus. Missing one costs nothing. You keep the same rival all season. If they don\'t drive a rally and you finish it, you beat them.'))}</p>
     <p class="note">${esc(t('Example for a driver expected to finish P14 of 30:'))}</p>
     <div class="cards">${offers}</div>
     <div class="cards" style="margin-top:8px">${brands}</div></section>

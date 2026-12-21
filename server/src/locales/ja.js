@@ -4346,5 +4346,6 @@ export default {
  "Sponsor": "スポンサー",
  "Dealer & packs": "ディーラーとパック",
  "Auction house": "オークションハウス",
- "Seasons of rallies with your own cars, money and sponsor. Five tiers from Rookie to World, with promotion and relegation. The first season starts on Tuesday 5 January 2027. You don't need a licence.": "自分の車、資金、スポンサーで戦うラリーのシーズン。Rookie から World まで 5 つのティア、昇格と降格あり。最初のシーズンは 2027 年 1 月 5 日（火）開幕。ライセンスは不要です。"
+ "Seasons of rallies with your own cars, money and sponsor. Five tiers from Rookie to World, with promotion and relegation. The first season starts on Tuesday 5 January 2027. You don't need a licence.": "自分の車、資金、スポンサーで戦うラリーのシーズン。Rookie から World まで 5 つのティア、昇格と降格あり。最初のシーズンは 2027 年 1 月 5 日（火）開幕。ライセンスは不要です。",
+ "You pick one of three sponsors each season. The sponsor pays you for every rally you finish. Before each rally you get a target, based on your pace in your group, and a rival, the driver closest to your pace. Both pay a bonus. Missing one costs nothing. You keep the same rival all season. If they don't drive a rally and you finish it, you beat them.": "毎シーズン3社のスポンサーから1社を選びます。スポンサーは完走したラリーごとに支払います。各ラリーの前に、グループ内のペースに基づくターゲットと、ペースが最も近いドライバーであるライバルが決まります。どちらもボーナスあり。達成できなくても損はありません。ライバルはシーズン中ずっと同じです。ライバルがラリーを欠場し、あなたが完走すれば、ライバルに勝ったことになります。"
 };

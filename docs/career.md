@@ -461,7 +461,7 @@ Northwind) or National and up (Marlow, Granite).
   (`career_goals`): never harder after, easier when more drivers turn up than it was worked out for.
 - **The rival**: the season's, the neighbour by rating in the group, each the other's (`pairRivals`, as the groups are
   dealt; a driver joining later gets the closest). Beaten: finished ahead of them, or finished when they didn't; neither
-  finished: a draw. A rival who never started is stood in for at the close by the starter closest in rating. The season's
+  finished: a draw. Nobody stands in for a rival who doesn't drive a rally (the user, 21 Dec 2026: "no stand in. if you win a rally where the other driver doesnt take part, youre lucky ansd u get money"): finishing it beats them. The season's
   score counts the real rival only. The page shows the gap over the stages both have driven.
 - Missing either costs nothing but its bonus.
 

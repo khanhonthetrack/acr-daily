@@ -22,7 +22,7 @@ import { CAREER, CHAMPS, champMoved, champOf, carFitsChamp, carsOfChamp, careerW
   PRESEASON, preseasonPay } from './careerdata.js';
 import { makePreseason, preseasonOut } from './careerpreseason.js';
 import { contextsOf, mediaQuestions, pressOut, promisesOf, promisesPct, quotesOf, readAnswers, roundQuestions } from './careerpress.js';
-import { closest, offerKeyOf, signSponsor, sponsorOut } from './careersponsor.js';
+import { offerKeyOf, signSponsor, sponsorOut } from './careersponsor.js';
 import { calendarLinks } from './careercal.js';
 import { makeSides, payText, sidesOut } from './careersides.js';
 import { auctionOut, chassisText, closeAuctions, houseWeek, listCar, loanBackStmts, placeBid, relistHouse, sellToHouse, storiesOf,
@@ -279,7 +279,7 @@ const surfaceOf = (rally) => SURFACE[String(rally || '').split(' · ')[0]] || 'G
 /** A rally closed (or an off week's side event): each career driver's facts and money (prize money; the sponsor's: the
  *  finish, the target, the rival), news and, after a championship rally, the press; once. A championship rally is placed
  *  within each driver's group: its own field, positions and purse (ROAD TO PRO, the user, 14 Dec 2026). A rival who
- *  didn't start is stood in for by the starter closest in rating. */
+ *  didn't drive it is beaten by a driver who finished it (no one stands in: the user, 21 Dec 2026). */
 export async function settleRound(env, round, now) {
   const x0 = (await eventsStandings(env, [round.event_id], now)).get(round.event_id);
   if (!x0) { await env.DB.prepare('UPDATE career_rounds SET settled = ? WHERE event_id = ?').bind(now, round.event_id).run(); return 0; }
@@ -290,7 +290,7 @@ export async function settleRound(env, round, now) {
   const champRound = round.kind === 'round';
   const pre = round.kind === 'preseason';               // (src/careerpreseason.js: one field, everyone)
   const inCareer = new Set(res.map((r) => r.steam_id));
-  // a championship rally: every group's field (with the ratings, for a stand-in rival), each driver's goals and sponsor
+  // a championship rally: every group's field (with the ratings and rivals), each driver's goals and sponsor
   const form = { members: new Map() };
   const groupOf = new Map(), views = new Map();
   let goals = new Map(), offers = new Map();
@@ -353,15 +353,13 @@ export async function settleRound(env, round, now) {
       const eased = came.length > g.field ? targetOf(offer, expectedPlace(came, (form.members.get(sid) || { rating: 1500 }).rating, [], came.length), came.length) : 0;
       f.target = Math.max(targetOf(offer, g.expected, g.field), eased);
       f.targetMet = finished && pos <= f.target;
-      // the rival, or who stands in for them; ahead of them: finished, and they behind or out (neither finished: a draw)
+      // the season's rival, the same all season, no one standing in (the user, 21 Dec 2026: "no stand in. if you win a
+      // rally where the other driver doesnt take part, youre lucky ansd u get money"): ahead of them = finished, and they
+      // behind, out or not there at all; neither finished: a draw
       const mine = g.rival || (form.members.get(sid) || {}).rival;
       rivalRow = mine && rows.find((y) => y.steamId === mine);
-      if (!rivalRow) {
-        const st = closest(form, sid, rows.map((y) => y.steamId));
-        rivalRow = st ? rows.find((y) => y.steamId === st) : null;
-        f.standIn = !!rivalRow;
-      }
-      f.rival = rivalRow ? rivalRow.steamId : null;
+      f.rival = mine || null;
+      f.rivalAway = !!mine && !rivalRow;
       const theyFinished = rivalRow && rivalRow.status === 'finished';
       // what was said to the press before this rally was started: counted here, once
       const words_ = (said.get(sid) || []).filter((p) => p.done <= r.started);
@@ -372,13 +370,15 @@ export async function settleRound(env, round, now) {
           return !y ? null : finished && (y.status !== 'finished' || y.rank > row.rank);
         });
       }
-      f.rivalBeaten = !rivalRow || (!finished && !theyFinished) ? null : finished && (!theyFinished || rivalRow.rank > row.rank);
+      // (no rival: nothing to beat; the rival not there: beaten if I finished, else a draw)
+      f.rivalBeaten = !f.rival ? null : f.rivalAway ? (finished ? true : null)
+        : (!finished && !theyFinished) ? null : finished && (!theyFinished || rivalRow.rank > row.rank);
       if (finished) {
         pays.push({ kind: 'finish', amount: pay.finish, ref: `finish:${ev.id}` });
         const prize = prizeOf(pos, purseOf(round.tier, finishers.length, isFinale(round.no)));
         if (prize) pays.push({ kind: 'prize', amount: prize, ref: `prize:${ev.id}`, note: `P${pos}` });
         if (f.targetMet) pays.push({ kind: 'target', amount: pay.target, ref: `target:${ev.id}`, note: `P${f.target} or better` });
-        if (f.rivalBeaten) pays.push({ kind: 'rival', amount: pay.rival, ref: `rival:${ev.id}`, note: rivalRow.name });
+        if (f.rivalBeaten) pays.push({ kind: 'rival', amount: pay.rival, ref: `rival:${ev.id}`, note: rivalRow ? rivalRow.name : 'your rival didn\'t drive it' });
         // the interview's % of the sponsor's pay: more, or less (never more than it: PRESS.max)
         const sum = pays.filter((p) => p.kind !== 'prize').reduce((a, p) => a + p.amount, 0);
         if (f.press) pays.push({ kind: 'press', amount: Math.round(sum * f.press / 100), ref: `press:${ev.id}`, note: `${f.press > 0 ? '+' : ''}${f.press} % of the sponsor's pay` });
@@ -389,8 +389,8 @@ export async function settleRound(env, round, now) {
           stmts.push(...useStmts(env, sid, [{ id: deal.id, n: 1 }], now, `bonus:${ev.id}`));
         }
       }
-      words = `. Target P${f.target}: ${f.targetMet ? 'met' : 'missed'}${rivalRow && f.rivalBeaten != null
-        ? `; ${rivalRow.name}${f.standIn ? ' (standing in for your rival)' : ''} ${f.rivalBeaten ? 'beaten' : 'was ahead'}` : ''}${finished && f.press ? `. Interview: ${f.press > 0 ? '+' : ''}${f.press} %` : ''}`;
+      words = `. Target P${f.target}: ${f.targetMet ? 'met' : 'missed'}${f.rivalAway && f.rivalBeaten ? '; your rival didn\'t drive it: beaten'
+        : rivalRow && f.rivalBeaten != null ? `; ${rivalRow.name} ${f.rivalBeaten ? 'beaten' : 'was ahead'}` : ''}${finished && f.press ? `. Interview: ${f.press > 0 ? '+' : ''}${f.press} %` : ''}`;
     }
     const earned = pays.reduce((a, p) => a + p.amount, 0);
     for (const p of pays) stmts.push((p.amount < 0 ? costStmt : payStmt)(env, sid, round.season, p.kind, p.amount, p.ref, ev.id, p.note, now));

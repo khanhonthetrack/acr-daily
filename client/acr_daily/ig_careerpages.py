@@ -589,15 +589,17 @@ def _goals(d, w):
         sc = rv.get('score') or {}
         gap = g.get('gap')
         if last:
+            # (one rival all season, no one standing in: the user, 21 Dec 2026, "if you win a rally where the other driver
+            # doesnt take part, youre lucky ansd u get money")
             line = _('Last rally: a draw.') if last.get('rivalBeaten') is None else \
-                (_('Last rally your rival didn\'t drive. The next closest driver stood in.') if last.get('standIn') else
+                (_('Last rally your rival didn\'t drive: you finished, so you beat them.') if last.get('rivalAway') else
                  _('Last rally you finished ahead.') if last.get('rivalBeaten') else _('Last rally your rival finished ahead.'))
         elif gap:
             line = (_('You lead by %s after SS%d.') if gap['ms'] < 0 else _('You are %s behind after SS%d.')) % (_secs(gap['ms']).lower(), gap['stages'])
         elif rv.get('started'):
             line = _('Your rival has set times.')
         else:
-            line = _('Not started yet. If they don\'t drive, the next closest driver stands in.')
+            line = _('Not started yet. If they don\'t drive this rally, finish it and you beat them.')
         rbox = _panel(_head(_('your rival'), txt(_('THIS SEASON  %d - %d') % (sc.get('me', 0), sc.get('them', 0)), 16, 'bold', WHITE, sp=60)),
                       row(txt(_('BEAT %s') % (rv.get('name') or '').upper(), 44 if len(rv.get('name') or '') < 13 else 30, 'bold', WHITE, wrap=True, fill=1),
                           mark(last.get('rivalBeaten') if last else None), va='c'),

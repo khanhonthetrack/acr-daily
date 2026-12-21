@@ -4346,5 +4346,6 @@ export default {
  "Sponsor": "赞助商",
  "Dealer & packs": "经销商与卡包",
  "Auction house": "拍卖行",
- "Seasons of rallies with your own cars, money and sponsor. Five tiers from Rookie to World, with promotion and relegation. The first season starts on Tuesday 5 January 2027. You don't need a licence.": "用自己的赛车、资金和赞助商参加拉力赛季。从 Rookie 到 World 共五个级别，有升级和降级。第一个赛季于 2027 年 1 月 5 日（星期二）开始。无需执照。"
+ "Seasons of rallies with your own cars, money and sponsor. Five tiers from Rookie to World, with promotion and relegation. The first season starts on Tuesday 5 January 2027. You don't need a licence.": "用自己的赛车、资金和赞助商参加拉力赛季。从 Rookie 到 World 共五个级别，有升级和降级。第一个赛季于 2027 年 1 月 5 日（星期二）开始。无需执照。",
+ "You pick one of three sponsors each season. The sponsor pays you for every rally you finish. Before each rally you get a target, based on your pace in your group, and a rival, the driver closest to your pace. Both pay a bonus. Missing one costs nothing. You keep the same rival all season. If they don't drive a rally and you finish it, you beat them.": "每个赛季你从三个赞助商中选一个。你完成的每场拉力赛赞助商都会付钱。每场拉力赛前，你会得到一个指标（根据你在组内的速度）和一个对手（速度最接近你的车手）。两者都有奖金。没达到也不扣钱。整个赛季对手不变。如果对手缺席某场拉力赛而你完赛，就算你赢了对手。"
 };

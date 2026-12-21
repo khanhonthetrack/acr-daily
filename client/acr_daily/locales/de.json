@@ -3971,5 +3971,7 @@
  "Finish the rally": "Beende die Rallye",
  "Example: win the rally and the Power Stage = %s. Finish 50th = %s.": "Beispiel: Rallye und Power Stage gewinnen = %s. Als 50. ankommen = %s.",
  "Until Season 1 starts on %s you have what you earn: your licence medals and the Warm-Up. Then you get your start money: %s in Rookie, more if your driver rating places you in a higher tier (up to %s in World).": "Bis Saison 1 am %s beginnt, hast du, was du verdienst: deine Lizenzmedaillen und das Warm-Up. Dann bekommst du dein Startkapital: %s in Rookie, mehr, wenn dich dein Fahrer-Rating in eine höhere Stufe bringt (bis %s in World).",
- "When Season 1 starts you get your start money: %s in Rookie, more if your driver rating places you in a higher tier.": "Wenn Saison 1 beginnt, bekommst du dein Startkapital: %s in Rookie, mehr, wenn dich dein Fahrer-Rating in eine höhere Stufe bringt."
+ "When Season 1 starts you get your start money: %s in Rookie, more if your driver rating places you in a higher tier.": "Wenn Saison 1 beginnt, bekommst du dein Startkapital: %s in Rookie, mehr, wenn dich dein Fahrer-Rating in eine höhere Stufe bringt.",
+ "Last rally your rival didn't drive: you finished, so you beat them.": "Letzte Rallye ist dein Rivale nicht gefahren: Du hast sie beendet, also hast du ihn geschlagen.",
+ "Not started yet. If they don't drive this rally, finish it and you beat them.": "Noch nicht gestartet. Fährt er diese Rallye nicht, beende sie und du hast ihn geschlagen."
 }

@@ -431,7 +431,7 @@ async function within50(count, p) {
   return r;
 }
 
-test('target and rival: paired as the season starts, kept once seen, paid when met; a rival who stays away is stood in for', async () => {
+test('target and rival: paired as the season starts, kept once seen, paid when met; a rival who stays away is beaten by finishing', async () => {
   const { env, db, count } = setup();
   const [, , CAL, DAN] = DRIVERS;
   const four = [ANN, BEN, CAL, DAN];
@@ -479,18 +479,27 @@ test('target and rival: paired as the season starts, kept once seen, paid when m
   await settleRound(env, db.prepare('SELECT * FROM career_rounds WHERE event_id = ?').get(ev.event_id), ev.closes + H);
   const facts = (s) => JSON.parse(db.prepare('SELECT facts FROM career_results WHERE event_id = ? AND steam_id = ?').get(ev.event_id, s).facts);
   const kinds = (s) => Object.fromEntries(db.prepare("SELECT kind, amount FROM career_ledger WHERE steam_id = ? AND event_id = ? AND amount > 0").all(s, ev.event_id).map((r) => [r.kind, r.amount]));
-  assert.deepEqual([facts(BEN).target, facts(BEN).targetMet, facts(BEN).rivalBeaten, !!facts(BEN).standIn], [1, true, true, false]);
+  assert.deepEqual([facts(BEN).target, facts(BEN).targetMet, facts(BEN).rivalBeaten, !!facts(BEN).rivalAway], [1, true, true, false]);
   assert.deepEqual([kinds(BEN).finish, kinds(BEN).target, kinds(BEN).rival], [1000, 2000, 750]);
   // (Ann: no sponsor picked, the Fair one: P1 by rating, P2 asked; met; beaten by Ben)
   assert.deepEqual([facts(ANN).target, facts(ANN).targetMet, facts(ANN).rivalBeaten], [2, true, false]);
   assert.deepEqual([kinds(ANN).target, kinds(ANN).rival], [1000, undefined]);
-  assert.deepEqual([facts(CAL).rival, facts(CAL).standIn, facts(CAL).rivalBeaten], [BEN, true, false], 'Dan never started: Ben, the closest in rating, stands in');
+  // (Dan, Cal's rival, never started: no one stands in, Cal finished, so beat him and is paid for it; the user, 21 Dec
+  // 2026: "no stand in. if you win a rally where the other driver doesnt take part, youre lucky ansd u get money")
+  assert.deepEqual([facts(CAL).rival, facts(CAL).rivalAway, facts(CAL).rivalBeaten, facts(CAL).standIn], [DAN, true, true, undefined]);
+  assert.equal(kinds(CAL).rival, 750);
+  assert.ok(db.prepare("SELECT 1 FROM career_news WHERE steam_id = ? AND text LIKE '%your rival didn''t drive it: beaten%'").get(CAL));
   // the score against the rival; the next rally's field: the three who came
   const e2 = roundOf(db, 'rookie-m', 2);
   o = await ok(career(env, BEN, '/api/career', null, e2.opens + H));
   assert.deepEqual(o.sponsor.goal.rival.score, { me: 1, them: 0 });
   assert.equal(o.sponsor.goal.field, 3);
-  assert.deepEqual((await ok(career(env, CAL, '/api/career', null, e2.opens + H))).sponsor.goal.rival.score, { me: 0, them: 0 }, 'a stand-in doesn\'t count');
+  const cal = (await ok(career(env, CAL, '/api/career', null, e2.opens + H))).sponsor;
+  assert.deepEqual(cal.goal.rival.score, { me: 1, them: 0 }, 'a rally the rival missed: won');
+  assert.equal(cal.goal.rival.steamId, DAN, 'the same rival all season');
+  // (between the rallies: the last one's goals, the rival not there and beaten)
+  const between = (await ok(career(env, CAL, '/api/career', null, ev.closes + 2 * H))).sponsor.last;
+  assert.deepEqual([between.rivalBeaten, between.rivalAway], [true, true]);
   // a driver joining now: a rival all the same
   rookies(db, DRIVERS[4]);
   await ok(career(env, DRIVERS[4], '/api/career/start', {}, e2.opens + H));

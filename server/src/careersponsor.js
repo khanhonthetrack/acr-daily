@@ -110,7 +110,7 @@ export async function beforeStart(env, d, round, now) {
   await goalOf(env, d, round, now);
 }
 
-/** The season's score against the rival from a driver's settled facts: {me, them} (stand-ins and draws left out). */
+/** The season's score against the rival from a driver's settled facts: {me, them} (draws left out; a rally they didn't drive and I finished: mine; the stand-ins of before 21 Dec 2026 left out). */
 export function rivalScore(facts, rival) {
   const mine = facts.filter((f) => f && f.rival === rival && !f.standIn && f.rivalBeaten != null);
   return { me: mine.filter((f) => f.rivalBeaten).length, them: mine.filter((f) => !f.rivalBeaten).length };
@@ -132,7 +132,7 @@ export function gapTo(view, sid, rival) {
 /** The sponsor as a driver sees it: {signed ({key, name, color, offer, offerName, pay}) or null, offers (none signed yet:
  *  the three, each with its pay and the target it would set now), season, goal (this rally's, or the season's so far:
  *  {target, expected, field, rival {steamId, name, score, started}, gap, eventId}), last (my last
- *  rally's goals once settled: {target, targetMet, rivalBeaten, standIn})}.
+ *  rally's goals once settled: {target, targetMet, rivalBeaten, rivalAway (they didn't drive it)})}.
  *  ds: the deal season's index; s: the season; round: the rally open (career_rounds row) or null; view: its group's results;
  *  facts: my settled facts of the season ([{event_id, facts}]). */
 export async function sponsorOut(env, d, { ds, dsName, s, round, view, facts, now }) {
@@ -158,7 +158,7 @@ export async function sponsorOut(env, d, { ds, dsName, s, round, view, facts, no
       rival: rival ? { steamId: rivalSid, name: rival.name, score: rivalScore(facts.map((r) => r.facts), rivalSid), started: !!row,
         status: row ? row.status : null } : null,
       gap: rival && view ? gapTo(view, d.steam_id, rivalSid) : null },
-    last: done ? { target: done.target, targetMet: !!done.targetMet, rivalBeaten: done.rivalBeaten ?? null, standIn: !!done.standIn } : null,
+    last: done ? { target: done.target, targetMet: !!done.targetMet, rivalBeaten: done.rivalBeaten ?? null, rivalAway: !!done.rivalAway } : null,
   };
 }
 export { OFFERS };

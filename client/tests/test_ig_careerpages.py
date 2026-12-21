@@ -232,8 +232,8 @@ class Pages(unittest.TestCase):
         d = load('settled')                                    # (between rallies: how the last one's went)
         self.assertIn('DONE', texts(self.draw(Ig(d), 'event')))
         for last, line in (({'target': 2, 'targetMet': True, 'rivalBeaten': True, 'standIn': False}, 'Last rally you finished ahead.'),
-                           ({'target': 2, 'targetMet': False, 'rivalBeaten': False, 'standIn': True},
-                            'Last rally your rival didn\'t drive. The next closest driver stood in.'),
+                           ({'target': 2, 'targetMet': True, 'rivalBeaten': True, 'rivalAway': True},   # (no stand-in: 21 Dec 2026)
+                            'Last rally your rival didn\'t drive: you finished, so you beat them.'),
                            ({'target': 2, 'targetMet': False, 'rivalBeaten': None, 'standIn': False}, 'Last rally: a draw.')):
             e = json.loads(json.dumps(d))
             e['sponsor']['last'] = last
