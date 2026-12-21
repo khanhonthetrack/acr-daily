@@ -10,7 +10,7 @@ week 13 off): each event is that week's Friday to Sunday, and both are off the s
 
 | Season | Weekends |
 |---|---|
-| Preseason (not counted) | 18–20 Dec (Gravel Shakedown: Wales → Greece), 25–27 Dec (Christmas Snow Rally: Sweden → Monte Carlo), 1–3 Jan (New Year Rally: Alsace) |
+| Preseason (points and standings for practice; no trophies or badge) | 18–20 Dec (Gravel Shakedown: Wales → Greece), 25–27 Dec (Christmas Snow Rally: Sweden → Monte Carlo), 1–3 Jan (New Year Rally: Alsace) |
 | Season 1 | 8 Jan – 28 Mar 2027 (off 2–4 Apr) |
 | Season 2 | 9 Apr – 27 Jun 2027 (calendar to come) |
 | Season 3 | 9 Jul – 26 Sep 2027 (calendar to come) |

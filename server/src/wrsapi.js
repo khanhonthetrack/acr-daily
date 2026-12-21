@@ -34,7 +34,7 @@ const timeLabel = (hhmm) => {
 function roundOut(r, now, art) {
   const open = revealed(r, now);
   const state = now < r.from ? 'upcoming' : now < r.sessions[0].starts ? 'itinerary' : now < r.ends ? 'live' : 'final';
-  return { season: r.season, no: r.no, id: r.id, counts: r.counts, name: r.name, tag: r.tag, accent: r.accent, about: r.about,
+  return { season: r.season, no: r.no, id: r.id, counts: r.counts, scored: r.scored, name: r.name, tag: r.tag, accent: r.accent, about: r.about,
     // (its length and stages only once its itinerary is out: a total says something of them too)
     from: r.from, ends: r.ends, places: r.places, surfaces: r.surfaces, km: open ? r.km : null, state, revealed: open,
     art: `${art}/${r.id}.jpg`, page: `/wrs/${r.id}`,
@@ -86,7 +86,7 @@ export async function seasonData(env, seasonNo, me, now) {
   const started = rounds.filter((r) => now >= r.sessions[0].starts);
   const cls = await classifyRounds(env, started, pub, now);
   const art = wrsArt(env);
-  const table = season.counts ? standings(started.map((r) => ({ no: r.no, rows: cls.get(r.no) || [] }))) : [];
+  const table = season.scored ? standings(started.map((r) => ({ no: r.no, rows: cls.get(r.no) || [] }))) : [];
   const roundsOut = rounds.map((r) => {
     const o = roundOut(r, now, art);
     for (const x of o.sessions) {
@@ -108,10 +108,10 @@ export async function seasonData(env, seasonNo, me, now) {
         breakMin: WRS.breakMs / 60000, serviceMin: WRS.serviceMs / 60000, serviceAfter: WRS.serviceAfter, dnfMin: WRS.dnfMs / 60000,
         bestOf: WRS.bestOf, countRounds: WRS.countRounds, points: WRS.points, prize: WRS.prize, hardcore: true, assists: 'off',
         powerStage: WRS.power + 1, powerPoints: WRS.powerPoints, zones: WRS.zones, days: 3 } },
-    season: { no: season.no, name: season.name, counts: season.counts, from: season.from,
+    season: { no: season.no, name: season.name, counts: season.counts, scored: !!season.scored, from: season.from,
       to: season.from + (season.weeks - 1) * 7 * 86400000 + 2 * 86400000, calendar: rounds.length > 0 },
     seasons: SEASONS.map((s) => ({ no: s.no, name: s.name, from: s.from, to: s.from + (s.weeks - 1) * 7 * 86400000 + 2 * 86400000,
-      counts: s.counts, calendar: roundsOf(s.no).length > 0 })),
+      counts: s.counts, scored: !!s.scored, calendar: roundsOf(s.no).length > 0 })),
     rounds: roundsOut, next: next ? next.id : null,
     standings: table.slice(0, 300).map((d) => ({ place: d.place, steamId: d.steamId, name: d.name, country: d.country, avatar: d.avatar,
       points: d.points, wins: d.wins, rounds: d.rounds })),
@@ -138,10 +138,10 @@ export async function roundData(env, season, no, me, now) {
   }
   const rounds = roundsOf(season);
   return withTeams(env, { now, series: { name: WRS.name, art, logo: `${art}/logo.png`, cars: WRS.cars }, round: o,
-    season: { no: season, name: (seasonOf(season) || {}).name, counts: r.counts },
+    season: { no: season, name: (seasonOf(season) || {}).name, counts: r.counts, scored: r.scored },
     prev: no > 1 ? rounds[no - 2].id : null, next: no < rounds.length ? rounds[no].id : null,
-    classification: (cls || []).map((d) => ({ place: d.place, points: r.counts ? d.points : 0, steamId: d.steamId, name: d.name,
-      eventPoints: r.counts ? d.eventPoints : 0, powerPoints: r.counts ? d.powerPoints : 0, powerMs: d.powerMs, powerPlace: d.powerPlace,
+    classification: (cls || []).map((d) => ({ place: d.place, points: r.scored ? d.points : 0, steamId: d.steamId, name: d.name,
+      eventPoints: r.scored ? d.eventPoints : 0, powerPoints: r.scored ? d.powerPoints : 0, powerMs: d.powerMs, powerPlace: d.powerPlace,
       country: d.country, avatar: d.avatar, car: d.car, scoreMs: d.scoreMs, average: d.average,
       starts: d.starts.map((x) => ({ label: x.label, totalMs: x.totalMs, stages: x.stages, finished: x.finished, eventId: x.eventId, car: x.car })) })),
     me: { signedIn: !!me } });
