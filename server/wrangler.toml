@@ -93,8 +93,9 @@ HC_REMIXER_NEXT_FROM = "2026-12-12"
 HARDCORE_TESTERS = "76561198051420773"
 HARDCORE_TESTERS_FROM = "2026-12-02"
 # CAREER (src/career.js, docs/career.md): the first day its championships run (their leagues and rounds made by the cron,
-# GET /api/career answered); empty = off. The seasons count from CAREER_EPOCH (ms; empty: Monday 7 Dec 2026, Winter 2027).
-CAREER_FROM = ""
+# GET /api/career answered); empty = off. The seasons count from CAREER_EPOCH (ms; empty: Tuesday 5 Jan 2027, Winter 2027).
+# On from 21 Dec 2026 (the user: "Set career from now"): the preseason first, the New Year Warm-Up (src/careerpreseason.js)
+CAREER_FROM = "2026-12-21"
 # Live rallies, the app's RANKED (src/liverallies.js, docs/ranked-and-custom.md): from this day (YYYY-MM-DD, its 00:00
 # UTC) or this time (YYYY-MM-DDTHH:MM:SSZ: the first session, Rally2's) a session every hour, the four series (Rally2,
 # Rally4 Junior Cup, Group 4 Classics, Sixties Heroes) in turn: sign-up 30 minutes before the hour, the rally drawn at
