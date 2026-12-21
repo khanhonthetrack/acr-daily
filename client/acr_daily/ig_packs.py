@@ -27,7 +27,8 @@ STAGE_W, STAGE_H = PAGE_W, 866
 PACK_C = {'bronze': 'E9A86B', 'silver': 'DDE5F0', 'gold': 'FFD84A'}
 GRADE_C = {'common': 'C5CDD9', 'rare': '7CC4FF', 'epic': 'D68BFF'}
 GRADE = {'common': _('COMMON'), 'rare': _('RARE'), 'epic': _('EPIC')}
-STATE = {'new': _('BRAND NEW'), 'wreck': _('WRECK'), 'worn': _('WORN'), 'good': _('GOOD SHAPE'), 'works': _('EX-WORKS')}
+# ('worn': not WORN, PROFILE's word for a look worn, one English text with one translation: found translating, 21 Dec 2026)
+STATE = {'new': _('BRAND NEW'), 'wreck': _('WRECK'), 'worn': _('WELL USED'), 'good': _('GOOD SHAPE'), 'works': _('EX-WORKS')}
 NAME = {'cash': _('CASH'), 'garage': _('GARAGE'), 'service': _('SERVICE PARK'), 'truck': _('RECOVERY TRUCK'), 'dealer': _('DEALER'),
         'borrow': _('HISTORIC CAR'), 'contract': _('BETTER CONTRACT'), 'car': _('A CAR')}
 TIERS = ('rookie', 'club', 'national', 'continental', 'world')

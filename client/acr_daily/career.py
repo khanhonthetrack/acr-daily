@@ -19,8 +19,10 @@ PART_NAMES = {'Engine': _('Engine'), 'GearBox': _('Gearbox'), 'Radiator': _('Rad
               'Exhaust': _('Exhaust'), 'Clutch': _('Clutch'), 'Bodywork': _('Bodywork'), 'WindShield': _('Windscreen'), 'Gauge': _('Gauges'),
               'FrontLights': _('Front lights'), 'RearLights': _('Rear lights'), 'AdditionalLights': _('Extra lights')}
 PART_KINDS = (('WheelGeometry', _('Geometry')), ('Suspension', _('Suspension')), ('Brake', _('Brake')), ('Differential', _('Differential')))
-CORNERS = (('FrontLeft', _('FL')), ('FrontRight', _('FR')), ('RearLeft', _('RL')), ('RearRight', _('RR')), ('Front', _('front')), ('Rear', _('rear')),
-           ('Center', _('centre')))
+CORNERS = (('FrontLeft', _('FL')), ('FrontRight', _('FR')), ('RearLeft', _('RL')), ('RearRight', _('RR')))
+# (the differentials named whole: 'front' alone is WATCH's word for the car in the lead, one English text with one
+# translation; found translating, 21 Dec 2026)
+DIFFS = (('Front', _('Front differential')), ('Rear', _('Rear differential')), ('Center', _('Centre differential')))
 LEDGER_NAMES = {
     'start': _('Savings'), 'finish': _('Sponsor: finish'), 'target': _('Sponsor: target'), 'rival': _('Sponsor: rival'),
     'prize': _('Prize money'), 'season': _('Season prize'), 'promotion': _('Promotion'), 'licence': _('Licence'), 'gold': _('Licence gold'),
@@ -43,6 +45,10 @@ def part_name(p):
     """A part's name: 'Gearbox', 'Suspension FL'; one not known here, its own name with its words apart."""
     if p in PART_NAMES:
         return PART_NAMES[p]
+    if 'Differential' in p:
+        whole = next((w for k, w in DIFFS if k in p), None)
+        if whole:
+            return whole
     for key, kind in PART_KINDS:
         if key in p:
             at = next((w for k, w in CORNERS if k in p), '')
