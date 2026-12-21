@@ -288,6 +288,31 @@ test('teams: made, joined with the code, one each, the captaincy handed on, clos
   assert.equal(all.mine, all.teams[0].id);
 });
 
+test('a team\'s description and #labels (#163): the captain writes them, its name kept; bad ones refused', async () => {
+  const { env, db } = fakeD1();
+  players(db, 2);
+  const id = (await call(env, 'POST', '/api/teams', sid(0), { name: 'Bush Bash Rally', tag: 'BBR', color: '#7BE07B' })).data.id;
+  await call(env, 'POST', '/api/teams/join', sid(1), { code: (await call(env, 'GET', '/api/teams/' + id, sid(0))).data.code });
+  let r = await call(env, 'POST', `/api/teams/${id}/edit`, sid(0), { about: 'A team for all Oceanic drivers.\n\n\n\nDiscord: https://discord.gg/x', labels: '#Casual #oceania, casual #for-fun' });
+  assert.equal(r.status, 200);
+  const t = (await call(env, 'GET', '/api/teams/' + id, sid(1))).data;
+  assert.equal(t.about, 'A team for all Oceanic drivers.\n\nDiscord: https://discord.gg/x');
+  assert.deepEqual(t.labels, ['casual', 'oceania', 'for-fun']);
+  assert.equal(t.name, 'Bush Bash Rally');
+  assert.deepEqual((await call(env, 'GET', '/api/teams', null)).data.teams[0].labels, ['casual', 'oceania', 'for-fun']);
+  // the name alone: the words stay
+  assert.equal((await call(env, 'POST', `/api/teams/${id}/edit`, sid(0), { name: 'Bush Bash' })).status, 200);
+  assert.deepEqual((await call(env, 'GET', '/api/teams/' + id, null)).data.labels, ['casual', 'oceania', 'for-fun']);
+  assert.equal((await call(env, 'POST', `/api/teams/${id}/edit`, sid(1), { about: 'mine now' })).status, 403, 'the captain only');
+  assert.equal((await call(env, 'POST', `/api/teams/${id}/edit`, sid(0), { labels: '#a #b #c #d #e #f' })).status, 400, 'five at most');
+  assert.equal((await call(env, 'POST', `/api/teams/${id}/edit`, sid(0), { labels: '#no<b>' })).status, 400);
+  assert.equal((await call(env, 'POST', `/api/teams/${id}/edit`, sid(0), { about: 'x'.repeat(601) })).status, 400);
+  assert.equal((await call(env, 'POST', `/api/teams/${id}/edit`, sid(0), { about: 'we are shit' })).status, 400, 'the word filter');
+  // emptied
+  assert.equal((await call(env, 'POST', `/api/teams/${id}/edit`, sid(0), { about: '', labels: '' })).status, 200);
+  assert.deepEqual({ ...db.prepare('SELECT about, labels FROM teams').get() }, { about: null, labels: null });
+});
+
 test('a styled team: its codes kept, the tag taken whatever its styles, cleared by saving it plain', async () => {
   const { env, db } = fakeD1({ RATING_FROM: '2026-10-01' });
   players(db, 3);

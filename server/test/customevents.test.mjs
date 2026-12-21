@@ -139,6 +139,47 @@ test('its results to its maker\'s website (#153): only the maker sets it and see
   assert.deepEqual(await siteHookTick(f.env, later + 5 * MIN, call, fetchFn), [], 'once');
 });
 
+test('several sessions and a website (#168): one address for all of them, then the results added up after the last', async () => {
+  const { customGroupHookTick } = await import('../src/customevents.js');
+  const { LIMITS } = await import('../src/leagues.js');
+  const f = world();
+  const got = [];
+  const fetchFn = async (u, o) => { got.push({ url: u, headers: o.headers, body: o.body }); return new Response('', { status: 200 }); };
+  const S2 = START + 4 * H;
+  const id = (await custom(f, '/api/custom', ANN, NOW, form({ sessions: [S2], count: 'best' }))).body.id;
+  const [r1, r2] = f.db.prepare('SELECT id, starts, open_ms FROM custom_events ORDER BY starts').all();
+  // set on the second session's page: the first gets it too, the same key
+  const { url, req: rq } = req(`/api/custom/${r2.id}/sitehook`, { url: 'https://cup.example.org/acr' });
+  const set = await customApi(rq, f.env, url.pathname, url, player(f.db, ANN), true, NOW, fetchFn);
+  const body = await set.json();
+  assert.equal(set.status, 200, JSON.stringify(body));
+  assert.equal(body.sessions, 2);
+  const hooks = f.db.prepare('SELECT id, site_hook, site_hook_key FROM leagues WHERE id IN (?, ?) ORDER BY id').all(`cust${r1.id}`, `cust${r2.id}`);
+  assert.equal(hooks.length, 2);
+  assert.ok(hooks.every((h) => h.site_hook === 'https://cup.example.org/acr' && h.site_hook_key === body.siteHook.key));
+  assert.deepEqual((await custom(f, `/api/custom/${r1.id}`, ANN)).body.siteHook, body.siteHook);
+  // the first session run: Ben finishes
+  const evId = (await live(f, `/api/liverallies/cu${r1.id}/${START}/signup`, BEN, NOW, { car: 'Skoda Fabia RS Rally2' })).status === 200
+    && (await live(f, `/api/liverallies/cu${r1.id}/${START}`, BEN, START + MIN)).body.eventId;
+  assert.ok(evId);
+  f.db.prepare(`INSERT INTO league_entries (event_id, steam_id, car, status, done, total_ms, started, updated)
+    VALUES (?, ?, 'Skoda Fabia RS Rally2', 'finished', 2, 610000, 0, 0)`).run(evId, BEN);
+  [300000, 310000].forEach((ms, k) => f.db.prepare(`INSERT INTO league_stage_times (event_id, steam_id, stage_no, time_ms, penalty_ms, created)
+    VALUES (?, ?, ?, ?, 0, 0)`).run(evId, BEN, k, ms));
+  const end = r2.starts + r2.open_ms + LIMITS.graceMs;
+  assert.deepEqual(await customGroupHookTick(f.env, end - MIN, fetchFn), [], 'the last session not over yet');
+  assert.deepEqual(await customGroupHookTick(f.env, end + MIN, fetchFn), [{ group: id, status: 200, done: true }]);
+  const d = got.at(-1);
+  assert.equal(d.url, 'https://cup.example.org/acr');
+  assert.equal(d.headers['X-ACR-Event'], 'custom.group.results');
+  const p = JSON.parse(d.body);
+  assert.equal(p.group.id, id);
+  assert.equal(p.group.count, 'best');
+  assert.deepEqual(p.group.sessions.map((x) => x.no), [1, 2]);
+  assert.deepEqual(p.group.standings.map((x) => [x.place, x.name, x.scoreMs, x.starts.length]), [[1, 'Ben', 610000, 1]]);
+  assert.deepEqual(await customGroupHookTick(f.env, end + 10 * MIN, fetchFn), [], 'once');
+});
+
 test('several sessions, their results added up (#153): how each driver\'s starts count', async () => {
   const { combine, scoreOf, checkGroup, spacedError } = await import('../src/customgroups.js');
   assert.equal(scoreOf([300, 200], 'best2'), 200);

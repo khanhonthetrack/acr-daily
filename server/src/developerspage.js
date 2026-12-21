@@ -106,6 +106,14 @@ X-ACR-Signature: sha256=&lt;hex&gt;
   <p class="note">${esc(t('Check the signature: HMAC-SHA256 of the body with your key, in hex. Answer with any 2xx within 10 seconds. Any other answer is tried again every 5 minutes for a day, with the same delivery id. 410 Gone disconnects the address.'))}</p>
   <pre>// Node
 const ok = 'sha256=' + crypto.createHmac('sha256', KEY).update(rawBody).digest('hex') === req.headers['x-acr-signature'];</pre>
+  <p class="note">${esc(t("A CUSTOM event in several sessions has one address and key for all its sessions. Each session's results come as above, then, once the last session is over, one more delivery with the results added up across them (best or average, as the event counts them):"))}</p>
+  <pre>X-ACR-Event: custom.group.results
+X-ACR-Delivery: group-12
+
+{"type": "custom.group.results", "delivery": "group-12", "sent": "…", "group": {"id": 12, "name": "…", "url": "…", "count": "best" | "average" | "best2",
+  "dnfMs": 1800000, "stages": 6, "sessions": [{"no": 1, "id": 12, "starts": "…", "url": "…", "eventId": 43, "cancelled": false}, …],
+  "standings": [{"place": 1, "steamId": "…", "name": "…", "country": "…", "car": "…", "scoreMs": 612340, "average": false,
+    "finishedStarts": 2, "starts": [{"session": 1, "eventId": 43, "totalMs": 612340, "finished": true}, …]}, …]}}</pre>
 
   <h2>${esc(t('What it shows'))}</h2>
   <p class="note">${t("Exactly what the website shows anyone. A private rally's results need its invite code: {0} (on the event, its live timing and its map, and on its embeds). An event that hides its weather, stages or times keeps them hidden until it closes, for everyone.", code('?code=XXXX-XXXX'))}</p>

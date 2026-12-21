@@ -258,6 +258,15 @@ test('the retirement rule: a DNF stays classified, each stage missed at its slow
   const ch = seasonStandings(DEFAULT_SEASON, [{ id: 1, status: 'closed', rows, stages: [[], [], []] }]);
   assert.deepEqual(ch.map((p) => [p.name, p.points, p.finished]), [['Ann', 25, 1], ['Ben', 18, 1], ['Fe', 15, 0], ['Di', 12, 0], ['Gil', 10, 0]]);
   assert.equal(ch[2].cells[1].classified, true);
+  // ... unless the season says a retirement scores nothing (#162): 0 points, still a DNF; its text says which
+  const none = { ...DEFAULT_SEASON, points: { ...DEFAULT_SEASON.points, retired: false } };
+  const ch0 = seasonStandings(none, [{ id: 1, status: 'closed', rows, stages: [[], [], []] }]);
+  assert.deepEqual(ch0.map((p) => [p.name, p.points]), [['Ann', 25], ['Ben', 18], ['Di', 0], ['Fe', 0], ['Gil', 0]]);
+  assert.equal(ch0.find((p) => p.name === 'Fe').cells[1].dnf, true);
+  assert.match(describeSeason(none), /\. A DNF or DSQ scores nothing\.$/);
+  assert.match(describeSeason(DEFAULT_SEASON), /retirement rule keeps it in the results: then it scores for its place\.$/);
+  assert.equal(checkSeason({ name: 'Season 1', points: { table: '25, 18', retired: 'no' } }).value.points.retired, false);
+  assert.equal(checkSeason({ name: 'Season 1', points: { table: '25, 18', retired: 'yes' } }).value.points.retired, true);
   // the event's rule: minutes in rules.retire, at most an hour; 0 or none = off
   assert.equal(checkEvent(ev({ rules: { retire: 5 } }), CAT, NOW).value.rules.retire, 5);
   assert.equal('retire' in checkEvent(ev({ rules: { retire: 0 } }), CAT, NOW).value.rules, false);
@@ -360,7 +369,7 @@ test('a season: the Power Stage bonus and the worst rounds dropped', () => {
 
 test('a season from its form', () => {
   assert.deepEqual(checkSeason({ name: ' 2026 Spring ', points: { table: '25, 18 15;12', finisher: '1' }, power: [5, 4, 3, 0, 0], drop: '1' }).value,
-    { name: '2026 Spring', points: { table: [25, 18, 15, 12], finisher: 1 }, power: [5, 4, 3], drop: 1 });
+    { name: '2026 Spring', points: { table: [25, 18, 15, 12], finisher: 1, retired: false }, power: [5, 4, 3], drop: 1 });
   assert.match(checkSeason({ name: 'S1', points: { table: '25' } }).error, /name/);
   assert.match(checkSeason({ name: 'Season', points: { table: '' } }).error, /points/);
   assert.match(checkSeason({ name: 'Season', points: { table: '25, -1' } }).error, /points/);
