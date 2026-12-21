@@ -178,6 +178,7 @@ export const PRESEASON = {
   // country's longest road.
   days: [{ rally: 'Sweden', stages: 4, zone: 'short' }, { rally: 'Alsace', stages: 3, zone: null }, { rally: 'Greece', stages: 1, zone: 'long', longest: true }],
   car: 'Peugeot208Rally4',
+  opens: Date.UTC(2026, 11, 22),        // (the user, 21 Dec 2026: "open from tomorrow 00:00 utc"; made earlier, shown as soon)
   closes: Date.UTC(2027, 0, 1),
   pay: { finish: 5000, top: { first: 10000, places: 100, step: 100 }, power: { first: 2000, places: 20, step: 100 } },
   about: 'Eight stages over three days before Season 1: Sweden, Alsace, then the Power Stage in Greece. Everyone drives a Peugeot 208 Rally4 lent for it, repairs free.',

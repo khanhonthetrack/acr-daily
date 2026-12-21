@@ -1,6 +1,6 @@
-// THE PRESEASON (src/careerpreseason.js, src/careerdata.js PRESEASON; the user, 21 Dec 2026): one 16-stage rally before
-// the first season, 4 stages in each of Wales, Alsace, Greece and Sweden, its Service Parks of the game's own lengths,
-// the Power Stage last; every career driver in a Peugeot 208 Rally4 lent for it, repairs and truck free; paid for the
+// THE PRESEASON (src/careerpreseason.js, src/careerdata.js PRESEASON; the user, 21 Dec 2026): one 8-stage rally before
+// the first season, Sweden 4, Alsace 3, Greece's longest road the Power Stage, its Service Parks of the game's own
+// lengths, open 22 Dec 00:00 UTC to 1 Jan; every career driver in a Peugeot 208 Rally4 lent for it, repairs and truck free; paid for the
 // finish, the top 100 and the Power Stage's top 20; no savings until the first season's seeding pays them.
 // node --test test/*.test.mjs
 import test from 'node:test';
@@ -91,10 +91,15 @@ test('the preseason driven: made by the cron, a lent 208 for everyone, repairs a
     await ok(career(env, s, '/api/career/start', {}, NOW));
     assert.equal(money(db, s), 0, 'no savings before the first season');
   }
-  const t = await careerTick(env, NOW);
+  // (made the day before it opens, the cron's first run with CAREER on: shown as coming, opens 22 Dec 00:00 UTC)
+  const EVE = Date.UTC(2026, 11, 21, 18);
+  const t = await careerTick(env, EVE);
   assert.equal(t.preseason, 1);
-  assert.equal((await careerTick(env, NOW + H)).preseason, 0, 'made once');
+  assert.equal((await careerTick(env, NOW)).preseason, 0, 'made once');
   const ev = pre(db);
+  assert.equal(ev.opens, Date.UTC(2026, 11, 22), 'opens 22 Dec 00:00 UTC');
+  assert.equal((await ok(career(env, ANN, '/api/career', null, EVE))).preseason.status, 'soon');
+  assert.ok((await league(env, ANN, `/api/events/${ev.event_id}/start`, { car: 'Peugeot208Rally4', at: EVE }, EVE)).status >= 400, 'not before it opens');
   assert.equal(ev.name, PRESEASON.name);
   assert.equal(ev.car, 'Peugeot 208 Rally4');
   assert.equal(ev.closes, Date.UTC(2027, 0, 1));
