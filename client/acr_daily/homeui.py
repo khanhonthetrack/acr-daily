@@ -17,14 +17,14 @@ from . import liverally, tiles
 from .i18n import _
 
 REDRAW_S = 5
-COLS = 4                       # (the grid: the big tiles 2 columns each, the small ones 1)
-PLACES = (('daily', 0, 0, 2), ('tt', 0, 2, 2), ('league', 1, 0, 1), ('h2h', 1, 1, 1), ('cup', 1, 2, 1),
-          ('community', 1, 3, 1))   # (key, row, column, span)
-if liverally.ON:               # (three big ones over four: 12 columns, the big 4 each, the small 3)
-    COLS = 12
-    PLACES = (('daily', 0, 0, 4), ('tt', 0, 4, 4), ('live', 0, 8, 4), ('league', 1, 0, 3), ('h2h', 1, 3, 3),
-              ('cup', 1, 6, 3), ('community', 1, 9, 3))
-BIG = ('daily', 'tt', 'live')
+# (the user, 18 Dec 2026: the window "as consistent to the ingame menu as possible": the in-game HOME's tiles, ig_home.py,
+# EVENTS and MULTIPLAYER over ONLINE RALLIES, WATCH and PRACTICE; no COMMUNITY, the launcher has it)
+COLS = 6                       # (the grid: the big tiles 3 columns each, the small ones 2)
+PLACES = (('events', 0, 0, 3), ('live', 0, 3, 3), ('comp', 1, 0, 2), ('watch', 1, 2, 2), ('practice', 1, 4, 2))
+if not liverally.ON:           # (no MULTIPLAYER: EVENTS the whole width)
+    PLACES = (('events', 0, 0, 6),) + PLACES[2:]
+BIG = ('events', 'live')
+IG_KEYS = ('events', 'live', 'comp', 'watch', 'practice')   # (their words: the in-game HOME's, ig_home.spec)
 
 
 def _c():
@@ -81,7 +81,7 @@ class HomeUI:
         box.rowconfigure(1, weight=2)
         self._home_tiles = {}
         for key, row, col, span in PLACES:
-            t = tiles.Tile(box, on_click=lambda k=key: self.show_tab(k), restyle=self._btn_style)
+            t = tiles.Tile(box, on_click=lambda k=key: self.nav(k), restyle=self._btn_style)
             t.frame.grid(row=row, column=col, columnspan=span, sticky='nsew',
                          padx=(20 if col == 0 else 5, 20 if col + span == COLS else 5), pady=(0, 10))
             self._home_tiles[key] = t
@@ -110,12 +110,27 @@ class HomeUI:
             return
         self._home_drawn = time.monotonic()
         for key, t in self._home_tiles.items():
-            t.render(self._home_spec(key))
+            t.render(self._home_tile_spec(key) if key in IG_KEYS else self._home_spec(key))
 
     def _home_tick(self):
         """(from the app's tick) While HOME is open: its tiles again every REDRAW_S seconds."""
         if self.home_view and time.monotonic() - self._home_drawn >= REDRAW_S:
             self._render_home()
+
+    def _home_tile_spec(self, key):
+        """A HOME tile of the window: the in-game HOME's (ig_home.spec), drawn as the window's tiles are."""
+        from types import SimpleNamespace
+        from . import ig_home
+        ig = getattr(self, 'ingame_app', None)
+        if getattr(ig, 'app', None) is not self:
+            ig = SimpleNamespace(app=self)            # (its words need the window only)
+        s = ig_home.spec(ig, key)
+        big = key in BIG
+        badge = s.get('badge')
+        if badge and badge[1] and not str(badge[1]).startswith('#'):
+            badge = (badge[0], '#' + str(badge[1])[:6])        # (the game's colours: hex without its #)
+        return dict(s, bottom=True, button=False, badge=badge, sizes=(34, 30, 26) if big else (24, 21, 18),
+                    lines=[(t, kind) for t, kind in (s.get('lines') or [])])
 
     def _home_spec(self, key):
         """What a tile says: its name, what it is, what is on now, and its badge."""

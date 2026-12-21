@@ -351,12 +351,23 @@ class GhostOverlay:
         w = getattr(getattr(self, 'app', None), 'watch', None)
         return bool(w is not None and w.on)
 
+    def _roaming(self):
+        """Driving freely in SAPPORO TEINE RALLY SCHOOL with its "others' cars" on (school.py): everyone there shown,
+        whatever the ghost cars' own switch (the user, 17 Dec 2026: "in free roam mode you could drive and hangout with
+        everyone, see the ghosts")."""
+        try:
+            from . import school
+            return school.roaming(self.app)
+        except Exception:
+            return False
+
     def _ingame_cfg(self):
-        """Real cars in the game: the setting, or WATCH (the camera follows one of them)."""
-        return bool(self.cfg.get('ingame')) or self._watching()
+        """Real cars in the game: the setting, or WATCH (the camera follows one of them), or the school's free drive."""
+        return bool(self.cfg.get('ingame')) or self._watching() or self._roaming()
 
     def _frame(self):
-        if not self.cfg.get('on') and not self._watching():      # (WATCH: the others' cars, whatever the setting)
+        # (WATCH and the school's free drive: the others' cars, whatever the setting)
+        if not self.cfg.get('on') and not self._watching() and not self._roaming():
             self.status = _('Off')
             self._show(False)
             return self._share()
@@ -830,6 +841,16 @@ class GhostOverlay:
         to draw over it (hud.lua)."""
         seq = self._ingame_seq = getattr(self, '_ingame_seq', 0) + 1
         lines = ['ACRDG 2 %d %.4f' % (seq, time.monotonic() if now is None else now)]
+        # (the school's free drive: a mic beside the name of who talks now, roamtalk.talking_ids)
+        talk = getattr(getattr(self, 'app', None), 'roamtalk', None)
+        try:
+            talking = talk.talking_ids(now) if talk is not None and getattr(getattr(self.app, 'roam', None), 'on', False) is True else set()
+        except Exception:
+            talking = set()
+        mic = None
+        if talking:
+            from . import roamart
+            mic = roamart.path('mic')
         for cid, pose, rate, (car, root) in cars:
             at, move = gc.ue_motion(pose, rate or (0.0,) * 6, gc.car_root_of(car) or root or self.root)
             lines.append('%s %s %.1f %.1f %.1f %.3f %.3f %.3f %.1f %.1f %.1f %.2f %.2f %.2f %d'
@@ -841,6 +862,8 @@ class GhostOverlay:
                 flag_path = n[3] if len(n) > 3 else None
                 if flag_path:
                     lines.append('flag %s %d %s' % (cid, seq, flag_path))
+                if mic and cid in talking:
+                    lines.append('mic %s %d %s' % (cid, seq, mic))
         for cls, n in sorted((warm or {}).items()):     # (the drivers' models on the stage: the mod makes them ahead)
             lines.append('warm %s %d %d' % (cls, n, seq))
         # (a ghost near your car in see-through glass, or in its own paint: players lost frames to the glass, 6 Dec

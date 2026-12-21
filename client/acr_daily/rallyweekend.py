@@ -160,6 +160,16 @@ def location_preset(stage_id):
         if key and re.fullmatch(r'[A-Za-z]+', key):
             return key + 'WeekendShort'
     return None
+
+
+class NotInGame(SaveError):
+    """A stage the app can't set a Rally Weekend up on (location_preset None): a community stage not installed, or
+    installed but not in the game's Rally Weekend yet (an OPEN set's, until the one stage list is made: stagelist.py).
+    Said as such, not as 'unexpected stage id' (a player with Neyte's Frencq - Widehem installed and no list, 17 Dec
+    2026: the tools for the list never came)."""
+    def __init__(self, stage):
+        self.stage = stage
+        super().__init__(_("This stage isn't in the game on this PC yet (%s).") % stage)
 LENGTHS = ['Short', 'Medium', 'Long']        # the game's presets for 1, 2 and 3 days (more days: Long)
 SERVICE, NO_ZONE = 'ServiceParkDefault', 'NoZone'
 # the game's other service parks (DT_PreRaceZoneConfigurations: Default 60 min of repair time, Short 30, Long 90; probed
@@ -419,7 +429,7 @@ def check_itinerary(stages, tail=False):
     for k, st in enumerate(stages):
         r = location_preset(st.get('stage'))
         if r is None:
-            raise SaveError('unexpected stage id %r' % st.get('stage'))
+            raise NotInGame(st.get('stage'))
         if rally and r != rally:
             raise SaveError(_('a Rally Weekend is held in one location: %s is not in %s') % (st['stage'], rally))
         rally = r

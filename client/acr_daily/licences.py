@@ -488,22 +488,24 @@ class Licences:
         started = saveslot.game_started_at()
         put = remix.installed_at(rx['name'])
         mounted = remix.installed(game, rx['name']) and started is not None and put is not None and started > put
+        from . import ingamedrive, waiting
+        why = ingamedrive.not_ready_why(a) if mounted else None
+        if mounted and why == 'packages':
+            # (a package changed since the game started: it must start again to read it, the stage set up in the save)
+            waiting.note('licence %s: a package changed since the game started: the game started again' % self.ch.get('code'))
+            mounted = False
         if mounted:
             # (the game runs with it: set up in the running game and on to its Service Park, as a daily's DRIVE
             # (ttui._tt_drive_in_game, ingamedrive.py); the user, 13 Dec 2026: "When clicking drive: it should
             # automatically move to the stage, just like dailies". Only if the mod can't: the way there in the menus)
             self._held_on()
             self.phase, self.msg = 'driving', '%s · %s' % (self.ch.get('code'), self.ch.get('objective') or '')
-            try:
-                moved = bool(a._tt_drive_in_game(self.SLOT))
-            except Exception:
-                moved = False
-            if not moved:
-                self.msg = self.menu_path()
-                try:
-                    a.sub_l.configure(text=self.msg)
-                except Exception:
-                    pass
+            if why == 'rally':
+                # (a Rally Weekend of the player's in progress in the save, a ranked session's left half-driven: asked,
+                # as WATCH asks, then set up over it; before, the way there by hand and no word of why, #154)
+                self._ask_over_rally()
+                return
+            self._drive_here(why)
             return
 
         def put_in():
@@ -530,6 +532,51 @@ class Licences:
             a._close_game_then(NAME, put_in)
         else:
             put_in()
+
+    def _drive_here(self, why=None, allow_rally=False):
+        """The test set up in the running game (_to_game); if it can't be, the way there in the game's menus, and why
+        in the logs."""
+        from . import waiting
+        a = self.app
+        try:
+            moved = bool(a._tt_drive_in_game(self.SLOT, allow_rally=allow_rally))
+        except Exception as e:
+            moved, why = False, why or repr(e)
+        if moved:
+            return
+        waiting.note('licence %s: not set up in the running game (%s): the way there by hand' % (
+            self.ch.get('code'), why or 'the time trial slot not ready'))
+        self.msg = self.menu_path()
+        try:
+            a.sub_l.configure(text=self.msg)
+        except Exception:
+            pass
+
+    def _ask_over_rally(self):
+        """A Rally Weekend in progress in the save: asked whether the test goes over it (in the game when its pages are
+        up, else in the window); no: the way there by hand."""
+        from . import ingamedrive
+        a = self.app
+        held = ingamedrive.held_by_rally(a) or {}
+        n = len(held.get('stages') or [])
+        line = (_('Your rally in progress in the game (%d of %d stages driven) will be closed: the test sets up its own '
+                  'stage. The stages you drove stay counted.') % (held.get('done') or 0, n)) if n else \
+            _('Your rally in progress in the game will be closed: the test sets up its own stage.')
+        go = lambda: self._drive_here('rally', allow_rally=True)                              # noqa: E731
+        ig = getattr(a, 'ingame_app', None)
+        if ig is not None and getattr(ig, 'shown', False):
+            ig.ask(NAME, [line], _('DRIVE ANYWAY'), go)
+            ig.ask_open = True
+            return
+        try:
+            from tkinter import messagebox
+            yes = messagebox.askyesno('ACR Daily', line + '\n\n' + _('Drive the test anyway?'))
+        except Exception:
+            yes = False
+        if yes:
+            go()
+        else:
+            self._drive_here('rally')
 
     def menu_path(self):
         """Where the test is in the game's menu, said to the player (a Single Rally Stage: its stage, car, weather)."""

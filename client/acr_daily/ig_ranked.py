@@ -4,11 +4,12 @@ next session, with the car to register with and REGISTER) and RESULTS (the sessi
 report: the stages and their fastest, the podium, my result, the classification). Only in the builds that have RANKED
 (liverally.ON: ingameapp.TABS). Registering, withdrawing, the car and DRIVE are the window's own methods."""
 import os
+import re
 import time
 
 from . import avatars, i18n, liverally, photos, settings, tmtext
 from .i18n import _, local, n_
-from .ingamekit import (BAD, BG, FG2, GOOD, LINE2, MUTED, PANEL, PANEL2, PICS_DIR, SLOW, SOFT, WHITE, box, btn, chip,
+from .ingamekit import (BAD, BG, FG2, GOOD, LINE2, MUTED, PAGE_W, PANEL, PANEL2, PICS_DIR, SLOW, SOFT, WHITE, box, btn, chip,
                         col, empty, img, kicker, link, primary, quiet, row, rule, size, sp, tab_id, tabs, txt)
 
 TAB = 'live'
@@ -128,8 +129,9 @@ def _hex(c, default):
     return c if len(c) == 6 and all(ch in '0123456789abcdefABCDEF' for ch in c) else default
 
 
-def driver(d, fg=SOFT, bold=False, sz=17):
-    """A driver as the lists show one: their flag (or country code), [TAG] and name."""
+def driver(d, fg=SOFT, bold=False, sz=17, w=None):
+    """A driver as the lists show one: their flag (or country code), [TAG] and name. With w: in a column w wide, the
+    name cut to what is left of it."""
     d = d or {}
     code = d.get('country')
     f = flag_png(code)
@@ -137,11 +139,91 @@ def driver(d, fg=SOFT, bold=False, sz=17):
         txt(str(code).upper(), 13, 'bold', MUTED, va='c', pad=[0, 0, 8, 0]) if code else None)
     tag = tmtext.plain(tmtext.tag_of(d))
     team = txt(tag, sz - 1, 'bold', _hex((d.get('team') or {}).get('color'), FG2), va='c', pad=[0, 0, 6, 0]) if tag else None
-    return row(mark, team, txt(d.get('name') or '?', sz, 'bold' if bold else 'semi', fg, va='c'))
+    name = d.get('name') or '?'
+    if w:
+        left = w - (35 if mark else 0) - (_width(tag, sz - 1, 'bold') + 6 if tag else 0)
+        name = fit(name, max(40, left), sz, 'bold' if bold else 'semi')
+    return row(mark, team, txt(name, sz, 'bold' if bold else 'semi', fg, va='c'))
+
+
+def _em(c):
+    """About how wide a letter is in the game's font (Rajdhani), in em: on the wide side, so what's said to fit fits."""
+    if '⺀' <= c <= '鿿' or '＀' <= c <= '￯' or '　' <= c <= '〿' or '가' <= c <= '힯':
+        return 1.0                               # (Japanese, Chinese, Korean)
+    if c in ' .,:;·\'!|il1jtfrI()[]':
+        return 0.3
+    if c in 'mwMW@%#&':
+        return 0.8
+    if c.isupper() or c.isdigit():
+        return 0.58
+    return 0.48
+
+
+def _k(f):
+    # (the game draws a size larger than its number: both names of #157, ~325 by the letters' widths, ran just over
+    # their 380)
+    return 1.25 * (1.06 if f == 'bold' else 1.0)
+
+
+def _width(s, sz=17, f='semi'):
+    """About how wide s is drawn at size sz (the game's units, on the wide side)."""
+    return sz * _k(f) * sum(_em(c) for c in str(s or ''))
+
+
+def fit(s, w, sz=17, f='semi'):
+    """s cut to what fits w (the game's units) at size sz, ending in '…' when cut. The mod's words don't stop at their
+    box, so a long event name ran over the next column (#157, strandedcomrade, 19 Dec 2026)."""
+    s = '' if s is None else str(s)
+    room = w / (sz * _k(f))
+    if sum(_em(c) for c in s) <= room:
+        return s
+    out, used = '', _em('…')
+    for c in s:
+        if used + _em(c) > room:
+            break
+        out, used = out + c, used + _em(c)
+    return out.rstrip(' ·,-') + '…'
+
+
+def places(s, w, sz=17, f='semi'):
+    """A list of places ("Alsace · Costa Brava · London") as it fits w: whole, or the first and how many more ("Alsace
+    +5"), or that cut (#157)."""
+    s = '' if s is None else str(s)
+    if fit(s, w, sz, f) == s:
+        return s
+    parts = [p.strip() for p in s.split('·') if p.strip()]
+    if len(parts) < 2:
+        return fit(s, w, sz, f)
+    more = '  +%d' % (len(parts) - 1)
+    return fit(parts[0], w - 1.25 * sz * sum(_em(c) for c in more), sz, f) + more
+
+
+def stage_note(s, w, sz=13, f='medium'):
+    """A stage time's note ("P10  +5 s jump") as fits w beside the time: whole, or the place and the seconds ("P10  +5"),
+    or the place, or nothing."""
+    s = '' if s is None else str(s)
+    if not s or _width(s, sz, f) <= w:
+        return s
+    parts = s.split('  ', 1)
+    secs = re.search(r'\+\d+', s)
+    two = len(parts) > 1 and secs and secs.start() >= len(parts[0])
+    for short in (parts[0] + '  ' + secs.group(0) if two else None, parts[0] if len(parts) > 1 or not secs else None,
+                  secs.group(0) if secs else None):
+        if short and _width(short, sz, f) <= w:
+            return short
+    return ''
 
 
 def cell(s, w, sz=17, f='semi', fg=SOFT, j=0, **o):
+    """Words in a column w wide: cut to fit it (fit), and the box clips anything still over its edge."""
+    if w:
+        return size(txt(fit(s, w, sz, f), sz, f, fg, j=j), w=w, clip=True, **o)
     return size(txt(s, sz, f, fg, j=j), w=w, **o)
+
+
+def place_cell(s, w, sz=17, f='semi', fg=SOFT, **o):
+    """An event's places in a column w wide (places)."""
+    return size(txt(places(s, w, sz, f), sz, f, fg), w=w, clip=True, **o)
 
 
 def head_cell(s, w, j=0, **o):
@@ -180,9 +262,10 @@ def page(ig):
     # the tile RANKED into MULTIPLAYER. In multiplayer have two tabs, one is ranked and one is custom."
     # (11 Dec 2026, the user: CODRIVER's casual lobbies "moves to a page in multiplayer (next to ranked, custom events)":
     # ig_casual.py, up to four in a lobby)
-    custom = m['mode'] in ('custom', 'codriver')
+    # (17 Dec 2026: PARTY, people taking turns on this PC: ig_party.py)
+    custom = m['mode'] in ('custom', 'codriver', 'party')
     top = row(txt(_('MULTIPLAYER'), 34, 'bold', WHITE, va='c'), sp(28),
-              tabs(tab_id(TAB, 'mode'), [('ranked', _('RANKED')), ('custom', _('CUSTOM')), ('codriver', _('CODRIVER'))],
+              tabs(tab_id(TAB, 'mode'), [('ranked', _('RANKED')), ('custom', _('CUSTOM')), ('codriver', _('CODRIVER')), ('party', _('PARTY'))],
                    m['mode'], va='c'),
               sp(28),
               None if custom else hairline_chip(_('NOT RATED YET'), LIVE),
@@ -196,6 +279,9 @@ def page(ig):
     if m['mode'] == 'codriver':
         from . import ig_casual
         return col(top, ig_casual.page(ig))
+    if m['mode'] == 'party':
+        from . import ig_party
+        return col(top, ig_party.page(ig))
     if custom:
         from . import ig_custom
         return col(top, ig_custom.page(ig, m))
@@ -590,7 +676,7 @@ def rally_part(ig, key, v, me, now):
                           bg=PANEL2, ol=WRS_COLOUR, olw=2, p=[18, 12, 18, 12], pad=[0, 14, 0, 0]))
     for s in ev.get('stages') or []:
         vals = ('SS%d' % s['no'], s.get('name') or '', '%.1f km' % ((s.get('lengthM') or 0) / 1000),
-                s.get('weatherLabel') or s.get('weather') or '', s.get('time') or '')
+                i18n.data(s.get('weatherLabel') or s.get('weather') or ''), s.get('time') or '')
         out.append(row(*[cell(t, w, fg=WHITE if i == 1 else SOFT) for i, (t, w) in enumerate(zip(vals, widths))],
                        pad=[0, 3, 0, 0]))
     out.append(txt((ev.get('carClass') or '') + '  ·  ' + liverally.service_note(ev), 15,
@@ -672,10 +758,11 @@ def results_list(ig, info):
             you, fg = {'dnf': _('DNF'), 'dsq': _('DSQ')}.get(me.get('status'), '–'), BAD
         else:
             you, fg = '–', MUTED
-        series = row(logo(s['series'], 64, 36) and size(logo(s['series'], 64, 36), pad=[0, 0, 10, 0]),
-                     txt(a._lr_series_name(s['series']), 17, 'semi', SOFT, va='c'))
+        pic = logo(s['series'], 64, 36)
+        series = row(pic and size(pic, pad=[0, 0, 10, 0]),
+                     txt(fit(a._lr_series_name(s['series']), 320 - (74 if pic else 0) - 10), 17, 'semi', SOFT, va='c'))
         out.append(box(row(cell(('• ' if mine else '') + when, 200, f='bold', fg=GOOD if mine else WHITE),
-                           size(series, w=320), cell(s.get('rally') or '', 200),
+                           size(series, w=320, clip=True), place_cell(s.get('rally') or '', 200),
                            cell(str(s.get('drivers') or 0), 120, j=2), sp(30), size(win, fill=1),
                            cell(you, 180, f='bold', fg=fg),
                            size(row(sp(fill=1), quiet(tab_id(TAB, 'report', _key_arg(key)), _('RESULTS  ›'))), w=200),
@@ -751,8 +838,13 @@ def report(ig, key):
     out.append(heading(_('CLASSIFICATION')))
     k = len(stages) or 3
     car = k <= 4                                         # (many stages: no car column; it is on the podium)
-    SS_W = 230
-    out.append(box(row(head_cell(_('POS'), 80, j=2), sp(20), head_cell(_('DRIVER'), None),
+    # (each stage 230 wide left the driver nothing at 6 stages: SS1 and the names drawn over each other, 19 Dec 2026.
+    # The stages share what is left once the driver has DRIVER_W; a narrow one keeps its time, its place as fits)
+    DRIVER_W = 330
+    fixed = 20 + 24 + 80 + 20 + (260 if car else 0) + 170 + 150      # (the line's sides, the scroll bar, POS…GAP)
+    SS_W = max(110, min(230, (PAGE_W - fixed - DRIVER_W) // k))
+    drv_w = max(160, PAGE_W - fixed - SS_W * k)
+    out.append(box(row(head_cell(_('POS'), 80, j=2), sp(20), head_cell(_('DRIVER'), drv_w),
                        head_cell(_('CAR'), 260) if car else None,
                        *[head_cell('SS%d' % (i + 1), SS_W) for i in range(k)],
                        head_cell(_('TOTAL'), 170), head_cell(_('GAP'), 150)), bg=PANEL2, p=[10, 6, 10, 6]))
@@ -764,11 +856,12 @@ def report(ig, key):
         cells = []
         for j in range(k):
             t, note, jump = x['stages'][j] if j < len(x['stages']) else ('', '', False)
+            note = stage_note(note, SS_W - 10 - _width(t, 17, 'semi'))
             cells.append(size(row(txt(t, 17, 'semi', SOFT if t != '–' else MUTED, va='c'),
                                   txt(note, 13, 'medium', SLOW if jump else MUTED, va='c', pad=[6, 0, 0, 0]) if note else None),
-                              w=SS_W))
+                              w=SS_W, clip=True))
         line = row(cell(x['pos'], 80, sz=19, f='bold', fg=LIVE if x['mine'] else WHITE, j=2), sp(20),
-                   size(driver(x, fg, bold=x['mine']), fill=1),
+                   size(driver(x, fg, bold=x['mine'], w=drv_w - 10), w=drv_w, clip=True),
                    cell(x['car'], 260, sz=15, f='medium', fg=FG2) if car else None,
                    *cells,
                    cell(x['total'], 170, sz=18, f='bold' if x['mine'] else 'semi', fg=BAD if bad else WHITE),
@@ -801,13 +894,16 @@ def click(ig, action, arg):
     m = _mem(ig)
     from . import ig_custom
     if action == 'mode':                    # MULTIPLAYER: RANKED / CUSTOM
-        m['mode'], m['report'] = (arg if arg in ('ranked', 'custom', 'codriver') else 'ranked'), None
+        m['mode'], m['report'] = (arg if arg in ('ranked', 'custom', 'codriver', 'party') else 'ranked'), None
         if m['mode'] == 'custom':
             ig_custom.refresh(a, force=True)
         elif m['mode'] == 'codriver':
             cs = getattr(a, 'casual', None)
             if cs is not None:
                 cs.refresh(force=True)
+        elif m['mode'] == 'party':
+            from . import ig_party
+            ig_party.opened(ig)
     elif action.startswith('cu_'):          # CUSTOM's own (ig_custom.py)
         ig_custom.click(ig, m, action, arg)
     elif action == 'page':                  # SERIES / RESULTS

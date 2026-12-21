@@ -30,6 +30,9 @@ _EXT = re.compile(r'\.(pak|utoc|ucas)$', re.I)
 # installer) is one; without it here, _sando took it for Sando's stage list (4 Dec 2026).
 GROUPS = {'acrdaily': (('~mods',), ('zz_acrxs_',)), 'lousa': (('~mods',), ('zz_acrxs_lousa_', 'zz_acrxs_s_acrxsptlousa_')),
           'oxmod': (('~mods',), ('zz_acrxs_oxmod_', 'zz_acrxs_s_acrxsthi')),
+          # (SAPPORO TEINE RALLY SCHOOL, school.py: ACR Extra Stages' kit too. Without it here its files were London's:
+          # London hidden hid the school with it)
+          'uzuschool': (('~mods',), ('zz_acrxs_s_acrxsuzuschool', 'zz_acrxs_uzuschool_', 'pakchunk77-uzu_')),
           'palahi': (('', '~mods'), ('tossasantfeliu',)),
           # (13 Dec 2026, from overtake.gg: Neyte's Rallye du Touquet stages, each with its own stage list and menu
           # pictures; JAnVi Sim Tech's demo, one stage list for its four places; Seby31's Créquy, its own names)

@@ -101,6 +101,9 @@ class LiveRallyUI:
     def _build_lr_box(self):
         c = _c()
         self.lr_box = tk.Frame(getattr(self, '_main', self.root), bg=c.BG)
+        if hasattr(self, '_sub_row'):                # (MULTIPLAYER: RANKED, CUSTOM, CODRIVER, PARTY, as in the game)
+            from .tabsui import MP_SUBS
+            self._sub_row(self.lr_box, MP_SUBS, self._mp_sub)
         self._lr_scroll = tiles.ScrollArea(self.lr_box, c.BG)    # (a full start list: it scrolls)
         self._lr_scroll.outer.pack(fill='both', expand=True)
         self._lr_page = self._lr_scroll.inner
@@ -561,6 +564,10 @@ class LiveRallyUI:
         if not st or st['no'] != run['no'] + 1:
             return None
         if st['phase'] == 'break':
+            place = liverally.new_rally(self.lr_data.get(key), st['no'])
+            if place is not None:                        # (a new rally in the game: not NEXT STAGE, issue #151)
+                return _('Next: SS%d in %s · a break, its queue in %s · main menu, then CONTINUE on RANKED') % (
+                    st['no'] + 1, place or _('a new place'), liverally.left(st['left']))
             return _('Next: SS%d · a break, its queue in %s · go on from the results screen') % (
                 st['no'] + 1, liverally.left(st['left']))
         return _('Next: SS%d · your turn in %s at the latest') % (st['no'] + 1, liverally.left(st['left']))

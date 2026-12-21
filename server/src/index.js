@@ -13,7 +13,8 @@
 //          GET  /discord                  -> the Discord invite (the server widget's, else DISCORD_URL)
 //          POST /discord/interactions     Discord's calls for /event and its buttons (signed; src/discordrsvp.js)
 //          GET  /brand/acr-daily-icon-512.png  the logo as a PNG (the Discord bot's avatar)
-// Auth:    GET  /auth/steam/start?state=&port=&challenge=  -> Steam sign-in; /auth/steam/callback -> back to the app on
+// Auth:    /auth/email/..., /auth/methods, /login's page: signing in by email (src/emaillogin.js)
+//          GET  /auth/steam/start?state=&port=&challenge=  -> Steam sign-in; /auth/steam/callback -> back to the app on
 //          127.0.0.1:port with a one-time code; POST /auth/exchange {state, code, verifier} -> the app's token
 //          POST /auth/logout
 //          GET  /login?next=/leagues       website sign-in (Steam) -> a session cookie; POST /logout
@@ -67,6 +68,7 @@ import { MENU_NAMES, menuName } from './stages.js';
 import { catalog, COMMUNITY_STAGE_IDS, itemOfStage } from './community.js';
 import { remixersOut } from './remixers.js';
 import { cached, dropCached, dropExpired } from './cache.js';
+import { packAssists, unpackAssists } from './assists.js';
 import { getTrace, packTrace, putTrace, traceText, trimTraces } from './traces.js';
 import { boardMessage, dayMessage, webhook } from './discord.js';
 import { eventsApi, removeEvents, syncEvents } from './discordevents.js';
@@ -140,7 +142,13 @@ import { remixApi } from './remixstages.js';
 import { stageVotesApi } from './stagevotes.js';
 import { remixerPage } from './remixerpage.js';
 import { licencesApi } from './licences.js';
+import { roamApi } from './roam.js';
 import { qrApi, qrPage, readCode } from './qrlogin.js';
+import { emailApi, emailLinkPage, linkOf, privacyPage, signInPage } from './emaillogin.js';
+import { isEmailId, linkSteam } from './accounts.js';
+import { mailOn } from './mail.js';
+import { actingFor, cleanCode, partyApi, partyTick, seatGate } from './party.js';
+import { partyPage } from './partypage.js';
 import { careerApi, careerTick } from './career.js';
 import { licencesPage } from './licencespage.js';
 import { careerPage, careerSoonPage } from './careerpage.js';
@@ -409,6 +417,24 @@ export async function countedRuns(env, date, slot, now = Date.now()) {
   return { counted: out, runCount: runs.length };
 }
 
+/** A run sent without a start time the server can use (startedAt missing, or the PC's clock hours off: startedMs then
+ *  gives the time it arrived) can't be matched to its driver's first start, so a finish sent minutes after that start
+ *  was left off the board for an hour and then shown as a DNF (DAWID SZPOT 2013, four finishes 13-20 Dec 2026). The
+ *  server's own record of the start (attempts) stands in when the run can be that start's: the start came no later than
+ *  the run's stage clock allows (to ATTEMPT_MATCH_MS), no longer before it than a Rally Weekend's official result takes
+ *  (LATE_RESULT_MS), and no run of that start is in yet. -> that start (ms), or null. */
+const LATE_RESULT_MS = 40 * 60000;   // app.py OFFICIAL_WAIT_S (30 min) and slack
+export async function attemptStart(env, steamId, date, slot, clockMs, now) {
+  const a = await env.DB.prepare('SELECT started FROM attempts WHERE steam_id = ? AND date = ? AND slot = ?')
+    .bind(steamId, date, slot).first();
+  if (!a) return null;
+  const began = now - Math.max(0, clockMs | 0);
+  if (a.started > began + ATTEMPT_MATCH_MS || a.started < began - LATE_RESULT_MS) return null;
+  const taken = await env.DB.prepare(`SELECT 1 AS x FROM runs WHERE steam_id = ? AND date = ? AND slot = ?
+      AND started_at BETWEEN ? AND ?`).bind(steamId, date, slot, a.started - START_SAME_MS, a.started + START_SAME_MS).first();
+  return taken ? null : a.started;
+}
+
 /** Is run `id` (a row with date, slot, steam_id) its driver's counted run on the free daily, with credits on? (Its
  *  finish bonus: src/credits.js.) */
 async function freeDailyCounted(env, run, id) {
@@ -457,7 +483,7 @@ async function buildLeaderboard(env, date, slot = 1) {
   for (const part of chunks(ids)) {
     rows.push(...(await env.DB.prepare(
       `SELECT r.id AS runId, r.steam_id AS steamId, p.name, p.avatar, p.country, r.status, r.reason, r.total_ms AS totalMs,
-              r.clock_ms AS clockMs, r.resets, r.created, r.splits, r.flags, ${LOOK_COLS}
+              r.clock_ms AS clockMs, r.resets, r.created, r.splits, r.flags, r.assists, ${LOOK_COLS}
          FROM runs r JOIN players p ON p.steam_id = r.steam_id ${lookJoin('r.steam_id')}
         WHERE r.id IN (${part.map(() => '?').join(',')}) AND p.banned = 0`).bind(...part).all()).results);
   }
@@ -465,16 +491,18 @@ async function buildLeaderboard(env, date, slot = 1) {
   const finished = rows.filter((r) => r.status === 'finished').sort((a, b) => a.totalMs - b.totalMs || a.created - b.created);
   const entries = [];
   for (const r of finished) {
-    const { splits, reason, flags, ...e } = unlooked(r);
+    const { splits, reason, flags, assists, ...e } = unlooked(r);
     // (an app time, src/apptime.js, is not shown: only the admin sees it, in the review's flags)
-    entries.push({ ...e, rank: entries.length + 1, splits: splits ? JSON.parse(splits) : null, ...looked(r) });
+    entries.push({ ...e, rank: entries.length + 1, splits: splits ? JSON.parse(splits) : null,
+      assists: unpackAssists(assists), ...looked(r) });
   }
   const leader = entries[0] ? entries[0].totalMs : null;
   for (const e of entries) e.gapMs = e.totalMs - leader;
   // DNF / invalid first runs, and starts that never finished, at the bottom (no rank)
   for (const r of rows.filter((x) => x.status !== 'finished' && x.status !== 'rejected')) {
     entries.push({ runId: r.runId, steamId: r.steamId, name: r.name, avatar: r.avatar, country: r.country,
-      status: 'dnf', reason: r.reason, rank: null, totalMs: null, gapMs: null, resets: r.resets, splits: null, ...looked(r) });
+      status: 'dnf', reason: r.reason, rank: null, totalMs: null, gapMs: null, resets: r.resets, splits: null,
+      assists: unpackAssists(r.assists), ...looked(r) });
   }
   const abandoned = [...counted.entries()].filter(([, c]) => c.dnf).map(([sid]) => sid);
   if (abandoned.length) {
@@ -740,7 +768,7 @@ async function postLive(req, env) {
       .bind(player.steam_id, c.date, c.slot, startedMs(b.startedAt, Date.now())).run();
     if (ins.meta.changes) await dropCached(env, [boardKey(c.date, c.slot)]);   // a start that never ends is a DNF on it
   }
-  if (b.country) await setCountry(env, player.steam_id, b.country);
+  if (b.country && !player.seat) await setCountry(env, player.steam_id, b.country);   // (a seat: the game's profile is the host's)
   // only the run that counts is on the stage for the others (the map, the stream overlay, WATCH): a run after the
   // first start (practice: the daily driven again, after a finish or a DNF) is not shown (the user, 29 Nov 2026: "I
   // only want to see people on stage who are doing a VALID daily")
@@ -857,6 +885,8 @@ const bearerToken = (req) => ((req.headers.get('Authorization') || '').match(/^B
 
 /** The signed-in player: the app's Bearer token, or the website's session cookie (src/leaguepages.js pages). */
 async function playerFrom(req, env) {
+  const seat = actingFor(req);                         // (a hotseat party's: the host's app, for this driver: src/party.js)
+  if (seat) return seat;
   const token = bearerToken(req) || cookieToken(req);
   if (!token) return null;
   return env.DB.prepare(
@@ -947,6 +977,19 @@ async function completeLogin(env, steamId, devName) {
   return { ...shown, steamId, token };
 }
 
+/** LINK STEAM's way back (the ticket has the email account, l): that account becomes the Steam one just proved. Only for
+ *  the browser still signed in to it: a link started by someone else and finished here moves nothing. -> why not, or null. */
+async function linkTicket(req, env, t, steamId) {
+  if (!t.l) return null;
+  const me = await playerFrom(req, env);
+  if (!me || me.steam_id !== t.l) return 'Sign in to your email account first, then link Steam from your driver page.';
+  const there = await env.DB.prepare('SELECT banned FROM players WHERE steam_id = ?').bind(steamId).first();
+  if (me.banned || (there && there.banned)) return 'This account is banned.';
+  await linkSteam(env, t.l, steamId, await steamProfile(steamId, env), Date.now());
+  await looksChanged(env)();                           // (today's timing sheets have the old id in them)
+  return null;
+}
+
 /** A sign-in started on the website: the session goes into a cookie, and back to the page. */
 function webSignedIn(token, next, url) {
   return new Response(null, { status: 302, headers: { Location: safeNext(next), 'Set-Cookie': sessionCookie(token, url) } });
@@ -1033,19 +1076,24 @@ async function submitRun(req, env) {
     secs = sections(v.trace, { points: ch.route });
     temps = tempProfile(v.trace, { points: ch.route });
   }
+  let startedAt = startedMs(sub.startedAt, now);
+  if (startedAt === now) {   // (no start time it could use: the server's record of the start, when it is this run's)
+    startedAt = (await attemptStart(env, player.steam_id, date, slot, v.ok ? v.clockMs : sub.clockMs, now)) ?? now;
+  }
   const res = await env.DB.prepare(
     `INSERT INTO runs (date, slot, steam_id, track, car, status, reason, clock_ms, resets, total_ms, flags, app_version, created,
-                       started_at, sections, checks, splits, temps, jumps)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+                       started_at, sections, checks, splits, temps, jumps, assists)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
     .bind(date, slot, player.steam_id, ch.track, ch.car, status, reason, v.ok ? v.clockMs : sub.clockMs | 0,
       v.ok ? v.resets : sub.resets | 0, v.ok ? v.totalMs : null, JSON.stringify(flags),
-      String(sub.appVersion || '').slice(0, 20), now, startedMs(sub.startedAt, now),
+      String(sub.appVersion || '').slice(0, 20), now, startedAt,
       secs ? JSON.stringify(secs) : null, v.checks ? JSON.stringify(v.checks) : null,
       splits ? JSON.stringify(splits) : null, temps ? JSON.stringify(temps) : null,
-      status === 'finished' ? JSON.stringify(cleanJumps(sub.jumps, v.clockMs, routeInfo(ch.route).length)) : null)
+      status === 'finished' ? JSON.stringify(cleanJumps(sub.jumps, v.clockMs, routeInfo(ch.route).length)) : null,
+      packAssists(sub.assists))   // (ABS / TC / cockpit as the app read them: src/assists.js)
     .run();
   const id = res.meta.last_row_id;
-  await setCountry(env, player.steam_id, sub.country);
+  if (!player.seat) await setCountry(env, player.steam_id, sub.country);
   await dropDaily(env, date, slot);     // a first run goes on the board; any run changes its run count
   const mine = (await countedRuns(env, date, slot)).counted.get(player.steam_id);
   const counted = !!(mine && mine.run && mine.run.id === id);
@@ -1749,6 +1797,11 @@ async function route(req, env, ctx, L) {
     if (req.method === 'OPTIONS') {
       return new Response(null, { headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Authorization, Content-Type', 'Access-Control-Allow-Methods': 'GET, POST' } });
     }
+    // a hotseat party's host driving for someone who joined it (X-ACR-Seat): that driver's request from here on, or refused
+    if (req.headers.has('X-ACR-Seat')) {
+      const no = await seatGate(req, env, path, await playerFrom(req, env), Date.now());
+      if (no) return err(no.error, no.status);
+    }
     // the public API (src/publicapi.js): the site's own endpoints asked as an anonymous visitor (a request of its own: no
     // cookie, no token), reshaped and kept at the edge
     if (path === '/api/v1' || path.startsWith('/api/v1/')) {
@@ -2105,6 +2158,10 @@ async function route(req, env, ctx, L) {
       const res = await remixApi(req, env, path, await playerFrom(req, env), Date.now(), ttDeps(env));
       if (res) return res;
     }
+    if (path === '/api/roam' || path.startsWith('/api/roam/')) {   // the school's FREE ROAM boards (src/roam.js)
+      const res = await roamApi(req, env, path, await playerFrom(req, env), sameSite(req, url), Date.now(), { json, err });
+      if (res) return res;
+    }
     if (path === '/api/licences' || path.startsWith('/api/licences/')) {   // CAREER > LICENCES (src/licences.js)
       const res = await licencesApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
       if (res) return res;
@@ -2122,13 +2179,24 @@ async function route(req, env, ctx, L) {
       const res = await copilotApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
       if (res) return res;
     }
+    if (path === '/api/party' || path.startsWith('/api/party/')) {   // PARTY: hotseat (src/party.js)
+      const res = await partyApi(req, env, path, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
+      if (res) return res;
+    }
+    lm = path.match(/^\/p\/([A-Za-z0-9-]{8,9})$/);
+    if (lm && req.method === 'GET') {
+      const code = cleanCode(lm[1]), there = code && await env.DB.prepare('SELECT 1 AS x FROM parties WHERE code = ?').bind(code).first();
+      const res = html(inLang(L, () => partyPage(env, there ? code : null)), there ? 200 : 404);
+      res.headers.set('X-Robots-Tag', 'noindex, nofollow');
+      return res;
+    }
     if (path === '/api/casual' || path.startsWith('/api/casual/') || path.startsWith('/api/n/')) {   // CASUAL: lobbies of up to 4 (src/casual.js)
       const res = await casualApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), ttDeps(env));
       if (res) return res;
     }
     lm = path.match(/^\/n\/([A-Za-z0-9_-]{12})$/);   // CASUAL's pacenotes page for someone without the game: its token is the key, never indexed
     if (lm) {
-      const pg = await casualPage(env, lm[1], Date.now(), L, url.searchParams.get('ss'));   // (the app's QR asks for its language: ?lang=; ?ss=: a crew event's stage)
+      const pg = await casualPage(env, lm[1], Date.now(), L, url.searchParams.get('ss'), await playerFrom(req, env));   // (the app's QR asks for its language: ?lang=; ?ss=: a crew event's stage)
       return new Response(pg.body, { status: pg.status, headers: { ...PAGE_HEADERS, 'X-Robots-Tag': 'noindex, nofollow',
         'Referrer-Policy': 'no-referrer', 'Cache-Control': 'no-store' } });
     }
@@ -2222,7 +2290,35 @@ async function route(req, env, ctx, L) {
       const res = await leaguesApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url));
       if (res) return res;
     }
-    if (path === '/login') {                           // the website's Steam sign-in, back to `next` afterwards
+    // ---- by email (src/emaillogin.js): /login asks which, /login/steam is Steam's; off, /login is Steam's as ever
+    if (path === '/privacy') return html(inLang(L, () => privacyPage(env)));
+    if (path === '/auth/methods' || path.startsWith('/auth/email/')) {
+      lm = path.match(/^\/auth\/email\/([0-9a-f]{64})$/);
+      if (lm && req.method === 'GET') {
+        const who = await linkOf(env, lm[1]);
+        const res = html(inLang(L, () => emailLinkPage(env, lm[1], who)));
+        res.headers.set('Referrer-Policy', 'same-origin');      // (the link is a key: never in another site's log)
+        res.headers.set('Cache-Control', 'no-store');
+        return res;
+      }
+      const res = await emailApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(),
+        { json, err, safeNext, say: (fn) => inLang(L, fn), cookie: (token) => (token ? sessionCookie(token, url) : `${SESSION_COOKIE}=; Path=/; HttpOnly; SameSite=Lax; Max-Age=0`) });
+      if (res) return res;
+    }
+    if (path === '/auth/link/steam') {                 // LINK STEAM: an email account to its driver's Steam account
+      const me = await playerFrom(req, env);
+      if (!me || !isEmailId(me.steam_id)) return Response.redirect(url.origin + '/me', 302);
+      const ticket = await signInTicket(env, { s: randomToken().slice(0, 40), n: '/me', l: me.steam_id });
+      if (env.DEV_LOGIN === '1' && url.searchParams.get('dev')) {
+        return Response.redirect(`${url.origin}/auth/dev?t=${ticket}&steamId=${encodeURIComponent(url.searchParams.get('dev'))}` +
+          `&name=${encodeURIComponent(url.searchParams.get('name') || 'Dev Driver')}`, 302);
+      }
+      return Response.redirect(steamLoginUrl(url.origin, ticket), 302);
+    }
+    if (path === '/login' && mailOn(env) && !url.searchParams.get('dev')) {
+      return html(inLang(L, () => signInPage(env, safeNext(url.searchParams.get('next')))));
+    }
+    if (path === '/login' || path === '/login/steam') {  // the website's Steam sign-in, back to `next` afterwards
       const ticket = await signInTicket(env, { s: randomToken().slice(0, 40), n: safeNext(url.searchParams.get('next')) });
       if (env.DEV_LOGIN === '1' && url.searchParams.get('dev')) {   // local testing: no Steam
         return Response.redirect(`${url.origin}/auth/dev?t=${ticket}&steamId=${encodeURIComponent(url.searchParams.get('dev'))}` +
@@ -2289,6 +2385,8 @@ async function route(req, env, ctx, L) {
         return page(L, 'Steam sign-in failed', 'Steam did not confirm this sign-in. {0}', again);
       }
       if (!await firstAnswer(env, t)) return page(L, 'Sign-in expired', 'Start again from the ACR Daily app or the website.');
+      const linked = await linkTicket(req, env, t, v.steamId);
+      if (linked) return page(L, 'Steam sign-in failed', linked);
       const prof = await completeLogin(env, v.steamId);
       return t.n ? webSignedIn(prof.token, t.n, url) : appSignedIn(env, t.s, t.p, prof);
     }
@@ -2308,6 +2406,8 @@ async function route(req, env, ctx, L) {
       if (url.searchParams.get('t')) {                     // a sign-in started as a real one (app or website)
         const t = await readTicket(env, url.searchParams.get('t'));
         if (!t || !await firstAnswer(env, t)) return page(L, 'Sign-in expired', 'dev login');
+        const linked = await linkTicket(req, env, t, steamId);
+        if (linked) return page(L, 'Steam sign-in failed', linked);
         const prof = await completeLogin(env, steamId, name);
         return t.n ? webSignedIn(prof.token, t.n, url) : appSignedIn(env, t.s, t.p, prof);
       }
@@ -2409,6 +2509,7 @@ export default {
       ctx.waitUntil(hardcoreTick(env, t, ttDeps(env)).catch((e) => console.error('hardcore', e)));
       // CASUAL: stale lobbies closed (src/casual.js)
       ctx.waitUntil(casualTick(env, t).catch((e) => console.error('casual', e)));
+      ctx.waitUntil(partyTick(env, t).catch((e) => console.error('party', e)));   // (hotseat parties past their time: src/party.js)
       // achievements: the drivers who did something since their last check (src/achievements.js)
       ctx.waitUntil(achievementsTick(env, t).catch((e) => console.error('achievements', e)));
       // events with real-world weather: looked up a few hours before they open (src/realweather.js)

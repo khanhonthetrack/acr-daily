@@ -1,7 +1,7 @@
 """DAILIES in the game (ingamekit.py says how a page is made): the day's stages as cards, each with its photo, car and
 conditions, DRIVE, and today's times (mine pinned). DRIVE asks in the game (the stake too, on the wager daily), then
 does the window's DRIVE (app.drive_click)."""
-from . import photos
+from . import i18n, photos
 from .i18n import _
 from .ingamekit import (ACC, BG, FG2, GOOD, MUTED, PAGE_W, PANEL, PANEL2, SOFT, WHITE, board, box, chip, col, conditions,
                         banner, fmt_ms, img, kicker, picture, primary, quiet, row, set_by, size, sp, stack, stage_name,
@@ -114,7 +114,7 @@ def cp_card(ig, w, **o):
                      d.get('reward'), name, _('A DAILY FOR TWO · ONE DRIVES, ONE READS THE NOTES'))
     tries = d.get('tries') or {}
     done = lambda r: _('done') if tries.get(r) else _('not yet')       # noqa: E731
-    what = (' · '.join(x for x in (st.get('rally'), st.get('car'), st.get('weatherLabel')) if x) if st
+    what = (' · '.join(i18n.data(x) for x in (st.get('rally'), st.get('car'), st.get('weatherLabel')) if x) if st
             else _('Stage, car and weather: ?'))
     info = card_info(what, _('Once as the driver (%s), once as the co-driver (%s)') % (done('driver'), done('codriver')),
                      [primary(tab_id(TAB, 'cpdrive', 0), _('DRIVE  ›'))])
@@ -149,7 +149,7 @@ def hc_card(ig, w, **o):
     if st:
         what = st.get('car', '') + ('  ·  %s' % st['carClass'] if st.get('carClass') else '')
         cond = ' · '.join(x for x in ('%.1f KM' % (st['lengthM'] / 1000) if st.get('lengthM') else '',
-                                      st.get('weatherLabel') or '') if x)
+                                      i18n.data(st.get('weatherLabel') or '')) if x)
     else:
         what = _('Car and weather: ?')
         cond = _('Made on your PC by ACR Remixer when you start your go')
@@ -276,6 +276,8 @@ def click(ig, action, arg):
     if action in ('hcboard', 'hcwait', 'driven'):
         return
     if action == 'drive':                      # (its set-up screen first: car, tyres, livery, START: ig_prep.py)
+        from . import party
+        party.release(ig.app)                  # (the host's own go: nobody else's seat)
         from . import ig_prep
         ig_prep.open_(ig, 'daily', int(arg))
     elif action == 'watch':                    # (WATCH: the others on its stage now, ig_watch.py)

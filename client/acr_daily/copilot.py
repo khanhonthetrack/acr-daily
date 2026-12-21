@@ -178,6 +178,11 @@ class Copilot:
         """My lobby's driver went with nobody (DRIVE ALONE): no link, no voice; the notes from a phone, or none."""
         return bool((self.lobby or {}).get('alone'))
 
+    def on_phone(self):
+        """My co-driver sat in from the notes page on their phone (docs/party-mode.md): named in the results like any,
+        but with no game there: no link and no voice between us."""
+        return self.role() == 'driver' and bool((self.partner() or {}).get('phone'))
+
     def notes_url(self):
         """The driver's private notes page (its QR in the lobby), or ''."""
         return notes_url_of(self.app, (self.lobby or {}).get('notesUrl'))
@@ -544,6 +549,12 @@ class Copilot:
         if l.get('id') and self.role() == 'driver':
             self._bg(lambda: self.app.api.copilot_alone(l['id']), lambda r: self._take_lobby(r.get('lobby')))
 
+    def remove_phone(self):
+        """The driver sends their phone co-driver away again (anyone can scan a code on a stream)."""
+        l = self.lobby or {}
+        if l.get('id') and self.on_phone():
+            self._bg(lambda: self.app.api.copilot_remove(l['id']), lambda r: self._take_lobby(r.get('lobby')))
+
     def leave(self):
         l = self.lobby or {}
         if not l.get('id'):
@@ -567,8 +578,8 @@ class Copilot:
             return
         self.started_id = l['id']
         self.cursor = 0
-        if not self.alone():
-            self.start_link()            # (alone: nobody to talk to, no microphone opened)
+        if not self.alone() and not self.on_phone():
+            self.start_link()            # (alone, or a co-driver on a phone: nobody to talk to, no microphone opened)
         if self.role() == 'driver':
             self._drive(ch)
         else:
@@ -637,7 +648,7 @@ class Copilot:
     def peers(self):
         """The others in my lobby as (steam id, seat): the partner (seat 0 the driver, 1 the co-driver)."""
         p = self.partner() or {}
-        return [(p['steamId'], 0 if p.get('role') == 'driver' else 1)] if p.get('steamId') else []
+        return [(p['steamId'], 0 if p.get('role') == 'driver' else 1)] if p.get('steamId') and not p.get('phone') else []
 
     def my_seat(self):
         return 0 if self.role() == 'driver' else 1

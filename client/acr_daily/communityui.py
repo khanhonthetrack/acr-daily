@@ -313,7 +313,10 @@ class CommunityUI:
         DRIVE again once it is in. -> True when DRIVE stops here."""
         need = (ch or {}).get('requires')
         if self.community_ready(need, look=True, stage_id=(ch or {}).get('stageId')):
-            return False
+            it = next((x for x in self._items('tracks') if x['id'] == need), None) if need else None
+            if it is None or self._list_missing(it) is None:
+                return False
+            return self._not_in_game_yet(it, what)
         it = next((x for x in self._items('tracks') if x['id'] == need), None)
         words = _("%s is on %s, a community track that isn't in your game yet.\n\nInstall it now? DOWNLOADS opens in "
                   'the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.') % (what, self.community_name(need))
@@ -336,6 +339,28 @@ class CommunityUI:
                 if it is not None:
                     self.community_pick(it['id'])
                     self._community_start(it)
+        return True
+
+    def _not_in_game_yet(self, it, what):
+        """DRIVE on a track installed but not in the game's Rally Weekend yet (_list_missing): said, and the tools and the
+        list started when the game is closed (before, the game was closed and set up, and DRIVE ended on "unexpected
+        stage id": a player, 17 Dec 2026). -> True (DRIVE stops here)."""
+        name = it.get('name') or self.community_name(it['id'])
+        if community.game_running():
+            messagebox.showinfo('ACR Daily', _("%s is on %s: it is installed, but not in the game yet.\n\nClose Assetto "
+                                               "Corsa Rally: ACR Daily then adds it to the game (DOWNLOADS shows how it "
+                                               "goes). Then click DRIVE again.") % (what, name))
+            return True
+        self.lists_retry()
+        problem = self._list_missing(it)
+        busy = getattr(self, '_lists_tools_busy', False) or getattr(self, '_lists_busy', False)
+        if busy or not problem:
+            messagebox.showinfo('ACR Daily', _('%s is on %s: it is installed, but not in the game yet. ACR Daily is '
+                                               'adding it now (DOWNLOADS shows how it goes): click DRIVE again once it is '
+                                               'done.') % (what, name))
+        else:
+            messagebox.showwarning('ACR Daily', _("%s is on %s: it is installed, but not in the game yet.\n\n%s") % (
+                what, name, problem))
         return True
 
     def _community_pending_of(self, item_id):
@@ -2239,7 +2264,11 @@ class CommunityUI:
         next start, the community's tracks showing one set at a time (the user's PC, 17 Dec 2026)."""
         was, self._game_was_on = getattr(self, '_game_was_on', False), community.game_running()
         if was and not self._game_was_on:
-            _c().ui(self.root, self._lists_update)
+            # (the school refused for its row missing from the game's stage table, ig_practice._can_start: made again)
+            if getattr(self, '_school_relist', False):
+                _c().ui(self.root, lambda: self._lists_update(force=True))
+            else:
+                _c().ui(self.root, self._lists_update)
 
     def _lists_update(self, force=False):
         """The sets' stage lists kept right, in the background, with the game closed, no stage being made and no
@@ -2260,15 +2289,36 @@ class CommunityUI:
             pass
         from . import remix
         tables_due = remix.tables_due(game)             # (ACR Remixer's menu tables written by an older app: remix.py)
-        lt = stagelist.tools(tool) if stagelist.supported(game) else None
+        # (or older than a stage list under them: a set put in since, its rows not in the game; made again, forced)
+        tables_due = tables_due or remix.tables_behind(game)
+        # (the school's row missing from the table the game loads, said as it was started (ig_practice._can_start): our
+        # list and ACR Remixer's tables made again, whatever their notes say; the remixer's say "up to date" without
+        # looking at what they hold)
+        relist = bool(getattr(self, '_school_relist', False))
+        # (or found here: the flag above is only in memory, so an app closed with the game (a PC restarted) forgot it and
+        # the next start found nothing to do; the player was told "close the game: ACR Daily adds it" again and again,
+        # Christian Grave, 19 Dec 2026. Looked at once a run (each look reads a container's .ucas); the refusal sets the
+        # flag again)
+        if not relist and not getattr(self, '_school_row_looked', False) and not community.game_running():
+            self._school_row_looked = True
+            try:
+                from . import school as school_mod
+                if school_mod.state(game) in ('ready', 'update') and school_mod.table_without_row(game):
+                    relist = True
+            except Exception:
+                pass
+        lt =stagelist.tools(tool) if stagelist.supported(game) else None
         if not lt:
+            if self._lists_fetch_tools(game, force):    # (Sando's tools fetched first, then this again)
+                return
             gone = False
             if stagelist.present(game) and stagelist.stale(game) and not community.game_running():
                 stagelist.remove(game)                  # (no tools to make it again: an old one would name gone stages)
                 self._community_list = False
                 gone = True                             # (ACR Remixer's tables were written from it: made again too)
-            if (tables_due or gone) and not community.game_running():
+            if (tables_due or gone or relist) and not community.game_running():
                 self._lists_busy = True
+                self._school_relist = False
 
                 def tables():
                     try:
@@ -2295,11 +2345,12 @@ class CommunityUI:
                 (not stagecalendars.present(game, k) or stagecalendars.stale(game, k))
         need, have = stagelist.needed(game), stagelist.present(game)
         if not hidden and not any(cal_due(k) for k in stagecalendars.PACKS) and not tables_due and not broken and \
-                (need == have) and not (have and stagelist.stale(game)):
+                (need == have) and not (have and stagelist.stale(game)) and not relist:
             return                                      # (all as it should be: no thread started for nothing)
         if community.game_running():
             return
         self._lists_busy = True
+        self._school_relist = False
         ui, failed = _c().ui, []
 
         def go():
@@ -2342,11 +2393,20 @@ class CommunityUI:
                 # or a set just put in or taken out wasn't in the game's menu until the next remixed stage; made from
                 # the same sets, the list stays theirs: stagelist.resign)
                 if not community.game_running():
-                    if remix.refresh_tables(game, force=tables_due) and made:
+                    if remix.refresh_tables(game, force=tables_due or relist) and made:
                         try:
                             stagelist.resign(game)
                         except OSError:
                             pass
+                if relist:                              # (still without the school's row: which container, in the log)
+                    try:
+                        from . import school as school_mod
+                        still = school_mod.table_without_row(game)
+                        if still:
+                            self._lists_log("school: its row is still not in %s, the stage table the game loads"
+                                            % still)
+                    except Exception:
+                        pass
             finally:
                 self._lists_busy = False
                 ui(self.root, self._lists_done, failed)
@@ -2355,16 +2415,109 @@ class CommunityUI:
     def _lists_done(self, failed):
         """The lists made (or not: the sets then show one at a time, the page says so): the page and the save."""
         self._community_list = self._list_current(self._community_game)
+        lists = [e for e in failed if isinstance(e, stagelist.ListError)]
+        if lists:
+            self._lists_problem = str(lists[-1])        # (said on the cards of the sets it leaves out: _list_missing)
+        elif self._community_list:
+            self._lists_problem = None
         if failed:
-            try:
-                os.makedirs(os.path.join(settings.DIR, 'logs'), exist_ok=True)
-                with open(os.path.join(settings.DIR, 'logs', 'stagelist.log'), 'a', encoding='utf-8') as f:
-                    f.write('%s %s\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), ' / '.join(str(e) for e in failed)))
-            except OSError:
-                pass
+            self._lists_log(' / '.join(str(e) for e in failed))
         self._rally_weekend_guard()                     # (a calendar or stage not in the game: not left in the save)
         if self._community_game:
             self._community_rescan()
+
+    @staticmethod
+    def _lists_log(text):
+        """A line in logs\\stagelist.log: what kept the lists out (the player's logs say why, issue of 17 Dec 2026)."""
+        try:
+            os.makedirs(os.path.join(settings.DIR, 'logs'), exist_ok=True)
+            with open(os.path.join(settings.DIR, 'logs', 'stagelist.log'), 'a', encoding='utf-8') as f:
+                f.write('%s %s\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), text))
+        except OSError:
+            pass
+
+    def _tools_url(self):
+        """Where Sando's tools are downloaded from: the catalogue's Stage Exporter, else an installed set's own `tools`
+        (Neyte's, Créquy, JAnVi's: the same download)."""
+        tools = ((getattr(self, 'community_data', None) or {}).get('tools') or {}).values()
+        url = next((t['base']['download'] for t in tools if (t.get('base') or {}).get('download')), None)
+        return url or next((m['tools'] for m in (getattr(self, '_community_man', None) or {}).values()
+                            if isinstance(m, dict) and m.get('tools')), None) or stageexport.BASE_DOWNLOAD
+
+    def _lists_fetch_tools(self, game, force=False):
+        """The one list is needed (an OPEN set in the game) and Sando's tools to make it aren't on this PC: fetched in
+        the background, then the lists looked at again. -> True when that started (or the game's build is one the list
+        can't be made for: said once, nothing to fetch). Before, a set's INSTALL fetched them and went on without them
+        when that failed (community._install), and nothing ever tried again or said so: Neyte's Frencq - Widehem
+        "Installed", Côte d'Opale missing from the game, DRIVE "unexpected stage id" (a player, 17 Dec 2026). Once a run
+        of the app, or again when forced (a set installed, TRY AGAIN, DRIVE on a stage not in the game)."""
+        if getattr(self, '_lists_tools_busy', False):
+            return True
+        if community.game_running():
+            return False
+        try:
+            # (two sets or more, shown or hidden, need it too: London and the school alone got no list, their two tables
+            # side by side, and the school's rows were lost, Uzu Rally Lab, 18 Dec 2026)
+            if not stagelist.open_present(game) and len(stageswitch.state(game)) < 2:
+                return False
+            if not stagelist.supported(game):
+                why = _("This version of Assetto Corsa Rally is one ACR Daily can't add these stages to yet.")
+                if getattr(self, '_lists_problem', None) != why:
+                    self._lists_problem = why
+                    self._lists_log('the game build %s: no stage list for it' % community.game_build(game))
+                return False
+        except OSError:
+            return False
+        if getattr(self, '_lists_tools_tried', False) and not force:
+            return False
+        url = self._tools_url()
+        if not url:                                     # (the catalogue not in yet: the next look, once it is)
+            return False
+        self._lists_tools_tried = self._lists_tools_busy = True
+        self._lists_problem = None
+        ui = _c().ui
+
+        def go():
+            err = None
+            try:
+                community.registry_tools(game, {'tools': url})
+            except community.CommunityError as e:
+                err = e
+            except Exception as e:                      # (whatever it was: said, and the lists go on without them)
+                err = e
+            finally:
+                self._lists_tools_busy = False
+            ui(self.root, lambda: self._lists_tools_done(err))
+        threading.Thread(target=go, daemon=True).start()
+        return True
+
+    def _lists_tools_done(self, err):
+        """Sando's tools fetched (the list made now) or not (said on the cards, logged, TRY AGAIN fetches again)."""
+        if err is not None:
+            self._lists_problem = _("Couldn't get the tools that add it to the game: %s") % err
+            self._lists_log('the tools for the stage list: %s' % err)
+            self._lists_update()                        # (what is done without them: ACR Remixer's tables)
+            return
+        self._lists_update(force=True)
+
+    def lists_retry(self):
+        """TRY AGAIN on a set not in the game yet, and DRIVE on a stage not in the game: the tools and the list again."""
+        self._lists_problem = None
+        self._lists_update(force=True)
+
+    def _list_missing(self, it):
+        """An installed set of OPEN's whose stages aren't in the game's Rally Weekend yet (no list made with them) ->
+        what to say on its card, or None."""
+        if it.get('group') not in stagelist.OPEN:
+            return None
+        ids = [s.get('stageId') for s in it.get('stages') or [] if s.get('stageId')]
+        if not ids or all(rallyweekend.location_preset(s) is not None for s in ids):
+            return None
+        if getattr(self, '_lists_tools_busy', False):
+            return _('Getting the tools that add it to the game…')
+        if getattr(self, '_lists_busy', False):
+            return _('Adding it to the game…')
+        return getattr(self, '_lists_problem', None) or ''
 
     _calendars_update = _lists_update
 

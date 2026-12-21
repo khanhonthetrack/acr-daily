@@ -88,6 +88,17 @@ The bot needs Send Messages and Embed Links in the channels it posts in. `DISCOR
 the two dailies as server Events every day. Who may use `/event` is set in Server Settings › Integrations (Manage
 Events by default). For the bug bot, see [tools/bugbot/README.md](tools/bugbot/README.md).
 
+**Signing in by email.** Besides Steam, drivers can sign in with an email address and a code. Cloudflare sends the emails,
+which needs the Workers Paid plan (3,000 emails a month are included) and your domain on Cloudflare:
+
+1. In the dashboard, Compute > Email Service > Email Sending > Onboard Domain. It adds the DNS records; give them a few
+   minutes.
+2. In `wrangler.toml`, set `EMAIL_FROM` to an address on that domain (the `[[send_email]]` lines at the end are its
+   binding), and deploy.
+
+With `EMAIL_FROM` empty the website and the app offer Steam only. To try it on your own PC, put `EMAIL_DEV=1` next to `DEV_LOGIN=1` in
+`.dev.vars`: nothing is sent, and the code shows in the browser's console.
+
 **Twitch.** Set `TWITCH_CHANNEL` and your Twitch application's `TWITCH_CLIENT_ID` in `wrangler.toml`, and
 `npx wrangler secret put TWITCH_CLIENT_SECRET`. For subs and alerts, add `https://<your site>/auth/twitch/callback` as
 the application's OAuth redirect URL, `npx wrangler secret put TWITCH_EVENTSUB_SECRET` (10 to 100 characters), then

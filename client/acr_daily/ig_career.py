@@ -273,7 +273,8 @@ def page(ig):
         from . import ig_careerpages
         return ig_careerpages.page(ig, sub, SUBS)
     lc = _lc(ig)
-    strip = row(link(tab_id(TAB, 'sub', 'menu'), '‹  ' + _('CAREER')), sp(fill=1), pad=[0, 0, 0, 12])
+    # (back to PRACTICE, the licences' tab since 17 Dec 2026: CAREER is "coming soon", ig_practice.py)
+    strip = row(link(tab_id('practice', 'sub', 'menu'), '‹  ' + _('PRACTICE')), sp(fill=1), pad=[0, 0, 0, 12])
     head = col(kicker(_('Career')), sp(h=6), strip, pad=[0, 0, 0, 14])
     if lc is not None and lc.data and lc.data.get('licences'):
         head = None                              # (the banner says it: _hero below)
@@ -335,7 +336,7 @@ def _hero(ig, lic):
     left_w = PAGE_W - CARD_W - 34
     pic = picture('career-banner', PAGE_W, HERO_H, fade=False)
     back = img(pic, PAGE_W, HERO_H) if pic else size(box(None, bg=BG), w=PAGE_W, h=HERO_H)
-    words = col(txt(_('CAREER') + '  ·  ' + _('BETA'), 16, 'bold', ACC_TEXT, sp=240),
+    words = col(txt(_('PRACTICE') + '  ·  ' + _('BETA'), 16, 'bold', ACC_TEXT, sp=240),
                 txt(_('LICENCES'), 76, 'bold', WHITE),
                 txt(_('ROOKIE TO WORLD  ·  75 TESTS  ·  A MEDAL ON EACH TO PASS'), 17, 'bold', SOFT, sp=220, pad=[0, 4, 0, 0]),
                 sp(h=1, fill=1),

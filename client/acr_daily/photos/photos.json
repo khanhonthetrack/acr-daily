@@ -323,6 +323,17 @@
    0.5
   ]
  },
+ "school-uzu": {
+  "file": "school-uzu.jpg",
+  "title": "SAPPORO TEINE RALLY SCHOOL: its menu backdrop (PRACTICE > SCHOOL)",
+  "author": "Uzu Rally Lab (SapporoTeineRallySchool 0.9.0, kit/spec/menu_png/Backdrop.png)",
+  "licence": "In-game screenshot",
+  "url": "",
+  "focus": [
+   0.5,
+   0.45
+  ]
+ },
  "career-banner": {
   "file": "career-banner.jpg",
   "title": "LICENCES: red cut (banner art)",
@@ -844,6 +855,18 @@
   "focus": [
    0.4,
    0.75
+   ]
+  },
+ "practice-l": {
+  "file": "practice-l.jpg",
+  "title": "White VW Polo RED driving school car with dual L-plates crossing Gillingham Level Crossing on Ingram Road, Gillingham (number plate blurred)",
+  "author": "OathOn",
+  "licence": "CC0 1.0",
+  "url": "https://commons.wikimedia.org/wiki/File:White_VW_Polo_RED_driving_school_car_with_dual_L-plates_crossing_Gillingham_Level_Crossing_on_Ingram_Road,_Gillingham,_registration_GF24_XNM.jpg",
+  "licence_url": "https://creativecommons.org/publicdomain/zero/1.0",
+  "focus": [
+   0.5,
+   0.42
   ]
  }
 }

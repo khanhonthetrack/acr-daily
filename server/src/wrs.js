@@ -257,7 +257,7 @@ export function wrsDue(now) {
  *  standingsOf): each stage finished its time (with its penalties), a stage cancelled by the stewards nothing, any other
  *  stage WRS.dnfMs; a DSQ every stage WRS.dnfMs. -> {totalMs, stages: [ms], finished} or null: not a start (registered
  *  and never started) or not over yet (still running). */
-export function startTotal(row, n) {
+export function startTotal(row, n, dnfMs = WRS.dnfMs) {
   if (!row) return null;
   if (row.status === 'running') return null;
   if (row.status === 'dnf' && !(row.done > 0) && /^did not start/.test(row.reason || '')) return null;
@@ -267,12 +267,40 @@ export function startTotal(row, n) {
     const c = (row.stages || [])[k];
     if (c && c.cancelled) stages.push(0);
     else if (k < counted && c && c.totalMs != null && !c.retired) stages.push(c.totalMs);
-    else stages.push(WRS.dnfMs);
+    else stages.push(dnfMs);                 // (a CUSTOM event's own, src/customgroups.js; the series' 30:00 otherwise)
   }
   // (the power stage's time, for its points: driven to the finish, not a stage counted as WRS.dnfMs)
   const pc = (row.stages || [])[WRS.power];
   const powerMs = row.status === 'finished' && n > WRS.power && pc && pc.totalMs != null && !pc.retired && !pc.cancelled ? pc.totalMs : null;
   return { totalMs: stages.reduce((a, x) => a + x, 0), stages, finished: row.status === 'finished', powerMs };
+}
+
+/** A WRS session's own standings counted as the series counts them (startTotal): a start that is over gets its total
+ *  with each stage not finished at WRS.dnfMs, and every start over is ranked by it, a DNF's included (the user, 19 Dec
+ *  2026: "for each DNF it should be 30 minutes"). Such a stage's cell gets totalMs and counted: true; the row keeps its
+ *  status and reason (DNF, retired on SS3) and gets classified: true. Starts not over (still on a stage) and the ones
+ *  who never started stay as they were, after the ranked. -> new rows. */
+export function countedStandings(rows, n) {
+  const ranked = [], rest = [];
+  for (const r of rows || []) {
+    const t = startTotal(r, n);
+    if (!t) { rest.push(r); continue; }
+    const stages = t.stages.map((ms, k) => {
+      const c = (r.stages || [])[k] || null;
+      if (c && (c.cancelled || (c.totalMs != null && c.totalMs === ms && !c.retired))) return c;
+      return { ...(c || {}), totalMs: ms, counted: true, pos: null };
+    });
+    ranked.push(r.status === 'finished' ? { ...r, totalMs: r.totalMs ?? t.totalMs }
+      : { ...r, stages, totalMs: t.totalMs, classified: true, counted: true });
+  }
+  ranked.sort((a, b) => a.totalMs - b.totalMs || (b.status === 'finished') - (a.status === 'finished'));
+  let place = 0;
+  ranked.forEach((r, i) => {
+    if (i === 0 || r.totalMs !== ranked[i - 1].totalMs) place = i + 1;
+    r.rank = place;
+    r.gapMs = r.totalMs - ranked[0].totalMs;
+  });
+  return [...ranked, ...rest.map((r) => ({ ...r, rank: null }))];
 }
 
 /** A driver's score in a round from their starts' totals: up to WRS.bestOf the best, more the average (rounded to the

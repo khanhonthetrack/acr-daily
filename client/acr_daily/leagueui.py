@@ -26,7 +26,7 @@ from . import (autodrive, gamelog, gear, ingamedrive, leagues, names, photos, ra
 from .api import TOO_OLD, ApiError
 from .judge import Judge, fmt_ms
 from .i18n import N_, _, local, n_, said
-from . import i18n
+from . import i18n, who
 
 # the game keeps a Rally Weekend under way only when it is left from a service park; quit anywhere else (or a crash) it
 # takes the rally back, and the counted stages are driven again (leagues.plan): said after each stage, from 0.1.5
@@ -666,7 +666,7 @@ class LeaguesUI:
         self.league_msg = msg
         if evs is not None:
             with self._league_lock:              # what is still on its way to the server counts already
-                leagues.with_pending(evs, leagues.pending())
+                leagues.with_pending(evs, [x for x in leagues.pending() if who.sendable(x, self.s)])
             run = self.league_run
             if run:                              # keep the routes already fetched, and what the app knows of the run
                 fresh = next((e for e in evs if e['id'] == run['ev']['id']), None)
@@ -1211,17 +1211,19 @@ class LeaguesUI:
             entry = ev.get('entry') or {}
             done = entry.get('done', 0)
             leg = leagues.leg_of(ev, done)
+            goes_on = leagues.car_goes_on(ev, done, entry)
             setup = ingamedrive.setup_of(leagues.calendar(ev, leg), car['id'], ev.get('rules'),
-                                         tail=leagues.starts_mid_day(ev, leg), own_setup=not leagues.carried(ev, done))
+                                         tail=leagues.starts_mid_day(ev, leg), own_setup=not goes_on)
             setup.update(gear.for_setup(self.s, ev, car['id'], leg))   # (the tyres and livery picked: gear.py)
             d = entry.get('damage')
-            if leagues.carried(ev, done) and isinstance(d, dict) and d.get('no') == done - 1 and \
-                    isinstance(d.get('parts'), dict):
+            # (a later leg, the car as it finished the stage before: at the leg's Service Park when it opens with one,
+            # where it is repaired, else at the start line; issue #150, the World Rally Series' SS4 and SS6)
+            if goes_on and isinstance(d, dict) and d.get('no') == done - 1 and isinstance(d.get('parts'), dict):
                 setup['damage'] = dict(d['parts'])
                 whole = leagues.kept_car(ev['id'], done - 1, entry)
                 if whole is not None:
                     setup['whole'] = whole
-                waiting.note('%s: SS%d in a new place, the car as it finished SS%d (%s)' % (
+                waiting.note('%s: SS%d starts a new leg, the car as it finished SS%d (%s)' % (
                     ev['name'], done + 1, done, ', '.join('%s %g' % x for x in sorted(d['parts'].items())) or 'intact'))
             wear = career_damage(ev, car) if done == 0 else None
             if wear:                                   # (a CAREER car: its last rally's damage, at SS1's Service Park)
@@ -2047,7 +2049,8 @@ class LeaguesUI:
         # (only where the game saved none: its save, read first, has the penalties after the line in it; the user,
         # 29 Nov 2026. The stage left a moment, or the game still on it FINISH_FALLBACK_S: frozen, issue #101; a game
         # left on its results screen 21 minutes lost a championship's SS2, report #559)
-        if not finish_due(w, self._left_stage(w, w.get('track'))):
+        # (its own watch, or the one for the runs that waited when the app closed: _league_restored)
+        if not finish_due(w, self._left_stage(w, w.get('track')), w.get('watch') or getattr(self, '_restored_watch', None)):
             return None
         live = self._live_result(w)
         if live == 'dq':
@@ -2388,6 +2391,7 @@ class LeaguesUI:
 
     # -------------------------------------------------------------- sending, in order (kept until the server has it)
     def _league_send(self, item):
+        who.stamp(self, item)                      # (whose it is: sent with their sign-in only, who.py)
         with self._league_lock:
             q = leagues.pending()
             q.append(item)
@@ -2399,7 +2403,9 @@ class LeaguesUI:
         if not self.s.get('token'):
             return
         with self._league_lock:
-            q = leagues.pending()
+            everyone = leagues.pending()
+            q = [x for x in everyone if who.sendable(x, self.s)]
+            others = [x for x in everyone if not who.sendable(x, self.s)]    # (another driver's: kept for them)
             sent_any = False
             while q:
                 it = q[0]
@@ -2410,7 +2416,7 @@ class LeaguesUI:
                     elif it['kind'] == 'begin':
                         r = self.api.league_begin(it['eventId'], it['no'], it.get('at'), **live)
                     elif it['kind'] == 'stage':
-                        r = self.api.league_stage(it['eventId'], {k: v for k, v in it.items() if k not in ('kind', 'eventId')})
+                        r = self.api.league_stage(it['eventId'], {k: v for k, v in it.items() if k not in ('kind', 'eventId', 'driver', 'seat', 'host')})
                     elif it['kind'] == 'missed':
                         r = self.api.league_missed(it['eventId'], it['no'], it['reason'])
                     elif it['kind'] == 'repairs':
@@ -2434,7 +2440,7 @@ class LeaguesUI:
                     _c().ui(self.root, self.sub_l.configure, {'text': _('League: %s') % e})
                 q.pop(0)
                 sent_any = True
-                leagues.save_pending(q)
+                leagues.save_pending(others + q)
         if sent_any:
             _c().ui(self.root, self.refresh_leagues)
             if hasattr(self, '_replay_poll'):        # (a DNF among them its replay may take back: replayui.py)

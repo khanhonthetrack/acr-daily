@@ -24,6 +24,12 @@
 //       POST /api/copilot/lobbies/:id/ready   {ready}: both ready -> started
 //       POST /api/copilot/lobbies/:id/leave   leave it (the host: closed); started: a DNF (the driver's)
 //       POST /api/copilot/lobbies/:id/signal  {data}: my side's link details (the apps' direct link, copilotlink.py)
+//       POST /api/copilot/lobbies/:id/remove  the driver: their phone co-driver out of the seat again
+//
+// A co-driver on a phone (17 Dec 2026, docs/party-mode.md): the notes page the driver's QR opens (/n/<token>) has SIT IN:
+// signed in there, they are the lobby's co-driver as if they had joined from the game (their go of the day, the board,
+// the credits), but for the voice link (guest_phone). They are READY from the start: the driver's READY starts the
+// stage, in the apps from before it too.
 //       POST /api/copilot/runs            the driver's run ('cp:<date>/<lobby>'): finished (the game's result) or a DNF
 
 import { POOL_CARS as CARS, carByName } from './cars.js';
@@ -34,7 +40,7 @@ import { timesAt } from './realism.js';
 import { cached, dropCached } from './cache.js';
 import { PACENOTES } from './pacenotes.js';
 import { NOTE_WORDS } from './pacenotewords.js';
-import { lang, registerData } from './i18n.js';
+import { N_, lang, registerData } from './i18n.js';
 import { CREDITS, payOnce } from './credits.js';
 
 export const CP = {
@@ -288,7 +294,7 @@ function revealOut(p, route) {
 // ------------------------------------------------------------------ lobbies
 
 const LOBBY_COLS = `l.id, l.date, l.code, l.host, l.host_role, l.guest, l.host_ready, l.guest_ready, l.state, l.created,
-  l.started, l.host_signal, l.guest_signal, l.langs, l.notes_token,
+  l.started, l.host_signal, l.guest_signal, l.langs, l.notes_token, l.guest_phone,
   hp.name AS host_name, hp.avatar AS host_avatar, hp.country AS host_country,
   gp.name AS guest_name, gp.avatar AS guest_avatar, gp.country AS guest_country`;
 const LOBBY_FROM = `copilot_lobbies l JOIN players hp ON hp.steam_id = l.host LEFT JOIN players gp ON gp.steam_id = l.guest`;
@@ -305,7 +311,7 @@ export function lobbyOut(l, me) {
   const side = (who) => (who === 'host'
     ? { steamId: l.host, name: l.host_name, avatar: l.host_avatar || null, country: l.host_country || null, role: l.host_role, ready: !!l.host_ready }
     : l.guest ? { steamId: l.guest, name: l.guest_name, avatar: l.guest_avatar || null, country: l.guest_country || null,
-      role: otherRole(l.host_role), ready: !!l.guest_ready } : null);
+      role: otherRole(l.host_role), ready: !!l.guest_ready, ...(l.guest_phone ? { phone: true } : {}) } : null);
   const out = { id: l.id, date: l.date, private: !!l.code, state: l.state, created: l.created, started: l.started || null,
     host: side('host'), guest: side('guest'), wants: l.guest ? null : otherRole(l.host_role), langs: langsOf(l.langs) };
   if (mine) {
@@ -366,7 +372,7 @@ async function createLobby(env, me, b, now, deps) {
   // (one lobby at a time: any other open one of mine is closed, or left)
   const res = await env.DB.batch([
     env.DB.prepare(`UPDATE copilot_lobbies SET state = 'closed', updated = ? WHERE state = 'open' AND host = ?`).bind(now, me.steam_id),
-    env.DB.prepare(`UPDATE copilot_lobbies SET guest = NULL, guest_ready = 0, host_ready = 0, guest_signal = NULL, updated = ?
+    env.DB.prepare(`UPDATE copilot_lobbies SET guest = NULL, guest_phone = 0, guest_ready = 0, host_ready = 0, guest_signal = NULL, updated = ?
       WHERE state = 'open' AND guest = ?`).bind(now, me.steam_id),
     env.DB.prepare(`INSERT INTO copilot_lobbies (date, code, host, host_role, state, created, updated, langs, notes_token)
       VALUES (?, ?, ?, ?, 'open', ?, ?, ?, ?)`)
@@ -376,7 +382,7 @@ async function createLobby(env, me, b, now, deps) {
   return json({ ok: true, lobby: lobbyOut(await lobbyRow(env, id), me.steam_id) });
 }
 
-async function joinLobby(env, me, b, now, deps) {
+async function joinLobby(env, me, b, now, deps, phone = false) {
   const { json, err } = deps;
   const date = dayOf(now);
   await tidy(env, now);
@@ -395,10 +401,10 @@ async function joinLobby(env, me, b, now, deps) {
   if (tries[role]) return err(`you have driven today's CODRIVER as ${role === 'driver' ? 'the driver' : 'the co-driver'} already`, 409);
   const res = await env.DB.batch([
     env.DB.prepare(`UPDATE copilot_lobbies SET state = 'closed', updated = ? WHERE state = 'open' AND host = ?`).bind(now, me.steam_id),
-    env.DB.prepare(`UPDATE copilot_lobbies SET guest = NULL, guest_ready = 0, host_ready = 0, guest_signal = NULL, updated = ?
+    env.DB.prepare(`UPDATE copilot_lobbies SET guest = NULL, guest_phone = 0, guest_ready = 0, host_ready = 0, guest_signal = NULL, updated = ?
       WHERE state = 'open' AND guest = ? AND id != ?`).bind(now, me.steam_id, l.id),
-    env.DB.prepare(`UPDATE copilot_lobbies SET guest = ?, guest_ready = 0, host_ready = 0, updated = ? WHERE id = ? AND state = 'open'
-      AND (guest IS NULL OR guest = ?)`).bind(me.steam_id, now, l.id, me.steam_id),
+    env.DB.prepare(`UPDATE copilot_lobbies SET guest = ?, guest_phone = ?, guest_ready = ?, host_ready = 0, updated = ? WHERE id = ? AND state = 'open'
+      AND (guest IS NULL OR guest = ?)`).bind(me.steam_id, phone ? 1 : 0, phone ? 1 : 0, now, l.id, me.steam_id),
   ]);
   if (!res[2].meta.changes) return err('that lobby is full', 409);
   return json({ ok: true, lobby: lobbyOut(await lobbyRow(env, l.id), me.steam_id) });
@@ -432,7 +438,7 @@ async function setReady(env, me, id, b, now, deps) {
         .bind(id, id),
     ]);
     if (!res[2].meta.changes) {
-      await env.DB.prepare(`UPDATE copilot_lobbies SET host_ready = 0, guest_ready = 0, updated = ? WHERE id = ? AND state = 'open'`).bind(now, id).run();
+      await env.DB.prepare(`UPDATE copilot_lobbies SET host_ready = 0, guest_ready = guest_phone, updated = ? WHERE id = ? AND state = 'open'`).bind(now, id).run();
       return err('one of you has driven today\'s CODRIVER in that role already', 409);
     }
   }
@@ -473,7 +479,7 @@ async function leaveLobby(env, me, id, now, deps) {
     if (l.host === me.steam_id) {
       await env.DB.prepare(`UPDATE copilot_lobbies SET state = 'closed', updated = ? WHERE id = ?`).bind(now, id).run();
     } else {
-      await env.DB.prepare(`UPDATE copilot_lobbies SET guest = NULL, guest_ready = 0, host_ready = 0, guest_signal = NULL, updated = ?
+      await env.DB.prepare(`UPDATE copilot_lobbies SET guest = NULL, guest_phone = 0, guest_ready = 0, host_ready = 0, guest_signal = NULL, updated = ?
         WHERE id = ? AND guest = ?`).bind(now, id, me.steam_id).run();
     }
   } else if (l.state === 'started' && crewOf(l).driver === me.steam_id) {
@@ -481,6 +487,56 @@ async function leaveLobby(env, me, id, now, deps) {
     await endRun(env, l, { status: 'dnf', reason: 'the driver left', clockMs: null, resets: 0, totalMs: null }, null, now);
   }
   return json({ ok: true });
+}
+
+/** The lobby of a driver's notes link, for its SIT IN: what the page shows of it. -> null (not a daily's link), {driver:
+ *  their name, codriver: their co-driver's name or null, mine: the seat is mine (on this phone), open: still to start,
+ *  why: why I can't sit in (null: I can; signed out: after signing in)}. */
+export async function seatOf(env, token, me, now) {
+  const l = await env.DB.prepare(`SELECT l.*, hp.name AS host_name, gp.name AS guest_name FROM copilot_lobbies l
+    JOIN players hp ON hp.steam_id = l.host LEFT JOIN players gp ON gp.steam_id = l.guest WHERE l.notes_token = ?`).bind(token).first();
+  if (!l) return null;
+  const hosts = l.host_role === 'driver';            // (else the co-driver made the lobby: the seat is theirs)
+  const open = l.state === 'open' && now - l.created < CP.openMs && l.date === dayOf(now);
+  const sid = me ? me.steam_id : null;
+  const mine = !!(sid && l.guest === sid && l.guest_phone);
+  const out = { kind: 'daily', lobby: l.id, driver: hosts ? l.host_name : l.guest_name || null,
+    codriver: (hosts ? l.guest_name : l.host_name) || null, mine, open, why: null };
+  if (!open || mine) return out;
+  if (!hosts) return { ...out, why: N_('this crew has a co-driver already') };
+  if (sid && l.host === sid) return { ...out, why: N_('this is your own lobby: someone else reads the notes for you') };
+  if (l.guest) return { ...out, why: N_('this crew has a co-driver already') };
+  if (sid && (await triesOf(env, l.date, sid)).codriver) return { ...out, why: N_('you have been a co-driver today already') };
+  return out;
+}
+
+/** SIT IN (on) or leave the seat, from the notes page, before the start. -> {ok} | {error, status}. */
+export async function takeSeat(env, token, me, on, now, deps) {
+  const s = await seatOf(env, token, me, now);
+  if (!s) return null;
+  if (!s.open) return { error: 'the stage has started: you can still read the notes', status: 409 };
+  if (!on) {
+    await env.DB.prepare(`UPDATE copilot_lobbies SET guest = NULL, guest_phone = 0, guest_ready = 0, host_ready = 0, guest_signal = NULL, updated = ?
+      WHERE id = ? AND state = 'open' AND guest = ? AND guest_phone = 1`).bind(now, s.lobby, me.steam_id).run();
+    return { ok: true };
+  }
+  if (s.mine) return { ok: true };
+  if (s.why) return { error: s.why, status: 409 };
+  const l = await env.DB.prepare('SELECT code FROM copilot_lobbies WHERE id = ?').bind(s.lobby).first();
+  // (as joining from the game: one lobby at a time, the go of the day; the driver's link stands for a private one's code)
+  const res = await joinLobby(env, me, { id: s.lobby, code: (l && l.code) || '' }, now,
+    { ...deps, json: () => ({ ok: true }), err: (error, status = 400) => ({ error, status }) }, true);
+  return res;
+}
+
+/** The driver sends their phone co-driver away again (anyone can scan a code on a stream). */
+async function removePhone(env, me, id, now, deps) {
+  const { json, err } = deps;
+  const l = await env.DB.prepare('SELECT * FROM copilot_lobbies WHERE id = ?').bind(id).first();
+  if (!l || l.host !== me.steam_id || l.host_role !== 'driver') return err('not your lobby', 404);
+  await env.DB.prepare(`UPDATE copilot_lobbies SET guest = NULL, guest_phone = 0, guest_ready = 0, host_ready = 0, guest_signal = NULL, updated = ?
+    WHERE id = ? AND state = 'open' AND guest_phone = 1`).bind(now, id).run();
+  return json({ ok: true, lobby: await lobbyFor(env, id, me, deps) });
 }
 
 async function setSignal(env, me, id, b, now, deps) {
@@ -718,7 +774,7 @@ export async function copilotApi(req, env, path, url, me, sameOrigin, now, deps)
     if (!isMonth(month) || month > today.slice(0, 7)) return err('bad month: YYYY-MM');
     return json(await ranking(env, month, now));
   }
-  const lm = path.match(/^\/api\/copilot\/lobbies\/(\d+)(?:\/(ready|leave|signal|alone))?$/);
+  const lm = path.match(/^\/api\/copilot\/lobbies\/(\d+)(?:\/(ready|leave|signal|alone|remove))?$/);
   if (lm && !post && !lm[2]) {
     if (!me) return err('sign in with Steam first', 401);
     const l = await lobbyFor(env, +lm[1], me, deps);
@@ -737,6 +793,7 @@ export async function copilotApi(req, env, path, url, me, sameOrigin, now, deps)
   if (lm && lm[2] === 'ready') return setReady(env, me, +lm[1], await body(), now, deps);
   if (lm && lm[2] === 'leave') return leaveLobby(env, me, +lm[1], now, deps);
   if (lm && lm[2] === 'alone') return goAlone(env, me, +lm[1], now, deps);
+  if (lm && lm[2] === 'remove') return removePhone(env, me, +lm[1], now, deps);
   if (lm && lm[2] === 'signal') return setSignal(env, me, +lm[1], await body(), now, deps);
   return err('not found', 404);
 }

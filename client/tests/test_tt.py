@@ -109,7 +109,7 @@ class Requests(unittest.TestCase):
             a.tt_enter(1, WEEK)
             self.assertEqual(req.call_args, mock.call('POST', '/api/tt/enter', {'slot': 1, 'week': WEEK}, auth=True))
             a.tt_live({'challengeId': 'tt:%s/1' % WEEK})
-            self.assertEqual(req.call_args, mock.call('POST', '/api/tt/live', {'challengeId': 'tt:%s/1' % WEEK}, auth=True, timeout=5))
+            self.assertEqual(req.call_args, mock.call('POST', '/api/tt/live', {'challengeId': 'tt:%s/1' % WEEK}, auth=True, timeout=5, seat=None))
             a.tt_live_now(WEEK, 2)
             self.assertEqual(req.call_args, mock.call('GET', '/api/tt/live?week=2026-11-09&slot=2', timeout=5))
         with mock.patch.object(a, '_req', side_effect=ApiError('server not reachable')):
@@ -183,7 +183,7 @@ class Tab(Harness):
         a = self.a
         a.show_tab('tt')
         self.assertEqual(self.shown(), ['tt'])
-        self.assertEqual(a._tab_parts['tt'][1].cget('bg'), ttui.TT_COLOUR)
+        self.assertEqual(a._tab_parts['events'][1].cget('bg'), ttui.TT_COLOUR)
         self.assertEqual(sorted(a.tt), [1, 2])
         self.assertTrue(all(t['judge'] for t in a.tt.values()), 'each stage judged with its route')
         a.api.tt_board.assert_called()                           # (both boards: the cards say my place)

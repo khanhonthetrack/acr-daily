@@ -326,6 +326,12 @@ local function pending_damage()
 end
 
 _G.ACRDAILY_FLOW_ON = function(name)
+    -- (RESTART after a finish: the car at the line is the finished run's. Left, the game's store of the new start was given
+    -- it, and the restart after that one came with a wreck: seen in the game 17 Dec 2026)
+    if name == "FSM.Flow.Restart" and rawget(_G, "ACRDAILY_FINISH") then
+        _G.ACRDAILY_FINISH = nil
+        log("restart: the car at the last finish line let go")
+    end
     if name ~= "FSM.Flow.StartRaceEvent" or job then return end   -- (DRIVE puts its own on: steps[6] and 7)
     local ok, e = pcall(pending_tyres)
     if not ok then log("tyres: %s", tostring(e)) end
@@ -1513,6 +1519,34 @@ function D.service_tick(t, tell)
 end
 D._weather_hold = weather_hold                           -- (tests: test_mod_searches.lua)
 
+-- The school's time of day, for SCHOOL DAILY's board (the user, 20 Dec 2026: "the current daily entries dont show
+-- conditions (only -)"): the school logs "TIME hh:mm" only when a time is picked on its WEATHER & TIME page, so a run in
+-- its own start time went without one. On the school's level the game's clock (the weather actor's global_day_time,
+-- hours x 100) is logged as "DAYTIME hh:mm" whenever its minute changes, looked at every DAYTIME_S; the app reads it
+-- with the school's own lines (school.py Lessons).
+local DAYTIME_S = 5.0
+local dt = {}
+local function school_daytime(t)
+    if t - (dt.look or -1e9) < DAYTIME_S then return end
+    dt.look = t
+    local okw, w = pcall(UEHelpers.GetWorld)
+    local name = okw and w and w:IsValid() and w:GetFullName() or ""
+    if not name:lower():find("uzuschool", 1, true) then dt = {look = t} return end
+    if dt.world ~= name then dt = {look = t, world = name} end
+    if not (dt.actor and dt.actor:IsValid()) then
+        dt.actor = live("BC_WeatherActor_C")
+        if not dt.actor then return end
+    end
+    local v = dt.actor.weather_data.global_day_time
+    if type(v) ~= "number" or v ~= v or v < 0 then return end
+    local m = math.floor(v * 0.6) % 1440                    -- (hours x 100 -> minutes from midnight)
+    if m ~= dt.said then
+        dt.said = m
+        print(string.format("[ACRDailyGhosts] DAYTIME %02d:%02d\n", m // 60, m % 60))
+    end
+end
+D._school_daytime = school_daytime                       -- (tests)
+
 --- every frame (appui.lua)
 function D.tick(t)
     pcall(dress, t)
@@ -1521,6 +1555,7 @@ function D.tick(t)
         log("weather: %s", tostring(eh))
         wh.done = true
     end
+    pcall(school_daytime, t)
     local oks, es = pcall(setup_preload, t)
     if not oks then
         log("setup: %s", tostring(es))

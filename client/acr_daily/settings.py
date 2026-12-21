@@ -1,6 +1,7 @@
 """Settings and local files, in %APPDATA%\\ACR Daily."""
 import json
 import os
+import threading
 
 # The server the app talks to: build.bat <url> writes it into _server.txt (bundled in the exe).
 # A "server" entry in settings.json overrides it on one PC.
@@ -49,18 +50,59 @@ def _file():
     return os.path.join(DIR, 'settings.json')
 
 
-def load():
-    s = json.loads(json.dumps(DEFAULTS))
+def write_durable(path, data):
+    """`data` (bytes) written as `path` so that a hard crash (the PC itself going down) leaves the old file or the new
+    one, never an empty one: a temp file, flushed to the disk, then swapped in. Without the flush Windows keeps the new
+    file's bytes in its cache for a while, and a PC that dies meanwhile can come back with the file there but empty or
+    zeroed (#146: a crash that took the PC down signed the player out and put the app in Windows' language)."""
+    tmp = path + '.tmp'
+    with open(tmp, 'wb') as f:
+        f.write(data)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
+
+
+def _read(path):
+    """-> the settings in `path` (a dict), else None: missing, unreadable, or not settings (an empty or zeroed file
+    after a crash)."""
     try:
-        with open(_file(), encoding='utf-8') as f:
+        with open(path, encoding='utf-8') as f:
             data = json.load(f)
-        for k, v in data.items():
-            if isinstance(v, dict) and isinstance(s.get(k), dict):
-                s[k].update(v)
-            else:
-                s[k] = v
     except (OSError, ValueError):
-        pass
+        return None
+    return data if isinstance(data, dict) else None
+
+
+class Settings(dict):
+    """The settings as load() read them, with what they held then (_base): save() writes only what was changed in this
+    copy since, and keeps the rest as the file has it now. The app keeps one copy for its whole run (app.s) while other
+    parts of it write their own keys straight to the file (the one stage list's record of the stages it put in the
+    game, the calendars', the exporter's...): the app's next save of its old copy put those back as they were at its
+    start, and a community stage in the game was "not in the game" after a time trial (#156, 18 Dec 2026)."""
+    _base = None
+
+
+def _copy(d):
+    return json.loads(json.dumps(d))
+
+
+def load():
+    s = Settings(_load())
+    s._base = _copy(s)
+    return s
+
+
+def _load():
+    s = json.loads(json.dumps(DEFAULTS))
+    data = _read(_file())
+    if data is None and os.path.exists(_file()):     # (there but broken: the copy save() keeps, as it was last saved)
+        data = _read(_file() + '.bak')
+    for k, v in (data or {}).items():
+        if isinstance(v, dict) and isinstance(s.get(k), dict):
+            s[k].update(v)
+        else:
+            s[k] = v
     if isinstance(s.get('overlay'), dict):
         for k in OLD_OVERLAY:                  # (the windows over the game's settings: gone in 0.1.6)
             s['overlay'].pop(k, None)
@@ -68,12 +110,34 @@ def load():
     return s
 
 
+_LOCK = threading.Lock()
+
+
 def save(s):
-    os.makedirs(DIR, exist_ok=True)
-    tmp = _file() + '.tmp'
-    with open(tmp, 'w', encoding='utf-8') as f:
-        json.dump(s, f, indent=2)
-    os.replace(tmp, _file())
+    """settings.json, then the same as settings.json.bak (load's when settings.json is broken): one after the other,
+    each flushed to the disk, so whenever the PC goes down one of the two is whole. A copy from load() (Settings): only
+    the keys it changed since are written over the file as it is now; it then holds the file's other keys too."""
+    with _LOCK:
+        os.makedirs(DIR, exist_ok=True)
+        out = s
+        base = getattr(s, '_base', None)
+        if isinstance(base, dict):
+            now = _load()
+            out = dict(now)
+            for k in set(s) | set(base):
+                if k in s and (k not in base or s[k] != base[k]):
+                    out[k] = s[k]                       # (changed here)
+                elif k not in s and k in base:
+                    out.pop(k, None)                    # (taken out here)
+            for k in [k for k in s if k not in out]:
+                del s[k]
+            for k, v in out.items():                    # (this copy as the file is now: the others' keys in it too)
+                if k not in s or s[k] != v:
+                    s[k] = _copy(v)
+            s._base = _copy(out)
+        data = json.dumps(out, indent=2).encode('utf-8')
+        write_durable(_file(), data)
+        write_durable(_file() + '.bak', data)
 
 
 def server_url(s):

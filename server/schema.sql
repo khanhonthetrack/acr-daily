@@ -99,6 +99,32 @@ CREATE TABLE IF NOT EXISTS qr_logins (
   created  INTEGER NOT NULL
 );
 
+-- Signing in by email (17 Dec 2026, src/emaillogin.js, docs/party-mode.md).
+-- emails: an address and its account. key: the address folded (Gmail's dots and +words are one mailbox). Never in players:
+-- an address there could end up in an answer by mistake.
+CREATE TABLE IF NOT EXISTS emails (
+  key      TEXT PRIMARY KEY,
+  email    TEXT NOT NULL,
+  steam_id TEXT NOT NULL UNIQUE,
+  created  INTEGER NOT NULL
+);
+-- Sign-in emails sent, a day of them (the limits count them). Only hashes: id of the asking page's ticket, the code, the link.
+CREATE TABLE IF NOT EXISTS email_logins (
+  id      TEXT PRIMARY KEY,
+  key     TEXT NOT NULL,
+  email   TEXT NOT NULL,
+  code    TEXT NOT NULL,
+  link    TEXT NOT NULL UNIQUE,
+  ip      TEXT NOT NULL,
+  next    TEXT,
+  tries   INTEGER NOT NULL DEFAULT 0,
+  used    INTEGER,
+  adds    TEXT,                                  -- the Steam account to add the address to; NULL: a sign-in
+  created INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS email_logins_key ON email_logins (key, created);
+CREATE INDEX IF NOT EXISTS email_logins_ip ON email_logins (ip, created);
+
 CREATE TABLE IF NOT EXISTS runs (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,
   date        TEXT NOT NULL,
@@ -124,7 +150,8 @@ CREATE TABLE IF NOT EXISTS runs (
   splits      TEXT,               -- JSON time incl. penalties at 25 / 50 / 75 % (live split standings)
   temps       TEXT,               -- JSON air temperature (K) at 10 %, 20 % ... (kept, not checked: the game draws it anew)
   jumps       TEXT,               -- JSON [[clockMs, airtime ms, metres along the route, km/h], ...]
-  profile     TEXT                -- JSON what the stats page needs from the trace (src/stats.js runProfile; counted runs)
+  profile     TEXT,               -- JSON what the stats page needs from the trace (src/stats.js runProfile; counted runs)
+  assists     TEXT                -- ABS / TC / cockpit as the app read them: '1' / '0' / '-' each (src/assists.js, 0096)
 );
 CREATE INDEX IF NOT EXISTS runs_board ON runs (date, status, total_ms);
 CREATE INDEX IF NOT EXISTS runs_board2 ON runs (date, slot, status, total_ms);
@@ -667,7 +694,8 @@ CREATE TABLE IF NOT EXISTS tt_runs (
   app_version TEXT,
   started_at  INTEGER,
   created     INTEGER NOT NULL,
-  trace       TEXT
+  trace       TEXT,
+  assists     TEXT                -- as runs.assists (src/assists.js, 0096)
 );
 CREATE INDEX IF NOT EXISTS tt_runs_board ON tt_runs (week, slot, status, total_ms);
 CREATE INDEX IF NOT EXISTS tt_runs_player ON tt_runs (steam_id, week, slot);
@@ -898,6 +926,7 @@ CREATE TABLE IF NOT EXISTS live_signups (
   paired   INTEGER NOT NULL DEFAULT 0,
   signal   TEXT,                          -- ...a crew's link details for the partner (voice: client crew.py)
   notes_token TEXT,                       -- ...a crew event driver's private notes link /n/<token> (0069)
+  phone    INTEGER NOT NULL DEFAULT 0,    -- ...1: a co-driver on a phone, without the game (0089)
   PRIMARY KEY (series, starts, steam_id)
 );
 CREATE UNIQUE INDEX IF NOT EXISTS live_signups_notes ON live_signups (notes_token);
@@ -924,9 +953,13 @@ CREATE TABLE IF NOT EXISTS custom_events (
   created     INTEGER NOT NULL,
   updated     INTEGER NOT NULL,
   league_id   TEXT,               -- a championship's live round: its championship (0073), and its season (none: a one-off)
-  season_id   INTEGER
+  season_id   INTEGER,
+  group_id    INTEGER,            -- one event in several sessions (0094): the first session's id; NULL: a one-off
+  count_mode  TEXT,               -- how a driver's starts count across them: 'best' | 'average' | 'best2'
+  dnf_ms      INTEGER             -- a stage not finished counts as this (NULL: 30 min)
 );
 CREATE INDEX IF NOT EXISTS custom_events_starts ON custom_events (starts);
+CREATE INDEX IF NOT EXISTS custom_events_group ON custom_events (group_id, starts);
 CREATE INDEX IF NOT EXISTS custom_events_league ON custom_events (league_id, starts);
 CREATE INDEX IF NOT EXISTS custom_events_owner ON custom_events (owner, starts);
 CREATE TABLE IF NOT EXISTS custom_logos (
@@ -1143,7 +1176,8 @@ CREATE TABLE IF NOT EXISTS copilot_lobbies (
   host_signal  TEXT,
   guest_signal TEXT,
   langs        TEXT,                              -- JSON list of language codes (0050)
-  notes_token  TEXT                               -- the driver's private notes link /n/<token>, a phone co-driver (0069)
+  notes_token  TEXT,                              -- the driver's private notes link /n/<token>, a phone co-driver (0069)
+  guest_phone  INTEGER NOT NULL DEFAULT 0         -- 1: the guest is a co-driver on a phone, without the game (0089)
 );
 CREATE INDEX IF NOT EXISTS copilot_lobbies_open ON copilot_lobbies (date, state);
 CREATE INDEX IF NOT EXISTS copilot_lobbies_code ON copilot_lobbies (code);
@@ -1203,6 +1237,7 @@ CREATE TABLE IF NOT EXISTS casual_members (
   seat     INTEGER NOT NULL CHECK (seat BETWEEN 0 AND 3),   -- 0 the host (the driver)
   ready    INTEGER NOT NULL DEFAULT 0,
   joined   INTEGER NOT NULL,
+  phone    INTEGER NOT NULL DEFAULT 0,           -- 1: a co-driver on a phone, without the game (0089)
   PRIMARY KEY (lobby_id, steam_id),
   UNIQUE (lobby_id, seat)
 );
@@ -1748,3 +1783,62 @@ CREATE TABLE IF NOT EXISTS app_presence (
   seen INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS app_presence_seen ON app_presence (seen);
+-- FREE ROAM in SAPPORO TEINE RALLY SCHOOL (src/roam.js, migrations/0092): each driver's best on each activity's board.
+CREATE TABLE IF NOT EXISTS roam_scores (
+  board TEXT NOT NULL,
+  steam_id TEXT NOT NULL,
+  value INTEGER NOT NULL,
+  car TEXT,
+  at INTEGER NOT NULL,
+  weather TEXT,                -- (0095) the best's weather: clear, overcast, drizzle, rain, fog (NULL: not known)
+  tod INTEGER,                 -- (0095) and its time of day, minutes from midnight
+  PRIMARY KEY (board, steam_id)
+);
+CREATE INDEX IF NOT EXISTS roam_scores_board ON roam_scores (board, value);
+
+-- PARTY: hotseat, several people on one PC (17 Dec 2026, src/party.js, docs/party-mode.md).
+CREATE TABLE IF NOT EXISTS parties (
+  id      INTEGER PRIMARY KEY AUTOINCREMENT,
+  code    TEXT NOT NULL UNIQUE,                  -- /p/<code>, the QR on the host's screen
+  host    TEXT NOT NULL,                         -- whose app runs it
+  state   TEXT NOT NULL DEFAULT 'open',          -- open | over
+  mode    TEXT,                                  -- rally (a party rally) | official (a daily...); NULL: not picked yet
+  spec    TEXT,                                  -- JSON: the rally (checkRally), or {what: 'ss1'...}
+  created INTEGER NOT NULL,
+  expires INTEGER NOT NULL,
+  ended   INTEGER
+);
+CREATE INDEX IF NOT EXISTS parties_host ON parties (host, state);
+-- Who takes turns. steam_id NULL: a guest, a name the host typed. ok: the host let them in. left_at: out (kept: the
+-- standings have them). skipped: the stage they asked to drive later.
+CREATE TABLE IF NOT EXISTS party_seats (
+  id       INTEGER PRIMARY KEY AUTOINCREMENT,
+  party_id INTEGER NOT NULL,
+  steam_id TEXT,
+  name     TEXT NOT NULL,
+  joined   INTEGER NOT NULL,
+  ok       INTEGER NOT NULL DEFAULT 0,
+  left_at  INTEGER,
+  car      TEXT,
+  skipped  INTEGER
+);
+CREATE INDEX IF NOT EXISTS party_seats_party ON party_seats (party_id);
+CREATE UNIQUE INDEX IF NOT EXISTS party_seats_one ON party_seats (steam_id) WHERE left_at IS NULL AND steam_id IS NOT NULL;
+-- A party rally's stage times.
+CREATE TABLE IF NOT EXISTS party_times (
+  party_id   INTEGER NOT NULL,
+  seat_id    INTEGER NOT NULL,
+  no         INTEGER NOT NULL,
+  status     TEXT NOT NULL,                      -- finished | dnf
+  total_ms   INTEGER,
+  penalty_ms INTEGER,
+  created    INTEGER NOT NULL,
+  PRIMARY KEY (party_id, seat_id, no)
+);
+-- READY, pressed on the driver's own phone, for one official event: without it the host's PC can't drive it for them.
+CREATE TABLE IF NOT EXISTS party_ready (
+  seat_id INTEGER NOT NULL,
+  cid     TEXT NOT NULL,                         -- '2026-12-18/1', 'cp:2026-12-18', 'tt:2026-12-14/1'
+  at      INTEGER NOT NULL,
+  PRIMARY KEY (seat_id, cid)
+);

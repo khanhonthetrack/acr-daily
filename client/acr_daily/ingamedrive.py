@@ -146,6 +146,25 @@ def ready(app, allow_rally=False):
     return allow_rally or not rally_in_progress()
 
 
+def not_ready_why(app):
+    """Why ready(app) says no, for the caller to act on and the logs: 'game' (not running), 'mod' (the game mod not
+    answering, or the in-game pages off), 'packages' (a package changed since the game started: it must start again),
+    'rally' (a Rally Weekend in progress in the save), or None (ready). A licence test's DRIVE went to "the way there by
+    hand" with no word of why (#154, erv_ox, 18 Dec 2026)."""
+    if getattr(app, 'ingame_app', None) is None:
+        return 'mod'
+    if not saveslot.game_running():
+        return 'game'
+    try:
+        if not app._pulse().alive():
+            return 'mod'
+    except Exception:
+        return 'mod'
+    if packages_changed_since_start():
+        return 'packages'
+    return 'rally' if rally_in_progress() else None
+
+
 def packages_changed_since_start(game=None, started=None):
     """Has a package in the game's ~mods changed (a stage set installed, the one stage list for all the sets made again)
     since the running game started? The game reads them as it starts: DRIVE in that game would set up a stage it has no

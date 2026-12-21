@@ -52,17 +52,20 @@ QUIZ_W, QUIZ_TOP = 860, 150             # the post-race interview over the stage
 # (the user, 22 Nov 2026: EVENTS (the dailies and the time trials, two sub-tabs: ig_events.py), RANKED, ONLINE RALLIES
 # (championships, 1V1s, cups), WATCH (everyone on a stage now); no COMMUNITY
 # since 17 Dec 2026: the app's DOWNLOADS only, downloads.py)
+# (17 Dec 2026, the user: CAREER "coming soon", a new PRACTICE with two tiles, LICENCES and the SCHOOL: PRACTICE in
+# CAREER's place; LICENCES is still ig_career.py's page, under PRACTICE)
 TABS = (('home', _('HOME')), ('events', _('EVENTS'))) + (
     (('live', _('MULTIPLAYER')),) if liverally.ON else ()) + (
-    ('comp', _('ONLINE RALLIES')), ('career', _('CAREER')), ('watch', _('WATCH')),
+    ('comp', _('ONLINE RALLIES')), ('practice', _('PRACTICE')), ('watch', _('WATCH')),
     ('inbox', _('INBOX')), ('profile', _('PROFILE')), ('settings', _('SETTINGS')))
 # each tab's page (ig_<name>.py); 'daily' and 'tt' are EVENTS' sub-tabs, each its own page still
-PAGES = {'home': 'ig_home', 'events': 'ig_events', 'daily': 'ig_daily', 'tt': 'ig_tt', 'copilot': 'ig_copilot', 'casual': 'ig_casual',
+PAGES = {'home': 'ig_home', 'events': 'ig_events', 'daily': 'ig_daily', 'tt': 'ig_tt', 'copilot': 'ig_copilot', 'casual': 'ig_casual', 'party': 'ig_party',
          'live': 'ig_ranked', 'comp': 'ig_comp', 'watch': 'ig_watchlist', 'interviews': 'ig_interviews',
          'watchtabs': 'ig_watchtabs', 'inbox': 'ig_inbox',
          'profile': 'ig_profile', 'settings': 'ig_settings', 'replay': 'ig_replay',
-         'prep': 'ig_prep', 'career': 'ig_career'}                 # (DRIVE's set-up screen: no tab of its own)
+         'prep': 'ig_prep', 'career': 'ig_career', 'practice': 'ig_practice'}   # (prep: DRIVE's set-up screen, no tab)
 EVENT_SUBS = ('daily', 'tt', 'copilot')
+PRACTICE_SUBS = ('career',)             # (LICENCES, ig_career.py: PRACTICE lit in the header)
 # WATCH's sub-tabs (the user, 4 Dec 2026: "Inside Watch you can have three tabs. One is LIVE. Next is REPLAY (instead of
 # having 2 separate pages). The third one can be interviews"): ig_watchtabs.py; 'watch' itself is LIVE's page
 WATCH_SUBS = ('watch', 'replay', 'interviews')
@@ -134,7 +137,8 @@ def pad_b_pressed(holder):
 
 # ---------------------------------------------------------------------- the files
 class Writer:
-    """ingame-app.txt, kept open and overwritten in place (opening a changed file costs the game ms: ghostui.open_kept)."""
+    """ingame-app.txt, kept open and overwritten in place (opening a changed file costs the game ms: ghostui.open_kept),
+    cut to what was just written."""
 
     def __init__(self, path, opener=None):
         self.path = path
@@ -156,8 +160,12 @@ class Writer:
         if self.fh is None:
             os.makedirs(os.path.dirname(self.path), exist_ok=True)
             self.fh = self.opener(self.path) if self.opener else open(self.path, 'w+b')
+        # (cut to its length: the mod reads the whole file every few frames on the game's thread, and a file only ever
+        # padded kept the length of the biggest page ever sent, 218 KB read 8 times a second during a stage whose
+        # update is 6 KB, measured 19 Dec 2026. A read between the write and the cut still stops at its "end <seq>")
         self.fh.seek(0)
-        self.fh.write(data + b' ' * max(0, self.size - len(data)))
+        self.fh.write(data)
+        self.fh.truncate()
         self.fh.flush()
         self.size = len(data)
         self.rev, self.last_t = rev, now
@@ -269,6 +277,9 @@ class InGameApp:
         if getattr(app, 'casual', None) is None:     # CASUAL, up to four (casual.py, ig_casual.py)
             from .casual import Casual
             app.casual = Casual(app)
+        if getattr(app, 'party', None) is None:      # PARTY, hotseat (party.py, ig_party.py)
+            from .party import Party
+            app.party = Party(app)
         if getattr(app, 'hardcore', None) is None:   # REMIX, the hardcore daily (hardcore.py, ig_daily.py's 3rd card)
             from .hardcore import Hardcore
             app.hardcore = Hardcore(app)
@@ -278,6 +289,18 @@ class InGameApp:
         if getattr(app, 'career', None) is None:     # CAREER: seasons, money, garage (career.py, ig_careerpages.py)
             from .career import Career
             app.career = Career(app)
+        try:                                         # PRACTICE > SCHOOL (school.py, ig_practice.py)
+            from . import school
+            sc = school.of(app)
+            if getattr(app, 'roam', None) is None:   # its FREE ROAM: activities, CAT AND MOUSE, proximity chat / voice
+                from .catmouse import CatMouse
+                from .roam import Roam
+                from .roamtalk import RoamTalk
+                app.roam = Roam(app, game=sc.game())
+                app.roamtalk = RoamTalk(app)
+                app.catmouse = CatMouse(app, app.roamtalk, app.roam)
+        except Exception:
+            pass
 
     # ---- what a page has to hand
     def mem(self, tab):
@@ -379,7 +402,12 @@ class InGameApp:
             self.event(what, rest)
         self.drives.check(now)
         self._dialog_upkeep()
-        for name in ('copilot', 'casual', 'custom_crew'):   # (COPILOT, CASUAL, a CUSTOM crew: its link and voice)
+        try:
+            self._school_back()
+        except Exception as e:
+            from . import waiting
+            waiting.note('school back: %r' % (e,))
+        for name in ('copilot', 'casual', 'custom_crew', 'party'):   # (COPILOT, CASUAL, a CUSTOM crew: its link and voice; PARTY)
             cp = getattr(self.app, name, None)
             if cp is not None:
                 try:
@@ -405,6 +433,14 @@ class InGameApp:
         except Exception as e:
             from . import waiting
             waiting.note('commentary: %r' % (e,))
+        for name in ('roamtalk', 'catmouse'):        # (the school's free drive together: roamtalk.py, catmouse.py)
+            part = getattr(self.app, name, None)
+            if part is not None:
+                try:
+                    part.tick()
+                except Exception as e:
+                    from . import waiting
+                    waiting.note('%s: %r' % (name, e))
         try:                                         # (a motion rig's seat with the car watched: motion.py)
             from . import motion
             motion.tick(self.app)
@@ -435,6 +471,17 @@ class InGameApp:
             self.text(id_, words)
         elif what == 'drive':
             self.drives.answer(rest)
+        elif what == 'school':                     # (the school's card pressed, or not: school_start)
+            words = rest.split(' ', 2)
+            if len(words) > 1 and words[1] == 'error':
+                w = getattr(self.app, 'watch', None)
+                if w is not None and w.on and getattr(w, 'kind', None) == 'school':
+                    w.stop()                       # (WATCH SCHOOL: never got there)
+                self.shown = False
+                self.say(_('SCHOOL'), [_("The school's card was not found in the game's menu: is the school installed "
+                                         "and the game in its main menu?"),
+                                       _('You can also start it yourself: PROFILE, SAPPORO TEINE RALLY SCHOOL.')])
+                self.ask_open = True
         elif what == 'service':                    # (a team budget's service park: drive.lua service_tick)
             f = getattr(self.app, 'league_service', None)
             if f:
@@ -450,6 +497,13 @@ class InGameApp:
         elif what == 'chat':                      # (RANKED's chat on the stage: a line typed in the mod's box)
             from . import ig_chat
             ig_chat.send(self, rest)
+        elif what == 'screen':                    # (the game's screen in the overlay's units: appui.lua ov_scale)
+            try:
+                w, h, k = (float(x) for x in rest.split()[:3])
+                if w > 0 and h > 0 and k > 0:
+                    self.screen = (w, h, k)
+            except ValueError:
+                pass
         elif what == 'chatkey':                   # (its Page Up / Down, its box opened / put away)
             from . import ig_chat
             ig_chat.key(self, rest.strip())
@@ -460,10 +514,25 @@ class InGameApp:
 
     # ---- over the stage: WATCH's broadcast, RANKED's chat
     _chat_on_stage = False
+    screen = (1920.0, 1080.0, 1.0)              # (the overlay's screen: width, height (units), its scale; 'screen')
+
+    def _chat_up(self):
+        """Where the mod's chat box goes (its bottom, units over the screen's) in the school's free drive: over its
+        minimap (hud.lua), under the chat's lines; None: its usual place."""
+        try:
+            from . import ig_chat
+            return ig_chat.ROAM_BOX_UP if ig_chat.roam_ready(self) else None
+        except Exception:
+            return None
 
     def stage_overlay(self):
         """What the mod draws over the stage: WATCH's broadcast (watch_overlay) and RANKED's chat (ig_chat.py), either
         or both (one tree), or None."""
+        from . import school
+        in_school = school.on_stage(self.app)
+        if in_school and school.menu_open(self.app):
+            self._chat_on_stage = False           # (its box put away too: it stayed over the school's menu, 17 Dec 2026)
+            return None                           # (the school's own menu: nothing of ours over it, the user 17 Dec 2026)
         watch = self.watch_overlay()
         chat = None
         if not self._in_menus() and self.app._on_stage():
@@ -481,19 +550,36 @@ class InGameApp:
                     from . import waiting
                     waiting.note('copilot overlay: %r' % (e,))
         from . import rankedchat                  # (off: only its TURN ON button shown, T writes nothing)
-        self._chat_on_stage = chat is not None and rankedchat.on(self.app)
+        # (the school's free drive: T opens its chat though nothing of it is drawn yet, ig_chat.roam_overlay)
+        from . import ig_chat as _igc
+        self._chat_on_stage = (chat is not None or (not self._in_menus() and _igc.roam_ready(self))) and rankedchat.on(self.app)
         # the post-race interview over the stage after the finish (the results screen; an event's next stage before its
         # start): the user, 1 Dec 2026, "Design such a window also in the results menu"
         quiz = None
         try:
             from . import questionnaire
-            q = questionnaire.stage_panel(self.app, self._quiz_kit()) if not self._in_menus() else None
+            q = questionnaire.stage_panel(self.app, self._quiz_kit()) if not self._in_menus() and not in_school else None
             if q is not None:
                 quiz = col(sp(h=QUIZ_TOP), row(sp(w=24), size(q, w=QUIZ_W), sp(fill=1)), sp(fill=1), fill=1)
         except Exception as e:
             from . import waiting
             waiting.note('interview overlay: %r' % (e,))
-        layers = [x for x in (watch, chat, quiz) if x is not None]
+        roam = None                               # (the school's free drive: its activities over the stage, ig_roam.py)
+        if watch is None and not self._in_menus():
+            try:
+                from . import ig_roam
+                roam = ig_roam.overlay(self)
+            except Exception as e:
+                from . import waiting
+                waiting.note('roam overlay: %r' % (e,))
+        park = None                                    # (PARTY: whose turn it is, at the Service Park: ig_party.py)
+        try:
+            from . import ig_party
+            park = ig_party.park(self)
+        except Exception as e:
+            from . import waiting
+            waiting.note('party overlay: %r' % (e,))
+        layers = [x for x in (roam, watch, chat, quiz, park) if x is not None]
         if len(layers) <= 1:
             return layers[0] if layers else None
         # (each across the whole screen: a stack's layers sit top left at their smallest otherwise, and the broadcast's
@@ -653,6 +739,42 @@ class InGameApp:
         from . import ingamedrive
         ingamedrive.note_setup(setup, watching)
 
+    def _world(self):
+        """The school's FREE ROAM drawn in the world (roamworld.py), or None (nothing there: world.lua takes all away)."""
+        try:
+            from . import roamworld
+            return roamworld.world(self)
+        except Exception as e:
+            from . import waiting
+            waiting.note('roam world: %r' % (e,))
+            return None
+
+    def school_start(self):
+        """PRACTICE > SCHOOL's START (school.py): the pages put away and the school's own card on the game's PROFILE
+        page pressed by the mod (appui.lua cmd "school"), as the player would: its entry picker (the car, the tyres)
+        comes up, its START takes the game to the school. The mod answers "school <n> ok" / "school <n> error <why>"."""
+        from . import school
+        self.cmd = {'n': self.cmd['n'] + 1, 'do': 'school', 'id': school.TILE_ID, 'label': school.NAME}
+        self._school_from_app = True             # (left again: back to its page, _school_back)
+
+    _school_from_app = False
+    _was_in_school = False
+
+    def _school_back(self):
+        """The school left (EXIT SCHOOL: the game's menus again) after it was started here: ACR DAILY opens on its page
+        (the user, 17 Dec 2026: "When leaving the school after coming from acr daily, it should go back to the school
+        page in acr daily")."""
+        from . import school
+        if not self._school_from_app:
+            return
+        if self._on_a_stage() and school.on_stage(self.app):
+            self._was_in_school = True
+        elif self._was_in_school and self._in_menus():
+            self._was_in_school = self._school_from_app = False
+            self.click('tab:practice')
+            self.mem('practice')['sub'] = 'school'
+            self.ask_open = True
+
     def switch_tab(self, d):
         """The tab before (d -1) / after (+1) the one on screen: the game's tab keys and buttons (ingamenav.py)."""
         if self.dialog:                      # (a question up: answered first, not dropped by a tab key: a review)
@@ -668,6 +790,8 @@ class InGameApp:
         """The header's tab lit for the page on screen (EVENTS for its sub-tabs)."""
         if self.tab in EVENT_SUBS:
             return 'events'
+        if self.tab in PRACTICE_SUBS:
+            return 'practice'
         return 'watch' if self.tab in WATCH_SUBS else self.tab
 
     def _sub_of(self, tab):
@@ -901,6 +1025,8 @@ class InGameApp:
                 # (COPILOT: a crew's stage on, the game's own co-driver kept off: main.lua codriver_off)
                 'copilot': 1 if any(getattr(getattr(self.app, n, None), 'mod_on', lambda: False)() for n in ('copilot', 'casual', 'custom_crew')) else 0,
                 'chat': self._chat_on_stage,       # (RANKED's chat over the stage: T opens the mod's box to write)
+            'chat_up': self._chat_up(),        # (the box's bottom over the screen's: the school's free drive, over its minimap)
+                'world': self._world(),            # (the school's FREE ROAM in the world: props and marks, world.lua)
                 'quiz': self._quiz_state(),        # (the interview over the stage: its TYPE opens that box for it)
                 # (an event without driving aids, its run on the start line: the mod switches them off, main.lua)
                 'aidsOff': 1 if self._aids_off() else 0,
@@ -914,6 +1040,9 @@ class InGameApp:
     def _service(self):
         try:
             from . import leagueui
+            party = getattr(self.app, 'party', None)   # (a party rally whose damage stays: no repairs: party.py)
+            if party is not None and party.service():
+                return party.service()
             run = getattr(self.app, 'league_run', None)
             if not run or getattr(self.app, 'drive_target', None) != 'league':
                 return None

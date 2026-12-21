@@ -281,8 +281,10 @@ def result_row(ig, e, i):
     else:
         you, fg = '–', MUTED
     cell = _ig_ranked().cell
+    # (each in its column: a long name or list of places ran over the next ones, #157)
     return box(row(cell(liverally.day_hm(e['starts']), 200, f='bold', fg=WHITE), cell(e.get('name') or '', 380, fg=WHITE),
-                   cell(e.get('rally') or '', 200), cell(str(e.get('drivers') or 0), 100, j=2), sp(30), size(win, fill=1),
+                   sp(16), _ig_ranked().place_cell(e.get('rally') or '', 200), cell(str(e.get('drivers') or 0), 100, j=2),
+                   sp(30), size(win, fill=1, clip=True),
                    cell(you, 180, f='bold', fg=fg),
                    size(row(sp(fill=1), quiet(tab_id(T, 'report', _key_arg(key)), _('RESULTS  ›'))), w=200), va='c'),
                bg=_ig_ranked().line_bg(i, bool(me)), p=[12, 6, 12, 6])
@@ -402,7 +404,9 @@ def crew_part(ig, key, v, crew):
         if role == 'codriver':
             out.append(codrive_part(ig, key, v, crew))
         else:
-            out.append(txt(_('Your co-driver reads the notes: the game\'s own co-driver is kept off on this rally\'s stages. '
+            out.append(txt(_('They read the notes from their phone: the game\'s own co-driver is kept off on this rally\'s stages.')
+                           if p.get('phone') else
+                           _('Your co-driver reads the notes: the game\'s own co-driver is kept off on this rally\'s stages. '
                              'You hear each other from 15 minutes before the start (CODRIVER settings: the microphone).'),
                            16, 'medium', MUTED, wrap=True, pad=[0, 8, 0, 0]))
     else:
@@ -461,7 +465,8 @@ def _notes_qr(a, crew):
     from .ingamekit import img
     return box(row(img(path, 170, 170, va='c'), sp(20),
                    col(kicker(_('Co-driver on a phone'), fg=CREW_COLOUR),
-                       txt(_('Scan it: your notes for each stage on a phone, as your stage comes up. Private: only who has this code.'),
+                       txt(_('Scan it: your notes for each stage on a phone, as your stage comes up. Signed in there before the start, '
+                         'they are your co-driver in the results. Private: only who has this code.'),
                            16, 'medium', SOFT, wrap=True, pad=[0, 6, 0, 6]),
                        txt(url.replace('https://', ''), 13, 'semi', MUTED, wrap=True), fill=1, va='c'), va='c'),
                bg=PANEL2, p=[14, 12, 16, 12], pad=[0, 12, 0, 0])

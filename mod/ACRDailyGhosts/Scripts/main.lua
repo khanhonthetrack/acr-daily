@@ -50,6 +50,13 @@ local last_seq, last_new_t = nil, nil
 local frame = 0
 local cam_seq = 0
 local spawned_this_frame = false
+-- No car is made for a ghost until your own car has been on the stage SETTLE.S seconds. The game sets the race up
+-- (FSM_PlayerRaceClient InitRace: FsmActionWaitCars, FlowExecutePlayers) after your car is in the world, and a car of
+-- ours made meanwhile is one it takes for a driver of its race: EXCEPTION_ACCESS_VIOLATION reading 0x8, every time it
+-- happened. Seen in the school's free drive, where other drivers are always there as it loads (the user's 17 Dec 2026
+-- evening test with friends, twice; Doktor.cz and others on 0.2.24, 19 Dec 2026: crash stack DEB2C927...). Driving alone
+-- there never crashed. (A global table: main.lua is at Lua's 200-locals limit.)
+SETTLE = {S = 10, leader = nil, t = 0}
 
 local function log(fmt, ...) print(TAG .. string.format(fmt, ...) .. "\n") end
 log("loaded")
@@ -82,6 +89,12 @@ function SLOW.note(what, ms)                     -- (something in this frame tha
     elseif ms >= SLOW.MS then
         SLOW.say("slow: %s %.0f ms (outside the frame loop)", what, ms)
     end
+end
+function SLOW.run(what, fn, ...)                -- (a part of the frame, timed: SLOW.note)
+    local t0 = os.clock()
+    local ok, e = pcall(fn, ...)
+    SLOW.note(what, (os.clock() - t0) * 1000)
+    return ok, e
 end
 function SLOW.missed(what)                       -- (a search that found nothing: told, not every time)
     local n = (SLOW.miss[what] or 0) + 1
@@ -123,6 +136,37 @@ function SLOW.frame(t0, parts)
             SLOW.moving and ", driving" or "")
     end
     SLOW.last, SLOW.mod_ms, SLOW.list, SLOW.in_step = t1, ms, {}, false
+    SLOW.sum(t0, ms, parts)
+end
+-- Every SUM_S on a stage, one line: the game's frames (how many, the long ones), this mod's share of them (its average
+-- and its longest, each part's longest). A freeze report then says whether it was the mod's own frames or not.
+SLOW.SUM_S = 10
+SLOW.REOPEN_S = 10                               -- (the app's files opened again at most this often: never driving)
+function SLOW.sum(t0, ms, parts)
+    local s = SLOW.win
+    if not s or SLOW.stage_frames <= 300 then
+        SLOW.win = {t = t0, n = 0, mod = 0, mod_max = 0, gap_max = 0, g33 = 0, g50 = 0, g100 = 0, parts = {}, last = t0}
+        return
+    end
+    local gap = (t0 - s.last) * 1000
+    s.last = t0
+    s.n, s.mod = s.n + 1, s.mod + ms
+    if ms > s.mod_max then s.mod_max = ms end
+    if gap > s.gap_max then s.gap_max = gap end
+    if gap >= 33 then s.g33 = s.g33 + 1 end
+    if gap >= 50 then s.g50 = s.g50 + 1 end
+    if gap >= 100 then s.g100 = s.g100 + 1 end
+    for _, x in ipairs(parts) do
+        if x[2] > (s.parts[x[1]] or 0) then s.parts[x[1]] = x[2] end
+    end
+    if t0 - s.t >= SLOW.SUM_S then
+        local p = {}
+        for _, x in ipairs(parts) do p[#p + 1] = string.format("%s %.1f", x[1], s.parts[x[1]] or 0) end
+        SLOW.say("frames: %d in %.0f s (%.0f a second), longest %.0f ms, %d of 33+ ms, %d of 50+, %d of 100+; this mod: " ..
+                 "%.2f ms a frame, longest %.1f (%s)%s", s.n, t0 - s.t, s.n / (t0 - s.t), s.gap_max, s.g33, s.g50, s.g100,
+                 s.mod / math.max(1, s.n), s.mod_max, table.concat(p, ", "), SLOW.moving and ", driving" or "")
+        SLOW.win = {t = t0, n = 0, mod = 0, mod_max = 0, gap_max = 0, g33 = 0, g50 = 0, g100 = 0, parts = {}, last = t0}
+    end
 end
 
 -- This mod's clock (seconds, wall time since the game started: the C library's clock() on Windows), and the app's
@@ -226,6 +270,10 @@ local function read_ghosts(t)
             if w[3] ~= seq then return nil end
             local path = line:match("^flag %S+ %S+ (.+)$")
             if path then names_now["\0flag:" .. w[2]] = path end
+        elseif w[1] == "mic" then                                        -- mic <id> <seq> <path>: they talk now
+            if w[3] ~= seq then return nil end
+            local path = line:match("^mic %S+ %S+ (.+)$")
+            if path then names_now["\0mic:" .. w[2]] = path end
         elseif w[1] == "path" and #w >= 10 then                          -- path <id> <seq> <dt ms> X Y Z P Yw R ...
             if w[3] ~= seq then return nil end
             local poses = {}
@@ -2509,6 +2557,8 @@ function W.free_tick(pc, me, t)
     cam:K2_SetActorLocationAndRotation({X = loc[1], Y = loc[2], Z = loc[3]}, rot, false, {}, false)
     pcall(function() cam.CameraComponent:SetFieldOfView(fov + 0.0) end)
     W.loc = {X = loc[1], Y = loc[2], Z = loc[3]}
+    W.free_was = W.free_cam
+    W.free_cam = {X = loc[1], Y = loc[2], Z = loc[3], P = rot.Pitch, Yw = rot.Yaw, R = 0.0, fov = fov}
     W.shot, W.last, W.aim, W.fov, W.heli, W.miss_t = nil, nil, nil, nil, nil, nil
     _G.ACRDAILY_SHOT = "free"
     if c then pcall(sound_tick, c, watching.id, t, dt) else pcall(sound_off) end
@@ -2520,6 +2570,7 @@ end
 function W.free_off(pc, me)
     if W.free and W.free.on then
         W.free.stop(pc, me)
+        W.free_cam, W.free_was = nil, nil
         W.heli, W.aim, W.yaw = nil, nil, nil
     end
 end
@@ -2842,7 +2893,9 @@ end
 local function tick()
     frame = frame + 1
     spawned_this_frame = false
+    local t_pawn = os.clock()
     local me, pc = pawn()
+    SLOW.note("pawn", (os.clock() - t_pawn) * 1000)
     local t = frame_clock(me or pc)
     if me then                                         -- (slow frames: on a stage, and driving or not)
         SLOW.stage_frames = SLOW.stage_frames + 1
@@ -2854,20 +2907,24 @@ local function tick()
         SLOW.stage_frames, SLOW.moving, SLOW.miss = 0, false, {}
     end
     if me then
-        pcall(read_penalty, t)
-        pcall(tell_livery, me, t)
-        pcall(codriver_off, t)                         -- (COPILOT: the game's co-driver kept off)
-        pcall(COCKPIT.tick, pc, t)                     -- (COCKPIT: enforce interior cameras + report K tag)
+        SLOW.run("penalty", read_penalty, t)
+        SLOW.run("livery", tell_livery, me, t)
+        SLOW.run("co-driver", codriver_off, t)                         -- (COPILOT: the game's co-driver kept off)
+        SLOW.run("cockpit", COCKPIT.tick, pc, t)                     -- (COCKPIT: enforce interior cameras + report K tag)
     else
         penalty_now = nil
         codriver_now = nil
         cockpit_now = nil
     end
-    pcall(write_damage, me, t)
-    if not watching then pcall(LOOK.write, me, t) end   -- (your own car only: WATCH moves other cars, not yours)
+    SLOW.run("damage", write_damage, me, t)
+    if not watching then SLOW.run("look", LOOK.write, me, t) end   -- (your own car only: WATCH moves other cars, not yours)
+    local t_cam = os.clock()
     local cam = write_camera(pc)
+    SLOW.note("camera", (os.clock() - t_cam) * 1000)
     _G.ACRDAILY_NAMES = nil                            -- (the names over the cars, for hud.lua: set again below)
+    t_cam = os.clock()
     local seq, when, ghosts, warm_now, names_now = read_ghosts(t)
+    SLOW.note("ghosts file", (os.clock() - t_cam) * 1000)
     local fresh = seq and seq ~= last_seq
     if fresh then
         last_seq, last_new_t, warm, ghost_names = seq, t, warm_now, names_now or {}
@@ -2889,7 +2946,13 @@ local function tick()
         ghost_names["\0wlook"] = nil
         if not watching then watch_route = nil end
     end
-    if ghosts_f and t - math.max(last_new_t or 0, ghosts_opened or 0) > 2.0 then reopen_ghosts() end
+    -- (opened again after a while with nothing new, for an older app that made the file anew each time; the app writes
+    -- it in place now, and with ghost cars off it writes nothing, so this was an open every 2 s for the whole stage,
+    -- on the game's thread: 37 ms once on the user's PC, 19 Dec 2026, an antivirus' look at it more on players'. Not
+    -- while your car moves, and every REOPEN_S)
+    if ghosts_f and not SLOW.moving and t - math.max(last_new_t or 0, ghosts_opened or 0) > SLOW.REOPEN_S then
+        reopen_ghosts()
+    end
     if not me then                                     -- (no car of yours: a menu, another stage loading)
         W.free_off(nil, nil)
         watch_off(nil, nil)
@@ -2905,6 +2968,8 @@ local function tick()
         empty_pool()
         pool_leader = me_at
     end
+    if SETTLE.leader ~= me_at then SETTLE.leader, SETTLE.t = me_at, t end
+    local settled = t - SETTLE.t >= SETTLE.S          -- (no car made while the game sets its race up: SETTLE)
     if last_new_t and t - last_new_t > STALE_S then
         W.free_off(pc, me)
         watch_off(pc, me)
@@ -2933,7 +2998,7 @@ local function tick()
             end
             if not c then
                 c = take(g.cls, me_at)                 -- (one kept: at once, no hitch)
-                if not c and not spawned_this_frame then
+                if not c and not spawned_this_frame and settled then
                     c = make(me, g, me_at)             -- (else one new car a frame at most: the next file brings it)
                     spawned_this_frame = true
                 end
@@ -2945,7 +3010,11 @@ local function tick()
             end
         end
     end
-    warm_up(me, me_at, t)
+    if settled then
+        local t_warm = os.clock()
+        warm_up(me, me_at, t)
+        SLOW.note("warm up", (os.clock() - t_warm) * 1000)
+    end
     if frame % 60 == 0 then empty_pool(POOL_KEEP_S, t) end
     local me_loc = frame % 15 == 0 and (W.on and W.loc or me:K2_GetActorLocation()) or nil   -- (near or far: a few
     -- times a second; WATCH: from its camera)
@@ -2989,19 +3058,29 @@ local function tick()
             end
         end
     end
+    local t_watch = os.clock()
     watch_tick(pc, me, t)
+    SLOW.note("watch", (os.clock() - t_watch) * 1000)
     -- the drivers' names over their cars, drawn by hud.lua with the game's camera (not over one hidden in your car,
     -- nor one out of sight, as the app says)
     if cam and names_by_game then
         local list = {}
+        -- (the free camera: the names placed with where it is put for this frame. `cam` is the last frame's: turned or
+        -- flown, every name trailed its car. Not while the view still glides over to it: `cam` is elsewhere then)
+        local free = W.free and W.free.on and W.free_cam
+        local was = free and W.free_was
+        if was and (cam.X - was.X) ^ 2 + (cam.Y - was.Y) ^ 2 + (cam.Z - was.Z) ^ 2 < 50 ^ 2 then cam = free end
         for id, c in pairs(cars) do
             local n = ghost_names[id]
             -- (WATCH: not over the car followed: the camera is on it, so its name sat in the middle of the screen, and
             -- the broadcast's driver bar says it; the user, 28 Nov 2026)
             local followed = W.on and watching and watching.id == id and not (W.free and W.free.on)
             if n and n.shown and c.shown and not c.near and not followed then
-                list[#list + 1] = {x = c.shown[1], y = c.shown[2], z = c.shown[3] + NAME_UP, text = n.text,
-                                   colour = n.colour, flag = ghost_names["\0flag:" .. id]}
+                local x, y, z = c.shown[1], c.shown[2], c.shown[3] + NAME_UP
+                if free then x, y, z = W.free.over(cam, c.shown) end
+                list[#list + 1] = {x = x, y = y, z = z, text = n.text,
+                                   colour = n.colour, flag = ghost_names["\0flag:" .. id],
+                                   mic = ghost_names["\0mic:" .. id]}
             end
         end
         _G.ACRDAILY_NAMES = {cam = cam, list = list, t = t}

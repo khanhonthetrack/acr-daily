@@ -5,7 +5,7 @@
 // awards. node --test test/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { classify, placeOfId, roundOf, roundsOf, roundScore, SEASONS, seasonAt, standings, startTotal, withItinerary, WRS, wrsByHolder, wrsListed, wrsSeries } from '../src/wrs.js';
+import { classify, countedStandings, placeOfId, roundOf, roundsOf, roundScore, SEASONS, seasonAt, standings, startTotal, withItinerary, WRS, wrsByHolder, wrsListed, wrsSeries } from '../src/wrs.js';
 import { breakBefore, liveApi, publish, seriesOf, specialsAt, timingOf, liveSessionOf } from '../src/liverallies.js';
 import { wrsApi, wrsTick } from '../src/wrsapi.js';
 import { MENU_NAMES } from '../src/stages.js';
@@ -97,6 +97,26 @@ test('a session key is a special event of liverallies, its round fixed; listed f
   assert.equal(wrsListed(Date.UTC(2026, 11, 18)).length, 6);
   assert.equal(wrsListed(Date.UTC(2026, 11, 19, 15)).length, 3);           // (Saturday afternoon: Sat 20:00 and Sunday's two... and Sat 12:00 till 14:30)
   assert.ok(specialsAt(Date.UTC(2026, 11, 18, 1)).some((x) => x.key === 'wrs001a'));
+});
+
+test("a session's own standings count a stage not finished as 30:00 and rank every start over by it (19 Dec 2026)", () => {
+  const st = (ms, pos) => ({ totalMs: ms, pos });
+  const rows = [
+    { steamId: 'a', name: 'A', status: 'finished', done: 3, totalMs: 900, rank: 1, gapMs: 0, stages: [st(300, 1), st(300, 1), st(300, 1)] },
+    { steamId: 'b', name: 'B', status: 'dnf', done: 1, reason: 'retired', stages: [st(250, 1), { retired: true, totalMs: null }] },
+    { steamId: 'c', name: 'C', status: 'running', done: 1, stages: [st(400, 2)] },
+    { steamId: 'd', name: 'D', status: 'dnf', done: 0, reason: 'did not start', stages: [] },
+    { steamId: 'e', name: 'E', status: 'dnf', done: 0, reason: 'retired or left the stage', stages: [] },
+  ];
+  const out = countedStandings(rows, 3);
+  assert.deepEqual(out.map((r) => [r.steamId, r.rank, r.totalMs]),
+    [['a', 1, 900], ['b', 2, 250 + 2 * WRS.dnfMs], ['e', 3, 3 * WRS.dnfMs], ['c', null, undefined], ['d', null, undefined]]);
+  const b = out[1];
+  assert.equal(b.status, 'dnf');                      // (still a DNF, with its reason, now with a total and a place)
+  assert.ok(b.classified);
+  assert.equal(b.gapMs, 250 + 2 * WRS.dnfMs - 900);
+  assert.deepEqual(b.stages.map((x) => [x.totalMs, !!x.counted]), [[250, false], [WRS.dnfMs, true], [WRS.dnfMs, true]]);
+  assert.equal(rows[1].totalMs, undefined);            // (the rows given are left as they were)
 });
 
 test('the scoring: 30:00 a stage not finished; best of 1 or 2 starts, the average of 3 or more; points to the top 100, the power stage to its top 20', () => {

@@ -319,10 +319,10 @@ def ghost_cfg(a):
 def account_panel(a):
     signed = bool(a.s.get('token'))
     if not signed:                                   # (the sign-in is the launcher's: Steam in the browser)
-        return panel(_('Account'), setting(None, _('Not signed in. Sign in from the ACR Daily launcher.')))
+        return panel(_('Account'), setting(None, _('Not signed in. Sign in on PROFILE.')))
     return panel(_('Account'),
                  setting(a.s.get('name') or _('Signed in'),
-                         _('Your runs go on the boards under the Steam account signed in here.'),
+                         _('Your runs go on the boards under the account signed in here.'),
                          quiet(_id('signout'), _('SIGN OUT'))))
 
 

@@ -15,13 +15,17 @@ SETUPS: the car setups the drivers share (setupsui.py).
 
 The in-game pages send here for everything but liveries and what DRIVE needs (the user, the same day): a track DRIVE asks
 for goes at once, beside the line (beside()), and is seen here too.
+
+Where they are kept: the player's to pick (CHANGE FOLDER; dlfolder.py), what is here already moved along with it, in the
+background, nothing else started meanwhile.
 """
 import os
 import shutil
+import threading
 import time
 import tkinter as tk
 
-from . import photos
+from . import dlfolder, photos
 from .i18n import _, n_
 
 BG, PANEL, PANEL2, LINE2 = '#0A0A0B', '#141417', '#1C1C21', '#2B2B31'
@@ -32,10 +36,19 @@ TABS = (('comm', _('COMMENTARY')), ('tracks', _('TRACKS')), ('cars', _('CARS')),
 SIZE = (900, 720)
 TICK_MS = 400
 LV_PAGE = 30                    # liveries shown at a time (SHOW MORE)
+SIZES_S = 30                    # what the downloads' folder and the game's ~mods hold: measured again at most this often
 TILE, TILES = (268, 151), 3     # LIVERIES: a picture's size, how many beside each other
 THUMB = (112, 63)
 LICENCE_GB = 18                 # a licence's fifteen stages (remix.STAGE_GB)
 
+
+def _school_open(app):
+    """The school's row for this player: they have it or its zip (school.School.unlocked); COMING SOON to the others."""
+    from . import school
+    try:
+        return school.of(app).unlocked()
+    except Exception:
+        return False
 
 class Downloads:
     """The line, and where each thing stands. A key: (kind, id), kind 'comm' | 'item' | 'livery' | 'lic'."""
@@ -49,6 +62,8 @@ class Downloads:
         self.asked = set()           # the ones DRIVE started (beside): the player is in the game, so what happens is said there
         self._clock = {}             # key -> [time, fraction at that time, the last one]
         self._ticking = False
+        self.moving = None           # the downloads on their way to another folder: {to, done, total, stop, over, error, left}
+        self.moved = None            # how the last move ended: (words, went well)
 
     # ---- what there is
     def item(self, ident):
@@ -60,6 +75,9 @@ class Downloads:
 
     def name(self, key):
         kind, ident = key
+        if kind == 'school':
+            from . import school
+            return school.NAME
         if kind == 'comm':
             from . import commentator
             return commentator.LANG_NAMES.get(ident, ident)
@@ -76,7 +94,8 @@ class Downloads:
     def status(self, key):
         """{state, words, frac, button, remove, stop}: state 'none' | 'update' | 'ready' | 'busy' | 'queued' | 'waiting' |
         'failed' | 'no' (nothing to press); button: the main button's words or None; remove, stop: can it be."""
-        s = {'comm': self._comm, 'item': self._item, 'livery': self._livery, 'lic': self._licence}[key[0]](key[1])
+        s = {'comm': self._comm, 'item': self._item, 'livery': self._livery, 'lic': self._licence,
+             'school': self._school}[key[0]](key[1])
         s = dict({'state': 'none', 'words': '', 'frac': None, 'button': None, 'remove': False, 'stop': False}, **s)
         if key in self.queue and s['state'] not in ('busy', 'waiting'):
             s.update(state='queued', words=_('Waiting for its turn'), button=None, remove=False, stop=True)
@@ -139,6 +158,13 @@ class Downloads:
         act = action(a, it, st)
         label = EXPORT_BUTTON.get(st) if act and act[0] == 'window' else act[0].rstrip(' ›') if act else None
         if st == 'installed' and it.get('install') not in ('manager', 'link'):
+            miss = a._list_missing(it)                   # (an overtake.gg set the game's Rally Weekend hasn't yet)
+            if miss is not None:
+                if getattr(a, '_lists_tools_busy', False) or getattr(a, '_lists_busy', False):
+                    return {'state': 'busy', 'words': _('Installed') + '  ·  ' + miss}
+                return {'state': 'failed', 'remove': True, 'button': _('TRY AGAIN'), 'listfix': True,
+                        'words': _('Installed, but not in the game yet.') + '  ' + (
+                            miss or _('Close Assetto Corsa Rally: ACR Daily then adds it to the game.'))}
             return {'state': 'ready', 'words': words, 'remove': True}
         return {'state': {'installed': 'ready', 'update': 'update'}.get(st, 'none' if label else 'no'), 'words': words, 'button': label}
 
@@ -155,6 +181,47 @@ class Downloads:
         if st == 'installed':
             return {'state': 'ready', 'words': _('Installed'), 'remove': True}
         return {'state': 'none' if st in LV_BUTTON else 'no', 'words': _(SHORT.get(st, st)), 'button': LV_BUTTON.get(st)}
+
+
+    def _school(self, _ident):
+        """SAPPORO TEINE RALLY SCHOOL (school.py): its package checked, unpacked and its script run, all on this PC."""
+        from . import school
+        sc = school.of(self.app)
+        if sc.busy:
+            return {'state': 'busy', 'words': sc.busy, 'frac': sc.frac, 'stop': sc.can_stop()}
+        st = sc.state()
+        if sc.error and st != 'ready':
+            return {'state': 'failed', 'words': sc.error, 'button': _('TRY AGAIN'), 'remove': st != 'none'}
+        if st == 'ready':
+            return {'state': 'ready', 'words': _('Installed') + '  ·  ' + _('in the game: PRACTICE > SCHOOL'), 'remove': True}
+        if st == 'update':
+            if not school.available():
+                # (its new zip not here yet: say which, not an UPDATE that then can't find it; uzu, 18 Dec 2026)
+                return {'state': 'update', 'remove': True,
+                        'words': _('School %s is out: download %s from the link you were given into your Downloads '
+                                   'folder, then UPDATE shows here.') % (school.PACKAGE['version'], school.PACKAGE['file'])}
+            return {'state': 'update', 'words': _('An update is ready.'), 'button': _('UPDATE'), 'remove': True}
+        if st == 'broken':
+            return {'words': _('The game was updated, or files of it are gone: install it again.'), 'button': _('INSTALL'),
+                    'remove': True}
+        miss = school.near_miss() if not school.available() else None
+        if miss:
+            # (named like it, but not it: this version cut short, or another version's zip, e.g. 0.9.1's still in
+            # Downloads after 0.9.3: the user's friend, 17 Dec 2026; 18 Dec 2026)
+            mb, want = miss[1] / 1e6, school.PACKAGE['size'] / 1e6
+            why = (_('%s is only %d MB of %d MB: its download did not finish. Download it again.') % (
+                os.path.basename(miss[0]), mb, want)) if miss[1] < school.PACKAGE['size'] and \
+                school.PACKAGE['version'] in os.path.basename(miss[0]) else \
+                (_('%s is not the school version %s this app needs (%s).') % (
+                    os.path.basename(miss[0]), school.PACKAGE['version'], school.PACKAGE['file']))
+            return {'state': 'no', 'words': why}
+        if not school.available():
+            # (its package isn't public: those who play get its link from its author or the one who asked them, put the
+            # zip in their Downloads folder, and it is found there: the user, 17 Dec 2026, "keep it link private")
+            return {'state': 'no', 'words': _('Download %s from the link you were given into your Downloads folder: '
+                                              'INSTALL shows here once it is there.') % school.PACKAGE['file']}
+        return {'words': _('Built on your PC from your own game in about two minutes. Needs %d GB free.') % school.FREE_GB,
+                'button': _('INSTALL')}
 
     def _licence(self, ident):
         lc, x = self.app.licences, self._lic(ident)
@@ -192,6 +259,18 @@ class Downloads:
             return
         if kind == 'comm' and st['state'] == 'ready':        # (USE)
             self._use(ident)
+            return
+        if kind == 'item' and st.get('listfix'):             # (installed, not in the game yet: the tools and the list)
+            from tkinter import messagebox
+            from . import community
+            from .communityui import CLOSE_GAME
+            if community.game_running():
+                messagebox.showinfo('ACR Daily', CLOSE_GAME)
+                return
+            a.lists_retry()
+            return
+        if not self.moving and dlfolder.ready():             # (its drive isn't plugged in)
+            self.why[key] = dlfolder.ready()
             return
         if kind == 'livery':
             from . import liveries
@@ -241,7 +320,7 @@ class Downloads:
         from . import community, saveslot
         kind, ident = key
         a = self.app
-        if not self.status(key)['remove'] or key == self.now:
+        if not self.status(key)['remove'] or key == self.now or self.moving:
             return
         if kind == 'item':
             a.community_remove(self.item(ident))             # (it asks)
@@ -251,6 +330,12 @@ class Downloads:
             from . import commentator
             if messagebox.askyesno('ACR Daily', _('Uninstall %s?') % self.name(key)):
                 commentator.packs.uninstall(ident)
+        elif kind == 'school':
+            from . import school
+            if saveslot.game_running():
+                messagebox.showinfo('ACR Daily', _('Close the game first.'))
+            elif messagebox.askyesno('ACR Daily', _('Uninstall %s? Your progress in it stays.') % self.name(key)):
+                school.of(a).uninstall()
         elif a.licences.busy():
             messagebox.showinfo('ACR Daily', _('Wait until the stages being made are done.'))
         elif saveslot.game_running():
@@ -278,6 +363,9 @@ class Downloads:
             a.livery_cancel(self.livery(ident))
         elif kind == 'lic':
             a.licences.stop_all()
+        elif kind == 'school':
+            from . import school
+            school.of(a).stop()
         else:
             it = self.item(ident)
             if it.get('install') == 'export' and a._export_mine(it):
@@ -287,13 +375,15 @@ class Downloads:
 
     def stop_all(self):
         self.queue.clear()
+        if self.moving:
+            self.moving['stop'] = True
         for key in [self.now] + list(self.waiting):
             if key is not None:
                 self.stop(key)
 
     # ---- the line
     def active(self):
-        return self.now is not None or bool(self.queue) or bool(self.waiting)
+        return self.now is not None or bool(self.queue) or bool(self.waiting) or self.moving is not None
 
     def ended(self, key, e=None):
         """(communityui) One ended, e: why not. -> True when it is one of ours: said on its row."""
@@ -345,6 +435,10 @@ class Downloads:
         """The line moved on: the one going done or waiting for the player, the next started."""
         self.waiting = [k for k in self.waiting if self._on(k)]
         self.asked &= set(self.waiting) | {self.now}
+        if self.moving is not None:                          # (the folder first: what is in line then goes to the new one)
+            if not self.moving['over']:
+                return
+            self._move_ended()
         if self.now is not None:
             st = self.status(self.now)['state']
             if st == 'busy':
@@ -378,6 +472,9 @@ class Downloads:
             a.livery_install(self.livery(ident))
         elif kind == 'lic':
             a.licences.build_all(ident, drive=False)
+        elif kind == 'school':
+            from . import school
+            school.of(a).install()
         else:
             it = self.item(ident)
             man = (a._community_man or {}).get(it['id'])
@@ -385,6 +482,70 @@ class Downloads:
                 a.community_manager(it, man, auto=True)
             else:
                 a.community_install(it, man)
+
+    # ---- the folder they are kept in (dlfolder.py)
+    def cant_move(self):
+        """Why the folder can't be changed now, or None: nothing may be reading or writing there."""
+        from . import commentator, saveslot
+        a = self.app
+        sc = getattr(a, 'school', None)
+        if self.active() or a.licences.busy() or any((getattr(a, n, None) or {}) for n in (
+                '_community_busy', '_community_pending', '_livery_busy', '_export_now')) or getattr(sc, 'busy', None) or any(
+                commentator.packs.state(c)['state'] in ('downloading', 'removing') for c in commentator.packs.manifest()):
+            return _('Wait until the downloads are done, then change the folder.')
+        if saveslot.game_running():
+            return _('Close the game first.')
+        return None
+
+    def move_to(self, folder):
+        """The downloads to another folder (dlfolder.target()'s), in the background."""
+        m = self.moving = {'from': dlfolder.root(), 'to': folder, 'done': 0, 'total': 0, 'stop': False, 'over': False, 'error': None,
+                           'left': False}
+        self.moved = None
+        self.why.clear()
+
+        def tell(done, total):
+            m['done'], m['total'] = done, total
+
+        def let_go():
+            from . import commentator
+            b = commentator._booth
+            if b is not None and b.bank is not None:         # (the voices' files: the booth takes the new ones next time)
+                commentator.release(b.bank.lang)
+
+        def go():
+            try:
+                m['left'] = not dlfolder.move(folder, tell, lambda: m['stop'], let_go)
+            except dlfolder.FolderError as e:
+                m['error'] = e
+            except Exception as e:
+                m['error'] = dlfolder.FolderError(str(e) or e.__class__.__name__)
+            m['over'] = True
+        threading.Thread(target=go, daemon=True, name='downloads-folder').start()
+        self.go()
+
+    def _move_ended(self):
+        m, self.moving = self.moving, None
+        self._clock.pop('folder', None)
+        if m['error'] is not None:
+            self.moved = (str(m['error']), m['error'].stopped)
+            return
+        self.moved = ((_('Moved. Some old files were in use: they are deleted the next time you open DOWNLOADS.') if m['left']
+                       else _('Done: your downloads are in %s.') % m['to']), True)
+        from . import settings, stageexport
+        a = self.app
+        for s in (settings.load(), a.s):                     # (the Stage Export Tool, when it is one of them: where it is now)
+            was = s.get(stageexport.SETTING)
+            if was and dlfolder._inside(was, os.path.join(m['from'], 'tools')):
+                s[stageexport.SETTING] = os.path.join(m['to'], os.path.relpath(was, m['from']))
+                if s is a.s:
+                    a.save_settings()
+                else:
+                    settings.save(s)
+        env = getattr(a, '_export_env', None)
+        if env:
+            a._export_env = {k: os.path.join(m['to'], os.path.relpath(v, m['from'])) if k in ('tool', 'toolZip') and v and any(
+                dlfolder._inside(v, os.path.join(m['from'], t)) for t in dlfolder.FOLDERS) else v for k, v in env.items()}
 
     # ---- for the page and the launcher's front
     def left(self, key, frac, now=None):
@@ -402,6 +563,15 @@ class Downloads:
 
     def current(self):
         """(name, words, fraction, how many after it) of what goes on now, or None."""
+        if self.moving is not None:
+            m = self.moving
+            f = m['done'] / m['total'] if m['total'] else None
+            words = _('%s of %s') % (_size(m['done']) or '0 MB', _size(m['total'])) if m['total'] else _('Looking at what is there…')
+            left = self.left('folder', f)
+            if left:
+                from .communityui import _span
+                words += '  ·  ' + _('about %s left') % _span(left)
+            return _('Moving your downloads'), words, f, len(self.queue)
         key = self.now or (self.waiting[0] if self.waiting else None)
         if key is None:
             return None
@@ -421,6 +591,33 @@ class Downloads:
         for cat in ('tracks', 'cars'):
             n += sum(1 for x in a._items(cat) if a._community_status(x) == 'update')
         return n
+
+
+_SIZES = {}                     # the downloads' folder -> its bytes, as last measured (DownloadsPage._measure)
+
+
+def _tree_size(top):
+    """Bytes in the downloads' folders under top (dlfolder.FOLDERS, the files it keeps in the app's folder left out as
+    dlfolder.files does), by scandir: its entries' sizes come with the listing on Windows, no look at each file."""
+    total = 0
+    for name in dlfolder.FOLDERS:
+        base = os.path.join(top, name)
+        stack = [base]
+        while stack:
+            d = stack.pop()
+            try:
+                with os.scandir(d) as it:
+                    for e in it:
+                        try:
+                            if e.is_dir(follow_symlinks=False):
+                                stack.append(e.path)
+                            elif not dlfolder._kept(name, os.path.relpath(e.path, base)):
+                                total += e.stat(follow_symlinks=False).st_size
+                        except OSError:
+                            pass
+            except OSError:
+                pass
+    return total
 
 
 def _size(n):
@@ -462,6 +659,23 @@ class DownloadsPage:
         # what goes on now, under every tab (packed before the list: it keeps its place on a small window)
         low = self.low = tk.Frame(f, bg=PANEL2, highlightthickness=1, highlightbackground=LINE2)
         low.pack(side='bottom', fill='x', padx=28, pady=(10, 20))
+        # where they are kept, and another folder picked (the user, 17 Dec 2026: "allow the user to pick where to choose
+        # downloads (not just disk c)")
+        where = tk.Frame(f, bg=BG)
+        where.pack(side='bottom', fill='x', padx=28, pady=(10, 0))
+        self.change = launcher._button(where, _('CHANGE FOLDER'), self.change_folder, size=10)
+        self.change.pack(side='right', padx=(8, 0))
+        launcher._button(where, _('OPEN'), self.open_folder, size=10).pack(side='right', padx=(12, 0))
+        # (and where what's installed is: the game's own folder; a player who moved the downloads off a full C: found
+        # the community folder empty and asked where the tracks were, #160)
+        self.open_game = launcher._button(where, _('OPEN GAME FOLDER'), self.open_game_folder, size=10)
+        self.open_game.pack(side='right', padx=(12, 0))
+        self._sizes, self._sized = None, -1e9
+        self.where = tk.Label(where, text='', bg=BG, fg=SOFT, font=(self.font, 10), anchor='w', justify='left',
+                              wraplength=round(560 * self.k))
+        self.where.pack(side='left', fill='x', expand=True)
+        # (wrapped to the room it has beside its buttons, not a set width: three buttons left it less, #160)
+        self.where.bind('<Configure>', lambda e: self.where.configure(wraplength=max(200, e.width - 4)))
         line = tk.Frame(low, bg=PANEL2)
         line.pack(fill='x', padx=16, pady=(12, 0))
         self.now_name = tk.Label(line, bg=PANEL2, fg=WHITE, font=(self.cond, 14), anchor='w')
@@ -479,6 +693,87 @@ class DownloadsPage:
         self.area = ScrollArea(f, BG)
         self.area.outer.pack(fill='both', expand=True, padx=(28, 22), pady=(6, 0))
         self.show(self.tab)
+        if not self.d.active():                              # (what an earlier move left there: deleted now)
+            threading.Thread(target=dlfolder.tidy, daemon=True).start()
+
+    # ---- the folder
+    def open_folder(self):
+        try:
+            os.startfile(dlfolder.root())
+        except (AttributeError, OSError):
+            self.d.moved = (dlfolder.ready() or _("Couldn't open %s.") % dlfolder.root(), False)
+            self._foot()
+
+    def _mods(self):
+        """The game's folder of what is installed (its ~mods), or None (no game found)."""
+        game = getattr(self.app, '_community_game', None)
+        return os.path.join(game, 'acr', 'Content', 'Paks', '~mods') if game else None
+
+    def open_game_folder(self):
+        p = self._mods()
+        try:
+            os.startfile(p if p and os.path.isdir(p) else os.path.dirname(p or ''))
+        except (AttributeError, OSError, TypeError):
+            self.d.moved = (_("Couldn't open %s.") % (p or '~mods'), False)
+            self._foot()
+
+    def _measure(self):
+        """(a thread, every SIZES_S at most) What the downloads' folder and the game's ~mods hold, for the line: the game's
+        first (one folder: at once), then the downloads' (thousands of commentary files: dlfolder.size took a minute on
+        the user's PC, 19 Dec 2026; scandir's sizes come with the listing). Kept for the page opened again (_SIZES)."""
+        mods = self._mods()
+        try:
+            here = sum(e.stat().st_size for e in os.scandir(mods) if e.is_file()) if mods and os.path.isdir(mods) else 0
+        except OSError:
+            here = 0
+        before = _SIZES.get(dlfolder.root())
+        self._sizes = (before, mods, here)
+        n = _tree_size(dlfolder.root())
+        _SIZES[dlfolder.root()] = n
+        self._sizes = (n, mods, here)
+
+    def where_text(self):
+        """Where the downloads are, and where what is installed is (#160), with what each holds."""
+        s = getattr(self, '_sizes', None)
+
+        def line(label, n, where):                  # (the size by its words, the path after: a long path wraps alone)
+            return '%s%s:  %s' % (label, '  (%s)' % _size(n) if n else '', where)
+        words = line(_('Downloads, commentary and licence stages'), s and s[0], dlfolder.root())
+        if s and s[1]:
+            words += '\n' + line(_("Installed tracks, cars and liveries stay in the game's folder"), s[2], s[1])
+        return words
+
+    def change_folder(self):
+        from tkinter import filedialog, messagebox
+        root = self.app.root
+        why = self.d.cant_move()
+        if why:
+            messagebox.showinfo('ACR Daily', why, parent=root)
+            return
+        now = dlfolder.root()
+        picked = filedialog.askdirectory(parent=root, mustexist=True, title=_('Where to keep your downloads'),
+                                         **({'initialdir': now} if os.path.isdir(now) else {}))
+        if not picked:
+            return
+        try:
+            new = dlfolder.target(picked, self.app._community_game)
+        except dlfolder.FolderError as e:
+            messagebox.showwarning('ACR Daily', str(e), parent=root)
+            return
+        if dlfolder._same(new, now):
+            return
+        here = _size(dlfolder.size())
+        if not messagebox.askyesno('ACR Daily', '\n\n'.join(x for x in (
+                _('Keep your downloads in %s?') % new,
+                _('What you have already (%s) is moved there.') % here if here else '',
+                _("Tracks, cars, liveries and licence stages that are installed stay in the game's folder.")) if x), parent=root):
+            return
+        why = self.d.cant_move()                             # (the game may have been started over the question)
+        if why:
+            messagebox.showinfo('ACR Daily', why, parent=root)
+            return
+        self.d.move_to(new)
+        self._foot()
 
     # ---- a tab
     def show(self, tab):
@@ -613,7 +908,10 @@ class DownloadsPage:
             return [('comm', c) for c in commentator.LANG_NAMES if c in commentator.packs.manifest()
                     or commentator.packs.state(c)['state'] == 'shipped'], 0
         if self.tab in ('tracks', 'cars'):
-            return [('item', str(x['id'])) for x in a._items(self.tab)], 0
+            ks = [('item', str(x['id'])) for x in a._items(self.tab)]
+            if self.tab == 'tracks' and _school_open(a):  # (the school first: its own mode, school.py; only for
+                ks.insert(0, ('school', 'uzu'))              # those who have it or its zip: COMING SOON to the others)
+            return ks, 0
         if self.tab == 'lic':
             return [('lic', x['id']) for x in (a.licences.data or {}).get('licences') or []], 0
         want = self.find.strip().lower().split()
@@ -646,6 +944,8 @@ class DownloadsPage:
             if self.tab == 'liveries' and keys:
                 grid = tk.Frame(self.area.inner, bg=BG)
                 grid.pack(fill='x')
+                for c in range(TILES):                   # (the cards' columns alike, whatever one holds: #155)
+                    grid.columnconfigure(c, uniform='tile')
                 for i, key in enumerate(keys):
                     self.rows[key] = self._tile(grid, key, i)
             else:
@@ -696,6 +996,9 @@ class DownloadsPage:
             from . import liveries
             return '  ·  '.join(w for w in (x.get('carName') or x.get('car') or '', _('by %s') % x.get('author', ''),
                                             liveries.stars_text(x) if x.get('votes') else '', x.get('hostName') or '') if w)
+        if kind == 'school':
+            from . import school
+            return _('by %s') % school.AUTHOR + '  ·  ' + _('Hokkaido, Japan. Lessons, free drive with everyone and a daily leaderboard.')
         about = (self.d._lic(ident) or {}).get('about') or ''
         return about.split('. ')[0].rstrip('.') + '.' if '. ' in about else about
 
@@ -710,7 +1013,7 @@ class DownloadsPage:
         line = tk.Frame(box, bg=PANEL)
         line.pack(fill='x')
         r = {'box': box, 'pic': None, 'key': None}
-        if key[0] in ('item', 'livery'):
+        if key[0] in ('item', 'livery', 'school'):
             r['pic'] = tk.Label(line, bg=PANEL2, bd=0)
             blank = tk.PhotoImage(master=box, width=round(THUMB[0] * self.k), height=round(THUMB[1] * self.k))
             r['pic'].configure(image=blank)
@@ -808,9 +1111,18 @@ class DownloadsPage:
             self._picture(key, r)
 
     def _picture(self, key, r):
+        w, h = r.get('size') or (round(THUMB[0] * self.k), round(THUMB[1] * self.k))
+        if key[0] == 'school':                    # (its sign on its photo, as its tile: the user, 18 Dec 2026, "it has
+            from . import ig_practice             # no pic")
+            art = ig_practice.school_art(w, h, sign_w=0.9, sign_top=max(0.0, 0.5 - 0.45 * (w * 459 / 1443) / h),
+                                         dim=0.3)
+            im = photos.thumb(r['pic'], 'file:' + art, w, h) if art else None
+            if im is not None:
+                r['pic'].configure(image=im)
+                r['pic'].image, r['key'] = im, art
+            return
         x = {'shot': r['shot']} if key[0] == 'car' else self.d.item(key[1]) if key[0] == 'item' else self.d.livery(key[1])
         x = x or {}
-        w, h = r.get('size') or (round(THUMB[0] * self.k), round(THUMB[1] * self.k))
         own = x.get('photo') if photos.has(x.get('photo')) else None
         k = photos.fetch(x.get('image') or x.get('shot')) or own
         im = photos.thumb(r['pic'], k, w, h) if k else None
@@ -820,6 +1132,12 @@ class DownloadsPage:
 
     def _foot(self):
         c = self.d.current()
+        gone = dlfolder.ready()
+        said, well = self.d.moved or ('', True)
+        if time.monotonic() - self._sized > SIZES_S and not self.d.active():
+            self._sized = time.monotonic()
+            threading.Thread(target=self._measure, daemon=True).start()
+        self.where.configure(text=gone or said or self.where_text(), fg=BAD if gone or not well else SOFT)
         if c is None:
             self.now_name.configure(text=_('Nothing is downloading'), fg=FG2)
             self.now_words.configure(text=_('Pick as many as you want: they are done one after another.'))
@@ -850,13 +1168,12 @@ class DownloadsPage:
             if kind == 'item':
                 n += any(str(x['id']) == ident for x in self.app._items(tab)) if tab in ('tracks', 'cars') else 0
             else:
-                n += {'comm': 'comm', 'livery': 'liveries', 'lic': 'lic'}[kind] == tab
+                n += {'comm': 'comm', 'livery': 'liveries', 'lic': 'lic', 'school': 'tracks'}[kind] == tab
         return n
 
     def _free(self):
-        from . import settings
         out = []
-        for path in (self.app._community_game, settings.DIR):
+        for path in (self.app._community_game, dlfolder.root()):
             drive = os.path.splitdrive(os.path.abspath(path))[0] if path else ''
             if drive and drive not in [d for d, _n in out]:
                 try:

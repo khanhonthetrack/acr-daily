@@ -25,6 +25,8 @@ OVERTAKE_SHOTS = {'neyte-frencq-widehem': "Neyte's", 'neyte-bernieulles-rollez':
                   'neyte-camiers-longvilliers': "Neyte's", 'seby31-crequy': "Seby31's", 'janvi-demo': "JAnVi Sim Tech's"}
 PARTS += tuple(OVERTAKE_SHOTS)
 PARTS += ('jjsimlab-evo8',)             # (JJ SimLab's car, shot in the game, 17 Dec 2026)
+PARTS += ('school-uzu',)                # (the school's own menu backdrop, from uzu's package: PRACTICE > SCHOOL, 17 Dec 2026)
+PARTS += ('practice-l',)                # (PRACTICE's tile: a driving school's Polo with its L plates, CC0, 18 Dec 2026)
 PARTS += ('remix',)                     # (REMIX's card: the website's banner, five remixed stages, 3 Dec 2026)
 # (CAREER's art, drawn for ACR DAILY: tools/career_art/render-tiles.cjs, 13 Dec 2026)
 PARTS += ('career-ladder', 'career-pro', 'career-licence', 'career-banner')
@@ -57,6 +59,10 @@ class Photos(unittest.TestCase):
                 self.assertEqual(p['licence'], 'In-game screenshot', key)
                 self.assertIn(OVERTAKE_SHOTS[key], p['author'])
                 self.assertTrue(p['url'].startswith('https://www.overtake.gg/downloads/'), key)
+                continue
+            if key == 'school-uzu':              # (no public page yet: its package is shared by link only)
+                self.assertEqual(p['licence'], 'In-game screenshot')
+                self.assertIn('Uzu Rally Lab', p['author'])
                 continue
             if key == 'jjsimlab-evo8':
                 self.assertEqual((p['licence'], p['url']), ('In-game screenshot', 'https://github.com/JJSimLab/Mitsubishi-Evo-VIII-ACR'))

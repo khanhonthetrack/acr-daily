@@ -73,6 +73,56 @@ def ig_of(a):
                                  say=lambda t, lines: None)
 
 
+class Columns(unittest.TestCase):
+    """#157: a long event name or list of places stays in its column."""
+
+    def test_cut_to_fit_with_an_ellipsis(self):
+        self.assertEqual(ig_ranked.fit('Wales', 200), 'Wales')
+        long = ig_ranked.fit('LockeFactory CUP R2 Practice Day 2 - Dec 16', 380)
+        self.assertTrue(long.endswith('…'), long)
+        self.assertLess(sum(ig_ranked._em(c) for c in long) * 17 * 1.25, 380)
+        self.assertGreater(len(long), 30, 'most of it kept')
+        self.assertTrue(ig_ranked.fit('#2 Monday Live Rally with Shotime Racing', 380).endswith('…'))
+        self.assertLessEqual(len(ig_ranked.fit('日本語のとても長いイベントの名前です', 200)), 12)
+
+    def test_places_first_and_how_many_more(self):
+        self.assertEqual(ig_ranked.places('Wales · Greece', 200), 'Wales · Greece')
+        self.assertEqual(ig_ranked.places('Alsace · Costa Brava · London · Rallye du Touquet · Portugal · Thiérache', 200),
+                         'Alsace  +5')
+        self.assertEqual(ig_ranked.places('JAnVi Stages · Costa Brava · London · Portugal · Rallye du Touquet', 200),
+                         'JAnVi Stages  +4')
+
+    def test_a_stage_note_shortened_to_fit(self):
+        self.assertEqual(ig_ranked.stage_note('P10  +5 s jump', 400), 'P10  +5 s jump')
+        self.assertEqual(ig_ranked.stage_note('P10  +5 s jump', 70), 'P10  +5')
+        self.assertEqual(ig_ranked.stage_note('P10  +5 s jump', 35), 'P10')
+        self.assertEqual(ig_ranked.stage_note('+5 s jump', 30), '+5')
+        self.assertEqual(ig_ranked.stage_note('P10', 5), '')
+
+    def test_six_stages_leave_the_driver_room(self):
+        """19 Dec 2026: 6 stages at 230 each left DRIVER nothing; SS1 and the names drew over each other."""
+        for k in (3, 6, 9):
+            stages = [{'no': i + 1, 'name': 'SS', 'lengthM': 9000} for i in range(k)]
+            leg = {'totalMs': 1805027, 'pos': 10, 'stewardMs': 5000}
+            st = [{'rank': 1, 'status': 'finished', 'totalMs': 9e6, 'steamId': '9', 'name': 'Jimmy Kankkunen' * 3,
+                   'country': 'es', 'team': {'tag': 'XXX'}, 'stages': [leg] * k}]
+            v = {'event': {'id': 1, 'stages': stages}, 'standings': st, 'rally': 'Wales'}
+            a = app([], {RUNNING: v})
+            tree = ig_ranked.report(ig_of(a), RUNNING)
+            head = next(n for n in walk(tree) if n.get('t') == 'row' and 'DRIVER' in words(n) and 'TOTAL' in words(n))
+            widths = [c.get('w') for c in head['c'] if c.get('t') == 'size']
+            self.assertTrue(all(widths), widths)               # (every column a width: none left to shrink to nothing)
+            self.assertLessEqual(sum(widths) + 20 + 24 + 20, ig_ranked.PAGE_W, (k, widths))
+            self.assertGreaterEqual(widths[1], 250, (k, widths))
+            line = next(n for n in walk(tree) if n.get('t') == 'row' and '150:00.000' in words(n) and '30:05.027' in words(n))
+            self.assertIn('…', words(line))                     # (the long name cut, not run into SS1)
+
+    def test_cells_clip(self):
+        c = ig_ranked.cell('x' * 80, 200)
+        self.assertTrue(c['clip'])
+        self.assertTrue(c['c']['s'].endswith('…'))
+
+
 class SpecialCard(unittest.TestCase):
     def test_its_card_first_with_register_its_series_row_left_out(self):
         a = app([dict(SPECIAL, series='skoda')], {})

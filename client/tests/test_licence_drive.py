@@ -27,24 +27,48 @@ class FakeApp:
         self.sub_l = types.SimpleNamespace(configure=lambda **k: self.said.append(k.get('text')))
         self.root = types.SimpleNamespace(after=lambda ms, fn, *a: fn(*a))
 
-    def _tt_drive_in_game(self, slot):
-        self.asked.append(slot)
+    def _tt_drive_in_game(self, slot, allow_rally=False):
+        self.asked.append((slot, allow_rally) if allow_rally else slot)
         return self.moves
 
     def _tt_start_damage(self, ch):
         pass
 
+    def _close_game_then(self, what, then):
+        self.closed = what
+
 
 class InGameDrive(unittest.TestCase):
-    def go(self, moves):
-        app = FakeApp(moves)
+    def go(self, moves, why=None, app=None):
+        from acr_daily import ingamedrive
+        app = app or FakeApp(moves)
         lc = licences.Licences(app)
         lc.ch, lc.test = dict(CH), 'rookie-01'
         with mock.patch.object(saveslot, 'game_started_at', lambda: 200.0), \
                 mock.patch.object(remix, 'installed_at', lambda name: 100.0), \
-                mock.patch.object(remix, 'installed', lambda game, name: True):
+                mock.patch.object(remix, 'installed', lambda game, name: True), \
+                mock.patch.object(ingamedrive, 'not_ready_why', return_value=why), \
+                mock.patch.object(ingamedrive, 'held_by_rally', return_value={'done': 3, 'stages': [1, 2, 3, 4, 5, 6]}):
             lc._to_game('D:/game', ['remixer.exe'])
         return app, lc
+
+    def test_a_rally_in_progress_is_asked_about_then_gone_over(self):
+        """#154 (erv_ox, 18 Dec 2026): DRIVE on a test went to the way there by hand, saying nothing: a Rally Weekend
+        in progress in the save (a ranked session left half-driven) kept it from the running game."""
+        asks = []
+        app = FakeApp(True)
+        app.ingame_app = types.SimpleNamespace(shown=True, ask=lambda *a, **k: asks.append(a), ask_open=False)
+        app, lc = self.go(True, why='rally', app=app)
+        self.assertEqual(app.asked, [], 'nothing done before the answer')
+        self.assertIn('3 of 6 stages driven', asks[0][1][0])
+        asks[0][3]()                                             # DRIVE ANYWAY
+        self.assertEqual(app.asked, [(licences.LC_SLOT, True)])
+
+    def test_a_package_changed_since_the_start_starts_the_game_again(self):
+        with mock.patch.object(saveslot, 'game_running', return_value=True):
+            app, lc = self.go(True, why='packages')
+        self.assertEqual(app.asked, [], 'not set up in a game that has no rows for it')
+        self.assertEqual(getattr(app, 'closed', None), licences.NAME, 'closed, then started again on the test')
 
     def test_the_running_game_is_set_up_and_sent_on(self):
         app, lc = self.go(True)

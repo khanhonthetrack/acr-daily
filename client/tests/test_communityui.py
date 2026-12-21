@@ -121,7 +121,7 @@ class Community(Harness):
         a = self.a
         a.nav('community')
         self.assertTrue(a.community_view)
-        self.assertEqual(self.underlined(), {'community': communityui.COMMUNITY_COLOUR})
+        self.assertEqual(self.underlined(), {}, 'no COMMUNITY tab in the window: the launcher has it (18 Dec 2026)')
         self.assertEqual(['pack' if w.winfo_manager() else '' for w in (a.community_box, a.daily_box, a._side)],
                          ['pack', '', ''])
         a.refresh_community.assert_called_once_with()
@@ -130,12 +130,11 @@ class Community(Harness):
         self.assertEqual((a.community_view, a.home_view, a.community_box.winfo_manager()), (False, True, ''))
         a.nav('community')
         a.show_tab('daily')
-        self.assertEqual((a.community_view, self.underlined()), (False, {'daily': tabsui._c().WHITE}))
+        self.assertEqual((a.community_view, self.underlined()), (False, {'events': tabsui._c().WHITE}))
         self.assertEqual(['pack' if w.winfo_manager() else '' for w in (a.community_box, a.daily_box, a._side)],
                          ['', 'pack', 'pack'])
-        a.nav('home')                                        # its tile on HOME
-        click(a._home_tiles['community'].cv)
-        self.assertTrue(a.community_view)
+        a.nav('home')                                        # (no tile on HOME: the launcher has it, 18 Dec 2026)
+        self.assertNotIn('community', a._home_tiles)
 
     def test_categories_and_an_items_card(self):
         a = self.a
@@ -1301,8 +1300,11 @@ class SwitchSets(ToolsHarness):
                                                               'zz_acrxs_registry_P.pak']}})
         self.cat = {'categories': [{'id': 'tracks', 'name': 'Tracks', 'items': [self.london, RIUDECANYES, SAVALLA]},
                                    {'id': 'cars', 'name': 'Cars', 'items': []}], 'tools': {'stage-exporter': EXPORTER}}
+        # (two sets and no tools: the app fetches Sando's tools, from its own address if no one names one; never in a test)
+        no_tools = communityui.community.CommunityError('tools', 'not in a test')
         for p in (mock.patch.object(communityui.stageexport, 'current_run', return_value=None),
-                  mock.patch.object(communityui.community, 'game_build', return_value='25170642')):
+                  mock.patch.object(communityui.community, 'game_build', return_value='25170642'),
+                  mock.patch.object(communityui.community, 'registry_tools', side_effect=no_tools)):
             p.start()
             self.addCleanup(p.stop)
 
@@ -1714,8 +1716,19 @@ class GameRunningAndCancel(Harness):
             p.pick_car('')
             L.open_downloads('comm')
             self.assertEqual(p.tab, 'comm')
-            p.show('tracks')
-            self.assertEqual(len(p.rows), len(a._items('tracks')))
+            from acr_daily import school          # (the school's row first, for those with its zip: COMING SOON else)
+            with mock.patch.object(school, 'available', return_value=False), \
+                    mock.patch.object(school, 'downloads_dirs', return_value=[]), \
+                    mock.patch.object(school, 'state', return_value='none'):
+                p.show('tracks')
+                self.assertEqual(len(p.rows), len(a._items('tracks')))
+                self.assertNotIn(('school', 'uzu'), p.rows)
+            school.of(a)._have = (False, -1e9)
+            with mock.patch.object(school, 'available', return_value=True), \
+                    mock.patch.object(school, 'state', return_value='none'):
+                p.show('tracks')
+                self.assertEqual(len(p.rows), len(a._items('tracks')) + 1)
+                self.assertEqual(list(p.rows)[0], ('school', 'uzu'))
             p.show('lic')
             self.assertIn('BUILD', texts(p.rows[('lic', 'rookie')]['box']))
             self.assertFalse(p.rows[('lic', 'world')]['go'].winfo_manager())

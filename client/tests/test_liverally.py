@@ -36,7 +36,10 @@ SIGNUP = {'now': H - 10 * MIN, 'phase': 'signup', 'starts': H, 'signupOpens': H 
 EVENT = {'id': 42, 'kind': 'live', 'series': 'rally2', 'sessionStarts': H, 'name': 'Rally2 · Wales · 08:00 UTC',
          'league': 'Rally2', 'rally': 'Wales', 'carClass': 'Rally2/R5', 'cars': [dict(c, cls='Rally2/R5') for c in CARS],
          'rules': {}, 'opens': H, 'closes': H + 105 * MIN, 'status': 'open', 'entry': None,
-         'stages': [{'no': k + 1, 'track': 'Wales Stage %d' % k, 'stageId': 'S%d' % k, 'name': 'Stage %d' % k, 'lengthM': 8000,
+         # (real stages of one place: one rally in the game, liverally.new_rally)
+         'stages': [{'no': k + 1, 'track': 'Wales Stage %d' % k,
+                     'stageId': ('WelesS3HafrenNorthCut2Forward', 'WelesS3HafrenNorthFullForward',
+                                 'WelesS3HafrenNorthCut2Reverse')[k], 'name': 'Stage %d' % k, 'lengthM': 8000,
                      'weather': 'Clear', 'weatherLabel': 'Clear', 'weatherGame': 'WT_CLEAR', 'time': '12:%02d' % (20 * k),
                      'startSeconds': 43200 + 1200 * k, 'day': 1, 'service': k == 0, 'route': [[0, 0], [100, 0]]}
                     for k in range(3)]}
@@ -102,10 +105,37 @@ class Logic(unittest.TestCase):
         self.assertAlmostEqual(c.offset_ms, 1_000_000 - 990_500)
         c.learn(1_000_100, 990.05, 990.15)            # 0.1 s: kept
         self.assertAlmostEqual(c.offset_ms, 1_000_100 - 990_100)
-        c.learn(5_000_000, 990.2, 992.2)              # 2 s: not
+        c.learn(1_001_700, 990.2, 992.2)              # 2 s, within its doubt: not
         self.assertAlmostEqual(c.offset_ms, 10_000)
         self.assertEqual(c.server_ms(990_000), 1_000_000)
         self.assertIsNone(c.server_ms(None))
+
+    def test_the_pcs_clock_set_again_is_learnt_at_once(self):
+        """Issue #151 (18 Dec 2026): the break's countdown 20 s behind the server, its turn came at 0:20."""
+        c = liverally.Clock()
+        c.learn(1_000_100, 990.05, 990.15)            # 0.1 s round trip: offset 10 s
+        c.learn(1_000_400 - 20_000, 990.3, 990.7)     # the PC's clock 20 s ahead now: 0.4 s, slower, but not the same clock
+        self.assertAlmostEqual(c.offset_ms, 1_000_400 - 20_000 - 990_500)
+        self.assertAlmostEqual(c.now_ms(991.0) - 990_000 - 10_000, -19_000, delta=200)
+
+    def test_a_new_rally_in_the_game_is_said_at_the_break(self):
+        """Issue #151: World Rally Series event 871, Wales SS1-SS3, Greece SS4 (a short park), SS6 (a rally of its own)."""
+        ids = ['WelesS3HafrenNorthCut2Forward', 'WelesS3HafrenNorthFullForward', 'WelesS3HafrenNorthCut2Forward',
+               'GreeceS4LoutrakiCut2Forward', 'GreeceS3ElatiaFullForward', 'GreeceS4LoutrakiCut1Forward']
+        stages = [{'no': k + 1, 'stageId': s, 'day': (1, 1, 1, 2, 2, 3)[k], 'service': k in (0, 3, 5),
+                   'rally': 'Wales' if k < 3 else 'Greece', 'name': 'Stage %d' % k} for k, s in enumerate(ids)]
+        stages[5]['leg'] = True
+        v = running(me_next=nxt(no=3, readyAt=H + 14 * MIN, estAt=H + 14 * MIN, at=H + 14 * MIN, ahead=0))
+        v['event'] = dict(EVENT, stages=stages)
+        self.assertEqual([liverally.new_rally(v, k) for k in range(6)], [None, None, None, 'Greece', None, 'Greece'])
+        g = liverally.gate(v, ME, H + 12 * MIN)
+        self.assertEqual(g['mode'], 'break')
+        self.assertEqual(g['line'], 'SS4 is in Greece, a new rally in the game: leave the results to the main menu, then '
+                                    'CONTINUE on RANKED. ACR Daily sets it up and takes you to its Service Park. You join '
+                                    'its queue in 2:00.')
+        self.assertIn('new rally', liverally.overlay(v, 3, H + 12 * MIN)[2])
+        v['me']['next']['no'] = 4
+        self.assertEqual(liverally.gate(v, ME, H + 12 * MIN)['line'], 'Load SS5. You join its queue in 2:00.')
 
     def test_my_turn_as_it_stands(self):
         self.assertEqual([liverally.left(ms) for ms in (0, 999, 42_000, 725_000, 3_723_000)], ['0:00', '0:01', '0:42', '12:05', '1:02:03'])
@@ -360,7 +390,7 @@ class Page(Harness):
 
     def test_in_the_nav_and_on_home(self):
         a = self.a
-        self.assertEqual(a._tab_parts['live'][0].cget('text'), 'RANKED')
+        self.assertEqual(a._tab_parts['live'][0].cget('text'), 'MULTIPLAYER')
         a.nav('live')
         self.assertTrue(a.lr_view)
         self.assertEqual(self.underlined(), {'live': liverally.COLOUR})
@@ -377,7 +407,7 @@ class Page(Harness):
         self.assertEqual((a.lr_view, a.lr_box.winfo_manager(), a._side.winfo_manager()), (False, '', 'pack'))
         a.nav('home')
         spec = a._home_tiles['live'].spec
-        self.assertEqual((spec['title'], spec['badge'][0], spec['photo']), ('RANKED', 'REGISTRATION OPEN', 'wales'))
+        self.assertEqual((spec['title'], spec['badge'][0], spec['photo']), ('MULTIPLAYER', 'REGISTRATION OPEN', 'wales'))
         click(a._home_tiles['live'].cv)
         self.assertTrue(a.lr_view)
 

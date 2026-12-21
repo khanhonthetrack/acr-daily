@@ -144,6 +144,9 @@ def page(ig):
     part = a.profile_part if a.profile_part in dict(PARTS) else 'profile'
     if not a.s.get('token'):
         return signed_out(ig)
+    from . import emailsignin
+    if emailsignin.of(a).state == 'name':        # (in for the first time, by email: a name)
+        return by_email(ig, emailsignin.of(a))
     head = row(tabs(tab_id(TAB, 'part'), PARTS, part, va='c'), sp(fill=1),
                txt(a.profile_msg, 16, 'medium', BAD, va='c', pad=[0, 0, 18, 0]) if a.profile_msg else None,
                link(tab_id(TAB, 'site'), _('Your page on the website  ›'), va='c'), pad=[0, 0, 0, 18])
@@ -158,10 +161,12 @@ def page(ig):
 
 
 def signed_out(ig):
-    """Not signed in: a QR the driver scans with their phone, which signs this PC in (qrsignin.py), or the launcher's
-    Steam button."""
-    from . import qrsignin
-    qs = qrsignin.of(ig.app)
+    """Not signed in: a QR the driver scans with their phone, which signs this PC in (qrsignin.py), an email with a code
+    (emailsignin.py), or Steam's own page, which opens outside the game."""
+    from . import emailsignin, qrsignin
+    qs, em = qrsignin.of(ig.app), emailsignin.of(ig.app)
+    if em.state in ('address', 'code'):
+        return by_email(ig, em)
     head = col(kicker(_('Profile')), txt(_('Not signed in.'), 30, 'bold', WHITE, pad=[0, 8, 0, 0]))
     if qs.state == 'showing' and qs.png and os.path.isfile(qs.png):
         steps = col(txt(_('Scan it with your phone\'s camera'), 26, 'bold', WHITE),
@@ -182,8 +187,28 @@ def signed_out(ig):
     else:
         note = txt(_('Scan a QR code with your phone: no browser here, no leaving the game.'), 20, 'medium', SOFT, wrap=True)
     go = primary(tab_id(TAB, 'qr'), _('SHOW A NEW CODE') if qs.state in ('expired', 'failed') else _('SIGN IN WITH YOUR PHONE'), al='l')
-    return col(head, size(note, maxw=900), go,
-               txt(_('Or sign in with Steam from the ACR Daily launcher.'), 18, 'medium', MUTED), gap=18, al='l')
+    others = row(quiet(tab_id(TAB, 'email'), _('SIGN IN BY EMAIL')) if em.available() else None, sp(12) if em.available() else None,
+                 quiet(tab_id(TAB, 'steam'), _('SIGN IN WITH STEAM')), va='c')
+    return col(head, size(note, maxw=900), go, others,
+               txt(_('Steam opens on its own page, outside the game.'), 18, 'medium', MUTED), gap=18, al='l')
+
+
+def by_email(ig, em):
+    """The address, then the code from the email; a new driver's name once they are in (page(), emailsignin.py)."""
+    m = ig.mem(TAB)
+    field = {'address': 'email', 'code': 'ecode', 'name': 'ename'}[em.state]
+    say = {'address': _('Your email address. You get a code to type here.'),
+           'code': _('We sent a code to %s. It can take a minute; look in the spam folder too.') % em.email,
+           'name': _('You are signed in. Pick a name: it is on every timing sheet you are on.')}[em.state]
+    hint = {'address': 'name@example.com', 'code': '000000', 'name': _('Your name')}[em.state]
+    go = {'address': _('SEND ME A CODE'), 'code': _('SIGN IN'), 'name': _('DONE')}[em.state]
+    back = {'address': _('CANCEL'), 'code': _('ANOTHER ADDRESS'), 'name': _('LATER')}[em.state]
+    return col(kicker(_('Profile')), txt(_('Sign in by email') if em.state != 'name' else _('Welcome'), 30, 'bold', WHITE, pad=[0, 8, 0, 0]),
+               size(txt(say, 20, 'medium', SOFT, wrap=True), maxw=900),
+               size(box(edit(tab_id(TAB, field), m.get(field) or '', hint, sz=24), bg=PANEL2, p=[14, 8, 14, 8], ol=LINE2), w=520),
+               txt(em.msg, 18, 'medium', BAD, wrap=True) if em.msg else None,
+               row(primary(tab_id(TAB, 'emailgo'), _('ONE MOMENT…') if em.busy else go), sp(12), quiet(tab_id(TAB, 'emailback'), back), va='c'),
+               gap=18, al='l')
 
 
 # ---- PROFILE
@@ -562,7 +587,7 @@ def part_customize(ig, d):
                  % (me.get('steamName') or '–')),
             row(box(edit(tab_id(TAB, 'name'), draft, _('Your name'), fill=1), bg=PANEL2, p=[12, 8, 12, 8], r=2, ol=LINE2,
                     fill=1), sp(12), primary(tab_id(TAB, 'save_name'), _('SAVE'), va='c'), pad=[0, 12, 0, 0])]
-    if me.get('customName'):
+    if me.get('customName') and me.get('steamName'):
         name.append(link(tab_id(TAB, 'steam_name'), _('Use my Steam name again  ›'), pad=[0, 10, 0, 0]))
     if me.get('nextNameChange'):
         nxt = dt.datetime.fromtimestamp(me['nextNameChange'] / 1000)
@@ -671,8 +696,8 @@ def picker(ig, field):
 
 # ---------------------------------------------------------------------- what's clicked and typed
 def text(ig, field, words):
-    if field == 'name':
-        ig.mem(TAB)['name'] = words
+    if field in ('name', 'email', 'ecode', 'ename'):
+        ig.mem(TAB)[field] = words
 
 
 def click(ig, action, arg):
@@ -684,6 +709,26 @@ def click(ig, action, arg):
         from . import qrsignin
         qs = qrsignin.of(a)
         qs.start() if action == 'qr' else qs.stop()
+        return
+    if action in ('email', 'emailgo', 'emailback', 'steam'):      # ...by email, or on Steam's page (signed_out)
+        from . import emailsignin
+        em = emailsignin.of(a)
+        if action == 'steam':
+            a.sign_in()
+            ig.browser()
+        elif action == 'email':
+            m.update(email='', ecode='', ename='')
+            em.open()
+        elif action == 'emailback':
+            m['ecode'] = ''
+            em.open() if em.state == 'code' else em.stop()
+        elif em.state == 'address':
+            m['ecode'] = ''
+            em.send(m.get('email'))
+        elif em.state == 'code':
+            em.enter(m.get('ecode'))
+        elif em.state == 'name':
+            em.name(m.get('ename'))
         return
     if action == 'part':
         m['pick'] = None

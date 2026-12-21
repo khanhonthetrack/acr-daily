@@ -5,6 +5,7 @@
 import { shell } from './leaguepages.js';
 import { STAGE_MAP_CSS, STAGE_MAP_JS } from './stagemap.js';
 import { t, tq, tqp } from './i18n.js';
+import { ASSISTS_CSS, ASSISTS_JS } from './assists.js';
 
 const CSS = `<style>
 .tts{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:30px}
@@ -40,6 +41,8 @@ const CSS = `<style>
 .comm-h{margin:34px 0 0;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}.comm-h h2{margin:0}
 .comm-h span{color:var(--fg3);font-size:14px}.comm-h a{color:var(--tt);font:600 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;text-decoration:none}
 ${STAGE_MAP_CSS}
+${ASSISTS_CSS}
+.ttc th.asth{text-align:center}
 :root{--tt:#BF5AF2}
 .top .kick{color:var(--tt)}
 @media (max-width:900px){.tts{grid-template-columns:1fr}}
@@ -66,6 +69,7 @@ export function timeTrialPage(env, opts = {}) {
   var NS='http://www.w3.org/2000/svg',maps={};
   function sv(tag,a){var e=document.createElementNS(NS,tag);for(var k in a||{})e.setAttribute(k,a[k]);return e}
   ${STAGE_MAP_JS()}
+  ${ASSISTS_JS(tq)}
   function names(ss){return ss.map(function(s){return 'TT'+s.slot}).join(' '+${tq('and')}+' ')}
   function stageLine(s){return [TD(s.rally),TD(s.surface),s.lengthM?km(s.lengthM):''].filter(Boolean).join(' · ')}
   // the credits a finish pays (CREDITS.ttFinish: each stage, once a driver a week), with a stage's prizes or without
@@ -173,7 +177,10 @@ export function timeTrialPage(env, opts = {}) {
     api('/api/tt/board?week='+t.week+'&slot='+s.slot).then(function(b){sheet(tw,b,s)},function(e){tw.innerHTML='';tw.appendChild(el('div','empty',e.message))});
     return c}
   function sheet(tw,b,s){tw.innerHTML='';if(!b.entries.length){tw.appendChild(el('div','empty',${tq('No times yet.')}));return}
-    var tb=el('table'),hr=el('tr');[[${tq('Pos')}],[${tq('Driver')}],[${tq('Time')},'r'],[${tq('Gap')},'r'],[${tq('Runs')},'r']].concat(b.prizes?[[${tq('Prize')},'r']]:[]).forEach(function(h){hr.appendChild(el('th',h[1]||null,h[0]))});
+    // (each best run's ABS / TC / cockpit view, src/assists.js: once the week is over, the user 20 Dec 2026)
+    var over=!!T&&(T.private?Date.now()>=T.endsAt:T.week!==T.current);
+    var tb=el('table'),hr=el('tr');[[${tq('Pos')}],[${tq('Driver')}],[${tq('Time')},'r'],[${tq('Gap')},'r'],[${tq('Runs')},'r']].concat(over?[[${tq('Assists')},'asth']]:[]).concat(b.prizes?[[${tq('Prize')},'r']]:[]).forEach(function(h){var th=el('th',h[1]||null,h[0]);
+      if(h[1]==='asth')th.title=${tq('ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)')};hr.appendChild(th)});
     var th=el('thead');th.appendChild(hr);tb.appendChild(th);var body=el('tbody');tb.appendChild(body);
     var paid=b.stats.paidPlaces;
     var mine=null;
@@ -190,6 +197,7 @@ export function timeTrialPage(env, opts = {}) {
       var tm=el('td','t r',ms(e.totalMs));if(e.totalMs>e.clockMs)tm.appendChild(el('small','pen',F(${tq('{0} penalty')},pen(e.totalMs-e.clockMs))));tr.appendChild(tm);
       tr.appendChild(el('td','t r',e.rank===1?'':gap(e.gapMs)));
       tr.appendChild(el('td','runs r',String(e.runs)));
+      if(over)tr.appendChild(assistIcons(e.assists));
       if(b.prizes){var pz=el('td','prize r');if(e.prize)pz.appendChild(cr(e.prize));tr.appendChild(pz)}
       body.appendChild(tr)});
     tw.appendChild(tb);

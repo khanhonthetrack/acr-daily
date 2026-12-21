@@ -75,14 +75,71 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
-    // (English only so far: translated when it is released)
-    version: '0.2.20', date: '2026-12-17', title: N_("COMMUNITY moves out of the game"), photo: 'community',
+    version: '0.2.25', date: '2026-12-20', title: N_("Assists on the results, everyone on the school's map"), photo: 'dailies',
     changes: [
-      BETTER(N_("COMMUNITY is no longer in the game: tracks, cars and liveries are in DOWNLOADS, in the ACR Daily app.")),
-      BETTER(N_("A community track you don't have yet: DRIVE still offers to install it, and DOWNLOADS shows how it goes.")),
-      FIX(N_("Community tracks missing from the game's menu after an update with the game open: the stage list is made once it closes.")),
-      NEW(N_("Car setups are in DOWNLOADS › SETUPS: find one for your car and stage, load it, or share your own.")),
-      NOTE(N_("DRIVE's set-up screen still offers the drivers' best setups for your car and stage.")),
+      NEW(N_("Results show what each run was driven with: ABS, traction control and cockpit view, lit when used. Dailies once the day is over, time trials once the week is.")),
+      NEW(N_("SCHOOL: the big map (M) shows every driver free roaming and the SCHOOL DAILY's start. The minimap keeps the daily at its edge.")),
+      BETTER(N_("SCHOOL DAILY: from 22 Dec the hill climb is two times, TARMAC CLIMB and GRAVEL CLIMB, split where the road turns to gravel. Finish marks show from 300 m.")),
+      FIX(N_("No more crash on DRIVE into the school while the other drivers' cars were still loading.")),
+      FIX(N_("The school is no longer reported missing from the game's list of stages after every restart.")),
+      FIX(N_("SCHOOL with no WEATHER & TIME picked: its weather and time of day now come from the school itself.")),
+      BETTER(N_("RANKED results with six stages: the drivers' names keep their room. CODRIVER: the phone's QR code also shows its link, with COPY LINK.")),
+      BETTER(N_("Freezes: Send diagnostics now includes the game mod's frame timings, and the mod no longer opens its files again while you drive.")),
+    ],
+  },
+  {
+    version: '0.2.24', date: '2026-12-19', title: N_("The school's map is back, RANKED out of your way"), photo: 'school-uzu',
+    changes: [
+      FIX(N_("SAPPORO TEINE RALLY SCHOOL 0.9.4 in DOWNLOADS: FREE DRIVE's map, minimap and activities are back, and no crash when its stage is missing.")),
+      FIX(N_("The school's replay before a lesson no longer shows ACR Daily's cones and props on the plaza.")),
+      BETTER(N_("RANKED: the big board is now top right on the stage, off the road and the countdown. The small one is bottom right, off the repair times.")),
+      BETTER(N_("RANKED: no interview in the break between stages. Once your session is over, each stage's interview comes one after another.")),
+      FIX(N_("MULTIPLAYER results: long event names and lists of places stay in their column.")),
+      BETTER(N_("DOWNLOADS says where installed tracks, cars and liveries are (the game's own folder) and how much each folder holds. OPEN GAME FOLDER opens it.")),
+    ],
+  },
+  {
+    version: '0.2.23', date: '2026-12-18', title: N_("SCHOOL DAILY in any weather"), photo: 'school-uzu',
+    changes: [
+      NEW(N_("SCHOOL DAILY counts in any weather and time of day. The leaderboard shows each time's weather as an icon, and its time of day.")),
+      BETTER(N_("A licence test's DRIVE says what is in its way: a rally in progress is asked about, and a changed stage starts the game again on the test.")),
+      FIX(N_("A community stage no longer goes missing from the app after a time trial on it.")),
+      FIX(N_("DOWNLOADS: the cards in the queue keep their width and no longer push the others out of the window.")),
+    ],
+  },
+  {
+    version: '0.2.22', date: '2026-12-18', title: N_("The rally school starts with remixed stages"), photo: 'school-uzu',
+    changes: [
+      FIX(N_("SAPPORO TEINE RALLY SCHOOL with remixed stages installed: the app brings ACR Remixer's tables up to date, so the school starts instead of crashing.")),
+      BETTER(N_("If the school isn't in the game's list of stages yet, PRACTICE says so instead of starting it: close the game and ACR Daily adds it.")),
+    ],
+  },
+  {
+    version: '0.2.21', date: '2026-12-18', title: N_("Service parks that repair, CUSTOM events in sessions"), photo: 'greece',
+    changes: [
+      FIX(N_("World Rally Series: your car reaches the service parks before SS4 and SS6 with its damage, and their time goes on repairs.")),
+      BETTER(N_("RANKED: at a change of country the break says what to do: back to the main menu, then CONTINUE on RANKED.")),
+      FIX(N_("The break's countdown no longer jumps straight to your turn when your PC's clock is corrected.")),
+      FIX(N_("SAPPORO TEINE RALLY SCHOOL with London installed: both go in the game's stage list, and the school starts instead of crashing.")),
+      NEW(N_("CUSTOM events in several sessions: the results add up across them, by each driver's best start or average. Set it up on the website.")),
+      NEW(N_("CUSTOM events can send their results to the maker's own website, as rallies and championships do.")),
+    ],
+  },
+  {
+    version: '0.2.20', date: '2026-12-18', title: N_("A rally school, PARTY mode and a new HOME"), photo: 'school-uzu',
+    changes: [
+      NEW(N_("PRACTICE: SAPPORO TEINE RALLY SCHOOL by Uzu Rally Lab. Install it in DOWNLOADS, then take its lessons or drive freely with everyone online.")),
+      NEW(N_("SCHOOL DAILY: a new run, car, weather and time each day in the school's free drive. A time on its board: +40 credits, each daily task +20.")),
+      NEW(N_("PARTY: friends on one PC take turns at the Service Park, in a party rally or the dailies. Each driver's time counts as their own.")),
+      NEW(N_("Sign in with your phone: scan the QR code in the launcher or the game. You can also sign in by email, or add an email on your driver page.")),
+      NEW(N_("A co-driver on a phone: scan the driver's QR code, sit in, and be named in the results without the game.")),
+      NEW(N_("RANKED: a small WAIT / GO board top right in the pause menu, the results and the Service Park, for when the game starts you by itself.")),
+      BETTER(N_("HOME in the game: CAREER is out for now; the bottom row is ONLINE RALLIES, WATCH and PRACTICE.")),
+      BETTER(N_("COMMUNITY is no longer in the game: tracks, cars, liveries and car setups are in DOWNLOADS, in the ACR Daily app.")),
+      NEW(N_("Keep your downloads on any drive: DOWNLOADS › CHANGE FOLDER. LEGACY MENU opens the app's whole window, with the game's tabs.")),
+      FIX(N_("Penalties given after the finish line are counted, even when you leave the results screen quickly.")),
+      FIX(N_("FREE CAM no longer keeps flying after a key is let go, and names stay over their cars.")),
+      FIX(N_("A PC crash no longer signs you out or resets the app.")),
     ],
   },
   {

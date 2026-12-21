@@ -9,8 +9,9 @@
 --           Daily's red D, whether the run counts, the place at the last split, one line (the gap to P1)
 --   note    under it: what must be done now (save your time...), with a bar while the time is on its way
 --   board   under it: the split's standings, its rows one after another
---   gate    RANKED's start board, top middle under the game's km bar: the series' logo, one word, the time left
---           draining, whose turn, three of the queue
+--   gate    RANKED's start board, top right: the series' logo, one word, the time left draining, whose turn, three of
+--           the queue; off the stage or with the game paused (gate mini = 1), a small one in the bottom right corner
+--           instead (put_mini), so the time to your turn is always in sight
 --   (track, the ticks under the game's km bar for the others and the ghosts: taken out 19 Nov 2026, the user: "remove
 --   this stage addon trackers altogether"; a feed that still sends it is ignored)
 --
@@ -459,10 +460,10 @@ local function build_gate(r)
     local box = K.panel(tree, {fill = PANEL, alpha = 0.86, radius = 6, outline = RED, outline_w = 2})
     local slot = r.canvas:AddChildToCanvas(box)
     slot:SetAutoSize(true)
-    slot:SetAnchors({Minimum = {X = 0.5, Y = 0.0}, Maximum = {X = 0.5, Y = 0.0}})
-    slot:SetAlignment({X = 0.5, Y = 0.0})
-    slot:SetPosition({X = 0.0, Y = BAR.y + 30.0})
-    local G = {box = box, slot = slot, anim = anim(0, -40, 0.42, 0.25)}
+    slot:SetAnchors({Minimum = {X = 0.0, Y = 0.0}, Maximum = {X = 0.0, Y = 0.0}})    -- (placed by place_gate)
+    slot:SetAlignment({X = 1.0, Y = 0.0})
+    slot:SetPosition({X = 1920.0 - 24.0, Y = 24.0})
+    local G = {box = box, slot = slot, anim = anim(40, 0, 0.42, 0.25)}
     local body = K.vbox(tree)
     box:SetContent(K.size(tree, body, GATE_W, nil))
     -- logo | the series, the stage
@@ -534,11 +535,15 @@ local function build_names(r)
         K.add(box, flag.box, {v = 2, pad = {0, 0, FLAG_GAP, 0}})
         local tb = text(r.tree, NAME_SIZE, "semi", WHITE, {justify = 1})
         K.add(box, tb, {v = 2})
+        -- (the school's free drive: a mic after the name while they talk, the user 17 Dec 2026)
+        local mic = K.image(r.tree, FLAG_H, FLAG_H)
+        mic.box:SetVisibility(K.COLLAPSED)
+        K.add(box, mic.box, {v = 2, pad = {FLAG_GAP, 0, 0, 0}})
         local slot = r.canvas:AddChildToCanvas(box)
         slot:SetAutoSize(true)
         slot:SetAlignment({X = 0.5, Y = 1.0})
         box:SetVisibility(K.COLLAPSED)
-        S[i] = {box = box, flag = flag, flag_state = {}, tb = tb, slot = slot}
+        S[i] = {box = box, flag = flag, flag_state = {}, tb = tb, mic = mic, mic_state = {}, slot = slot}
     end
     return S
 end
@@ -575,7 +580,9 @@ local function put_names(S, t)
         K.show(c, "nm.on" .. i, s.box, e ~= nil)
         if e then
             local has_flag = K.picture(s.flag, s.flag_state, e.n.flag)
+            local has_mic = K.picture(s.mic, s.mic_state, e.n.mic)
             local half = 0.28 * NAME_SIZE * (utf8.len(e.n.text) or #e.n.text) + (has_flag and (FLAG_W + FLAG_GAP) / 2 or 0)
+                + (has_mic and (FLAG_H + FLAG_GAP) / 2 or 0)
             local y = e.y
             local moved = true
             while moved do                             -- (out of the way of a nearer one's)
@@ -594,12 +601,314 @@ local function put_names(S, t)
     end
 end
 
+-- the school's FREE ROAM over its activities (world.lua hands them over: _G.ACRDAILY_MARKS = {list = {{x, y, z (cm),
+-- text, sub, img (the badge's PNG), colour, stars (0..3, -1 none), far (cm)}}}): a board as the open-world games put up
+-- at theirs: its badge, its name in its colour, its stars and my best, how far; smaller the further, gone past `far`
+local MARK_MAX, MARK_ICON, MARK_STAR = 16, 72, 20
+local function build_marks(r)
+    local S = {}
+    for i = 1, MARK_MAX do
+        local col = K.vbox(r.tree)
+        local pic = K.image(r.tree, MARK_ICON, MARK_ICON)
+        K.add(col, pic.box, {h = 2})
+        local name = text(r.tree, 22, "bold", WHITE, {justify = 1, shadow = true, spacing = 60})
+        K.add(col, name, {h = 2, pad = {0, 2, 0, 0}})
+        local line = K.hbox(r.tree)
+        local stars = {}
+        for k = 1, 3 do
+            local st = K.image(r.tree, MARK_STAR, MARK_STAR)
+            K.add(line, st.box, {v = 2, pad = {k == 1 and 0 or 2, 0, 0, 0}})
+            stars[k] = {pic = st, state = {}}
+        end
+        local sub = text(r.tree, 17, "semi", WHITE, {shadow = true})
+        K.add(line, sub, {v = 2, pad = {8, 0, 0, 0}})
+        K.add(col, line, {h = 2})
+        local dist = text(r.tree, 16, "semi", "D4D4D8", {justify = 1, shadow = true})
+        K.add(col, dist, {h = 2})
+        local slot = r.canvas:AddChildToCanvas(col)
+        slot:SetAutoSize(true)
+        slot:SetAlignment({X = 0.5, Y = 1.0})
+        col:SetRenderTransformPivot({X = 0.5, Y = 1.0})
+        col:SetVisibility(K.COLLAPSED)
+        S[i] = {col = col, pic = pic, pic_state = {}, name = name, stars = stars, line = line, sub = sub, dist = dist,
+                slot = slot}
+    end
+    return S
+end
+
+local function put_marks(S, t)
+    local N = rawget(_G, "ACRDAILY_NAMES")
+    local M = rawget(_G, "ACRDAILY_MARKS")
+    local list = {}
+    if M and N and N.cam and N.t and t - N.t < 0.5 then
+        local cam = N.cam
+        for _, m in ipairs(M.list or {}) do
+            local dd = math.sqrt((m.x - cam.X) ^ 2 + (m.y - cam.Y) ^ 2 + (m.z - cam.Z) ^ 2)
+            if dd <= (m.far or 10000) and dd > 800 then          -- (100 m unless said: the user, 17 Dec 2026)
+                local x, y = project(cam, m.x, m.y, m.z)
+                if x and x > -200 and x < screen.w + 200 and y > -100 and y < screen.h + 200 then
+                    list[#list + 1] = {x = x, y = y, d = dd, m = m}
+                end
+            end
+        end
+        table.sort(list, function(a, b) return a.d < b.d end)
+    end
+    for i, s in ipairs(S) do
+        local e = list[i]
+        K.show(c, "mk.on" .. i, s.col, e ~= nil)
+        if e then
+            local m = e.m
+            K.picture(s.pic, s.pic_state, (m.img ~= "" and m.img) or nil)
+            K.say(c, "mk.t" .. i, s.name, m.text)
+            K.tint(c, "mk.c" .. i, s.name, m.colour)
+            K.say(c, "mk.s" .. i, s.sub, m.sub or "")
+            local n = tonumber(m.stars) or -1
+            for k = 1, 3 do
+                local st = s.stars[k]
+                K.show(c, "mk.st" .. i .. "." .. k, st.pic.box, n >= 0)
+                if n >= 0 then K.picture(st.pic, st.state, (k <= n) and M.star_on or M.star_off) end
+            end
+            K.say(c, "mk.d" .. i, s.dist, string.format("%d m", math.floor(e.d / 100 + 0.5)))
+            -- (smaller the further: full size within 60 m, half at 600 m and beyond)
+            local k = math.max(0.5, math.min(1.0, 1.0 - (e.d - 6000) / 108000))
+            K.set(c, "mk.k" .. i, math.floor(k * 20) / 20, function(v) s.col:SetRenderScale({X = v, Y = v}) end)
+            s.slot:SetPosition({X = e.x, Y = e.y})
+        end
+    end
+end
+
+-- the school's minimap (the user, 17 Dec 2026: "a circular map which follows where you are, shows circles of other
+-- players around etc, add a nice border around the minimap"): the app's map picture (roammap.py; world.lua hands it
+-- over in _G.ACRDAILY_MARKS.map = {img, x0, y0 (cm: the picture's top left), ppm (its pixels a metre), w, h, arrow,
+-- dot, mouse, ring, north}) drawn as a round brush (Slate's rounded box, fully round: no material needed), only the
+-- part round my car (the brush's UV region), turned so the way I look is up (the open-world games' minimaps); my arrow
+-- in its middle pointing up; the others as dots where they are (on the rim, pointing their way, when further); the
+-- mouse red; the ring over it all, the north badge going round it. M: the whole map.
+local MAP_D, MAP_RANGE_M, MAP_DOTS = 300, 220.0, 32       -- (its width; the metres from its middle to its rim)
+local MAP_RING = 332                                       -- (the ring's picture: roammap.ring_path's size)
+
+local function set_pic(img, state, path)
+    -- a picture on a plain image (its size given by its slot), only when it changed
+    if state.path == path and state.tex and state.tex:IsValid() then return true end
+    state.path = path
+    local tex = K.texture(path)
+    state.tex = tex
+    if tex then pcall(function() img:SetBrushFromTexture(tex, false) end) end
+    return tex ~= nil
+end
+
+local function img_in(cv, w, h, ax, ay)
+    local i = K.new("Image", rawget(_G, "ACRDAILY_TREE_FOR_MAP"))
+    local s = cv:AddChildToCanvas(i)
+    s:SetSize({X = w, Y = h})
+    s:SetAlignment({X = ax or 0.5, Y = ay or 0.5})
+    return i, s
+end
+
+local function build_minimap(r)
+    _G.ACRDAILY_TREE_FOR_MAP = r.tree
+    local cv = K.new("CanvasPanel", r.tree)
+    local slot = r.canvas:AddChildToCanvas(cv)
+    slot:SetSize({X = MAP_RING, Y = MAP_RING})
+    slot:SetAlignment({X = 0.0, Y = 1.0})
+    local off = (MAP_RING - MAP_D) / 2
+    local map, map_slot = img_in(cv, MAP_D, MAP_D, 0, 0)
+    map_slot:SetPosition({X = off, Y = off})
+    map:SetRenderTransformPivot({X = 0.5, Y = 0.5})
+    -- today's SCHOOL DAILY's start, its badge (on the rim, its way, when further than the minimap shows); under the
+    -- dots, made before them: those waiting at its start were hidden under it (game test, 20 Dec 2026)
+    local daily, daily_slot = img_in(cv, 30, 30)
+    daily:SetVisibility(K.COLLAPSED)
+    local dots = {}
+    for i = 1, MAP_DOTS do
+        local d, s = img_in(cv, 18, 18)
+        d:SetVisibility(K.COLLAPSED)
+        dots[i] = {img = d, slot = s, state = {}}
+    end
+    local me, me_slot = img_in(cv, 30, 30)
+    me_slot:SetPosition({X = MAP_RING / 2, Y = MAP_RING / 2})
+    me:SetRenderTransformPivot({X = 0.5, Y = 0.5})
+    me:SetRenderTransformAngle(-90.0)                      -- (its picture points right: up, the way I look)
+    local ring, ring_slot = img_in(cv, MAP_RING, MAP_RING, 0, 0)
+    ring_slot:SetPosition({X = 0, Y = 0})
+    local north, north_slot = img_in(cv, 30, 30)
+    local hint = text(r.tree, 14, "semi", "D4D4D8", {shadow = true, justify = 1})
+    hint:SetText(FText("M  MAP"))
+    local hs = cv:AddChildToCanvas(hint)
+    hs:SetAutoSize(true)
+    hs:SetAlignment({X = 0.5, Y = 0.0})
+    hs:SetPosition({X = MAP_RING / 2, Y = -24})
+    cv:SetVisibility(K.COLLAPSED)
+    -- the whole map, M (the open-world games' map): the picture fitted to the screen's height, me and the others on it
+    local big = K.panel(r.tree, {fill = "0A1428", alpha = 0.92, radius = 8, pad = {10, 10, 10, 10}})
+    local bcol = K.vbox(r.tree)
+    big:SetContent(bcol)
+    local bsize = K.size(r.tree, nil, 400, 400)
+    K.add(bcol, bsize)
+    local bcv = K.new("CanvasPanel", r.tree)
+    bsize:SetContent(bcv)
+    local bmap, bmap_slot = img_in(bcv, 400, 400, 0, 0)
+    local bdaily, bdaily_slot = img_in(bcv, 40, 40)        -- (under the dots, as the minimap's)
+    bdaily:SetVisibility(K.COLLAPSED)
+    local bdots = {}
+    for i = 1, MAP_DOTS do
+        local d, s = img_in(bcv, 18, 18)
+        d:SetVisibility(K.COLLAPSED)
+        bdots[i] = {img = d, slot = s, state = {}}
+    end
+    local bme, bme_slot = img_in(bcv, 34, 34)
+    bme:SetRenderTransformPivot({X = 0.5, Y = 0.5})
+    local bhint = text(r.tree, 16, "semi", "D4D4D8", {justify = 1})
+    bhint:SetText(FText("M  CLOSE THE MAP"))
+    K.add(bcol, bhint, {h = 2, pad = {0, 8, 0, 0}})
+    local bslot = r.canvas:AddChildToCanvas(big)
+    bslot:SetAutoSize(true)
+    bslot:SetAlignment({X = 0.5, Y = 0.5})
+    big:SetVisibility(K.COLLAPSED)
+    return {cv = cv, slot = slot, map = map, map_state = {}, brush = nil, me = me, me_state = {}, dots = dots,
+            ring = ring, ring_state = {}, north = north, north_slot = north_slot, north_state = {},
+            big = big, bslot = bslot, bsize = bsize, bmap = bmap, bmap_slot = bmap_slot, bmap_state = {},
+            bme = bme, bme_slot = bme_slot, bme_state = {}, bdots = bdots,
+            daily = daily, daily_slot = daily_slot, daily_state = {},
+            bdaily = bdaily, bdaily_slot = bdaily_slot, bdaily_state = {}}
+end
+
+-- M: the whole map on and off (only while the school's map is there: put_minimap)
+if not rawget(_G, "ACRDAILY_KEYS_MAP") and type(RegisterKeyBind) == "function" and Key and Key.M then
+    _G.ACRDAILY_KEYS_MAP = true
+    pcall(RegisterKeyBind, Key.M, function() _G.ACRDAILY_BIGMAP = not rawget(_G, "ACRDAILY_BIGMAP") end)
+end
+
+-- the round brush: the map texture, its UV region the square round me, drawn as a fully rounded box (a circle)
+local function round_brush(Mm, m, u0, v0, u1, v1)
+    local ok, e = pcall(function()
+        local b = Mm.map.Brush
+        b.DrawAs = 4                                       -- (ESlateBrushDrawType::RoundedBox)
+        b.UVRegion = {Min = {X = u0, Y = v0}, Max = {X = u1, Y = v1}, bIsValid = true}
+        b.OutlineSettings.RoundingType = 1                 -- (ESlateBrushRoundingType::HalfHeightRadius: a circle)
+        b.OutlineSettings.Width = 0.0
+        Mm.map:SetBrush(b)
+    end)
+    if not ok and not Mm.said then
+        Mm.said = true
+        log("minimap brush: %s", tostring(e))
+    end
+end
+
+local function put_bigmap(Mm, m, cam, list)
+    local s = (screen.h * 0.8) / m.h
+    local W, H = math.floor(m.w * s), math.floor(m.h * s)
+    K.set(c, "bm.size", W .. "x" .. H, function()
+        Mm.bsize:SetWidthOverride(W + 0.0)
+        Mm.bsize:SetHeightOverride(H + 0.0)
+        Mm.bmap_slot:SetSize({X = W, Y = H})
+        Mm.bmap_slot:SetPosition({X = 0, Y = 0})
+    end)
+    K.set(c, "bm.at", screen.w .. "x" .. screen.h, function()
+        Mm.bslot:SetPosition({X = screen.w / 2, Y = screen.h / 2})
+    end)
+    set_pic(Mm.bmap, Mm.bmap_state, m.img)
+    local k = (m.ppm or 1) * s / 100
+    if m.arrow then set_pic(Mm.bme, Mm.bme_state, m.arrow) end
+    Mm.bme_slot:SetPosition({X = (cam.X - m.x0) * k, Y = (cam.Y - m.y0) * k})
+    Mm.bme:SetRenderTransformAngle(cam.Yw)
+    local dl = type(m.daily) == "table" and m.daily_img and m.daily_img ~= "" and m.daily or nil
+    K.show(c, "bm.daily", Mm.bdaily, dl ~= nil)
+    if dl then
+        set_pic(Mm.bdaily, Mm.bdaily_state, m.daily_img)
+        Mm.bdaily_slot:SetPosition({X = (dl.x - m.x0) * k, Y = (dl.y - m.y0) * k})
+    end
+    for i, d in ipairs(Mm.bdots) do
+        local e = list[i]
+        K.show(c, "bm.d" .. i, d.img, e ~= nil)
+        if e then
+            set_pic(d.img, d.state, e.pic)
+            d.slot:SetPosition({X = (e.x - m.x0) * k, Y = (e.y - m.y0) * k})
+        end
+    end
+end
+
+local function put_minimap(Mm, t)
+    local N = rawget(_G, "ACRDAILY_NAMES")
+    local W = rawget(_G, "ACRDAILY_MARKS")
+    local m = W and W.map
+    local cam = N and N.cam and N.t and t - N.t < 0.5 and N.cam or nil
+    local on = m ~= nil and cam ~= nil and m.img ~= nil
+    local big = on and rawget(_G, "ACRDAILY_BIGMAP") == true
+    K.show(c, "mm.on", Mm.cv, on and not big)
+    K.show(c, "bm.on", Mm.big, big)
+    if not on then return end
+    -- the others (where their cars are drawn: the names' list), the mouse from its mark
+    -- (everyone driving freely, wherever they are, when the app says: the user, 20 Dec 2026, "the map ... should show
+    -- players currently freeroaming"; the name tags' list, the cars drawn near me, from an app before)
+    -- (the whole map: everyone, the app's list every 2 s; the minimap: the cars drawn near me, every frame)
+    local list = {}
+    local everyone = big and type(m.players) == "table" and m.players or nil
+    for _, n in ipairs(everyone or (N and N.list) or {}) do list[#list + 1] = {x = n.x, y = n.y, pic = m.dot} end
+    for _, mk in ipairs((W and W.list) or {}) do
+        if mk.text == "MOUSE" then list[#list + 1] = {x = mk.x, y = mk.y, pic = m.mouse} end
+    end
+    if big then
+        put_bigmap(Mm, m, cam, list)
+        return
+    end
+    K.set(c, "mm.at", screen.left .. "x" .. screen.h, function()
+        -- (right of the game's own icon column at the left: under it at + 24, 17 Dec 2026)
+        Mm.slot:SetPosition({X = screen.left + 110, Y = screen.h - 24})
+    end)
+    if m.ring then set_pic(Mm.ring, Mm.ring_state, m.ring) end
+    if m.arrow then set_pic(Mm.me, Mm.me_state, m.arrow) end
+    if m.north then set_pic(Mm.north, Mm.north_state, m.north) end
+    if not set_pic(Mm.map, Mm.map_state, m.img) then return end
+    -- the square of the picture round me, as UV (0..1), and the turn that puts the way I look up
+    local ppm = m.ppm or 1
+    local px, py = (cam.X - m.x0) / 100 * ppm, (cam.Y - m.y0) / 100 * ppm
+    local half = MAP_RANGE_M * ppm
+    round_brush(Mm, m, (px - half) / m.w, (py - half) / m.h, (px + half) / m.w, (py + half) / m.h)
+    local turn = -90.0 - cam.Yw                            -- (the camera's yaw: its way, clockwise from +x, y down)
+    Mm.map:SetRenderTransformAngle(turn)
+    local a = math.rad(turn)
+    local ca, sa = math.cos(a), math.sin(a)
+    local R = MAP_D / 2
+    local k = R / (MAP_RANGE_M * 100)                      -- (cm -> pixels of the circle)
+    local cx, cy = MAP_RING / 2, MAP_RING / 2
+    -- north: the picture's up (-y), turned, on the rim
+    local na = math.rad(-90.0 + turn)
+    Mm.north_slot:SetPosition({X = cx + (R + 10) * math.cos(na), Y = cy + (R + 10) * math.sin(na)})
+    local dl = type(m.daily) == "table" and m.daily_img and m.daily_img ~= "" and m.daily or nil
+    K.show(c, "mm.daily", Mm.daily, dl ~= nil)
+    if dl then
+        local dx, dy = (dl.x - cam.X) * k, (dl.y - cam.Y) * k
+        local x, y = dx * ca - dy * sa, dx * sa + dy * ca
+        local far = math.sqrt(x * x + y * y)
+        if far > R - 14 then x, y = x / far * (R - 14), y / far * (R - 14) end
+        set_pic(Mm.daily, Mm.daily_state, m.daily_img)
+        Mm.daily_slot:SetPosition({X = cx + x, Y = cy + y})
+    end
+    for i, d in ipairs(Mm.dots) do
+        local e = list[i]
+        K.show(c, "mm.d" .. i, d.img, e ~= nil)
+        if e then
+            local dx, dy = (e.x - cam.X) * k, (e.y - cam.Y) * k
+            local x, y = dx * ca - dy * sa, dx * sa + dy * ca
+            local far = math.sqrt(x * x + y * y)
+            if far > R - 9 then                            -- (further than the map shows: on its rim, their way)
+                x, y = x / far * (R - 9), y / far * (R - 9)
+            end
+            set_pic(d.img, d.state, e.pic)
+            d.slot:SetPosition({X = cx + x, Y = cy + y})
+        end
+    end
+end
+
 local function build()
     local r = K.root(50)
     if not r then return nil end
     r.col = build_column(r)
     r.gate = build_gate(r)
     r.names = build_names(r)
+    r.marks = build_marks(r)
+    r.minimap = build_minimap(r)
     for _, x in ipairs({r.col.col, r.col.strip, r.col.note, r.col.board, r.col.card, r.gate.box}) do
         x:SetVisibility(K.COLLAPSED)
     end
@@ -1007,9 +1316,17 @@ local MODE = {ready = RED, wait = RED, turn = GREEN, ["break"] = AMBER, late = O
 -- WATCH on meanwhile (p.side): the board smaller at the right edge, a little under the middle, not over the broadcast's
 -- driver bar or its tower (the user, 28 Nov 2026: "could be a bit smaller, on the side ... not to cover the main screen")
 local GATE_SIDE = 0.6
+-- On the stage (the start line, after the finish, the break): the top right corner, a little smaller. In the middle
+-- under the km bar it covered the road and the game's start countdown ("I can't see shit especially if i am trying to
+-- stop at the marshal", #158, 18 Dec 2026). A triple screen's (wider than 3:1): its middle one's, as the small board.
+local GATE_TOP, GATE_EDGE = 0.8, 24
+local function gate_right()
+    return screen.w / screen.h > 3.0 and screen.w - screen.left or screen.w
+end
 local function place_gate(G, side)
-    if G.side == side then return end
-    G.side = side
+    local right = gate_right()
+    if G.side == side and (side or G.right == right) then return end
+    G.side, G.right = side, right
     pcall(function()
         if side then
             G.slot:SetAnchors({Minimum = {X = 1.0, Y = 0.5}, Maximum = {X = 1.0, Y = 0.5}})
@@ -1019,12 +1336,12 @@ local function place_gate(G, side)
             G.box:SetRenderScale({X = GATE_SIDE, Y = GATE_SIDE})
             G.anim.dx, G.anim.dy = 40, 0
         else
-            G.slot:SetAnchors({Minimum = {X = 0.5, Y = 0.0}, Maximum = {X = 0.5, Y = 0.0}})
-            G.slot:SetAlignment({X = 0.5, Y = 0.0})
-            G.slot:SetPosition({X = 0.0, Y = BAR.y + 30.0})
-            G.box:SetRenderTransformPivot({X = 0.5, Y = 0.0})
-            G.box:SetRenderScale({X = 1.0, Y = 1.0})
-            G.anim.dx, G.anim.dy = 0, -40
+            G.slot:SetAnchors({Minimum = {X = 0.0, Y = 0.0}, Maximum = {X = 0.0, Y = 0.0}})
+            G.slot:SetAlignment({X = 1.0, Y = 0.0})
+            G.slot:SetPosition({X = right - GATE_EDGE, Y = GATE_EDGE + 0.0})
+            G.box:SetRenderTransformPivot({X = 1.0, Y = 0.0})
+            G.box:SetRenderScale({X = GATE_TOP, Y = GATE_TOP})
+            G.anim.dx, G.anim.dy = 40, 0
         end
         G.anim.drawn = nil                             -- (its slide set again from the new side)
     end)
@@ -1106,6 +1423,98 @@ local function put_gate(G, p, clock, t, dt)
     if drive then K.say(c, "g.drive_t", G.drive_t, p.drive) end
 end
 
+-- RANKED's small board: where the big one isn't (the game's PAUSE menu over the stage, the results screen, the Service
+-- Park, a stage loading: the app says mini = 1 off the stage), a small one in the bottom right corner, so the time to your
+-- turn is always in sight (the user, 18 Dec 2026: "you should always see the timer and know when you're next", above
+-- all with the game's automatic start, no drive from the Service Park to the line). On triple screens (wider than 3:1)
+-- the bottom right of the middle screen. Its own widget, over the game's menus (z MINI_Z), so it stays up while the game
+-- is paused and everything else of ours is put away. The stage, one word, the countdown, its bar, one line.
+local MINI_W, MINI_Z, MINI_EDGE = 320, 60, 24
+local mini = nil
+local function build_mini()
+    local r = K.root(MINI_Z)
+    if not r then return nil end
+    local tree = r.tree
+    local box = K.panel(tree, {fill = PANEL, alpha = 0.9, radius = 6, outline = RED, outline_w = 2})
+    local slot = r.canvas:AddChildToCanvas(box)
+    slot:SetAutoSize(true)
+    slot:SetAnchors({Minimum = {X = 0.0, Y = 0.0}, Maximum = {X = 0.0, Y = 0.0}})
+    slot:SetAlignment({X = 1.0, Y = 1.0})
+    slot:SetPosition({X = 1920.0 - MINI_EDGE, Y = 1080.0 - MINI_EDGE})
+    box:SetRenderTransformPivot({X = 1.0, Y = 1.0})
+    local body = K.vbox(tree)
+    box:SetContent(K.size(tree, body, MINI_W, nil))
+    local m = {w = r.w, box = box, slot = slot, anim = anim(30, 0, 0.3, 0.2), c = {}}
+    m.stage = text(tree, 15, "semi", FG2, {spacing = 60})
+    K.add(body, m.stage, {pad = {14, 10, 14, 0}})
+    local mid = K.hbox(tree)
+    K.add(body, mid, {pad = {14, 0, 14, 2}})
+    m.head = text(tree, 38, "bold", RED, {spacing = 30})
+    K.add(mid, m.head, {fill = true, v = 2})
+    m.big = text(tree, 38, "bold", WHITE)
+    K.add(mid, m.big, {v = 2, pad = {10, 0, 0, 0}})
+    m.bar = K.bar(tree, MINI_W - 28, 4, RULE, RED)
+    K.add(body, m.bar.outer, {pad = {14, 0, 14, 6}, h = 1})
+    m.line = text(tree, 15, "semi", SOFT, {wrap = true})
+    K.add(body, m.line, {pad = {14, 0, 14, 10}})
+    box:SetVisibility(K.COLLAPSED)
+    _G.ACRDAILY_MINI_WIDGET = r.w                   -- (for working on it: the reload below takes it off first)
+    log("small board made")
+    return m
+end
+
+local function put_mini(p, hud, clock, t, dt)
+    if mini and not (mini.w:IsValid() and mini.w:IsInViewport()) then mini = nil end   -- (a level load emptied it)
+    if not mini then
+        if not p or frame % 15 ~= 0 then return end
+        mini = build_mini()
+        if not mini then return end
+    end
+    local m, mc = mini, mini.c
+    m.anim.want = p and 1 or 0
+    anim_step(m.anim, m.box, dt)
+    if not p then
+        m.mode = nil
+        return
+    end
+    -- the screen's bottom right; a triple screen's (wider than 3:1): its middle one's, where the game's HUD is. (Top
+    -- right, it covered the Service Park's repair times: "bottom right seems clear of info", #158, 19 Dec 2026)
+    local right = gate_right()
+    local sc = math.max(0.6, math.min(3.0, num(hud.scale, 1)))
+    K.set(mc, "pos", string.format("%.0f/%.0f/%.2f", right, screen.h, sc), function()
+        m.slot:SetPosition({X = right - MINI_EDGE, Y = screen.h - MINI_EDGE})
+        m.box:SetRenderScale({X = sc, Y = sc})
+    end)
+    local accent = p.accent ~= "-" and p.accent or MODE[p.mode] or RED
+    if m.mode ~= p.mode then m.mode, m.mode_t = p.mode, t end
+    local turn = p.mode == "turn"
+    local glow = turn and (0.5 + 0.5 * math.sin(t * math.pi * 2)) or 0            -- (your turn: the edge breathes)
+    K.set(mc, "edge", accent .. string.format("/%.1f", glow), function()
+        K.outline(m.box, K.lin(accent), 2.0 + 2.0 * glow)
+    end)
+    K.set(mc, "accent", accent, function(v)
+        m.head:SetColorAndOpacity(K.slate(K.lin(v)))
+        m.bar.fill:SetBrushColor(K.lin(v))
+    end)
+    pop(m.head, m.mode_t, t, 0.2, 0.4)
+    K.say(mc, "stage", m.stage, p.stage)
+    local n = utf8.len(p.head or "") or #(p.head or "")
+    K.set(mc, "head_size", n <= 7 and 38 or (n <= 12 and 28 or 20), function(v) K.font(m.head, v, "bold", 30) end)
+    K.say(mc, "head", m.head, p.head)
+    local big = p.big
+    if p.left and clock.when then
+        local left = num(p.left, 0) - math.max(0, t - clock.here) * 1000
+        big = K.left(left)
+        K.bar_set(m.bar, left / num(p.span, 1))
+    end
+    K.show(mc, "bar", m.bar.outer, p.left ~= nil)
+    K.show(mc, "big", m.big, big ~= nil and big ~= "")
+    K.say(mc, "big_t", m.big, big)
+    K.tint(mc, "big_c", m.big, (turn or p.mode == "late") and accent or WHITE)
+    K.show(mc, "line", m.line, p.line ~= nil and p.line ~= "")
+    K.say(mc, "line_t", m.line, p.line)
+end
+
 -- ---------------------------------------------------------------------- for working on it (never for players)
 -- While %APPDATA%\ACR Daily\hud-dev.on exists, hud.lua and hudkit.lua are loaded again when they change on disk (their
 -- widget taken off first), without restarting the game. (Not UE4SS's own hot reload: that one crashed the game.)
@@ -1134,7 +1543,11 @@ local function dev_reload()
     local shown = rawget(_G, "ACRDAILY_HUD_WIDGET")         -- (the one on screen, whichever copy made it)
     if shown and shown:IsValid() then shown:RemoveFromParent() end
     _G.ACRDAILY_HUD_WIDGET = nil
+    local small = rawget(_G, "ACRDAILY_MINI_WIDGET")
+    if small and small:IsValid() then small:RemoveFromParent() end
+    _G.ACRDAILY_MINI_WIDGET = nil
     ui = nil
+    mini = nil
     package.loaded["hudkit"] = nil
     _G.ACRDAILY_HUD_COPY = true
     local ok, fresh = pcall(dofile, HERE .. "hud.lua")
@@ -1175,7 +1588,9 @@ function tick(t)
         end
         last_seq = seq
     end
-    if f and t - math.max(last_new_t or 0, f_opened or 0) > 5.0 then     -- (the file made again: opened again)
+    -- (the file made again: opened again; never while your car moves, an open on the game's thread can stall it)
+    local slow = rawget(_G, "SLOW")
+    if f and not (slow and slow.moving) and t - math.max(last_new_t or 0, f_opened or 0) > 10.0 then
         f:close()
         f = nil
     end
@@ -1189,6 +1604,12 @@ function tick(t)
         _G.ACRDAILY_KEY = nil
         if k then _G.ACRDAILY_FREEKEY = {k = k, at = os.clock()} end
     end
+    -- RANKED's board: the big one on the stage; the small one where it isn't (the app's mini, or the game paused)
+    local gate_p = fresh and data.gate or nil
+    local small = gate_p and (gate_p.mini == "1" or paused(t)) and gate_p or nil
+    if small then measure(t) end
+    put_mini(small, fresh and data.hud or {}, clock, t, dt)
+    if small then gate_p = nil end
     if not fresh or paused(t) then
         if ui and ui.on then
             ui.w:SetVisibility(K.COLLAPSED)
@@ -1210,8 +1631,10 @@ function tick(t)
     local hud = data.hud or {}
     hud.place, hud.scale = hud.place or "dock", hud.scale or "1"
     put_column(ui.col, data.acr, data.note, data.board, data.card, hud, clock, t, dt)
-    put_gate(ui.gate, data.gate, clock, t, dt)
+    put_gate(ui.gate, gate_p, clock, t, dt)
     put_names(ui.names, t)
+    if ui.marks then put_marks(ui.marks, t) end
+    if ui.minimap then put_minimap(ui.minimap, t) end
 end
 
 M._game_page = game_page                                -- (tests: test_mod_searches.lua)

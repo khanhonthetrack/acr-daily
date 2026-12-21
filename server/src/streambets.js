@@ -27,6 +27,13 @@
 //   GET  /api/admin/bets                                         the pages' addresses (with the key) and the state
 import { channelRow, channelToken, helix, jsonBody, alertName, sealToken, openToken } from './twitchsubs.js';
 import { ratingsOf } from './rating.js';
+import { roundsOf, SEASONS, WRS } from './wrs.js';
+//
+// A World Rally Series session (the user, 20 Dec 2026: "bets should still be allowed (and should be adjusted for the
+// event)"): while one is under way the bets are on it instead of the dailies. Its stages are the slots (SS1..SS6); a
+// driver's bets (where, line, h2h; no 'clean': an event's live positions carry no resets) settle on the session's own
+// stage times; no quiet bets (the stages overlap, someone is nearly always on one); and one more kind, 'win': once every
+// driver is through SS5, "does the leader win tonight?", settled when SS6, the power stage, is over.
 
 export const KINDS = ['where', 'line', 'clean', 'h2h', 'record', 'count'];
 const DRIVER_KINDS = ['where', 'line', 'clean'];
@@ -134,6 +141,86 @@ async function worldNow(call, now) {
     },
   };
 }
+
+// ---- a World Rally Series session's world (the same shape: slots are its stages)
+export const EVENT_KINDS = ['where', 'line', 'h2h'];
+const WIN_WINDOW_S = 90;
+const QUEUE_DONE = new Set(['done', 'dnf', 'retired']);
+
+/** The WRS session under way at now (from 5 minutes before its hour to its close) -> {key, starts} | null. */
+export function wrsSessionAt(now) {
+  for (const s of SEASONS) {
+    for (const r of roundsOf(s.no)) {
+      for (const x of r.sessions) if (now >= x.starts - 5 * 60000 && now < x.starts + WRS.openMs) return { key: x.key, starts: x.starts };
+    }
+  }
+  return null;
+}
+
+/** A session's queue for stage k (1-based) all through it (a time, a DNF, retired)? */
+export const stageOver = (queues, k) => {
+  const q = (queues || [])[k - 1] || [];
+  return q.length > 0 && q.every((x) => QUEUE_DONE.has(x.state));
+};
+
+/** The session's standings after stage k: drivers with times on stages 1..k (a 30:00 counts, as the series' rules),
+ *  fastest first -> [{sid, name, country, ms}] */
+export function afterStage(rows, k) {
+  const out = [];
+  for (const r of rows || []) {
+    const st = r.stages || [];
+    let ms = 0, ok = true;
+    for (let i = 0; i < k; i++) { const x = st[i]; if (!x || x.totalMs == null) { ok = false; break; } ms += x.totalMs; }
+    if (ok) out.push({ sid: r.steamId, name: r.name, country: r.country || null, ms });
+  }
+  return out.sort((a, b) => a.ms - b.ms);
+}
+
+/** -> the world (as worldNow's) of a WRS session, or null when it has no event yet. */
+export async function eventWorld(call, now, ses) {
+  const v = await ask(call, `/api/liverallies/${ses.key}/${ses.starts}`);
+  if (!v || !v.eventId) return null;
+  const lv = await ask(call, `/api/events/${v.eventId}/live`);
+  const rows = v.standings || [];
+  const n = (v.live && v.live.stages) || WRS.stages;
+  const slots = {};
+  for (let k = 1; k <= n; k++) slots[k] = { stage: (((v.event && v.event.stages) || [])[k - 1] || {}).name || null, endsAt: v.closes || null };
+  // on the stages now (stageNo from 0 there), and a queue's DNFs / retirements (a driver gone from the live list)
+  const live = ((lv && lv.drivers) || []).map((d) => ({ steamId: d.steamId, name: d.name, country: d.country || null,
+    slot: (d.stageNo ?? 0) + 1, progress: d.progress, totalMs: d.totalMs, state: d.state, updated: d.updated }));
+  (v.queues || []).forEach((q, i) => {
+    for (const x of q || []) {
+      if ((x.state === 'dnf' || x.state === 'retired') && !live.some((d) => d.steamId === x.steamId && d.slot === i + 1)) {
+        live.push({ steamId: x.steamId, name: x.name, country: x.country || null, slot: i + 1, state: 'dnf', updated: now });
+      }
+    }
+  });
+  return {
+    date: dayOf(now), slots, live, now,
+    ev: { id: v.eventId, key: ses.key, starts: ses.starts, stages: n, rows, queues: v.queues || [] },
+    async board(k) {
+      // the stage's times (a retirement's 30:00 is not a time)
+      return rows.map((r) => ({ r, x: (r.stages || [])[k - 1] })).filter((o) => o.x && o.x.totalMs != null && o.x.totalMs < WRS.dnfMs)
+        .map((o) => ({ steamId: o.r.steamId, name: o.r.name, status: 'finished', totalMs: o.x.totalMs, resets: 0 }));
+    },
+  };
+}
+
+/** The 'win' bet, when it is time: everyone through SS(n-1), the last stage not over, not made yet. */
+export function winBet(w, done) {
+  const e = w.ev, n = e.stages;
+  // (a driver still on an earlier stage is in no later queue yet: nobody live before SS(n) either)
+  if (done.has(`win:${e.id}`) || !stageOver(e.queues, n - 1) || stageOver(e.queues, n)) return null;
+  if (w.live.some((d) => d.state === 'live' && d.slot < n && d.updated > w.now - FRESH_MS)) return null;
+  const t = afterStage(e.rows, n - 1);
+  if (t.length < 2) return null;
+  const L = t[0];
+  const title = `Does ${nameFor(L.name, 20)} win tonight?`;
+  return { kind: 'win', slot: n, title: title.length <= MAX_TITLE ? title : `Does the leader win tonight?`, window: WIN_WINDOW_S,
+    outcomes: [{ key: 'yes', title: `Yes, ${nameFor(L.name, 19)}` }, { key: 'no', title: 'No, someone beats them' }],
+    subject: { sid: L.sid, name: nameFor(L.name, 24), country: L.country, line: L.ms, gap: t[1].ms - L.ms, seen: null } };
+}
+
 const finishedOf = (entries) => (entries || []).filter((e) => e.status === 'finished' && e.totalMs != null).sort((a, b) => a.totalMs - b.totalMs);
 const onStage = (w, now) => w.live.filter((d) => d.state === 'live' && d.updated > now - FRESH_MS);
 
@@ -182,8 +269,11 @@ async function tw(env, st, fetcher, now, path, init) {
 const twError = (env, msg, now) => env.DB.prepare('UPDATE stream_bets_state SET error = ?, error_at = ? WHERE id = 1')
   .bind(msg ? String(msg).slice(0, 300) : null, msg ? now : null).run();
 
-/** A message in the channel's chat, as the channel (user:write:chat); nothing if Twitch refuses. */
+/** A message in the channel's chat, as the channel (user:write:chat); nothing if Twitch refuses. Off unless BETS_CHAT is
+ *  'on' (the user, 20 Dec 2026: "i dont want the bot/me to post bets in the chat, as it spams the chat too much": the
+ *  prediction box on Twitch and the stream's banner say it all). */
 async function chat(env, st, fetcher, now, message) {
+  if (env.BETS_CHAT !== 'on') return false;
   const r = await tw(env, st, fetcher, now, '/chat/messages', jsonBody('POST', { broadcaster_id: '{b}', sender_id: '{b}', message: cut(message, 480) }));
   return r.ok;
 }
@@ -254,6 +344,17 @@ export async function judge(bet, w, now) {
     if (tb != null && (ra.done === 'dnf' || (ra.wait === 'running' && ra.clock > tb + 1000))) return { win: 'b', text: `${b.name} beats ${a.name} on ${ss}` };
     return null;
   }
+  if (bet.kind === 'win') {
+    if (!w.ev || w.ev.id !== s.event) return null;
+    const n = w.ev.stages, t = afterStage(w.ev.rows, n), mine = t.find((x) => x.sid === s.sid);
+    if (w.live.some((d) => d.steamId === s.sid && d.slot === n && d.state === 'dnf')) return { win: 'no', text: `${s.name} out on SS${n}` };
+    const beat = mine ? t.find((x) => x.ms < mine.ms) : null;
+    if (beat) return { win: 'no', text: `${nameFor(beat.name)} beats ${s.name} after SS${n}` };
+    if (stageOver(w.ev.queues, n) && !w.live.some((d) => d.state === 'live' && d.updated > now - FRESH_MS)) {
+      return mine && t[0].sid === s.sid ? { win: 'yes', text: `${s.name} wins tonight, ${fmtTime(mine.ms)}` } : { cancel: 'no final result' };
+    }
+    return null;
+  }
   if (bet.kind === 'record') {
     const beat = finishedOf(entries).find((e) => e.totalMs < s.line && (e.created || 0) > bet.locks - 5000);
     if (beat) return { win: 'yes', text: `${nameFor(beat.name)}: ${fmtTime(beat.totalMs)}, new fastest on ${ss}` };
@@ -273,6 +374,13 @@ export async function judge(bet, w, now) {
 export async function pickBet(env, w, st, now, cam, kinds, done) {
   const on = onStage(w, now);
   const already = (sid, slot) => done.has(`${slot}:${sid}`);
+  if (w.ev) {
+    // a WRS session: the night's big one first, when it is time; then the drivers' (the camera's slot is a daily's: not here)
+    const wb = winBet(w, done);
+    if (wb) return wb;
+    kinds = kinds.filter((k) => EVENT_KINDS.includes(k));
+    cam = cam ? { ...cam, slot: null } : cam;
+  }
   const camOn = cam && cam.name && now - (cam.at || 0) < 10000
     ? on.find((d) => d.name && d.name.toLowerCase() === cam.name.toLowerCase() && (!cam.slot || d.slot === cam.slot)) : null;
   const fresh = on.filter((d) => (d.progress || 0) < START_MAX && !already(d.steamId, d.slot));
@@ -295,8 +403,8 @@ export async function pickBet(env, w, st, now, cam, kinds, done) {
     if (mate) return h2hBet(first, mate);
     return null;
   }
-  // nobody to bet on: a quiet bet after a while (not near the dailies' end)
-  if (on.length || now - (st.idle_since || now) < QUIET_AFTER_MS) return null;
+  // nobody to bet on: a quiet bet after a while (not near the dailies' end; never in a WRS session)
+  if (w.ev || on.length || now - (st.idle_since || now) < QUIET_AFTER_MS) return null;
   const order = QUIET_KINDS.filter((k) => kinds.includes(k));
   const startAt = Math.max(0, order.indexOf(last) + 1);
   for (let i = 0; i < order.length; i++) {
@@ -392,7 +500,11 @@ export async function betsTick(env, deps = {}) {
 async function move(env, st, now, fetcher, call, settleOnly = false) {
   let bet = await activeBet(env);
   if (!bet && settleOnly) return;
-  const w = await worldNow(call, now);
+  // the world: a running bet's own (a WRS session's, or the dailies'); else a WRS session under way, else the dailies
+  const s = bet && bet.subject;
+  const ses = s && s.ekey ? { key: s.ekey, starts: s.estarts } : bet ? null : wrsSessionAt(now);
+  // (a session about to start, no event yet: no bets at all, rather than a daily's in its way)
+  const w = ses ? await eventWorld(call, now, ses) : await worldNow(call, now);
   if (!w) return;
   if (bet) {
     await keepUp(env, st, bet, w, now, fetcher);
@@ -404,10 +516,13 @@ async function move(env, st, now, fetcher, call, settleOnly = false) {
   else if (!st.idle_since) await env.DB.prepare('UPDATE stream_bets_state SET idle_since = ? WHERE id = 1').bind(now).run();
   if (settleOnly || st.paused || (!st.force && now < (st.next_at || 0))) return;
   const kinds = JSON.parse(st.kinds || '[]').filter((k) => KINDS.includes(k));
-  const { results } = await env.DB.prepare(`SELECT slot, subject FROM stream_bets WHERE date = ? AND kind IN ('where', 'line', 'clean', 'h2h')`).bind(w.date).all();
+  const { results } = await env.DB.prepare(`SELECT kind, slot, subject FROM stream_bets WHERE date = ? AND kind IN ('where', 'line', 'clean', 'h2h', 'win')`).bind(w.date).all();
   const done = new Set();
   for (const r of results) {
     const s = JSON.parse(r.subject);
+    // (a daily's SS1 and a session's SS1 are not the same stage: a session's bets are kept apart by its event)
+    if (!!w.ev !== !!s.event || (w.ev && s.event !== w.ev.id)) continue;
+    if (r.kind === 'win') { done.add(`win:${s.event}`); continue; }
     for (const d of s.drivers || [s]) if (d.sid) done.add(`${r.slot}:${d.sid}`);
   }
   const stIdle = st.force ? { ...st, idle_since: 1 } : st;
@@ -432,6 +547,7 @@ async function openBet(env, st, w, pick, now, fetcher) {
   const locks = now + pick.window * 1000;
   const deadline = pick.deadlineMin ? locks + pick.deadlineMin * 60000 : null;
   const subject = { ...pick.subject };
+  if (w.ev) Object.assign(subject, { event: w.ev.id, ekey: w.ev.key, estarts: w.ev.starts });
   if (subject.sid) subject.seen = now;
   for (const d of subject.drivers || []) d.seen = now;
   await env.DB.batch([
@@ -441,7 +557,7 @@ async function openBet(env, st, w, pick, now, fetcher) {
     env.DB.prepare(`UPDATE stream_bets_state SET last_kind = ?, force = 0, error = NULL, error_at = NULL,
       quiet_slot = CASE WHEN ? IN ('record', 'count') THEN ? ELSE quiet_slot END WHERE id = 1`).bind(pick.kind, pick.kind, pick.slot),
   ]);
-  await chat(env, st, fetcher, now, openLine(pick)).catch(() => null);
+  await chat(env, st, fetcher, now, openLine(pick, !!w.ev)).catch(() => null);
 }
 
 /** What each kind is settled on, said in chat when one opens. */
@@ -454,10 +570,18 @@ export const RULES = {
   count: 'Times that finish on the daily board in the next minutes.',
 };
 
+/** ... in a WRS session */
+export const RULES_EVENT = {
+  where: "Settled on their place in tonight's session times for that stage; no time = DNF.",
+  line: 'Their official stage time tonight against the line; no time = No.',
+  h2h: 'Faster official stage time wins; a driver with no time loses.',
+  win: "Yes if they top tonight's session after SS6, the power stage; out, or passed by anyone = No.",
+};
+
 /** The chat line when a bet opens: what it is, how to bet, the rule. */
-export function openLine(pick) {
+export function openLine(pick, event = false) {
   return `🎲 PREDICTION OPEN: ${cut(pick.title, MAX_TITLE)} Bet your Channel Points (free, earned by watching) with the`
-    + ` prediction above chat; on the app, tap the banner. Closes in ${pick.window} s. ${RULES[pick.kind] || ''}`
+    + ` prediction above chat; on the app, tap the banner. Closes in ${pick.window} s. ${(event ? RULES_EVENT : RULES)[pick.kind] || ''}`
     + ' A bet decided before betting closes, or a time that never comes in, refunds everyone.';
 }
 
@@ -567,7 +691,7 @@ const viewBet = (b) => (b ? { id: b.id, kind: b.kind, date: b.date, slot: b.slot
   deadline: b.deadline, settled: b.settled || null, winner: b.winner || null, result: b.result || null, top: b.top || [],
   outcomes: b.outcomes.map((o) => ({ key: o.key, title: o.title, points: o.points || 0, users: o.users || 0, color: o.color || null })),
   subject: { name: b.subject.name || null, country: b.subject.country || null, line: b.subject.line ?? null, holder: b.subject.holder || null,
-    sid: b.subject.sid || null, drivers: (b.subject.drivers || []).map((d) => ({ name: d.name, country: d.country || null, sid: d.sid })) } } : null);
+    sid: b.subject.sid || null, event: b.subject.event || null, gap: b.subject.gap ?? null, drivers: (b.subject.drivers || []).map((d) => ({ name: d.name, country: d.country || null, sid: d.sid })) } } : null);
 
 /** GET /api/broadcast/bets: the bet on the card now (running, or ended in the last SHOW_MS) and today's best predictors. */
 export async function betsView(env, now = Date.now()) {

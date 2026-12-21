@@ -25,6 +25,12 @@ the driver and one as the co-driver.
 A lobby that hasn't started after 30 minutes closes. A run with no result 90 minutes after the start is a DNF, and so
 is a driver who leaves. Each finisher, driver and co-driver alike, gets 100 credits.
 
+**A co-driver on a phone.** Someone without the game can be the co-driver too. They scan the QR code in the driver's
+lobby, sign in on the page it opens and press SIT IN. The driver sees their name, with DRIVE WITH <name> to start and
+REMOVE to send them away. They use their go of the day, are named on the board and get their credits like any
+co-driver. There's no voice link: they sit next to the driver, or are on a call. Somebody who only wants to read the
+notes doesn't need to sign in, and the run then counts as driven alone.
+
 **Driving alone.** A driver with nobody to join can press DRIVE ALONE. The run counts as the driver's only (the board
 shows it as driven alone), and no microphone is needed.
 
@@ -44,7 +50,10 @@ closes after three hours; a started one ends three hours after its start.
 Someone without the game can still call the notes. Every lobby's driver and every crew event's driver gets a private
 link, shown as a QR code: `https://acrdaily.com/n/<token>`. It opens a phone page with the stage's notes in big text,
 the current one highlighted, with NEXT, BACK and JUMP. For the daily, the page waits until the lobby starts, so the
-stage stays hidden until then. The notes come in the reader's language, in the words co-drivers there use
+stage stays hidden until then. Before the start the page also has SIT IN, for whoever wants to be named as the co-driver:
+in the daily (above), in a crew event (registered as the driver's co-driver at once, until the event starts) and in a
+CASUAL lobby. The server marks that seat as a phone's (`guest_phone`, `phone`), so the app opens no voice link to it. The
+notes come in the reader's language, in the words co-drivers there use
 (`server/src/pacenotewords.js`).
 
 ## Voice
@@ -68,7 +77,7 @@ carrier-grade NAT), the voice goes through the live relay instead, in a room of 
 | Part | Where |
 |---|---|
 | Lobbies, tries, runs and boards | `server/src/copilot.js` (the daily), `server/src/casual.js` (CASUAL) |
-| The phone page | `server/src/casualpage.js` |
+| The phone page, and sitting in from it | `server/src/casualpage.js`, `casual.js` (`seatFor`, `sit`), `copilot.js` (`takeSeat`), `liverallies.js` (`takeCrewSeat`) |
 | The game's pace notes for every stage | `server/src/pacenotes.js`, made by `tools/gamefiles/pacenotes.py` (run it again after a game update) |
 | Lobby and roles in the app | `client/acr_daily/copilot.py`, `casual.py`, `customcrew.py` |
 | The direct link | `client/acr_daily/copilotlink.py` |

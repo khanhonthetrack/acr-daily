@@ -38,6 +38,7 @@
 // app keeps the open ones by slot beside TT1 and TT2, and next week's community stages are TT3 and TT4 again (the
 // user, 24 Nov 2026: "i dont want 6 time trials, i want 4 only"), as TT1 and TT2 are every week.
 
+import { NEEDS_STEAM, isEmailId } from './accounts.js';
 import { POOL_CARS as CARS, carByName } from './cars.js';   // (the held cars: never picked, cars.js)
 import { describe, pickConditions, stageParts, TIMES, WEATHER } from './conditions.js';
 import { menuName } from './stages.js';
@@ -53,6 +54,7 @@ import { balanceOf, clash, CREDITS, creditsOn, giveManyWhenStmts, payOnce, takeW
 import { noticesStmt } from './social.js';
 import { APP_FLAG } from './apptime.js';
 import { boardComments, commentsAt } from './commentboard.js';
+import { packAssists, unpackAssists } from './assists.js';
 import { ensureRemix, parseRemixTrack, resolveStages } from './remixstages.js';
 
 export const TT = {
@@ -446,8 +448,8 @@ export const boardKey = (week, slot) => `ttboard:${week}/${slot}`;
 export async function buildBoard(env, week, slot) {
   const [best, ents, done] = await env.DB.batch([
     env.DB.prepare(`SELECT b.id AS runId, b.steam_id AS steamId, p.name, p.avatar, p.country, b.total_ms AS totalMs,
-        b.clock_ms AS clockMs, b.resets, b.created, b.splits, b.runs, b.reason, ${LOOK_COLS}
-      FROM (SELECT id, steam_id, total_ms, clock_ms, resets, created, splits, reason,
+        b.clock_ms AS clockMs, b.resets, b.created, b.splits, b.runs, b.reason, b.assists, ${LOOK_COLS}
+      FROM (SELECT id, steam_id, total_ms, clock_ms, resets, created, splits, reason, assists,
                    ROW_NUMBER() OVER (PARTITION BY steam_id ORDER BY total_ms, created, id) AS n,
                    COUNT(*) OVER (PARTITION BY steam_id) AS runs
               FROM tt_runs WHERE week = ? AND slot = ? AND status = 'finished') b
@@ -464,8 +466,9 @@ export async function buildBoard(env, week, slot) {
     : ttPayouts(best.results.map((r) => r.steamId), fees);
   const lead = best.results.length ? best.results[0].totalMs : null;
   const entries = best.results.map((r, i) => {
-    const look = lookOfRow(r), { splits, reason, ...e } = unlooked(r);
+    const look = lookOfRow(r), { splits, reason, assists, ...e } = unlooked(r);
     return { ...e, rank: i + 1, gapMs: r.totalMs - lead, splits: splits ? JSON.parse(splits) : null,
+      assists: unpackAssists(assists),   // (the best run's ABS / TC / cockpit: src/assists.js)
       prize: pay ? pay.get(r.steamId) || 0 : null, ...(look ? { look } : {}),
       ...(comments.has(r.steamId) ? { comment: comments.get(r.steamId) } : {}) };
   });
@@ -577,6 +580,7 @@ async function enter(env, me, b, now, deps) {
   if (!(await ttPicks(env, week, deps, now)).some((p) => p.slot === slot)) return err('no stage TT' + slot + ' this week', 409);
   const fee = feeOf(env, week, slot);
   if (!fee) return json({ entered: true, free: true, fee: 0, week, slot });
+  if (isEmailId(me.steam_id)) return err(NEEDS_STEAM, 403);
   const pot = async () => env.DB.prepare('SELECT COUNT(*) AS entrants, COALESCE(SUM(fee), 0) AS pot FROM tt_entries WHERE week = ? AND slot = ?')
     .bind(week, slot).first();
   const had = await env.DB.prepare('SELECT created FROM tt_entries WHERE week = ? AND slot = ? AND steam_id = ?').bind(week, slot, me.steam_id).first();
@@ -650,9 +654,11 @@ async function submit(req, env, me, now, deps) {
   const splits = v.trace.length ? timesAt(v.trace, { points: ch.route }, deps.splits, 0) : null;
   const trace = best && v.trace.length ? await packTrace(JSON.stringify(v.trace)) : null;
   const res = await env.DB.prepare(`INSERT INTO tt_runs (week, slot, steam_id, track, car, status, reason, clock_ms, resets,
-      total_ms, splits, app_version, started_at, created, trace) VALUES (?, ?, ?, ?, ?, 'finished', ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+      total_ms, splits, app_version, started_at, created, trace, assists)
+      VALUES (?, ?, ?, ?, ?, 'finished', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
     .bind(week, slot, me.steam_id, ch.track, ch.car, note, v.clockMs, v.resets, v.totalMs,
-      splits ? JSON.stringify(splits) : null, String(sub.appVersion || '').slice(0, 20), started, now, trace).run();
+      splits ? JSON.stringify(splits) : null, String(sub.appVersion || '').slice(0, 20), started, now, trace,
+      packAssists(sub.assists)).run();
   const rid = res.meta.last_row_id;
   // only the best run keeps its trace (the leader's is the app's ghost)
   if (best) {

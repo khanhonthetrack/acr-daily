@@ -26,7 +26,7 @@ import re
 import shutil
 import subprocess
 
-from . import settings
+from . import dlfolder, settings
 
 NAME = 'zz_acrdaily_stagelist_999_P'
 # Our list's names before (made again under NAME, the old copies taken out: remove). _9_P tied with ACR Remixer's own
@@ -58,7 +58,7 @@ SETTING = 'stageList'                            # settings: the containers the 
 # and Lousã, with the very same rows; why is not known). First, they and every other set's after them work (London,
 # Lousã and Arena Panzerplatte checked in a Rally Weekend). The others keep the game's own load order. (Oxmod's Thierache:
 # ACR Extra Stages' too.)
-FIRST = ('acrdaily', 'lousa', 'oxmod')
+FIRST = ('acrdaily', 'lousa', 'oxmod', 'uzuschool')
 WORK = 'ACRDaily-build'
 _STOCK = re.compile(r'^(global|pakchunk\d+(optional)?-windows)$', re.I)
 # ACR Remixer's tables (remix.py, REMIX): written by its install from the copy of the tables that wins in ~mods then (its
@@ -311,6 +311,13 @@ def needed(game, found=None):
         any(group_of(s) in OPEN for s, _t in found)
 
 
+def open_present(game, found=None):
+    """An OPEN set is in the game: its stages are in the game's Rally Weekend only through our list, whatever the
+    game's build (needed is False on a build the list can't be made for)."""
+    found = carriers(game) if found is None else found
+    return any(group_of(s) in OPEN for s, _t in found)
+
+
 def signature(game, found=None):
     """What the list is made from (the sets' containers' and the game's own index sizes and times), or None without
     the game."""
@@ -385,12 +392,12 @@ def tools(tool=None, game=None):
     his this app has (its files\\bin), else None. game: its build's mappings in the app, if any, in place of his."""
     places = [os.path.join(tool, 'bin')] if tool else []
     try:
-        community = os.path.join(settings.DIR, 'community')
+        community = dlfolder.path('community')
         places += [os.path.join(community, n, 'files', 'bin') for n in sorted(os.listdir(community))]
     except OSError:
         pass
-    try:                     # (his Stage Export Tool unpacked in the app's folder: community.registry_tools, stageexport)
-        own = os.path.join(settings.DIR, 'tools')
+    try:                     # (his Stage Export Tool unpacked in the downloads' folder: community.registry_tools, stageexport)
+        own = dlfolder.path('tools')
         for n in sorted(os.listdir(own)):
             places.append(os.path.join(own, n, 'bin'))
             if os.path.isdir(os.path.join(own, n)):          # (or the one folder its zip held)

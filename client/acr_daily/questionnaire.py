@@ -71,7 +71,47 @@ def turned_off(app):
         later(app)
 
 
-def offer(app, o, title=None, early=False):
+HELD_KINDS = ('live',)            # a ranked session's stages: their interviews once the session is over (#159)
+
+
+def _session_on(app, on):
+    """Is the ranked session the run `on` ('event:<id>/<k>') belongs to still going for me (a stage of it left to drive,
+    not out)? Its break is a minute or two: no time for the interview ("there's no chance im taking the time to write out
+    a thing when I've got 1min to get ready for the next stage", strandedcomrade, #159, 18 Dec 2026)."""
+    m = re.match(r'^event:(\d+)/(\d+)$', str(on or ''))
+    run = getattr(app, 'league_run', None)
+    if not m or not run or run.get('over'):
+        return False
+    ev = run.get('ev') or {}
+    if str(ev.get('id')) != m.group(1):
+        return False
+    return int(m.group(2)) + 1 < len(ev.get('stages') or ())
+
+
+def _held(app):
+    h = getattr(app, 'quiz_held', None)
+    if not isinstance(h, list):
+        h = app.quiz_held = []
+    return h
+
+
+def release(app):
+    """The held interviews (a ranked session's stages), the session over: the next one up, if none is (called as the
+    interview is looked for: pending). One after another, SS1 first: each stage still gets its own answers."""
+    h = getattr(app, 'quiz_held', None)
+    if not isinstance(h, list) or not h:
+        return
+    z = getattr(app, 'quiz', None)
+    if isinstance(z, dict) and z.get('state') in ('ask', 'sending', 'failed', 'queued'):
+        return
+    if _session_on(app, h[-1][0]['on']):              # (the latest stage held: one after it still to drive)
+        return
+    o, title = h.pop(0)
+    o = dict(o)
+    offer(app, o, title, early=bool(o.pop('_early', False)), held=True)
+
+
+def offer(app, o, title=None, early=False, held=False):
     """A run that can be answered on (commentui.offer_comment's offer: {on, what, kind, short}): the post-race
     interview, on the stage after the finish (stage_panel) and on the menu's pages. early: offered at the finish line,
     before the server has the run (the user, 1 Dec 2026: "I didn't see it at the stage, only back in main menu"); its
@@ -91,6 +131,20 @@ def offer(app, o, title=None, early=False):
         return
     if not wanted(app):                               # (off in SETTINGS: no window after a run, of any kind)
         return
+    if o.get('kind') in HELD_KINDS and not held and o['on'] not in (getattr(app, 'quiz_done', None) or ()):
+        h = _held(app)
+        mine = dict(o, _early=early)
+        old = next((x for x in h if x[0]['on'] == o['on']), None)
+        if old is not None:                           # (the same stage again: its words up to date, its place kept)
+            if old[0].get('_early') is False:
+                mine['_early'] = False                # (once the run is on the server, it stays so)
+            h[h.index(old)] = (mine, title or old[1])
+            return
+        if _session_on(app, o['on']) or h:            # (a stage left to drive; or the last one: after the others)
+            h.append((mine, title))
+            if not _session_on(app, o['on']):
+                release(app)
+            return
     rate_only = o.get('kind') in RATE_ONLY
     full = o.get('kind') in FULL_KINDS
     q = question_for(o['on']) if full else None
@@ -144,7 +198,12 @@ def _app_ui(app):
 
 def pending(app):
     z = getattr(app, 'quiz', None)
-    return z if z and z.get('state') in ('ask', 'sending', 'failed', 'queued') else None
+    z = z if z and z.get('state') in ('ask', 'sending', 'failed', 'queued') else None
+    if z is None and isinstance(getattr(app, 'quiz_held', None), list):   # (a ranked session over: its stages', #159)
+        release(app)
+        z = getattr(app, 'quiz', None)
+        z = z if z and z.get('state') in ('ask', 'sending', 'failed', 'queued') else None
+    return z
 
 
 def running(app):

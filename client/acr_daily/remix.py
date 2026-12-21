@@ -33,7 +33,7 @@ import sys
 import threading
 import time
 
-from . import settings
+from . import dlfolder, settings
 
 # The releases the app can fetch (GitHub's own SHA-256 of each asset). A stage asks for one by version (remixstages.js
 # HC.remixer); a version not here can only be made with a backend already on the PC.
@@ -168,7 +168,7 @@ TABLES_AS = frozenset({'0.4.5-acrd.16', '0.4.5-acrd.17', '0.4.5-acrd.18'})  # (w
 # new remixer reaches every player at their next stage, with no app update to say yes to (the user, 13 Dec 2026). Only
 # this repository's remixer releases are taken, the backend alone, and each download is checked by its size and SHA-256
 # (fetch), as the app's own update is by the server's SHA-256. A version built into the app is never replaced.
-LEARNED = 'versions.json'                 # in work_dir(): {'installer': v, 'versions': {v: {url, size, sha256, bare}}}
+LEARNED = 'versions.json'                 # in state_dir(): {'installer': v, 'versions': {v: {url, size, sha256, bare}}}
 LEARN_URL = 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v%s/stagegen-backend.exe'
 LEARN_RE = re.compile(r'^\d+\.\d+\.\d+-acrd\.\d+$')
 _BUILT_IN = frozenset(VERSIONS)
@@ -205,8 +205,8 @@ def learn(data, save=True):
             INSTALLER = inst
         if save:
             keep = {v: x for v, x in VERSIONS.items() if v not in _BUILT_IN}
-            os.makedirs(work_dir(), exist_ok=True)
-            path = os.path.join(work_dir(), LEARNED)
+            os.makedirs(state_dir(), exist_ok=True)
+            path = os.path.join(state_dir(), LEARNED)
             with open(path + '.tmp', 'w', encoding='utf-8') as f:
                 json.dump({'installer': INSTALLER, 'versions': keep}, f)
             os.replace(path + '.tmp', path)
@@ -218,7 +218,7 @@ def learn(data, save=True):
 def load_learned():
     """The versions learnt before (LEARNED), back into VERSIONS as the app starts."""
     try:
-        with open(os.path.join(work_dir(), LEARNED), encoding='utf-8') as f:
+        with open(os.path.join(state_dir(), LEARNED), encoding='utf-8') as f:
             learn(json.load(f), save=False)
     except (OSError, ValueError):
         pass
@@ -231,7 +231,7 @@ def known():
 
 CREDIT ='ACR Remixer by hiro98 (vale981) and contributors, GPL-3.0-or-later: github.com/vale981/acr-remixer'
 SETTING = 'remix'                         # (settings.json's, before 3 Dec 2026: read once into STATE, never written)
-STATE = 'state.json'                      # in work_dir(): {'installed': [stage names this app put in the game], 'at': {}}
+STATE = 'state.json'                      # in state_dir(): {'installed': [stage names this app put in the game], 'at': {}}
 OFFSET_RE = re.compile(r'placed at offset \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) m')
 PROGRESS_RE = re.compile(r'^@progress ([\d.]+) (.*)$')
 NO_WINDOW = 0x08000000 if os.name == 'nt' else 0
@@ -255,6 +255,12 @@ class RemixError(Exception):
 
 
 def work_dir():
+    """The stages made and the remixer's programs: big, where the player keeps the downloads (dlfolder.py)."""
+    return dlfolder.path('remix')
+
+
+def state_dir():
+    """STATE and LEARNED: always in the app's own folder, so what is in the game is known whatever drive is there."""
     return os.path.join(settings.DIR, 'remix')
 
 
@@ -392,6 +398,8 @@ def fetch(version, progress=None):
     have = backend(version)
     if have:
         return have
+    if dlfolder.ready():
+        raise RemixError('backend', dlfolder.ready())
     v = VERSIONS.get(version)
     if not v:
         raise RemixError('backend', 'ACR Remixer %s is not one this app knows: update ACR DAILY' % version)
@@ -508,6 +516,8 @@ def build(remix, game, cmd, progress=None):
     name = remix['name']
     if built(name, remix.get('version')):
         return built(name, remix.get('version'))
+    if dlfolder.ready():
+        raise RemixError('build', dlfolder.ready())
     out = os.path.join(work_dir(), 'out', name)     # (a folder of its own: BUILD ALL makes several at a time)
     shutil.rmtree(out, ignore_errors=True)
     os.makedirs(out, exist_ok=True)
@@ -589,7 +599,7 @@ def _state():
     closed the game for the stage on every press). -> (None, state)."""
     st = None
     try:
-        with open(os.path.join(work_dir(), STATE), encoding='utf-8') as f:
+        with open(os.path.join(state_dir(), STATE), encoding='utf-8') as f:
             st = json.load(f)
     except (OSError, ValueError):
         old = settings.load().get(SETTING)
@@ -604,8 +614,8 @@ def _state():
 
 
 def _put(st):
-    os.makedirs(work_dir(), exist_ok=True)
-    path = os.path.join(work_dir(), STATE)
+    os.makedirs(state_dir(), exist_ok=True)
+    path = os.path.join(state_dir(), STATE)
     with open(path + '.tmp', 'w', encoding='utf-8') as f:
         json.dump(st, f)
     os.replace(path + '.tmp', path)
@@ -881,6 +891,29 @@ def tables_due(game):
         return False
     _s, st = _state()
     return (st.get(TABLES_BY) != INSTALLER and st.get(TABLES_BY) not in TABLES_AS) or st.get(TABLES_FROM) != FROM_LIST
+
+
+def tables_behind(game):
+    """ACR Remixer's menu tables older than a stage list below them (a set put in or made again since: ACR DAILY's one
+    list, a set's own): they rank above every list and hold a copy of every set's rows, so that set's rows aren't in
+    the game. Their own check says "up to date" from its notes. SAPPORO TEINE RALLY SCHOOL installed beside remixed
+    stages: its row only in its own list, the Remixer's tables winning, and the game crashed on its way to the school
+    ("no row AcrXsUzuSchoolFullForward", a player on 0.2.21, 18 Dec 2026)."""
+    if not game:
+        return False
+    p = os.path.join(mods(game), REMIXER_TABLES + '.utoc')
+    try:
+        t = os.path.getmtime(p)
+    except OSError:
+        return False
+    from . import stagelist
+    try:
+        stems = [s for s, _have in stagelist.carriers(game) if os.path.basename(s).lower() != REMIXER_TABLES.lower()]
+        if stagelist.present(game):
+            stems.append(os.path.join(mods(game), stagelist.NAME))
+        return any(os.path.getmtime(s + '.utoc') > t + 2 for s in stems if os.path.isfile(s + '.utoc'))
+    except OSError:
+        return False
 
 
 def relist(game):

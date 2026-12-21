@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { fakeD1, sid } from './faked1.mjs';
 import { betsTick, betsView, betsControl, betsAdmin, betsKey, keyOk, whereBuckets, expectedPlace, fmtTime, nameFor, driverResult,
-  TICK_MS, QUIET_MIN } from '../src/streambets.js';
+  TICK_MS, QUIET_MIN, wrsSessionAt, afterStage, stageOver } from '../src/streambets.js';
 import { sealToken } from '../src/twitchsubs.js';
 import { betsCardPage, betsControlPage } from '../src/streambetspage.js';
 
@@ -13,8 +13,8 @@ const T0 = Date.parse('2026-12-15T18:00:00Z');
 const ENDS = Date.parse('2026-12-16T00:00:00Z');
 
 /** A pretend world: today's dailies, who is on them, their boards; and a pretend Twitch that keeps its predictions. */
-async function setup() {
-  const { env, db } = fakeD1({ TWITCH_CLIENT_ID: 'cid', TWITCH_CLIENT_SECRET: 'sec', TWITCH_CHANNEL: 'acrdaily', ADMIN_KEY: 'adm' });
+async function setup(chatOn = true) {
+  const { env, db } = fakeD1({ TWITCH_CLIENT_ID: 'cid', TWITCH_CLIENT_SECRET: 'sec', TWITCH_CHANNEL: 'acrdaily', ADMIN_KEY: 'adm', BETS_CHAT: chatOn ? 'on' : undefined });
   db.prepare(`INSERT INTO twitch_channel (id, broadcaster_id, login, refresh, updated) VALUES (1, '999', 'acrdaily', ?, 0)`)
     .run(await sealToken(env, 'refresh-1'));
   const W = { live: [], boards: { 1: [], 2: [] } };
@@ -58,7 +58,7 @@ async function setup() {
   let now = T0;
   const tick = async (dt = TICK_MS + 1, cam = null) => { now += dt; return betsTick(env, { call, fetcher, now, cam }); };
   const bet = () => db.prepare('SELECT * FROM stream_bets ORDER BY id DESC LIMIT 1').get();
-  return { env, db, W, TW, tick, bet, at: () => now };
+  return { env, db, W, TW, tick, bet, at: () => now, fetcherRef: fetcher };
 }
 const board = (n, from = 0) => Array.from({ length: n }, (_, i) => ({ steamId: sid(100 + i + from), name: `Driver ${i + from}`, status: 'finished',
   totalMs: 240000 + (i + from) * 1000, created: T0 - 3600000 + i * 60000, resets: 0 }));
@@ -311,4 +311,129 @@ test('the pages', () => {
     const js = html.match(/<script>([\s\S]*?)<\/script>/)[1];
     new Function(js);   // eslint-disable-line no-new-func
   }
+});
+
+
+// ---- a World Rally Series session (wrs001f, Sun 20 Dec 2026 20:00 UTC)
+const S0 = Date.parse('2026-12-20T20:00:00Z');
+async function eventSetup() {
+  const s = await setup();
+  const E = { rows: [], queues: [[], [], [], [], [], []], live: [] };
+  const call0 = async (p) => {
+    const u = new URL('https://x' + p);
+    let body;
+    if (u.pathname === `/api/liverallies/wrs001f/${S0}`) body = { eventId: 950, closes: S0 + 150 * 60000, live: { stages: 6 }, event: { stages: [] }, standings: E.rows, queues: E.queues };
+    else if (u.pathname === '/api/events/950/live') body = { drivers: E.live };
+    else if (u.pathname === '/api/challenges/today') body = { date: '2026-12-20', challenges: [{ slot: 1, stageName: 'A', endsAt: S0 + 86400000 }] };
+    else if (u.pathname === '/api/live') body = { drivers: [] };
+    else if (u.pathname === '/api/leaderboard') body = { entries: [] };
+    else return new Response('{}', { status: 404 });
+    return new Response(JSON.stringify(body));
+  };
+  let now = S0 + 10 * 60000;
+  const tick = async (dt = TICK_MS + 1) => { now += dt; return betsTick(s.env, { call: call0, fetcher: s.fetcherRef, now }); };
+  return { ...s, E, tick, at: () => now };
+}
+// a session's standings row: its stage times (null: not yet)
+const erow = (i, times) => ({ steamId: sid(i), name: `Racer ${i}`, country: 'fr', status: 'running',
+  stages: times.map((t) => (t == null ? null : { totalMs: t })) });
+const ecar = (i, stageNo, progress, at, extra = {}) => ({ steamId: sid(i), name: `Racer ${i}`, country: 'fr', stageNo: stageNo - 1, progress,
+  totalMs: progress * 300000, state: 'live', updated: at, ...extra });
+
+test('the session under way is found by the calendar', () => {
+  assert.deepEqual(wrsSessionAt(S0 + 60000), { key: 'wrs001f', starts: S0 });
+  assert.deepEqual(wrsSessionAt(S0 - 4 * 60000), { key: 'wrs001f', starts: S0 });
+  assert.equal(wrsSessionAt(S0 + 151 * 60000), null);
+  assert.equal(wrsSessionAt(Date.parse('2026-12-15T18:00:00Z')), null);
+});
+
+test('standings after a stage, a stage over', () => {
+  const rows = [erow(1, [100, 200, null]), erow(2, [90, 205, 50]), erow(3, [95, null])];
+  assert.deepEqual(afterStage(rows, 2).map((x) => [x.name, x.ms]), [['Racer 2', 295], ['Racer 1', 300]]);
+  assert.equal(stageOver([[{ state: 'done' }, { state: 'dnf' }]], 1), true);
+  assert.equal(stageOver([[{ state: 'done' }, { state: 'waiting' }]], 1), false);
+  assert.equal(stageOver([[]], 1), false);
+});
+
+test('a WRS session: bets on its stages (no clean, no quiet ones), and "does the leader win tonight?" before the power stage', async () => {
+  const s = await eventSetup();
+  // 12 drivers through SS1-SS2, 11 of them through SS3 too; Racer 1 just away on SS3
+  s.E.rows = Array.from({ length: 12 }, (_, i) => erow(i + 1, [180000 + i * 1000, 400000 + i * 1000, i ? 200000 + i * 1000 : null]));
+  s.E.queues = [s.E.rows.map((r) => ({ steamId: r.steamId, state: 'done' })), s.E.rows.map((r) => ({ steamId: r.steamId, state: 'done' })),
+    [{ steamId: sid(1), state: 'started' }], [], [], []];
+  s.E.live = [ecar(1, 3, 0.03, s.at() + TICK_MS)];
+  await s.tick();
+  let b = s.bet();
+  assert.ok(['where', 'line', 'h2h'].includes(b.kind), b.kind);
+  assert.equal(b.slot, 3);
+  assert.equal(JSON.parse(b.subject).event, 950);
+  assert.match(s.TW.chat.at(-1), /tonight/);
+  s.db.prepare("UPDATE stream_bets SET status = 'canceled', settled = 1 WHERE id = ?").run(b.id);
+  s.db.prepare('UPDATE stream_bets_state SET next_at = 0').run();
+
+  // everyone through SS5: Racer 1 leads; the win bet comes first, whoever is on a stage
+  s.E.rows = Array.from({ length: 12 }, (_, i) => erow(i + 1, [180000 + i * 1000, 400000, 200000, 220000, 380000]));
+  const doneQ = () => s.E.rows.map((r) => ({ steamId: r.steamId, state: 'done' }));
+  s.E.queues = [doneQ(), doneQ(), doneQ(), doneQ(), doneQ(), [{ steamId: sid(1), state: 'started' }, { steamId: sid(2), state: 'waiting' }]];
+  s.E.live = [ecar(2, 6, 0.02, s.at() + TICK_MS)];
+  await s.tick();
+  b = s.bet();
+  assert.equal(b.kind, 'win');
+  assert.equal(b.slot, 6);
+  assert.equal(b.title, 'Does Racer 1 win tonight?');
+  assert.equal(JSON.parse(b.subject).gap, 1000);
+  assert.match(s.TW.chat.at(-1), /power stage/);
+  // betting closes; Racer 1 finishes SS6, nobody else yet: not decided
+  await s.tick(91000);
+  assert.equal(s.bet().status, 'locked');
+  s.E.rows[0].stages[5] = { totalMs: 180000 };
+  s.E.live = [ecar(2, 6, 0.5, s.at() + TICK_MS)];
+  await s.tick();
+  assert.equal(s.bet().status, 'locked');
+  // Racer 2 is faster by more than the gap: "No"
+  s.E.rows[1].stages[5] = { totalMs: 178000 };
+  await s.tick();
+  b = s.bet();
+  assert.equal(b.status, 'resolved');
+  assert.equal(b.winner, 'no');
+  assert.match(b.result, /Racer 2 beats Racer 1 after SS6/);
+  // never twice in a session
+  s.db.prepare('UPDATE stream_bets_state SET next_at = 0').run();
+  s.E.live = [];
+  await s.tick();
+  assert.equal(s.db.prepare("SELECT COUNT(*) AS n FROM stream_bets WHERE kind = 'win'").get().n, 1);
+});
+
+test('the win bet: the leader holds on when SS6 is over for everyone', async () => {
+  const s = await eventSetup();
+  s.E.rows = [erow(1, [1, 1, 1, 1, 100]), erow(2, [1, 1, 1, 1, 110])];
+  const q = () => [{ steamId: sid(1), state: 'done' }, { steamId: sid(2), state: 'done' }];
+  s.E.queues = [q(), q(), q(), q(), q(), [{ steamId: sid(1), state: 'waiting' }, { steamId: sid(2), state: 'waiting' }]];
+  await s.tick();
+  assert.equal(s.bet().kind, 'win');
+  await s.tick(91000);
+  s.E.rows[0].stages[5] = { totalMs: 50 };
+  s.E.rows[1].stages[5] = { totalMs: 45 };
+  s.E.queues[5] = q();
+  await s.tick();
+  const b = s.bet();
+  assert.equal(b.winner, 'yes');
+  assert.match(b.result, /Racer 1 wins tonight/);
+});
+
+test('no lines in the chat unless BETS_CHAT is on (the bets still open and settle)', async () => {
+  const s = await setup(false);
+  s.W.boards[1] = board(20);
+  s.W.live = [car(1, 1, 0.03, s.at() + TICK_MS)];
+  await s.tick();
+  assert.equal(s.bet().status, 'open');
+  s.W.live = [car(1, 1, 0.4, s.at() + TICK_MS)];
+  await s.tick();
+  assert.equal(s.bet().status, 'locked');
+  s.W.live = [car(1, 1, 1, s.at() + TICK_MS, { state: 'finished' })];
+  s.W.boards[1] = [...board(5), { steamId: sid(1), name: 'Racer 1', status: 'finished', totalMs: 244500, created: s.at(), resets: 0 }, ...board(15, 5)];
+  await s.tick();
+  assert.equal(s.bet().status, 'resolved');
+  assert.deepEqual(s.TW.chat, []);
+  assert.ok(!s.TW.calls.some((c) => c.endsWith('/chat/messages')));
 });

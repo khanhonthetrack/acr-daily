@@ -266,6 +266,35 @@ def ue4ss_log(exe=None, tail=UE4SS_LOG_TAIL):
     return text if size <= tail else '[... %d KB left out ...]\n%s' % ((size - tail) // 1024, text.split('\n', 1)[-1])
 
 
+TIMING_LINES = 400
+
+
+def ue4ss_timing(exe=None, limit=TIMING_LINES, text=None):
+    """The game mod's frame timings from the whole of UE4SS.log (main.lua's SLOW: "frames: ..." every 10 s on a stage,
+    "slow frame ..." for one of the mod's own, "slow: game frame ..." for one of the game's while the mod's stayed quick),
+    the last `limit` of them, with a count first. '' when there are none. (A driver's report of freezes, 20 Dec 2026:
+    the log had them, the report didn't send it.) text: the log's text (tests)."""
+    if text is None:
+        d = ue4ss_dir(exe)
+        if not d:
+            return ''
+        try:
+            with open(os.path.join(d, 'UE4SS.log'), 'rb') as f:
+                text = f.read(32 * 1024 * 1024).decode('utf-8', 'replace')
+        except OSError:
+            return ''
+    lines = [x.rstrip('\r') for x in text.split('\n')
+             if '[ACRDailyGhosts]' in x and ('] frames: ' in x or '] slow' in x)]
+    if not lines:
+        return ''
+    game = [x for x in lines if '] slow: game frame ' in x]
+    mod = [x for x in lines if '] slow frame ' in x]
+    sums = [x for x in lines if '] frames: ' in x]
+    head = ('%d game frames of 150 ms or more while the mod\'s own frame was quick; %d of the mod\'s own frames of 20 ms '
+            'or more; %d summaries (10 s each, on a stage)' % (len(game), len(mod), len(sums)))
+    return '\n'.join([head] + lines[-limit:])
+
+
 def looked_in(folders):
     """Where the app looked for the game's log, and what each folder holds (for the report)."""
     lines = []
@@ -488,19 +517,23 @@ def log_tail(limit):
     return text if len(text) <= limit else '...\n' + text[-limit:].split('\n', 1)[-1]
 
 
-def manual_report(text, context, save=None, events=(), crashes=(), folders=()):
-    """-> (the report's fields, the diagnostics text) of the driver's own "send diagnostics" (send_manual)."""
+def manual_report(text, context, save=None, events=(), crashes=(), folders=(), timing=''):
+    """-> (the report's fields, the diagnostics text) of the driver's own "send diagnostics" (send_manual). timing:
+    ue4ss_timing()."""
     text = (text or '').strip() or '(no description)'
     body = ('Sent from the app by the driver (Settings › Send diagnostics):\n\n%s\n\n%s\n\nAttached: diagnostics (the '
-            'app\'s notes, the game\'s save summed up, Windows\' records of the game)%s.' % (
+            'app\'s notes, the game\'s save summed up, Windows\' records of the game, the game mod\'s frame timings)%s.' % (
                 text, context or '', ' and the game\'s save' if save is not None else ''))
+    if timing:
+        body += '\n\nThe game mod\'s frame timings: ' + timing.split('\n', 1)[0] + '.'
     diag = '\n'.join(['ACR Daily diagnostics, sent by the driver', 'App %s on %s. %s' % (__version__, platform.platform(),
                                                                                        context or ''),
                        '', 'The driver: ' + text, '', "== The game's save now =="] + save_summary(save) +
                       ['', "== Windows' records of the game (the last hours) =="] + (list(events) or ['(none)']) +
                       ['', '== Crash reports the game left =='] + ['%s: %s' % (n, ', '.join(f)) for n, f, _c in crashes] +
                       ['', "== The game's log folders =="] + looked_in(folders) +
-                      ['', "== The app's notes (official.log, this PC's time) ==", log_tail(DIAG_MAX // 2)])
+                      ['', "== The game mod's frame timings (UE4SS.log) =="] + [timing[-DIAG_MAX // 4:] if timing else '(none)'] +
+                      ['', "== The app's notes (official.log, this PC's time) ==", log_tail(DIAG_MAX // 4)])
     return ({'title': ('Sent from the app: ' + text.splitlines()[0])[:120], 'body': body[:BODY_MAX], 'area': 'app',
              'appVersion': __version__, 'eventUrl': None, 'happened': None, 'system': None}, diag[:DIAG_MAX])
 
@@ -520,7 +553,11 @@ def send_manual(api, text, context='', save=None, on_done=None, now=time.time):
             folders = saved_folders(None)
             events = [scrub(e) for e in windows_events(since)]
             crashes = [(n, f, '') for n, f, _c in crash_reports(since, folders)]
-            fields, diag = manual_report(scrub(text or ''), context, save, events, crashes, folders)
+            try:
+                timing = scrub(ue4ss_timing())
+            except Exception:
+                timing = ''
+            fields, diag = manual_report(scrub(text or ''), context, save, events, crashes, folders, timing)
             rid = api.report(fields)
             diag = scrub(diag)
             api.report_file(rid, gzip.compress(diag.encode('utf-8')), 'acr-daily-diagnostics.txt', kind='log',

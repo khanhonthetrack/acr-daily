@@ -61,8 +61,44 @@ class Legs(unittest.TestCase):
         from unittest import mock
         with mock.patch.object(leagues, 'is_parked', return_value=False):
             self.assertEqual(leagues.recover(ev, 'none', None), {'start': 2, 'leg': 1, 'damage': {'Engine': 40.0}})
-            ev['entry'] = {'status': 'running', 'done': 4, 'damage': {'no': 3, 'parts': {}}}
-            self.assertIsNone(leagues.recover(ev, 'none', None))     # (a new day: a fresh car)
+            # (a new day: the car goes on too, to that leg's Service Park, issue #150; before, a fresh car)
+            ev['entry'] = {'status': 'running', 'done': 4, 'damage': {'no': 3, 'parts': {'Gearbox': 20.0}}}
+            self.assertEqual(leagues.recover(ev, 'none', None), {'start': 4, 'leg': 2, 'damage': {'Gearbox': 20.0}})
+
+
+class WorldRallySeries(unittest.TestCase):
+    """Issue #150 (18 Dec 2026, StrandedComrade): Wales SS1-SS3, Greece SS4 (day 2, a short service park) and SS5, SS6
+    (day 3, a long one, a rally of its own): the car came fresh to both parks, nothing to repair."""
+
+    def wrs(self, entry=None):
+        st = [('WalesS1HafrenForward', 1, True), ('WalesS1HafrenReverse', 1, False), ('WalesS2DyfiForward', 1, False),
+              ('GreeceS1ZeliForward', 2, True), ('GreeceS1ZeliReverse', 2, False), ('GreeceS2AmfissaForward', 3, True)]
+        ev = {'id': 871, 'name': 'Gravel Shakedown', 'rules': {}, 'entry': entry,
+              'stages': [{'stageId': s, 'weatherGame': 'WT_CLEAR', 'startSeconds': 36000, 'day': d, 'service': sv}
+                         for s, d, sv in st]}
+        ev['stages'][3]['zone'], ev['stages'][5]['zone'], ev['stages'][5]['leg'] = 'short', 'long', True
+        return ev
+
+    def test_the_car_goes_on_to_both_service_parks(self):
+        ev = self.wrs({'status': 'running', 'done': 3})
+        self.assertEqual(leagues.legs(ev), [(0, 3), (3, 5), (5, 6)])
+        self.assertEqual([leagues.car_goes_on(ev, k) for k in range(6)], [False, False, False, True, False, True])
+        cal = leagues.calendar(ev, 1)
+        self.assertTrue(cal[0]['service'])
+        self.assertEqual(cal[0]['zone'], 'short', 'its own short park, where the damage goes on and is repaired')
+        self.assertFalse(leagues.starts_mid_day(ev, 1))
+
+    def test_a_driver_back_for_ss6_after_retiring_gets_a_repaired_car(self):
+        ev = self.wrs({'status': 'running', 'done': 5, 'reason': 'back for SS6 after: retired on SS5'})
+        self.assertFalse(leagues.car_goes_on(ev, 5))
+        self.assertTrue(leagues.car_goes_on(ev, 5, {'status': 'running', 'done': 5, 'reason': ''}))
+
+    def test_a_lost_finish_before_greece_goes_on_with_the_car(self):
+        from unittest import mock
+        ev = self.wrs({'status': 'running', 'done': 3, 'damage': {'no': 2, 'parts': {'Radiator': 25.0}}})
+        with mock.patch.object(leagues, 'is_parked', return_value=False), \
+                mock.patch.object(leagues, 'kept_car', return_value=None):
+            self.assertEqual(leagues.recover(ev, 'none', None), {'start': 3, 'leg': 1, 'damage': {'Radiator': 25.0}})
 
 
 class RallyFrom(unittest.TestCase):

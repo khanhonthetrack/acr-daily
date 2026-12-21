@@ -13,7 +13,7 @@ import urllib.request
 import webbrowser
 
 from . import USER_AGENT, __version__, settings
-from . import i18n
+from . import i18n, who
 from .i18n import _
 
 
@@ -123,6 +123,7 @@ def site_of(base):
 
 class Api:
     _pending_n = None      # how many runs wait to be sent, as last read or written (pending_count)
+    seat = None            # hotseat: this turn's driver, {'id', 'steamId', 'name'} (who.py); None: the one signed in
 
     def __init__(self, s):
         self.s = s
@@ -141,8 +142,12 @@ class Api:
     def configured(self):
         return bool(self.base)
 
-    def _req(self, method, path, body=None, auth=False, admin=False, timeout=15, raw=None):
-        """raw: (bytes, content type) sent as they are instead of a JSON body (a picture)."""
+    def _seat_id(self):
+        return str(self.seat['id']) if isinstance(self.seat, dict) and self.seat.get('id') else None
+
+    def _req(self, method, path, body=None, auth=False, admin=False, timeout=15, raw=None, seat=None):
+        """raw: (bytes, content type) sent as they are instead of a JSON body (a picture). seat: a party seat's id: the
+        server takes it as that driver's (the host's app drives for them: docs/party-mode.md)."""
         if not self.base:
             raise ApiError(_('no server set'))
         headers = {'User-Agent': USER_AGENT, 'Accept': 'application/json', 'X-ACR-Legs': '1',   # (long rallies in legs: leagues.py)
@@ -157,6 +162,8 @@ class Api:
             headers['Content-Type'] = 'application/json'
         if auth and self.s.get('token'):
             headers['Authorization'] = 'Bearer ' + self.s['token']
+        if seat:
+            headers['X-ACR-Seat'] = str(seat)
         if admin:
             headers['Authorization'] = 'Bearer ' + (self.s.get('adminKey') or '')
         req = urllib.request.Request(self.base + path, data=data, headers=headers, method=method)
@@ -198,7 +205,7 @@ class Api:
         """Where we are on the stage (the website draws it on the map). -> the server's answer (with the other drivers
         on the stage when body['others']), or None when it didn't get there."""
         try:
-            return self._req('POST', '/api/live', body, auth=True, timeout=5)
+            return self._req('POST', '/api/live', body, auth=True, timeout=5, seat=self._seat_id())
         except ApiError:
             return None
 
@@ -357,6 +364,20 @@ class Api:
         """Has the phone said yes? d: the secret -> {token, steamId, name} (once), or {waiting: true}."""
         return self._req('POST', '/auth/qr/poll', {'d': d}, timeout=10)
 
+    # ---------------------------------------------------------------- signing in by email (emailsignin.py)
+
+    def auth_methods(self):
+        """{steam: True, email}: does the server send sign-in emails?"""
+        return self._req('GET', '/auth/methods', timeout=8)
+
+    def email_start(self, email):
+        """An email with a six-digit code to this address -> {ticket, expiresIn}."""
+        return self._req('POST', '/auth/email/start', {'email': email}, timeout=15)
+
+    def email_code(self, ticket, code):
+        """The code typed -> {token, steamId, name, fresh: a new account, no name picked yet}."""
+        return self._req('POST', '/auth/email/code', {'ticket': ticket, 'code': code, 'app': True}, timeout=15)
+
     def signed_in(self, r):
         """A sign-in's answer {token, steamId, name} kept (Steam's, or a phone's)."""
         self.s.update(token=r['token'], steamId=r.get('steamId') or '', name=r.get('name') or '')
@@ -376,12 +397,15 @@ class Api:
         """Send a run; if that fails it is queued and sent later by flush(). Runs reach the server in the order they were
         driven (it counts each daily's first run to arrive): older ones still queued go first, and while they can't, this
         one waits behind them."""
-        body = dict(result, appVersion=__version__)
+        body = dict(who.stamp(self, dict(result)), appVersion=__version__)
+        if not who.sendable(body, self.s):         # (another driver signed in meanwhile: it waits for its own)
+            self._queue(body)
+            raise ApiError(_('it waits until its driver signs in here again'))
         if self.flush():
             self._queue(body)
             raise ApiError(_('older runs are still waiting to be sent'))
         try:
-            r = self._req('POST', run_path(body), body, auth=True)
+            r = self._req('POST', run_path(body), body, auth=True, seat=body.get('seat'))
             return r
         except ApiError as e:
             if e.code != TOO_OLD and not refused(e):   # a run the server won't take now never will be
@@ -406,7 +430,11 @@ class Api:
             os.makedirs(settings.DIR, exist_ok=True)
             with open(settings.PENDING, 'w', encoding='utf-8') as f:
                 json.dump(q[-50:], f)
-            self._pending_n = len(q[-50:])
+            self._pending_n = self._mine(q[-50:])
+
+    def _mine(self, q):
+        """How many of the runs waiting this sign-in can send (another driver's wait for theirs: who.py)."""
+        return sum(1 for b in q if isinstance(b, dict) and who.sendable(b, self.s))
 
     def _pending(self):
         try:
@@ -416,14 +444,17 @@ class Api:
             return []
 
     def pending_ids(self):
-        """The challenge ids of the runs waiting to be sent (app.py _driven), read again only when the file changes."""
+        """The challenge ids of this driver's runs waiting to be sent (app.py _driven), read again only when the file or
+        the driver changes."""
+        me = who.driver(self)
         try:
-            stamp = os.stat(settings.PENDING).st_mtime_ns
+            stamp = (os.stat(settings.PENDING).st_mtime_ns, me)
         except OSError:
             return frozenset()
         if getattr(self, '_ids_at', None) != stamp:
             with self.lock:
-                self._ids = frozenset(b.get('challengeId') for b in self._pending() if isinstance(b, dict))
+                self._ids = frozenset(b.get('challengeId') for b in self._pending() if isinstance(b, dict)
+                                      and (not me or str(b.get('driver') or '') in ('', me)))
             self._ids_at = stamp
         return self._ids
 
@@ -432,13 +463,14 @@ class Api:
         is kept as _queue and flush change it (it was opened and read 20 times a second)."""
         n = self._pending_n
         if n is None:
-            n = self._pending_n = len(self._pending())
+            n = self._pending_n = self._mine(self._pending())
         return n
 
     def flush(self, on_sent=None):
-        """Retry queued runs; on_sent() once some got there. Returns how many are still waiting."""
+        """Retry queued runs; on_sent() once some got there. Returns how many are still waiting (this sign-in's: another
+        driver's stay in the file until they sign in here again, and hold nobody up)."""
         if not self.s.get('token'):
-            self._pending_n = n = len(self._pending())
+            self._pending_n = n = self._mine(self._pending())
             return n
         sent = 0
         with self.lock:
@@ -447,8 +479,11 @@ class Api:
                 self._pending_n = 0
                 return 0
             for body in q:
+                if not who.sendable(body, self.s):
+                    left.append(body)
+                    continue
                 try:
-                    self._req('POST', run_path(body), body, auth=True)
+                    self._req('POST', run_path(body), body, auth=True, seat=body.get('seat'))
                     sent += 1
                 except ApiError as e:
                     if 'too late' in str(e) or 'invalid' in str(e).lower() or e.code == TOO_OLD:
@@ -456,10 +491,10 @@ class Api:
                     left.append(body)
             with open(settings.PENDING, 'w', encoding='utf-8') as f:
                 json.dump(left, f)
-            self._pending_n = len(left)
+            self._pending_n = self._mine(left)
         if sent and on_sent:
             on_sent()
-        return len(left)
+        return self._pending_n
 
     # ---------------------------------------------------------------- the time trial (server src/timetrial.js)
 
@@ -483,7 +518,7 @@ class Api:
         """Where we are on a time trial stage (the /tt page's live map): body {challengeId, x, z, progress, totalMs,
         state, others}. -> the server's answer (with the other drivers on the stage when body['others']), or None."""
         try:
-            return self._req('POST', '/api/tt/live', body, auth=True, timeout=5)
+            return self._req('POST', '/api/tt/live', body, auth=True, timeout=5, seat=self._seat_id())
         except ApiError:
             return None
 
@@ -512,7 +547,7 @@ class Api:
         body = {'role': role, 'private': bool(private)}
         if langs:
             body['langs'] = list(langs)
-        return self._req('POST', '/api/copilot/lobbies', body, auth=True)
+        return self._req('POST', '/api/copilot/lobbies', body, auth=True, seat=self._seat_id())
 
     def copilot_join(self, lobby_id=None, code=None):
         """Join a lobby: from the list (lobby_id; a private one with its code too), or by its code alone."""
@@ -530,21 +565,38 @@ class Api:
 
     def copilot_lobby(self, lobby_id):
         """My lobby: its state, the other's link details; once started its stage (ch) and, for the co-driver, notes."""
-        return self._req('GET', '/api/copilot/lobbies/%d' % int(lobby_id), auth=True, timeout=6)
+        return self._req('GET', '/api/copilot/lobbies/%d' % int(lobby_id), auth=True, timeout=6, seat=self._seat_id())
 
     def copilot_ready(self, lobby_id, ready=True):
-        return self._req('POST', '/api/copilot/lobbies/%d/ready' % int(lobby_id), {'ready': bool(ready)}, auth=True)
+        return self._req('POST', '/api/copilot/lobbies/%d/ready' % int(lobby_id), {'ready': bool(ready)}, auth=True, seat=self._seat_id())
 
     def copilot_leave(self, lobby_id):
-        return self._req('POST', '/api/copilot/lobbies/%d/leave' % int(lobby_id), {}, auth=True)
+        return self._req('POST', '/api/copilot/lobbies/%d/leave' % int(lobby_id), {}, auth=True, seat=self._seat_id())
 
     def copilot_alone(self, lobby_id):
         """DRIVE ALONE: my lobby's stage started with nobody joined (the notes from a phone: the lobby's QR, or none)."""
-        return self._req('POST', '/api/copilot/lobbies/%d/alone' % int(lobby_id), {}, auth=True)
+        return self._req('POST', '/api/copilot/lobbies/%d/alone' % int(lobby_id), {}, auth=True, seat=self._seat_id())
+
+    def copilot_remove(self, lobby_id):
+        """My co-driver on a phone (sat in from the QR's page) out of the seat again -> {lobby}."""
+        return self._req('POST', '/api/copilot/lobbies/%d/remove' % int(lobby_id), {}, auth=True, seat=self._seat_id())
+
+    # ---------------------------------------------------------------- PARTY, hotseat (server src/party.js, party.py)
+    def party_new(self):
+        """A new party of mine (an earlier one ends) -> {party}."""
+        return self._req('POST', '/api/party', {}, auth=True)
+
+    def party_mine(self):
+        """{party: mine, with the turn to drive (its stage, its route), or None}."""
+        return self._req('GET', '/api/party/mine', auth=True, timeout=8)
+
+    def party_act(self, code, action, body):
+        """One of the host's steps (guest, ok, remove, car, rally, official, time, skip, end) -> {party}."""
+        return self._req('POST', '/api/party/%s/%s' % (code, action), body, auth=True, timeout=10)
 
     def copilot_live(self, body):
         """The crew driver's position on the stage, for the website's CODRIVER DAILY map (src/copilot.js postLive)."""
-        return self._req('POST', '/api/copilot/live', body, auth=True, timeout=6)
+        return self._req('POST', '/api/copilot/live', body, auth=True, timeout=6, seat=self._seat_id())
 
     def copilot_signal(self, lobby_id, data):
         """My side's details for the direct link between the two apps (copilotlink.py)."""
@@ -596,6 +648,26 @@ class Api:
     def licences_run(self, result):
         return self._req('POST', '/api/licences/runs', dict(result, appVersion=__version__), auth=True, timeout=15)
 
+    # ---- the school's FREE ROAM boards (roam.py; server src/roam.js)
+    def roam_boards(self):
+        """{'boards': {board id: [{'rank', 'steamId', 'name', 'value', 'car', 'at'}]}, 'mine': {board id: value}}."""
+        return self._req('GET', '/api/roam', auth=True, timeout=8)
+
+    def roam_task(self, day, task):
+        """A daily task of the school's free drive done: its credits (+20, once: server src/roam.js)."""
+        return self._req('POST', '/api/roam/task', {'day': day, 'task': task, 'appVersion': __version__}, auth=True,
+                         timeout=10)
+
+    def roam_score(self, board, value, car='', weather=None, tod=None):
+        """A time on a school board; weather ('rain'...) and tod (its time of day, minutes from midnight): SCHOOL
+        DAILY's conditions, shown beside it (server src/roam.js, 0095)."""
+        body = {'board': board, 'value': int(value), 'car': car or '', 'appVersion': __version__}
+        if weather:
+            body['weather'] = weather
+        if tod is not None:
+            body['tod'] = int(tod)
+        return self._req('POST', '/api/roam/score', body, auth=True, timeout=10)
+
     # ---------------------------------------------------------------- CAREER (server src/career.js)
     def career(self):
         """A driver's career: {season, rules, started, me, round, calendar, standings, cars, dealer, deals, jobs, money,
@@ -642,6 +714,10 @@ class Api:
 
     def casual_leave(self, lobby_id):
         return self._req('POST', '/api/casual/lobbies/%d/leave' % int(lobby_id), {}, auth=True)
+
+    def casual_remove(self, lobby_id, sid):
+        """A co-driver on a phone out of my lobby -> {lobby}."""
+        return self._req('POST', '/api/casual/lobbies/%d/remove' % int(lobby_id), {'steamId': str(sid)}, auth=True)
 
     def casual_signal(self, lobby_id, to, data):
         """My side's link details for one member (copilotlink.py)."""

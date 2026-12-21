@@ -56,8 +56,9 @@ class Languages(unittest.TestCase):
             for en, tr in i18n._words.items():
                 if '%' not in en or date.search(en):
                     continue
+                named = dict((n, sample[k]) for n, k in re.findall(r'%\((\w+)\)[-#0 +]*\d*(?:\.\d+)?([sdifr])', en))
                 kinds = [m.group(2) for m in spec.finditer(en) if m.group(2) != '%']
-                args = tuple(sample[k] for k in kinds)
+                args = named if named else tuple(sample[k] for k in kinds)
                 for form in (tr if isinstance(tr, list) else [tr]):
                     if isinstance(tr, list) and not spec.search(form.replace('%%', '')):
                         continue         # (a plural's "one" form may leave its number out: liverally.py checks)

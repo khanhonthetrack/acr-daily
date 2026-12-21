@@ -29,6 +29,12 @@ if not ok_drive or type(drive) ~= "table" then
     print("[ACRDailyApp] no drive.lua: " .. tostring(drive) .. "\n")
     drive = nil
 end
+-- the school's FREE ROAM drawn in the world (world.lua: the game's rally props, marks for hud.lua)
+local ok_world, world_mod = pcall(function() return HERE and dofile(HERE .. "world.lua") or require("world") end)
+if not ok_world or type(world_mod) ~= "table" then
+    print("[ACRDailyApp] no world.lua: " .. tostring(world_mod) .. "\n")
+    world_mod = nil
+end
 
 local M = {}
 local TAG = "[ACRDailyApp] "
@@ -144,8 +150,15 @@ local function read_file()
     return f:read("a")
 end
 
+local function note(what, t0)                       -- (main.lua's slow-frame log: what took time in this frame)
+    local slow = rawget(_G, "SLOW")
+    if slow and slow.note then slow.note(what, (os.clock() - t0) * 1000) end
+end
+
 local function poll_file(t)
+    local t0 = os.clock()
     local text = read_file()
+    note("pages file read", t0)
     if not text then return end
     local seq, rev, body = text:match("^ACRAPP 1 (%d+) (%S+)\r?\n(.*)$")
     if not seq then return end
@@ -156,7 +169,9 @@ local function poll_file(t)
     if rev ~= state.rev then
         local json, tail = body:match("^(.-)\r?\nend (%d+)")
         if tail ~= seq then return end                      -- (read in the middle of a write: next time)
+        local t1 = os.clock()
         local data = json_decode(json)
+        note(string.format("pages decoded (%d KB)", #json // 1024), t1)
         if data then
             state.rev, state.data = rev, data
             state.changed = true
@@ -913,6 +928,20 @@ local function drop_overlay()
     ov = nil
 end
 
+-- the screen in the overlay's units, told to the app when it changes (the school's free drive lines its clock up with
+-- the game's own timer block, in the middle 16:9: ig_roam.py; the user, 17 Dec 2026)
+local screen_said, screen_at = nil, -1e9
+local function screen_tell(t)
+    if t - screen_at < 2.0 then return end
+    screen_at = t
+    local k, sw, shh, sx = ov_scale()
+    local s = string.format("%.0f %.0f %.3f %.0f", sw, shh, k, sx)
+    if s ~= screen_said then
+        screen_said = s
+        tell("screen", s)
+    end
+end
+
 local function overlay(node)
     if type(node) ~= "table" then
         if ov then drop_overlay() end
@@ -989,7 +1018,21 @@ end
 -- The same box writes the post-race interview's line on the stage (the app's questionnaire.py, its TYPE button: the
 -- user, 1 Dec 2026, "Design such a window also in the results menu"): its words go to the app as the pages' own box's
 -- ("text quiz.words ..."), and are kept when the box goes for any reason (a level loading took them before).
+-- (a box being typed in on a stage: %APPDATA%\ACR Daily\typing.on is there meanwhile, for other mods to leave the
+-- keys alone: SAPPORO TEINE RALLY SCHOOL's Esc opened its menu as the chat's Esc put the box away, 17 Dec 2026)
+local TYPING_FLAG = DIR .. "typing.on"
+local function typing_flag(on)
+    if on then
+        local f = io.open(TYPING_FLAG, "w")
+        if f then f:write("1") f:close() end
+    else
+        os.remove(TYPING_FLAG)
+    end
+end
+typing_flag(false)                                     -- (one left by a game that closed while typing)
+
 local function chat_close(t)
+    typing_flag(false)
     if chatbox and chatbox.target == "quiz" then
         local ok, words = pcall(function() return chatbox.e:GetText():ToString() end)
         if ok and words then tell("text", "quiz.words " .. words) end
@@ -1003,7 +1046,7 @@ end
 
 -- at: {x, y, w} in the viewport's units, where the box goes (the interview's line: over its own row in the panel, the
 -- user, 4 Dec 2026: "the typing window is far below, not inside the post race interview"); nil: the chat's place
-local function chat_open(t, target, words, hint, at)
+local function chat_open(t, target, words, hint, at, up)
     local gi = UEHelpers.GetGameInstance()
     if not (gi and gi:IsValid()) then return end
     local w = K.new("UserWidget", gi)
@@ -1027,11 +1070,12 @@ local function chat_open(t, target, words, hint, at)
         s:SetAnchors({Minimum = {X = 0.0, Y = 1.0}, Maximum = {X = 0.0, Y = 1.0}})
         s:SetAlignment({X = 0.0, Y = 1.0})
         local _k, _w, _h, sx = ov_scale()                 -- (triple screens: on the middle one, as the overlay)
-        s:SetPosition({X = sx + 36.0, Y = -250.0})
+        s:SetPosition({X = sx + 36.0, Y = -(tonumber(up) or 250.0)})   -- (up: the app's chat_up, the school's)
     end
     local e = P.edits[1]
     if not e then w:RemoveFromParent() return end
     chatbox = {w = w, e = e.w, had = false, t = t, target = target}
+    typing_flag(true)
     pcall(function() w:SetIsFocusable(true) end)
     chat_input(UEHelpers.GetPlayerController(), e.w)
     pcall(function() e.w:SetKeyboardFocus() end)
@@ -1075,7 +1119,7 @@ local function quiz_anchor()
     return nil
 end
 
-local function chat_tick(t, key, on_stage, quiz_on)
+local function chat_tick(t, key, on_stage, quiz_on, up)
     if chatbox then
         local alive = chatbox.target == "quiz" and quiz_on or chatbox.target ~= "quiz" and on_stage
         if not alive or not (chatbox.w and chatbox.w:IsValid()) then chat_close(t) return end
@@ -1102,7 +1146,7 @@ local function chat_tick(t, key, on_stage, quiz_on)
     -- a T in a comment opened the chat, which took the keyboard, and the comment went)
     if rawget(_G, "ACRDAILY_TYPING") then return end
     if key == "T" then
-        chat_open(t)
+        chat_open(t, nil, nil, nil, nil, up)
     elseif key == "PAGE_UP" or key == "PAGE_DOWN" then
         tell("chatkey", key == "PAGE_UP" and "up" or "down")
     end
@@ -1451,6 +1495,7 @@ function M.unload()
     if shown then show(false) end
     drop_page()
     drop_overlay()                                       -- (WATCH's broadcast: not left behind by a dev reload)
+    if chatbox then pcall(chat_close, os.clock()) end   -- (the chat's box too: one stayed on screen after a reload)
     if f then f:close() f = nil end
     if ev_f then ev_f:close() ev_f = nil end
 end
@@ -1507,6 +1552,7 @@ end
 
 function M.tick(t)
     frame = frame + 1
+    _G.ACRDAILY_MOUSE_BUSY = nil                         -- (said again below, every frame)
     if frame % 30 == 0 then pcall(dev_probe) end
     local okw, wa, wname = pcall(function()
         local w = UEHelpers.GetWorld()
@@ -1587,7 +1633,9 @@ function M.tick(t)
             -- (on a stage the app sends no page: none kept either, made anew in the menus: 21 Nov 2026)
             if page and not shown then drop_page() end
         elseif page or shown then
+            local t_rd = os.clock()
             redraw()
+            note("page drawn", t_rd)
         end
         if state.data.open and not shown and state.data.page ~= nil then
             if not page then redraw() end
@@ -1639,6 +1687,34 @@ function M.tick(t)
             local ok, e = pcall(drive.put_setup, cmd.n, cmd.setup)
             if not ok then print("[ACRDailyApp] setup: " .. tostring(e) .. "\n") end
         end
+        -- "school": PRACTICE > SCHOOL (the app's school.py): the pages away and the school's own card (uzu's
+        -- SapporoTeineRallySchool mod, its MenuButtonId "UZUSchool", on the game's PROFILE page) pressed as a click: its
+        -- hook on HandleButtonClicked opens its entry picker, whose START takes the game to the school. Answer:
+        -- "school <n> ok" / "school <n> error <why>" (no card: not installed, or not in the main menu)
+        if not first and cmd["do"] == "school" then
+            -- (found by its id, or by its words: its id is set in a pcall the game can refuse, and in the game 17 Dec
+            -- 2026 no card had it; the school knows its card by its full name)
+            local want = type(cmd.id) == "string" and cmd.id or "UZUSchool"
+            local label = type(cmd.label) == "string" and cmd.label or "SAPPORO TEINE RALLY SCHOOL"
+            local ok, e = pcall(function()
+                local hit, seen = nil, {}
+                for _, b in ipairs(FindAllOf("WB_MainMenuListButton_C") or {}) do
+                    local okn, n = pcall(function() return b:GetFullName() end)
+                    if okn and b:IsValid() and n:find("/Engine/Transient", 1, true) and not n:find("Default__", 1, true) then
+                        local id, words = "", ""
+                        pcall(function() id = b.MenuButtonId:ToString() end)
+                        pcall(function() words = b.TextBlock:GetText():ToString() end)
+                        seen[#seen + 1] = id .. "|" .. words
+                        if id == want or (words ~= "" and words:upper() == label:upper()) then hit = b end
+                    end
+                end
+                if not hit then error("no card (" .. table.concat(seen, ", ") .. ")") end
+                if shown then show(false) end
+                hit:HandleButtonClicked()
+            end)
+            tell("school", tostring(cmd.n) .. (ok and " ok" or (" error " .. tostring(e))))
+            if not ok then print("[ACRDailyApp] school: " .. tostring(e) .. "\n") end
+        end
         if not first and cmd["do"] == "drive" then
             if not drive then
                 tell("drive", tostring(cmd.n) .. " error no drive.lua")
@@ -1651,16 +1727,28 @@ function M.tick(t)
     if drive then drive.tick(t) end
     -- WATCH's broadcast over the stage: each new state from the app (not over the pages, not in the game's menus)
     local on_stage = world_name and not world_name:find("MainMenu", 1, true)
+    -- the school's FREE ROAM in the world: the game's own props on its roads, the marks over them (world.lua; on a stage
+    -- only, each new state from the app)
+    if world_mod and (state.rev ~= menu.world_rev or not on_stage) then
+        menu.world_rev = state.rev
+        local okw, ew = pcall(world_mod.tick, on_stage and state.data.world or nil, world_name)
+        if not okw then print("[ACRDailyApp] world: " .. tostring(ew) .. "\n") end
+    end
     if on_stage and frame % 15 == 0 then                 -- (not over the game's PAUSE menu: looked at 4 times a second)
         local ok, p = pcall(function()
             return StaticFindObject("/Script/Engine.Default__GameplayStatics"):IsGamePaused(UEHelpers.GetWorld())
         end)
         menu.paused = ok and p == true
     end
+    -- (the free camera leaves the mouse alone meanwhile, its arrow shown: freecam.lua)
+    _G.ACRDAILY_MOUSE_BUSY = shown or menu.paused or chatbox ~= nil or rawget(_G, "ACRDAILY_TYPING") or nil
+    if on_stage then pcall(screen_tell, t) end
     local want_ov = on_stage and not shown and not menu.paused and state.data.overlay or nil
     if state.rev ~= menu.ov_rev or (want_ov == nil) ~= (ov == nil) then
         menu.ov_rev = state.rev
+        local t_ov = os.clock()
         pcall(overlay, want_ov)
+        note("overlay", t_ov)
     end
     -- RANKED's chat on the stage: T to write, Page Up / Down to scroll back (chat_tick); or a click on it (its button
     -- "chat:open" in the overlay: the overlay then lets the mouse through to its buttons alone)
@@ -1720,7 +1808,7 @@ function M.tick(t)
             b.pressed = p
         end
     end
-    pcall(chat_tick, t, key, chat_on, quiz ~= nil)
+    pcall(chat_tick, t, key, chat_on, quiz ~= nil, state.data and state.data.chat_up)
     -- ... and its keys (the keyboard's arrows: the driver before / after, the camera; Enter: the spectator menu)
     if want_ov and not chatbox and (key == "LEFT_ARROW" or key == "RIGHT_ARROW" or key == "UP_ARROW" or
                                     key == "DOWN_ARROW" or key == "RETURN" or key == "F") then

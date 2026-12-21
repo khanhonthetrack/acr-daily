@@ -221,3 +221,28 @@ class Unpacking(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class CardWidth(unittest.TestCase):
+    """#155 (nemethr, 18 Dec 2026): DOWNLOADS › LIVERIES, the cards in the queue (a bar and CANCEL on them) grew to
+    about 380 px and pushed the next one out of the window: a progress bar is a canvas, which asks for Tk's default
+    width unless told."""
+
+    def test_a_bar_asks_for_no_width_of_its_own(self):
+        import tkinter as tk
+        from acr_daily.launcher import Bar
+        try:
+            root = tk.Tk()
+        except tk.TclError:
+            self.skipTest('no display')
+        try:
+            root.withdraw()
+            card = tk.Frame(root)
+            tk.Label(card, text='x', width=20).pack()
+            card.update_idletasks()
+            before = card.winfo_reqwidth()
+            Bar(card, h=6).pack(fill='x', side='bottom')
+            card.update_idletasks()
+            self.assertEqual(card.winfo_reqwidth(), before, 'the card as wide as before its bar')
+        finally:
+            root.destroy()

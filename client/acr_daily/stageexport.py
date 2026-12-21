@@ -31,7 +31,7 @@ import time
 import urllib.request
 import zipfile
 
-from . import USER_AGENT, settings
+from . import USER_AGENT, dlfolder, settings
 
 WORKER = os.path.join('_internal', 'wrcg2acr-worker.exe')
 TOOL_EXE = 'Sando-Rally-Stage-Export-Tool.exe'
@@ -141,7 +141,7 @@ def tool_of(path):
 def _places():
     """Where a player keeps a tool they downloaded: their own folders (3 deep), each drive's top (2 deep)."""
     home = os.path.expanduser('~')
-    out = [(os.path.join(home, n), 3) for n in ('Downloads', 'Desktop', 'Documents')] + [(home, 1), (settings.DIR, 2)]
+    out = [(os.path.join(home, n), 3) for n in ('Downloads', 'Desktop', 'Documents')] + [(home, 1), (dlfolder.root(), 2)]
     if os.name == 'nt':
         out += [(d, 2) for d in _fixed_drives()]
     return out
@@ -237,6 +237,16 @@ def find_tool_zip(places=None):
     return next((p for _t, p in sorted(found, reverse=True) if zip_has_tool(p)), None)
 
 
+# Sando's tool's zip, as the server's catalogue names it (server src/community.js STAGE_EXPORTER.base.download): the app's
+# own copy of the address, for a PC whose catalogue and installed sets name none (ACR DAILY London alone and the school,
+# Uzu Rally Lab, 18 Dec 2026: no one stage list could be made, the school's rows were lost). Checked byte for byte.
+BASE_DOWNLOAD = {'name': 'Sando-Rally-Stage-Export-Tool-0.3.7.zip',
+                 'url': 'https://web.archive.org/web/20261104103223id_/https://sandorally.com/downloads/'
+                        'Sando-Rally-Stage-Export-Tool-0.3.7.zip',
+                 'size': 84427633,
+                 'sha256': '2b54bcc50e5fe308782684254d56227108120cee30171e33bfcf79f55dc446ce'}
+
+
 def fetch_tool(dl, progress=None, timeout=60):
     """Sando's tool's zip, downloaded from the catalogue's copy of it (its exporter's base.download: {url, name, size,
     sha256}) into the app's folder and checked against its size and SHA-256 -> the zip's path. progress(done, total).
@@ -245,7 +255,7 @@ def fetch_tool(dl, progress=None, timeout=60):
     if not url.startswith('https://') or not re.fullmatch(r'[0-9a-f]{64}', (dl or {}).get('sha256') or ''):
         raise ExportError('checksum', 'not a download of a known file: %s' % url)
     name = re.sub(r'[^\w.() -]', '_', os.path.basename(dl.get('name') or '')) or 'Sando-Rally-Stage-Export-Tool.zip'
-    path = os.path.join(settings.DIR, 'community', name)
+    path = dlfolder.path('community', name)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     size, done, h = int(dl.get('size') or 0), 0, hashlib.sha256()
     try:
@@ -266,7 +276,7 @@ def fetch_tool(dl, progress=None, timeout=60):
             pass
         if isinstance(e, ExportError):
             raise
-        raise ExportError('space', settings.DIR) if _full(e) else ExportError('download', str(e))
+        raise ExportError('space', dlfolder.root()) if _full(e) else ExportError('download', str(e))
     if (size and done != size) or h.hexdigest() != dl['sha256']:
         os.remove(path + '.part')
         raise ExportError('checksum', "Sando's tool isn't the expected file")
@@ -279,7 +289,7 @@ def unpack_tool(zip_path, progress=None):
     tool's folder. Every name must stay inside that folder. Raises ExportError('notool') for a zip without the tool,
     ExportError('files') for one that can't be unpacked."""
     name = re.sub(r'[^\w.() -]', '_', os.path.splitext(os.path.basename(zip_path))[0]) or 'Stage Export Tool'
-    dest = os.path.join(settings.DIR, 'tools', name)
+    dest = dlfolder.path('tools', name)
     tmp = dest + '.part'
     shutil.rmtree(tmp, ignore_errors=True)
     try:
@@ -309,7 +319,7 @@ def unpack_tool(zip_path, progress=None):
         raise
     except (zipfile.BadZipFile, OSError) as e:
         shutil.rmtree(tmp, ignore_errors=True)
-        raise ExportError('space', settings.DIR) if _full(e) else ExportError('files', str(e))
+        raise ExportError('space', dlfolder.root()) if _full(e) else ExportError('files', str(e))
     shutil.rmtree(dest, ignore_errors=True)
     os.replace(tmp, dest)
     found = tool_of(dest)
@@ -499,7 +509,7 @@ def fetch_addon(ex, timeout=60):
         raise ExportError('checksum', 'not an archive of a commit: %s' % url)
     if release and not re.fullmatch(r'[0-9a-f]{64}', str(ex.get('zipSha256') or '')):
         raise ExportError('checksum', 'a release zip without its SHA-256: %s' % url)
-    path = os.path.join(settings.DIR, 'community', 'stage-exporter-%s.zip' % ex['commit'][:12])
+    path = dlfolder.path('community', 'stage-exporter-%s.zip' % ex['commit'][:12])
     os.makedirs(os.path.dirname(path), exist_ok=True)
     try:
         h = hashlib.sha256()

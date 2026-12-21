@@ -9,7 +9,8 @@ The app's window: sign in with Steam, your name, flag, team and credits, PLAY (s
 front), WHAT'S NEW, DOWNLOADS (the download manager: commentary languages, community tracks and cars, liveries and the licences' stages, done
 one after another with how far each is, the game not needed: `downloads.py`; liveries picked by car. The in-game pages only
 send there, GET IT IN THE APP (`InGameApp.downloads(tab)`), but for liveries and what DRIVE needs: a missing track it asked for
-goes at once beside the line, `Downloads.beside`), the version and an UPDATE button when there is one, and a thank-you bar for the people
+goes at once beside the line, `Downloads.beside`; CHANGE FOLDER keeps them on another drive, what is there already moved along:
+`dlfolder.py`), the version and an UPDATE button when there is one, and a thank-you bar for the people
 who support ACR Daily on Buy Me a Coffee (`client/acr_daily/launcher.py`, `supporters.py`). The steps it shows are the
 whole set-up: press PLAY, go to MULTIPLAYER in the game's main menu, press the ACR DAILY tile.
 
@@ -25,7 +26,7 @@ DLL the game is using, so if the game was already running, the mod starts with t
 |---|---|
 | HOME | A photo tile for each part, with what's new or waiting for you. |
 | EVENTS | DAILIES (SS1, SS2 and the CODRIVER daily, each a card with DRIVE and the times) and TIME TRIAL. |
-| MULTIPLAYER | RANKED (the series, your session, the start list and queues, RESULTS, WATCH LIVE), CUSTOM and CODRIVER (casual lobbies). |
+| MULTIPLAYER | RANKED (the series, your session, the start list and queues, RESULTS, WATCH LIVE), CUSTOM, CODRIVER (casual lobbies) and PARTY (people taking turns on this PC: [party-mode.md](party-mode.md)). |
 | ONLINE RALLIES | RALLIES (rallies and championship rounds in one list, with filters), 1V1 and CUPS. |
 | CAREER | LICENCE (75 tests) and ROAD TO PRO (coming soon). |
 | WATCH | LIVE, REPLAY and INTERVIEWS. |
