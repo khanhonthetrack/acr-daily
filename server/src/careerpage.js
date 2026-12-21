@@ -12,7 +12,7 @@
 import { shell } from './leaguepages.js';
 import { t, tq } from './i18n.js';
 import { rulesOut } from './career.js';
-import { CAREER, PRESEASON, PRESEASON_STAGES, ROTATIONS, rallyAt, rallyName, rallyWindow, routeSlots, seasonAt, sideCalendar, SIDES, targetOf } from './careerdata.js';
+import { CAREER, PRESEASON, PRESEASON_STAGES, ROTATIONS, TWISTS, rallyAt, rallyName, rallyWindow, routeSlots, seasonAt, sideCalendar, SIDES, targetOf } from './careerdata.js';
 import { WEATHER } from './conditions.js';
 import { MENU_NAMES } from './stages.js';
 import { epochOf } from './careerhooks.js';
@@ -73,6 +73,8 @@ const CSS = `<style>
 .sd b{display:block;margin-top:8px;font:700 22px/1.05 'Barlow Condensed',sans-serif;text-transform:uppercase}
 .sd .d{font-size:12px;color:#a1a1aa;margin-top:3px}.sd p{font-size:13px;color:#d4d4d8;line-height:1.45;margin:8px 0 0}
 .sd .pay{font-size:13px;color:#30D158;font-weight:600;margin-top:6px}
+.sd .tw{margin-top:8px;padding:6px 8px;border-left:3px solid #FF9F0A;background:rgba(255,159,10,.08);font:700 13px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#FF9F0A}
+.sd .tw i{display:block;font:400 12px/1.4 Barlow,sans-serif;letter-spacing:0;text-transform:none;color:#d4d4d8;font-style:normal;margin-top:2px}
 .ry{background:#000;border:1px solid #2b2b31;overflow:hidden}
 .ry .pic{position:relative;aspect-ratio:16/10;background-size:cover;background-position:center}
 .ry .pic:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.1) 30%,rgba(0,0,0,.85))}
@@ -224,7 +226,8 @@ export function careerPage(env, now = Date.now(), on = true) {
     const on = now >= x.opens && now < x.closes;
     const when = `<span data-t="${x.opens}"></span> – <span data-t="${x.closes - 1}"></span>`;
     return `<div class="sd${on ? ' now' : ''}"><span class="tag">${esc(t(SIDES[x.kind].name))}${on ? ' · ' + esc(t('Open now')) : ''}</span>
-      <b>${esc(t(x.rally))}</b><div class="d">${esc(t('Week {0}', x.week))} · ${when}</div>
+      <b>${(x.places || [x.rally]).map((c) => esc(t(c))).join(' · ')}</b><div class="d">${esc(t('Week {0}', x.week))} · ${when}</div>
+      ${x.twist ? `<div class="tw">${esc(t('Twist: {0}', t(TWISTS[x.twist].name)))}<i>${esc(t(TWISTS[x.twist].about))}</i></div>` : ''}
       <p>${esc(t(sideOf[x.kind].about))}</p><div class="pay">${esc(t('Rookie: {0}', sideOf[x.kind].pay.rookie))}</div></div>`;
   }).join('');
 
@@ -322,7 +325,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   <section class="sec"><h2>${esc(t('This season'))} · ${esc(s.name)}</h2>
     <p class="lead">${esc(t('Rallies run in weeks 1-2, 4-5, 7-8 and 10-11, with the same stages for every championship. The Season Finale runs in week 12 and pays double prize money and 1.5x points. Week 13 is the off-season, when new cars and sponsor offers come out. You see a stage for the first time when you drive it.'))}</p>
     <div class="rallies">${rallies}</div>
-    <p class="lead" style="margin-top:18px">${esc(t('Side events in the off weeks. Test Day, Fan Show and Sponsor Day are open all week, Weekend Warriors from Friday to Sunday. You drive a historic car of your tier\'s class, your own or borrowed for {0} of its price per event. They pay money, no points. Hardcore Mode, and damage carries over.', pct(R.econ.historicRentShare)))}</p>
+    <p class="lead" style="margin-top:18px">${esc(t('Side events in the off weeks, each across two or three countries: the Surface Test, the Night Show and a sponsor\'s Tour are open all week, the Weekend Double from Friday to Sunday, and one of them a season has a twist. You drive a historic car of your tier\'s class, your own or borrowed for {0} of its price per event. They pay money, no points. Hardcore Mode, and damage carries over.', pct(R.econ.historicRentShare)))}</p>
     <div class="sides">${sides}</div></section></div>
 
   <div class="tp" id="t-ladder">

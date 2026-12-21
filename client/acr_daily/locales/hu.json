@@ -3917,5 +3917,16 @@
  "Until Season 1 starts on %s you have what you earn: your licence medals and the Warm-Up. Then you get your start money: %s in Rookie, more if your driver rating places you in a higher tier (up to %s in World).": "Amíg az 1. szezon el nem indul (%s), annyid van, amennyit keresel: a licencérmeid és a Warm-Up. Utána megkapod az induló pénzed: %s a Rookie-ban, több, ha a versenyzői értékszámod magasabb szintre helyez (a World-ben akár %s).",
  "When Season 1 starts you get your start money: %s in Rookie, more if your driver rating places you in a higher tier.": "Az 1. szezon kezdetekor megkapod az induló pénzed: %s a Rookie-ban, több, ha a versenyzői értékszámod magasabb szintre helyez.",
  "Last rally your rival didn't drive: you finished, so you beat them.": "Az előző ralin a riválisod nem indult: te befejezted, így legyőzted.",
- "Not started yet. If they don't drive this rally, finish it and you beat them.": "Még nem indult. Ha nem indul ezen a ralin, fejezd be, és legyőzöd."
+ "Not started yet. If they don't drive this rally, finish it and you beat them.": "Még nem indult. Ha nem indul ezen a ralin, fejezd be, és legyőzöd.",
+ "SURFACE TEST": "BURKOLATTESZT",
+ "NIGHT SHOW": "ÉJSZAKAI SHOW",
+ "SPONSOR TOUR": "SZPONZORI TÚRA",
+ "WEEKEND DOUBLE": "WEEKEND DOUBLE",
+ "REVERSE RUN": "FORDÍTOTT IRÁNY",
+ "WEATHER GAMBLE": "IDŐJÁRÁS-RULETT",
+ "DAWN TO DUSK": "HAJNALTÓL ALKONYIG",
+ "The same road driven both ways.": "Ugyanaz az út mindkét irányban.",
+ "The same stage twice: dry, then turning wet on the way.": "Ugyanaz a szakasz kétszer: szárazon, aztán útközben vizes lesz.",
+ "The same stage at 07:00, 13:00 and 19:00.": "Ugyanaz a szakasz 07:00-kor, 13:00-kor és 19:00-kor.",
+ "TWIST: %s": "CSAVAR: %s"
 }

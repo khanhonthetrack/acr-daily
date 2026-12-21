@@ -220,7 +220,7 @@ are hidden until a driver's DRIVE; the results show as they come in.
 ### Superrally
 
 The user, 14 Dec 2026: "Is it possible to do superrally if someone retires on the stage?" Yes: a driver who retires on a
-stage of a championship rally (or a side event; Weekend Warriors too) may **rejoin once, at the next Service
+stage of a championship rally (or a side event; the Weekend Double too) may **rejoin once, at the next Service
 Park, or else at the Power Stage** (`CAREER_RULES.superrally`: 30; `leagues.js` `superrallyAt`, `leaguesapi.js` action
 `superrally`).
 
@@ -494,7 +494,7 @@ only take part once ...). But they are not included in the championship standing
 (`server/src/careerdata.js` `SIDES`, `sideCalendar`; `server/src/careersides.js`.)
 
 Each off week has one of three single-player events, in an order drawn for the season, open from its Tuesday to the
-next; one of the three weeks (drawn too) also has **Weekend Warriors**, open its Friday to its Sunday. All are career events of the driver's own
+next; one of the three weeks (drawn too) also has the **Weekend Double**, open its Friday to its Sunday (Weekend Warriors until 21 Dec 2026). All are career events of the driver's own
 championship, driven in **the tier's historic class** (the user: "have historic events instead"; `HISTORIC`, `eventCarOf`):
 a historic car of the driver's own (bought, won or borrowed: the newest of the class; the championship car stays the active
 one), Hardcore Mode with no respawn, the car's damage in and out, the Service Park by the minute, a DNF's truck paid.
@@ -503,14 +503,24 @@ Nothing is paid to enter; a borrowed historic car costs **10 % of its price** an
 your own (encourages to buy more cars)"): a Rookie's Mini €1,400, most of what the event pays. None counts in the standings (the
 events have no season). The pay is × the tier's M (Rookie's below).
 
-**Where** (the user, 21 Dec 2026: "why 3 times sweden? Maybe try different countries, mix it up"): a season's side events are each in a country none of the others is in, and never the country of the championship rally just before or after them (`sideCalendar`: the first way, in an order drawn for the season, that fits every event; Winter 2027: Test Day Wales, Weekend Warriors Greece, Fan Show Monte Carlo, Sponsor Day Sweden).
+**Across countries** (the user, 21 Dec 2026: "i expected events similar to gravel shakedown, where you could have rallies
+with 4 stages, 2 here, 2 there, more experimental"; four layouts and three twists, all approved): each event's legs are in
+different countries, a Service Park between them unless said otherwise. Across a season the countries are spread (the
+least used first), kept from the country of the championship rally just before or after where the spread allows (a
+neighbour weighs as one and a half uses: every season has at least four countries, none more than three times).
+`SIDES[kind].legs`, `sideLegs`, `careersides.js sideStages`.
 
 | Event | What | Pays (Rookie) |
 |---|---|---|
-| **Test Day** | 3 stages: a team's test programme. | €350 a stage finished (a DNF keeps the stages before it), €600 more for a car back with no part under 80 %. |
-| **Fan Show** | 2 short stages (14 km at most), in front of the crowds. | An appearance fee of €1,100, and €1,200 / €700 / €400 to the three fastest career drivers. |
-| **Sponsor Day** | 3 stages hosted by a sponsor who looks at the tier (its name on the event: *Nordlys Tyres Day · Wales*). | €1,600 to finish. |
-| **Weekend Warriors** | 4 stages, single player like the others, open from its **Friday 00:00 to its Monday 00:00 UTC** (a live Weekend Friendly at two set times until 15 Dec 2026: the user wanted no synced event). | €400 to finish, and €4,000 split 40-25-15-10-6-4 % among the career finishers. |
+| **Surface Test** | 2 stages on tarmac (Monte Carlo or Alsace), a Service Park, 2 on gravel (Wales or Greece). | €350 a stage finished (a DNF keeps the stages before it), €600 more for a car back with no part under 80 %. |
+| **Night Show** | 2 short stages (8 km at most) at 21:00 and 22:30, one in each of two countries, back to back. | An appearance fee of €1,100, and €1,200 / €700 / €400 to the three fastest career drivers. |
+| **Sponsor Tour** | A road trip: 1 stage in each of 3 countries, no Service Park on the way; hosted by a sponsor who looks at the tier (*Nordlys Tyres Tour · Sweden · Alsace · Greece*). | €1,600 to finish, €500 more for a car with no part under 50 %. |
+| **Weekend Double** | Open its Friday to its Sunday: in one country a short stage, a long one and the short one again (the Gravel Shakedown's shape), a Service Park, then a Power Stage in another country. | €400 to finish, €4,000 split 40-25-15-10-6-4 % among the career finishers, and €300 / €200 / €100 to the three fastest on the Power Stage. |
+
+**The twist** (one a season, drawn; never on the Night Show): the event's first leg is driven another way, in the same
+country, the rest as usual. **Reverse Run**: a road, then the same road the other way (the game's Forward/Reverse pair;
+none: a Weather Gamble). **Weather Gamble**: the same stage twice, dry, then turning wet on the way (the game's dynamic
+weather: rain, snow in Sweden). **Dawn to Dusk**: the same stage at 07:00, 13:00 and 19:00 (the next leg on the next day).
 
 A DNF in any of them costs the truck. They are made a week before they open, one kind each run of
 the cron (`makeSides`). `GET /api/career` lists the season's (`sides`: each
@@ -520,7 +530,7 @@ with its pay in words, its event, the driver's result); the rules
 ## Calendar
 
 `GET /career/cal/<steam id>.ics` (`server/src/careercal.js`): an iCalendar feed of the driver's championship, this season
-and the next (the rallies, the Finale, the side events with Weekend Warriors, the off-season), a reminder a day before a rally closes; it follows the driver (promoted or relegated, the feed changes
+and the next (the rallies, the Finale, the side events with the Weekend Double, the off-season), a reminder a day before a rally closes; it follows the driver (promoted or relegated, the feed changes
 with them). `/career/cal.ics` is everyone's. The app's CALENDAR and the website give **Add to Google Calendar**
 (`calendar.google.com/calendar/r?cid=webcal://...`), **Add to Outlook** (`outlook.live.com/calendar/0/addfromweb?url=...`),
 webcal for Apple's and the rest, and a download (a copy that never changes). Google and Outlook look at a followed

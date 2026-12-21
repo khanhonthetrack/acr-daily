@@ -16,6 +16,7 @@
 
 import { CARS, carByName } from './cars.js';
 import { RALLY_WEATHER } from './conditions.js';
+import { N_ } from './i18n.js';
 
 const DAY = 86400000;
 // ROAD TO PRO (the user, 14 Dec 2026): "Make it 12 weeks a season (last week is a special week event to get money as
@@ -92,92 +93,116 @@ export const rallyAt = (s, t) => {
 // as the others (it was a live Weekend Friendly at two set times until 15 Dec 2026).
 // Every one is a career event: the career car, Hardcore Mode with no respawn, its damage in and out, a DNF's truck paid;
 // none counts in the standings (no season). pay: € × the tier's M.
+// Each across countries, as the World Rally Series' Gravel Shakedown (the user, 21 Dec 2026: "i expected events similar to
+// gravel shakedown, where you could have rallies with 4 stages, 2 here, 2 there, more experimental"; then, asked, all four
+// and the three twists approved). legs: the countries in order, each its stages; a Service Park before each leg (park:
+// false, none: the stages back to back). surface: a leg's country of that surface; shake: short, long, the short again.
 export const SIDES = {
-  test: { name: 'Test Day', stages: 3,
-    about: 'Paid for each stage you finish, with a bonus if the car comes back with little damage.',
+  test: { name: N_('Surface Test'), stages: 4, legs: [{ n: 2, surface: 'tarmac' }, { n: 2, surface: 'gravel' }],
+    about: N_('Two stages on tarmac, a Service Park, then two on gravel. Paid for each stage you finish, with a bonus if the car comes back with little damage.'),
     pay: { stage: 350, clean: 600 } },
-  fanshow: { name: 'Fan Show', stages: 2, maxKm: 14,
-    about: 'Two short stages. A fee for taking part, and a prize for the three fastest drivers.',
+  fanshow: { name: N_('Night Show'), stages: 2, maxKm: 8, night: true, legs: [{ n: 1 }, { n: 1, park: false }],
+    about: N_('Two short stages at night, one in each of two countries, back to back. A fee for taking part, and a prize for the three fastest drivers.'),
     pay: { appearance: 1100, crowd: [1200, 700, 400] } },
-  sponsor: { name: 'Sponsor Day', stages: 3,
-    about: 'Finish the event to get paid.',
-    pay: { appearance: 1600 } },
+  sponsor: { name: N_('Sponsor Tour'), stages: 3, legs: [{ n: 1 }, { n: 1, park: false }, { n: 1, park: false }],
+    about: N_('A road trip: one stage in each of three countries, with no Service Park on the way. Paid to finish, more if the car arrives with no part under 50 %.'),
+    pay: { appearance: 1600, clean: 500, cleanLife: 50 } },
   // (the user, 15 Dec 2026: "Remove weekend friendly synced event. Just a weekend 2-3 day event": no live session, no
   // times to keep; days: open from that day of its week (0: its Tuesday) to that one, Friday 00:00 to Monday 00:00 UTC)
-  weekend: { name: 'Weekend Warriors', stages: 4, days: [3, 6],
-    about: 'Four stages, open Friday to Sunday. Prize money for the fastest drivers.',
-    pay: { startMoney: 400, purse: 4000, split: [40, 25, 15, 10, 6, 4] } },
+  weekend: { name: N_('Weekend Double'), stages: 4, days: [3, 6], legs: [{ n: 3, shake: true }, { n: 1, power: true }],
+    about: N_('Open Friday to Sunday. In one country a short stage twice around a long one, then a Power Stage in another. Prize money for the fastest, and a bonus for the three fastest on the Power Stage.'),
+    pay: { startMoney: 400, purse: 4000, split: [40, 25, 15, 10, 6, 4], power: [300, 200, 100] } },
 };
+// the countries by surface (a Surface Test's legs)
+export const SURFACES = { tarmac: ['Monte Carlo', 'Alsace'], gravel: ['Wales', 'Greece'] };
+// The twists, one a season on one of its side events (not the Night Show): its first leg's stages instead of the usual,
+// in the same country.
+export const TWISTS = {
+  reverse: { name: N_('Reverse Run'), about: N_('The same road driven both ways.') },
+  gamble: { name: N_('Weather Gamble'), about: N_('The same stage twice: dry, then turning wet on the way.') },
+  dusk: { name: N_('Dawn to Dusk'), about: N_('The same stage at 07:00, 13:00 and 19:00.') },
+};
+/** A side event's legs as driven: its twist's first leg in place of the usual one. -> [{n, ...}] */
+export const sideLegs = (x) => SIDES[x.kind].legs.map((l, i) => (i === 0 && x.twist ? { ...l, n: x.twist === 'dusk' ? 3 : 2, shake: false, twist: x.twist } : l));
+/** How many stages a side event has. */
+export const sideStageCount = (x) => sideLegs(x).reduce((a, l) => a + l.n, 0);
 export const SIDE_KINDS = ['test', 'fanshow', 'sponsor'];
 export const OFF_WEEKS = [3, 6, 9];
-/** A season's side events (the same on every look): [{kind, week, opens, closes, rally, sponsor (a Sponsor Day's key),
- *  }] in calendar order. tierIndex: a Sponsor Day's sponsor is one who
- *  looks at that tier (null: drawn from all, the season's plan). */
+/** A season's side events (the same on every look): [{kind, week, opens, closes, places ([country...], a leg each),
+ *  rally (the places, ' · ' between), twist (one event a season: TWISTS' key), sponsor (a Sponsor Tour's key)}] in
+ *  calendar order. tierIndex: a Sponsor Tour's sponsor is one who looks at that tier (null: drawn from all, the
+ *  season's plan). */
 export function sideCalendar(s, ti = null) {
   const rand = seeded(`sides:${s.index}`);
   const order = shuffle(SIDE_KINDS, rand);
   const weekendWeek = OFF_WEEKS[Math.floor(rand() * OFF_WEEKS.length)];
   const rot = ROTATIONS[s.quarter];
   const out = [];
-  // the places (the user, 21 Dec 2026, of a season with three in Sweden: "this schedule is so stupid. why 3 times
-  // sweden? Maybe try different countries, mix it up"): each side event of a season in a country none of the others
-  // is in, and where it can be, not the one of the championship rally just before or after it. All of them at once: the
-  // first way, in an order drawn for the season (the same on every look), that fits every event (one at a time, the
-  // last could be left only its own rallies' countries: Spring 2027's week 9).
-  const places = shuffle(rot, seeded(`sides:${s.index}:places`));
-  const weeks = OFF_WEEKS.flatMap((w) => (w === weekendWeek ? [w, w] : [w]));
-  const nearOf = (week) => {
-    const next = CAREER.rallyWeeks.findIndex((w) => w > week), last = next < 0 ? rot.length - 1 : next - 1;
-    return new Set([rot[next < 0 ? rot.length - 1 : next], rot[Math.max(0, last)]]);
-  };
-  const fit = (strict) => {
-    const pick = [];
-    const go = (k) => {
-      if (k === weeks.length) return true;
-      for (const c of places) {
-        if (pick.includes(c) || (strict && nearOf(weeks[k]).has(c))) continue;
-        pick.push(c);
-        if (go(k + 1)) return true;
-        pick.pop();
-      }
-      return false;
-    };
-    return go(0) ? pick : null;
-  };
-  const chosen = fit(true) || fit(false) || weeks.map((_, k) => places[k % places.length]);
-  let at = 0;
-  const where = () => chosen[at++];
   OFF_WEEKS.forEach((week, i) => {
     const kind = order[i % order.length];
     const opens = s.starts + (week - 1) * 7 * DAY, closes = Math.min(s.ends, opens + 7 * DAY);
     const pick = shuffle(SPONSORS.filter((x) => ti == null || x.tier <= ti), seeded(`sides:${s.index}:${week}:sponsor`))[0];
-    out.push({ kind, week, opens, closes, rally: where(week), ...(kind === 'sponsor' ? { sponsor: pick.key } : {}) });
+    out.push({ kind, week, opens, closes, ...(kind === 'sponsor' ? { sponsor: pick.key } : {}) });
     if (week === weekendWeek) {
       const [d0, d1] = SIDES.weekend.days;
-      out.push({ kind: 'weekend', week, opens: opens + d0 * DAY, closes: Math.min(s.ends, opens + d1 * DAY), rally: where(week) });
+      out.push({ kind: 'weekend', week, opens: opens + d0 * DAY, closes: Math.min(s.ends, opens + d1 * DAY) });
     }
   });
+  // the places (the user, 21 Dec 2026: "why 3 times sweden? Maybe try different countries, mix it up"; then each event
+  // across countries): an event's legs each in another country; where it can be, none the country of the championship
+  // rally just before or after it; across the season, each country as little as it can be (the least used first, in an
+  // order drawn for the season, the same on every look). A Surface Test's legs: a tarmac country, then a gravel one.
+  const order2 = shuffle(rot, seeded(`sides:${s.index}:places`));
+  const used = new Map(rot.map((c) => [c, 0]));
+  const nearOf = (week) => {
+    const next = CAREER.rallyWeeks.findIndex((w) => w > week), last = next < 0 ? rot.length - 1 : next - 1;
+    return new Set([rot[next < 0 ? rot.length - 1 : next], rot[Math.max(0, last)]]);
+  };
+  for (const x of out) {
+    const near = nearOf(x.week), mine = [];
+    for (const leg of SIDES[x.kind].legs) {
+      const pool = order2.filter((c) => !mine.includes(c) && (!leg.surface || SURFACES[leg.surface].includes(c)));
+      // (a neighbour's country weighs as one and a half uses: kept away from it, but never so far that a country sits
+      // out the season; Winter 2036, weighed as ten, had no Sweden and no Wales at all)
+      const score = (c) => (near.has(c) ? 1.5 : 0) + used.get(c);
+      const c = [...pool].sort((a, b) => score(a) - score(b) || order2.indexOf(a) - order2.indexOf(b))[0];
+      mine.push(c);
+      used.set(c, used.get(c) + 1);
+    }
+    x.places = mine;
+    x.rally = mine.join(' · ');
+  }
+  // the twist: one event a season (not the Night Show), drawn with it
+  const tw = seeded(`sides:${s.index}:twist`);
+  const can = out.filter((x) => x.kind !== 'fanshow');
+  const on = can[Math.floor(tw() * can.length)];
+  if (on) on.twist = Object.keys(TWISTS)[Math.floor(tw() * Object.keys(TWISTS).length)];
   return out;
 }
-/** A side event's name: "Test Day · Wales", "Kestrel Fuels Day · Greece", "Weekend Warriors · Sweden". */
-export const sideName = (x, slot = null) => [x.kind === 'sponsor' && sponsorOf(x.sponsor) ? `${sponsorOf(x.sponsor).name} Day` : SIDES[x.kind].name,
+/** A side event's name: "Surface Test · Alsace · Wales", "Kestrel Fuels Tour · Sweden · Alsace · Greece". */
+export const sideName = (x, slot = null) => [x.kind === 'sponsor' && sponsorOf(x.sponsor) ? `${sponsorOf(x.sponsor).name} Tour` : SIDES[x.kind].name,
   x.rally, ...(slot ? [slot.name] : [])].join(' · ');
 /** What a side event pays a driver (€, before the tier's M is applied by sidePay's caller: here with it). f: {finished,
  *  stagesDone, minLife, pos (among the career finishers), finishers}. -> [{kind, amount, note}] */
 export function sidePay(kind, tierId, f, purse = null) {
   const m = M(tierId), p = SIDES[kind].pay, out = [];
+  const n = SIDES[kind].name;
   if (kind === 'test') {
-    if (f.stagesDone) out.push({ kind: 'side', amount: p.stage * m * f.stagesDone, note: `Test Day, ${f.stagesDone} stage${f.stagesDone === 1 ? '' : 's'}` });
-    if (f.finished && (f.minLife == null || f.minLife >= 80)) out.push({ kind: 'side', amount: p.clean * m, note: 'Test Day, the car in one piece' });
+    if (f.stagesDone) out.push({ kind: 'side', amount: p.stage * m * f.stagesDone, note: `${n}, ${f.stagesDone} stage${f.stagesDone === 1 ? '' : 's'}` });
+    if (f.finished && (f.minLife == null || f.minLife >= 80)) out.push({ kind: 'side', amount: p.clean * m, note: `${n}, the car in one piece` });
   } else if (kind === 'fanshow' && f.finished) {
-    out.push({ kind: 'side', amount: p.appearance * m, note: 'Fan Show appearance' });
-    if (f.pos && f.pos <= p.crowd.length) out.push({ kind: 'prize', amount: p.crowd[f.pos - 1] * m, note: `Fan Show P${f.pos}` });
+    out.push({ kind: 'side', amount: p.appearance * m, note: `${n} appearance` });
+    if (f.pos && f.pos <= p.crowd.length) out.push({ kind: 'prize', amount: p.crowd[f.pos - 1] * m, note: `${n} P${f.pos}` });
   } else if (kind === 'sponsor' && f.finished) {
-    out.push({ kind: 'side', amount: p.appearance * m, note: 'Sponsor Day' });
+    out.push({ kind: 'side', amount: p.appearance * m, note: n });
+    // (the sponsor's car back in one piece: no part under 50 % at the end of the trip)
+    if (f.minLife == null || f.minLife >= p.cleanLife) out.push({ kind: 'side', amount: p.clean * m, note: `${n}, the car in one piece` });
   } else if (kind === 'weekend' && f.finished) {
-    out.push({ kind: 'side', amount: p.startMoney * m, note: 'Weekend Warriors' });
+    out.push({ kind: 'side', amount: p.startMoney * m, note: n });
     const share = f.pos && f.pos <= p.split.length ? p.split[f.pos - 1] : 0;
-    if (share) out.push({ kind: 'prize', amount: Math.round((purse ?? p.purse * m) * share / 100), note: `Weekend Warriors P${f.pos}` });
+    if (share) out.push({ kind: 'prize', amount: Math.round((purse ?? p.purse * m) * share / 100), note: `${n} P${f.pos}` });
+    // (the Power Stage, the last stage: its three fastest)
+    if (f.powerPos && f.powerPos <= p.power.length) out.push({ kind: 'power', amount: p.power[f.powerPos - 1] * m, note: `${n}, Power Stage P${f.powerPos}` });
   }
   return out.filter((x) => x.amount > 0);
 }

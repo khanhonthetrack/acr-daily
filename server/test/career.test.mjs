@@ -12,7 +12,7 @@ import { careerApi, careerLeagues, careerTick, dealSeasonGroups, drawRally, endS
 import { CAREER, CHAMPS, champMoved, dealGroups, dealSeason, ECON, estimateOf, expectedPlace, finaleSlots, FINALE_POINTS, GROUPS, groupsFor,
   guidePrice, houseLots, inOffSeason, offerPay, offSeasonOf, pairRivals, patchUp, PRICES, promotionOf, purseOf, rallyAt, rallyWindow,
   recoveryOf, repairQuote, routeLoops, routeSlots, runOf, seasonAt, seasonByIndex, serviceRate, slotsOf, sponsorOffers, targetOf,
-  TIERS, weekIndex, careerWeather, seeded, ROTATIONS, OFF_WEEKS, sideCalendar, sideName, sidePay, SIDES, SPONSORS, PYRAMID, shareOf, START_MONEY } from '../src/careerdata.js';
+  TIERS, weekIndex, careerWeather, seeded, ROTATIONS, OFF_WEEKS, sideCalendar, sideName, sidePay, SIDES, sideStageCount, SURFACES, TWISTS, SPONSORS, PYRAMID, shareOf, START_MONEY } from '../src/careerdata.js';
 import { contextsOf, QUESTIONS, readAnswers, roundQuestions } from '../src/careerpress.js';
 import { calendarEvents, careerCalendar, icsOf } from '../src/careercal.js';
 import { makeSides } from '../src/careersides.js';
@@ -1050,7 +1050,9 @@ test('the off weeks\' side events: one of test day, fan show and sponsor day a w
   for (const x of plan) {
     assert.equal(x.opens, s.starts + (x.week - 1) * WEEK + (x.kind === 'weekend' ? 3 * DAY : 0));
     assert.equal(rallyAt(s, x.opens), null, 'no rally open that week');
-    assert.ok(ROTATIONS[s.quarter].includes(x.rally));
+    assert.ok(x.places.every((c) => ROTATIONS[s.quarter].includes(c)));
+    assert.equal(x.places.length, SIDES[x.kind].legs.length, x.kind);
+    assert.equal(x.rally, x.places.join(' · '));
   }
   // Weekend Warriors: no live session, open from its Friday 00:00 to its Monday 00:00 UTC, on the next rally's roads
   const f = plan.filter((x) => x.kind === 'weekend');
@@ -1058,18 +1060,23 @@ test('the off weeks\' side events: one of test day, fan show and sponsor day a w
   assert.deepEqual([new Date(f[0].opens).getUTCDay(), new Date(f[0].closes).getUTCDay()], [5, 1]);
   assert.equal(f[0].closes - f[0].opens, 3 * DAY);
   assert.equal(f[0].slots, undefined);
-  assert.equal(SIDES.weekend.name, 'Weekend Warriors');
-  // the places mixed (the user, 21 Dec 2026: "why 3 times sweden? ... mix it up"): a season's side events each in a
-  // country none of the others is in, never the one of the rally just before or after it (as far as the season allows),
-  // in every season; a sponsor day's sponsor one who looks at the tier
-  for (let i = 0; i < 12; i++) {
-    const p = sideCalendar(seasonByIndex(i)), rot = ROTATIONS[seasonByIndex(i).quarter];
-    assert.equal(new Set(p.map((x) => x.rally)).size, p.length, `season ${i}: ${p.map((x) => x.rally).join(', ')}`);
-    for (const x of p) {
-      const next = CAREER.rallyWeeks.findIndex((w) => w > x.week);
-      assert.ok(![rot[next], rot[next - 1]].includes(x.rally), `season ${i} week ${x.week}: ${x.rally} next to its rallies`);
-    }
+  assert.equal(SIDES.weekend.name, 'Weekend Double');
+  // across countries, as the Gravel Shakedown (the user, 21 Dec 2026: "rallies with 4 stages, 2 here, 2 there, more
+  // experimental"): each event's legs in different countries, a Surface Test's tarmac then gravel, the season's countries
+  // spread; one twist a season, never on the Night Show; a sponsor tour's sponsor one who looks at the tier
+  for (let i = 0; i < 40; i++) {
+    const p = sideCalendar(seasonByIndex(i));
+    for (const x of p) assert.equal(new Set(x.places).size, x.places.length, `season ${i}: ${x.rally}`);
+    const t = p.find((x) => x.kind === 'test');
+    assert.ok(SURFACES.tarmac.includes(t.places[0]) && SURFACES.gravel.includes(t.places[1]), `season ${i}: ${t.rally}`);
+    assert.ok(new Set(p.flatMap((x) => x.places)).size >= 4, `season ${i}: the countries spread`);
+    const tw = p.filter((x) => x.twist);
+    assert.equal(tw.length, 1, `season ${i}: one twist`);
+    assert.ok(tw[0].kind !== 'fanshow' && TWISTS[tw[0].twist]);
   }
+  assert.equal(sideStageCount({ kind: 'weekend' }), 4);
+  assert.equal(sideStageCount({ kind: 'weekend', twist: 'dusk' }), 4, 'the twist in place of short-long-short: 3, and the Power Stage');
+  assert.equal(sideStageCount({ kind: 'sponsor', twist: 'gamble' }), 4);
   assert.ok(sideCalendar(s, 0).find((x) => x.kind === 'sponsor').sponsor);
   assert.equal(SPONSORS.find((x) => x.key === sideCalendar(s, 0).find((y) => y.kind === 'sponsor').sponsor).tier, 0);
   // what each pays (× the tier's M): no points, money
@@ -1077,10 +1084,12 @@ test('the off weeks\' side events: one of test day, fan show and sponsor day a w
   assert.deepEqual(sidePay('test', 'club', { finished: false, stagesDone: 1, minLife: 20 }).map((p) => p.amount), [700]);
   assert.deepEqual(sidePay('fanshow', 'rookie', { finished: true, pos: 2 }).map((p) => p.amount), [1100, 700]);
   assert.deepEqual(sidePay('fanshow', 'rookie', { finished: true, pos: 4 }).map((p) => p.amount), [1100]);
-  assert.deepEqual(sidePay('sponsor', 'national', { finished: true }).map((p) => p.amount), [6400]);
+  assert.deepEqual(sidePay('sponsor', 'national', { finished: true, minLife: 60 }).map((p) => p.amount), [6400, 2000], 'and the car back in one piece');
+  assert.deepEqual(sidePay('sponsor', 'national', { finished: true, minLife: 40 }).map((p) => p.amount), [6400]);
   assert.deepEqual(sidePay('weekend', 'rookie', { finished: true, pos: 1 }).map((p) => p.amount), [400, 1600]);
+  assert.deepEqual(sidePay('weekend', 'rookie', { finished: true, pos: 2, powerPos: 1 }).map((p) => p.amount), [400, 1000, 300], 'the Power Stage too');
   assert.deepEqual(sidePay('weekend', 'rookie', { finished: false, pos: null }), []);
-  assert.equal(sideName({ kind: 'sponsor', sponsor: 'kestrel', rally: 'Wales' }), 'Kestrel Fuels Day · Wales');
+  assert.equal(sideName({ kind: 'sponsor', sponsor: 'kestrel', rally: 'Wales · Greece · Sweden' }), 'Kestrel Fuels Tour · Wales · Greece · Sweden');
 });
 
 test('a side event: made a week ahead in every championship, driven in a historic car of the tier\'s class, paid, never in the standings', async () => {
@@ -1110,7 +1119,7 @@ test('a side event: made a week ahead in every championship, driven in a histori
       JOIN league_events e ON e.id = r.event_id WHERE r.kind = 'side' AND r.side = ? AND r.champ = 'rookie-m'`).get(x.kind);
     assert.equal(ev.season_id, null, 'no season: never in the standings');
     assert.equal(ev.no, x.week);
-    assert.equal(JSON.parse(ev.stages).length, SIDES[x.kind].stages);
+    assert.equal(JSON.parse(ev.stages).length, sideStageCount(x));
     const rules = JSON.parse(ev.rules);
     assert.deepEqual([rules.hardcore, rules.respawn, rules.damage], [true, false, true]);
     if (x.kind === 'sponsor') assert.equal(ev.by, sideCalendar(s, 0).find((y) => y.kind === 'sponsor').sponsor);
@@ -1137,12 +1146,12 @@ test('a side event: made a week ahead in every championship, driven in a histori
     assert.equal(res[ANN].pos, 1);
     assert.equal(res[BEN].pos, 2);
     assert.equal(res[DRIVERS[2]].finished, 0);
-    const n = SIDES[x.kind].stages;
+    const n = sideStageCount(x);
     const want = {
       test: { [ANN]: 350 * n, [BEN]: 350 * n + 600 },
       fanshow: { [ANN]: 1100 + 1200, [BEN]: 1100 + 700 },
-      sponsor: { [ANN]: 1600, [BEN]: 1600 },
-      weekend: { [ANN]: 400 + 1600, [BEN]: 400 + 1000 },     // (start money, and the purse's 40 % and 25 %)
+      sponsor: { [ANN]: 1600 + 500, [BEN]: 1600 + 500 },     // (both cars back with no part under 50 %)
+      weekend: { [ANN]: 400 + 1600 + 300, [BEN]: 400 + 1000 + 200 },   // (start money, the purse's 40 % and 25 %, the Power Stage)
     }[x.kind];
     assert.equal(res[ANN].earned, want[ANN], x.kind);
     assert.equal(res[BEN].earned, want[BEN], x.kind);
@@ -1167,8 +1176,9 @@ test('Weekend Warriors: single player, open Friday to Sunday in every championsh
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM custom_events').get().n, 0, 'no live session');
   const evs = db.prepare(`SELECT e.* FROM career_rounds r JOIN league_events e ON e.id = r.event_id WHERE r.side = 'weekend'`).all();
   assert.equal(evs.length, CHAMPS.length);
-  assert.ok(evs.every((e) => e.opens === x.opens && e.closes === x.closes && e.season_id === null && JSON.parse(e.stages).length === 4));
-  assert.match(evs[0].name, /^Weekend Warriors · /);
+  assert.ok(evs.every((e) => e.opens === x.opens && e.closes === x.closes && e.season_id === null && JSON.parse(e.stages).length === sideStageCount(x)));
+  assert.match(evs[0].name, /^Weekend Double · /);
+  assert.ok(JSON.parse(evs[0].stages).at(-1).power, 'its last stage the Power Stage');
 });
 
 test('the superrally: a retirement back in at the next Service Park, each stage missed 30 minutes, ranked with the finishers', async () => {

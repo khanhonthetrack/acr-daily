@@ -4347,5 +4347,21 @@ export default {
  "Dealer & packs": "经销商与卡包",
  "Auction house": "拍卖行",
  "Seasons of rallies with your own cars, money and sponsor. Five tiers from Rookie to World, with promotion and relegation. The first season starts on Tuesday 5 January 2027. You don't need a licence.": "用自己的赛车、资金和赞助商参加拉力赛季。从 Rookie 到 World 共五个级别，有升级和降级。第一个赛季于 2027 年 1 月 5 日（星期二）开始。无需执照。",
- "You pick one of three sponsors each season. The sponsor pays you for every rally you finish. Before each rally you get a target, based on your pace in your group, and a rival, the driver closest to your pace. Both pay a bonus. Missing one costs nothing. You keep the same rival all season. If they don't drive a rally and you finish it, you beat them.": "每个赛季你从三个赞助商中选一个。你完成的每场拉力赛赞助商都会付钱。每场拉力赛前，你会得到一个指标（根据你在组内的速度）和一个对手（速度最接近你的车手）。两者都有奖金。没达到也不扣钱。整个赛季对手不变。如果对手缺席某场拉力赛而你完赛，就算你赢了对手。"
+ "You pick one of three sponsors each season. The sponsor pays you for every rally you finish. Before each rally you get a target, based on your pace in your group, and a rival, the driver closest to your pace. Both pay a bonus. Missing one costs nothing. You keep the same rival all season. If they don't drive a rally and you finish it, you beat them.": "每个赛季你从三个赞助商中选一个。你完成的每场拉力赛赞助商都会付钱。每场拉力赛前，你会得到一个指标（根据你在组内的速度）和一个对手（速度最接近你的车手）。两者都有奖金。没达到也不扣钱。整个赛季对手不变。如果对手缺席某场拉力赛而你完赛，就算你赢了对手。",
+ "Surface Test": "路面测试",
+ "Two stages on tarmac, a Service Park, then two on gravel. Paid for each stage you finish, with a bonus if the car comes back with little damage.": "两个柏油赛段，一次维修区，然后两个砂石赛段。每完成一个赛段都有报酬，车损很少还有奖金。",
+ "Night Show": "夜间表演",
+ "Two short stages at night, one in each of two countries, back to back. A fee for taking part, and a prize for the three fastest drivers.": "两个夜间短赛段，两个国家各一个，接连进行。参加有出场费，最快的三名车手有奖金。",
+ "Sponsor Tour": "赞助商巡回赛",
+ "A road trip: one stage in each of three countries, with no Service Park on the way. Paid to finish, more if the car arrives with no part under 50 %.": "一次公路旅行：三个国家各一个赛段，途中没有维修区。完赛有报酬，到达时没有任何部件低于 50 % 则更多。",
+ "Weekend Double": "周末双赛",
+ "Open Friday to Sunday. In one country a short stage twice around a long one, then a Power Stage in another. Prize money for the fastest, and a bonus for the three fastest on the Power Stage.": "周五至周日开放。在一个国家，一个短赛段在一个长赛段前后各跑一次，然后在另一个国家跑强力赛段。最快者有奖金，强力赛段前三名另有奖金。",
+ "Reverse Run": "反向行驶",
+ "The same road driven both ways.": "同一条路，两个方向各跑一次。",
+ "Weather Gamble": "天气赌局",
+ "The same stage twice: dry, then turning wet on the way.": "同一赛段跑两次：先是干地，途中转湿。",
+ "Dawn to Dusk": "从黎明到黄昏",
+ "The same stage at 07:00, 13:00 and 19:00.": "同一赛段分别在 07:00、13:00 和 19:00 跑。",
+ "Twist: {0}": "变数：{0}",
+ "Side events in the off weeks, each across two or three countries: the Surface Test, the Night Show and a sponsor's Tour are open all week, the Weekend Double from Friday to Sunday, and one of them a season has a twist. You drive a historic car of your tier's class, your own or borrowed for {0} of its price per event. They pay money, no points. Hardcore Mode, and damage carries over.": "休赛周的附加赛事，每场跨越两到三个国家：路面测试、夜间表演和赞助商巡回赛整周开放，周末双赛从周五到周日，每个赛季其中一场有变数。你驾驶所在级别经典组别的赛车：自己的，或每场按其价格的 {0} 借用。它们给钱，不计积分。硬核模式，损伤保留。"
 };

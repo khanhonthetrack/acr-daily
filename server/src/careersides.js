@@ -9,26 +9,84 @@
 import { catalog, checkEvent, eventStatus } from './leagues.js';
 import { drawStages } from './cups.js';
 import { routesRows } from './leaguesapi.js';
-import { CAREER_RULES, careerWeather, champsOfTier, historicOf, seeded, SIDES, sideCalendar, sideName, sidePay, sponsorOf, TIERS,
-  tierIndex } from './careerdata.js';
+import { CAREER_RULES, careerWeather, champsOfTier, historicOf, seeded, SIDES, sideCalendar, sideLegs, sideName, sidePay, sideStageCount,
+  sponsorOf, TIERS, tierIndex, TWISTS } from './careerdata.js';
 
 const DAY = 86400000, HOUR = 3600000;
 const hhmm = (min) => `${String(Math.floor(min / 60) % 24).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
 /** A side event's key in career_marks (made once). */
 const sideKey = (s, x) => `side:${s.index}:${x.week}:${x.kind}`;
 
-/** A side event's stages: `SIDES[kind].stages` different roads of its country, one weather, from hour `h` (UTC), a
- *  Service Park before the first. -> [{track, day, service, weather, time}] or null (no roads). */
-export function sideStages(cat, s, x, h = 10, rand = seeded(`side:${s.index}:${x.week}:${x.kind}`)) {
-  const r = cat.rallies.find((y) => y.name === x.rally);
-  const pool = r ? r.stages.map((y) => ({ track: y.track, stageId: y.stageId, lengthM: y.lengthM })) : [];
-  const weather = careerWeather(x.rally, s.quarter, rand);
-  for (let k = SIDES[x.kind].stages; k >= 1; k--) {
-    const template = Array.from({ length: k }, (_, i) => ({ day: 1, service: i === 0, weather, time: hhmm(h * 60 + i * 20) }));
-    const picks = drawStages(pool, template, new Set(), SIDES[x.kind].maxKm || null, rand, { twice: true });
-    if (picks) return picks;
+/** A road and its other way, in a country's pool: Forward/Reverse of one stage (the game's ids; Fredriksberg's first cut
+ *  is spelt Cu1Reverse). -> [[a, b]...] */
+const reversePairs = (pool) => {
+  const byId = new Map(pool.filter((y) => y.stageId).map((y) => [y.stageId, y]));
+  const out = [];
+  for (const y of pool) {
+    if (!/Forward$/.test(y.stageId || '')) continue;
+    const back = [y.stageId.replace(/Forward$/, 'Reverse'), y.stageId.replace(/Cut(\d)Forward$/, 'Cu$1Reverse')].map((k) => byId.get(k)).find(Boolean);
+    if (back) out.push([y, back]);
   }
-  return null;
+  return out;
+};
+const pickOf = (list, rand) => list[Math.floor(rand() * list.length)];
+
+/** A side event's stages: its legs (careerdata.js sideLegs), each in its country (x.places), all on its day (a Dawn to
+ *  Dusk's leg: the day to itself, the next on the next day): a Service Park before each leg (park: false, none), each
+ *  leg's weather the country's; a Weekend Double's short-long-short and its Power Stage; a Night Show's two short
+ *  stages after dark; a twist's first leg. -> [{track, day, service, weather, time, turnsTo?, power?}] or null (no
+ *  roads). */
+export function sideStages(cat, s, x, rand = seeded(`side:${s.index}:${x.week}:${x.kind}`)) {
+  const def = SIDES[x.kind], out = [];
+  let day = 1, min = def.night ? 21 * 60 : 10 * 60;
+  for (const [i, leg] of sideLegs(x).entries()) {
+    const country = (x.places || [x.rally])[i];
+    const r = cat.rallies.find((y) => y.name === country);
+    const pool = r ? r.stages.map((y) => ({ track: y.track, stageId: y.stageId, lengthM: y.lengthM })) : [];
+    if (!pool.length) return null;
+    const weather = careerWeather(country, s.quarter, rand);
+    if (i > 0 && leg.park !== false) min += 45;                    // (the Service Park between the countries)
+    const at = (k) => (leg.twist === 'dusk' ? [7 * 60, 13 * 60, 19 * 60][k] : min + k * (def.night ? 90 : 25));
+    const park = (k) => k === 0 && (i === 0 || leg.park !== false);
+    let roads;
+    if (leg.twist === 'reverse') {                                 // a road, then the same road the other way
+      const pair = pickOf(reversePairs(pool), rand) || [pickOf(pool, rand), null];
+      roads = pair[1] ? pair : null;
+    }
+    if (leg.twist === 'gamble' || (leg.twist === 'reverse' && !roads)) {   // the same stage twice: dry, then turning wet
+      const one = pickOf(pool, rand);
+      const wet = country === 'Sweden' ? 'LightSnow' : 'LightRain';
+      out.push({ track: one.track, day, service: park(0), weather: 'Clear', time: hhmm(at(0)) },
+        { track: one.track, day, service: false, weather: 'Clear', turnsTo: wet, time: hhmm(at(1)) });
+    } else if (leg.twist === 'dusk') {                             // the same stage at 07:00, 13:00, 19:00
+      const one = pickOf(pool, rand);
+      for (let k = 0; k < 3; k++) out.push({ track: one.track, day, service: park(k), weather, time: hhmm(at(k)) });
+    } else if (roads) {
+      roads.forEach((y, k) => out.push({ track: y.track, day, service: park(k), weather, time: hhmm(at(k)) }));
+    } else if (leg.shake) {                                        // a short stage twice around a long one
+      const byLen = [...pool].sort((a, b) => (a.lengthM || 0) - (b.lengthM || 0));
+      const half = Math.max(1, Math.floor(byLen.length / 2));
+      const short = pickOf(byLen.slice(0, half), rand);
+      const long = pickOf(byLen.slice(half).filter((y) => y.track !== short.track), rand) || pickOf(byLen.filter((y) => y.track !== short.track), rand) || short;
+      [short, long, short].forEach((y, k) => out.push({ track: y.track, day, service: park(k), weather, time: hhmm(at(k)) }));
+    } else if (def.maxKm) {                                        // short stages (a Night Show)
+      const shorts = pool.filter((y) => (y.lengthM || 0) <= def.maxKm * 1000);
+      const one = pickOf(shorts.length ? shorts : [...pool].sort((a, b) => (a.lengthM || 0) - (b.lengthM || 0)).slice(0, 2), rand);
+      out.push({ track: one.track, day, service: park(0), weather, time: hhmm(at(0)) });
+    } else {
+      const template = Array.from({ length: leg.n }, (_, k) => ({ day, service: park(k), weather, time: hhmm(at(k)) }));
+      const picks = drawStages(pool, template, new Set(), null, rand, { twice: true });
+      if (!picks) return null;
+      out.push(...picks);
+    }
+    if (leg.power) out[out.length - 1].power = true;
+    // the next leg: after this one's last stage; after a Dawn to Dusk's, on the next day from 10:00 (its park first)
+    if (leg.twist === 'dusk') { day += 1; min = 10 * 60 - 45; } else {
+      const last = out[out.length - 1].time;
+      min = Number(last.slice(0, 2)) * 60 + Number(last.slice(3)) + (def.night ? 90 : 25);
+    }
+  }
+  return out;
 }
 
 /** The side events of season s whose week starts within 8 days, made if not yet: one of them each call (a D1 request
@@ -87,9 +145,12 @@ export function payText(kind, tierId) {
     const [a, c] = one('fanshow', { finished: true, pos: 1 });
     return `${e(a)} to appear, up to ${e(c)} more for the fastest`;
   }
-  if (kind === 'sponsor') return `${e(one('sponsor', { finished: true })[0])} to finish`;
-  const [st, pr] = one('weekend', { finished: true, pos: 1 });
-  return `${e(st)} to finish, ${e(pr)} to the winner`;
+  if (kind === 'sponsor') {
+    const [a, c] = one('sponsor', { finished: true, minLife: 100 });
+    return `${e(a)} to finish, ${e(c)} more for a car with no part under ${SIDES.sponsor.pay.cleanLife} %`;
+  }
+  const [st, pr, pw] = one('weekend', { finished: true, pos: 1, powerPos: 1 });
+  return `${e(st)} to finish, ${e(pr)} to the winner, up to ${e(pw)} on the Power Stage`;
 }
 
 /** The season's side events as a driver of championship `champ` (tier `tierId`) sees them: [{kind, name, about, week,
@@ -106,9 +167,10 @@ export async function sidesOut(env, s, champ, tierId, leagueId, sid, now) {
   void leagueId;
   return plan.map((x) => {
     const sp = x.sponsor ? sponsorOf(x.sponsor) : null;
-    const base = { kind: x.kind, name: sideName(x), title: x.kind === 'sponsor' && sp ? `${sp.name} Day` : SIDES[x.kind].name,
-      about: SIDES[x.kind].about, week: x.week, opens: x.opens, closes: x.closes, rally: x.rally, pay: payText(x.kind, tierId),
-      stages: SIDES[x.kind].stages, sponsor: sp ? { key: sp.key, name: sp.name, color: sp.color } : null };
+    const base = { kind: x.kind, name: sideName(x), title: x.kind === 'sponsor' && sp ? `${sp.name} Tour` : SIDES[x.kind].name,
+      about: SIDES[x.kind].about, week: x.week, opens: x.opens, closes: x.closes, rally: x.rally, places: x.places, pay: payText(x.kind, tierId),
+      stages: sideStageCount(x), twist: x.twist ? { key: x.twist, name: TWISTS[x.twist].name, about: TWISTS[x.twist].about } : null,
+      sponsor: sp ? { key: sp.key, name: sp.name, color: sp.color } : null };
     const r = rounds.find((y) => y.side === x.kind && y.no === x.week);
     return { ...base, eventId: r ? r.event_id : null, status: r ? eventStatus(r, now) : now < x.opens ? 'upcoming' : now < x.closes ? 'open' : 'closed',
       me: r && r.my_status ? meOf(r) : null };

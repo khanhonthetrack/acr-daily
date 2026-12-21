@@ -422,6 +422,32 @@ class Preseason(unittest.TestCase):
         self.assertIn('New Year Warm-Up', s['lines'][0][0])
 
 
+class SideEvents(unittest.TestCase):
+    """The off weeks' side events across countries, one a season with a twist (the server's careerdata.js SIDES and
+    TWISTS; the user, 21 Dec 2026)."""
+    def setUp(self):
+        p = mock.patch.object(settings, 'DIR', tempfile.mkdtemp())
+        p.start()
+        self.addCleanup(p.stop)
+        p = mock.patch.object(career.threading, 'Thread', SyncThread)
+        p.start()
+        self.addCleanup(p.stop)
+        p = mock.patch.object(ig_career, 'ROAD_TO_PRO', True)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_a_card_with_its_countries_and_twist(self):
+        d = load('settled')
+        x = d['sides'][0]
+        x.update(kind='weekend', title='Weekend Double', places=['Greece', 'Wales'], rally='Greece · Wales', stages=3,
+                 twist={'key': 'gamble', 'name': 'Weather Gamble', 'about': 'The same stage twice: dry, then turning wet on the way.'})
+        node = ig_career.page(Ig(d, sub='calendar'))
+        self.assertEqual(ingamekit.check(node), [])
+        words = ' | '.join(texts(node))
+        for w in ('WEEKEND DOUBLE', 'GREECE · WALES', 'TWIST: WEATHER GAMBLE', 'The same stage twice: dry, then turning wet on the way.', '3 stages'):
+            self.assertIn(w, words)
+
+
 class Actions(unittest.TestCase):
     def setUp(self):
         p = mock.patch.object(career.threading, 'Thread', SyncThread)

@@ -3917,5 +3917,16 @@
  "Until Season 1 starts on %s you have what you earn: your licence medals and the Warm-Up. Then you get your start money: %s in Rookie, more if your driver rating places you in a higher tier (up to %s in World).": "第 1 赛季于 %s 开始前，你只有自己赚的钱：执照奖牌和热身赛。之后你会拿到启动资金：Rookie 为 %s，车手评分让你进入更高级别则更多（World 最高 %s）。",
  "When Season 1 starts you get your start money: %s in Rookie, more if your driver rating places you in a higher tier.": "第 1 赛季开始时你会拿到启动资金：Rookie 为 %s，车手评分让你进入更高级别则更多。",
  "Last rally your rival didn't drive: you finished, so you beat them.": "上一场拉力赛你的对手没跑：你完赛了，所以你赢了。",
- "Not started yet. If they don't drive this rally, finish it and you beat them.": "尚未开始。如果对手不跑这场拉力赛，完赛就算你赢。"
+ "Not started yet. If they don't drive this rally, finish it and you beat them.": "尚未开始。如果对手不跑这场拉力赛，完赛就算你赢。",
+ "SURFACE TEST": "路面测试",
+ "NIGHT SHOW": "夜间表演",
+ "SPONSOR TOUR": "赞助商巡回赛",
+ "WEEKEND DOUBLE": "周末双赛",
+ "REVERSE RUN": "反向行驶",
+ "WEATHER GAMBLE": "天气赌局",
+ "DAWN TO DUSK": "从黎明到黄昏",
+ "The same road driven both ways.": "同一条路，两个方向各跑一次。",
+ "The same stage twice: dry, then turning wet on the way.": "同一赛段跑两次：先是干地，途中转湿。",
+ "The same stage at 07:00, 13:00 and 19:00.": "同一赛段分别在 07:00、13:00 和 19:00 跑。",
+ "TWIST: %s": "变数：%s"
 }

@@ -719,7 +719,12 @@ def next_event(ig, d, cr):
     return row(col(*left), sp(GAP), col(*right), va='t')
 
 
-SIDE_LABEL = {'test': _('TEST DAY'), 'fanshow': _('FAN SHOW'), 'sponsor': _('SPONSOR DAY'), 'weekend': _('WEEKEND WARRIORS')}
+# (each across two or three countries since 21 Dec 2026, the server's careerdata.js SIDES: the user, "similar to gravel
+# shakedown ... 2 here, 2 there, more experimental")
+SIDE_LABEL = {'test': _('SURFACE TEST'), 'fanshow': _('NIGHT SHOW'), 'sponsor': _('SPONSOR TOUR'), 'weekend': _('WEEKEND DOUBLE')}
+TWIST_LABEL = {'reverse': _('REVERSE RUN'), 'gamble': _('WEATHER GAMBLE'), 'dusk': _('DAWN TO DUSK')}
+TWIST_ABOUT = {'reverse': _('The same road driven both ways.'), 'gamble': _('The same stage twice: dry, then turning wet on the way.'),
+               'dusk': _('The same stage at 07:00, 13:00 and 19:00.')}
 
 
 def _side_res(x):
@@ -801,8 +806,12 @@ def _side_cards(ig, d, cr, now):
                                     txt((x.get('rally') or '').upper() + '  ·  ' + _when(x['opens'], '%d %b') + ' - ' + _when(x['closes'] - 1, '%d %b'),
                                         14, 'bold', SOFT, sp=80, sh=True), pad=[14, 12, 14, 12], al='f', va='f')), w=cw, h=ph, clip=True)
         res, fg = _side_res(x)
-        lines = [txt(x.get('about') or '', 14, 'medium', FG2, wrap=True),
+        tw = (x.get('twist') or {}).get('key')
+        lines = [txt(_('TWIST: %s') % TWIST_LABEL.get(tw, ''), 14, 'bold', SLOW, pad=[0, 0, 0, 2]) if tw else None,
+                 txt(TWIST_ABOUT.get(tw, ''), 14, 'medium', SOFT, wrap=True, pad=[0, 0, 0, 6]) if tw else None,
+                 txt(x.get('about') or '', 14, 'medium', FG2, wrap=True),
                  txt(x.get('pay') or '', 14, 'bold', GOOD, wrap=True, pad=[0, 6, 0, 0])]
+        lines = [y for y in lines if y]
         if open_ and not (x.get('me') or {}).get('status'):
             lines.append(txt(_('Drive it from RALLIES, in a historic car of your tier\'s class.'), 14, 'semi', SOFT, wrap=True, pad=[0, 6, 0, 0]))
         elif x.get('status') == 'upcoming':

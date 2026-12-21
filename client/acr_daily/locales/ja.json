@@ -3917,5 +3917,16 @@
  "Until Season 1 starts on %s you have what you earn: your licence medals and the Warm-Up. Then you get your start money: %s in Rookie, more if your driver rating places you in a higher tier (up to %s in World).": "シーズン1が%sに始まるまでは、稼いだ分だけ：ライセンスのメダルとウォームアップ。その後スタート資金が入ります：Rookie で %s、ドライバーレーティングで上のティアに入ればさらに多く（World で最大 %s）。",
  "When Season 1 starts you get your start money: %s in Rookie, more if your driver rating places you in a higher tier.": "シーズン1開始時にスタート資金が入ります：Rookie で %s、ドライバーレーティングで上のティアに入ればさらに多く。",
  "Last rally your rival didn't drive: you finished, so you beat them.": "前回のラリーはライバルが走らず、あなたが完走したので勝ちです。",
- "Not started yet. If they don't drive this rally, finish it and you beat them.": "まだ走っていません。ライバルがこのラリーを走らなければ、完走すれば勝ちです。"
+ "Not started yet. If they don't drive this rally, finish it and you beat them.": "まだ走っていません。ライバルがこのラリーを走らなければ、完走すれば勝ちです。",
+ "SURFACE TEST": "サーフェステスト",
+ "NIGHT SHOW": "ナイトショー",
+ "SPONSOR TOUR": "スポンサーツアー",
+ "WEEKEND DOUBLE": "WEEKEND DOUBLE",
+ "REVERSE RUN": "リバースラン",
+ "WEATHER GAMBLE": "ウェザーギャンブル",
+ "DAWN TO DUSK": "夜明けから日暮れまで",
+ "The same road driven both ways.": "同じ道を両方向に走ります。",
+ "The same stage twice: dry, then turning wet on the way.": "同じステージを2回：ドライ、そして途中からウェットに。",
+ "The same stage at 07:00, 13:00 and 19:00.": "同じステージを 07:00、13:00、19:00 に。",
+ "TWIST: %s": "特別ルール：%s"
 }

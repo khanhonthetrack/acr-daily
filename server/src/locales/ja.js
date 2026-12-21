@@ -4347,5 +4347,21 @@ export default {
  "Dealer & packs": "ディーラーとパック",
  "Auction house": "オークションハウス",
  "Seasons of rallies with your own cars, money and sponsor. Five tiers from Rookie to World, with promotion and relegation. The first season starts on Tuesday 5 January 2027. You don't need a licence.": "自分の車、資金、スポンサーで戦うラリーのシーズン。Rookie から World まで 5 つのティア、昇格と降格あり。最初のシーズンは 2027 年 1 月 5 日（火）開幕。ライセンスは不要です。",
- "You pick one of three sponsors each season. The sponsor pays you for every rally you finish. Before each rally you get a target, based on your pace in your group, and a rival, the driver closest to your pace. Both pay a bonus. Missing one costs nothing. You keep the same rival all season. If they don't drive a rally and you finish it, you beat them.": "毎シーズン3社のスポンサーから1社を選びます。スポンサーは完走したラリーごとに支払います。各ラリーの前に、グループ内のペースに基づくターゲットと、ペースが最も近いドライバーであるライバルが決まります。どちらもボーナスあり。達成できなくても損はありません。ライバルはシーズン中ずっと同じです。ライバルがラリーを欠場し、あなたが完走すれば、ライバルに勝ったことになります。"
+ "You pick one of three sponsors each season. The sponsor pays you for every rally you finish. Before each rally you get a target, based on your pace in your group, and a rival, the driver closest to your pace. Both pay a bonus. Missing one costs nothing. You keep the same rival all season. If they don't drive a rally and you finish it, you beat them.": "毎シーズン3社のスポンサーから1社を選びます。スポンサーは完走したラリーごとに支払います。各ラリーの前に、グループ内のペースに基づくターゲットと、ペースが最も近いドライバーであるライバルが決まります。どちらもボーナスあり。達成できなくても損はありません。ライバルはシーズン中ずっと同じです。ライバルがラリーを欠場し、あなたが完走すれば、ライバルに勝ったことになります。",
+ "Surface Test": "サーフェステスト",
+ "Two stages on tarmac, a Service Park, then two on gravel. Paid for each stage you finish, with a bonus if the car comes back with little damage.": "ターマックで2ステージ、サービスパーク、そしてグラベルで2ステージ。完走したステージごとに報酬、車のダメージが少なければボーナス。",
+ "Night Show": "ナイトショー",
+ "Two short stages at night, one in each of two countries, back to back. A fee for taking part, and a prize for the three fastest drivers.": "夜の短いステージを2本、2か国で1本ずつ続けて走ります。参加費が出て、最速の3人には賞金。",
+ "Sponsor Tour": "スポンサーツアー",
+ "A road trip: one stage in each of three countries, with no Service Park on the way. Paid to finish, more if the car arrives with no part under 50 %.": "ロードトリップ：3か国で1ステージずつ、途中にサービスパークはありません。完走で報酬、どの部品も 50 % を下回らずに着けば上乗せ。",
+ "Weekend Double": "Weekend Double",
+ "Open Friday to Sunday. In one country a short stage twice around a long one, then a Power Stage in another. Prize money for the fastest, and a bonus for the three fastest on the Power Stage.": "金曜から日曜まで開催。ある国で長いステージの前後に短いステージを1回ずつ、そして別の国でパワーステージ。最速者に賞金、パワーステージの上位3人にボーナス。",
+ "Reverse Run": "リバースラン",
+ "The same road driven both ways.": "同じ道を両方向に走ります。",
+ "Weather Gamble": "ウェザーギャンブル",
+ "The same stage twice: dry, then turning wet on the way.": "同じステージを2回：ドライ、そして途中からウェットに。",
+ "Dawn to Dusk": "夜明けから日暮れまで",
+ "The same stage at 07:00, 13:00 and 19:00.": "同じステージを 07:00、13:00、19:00 に。",
+ "Twist: {0}": "特別ルール：{0}",
+ "Side events in the off weeks, each across two or three countries: the Surface Test, the Night Show and a sponsor's Tour are open all week, the Weekend Double from Friday to Sunday, and one of them a season has a twist. You drive a historic car of your tier's class, your own or borrowed for {0} of its price per event. They pay money, no points. Hardcore Mode, and damage carries over.": "オフウィークのサイドイベント。どれも2〜3か国にまたがります：サーフェステスト、ナイトショー、スポンサーのツアーは1週間ずっと、Weekend Double は金曜から日曜まで開催。シーズンに1つは特別ルール付き。自分のティアのクラスのヒストリックカーで走ります：自分の車か、1イベントにつき価格の {0} で借りた車。資金のみでポイントなし。ハードコアモード、ダメージは持ち越し。"
 };

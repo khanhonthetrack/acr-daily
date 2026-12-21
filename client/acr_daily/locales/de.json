@@ -3973,5 +3973,16 @@
  "Until Season 1 starts on %s you have what you earn: your licence medals and the Warm-Up. Then you get your start money: %s in Rookie, more if your driver rating places you in a higher tier (up to %s in World).": "Bis Saison 1 am %s beginnt, hast du, was du verdienst: deine Lizenzmedaillen und das Warm-Up. Dann bekommst du dein Startkapital: %s in Rookie, mehr, wenn dich dein Fahrer-Rating in eine höhere Stufe bringt (bis %s in World).",
  "When Season 1 starts you get your start money: %s in Rookie, more if your driver rating places you in a higher tier.": "Wenn Saison 1 beginnt, bekommst du dein Startkapital: %s in Rookie, mehr, wenn dich dein Fahrer-Rating in eine höhere Stufe bringt.",
  "Last rally your rival didn't drive: you finished, so you beat them.": "Letzte Rallye ist dein Rivale nicht gefahren: Du hast sie beendet, also hast du ihn geschlagen.",
- "Not started yet. If they don't drive this rally, finish it and you beat them.": "Noch nicht gestartet. Fährt er diese Rallye nicht, beende sie und du hast ihn geschlagen."
+ "Not started yet. If they don't drive this rally, finish it and you beat them.": "Noch nicht gestartet. Fährt er diese Rallye nicht, beende sie und du hast ihn geschlagen.",
+ "SURFACE TEST": "BELAGTEST",
+ "NIGHT SHOW": "NACHT-SHOW",
+ "SPONSOR TOUR": "SPONSORENTOUR",
+ "WEEKEND DOUBLE": "WEEKEND DOUBLE",
+ "REVERSE RUN": "GEGENRICHTUNG",
+ "WEATHER GAMBLE": "WETTERPOKER",
+ "DAWN TO DUSK": "VON FRÜH BIS SPÄT",
+ "The same road driven both ways.": "Dieselbe Straße in beide Richtungen.",
+ "The same stage twice: dry, then turning wet on the way.": "Dieselbe Prüfung zweimal: erst trocken, dann wird sie unterwegs nass.",
+ "The same stage at 07:00, 13:00 and 19:00.": "Dieselbe Prüfung um 07:00, 13:00 und 19:00.",
+ "TWIST: %s": "TWIST: %s"
 }
