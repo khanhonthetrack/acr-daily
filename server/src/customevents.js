@@ -29,7 +29,7 @@ import { menuName } from './stages.js';
 import { LIMITS, newCode, normCode, showCode, sniffImage, text } from './leagues.js';
 import { checkWithRemix, eventsRows, routesRows } from './leaguesapi.js';
 import { carsOfSeries, classesOf, customLogoUrl, customSeries, DRIVER_ROW, holderStmt, phaseOf, timesOf } from './liverallies.js';
-import { hookView, siteHookSetting } from './sitehooks.js';
+import { deliver, hookView, SITE_HOOK, siteHookSetting } from './sitehooks.js';
 import { localNotes } from './copilot.js';
 import { lang, registerData, t, tq, ts } from './i18n.js';
 import { BUILDER_JS, IMPORT_JS, shell } from './leaguepages.js';
@@ -181,6 +181,48 @@ async function groupOut(env, r, s, now) {
   return { sessions, standings };
 }
 
+/** An event in several sessions, once its last session has closed (its grace for late stages over): its results added
+ *  up across the sessions sent to its maker's website, after each session's own (#168, lockekazumaru, 19 Dec 2026:
+ *  "After the last session, send one more webhook with the final aggregated results"). The cron, a few a run; tried for
+ *  a day as the others (src/sitehooks.js), then given up. custom_events.hooked_group on the group's first row: sent.
+ *  -> [{group, status, done}] */
+export async function customGroupHookTick(env, now, fetchFn = fetch) {
+  const { results: due } = await env.DB.prepare(`SELECT g.group_id, MAX(g.starts + g.open_ms) AS ends FROM custom_events g
+    JOIN custom_events h ON h.id = g.group_id WHERE g.group_id IS NOT NULL AND g.cancelled = 0 AND h.hooked_group IS NULL
+    GROUP BY g.group_id HAVING ends + ?2 <= ?1 AND ends + ?2 + ?3 > ?1 ORDER BY ends LIMIT ?4`)
+    .bind(now, LIMITS.graceMs, SITE_HOOK.tryForMs, SITE_HOOK.perRun).all();
+  const out = [];
+  for (const g of due) {
+    const [{ results: [head] }, { results: [hook] }] = await env.DB.batch([
+      env.DB.prepare('SELECT * FROM custom_events WHERE id = ?').bind(g.group_id),
+      env.DB.prepare(`SELECT l.site_hook, l.site_hook_key, l.id FROM custom_events c JOIN leagues l ON l.id = 'cust' || c.id
+        WHERE c.group_id = ? AND c.cancelled = 0 AND l.site_hook IS NOT NULL ORDER BY c.starts DESC LIMIT 1`).bind(g.group_id)]);
+    const s = head && customSeries(head);
+    let status = null, done = !s || !hook;               // (no website: nothing to send)
+    if (!done) {
+      const { sessions, standings } = await groupOut(env, head, s, now);
+      const site = env.SITE_URL || 'https://acrdaily.com';
+      const delivery = `group-${g.group_id}`;
+      const group = { id: g.group_id, name: s.name, url: `${site}/c/${g.group_id}`, public: !!s.public,
+        count: head.count_mode || GROUP.modeDefault, dnfMs: head.dnf_ms || GROUP.dnfDefault * MIN, stages: s.spec.stages.length,
+        sessions: sessions.map((x) => ({ no: x.no, id: x.id, starts: new Date(x.starts).toISOString(), url: `${site}${x.page}`,
+          eventId: x.eventId, cancelled: x.cancelled })),
+        standings: standings.map((d) => ({ place: d.place, steamId: d.steamId, name: d.name, country: d.country, car: d.car,
+          scoreMs: d.scoreMs, average: d.average, finishedStarts: d.finishedStarts,
+          starts: d.starts.map((x) => ({ session: x.no, eventId: x.eventId, totalMs: x.totalMs, finished: x.finished })) })) };
+      const r = await deliver(hook.site_hook, hook.site_hook_key, 'custom.group.results', delivery,
+        { type: 'custom.group.results', delivery, sent: new Date(now).toISOString(), group }, fetchFn);
+      status = r.status;
+      if (r.status === 410) await env.DB.prepare(`UPDATE leagues SET site_hook = NULL, site_hook_key = NULL
+        WHERE id IN (SELECT 'cust' || id FROM custom_events WHERE group_id = ?)`).bind(g.group_id).run();
+      done = r.ok || r.status === 410 || now > g.ends + LIMITS.graceMs + SITE_HOOK.tryForMs;
+    }
+    out.push({ group: g.group_id, status, done });
+    if (done) await env.DB.prepare('UPDATE custom_events SET hooked_group = ? WHERE id = ?').bind(now, g.group_id).run();
+  }
+  return out;
+}
+
 /** The builder's event from a spec (to edit it). */
 const specForm = (sp) => ({ rally: (sp.rally || '').split(' · ')[0],
   ...(sp.car ? { car: sp.car } : sp.car_classes && sp.car_classes.length > 1 ? { carClasses: sp.car_classes } : { carClass: sp.car_class }),
@@ -318,6 +360,22 @@ export async function customApi(req, env, path, url, me, sameOrigin, now = Date.
     await holderStmt(env, s, now).run();               // (the holder is made at the start: the setting may come before)
     const l = await env.DB.prepare('SELECT * FROM leagues WHERE id = ?').bind(s.holder).first();
     const [status, body] = await siteHookSetting(env, l, b, now, env.SITE_URL || url.origin, fetchFn);
+    // an event in several sessions: one address and key for all of them (#168, lockekazumaru, 19 Dec 2026: "one webhook
+    // setup for the whole multi-session event"), whichever session's page it was set on
+    if (row.group_id && status === 200 && !b.test) {
+      const after = await env.DB.prepare('SELECT site_hook, site_hook_key FROM leagues WHERE id = ?').bind(s.holder).first();
+      const { results: rest } = await env.DB.prepare('SELECT * FROM custom_events WHERE group_id = ? AND id != ? AND cancelled = 0').bind(row.group_id, id).all();
+      const others = rest.map(customSeries).filter(Boolean);
+      if (others.length) {
+        await env.DB.batch(others.map((x) => holderStmt(env, x, now)));
+        await env.DB.batch(others.flatMap((x) => [
+          env.DB.prepare('UPDATE leagues SET site_hook = ?, site_hook_key = ? WHERE id = ?').bind(after.site_hook, after.site_hook_key, x.holder),
+          // (sessions already over aren't sent: from now on, as siteHookSetting does)
+          env.DB.prepare('UPDATE league_events SET hooked_results = ?1 WHERE league_id = ?2 AND hooked_results IS NULL AND closes + ?3 <= ?1')
+            .bind(now, x.holder, LIMITS.graceMs)]));
+      }
+      body.sessions = 1 + others.length;
+    }
     return json(body, status);
   }
   if (now >= s.starts) return err('it has started: nothing can change now', 409);
@@ -611,6 +669,8 @@ export function customPage(env, id) {
   // (its maker: its results sent to their own website once it closes, src/sitehooks.js, #153; as a rally's)
   function siteBox(p,e){var h=e.siteHook,to='/api/custom/'+e.id+'/sitehook',c=el('div','card');c.style.margin='14px 0';p.appendChild(c);
     add(c,el('h3',null,${tq('Your website')}),el('p','note',${tq('Sends the rally\'s final results to your site as JSON once it closes. Your site gets a POST signed with the key below.')}));
+    // (an event in several sessions: one address for all of them, and the results added up after the last one: #168)
+    if(e.group&&e.group.of>1)add(c,el('p','note',F(${tq('One address for all {0} sessions: each session\'s results, then the results added up across them once the last one is over.')},e.group.of)));
     var dl=el('a',null,${tq('How it works')});dl.href='/developers#webhooks';c.appendChild(dl);
     var r=el('div','row');r.style.cssText='display:flex;gap:10px;flex-wrap:wrap;margin-top:8px';var inp=el('input');inp.type='text';inp.placeholder='https://';inp.style.cssText='flex:1;min-width:240px';
     inp.value=SHD!=null?SHD:h.set?h.url:'';inp.oninput=function(){SHD=this.value};   // (kept through the page's redraws)

@@ -304,7 +304,7 @@ function seasonAbout(s){if(!s||!s.points)return (s&&s.about)||'';var t=s.points.
   if(s.points.finisher)o+=F(${tq(', then {0} for every finisher')},s.points.finisher);
   if(s.power&&s.power.length)o+=F(${tq("; Power Stage (each event's last stage): {0} bonus points")},s.power.join('-'));
   if(s.drop)o+=P(${tqp("; each driver's worst round is dropped", "; each driver's {0} worst rounds are dropped")},s.drop);
-  return o+${tq('. A DNF or DSQ scores nothing.')}}
+  return o+(s.points.retired===false?${tq('. A DNF or DSQ scores nothing.')}:${tq('. A DSQ scores nothing. A DNF scores nothing, unless an event\'s retirement rule keeps it in the results: then it scores for its place.')})}
 var COIN=${JSON.stringify(coinSvg())};   // an amount of credits (the credits pages): the coin by it
 ${BONUS_JS()}function cr(n,cls){var s=el('span','cr'+(cls?' '+cls:''),String(n));s.insertAdjacentHTML('beforeend',COIN);return s}
 function flag(p,c){if(!c)return;var i=el('img','flagimg');i.src='https://flagcdn.com/w40/'+c+'.png';i.alt=c.toUpperCase();p.appendChild(i)}
@@ -816,21 +816,23 @@ export function leaguePage(id, env, meta = {}) {
       '<label class="cust"><span>${ts('Then, for every other finisher')}</span><input type="text" id="sf" placeholder="0"></label>'+
       '<label><span>${ts("Power Stage bonus (each event's last stage)")}</span><select id="sw"><option value="">${ts('None')}</option><option value="wrc">'+F(${tq('{0} (as in the WRC)')},POWER.join('-'))+'</option><option value="custom">${ts('Your own…')}</option></select></label>'+
       '<label class="custw"><span>${ts('Bonus from P1 down')}</span><input type="text" id="swt" placeholder="5, 4, 3, 2, 1"></label>'+
-      '<label><span>${ts('Worst rounds dropped (each driver)')}</span><select id="sd"></select></label>';
+      '<label><span>${ts('Worst rounds dropped (each driver)')}</span><select id="sd"></select></label>'+
+      // (#162: a DNF kept in an event's results by its retirement rule)
+      '<label><span>${ts("A DNF kept in by an event's retirement rule")}</span><select id="sr"><option value="no">${ts('Scores nothing')}</option><option value="yes">${ts('Scores for its place')}</option></select></label>';
     f.appendChild(g);
     Object.keys(PRESETS).forEach(function(k){var o=el('option',null,PRESETS[k].label);o.value=k;$('sp').appendChild(o)});var oc=el('option',null,${tq('Your own…')});oc.value='custom';$('sp').appendChild(oc);
     for(var i=0;i<=5;i++){var od=el('option',null,i?String(i):${tq('None: every round counts')});od.value=String(i);$('sd').appendChild(od)}
     var pts=s?s.points:PRESETS.wrc,pw=s?s.power:[];
     var pk=Object.keys(PRESETS).filter(function(k){return PRESETS[k].table.join()===pts.table.join()&&PRESETS[k].finisher===pts.finisher})[0];
     $('sn').value=s?s.name:F(${tq('Season {0}')},L.seasons.length+1);$('sp').value=pk||'custom';$('st').value=pts.table.join(', ');$('sf').value=String(pts.finisher||0);
-    $('sw').value=!pw.length?'':pw.join()===POWER.join()?'wrc':'custom';$('swt').value=pw.join(', ');$('sd').value=String(s?s.drop:0);
+    $('sw').value=!pw.length?'':pw.join()===POWER.join()?'wrc':'custom';$('swt').value=pw.join(', ');$('sd').value=String(s?s.drop:0);$('sr').value=s&&s.points.retired!==false?'yes':'no';
     function vis(){[].forEach.call(f.querySelectorAll('.cust'),function(x){x.style.display=$('sp').value==='custom'?'':'none'});
       [].forEach.call(f.querySelectorAll('.custw'),function(x){x.style.display=$('sw').value==='custom'?'':'none'})}
     $('sp').onchange=function(){var p=PRESETS[this.value];if(p){$('st').value=p.table.join(', ');$('sf').value=String(p.finisher)}vis()};$('sw').onchange=vis;vis();
     var tg=champFields(f,s&&s.teamChamp),bg=budgetFields(f,s&&s.budget&&s.budget.rules);
     var r=el('div','row');r.style.marginTop='14px';
     var sv=el('button','btn small',s?${tq('Save season')}:${tq('Make season')});sv.onclick=function(){sv.disabled=true;
-      var w=$('sw').value,body={name:$('sn').value,points:{table:$('st').value,finisher:$('sf').value},power:w==='wrc'?POWER:w==='custom'?$('swt').value:[],drop:+$('sd').value};
+      var w=$('sw').value,body={name:$('sn').value,points:{table:$('st').value,finisher:$('sf').value,retired:$('sr').value},power:w==='wrc'?POWER:w==='custom'?$('swt').value:[],drop:+$('sd').value};
       if(tg)body.teamChamp=tg();if(bg)body.budget=bg();
       api(s?'/api/seasons/'+s.id+'/edit':'/api/leagues/'+id+'/seasons',body).then(function(j){if(!s)SEL=j.id;load()},function(e){sv.disabled=false;msg('sfm',e.message)})};
     var cn=el('button','btn ghost small',${tq('Cancel')});cn.onclick=function(){box.innerHTML=''};add(r,sv,cn);

@@ -13,7 +13,7 @@
 //   GET  /api/teams/<id>                     a team (its invite code for its members)
 //   POST /api/teams {name, tag, color}       a new team (I am its captain)
 //   POST /api/teams/join {code}
-//   POST /api/teams/<id>/leave | code | edit {name, tag, color} | kick {steamId} | captain {steamId}
+//   POST /api/teams/<id>/leave | code | edit {name, tag, color, about, labels} | kick {steamId} | captain {steamId}
 //                                            | manager {steamId, on} (the captain: up to TEAM.managers managers, who sign
 //                                            the team up for team cups, send and answer team 1V1s and name lineups)
 //
@@ -34,12 +34,14 @@ import { tmPlain, tmStyled } from './tmtext.js';
 import { driverRanked, driverRankedStmt } from './liverallies.js';
 import { driverWrs, driverWrsStmt } from './wrsapi.js';
 import { holdingsOf, licenceFrom } from './licences.js';
+import { badWord } from './wordfilter.js';
 
 export const NAME = { min: 3, max: 20, everyDays: 7 };
 export const AVATAR = { maxBytes: 60_000, min: 64, max: 512 };
 export const TEAM = {
   nameMin: 3, nameMax: 30, managers: 3,   // managers: the captain's help in team competitions (0042). No cap on drivers.
   fmtMax: { tag: 60, name: 160 },     // the most a tag / a name can be with its $ codes (src/tmtext.js)
+  aboutMax: 600, labels: 5, labelMax: 20,   // its description, its #labels (#163): up to 5 of up to 20 characters each
   colors: ['#F4F4F5', '#E30613', '#FF9F43', '#FFD60A', '#7BE07B', '#4CD6C0', '#3DD5F3', '#5BA8FF', '#B48CFF', '#FF7AB6'],
 };
 const RESERVED = ['acrdaily', 'admin', 'administrator', 'moderator', 'mod', 'steward', 'system', 'support', 'staff'];
@@ -77,6 +79,27 @@ export function checkTeam(b) {
   const tagFmt = tmStyled(tagRaw) ? tagRaw : null;
   return { value: { name, tag: tagFmt ? tag : tag.toUpperCase(), color, nameFmt: tmStyled(nameRaw) ? nameRaw : null, tagFmt } };
 }
+
+/** A team's description and #labels from a form (#163): -> {value: {about, labels}} or {error}. The description keeps
+ *  its line breaks (at most one empty line in a row); labels come as "#casual #oceania" (or a list): letters, digits and
+ *  - only, small letters, no repeats. Neither may hold a swear word or a slur (src/wordfilter.js). */
+export function checkTeamAbout(b) {
+  const about = String(b.about == null ? '' : b.about).replace(/\r\n?/g, '\n').replace(/[\u0000-\u0009\u000b-\u001f\u007f]/g, ' ')
+    .replace(/[ \t]+/g, ' ').replace(/ ?\n ?/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
+  if (about.length > TEAM.aboutMax) return { error: `the description: ${TEAM.aboutMax} characters at most` };
+  const words = Array.isArray(b.labels) ? b.labels.map(String) : String(b.labels == null ? '' : b.labels).split(/[\s,]+/);
+  const labels = [];
+  for (const w of words) {
+    const l = w.normalize('NFKC').replace(/^#+/, '').toLowerCase();
+    if (!l) continue;
+    if (!/^[\p{L}\p{N}][\p{L}\p{N}-]*$/u.test(l) || l.length > TEAM.labelMax) return { error: `a label: letters, digits and - only, ${TEAM.labelMax} characters at most (#${l})` };
+    if (!labels.includes(l)) labels.push(l);
+  }
+  if (labels.length > TEAM.labels) return { error: `${TEAM.labels} labels at most` };
+  if (badWord(about) || labels.some((l) => badWord(l))) return { error: 'no swearing or slurs on a team\'s page: say it another way' };
+  return { value: { about, labels } };
+}
+const labelsOf = (t) => { try { return t.labels ? JSON.parse(t.labels) : []; } catch { return []; } };
 
 /** A driver's own picture from its bytes: -> {value: {type}} or {error, status}. */
 export function checkAvatar(bytes) {
@@ -170,7 +193,7 @@ export async function driversApi(req, env, path, url, me, sameOrigin, now, { jso
         GROUP BY t.id ORDER BY members DESC, t.created LIMIT 200`).all(),
       me ? env.DB.prepare('SELECT team_id FROM team_members WHERE steam_id = ?').bind(me.steam_id).first() : null,
     ]);
-    return json({ teams: results.map((t) => ({ ...teamOut(t), members: t.members, rating: t.rating == null ? null : Math.round(t.rating) })),
+    return json({ teams: results.map((t) => ({ ...teamOut(t), labels: labelsOf(t), members: t.members, rating: t.rating == null ? null : Math.round(t.rating) })),
       mine: mine ? mine.team_id : null, colors: TEAM.colors });
   }
   m = path.match(/^\/api\/teams\/([a-z0-9]{8})$/);
@@ -282,6 +305,10 @@ export async function driversApi(req, env, path, url, me, sameOrigin, now, { jso
     return json({ code: showCode(code) });
   }
   if (m[2] === 'edit') {
+    // its description and #labels (#163): only when sent, kept apart from the name and the tag
+    const words = b.about != null || b.labels != null ? checkTeamAbout({ about: b.about == null ? t.about : b.about,
+      labels: b.labels == null ? labelsOf(t) : b.labels }) : null;
+    if (words && words.error) return err(words.error);
     const c = checkTeam({ name: b.name == null ? t.name_fmt || t.name : b.name, tag: b.tag == null ? t.tag_fmt || t.tag : b.tag,
       color: b.color == null ? t.color : b.color });
     if (c.error) return err(c.error);
@@ -292,8 +319,10 @@ export async function driversApi(req, env, path, url, me, sameOrigin, now, { jso
       if (/UNIQUE|constraint/i.test(String(e && e.message))) return err('another team has that tag', 409);
       throw e;
     }
+    if (words) await env.DB.prepare('UPDATE teams SET about = ?, labels = ? WHERE id = ?')
+      .bind(words.value.about || null, words.value.labels.length ? JSON.stringify(words.value.labels) : null, t.id).run();
     await namesChanged();
-    return json(c.value);
+    return json({ ...c.value, ...(words ? words.value : {}) });
   }
   const sid = String(b.steamId || '');
   if (sid === me.steam_id || !await env.DB.prepare('SELECT 1 AS x FROM team_members WHERE steam_id = ? AND team_id = ?').bind(sid, t.id).first()) {
@@ -467,7 +496,7 @@ async function teamPage(env, id, me, json, err) {
   if (!team) return err('no such team', 404);
   const member = !!me && mem.results.some((x) => x.steam_id === me.steam_id);
   const rated = mem.results.filter((x) => x.rating != null);
-  return json({ ...teamOut(team), captain: team.captain, created: team.created,
+  return json({ ...teamOut(team), about: team.about || '', labels: labelsOf(team), captain: team.captain, created: team.created,
     rating: rated.length ? Math.round(rated.reduce((s, x) => s + x.rating, 0) / rated.length) : null,
     members: mem.results.map((x) => ({ steamId: x.steam_id, name: x.name, avatar: x.avatar || null, country: x.country || null,
       rating: x.rating == null ? null : Math.round(x.rating), races: x.races || 0, joined: x.joined, captain: x.steam_id === team.captain,

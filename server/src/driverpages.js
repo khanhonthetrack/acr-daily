@@ -481,6 +481,7 @@ export function teamsPage(env) {
   function render(r){T=r;var t=$('teams');t.innerHTML='';var h=el('tr');[${tq('Tag')},${tq('Team')},${tq('Drivers')},${tq('Rating')}].forEach(function(x,i){h.appendChild(el('th',i>=2?'r':null,x))});t.appendChild(h);
     if(!r.teams.length){var tr=el('tr'),td=el('td','empty',${tq('No teams yet: make the first.')});td.colSpan=4;tr.appendChild(td);t.appendChild(tr)}
     r.teams.forEach(function(x){var tr=el('tr',r.mine===x.id?'me':'');var tg=el('td');tag(tg,x,'tagl');var n=el('td','drv'),a=el('a');tname(a,x);a.href='/t/'+x.id;n.appendChild(a);
+      (x.labels||[]).forEach(function(l){var c=el('span','muted',' #'+l);c.style.fontSize='12px';n.appendChild(c)});   // (its #labels: #163)
       add(tr,tg,n,el('td','r',String(x.members)),el('td','r muted',x.rating!=null?String(x.rating):'–'));t.appendChild(tr)});
     h.setAttribute('data-nopage','');paginate(t,'teams',t.parentNode);   // (30 a page: src/pager.js)
     forms(r)}
@@ -505,11 +506,21 @@ export function teamPage(id, env, meta = {}) {
   return shell(t('Team') + ' · ACR Daily', `${CSS}
   <div class="top"><div class="kick"><a href="/teams">${t('Teams')}</a></div><h1 id="name">…</h1>
     <div class="facts" id="facts"></div>
+    <div id="labels" style="margin-top:12px"></div><p id="about" class="tabout" style="white-space:pre-line;max-width:760px;margin:12px 0 0"></p>
     <div class="row" style="margin-top:18px" id="acts"></div><div class="msg" id="m"></div></div>
   <h2>${t('Drivers')}</h2><div class="tablewrap"><table id="members"></table></div>
   <div id="captain"></div>`, `${DRV_JS()}
   var ID=${JSON.stringify(id)},X=null;
   function fact(k){var d=el('div'),b=el('b');for(var i=1;i<arguments.length;i++)add(b,arguments[i]);add(d,el('span','k',k),b);$('facts').appendChild(d)}
+  // the team's description with its http(s) addresses as links (#163: its Discord, YouTube...): text nodes and <a> only,
+  // never HTML; a sentence's last . , ; : ! ? ) stays text
+  function aboutText(node,s){node.textContent='';s=String(s||'');var re=/https?:\\/\\/[^\\s<>]+/g,at=0,m;
+    while((m=re.exec(s))){var u=m[0].replace(/[.,;:!?)\\]]+$/,'');if(!u.length)continue;
+      if(m.index>at)node.appendChild(document.createTextNode(s.slice(at,m.index)));
+      var a=document.createElement('a');a.href=u;a.textContent=u;a.target='_blank';a.rel='nofollow noopener noreferrer';node.appendChild(a);
+      at=m.index+u.length;re.lastIndex=at}
+    if(at<s.length)node.appendChild(document.createTextNode(s.slice(at)))}
+  function labelChips(p,ls){(ls||[]).forEach(function(l){var c=el('span','badge','#'+l);c.style.marginRight='6px';p.appendChild(c)});return p}
   function load(){return api('/api/teams/'+ID).then(render,function(e){$('name').textContent=e.status===404?${tq('No such team')}:${tq('Team')};msg('m',e.message)})}
   function render(t){X=t;document.title=t.name+' · ACR Daily';var n=$('name');n.innerHTML='';tag(n,t,'tagl');n.lastChild.style.fontSize='inherit';n.lastChild.style.marginRight='14px';tname(n,t);
     $('facts').innerHTML='';fact(${tq('Drivers')},String(t.members.length));fact(${tq('Rating')},t.rating!=null?String(t.rating):'–');
@@ -517,6 +528,8 @@ export function teamPage(id, env, meta = {}) {
     var mgs=t.members.filter(function(m){return m.manager}).map(function(m){return m.name});if(mgs.length)fact(${tq('Managers')},mgs.join(', '));
     var cl=el('a',null,${tq('Team 1V1s ›')});cl.href='/team1v1'+(t.me&&!t.me.member?'?team='+t.id+'#new':'');var tc=el('a',null,${tq('Team cups ›')});tc.href='/tcups';
     fact(${tq('Competitions')},cl,' · ',tc);
+    var lb=$('labels');lb.innerHTML='';labelChips(lb,t.labels);lb.hidden=!(t.labels&&t.labels.length);
+    var ab=$('about');aboutText(ab,t.about);ab.hidden=!t.about;
     var a=$('acts');a.innerHTML='';var me=t.me;
     if(me&&me.member){add(a,el('span','k',${tq('Invite code')}),el('span','code',t.code));
       var lv=el('button','btn ghost small',${tq('Leave the team')});lv.onclick=function(){if(!confirm(F(${tq('Leave {0}?')},t.name)+(me.captain&&t.members.length>1?' '+${tq('The captaincy goes to the driver who has been in it longest.')}:t.members.length===1?' '+${tq('You are its last driver: the team closes.')}:'')))return;
@@ -539,8 +552,13 @@ export function teamPage(id, env, meta = {}) {
   // ---- the captain: the name, tag and colour; a new invite code
   function captain(t){var box=$('captain');box.innerHTML='';if(!t.me||!t.me.captain)return;
     add(box,el('h2',null,${tq('Captain')}));var c=el('div','card');box.appendChild(c);var fields=teamFields(c,t,t.colors);
+    // its description and #labels (#163)
+    var al=el('label');add(al,el('span',null,${tq('About the team (links to your Discord, YouTube... become clickable)')}));var at=el('textarea');at.maxLength=${TEAM.aboutMax};at.rows=4;at.value=t.about||'';
+    at.placeholder=${tq('Who you are, what you drive, who can join...')};al.appendChild(at);c.appendChild(al);
+    var ll=el('label');add(ll,el('span',null,F(${tq('Labels (up to {0})')},${TEAM.labels})));var li=el('input');li.type='text';li.maxLength=120;li.placeholder=${tq('e.g. #casual #oceania #beginners-welcome')};
+    li.value=(t.labels||[]).map(function(x){return '#'+x}).join(' ');ll.appendChild(li);c.appendChild(ll);
     var sv=el('button','btn',${tq('Save')});var rn=el('button','btn ghost',${tq('New invite code')});var row=el('div','row');row.style.marginTop='14px';add(row,sv,rn);c.appendChild(row);
-    sv.onclick=function(){sv.disabled=true;api('/api/teams/'+ID+'/edit',fields())
+    sv.onclick=function(){sv.disabled=true;var b=fields();b.about=at.value;b.labels=li.value;api('/api/teams/'+ID+'/edit',b)
       .then(function(){sv.disabled=false;msg('m',${tq('Saved.')},true);load()},function(e){sv.disabled=false;msg('m',e.message)})};
     rn.onclick=function(){if(!confirm(${tq('A new invite code? The old one stops working.')}))return;api('/api/teams/'+ID+'/code',{}).then(load,function(e){msg('m',e.message)})}}
   account().then(load,load);

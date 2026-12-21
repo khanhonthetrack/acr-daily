@@ -413,7 +413,11 @@ export function checkSeason(b) {
   while (power.length && !power[power.length - 1]) power.pop();
   const drop = b.drop == null || b.drop === '' ? 0 : Number(b.drop);
   if (!Number.isInteger(drop) || drop < 0 || drop > 10) return { error: 'worst rounds dropped: 0 to 10' };
-  return { value: { name, points: { table, finisher }, power, drop } };
+  // a DNF kept in an event's results by its retirement rule (rules.retire: classified, seasonStandings): scores for its
+  // place (true) or nothing (false), the season's choice (#162, 21 Dec 2026: "the season's rules say a DNF scores
+  // nothing"). A season saved before it has none: scores, as it did.
+  const retired = p.retired === true || p.retired === 'yes' || p.retired === 1 || p.retired === '1';
+  return { value: { name, points: { table, finisher, retired }, power, drop } };
 }
 
 /** How a season scores, in words (the website and the Discord posts). */
@@ -425,7 +429,8 @@ export function describeSeason(s) {
     : `${t.join('-')} points for P1–P${t.length}`) + (s.points.finisher ? `, then ${s.points.finisher} for every finisher` : '');
   if (s.power && s.power.length) out += `; Power Stage (each event's last stage): ${s.power.join('-')} bonus points`;
   if (s.drop) out += `; each driver's ${s.drop === 1 ? 'worst round is' : `${s.drop} worst rounds are`} dropped`;
-  return out + '. A DNF or DSQ scores nothing.';
+  return out + (s.points.retired === false ? '. A DNF or DSQ scores nothing.'
+    : '. A DSQ scores nothing. A DNF scores nothing, unless an event\'s retirement rule keeps it in the results: then it scores for its place.');
 }
 
 // ------------------------------------------------------------------ penalties
@@ -652,7 +657,8 @@ export function groupStandings(ev, entries, times, now, penalties, classes, divi
  *  [{id, status, rows, stages}] (eventStandings() of each). Events not open yet count for nothing; those still open
  *  count as they stand. Points: the table from P1, then `finisher` for every other finisher; the Power Stage bonus for
  *  the fastest on each event's last stage (finishers only); a DNF or DSQ scores nothing, but a DNF classified under the
- *  event's retirement rule (eventStandings) scores for its position. With `drop`, each driver's
+ *  event's retirement rule (eventStandings) scores for its position, unless the season says not (points.retired: false,
+ *  #162: then its place is kept in the event's table, 0 points). With `drop`, each driver's
  *  worst rounds (one not entered = 0) don't count once more rounds than that have been run. Ties: more wins, then more
  *  events finished. -> [{steamId, name, country, rank, points, wins, finished, cells: {eventId: {pos, pts, power,
  *  dropped, dnf, dsq, running}}}] */
@@ -666,7 +672,7 @@ export function seasonStandings(season, events) {
     for (const r of ev.rows) {
       if (!t.has(r.steamId)) t.set(r.steamId, { steamId: r.steamId, name: r.name, country: r.country, points: 0, wins: 0, finished: 0, cells: {} });
       const p = t.get(r.steamId);
-      if (r.status === 'finished' || r.classified) {
+      if (r.status === 'finished' || (r.classified && season.points.retired !== false)) {
         const base = r.rank <= table.length ? table[r.rank - 1] : season.points.finisher;
         const ps = last.find((x) => x.steamId === r.steamId);
         const bonus = ps && ps.pos <= power.length ? power[ps.pos - 1] : 0;

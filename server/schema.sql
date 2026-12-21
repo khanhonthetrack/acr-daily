@@ -571,7 +571,9 @@ CREATE TABLE IF NOT EXISTS teams (
   code     TEXT NOT NULL UNIQUE,          -- the invite code
   created  INTEGER NOT NULL,
   name_fmt TEXT,                          -- the name / the tag with Trackmania's $ codes (src/tmtext.js; 0022), NULL: none
-  tag_fmt  TEXT
+  tag_fmt  TEXT,
+  about    TEXT,                          -- the captain's description of the team (0097, #163), NULL: none
+  labels   TEXT                           -- its #labels, a JSON list (["casual","oceania"]), NULL: none
 );
 CREATE TABLE IF NOT EXISTS team_members (
   steam_id TEXT PRIMARY KEY,              -- one team per driver
@@ -956,7 +958,8 @@ CREATE TABLE IF NOT EXISTS custom_events (
   season_id   INTEGER,
   group_id    INTEGER,            -- one event in several sessions (0094): the first session's id; NULL: a one-off
   count_mode  TEXT,               -- how a driver's starts count across them: 'best' | 'average' | 'best2'
-  dnf_ms      INTEGER             -- a stage not finished counts as this (NULL: 30 min)
+  dnf_ms      INTEGER,            -- a stage not finished counts as this (NULL: 30 min)
+  hooked_group INTEGER            -- (the group's first row) its added-up results sent to its maker's website (0098, #168)
 );
 CREATE INDEX IF NOT EXISTS custom_events_starts ON custom_events (starts);
 CREATE INDEX IF NOT EXISTS custom_events_group ON custom_events (group_id, starts);

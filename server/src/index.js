@@ -120,7 +120,7 @@ import { liveApi, trimChat } from './liverallies.js';
 import { wrsApi, wrsTick } from './wrsapi.js';
 import { presenceApi, presenceCleanup } from './presence.js';
 import { wrsPage, wrsRoundPage } from './wrspage.js';
-import { customApi, customEditPage, customListPage, customPage, logoResponse } from './customevents.js';
+import { customApi, customEditPage, customGroupHookTick, customListPage, customPage, logoResponse } from './customevents.js';
 import { th2hApi, th2hTick } from './teamh2h.js';
 import { adminTeamCup, tcupsApi, tcupsTick } from './teamcups.js';
 import { adminCup, cupsApi, cupsTick } from './cups.js';
@@ -2524,6 +2524,8 @@ export default {
       const site = env.SITE_URL || 'https://acrdaily.com', L = pickLang(new Request(site));
       ctx.waitUntil(siteHookTick(env, t, (p) => route(new Request(site + p), env, ctx, L))
         .catch((e) => console.error('site webhooks', e)));
+      // (a CUSTOM event in several sessions: its results added up, once its last session is over: #168)
+      ctx.waitUntil(customGroupHookTick(env, t).catch((e) => console.error('custom group webhooks', e)));
       // the stream's Twitch Predictions (src/streambets.js): a bet left running when the stream stopped, settled
       // (one query when there is none)
       ctx.waitUntil(env.DB.prepare(`SELECT 1 AS x FROM stream_bets WHERE status IN ('open', 'locked') LIMIT 1`).first()
