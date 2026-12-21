@@ -46,9 +46,13 @@ test('the page: the ladder, the season\'s five rallies, the route, the garage, t
   assert.match(html, /outlook\.live\.com\/calendar\/0\/addfromweb/);
   assert.match(body, /The auction house/);
   for (const h of ['The dealer', 'Packs', 'The auction house']) assert.match(body, new RegExp(`<h[23]>${h}</h[23]>`));
-  for (const x of ['Bronze', 'Silver', 'Gold', '€25,000', 'always', '2 free recovery trucks', 'Rookie 75 %, Club 20 %, National 4 %, Continental 0.8 %, World 0.2 %']) assert.ok(body.includes(x), x);
+  for (const x of ['Bronze', 'Silver', 'Gold', '€25,000', 'always']) assert.ok(body.includes(x), x);
   assert.match(body, /including those you already have/);
-  assert.match(body, /a run of 40/, 'the dealer\'s runs');
+  // (a car's price, its run, a pack's odds and cards: the dealer's and the store's to tell, in the app; the user, 21 Dec
+  // 2026: "do you really need to state how much money is worth a car?")
+  assert.match(body, /Peugeot 208 Rally4<br>|Peugeot 208 Rally4<\/i>/, 'the ladder names its cars');
+  assert.doesNotMatch(body, /a run of \d|€20,000 · |free recovery trucks|Other cards: |Prize money €15,000 a rally/);
+  assert.match(body, /one less a place, to 1 for P30/, 'the points after P10 in words');
   assert.doesNotMatch(body, /credits/i, 'euros, never credits');
   assert.match(html, /class="on" href="\/career"/);
   assert.doesNotMatch(body, /CAREER opens soon/);
@@ -106,9 +110,19 @@ test('the preseason on /career: the New Year Warm-Up, its badge, its days and st
   assert.match(html, /\/career\/art\/champ-preseason\.webp/);
   assert.ok(CAREER_ART['champ-preseason'], 'its badge is served');
   for (const w of ['Open now', 'Day 1', 'Day 2', 'Day 3', 'Service Park: 30 min', 'Service Park: 60 min', 'Service Park: 90 min',
-    'Vargåsvägen South', 'Sommet de Munster', 'Zeli - Elatia', 'Power Stage', 'Light snow', 'Rain', 'Peugeot 208 Rally4', '€5,000 to finish']) {
+    'Vargåsvägen South', 'Sommet de Munster', 'Zeli - Elatia', 'Power Stage', 'Light snow', 'Rain', 'Peugeot 208 Rally4', 'Finish the rally', '€5,000', 'P1 €10,000 · P2 €9,900 · P3 €9,800 … P100 €100', 'P1 €2,000 · P2 €1,900 · P3 €1,800 … P20 €100', '= €17,000', '= €10,100']) {
     assert.ok(html.includes(w), w);
   }
   assert.equal(html.split('Vargåsvägen South').length - 1, 2, 'SS1 and SS3 the same road');
   assert.doesNotMatch(careerPage({}, CAREER.epoch + 3600000, true), /<h2>Preseason<\/h2>/, 'gone once Season 1 starts');
+});
+
+test('/career in tabs: each tab its panel, the preseason first while it runs; the packs in their own art', () => {
+  const pre = careerPage({}, Date.UTC(2026, 11, 21, 20), true);
+  const tabs = [...pre.matchAll(/class="ctab[^"]*" href="#(\w+)" data-k="\1"/g)].map((m) => m[1]);
+  assert.deepEqual(tabs, ['pre', 'season', 'ladder', 'rules', 'sponsor', 'money', 'packs', 'auction', 'standings']);
+  for (const k of tabs) assert.match(pre, new RegExp(`<div class="tp" id="t-${k}">`), k);
+  assert.deepEqual([...careerPage({}, CAREER.epoch + 3600000, true).matchAll(/class="ctab[^"]*" href="#(\w+)"/g)].map((m) => m[1])[0], 'season', 'no preseason tab once Season 1 starts');
+  for (const p of ['bronze', 'silver', 'gold']) assert.match(pre, new RegExp(`/careerart/packs/pack-${p}\\.png`), p);
+  for (const g of ['common', 'rare', 'epic']) assert.match(pre, new RegExp(`/careerart/packs/card-${g}\\.png`), g);
 });

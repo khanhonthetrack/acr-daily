@@ -3909,5 +3909,11 @@
  "Front differential": "Első differenciálmű",
  "Rear differential": "Hátsó differenciálmű",
  "Centre differential": "Középső differenciálmű",
- "WELL USED": "KOPOTT"
+ "WELL USED": "KOPOTT",
+ "Bonus for your overall place": "Bónusz az összesített helyezésedért",
+ "Bonus for your Power Stage place": "Bónusz a Power Stage-helyezésedért",
+ "Finish the rally": "Teljesítsd a ralit",
+ "Example: win the rally and the Power Stage = %s. Finish 50th = %s.": "Példa: megnyered a ralit és a Power Stage-et = %s. 50. hely a célban = %s.",
+ "Until Season 1 starts on %s you have what you earn: your licence medals and the Warm-Up. Then you get your start money: %s in Rookie, more if your driver rating places you in a higher tier (up to %s in World).": "Amíg az 1. szezon el nem indul (%s), annyid van, amennyit keresel: a licencérmeid és a Warm-Up. Utána megkapod az induló pénzed: %s a Rookie-ban, több, ha a versenyzői értékszámod magasabb szintre helyez (a World-ben akár %s).",
+ "When Season 1 starts you get your start money: %s in Rookie, more if your driver rating places you in a higher tier.": "Az 1. szezon kezdetekor megkapod az induló pénzed: %s a Rookie-ban, több, ha a versenyzői értékszámod magasabb szintre helyez."
 }

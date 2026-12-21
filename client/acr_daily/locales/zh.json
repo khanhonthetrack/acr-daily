@@ -3909,5 +3909,11 @@
  "Front differential": "前差速器",
  "Rear differential": "后差速器",
  "Centre differential": "中央差速器",
- "WELL USED": "磨损较多"
+ "WELL USED": "磨损较多",
+ "Bonus for your overall place": "总成绩名次奖金",
+ "Bonus for your Power Stage place": "强力赛段名次奖金",
+ "Finish the rally": "完成拉力赛",
+ "Example: win the rally and the Power Stage = %s. Finish 50th = %s.": "示例：赢得拉力赛和强力赛段 = %s。第 50 名完赛 = %s。",
+ "Until Season 1 starts on %s you have what you earn: your licence medals and the Warm-Up. Then you get your start money: %s in Rookie, more if your driver rating places you in a higher tier (up to %s in World).": "第 1 赛季于 %s 开始前，你只有自己赚的钱：执照奖牌和热身赛。之后你会拿到启动资金：Rookie 为 %s，车手评分让你进入更高级别则更多（World 最高 %s）。",
+ "When Season 1 starts you get your start money: %s in Rookie, more if your driver rating places you in a higher tier.": "第 1 赛季开始时你会拿到启动资金：Rookie 为 %s，车手评分让你进入更高级别则更多。"
 }

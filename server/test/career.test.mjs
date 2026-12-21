@@ -1050,9 +1050,17 @@ test('the off weeks\' side events: one of test day, fan show and sponsor day a w
   assert.equal(f[0].closes - f[0].opens, 3 * DAY);
   assert.equal(f[0].slots, undefined);
   assert.equal(SIDES.weekend.name, 'Weekend Warriors');
-  // a test day on the next rally's roads; a sponsor day's sponsor one who looks at the tier
-  const t = plan.find((x) => x.kind === 'test');
-  assert.equal(t.rally, ROTATIONS[s.quarter][CAREER.rallyWeeks.findIndex((w) => w > t.week)]);
+  // the places mixed (the user, 21 Dec 2026: "why 3 times sweden? ... mix it up"): a season's side events each in a
+  // country none of the others is in, never the one of the rally just before or after it (as far as the season allows),
+  // in every season; a sponsor day's sponsor one who looks at the tier
+  for (let i = 0; i < 12; i++) {
+    const p = sideCalendar(seasonByIndex(i)), rot = ROTATIONS[seasonByIndex(i).quarter];
+    assert.equal(new Set(p.map((x) => x.rally)).size, p.length, `season ${i}: ${p.map((x) => x.rally).join(', ')}`);
+    for (const x of p) {
+      const next = CAREER.rallyWeeks.findIndex((w) => w > x.week);
+      assert.ok(![rot[next], rot[next - 1]].includes(x.rally), `season ${i} week ${x.week}: ${x.rally} next to its rallies`);
+    }
+  }
   assert.ok(sideCalendar(s, 0).find((x) => x.kind === 'sponsor').sponsor);
   assert.equal(SPONSORS.find((x) => x.key === sideCalendar(s, 0).find((y) => y.kind === 'sponsor').sponsor).tier, 0);
   // what each pays (× the tier's M): no points, money

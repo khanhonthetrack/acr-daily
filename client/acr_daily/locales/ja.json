@@ -3909,5 +3909,11 @@
  "Front differential": "フロントデフ",
  "Rear differential": "リアデフ",
  "Centre differential": "センターデフ",
- "WELL USED": "使用感あり"
+ "WELL USED": "使用感あり",
+ "Bonus for your overall place": "総合順位のボーナス",
+ "Bonus for your Power Stage place": "パワーステージ順位のボーナス",
+ "Finish the rally": "ラリーを完走",
+ "Example: win the rally and the Power Stage = %s. Finish 50th = %s.": "例：ラリーとパワーステージで優勝 = %s。50位で完走 = %s。",
+ "Until Season 1 starts on %s you have what you earn: your licence medals and the Warm-Up. Then you get your start money: %s in Rookie, more if your driver rating places you in a higher tier (up to %s in World).": "シーズン1が%sに始まるまでは、稼いだ分だけ：ライセンスのメダルとウォームアップ。その後スタート資金が入ります：Rookie で %s、ドライバーレーティングで上のティアに入ればさらに多く（World で最大 %s）。",
+ "When Season 1 starts you get your start money: %s in Rookie, more if your driver rating places you in a higher tier.": "シーズン1開始時にスタート資金が入ります：Rookie で %s、ドライバーレーティングで上のティアに入ればさらに多く。"
 }

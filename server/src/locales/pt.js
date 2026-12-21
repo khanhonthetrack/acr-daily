@@ -4371,5 +4371,16 @@ export default {
  "Scores for its place": "Pontua pela posição",
  "a label: letters, digits and - only, {0} characters at most (#{1})": "uma etiqueta: só letras, dígitos e -, no máximo {0} caracteres (#{1})",
  "{0} labels at most": "no máximo {0} etiquetas",
- "no swearing or slurs on a team's page: say it another way": "nada de palavrões ou insultos na página de uma equipe: diga de outro jeito"
+ "no swearing or slurs on a team's page: say it another way": "nada de palavrões ou insultos na página de uma equipe: diga de outro jeito",
+ "Finish the rally": "Terminar o rali",
+ "Bonus for your overall place": "Bônus pela sua posição na geral",
+ "Bonus for your Power Stage place": "Bônus pela sua posição na Power Stage",
+ "Example: win the rally and the Power Stage = {0}. Finish 50th = {1}.": "Exemplo: vencer o rali e a Power Stage = {0}. Terminar em 50º = {1}.",
+ "Until Season 1 starts you have what you earn: licence medals and the Warm-Up. Spend it at the dealer, on packs and at the auction house. When Season 1 starts you get your start money: {0} in Rookie, more if your driver rating places you in a higher tier (up to {1} in World).": "Até a Temporada 1 começar, você tem o que ganhar: medalhas de licença e o Warm-Up. Gaste na concessionária, em pacotes e na casa de leilões. Quando a Temporada 1 começar, você recebe seu dinheiro inicial: {0} no Rookie, mais se o seu rating de piloto colocar você num nível acima (até {1} no World).",
+ "Then {0} for P11, one less a place, to {1} for P{2}.": "Depois {0} para P11, um a menos por posição, até {1} para P{2}.",
+ "Ladder": "Níveis",
+ "Sponsor": "Patrocinador",
+ "Dealer & packs": "Concessionária e pacotes",
+ "Auction house": "Casa de leilões",
+ "Seasons of rallies with your own cars, money and sponsor. Five tiers from Rookie to World, with promotion and relegation. The first season starts on Tuesday 5 January 2027. You don't need a licence.": "Temporadas de rali com seus próprios carros, seu dinheiro e seu patrocinador. Cinco níveis, de Rookie a World, com acesso e rebaixamento. A primeira temporada começa na terça-feira, 5 de janeiro de 2027. Você não precisa de licença."
 };

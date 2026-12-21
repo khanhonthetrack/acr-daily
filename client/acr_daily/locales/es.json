@@ -3965,5 +3965,11 @@
  "Front differential": "Diferencial delantero",
  "Rear differential": "Diferencial trasero",
  "Centre differential": "Diferencial central",
- "WELL USED": "MUY USADO"
+ "WELL USED": "MUY USADO",
+ "Bonus for your overall place": "Bonus por tu puesto en la general",
+ "Bonus for your Power Stage place": "Bonus por tu puesto en el Power Stage",
+ "Finish the rally": "Terminar el rally",
+ "Example: win the rally and the Power Stage = %s. Finish 50th = %s.": "Ejemplo: ganar el rally y el Power Stage = %s. Terminar 50.º = %s.",
+ "Until Season 1 starts on %s you have what you earn: your licence medals and the Warm-Up. Then you get your start money: %s in Rookie, more if your driver rating places you in a higher tier (up to %s in World).": "Hasta que empiece la temporada 1, el %s, tienes lo que ganes: tus medallas de licencia y el Warm-Up. Luego recibes tu dinero inicial: %s en Rookie, más si tu rating de piloto te coloca en una categoría superior (hasta %s en World).",
+ "When Season 1 starts you get your start money: %s in Rookie, more if your driver rating places you in a higher tier.": "Cuando empiece la temporada 1, recibes tu dinero inicial: %s en Rookie, más si tu rating de piloto te coloca en una categoría superior."
 }

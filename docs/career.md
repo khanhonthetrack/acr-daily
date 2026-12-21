@@ -503,12 +503,14 @@ Nothing is paid to enter; a borrowed historic car costs **10 % of its price** an
 your own (encourages to buy more cars)"): a Rookie's Mini €1,400, most of what the event pays. None counts in the standings (the
 events have no season). The pay is × the tier's M (Rookie's below).
 
+**Where** (the user, 21 Dec 2026: "why 3 times sweden? Maybe try different countries, mix it up"): a season's side events are each in a country none of the others is in, and never the country of the championship rally just before or after them (`sideCalendar`: the first way, in an order drawn for the season, that fits every event; Winter 2027: Test Day Wales, Weekend Warriors Greece, Fan Show Monte Carlo, Sponsor Day Sweden).
+
 | Event | What | Pays (Rookie) |
 |---|---|---|
-| **Test Day** | 3 stages on the next rally's roads: a team's test programme. | €350 a stage finished (a DNF keeps the stages before it), €600 more for a car back with no part under 80 %. |
-| **Fan Show** | 2 short stages (14 km at most) on the last rally's roads, in front of the crowds. | An appearance fee of €1,100, and €1,200 / €700 / €400 to the three fastest career drivers. |
+| **Test Day** | 3 stages: a team's test programme. | €350 a stage finished (a DNF keeps the stages before it), €600 more for a car back with no part under 80 %. |
+| **Fan Show** | 2 short stages (14 km at most), in front of the crowds. | An appearance fee of €1,100, and €1,200 / €700 / €400 to the three fastest career drivers. |
 | **Sponsor Day** | 3 stages hosted by a sponsor who looks at the tier (its name on the event: *Nordlys Tyres Day · Wales*). | €1,600 to finish. |
-| **Weekend Warriors** | 4 stages on the next rally's roads, single player like the others, open from its **Friday 00:00 to its Monday 00:00 UTC** (a live Weekend Friendly at two set times until 15 Dec 2026: the user wanted no synced event). | €400 to finish, and €4,000 split 40-25-15-10-6-4 % among the career finishers. |
+| **Weekend Warriors** | 4 stages, single player like the others, open from its **Friday 00:00 to its Monday 00:00 UTC** (a live Weekend Friendly at two set times until 15 Dec 2026: the user wanted no synced event). | €400 to finish, and €4,000 split 40-25-15-10-6-4 % among the career finishers. |
 
 A DNF in any of them costs the truck. They are made a week before they open, one kind each run of
 the cron (`makeSides`). `GET /api/career` lists the season's (`sides`: each

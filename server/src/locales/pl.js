@@ -4407,5 +4407,16 @@ export default {
  "Scores for its place": "Punktuje za swoje miejsce",
  "a label: letters, digits and - only, {0} characters at most (#{1})": "etykieta: tylko litery, cyfry i -, najwyżej {0} znaków (#{1})",
  "{0} labels at most": "najwyżej {0} etykiet",
- "no swearing or slurs on a team's page: say it another way": "bez przekleństw i obelg na stronie zespołu: napisz to inaczej"
+ "no swearing or slurs on a team's page: say it another way": "bez przekleństw i obelg na stronie zespołu: napisz to inaczej",
+ "Finish the rally": "Ukończ rajd",
+ "Bonus for your overall place": "Premia za miejsce w generalce",
+ "Bonus for your Power Stage place": "Premia za miejsce na Power Stage",
+ "Example: win the rally and the Power Stage = {0}. Finish 50th = {1}.": "Przykład: wygrana w rajdzie i na Power Stage = {0}. Meta na 50. miejscu = {1}.",
+ "Until Season 1 starts you have what you earn: licence medals and the Warm-Up. Spend it at the dealer, on packs and at the auction house. When Season 1 starts you get your start money: {0} in Rookie, more if your driver rating places you in a higher tier (up to {1} in World).": "Do startu sezonu 1 masz to, co zarobisz: medale licencji i Warm-Up. Wydaj je w salonie, na paczki i w domu aukcyjnym. Gdy ruszy sezon 1, dostajesz pieniądze na start: {0} w Rookie, więcej, jeśli rating kierowcy daje Ci wyższy poziom (do {1} w World).",
+ "Then {0} for P11, one less a place, to {1} for P{2}.": "Potem {0} za P11, o jeden mniej za każde miejsce, aż do {1} za P{2}.",
+ "Ladder": "Poziomy",
+ "Sponsor": "Sponsor",
+ "Dealer & packs": "Salon i paczki",
+ "Auction house": "Dom aukcyjny",
+ "Seasons of rallies with your own cars, money and sponsor. Five tiers from Rookie to World, with promotion and relegation. The first season starts on Tuesday 5 January 2027. You don't need a licence.": "Sezony rajdowe z własnymi autami, pieniędzmi i sponsorem. Pięć poziomów od Rookie do World, z awansami i spadkami. Pierwszy sezon rusza we wtorek 5 stycznia 2027. Licencja nie jest potrzebna."
 };

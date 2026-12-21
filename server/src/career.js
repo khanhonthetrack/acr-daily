@@ -993,7 +993,7 @@ export async function careerApi(req, env, path, url, me, sameOrigin, now, { json
       await joinGroupStmt(env, sid, champ),
       mediaStmt(env, sid, ms, now, Math.max(now + 7 * DAY, ms.starts)),
       newsStmt(env, sid, 'career', early
-        ? `Your career starts. Drive the ${PRESEASON.name} in a car the career lends you; your ${eur(CAREER.startMoney)} of savings come as ${seasonByIndex(0, epochOf(env)).name} starts.`
+        ? `Your career starts. Drive the ${PRESEASON.name} in a car the career lends you. When ${seasonByIndex(0, epochOf(env)).name} starts you get your start money: ${eur(CAREER.startMoney)} in Rookie, more if your driver rating places you in a higher tier.`
         : `You start in the ${champOf(champ).name} with ${eur(CAREER.startMoney)}. Pick a sponsor and buy a car.`, now),
     ]);
     if (now >= epochOf(env)) await makeSeason(env, s, now);

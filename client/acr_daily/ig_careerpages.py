@@ -433,21 +433,31 @@ def preseason(ig, d, cr):
     pay = ps.get('pay') or {}
     top, pw = pay.get('top') or {}, pay.get('power') or {}
 
-    def last(t):
-        return t.get('first', 0) - (t.get('places', 1) - 1) * t.get('step', 0)
-    lines = [(_('Finishing'), eur(pay.get('finish'))),
-             (_('Overall, P1 to P%d') % (top.get('places') or 0), '%s - %s' % (eur(top.get('first')), eur(last(top)))),
-             (_('Power Stage, P1 to P%d') % (pw.get('places') or 0), '%s - %s' % (eur(pw.get('first')), eur(last(pw))))]
+    def at(t, p):
+        return t.get('first', 0) - (p - 1) * t.get('step', 0)
+
+    def ladder(t):                               # ("P1 €10,000 · P2 €9,900 · P3 €9,800 … P100 €100")
+        n = t.get('places') or 1
+        return ' · '.join('P%d %s' % (p, eur(at(t, p))) for p in (1, 2, 3)) + ' … P%d %s' % (n, eur(at(t, n)))
+    # (the finish, then each bonus by place spelled out, and an example: the user, 21 Dec 2026, "could be explained more
+    # clearly. how much is finish. and then how much is bonus")
     pays = _panel(_head(_('what it pays'), fg=ACC_TEXT),
-                  *[row(txt(a, 17, 'semi', SOFT, fill=1), txt(b, 20, 'bold', WHITE), pad=[0, 0 if i == 0 else 10, 0, 0], va='c')
-                    for i, (a, b) in enumerate(lines)],
-                  txt(_('Each place lower pays %s less.') % eur(top.get('step')), 14, 'medium', MUTED, pad=[0, 10, 0, 0]),
+                  row(txt(_('Finish the rally'), 17, 'semi', SOFT, fill=1), txt(eur(pay.get('finish')), 22, 'bold', WHITE), va='c'),
+                  txt(_('Bonus for your overall place'), 17, 'semi', SOFT, pad=[0, 14, 0, 2]),
+                  txt(ladder(top), 18, 'bold', WHITE),
+                  txt(_('Bonus for your Power Stage place'), 17, 'semi', SOFT, pad=[0, 14, 0, 2]),
+                  txt(ladder(pw), 18, 'bold', WHITE),
+                  txt(_('Example: win the rally and the Power Stage = %s. Finish 50th = %s.')
+                      % (eur((pay.get('finish') or 0) + at(top, 1) + at(pw, 1)), eur((pay.get('finish') or 0) + at(top, 50))),
+                      14, 'medium', MUTED, wrap=True, pad=[0, 14, 0, 0]),
                   w=RIGHT_W)
     me = d.get('me') or {}
+    starts = (d.get('rules') or {}).get('startMoneys') or {}
     money = _panel(_head(_('your money')),
                    txt(eur(me.get('money')), 40, 'bold', WHITE),
-                   txt(_('Until Season 1 starts on %s you have what you earn: your licence medals and the Warm-Up. Your %s of savings come then.')
-                       % (_when(d.get('epoch')), eur((d.get('rules') or {}).get('startMoney'))), 16, 'medium', SOFT, wrap=True, pad=[0, 6, 0, 12]),
+                   txt(_('Until Season 1 starts on %s you have what you earn: your licence medals and the Warm-Up. Then you get your start money: %s in Rookie, more if your driver rating places you in a higher tier (up to %s in World).')
+                       % (_when(d.get('epoch')), eur(starts.get('rookie') or (d.get('rules') or {}).get('startMoney')), eur(starts.get('world'))),
+                       16, 'medium', SOFT, wrap=True, pad=[0, 6, 0, 12]),
                    row(quiet(tab_id(TAB, 'sub', 'dealer'), _('DEALER  ›'), sz=15), sp(10),
                        quiet(tab_id(TAB, 'sub', 'auctions'), _('AUCTION HOUSE  ›'), sz=15), sp(10),
                        quiet(tab_id(TAB, 'sub', 'licences'), _('LICENCES  ›'), sz=15)),
@@ -1337,7 +1347,8 @@ def click(ig, action, arg):
         c = next((x for x in (d.get('rules') or {}).get('champs') or [] if x['key'] == 'rookie-m'), {})
         ps = d.get('preseason') if (d.get('now') or 0) < (d.get('epoch') or 0) else None
         words = ([_('First the preseason: drive the %s in a car lent for it, and earn your first money.') % ps.get('name', ''),
-                  _('Your %s of savings come when Season 1 starts.') % eur((d.get('rules') or {}).get('startMoney'))] if ps else
+                  _('When Season 1 starts you get your start money: %s in Rookie, more if your driver rating places you in a higher tier.')
+                  % eur((d.get('rules') or {}).get('startMoney'))] if ps else
                  [_('You start in the %s with %s.') % (c.get('name', ''), eur((d.get('rules') or {}).get('startMoney'))),
                   _('Then pick a sponsor and buy a car.')])
         ig.ask(_('START YOUR CAREER'), words,

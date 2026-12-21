@@ -390,7 +390,7 @@ class Preseason(unittest.TestCase):
         words = ' | '.join(texts(ig_career.page(Ig(d, sub='preseason', events=load('preseason-events')))))
         for w in ('NEW YEAR WARM-UP', 'PRESEASON', 'SWEDEN', 'ALSACE', 'GREECE', 'POWER STAGE: ITS LONGEST ROAD',
                   'SERVICE PARK 60 MIN', 'SERVICE PARK 90 MIN', 'PEUGEOT 208 RALLY4', 'LENT FOR THE WARM-UP', '3 / 8',
-                  '€5,000', '€10,000 - €100', '€2,000 - €100', 'Hardcore Mode, no respawn'):
+                  'Finish the rally', '€5,000', 'P1 €10,000 · P2 €9,900 · P3 €9,800 … P100 €100', 'P1 €2,000 · P2 €1,900 · P3 €1,800 … P20 €100', '= €17,000', '= €10,100', 'up to €556,000 in World', 'Hardcore Mode, no respawn'):
             self.assertIn(w, words)
         self.assertNotIn('NO POINTS YET', words, 'no championship in the banner')
         settled = ' | '.join(texts(ig_career.page(Ig(load('preseason-settled'), sub='preseason'))))

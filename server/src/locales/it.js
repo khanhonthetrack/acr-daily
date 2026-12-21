@@ -4371,5 +4371,16 @@ export default {
  "Scores for its place": "Prende i punti della sua posizione",
  "a label: letters, digits and - only, {0} characters at most (#{1})": "un'etichetta: solo lettere, cifre e -, al massimo {0} caratteri (#{1})",
  "{0} labels at most": "al massimo {0} etichette",
- "no swearing or slurs on a team's page: say it another way": "niente parolacce o insulti sulla pagina di un team: dillo in un altro modo"
+ "no swearing or slurs on a team's page: say it another way": "niente parolacce o insulti sulla pagina di un team: dillo in un altro modo",
+ "Finish the rally": "Completa il rally",
+ "Bonus for your overall place": "Bonus per la tua posizione in generale",
+ "Bonus for your Power Stage place": "Bonus per la tua posizione nella Power Stage",
+ "Example: win the rally and the Power Stage = {0}. Finish 50th = {1}.": "Esempio: vinci il rally e la Power Stage = {0}. Arrivi 50° = {1}.",
+ "Until Season 1 starts you have what you earn: licence medals and the Warm-Up. Spend it at the dealer, on packs and at the auction house. When Season 1 starts you get your start money: {0} in Rookie, more if your driver rating places you in a higher tier (up to {1} in World).": "Fino all'inizio della Stagione 1 hai ciò che guadagni: medaglie di licenza e il Warm-Up. Spendilo dal concessionario, in pacchetti e alla casa d'aste. All'inizio della Stagione 1 ricevi il tuo capitale iniziale: {0} in Rookie, di più se il tuo rating pilota ti colloca in una categoria superiore (fino a {1} in World).",
+ "Then {0} for P11, one less a place, to {1} for P{2}.": "Poi {0} per P11, uno in meno a posizione, fino a {1} per P{2}.",
+ "Ladder": "Categorie",
+ "Sponsor": "Sponsor",
+ "Dealer & packs": "Concessionario e pacchetti",
+ "Auction house": "Casa d’aste",
+ "Seasons of rallies with your own cars, money and sponsor. Five tiers from Rookie to World, with promotion and relegation. The first season starts on Tuesday 5 January 2027. You don't need a licence.": "Stagioni di rally con le tue auto, i tuoi soldi e il tuo sponsor. Cinque categorie da Rookie a World, con promozioni e retrocessioni. La prima stagione inizia martedì 5 gennaio 2027. Non serve la licenza."
 };

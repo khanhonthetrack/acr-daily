@@ -93,18 +93,18 @@ export const rallyAt = (s, t) => {
 // Every one is a career event: the career car, Hardcore Mode with no respawn, its damage in and out, a DNF's truck paid;
 // none counts in the standings (no season). pay: € × the tier's M.
 export const SIDES = {
-  test: { name: 'Test Day', stages: 3, where: 'next',
+  test: { name: 'Test Day', stages: 3,
     about: 'Paid for each stage you finish, with a bonus if the car comes back with little damage.',
     pay: { stage: 350, clean: 600 } },
-  fanshow: { name: 'Fan Show', stages: 2, where: 'last', maxKm: 14,
+  fanshow: { name: 'Fan Show', stages: 2, maxKm: 14,
     about: 'Two short stages. A fee for taking part, and a prize for the three fastest drivers.',
     pay: { appearance: 1100, crowd: [1200, 700, 400] } },
-  sponsor: { name: 'Sponsor Day', stages: 3, where: 'any',
+  sponsor: { name: 'Sponsor Day', stages: 3,
     about: 'Finish the event to get paid.',
     pay: { appearance: 1600 } },
   // (the user, 15 Dec 2026: "Remove weekend friendly synced event. Just a weekend 2-3 day event": no live session, no
   // times to keep; days: open from that day of its week (0: its Tuesday) to that one, Friday 00:00 to Monday 00:00 UTC)
-  weekend: { name: 'Weekend Warriors', stages: 4, where: 'next', days: [3, 6],
+  weekend: { name: 'Weekend Warriors', stages: 4, days: [3, 6],
     about: 'Four stages, open Friday to Sunday. Prize money for the fastest drivers.',
     pay: { startMoney: 400, purse: 4000, split: [40, 25, 15, 10, 6, 4] } },
 };
@@ -119,17 +119,42 @@ export function sideCalendar(s, ti = null) {
   const weekendWeek = OFF_WEEKS[Math.floor(rand() * OFF_WEEKS.length)];
   const rot = ROTATIONS[s.quarter];
   const out = [];
+  // the places (the user, 21 Dec 2026, of a season with three in Sweden: "this schedule is so stupid. why 3 times
+  // sweden? Maybe try different countries, mix it up"): each side event of a season in a country none of the others
+  // is in, and where it can be, not the one of the championship rally just before or after it. All of them at once: the
+  // first way, in an order drawn for the season (the same on every look), that fits every event (one at a time, the
+  // last could be left only its own rallies' countries: Spring 2027's week 9).
+  const places = shuffle(rot, seeded(`sides:${s.index}:places`));
+  const weeks = OFF_WEEKS.flatMap((w) => (w === weekendWeek ? [w, w] : [w]));
+  const nearOf = (week) => {
+    const next = CAREER.rallyWeeks.findIndex((w) => w > week), last = next < 0 ? rot.length - 1 : next - 1;
+    return new Set([rot[next < 0 ? rot.length - 1 : next], rot[Math.max(0, last)]]);
+  };
+  const fit = (strict) => {
+    const pick = [];
+    const go = (k) => {
+      if (k === weeks.length) return true;
+      for (const c of places) {
+        if (pick.includes(c) || (strict && nearOf(weeks[k]).has(c))) continue;
+        pick.push(c);
+        if (go(k + 1)) return true;
+        pick.pop();
+      }
+      return false;
+    };
+    return go(0) ? pick : null;
+  };
+  const chosen = fit(true) || fit(false) || weeks.map((_, k) => places[k % places.length]);
+  let at = 0;
+  const where = () => chosen[at++];
   OFF_WEEKS.forEach((week, i) => {
     const kind = order[i % order.length];
     const opens = s.starts + (week - 1) * 7 * DAY, closes = Math.min(s.ends, opens + 7 * DAY);
-    const next = CAREER.rallyWeeks.findIndex((w) => w > week), last = next < 0 ? rot.length - 1 : next - 1;
-    const where = (k) => (SIDES[k].where === 'next' ? rot[next < 0 ? 0 : next] : SIDES[k].where === 'last' ? rot[Math.max(0, last)]
-      : rot[fnv(`sides:${s.index}:${week}:${k}`) % rot.length]);
     const pick = shuffle(SPONSORS.filter((x) => ti == null || x.tier <= ti), seeded(`sides:${s.index}:${week}:sponsor`))[0];
-    out.push({ kind, week, opens, closes, rally: where(kind), ...(kind === 'sponsor' ? { sponsor: pick.key } : {}) });
+    out.push({ kind, week, opens, closes, rally: where(week), ...(kind === 'sponsor' ? { sponsor: pick.key } : {}) });
     if (week === weekendWeek) {
       const [d0, d1] = SIDES.weekend.days;
-      out.push({ kind: 'weekend', week, opens: opens + d0 * DAY, closes: Math.min(s.ends, opens + d1 * DAY), rally: where('weekend') });
+      out.push({ kind: 'weekend', week, opens: opens + d0 * DAY, closes: Math.min(s.ends, opens + d1 * DAY), rally: where(week) });
     }
   });
   return out;

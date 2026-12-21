@@ -4371,5 +4371,16 @@ export default {
  "Scores for its place": "Punktet für seinen Platz",
  "a label: letters, digits and - only, {0} characters at most (#{1})": "ein Label: nur Buchstaben, Ziffern und -, höchstens {0} Zeichen (#{1})",
  "{0} labels at most": "höchstens {0} Labels",
- "no swearing or slurs on a team's page: say it another way": "keine Flüche oder Beleidigungen auf der Seite eines Teams: sag es anders"
+ "no swearing or slurs on a team's page: say it another way": "keine Flüche oder Beleidigungen auf der Seite eines Teams: sag es anders",
+ "Finish the rally": "Beende die Rallye",
+ "Bonus for your overall place": "Bonus für deinen Gesamtplatz",
+ "Bonus for your Power Stage place": "Bonus für deinen Platz auf der Power Stage",
+ "Example: win the rally and the Power Stage = {0}. Finish 50th = {1}.": "Beispiel: Rallye und Power Stage gewinnen = {0}. Als 50. ankommen = {1}.",
+ "Until Season 1 starts you have what you earn: licence medals and the Warm-Up. Spend it at the dealer, on packs and at the auction house. When Season 1 starts you get your start money: {0} in Rookie, more if your driver rating places you in a higher tier (up to {1} in World).": "Bis Saison 1 beginnt, hast du, was du verdienst: Lizenzmedaillen und das Warm-Up. Gib es beim Händler, für Packs und im Auktionshaus aus. Wenn Saison 1 beginnt, bekommst du dein Startkapital: {0} in Rookie, mehr, wenn dich dein Fahrer-Rating in eine höhere Stufe bringt (bis {1} in World).",
+ "Then {0} for P11, one less a place, to {1} for P{2}.": "Danach {0} für P11, je Platz einer weniger, bis {1} für P{2}.",
+ "Ladder": "Stufen",
+ "Sponsor": "Sponsor",
+ "Dealer & packs": "Händler & Packs",
+ "Auction house": "Auktionshaus",
+ "Seasons of rallies with your own cars, money and sponsor. Five tiers from Rookie to World, with promotion and relegation. The first season starts on Tuesday 5 January 2027. You don't need a licence.": "Rallye-Saisons mit eigenen Autos, eigenem Geld und Sponsor. Fünf Stufen von Rookie bis World, mit Auf- und Abstieg. Die erste Saison startet am Dienstag, 5. Januar 2027. Du brauchst keine Lizenz."
 };

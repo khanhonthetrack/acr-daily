@@ -4335,5 +4335,16 @@ export default {
  "Scores for its place": "按名次得分",
  "a label: letters, digits and - only, {0} characters at most (#{1})": "标签：只能用字母、数字和 -，最多 {0} 个字符（#{1}）",
  "{0} labels at most": "最多 {0} 个标签",
- "no swearing or slurs on a team's page: say it another way": "车队页面不能有脏话或侮辱性词语：请换个说法"
+ "no swearing or slurs on a team's page: say it another way": "车队页面不能有脏话或侮辱性词语：请换个说法",
+ "Finish the rally": "完成拉力赛",
+ "Bonus for your overall place": "总成绩名次奖金",
+ "Bonus for your Power Stage place": "强力赛段名次奖金",
+ "Example: win the rally and the Power Stage = {0}. Finish 50th = {1}.": "示例：赢得拉力赛和强力赛段 = {0}。第 50 名完赛 = {1}。",
+ "Until Season 1 starts you have what you earn: licence medals and the Warm-Up. Spend it at the dealer, on packs and at the auction house. When Season 1 starts you get your start money: {0} in Rookie, more if your driver rating places you in a higher tier (up to {1} in World).": "在第 1 赛季开始前，你只有自己赚的钱：执照奖牌和热身赛。可以花在车行、卡包和拍卖行。第 1 赛季开始时你会拿到启动资金：Rookie 为 {0}，车手评分让你进入更高级别则更多（World 最高 {1}）。",
+ "Then {0} for P11, one less a place, to {1} for P{2}.": "之后 P11 得 {0} 分，名次每降一位少 1 分，直到 P{2} 得 {1} 分。",
+ "Ladder": "级别",
+ "Sponsor": "赞助商",
+ "Dealer & packs": "经销商与卡包",
+ "Auction house": "拍卖行",
+ "Seasons of rallies with your own cars, money and sponsor. Five tiers from Rookie to World, with promotion and relegation. The first season starts on Tuesday 5 January 2027. You don't need a licence.": "用自己的赛车、资金和赞助商参加拉力赛季。从 Rookie 到 World 共五个级别，有升级和降级。第一个赛季于 2027 年 1 月 5 日（星期二）开始。无需执照。"
 };

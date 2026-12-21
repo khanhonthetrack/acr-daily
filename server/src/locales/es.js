@@ -4371,5 +4371,16 @@ export default {
  "Scores for its place": "Puntúa por su puesto",
  "a label: letters, digits and - only, {0} characters at most (#{1})": "una etiqueta: solo letras, dígitos y -, {0} caracteres como máximo (#{1})",
  "{0} labels at most": "{0} etiquetas como máximo",
- "no swearing or slurs on a team's page: say it another way": "nada de palabrotas ni insultos en la página de un equipo: dilo de otra manera"
+ "no swearing or slurs on a team's page: say it another way": "nada de palabrotas ni insultos en la página de un equipo: dilo de otra manera",
+ "Finish the rally": "Terminar el rally",
+ "Bonus for your overall place": "Bonus por tu puesto en la general",
+ "Bonus for your Power Stage place": "Bonus por tu puesto en el Power Stage",
+ "Example: win the rally and the Power Stage = {0}. Finish 50th = {1}.": "Ejemplo: ganar el rally y el Power Stage = {0}. Terminar 50.º = {1}.",
+ "Until Season 1 starts you have what you earn: licence medals and the Warm-Up. Spend it at the dealer, on packs and at the auction house. When Season 1 starts you get your start money: {0} in Rookie, more if your driver rating places you in a higher tier (up to {1} in World).": "Hasta que empiece la temporada 1, tienes lo que ganes: medallas de licencia y el Warm-Up. Gástalo en el concesionario, en sobres y en la casa de subastas. Cuando empiece la temporada 1, recibes tu dinero inicial: {0} en Rookie, más si tu rating de piloto te coloca en una categoría superior (hasta {1} en World).",
+ "Then {0} for P11, one less a place, to {1} for P{2}.": "Después {0} para P11, uno menos por puesto, hasta {1} para P{2}.",
+ "Ladder": "Categorías",
+ "Sponsor": "Patrocinador",
+ "Dealer & packs": "Concesionario y sobres",
+ "Auction house": "Casa de subastas",
+ "Seasons of rallies with your own cars, money and sponsor. Five tiers from Rookie to World, with promotion and relegation. The first season starts on Tuesday 5 January 2027. You don't need a licence.": "Temporadas de rallies con tus propios coches, tu dinero y tu patrocinador. Cinco categorías de Rookie a World, con ascensos y descensos. La primera temporada empieza el martes 5 de enero de 2027. No necesitas licencia."
 };

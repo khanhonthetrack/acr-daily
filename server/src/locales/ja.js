@@ -4335,5 +4335,16 @@ export default {
  "Scores for its place": "順位のポイントを得る",
  "a label: letters, digits and - only, {0} characters at most (#{1})": "ラベル：文字、数字、- のみ、最大{0}文字（#{1}）",
  "{0} labels at most": "ラベルは最大{0}個",
- "no swearing or slurs on a team's page: say it another way": "チームページに暴言や差別的な言葉は使えません: 別の言い方にしてください"
+ "no swearing or slurs on a team's page: say it another way": "チームページに暴言や差別的な言葉は使えません: 別の言い方にしてください",
+ "Finish the rally": "ラリーを完走",
+ "Bonus for your overall place": "総合順位のボーナス",
+ "Bonus for your Power Stage place": "パワーステージ順位のボーナス",
+ "Example: win the rally and the Power Stage = {0}. Finish 50th = {1}.": "例：ラリーとパワーステージで優勝 = {0}。50位で完走 = {1}。",
+ "Until Season 1 starts you have what you earn: licence medals and the Warm-Up. Spend it at the dealer, on packs and at the auction house. When Season 1 starts you get your start money: {0} in Rookie, more if your driver rating places you in a higher tier (up to {1} in World).": "シーズン1が始まるまでは、稼いだ分だけ：ライセンスのメダルとウォームアップ。ディーラー、パック、オークションハウスで使えます。シーズン1開始時にスタート資金が入ります：Rookie で {0}、ドライバーレーティングで上のティアに入ればさらに多く（World で最大 {1}）。",
+ "Then {0} for P11, one less a place, to {1} for P{2}.": "その後 P11 は {0}、順位が 1 つ下がるごとに 1 減り、P{2} は {1}。",
+ "Ladder": "ティア",
+ "Sponsor": "スポンサー",
+ "Dealer & packs": "ディーラーとパック",
+ "Auction house": "オークションハウス",
+ "Seasons of rallies with your own cars, money and sponsor. Five tiers from Rookie to World, with promotion and relegation. The first season starts on Tuesday 5 January 2027. You don't need a licence.": "自分の車、資金、スポンサーで戦うラリーのシーズン。Rookie から World まで 5 つのティア、昇格と降格あり。最初のシーズンは 2027 年 1 月 5 日（火）開幕。ライセンスは不要です。"
 };
