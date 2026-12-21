@@ -1261,7 +1261,7 @@
     "day": 3,
     "rally": "Greece",
     "stages": 1,
-    "park": 30,
+    "park": 90,
     "power": true,
     "longest": true
    }

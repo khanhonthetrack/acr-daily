@@ -171,11 +171,12 @@ export const PRESEASON = {
   name: 'New Year Warm-Up',
   // a day a country (the user, 21 Dec 2026, after a first plan of 16: "Do 8 only. Day 1: sweden (4) 30min servixepark /
   // Day 2: alsace (3) 90min service paek / Day 3: grece (1) power stage, longest one"; then "Do 60mins service park
-  // after day 1 actually. Hardcore mode on": CAREER_RULES). zone: the Service Park before the day, the game's own kinds
-  // (client rallyweekend.ZONES: Short 30, Long 90 minutes; null: the game's Default, 60): the repairs are free, so the
-  // app leaves the park's time as it is. Greece's (the game makes one each day): the short one. longest: the country's
-  // longest road.
-  days: [{ rally: 'Sweden', stages: 4, zone: 'short' }, { rally: 'Alsace', stages: 3, zone: null }, { rally: 'Greece', stages: 1, zone: 'short', longest: true }],
+  // after day 1 actually. Hardcore mode on": CAREER_RULES; then, asked: "60 then 90": after Sweden 60 minutes, after
+  // Alsace, before the Power Stage, 90). zone: the Service Park before the day, the game's own kinds (client
+  // rallyweekend.ZONES: Short 30, Long 90 minutes; null: the game's Default, 60): the repairs are free, so the app leaves
+  // the park's time as it is. Before day 1 (a new car; the game makes one each day): the short one. longest: the
+  // country's longest road.
+  days: [{ rally: 'Sweden', stages: 4, zone: 'short' }, { rally: 'Alsace', stages: 3, zone: null }, { rally: 'Greece', stages: 1, zone: 'long', longest: true }],
   car: 'Peugeot208Rally4',
   closes: Date.UTC(2027, 0, 1),
   pay: { finish: 5000, top: { first: 10000, places: 100, step: 100 }, power: { first: 2000, places: 20, step: 100 } },

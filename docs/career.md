@@ -92,7 +92,7 @@ mode". One rally before the first season (`PRESEASON` in `server/src/careerdata.
 | | |
 |---|---|
 | Route | 8 stages, a country a day: **Sweden** ×4, **Alsace** ×3, **Greece** ×1, the **Power Stage**, Greece's longest road. Winter weather (snow only in Sweden). |
-| Service Parks | Before day 1 **30 min**, before day 2 **60 min** (the user: "60mins service park after day 1"), before day 3 **30 min** (the game makes one each day). The game's own parks (`zone`: Short 30, Default 60, Long 90). |
+| Service Parks | After Sweden **60 min**, after Alsace (before the Power Stage) **90 min** (the user: "60 then 90"); before SS1 the short one, 30 min (a new car; the game makes a park each day). The game's own parks (`zone`: Short 30, Default 60, Long 90). |
 | Rules | Hardcore Mode, no respawn, one superrally (30 minutes a stage missed): `CAREER_RULES`. |
 | Open | From the cron's first run with `CAREER_FROM` set until **Friday 1 January 2027, 00:00 UTC**; settled by the cron after it closes. |
 | Who | Every career driver, one field (no tiers yet: the seeding is on 5 January). In the Rookie league with no season: no points, no standings. |

@@ -389,7 +389,7 @@ class Preseason(unittest.TestCase):
         d = load('preseason')
         words = ' | '.join(texts(ig_career.page(Ig(d, sub='preseason', events=load('preseason-events')))))
         for w in ('NEW YEAR WARM-UP', 'PRESEASON', 'SWEDEN', 'ALSACE', 'GREECE', 'POWER STAGE: ITS LONGEST ROAD',
-                  'SERVICE PARK 30 MIN', 'SERVICE PARK 60 MIN', 'PEUGEOT 208 RALLY4', 'LENT FOR THE WARM-UP', '3 / 8',
+                  'SERVICE PARK 60 MIN', 'SERVICE PARK 90 MIN', 'PEUGEOT 208 RALLY4', 'LENT FOR THE WARM-UP', '3 / 8',
                   '€5,000', '€10,000 - €100', '€2,000 - €100', 'Hardcore Mode, no respawn'):
             self.assertIn(w, words)
         self.assertNotIn('NO POINTS YET', words, 'no championship in the banner')

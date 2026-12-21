@@ -59,7 +59,7 @@ async function drive(env, who, ev, { timeMs = 300000, dnfAfter = null, car = 'Pe
   return { finished: true };
 }
 
-test('the preseason\'s route: Sweden 4, Alsace 3, Greece\'s longest road the Power Stage; parks of 30, 60 and 30 minutes', async () => {
+test('the preseason\'s route: Sweden 4, Alsace 3, Greece\'s longest road the Power Stage; parks of 60 after Sweden and 90 before the Power Stage', async () => {
   const { env } = setup();
   const cat = catalog(await routesRows(env));
   const st = preseasonStages(cat);
@@ -68,8 +68,8 @@ test('the preseason\'s route: Sweden 4, Alsace 3, Greece\'s longest road the Pow
   assert.deepEqual(st.map((s) => s.day), [1, 1, 1, 1, 2, 2, 2, 3]);
   assert.equal(new Set(st.slice(0, 4).map((s) => s.track)).size + new Set(st.slice(4, 7).map((s) => s.track)).size, 7, 'different roads in a day');
   assert.deepEqual(st.map((s, i) => (s.service ? i + 1 : null)).filter(Boolean), [1, 5, 8], 'a park before each day');
-  // (the user: 30 before day 1, "60mins service park after day 1", Greece's the short one: Short, the game's Default, Short)
-  assert.deepEqual([0, 4, 7].map((i) => st[i].zone || 'default'), ['short', 'default', 'short']);
+  // (the user: 60 after Sweden, 90 after Alsace; before SS1 the short one)
+  assert.deepEqual([0, 4, 7].map((i) => st[i].zone || 'default'), ['short', 'default', 'long']);
   assert.equal(st[7].power, true);
   const greece = cat.rallies.find((r) => r.name === 'Greece').stages;
   assert.equal(st[7].track, [...greece].sort((a, b) => (b.lengthM || 0) - (a.lengthM || 0) || (a.track < b.track ? -1 : 1))[0].track, 'Greece\'s longest');
