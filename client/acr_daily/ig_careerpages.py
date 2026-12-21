@@ -44,6 +44,7 @@ PAGE_PHOTOS = {'standings': ('podium-1', 'podium-3'), 'garage': ('garage-2', 'se
 # (the side events are driven in historic cars; a test day is a team's work, a sponsor's day its guests)
 SIDE_PHOTOS = {'test': ('test-1', 'test-3'), 'weekend': ('historic-1', 'historic-3'), 'fanshow': ('historic-2', 'test-2'), 'sponsor': ('historic-4', 'auction-1')}
 TIER_C = {'rookie': '30D158', 'club': '5BA8FF', 'national': 'BF5AF2', 'continental': 'FF9F0A', 'world': 'FFD60A'}
+PRESEASON_C = '64D2FF'                          # (the Warm-Up's badge's ice blue, tools/career_art/render.cjs)
 OWNED = ('new', 'auction', 'pack')              # (a car of the driver's own: theirs to sell)
 SOURCE = {'new': _('BOUGHT NEW'), 'auction': _('BOUGHT AT AUCTION'), 'pack': _('FROM A PACK'), 'loan': _('SPONSOR\'S LOAN CAR'), 'rent': _('BORROWED'),
           'preseason': _('LENT FOR THE WARM-UP')}
@@ -267,7 +268,10 @@ def hero(ig, d, subs, on, sub=None):
         ps = d.get('preseason') or {}
         res = ps.get('me') or {}
         held = me.get('held') or 0
-        words = row(size(box(None, bg=colour), w=6, h=HERO_H), sp(20),
+        # (its own badge, as a championship's: careerart/champ-preseason.png, tools/career_art render-one.cjs)
+        mark = logo('champ', 'preseason', 330)
+        words = row(size(box(None, bg=PRESEASON_C), w=6, h=HERO_H), sp(20),
+                    mark, sp(30) if mark else None,
                     col(txt(_('PRESEASON'), 24, 'bold', WHITE), txt((ps.get('name') or '').upper(), 16, 'bold', ACC_TEXT, sp=80),
                         txt(_('SEASON 1 STARTS %s') % _when(d.get('epoch')).upper() if d.get('epoch') else '', 14, 'bold', MUTED, sp=60)),
                     sp(fill=1),

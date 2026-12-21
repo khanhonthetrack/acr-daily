@@ -99,3 +99,16 @@ test('/career (COMING SOON while closed) and /licences (a page of its own): serv
   assert.match(on, /The ladder/);
   assert.match(on, /href="\/licences"/);
 });
+
+test('the preseason on /career: the New Year Warm-Up, its badge, its days and stages, until the first season starts', () => {
+  const html = careerPage({}, Date.UTC(2026, 11, 21, 20), true);
+  assert.match(html, /<h2>Preseason<\/h2>/);
+  assert.match(html, /\/career\/art\/champ-preseason\.webp/);
+  assert.ok(CAREER_ART['champ-preseason'], 'its badge is served');
+  for (const w of ['Open now', 'Day 1', 'Day 2', 'Day 3', 'Service Park: 30 min', 'Service Park: 60 min', 'Service Park: 90 min',
+    'Vargåsvägen South', 'Sommet de Munster', 'Zeli - Elatia', 'Power Stage', 'Light snow', 'Rain', 'Peugeot 208 Rally4', '€5,000 to finish']) {
+    assert.ok(html.includes(w), w);
+  }
+  assert.equal(html.split('Vargåsvägen South').length - 1, 2, 'SS1 and SS3 the same road');
+  assert.doesNotMatch(careerPage({}, CAREER.epoch + 3600000, true), /<h2>Preseason<\/h2>/, 'gone once Season 1 starts');
+});

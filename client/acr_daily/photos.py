@@ -48,9 +48,17 @@ def meta():
 
 
 def for_rally(rally):
-    """A rally's photo key ('Monte Carlo' -> 'monte-carlo'), or None for one without a photo."""
-    key = (rally or '').strip().lower().replace(' ', '-')
+    """A rally's photo key ('Monte Carlo' -> 'monte-carlo'), or None for one without a photo. An event across several
+    places ('Sweden · Alsace · Greece', the server's PLACES_SEP): the first place's (the preseason's had none, 21 Dec 2026)."""
+    first = (rally or '').split(' · ')[0]
+    key = first.strip().lower().replace(' ', '-')
+    key = RALLY_ALIAS.get(key, key)
     return key if key in meta() else None
+
+
+# (a rally whose photo has another key: Sweden's are numbered, sweden-2 to -5; sweden-3 leads ig_careerpages'. Until
+# 21 Dec 2026 every Sweden event's card had none)
+RALLY_ALIAS = {'sweden': 'sweden-3'}
 
 
 def credits():

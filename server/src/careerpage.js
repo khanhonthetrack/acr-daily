@@ -12,7 +12,9 @@
 import { shell } from './leaguepages.js';
 import { t, tq } from './i18n.js';
 import { rulesOut } from './career.js';
-import { CAREER, ROTATIONS, rallyAt, rallyName, rallyWindow, routeSlots, seasonAt, sideCalendar, SIDES, targetOf } from './careerdata.js';
+import { CAREER, PRESEASON, PRESEASON_STAGES, ROTATIONS, rallyAt, rallyName, rallyWindow, routeSlots, seasonAt, sideCalendar, SIDES, targetOf } from './careerdata.js';
+import { WEATHER } from './conditions.js';
+import { MENU_NAMES } from './stages.js';
 import { epochOf } from './careerhooks.js';
 import { calendarLinks } from './careercal.js';
 
@@ -79,6 +81,15 @@ const CSS = `<style>
 .ry .nm{position:absolute;left:12px;bottom:10px;z-index:1;font:700 28px/1 'Barlow Condensed',sans-serif;text-transform:uppercase}
 .ry .d{padding:10px 12px;font:600 13px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;color:#a1a1aa;text-transform:uppercase}
 .ry.now{border-color:#f4f4f5}.ry.now .d{color:#30D158}.ry.past{opacity:.5}
+.pre{border:1px solid #2b2b31;border-top:4px solid #64D2FF;background:#0d0d10;padding:18px 20px}
+.pre .phd{display:flex;flex-wrap:wrap;align-items:center;gap:10px 24px}.pre .phd .logo{width:300px;max-width:100%;height:auto}
+.pre .when{font:700 14px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#64D2FF}
+.pre .days{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
+@media(max-width:900px){.pre .days{grid-template-columns:minmax(0,1fr)}}
+.pre .ry .tag{background:#64D2FF;color:#000}.pre ol{margin:0;padding:10px 12px 12px 34px;font-size:13px;color:#d4d4d8;line-height:1.6}
+.pre ol small{color:#a1a1aa}.pre ol .ps{color:#64D2FF;font-weight:700}
+.pre .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+@media(max-width:900px){.pre .facts{grid-template-columns:minmax(0,1fr)}}
 .route{background:#000;border:1px solid #2b2b31;padding:16px 18px;overflow-x:auto}
 .route .g{display:grid;grid-template-columns:130px repeat(var(--n),minmax(26px,1fr));gap:4px;align-items:center;min-width:760px}
 .route .h{font:700 12px/1 'Barlow Condensed',sans-serif;color:#a1a1aa;text-align:center;padding:6px 0;background:#1c1c21}
@@ -228,6 +239,32 @@ export function careerPage(env, now = Date.now(), on = true) {
     ${R.store.grades.map((g) => `<div style="--g:${GC[g]}"><span>${esc(t('Other cards: {0}', GN[g]))}</span><b>${p.odds[g]} %</b></div>`).join('')}</div></div>`).join('');
   const inPacks = R.store.grades.map((g) => `<div class="box" style="margin:0;border-top:4px solid ${GC[g]}"><h4>${esc(GN[g])}</h4><ul>${R.store.cards[g].map((c) => `<li>${esc(cardText(c))}</li>`).join('')}</ul></div>`).join('');
 
+  // THE PRESEASON (src/careerpreseason.js): the New Year Warm-Up, shown until the first season starts. From the rules
+  // alone (this page reads no database): its days, their stages and conditions, what it pays
+  const pre = now < epoch && now < PRESEASON.closes + 14 * 86400000;
+  const preOpen = pre && now >= PRESEASON.opens && now < PRESEASON.closes;
+  const PARK = { short: 30, long: 90 };
+  const preDays = PRESEASON.days.map((d, i) => {
+    const last = i === PRESEASON.days.length - 1;
+    const stages = (d.roads || []).map((x, j) => {
+      const no = PRESEASON.days.slice(0, i).reduce((a, y) => a + y.stages, 0) + j + 1;
+      const ps = last && j === d.roads.length - 1;
+      return `<li${ps ? ' class="ps"' : ''}>${esc(MENU_NAMES[x.stageId] || x.stageId)} <small>· ${esc(t((WEATHER[x.weather] || {}).label || x.weather))} · ${esc(x.time)}${ps ? ' · ' + esc(t('Power Stage')) : ''}</small></li>`.replace('<li', `<li value="${no}"`);
+    }).join('');
+    return `<div class="ry"><div class="pic" style="background-image:url(/career/shot/${SHOT[d.rally]}.webp)"><span class="tag">${esc(t('Day {0}', i + 1))}</span><span class="nm">${esc(t(d.rally))}</span></div>
+      <div class="d">${esc(t('Service Park: {0} min', PARK[d.zone] || 60))}</div><ol>${stages}</ol></div>`;
+  }).join('');
+  const P_ = PRESEASON.pay, lastOf = (x) => x.first - (x.places - 1) * x.step;
+  const preseason = pre ? `<section class="sec"><h2>${esc(t('Preseason'))}</h2><div class="pre">
+    <div class="phd">${art('champ-preseason', PRESEASON.name)}<div class="when">${preOpen ? esc(t('Open now')) + ' · ' : ''}<span data-t="${PRESEASON.opens}"></span> – <span data-t="${PRESEASON.closes - 1}"></span></div></div>
+    <p class="lead">${esc(t('One rally before Season 1, {0} stages over {1} days, open to every career driver. Hardcore Mode, no respawn, one superrally.', PRESEASON_STAGES, PRESEASON.days.length))}</p>
+    <div class="days">${preDays}</div>
+    <div class="facts"><div class="sd"><span class="tag">${esc(t('The car'))}</span><p>${esc(t('Everyone drives a {0} lent for the rally. Repairs and the recovery truck are free.', R.champs.flatMap((c) => c.cars).find((c) => c.id === PRESEASON.car)?.name || 'Peugeot 208 Rally4'))}</p></div>
+      <div class="sd"><span class="tag">${esc(t('What it pays'))}</span><p>${esc(t('{0} to finish. Overall: {1} for P1, then {2} less a place, to {3} for P{4}. Power Stage: {5} for P1, to {6} for P{7}.', eur(P_.finish), eur(P_.top.first), eur(P_.top.step), eur(lastOf(P_.top)), P_.top.places, eur(P_.power.first), eur(lastOf(P_.power)), P_.power.places))}</p></div>
+      <div class="sd"><span class="tag">${esc(t('Your money'))}</span><p>${esc(t('Until Season 1 starts you have what you earn: licence medals and the Warm-Up. Spend it at the dealer, on packs and at the auction house. Your {0} of savings come when Season 1 starts.', eur(R.startMoney)))}</p></div></div>
+  </div></section>` : '';
+
+  // (the banner stays the season's: the Warm-Up has its own section under it)
   const shot = `/career/shot/${SHOT[rot[shown - 1]]}.webp`;
   const A = R.auction;
   const kick = live ? t('{0} · open now', rallyName(live, rot[live - 1])) : next ? t('Next: {0}', rallyName(next, rot[next - 1])) : t('The season is over');
@@ -243,7 +280,7 @@ export function careerPage(env, now = Date.now(), on = true) {
       <div class="cal"><a class="btn small" href="${esc(CAL.google)}" target="_blank" rel="noopener">${esc(t('Add to Google Calendar'))}</a><a class="btn small" href="${esc(CAL.outlook)}" target="_blank" rel="noopener">${esc(t('Add to Outlook'))}</a><a class="btn ghost small" href="${esc(CAL.webcal)}">${esc(t('Apple Calendar'))}</a><a class="btn ghost small" href="${esc(CAL.download)}">${esc(t('Download .ics'))}</a></div>
       <p style="font-size:14px;color:#a1a1aa">${esc(t('Play it in the app: CAREER in the game\'s menu.'))}${on ? '' : ' ' + esc(t('CAREER opens soon.'))}</p></div>
     <div class="mine" id="mine"><div class="k">${esc(t('Your career'))}</div><p>${esc(t('Loading…'))}</p></div></div>
-
+  ${preseason}
   <section class="sec"><h2>${esc(t('The ladder'))}</h2>
     <p class="lead">${esc(t('Five tiers with one championship each. World has one group of 30 drivers, Continental two, National four, Club eight, and Rookie has everyone else. At the end of a season the top 5 of each group go up and the bottom 10 go down. In Rookie the top 80 go up. If you drive no rally in a season, you go down. Free places go to the best of the tier below.'))}</p>
     <div class="ladder">${ladder}</div></section>

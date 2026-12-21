@@ -115,6 +115,17 @@ function badge(c) {
     : `<path d="${SHAPE.hex}" fill="${col}"/><g fill="#0A0A0B">${chev}</g>`;
 }
 
+// the preseason's badge (src/careerpreseason.js, the New Year Warm-Up; 21 Dec 2026): the championships' hexagon in ice
+// blue (a winter rally, before any tier's colour), a sun rising for the new year
+const PRESEASON_C = '#64D2FF';
+function preseasonBadge() {
+  const rays = [-60, -30, 0, 30, 60].map((a) => { const [x1, y1] = P(a, 22, 50, 70); const [x2, y2] = P(a, 33, 50, 70); return `<path d="M${x1} ${y1}L${x2} ${y2}" stroke="#0A0A0B" stroke-width="5.5" stroke-linecap="round"/>`; }).join('');
+  return `<path d="${SHAPE.hex}" fill="${PRESEASON_C}"/><path d="M33 70a17 17 0 0 1 34 0Z" fill="#0A0A0B"/>${rays}<path d="M24 77H76" stroke="#0A0A0B" stroke-width="5.5" stroke-linecap="round"/>`;
+}
+const PRESEASON_CELL = `<div class="cell" id="champ-preseason"><div class="logo champ" style="--t:${PRESEASON_C}">
+      <svg class="crest" viewBox="0 0 100 110">${preseasonBadge()}</svg>
+      <div class="word"><b>NEW YEAR WARM-UP</b><i>PRESEASON  ·  2027</i></div></div></div>`;
+
 // ---------------------------------------------------------------- the sheet
 const FONTS = ['Exo+2:ital,wght@1,800', 'Montserrat:wght@700', 'Chakra+Petch:ital,wght@1,700', 'Fraunces:opsz,wght@72,800',
   'Archivo+Black', 'Space+Grotesk:wght@700', 'Oswald:wght@700', 'Quicksand:wght@700', 'Cinzel:wght@700', 'DM+Serif+Display',
@@ -156,11 +167,11 @@ body{margin:0;background:#0A0A0B;display:flex;flex-wrap:wrap;gap:10px;width:980p
 .tile:after{content:'';position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--c)}
 .tile .logo{position:relative;transform:scale(.94)}
 </style></head><body>
-${sp}${tm}${ch}
+${sp}${tm}${ch}${PRESEASON_CELL}
 </body></html>`;
 }
 
-module.exports = { sheet, CHAMPS, OUT };
+module.exports = { sheet, CHAMPS, OUT, PRESEASON_CELL };
 
 if (require.main === module) (async () => {
   const { chromium } = require('playwright');

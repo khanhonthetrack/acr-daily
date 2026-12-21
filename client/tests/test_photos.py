@@ -79,6 +79,10 @@ class Photos(unittest.TestCase):
         self.assertEqual(len(photos.credits()), len(m))
         self.assertEqual((photos.for_rally('Monte Carlo'), photos.for_rally('Nowhere'), photos.for_rally(None)),
                          ('monte-carlo', None, None))
+        # (an event across several places: its first place's photo, the preseason's "Sweden · Alsace · Greece")
+        self.assertEqual(photos.for_rally('Sweden · Alsace · Greece'), 'sweden-3')
+        self.assertEqual(photos.for_rally('Sweden'), 'sweden-3', 'Sweden\'s photos are numbered')
+        self.assertEqual(photos.for_rally('Monte Carlo · Wales'), 'monte-carlo')
 
     @unittest.skipIf(photos.Image is None, 'Pillow (with ImageTk) not installed')
     def test_cut_to_the_cards_size(self):
