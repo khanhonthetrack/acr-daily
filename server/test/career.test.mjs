@@ -438,6 +438,9 @@ test('target and rival: paired as the season starts, kept once seen, paid when m
   rookies(db, ...four);
   for (const s of four) {
     await ok(career(env, s, '/api/career/start', {}, EPOCH - 3 * DAY));
+    // (a career started before the first season has only what it earned until the seeding pays its savings: these the
+    // licences' money and a preseason's, stood in for here by the savings)
+    db.prepare("INSERT INTO career_ledger (steam_id, season, kind, amount, ref, created) VALUES (?, 0, 'start', ?, 'start', ?)").run(s, CAREER.startMoney, EPOCH - 3 * DAY);
     await ok(career(env, s, '/api/career/car/buy', { car: 'Peugeot208Rally4' }, EPOCH - 3 * DAY));
   }
   // (the opening seeds the rated into the higher tiers, the next test's: this season's groups are dealt as a later one's,

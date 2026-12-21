@@ -156,6 +156,45 @@ export function sidePay(kind, tierId, f, purse = null) {
   }
   return out.filter((x) => x.amount > 0);
 }
+
+// ------------------------------------------------------------------ the preseason
+
+// THE PRESEASON (the user, 21 Dec 2026: "prepare a preseason ... Its basiclally a practice for career ... Basically i
+// slowly open career mode"): one rally before the first season, a field of every career driver (no tiers yet: the
+// seeding is on the first season's start). 8 stages over three days, a country a day (PRESEASON.days), a Service Park
+// before each day, the last stage its Power Stage, one superrally (CAREER_RULES). Everyone drives the
+// same car, lent for it ("only loaned until the end of the event. Its not given"), its repairs and truck free. It pays:
+// the finish, the top 100 of the rally and the top 20 of the Power Stage, each a step of €100 a place (P1 €10,000 to
+// P100 €100; P1 €2,000 to P20 €100). Open until 1 January 2027, 00:00 UTC (the user: "extend it to 01.01.2027 UTC").
+export const PRESEASON = {
+  key: 'preseason:2027',
+  name: 'New Year Warm-Up',
+  // a day a country (the user, 21 Dec 2026, after a first plan of 16: "Do 8 only. Day 1: sweden (4) 30min servixepark /
+  // Day 2: alsace (3) 90min service paek / Day 3: grece (1) power stage, longest one"; then "Do 60mins service park
+  // after day 1 actually. Hardcore mode on": CAREER_RULES). zone: the Service Park before the day, the game's own kinds
+  // (client rallyweekend.ZONES: Short 30, Long 90 minutes; null: the game's Default, 60): the repairs are free, so the
+  // app leaves the park's time as it is. Greece's (the game makes one each day): the short one. longest: the country's
+  // longest road.
+  days: [{ rally: 'Sweden', stages: 4, zone: 'short' }, { rally: 'Alsace', stages: 3, zone: null }, { rally: 'Greece', stages: 1, zone: 'short', longest: true }],
+  car: 'Peugeot208Rally4',
+  closes: Date.UTC(2027, 0, 1),
+  pay: { finish: 5000, top: { first: 10000, places: 100, step: 100 }, power: { first: 2000, places: 20, step: 100 } },
+  about: 'Eight stages over three days before Season 1: Sweden, Alsace, then the Power Stage in Greece. Everyone drives a Peugeot 208 Rally4 lent for it, repairs free.',
+};
+PRESEASON.rallies = PRESEASON.days.map((d) => d.rally);
+export const PRESEASON_STAGES = PRESEASON.days.reduce((a, d) => a + d.stages, 0);
+/** The preseason's prize for place `pos` of a table {first, places, step}: €first for P1, a step less a place. */
+const ladderPay = (pos, t) => (pos >= 1 && pos <= t.places ? t.first - (pos - 1) * t.step : 0);
+/** What the preseason pays a driver. f: {finished, pos (in the rally), powerPos (on its last stage)}. -> [{kind, amount, note}] */
+export function preseasonPay(f) {
+  if (!f.finished) return [];
+  const p = PRESEASON.pay;
+  return [{ kind: 'finish', amount: p.finish, note: `${PRESEASON.name}, finished` },
+    { kind: 'prize', amount: ladderPay(f.pos, p.top), note: `${PRESEASON.name} P${f.pos}` },
+    { kind: 'power', amount: ladderPay(f.powerPos, p.power), note: `Power Stage P${f.powerPos}` }].filter((x) => x.amount > 0);
+}
+/** Is the preseason still to come or open at time t? */
+export const preseasonOpen = (t) => t < PRESEASON.closes;
 // ------------------------------------------------------------------ the ladder
 
 // Hardcore Mode everywhere, no respawn (the user, 7 Dec 2026: "for career mode throughout its hardcore mode and no

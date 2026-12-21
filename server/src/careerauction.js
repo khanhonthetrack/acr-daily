@@ -185,7 +185,7 @@ export async function listCar(env, d, b, now, busy) {
   const sid = d.steam_id;
   const car = await env.DB.prepare('SELECT * FROM career_cars WHERE id = ? AND steam_id = ? AND gone IS NULL').bind(Math.round(+b.id) || 0, sid).first();
   if (!car) return { error: 'no such car', status: 404 };
-  if (car.source === 'loan' || car.source === 'rent') return { error: 'this car isn\'t yours to sell', status: 409 };
+  if (car.source === 'loan' || car.source === 'rent' || car.source === 'preseason') return { error: 'this car isn\'t yours to sell', status: 409 };
   if (car.listed) return { error: 'already up for auction', status: 409 };
   if (await busy(car.id)) return { error: 'this car is in a rally now', status: 409 };
   const open = await env.DB.prepare(`SELECT COUNT(*) AS n FROM career_auctions WHERE seller = ? AND state = 'open'`).bind(sid).first();

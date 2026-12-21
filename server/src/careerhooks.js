@@ -9,8 +9,9 @@
 // can't pay for is patched up for free as a rally starts (careerdata.js patchUp).
 
 import { carByName, CARS } from './cars.js';
-import { CAREER, carTier, champOf, ECON, historicOf, isFinale, patchUp, recoveryOf, rentPrice, seasonAt, serviceRate } from './careerdata.js';
+import { CAREER, carTier, champOf, ECON, historicOf, isFinale, patchUp, PRESEASON, recoveryOf, rentPrice, seasonAt, serviceRate } from './careerdata.js';
 import { beforeStart } from './careersponsor.js';
+import { lendStmts, preseasonCarOf } from './careerpreseason.js';
 import { leftOf, onceStmt, perksOf, useStmts, withCards } from './careerperks.js';
 
 export const epochOf = (env) => (env && Number(env.CAREER_EPOCH)) || CAREER.epoch;
@@ -104,6 +105,13 @@ export async function careerStart(env, ev, sid, car, now) {
   if (!c) return null;
   const { d, round } = c;
   if (!d) return { refuse: 'career rallies are for career drivers: start your career on the CAREER page' };
+  if (round.kind === 'preseason') {                    // (every career driver, in the car lent for it: src/careerpreseason.js)
+    if (!car || car.id !== PRESEASON.car) return { refuse: `the ${PRESEASON.name} is driven in the ${carName(PRESEASON.car)} the career lends you` };
+    if (await env.DB.prepare('SELECT 1 AS x FROM career_results WHERE event_id = ? AND steam_id = ?').bind(ev.id, sid).first()) return { ok: true };
+    await env.DB.batch([...lendStmts(env, sid, ev.id, d.champ, now),
+      newsStmt(env, sid, 'garage', `The career lent you a ${carName(PRESEASON.car)} for the ${PRESEASON.name}: repairs are free`, now)]);
+    return { ok: true };
+  }
   if (round.champ !== d.champ) {
     return { refuse: `you race in the ${(champOf(d.champ) || {}).name || d.champ} now, not in this championship` };
   }
@@ -184,7 +192,8 @@ export async function careerDnf(env, ev, sid, dmgJson, now, wreck = null) {
   await env.DB.batch([
     env.DB.prepare('UPDATE career_cars SET condition = COALESCE(?, condition) WHERE id = ?').bind(parts ? JSON.stringify(parts) : null, car.id),
     env.DB.prepare('UPDATE career_results SET wreck = NULL WHERE event_id = ? AND steam_id = ?').bind(ev.id, sid),   // (used)
-    ...truckStmts(env, sid, seasonAt(now, epochOf(env)).index, recoveryOf(round.tier), ev.id, now),
+    // (the preseason's truck is free, as its repairs)
+    ...(round && round.kind === 'preseason' ? [] : truckStmts(env, sid, seasonAt(now, epochOf(env)).index, recoveryOf(round.tier), ev.id, now)),
   ]);
 }
 
@@ -208,6 +217,10 @@ export async function careerRepairs(env, ev, entry, b, nStages, now) {
   if (!round || !d) return null;
   const no = Math.round(+b.no), seconds = Math.round(+b.seconds);
   if (!(no >= 0 && no < nStages) || !(seconds >= 0 && seconds <= 4 * 3600)) return { error: 'which stage, how long?' };
+  if (round.kind === 'preseason') {                    // (free: the career's car, the career's mechanics)
+    const one = await careerForEvents(env, d.steam_id, [ev], [entry], now);
+    return { charged: 0, budget: (one.get(ev.id) || {}).budget || null };
+  }
   // the free minutes of the driver's cards first (their seconds), the rest at the tier's rate; once a park (the ref)
   const ref = `service:${ev.id}:${no}`;
   const free = withCards(await perksOf(env, d.steam_id), 'service', seconds);
@@ -242,9 +255,19 @@ export async function careerForEvents(env, sid, evs, entries, now) {
   const inCareer = new Set(mine.map((r) => r.event_id));
   for (const round of rounds) {
     const started = inCareer.has(round.event_id);
-    if (round.champ !== d.champ && !started) continue;
     const ev = evs.find((e) => e.id === round.event_id);
     const entry = entries.find((e) => e && e.event_id === round.event_id) || null;
+    if (round.kind === 'preseason') {                  // (everyone's, in the car lent for it; repairs free: perMin 0)
+      const car = await preseasonCarOf(env, sid, round.event_id);
+      out.set(round.event_id, {
+        budget: { kind: 'career', team: null, balance: m.spendable, money: m.money, fee: 0, perMin: 0, freeMin: 0,
+          minutes: ECON.serviceMaxMin, paid: started, canEnter: true, why: null, free: true },
+        career: { carId: car.car, car: carName(car.car), careerCarId: car.id, condition: parse(car.condition, {}) || {},
+          side: null, preseason: true, champ: d.champ, no: null, finale: false },
+      });
+      continue;
+    }
+    if (round.champ !== d.champ && !started) continue;
     if (round.kind === 'side' && !sideCars.has(round.tier)) sideCars.set(round.tier, await eventCarOf(env, d, round));
     const car = round.kind === 'side' ? sideCars.get(round.tier) : race;
     const condition = car ? parse(car.condition, {}) : {};
