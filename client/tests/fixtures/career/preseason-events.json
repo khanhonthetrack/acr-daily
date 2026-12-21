@@ -1,0 +1,225 @@
+[
+ {
+  "id": 1,
+  "leagueId": "wep5gy75",
+  "seasonId": null,
+  "name": "New Year Warm-Up",
+  "rally": "Sweden · Alsace · Greece",
+  "surface": null,
+  "car": "Peugeot 208 Rally4",
+  "carClass": null,
+  "cars": [
+   {
+    "name": "Peugeot 208 Rally4",
+    "id": "Peugeot208Rally4",
+    "cls": "Rally4",
+    "telemetry": "Peugeot 208 Rally4",
+    "aliases": [
+     "Peugeot 208 Rally4"
+    ]
+   }
+  ],
+  "rules": {
+   "penalty": "realistic",
+   "respawn": false,
+   "damage": true,
+   "damageIntensity": "realistic",
+   "wear": "realistic",
+   "failures": "realistic",
+   "hardcore": true,
+   "assists": "any",
+   "superrally": 30
+  },
+  "stages": [
+   {
+    "no": 1,
+    "day": 1,
+    "service": true,
+    "track": "Sweden Ransbysätter West",
+    "stageId": "SwedenS1VargasenCut2Reverse",
+    "zone": "short",
+    "name": "Ransbysätter West",
+    "lengthM": 6000,
+    "rally": "Sweden",
+    "surface": "Snow",
+    "weather": "Clear",
+    "weatherLabel": "Clear",
+    "weatherGame": "WT_CLEAR",
+    "time": "10:00",
+    "startSeconds": 36000
+   },
+   {
+    "no": 2,
+    "day": 1,
+    "service": false,
+    "track": "Sweden Vargåsvägen South",
+    "stageId": "SwedenS1VargasenCut3Forward",
+    "name": "Vargåsvägen South",
+    "lengthM": 6000,
+    "rally": "Sweden",
+    "surface": "Snow",
+    "weather": "Clear",
+    "weatherLabel": "Clear",
+    "weatherGame": "WT_CLEAR",
+    "time": "10:25",
+    "startSeconds": 37500
+   },
+   {
+    "no": 3,
+    "day": 1,
+    "service": false,
+    "track": "Sweden Gravendal West",
+    "stageId": "SwedenS3FredriksbergCu1Reverse",
+    "name": "Gravendal West",
+    "lengthM": 6000,
+    "rally": "Sweden",
+    "surface": "Snow",
+    "weather": "Clear",
+    "weatherLabel": "Clear",
+    "weatherGame": "WT_CLEAR",
+    "time": "10:50",
+    "startSeconds": 39000
+   },
+   {
+    "no": 4,
+    "day": 1,
+    "service": false,
+    "track": "Sweden Yxtjärnshöjden East",
+    "stageId": "SwedenS3FredriksbergCut2Forward",
+    "name": "Yxtjärnshöjden East",
+    "lengthM": 6000,
+    "rally": "Sweden",
+    "surface": "Snow",
+    "weather": "Clear",
+    "weatherLabel": "Clear",
+    "weatherGame": "WT_CLEAR",
+    "time": "11:15",
+    "startSeconds": 40500
+   },
+   {
+    "no": 5,
+    "day": 2,
+    "service": true,
+    "track": "Alsace Sommet de Munster",
+    "stageId": "AlsaceS2MunsterShort2Forward",
+    "name": "Sommet de Munster",
+    "lengthM": 6000,
+    "rally": "Alsace",
+    "surface": "Tarmac",
+    "weather": "Clear",
+    "weatherLabel": "Clear",
+    "weatherGame": "WT_CLEAR",
+    "time": "10:00",
+    "startSeconds": 36000
+   },
+   {
+    "no": 6,
+    "day": 2,
+    "service": false,
+    "track": "Alsace Forêt de Saverne",
+    "stageId": "AlsaceS4SaverneFullForward",
+    "name": "Forêt de Saverne",
+    "lengthM": 6000,
+    "rally": "Alsace",
+    "surface": "Tarmac",
+    "weather": "Clear",
+    "weatherLabel": "Clear",
+    "weatherGame": "WT_CLEAR",
+    "time": "10:25",
+    "startSeconds": 37500
+   },
+   {
+    "no": 7,
+    "day": 2,
+    "service": false,
+    "track": "Alsace Forêt de Munster",
+    "stageId": "AlsaceS2MunsterShort1Reverse",
+    "name": "Forêt de Munster",
+    "lengthM": 6000,
+    "rally": "Alsace",
+    "surface": "Tarmac",
+    "weather": "Clear",
+    "weatherLabel": "Clear",
+    "weatherGame": "WT_CLEAR",
+    "time": "10:50",
+    "startSeconds": 39000
+   },
+   {
+    "no": 8,
+    "day": 3,
+    "service": true,
+    "track": "Greece Aghii Theodori",
+    "stageId": "GreeceS4LoutrakiCut2Forward",
+    "zone": "short",
+    "power": true,
+    "name": "Aghii Theodori",
+    "lengthM": 6000,
+    "rally": "Greece",
+    "surface": "Gravel",
+    "weather": "Clear",
+    "weatherLabel": "Clear",
+    "weatherGame": "WT_CLEAR",
+    "time": "10:00",
+    "startSeconds": 36000
+   }
+  ],
+  "days": 3,
+  "lengthM": 48000,
+  "opens": 1797940800000,
+  "closes": 1798761600000,
+  "status": "open",
+  "hidden": {
+   "weather": true,
+   "times": false,
+   "stages": true
+  },
+  "revealed": true,
+  "league": "Junior Rally Cup",
+  "kind": "league",
+  "drivers": 5,
+  "commentsMode": "driver",
+  "leagueBanner": null,
+  "entry": {
+   "car": "Peugeot 208 Rally4",
+   "status": "running",
+   "reason": "",
+   "done": 3,
+   "totalMs": 903000,
+   "started": 1797940800000,
+   "damage": {
+    "no": 2,
+    "parts": {
+     "Engine": 80
+    }
+   },
+   "carState": null
+  },
+  "budget": {
+   "kind": "career",
+   "team": null,
+   "balance": 0,
+   "money": 0,
+   "fee": 0,
+   "perMin": 0,
+   "freeMin": 0,
+   "minutes": 60,
+   "paid": true,
+   "canEnter": true,
+   "why": null,
+   "free": true
+  },
+  "career": {
+   "carId": "Peugeot208Rally4",
+   "car": "Peugeot 208 Rally4",
+   "careerCarId": 1,
+   "condition": {
+    "Engine": 80
+   },
+   "side": null,
+   "preseason": true,
+   "champ": "rookie-m",
+   "no": null,
+   "finale": false
+  }
+ }
+]

@@ -15,7 +15,9 @@ import { routesRows } from './leaguesapi.js';
 const HOUR = 3600000;
 const hhmm = (min) => `${String(Math.floor(min / 60) % 24).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
 const parse = (s, d = null) => { try { return s ? JSON.parse(s) : d; } catch { return d; } };
-export const CAREER_HIDE_PRE = { stages: true, weather: true, times: false };   // (as a championship rally: the results as they come in)
+/** The game's Service Parks' repair time, minutes (client rallyweekend.ZONES; DT_PreRaceZoneConfigurations). */
+const PARK_MIN = { short: 30, default: 60, long: 90 };
+export const CAREER_HIDE_PRE ={ stages: true, weather: true, times: false };   // (as a championship rally: the results as they come in)
 
 /** The preseason's 8 stages: a day a country (PRESEASON.days, in order), its stages different roads (a `longest` day:
  *  the country's longest road), a Service Park of the day's kind before its first, one weather a country (Winter's:
@@ -103,6 +105,10 @@ export async function preseasonOut(env, sid, now) {
     stages: stages.length, days: stages.length ? stages[stages.length - 1].day : 0, drivers: r.drivers,
     status: now < r.opens ? 'soon' : now < r.closes ? 'open' : 'closed', settled: !!r.done,
     car: { id: PRESEASON.car, name: carName(PRESEASON.car) }, about: PRESEASON.about,
+    // (a day a country: its stages, the Service Park before it in minutes, the Power Stage on the last)
+    route: PRESEASON.days.map((x, i) => ({ day: i + 1, rally: x.rally, stages: x.stages, park: PARK_MIN[x.zone || 'default'],
+      power: i === PRESEASON.days.length - 1, longest: !!x.longest })),
+    rules: { hardcore: true, respawn: false, superrally: CAREER_RULES.superrally },
     pay: { finish: p.finish, top: p.top, power: p.power },
     me: r.my_status ? { status: r.my_status, done: r.my_done || 0, pos: r.my_pos ?? null, earned: r.my_earned ?? null, settled: !!r.my_settled } : null };
 }

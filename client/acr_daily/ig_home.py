@@ -34,12 +34,19 @@ def opened(ig):
         ig_watchlist.refresh(ig)
     except Exception:
         pass
+    cr = getattr(a, 'career', None)              # (whether CAREER's preseason is on: its tile, ig_career.career_open)
+    if cr is not None:
+        try:
+            cr.refresh()
+        except Exception:
+            pass
 
 
 def page(ig):
     from . import ig_career
     big = [k for k in BIG if k != 'live' or liverally.ON]
-    small = (['career'] if ig_career.ROAD_TO_PRO else []) + list(SMALL)   # (CAREER back on HOME once ROAD TO PRO opens)
+    # (CAREER back on HOME once something of it is open: ROAD TO PRO's seasons, or its preseason)
+    small = (['career'] if ig_career.career_open(ig.app) else []) + list(SMALL)
     return col(tile_row(ig, big, BIG_H), tile_row(ig, small, SMALL_H, pad=[0, GAP, 0, 0]))
 
 
@@ -74,6 +81,11 @@ def spec(ig, key):
     if key == 'career':                          # CAREER: ROAD TO PRO (ig_career.py); its licences are PRACTICE's now
         # (its art: the ladder, the licences' five steps to the cup: the user's pick, 13 Dec 2026, tools/career_art)
         from . import ig_career
+        if not ig_career.ROAD_TO_PRO and ig_career.preseason_on(a):   # (the preseason: the Warm-Up rally and the shops)
+            ps = (getattr(getattr(a, 'career', None), 'data', None) or {}).get('preseason') or {}
+            open_ = ps.get('status') == 'open'
+            return {'title': _('CAREER'), 'photo': 'career-ladder', 'badge': (_('OPEN NOW'), ACC) if open_ else None,
+                    'lines': [(_('Preseason: %s') % (ps.get('name') or ''), 'sub')]}
         if ig_career.ROAD_TO_PRO:                # (its seasons open: what is on now)
             d = getattr(getattr(a, 'career', None), 'data', None) or {}
             rd = d.get('round') or {}
@@ -166,7 +178,7 @@ def click(ig, action, arg):
     if action != 'go' or not arg:
         return
     from . import ig_career
-    if arg == 'career' and not ig_career.ROAD_TO_PRO:   # (coming soon: nothing behind it yet)
+    if arg == 'career' and not ig_career.career_open(ig.app):   # (coming soon: nothing behind it yet)
         ig.say(_('CAREER'), [_('Coming soon.'), _('Licences and the school are in PRACTICE.')])
         return
     ig.click('tab:' + arg)

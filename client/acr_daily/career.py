@@ -169,6 +169,14 @@ class Career:
     def active_car(self):
         return next((c for c in (self.data or {}).get('cars') or [] if c.get('active')), None)
 
+    def preseason_event(self):
+        """The preseason's rally (the server's src/careerpreseason.js) as the RALLIES list has it, or None."""
+        r = (self.data or {}).get('preseason')
+        if not r:
+            return None
+        ev_of = getattr(self.app, '_league_event', None)
+        return ev_of(r['eventId']) if callable(ev_of) else None
+
     def round_event(self):
         """This week's round as the RALLIES list has it (its budget, entry, DRIVE), or None."""
         r = (self.data or {}).get('round')

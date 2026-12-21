@@ -85,3 +85,40 @@ const q1 = f.count.queries;
 save('store', await call('c', D[0], '/api/career', null, after));
 console.error('with a pack:', f.count.queries - q1, 'D1 queries;', JSON.parse(fs.readFileSync(`${out}/store.json`)).store.last.cards.map((x) => `${x.grade} ${x.kind}`).join(', '));
 save('standings', await call('c', D[0], `/api/career/standings?champ=${mid.me.champ}`, null, after));
+
+// THE PRESEASON (src/careerpreseason.js): a world of its own before the first season. D[0] halfway through the Warm-Up
+// in the lent car ('preseason', 'preseason-events'), then everyone settled after it closes ('preseason-settled').
+{
+  const g = fakeD1();
+  for (const r of ROUTES) g.db.prepare('INSERT INTO routes (track, points, length, updated, stage_id) VALUES (?, \'[]\', ?, 0, ?)').run(r.track, r.length, r.stage_id);
+  for (const [s, n] of Object.entries(NAMES)) g.db.prepare('INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)').run(s, n);
+  const PRE = Date.UTC(2026, 11, 22, 12);
+  const genv = g.env;
+  const call2 = async (api, who, path, body, now) => {
+    const url = new URL(`https://acrdaily.com${path}`);
+    const req = new Request(url, body ? { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json', ...UA } } : { headers: UA });
+    const res = api === 'c'
+      ? await careerApi(req, genv, url.pathname, url, who ? { steam_id: who, name: NAMES[who] } : null, true, now, { json: (o, status = 200) => Response.json(o, { status }), err: (e, status = 400) => Response.json({ error: e }, { status }) })
+      : await leaguesApi(req, genv, url.pathname, url, who ? { steam_id: who, name: NAMES[who] } : null, true, now);
+    const b = await res.json();
+    if (res.status >= 300) throw new Error(path + ' ' + JSON.stringify(b));
+    return b;
+  };
+  for (const s of D) await call2('c', s, '/api/career/start', {}, PRE);
+  await careerTick(genv, PRE);
+  const pe = g.db.prepare("SELECT r.*, e.stages, e.closes FROM career_rounds r JOIN league_events e ON e.id = r.event_id WHERE r.kind = 'preseason'").get();
+  const pn = JSON.parse(pe.stages).length;
+  for (const [i, s] of D.entries()) {
+    await call2('l', s, `/api/events/${pe.event_id}/start`, { car: 'Peugeot 208 Rally4', at: PRE }, PRE);
+    const upto = i === 0 ? 3 : pn;
+    for (let k = 0; k < upto; k++) {
+      if (k) await call2('l', s, `/api/events/${pe.event_id}/begin`, { no: k, at: PRE + k }, PRE);
+      if (i === 4 && k === 2) { await call2('l', s, `/api/events/${pe.event_id}/dnf`, { no: k, reason: 'crashed', damage: { Engine: 0 } }, PRE); break; }
+      await call2('l', s, `/api/events/${pe.event_id}/stage`, { no: k, timeMs: 300000 + i * 4000 + k * 1000, penaltyMs: 0, damage: { Engine: 80 - i * 5 } }, PRE);
+    }
+  }
+  save('preseason', await call2('c', D[0], '/api/career', null, PRE + H));
+  save('preseason-events', (await call2('l', D[0], '/api/me/events', null, PRE + H)).events.filter((e) => e.career).slice(0, 1));
+  await careerTick(genv, pe.closes + H);
+  save('preseason-settled', await call2('c', D[1], '/api/career', null, pe.closes + 2 * H));
+}

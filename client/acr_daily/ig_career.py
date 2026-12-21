@@ -196,15 +196,43 @@ def _grid(tests, pick, open_, lc=None):
 # ROAD TO PRO (CAREER's seasons: ig_careerpages.py, the server's CAREER_FROM): off, its tile locked and "coming soon"
 # (the user, 11 Dec 2026). On, its tile opens NEXT RALLY and CAREER's own pages.
 ROAD_TO_PRO = False
-MENU_H = 520                           # CAREER's two tiles (the user, 11 Dec 2026: "2 tiles. One is Road to Pro, its locked
+# THE PRESEASON (the user, 21 Dec 2026: "Basically i slowly open career mode"; the server's src/careerpreseason.js): while
+# the server has one and the first season hasn't started, CAREER opens with these tabs only, whatever ROAD_TO_PRO says:
+# the Warm-Up rally, and the shops ("Drivers do get access to money from licences, access to auction house and packs")
+PRE_SUBS = (('preseason', _('WARM-UP')), ('garage', _('GARAGE')), ('dealer', _('DEALER')), ('auctions', _('AUCTION HOUSE')))
+
+
+def preseason_on(app):
+    """Is CAREER in its preseason (the server's answer: a preseason, the first season not started)?"""
+    d = getattr(getattr(app, 'career', None), 'data', None)
+    if not isinstance(d, dict):                  # (not in yet, or nothing usable)
+        return False
+    now, epoch = d.get('now'), d.get('epoch')
+    return bool(d.get('preseason')) and isinstance(now, (int, float)) and isinstance(epoch, (int, float)) and now < epoch
+
+
+def open_subs(app):
+    """CAREER's tabs open now: ROAD TO PRO's, the preseason's, or none (coming soon)."""
+    return SUBS if ROAD_TO_PRO else PRE_SUBS if preseason_on(app) else ()
+
+
+def career_open(app):
+    """Is there anything of CAREER's own to open (HOME's tile, the menu's)?"""
+    return bool(open_subs(app))
+
+
+MENU_H = 520                          # CAREER's two tiles (the user, 11 Dec 2026: "2 tiles. One is Road to Pro, its locked
 # and coming soon. Another one is licence")
 
 
 def _pro_state(ig):
     """ROAD TO PRO's tile: (its chip's words, the chip's colour, locked), and the lines under it when it is open."""
+    d = getattr(getattr(ig.app, 'career', None), 'data', None) or {}
+    if not ROAD_TO_PRO and preseason_on(ig.app):
+        ps = d.get('preseason') or {}
+        return (_('WARM-UP OPEN NOW') if ps.get('status') == 'open' else _('PRESEASON')), GOOD if ps.get('status') == 'open' else WHITE, False
     if not ROAD_TO_PRO:
         return _('COMING SOON'), LINE2, True
-    d = getattr(getattr(ig.app, 'career', None), 'data', None) or {}
     if d.get('closed'):
         return _('OPENS SOON'), LINE2, False
     if (d.get('round') or {}).get('status') == 'open':
@@ -265,13 +293,17 @@ def _place(m, sub):
 def page(ig):
     m = _mem(ig)
     sub = m['sub'] = _place(m, m.get('sub', 'menu'))
-    if sub not in ('menu', 'licences') and not (ROAD_TO_PRO and (sub in dict(SUBS) or sub in HIDDEN_SUBS)):   # (ROAD TO PRO's: not open yet)
+    subs = open_subs(ig.app)
+    if sub not in ('menu', 'licences') and not (sub in dict(subs) or (ROAD_TO_PRO and sub in HIDDEN_SUBS)):   # (not open yet)
         sub = m['sub'] = 'menu'
     if sub == 'menu':
+        cr = getattr(ig.app, 'career', None)
+        if cr is not None:
+            cr.refresh()                         # (the server says whether the preseason is on)
         return col(kicker(_('Career')), sp(h=10), menu(ig))
     if sub != 'licences':
         from . import ig_careerpages
-        return ig_careerpages.page(ig, sub, SUBS)
+        return ig_careerpages.page(ig, sub, subs)
     lc = _lc(ig)
     # (back to PRACTICE, the licences' tab since 17 Dec 2026: CAREER is "coming soon", ig_practice.py)
     strip = row(link(tab_id('practice', 'sub', 'menu'), '‹  ' + _('PRACTICE')), sp(fill=1), pad=[0, 0, 0, 12])
@@ -492,15 +524,16 @@ def click(ig, action, arg):
     if action != 'sub' and ig_careerpages.click(ig, action, arg):
         return
     if action == 'sub':
-        if arg == 'pro' and ROAD_TO_PRO:
-            arg = 'event'
+        subs = open_subs(ig.app)
+        if arg == 'pro' and subs:                 # (ROAD TO PRO's first tab: NEXT RALLY, or the preseason's WARM-UP)
+            arg = subs[0][0]
         elif arg == 'pro':                        # (ROAD TO PRO: locked, coming soon)
             ig.ask(_('ROAD TO PRO'), [_('Coming soon: seasons, a sponsor, a rival to beat and your own cars. Earn your licences now: '
                                         'CAREER will ask for them.')], _('LICENCE'),
                    lambda: click(ig, 'sub', 'licences'), safe=True)
             return
         arg = _place(m, arg)
-        m['sub'] = arg if arg in ('menu', 'licences') or (ROAD_TO_PRO and (arg in dict(SUBS) or arg in HIDDEN_SUBS)) else 'menu'
+        m['sub'] = arg if arg in ('menu', 'licences') or arg in dict(subs) or (ROAD_TO_PRO and arg in HIDDEN_SUBS) else 'menu'
         cr = getattr(ig.app, 'career', None)
         if cr is not None and arg != 'licences':
             if not cr.busy:

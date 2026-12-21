@@ -344,6 +344,84 @@ class Pages(unittest.TestCase):
         self.assertFalse(ig_careerpages.click(ig, 'buy', 'x'))
 
 
+class Preseason(unittest.TestCase):
+    """THE PRESEASON (server src/careerpreseason.js; the user, 21 Dec 2026: "Basically i slowly open career mode"): with
+    ROAD TO PRO still off, CAREER opens WARM-UP and the shops only, from the server's real answers (career-fixtures.mjs:
+    a driver halfway through the Warm-Up in the lent 208, and one paid after it closed)."""
+    def setUp(self):
+        p = mock.patch.object(settings, 'DIR', tempfile.mkdtemp())
+        p.start()
+        self.addCleanup(p.stop)
+        p = mock.patch.object(career.threading, 'Thread', SyncThread)
+        p.start()
+        self.addCleanup(p.stop)
+        p = mock.patch.object(ig_career, 'ROAD_TO_PRO', False)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_open_with_its_tabs_only(self):
+        ig = Ig(load('preseason'), sub='menu')
+        self.assertTrue(ig_career.preseason_on(ig.app))
+        self.assertEqual([k for k, _l in ig_career.open_subs(ig.app)], ['preseason', 'garage', 'dealer', 'auctions'])
+        ig_career.click(ig, 'sub', 'pro')
+        self.assertEqual(ig.m['career']['sub'], 'preseason', 'ROAD TO PRO\'s tile opens the Warm-Up')
+        for sub in ('standings', 'calendar', 'event', 'press'):
+            ig.m['career']['sub'] = sub
+            ingamekit.check(ig_career.page(ig))
+            self.assertEqual(ig.m['career']['sub'], 'menu', '%s: not open in the preseason' % sub)
+        # (no preseason in the answer, or the first season started: nothing of CAREER's own open)
+        self.assertFalse(ig_career.career_open(Ig(load('started')).app))
+        self.assertFalse(ig_career.career_open(Ig(dict(load('preseason'), now=load('preseason')['epoch'])).app))
+
+    def test_every_page_drawn(self):
+        pic = os.path.join(settings.DIR, 'sweden-1194x200-f.png')
+        open(pic, 'wb').close()
+        for name, events in (('preseason', load('preseason-events')), ('preseason-settled', ())):
+            for photo in (None, pic):
+                with mock.patch.object(ig_careerpages, 'picture', return_value=photo):
+                    for sub in ('preseason', 'garage', 'dealer', 'auctions'):
+                        ig = Ig(load(name), sub=sub, events=events)
+                        node = ig_career.page(ig)
+                        self.assertEqual(ingamekit.check(node), [], (name, sub))
+                        self.assertEqual(ig.m['career']['sub'], sub, (name, sub))
+
+    def test_the_warm_up_page(self):
+        d = load('preseason')
+        words = ' | '.join(texts(ig_career.page(Ig(d, sub='preseason', events=load('preseason-events')))))
+        for w in ('NEW YEAR WARM-UP', 'PRESEASON', 'SWEDEN', 'ALSACE', 'GREECE', 'POWER STAGE: ITS LONGEST ROAD',
+                  'SERVICE PARK 30 MIN', 'SERVICE PARK 60 MIN', 'PEUGEOT 208 RALLY4', 'LENT FOR THE WARM-UP', '3 / 8',
+                  '€5,000', '€10,000 - €100', '€2,000 - €100', 'Hardcore Mode, no respawn'):
+            self.assertIn(w, words)
+        self.assertNotIn('NO POINTS YET', words, 'no championship in the banner')
+        settled = ' | '.join(texts(ig_career.page(Ig(load('preseason-settled'), sub='preseason'))))
+        self.assertIn('P1', settled)
+        self.assertIn('EARNED €17,000', settled)
+
+    def test_the_lent_car_in_the_garage(self):
+        d = load('preseason')
+        lent = next(c for c in d['cars'] if c['source'] == 'preseason')
+        ig = Ig(d, sub='garage')
+        ig.m['career']['gcar'] = lent['id']
+        node = ig_career.page(ig)
+        words = ' | '.join(texts(node))
+        self.assertIn('LENT FOR THE WARM-UP', words)
+        self.assertNotIn('RACE THIS CAR', words)
+        self.assertNotIn('SELL IT', words)
+
+    def test_starting_says_the_savings_come_later(self):
+        ig = Ig(dict(load('none'), now=load('preseason')['now'], epoch=load('preseason')['epoch'], preseason=load('preseason')['preseason']))
+        ig_careerpages.click(ig, 'start', 'rookie')
+        self.assertTrue(any('preseason' in x for x in ig.asked[1]), ig.asked[1])
+
+    def test_home_shows_career_in_the_preseason(self):
+        from acr_daily import ig_home
+        ig = Ig(load('preseason'))
+        self.assertIn('career', [k for k in ['career'] if ig_career.career_open(ig.app)])
+        s = ig_home.spec(NS(app=NS(career=ig.app.career, _home_spec=lambda k: {})), 'career')
+        self.assertEqual(s['badge'][0], 'OPEN NOW')
+        self.assertIn('New Year Warm-Up', s['lines'][0][0])
+
+
 class Actions(unittest.TestCase):
     def setUp(self):
         p = mock.patch.object(career.threading, 'Thread', SyncThread)

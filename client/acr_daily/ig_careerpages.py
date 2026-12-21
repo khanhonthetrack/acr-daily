@@ -39,12 +39,14 @@ RALLY_PHOTOS = {'Monte Carlo': ('monte-carlo', 'monte-2', 'monte-4', 'monte-5', 
                 'Wales': ('wales', 'wales-2', 'wales-3', 'wales-5', 'wales-4'),
                 'Sweden': ('sweden-3', 'sweden-2', 'sweden-4', 'sweden-5', 'livigno')}
 PAGE_PHOTOS = {'standings': ('podium-1', 'podium-3'), 'garage': ('garage-2', 'service-1', 'garage-3'), 'auctions': ('auction-3', 'auction-2', 'auction-4', 'auction-1'),
-               'cars': ('showroom-1', 'showroom-2'), 'packs': ('podium-2',), 'press': ('press-1',), 'calendar': ('fans-1',)}
+               'cars': ('showroom-1', 'showroom-2'), 'packs': ('podium-2',), 'press': ('press-1',), 'calendar': ('fans-1',),
+    'preseason': ('sweden-2', 'sweden-3', 'sweden-4')}
 # (the side events are driven in historic cars; a test day is a team's work, a sponsor's day its guests)
 SIDE_PHOTOS = {'test': ('test-1', 'test-3'), 'weekend': ('historic-1', 'historic-3'), 'fanshow': ('historic-2', 'test-2'), 'sponsor': ('historic-4', 'auction-1')}
 TIER_C = {'rookie': '30D158', 'club': '5BA8FF', 'national': 'BF5AF2', 'continental': 'FF9F0A', 'world': 'FFD60A'}
 OWNED = ('new', 'auction', 'pack')              # (a car of the driver's own: theirs to sell)
-SOURCE = {'new': _('BOUGHT NEW'), 'auction': _('BOUGHT AT AUCTION'), 'pack': _('FROM A PACK'), 'loan': _('SPONSOR\'S LOAN CAR'), 'rent': _('BORROWED')}
+SOURCE = {'new': _('BOUGHT NEW'), 'auction': _('BOUGHT AT AUCTION'), 'pack': _('FROM A PACK'), 'loan': _('SPONSOR\'S LOAN CAR'), 'rent': _('BORROWED'),
+          'preseason': _('LENT FOR THE WARM-UP')}
 OFFER_C = {'safe': GOOD, 'fair': '5BA8FF', 'bold': ACC}
 ORIGIN = {'dealer': _('DEALER-BUILT'), 'works': _('EX-WORKS'), 'house': _('FROM THE HOUSE')}
 RESERVES = (('none', _('NO RESERVE')), ('lo', _('LOW ESTIMATE')), ('hi', _('HIGH ESTIMATE')))
@@ -260,6 +262,21 @@ def hero(ig, d, subs, on, sub=None):
     veil = row(size(sp(), w=STRIP_X), size(stack(img(pic, STRIP_W, HERO_H), img(os.path.join(ART_DIR, 'strip-veil.png'), STRIP_W, HERO_H)), w=STRIP_W, h=HERO_H)) \
         if pic else None
     colour = TIER_C.get(me.get('tier'), ACC)
+    from . import ig_career
+    if ig_career.preseason_on(ig.app) and not ig_career.ROAD_TO_PRO:   # (no championship yet: the Warm-Up and the money)
+        ps = d.get('preseason') or {}
+        res = ps.get('me') or {}
+        held = me.get('held') or 0
+        words = row(size(box(None, bg=colour), w=6, h=HERO_H), sp(20),
+                    col(txt(_('PRESEASON'), 24, 'bold', WHITE), txt((ps.get('name') or '').upper(), 16, 'bold', ACC_TEXT, sp=80),
+                        txt(_('SEASON 1 STARTS %s') % _when(d.get('epoch')).upper() if d.get('epoch') else '', 14, 'bold', MUTED, sp=60)),
+                    sp(fill=1),
+                    col(kicker(_('money')), txt(eur(me.get('money')), 40, 'bold', WHITE),
+                        txt(_('%s HELD IN BIDS') % eur(held) if held else ' ', 14, 'bold', MUTED)), sp(60),
+                    col(kicker(_('warm-up')), txt(('P%d' % res['pos']) if res.get('pos') else _('DNF') if res.get('status') == 'dnf' else '-', 40, 'bold', WHITE),
+                        txt(_('EARNED %s') % eur(res['earned']) if res.get('earned') else _('NOT DRIVEN YET') if not res else ' ', 14, 'bold', SOFT)), sp(34), va='c')
+        top = size(stack(back, veil, dict(words, al='f', va='f')), w=PAGE_W, h=HERO_H, clip=True)
+        return col(top, tabs(tab_id(TAB, 'sub'), subs, on, pad=[0, 12, 0, 16]))
     mine = next((r for r in d.get('standings') or [] if r.get('me')), None)
     zone = (mine or {}).get('zone') if (mine or {}).get('rounds') else None
     no = s.get('rally')
@@ -341,6 +358,98 @@ def start_page(ig, d, subs):
                                   va='t', pad=[0, 0, 0, 12]) for x in how]), w=980), sp(40),
                    col(gate, kicker(_('your first championship')), row(way(rm), pad=[0, 8, 0, 0], va='t')),
                    va='t'))
+
+
+# ---------------------------------------------------------------------- THE PRESEASON
+def preseason(ig, d, cr):
+    """WARM-UP (the server's src/careerpreseason.js): the one rally before the first season, in a car lent for it, with
+    DRIVE; its route a day a country, what it pays, and what the money is for until the season starts."""
+    now = time.time() * 1000
+    ps = d.get('preseason') or {}
+    if not ps:
+        return empty(_('No preseason rally now.'))
+    mine = ps.get('me') or {}
+    status = mine.get('status')
+    h = 340
+    pic = picture(_turn(PAGE_PHOTOS['preseason'], 0), LEFT_W, h)
+    back = img(pic, LEFT_W, h) if pic else size(box(None, bg=PANEL2), w=LEFT_W, h=h)
+    open_ = ps.get('status') == 'open'
+    chips = row(chip(_('PRESEASON'), bg=ACC), sp(8),
+                chip(_('OPEN NOW'), fg=BG, bg=GOOD) if open_ else chip(_('CLOSED') if ps.get('status') == 'closed' else _('SOON'), bg=PANEL2))
+    ev = cr.preseason_event()
+    try:
+        from . import ig_comp
+        action = ig_comp.event_action(ig, ev, now) if ev and open_ else None
+    except Exception:
+        action = None
+    if status == 'finished':
+        result = col(kicker(_('your result'), fg=SOFT), txt('P%s' % (mine.get('pos') or '?'), 64, 'bold', WHITE, sh=True),
+                     txt(_('EARNED %s') % eur(mine['earned']), 16, 'bold', GOOD, sp=80, sh=True) if mine.get('earned') else
+                     txt(_('PAID WHEN IT CLOSES'), 16, 'bold', SOFT, sp=80, sh=True), al='r')
+    elif status == 'dnf':
+        result = col(kicker(_('your result'), fg=SOFT), txt(_('DNF'), 64, 'bold', BAD, sh=True), al='r')
+    elif status == 'running':
+        result = col(kicker(_('in progress'), fg=SOFT), txt('%d / %d' % (mine.get('done', 0), ps.get('stages') or 0), 56, 'bold', WHITE, sh=True), al='r')
+    else:
+        result = None
+    right = col(sp(h=1, fill=1), result, sp(h=10) if result else None,
+                col(action, al='r') if action else None if status in ('finished', 'dnf') or not open_
+                else txt(_('Drive it from RALLIES'), 16, 'medium', SOFT, sh=True),
+                txt(_('CLOSES IN %s') % _left(ps['closes'] - now), 15, 'bold', SOFT, sp=120, sh=True, pad=[0, 8, 0, 0]) if open_ else None,
+                al='r', va='f')
+    words = col(chips, sp(h=1, fill=1), txt((ps.get('name') or '').upper(), 72, 'bold', WHITE, sh=True),
+                txt(_('%d STAGES  ·  %s  ·  %s') % (ps.get('stages') or 0, _days(ps.get('days')).upper(),
+                                                   _n(ps.get('drivers') or 0, _('%d DRIVER SO FAR'), _('%d DRIVERS SO FAR'))),
+                    17, 'bold', SOFT, sp=120, sh=True),
+                va='f')
+    card = size(stack(back, dict(ingamekit.row(words, sp(fill=1), right), pad=[28, 24, 28, 24], al='f', va='f')), w=LEFT_W, h=h, clip=True)
+    # the route: a day a country, the Service Park before it, the Power Stage last
+    days = []
+    for x in ps.get('route') or []:
+        what = _('POWER STAGE: ITS LONGEST ROAD') if x.get('power') and x.get('longest') else \
+            _('POWER STAGE') if x.get('power') else _n(x.get('stages') or 0, _('%d STAGE'), _('%d STAGES'))
+        days.append(row(size(txt(_('DAY %d') % x['day'], 20, 'bold', ACC_TEXT, sp=80), w=110),
+                        size(txt((x.get('rally') or '').upper(), 26, 'bold', WHITE), w=300),
+                        txt(what, 16, 'bold', SOFT, sp=80, fill=1),
+                        txt(_('SERVICE PARK %d MIN') % x['park'] if x.get('park') else '', 15, 'bold', MUTED, sp=80),
+                        va='c', pad=[0, 0 if not days else 12, 0, 0]))
+    rules = ps.get('rules') or {}
+    route = _panel(_head(_('the route')), *days,
+                   txt(_('Hardcore Mode, no respawn. Retire and you can rejoin once, at the next Service Park: each stage missed counts %d minutes. Repairs are free.')
+                       % (rules.get('superrally') or 30), 15, 'medium', SOFT, wrap=True, pad=[0, 14, 0, 0]),
+                   w=LEFT_W)
+    car = ps.get('car') or {}
+    lent = _panel(_head(_('your car')),
+                  row(_car_pic(car.get('id'), 360, 203), sp(22),
+                      col(txt((car.get('name') or '').upper(), 26, 'bold', WHITE, wrap=True),
+                          txt(_('LENT FOR THE WARM-UP'), 14, 'bold', MUTED, sp=60, pad=[0, 2, 0, 12]),
+                          txt(_('Everyone drives the same car. It goes back when the rally ends: it is not yours to keep, sell or repair.'),
+                              16, 'medium', SOFT, wrap=True), fill=1), va='t'), w=LEFT_W)
+    # the right: what it pays, and the money until the season starts
+    pay = ps.get('pay') or {}
+    top, pw = pay.get('top') or {}, pay.get('power') or {}
+
+    def last(t):
+        return t.get('first', 0) - (t.get('places', 1) - 1) * t.get('step', 0)
+    lines = [(_('Finishing'), eur(pay.get('finish'))),
+             (_('Overall, P1 to P%d') % (top.get('places') or 0), '%s - %s' % (eur(top.get('first')), eur(last(top)))),
+             (_('Power Stage, P1 to P%d') % (pw.get('places') or 0), '%s - %s' % (eur(pw.get('first')), eur(last(pw))))]
+    pays = _panel(_head(_('what it pays'), fg=ACC_TEXT),
+                  *[row(txt(a, 17, 'semi', SOFT, fill=1), txt(b, 20, 'bold', WHITE), pad=[0, 0 if i == 0 else 10, 0, 0], va='c')
+                    for i, (a, b) in enumerate(lines)],
+                  txt(_('Each place lower pays %s less.') % eur(top.get('step')), 14, 'medium', MUTED, pad=[0, 10, 0, 0]),
+                  w=RIGHT_W)
+    me = d.get('me') or {}
+    money = _panel(_head(_('your money')),
+                   txt(eur(me.get('money')), 40, 'bold', WHITE),
+                   txt(_('Until Season 1 starts on %s you have what you earn: your licence medals and the Warm-Up. Your %s of savings come then.')
+                       % (_when(d.get('epoch')), eur((d.get('rules') or {}).get('startMoney'))), 16, 'medium', SOFT, wrap=True, pad=[0, 6, 0, 12]),
+                   row(quiet(tab_id(TAB, 'sub', 'dealer'), _('DEALER  ›'), sz=15), sp(10),
+                       quiet(tab_id(TAB, 'sub', 'auctions'), _('AUCTION HOUSE  ›'), sz=15), sp(10),
+                       quiet(tab_id(TAB, 'sub', 'licences'), _('LICENCES  ›'), sz=15)),
+                   w=RIGHT_W)
+    return row(size(col(card, sp(h=14), route, sp(h=14), lent), w=LEFT_W), sp(GAP),
+               size(col(pays, sp(h=14), money), w=RIGHT_W), va='t')
 
 
 # ---------------------------------------------------------------------- NEXT RALLY
@@ -778,7 +887,7 @@ def garage(ig, d, cr, m):
             if lot and not lot.get('bids'):
                 acts.append(quiet(tab_id(TAB, 'withdraw', listed), _('WITHDRAW'), sz=15))
         else:
-            if c.get('fits') and not c.get('active'):
+            if c.get('fits') and not c.get('active') and c.get('source') != 'preseason':   # (the Warm-Up's: lent for it only)
                 acts.append(quiet(tab_id(TAB, 'select', c['id']), _('RACE THIS CAR'), sz=15, pad=[0, 0, 8, 0]))
             if own:
                 acts.append(quiet(tab_id(TAB, 'auctionit', c['id']), _('SELL IT  ›'), sz=15))     # (at the auction house)
@@ -793,7 +902,9 @@ def garage(ig, d, cr, m):
             if own and est.get('lo') else col(kicker(_('to borrow')), txt(_('%s an event') % eur(c.get('rent')), 22, 'bold', WHITE), al='r') if c.get('rent') else None
         body = col(row(col(txt(c['name'].upper(), 28, 'bold', WHITE), txt('  ·  '.join(x for x in (c.get('cls'), _chassis(c), _story(c)) if x), 14, 'bold',
                                                                            MUTED, sp=40)), sp(fill=1), worth, va='t'),
-                   size(chips, pad=[0, 8, 0, 14]), _repairs(d, c, wide=True),
+                   size(chips, pad=[0, 8, 0, 14]),
+                   txt(_('Lent for the Warm-Up: repairs are free and it goes back when the rally ends.'), 16, 'medium', SOFT, wrap=True)
+                   if c.get('source') == 'preseason' else _repairs(d, c, wide=True),
                    row(*acts, pad=[0, 14, 0, 0]) if acts else None, fill=1)
         cards.append(_panel(row(ig_packs.card(ig_packs.of_car(c), 236), sp(26), body, va='t'), w=LEFT_W, pad=[0, 0, 0, 14]))
     if not cr.active_car():
@@ -1220,9 +1331,12 @@ def click(ig, action, arg):
     d = cr.data or {}
     if action == 'start':
         c = next((x for x in (d.get('rules') or {}).get('champs') or [] if x['key'] == 'rookie-m'), {})
-        ig.ask(_('START YOUR CAREER'), [_('You start in the %s with %s.') % (
-                                           c.get('name', ''), eur((d.get('rules') or {}).get('startMoney'))),
-                                       _('Then pick a sponsor and buy a car.')],
+        ps = d.get('preseason') if (d.get('now') or 0) < (d.get('epoch') or 0) else None
+        words = ([_('First the preseason: drive the %s in a car lent for it, and earn your first money.') % ps.get('name', ''),
+                  _('Your %s of savings come when Season 1 starts.') % eur((d.get('rules') or {}).get('startMoney'))] if ps else
+                 [_('You start in the %s with %s.') % (c.get('name', ''), eur((d.get('rules') or {}).get('startMoney'))),
+                  _('Then pick a sponsor and buy a car.')])
+        ig.ask(_('START YOUR CAREER'), words,
                _('START'), lambda: cr.act('start', {}, _('Done: you are in the %s.') % c.get('name', '')))
     elif action == 'buy':
         car = next((c for c in (d.get('dealer') or {}).get('new') or [] if c['car'] == arg), None)
@@ -1380,6 +1494,8 @@ def page(ig, sub, subs):
             return table
     if sub == 'garage':
         inner = garage(ig, d, cr, m)
+    elif sub == 'preseason':
+        inner = preseason(ig, d, cr)
     elif sub in ('event', 'calendar'):
         inner = (next_event if sub == 'event' else calendar)(ig, d, cr)
     else:

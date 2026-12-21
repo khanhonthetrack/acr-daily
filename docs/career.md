@@ -84,6 +84,31 @@ of the season made; one side event made), the rest the next run, about 20 querie
 its mark in `career_marks` (`made:0:1`, `ended:0:rookie-m`, `side:0:3:test`, `lot:12`), a plain INSERT: a run cut
 short or made twice never pays or makes anything twice. A season's rallies are made in its first five runs (50 minutes).
 
+## The preseason: New Year Warm-Up
+
+The user, 21 Dec 2026: "prepare a preseason ... Its basiclally a practice for career ... Basically i slowly open career
+mode". One rally before the first season (`PRESEASON` in `server/src/careerdata.js`, `server/src/careerpreseason.js`):
+
+| | |
+|---|---|
+| Route | 8 stages, a country a day: **Sweden** ×4, **Alsace** ×3, **Greece** ×1, the **Power Stage**, Greece's longest road. Winter weather (snow only in Sweden). |
+| Service Parks | Before day 1 **30 min**, before day 2 **60 min** (the user: "60mins service park after day 1"), before day 3 **30 min** (the game makes one each day). The game's own parks (`zone`: Short 30, Default 60, Long 90). |
+| Rules | Hardcore Mode, no respawn, one superrally (30 minutes a stage missed): `CAREER_RULES`. |
+| Open | From the cron's first run with `CAREER_FROM` set until **Friday 1 January 2027, 00:00 UTC**; settled by the cron after it closes. |
+| Who | Every career driver, one field (no tiers yet: the seeding is on 5 January). In the Rookie league with no season: no points, no standings. |
+| Car | A **Peugeot 208 Rally4 lent for it** ("only loaned until the end of the event. Its not given"): a `career_cars` row of source `preseason`, made as SS1 starts, gone when the rally is settled. Not to be sold, listed, repaired in the garage or raced elsewhere. Its repairs at the parks and its truck are free. |
+| Pay | €5,000 to finish; the rally's **top 100**: P1 €10,000 down €100 a place to P100 €100; the **Power Stage's top 20**: P1 €2,000 down €100 a place to P20 €100 (finishers). |
+
+**Before the first season a career has only what it earns** (the user: "Earned only"): `/api/career/start` pays no
+savings before `CAREER_EPOCH`; the seeding (`seedStmts`, the first season's groups) pays everyone's €25,000 then, once
+(ref `start`), and the higher tiers' start money on top as before. The licences' medals pay at once, as always. The
+sponsor's loan car isn't offered before the first season. The DEALER, the STORE's packs, the GARAGE and the AUCTION
+HOUSE are open (the house's own weekly lots start with the seasons; the drivers' own lots close before them too).
+
+**The app**: while the server's `/api/career` has a `preseason` and its `now` is before its `epoch`, CAREER opens with
+WARM-UP, GARAGE, DEALER and AUCTION HOUSE only (`ig_career.PRE_SUBS`, `preseason_on`), whatever `ROAD_TO_PRO` says;
+HOME shows CAREER's tile. NEXT RALLY, STANDINGS, the calendar and the press stay closed until `ROAD_TO_PRO` opens them.
+
 ## The year
 
 | | |
