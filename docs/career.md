@@ -84,6 +84,19 @@ of the season made; one side event made), the rest the next run, about 20 querie
 its mark in `career_marks` (`made:0:1`, `ended:0:rookie-m`, `side:0:3:test`, `lot:12`), a plain INSERT: a run cut
 short or made twice never pays or makes anything twice. A season's rallies are made in its first five runs (50 minutes).
 
+## Going live (read before the next server deploy from main)
+
+Road to Pro came into main on 21 Dec 2026. The live D1 had only the first career migration then (0075: `career_drivers`
+there, nothing newer). **Before any server deploy from main, apply these four in this order** (GitHub › Actions ›
+deploy, its `migration` field, one run each, or `npx wrangler d1 execute acr-daily --remote --file=migrations/<file>`):
+`0082_road_to_pro.sql`, `0083_career_licence_money_superrally.sql` (adds `league_entries.superrally`: every league
+event's code reads it, career or not), `0089_career_store.sql`, `0090_career_press_pay.sql`. (Their numbers are shared
+with other migrations of main's: the file names are what count.)
+
+Then career opens with `CAREER_FROM` in `server/wrangler.toml` (the first day; empty = off: no career API, the app says
+"opens soon") and an app release with this code (CAREER's preseason pages; ROAD TO PRO's seasons stay behind
+`ig_career.ROAD_TO_PRO` until a later release turns it on).
+
 ## The preseason: New Year Warm-Up
 
 The user, 21 Dec 2026: "prepare a preseason ... Its basiclally a practice for career ... Basically i slowly open career
