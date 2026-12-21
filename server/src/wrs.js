@@ -74,11 +74,13 @@ export const WRS = {
 // 15 Dec 2026: "Align the calendars"): its seasons start on Tuesday 5 January 2027, 13 weeks of Tuesday to Monday, week 13
 // off; an event is that week's Friday to Sunday, so Season 1 starts on Friday 8 January 2027 and both have the same week
 // off. Before it, season 0: the preseason, three weekends run the same way that count for nothing ("just for fun and
-// practice"; "make one more preseason beforehand (so 3 in total)").
+// practice"; "make one more preseason beforehand (so 3 in total)"). It scores points and has standings all the same (the user,
+// 21 Dec 2026: "set up a preseason season of WRS consisting of 3 rallies ... So that we can practice showing standings"):
+// scored, but no trophies or champion's badge (counts: false, wrsTick).
 const S1 = Date.UTC(2027, 0, 8);                       // Friday 8 January 2027, 00:00 UTC (Road to Pro's week 1: Tue 5 Jan)
 export const SEASONS = [
-  { no: 0, from: Date.UTC(2026, 11, 18), weeks: 3, counts: false, name: 'Preseason' },
-  ...[1, 2, 3, 4].map((no) => ({ no, from: S1 + (no - 1) * 13 * WEEK, weeks: WRS.weeks, counts: true, name: `Season ${no}` })),
+  { no: 0, from: Date.UTC(2026, 11, 18), weeks: 3, counts: false, scored: true, name: 'Preseason' },
+  ...[1, 2, 3, 4].map((no) => ({ no, from: S1 + (no - 1) * 13 * WEEK, weeks: WRS.weeks, counts: true, scored: true, name: `Season ${no}` })),
 ];
 /** A season by its number. */
 export const seasonOf = (no) => SEASONS.find((x) => x.no === no) || null;
@@ -180,7 +182,7 @@ export function roundOf(season, no, lengths = null, itin = null) {
     service: !!WRS.zones[k], zone: WRS.zones[k] || null, power: k === WRS.power,
     again: raw.slice(0, k).some((y) => y.id === x.id), lengthM: lengths ? lengths.get(x.id) ?? null : null })) : null;
   const km = lengths && stages && stages.every((x) => x.lengthM) ? Math.round(stages.reduce((a, x) => a + x.lengthM, 0) / 100) / 10 : null;
-  return { season, no, id: roundId(season, no), counts: !!s.counts, name: c.name, tag: c.tag, accent: c.accent, about: c.about, stages, from,
+  return { season, no, id: roundId(season, no), counts: !!s.counts, scored: !!s.scored, name: c.name, tag: c.tag, accent: c.accent, about: c.about, stages, from,
     sessions, ends: sessions[sessions.length - 1].starts + WRS.openMs, places,
     surfaces: [...new Set(places.map((p) => SURFACE[p]).filter(Boolean))], km };
 }

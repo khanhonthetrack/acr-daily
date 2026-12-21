@@ -212,11 +212,11 @@ export function wrsPage(env, season) {
       var i=el('img');i.src=r.art;i.alt=r.name;i.loading='lazy';add(a,i,stateChip(r,r.id===V.next));
       var b=el('div','b');add(b,el('div','r',kick(r)+' · '+dates(r.from)),el('div','n',r.name),el('div','d',r.places.join(' → ')+(r.km?' · '+r.km+' km':'')));
       if(r.podium&&r.podium[0])add(b,add(el('div','w'),document.createTextNode((r.state==='final'?'🏆 ':'▶ ')),who(r.podium[0])));
-      if(r.me)add(b,el('div','d',W.you+': '+r.me.place+(r.counts?' · '+r.me.points+' '+W.pts:'')));
+      if(r.me)add(b,el('div','d',W.you+': '+r.me.place+(r.scored?' · '+r.me.points+' '+W.pts:'')));
       add(a,b);add(cal,a)});
-    // the standings (a counted season)
-    var sw=document.getElementById('stw');sw.hidden=!s.counts;var t=document.getElementById('st');t.innerHTML='';
-    if(s.counts){var h=el('tr');add(h,el('th','c','#'),el('th',null,${tq('Driver')}),el('th','r',${tq('Points')}),el('th','r',${tq('Wins')}));
+    // the standings (a scored season: the preseason too)
+    var sw=document.getElementById('stw');sw.hidden=!s.scored;var t=document.getElementById('st');t.innerHTML='';
+    if(s.scored){var h=el('tr');add(h,el('th','c','#'),el('th',null,${tq('Driver')}),el('th','r',${tq('Points')}),el('th','r',${tq('Wins')}));
       V.rounds.forEach(function(r){add(h,el('th','c','R'+r.no))});add(t,h);
       if(!V.standings.length){var tr=el('tr'),td=el('td','note2',W.none);td.colSpan=4+V.rounds.length;add(tr,td);add(t,tr)}
       V.standings.forEach(function(d){var tr=el('tr',(d.place<=3?'p'+d.place:'')+(V.me&&V.me.steamId&&d.steamId===V.me.steamId?' me':''));
@@ -263,13 +263,13 @@ export function wrsRoundPage(env, season, no) {
         add(tr,el('td','ss','SS'+s.no),nm,el('td',null,s.place+' · '+surf(s.surface||'')),el('td','r num',s.lengthM?(s.lengthM/1000).toFixed(1)+' km':''),
           el('td','num',s.time+' · '+s.timeLabel),el('td',null,s.weatherLabel));add(t,tr)});add(it,t)}
     var c=document.getElementById('cls');c.innerHTML='';var hh=el('tr');
-    add(hh,el('th','c','#'),el('th',null,${tq('Driver')}),el('th','r',${tq('Score')}),el('th',null,${tq('Starts')}),el('th','r',W.power));if(r.counts)add(hh,el('th','r',${tq('Points')}));add(c,hh);
+    add(hh,el('th','c','#'),el('th',null,${tq('Driver')}),el('th','r',${tq('Score')}),el('th',null,${tq('Starts')}),el('th','r',W.power));if(r.scored)add(hh,el('th','r',${tq('Points')}));add(c,hh);
     if(!V.classification.length){var tr=el('tr'),td=el('td','note2',W.none);td.colSpan=5;add(tr,td);add(c,tr)}
     V.classification.forEach(function(d){var tr=el('tr',d.place<=3?'p'+d.place:'');var st=el('td','num');
       d.starts.forEach(function(x,i){var a=el(x.eventId?'a':'span',null,(i?'  ·  ':'')+x.label.replace(' UTC','')+' '+ms(x.totalMs)+(x.finished?'':' ✗'));if(x.eventId)a.href='/e/'+x.eventId;add(st,a)});
       add(tr,el('td','pos c',String(d.place)),add(el('td'),who(d)),add(el('td','r num'),el('b',null,ms(d.scoreMs)),el('div','note2',d.average?F(W.avg,d.starts.length):F(W.best,d.starts.length))),st);
-      add(tr,add(el('td','r num'),document.createTextNode(d.powerMs!=null?ms(d.powerMs):'–'),d.powerPlace&&d.powerPlace<=20?el('div','note2','P'+d.powerPlace+(r.counts?' · +'+d.powerPoints:'')):null));
-      if(r.counts)add(tr,el('td','r pts num',String(d.points)));add(c,tr)});
+      add(tr,add(el('td','r num'),document.createTextNode(d.powerMs!=null?ms(d.powerMs):'–'),d.powerPlace&&d.powerPlace<=20?el('div','note2','P'+d.powerPlace+(r.scored?' · +'+d.powerPoints:'')):null));
+      if(r.scored)add(tr,el('td','r pts num',String(d.points)));add(c,tr)});
     var pn=document.getElementById('pn');pn.innerHTML='';if(V.prev){var a=el('a',null,'‹ '+V.prev.toUpperCase());a.href='/wrs/'+V.prev;add(pn,a)}else add(pn,el('span'));
     if(V.next){var b=el('a',null,V.next.toUpperCase()+' ›');b.href='/wrs/'+V.next;add(pn,b)}
     tickSessions()}

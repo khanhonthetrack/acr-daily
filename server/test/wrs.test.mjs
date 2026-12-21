@@ -266,11 +266,11 @@ test('the API: the season, its itinerary only from Friday 00:00, a round\'s clas
 
   // round 1 driven: Ann twice (her best counts), Ben once, Cat a DNF on SS2
   const r = roundOf(1, 1);
-  const add = (slot, rows) => {
-    const x = r.sessions[slot];
+  const add = (slot, rows, rr = r) => {
+    const x = rr.sessions[slot];
     f.db.prepare(`INSERT INTO league_events (league_id, name, rally, car, car_class, rules, stages, opens, closes, created, only_ids, cars, one_table)
-      VALUES ('wrs1r01', 'x', 'Monte Carlo', NULL, 'WR EVO1', '{}', ?, ?, ?, 0, ?, '["Peugeot 206 WRC","Citroen Xsara WRC"]', 1)`)
-      .run(JSON.stringify(Array.from({ length: 6 }, () => ({ track: 'x', day: 1, weather: 'Clear', time: '09:00' }))), x.starts, x.starts + WRS.openMs, JSON.stringify(rows.map((y) => y[0])));
+      VALUES (?, 'x', 'Monte Carlo', NULL, 'WR EVO1', '{}', ?, ?, ?, 0, ?, '["Peugeot 206 WRC","Citroen Xsara WRC"]', 1)`)
+      .run('wr' + rr.id, JSON.stringify(Array.from({ length: 6 }, () => ({ track: 'x', day: 1, weather: 'Clear', time: '09:00' }))), x.starts, x.starts + WRS.openMs, JSON.stringify(rows.map((y) => y[0])));
     const id = f.db.prepare('SELECT MAX(id) AS id FROM league_events').get().id;
     f.db.prepare('INSERT INTO live_sessions (series, starts, event_id, created) VALUES (?, ?, ?, 0)').run(x.key, x.starts, id);
     for (const [who, stageMs, n, status] of rows) {
@@ -295,10 +295,21 @@ test('the API: the season, its itinerary only from Friday 00:00, a round\'s clas
   assert.ok(await wrsTick(f.env, now) > 0);
   assert.equal(await wrsTick(f.env, now + MIN), 0);
   assert.deepEqual(f.db.prepare('SELECT steam_id, place FROM wrs_awards ORDER BY place').all().map((x) => [x.steam_id, x.place]), [[ANN, 1], [BEN, 2], [CAT, 3]]);
-  // the preseason counts for nothing: no standings
+  // the preseason: points and standings all the same (the user, 21 Dec 2026: "So that we can practice showing
+  // standings"), but no trophies or badge
   const pre = await call(wrsApi, f, '/api/wrs?season=0', null, Date.UTC(2026, 11, 16));
   assert.equal(pre.body.season.counts, false);
+  assert.equal(pre.body.season.scored, true);
   assert.deepEqual(pre.body.standings, []);
   assert.equal(pre.body.next, 's0r01');
+  const p1 = roundOf(0, 1);
+  add(5, [[BEN, 280000, 6, 'finished'], [ANN, 290000, 6, 'finished']], p1);
+  const pnow = p1.ends + MIN;
+  const prd = await call(wrsApi, f, '/api/wrs/s0r01', null, pnow);
+  assert.deepEqual(prd.body.classification.map((d) => [d.name, d.place, d.points]), [['Ben', 1, 120], ['Ann', 2, 109]]);
+  const pseason = await call(wrsApi, f, '/api/wrs?season=0', null, pnow);
+  assert.deepEqual(pseason.body.standings.map((d) => [d.name, d.place, d.points, d.wins]), [['Ben', 1, 120, 1], ['Ann', 2, 109, 0]]);
+  assert.equal(await wrsTick(f.env, pnow), 0);
+  assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM wrs_awards WHERE season = 0').get().n, 0);
   void DAY; void DAN;
 });
