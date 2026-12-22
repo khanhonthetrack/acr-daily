@@ -534,17 +534,20 @@ export function patchUp(condition, money, tierId, priced = (x) => x) {
 
 // The user, 7 Dec 2026: "you can buy new cars at a saloon/dealer (some limited number produced) but used cars can be
 // bought/sold at an auction house ... with potential auction price. When you sell/buy, it keeps the state of conditions,
-// so could be broken heavily." A model's production run: a new batch each season, numbered (chassis 1 to the run),
-// smaller the higher the car races (its lowest tier). (The user's numbers, 22 Dec 2026, "so people can
-// comfortably buy"; it was 40 / 30 / 20 / 12 / 8, with 1,113 in the daily ranking: about 660 Rookies for 160 cars.)
-export const PRODUCTION = { rookie: 500, club: 200, national: 100, continental: 50, world: 30 };
+// so could be broken heavily." A model's production run: a new batch each season, numbered (chassis 1 to the run).
+// PRODUCTION: a championship's cars, by its tier (the user, 22 Dec 2026: "so people can comfortably buy", "for national do
+// 50 of those cars each, for continental do 40, for world 20"). Rookie and Club race one model each: enough for them all
+// (about 660 and 240 drivers, of 1,113 in the daily ranking). HISTORIC_PRODUCTION: the historic cars, by their price's
+// tier; the off weeks' cars can be borrowed as well, so fewer do.
+export const PRODUCTION = { rookie: 1000, club: 300, national: 50, continental: 40, world: 20 };
+export const HISTORIC_PRODUCTION = { rookie: 200, club: 100, national: 50, continental: 30, world: 15 };
 /** The lowest tier a car races in (its championship's or historic class's), or null. */
 export const carTier = (carId) => {
   const ks = ALL_CLASSES.filter((c) => carsOfChamp(c.key).some((x) => x.id === carId)).map((c) => tierIndex(c.tier));
   return ks.length ? TIERS[Math.min(...ks)].id : null;
 };
 /** A model's run in a season (how many the dealer gets). */
-export const runOf = (carId) => PRODUCTION[carTier(carId)] || 0;
+export const runOf = (carId) => (CHAMPS.some((c) => carsOfChamp(c.key).some((x) => x.id === carId)) ? PRODUCTION : HISTORIC_PRODUCTION)[carTier(carId)] || 0;
 /** What a historic car borrowed for an off week's event costs a tier's driver: ECON.historicRentShare of its price, at
  *  most ECON.rentMax x M (any car may be drawn: a Rookie in a Group S car pays a Rookie's price). tierId none: no most. */
 export const rentPrice = (carId, tierId = null) => {

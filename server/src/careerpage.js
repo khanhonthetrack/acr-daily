@@ -503,7 +503,7 @@ export function careerPage(env, now = Date.now(), on = true) {
 
   <div class="tp" id="t-dealer">
   <section class="sec"><h2>${esc(t('The dealer'))}</h2>
-    <p class="lead">${esc(t('A limited number of new cars each season, per model: {0}.', Object.entries(R.production).map(([k, v]) => `${t(k[0].toUpperCase() + k.slice(1))} ${v}`).join(', ')))} ${esc(t('Watch a car to get a message when its new cars come out or run low.'))}</p>
+    <p class="lead">${esc(t('The dealer gets a limited number of new cars each season.'))} ${esc(t('Watch a car to get a message when its new cars come out or run low.'))}</p>
     <div class="shop" id="dshop"><aside class="flt" id="dfl">${dealerFacets}</aside>
       <div class="res">${sortBar('dsort', t('{0} cars', DC.length), [['tier', t('By tier')], ['plo', t('Price: low to high')], ['phi', t('Price: high to low')], ['rating', t('Rating')]], 'dfl')}
         <div class="pgrid" id="dgrid">${dealerCards}</div></div></div>

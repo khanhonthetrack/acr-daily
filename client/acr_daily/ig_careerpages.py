@@ -1788,9 +1788,8 @@ def dealer(ig, d, cr, m):
               ('cls', _('class'), [(c, c.upper()) for c in sorted({c.get('cls') for c in new if c.get('cls')})]),
               ('make', _('make'), [(c, c.upper()) for c in sorted({c.get('make') for c in new if c.get('make')})]),
               ('price', _('price'), [(str(lo), _price_label(str(lo))) for lo, _hi in PRICES])]
-    prod = (d.get('rules') or {}).get('production') or {}
     head = _panel(row(col(txt(_('NEW CARS'), 38, 'bold', WHITE),
-                          txt(_('%s  ·  cars built per model: %s') % ((dl.get('batch') or '').upper(), ', '.join('%s %d' % (k, v) for k, v in prod.items())),
+                          txt((dl.get('batch') or '').upper(),
                               15, 'medium', FG2, wrap=True, pad=[0, 4, 0, 0])),
                       sp(fill=1),
                       txt(_n(len(watched), _('%d CAR WATCHED'), _('%d CARS WATCHED')), 14, 'bold', WATCH_C, sp=60) if watched else None, sp(30),

@@ -4254,7 +4254,7 @@ export default {
  "You pick one of three sponsors each season. The sponsor pays you for every rally you finish. Before each rally you get a target, based on your pace in your group, and a rival, the driver closest to your pace. Both pay a bonus. Missing one costs nothing. You keep the same rival all season. If they skip a rally, the next closest driver stands in.": "毎シーズン3社のスポンサーから1社を選びます。スポンサーは完走したラリーごとに支払います。各ラリーの前に、グループ内のペースに基づくターゲットと、ペースが最も近いドライバーであるライバルが決まります。どちらもボーナスあり。達成できなくても損はありません。ライバルはシーズン中ずっと同じです。ライバルがラリーを欠場すると、次にペースが近いドライバーが代わりになります。",
  "Example for a driver expected to finish P14 of 30:": "30人中P14の予想のドライバーの例：",
  "The dealer": "ディーラー",
- "A limited number of new cars each season, per model: {0}.": "毎シーズン、モデルごとに限定台数の新車：{0}。",
+ "The dealer gets a limited number of new cars each season.": "ディーラーに入る新車はシーズンごとに台数限定です。",
  "Packs": "パック",
  "A pack can contain a car, discounts, cash or a better sponsor contract. You buy packs with career money, never real money. Higher tiers pay more and get more.": "パックには車、割引、現金、スポンサー契約アップが入っています。パックはキャリア資金で買い、リアルマネーは使いません。上のティアほど高く、中身も多くなります。",
  "Amounts are for Rookie. Cars: {0} % new, {1} % used, {2} % wrecks. A Rookie's car is from: {3}. Higher tiers get better cars more often. Cards are used automatically.": "金額は Rookie のものです。車：新品 {0} %、中古 {1} %、廃車 {2} %。Rookie の車は次から：{3}。上のティアほど良い車がよく出ます。カードは自動で使われます。",

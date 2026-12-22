@@ -4254,7 +4254,7 @@ export default {
  "You pick one of three sponsors each season. The sponsor pays you for every rally you finish. Before each rally you get a target, based on your pace in your group, and a rival, the driver closest to your pace. Both pay a bonus. Missing one costs nothing. You keep the same rival all season. If they skip a rally, the next closest driver stands in.": "每个赛季你从三个赞助商中选一个。你完成的每场拉力赛赞助商都会付钱。每场拉力赛前，你会得到一个指标（根据你在组内的速度）和一个对手（速度最接近你的车手）。两者都有奖金。没达到也不扣钱。整个赛季对手不变。如果对手缺席某场拉力赛，由下一个最接近的车手顶替。",
  "Example for a driver expected to finish P14 of 30:": "示例：一位预计在 30 人中获得 P14 的车手：",
  "The dealer": "经销商",
- "A limited number of new cars each season, per model: {0}.": "每个赛季新车数量有限，每款车型：{0}。",
+ "The dealer gets a limited number of new cars each season.": "经销商每个赛季的新车数量有限。",
  "Packs": "卡包",
  "A pack can contain a car, discounts, cash or a better sponsor contract. You buy packs with career money, never real money. Higher tiers pay more and get more.": "卡包可能包含一辆车、折扣、现金或更好的赞助合同。你用生涯资金购买卡包，绝不用真钱。级别越高，花得越多，得到的也越多。",
  "Amounts are for Rookie. Cars: {0} % new, {1} % used, {2} % wrecks. A Rookie's car is from: {3}. Higher tiers get better cars more often. Cards are used automatically.": "金额以 Rookie 为准。车辆：{0} % 新车，{1} % 二手，{2} % 残骸。Rookie 的车来自：{3}。级别越高，越常得到好车。卡会自动使用。",

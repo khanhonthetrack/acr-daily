@@ -933,7 +933,7 @@ export async function careerOverview(env, sid, now) {
     started: true,
     me: { steamId: sid, champ: d.champ, champName: champOf(d.champ).name, tier, tierName: tierOf(tier).name, offWeek: sides[0] || null,
       grp, group: groupName(grp), money: m.money, held: m.held, spendable: m.spendable, started: d.started, carId: d.car_id || null,
-      loan: now < opens ? null : loanFor(d, cars, m.spendable),   // (before the first season: the preseason's car)
+      loan: now < opens ? null : await loanFor(env, d, cars, m.spendable, s, now),   // (before the first season: the preseason's car)
     },
     round: thisRally, calendar, standings, groups: await groupsOf(env, d.champ),
     zones: { up: p.up.length, down: p.down.length, classified: p.classified.length },
@@ -957,11 +957,16 @@ export async function careerOverview(env, sid, now) {
   return out;
 }
 /** The sponsor's loan car a driver may have: nobody is kept from racing by an empty garage (no car of their championship's
- *  class of their own, up for auction ones included, and not the money for its cheapest). -> the car's id, or null. */
-export function loanFor(d, cars, spendable) {
+ *  class of their own, up for auction ones included, and none at the dealer they have the money for: all too dear, or sold
+ *  out). -> its cheapest car's id, or null. */
+export async function loanFor(env, d, cars, spendable, s, now) {
   if (cars.some((c) => carFitsChamp(c.car, d.champ))) return null;
-  const cheapest = carsOfChamp(d.champ).map((c) => c.id).sort((a, b) => PRICES[a] - PRICES[b])[0];
-  return cheapest && spendable < PRICES[cheapest] ? cheapest : null;
+  const ids = carsOfChamp(d.champ).map((c) => c.id).sort((a, b) => PRICES[a] - PRICES[b]);
+  if (!ids.length || spendable < PRICES[ids[0]]) return ids[0] || null;
+  const { results } = await env.DB.prepare(`SELECT car, COUNT(*) AS n FROM career_cars WHERE batch = ? AND chassis IS NOT NULL
+    AND car IN (${ids.map(() => '?').join(',')}) GROUP BY car`).bind(dealSeason(s, now), ...ids).all();
+  const sold = new Map(results.map((r) => [r.car, r.n]));
+  return ids.some((id) => spendable >= PRICES[id] && (sold.get(id) || 0) < runOf(id)) ? null : ids[0];
 }
 /** A group's promotion and relegation places as they stand (its share of the tier's: champEndStmts). */
 async function zonesOf(env, champ, grp, rows) {
@@ -1082,7 +1087,7 @@ export async function careerApi(req, env, path, url, me, sameOrigin, now, { json
     const act = m[1];
     if (act === 'loan') {
       const { results: cars } = await env.DB.prepare('SELECT * FROM career_cars WHERE steam_id = ? AND gone IS NULL').bind(sid).all();
-      const id = now < opensOf(env) ? null : loanFor(d, cars, (await moneyOf(env, sid)).spendable);   // (the preseason lends its own)
+      const id = now < opensOf(env) ? null : await loanFor(env, d, cars, (await moneyOf(env, sid)).spendable, s, now);   // (the preseason lends its own)
       if (!id) return err('your sponsor lends a car only if you have none and can\'t buy one', 409);
       if (await driving(env, sid)) return err('finish the rally you are in first', 409);
       await env.DB.batch([...loanBackStmts(env, sid, now),

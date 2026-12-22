@@ -335,8 +335,8 @@ Continental 65 %, World 70 %. The prices below are before it.
 - No money below zero: a bill that can't be refused (the Service Park's minutes, the truck) takes what there is (`billStmt`).
 - **The free patch-up** (`patchUp`): as a rally starts, the parts under 40 % that the driver can't pay to mend are brought
   up to 40 %. With the money for it, they start as they are: the driver's own choice.
-- **The loan car** (`loanFor`, POST /api/career/car/loan): no car of the championship's class and not the money for its
-  cheapest: the sponsor lends that one, until the driver has one of their own or the season ends. It can't be sold.
+- **The loan car** (`loanFor`, POST /api/career/car/loan): no car of the championship's class and none at the
+  dealer they have the money for (too dear, or sold out): the sponsor lends its cheapest, until the driver has one of their own or the season ends. It can't be sold.
 
 ### The balance
 
@@ -443,8 +443,8 @@ championship's classes; a car bought or won outside them never becomes it). Each
 its condition (every part's life, as the game had it at its last finish line), its km, its rallies and its story (wins,
 podiums, an ex-works car), whoever owns it next.
 
-**The dealer** sells new cars, built in a numbered run each season: Rookie cars 500, Club 200, National 100,
-Continental 50, World 30 (a car's run is its lowest tier's). Each is chassis *#n of the run* of its season's batch. When a run is
+**The dealer** sells new cars, built in a numbered run each season: a championship's cars 1,000 each in
+Rookie, 300 in Club, 50 in National, 40 in Continental, 20 in World; the historic cars 200, 100, 50, 30 and 15. Each is chassis *#n of the run* of its season's batch. When a run is
 gone, it is gone until next season's batch; meanwhile, the auction house.
 
 **The auction house** (`server/src/careerauction.js`) is where used cars change hands, as they are: their damage, their
