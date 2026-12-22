@@ -486,6 +486,26 @@ a rally: for the one after it (`career_press.used`, migration 0090). A retiremen
 adds to a better contract's card, each of the same pay. NEXT RALLY's money lists what is at stake; the ledger's line is
 Interview.
 
+### The watchlist (src/careerwatch.js, migration 0099)
+
+A driver watches car **models** (up to 30), from any lot or dealer car, in the app or on the website. They are told,
+each once, in the career's news and in their MESSAGES inbox (kind `career`):
+
+| Alert | When |
+|---|---|
+| Up for auction | a car of the model goes up for auction after they started watching it |
+| Ending soon | a lot of the model ends within the hour |
+| New bids | a lot of the model got bids (at most once a lot an hour; their own bids and lots aside) |
+| Low stock | the dealer has 10 % of its run left (2 at least) |
+| New stock | the dealer's new season's run of the model is on sale |
+
+Sent by the career's cron (every 10 minutes); `career_alerts` keeps what was sent (60 days). Watching marks the lots and
+the run on sale at that moment as told. The AUCTION HOUSE and DEALER tabs count the watched models' open lots and
+the watched models in stock. A lot's page lists its bids (other bidders' names masked) and the model's last sales
+(`GET /api/career/lot?id=`); `/api/career/auctions` gives each model's sales over 90 days (`soldBy`). The user, 22 Dec
+2026: watchlist with notifications; the AUCTION HOUSE with filters, sorting, a lot page and recent sales; the DEALER
+with a product grid, a car page, filters and compare; PACKS a tab of its own.
+
 ## Side events (the off weeks)
 
 The user, 7 Dec 2026: "add some events in the calendar. Random test day. Or fan show (both can be single player). Or

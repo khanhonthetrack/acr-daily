@@ -29,6 +29,7 @@ import { auctionOut, chassisText, closeAuctions, houseWeek, listCar, loanBackStm
   valueOf, withdrawLot } from './careerauction.js';
 import { billStmt, carName, carOf, costStmt, driverOf, epochOf, eur, freeSql, moneyOf, newsStmt, payStmt, tierOfChamp, truckStmts, wreckOf } from './careerhooks.js';
 import { buyPack, lastPackStmt, packsOut, storeOut } from './careerpacks.js';
+import { lotDetail, setWatch, WATCH, watchAlerts, watchCounts, watchOf } from './careerwatch.js';
 import { perksOf, perksStmt, useStmts, withCards } from './careerperks.js';
 
 const DAY = 86400000, WEEK = 7 * DAY, HOUR = 3600000;
@@ -689,7 +690,8 @@ export async function careerTick(env, now = Date.now()) {
     let settled = 0;
     for (const r of due) settled += await settleRound(env, r, now);
     const closed = pre || due.length ? 0 : await closeAuctions(env, now);   // (the drivers' own lots: the house's come with the seasons)
-    return { before: true, preseason: pre, rounds: due.length, settled, auctions: { closed } };
+    const alerts = await watchAlerts(env, now).catch((e) => { console.error('career watch', e); return 0; });
+    return { before: true, preseason: pre, rounds: due.length, settled, auctions: { closed }, alerts };
   }
   const s = seasonAt(now, epochOf(env));
   // (the rounds nobody drove in the career: settled at once)
@@ -718,7 +720,8 @@ export async function careerTick(env, now = Date.now()) {
   const closed = busy ? 0 : await closeAuctions(env, now);
   const relisted = await relistHouse(env, now);
   const lots = await houseWeek(env, weekIndex(now, epochOf(env)), now);
-  return { season: s.name, week: s.week, made, sides, rounds: due.length, settled, ended: end === true, dealt, media, auctions: { closed, relisted, lots } };
+  const alerts = await watchAlerts(env, now).catch((e) => { console.error('career watch', e); return 0; });
+  return { season: s.name, week: s.week, made, sides, rounds: due.length, settled, ended: end === true, dealt, media, auctions: { closed, relisted, lots }, alerts };
 }
 
 // ------------------------------------------------------------------ the API
@@ -880,6 +883,7 @@ export async function careerOverview(env, sid, now) {
     store: storeOut(d, perks, pack),
     dealer: { new: (await dealerOut(env, s, tier, now)).map((c) => ({ ...c, pay: withCards(perks, 'dealer', c.price).pay })), batch: seasonByIndex(ds, epoch).name },
     auction: await auctionOut(env, d, now),
+    watch: await (async () => { const cars = await watchOf(env, sid); return { cars, max: WATCH.max, ...(await watchCounts(env, sid, cars, ds)) }; })(),
     sponsor,
     press: { open: press.filter((r) => !r.done && now < r.closes).map((r) => pressOut(r, now)),
       quotes: quotesOf(answered).slice(0, 6),
@@ -957,6 +961,10 @@ export async function careerApi(req, env, path, url, me, sameOrigin, now, { json
       const d = me ? await env.DB.prepare('SELECT * FROM career_drivers WHERE steam_id = ?').bind(me.steam_id).first() : null;
       return json(await auctionOut(env, d, now));
     }
+    if (path === '/api/career/lot') {                   // (a lot's bids and its model's last sales: the lot's own page)
+      const r = await lotDetail(env, Math.round(+url.searchParams.get('id')) || 0, me ? me.steam_id : null);
+      return r.error ? err(r.error, r.status || 400) : json(r);
+    }
     if (path === '/api/career/standings') {
       const champ = url.searchParams.get('champ');
       if (!champOf(champ)) return err('no such championship', 404);
@@ -1009,13 +1017,17 @@ export async function careerApi(req, env, path, url, me, sameOrigin, now, { json
       return err('you have an auction or a leading bid open: wait until it ends', 409);
     }
     const leagues = await careerLeagues(env, now);
-    await env.DB.batch([...['career_drivers', 'career_cars', 'career_contracts', 'career_goals', 'career_packs', 'career_perks', 'career_ledger', 'career_news', 'career_press', 'career_seasons']
+    await env.DB.batch([...['career_drivers', 'career_cars', 'career_contracts', 'career_goals', 'career_packs', 'career_perks', 'career_ledger', 'career_news', 'career_press', 'career_seasons', 'career_watch', 'career_alerts']
       .map((t) => env.DB.prepare(`DELETE FROM ${t} WHERE steam_id = ?`).bind(sid)),
     env.DB.prepare('DELETE FROM league_members WHERE steam_id = ? AND league_id IN (SELECT value FROM json_each(?))').bind(sid, JSON.stringify([...leagues.values()]))]);
     return json(await careerOverview(env, sid, now));
   }
   if (path === '/api/career/champ') {                    // (gone: one championship a tier; a tier changes only by promotion and relegation)
     return err('your championship changes only by promotion and relegation', 410);
+  }
+  if (path === '/api/career/watch') {                    // a car model watched, or not (src/careerwatch.js)
+    const r = await setWatch(env, sid, b, now);
+    return r.error ? err(r.error, r.status || 400) : done();
   }
   if (path === '/api/career/sign') {                     // a sponsor for the season (src/careersponsor.js)
     const r = await signSponsor(env, d, dealSeason(s, now), String(b.key || ''), now);

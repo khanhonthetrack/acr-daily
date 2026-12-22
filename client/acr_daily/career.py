@@ -73,6 +73,7 @@ class Career:
         self.app = app
         self.data = None             # GET /api/career (None: not in yet; {'closed': True}: CAREER not open yet)
         self.standings = {}          # champ -> GET /api/career/standings
+        self.lots = {}               # lot id -> GET /api/career/lot (its bids, its model's last sales)
         self.msg = ''                # the last action's word (an error, or what was done)
         self.ok = None               # True: done; False: the server said no; None: on its way
         self.busy = False
@@ -124,6 +125,32 @@ class Career:
             threading.Thread(target=go, daemon=True).start()
         return s
 
+    def lot_of(self, lot_id):
+        """A lot's bids and its model's last sales (fetched in a thread when its page opens; None until in)."""
+        k = str(lot_id)
+        s = self.lots.get(k)
+        if s is not None and time.monotonic() - s.get('_at', 0) < REFRESH_S:
+            return s
+        if not self.lots.get('_busy_' + k) and str(lot_id).isdigit():
+            self.lots['_busy_' + k] = True
+
+            def go():
+                try:
+                    r = self.app.api.career_lot(int(lot_id))
+                    r['_at'] = time.monotonic()
+                    self.lots[k] = r
+                except Exception:
+                    pass
+                finally:
+                    self.lots.pop('_busy_' + k, None)
+            threading.Thread(target=go, daemon=True).start()
+        return s
+
+    def watching(self):
+        """The car models watched (ids): the overview's watch list, the auction house's own."""
+        d = self.data or {}
+        return set((d.get('watch') or {}).get('cars') or []) | set((d.get('auction') or {}).get('watching') or [])
+
     def open_press(self):
         """The first interview waiting for answers, or None."""
         return next(iter(((self.data or {}).get('press') or {}).get('open') or []), None)
@@ -149,6 +176,7 @@ class Career:
     def _acted(self, d, done, then):
         self.busy, self.data, self.msg, self.ok = False, d, done, True
         self._at = time.monotonic()
+        self.lots = {k: v for k, v in self.lots.items() if k.startswith('_busy_')}   # (a bid: the lots' bids anew)
         if then:
             then()
         refresh = getattr(self.app, 'refresh_leagues', None) or getattr(self.app, '_refresh_leagues', None)

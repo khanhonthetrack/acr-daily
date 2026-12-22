@@ -10,7 +10,7 @@
 // the career's own (never ACR Daily's credits).
 
 import { shell } from './leaguepages.js';
-import { t, tq } from './i18n.js';
+import { t, tq, tqp } from './i18n.js';
 import { rulesOut } from './career.js';
 import { CAREER, PRESEASON, PRESEASON_STAGES, ROTATIONS, TWISTS, rallyAt, rallyName, rallyWindow, routeSlots, seasonAt, sideCalendar, SIDES, targetOf } from './careerdata.js';
 import { WEATHER } from './conditions.js';
@@ -18,7 +18,7 @@ import { MENU_NAMES } from './stages.js';
 import { epochOf } from './careerhooks.js';
 import { calendarLinks } from './careercal.js';
 import { CARS } from './cars.js';
-import { carTier } from './careerdata.js';
+import { carTier, CHAMPS, HISTORIC, carFitsChamp, MAKES, PRICES, carRating, runOf, rentPrice } from './careerdata.js';
 import { CAR_PHOTOS } from './carphotos.js';
 
 const SHOT = { Wales: 'wales', Greece: 'greece', Alsace: 'alsace', Sweden: 'sweden', 'Monte Carlo': 'monte-carlo' };
@@ -137,12 +137,13 @@ table.mt th{font:600 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;t
 .dcar .c{font:600 12px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;color:var(--t);text-transform:uppercase;margin-top:3px}
 .lot b{display:block;font:700 19px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.03em;text-transform:uppercase}
 .lot .c{font:600 12px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;color:#85858e;text-transform:uppercase;margin-top:2px}
-.lot .tg{display:inline-block;font:700 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;padding:3px 6px;background:#1c1c21;margin:8px 4px 0 0;text-transform:uppercase}
-.lot .tg.w{background:#FFD60A;color:#000}
+.tg{display:inline-block;font:700 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;padding:3px 6px;background:#1c1c21;margin:8px 4px 0 0;text-transform:uppercase;color:#d4d4d8}
+.tg.w{background:#FFD60A;color:#000}.tg.me{background:#30D158;color:#000}
 .lot .pr{display:flex;justify-content:space-between;align-items:end;margin-top:10px;border-top:1px solid #1c1c21;padding-top:8px}
 .lot .pr strong{font:700 24px/1 'Barlow Condensed',sans-serif}.lot .pr span{font-size:12px;color:#a1a1aa;text-align:right;line-height:1.4}.lot .pr em{font-style:normal;white-space:nowrap}
-.lot .bars{margin-top:8px;font-size:12px;color:#a1a1aa}.lot .bars div{display:grid;grid-template-columns:70px 1fr 34px;gap:6px;align-items:center;margin-top:3px}
-.lot .bars i{height:5px;background:#2b2b31;display:block;position:relative}.lot .bars i s{position:absolute;inset:0 auto 0 0;background:var(--b)}
+.bars{margin-top:8px;font-size:12px;color:#a1a1aa}.bars div{display:grid;grid-template-columns:96px 1fr 40px;gap:6px;align-items:center;margin-top:3px}
+.bars i{height:5px;background:#2b2b31;display:block;position:relative}.bars i s{position:absolute;inset:0 auto 0 0;background:var(--b)}
+.bars.big{font-size:13px}.bars.big div{grid-template-columns:120px 1fr 44px;margin-top:5px}.bars.big i{height:8px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px}
 .sp{background:#000;border:1px solid #2b2b31;padding:10px 14px 14px;border-top:4px solid var(--c)}
 .sp .logo{display:block;width:100%;max-width:300px;height:auto;margin:0 0 6px -6px}
@@ -177,6 +178,69 @@ table.mt th{font:600 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;t
 .cal{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 6px}
 .grps{display:flex;gap:6px;margin:8px 0}.grps button{background:#000;border:1px solid #2b2b31;color:#a1a1aa;font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;padding:7px 12px;cursor:pointer}.grps button.on{border-color:#f4f4f5;color:#f4f4f5}
 td.r.drop{color:#52525b;text-decoration:line-through}
+.shop{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;align-items:start}
+.flt{background:#000;border:1px solid #2b2b31;padding:2px 14px 12px;position:sticky;top:52px;max-height:calc(100vh - 64px);overflow:auto}
+.flt h5{margin:14px 0 6px;font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#85858e}
+.flt label{display:flex;align-items:center;gap:8px;padding:3px 0;font:500 14px/1.3 Barlow,sans-serif;letter-spacing:0;text-transform:none;color:#d4d4d8;cursor:pointer;margin:0}
+.flt label span{font:500 14px/1.3 Barlow,sans-serif;text-transform:none;letter-spacing:0;color:#d4d4d8;margin:0;display:inline}
+.flt label i{margin-left:auto;font-style:normal;font-size:12px;color:#71717a}.flt label.z{opacity:.38}
+.flt input{accent-color:#E30613;margin:0;flex:none}
+.flt .fclr{margin-top:12px;background:none;border:0;padding:0;color:#a1a1aa;font:600 13px Barlow,sans-serif;text-decoration:underline;cursor:pointer}
+.sortbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid #2b2b31;background:#000;padding:8px 12px;margin-bottom:10px}
+.sortbar .n{font:700 16px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-right:auto}
+.sortbar label{font:600 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#85858e;display:flex;gap:8px;align-items:center}
+.sortbar select{background:#111114;color:#f4f4f5;border:1px solid #2b2b31;padding:6px 8px;font:500 14px Barlow,sans-serif;border-radius:0}
+.xb{background:#000;border:1px solid #3f3f46;color:#f4f4f5;font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:8px 11px;cursor:pointer;white-space:nowrap}
+.xb:hover{border-color:#f4f4f5}.xb:disabled{opacity:.5;cursor:wait}.wbtn.on{border-color:#FFD60A;color:#FFD60A}
+.fltbtn{display:none}
+@media(max-width:800px){.shop{grid-template-columns:minmax(0,1fr)}.flt{display:none;position:static;max-height:none}.flt.open{display:block}.fltbtn{display:inline-block}}
+.ph{display:block;background:#111 center/cover no-repeat;aspect-ratio:16/9}
+.plate{display:flex;flex-direction:column;justify-content:center;align-items:center;aspect-ratio:16/9;background:linear-gradient(135deg,#1a1a1f,#0b0b0d);border-bottom:3px solid var(--t,#3f3f46);color:#f4f4f5;text-decoration:none;text-align:center;padding:8px}
+.plate span{font:700 26px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;text-transform:uppercase}
+.plate b{font:600 12px/1.2 'Barlow Condensed',sans-serif;letter-spacing:.18em;color:var(--t,#a1a1aa);text-transform:uppercase;margin-top:6px}
+.alist{display:flex;flex-direction:column;gap:8px}
+.ar{display:grid;grid-template-columns:220px minmax(0,1fr) 190px;gap:14px;background:#000;border:1px solid #2b2b31;border-left:4px solid var(--t);padding:10px}
+.ar .cr{margin-top:4px;overflow-wrap:anywhere}.ar>div{min-width:0}.ar.lead{box-shadow:inset 0 0 0 1px #30D158}
+.an{font:700 22px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.02em;text-transform:uppercase;color:#f4f4f5;text-decoration:none}.an:hover{text-decoration:underline}
+.ar .c,.lv .c{font:600 13px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;color:#85858e;text-transform:uppercase;margin-top:3px}
+.cnd{font-size:13px;color:#d4d4d8;margin-top:6px}.cnd b{font-weight:700}
+.ap{display:flex;flex-direction:column;align-items:flex-end;gap:5px;text-align:right}
+.ap strong{font:700 30px/1 'Barlow Condensed',sans-serif}.ap span{font-size:13px;color:#a1a1aa}
+.tl{font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;color:#d4d4d8}.tl.soon{color:#FF453A}
+@media(max-width:700px){.ar{grid-template-columns:120px minmax(0,1fr);gap:10px}.an{font-size:18px}.ar .tgs{display:none}
+  .ap{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;text-align:left;border-top:1px solid #1c1c21;padding-top:8px}
+  .ap strong{font-size:24px}.ar .plate span{font-size:18px}}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.pc{background:#000;border:1px solid #2b2b31;border-bottom:4px solid var(--t);display:flex;flex-direction:column;min-width:0}
+.pc>.cr{padding:0 12px}.pc .pb{padding:8px 12px 12px;display:flex;flex-direction:column;gap:3px;flex:1}
+.pn{font:700 19px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.03em;text-transform:uppercase;color:#f4f4f5;text-decoration:none}.pn:hover{text-decoration:underline}
+.pc .c{font:600 12px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;color:var(--t);text-transform:uppercase}
+.rt{font-size:12px;color:#a1a1aa}.pp{font:700 26px/1 'Barlow Condensed',sans-serif;margin-top:4px}.pp small{font:500 13px Barlow,sans-serif;color:#30D158;margin-left:6px}
+.stk{font-size:13px;color:#FF9F0A;font-weight:600}.stk.out{color:#FF453A}.stk.ok{color:#a1a1aa;font-weight:400}
+.pa{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:8px}
+.cmpk{font-size:12px;color:#a1a1aa;display:flex;gap:5px;align-items:center;cursor:pointer}.cmpk input{accent-color:#E30613;margin:0}
+@media(max-width:520px){.pgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.pn{font-size:16px}.pp{font-size:21px}.pc .pb{padding:8px}.pa{flex-direction:column;align-items:stretch}.pc .plate span{font-size:18px}}
+.back{display:inline-block;margin:0 0 12px;font:700 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#a1a1aa;text-decoration:none}.back:hover{color:#fff}
+.lv{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);grid-template-areas:'p r' 'd r';gap:0 20px;align-items:start}.lvp{grid-area:p}.lvr{grid-area:r}.lvd{grid-area:d}
+@media(max-width:900px){.lv{grid-template-columns:minmax(0,1fr);grid-template-areas:'p' 'r' 'd'}.lvr h3{margin-top:12px}}
+.lv h3{margin:0;font:700 42px/.95 'Barlow Condensed',sans-serif;text-transform:uppercase;color:#fff}
+.lv h4,#dview>h4{margin:18px 0 6px;font:700 18px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.lv .plate span{font-size:44px}
+.buy{background:#000;border:1px solid #2b2b31;border-top:4px solid var(--t);padding:14px 16px;margin-top:12px}
+.buy .k{font:700 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.2em;color:#85858e;text-transform:uppercase}
+.buy strong{display:block;font:700 46px/1 'Barlow Condensed',sans-serif;margin:4px 0}
+.buy .ln{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:#d4d4d8;padding:5px 0;border-top:1px solid #1c1c21}
+.buy .app{margin:12px 0 10px;padding:10px 12px;background:#1c1c21;font:700 15px/1.25 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+table.kv{width:100%;border-collapse:collapse;font-size:14px}table.kv th{text-align:left;color:#85858e;font:600 12px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;padding:7px 10px 7px 0;border-bottom:1px solid #1c1c21;width:38%;vertical-align:top}
+table.kv td{padding:7px 0;border-bottom:1px solid #1c1c21;color:#d4d4d8}
+.rel{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(200px,230px);gap:8px;overflow-x:auto;padding-bottom:6px}
+.cmpbar{position:sticky;bottom:0;z-index:15;display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#f4f4f5;color:#000;padding:10px 14px;margin-top:12px;font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.cmpbar span{margin-right:auto}.cmpbar .xb{background:#000;color:#fff;border-color:#000}.cmpbar .xb.g{background:transparent;color:#000}
+table.cmp{table-layout:fixed;min-width:560px}table.cmp tr>th:first-child{width:110px}table.cmp td,table.cmp th{text-align:left;vertical-align:top}table.cmp td .ph,table.cmp td .plate{width:100%;max-width:260px}table.cmp td b{font:700 18px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase}
+.ctoast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:60;background:#f4f4f5;color:#000;padding:12px 16px;width:max-content;max-width:min(560px,92vw);font-size:14px;line-height:1.4;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px rgba(0,0,0,.6)}
+.ctoast .steam{flex:none}.cw [hidden],.ctoast[hidden]{display:none!important}
+.sold{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:18px}.sold .box+.box{margin-top:0}
+.sold table.mt{font-size:13px}.sold table.mt th,.sold table.mt td{padding:7px 6px;white-space:nowrap}.sold table.mt td:first-child{white-space:normal}@media(max-width:900px){.sold{grid-template-columns:minmax(0,1fr)}}
 .quotes{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:8px}.qt{background:#000;border:1px solid #2b2b31;padding:14px 16px}.qt p{margin:0 0 8px;font-size:15px;line-height:1.5;color:#d4d4d8}.qt .s{font:600 12px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.14em;color:#85858e;text-transform:uppercase}.qt .s b{color:#FF4655}
 </style>`;
 
@@ -285,11 +349,48 @@ export function careerPage(env, now = Date.now(), on = true) {
   const photoOf = (id) => (CAR_PHOTOS[id] ? { src: `${CPH}/${id}.webp`, by: CAR_PHOTOS[id].author, lic: CAR_PHOTOS[id].licence, page: CAR_PHOTOS[id].page } : null);
   const creditHtml = (p) => `<a class="cr" href="${esc(p.page)}" target="_blank" rel="noopener">${esc(t('Photo: {0}', p.by))} · ${esc(p.lic)}</a>`;
   const TIER_ORDER = ['rookie', 'club', 'national', 'continental', 'world'];
-  const dealerCars = !Object.keys(CAR_PHOTOS).length ? '' : [...CARS].filter((c) => carTier(c.id)).sort((a, b) => TIER_ORDER.indexOf(carTier(a.id)) - TIER_ORDER.indexOf(carTier(b.id)))
-    .map((c) => { const p = photoOf(c.id), tier = carTier(c.id);
-      return `<div class="dcar" style="--t:${TIER_C[tier]}">${p ? `<div class="ph" style="background-image:url(${esc(p.src)})" role="img" aria-label="${esc(c.name)}"></div>` : '<div class="ph"></div>'}
-      <div class="dt"><b>${esc(c.name)}</b><div class="c">${esc(c.cls)} · ${esc(tierName[tier] || tier)}</div>${p ? creditHtml(p) : ''}</div></div>`; }).join('');
   const lotPhotos = Object.fromEntries(CARS.map((c) => [c.id, photoOf(c.id)]).filter(([, p]) => p));
+  // a car's picture: its photo, else a dark plate with its make and tier (the photos are being added: every place looks
+  // right without one)
+  const picHtml = (id, name, tier, href) => {
+    const p = photoOf(id), tag = href ? 'a' : 'div', h = href ? ` href="${esc(href)}"` : '';
+    return p ? `<${tag} class="ph"${h} style="background-image:url(${esc(p.src)})" role="img" aria-label="${esc(name)}"></${tag}>${creditHtml(p)}`
+      : `<${tag} class="plate"${h} aria-label="${esc(name)}"><span>${esc(MAKES[id] || name)}</span><b>${esc(tierName[tier] || '')}</b></${tag}>`;
+  };
+
+  // THE DEALER (the user, 22 Dec 2026: the dealer laid out like a big online shop, packs a tab of their own): every model
+  // the career sells, from the rules (anyone may look); what is left of this season's run and the driver's own price come
+  // from /api/career once signed in (the page's script)
+  const champName = Object.fromEntries([...R.champs, ...HISTORIC].map((c) => [c.key, c.name]));
+  const DC = CARS.filter((c) => carTier(c.id) && PRICES[c.id]).map((c) => {
+    const hist = HISTORIC.find((h) => carFitsChamp(c.id, h.key));
+    return { car: c.id, name: c.name, cls: c.cls, make: MAKES[c.id] || '', price: PRICES[c.id], rating: carRating(c.id), run: runOf(c.id),
+      tier: carTier(c.id), champs: CHAMPS.filter((x) => carFitsChamp(c.id, x.key)).map((x) => champName[x.key] || x.name),
+      historic: hist ? { name: champName[hist.key] || hist.name, tier: hist.tier } : null, rent: hist ? rentPrice(c.id) : 0 };
+  }).sort((a, b) => TIER_ORDER.indexOf(a.tier) - TIER_ORDER.indexOf(b.tier) || a.price - b.price);
+  // the price ranges both shops filter by
+  const PB = [[0, 25000], [25000, 75000], [75000, 200000], [200000, 1e12]];
+  const pbLabel = ([lo, hi]) => (lo === 0 ? t('Under {0}', eur(hi)) : hi >= 1e12 ? t('Over {0}', eur(lo)) : `${eur(lo)} – ${eur(hi)}`);
+  const PBL = PB.map(pbLabel);
+  // a filter column: groups [{k, h, opts: [[value, label]]}] counted over items (of: the item's value in a group)
+  const facetHtml = (groups, items, of) => groups.map((g) => `<h5>${esc(g.h)}</h5>${g.opts.map(([v, label]) =>
+    `<label><input type="checkbox" data-g="${esc(g.k)}" value="${esc(v)}"><span>${esc(label)}</span><i>${items.filter((x) => of(x, g.k) === v).length}</i></label>`).join('')}`).join('')
+    + `<button type="button" class="fclr">${esc(t('Clear all'))}</button>`;
+  const uniq = (a) => [...new Set(a)];
+  const pbOf = (p) => String(PB.findIndex(([lo, hi]) => p >= lo && p < hi));
+  const dealerGroups = [
+    { k: 'tier', h: t('Tier'), opts: TIER_ORDER.map((x) => [x, tierName[x]]) },
+    { k: 'cls', h: t('Class'), opts: uniq(DC.map((c) => c.cls)).map((x) => [x, x]) },
+    { k: 'make', h: t('Make'), opts: uniq(DC.map((c) => c.make)).sort().map((x) => [x, x]) },
+    { k: 'price', h: t('Price'), opts: PB.map((_, i) => [String(i), PBL[i]]) },
+  ];
+  const dealerFacets = facetHtml(dealerGroups, DC, (c, k) => (k === 'price' ? pbOf(c.price) : c[k]));
+  const dealerCards = DC.map((c) => `<div class="pc" data-car="${esc(c.car)}" style="--t:${TIER_C[c.tier]}">${picHtml(c.car, c.name, c.tier, `#dealer/${c.car}`)}
+    <div class="pb"><a class="pn" href="#dealer/${esc(c.car)}">${esc(c.name)}</a><div class="c">${esc(c.cls)} · ${esc(tierName[c.tier])}</div>
+    <div class="rt">${esc(t('Rating {0}', c.rating))} · ${esc(c.make)}</div><div class="pp">${eur(c.price)}</div><div class="stk" data-stk="${esc(c.car)}"></div>
+    <div class="pa"><button type="button" class="xb wbtn" data-w="${esc(c.car)}">☆ ${esc(t('Watch'))}</button><label class="cmpk"><input type="checkbox" data-cmp="${esc(c.car)}">${esc(t('Compare'))}</label></div></div></div>`).join('');
+  const sortBar = (id, n, opts, fl) => `<div class="sortbar"><span class="n" id="${id}n">${esc(n)}</span><button type="button" class="xb fltbtn" data-f="${fl}">${esc(t('Filters'))}</button>
+    <label>${esc(t('Sort'))} <select id="${id}">${opts.map(([v, l]) => `<option value="${v}">${esc(l)}</option>`).join('')}</select></label></div>`;
 
   // THE PRESEASON (src/careerpreseason.js): the New Year Warm-Up, shown until the first season starts. From the rules
   // alone (this page reads no database): its days, their stages and conditions, what it pays
@@ -325,7 +426,7 @@ export function careerPage(env, now = Date.now(), on = true) {
 
   // the tabs, in order: the preseason first while it runs, else the season
   const TABS = [...(pre ? [['pre', t('Preseason')]] : []), ['season', t('Season')], ['ladder', t('Ladder')], ['rules', t('Rules')],
-    ['sponsor', t('Sponsor')], ['money', t('Money')], ['packs', t('Dealer & packs')], ['auction', t('Auction house')], ['standings', t('Standings')]];
+    ['sponsor', t('Sponsor')], ['money', t('Money')], ['dealer', t('Dealer')], ['packs', t('Packs')], ['auction', t('Auction house')], ['standings', t('Standings')]];
   // (the banner stays the season's: the Warm-Up has its own section under it)
   const shot = `/career/shot/${SHOT[rot[shown - 1]]}.webp`;
   const A = R.auction;
@@ -384,25 +485,35 @@ export function careerPage(env, now = Date.now(), on = true) {
     <p class="lead">${esc(t('After each rally you can answer three questions. Your answers are public. If you call out a rival, they are told. Answers change your sponsor money at your next rally: a bold one by 20 % up or down, depending on your target, and a careful one by 5 % up.'))}</p>
     <div class="quotes" id="quotes"><div class="note">${esc(t('Loading…'))}</div></div></section></div>
 
+  <div class="tp" id="t-dealer">
+  <section class="sec"><h2>${esc(t('The dealer'))}</h2>
+    <p class="lead">${esc(t('A limited number of new cars each season, per model: {0}.', Object.entries(R.production).map(([k, v]) => `${t(k[0].toUpperCase() + k.slice(1))} ${v}`).join(', ')))} ${esc(t('Watch a car to get a message when its new cars come out or run low.'))}</p>
+    <div class="shop" id="dshop"><aside class="flt" id="dfl">${dealerFacets}</aside>
+      <div class="res">${sortBar('dsort', t('{0} cars', DC.length), [['tier', t('By tier')], ['plo', t('Price: low to high')], ['phi', t('Price: high to low')], ['rating', t('Rating')]], 'dfl')}
+        <div class="pgrid" id="dgrid">${dealerCards}</div></div></div>
+    <div id="dview" hidden></div>
+    <div class="cmpbar" id="cmpbar" hidden></div>
+    <p class="note">${esc(t('Buy in the app: CAREER › DEALER.'))}</p></section></div>
+
   <div class="tp" id="t-packs">
   <section class="sec"><h2>${esc(t('Packs'))}</h2>
     <p class="lead">${esc(t('A pack can contain a car, discounts, cash or a better sponsor contract. You buy packs with career money, never real money. Higher tiers pay more and get more.'))}</p>
     <div class="packs">${packs}</div>
-    <div class="cards3">${inPacks}</div></section>
-  <section class="sec"><h2>${esc(t('The dealer'))}</h2>
-    <p class="lead">${esc(t('A limited number of new cars each season, per model: {0}.', Object.entries(R.production).map(([k, v]) => `${t(k[0].toUpperCase() + k.slice(1))} ${v}`).join(', ')))}</p>
-    ${dealerCars ? `<div class="dcars">${dealerCars}</div>
-    <p class="note">${esc(t('Prices, and what is left of each run, in the app: CAREER › DEALER.'))}</p>` : ''}</section></div>
+    <div class="cards3">${inPacks}</div></section></div>
 
   <div class="tp" id="t-auction">
   <section class="sec"><h2>${esc(t('The auction house'))}</h2>
-    <p class="lead">${esc(t('Used cars from other drivers and from the auction house. You can sell your own cars here.'))}</p>
-    <div class="box"><h4>${esc(t('How it works'))}</h4><ul class="cols2">
+    <p class="lead">${esc(t('Used cars from other drivers and from the auction house. You can sell your own cars here.'))} ${esc(t('Watch a car to get a message when one is listed, gets new bids or ends soon.'))}</p>
+    <div class="shop" id="ashop"><aside class="flt" id="afl"><h5>${esc(t('Filters'))}</h5></aside>
+      <div class="res">${sortBar('asort', t('Loading…'), [['end', t('Ending soonest')], ['new', t('Newly listed')], ['plo', t('Price: low to high')], ['phi', t('Price: high to low')], ['bids', t('Most bids')]], 'afl')}
+        <div class="alist" id="lots"><div class="note">${esc(t('Loading…'))}</div></div></div></div>
+    <div id="alot" hidden></div>
+    <div class="sold" id="asold"></div>
+    <div class="box" style="margin-top:18px"><h4>${esc(t('How it works'))}</h4><ul class="cols2">
       <li>${esc(t('Bidding starts at half of the low estimate.'))}</li>
       <li>${esc(t('Your bid is held from your money until you are outbid. A bid in the last {0} minutes extends the auction.', A.snipeMs / 60000))}</li>
       <li>${esc(t('You can sell with a reserve, for {0} hours. The auction house keeps {1}.', A.hours.join(' / '), pct(A.commission)))}</li>
-      <li>${esc(t('The auction house buys any car right away for {0} of its value.', pct(A.houseShare)))}</li></ul></div>
-    <div class="box"><h4>${esc(t('Up for auction now'))}</h4><div id="lots" class="lots"><div class="note">${esc(t('Loading…'))}</div></div><div id="lotsmore" class="note"></div></div></section></div>
+      <li>${esc(t('The auction house buys any car right away for {0} of its value.', pct(A.houseShare)))}</li></ul></div></section></div>
 
   <div class="tp" id="t-money">
   <section class="sec"><h2>${esc(t('The money'))}</h2>
@@ -424,9 +535,11 @@ export function careerPage(env, now = Date.now(), on = true) {
     cw.classList.add('tabbed');function show(k){T.forEach(function(b){var on=b.getAttribute('data-k')===k;b.classList.toggle('on',on);
         if(on){var n=b.parentNode;n.scrollLeft+=b.getBoundingClientRect().left-n.getBoundingClientRect().left-(n.clientWidth-b.offsetWidth)/2}});   // (a phone: the open tab in sight)
       [].forEach.call(document.querySelectorAll('.tp'),function(p){p.classList.toggle('on',p.id==='t-'+k)})}
-    T.forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var k=b.getAttribute('data-k');history.replaceState(null,'','#'+k);show(k);
+    T.forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();var k=b.getAttribute('data-k');history.replaceState(null,'','#'+k);show(k);if(window.SUBR)window.SUBR(k,'');
       var n=document.querySelector('.ctabs');if(n&&n.getBoundingClientRect().top<0)n.scrollIntoView()})});
-    function fromHash(){var h=location.hash.slice(1);show(T.some(function(b){return b.getAttribute('data-k')===h})?h:T[0].getAttribute('data-k'))}
+    // (#auction/<lot>, #dealer/<car>, #dealer/compare: a tab and a view in it, opened by SUBR below)
+    function fromHash(){var h=location.hash.slice(1),k=h.split('/')[0],ok=T.some(function(b){return b.getAttribute('data-k')===k});
+      show(ok?k:T[0].getAttribute('data-k'));if(ok&&window.SUBR)window.SUBR(k,decodeURIComponent(h.slice(k.length+1)))}
     window.addEventListener('hashchange',fromHash);fromHash();
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fromHash)})();   // (the tabs' widths change once the fonts are in)
   var CH=${JSON.stringify(R.champs.map((c) => ({ key: c.key, name: c.name, tier: c.tier }))).replace(/</g, '\\u003c')},TN=${JSON.stringify(tierName).replace(/</g, '\\u003c')};
@@ -464,24 +577,196 @@ export function careerPage(env, now = Date.now(), on = true) {
         add(tr,el('td','r',String(x.wins||0)),el('td','r',String(x.points)));tb.appendChild(tr)});
       var w=el('div');w.style.overflowX='auto';w.appendChild(tb);box.appendChild(w)},
       function(e){box.innerHTML='';add(box,el('div','note',ON?e.message:${tq('CAREER opens soon.')}))})}
-  function lots(){var box=$('lots');if(!ON){box.innerHTML='';add(box,el('div','note',${tq('CAREER opens soon.')}));return}
-    api('/api/career/auctions').then(function(j){box.innerHTML='';var all=j.lots||[],L=all.slice(0,8);$('lotsmore').textContent=all.length>8?F(${tq('{0} more in the app, under CAREER › AUCTION HOUSE.')},all.length-8):'';
-      if(!L.length){add(box,el('div','note',${tq('No cars up for auction now. New ones come every week.')}));return}
-      L.forEach(function(x){var c=el('div','lot');c.style.setProperty('--t',TC[x.tier]||'#a1a1aa');
-        var ph=PH[x.car];if(ph){var im=el('div','ph');im.style.backgroundImage='url('+ph.src+')';im.setAttribute('role','img');im.setAttribute('aria-label',x.name);c.appendChild(im)}
-        add(c,el('b',null,x.name),el('div','c',(x.chassis||'')+' · '+F(${tq('{0} km')},Math.round(x.km))));
-        var tg=el('div');add(tg,el('span','tg',x.house?${tq('The house')}:x.seller||''));if(x.origin==='works')add(tg,el('span','tg w',${tq('Ex-works')}));
-        add(tg,el('span','tg',TN[x.tier]||x.tier));c.appendChild(tg);
-        var bars=el('div','bars');Object.keys(x.condition||{}).filter(function(k){return x.condition[k]<99.5}).sort(function(p,q){return x.condition[p]-x.condition[q]}).slice(0,6).forEach(function(k){var v=Math.round(x.condition[k]);var r=el('div'),i=el('i'),s=el('s');
-          s.style.width=v+'%';i.style.setProperty('--b',v>=80?'#30D158':v>=50?'#FF9F0A':'#FF453A');i.appendChild(s);add(r,el('span',null,k==='GearBox'?'Gearbox':k.replace(/([a-z])([A-Z])/g,'$1 $2')),i,el('span',null,v+' %'));bars.appendChild(r)});
-        if(bars.children.length)c.appendChild(bars);
-        var pr=el('div','pr');var sp=el('span',null,x.top?F(${tq('{0} bids')},x.bids):${tq('Opening bid')});add(sp,el('br'),el('em',null,${tq('estimate')}+' '+eur(x.lo)+'–'+eur(x.hi)));add(pr,el('strong',null,eur(x.top||x.start)),sp);c.appendChild(pr);
-        if(ph){var cr=el('a','cr',F(${tq('Photo: {0}')},ph.by)+' · '+ph.lic);cr.href=ph.page;cr.target='_blank';cr.rel='noopener';c.appendChild(cr)}
-        box.appendChild(c)})},function(e){box.innerHTML='';add(box,el('div','note',e.message))})}
+  // THE SHOPS (the user, 22 Dec 2026: a watchlist of car models; the auction house laid out like a big auction site, the
+  // dealer like a big online shop): filters on the left with counts, a sort bar, a car's own view (#auction/<lot>,
+  // #dealer/<car>), compare, and Watch (signed in: POST /api/career/watch; the app sends the messages). Buying and
+  // bidding stay in the app.
+  var DC=${JSON.stringify(DC).replace(/</g, '\\u003c')},PB=${JSON.stringify(PB)},PBL=${JSON.stringify(PBL).replace(/</g, '\\u003c')},TORD=${JSON.stringify(TIER_ORDER)};
+  var DCM={},CHN={},WATCHED={},STOCK=null,LOTS=null,AJ={},CMP=[],AF=null,DF=null,ASORT='end',DSORT='tier',TT=null;
+  DC.forEach(function(c){DCM[c.car]=c});CH.forEach(function(c){CHN[c.key]=c.name});
+  var CB=[[90,101],[70,90],[50,70],[0,50]];
+  var TALE={'barn find':${tq('Barn find')},'write-off':${tq('Write-off')},'ex-works':${tq('Ex-works')},'private car':${tq('Private car')}};
+  function carNm(c){return DCM[c]?DCM[c].name:c}
+  function hasW(c){return !!WATCHED[c]}
+  function wstate(b){var on=hasW(b.getAttribute('data-w'));b.classList.toggle('on',on);b.textContent=on?'★ '+${tq('Watching')}:'☆ '+${tq('Watch')};
+    b.title=on?${tq('Stop watching this car')}:${tq('Get a message when this car is listed, ends soon or runs low')}}
+  function wbtn(car){var b=el('button','xb wbtn');b.type='button';b.setAttribute('data-w',car);wstate(b);return b}
+  function wsync(){if(AF){AF.redraw();adraw()}[].forEach.call(document.querySelectorAll('[data-w]'),wstate)}
+  function setW(list){WATCHED={};(list||[]).forEach(function(c){WATCHED[c]=1});wsync()}
+  function toast(text,signin){var b=$('ctoast');if(!b){b=el('div','ctoast');b.id='ctoast';b.setAttribute('role','status');document.body.appendChild(b)}
+    b.innerHTML='';add(b,el('span',null,text));if(signin)b.appendChild(steamBtn());b.hidden=false;clearTimeout(TT);TT=setTimeout(function(){b.hidden=true},signin?9000:5000)}
+  function watchToggle(car,b){if(!ME){toast(${tq('Sign in with Steam to watch cars.')},true);return}
+    var on=!hasW(car);b.disabled=true;
+    api('/api/career/watch',{car:car,on:on}).then(function(o){if(o&&o.watch&&o.watch.cars)setW(o.watch.cars);else{if(on)WATCHED[car]=1;else delete WATCHED[car];wsync()}
+      toast(on?F(${tq('Watching the {0}. The app tells you when one is listed, ends soon or runs low.')},carNm(car)):F(${tq('Stopped watching the {0}.')},carNm(car)))},
+      function(e){if(e.status===401)toast(${tq('Sign in with Steam to watch cars.')},true);
+        else toast(/start your career/.test(e.message)?${tq('Start your career in the app first: CAREER in the game\'s menu.')}:e.message)})
+      .then(function(){b.disabled=false})}
+  document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
+    var w=t.closest('[data-w]');if(w){e.preventDefault();watchToggle(w.getAttribute('data-w'),w);return}
+    var f=t.closest('.fltbtn');if(f){var p=$(f.getAttribute('data-f'));if(p)p.classList.toggle('open')}});
+  // a car's picture: its photo and its credit under it (the licences ask for it), else a plate with its make and tier
+  function credit(p){var cr=el('a','cr',F(${tq('Photo: {0}')},p.by)+' · '+p.lic);cr.href=p.page;cr.target='_blank';cr.rel='noopener';return cr}
+  function carPic(car,name,tier,href){var f=document.createDocumentFragment(),p=PH[car],a=el(href?'a':'div',p?'ph':'plate');if(href)a.href=href;
+    a.style.setProperty('--t',TC[tier]||'#a1a1aa');a.setAttribute('aria-label',name);
+    if(p){a.style.backgroundImage='url('+p.src+')';a.setAttribute('role','img');add(f,a,credit(p))}
+    else{add(a,el('span',null,(DCM[car]&&DCM[car].make)||name),el('b',null,TN[tier]||''));f.appendChild(a)}return f}
+  function pbIdx(p){for(var i=0;i<PB.length;i++)if(p>=PB[i][0]&&p<PB[i][1])return String(i);return '0'}
+  // a filter column: groups [{k, h, opts: [[value, label]]}]; of(item, k): the item's value. Ticks in a group: any of
+  // them; across groups: all. Each option's count: the items it would show with the other groups' ticks.
+  function facets(box,groups,items,of,onChange){var sel={};groups.forEach(function(g){sel[g.k]={}});
+    function ok(x,skip){return groups.every(function(g){if(g.k===skip)return true;var s=sel[g.k];return !Object.keys(s).length||s[of(x,g.k)]})}
+    function draw(){box.innerHTML='';groups.forEach(function(g){if(!g.opts.length)return;add(box,el('h5',null,g.h));var base=items.filter(function(x){return ok(x,g.k)});
+      g.opts.forEach(function(o){var n=base.filter(function(x){return of(x,g.k)===o[0]}).length,lb=el('label',n||sel[g.k][o[0]]?null:'z'),cb=el('input');
+        cb.type='checkbox';cb.checked=!!sel[g.k][o[0]];cb.onchange=function(){if(cb.checked)sel[g.k][o[0]]=1;else delete sel[g.k][o[0]];draw();onChange()};
+        add(lb,cb,el('span',null,o[1]),el('i',null,String(n)));box.appendChild(lb)})});
+      var c=el('button','fclr',${tq('Clear all')});c.type='button';c.onclick=function(){groups.forEach(function(g){sel[g.k]={}});draw();onChange()};box.appendChild(c)}
+    draw();return {ok:function(x){return ok(x,null)},redraw:draw}}
+  function partName(k){return k==='GearBox'?'Gearbox':k.replace(/([a-z])([A-Z])/g,'$1 $2')}
+  function ccol(v){return v>=80?'#30D158':v>=50?'#FF9F0A':'#FF453A'}
+  function condAvg(c){var v=Object.keys(c||{}).map(function(k){return c[k]}).filter(function(x){return typeof x==='number'});return v.length?v.reduce(function(a,b){return a+b},0)/v.length:100}
+  function bars(c,big){var b=el('div','bars'+(big?' big':''));Object.keys(c||{}).filter(function(k){return big||c[k]<99.5}).sort(function(p,q){return c[p]-c[q]}).slice(0,big?99:6).forEach(function(k){
+      var v=Math.round(c[k]),r=el('div'),i=el('i'),s=el('s');s.style.width=v+'%';i.style.setProperty('--b',ccol(v));i.appendChild(s);add(r,el('span',null,partName(k)),i,el('span',null,v+' %'));b.appendChild(r)});return b}
+  function condLine(c){var d=el('div','cnd'),a=Math.round(condAvg(c)),ks=Object.keys(c||{}).sort(function(p,q){return c[p]-c[q]}),b=el('b',null,a+' %');b.style.color=ccol(a);
+    add(d,${tq('Condition')}+' ',b);if(ks.length&&c[ks[0]]<99.5){var w=Math.round(c[ks[0]]),wb=el('b',null,partName(ks[0])+' '+w+' %');wb.style.color=ccol(w);add(d,' · '+${tq('worst part')}+' ',wb)}return d}
+  // time left, ticking; red in the last hour
+  function tleft(ms){if(ms<=0)return ${tq('Ended')};var s=Math.floor(ms/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
+    return d?F(${tq('{0} d {1} h left')},d,h):h?F(${tq('{0} h {1} min left')},h,m):F(${tq('{0} min {1} s left')},m,s%60)}
+  function tick1(s){var d=+s.getAttribute('data-closes')-Date.now();s.textContent=tleft(d);s.classList.toggle('soon',d<3600000)}
+  function tlEl(closes){var s=el('span','tl');s.setAttribute('data-closes',closes);tick1(s);return s}
+  setInterval(function(){[].forEach.call(document.querySelectorAll('[data-closes]'),tick1)},1000);
+  function backA(href,text){var a=el('a','back','‹ '+text);a.href=href;return a}
+  function kvRow(tb,k,v){var tr=el('tr');add(tr,el('th',null,k),add(el('td'),v));tb.appendChild(tr)}
+  function toTop(){var n=document.querySelector('.ctabs'),p=document.querySelector('.tp.on');if(n&&p)window.scrollTo(0,p.getBoundingClientRect().top+window.scrollY-n.offsetHeight)}
+  function htable(heads,rows){var tb=el('table','mt'),h=el('tr');heads.forEach(function(x){h.appendChild(el('th',null,x))});tb.appendChild(h);
+    rows.forEach(function(r){var tr=el('tr');r.forEach(function(c){tr.appendChild(add(el('td'),c))});tb.appendChild(tr)});return add(el('div','mtw'),tb)}
+
+  // THE AUCTION HOUSE
+  function lprice(x){return x.top||x.start}
+  function aof(x,k){if(k==='price')return pbIdx(lprice(x));if(k==='works')return x.origin==='works'?'y':'n';if(k==='watch')return hasW(x.car)?'y':'n';
+    if(k==='cond'){var a=condAvg(x.condition);for(var i=0;i<CB.length;i++)if(a>=CB[i][0]&&a<CB[i][1])return String(i);return '3'}return x[k]}
+  function lots(){var box=$('lots');if(!ON){box.innerHTML='';add(box,el('div','note',${tq('CAREER opens soon.')}));$('asortn').textContent='';return}
+    api('/api/career/auctions').then(function(j){AJ=j||{};LOTS=AJ.lots||[];if(ME&&AJ.watching)AJ.watching.forEach(function(c){WATCHED[c]=1});
+      var uq=function(f){var o=[];LOTS.forEach(function(x){var v=f(x);if(v&&o.indexOf(v)<0)o.push(v)});return o.sort()};
+      AF=facets($('afl'),[{k:'tier',h:${tq('Tier')},opts:TORD.filter(function(x){return LOTS.some(function(l){return l.tier===x})}).map(function(x){return [x,TN[x]]})},
+        {k:'cls',h:${tq('Class')},opts:uq(function(x){return x.cls}).map(function(x){return [x,x]})},
+        {k:'make',h:${tq('Make')},opts:uq(function(x){return x.make}).map(function(x){return [x,x]})},
+        {k:'price',h:${tq('Price')},opts:PBL.map(function(l,i){return [String(i),l]})},
+        {k:'cond',h:${tq('Condition')},opts:[['0',${tq('90 % and up')}],['1','70 – 90 %'],['2','50 – 70 %'],['3',${tq('Under 50 %')}]]},
+        {k:'works',h:${tq('Origin')},opts:[['y',${tq('Ex-works only')}]]},
+        {k:'watch',h:${tq('Watchlist')},opts:[['y',${tq('Watched only')}]]}],LOTS,aof,adraw);
+      wsync();asold();route()},
+      function(e){box.innerHTML='';add(box,el('div','note',e.message));$('asortn').textContent=''})}
+  function adraw(){if(!LOTS||!AF)return;var box=$('lots'),s=ASORT,L=LOTS.filter(AF.ok);box.innerHTML='';
+    L.sort(function(a,b){return s==='new'?b.id-a.id:s==='plo'?lprice(a)-lprice(b):s==='phi'?lprice(b)-lprice(a):s==='bids'?(b.bids-a.bids)||(a.closes-b.closes):a.closes-b.closes});
+    $('asortn').textContent=P(${tqp('{0} car', '{0} cars')},L.length);
+    if(!LOTS.length){add(box,el('div','note',${tq('No cars up for auction now. New ones come every week.')}));return}
+    if(!L.length){add(box,el('div','note',${tq('No cars match these filters.')}));return}
+    L.forEach(function(x){box.appendChild(arow(x))})}
+  function ltags(x){var tg=el('div','tgs');add(tg,el('span','tg',x.house?${tq('The house')}:x.seller||''));if(x.origin==='works')add(tg,el('span','tg w',${tq('Ex-works')}));
+    add(tg,el('span','tg',TN[x.tier]||x.tier||''));if(x.leading)add(tg,el('span','tg me',${tq('Your bid leads')}));if(x.mine)add(tg,el('span','tg me',${tq('Your car')}));return tg}
+  function arow(x){var r=el('div','ar'+(x.leading?' lead':'')),href='#auction/'+x.id;r.style.setProperty('--t',TC[x.tier]||'#a1a1aa');
+    var pw=el('div');pw.appendChild(carPic(x.car,x.name,x.tier,href));
+    var info=el('div'),a=el('a','an',x.name);a.href=href;
+    add(info,a,el('div','c',[x.chassis,F(${tq('{0} km')},Math.round(x.km))].filter(Boolean).join(' · ')),condLine(x.condition),ltags(x));
+    var ap=el('div','ap');add(ap,el('strong',null,eur(lprice(x))),el('span',null,x.bids?P(${tqp('{0} bid', '{0} bids')},x.bids):${tq('Opening bid')}),tlEl(x.closes),wbtn(x.car));
+    add(r,pw,info,ap);return r}
+  function soldInto(box,car,list){box.innerHTML='';var s=(AJ.soldBy||{})[car];
+    if(s)add(box,el('p','note',F(${tq('{0} sold lately: average {1}, from {2} to {3}.')},s.n,eur(s.avg),eur(s.lo),eur(s.hi))));
+    if(!list||!list.length){if(!s)add(box,el('div','note',${tq('None sold yet.')}));return}
+    box.appendChild(htable([${tq('Sold')},${tq('Distance')},${tq('Price')}],list.map(function(r){return [FDATE(r.at),F(${tq('{0} km')},Math.round(r.km)),eur(r.price)]})))}
+  function closeLot(){$('alot').hidden=true;$('alot').innerHTML='';$('ashop').hidden=false;$('asold').hidden=false}
+  function openLot(id){var x=(LOTS||[]).filter(function(l){return l.id===id})[0],v=$('alot');$('ashop').hidden=true;$('asold').hidden=true;v.hidden=false;v.innerHTML='';
+    if(!x){add(v,backA('#auction',${tq('All cars')}),el('div','note',${tq('This auction has ended.')}));toTop();return}
+    v.style.setProperty('--t',TC[x.tier]||'#a1a1aa');var P=el('div','lvp'),L=el('div','lvd'),R=el('div','lvr'),st=x.story||{},kv=el('table','kv');
+    P.appendChild(carPic(x.car,x.name,x.tier));add(L,el('h4',null,${tq('Condition, part by part')}),bars(x.condition,true));
+    kvRow(kv,${tq('Chassis')},x.chassis||'–');kvRow(kv,${tq('Distance')},F(${tq('{0} km')},Math.round(x.km)));kvRow(kv,${tq('Rallies')},String(x.rounds||0));
+    kvRow(kv,${tq('Results')},F(${tq('Starts {0} · wins {1} · podiums {2}')},st.starts||0,st.wins||0,st.podiums||0));
+    if(x.tale)kvRow(kv,${tq('Story')},TALE[x.tale]||x.tale);kvRow(kv,${tq('Seller')},x.house?${tq('The house')}:x.seller||'');
+    if(x.champs&&x.champs.length)kvRow(kv,${tq('Races in')},x.champs.map(function(k){return CHN[k]||k}).join(', '));add(L,el('h4',null,${tq('About this car')}),kv);
+    add(R,el('h3',null,x.name),el('div','c',[x.make,x.cls,TN[x.tier]].filter(Boolean).join(' · ')),ltags(x));
+    var b=el('div','buy');add(b,el('div','k',x.top?${tq('Current bid')}:${tq('Opening bid')}),el('strong',null,eur(lprice(x))));
+    function ln(k,val){var d=el('div','ln');add(d,el('span',null,k),add(el('b'),val));b.appendChild(d)}
+    ln(${tq('Time left')},tlEl(x.closes));ln(${tq('Ends')},FDATETIME(x.closes));ln(${tq('Bids')},String(x.bids||0));ln(${tq('Next bid')},eur(x.next));
+    ln(${tq('Estimate')},eur(x.lo)+' – '+eur(x.hi));if(x.top!=null)ln(${tq('Reserve')},x.reserveMet?${tq('met')}:${tq('not met yet')});ln(${tq('Repairs to new')},eur(x.bill));
+    add(b,el('div','app',${tq('Bid in the app: CAREER › AUCTION HOUSE')}),wbtn(x.car));R.appendChild(b);
+    var bh=el('div'),sd=el('div');add(R,el('h4',null,${tq('Bid history')}),bh,el('h4',null,F(${tq('Recently sold: {0}')},x.name)),sd);add(bh,el('div','note',${tq('Loading…')}));
+    add(v,backA('#auction',${tq('All cars')}),add(el('div','lv'),P,R,L));toTop();
+    api('/api/career/lot?id='+x.id).then(function(d){bh.innerHTML='';var B=d.bids||[];
+      if(!B.length)add(bh,el('div','note',${tq('No bids yet.')}));
+      else bh.appendChild(htable([${tq('Bidder')},${tq('Bid')},${tq('When')}],B.map(function(r){return [r.me?${tq('You')}:r.who||'',eur(r.amount),FDATETIME(r.at)]})));
+      soldInto(sd,x.car,d.sold)},function(e){bh.innerHTML='';add(bh,el('div','note',e.message));soldInto(sd,x.car,[])})}
+  function asold(){var box=$('asold');box.innerHTML='';var R=AJ.recent||[],S=AJ.soldBy||{},b1=el('div','box'),b2=el('div','box');
+    add(b1,el('h4',null,${tq('Recently sold')}));
+    if(!R.length)add(b1,el('div','note',${tq('Nothing sold yet.')}));
+    else b1.appendChild(htable([${tq('Car')},${tq('Price')},${tq('Estimate')},${tq('Sold')}],R.map(function(r){return [add(el('span'),r.name||carNm(r.car),r.chassis?add(el('div','note'),r.chassis):null),eur(r.price),eur(r.lo)+' – '+eur(r.hi),FDATE(r.at)]})));
+    add(b2,el('h4',null,${tq('Prices by model')}));var ks=Object.keys(S).sort(function(a,b){return S[b].n-S[a].n});
+    if(!ks.length)add(b2,el('div','note',${tq('Nothing sold yet.')}));
+    else b2.appendChild(htable([${tq('Car')},${tq('Sold')},${tq('Average')},${tq('Range')}],ks.map(function(k){var s=S[k];return [carNm(k),String(s.n),eur(s.avg),eur(s.lo)+' – '+eur(s.hi)]})));
+    add(box,b1,b2)}
+  $('asort').onchange=function(){ASORT=this.value;adraw()};
+
+  // THE DEALER (the cards are the page's own; this filters, sorts and adds the driver's stock and price)
+  function dof(c,k){return k==='price'?pbIdx(c.price):c[k]}
+  function ddraw(){var g=$('dgrid'),cards={},s=DSORT,ti=function(c){return TORD.indexOf(c.tier)};[].forEach.call(g.children,function(n){cards[n.getAttribute('data-car')]=n});
+    var L=DC.filter(DF.ok);L.sort(function(a,b){return s==='plo'?a.price-b.price:s==='phi'?b.price-a.price:s==='rating'?b.rating-a.rating:(ti(a)-ti(b))||(a.price-b.price)});
+    DC.forEach(function(c){if(cards[c.car])cards[c.car].hidden=true});L.forEach(function(c){var n=cards[c.car];if(n){n.hidden=false;g.appendChild(n)}});
+    $('dsortn').textContent=L.length?P(${tqp('{0} car', '{0} cars')},L.length):${tq('No cars match these filters.')}}
+  // what is left of this season's run (signed in: /api/career's dealer), else how many a season
+  function stkOf(c){var s=STOCK&&STOCK[c.car];if(!s)return [F(${tq('{0} new cars a season')},c.run),'ok'];
+    var low=Math.max(2,Math.ceil((s.run||c.run)*0.1));if(s.left<=0)return [${tq('Sold out this season')},'out'];
+    return s.left<=low?[F(${tq('Only {0} left this season')},s.left),'']:[F(${tq('{0} of {1} left this season')},s.left,s.run||c.run),'ok']}
+  function dstock(){DC.forEach(function(c){var x=stkOf(c);[].forEach.call(document.querySelectorAll('[data-stk="'+c.car+'"]'),function(e){e.textContent=x[0];e.className='stk'+(x[1]?' '+x[1]:'')});
+    var s=STOCK&&STOCK[c.car];[].forEach.call(document.querySelectorAll('[data-car="'+c.car+'"] .pp'),function(e){e.innerHTML='';add(e,eur(c.price));if(s&&s.pay!=null&&s.pay<c.price)add(e,el('small',null,F(${tq('you pay {0}')},eur(s.pay))))})})}
+  function miniCard(c){var d=el('div','pc'),pb=el('div','pb'),a=el('a','pn',c.name);d.setAttribute('data-car',c.car);d.style.setProperty('--t',TC[c.tier]);a.href='#dealer/'+c.car;
+    d.appendChild(carPic(c.car,c.name,c.tier,'#dealer/'+c.car));add(pb,a,el('div','c',c.cls+' · '+TN[c.tier]),el('div','pp',eur(c.price)));d.appendChild(pb);return d}
+  function closeCar(){$('dview').hidden=true;$('dview').innerHTML='';$('dshop').hidden=false;cmpbar()}
+  function openCar(id){var c=DCM[id],v=$('dview'),P=el('div','lvp'),L=el('div','lvd'),R=el('div','lvr'),kv=el('table','kv');$('dshop').hidden=true;$('cmpbar').hidden=true;v.hidden=false;v.innerHTML='';
+    v.style.setProperty('--t',TC[c.tier]);P.appendChild(carPic(c.car,c.name,c.tier));
+    kvRow(kv,${tq('Class')},c.cls);kvRow(kv,${tq('Tier')},TN[c.tier]);kvRow(kv,${tq('Rating')},String(c.rating));kvRow(kv,${tq('Make')},c.make);
+    kvRow(kv,${tq('Championship')},c.champs.join(', ')||${tq('None: a historic car')});
+    if(c.historic){kvRow(kv,${tq('Historic class')},F(${tq('{0}: the off-week side events, from {1}')},c.historic.name,TN[c.historic.tier]));kvRow(kv,${tq('To borrow')},F(${tq('{0} an event')},eur(c.rent)))}
+    kvRow(kv,${tq('New cars a season')},String(c.run));add(L,el('h4',null,${tq('About this car')}),kv);
+    add(R,el('h3',null,c.name),el('div','c',c.make+' · '+c.cls+' · '+TN[c.tier]));
+    var b=el('div','buy'),sk=el('div','stk'),cm=el('button','xb',CMP.indexOf(c.car)<0?${tq('Add to compare')}:${tq('Remove from compare')});sk.setAttribute('data-stk',c.car);
+    var pp=el('div','pp');b.setAttribute('data-car',c.car);pp.style.fontSize='46px';
+    add(b,el('div','k',${tq('New, from the dealer')}),pp,sk,el('div','app',${tq('Buy in the app: CAREER › DEALER')}));
+    cm.type='button';cm.style.marginLeft='8px';cm.onclick=function(){cmpSet(c.car,CMP.indexOf(c.car)<0);cm.textContent=CMP.indexOf(c.car)<0?${tq('Add to compare')}:${tq('Remove from compare')}};
+    add(b,wbtn(c.car),cm);R.appendChild(b);
+    var same=DC.filter(function(x){return x.car!==c.car&&x.cls===c.cls});if(!same.length)same=DC.filter(function(x){return x.car!==c.car&&x.tier===c.tier});
+    var rel=el('div','rel');same.forEach(function(x){rel.appendChild(miniCard(x))});
+    add(v,backA('#dealer',${tq('All cars')}),add(el('div','lv'),P,R,L));if(same.length)add(v,el('h4',null,same[0].cls===c.cls?${tq('Others in this class')}:${tq('Others in this tier')}),rel);
+    dstock();toTop()}
+  function cmpSet(car,on){var i=CMP.indexOf(car);if(on&&i<0){if(CMP.length>=3){toast(${tq('Compare up to 3 cars.')});return}CMP.push(car)}if(!on&&i>=0)CMP.splice(i,1);
+    [].forEach.call(document.querySelectorAll('[data-cmp]'),function(x){x.checked=CMP.indexOf(x.getAttribute('data-cmp'))>=0});cmpbar()}
+  function cmpbar(){var b=$('cmpbar');b.innerHTML='';b.hidden=!CMP.length||!$('dview').hidden;if(b.hidden)return;
+    var go=el('a','xb',${tq('Compare')}),cl=el('button','xb g',${tq('Clear')});go.href='#dealer/compare';cl.type='button';cl.onclick=function(){CMP=[];cmpSet('',false)};
+    if(CMP.length<2){go.removeAttribute('href');go.style.opacity='.5'}add(b,el('span',null,F(${tq('{0} of 3 cars to compare')},CMP.length)),go,cl)}
+  function openCmp(){if(CMP.length<2){closeCar();return}var v=$('dview'),C=CMP.map(function(k){return DCM[k]});$('dshop').hidden=true;$('cmpbar').hidden=true;v.hidden=false;v.innerHTML='';
+    var tb=el('table','mt cmp'),h=el('tr');h.appendChild(el('th'));C.forEach(function(c){var td=el('td'),a=el('a',null,c.name);a.href='#dealer/'+c.car;td.appendChild(carPic(c.car,c.name,c.tier,'#dealer/'+c.car));add(td,add(el('b'),a));h.appendChild(td)});tb.appendChild(h);
+    function row(k,f){var tr=el('tr');tr.appendChild(el('th',null,k));C.forEach(function(c){tr.appendChild(add(el('td'),f(c)))});tb.appendChild(tr)}
+    row(${tq('Price')},function(c){var s=STOCK&&STOCK[c.car];return eur(c.price)+(s&&s.pay!=null&&s.pay<c.price?' ('+F(${tq('you pay {0}')},eur(s.pay))+')':'')});
+    row(${tq('Rating')},function(c){return String(c.rating)});row(${tq('Class')},function(c){return c.cls});row(${tq('Tier')},function(c){return TN[c.tier]});row(${tq('Make')},function(c){return c.make});
+    row(${tq('Championship')},function(c){return c.champs.join(', ')||(c.historic?c.historic.name:'–')});row(${tq('Stock')},function(c){return stkOf(c)[0]});
+    row('',function(c){return wbtn(c.car)});
+    add(v,backA('#dealer',${tq('All cars')}),el('h3',null,${tq('Compare')}),add(el('div','mtw'),tb));v.querySelector('h3').style.cssText="font:700 34px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 10px";toTop()}
+  document.addEventListener('change',function(e){var x=e.target;if(x.getAttribute&&x.getAttribute('data-cmp')!=null)cmpSet(x.getAttribute('data-cmp'),x.checked)});
+  DF=facets($('dfl'),[{k:'tier',h:${tq('Tier')},opts:TORD.map(function(x){return [x,TN[x]]})},
+    {k:'cls',h:${tq('Class')},opts:DC.map(function(c){return c.cls}).filter(function(x,i,a){return a.indexOf(x)===i}).map(function(x){return [x,x]})},
+    {k:'make',h:${tq('Make')},opts:DC.map(function(c){return c.make}).filter(function(x,i,a){return a.indexOf(x)===i}).sort().map(function(x){return [x,x]})},
+    {k:'price',h:${tq('Price')},opts:PBL.map(function(l,i){return [String(i),l]})}],DC,dof,ddraw);
+  $('dsort').onchange=function(){DSORT=this.value;ddraw()};ddraw();dstock();wsync();
+  // the views by address: #auction/<lot>, #dealer/<car>, #dealer/compare
+  window.SUBR=function(k,r){if(k==='auction'&&LOTS){if(+r)openLot(+r);else closeLot()}
+    if(k==='dealer'){if(r==='compare')openCmp();else if(DCM[r])openCar(r);else closeCar()}};
+  // signed in: the watched models, this season's stock and the driver's own prices (/api/career)
+  function shopMe(o){if(o&&o.watch&&o.watch.cars)setW(o.watch.cars);if(o&&o.dealer&&o.dealer.new){STOCK={};o.dealer.new.forEach(function(x){STOCK[x.car]=x});dstock()}}
+  function route(){var h=location.hash.slice(1),k=h.split('/')[0];window.SUBR(k,decodeURIComponent(h.slice(k.length+1)))}
+  route();
   function legends(L){var box=$('legends');if(!L||!L.length)return;box.innerHTML='';var by={};
     L.forEach(function(r){var k=r.season;(by[k]=by[k]||[]).push(r)});
     Object.keys(by).forEach(function(k){var c=el('div','leg'),ol=el('ol');add(c,el('div','s',k));by[k].forEach(function(r){var li=el('li');driverName(li,r);ol.appendChild(li)});c.appendChild(ol);box.appendChild(c)})}
-  account().then(function(){return ON?api('/api/career'):null}).then(function(o){mine(o);if(o)legends(o.legends)},function(){mine(null)})
+  account().then(function(){return ON?api('/api/career'):null}).then(function(o){mine(o);if(o)legends(o.legends);shopMe(o)},function(){mine(null)})
     .then(function(){SEL=SEL||'rookie-m';chips();table();lots();if(ON)quotes()});
   `, env);
 }

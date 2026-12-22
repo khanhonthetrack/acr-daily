@@ -27,12 +27,15 @@ TAB = 'career'
 # on management and focus more on rally"), then a place each for what I own, what is sold new and what is sold used (the
 # user, 17 Dec 2026: "Garage should be one tab and auction house should be one ... Similar with store/dealer (which can
 # contain packs)"); the calendar and the press are reached from NEXT RALLY
-SUBS = (('event', _('NEXT RALLY')), ('standings', _('STANDINGS')), ('garage', _('GARAGE')), ('dealer', _('DEALER')), ('auctions', _('AUCTION HOUSE')))
+# (the user, 22 Dec 2026: "lets split the tab of dealers and packs as separate": the DEALER's new cars and the PACKS, a tab
+# each)
+SUBS = (('event', _('NEXT RALLY')), ('standings', _('STANDINGS')), ('garage', _('GARAGE')), ('dealer', _('DEALER')), ('packs', _('PACKS')),
+        ('auctions', _('AUCTION HOUSE')))
 HIDDEN_SUBS = ('calendar', 'press')
 # (the tabs of before, sent to their new pages)
 OLD_SUBS = {'hq': 'event', 'season': 'calendar', 'deals': 'event', 'market': 'event', 'manage': 'garage', 'money': 'garage'}
-# (the DEALER's two counters, each with a way of its own)
-SHOPS = {'showroom': 'cars', 'store': 'packs'}
+# (the DEALER's two counters of before, 17 to 22 Dec 2026: its new cars, its packs; each a tab of its own now)
+SHOPS = {'showroom': 'dealer', 'store': 'packs', 'shop': 'dealer', 'cars': 'dealer', 'pack': 'packs'}
 MEDAL_BG = {'gold': 'FFD60A', 'silver': 'C9CED6', 'bronze': 'C8814A'}
 RANK = {'bronze': 1, 'silver': 2, 'gold': 3}
 # (TILE_H 112 until 14 Dec 2026: room for two lines of title under the number, while _lines_cut allows three; in the
@@ -199,7 +202,7 @@ ROAD_TO_PRO = False
 # THE PRESEASON (the user, 21 Dec 2026: "Basically i slowly open career mode"; the server's src/careerpreseason.js): while
 # the server has one and the first season hasn't started, CAREER opens with these tabs only, whatever ROAD_TO_PRO says:
 # the Warm-Up rally, and the shops ("Drivers do get access to money from licences, access to auction house and packs")
-PRE_SUBS = (('preseason', _('WARM-UP')), ('garage', _('GARAGE')), ('dealer', _('DEALER')), ('auctions', _('AUCTION HOUSE')))
+PRE_SUBS = (('preseason', _('WARM-UP')), ('garage', _('GARAGE')), ('dealer', _('DEALER')), ('packs', _('PACKS')), ('auctions', _('AUCTION HOUSE')))
 
 
 def preseason_on(app):
@@ -279,14 +282,27 @@ def scroll_key(ig):
     """Each of CAREER's pages scrolled on its own (one opened where the last one was: seen in the game, 17 Dec 2026)."""
     m = _mem(ig)
     sub = m.get('sub', 'menu')
-    return '%s%s' % (sub, '' if sub != 'dealer' else ':pack' if m.get('pack') else ':%s' % m.get('shop', 'cars'))
+    # (a lot's page and a car's page scrolled apart from their lists)
+    more = {'packs': ':pack' if m.get('pack') else '', 'dealer': ':car' if m.get('dcar') else '',
+            'auctions': ':lot' if m.get('lot') else ''}.get(sub, '')
+    return sub + more
 
 
 def _place(m, sub):
-    """A page's name, the old ones' too; the DEALER's counter (its new cars, its packs) set on the way."""
+    """A page's name, the old ones' too (the DEALER's counters of before: their tabs now); 'auctions:<lot>' and
+    'dealer:<car>' open that lot's or that car's own page, 'dealer:pack' the PACKS."""
     sub = OLD_SUBS.get(sub, sub)
-    if sub in SHOPS:
-        m['shop'], sub = SHOPS[sub], 'dealer'
+    sub, _sep, more = str(sub).partition(':')
+    sub = SHOPS.get(sub, sub)
+    if more:
+        if sub == 'dealer' and more.startswith('pack'):
+            sub = 'packs'
+        elif sub == 'dealer':
+            m['dcar'] = more
+        elif sub == 'auctions' and more.isdigit():
+            m['lot'] = int(more)
+        elif sub == 'auctions':
+            m['auf'], m['lot'] = more, None
     return sub
 
 
@@ -532,6 +548,10 @@ def click(ig, action, arg):
                                         'CAREER will ask for them.')], _('LICENCE'),
                    lambda: click(ig, 'sub', 'licences'), safe=True)
             return
+        if arg == 'dealer':                       # (the tab itself: the list, not the car or the lot open before)
+            m['dcar'] = None
+        elif arg == 'auctions':
+            m['lot'] = None
         arg = _place(m, arg)
         m['sub'] = arg if arg in ('menu', 'licences') or arg in dict(subs) or (ROAD_TO_PRO and arg in HIDDEN_SUBS) else 'menu'
         cr = getattr(ig.app, 'career', None)

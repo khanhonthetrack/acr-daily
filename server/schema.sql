@@ -1845,3 +1845,19 @@ CREATE TABLE IF NOT EXISTS party_ready (
   at      INTEGER NOT NULL,
   PRIMARY KEY (seat_id, cid)
 );
+
+-- CAREER's watchlist (migrations/0099_career_watch.sql)
+CREATE TABLE IF NOT EXISTS career_watch (
+  steam_id TEXT NOT NULL,
+  car      TEXT NOT NULL,                 -- a car model's id (cars.js)
+  created  INTEGER NOT NULL,
+  PRIMARY KEY (steam_id, car)
+);
+CREATE INDEX IF NOT EXISTS career_watch_car ON career_watch (car);
+CREATE TABLE IF NOT EXISTS career_alerts (
+  steam_id TEXT NOT NULL,
+  ref      TEXT NOT NULL,                 -- l:<lot> listed, e:<lot> ending, b:<lot>:<hour> bids, s:<batch>:<car> low stock, r:<batch>:<car> new stock
+  at       INTEGER NOT NULL,
+  PRIMARY KEY (steam_id, ref)
+);
+
