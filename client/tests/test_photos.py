@@ -24,6 +24,11 @@ PARTS += SCREENSHOTS
 OVERTAKE_SHOTS = {'neyte-frencq-widehem': "Neyte's", 'neyte-bernieulles-rollez': "Neyte's",
                   'neyte-camiers-longvilliers': "Neyte's", 'seby31-crequy': "Seby31's", 'janvi-demo': "JAnVi Sim Tech's"}
 PARTS += tuple(OVERTAKE_SHOTS)
+# (Fafe, Ouninpohja and Laukaa: in-game screenshots, credited to whose stage it is, the maker's own page linked, 22 Dec 2026)
+MAKER_SHOTS = {'balti-fafe': ('Balti Racing', 'https://www.patreon.com/cw/BaltiRacingTracks'),
+               'balti-ouninpohja': ('Balti Racing', 'https://www.patreon.com/cw/BaltiRacingTracks'),
+               'lari-laukaa': ('Lari Hoppula', 'https://acr.lari.dev/')}
+PARTS += tuple(MAKER_SHOTS)
 PARTS += ('jjsimlab-evo8',)             # (JJ SimLab's car, shot in the game, 17 Dec 2026)
 PARTS += ('school-uzu',)                # (the school's own menu backdrop, from uzu's package: PRACTICE > SCHOOL, 17 Dec 2026)
 PARTS += ('practice-l',)                # (PRACTICE's tile: a driving school's Polo with its L plates, CC0, 18 Dec 2026)
@@ -59,6 +64,10 @@ class Photos(unittest.TestCase):
                 self.assertEqual(p['licence'], 'In-game screenshot', key)
                 self.assertIn(OVERTAKE_SHOTS[key], p['author'])
                 self.assertTrue(p['url'].startswith('https://www.overtake.gg/downloads/'), key)
+                continue
+            if key in MAKER_SHOTS:
+                self.assertEqual((p['licence'], p['url']), ('In-game screenshot', MAKER_SHOTS[key][1]))
+                self.assertIn(MAKER_SHOTS[key][0] + "'s", p['author'])
                 continue
             if key == 'school-uzu':              # (no public page yet: its package is shared by link only)
                 self.assertEqual(p['licence'], 'In-game screenshot')

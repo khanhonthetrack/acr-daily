@@ -56,7 +56,7 @@ rally) or imported from a spreadsheet.
   driven as a leg of its own, and so is a fourth day (the game's own menus stop at three). CONTINUE sets up the next
   leg in the running game, without a restart.
 - **Stages from outside the game.** Community tracks that set up a Rally Weekend can be used (London, Lousã,
-  Thiérache, Tossa de Mar, the Côte d'Opale and Créquy stages, JAnVi's demo). DRIVE offers to install a missing one.
+  Thiérache, Tossa de Mar, the Côte d'Opale and Créquy stages, JAnVi's demo, Fafe, Ouninpohja, Laukaa). DRIVE offers to install a missing one.
   Remixed stages work too: pick a stage, a seed and a length, and ACR Remixer builds the same stage on every driver's
   PC (see [remix.md](remix.md)).
 - **Cars.** One car for everyone, a class (each driver picks a car of it), a hand-picked list of cars, or several

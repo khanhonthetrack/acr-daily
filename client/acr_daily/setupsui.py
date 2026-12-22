@@ -17,7 +17,10 @@ from .ingamekit import stage_name
 TAB = 'setups'
 REFRESH_S = 30.0                          # the list asked for again at most this often (or on a change of filter)
 SURFACE_OF = {'wales': 'Gravel', 'weles': 'Gravel', 'greece': 'Gravel', 'alsace': 'Tarmac', 'monte': 'Tarmac', 'london': 'Tarmac',
-              'sweden': 'Snow', 'portugal': 'Gravel', 'livigno': 'Snow'}
+              'sweden': 'Snow', 'portugal': 'Gravel', 'livigno': 'Snow', 'finland': 'Gravel',
+              # (Fafe, Ouninpohja and Laukaa: the game's names of their places, and their stage ids)
+              'world: portugal': 'Gravel', 'world: finland': 'Gravel', 'rsfafe': 'Gravel', 'rsouninpohja': 'Gravel',
+              'rsglaukaa': 'Gravel'}
 
 
 def _mem(ig):

@@ -166,6 +166,21 @@ test('a cup\'s draw: three stages on three roads, in the slots as set, a new dra
   assert.ok(seen.size > 20, 'many different draws');
 });
 
+test('a cup\'s draw on Ouninpohja: a half and a short inside it are one road, the other half\'s shorts are not', () => {
+  const O = ['Full', 'Half1', 'Half2', 'Cut1', 'Cut2', 'Cut3', 'Cut4'].flatMap((c) => ['Forward', 'Reverse'].map((d) => (
+    { track: `O ${c} ${d}`, stageId: `RSOuninpohjaFade${c}${d}`, lengthM: 6000 })));
+  const held = { Half1: ['Cut1', 'Cut2'], Half2: ['Cut3', 'Cut4'] }, seen = new Set();
+  const cut = (s) => s.track.split(' ')[1];
+  for (let k = 1; k <= 300; k++) {
+    const d = drawStages(O, SLOTS, new Set(), null, seeded(k)).map(cut).sort();
+    assert.equal(new Set(d).size, 3);
+    assert.ok(!d.includes('Full'), 'the whole road: no other stage beside it');
+    for (const h of ['Half1', 'Half2']) if (d.includes(h)) assert.ok(!d.some((c) => held[h].includes(c)), d.join(', '));
+    seen.add(d.join('|'));
+  }
+  assert.ok(seen.has('Cut3|Cut4|Half1') && seen.has('Cut1|Cut2|Half2'), [...seen].join(' / '));
+});
+
 test('a cup\'s draw: stages not driven in the cup yet first; too few roads: none', () => {
   const used = new Set(MC.filter((s) => s.stageId.endsWith('Reverse')).map((s) => s.track));   // every road driven one way
   for (let k = 1; k <= 50; k++) {

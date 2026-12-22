@@ -247,10 +247,10 @@ class Built(unittest.TestCase):
             for s in stems:
                 with open(os.path.join(src, s + '.utoc'), 'rb') as f:
                     data = f.read()
-                have |= {t for t in sl.TABLES if sl._CHUNKS[t] in data}
+                have |= {t for t in (*sl.TABLES, sl.OWN_TRACKS) if sl._CHUNKS[t] in data}
             for t in have:
-                if t.rsplit('/', 1)[-1] in args[args.index('--filter') + 1] or (
-                        args[args.index('--filter') + 1] == 'Database/Main/' and t.startswith('Database/Main/')):
+                f = args[args.index('--filter') + 1]
+                if t.rsplit('/', 1)[-1] in f or (f in ('Database/Main/', 'Database/Rsg/') and t.startswith(f)):
                     p = os.path.join(out, 'acr', 'Content', 'Data', *t.split('/')) + '.uasset'
                     os.makedirs(os.path.dirname(p), exist_ok=True)
                     with open(p, 'w', encoding='utf-8') as f:
@@ -491,6 +491,70 @@ class Built(unittest.TestCase):
         sl.remove(self.game)
         self.assertNotIn(sl.LOCATIONS, settings.load())
         self.assertIsNone(rw.location_preset('FrencqWidehemNord'))
+
+    def _only(self, sets):
+        """The game with these sets alone, and retoc / UaTool faked with the game's calendars too."""
+        for stem in list(self.sets):
+            for x in sl.EXTS:
+                os.remove(os.path.join(self.sets[stem][0], stem + '.' + x))
+            del self.sets[stem]
+        for stem, tables, rows in sets:
+            self.sets[stem] = (self.mods, tables, rows)
+            self.put(self.mods, stem, index(*tables))
+
+        def run(args, what):
+            if args[1] == 'dumpjson' and os.path.basename(args[2]) == 'DT_RallyWeekendCalendarPreset.uasset':
+                with open(args[2], encoding='utf-8') as f:
+                    stock = f.read().split(',') == ['pakchunk1-Windows']
+                if stock:
+                    with open(args[-1], 'w', encoding='utf-8') as f:
+                        json.dump(calendars(), f)
+                    return
+            self.fake(args, what)
+        return run
+
+    def test_a_stage_with_a_database_of_its_own_gets_a_rally_weekend_and_its_tables_stay_its_own(self):
+        # (22 Dec 2026, Lari Hoppula's Laukaa: none of the game's tables, its own beside them)
+        from acr_daily import rallyweekend as rw
+        run = self._only([('zzz_rsg_laukaa01_P', [sl.OWN_TRACKS], [track('RsgLaukaa01', 'Finland', 'RsgLaukaa01R2Forward', ())])])
+        self.assertEqual(sl.carriers(self.game), [])
+        self.assertTrue(sl.needed(self.game))
+        self.assertTrue(sl.open_present(self.game))
+        self.assertEqual(sl.build(self.game, self.tool, run=run), {})
+        self.assertEqual(sorted(self.written), ['DT_RallyWeekendCalendarPreset.uasset'])        # (only the calendars)
+        cal = {r['Name']: r for r in sl._rows(self.written['DT_RallyWeekendCalendarPreset.uasset'])}
+        self.assertTrue({'FinlandWeekendShort', 'FinlandWeekendMedium', 'FinlandWeekendLong'} <= set(cal))
+        self.assertEqual(rw.location_preset('RsgLaukaa01R2Forward'), 'FinlandWeekendShort')
+        self.assertFalse(sl.stale(self.game))
+        with open(os.path.join(self.mods, 'zzz_rsg_laukaa01_P.ucas'), 'ab') as f:
+            f.write(b' a new version')
+        self.assertTrue(sl.stale(self.game))
+        # ... beside another set: both in the list's calendars, its tracks in none of the list's tables
+        self.sets['pakchunk98-RallyStagesListFafe_9_P'] = (self.mods, [TRACKS], [row('Wales', 'W'),
+                                                                              track('RSFafeFade', 'BaltiRacingPortugal', 'RSFafeFadeFullForward')])
+        self.put(self.mods, 'pakchunk98-RallyStagesListFafe_9_P', index(TRACKS))
+        sl.build(self.game, self.tool, run=run)
+        self.assertEqual([r['Name'] for r in sl._rows(self.written['DT_Tracks.uasset'])], ['Wales', 'RSFafeFade'])
+        self.assertEqual(settings.load()[sl.LOCATIONS], {'RsgLaukaa01R2Forward': 'Finland', 'RSFafeFadeFullForward': 'BaltiRacingPortugal'})
+        self.assertEqual(rw.location_preset('RSFafeFadeFullForward'), 'BaltiRacingPortugalWeekendShort')
+
+    def test_two_stages_of_one_maker_bring_their_data_layers_both(self):
+        # (22 Dec 2026, Balti Racing's Fafe and Ouninpohja: a stage's start, finish and marshals are in the data layers its
+        # variants name; the game loads one copy of the table)
+        layers = 'Database/Main/Common/DT_DataLayers'
+        self._only([('pakchunk98-RallyStagesListFafe_9_P', [TRACKS, layers], 'RSFafeFade'),
+                    ('pakchunk98-RallyStagesListOuninpohja_9_P', [TRACKS, layers], 'RSOuninpohjaFade')])
+        self.assertEqual(sl.sets(self.game), ['balti'])
+        self.assertTrue(sl.needed(self.game))
+        with mock.patch.object(sl, 'open_sets', return_value=({}, {})):
+            sl.build(self.game, self.tool, run=self.fake)
+        self.assertEqual([r['Name'] for r in sl._rows(self.written['DT_DataLayers.uasset'])], ['Wales', 'RSFafeFade', 'RSOuninpohjaFade'])
+
+    def test_a_mod_with_only_rally_plates_is_no_set_of_stages(self):
+        plates = 'Database/Main/Customization/DT_StickersTrackLogos'
+        self._only([('zz_plates_P', [plates], 'MyPlate'), ('zz_acrxs_registry_P', [TRACKS], 'AcrXsLn02r0')])
+        self.assertEqual(sl.sets(self.game), ['acrdaily'])
+        self.assertFalse(sl.needed(self.game))
 
     def test_one_under_the_old_name_is_made_again_under_the_new(self):
         old = sl.OLD_NAMES[0]

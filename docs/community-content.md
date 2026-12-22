@@ -16,6 +16,9 @@ COMMUNITY in the game has five tabs: TRACKS, CARS, LIVERIES, SETUPS and ACR REMI
 | Frencq - Widehem, Camiers - Longvilliers, Bernieulles - Rollez (Côte d'Opale) | Neyte | overtake.gg |
 | Créquy - St-Michel-sous-Bois (Rallye du Touquet) | Seby31 | overtake.gg |
 | JAnVi Stages demo: twelve stages in Portugal, Sardinia, France and Finland | JAnVi Sim Tech | overtake.gg |
+| Fafe (Portugal, gravel): six stages, up to 11.1 km | Balti Racing | Their Patreon (free membership) |
+| Ouninpohja (Finland, gravel): fourteen stages, up to 24 km | Balti Racing | Their Patreon (free membership) |
+| Laukaa (Finland, gravel, 18.2 km) | Lari Hoppula | acr.lari.dev |
 
 All of them can be used in rallies, championships, cups, 1V1s, custom events and time trials, which get a Rally
 Weekend set up on them. DRIVE on an event that needs a track you don't have offers to install it. The dailies never use

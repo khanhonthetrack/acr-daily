@@ -98,10 +98,15 @@ const HOUSE = '';                                         // ACR Daily's share o
  *  stage holds its cuts. */
 function roadOf(s) {
   // (Cu1: the game's own typo for Sweden's Fredriksberg Cut1 reverse, SwedenS3FredriksbergCu1Reverse: the same cut)
-  const m = /^(.*?)(Full|Cut\d+|Cu\d+|Short\d+)(Forward|Reverse)$/.exec(s.stageId || '');
+  const m = /^(.*?)(Full|Half\d+|Cut\d+|Cu\d+|Short\d+)(Forward|Reverse)$/.exec(s.stageId || '');
   return m ? { base: m[1], cut: m[2].replace(/^Cu(\d)/, 'Cut$1'), dir: m[3] } : { base: s.stageId || s.track, cut: 'Full', dir: null };
 }
-const sameRoad = (a, b) => { const x = roadOf(a), y = roadOf(b); return x.base === y.base && (x.cut === y.cut || x.cut === 'Full' || y.cut === 'Full'); };
+// (a half holds two of the short ones: Balti Racing's Ouninpohja, 22 Dec 2026, Half 1 is Short 1 and 2, Half 2 is 3 and 4)
+const inHalf = (h, c) => /^Half\d+$/.test(h) && /^Cut\d+$/.test(c) && Math.ceil(+c.slice(3) / 2) === +h.slice(4);
+const sameRoad = (a, b) => {
+  const x = roadOf(a), y = roadOf(b);
+  return x.base === y.base && (x.cut === y.cut || x.cut === 'Full' || y.cut === 'Full' || inHalf(x.cut, y.cut) || inHalf(y.cut, x.cut));
+};
 /** The rule when a rally hasn't roads enough for every slot (draw twice): a road may come up again, but only the other way. */
 const sameWay = (a, b) => a.track === b.track || (sameRoad(a, b) && roadOf(a).dir === roadOf(b).dir);
 /** How many different roads a draw has. */

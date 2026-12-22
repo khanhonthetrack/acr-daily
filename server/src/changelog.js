@@ -85,6 +85,8 @@ export const CHANGELOG = [
       NEW(N_("Your licence medals pay career money, the ones you already have included.")),
       NOTE(N_("Season 1 starts on 5 January. Your start money comes then: €25,000 in Rookie, more if your driver rating places you higher.")),
       BETTER(N_("RALLIES: an event in several countries shows its first country's photo, and Sweden's events have their photo again.")),
+      NEW(N_("COMMUNITY: Fafe and Ouninpohja by Balti Racing, and Laukaa by Lari Hoppula. 21 gravel stages in Portugal and Finland, up to 24 km.")),
+      NEW(N_("Rallies, championships, cups, 1V1s and time trials can be set on Fafe, Ouninpohja and Laukaa, with their maps on satellite pictures.")),
     ],
   },
   {

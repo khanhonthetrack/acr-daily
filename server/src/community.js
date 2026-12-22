@@ -376,6 +376,7 @@ const PALAHI_TOSSA = {
 // (leagues.js eventAppOf: an older app is refused with 426 before it sets up a rally it can't). Not game-tested yet.
 const OVERTAKE = 'https://www.overtake.gg/downloads/';
 const OPEN_LIST_APP = '0.2.16';
+const MAPS22_APP = '0.2.26';                   // (Fafe, Ouninpohja, Laukaa: client stagelist.OPEN's balti and laukaa)
 const UNOFFICIAL = 'Unofficial mod, not affiliated with Kunos Simulazioni, Supernova Games Studios or 505 Games.';
 
 // Neyte's Rallye du Touquet stages (Pas-de-Calais, France): each zip carries its stage, its stage list and its menu
@@ -613,6 +614,112 @@ const SEBY31_CREQUY = {
   },
 };
 
+// Balti Racing's stages (22 Dec 2026, the user: "Integrate the new community maps ... Give appropriate credits to the
+// authors as usual. Add the new community maps to the pool"): Fafe and Ouninpohja, each both ways and in parts, free on
+// their Patreon with a free membership (its page signs the player in, so it is downloaded there and found by the app).
+// Each zip has a stage list of one name, pakchunk98-RallyStagesList_9_P, naming only its own stage: each goes in under a
+// name of its own (`renamed`), and the app's stage list puts them together.
+const BALTI_PAGE = 'https://www.patreon.com/cw/BaltiRacingTracks';
+const both = (id, names) => names.flatMap(([cut, name]) => [
+  { stageId: `${id}${cut}Forward`, name }, { stageId: `${id}${cut}Reverse`, name: `${name} Reverse` }]);
+const balti = (id, name, subtitle, about, place, page, data, stages, zip, files) => ({
+  id: `balti-${id}`,
+  kind: 'track',
+  minApp: MAPS22_APP,                          // (the first app that puts their data layers together: stagelist.TABLES)
+  eventsApp: MAPS22_APP,
+  minRemixer: '0.4.5-acrd.11',                 // (its packages are versioned, as JAnVi's)
+  name,
+  subtitle: `Balti Racing · ${subtitle}`,
+  description: `${about} In the game it is under World: ${place}, in Free Practice and Rally Weekend (the app adds its `
+    + 'calendars on your PC). INSTALL opens Balti Racing\'s Patreon: download it there (a free membership), and the app '
+    + 'finds it in your downloads and puts it in your game, beside the other stages.',
+  author: 'Balti Racing',
+  location: place,
+  surface: 'Gravel',
+  stages,
+  photo: `balti-${id}`,                        // (its start, shot in the game: as Neyte's)
+  image: `${PHOTOS_URL}/balti-${id}.jpg`,
+  group: 'balti',
+  tool: 'ACR Daily',
+  terms: 'Free with a free membership of Balti Racing\'s Patreon. Downloaded only from there, never hosted here. ' + UNOFFICIAL,
+  credits: `By Balti Racing (Balti Racing Tracks), downloaded from their Patreon. Map data (c) OpenStreetMap contributors `
+    + `(ODbL); terrain: ${data}. Plants, props and materials are the game's own, from your copy of it.`,
+  support: { name: 'Patreon', url: BALTI_PAGE },
+  page,
+  package: { version: '1', acrBuild: '26756580', zip: { ...zip, page }, files, tools: STAGE_EXPORTER.base.download },
+});
+const BALTI_ITEMS = [
+  balti('fafe', 'Fafe', '6 stages, up to 11.1 km · gravel · Portugal', 'Rally de Portugal\'s Fafe with its big jump: the '
+    + 'full 11.1 km both ways, and two shorter stages of 5.6 to 6.1 km both ways.', 'Portugal',
+  'https://www.patreon.com/collection/2555777', 'Direção-Geral do Território, Portugal (national laser survey, CC BY 4.0)',
+  both('RSFafeFade', [['Full', 'Fafe'], ['Cut1', 'Fafe Short 1'], ['Cut2', 'Fafe Short 2']]),
+  { name: 'Fafe.zip', size: 246534324, sha256: 'fdf0b9cf72371ed384125c16d44dbcfe76941b10067ec8bbbeb6a94dc3177600' }, [
+        { name: 'pakchunk97-RallyStagesFafeFade_P.pak', from: 'Fafe/Copy into the game/pakchunk97-RallyStagesFafeFade_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'pakchunk97-RallyStagesFafeFade_P.ucas', from: 'Fafe/Copy into the game/pakchunk97-RallyStagesFafeFade_P.ucas', size: 781803893, sha256: 'c06aae1519936451afd0a96b636ad3f959e7ea7439f23ca3a0cf138217b727e6' },
+        { name: 'pakchunk97-RallyStagesFafeFade_P.utoc', from: 'Fafe/Copy into the game/pakchunk97-RallyStagesFafeFade_P.utoc', size: 205908, sha256: '6d11689ad2a96c4406bc2f9eebd77cedca7fe9eb08e0db55cb6c0b5f1a30a2f5' },
+        { name: 'pakchunk98-RallyStagesListFafe_9_P.pak', from: 'Fafe/Copy into the game/pakchunk98-RallyStagesList_9_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'pakchunk98-RallyStagesListFafe_9_P.ucas', from: 'Fafe/Copy into the game/pakchunk98-RallyStagesList_9_P.ucas', size: 43880838, sha256: '8d7e511619bdd377914e29503dba5aaffc3a177bfa889b7a8309c2a9035d30c2' },
+        { name: 'pakchunk98-RallyStagesListFafe_9_P.utoc', from: 'Fafe/Copy into the game/pakchunk98-RallyStagesList_9_P.utoc', size: 12537, sha256: 'f94c7dec3e3239073e083ecb73efa2a62336018cef1b1d4b1fb4ce29823ed0f6', renamed: true },
+  ]),
+  balti('ouninpohja', 'Ouninpohja', '14 stages, up to 24 km · gravel · Finland', 'Rally Finland\'s Ouninpohja, fast and full '
+    + 'of jumps: the full 24 km both ways, two halves of about 12 km and four shorter stages of 5 to 6.5 km, all both ways.',
+  'Finland', 'https://www.patreon.com/collection/2555775', 'National Land Survey of Finland (CC BY 4.0)',
+  both('RSOuninpohjaFade', [['Full', 'Ouninpohja'], ['Half1', 'Ouninpohja Half 1'], ['Half2', 'Ouninpohja Half 2'],
+    ['Cut1', 'Ouninpohja Short 1'], ['Cut2', 'Ouninpohja Short 2'], ['Cut3', 'Ouninpohja Short 3'], ['Cut4', 'Ouninpohja Short 4']]),
+  { name: 'Ouninpohja.zip', size: 412481231, sha256: 'd890d62531120e84a5f51eb5abbdb4a6b5d7b964f7e6f45fd01151887c81f604' }, [
+        { name: 'pakchunk97-RallyStagesOuninpohjaFade_P.pak', from: 'Ouninpohja/Copy into the game/pakchunk97-RallyStagesOuninpohjaFade_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'pakchunk97-RallyStagesOuninpohjaFade_P.ucas', from: 'Ouninpohja/Copy into the game/pakchunk97-RallyStagesOuninpohjaFade_P.ucas', size: 1653387667, sha256: '5034e66e40f15071a4eaa6f11cc4ebec45b503b6ccce2fc0ee0cb1a92bfaecc7' },
+        { name: 'pakchunk97-RallyStagesOuninpohjaFade_P.utoc', from: 'Ouninpohja/Copy into the game/pakchunk97-RallyStagesOuninpohjaFade_P.utoc', size: 465414, sha256: 'c2a7dc25411a0499be9d0c39fd623c5b37b912cc4e6af083998b3f2f3cb272a8' },
+        { name: 'pakchunk98-RallyStagesListOuninpohja_9_P.pak', from: 'Ouninpohja/Copy into the game/pakchunk98-RallyStagesList_9_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'pakchunk98-RallyStagesListOuninpohja_9_P.ucas', from: 'Ouninpohja/Copy into the game/pakchunk98-RallyStagesList_9_P.ucas', size: 50015667, sha256: '0782094f78d4ad30eea72f33d649763da05e7a47554442ae2e7899cb349d3ad9' },
+        { name: 'pakchunk98-RallyStagesListOuninpohja_9_P.utoc', from: 'Ouninpohja/Copy into the game/pakchunk98-RallyStagesList_9_P.utoc', size: 14430, sha256: 'd202e1b7452f633689d5b49e6c058d8d8acd5b8fdf756f055bb6a050581d4d4d', renamed: true },
+  ]),
+];
+
+// Lari Hoppula's Laukaa (22 Dec 2026, the same request): one container, with its stage list in tables of its own beside
+// the game's (client stagelist.own_db). The licence: free from the author's site for personal play, never changed, converted or
+// repacked, so it goes in as it is and nothing of it is hosted here.
+const LARI_LAUKAA = {
+  id: 'lari-laukaa',
+  kind: 'track',
+  minApp: MAPS22_APP,                          // (the first app that adds its Rally Weekend)
+  eventsApp: MAPS22_APP,
+  minRemixer: '0.4.5-acrd.11',
+  name: 'Laukaa',
+  subtitle: 'Lari Hoppula · 18.2 km · gravel · Finland',
+  description: 'Rally Finland\'s Laukaa: 18 km of fast gravel through forest and fields, made from Finland\'s open laser '
+    + 'scans and aerial photos. In the game it is under Finland, in every mode, Rally Weekend too (the app adds its '
+    + 'calendars on your PC). INSTALL downloads it from Lari Hoppula\'s own site and puts it in your game as it is, beside '
+    + 'the other stages.',
+  author: 'Lari Hoppula',
+  location: 'Finland',
+  surface: 'Gravel',
+  stages: [{ stageId: 'RsgLaukaa01R2Forward', name: 'Laukaa' }],
+  photo: 'lari-laukaa',
+  image: `${PHOTOS_URL}/lari-laukaa.jpg`,
+  group: 'laukaa',
+  tool: 'ACR Daily',
+  terms: '(c) 2026 Lari Hoppula. Free for personal play, from acr.lari.dev only: no selling, no changing, converting or '
+    + 'repacking, no reuse of its parts without their written permission. Never hosted here. ' + UNOFFICIAL,
+  credits: 'By Lari Hoppula, downloaded from acr.lari.dev. Data: National Land Survey of Finland (elevation model, laser '
+    + 'scanning, orthophotos, topographic database), Natural Resources Institute Finland (Multi-source National Forest '
+    + 'Inventory 2023), Geological Survey of Finland, Digiroad (Finnish Transport Infrastructure Agency), all CC BY 4.0. '
+    + 'Trees, plants, rocks, props and materials are the game\'s own, from your copy of it.',
+  support: { name: 'acr.lari.dev', url: 'https://acr.lari.dev/' },
+  page: 'https://acr.lari.dev/',
+  package: {
+    version: '2026.12.11', acrBuild: '26756580',
+    zip: { name: 'Laukaa_2026.12.11.zip', size: 504931998, sha256: '21472b52baeac78a6a77d8e7536d3b6e998a466b6e54cb6601d3b090f1141fb7',
+      url: 'https://acr.lari.dev/Laukaa_2026.12.11.zip', page: 'https://acr.lari.dev/' },
+    files: [
+        { name: 'zzz_rsg_laukaa01_P.pak', size: 347, sha256: '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd' },
+        { name: 'zzz_rsg_laukaa01_P.ucas', size: 1569341716, sha256: '053c9d56088ecd5b07235df8e0d477f26410536bc19904ca662c42b74a066c0f' },
+        { name: 'zzz_rsg_laukaa01_P.utoc', size: 651219, sha256: '71ed5a4a839dcceab843944185ceb57d9325c4e7318ff180a38d8f18c6d19c1b' },
+    ],
+    tools: STAGE_EXPORTER.base.download,
+  },
+};
+
 export const COMMUNITY = [
   {
     id: 'tracks',
@@ -689,6 +796,8 @@ export const COMMUNITY = [
       ...NEYTE_ITEMS,
       SEBY31_CREQUY,
       JANVI_DEMO,
+      ...BALTI_ITEMS,
+      LARI_LAUKAA,
       SANDO_CHILE_BIOBIO,
       ...WRCG_ITEMS,
     ],

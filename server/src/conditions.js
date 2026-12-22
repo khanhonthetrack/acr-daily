@@ -55,9 +55,12 @@ export const SURFACE = { Alsace: 'Tarmac', 'Monte Carlo': 'Tarmac', Wales: 'Grav
 /** Community locations named in more than one word, as the game names them: [its name, the place events call it].
  *  The overtake.gg ones (14 Dec 2026, in events from then: src/leagues.js COMMUNITY_EVENT_GROUPS) as src/community.js
  *  names their locations: Neyte's Côte d'Opale, Seby31's Rallye du Touquet (Créquy), JAnVi Sim Tech's JAnVi Stages. (Not
- *  seen in a run yet: the game's own words for them come with the first route driven.) */
+ *  seen in a run yet: the game's own words for them come with the first route driven.) A third word: what the stage's
+ *  name lacks (Balti Racing's stages, 22 Dec 2026: the game says "World: Portugal Short 1", Fafe's; their only stage in
+ *  each country so far, another one there needs telling apart by its stage id). */
 const NAMED_PLACES = [['Costa Brava Rally', 'Costa Brava'], ['Côte d\'Opale', 'Côte d\'Opale'],
-  ['Rallye du Touquet', 'Rallye du Touquet'], ['JAnVi Stages', 'JAnVi Stages']];
+  ['Rallye du Touquet', 'Rallye du Touquet'], ['JAnVi Stages', 'JAnVi Stages'],
+  ['World: Portugal', 'Portugal', 'Fafe'], ['World: Finland', 'Finland', 'Ouninpohja']];
 // (the same letters either way: "Côte d’Opale" with the typographic apostrophe; case as it comes)
 const placeKey = (s) => s.replace(/[’‘`´]/g, '\'').toLowerCase();
 
@@ -71,7 +74,9 @@ export function stageParts(track) {
   // word in brackets after it, "Côte d'Opale (Rallye du Touquet) Frencq - Widehem", without it)
   const named = !rally && NAMED_PLACES.find(([loc]) => placeKey(t).startsWith(placeKey(loc) + ' '));
   if (named) {
-    return { rally: named[1], stageName: t.slice(named[0].length).trim().replace(/^\([^()]+\)\s+(?=\S)/, ''), surface: null };
+    const name = t.slice(named[0].length).trim().replace(/^\([^()]+\)\s+(?=\S)/, '');
+    // ("World: Portugal Full Reverse": Fafe Reverse, as its card says)
+    return { rally: named[1], stageName: named[2] ? `${named[2]} ${name.replace(/^Full\b\s*/i, '')}`.trim() : name, surface: null };
   }
   const tagged = !rally && t.match(/^([^()[\]]+?) \([^()]+\) (\S.*)$/);
   if (tagged) return { rally: tagged[1], stageName: tagged[2], surface: null };

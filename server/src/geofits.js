@@ -448,6 +448,29 @@ export const GEO_FITS = {
   "JAnVi Stages Montrottier - St-La": {"lat": 45.7751421, "lon": 4.4928354, "rotDeg": 178.93, "mirror": "x", "medianM": 1.5, "p90M": 2.5, "ok": true},
   "JAnVi Stages Ouninpohja": {"lat": 61.7530755, "lon": 24.9979033, "rotDeg": 181.79, "mirror": "x", "medianM": 3.2, "p90M": 10.6, "ok": true},
   "JAnVi Stages Yellow House Jump": {"lat": 61.7530755, "lon": 24.9979033, "rotDeg": 181.79, "mirror": "x", "medianM": 3.2, "p90M": 10.6, "ok": true},
+  // ... Balti Racing's Fafe and Ouninpohja, the same way (22 Dec 2026): each one road, all its stages on it
+  "World: Portugal Full": {"lat": 41.4817606, "lon": -8.0932559, "rotDeg": 180.05, "mirror": "x", "medianM": 1.5, "p90M": 2.4, "ok": true},
+  "World: Portugal Full Reverse": {"lat": 41.4817606, "lon": -8.0932559, "rotDeg": 180.05, "mirror": "x", "medianM": 1.5, "p90M": 2.4, "ok": true},
+  "World: Portugal Short 1": {"lat": 41.4817606, "lon": -8.0932559, "rotDeg": 180.05, "mirror": "x", "medianM": 1.5, "p90M": 2.4, "ok": true},
+  "World: Portugal Short 1 Reverse": {"lat": 41.4817606, "lon": -8.0932559, "rotDeg": 180.05, "mirror": "x", "medianM": 1.5, "p90M": 2.4, "ok": true},
+  "World: Portugal Short 2": {"lat": 41.4817606, "lon": -8.0932559, "rotDeg": 180.05, "mirror": "x", "medianM": 1.5, "p90M": 2.4, "ok": true},
+  "World: Portugal Short 2 Reverse": {"lat": 41.4817606, "lon": -8.0932559, "rotDeg": 180.05, "mirror": "x", "medianM": 1.5, "p90M": 2.4, "ok": true},
+  "World: Finland Full": {"lat": 61.7842944, "lon": 25.0112003, "rotDeg": 179.99, "mirror": "x", "medianM": 3.8, "p90M": 7.9, "ok": true},
+  "World: Finland Full Reverse": {"lat": 61.7842944, "lon": 25.0112003, "rotDeg": 179.99, "mirror": "x", "medianM": 3.8, "p90M": 7.9, "ok": true},
+  "World: Finland Half 1": {"lat": 61.7842944, "lon": 25.0112003, "rotDeg": 179.99, "mirror": "x", "medianM": 3.8, "p90M": 7.9, "ok": true},
+  "World: Finland Half 1 Reverse": {"lat": 61.7842944, "lon": 25.0112003, "rotDeg": 179.99, "mirror": "x", "medianM": 3.8, "p90M": 7.9, "ok": true},
+  "World: Finland Half 2": {"lat": 61.7842944, "lon": 25.0112003, "rotDeg": 179.99, "mirror": "x", "medianM": 3.8, "p90M": 7.9, "ok": true},
+  "World: Finland Half 2 Reverse": {"lat": 61.7842944, "lon": 25.0112003, "rotDeg": 179.99, "mirror": "x", "medianM": 3.8, "p90M": 7.9, "ok": true},
+  "World: Finland Short 1": {"lat": 61.7842944, "lon": 25.0112003, "rotDeg": 179.99, "mirror": "x", "medianM": 3.8, "p90M": 7.9, "ok": true},
+  "World: Finland Short 1 Reverse": {"lat": 61.7842944, "lon": 25.0112003, "rotDeg": 179.99, "mirror": "x", "medianM": 3.8, "p90M": 7.9, "ok": true},
+  "World: Finland Short 2": {"lat": 61.7842944, "lon": 25.0112003, "rotDeg": 179.99, "mirror": "x", "medianM": 3.8, "p90M": 7.9, "ok": true},
+  "World: Finland Short 2 Reverse": {"lat": 61.7842944, "lon": 25.0112003, "rotDeg": 179.99, "mirror": "x", "medianM": 3.8, "p90M": 7.9, "ok": true},
+  "World: Finland Short 3": {"lat": 61.7842944, "lon": 25.0112003, "rotDeg": 179.99, "mirror": "x", "medianM": 3.8, "p90M": 7.9, "ok": true},
+  "World: Finland Short 3 Reverse": {"lat": 61.7842944, "lon": 25.0112003, "rotDeg": 179.99, "mirror": "x", "medianM": 3.8, "p90M": 7.9, "ok": true},
+  "World: Finland Short 4": {"lat": 61.7842944, "lon": 25.0112003, "rotDeg": 179.99, "mirror": "x", "medianM": 3.8, "p90M": 7.9, "ok": true},
+  "World: Finland Short 4 Reverse": {"lat": 61.7842944, "lon": 25.0112003, "rotDeg": 179.99, "mirror": "x", "medianM": 3.8, "p90M": 7.9, "ok": true},
+  // ... and Lari Hoppula's Laukaa
+  "Finland Laukaa": {"lat": 62.3794193, "lon": 25.979937, "rotDeg": 180.88, "mirror": "x", "medianM": 3.2, "p90M": 7.5, "ok": true},
   // Oxmod's Thiérache S1 (a community stage, IGN data: Braye-en-Thiérache - Harcigny): its route from the stage's own files
   // (tools/gamefiles/community_routes.py) fitted to OpenStreetMap roads (tools/gamefiles/geo/fit_community.py), 25 Nov 2026.
   // (Chemin des Érables is made up: its map is the route alone.)

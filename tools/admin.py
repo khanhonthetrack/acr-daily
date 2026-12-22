@@ -60,6 +60,10 @@
                                 [--listed | --unlisted]  a private page changed: its title, its apps, its close (UTC);
                                                          --listed makes it public (the main time trial page points to
                                                          it while it is open), --unlisted link-only again
+  python admin.py tt-random [stages] [--title "..."] [--days 7] [--starts ...] [--max-km 16] [--min-app V] [--dry-run]
+                                                         a community time trial page (public while open) with stages drawn
+                                                         at random (2) from every community stage the server has a route
+                                                         for, each of another place, each with a random car
   python admin.py comments [days]                       the drivers' comments of the last 7 days (or `days`), every
                                                          kind: dailies, time trial, league events, cup and 1V1 matches
   python admin.py comment-hide 12 [--show]               take a comment down (off the boards and pages; its driver still
@@ -108,12 +112,27 @@ import datetime
 import glob
 import json
 import os
+import random
 import sys
 import urllib.error
 import urllib.request
 
 SERVER = os.environ.get('ACR_DAILY_SERVER', '').rstrip('/')
 KEY = os.environ.get('ACR_DAILY_ADMIN_KEY', '')
+
+
+def draw_community(cat, n, max_km=16.0, rng=random):
+    """n community stages at random from /api/catalog's answer, each with a random car -> ['track|car', ...]. The place
+    is drawn first, then its stage: one with many variants comes up no more often than one with a single road."""
+    places = {}
+    for r in cat['rallies']:
+        fits = [s['track'] for s in r['stages'] if s['lengthM'] <= max_km * 1000] if r.get('community') else []
+        if fits:
+            places[r['name']] = fits
+    if len(places) < n:
+        sys.exit('only %d community places with a stage of up to %g km' % (len(places), max_km))
+    cars = rng.sample([c['name'] for c in cat['cars']], n)
+    return ['%s|%s' % (rng.choice(places[p]), car) for p, car in zip(rng.sample(sorted(places), n), cars)]
 
 
 def call(method, path, body=None):
@@ -388,7 +407,24 @@ def main(a):
               'removed' if r.get('removed') else '%s, %s, %s %s' % (r['track'], r['car'], r['weather'], r['time']))
         if r.get('warning'):
             print('  warning:', r['warning'])
-    elif a[0] == 'tt-private':
+    elif a[0] in ('tt-private', 'tt-random'):
+        if a[0] == 'tt-random':                              # (its stages drawn, then a page like any other)
+            km, keep, i = 16.0, [], 1
+            while i < len(a):
+                if a[i] == '--max-km' and i + 1 < len(a):
+                    km, i = float(a[i + 1]), i + 2
+                else:
+                    keep.append(a[i])
+                    i += 1
+            n = int(keep.pop(0)) if keep and keep[0].isdigit() else 2
+            if not 1 <= n <= 4:
+                sys.exit('1 to 4 stages')
+            drawn = draw_community(call('GET', '/api/catalog'), n, km)
+            for d in drawn:
+                print('drawn:', d.replace('|', ' · '))
+            if '--dry-run' in keep:
+                return
+            a = ['tt-private'] + drawn + ([] if '--title' in keep else ['--title', 'COMMUNITY TIME TRIAL']) + ['--listed'] + keep
         opts, rest, i = {}, [], 1
         while i < len(a):
             if a[i] in ('--title', '--days', '--min-app', '--ends', '--starts') and i + 1 < len(a):

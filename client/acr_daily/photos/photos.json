@@ -394,6 +394,42 @@
    0.6
   ]
  },
+ "balti-fafe": {
+  "file": "balti-fafe.jpg",
+  "title": "Fafe by Balti Racing (in-game screenshot)",
+  "author": "ACR DAILY, an in-game screenshot of Balti Racing's stage, shown with the credit",
+  "licence": "In-game screenshot",
+  "url": "https://www.patreon.com/cw/BaltiRacingTracks",
+  "licence_url": "https://www.patreon.com/cw/BaltiRacingTracks",
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
+ "balti-ouninpohja": {
+  "file": "balti-ouninpohja.jpg",
+  "title": "Ouninpohja by Balti Racing (in-game screenshot)",
+  "author": "ACR DAILY, an in-game screenshot of Balti Racing's stage, shown with the credit",
+  "licence": "In-game screenshot",
+  "url": "https://www.patreon.com/cw/BaltiRacingTracks",
+  "licence_url": "https://www.patreon.com/cw/BaltiRacingTracks",
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
+ "lari-laukaa": {
+  "file": "lari-laukaa.jpg",
+  "title": "Laukaa by Lari Hoppula (in-game screenshot)",
+  "author": "ACR DAILY, an in-game screenshot of Lari Hoppula's stage, shown with the credit",
+  "licence": "In-game screenshot",
+  "url": "https://acr.lari.dev/",
+  "licence_url": "https://acr.lari.dev/",
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
  "jjsimlab-evo8": {
   "file": "jjsimlab-evo8.jpg",
   "title": "Mitsubishi Lancer Evolution VIII by JJ SimLab, in the Service Park (in-game screenshot)",

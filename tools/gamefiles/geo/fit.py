@@ -1,4 +1,4 @@
-﻿"""Fit ACR stage routes (game metres) onto real roads (OpenStreetMap). Scratchpad experiment.
+"""Fit ACR stage routes (game metres) onto real roads (OpenStreetMap). Scratchpad experiment.
 
 Model per map (all variants of one map share the game's world coordinates):
     (e, n) = R(rot) * M(mirror) * (x, z) + (e0, n0)        metres east / north of the map's reference point
@@ -38,7 +38,7 @@ def osm_roads(lat, lon, km):
     for url in ('https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'):
         try:
             req = urllib.request.Request(url, data=urllib.parse.urlencode({'data': q}).encode(),
-                                         headers={'User-Agent': 'acr-daily-satmap-experiment'})
+                                         headers={'User-Agent': 'osm-road-fit/1.0'})
             d = json.load(urllib.request.urlopen(req, timeout=180))
             ways = [[(p['lat'], p['lon']) for p in w['geometry']] for w in d['elements'] if 'geometry' in w]
             json.dump(ways, open(cache, 'w'))

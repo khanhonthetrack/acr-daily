@@ -7,7 +7,8 @@ import numpy as np
 
 SP = os.path.dirname(os.path.abspath(__file__))
 RUNOUT_M = 140.0      # the stage clock stops this far before the end trigger (Saverne: 141 m measured; Wales: 223 m)
-ST = json.load(open(os.path.join(SP, 'st_track.json'), encoding='utf-8'))
+_ST = os.path.join(SP, 'st_track.json')         # (sttrack.py's; the community tools import this file without it)
+ST = json.load(open(_ST, encoding='utf-8')) if os.path.exists(_ST) else {}
 
 # env folder -> (string-table prefix, location, stage-id prefix, variant kinds, menu km per variant (truncated))
 ENVS = {

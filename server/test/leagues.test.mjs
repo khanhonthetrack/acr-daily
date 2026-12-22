@@ -457,7 +457,7 @@ test('the overtake.gg stages in events too (14 Dec 2026), each place with the fi
   // the first app each needs: the item's own (the old tracks keep 0.2.8), the newest of an event's
   assert.equal(eventAppOf(itemOfStage('WrcgTossaNord')), '0.2.8');
   assert.equal(eventAppOf(itemOfStage('CrequyFullForward')), '0.2.16');
-  assert.equal(COMMUNITY_EVENTS_NEWEST, '0.2.16');
+  assert.equal(COMMUNITY_EVENTS_NEWEST, '0.2.26');
   assert.equal(communityAppFor(['Wales Afon Bidno'], routes), null);
   assert.equal(communityAppFor(['Wales Afon Bidno', 'Costa Brava Rally Tram Nord'], routes), '0.2.8');
   assert.equal(communityAppFor(['Costa Brava Rally Tram Nord', 'JAnVi Stages Fafe'], routes), '0.2.16');
@@ -474,6 +474,27 @@ test('the overtake.gg stages in events too (14 Dec 2026), each place with the fi
   assert.equal(c.value.rally, 'Wales · Côte d\'Opale · Rallye du Touquet');
   const out = eventOut({ id: 1, ...c.value, stages: JSON.stringify(c.value.stages), rules: JSON.stringify(c.value.rules) }, routes, Date.now());
   assert.deepEqual(out.stages.map((s) => s.requires || null), [null, 'neyte-frencq-widehem', 'seby31-crequy']);
+});
+
+test('Fafe, Ouninpohja and Laukaa in events (22 Dec 2026): the places by their country, the stages by their own names', () => {
+  const T = [['World: Portugal Full', 'RSFafeFadeFullForward', 'Portugal', 'balti-fafe'],
+    ['World: Portugal Short 1 Reverse', 'RSFafeFadeCut1Reverse', 'Portugal', 'balti-fafe'],
+    ['World: Finland Half 1', 'RSOuninpohjaFadeHalf1Forward', 'Finland', 'balti-ouninpohja'],
+    ['Finland Laukaa', 'RsgLaukaa01R2Forward', 'Finland', 'lari-laukaa']];
+  const routes = T.map(([track, stage_id]) => ({ track, stage_id, length: 9000 }));
+  const cat = catalog(routes);
+  const by = Object.fromEntries(cat.rallies.filter((r) => r.community).map((r) => [r.name, r]));
+  assert.deepEqual(Object.keys(by), ['Finland', 'Portugal']);
+  for (const [track, id, rally, item] of T) {
+    const s = by[rally].stages.find((x) => x.track === track);
+    assert.deepEqual([s.stageId, s.requires, s.minApp, s.surface], [id, item, '0.2.26', 'Gravel']);
+    assert.match(s.name, item === 'balti-fafe' ? /^Fafe/ : item === 'lari-laukaa' ? /^Laukaa/ : /^Ouninpohja/);
+  }
+  assert.equal(communityAppFor(T.map((t) => t[0]), routes), '0.2.26');
+  const c = checkEvent({ name: 'Two Countries', rally: 'Finland', carClass: CARS[0].cls, opens: Date.now() + 3600e3,
+    closes: Date.now() + 7 * 86400e3, stages: T.map((t, i) => ({ track: t[0], day: i + 1, weather: 'Clear', time: '10:00' })).slice(0, 3) }, cat);
+  assert.ok(!c.error, c.error);
+  assert.equal(c.value.rally, 'Portugal · Finland');
 });
 
 test('a community location the game names in more words: its place and its stage', () => {

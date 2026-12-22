@@ -1,6 +1,6 @@
 """One stage list for every set of stages in the game (the COMMUNITY page's TRACKS, communityui.py).
 
-The game lists its stages in nine tables (TABLES: levels, tracks, variants, locations, their pictures, the Rally
+The game lists its stages in nine tables (LISTING: levels, tracks, variants, locations, their pictures, the Rally
 Weekend calendars, the loading screens). Every set of stages carries its own copy of them, the game's rows with its
 own added: ACR DAILY London's and Lousã's lists (their zz_acrxs_*registry_P), Stage Exporter's WRC Generations pack
 and our calendars for it (stagecalendars.py), Sando Rally's list (his Stage Manager's pakchunk99-SandoRegistry_*_P).
@@ -39,11 +39,15 @@ OLD_NAMES = ('zz_acrdaily_stagelist_9_P', 'zz_acrdaily_stagelist_10_P')
 EXTS = ('pak', 'ucas', 'utoc')
 OFF = '.acrdaily-off'
 # the tables (under /Game/Data, the game's acr/Content/Data): the stage list
-TABLES = ('Database/Main/Common/DT_Levels', 'Database/Main/Common/DT_RallyWeekendCalendarPreset',
+LISTING = ('Database/Main/Common/DT_Levels', 'Database/Main/Common/DT_RallyWeekendCalendarPreset',
           'Database/Main/TrackSelection/DT_Tracks', 'Database/Main/TrackSelection/DT_TracksLocations',
           'Database/Main/TrackSelection/DT_TracksLocationsBackgrounds',
           'Database/Main/TrackSelection/DT_TracksLocationsLogos', 'Database/Main/TrackSelection/DT_TracksTextures',
           'Database/Main/TrackSelection/DT_TracksVariants', 'UI/Datatable/DT_LoadingScreen')
+# ... and two more a set's stages may need, put together the same way (22 Dec 2026): the data layers its variants load
+# (Balti Racing's Fafe and Ouninpohja, JAnVi's demo: without its own rows a stage has no start, finish or marshals, and
+# only one set's copy of the table loads), and the rally plates. A mod with only these is no set of stages (sets).
+TABLES = LISTING + ('Database/Main/Common/DT_DataLayers', 'Database/Main/Customization/DT_StickersTrackLogos')
 FILTERS = ('Database/Main/', '/DT_LoadingScreen.')  # (retoc's: parts of the paths of the files it reads)
 # the game builds whose tables Sando's mappings (acr_stage.usmap) read right; a build with mappings of its own in the
 # app (MAPPINGS\<build>.usmap) is read with those instead. On another the list isn't made (the sets then show one at a
@@ -81,7 +85,16 @@ REMIXED = re.compile(r'^' + STAGE_NAME + r'[A-Z]')
 # tracks, to the csv league templates and everywhere else"; server leagues.js COMMUNITY_EVENT_GROUPS, from 0.2.16). Their
 # calendars' text: who made the stages. (Not checked in the game yet.)
 OPEN = {'neyte': 'Stages by Neyte (overtake.gg).', 'crequy': 'Stage by Seby31 (overtake.gg).',
-        'janvi': 'Stages by JAnVi Sim Tech (overtake.gg).'}
+        'janvi': 'Stages by JAnVi Sim Tech (overtake.gg).',
+        # (22 Dec 2026)
+        'balti': 'Stages by Balti Racing (patreon.com/cw/BaltiRacingTracks).',
+        'laukaa': 'Stage by Lari Hoppula (acr.lari.dev).'}
+# Lari Hoppula's Laukaa brings none of TABLES: its database (DA_DBMain, its own copy) names tables of its own for the
+# stage list, each made of the game's (whichever copy loads: ours) and its own rows, so it needs nothing of our list to
+# show, and its rows stay where they are (own_db). Only its location's Rally Weekend calendars are missing: they go in
+# our list's, made from its tracks (OWN_TRACKS).
+OWN_TRACKS = 'Database/Rsg/DT_TracksRsg'
+OWN_FILTERS = ('Database/Rsg/',)
 LOCATIONS = 'listLocations'                      # settings: {stage id: its calendars' key} (rallyweekend.location_preset)
 CALENDARS = 'Database/Main/Common/DT_RallyWeekendCalendarPreset'
 TRACKS = 'Database/Main/TrackSelection/DT_Tracks'
@@ -170,7 +183,7 @@ def package_id(name):
 
 
 # a table's data in a container's index: its package id, then chunk 0 of type 1 (ExportBundleData)
-_CHUNKS = {t: package_id('/Game/Data/' + t).to_bytes(8, 'little') + b'\x00\x00\x00\x01' for t in TABLES}
+_CHUNKS = {t: package_id('/Game/Data/' + t).to_bytes(8, 'little') + b'\x00\x00\x00\x01' for t in (*TABLES, OWN_TRACKS)}
 
 
 def _paks(game):
@@ -220,6 +233,35 @@ def carriers(game):
     return out
 
 
+def own_db(game):
+    """The containers in the game (not parked) with a stage list of their own beside the game's (OWN_TRACKS), of OPEN's
+    sets: [path without extension]."""
+    out = []
+    for d in _folders(game):
+        try:
+            names = sorted(os.listdir(d))
+        except OSError:
+            continue
+        for n in names:
+            stem = n[:-len('.utoc')]
+            # (by its name first: an index of a big stage isn't read for nothing)
+            if not n.lower().endswith('.utoc') or _STOCK.match(stem) or not _own_group(stem):
+                continue
+            try:
+                with open(os.path.join(d, n), 'rb') as f:
+                    if _CHUNKS[OWN_TRACKS] in f.read():
+                        out.append(os.path.join(d, stem))
+            except OSError:
+                continue
+    return out
+
+
+def _own_group(stem):
+    from . import stageswitch
+    g = stageswitch._group_of(os.path.basename(stem) + '.utoc')
+    return g if g in OPEN else None
+
+
 def _stock(game):
     """The game's own containers that carry the tables (in its Paks)."""
     out = []
@@ -234,7 +276,7 @@ def _stock(game):
                     data = f.read()
             except OSError:
                 continue
-            if any(c in data for c in _CHUNKS.values()):
+            if any(_CHUNKS[t] in data for t in TABLES):
                 out.append(os.path.join(_paks(game), n[:-len('.utoc')]))
     return sorted(out)
 
@@ -259,7 +301,9 @@ def group_of(stem):
 def sets(game, found=None):
     """The sets whose stage lists are in the game: [group], in the order the game loads them."""
     out = []
-    for stem, _have in (carriers(game) if found is None else found):
+    for stem, have in (carriers(game) if found is None else found):
+        if not any(t in LISTING for t in have):
+            continue                                     # (another mod's plates or layers: no stages of its own)
         g = group_of(stem)
         if g not in out:
             out.append(g)
@@ -308,14 +352,14 @@ def needed(game, found=None):
     found = carriers(game) if found is None else found
     mine = _listed(found)
     return len(sets(game, mine)) >= 2 or any(REMIXER.match(os.path.basename(s)) for s, _t in mine) or \
-        any(group_of(s) in OPEN for s, _t in found)
+        any(group_of(s) in OPEN for s, _t in found) or bool(own_db(game))
 
 
 def open_present(game, found=None):
     """An OPEN set is in the game: its stages are in the game's Rally Weekend only through our list, whatever the
     game's build (needed is False on a build the list can't be made for)."""
     found = carriers(game) if found is None else found
-    return any(group_of(s) in OPEN for s, _t in found)
+    return any(group_of(s) in OPEN for s, _t in found) or bool(own_db(game))
 
 
 def signature(game, found=None):
@@ -328,7 +372,8 @@ def signature(game, found=None):
         return None
     parts = []
     found = carriers(game) if found is None else found
-    for stem, exts in [(s, ('utoc',)) for s in own] + [(c[0], ('utoc', 'ucas')) for c in _listed(found)]:
+    for stem, exts in [(s, ('utoc',)) for s in own] + [(c[0], ('utoc', 'ucas')) for c in _listed(found)] + \
+            [(s, ('utoc', 'ucas')) for s in own_db(game)]:
         for x in exts:
             try:
                 st = os.stat(stem + '.' + x)
@@ -596,6 +641,13 @@ def open_sets(tracks, brought):
     return stages, owner
 
 
+def _open(opened, owner, more):
+    """open_sets' answer added to what is opened so far."""
+    for place, ids in more[0].items():
+        opened.setdefault(place, []).extend(i for i in ids if i not in opened.get(place, ()))
+        owner.setdefault(place, more[1][place])
+
+
 def _place_name(row):
     """A location row's name as the game shows it, when the table holds its words (a set's own: not a string table's)."""
     from . import stagecalendars as sc
@@ -675,7 +727,7 @@ def _link(src, dst):
         shutil.copy2(src, dst)                           # (no hard links on this drive: a copy)
 
 
-def _read(t, run, game, stems, out):
+def _read(t, run, game, stems, out, filters=FILTERS):
     """The tables of these containers (linked into a folder of their own with the game's global one) as legacy
     files under out."""
     src = out + '-paks'
@@ -687,7 +739,7 @@ def _read(t, run, game, stems, out):
         for x in EXTS:
             if os.path.isfile(stem + '.' + x):
                 _link(stem + '.' + x, os.path.join(src, os.path.basename(stem) + '.' + x))
-    for f in FILTERS:
+    for f in filters:
         run([t['retoc'], 'to-legacy', '--version', 'UE5_6', '--no-shaders', '--filter', f, src, out],
             'reading %s' % os.path.basename(stems[0]))
 
@@ -734,6 +786,13 @@ def build(game, tool=None, run=None):
 
         mod, counts, whole = os.path.join(work, 'mod'), {}, remixed_in_game(game)
         opened, owner, places, keys = {}, {}, None, {}
+        for i, stem in enumerate(own_db(game)):          # (a stage list of its own: its tracks read, for its calendars)
+            out, who = os.path.join(work, 'own%d' % i), group_of(stem)
+            _read(t, run, game, [stem], out, OWN_FILTERS)
+            own = load(out, OWN_TRACKS, 'own%d' % i)
+            if own is None:
+                raise ListError('build', "%s's own tracks aren't where they should be" % who)
+            _open(opened, owner, open_sets(own, {who: [r['Name'] for r in _rows(own)]}))
         # (the calendars last: the OPEN sets' tracks and locations, merged first, say what theirs hold)
         for k in sorted(range(len(TABLES)), key=lambda i: TABLES[i] == CALENDARS):
             table = TABLES[k]
@@ -752,7 +811,7 @@ def build(game, tool=None, run=None):
             for who, names in brought.items():
                 counts[who] = counts.get(who, 0) + len(names)
             if table == TRACKS:
-                opened, owner = open_sets(merged, brought)
+                _open(opened, owner, open_sets(merged, brought))
             elif table == PLACES:
                 places = merged
             elif table == CALENDARS and opened:
