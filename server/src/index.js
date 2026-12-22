@@ -226,7 +226,41 @@ export async function dailyPool(env) {
     if (!byTrack.has(r.track)) byTrack.set(r.track, []);
     if (r.car !== '*') byTrack.get(r.track).push(r.car);
   }
-  return { byTrack, tracks: [...byTrack.keys()].sort((a, b) => hashStr(a) - hashStr(b)) };
+  return { byTrack, tracks: spreadByCountry([...byTrack.keys()]) };
+}
+
+// The days rotate through the stages in this order. Each country's stages are spread evenly through it (a country with
+// a third of the stages comes every third one), not in hash order, where Sweden's 16 of 58 could come day after day.
+// The user, 22 Dec 2026, of the dailies: "I see so many repetitions" -> "spread cars and countries out".
+const countryOf = (track) => String(track).split(' ')[0];
+export function spreadByCountry(tracks) {
+  const by = new Map();
+  for (const t of tracks) { const c = countryOf(t); if (!by.has(c)) by.set(c, []); by.get(c).push(t); }
+  const at = [];
+  for (const [c, list] of by) {
+    list.sort((a, b) => hashStr(a) - hashStr(b));
+    const off = (hashStr('country|' + c) % 1000) / 1000;
+    list.forEach((t, i) => at.push({ t, p: (i + off) / list.length }));
+  }
+  return at.sort((a, b) => a.p - b.p || hashStr(a.t) - hashStr(b.t)).map((x) => x.t);
+}
+
+// The cars in turn: every car once, in a shuffled order, before any comes back; the next round's first few are never the
+// last round's last few (so no car twice within two days across rounds). n: the slot's number counted from day 0.
+const CAR_GAP = 4;
+function carRound(round, cars) {
+  const raw = [...cars].sort((a, b) => hashStr(`cars|${round}|${a.name}`) - hashStr(`cars|${round}|${b.name}`));
+  if (cars.length < 3 * CAR_GAP || round <= 0) return raw;
+  // (only the first 2*CAR_GAP places move, so the last round's tail is its raw order's)
+  const tail = new Set([...cars].sort((a, b) => hashStr(`cars|${round - 1}|${a.name}`) - hashStr(`cars|${round - 1}|${b.name}`))
+    .slice(-CAR_GAP).map((c) => c.name));
+  const head = raw.slice(0, 2 * CAR_GAP), rest = raw.slice(2 * CAR_GAP);
+  const fresh = head.filter((c) => !tail.has(c.name)), stale = head.filter((c) => tail.has(c.name));
+  return [...fresh.slice(0, CAR_GAP), ...stale, ...fresh.slice(CAR_GAP), ...rest];
+}
+export function carInTurn(n, cars = POOL_CARS) {
+  const round = Math.floor(n / cars.length);
+  return carRound(round, cars)[n - round * cars.length];
 }
 
 /** The day's two picks: two different stages from the pool, each with a random (or fixed) car.
@@ -255,9 +289,10 @@ function pickFor({ byTrack, tracks }, date, fixedRows) {
     let car;
     if (fixed.length) car = fixed[hashStr(date + slot) % fixed.length];
     else {
-      let k = hashStr(date + '|' + slot + '|' + track) % POOL_CARS.length;     // (the held cars: never, cars.js)
-      while (picks.some((p) => p.car === POOL_CARS[k].name)) k = (k + 1) % POOL_CARS.length;   // two different cars a day
-      car = POOL_CARS[k].name;
+      // the cars in turn (carInTurn; the held cars: never, cars.js), two different ones a day
+      let n = d * DAILIES + slot - 1;
+      car = carInTurn(n).name;
+      for (let k = 1; picks.some((p) => p.car === car) && k < POOL_CARS.length; k++) car = carInTurn(n + k).name;
     }
     const cond = pickConditions(track, hashStr(date + '|w|' + slot), hashStr(date + '|t|' + slot));
     picks.push({ slot, track, car, weather: cond.weather, time: cond.time });
