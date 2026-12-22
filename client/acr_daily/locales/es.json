@@ -4161,5 +4161,9 @@
   "Start money: %s": "Dinero inicial: %s",
   "Groups of %d, made by the daily ranking each season.": "Grupos de %d, hechos según la clasificación de los tramos del día cada temporada.",
   "Until Season 1 starts on %s you have what you earn: your licence medals and the Warm-Up. Then you get your start money: %s in Rookie, more if your place in the daily ranking puts you in a higher tier (up to %s in World).": "Hasta que empiece la temporada 1, el %s, tienes lo que ganes: tus medallas de licencia y el Warm-Up. Luego recibes tu dinero inicial: %s en Rookie, más si tu puesto en la clasificación de los tramos del día te coloca en una categoría superior (hasta %s en World).",
-  "WEEKEND": "FINDE"
+  "WEEKEND": "FINDE",
+ "Off your Service Park time.": "En tu tiempo en el parque de asistencia.",
+ "Off recovery trucks, up to %s each.": "En grúas, hasta %s cada una.",
+ "Off borrowed historic cars, up to %s each.": "En coches históricos prestados, hasta %s cada uno.",
+ "Up to %s each.": "Hasta %s cada uno."
 }

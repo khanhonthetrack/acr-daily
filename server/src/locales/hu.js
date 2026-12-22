@@ -4256,7 +4256,7 @@ export default {
  "The dealer": "A kereskedő",
  "The dealer gets a limited number of new cars each season.": "A szalon minden szezonban korlátozott számú új autót kap.",
  "Packs": "Csomagok",
- "A pack can contain a car, discounts, cash or a better sponsor contract. You buy packs with career money, never real money. Higher tiers pay more and get more.": "Egy csomagban lehet autó, kedvezmény, készpénz vagy jobb szponzori szerződés. Csomagot karrierpénzből veszel, soha nem valódi pénzből. A magasabb szintek többet fizetnek és többet kapnak.",
+ "A pack can contain a car, discounts, cash or a better sponsor contract. You buy packs with career money, never real money. Packs are the same in every tier.": "Egy csomagban lehet autó, kedvezmény, készpénz vagy jobb szponzori szerződés. Csomagot karrierpénzből veszel, soha nem valódi pénzből. A csomagok minden szinten ugyanolyanok.",
  "Amounts are for Rookie. Cars: {0} % new, {1} % used, {2} % wrecks. A Rookie's car is from: {3}. Higher tiers get better cars more often. Cards are used automatically.": "Az összegek a Rookie-ra vonatkoznak. Autók: {0} % új, {1} % használt, {2} % roncs. Egy Rookie autója innen jön: {3}. A magasabb szintek gyakrabban kapnak jobb autót. A kártyák automatikusan felhasználódnak.",
  "Used cars from other drivers and from the auction house. You can sell your own cars here.": "Használt autók más versenyzőktől és az aukciósháztól. Itt eladhatod a saját autóidat.",
  "Bidding starts at half of the low estimate.": "A licit az alsó becslés felénél kezdődik.",

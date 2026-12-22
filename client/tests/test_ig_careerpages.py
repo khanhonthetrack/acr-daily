@@ -561,7 +561,7 @@ class Actions(unittest.TestCase):
         node = ig_career.page(ig)
         self.assertEqual(ingamekit.check(node), [])
         words = texts(node)
-        for w in ('BRONZE', 'SILVER', 'GOLD', 'ALWAYS', '15 %', '50 %', '52 %'):
+        for w in ('BRONZE', 'SILVER', 'GOLD', '75 %', '15 %', '50 %', '52 %'):
             self.assertIn(w, words, 'every pack with its odds')
         for k in ('bronze', 'silver', 'gold'):
             self.assertIn('career.pack:%s' % k, json.dumps(node))
@@ -1081,7 +1081,7 @@ class Shops(unittest.TestCase):
         self.assertEqual(ig.m['career']['cmp'], ['Peugeot208Rally4', 'MiniCooperS1275'])
         node = self.draw(ig)
         words = seen(node)
-        for w in ('COMPARE', 'PEUGEOT 208 RALLY4', 'MINI COOPER S 1275', '2 OF 40', '39 OF 40', '2 OF 3'):
+        for w in ('COMPARE', 'PEUGEOT 208 RALLY4', 'MINI COOPER S 1275', '2 OF 1000', '199 OF 200', '2 OF 3'):
             self.assertIn(w, words)
         ig_career.click(ig, 'dcar', '')
         self.assertIn('COMPARE', seen(self.draw(ig)), 'on the grid too')

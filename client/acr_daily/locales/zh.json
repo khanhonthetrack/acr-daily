@@ -4103,5 +4103,9 @@
   "Start money: %s": "启动资金：%s",
   "Groups of %d, made by the daily ranking each season.": "每组 %d 人，每个赛季按每日赛段排名分组。",
   "Until Season 1 starts on %s you have what you earn: your licence medals and the Warm-Up. Then you get your start money: %s in Rookie, more if your place in the daily ranking puts you in a higher tier (up to %s in World).": "第 1 赛季于 %s 开始前，你只有自己赚的钱：执照奖牌和热身赛。之后你会拿到启动资金：Rookie 为 %s，每日赛段排名让你进入更高级别则更多（World 最高 %s）。",
-  "WEEKEND": "周末"
+  "WEEKEND": "周末",
+ "Off your Service Park time.": "用于抵扣维修区时间费用。",
+ "Off recovery trucks, up to %s each.": "救援车抵扣，每次最多 %s。",
+ "Off borrowed historic cars, up to %s each.": "借用历史赛车抵扣，每次最多 %s。",
+ "Up to %s each.": "每场最多 %s。"
 }

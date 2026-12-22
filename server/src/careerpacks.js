@@ -8,8 +8,8 @@
 // first (the user, 17 Dec 2026: "One may not have enough money to buy a car").
 
 import { CARS } from './cars.js';
-import { CARDS, carFitsChamp, carRating, carsOfChamp, carTier, GRADES, guidePrice, PACK_CARS, PACKS, AUCTION, repairQuote, seasonAt, tierIndex,
-  tierOf, TIERS, weekIndex } from './careerdata.js';
+import { CARDS, carFitsChamp, carRating, carsOfChamp, carTier, GRADES, guidePrice, PACK_CARS, PACKS, AUCTION, repairQuote, seasonAt,
+  TIERS, weekIndex, worthOfCard } from './careerdata.js';
 import { carName, epochOf, eur, newsStmt, tierOfChamp } from './careerhooks.js';
 import { loanBackStmts } from './careerauction.js';
 
@@ -28,37 +28,34 @@ function pickOf(weights, rand) {
 }
 const between = (rand, lo, hi) => Math.round(lo + (hi - lo) * rand());
 
-/** A pack's car for a driver of a tier: {kind: 'car', grade, car, state, condition, rounds, km, origin, batchBack}. */
-export function drawCar(tierId, rand = chance) {
-  const ti = +pickOf(PACK_CARS.tier[tierId], rand);
+/** A pack's car: {kind: 'car', grade, up (tiers above Rookie), car, state, condition, rounds, km, origin, batchBack}. */
+export function drawCar(rand = chance) {
+  const ti = +pickOf(PACK_CARS.tier, rand), up = ti;
   const pool = carsOfChamp(`${TIERS[ti].id}-${rand() < 0.5 ? 'm' : 'h'}`).map((x) => x.id);   // (its championship's cars, or its historic class's)
-  const car = pool[Math.floor(rand() * pool.length)], state = pickOf(PACK_CARS.state, rand), up = ti - tierIndex(tierId);
-  const grade = up > 0 || state === 'works' || (state === 'new' && !up) ? 'epic' : state === 'wreck' || up < -1 ? 'common' : 'rare';
+  const car = pool[Math.floor(rand() * pool.length)], state = pickOf(PACK_CARS.state, rand);
+  const grade = up > 0 || state === 'works' || (state === 'new' && !up) ? 'epic' : state === 'wreck' ? 'common' : 'rare';
   if (state === 'new') return { kind: 'car', grade, up, car, state, condition: {}, rounds: 0, km: 0, origin: 'dealer', batchBack: 0 };
   const life = { wreck: [3, 40], worn: [45, 85], good: [85, 99], works: [92, 100] }[state];
   const condition = Object.fromEntries(['Engine', 'GearBox', 'Radiator'].map((p) => [p, between(rand, ...life)]).filter(([, v]) => v < 100));
   return { kind: 'car', grade, up, car, state, condition,
     rounds: between(rand, ...PACK_CARS.rounds), km: between(rand, 400, 4200), origin: state === 'works' ? 'works' : 'house', batchBack: 1 + Math.floor(rand() * 3) };
 }
-/** A card of a grade, at a tier's prices: {kind, grade, pct, left, amount}. */
-export function drawCard(grade, tierId, rand = chance) {
-  const c = CARDS[grade][Math.floor(rand() * CARDS[grade].length)], m = tierOf(tierId).m;
-  return { grade, ...c, ...(c.amount ? { amount: c.amount * m } : {}), ...(['garage', 'dealer'].includes(c.kind) ? { left: c.left * m } : {}) };
-}
-/** A pack's cards, the car last (what the opening builds up to). */
-export function drawPack(key, tierId, rand = chance) {
+/** A card of a grade: {kind, grade, pct, left, amount}. */
+export const drawCard = (grade, rand = chance) => ({ grade, ...CARDS[grade][Math.floor(rand() * CARDS[grade].length)] });
+/** A pack's cards, the car last (what the opening builds up to). The same odds whoever opens it. */
+export function drawPack(key, rand = chance) {
   const p = PACKS.find((x) => x.key === key);
-  const car = rand() < p.car ? drawCar(tierId, rand) : null;
+  const car = rand() < p.car ? drawCar(rand) : null;
   const grades = Array.from({ length: p.cards - (car ? 1 : 0) }, () => pickOf(p.odds, rand));
   if (p.sure && !grades.some((g) => GRADES.indexOf(g) >= GRADES.indexOf(p.sure))) grades[grades.length - 1] = p.sure;
   grades.sort((a, b) => GRADES.indexOf(a) - GRADES.indexOf(b));
-  return [...grades.map((g) => drawCard(g, tierId, rand)), ...(car ? [car] : [])];
+  return [...grades.map((g) => drawCard(g, rand)), ...(car ? [car] : [])];
 }
 
 const hundred = (x) => Math.round(x / 100) * 100;
 /** A card as it is shown: with a car's name, class, rating, guide price, the house's price at once and the bill to mend it. */
 function cardOut(c) {
-  if (c.kind !== 'car') return c;
+  if (c.kind !== 'car') return { ...c, ...worthOfCard(c) };
   const guide = guidePrice({ car: c.car, condition: c.condition, rounds: c.rounds, origin: c.origin });
   return { ...c, name: carName(c.car), cls: (CARS.find((x) => x.id === c.car) || {}).cls || null, tier: carTier(c.car), rating: carRating(c.car, c.condition), guide, house: hundred(guide * AUCTION.houseShare), bill: repairQuote(c.condition, null, carTier(c.car)).total };
 }
@@ -67,13 +64,13 @@ function cardOut(c) {
 export async function buyPack(env, d, b, now, driving, rand = chance) {
   const sid = d.steam_id, p = PACKS.find((x) => x.key === String(b.pack || ''));
   if (!p) return { error: 'no such pack', status: 404 };
-  const tier = tierOfChamp(d.champ), price = p.price * tierOf(tier).m, season = seasonAt(now, epochOf(env)).index, week = weekIndex(now, epochOf(env));
+  const price = p.price, season = seasonAt(now, epochOf(env)).index, week = weekIndex(now, epochOf(env));
   const [{ results: [w] }, { results: [m] }] = await env.DB.batch([
     env.DB.prepare('SELECT COUNT(*) AS n FROM career_packs WHERE steam_id = ? AND week = ?').bind(sid, week),
     env.DB.prepare(`SELECT (SELECT COALESCE(SUM(amount), 0) FROM career_ledger WHERE steam_id = ?1)
       - (SELECT COALESCE(SUM(top), 0) FROM career_auctions WHERE top_sid = ?1 AND state = 'open') AS free`).bind(sid)]);
   if (m.free < price) return { error: `not enough money: the pack is ${eur(price)}, you have ${eur(Math.max(0, m.free))}`, status: 402 };
-  const cards = drawPack(p.key, tier, rand);
+  const cards = drawPack(p.key, rand);
   const ref = `pack:${week}:${w.n + 1}`, note = `${p.name} pack`;
   const cash = cards.filter((c) => c.kind === 'cash').reduce((a, c) => a + c.amount, 0);
   const car = cards.find((c) => c.kind === 'car');
@@ -119,25 +116,28 @@ export function cardWords(c) {
   if (c.kind === 'car') return `a ${carName(c.car)} (${STATE_WORDS[c.state]})`;
   if (c.kind === 'garage') return `${c.pct} % off garage repairs (up to ${eur(c.left)})`;
   if (c.kind === 'dealer') return `${c.pct} % off a new car (up to ${eur(c.left)})`;
-  if (c.kind === 'service') return `${c.left} free Service Park minutes`;
-  if (c.kind === 'truck') return c.left === 1 ? 'a free recovery truck' : `${c.left} free recovery trucks`;
-  if (c.kind === 'borrow') return `a historic car borrowed for nothing, ${c.left === 1 ? 'once' : `${c.left} times`}`;
-  return `the sponsor's pay +${c.pct} % for ${c.left === 1 ? 'a rally' : `${c.left} rallies`}`;
+  const w = worthOfCard(c);
+  if (c.kind === 'service') return `${eur(w.save)} off the Service Park`;
+  if (c.kind === 'truck') return `${eur(w.each)} off ${c.left === 1 ? 'a recovery truck' : `each of ${c.left} recovery trucks`}`;
+  if (c.kind === 'borrow') return `${eur(w.each)} off borrowing a historic car, ${c.left === 1 ? 'once' : `${c.left} times`}`;
+  return `the sponsor's pay +${c.pct} % for ${c.left === 1 ? 'a rally' : `${c.left} rallies`} (up to ${eur(w.each)} each)`;
 }
 
-/** The packs' rules as everyone sees them: each pack's price in Rookie, its cards and the odds. */
-export const packsOut = () => ({ grades: GRADES, packs: PACKS, cards: CARDS, cars: PACK_CARS });
+/** The packs' rules as everyone sees them: each pack's price, its cards and the odds. (cars.tier by the driver's tier: the
+ *  same for each, the shape the first test builds of 0.2.26 read.) */
+export const packsOut = () => ({ grades: GRADES, packs: PACKS,
+  cards: Object.fromEntries(Object.entries(CARDS).map(([g, cs]) => [g, cs.map((c) => ({ ...c, ...worthOfCard(c) }))])),
+  cars: { ...PACK_CARS, tier: Object.fromEntries(TIERS.map((t) => [t.id, PACK_CARS.tier])) } });
 
 /** A driver's last pack: the statement. */
 export const lastPackStmt = (env, sid) => env.DB.prepare('SELECT id, pack, price, cards, opened FROM career_packs WHERE steam_id = ? ORDER BY id DESC LIMIT 1').bind(sid);
-/** The store as a driver sees it: {packs: [{key, name, price}], tier, perks (the cards in hand), last (the pack opened last,
+/** The store as a driver sees it: {packs: [{key, name, price}], perks (the cards in hand), last (the pack opened last,
  *  its cards)}. last: its row (lastPackStmt) or undefined. */
 export function storeOut(d, perks, last) {
-  const tier = tierOfChamp(d.champ), m = tierOf(tier).m;
   return {
-    packs: PACKS.map((p) => ({ key: p.key, name: p.name, price: p.price * m })), tier,
+    packs: PACKS.map((p) => ({ key: p.key, name: p.name, price: p.price })), tier: tierOfChamp(d.champ),
     perks: perks.map((p) => ({ id: p.id, kind: p.kind, grade: p.grade, pct: p.pct, left: p.kind === 'service' ? Math.floor(p.left / 60) : p.left,
-      full: p.kind === 'service' ? p.full / 60 : p.full })).filter((p) => p.left > 0),
+      full: p.kind === 'service' ? p.full / 60 : p.full })).filter((p) => p.left > 0).map((p) => ({ ...p, ...worthOfCard(p) })),
     last: last ? { id: last.id, pack: last.pack, price: last.price, at: last.opened, cards: JSON.parse(last.cards).map(cardOut) } : null,
   };
 }

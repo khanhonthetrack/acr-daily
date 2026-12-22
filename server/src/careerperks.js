@@ -2,9 +2,10 @@
 // each, and how a bill is paid with them. A card is used by itself at the next bill or rally it is for, and a card that
 // saves money lasts until it has saved all it can, so none is wasted on a small bill:
 //   garage, dealer   pct % off the garage's bills / a new car, until `left` € are saved
-//   service          `left` seconds free at a Service Park
-//   truck, borrow    `left` times: the recovery truck / a borrowed historic car's event for nothing
-//   contract         the next `left` rallies started after it and finished: the sponsor pays pct % more
+//   service          `left` seconds at a Service Park, at Rookie's rate (a dearer tier's minute takes more of them)
+//   truck, borrow    `left` times: so much off the recovery truck / a borrowed historic car's event (all of it in Rookie)
+//   contract         the next `left` rallies started after it and finished: the sponsor pays pct % more, to a most
+//   (what one use is worth at most, the same in every tier: careerdata.js CARD_WORTH)
 // No imports of the career's other files: src/careerhooks.js and src/career.js both use it.
 
 /** A driver's cards with something left, the best first. */

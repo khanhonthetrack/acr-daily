@@ -4256,7 +4256,7 @@ export default {
  "The dealer": "经销商",
  "The dealer gets a limited number of new cars each season.": "经销商每个赛季的新车数量有限。",
  "Packs": "卡包",
- "A pack can contain a car, discounts, cash or a better sponsor contract. You buy packs with career money, never real money. Higher tiers pay more and get more.": "卡包可能包含一辆车、折扣、现金或更好的赞助合同。你用生涯资金购买卡包，绝不用真钱。级别越高，花得越多，得到的也越多。",
+ "A pack can contain a car, discounts, cash or a better sponsor contract. You buy packs with career money, never real money. Packs are the same in every tier.": "卡包可能包含一辆车、折扣、现金或更好的赞助合同。你用生涯资金购买卡包，绝不用真钱。所有级别的卡包都一样。",
  "Amounts are for Rookie. Cars: {0} % new, {1} % used, {2} % wrecks. A Rookie's car is from: {3}. Higher tiers get better cars more often. Cards are used automatically.": "金额以 Rookie 为准。车辆：{0} % 新车，{1} % 二手，{2} % 残骸。Rookie 的车来自：{3}。级别越高，越常得到好车。卡会自动使用。",
  "Used cars from other drivers and from the auction house. You can sell your own cars here.": "来自其他车手和拍卖行的二手车。你可以在这里出售自己的车。",
  "Bidding starts at half of the low estimate.": "起拍价为低估价的一半。",

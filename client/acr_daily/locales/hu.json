@@ -4103,5 +4103,9 @@
   "Start money: %s": "Induló pénz: %s",
   "Groups of %d, made by the daily ranking each season.": "%d fős csoportok, minden szezonban a napi szakaszok ranglistája szerint.",
   "Until Season 1 starts on %s you have what you earn: your licence medals and the Warm-Up. Then you get your start money: %s in Rookie, more if your place in the daily ranking puts you in a higher tier (up to %s in World).": "Amíg az 1. szezon el nem indul (%s), annyid van, amennyit keresel: a licencérmeid és a Warm-Up. Utána megkapod az induló pénzed: %s a Rookie-ban, több, ha a napi szakaszok ranglistáján elért helyed magasabb szintre helyez (a World-ben akár %s).",
-  "WEEKEND": "HÉTVÉGE"
+  "WEEKEND": "HÉTVÉGE",
+ "Off your Service Park time.": "Kedvezmény a szervizpark idejére.",
+ "Off recovery trucks, up to %s each.": "Kedvezmény az autómentőkre, egyenként legfeljebb %s.",
+ "Off borrowed historic cars, up to %s each.": "Kedvezmény a kölcsönzött történelmi autókra, egyenként legfeljebb %s.",
+ "Up to %s each.": "Egyenként legfeljebb %s."
 }

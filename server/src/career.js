@@ -17,7 +17,7 @@ import { CAREER, CHAMPS, champMoved, champOf, carFitsChamp, carsOfChamp, careerW
   partWords, patchUp, PRICES, prizeOf, promotionOf, purseOf, recoveryOf, repairQuote, ROTATIONS, seasonAt, seasonByIndex, seeded, SPONSORS,
   targetOf, tierIndex, tierOf, TIERS, weekIndex, serviceRate,
   champsOfTier, carsOfTier, HISTORIC, PYRAMID, placesOf, rentPrice, shareOf, START_MONEY, rallyAt, rallyName, rallyWindow, routeLoops, routeSlots, ROUTE_LOOPS, AUCTION, carTier, PRODUCTION,
-  runOf, OFF_WEEKS, opensAt, repairTier, sideCalendar, sideName, sidePay, SIDES, FINALE_POINTS, FINALE_POWER, FINALE_LOOP, finaleSlots,
+  runOf, CARD_WORTH, OFF_WEEKS, opensAt, repairTier, sideCalendar, sideName, sidePay, SIDES, FINALE_POINTS, FINALE_POWER, FINALE_LOOP, finaleSlots,
   carRating, isFinale, licenceM, offSeasonOf, inOffSeason, dealSeason, GROUPS, groupsFor, groupName, dealGroups, HOUSE_STORIES,
   PRESEASON, preseasonPay } from './careerdata.js';
 import { makePreseason, preseasonOut } from './careerpreseason.js';
@@ -428,7 +428,7 @@ export async function settleRound(env, round, now) {
         // a better contract from a pack: the sponsor's pay and its %, for a rally started with the card in hand
         const deal = (deals.get(sid) || []).find((k) => k.created <= r.started);
         if (deal) {
-          pays.push({ kind: 'bonus', amount: Math.round(sum * deal.pct / 100), ref: `bonus:${ev.id}`, note: `the sponsor's pay +${deal.pct} %` });
+          pays.push({ kind: 'bonus', amount: Math.round(Math.min(sum, CARD_WORTH.contract) * deal.pct / 100), ref: `bonus:${ev.id}`, note: `the sponsor's pay +${deal.pct} %` });
           stmts.push(...useStmts(env, sid, [{ id: deal.id, n: 1 }], now, `bonus:${ev.id}`));
         }
       }

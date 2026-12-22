@@ -4103,5 +4103,9 @@
   "Start money: %s": "スタート資金：%s",
   "Groups of %d, made by the daily ranking each season.": "%d人のグループ、毎シーズンデイリーのランキングで編成。",
   "Until Season 1 starts on %s you have what you earn: your licence medals and the Warm-Up. Then you get your start money: %s in Rookie, more if your place in the daily ranking puts you in a higher tier (up to %s in World).": "シーズン1が%sに始まるまでは、稼いだ分だけ：ライセンスのメダルとウォームアップ。その後スタート資金が入ります：Rookie で %s、デイリーのランキング順位で上のティアに入ればさらに多く（World で最大 %s）。",
-  "WEEKEND": "週末"
+  "WEEKEND": "週末",
+ "Off your Service Park time.": "サービスパークの作業時間が割引。",
+ "Off recovery trucks, up to %s each.": "レッカー車が割引。1回につき最大 %s。",
+ "Off borrowed historic cars, up to %s each.": "ヒストリックカーのレンタルが割引。1回につき最大 %s。",
+ "Up to %s each.": "1回につき最大 %s。"
 }

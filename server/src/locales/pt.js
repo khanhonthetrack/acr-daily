@@ -4292,7 +4292,7 @@ export default {
  "The dealer": "A concessionária",
  "The dealer gets a limited number of new cars each season.": "A concessionária recebe um número limitado de carros novos a cada temporada.",
  "Packs": "Pacotes",
- "A pack can contain a car, discounts, cash or a better sponsor contract. You buy packs with career money, never real money. Higher tiers pay more and get more.": "Um pacote pode ter um carro, descontos, dinheiro ou um contrato de patrocínio melhor. Você compra pacotes com dinheiro da carreira, nunca com dinheiro real. Níveis mais altos pagam mais e ganham mais.",
+ "A pack can contain a car, discounts, cash or a better sponsor contract. You buy packs with career money, never real money. Packs are the same in every tier.": "Um pacote pode ter um carro, descontos, dinheiro ou um contrato de patrocínio melhor. Você compra pacotes com dinheiro da carreira, nunca com dinheiro real. Os pacotes são iguais em todos os níveis.",
  "Amounts are for Rookie. Cars: {0} % new, {1} % used, {2} % wrecks. A Rookie's car is from: {3}. Higher tiers get better cars more often. Cards are used automatically.": "Valores para o Rookie. Carros: {0} % novos, {1} % usados, {2} % sucatas. O carro de um Rookie é um destes: {3}. Níveis mais altos ganham carros melhores com mais frequência. As cartas são usadas automaticamente.",
  "Used cars from other drivers and from the auction house. You can sell your own cars here.": "Carros usados de outros pilotos e da casa de leilões. Você pode vender seus próprios carros aqui.",
  "Bidding starts at half of the low estimate.": "Os lances começam na metade da estimativa mínima.",

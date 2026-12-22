@@ -623,16 +623,16 @@ export const HOUSE_STORIES = { barn: 'barn find', writeoff: 'write-off', works: 
 // some better contract, you name it. Its for fun". Career euros only (never bought with real money, nor ACR Daily's
 // credits), the odds shown on every pack. No limit on them, and no car needed first: a pack may be how a driver without the
 // money for a car gets one (the user, 17 Dec 2026: "Why limit? One may not have enough money to buy a car. Or lets put much
-// more money on packs, make them much more expensive"). A pack's price and its cards are x the tier's M; on average a pack
-// gives back less than it costs (test/careerpacks.test.mjs), so it is a gamble and never a way to make money.
-// car: the chance that one of the cards is a car; odds: the other cards' grades; sure: one card of this grade at least.
+// more money on packs, make them much more expensive"). The same for every tier, price, cards and odds (the user, 22 Dec
+// 2026: "Opening packs shouldnt depend on what class you are in!"); on average a pack gives back less than it costs (test/careerpacks.test.mjs), so it is a gamble and never a way to make money.
+// car: the chance that one of the cards is a car (gold: not always, the user, 22 Dec 2026); odds: the other cards' grades; sure: one card of this grade at least.
 export const PACKS = [
   { key: 'bronze', name: 'Bronze', price: 5000, cards: 2, car: 0.15, odds: { common: 80, rare: 18, epic: 2 }, sure: null },
   { key: 'silver', name: 'Silver', price: 12000, cards: 3, car: 0.5, odds: { common: 54, rare: 40, epic: 6 }, sure: 'rare' },
-  { key: 'gold', name: 'Gold', price: 25000, cards: 5, car: 1, odds: { common: 30, rare: 52, epic: 18 }, sure: null },
+  { key: 'gold', name: 'Gold', price: 25000, cards: 5, car: 0.75, odds: { common: 30, rare: 52, epic: 18 }, sure: null },
 ];
 export const GRADES = ['common', 'rare', 'epic'];
-// The cards. left: € x M it can save in all (garage, dealer), free minutes (service), or how many times it works (truck,
+// The cards. left: € it can save in all (garage, dealer), free minutes (service), or how many times it works (truck,
 // borrow, contract); pct: how much it takes off, or adds. Each is used by itself, at the next bill or rally it is for.
 export const CARDS = {
   common: [
@@ -658,17 +658,18 @@ export const CARDS = {
     { kind: 'contract', pct: 100, left: 3 },
   ],
 };
+/** What one use of a card is worth at most, in €, whatever the driver's tier: a Service Park minute, a truck, a borrowed
+ *  car's event, the sponsor's pay a contract's % is of. Rookie's own prices, so there each is all of it; without a most, a
+ *  World driver (x 16) got a pack's price back three times over in trucks and sponsor money. */
+export const CARD_WORTH = { service: serviceRate('rookie'), truck: recoveryOf('rookie'), borrow: ECON.rentMax,
+  contract: ((p) => p.finish + p.target + p.rival)({ finish: finishPay('rookie'), target: 1000, rival: 750 }) };   // (the Fair offer's)
+/** What a card (of the rules, a pack or a hand; service in minutes) can save or pay in all: {save, each}, or {} (cash, garage, dealer say it). */
+export const worthOfCard = (c) => (!CARD_WORTH[c.kind] ? {} : ((each) => ({ each, save: Math.round(each * c.left) }))(
+  c.kind === 'contract' ? Math.round(CARD_WORTH.contract * c.pct / 100) : CARD_WORTH[c.kind]));
 // A pack's car: any car of the game (the user, 17 Dec 2026: "Cars from packs should either be used or new. Historic or
-// modern. Random"): its tier by the driver's own (weights, Rookie to World: mostly near it, a World car in a Rookie's pack
-// 1 in 500), modern or historic evenly, then new or used: worn, a wreck, in good shape or ex-works.
+// modern. Random"): its tier by weights (Rookie to World, the same for every driver: a World car is 1 in 500), modern or historic evenly, then new or used: worn, a wreck, in good shape or ex-works.
 export const PACK_CARS = {
-  tier: {
-    rookie: [75, 20, 4, 0.8, 0.2],
-    club: [30, 46, 19, 4, 1],
-    national: [10, 27, 43, 16, 4],
-    continental: [5, 12, 27, 38, 18],
-    world: [2, 5, 13, 30, 50],
-  },
+  tier: [75, 20, 4, 0.8, 0.2],
   state: { new: 35, works: 4, good: 11, worn: 25, wreck: 25 },
   rounds: [4, 24],                                    // (a used one's rallies)
 };

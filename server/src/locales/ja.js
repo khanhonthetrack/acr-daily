@@ -4256,7 +4256,7 @@ export default {
  "The dealer": "ディーラー",
  "The dealer gets a limited number of new cars each season.": "ディーラーに入る新車はシーズンごとに台数限定です。",
  "Packs": "パック",
- "A pack can contain a car, discounts, cash or a better sponsor contract. You buy packs with career money, never real money. Higher tiers pay more and get more.": "パックには車、割引、現金、スポンサー契約アップが入っています。パックはキャリア資金で買い、リアルマネーは使いません。上のティアほど高く、中身も多くなります。",
+ "A pack can contain a car, discounts, cash or a better sponsor contract. You buy packs with career money, never real money. Packs are the same in every tier.": "パックには車、割引、現金、スポンサー契約アップが入っています。パックはキャリア資金で買い、リアルマネーは使いません。パックはどのティアでも同じです。",
  "Amounts are for Rookie. Cars: {0} % new, {1} % used, {2} % wrecks. A Rookie's car is from: {3}. Higher tiers get better cars more often. Cards are used automatically.": "金額は Rookie のものです。車：新品 {0} %、中古 {1} %、廃車 {2} %。Rookie の車は次から：{3}。上のティアほど良い車がよく出ます。カードは自動で使われます。",
  "Used cars from other drivers and from the auction house. You can sell your own cars here.": "他のドライバーとオークションハウスからの中古車。自分の車もここで売れます。",
  "Bidding starts at half of the low estimate.": "入札は低い見積り額の半分から始まります。",

@@ -328,7 +328,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   const brands = R.sponsors.map((x) => `<div class="sp" style="--c:${esc(x.color)}">${art(`sponsor-${x.key}`, x.name)}<b>${esc(x.name)}</b>
     <div class="q">${esc(t('From {0}', tierName[x.tier]))}</div></div>`).join('');
 
-  // the dealer's packs: the three, their price in Rookie and whether a car is in them (their odds and every card: the
+  // the dealer's packs: the three, their price and whether a car is in them (their odds and every card: the
   // store's to tell, in the app; the user, 21 Dec 2026, of the prices on this page: "this info can be found in the dealer")
   const PC = { bronze: '#C8814A', silver: '#C9CED6', gold: '#FFD60A' };
   // the packs as they are in the game: their own art (tools/career_art/packs.cjs), from the repository as the site's
@@ -338,7 +338,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   const packs = R.store.packs.map((p, i) => `<div class="pkw" style="--c:${PC[p.key]};--d:${i * 0.4}s">
     <img class="pkimg" src="${esc(PA)}/pack-${esc(p.key)}.png" alt="${esc(t(p.name))}" loading="lazy">
     <div class="pkn">${esc(t(p.name))}</div><div class="pkc">${esc(t('{0} cards', p.cards))}</div>
-    <div class="pkf"><span><i>${esc(t('Price in Rookie'))}</i><b>${eur(p.price)}</b></span><span><i>${esc(t('A car in it'))}</i><b>${p.car >= 1 ? esc(t('always')) : pct(p.car)}</b></span></div></div>`).join('');
+    <div class="pkf"><span><i>${esc(t('Price'))}</i><b>${eur(p.price)}</b></span><span><i>${esc(t('A car in it'))}</i><b>${p.car >= 1 ? esc(t('always')) : pct(p.car)}</b></span></div></div>`).join('');
   // the cards in them: each grade's frame with one of its pictures
   const CARD_ICON = { common: 'cash', rare: 'garage', epic: 'contract' };
   const GN = { common: t('Common'), rare: t('Rare'), epic: t('Epic') };
@@ -513,7 +513,7 @@ export function careerPage(env, now = Date.now(), on = true) {
 
   <div class="tp" id="t-packs">
   <section class="sec"><h2>${esc(t('Packs'))}</h2>
-    <p class="lead">${esc(t('A pack can contain a car, discounts, cash or a better sponsor contract. You buy packs with career money, never real money. Higher tiers pay more and get more.'))}</p>
+    <p class="lead">${esc(t('A pack can contain a car, discounts, cash or a better sponsor contract. You buy packs with career money, never real money. Packs are the same in every tier.'))}</p>
     <div class="packs">${packs}</div>
     <div class="cards3">${inPacks}</div></section></div>
 
