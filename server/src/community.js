@@ -764,7 +764,7 @@ const STEBLEJ_ITEMS = [
     sha256: '94f9cf501af6cf02a5e8101c00ae321bc3c8e6f4c57bf02723ea0e71848f4d90' }, 'TK5lwb7Q#bDdpE74zMjHXTT0ihf1vZ5OwFN0XA3xpMv3_k0ePTMc'),
   steblej('goworow-gravel', 'Goworów Gravel', '14.5', 'Gravel', 'The road of Goworów on gravel, between fields and rows of trees, with '
     + 'pace notes.', 'AcrXsLf27xd53532de', { name: 'acrp_goworow_acr_grawel (5).tcacr', size: 2120312401,
-    sha256: '0f77a221ff94e7d0d91ed2df1a6a93e18613a2ceb5926c447bf2b112a2bc1da1' }, 'MEGA_LINK_NEEDED', TCACR_FILE_APP),
+    sha256: '0f77a221ff94e7d0d91ed2df1a6a93e18613a2ceb5926c447bf2b112a2bc1da1' }, 'Ha4w3QiY#oafAWpArptKqglilvwuiZXzKc7lr3EkrCV3k6v60Vmk', TCACR_FILE_APP),
 ];
 
 export const COMMUNITY = [

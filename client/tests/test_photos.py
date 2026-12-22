@@ -29,7 +29,7 @@ MAKER_SHOTS = {'balti-fafe': ('Balti Racing', 'https://www.patreon.com/cw/BaltiR
                'balti-ouninpohja': ('Balti Racing', 'https://www.patreon.com/cw/BaltiRacingTracks'),
                'lari-laukaa': ('Lari Hoppula', 'https://acr.lari.dev/'),
                'acrp-goworow': ('Marcin Steblej', 'https://mega.nz/file/eWJFDYwI#kmYHmA6vlVfhnWMUeGrE8Xg2aEcZV7Mc1o56pn7cRPM'),
-               'acrp-goworow-gravel': ('Marcin Steblej', 'https://mega.nz/file/MEGA_LINK_NEEDED'),
+               'acrp-goworow-gravel': ('Marcin Steblej', 'https://mega.nz/file/Ha4w3QiY#oafAWpArptKqglilvwuiZXzKc7lr3EkrCV3k6v60Vmk'),
                'acrp-spalona': ('Marcin Steblej', 'https://mega.nz/file/jCZUSJzB#cCuduT3xBXamWZSdBbZuTwpaF1fQfA_KiUGJZXMnqgc'),
                'acrp-spalona-1983': ('Marcin Steblej', 'https://mega.nz/file/TK5lwb7Q#bDdpE74zMjHXTT0ihf1vZ5OwFN0XA3xpMv3_k0ePTMc')}
 PARTS += tuple(MAKER_SHOTS)
