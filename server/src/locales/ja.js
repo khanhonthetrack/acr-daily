@@ -4468,5 +4468,9 @@ export default {
  "Compare up to 3 cars.": "最大 3 台まで比較できます。",
  "{0} of 3 cars to compare": "比較中 {0} / 3 台",
  "Stock": "在庫",
- "you can watch up to {0} cars": "ウォッチできるのは {0} 台までです"
+ "you can watch up to {0} cars": "ウォッチできるのは {0} 台までです",
+ "HOME has a CAREER tile with two parts: Road to Pro and Licences. PRACTICE is now SCHOOL and opens the school's page directly.": "ホームにキャリアのタイルを追加。中はプロへの道とライセンスの2つ。練習はスクールになり、スクールのページが直接開きます。",
+ "The tests, their stages and the medal times may still change.": "テスト、そのステージ、メダルタイムはまだ変わる可能性があります。",
+ "In ACR Daily: SCHOOL. Pick the car, set the weather and time in the school's WEATHER & TIME, then drive the run from its START arch.": "ACR Dailyで：スクール。車を選び、スクールのWEATHER & TIMEで天候と時刻を設定して、STARTのアーチから走ります。",
+ "In ACR Daily: SCHOOL. Pick the car, any weather and time of day, then drive the run from its START arch. The board shows the weather and time of day of each time.": "ACR Daily で: スクール。車を選び、天候と時間帯は自由に、コースの START アーチから走ってください。ボードには各タイムの天候と時間帯が表示されます。"
 };

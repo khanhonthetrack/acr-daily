@@ -4150,5 +4150,9 @@
  "Done: you no longer watch the %s.": "Gotowe: już nie obserwujesz %s.",
  "GOOD: %d %% AND UP": "DOBRY: %d %% I WIĘCEJ",
  "WORN: %d TO %d %%": "ZUŻYTY: %d DO %d %%",
- "NEEDS WORK: UNDER %d %%": "DO NAPRAWY: PONIŻEJ %d %%"
+ "NEEDS WORK: UNDER %d %%": "DO NAPRAWY: PONIŻEJ %d %%",
+ "in the game: SCHOOL": "w grze: SZKOŁA",
+ "The tests, their stages and the medal times may still change.": "Testy, ich odcinki i czasy medalowe mogą się jeszcze zmienić.",
+ "Road to Pro and licences": "Droga do zawodowstwa i licencje",
+ "SAPPORO TEINE RALLY SCHOOL by Uzu Rally Lab.": "SAPPORO TEINE RALLY SCHOOL, autor: Uzu Rally Lab."
 }

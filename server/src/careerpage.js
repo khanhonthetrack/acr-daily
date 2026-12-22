@@ -246,7 +246,7 @@ table.cmp{table-layout:fixed;min-width:560px}table.cmp tr>th:first-child{width:1
 
 /** The page. now: the time (the season and its rallies drawn); on: CAREER open on the server (else: "opens soon"). */
 /** /career while CAREER is closed (CAREER_FROM empty or ahead; the user, 11 Dec 2026: "Career you can just write COMING
- *  SOON"): ROAD TO PRO coming soon, and LICENCES (/licences, a page of its own) open as a beta. */
+ *  SOON"): ROAD TO PRO coming soon, and LICENCES (/licences, a page of its own) open. */
 export function careerSoonPage() {
   return shell(t('Career') + ' · ACR Daily', `${CSS}
   <div class="cw">
@@ -254,7 +254,7 @@ export function careerSoonPage() {
     <div class="txt"><div class="kick">${esc(t('Career'))}</div>
       <h1>${esc(t('Road to Pro'))}<span>${esc(t('Coming soon'))}</span></h1>
       <p>${esc(t('Rally seasons with your own cars and money. Five tiers, Rookie to World.'))}</p>
-      <p style="margin-top:22px"><a class="btn" href="/licences">${esc(t('Licences'))} (${esc(t('beta'))}) ›</a></p>
+      <p style="margin-top:22px"><a class="btn" href="/licences">${esc(t('Licences'))} ›</a></p>
       <p style="font-size:14px;color:#a1a1aa">${esc(t('Licences are open now: 75 short tests, Rookie to World, in the app (CAREER › LICENCE).'))}</p></div></div>
   </div>`);
 }
@@ -434,7 +434,7 @@ export function careerPage(env, now = Date.now(), on = true) {
 
   return shell(t('Career') + ' · ACR Daily', `${CSS}
   <div class="cw">
-  <nav class="csub"><a class="on" href="/career">${esc(t('Career'))}</a><a href="/licences">${esc(t('Licences'))} (${esc(t('beta'))})</a></nav>
+  <nav class="csub"><a class="on" href="/career">${esc(t('Career'))}</a><a href="/licences">${esc(t('Licences'))}</a></nav>
   <div class="chero"><div class="bg" style="background-image:url(${shot})"></div>
     <div class="txt"><div class="kick">${esc(t('Career'))} · ${esc(s.name)} · ${esc(kick)}</div>
       <h1>${esc(t('Road to Pro'))}</h1>

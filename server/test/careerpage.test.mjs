@@ -93,10 +93,11 @@ test('/career (COMING SOON while closed) and /licences (a page of its own): serv
   assert.match(r, /href="\/licences"/);
   assert.doesNotMatch(r, /The ladder/);
   assert.equal((await get('/api/career')).status, 404);
-  // LICENCES: not under CAREER (no CAREER tabs), a beta; the old address goes there
+  // LICENCES: not under CAREER (no CAREER tabs), no longer a beta; the old address goes there
   const l = await (await get('/licences')).text();
   assert.doesNotMatch(l, /<nav class="csub">/);
-  assert.match(l, /class="beta"/);
+  assert.doesNotMatch(l, /class="lhero"[\s\S]*Beta/);
+  assert.doesNotMatch(r + l, /Licences<\/?[^>]*> ?\(beta\)|Licences \(beta\)/);
   const old = await get('/career/licences?lang=de');
   assert.equal(old.status, 301);
   assert.equal(old.headers.get('Location'), 'https://acrdaily.com/licences?lang=de');

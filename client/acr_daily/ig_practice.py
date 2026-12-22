@@ -1,6 +1,7 @@
-"""PRACTICE in the game (the user, 17 Dec 2026: "For career tile just write coming soon. Create a new tile called
-practice. Make 2 tiles. One is licences. One is the school."): two tiles, LICENCES (ig_career.py's licences page, as
-before) and the SCHOOL, SAPPORO TEINE RALLY SCHOOL (uzu's, school.py): its own mode, not a stage of the dailies.
+"""The SCHOOL in the game, SAPPORO TEINE RALLY SCHOOL (uzu's, school.py): its own mode, not a stage of the dailies. Its tab
+opens its page at once (the user, 22 Dec 2026: "Practice tab should just switch to school and go to school page directly";
+from 17 Dec it was PRACTICE, two tiles, LICENCES and the SCHOOL: LICENCES is CAREER's again, ig_career.py). The tab's key
+is still 'practice'.
 
 The SCHOOL page: what it is, whether it is in the game (school.state), how far its install is (the app's DOWNLOADS >
 TRACKS does it: downloading only in the app, the user 16 Dec 2026), START (the school's own card on the game's PROFILE
@@ -32,28 +33,9 @@ def _school(ig):
 
 
 def opened(ig):
-    lc = getattr(ig.app, 'licences', None)
-    if lc is not None:
-        try:
-            lc.refresh(force=True)
-        except Exception:
-            pass
     sc = _school(ig)
-    if sc is not None and _mem(ig).get('sub') == 'school':
+    if sc is not None:
         sc.refresh_who()
-
-
-# ---------------------------------------------------------------------- the two tiles
-def _face(photo, kick, title, lines, chip_words, chip_bg, w):
-    pic = picture(photo, w, MENU_H)
-    back = img(pic, w, MENU_H) if pic else size(box(None, bg=BLACK), w=w, h=MENU_H)
-    words = col(row(chip(chip_words, fg=BG, bg=chip_bg), sp(fill=1)),
-                sp(h=1, fill=1),
-                txt(kick, 16, 'bold', ACC_TEXT, sp=240, sh=True),
-                txt(title, 60, 'bold', WHITE, sh=True),
-                *[txt(x, 18, 'semi', SOFT, wrap=True, sh=True, pad=[0, 4, 0, 0]) for x in lines if x],
-                pad=[30, 24, 30, 26], al='f', va='f')
-    return stack(back, words)
 
 
 SIGN = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'photos', 'school-sign.png')
@@ -96,50 +78,13 @@ def school_art(w, h, sign_w=0.74, sign_top=0.16, dim=0.38, sign_x=None):
         return None
 
 
-def _school_face(lines, chip_words, chip_bg, w):
-    """The SCHOOL tile: its sign on the photo says what it is; under it whose it is and what is in it."""
-    art = school_art(w, MENU_H)
-    back = img(art, w, MENU_H) if art else size(box(None, bg=BLACK), w=w, h=MENU_H)
-    words = col(row(chip(chip_words, fg=BG, bg=chip_bg), sp(fill=1)),
-                sp(h=1, fill=1),
-                txt(_('PRACTICE') + '  ·  ' + _('BY %s') % school_mod.AUTHOR.upper(), 16, 'bold', ACC_TEXT, sp=240, sh=True),
-                *[txt(x, 18, 'semi', SOFT, wrap=True, sh=True, pad=[0, 4, 0, 0]) for x in lines if x],
-                pad=[30, 24, 30, 26], al='f', va='f')
-    return stack(back, words)
-
-
-def menu(ig):
-    w = int((PAGE_W - 24) / 2)
-    lc = getattr(ig.app, 'licences', None)
-    held = None
-    try:
-        held = lc.current() if lc is not None else None
-    except Exception:
-        held = None
-    if held:
-        state = _('YOUR LICENCE: %s') % str(held.get('name') or '').upper() + (' · ' + _('GOLD') if held.get('gold') else '')
-    else:
-        state = _('NO LICENCE YET: START WITH ROOKIE')
-    lic = _face('career-licence', _('PRACTICE'), _('LICENCES'),
-                [_('Five licences, Rookie to World: 75 short tests, one thing to learn each, a medal on every test of a '
-                   'licence to earn it.'), state], _('OPEN · BETA'), WHITE, w)
-    sc = _school(ig)
-    st = sc.state() if sc is not None else 'none'
-    school_state = {'ready': _('IN THE GAME'), 'update': _('UPDATE READY'), 'broken': _('INSTALL AGAIN')}.get(
-        st, _('NOT INSTALLED'))
-    # (COMING SOON unless this player has it: in the game, or its zip from the private link on this PC; the user, 17
-    # Dec 2026: "just write COMING SOON. But if someone actually has the zip from google drive they can click it")
-    open_ = soon_open(sc)
-    if open_:
-        sch = _school_face([_('Lessons, free drive with everyone, a daily leaderboard and daily tasks.'), school_state],
-                           _('NEW') if st in ('ready', 'update') else school_state, WHITE if st == 'ready' else 'FFD60A', w)
-    else:
-        sch = _school_face([_('Coming soon')], _('COMING SOON'), 'A1A1AA', w)
-    # (the tile opens the SCHOOL page: DRIVE, WATCH, SCHOOL DAILY, the tasks, the map and its signs; the user, 17 Dec
-    # 2026, "create a page for school")
-    return row(btn(tab_id(TAB, 'sub', 'licences'), c=lic, bg=BG, hov=ACC, p=[3, 3, 3, 3], fill=1),
-               sp(24),
-               btn(tab_id(TAB, 'go' if open_ else 'soon', 'school'), c=sch, bg=BG, hov=ACC, p=[3, 3, 3, 3], fill=1), va='t')
+def soon_page():
+    """The SCHOOL to a player without it: its sign on its photo, COMING SOON (the user, 17 Dec 2026: "just write COMING SOON.
+    But if someone actually has the zip from google drive they can click it")."""
+    art = school_art(PAGE_W, MENU_H, sign_w=0.42)
+    back = img(art, PAGE_W, MENU_H) if art else size(box(None, bg=BLACK), w=PAGE_W, h=MENU_H)
+    words = col(row(chip(_('COMING SOON'), fg=BG, bg='A1A1AA'), sp(fill=1)), sp(h=1, fill=1), pad=[30, 24, 30, 26], al='f', va='f')
+    return size(stack(back, words), w=PAGE_W, h=MENU_H)
 
 
 def soon_open(sc):
@@ -378,7 +323,6 @@ def school_page(ig):
         sc.refresh_who()
     m = _mem(ig)
     on = m.get('stab') if m.get('stab') in dict(SUBS) else 'today'
-    strip = row(link(tab_id(TAB, 'sub', 'menu'), '‹  ' + _('PRACTICE')), sp(fill=1), pad=[0, 0, 0, 12])
     roam = getattr(ig.app, 'roam', None)
     body = None
     try:
@@ -388,15 +332,12 @@ def school_page(ig):
             body = _map_signs(ig, roam) if on == 'map' else _today(ig, roam)
     except Exception:
         body = None
-    return col(strip, _hero(ig), size(_actions(ig, sc), pad=[0, 14, 0, 0]),
+    return col(_hero(ig), size(_actions(ig, sc), pad=[0, 14, 0, 0]),
                tabs(tab_id(TAB, 'stab'), SUBS, on, pad=[0, 22, 0, 16]), body)
 
 
 def page(ig):
-    sub = _mem(ig).get('sub', 'menu')
-    if sub == 'school':
-        return school_page(ig)
-    return col(kicker(_('Practice')), sp(h=10), menu(ig))
+    return school_page(ig) if soon_open(_school(ig)) else col(kicker(_('SCHOOL')), sp(h=10), soon_page())
 
 
 # ---------------------------------------------------------------------- the buttons
@@ -444,26 +385,13 @@ def watch_school(ig):
 def click(ig, action, arg):
     m = _mem(ig)
     sc = _school(ig)
-    to_school = action in ('go', 'tv', 'start', 'get') or (action == 'sub' and arg == 'school')
-    if action == 'soon' or (to_school and not soon_open(sc)):
+    if action in ('tv', 'start', 'get') and not soon_open(sc):
         ig.say(_('SCHOOL'), [_('Coming soon.')])
         return
-    if action == 'go':                                 # (the SCHOOL tile: its page)
-        action, arg = 'sub', 'school'
     if action == 'stab':                               # (the SCHOOL page's tabs: TODAY, MAP AND SIGNS, HOW IT WORKS)
         m['stab'] = arg if arg in dict(SUBS) else 'today'
         return
-    if action == 'sub':
-        if arg == 'licences':
-            ig.mem('career')['sub'] = 'licences'       # (ig_career.py's licences page, as from CAREER before)
-            ig.click('tab:career')
-            return
-        m['sub'] = 'school' if arg == 'school' else 'menu'
-        if m['sub'] == 'school' and sc is not None:
-            sc.refresh_who()
-        if getattr(ig, 'tab', TAB) != TAB:           # (LICENCES' "‹ PRACTICE": its page is CAREER's tab, in the game
-            ig.click('tab:' + TAB)                   # 17 Dec 2026 the link did nothing)
-    elif action == 'get':
+    if action == 'get':
         ig.downloads('tracks')                        # (the app's DOWNLOADS > TRACKS: the school's row, downloads.py)
     elif action == 'start' and sc is not None:
         if not sc.ready():

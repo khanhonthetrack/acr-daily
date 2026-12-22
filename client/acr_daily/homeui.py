@@ -18,13 +18,14 @@ from .i18n import _
 
 REDRAW_S = 5
 # (the user, 18 Dec 2026: the window "as consistent to the ingame menu as possible": the in-game HOME's tiles, ig_home.py,
-# EVENTS and MULTIPLAYER over ONLINE RALLIES, WATCH and PRACTICE; no COMMUNITY, the launcher has it)
-COLS = 6                       # (the grid: the big tiles 3 columns each, the small ones 2)
-PLACES = (('events', 0, 0, 3), ('live', 0, 3, 3), ('comp', 1, 0, 2), ('watch', 1, 2, 2), ('practice', 1, 4, 2))
+# EVENTS and MULTIPLAYER over CAREER, ONLINE RALLIES, WATCH and the SCHOOL; no COMMUNITY, the launcher has it)
+COLS = 4                       # (the grid: the big tiles 2 columns each, the small ones 1)
+PLACES = (('events', 0, 0, 2), ('live', 0, 2, 2), ('career', 1, 0, 1), ('comp', 1, 1, 1), ('watch', 1, 2, 1),
+          ('practice', 1, 3, 1))
 if not liverally.ON:           # (no MULTIPLAYER: EVENTS the whole width)
-    PLACES = (('events', 0, 0, 6),) + PLACES[2:]
+    PLACES = (('events', 0, 0, COLS),) + PLACES[2:]
 BIG = ('events', 'live')
-IG_KEYS = ('events', 'live', 'comp', 'watch', 'practice')   # (their words: the in-game HOME's, ig_home.spec)
+IG_KEYS = ('events', 'live', 'career', 'comp', 'watch', 'practice')   # (their words: the in-game HOME's, ig_home.spec)
 
 
 def _c():
@@ -72,7 +73,7 @@ class HomeUI:
         self._mark_tabs()
 
     def _build_home_box(self):
-        """The tiles: two big ones over three, as tall as the view has room for (_home_sized)."""
+        """The tiles: two big ones over four, as tall as the view has room for (_home_sized)."""
         c = _c()
         self.home_box = box = tk.Frame(getattr(self, '_main', self.root), bg=c.BG)
         for col in range(COLS):

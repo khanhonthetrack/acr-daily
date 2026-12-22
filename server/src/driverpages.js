@@ -158,7 +158,7 @@ export function driverPage(sid, env, meta = {}) {
     <button type="button" role="tab" data-t="page" hidden>${t('Your page')}</button></nav>
   <section class="dtab" data-t="overview">
     <h2>${t('Rating')}</h2><div id="rating"></div>
-    <h2>${t('Licence')} <small style="font-size:.55em;letter-spacing:.15em;color:var(--fg3)">${t('BETA')}</small></h2><div class="lic" id="licence"></div>
+    <h2>${t('Licence')}</h2><div class="lic" id="licence"></div>
     <h2>${t('Career')}</h2><div class="statgrid" id="stats"></div></section>
   <section class="dtab" data-t="results" hidden>
     <h2>${t('Recent dailies')}</h2><div class="tablewrap"><table id="recent"></table></div>

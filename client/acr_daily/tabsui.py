@@ -27,12 +27,12 @@ COLOUR = {k: col for k, _t, col in TABS}
 COLOUR['event'] = '#FF7AC6'           # a rally (anyone's, from 0.1.6) on RALLIES, beside a championship's round in blue
 # the header's nav: the in-game menu's (ingameapp.TABS; the user, 18 Dec 2026: "as consistent to the ingame menu as
 # possible"): HOME (its house), EVENTS (DAILIES, TIME TRIAL), MULTIPLAYER (RANKED, CUSTOM, CODRIVER, PARTY), ONLINE RALLIES
-# (RALLIES, 1V1, CUPS), PRACTICE, WATCH; PROFILE after them (profileui.py), the inbox and the settings as icons. No
-# COMMUNITY: the launcher has it. What only the game has (CUSTOM, CODRIVER, PARTY, PRACTICE, WATCH): a page that
+# (RALLIES, 1V1, CUPS), SCHOOL, WATCH; PROFILE after them (profileui.py), the inbox and the settings as icons. No
+# COMMUNITY: the launcher has it. What only the game has (CUSTOM, CODRIVER, PARTY, CAREER, SCHOOL, WATCH): a page that
 # opens it there (IN_GAME)
 NAV = (('home', ''), ('events', _('EVENTS'))) + ((('live', _('MULTIPLAYER')),) if liverally.ON else ()) + (
-    ('comp', _('ONLINE RALLIES')), ('practice', _('PRACTICE')), ('watch', _('WATCH')))
-NAV_EN = ('EVENTS',) + (('MULTIPLAYER',) if liverally.ON else ()) + ('ONLINE RALLIES', 'PRACTICE', 'WATCH')   # (app.py nav_extra)
+    ('comp', _('ONLINE RALLIES')), ('practice', _('SCHOOL')), ('watch', _('WATCH')))
+NAV_EN = ('EVENTS',) + (('MULTIPLAYER',) if liverally.ON else ()) + ('ONLINE RALLIES', 'SCHOOL', 'WATCH')   # (app.py nav_extra)
 NAV_COLOUR = {'home': None, 'events': None, 'live': liverally.COLOUR, 'practice': '#30D158', 'watch': '#FF2D3A'}
 EVENT_SUBS = (('daily', _('DAILIES')), ('tt', _('TIME TRIAL')))
 MP_SUBS = (('ranked', _('RANKED')), ('custom', _('CUSTOM')), ('codriver', _('CODRIVER')), ('party', _('PARTY')))
@@ -42,7 +42,8 @@ IN_GAME = {
     'codriver': (_('CODRIVER'), _('Drive with a friend reading your pace notes. Open lobbies for up to four.'),
                  ('live', {'mode': 'codriver'})),
     'party': (_('PARTY'), _('Take turns on one PC with friends.'), ('live', {'mode': 'party'})),
-    'practice': (_('PRACTICE'), _('Licences, and SAPPORO TEINE RALLY SCHOOL by Uzu Rally Lab.'), ('practice', {'sub': 'menu'})),
+    'career': (_('CAREER'), _('Road to Pro and licences'), ('career', {'sub': 'menu'})),   # (HOME's tile, no tab)
+    'practice': (_('SCHOOL'), _('SAPPORO TEINE RALLY SCHOOL by Uzu Rally Lab.'), ('practice', {})),
     'watch': (_('WATCH'), _('Watch drivers live, replays and interviews.'), ('watch', {})),
 }
 NAV_PADX = 10 if liverally.ON else 20   # a block's room either side of its word (a wide window): with RANKED closer, so the
@@ -180,7 +181,7 @@ class TabsUI:
 
     def nav(self, kind):
         """A block of the nav clicked: HOME, or a part (EVENTS: DAILIES or TIME TRIAL, the one last shown; ONLINE RALLIES:
-        the kind of events last shown; PRACTICE, WATCH: the game's, IN_GAME)."""
+        the kind of events last shown; CAREER, SCHOOL, WATCH: the game's, IN_GAME)."""
         if kind == 'home':
             self.open_home()
         elif kind == 'events':
@@ -256,7 +257,7 @@ class TabsUI:
     _ig_hid = ()
 
     def open_in_game(self, kind):
-        """CUSTOM, CODRIVER, PARTY, PRACTICE, WATCH: the game's own (its ACR DAILY menu): a page saying what it is, and
+        """CUSTOM, CODRIVER, PARTY, CAREER, SCHOOL, WATCH: the game's own (its ACR DAILY menu): a page saying what it is, and
         OPEN IN THE GAME (the in-game page asked open, ingameapp.py)."""
         c = _c()
         if self.ig_view != kind or self.ig_box is None:

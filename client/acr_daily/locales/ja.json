@@ -4040,5 +4040,9 @@
  "Done: you no longer watch the %s.": "完了：%s のウォッチを外しました。",
  "GOOD: %d %% AND UP": "良好：%d %% 以上",
  "WORN: %d TO %d %%": "摩耗：%d〜%d %%",
- "NEEDS WORK: UNDER %d %%": "要整備：%d %% 未満"
+ "NEEDS WORK: UNDER %d %%": "要整備：%d %% 未満",
+ "in the game: SCHOOL": "ゲーム内：スクール",
+ "The tests, their stages and the medal times may still change.": "テスト、ステージ、メダルタイムは今後変わる可能性があります。",
+ "Road to Pro and licences": "プロへの道とライセンス",
+ "SAPPORO TEINE RALLY SCHOOL by Uzu Rally Lab.": "SAPPORO TEINE RALLY SCHOOL（制作：Uzu Rally Lab）。"
 }

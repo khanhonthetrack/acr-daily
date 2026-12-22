@@ -4040,5 +4040,9 @@
  "Done: you no longer watch the %s.": "完成：你已取消关注 %s。",
  "GOOD: %d %% AND UP": "良好：%d %% 及以上",
  "WORN: %d TO %d %%": "有磨损：%d 至 %d %%",
- "NEEDS WORK: UNDER %d %%": "需维修：低于 %d %%"
+ "NEEDS WORK: UNDER %d %%": "需维修：低于 %d %%",
+ "in the game: SCHOOL": "在游戏中：学校",
+ "The tests, their stages and the medal times may still change.": "测试、赛段和奖牌时间可能还会改变。",
+ "Road to Pro and licences": "职业之路和执照",
+ "SAPPORO TEINE RALLY SCHOOL by Uzu Rally Lab.": "SAPPORO TEINE RALLY SCHOOL，由 Uzu Rally Lab 制作。"
 }

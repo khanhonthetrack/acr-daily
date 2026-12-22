@@ -193,7 +193,7 @@ class Downloads:
         if sc.error and st != 'ready':
             return {'state': 'failed', 'words': sc.error, 'button': _('TRY AGAIN'), 'remove': st != 'none'}
         if st == 'ready':
-            return {'state': 'ready', 'words': _('Installed') + '  ·  ' + _('in the game: PRACTICE > SCHOOL'), 'remove': True}
+            return {'state': 'ready', 'words': _('Installed') + '  ·  ' + _('in the game: SCHOOL'), 'remove': True}
         if st == 'update':
             if not school.available():
                 # (its new zip not here yet: say which, not an UPDATE that then can't find it; uzu, 18 Dec 2026)
