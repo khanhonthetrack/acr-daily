@@ -30,9 +30,6 @@ const art = (name, alt, cls = 'logo') => `<img class="${cls}" src="/career/art/$
 
 const CSS = `<style>
 .cw{max-width:1200px}
-.csub{display:flex;gap:0;border:1px solid #2b2b31;width:max-content;margin:0 0 14px}
-.csub a{padding:9px 18px;font:700 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a1a1aa;text-decoration:none;border-right:1px solid #2b2b31}
-.csub a:last-child{border-right:0}.csub a.on{background:#f4f4f5;color:#000}.csub a:hover:not(.on){background:#1c1c21;color:#f4f4f5}
 .chero{position:relative;overflow:hidden;border:1px solid #2b2b31;background:#000;min-height:350px;display:grid;grid-template-columns:1fr 400px;gap:24px;padding:30px 30px 26px;border-bottom:4px solid #FF4655}
 @media(max-width:900px){.chero{grid-template-columns:1fr}}
 .chero .bg{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.55}
@@ -450,7 +447,6 @@ export function careerPage(env, now = Date.now(), on = true) {
 
   return shell(t('Career') + ' · ACR Daily', `${CSS}
   <div class="cw">
-  <nav class="csub"><a class="on" href="/career">${esc(t('Road to Pro'))}</a><a href="/licences">${esc(t('Licences'))}</a></nav>
   <div class="chero"><div class="bg" style="background-image:url(${shot})"></div>
     <div class="txt"><div class="kick">${esc(t('Career'))} · ${esc(s.name)} · ${esc(kick)}</div>
       <h1>${esc(t('Road to Pro'))}</h1>

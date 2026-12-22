@@ -33,9 +33,6 @@ const PHOTO = { src: 'https://raw.githubusercontent.com/khanhonthetrack/acr-dail
 
 const CSS = `<style>
 .car{max-width:1200px}
-.csub{display:flex;gap:0;border:1px solid #2b2b31;width:max-content;margin:0 0 14px}
-.csub a{padding:9px 18px;font:700 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#a1a1aa;text-decoration:none;border-right:1px solid #2b2b31}
-.csub a:last-child{border-right:0}.csub a.on{background:#f4f4f5;color:#000}.csub a:hover:not(.on){background:#1c1c21;color:#f4f4f5}
 .lhero{position:relative;overflow:hidden;border:1px solid #2b2b31;background:#000;min-height:330px;display:grid;grid-template-columns:1fr 440px;gap:24px;
   padding:30px 30px 26px}
 @media(max-width:900px){.lhero{grid-template-columns:1fr}}
@@ -90,8 +87,8 @@ const CSS = `<style>
 .lic .bar u{display:block;height:4px;background:#FFD60A}.lic.earned .bar u{background:#30d158}
 .labout{color:var(--fg2);line-height:1.5;margin:12px 0 4px;max-width:820px}
 .lprog{font:600 14px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#85858e;margin:14px 0 10px}
-.lwrap{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start}
-@media(max-width:1000px){.lwrap{grid-template-columns:1fr}}
+.lwrap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:start}
+@media(max-width:1160px){.lwrap{grid-template-columns:minmax(0,1fr)}}
 .grid{display:grid;grid-template-columns:repeat(5,116px);gap:8px}
 @media(max-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
 .grid h4{margin:0 0 2px;font:700 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;white-space:nowrap;overflow:hidden;text-transform:uppercase;color:#d4d4d8}
@@ -148,7 +145,6 @@ const CSS = `<style>
 @media(max-width:900px){.lhero{grid-template-columns:minmax(0,1fr)}
   .lhero .bg{background:linear-gradient(rgba(0,0,0,.76),rgba(0,0,0,.76)),url(${PHOTO.src}) 60% 50%/cover no-repeat #000}}
 @media(max-width:620px){
-  .csub{width:auto;max-width:100%;overflow-x:auto}.csub a{padding:9px 12px;letter-spacing:.12em;white-space:nowrap}
   .lhero{padding:22px 16px 18px;min-height:0;gap:18px}
   .lhero h1{font-size:54px}
   .lhero h1 span{font-size:15px;letter-spacing:.22em}.lhero p{font-size:15px}
@@ -205,10 +201,12 @@ export function licencesPage(env) {
   function slots(m){var s=el('div','slots');['bronze','silver','gold'].forEach(function(k){s.appendChild(el('i',(RK[m]||0)>=RK[k]?k:''))});return s}
   function board(o,box){box.innerHTML='';add(box,el('div','note',${tq('Loading…')}));
     api('/api/licences/board?test='+o.test).then(function(b){box.innerHTML='';add(box,el('div','k',${tq('Leaderboard')}));if(!b.entries.length){add(box,el('p','note',${tq('No times yet. Be the first.')}));return}
-      var tb=el('table','lb');add(tb,add(el('tr'),el('th',null,'#'),el('th',null,${tq('Driver')}),el('th',null,${tq('Medal')}),el('th','r',${tq('Time')}),el('th','r',${tq('Gap')})));
-      b.entries.slice(0,50).forEach(function(e){var d=el('td');var a=el('a',null,e.name||'?');a.href='/d/'+e.steamId;d.appendChild(a);
+      var tb=el('table','lb'),hr=el('tr');hr.setAttribute('data-nopage','');add(tb,add(hr,el('th',null,'#'),el('th',null,${tq('Driver')}),el('th',null,${tq('Medal')}),el('th','r',${tq('Time')}),el('th','r',${tq('Gap')})));
+      b.entries.forEach(function(e){var d=el('td');var a=el('a',null,e.name||'?');a.href='/d/'+e.steamId;d.appendChild(a);
         add(tb,add(el('tr'),el('td',null,String(e.rank)),d,add(el('td'),e.medal?el('span','medal '+e.medal,medalName(e.medal)):el('span','note','–')),
-          el('td','r',mm(e.totalMs)),el('td','r',e.gapMs?'+'+(e.gapMs/1000).toFixed(1):'')))});box.appendChild(tb)},function(e){box.innerHTML='';add(box,el('p','note',e.message))})}
+          el('td','r',mm(e.totalMs)),el('td','r',e.gapMs?'+'+(e.gapMs/1000).toFixed(1):'')))});box.appendChild(tb);
+      paginate(tb,'lc'+o.test)   // (everyone, 30 a page: src/pager.js)
+      },function(e){box.innerHTML='';add(box,el('p','note',e.message))})}
   function stat(k,v){return add(el('div'),el('div','k',k),el('div',null,v||'–'))}
   function sheet(o){var c=el('div','sheet'),top=el('div','top');
     var shot=el('div','shot');if(SHOT[o.rally])shot.style.backgroundImage='url(/career/shot/'+SHOT[o.rally]+'.webp)';add(shot,el('em',null,TD(o.rally)));
