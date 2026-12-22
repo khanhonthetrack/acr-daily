@@ -2,7 +2,7 @@
 // the world (it needn't be where the stages are: Rome's weather on Alsace's stages), and each stage gets the weather that
 // place really has on the day it runs, at its start time: day 1 = the day the event opens, in that place.
 // Looked up from Open-Meteo (free, no key; its forecast reaches ~16 days ahead and back ~3 months) once, a few hours
-// before the event opens (realWeatherTick) or at once when it opens sooner (leaguesapi.js checkWithRemix). Until then,
+// before the event opens (realWeatherTick) or at once when it opens sooner (leaguesapi.js checkForm). Until then,
 // and when nothing is found, the stages keep the weather the organizer set by hand. Never after someone has started it.
 
 import { WEATHER } from './conditions.js';

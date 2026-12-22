@@ -180,9 +180,6 @@ tr.me td.drv{color:var(--acct,#FF4655)}tr.me td{background:rgba(227,6,19,.12)}  
 .builder .st .sp{font-size:12px;color:var(--fg2);display:flex;align-items:center;gap:5px;margin:0;white-space:nowrap}
 .builder .st .tools{display:flex;gap:4px}
 .builder .st .stc{display:flex;flex-direction:column;gap:6px;min-width:0}
-.builder .st .stc .rx{display:flex;gap:6px;align-items:center}
-.builder .st .stc .rx input{width:110px;flex:0 0 auto}.builder .st .stc .rx select{flex:1 1 auto;min-width:0}
-.builder .st .stc .rx button{background:none;border:1px solid var(--line2);width:32px;height:32px;cursor:pointer;flex:0 0 auto}
 .builder .st .tools button{background:none;border:1px solid var(--line2);color:var(--fg2);width:28px;height:28px;cursor:pointer}
 .builder .st .tools button:hover{color:var(--fg);border-color:var(--fg2)}
 .builder .between{font-size:12px;color:var(--fg3);padding:4px 0 0 52px}
@@ -1402,17 +1399,8 @@ var LEVELS={off:${tq('off')},light:${tq('light')},severe:${tq('severe')},realist
 function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
   // (the stages may come from several locations, checkEvent: S.rally is the one new stages are taken from)
   function rally(){return CAT.rallies.filter(function(r){return r.name===S.rally})[0]}
-  // a stage ACR Remixer makes (src/remixstages.js): 'remix:<level>:<seed>:<m>' in the form (seed empty: drawn), or one an
-  // event has already (the catalog's rally.remix, made from those numbers) -> {level, seed, length}, else null
-  function remixOf(track){var t=String(track||'');if(t.indexOf('remix:')===0){var p=t.split(':');return{level:p[1],seed:p[2]||'',length:p[3]||''}}
-    var x=null;CAT.rallies.forEach(function(r){(r.remix||[]).forEach(function(s){if(s.track===t)x=s.remix})});
-    return x?{level:x.level,seed:String(x.seed),length:String(x.length)}:null}
-  function remixLevel(lv){return (CAT.remixLevels||[]).filter(function(l){return l.level===lv})[0]}
-  function remixTrack(x){return 'remix:'+x.level+':'+(x.seed||'')+':'+(x.length||'')}
-  function placeOf(track){var rx=remixOf(track),lv=rx&&remixLevel(rx.level);if(lv)return CAT.rallies.filter(function(r){return r.name===lv.rally})[0];
-    return CAT.rallies.filter(function(r){return r.stages.some(function(s){return s.track===track})})[0]}
-  function stageOf(track){var rx=remixOf(track);if(rx){var lv=remixLevel(rx.level);return lv?{track:track,name:lv.name,lengthM:+rx.length||Math.round((lv.min+lv.max)/2)}:null}
-    var r=placeOf(track);return r?r.stages.filter(function(s){return s.track===track})[0]:null}
+  function placeOf(track){return CAT.rallies.filter(function(r){return r.stages.some(function(s){return s.track===track})})[0]}
+  function stageOf(track){var r=placeOf(track);return r?r.stages.filter(function(s){return s.track===track})[0]:null}
   if(!rally()){var f0=(S.days||[]).reduce(function(a,d){return a.concat(d)},[])[0];S.rally=(f0&&placeOf(f0.track)||{}).name||''}
   function newStage(day){var st=rally().stages,used=S.days.reduce(function(a,d){return a.concat(d)},[]).map(function(x){return x.track});
     var free=st.filter(function(s){return used.indexOf(s.track)<0})[0]||st[0];var last=day.length?day[day.length-1].time:'08:00';
@@ -1531,24 +1519,10 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
         // (every location's stages, the one new stages come from first: an event may cross several)
         var ss=el('select');[rally()].concat(CAT.rallies.filter(function(x){return x!==rally()})).forEach(function(g){if(!g)return;
           var og=el('optgroup');og.label=TD(g.name);g.stages.forEach(function(x){opt(og,x.track,x.name+' · '+km(x.lengthM),s.track)});ss.appendChild(og)});
-        // (a remixed stage, the user 2 Dec 2026: "Organizers could just put a seed/random number": ACR Remixer makes a new
-        // stage of one of the game's from it, on each driver's PC; the same seed, the same stage)
-        var rx=remixOf(s.track);if(rx&&s.track.indexOf('remix:')!==0)s.track=remixTrack(rx);   // (one the event has: by its numbers)
-        if((CAT.remixLevels||[]).length){var og=el('optgroup');og.label=${tq('Remixed: a new stage from a seed')};
-          CAT.remixLevels.forEach(function(l){opt(og,'remix:'+l.level,F(${tq('{0} remixed ({1})')},l.name,TD(l.rally)),rx?'remix:'+rx.level:'')});ss.appendChild(og)}
-        ss.onchange=function(){var v=this.value;s.track=v.indexOf('remix:')===0?v+'::':v;S.touched=true;if(v.indexOf('remix:')===0||rx)draw();else summary()};
-        var cell=el('div','stc');cell.appendChild(ss);r.appendChild(cell);   // (the stage and, remixed, its seed and length: one cell)
-        if(rx){var lv=remixLevel(rx.level)||{min:3000,max:6000},rxb=el('span','rx');cell.appendChild(rxb);
-          var si2=el('input');si2.type='text';si2.inputMode='numeric';si2.maxLength=6;si2.size=8;si2.placeholder=${tq('seed: random')};si2.value=rx.seed;
-          si2.title=${tq('Any number up to 6 digits. The same seed makes the same stage; empty: one is drawn when you save.')};
-          si2.oninput=function(){rx.seed=this.value.replace(/\\D/g,'').slice(0,6);s.track=remixTrack(rx)};rxb.appendChild(si2);
-          var dice=el('button',null,'🎲');dice.type='button';dice.title=${tq('A random seed')};
-          dice.onclick=function(){rx.seed=String(100000+Math.floor(Math.random()*900000));s.track=remixTrack(rx);draw()};rxb.appendChild(dice);
-          var ln=el('select','w');ln.title=${tq('Length (the remixer makes it within a few hundred metres)')};
-          for(var m=lv.min;m<=lv.max;m+=500)opt(ln,String(m),km(m),String(rx.length||Math.round((lv.min+lv.max)/1000)*500));
-          if(rx.length&&(+rx.length-lv.min)%500)opt(ln,String(rx.length),km(+rx.length),String(rx.length));   // (one made with another length)
-          if(!rx.length){rx.length=ln.value;s.track=remixTrack(rx)}
-          ln.onchange=function(){rx.length=this.value;s.track=remixTrack(rx);summary()};rxb.appendChild(ln)}
+        // (a stage no event can take any more, in an event made before: shown as it is, until another is picked)
+        if(!stageOf(s.track))opt(ss,s.track,String(s.track||'?'),s.track);
+        ss.onchange=function(){s.track=this.value;S.touched=true;summary()};
+        var cell=el('div','stc');cell.appendChild(ss);r.appendChild(cell);
         var ti=el('input');ti.type='time';ti.value=s.time;ti.onchange=function(){s.time=this.value};r.appendChild(ti);
         var ws=el('select','w');CAT.weathers.forEach(function(w){opt(ws,w.id,TD(w.label),s.weather)});ws.onchange=function(){s.weather=this.value};r.appendChild(ws);
         // (dynamic weather: what it turns to during the stage, the same for every driver)
@@ -1666,11 +1640,7 @@ export function rallyNewPage(env) {
         var hs=EV.hideSet||EV.hidden;S.hide=hs?{weather:!!hs.weather,times:!!hs.times,stages:!!hs.stages}:{weather:false,times:false,stages:false}}
       else if(src){builderFrom(S,src);S.name=src.name;var len=src.closes-src.opens;S.opens=Math.max(src.closes,Math.ceil(now/3600000)*3600000);S.closes=S.opens+len;
         if(src.league.kind==='event'){S.about=src.league.about||'';S.pub=src.league.public;S.hidden=!!src.league.hidden}}
-      else{S.opens=Math.ceil(now/3600000)*3600000;S.closes=S.opens+7*86400000;
-        // ?remix=<level>:<seed>:<length>: DRIVE IT on /remixer (src/remixerpage.js), a rally of that remixed stage
-        var rq=String(Q.get('remix')||'').split(':'),rl=(CAT.remixLevels||[]).filter(function(l){return l.level===rq[0]})[0];
-        if(rl){S.rally=rl.rally;S.name=rl.name+' remix '+(rq[1]||'');S.days=[[{track:'remix:'+rl.level+':'+(/^\\d{6}$/.test(rq[1])?rq[1]:'')+':'+(/^\\d{3,5}$/.test(rq[2])?rq[2]:''),
-          time:'09:00',weather:'Clear',service:true}]]}}
+      else{S.opens=Math.ceil(now/3600000)*3600000;S.closes=S.opens+7*86400000;}
       B=eventBuilder($('b'),{cat:CAT,state:S,seasons:null,window:true,limited:limited,multi:true,after:function(b){
         var f=el('div');f.style.marginTop='22px';
         f.innerHTML='<label><span>${ts('About (optional)')}</span><textarea id="ra" maxlength="600" placeholder="${ts("What it is, what you would like drivers to keep to, your Discord...")}"></textarea></label>'+

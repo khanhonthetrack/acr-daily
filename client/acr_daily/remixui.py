@@ -1,4 +1,7 @@
-"""Stages ACR Remixer makes, before DRIVE of anything that has one (the user, 2 Dec 2026: "include stage remixer in events
+"""(Remixed stages are gone since 22 Dec 2026: nothing new takes one. This is for the events made with some before, until
+the last has ended; the licences make their own stages, licences.py.)
+
+Stages ACR Remixer makes, before DRIVE of anything that has one (the user, 2 Dec 2026: "include stage remixer in events
 and championships and cups 1v1 and others. Organizers could just put a seed/random number"): a daily, a time trial
 stage, a championship's event, a rally, a 1V1's or a cup's match. Their stage ids say what to make (remix.spec_of); the
 server keeps no route for them, the app makes it with the stage (remix.judge_extras).

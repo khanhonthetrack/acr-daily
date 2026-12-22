@@ -27,7 +27,7 @@ import { carByName } from './cars.js';
 import { stageParts } from './conditions.js';
 import { menuName } from './stages.js';
 import { LIMITS, newCode, normCode, showCode, sniffImage, text } from './leagues.js';
-import { checkWithRemix, eventsRows, routesRows } from './leaguesapi.js';
+import { checkForm, eventsRows, routesRows } from './leaguesapi.js';
 import { carsOfSeries, classesOf, customLogoUrl, customSeries, DRIVER_ROW, holderStmt, phaseOf, timesOf } from './liverallies.js';
 import { deliver, hookView, SITE_HOOK, siteHookSetting } from './sitehooks.js';
 import { localNotes } from './copilot.js';
@@ -53,13 +53,13 @@ export function checkLogo(bytes) {
   return { value: img };
 }
 
-/** The event (checkWithRemix: its stages, car, rules) for a custom event's settings: one car, one class or several
+/** The event (checkForm: its stages, car, rules) for a custom event's settings: one car, one class or several
  *  classes (each its own results), its stages in one place or several (the user, 4 Dec 2026: "multi stage, multi
  *  country, and multiclass"). */
 async function checkSpec(env, ev, v, now) {
   const b = { ...(ev || {}), name: v.name };
   // (its window: from its start; how long, worked out from the stages when left to us)
-  const probe = await checkWithRemix(env, { ...b, opens: v.starts, closes: v.starts + (v.openMs || CUSTOM.openMin[1] * MIN) }, v.starts);
+  const probe = await checkForm(env, { ...b, opens: v.starts, closes: v.starts + (v.openMs || CUSTOM.openMin[1] * MIN) }, v.starts);
   if (probe.error) return probe;
   if (probe.value.stages.length > CUSTOM.stages) return { error: `at most ${CUSTOM.stages} stages` };
   if (!v.openMs) {

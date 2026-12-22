@@ -48,7 +48,7 @@ def same_remix(reported, shown):
     """A stage ACR Remixer made, as the game's telemetry reports it: its location IN THE GAME'S LANGUAGE ('Galles',
     'Pays de Galles', 'Gales'...), then the remixer's menu name `shown` ('Hafren South · seed 56198 · 4.2 km'), cut at
     32 characters. Matched on the menu name, whatever the location says: with the location in English only, every
-    REMIX run of a game in Italian, French, Spanish... stayed practice and was never sent (a DNF "no result" 90
+    remixed run of a game in Italian, French, Spanish... stayed practice and was never sent (a DNF "no result" 90
     minutes later: 26 of 72 drivers on 3 Dec 2026; Giulio's "Galles Hafren South · seed 56198")."""
     r, full = norm(reported), norm(shown)
     head = norm(str(shown or '').split('·')[0])

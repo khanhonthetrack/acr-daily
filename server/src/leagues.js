@@ -29,7 +29,7 @@ import { N_ } from './i18n.js';
 import { CARS, carByName } from './cars.js';
 import { stageParts, SURFACE, WEATHER } from './conditions.js';
 import { menuName } from './stages.js';
-import { REMIX_LEVELS } from './remixstages.js';
+import { isRemixed } from './remixstages.js';
 import { checkPlace } from './realweather.js';
 import { COMMUNITY, itemOfStage } from './community.js';
 
@@ -162,9 +162,6 @@ export const text = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u00
  *  routes: [{track, stage_id, length}]. */
 export function catalog(routes) {
   const byRally = new Map(EVENT_RALLIES.map((r) => [r, []]));
-  // stages ACR Remixer makes (src/remixstages.js): known, so an event may have them, but listed apart (`remix`): the
-  // builders' stage lists stay the game's own (an organizer makes one by its seed instead)
-  const remixed = new Map(EVENT_RALLIES.map((r) => [r, []]));
   const community = new Map();                     // place -> its community stages (COMMUNITY_EVENT_GROUPS)
   for (const r of routes) {
     const { rally } = stageParts(r.track);
@@ -176,29 +173,25 @@ export function catalog(routes) {
         lengthM: Math.round(r.length || 0), surface: item.surface || null, requires: item.id, minApp: eventAppOf(item) });
       continue;
     }
-    if (!r.stage_id || !byRally.has(rally)) continue;
-    let remix = null;
-    try { remix = r.remix ? JSON.parse(r.remix) : null; } catch { remix = null; }
-    (remix ? remixed : byRally).get(rally).push({ track: r.track, stageId: r.stage_id,
-      name: menuName(r.stage_id) || stageParts(r.track).stageName, lengthM: Math.round(r.length || 0), ...(remix ? { remix } : {}) });
+    if (!r.stage_id || r.remix || !byRally.has(rally)) continue;   // (never a remixed one: src/remixstages.js)
+    byRally.get(rally).push({ track: r.track, stageId: r.stage_id,
+      name: menuName(r.stage_id) || stageParts(r.track).stageName, lengthM: Math.round(r.length || 0) });
   }
   const classes = [];
   for (const c of CARS) if (!classes.some((k) => k.cls === c.cls)) classes.push({ cls: c.cls, group: c.group });
   return {
     rallies: EVENT_RALLIES.map((name) => ({ name, surface: SURFACE[name] || null,
-      stages: byRally.get(name).sort((a, b) => a.name.localeCompare(b.name)), remix: remixed.get(name) }))
+      stages: byRally.get(name).sort((a, b) => a.name.localeCompare(b.name)) }))
       .concat([...community.keys()].sort((a, b) => a.localeCompare(b)).map((name) => {
         const stages = community.get(name).sort((a, b) => a.name.localeCompare(b.name));
         const surfaces = [...new Set(stages.map((s) => s.surface).filter(Boolean))];
         // (community: its stages need a COMMUNITY track installed, each stage's `requires`; minApp: the newest app any
         // of them needs in an event)
         const minApp = stages.map((s) => s.minApp).reduce((a, v) => (olderApp(a, v) ? v : a));
-        return { name, surface: surfaces.length === 1 ? surfaces[0] : null, stages, remix: [], community: true, minApp };
+        return { name, surface: surfaces.length === 1 ? surfaces[0] : null, stages, community: true, minApp };
       })),
     cars: CARS.map((c) => ({ name: c.name, id: c.id, cls: c.cls, group: c.group })),
     classes,
-    // the stages ACR Remixer can cut up for an event (src/remixstages.js: a seed makes a new stage of one; m: lengths)
-    remixLevels: REMIX_LEVELS.map((l) => ({ level: l.level, rally: l.rally, name: l.name, min: l.min, max: l.max })),
     weathers: Object.entries(WEATHER).map(([id, w]) => ({ id, label: w.label, game: w.game })),
     rules: { penalty: PENALTIES, levels: LEVELS, assists: ASSISTS, camera: CAMERAS, defaults: DEFAULT_RULES },
     points: { presets: POINTS_PRESETS, power: POWER_PRESET, defaults: DEFAULT_SEASON },
@@ -252,18 +245,17 @@ export function checkDivisions(v) {
  *  leagues.legs / carried). b.rally: the location the builder starts from (any stage of any location is taken); the
  *  event's rally is its locations in the order driven, ' · ' between them (placesOf). */
 export const PLACES_SEP = ' · ';
-/** A rally's stages, the game's and the remixed ones an event may have (catalog). */
-const stagesOf = (r) => (r.remix && r.remix.length ? r.stages.concat(r.remix) : r.stages);
 export const placesOf = (stages, cat) => [...new Set(stages.map((s) =>
-  (cat.rallies.find((r) => stagesOf(r).some((x) => x.track === s.track)) || {}).name).filter(Boolean))];
+  (cat.rallies.find((r) => r.stages.some((x) => x.track === s.track)) || {}).name).filter(Boolean))];
 export function checkEvent(b, cat, now = Date.now(), opts = {}) {
   const { maxStages = LIMITS.stages } = opts;
   if (!b || typeof b !== 'object') return { error: 'nothing sent' };
   const name = text(b.name, LIMITS.name);
   if (name.length < 3) return { error: 'give the event a name (3 to 60 characters)' };
   const list0 = Array.isArray(b.stages) ? b.stages : [];
+  if (list0.some(isRemixed)) return { error: `SS${list0.findIndex(isRemixed) + 1}: remixed stages are no longer available: pick another stage` };
   const rally = cat.rallies.find((r) => r.name === b.rally) ||
-    cat.rallies.find((r) => stagesOf(r).some((x) => x.track === (list0[0] && list0[0].track)));
+    cat.rallies.find((r) => r.stages.some((x) => x.track === (list0[0] && list0[0].track)));
   if (!rally) return { error: 'pick a location' };
   let car = null, carClass = null, carClasses = null, cars = null;
   const several = Array.isArray(b.carClasses) ? [...new Set(b.carClasses.map(String))] : [];
@@ -343,8 +335,8 @@ export function checkEvent(b, cat, now = Date.now(), opts = {}) {
   if (list.length > maxStages) return { error: `at most ${maxStages} stages` };
   const stages = [];
   for (const [k, s] of list.entries()) {
-    const st = stagesOf(rally).find((x) => x.track === (s && s.track)) ||
-      cat.rallies.map((r) => stagesOf(r).find((x) => x.track === (s && s.track))).find(Boolean);
+    const st = rally.stages.find((x) => x.track === (s && s.track)) ||
+      cat.rallies.map((r) => r.stages.find((x) => x.track === (s && s.track))).find(Boolean);
     if (!st) return { error: `SS${k + 1}: pick a stage of ${rally.name}` };
     const day = Number.isInteger(s.day) ? s.day : NaN;
     const prev = stages[k - 1];

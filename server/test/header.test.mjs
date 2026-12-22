@@ -25,7 +25,7 @@ test('every page has the one header, and no other', () => {
     const h = make();
     assert.equal((h.match(/<header\b/g) || []).length, 1, `${name}: one header`);
     assert.match(h, /<header class="site">/, name);
-    assert.deepEqual(hrefs(h), ['daily', 'tt', 'leagues', 'wrs', 'cups', 'ranked', 'custom', '1v1', 'licences', 'ranking', 'teams', 'liveries', 'remixer', 'discord', 'donate', 'guide', 'inbox'], name);
+    assert.deepEqual(hrefs(h), ['daily', 'tt', 'leagues', 'wrs', 'cups', 'ranked', 'custom', '1v1', 'roadtopro', 'licences', 'ranking', 'teams', 'liveries', 'discord', 'donate', 'guide', 'inbox'], name);
     assert.match(h, /header\.site \.dd\{/, `${name}: the header's CSS`);
     assert.doesNotMatch(h, /class="hof|class="hnav"><a class="l home"/, `${name}: no old header`);
   }
@@ -34,11 +34,14 @@ test('every page has the one header, and no other', () => {
 test('the parts as the app names them; COMPETITIONS and COMMUNITY drop-downs; the right side', () => {
   const h = siteHeader(ENV);
   const top = [...h.matchAll(/<(?:a|button) class="l"[^>]*>([^<]+)/g)].map((m) => m[1]);
-  assert.deepEqual(top, ['Dailies', 'Time trial', 'Competitions', 'Community']);
-  const comp = h.slice(h.indexOf('data-g="comp"'), h.indexOf('data-g="comm"'));
+  assert.deepEqual(top, ['Dailies', 'Time trial', 'Competitions', 'Career', 'Community']);
+  const comp = h.slice(h.indexOf('data-g="comp"'), h.indexOf('data-g="career"'));
   for (const k of ['leagues', '1v1', 'cups', 'wrs', 'ranked', 'custom']) assert.match(comp, new RegExp(`data-k="${k}"`));
+  assert.doesNotMatch(comp, /licences/, 'the licences: under CAREER');
+  const career = h.slice(h.indexOf('data-g="career"'), h.indexOf('data-g="comm"'));
+  assert.match(career, /href="\/career" data-k="roadtopro"[^]*Road to Pro[^]*href="\/licences" data-k="licences"/);
   const comm = h.slice(h.indexOf('data-g="comm"'));
-  for (const k of ['liveries', 'ranking', 'teams', 'remixer', 'discord', 'donate']) assert.match(comm, new RegExp(`data-k="${k}"`));
+  for (const k of ['liveries', 'ranking', 'teams', 'discord', 'donate']) assert.match(comm, new RegExp(`data-k="${k}"`));
   assert.match(h, /aria-expanded="false" aria-haspopup="true">Competitions/);
   assert.match(h, /href="\/discord" data-k="discord"[^>]*target="_blank"/);
   assert.match(h, /href="\/guide" data-k="guide"/);
@@ -47,6 +50,10 @@ test('the parts as the app names them; COMPETITIONS and COMMUNITY drop-downs; th
   assert.match(h, /class="hburger"[^>]*aria-controls="hnav"/);
   assert.match(h, /class="langpick"/);
   assert.match(h, /HEADER_FIT|function fit\(\)/, 'fitted to the window');
+});
+
+test('no ACR Remixer in the menu, on the home page or in the guide (the user, 22 Dec 2026)', () => {
+  for (const [name, make] of Object.entries(PAGES)) if (name !== 'changelog') assert.doesNotMatch(make(), /remix/i, name);
 });
 
 test('no Discord, no download: their links go', () => {

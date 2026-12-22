@@ -20,7 +20,6 @@ from . import (assists, autodrive, gamelog, gamewatch, ghostui, ingamedrive, ing
                rallyweekend, saveslot, single, tiles, tmtext, updater, waiting, whatsnew, widgets)
 from .ghosts import GhostSet
 from .copilot import CP_SLOT
-from .hardcore import HC_SLOT
 from .party import PT_SLOT
 from .homeui import HomeUI
 from .communityui import CommunityUI
@@ -1729,7 +1728,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             points.append(_('Not allowed here: %s') % ', '.join(local(x) for x in cam))
         if changed:
             points.append(CHECK_FIX_SETTINGS)
-        if on:   # (the start assist named only when it is one of them: REMIX allows it, rules startAssist)
+        if on:   # (the start assist named only when it is one of them: rules startAssist)
             points.append(CHECK_FIX_AIDS if leagues.AID_NAMES[leagues.START_AID] in on else CHECK_FIX_ABS_TC)
         if cam:
             points.append(CHECK_FIX_CAMERA)
@@ -3371,13 +3370,13 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         """A COPILOT crew's run (kind 'tt', CP_SLOT) without a time that counts: the crew's DNF on its board
         (copilot.py; a time trial's run would just not be sent). -> True when it was one."""
         slot = a.get('slot')
-        if slot not in (CP_SLOT, HC_SLOT, PT_SLOT):   # (REMIX's one go too: hardcore.py; a party rally's stage: party.py)
+        if slot not in (CP_SLOT, PT_SLOT):   # (a party rally's stage too: party.py)
             return False
         cp = self.crew_for((a.get('result') or {}).get('challengeId') or ((self.tt.get(slot) or {}).get('ch') or {}).get('id'))
         if cp is None:
             return False
         cp.on_result(dict(a.get('result') or {}, status='dnf', reason=str(why), totalMs=None))
-        self.sub_l.configure(text=('PARTY: DNF (%s).' if slot == PT_SLOT else _('CODRIVER: DNF (%s).') if slot == CP_SLOT else _('REMIX: DNF (%s).')) % local(why))
+        self.sub_l.configure(text=('PARTY: DNF (%s).' if slot == PT_SLOT else _('CODRIVER: DNF (%s).')) % local(why))
         return True
 
     def _held_by(self, kind):
@@ -3551,7 +3550,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 pass
             return
         waiting.note('%s: the result found, but the set-up changed in the game: %s' % (a['id'], what))
-        if a.get('kind') == 'tt' and a.get('slot') in (CP_SLOT, HC_SLOT, PT_SLOT):
+        if a.get('kind') == 'tt' and a.get('slot') in (CP_SLOT, PT_SLOT):
             self.awaiting.remove(a)
             try:
                 waiting.remove(a.get('id'))

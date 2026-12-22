@@ -1,7 +1,6 @@
 # Community content: tracks, cars, liveries and setups
 
-COMMUNITY in the game has five tabs: TRACKS, CARS, LIVERIES, SETUPS and ACR REMIXER (the last is covered in
-[remix.md](remix.md)). The list of tracks and cars comes from the server (`server/src/community.js`, served at
+COMMUNITY in the game has four tabs: TRACKS, CARS, LIVERIES and SETUPS. The list of tracks and cars comes from the server (`server/src/community.js`, served at
 `GET /api/community`); the app does the installing (`client/acr_daily/community.py`, `communityui.py`,
 `ig_community.py`).
 

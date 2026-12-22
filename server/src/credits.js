@@ -23,7 +23,7 @@ import { NEEDS_STEAM, isEmailId } from './accounts.js';
 import { N_ } from './i18n.js';
 // ttFinish: each time trial stage (TT1-TT4, community ones too) finished, once per driver, stage and week (user,
 // 2026-11-26: "more incentives in participation vs money"); copilotFinish: a finished CODRIVER daily, to each crew member
-// hcFinish: a finished REMIX (the hardcore daily on a remixed stage, src/hardcore.js; the user, 2 Dec 2026: "50 credits
+// hcFinish: a finished REMIX (the hardcore daily on a remixed stage, 2 to 15 Dec 2026, gone since: here for the ledger; the user, 2 Dec 2026: "50 credits
 // for finish")
 export const CREDITS = { welcome: 50, daily: 50, finish: 50, ttFinish: 50, copilotFinish: 100, hcFinish: 50 };
 export const WAGER = { slot: 2, stake: 100 };

@@ -48,7 +48,7 @@ its first release, and screens become native over time.
 | Licences, ranking, teams, driver and team pages | Native in phase 2 | WebView |
 | Credits and the shop | Native in phase 2 | WebView |
 | Run viewer, stage stats (maps, charts) | WebView. These pages are chart-heavy and already built. | WebView |
-| Liveries, setups, Remixer, replays | WebView. Installing stays on the PC. | WebView |
+| Liveries, setups, replays | WebView. Installing stays on the PC. | WebView |
 | Guide, What's new, Report a problem, Developers | WebView | WebView |
 | Donate | Android: as on the website. iOS: probably hidden (§6). | — |
 | Admin page | Leave out. Admins can use the browser. | — |

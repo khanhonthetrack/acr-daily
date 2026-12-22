@@ -17,10 +17,10 @@ reaches the site) and keeps a session cookie.
 | `/1v1`, `/cups`, `/cup/<id>`, `/team1v1`, `/tcups`, `/tcup/<id>` | Challenges and cups. |
 | `/ranked`, `/ranked/<key>` | The next ranked sessions and recent winners; a special event's page. |
 | `/custom`, `/custom/new`, `/c/<id>` | Custom events. |
-| `/licences` | The licence tests, their medal times and boards. |
+| `/career`, `/licences` | CAREER in the menu: Road to Pro, and the licence tests, their medal times and boards. |
 | `/ranking`, `/teams`, `/t/<id>`, `/d/<steamId>`, `/me` | The world ranking, teams, and driver pages. |
 | `/credits`, `/inbox` | Your credits and the shop, and your messages. |
-| `/liveries`, `/setups`, `/remixer` | Community content. |
+| `/liveries`, `/setups` | Community content. |
 | `/r/<code>` | A replay. |
 | `/guide`, `/changelog`, `/report`, `/developers`, `/donate` | How to play, what's new, reporting a problem, the API, supporting the project. |
 | `/admin` | The moderation page (see [admin.md](admin.md)). |

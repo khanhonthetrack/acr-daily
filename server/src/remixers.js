@@ -5,7 +5,7 @@
 // builds (remixer/ in the repository, .github/workflows/remixer.yml: one GitHub release each, never rebuilt) with their
 // size and SHA-256, and the one to put stages in with (installer). The app adds the ones it hasn't (only from this
 // repository's remixer releases, each checked by its size and SHA-256 as it downloads: client remix.learn), names them in
-// X-ACR-Remixers, and the server's picks (licences.js buildFor, remixstages.js remixerOf) take the newest it then has.
+// X-ACR-Remixers, and the server's picks (licences.js buildFor) take the newest it then has.
 // A new remixer: its release made, its line added here, the server deployed. Nothing else.
 
 export const RELEASES = 'https://github.com/khanhonthetrack/acr-daily/releases/download/remixer-v';

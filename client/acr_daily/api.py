@@ -601,34 +601,6 @@ class Api:
     def copilot_signal(self, lobby_id, data):
         """My side's details for the direct link between the two apps (copilotlink.py)."""
         return self._req('POST', '/api/copilot/lobbies/%d/signal' % int(lobby_id), {'data': data}, auth=True, timeout=6)
-    # ---------------------------------------------------------------- REMIX (server src/hardcore.js)
-    def hardcore(self, date=None):
-        """The day: {on, name, rules, reward, ready, remixer, go (mine), revealed, stage (once revealed), drivers}."""
-        return self._req('GET', '/api/hardcore' + ('?date=' + date if date else ''), auth=True, timeout=8)
-
-    def hardcore_board(self, date=None):
-        """{entries: [{rank, status, totalMs, gapMs, steamId, name...}], drivers, finished, dnfs, stage?}."""
-        return self._req('GET', '/api/hardcore/board' + ('?date=' + date if date else ''), auth=True, timeout=8)
-
-    def hardcore_start(self):
-        """My one go: -> {go, ch (the stage: its remixer numbers in ch.remix)}."""
-        return self._req('POST', '/api/hardcore/start', {}, auth=True, timeout=10)
-
-    def hardcore_release(self, reason):
-        """The stage couldn't be made here: my go back."""
-        return self._req('POST', '/api/hardcore/release', {'reason': str(reason)[:200]}, auth=True, timeout=10)
-
-    def hardcore_run(self, result):
-        return self._req('POST', '/api/hardcore/runs', dict(result, appVersion=__version__), auth=True, timeout=15)
-
-    def hardcore_route(self, date, route):
-        """The stage's centre line as made here ([[x, z]...]), for the website's map (the first one sent stays)."""
-        return self._req('POST', '/api/hardcore/route', {'date': date, 'route': route}, auth=True, timeout=15)
-
-    def hardcore_live(self, body):
-        """My position on my go's stage, for the website's live map ({challengeId, x, z, progress, totalMs, ...})."""
-        return self._req('POST', '/api/hardcore/live', body, auth=True, timeout=6)
-
     # ---------------------------------------------------------------- CAREER > LICENCES (server src/licences.js)
     def licences(self):
         """{licences: [{id, name, about, open, earned, passed, golds, total, tests: [the test's stage (ch) with its
@@ -938,21 +910,6 @@ class Api:
         if open_ is not None and on.startswith('event:'):
             body['open'] = bool(open_)
         return self._req('POST', '/api/comments', body, auth=True)
-
-    def stage_vote(self, on, score):
-        """My score, 1 to 10, of the stage of a run of mine (on: as comment's, or REMIX's 'hc:2026-12-03'): {stage,
-        track, score, n, avg}. Given again: the new one in its place (server src/stagevotes.js; the ranking on
-        /remixer)."""
-        return self._req('POST', '/api/stages/vote', {'on': on, 'score': int(score)}, auth=True)
-
-    def remixer(self):
-        """ACR Remixer's ranking (the website's /remixer): {top,
-        fresh, games, mine?, levels, version}."""
-        return self._req('GET', '/api/remixer', auth=True)
-
-    def stage_rescore(self, stage, score):
-        """A score of mine changed (only one given after driving it): {stage, score, n, avg}."""
-        return self._req('POST', '/api/stages/vote', {'stage': stage, 'score': int(score)}, auth=True)
 
     def comment_voice(self, on, wav_bytes):
         """The post-race interview's voice message on a run (a mono 16-bit WAV, 20 s at most: radio.py records it):

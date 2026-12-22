@@ -53,7 +53,6 @@ Settings are the `[vars]` in `server\wrangler.toml`; each has a comment there. C
 | `OFFICIAL_FROM` | From this day, dailies are Rally Weekends timed by the game. Leave it as it is. |
 | `CREDITS_FROM`, `RATING_FROM`, `TIME_TRIAL_FROM`, `COPILOT_FROM`, `CAREER_FROM`, `LIVE_FROM` | Each switches a part on from a date: credits, the rating, the time trial, CODRIVER, the career, ranked sessions. Empty means off. |
 | `LIVE_PUBLIC` | `1`: ranked sessions for every app; empty: test builds only. |
-| `HC_REMIXER` | Which ACR Remixer builds new remixed stages in events (see [docs/remix.md](docs/remix.md)). |
 | `LIVE_SEND_S`, `LIVE_POLL_S`, `LIVE_IDLE_S`, `BOARD_S`, `BOARD_IDLE_S` | How often apps and pages talk to the server. Raise them if requests get close to the free plan's 100,000 a day; apps follow within 10 minutes. |
 | `DISCORD_GUILD_ID`, `DISCORD_DAILY_EVENTS`, `TWITCH_*` | Discord and Twitch, below. |
 

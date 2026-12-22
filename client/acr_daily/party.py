@@ -266,7 +266,7 @@ class Party:
         self.cars[str(seat)] = {'no': no, 'carId': car_id, 'whole': whole}
         self._save_cars()
 
-    # (ttui's hooks for a stage that is nobody's time trial, as COPILOT's and REMIX's)
+    # (ttui's hooks for a stage that is nobody's time trial, as COPILOT's)
     def start_alert(self):
         return None
 

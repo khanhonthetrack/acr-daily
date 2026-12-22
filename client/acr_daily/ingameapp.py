@@ -280,9 +280,6 @@ class InGameApp:
         if getattr(app, 'party', None) is None:      # PARTY, hotseat (party.py, ig_party.py)
             from .party import Party
             app.party = Party(app)
-        if getattr(app, 'hardcore', None) is None:   # REMIX, the hardcore daily (hardcore.py, ig_daily.py's 3rd card)
-            from .hardcore import Hardcore
-            app.hardcore = Hardcore(app)
         if getattr(app, 'licences', None) is None:   # CAREER > LICENCES (licences.py, ig_career.py)
             from .licences import Licences
             app.licences = Licences(app)
@@ -677,8 +674,6 @@ class InGameApp:
             what, _sep2, n = arg.partition(':')
             if what == 'pick' and n.isdigit():
                 questionnaire.pick(self.app, int(n))
-            elif what == 'rate' and n.isdigit():  # (the stage's score, 1 to 10: questionnaire.rate)
-                questionnaire.rate(self.app, int(n))
             elif what == 'next':                  # (the answer picked: on to the comment box)
                 questionnaire.next_step(self.app)
             elif what == 'back':

@@ -30,7 +30,7 @@ DLL the game is using, so if the game was already running, the mod starts with t
 | ONLINE RALLIES | RALLIES (rallies and championship rounds in one list, with filters), 1V1 and CUPS. |
 | CAREER | LICENCE (75 tests) and ROAD TO PRO (coming soon). |
 | WATCH | LIVE, REPLAY and INTERVIEWS. |
-| COMMUNITY | TRACKS, CARS, LIVERIES, SETUPS and ACR REMIXER. |
+| COMMUNITY | TRACKS, CARS, LIVERIES and SETUPS. |
 | INBOX | Notices and messages. |
 | PROFILE | Your profile, CALENDAR, ACHIEVEMENTS, SHOP and CUSTOMIZE. |
 | SETTINGS | Everything the app has (below). |

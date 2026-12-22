@@ -519,17 +519,22 @@ test('a championship\'s live round (the user, 6 Dec 2026): its staff make it; it
 
 test('its REMIX stages told to a registered driver ahead, to make before the start; hidden stages only from the hour before (#118)', async () => {
   const f = world();
-  const { ensureRemix } = await import('../src/remixstages.js');
-  const rx = await ensureRemix(f.env, { level: 'WalesS4HafrenSouth', seed: 777777, length: 4300 }, NOW);
-  const stages = [EVENT.stages[0], { ...EVENT.stages[1], track: rx.track }];
-  const open = (await custom(f, '/api/custom', ANN, NOW, form({ event: { ...EVENT, stages, hide: { stages: false } } }))).body.id;
+  // (made before 22 Dec 2026: the stage a route already, put in the event as it was then)
+  const rx = { track: 'Wales Hafren South · remix 777777 · 4.3 km', stageId: 'SG777777L4300HafrenSouthFullForward',
+    remix: { level: 'WalesS4HafrenSouth', seed: 777777, length: 4300, version: '0.4.3' } };
+  f.db.prepare("INSERT INTO routes (track, points, length, updated, stage_id, remix) VALUES (?, '[]', 4300, 0, ?, ?)").run(rx.track, rx.stageId, JSON.stringify(rx.remix));
+  const old = (id) => { const T = f.db.prepare("SELECT name FROM sqlite_master WHERE type = 'table'").all().map((x) => x.name);
+    for (const n of T) for (const c of f.db.prepare(`PRAGMA table_info(${n})`).all().map((x) => x.name)) if (['spec', 'stages', 'event'].includes(c)) {
+      f.db.prepare(`UPDATE ${n} SET ${c} = replace(${c}, ?, ?) WHERE ${c} IS NOT NULL`).run(EVENT.stages[1].track, rx.track); } return id; };
+  const stages = EVENT.stages.slice(0, 2);
+  const open = old((await custom(f, '/api/custom', ANN, NOW, form({ event: { ...EVENT, stages, hide: { stages: false } } }))).body.id);
   const S = `/api/liverallies/cu${open}/${START}`;
   assert.equal((await live(f, S, BEN)).body.me.remix, undefined, 'not registered: nothing');
   const reg = (await live(f, `${S}/signup`, BEN, NOW, { car: 'Skoda Fabia RS Rally2' })).body;
   assert.deepEqual(reg.me.remix.map((x) => x.stageId), [rx.stageId]);
   assert.equal(reg.me.remix[0].remix.version, rx.remix.version);
   // its stages hidden: from an hour before its start only
-  const hid = (await custom(f, '/api/custom', ANN, NOW, form({ name: 'Blind Remix', event: { ...EVENT, stages, hide: { stages: true } } }))).body.id;
+  const hid = old((await custom(f, '/api/custom', ANN, NOW, form({ name: 'Blind Remix', event: { ...EVENT, stages, hide: { stages: true } } }))).body.id);
   const H2 = `/api/liverallies/cu${hid}/${START}`;
   assert.equal((await live(f, `${H2}/signup`, CAT, NOW, { car: 'Skoda Fabia RS Rally2' })).body.me.remix, undefined);
   assert.equal((await live(f, H2, CAT, START - H + 1000)).body.me.remix.length, 1);

@@ -1,5 +1,5 @@
-"""REMIX (hardcore.py, remix.py): the remixed stage's route in the game's coordinates, the remixer's program out
-of its window, the stage's calendar, the judge's start line, and its one-go slot beside COPILOT's."""
+"""remix.py: a stage ACR Remixer made (a licence test's, an older event's): its route in the game's coordinates, the
+remixer's program out of its window, the stage's calendar, the judge's start line."""
 import json
 import os
 import shutil
@@ -11,10 +11,8 @@ import unittest
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
 
 from acr_daily import rallyweekend, remix, settings  # noqa: E402
-from acr_daily.hardcore import HC_SLOT, is_hc  # noqa: E402
 from acr_daily.judge import Judge  # noqa: E402
 from acr_daily.telemetry import Frame  # noqa: E402
-from acr_daily import ttui  # noqa: E402
 
 
 class Remix(unittest.TestCase):
@@ -165,7 +163,7 @@ def _f(x, z, clock=0, t=0.0, track='Greece Elatia · seed 418302 · 6.', speed=0
 
 
 class AnchoredStart(unittest.TestCase):
-    CH = {'id': 'hc:2026-12-02', 'track': 'Greece Elatia · seed 418302 · 6.7 km', 'car': 'Lancia Stratos HF',
+    CH = {'id': 'event:12/0', 'track': 'Greece Elatia · seed 418302 · 6.7 km', 'car': 'Lancia Stratos HF',
           'route': [[i * 10.0, 0.0] for i in range(300)], 'penaltyMs': 0, 'anchorStart': True}
 
     def test_the_route_starts_where_the_clock_does(self):
@@ -212,54 +210,6 @@ class AnchoredStart(unittest.TestCase):
         j.feed(_f(99.0, 1.5, 0, 0.0))
         j.feed(_f(100.5, 1.5, 120, 0.2, speed=20))
         self.assertEqual(j.state, 'invalid')
-
-
-class Slot(unittest.TestCase):
-    def test_its_own_one_go_slot(self):
-        self.assertTrue(is_hc('hc:2026-12-02'))
-        self.assertFalse(is_hc('cp:2026-12-02/1'))
-        self.assertEqual(ttui.parse_id('hc:2026-12-02'), HC_SLOT)
-        self.assertEqual(ttui.label(HC_SLOT), 'REMIX')
-        self.assertIn(HC_SLOT, ttui.ONE_GO)
-        self.assertEqual(ttui.listed({1: {}, 2: {}, HC_SLOT: {}, ttui.CP_SLOT: {}}), {1: {}, 2: {}})
-
-    def test_my_position_on_the_websites_remix_map(self):
-        """The user, 2 Dec 2026: "ON the website i expect at least a map with live view": REMIX's go sends its position
-        to /api/hardcore/live (not to a time trial's map)."""
-        from unittest import mock
-        from types import SimpleNamespace
-        ui = SimpleNamespace(tt={HC_SLOT: {}}, s={'token': 't'}, api=mock.Mock(configured=True))
-        j = mock.Mock(ch={'id': 'hc:2026-12-02'}, progress=0.25, total_ms=61000, resets=0)
-        f = mock.Mock(x=101.04, z=-5.06)
-        with mock.patch('acr_daily.ttui.threading.Thread') as th:
-            th.side_effect = lambda target, daemon: mock.Mock(start=target)
-            ttui.TimeTrialUI._tt_send_live(ui, HC_SLOT, j, f, 'live')
-        ui.api.hardcore_live.assert_called_once_with({'challengeId': 'hc:2026-12-02', 'x': 101.0, 'z': -5.1,
-                                                      'progress': 0.25, 'totalMs': 61000, 'resets': 0, 'state': 'live'})
-        ui.api.tt_live.assert_not_called()
-
-    def test_the_splits_stand_against_the_days_field(self):
-        """The user, 4 Dec 2026: "I didnt see any splits correctly. It was just 'You'": my go's slot has the day's board
-        (the others' splits, server hardcore.js), and a board fetched later replaces it."""
-        from types import SimpleNamespace
-        from acr_daily.hardcore import Hardcore
-        from acr_daily.standings import standing
-        app = SimpleNamespace(tt={})
-        h = Hardcore(app)
-        h.ch = {'id': 'hc:2026-12-04', 'date': '2026-12-04', 'splits': [0.25, 0.5, 0.75],
-                'route': [[i * 10.0, 0.0] for i in range(101)], 'lengthM': 1000}
-        h.board = {'date': '2026-12-04', 'entries': [
-            {'steamId': 'a', 'name': 'Rob', 'status': 'finished', 'totalMs': 300000, 'splits': [70000, 150000, 225000]}]}
-        h._hold()
-        st = standing(app.tt[HC_SLOT]['board']['entries'], 'me', 72000, 0)
-        self.assertEqual(st['of'], 2)
-        newer = {'date': '2026-12-04', 'entries': h.board['entries'] + [
-            {'steamId': 'b', 'name': 'Osiek', 'status': 'finished', 'totalMs': 310000, 'splits': [71000, None, None]}]}
-        h._take({'on': True}, newer)
-        self.assertIs(app.tt[HC_SLOT]['board'], newer)
-        self.assertEqual(standing(app.tt[HC_SLOT]['board']['entries'], 'me', 72000, 0)['of'], 3)
-        h._take({'on': True}, {'date': '2026-12-03', 'entries': []})     # (another day's: not mine)
-        self.assertIs(app.tt[HC_SLOT]['board'], newer)
 
 
 if __name__ == '__main__':

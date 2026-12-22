@@ -55,7 +55,7 @@ import { noticesStmt } from './social.js';
 import { APP_FLAG } from './apptime.js';
 import { boardComments, commentsAt } from './commentboard.js';
 import { packAssists, unpackAssists } from './assists.js';
-import { ensureRemix, parseRemixTrack, resolveStages } from './remixstages.js';
+import { isRemixed } from './remixstages.js';
 
 export const TT = {
   stages: 2,                    // TT1 and TT2
@@ -267,11 +267,7 @@ export async function setTtSlot(env, body, hash, now = Date.now()) {
     return { ok: true, week, slot, removed: true };
   }
   if (!body.track) return { error: 'need track (the game\'s telemetry name, e.g. "Wales Afon Bidno")' };
-  if (parseRemixTrack(body.track)) {               // 'remix:<level>:<seed>:<m>': a stage ACR Remixer makes (src/remixstages.js)
-    const r = await ensureRemix(env, parseRemixTrack(body.track), now);
-    if (r.error) return r;
-    body = { ...body, track: r.track };
-  }
+  if (isRemixed(body)) return { error: 'remixed stages are no longer available: pick another stage' };
   let name = body.car;
   if (!name || name === '*') {               // drawn: never the car a daily of the week has on this stage (pickWeek's rule:
     // the app would take one run for both)
@@ -331,9 +327,8 @@ export async function setTtPrivate(env, body, hash, now = Date.now()) {
     await dropCached(env, rows.map((r) => boardKey(week, r.slot)));
     return privateOut(env, week);
   }
-  const res = await resolveStages(env, Array.isArray(body.stages) ? body.stages : [], now);   // (remixed: src/remixstages.js)
-  if (res.error) return res;
-  const stages = res.value;
+  const stages = Array.isArray(body.stages) ? body.stages : [];
+  if (stages.some(isRemixed)) return { error: 'remixed stages are no longer available: pick another stage' };
   if (!stages.length || stages.length > 4) return { error: 'stages: 1 to 4, each {track, car, weather?, time?}' };
   const starts = body.startsAt == null ? now : Number(body.startsAt);
   const days = body.days == null ? PRIVATE.days : Number(body.days);
