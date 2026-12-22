@@ -12,7 +12,8 @@ branch `touquet-pack` holds the switch in two commits:
 
 ## The day
 
-Not before Community Showcase Round 2 closes: **5 January 2027, 18:00 UTC**.
+**25 December 2026, 04:00 UTC**, when the last open event on the old stages closes. Community Showcase Round 2 opens on 29
+December, 18:00 UTC: everyone then drives it on the new ones.
 
 1. The app with commit 1 is released. If its version isn't 0.2.27, correct `TOUQUET_APP` in `server/src/community.js`
    and the tests that name it.
