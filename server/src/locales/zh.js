@@ -4363,5 +4363,12 @@ export default {
  "Dawn to Dusk": "从黎明到黄昏",
  "The same stage at 07:00, 13:00 and 19:00.": "同一赛段分别在 07:00、13:00 和 19:00 跑。",
  "Twist: {0}": "变数：{0}",
- "Side events in the off weeks, each across two or three countries: the Surface Test, the Night Show and a sponsor's Tour are open all week, the Weekend Double from Friday to Sunday, and one of them a season has a twist. You drive a historic car of your tier's class, your own or borrowed for {0} of its price per event. They pay money, no points. Hardcore Mode, and damage carries over.": "休赛周的附加赛事，每场跨越两到三个国家：路面测试、夜间表演和赞助商巡回赛整周开放，周末双赛从周五到周日，每个赛季其中一场有变数。你驾驶所在级别经典组别的赛车：自己的，或每场按其价格的 {0} 借用。它们给钱，不计积分。硬核模式，损伤保留。"
+ "Side events in the off weeks, each across two or three countries: the Surface Test, the Night Show and a sponsor's Tour are open all week, the Weekend Double from Friday to Sunday, and one of them a season has a twist. You drive a historic car of your tier's class, your own or borrowed for {0} of its price per event. They pay money, no points. Hardcore Mode, and damage carries over.": "休赛周的附加赛事，每场跨越两到三个国家：路面测试、夜间表演和赞助商巡回赛整周开放，周末双赛从周五到周日，每个赛季其中一场有变数。你驾驶所在级别经典组别的赛车：自己的，或每场按其价格的 {0} 借用。它们给钱，不计积分。硬核模式，损伤保留。",
+ "Road to Pro opens with the New Year Warm-Up": "职业之路以 New Year Warm-Up 开启",
+ "CAREER's preseason: the New Year Warm-Up, 8 stages in Sweden, Alsace and Greece until 1 January, in a Peugeot 208 Rally4 lent for it, repairs free.": "生涯的季前赛：New Year Warm-Up，瑞典、阿尔萨斯和希腊共 8 个赛段，开放至 1 月 1 日，驾驶借用的 Peugeot 208 Rally4，维修免费。",
+ "The Warm-Up pays for finishing, for your place and for the Power Stage. Find it on HOME's CAREER tile, or in RALLIES.": "热身赛按完赛、名次和 Power Stage 发奖金。在首页的生涯卡片或拉力赛中找到它。",
+ "CAREER's shops are open: the DEALER, bronze, silver and gold packs, the AUCTION HOUSE and your GARAGE.": "生涯商店开门了：车行、铜银金卡包、拍卖行和你的车库。",
+ "Your licence medals pay career money, the ones you already have included.": "执照奖牌会发生涯资金，已获得的奖牌也算。",
+ "Season 1 starts on 5 January. Your start money comes then: €25,000 in Rookie, more if your driver rating places you higher.": "第 1 赛季于 1 月 5 日开始，届时发放起步资金：Rookie 为 €25,000，车手评分让你进入更高级别则更多。",
+ "RALLIES: an event in several countries shows its first country's photo, and Sweden's events have their photo again.": "拉力赛：跨多个国家的赛事显示第一个国家的照片，瑞典赛事的照片也回来了。"
 };

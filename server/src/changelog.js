@@ -75,6 +75,19 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    // (written for a test build first: the user, 22 Dec 2026, "write the 0.2.26 changelog but i want a test build, not
+    // public release"; dev.yml's builds after 0.2.25 lead to it and stopped without it, from 20 Dec)
+    version: '0.2.26', date: '2026-12-22', title: N_("Road to Pro opens with the New Year Warm-Up"), photo: 'sweden-3',
+    changes: [
+      NEW(N_("CAREER's preseason: the New Year Warm-Up, 8 stages in Sweden, Alsace and Greece until 1 January, in a Peugeot 208 Rally4 lent for it, repairs free.")),
+      NEW(N_("The Warm-Up pays for finishing, for your place and for the Power Stage. Find it on HOME's CAREER tile, or in RALLIES.")),
+      NEW(N_("CAREER's shops are open: the DEALER, bronze, silver and gold packs, the AUCTION HOUSE and your GARAGE.")),
+      NEW(N_("Your licence medals pay career money, the ones you already have included.")),
+      NOTE(N_("Season 1 starts on 5 January. Your start money comes then: €25,000 in Rookie, more if your driver rating places you higher.")),
+      BETTER(N_("RALLIES: an event in several countries shows its first country's photo, and Sweden's events have their photo again.")),
+    ],
+  },
+  {
     version: '0.2.25', date: '2026-12-20', title: N_("Assists on the results, everyone on the school's map"), photo: 'dailies',
     changes: [
       NEW(N_("Results show what each run was driven with: ABS, traction control and cockpit view, lit when used. Dailies once the day is over, time trials once the week is.")),

@@ -4363,5 +4363,12 @@ export default {
  "Dawn to Dusk": "夜明けから日暮れまで",
  "The same stage at 07:00, 13:00 and 19:00.": "同じステージを 07:00、13:00、19:00 に。",
  "Twist: {0}": "特別ルール：{0}",
- "Side events in the off weeks, each across two or three countries: the Surface Test, the Night Show and a sponsor's Tour are open all week, the Weekend Double from Friday to Sunday, and one of them a season has a twist. You drive a historic car of your tier's class, your own or borrowed for {0} of its price per event. They pay money, no points. Hardcore Mode, and damage carries over.": "オフウィークのサイドイベント。どれも2〜3か国にまたがります：サーフェステスト、ナイトショー、スポンサーのツアーは1週間ずっと、Weekend Double は金曜から日曜まで開催。シーズンに1つは特別ルール付き。自分のティアのクラスのヒストリックカーで走ります：自分の車か、1イベントにつき価格の {0} で借りた車。資金のみでポイントなし。ハードコアモード、ダメージは持ち越し。"
+ "Side events in the off weeks, each across two or three countries: the Surface Test, the Night Show and a sponsor's Tour are open all week, the Weekend Double from Friday to Sunday, and one of them a season has a twist. You drive a historic car of your tier's class, your own or borrowed for {0} of its price per event. They pay money, no points. Hardcore Mode, and damage carries over.": "オフウィークのサイドイベント。どれも2〜3か国にまたがります：サーフェステスト、ナイトショー、スポンサーのツアーは1週間ずっと、Weekend Double は金曜から日曜まで開催。シーズンに1つは特別ルール付き。自分のティアのクラスのヒストリックカーで走ります：自分の車か、1イベントにつき価格の {0} で借りた車。資金のみでポイントなし。ハードコアモード、ダメージは持ち越し。",
+ "Road to Pro opens with the New Year Warm-Up": "プロへの道は New Year Warm-Up で開幕",
+ "CAREER's preseason: the New Year Warm-Up, 8 stages in Sweden, Alsace and Greece until 1 January, in a Peugeot 208 Rally4 lent for it, repairs free.": "キャリアのプレシーズン：New Year Warm-Up。スウェーデン、アルザス、ギリシャの8ステージを1月1日まで。貸与の Peugeot 208 Rally4 で、修理は無料。",
+ "The Warm-Up pays for finishing, for your place and for the Power Stage. Find it on HOME's CAREER tile, or in RALLIES.": "ウォームアップは完走、順位、Power Stage で賞金が出ます。ホームのキャリアタイル、またはラリーから。",
+ "CAREER's shops are open: the DEALER, bronze, silver and gold packs, the AUCTION HOUSE and your GARAGE.": "キャリアのショップがオープン：ディーラー、ブロンズ・シルバー・ゴールドのパック、オークションハウス、そしてあなたのガレージ。",
+ "Your licence medals pay career money, the ones you already have included.": "ライセンスのメダルでキャリアの資金がもらえます。すでに持っているメダルも対象です。",
+ "Season 1 starts on 5 January. Your start money comes then: €25,000 in Rookie, more if your driver rating places you higher.": "シーズン1は1月5日開始。スタート資金はそのときに：Rookie で €25,000、ドライバーレーティングで上の階級ならもっと多く。",
+ "RALLIES: an event in several countries shows its first country's photo, and Sweden's events have their photo again.": "ラリー：複数の国で行うイベントは最初の国の写真を表示し、スウェーデンのイベントに写真が戻りました。"
 };
