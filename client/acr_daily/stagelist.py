@@ -40,10 +40,10 @@ EXTS = ('pak', 'ucas', 'utoc')
 OFF = '.acrdaily-off'
 # the tables (under /Game/Data, the game's acr/Content/Data): the stage list
 LISTING = ('Database/Main/Common/DT_Levels', 'Database/Main/Common/DT_RallyWeekendCalendarPreset',
-          'Database/Main/TrackSelection/DT_Tracks', 'Database/Main/TrackSelection/DT_TracksLocations',
-          'Database/Main/TrackSelection/DT_TracksLocationsBackgrounds',
-          'Database/Main/TrackSelection/DT_TracksLocationsLogos', 'Database/Main/TrackSelection/DT_TracksTextures',
-          'Database/Main/TrackSelection/DT_TracksVariants', 'UI/Datatable/DT_LoadingScreen')
+           'Database/Main/TrackSelection/DT_Tracks', 'Database/Main/TrackSelection/DT_TracksLocations',
+           'Database/Main/TrackSelection/DT_TracksLocationsBackgrounds',
+           'Database/Main/TrackSelection/DT_TracksLocationsLogos', 'Database/Main/TrackSelection/DT_TracksTextures',
+           'Database/Main/TrackSelection/DT_TracksVariants', 'UI/Datatable/DT_LoadingScreen')
 # ... and two more a set's stages may need, put together the same way (22 Dec 2026): the data layers its variants load
 # (Balti Racing's Fafe and Ouninpohja, JAnVi's demo: without its own rows a stage has no start, finish or marshals, and
 # only one set's copy of the table loads), and the rally plates. A mod with only these is no set of stages (sets).
