@@ -1,7 +1,9 @@
+![ACR Daily: your daily competitive portal for Assetto Corsa Rally](client/acr_daily/photos/banner.webp)
+
 # ACR Daily
 
-Daily stages, time trials, ranked rallies and championships for **Assetto Corsa Rally**, with shared timing sheets
-for everyone.
+Online competition for **Assetto Corsa Rally**: dailies, hourly ranked rallies, a career, championships, cups and a live
+TV broadcast, all inside the game.
 
 ACR Daily adds an ACR DAILY tile to the game's MULTIPLAYER menu. Everything happens from there: pick an event,
 press DRIVE, and the game takes you straight to the Service Park with the right stage, car and conditions. A small
@@ -20,15 +22,36 @@ ACR Daily is a free fan project, open source under the [MIT licence](LICENSE). I
 
 | | |
 |---|---|
-| Dailies | Two new stages every day at 00:00 UTC, each with its own car, weather and time of day. Your first run is the one that counts. SS1 is free; SS2 is driven with a stake of credits. Next to them: the CODRIVER daily, driven by a crew of two. |
+| Dailies | Two official stages a day, new at 00:00 UTC, each with its own car, weather and time of day. Your first run counts. SS1 is free, SS2 has a stake of credits. |
+| CODRIVER | A daily for a crew of two: one drives, the other reads the pace notes in the game or on a phone. Casual lobbies too. |
 | Time trial | Two stages a week. Drive them as often as you like; your best time counts. |
 | Ranked | A live rally every hour, four car classes in turn. Cars start one at a time, as in a real rally. |
-| Custom events | Live sessions anyone can set up on the website, for solo drivers or crews. |
-| Rallies and championships | Multi-stage events with service parks, seasons, car classes, divisions, teams and stewards. Also 1V1 challenges, knockout cups, and team versions of both. |
+| World Rally Series | A season championship for World Rally Cars: one six-stage event a weekend, driven in six sessions. |
+| Road to Pro | A career in seasons of 13 weeks, with your own cars, money and sponsor. Five tiers from Rookie to World, with promotion and relegation. |
 | Licences | 75 short tests from Rookie to World, each teaching one thing, with medals and leaderboards. |
-| Watch | A TV-style broadcast of whoever is on a stage right now, with commentary in ten languages. Every run is also kept as a replay to watch again or share. |
-| Community | Tracks and a car made by the community, installed in one click, plus drivers' liveries and shared car setups. |
-| Your profile | Rating and world ranking, achievements, teams, credits and a shop for cosmetic looks, an inbox, and a calendar feed of every event you've entered. |
+| Rallies and championships | Multi-stage events with service parks, seasons, car classes, divisions, teams and stewards. Anyone can create a rally. |
+| 1V1s and cups | Challenge a driver, or join a knockout cup for up to 128. Teams have their own versions of both. |
+| Custom events | Live sessions anyone can set up on the website, for solo drivers or crews. |
+| Party | Friends on one PC take turns at the Service Park, in a party rally or the dailies. |
+| School | Sapporo Teine Rally School by Uzu Rally Lab: lessons, free drive with everyone online, and its own daily. |
+| Watch | A TV-style broadcast of whoever is on a stage right now, with commentary in ten languages, a free camera and replays. |
+| Downloads | Community tracks, a car, liveries and car setups, installed by the app. MY MODS adds your own mods and checks them. |
+| Your profile | Rating and world ranking for the dailies, RANK for ranked sessions, teams, achievements, credits, a cosmetics shop, an inbox and a calendar feed of your events. |
+
+ACR Daily is in ten languages: English, Polski, Magyar, 日本語, Deutsch, Français, Español, Italiano, Português (Brasil)
+and 简体中文.
+
+## Get started
+
+You need Assetto Corsa Rally on Steam and a Windows PC.
+
+1. Download ACR Daily from <https://acrdaily.com> or the
+   [latest release](https://github.com/khanhonthetrack/acr-daily/releases/latest) and run `ACR-Daily-Setup.exe`.
+2. Sign in with Steam and press PLAY.
+3. In the game, go to MULTIPLAYER and press the ACR DAILY tile.
+4. Pick an event and press DRIVE.
+
+Releases are built by GitHub Actions from this repository. Each one lists its SHA-256 and how to check it.
 
 ## How it works
 
@@ -50,7 +73,7 @@ ACR Daily is a free fan project, open source under the [MIT licence](LICENSE). I
 ### The app and the mod
 
 The app (`client/`, Python 3.13 and tkinter, built with PyInstaller) is the brain. Its own window is a small
-launcher: sign in with Steam, see what's new, press PLAY. Once the game is running, the app builds each ACR DAILY page
+launcher: sign in with Steam, email or your phone, see what's new, get tracks and liveries in DOWNLOADS, press PLAY. Once the game is running, the app builds each ACR DAILY page
 as a tree of boxes and text (`ingameapp.py`, one `ig_<tab>.py` module per tab) and writes it to a file the mod reads.
 Clicks come back the same way.
 
@@ -91,16 +114,17 @@ client/            the Windows app
   acr_daily/         app.py (the main window and the run loop), launcher.py, telemetry.py, judge.py, rallyweekend.py
                      and saveslot.py (the game's save), ingameapp.py + ig_*.py + ingamekit.py (the pages in the game),
                      ingamedrive.py (DRIVE in the running game), leagues.py (events), liverally.py (ranked and custom),
-                     copilot.py (CODRIVER), remix.py (ACR Remixer), licences.py, watch.py and ig_watch.py (WATCH),
-                     commentator.py, replays.py, community.py and stagelist.py (community content), i18n.py
+                     copilot.py (CODRIVER), career.py (Road to Pro), licences.py and remix.py (the licence tests and the
+                     remixer that builds them), school.py, party.py, watch.py and ig_watch.py (WATCH),
+                     commentator.py, replays.py, downloads.py, community.py and stagelist.py (community content), i18n.py
   acr_daily/locales/ the app's translations
   tests/             unit tests (python -m unittest)
   build.bat          a one-file build for testing; installer.iss and build_folder.bat make the installer
 mod/               the game mod: ACRDailyGhosts/Scripts (main.lua, appui.lua, drive.lua, hud.lua, hudkit.lua,
-                   stopsave.lua, wheels.lua), native/ (a small DLL the Lua calls), the pinned UE4SS build
+                   freecam.lua, world.lua, stopsave.lua, wheels.lua), native/ (a small DLL the Lua calls), the pinned UE4SS build
 server/            the Cloudflare Worker
   src/               index.js (routing, auth, dailies), one module per feature (leagues, cups, timetrial, liverallies,
-                     hardcore, copilot, licences, career, replays...), one per page (site.js, guidepage.js,
+                     wrs, copilot, licences, career, party, replays...), one per page (site.js, guidepage.js,
                      leaguepages.js...), locales/ for the website's translations
   test/              node --test unit tests, e2e*.py against a local wrangler dev
   schema.sql         the full schema for a new database; migrations/ upgrade an existing one
@@ -108,7 +132,8 @@ live/              the live relay (standard-library Python WebSocket server) and
 remixer/           ACR Daily's build of ACR Remixer (GPL-3.0-or-later, a separate program the app downloads)
 tools/             admin.py (the admin command line), i18n/ (translation checks), gamefiles/ (routes, pace notes and
                    stage data read from the game's files), commentary/ (the TV commentary packs), bugbot/ (Discord bug
-                   reports to GitHub issues), cups/, tcups/, leagues/ (official competitions as JSON), signing/
+                   reports to GitHub issues), cups/, tcups/, leagues/ (official competitions as JSON), stagebuilder/ (builds
+                   community stages from .tcacr files), sunshine-play/ (starts the app and the game for streaming), signing/
 routes/            three reference routes driven by hand
 brand/             the logo, icon and banners
 docs/              the documentation (start at docs/README.md)
@@ -162,8 +187,9 @@ tests and the release workflow stop (see [docs/releasing.md](docs/releasing.md))
 - [docs/ingame-app.md](docs/ingame-app.md): the app and its pages inside the game, and how they're built
 - [docs/competitions.md](docs/competitions.md): rallies, championships, 1V1s and cups
 - [docs/ranked-and-custom.md](docs/ranked-and-custom.md): ranked sessions, special events and custom events
-- [docs/codriver.md](docs/codriver.md), [docs/remix.md](docs/remix.md), [docs/career.md](docs/career.md) (licences
-  and the coming career mode)
+- [docs/wrs.md](docs/wrs.md): World Rally Series '27
+- [docs/career.md](docs/career.md): Road to Pro and the licences
+- [docs/codriver.md](docs/codriver.md), [docs/party-mode.md](docs/party-mode.md)
 - [docs/watch.md](docs/watch.md), [docs/replays.md](docs/replays.md)
 - [docs/community-content.md](docs/community-content.md): tracks, cars, liveries and setups
 - [SETUP.md](SETUP.md): running your own server

@@ -9,9 +9,11 @@ and the second half is for anyone working on the code or running a server.
 - [ingame-app.md](ingame-app.md): the launcher and ACR DAILY's pages in the game, and how they're built
 - [competitions.md](competitions.md): rallies, championships, 1V1s, cups and team competitions
 - [ranked-and-custom.md](ranked-and-custom.md): hourly ranked sessions, special events and custom events
+- [wrs.md](wrs.md): World Rally Series '27, the season championship
+- [rank.md](rank.md): RANK, the number for ranked and World Rally Series sessions
 - [codriver.md](codriver.md): the CODRIVER daily, casual lobbies, crews and voice
 - [remix.md](remix.md): ACR Remixer, which builds the licence tests' stages
-- [career.md](career.md): the licence tests, and the career mode still to come
+- [career.md](career.md): Road to Pro and the licence tests
 - [watch.md](watch.md): WATCH, TV, the commentary and the post-race interview
 - [voice-messages.md](voice-messages.md): what happens to your team radio messages
 - [replays.md](replays.md): replays, and how they prove a finish the game lost

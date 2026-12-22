@@ -1,8 +1,8 @@
 # Licences and career
 
-CAREER in the game has two parts. **LICENCE** is open: 75 short tests from Rookie to World. **ROAD TO PRO**, the career
-itself (seasons, championships, money, cars, sponsors and teams), is built but not switched on yet: its tile in the
-game says it's coming soon.
+CAREER in the game has two parts, both open since app 0.2.26. **LICENCES**: 75 short tests from Rookie to World.
+**ROAD TO PRO**: the career itself, seasons with your own cars, money and sponsor. The preseason is on now; Season 1
+starts on 1 January 2027 at 01:00 UTC.
 
 ## Licences
 
@@ -39,10 +39,9 @@ official leagues (`server/src/officialleagues.js`), the events (`server/src/leag
 Service Park (`server/src/teambudget.js`, the game mod's `drive.lua service_tick`).
 
 Switched on by `CAREER_FROM` (wrangler.toml, the first day; empty = off: no championships made, no API), with
-migration 0075. Hidden for now, like the licences: the website's `/career` pages are linked from nowhere and kept out of search
-engines (`/career`: the ladder, the season's five rallies and their route, the points, standings, the garage and the
-auction house's lots, the money, the sponsor, the signed-in driver's career; `/career/licences`: the licences);
-the app's CAREER tab is on the test-build branch only until it is released. While it is off, the app's CAREER pages say
+migration 0075. It has been on since 21 December 2026. The website's CAREER tab has two pages (`/career`: the ladder,
+the season's five rallies and their route, the points, standings, the garage and the auction house's lots, the money, the sponsor, the signed-in driver's career; `/licences`: the licences).
+The app has had its CAREER tab since 0.2.26. While it is off, the app's CAREER pages say
 it opens soon (the API answers 404) and LICENCES stays open.
 
 **ROAD TO PRO** (the user, 14 Dec 2026, branch `road-to-pro`; the design canvas:

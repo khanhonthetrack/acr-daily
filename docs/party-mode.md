@@ -1,6 +1,6 @@
 # Party mode: email sign-in, phone co-drivers and hotseat
 
-Status, 17 Dec 2026: built on the branch `party-mode`, not merged, deployed or released. Where it says "today", it describes
+Status: released in app 0.2.20 (18 Dec 2026). The table is from 17 Dec 2026. Where it says "today", it describes
 main at 3db2f4bd.
 
 | Part | State |

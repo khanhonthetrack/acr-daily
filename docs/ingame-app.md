@@ -28,9 +28,9 @@ DLL the game is using, so if the game was already running, the mod starts with t
 | EVENTS | DAILIES (SS1, SS2 and the CODRIVER daily, each a card with DRIVE and the times) and TIME TRIAL. |
 | MULTIPLAYER | RANKED (the series, your session, the start list and queues, RESULTS, WATCH LIVE), CUSTOM, CODRIVER (casual lobbies) and PARTY (people taking turns on this PC: [party-mode.md](party-mode.md)). |
 | ONLINE RALLIES | RALLIES (rallies and championship rounds in one list, with filters), 1V1 and CUPS. |
-| CAREER | LICENCE (75 tests) and ROAD TO PRO (coming soon). |
+| CAREER | ROAD TO PRO (seasons, dealer, packs, auction house, garage) and LICENCES (75 tests). |
+| SCHOOL | Sapporo Teine Rally School: START, WATCH and who is driving there now. |
 | WATCH | LIVE, REPLAY and INTERVIEWS. |
-| COMMUNITY | TRACKS, CARS, LIVERIES and SETUPS. |
 | INBOX | Notices and messages. |
 | PROFILE | Your profile, CALENDAR, ACHIEVEMENTS, SHOP and CUSTOMIZE. |
 | SETTINGS | Everything the app has (below). |

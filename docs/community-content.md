@@ -1,8 +1,8 @@
 # Community content: tracks, cars, liveries and setups
 
-COMMUNITY in the game has four tabs: TRACKS, CARS, LIVERIES and SETUPS. The list of tracks and cars comes from the server (`server/src/community.js`, served at
-`GET /api/community`); the app does the installing (`client/acr_daily/community.py`, `communityui.py`,
-`ig_community.py`).
+DOWNLOADS, in the app's launcher, has tabs for TRACKS, CARS, LIVERIES and SETUPS (they were COMMUNITY in the game until
+0.2.20). The list of tracks and cars comes from the server (`server/src/community.js`, served at `GET /api/community`); the app does the installing (`client/acr_daily/community.py`, `communityui.py`,
+`downloads.py`).
 
 ## Tracks
 
@@ -101,7 +101,7 @@ offline practice: dailies, events and CAREER use the game's own cars.
 
 ## Liveries
 
-The website's `/liveries` page and COMMUNITY › LIVERIES in the game. In the game a livery is a folder,
+The website's `/liveries` page and DOWNLOADS › LIVERIES in the app. In the game a livery is a folder,
 `Documents\My Games\acr\Liveries\<car>\<name>\` (what [ACR Livery Tool](https://github.com/agastal/AcrLiveryTool-Release)
 exports), 25 per car at most.
 
@@ -124,7 +124,7 @@ Code: `server/src/liveries.js`, `liverypage.js`; `client/acr_daily/liveries.py`,
 
 ## Setups
 
-Car setups shared by the drivers, for a car and a stage (or any stage of a surface). COMMUNITY › SETUPS in the game,
+Car setups shared by the drivers, for a car and a stage (or any stage of a surface). DOWNLOADS › SETUPS in the app,
 `/setups` on the website.
 
 - SHARE MY SETUP reads your car's setup from the game (the mod reads every setting) after a run.
@@ -132,7 +132,7 @@ Car setups shared by the drivers, for a car and a stage (or any stage of a surfa
 - A setup is also a file (`.acrsetup`) to send to someone. Public setups are listed, best voted first; private ones are
   reached by their code (`/setups/<code>`, or OPEN A CODE in the game).
 
-Code: `server/src/setups.js`, `setupspage.js`; `client/acr_daily/setups.py`, `ig_setups.py`.
+Code: `server/src/setups.js`, `setupspage.js`; `client/acr_daily/setups.py`, `setupsui.py`.
 
 ## Credits and terms
 
