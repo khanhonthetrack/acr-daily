@@ -68,6 +68,8 @@ CREDITS_MIN_APP = "0.0.9"
 # ratings, everyone starting at 1500 (a fresh start: nothing before it counts). Empty = off (the results are still kept
 # for the driver pages). Needs migration 0018.
 RATING_FROM = "2026-10-12"
+# RANK (src/rankpoints.js, docs/rank.md): the ranked and WRS sessions starting from then on count.
+RANK_FROM = "2026-12-23T00:00:00Z"
 # The weekly time trial (src/timetrial.js): from the week this day (YYYY-MM-DD) is in, two stages a week (Monday
 # 00:00 UTC to the next Monday), driven as often as one likes, each driver's best time on the board; with credits on,
 # an entry fee a stage and the pot paid to the top half. Empty = off. Needs migration 0027.

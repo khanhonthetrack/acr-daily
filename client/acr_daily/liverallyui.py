@@ -1222,6 +1222,9 @@ class LiveRallyUI:
         if (v.get('me') or {}).get('signedUp') and v.get('phase') == 'signup':
             self._btn(line, _('WITHDRAW'), lambda k=key: self.lr_signup(k, withdraw=True), surface=c.PANEL).pack(side='right')
         l.configure(wraplength=self._px(560))
+        if liverally.rank_line(v):
+            self._lbl(box, liverally.rank_line(v), fg=c.FG2, bg=c.PANEL, font=(c.FONT, 9), wraplength=self._px(760),
+                      justify='left').pack(anchor='w', padx=16, pady=(0, 8))
         ents = v.get('entrants') or []
         self._lr_drivers(box, ents, v)
 

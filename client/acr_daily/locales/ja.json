@@ -1,4 +1,8 @@
 {
+ "Rank": "ランク値",
+ "No rank yet. Drive a ranked or World Rally Series session with %d or more signed up. Everyone starts at %d.": "ランク値はまだありません。%d 人以上が登録したランク戦または World Rally Series のセッションを走ってください。全員 %d からスタートします。",
+ "Counts for your rank. Signed up but not starting counts as last: withdraw if you can't drive.": "ランク値の対象です。登録して出走しないと最下位扱いになります。走れない場合は登録を取り消してください。",
+ "Counts for your rank with %d signed up: %d so far.": "%d 人の登録でランク値の対象になります：現在 %d 人。",
  "Close Assetto Corsa Rally first, then drop it again.": "先に Assetto Corsa Rally を終了してから、もう一度ドロップしてください。",
  "Couldn't unpack %s: %s": "%s を展開できませんでした: %s",
  "Nothing to add.": "追加するものがありません。",

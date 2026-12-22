@@ -106,6 +106,17 @@ STATE_COLOUR = {'turn': 'good', 'waiting': 'soft', 'break': 'slow', 'driving': '
 QUEUED = ('turn', 'waiting', 'break')
 
 
+def rank_line(view):
+    """Whether the session counts for RANK (the server's src/rankpoints.js: 6 or more signed up), and that signing up
+    and not starting counts as last; '' for one that never counts (or a server without it)."""
+    r = (view or {}).get('rankRule')
+    if not r:
+        return ''
+    if r['have'] < r['min']:
+        return _('Counts for your rank with %d signed up: %d so far.') % (r['min'], r['have'])
+    return _("Counts for your rank. Signed up but not starting counts as last: withdraw if you can't drive.")
+
+
 def fmt_time(ms):
     """A stage or total time: '6:12.345'."""
     if ms is None:

@@ -48,12 +48,12 @@ export function racePlaces(entries) {
 }
 
 /** The rating changes of one race. field: [{steamId, pos, rating}] (rating: what they have, undefined for someone
- *  new). -> Map steamId -> change (rounded to 0.1) */
-export function raceDeltas(field) {
+ *  new: `start`, RANK's own: src/rankpoints.js). -> Map steamId -> change (rounded to 0.1) */
+export function raceDeltas(field, start = RATING.start) {
   const out = new Map();
   const n = field.length;
   if (n < 2) return out;
-  const r = field.map((d) => (d.rating == null ? RATING.start : d.rating));
+  const r = field.map((d) => (d.rating == null ? start : d.rating));
   field.forEach((d, i) => {
     let score = 0, expected = 0, same = 0;
     field.forEach((o, j) => {
@@ -68,27 +68,31 @@ export function raceDeltas(field) {
   return out;
 }
 
+/** Where each of the two numbers is kept, and what everyone starts at: the dailies' rating and RANK. */
+export const DAILY_BOOK = { ratings: 'ratings', history: 'rating_history', start: RATING.start };
+export const RANK_BOOK = { ratings: 'rank_ratings', history: 'rank_history', start: 1200 };
+
 /** What drivers have now: Map steamId -> {rating, races} (one query). */
-export async function ratingsOf(env, ids) {
+export async function ratingsOf(env, ids, book = DAILY_BOOK) {
   if (!ids.length) return new Map();
-  const { results } = await env.DB.prepare('SELECT steam_id, rating, races FROM ratings WHERE steam_id IN (SELECT value FROM json_each(?))')
+  const { results } = await env.DB.prepare(`SELECT steam_id, rating, races FROM ${book.ratings} WHERE steam_id IN (SELECT value FROM json_each(?))`)
     .bind(JSON.stringify(ids)).all();
   return new Map(results.map((x) => [x.steam_id, { rating: x.rating, races: x.races }]));
 }
 
 /** The statements applying a race's changes (in the batch with what makes it happen once): ratings, their history.
  *  changes: [{steamId, delta, before}] (before: undefined for someone new). */
-export function ratingStmts(env, changes, ref, now) {
+export function ratingStmts(env, changes, ref, now, book = DAILY_BOOK) {
   if (!changes.length) return [];
-  const rows = changes.map((c) => ({ id: c.steamId, d: c.delta, after: Math.round(10 * ((c.before == null ? RATING.start : c.before) + c.delta)) / 10 }));
+  const rows = changes.map((c) => ({ id: c.steamId, d: c.delta, after: Math.round(10 * ((c.before == null ? book.start : c.before) + c.delta)) / 10 }));
   const j = JSON.stringify(rows);
   return [
-    env.DB.prepare(`INSERT INTO ratings (steam_id, rating, races, peak, updated)
+    env.DB.prepare(`INSERT INTO ${book.ratings} (steam_id, rating, races, peak, updated)
         SELECT json_extract(j.value, '$.id'), ?2 + json_extract(j.value, '$.d'), 1, MAX(?2, ?2 + json_extract(j.value, '$.d')), ?3
           FROM json_each(?1) j WHERE true
-      ON CONFLICT(steam_id) DO UPDATE SET rating = ratings.rating + (excluded.rating - ?2), races = ratings.races + 1,
-        peak = MAX(ratings.peak, ratings.rating + (excluded.rating - ?2)), updated = excluded.updated`).bind(j, RATING.start, now),
-    env.DB.prepare(`INSERT INTO rating_history (steam_id, ref, delta, after, created)
+      ON CONFLICT(steam_id) DO UPDATE SET rating = ${book.ratings}.rating + (excluded.rating - ?2), races = ${book.ratings}.races + 1,
+        peak = MAX(${book.ratings}.peak, ${book.ratings}.rating + (excluded.rating - ?2)), updated = excluded.updated`).bind(j, book.start, now),
+    env.DB.prepare(`INSERT INTO ${book.history} (steam_id, ref, delta, after, created)
         SELECT json_extract(j.value, '$.id'), ?2, json_extract(j.value, '$.d'), json_extract(j.value, '$.after'), ?3 FROM json_each(?1) j`)
       .bind(j, ref, now),
   ];
@@ -172,16 +176,17 @@ export async function takeDaily(env, date, slot, now, b) {
 
 // ------------------------------------------------------------------ the world ranking
 
-/** A page of the world ranking (everyone rated, banned drivers left out), by country if asked: -> {total, rows}. */
-export async function rankingPage(env, { country = null, page = 1, size = 100 } = {}) {
+/** A page of the world ranking (everyone rated, banned drivers left out), by country if asked, of the rating or of RANK
+ *  (book): -> {total, rows}. */
+export async function rankingPage(env, { country = null, page = 1, size = 100, book = DAILY_BOOK } = {}) {
   const where = `p.banned = 0${country ? ' AND p.country = ?' : ''}`;
   const binds = country ? [country] : [];
   const [rows, total] = await env.DB.batch([
     env.DB.prepare(`SELECT r.steam_id, r.rating, r.races, r.peak, p.name, p.avatar, p.country, t.tag, t.color AS tag_color, t.id AS team_id, t.tag_fmt
-        FROM ratings r JOIN players p ON p.steam_id = r.steam_id LEFT JOIN team_members m ON m.steam_id = r.steam_id
+        FROM ${book.ratings} r JOIN players p ON p.steam_id = r.steam_id LEFT JOIN team_members m ON m.steam_id = r.steam_id
         LEFT JOIN teams t ON t.id = m.team_id
        WHERE ${where} ORDER BY r.rating DESC, r.races DESC, r.steam_id LIMIT ? OFFSET ?`).bind(...binds, size, (page - 1) * size),
-    env.DB.prepare(`SELECT COUNT(*) AS n FROM ratings r JOIN players p ON p.steam_id = r.steam_id WHERE ${where}`).bind(...binds),
+    env.DB.prepare(`SELECT COUNT(*) AS n FROM ${book.ratings} r JOIN players p ON p.steam_id = r.steam_id WHERE ${where}`).bind(...binds),
   ]);
   return { total: total.results[0].n, page, size, rows: rows.results.map((x, i) => ({ rank: (page - 1) * size + i + 1,
     steamId: x.steam_id, name: x.name, avatar: x.avatar || null, country: x.country || null, rating: Math.round(x.rating),
@@ -189,8 +194,9 @@ export async function rankingPage(env, { country = null, page = 1, size = 100 } 
 }
 
 /** A driver's place in the world ranking: {rating, races, peak, rank, of} or null (not rated yet). */
-export const RANK_SQL = `SELECT x.rating, x.races, x.peak,
-    (SELECT COUNT(*) FROM ratings r JOIN players p ON p.steam_id = r.steam_id WHERE p.banned = 0 AND r.rating > x.rating) + 1 AS rank,
-    (SELECT COUNT(*) FROM ratings r JOIN players p ON p.steam_id = r.steam_id WHERE p.banned = 0) AS total
-  FROM ratings x WHERE x.steam_id = ?`;
+export const placeSql = (book) => `SELECT x.rating, x.races, x.peak,
+    (SELECT COUNT(*) FROM ${book.ratings} r JOIN players p ON p.steam_id = r.steam_id WHERE p.banned = 0 AND r.rating > x.rating) + 1 AS rank,
+    (SELECT COUNT(*) FROM ${book.ratings} r JOIN players p ON p.steam_id = r.steam_id WHERE p.banned = 0) AS total
+  FROM ${book.ratings} x WHERE x.steam_id = ?`;
+export const RANK_SQL = placeSql(DAILY_BOOK);
 export const rankOut = (r) => (r ? { rating: Math.round(r.rating), races: r.races, peak: Math.round(r.peak), rank: r.rank, of: r.total } : null);

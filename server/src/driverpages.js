@@ -5,6 +5,7 @@
 
 import { AVATAR, NAME, TEAM } from './drivers.js';
 import { shell } from './leaguepages.js';
+import { RANK } from './rankpoints.js';
 import { RATING } from './rating.js';
 import { ACH_PAGE_JS } from './achievements.js';
 import { COUNTRIES } from './countries.js';
@@ -139,7 +140,7 @@ function drv(p,x){flag(p,x.country);tag(p,x.team);var a=el('a',null,x.name||${tq
 function nth(n){if(LANG!=='en')return F(${tq('{0}.')},n);var s=['th','st','nd','rd'],v=n%100;return n+(s[(v-20)%10]||s[v]||s[0])}
 function day(d){return FDATE(d+'T00:00:00Z',{utc:true})}
 function delta(v){return v==null?'':(v>0?'+':v<0?'−':'±')+Math.abs(v).toFixed(1)}
-var START=${RATING.start};
+var START=${RATING.start},RSTART=${RANK.start};
 `;
 
 // ------------------------------------------------------------------ /d/<steamId>
@@ -158,6 +159,7 @@ export function driverPage(sid, env, meta = {}) {
     <button type="button" role="tab" data-t="page" hidden>${t('Your page')}</button></nav>
   <section class="dtab" data-t="overview">
     <h2>${t('Rating')}</h2><div id="rating"></div>
+    <h2>${t('Rank')}</h2><div id="rankpts"></div>
     <h2>${t('Licence')}</h2><div class="lic" id="licence"></div>
     <h2>${t('Career')}</h2><div class="statgrid" id="stats"></div></section>
   <section class="dtab" data-t="results" hidden>
@@ -207,6 +209,7 @@ export function driverPage(sid, env, meta = {}) {
     s.appendChild(el('span',null,F(${tq('Driving since {0}')},FDATE(d.since,{year:true}))));
     $('facts').innerHTML='';var r=d.rating,st=d.stats;
     if(r){fact(${tq('Rating')},String(r.rating));fact(${tq('World rank')},F(${tq('#{0} of {1}')},r.rank,r.of));fact(${tq('Peak')},String(r.peak))}
+    if(d.rankRating)fact(${tq('Rank')},d.rankRating.rating+' · #'+d.rankRating.rank);
     fact(${tq('Dailies')},String(st.dailies));fact(${tq('Wins')},String(st.wins));fact(${tq('Podiums')},String(st.podiums));
     fact(${tq('1V1s')},st.oneVone.won+' – '+st.oneVone.lost+(st.oneVone.drawn?' – '+st.oneVone.drawn:''));
     var a=$('acts');a.innerHTML='';
@@ -219,7 +222,7 @@ export function driverPage(sid, env, meta = {}) {
         api('/auth/email/delete',{sure:true}).then(function(){location.href='/'},function(e){alert(e.message)})};add(a,ls,da)}
     twitch(d,a,s);
     [].forEach.call(document.querySelectorAll('#dtabs button[data-t="calendar"],#dtabs button[data-t="page"]'),function(b){b.hidden=!d.me});
-    if(d.me){edit(d);calendar()}rating(d);licence(d);achievements(d);stats(d);recent(d);ranked(d);wrsT(d);leagues(d);cups(d);
+    if(d.me){edit(d);calendar()}rating(d);rankPts(d);licence(d);achievements(d);stats(d);recent(d);ranked(d);wrsT(d);leagues(d);cups(d);
     showTab(location.hash.slice(1))}
 
   // ---- their licence (CAREER > LICENCES, src/licences.js licenceOf): the highest earned, how far into the next
@@ -256,17 +259,27 @@ export function driverPage(sid, env, meta = {}) {
 
   // ---- the rating over time (the last 60 changes): a line with a dot a race (pointed at or tapped: what, when, the
   // change), the start value and the peak marked, the first and last dates under it
-  function race(h){var m=/^daily:(\\d{4}-\\d{2}-\\d{2})\\/(\\d)$/.exec(h.ref||'');return m?F(${tq('Daily SS{0}')},m[2])+' · '+day(m[1]):/^cup:/.test(h.ref||'')?${tq('Cup match')}+' · '+day(new Date(h.at).toISOString().slice(0,10)):${tq('Race')}}
+  function race(h){if(h.name)return h.name+' · '+day(new Date(h.at).toISOString().slice(0,10));var m=/^daily:(\\d{4}-\\d{2}-\\d{2})\\/(\\d)$/.exec(h.ref||'');return m?F(${tq('Daily SS{0}')},m[2])+' · '+day(m[1]):/^cup:/.test(h.ref||'')?${tq('Cup match')}+' · '+day(new Date(h.at).toISOString().slice(0,10)):${tq('Race')}}
   function rating(d){var box=$('rating');box.innerHTML='';
     if(!d.ratingOn){box.appendChild(el('p','note',F(${tq('The rating starts soon. Everyone starts at {0}.')},START)));return}
     if(!d.rating&&!/^7656119/.test(d.steamId)){box.appendChild(el('p','note',${tq('Not rated: the rating is for drivers with a Steam account linked.')}));return}
     if(!d.rating){box.appendChild(el('p','note',F(${tq('Not rated yet. Drive a daily to get a rating. Everyone starts at {0}.')},START)));return}
-    var hs=d.history,first=hs.length?Math.round(hs[0].rating-hs[0].delta):START;
+    chart(box,d.history,START,${tq('Rating history')},${tq('Rating after each race')});
+    var rl=el('a',null,${tq('world ranking')});rl.href='/ranking';
+    box.appendChild(add(el('p','note'),FN(P(${tqp('{0} rated race. Only the two dailies count; a DNF counts as last. See the {1}.', '{0} rated races. Only the two dailies count; a DNF counts as last. See the {1}.')},d.rating.races,'{1}'),'',rl)))}
+  // ---- RANK (src/rankpoints.js): the ranked and World Rally Series sessions' own number, its graph as the rating's
+  function rankPts(d){var box=$('rankpts');box.innerHTML='';
+    if(!d.rankOn){box.appendChild(el('p','note',F(${tq('Rank starts soon. Everyone starts at {0}.')},RSTART)));return}
+    if(!d.rankRating){box.appendChild(el('p','note',${tq('No rank yet. Drive a ranked or World Rally Series session with {0} or more signed up. Everyone starts at {1}.', RANK.min, RANK.start)}));return}
+    chart(box,d.rankHistory,RSTART,${tq('Rank history')},${tq('Rank after each session')});
+    var rl=el('a',null,${tq('world ranking')});rl.href='/ranking?tab=rank';
+    box.appendChild(add(el('p','note'),FN(P(${tqp('{0} session counted. A DNF or not starting counts as last. See the {1}.', '{0} sessions counted. A DNF or not starting counts as last. See the {1}.')},d.rankRating.races,'{1}'),'',rl)))}
+  function chart(box,hs,START,title,legend){var first=hs.length?Math.round(hs[0].rating-hs[0].delta):START;
     var pts=[first].concat(hs.map(function(h){return h.rating}));
     var W=900,H=200,pl=44,pr=14,pt=16,pb=26,lo=Math.min.apply(null,pts.concat([START])),hi=Math.max.apply(null,pts.concat([START]));
     var pad=Math.max(10,(hi-lo)*.12);lo=Math.floor((lo-pad)/10)*10;hi=Math.ceil((hi+pad)/10)*10;
     var NS='http://www.w3.org/2000/svg';function sv(tag,attrs,text){var e=document.createElementNS(NS,tag);for(var k in attrs)e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}
-    var svg=sv('svg',{viewBox:'0 0 '+W+' '+H,'class':'chart',role:'img','aria-label':${tq('Rating history')}});
+    var svg=sv('svg',{viewBox:'0 0 '+W+' '+H,'class':'chart',role:'img','aria-label':title});
     function y(v){return pt+(hi-v)/(hi-lo)*(H-pt-pb)}function x(i){return pts.length<2?(pl+W-pr)/2:pl+i*(W-pl-pr)/(pts.length-1)}
     // the scale: four lines, the start value dashed
     for(var k=0;k<=3;k++){var v=Math.round(lo+(hi-lo)*k/3);svg.appendChild(sv('line',{'class':'gd',x1:pl,x2:W-pr,y1:y(v),y2:y(v)}));svg.appendChild(sv('text',{x:pl-6,y:y(v)+4,'text-anchor':'end'},String(v)))}
@@ -284,9 +297,7 @@ export function driverPage(sid, env, meta = {}) {
     if(hs.length){svg.appendChild(sv('text',{x:x(1),y:H-8,'text-anchor':hs.length>1?'start':'middle'},day(new Date(hs[0].at).toISOString().slice(0,10))));
       if(hs.length>1)svg.appendChild(sv('text',{x:x(pts.length-1),y:H-8,'text-anchor':'end'},day(new Date(hs[hs.length-1].at).toISOString().slice(0,10))))}
     box.appendChild(svg);
-    var lg=el('div','legend');add(lg,el('span','sw ln'),${tq('Rating after each race')}+' ',el('span','sw st'),F(${tq('The start ({0})')},START)+' ',el('span','sw up'),${tq('Up')}+' ',el('span','sw down'),${tq('Down')});box.appendChild(lg);
-    var rl=el('a',null,${tq('world ranking')});rl.href='/ranking';
-    box.appendChild(add(el('p','note'),FN(P(${tqp('{0} rated race. Only the two dailies count; a DNF counts as last. See the {1}.', '{0} rated races. Only the two dailies count; a DNF counts as last. See the {1}.')},d.rating.races,'{1}'),'',rl)))}
+    var lg=el('div','legend');add(lg,el('span','sw ln'),legend+' ',el('span','sw st'),F(${tq('The start ({0})')},START)+' ',el('span','sw up'),${tq('Up')}+' ',el('span','sw down'),${tq('Down')});box.appendChild(lg)}
 
   function stats(d){var st=d.stats,g=$('stats');g.innerHTML='';
     function cell(k,v,small){var c=el('div');add(c,el('span','k',k),el('b',null,v));if(small)c.appendChild(el('small',null,small));g.appendChild(c)}
@@ -314,13 +325,14 @@ export function driverPage(sid, env, meta = {}) {
     L.forEach(function(x){var a=document.createElement('a');a.href=x.page;a.style.cssText='display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border:1px solid var(--line);border-left:3px solid '+(x.place===1?'#F5C542':x.place===2?'#D7DCE3':'#CD7F32')+';background:var(--panel);text-decoration:none;color:inherit';
       a.textContent=(x.round?['🏆','🥈','🥉'][x.place-1]+' ':(x.place===1?'👑 ':'🏅 '))+x.name+(x.round?'':' · '+(x.place===1?'Champion':'P'+x.place));b.appendChild(a)})}
   function ranked(d){var t=$('ranked');t.innerHTML='';var h=el('tr'),L=d.ranked||[];
-    [${tq('Day')},${tq('Series')},${tq('Rally')},${tq('Place')},${tq('Time')}].forEach(function(x,i){h.appendChild(el('th',i>=3?'r':null,x))});t.appendChild(h);
-    if(!L.length){var tr=el('tr'),td=el('td','empty',${tq('No ranked rallies yet.')});td.colSpan=5;tr.appendChild(td);t.appendChild(tr);return}
+    [${tq('Day')},${tq('Series')},${tq('Rally')},${tq('Place')},${tq('Time')},d.rankOn?${tq('Rank')}:''].forEach(function(x,i){h.appendChild(el('th',i>=3?'r':null,x))});t.appendChild(h);
+    if(!L.length){var tr=el('tr'),td=el('td','empty',${tq('No ranked rallies yet.')});td.colSpan=6;tr.appendChild(td);t.appendChild(tr);return}
     L.forEach(function(r){var tr=el('tr',r.rank===1?'p1':'');
       var dl=el('a',null,FDATE(r.starts)+' '+new Date(r.starts).toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit'}));dl.href='/e/'+r.eventId;
       add(tr,add(el('td'),dl),el('td',null,r.seriesName||r.series),el('td','muted',TD(r.rally)||''));
       tr.appendChild(el('td','r'+(r.rank===1?' tot':''),r.rank?nth(r.rank)+' / '+r.drivers:${tq('DNF')}));
-      tr.appendChild(el('td','r t',r.totalMs!=null&&r.rank?ms(r.totalMs):''));t.appendChild(tr)})}
+      tr.appendChild(el('td','r t',r.totalMs!=null&&r.rank?ms(r.totalMs):''));
+      tr.appendChild(el('td','r '+(r.rankDelta>0?'up':r.rankDelta<0?'down':'muted'),delta(r.rankDelta)));t.appendChild(tr)})}
 
   var ROLES={owner:${tq('owner')},admin:${tq('admin')},member:${tq('member')}};
   function leagues(d){var b=$('leagues');b.innerHTML='';
@@ -443,21 +455,29 @@ export function driverPage(sid, env, meta = {}) {
 export function rankingPage(env) {
   return shell(t('World ranking') + ' · ACR Daily', `${CSS}
   <div class="top"><div class="kick">ACR Daily</div><h1>${t('World ranking')}</h1>
-  <p class="note">${t('Everyone starts at {0}, only the two dailies count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.', RATING.start)}</p>
+  <nav class="dtabs" id="rtabs" role="tablist" style="margin-top:14px"><button type="button" role="tab" data-t="rating">${t('Rating')}</button><button type="button" role="tab" data-t="rank">${t('Rank')}</button></nav>
+  <p class="note" data-tab="rank" hidden>${t('Everyone starts at {0}. Every ranked and World Rally Series session with {1} or more signed up counts, and it never resets. Beating higher-ranked drivers gains more; a DNF, or signing up and not starting, counts as last. Updated about 35 minutes after a session closes.', RANK.start, RANK.min)}</p>
+  <p class="note" data-tab="rating">${t('Everyone starts at {0}, only the two dailies count, and it never resets. Beating higher-rated drivers gains more; a DNF counts as last. Updated after each day ends.', RATING.start)}</p>
   <div class="row" style="margin-top:18px"><select id="country" style="width:auto"></select><span id="mine"></span></div>
   <div class="msg" id="m"></div></div>
   <div class="tablewrap" style="margin-top:22px"><table id="rank"></table></div>
   <div class="pager" id="pager"></div>`, `${DRV_JS()}${COUNTRY_JS()}
-  var Q=new URLSearchParams(location.search),C=Q.get('country')||'',PG=+(Q.get('page')||1)||1,R=null,FIRST=true;
-  function go(c,p){C=c;PG=p;history.replaceState(null,'','/ranking'+(C||PG>1?'?'+(C?'country='+C:'')+(C&&PG>1?'&':'')+(PG>1?'page='+PG:''):''));load()}
-  function load(){return api('/api/ranking?page='+PG+(C?'&country='+C:'')).then(render,function(e){msg('m',e.message)})}
+  var Q=new URLSearchParams(location.search),C=Q.get('country')||'',PG=+(Q.get('page')||1)||1,K=Q.get('tab')==='rank'?'rank':'rating',R=null,FIRST=true,ASK=0;
+  function go(c,p){C=c;PG=p;var u=[K==='rank'?'tab=rank':'',C?'country='+C:'',PG>1?'page='+PG:''].filter(Boolean).join('&');
+    history.replaceState(null,'','/ranking'+(u?'?'+u:''));load()}
+  // ---- the two tabs: the dailies' rating, and RANK (src/rankpoints.js)
+  function tabs(){[].forEach.call(document.querySelectorAll('#rtabs button'),function(b){var on=b.dataset.t===K;b.className=on?'on':'';b.setAttribute('aria-selected',on?'true':'false');
+      b.onclick=function(){if(K===b.dataset.t)return;K=b.dataset.t;FIRST=true;msg('m','');tabs();go('',1)}});
+    [].forEach.call(document.querySelectorAll('.note[data-tab]'),function(p){p.hidden=p.dataset.tab!==K})}
+  // (the answer to the last question only: a tab changed meanwhile)
+  function load(){var n=++ASK;return api('/api/ranking?page='+PG+(C?'&country='+C:'')+(K==='rank'?'&kind=rank':'')).then(function(r){if(n===ASK)render(r)},function(e){if(n===ASK)msg('m',e.message)})}
   function render(r){R=r;var s=$('country');if(FIRST){FIRST=false;s.innerHTML='';var o=el('option',null,${tq('All countries')});o.value='';s.appendChild(o);
       r.countries.forEach(function(c){var o=el('option',null,(CNAME[c.code]||c.code.toUpperCase())+' ('+c.drivers+')');o.value=c.code;s.appendChild(o)});s.value=C;s.onchange=function(){go(s.value,1)}}
-    if(!r.ratingOn)msg('m',${tq("The rating isn't on yet. Everyone will start at {0}.", RATING.start)},true);
+    if(!r.ratingOn)msg('m',K==='rank'?${tq('Rank starts soon. Everyone starts at {0}.', RANK.start)}:${tq("The rating isn't on yet. Everyone will start at {0}.", RATING.start)},true);
     var mi=$('mine');mi.innerHTML='';if(r.me&&r.me.rank){var b=el('button','btn ghost small',F(${tq('Me: #{0} · {1}')},r.me.rank,r.me.rating));
       b.onclick=function(){go('',Math.ceil(r.me.rank/r.size))};mi.appendChild(b)}
-    var t=$('rank');t.innerHTML='';var h=el('tr');['#',${tq('Driver')},${tq('Rating')},${tq('Races')},${tq('Peak')}].forEach(function(x,i){h.appendChild(el('th',i>=2?'r':null,x))});t.appendChild(h);
-    if(!r.rows.length){var tr=el('tr'),td=el('td','empty',${tq('Nobody rated yet.')});td.colSpan=5;tr.appendChild(td);t.appendChild(tr)}
+    var t=$('rank');t.innerHTML='';var h=el('tr');['#',${tq('Driver')},K==='rank'?${tq('Rank')}:${tq('Rating')},${tq('Races')},${tq('Peak')}].forEach(function(x,i){h.appendChild(el('th',i>=2?'r':null,x))});t.appendChild(h);
+    if(!r.rows.length){var tr=el('tr'),td=el('td','empty',K==='rank'?${tq('Nobody has a rank yet.')}:${tq('Nobody rated yet.')});td.colSpan=5;tr.appendChild(td);t.appendChild(tr)}
     r.rows.forEach(function(x){var tr=el('tr',(x.rank===1?'p1':'')+(r.me&&x.steamId===r.me.steamId?' me':''));
       add(tr,el('td','pos',String(x.rank)));var d=el('td','drv');if(x.avatar){var i=el('img','av');i.src=x.avatar;i.alt='';d.appendChild(i)}drv(d,x);tr.appendChild(d);
       add(tr,el('td','r tot',String(x.rating)),el('td','r muted',String(x.races)),el('td','r muted',String(x.peak)));t.appendChild(tr)});
@@ -465,7 +485,7 @@ export function rankingPage(env) {
     if(pages>1){var pv=el('button','btn ghost small',${tq('‹ Better')});pv.disabled=PG<=1;pv.onclick=function(){go(C,PG-1)};
       var nx=el('button','btn ghost small',${tq('Next ›')});nx.disabled=PG>=pages;nx.onclick=function(){go(C,PG+1)};add(pg,pv,el('span',null,F(${tq('Page {0} of {1} · {2}')},PG,pages,P(${tqp('{0} driver', '{0} drivers')},r.total))),nx)}
     else if(r.total)pg.appendChild(el('span',null,P(${tqp('{0} driver', '{0} drivers')},r.total)))}
-  account().then(load,load);
+  tabs();account().then(load,load);
   `, env);
 }
 

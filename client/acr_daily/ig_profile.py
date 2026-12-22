@@ -215,6 +215,7 @@ def by_email(ig, em):
 def part_profile(ig, d):
     left = col(panel(_('Driver'), who(ig, d)),
                panel(_('Driver rating'), rating(d), pad=[0, 16, 0, 0]),
+               panel(_('Rank'), rank(d), pad=[0, 16, 0, 0]) if d.get('rankOn') else None,
                leagues(d))
     right = col(panel(_('Licence'), licence(ig, d)),
                 panel(_('Career'), career_grid(d), pad=[0, 16, 0, 0]),
@@ -263,8 +264,11 @@ def ranked(d):
         place = ('P%d / %d' % (r['rank'], r.get('drivers') or 0)) if r.get('rank') else _('DNF')
         fg = BAD if not r.get('rank') else WHITE if r['rank'] == 1 else SOFT
         what = '  ·  '.join(x for x in (r.get('seriesName') or r.get('series'), r.get('rally')) if x)
+        moved = r.get('rankDelta')              # (what the session moved RANK by: the server's src/rankpoints.js)
         out.append(row(size(txt(when, 17, 'medium', MUTED), w=150),
                        link(tab_id(TAB, 'ranked', r.get('eventId')), what + '  ›', sz=17, fill=1),
+                       size(txt('%+.1f' % moved, 17, 'bold', GOOD if moved > 0 else BAD if moved < 0 else MUTED, j=2), w=80)
+                       if moved is not None else None,
                        size(txt(place, 17, 'bold', fg, j=2), w=110), pad=[0, 4, 0, 0]))
     return panel(_('Ranked'), *out, pad=[0, 16, 0, 0])
 
@@ -309,12 +313,26 @@ def rating(d):
         return note(_('No rating on this server.'))
     if not r:
         return note(_('Not rated yet: finish a daily to get your rating.'))
+    return figure(r, d.get('history'))
+
+
+def rank(d):
+    """RANK, from the ranked and World Rally Series sessions (the server's src/rankpoints.js): its number, the place in the
+    world and its graph, as the rating's."""
+    r = d.get('rankRating')
+    if not r:
+        return note(_('No rank yet. Drive a ranked or World Rally Series session with %d or more signed up. Everyone starts at %d.')
+                    % (6, 1200))
+    return figure(r, d.get('rankHistory'))
+
+
+def figure(r, history):
     extra = '  ·  '.join(x for x in (_('Peak %d') % r['peak'] if r.get('peak') else '',
                                      n_('%d race', '%d races', r['races']) % r['races'] if r.get('races') else '') if x)
     return col(row(txt('%d' % r['rating'], 56, 'bold', WHITE, va='c'), sp(20),
                    col(txt(_('WORLD #%d OF %d') % (r['rank'], r['of']), 22, 'bold', SOFT),
                        txt(extra, 16, 'medium', MUTED) if extra else None, va='c')),
-               chart(d.get('history') or [], HALF - 44, 120, pad=[0, 14, 0, 0]))
+               chart(history or [], HALF - 44, 120, pad=[0, 14, 0, 0]))
 
 
 def chart(history, w, h, **o):

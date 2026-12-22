@@ -23,7 +23,7 @@
 //
 // A session's rally is a league event of a hidden holder of kind 'live' (one a series), open to its entrants only
 // (only_ids), as a cup match is: DRIVE, the judging, the official times, the DNFs and the standings are the leagues'
-// (src/leaguesapi.js calls liveStarted on each stage's start). Not rated, for now: anyone can start a session alone.
+// (src/leaguesapi.js calls liveStarted on each stage's start). RANK counts it with 6 or more signed up (src/rankpoints.js).
 // Ghost cars: the app joins the live relay in a room of the session's own (live/relay.py), so only its drivers see each
 // other. Nothing runs in the cron: a session is published by the first request after its hour, and the turns move on
 // whenever the session is looked at (every entrant's app asks every 2 to 10 s, as near as its turn is).
@@ -53,6 +53,7 @@ import { eventOut, eventsRows, holderMemberStmt, matchRows, routesRows } from '.
 import { drawWeather } from './officialleagues.js';
 import { badWord } from './wordfilter.js';
 import { clash, giveManyWhenStmts } from './credits.js';
+import { rankRule } from './rankpoints.js';
 import { awardStmt, itemOf } from './shop.js';
 import { notesOf, notesToken } from './copilot.js';
 import { countedStandings, itineraryAt, loadItineraries, withItinerary, WRS, wrsArt, wrsByHolder, wrsDue, wrsListed, wrsSeries } from './wrs.js';
@@ -1168,7 +1169,7 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
     // src/rating.js RANK_SQL counts it), the drivers without one after, by registration
     const ups = everyone.filter((u) => (u.role || 'driver') === 'driver');
     const mine = ups.find((u) => u.steam_id === sid);
-    Object.assign(out, { publishing: now >= starts && now < t.closes,
+    Object.assign(out, { publishing: now >= starts && now < t.closes, rankRule: rankRule(env, s.key, starts, ups.map((u) => u.steam_id)),
       entrants: ups.map((u) => ({ ...person(u), car: u.car,
         rating: u.rating == null ? null : Math.round(u.rating), rank: u.rank ?? null,
         ...(s.crew ? { codriver: codriverOf(u) } : {}) })),
@@ -1229,7 +1230,7 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
     slots.some((x) => x.steam_id === id && x.stage_no === 0 && x.out);
   const resultsOut = phase === 'over' || (only.length > 0 && only.every(doneOf));
   const near = next && (next.state === 'turn' || (next.state === 'waiting' && next.ahead <= 3) || next.estAt - now < MIN);
-  Object.assign(out, { eventId: ev.id, event: o, entrants: only.length, queues, standings, resultsOut,
+  Object.assign(out, { eventId: ev.id, event: o, entrants: only.length, queues, standings, resultsOut, rankRule: rankRule(env, s.key, starts, only),
     me: { signedIn: !!me, signedUp: only.includes(sid), car: myCar, next: slotOut(next),
       // (out of a stage's queue, unless a stage is still to come: back for the rejoin stage, in game 15 Dec 2026, the
       // app kept saying OUT after BACK FOR SS6 as the SS4 queue's row still said so)

@@ -1,4 +1,8 @@
 {
+ "Rank": "排位分",
+ "No rank yet. Drive a ranked or World Rally Series session with %d or more signed up. Everyone starts at %d.": "还没有排位分。参加一场至少 %d 人报名的排位赛或 World Rally Series 场次即可获得。所有人从 %d 起步。",
+ "Counts for your rank. Signed up but not starting counts as last: withdraw if you can't drive.": "本场计入排位分。报名但未出发视为最后一名：如果不能参赛，请取消报名。",
+ "Counts for your rank with %d signed up: %d so far.": "满 %d 人报名才计入排位分：目前 %d 人。",
  "Close Assetto Corsa Rally first, then drop it again.": "请先关闭 Assetto Corsa Rally，然后重新拖放。",
  "Couldn't unpack %s: %s": "无法解压 %s：%s",
  "Nothing to add.": "没有可添加的内容。",

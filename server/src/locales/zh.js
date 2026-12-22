@@ -1,5 +1,17 @@
 // zh: the website's and the API's words (tools/i18n/extract.py check). English -> zh.
 export default {
+ "Rank": "排位分",
+ "Rank starts soon. Everyone starts at {0}.": "排位分即将开始。所有人从 {0} 起步。",
+ "No rank yet. Drive a ranked or World Rally Series session with {0} or more signed up. Everyone starts at {1}.": "还没有排位分。参加一场至少 {0} 人报名的排位赛或 World Rally Series 场次即可获得。所有人从 {1} 起步。",
+ "Rank history": "排位分历史",
+ "Rank after each session": "每场之后的排位分",
+ "{0} sessions counted. A DNF or not starting counts as last. See the {1}.": ["已计入 {0} 场。DNF 或未出发视为最后一名。查看{1}。"],
+ "Everyone starts at {0}. Every ranked and World Rally Series session with {1} or more signed up counts, and it never resets. Beating higher-ranked drivers gains more; a DNF, or signing up and not starting, counts as last. Updated about 35 minutes after a session closes.": "所有人从 {0} 起步。每场至少 {1} 人报名的排位赛和 World Rally Series 场次都计入，且永不重置。击败排位分更高的车手得分更多；DNF 或报名后未出发视为最后一名。场次关闭约 35 分钟后更新。",
+ "Nobody has a rank yet.": "还没有人有排位分。",
+ "With {0} or more signed up, a session moves your rank.": "至少 {0} 人报名时，该场次会影响你的排位分。",
+ "RANK: a new number for ranked and World Rally Series sessions. Everyone starts at 1200. With 6 or more signed up, a session moves it.": "排位分：排位赛和 World Rally Series 的全新数值。所有人从 1200 起步。至少 6 人报名的场次才会改变它。",
+ "CAREER's shops are open: DEALER, packs, AUCTION HOUSE, GARAGE. Licence medals pay career money, the ones you have too.": "生涯商店开门了：车行、卡包、拍卖行、车库。执照奖牌会发生涯资金，已获得的奖牌也算。",
+ "Official rallies every hour, the four series in turn: three stages, one car at a time, 20 s to start on your turn. Register in the ACR DAILY app in the 30 minutes before the hour.": "每小时一场官方拉力赛，四个系列轮流进行：三个赛段，一次一辆车，轮到你时 20 秒内出发。请在整点前 30 分钟内在 ACR DAILY 应用中报名。",
   "remixed stages are no longer available: pick another stage": "混剪赛段已不再提供：请选择其他赛段",
   "SS{0}: remixed stages are no longer available: pick another stage": "SS{0}: 混剪赛段已不再提供：请选择其他赛段",
   "{0}: remixed stages are no longer available: pick another stage.": "{0}: 混剪赛段已不再提供：请选择其他赛段。",

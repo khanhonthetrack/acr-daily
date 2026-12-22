@@ -12,6 +12,7 @@ import { coinSvg, envelopeSvg, FAVICON } from './logo.js';
 import { CREDITS, WAGER } from './credits.js';
 import { H2H } from './h2h.js';
 import { CUP } from './cups.js';
+import { RANK } from './rankpoints.js';
 import { RATING } from './rating.js';
 import { TT } from './timetrial.js';
 import { LANG_CSS, langTag, t, tq } from './i18n.js';
@@ -224,6 +225,7 @@ ${siteHeader(env, { me: true })}
   <h2 id="rating">${t('Rating')}</h2>
   <div class="part">
     <p>${t('Everyone starts at {0}. Only the two dailies count. Beating higher-rated drivers gains more; a DNF counts as last. It never resets. Dailies are rated after the day ends. See the {1}.', `<b>${RATING.start}</b>`, `<a href="/ranking">${t('world ranking')}</a>`)}</p>
+    <p><b>${t('Rank')}</b>: ${t('Everyone starts at {0}. Every ranked and World Rally Series session with {1} or more signed up counts, and it never resets. Beating higher-ranked drivers gains more; a DNF, or signing up and not starting, counts as last. Updated about 35 minutes after a session closes.', RANK.start, RANK.min)}</p>
   </div>
 
   <h2 id="driver">${t('Your page and teams')}</h2>

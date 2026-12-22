@@ -1,5 +1,17 @@
 // hu: the website's and the API's words (tools/i18n/extract.py check). English -> hu.
 export default {
+ "Rank": "Rang",
+ "Rank starts soon. Everyone starts at {0}.": "A rang hamarosan indul. Mindenki {0}-ról indul.",
+ "No rank yet. Drive a ranked or World Rally Series session with {0} or more signed up. Everyone starts at {1}.": "Még nincs rangod. Vezess egy rangsorolt vagy World Rally Series futamot, amelyre legalább {0} versenyző jelentkezett. Mindenki {1}-ról indul.",
+ "Rank history": "A rang története",
+ "Rank after each session": "Rang minden futam után",
+ "{0} sessions counted. A DNF or not starting counts as last. See the {1}.": ["{0} beszámított futam. A DNF vagy a rajt elmaradása utolsó helynek számít. Lásd: {1}."],
+ "Everyone starts at {0}. Every ranked and World Rally Series session with {1} or more signed up counts, and it never resets. Beating higher-ranked drivers gains more; a DNF, or signing up and not starting, counts as last. Updated about 35 minutes after a session closes.": "Mindenki {0}-ról indul. Minden rangsorolt és World Rally Series futam számít, amelyre legalább {1} versenyző jelentkezett, és soha nem nullázódik. Magasabb rangú versenyzők legyőzése többet ér; a DNF, vagy ha jelentkezel, de nem rajtolsz, utolsó helynek számít. Körülbelül 35 perccel a futam zárása után frissül.",
+ "Nobody has a rank yet.": "Még senkinek nincs rangja.",
+ "With {0} or more signed up, a session moves your rank.": "Ha legalább {0} versenyző jelentkezik, a futam változtatja a rangodat.",
+ "RANK: a new number for ranked and World Rally Series sessions. Everyone starts at 1200. With 6 or more signed up, a session moves it.": "RANG: új szám a rangsorolt és World Rally Series futamokhoz. Mindenki 1200-ról indul. Legalább 6 jelentkezővel a futam változtat rajta.",
+ "CAREER's shops are open: DEALER, packs, AUCTION HOUSE, GARAGE. Licence medals pay career money, the ones you have too.": "Kinyitottak a KARRIER boltjai: KERESKEDŐ, csomagok, AUKCIÓSHÁZ, GARÁZS. A licencérmek karrierpénzt fizetnek, a már meglévők is.",
+ "Official rallies every hour, the four series in turn: three stages, one car at a time, 20 s to start on your turn. Register in the ACR DAILY app in the 30 minutes before the hour.": "Hivatalos ralik óránként, a négy sorozat felváltva: három szakasz, egyszerre egy autó, 20 mp az indulásra a soron. Jelentkezz az ACR DAILY alkalmazásban az egész óra előtti 30 percben.",
   "remixed stages are no longer available: pick another stage": "a remixelt szakaszok már nem elérhetők: válassz másik szakaszt",
   "SS{0}: remixed stages are no longer available: pick another stage": "SS{0}: a remixelt szakaszok már nem elérhetők: válassz másik szakaszt",
   "{0}: remixed stages are no longer available: pick another stage.": "{0}: a remixelt szakaszok már nem elérhetők: válassz másik szakaszt.",

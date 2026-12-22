@@ -7,6 +7,7 @@
 import { N_, t, tq } from './i18n.js';
 import { shell } from './leaguepages.js';
 import { SPECIALS } from './liverallies.js';
+import { RANK } from './rankpoints.js';
 import { itemOf } from './shop.js';
 import { WRS, wrsArt } from './wrs.js';
 
@@ -81,7 +82,7 @@ export function rankedPage(env) {
   return shell(`${esc(t('Ranked'))} · ACR Daily`, `${CSS}
   <div class="rk">
   <div class="top"><div class="kick">${esc(t('Competitions'))}</div><h1>${esc(t('Ranked'))}</h1>
-  <p class="note rkhow">${esc(t('Official rallies every hour, the four series in turn: three stages, one car at a time, 20 s to start on your turn. Register in the ACR DAILY app in the 30 minutes before the hour; your rating moves with every result.'))}</p></div>
+  <p class="note rkhow">${esc(t('Official rallies every hour, the four series in turn: three stages, one car at a time, 20 s to start on your turn. Register in the ACR DAILY app in the 30 minutes before the hour.'))} ${esc(t('With {0} or more signed up, a session moves your rank.', RANK.min))} <a href="/ranking?tab=rank">${esc(t('Rank'))} ›</a></p></div>
   <a class="sphero" href="/wrs" style="border-top-color:#FF5B1F;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)">
     <img src="${esc(wrsArt(env))}/banner.jpg" alt="${esc(WRS.name)}" loading="lazy">
     <div class="b"><div class="k" style="color:#FF5B1F">${esc(t('Season championship'))}</div><div class="n">${esc(WRS.name)}</div>
