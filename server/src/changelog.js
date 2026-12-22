@@ -75,8 +75,6 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
-    // (written for a test build first: the user, 22 Dec 2026, "write the 0.2.26 changelog but i want a test build, not
-    // public release"; dev.yml's builds after 0.2.25 lead to it and stopped without it, from 20 Dec)
     version: '0.2.26', date: '2026-12-22', title: N_("Road to Pro opens with the New Year Warm-Up"), photo: 'sweden-3',
     changes: [
       NEW(N_("CAREER's preseason: the New Year Warm-Up, 8 stages in Sweden, Alsace and Greece until 1 January, in a Peugeot 208 Rally4 lent for it, repairs free.")),
