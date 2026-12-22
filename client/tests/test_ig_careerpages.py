@@ -175,7 +175,7 @@ class Pages(unittest.TestCase):
         self.assertIn('comp.drive:%d' % ev['id'], json.dumps(node), 'DRIVE on NEXT EVENT is the RALLIES card\'s own button')
 
     def test_the_tabs_and_what_they_lead_to(self):
-        self.assertEqual([k for k, _l in ig_career.SUBS], ['event', 'standings', 'garage', 'dealer', 'auctions'])
+        self.assertEqual([k for k, _l in ig_career.SUBS], ['event', 'standings', 'garage', 'dealer', 'packs', 'auctions'])
         d = load('driving')
         node = json.dumps(self.draw(Ig(d), 'event'))
         for sub in ('standings', 'garage', 'calendar', 'press'):
@@ -184,20 +184,23 @@ class Pages(unittest.TestCase):
         garage = json.dumps(self.draw(Ig(load('store')), 'garage'))
         for x in ('career.buy:', 'career.bid:', 'career.pack:', 'career.sub:store', 'career.sub:showroom', 'career.sell:'):
             self.assertNotIn(x, garage)
-        # DEALER: the new cars or the packs, a counter each, both always there to pick
-        for shop, has, hasnt in (('cars', 'career.buy:', 'career.pack:'), ('packs', 'career.pack:', 'career.buy:')):
-            ig = Ig(d, sub='dealer')
-            ig_career.click(ig, 'shop', shop)
-            node = json.dumps(self.draw(ig))
+        # DEALER: the new cars only; PACKS: the packs only, a tab each (the user, 22 Dec 2026)
+        for sub, has, hasnt in (('dealer', 'career.buy:', 'career.pack:'), ('packs', 'career.pack:', 'career.buy:')):
+            node = json.dumps(self.draw(Ig(d), sub))
             self.assertIn(has, node)
             self.assertNotIn(hasnt, node)
-            for k in ('cars', 'packs'):
-                self.assertIn('career.shop:%s' % k, node)
-        for old, shop in (('showroom', 'cars'), ('store', 'packs')):      # (the ways to each from the other pages)
+            for k in ('dealer', 'packs'):
+                self.assertIn('career.sub:%s' % k, node)
+        for old, sub in (('showroom', 'dealer'), ('store', 'packs'), ('dealer:pack', 'packs'), ('packs', 'packs')):   # (the old ways to each)
             ig = Ig(d)
             ig_career.click(ig, 'sub', old)
-            self.assertEqual((ig.m['career']['sub'], ig.m['career']['shop']), ('dealer', shop))
-            self.assertEqual(ig_career.scroll_key(ig), 'dealer:%s' % shop)
+            self.assertEqual(ig.m['career']['sub'], sub)
+            self.assertEqual(ig_career.scroll_key(ig), sub)
+            self.draw(ig)
+        for shop, sub in (('packs', 'packs'), ('cars', 'dealer')):      # (the DEALER's counters of before)
+            ig = Ig(d, sub='dealer')
+            ig_career.click(ig, 'shop', shop)
+            self.assertEqual(ig.m['career']['sub'], sub)
         for old, new in (('hq', 'event'), ('manage', 'garage'), ('market', 'event'), ('money', 'garage')):
             ig = Ig(d)
             ig_career.click(ig, 'sub', old)
@@ -362,7 +365,7 @@ class Preseason(unittest.TestCase):
     def test_open_with_its_tabs_only(self):
         ig = Ig(load('preseason'), sub='menu')
         self.assertTrue(ig_career.preseason_on(ig.app))
-        self.assertEqual([k for k, _l in ig_career.open_subs(ig.app)], ['preseason', 'garage', 'dealer', 'auctions'])
+        self.assertEqual([k for k, _l in ig_career.open_subs(ig.app)], ['preseason', 'garage', 'dealer', 'packs', 'auctions'])
         ig_career.click(ig, 'sub', 'pro')
         self.assertEqual(ig.m['career']['sub'], 'preseason', 'ROAD TO PRO\'s tile opens the Warm-Up')
         for sub in ('standings', 'calendar', 'event', 'press'):
@@ -379,7 +382,7 @@ class Preseason(unittest.TestCase):
         for name, events in (('preseason', load('preseason-events')), ('preseason-settled', ())):
             for photo in (None, pic):
                 with mock.patch.object(ig_careerpages, 'picture', return_value=photo):
-                    for sub in ('preseason', 'garage', 'dealer', 'auctions'):
+                    for sub in ('preseason', 'garage', 'dealer', 'packs', 'auctions'):
                         ig = Ig(load(name), sub=sub, events=events)
                         node = ig_career.page(ig)
                         self.assertEqual(ingamekit.check(node), [], (name, sub))
@@ -806,6 +809,298 @@ class Actions(unittest.TestCase):
         self.assertEqual(ig.app.career.msg, '', 'another page: the last word gone')
         ig_career.click(ig, 'sub', 'licences')
         self.assertEqual(ig.m['career']['sub'], 'licences')
+
+
+def watched(name='driving'):
+    """A career whose driver watches two models (server careerwatch.js): one at auction ending within the hour with bids,
+    one new at the dealer nearly sold out; each model's sales of late; the watchlist's news."""
+    d = load(name)
+    now = time.time() * 1000
+    cars = ['LanciaFulviaHF', 'Peugeot208Rally4']
+    d['watch'] = {'cars': cars, 'max': 30, 'lots': 1, 'dealer': 1}
+    au = d['auction']
+    au['watching'] = cars
+    au['soldBy'] = {'LanciaFulviaHF': {'n': 3, 'avg': 13400, 'lo': 12100, 'hi': 15000, 'last': now - 86400000}}
+    au['recent'] = [{'id': 90, 'car': 'LanciaFulviaHF', 'name': 'Lancia Fulvia Coupe HF', 'price': 13900, 'lo': 11600, 'hi': 15100, 'at': now - 86400000,
+                     'chassis': '#3 of 40 · Winter 2027'}]
+    lot = next(x for x in au['lots'] if x['id'] == 3)
+    lot.update(closes=now + 20 * 60000 + 30000, top=7400, bids=3, next=7800)
+    new = next(c for c in d['dealer']['new'] if c['car'] == 'Peugeot208Rally4')
+    new.update(left=2, pay=18000)
+    d['news'] = [{'at': now, 'kind': 'watch-auction', 'text': 'The Lancia Fulvia Coupe HF auction ends in 20 min.', 'amount': None},
+                 {'at': now, 'kind': 'watch-dealer', 'text': 'Only 2 new Peugeot 208 Rally4s left at the dealer.', 'amount': None}] + (d.get('news') or [])
+    return d
+
+
+LOT = {'id': 3, 'car': 'LanciaFulviaHF', 'bids': [{'amount': 7400, 'at': 1797000000000, 'me': False, 'who': 'S***r'},
+                                                   {'amount': 6600, 'at': 1796900000000, 'me': True, 'who': None},
+                                                   {'amount': 5800, 'at': 1796800000000, 'me': False, 'who': 'M***x'}],
+       'sold': [{'price': 13900, 'at': 1796000000000, 'km': 640.2}, {'price': 12100, 'at': 1795000000000, 'km': 1210}]}
+
+
+class ShopApi(Api):
+    def __init__(self, answer=None, error=None, lot=None):
+        super().__init__(answer, error)
+        self.lot, self.lots_asked = lot, []
+
+    def career_lot(self, lid):
+        self.lots_asked.append(lid)
+        return dict(self.lot or LOT, id=lid)
+
+
+def seen(node):
+    """Every word drawn: a txt's, a button's label."""
+    out = []
+
+    def walk(n):
+        if isinstance(n, dict):
+            if n.get('t') in ('txt', 'btn') and isinstance(n.get('s'), str):
+                out.append(n['s'])
+            for v in n.values():
+                walk(v)
+        elif isinstance(n, list):
+            for v in n:
+                walk(v)
+    walk(node)
+    return out
+
+
+def ids(node, action):
+    """The args of every button of that action, in the order drawn."""
+    import re
+    return re.findall(r'"career\.%s:([^"]*)"' % action, json.dumps(node, ensure_ascii=False))
+
+
+class Shops(unittest.TestCase):
+    """The AUCTION HOUSE and the DEALER as the big shops online have them (the user, 22 Dec 2026): filters on the left with
+    counts, a sort bar, a page for each lot and each car, COMPARE, and a watchlist of car models with its counts on the tabs,
+    its news and its inbox notices."""
+
+    def setUp(self):
+        p = mock.patch.object(settings, 'DIR', tempfile.mkdtemp())
+        p.start()
+        self.addCleanup(p.stop)
+        p = mock.patch.object(career.threading, 'Thread', SyncThread)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def draw(self, ig, sub=None):
+        if sub:
+            ig.m['career']['sub'] = sub
+        node = ig_career.page(ig)
+        self.assertEqual(ingamekit.check(node), [], sub)
+        return node
+
+    def test_the_tabs_count_the_watched(self):
+        d = watched()
+        subs = dict((k, n) for k, _l, *n in ig_careerpages._counted(d, ig_career.SUBS))
+        self.assertEqual((subs['auctions'], subs['dealer'], subs['packs']), ([1], [1], []))
+        node = self.draw(Ig(d), 'garage')
+        self.assertEqual(seen(node).count('1'), 2, 'a count after AUCTION HOUSE and after DEALER')
+        self.assertEqual(ig_careerpages._counted(load('driving'), ig_career.SUBS), [(k, l) for k, l in ig_career.SUBS], 'nothing watched: no counts')
+
+    def test_auction_filters_and_sort(self):
+        d = watched()
+        lots = d['auction']['lots']
+        ig = Ig(d, sub='auctions')
+        node = self.draw(ig)
+        self.assertEqual(len(set(ids(node, 'lot'))), len(lots), 'BROWSE: every lot')
+        self.assertEqual([int(x) for x in ids(node, 'lot')[::2]], [x['id'] for x in sorted(lots, key=lambda x: x['closes'])], 'ending soonest first')
+        words = seen(node)
+        for w in ('FILTER', 'TIER', 'CLASS', 'MAKE', 'PRICE NOW', 'CONDITION: WORST PART', 'EX-WORKS ONLY', 'MODELS YOU WATCH', 'ENDING SOONEST', 'MOST BIDS'):
+            self.assertIn(w, words)
+        self.assertIn('20 MIN LEFT', words)
+        soon = next(n for n in self.walk(node) if n.get('s') == '20 MIN LEFT')
+        self.assertEqual(soon['fg'], ingamekit.BAD, 'red in its last hour')
+        ig_career.click(ig, 'af', 'tier=world')
+        node = self.draw(ig)
+        self.assertEqual(sorted({int(x) for x in ids(node, 'lot')}), sorted(x['id'] for x in lots if x['tier'] == 'world'))
+        self.assertIn('3 cars', seen(node))
+        self.assertIn('af:tier=rookie', json.dumps(node), 'the other tiers still there to pick, with their counts')
+        ig_career.click(ig, 'af', 'make=Citroën')
+        self.assertEqual(len(set(ids(self.draw(ig), 'lot'))), 3)
+        ig_career.click(ig, 'af', 'tier=world')                      # (again: off)
+        ig_career.click(ig, 'af', 'make=Citroën')
+        self.assertEqual(ig.m['career']['af'], {})
+        ig_career.click(ig, 'af', 'works=1')
+        self.assertEqual(sorted({int(x) for x in ids(self.draw(ig), 'lot')}), sorted(x['id'] for x in lots if x['origin'] == 'works'))
+        ig_career.click(ig, 'af', 'clear')
+        ig_career.click(ig, 'af', 'watched=1')
+        self.assertEqual(set(ids(self.draw(ig), 'lot')), {'3'})
+        ig_career.click(ig, 'af', 'clear')
+        ig_career.click(ig, 'af', 'cond=good')
+        node = self.draw(ig)
+        self.assertTrue(all(career.worst(x['condition']) >= 85 for x in lots if str(x['id']) in ids(node, 'lot')))
+        ig_career.click(ig, 'af', 'clear')
+        ig_career.click(ig, 'af', 'price=0')
+        node = self.draw(ig)
+        self.assertTrue(ids(node, 'lot'))
+        self.assertTrue(all(ig_careerpages._price(x) < 20000 for x in lots if str(x['id']) in ids(node, 'lot')))
+        ig_career.click(ig, 'af', 'clear')
+        for sort, key in (('lo', lambda x: ig_careerpages._price(x)), ('hi', lambda x: -ig_careerpages._price(x)), ('new', lambda x: -x['id']),
+                          ('bids', lambda x: (-x['bids'], x['closes']))):
+            ig_career.click(ig, 'aus', sort)
+            got = [int(x) for x in ids(self.draw(ig), 'lot')[::2]]
+            self.assertEqual([key(x) for x in sorted(lots, key=lambda x: got.index(x['id']))], sorted(key(x) for x in lots), sort)
+        ig_career.click(ig, 'af', 'tier=nobody')                     # (nothing left: said)
+        self.assertIn('No cars match. Take a filter off.', seen(self.draw(ig)))
+
+    def walk(self, n):
+        if isinstance(n, dict):
+            yield n
+            for v in n.values():
+                yield from self.walk(v)
+        elif isinstance(n, list):
+            for v in n:
+                yield from self.walk(v)
+
+    def test_old_views_and_the_views_kept(self):
+        d = watched()
+        ig = Ig(d, sub='auctions')
+        ig_career.click(ig, 'auf', 'tier')                           # (YOUR TIER, FROM THE HOUSE of before: filters now)
+        self.assertEqual((ig.m['career']['auf'], ig.m['career']['af']), ('all', {'tier': 'rookie'}))
+        ig_career.click(ig, 'auf', 'house')
+        self.assertEqual(ig.m['career']['af'], {'tier': 'rookie', 'seller': 'house'})
+        self.assertTrue(all(x['house'] and x['tier'] == 'rookie' for x in d['auction']['lots'] if str(x['id']) in ids(self.draw(ig), 'lot')))
+        for v in ('mine', 'sell', 'sold'):
+            ig_career.click(ig, 'auf', v)
+            node = self.draw(ig)
+        words = seen(node)
+        for w in ('THE LAST SALES', 'BY MODEL  ·  LAST 90 DAYS', 'Lancia Fulvia Coupe HF', '€13,400', '3 sold'):
+            self.assertIn(w, words)
+        ig = Ig(d)
+        ig_career.click(ig, 'sub', 'auctions:3')                     # (a deep link: that lot's page)
+        self.assertEqual((ig.m['career']['sub'], ig.m['career']['lot']), ('auctions', 3))
+        self.assertEqual(ig_career.scroll_key(ig), 'auctions:lot')
+        ig_career.click(ig, 'sub', 'auctions')                       # (the tab: the list)
+        self.assertIsNone(ig.m['career']['lot'])
+
+    def test_a_lot_page(self):
+        d = watched()
+        ig = Ig(d, sub='auctions', api=ShopApi(d))
+        ig_career.click(ig, 'lot', '3')
+        self.assertEqual(ig.app.api.lots_asked, [3], 'its bids fetched as it opens')
+        node = self.draw(ig)
+        self.assertEqual(ig.app.api.lots_asked, [3], 'once')
+        words = seen(node)
+        for w in ('LANCIA FULVIA COUPE HF', 'CONDITION, PART BY PART', 'ENGINE', 'REPAIRS TO AS NEW: €596', 'ITS STORY', 'BIDS', 'YOU', 'S***r', 'M***x',
+                  'RECENTLY SOLD: LANCIA FULVIA COUPE HF', '€13,400', '€12,100', '€15,000', '3 sold in the last 90 days.', '€7,400', '20 MIN'):
+            self.assertIn(w, words)
+        self.assertIn('career.bid:3', json.dumps(node))
+        self.assertIn('career.watch:LanciaFulviaHF', json.dumps(node))
+        self.assertIn('WATCHING', words)
+        self.assertIn('career.lot:', json.dumps(node), 'back to the list')
+        ig_career.click(ig, 'bid', '3')                              # (the BID box: the same bid as the list's)
+        ig.asked[3]()
+        self.assertEqual(ig.app.api.posted, [('auction/bid', {'id': 3, 'amount': 7800})])
+        self.assertIsNone(ig.app.career.lots.get('3'), 'a bid: its bids asked for anew')
+        e = watched()                                                  # (not in yet: said; sold already: said)
+        ig = Ig(e, sub='auctions')
+        ig.app.api.career_lot = lambda lid: (_ for _ in ()).throw(ApiError('down'))
+        ig.m['career']['lot'] = 3
+        self.assertIn('Loading the bids…', seen(self.draw(ig)))
+        ig.m['career']['lot'] = 999
+        self.assertIn('THIS AUCTION HAS ENDED', seen(self.draw(ig)))
+        ig_career.click(ig, 'lot', '')
+        self.assertIsNone(ig.m['career']['lot'])
+        self.draw(ig)
+
+    def test_dealer_grid_car_page_and_compare(self):
+        d = watched()
+        d['me']['spendable'] = 100000
+        new = d['dealer']['new']
+        ig = Ig(d, sub='dealer', api=Api(d))
+        node = self.draw(ig)
+        words = seen(node)
+        self.assertEqual(len(set(ids(node, 'dcar'))), len(new), 'every car, its picture and its name to its page')
+        for w in ('ONLY 2 LEFT THIS SEASON', '€18,000', '€20,000', 'YOUR CLASS FIRST', 'RATING', 'RACES IN IT', 'NEW CARS', 'FREE TO SPEND'):
+            self.assertIn(w, words)
+        self.assertEqual(ids(node, 'dcar')[0], 'Peugeot208Rally4', 'my class first')
+        ig_career.click(ig, 'df', 'tier=club')
+        self.assertEqual(set(ids(self.draw(ig), 'dcar')), {c['car'] for c in new if c['tier'] == 'club'})
+        ig_career.click(ig, 'df', 'clear')
+        ig_career.click(ig, 'df', 'fits=1')
+        self.assertEqual(set(ids(self.draw(ig), 'dcar')), {c['car'] for c in new if 'rookie-m' in c['champs']})
+        ig_career.click(ig, 'df', 'clear')
+        ig_career.click(ig, 'df', 'watched=1')
+        self.assertEqual(set(ids(self.draw(ig), 'dcar')), {'Peugeot208Rally4', 'LanciaFulviaHF'})
+        ig_career.click(ig, 'df', 'clear')
+        ig_career.click(ig, 'ds', 'hi')
+        got = ids(self.draw(ig), 'dcar')[::2]
+        self.assertEqual(got[0], 'LanciaDeltaS4Evo2', 'dearest first')
+        ig_career.click(ig, 'ds', 'rating')
+        self.draw(ig)
+        # a car's page: what it is, the buy box, the others of its class
+        ig_career.click(ig, 'dcar', 'AlpineA110')
+        self.assertEqual(ig_career.scroll_key(ig), 'dealer:car')
+        node = self.draw(ig)
+        words = seen(node)
+        for w in ('ALPINE A110 1800', 'ABOUT THIS CAR', 'OTHERS IN THIS CLASS', 'FIAT 124 ABARTH', 'No: for your collection', 'You can\'t race it in your championship.',
+                  'BUY  ·  €38,000', '+ WATCH', '+ COMPARE'):
+            self.assertIn(w, words)
+        ig_career.click(ig, 'buy', 'AlpineA110')                     # (the BUY of before, the same)
+        self.assertEqual(ig.asked[0], 'BUY')
+        ig.asked[3]()
+        self.assertEqual(ig.app.api.posted, [('car/buy', {'car': 'AlpineA110'})])
+        # COMPARE: up to three, the oldest out for a fourth
+        for car in ('AlpineA110', 'Fiat124Abarth', 'Peugeot208Rally4', 'MiniCooperS1275'):
+            ig_career.click(ig, 'cmp', car)
+        self.assertEqual(ig.m['career']['cmp'], ['Fiat124Abarth', 'Peugeot208Rally4', 'MiniCooperS1275'])
+        ig_career.click(ig, 'cmp', 'Fiat124Abarth')
+        self.assertEqual(ig.m['career']['cmp'], ['Peugeot208Rally4', 'MiniCooperS1275'])
+        node = self.draw(ig)
+        words = seen(node)
+        for w in ('COMPARE', 'PEUGEOT 208 RALLY4', 'MINI COOPER S 1275', '2 OF 40', '39 OF 40', '2 OF 3'):
+            self.assertIn(w, words)
+        ig_career.click(ig, 'dcar', '')
+        self.assertIn('COMPARE', seen(self.draw(ig)), 'on the grid too')
+        ig_career.click(ig, 'cmp', '')
+        self.assertEqual(ig.m['career']['cmp'], [])
+        self.assertNotIn('COMPARE', seen(self.draw(ig)))
+        ig_career.click(ig, 'dcar', 'NoSuchCar')                     # (gone: the grid)
+        self.draw(ig)
+        self.assertIsNone(ig.m['career']['dcar'])
+
+    def test_watch_and_stop(self):
+        d = watched()
+        ig = Ig(d, sub='dealer', api=Api(d))
+        self.assertIn('career.watch:AlpineA110', json.dumps(self.draw(ig)))
+        ig_career.click(ig, 'watch', 'AlpineA110')
+        ig_career.click(ig, 'watch', 'LanciaFulviaHF')
+        self.assertEqual(ig.app.api.posted, [('watch', {'car': 'AlpineA110', 'on': True}), ('watch', {'car': 'LanciaFulviaHF', 'on': False})])
+        self.assertIn('Lancia Fulvia Coupe HF', ig.app.career.msg)
+        e = watched()
+        e['watch']['max'] = 2                                         # (as many as the server allows: said, not sent)
+        ig = Ig(e, sub='dealer', api=Api(e))
+        ig_career.click(ig, 'watch', 'AlpineA110')
+        self.assertEqual(ig.app.api.posted, [])
+        self.assertIs(ig.app.career.ok, False)
+        self.assertIn('You can watch up to 2 cars', ' '.join(seen(self.draw(ig))))
+        f = load('driving')                                            # (an older server: no watch at all, still drawn)
+        for sub in ('auctions', 'dealer', 'packs', 'event'):
+            self.draw(Ig(f), sub)
+
+    def test_the_watchlists_news(self):
+        node = self.draw(Ig(watched()), 'event')
+        words = seen(node)
+        self.assertIn('WATCHED  ·  AUCTION HOUSE', words)
+        self.assertIn('WATCHED  ·  DEALER', words)
+        self.assertIn('career.sub:auctions', json.dumps(node))
+
+    def test_a_career_notice_in_the_inbox(self):
+        from acr_daily import ig_inbox
+        n = {'id': 5, 'kind': 'career', 'ref': 'career:dealer', 'body': 'Only 2 new Peugeot 208 Rally4s left at the dealer.', 'created': 0}
+        node = ig_inbox.notice_row(n, 0, True)
+        self.assertEqual(ingamekit.check(node), [])
+        self.assertIn('inbox.career:dealer', json.dumps(node))
+        self.assertIn('CAREER  ›  DEALER  ›', seen(node))
+        clicked = []
+        ig = Ig(watched(), sub='event')
+        ig.m['career'].update(dcar='AlpineA110')
+        ig.click = clicked.append
+        ig_inbox.click(ig, 'career', 'dealer')
+        self.assertEqual((ig.m['career']['sub'], ig.m['career']['dcar'], clicked), ('dealer', None, ['tab:career']))
+        self.assertNotIn('inbox.career:', json.dumps(ig_inbox.notice_row(dict(n, kind='cup', ref='cup:1'), 0, False)))
 
 
 class Drive(unittest.TestCase):

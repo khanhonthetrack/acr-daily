@@ -16,6 +16,8 @@ GAP = 28
 HALF = (PAGE_W - GAP) // 2
 NOTICES = 8                    # notices listed (the rest: the website)
 THREADS = 10                   # conversations listed
+# a CAREER notice's ref (kind 'career': its watchlist, server careerwatch.js) -> (CAREER's page, its name)
+CAREER_REF = {'career:auctions': ('auctions', _('AUCTION HOUSE')), 'career:dealer': ('dealer', _('DEALER'))}
 MESSAGES = 40                  # a conversation's last messages shown
 REFRESH_S = 60                 # asked for again while on screen (as the window's view: every minute)
 
@@ -93,7 +95,10 @@ def notice_row(n, now, new):
     text = n.get('body') or ''
     tab = TAB_OF.get(n.get('kind')) or (('league', _('RALLIES')) if 'LEAGUES' in text or 'RALLIES' in text else None)
     page = ref_page(n.get('ref'))
+    career = CAREER_REF.get(n.get('ref')) if n.get('kind') == 'career' else None
     sub = row(txt(ago(n.get('created'), now), 15, 'medium', MUTED, va='c'), sp(fill=1),
+              # (CAREER's watchlist, server careerwatch.js: ref 'career:auctions' / 'career:dealer': that page in CAREER)
+              link(tab_id(TAB, 'career', career[0]), _('CAREER') + '  ›  ' + career[1] + '  ›', sz=16, va='c') if career else None,
               link(tab_id(TAB, 'tab', tab[0]), '%s  ›' % tab[1], sz=16, va='c') if tab else None,
               sp(18) if tab and page else None,
               link(tab_id(TAB, 'ref', n.get('id')), page[0], sz=16, va='c') if page and n.get('id') is not None else None,
@@ -195,6 +200,10 @@ def click(ig, action, arg):
         if page:
             a.open_page(page[1])
             ig.browser()
+    elif action == 'career' and arg in ('auctions', 'dealer'):   # (CAREER's watchlist: that shop, its list)
+        cm = ig.mem('career')
+        cm.update(sub=arg, lot=None, dcar=None)
+        ig.click('tab:career')
     elif action == 'tab' and arg:                # a match to drive, a challenge to answer: its tab in the game
         if arg != 'tt':
             ig.mem('comp')['sub'] = arg          # (COMPETITIONS on that part: RALLIES / 1V1 / CUPS, as HOME's tiles)

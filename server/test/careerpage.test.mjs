@@ -5,7 +5,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import worker from '../src/index.js';
 import { careerPage } from '../src/careerpage.js';
-import { CAREER, CHAMPS, ROTATIONS, SPONSORS } from '../src/careerdata.js';
+import { CAREER, CHAMPS, ROTATIONS, SPONSORS, carTier, PRICES } from '../src/careerdata.js';
+import { CARS } from '../src/cars.js';
+import { CAR_PHOTOS } from '../src/carphotos.js';
 import { CAREER_ART } from '../src/careerart.js';
 import { fakeD1 } from './faked1.mjs';
 
@@ -120,9 +122,51 @@ test('the preseason on /career: the New Year Warm-Up, its badge, its days and st
 test('/career in tabs: each tab its panel, the preseason first while it runs; the packs in their own art', () => {
   const pre = careerPage({}, Date.UTC(2026, 11, 21, 20), true);
   const tabs = [...pre.matchAll(/class="ctab[^"]*" href="#(\w+)" data-k="\1"/g)].map((m) => m[1]);
-  assert.deepEqual(tabs, ['pre', 'season', 'ladder', 'rules', 'sponsor', 'money', 'packs', 'auction', 'standings']);
+  assert.deepEqual(tabs, ['pre', 'season', 'ladder', 'rules', 'sponsor', 'money', 'dealer', 'packs', 'auction', 'standings']);
   for (const k of tabs) assert.match(pre, new RegExp(`<div class="tp" id="t-${k}">`), k);
   assert.deepEqual([...careerPage({}, CAREER.epoch + 3600000, true).matchAll(/class="ctab[^"]*" href="#(\w+)"/g)].map((m) => m[1])[0], 'season', 'no preseason tab once Season 1 starts');
   for (const p of ['bronze', 'silver', 'gold']) assert.match(pre, new RegExp(`/careerart/packs/pack-${p}\\.png`), p);
   for (const g of ['common', 'rare', 'epic']) assert.match(pre, new RegExp(`/careerart/packs/card-${g}\\.png`), g);
+});
+
+test('the shops (22 Dec 2026): the dealer a grid of every model with filters, packs a tab of their own, the auction house with filters and a sort bar', () => {
+  const html = careerPage({}, NOW, true);
+  const panel = (k) => { const a = html.indexOf(`<div class="tp" id="t-${k}">`); return html.slice(a, html.indexOf('<div class="tp"', a + 10)); };
+  const dealer = panel('dealer'), packs = panel('packs'), auction = panel('auction');
+  // the dealer: every model the career sells, signed out too, each a card with its price, a watch button and compare
+  const models = CARS.filter((c) => carTier(c.id) && PRICES[c.id]);
+  assert.equal(models.length, 20);
+  assert.equal((dealer.match(/<div class="pc" data-car="/g) || []).length, models.length);
+  for (const c of models) {
+    assert.ok(dealer.includes(`data-car="${c.id}"`) && dealer.includes(`href="#dealer/${c.id}"`), c.id);
+    assert.ok(dealer.includes(`data-w="${c.id}"`) && dealer.includes(`data-cmp="${c.id}"`), c.id);
+  }
+  assert.match(dealer, /€20,000/);
+  assert.match(dealer, /<aside class="flt" id="dfl">/);
+  for (const h of ['Tier', 'Class', 'Make', 'Price']) assert.ok(dealer.includes(`<h5>${h}</h5>`), h);
+  assert.match(dealer, /data-g="tier" value="rookie"><span>Rookie<\/span><i>\d+<\/i>/);
+  assert.match(dealer, /<select id="dsort">.*Price: low to high.*Price: high to low.*Rating/s);
+  assert.match(dealer, /Buy in the app: CAREER › DEALER/);
+  assert.doesNotMatch(dealer, /pack-bronze/, 'the packs out of the dealer');
+  // each car's photo with its credit under it; a car with no photo yet: a plate with its make and tier
+  for (const c of models) {
+    if (CAR_PHOTOS[c.id]) assert.match(dealer, new RegExp(`class="ph" href="#dealer/${c.id}"[^>]*></a><a class="cr" href="[^"]+"[^>]*>Photo: `), c.id);
+    else assert.match(dealer, new RegExp(`class="plate" href="#dealer/${c.id}" aria-label="[^"]+"><span>[^<]+</span><b>[A-Z]`), c.id);
+  }
+  // the packs: their own tab
+  for (const p of ['bronze', 'silver', 'gold']) assert.ok(packs.includes(`pack-${p}.png`), p);
+  // the auction house: its filter column and sort bar (filled by the page's script from /api/career/auctions)
+  assert.match(auction, /<aside class="flt" id="afl">/);
+  assert.match(auction, /<select id="asort"><option value="end">Ending soonest<\/option><option value="new">Newly listed<\/option>/);
+  assert.match(auction, /Most bids/);
+  assert.match(auction, /id="alot" hidden/);
+  assert.match(auction, /id="asold"/);
+  // the script: the views by address, watching, bidding left to the app
+  assert.match(html, /window\.SUBR=function/);
+  assert.match(html, /\/api\/career\/watch/);
+  assert.match(html, /\/api\/career\/lot\?id=/);
+  assert.match(html, /Bid in the app: CAREER › AUCTION HOUSE/);
+  assert.doesNotMatch(html, /eBay|Amazon/);
+  const body = html.slice(html.indexOf('<main'), html.indexOf('<script', html.indexOf('<main')));
+  assert.doesNotMatch(body, /undefined|NaN|\[object /);
 });

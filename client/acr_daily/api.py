@@ -678,9 +678,15 @@ class Api:
         """A championship group's standings: {champ, name, season, group, grp, groups, rounds, standings}."""
         return self._req('GET', '/api/career/standings?champ=%s&group=%d' % (champ, int(grp or 1)), auth=True, timeout=10)
 
+    def career_lot(self, lot_id):
+        """A lot's own page: {id, car, bids: [{amount, at, me, who}] (newest first; others' names masked), sold: [{price,
+        at, km}] (its model's last sales)} (server careerwatch.js lotDetail)."""
+        return self._req('GET', '/api/career/lot?id=%d' % int(lot_id), auth=True, timeout=10)
+
     def career_post(self, what, body=None):
         """POST /api/career/<what> (start, champ, settings, car/buy|used|rent|sell|return|select|repair, sign, decline,
-        release, retire, pitch (the sponsor market), press (an interview's answers)): the career as it is after it."""
+        release, retire, pitch (the sponsor market), press (an interview's answers), watch ({car, on}: a car model
+        watched)): the career as it is after it."""
         return self._req('POST', '/api/career/' + what, body or {}, auth=True, timeout=15)
 
     # ---------------------------------------------------------------- CASUAL (server src/casual.js)

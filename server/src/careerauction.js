@@ -9,6 +9,7 @@
 // src/career.js has the API's routes and the cron.
 
 import { CARS } from './cars.js';
+import { soldByModel, watchOf } from './careerwatch.js';
 import { AUCTION, carFitsChamp, carRating, carTier, champsOfCar, estimateOf, guidePrice, HOUSE_STORIES, houseLots, increment, MAKES, repairQuote, runOf, seasonAt,
   seasonByIndex, tierOf, TIERS } from './careerdata.js';
 import { carName, costStmt, epochOf, eur, freeSql, newsStmt, payStmt } from './careerhooks.js';
@@ -259,7 +260,9 @@ export async function auctionOut(env, d, now) {
       bill: repairQuote(condition, null, carTier(a.car)).total };
   };
   const lots = open.map(lot);
-  return { lots, mine: lots.filter((l) => l.mine), held: lots.filter((l) => l.leading).reduce((s, l) => s + l.top, 0),
+  // (for the eBay-like page: the watched models, and each model's sales lately; src/careerwatch.js)
+  const [watching, soldBy] = await Promise.all([watchOf(env, sid), soldByModel(env, now)]);
+  return { lots, watching, soldBy, mine: lots.filter((l) => l.mine), held: lots.filter((l) => l.leading).reduce((s, l) => s + l.top, 0),
     recent: recent.map((r) => ({ id: r.id, car: r.car, name: carName(r.car), price: r.price, lo: r.lo, hi: r.hi, at: r.settled,
       chassis: chassisText(r, epoch) })), rules: AUCTION };
 }
