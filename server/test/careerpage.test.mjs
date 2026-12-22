@@ -56,7 +56,7 @@ test('the page: the ladder, the season\'s five rallies, the route, the garage, t
   assert.doesNotMatch(body, /a run of \d|€20,000 · |free recovery trucks|Other cards: |Prize money €15,000 a rally/);
   assert.match(body, /one less a place, to 1 for P30/, 'the points after P10 in words');
   assert.doesNotMatch(body, /credits/i, 'euros, never credits');
-  assert.match(html, /class="on" href="\/career"/);
+  assert.doesNotMatch(html, /csub/);                       // (no strip under the header: its CAREER menu has both pages)
   assert.doesNotMatch(body, /CAREER opens soon/);
   const off = careerPage({}, NOW, false);
   assert.match(off.slice(off.indexOf('<main'), off.indexOf('<script', off.indexOf('<main'))), /CAREER opens soon/);
@@ -95,7 +95,7 @@ test('/career (COMING SOON while closed) and /licences (a page of its own): serv
   assert.equal((await get('/api/career')).status, 404);
   // LICENCES: not under CAREER (no CAREER tabs), no longer a beta; the old address goes there
   const l = await (await get('/licences')).text();
-  assert.doesNotMatch(l, /<nav class="csub">/);
+  assert.doesNotMatch(r + l, /csub/);              // (no strip of the two: the header's CAREER menu has them; the user, 22 Dec 2026)
   assert.doesNotMatch(l, /class="lhero"[\s\S]*Beta/);
   assert.doesNotMatch(r + l, /Licences<\/?[^>]*> ?\(beta\)|Licences \(beta\)/);
   const old = await get('/career/licences?lang=de');

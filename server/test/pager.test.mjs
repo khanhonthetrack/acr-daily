@@ -86,6 +86,7 @@ test('the pages with long lists page them', async () => {
   assert.match(await page('/'), /tb\.pageTo\(tr\)/);                         // "You: P12" turns to my page
   assert.match(await page('/tt'), /paginate\(body,'tt'\+b\.week/);
   assert.match(await page('/teams'), /paginate\(t,'teams'/);
+  assert.match(await page('/licences'), /paginate\(tb,'lc'\+o\.test\)/);     // a licence test's board: everyone, not the top 50
   assert.match(await page('/liveries'), /paginate\(g,'lv\|'/);
   for (const p of ['/', '/tt', '/teams', '/liveries']) assert.match(await page(p), /\.pager button\{/, p + ': its look');
 });
