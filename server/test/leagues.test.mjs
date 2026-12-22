@@ -502,12 +502,13 @@ test('Fafe, Ouninpohja and Laukaa in events (22 Dec 2026): the places by their c
 
 test('Goworów and Spalona in events (22 Dec 2026): under Poland, each with its surface, on a satellite map', () => {
   const T = [['Goworów Goworów', 'AcrXsVt99xc1ec94adFullForward', 'Goworów', 'acrp-goworow', 'Tarmac'],
+    ['Goworów Gravel Goworów Gravel', 'AcrXsLf27xd53532deFullForward', 'Goworów Gravel', 'acrp-goworow-gravel', 'Gravel'],
     ['Spalona Spalona', 'AcrXsVp53xa7835a88FullForward', 'Spalona', 'acrp-spalona', 'Gravel'],
     ['Spalona 1983 Spalona 1983', 'AcrXsYf39x7e508d3aFullForward', 'Spalona 1983', 'acrp-spalona-1983', 'Tarmac']];
   const routes = T.map(([track, stage_id]) => ({ track, stage_id, length: 9000 }));
   const cat = catalog(routes), place = cat.rallies.filter((r) => r.community);
   assert.deepEqual(place.map((r) => [r.name, r.surface]), [['Poland', null]]);
-  assert.deepEqual(place[0].stages.map((s) => [s.track, s.stageId, s.name, s.requires, s.surface, s.minApp]), T.map((t) => [...t, '0.2.26']));
+  assert.deepEqual(place[0].stages.map((s) => [s.track, s.stageId, s.name, s.requires, s.surface, s.minApp]), T.map((t) => [...t, t[3] === 'acrp-goworow-gravel' ? '0.2.27' : '0.2.26']));
   for (const [track, , name] of T) {
     assert.deepEqual(stageParts(track), { rally: 'Poland', stageName: name, surface: null });
     assert.ok(GEO_FITS[track].ok && GEO_FITS[track].medianM < 3);

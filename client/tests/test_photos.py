@@ -31,6 +31,7 @@ MAKER_SHOTS = {'balti-fafe': ('Balti Racing', 'https://www.patreon.com/cw/BaltiR
                'balti-ouninpohja': ('Balti Racing', 'https://www.patreon.com/cw/BaltiRacingTracks'),
                'lari-laukaa': ('Lari Hoppula', 'https://acr.lari.dev/'),
                'acrp-goworow': ('Marcin Steblej', 'https://mega.nz/file/eWJFDYwI#kmYHmA6vlVfhnWMUeGrE8Xg2aEcZV7Mc1o56pn7cRPM'),
+               'acrp-goworow-gravel': ('Marcin Steblej', 'https://mega.nz/file/Ha4w3QiY#oafAWpArptKqglilvwuiZXzKc7lr3EkrCV3k6v60Vmk'),
                'acrp-spalona': ('Marcin Steblej', 'https://mega.nz/file/jCZUSJzB#cCuduT3xBXamWZSdBbZuTwpaF1fQfA_KiUGJZXMnqgc'),
                'acrp-spalona-1983': ('Marcin Steblej', 'https://mega.nz/file/TK5lwb7Q#bDdpE74zMjHXTT0ihf1vZ5OwFN0XA3xpMv3_k0ePTMc')}
 PARTS += tuple(MAKER_SHOTS)
@@ -71,7 +72,8 @@ class Photos(unittest.TestCase):
                 self.assertTrue(p['url'].startswith('https://www.overtake.gg/downloads/'), key)
                 continue
             if key in MAKER_SHOTS:
-                self.assertEqual((p['licence'], p['url']), ('In-game screenshot', MAKER_SHOTS[key][1]))
+                # (Goworów Gravel's: the stage file's own picture, until it is shot in the game)
+                self.assertEqual((p['licence'], p['url']), ('Stage picture' if key == 'acrp-goworow-gravel' else 'In-game screenshot', MAKER_SHOTS[key][1]))
                 self.assertIn(MAKER_SHOTS[key][0] + "'s", p['author'])
                 continue
             if key == 'school-uzu':              # (no public page yet: its package is shared by link only)
@@ -114,6 +116,7 @@ class Photos(unittest.TestCase):
         # (its own before its place's: two sets in Finland; another stage: its rally's)
         self.assertEqual(photos.for_stage({'stageId': 'RsgLaukaa01R2Forward', 'rally': 'Finland'}), 'lari-laukaa')
         self.assertEqual(photos.for_stage('AcrXsVp53xa7835a88FullForward'), 'acrp-spalona')
+        self.assertEqual(photos.for_stage('AcrXsLf27xd53532deFullForward'), 'acrp-goworow-gravel')
         self.assertEqual(photos.for_stage({'stageId': 'RSOuninpohjaFadeCut1Forward', 'rally': 'Finland'}), 'balti-ouninpohja')
         self.assertEqual(photos.for_stage({'stageId': 'WalesS4HafrenSouthFullForward', 'rally': 'Wales'}), 'wales')
         self.assertEqual((photos.for_stage({}), photos.for_stage(None)), (None, None))

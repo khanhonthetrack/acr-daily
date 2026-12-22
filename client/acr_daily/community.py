@@ -1353,8 +1353,11 @@ def build_stage(game, man, zip_path, say=None, tell=None):
     try:
         os.makedirs(work)
         tell('build', 0.0)
-        addmod._unpack(zip_path, work)
-        found = addmod._stages(work)
+        if tcstage.is_bundle(zip_path):                      # (the download is the .tcacr itself: Goworów Gravel, 22 Dec 2026)
+            found = [zip_path]
+        else:
+            addmod._unpack(zip_path, work)
+            found = addmod._stages(work)
         if len(found) != 1 or tcstage.about(found[0])['id'] != man['tcacr']:
             raise CommunityError('files', _("%s isn't a stage ACR Daily can read.") % os.path.basename(zip_path))
 

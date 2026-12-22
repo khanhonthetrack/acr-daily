@@ -70,6 +70,7 @@ test('the stage list shows the names people read, not the game\'s doubled ones (
   const names = JSON.parse(page.match(/var NAMES=(\{.*?\});/)[1]);
   assert.equal(names['Goworów Goworów'], 'Poland Goworów');
   assert.equal(names['Spalona 1983 Spalona 1983'], 'Poland Spalona 1983');
+  assert.equal(names['Goworów Gravel Goworów Gravel'], 'Poland Goworów Gravel');
   assert.equal(names['World: Portugal Full'], 'Portugal Fafe');
   assert.ok(!('Finland Laukaa' in names));
   assert.match(page, /o\.textContent=nameOf\(t\)/);
