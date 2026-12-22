@@ -47,10 +47,10 @@ def item(game, it, rec, build=None, switch=None, notes=None):
 def _ours(game):
     """The names (lower case, no extension) of the containers that have a row of their own elsewhere, or none: the app's, the
     school's, ACR Remixer's."""
-    from . import school, stagecalendars
+    from . import school, stagecalendars, tcstage
     out = {n.rsplit('.', 1)[0].lower() for v in community.installed(game).values() for n in v.get('files') or ()}
     out |= {(v.get('registry') or {}).get('name', '').lower() for v in community.installed(game).values()}
-    out |= {n.lower() for n in community.REGISTRY_NAMES}
+    out |= {n.lower() for n in community.REGISTRY_NAMES} | {tcstage.REGISTRY.lower()}
     out |= {p['name'].lower() for p in stagecalendars.PACKS.values()}
     out |= {str(f.get('path') or '').replace('\\', '/').rsplit('/', 1)[-1].rsplit('.', 1)[0].lower()
             for f in (school.record(game) or {}).get('files') or ()}
@@ -121,11 +121,12 @@ def others(game, notes=None, items=()):
     """The mods in the game's folder that the app's TRACKS and CARS don't have: [{'key', 'name', 'folder', 'stems', 'size',
     'state', 'why', 'added'}] by name; added: the id MY MODS put it in under (it can take it out), else None. One added is
     one row, whatever number of containers it has."""
-    from . import addmod
+    from . import addmod, tcstage
     notes = notes or stagelist.notes()
+    here = dict(addmod.added(game), **tcstage.installed(game))   # (a .tcacr's stage: built here, one row as any other)
     found = containers(game, items)
     owner = {}
-    for ident, r in addmod.added(game).items():
+    for ident, r in here.items():
         for n in r.get('files') or ():
             owner[n.rsplit('.', 1)[0].lower()] = (ident, r)
     rows, holds = {}, {}
@@ -154,7 +155,7 @@ def others(game, notes=None, items=()):
                     notes['gaps'][group][:3])
             elif x['state'] == GOOD and group in notes['converted']:
                 x['state'], x['why'] = WARN, _('Made for an older version of the game: ACR Daily changed its stage list to work with yours.')
-    for ident, r in addmod.added(game).items():          # (put in here, and every file of it gone since)
+    for ident, r in here.items():                        # (put in here, and every file of it gone since)
         if 'added:' + ident not in rows:
             rows['added:' + ident] = {'key': 'added:' + ident, 'name': r['name'], 'folder': community.mods_dir(game), 'stems': [], 'size': 0,
                                       'state': BAD, 'why': _('Its files are gone from the game.'), 'added': ident}

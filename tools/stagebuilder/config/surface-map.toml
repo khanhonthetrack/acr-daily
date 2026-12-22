@@ -1,0 +1,182 @@
+# DR2 physics-ground surface code -> ACR physical material.
+#
+# Keys are the 4-char codes stored per triangle in route_N/track.jpk (see docs/dr2-formats.md); their definitions
+# (base_name inheritance, MECHANICS/AUDIO/PARTICLE names, friction) live in game_1.dat surface_materials.xml.
+# Values are ACR assets under /Game/Data/Gameplay/PhysicalMaterials/, and must be listed in the game's surface registry
+# DA_PhysMaterialsMappingCommon (a collider with any other material crashes the stage load in the Kunos track physics);
+# `acr-ref surface-map-check` (run by mods/stage/build.ps1) enforces this. "none" = no collision.
+# `dr2-extract stage-ir` fails on any code used by a stage that is not listed here.
+#
+# This covers every code found within 250 m of all 156 DR2 rally routes (`dr2-extract catalog`). Grouping is by
+# the code's DR2 MECHANICS class; comments give that class and the DR2 mechanics depth/bumps where it drove the choice.
+# These are first-pass choices for tuning in ACR, not measured equivalences.
+
+[surfaces]
+# --- gravel ---------------------------------------------------------------------------------------------------
+# GRAV_LIGHTDRY: thin loose layer on a hard base (depth 0.005)
+"GLD+" = "PM_SurfaceGravelHard"
+"GD0+" = "PM_SurfaceGravelHard"
+"GD2+" = "PM_SurfaceGravelHard"
+"GD3+" = "PM_SurfaceGravelHard"
+"GD5+" = "PM_SurfaceGravelHard"
+"GD8+" = "PM_SurfaceGravelHard"
+"GD9+" = "PM_SurfaceGravelHard"
+# GRAV_MEDDRY / GRAV_MEDWET: deeper loose gravel (depth 0.008)
+"GMD+" = "PM_SurfaceGravelFine"
+"GM0+" = "PM_SurfaceGravelFine"
+"GM2+" = "PM_SurfaceGravelFine"
+"GM3+" = "PM_SurfaceGravelFine"
+"GM5+" = "PM_SurfaceGravelFine"
+"GM9+" = "PM_SurfaceGravelFine"
+"GWS+" = "PM_SurfaceGravelFine"
+# GRAV_HEAVYDRY: deep loose gravel (depth 0.008, bumps 0.0175)
+"GHD+" = "PM_SurfaceGravelFine"
+"GH0+" = "PM_SurfaceGravelFine"
+"GH1+" = "PM_SurfaceGravelFine"
+"GH3+" = "PM_SurfaceGravelFine"
+"GH4+" = "PM_SurfaceGravelFine"
+"GH5+" = "PM_SurfaceGravelFine"
+# GRAV_LEAVES: loose gravel with leaf litter (depth 0.008)
+"GLE+" = "PM_SurfaceGravelFine"
+"GLF+" = "PM_SurfaceGravelFine"
+"GLL+" = "PM_SurfaceGravelFine"
+"GLS+" = "PM_SurfaceGravelFine"
+# GRAV_OUTFIELD / GRAV_BANK: loose gravel run-off and banks
+"GV0+" = "PM_SurfaceGravelFine"
+"GBK+" = "PM_SurfaceGravelFine"
+"GB0+" = "PM_SurfaceGravelFine"
+"GB1+" = "PM_SurfaceGravelFine"
+
+# --- dirt / mud (no ACR equivalent; packed earth -> hard gravel, mud -> sand for drag) -------------------------
+# DIRT, DIRT_LEAVES: earth road (depth 0.01)
+"DRT+" = "PM_SurfaceGravelHard"
+"DR1+" = "PM_SurfaceGravelHard"
+"DR4+" = "PM_SurfaceGravelHard"
+"DLE+" = "PM_SurfaceGravelHard"
+"DL0+" = "PM_SurfaceGravelHard"
+# DIRT_BANK: earth verges and banks
+"DBK+" = "PM_SurfaceGravelHard"
+"DB0+" = "PM_SurfaceGravelHard"
+"DB1+" = "PM_SurfaceGravelHard"
+"DB3+" = "PM_SurfaceGravelHard"
+# MUD (depth 0.012), MUDBANK
+"MD0+" = "PM_SurfaceSand"
+"MB0+" = "PM_SurfaceSand"
+
+# --- grass -----------------------------------------------------------------------------------------------------
+# GRASS, GRASS_LEAVES, GRASS_OUTFIELD, GRASS_WET
+"GRS+" = "PM_SurfaceGrass"
+"GR0+" = "PM_SurfaceGrass"
+"GR2+" = "PM_SurfaceGrass"
+"GR3+" = "PM_SurfaceGrass"
+"GSL+" = "PM_SurfaceGrass"
+"GGL+" = "PM_SurfaceGrass"
+"GSO+" = "PM_SurfaceGrass"
+"GS0+" = "PM_SurfaceGrass"
+"GWT+" = "PM_SurfaceGrass"
+
+# --- rock ------------------------------------------------------------------------------------------------------
+# ROCK, ROCK_BANK (drivable rock and rocky banks; steep faces are not separated out as walls)
+"ROK+" = "PM_SurfaceRock"
+"RBK+" = "PM_SurfaceRock"
+
+# --- snow / ice ------------------------------------------------------------------------------------------------
+"SNO+" = "PM_SurfaceSnowSweden"       # SNOW
+"SWC+" = "PM_SurfaceSnowSweden"       # SNOW_COMPACTED
+"SSS+" = "PM_SurfaceSnowSweden"       # SNOW_SLUSHY
+"SWS+" = "PM_SurfaceSnowSweden"       # SNOW_SLUSHY
+"SWD+" = "PM_SurfaceDeepSnowSweden"   # SNOW_DEEP (depth 0.03)
+"SNB+" = "PM_SurfaceSnowBankSweden"   # SNOW_BANK: soft banks that catch the car
+"ICS+" = "PM_SurfaceIceLivigno"       # ICE_SMOOTH (ACR 0.7: its own ice, PM_SurfaceSnow and PM_SurfaceDeepSnow became Sweden's)
+
+# --- sealed ----------------------------------------------------------------------------------------------------
+"TSD+" = "PM_SurfaceTarmacSmooth"   # TARMAC_SMOOTHDRY
+"TRD+" = "PM_SurfaceTarmacSmooth"   # TARMAC_ROUGHDRY: no rough-tarmac material in ACR
+"TR2+" = "PM_SurfaceTarmacSmooth"   # TARMAC_ROUGHDRY
+"CON+" = "PM_SurfaceConcrete"       # CONCRETE
+"CNR+" = "PM_SurfaceKerb"           # CONCRETE_RIDGED: ridged concrete edging/gutters (bumps 0.02)
+"CPR+" = "PM_SurfaceKerb"           # CONCRETE_POLISHED_RIDGED
+"CBW+" = "PM_SurfaceCobblestones"   # COBBLES_WET
+"WDB+" = "PM_SurfaceConcrete"       # WOOD_BOARD: bridge decking; no drivable wood material in ACR
+"WDS+" = "PM_SurfaceConcrete"       # WOODEN_SLAT
+"MRD+" = "PM_SurfaceMetal"          # METAL_RIDGED
+"CATG" = "PM_SurfaceMetal"          # cattle grid (base PHYS, mechanics CATTLEGRID)
+
+# --- other -----------------------------------------------------------------------------------------------------
+"DEFA" = "PM_SurfaceGrass"          # DEFAULT (PM_Fallback is not a registered Kunos surface: stage-load crash)
+
+# =================================================================================================================
+# Object collision (route_N/objects.ens instances -> route_objecttypes.pssg shapes).
+#
+# [walls] keys are the shape classes of tracks/generic/physparams.xml (TEMPLATESHAPEPROPS id; the DR2 4-char object
+# material it sets is in the comment). Values must be ACR PM_Wall* materials, or "none" for shapes that are not
+# solid objects in DR2 (spawn markers). `dr2-extract stage-ir` fails on any class used in the corridor that is not
+# listed. DR2 classes describe physics (mass, hollow/solid) more than object type, so [wall_templates] overrides
+# the class by template-id prefix (longest prefix wins; never applied to "none" classes).
+# =================================================================================================================
+
+[walls]
+"sArmco" = "PM_WallMetalGuardrail"              # METS
+"sBalloon" = "PM_WallPlasticBarrier"            # PLAS, inflatable arches
+"sCardboard" = "PM_WallBasic"                   # CARD
+"sConcrete" = "PM_WallConcrete"                 # CONC: bridges, buildings, blocks
+"sCutout" = "PM_WallBasic"                      # COUT: spectator cut-outs
+"sDefault" = "PM_WallBasic"                     # METS, infinite mass (tractors etc.)
+"sDeformableRubber" = "PM_WallTire"             # DRUB
+"sDeformableTyreWall" = "PM_WallTire"           # DTYR
+"sGatecrasher" = "PM_WallPlasticBarrier"        # GATE (game-mode boards)
+"sGatecrasherYellow" = "PM_WallPlasticBarrier"  # GATY
+"sGoldrush" = "PM_WallBasic"                    # GRSH
+"sHardSoftVegetation" = "PM_WallBush"           # VEGL, core BSHL
+"sHaybail" = "PM_WallHayBale"                   # HAYB
+"sHaybailHeavy" = "PM_WallHayBale"              # HAYB
+"sHiddenLogo" = "PM_WallBasic"                  # LOGO
+"sHollowMetal" = "PM_WallMetalPole"             # METH
+"sLogPile" = "PM_WallWoodTreeTrunks"            # LOGS
+"sLogWood" = "PM_WallWoodTreeTrunks"            # LOGS
+"sMediumSoftVegetation" = "PM_WallBush"         # VEGM, core BSHM
+"sMetal" = "PM_WallMetalPole"                   # METS: poles, signs, scaffolding
+"sMetalCar" = "PM_WallBasic"                    # METC: parked cars
+"sMetalGateLight" = "PM_WallMetalPole"          # METH
+"sMetalHollowlarge" = "PM_WallMetalPole"        # METH
+"sMetalHollowSmall" = "PM_WallMetalPole"        # METH: sign posts, mailboxes, wire-fence spans
+"sMetalLetterBox" = "PM_WallMetalPole"          # METB
+"sMetalSolid" = "PM_WallMetalPole"              # METS
+"sPlastic" = "PM_WallPlasticBarrier"            # PLAS: cones, flags, blades
+"sPlasticHeavy" = "PM_WallPlasticBarrier"       # HPLA
+"sPlasticHollowLarge" = "PM_WallPlasticBarrier" # PLAH
+"sPlasticHollowSmall" = "PM_WallPlasticBarrier" # PLAH: road markers
+"sRubber" = "PM_WallTire"                       # RUBB
+"sRubberPole" = "PM_WallPlasticBarrier"         # DTFL: flexible marker poles
+"sSlidyMetal" = "PM_WallMetalGuardrail"         # METS
+"sSnowPile" = "PM_WallBush"                     # SNOW: soft snow banks; no snow wall in ACR
+"sSoftVegetation" = "PM_WallBush"               # VEGS, core BSHS
+"sSolidPalmShortTree" = "PM_WallWoodTreeTrunks" # TREP
+"sSolidTreeBrown" = "PM_WallWoodTreeTrunks"     # TREB
+"sSolidTreeLeafy" = "PM_WallWoodTreeTrunks"     # TREL
+"sSolidTreeLeafyShort" = "PM_WallWoodTreeTrunks" # TRLS
+"sSolidTreeRed" = "PM_WallWoodTreeTrunks"       # TRER
+"sSolidTreeWood" = "PM_WallWoodTreeTrunks"      # TREE
+"sSpawnableLarge" = "none"                      # SPWN: spawn markers
+"sSpawnableMedium" = "none"                     # SPWN
+"sSpawnableShakedown" = "none"                  # SPWN
+"sSpawnableSmall" = "none"                      # SPWN
+"sStone" = "PM_WallRock"                        # ROCK
+"sStoneRough" = "PM_WallRock"                   # ROCK
+"sStoneSmooth" = "PM_WallRock"                  # ROCK
+"sTyrewall" = "PM_WallTire"                     # TYRW
+"sWood" = "PM_WallWood"                         # WODS
+"sWood20kgs" = "PM_WallWood"                    # WODS
+"sWoodHollowLarge" = "PM_WallWood"              # WODH
+"sWoodHollowSmall" = "PM_WallWood"              # WODH
+"sWoodSolid" = "PM_WallWood"                    # WODS: route signs
+"sWoodSolo" = "PM_WallWoodPole"                 # WODP
+
+[wall_templates]
+"core_barr_fence_log" = "PM_WallWoodFence"
+"core_barr_fence_wire" = "PM_WallWoodFence"
+"core_barr_fence_wood" = "PM_WallWoodFence"
+"pole_tape" = "PM_WallWoodPole"
+"core_barr_armco" = "PM_WallMetalGuardrail"
+"core_barr_tyre" = "PM_WallTire"
+"core_barr_hay" = "PM_WallHayBale"

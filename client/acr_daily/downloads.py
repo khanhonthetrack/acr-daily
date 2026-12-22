@@ -824,7 +824,7 @@ class DownloadsPage:
         """A mod's file picked, for who doesn't drop it."""
         from tkinter import filedialog
         got = filedialog.askopenfilenames(parent=self.app.root, title=_('Pick a mod'), filetypes=[
-            (_('Mods'), '*.zip *.7z *.rar *.pak *.ucas *.utoc'), (_('All files'), '*.*')])
+            (_('Mods'), '*.zip *.7z *.rar *.tcacr *.pak *.ucas *.utoc'), (_('All files'), '*.*')])
         if got:
             self.d.mods.add([os.path.normpath(p) for p in got])
             if self.tab != 'mods':

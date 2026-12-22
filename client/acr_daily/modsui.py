@@ -143,7 +143,7 @@ class DropZone:
         from .downloads import ACC, LINE2, PANEL, SOFT
         self.page = page
         words = _('Got a mod as a file? Drop it here, or click to pick it.') if small else \
-            _('Drop a mod here, or click to pick it') + '\n' + _('a .zip, .7z or .rar, or its .pak, .ucas and .utoc files')
+            _('Drop a mod here, or click to pick it') + '\n' + _('a .zip, .7z or .rar, a .tcacr stage, or its .pak, .ucas and .utoc files')
         # (a canvas: a label is a Windows button to Tk, whose window it takes over itself; the two took the app down
         # together as the page closed)
         c = self.l = tk.Canvas(parent, bg=PANEL, cursor='hand2', highlightthickness=1, highlightbackground=LINE2, bd=0,

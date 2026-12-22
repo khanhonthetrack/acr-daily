@@ -2,7 +2,8 @@
 .utoc files, dropped on DOWNLOADS or picked. Only those files are taken out of it (nothing in it is ever run), each container
 looked at whole (modhealth.files_problem), then into ~mods with the game closed; RECORD there lists them, so taking one out
 removes exactly that. A file already in the game that isn't this mod's is never written over. The zip of a track or car of
-the catalogue (Balti Racing's, from their Patreon) goes in as that one: given(), community.find_page_download."""
+the catalogue (Balti Racing's, from their Patreon) goes in as that one: given(), community.find_page_download. A .tcacr (a
+stage to be built: tcstage), dropped or in an archive, is built and put in; its record is tcstage's."""
 import json
 import os
 import re
@@ -11,11 +12,12 @@ import subprocess
 import time
 import zipfile
 
-from . import community, liveries, modhealth, stagelist, stageswitch
+from . import community, liveries, modhealth, stagelist, stageswitch, tcstage
 from .i18n import _
 
 RECORD = 'ACRDaily-added.json'
 EXTS = modhealth.EXTS
+STAGE = 'tcacr'
 NAME = re.compile(r'^[A-Za-z0-9_][A-Za-z0-9_.+() -]{0,120}$')
 MAX_FILES = 20000                        # (entries in an archive: more is no mod)
 
@@ -77,13 +79,13 @@ def _unpack(archive, dest):
     Windows' tar, whole (neither writes outside dest)."""
     kind = liveries.archive_kind(archive)
     if kind is None:
-        raise AddError(_("%s isn't a mod ACR Daily can read: drop a .zip, .7z or .rar, or its .pak, .ucas and .utoc files.")
+        raise AddError(_("%s isn't a mod ACR Daily can read: drop a .zip, .7z or .rar, a .tcacr stage, or its .pak, .ucas and .utoc files.")
                        % os.path.basename(archive))
     free = shutil.disk_usage(dest).free
     if kind == 'zip':
         try:
             with zipfile.ZipFile(archive) as z:
-                infos = [i for i in z.infolist() if not i.is_dir() and i.filename.rsplit('.', 1)[-1].lower() in EXTS]
+                infos = [i for i in z.infolist() if not i.is_dir() and i.filename.rsplit('.', 1)[-1].lower() in (*EXTS, STAGE)]
                 if len(infos) > MAX_FILES:
                     raise AddError(_('Too many files in %s.') % os.path.basename(archive))
                 need = sum(i.file_size for i in infos)
@@ -135,6 +137,27 @@ def _collect(folder):
     return out
 
 
+def _stages(folder):
+    """The stages to be built (.tcacr) in a folder and the ones in it, by name."""
+    out = []
+    for dirpath, dirs, names in os.walk(folder):
+        dirs[:] = [d for d in dirs if not os.path.islink(os.path.join(dirpath, d))]
+        out += [os.path.join(dirpath, n) for n in names if n.lower().endswith('.' + STAGE) and not os.path.islink(os.path.join(dirpath, n))]
+    return sorted(out)
+
+
+def _build(game, stages, say):
+    """Each .tcacr built and put in (tcstage), in turn. -> the last one's id."""
+    ident = None
+    for n, p in enumerate(stages):
+        more = ' (%d/%d)' % (n + 1, len(stages)) if len(stages) > 1 else ''
+        try:
+            ident = tcstage.install(game, p, say=lambda w, f=None, more=more: say('%s%s%s' % (w, '' if f is None else ' %d%%' % round(f * 100), more)))['id']
+        except tcstage.StageError as e:
+            raise AddError(str(e), e.kind if e.kind == 'running' else '')
+    return ident
+
+
 def _title(paths, stems):
     base = os.path.basename(os.path.normpath(paths[0]))
     if len(paths) == 1 and not base.rsplit('.', 1)[-1].lower() in EXTS:
@@ -162,11 +185,15 @@ def add(game, paths, mans=None, names=None, say=None):
     shutil.rmtree(work, ignore_errors=True)
     os.makedirs(work)
     try:
-        sets, loose = {}, {}
+        sets, loose, stages = {}, {}, []
         for i, p in enumerate(paths):
             ext = p.rsplit('.', 1)[-1].lower()
+            if ext == STAGE and os.path.isfile(p):
+                stages.append(p)
+                continue
             if os.path.isdir(p):
                 got = _collect(p)
+                stages += _stages(p)
             elif ext in EXTS:
                 stem = os.path.basename(p)[:-len(ext) - 1]
                 loose.setdefault(stem.lower(), {'stem': stem})[ext] = p
@@ -177,6 +204,7 @@ def add(game, paths, mans=None, names=None, say=None):
                 os.makedirs(d)
                 _unpack(p, d)
                 got = _collect(d)
+                stages += _stages(d)
             for k, v in got.items():
                 if k in sets:
                     raise AddError(_('Two of them have the same files (%s): drop one at a time.') % v['stem'])
@@ -189,8 +217,12 @@ def add(game, paths, mans=None, names=None, say=None):
             if k in sets:
                 raise AddError(_('Two of them have the same files (%s): drop one at a time.') % v['stem'])
             sets[k] = v
+        if stages:
+            if sets:
+                raise AddError(_('It holds a stage to build and other mods: unpack it and drop them one at a time.'))
+            return _build(game, stages, say)
         if not sets:
-            raise AddError(_('No mod for the game in it: it holds no .pak, .ucas or .utoc files.'))
+            raise AddError(_('No mod for the game in it: it holds no .pak, .ucas or .utoc files, and no .tcacr stage.'))
         known = _another(set(sets), mans, names or {})
         if known:
             raise AddError(_('This is %s, but not the zip ACR Daily knows (unpacked, or another version). Press INSTALL on its row in DOWNLOADS.') % known)
@@ -250,6 +282,11 @@ def remove(game, ident):
         raise AddError(_('Close the game first.'), 'running')
     d = added(game)
     r = d.get(ident)
+    if not r and ident in tcstage.installed(game):
+        try:
+            return tcstage.remove(game, ident)
+        except tcstage.StageError as e:
+            raise AddError(str(e), e.kind if e.kind == 'running' else '')
     if not r:
         return
     left = []

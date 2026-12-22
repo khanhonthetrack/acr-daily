@@ -48,3 +48,7 @@ live/stagenames.json
 
 # built by tools/sunshine-play/build.ps1
 tools/sunshine-play/*.exe
+
+# the stage builder's builds (tools/stagebuilder/build.ps1)
+tools/stagebuilder/tools/*/bin/
+tools/stagebuilder/tools/*/obj/

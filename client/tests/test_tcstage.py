@@ -1,0 +1,168 @@
+"""A .tcacr stage built and put into the game (tcstage.py), with a stand-in for the builder's programs: what is read of the
+file, the steps and their order, what goes into ~mods and out again, and MY MODS around it (addmod.py, modhealth.py)."""
+import json
+import os
+import sys
+import unittest
+import zipfile
+from unittest import mock
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from test_mods import Game, utoc, write  # noqa: E402
+from acr_daily import addmod, community as cm, modhealth as mh, stagelist as sl, stageswitch, tcstage as ts  # noqa: E402
+
+STAGE = {'schema': 'acrxs/stage-ir', 'version': 2, 'name': 'Goworow', 'length_m': 1665.0,
+         'timing': [{'type': 'start', 'distance': 100}, {'type': 'finish', 'distance': 1550}]}
+
+
+class Tcacr(Game):
+    def setUp(self):
+        super().setUp()
+        self.work, self.builder = os.path.join(self.tmp, 'work'), os.path.join(self.tmp, 'builder')
+        for p in ts._tools(self.builder).values():
+            write(p, b'x')
+        self.ran, self.failing = [], None
+        p = mock.patch.object(ts.Build, 'run', self.fake_run())
+        p.start()
+        self.addCleanup(p.stop)
+        p = mock.patch.object(ts, 'MIN_FREE', 1)
+        p.start()
+        self.addCleanup(p.stop)
+        os.environ['ACR_DAILY_STAGE_BUILDER'] = self.builder
+        self.addCleanup(os.environ.pop, 'ACR_DAILY_STAGE_BUILDER', None)
+        p = mock.patch.object(sl, 'work_dir', lambda _g: os.path.join(self.tmp, 'lib', 'build', 'stagelist'))
+        p.start()
+        self.addCleanup(p.stop)
+
+    def fake_run(self):
+        me = self
+
+        def run(b, *args):
+            args = [str(a) for a in args]
+            step = args[1]
+            me.ran.append(step)
+            if step == me.failing:
+                raise ts.StageError('no', 'step', step)
+            opt = {args[i]: args[i + 1] for i in range(len(args) - 1) if args[i].startswith('--')}
+            if step == 'to-legacy':
+                for n in ('Levels/WalesS4HafrenSouth.umap', 'Levels/WalesS4HafrenSouth/_Generated_/%s.umap' % ts.KEEP_CELL,
+                          'Levels/WalesS4HafrenSouth/_Generated_/OTHER.umap'):
+                    write(os.path.join(args[-1], 'acr', 'Content', *n.split('/')), b'x')
+            elif step == 'tc-import':
+                write(os.path.join(opt['--out'], 'stage.json'), json.dumps(dict(STAGE, route_surface={'gravel': 90, 'tarmac': 5})).encode())
+                write(os.path.join(opt['--out'], 'render', 'visual.glb'), b'big')
+            elif step == 'stage-build':
+                made = os.path.join(opt['--out'], 'acr', 'Content', *opt['--package-root'].split('/')[2:])
+                for n in ('Tex/T_a.uasset', 'Mat/MI_a.uasset', 'Mesh/SM_a.uasset'):
+                    write(os.path.join(made, *n.split('/')), b'x')
+            elif step == 'relocate':
+                i = next(a.split('=')[1] for a in args if a.startswith('WalesS4HafrenSouth='))
+                me.whole = [os.path.relpath(os.path.join(d, n), opt['--legacy']) for d, _s, f in os.walk(opt['--legacy']) for n in f]
+                for n in (ts.KEEP_CELL, 'OTHER'):
+                    write(os.path.join(opt['--out'], 'acr', 'Content', 'AcrXs', 'Stages', i, i, '_Generated_', n + '.umap'), b'x')
+            elif step == 'to-zen':
+                me.packed = [os.path.basename(n) for _d, _s, f in os.walk(args[-2]) for n in f]
+                stem = args[-1][:-5]
+                for x in ts.EXTS:
+                    write(stem + '.' + x, utoc(os.path.basename(stem).encode()[-11:]) if x == 'utoc' else b'data')
+            elif step == 'registry':
+                me.listed = []
+                for a in args:
+                    if a.endswith('spec.json'):
+                        with open(a, encoding='utf-8') as f:
+                            me.listed.append(json.load(f))
+        return run
+
+    def tcacr(self, fname='goworow.tcacr', **more):
+        p = os.path.join(self.tmp, fname)
+        with zipfile.ZipFile(p, 'w') as z:
+            z.writestr('tcacr.json', '{}')
+            z.writestr('stage/stage.json', json.dumps(dict(STAGE, **more)))
+        return p
+
+    def files(self):
+        return sorted(n for n in os.listdir(self.mods) if n not in (ts.RECORD, addmod.RECORD))
+
+    def test_what_the_file_says(self):
+        a = ts.about(self.tcacr())
+        self.assertEqual((a['name'], a['km']), ('Goworow', 1.45))
+        self.assertRegex(a['id'], r'^AcrXs[A-Z][a-z]\d\dx[0-9a-f]{8}$')
+        self.assertEqual(a['id'], ts.about(self.tcacr('again.tcacr'))['id'])          # (the same on every PC)
+        self.assertNotEqual(a['id'], ts.about(self.tcacr('other.tcacr', name='Spalona'))['id'])
+        self.assertNotEqual(ts.stage_id(a['digest'], {a['id'][5:7]})[5:7], a['id'][5:7])
+        for bad in (write(os.path.join(self.tmp, 'x.tcacr'), b'nothing'), self.tcacr('v3.tcacr', version=3)):
+            with self.assertRaises(ts.StageError) as e:
+                ts.about(bad)
+            self.assertEqual(e.exception.kind, 'file')
+
+    def test_dropped_on_my_mods_in_and_out(self):
+        i = addmod.add(self.game, [self.tcacr()])
+        self.assertEqual(self.ran, ['to-legacy', 'export', 'tc-import', 'stage-build', 'relocate', 'own-level', 'menu-assets', 'to-zen',
+                                    'registry', 'menu-locations', 'to-zen'])
+        self.assertEqual(self.files(), sorted('%s.%s' % (n, x) for n in (ts.stem(i), ts.REGISTRY) for x in ts.EXTS))
+        self.assertNotIn('OTHER.umap', self.packed)
+        self.assertFalse([n for n in self.whole if 'Mesh' in n])                      # (its own packages aren't renamed again)
+        self.assertEqual(self.listed[0]['Location']['Surface'], 'Gravel')
+        self.assertEqual({stageswitch._group_of(n) for n in self.files()}, {'tcacr'})
+        rows = mh.others(self.game, self.notes)
+        self.assertEqual([(x['name'], x['state'], x['added']) for x in rows], [('Goworow', 'good', i)])
+        # a second one: the game's files aren't read again, the list has both; the same one again is one stage
+        j = addmod.add(self.game, [self.tcacr('s.tcacr', name='Spalona')])
+        self.assertEqual(self.ran.count('to-legacy'), 1)
+        self.assertEqual(sorted(s['Id'] for s in self.listed), sorted([i, j]))
+        self.assertEqual(addmod.add(self.game, [self.tcacr()]), i)
+        self.assertEqual(len(self.files()), 9)
+        addmod.remove(self.game, i)
+        self.assertEqual([s['Id'] for s in self.listed], [j])
+        self.assertEqual(self.files(), sorted('%s.%s' % (n, x) for n in (ts.stem(j), ts.REGISTRY) for x in ts.EXTS))
+        addmod.remove(self.game, j)
+        self.assertEqual(os.listdir(self.mods), [])
+        self.assertFalse(os.path.exists(os.path.join(self.tmp, 'lib', 'build', 'tcacr')))   # (nothing left on the drive either)
+
+    def test_in_an_archive(self):
+        p = os.path.join(self.tmp, 'pack.zip')
+        with zipfile.ZipFile(p, 'w') as z:
+            z.write(self.tcacr(), 'a/goworow.tcacr')
+            z.writestr('a/setup.exe', 'x')
+        self.assertTrue(addmod.add(self.game, [p]).startswith('AcrXs'))
+        with zipfile.ZipFile(p, 'a') as z:
+            for x in ts.EXTS:
+                z.writestr('Horn_P.' + x, utoc(b'h') if x == 'utoc' else 'x')
+        with self.assertRaises(addmod.AddError):
+            addmod.add(self.game, [p])
+
+    def test_a_step_that_fails_leaves_the_game_as_it_was(self):
+        i = addmod.add(self.game, [self.tcacr()])
+        before = self.files()
+        for step in ('tc-import', 'stage-build', 'registry'):
+            self.failing = step
+            with self.assertRaises(addmod.AddError):
+                addmod.add(self.game, [self.tcacr('s.tcacr', name='Spalona')])
+            self.assertEqual((self.files(), list(ts.installed(self.game))), (before, [i]))
+
+    def test_never_with_the_game_open_or_on_another_build(self):
+        p = self.tcacr()
+        self.running = True
+        with self.assertRaises(addmod.AddError) as e:
+            addmod.add(self.game, [p])
+        self.assertEqual((e.exception.kind, self.ran), ('running', []))
+        self.running = False
+        with mock.patch.object(cm, 'game_build', lambda _g: '99999999'), self.assertRaises(ts.StageError) as e:
+            ts.install(self.game, p)
+        self.assertEqual((e.exception.kind, self.ran), ('game', []))
+
+    def test_without_the_builder(self):
+        os.environ.pop('ACR_DAILY_STAGE_BUILDER')
+        with mock.patch.object(ts, 'BUILDER', dict(ts.BUILDER, zipUrl='')), self.assertRaises(ts.StageError) as e:
+            ts.install(self.game, self.tcacr())
+        self.assertEqual(e.exception.kind, 'builder')
+
+    def test_its_surface(self):
+        for n, want in (({'tarmac': 5, 'grass': 1}, 'Tarmac'), ({'gravel': 5}, 'Gravel'), ({'tarmac_gravelhard': 9, 'tarmac': 1}, 'Gravel'),
+                        ({'snow': 3, 'none': 9}, 'Snow'), ({}, 'Tarmac')):
+            write(os.path.join(self.tmp, 'ir', 'stage.json'), json.dumps({'route_surface': n}).encode())
+            self.assertEqual(ts.surface_of(os.path.join(self.tmp, 'ir')), want)
+
+
+if __name__ == '__main__':
+    unittest.main()

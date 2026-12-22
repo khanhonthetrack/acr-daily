@@ -70,7 +70,7 @@ SETTING = 'stageList'                            # settings: the containers the 
 # and Lousã, with the very same rows; why is not known). First, they and every other set's after them work (London,
 # Lousã and Arena Panzerplatte checked in a Rally Weekend). The others keep the game's own load order. (Oxmod's Thierache:
 # ACR Extra Stages' too.)
-FIRST = ('acrdaily', 'lousa', 'oxmod', 'uzuschool')
+FIRST = ('acrdaily', 'lousa', 'oxmod', 'uzuschool', 'tcacr')
 WORK = 'ACRDaily-build'
 READERS = max(1, min(4, (os.cpu_count() or 2) // 2))   # tables read at once (UaTool, one core each: half the PC's at most)
 _STOCK = re.compile(r'^(global|pakchunk\d+(optional)?-windows)$', re.I)

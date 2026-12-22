@@ -42,6 +42,8 @@ GROUPS = {'acrdaily': (('~mods',), ('zz_acrxs_',)), 'lousa': (('~mods',), ('zz_a
           # (22 Dec 2026: Balti Racing's Fafe and Ouninpohja, a container and a stage list each; Lari Hoppula's Laukaa)
           'balti': (('', '~mods'), ('pakchunk97-rallystages', 'pakchunk98-rallystageslist')),
           'laukaa': (('', '~mods'), ('zzz_rsg_laukaa',)),
+          # (22 Dec 2026: the stages built here from .tcacr files, and their one stage list: tcstage.py)
+          'tcacr': (('~mods',), ('zz_acrxs_tc_',)),
           'wrcg': (('', '~mods'), ('pakchunk99-wrcg',)), 'sando': None}
 _PACENOTE = re.compile(rb'DT_Pacenote([A-Za-z0-9_]{3,60})')
 _STOCK = re.compile(r'^(global|pakchunk\d+(optional)?-windows)\.', re.I)
