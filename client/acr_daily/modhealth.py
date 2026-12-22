@@ -120,7 +120,8 @@ def files_problem(have, utoc=None):
 def others(game, notes=None, items=()):
     """The mods in the game's folder that the app's TRACKS and CARS don't have: [{'key', 'name', 'folder', 'stems', 'size',
     'state', 'why', 'added'}] by name; added: the id MY MODS put it in under (it can take it out), else None. One added is
-    one row, whatever number of containers it has."""
+    one row, whatever number of containers it has. 'item': the catalogue's track it is (a .tcacr's stage, tcstage): its row is
+    in TRACKS (modsui.scan)."""
     from . import addmod, tcstage
     notes = notes or stagelist.notes()
     here = dict(addmod.added(game), **tcstage.installed(game))   # (a .tcacr's stage: built here, one row as any other)
@@ -167,6 +168,10 @@ def others(game, notes=None, items=()):
                 for x, y in ((a, b), (b, a)):
                     if rows[x]['state'] == GOOD:
                         rows[x]['state'], rows[x]['why'] = WARN, _('Changes the same game files as %s: only one of them works.') % rows[y]['name']
+    ids = {str(x.get('id')) for x in items}
+    for x in rows.values():
+        mine = tcstage.item_of(here.get(x['added']))
+        x['item'] = mine if mine in ids else None
     return sorted(rows.values(), key=lambda x: ({BAD: 0, WARN: 1, GOOD: 2}[x['state']], x['name'].lower()))
 
 

@@ -170,6 +170,53 @@ class Tcacr(Game):
         self.assertEqual(ts.surface_of(ir), 'Tarmac')
 
 
+    def test_a_track_of_the_catalogue(self):
+        """Its download (an archive with the .tcacr) made and put in as the item; its row is TRACKS', not MY MODS'."""
+        def pack(fname, **more):
+            p = os.path.join(self.tmp, fname + '.zip')
+            with zipfile.ZipFile(p, 'w') as z:
+                z.write(self.tcacr(fname + '.tcacr', **more), fname + '.tcacr')
+            return p, ts.about(os.path.join(self.tmp, fname + '.tcacr'))['id']
+        one, i = pack('one')
+        it = {'id': 'spalona', 'package': {'version': '1', 'acrBuild': '26756580', 'tcacr': i,
+                                           'zip': {'name': 'one.rar', 'size': os.path.getsize(one), 'sha256': cm._file_sha(one),
+                                                   'page': 'https://mega.nz/file/x#y'}}}
+        man = cm.manifest(it)
+        self.assertEqual(man['files'], [])
+        self.assertEqual(cm.status(it, man, self.game), 'install')
+        self.assertEqual(cm.clashes(self.game, man), [])
+        said = []
+        cm.install(self.game, man, one, progress=lambda s, f: said.append((s, f)))
+        self.assertEqual((said[0], said[-1]), (('build', 0.0), ('install', 1.0)))
+        self.assertEqual(cm.status(it, man, self.game), 'installed')
+        self.assertEqual(cm.status(it, man, self.game, build='1'), 'wait')            # (the game updated since)
+        rows = mh.others(self.game, self.notes, [it])
+        self.assertEqual([(x['item'], x['state']) for x in rows], [('spalona', 'good')])
+        # (London and the others: never in each other's way)
+        self.assertEqual(cm.clashes(self.game, {'files': [{'name': 'zz_acrxs_s_acrxsln02r0_P.pak'}]}), [])
+        # a new version: UPDATE, and the old one goes
+        two, j = pack('two', name='Spalona 2')
+        new = dict(man, version='2', tcacr=j)
+        self.assertEqual(cm.status(it, new, self.game), 'update')
+        cm.install(self.game, new, two)
+        self.assertEqual(sorted(ts.installed(self.game)), [j])
+        # not the file it should be: nothing changes
+        with self.assertRaises(cm.CommunityError):
+            cm.install(self.game, new, one)
+        self.assertEqual(sorted(ts.installed(self.game)), [j])
+        self.assertTrue(cm.uninstall(self.game, 'spalona'))
+        self.assertEqual(os.listdir(self.mods), [])
+        for bad in ('../x', 'AcrXsVp53x', ''):
+            with self.assertRaises(cm.CommunityError):
+                cm.manifest(dict(it, package=dict(it['package'], tcacr=bad)))
+
+    def test_the_catalogues_names(self):
+        for digest, (code, item, name, _c) in ts.CATALOGUE.items():
+            self.assertNotIn(code, ts.TAKEN)
+            self.assertEqual(ts.item_of({'digest': digest + 'ff'}), item)
+            self.assertLessEqual(len(name), 32)
+        self.assertIsNone(ts.item_of({'digest': 'ffff'}))
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -36,6 +36,11 @@ CELLS = 'acr/Content/Levels/WalesS4HafrenSouth/_Generated_'
 NO_WINDOW = 0x08000000 if os.name == 'nt' else 0
 # letters other sets' locations have (AcrXs<two letters><two digits>: their Rally Weekend calendars are named by them)
 TAKEN = {'Ln', 'Pt', 'Th', 'Uz'}
+# the catalogue's own (server community.js): the start of the file's digest -> (its letters, its item, its name and country in
+# the game's menu: the files name no country; the game's own spelling of its row). Their ids are named there, so another file
+# never gets their letters; one dropped on MY MODS is that item too.
+CATALOGUE = {'c1ec94ad': ('Vt', 'acrp-goworow', 'Goworów', 'PolAnd'), 'a7835a88': ('Vp', 'acrp-spalona', 'Spalona', 'PolAnd'),
+             '7e508d3a': ('Yf', 'acrp-spalona-1983', 'Spalona 1983', 'PolAnd')}
 
 # what the builder starts from, of the game's own packages (parts of their paths)
 HOST = ('Data/Database/Main/', 'Data/UITextures/Tracks/Tracks/Wales', 'Data/UITextures/Tracks/T_HafrenSouthBackground',
@@ -74,7 +79,7 @@ def is_bundle(path):
 
 
 def about(path):
-    """{id, name, km, surface, digest} of a .tcacr (its surface: known once it is unpacked, surface_of). Raises StageError('file')."""
+    """{id, name, km, surface, digest, country} of a .tcacr (its surface: known once it is unpacked, surface_of). Raises StageError('file')."""
     bad = _("%s isn't a stage ACR Daily can read.") % os.path.basename(path)
     try:
         with zipfile.ZipFile(path) as z:
@@ -92,7 +97,9 @@ def about(path):
     except (OSError, KeyError, ValueError, TypeError, AttributeError, zipfile.BadZipFile) as e:
         raise StageError(bad, 'file', '%s: %s' % (type(e).__name__, e))
     digest = hashlib.sha256(raw).hexdigest()
-    return {'id': stage_id(digest), 'name': name, 'km': round(km, 2), 'surface': 'Tarmac', 'digest': digest}
+    known = CATALOGUE.get(digest[:8])
+    return {'id': stage_id(digest), 'name': known[2] if known else name, 'km': round(km, 2), 'surface': 'Tarmac', 'digest': digest,
+            'country': known[3] if known else 'Other'}
 
 
 def surface_of(ir):
@@ -120,7 +127,8 @@ def stage_id(digest, used=()):
     n = int(digest[:12], 16)
     while True:
         code = chr(65 + n % 26) + chr(97 + n // 26 % 26)
-        if code not in TAKEN and code not in used:
+        own = next((d for d, c in CATALOGUE.items() if c[0] == code), None)
+        if code not in TAKEN and code not in used and own in (None, digest[:8]):
             return 'AcrXs%s%02dx%s' % (code, n // 676 % 100, digest[:8])
         n += 1
 
@@ -131,7 +139,7 @@ def spec(a, menu):
     own = '/Game/AcrXs/Stages/%s/' % i
     return {'Id': i, 'Stage': i, 'SkySection': 'wales', 'Level': own + i,
             'Location': {'Row': i[len('AcrXs'):], 'Template': 'Wales', 'Name': a['name'], 'Description': '%s, %.1f km' % (a['name'], a['km']),
-                         'Surface': a['surface'], 'Country': 'Other', 'GenLogo': True, 'TileArt': os.path.join(menu, 'tile.png')},
+                         'Surface': a['surface'], 'Country': a.get('country') or 'Other', 'GenLogo': True, 'TileArt': os.path.join(menu, 'tile.png')},
             'Track': {'Template': wales, 'Name': a['name']},
             'Variants': [{'Row': i + 'FullForward', 'Template': 'WelesS4HafrenSouthFullForward', 'Name': a['name'],
                           'StageName': a['name'], 'Length': a['km']}],
@@ -438,6 +446,28 @@ def installed(game):
         return {}
 
 
+def item_of(rec):
+    """The catalogue's item a stage's record is of, or None."""
+    rec = rec or {}
+    return rec.get('item') or CATALOGUE.get(str(rec.get('digest'))[:8], (None, None))[1]
+
+
+def of_item(game, item):
+    """The stages put in that are a catalogue item's, whichever way they went in: installed()'s, of it."""
+    return {k: r for k, r in installed(game).items() if item_of(r) == item}
+
+
+def status(game, item, man, build):
+    """A catalogue item's (community.status): 'installed', 'update' (an older version of it, or made for another build of the
+    game), 'wait' or 'install'."""
+    have = of_item(game, item)
+    fits = not man.get('acrBuild') or not build or str(man['acrBuild']) == str(build)
+    now = have.get(man['tcacr'])
+    if now and (not build or str(now.get('build')) == str(build)):
+        return 'installed'
+    return ('update' if have else 'install') if fits else 'wait'
+
+
 def _save(game, d):
     p = os.path.join(community.mods_dir(game), RECORD)
     if not d:
@@ -475,8 +505,9 @@ def _put(game, dists):
     return [n for _s, n in names]
 
 
-def install(game, path, say=None, builder=None, work=None, hold=None):
-    """A .tcacr built and put into the game. -> its record. hold: called with the Build (to cancel it)."""
+def install(game, path, say=None, builder=None, work=None, hold=None, item=None):
+    """A .tcacr built and put into the game. -> its record. hold: called with the Build (to cancel it). item: the catalogue
+    item it is (an older version of that one goes once this one is in)."""
     if not game:
         raise StageError(_("Assetto Corsa Rally isn't found on this PC."), 'game')
     if community.game_running():
@@ -495,7 +526,7 @@ def install(game, path, say=None, builder=None, work=None, hold=None):
         reg = b.registry(ids)
         b.say(_('Installing…'), 0.99)
         d = dict(have)
-        d[a['id']] = dict(a, files=[stem(a['id']) + '.' + x for x in EXTS], at=int(began), build=b.version)
+        d[a['id']] = dict(a, files=[stem(a['id']) + '.' + x for x in EXTS], at=int(began), build=b.version, **({'item': item} if item else {}))
         _save(game, d)                                       # (before the files: whatever went in can be taken out)
         try:
             _put(game, [dist, reg])
@@ -503,6 +534,9 @@ def install(game, path, say=None, builder=None, work=None, hold=None):
             if a['id'] not in have:
                 _save(game, have)
             raise
+        for k in of_item(game, item) if item else ():
+            if k != a['id']:
+                remove(game, k, builder, work)
         return dict(d[a['id']], id=a['id'], seconds=round(time.time() - began))
     finally:
         for n in (a['id'], 'registry'):

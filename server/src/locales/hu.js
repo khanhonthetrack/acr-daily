@@ -1,5 +1,11 @@
 // hu: the website's and the API's words (tools/i18n/extract.py check). English -> hu.
 export default {
+ "Marcin Steblej · 14.5 km · tarmac · Poland": "Marcin Steblej · 14,5 km · aszfalt · Lengyelország",
+ "Marcin Steblej · 26.5 km · gravel · Poland": "Marcin Steblej · 26,5 km · murva · Lengyelország",
+ "Marcin Steblej · 26.5 km · tarmac · Poland": "Marcin Steblej · 26,5 km · aszfalt · Lengyelország",
+ "Tarmac between fields and rows of poplars at Goworów, with a jump, crowds and pace notes. INSTALL opens its MEGA page: download it there, and the app builds the stage on your PC in 5 to 10 minutes. 16 GB of memory recommended.": "Aszfalt földek és nyárfasorok között Goworównál, ugratóval, nézőkkel és itinerrel. A TELEPÍTÉS megnyitja a MEGA-oldalát: töltsd le ott, és az app 5-10 perc alatt felépíti a szakaszt a gépeden. 16 GB memória ajánlott.",
+ "Gravel through villages and forest at Spalona, by Nowa Bystrzyca, with crowds and pace notes. INSTALL opens its MEGA page: download it there, and the app builds the stage on your PC in 5 to 10 minutes. 16 GB of memory recommended.": "Murva falvakon és erdőn át Spalonánál, Nowa Bystrzyca mellett, nézőkkel és itinerrel. A TELEPÍTÉS megnyitja a MEGA-oldalát: töltsd le ott, és az app 5-10 perc alatt felépíti a szakaszt a gépeden. 16 GB memória ajánlott.",
+ "The 1983 version of Spalona, on tarmac: the same road, with crowds and pace notes. INSTALL opens its MEGA page: download it there, and the app builds the stage on your PC in 5 to 10 minutes. 16 GB of memory recommended.": "Spalona 1983-as változata aszfalton: ugyanaz az út, nézőkkel és itinerrel. A TELEPÍTÉS megnyitja a MEGA-oldalát: töltsd le ott, és az app 5-10 perc alatt felépíti a szakaszt a gépeden. 16 GB memória ajánlott.",
  "Rank": "Rang",
  "Rank starts soon. Everyone starts at {0}.": "A rang hamarosan indul. Mindenki {0}-ról indul.",
  "No rank yet. Drive a ranked or World Rally Series session with {0} or more signed up. Everyone starts at {1}.": "Még nincs rangod. Vezess egy rangsorolt vagy World Rally Series futamot, amelyre legalább {0} versenyző jelentkezett. Mindenki {1}-ról indul.",
@@ -18,7 +24,7 @@ export default {
  "DOWNLOADS has MY MODS: drop a mod's .zip, .7z or .rar on it and it goes into the game. ✕ takes it out again.": "A LETÖLTÉSEK között ott a SAJÁT MODOK: húzd rá egy mod .zip, .7z vagy .rar fájlját, és bekerül a játékba. Az ✕ kiveszi.",
  "Every mod has a dot, green, yellow or red, and the reason when something is wrong with it.": "Minden modnak van egy zöld, sárga vagy piros pontja, és ott az ok is, ha valami baj van vele.",
  "PROBLEM REPORT, in MY MODS, saves a file with your mods and logs for whoever helps you, without your name or Steam id. Nothing is sent.": "A SAJÁT MODOK közti HIBAJELENTÉS fájlba menti a modjaidat és a naplókat annak, aki segít, a neved és a Steam-azonosítód nélkül. Semmit nem küldünk el.",
- "COMMUNITY: Fafe and Ouninpohja by Balti Racing, and Laukaa by Lari Hoppula. 21 gravel stages in Portugal and Finland, up to 24 km.": "KÖZÖSSÉG: Fafe és Ouninpohja a Balti Racingtől, valamint Laukaa Lari Hoppulától. 21 murvás szakasz Portugáliában és Finnországban, akár 24 km.",
+ "COMMUNITY: 24 stages. Fafe and Ouninpohja by Balti Racing, Laukaa by Lari Hoppula, Goworów and Spalona in Poland by Marcin Steblej.": "KÖZÖSSÉG: 24 szakasz. Fafe és Ouninpohja (Balti Racing), Laukaa (Lari Hoppula), valamint a lengyel Goworów és Spalona (Marcin Steblej).",
  "Rallies, championships, cups, 1V1s and time trials can be set on Fafe, Ouninpohja and Laukaa, with their maps on satellite pictures.": "Ralik, bajnokságok, kupák, 1V1-ek és időfutamok is rendezhetők Fafe, Ouninpohja és Laukaa szakaszain, műholdképes térképpel.",
  "Balti Racing · 6 stages, up to 11.1 km · gravel · Portugal": "Balti Racing · 6 szakasz, akár 11,1 km · murva · Portugália",
  "Balti Racing · 14 stages, up to 24 km · gravel · Finland": "Balti Racing · 14 szakasz, akár 24 km · murva · Finnország",

@@ -86,7 +86,7 @@ export const CHANGELOG = [
       NEW(N_("CAREER's shops are open: DEALER, packs, AUCTION HOUSE, GARAGE. Licence medals pay career money, the ones you have too.")),
       NOTE(N_("Season 1 starts by itself on 1 January, 01:00 UTC, with everyone in it. The daily ranking sets your tier and start money. CAREER's ABOUT tab explains it.")),
       BETTER(N_("RALLIES: an event in several countries shows its first country's photo, and Sweden's events have their photo again.")),
-      NEW(N_("COMMUNITY: Fafe and Ouninpohja by Balti Racing, and Laukaa by Lari Hoppula. 21 gravel stages in Portugal and Finland, up to 24 km.")),
+      NEW(N_("COMMUNITY: 24 stages. Fafe and Ouninpohja by Balti Racing, Laukaa by Lari Hoppula, Goworów and Spalona in Poland by Marcin Steblej.")),
       NEW(N_("Rallies, championships, cups, 1V1s and time trials can be set on Fafe, Ouninpohja and Laukaa, with their maps on satellite pictures.")),
       NEW(N_("DOWNLOADS has MY MODS: drop a mod's .zip, .7z or .rar on it and it goes into the game. ✕ takes it out again.")),
       NEW(N_("Every mod has a dot, green, yellow or red, and the reason when something is wrong with it.")),

@@ -12,7 +12,7 @@ The zip sits next to the manifest. Its files go into <game>\\acr\\Content\\Paks\
 from), flat, each checked against its SHA-256; ~mods\\ACRDaily-community.json lists what was put there, so taking an
 item out removes exactly that. A package can also be built on the PC: from deltas against the game's own files
 (manifest 'assemble': ACR DAILY London, assemble()) or by its author's kit (manifest 'kit': Hattori Rally's Lousã,
-build_kit()).
+build_kit()), or from a stage file, a .tcacr (manifest 'tcacr': the stage's id; build_stage(), tcstage.py).
 
 The ACR build: a track converted with acr-extrastages brings a menu registry built against one build of the game, and
 after a game update a stale registry hides the game's own rows (acr-extrastages docs/additive-plan.md). So an item
@@ -199,6 +199,9 @@ def status(item, man, game, build=None, packs=None, env=None):
             return 'link'
         return 'ready' if man and manager_exe(man) else 'install'
     build = build or game_build(game)
+    if man and man.get('tcacr'):
+        from . import tcstage
+        return tcstage.status(game, item['id'], man, build)
     have = installed(game).get(item['id'])
     if not man:
         return 'installed' if have else 'unavailable'
@@ -275,9 +278,12 @@ def manifest(item, timeout=30):
             raise CommunityError('download', str(e))
     try:
         m = json.loads(data.decode('utf-8'))
-        assert m.get('id') == item['id'] and m.get('version') and m.get('zip', {}).get('sha256') and m.get('files')
+        assert m.get('id') == item['id'] and m.get('version') and m.get('zip', {}).get('sha256') and (m.get('files') or m.get('tcacr'))
         # (the version and id name the download's file in the app's folder: plain words only, no path in them)
         assert re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,39}', str(m['version'])) and re.fullmatch(r'[a-z0-9-]{1,60}', m['id'])
+        if m.get('tcacr'):                                   # (made on the PC whole: no files of its own named ahead)
+            assert re.fullmatch(r'AcrXs[A-Z][a-z]\d\dx[0-9a-f]{8}', str(m['tcacr'])) and not m.get('files')
+            m['files'] = []
         for f in m['files']:
             # (a file's name in ~mods: no folder, nor '.' / '..', which name the folders around it; a package its
             # author's kit builds on the PC (m['kit']): what it builds can't be known ahead, so no SHA-256)
@@ -733,6 +739,8 @@ def clashes(game, man):
     # nobody's way. Taken for another tool's, installing London or Thierache took half of it out)
     from . import school
     ours |= {re.split(r'[\\/]', str(f.get('path') or ''))[-1] for f in (school.record(game) or {}).get('files') or ()}
+    # (the stages made here from .tcacr files: one stage list of their own name for all of them, in nobody's way)
+    from .tcstage import PREFIX
     names = {f['name'] for f in man['files']}
     try:
         present = os.listdir(mods_dir(game))
@@ -741,6 +749,7 @@ def clashes(game, man):
     acrxs = any(n.lower().startswith('zz_acrxs_') for n in names)
     # (ours hidden by the stage switch, <name>.acrdaily-off: still ours, never in the way)
     return sorted(n for n in present if (n[:-len(OFF)] if n.endswith(OFF) else n) not in ours and n != INSTALLED and
+                  not n.lower().startswith(PREFIX) and
                   (n in names or (acrxs and n.lower().startswith('zz_acrxs_'))))
 
 
@@ -1132,6 +1141,8 @@ def install(game, man, zip_path, force=False, say=None, progress=None):
     build = game_build(game)
     if man.get('acrBuild') and build and str(man['acrBuild']) != str(build):
         raise CommunityError('build', 'made for ACR build %s; yours is %s' % (man['acrBuild'], build))
+    if man.get('tcacr'):
+        return build_stage(game, man, zip_path, say, tell)
     clash = clashes(game, man)
     if clash and not force:
         raise CommunityError('clash', ', '.join(clash))
@@ -1282,10 +1293,52 @@ def _install(game, man, zip_path, clash, say, tell):
     return written
 
 
+def build_stage(game, man, zip_path, say=None, tell=None):
+    """An item that is a stage file (manifest 'tcacr': the id its stage gets): unpacked from its archive on the game's drive,
+    made on this PC and put in the game (tcstage.install, which lists it). Raises CommunityError."""
+    from . import addmod, tcstage
+    tell = tell or (lambda _s, _f: None)
+    work = os.path.join(game, 'acr', 'Content', 'ACRDaily-adding')
+    shutil.rmtree(work, ignore_errors=True)
+    try:
+        os.makedirs(work)
+        tell('build', 0.0)
+        addmod._unpack(zip_path, work)
+        found = addmod._stages(work)
+        if len(found) != 1 or tcstage.about(found[0])['id'] != man['tcacr']:
+            raise CommunityError('files', _("%s isn't a stage ACR Daily can read.") % os.path.basename(zip_path))
+
+        def on(words, frac=None):
+            if say:
+                say(words)
+            if frac is not None:                             # (its own share of putting it in is a moment: the last step)
+                tell(*(('install', 0.5) if frac >= 0.99 else ('build', frac)))
+        tcstage.install(game, found[0], say=on, item=man['id'])
+        tell('install', 1.0)
+    except addmod.AddError as e:
+        raise CommunityError(e.kind or 'files', str(e))
+    except tcstage.StageError as e:
+        raise CommunityError('running' if e.kind == 'running' else 'files', str(e))
+    except OSError as e:
+        raise CommunityError('files', str(e))
+    finally:
+        shutil.rmtree(work, ignore_errors=True)
+
+
 def uninstall(game, item_id):
     """The item's files out of ~mods (only what we put there). Raises CommunityError('running')."""
     if game_running():
         raise CommunityError('running', 'close the game first: it keeps its packages open')
+    from . import tcstage
+    stages = tcstage.of_item(game, item_id)
+    if stages:
+        try:
+            gone = [n for r in stages.values() for n in r['files']]
+            for k in stages:
+                tcstage.remove(game, k)
+            return gone
+        except tcstage.StageError as e:
+            raise CommunityError('running' if e.kind == 'running' else 'files', str(e))
     d = installed(game)
     it = d.pop(item_id, None)
     if not it:

@@ -27,7 +27,10 @@ PARTS += tuple(OVERTAKE_SHOTS)
 # (Fafe, Ouninpohja and Laukaa: in-game screenshots, credited to whose stage it is, the maker's own page linked, 22 Dec 2026)
 MAKER_SHOTS = {'balti-fafe': ('Balti Racing', 'https://www.patreon.com/cw/BaltiRacingTracks'),
                'balti-ouninpohja': ('Balti Racing', 'https://www.patreon.com/cw/BaltiRacingTracks'),
-               'lari-laukaa': ('Lari Hoppula', 'https://acr.lari.dev/')}
+               'lari-laukaa': ('Lari Hoppula', 'https://acr.lari.dev/'),
+               'acrp-goworow': ('Marcin Steblej', 'https://mega.nz/file/eWJFDYwI#kmYHmA6vlVfhnWMUeGrE8Xg2aEcZV7Mc1o56pn7cRPM'),
+               'acrp-spalona': ('Marcin Steblej', 'https://mega.nz/file/jCZUSJzB#cCuduT3xBXamWZSdBbZuTwpaF1fQfA_KiUGJZXMnqgc'),
+               'acrp-spalona-1983': ('Marcin Steblej', 'https://mega.nz/file/TK5lwb7Q#bDdpE74zMjHXTT0ihf1vZ5OwFN0XA3xpMv3_k0ePTMc')}
 PARTS += tuple(MAKER_SHOTS)
 PARTS += ('jjsimlab-evo8',)             # (JJ SimLab's car, shot in the game, 17 Dec 2026)
 PARTS += ('school-uzu',)                # (the school's own menu backdrop, from uzu's package: PRACTICE > SCHOOL, 17 Dec 2026)
@@ -108,6 +111,7 @@ class Photos(unittest.TestCase):
             self.assertIsNotNone(photos.for_rally(place), place)
         # (its own before its place's: two sets in Finland; another stage: its rally's)
         self.assertEqual(photos.for_stage({'stageId': 'RsgLaukaa01R2Forward', 'rally': 'Finland'}), 'lari-laukaa')
+        self.assertEqual(photos.for_stage('AcrXsVp53xa7835a88FullForward'), 'acrp-spalona')
         self.assertEqual(photos.for_stage({'stageId': 'RSOuninpohjaFadeCut1Forward', 'rally': 'Finland'}), 'balti-ouninpohja')
         self.assertEqual(photos.for_stage({'stageId': 'WalesS4HafrenSouthFullForward', 'rally': 'Wales'}), 'wales')
         self.assertEqual((photos.for_stage({}), photos.for_stage(None)), (None, None))

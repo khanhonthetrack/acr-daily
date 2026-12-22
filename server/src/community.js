@@ -721,6 +721,48 @@ const LARI_LAUKAA = {
   },
 };
 
+// Marcin Steblej's stages in Poland (22 Dec 2026, the user: "add them to the installer ... with pictures and credit"), shared
+// as .tcacr files (TreCorsa's, a zip with the stage in the open acrxs/stage-ir format) in a .rar on MEGA. MEGA downloads in
+// the browser only: INSTALL opens the page, the app finds the .rar, and makes the stage on the player's PC from it and their
+// own game (`package.tcacr`: the id it gets, client tcstage.py; its names in the game: tcstage.CATALOGUE). Never hosted here.
+// Not in events yet: no routes of theirs on the server (leagues.js COMMUNITY_EVENT_GROUPS).
+const STEBLEJ_CREDITS = 'By Marcin Steblej (AssettoCorsa RallyPoland), downloaded from their MEGA. Made with TreCorsa. Built on '
+  + 'your PC with ACR Extra Stages\' builder (cherrymcgerry), CUE4Parse (FabianFG) and retoc (Truman Kilen and Archengius). '
+  + 'The host level, the plants and the crowds are the game\'s own, from your copy of it.';
+const steblej = (id, name, km, surface, about, tcacr, file, mega) => ({
+  id: `acrp-${id}`,
+  kind: 'track',
+  minApp: MAPS22_APP,                          // (the first app that builds a .tcacr)
+  name,
+  subtitle: `Marcin Steblej · ${km} km · ${surface.toLowerCase()} · Poland`,
+  description: `${about} INSTALL opens its MEGA page: download it there, and the app builds the stage on your PC in 5 to 10 `
+    + 'minutes. 16 GB of memory recommended.',
+  author: 'Marcin Steblej',
+  location: name,                              // (each a place of its own in the game's menu)
+  surface,
+  stages: [{ stageId: `${tcacr}FullForward`, name }],
+  photo: `acrp-${id}`,                         // (shot in the game: as Neyte's)
+  image: `${PHOTOS_URL}/acrp-${id}.jpg`,
+  group: 'tcacr',
+  tool: 'ACR Daily',
+  terms: 'Shared for free by Marcin Steblej. Downloaded only from their MEGA, never hosted here. ' + UNOFFICIAL,
+  credits: STEBLEJ_CREDITS,
+  support: { name: 'MEGA', url: `https://mega.nz/file/${mega}` },
+  page: `https://mega.nz/file/${mega}`,
+  package: { version: '1', acrBuild: '26756580', tcacr, zip: { ...file, page: `https://mega.nz/file/${mega}` }, files: [] },
+});
+const STEBLEJ_ITEMS = [
+  steblej('goworow', 'Goworów', '14.5', 'Tarmac', 'Tarmac between fields and rows of poplars at Goworów, with a jump, crowds '
+    + 'and pace notes.', 'AcrXsVt99xc1ec94ad', { name: 'acrp_goworow_acr_asfalt_jump.rar', size: 786173547,
+    sha256: '6551b69986757653df0b3ddc999e5e05ec4767b18e10c86f71a3a97f6b93217f' }, 'eWJFDYwI#kmYHmA6vlVfhnWMUeGrE8Xg2aEcZV7Mc1o56pn7cRPM'),
+  steblej('spalona', 'Spalona', '26.5', 'Gravel', 'Gravel through villages and forest at Spalona, by Nowa Bystrzyca, with '
+    + 'crowds and pace notes.', 'AcrXsVp53xa7835a88', { name: 'acrp_spalona_acr_grawel (4).rar', size: 1106698179,
+    sha256: 'd7e79ca35e592bd51d310c3952ce384668576a626a0fad8e911098fc0c9232a7' }, 'jCZUSJzB#cCuduT3xBXamWZSdBbZuTwpaF1fQfA_KiUGJZXMnqgc'),
+  steblej('spalona-1983', 'Spalona 1983', '26.5', 'Tarmac', 'The 1983 version of Spalona, on tarmac: the same road, with crowds '
+    + 'and pace notes.', 'AcrXsYf39x7e508d3a', { name: 'acrp_spalona_acr_tarmac (3).rar', size: 1072070740,
+    sha256: '94f9cf501af6cf02a5e8101c00ae321bc3c8e6f4c57bf02723ea0e71848f4d90' }, 'TK5lwb7Q#bDdpE74zMjHXTT0ihf1vZ5OwFN0XA3xpMv3_k0ePTMc'),
+];
+
 export const COMMUNITY = [
   {
     id: 'tracks',
@@ -800,6 +842,7 @@ export const COMMUNITY = [
       JANVI_DEMO,
       ...BALTI_ITEMS,
       LARI_LAUKAA,
+      ...STEBLEJ_ITEMS,
       SANDO_CHILE_BIOBIO,
       ...WRCG_ITEMS,
     ],

@@ -1,5 +1,11 @@
 // fr: the website's and the API's words (tools/i18n/extract.py check). English -> fr.
 export default {
+ "Marcin Steblej · 14.5 km · tarmac · Poland": "Marcin Steblej · 14,5 km · asphalte · Pologne",
+ "Marcin Steblej · 26.5 km · gravel · Poland": "Marcin Steblej · 26,5 km · terre · Pologne",
+ "Marcin Steblej · 26.5 km · tarmac · Poland": "Marcin Steblej · 26,5 km · asphalte · Pologne",
+ "Tarmac between fields and rows of poplars at Goworów, with a jump, crowds and pace notes. INSTALL opens its MEGA page: download it there, and the app builds the stage on your PC in 5 to 10 minutes. 16 GB of memory recommended.": "De l'asphalte entre les champs et les rangées de peupliers à Goworów, avec un saut, du public et des notes. INSTALLER ouvre sa page MEGA : télécharge-la là-bas, et l'app construit la spéciale sur ton PC en 5 à 10 minutes. 16 Go de mémoire conseillés.",
+ "Gravel through villages and forest at Spalona, by Nowa Bystrzyca, with crowds and pace notes. INSTALL opens its MEGA page: download it there, and the app builds the stage on your PC in 5 to 10 minutes. 16 GB of memory recommended.": "De la terre à travers villages et forêt à Spalona, près de Nowa Bystrzyca, avec du public et des notes. INSTALLER ouvre sa page MEGA : télécharge-la là-bas, et l'app construit la spéciale sur ton PC en 5 à 10 minutes. 16 Go de mémoire conseillés.",
+ "The 1983 version of Spalona, on tarmac: the same road, with crowds and pace notes. INSTALL opens its MEGA page: download it there, and the app builds the stage on your PC in 5 to 10 minutes. 16 GB of memory recommended.": "La version 1983 de Spalona, sur asphalte : la même route, avec du public et des notes. INSTALLER ouvre sa page MEGA : télécharge-la là-bas, et l'app construit la spéciale sur ton PC en 5 à 10 minutes. 16 Go de mémoire conseillés.",
  "Rank": "Rang",
  "Rank starts soon. Everyone starts at {0}.": "Le rang arrive bientôt. Tout le monde commence à {0}.",
  "No rank yet. Drive a ranked or World Rally Series session with {0} or more signed up. Everyone starts at {1}.": "Pas encore de rang. Pilotez une session classée ou World Rally Series avec au moins {0} inscrits. Tout le monde commence à {1}.",
@@ -18,7 +24,7 @@ export default {
  "DOWNLOADS has MY MODS: drop a mod's .zip, .7z or .rar on it and it goes into the game. ✕ takes it out again.": "TÉLÉCHARGEMENTS a MES MODS : dépose le .zip, .7z ou .rar d'un mod et il va dans le jeu. ✕ le retire.",
  "Every mod has a dot, green, yellow or red, and the reason when something is wrong with it.": "Chaque mod a un point, vert, jaune ou rouge, et la raison quand quelque chose ne va pas.",
  "PROBLEM REPORT, in MY MODS, saves a file with your mods and logs for whoever helps you, without your name or Steam id. Nothing is sent.": "RAPPORT DE PROBLÈME, dans MES MODS, enregistre tes mods et journaux pour la personne qui t'aide, sans ton nom ni ton identifiant Steam. Rien n'est envoyé.",
- "COMMUNITY: Fafe and Ouninpohja by Balti Racing, and Laukaa by Lari Hoppula. 21 gravel stages in Portugal and Finland, up to 24 km.": "COMMUNAUTÉ : Fafe et Ouninpohja de Balti Racing, et Laukaa de Lari Hoppula. 21 spéciales sur terre au Portugal et en Finlande, jusqu'à 24 km.",
+ "COMMUNITY: 24 stages. Fafe and Ouninpohja by Balti Racing, Laukaa by Lari Hoppula, Goworów and Spalona in Poland by Marcin Steblej.": "COMMUNAUTÉ : 24 spéciales. Fafe et Ouninpohja par Balti Racing, Laukaa par Lari Hoppula, Goworów et Spalona en Pologne par Marcin Steblej.",
  "Rallies, championships, cups, 1V1s and time trials can be set on Fafe, Ouninpohja and Laukaa, with their maps on satellite pictures.": "Rallyes, championnats, coupes, 1V1 et contre-la-montre peuvent se courir à Fafe, Ouninpohja et Laukaa, avec leurs cartes sur images satellite.",
  "Balti Racing · 6 stages, up to 11.1 km · gravel · Portugal": "Balti Racing · 6 spéciales, jusqu'à 11,1 km · terre · Portugal",
  "Balti Racing · 14 stages, up to 24 km · gravel · Finland": "Balti Racing · 14 spéciales, jusqu'à 24 km · terre · Finlande",

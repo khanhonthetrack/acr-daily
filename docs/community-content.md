@@ -18,9 +18,10 @@ COMMUNITY in the game has four tabs: TRACKS, CARS, LIVERIES and SETUPS. The list
 | Fafe (Portugal, gravel): six stages, up to 11.1 km | Balti Racing | Their Patreon (free membership) |
 | Ouninpohja (Finland, gravel): fourteen stages, up to 24 km | Balti Racing | Their Patreon (free membership) |
 | Laukaa (Finland, gravel, 18.2 km) | Lari Hoppula | acr.lari.dev |
+| Goworów (Poland, tarmac, 14.5 km), Spalona (Poland, 26.5 km): gravel, and its 1983 version on tarmac | Marcin Steblej | Their MEGA links |
 
-All of them can be used in rallies, championships, cups, 1V1s, custom events and time trials, which get a Rally
-Weekend set up on them. DRIVE on an event that needs a track you don't have offers to install it. The dailies never use
+All of them but Goworów and Spalona (Free Practice for now) can be used in rallies, championships, cups, 1V1s, custom events and
+time trials, which get a Rally Weekend set up on them. DRIVE on an event that needs a track you don't have offers to install it. The dailies never use
 community tracks, since not everyone has them.
 
 Test builds also get stages made from the player's own copy of WRC Generations (through Albert Palahí's Stage
@@ -40,6 +41,11 @@ installs, and starts it again):
   and SHA-256.
 - **Kits** (Lousã) are built on the PC with the maker's own script, which reads your game and needs about 15 GB of
   temporary space while it runs.
+
+- **Stage files** (Goworów, Spalona) are `.tcacr` files: the stage's shape, textures and notes, not the game's packages. The app
+  builds the stage on your PC (`tcstage.py`, 5 to 10 minutes, about 12 GB of memory for a long one) from it and your own copy of
+  the game, with the stage builder in `tools/stagebuilder`, which it downloads once. The catalogue names the id the stage gets
+  (`package.tcacr`). A `.tcacr` of your own, dropped on MY MODS, is built the same way.
 
 Every download is checked against its SHA-256 before anything is copied. The game's containers go into
 `acr\Content\Paks\~mods`, and the app records exactly what it put there in `~mods\ACRDaily-community.json`, so REMOVE

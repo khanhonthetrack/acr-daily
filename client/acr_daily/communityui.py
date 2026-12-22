@@ -34,7 +34,7 @@ import webbrowser
 from tkinter import messagebox, ttk
 
 from . import (community, liveries, photos, rallyweekend, saveslot, settings, stagecalendars, stageexport, stagelist,
-               stageswitch, tiles)
+               stageswitch, tcstage, tiles)
 from .i18n import N_, _, n_
 
 CATEGORIES = (('tracks', _('TRACKS')), ('cars', _('CARS')), ('liveries', _('LIVERIES')))
@@ -844,7 +844,7 @@ class CommunityUI:
         last = [None]
         # its steps: downloading, building it on this PC (a package made from the player's own game files: manifest
         # 'assemble'), putting it into the game; each with how far it is (the words and a bar on the card)
-        steps = 3 if man.get('assemble') or man.get('kit') else 2
+        steps = 3 if man.get('assemble') or man.get('kit') or man.get('tcacr') else 2
         if self._community_cancel is None:
             self._community_cancel = {}
         cancel_ev = self._community_cancel[it['id']] = _Event()
@@ -967,7 +967,7 @@ class CommunityUI:
                 pass
         ui = _c().ui
         last = [None]
-        steps = 3 if man.get('assemble') or man.get('kit') else 2
+        steps = 3 if man.get('assemble') or man.get('kit') or man.get('tcacr') else 2
 
         def say(n, what, frac):
             pct = int(100 * min(1.0, max(0.0, frac)))
@@ -1564,6 +1564,8 @@ class CommunityUI:
         stages = tuple(p for g in shown for p in SET_NAMES.get(g, ()))
         presets = tuple(p for g in shown if g != 'sando' and (g not in stagecalendars.PACKS or stagecalendars.present(game, g))
                         for p in SET_NAMES.get(g, ()))
+        if 'tcacr' in shown:                            # (the stages made here from .tcacr files, tcstage.py: no calendars)
+            stages += tuple(tcstage.installed(game))
         if self._list_current(game):                    # (the calendars our one list adds: stagelist.OPEN, 14 Dec 2026)
             presets += tuple(set((settings.load().get(stagelist.LOCATIONS) or {}).values()))
         try:

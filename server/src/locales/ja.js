@@ -1,5 +1,11 @@
 // ja: the website's and the API's words (tools/i18n/extract.py check). English -> ja.
 export default {
+ "Marcin Steblej · 14.5 km · tarmac · Poland": "Marcin Steblej · 14.5 km · ターマック · ポーランド",
+ "Marcin Steblej · 26.5 km · gravel · Poland": "Marcin Steblej · 26.5 km · グラベル · ポーランド",
+ "Marcin Steblej · 26.5 km · tarmac · Poland": "Marcin Steblej · 26.5 km · ターマック · ポーランド",
+ "Tarmac between fields and rows of poplars at Goworów, with a jump, crowds and pace notes. INSTALL opens its MEGA page: download it there, and the app builds the stage on your PC in 5 to 10 minutes. 16 GB of memory recommended.": "Goworówの畑とポプラ並木の間を走るターマック。ジャンプ、観客、ペースノートつき。「インストール」でMEGAのページが開きます。そこでダウンロードすると、アプリが5〜10分でPC上にステージを作ります。メモリ16 GB推奨。",
+ "Gravel through villages and forest at Spalona, by Nowa Bystrzyca, with crowds and pace notes. INSTALL opens its MEGA page: download it there, and the app builds the stage on your PC in 5 to 10 minutes. 16 GB of memory recommended.": "Nowa Bystrzyca近くのSpalona。村と森を抜けるグラベル。観客とペースノートつき。「インストール」でMEGAのページが開きます。そこでダウンロードすると、アプリが5〜10分でPC上にステージを作ります。メモリ16 GB推奨。",
+ "The 1983 version of Spalona, on tarmac: the same road, with crowds and pace notes. INSTALL opens its MEGA page: download it there, and the app builds the stage on your PC in 5 to 10 minutes. 16 GB of memory recommended.": "Spalonaの1983年版。同じ道をターマックで。観客とペースノートつき。「インストール」でMEGAのページが開きます。そこでダウンロードすると、アプリが5〜10分でPC上にステージを作ります。メモリ16 GB推奨。",
  "Rank": "ランク値",
  "Rank starts soon. Everyone starts at {0}.": "ランク値はまもなく始まります。全員 {0} からスタートします。",
  "No rank yet. Drive a ranked or World Rally Series session with {0} or more signed up. Everyone starts at {1}.": "ランク値はまだありません。{0} 人以上が登録したランク戦または World Rally Series のセッションを走ってください。全員 {1} からスタートします。",
@@ -18,7 +24,7 @@ export default {
  "DOWNLOADS has MY MODS: drop a mod's .zip, .7z or .rar on it and it goes into the game. ✕ takes it out again.": "「ダウンロード」に「マイ MOD」が追加されました。MOD の .zip、.7z、.rar をドロップするとゲームに入ります。✕ で取り除けます。",
  "Every mod has a dot, green, yellow or red, and the reason when something is wrong with it.": "どの MOD にも緑、黄、赤の印が付き、問題があれば理由も表示されます。",
  "PROBLEM REPORT, in MY MODS, saves a file with your mods and logs for whoever helps you, without your name or Steam id. Nothing is sent.": "「マイ MOD」の「問題レポート」は、手伝ってくれる人のために MOD とログをファイルに保存します。名前と Steam ID は含まれず、何も送信されません。",
- "COMMUNITY: Fafe and Ouninpohja by Balti Racing, and Laukaa by Lari Hoppula. 21 gravel stages in Portugal and Finland, up to 24 km.": "コミュニティ: Balti Racing の Fafe と Ouninpohja、Lari Hoppula の Laukaa。ポルトガルとフィンランドのグラベル21ステージ、最長 24 km。",
+ "COMMUNITY: 24 stages. Fafe and Ouninpohja by Balti Racing, Laukaa by Lari Hoppula, Goworów and Spalona in Poland by Marcin Steblej.": "コミュニティ：24ステージ。Balti RacingのFafeとOuninpohja、Lari HoppulaのLaukaa、Marcin SteblejのGoworówとSpalona（ポーランド）。",
  "Rallies, championships, cups, 1V1s and time trials can be set on Fafe, Ouninpohja and Laukaa, with their maps on satellite pictures.": "Fafe、Ouninpohja、Laukaa でラリー、選手権、カップ、1V1、タイムトライアルを開催できます。地図は衛星写真の上に表示されます。",
  "Balti Racing · 6 stages, up to 11.1 km · gravel · Portugal": "Balti Racing · 6ステージ、最長 11.1 km · グラベル · ポルトガル",
  "Balti Racing · 14 stages, up to 24 km · gravel · Finland": "Balti Racing · 14ステージ、最長 24 km · グラベル · フィンランド",

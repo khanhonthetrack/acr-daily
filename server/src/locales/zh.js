@@ -1,5 +1,11 @@
 // zh: the website's and the API's words (tools/i18n/extract.py check). English -> zh.
 export default {
+ "Marcin Steblej · 14.5 km · tarmac · Poland": "Marcin Steblej · 14.5 km · 柏油 · 波兰",
+ "Marcin Steblej · 26.5 km · gravel · Poland": "Marcin Steblej · 26.5 km · 砂石 · 波兰",
+ "Marcin Steblej · 26.5 km · tarmac · Poland": "Marcin Steblej · 26.5 km · 柏油 · 波兰",
+ "Tarmac between fields and rows of poplars at Goworów, with a jump, crowds and pace notes. INSTALL opens its MEGA page: download it there, and the app builds the stage on your PC in 5 to 10 minutes. 16 GB of memory recommended.": "Goworów 的柏油赛段，穿过田野和成排的白杨，有飞坡、观众和路书。点击“安装”会打开其 MEGA 页面：在那里下载，应用会在你的电脑上用 5 到 10 分钟构建赛段。建议 16 GB 内存。",
+ "Gravel through villages and forest at Spalona, by Nowa Bystrzyca, with crowds and pace notes. INSTALL opens its MEGA page: download it there, and the app builds the stage on your PC in 5 to 10 minutes. 16 GB of memory recommended.": "Nowa Bystrzyca 附近 Spalona 的砂石赛段，穿过村庄和森林，有观众和路书。点击“安装”会打开其 MEGA 页面：在那里下载，应用会在你的电脑上用 5 到 10 分钟构建赛段。建议 16 GB 内存。",
+ "The 1983 version of Spalona, on tarmac: the same road, with crowds and pace notes. INSTALL opens its MEGA page: download it there, and the app builds the stage on your PC in 5 to 10 minutes. 16 GB of memory recommended.": "Spalona 的 1983 年版本，柏油路面：同一条路，有观众和路书。点击“安装”会打开其 MEGA 页面：在那里下载，应用会在你的电脑上用 5 到 10 分钟构建赛段。建议 16 GB 内存。",
  "Rank": "排位分",
  "Rank starts soon. Everyone starts at {0}.": "排位分即将开始。所有人从 {0} 起步。",
  "No rank yet. Drive a ranked or World Rally Series session with {0} or more signed up. Everyone starts at {1}.": "还没有排位分。参加一场至少 {0} 人报名的排位赛或 World Rally Series 场次即可获得。所有人从 {1} 起步。",
@@ -18,7 +24,7 @@ export default {
  "DOWNLOADS has MY MODS: drop a mod's .zip, .7z or .rar on it and it goes into the game. ✕ takes it out again.": "“下载”新增“我的模组”：把模组的 .zip、.7z 或 .rar 拖进去即可放入游戏，✕ 可再次移除。",
  "Every mod has a dot, green, yellow or red, and the reason when something is wrong with it.": "每个模组都有绿、黄或红色圆点，出问题时会说明原因。",
  "PROBLEM REPORT, in MY MODS, saves a file with your mods and logs for whoever helps you, without your name or Steam id. Nothing is sent.": "“我的模组”中的“问题报告”会把你的模组和日志保存成文件，供帮助你的人查看，不含你的名字和 Steam ID，也不会发送任何内容。",
- "COMMUNITY: Fafe and Ouninpohja by Balti Racing, and Laukaa by Lari Hoppula. 21 gravel stages in Portugal and Finland, up to 24 km.": "社区：Balti Racing 的 Fafe 和 Ouninpohja，以及 Lari Hoppula 的 Laukaa。葡萄牙和芬兰的 21 条砂石赛段，最长 24 km。",
+ "COMMUNITY: 24 stages. Fafe and Ouninpohja by Balti Racing, Laukaa by Lari Hoppula, Goworów and Spalona in Poland by Marcin Steblej.": "社区：24 个赛段。Balti Racing 的 Fafe 和 Ouninpohja，Lari Hoppula 的 Laukaa，Marcin Steblej 的波兰赛段 Goworów 和 Spalona。",
  "Rallies, championships, cups, 1V1s and time trials can be set on Fafe, Ouninpohja and Laukaa, with their maps on satellite pictures.": "拉力赛、锦标赛、杯赛、1V1 和计时赛都可以在 Fafe、Ouninpohja 和 Laukaa 上举办，地图显示在卫星图像上。",
  "Balti Racing · 6 stages, up to 11.1 km · gravel · Portugal": "Balti Racing · 6 条赛段，最长 11.1 km · 砂石 · 葡萄牙",
  "Balti Racing · 14 stages, up to 24 km · gravel · Finland": "Balti Racing · 14 条赛段，最长 24 km · 砂石 · 芬兰",

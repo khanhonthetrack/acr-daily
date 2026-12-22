@@ -55,7 +55,9 @@ class Mods:
         by = {str(x['id']): x for x in items}
         self.health = {k: modhealth.item(game, by[k], rec, build, switch, notes)
                        for k, rec in community.installed(game).items() if k in by}
-        self.rows = modhealth.others(game, notes, items)
+        rows = modhealth.others(game, notes, items)
+        self.health.update({x['item']: (x['state'], x['why']) for x in rows if x['item']})
+        self.rows = [x for x in rows if not x['item']]
 
     # ---- a mod put in
     def add(self, paths):
