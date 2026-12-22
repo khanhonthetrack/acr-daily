@@ -71,7 +71,7 @@ export function liveriesPage(env) {
   const mb = (LIVERY.maxShotBytes / 1e6).toFixed(1);
   return shell(t('Liveries') + ' · ACR Daily', `${CSS}
   <div class="top"><div class="kick">ACR Daily · ${t('community')}</div><h1>${t('Liveries')}</h1>
-  <p class="note">${t('Liveries painted by the drivers, ready to put on your car. Pick the car, look at the previews, download and rate them. The ACR Daily app puts one into the game in one click: <b>COMMUNITY › LIVERIES</b>.')}</p>
+  <p class="note">${t('Liveries painted by the drivers, ready to put on your car. Pick the car, look at the previews, download and rate them. The ACR Daily app puts one into the game in one click: <b>DOWNLOADS › LIVERIES</b>.')}</p>
   <div class="lv-top"><a class="btn" href="#send">${t('Publish your livery')}</a>
     <a class="btn ghost" href="${LIVERY_TOOL}" target="_blank" rel="noopener">${t('Get ACR Livery Tool')}</a></div></div>
 
@@ -81,7 +81,7 @@ export function liveriesPage(env) {
   </div>
   <div id="list"><div class="empty">${t('Loading…')}</div></div>
 
-  <div class="howto">${t("<b>To put one into the game by hand:</b> unzip it into the car's folder in {0}, one folder per livery (the game takes {1} a car at most). The game sees a new livery when it starts. <b>With the ACR Daily app:</b> COMMUNITY › LIVERIES › INSTALL does it for you (where the link gives the zip itself: a GitHub release, Dropbox, Google Drive) and takes it out again.", `<code>${esc(LIVERIES_DIR)}\\&lt;car&gt;\\</code>`, LIVERY.perCar)}</div>
+  <div class="howto">${t("<b>To put one into the game by hand:</b> unzip it into the car's folder in {0}, one folder per livery (the game takes {1} a car at most). The game sees a new livery when it starts. <b>With the ACR Daily app:</b> DOWNLOADS › LIVERIES › INSTALL does it for you (where the link gives the zip itself: a GitHub release, Dropbox, Google Drive) and takes it out again.", `<code>${esc(LIVERIES_DIR)}\\&lt;car&gt;\\</code>`, LIVERY.perCar)}</div>
 
   <h2 id="send">${t('Publish your livery')}</h2>
   <p class="note">${t('The file stays where you uploaded it: here goes its card, with your preview and the link. It shows once the admin has published it, and you are told in your inbox.')}</p>
@@ -150,7 +150,7 @@ export function liveriesPage(env) {
       fl.onclick=function(){if(!ME){location.href=signin();return}fl.disabled=true;
         api('/api/liveries/'+l.id+'/flag',{}).then(function(){fl.textContent=${tq('Reported, thanks: we will look into it.')}},function(e){fl.disabled=false;alert(e.message)})};
       f2.appendChild(fl);
-      if(l.direct){var ap=el('span','badge app',${tq('App installs it')});ap.title=${tq('The ACR Daily app puts it into the game in one click: COMMUNITY › LIVERIES')};f2.appendChild(ap)}
+      if(l.direct){var ap=el('span','badge app',${tq('App installs it')});ap.title=${tq('The ACR Daily app puts it into the game in one click: DOWNLOADS › LIVERIES')};f2.appendChild(ap)}
       bd.appendChild(f2)}
     else{f.appendChild(el('span','s',${tq('Shown only: the author has not shared the file')}));bd.appendChild(f)}
     c.appendChild(bd);return c}

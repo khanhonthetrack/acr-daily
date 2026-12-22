@@ -61,7 +61,7 @@ export function setupsPage() {
   const L = { any: t('Any stage'), all: t('All cars'), none: t('No setups for that yet.'), votes: t('votes'),
     downloads: t('downloads'), by: t('by'), search: t('Search a name or a driver'), top: t('Best voted'), new: t('Newest') };
   const body = `<div class="lbl">${esc(t('Community'))}</div><h1>${esc(t('Setups'))}</h1>
-<p>${esc(t('Car setups shared by the drivers. In the game: ACR DAILY › COMMUNITY › SETUPS, then USE puts one on your car for DRIVE.'))}</p>
+<p>${esc(t('Car setups shared by the drivers. In the app: DOWNLOADS › SETUPS, then LOAD ON MY CAR puts one on your car for DRIVE.'))}</p>
 <div class="bar"><select id="car"><option value="">${esc(L.all)}</option></select>
 <select id="sort"><option value="top">${esc(L.top)}</option><option value="new">${esc(L.new)}</option></select>
 <input id="q" placeholder="${esc(L.search)}"></div><div id="list" class="empty">…</div>`;
@@ -80,7 +80,7 @@ document.getElementById('q').addEventListener('input',function(){clearTimeout(tm
 export function setupPage(code) {
   const L = { any: t('Any stage'), gone: t('No such setup.'), votes: t('votes'), downloads: t('downloads'), by: t('by'),
     download: t('DOWNLOAD THE FILE'), copy: t('COPY LINK'), copied: t('COPIED'), vote: t('VOTE'), voted: t('VOTED'),
-    ingame: t('In the game: ACR DAILY › COMMUNITY › SETUPS › OPEN A CODE:'), settings: t('Settings'), priv: t('Private: only people with this link see it.') };
+    ingame: t('In the app: DOWNLOADS › SETUPS › OPEN A CODE:'), settings: t('Settings'), priv: t('Private: only people with this link see it.') };
   const body = `<div id="s" class="empty">…</div>`;
   const script = `var L=${JSON.stringify(L)},code=${JSON.stringify(code)};${STAGE_JS}
 function e(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}

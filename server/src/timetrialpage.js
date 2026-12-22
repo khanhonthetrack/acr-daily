@@ -80,7 +80,7 @@ export function timeTrialPage(env, opts = {}) {
       else li(el('b',null,${tq('Private')}),${tq(': only people with this link see this page, and only the newest app shows its stages.')});
       li(el('b',null,${tq('As many runs as you like')}),${tq(": after each run, leave the game's results screen (it saves your time there) and press DRIVE again. Only your best time counts; restarts and DNFs are not sent.")});
       li(el('b',null,${tq('Free')}),${tq(': no entry fee and no prizes. Sign in and drive.')});
-      if(t.stages.some(function(s){return s.requires}))li(el('b',null,${tq('Community tracks')}),${tq(": install them from the app's COMMUNITY page (one click), then DRIVE.")});
+      if(t.stages.some(function(s){return s.requires}))li(el('b',null,${tq('Community tracks')}),${tq(": install them from the app's DOWNLOADS page (one click), then DRIVE.")});
       fin(t,li);li(${tq('Everyone on a stage shows on its map live, as on the dailies. Not rated.')});return}
     li(el('b',null,${tq('Two stages a week')}),${tq(", new every Monday at 00:00 UTC, each with its car, weather and time of day. DRIVE in the app sets it up in the game as a one-stage Rally Weekend; the game's own stage time + penalty goes on the sheet.")});
     li(el('b',null,${tq('As many runs as you like')}),${tq(": after each run, leave the game's results screen (it saves your time there) and press DRIVE again. Only your best time counts; restarts and DNFs are not sent.")});
@@ -126,7 +126,7 @@ export function timeTrialPage(env, opts = {}) {
     var c=$('commn');if(c)c.textContent=(t.also||[]).length?String((t.also||[]).length):''}
   function community(t){var box=$('stages'),pages=t.also||[];$('also').innerHTML='';box.className='';
     $('kick').textContent=${tq('Time trial · community')};
-    $('note').innerHTML=${tq("Time trials on community stages (made by drivers, not in the game): install the stage from the app's <b>COMMUNITY</b> page in one click, then DRIVE from the <b>TIME TRIAL</b> tab. Your best time is the one on the sheet.")};
+    $('note').innerHTML=${tq("Time trials on community stages (made by drivers, not in the game): install the stage from the app's <b>DOWNLOADS</b> page in one click, then DRIVE from the <b>TIME TRIAL</b> tab. Your best time is the one on the sheet.")};
     var h=$('how');h.innerHTML='';[${tq('Each community time trial runs on its own dates, free, as many runs as you like.')},
       ${tq("Its stages show in the app's TIME TRIAL tab once the app is new enough (its page says from which version).")},
       ${tq('Everyone on a stage shows on its map live. Not rated.')}].forEach(function(x){h.appendChild(el('li',null,x))});
