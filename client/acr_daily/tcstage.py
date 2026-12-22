@@ -215,7 +215,9 @@ def builder_dir(place=None):
 
 
 # the builder, as the app downloads it once (tools/stagebuilder/build.ps1 makes it): GitHub's release of it
-BUILDER = {'id': 'stage-builder', 'version': '1', 'zipUrl': '', 'zip': {'size': 0, 'sha256': ''}}
+BUILDER = {'id': 'stage-builder', 'version': '1',
+           'zipUrl': 'https://github.com/khanhonthetrack/acr-daily/releases/download/stage-builder-v1/ACR-Daily-stage-builder-1.zip',
+           'zip': {'size': 45523986, 'sha256': '389b35aef74613804e35bf1cb1d6257880a321f89015e38f1b43e2c533bcb838'}}
 
 
 def fetch_builder(say=None, cancel=None):
