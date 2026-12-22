@@ -62,7 +62,7 @@ export const SURFACE = { Alsace: 'Tarmac', 'Monte Carlo': 'Tarmac', Wales: 'Grav
 const NAMED_PLACES = [['Costa Brava Rally', 'Costa Brava'], ['Côte d\'Opale', 'Côte d\'Opale'],
   ['Rallye du Touquet', 'Rallye du Touquet'], ['JAnVi Stages', 'JAnVi Stages'],
   ['World: Portugal', 'Portugal', 'Fafe'], ['World: Finland', 'Finland', 'Ouninpohja'],
-  ['Goworów', 'Poland'], ['Spalona 1983', 'Poland'], ['Spalona', 'Poland']];
+  ['Goworów Gravel', 'Poland'], ['Goworów', 'Poland'], ['Spalona 1983', 'Poland'], ['Spalona', 'Poland']];
 // (the same letters either way: "Côte d’Opale" with the typographic apostrophe; case as it comes)
 const placeKey = (s) => s.replace(/[’‘`´]/g, '\'').toLowerCase();
 

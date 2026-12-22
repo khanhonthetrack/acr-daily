@@ -77,6 +77,7 @@ RALLY_ALIAS = {'sweden': 'sweden-3', 'finland': 'balti-ouninpohja', 'world:-finl
 # the community stages' own photos: (how their stage ids start, the photo), the first that fits
 STAGE_PHOTOS = (('RSFafeFade', 'balti-fafe'), ('RSOuninpohjaFade', 'balti-ouninpohja'), ('RsgLaukaa', 'lari-laukaa'),
                 ('AcrXsVt99', 'acrp-goworow'), ('AcrXsVp53', 'acrp-spalona'), ('AcrXsYf39', 'acrp-spalona-1983'),
+                ('AcrXsLf27', 'acrp-goworow-gravel'),
                 ('FrencqWidehem', 'neyte-frencq-widehem'), ('CamiersLongvilliers', 'neyte-camiers-longvilliers'),
                 ('BernieullesRollez', 'neyte-bernieulles-rollez'), ('Crequy', 'seby31-crequy'),
                 ('Fafe', 'janvi-demo'), ('Bassacutena', 'janvi-demo'), ('Bessenay', 'janvi-demo'), ('Ouninpohja', 'janvi-demo'),

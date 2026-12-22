@@ -376,6 +376,7 @@ const PALAHI_TOSSA = {
 // (leagues.js eventAppOf: an older app is refused with 426 before it sets up a rally it can't). Not game-tested yet.
 const OVERTAKE = 'https://www.overtake.gg/downloads/';
 const OPEN_LIST_APP = '0.2.16';
+const TCACR_FILE_APP = '0.2.27';               // (a download that is the .tcacr itself, client community.build_stage; DRIVE knows them)
 const MAPS22_APP = '0.2.26';                   // (Fafe, Ouninpohja, Laukaa: client stagelist.OPEN's balti and laukaa)
 const UNOFFICIAL = 'Unofficial mod, not affiliated with Kunos Simulazioni, Supernova Games Studios or 505 Games.';
 
@@ -729,10 +730,10 @@ const LARI_LAUKAA = {
 const STEBLEJ_CREDITS = 'By Marcin Steblej (AssettoCorsa RallyPoland), downloaded from their MEGA. Made with TreCorsa. Built on '
   + 'your PC with ACR Extra Stages\' builder (cherrymcgerry), CUE4Parse (FabianFG) and retoc (Truman Kilen and Archengius). '
   + 'The host level, the plants and the crowds are the game\'s own, from your copy of it.';
-const steblej = (id, name, km, surface, about, tcacr, file, mega) => ({
+const steblej = (id, name, km, surface, about, tcacr, file, mega, app = MAPS22_APP) => ({
   id: `acrp-${id}`,
   kind: 'track',
-  minApp: MAPS22_APP,                          // (the first app that builds a .tcacr)
+  minApp: app,                                 // (the first app that builds it)
   name,
   subtitle: `Marcin Steblej · ${km} km · ${surface.toLowerCase()} · Poland`,
   description: `${about} INSTALL opens its MEGA page: download it there, and the app builds the stage on your PC in 5 to 10 `
@@ -761,6 +762,9 @@ const STEBLEJ_ITEMS = [
   steblej('spalona-1983', 'Spalona 1983', '26.5', 'Tarmac', 'The 1983 version of Spalona, on tarmac: the same road, with crowds '
     + 'and pace notes.', 'AcrXsYf39x7e508d3a', { name: 'acrp_spalona_acr_tarmac (3).rar', size: 1072070740,
     sha256: '94f9cf501af6cf02a5e8101c00ae321bc3c8e6f4c57bf02723ea0e71848f4d90' }, 'TK5lwb7Q#bDdpE74zMjHXTT0ihf1vZ5OwFN0XA3xpMv3_k0ePTMc'),
+  steblej('goworow-gravel', 'Goworów Gravel', '14.5', 'Gravel', 'The road of Goworów on gravel, between fields and rows of trees, with '
+    + 'pace notes.', 'AcrXsLf27xd53532de', { name: 'acrp_goworow_acr_grawel (5).tcacr', size: 2120312401,
+    sha256: '0f77a221ff94e7d0d91ed2df1a6a93e18613a2ceb5926c447bf2b112a2bc1da1' }, 'MEGA_LINK_NEEDED', TCACR_FILE_APP),
 ];
 
 export const COMMUNITY = [

@@ -45,7 +45,7 @@ TARMAC = ('TarmacSoft', 'TarmacMedium', 'TarmacHard', 'TarmacWet')
 WINTER = TARMAC + ('TarmacWinter', 'TarmacSnow')
 SNOW = ('FullSnow',)
 BY_RALLY = {'wales': GRAVEL, 'greece': GRAVEL, 'portugal': GRAVEL, 'chile': GRAVEL, 'kenya': GRAVEL, 'finland': GRAVEL,
-            'goworów': TARMAC, 'spalona 1983': TARMAC, 'spalona': GRAVEL,      # (the longer name first)
+            'goworów gravel': GRAVEL, 'goworów': TARMAC, 'spalona 1983': TARMAC, 'spalona': GRAVEL,      # (the longer name first)
             'alsace': TARMAC, 'london': TARMAC, 'monte carlo': WINTER, 'sweden': SNOW}
 NAMES = {'GravelSoft': _('Soft'), 'GravelMedium': _('Medium'), 'GravelHard': _('Hard'), 'TarmacSoft': _('Soft'),
          'TarmacMedium': _('Medium'), 'TarmacHard': _('Hard'), 'TarmacWet': _('Wet'), 'TarmacWinter': _('Winter'),

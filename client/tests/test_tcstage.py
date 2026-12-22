@@ -206,6 +206,13 @@ class Tcacr(Game):
         self.assertEqual(sorted(ts.installed(self.game)), [j])
         self.assertTrue(cm.uninstall(self.game, 'spalona'))
         self.assertEqual(os.listdir(self.mods), [])
+        # a download that is the .tcacr itself, kept under another name (Goworów Gravel, 22 Dec 2026)
+        bare = os.path.join(self.tmp, 'kept.zip')
+        os.replace(self.tcacr('three.tcacr', name='Bare'), bare)
+        k = ts.about(bare)['id']
+        cm.install(self.game, dict(man, tcacr=k), bare)
+        self.assertEqual(sorted(ts.installed(self.game)), [k])
+        self.assertTrue(cm.uninstall(self.game, 'spalona'))
         for bad in ('../x', 'AcrXsVp53x', ''):
             with self.assertRaises(cm.CommunityError):
                 cm.manifest(dict(it, package=dict(it['package'], tcacr=bad)))
