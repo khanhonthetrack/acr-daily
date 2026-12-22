@@ -7,6 +7,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { leaguesApi } from '../src/leaguesapi.js';
 import { careerApi, careerLeagues, careerTick, makeSeason, settleRound } from '../src/career.js';
+import { CARS } from '../src/cars.js';
 import { CARDS, CAREER, CHAMPS, carsOfChamp, carTier, guidePrice, historicOf, offerPay, PACK_CARS, PACKS, PRICES, recoveryOf, rentPrice, seasonAt, seeded,
   serviceRate, sideCalendar, TIERS } from '../src/careerdata.js';
 import { buyPack, chance, drawCar, drawPack } from '../src/careerpacks.js';
@@ -110,7 +111,7 @@ test('a pack gives back less than it costs on average, in every tier: never a wa
     const fair = offerPay('fair', t.id), hist = carsOfChamp(historicOf(t.id).key);
     // (every card at its most, the car at what the house pays for it at once)
     const worth = (c) => ({ cash: c.amount, garage: c.left, dealer: c.left, service: c.left * serviceRate(t.id), truck: recoveryOf(t.id),
-      borrow: hist.reduce((a, x) => a + rentPrice(x.id), 0) / hist.length, contract: c.left * c.pct / 100 * (fair.finish + (fair.target + fair.rival) / 2),
+      borrow: hist.reduce((a, x) => a + rentPrice(x.id, t.id), 0) / hist.length, contract: c.left * c.pct / 100 * (fair.finish + (fair.target + fair.rival) / 2),
       car: c.kind === 'car' ? guidePrice(c) * 0.6 : 0 })[c.kind];
     for (const p of PACKS) {
       let sum = 0;
@@ -288,15 +289,15 @@ test('a historic car borrowed for nothing with a card, once', async () => {
   const s = seasonAt(NOW);
   await makeSeason(env, s, NOW);
   await begin(env, db, ANN, -5000);                     // (no money at all)
-  await ok(career(env, ANN, '/api/career/car/borrow', { car: 'MiniCooperS1275' }));
-  const x = sideCalendar(s)[0], open = x.opens + H;
+  const x = sideCalendar(s, 0)[0], open = x.opens + H;
+  await ok(career(env, ANN, '/api/career/car/borrow', { car: x.car }));
   await makeSides(env, s, x.opens - 6 * DAY, await careerLeagues(env, NOW));
   const ev = db.prepare("SELECT event_id FROM career_rounds WHERE kind = 'side' AND side = ? AND champ = 'rookie-m'").get(x.kind).event_id;
   const look = async () => (await ok(league(env, ANN, '/api/me/events', null, open))).events.find((e) => e.id === ev).budget;
-  assert.deepEqual([(await look()).canEnter, (await look()).fee], [false, 1400]);
+  assert.deepEqual([(await look()).canEnter, (await look()).fee], [false, rentPrice(x.car, 'rookie')]);
   const card = perk(db, ANN, 'borrow', 100, 1);
   assert.deepEqual([(await look()).canEnter, (await look()).fee], [true, 0]);
-  await ok(league(env, ANN, `/api/events/${ev}/start`, { car: 'Mini Cooper S 1275', at: open }, open));
+  await ok(league(env, ANN, `/api/events/${ev}/start`, { car: CARS.find((c) => c.id === x.car).name, at: open }, open));
   assert.deepEqual([left(db, card), money(db, ANN)], [0, 0]);
 });
 
@@ -335,7 +336,7 @@ test('two requests at once (a double click): one purchase, one bid, one sale, on
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM career_ledger WHERE steam_id = ? AND kind = 'sale'").get(ANN).n, 1);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM career_auctions WHERE car_id = ? AND state = 'open'").get(mini).n, 1, 'the house puts it up once');
   // a borrowed car
-  r = await twice('/api/career/car/borrow', { car: 'MiniCooperS1275' });
+  r = await twice('/api/career/car/borrow', { car: sideCalendar(seasonAt(NOW), 0)[0].car });
   assert.deepEqual(r.map((x) => x.status).sort(), [200, 409]);
   // two lots bid on with the same money
   await makeSeason(env, seasonAt(NOW, CAREER.epoch), NOW);

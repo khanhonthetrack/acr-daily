@@ -36,7 +36,7 @@ test('the page: the ladder, the season\'s five rallies, the route, the garage, t
   // ROAD TO PRO: best 4 of 5, the Finale's points, groups, the sponsor market, the press, the calendar buttons
   assert.match(body, /Your best 4 of 5 results count/);
   assert.match(body, /1\.5x points: 90 for the win, 15 for the fastest/);
-  assert.match(body, /Groups of 30, made by driver rating/);
+  assert.match(body, /Groups of 30, made by the daily ranking/);
   assert.match(body, /P19 or better.*P14 or better.*P9 or better/s, 'the three offers');
   assert.match(body, /Your money can't go below zero/);
   assert.match(body, /the top 5 of each group go up and the bottom 10 go down/);
@@ -123,7 +123,7 @@ test('the preseason on /career: the New Year Warm-Up, its badge, its days and st
 test('/career in tabs: each tab its panel, the preseason first while it runs; the packs in their own art', () => {
   const pre = careerPage({}, Date.UTC(2026, 11, 21, 20), true);
   const tabs = [...pre.matchAll(/class="ctab[^"]*" href="#(\w+)" data-k="\1"/g)].map((m) => m[1]);
-  assert.deepEqual(tabs, ['pre', 'season', 'ladder', 'rules', 'sponsor', 'money', 'dealer', 'packs', 'auction', 'standings']);
+  assert.deepEqual(tabs, ['pre', 'season', 'ladder', 'rules', 'sponsor', 'money', 'dealer', 'packs', 'auction', 'standings', 'about']);
   for (const k of tabs) assert.match(pre, new RegExp(`<div class="tp" id="t-${k}">`), k);
   assert.deepEqual([...careerPage({}, CAREER.epoch + 3600000, true).matchAll(/class="ctab[^"]*" href="#(\w+)"/g)].map((m) => m[1])[0], 'season', 'no preseason tab once Season 1 starts');
   for (const p of ['bronze', 'silver', 'gold']) assert.match(pre, new RegExp(`/careerart/packs/pack-${p}\\.png`), p);

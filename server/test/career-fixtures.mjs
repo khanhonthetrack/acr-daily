@@ -38,7 +38,7 @@ const out = process.argv[2];
 fs.mkdirSync(out, { recursive: true });
 const save = (n, o) => fs.writeFileSync(`${out}/${n}.json`, JSON.stringify(o, null, 1));
 await makeSeason(env, seasonAt(NOW), NOW);
-save('none', await call('c', D[0], '/api/career', null, NOW));
+save('none', await call('c', null, '/api/career', null, NOW));   // (signed out: the rules only; signed in, a career begins by itself)
 medal(D[0], rookie.tests);
 let o = await call('c', D[0], '/api/career/start', {}, NOW);
 save('started', o);
@@ -119,6 +119,7 @@ save('standings', await call('c', D[0], `/api/career/standings?champ=${mid.me.ch
   }
   save('preseason', await call2('c', D[0], '/api/career', null, PRE + H));
   save('preseason-events', (await call2('l', D[0], '/api/me/events', null, PRE + H)).events.filter((e) => e.career).slice(0, 1));
-  await careerTick(genv, pe.closes + H);
-  save('preseason-settled', await call2('c', D[1], '/api/career', null, pe.closes + 2 * H));
+  // (settled at 00:35, in the hour before the first season)
+  await careerTick(genv, pe.closes + 35 * 60000);
+  save('preseason-settled', await call2('c', D[1], '/api/career', null, pe.closes + 40 * 60000));
 }

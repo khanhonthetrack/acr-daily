@@ -28,6 +28,7 @@ class SubTabs(unittest.TestCase):
         on = [b for b in bs if b.get('bg') == k.WHITE]
         self.assertEqual(len(on), 1)
         self.assertEqual(on[0].get('fg'), k.BG, 'dark letters on white')
+        self.assertEqual(on[0].get('foc'), k.PICK_FOC, 'and with the focus on it: never dark on dark')
         for b in bs:
             if b is not on[0]:
                 self.assertNotEqual(b.get('bg'), k.WHITE)

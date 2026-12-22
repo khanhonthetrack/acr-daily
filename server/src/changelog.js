@@ -81,10 +81,10 @@ export const CHANGELOG = [
     changes: [
       NEW(N_("CAREER's preseason: the New Year Warm-Up, 8 stages in Sweden, Alsace and Greece until 1 January, in a Peugeot 208 Rally4 lent for it, repairs free.")),
       NEW(N_("The Warm-Up pays for finishing, for your place and for the Power Stage. Find it on HOME's CAREER tile, or in RALLIES.")),
-      NEW(N_("HOME has a CAREER tile with two parts: Road to Pro and Licences. PRACTICE is now SCHOOL and opens the school's page directly.")),
+      NEW(N_("CAREER has its own tab in the top menu, with two parts: Road to Pro and Licences. PRACTICE is now SCHOOL and opens the school's page directly.")),
       NEW(N_("CAREER's shops are open: the DEALER, bronze, silver and gold packs, the AUCTION HOUSE and your GARAGE.")),
       NEW(N_("Your licence medals pay career money, the ones you already have included.")),
-      NOTE(N_("Season 1 starts on 5 January. Your start money comes then: €25,000 in Rookie, more if your driver rating places you higher.")),
+      NOTE(N_("Season 1 starts by itself on 1 January, 01:00 UTC, with everyone in it. The daily ranking sets your tier and start money. CAREER's ABOUT tab explains it.")),
       BETTER(N_("RALLIES: an event in several countries shows its first country's photo, and Sweden's events have their photo again.")),
       NEW(N_("COMMUNITY: Fafe and Ouninpohja by Balti Racing, and Laukaa by Lari Hoppula. 21 gravel stages in Portugal and Finland, up to 24 km.")),
       NEW(N_("Rallies, championships, cups, 1V1s and time trials can be set on Fafe, Ouninpohja and Laukaa, with their maps on satellite pictures.")),

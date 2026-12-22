@@ -144,7 +144,7 @@ import { isEmailId, linkSteam } from './accounts.js';
 import { mailOn } from './mail.js';
 import { actingFor, cleanCode, partyApi, partyTick, seatGate } from './party.js';
 import { partyPage } from './partypage.js';
-import { careerApi, careerTick } from './career.js';
+import { careerAlone, careerApi, careerDue, careerTick } from './career.js';
 import { licencesPage } from './licencespage.js';
 import { careerPage, careerSoonPage } from './careerpage.js';
 import { careerCalendar } from './careercal.js';
@@ -2471,6 +2471,11 @@ export default {
   // traces (trimTraces)
   async scheduled(event, env, ctx) {
     const t = event.scheduledTime, at = new Date(t);
+    // (the career's opening and its weeks' turns: a run of its own, the rest with the next one)
+    if (careerOn(env, t) && careerAlone(env, t)) {
+      ctx.waitUntil(careerTick(env, t).catch((e) => console.error('career', e)));
+      return;
+    }
     ctx.waitUntil(env.DB.batch([env.DB.prepare('DELETE FROM live WHERE updated < ?').bind(t - 2 * 60000),
       env.DB.prepare('DELETE FROM event_live WHERE updated < ?').bind(t - 2 * 60000),   // (the league events' too: one query)
       env.DB.prepare('DELETE FROM tt_live WHERE updated < ?').bind(t - 2 * 60000)])     // (and the time trial's)
@@ -2528,9 +2533,10 @@ export default {
       ctx.waitUntil(achievementsTick(env, t).catch((e) => console.error('achievements', e)));
       // events with real-world weather: looked up a few hours before they open (src/realweather.js)
       ctx.waitUntil(realWeatherTick(env, t).catch((e) => console.error('real weather', e)));
-      // CAREER (CAREER_FROM): the season's rounds made, closed rounds settled, a season ended, a week's jobs (src/career.js)
-      if (careerOn(env, t)) ctx.waitUntil(careerTick(env, t).catch((e) => console.error('career', e)));
     }
+    // CAREER (CAREER_FROM): the season's rounds made, closed rounds settled, a season ended, a week's jobs (src/career.js);
+    // every 10 minutes, every 5 in the hour it opens
+    if (careerOn(env, t) && careerDue(env, t)) ctx.waitUntil(careerTick(env, t).catch((e) => console.error('career', e)));
     // the leagues' own Discord channels: an event opened, 24 hours left, its results (src/leaguesapi.js)
     ctx.waitUntil(leagueDiscordTick(env, t).catch((e) => console.error('league discord', e)));
     // and their own websites: each closed event's results as JSON (src/sitehooks.js), read from the public API

@@ -6,8 +6,8 @@ money; the sponsor picked there once a season), STANDINGS (any championship, any
 each part's life and its price, the money), DEALER (its new cars' numbered runs), PACKS (for fun) and AUCTION HOUSE (used
 cars as they are, to buy and to sell); the two shops with filters, a sort, a page for each car or lot, and a watchlist of
 car models (the user, 22 Dec 2026). Reached from NEXT RALLY: the CALENDAR (the 13 weeks, the side events, the feed for
-Google Calendar and Outlook) and the PRESS (interviews, for fun). Before a career: the ladder (a pyramid of groups of 30),
-and the way in: no licence needed.
+Google Calendar and Outlook) and the PRESS (interviews, for fun). ABOUT, the last tab: how all of it works. Everyone has a
+career (the user, 22 Dec 2026): it begins by itself, no licence needed.
 
 The look (the user, 7 Dec 2026: "put some effort in graphics ... Images for sponsors, nice looking modern 2026 menu"):
 LICENCES' black and white with hard edges and big numbers, the rally's photo behind, the game's own pictures of the
@@ -21,7 +21,7 @@ from . import ig_packs, ingamekit
 from .career import eur, part_name
 from .i18n import _
 from .ingamekit import (ACC, ACC_TEXT, BAD, BG, FG2, GOOD, LINE2, MUTED, PANEL, PANEL2, SLOW, SOFT, WHITE, box, btn,
-                        col, empty, img, kicker, line_row, link, picture, primary, quiet, sheet, size, sp, stack,
+                        col, empty, fit, img, kicker, line_row, link, picture, primary, quiet, sheet, size, sp, stack,
                         tab_id, tabs, txt)
 
 TAB = 'career'
@@ -265,7 +265,7 @@ def hero(ig, d, subs, on, sub=None):
         if pic else None
     colour = TIER_C.get(me.get('tier'), ACC)
     from . import ig_career
-    if ig_career.preseason_on(ig.app) and not ig_career.ROAD_TO_PRO:   # (no championship yet: the Warm-Up and the money)
+    if ig_career.preseason_on(ig.app):           # (no championship yet: the Warm-Up and the money)
         ps = d.get('preseason') or {}
         res = ps.get('me') or {}
         held = me.get('held') or 0
@@ -306,63 +306,72 @@ def hero(ig, d, subs, on, sub=None):
     return col(top, tabs(tab_id(TAB, 'sub'), subs, on, pad=[0, 12, 0, 16]))
 
 
-# ---------------------------------------------------------------------- before a career
-def start_page(ig, d, subs):
+# ---------------------------------------------------------------------- ABOUT
+def about(ig, d):
+    """ABOUT: how CAREER works, all of it (the user, 22 Dec 2026: "this page would explain everything"): the ladder of five
+    tiers, then a card for each part, in the order a driver meets them."""
     rules = d.get('rules') or {}
+    econ, me = rules.get('econ') or {}, d.get('me') or {}
+    early = (d.get('now') or 0) < (d.get('epoch') or 0)
     champs = {c['key']: c for c in rules.get('champs') or []}
-    pic = picture('leagues', PAGE_W, 300, fade=False)
-    back = img(pic, PAGE_W, 300) if pic else size(box(None, bg=BLACK), w=PAGE_W, h=300)
+    pic = picture('leagues', PAGE_W, 210, fade=False)
+    back = img(pic, PAGE_W, 210) if pic else size(box(None, bg=BLACK), w=PAGE_W, h=210)
     words = col(txt(_('CAREER'), 16, 'bold', ACC_TEXT, sp=240),
-                txt(_('ROAD TO PRO'), 76, 'bold', WHITE, sh=True),
+                txt(_('ROAD TO PRO'), 64, 'bold', WHITE, sh=True),
                 txt(_('FIVE EVENTS A SEASON  ·  BEST FOUR COUNT'), 18, 'bold', SOFT, sp=200, sh=True),
-                pad=[34, 44, 0, 0])
-    top = size(stack(back, size(box(None, bg=BLACK, a=0.66), w=PAGE_W, h=300), words), w=PAGE_W, h=300, pad=[0, 0, 0, 16])
-    # the ladder: five tiers, a championship each and its groups, the stages they drive of the route, the historic class
-    # of its off weeks
-    hist = {h['tier']: h for h in rules.get('historic') or []}
+                pad=[34, 26, 0, 0])
+    top = size(stack(back, size(box(None, bg=BLACK, a=0.66), w=PAGE_W, h=210), words), w=PAGE_W, h=210, pad=[0, 0, 0, 16])
+    # the ladder: five tiers, a championship each and its groups, the stages they drive of the route, what they start with
+    n, gap = len(rules.get('tiers') or []) or 5, 14
+    w = (PAGE_W - (n - 1) * gap) // n
     ladder = []
     for i, t in enumerate(rules.get('tiers') or []):
         colour = TIER_C.get(t['id'], ACC)
         c = champs.get('%s-m' % t['id'], {})
-        h = hist.get(t['id']) or {}
-        sides = [col(logo('champ', c.get('key'), 318) or txt(c.get('name', '').upper(), 20, 'bold', WHITE),
-                     txt(', '.join(x['name'] for x in c.get('cars') or []) or ', '.join(c.get('classes') or []),
-                         14, 'medium', MUTED, wrap=True, pad=[0, 2, 0, 6])),
-                 kicker(_n(t['groups'], _('%d group of 30'), _('%d groups of 30')) if t.get('groups') else _('everyone else, groups of 30'), fg=colour),
-                 txt(_('Off weeks: %s') % (h.get('name') or ''), 14, 'semi', SOFT, wrap=True, pad=[0, 6, 0, 0])]
+        mine = me.get('tier') == t['id'] and not early
         ladder.append(size(box(col(row(txt('%d' % (i + 1), 44, 'bold', colour), sp(12),
                                        col(txt(t['name'].upper(), 22, 'bold', WHITE, sp=120),
                                            kicker(_('%d stages') % (t.get('stages') or 0) + '  ·  ' + _days(t.get('days')), fg=colour)),
-                                       va='c'),
-                                   sp(h=10), *sides),
-                               bg=PANEL, ol=LINE2, p=[16, 14, 16, 16]),
-                           w=356, pad=[0 if i == 0 else 15, 0, 0, 0]))
-    how = [_('A season is 13 weeks: four rallies of two weeks each, then the Season Finale in week 12. The Finale pays double prize money and 1.5x points. Your best 4 results of 5 count.'),
-           _('Each rally has 20 stages. Rookie drives the first 8, Club 12, National 16, Continental 18 and World all 20.'),
-           _('A win is 60 points, P10 is 22 and P30 is 1. The ten fastest on the Power Stage get 10 to 1 points. You race in a group of 30. At the end of the season the top 5 go up a tier and the bottom 10 go down. If you drive no rally, you go down.'),
-           _('You start in Rookie with %s. When the career opens, drivers are placed in a tier by driver rating. Pick a sponsor for the season: it pays you for reaching a target and for beating a rival at each rally. Damage stays on your car until you repair it. Your money can\'t go below zero.') % eur(rules.get('startMoney'))]
-    rm = champs.get('rookie-m', {})
-
-    def way(c):
-        cars = ', '.join(x['name'] for x in c.get('cars') or [])
-        face = col(logo('champ', c.get('key'), 330) or txt(c.get('name', '').upper(), 30, 'bold', WHITE),
-                   txt(cars, 15, 'medium', FG2, wrap=True, pad=[0, 4, 0, 10]),
-                   txt(_('START HERE  ›'), 18, 'bold', ACC_TEXT, sp=80))
-        return size(btn(tab_id(TAB, 'start', 'rookie'), c=face, bg=PANEL, hov=PANEL2, p=[22, 16, 22, 18], ol=LINE2, r=2), w=380,
-                    pad=[0, 0, 16, 0])
-    # (no licence needed to start: the user, 14 Dec 2026; every medal pays the career instead)
-    gate = _panel(_head(_('licences pay'), fg=ACC_TEXT),
-                  txt(_('YOUR MEDALS ARE WORTH %s') % eur((d.get('medals') or {}).get('money')), 26, 'bold', GOOD) if (d.get('medals') or {}).get('money') else None,
-                  txt(_('Every licence medal pays once, including those you already have: bronze %s, silver %s, gold %s. Higher licences pay more.')
-                      % tuple(eur(((rules.get('econ') or {}).get('licenceMedals') or {}).get(k)) for k in ('bronze', 'silver', 'gold')),
-                      17, 'semi', SOFT, wrap=True),
-                  row(sp(fill=1), quiet(tab_id(TAB, 'sub', 'licences'), _('LICENCES  ›'), sz=15), pad=[0, 8, 0, 0]),
-                  w=780, bg=PANEL2, pad=[0, 0, 0, 16])
-    return col(top, row(*ladder, va='t'), sp(h=18),
-               row(size(col(*[row(size(box(None, bg=ACC), w=4, h=18), sp(12), txt(x, 17, 'medium', SOFT, wrap=True, fill=1),
-                                  va='t', pad=[0, 0, 0, 12]) for x in how]), w=980), sp(40),
-                   col(gate, kicker(_('your first championship')), row(way(rm), pad=[0, 8, 0, 0], va='t')),
-                   va='t'))
+                                       sp(fill=1), chip(_('YOU'), fg=BG, bg=GOOD) if mine else None, va='c'),
+                                   sp(h=10),
+                                   logo('champ', c.get('key'), w - 36) or txt(c.get('name', '').upper(), 20, 'bold', WHITE),
+                                   txt(', '.join(x['name'] for x in c.get('cars') or []) or ', '.join(c.get('classes') or []),
+                                       14, 'medium', MUTED, wrap=True, pad=[0, 2, 0, 6]),
+                                   kicker(_n(t['groups'], _('%d group of 30'), _('%d groups of 30')) if t.get('groups') else _('everyone else, groups of 30'), fg=colour),
+                                   txt(_('Start money: %s') % eur(t['startMoney']), 14, 'semi', SOFT, pad=[0, 6, 0, 0]) if t.get('startMoney') else None),
+                               bg=PANEL, ol=colour if mine else LINE2, p=[16, 14, 16, 16]),
+                           w=w, pad=[0 if i == 0 else gap, 0, 0, 0]))
+    medals = econ.get('licenceMedals') or {}
+    rents = [t.get('rent') for t in rules.get('tiers') or [] if t.get('rent')]
+    warm = [(_('the warm-up'), _('A rally before the first season, in a car lent to you. Repairs are free and it pays money. The first season starts on %s.')
+             % _when(d.get('epoch'), '%d %b %Y %H:%M'))] if early else []
+    parts = warm + [
+        (_('your tier'), _('Everyone has a career. When the first season starts, your place in the daily ranking decides your tier: the first 30 drivers start in World, the next 60 in Continental, then 120 in National and 240 in Club. Everyone else starts in Rookie, and so does anyone who joins later.')),
+        (_('a season'), _('A season is 13 weeks: four rallies of two weeks each, then the Season Finale in week 12. The Finale pays double prize money and 1.5x points. Your best 4 results of 5 count.')),
+        (_('a rally'), _('Each rally has 20 stages. Rookie drives the first 8, Club 12, National 16, Continental 18 and World all 20.') + ' '
+         + _('Start it any time while it is open, and stop and go on when you like. It is Hardcore Mode with no respawn. If you retire you can rejoin once, at the next Service Park: each stage missed counts 30 minutes.')),
+        (_('points and promotion'), _('A win is 60 points, P10 is 22 and P30 is 1. The ten fastest on the Power Stage get 10 to 1 points. You race in a group of 30. At the end of the season the top 5 go up a tier and the bottom 10 go down. If you drive no rally, you go down.')),
+        (_('your sponsor and your rival'), _('Pick a sponsor for the season. At each rally it gives you a target and a rival, and pays you for each finish, for reaching the target and for beating the rival. Missing one costs nothing.')),
+        (_('your car and its damage'), _('You race your own car. Damage stays on it until you pay for the repairs, in the garage or at the Service Park. If you retire you also pay the recovery truck.')),
+        (_('money'), _('You earn it with prize money, your sponsor, side events and licence medals. It can\'t go below zero. If you have no car and can\'t buy one, your sponsor lends you one.')),
+        (_('the off weeks'), _('Between the rallies there are side events in historic cars. Each event\'s car is picked at random, and each tier gets its own. Use yours, or borrow it for up to %s per event in Rookie. They pay money, no points.')
+         % eur(rents[0] if rents else 1400)),
+        (_('new cars, packs and used cars'), _('The dealer sells a limited number of new cars each season. A pack can contain a car, discounts, cash or a better sponsor contract. At the auction house you buy used cars and sell your own.')),
+        (_('licences pay'), _('Every licence medal pays once, including those you already have: bronze %s, silver %s, gold %s. Higher licences pay more.')
+         % tuple(eur(medals.get(k)) for k in ('bronze', 'silver', 'gold'))),
+        (_('interviews'), _('After a rally you can answer three questions. The answers are public and change your sponsor money at the next rally.')),
+    ]
+    cw = (PAGE_W - 2 * GAP) // 3
+    cards = [_panel(kicker(k, fg=ACC_TEXT), txt(x, 17, 'medium', SOFT, wrap=True, pad=[0, 6, 0, 0]), w=cw, p=[20, 14, 20, 16]) for k, x in parts]
+    columns = [[], [], []]                       # (down each column in turn: the reading order kept, the lengths evened out)
+    heights = [0, 0, 0]
+    for (_k, x), c in zip(parts, cards):
+        i = heights.index(min(heights))
+        columns[i].append(size(c, w=cw, pad=[0, 0 if not columns[i] else 14, 0, 0]))
+        heights[i] += 70 + 24 * (1 + int(ingamekit.ems(x) * 17 / (cw - 40)))
+    return col(top, row(*ladder, va='t'), sp(h=16),
+               row(*[size(col(*c), w=cw, pad=[0 if i == 0 else GAP, 0, 0, 0]) for i, c in enumerate(columns)], va='t'),
+               row(sp(fill=1), quiet(tab_id(TAB, 'sub', 'licences'), _('LICENCES  ›'), sz=15), pad=[0, 14, 0, 0]))
 
 
 # ---------------------------------------------------------------------- THE PRESEASON
@@ -456,7 +465,7 @@ def preseason(ig, d, cr):
     starts = (d.get('rules') or {}).get('startMoneys') or {}
     money = _panel(_head(_('your money')),
                    txt(eur(me.get('money')), 40, 'bold', WHITE),
-                   txt(_('Until Season 1 starts on %s you have what you earn: your licence medals and the Warm-Up. Then you get your start money: %s in Rookie, more if your driver rating places you in a higher tier (up to %s in World).')
+                   txt(_('Until Season 1 starts on %s you have what you earn: your licence medals and the Warm-Up. Then you get your start money: %s in Rookie, more if your place in the daily ranking puts you in a higher tier (up to %s in World).')
                        % (_when(d.get('epoch')), eur(starts.get('rookie') or (d.get('rules') or {}).get('startMoney')), eur(starts.get('world'))),
                        16, 'medium', SOFT, wrap=True, pad=[0, 6, 0, 12]),
                    row(quiet(tab_id(TAB, 'sub', 'dealer'), _('DEALER  ›'), sz=15), sp(10),
@@ -519,7 +528,7 @@ def _rally_card(ig, d, cr, w):
         label = _('NEXT RALLY') if nxt else _('THE SEASON IS OVER')
         side = next((x for x in d.get('sides') or [] if x.get('status') == 'open'), None)
         words = col(row(chip(label, bg=PANEL2), sp(8),
-                        chip(_('THIS WEEK: %s') % (side.get('name') or '').upper(), fg=BG, bg=GOOD) if side else None),
+                        chip(_('THIS WEEK: %s') % (side.get('title') or side.get('name') or '').upper(), fg=BG, bg=GOOD) if side else None),
                     sp(h=1, fill=1),
                     txt((nxt or {}).get('rally', '').upper() or _('OFF-SEASON'), 78, 'bold', WHITE, sh=True),
                     txt(_('RALLY %d  ·  OPENS %s') % (nxt['no'], _when(nxt['opens'], '%a %d %b %H:%M')) if nxt else '', 17, 'bold', SOFT, sp=120, sh=True),
@@ -828,8 +837,14 @@ def _side_cards(ig, d, cr, now):
                  txt(x.get('about') or '', 14, 'medium', FG2, wrap=True),
                  txt(x.get('pay') or '', 14, 'bold', GOOD, wrap=True, pad=[0, 6, 0, 0])]
         lines = [y for y in lines if y]
+        car = x.get('car') or {}                 # (the historic car drawn for it: my own, or borrowed here)
+        if car and x.get('status') != 'closed':
+            lines.append(txt(car.get('name') or '', 17, 'bold', WHITE, wrap=True, pad=[0, 8, 0, 0]))
+            if not (x.get('me') or {}).get('status'):
+                lines.append(txt(_('In your garage'), 14, 'bold', GOOD) if car.get('have') else
+                             row(quiet(tab_id(TAB, 'borrow', car.get('id')), _('BORROW  ·  %s') % eur(car.get('rent')), sz=14), pad=[0, 6, 0, 0]))
         if open_ and not (x.get('me') or {}).get('status'):
-            lines.append(txt(_('Drive it from RALLIES, in a historic car of your tier\'s class.'), 14, 'semi', SOFT, wrap=True, pad=[0, 6, 0, 0]))
+            lines.append(txt(_('Drive it from RALLIES'), 14, 'semi', SOFT, wrap=True, pad=[0, 6, 0, 0]))
         elif x.get('status') == 'upcoming':
             lines.append(txt(_('OPENS IN %s') % _left(x['opens'] - now), 14, 'bold', MUTED, pad=[0, 6, 0, 0]))
         body = box(col(row(txt(res, 20, 'bold', fg) if res != '-' else None, sp(fill=1), txt(_n(x.get('stages') or 0, _('%d stage'), _('%d stages')), 14, 'bold', MUTED),
@@ -885,7 +900,7 @@ def standings(ig, d, cr, m):
                      len((rules.get('points') or {}).get('table') or []),
                      '-'.join(str(x) for x in rules.get('power') or []),
                      rules.get('best') or 4, rules.get('rallies') or 5), 15, 'medium', MUTED, wrap=True, pad=[0, 12, 0, 0]),
-                 txt(_('Groups of %d, made by driver rating each season.') % ((rules.get('groups') or {}).get('max') or 30),
+                 txt(_('Groups of %d, made by the daily ranking each season.') % ((rules.get('groups') or {}).get('max') or 30),
                      15, 'medium', MUTED, wrap=True, pad=[0, 8, 0, 0]),
                  txt(_('Your group now: %d up, %d down, of %d.') % (z.get('up', 0), z.get('down', 0), z.get('classified', 0)),
                      15, 'bold', FG2, pad=[0, 10, 0, 0]) if pick == mine else None,
@@ -916,7 +931,7 @@ def garage(ig, d, cr, m):
     me = d.get('me') or {}
     lots = {x['id']: x for x in (d.get('auction') or {}).get('lots') or []}
     cards = []
-    mine = sorted(d.get('cars') or [], key=lambda c: (not c.get('active'), not c.get('fits'), not c.get('historic'), -(c.get('rating') or 0)))
+    mine = sorted(d.get('cars') or [], key=lambda c: (not c.get('active'), not c.get('fits'), not c.get('offWeek'), -(c.get('rating') or 0)))
     pick = next((c for c in mine if str(c['id']) == str(m.get('gcar'))), mine[0] if mine else None)
     for c in [pick] if pick else []:
         acts = []
@@ -938,10 +953,11 @@ def garage(ig, d, cr, m):
         chips = row(chip(_('RACING'), bg=ACC) if c.get('active') else None, sp(8) if c.get('active') else None,
                     chip(_('AT AUCTION'), fg=BG, bg=SLOW) if listed else None, sp(8) if listed else None,
                     chip(SOURCE.get(c.get('source'), ''), bg=PANEL2), sp(8),
-                    chip(_('OFF WEEKS'), fg=BG, bg=GOOD) if c.get('historic') else chip(_('COLLECTION'), bg=PANEL2) if not c.get('fits') else None, va='c')
+                    chip(_('OFF WEEKS'), fg=BG, bg=GOOD) if c.get('offWeek') or c.get('source') == 'rent' else chip(_('COLLECTION'), bg=PANEL2) if not c.get('fits') else None, va='c')
         worth = col(kicker(_('auction estimate')), txt('%s - %s' % (eur(est['lo']), eur(est['hi'])), 22, 'bold', WHITE), al='r') \
             if own and est.get('lo') else col(kicker(_('to borrow')), txt(_('%s an event') % eur(c.get('rent')), 22, 'bold', WHITE), al='r') if c.get('rent') else None
-        body = col(row(col(txt(c['name'].upper(), 28, 'bold', WHITE), txt('  ·  '.join(x for x in (c.get('cls'), _chassis(c), _story(c)) if x), 14, 'bold',
+        name, nsz = fit(c['name'].upper(), LEFT_W - 44 - 262 - (260 if worth else 0), 28)
+        body = col(row(col(txt(name, nsz, 'bold', WHITE), txt('  ·  '.join(x for x in (c.get('cls'), _chassis(c), _story(c)) if x), 14, 'bold',
                                                                            MUTED, sp=40)), sp(fill=1), worth, va='t'),
                    size(chips, pad=[0, 8, 0, 14]),
                    txt(_('Lent for the Warm-Up: repairs are free and it goes back when the rally ends.'), 16, 'medium', SOFT, wrap=True)
@@ -974,13 +990,13 @@ def garage(ig, d, cr, m):
                     *bars(sorted([x for x in sums if x[1] > 0], key=lambda x: -x[1]), GOOD), *bars(sorted([x for x in sums if x[1] < 0], key=lambda x: x[1]), BAD), w=RIGHT_W)
     cuts = [p for p in (d.get('store') or {}).get('perks') or [] if p.get('kind') == 'garage']     # (they come off these bills)
     cutp = _panel(_head(_('repair cards')), *ig_packs.hand(cuts, RIGHT_W - 44, 4), w=RIGHT_W, pad=[0, 14, 0, 0]) if cuts else None
-    # my championship (one a tier: it changes only by promotion and relegation) and my off weeks' historic class
-    hist = me.get('historic') or {}
+    # my championship (one a tier: it changes only by promotion and relegation) and my next off week's car
+    ow = me.get('offWeek') or {}                 # (the next side event, with the historic car drawn for it)
     champp = _panel(_head(_('your championship')),
                     row(logo('champ', me.get('champ'), 240) or txt((me.get('champName') or '').upper(), 20, 'bold', WHITE), sp(fill=1),
                         chip(_('GROUP %s') % (me.get('group') or 'A'), bg=PANEL2), va='c'),
-                    txt(_('Off weeks: %s. Use your own historic car or borrow one from the dealer.') % (hist.get('name') or ''), 14,
-                        'medium', MUTED, wrap=True, pad=[0, 6, 0, 0]), w=RIGHT_W, pad=[0, 14, 0, 0])
+                    txt(_('Next off week, from %s: %s in the %s.') % (_when(ow.get('opens'), '%d %b'), ow.get('title') or '', ow.get('carName') or ''), 14,
+                        'medium', MUTED, wrap=True, pad=[0, 6, 0, 0]) if ow else None, w=RIGHT_W, pad=[0, 14, 0, 0])
     return row(col(*cards), sp(GAP), col(moneyp, cutp, champp), va='t')
 
 
@@ -1188,7 +1204,8 @@ def _lot_row(d, x, now, w, watched):
     pw, ph = 288, 162
     pic = size(btn(tab_id(TAB, 'lot', x['id']), c=_car_pic(x.get('car'), pw, ph), bg='-', hov=LINE2, p=[2, 2, 2, 2], r=2), w=pw + 4, h=ph + 4)
     meta = '  ·  '.join(s for s in (_chassis(x), _('%s km') % ('{:,}'.format(int(x.get('km') or 0))), x.get('cls') or '') if s)
-    mid = col(link(tab_id(TAB, 'lot', x['id']), x['name'].upper(), sz=22, f='bold', fg=WHITE, hfg=ACC_TEXT),
+    name, nsz = fit(x['name'].upper(), w - 32 - pw - 4 - 20 - 14 - 250, 22)
+    mid = col(link(tab_id(TAB, 'lot', x['id']), name, sz=nsz, f='bold', fg=WHITE, hfg=ACC_TEXT),
               txt(meta, 14, 'bold', MUTED, sp=40, pad=[0, 2, 0, 0]),
               size(_lot_chips(d, x), pad=[0, 8, 0, 8]),
               _cond_line(x.get('condition')),
@@ -1291,9 +1308,12 @@ def _recent(d, w, n, more=False):
     lines = []
     for i, r in enumerate(recent[:n]):
         if narrow:
-            lines.append(row(txt(r.get('name') or '', 14, 'semi', SOFT, fill=1), txt(eur(r.get('price')), 15, 'bold', WHITE), va='c', pad=[0, 0 if i == 0 else 6, 0, 0]))
+            price = eur(r.get('price'))          # (the name in what the price leaves)
+            name, nsz = fit(r.get('name'), w - 44 - 12 - ingamekit.ems(price) * 15, 14, 12)
+            lines.append(row(txt(name, nsz, 'semi', SOFT, fill=1), sp(12), txt(price, 15, 'bold', WHITE), va='c', pad=[0, 0 if i == 0 else 6, 0, 0]))
         else:
-            lines.append(row(txt(r.get('name') or '', 16, 'semi', SOFT, fill=1), txt(_('est. %s') % eur(r.get('lo')), 14, 'bold', MUTED), sp(14),
+            name, nsz = fit(r.get('name'), w - 52 - 220, 16)
+            lines.append(row(txt(name, nsz, 'semi', SOFT, fill=1), txt(_('est. %s') % eur(r.get('lo')), 14, 'bold', MUTED), sp(14),
                              txt(eur(r.get('price')), 17, 'bold', WHITE), pad=[0, 0 if i == 0 else 6, 0, 0], va='c'))
     return _panel(_head(_('recently sold'), link(tab_id(TAB, 'auf', 'sold'), _('ALL  ›'), sz=14) if more and recent else None),
                   *(lines or [empty(_('No sales yet.'))]), w=w, p=[22, 16, 22, 18] if narrow else None)
@@ -1328,9 +1348,17 @@ def _sell(d, m, mine_cars, rules):
     car_id = m.get('lcar') if any(c['id'] == m.get('lcar') for c in mine_cars) else mine_cars[0]['id']
     c = next(c for c in mine_cars if c['id'] == car_id)
     est = c.get('estimate') or {}
-    picks = row(*[btn(tab_id(TAB, 'lcar', x['id']), x['name'].upper(), bg=WHITE if x['id'] == car_id else '-', hov=PANEL2,
-                      fg=BG if x['id'] == car_id else FG2, hfg=WHITE, sz=14, f='bold', sp=60, p=[12, 5, 12, 5], ol=LINE2, r=2,
-                      pad=[0 if i == 0 else 6, 0, 0, 0]) for i, x in enumerate(mine_cars)])
+    lines, room = [[]], LEFT_W - 52              # (my cars, as many a line as fit: one row of all ran out of the panel)
+    for x in mine_cars:
+        wide = ingamekit.ems(x['name'].upper()) * 14 * 1.1 + 32
+        if lines[-1] and room < wide:
+            lines.append([])
+            room = LEFT_W - 52
+        room -= wide
+        lines[-1].append(btn(tab_id(TAB, 'lcar', x['id']), x['name'].upper(), bg=WHITE if x['id'] == car_id else '-', hov=PANEL2,
+                             fg=BG if x['id'] == car_id else FG2, hfg=WHITE, sz=14, f='bold', sp=60, p=[12, 5, 12, 5], ol=LINE2, r=2,
+                             pad=[0 if not lines[-1] else 6, 0, 0, 0]))
+    picks = col(*[row(*line, pad=[0, 0 if i == 0 else 6, 0, 0]) for i, line in enumerate(lines)])
     reserve = 0 if res == 'none' else est.get('hi') if res == 'hi' else est.get('lo')
     return _panel(_head(_('sell a car')), picks,
                   row(size(ig_packs.card(ig_packs.of_car(c), 236), pad=[0, 0, 26, 0]), col(
@@ -1458,6 +1486,12 @@ def _weeks(d):
     return out
 
 
+def _begins(d, wk, ws):
+    """When a week begins: its Tuesday, but the first of all with the opening (Friday 1 January 2027, 01:00 UTC)."""
+    o = (d.get('season') or {}).get('opens')
+    return o if wk == 1 and o and o < ws else ws
+
+
 def _week_strip(d, w, h=26, gap=3):
     """The 13 weeks as squares: a rally red (grey once over), the Finale yellow, a side week dark, the off-season open;
     this week outlined."""
@@ -1467,7 +1501,7 @@ def _week_strip(d, w, h=26, gap=3):
     cells = []
     for i, (wk, kind, ws) in enumerate(weeks):
         past = ws + WEEK_MS <= now
-        cur = ws <= now < ws + WEEK_MS
+        cur = _begins(d, wk, ws) <= now < ws + WEEK_MS
         bg = {'rally': LINE2 if past else ACC, 'finale': 'FFD60A', 'side': PANEL2, 'off': BLACK, 'free': BLACK}[kind]
         cells.append(size(box(None, bg=bg, ol=WHITE if cur else (LINE2 if kind in ('side', 'off', 'free') else None), olw=2 if cur else 1),
                           w=cw, h=h, pad=[0 if i == 0 else gap, 0, 0, 0]))
@@ -1482,7 +1516,7 @@ def _coming(d, now):
         if c.get('closes', 0) <= now:
             continue
         open_ = c['opens'] <= now
-        out.append((c['opens'], _('OPEN') if open_ else _('WEEK %d') % (1 + (c['opens'] - (s.get('starts') or 0)) // WEEK_MS),
+        out.append((c['opens'], _('OPEN') if open_ else _('WEEK %d') % max(1, 1 + (c['opens'] - (s.get('starts') or 0)) // WEEK_MS),
                     (_('SEASON FINALE') if c.get('finale') else _('RALLY %d') % c['no']) + '  ·  ' + (c.get('rally') or '').upper(),
                     (_('closes %s') % _when(c['closes'], '%a %d %b %H:%M')) if open_ else (_('opens %s') % _when(c['opens'], '%a %d %b %H:%M')),
                     _('CLOSES IN %s') % _left(c['closes'] - now) if open_ else _('%d STAGES') % (c.get('stages') or 0) if c.get('stages') else ''))
@@ -1512,8 +1546,8 @@ def calendar(ig, d, cr):
     w = LEFT_W - 44
     gap = 4
     cw = (w - gap * 12) // 13
-    head = row(*[size(col(txt('W%d' % wk, 13, 'bold', WHITE if ws <= now < ws + WEEK_MS else MUTED, sp=100),
-                          txt(_when(ws, '%d %b'), 12, 'semi', MUTED)), w=cw, pad=[0 if i == 0 else gap, 0, 0, 6])
+    head = row(*[size(col(txt('W%d' % wk, 13, 'bold', WHITE if _begins(d, wk, ws) <= now < ws + WEEK_MS else MUTED, sp=100),
+                          txt(_when(_begins(d, wk, ws), '%d %b'), 12, 'semi', MUTED)), w=cw, pad=[0 if i == 0 else gap, 0, 0, 6])
                  for i, (wk, _k, ws) in enumerate(weeks)])
     # (Weekend Warriors shares its week with that week's side event: a strip of its own under it)
     sides = {x.get('week'): x for x in d.get('sides') or [] if x.get('kind') != 'weekend'}
@@ -1549,16 +1583,16 @@ def calendar(ig, d, cr):
     if warriors:
         fi = next((k for k, (wk, _k2, _ws) in enumerate(weeks) if wk == warriors.get('week')), None)
         if fi is not None:
-            fr = row(size(sp(), w=fi * (cw + gap)), size(box(col(txt(_('WARRIORS'), 11, 'bold', GOOD, sp=100),
+            fr = row(size(sp(), w=fi * (cw + gap)), size(box(col(txt(_('WEEKEND'), 11, 'bold', GOOD, sp=100),
                                                                   txt(_('FRI - SUN'), 13, 'bold', WHITE)), bg=BLACK, ol=GOOD, p=[8, 6, 8, 6]),
                                                           w=cw), pad=[0, gap, 0, 0])
     legend = txt(_('Rallies are open for two weeks, the Finale for one. Finale: prize money x2, points x1.5. Your best %d of %d count. Side events pay money, no points.') % (rules.get('best') or 4, rules.get('rallies') or 5), 14, 'semi', MUTED, wrap=True, pad=[0, 12, 0, 0])
     timeline = _panel(row(txt((s.get('name') or '').upper(), 44, 'bold', WHITE), sp(16),
-                          kicker(_('13 weeks  ·  each starts tuesday 00:00 utc')), va='c', pad=[0, 0, 0, 12]),
+                          kicker(_('13 weeks')), va='c', pad=[0, 0, 0, 12]),
                       head, row(*bars, va='t'), fr, legend, w=LEFT_W)
     items = _coming(d, now)[:8]
     rows_ = [row(size(txt(lab, 13, 'bold', GOOD if lab in (_('OPEN'), _('LIVE')) else MUTED, sp=100), w=110),
-                 size(txt(name, 17, 'bold', WHITE, wrap=True), w=370), size(txt(when, 15, 'semi', SOFT), w=280), sp(10),
+                 size(txt(name, 17, 'bold', WHITE, wrap=True), w=358), sp(12), size(txt(when, 15, 'semi', SOFT), w=280), sp(10),
                  size(txt(tail, 13, 'bold', MUTED, wrap=True, j=2), w=LEFT_W - 44 - 110 - 370 - 290), va='c', pad=[0, 0 if i == 0 else 10, 0, 0]) for i, (_at, lab, name, when, tail) in enumerate(items)]
     upcoming = _panel(_head(_('coming up  ·  your times')), *(rows_ or [empty(_('Nothing more this season.'))]), w=LEFT_W, pad=[0, 14, 0, 0])
     links = d.get('calendarLinks') or {}
@@ -1675,14 +1709,15 @@ def _product(d, c, w, free, watched, cmp):
     BUY and WATCH."""
     me = d.get('me') or {}
     fits = me.get('champ') in (c.get('champs') or [])
-    hist = c.get('historic') == me.get('tier')
+    hist = bool(c.get('offWeek'))                # (drawn for one of my off weeks: to borrow)
     colour = TIER_C.get(c.get('tier'), ACC)
     ph = w * 9 // 16 - 20
     face = stack(_car_pic(c['car'], w - 4, ph), dict(txt('%d' % c['rating'], 40, 'bold', WHITE, sh=True), al='r', va='t', pad=[0, 4, 16, 0]) if c.get('rating') else None,
                  dict(chip(_('YOUR CLASS'), fg=BG, bg=GOOD), al='l', va='b', pad=[12, 0, 0, 10]) if fits else None)
     pic = size(btn(tab_id(TAB, 'dcar', c['car']), c=size(face, w=w - 4, h=ph), bg='-', hov=LINE2, p=[2, 2, 2, 2], r=2), w=w, h=ph + 4)
+    name, nsz = fit(c['name'].upper(), w - 40, 24)
     body = box(col(row(kicker((c.get('tier') or '') + '  ·  ' + (c.get('cls') or ''), fg=colour), sp(fill=1), kicker(c.get('make') or ''), va='c'),
-                   link(tab_id(TAB, 'dcar', c['car']), c['name'].upper(), sz=24, f='bold', fg=WHITE, hfg=ACC_TEXT, pad=[0, 4, 0, 4]),
+                   link(tab_id(TAB, 'dcar', c['car']), name, sz=nsz, f='bold', fg=WHITE, hfg=ACC_TEXT, pad=[0, 4, 0, 4]),
                    _dl_price(c),
                    _stock(c, w - 36),
                    row(_buy_btn(c, free), sp(8), _watch(c['car'], c['car'] in watched), sp(fill=1), va='c', pad=[0, 12, 0, 0]),
@@ -1724,7 +1759,7 @@ def _compare(d, cmp, w, free):
 
 def dealer(ig, d, cr, m):
     """DEALER: its new cars (the batch on sale: in the off-season, the next season's), each model's numbered run and how many
-    are left; every tier's (my championship's cars first, then my off weeks' historic ones, to buy or to borrow; the rest for
+    are left; every tier's (my championship's cars first, then the historic ones drawn for my off weeks, to buy or to borrow; the rest for
     a collection, bought but never raced: the user, 14 Dec 2026). Filters on the left, a sort bar, the cars as a grid; a car
     opens its own page; up to three compared side by side."""
     me = d.get('me') or {}
@@ -1743,7 +1778,7 @@ def dealer(ig, d, cr, m):
     shown, counts = _facets(new, keys, df)
     sort = m.get('ds') if m.get('ds') in dict(DL_SORTS) else 'mine'
     pay = lambda c: c.get('pay', c.get('price') or 0)     # noqa: E731
-    order = {'mine': lambda c: (me.get('champ') not in (c.get('champs') or []), c.get('historic') != me.get('tier'), c.get('price') or 0),
+    order = {'mine': lambda c: (me.get('champ') not in (c.get('champs') or []), not c.get('offWeek'), c.get('price') or 0),
              'lo': pay, 'hi': lambda c: -pay(c), 'rating': lambda c: (-(c.get('rating') or 0), pay(c))}[sort]
     shown = sorted(shown, key=order)
     present = sorted({c.get('tier') for c in new if c.get('tier')}, key=lambda t: TIER_ORDER.index(t) if t in TIER_ORDER else 9)
@@ -1773,10 +1808,10 @@ def dealer(ig, d, cr, m):
 
 def car_page(ig, d, cr, m, c, watched, free, cmp):
     """A car's own page at the DEALER: its big picture, what it is (class, tier, rating, make, the championships it races
-    in, its historic class, its price to borrow), the BUY box, WATCH, COMPARE, and the others of its class."""
+    in, the off week it was drawn for, its price to borrow), the BUY box, WATCH, COMPARE, and the others of its class."""
     me = d.get('me') or {}
     fits = me.get('champ') in (c.get('champs') or [])
-    hist = c.get('historic') == me.get('tier')
+    hist = bool(c.get('offWeek'))                # (drawn for one of my off weeks: to borrow)
     colour = TIER_C.get(c.get('tier'), ACC)
     back = row(link(tab_id(TAB, 'dcar', ''), '‹  ' + _('DEALER')), pad=[0, 0, 0, 12])
     chips = row(chip((c.get('tier') or '').upper(), fg=BG, bg=colour), sp(8), chip(c.get('cls') or '', bg=PANEL2), sp(8),
@@ -1791,9 +1826,12 @@ def car_page(ig, d, cr, m, c, watched, free, cmp):
              _spec(_('make'), c.get('make') or '-'),
              _spec(_('races in'), champs or _('No championship'), WHITE if champs else MUTED),
              _spec(_('your championship'), _('Yes: you can race it') if fits else _('No: for your collection'), GOOD if fits else MUTED)]
-    if c.get('historic'):
-        specs.append(_spec(_('historic class'), _('Off weeks of %s') % (_tier(d, c['historic']).get('name') or c['historic'])))
-        specs.append(_spec(_('to borrow'), _('%s an event') % eur(c.get('rent')) if hist else _('Only in the %s off weeks') % (_tier(d, c['historic']).get('name') or c['historic'])))
+    ow = c.get('offWeek')
+    if ow:
+        specs.append(_spec(_('off weeks'), _('%s, from %s') % (ow.get('title') or '', _when(ow.get('opens'), '%d %b')), GOOD))
+        specs.append(_spec(_('to borrow'), _('%s an event') % eur(c.get('rent'))))
+    elif c.get('historic'):
+        specs.append(_spec(_('off weeks'), _('Not picked for your off weeks now'), MUTED))
     about = _panel(_head(_('about this car')), *specs, w=LEFT_W, pad=[0, 14, 0, 0])
     new = (d.get('dealer') or {}).get('new') or []
     same = [x for x in new if x['car'] != c['car'] and x.get('cls') == c.get('cls')]
@@ -1835,17 +1873,7 @@ def click(ig, action, arg):
         return False
     m = ig.mem(TAB)
     d = cr.data or {}
-    if action == 'start':
-        c = next((x for x in (d.get('rules') or {}).get('champs') or [] if x['key'] == 'rookie-m'), {})
-        ps = d.get('preseason') if (d.get('now') or 0) < (d.get('epoch') or 0) else None
-        words = ([_('First the preseason: drive the %s in a car lent for it, and earn your first money.') % ps.get('name', ''),
-                  _('When Season 1 starts you get your start money: %s in Rookie, more if your driver rating places you in a higher tier.')
-                  % eur((d.get('rules') or {}).get('startMoney'))] if ps else
-                 [_('You start in the %s with %s.') % (c.get('name', ''), eur((d.get('rules') or {}).get('startMoney'))),
-                  _('Then pick a sponsor and buy a car.')])
-        ig.ask(_('START YOUR CAREER'), words,
-               _('START'), lambda: cr.act('start', {}, _('Done: you are in the %s.') % c.get('name', '')))
-    elif action == 'buy':
+    if action == 'buy':
         car = next((c for c in (d.get('dealer') or {}).get('new') or [] if c['car'] == arg), None)
         if car:
             ig.ask(_('BUY'), [_('%s, new: %s.') % (car['name'], eur(car.get('pay', car['price']))),
@@ -2020,7 +2048,9 @@ def page(ig, sub, subs):
         return col(tabs(tab_id(TAB, 'sub'), subs, sub, pad=[0, 0, 0, 14]),
                    empty(_('CAREER opens soon. LICENCES are open now.')))
     if not d.get('started'):
-        return col(tabs(tab_id(TAB, 'sub'), subs, sub, pad=[0, 0, 0, 14]), _say(cr), start_page(ig, d, subs))
+        # (signed out: no career of theirs to show, how it all works)
+        return col(tabs(tab_id(TAB, 'sub'), subs, sub, pad=[0, 0, 0, 14]), _say(cr),
+                   _panel(txt(_('Sign in with Steam in the app to see your career.'), 20, 'bold', WHITE), w=PAGE_W, pad=[0, 0, 0, 14]), about(ig, d))
     m = ig.mem(TAB)
     if sub == 'packs' and m.get('pack'):            # (a pack on the table: nothing but it)
         table = ig_packs.opening(d.get('store') or {}, m, (d.get('me') or {}).get('spendable') or 0, ig.app.s.get('packSound', True), getattr(ig, 'moves', False))
@@ -2028,6 +2058,8 @@ def page(ig, sub, subs):
             return table
     if sub == 'garage':
         inner = garage(ig, d, cr, m)
+    elif sub == 'about':                         # (its own banner: no strip over it)
+        return col(tabs(tab_id(TAB, 'sub'), _counted(d, subs), sub, pad=[0, 0, 0, 14]), _say(cr), about(ig, d))
     elif sub == 'preseason':
         inner = preseason(ig, d, cr)
     elif sub in ('event', 'calendar'):

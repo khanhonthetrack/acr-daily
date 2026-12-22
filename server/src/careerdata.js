@@ -25,7 +25,11 @@ const DAY = 86400000;
 // twelve of racing and the off-season (week 13: no event, the next season's showroom batch, its media day and sponsor
 // offers). 4 x 13 weeks = 364 days, so every season starts on a Tuesday.
 export const CAREER = {
-  epoch: Date.UTC(2027, 0, 5),        // Tuesday 5 January 2027, 00:00 UTC: Winter 2027 starts (env CAREER_EPOCH)
+  epoch: Date.UTC(2027, 0, 5),        // Tuesday 5 January 2027, 00:00 UTC: the first of the calendar's weeks (env CAREER_EPOCH)
+  // The first season opens before its first Tuesday (the user, 22 Dec 2026: "Set up already to run automatically from
+  // january 1st 01:00 UTC"): from then the drivers are in their tiers and Rally 1 is open; every other date stays on its
+  // Tuesday. An hour after the Warm-Up closes: its last results are in and paid first.
+  opens: Date.UTC(2027, 0, 1, 1),
   weeks: 13, seasonDays: 91,
   racingWeeks: 12, offWeek: 13,       // week 13: the off-season
   rallies: 5,                         // a season's championship rallies (the last: the Season Finale)
@@ -50,25 +54,30 @@ export const FINALE_POWER = CAREER.power.map((x) => Math.round(x * CAREER.finale
 export const isFinale = (no) => no === CAREER.rallies;
 export const QUARTERS = ['Winter', 'Spring', 'Summer', 'Autumn'];
 
-/** The season `index` (0 = Winter 2027): {index, quarter (0-3), year, name, starts, ends}. */
+/** When the career opens: its first season's rallies, tiers and money. (An epoch of its own, env CAREER_EPOCH: at it.) */
+export const opensAt = (epoch = CAREER.epoch) => (epoch === CAREER.epoch ? CAREER.opens : epoch);
+/** The season `index` (0 = Winter 2027): {index, quarter (0-3), year, name, starts, opens, ends}. starts: its first
+ *  Tuesday (the weeks count from it); opens: when it opens (the same, but for the first: opensAt). */
 export function seasonByIndex(index, epoch = CAREER.epoch) {
   const starts = epoch + index * CAREER.seasonDays * DAY;
   return { index, quarter: ((index % 4) + 4) % 4, year: 2027 + Math.floor(index / 4), name: `${QUARTERS[((index % 4) + 4) % 4]} ${2027 + Math.floor(index / 4)}`,
-    starts, ends: starts + CAREER.seasonDays * DAY };
+    starts, opens: index === 0 ? opensAt(epoch) : starts, ends: starts + CAREER.seasonDays * DAY };
 }
 /** The season at time t, with its week (1-13) and the week's start and end. */
 export function seasonAt(t, epoch = CAREER.epoch) {
-  const index = Math.floor((t - epoch) / (CAREER.seasonDays * DAY));
+  const early = t >= opensAt(epoch) && t < epoch;         // (the first season, open before its first Tuesday: its week 1)
+  const index = early ? 0 : Math.floor((t - epoch) / (CAREER.seasonDays * DAY));
   const s = seasonByIndex(index, epoch);
-  const week = Math.min(CAREER.weeks, Math.floor((t - s.starts) / (7 * DAY)) + 1);
-  return { ...s, week, weekStarts: s.starts + (week - 1) * 7 * DAY, weekEnds: s.starts + week * 7 * DAY };
+  const week = early ? 1 : Math.min(CAREER.weeks, Math.floor((t - s.starts) / (7 * DAY)) + 1);
+  return { ...s, week, weekStarts: week === 1 ? s.opens : s.starts + (week - 1) * 7 * DAY, weekEnds: s.starts + week * 7 * DAY };
 }
-/** A week's index since the epoch (the auction house's weekly lots). */
-export const weekIndex = (t, epoch = CAREER.epoch) => Math.floor((t - epoch) / (7 * DAY));
-/** A season's rally `no` (1-5): when it opens and closes (the Finale before the off-season). */
+/** A week's index since the epoch (the auction house's weekly lots); the days the career is open before it: week 0. */
+export const weekIndex = (t, epoch = CAREER.epoch) => (t >= opensAt(epoch) && t < epoch ? 0 : Math.floor((t - epoch) / (7 * DAY)));
+/** A season's rally `no` (1-5): when it opens (the first season's first: as the career opens) and closes (the Finale
+ *  before the off-season). */
 export function rallyWindow(s, no) {
   const opens = s.starts + (CAREER.rallyWeeks[no - 1] - 1) * 7 * DAY;
-  return { opens, closes: Math.min(s.starts + CAREER.racingWeeks * 7 * DAY, opens + CAREER.rallyDays[no - 1] * DAY) };
+  return { opens: no === 1 && s.opens != null ? s.opens : opens, closes: Math.min(s.starts + CAREER.racingWeeks * 7 * DAY, opens + CAREER.rallyDays[no - 1] * DAY) };
 }
 /** The off-season of season s: week 13, from the Finale's close to the next season. */
 export const offSeasonOf = (s) => ({ opens: s.starts + (CAREER.offWeek - 1) * 7 * DAY, closes: s.ends });
@@ -91,7 +100,7 @@ export const rallyAt = (s, t) => {
 // get money"). Each off week (3, 6 and 9: no rally open) has one of the three single-player events, open all week, in
 // an order drawn for the season; one of them has Weekend Warriors too: open from its Friday to its Sunday, single player
 // as the others (it was a live Weekend Friendly at two set times until 15 Dec 2026).
-// Every one is a career event: the career car, Hardcore Mode with no respawn, its damage in and out, a DNF's truck paid;
+// Every one is a career event: a historic car drawn for it (sideCars), Hardcore Mode with no respawn, its damage in and out, a DNF's truck paid;
 // none counts in the standings (no season). pay: € × the tier's M.
 // Each across countries, as the World Rally Series' Gravel Shakedown (the user, 21 Dec 2026: "i expected events similar to
 // gravel shakedown, where you could have rallies with 4 stages, 2 here, 2 there, more experimental"; then, asked, all four
@@ -130,8 +139,8 @@ export const SIDE_KINDS = ['test', 'fanshow', 'sponsor'];
 export const OFF_WEEKS = [3, 6, 9];
 /** A season's side events (the same on every look): [{kind, week, opens, closes, places ([country...], a leg each),
  *  rally (the places, ' · ' between), twist (one event a season: TWISTS' key), sponsor (a Sponsor Tour's key)}] in
- *  calendar order. tierIndex: a Sponsor Tour's sponsor is one who looks at that tier (null: drawn from all, the
- *  season's plan). */
+ *  calendar order; car (that tier's historic car for it: sideCars), cars (tier -> car). tierIndex: a Sponsor Tour's
+ *  sponsor is one who looks at that tier (null: drawn from all, the season's plan). */
 export function sideCalendar(s, ti = null) {
   const rand = seeded(`sides:${s.index}`);
   const order = shuffle(SIDE_KINDS, rand);
@@ -177,6 +186,26 @@ export function sideCalendar(s, ti = null) {
   const can = out.filter((x) => x.kind !== 'fanshow');
   const on = can[Math.floor(tw() * can.length)];
   if (on) on.twist = Object.keys(TWISTS)[Math.floor(tw() * Object.keys(TWISTS).length)];
+  // the car (each tier's own draw)
+  const tiers = ti == null ? TIERS : [TIERS[ti]];
+  const drawn = Object.fromEntries(tiers.map((t) => [t.id, sideCars(s, t.id, out.length)]));
+  out.forEach((x, i) => { x.cars = Object.fromEntries(tiers.map((t) => [t.id, drawn[t.id][i]])); if (ti != null) x.car = x.cars[TIERS[ti].id]; });
+  return out;
+}
+/** Each side event's historic car, drawn (the user, 22 Dec 2026: "For off week events, it should be different historic cars
+ *  randomly - dont make it all the same. Its boring"): any historic car of the game, whatever the tier. A tier goes through
+ *  all of them in an order of its own before one comes again, and never the same twice in a season. The same on every
+ *  look. -> [car id...], in sideCalendar's order. */
+export function sideCars(s, tierId, n) {
+  const pool = HISTORIC.flatMap((h) => carsOfChamp(h.key)).map((c) => c.id);
+  const deck = (k) => shuffle(pool, seeded(`sidecars:${tierId}:${k}`));
+  const at = Math.max(0, s.index) * (OFF_WEEKS.length + 1), out = [];
+  for (let i = 0; i < n; i++) {
+    const k = Math.floor((at + i) / pool.length), j = (at + i) % pool.length;
+    let car = deck(k)[j];
+    if (out.includes(car)) car = [...deck(k)].reverse().find((c) => !out.includes(c));   // (two decks meeting in one season)
+    out.push(car);
+  }
   return out;
 }
 /** A side event's name: "Surface Test · Alsace · Wales", "Kestrel Fuels Tour · Sweden · Alsace · Greece". */
@@ -287,8 +316,8 @@ export const tierOf = (id) => TIERS.find((t) => t.id === id) || null;
 export const tierIndex = (id) => TIERS.findIndex((t) => t.id === id);
 
 // One championship a tier, modern cars (the user, 14 Dec 2026: "I think the 2 classes thing is complicated. Why not just
-// have 1 class ... And have historic events instead"): each tier's historic class (HISTORIC) is raced in its off-week
-// side events (src/careersides.js), in a historic car of the driver's own (bought, won or borrowed).
+// have 1 class ... And have historic events instead"): the historic cars are raced in the off weeks' side events
+// (src/careersides.js), one drawn for each event (sideCars), the driver's own (bought, won) or borrowed for it.
 export const CHAMPS = [
   { key: 'rookie-m', tier: 'rookie', name: 'Junior Rally Cup', classes: ['Rally4'] },
   { key: 'club-m', tier: 'club', name: 'Kit Car Cup', classes: ['K11'] },
@@ -296,7 +325,8 @@ export const CHAMPS = [
   { key: 'continental-m', tier: 'continental', name: 'Group A Masters', classes: ['A8 EVO2', 'A8 EVO3'] },
   { key: 'world-m', tier: 'world', name: 'World Rally Series', classes: ['WR EVO1', 'WR EVO2'] },
 ];
-/** Each tier's historic class, for its off-week side events (no championship, no points). */
+/** The historic classes, a tier each: what they cost, their runs and repairs, whose packs and auctions have them (no
+ *  championship, no points; the side events draw from all of them: sideCars). */
 export const HISTORIC = [
   { key: 'rookie-h', tier: 'rookie', name: 'Historic H3', classes: ['H3'] },
   { key: 'club-h', tier: 'club', name: 'Historic H2', classes: ['H2'] },
@@ -428,6 +458,7 @@ export const ECON = {
   // can use your own (encourages to buy more cars)"): a Rookie's Mini €1,400 an event, most of what the event pays (it was
   // 20 %, more than any of them pays: 17 Dec 2026)
   historicRentShare: 0.1,
+  rentMax: 1400,                                      // x M: the most a borrowed car costs an event
 };
 /** A repair's parts in words ('Gearbox, Front lights'; more than four: 'all 18 parts'), from the game's own names. */
 export const partName = (p) => (p === 'GearBox' ? 'Gearbox' : String(p).replace(/(?<=[a-z])(?=[A-Z])/g, ' ').replace(/(?<=.)([A-Z])/g, (c) => c.toLowerCase()));
@@ -513,8 +544,17 @@ export const carTier = (carId) => {
 };
 /** A model's run in a season (how many the dealer gets). */
 export const runOf = (carId) => PRODUCTION[carTier(carId)] || 0;
-/** What a historic car borrowed for the off weeks costs an event: ECON.historicRentShare of its price. */
-export const rentPrice = (carId) => Math.round((PRICES[carId] || 0) * ECON.historicRentShare / 10) * 10;
+/** What a historic car borrowed for an off week's event costs a tier's driver: ECON.historicRentShare of its price, at
+ *  most ECON.rentMax x M (any car may be drawn: a Rookie in a Group S car pays a Rookie's price). tierId none: no most. */
+export const rentPrice = (carId, tierId = null) => {
+  const full = Math.round((PRICES[carId] || 0) * ECON.historicRentShare / 10) * 10;
+  return tierId ? Math.min(full, ECON.rentMax * M(tierId)) : full;
+};
+/** The tier whose prices a car's repairs have: its own; a borrowed one's never above its driver's (drawn for them). */
+export const repairTier = (car, tierId) => {
+  const own = carTier(car.car);
+  return car.source === 'rent' && tierIndex(tierId) >= 0 && tierIndex(tierId) < tierIndex(own) ? tierId : own;
+};
 
 export const AUCTION = {
   hours: [24, 48, 72],              // how long a lot is open
@@ -746,7 +786,12 @@ export const shareOf = (total, g) => Array.from({ length: g }, (_, i) => Math.fl
 /** The money a career starts with in a tier (the cheapest championship car of the tier and €11,000 x M to run it;
  *  Rookie the plain start: the 208 and four rallies): a driver seeded higher as the career opens gets the difference. */
 export const START_MONEY = { rookie: 25000, club: 74000, national: 139000, continental: 238000, world: 556000 };
-export const groupName = (g) => String.fromCharCode(64 + Math.max(1, g || 1));   // 1 -> A
+/** A group's letter: 1 -> A, 26 -> Z, 27 -> AA (Rookie has as many groups as it takes). */
+export const groupName = (g) => {
+  let n = Math.max(1, g || 1), out = '';
+  while (n > 0) { out = String.fromCharCode(65 + (n - 1) % 26) + out; n = Math.floor((n - 1) / 26); }
+  return out;
+};
 /** sids strongest first -> Map sid -> group (1..n), dealt back and forth. */
 export function dealGroups(sids, n = groupsFor(sids.length)) {
   const out = new Map();

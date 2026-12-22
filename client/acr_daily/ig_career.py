@@ -19,7 +19,7 @@ run-out, start, finish, crests). The website shows the same (server src/licences
 from . import licencemap, photos
 from .i18n import _
 from .ingamekit import (ACC, ACC_TEXT, banner, BG, img, FG2, GOOD, LINE2, MUTED, PAGE_W, PANEL, PANEL2, SOFT, WHITE, board, box, btn, chip, col, link,
-                        conditions, empty, kicker, picture, primary, row, size, sp, stack, tab_id, tabs, txt)
+                        conditions, empty, fit, kicker, picture, primary, row, size, sp, stack, tab_id, tabs, txt)
 from .licences import _fmt, damage_words, medal_name, stage_timed
 
 TAB = 'career'
@@ -30,7 +30,7 @@ TAB = 'career'
 # (the user, 22 Dec 2026: "lets split the tab of dealers and packs as separate": the DEALER's new cars and the PACKS, a tab
 # each)
 SUBS = (('event', _('NEXT RALLY')), ('standings', _('STANDINGS')), ('garage', _('GARAGE')), ('dealer', _('DEALER')), ('packs', _('PACKS')),
-        ('auctions', _('AUCTION HOUSE')))
+        ('auctions', _('AUCTION HOUSE')), ('about', _('ABOUT')))   # (ABOUT last: how it all works, the user, 22 Dec 2026)
 HIDDEN_SUBS = ('calendar', 'press')
 # (the tabs of before, sent to their new pages)
 OLD_SUBS = {'hq': 'event', 'season': 'calendar', 'deals': 'event', 'market': 'event', 'manage': 'garage', 'money': 'garage'}
@@ -49,7 +49,7 @@ LIC_GAP = 10
 BLACK = '000000'
 TIER = {'rookie': 1, 'club': 2, 'national': 3, 'continental': 4, 'world': 5}
 HERO_H = 230
-CARD_W, CARD_H = 520, 196
+CARD_W, CARD_H = 520, 222             # (196 until 22 Dec 2026: the stamp cut, the medal squares under the card, in the game)
 LIC_PHOTO = 'sweden-2'                 # LICENCES' photo, on its tile and its banner: its car between the words and the card
 
 
@@ -197,32 +197,48 @@ def _grid(tests, pick, open_, lc=None):
     return row(*cols, va='t')
 
 
-# ROAD TO PRO (CAREER's seasons: ig_careerpages.py, the server's CAREER_FROM): off, its tile locked and "coming soon"
-# (the user, 11 Dec 2026). On, its tile opens NEXT RALLY and CAREER's own pages.
-ROAD_TO_PRO = False
-# THE PRESEASON (the user, 21 Dec 2026: "Basically i slowly open career mode"; the server's src/careerpreseason.js): while
-# the server has one and the first season hasn't started, CAREER opens with these tabs only, whatever ROAD_TO_PRO says:
-# the Warm-Up rally, and the shops ("Drivers do get access to money from licences, access to auction house and packs")
-PRE_SUBS = (('preseason', _('WARM-UP')), ('garage', _('GARAGE')), ('dealer', _('DEALER')), ('packs', _('PACKS')), ('auctions', _('AUCTION HOUSE')))
+# ROAD TO PRO (CAREER's seasons: ig_careerpages.py) opens by itself, by the server's word (the user, 22 Dec 2026: "Set up
+# already to run automatically from january 1st 01:00 UTC"): its `epoch`, when the first season starts. Before it, THE
+# PRESEASON (the user, 21 Dec 2026: "Basically i slowly open career mode"; the server's src/careerpreseason.js): these tabs
+# only, the Warm-Up rally and the shops ("Drivers do get access to money from licences, access to auction house and packs")
+PRE_SUBS = (('preseason', _('WARM-UP')), ('garage', _('GARAGE')), ('dealer', _('DEALER')), ('packs', _('PACKS')), ('auctions', _('AUCTION HOUSE')),
+            ('about', _('ABOUT')))
+
+
+def _times(app):
+    """(the server's now, the first season's start), or None: no answer yet, or CAREER closed there."""
+    d = getattr(getattr(app, 'career', None), 'data', None)
+    if not isinstance(d, dict) or d.get('closed'):   # (not in yet, or nothing usable)
+        return None
+    now, epoch = d.get('now'), d.get('epoch')
+    return (now, epoch) if isinstance(now, (int, float)) and isinstance(epoch, (int, float)) else None
 
 
 def preseason_on(app):
     """Is CAREER in its preseason (the server's answer: a preseason, the first season not started)?"""
-    d = getattr(getattr(app, 'career', None), 'data', None)
-    if not isinstance(d, dict):                  # (not in yet, or nothing usable)
-        return False
-    now, epoch = d.get('now'), d.get('epoch')
-    return bool(d.get('preseason')) and isinstance(now, (int, float)) and isinstance(epoch, (int, float)) and now < epoch
+    t = _times(app)
+    return bool(t and app.career.data.get('preseason')) and t[0] < t[1]
+
+
+def season_on(app):
+    """Has the first season started (the server's answer)?"""
+    t = _times(app)
+    return bool(t) and t[0] >= t[1]
 
 
 def open_subs(app):
     """CAREER's tabs open now: ROAD TO PRO's, the preseason's, or none (coming soon)."""
-    return SUBS if ROAD_TO_PRO else PRE_SUBS if preseason_on(app) else ()
+    return SUBS if season_on(app) else PRE_SUBS if preseason_on(app) else ()
 
 
 def career_open(app):
     """Is there anything of CAREER's own to open (HOME's tile, the menu's)?"""
     return bool(open_subs(app))
+
+
+def _shown(app, sub):
+    """May this page of CAREER be shown now?"""
+    return sub in ('menu', 'licences') or sub in dict(open_subs(app)) or (sub in HIDDEN_SUBS and season_on(app))
 
 
 MENU_H = 520                          # CAREER's two tiles (the user, 11 Dec 2026: "2 tiles. One is Road to Pro, its locked
@@ -232,13 +248,11 @@ MENU_H = 520                          # CAREER's two tiles (the user, 11 Dec 202
 def _pro_state(ig):
     """ROAD TO PRO's tile: (its chip's words, the chip's colour, locked), and the lines under it when it is open."""
     d = getattr(getattr(ig.app, 'career', None), 'data', None) or {}
-    if not ROAD_TO_PRO and preseason_on(ig.app):
+    if preseason_on(ig.app):
         ps = d.get('preseason') or {}
         return (_('WARM-UP OPEN NOW') if ps.get('status') == 'open' else _('PRESEASON')), GOOD if ps.get('status') == 'open' else WHITE, False
-    if not ROAD_TO_PRO:
+    if not season_on(ig.app):
         return _('COMING SOON'), LINE2, True
-    if d.get('closed'):
-        return _('OPENS SOON'), LINE2, False
     if (d.get('round') or {}).get('status') == 'open':
         return _('RALLY OPEN NOW'), GOOD, False
     return (_('YOUR SEASON') if d.get('started') else _('OPEN')), WHITE, False
@@ -313,7 +327,7 @@ def page(ig):
     m = _mem(ig)
     sub = m['sub'] = _place(m, m.get('sub', 'menu'))
     subs = open_subs(ig.app)
-    if sub not in ('menu', 'licences') and not (sub in dict(subs) or (ROAD_TO_PRO and sub in HIDDEN_SUBS)):   # (not open yet)
+    if not _shown(ig.app, sub):                  # (not open yet)
         sub = m['sub'] = 'menu'
     if sub == 'menu':
         cr = getattr(ig.app, 'career', None)
@@ -415,9 +429,9 @@ def _card(ig, lic):
     holder = ig.app.s.get('name') if hasattr(ig.app, 's') else None
     mid = row(img(em, 84, 84) if em else sp(84),
               col(txt(_('LICENCE'), 13, 'bold', '52525B', sp=200),
-                  txt((lic.get('name') or '').upper(), 40, 'bold', BG),
+                  txt((lic.get('name') or '').upper(), 36, 'bold', BG),
                   txt(_('HOLDER'), 12, 'bold', '52525B', sp=200, pad=[0, 4, 0, 0]),
-                  txt((holder or _('Sign in with Steam')).upper(), 18, 'bold', BG, sp=40),
+                  txt(fit((holder or _('Sign in with Steam')).upper(), 220, 18)[0], 18, 'bold', BG, sp=40),
                   pad=[18, 0, 0, 0], fill=1),
               col(sp(h=1, fill=1), box(txt(stamp, 18, 'bold', stamp_c, sp=140), bg='-', ol=stamp_c, olw=2, p=[10, 3, 10, 3])), va='c')
     body = col(mid, sp(h=1, fill=1), squares, pad=[18, 12, 18, 14], va='f')
@@ -555,7 +569,7 @@ def click(ig, action, arg):
         elif arg == 'auctions':
             m['lot'] = None
         arg = _place(m, arg)
-        m['sub'] = arg if arg in ('menu', 'licences') or arg in dict(subs) or (ROAD_TO_PRO and arg in HIDDEN_SUBS) else 'menu'
+        m['sub'] = arg if _shown(ig.app, arg) else 'menu'
         cr = getattr(ig.app, 'career', None)
         if cr is not None and arg != 'licences':
             if not cr.busy:

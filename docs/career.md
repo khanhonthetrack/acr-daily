@@ -46,7 +46,7 @@ the app's CAREER tab is on the test-build branch only until it is released. Whil
 it opens soon (the API answers 404) and LICENCES stays open.
 
 **ROAD TO PRO** (the user, 14 Dec 2026, branch `road-to-pro`; the design canvas:
-https://claude.ai/artifact/5HyCQPA9uRwTRa4VMDKMdS): seasons of 13 weeks from Tuesday 5 January 2027 (twelve of racing,
+https://claude.ai/artifact/5HyCQPA9uRwTRa4VMDKMdS): seasons of 13 weeks, the first from Friday 1 January 2027, 01:00 UTC (twelve of racing,
 the off-season the thirteenth), five events a season of which the best four count, a Season Finale open all of week 12 on a shorter route, a
 pyramid of groups of 30 (one championship a tier), a calendar for Google Calendar and Outlook. No sanctioned events (the user: "Skip sanctioned events,
 dont introduce them"). Migration 0082.
@@ -94,8 +94,8 @@ event's code reads it, career or not), `0089_career_store.sql`, `0090_career_pre
 with other migrations of main's: the file names are what count.)
 
 Then career opens with `CAREER_FROM` in `server/wrangler.toml` (the first day; empty = off: no career API, the app says
-"opens soon") and an app release with this code (CAREER's preseason pages; ROAD TO PRO's seasons stay behind
-`ig_career.ROAD_TO_PRO` until a later release turns it on).
+"opens soon") and an app release with this code (CAREER's preseason pages; ROAD TO PRO's seasons open by themselves on
+1 January 2027, 01:00 UTC: the switch, below).
 
 ## The preseason: New Year Warm-Up
 
@@ -108,19 +108,36 @@ mode". One rally before the first season (`PRESEASON` in `server/src/careerdata.
 | Service Parks | After Sweden **60 min**, after Alsace (before the Power Stage) **90 min** (the user: "60 then 90"); before SS1 the short one, 30 min (a new car; the game makes a park each day). The game's own parks (`zone`: Short 30, Default 60, Long 90). |
 | Rules | Hardcore Mode, no respawn, one superrally (30 minutes a stage missed): `CAREER_RULES`. |
 | Open | **Monday 21 December 2026** (the user: "open from tomorrow 00:00 utc", then "Switch the rally to today actually"; made by the cron's first run with `CAREER_FROM` set, open from then; live event 943 moved by hand to 21 Dec 00:00 UTC) until **Friday 1 January 2027, 00:00 UTC**; settled by the cron after it closes. |
-| Who | Every career driver, one field (no tiers yet: the seeding is on 5 January). In the Rookie league with no season: no points, no standings. |
+| Who | Every career driver, one field (no tiers yet: the seeding is on 1 January, 01:00 UTC). In the Rookie league with no season: no points, no standings. |
 | Car | A **Peugeot 208 Rally4 lent for it** ("only loaned until the end of the event. Its not given"): a `career_cars` row of source `preseason`, made as SS1 starts, gone when the rally is settled. Not to be sold, listed, repaired in the garage or raced elsewhere. Its repairs at the parks and its truck are free. |
 | Pay | €5,000 to finish; the rally's **top 100**: P1 €10,000 down €100 a place to P100 €100; the **Power Stage's top 20**: P1 €2,000 down €100 a place to P20 €100 (finishers). |
 
 **Before the first season a career has only what it earns** (the user: "Earned only"): `/api/career/start` pays no
-savings before `CAREER_EPOCH`; the seeding (`seedStmts`, the first season's groups) pays everyone's €25,000 then, once
+savings before the opening (`opensAt`); the seeding (`seedStmts`, the first season's groups) pays everyone's €25,000 then, once
 (ref `start`), and the higher tiers' start money on top as before. The licences' medals pay at once, as always. The
 sponsor's loan car isn't offered before the first season. The DEALER, the STORE's packs, the GARAGE and the AUCTION
 HOUSE are open (the house's own weekly lots start with the seasons; the drivers' own lots close before them too).
 
-**The app**: while the server's `/api/career` has a `preseason` and its `now` is before its `epoch`, CAREER opens with
-WARM-UP, GARAGE, DEALER and AUCTION HOUSE only (`ig_career.PRE_SUBS`, `preseason_on`), whatever `ROAD_TO_PRO` says;
-HOME shows CAREER's tile. NEXT RALLY, STANDINGS, the calendar and the press stay closed until `ROAD_TO_PRO` opens them.
+**The app**: while the server's `/api/career` has a `preseason` and its `now` is before its `epoch` (the opening),
+CAREER opens with WARM-UP, GARAGE, DEALER, PACKS, AUCTION HOUSE and ABOUT only (`ig_career.PRE_SUBS`, `preseason_on`).
+From the opening on it shows ROAD TO PRO's own tabs by itself (`season_on`): no release and no switch needed.
+
+### The switch to the full career: Friday 1 January 2027, 01:00 UTC
+
+The user, 22 Dec 2026: "Set up already to run automatically from january 1st 01:00 UTC: on jan 1st seeding takes from
+ranking of dailies; warm up switches to full career mode with people in appropriate classes; everything that is needed
+to switch to career". The Warm-Up closes at 00:00 UTC and is settled by the cron within the hour; from 01:00 UTC the
+cron's next run (`careerDue`: every run in the first hour, then once in ten minutes) or the first driver to open CAREER:
+
+- makes Season 1 (*Winter 2027*) and its events, the first rally open at once;
+- starts a career for **everyone in the daily ranking** and everyone who has opened CAREER (`startCareer`: nobody presses
+  START; "everyone automatically starts career");
+- seeds them all by the daily ranking (The ladder, below) and deals the groups, the start money and the rivals.
+
+Season 1's week 1 is longer: from 1 January to Tuesday 12 January. Every later week starts on a Tuesday, as before. All of
+it is written in bulk (`server/src/careerbulk.js`): the size of the field doesn't add D1 queries (the free plan's 50 a run,
+shared by all of a run's jobs, so the opening's runs are the career's alone: `careerAlone`);
+`server/test/careeropening.test.mjs` plays it with 1,113 drivers.
 
 ## The year
 
@@ -128,7 +145,7 @@ HOME shows CAREER's tile. NEXT RALLY, STANDINGS, the calendar and the press stay
 |---|---|
 | A year | 4 seasons of 13 weeks (91 days), from `CAREER_EPOCH` (**Tuesday 5 January 2027**, 00:00 UTC; the user: "Season starts from first tuesday of 2027"). 4 × 13 weeks = 364 days, so every season starts on a Tuesday (Spring 6 April, Summer 6 July, Autumn 5 October, Winter 2028 4 January). |
 | Seasons | Named by the weather they get: **Winter** (January to March), **Spring**, **Summer**, **Autumn**, and their year: *Winter 2027*, *Spring 2027*... |
-| A week | Tuesday 00:00 UTC to the next Tuesday. |
+| A week | Tuesday 00:00 UTC to the next Tuesday (Season 1's first: from Friday 1 January, 01:00 UTC). |
 | Events | **Five** a season, the championship's rounds: rallies in weeks **1-2, 4-5, 7-8 and 10-11** (open two weeks each), and the **Season Finale in week 12** (open one week). **The best 4 of the 5 count** (the user: "It's 1-12 and 13 is free. So 1-2, 4-5, 7-8, 10-11 and 12. Only performance from best 4 out of 5 events is counted"). |
 | Off weeks | Weeks 3, 6 and 9: the **side events** (below). No points. |
 | The season's end | As the Finale closes (week 12's end): the standings are final, prize money paid, drivers promoted and relegated, contracts end. |
@@ -142,16 +159,16 @@ Sweden, Alsace, Monte Carlo; Autumn Wales, Alsace, Greece, Sweden, Monte Carlo).
 
 Five tiers, the licences' five, **one championship each** (the user, 14 Dec 2026: "I think the 2 classes thing is
 complicated. Why not just have 1 class ... And have historic events instead"). A tier changes only by promotion and
-relegation (POST /api/career/champ answers 410). Each tier also has a **historic class**, raced only in its off-week
-side events (Side events, below), in a historic car of the driver's own, bought, won or borrowed.
+relegation (POST /api/career/champ answers 410). The off weeks' side events
+are driven in historic cars drawn at random (Side events, below).
 
-| Tier | Groups (places) | Championship | Off weeks' historic class |
-|---|---|---|---|
-| World | 1 (30) | World Rally Series · WR (206 WRC, Xsara WRC) | Group S (Delta S4 Evo2) |
-| Continental | 2 (60) | Group A Masters · A8 (Delta Integrale, Impreza S3) | Group B (037, Delta S4) |
-| National | 4 (120) | National Rally2 · Rally2 (Polo, i20, Fabia) | Historic H1 (Stratos, 131, Quattro Gr4) |
-| Club | 8 (240) | Kit Car Cup · K11 (Peugeot 306 Maxi) | Historic H2 (Alpine A110, Fiat 124) |
-| Rookie | as many as it takes | Junior Rally Cup · Rally4 (Peugeot 208) | Historic H3 (Mini, Fulvia, Alfa GTA) |
+| Tier | Groups (places) | Championship |
+|---|---|---|
+| World | 1 (30) | World Rally Series · WR (206 WRC, Xsara WRC) |
+| Continental | 2 (60) | Group A Masters · A8 (Delta Integrale, Impreza S3) |
+| National | 4 (120) | National Rally2 · Rally2 (Polo, i20, Fabia) |
+| Club | 8 (240) | Kit Car Cup · K11 (Peugeot 306 Maxi) |
+| Rookie | as many as it takes | Junior Rally Cup · Rally4 (Peugeot 208) |
 
 **The pyramid** (`PYRAMID`; the user: "regroup groups to 1,2,4,8, and rookies. But last 10 people get downgrades";
 for a userbase of about 300): groups of 30, each tier twice the groups of the one above. At a season's end **every
@@ -161,8 +178,8 @@ groups below (5 each). The tier's up and down are shared out between the groups 
 seats sends that many fewer down (they would only come back up). After every championship has ended, **empty seats are
 filled from the top down** by the best of the tier below who stayed, each group's P1 first, then the P2s (`vacancyStmts`).
 
-**The opening** (the user: "build with the seeding"): everyone who has started a career by the first season's start
-(Tuesday 5 January 2027) is **seeded by ACR Daily driver rating** (`seedStmts`): the best 30 in World, the next 60 in
+**The opening** (the user: "build with the seeding"): everyone in the daily ranking, and everyone with a career, is
+**seeded by their place in it** (`seedStmts`) as the first season starts (Friday 1 January 2027, 01:00 UTC): the best 30 in World, the next 60 in
 Continental, 120 in National, 240 in Club, the rest (and anyone with no rating) in Rookie. A seeded driver gets the
 **start money of their tier** (`START_MONEY`: the cheapest championship car of the tier and €11,000 × M to run it):
 
@@ -184,8 +201,8 @@ purse by its own finishers), promotion and relegation, targets and rivals are a 
 
 **Any car can be bought**, of any tier and class, at the dealer and at the auction house (the user: "allow to buy cars
 outside of your class, just as collection"): only a car of the championship's class races in its rallies (the active
-car); a historic car of the tier's class drives its off weeks; the rest are a collection. Only the
-tier's historic cars can be borrowed, for the off weeks.
+car); a historic car drives the off-week events it is drawn for; the rest are a collection. Only the
+cars drawn for the tier's off weeks can be borrowed, for them.
 
 Each championship is an official league of ACR Daily's (`leagues.career` = its key, e.g. `rookie-m`), unlisted:
 the career puts its drivers in it. Its rounds are its events, its season one of the league's seasons.
@@ -270,7 +287,7 @@ Park, or else at the Power Stage** (`CAREER_RULES.superrally`: 30; `leagues.js` 
 
 The user, 14 Dec 2026: "What happens if someone joins career midway?"
 
-- A career can start any day: in Rookie, into its **smallest group** (above). Only the opening seeds by rating.
+- A career begins as CAREER is first opened, on any day: in Rookie, into its **smallest group** (above). Only the opening seeds by rating.
 - The rally open now can still be driven, until it closes. Rallies already closed count as none: the best 4 of 5 makes
   one missed free.
 - They are in the standings like everyone: promoted if their points put them in the tier's top 80 (Rookie), never
@@ -283,8 +300,8 @@ The user, 14 Dec 2026: "What happens if someone joins career midway?"
 Career money is euros, a currency of its own: it is never ACR Daily's credits, can't be bought, sent or cashed.
 
 A new career starts with **€25,000** of savings: a new 208 Rally4 (€20,000) and money for its repairs (a driver
-seeded higher at the opening: the start money of their tier, The ladder). A historic H3 car for the off weeks (a Mini,
-€14,000) comes later, or is borrowed. Everything below but the licences is scaled by the tier: Rookie ×1, Club ×2, National ×4, Continental ×8, World ×16 (the *M*
+seeded higher at the opening: the start money of their tier, The ladder). The off weeks' historic cars are borrowed,
+or bought later. Everything below but the licences is scaled by the tier: Rookie ×1, Club ×2, National ×4, Continental ×8, World ×16 (the *M*
 below).
 
 ### What comes in
@@ -311,7 +328,7 @@ Continental 65 %, World 70 %. The prices below are before it.
 | The truck | €500 × M for a DNF. |
 | Cars | Bought new at the dealer, or won at the auction house. |
 | Packs | The dealer's, below. |
-| A historic car borrowed | 10 % of its price each off-week event started in it (a Rookie's Mini €1,400); one at a time, given back once its repairs are paid (402 without the money). |
+| A historic car borrowed | 10 % of its price each off-week event started in it, at most €1,400 × M (`ECON.rentMax`, `rentPrice`: a car above the tier must stay affordable); one at a time, given back once its repairs are paid (402 without the money). |
 
 **Nobody goes broke:**
 
@@ -515,12 +532,13 @@ only take part once ...). But they are not included in the championship standing
 
 Each off week has one of three single-player events, in an order drawn for the season, open from its Tuesday to the
 next; one of the three weeks (drawn too) also has the **Weekend Double**, open its Friday to its Sunday (Weekend Warriors until 21 Dec 2026). All are career events of the driver's own
-championship, driven in **the tier's historic class** (the user: "have historic events instead"; `HISTORIC`, `eventCarOf`):
-a historic car of the driver's own (bought, won or borrowed: the newest of the class; the championship car stays the active
+championship, driven in **a historic car drawn at random** for each event and tier (the user, 22 Dec 2026: "it should be
+different historic cars randomly - dont make it all the same. Its boring"; `sideCars`, `eventCarOf`), any historic car of the game,
+no car twice running for a tier: one of the driver's own (bought, won or borrowed; the championship car stays the active
 one), Hardcore Mode with no respawn, the car's damage in and out, the Service Park by the minute, a DNF's truck paid.
-Nothing is paid to enter; a borrowed historic car costs **10 % of its price** an event
-(`ECON.historicRentShare`; the user: "you can borrow a car (expensive) or you can use
-your own (encourages to buy more cars)"): a Rookie's Mini €1,400, most of what the event pays. None counts in the standings (the
+Nothing is paid to enter; a borrowed historic car costs **10 % of its price** an event, at most €1,400 × M
+(`rentPrice`; the user: "you can borrow a car (expensive) or you can use
+your own (encourages to buy more cars)"): in Rookie €1,400 at most, most of what the event pays. None counts in the standings (the
 events have no season). The pay is × the tier's M (Rookie's below).
 
 **Across countries** (the user, 21 Dec 2026: "i expected events similar to gravel shakedown, where you could have rallies
@@ -594,8 +612,9 @@ DRIVE, the target and the rival, my car and each part's repair, what the rally p
 **STANDINGS** (the five championships, a tab per group, the promotion and relegation places), **GARAGE** (my cars, their
 repairs, the money, my championship: nothing is bought there), **DEALER** (two counters: NEW CARS and PACKS) and **AUCTION
 HOUSE** (the lots, and SELL A CAR, where GARAGE's SELL IT leads). From NEXT RALLY: the **CALENDAR** (the 13 weeks, what
-comes next, the calendar links, the side events) and the **PRESS**. Before a career, START HERE
-starts it (no licence needed) and a panel says what the licence medals pay.
+comes next, the calendar links, the side events, each with its drawn car and BORROW) and the **PRESS**. **ABOUT**, the last
+tab, explains all of it (the user, 22 Dec 2026); there is no START: everyone has a career. CAREER is a tab of the in-game
+menu's header too ("Add a career tab on top of the menu as well!"), and HOME's tile.
 
 ## Not in this build
 

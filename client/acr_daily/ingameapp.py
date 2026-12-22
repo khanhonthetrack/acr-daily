@@ -29,6 +29,7 @@ import tkinter.messagebox as tk_messagebox
 
 from . import liverally, photos, saveslot, settings
 from .i18n import _
+from . import ingamekit
 from .ingamekit import (ACC, BG, FG2, LINE2, MUTED, PANEL, PANEL2, PICS_DIR, SOFT, WHITE, box, btn, col, count_chip, edit,
                         empty, kicker, primary, quiet, row, rule, scroll, size, sp, stack, txt)
 
@@ -53,10 +54,11 @@ QUIZ_W, QUIZ_TOP = 860, 150             # the post-race interview over the stage
 # (championships, 1V1s, cups), WATCH (everyone on a stage now); no COMMUNITY
 # since 17 Dec 2026: the app's DOWNLOADS only, downloads.py)
 # (17 Dec 2026, the user: CAREER "coming soon", a new PRACTICE with two tiles, LICENCES and the SCHOOL: PRACTICE in
-# CAREER's place; 22 Dec 2026, the user: CAREER a tile on HOME, ROAD TO PRO and LICENCES in it; PRACTICE's tab the SCHOOL)
+# CAREER's place; 22 Dec 2026, the user: CAREER a tile on HOME, ROAD TO PRO and LICENCES in it; PRACTICE's tab the SCHOOL;
+# later that day: "Add a career tab on top of the menu as well!")
 TABS = (('home', _('HOME')), ('events', _('EVENTS'))) + (
     (('live', _('MULTIPLAYER')),) if liverally.ON else ()) + (
-    ('comp', _('ONLINE RALLIES')), ('practice', _('SCHOOL')), ('watch', _('WATCH')),
+    ('career', _('CAREER')), ('comp', _('ONLINE RALLIES')), ('practice', _('SCHOOL')), ('watch', _('WATCH')),
     ('inbox', _('INBOX')), ('profile', _('PROFILE')), ('settings', _('SETTINGS')))
 # each tab's page (ig_<name>.py); 'daily' and 'tt' are EVENTS' sub-tabs, each its own page still
 PAGES = {'home': 'ig_home', 'events': 'ig_events', 'daily': 'ig_daily', 'tt': 'ig_tt', 'copilot': 'ig_copilot', 'casual': 'ig_casual', 'party': 'ig_party',
@@ -65,7 +67,6 @@ PAGES = {'home': 'ig_home', 'events': 'ig_events', 'daily': 'ig_daily', 'tt': 'i
          'profile': 'ig_profile', 'settings': 'ig_settings', 'replay': 'ig_replay',
          'prep': 'ig_prep', 'career': 'ig_career', 'practice': 'ig_practice'}   # (prep: DRIVE's set-up screen, no tab)
 EVENT_SUBS = ('daily', 'tt', 'copilot')
-HOME_SUBS = ('career',)                 # (CAREER, opened from its tile on HOME: HOME lit in the header)
 # WATCH's sub-tabs (the user, 4 Dec 2026: "Inside Watch you can have three tabs. One is LIVE. Next is REPLAY (instead of
 # having 2 separate pages). The third one can be interviews"): ig_watchtabs.py; 'watch' itself is LIVE's page
 WATCH_SUBS = ('watch', 'replay', 'interviews')
@@ -136,6 +137,17 @@ def pad_b_pressed(holder):
 
 
 # ---------------------------------------------------------------------- the files
+HEAD_ROOM = 1400                        # (the header's 1840 less the logo, the X and a long driver name)
+
+
+def head_size(labels):
+    """The size of the header's tabs: 17, a little smaller in a language whose words would run into the driver's name."""
+    for sz in (17, 16, 15, 14):
+        if sum(ingamekit.ems(x) * sz + len(x) * sz * 0.08 + 30 for x in labels) <= HEAD_ROOM:
+            break
+    return sz
+
+
 class Writer:
     """ingame-app.txt, kept open and overwritten in place (opening a changed file costs the game ms: ghostui.open_kept),
     cut to what was just written."""
@@ -658,6 +670,8 @@ class InGameApp:
     def click(self, id_):
         kind, _sep, arg = id_.partition(':')
         if kind == 'tab':
+            if arg == 'career' and self.tab == 'career':   # (CAREER pressed again: its front, ROAD TO PRO and LICENCES)
+                self.mem('career')['sub'] = 'menu'
             self.tab = self._sub_of(arg)
             self.dialog = None
             self.prep = None
@@ -784,8 +798,6 @@ class InGameApp:
         """The header's tab lit for the page on screen (EVENTS for its sub-tabs)."""
         if self.tab in EVENT_SUBS:
             return 'events'
-        if self.tab in HOME_SUBS:
-            return 'home'
         return 'watch' if self.tab in WATCH_SUBS else self.tab
 
     def _sub_of(self, tab):
@@ -1153,11 +1165,12 @@ class InGameApp:
         a = self.app
         tabs = []
         head = self.head_tab()
+        sz = head_size([label for _k, label in TABS])
         for kind, label in TABS:
             on = kind == head
             # (the tab on screen is where the focus starts: red under it, as the main buttons, not white on white)
             tabs.append(btn('tab:' + kind, label, bg=WHITE if on else '-', hov=ACC if on else PANEL2, foc=ACC,
-                            fg=BG if on else FG2, hfg=WHITE, sz=17, f='bold', sp=80, p=[14, 7, 14, 7],
+                            fg=BG if on else FG2, hfg=WHITE, sz=sz, f='bold', sp=80, p=[14, 7, 14, 7],
                             pad=[0 if not tabs else 2, 0, 0, 0]))
             if kind == 'inbox' and getattr(a, 'inbox_unread', 0):
                 tabs.append(count_chip(a.inbox_unread, pad=[4, 0, 0, 0]))

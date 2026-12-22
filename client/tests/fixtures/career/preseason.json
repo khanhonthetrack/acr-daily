@@ -1,12 +1,13 @@
 {
  "now": 1797944400000,
- "epoch": 1799107200000,
+ "epoch": 1798765200000,
  "season": {
   "index": -1,
   "name": "Autumn 2026",
   "week": 12,
   "weeks": 13,
   "starts": 1791244800000,
+  "opens": 1791244800000,
   "ends": 1799107200000,
   "weekEnds": 1798502400000,
   "quarter": 3,
@@ -64,35 +65,35 @@
   "sides": [
    {
     "kind": "sponsor",
-    "name": "Sponsor Day · Alsace",
+    "name": "Sponsor Day · Greece · Sweden · Monte Carlo",
     "week": 3,
     "opens": 1792454400000,
     "closes": 1793059200000,
-    "rally": "Alsace"
+    "rally": "Greece · Sweden · Monte Carlo"
    },
    {
     "kind": "weekend",
-    "name": "Weekend Warriors · Alsace",
+    "name": "Weekend Double · Greece · Sweden",
     "week": 3,
     "opens": 1792713600000,
     "closes": 1792972800000,
-    "rally": "Alsace"
+    "rally": "Greece · Sweden"
    },
    {
     "kind": "test",
-    "name": "Test Day · Greece",
+    "name": "Surface Test · Monte Carlo · Wales",
     "week": 6,
     "opens": 1794268800000,
     "closes": 1794873600000,
-    "rally": "Greece"
+    "rally": "Monte Carlo · Wales"
    },
    {
     "kind": "fanshow",
-    "name": "Fan Show · Greece",
+    "name": "Night Show · Alsace · Wales",
     "week": 9,
     "opens": 1796083200000,
     "closes": 1796688000000,
-    "rally": "Greece"
+    "rally": "Alsace · Wales"
    }
   ]
  },
@@ -379,9 +380,9 @@
   "sides": [
    {
     "kind": "test",
-    "name": "Test Day",
-    "about": "Paid for each stage you finish, with a bonus if the car comes back with little damage.",
-    "stages": 3,
+    "name": "Surface Test",
+    "about": "Two stages on tarmac, a Service Park, then two on gravel. Paid for each stage you finish, with a bonus if the car comes back with little damage.",
+    "stages": 4,
     "pay": {
      "rookie": "€350 a stage, €600 more for a car with no part under 80 %",
      "club": "€700 a stage, €1,200 more for a car with no part under 80 %",
@@ -392,8 +393,8 @@
    },
    {
     "kind": "fanshow",
-    "name": "Fan Show",
-    "about": "Two short stages. A fee for taking part, and a prize for the three fastest drivers.",
+    "name": "Night Show",
+    "about": "Two short stages at night, one in each of two countries, back to back. A fee for taking part, and a prize for the three fastest drivers.",
     "stages": 2,
     "pay": {
      "rookie": "€1,100 to appear, up to €1,200 more for the fastest",
@@ -405,28 +406,28 @@
    },
    {
     "kind": "sponsor",
-    "name": "Sponsor Day",
-    "about": "Finish the event to get paid.",
+    "name": "Sponsor Tour",
+    "about": "A road trip: one stage in each of three countries, with no Service Park on the way. Paid to finish, more if the car arrives with no part under 50 %.",
     "stages": 3,
     "pay": {
-     "rookie": "€1,600 to finish",
-     "club": "€3,200 to finish",
-     "national": "€6,400 to finish",
-     "continental": "€12,800 to finish",
-     "world": "€25,600 to finish"
+     "rookie": "€1,600 to finish, €500 more for a car with no part under 50 %",
+     "club": "€3,200 to finish, €1,000 more for a car with no part under 50 %",
+     "national": "€6,400 to finish, €2,000 more for a car with no part under 50 %",
+     "continental": "€12,800 to finish, €4,000 more for a car with no part under 50 %",
+     "world": "€25,600 to finish, €8,000 more for a car with no part under 50 %"
     }
    },
    {
     "kind": "weekend",
-    "name": "Weekend Warriors",
-    "about": "Four stages, open Friday to Sunday. Prize money for the fastest drivers.",
+    "name": "Weekend Double",
+    "about": "Open Friday to Sunday. In one country a short stage twice around a long one, then a Power Stage in another. Prize money for the fastest, and a bonus for the three fastest on the Power Stage.",
     "stages": 4,
     "pay": {
-     "rookie": "€400 to finish, €1,600 to the winner",
-     "club": "€800 to finish, €3,200 to the winner",
-     "national": "€1,600 to finish, €6,400 to the winner",
-     "continental": "€3,200 to finish, €12,800 to the winner",
-     "world": "€6,400 to finish, €25,600 to the winner"
+     "rookie": "€400 to finish, €1,600 to the winner, up to €300 on the Power Stage",
+     "club": "€800 to finish, €3,200 to the winner, up to €600 on the Power Stage",
+     "national": "€1,600 to finish, €6,400 to the winner, up to €1,200 on the Power Stage",
+     "continental": "€3,200 to finish, €12,800 to the winner, up to €2,400 on the Power Stage",
+     "world": "€6,400 to finish, €25,600 to the winner, up to €4,800 on the Power Stage"
     }
    }
   ],
@@ -476,7 +477,8 @@
     "places": null,
     "up": 80,
     "down": 0,
-    "startMoney": 25000
+    "startMoney": 25000,
+    "rent": 1400
    },
    {
     "id": "club",
@@ -523,7 +525,8 @@
     "places": 240,
     "up": 40,
     "down": 80,
-    "startMoney": 74000
+    "startMoney": 74000,
+    "rent": 2800
    },
    {
     "id": "national",
@@ -570,7 +573,8 @@
     "places": 120,
     "up": 20,
     "down": 40,
-    "startMoney": 139000
+    "startMoney": 139000,
+    "rent": 5600
    },
    {
     "id": "continental",
@@ -617,7 +621,8 @@
     "places": 60,
     "up": 10,
     "down": 20,
-    "startMoney": 238000
+    "startMoney": 238000,
+    "rent": 11200
    },
    {
     "id": "world",
@@ -664,7 +669,8 @@
     "places": 30,
     "up": 0,
     "down": 10,
-    "startMoney": 556000
+    "startMoney": 556000,
+    "rent": 22400
    }
   ],
   "champs": [
@@ -808,7 +814,6 @@
       "cls": "H3",
       "price": 16000,
       "run": 40,
-      "rent": 1600,
       "make": "Alfa Romeo"
      },
      {
@@ -817,7 +822,6 @@
       "cls": "H3",
       "price": 14000,
       "run": 40,
-      "rent": 1400,
       "make": "Mini"
      },
      {
@@ -826,7 +830,6 @@
       "cls": "H3",
       "price": 18000,
       "run": 40,
-      "rent": 1800,
       "make": "Lancia"
      }
     ]
@@ -845,7 +848,6 @@
       "cls": "H2",
       "price": 38000,
       "run": 30,
-      "rent": 3800,
       "make": "Alpine"
      },
      {
@@ -854,7 +856,6 @@
       "cls": "H2",
       "price": 34000,
       "run": 30,
-      "rent": 3400,
       "make": "Fiat"
      }
     ]
@@ -873,7 +874,6 @@
       "cls": "H1",
       "price": 84000,
       "run": 20,
-      "rent": 8400,
       "make": "Audi"
      },
      {
@@ -882,7 +882,6 @@
       "cls": "H1",
       "price": 62000,
       "run": 20,
-      "rent": 6200,
       "make": "Fiat"
      },
      {
@@ -891,7 +890,6 @@
       "cls": "H1",
       "price": 78000,
       "run": 20,
-      "rent": 7800,
       "make": "Lancia"
      }
     ]
@@ -911,7 +909,6 @@
       "cls": "B2",
       "price": 220000,
       "run": 12,
-      "rent": 22000,
       "make": "Lancia"
      },
      {
@@ -920,7 +917,6 @@
       "cls": "B1",
       "price": 260000,
       "run": 12,
-      "rent": 26000,
       "make": "Lancia"
      }
     ]
@@ -939,7 +935,6 @@
       "cls": "S",
       "price": 520000,
       "run": 8,
-      "rent": 52000,
       "make": "Lancia"
      }
     ]
@@ -1002,7 +997,8 @@
     "continental": 2.5,
     "world": 3
    },
-   "historicRentShare": 0.1
+   "historicRentShare": 0.1,
+   "rentMax": 1400
   },
   "production": {
    "rookie": 40,
@@ -1298,14 +1294,7 @@
   "champName": "Junior Rally Cup",
   "tier": "rookie",
   "tierName": "Rookie",
-  "historic": {
-   "key": "rookie-h",
-   "tier": "rookie",
-   "name": "Historic H3",
-   "classes": [
-    "H3"
-   ]
-  },
+  "offWeek": null,
   "grp": 1,
   "group": "A",
   "money": 0,
@@ -1399,15 +1388,27 @@
  "sides": [
   {
    "kind": "sponsor",
-   "name": "Pinewood Outdoor Day · Alsace",
-   "title": "Pinewood Outdoor Day",
-   "about": "Finish the event to get paid.",
+   "name": "Pinewood Outdoor Tour · Greece · Sweden · Monte Carlo",
+   "title": "Pinewood Outdoor Tour",
+   "about": "A road trip: one stage in each of three countries, with no Service Park on the way. Paid to finish, more if the car arrives with no part under 50 %.",
    "week": 3,
    "opens": 1792454400000,
    "closes": 1793059200000,
-   "rally": "Alsace",
-   "pay": "€1,600 to finish",
+   "rally": "Greece · Sweden · Monte Carlo",
+   "places": [
+    "Greece",
+    "Sweden",
+    "Monte Carlo"
+   ],
+   "pay": "€1,600 to finish, €500 more for a car with no part under 50 %",
    "stages": 3,
+   "twist": null,
+   "car": {
+    "id": "LanciaFulviaHF",
+    "name": "Lancia Fulvia Coupe HF",
+    "rent": 1400,
+    "have": null
+   },
    "sponsor": {
     "key": "pinewood",
     "name": "Pinewood Outdoor",
@@ -1419,15 +1420,30 @@
   },
   {
    "kind": "weekend",
-   "name": "Weekend Warriors · Alsace",
-   "title": "Weekend Warriors",
-   "about": "Four stages, open Friday to Sunday. Prize money for the fastest drivers.",
+   "name": "Weekend Double · Greece · Sweden",
+   "title": "Weekend Double",
+   "about": "Open Friday to Sunday. In one country a short stage twice around a long one, then a Power Stage in another. Prize money for the fastest, and a bonus for the three fastest on the Power Stage.",
    "week": 3,
    "opens": 1792713600000,
    "closes": 1792972800000,
-   "rally": "Alsace",
-   "pay": "€400 to finish, €1,600 to the winner",
+   "rally": "Greece · Sweden",
+   "places": [
+    "Greece",
+    "Sweden"
+   ],
+   "pay": "€400 to finish, €1,600 to the winner, up to €300 on the Power Stage",
    "stages": 4,
+   "twist": {
+    "key": "dusk",
+    "name": "Dawn to Dusk",
+    "about": "The same stage at 07:00, 13:00 and 19:00."
+   },
+   "car": {
+    "id": "LanciaStratosHF",
+    "name": "Lancia Stratos HF",
+    "rent": 1400,
+    "have": null
+   },
    "sponsor": null,
    "eventId": null,
    "status": "closed",
@@ -1435,15 +1451,26 @@
   },
   {
    "kind": "test",
-   "name": "Test Day · Greece",
-   "title": "Test Day",
-   "about": "Paid for each stage you finish, with a bonus if the car comes back with little damage.",
+   "name": "Surface Test · Monte Carlo · Wales",
+   "title": "Surface Test",
+   "about": "Two stages on tarmac, a Service Park, then two on gravel. Paid for each stage you finish, with a bonus if the car comes back with little damage.",
    "week": 6,
    "opens": 1794268800000,
    "closes": 1794873600000,
-   "rally": "Greece",
+   "rally": "Monte Carlo · Wales",
+   "places": [
+    "Monte Carlo",
+    "Wales"
+   ],
    "pay": "€350 a stage, €600 more for a car with no part under 80 %",
-   "stages": 3,
+   "stages": 4,
+   "twist": null,
+   "car": {
+    "id": "AlpineA110",
+    "name": "Alpine A110 1800",
+    "rent": 1400,
+    "have": null
+   },
    "sponsor": null,
    "eventId": null,
    "status": "closed",
@@ -1451,15 +1478,26 @@
   },
   {
    "kind": "fanshow",
-   "name": "Fan Show · Greece",
-   "title": "Fan Show",
-   "about": "Two short stages. A fee for taking part, and a prize for the three fastest drivers.",
+   "name": "Night Show · Alsace · Wales",
+   "title": "Night Show",
+   "about": "Two short stages at night, one in each of two countries, back to back. A fee for taking part, and a prize for the three fastest drivers.",
    "week": 9,
    "opens": 1796083200000,
    "closes": 1796688000000,
-   "rally": "Greece",
+   "rally": "Alsace · Wales",
+   "places": [
+    "Alsace",
+    "Wales"
+   ],
    "pay": "€1,100 to appear, up to €1,200 more for the fastest",
    "stages": 2,
+   "twist": null,
+   "car": {
+    "id": "Fiat131Abarth",
+    "name": "Fiat 131 Abarth",
+    "rent": 1400,
+    "have": null
+   },
    "sponsor": null,
    "eventId": null,
    "status": "closed",
@@ -1484,6 +1522,7 @@
    "active": false,
    "fits": true,
    "historic": false,
+   "offWeek": null,
    "chassis": "",
    "origin": "preseason",
    "story": {
@@ -1546,7 +1585,8 @@
     "left": 40,
     "batch": "Winter 2027",
     "tier": "rookie",
-    "rent": 2000,
+    "rent": 0,
+    "offWeek": null,
     "champs": [
      "rookie-m"
     ],
@@ -1564,7 +1604,8 @@
     "left": 40,
     "batch": "Winter 2027",
     "tier": "rookie",
-    "rent": 1600,
+    "rent": 1400,
+    "offWeek": null,
     "champs": [],
     "historic": "rookie",
     "pay": 16000
@@ -1581,6 +1622,7 @@
     "batch": "Winter 2027",
     "tier": "rookie",
     "rent": 1400,
+    "offWeek": null,
     "champs": [],
     "historic": "rookie",
     "pay": 14000
@@ -1596,7 +1638,8 @@
     "left": 40,
     "batch": "Winter 2027",
     "tier": "rookie",
-    "rent": 1800,
+    "rent": 1400,
+    "offWeek": null,
     "champs": [],
     "historic": "rookie",
     "pay": 18000
@@ -1612,7 +1655,8 @@
     "left": 30,
     "batch": "Winter 2027",
     "tier": "club",
-    "rent": 5200,
+    "rent": 0,
+    "offWeek": null,
     "champs": [
      "club-m"
     ],
@@ -1630,7 +1674,8 @@
     "left": 30,
     "batch": "Winter 2027",
     "tier": "club",
-    "rent": 3800,
+    "rent": 1400,
+    "offWeek": null,
     "champs": [],
     "historic": "club",
     "pay": 38000
@@ -1646,7 +1691,8 @@
     "left": 30,
     "batch": "Winter 2027",
     "tier": "club",
-    "rent": 3400,
+    "rent": 1400,
+    "offWeek": null,
     "champs": [],
     "historic": "club",
     "pay": 34000
@@ -1662,7 +1708,8 @@
     "left": 20,
     "batch": "Winter 2027",
     "tier": "national",
-    "rent": 9500,
+    "rent": 0,
+    "offWeek": null,
     "champs": [
      "national-m"
     ],
@@ -1680,7 +1727,8 @@
     "left": 20,
     "batch": "Winter 2027",
     "tier": "national",
-    "rent": 11000,
+    "rent": 0,
+    "offWeek": null,
     "champs": [
      "national-m"
     ],
@@ -1698,7 +1746,8 @@
     "left": 20,
     "batch": "Winter 2027",
     "tier": "national",
-    "rent": 11500,
+    "rent": 0,
+    "offWeek": null,
     "champs": [
      "national-m"
     ],
@@ -1716,7 +1765,8 @@
     "left": 20,
     "batch": "Winter 2027",
     "tier": "national",
-    "rent": 8400,
+    "rent": 1400,
+    "offWeek": null,
     "champs": [],
     "historic": "national",
     "pay": 84000
@@ -1732,7 +1782,8 @@
     "left": 20,
     "batch": "Winter 2027",
     "tier": "national",
-    "rent": 6200,
+    "rent": 1400,
+    "offWeek": null,
     "champs": [],
     "historic": "national",
     "pay": 62000
@@ -1748,7 +1799,8 @@
     "left": 20,
     "batch": "Winter 2027",
     "tier": "national",
-    "rent": 7800,
+    "rent": 1400,
+    "offWeek": null,
     "champs": [],
     "historic": "national",
     "pay": 78000
@@ -1764,7 +1816,8 @@
     "left": 12,
     "batch": "Winter 2027",
     "tier": "continental",
-    "rent": 15000,
+    "rent": 0,
+    "offWeek": null,
     "champs": [
      "continental-m"
     ],
@@ -1782,7 +1835,8 @@
     "left": 12,
     "batch": "Winter 2027",
     "tier": "continental",
-    "rent": 16000,
+    "rent": 0,
+    "offWeek": null,
     "champs": [
      "continental-m"
     ],
@@ -1800,7 +1854,8 @@
     "left": 12,
     "batch": "Winter 2027",
     "tier": "continental",
-    "rent": 22000,
+    "rent": 1400,
+    "offWeek": null,
     "champs": [],
     "historic": "continental",
     "pay": 220000
@@ -1816,7 +1871,8 @@
     "left": 12,
     "batch": "Winter 2027",
     "tier": "continental",
-    "rent": 26000,
+    "rent": 1400,
+    "offWeek": null,
     "champs": [],
     "historic": "continental",
     "pay": 260000
@@ -1832,7 +1888,8 @@
     "left": 8,
     "batch": "Winter 2027",
     "tier": "world",
-    "rent": 38000,
+    "rent": 0,
+    "offWeek": null,
     "champs": [
      "world-m"
     ],
@@ -1850,7 +1907,8 @@
     "left": 8,
     "batch": "Winter 2027",
     "tier": "world",
-    "rent": 44000,
+    "rent": 0,
+    "offWeek": null,
     "champs": [
      "world-m"
     ],
@@ -1868,7 +1926,8 @@
     "left": 8,
     "batch": "Winter 2027",
     "tier": "world",
-    "rent": 52000,
+    "rent": 1400,
+    "offWeek": null,
     "champs": [],
     "historic": "world",
     "pay": 520000
@@ -1878,6 +1937,8 @@
  },
  "auction": {
   "lots": [],
+  "watching": [],
+  "soldBy": {},
   "mine": [],
   "held": 0,
   "recent": [],
@@ -1899,6 +1960,12 @@
    "listings": 3,
    "lots": 3
   }
+ },
+ "watch": {
+  "cars": [],
+  "max": 30,
+  "lots": 0,
+  "dealer": 0
  },
  "sponsor": {
   "season": "Winter 2027",
@@ -2080,7 +2147,7 @@
   {
    "at": 1797940800000,
    "kind": "career",
-   "text": "Your career starts. Drive the New Year Warm-Up in a car the career lends you; your €25,000 of savings come as Winter 2027 starts.",
+   "text": "Your career starts. Drive the New Year Warm-Up in a car the career lends you. When Winter 2027 starts you get your start money: €25,000 in Rookie, more if your place in the daily ranking puts you in a higher tier.",
    "amount": null
   }
  ],

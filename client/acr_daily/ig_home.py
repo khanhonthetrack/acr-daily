@@ -81,7 +81,7 @@ def spec(ig, key):
         from . import ig_career
         d = getattr(getattr(a, 'career', None), 'data', None) or {}
         badge, say = None, _('Road to Pro and licences')
-        if ig_career.ROAD_TO_PRO:                # (its seasons open: what is on now)
+        if ig_career.season_on(a):               # (its seasons open: what is on now)
             rd = d.get('round') or {}
             if rd.get('status') == 'open':
                 say = _('Open now: %s') % rd.get('rally')

@@ -227,7 +227,7 @@ class Nav(Harness):
         what only the game has opens there."""
         a = self.a
         live = ['MULTIPLAYER'] if liverally.ON else []
-        self.assertEqual([t for _k, t in tabsui.NAV if t], ['EVENTS'] + live + ['ONLINE RALLIES', 'SCHOOL', 'WATCH'])
+        self.assertEqual([t for _k, t in tabsui.NAV if t], ['EVENTS'] + live + ['CAREER', 'ONLINE RALLIES', 'SCHOOL', 'WATCH'])
         self.assertNotIn('community', dict(tabsui.NAV))
         opened = []
         fake = mock.Mock()
@@ -243,8 +243,8 @@ class Nav(Harness):
         a._open_in_game('practice')
         fake.click.assert_called_with('tab:practice')
         self.assertTrue(fake.ask_open)
-        a.nav('career')                                      # (HOME's tile: no tab of its own)
-        self.assertEqual((a.ig_view, self.underlined()), ('career', {}))
+        a.nav('career')                                      # (22 Dec 2026: "Add a career tab on top of the menu as well!")
+        self.assertEqual((a.ig_view, self.underlined()), ('career', {'career': tabsui.NAV_COLOUR['career']}))
         a._open_in_game('career')
         fake.click.assert_called_with('tab:career')
         a.open_in_game('codriver')                           # (MULTIPLAYER's: its tab lit, its sub-tabs)

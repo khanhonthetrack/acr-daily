@@ -9,7 +9,8 @@
 import { catalog, checkEvent, eventStatus } from './leagues.js';
 import { drawStages } from './cups.js';
 import { routesRows } from './leaguesapi.js';
-import { CAREER_RULES, careerWeather, champsOfTier, historicOf, seeded, SIDES, sideCalendar, sideLegs, sideName, sidePay, sideStageCount,
+import { carName } from './careerhooks.js';
+import { CAREER_RULES, careerWeather, champsOfTier, rentPrice, seeded, SIDES, sideCalendar, sideLegs, sideName, sidePay, sideStageCount,
   sponsorOf, TIERS, tierIndex, TWISTS } from './careerdata.js';
 
 const DAY = 86400000, HOUR = 3600000;
@@ -120,8 +121,8 @@ async function makeSingle(env, s, x, now, leagues) {
   for (const tier of TIERS) {
     const mine = { ...x, ...sideCalendar(s, tierIndex(tier.id)).find((y) => y.week === x.week && y.kind === x.kind) };
     for (const c of champsOfTier(tier.id)) {
-      // (driven in the tier's historic class: the user, 14 Dec 2026, "have historic events instead")
-      const k = checkEvent({ name: sideName(mine), rally: x.rally, carClasses: historicOf(tier.id).classes, rules: CAREER_RULES, stages,
+      // (driven in the historic car drawn for it: careerdata.js sideCars; the user, 14 Dec 2026, "have historic events instead")
+      const k = checkEvent({ name: sideName(mine), rally: x.rally, car: carName(mine.car), rules: CAREER_RULES, stages,
         opens: x.opens, closes: x.closes }, cat, now);
       if (k.error) { console.error('career side', c.key, x.kind, k.error); continue; }
       const v = k.value;
@@ -153,10 +154,16 @@ export function payText(kind, tierId) {
   return `${e(st)} to finish, ${e(pr)} to the winner, up to ${e(pw)} on the Power Stage`;
 }
 
+const titleOf = (x) => (x.kind === 'sponsor' && x.sponsor ? `${sponsorOf(x.sponsor).name} Tour` : SIDES[x.kind].name);
+/** A tier's side events of season s still to close: [{kind, title, week, opens, closes, rally, car, carName, rent}]. */
+export const sidesLeft = (s, tierId, now) => (s.index < 0 ? [] : sideCalendar(s, tierIndex(tierId))).filter((x) => x.closes > now)
+  .map((x) => ({ kind: x.kind, title: titleOf(x), week: x.week, opens: x.opens, closes: x.closes, rally: x.rally, car: x.car, carName: carName(x.car),
+    rent: rentPrice(x.car, tierId) }));
+
 /** The season's side events as a driver of championship `champ` (tier `tierId`) sees them: [{kind, name, about, week,
- *  opens, closes, rally, status, pay, sponsor, eventId, stages, me}] in calendar order. leagueId: the
- *  championship's league. */
-export async function sidesOut(env, s, champ, tierId, leagueId, sid, now) {
+ *  opens, closes, rally, status, pay, sponsor, eventId, stages, car, me}] in calendar order. cars: the driver's
+ *  career_cars rows; car: {id, name, rent (to borrow it), have ('own', 'rent' or null)}. */
+export async function sidesOut(env, s, champ, tierId, cars, sid, now) {
   const plan = sideCalendar(s, tierIndex(tierId));
   const { results: rounds } = await env.DB.prepare(`SELECT x.event_id, x.side, x.no, e.name, e.opens, e.closes, e.stages, le.status AS my_status, le.done AS my_done,
         r.pos AS my_pos, r.earned AS my_earned, r.settled AS my_settled
@@ -164,16 +171,17 @@ export async function sidesOut(env, s, champ, tierId, leagueId, sid, now) {
       LEFT JOIN league_entries le ON le.event_id = x.event_id AND le.steam_id = ?3
       LEFT JOIN career_results r ON r.event_id = x.event_id AND r.steam_id = ?3
       WHERE x.kind = 'side' AND x.season = ?1 AND x.champ = ?2`).bind(s.index, champ, sid || '').all();
-  void leagueId;
   return plan.map((x) => {
     const sp = x.sponsor ? sponsorOf(x.sponsor) : null;
-    const base = { kind: x.kind, name: sideName(x), title: x.kind === 'sponsor' && sp ? `${sp.name} Tour` : SIDES[x.kind].name,
+    const base = { kind: x.kind, name: sideName(x), title: titleOf(x),
       about: SIDES[x.kind].about, week: x.week, opens: x.opens, closes: x.closes, rally: x.rally, places: x.places, pay: payText(x.kind, tierId),
       stages: sideStageCount(x), twist: x.twist ? { key: x.twist, name: TWISTS[x.twist].name, about: TWISTS[x.twist].about } : null,
+      car: { id: x.car, name: carName(x.car), rent: rentPrice(x.car, tierId), have: haveOf(cars, x.car) },
       sponsor: sp ? { key: sp.key, name: sp.name, color: sp.color } : null };
     const r = rounds.find((y) => y.side === x.kind && y.no === x.week);
     return { ...base, eventId: r ? r.event_id : null, status: r ? eventStatus(r, now) : now < x.opens ? 'upcoming' : now < x.closes ? 'open' : 'closed',
       me: r && r.my_status ? meOf(r) : null };
   });
 }
+const haveOf = (cars, id) => { const mine = cars.filter((c) => c.car === id && !c.listed); return !mine.length ? null : mine.some((c) => c.source !== 'rent') ? 'own' : 'rent'; };
 const meOf = (r) => ({ status: r.my_status, done: r.my_done || 0, pos: r.my_pos ?? null, earned: r.my_earned ?? null, settled: !!r.my_settled });

@@ -142,7 +142,7 @@ test('the preseason driven: made by the cron, a lent 208 for everyone, repairs a
   assert.equal(money(db, CAL), 0, 'the truck free');
 
   // closed: settled by the cron (before the first season too)
-  const after = PRESEASON.closes + H;
+  const after = PRESEASON.closes + 35 * 60000;            // (00:35, the first run past the half hour's grace; the season opens at 01:00)
   await careerTick(env, after);
   assert.equal(money(db, ANN), 5000 + 10000 + 2000);
   assert.equal(money(db, BEN), 5000 + 9900 + 1900);

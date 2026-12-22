@@ -201,6 +201,30 @@ def edit(id_, s='', hint='', **o):
     return _place(dict(t='edit', id=id_, s=s or '', hint=hint or '', sz=o.pop('sz', 18)), o)
 
 
+PICK_FOC = 'D4D4D8'                     # the tab on screen with the focus on it: a light grey, its letters are dark (dark on
+#                                         FOCUS, unreadable: seen in the game, 22 Dec 2026)
+
+
+def ems(s):
+    """How wide words are in the game's font, in ems (its size): capitals and figures 0.68, small letters 0.63, a space or a
+    thin sign 0.3, Japanese and Chinese 1 (measured in the game, 22 Dec 2026, a little over)."""
+    return sum(1.0 if ord(c) >= 0x2E80 else 0.3 if c in " .,:;'|!()·-" else 0.68 if c.isupper() or c.isdigit() else 0.63 for c in s or '')
+
+
+def fit(s, w, sz, least=None):
+    """(words, size): s on one line of w: its size made smaller down to `least` (default 3/4 of sz), then cut with '…'. The
+    mod can't clip words: a long car's name ran out of its box (the user, 22 Dec 2026)."""
+    s = s or ''
+    least = least or max(11, round(sz * 0.75))
+    while sz > least and ems(s) * sz > w:
+        sz -= 1
+    if ems(s) * sz > w:
+        while s and ems(s + '…') * sz > w:
+            s = s[:-1]
+        s = s.rstrip(' -') + '…'
+    return s, sz
+
+
 def tabs(prefix, items, on, count_bg=ACC, **o):
     """A row of sub-tabs (the app's COMPETITIONS: RALLIES / 1V1 / CUPS): items [(key, label)] or [(key, label, n)] (n:
     a count in a chip after it), on the key shown: white with dark letters, as the top line's tab (eremo33, 11 Dec
@@ -209,7 +233,7 @@ def tabs(prefix, items, on, count_bg=ACC, **o):
     for key, label, *n in items:
         here = key == on
         out.append(btn('%s:%s' % (prefix, key), label, bg=WHITE if here else '-', hov=WHITE if here else PANEL2,
-                       foc=FOCUS, fg=BG if here else FG2, hfg=BG if here else WHITE, sz=16, f='bold', sp=80,
+                       foc=PICK_FOC if here else FOCUS, fg=BG if here else FG2, hfg=BG if here else WHITE, sz=16, f='bold', sp=80,
                        p=[14, 6, 14, 6], pad=[0 if not out else 6, 0, 0, 0]))
         if n and n[0]:
             out.append(count_chip(n[0], bg=count_bg, pad=[4, 0, 0, 0]))

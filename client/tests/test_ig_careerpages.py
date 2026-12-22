@@ -21,14 +21,6 @@ def load(name):
         return json.load(f)
 
 
-def setUpModule():                     # (ROAD TO PRO's pages: off in the app until it opens, on for their tests)
-    ig_career.ROAD_TO_PRO = True
-
-
-def tearDownModule():
-    ig_career.ROAD_TO_PRO = False
-
-
 class SyncThread:
     """career.py's threads run at once (the test sees the answer)."""
     def __init__(self, target, daemon=None):
@@ -109,6 +101,14 @@ def anims(node):
     return out
 
 
+def walk(n):
+    """Every node of a tree."""
+    if isinstance(n, dict):
+        yield n
+    for v in n.values() if isinstance(n, dict) else n if isinstance(n, (list, tuple)) else ():
+        yield from walk(v)
+
+
 SUBS = [k for k, _label in ig_career.SUBS if k != 'licences'] + list(ig_career.HIDDEN_SUBS)
 
 
@@ -142,7 +142,8 @@ class Pages(unittest.TestCase):
                     for sub in SUBS:
                         node = self.draw(ig, sub)
                         if not d.get('started'):
-                            self.assertIn('START HERE  ›', texts(node), 'before a career: the ladder and the way in')
+                            self.assertIn('YOUR TIER', texts(node), 'signed out: how it all works')
+                            self.assertIn('Sign in with Steam in the app to see your career.', texts(node))
                     if d.get('started'):
                         for f in ('tier', 'all', 'drivers', 'house', 'mine', 'sell'):   # (the auction house's lots, each filter)
                             ig_career.click(ig, 'auf', f)
@@ -175,7 +176,7 @@ class Pages(unittest.TestCase):
         self.assertIn('comp.drive:%d' % ev['id'], json.dumps(node), 'DRIVE on NEXT EVENT is the RALLIES card\'s own button')
 
     def test_the_tabs_and_what_they_lead_to(self):
-        self.assertEqual([k for k, _l in ig_career.SUBS], ['event', 'standings', 'garage', 'dealer', 'packs', 'auctions'])
+        self.assertEqual([k for k, _l in ig_career.SUBS], ['event', 'standings', 'garage', 'dealer', 'packs', 'auctions', 'about'])
         d = load('driving')
         node = json.dumps(self.draw(Ig(d), 'event'))
         for sub in ('standings', 'garage', 'calendar', 'press'):
@@ -287,10 +288,11 @@ class Pages(unittest.TestCase):
     def test_one_championship_a_tier_and_its_historic_off_weeks(self):
         started = load('started')
         self.assertNotIn('canChange', started['me'])
-        self.assertEqual(started['me']['historic']['classes'], ['H3'])
+        ow = started['me']['offWeek']
+        self.assertEqual(ow['car'], started['sides'][0]['car']['id'], 'the next off week\'s car')
         node = json.dumps(self.draw(Ig(started), 'garage'))
         self.assertNotIn('career.champ:', node)
-        self.assertIn('Off weeks: Historic H3', node)
+        self.assertIn('in the %s.' % ow['carName'], node)
         rules = started['rules']
         self.assertEqual([c['key'] for c in rules['champs']], ['rookie-m', 'club-m', 'national-m', 'continental-m', 'world-m'])
         self.assertEqual([t['groups'] for t in rules['tiers']], [None, 8, 4, 2, 1])
@@ -337,7 +339,8 @@ class Pages(unittest.TestCase):
         self.assertEqual(ig.app.career.data, {'closed': True})
         node = ig_career.page(ig)
         self.assertEqual(ingamekit.check(node), [])
-        self.assertTrue(any('CAREER opens soon' in w for w in texts(node)))
+        self.assertIn('COMING SOON', texts(node), 'its front, ROAD TO PRO locked')
+        self.assertEqual(ig_career.open_subs(ig.app), ())
 
     def test_loading_and_no_career_object(self):
         ig = Ig(None)
@@ -358,23 +361,27 @@ class Preseason(unittest.TestCase):
         p = mock.patch.object(career.threading, 'Thread', SyncThread)
         p.start()
         self.addCleanup(p.stop)
-        p = mock.patch.object(ig_career, 'ROAD_TO_PRO', False)
-        p.start()
-        self.addCleanup(p.stop)
 
     def test_open_with_its_tabs_only(self):
         ig = Ig(load('preseason'), sub='menu')
         self.assertTrue(ig_career.preseason_on(ig.app))
-        self.assertEqual([k for k, _l in ig_career.open_subs(ig.app)], ['preseason', 'garage', 'dealer', 'packs', 'auctions'])
+        self.assertEqual([k for k, _l in ig_career.open_subs(ig.app)], ['preseason', 'garage', 'dealer', 'packs', 'auctions', 'about'])
         ig_career.click(ig, 'sub', 'pro')
         self.assertEqual(ig.m['career']['sub'], 'preseason', 'ROAD TO PRO\'s tile opens the Warm-Up')
         for sub in ('standings', 'calendar', 'event', 'press'):
             ig.m['career']['sub'] = sub
             ingamekit.check(ig_career.page(ig))
             self.assertEqual(ig.m['career']['sub'], 'menu', '%s: not open in the preseason' % sub)
-        # (no preseason in the answer, or the first season started: nothing of CAREER's own open)
-        self.assertFalse(ig_career.career_open(Ig(load('started')).app))
-        self.assertFalse(ig_career.career_open(Ig(dict(load('preseason'), now=load('preseason')['epoch'])).app))
+        # the first season started (the server's clock, 1 January 2027 01:00 UTC): ROAD TO PRO's own pages, by themselves
+        pre = load('preseason')
+        self.assertEqual(time.strftime('%Y-%m-%d %H:%M', time.gmtime(pre['epoch'] / 1000)), '2027-01-01 01:00')
+        after = Ig(dict(pre, now=pre['epoch'], preseason=None), sub='preseason')
+        self.assertEqual(ig_career.open_subs(after.app), ig_career.SUBS)
+        self.assertEqual(ingamekit.check(ig_career.page(after)), [])
+        self.assertEqual(after.m['career']['sub'], 'menu', 'the Warm-Up is over')
+        ig_career.click(after, 'sub', 'pro')
+        self.assertEqual(after.m['career']['sub'], 'event')
+        self.assertIs(ig_career.season_on(Ig(dict(pre, now=pre['epoch'] - 1)).app), False)
 
     def test_every_page_drawn(self):
         pic = os.path.join(settings.DIR, 'sweden-1194x200-f.png')
@@ -382,7 +389,7 @@ class Preseason(unittest.TestCase):
         for name, events in (('preseason', load('preseason-events')), ('preseason-settled', ())):
             for photo in (None, pic):
                 with mock.patch.object(ig_careerpages, 'picture', return_value=photo):
-                    for sub in ('preseason', 'garage', 'dealer', 'packs', 'auctions'):
+                    for sub in ('preseason', 'garage', 'dealer', 'packs', 'auctions', 'about'):
                         ig = Ig(load(name), sub=sub, events=events)
                         node = ig_career.page(ig)
                         self.assertEqual(ingamekit.check(node), [], (name, sub))
@@ -411,11 +418,6 @@ class Preseason(unittest.TestCase):
         self.assertNotIn('RACE THIS CAR', words)
         self.assertNotIn('SELL IT', words)
 
-    def test_starting_says_the_savings_come_later(self):
-        ig = Ig(dict(load('none'), now=load('preseason')['now'], epoch=load('preseason')['epoch'], preseason=load('preseason')['preseason']))
-        ig_careerpages.click(ig, 'start', 'rookie')
-        self.assertTrue(any('preseason' in x for x in ig.asked[1]), ig.asked[1])
-
     def test_home_shows_career_in_the_preseason(self):
         from acr_daily import ig_home
         ig = Ig(load('preseason'))
@@ -437,9 +439,6 @@ class SideEvents(unittest.TestCase):
         p = mock.patch.object(career.threading, 'Thread', SyncThread)
         p.start()
         self.addCleanup(p.stop)
-        p = mock.patch.object(ig_career, 'ROAD_TO_PRO', True)
-        p.start()
-        self.addCleanup(p.stop)
 
     def test_a_card_with_its_countries_and_twist(self):
         d = load('settled')
@@ -459,32 +458,52 @@ class Actions(unittest.TestCase):
         p.start()
         self.addCleanup(p.stop)
 
-    def test_start_needs_no_licence_and_medals_pay(self):
-        none = load('none')
-        ig = Ig(none, api=Api(load('started')))
-        node = ig_career.page(ig)
-        self.assertIn('LICENCES PAY', texts(node))
-        self.assertTrue(any('bronze €150, silver €300, gold €550' in x for x in texts(node)), 'what each medal pays')
-        n = json.loads(json.dumps(none))                           # (medals won before: what they pay said)
-        n['medals'] = {'money': 6250, 'count': 15}
-        self.assertIn('YOUR MEDALS ARE WORTH €6,250', texts(ig_career.page(Ig(n))))
-        ig_career.click(ig, 'start', 'modern')
-        self.assertEqual(ig.asked[0], 'START YOUR CAREER', 'no licence asked for first')
+    def test_about_explains_it_all(self):
+        """The user, 22 Dec 2026: "everyone automatically starts career. You can add another tab at the end called ABOUT -
+        this page would explain everything"."""
+        self.assertEqual((ig_career.SUBS[-1][0], ig_career.PRE_SUBS[-1][0]), ('about', 'about'))
+        for name in ('started', 'preseason'):
+            node = ig_career.page(Ig(load(name), sub='about'))
+            self.assertEqual(ingamekit.check(node), [])
+            words = ' | '.join(texts(node))
+            for w in ('YOUR TIER', 'your place in the daily ranking decides your tier', 'POINTS AND PROMOTION', 'YOUR SPONSOR AND YOUR RIVAL',
+                      'YOUR CAR AND ITS DAMAGE', 'THE OFF WEEKS', 'picked at random', 'up to €1,400 per event', 'LICENCES PAY',
+                      'bronze €150, silver €300, gold €550', 'Start money: €25,000', 'Start money: €556,000'):
+                self.assertIn(w, words)
+            self.assertEqual('THE WARM-UP' in words, name == 'preseason')
+            self.assertEqual('YOU' in texts(node), name == 'started', 'my tier marked once there is one')
+            self.assertNotIn('career.start:', json.dumps(node), 'nothing to press to start')
+        # the five cards of the ladder within the page (World's ran past its right edge, seen in the game)
+        cards = [n for n in walk(node) if n.get('t') == 'size' and (n.get('c') or {}).get('t') == 'box' and n.get('w') and 'Start money' in json.dumps(n)]
+        self.assertEqual(len(cards), 5)
+        self.assertLessEqual(sum(n['w'] + (n.get('pad') or [0])[0] for n in cards), ig_careerpages.PAGE_W)
 
-    def test_start_is_asked_then_posted(self):
-        none, started = load('none'), load('started')
-        ig = Ig(none, api=Api(started))
-        ig_career.click(ig, 'start', 'historic')
-        title, lines, go, fn = ig.asked
-        self.assertEqual(title, 'START YOUR CAREER')
-        self.assertIn('€25,000', lines[0])
-        fn()
-        self.assertEqual(ig.app.api.posted, [('start', {})])
-        cr = ig.app.career
-        self.assertTrue(cr.ok)
-        self.assertTrue(cr.started)
-        self.assertTrue(cr.msg.startswith('Done'))
-        self.assertEqual(ig.refreshed, 1, 'the RALLIES list refreshed (the round\'s budget and car)')
+    def test_season_ones_first_week_begins_with_the_opening(self):
+        d = load('started')
+        words = texts(ig_career.page(Ig(d, sub='calendar')))
+        self.assertIn('01 JAN', [w.upper() for w in words])
+        self.assertNotIn('WEEK 0', words)
+        self.assertNotIn('WARRIORS', words)
+
+    def test_names_stay_in_their_boxes(self):
+        """The user, 22 Dec 2026: "for auction house the names of cars can slightly go outside of the box"."""
+        long = 'Alfa Romeo Giulia GTA Junior 1300 Very Long Name'
+        for w, sz in ((200, 14), (438, 24), (868, 22), (90, 14)):
+            s, got = ingamekit.fit(long.upper(), w, sz)
+            self.assertLessEqual(ingamekit.ems(s) * got, w, (w, sz))
+        self.assertEqual(ingamekit.fit('Mini', 200, 14), ('Mini', 14), 'one that fits as it is')
+        d = load('settled')
+        lot = d['auction']['lots'][0]
+        d['auction']['recent'] = [dict(lot, name=long, price=1234567, at=1)]
+        node = ig_careerpages._recent(d, ig_careerpages.FILTER_W, 5)
+        name = next(n for n in walk(node) if n.get('t') == 'txt' and str(n.get('s', '')).startswith('Alfa'))
+        price = next(n for n in walk(node) if n.get('s') == career.eur(1234567))
+        self.assertLessEqual(ingamekit.ems(name['s']) * name['sz'] + 12 + ingamekit.ems(price['s']) * price['sz'], ig_careerpages.FILTER_W - 44)
+        # SELL A CAR: many cars on lines of their own, none past the panel
+        cars = [dict(next(c for c in d['cars'] if c.get('estimate')), id=i, name=long) for i in range(1, 9)]
+        node = ig_careerpages._sell(d, {}, cars, d['auction']['rules'])
+        rows = [n for n in walk(node) if n.get('t') == 'row' and any((c or {}).get('id', '').startswith('career.lcar') for c in n.get('c') or [] if isinstance(c, dict))]
+        self.assertGreater(len(rows), 2)
 
     def test_garage_actions(self):
         d = load('settled')
@@ -509,12 +528,20 @@ class Actions(unittest.TestCase):
         d = load('settled')
         ig = Ig(d, sub='showroom', api=Api(d))
         node = json.dumps(ig_career.page(ig))
-        self.assertIn('career.borrow:MiniCooperS1275', node)
-        self.assertNotIn('career.borrow:Peugeot208Rally4', node)
-        ig_career.click(ig, 'borrow', 'MiniCooperS1275')
-        self.assertIn(career.eur(1400), ig.asked[1][0])
+        side = next(x for x in d['sides'] if x['status'] != 'closed')
+        car, rent = side['car']['id'], side['car']['rent']
+        self.assertIn('career.borrow:' + car, node, 'the car drawn for the off week')
+        drawn = {x['car']['id'] for x in d['sides'] if x['status'] != 'closed'}
+        self.assertEqual({c['car'] for c in d['dealer']['new'] if 'career.borrow:%s"' % c['car'] in node}, drawn, 'and no other')
+        # its card on the CALENDAR: the car, and BORROW there too
+        cal = ig_career.page(Ig(d, sub='calendar'))
+        self.assertIn(side['car']['name'], texts(cal))
+        self.assertIn('career.borrow:' + car, json.dumps(cal))
+        ig_career.click(ig, 'borrow', car)
+        self.assertIn(career.eur(rent), ig.asked[1][0])
+        self.assertLessEqual(rent, 1400)
         ig.asked[3]()
-        self.assertEqual(ig.app.api.posted, [('car/borrow', {'car': 'MiniCooperS1275'})])
+        self.assertEqual(ig.app.api.posted, [('car/borrow', {'car': car})])
         e = json.loads(json.dumps(d))
         e['cars'].append(dict(e['cars'][0], id=77, car='MiniCooperS1275', source='rent', active=False, fits=False, historic=True, rent=1400, estimate=None))
         ig = Ig(e, sub='garage', api=Api(e))
@@ -1032,7 +1059,9 @@ class Shops(unittest.TestCase):
         self.assertEqual(got[0], 'LanciaDeltaS4Evo2', 'dearest first')
         ig_career.click(ig, 'ds', 'rating')
         self.draw(ig)
-        # a car's page: what it is, the buy box, the others of its class
+        # a car's page: what it is, the buy box, the others of its class (one not drawn for an off week of mine)
+        for c in new:
+            c['offWeek'] = None
         ig_career.click(ig, 'dcar', 'AlpineA110')
         self.assertEqual(ig_career.scroll_key(ig), 'dealer:car')
         node = self.draw(ig)

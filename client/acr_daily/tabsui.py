@@ -27,13 +27,13 @@ COLOUR = {k: col for k, _t, col in TABS}
 COLOUR['event'] = '#FF7AC6'           # a rally (anyone's, from 0.1.6) on RALLIES, beside a championship's round in blue
 # the header's nav: the in-game menu's (ingameapp.TABS; the user, 18 Dec 2026: "as consistent to the ingame menu as
 # possible"): HOME (its house), EVENTS (DAILIES, TIME TRIAL), MULTIPLAYER (RANKED, CUSTOM, CODRIVER, PARTY), ONLINE RALLIES
-# (RALLIES, 1V1, CUPS), SCHOOL, WATCH; PROFILE after them (profileui.py), the inbox and the settings as icons. No
+# (RALLIES, 1V1, CUPS), CAREER, SCHOOL, WATCH; PROFILE after them (profileui.py), the inbox and the settings as icons. No
 # COMMUNITY: the launcher has it. What only the game has (CUSTOM, CODRIVER, PARTY, CAREER, SCHOOL, WATCH): a page that
 # opens it there (IN_GAME)
 NAV = (('home', ''), ('events', _('EVENTS'))) + ((('live', _('MULTIPLAYER')),) if liverally.ON else ()) + (
-    ('comp', _('ONLINE RALLIES')), ('practice', _('SCHOOL')), ('watch', _('WATCH')))
-NAV_EN = ('EVENTS',) + (('MULTIPLAYER',) if liverally.ON else ()) + ('ONLINE RALLIES', 'SCHOOL', 'WATCH')   # (app.py nav_extra)
-NAV_COLOUR = {'home': None, 'events': None, 'live': liverally.COLOUR, 'practice': '#30D158', 'watch': '#FF2D3A'}
+    ('career', _('CAREER')), ('comp', _('ONLINE RALLIES')), ('practice', _('SCHOOL')), ('watch', _('WATCH')))
+NAV_EN = ('EVENTS',) + (('MULTIPLAYER',) if liverally.ON else ()) + ('ONLINE RALLIES', 'SCHOOL', 'WATCH')   # (app.py nav_extra; CAREER, new: counted as extra)
+NAV_COLOUR = {'home': None, 'events': None, 'live': liverally.COLOUR, 'career': '#FFD60A', 'practice': '#30D158', 'watch': '#FF2D3A'}
 EVENT_SUBS = (('daily', _('DAILIES')), ('tt', _('TIME TRIAL')))
 MP_SUBS = (('ranked', _('RANKED')), ('custom', _('CUSTOM')), ('codriver', _('CODRIVER')), ('party', _('PARTY')))
 # the parts only the game's menu has: (its title, what it is, the in-game page: its tab and what to set on it)
@@ -42,7 +42,7 @@ IN_GAME = {
     'codriver': (_('CODRIVER'), _('Drive with a friend reading your pace notes. Open lobbies for up to four.'),
                  ('live', {'mode': 'codriver'})),
     'party': (_('PARTY'), _('Take turns on one PC with friends.'), ('live', {'mode': 'party'})),
-    'career': (_('CAREER'), _('Road to Pro and licences'), ('career', {'sub': 'menu'})),   # (HOME's tile, no tab)
+    'career': (_('CAREER'), _('Road to Pro and licences'), ('career', {'sub': 'menu'})),
     'practice': (_('SCHOOL'), _('SAPPORO TEINE RALLY SCHOOL by Uzu Rally Lab.'), ('practice', {})),
     'watch': (_('WATCH'), _('Watch drivers live, replays and interviews.'), ('watch', {})),
 }

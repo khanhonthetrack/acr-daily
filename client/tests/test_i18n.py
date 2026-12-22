@@ -111,13 +111,13 @@ class LongerWords(unittest.TestCase):
         self.assertEqual(app_mod.layout_for(1200, extra=120), (True, False))
 
     def test_the_extra_width_is_the_words(self):
-        self.assertEqual(app_mod.nav_extra(len), 0)              # (English: as wide as ever)
+        self.assertEqual(app_mod.nav_extra(len), len('CAREER'))  # (English: CAREER wider than ever, its tab since 22 Dec 2026)
         i18n.load('fr')
         try:
             import importlib
             from acr_daily import tabsui
             importlib.reload(tabsui)                             # (NAV: the words in French)
-            self.assertGreater(app_mod.nav_extra(len), 0)
+            self.assertGreater(app_mod.nav_extra(len), len('CAREER'))
         finally:
             i18n.load('en')
             importlib.reload(tabsui)
