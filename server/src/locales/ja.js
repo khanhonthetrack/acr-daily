@@ -3,7 +3,6 @@ export default {
  "DOWNLOADS has MY MODS: drop a mod's .zip, .7z or .rar on it and it goes into the game. ✕ takes it out again.": "「ダウンロード」に「マイ MOD」が追加されました。MOD の .zip、.7z、.rar をドロップするとゲームに入ります。✕ で取り除けます。",
  "Every mod has a dot, green, yellow or red, and the reason when something is wrong with it.": "どの MOD にも緑、黄、赤の印が付き、問題があれば理由も表示されます。",
  "PROBLEM REPORT, in MY MODS, saves a file with your mods and logs for whoever helps you, without your name or Steam id. Nothing is sent.": "「マイ MOD」の「問題レポート」は、手伝ってくれる人のために MOD とログをファイルに保存します。名前と Steam ID は含まれず、何も送信されません。",
- "Every community stage has its picture, and one broken track no longer keeps the others out of the game's stage list.": "コミュニティのステージすべてに写真が付きました。壊れたコースが 1 つあっても、ほかのコースはゲームのステージリストに入ります。",
  "COMMUNITY: Fafe and Ouninpohja by Balti Racing, and Laukaa by Lari Hoppula. 21 gravel stages in Portugal and Finland, up to 24 km.": "コミュニティ: Balti Racing の Fafe と Ouninpohja、Lari Hoppula の Laukaa。ポルトガルとフィンランドのグラベル21ステージ、最長 24 km。",
  "Rallies, championships, cups, 1V1s and time trials can be set on Fafe, Ouninpohja and Laukaa, with their maps on satellite pictures.": "Fafe、Ouninpohja、Laukaa でラリー、選手権、カップ、1V1、タイムトライアルを開催できます。地図は衛星写真の上に表示されます。",
  "Balti Racing · 6 stages, up to 11.1 km · gravel · Portugal": "Balti Racing · 6ステージ、最長 11.1 km · グラベル · ポルトガル",

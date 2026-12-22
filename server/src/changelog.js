@@ -91,7 +91,6 @@ export const CHANGELOG = [
       NEW(N_("DOWNLOADS has MY MODS: drop a mod's .zip, .7z or .rar on it and it goes into the game. ✕ takes it out again.")),
       NEW(N_("Every mod has a dot, green, yellow or red, and the reason when something is wrong with it.")),
       NEW(N_("PROBLEM REPORT, in MY MODS, saves a file with your mods and logs for whoever helps you, without your name or Steam id. Nothing is sent.")),
-      BETTER(N_("Every community stage has its picture, and one broken track no longer keeps the others out of the game's stage list.")),
     ],
   },
   {
