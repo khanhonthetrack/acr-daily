@@ -443,8 +443,8 @@ championship's classes; a car bought or won outside them never becomes it). Each
 its condition (every part's life, as the game had it at its last finish line), its km, its rallies and its story (wins,
 podiums, an ex-works car), whoever owns it next.
 
-**The dealer** sells new cars, built in a numbered run each season: Rookie cars 40, Club 30, National 20, Continental
-12, World 8 (a car's run is its lowest tier's). Each is chassis *#n of the run* of its season's batch. When a run is
+**The dealer** sells new cars, built in a numbered run each season: Rookie cars 1,000, Club 300, National 150,
+Continental 80, World 40 (a car's run is its lowest tier's): enough of each model for every driver of its tier. Each is chassis *#n of the run* of its season's batch. When a run is
 gone, it is gone until next season's batch; meanwhile, the auction house.
 
 **The auction house** (`server/src/careerauction.js`) is where used cars change hands, as they are: their damage, their

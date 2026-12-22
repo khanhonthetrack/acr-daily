@@ -535,8 +535,10 @@ export function patchUp(condition, money, tierId, priced = (x) => x) {
 // The user, 7 Dec 2026: "you can buy new cars at a saloon/dealer (some limited number produced) but used cars can be
 // bought/sold at an auction house ... with potential auction price. When you sell/buy, it keeps the state of conditions,
 // so could be broken heavily." A model's production run: a new batch each season, numbered (chassis 1 to the run),
-// smaller the higher the car races (its lowest tier).
-export const PRODUCTION = { rookie: 40, club: 30, national: 20, continental: 12, world: 8 };
+// smaller the higher the car races (its lowest tier). Enough of each for every driver of the tier to have it, whichever
+// they like best (the user, 22 Dec 2026: "increase the number of cars in the dealer so people can comfortably buy"; it was
+// 40 / 30 / 20 / 12 / 8, with 1,113 in the daily ranking: about 660 Rookies for 160 cars).
+export const PRODUCTION = { rookie: 1000, club: 300, national: 150, continental: 80, world: 40 };
 /** The lowest tier a car races in (its championship's or historic class's), or null. */
 export const carTier = (carId) => {
   const ks = ALL_CLASSES.filter((c) => carsOfChamp(c.key).some((x) => x.id === carId)).map((c) => tierIndex(c.tier));

@@ -1674,6 +1674,7 @@ class GameRunningAndCancel(Harness):
         L = a.launcher = launcher.Launcher(a)
         a.root.geometry('1200x800+10+20')
         jobs = {}
+        from acr_daily import downloads as dl_mod
         packs = mock.Mock()
         packs.manifest.return_value = {'en': {'size': 1_300_000_000, 'label': 'DAVID'}, 'de': {'size': 200_000_000, 'label': 'FLORIAN'}}
         packs.state.side_effect = lambda c: jobs.get(c) or {'state': 'missing'}
@@ -1687,6 +1688,9 @@ class GameRunningAndCancel(Harness):
             L.open_downloads()
             p, k = L.dl, a.root.winfo_fpixels('1i') / 96
             self.assertEqual(a.root.minsize(), (round(900 * k), round(720 * k)))
+            self.assertEqual(([k for k, _l in dl_mod.TABS], p.tab),
+                             (['tracks', 'cars', 'liveries', 'setups', 'lic', 'comm', 'mods'], 'tracks'))
+            p.show('comm')
             page = texts(p.f)
             for tab in ('COMMENTARY', 'TRACKS', 'CARS', 'LIVERIES', 'LICENCES', 'ENGLISH', 'DEUTSCH', 'Nothing is downloading'):
                 self.assertIn(tab, page)
@@ -1717,6 +1721,7 @@ class GameRunningAndCancel(Harness):
             L.open_downloads('comm')
             self.assertEqual(p.tab, 'comm')
             from acr_daily import school          # (the school's row first, for those with its zip: COMING SOON else)
+            a.school = None                       # (a new one: this PC's was looked for as DOWNLOADS opened on TRACKS)
             with mock.patch.object(school, 'available', return_value=False), \
                     mock.patch.object(school, 'downloads_dirs', return_value=[]), \
                     mock.patch.object(school, 'state', return_value='none'):
