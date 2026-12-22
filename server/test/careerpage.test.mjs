@@ -48,7 +48,7 @@ test('the page: the ladder, the season\'s five rallies, the route, the garage, t
   assert.match(html, /outlook\.live\.com\/calendar\/0\/addfromweb/);
   assert.match(body, /The auction house/);
   for (const h of ['The dealer', 'Packs', 'The auction house']) assert.match(body, new RegExp(`<h[23]>${h}</h[23]>`));
-  for (const x of ['Bronze', 'Silver', 'Gold', '€25,000', 'always']) assert.ok(body.includes(x), x);
+  for (const x of ['Bronze', 'Silver', 'Gold', '€25,000', '75 %']) assert.ok(body.includes(x), x);
   assert.match(body, /including those you already have/);
   // (a car's price, its run, a pack's odds and cards: the dealer's and the store's to tell, in the app; the user, 21 Dec
   // 2026: "do you really need to state how much money is worth a car?")

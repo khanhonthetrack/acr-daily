@@ -687,7 +687,7 @@
       "name": "Peugeot 208 Rally4",
       "cls": "Rally4",
       "price": 20000,
-      "run": 40,
+      "run": 1000,
       "make": "Peugeot"
      }
     ]
@@ -705,7 +705,7 @@
       "name": "Peugeot 306 Maxi",
       "cls": "K11",
       "price": 52000,
-      "run": 30,
+      "run": 300,
       "make": "Peugeot"
      }
     ]
@@ -723,7 +723,7 @@
       "name": "VW Polo GTI R5",
       "cls": "Rally2/R5",
       "price": 95000,
-      "run": 20,
+      "run": 50,
       "make": "Volkswagen"
      },
      {
@@ -731,7 +731,7 @@
       "name": "Hyundai i20 N Rally2",
       "cls": "Rally2/R5",
       "price": 110000,
-      "run": 20,
+      "run": 50,
       "make": "Hyundai"
      },
      {
@@ -739,7 +739,7 @@
       "name": "Skoda Fabia RS Rally2",
       "cls": "Rally2/R5",
       "price": 115000,
-      "run": 20,
+      "run": 50,
       "make": "Škoda"
      }
     ]
@@ -758,7 +758,7 @@
       "name": "Lancia Delta HF Integrale Evo",
       "cls": "A8 EVO2",
       "price": 150000,
-      "run": 12,
+      "run": 40,
       "make": "Lancia"
      },
      {
@@ -766,7 +766,7 @@
       "name": "Subaru Impreza S3",
       "cls": "A8 EVO3",
       "price": 160000,
-      "run": 12,
+      "run": 40,
       "make": "Subaru"
      }
     ]
@@ -785,7 +785,7 @@
       "name": "Peugeot 206 WRC",
       "cls": "WR EVO1",
       "price": 380000,
-      "run": 8,
+      "run": 20,
       "make": "Peugeot"
      },
      {
@@ -793,7 +793,7 @@
       "name": "Citroen Xsara WRC",
       "cls": "WR EVO2",
       "price": 440000,
-      "run": 8,
+      "run": 20,
       "make": "Citroën"
      }
     ]
@@ -813,7 +813,7 @@
       "name": "Alfa Romeo Giulia GTA Junior 1300",
       "cls": "H3",
       "price": 16000,
-      "run": 40,
+      "run": 200,
       "make": "Alfa Romeo"
      },
      {
@@ -821,7 +821,7 @@
       "name": "Mini Cooper S 1275",
       "cls": "H3",
       "price": 14000,
-      "run": 40,
+      "run": 200,
       "make": "Mini"
      },
      {
@@ -829,7 +829,7 @@
       "name": "Lancia Fulvia Coupe HF",
       "cls": "H3",
       "price": 18000,
-      "run": 40,
+      "run": 200,
       "make": "Lancia"
      }
     ]
@@ -847,7 +847,7 @@
       "name": "Alpine A110 1800",
       "cls": "H2",
       "price": 38000,
-      "run": 30,
+      "run": 100,
       "make": "Alpine"
      },
      {
@@ -855,7 +855,7 @@
       "name": "Fiat 124 Abarth",
       "cls": "H2",
       "price": 34000,
-      "run": 30,
+      "run": 100,
       "make": "Fiat"
      }
     ]
@@ -873,7 +873,7 @@
       "name": "Audi Quattro Gr4",
       "cls": "H1",
       "price": 84000,
-      "run": 20,
+      "run": 50,
       "make": "Audi"
      },
      {
@@ -881,7 +881,7 @@
       "name": "Fiat 131 Abarth",
       "cls": "H1",
       "price": 62000,
-      "run": 20,
+      "run": 50,
       "make": "Fiat"
      },
      {
@@ -889,7 +889,7 @@
       "name": "Lancia Stratos HF",
       "cls": "H1",
       "price": 78000,
-      "run": 20,
+      "run": 50,
       "make": "Lancia"
      }
     ]
@@ -908,7 +908,7 @@
       "name": "Lancia Rally 037 Evo2",
       "cls": "B2",
       "price": 220000,
-      "run": 12,
+      "run": 30,
       "make": "Lancia"
      },
      {
@@ -916,7 +916,7 @@
       "name": "Lancia Delta S4",
       "cls": "B1",
       "price": 260000,
-      "run": 12,
+      "run": 30,
       "make": "Lancia"
      }
     ]
@@ -934,7 +934,7 @@
       "name": "Lancia Delta S4 Evo2 Italtecnica",
       "cls": "S",
       "price": 520000,
-      "run": 8,
+      "run": 15,
       "make": "Lancia"
      }
     ]
@@ -1001,11 +1001,11 @@
    "rentMax": 1400
   },
   "production": {
-   "rookie": 40,
-   "club": 30,
-   "national": 20,
-   "continental": 12,
-   "world": 8
+   "rookie": 1000,
+   "club": 300,
+   "national": 50,
+   "continental": 40,
+   "world": 20
   },
   "auction": {
    "hours": [
@@ -1063,7 +1063,7 @@
      "name": "Gold",
      "price": 25000,
      "cards": 5,
-     "car": 1,
+     "car": 0.75,
      "odds": {
       "common": 30,
       "rare": 52,
@@ -1085,11 +1085,15 @@
      },
      {
       "kind": "service",
-      "left": 30
+      "left": 30,
+      "each": 25,
+      "save": 750
      },
      {
       "kind": "truck",
-      "left": 2
+      "left": 2,
+      "each": 250,
+      "save": 500
      },
      {
       "kind": "dealer",
@@ -1099,7 +1103,9 @@
      {
       "kind": "contract",
       "pct": 25,
-      "left": 2
+      "left": 2,
+      "each": 688,
+      "save": 1376
      }
     ],
     "rare": [
@@ -1114,11 +1120,15 @@
      },
      {
       "kind": "service",
-      "left": 60
+      "left": 60,
+      "each": 25,
+      "save": 1500
      },
      {
       "kind": "borrow",
-      "left": 2
+      "left": 2,
+      "each": 1400,
+      "save": 2800
      },
      {
       "kind": "dealer",
@@ -1128,7 +1138,9 @@
      {
       "kind": "contract",
       "pct": 50,
-      "left": 2
+      "left": 2,
+      "each": 1375,
+      "save": 2750
      }
     ],
     "epic": [
@@ -1149,7 +1161,9 @@
      {
       "kind": "contract",
       "pct": 100,
-      "left": 3
+      "left": 3,
+      "each": 2750,
+      "save": 8250
      }
     ]
    },
@@ -1163,32 +1177,32 @@
       0.2
      ],
      "club": [
-      30,
-      46,
-      19,
+      75,
+      20,
       4,
-      1
+      0.8,
+      0.2
      ],
      "national": [
-      10,
-      27,
-      43,
-      16,
-      4
+      75,
+      20,
+      4,
+      0.8,
+      0.2
      ],
      "continental": [
-      5,
-      12,
-      27,
-      38,
-      18
+      75,
+      20,
+      4,
+      0.8,
+      0.2
      ],
      "world": [
-      2,
-      5,
-      13,
-      30,
-      50
+      75,
+      20,
+      4,
+      0.8,
+      0.2
      ]
     },
     "state": {
@@ -1536,8 +1550,8 @@
     "make": "Peugeot",
     "price": 20000,
     "rating": 65,
-    "run": 40,
-    "left": 40,
+    "run": 1000,
+    "left": 1000,
     "batch": "Winter 2027",
     "tier": "rookie",
     "rent": 0,
@@ -1555,8 +1569,8 @@
     "make": "Alfa Romeo",
     "price": 16000,
     "rating": 63,
-    "run": 40,
-    "left": 40,
+    "run": 200,
+    "left": 200,
     "batch": "Winter 2027",
     "tier": "rookie",
     "rent": 1400,
@@ -1572,8 +1586,8 @@
     "make": "Mini",
     "price": 14000,
     "rating": 62,
-    "run": 40,
-    "left": 40,
+    "run": 200,
+    "left": 200,
     "batch": "Winter 2027",
     "tier": "rookie",
     "rent": 1400,
@@ -1589,8 +1603,8 @@
     "make": "Lancia",
     "price": 18000,
     "rating": 64,
-    "run": 40,
-    "left": 40,
+    "run": 200,
+    "left": 200,
     "batch": "Winter 2027",
     "tier": "rookie",
     "rent": 1400,
@@ -1606,8 +1620,8 @@
     "make": "Peugeot",
     "price": 52000,
     "rating": 74,
-    "run": 30,
-    "left": 30,
+    "run": 300,
+    "left": 300,
     "batch": "Winter 2027",
     "tier": "club",
     "rent": 0,
@@ -1625,8 +1639,8 @@
     "make": "Alpine",
     "price": 38000,
     "rating": 71,
-    "run": 30,
-    "left": 30,
+    "run": 100,
+    "left": 100,
     "batch": "Winter 2027",
     "tier": "club",
     "rent": 1400,
@@ -1642,8 +1656,8 @@
     "make": "Fiat",
     "price": 34000,
     "rating": 70,
-    "run": 30,
-    "left": 30,
+    "run": 100,
+    "left": 100,
     "batch": "Winter 2027",
     "tier": "club",
     "rent": 1400,
@@ -1659,8 +1673,8 @@
     "make": "Volkswagen",
     "price": 95000,
     "rating": 79,
-    "run": 20,
-    "left": 20,
+    "run": 50,
+    "left": 50,
     "batch": "Winter 2027",
     "tier": "national",
     "rent": 0,
@@ -1678,8 +1692,8 @@
     "make": "Hyundai",
     "price": 110000,
     "rating": 81,
-    "run": 20,
-    "left": 20,
+    "run": 50,
+    "left": 50,
     "batch": "Winter 2027",
     "tier": "national",
     "rent": 0,
@@ -1697,8 +1711,8 @@
     "make": "Škoda",
     "price": 115000,
     "rating": 81,
-    "run": 20,
-    "left": 20,
+    "run": 50,
+    "left": 50,
     "batch": "Winter 2027",
     "tier": "national",
     "rent": 0,
@@ -1716,8 +1730,8 @@
     "make": "Audi",
     "price": 84000,
     "rating": 78,
-    "run": 20,
-    "left": 20,
+    "run": 50,
+    "left": 50,
     "batch": "Winter 2027",
     "tier": "national",
     "rent": 1400,
@@ -1733,8 +1747,8 @@
     "make": "Fiat",
     "price": 62000,
     "rating": 76,
-    "run": 20,
-    "left": 20,
+    "run": 50,
+    "left": 50,
     "batch": "Winter 2027",
     "tier": "national",
     "rent": 1400,
@@ -1750,8 +1764,8 @@
     "make": "Lancia",
     "price": 78000,
     "rating": 78,
-    "run": 20,
-    "left": 20,
+    "run": 50,
+    "left": 50,
     "batch": "Winter 2027",
     "tier": "national",
     "rent": 1400,
@@ -1767,8 +1781,8 @@
     "make": "Lancia",
     "price": 150000,
     "rating": 84,
-    "run": 12,
-    "left": 12,
+    "run": 40,
+    "left": 40,
     "batch": "Winter 2027",
     "tier": "continental",
     "rent": 0,
@@ -1786,8 +1800,8 @@
     "make": "Subaru",
     "price": 160000,
     "rating": 84,
-    "run": 12,
-    "left": 12,
+    "run": 40,
+    "left": 40,
     "batch": "Winter 2027",
     "tier": "continental",
     "rent": 0,
@@ -1805,8 +1819,8 @@
     "make": "Lancia",
     "price": 220000,
     "rating": 87,
-    "run": 12,
-    "left": 12,
+    "run": 30,
+    "left": 30,
     "batch": "Winter 2027",
     "tier": "continental",
     "rent": 1400,
@@ -1822,8 +1836,8 @@
     "make": "Lancia",
     "price": 260000,
     "rating": 89,
-    "run": 12,
-    "left": 12,
+    "run": 30,
+    "left": 30,
     "batch": "Winter 2027",
     "tier": "continental",
     "rent": 1400,
@@ -1839,8 +1853,8 @@
     "make": "Peugeot",
     "price": 380000,
     "rating": 92,
-    "run": 8,
-    "left": 8,
+    "run": 20,
+    "left": 20,
     "batch": "Winter 2027",
     "tier": "world",
     "rent": 0,
@@ -1858,8 +1872,8 @@
     "make": "Citroën",
     "price": 440000,
     "rating": 93,
-    "run": 8,
-    "left": 8,
+    "run": 20,
+    "left": 20,
     "batch": "Winter 2027",
     "tier": "world",
     "rent": 0,
@@ -1877,8 +1891,8 @@
     "make": "Lancia",
     "price": 520000,
     "rating": 95,
-    "run": 8,
-    "left": 8,
+    "run": 15,
+    "left": 15,
     "batch": "Winter 2027",
     "tier": "world",
     "rent": 1400,

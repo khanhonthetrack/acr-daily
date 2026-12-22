@@ -3789,7 +3789,6 @@
  "SEND MY ANSWERS": "INVIA LE MIE RISPOSTE",
  "NEW CARS": "AUTO NUOVE",
  "PACKS": "PACCHETTI",
- "%s  ·  cars built per model: %s": "%s  ·  auto costruite per modello: %s",
  "Then pick a sponsor and buy a car.": "Poi scegli uno sponsor e compra un'auto.",
  "CAREER opens soon. LICENCES are open now.": "La CARRIERA apre presto. Le LICENZE sono già aperte.",
  "and %d more parts": "e altre %d parti",
@@ -4174,5 +4173,9 @@
  "The stage builder isn't on this PC.": "Il costruttore di prove non è su questo PC.",
  "The stage couldn't be built: %s": "Impossibile costruire la prova: %s",
  "a .zip, .7z or .rar, a .tcacr stage, or its .pak, .ucas and .utoc files": "un .zip, .7z o .rar, una prova .tcacr, oppure i suoi file .pak, .ucas e .utoc",
- "its folder isn't on the game's drive": "la sua cartella non è sul disco del gioco"
+ "its folder isn't on the game's drive": "la sua cartella non è sul disco del gioco",
+ "Off your Service Park time.": "Sul tuo tempo al parco assistenza.",
+ "Off recovery trucks, up to %s each.": "Sui carri attrezzi, fino a %s ciascuno.",
+ "Off borrowed historic cars, up to %s each.": "Sulle auto storiche a noleggio, fino a %s ciascuna.",
+ "Up to %s each.": "Fino a %s ciascuno."
 }

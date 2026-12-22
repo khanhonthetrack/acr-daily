@@ -3731,7 +3731,6 @@
  "SEND MY ANSWERS": "提交我的回答",
  "NEW CARS": "新车",
  "PACKS": "卡包",
- "%s  ·  cars built per model: %s": "%s  ·  每款车型生产数量：%s",
  "Then pick a sponsor and buy a car.": "然后选一个赞助商并买一辆车。",
  "CAREER opens soon. LICENCES are open now.": "生涯即将开放。执照现已开放。",
  "and %d more parts": "以及另外 %d 个部件",
@@ -4116,5 +4115,9 @@
  "The stage builder isn't on this PC.": "此电脑上没有赛段构建工具。",
  "The stage couldn't be built: %s": "无法构建赛段：%s",
  "a .zip, .7z or .rar, a .tcacr stage, or its .pak, .ucas and .utoc files": ".zip、.7z 或 .rar、.tcacr 赛段，或其 .pak、.ucas 和 .utoc 文件",
- "its folder isn't on the game's drive": "其文件夹不在游戏所在的驱动器上"
+ "its folder isn't on the game's drive": "其文件夹不在游戏所在的驱动器上",
+ "Off your Service Park time.": "用于抵扣维修区时间费用。",
+ "Off recovery trucks, up to %s each.": "救援车抵扣，每次最多 %s。",
+ "Off borrowed historic cars, up to %s each.": "借用历史赛车抵扣，每次最多 %s。",
+ "Up to %s each.": "每场最多 %s。"
 }

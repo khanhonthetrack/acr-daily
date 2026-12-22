@@ -31,8 +31,9 @@ from .i18n import _, n_
 BG, PANEL, PANEL2, LINE2 = '#0A0A0B', '#141417', '#1C1C21', '#2B2B31'
 WHITE, SOFT, FG2, MUTED = '#F4F4F5', '#D4D4D8', '#A1A1AA', '#85858E'
 ACC, GOOD, BAD, WAIT = '#E30613', '#30D158', '#FF6961', '#FFD60A'
-TABS = (('comm', _('COMMENTARY')), ('tracks', _('TRACKS')), ('cars', _('CARS')), ('liveries', _('LIVERIES')),
-        ('setups', _('SETUPS')), ('lic', _('LICENCES')), ('mods', _('MY MODS')))
+# (the user, 22 Dec 2026: "for launcher, move commentary tab between licences and my mods"; it opens on the first)
+TABS = (('tracks', _('TRACKS')), ('cars', _('CARS')), ('liveries', _('LIVERIES')), ('setups', _('SETUPS')),
+        ('lic', _('LICENCES')), ('comm', _('COMMENTARY')), ('mods', _('MY MODS')))
 SIZE = (900, 720)
 TICK_MS = 400
 LV_PAGE = 30                    # liveries shown at a time (SHOW MORE)
@@ -637,7 +638,7 @@ class DownloadsPage:
         self.L, self.app, self.d = launcher, launcher.app, launcher.app.downloads
         self.font, self.cond = launcher._fonts()
         self.k = launcher.app.root.winfo_fpixels('1i') / 96
-        self.tab = getattr(launcher, '_dl_tab', 'comm')
+        self.tab = getattr(launcher, '_dl_tab', TABS[0][0])
         self.find, self.upto = '', LV_PAGE
         self.car, self.sort = getattr(launcher, '_dl_car', ''), 'top'    # LIVERIES: '' the cars, 'here' the installed ones
         self.rows, self._shown, self._slow = {}, None, -1e9

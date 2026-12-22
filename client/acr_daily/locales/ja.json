@@ -3731,7 +3731,6 @@
  "SEND MY ANSWERS": "回答を送る",
  "NEW CARS": "新車",
  "PACKS": "パック",
- "%s  ·  cars built per model: %s": "%s  ·  モデルごとの生産台数：%s",
  "Then pick a sponsor and buy a car.": "次にスポンサーを選んで車を買いましょう。",
  "CAREER opens soon. LICENCES are open now.": "キャリアはまもなく開始。ライセンスは今すぐ取れます。",
  "and %d more parts": "ほか %d 個のパーツ",
@@ -4116,5 +4115,9 @@
  "The stage builder isn't on this PC.": "ステージ作成ツールがこのPCにありません。",
  "The stage couldn't be built: %s": "ステージを作成できませんでした: %s",
  "a .zip, .7z or .rar, a .tcacr stage, or its .pak, .ucas and .utoc files": ".zip、.7z、.rar、.tcacrのステージ、または.pak・.ucas・.utocファイル",
- "its folder isn't on the game's drive": "フォルダーがゲームと同じドライブにありません"
+ "its folder isn't on the game's drive": "フォルダーがゲームと同じドライブにありません",
+ "Off your Service Park time.": "サービスパークの作業時間が割引。",
+ "Off recovery trucks, up to %s each.": "レッカー車が割引。1回につき最大 %s。",
+ "Off borrowed historic cars, up to %s each.": "ヒストリックカーのレンタルが割引。1回につき最大 %s。",
+ "Up to %s each.": "1回につき最大 %s。"
 }

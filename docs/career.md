@@ -335,8 +335,8 @@ Continental 65 %, World 70 %. The prices below are before it.
 - No money below zero: a bill that can't be refused (the Service Park's minutes, the truck) takes what there is (`billStmt`).
 - **The free patch-up** (`patchUp`): as a rally starts, the parts under 40 % that the driver can't pay to mend are brought
   up to 40 %. With the money for it, they start as they are: the driver's own choice.
-- **The loan car** (`loanFor`, POST /api/career/car/loan): no car of the championship's class and not the money for its
-  cheapest: the sponsor lends that one, until the driver has one of their own or the season ends. It can't be sold.
+- **The loan car** (`loanFor`, POST /api/career/car/loan): no car of the championship's class and none at the
+  dealer they have the money for (too dear, or sold out): the sponsor lends its cheapest, until the driver has one of their own or the season ends. It can't be sold.
 
 ### The balance
 
@@ -362,13 +362,14 @@ World licence in gold paid a Rookie €244,000.
 
 A gamble, for fun. Three packs, opened at once, for career euros (never real money, never ACR Daily's credits), the odds
 shown on each. **No limit and no car needed first** (the user, 17 Dec 2026: "Why limit? One may not have enough money to buy a
-car. Or lets put much more money on packs, make them much more expensive"). Prices and amounts × M.
+car. Or lets put much more money on packs, make them much more expensive"). **The same in every tier**, price, odds and
+cards (the user, 22 Dec 2026: "Opening packs shouldnt depend on what class you are in!").
 
 | Pack | Price | Cards | A car in it | The other cards: common / rare / epic |
 |---|---|---|---|---|
 | Bronze | €5,000 | 2 | 15 % | 80 / 18 / 2 % |
 | Silver | €12,000 | 3 | 50 % | 54 / 40 / 6 %, one rare or better |
-| Gold | €25,000 | 5 | always | 30 / 52 / 18 % |
+| Gold | €25,000 | 5 | 75 % | 30 / 52 / 18 % |
 
 | Card | Common | Rare | Epic |
 |---|---|---|---|
@@ -376,21 +377,17 @@ car. Or lets put much more money on packs, make them much more expensive"). Pric
 | Garage repairs | 25 % off, up to €800 saved | 50 %, €2,000 | 100 %, €4,000 |
 | New cars at the dealer | 5 % off, up to €1,500 saved | 10 %, €4,000 | 20 %, €8,000 |
 | The sponsor's pay | +25 %, two rallies | +50 %, two | +100 %, three |
-| Service Park | 30 free minutes | 60 | |
-| Recovery truck | two free | | |
-| Historic car borrowed | | two events free | |
+| Service Park | €750 off (30 minutes in Rookie) | €1,500 | |
+| Recovery truck | €250 off (all of it in Rookie), two | | |
+| Historic car borrowed | | €1,400 off (all of it in Rookie), two events | |
+
+What one use of a card is worth has a most, the same in every tier (`CARD_WORTH`; the sponsor's pay: the % of €2,750 a rally, the Fair offer's all met in Rookie): with
+World's prices, 16 times Rookie's, a pack would give back three times what it costs.
 
 - **The car** is any of the game's (the user, 17 Dec 2026: "Cars from packs should either be used or new. Historic or modern.
   Random"; `PACK_CARS`): modern or historic evenly; new 35 %, used 40 % (worn, in good shape, 4 % ex-works; 4 to 24 rallies),
-  a wreck 25 % (every part 3 to 40 %). Its tier, by the driver's:
-
-  | Driver | Rookie car | Club | National | Continental | World |
-  |---|---|---|---|---|---|
-  | Rookie | 75 % | 20 % | 4 % | 0.8 % | 0.2 % |
-  | Club | 30 % | 46 % | 19 % | 4 % | 1 % |
-  | National | 10 % | 27 % | 43 % | 16 % | 4 % |
-  | Continental | 5 % | 12 % | 27 % | 38 % | 18 % |
-  | World | 2 % | 5 % | 13 % | 30 % | 50 % |
+  a wreck 25 % (every part 3 to 40 %). Its tier, whoever opens it: Rookie 75 %, Club 20 %, National 4 %, Continental 0.8 %, World
+  0.2 %. One the driver has already is kept like any other (the user, 22 Dec 2026: "Leave the duplicates as they are").
 
   It goes to the garage (`source` = `pack`): raced if it is of the championship's class (at once by a driver without a car,
   the sponsor's loan car given back), kept, mended, auctioned or sold to the house.
@@ -411,7 +408,7 @@ in `client/acr_daily/ig_packs.py`.
 
 - **A car's card** has its rating, its class, its state, the game's own picture of it, six numbers (engine, gearbox, radiator,
   rallies, kilometres, what it is worth) and a metal: bronze worn, silver used, gold new, rust for a wreck, its own for an ex-works
-  car; from a pack, violet for one above the driver's tier and ivory for a World car then. **The rating** (1 to 99, `carRating`) is the car's price on a scale
+  car; from a pack, violet for one from Club or above and ivory for a World car then. **The rating** (1 to 99, `carRating`) is the car's price on a scale
   (a new Mini 62, a 208 65, a Delta S4 Evo2 95) less a quarter of the life its engine, gearbox and radiator have lost. It is a
   label: nothing is worked out from it. The garage and the auction house use the same cards, smaller: under 280 wide a card leaves out its five
   numbers (the page says them beside it). No word of a card may touch another: `test_ig_careerpages.py` measures them.
@@ -443,8 +440,8 @@ championship's classes; a car bought or won outside them never becomes it). Each
 its condition (every part's life, as the game had it at its last finish line), its km, its rallies and its story (wins,
 podiums, an ex-works car), whoever owns it next.
 
-**The dealer** sells new cars, built in a numbered run each season: Rookie cars 40, Club 30, National 20, Continental
-12, World 8 (a car's run is its lowest tier's). Each is chassis *#n of the run* of its season's batch. When a run is
+**The dealer** sells new cars, built in a numbered run each season: a championship's cars 1,000 each in
+Rookie, 300 in Club, 50 in National, 40 in Continental, 20 in World; the historic cars 200, 100, 50, 30 and 15. Each is chassis *#n of the run* of its season's batch. When a run is
 gone, it is gone until next season's batch; meanwhile, the auction house.
 
 **The auction house** (`server/src/careerauction.js`) is where used cars change hands, as they are: their damage, their

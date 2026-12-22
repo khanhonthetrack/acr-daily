@@ -5,7 +5,7 @@ The user, 17 Dec 2026: "Design the packs and the cards. You should take inspirat
 Otherwise the packs look lame". So a card is a player card for a car: its rating big in the corner, its class and its
 maker's badge under it, the game's own picture of the car across it, its name, and six numbers that are the car's own (its
 engine, gearbox and radiator, the rallies it has driven, its kilometres, its worth). Its metal says what it is: bronze worn,
-silver in good shape, gold new, black and gold ex-works, rust a wreck, violet a car from a tier above, ivory a World car.
+silver in good shape, gold new, black and gold ex-works, rust a wreck, violet a car from Club or above, ivory a World car.
 The frames, packs and pictures are drawn for ACR Daily (tools/career_art/packs.cjs), the movement is the mod's (appui.lua
 anim_tick: a node's `an`)."""
 import os
@@ -56,24 +56,20 @@ def _n(n, one, many):
     return (one if n == 1 else many) % n
 
 
-def words(c, m=1):
-    """What a card that isn't a car says: (its big words, what it does). m: the tier's, for a card of the rules (its € before
-    the tier)."""
+WORTH = ('service', 'truck', 'borrow')     # (cards of a number of uses, said in €)
+
+
+def words(c):
+    """What a card that isn't a car says: (its big words, what it does)."""
     k, pct, left = c.get('kind'), c.get('pct') or 100, c.get('left') or 0
     if k == 'cash':
-        return eur((c.get('amount') or 0) * m), _('Added to your money.')
+        return eur(c.get('amount') or 0), _('Added to your money.')
     if k in ('garage', 'dealer'):
         return _('-%d %%') % pct, (_('Off garage repairs. Saves up to %s.') if k == 'garage' else
-                                   _('Off new cars at the dealer. Saves up to %s.')) % eur(left * m)
-    if k == 'service':
-        return _('%d MIN') % left, _('Free repair minutes at the Service Park.')
-    if k == 'truck':
-        return _('FREE'), _('Your next recovery truck is free.') if left == 1 else _('Your next %d recovery trucks are free.') % left
-    if k == 'borrow':
-        return _('FREE'), _('Borrow a historic car for free, for one event.') if left == 1 else \
-            _('Borrow a historic car for free, for %d events.') % left
-    return '+%d %%' % pct, _('More sponsor money for the next rally you finish.') if left == 1 else \
-        _('More sponsor money for the next %d rallies you finish.') % left
+                                   _('Off new cars at the dealer. Saves up to %s.')) % eur(left)
+    if k in WORTH:                               # (so much in €, the same in every tier: server careerdata.js worthOfCard)
+        return eur(c.get('save')), brief(c)
+    return '+%d %%' % pct, brief(c)
 
 
 def brief(c):
@@ -84,12 +80,12 @@ def brief(c):
     if k in ('garage', 'dealer'):
         return (_('Garage repairs. Saves up to %s.') if k == 'garage' else _('New cars. Saves up to %s.')) % eur(left)
     if k == 'service':
-        return _('Free repair minutes at the Service Park.')
+        return _('Off your Service Park time.')
     if k == 'truck':
-        return _n(left, _('Your next %d recovery truck.'), _('Your next %d recovery trucks.'))
+        return _('Off recovery trucks, up to %s each.') % eur(c.get('each'))
     if k == 'borrow':
-        return _n(left, _('Free to borrow for %d event.'), _('Free to borrow for %d events.'))
-    return _n(left, _('Sponsor money, next %d rally.'), _('Sponsor money, next %d rallies.'))
+        return _('Off borrowed historic cars, up to %s each.') % eur(c.get('each'))
+    return _n(left, _('Sponsor money, next %d rally.'), _('Sponsor money, next %d rallies.')) + ' ' + _('Up to %s each.') % eur(c.get('each'))
 
 
 def skin(c):
@@ -99,7 +95,7 @@ def skin(c):
     st = c.get('state')
     if st == 'wreck':
         return 'wreck'
-    if (c.get('up') or 0) > 0:                   # (a tier above the driver's: the jackpot)
+    if (c.get('up') or 0) > 0:                   # (a tier above Rookie: the jackpot)
         return 'icon' if c.get('tier') == 'world' else 'hero'
     return {'new': 'gold', 'works': 'works', 'good': 'silver'}.get(st, 'bronze')
 
@@ -448,12 +444,11 @@ def store(d, m, tier, panel, head, moves=True):
     LW, RW = 1150, 656
     mine = panel(head(_('your cards')), *(hand(perks, RW - 44) or [empty(_('None yet. Cards are used automatically.'))]), w=RW)
     each = (LW - 44 - 2 * 20) // 3
-    mult = tier.get('m') or 1
     cols = []
     for i, g in enumerate(('common', 'rare', 'epic')):
         lines = []
         for c in (rules.get('cards') or {}).get(g) or []:
-            big, what = words(c, mult)
+            big, what = words(c)
             pp = pic('icon-%s' % c.get('kind'))
             lines.append(row(img(pp, 52, 40, va='c') if pp else None, sp(10), size(col(txt(NAME.get(c.get('kind'), '') + '  ·  ' + big, 16, 'bold', WHITE),
                                                                                      txt(what, 13, 'medium', MUTED, wrap=True)), w=each - 62), pad=[0, 12, 0, 0]))

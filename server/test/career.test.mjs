@@ -9,7 +9,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { leaguesApi } from '../src/leaguesapi.js';
 import { careerApi, careerLeagues, careerTick, dealSeasonGroups, drawRally, endSeason, makeSeason, settleRound, vacancyStmts } from '../src/career.js';
-import { rentPrice, CAREER, CHAMPS, champMoved, dealGroups, dealSeason, ECON, estimateOf, expectedPlace, finaleSlots, FINALE_POINTS, GROUPS, groupsFor,
+import { rentPrice, carsOfChamp, placesOf, CAREER, CHAMPS, champMoved, dealGroups, dealSeason, ECON, estimateOf, expectedPlace, finaleSlots, FINALE_POINTS, GROUPS, groupsFor,
   guidePrice, houseLots, inOffSeason, offerPay, offSeasonOf, pairRivals, patchUp, PRICES, promotionOf, purseOf, rallyAt, rallyWindow,
   recoveryOf, repairQuote, routeLoops, routeSlots, runOf, seasonAt, seasonByIndex, serviceRate, slotsOf, sponsorOffers, targetOf,
   TIERS, weekIndex, careerWeather, seeded, ROTATIONS, OFF_WEEKS, sideCalendar, sideName, sidePay, SIDES, sideStageCount, SURFACES, TWISTS, SPONSORS, PYRAMID, shareOf, START_MONEY } from '../src/careerdata.js';
@@ -176,7 +176,12 @@ test('the money\'s numbers: purse, prizes, repairs (Rookie\'s at half price, a l
   assert.ok(guidePrice({ car: 'Peugeot208Rally4', rounds: 4 }, { wins: 2, podiums: 3 }) > guidePrice({ car: 'Peugeot208Rally4', rounds: 4 }));
   assert.ok(guidePrice({ car: 'Peugeot208Rally4', rounds: 4, origin: 'works' }) > guidePrice({ car: 'Peugeot208Rally4', rounds: 4 }), 'ex-works');
   assert.deepEqual(estimateOf(20000), { lo: 17000, hi: 22000, start: 8500 });
-  assert.deepEqual([runOf('Peugeot208Rally4'), runOf('Peugeot306IIMaxiKitCar'), runOf('CitroenXsaraWRC')], [40, 30, 8]);
+  assert.deepEqual([runOf('Peugeot208Rally4'), runOf('Peugeot306IIMaxiKitCar'), runOf('CitroenXsaraWRC')], [1000, 300, 20]);
+  // (the cars a championship races, together: more than its drivers; every historic car has a run of its own)
+  for (const c of CHAMPS) {
+    assert.ok(carsOfChamp(c.key).reduce((s, x) => s + runOf(x.id), 0) > Math.min(placesOf(c.tier), 700), c.key);
+  }
+  assert.deepEqual(['LanciaFulviaHF', 'AlpineA110', 'LanciaStratosHF', 'LanciaDeltaS4', 'LanciaDeltaS4Evo2'].map(runOf), [200, 100, 50, 30, 15]);
   // the house's lots of a week: the same if drawn again, some wrecks
   assert.deepEqual(houseLots(3, 'club'), houseLots(3, 'club'));
   assert.equal(houseLots(3, 'club').length, 3);
@@ -587,6 +592,18 @@ test('nobody goes broke: no bill below zero, a car patched up for free, the spon
   assert.deepEqual(o.cars.map((c) => [c.source, c.active]), [['new', true]], 'given back');
 });
 
+test('the 208 sold out: a Rookie with the money for one gets the loan car, until one can be bought', async () => {
+  const { env, db } = setup();
+  await ok(career(env, ANN, '/api/career/start', {}));
+  assert.equal((await ok(career(env, ANN, '/api/career'))).me.loan, null, 'plenty at the dealer');
+  db.prepare(`WITH RECURSIVE k(n) AS (SELECT 1 UNION ALL SELECT n + 1 FROM k WHERE n < 1000) INSERT INTO career_cars (steam_id, car, source, paid, bought, batch, chassis, origin)
+    SELECT ?, 'Peugeot208Rally4', 'new', 0, 0, 0, n, 'dealer' FROM k`).run(DRIVERS[6]);
+  assert.equal((await career(env, ANN, '/api/career/car/buy', { car: 'Peugeot208Rally4' })).status, 409, 'sold out');
+  assert.equal((await ok(career(env, ANN, '/api/career'))).me.loan, 'Peugeot208Rally4');
+  const o = await ok(career(env, ANN, '/api/career/car/loan', {}));
+  assert.deepEqual([o.cars[0].source, o.cars[0].active, o.me.loan], ['loan', true, null]);
+});
+
 test('a borrowed historic car goes back only with its repairs paid', async () => {
   const { env, db } = setup();
   await ok(career(env, ANN, '/api/career/start', {}));
@@ -708,29 +725,29 @@ test('the dealer: each model\'s numbered run a season, sold out until the next b
     await ok(career(env, s, '/api/career/start', {}));
     db.prepare("INSERT INTO career_ledger (steam_id, season, kind, amount, created) VALUES (?, 0, 'adjust', 1000000, 0)").run(s);
   }
-  // seven of Winter 2027's eight Xsaras gone already: Ann gets the last one, #8; Ben is too late
-  for (let n = 1; n <= 7; n++) {
+  // all but one of Winter 2027's Xsaras gone already: Ann gets the last one; Ben is too late
+  for (let n = 1; n < 20; n++) {
     db.prepare(`INSERT INTO career_cars (steam_id, car, source, paid, bought, batch, chassis, origin) VALUES (?, 'CitroenXsaraWRC', 'new', 0, 0, 0, ?, 'dealer')`)
       .run(DRIVERS[6], n);
   }
   let o = await ok(career(env, ANN, '/api/career/car/buy', { car: 'CitroenXsaraWRC' }));
   const x = o.cars.find((c) => c.car === 'CitroenXsaraWRC');
-  assert.equal(x.chassis, '#8 of 8 · Winter 2027');
-  assert.match(o.news[0].text, /#8 of 8 \(Winter 2027\)/);
+  assert.equal(x.chassis, '#20 of 20 · Winter 2027');
+  assert.match(o.news[0].text, /#20 of 20 \(Winter 2027\)/);
   const r = await career(env, BEN, '/api/career/car/buy', { car: 'CitroenXsaraWRC' });
   assert.equal(r.status, 409);
   assert.match(r.body.error, /sold out/);
-  // the 208: forty this season, one fewer once bought
+  // the 208: 1000 this season, one fewer once bought
   o = await ok(career(env, BEN, '/api/career'));
-  assert.deepEqual((({ run, left, batch }) => ({ run, left, batch }))(o.dealer.new.find((c) => c.car === 'Peugeot208Rally4')), { run: 40, left: 40, batch: 'Winter 2027' });
+  assert.deepEqual((({ run, left, batch }) => ({ run, left, batch }))(o.dealer.new.find((c) => c.car === 'Peugeot208Rally4')), { run: 1000, left: 1000, batch: 'Winter 2027' });
   o = await ok(career(env, BEN, '/api/career/car/buy', { car: 'Peugeot208Rally4' }));
-  assert.equal(o.dealer.new.find((c) => c.car === 'Peugeot208Rally4').left, 39);
+  assert.equal(o.dealer.new.find((c) => c.car === 'Peugeot208Rally4').left, 999);
   // the off-season (week 13): next season's batch on sale, from #1
   const off = offSeasonOf(seasonAt(NOW)).opens + DAY;
   o = await ok(career(env, BEN, '/api/career', null, off));
   assert.equal(o.dealer.batch, 'Spring 2027');
   o = await ok(career(env, BEN, '/api/career/car/buy', { car: 'CitroenXsaraWRC' }, off));
-  assert.equal(o.cars.find((c) => c.car === 'CitroenXsaraWRC').chassis, '#1 of 8 · Spring 2027');
+  assert.equal(o.cars.find((c) => c.car === 'CitroenXsaraWRC').chassis, '#1 of 20 · Spring 2027');
   // the showroom: every tier's cars, none locked (a collection: the user, 14 Dec 2026); a Rookie's own tier first
   const C = DRIVERS[2];
   await ok(career(env, C, '/api/career/start', {}));
@@ -800,7 +817,7 @@ test('the auction house: a car up with its damage, bids held, outbid, a late bid
   assert.equal(money(db, ANN), annBefore + price - Math.round(price * 0.05));
   o = await ok(career(env, BEN, '/api/career', null, late + 7 * 60000));
   assert.equal(o.me.carId, car.id, 'his only car: active');
-  assert.equal(o.cars[0].chassis, '#1 of 40 · Winter 2027');
+  assert.equal(o.cars[0].chassis, '#1 of 1000 · Winter 2027');
   assert.equal(o.auction.recent[0].price, price);
 });
 

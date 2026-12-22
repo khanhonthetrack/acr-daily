@@ -9,7 +9,7 @@
 // can't pay for is patched up for free as a rally starts (careerdata.js patchUp).
 
 import { carByName, CARS } from './cars.js';
-import { CAREER, carTier, champOf, ECON, isFinale, patchUp, PRESEASON, recoveryOf, rentPrice, repairTier, seasonAt, serviceRate } from './careerdata.js';
+import { CARD_WORTH, CAREER, carTier, champOf, ECON, isFinale, patchUp, PRESEASON, recoveryOf, rentPrice, repairTier, seasonAt, serviceRate } from './careerdata.js';
 import { beforeStart } from './careersponsor.js';
 import { lendStmts, preseasonCarOf } from './careerpreseason.js';
 import { leftOf, onceStmt, perksOf, useStmts, withCards } from './careerperks.js';
@@ -66,14 +66,13 @@ export const billStmt = (env, sid, season, kind, amount, ref, eventId, note, now
   SELECT ?1, ?2, ?3, 0 - MIN(?4, MAX(0, (SELECT COALESCE(SUM(amount), 0) FROM career_ledger WHERE steam_id = ?1)
     - (SELECT COALESCE(SUM(top), 0) FROM career_auctions WHERE top_sid = ?1 AND state = 'open'))), ?5, ?6, ?7, ?8`)
   .bind(sid, season, kind, Math.round(amount), eventId || null, ref || null, note || null, now);
-/** The recovery truck of a retirement, once an event: free with a card for it (careerperks.js), else what there is of it. */
+/** The recovery truck of a retirement, once an event: less a card for it (careerperks.js), what there is of it. */
 export const truckStmts = (env, sid, season, amount, eventId, now) => {
   const ref = `recovery:${eventId}`;
   return [onceStmt(env, sid, 'truck', ref, now), env.DB.prepare(`INSERT OR IGNORE INTO career_ledger (steam_id, season, kind, amount, event_id, ref, note, created)
-    SELECT ?1, ?2, 'recovery', CASE WHEN EXISTS (SELECT 1 FROM career_perks WHERE steam_id = ?1 AND kind = 'truck' AND ref = ?5) THEN 0
-      ELSE 0 - MIN(?3, MAX(0, (SELECT COALESCE(SUM(amount), 0) FROM career_ledger WHERE steam_id = ?1)
-        - (SELECT COALESCE(SUM(top), 0) FROM career_auctions WHERE top_sid = ?1 AND state = 'open'))) END, ?4, ?5, NULL, ?6`)
-    .bind(sid, season, Math.round(amount), eventId, ref, now)];
+    SELECT ?1, ?2, 'recovery', 0 - MIN(MAX(0, ?3 - CASE WHEN EXISTS (SELECT 1 FROM career_perks WHERE steam_id = ?1 AND kind = 'truck' AND ref = ?5) THEN ?7 ELSE 0 END), MAX(0, (SELECT COALESCE(SUM(amount), 0) FROM career_ledger WHERE steam_id = ?1)
+        - (SELECT COALESCE(SUM(top), 0) FROM career_auctions WHERE top_sid = ?1 AND state = 'open'))), ?4, ?5, NULL, ?6`)
+    .bind(sid, season, Math.round(amount), eventId, ref, now, CARD_WORTH.truck)];
 };
 export const newsStmt = (env, sid, kind, text, now, amount = null) => env.DB.prepare(
   'INSERT INTO career_news (steam_id, at, kind, text, amount) VALUES (?, ?, ?, ?, ?)').bind(sid, now, kind, text, amount);
@@ -118,7 +117,7 @@ export async function careerStart(env, ev, sid, car, now) {
   }
   const begun = await env.DB.prepare('SELECT 1 AS x FROM career_results WHERE event_id = ? AND steam_id = ?').bind(ev.id, sid).first();
   const perks = begun ? [] : await perksOf(env, sid), rent = begun ? 0 : startCost(round, c.car);
-  const free = rent > 0 && leftOf(perks, 'borrow') > 0, due = free ? 0 : rent;   // (a card: borrowed for nothing, once)
+  const free = rent > 0 && leftOf(perks, 'borrow') > 0, due = free ? Math.max(0, rent - CARD_WORTH.borrow) : rent;   // (a card: so much off, once)
   if (due && (await moneyOf(env, sid)).spendable < due) {
     return { refuse: `borrowing the ${carName(c.car.car)} for this event costs ${eur(due)}: you don't have it` };
   }
@@ -219,14 +218,15 @@ export async function careerRepairs(env, ev, entry, b, nStages, now) {
     const one = await careerForEvents(env, d.steam_id, [ev], [entry], now);
     return { charged: 0, budget: (one.get(ev.id) || {}).budget || null };
   }
-  // the free minutes of the driver's cards first (their seconds), the rest at the tier's rate; once a park (the ref)
+  // the driver's cards first (their seconds are at Rookie's rate: `dear` of them for one of this tier's), the rest at the tier's rate; once a park (the ref)
   const ref = `service:${ev.id}:${no}`;
-  const free = withCards(await perksOf(env, d.steam_id), 'service', seconds);
-  const charged = Math.round(free.pay * serviceRate(round.tier) / 60);
+  const dear = serviceRate(round.tier) / CARD_WORTH.service;
+  const free = withCards(await perksOf(env, d.steam_id), 'service', seconds * dear);
+  const charged = Math.round(free.pay * CARD_WORTH.service / 60), freeS = free.off / dear;
   if (seconds > 0) {
     await env.DB.batch([...useStmts(env, d.steam_id, free.uses, now, ref),
       billStmt(env, d.steam_id, seasonAt(now, epochOf(env)).index, 'service', charged, ref, ev.id,
-        `SS${no + 1}, ${Math.round(seconds / 6) / 10} min${free.off ? ` (${Math.round(free.off / 6) / 10} free)` : ''}`, now)]);
+        `SS${no + 1}, ${Math.round(seconds / 6) / 10} min${free.off ? ` (${Math.round(freeS / 6) / 10} free)` : ''}`, now)]);
   }
   const one = await careerForEvents(env, d.steam_id, [ev], [entry], now);
   return { charged, budget: (one.get(ev.id) || {}).budget || null };
@@ -246,7 +246,7 @@ export async function careerForEvents(env, sid, evs, entries, now) {
   if (!d) return out;
   const race = await raceCarOf(env, d);
   const m = await moneyOf(env, sid), perks = await perksOf(env, sid);
-  const freeMin = Math.floor(leftOf(perks, 'service') / 60), garage = (x) => withCards(perks, 'garage', x).pay;
+  const cardMin = leftOf(perks, 'service') / 60, garage = (x) => withCards(perks, 'garage', x).pay;
   const { results: mine } = await env.DB.prepare(`SELECT event_id FROM career_results WHERE steam_id = ? AND event_id IN
     (SELECT value FROM json_each(?))`).bind(sid, JSON.stringify(rounds.map((r) => r.event_id))).all();
   const inCareer = new Set(mine.map((r) => r.event_id));
@@ -268,11 +268,11 @@ export async function careerForEvents(env, sid, evs, entries, now) {
     const car = round.kind === 'side' ? await eventCarOf(env, d, round, ev) : race;
     const condition = car ? parse(car.condition, {}) : {};
     const fits = car && ev && (ev.car ? carName(car.car) === ev.car : (ev.car_classes ? JSON.parse(ev.car_classes) : [ev.car_class]).includes((carByName(car.car) || {}).cls));
-    const due = started || entry || leftOf(perks, 'borrow') ? 0 : startCost(round, car);
+    const due = started || entry ? 0 : Math.max(0, startCost(round, car) - (leftOf(perks, 'borrow') ? CARD_WORTH.borrow : 0));
     const why = started || entry ? null : !car ? noCarWhy(round, ev)
       : !fits ? `your career car, the ${carName(car.car)}, is not one of this event's`
         : due > m.spendable ? `borrowing the ${carName(car.car)} costs ${eur(due)}: you don't have it` : null;
-    const perMin = serviceRate(round.tier);
+    const perMin = serviceRate(round.tier), freeMin = Math.floor(cardMin * CARD_WORTH.service / perMin);
     out.set(round.event_id, {
       budget: { kind: 'career', team: null, balance: m.spendable, money: m.money, fee: due, perMin, freeMin,
         minutes: Math.min(ECON.serviceMaxMin, freeMin + Math.max(0, Math.floor((m.spendable - due) / perMin))), paid: started, canEnter: !why, why },

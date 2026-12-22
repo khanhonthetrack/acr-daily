@@ -3731,7 +3731,6 @@
  "SEND MY ANSWERS": "VÁLASZAIM ELKÜLDÉSE",
  "NEW CARS": "ÚJ AUTÓK",
  "PACKS": "CSOMAGOK",
- "%s  ·  cars built per model: %s": "%s  ·  gyártott autók modellenként: %s",
  "Then pick a sponsor and buy a car.": "Aztán válassz szponzort, és vegyél autót.",
  "CAREER opens soon. LICENCES are open now.": "A KARRIER hamarosan nyílik. A LICENCEK már nyitva vannak.",
  "and %d more parts": "és még %d alkatrész",
@@ -4116,5 +4115,9 @@
  "The stage builder isn't on this PC.": "A szakaszépítő nincs ezen a gépen.",
  "The stage couldn't be built: %s": "Nem sikerült megépíteni a szakaszt: %s",
  "a .zip, .7z or .rar, a .tcacr stage, or its .pak, .ucas and .utoc files": "egy .zip, .7z vagy .rar, egy .tcacr szakasz, vagy a .pak, .ucas és .utoc fájljai",
- "its folder isn't on the game's drive": "a mappája nem a játék meghajtóján van"
+ "its folder isn't on the game's drive": "a mappája nem a játék meghajtóján van",
+ "Off your Service Park time.": "Kedvezmény a szervizpark idejére.",
+ "Off recovery trucks, up to %s each.": "Kedvezmény az autómentőkre, egyenként legfeljebb %s.",
+ "Off borrowed historic cars, up to %s each.": "Kedvezmény a kölcsönzött történelmi autókra, egyenként legfeljebb %s.",
+ "Up to %s each.": "Egyenként legfeljebb %s."
 }
