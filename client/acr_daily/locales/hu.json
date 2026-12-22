@@ -1,4 +1,8 @@
 {
+ "Rank": "Rang",
+ "No rank yet. Drive a ranked or World Rally Series session with %d or more signed up. Everyone starts at %d.": "Még nincs rangod. Vezess egy rangsorolt vagy World Rally Series futamot, amelyre legalább %d versenyző jelentkezett. Mindenki %d-ról indul.",
+ "Counts for your rank. Signed up but not starting counts as last: withdraw if you can't drive.": "Beleszámít a rangodba. Ha jelentkezel, de nem rajtolsz, az utolsó helynek számít: lépj vissza, ha nem tudsz vezetni.",
+ "Counts for your rank with %d signed up: %d so far.": "Legalább %d jelentkezővel számít a rangba: eddig %d.",
  "Close Assetto Corsa Rally first, then drop it again.": "Előbb zárd be az Assetto Corsa Rallyt, majd húzd ide újra.",
  "Couldn't unpack %s: %s": "Nem sikerült kicsomagolni: %s: %s",
  "Nothing to add.": "Nincs mit hozzáadni.",

@@ -57,6 +57,38 @@ def calendar():
                         'end': 1797291900000, 'url': '/ranked', 'where': '', 'car': '', 'mine': None}]}
 
 
+class Rank(unittest.TestCase):
+    """RANK (the server's src/rankpoints.js) in the game's PROFILE and on a ranked session."""
+    def words(self, node, out=None):
+        out = [] if out is None else out
+        if isinstance(node, dict):
+            if node.get('t') == 'txt':
+                out.append(node['s'])
+            for v in node.values():
+                self.words(v, out)
+        elif isinstance(node, (list, tuple)):
+            for v in node:
+                self.words(v, out)
+        return out
+
+    def test_its_number_place_and_graph_as_the_ratings(self):
+        from acr_daily import ig_profile
+        d = page()
+        d.update(rankOn=True, rankRating={'rating': 1284, 'rank': 2, 'of': 31, 'races': 5, 'peak': 1301},
+                 rankHistory=[{'rating': 1200 + 20 * i, 'delta': 20, 'at': i} for i in range(5)])
+        said = self.words(ig_profile.rank(d))
+        for w in ('1284', 'WORLD #2 OF 31', '1280', '1200'):         # (the graph's highest and lowest too)
+            self.assertIn(w, said)
+        self.assertIn('1512', self.words(ig_profile.rating(d)))      # (the rating as it was)
+        self.assertIn('Everyone starts at 1200', ' '.join(self.words(ig_profile.rank({'rankOn': True}))))
+
+    def test_whether_a_session_counts(self):
+        from acr_daily import liverally
+        self.assertEqual(liverally.rank_line({'rankRule': {'min': 6, 'have': 4}}), 'Counts for your rank with 6 signed up: 4 so far.')
+        self.assertIn('counts as last', liverally.rank_line({'rankRule': {'min': 6, 'have': 6}}))
+        self.assertEqual([liverally.rank_line(x) for x in (None, {}, {'rankRule': None})], ['', '', ''])
+
+
 class Words(unittest.TestCase):
     def test_an_events_line_in_my_calendar(self):
         e = calendar()['events']

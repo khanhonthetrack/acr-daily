@@ -23,7 +23,7 @@
 //   GET /api/v1/dailies/<date>/<slot>                   a daily's results                                           (csv)
 //   GET /api/v1/timetrials[?week=]                      a week's time trial stages
 //   GET /api/v1/timetrials/<week>/<slot>                a time trial stage's results                                (csv)
-//   GET /api/v1/ranking[?country=&page=]                the world ranking, 100 a page                               (csv)
+//   GET /api/v1/ranking[?country=&page=&kind=rank]      the world ranking, 100 a page (kind=rank: RANK's)            (csv)
 //   GET /api/v1/drivers/<steamId>                       a driver: rating, rank, team, recent results
 //   GET /api/v1/custom                                  the custom events to come, under way and of the last week (public)
 //   GET /api/v1/custom/<id>[?code=]                     one: its settings, its stages, its event (results: /events/<eventId>)
@@ -362,6 +362,7 @@ async function v1(env, url, p, call, site) {
     const ps = new URLSearchParams();
     if (q.get('country')) ps.set('country', q.get('country'));
     if (q.get('page')) ps.set('page', q.get('page'));
+    if (q.get('kind') === 'rank') ps.set('kind', 'rank');
     const r = await ask(call, `/api/ranking${ps.toString() ? '?' + ps : ''}`);
     if (!r.ok) return passFail(r);
     const d = r.data, rows = (d.rows || []).map((x) => ({ rank: x.rank, steamId: x.steamId, name: x.name, country: x.country || null,

@@ -1,5 +1,17 @@
 // it: the website's and the API's words (tools/i18n/extract.py check). English -> it.
 export default {
+ "Rank": "Rango",
+ "Rank starts soon. Everyone starts at {0}.": "Il rango parte presto. Tutti partono da {0}.",
+ "No rank yet. Drive a ranked or World Rally Series session with {0} or more signed up. Everyone starts at {1}.": "Ancora nessun rango. Guida una sessione classificata o delle World Rally Series con almeno {0} iscritti. Tutti partono da {1}.",
+ "Rank history": "Storico del rango",
+ "Rank after each session": "Rango dopo ogni sessione",
+ "{0} sessions counted. A DNF or not starting counts as last. See the {1}.": ["{0} sessione contata. Un DNF o una mancata partenza conta come ultimo. Vedi la {1}.", "{0} sessioni contate. Un DNF o una mancata partenza conta come ultimo. Vedi la {1}."],
+ "Everyone starts at {0}. Every ranked and World Rally Series session with {1} or more signed up counts, and it never resets. Beating higher-ranked drivers gains more; a DNF, or signing up and not starting, counts as last. Updated about 35 minutes after a session closes.": "Tutti partono da {0}. Conta ogni sessione classificata e delle World Rally Series con almeno {1} iscritti, e non si azzera mai. Battere piloti con rango più alto fa guadagnare di più; un DNF, o iscriversi e non partire, conta come ultimo. Aggiornato circa 35 minuti dopo la chiusura di una sessione.",
+ "Nobody has a rank yet.": "Nessuno ha ancora un rango.",
+ "With {0} or more signed up, a session moves your rank.": "Con almeno {0} iscritti, una sessione cambia il tuo rango.",
+ "RANK: a new number for ranked and World Rally Series sessions. Everyone starts at 1200. With 6 or more signed up, a session moves it.": "RANGO: un nuovo numero per le sessioni classificate e le World Rally Series. Tutti partono da 1200. Con almeno 6 iscritti, una sessione lo cambia.",
+ "CAREER's shops are open: DEALER, packs, AUCTION HOUSE, GARAGE. Licence medals pay career money, the ones you have too.": "I negozi della CARRIERA sono aperti: CONCESSIONARIO, pacchetti, CASA D'ASTE, GARAGE. Le medaglie di licenza pagano soldi della carriera, anche quelle che hai già.",
+ "Official rallies every hour, the four series in turn: three stages, one car at a time, 20 s to start on your turn. Register in the ACR DAILY app in the 30 minutes before the hour.": "Rally ufficiali ogni ora, le quattro serie a turno: tre prove, un’auto alla volta, 20 s per partire al tuo turno. Iscriviti nell’app ACR DAILY nei 30 minuti prima dell’ora.",
   "remixed stages are no longer available: pick another stage": "le prove remixate non sono più disponibili: scegli un'altra prova",
   "SS{0}: remixed stages are no longer available: pick another stage": "SS{0}: le prove remixate non sono più disponibili: scegli un'altra prova",
   "{0}: remixed stages are no longer available: pick another stage.": "{0}: le prove remixate non sono più disponibili: scegli un'altra prova.",

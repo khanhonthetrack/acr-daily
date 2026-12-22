@@ -1,5 +1,17 @@
 // es: the website's and the API's words (tools/i18n/extract.py check). English -> es.
 export default {
+ "Rank": "Rango",
+ "Rank starts soon. Everyone starts at {0}.": "El rango empieza pronto. Todos empiezan con {0}.",
+ "No rank yet. Drive a ranked or World Rally Series session with {0} or more signed up. Everyone starts at {1}.": "Aún sin rango. Corre una sesión clasificatoria o de las World Rally Series con {0} inscritos o más. Todos empiezan con {1}.",
+ "Rank history": "Historial del rango",
+ "Rank after each session": "Rango tras cada sesión",
+ "{0} sessions counted. A DNF or not starting counts as last. See the {1}.": ["{0} sesión contada. Un DNF o no salir cuenta como último. Mira la {1}.", "{0} sesiones contadas. Un DNF o no salir cuenta como último. Mira la {1}."],
+ "Everyone starts at {0}. Every ranked and World Rally Series session with {1} or more signed up counts, and it never resets. Beating higher-ranked drivers gains more; a DNF, or signing up and not starting, counts as last. Updated about 35 minutes after a session closes.": "Todos empiezan con {0}. Cuenta cada sesión clasificatoria y de las World Rally Series con {1} inscritos o más, y nunca se reinicia. Ganar a pilotos con más rango da más; un DNF, o inscribirse y no salir, cuenta como último. Se actualiza unos 35 minutos después de cerrarse la sesión.",
+ "Nobody has a rank yet.": "Nadie tiene rango todavía.",
+ "With {0} or more signed up, a session moves your rank.": "Con {0} inscritos o más, una sesión mueve tu rango.",
+ "RANK: a new number for ranked and World Rally Series sessions. Everyone starts at 1200. With 6 or more signed up, a session moves it.": "RANGO: un número nuevo para las sesiones clasificatorias y las World Rally Series. Todos empiezan con 1200. Con 6 inscritos o más, una sesión lo mueve.",
+ "CAREER's shops are open: DEALER, packs, AUCTION HOUSE, GARAGE. Licence medals pay career money, the ones you have too.": "Las tiendas de CARRERA abren: CONCESIONARIO, sobres, CASA DE SUBASTAS, GARAJE. Las medallas de licencia pagan dinero de carrera, también las que ya tienes.",
+ "Official rallies every hour, the four series in turn: three stages, one car at a time, 20 s to start on your turn. Register in the ACR DAILY app in the 30 minutes before the hour.": "Rallies oficiales cada hora, las cuatro series por turnos: tres tramos, un coche cada vez, 20 s para salir en tu turno. Inscríbete en la app ACR DAILY en los 30 minutos antes de la hora.",
   "remixed stages are no longer available: pick another stage": "los tramos remezclados ya no están disponibles: elige otro tramo",
   "SS{0}: remixed stages are no longer available: pick another stage": "SS{0}: los tramos remezclados ya no están disponibles: elige otro tramo",
   "{0}: remixed stages are no longer available: pick another stage.": "{0}: los tramos remezclados ya no están disponibles: elige otro tramo.",

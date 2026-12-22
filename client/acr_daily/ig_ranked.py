@@ -624,6 +624,8 @@ def signup_part(ig, key, v):
     from .customcrew import crew_name          # (a crew event: 'Driver / Co-driver')
     out = [row(txt(words, 17, 'medium', SOFT, wrap=True, fill=1, va='c'), withdraw, pad=[0, 14, 0, 8]),
            kicker(n_('%d DRIVER REGISTERED', '%d DRIVERS REGISTERED', len(ents)) % len(ents), pad=[0, 8, 0, 6])]
+    if liverally.rank_line(v):
+        out.insert(1, txt(liverally.rank_line(v), 16, 'medium', FG2, wrap=True, pad=[0, 0, 0, 8]))
     if not ents:
         out.append(txt(_('Nobody yet.'), 16, 'medium', MUTED))
         return col(*out)

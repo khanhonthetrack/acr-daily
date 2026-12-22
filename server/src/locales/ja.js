@@ -1,5 +1,17 @@
 // ja: the website's and the API's words (tools/i18n/extract.py check). English -> ja.
 export default {
+ "Rank": "ランク値",
+ "Rank starts soon. Everyone starts at {0}.": "ランク値はまもなく始まります。全員 {0} からスタートします。",
+ "No rank yet. Drive a ranked or World Rally Series session with {0} or more signed up. Everyone starts at {1}.": "ランク値はまだありません。{0} 人以上が登録したランク戦または World Rally Series のセッションを走ってください。全員 {1} からスタートします。",
+ "Rank history": "ランク値の推移",
+ "Rank after each session": "各セッション後のランク値",
+ "{0} sessions counted. A DNF or not starting counts as last. See the {1}.": ["対象セッション {0} 回。DNF や不出走は最下位扱いです。{1} をご覧ください。"],
+ "Everyone starts at {0}. Every ranked and World Rally Series session with {1} or more signed up counts, and it never resets. Beating higher-ranked drivers gains more; a DNF, or signing up and not starting, counts as last. Updated about 35 minutes after a session closes.": "全員 {0} からスタートします。{1} 人以上が登録したランク戦と World Rally Series の全セッションが対象で、リセットされることはありません。ランク値の高いドライバーに勝つほど多く上がり、DNF や登録後の不出走は最下位扱いです。セッション終了の約35分後に更新されます。",
+ "Nobody has a rank yet.": "ランク値を持つドライバーはまだいません。",
+ "With {0} or more signed up, a session moves your rank.": "{0} 人以上が登録すると、セッションの結果でランク値が変わります。",
+ "RANK: a new number for ranked and World Rally Series sessions. Everyone starts at 1200. With 6 or more signed up, a session moves it.": "ランク値：ランク戦と World Rally Series のための新しい数値です。全員 1200 からスタートし、6 人以上が登録したセッションで変わります。",
+ "CAREER's shops are open: DEALER, packs, AUCTION HOUSE, GARAGE. Licence medals pay career money, the ones you have too.": "キャリアのショップがオープン：ディーラー、パック、オークションハウス、ガレージ。ライセンスのメダルでキャリアの資金がもらえます。すでに持っているメダルも対象です。",
+ "Official rallies every hour, the four series in turn: three stages, one car at a time, 20 s to start on your turn. Register in the ACR DAILY app in the 30 minutes before the hour.": "毎時の公式ラリー、4つのシリーズが順番に：3ステージ、1台ずつ、自分の番から20秒以内にスタート。毎時0分の前30分間に ACR DAILY アプリで登録してください。",
   "remixed stages are no longer available: pick another stage": "リミックスステージは利用できなくなりました。別のステージを選んでください",
   "SS{0}: remixed stages are no longer available: pick another stage": "SS{0}: リミックスステージは利用できなくなりました。別のステージを選んでください",
   "{0}: remixed stages are no longer available: pick another stage.": "{0}: リミックスステージは利用できなくなりました。別のステージを選んでください。",

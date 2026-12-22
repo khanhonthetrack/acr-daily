@@ -133,6 +133,7 @@ import { adminDeleteTeam, adminResetDriver, avatarResponse, driversApi, withTeam
 import { driverPage, rankingPage, teamPage, teamsPage } from './driverpages.js';
 import { calendarApi } from './calendar.js';
 import { resultsTick } from './rating.js';
+import { rankTick } from './rankpoints.js';
 import { isPrivateWeek, privateListed, rejectTtRun, setTtPrivate, setTtSlot, ttApi, ttTick } from './timetrial.js';
 import { timeTrialPage } from './timetrialpage.js';
 import { copilotApi, copilotTick } from './copilot.js';
@@ -2556,6 +2557,8 @@ export default {
       ctx.waitUntil(resultsTick(env, t, (d, s) => leaderboard(env, d, s), { first: FIRST_DAY, slots: DAILIES })
         .catch((e) => console.error('results / rating', e)));
     }
+    // RANK (src/rankpoints.js): the ranked and WRS sessions over and settled, a few a run; between the dailies' runs
+    if (at.getUTCMinutes() % 10 === 5) ctx.waitUntil(rankTick(env, t).catch((e) => console.error('rank', e)));
     if (at.getUTCHours() === 3 && at.getUTCMinutes() === 25) ctx.waitUntil(trimMessages(env, t).catch((e) => console.error('messages trim', e)));
     if (at.getUTCHours() === 3 && at.getUTCMinutes() === 30) ctx.waitUntil(trimReports(env, t).catch((e) => console.error('reports trim', e)));
     // the coming SCHEDULE_AHEAD days' dailies fixed ahead of time (a new day never waits for its picks): once an hour

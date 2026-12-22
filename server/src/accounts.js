@@ -27,7 +27,7 @@ export function newEmailId() {
  *  event), its own stays and the email account's goes. */
 export const BY_ID = ['live', 'attempts', 'league_members', 'league_bans', 'league_applications', 'event_reveals', 'event_ignored',
   'league_entries', 'league_decisions', 'league_stage_times', 'league_penalties', 'shop_owned', 'looks', 'blocks', 'cup_entries',
-  'player_avatars', 'team_members', 'daily_results', 'ratings', 'rating_history', 'achievements', 'event_live', 'tt_runs', 'tt_entries', 'tt_live',
+  'player_avatars', 'team_members', 'daily_results', 'ratings', 'rating_history', 'rank_ratings', 'rank_history', 'achievements', 'event_live', 'tt_runs', 'tt_entries', 'tt_live',
   'bug_reports', 'comments', 'comment_voice', 'liveries', 'livery_votes', 'livery_flags', 'voided_runs', 'live_signups', 'live_slots',
   'live_chat', 'league_nominations', 'league_budget', 'team_lineups', 'team_cup_roster', 'copilot_tries', 'casual_members', 'replay_keys',
   'replay_runs', 'replay_files', 'replay_requests', 'setups', 'setup_votes', 'hc_runs', 'twitch_links', 'stage_votes', 'lc_runs',

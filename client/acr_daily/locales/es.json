@@ -1,4 +1,8 @@
 {
+ "Rank": "Rango",
+ "No rank yet. Drive a ranked or World Rally Series session with %d or more signed up. Everyone starts at %d.": "Aún sin rango. Corre una sesión clasificatoria o de las World Rally Series con %d inscritos o más. Todos empiezan con %d.",
+ "Counts for your rank. Signed up but not starting counts as last: withdraw if you can't drive.": "Cuenta para tu rango. Inscribirse y no salir cuenta como último: retírate si no puedes correr.",
+ "Counts for your rank with %d signed up: %d so far.": "Cuenta para tu rango con %d inscritos: %d por ahora.",
  "Close Assetto Corsa Rally first, then drop it again.": "Cierra primero Assetto Corsa Rally y vuelve a soltarlo aquí.",
  "Couldn't unpack %s: %s": "No se pudo descomprimir %s: %s",
  "Nothing to add.": "No hay nada que añadir.",

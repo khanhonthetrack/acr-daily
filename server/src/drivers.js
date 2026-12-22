@@ -4,7 +4,7 @@
 //
 //   GET  /api/drivers/<steamId>              a driver's page (the app: its light part, ?full=1 the whole page)
 //   GET  /api/countries                      the flags a driver can pick: [[code, name], ...] (the app's driver page)
-//   GET  /api/ranking?country=&page=         the world ranking (src/rating.js)
+//   GET  /api/ranking?country=&page=&kind=   the world ranking (src/rating.js); kind=rank: RANK's (src/rankpoints.js)
 //   POST /api/me/name {name}                 my own name (null / '': my Steam name again); one change a week
 //   POST /api/me/avatar                      my own picture (its bytes; {"remove": true}: Steam's again)
 //   POST /api/me/country {country}           my flag (a code of src/countries.js, null: none); the app's no longer counts
@@ -25,7 +25,8 @@ import { isEmailId } from './accounts.js';
 import { stageParts } from './conditions.js';
 import { COUNTRIES, countryName } from './countries.js';
 import { newCode, newLeagueId, normCode, showCode, sniffImage, text } from './leagues.js';
-import { RANK_SQL, rankingPage, rankOut } from './rating.js';
+import { DAILY_BOOK, placeSql, RANK_BOOK, RANK_SQL, rankingPage, rankOut } from './rating.js';
+import { rankFrom, rankHistoryOut, rankHistoryStmt } from './rankpoints.js';
 import { ACHIEVEMENTS } from './achievements.js';
 import { cached } from './cache.js';
 import { LOOK_COLS, lookJoin, lookOfRow } from './shop.js';
@@ -177,14 +178,16 @@ export async function driversApi(req, env, path, url, me, sameOrigin, now, { jso
   if (path === '/api/ranking' && !post) {
     const country = /^[a-z]{2}(-[a-z]{3})?$/.test(url.searchParams.get('country') || '') ? url.searchParams.get('country') : null;
     const page = Math.max(1, Math.min(1000, Math.round(+url.searchParams.get('page') || 1)));
+    const rank = url.searchParams.get('kind') === 'rank', book = rank ? RANK_BOOK : DAILY_BOOK, from = rankFrom(env);
     const [r, countries, mine] = await Promise.all([
-      rankingPage(env, { country, page }),
-      env.DB.prepare(`SELECT p.country, COUNT(*) AS n FROM ratings r JOIN players p ON p.steam_id = r.steam_id
+      rankingPage(env, { country, page, book }),
+      env.DB.prepare(`SELECT p.country, COUNT(*) AS n FROM ${book.ratings} r JOIN players p ON p.steam_id = r.steam_id
         WHERE p.banned = 0 AND p.country IS NOT NULL GROUP BY p.country ORDER BY n DESC`).all(),
-      me ? env.DB.prepare(RANK_SQL).bind(me.steam_id).first() : null,
+      me ? env.DB.prepare(placeSql(book)).bind(me.steam_id).first() : null,
     ]);
     return json({ ...r, country, countries: countries.results.map((c) => ({ code: c.country, drivers: c.n })),
-      me: me ? { steamId: me.steam_id, ...(rankOut(mine) || {}) } : null, ratingOn: !!env.RATING_FROM, ratingFrom: env.RATING_FROM || null });
+      me: me ? { steamId: me.steam_id, ...(rankOut(mine) || {}) } : null, kind: rank ? 'rank' : 'rating',
+      ratingOn: rank ? from != null : !!env.RATING_FROM, ratingFrom: rank ? (from == null ? null : new Date(from).toISOString()) : env.RATING_FROM || null });
   }
   if (path === '/api/teams' && !post) {
     const [{ results }, mine] = await Promise.all([
@@ -397,16 +400,17 @@ async function driverPage(env, sid, me, json, err, lite = false) {
   const mine = !!me && me.steam_id === sid;
   const q = (sql, ...b) => env.DB.prepare(sql).bind(...b);
   if (lite) {                                          // the app's driver strip, every 15 minutes: the name and the rating
-    const [pl, rk] = await env.DB.batch([
+    const [pl, rk, pt] = await env.DB.batch([
       q(`SELECT p.*, ${LOOK_COLS}, lkt.id AS team_id, lkt.name AS team_name FROM players p ${lookJoin('p.steam_id')} WHERE p.steam_id = ?`, sid),
-      q(RANK_SQL, sid)]);
+      q(RANK_SQL, sid), q(placeSql(RANK_BOOK), sid)]);
     const p = pl.results[0];
     if (!p || (p.banned && !mine)) return err('no such driver', 404);
     return json({ steamId: p.steam_id, name: p.name, avatar: p.avatar || null, country: p.country || null, look: lookOfRow(p),
       team: p.team_id ? { id: p.team_id, name: p.team_name, tag: p.look_tag, color: p.look_tag_color, tagFmt: p.look_tag_fmt || null } : null,
-      rating: rankOut(rk.results[0]), ratingOn: !!env.RATING_FROM, lite: true });
+      rating: rankOut(rk.results[0]), ratingOn: !!env.RATING_FROM,
+      rankRating: rankOut(pt.results[0]), rankOn: rankFrom(env) != null, lite: true });
   }
-  const [pl, rk, hist, agg, recent, distance, cars, tracks, leagues, cups, duels, ach, rankedRows, tw, lcRows, wrsRows] = await env.DB.batch([
+  const [pl, rk, hist, agg, recent, distance, cars, tracks, leagues, cups, duels, ach, rankedRows, tw, lcRows, wrsRows, pt, ptHist] = await env.DB.batch([
     q(`SELECT p.*, ${LOOK_COLS}, lkt.id AS team_id, lkt.name AS team_name, lkt.name_fmt AS team_name_fmt, lkt.captain AS team_captain
        FROM players p ${lookJoin('p.steam_id')} WHERE p.steam_id = ?`, sid),
     q(RANK_SQL, sid),
@@ -431,6 +435,7 @@ async function driverPage(env, sid, me, json, err, lite = false) {
     twitchOfDriverStmt(env, sid),                    // their linked Twitch (src/twitchsubs.js)
     q('SELECT test, total_ms, at FROM lc_runs WHERE steam_id = ?', sid),   // their licences' tests (src/licences.js)
     driverWrsStmt(env, sid),                         // their World Rally Series trophies (src/wrsapi.js)
+    q(placeSql(RANK_BOOK), sid), rankHistoryStmt(env, sid),   // RANK (src/rankpoints.js)
   ]);
   // how rare each achievement is (of the drivers who have signed in): counted once an hour, not for every page
   const rarity = await cached(env, 'ach-rarity', 3600000, async () => {
@@ -441,7 +446,9 @@ async function driverPage(env, sid, me, json, err, lite = false) {
   });
   const p = pl.results[0];
   if (!p || (p.banned && !mine)) return err('no such driver', 404);
-  const ranked = await driverRanked(env, sid, rankedRows.results).catch(() => []);   // (with their places)
+  const rankOf = new Map(ptHist.results.map((h) => [h.ref, h.delta]));
+  const ranked = (await driverRanked(env, sid, rankedRows.results).catch(() => []))   // (with their places, what RANK they moved)
+    .map((r) => ({ ...r, rankDelta: rankOf.get(`live:${r.eventId}`) ?? null }));
   const licence = licenceFrom(holdingsOf(lcRows.results || []));   // (CAREER > LICENCES: src/licences.js)
   const twitch = twitchOut(tw.results[0]);             // shown to all: they chose to link it
   const rallies = new Map();
@@ -459,6 +466,7 @@ async function driverPage(env, sid, me, json, err, lite = false) {
     twitch, twitchOn: twitchReady(env),
     rating: rankOut(rk.results[0]), history: hist.results.reverse().map((h) => ({ ref: h.ref, delta: h.delta, rating: Math.round(h.after), at: h.created })),
     ratingOn: !!env.RATING_FROM,
+    rankRating: rankOut(pt.results[0]), rankHistory: rankHistoryOut(ptHist.results), rankOn: rankFrom(env) != null,
     achievements: (() => {
       const got = new Map(ach.results.map((a) => [a.id, a.at]));
       // (what each is, too: the app draws them from this, the website from its own copy, ACH_PAGE_JS)

@@ -1,5 +1,17 @@
 // pl: the website's and the API's words (tools/i18n/extract.py check). English -> pl.
 export default {
+ "Rank": "Ranga",
+ "Rank starts soon. Everyone starts at {0}.": "Ranga ruszy wkrótce. Każdy zaczyna od {0}.",
+ "No rank yet. Drive a ranked or World Rally Series session with {0} or more signed up. Everyone starts at {1}.": "Jeszcze bez rangi. Przejedź sesję rankingową lub World Rally Series, na którą zapisało się co najmniej {0} kierowców. Każdy zaczyna od {1}.",
+ "Rank history": "Historia rangi",
+ "Rank after each session": "Ranga po każdej sesji",
+ "{0} sessions counted. A DNF or not starting counts as last. See the {1}.": ["{0} zaliczona sesja. DNF lub brak startu liczy się jako ostatnie miejsce. Zobacz {1}.", "{0} zaliczone sesje. DNF lub brak startu liczy się jako ostatnie miejsce. Zobacz {1}.", "{0} zaliczonych sesji. DNF lub brak startu liczy się jako ostatnie miejsce. Zobacz {1}."],
+ "Everyone starts at {0}. Every ranked and World Rally Series session with {1} or more signed up counts, and it never resets. Beating higher-ranked drivers gains more; a DNF, or signing up and not starting, counts as last. Updated about 35 minutes after a session closes.": "Każdy zaczyna od {0}. Liczy się każda sesja rankingowa i World Rally Series, na którą zapisało się co najmniej {1} kierowców, a ranga nigdy się nie zeruje. Wygrana z kierowcami o wyższej randze daje więcej; DNF albo zapis bez startu liczy się jako ostatnie miejsce. Aktualizacja około 35 minut po zamknięciu sesji.",
+ "Nobody has a rank yet.": "Nikt nie ma jeszcze rangi.",
+ "With {0} or more signed up, a session moves your rank.": "Gdy zapisze się co najmniej {0} kierowców, sesja zmienia twoją rangę.",
+ "RANK: a new number for ranked and World Rally Series sessions. Everyone starts at 1200. With 6 or more signed up, a session moves it.": "RANGA: nowa liczba za sesje rankingowe i World Rally Series. Każdy zaczyna od 1200. Sesja ją zmienia, gdy zapisze się co najmniej 6 kierowców.",
+ "CAREER's shops are open: DEALER, packs, AUCTION HOUSE, GARAGE. Licence medals pay career money, the ones you have too.": "Sklepy KARIERY są otwarte: SALON, paczki, DOM AUKCYJNY, GARAŻ. Medale licencji płacą pieniądze w karierze, także te, które już masz.",
+ "Official rallies every hour, the four series in turn: three stages, one car at a time, 20 s to start on your turn. Register in the ACR DAILY app in the 30 minutes before the hour.": "Oficjalne rajdy co godzinę, cztery serie na zmianę: trzy odcinki, jedno auto naraz, 20 s na start w swojej kolejce. Zapisz się w aplikacji ACR DAILY w ciągu 30 minut przed pełną godziną.",
   "remixed stages are no longer available: pick another stage": "zremiksowane odcinki nie są już dostępne: wybierz inny odcinek",
   "SS{0}: remixed stages are no longer available: pick another stage": "SS{0}: zremiksowane odcinki nie są już dostępne: wybierz inny odcinek",
   "{0}: remixed stages are no longer available: pick another stage.": "{0}: zremiksowane odcinki nie są już dostępne: wybierz inny odcinek.",

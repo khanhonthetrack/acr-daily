@@ -376,22 +376,15 @@ class ProfileUI:
             self._lbl(top, _('Not rated yet: finish a daily to get your rating.'), fg=c.MUTED, font=(c.FONT, 9), bg=c.PANEL).pack(
                 anchor='w', pady=(0, 12))
         else:
-            tk.Label(top, text='%d' % r['rating'], bg=c.PANEL, fg=c.WHITE, font=(c.FONT_C, 34)).pack(side='left')
-            fig = tk.Frame(top, bg=c.PANEL)
-            fig.pack(side='left', padx=(14, 0))
-            self._lbl(fig, _('WORLD #%d OF %d') % (r['rank'], r['of']), fg=c.SOFT, font=(c.FONT_C, 13), bg=c.PANEL).pack(anchor='w')
-            extra = '  ·  '.join(x for x in (_('Peak %d') % r['peak'] if r.get('peak') else '',
-                                              n_('%d race', '%d races', r['races']) % r['races'] if r.get('races') else '') if x)
-            self._lbl(fig, extra, fg=c.MUTED, font=(c.FONT, 9), bg=c.PANEL).pack(anchor='w')
-            chart = tk.Canvas(p, height=round(110 * k), bg='#0E0E11', highlightthickness=0)
-            chart.pack(fill='x', padx=14, pady=(8, 12))
-            chart.bind('<Configure>', lambda _e, cv=chart, h=d.get('history') or []: self._rating_chart(cv, h))
+            self._rating_figure(p, top, r, d.get('history'))
+        if d.get('rankOn'):
+            self._profile_rank(left, d, 2)
         # their leagues and cups
         lc = [((_('League ·') + ' ') + x['name'], lambda i=x['id']: self.open_page('/l/%s' % i)) for x in (d.get('leagues') or [])[:4]]
         lc += [(_('Cup · %s%s') % (x['name'], ' · P%d' % x['place'] if x.get('place') else ''), lambda i=x['id']: self.open_page('/cup/%s' % i))
                for x in (d.get('cups') or [])[:4]]
         if lc:
-            p = self._panel(left, _('Leagues and cups'), row=2)
+            p = self._panel(left, _('Leagues and cups'), row=3)
             for text, cmd in lc:
                 ln = self._link(p, text + '  ›', cmd)
                 ln.configure(bg=c.PANEL, anchor='w')
@@ -427,6 +420,32 @@ class ProfileUI:
                                                           else c.MUTED, 'e'))):
                 tk.Label(tab, text=text, bg=c.PANEL, fg=colour, font=(c.FONT, 9), anchor=anchor).grid(
                     row=i, column=col, sticky='ew', padx=(0, 10), pady=1)
+
+    def _rating_figure(self, p, top, r, history):
+        """A number (the rating, RANK), its place in the world, its peak and races, and its graph."""
+        c = _c()
+        tk.Label(top, text='%d' % r['rating'], bg=c.PANEL, fg=c.WHITE, font=(c.FONT_C, 34)).pack(side='left')
+        fig = tk.Frame(top, bg=c.PANEL)
+        fig.pack(side='left', padx=(14, 0))
+        self._lbl(fig, _('WORLD #%d OF %d') % (r['rank'], r['of']), fg=c.SOFT, font=(c.FONT_C, 13), bg=c.PANEL).pack(anchor='w')
+        extra = '  ·  '.join(x for x in (_('Peak %d') % r['peak'] if r.get('peak') else '',
+                                          n_('%d race', '%d races', r['races']) % r['races'] if r.get('races') else '') if x)
+        self._lbl(fig, extra, fg=c.MUTED, font=(c.FONT, 9), bg=c.PANEL).pack(anchor='w')
+        chart = tk.Canvas(p, height=self._px(110), bg='#0E0E11', highlightthickness=0)
+        chart.pack(fill='x', padx=14, pady=(8, 12))
+        chart.bind('<Configure>', lambda _e, cv=chart, h=history or []: self._rating_chart(cv, h))
+
+    def _profile_rank(self, left, d, row):
+        """RANK, from the ranked and World Rally Series sessions (the server's src/rankpoints.js), as the rating's panel."""
+        c = _c()
+        p = self._panel(left, _('Rank'), row=row)
+        top = tk.Frame(p, bg=c.PANEL)
+        top.pack(fill='x', padx=14)
+        if d.get('rankRating'):
+            self._rating_figure(p, top, d['rankRating'], d.get('rankHistory'))
+        else:
+            self._lbl(top, _('No rank yet. Drive a ranked or World Rally Series session with %d or more signed up. Everyone starts at %d.')
+                      % (6, 1200), fg=c.MUTED, font=(c.FONT, 9), bg=c.PANEL, wraplength=self._px(400), justify='left').pack(anchor='w', pady=(0, 12))
 
     def _rating_chart(self, cv, history):
         """The rating after each race: a line, its lowest and highest figures on the left, the last one marked."""
