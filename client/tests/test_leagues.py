@@ -1917,6 +1917,14 @@ class LiveSplits(unittest.TestCase):
         ui._league_standing(run, 'FINISH', 99000, None, 'finish')
         self.assertEqual(ui.overlay.show_standing.call_args[0][1]['pos'], 1)
 
+    def test_the_split_window_switched_off_keeps_the_finish(self):
+        ui, run = self.ui()
+        ui.s['overlay'] = {'splitWindow': False}
+        ui._league_standing(run, 'SPLIT 2', 51000, 1, 'split')
+        ui.overlay.show_standing.assert_not_called()
+        ui._league_standing(run, 'FINISH', 99000, None, 'finish')
+        ui.overlay.show_standing.assert_called_once()
+
     def test_nothing_with_splits_off_or_without_the_others_times(self):
         ui, run = self.ui(splits=False)
         ui._league_standing(run, 'SPLIT 1', 25000, 0, 'split')

@@ -1710,7 +1710,8 @@ CREATE INDEX IF NOT EXISTS career_press_driver ON career_press (steam_id, opened
 CREATE TABLE IF NOT EXISTS calendar_feeds (
   steam_id TEXT PRIMARY KEY,
   token    TEXT NOT NULL UNIQUE,        -- 32 characters, base64url: the feed's address, its only key
-  created  INTEGER NOT NULL             -- ms: when this token was made
+  created  INTEGER NOT NULL,            -- ms: when this token was made
+  tz       TEXT                         -- the driver's time zone, as their browser says it (0105); NULL: their country's
 );
 -- Stream bets (src/streambets.js): Twitch Predictions on the dailies for the channel's own stream, opened, closed and
 -- settled by the site; the state of it all (one row), and today's best predictors (points won, from Twitch's top

@@ -1,4 +1,6 @@
 {
+ "Show split times": "Mostra gli intermedi",
+ "Where you stand at each split, for a few seconds under the timer. Your finish always shows.": "La tua posizione a ogni intermedio, per qualche secondo sotto il cronometro. Quella all'arrivo si vede sempre.",
  "Rank": "Rango",
  "No rank yet. Drive a ranked or World Rally Series session with %d or more signed up. Everyone starts at %d.": "Ancora nessun rango. Guida una sessione classificata o delle World Rally Series con almeno %d iscritti. Tutti partono da %d.",
  "Counts for your rank. Signed up but not starting counts as last: withdraw if you can't drive.": "Conta per il tuo rango. Iscriversi e non partire conta come ultimo: ritirati se non puoi guidare.",

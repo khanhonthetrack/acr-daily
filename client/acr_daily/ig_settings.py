@@ -266,6 +266,8 @@ def timer_panel(a, o):
     return panel(_('Timer'),
                  setting(_('Show the timer'), _("ACR Daily's timer in the game, with the split standings under it."),
                          switch('timer', bool(o.get('visible', True)))),
+                 setting(_('Show split times'), _('Where you stand at each split, for a few seconds under the timer. Your finish always shows.'),
+                         switch('splitwin', a.split_window_on())),
                  setting(_('Size'), _("How big ACR Daily's displays are in the game."), how_big),
                  setting(_('Only on a stage'), _('Hidden in menus.'),
                          switch('only', bool(o.get('onlyOnDaily', True)))),
@@ -456,6 +458,9 @@ def click(ig, action, arg):
     elif action == 'timer':
         if on != bool(o.get('visible', True)):
             a.toggle_overlay(on)
+    elif action == 'splitwin':
+        if on != a.split_window_on():
+            a.toggle_split_window()
     elif action == 'size':
         ov = getattr(a, 'overlay', None)
         if ov is not None:

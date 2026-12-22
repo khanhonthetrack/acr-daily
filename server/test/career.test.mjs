@@ -261,8 +261,9 @@ test('ROAD TO PRO\'s rules: groups dealt evenly, interviews, the calendar', () =
   assert.ok(ev.some((x) => /^side-0-\d+-weekend$/.test(x.uid)) && ev.some((x) => x.uid === 'off-0') && !ev.some((x) => /pitch/.test(x.uid)));
   const ics = icsOf(ev, 'ACR Daily · Road to Pro', NOW);
   assert.match(ics, /^BEGIN:VCALENDAR\r\n/);
-  assert.match(ics, /DTSTART:20270101T010000Z/);
-  assert.match(ics, /TRIGGER;RELATED=END:-P1D/);
+  assert.match(ics, /DTSTART;VALUE=DATE:20270101/);                           // (open two weeks: all-day, issue #170)
+  assert.match(ics.replace(/\r\n /g, ''), /Opens: Fri\\, 1 Jan 2027\\, 01:00/);
+  assert.match(ics, /TRIGGER;VALUE=DATE-TIME:/);
   assert.ok(ics.split('\r\n').every((l) => new TextEncoder().encode(l).length <= 75), 'lines folded at 75 octets');
 });
 

@@ -1,4 +1,6 @@
 {
+ "Show split times": "Zwischenzeiten anzeigen",
+ "Where you stand at each split, for a few seconds under the timer. Your finish always shows.": "Wo du bei jeder Zwischenzeit stehst, ein paar Sekunden unter dem Timer. Dein Ziel-Ergebnis wird immer angezeigt.",
  "Rank": "Rang",
  "No rank yet. Drive a ranked or World Rally Series session with %d or more signed up. Everyone starts at %d.": "Noch kein Rang. Fahre eine Ranglisten- oder World-Rally-Series-Session mit mindestens %d Anmeldungen. Alle beginnen bei %d.",
  "Counts for your rank. Signed up but not starting counts as last: withdraw if you can't drive.": "Zählt für deinen Rang. Angemeldet, aber nicht gestartet zählt als Letzter: Melde dich ab, wenn du nicht fahren kannst.",

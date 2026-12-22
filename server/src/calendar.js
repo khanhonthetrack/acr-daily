@@ -15,11 +15,13 @@
 //
 //   GET  /api/me/calendar            my next events (the profile's list) and my feed's links (the feed made on the first
 //                                    ask)
+//                                    (?tz=: the browser's time zone, kept for the feed's all-day events: src/ics.js)
 //   POST /api/me/calendar/reset      a new address: the old one stops working (shared by mistake)
 //   GET  /cal/<token>.ics            the feed: no sign-in, the token is its key (?download=1: as a file to keep)
-// Table: calendar_feeds (0083).
+// Table: calendar_feeds (0083; tz: 0105).
 
 import { bracketSize, roundName } from './cups.js';
+import { alarmAt, calendarDays, esc, fold, stamp, zoneOf } from './ics.js';
 import { LIVE, isLiveEvent, liveSessionOf, seriesOf } from './liverallies.js';
 
 const MIN = 60000, HOUR = 3600000, DAY = 86400000;
@@ -140,39 +142,25 @@ export async function calendarEvents(env, sid, now, site) {
 }
 
 // ------------------------------------------------------------------ the iCalendar text
-const stamp = (t) => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-const esc = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
-/** A content line folded at 75 octets (RFC 5545 3.1). */
-function fold(line) {
-  const out = [];
-  let cur = '', n = 0;
-  for (const ch of line) {
-    const b = new TextEncoder().encode(ch).length;
-    if (n + b > 75) { out.push(cur); cur = ' '; n = 1; }
-    cur += ch; n += b;
-  }
-  out.push(cur);
-  return out.join('\r\n');
-}
-/** An event's description: what it is, where, in what, how far I got, where to drive it. */
-export function aboutOf(e) {
-  return [KIND_WORDS[e.kind] || 'Event', e.where ? `Location: ${e.where}` : '', e.car ? `Car: ${e.car}` : '', e.about || '',
+/** An event's description: what it is, where, in what, its hours (a long one's), how far I got, where to drive it. */
+export function aboutOf(e, hours = '') {
+  return [KIND_WORDS[e.kind] || 'Event', e.where ? `Location: ${e.where}` : '', e.car ? `Car: ${e.car}` : '', hours, e.about || '',
     e.mine ? MINE[e.mine] || '' : '', `Drive it in ACR Daily. Details: ${e.url}`].filter(Boolean).join('\n');
 }
 
-/** The feed's text. */
-export function icsOf(events, name, now) {
+/** The feed's text. tz: the reader's time zone (ics.js zoneOf), for the days of the events open for more than one. */
+export function icsOf(events, name, now, tz = 'UTC') {
+  const days = calendarDays(tz);
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ACR Daily//My calendar//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     `X-WR-CALNAME:${esc(name)}`, `X-WR-CALDESC:${esc('Every ACR Daily event you are in: championships, rallies, 1V1s, cups and live rallies.')}`,
     'X-WR-TIMEZONE:UTC', 'REFRESH-INTERVAL;VALUE=DURATION:PT1H', 'X-PUBLISHED-TTL:PT1H'];
   for (const e of events) {
-    const long = e.end - e.start > DAY;
-    lines.push('BEGIN:VEVENT', `UID:${e.uid}@acrdaily.com`, `DTSTAMP:${stamp(now)}`, `DTSTART:${stamp(e.start)}`, `DTEND:${stamp(e.end)}`,
-      `SUMMARY:${esc(e.title)}`, `DESCRIPTION:${esc(aboutOf(e))}`, `URL:${e.url}`, `CATEGORIES:${esc(KIND_WORDS[e.kind] || 'Event')}`,
+    const long = e.end - e.start > DAY && e.alarm !== 'live';      // (a live one keeps its hour, however long it stays open)
+    lines.push('BEGIN:VEVENT', `UID:${e.uid}@acrdaily.com`, `DTSTAMP:${stamp(now)}`, ...days.when(e, long),
+      `SUMMARY:${esc(e.title)}`, `DESCRIPTION:${esc(aboutOf(e, long ? days.hours(e) : ''))}`, `URL:${e.url}`, `CATEGORIES:${esc(KIND_WORDS[e.kind] || 'Event')}`,
       ...(e.where ? [`LOCATION:${esc(e.where)}`] : []), `TRANSP:${e.alarm === 'live' ? 'OPAQUE' : 'TRANSPARENT'}`);
     if (e.alarm === 'live') lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(`${e.title} starts in 30 minutes`)}`, 'TRIGGER:-PT30M', 'END:VALARM');
-    else if (e.end > now) lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(`${e.title} closes in ${long ? 'a day' : 'an hour'}`)}`,
-      `TRIGGER;RELATED=END:${long ? '-P1D' : '-PT1H'}`, 'END:VALARM');
+    else lines.push(...alarmAt(e.end - (long ? DAY : HOUR), `${e.title} closes in ${long ? 'a day' : 'an hour'}`, now));
     lines.push('END:VEVENT');
   }
   lines.push('END:VCALENDAR');
@@ -194,13 +182,15 @@ export async function calendarApi(req, env, path, url, me, sameOrigin, now, { js
   const fm = path.match(/^\/cal\/([^/]+)\.ics$/);
   if (fm) {
     if (req.method !== 'GET' && req.method !== 'HEAD') return err('not found', 404);
-    const f = TOKEN_RE.test(fm[1]) && await env.DB.prepare(`SELECT f.steam_id, p.name FROM calendar_feeds f
+    const f = TOKEN_RE.test(fm[1]) && await env.DB.prepare(`SELECT f.steam_id, p.name, p.country FROM calendar_feeds f
       LEFT JOIN players p ON p.steam_id = f.steam_id WHERE f.token = ?`).bind(fm[1]).first();
     if (!f) {
       return new Response('This calendar link was replaced, or never was one. Your ACR Daily profile has your link now.\n',
         { status: 404, headers: { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' } });
     }
-    const body = icsOf(await calendarEvents(env, f.steam_id, now, site), `ACR Daily · ${f.name || 'Driver'}`, now);
+    // (asked on its own: a feed still answers on a database without the column yet, 0105)
+    const z = await env.DB.prepare('SELECT tz FROM calendar_feeds WHERE steam_id = ?').bind(f.steam_id).first().catch(() => null);
+    const body = icsOf(await calendarEvents(env, f.steam_id, now, site), `ACR Daily · ${f.name || 'Driver'}`, now, zoneOf(z && z.tz, f.country));
     return new Response(req.method === 'HEAD' ? null : body, { headers: { 'Content-Type': 'text/calendar; charset=utf-8',
       'Cache-Control': `private, max-age=${CAL.cacheS}`, 'X-Robots-Tag': 'noindex',
       ...(url.searchParams.has('download') ? { 'Content-Disposition': 'attachment; filename="acr-daily.ics"' } : {}) } });
@@ -218,6 +208,10 @@ export async function calendarApi(req, env, path, url, me, sameOrigin, now, { js
   }
   if (req.method !== 'GET') return err('not found', 404);
   const token = await feedToken(env, me.steam_id, now);
+  const tz = url.searchParams.get('tz');
+  if (tz && zoneOf(tz) === tz) {
+    await env.DB.prepare('UPDATE calendar_feeds SET tz = ?1 WHERE steam_id = ?2 AND tz IS NOT ?1').bind(tz, me.steam_id).run().catch(() => null);
+  }
   const events = (await calendarEvents(env, me.steam_id, now, site)).filter((e) => e.end > now).slice(0, CAL.listMax)
     .map(({ alarm, ...e }) => ({ ...e, url: e.url.startsWith(site) ? e.url.slice(site.length) : e.url }));
   return json({ now, feed: calendarLinks(site, token), events });

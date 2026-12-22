@@ -1676,6 +1676,8 @@ class LeaguesUI:
         if st is None or st['of'] < 2:            # (nobody else on it yet: nothing to stand against)
             return
         st['pbGap'] = None                        # (one run a stage: no "best of mine" before it)
+        if kind == 'split' and not (self.s.get('overlay') or {}).get('splitWindow', True):    # (app.split_window_on)
+            return
         self.overlay.show_standing(title, st)
         self.panel_until = time.monotonic() + (FINISH_SHOW_S if kind == 'finish' else SPLIT_SHOW_S)
         self.panel_slot = ('league', run['ev']['id'])

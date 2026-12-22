@@ -526,16 +526,20 @@ class Settings(Harness):
         with mock.patch('acr_daily.app.settings.save'):
             click(find(a.settings_box, 'TOP'))               # their place
         self.assertEqual(a.s['overlay']['inGamePlace'], 'top')
-        self.assertFalse(a._switches[2][1]())                # our clock in the game: off until turned on
+        self.assertFalse(a._switches[3][1]())                # our clock in the game: off until turned on
         with mock.patch('acr_daily.app.settings.save'):
-            click(switches[2])
+            click(switches[3])
         self.assertTrue(a.s['overlay']['inGameClock'])
+        self.assertTrue(a._switches[1][1]())                  # the split times: on until turned off
+        with mock.patch('acr_daily.app.settings.save'):
+            click(switches[1])
+        self.assertEqual((a.s['overlay']['splitWindow'], a._switches[1][1]()), (False, False))
         click(switches[0])
         a.toggle_overlay.assert_called_once_with(False)
-        self.assertTrue(a._switches[1][1]())                  # only on a stage: on until turned off
+        self.assertTrue(a._switches[2][1]())                  # only on a stage: on until turned off
         with mock.patch('acr_daily.app.settings.save') as save:
-            click(switches[1])
-        self.assertEqual((a.s['overlay']['onlyOnDaily'], a._switches[1][1](), save.call_count), (False, False, 1))
+            click(switches[2])
+        self.assertEqual((a.s['overlay']['onlyOnDaily'], a._switches[2][1](), save.call_count), (False, False, 1))
         click(find(a.settings_box, '+'))                     # the displays' size in the game
         a.overlay.resize.assert_called_once_with(1.15)
         a.s['overlay'].update(scale=1.32)

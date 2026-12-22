@@ -8,22 +8,7 @@
 
 import { CAREER, champOf, groupName, offSeasonOf, rallyName, rallyWindow, ROTATIONS, seasonAt, seasonByIndex, sideCalendar,
   sideName, SIDES, stagesOfTier, tierIndex, tierOf } from './careerdata.js';
-
-const DAY = 86400000;
-const stamp = (t) => new Date(t).toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
-const esc = (s) => String(s).replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n');
-/** A content line folded at 75 octets (RFC 5545 3.1). */
-function fold(line) {
-  const out = [];
-  let cur = '', n = 0;
-  for (const ch of line) {
-    const b = new TextEncoder().encode(ch).length;
-    if (n + b > 75) { out.push(cur); cur = ' '; n = 1; }
-    cur += ch; n += b;
-  }
-  out.push(cur);
-  return out.join('\r\n');
-}
+import { alarmAt, calendarDays, DAY, esc, fold, stamp, zoneOf } from './ics.js';
 
 /** The links an app or page shows to put the feed in a calendar. origin: the site's ('https://acrdaily.com'). */
 export function calendarLinks(origin, sid = null) {
@@ -63,14 +48,16 @@ export function calendarEvents(k, champ, epoch = CAREER.epoch, site = 'https://a
   return out.sort((a, b) => a.start - b.start);
 }
 
-/** The iCalendar text. */
-export function icsOf(events, name, now) {
+/** The iCalendar text. tz: the driver's time zone, for the days of what is open for more than one (ics.js). */
+export function icsOf(events, name, now, tz = 'UTC') {
+  const days = calendarDays(tz);
   const lines = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//ACR Daily//Road to Pro//EN', 'CALSCALE:GREGORIAN', 'METHOD:PUBLISH',
     `X-WR-CALNAME:${esc(name)}`, 'X-WR-TIMEZONE:UTC', 'REFRESH-INTERVAL;VALUE=DURATION:PT6H', 'X-PUBLISHED-TTL:PT6H'];
   for (const e of events) {
-    lines.push('BEGIN:VEVENT', `UID:${e.uid}@acrdaily.com`, `DTSTAMP:${stamp(now)}`, `DTSTART:${stamp(e.start)}`, `DTEND:${stamp(e.end)}`,
-      `SUMMARY:${esc(e.title)}`, `DESCRIPTION:${esc(e.about)}`, 'TRANSP:TRANSPARENT');
-    if (e.alarm) lines.push('BEGIN:VALARM', 'ACTION:DISPLAY', `DESCRIPTION:${esc(`${e.title} closes in a day`)}`, 'TRIGGER;RELATED=END:-P1D', 'END:VALARM');
+    const long = e.end - e.start > DAY;
+    lines.push('BEGIN:VEVENT', `UID:${e.uid}@acrdaily.com`, `DTSTAMP:${stamp(now)}`, ...days.when(e, long),
+      `SUMMARY:${esc(e.title)}`, `DESCRIPTION:${esc(long ? `${e.about}\n${days.hours(e)}` : e.about)}`, 'TRANSP:TRANSPARENT');
+    if (e.alarm) lines.push(...alarmAt(e.end - DAY, `${e.title} closes in a day`, now));
     lines.push('END:VEVENT');
   }
   lines.push('END:VCALENDAR');
@@ -81,14 +68,15 @@ export function icsOf(events, name, now) {
 export async function careerCalendar(env, path, url, now, epoch = CAREER.epoch) {
   const m = path.match(/^\/career\/cal(?:\/(\d{17}))?\.ics$/);
   if (!m) return null;
-  let champ = null, who = null;
+  let champ = null, who = null, tz = 'UTC';
   if (m[1]) {
-    const d = await env.DB.prepare('SELECT d.champ, d.grp, p.name FROM career_drivers d LEFT JOIN players p ON p.steam_id = d.steam_id WHERE d.steam_id = ?')
+    const d = await env.DB.prepare('SELECT d.champ, d.grp, p.name, p.country FROM career_drivers d LEFT JOIN players p ON p.steam_id = d.steam_id WHERE d.steam_id = ?')
       .bind(m[1]).first();
+    if (d) tz = zoneOf(null, d.country);        // (their country's only: this address is no secret, their own zone isn't said here)
     if (d) { champ = d.champ; who = `${d.name || 'Driver'} · ${champOf(d.champ).name} ${groupName(d.grp)}`; }
   }
   const s = seasonAt(Math.max(now, epoch), epoch);
-  const body = icsOf(calendarEvents(s.index, champ, epoch, url.origin), `ACR Daily · Road to Pro${who ? ` · ${who}` : ''}`, now);
+  const body = icsOf(calendarEvents(s.index, champ, epoch, url.origin), `ACR Daily · Road to Pro${who ? ` · ${who}` : ''}`, now, tz);
   return new Response(body, { headers: { 'Content-Type': 'text/calendar; charset=utf-8', 'Cache-Control': 'public, max-age=1800',
     ...(url.searchParams.has('download') ? { 'Content-Disposition': 'attachment; filename="road-to-pro.ics"' } : {}) } });
 }

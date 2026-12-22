@@ -841,6 +841,8 @@ class TimeTrialUI:
 
     def _tt_standing(self, slot, title, my_ms, split, hold):
         """Where this run stands on the time trial's board, under the timer (a split, the finish)."""
+        if split is not None and not self.split_window_on():
+            return
         entries = ((self.tt.get(slot) or {}).get('board') or {}).get('entries', [])
         self.overlay.show_standing(title, standing(entries, self.s.get('steamId'), my_ms, split), pb_label=_('vs your best'))
         self.panel_until = time.monotonic() + hold if hold else 0

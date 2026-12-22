@@ -50,6 +50,24 @@ class TimerStandings(unittest.TestCase):
         a.overlay.reset_mock()
         self.a = a
 
+    def test_the_split_window_switched_off_keeps_the_finish(self):
+        self.a._standing('SPLIT', 100000, 0, hold=5)                           # (on unless switched off)
+        self.a.overlay.show_standing.assert_called_once()
+        self.a.overlay.reset_mock()
+        self.a.s['overlay'], self.a._overlay_buttons = {}, mock.Mock()
+        with mock.patch('acr_daily.app.settings.save'):
+            self.a.toggle_split_window()
+        self.assertIs(self.a.s['overlay']['splitWindow'], False)
+        self.a._standing('SPLIT', 100000, 0, hold=5)
+        with mock.patch.object(App, 'tt', new_callable=mock.PropertyMock, return_value={}):
+            self.a._tt_standing('x', 'SPLIT', 100000, 0, hold=5)
+        self.a.overlay.show_standing.assert_not_called()
+        self.a._standing('FINISH', 302000, None, hold=5)
+        self.a.overlay.show_standing.assert_called_once()
+        with mock.patch('acr_daily.app.settings.save'):
+            self.a.toggle_split_window()
+        self.assertTrue(self.a.split_window_on())
+
     def test_a_finish_stays_while_its_daily_is_the_one(self):
         self.a._drop_stale_standing()
         self.a.overlay.show_standing.assert_not_called()

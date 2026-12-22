@@ -1,4 +1,6 @@
 {
+ "Show split times": "Részidők megjelenítése",
+ "Where you stand at each split, for a few seconds under the timer. Your finish always shows.": "Hol állsz az egyes részidőknél, néhány másodpercig az időmérő alatt. A célba érkezés eredménye mindig látszik.",
  "Rank": "Rang",
  "No rank yet. Drive a ranked or World Rally Series session with %d or more signed up. Everyone starts at %d.": "Még nincs rangod. Vezess egy rangsorolt vagy World Rally Series futamot, amelyre legalább %d versenyző jelentkezett. Mindenki %d-ról indul.",
  "Counts for your rank. Signed up but not starting counts as last: withdraw if you can't drive.": "Beleszámít a rangodba. Ha jelentkezel, de nem rajtolsz, az utolsó helynek számít: lépj vissza, ha nem tudsz vezetni.",

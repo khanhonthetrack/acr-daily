@@ -1498,6 +1498,16 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         self.s['notify'] = not self.s.get('notify', True)
         settings.save(self.s)
 
+    def split_window_on(self):
+        """The standings shown for a few seconds at each split (SETTINGS > Timer; the user, 22 Dec 2026: "an option in settings
+        for players to hide split time window"): on unless switched off. A finish's always show."""
+        return bool((self.s.get('overlay') or {}).get('splitWindow', True))
+
+    def toggle_split_window(self):
+        self.s['overlay']['splitWindow'] = not self.split_window_on()
+        settings.save(self.s)
+        self._overlay_buttons()
+
     def toggle_only_daily(self):
         o = self.s['overlay']
         o['onlyOnDaily'] = not o.get('onlyOnDaily', True)
@@ -4711,6 +4721,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         threading.Thread(target=go, daemon=True).start()
 
     def _standing(self, title, my_ms, split, hold):
+        if split is not None and not self.split_window_on():
+            return
         st = standing((self.board or {}).get('entries', []), self.s.get('steamId'), my_ms, split)
         self.overlay.show_standing(title, st)
         self.panel_until = time.monotonic() + hold if hold else 0

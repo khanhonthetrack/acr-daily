@@ -108,5 +108,15 @@ class InterviewOff(unittest.TestCase):
         go.assert_called_once()
 
 
+class SplitWindow(unittest.TestCase):
+    def test_the_switch_in_the_game(self):
+        a = mock.Mock(s={'overlay': {}})
+        a.split_window_on.return_value = True
+        ig_settings.click(ig_for(a), 'splitwin', 'on')                        # (on already)
+        a.toggle_split_window.assert_not_called()
+        ig_settings.click(ig_for(a), 'splitwin', 'off')
+        a.toggle_split_window.assert_called_once_with()
+
+
 if __name__ == '__main__':
     unittest.main()

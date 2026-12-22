@@ -4,6 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { CAL, calendarApi, calendarEvents, calendarLinks, icsOf, newToken } from '../src/calendar.js';
+import { zoneOf } from '../src/ics.js';
 import { LIVE } from '../src/liverallies.js';
 import { fakeD1, sid } from './faked1.mjs';
 
@@ -140,12 +141,54 @@ test('the feed: valid iCalendar, lines folded at 75 octets, a reminder a day bef
   for (const line of text.split('\r\n')) assert.ok(new TextEncoder().encode(line).length <= 75, line);
   const unfolded = text.replace(/\r\n /g, '');
   assert.match(unfolded, /SUMMARY:Rallye de Fréjus\\, Grand Final\\; Season 3/);
-  assert.match(unfolded, /DTSTART:20261215T180000Z\r\nDTEND:20261222T180000Z/);
-  assert.match(unfolded, /TRIGGER;RELATED=END:-P1D/);
+  // (issue #170: open for a week, an all-day event on its first and last days; DTEND the day after)
+  assert.match(unfolded, /DTSTART;VALUE=DATE:20261215\r\nDTEND;VALUE=DATE:20261223/);
+  assert.match(unfolded, /TRIGGER;VALUE=DATE-TIME:20261221T180000Z/);
+  assert.doesNotMatch(unfolded, /RELATED=END/);
+  assert.match(unfolded, /DTSTART:20261214T190000Z\r\nDTEND:20261214T200000Z/);
   assert.match(unfolded, /TRIGGER:-PT30M/);
   assert.match(unfolded, /UID:live-rally2-1@acrdaily.com/);
-  assert.match(unfolded, /DESCRIPTION:Championship round\\nLocation: Alsace\\nCar: Peugeot 208 Rally4\\nDrive it in ACR Daily/);
+  assert.match(unfolded, /DESCRIPTION:Championship round\\nLocation: Alsace\\nCar: Peugeot 208 Rally4\\nOpens: Tue\\, 15 Dec 2026\\, 18:00\\nCloses: Tue\\, 22 Dec 2026\\, 18:00\\n\(UTC\)\\nDrive it in ACR Daily/);
   assert.equal((text.match(/BEGIN:VEVENT/g) || []).length, 2);
+});
+
+test('all-day events are on the driver\'s own days (issue #170: event 605, midnight in France)', () => {
+  const at = (s) => Date.parse(s);
+  const one = (start, end, tz, more = {}) => icsOf([{ uid: 'ev-605', kind: 'league', title: 'R', start: at(start), end: at(end), url: 'x', where: '', car: '',
+    mine: null, alarm: 'close', ...more }], 'N', NOW, tz).replace(/\r\n /g, '');
+  const days = (t) => [t.match(/DTSTART;VALUE=DATE:(\d+)/)[1], t.match(/DTEND;VALUE=DATE:(\d+)/)[1]];
+  const fr = one('2026-12-09T23:00Z', '2027-02-09T22:59Z', 'Europe/Paris');
+  assert.deepEqual(days(fr), ['20261210', '20270210']);                       // (10 Dec to 9 Feb, the last one in)
+  assert.match(fr, /Opens: Thu\\, 10 Dec 2026\\, 00:00\\nCloses: Tue\\, 9 Feb 2027\\, 23:59\\n\(Europe\/Paris time\)/);
+  assert.match(fr, /TRIGGER;VALUE=DATE-TIME:20270208T225900Z/);
+  assert.deepEqual(days(one('2026-12-09T23:00Z', '2027-02-09T23:00Z', 'Europe/Paris')), ['20261210', '20270210'], 'closes at midnight: not the day after too');
+  assert.deepEqual(days(one('2027-03-26T23:00Z', '2027-03-28T22:00Z', 'Europe/Paris')), ['20270327', '20270329'], 'the clocks changed in it');
+  // a short one keeps its hours, with an hour's notice; a live one too, however long it stays open; no reminder once its moment has gone
+  const short = one('2026-12-15T18:00Z', '2026-12-16T18:00Z', 'Europe/Paris');
+  assert.match(short, /DTSTART:20261215T180000Z\r\nDTEND:20261216T180000Z/);
+  assert.match(short, /TRIGGER;VALUE=DATE-TIME:20261216T170000Z/);
+  assert.doesNotMatch(short, /Opens:/);
+  assert.match(one('2026-12-15T18:00Z', '2026-12-18T18:00Z', 'Europe/Paris', { alarm: 'live' }), /DTSTART:20261215T180000Z[\s\S]*TRIGGER:-PT30M/);
+  assert.doesNotMatch(one('2026-12-01T18:00Z', new Date(NOW + H).toISOString(), 'UTC'), /VALARM/);
+  assert.deepEqual([zoneOf('Asia/Tokyo', 'fr'), zoneOf(null, 'FR'), zoneOf('Not/AZone', 'pl'), zoneOf(null, null)], ['Asia/Tokyo', 'Europe/Paris', 'Europe/Warsaw', 'UTC']);
+});
+
+test('the feed uses the time zone the driver\'s browser said, else their country\'s', async () => {
+  const w = world();
+  w.league('champ001', 'league', 'Club Championship'); w.member('champ001');
+  w.event('champ001', 'Rally Alsace', Date.parse('2026-12-15T23:00Z'), Date.parse('2026-12-20T22:59Z'));
+  const ask = async (path, me = null) => { const url = new URL(SITE + path); return calendarApi(new Request(url), w.env, url.pathname, url, me, true, NOW, { json, err }); };
+  const me = { steam_id: ME, name: 'Me' };
+  const ics = new URL((await (await ask('/api/me/calendar', me)).json()).feed.ics).pathname;
+  const first = async () => (await (await ask(ics)).text()).match(/DTSTART;VALUE=DATE:(\d+)/)[1];
+  w.db.prepare('UPDATE players SET country = NULL WHERE steam_id = ?').run(ME);
+  assert.equal(await first(), '20261215');
+  w.db.prepare("UPDATE players SET country = 'fr' WHERE steam_id = ?").run(ME);
+  assert.equal(await first(), '20261216');
+  await ask('/api/me/calendar?tz=America%2FNew_York', me);
+  assert.equal(await first(), '20261215');
+  await ask('/api/me/calendar?tz=nonsense', me);
+  assert.equal(w.db.prepare('SELECT tz FROM calendar_feeds').get().tz, 'America/New_York');
 });
 
 test('the links: Google Calendar, Outlook.com, Microsoft 365 and webcal subscribe to the same address', () => {
@@ -218,20 +261,20 @@ test('the subscription keeps itself up to date: fetched again, a moved event has
     assert.match(text, /REFRESH-INTERVAL;VALUE=DURATION:PT1H\r\nX-PUBLISHED-TTL:PT1H/);
     const evs = {};
     for (const m of text.matchAll(/BEGIN:VEVENT\r\n([\s\S]*?)END:VEVENT/g)) {
-      evs[m[1].match(/UID:(.*)/)[1]] = { start: m[1].match(/DTSTART:(.*)/)[1], summary: m[1].match(/SUMMARY:(.*)/)[1] };
+      evs[m[1].match(/UID:(.*)/)[1]] = { start: m[1].match(/DTSTART(?:;VALUE=DATE)?:(.*)/)[1], summary: m[1].match(/SUMMARY:(.*)/)[1] };
     }
     return evs;
   };
   const first = await fetchFeed(NOW);
   assert.deepEqual(Object.keys(first), [`ev-${r1}@acrdaily.com`]);
-  assert.equal(first[`ev-${r1}@acrdaily.com`].start, '20261216T180000Z');
+  assert.equal(first[`ev-${r1}@acrdaily.com`].start, '20261216');
   // the round moved a day later, a new rally entered, then I leave the championship
   w.db.prepare('UPDATE league_events SET opens = ?, closes = ? WHERE id = ?').run(NOW + 3 * D, NOW + 10 * D, r1);
   w.league('rally001', 'event', 'Sunday Sprint'); w.member('rally001');
   const r2 = w.event('rally001', 'Sunday Sprint', NOW + 5 * D, NOW + 6 * D);
   const second = await fetchFeed(NOW + H);
   assert.deepEqual(Object.keys(second).sort(), [`ev-${r1}@acrdaily.com`, `ev-${r2}@acrdaily.com`].sort());
-  assert.equal(second[`ev-${r1}@acrdaily.com`].start, '20261217T180000Z');
+  assert.equal(second[`ev-${r1}@acrdaily.com`].start, '20261217');
   w.db.prepare("DELETE FROM league_members WHERE league_id = 'champ001' AND steam_id = ?").run(ME);
   assert.deepEqual(Object.keys(await fetchFeed(NOW + 2 * H)), [`ev-${r2}@acrdaily.com`]);
 });

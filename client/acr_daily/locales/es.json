@@ -1,4 +1,6 @@
 {
+ "Show split times": "Mostrar los parciales",
+ "Where you stand at each split, for a few seconds under the timer. Your finish always shows.": "Tu posición en cada parcial, unos segundos debajo del cronómetro. La de la meta se muestra siempre.",
  "Rank": "Rango",
  "No rank yet. Drive a ranked or World Rally Series session with %d or more signed up. Everyone starts at %d.": "Aún sin rango. Corre una sesión clasificatoria o de las World Rally Series con %d inscritos o más. Todos empiezan con %d.",
  "Counts for your rank. Signed up but not starting counts as last: withdraw if you can't drive.": "Cuenta para tu rango. Inscribirse y no salir cuenta como último: retírate si no puedes correr.",

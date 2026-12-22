@@ -413,7 +413,8 @@ export function driverPage(sid, env, meta = {}) {
     // (subscribing first: a calendar that fetches it again by itself; the copy to download below, small)
     var bt=el('div','calbtns'),bm=el('div','calbtns more'),lst=el('div','callist'),how=el('ul','calhow'),cm=el('div','msg'),two=el('div','calgrid');cm.id='cm';
     card.appendChild(add(two,add(el('div'),bt,bm,cm,how),lst));
-    api('/api/me/calendar').then(function(c){var f=c.feed;
+    var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+    api('/api/me/calendar'+(tz?'?tz='+encodeURIComponent(tz):'')).then(function(c){var f=c.feed;
       function b(t,h,cls,own,to){var a=el('a','btn small'+(cls?' '+cls:''),t);a.href=h;if(!own){a.target='_blank';a.rel='noopener'}(to||bt).appendChild(a);return a}
       bt.appendChild(el('span','lbl',${tq('Subscribe in')}));
       b(${tq('Google Calendar')},f.google);b(${tq('Outlook.com')},f.outlook,'ghost');b(${tq('Outlook (work or school)')},f.office,'ghost');
