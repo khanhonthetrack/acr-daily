@@ -99,12 +99,15 @@ def surface_of(ir):
     """Tarmac, Gravel or Snow (the game's words: the tyres its menu offers), by what most of the route runs on."""
     try:
         with open(os.path.join(ir, 'stage.json'), encoding='utf-8') as f:
-            n = json.load(f).get('route_surface') or {}
-    except (OSError, ValueError):
+            j = json.load(f)
+        n = j.get('route_surface') or {}
+        # (the game's own surface it stands for says it: "gravel_tarmacsmooth" drives as smooth tarmac)
+        real = {s['code']: str(s.get('acr_physical_material') or s['code']) for s in j.get('surfaces') or []}
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return 'Tarmac'
     by = {'Tarmac': 0, 'Gravel': 0, 'Snow': 0}
     for name, m in n.items():
-        low = name.lower()
+        low = real.get(name, name).lower()
         k = None if name == 'none' else 'Snow' if 'snow' in low or 'ice' in low else \
             'Tarmac' if re.search('tarmac|asphalt|concrete|cobble', low) and 'gravel' not in low else 'Gravel'
         if k:

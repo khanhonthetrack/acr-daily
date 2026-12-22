@@ -163,6 +163,13 @@ class Tcacr(Game):
             write(os.path.join(self.tmp, 'ir', 'stage.json'), json.dumps({'route_surface': n}).encode())
             self.assertEqual(ts.surface_of(os.path.join(self.tmp, 'ir')), want)
 
+    def test_its_surface_by_the_games_own(self):
+        ir = os.path.join(self.tmp, 'ir')
+        write(os.path.join(ir, 'stage.json'), json.dumps({'route_surface': {'gravel_tarmacsmooth': 60, 'grass': 20}, 'surfaces': [
+            {'code': 'gravel_tarmacsmooth', 'acr_physical_material': 'PM_SurfaceTarmacSmooth'}]}).encode())
+        self.assertEqual(ts.surface_of(ir), 'Tarmac')
+
+
 
 if __name__ == '__main__':
     unittest.main()
