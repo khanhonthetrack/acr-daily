@@ -6,7 +6,7 @@
 // The look (the user, 7 Dec 2026: "take inspiration from trackmania menu ... black white"; "put some effort in
 // presentation ... some shots of the stages for each challenge ... the licence banner is a bit too basic"):
 //   - the banner: the selected licence as a licence card (its emblem, its class, the holder, a medal for each of its
-//     tests, EARNED stamped on it once it is), over the REMIX banner's in-game shots and the World final's road;
+//     tests, EARNED stamped on it once it is), over a real rally photo;
 //   - the licences as blocks with their emblems (a shield, one chevron per tier: src/licencemap.js emblemSvg);
 //   - the tests as tiles, each with its own road drawn faintly behind its number, a column per country;
 //   - the test picked: an in-game shot of its country (src/licenceshots.js), its road as a map (src/licencemap.js:
@@ -26,6 +26,11 @@ ${fit.toString()}
 ${mapSvg.toString()}
 ${emblemSvg.toString()}`;
 
+// (the banner's photo, the app's LICENCES one too: the user, 22 Dec 2026, "add a photo suitable and add the licence rectangle
+// on top of it"; client/acr_daily/photos/photos.json sweden-2)
+const PHOTO = { src: 'https://raw.githubusercontent.com/khanhonthetrack/acr-daily/main/client/acr_daily/photos/sweden-2.jpg',
+  by: 'Hyundai Motorsport', lic: 'CC BY-SA 4.0', page: 'https://commons.wikimedia.org/wiki/File:Thierry_Neuville_-_Rally_Sweden_2017.jpg' };
+
 const CSS = `<style>
 .car{max-width:1200px}
 .csub{display:flex;gap:0;border:1px solid #2b2b31;width:max-content;margin:0 0 14px}
@@ -34,9 +39,8 @@ const CSS = `<style>
 .lhero{position:relative;overflow:hidden;border:1px solid #2b2b31;background:#000;min-height:330px;display:grid;grid-template-columns:1fr 440px;gap:24px;
   padding:30px 30px 26px}
 @media(max-width:900px){.lhero{grid-template-columns:1fr}}
-.lhero .bg{position:absolute;inset:0;background:linear-gradient(90deg,#000 0%,rgba(0,0,0,.92) 38%,rgba(0,0,0,.55) 70%,rgba(0,0,0,.75) 100%),
-  url(/remix/banner.webp) right bottom/auto 125% no-repeat #000}
-.lhero .road{position:absolute;right:-40px;bottom:-30px;width:760px;height:330px;opacity:.22;pointer-events:none}
+.lhero .bg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.9) 0%,rgba(0,0,0,.74) 45%,rgba(0,0,0,.22) 72%,rgba(0,0,0,.3) 100%),
+  url(${PHOTO.src}) 60% 20%/125% auto no-repeat #000}
 .lhero .txt,.lhero .cardw{position:relative}
 .lhero .kick{font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.24em;color:#FF4655;text-transform:uppercase}
 .lhero h1{margin:8px 0 0;font:700 84px/.9 'Barlow Condensed',sans-serif;letter-spacing:.01em;text-transform:uppercase}
@@ -141,10 +145,11 @@ const CSS = `<style>
 .lb th{color:var(--fg2);font-weight:600;font-size:12px}.lb .r{text-align:right}
 /* a phone (the user, 14 Dec 2026: "the licences page looks bad on the phone"): nothing wider than the screen (minmax(0,1fr):
    a column no wider than its share, whatever its longest word), the big words smaller, the card's lines closer */
-@media(max-width:900px){.lhero{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:900px){.lhero{grid-template-columns:minmax(0,1fr)}
+  .lhero .bg{background:linear-gradient(rgba(0,0,0,.76),rgba(0,0,0,.76)),url(${PHOTO.src}) 60% 50%/cover no-repeat #000}}
 @media(max-width:620px){
   .csub{width:auto;max-width:100%;overflow-x:auto}.csub a{padding:9px 12px;letter-spacing:.12em;white-space:nowrap}
-  .lhero{padding:22px 16px 18px;min-height:0;gap:18px}.lhero .road{width:520px;height:240px}
+  .lhero{padding:22px 16px 18px;min-height:0;gap:18px}
   .lhero h1{font-size:54px}
   .lhero h1 span{font-size:15px;letter-spacing:.22em}.lhero p{font-size:15px}
   .steps div{padding:7px 10px;font-size:12px}
@@ -161,17 +166,16 @@ const CSS = `<style>
 </style>`;
 
 const SHOT = { Wales: 'wales', Greece: 'greece', Alsace: 'alsace', Sweden: 'sweden', 'Monte Carlo': 'monte-carlo' };
-const HERO_ROAD = 'R5 L4 into R3 tightens 60 crest L5 R2 60 L1 long 100 R4 opens 140 L5 crest R4 80 L3 into R3 60 L2 80 R5 120';
 
 export function licencesPage(env) {
   return shell(t('Licences') + ' · ACR Daily', `${CSS}
-  <div class="car"><div class="lhero"><div class="bg"></div><div class="road">${mapSvg(HERO_ROAD, 760, 330, { faint: true, stroke: 9 })}</div>
+  <div class="car"><div class="lhero"><div class="bg"></div>
     <div class="txt"><div class="kick">${t('Rally licences')}</div><h1>${t('Licences')}<span>${t('Rookie to World')}</span></h1>
     <p>${t('Learn rallying one skill at a time. Each licence is a set of short stages, each with its own car and conditions and one thing to learn. A medal on every test, bronze or better, earns the licence and opens the next one; gold on every test, the gold licence.')}</p>
     <div class="steps"><div><b>5</b>${t('Licences')}</div><div><b>75</b>${t('Tests')}</div><div><b>5</b>${t('Countries')}</div><div><b>${t('A medal')}</b>${t('to pass')}</div></div>
     <p style="font-size:14px;color:#a1a1aa">${t('The tests, their stages and the medal times may still change.')}</p>
     <p style="font-size:14px;color:#a1a1aa">${t('Driven in the app: CAREER › LICENCES. Each stage is made on your PC by ACR Remixer from the road written as pace notes.')}</p>
-    <div class="cite">${t('Stages by')} <a href="https://github.com/vale981/acr-remixer" rel="noopener" target="_blank">ACR Remixer</a> (hiro98 &amp; contributors, GPL-3.0-or-later)</div></div>
+    <div class="cite">${t('Stages by')} <a href="https://github.com/vale981/acr-remixer" rel="noopener" target="_blank">ACR Remixer</a> (hiro98 &amp; contributors, GPL-3.0-or-later) · <a href="${PHOTO.page}" rel="noopener" target="_blank">${t('Photo: {0}', PHOTO.by)}</a> · ${PHOTO.lic}</div></div>
     <div class="cardw" id="card"></div></div>
   <div class="lics" id="tabs"></div><div id="body"><div class="empty">${t('Loading…')}</div></div></div>`, `
   ${MAP_JS}

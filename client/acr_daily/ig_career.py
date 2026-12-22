@@ -50,6 +50,7 @@ BLACK = '000000'
 TIER = {'rookie': 1, 'club': 2, 'national': 3, 'continental': 4, 'world': 5}
 HERO_H = 230
 CARD_W, CARD_H = 520, 196
+LIC_PHOTO = 'sweden-2'                 # LICENCES' photo, on its tile and its banner: its car between the words and the card
 
 
 def _lc(ig):
@@ -250,15 +251,14 @@ def menu(ig):
     w = int((PAGE_W - 24) / 2)
 
     # (ROAD TO PRO a real photo, the FIA Rally Star juniors on their podium: the user, 22 Dec 2026, "set some real photo
-    # not the ai drawing"; LICENCES the rally licence card, tools/career_art. The locked one a little darker)
-    def face(photo, kick, title, lines, chip_words, chip_bg, locked):
+    # not the ai drawing"; LICENCES a photo too, "and add the licence rectangle on top of it": my own card, as on its page)
+    def face(photo, kick, title, lines, chip_words, chip_bg, locked, card=None):
         pic = picture(photo, w, MENU_H)
         back = img(pic, w, MENU_H) if pic else size(box(None, bg=BLACK), w=w, h=MENU_H)
-        real = photo == 'press-1'                # (a bright photo: darker, its small words white, not red on orange)
-        veil = box(None, bg=BLACK, a=0.30 if locked or real else 0.0)
-        words = col(row(chip(chip_words, fg=BG if not locked else WHITE, bg=chip_bg), sp(fill=1)),
+        veil = box(None, bg=BLACK, a=0.30)       # (its small words white: red was lost on a photo's orange)
+        words = col(row(col(chip(chip_words, fg=BG if not locked else WHITE, bg=chip_bg)), sp(fill=1), card, va='t'),
                     sp(h=1, fill=1),
-                    txt(kick, 16, 'bold', MUTED if locked else WHITE if real else ACC_TEXT, sp=240, sh=True),
+                    txt(kick, 16, 'bold', MUTED if locked else WHITE, sp=240, sh=True),
                     txt(title, 64, 'bold', WHITE if not locked else SOFT, sh=True),
                     *[txt(x, 18, 'semi', SOFT if not locked else MUTED, wrap=True, sh=True, pad=[0, 4, 0, 0]) for x in lines],
                     pad=[30, 24, 30, 26], al='f', va='f')
@@ -271,9 +271,11 @@ def menu(ig):
         state = _('YOUR LICENCE: %s') % held['name'].upper() + (' · ' + _('GOLD') if held.get('gold') else '')
     else:
         state = _('NO LICENCE YET: START WITH ROOKIE')
-    lic = face('career-licence', _('CAREER'), _('LICENCES'),
+    lics = ((lc.data if lc is not None else None) or {}).get('licences') or []
+    mine = next((x for x in lics if held and x['id'] == held['id']), lics[0] if lics else None)   # (none yet: Rookie's)
+    lic = face(LIC_PHOTO, _('CAREER'), _('LICENCES'),
                [_('Five licences, Rookie to World: 75 short tests, one thing to learn each, a medal on every test of a licence to earn it.'), state],
-               _('OPEN NOW'), WHITE, False)
+               _('OPEN NOW'), WHITE, False, card=_card(ig, mine) if mine else None)
     return row(btn(tab_id(TAB, 'sub', 'pro'), c=pro, bg=BG, hov=LINE2, p=[3, 3, 3, 3], fill=1),
                sp(24),
                btn(tab_id(TAB, 'sub', 'licences'), c=lic, bg=BG, hov=ACC, p=[3, 3, 3, 3], fill=1), va='t')
@@ -374,26 +376,26 @@ def page(ig):
 
 
 def _hero(ig, lic):
-    """The banner: CAREER · LICENCES over the REMIX photo (the game's remixed stages), and the licence picked as a
+    """The banner: CAREER · LICENCES over a real photo (LIC_PHOTO), and the licence picked as a
     licence card: ACR DAILY · RALLY LICENCE, its emblem, its class, the holder, a square per test in its medal's
     colour, and how far (GOLD LICENCE / EARNED / LOCKED / n / 15 MEDALS)."""
     # (13 Dec 2026, the user: "make it minimalistic, black red. You rally licence should not be in the middle but on the
-    # righthand side ... 'Stages by acr remixer' text is not very visible"; then their pick, RED CUT: black, a hard red
-    # diagonal behind the card (tools/career_art). The card at the right edge, every part's width fixed so it can't
-    # drift; the credit in a readable grey and size)
+    # righthand side ... 'Stages by acr remixer' text is not very visible"; 22 Dec 2026: "add a photo suitable and add the
+    # licence rectangle on top of it", in the red diagonal's place. The card at the right edge, every part's width fixed so
+    # it can't drift; the credit in a readable grey and size)
     left_w = PAGE_W - CARD_W - 34
-    pic = picture('career-banner', PAGE_W, HERO_H, fade=False)
+    pic = picture(LIC_PHOTO, PAGE_W, HERO_H, fade=False)
     back = img(pic, PAGE_W, HERO_H) if pic else size(box(None, bg=BG), w=PAGE_W, h=HERO_H)
-    words = col(txt(_('CAREER'), 16, 'bold', ACC_TEXT, sp=240),
-                txt(_('LICENCES'), 76, 'bold', WHITE),
-                txt(_('ROOKIE TO WORLD  ·  75 TESTS  ·  A MEDAL ON EACH TO PASS'), 17, 'bold', SOFT, sp=220, pad=[0, 4, 0, 0]),
+    words = col(txt(_('CAREER'), 16, 'bold', WHITE, sp=240, sh=True),
+                txt(_('LICENCES'), 76, 'bold', WHITE, sh=True),
+                txt(_('ROOKIE TO WORLD  ·  75 TESTS  ·  A MEDAL ON EACH TO PASS'), 17, 'bold', SOFT, sp=220, sh=True, pad=[0, 4, 0, 0]),
                 sp(h=1, fill=1),
-                txt(_('Stages by ACR Remixer (hiro98 & contributors, GPL-3.0-or-later)'), 15, 'semi', FG2),
+                txt(_('Stages by ACR Remixer (hiro98 & contributors, GPL-3.0-or-later)'), 15, 'semi', SOFT, sh=True),
                 pad=[34, 24, 34, 20], va='f')
     face = row(size(words, w=left_w, h=HERO_H),
                size(col(sp(h=1, fill=1), _card(ig, lic), sp(h=1, fill=1), va='f'), w=CARD_W, h=HERO_H),
                va='f')
-    return size(stack(back, face), w=PAGE_W, h=HERO_H, pad=[0, 0, 0, 16])
+    return size(stack(back, box(None, bg=BLACK, a=0.58), face), w=PAGE_W, h=HERO_H, pad=[0, 0, 0, 16])
 
 
 def _card(ig, lic):
