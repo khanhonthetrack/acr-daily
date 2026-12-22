@@ -4481,5 +4481,9 @@ export default {
  "Compare up to 3 cars.": "Legfeljebb 3 autót vethetsz össze.",
  "{0} of 3 cars to compare": "{0} / 3 autó az összevetésben",
  "Stock": "Készlet",
- "you can watch up to {0} cars": "legfeljebb {0} autót figyelhetsz"
+ "you can watch up to {0} cars": "legfeljebb {0} autót figyelhetsz",
+ "HOME has a CAREER tile with two parts: Road to Pro and Licences. PRACTICE is now SCHOOL and opens the school's page directly.": "A KEZDŐLAPON új KARRIER csempe van két résszel: Út a profikig és Licencek. Az EDZÉS mostantól ISKOLA, és egyből az iskola oldalát nyitja.",
+ "The tests, their stages and the medal times may still change.": "A tesztek, szakaszaik és az éremidők még változhatnak.",
+ "In ACR Daily: SCHOOL. Pick the car, set the weather and time in the school's WEATHER & TIME, then drive the run from its START arch.": "Az ACR Dailyben: ISKOLA. Válaszd ki az autót, állítsd be az időjárást és az időt az iskola WEATHER & TIME menüjében, majd indulj a START kapuból.",
+ "In ACR Daily: SCHOOL. Pick the car, any weather and time of day, then drive the run from its START arch. The board shows the weather and time of day of each time.": "Az ACR Daily-ben: ISKOLA. Válaszd ki az autót, bármilyen időjárást és napszakot, aztán fusd le a szakaszt a START kapujától. A ranglista minden idő időjárását és napszakát mutatja."
 };

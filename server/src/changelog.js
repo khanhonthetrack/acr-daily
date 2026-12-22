@@ -81,6 +81,7 @@ export const CHANGELOG = [
     changes: [
       NEW(N_("CAREER's preseason: the New Year Warm-Up, 8 stages in Sweden, Alsace and Greece until 1 January, in a Peugeot 208 Rally4 lent for it, repairs free.")),
       NEW(N_("The Warm-Up pays for finishing, for your place and for the Power Stage. Find it on HOME's CAREER tile, or in RALLIES.")),
+      NEW(N_("HOME has a CAREER tile with two parts: Road to Pro and Licences. PRACTICE is now SCHOOL and opens the school's page directly.")),
       NEW(N_("CAREER's shops are open: the DEALER, bronze, silver and gold packs, the AUCTION HOUSE and your GARAGE.")),
       NEW(N_("Your licence medals pay career money, the ones you already have included.")),
       NOTE(N_("Season 1 starts on 5 January. Your start money comes then: €25,000 in Rookie, more if your driver rating places you higher.")),

@@ -17,7 +17,9 @@ BIG = ('events', 'live')
 # (17 Dec 2026, the user: CAREER "just write coming soon", and a new tile PRACTICE: LICENCES and the SCHOOL, ig_practice.py)
 # (18 Dec 2026, the user: CAREER's tile out (\"if its not even there\"), the row ONLINE RALLIES, WATCH, PRACTICE; PRACTICE's
 # picture a learner car with its L plates, photos/practice-l.jpg)
-SMALL = ('comp', 'watch', 'practice')
+# (22 Dec 2026, the user: "add the career tile on the bottom of main menu. The career opens two tiles: road to pro ...
+# and licences"; PRACTICE is the SCHOOL alone, its key as before)
+SMALL = ('career', 'comp', 'watch', 'practice')
 
 
 def opened(ig):
@@ -43,11 +45,8 @@ def opened(ig):
 
 
 def page(ig):
-    from . import ig_career
     big = [k for k in BIG if k != 'live' or liverally.ON]
-    # (CAREER back on HOME once something of it is open: ROAD TO PRO's seasons, or its preseason)
-    small = (['career'] if ig_career.career_open(ig.app) else []) + list(SMALL)
-    return col(tile_row(ig, big, BIG_H), tile_row(ig, small, SMALL_H, pad=[0, GAP, 0, 0]))
+    return col(tile_row(ig, big, BIG_H), tile_row(ig, SMALL, SMALL_H, pad=[0, GAP, 0, 0]))
 
 
 def tile_row(ig, keys, h, **o):
@@ -78,36 +77,32 @@ def spec(ig, key):
                                      (_('%d credits') % credits) if credits is not None else '') if x)
         return {'title': _('PROFILE'), 'photo': 'portugal', 'badge': None,
                 'lines': [(_('Your page, flag, team and achievements'), 'sub')] + ([(who, 'info')] if who else [])}
-    if key == 'career':                          # CAREER: ROAD TO PRO (ig_career.py); its licences are PRACTICE's now
-        # (its art: the ladder, the licences' five steps to the cup: the user's pick, 13 Dec 2026, tools/career_art)
+    if key == 'career':                          # CAREER: ROAD TO PRO and LICENCES (ig_career.py)
         from . import ig_career
-        if not ig_career.ROAD_TO_PRO and ig_career.preseason_on(a):   # (the preseason: the Warm-Up rally and the shops)
-            ps = (getattr(getattr(a, 'career', None), 'data', None) or {}).get('preseason') or {}
-            open_ = ps.get('status') == 'open'
-            return {'title': _('CAREER'), 'photo': 'career-ladder', 'badge': (_('OPEN NOW'), ACC) if open_ else None,
-                    'lines': [(_('Preseason: %s') % (ps.get('name') or ''), 'sub')]}
+        d = getattr(getattr(a, 'career', None), 'data', None) or {}
+        badge, say = None, _('Road to Pro and licences')
         if ig_career.ROAD_TO_PRO:                # (its seasons open: what is on now)
-            d = getattr(getattr(a, 'career', None), 'data', None) or {}
             rd = d.get('round') or {}
-            say = _('Open now: %s') % rd.get('rally') if rd.get('status') == 'open' else _('Road to Pro')
-            return {'title': _('CAREER'), 'photo': 'career-ladder', 'badge': None, 'lines': [(say, 'sub')]}
-        return {'title': _('CAREER'), 'photo': 'career-ladder', 'badge': (_('COMING SOON'), '3F3F46'),
-                'lines': [(_('Coming soon'), 'sub')]}
-    if key == 'practice':                        # PRACTICE (ig_practice.py): LICENCES and the SCHOOL
-        lc = getattr(a, 'licences', None)
-        held = None
+            if rd.get('status') == 'open':
+                say = _('Open now: %s') % rd.get('rally')
+        elif ig_career.preseason_on(a):          # (the preseason: the Warm-Up rally and the shops)
+            ps = d.get('preseason') or {}
+            say = _('Preseason: %s') % (ps.get('name') or '')
+            badge = (_('OPEN NOW'), ACC) if ps.get('status') == 'open' else None
         try:
-            held = lc.current() if lc is not None else None
+            held = a.licences.current()
         except Exception:
             held = None
         info = [(_('Your licence: %s') % str(held.get('name') or '').upper(), 'info')] if isinstance(held, dict) else []
+        return {'title': _('CAREER'), 'photo': 'test-1', 'badge': badge, 'lines': [(say, 'sub')] + info}
+    if key == 'practice':                        # the SCHOOL (ig_practice.py)
         from . import ig_practice, school
         try:
             sc = school.of(a)
         except Exception:
             sc = None
-        sub = _('Licences · Sapporo Teine Rally School') if ig_practice.soon_open(sc) else _('Licences · School coming soon')
-        return {'title': _('PRACTICE'), 'photo': 'practice-l', 'badge': None, 'lines': [(sub, 'sub')] + info}
+        sub = 'Sapporo Teine Rally School' if ig_practice.soon_open(sc) else _('Coming soon')
+        return {'title': _('SCHOOL'), 'photo': 'practice-l', 'badge': None, 'lines': [(sub, 'sub')]}
     if key == 'copilot':                         # CODRIVER (ig_copilot.py: EVENTS' third sub-tab; a driver and his co-driver)
         # (no stage named: CODRIVER's is a "?" until driven)
         return {'title': _('CODRIVER'), 'photo': 'codriver', 'badge': None,
@@ -177,8 +172,6 @@ def short_lines(key, lines):
 def click(ig, action, arg):
     if action != 'go' or not arg:
         return
-    from . import ig_career
-    if arg == 'career' and not ig_career.career_open(ig.app):   # (coming soon: nothing behind it yet)
-        ig.say(_('CAREER'), [_('Coming soon.'), _('Licences and the school are in PRACTICE.')])
-        return
+    if arg == 'career':                          # (its two tiles, not its page shown last)
+        ig.mem('career')['sub'] = 'menu'
     ig.click('tab:' + arg)

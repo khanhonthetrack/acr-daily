@@ -4553,5 +4553,9 @@ export default {
  "Compare up to 3 cars.": "Porównaj do 3 aut.",
  "{0} of 3 cars to compare": "{0} z 3 aut do porównania",
  "Stock": "Dostępne",
- "you can watch up to {0} cars": "możesz obserwować do {0} aut"
+ "you can watch up to {0} cars": "możesz obserwować do {0} aut",
+ "HOME has a CAREER tile with two parts: Road to Pro and Licences. PRACTICE is now SCHOOL and opens the school's page directly.": "START ma kafelek KARIERA z dwiema częściami: Droga do zawodowstwa i Licencje. TRENING to teraz SZKOŁA i od razu otwiera stronę szkoły.",
+ "The tests, their stages and the medal times may still change.": "Testy, ich odcinki i czasy medali mogą się jeszcze zmienić.",
+ "In ACR Daily: SCHOOL. Pick the car, set the weather and time in the school's WEATHER & TIME, then drive the run from its START arch.": "W ACR Daily: SZKOŁA. Wybierz auto, ustaw pogodę i godzinę w WEATHER & TIME szkoły, a potem jedź od jej bramy START.",
+ "In ACR Daily: SCHOOL. Pick the car, any weather and time of day, then drive the run from its START arch. The board shows the weather and time of day of each time.": "W ACR Daily: SZKOŁA. Wybierz samochód, dowolną pogodę i porę dnia, potem przejedź trasę od jej łuku START. Tabela pokazuje pogodę i porę dnia każdego czasu."
 };

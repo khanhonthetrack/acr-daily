@@ -4481,5 +4481,9 @@ export default {
  "Compare up to 3 cars.": "最多对比 3 辆车。",
  "{0} of 3 cars to compare": "已选 {0} / 3 辆车对比",
  "Stock": "库存",
- "you can watch up to {0} cars": "最多可关注 {0} 辆车"
+ "you can watch up to {0} cars": "最多可关注 {0} 辆车",
+ "HOME has a CAREER tile with two parts: Road to Pro and Licences. PRACTICE is now SCHOOL and opens the school's page directly.": "首页新增“生涯”磁贴，内有两部分：职业之路和执照。“练习”现改为“学校”，直接打开学校页面。",
+ "The tests, their stages and the medal times may still change.": "测试、赛段和奖牌时间仍可能变化。",
+ "In ACR Daily: SCHOOL. Pick the car, set the weather and time in the school's WEATHER & TIME, then drive the run from its START arch.": "在 ACR Daily 中：学校。选好车，在学校的 WEATHER & TIME 中设置天气和时间，然后从 START 拱门出发。",
+ "In ACR Daily: SCHOOL. Pick the car, any weather and time of day, then drive the run from its START arch. The board shows the weather and time of day of each time.": "在 ACR Daily 中：学校。选择车辆，天气和时段不限，然后从路线的 START 拱门开跑。排行榜会显示每个成绩的天气和时段。"
 };

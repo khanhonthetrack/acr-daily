@@ -419,10 +419,12 @@ class Preseason(unittest.TestCase):
     def test_home_shows_career_in_the_preseason(self):
         from acr_daily import ig_home
         ig = Ig(load('preseason'))
-        self.assertIn('career', [k for k in ['career'] if ig_career.career_open(ig.app)])
         s = ig_home.spec(NS(app=NS(career=ig.app.career, _home_spec=lambda k: {})), 'career')
         self.assertEqual(s['badge'][0], 'OPEN NOW')
         self.assertIn('New Year Warm-Up', s['lines'][0][0])
+        # (nothing of ROAD TO PRO open: the tile stays, its licences are)
+        s = ig_home.spec(NS(app=NS(career=None, _home_spec=lambda k: {})), 'career')
+        self.assertEqual((s['badge'], s['lines']), (None, [('Road to Pro and licences', 'sub')]))
 
 
 class SideEvents(unittest.TestCase):

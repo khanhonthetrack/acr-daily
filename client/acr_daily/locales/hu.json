@@ -4090,5 +4090,9 @@
  "Done: you no longer watch the %s.": "Kész: már nem figyeled: %s.",
  "GOOD: %d %% AND UP": "JÓ: %d %% VAGY TÖBB",
  "WORN: %d TO %d %%": "KOPOTT: %d - %d %%",
- "NEEDS WORK: UNDER %d %%": "JAVÍTANDÓ: %d %% ALATT"
+ "NEEDS WORK: UNDER %d %%": "JAVÍTANDÓ: %d %% ALATT",
+ "in the game: SCHOOL": "a játékban: ISKOLA",
+ "The tests, their stages and the medal times may still change.": "A tesztek, a szakaszaik és az éremidők még változhatnak.",
+ "Road to Pro and licences": "Út a profikig és licencek",
+ "SAPPORO TEINE RALLY SCHOOL by Uzu Rally Lab.": "SAPPORO TEINE RALLY SCHOOL, készítette: Uzu Rally Lab."
 }

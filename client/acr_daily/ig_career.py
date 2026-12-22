@@ -249,30 +249,31 @@ def menu(ig):
     held = lc.current() if lc is not None else None
     w = int((PAGE_W - 24) / 2)
 
-    # (their art, drawn for them (tools/career_art: the user's picks, 13 Dec 2026): ROAD TO PRO the climb to the cup,
-    # LICENCE the rally licence card; dark where the words go, so only a light veil, a little more on the locked one)
+    # (ROAD TO PRO a real photo, the FIA Rally Star juniors on their podium: the user, 22 Dec 2026, "set some real photo
+    # not the ai drawing"; LICENCES the rally licence card, tools/career_art. The locked one a little darker)
     def face(photo, kick, title, lines, chip_words, chip_bg, locked):
         pic = picture(photo, w, MENU_H)
         back = img(pic, w, MENU_H) if pic else size(box(None, bg=BLACK), w=w, h=MENU_H)
-        veil = box(None, bg=BLACK, a=0.30 if locked else 0.0)
+        real = photo == 'press-1'                # (a bright photo: darker, its small words white, not red on orange)
+        veil = box(None, bg=BLACK, a=0.30 if locked or real else 0.0)
         words = col(row(chip(chip_words, fg=BG if not locked else WHITE, bg=chip_bg), sp(fill=1)),
                     sp(h=1, fill=1),
-                    txt(kick, 16, 'bold', ACC_TEXT if not locked else MUTED, sp=240, sh=True),
+                    txt(kick, 16, 'bold', MUTED if locked else WHITE if real else ACC_TEXT, sp=240, sh=True),
                     txt(title, 64, 'bold', WHITE if not locked else SOFT, sh=True),
                     *[txt(x, 18, 'semi', SOFT if not locked else MUTED, wrap=True, sh=True, pad=[0, 4, 0, 0]) for x in lines],
                     pad=[30, 24, 30, 26], al='f', va='f')
         return stack(back, veil, words)
 
-    pro = face('career-pro', _('CAREER'), _('ROAD TO PRO'),
+    pro = face('press-1', _('CAREER'), _('ROAD TO PRO'),
                [_('Rally seasons with your own cars and money. Five tiers, Rookie to World.')],
                *_pro_state(ig))
     if held:
         state = _('YOUR LICENCE: %s') % held['name'].upper() + (' · ' + _('GOLD') if held.get('gold') else '')
     else:
         state = _('NO LICENCE YET: START WITH ROOKIE')
-    lic = face('career-licence', _('CAREER'), _('LICENCE'),
+    lic = face('career-licence', _('CAREER'), _('LICENCES'),
                [_('Five licences, Rookie to World: 75 short tests, one thing to learn each, a medal on every test of a licence to earn it.'), state],
-               _('OPEN · BETA'), WHITE, False)
+               _('OPEN NOW'), WHITE, False)
     return row(btn(tab_id(TAB, 'sub', 'pro'), c=pro, bg=BG, hov=LINE2, p=[3, 3, 3, 3], fill=1),
                sp(24),
                btn(tab_id(TAB, 'sub', 'licences'), c=lic, bg=BG, hov=ACC, p=[3, 3, 3, 3], fill=1), va='t')
@@ -321,8 +322,7 @@ def page(ig):
         from . import ig_careerpages
         return ig_careerpages.page(ig, sub, subs)
     lc = _lc(ig)
-    # (back to PRACTICE, the licences' tab since 17 Dec 2026: CAREER is "coming soon", ig_practice.py)
-    strip = row(link(tab_id('practice', 'sub', 'menu'), '‹  ' + _('PRACTICE')), sp(fill=1), pad=[0, 0, 0, 12])
+    strip = row(link(tab_id(TAB, 'sub', 'menu'), '‹  ' + _('CAREER')), sp(fill=1), pad=[0, 0, 0, 12])
     head = col(kicker(_('Career')), sp(h=6), strip, pad=[0, 0, 0, 14])
     if lc is not None and lc.data and lc.data.get('licences'):
         head = None                              # (the banner says it: _hero below)
@@ -367,7 +367,7 @@ def page(ig):
                            'not count.') if any(stage_timed(x) for x in tests) else
                          _('A medal on every test, bronze or better, earns the licence; gold on every test, the gold licence. '
                            'Each test is short: only the section after the run-up is timed, and a run with a respawn does not count.'))
-                        + ' ' + _('BETA: the tests, their stages and the medal times may still change.'),
+                        + ' ' + _('The tests, their stages and the medal times may still change.'),
                         15, 'medium', MUTED, wrap=True, pad=[0, 16, 0, 0])), w=GRID_W)
     t = next(x for x in tests if x['test'] == pick)
     return col(head, blocks, about, row(left, sp(26), _detail(ig, t, open_), va='t'))
@@ -384,7 +384,7 @@ def _hero(ig, lic):
     left_w = PAGE_W - CARD_W - 34
     pic = picture('career-banner', PAGE_W, HERO_H, fade=False)
     back = img(pic, PAGE_W, HERO_H) if pic else size(box(None, bg=BG), w=PAGE_W, h=HERO_H)
-    words = col(txt(_('PRACTICE') + '  ·  ' + _('BETA'), 16, 'bold', ACC_TEXT, sp=240),
+    words = col(txt(_('CAREER'), 16, 'bold', ACC_TEXT, sp=240),
                 txt(_('LICENCES'), 76, 'bold', WHITE),
                 txt(_('ROOKIE TO WORLD  ·  75 TESTS  ·  A MEDAL ON EACH TO PASS'), 17, 'bold', SOFT, sp=220, pad=[0, 4, 0, 0]),
                 sp(h=1, fill=1),

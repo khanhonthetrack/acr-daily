@@ -498,8 +498,8 @@ ${STAGE_MAP_JS()}
       [[${tq('Car')},d.car],[${tq('Weather')},anyc?${tq('Any')}:d.weather],[${tq('Start')},anyc?${tq('Any')}:d.time],[${tq('Where')},${tq('Free drive')}]].forEach(function(p){
         var x=el('div');x.appendChild(el('div','k',p[0]));x.appendChild(el('div','v',p[1]||'—'));spec.appendChild(x)});
       s.appendChild(spec);
-      s.appendChild(el('p','muted',anyc?${tq('In ACR Daily: PRACTICE › SCHOOL. Pick the car, any weather and time of day, then drive the run from its START arch. The board shows the weather and time of day of each time.')}
-        :${tq('In ACR Daily: PRACTICE › SCHOOL. Pick the car, set the weather and time in the school\'s WEATHER & TIME, then drive the run from its START arch.')}));
+      s.appendChild(el('p','muted',anyc?${tq('In ACR Daily: SCHOOL. Pick the car, any weather and time of day, then drive the run from its START arch. The board shows the weather and time of day of each time.')}
+        :${tq('In ACR Daily: SCHOOL. Pick the car, set the weather and time in the school\'s WEATHER & TIME, then drive the run from its START arch.')}));
       var sh=el('div','sheet');var hd=el('div','sheethead');hd.appendChild(el('div','k',${tq('Standings')}));
       var stats=el('div','stats');stats.textContent=P(${tqp('{0} driver','{0} drivers')},(d.entries||[]).length);hd.appendChild(stats);sh.appendChild(hd);
       var t=el('table','cptab');t.innerHTML='<thead><tr><th>${ts('Pos')}</th><th>${ts('Driver')}</th>'+(anyc?'<th>${ts('Conditions')}</th>':'')+'<th class="r">${ts('Time')}</th><th class="r gaph">${ts('Gap')}</th></tr></thead>';

@@ -19,7 +19,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 sys.path.insert(0, HERE)
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(HERE)), 'live'))
-from acr_daily import (downloads, eventroom, ig_home, ig_practice, ig_watch, ingamekit, livelink, school,  # noqa: E402
+from acr_daily import (downloads, eventroom, ig_home, ig_practice, ig_watch, ingameapp, ingamekit, livelink, school,  # noqa: E402
                        settings, stagelist, watch)
 from test_livelink import frame, free_port, wait  # noqa: E402
 import relay  # noqa: E402
@@ -441,7 +441,7 @@ class BackToItsPage(unittest.TestCase):
         self.assertFalse(ig.ask_open, 'in the school: nothing yet')
         where.update(stage=False, menus=True)
         back(ig)
-        self.assertEqual((clicked, m['practice']['sub'], ig.ask_open), (['tab:practice'], 'school', True))
+        self.assertEqual((clicked, ig.ask_open), (['tab:practice'], True))
         ig.ask_open, clicked[:] = False, []
         where.update(stage=True, menus=False)
         back(ig)
@@ -459,27 +459,12 @@ class Practice(unittest.TestCase):
         p2.start()
         self.addCleanup(p2.stop)
 
-    def test_two_tiles(self):
-        ig = Ig(zip_here=True)
-        node = ig_practice.page(ig)
-        self.assertEqual(ingamekit.check(node), [])
-        words = str(node)
-        self.assertIn('practice.sub:licences', words)
-        self.assertIn('practice.go:school', words)
-        ig_practice.click(ig, 'sub', 'licences')
-        self.assertEqual((ig.clicked, ig.mem('career')['sub']), (['tab:career'], 'licences'), "LICENCES: CAREER's page as before")
-        ig_practice.click(ig, 'sub', 'school')
-        self.assertEqual(ig.mem('practice')['sub'], 'school')
-        ig.tab, ig.clicked = 'career', []                   # (LICENCES' "‹ PRACTICE": did nothing in the game, 17 Dec 2026)
-        ig_practice.click(ig, 'sub', 'menu')
-        self.assertEqual((ig.mem('practice')['sub'], ig.clicked), ('menu', ['tab:practice']))
-
-    def test_the_school_tile_opens_its_page(self):
-        """The user, 17 Dec 2026: "create a page for school, which allows to drive, watch ... If too much content,
-        split it into tabs": the tile opens it; DRIVE and WATCH on it; its tabs."""
+    def test_the_tab_opens_the_schools_page(self):
+        """The user, 22 Dec 2026: "Practice tab should just switch to school and go to school page directly" (17 Dec: "create
+        a page for school, which allows to drive, watch"): no tiles before it; DRIVE and WATCH on it; its tabs."""
+        self.assertEqual(dict(ingameapp.TABS)['practice'], 'SCHOOL')
         ig = Ig('ready')
-        ig_practice.click(ig, 'go', 'school')
-        self.assertEqual((ig.started, ig.mem('practice').get('sub')), (0, 'school'))
+        ig_practice.opened(ig)
         words = str(ig_practice.page(ig))
         for must in ('practice.start', 'practice.tv', 'practice.stab:today', 'practice.stab:map', 'practice.stab:how'):
             self.assertIn(must, words)
@@ -493,26 +478,23 @@ class Practice(unittest.TestCase):
         """The user, 17 Dec 2026: "just write COMING SOON. But if someone actually has the zip from google drive they
         can click it"."""
         ig = Ig('none')
-        words = str(ig_practice.page(ig))
+        node = ig_practice.page(ig)
+        self.assertEqual(ingamekit.check(node), [])
+        words = str(node)
         self.assertIn('COMING SOON', words)
-        self.assertIn('practice.soon:school', words)
-        self.assertNotIn('Uzu Rally Lab', words)
-        for action, arg in (('soon', 'school'), ('go', 'school'), ('sub', 'school'), ('tv', None)):
-            ig_practice.click(ig, action, arg)
-        self.assertEqual((ig.started, ig.mem('practice').get('sub'), ig.said[1]), (0, None, ['Coming soon.']))
-        ig_practice.click(ig, 'sub', 'licences')
-        self.assertEqual(ig.clicked, ['tab:career'], 'LICENCES as before')
-        here = Ig('none', zip_here=True)
-        self.assertIn('practice.go:school', str(ig_practice.page(here)), 'the zip on this PC: the tile opens')
-        ig_practice.click(here, 'go', 'school')
-        self.assertEqual(here.mem('practice')['sub'], 'school', 'its page: GET IT IN THE APP')
+        for no in ('Uzu Rally Lab', 'practice.start', 'practice.get'):
+            self.assertNotIn(no, words)
+        for action in ('start', 'tv', 'get'):
+            ig.said = None
+            ig_practice.click(ig, action, None)
+            self.assertEqual((ig.started, ig.dl, ig.said[1]), (0, [], ['Coming soon.']))
+        self.assertIn('practice.get', str(ig_practice.page(Ig('none', zip_here=True))), 'the zip on this PC: GET IT IN THE APP')
 
     def test_the_school_page_in_each_state(self):
         for state, busy, button in (('none', None, 'practice.get'), ('broken', None, 'practice.get'),
                                     ('ready', None, 'practice.start'), ('update', None, 'practice.tv'),
                                     ('none', 'Making the stage on your PC…', None)):
-            ig = Ig(state, busy)
-            ig.mem('practice')['sub'] = 'school'
+            ig = Ig(state, busy, zip_here=True)
             with mock.patch.object(school, 'available', return_value=True):
                 node = ig_practice.page(ig)
             self.assertEqual(ingamekit.check(node), [], state)
@@ -548,11 +530,16 @@ class Practice(unittest.TestCase):
         self.assertFalse(ig.app.s['school']['cars'])
 
     def test_home_its_bottom_row(self):
-        """The user, 18 Dec 2026: CAREER's tile out; ONLINE RALLIES, WATCH, PRACTICE (a learner car's L plates)."""
-        self.assertEqual(ig_home.SMALL, ('comp', 'watch', 'practice'))
+        """The user, 22 Dec 2026: CAREER's tile on the bottom row, always; the SCHOOL's (a learner car's L plates)."""
+        self.assertEqual(ig_home.SMALL, ('career', 'comp', 'watch', 'practice'))
         ig = Ig()
         ig.app._home_spec = lambda k: {}
-        self.assertEqual(ig_home.spec(ig, 'practice')['photo'], 'practice-l')
+        s = ig_home.spec(ig, 'practice')
+        self.assertEqual((s['title'], s['photo']), ('SCHOOL', 'practice-l'))
+        ig.mem('career')['sub'] = 'garage'
+        ig_home.click(ig, 'go', 'career')
+        self.assertEqual((ig.clicked, ig.mem('career')['sub']), (['tab:career'], 'menu'), 'its two tiles')
+        ig.clicked = []
         from acr_daily import photos
         self.assertTrue(photos.has('practice-l'), 'its photo and its licence in photos.json')
         ig_home.click(ig, 'go', 'practice')
