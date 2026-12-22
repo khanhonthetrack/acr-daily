@@ -17,6 +17,9 @@ import { WEATHER } from './conditions.js';
 import { MENU_NAMES } from './stages.js';
 import { epochOf } from './careerhooks.js';
 import { calendarLinks } from './careercal.js';
+import { CARS } from './cars.js';
+import { carTier } from './careerdata.js';
+import { CAR_PHOTOS } from './carphotos.js';
 
 const SHOT = { Wales: 'wales', Greece: 'greece', Alsace: 'alsace', Sweden: 'sweden', 'Monte Carlo': 'monte-carlo' };
 const TIER_C = { rookie: '#30D158', club: '#5BA8FF', national: '#BF5AF2', continental: '#FF9F0A', world: '#FFD60A' };
@@ -125,6 +128,13 @@ table.mt th{font:600 12px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;t
 .cols2{columns:2;column-gap:28px}.cols2 li{break-inside:avoid}@media(max-width:900px){.cols2{columns:1}}
 .lots{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:8px}
 .lot{background:#000;border:1px solid #2b2b31;padding:12px 14px;border-left:4px solid var(--t)}
+.lot .ph{margin:-12px -14px 10px;aspect-ratio:16/9;background:#111 center/cover no-repeat}
+.cr{display:block;margin-top:6px;font-size:11px;line-height:1.3;color:#71717a;text-decoration:none}.cr:hover{color:#d4d4d8}
+.dcars{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px;margin-top:16px}
+.dcar{background:#000;border:1px solid #2b2b31;border-bottom:4px solid var(--t)}
+.dcar .ph{aspect-ratio:16/9;background:#111 center/cover no-repeat}.dcar .dt{padding:10px 12px 10px}
+.dcar b{display:block;font:700 19px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.03em;text-transform:uppercase}
+.dcar .c{font:600 12px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;color:var(--t);text-transform:uppercase;margin-top:3px}
 .lot b{display:block;font:700 19px/1.1 'Barlow Condensed',sans-serif;letter-spacing:.03em;text-transform:uppercase}
 .lot .c{font:600 12px/1.3 'Barlow Condensed',sans-serif;letter-spacing:.1em;color:#85858e;text-transform:uppercase;margin-top:2px}
 .lot .tg{display:inline-block;font:700 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;padding:3px 6px;background:#1c1c21;margin:8px 4px 0 0;text-transform:uppercase}
@@ -268,6 +278,19 @@ export function careerPage(env, now = Date.now(), on = true) {
   const inPacks = ['common', 'rare', 'epic'].map((g) => `<div class="cdw"><div class="cd" style="background-image:url(${esc(PA)}/card-${g}.png)">
     <img src="${esc(PA)}/icon-${CARD_ICON[g]}.png" alt="" loading="lazy"></div><div class="cdn ${g}">${esc(GN[g])}</div></div>`).join('');
 
+  // the cars, each with a real photo (the user, 22 Dec 2026: "for dealer and auction house, can we have images of the
+  // cars?"; chose free-licence photos over drawn cards): Wikimedia Commons files, sized in docs/career/cars, from the
+  // repository like the packs' art, each with its author and licence under it (src/carphotos.js; the licences ask for it)
+  const CPH = String((env && env.CAR_PHOTOS) || 'https://raw.githubusercontent.com/khanhonthetrack/acr-daily/main/docs/career/cars').replace(/\/$/, '');
+  const photoOf = (id) => (CAR_PHOTOS[id] ? { src: `${CPH}/${id}.webp`, by: CAR_PHOTOS[id].author, lic: CAR_PHOTOS[id].licence, page: CAR_PHOTOS[id].page } : null);
+  const creditHtml = (p) => `<a class="cr" href="${esc(p.page)}" target="_blank" rel="noopener">${esc(t('Photo: {0}', p.by))} · ${esc(p.lic)}</a>`;
+  const TIER_ORDER = ['rookie', 'club', 'national', 'continental', 'world'];
+  const dealerCars = !Object.keys(CAR_PHOTOS).length ? '' : [...CARS].filter((c) => carTier(c.id)).sort((a, b) => TIER_ORDER.indexOf(carTier(a.id)) - TIER_ORDER.indexOf(carTier(b.id)))
+    .map((c) => { const p = photoOf(c.id), tier = carTier(c.id);
+      return `<div class="dcar" style="--t:${TIER_C[tier]}">${p ? `<div class="ph" style="background-image:url(${esc(p.src)})" role="img" aria-label="${esc(c.name)}"></div>` : '<div class="ph"></div>'}
+      <div class="dt"><b>${esc(c.name)}</b><div class="c">${esc(c.cls)} · ${esc(tierName[tier] || tier)}</div>${p ? creditHtml(p) : ''}</div></div>`; }).join('');
+  const lotPhotos = Object.fromEntries(CARS.map((c) => [c.id, photoOf(c.id)]).filter(([, p]) => p));
+
   // THE PRESEASON (src/careerpreseason.js): the New Year Warm-Up, shown until the first season starts. From the rules
   // alone (this page reads no database): its days, their stages and conditions, what it pays
   const pre = now < epoch && now < PRESEASON.closes + 14 * 86400000;
@@ -367,7 +390,9 @@ export function careerPage(env, now = Date.now(), on = true) {
     <div class="packs">${packs}</div>
     <div class="cards3">${inPacks}</div></section>
   <section class="sec"><h2>${esc(t('The dealer'))}</h2>
-    <p class="lead">${esc(t('A limited number of new cars each season, per model: {0}.', Object.entries(R.production).map(([k, v]) => `${t(k[0].toUpperCase() + k.slice(1))} ${v}`).join(', ')))}</p></section></div>
+    <p class="lead">${esc(t('A limited number of new cars each season, per model: {0}.', Object.entries(R.production).map(([k, v]) => `${t(k[0].toUpperCase() + k.slice(1))} ${v}`).join(', ')))}</p>
+    ${dealerCars ? `<div class="dcars">${dealerCars}</div>
+    <p class="note">${esc(t('Prices, and what is left of each run, in the app: CAREER › DEALER.'))}</p>` : ''}</section></div>
 
   <div class="tp" id="t-auction">
   <section class="sec"><h2>${esc(t('The auction house'))}</h2>
@@ -405,6 +430,7 @@ export function careerPage(env, now = Date.now(), on = true) {
     window.addEventListener('hashchange',fromHash);fromHash();
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fromHash)})();   // (the tabs' widths change once the fonts are in)
   var CH=${JSON.stringify(R.champs.map((c) => ({ key: c.key, name: c.name, tier: c.tier }))).replace(/</g, '\\u003c')},TN=${JSON.stringify(tierName).replace(/</g, '\\u003c')};
+  var PH=${JSON.stringify(lotPhotos).replace(/</g, '\\u003c')};
   var TC=${JSON.stringify(TIER_C)},ON=${on ? 'true' : 'false'},SEL=null,GRP=1,MYGRP=null;
   function eur(n){n=Math.round(n||0);return (n<0?'-':'')+'€'+Math.abs(n).toLocaleString('en-US')}
   [].forEach.call(document.querySelectorAll('[data-t]'),function(d){d.textContent=FDATE(+d.getAttribute('data-t'))});
@@ -442,6 +468,7 @@ export function careerPage(env, now = Date.now(), on = true) {
     api('/api/career/auctions').then(function(j){box.innerHTML='';var all=j.lots||[],L=all.slice(0,8);$('lotsmore').textContent=all.length>8?F(${tq('{0} more in the app, under CAREER › AUCTION HOUSE.')},all.length-8):'';
       if(!L.length){add(box,el('div','note',${tq('No cars up for auction now. New ones come every week.')}));return}
       L.forEach(function(x){var c=el('div','lot');c.style.setProperty('--t',TC[x.tier]||'#a1a1aa');
+        var ph=PH[x.car];if(ph){var im=el('div','ph');im.style.backgroundImage='url('+ph.src+')';im.setAttribute('role','img');im.setAttribute('aria-label',x.name);c.appendChild(im)}
         add(c,el('b',null,x.name),el('div','c',(x.chassis||'')+' · '+F(${tq('{0} km')},Math.round(x.km))));
         var tg=el('div');add(tg,el('span','tg',x.house?${tq('The house')}:x.seller||''));if(x.origin==='works')add(tg,el('span','tg w',${tq('Ex-works')}));
         add(tg,el('span','tg',TN[x.tier]||x.tier));c.appendChild(tg);
@@ -449,6 +476,7 @@ export function careerPage(env, now = Date.now(), on = true) {
           s.style.width=v+'%';i.style.setProperty('--b',v>=80?'#30D158':v>=50?'#FF9F0A':'#FF453A');i.appendChild(s);add(r,el('span',null,k==='GearBox'?'Gearbox':k.replace(/([a-z])([A-Z])/g,'$1 $2')),i,el('span',null,v+' %'));bars.appendChild(r)});
         if(bars.children.length)c.appendChild(bars);
         var pr=el('div','pr');var sp=el('span',null,x.top?F(${tq('{0} bids')},x.bids):${tq('Opening bid')});add(sp,el('br'),el('em',null,${tq('estimate')}+' '+eur(x.lo)+'–'+eur(x.hi)));add(pr,el('strong',null,eur(x.top||x.start)),sp);c.appendChild(pr);
+        if(ph){var cr=el('a','cr',F(${tq('Photo: {0}')},ph.by)+' · '+ph.lic);cr.href=ph.page;cr.target='_blank';cr.rel='noopener';c.appendChild(cr)}
         box.appendChild(c)})},function(e){box.innerHTML='';add(box,el('div','note',e.message))})}
   function legends(L){var box=$('legends');if(!L||!L.length)return;box.innerHTML='';var by={};
     L.forEach(function(r){var k=r.season;(by[k]=by[k]||[]).push(r)});
