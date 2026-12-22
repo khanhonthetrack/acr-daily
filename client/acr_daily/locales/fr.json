@@ -1673,6 +1673,8 @@
  "its package is not up yet": "son paquet n'est pas encore en ligne",
  "These couldn't be installed:": "Ceux-ci n'ont pas pu être installés :",
  "Stop installing? The one going in now finishes (a stage being made stops: the game keeps the stages it had), and the ones waiting are taken off.": "Arrêter l'installation ? Celui en cours se termine (une spéciale en création s'arrête : le jeu garde ses spéciales), et ceux en attente sont retirés.",
+ "An older version of these stages is in the game (%s). Installing %s takes it out.\n\nInstall it?": "Une version plus ancienne de ces spéciales est dans le jeu (%s). Installer %s la retire.\n\nL'installer ?",
+ "an older version is in the way (%s)": "une version plus ancienne gêne (%s)",
  "other converted stages are in the way (%s)": "d'autres spéciales converties gênent (%s)",
  "not downloaded from its page": "pas téléchargé depuis sa page",
  "%s comes from %s (%s to download, and about twice that in free space while it unpacks).\n\nACR Daily downloads it, checks it, and %s installs it.\n\nIts terms: %s\n\nDownload and install it?": "%s vient de %s (%s à télécharger, et environ le double d'espace libre pendant la décompression).\n\nACR Daily le télécharge, le vérifie, et %s l'installe.\n\nSes conditions : %s\n\nLe télécharger et l'installer ?",

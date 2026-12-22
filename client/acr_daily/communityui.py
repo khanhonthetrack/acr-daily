@@ -90,7 +90,8 @@ SWITCH_NAMES = {'acrdaily': 'London', 'lousa': 'Lousã', 'wrcg': 'WRC Generation
 # ...and the starts of their Rally Weekend calendars' and stages' names (Sando's have no calendars: Free Practice)
 SET_NAMES = {'acrdaily': ('AcrXsLn',), 'lousa': ('AcrXsPt',), 'wrcg': ('Wrcg',), 'sando': ('Sando',),
              'palahi': ('WrcgTossa', 'WrcgCostaBrava'),
-             'neyte': ('FrencqWidehem', 'CamiersLongvilliers', 'BernieullesRollez', 'CoteOpale'),
+             'neyte': ('FrencqWidehem', 'CamiersLongvilliers', 'BernieullesRollez', 'VerlincthunHalinghen', 'VerchocqErgny',
+                       'CoteOpale'),
              'janvi': ('Fafe', 'Bassacutena', 'Bessenay', 'Ouninpohja', 'JAnVi'), 'crequy': ('Crequy', 'Touquet'),
              'balti': ('RSFafeFade', 'RSOuninpohjaFade', 'BaltiRacing'), 'laukaa': ('RsgLaukaa', 'Finland')}
 # settings: the game build each set's stage list was made for, and the sets hidden since an update (_check_stale)
@@ -831,11 +832,19 @@ class CommunityUI:
             return
         clash = community.clashes(game, man)
         force = False
+        older = bool(clash) and set(clash) <= set(community.older_files(game, man))   # (its own stages, put in by hand before)
         if clash and quiet:
-            self._community_done(it, community.CommunityError('clash', _('other converted stages are in the way (%s)')
-                                                              % ', '.join(clash[:4])))
+            self._community_done(it, community.CommunityError('clash', (
+                _('an older version is in the way (%s)') if older else _('other converted stages are in the way (%s)'))
+                % ', '.join(clash[:4])))
             return
-        if clash:
+        if older:
+            if not messagebox.askyesno('ACR Daily', _('An older version of these stages is in the game (%s). Installing %s '
+                                                      'takes it out.\n\nInstall it?') % (
+                    ', '.join(clash[:4]) + (' …' if len(clash) > 4 else ''), it.get('name', it['id']))):
+                return
+            force = True
+        elif clash:
             if not messagebox.askyesno('ACR Daily', _('Other converted stages are installed in the game (%s). Only one '
                                                       'set of converted stages works at a time, so installing %s takes them out.\n\n'
                                                       'Install it?') % (', '.join(clash[:4]) + (' …' if len(clash) > 4 else ''),
@@ -1059,7 +1068,7 @@ class CommunityUI:
         if not messagebox.askyesno('ACR Daily', _('Take %s out of the game?') % it.get('name', it['id'])):
             return
         try:
-            community.uninstall(game, it['id'])
+            community.remove(game, it)
         except community.CommunityError as e:
             messagebox.showinfo('ACR Daily', CLOSE_GAME if e.kind == 'running' else str(e))
         self._lists_update(force=True)                   # (its rows out of the one list for all sets)

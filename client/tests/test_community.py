@@ -304,6 +304,67 @@ class TestCommunity(Base):
         self.assertIn('other_mod_P.pak', self.mods())          # (not ours to touch, not in the way)
         self.assertNotIn('zz_acrxs_registry_P.pak', self.mods())
 
+    def pack(self, **replaces):
+        """The package as one that takes the place of older items (Neyte's Rallye du Touquet, 22 Dec 2026)."""
+        with open(self.man_path, 'w') as f:
+            json.dump(dict(self.man, replaces=dict({'items': ['neyte-frencq-widehem'], 'files': ['frencqwidehem_P.ucas',
+                                                                                                'CoteOpaleMenu_20_P.utoc']}, **replaces)), f)
+        return cm.manifest(self.item)
+
+    def test_a_pack_takes_the_place_of_older_items(self):
+        man = self.pack()
+        self.assertEqual(cm.status(self.item, man, self.game), 'install')
+        os.makedirs(cm.mods_dir(self.game))
+        for n in ('frencqwidehem_P.ucas', 'CoteOpaleMenu_20_P.utoc', 'crequy_P.ucas'):
+            self.write(cm.mods_dir(self.game), n, b'old')
+        cm._save_installed(self.game, {'neyte-frencq-widehem': {'version': '0.3', 'files': ['frencqwidehem_P.ucas', 'CoteOpaleMenu_20_P.utoc']},
+                                       'seby31-crequy': {'version': '3', 'files': ['crequy_P.ucas']}})
+        self.assertEqual(cm.status(self.item, man, self.game), 'update', 'the old ones are in: the pack is their update')
+        self.assertEqual(cm.clashes(self.game, man), [], 'ours: nothing to ask')
+        # (a damaged zip: the old ones stay)
+        bad = dict(man, files=[dict(man['files'][0], sha256='0' * 64)] + man['files'][1:])
+        with self.assertRaises(cm.CommunityError):
+            cm.install(self.game, bad, cm.download(man))
+        self.assertIn('neyte-frencq-widehem', cm.installed(self.game))
+        self.assertIn('frencqwidehem_P.ucas', self.mods())
+        cm.install(self.game, man, cm.download(man))
+        self.assertEqual(self.mods(), sorted(list(self.files) + [cm.INSTALLED, 'crequy_P.ucas']))
+        self.assertEqual(sorted(cm.installed(self.game)), ['acrdaily-london', 'seby31-crequy'])
+        self.assertEqual(cm.status(self.item, man, self.game), 'installed')
+
+    def test_remove_on_a_pack_takes_out_the_older_items(self):
+        os.makedirs(cm.mods_dir(self.game))
+        self.write(cm.mods_dir(self.game), 'frencqwidehem_P.ucas', b'old')
+        cm._save_installed(self.game, {'neyte-frencq-widehem': {'version': '0.3', 'files': ['frencqwidehem_P.ucas']}})
+        man = self.pack()
+        self.assertEqual(cm.remove(self.game, {'id': 'acrdaily-london', 'package': {'replaces': man['replaces']}}), ['frencqwidehem_P.ucas'])
+        self.assertEqual((self.mods(), cm.installed(self.game)), ([], {}))
+
+    def test_older_versions_put_in_by_hand_are_asked_about(self):
+        """Wherever they are under ~mods (the zips have them in a folder of their own), hidden ones too."""
+        man, d = self.pack(), cm.mods_dir(self.game)
+        own = os.path.join(d, 'Frencq-Widehem')
+        os.makedirs(own)
+        self.write(own, 'FrencqWidehem_P.ucas', b'old')
+        self.write(d, 'CoteOpaleMenu_20_P.utoc.acrdaily-off', b'old')
+        self.write(d, 'other_mod_P.pak', b'unrelated')
+        want = sorted(['CoteOpaleMenu_20_P.utoc.acrdaily-off', os.path.join('Frencq-Widehem', 'FrencqWidehem_P.ucas')])
+        self.assertEqual(cm.older_files(self.game, man), want)
+        self.assertEqual(cm.clashes(self.game, man), want)
+        with self.assertRaises(cm.CommunityError) as e:
+            cm.install(self.game, man, cm.download(man))
+        self.assertEqual(e.exception.kind, 'clash')
+        self.assertTrue(os.path.isdir(own), 'nothing touched before the answer')
+        cm.install(self.game, man, cm.download(man), force=True)
+        self.assertEqual(self.mods(), sorted(list(self.files) + [cm.INSTALLED, 'other_mod_P.pak']))
+
+    def test_what_a_pack_replaces_is_checked(self):
+        for bad in ({'files': ['..\\save.sav']}, {'items': ['../x']}, {'items': ['acrdaily-london']},
+                    {'files': [next(iter(self.files)).upper()]}):
+            with self.assertRaises(cm.CommunityError) as e:
+                self.pack(**bad)
+            self.assertEqual(e.exception.kind, 'manifest', bad)
+
     def test_a_package_missing_a_file_puts_nothing_in(self):
         man = cm.manifest(self.item)
         man['files'].append({'name': 'zz_acrxs_missing_P.pak', 'size': 1, 'sha256': '1' * 64})

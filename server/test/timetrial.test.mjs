@@ -569,16 +569,16 @@ test('a private time trial changed: its apps, its close, its title', async () =>
 test('a private time trial on a community track a newer app sets up: seen only from that app on, whatever was given', async () => {
   // (14 Dec 2026: the overtake.gg stages, whose Rally Weekend the app's stage list makes from 0.2.16; London as before)
   const w = privateWorld();
-  const now = T0 + D, OPALE = 'Côte d\'Opale Frencq - Widehem';
-  w.db.prepare('INSERT INTO routes (track, points, length, updated, stage_id) VALUES (?, ?, 12700, 0, ?)').run(OPALE, JSON.stringify(ROUTE), 'FrencqWidehemNord');
+  const now = T0 + D, CREQUY = 'Rallye du Touquet Créquy - St-Mi';
+  w.db.prepare('INSERT INTO routes (track, points, length, updated, stage_id) VALUES (?, ?, 15100, 0, ?)').run(CREQUY, JSON.stringify(ROUTE), 'CrequyFullForward');
   const london = await setTtPrivate(w.env, { stages: [{ track: LONDON, car: CARS[0].name }] }, hash, now);
   assert.equal(london.minApp, null, 'the old community tracks: as given');
-  const made = await setTtPrivate(w.env, { stages: [{ track: LONDON, car: CARS[0].name }, { track: OPALE, car: CARS[1].name }] }, hash, now);
+  const made = await setTtPrivate(w.env, { stages: [{ track: LONDON, car: CARS[0].name }, { track: CREQUY, car: CARS[1].name }] }, hash, now);
   assert.equal(made.minApp, '0.2.16');
-  assert.equal((await setTtPrivate(w.env, { stages: [{ track: OPALE, car: CARS[0].name }], minApp: '0.2.17' }, hash, now)).minApp, '0.2.17', 'a newer one given: kept');
-  assert.equal((await setTtPrivate(w.env, { stages: [{ track: OPALE, car: CARS[0].name }], minApp: '0.1.6' }, hash, now)).minApp, '0.2.16');
+  assert.equal((await setTtPrivate(w.env, { stages: [{ track: CREQUY, car: CARS[0].name }], minApp: '0.2.17' }, hash, now)).minApp, '0.2.17', 'a newer one given: kept');
+  assert.equal((await setTtPrivate(w.env, { stages: [{ track: CREQUY, car: CARS[0].name }], minApp: '0.1.6' }, hash, now)).minApp, '0.2.16');
   assert.equal((await setTtPrivate(w.env, { page: made.week, minApp: '' }, hash, now)).minApp, '0.2.16', 'never every app');
-  const seen = async (app) => ((await w.call('GET', '/api/tt', { now, app })).data.private || []).filter((s) => s.track === OPALE).length;
+  const seen = async (app) => ((await w.call('GET', '/api/tt', { now, app })).data.private || []).filter((s) => s.track === CREQUY).length;
   assert.equal(await seen('0.2.15'), 0);
   assert.ok(await seen('0.2.16') > 0);
 });

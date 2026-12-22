@@ -439,26 +439,27 @@ test('community tracks in events: their places after the game\'s, each stage wit
   assert.equal(out.stages[0].stageId, 'WrcgTossaNord');
 });
 
-test('the overtake.gg stages in events too (14 Dec 2026), each place with the first app that sets its Rally Weekend up', () => {
+test('the overtake.gg stages in events too (14 Dec 2026), each place with the first app that sets its Rally Weekend up', (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 25, 4) });       // (from TOUQUET_FROM on: Neyte's pack of five)
   // (the user: "add the community stages to the list/pool of tracks, to the csv league templates and everywhere else")
   const routes = [{ track: 'Wales Afon Bidno', stage_id: 'WelesS4HafrenSouthFullForward', length: 4793 },
     { track: 'Costa Brava Rally Tram Nord', stage_id: 'WrcgTossaNord', length: 7634 },
-    { track: 'Côte d\'Opale Frencq - Widehem', stage_id: 'FrencqWidehemNord', length: 12700 },
-    { track: 'Côte d’Opale (Rallye du Touquet) Camiers - Longvilliers', stage_id: 'CamiersLongvilliersV2Nord', length: 12300 },
+    { track: 'Côte d\'Opale Frencq - Widehem', stage_id: 'FrencqWidehemV2Nord', length: 11154 },
+    { track: 'Côte d’Opale (Rallye du Touquet) Camiers - Longvilliers', stage_id: 'CamiersLongvilliersSisteronNord', length: 12476 },
     { track: 'Rallye du Touquet Créquy - St-Michel-sous-Bois', stage_id: 'CrequyFullForward', length: 15100 },
     { track: 'JAnVi Stages Fafe', stage_id: 'FafeFull', length: 1500 }];
   const cat = catalog(routes);
   assert.deepEqual(cat.rallies.slice(5).map((r) => r.name), ['Costa Brava', 'Côte d\'Opale', 'JAnVi Stages', 'Rallye du Touquet']);
   const by = Object.fromEntries(cat.rallies.map((r) => [r.name, r]));
   assert.deepEqual(by['Côte d\'Opale'].stages.map((s) => [s.name, s.requires, s.minApp]),
-    [['Camiers - Longvilliers', 'neyte-camiers-longvilliers', '0.2.16'], ['Frencq - Widehem', 'neyte-frencq-widehem', '0.2.16']]);
+    [['Camiers - Longvilliers', 'neyte-rallye-du-touquet', '0.2.27'], ['Frencq - Widehem', 'neyte-rallye-du-touquet', '0.2.27']]);
   assert.equal(by['Rallye du Touquet'].stages[0].requires, 'seby31-crequy');
   assert.equal(by['JAnVi Stages'].stages[0].requires, 'janvi-demo');
-  assert.deepEqual([by['Côte d\'Opale'].minApp, by['Costa Brava'].minApp, by.Wales.minApp], ['0.2.16', COMMUNITY_EVENTS_APP, undefined]);
+  assert.deepEqual([by['Côte d\'Opale'].minApp, by['Costa Brava'].minApp, by.Wales.minApp], ['0.2.27', COMMUNITY_EVENTS_APP, undefined]);
   // the first app each needs: the item's own (the old tracks keep 0.2.8), the newest of an event's
   assert.equal(eventAppOf(itemOfStage('WrcgTossaNord')), '0.2.8');
   assert.equal(eventAppOf(itemOfStage('CrequyFullForward')), '0.2.16');
-  assert.equal(COMMUNITY_EVENTS_NEWEST, '0.2.26');
+  assert.equal(COMMUNITY_EVENTS_NEWEST, '0.2.27');
   assert.equal(communityAppFor(['Wales Afon Bidno'], routes), null);
   assert.equal(communityAppFor(['Wales Afon Bidno', 'Costa Brava Rally Tram Nord'], routes), '0.2.8');
   assert.equal(communityAppFor(['Costa Brava Rally Tram Nord', 'JAnVi Stages Fafe'], routes), '0.2.16');
@@ -466,6 +467,7 @@ test('the overtake.gg stages in events too (14 Dec 2026), each place with the fi
   // never the test builds' nor the ones taken off
   assert.equal(eventItemOf('WrcgDePanzerplatteFull'), null);
   assert.equal(eventItemOf('SandoChlBioFull'), null);
+  assert.equal(eventItemOf('FrencqWidehemNord'), null, 'Neyte\'s single stages: his pack has their new versions');
   // an event mixing them with the game's: its places in the order driven
   const c = checkEvent({ name: 'Opal Coast Night', rally: 'Wales', carClass: CARS[0].cls, opens: Date.now() + 3600e3,
     closes: Date.now() + 7 * 86400e3, stages: [{ track: 'Wales Afon Bidno', day: 1, weather: 'Clear', time: '10:00' },
@@ -474,7 +476,7 @@ test('the overtake.gg stages in events too (14 Dec 2026), each place with the fi
   assert.ok(!c.error, c.error);
   assert.equal(c.value.rally, 'Wales · Côte d\'Opale · Rallye du Touquet');
   const out = eventOut({ id: 1, ...c.value, stages: JSON.stringify(c.value.stages), rules: JSON.stringify(c.value.rules) }, routes, Date.now());
-  assert.deepEqual(out.stages.map((s) => s.requires || null), [null, 'neyte-frencq-widehem', 'seby31-crequy']);
+  assert.deepEqual(out.stages.map((s) => s.requires || null), [null, 'neyte-rallye-du-touquet', 'seby31-crequy']);
 });
 
 test('Fafe, Ouninpohja and Laukaa in events (22 Dec 2026): the places by their country, the stages by their own names', () => {

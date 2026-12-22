@@ -376,6 +376,11 @@ const PALAHI_TOSSA = {
 // (leagues.js eventAppOf: an older app is refused with 426 before it sets up a rally it can't). Not game-tested yet.
 const OVERTAKE = 'https://www.overtake.gg/downloads/';
 const OPEN_LIST_APP = '0.2.16';
+/** Neyte's pack takes the place of his three single stages at this moment (the user, 22 Dec 2026: "available from december 25th
+ *  04:00, all of them"): the last open events on the old ones close then, Community Showcase's Round 2 opens on 29 Dec. The
+ *  items go on and off by the clock (`off`), the routes by the cron (src/routesnext.js): no deploy needed on the day. */
+export const TOUQUET_FROM = Date.UTC(2026, 11, 25, 4);
+const TOUQUET_APP = '0.2.27';                  // (Neyte's pack of five: the app that takes his three old ones out, client community.replaced)
 const MAPS22_APP = '0.2.26';                   // (Fafe, Ouninpohja, Laukaa: client stagelist.OPEN's balti and laukaa)
 const UNOFFICIAL = 'Unofficial mod, not affiliated with Kunos Simulazioni, Supernova Games Studios or 505 Games.';
 
@@ -391,6 +396,10 @@ const NEYTE_TERMS = 'Free to share; no resale and no reuse of the files without 
 const neyte = (id, name, km, about, slug, zip, size, sha256, stageId, files) => ({
   id: `neyte-${id}`,
   kind: 'track',
+  // (his pack of five has new versions of these three, under the same names in the game: no longer offered from then on;
+  // past events still say their stages' names. `changes`: whoever makes an event on them is told, src/leagues.js catalog)
+  get off() { return Date.now() >= TOUQUET_FROM; },
+  changes: TOUQUET_FROM,
   minApp: '0.2.15',                            // (the first app that puts Côte d'Opale's stages together and knows the set)
   eventsApp: OPEN_LIST_APP,
   name,
@@ -461,6 +470,84 @@ const NEYTE_ITEMS = [
         { name: 'bernieullesrollez_P.utoc', from: 'Bernieulles-Rollez/~mods/Bernieulles-Rollez/bernieullesrollez_P.utoc', size: 187389, sha256: 'a5353c71544220a18b9865919d1bb3b73fdb4e445b4e1ce77c2ef28fcddb05c7' },
   ]),
 ];
+
+// Neyte's pack, Rallye du Touquet (v0.3.8, 22 Dec 2026): his three stages again (Frencq - Widehem 1.6 km shorter, Camiers -
+// Longvilliers on narrower roads) and two new ones, with one stage list, the houses in containers of their own and a Rally
+// Weekend calendar of its own. The game's names of the three are the same as before, and a run's track is known by its
+// name, so the old and the new can't both be in the game or in events: the app takes the old ones out (`replaces`).
+const TOUQUET_SLUG = 'rallye-du-touquet-5-stages-pas-de-calais-france.90026/';
+const TOUQUET = {
+  id: 'neyte-rallye-du-touquet',
+  kind: 'track',
+  get off() { return Date.now() < TOUQUET_FROM; },
+  minApp: TOUQUET_APP,
+  eventsApp: TOUQUET_APP,
+  name: 'Rallye du Touquet',
+  subtitle: 'Neyte · 5 stages, 7.9 to 12.3 km · tarmac · France',
+  description: 'Five stages on the narrow, bumpy back roads of the Pas-de-Calais: Frencq - Widehem, Camiers - Longvilliers, '
+    + 'Bernieulles - Rollez, Verlincthun - Halinghen and Verchocq - Ergny. It takes the place of Neyte\'s three single '
+    + 'stages: INSTALL takes those out. In the game it is under Rallye du Touquet, in Free Practice and Rally Weekend. INSTALL '
+    + 'opens its overtake.gg page: download it there (a free account), and the app finds it in your downloads and puts it in '
+    + 'your game, beside the other stages.',
+  author: 'Neyte',
+  location: 'Côte d\'Opale',
+  surface: 'Tarmac',
+  stages: [
+    { stageId: 'FrencqWidehemV2Nord', name: 'Frencq - Widehem' },
+    { stageId: 'CamiersLongvilliersSisteronNord', name: 'Camiers - Longvilliers' },
+    { stageId: 'BernieullesRollezV2Nord', name: 'Bernieulles - Rollez' },
+    { stageId: 'VerlincthunHalinghenV2Nord', name: 'Verlincthun - Halinghen' },
+    { stageId: 'VerchocqErgnyV2Nord', name: 'Verchocq - Ergny' },
+  ],
+  photo: 'neyte-rallye-du-touquet',
+  image: `${PHOTOS_URL}/neyte-rallye-du-touquet.jpg`,
+  group: 'neyte',
+  tool: 'ACR Daily',
+  terms: NEYTE_TERMS,
+  credits: NEYTE_CREDITS,
+  support: { name: 'Ko-fi', url: 'https://ko-fi.com/neyte' },
+  page: OVERTAKE + TOUQUET_SLUG,
+  package: {
+    version: '0.3.8', acrBuild: '26756580',
+    zip: { name: 'Rallye-du-Touquet_v0.3.8_Neyte.zip', size: 1788401017,
+      sha256: '45203feb09abb063a7d6c693df1a6f2ec3a72bba93703d1a4e56823a27061a28', page: OVERTAKE + TOUQUET_SLUG },
+    files: [
+      ['bernieullesrollezv2_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['bernieullesrollezv2_P.ucas', 881781217, 'c6821da7d75435b27ae06c9ca0e20ecd142410aee1eeb33e954a4fd2e5a05721'],
+      ['bernieullesrollezv2_P.utoc', 190045, '9c3b0620546b1228389543d55fdae4179bd8d7edc54b85843c0f7e29f88a5974'],
+      ['camierslongvillierssisteron_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['camierslongvillierssisteron_P.ucas', 1221187572, '009f91b3acc1993c2bd45b0b7372d3d1f1efdce4a66c3620de39392ea1132fe9'],
+      ['camierslongvillierssisteron_P.utoc', 260281, 'da35b098e3b88a42d94289ba673b67b937ba69546e6879f6a83e9825d9315927'],
+      ['CoteOpaleMaisons_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['CoteOpaleMaisons_P.ucas', 266931740, '1237c827addf6a6887c2ea3a80c79c5da23a6cdb58969b6532931cd4827b0d08'],
+      ['CoteOpaleMaisons_P.utoc', 237976, '51920965491a887c1e11e7c3dfeb14914b8fe32036588cc5d7d5f5382de8d7b1'],
+      ['CoteOpaleMenu_31_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['CoteOpaleMenu_31_P.ucas', 87117870, 'd5c7939b7a36c65b4fca5aa75ba3747d1f15c8d78d1a9813b30e654d7bd5a59e'],
+      ['CoteOpaleMenu_31_P.utoc', 21417, 'a9d041eac6dcef56f574aa4337fd69496a5de9e292e254152b1757d71ccb01d8'],
+      ['frencqwidehemv2_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['frencqwidehemv2_P.ucas', 1288321067, '305d76cf9334b63256cd4aa12746e464d245d851131779956bb617b60be8b7fe'],
+      ['frencqwidehemv2_P.utoc', 270436, '21acefc4c3925bf1976c9e51caa63de113a7f771f942f5c4dec8d2aeeebcf7ec'],
+      ['MaisonsRelief_40_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['MaisonsRelief_40_P.ucas', 228232231, 'd1a85a8bc1fae3b7548982239ab6f7baf409fe0d7902234be8ed16feac80222b'],
+      ['MaisonsRelief_40_P.utoc', 199631, '038dd25e5105d84de8375224262b94c9283ec651c814c651d6e4492708f73f0c'],
+      ['RallyeDuTouquetTables_30_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['RallyeDuTouquetTables_30_P.ucas', 78035, '4520ca768dbdee4138434c71465f58c0b2e7eed32cdbacb62a95a4332a9b1b70'],
+      ['RallyeDuTouquetTables_30_P.utoc', 969, '31bc0e997af8bcf3fdc1beb22690851167db07a74c5da2a7347a3959293a417b'],
+      ['verchocqergnyv2_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['verchocqergnyv2_P.ucas', 1191098321, '2a82bfcc5bb1bbe5f19abab4c54c2c51bc79bb436772095ecc81a224f5b7bd8e'],
+      ['verchocqergnyv2_P.utoc', 250761, '827ffacaf091a3724a0637a36d6a4741fa76400763911f377ea5df6e6a94cb18'],
+      ['verlincthunhalinghenv2_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['verlincthunhalinghenv2_P.ucas', 1087224792, '529165293966036e230bca07932db16462dbe32b7c313476ac20673eae41aa97'],
+      ['verlincthunhalinghenv2_P.utoc', 231170, 'e5e3350fb9731921d45ac18e672d6c6a6989c3e3041498d8cc2991da87d4a006'],
+    ].map(([name, size, sha256]) => ({ name, from: `Rallye-du-Touquet/~mods/Rallye-du-Touquet/${name}`, size, sha256 })),
+    // (the items it takes the place of, and their files, as we put them in and as their zips have them)
+    replaces: {
+      items: NEYTE_ITEMS.map((it) => it.id),
+      files: [...new Set(NEYTE_ITEMS.flatMap((it) => it.package.files.flatMap((f) => [f.name, f.from.split('/').pop()])))],
+    },
+    tools: STAGE_EXPORTER.base.download,
+  },
+};
 
 // JAnVi Sim Tech's free demo: the first 1.5 km of each of its stages, in four places (Fafe, Bassacutena, Bessenay,
 // Ouninpohja), under one location of its own. Its stage list carries every row of the game's tables as another build of
@@ -837,7 +924,7 @@ export const COMMUNITY = [
       },
       ...OXMOD_ITEMS,
       PALAHI_TOSSA,
-      ...NEYTE_ITEMS,
+      TOUQUET, ...NEYTE_ITEMS,
       SEBY31_CREQUY,
       JANVI_DEMO,
       ...BALTI_ITEMS,
@@ -893,7 +980,7 @@ export function catalog(siteUrl = '', { test = false, app = null, remixers = nul
       id: c.id,
       name: c.name,
       items: c.items.filter((it) => !it.off && (test || !it.testOnly) && newEnough(it) && remixerOk(it))
-        .map(({ minApp, minRemixer, eventsApp, ...it }) => ({ ...it, image: it.image && it.image.startsWith('/') ? siteUrl + it.image : it.image })),
+        .map(({ minApp, minRemixer, eventsApp, off, changes, ...it }) => ({ ...it, image: it.image && it.image.startsWith('/') ? siteUrl + it.image : it.image })),
     })),
   };
   if (out.categories.some((c) => c.items.some((it) => it.exporter === STAGE_EXPORTER.id))) {

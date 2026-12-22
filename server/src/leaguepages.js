@@ -1540,7 +1540,10 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
   function fixSp(d){if(d.length)d[0].service=true}
   function flat(){var out=[];S.days.forEach(function(d,di){d.forEach(function(s,si){out.push({track:s.track,day:di+1,service:si===0?true:!!s.service,weather:s.weather,turnsTo:s.turnsTo||null,time:s.time})})});return out}
   function summary(){var s=$('sum');if(!s||limited)return;var st=flat(),m=0;st.forEach(function(x){var g=stageOf(x.track);if(g)m+=g.lengthM});
-    s.textContent=F(${tq('{0} · {1} · {2} of stages (limits: {3} stages, {4} days)')},P(${tqp('{0} stage', '{0} stages')},st.length),P(${tqp('{0} day', '{0} days')},S.days.length),km(m),CAT.limits.stages,CAT.limits.days)}
+    s.textContent=F(${tq('{0} · {1} · {2} of stages (limits: {3} stages, {4} days)')},P(${tqp('{0} stage', '{0} stages')},st.length),P(${tqp('{0} day', '{0} days')},S.days.length),km(m),CAT.limits.stages,CAT.limits.days);
+    // (a stage whose new version comes at a set time, src/leagues.js catalog changes: an event open then would change halfway)
+    var ch=[],at=0;st.forEach(function(x){var g=stageOf(x.track);if(g&&g.changes>Date.now()&&ch.indexOf(g.name)<0){ch.push(g.name);at=g.changes}});
+    if(ch.length){var wn=el('p','note',F(${tq('{0}: a new version comes on {1}. Close the event before then, or open it after: one open at that moment changes stages halfway.')},ch.join(', '),FDATETIME(at)));wn.style.color='#FFD60A';s.appendChild(wn)}}
   function body(){var b={rally:S.rally,rules:S.rules,stages:flat(),hide:S.hide};if(o.name!==false)b.name=S.name;if(o.window){b.opens=S.opens;b.closes=S.closes}
     if(S.carMode==='car')b.car=S.car;else if(S.carMode==='cars')b.cars=S.cars;else if(S.carMode==='classes')b.carClasses=S.carClasses;else b.carClass=S.carClass;
     if(S.carMode==='cars'||S.carMode==='classes')b.byClass=S.byClass!==false;return b}

@@ -428,10 +428,13 @@ export const GEO_FITS = {
  // Sweden (the game 0.7) and Lousã (a community stage): fitted to OpenStreetMap roads by tools/gamefiles/geo, 24 Nov 2026
  "Portugal (Hattori Rally) Lousã": {"lat": 40.1509334, "lon": -8.160222, "rotDeg": 100.0, "mirror": "x", "medianM": 1.9, "p90M": 3.1, "ok": true},
   // Neyte's Rallye du Touquet stages (community stages, IGN data): their centre lines, from the stages' own files, fitted to
-  // OpenStreetMap roads (tools/gamefiles/geo/fit_line.py), 16 Dec 2026. Named as the game's telemetry does: 32 characters.
-  "Rallye du Touquet Frencq - Wideh": {"lat": 50.5769824, "lon": 1.6778608, "rotDeg": 180.96, "mirror": "x", "medianM": 4.0, "p90M": 5.8, "ok": true},
-  "Rallye du Touquet Bernieulles -": {"lat": 50.5689506, "lon": 1.7710588, "rotDeg": 180.94, "mirror": "x", "medianM": 2.4, "p90M": 6.7, "ok": true},
+  // OpenStreetMap roads (tools/gamefiles/geo/fit_line.py). Named as the game's telemetry does: 32 characters. His pack of
+  // five, v0.3.8, 22 Dec 2026 (Camiers' is the old version's, 16 Dec: the same road in the same place, 1.4 m apart).
+  "Rallye du Touquet Frencq - Wideh": {"lat": 50.5769898, "lon": 1.6778428, "rotDeg": 180.98, "mirror": "x", "medianM": 3.6, "p90M": 6.3, "ok": true},
+  "Rallye du Touquet Bernieulles -": {"lat": 50.5689484, "lon": 1.7710533, "rotDeg": 180.93, "mirror": "x", "medianM": 2.2, "p90M": 6.1, "ok": true},
   "Rallye du Touquet Camiers - Long": {"lat": 50.5636044, "lon": 1.6812888, "rotDeg": 181.0, "mirror": "x", "medianM": 3.3, "p90M": 7.7, "ok": true},
+  "Rallye du Touquet Verlincthun -": {"lat": 50.6113112, "lon": 1.7023435, "rotDeg": 181.0, "mirror": "x", "medianM": 3.0, "p90M": 6.0, "ok": true},
+  "Rallye du Touquet Verchocq - Erg": {"lat": 50.5719468, "lon": 2.0078347, "rotDeg": 180.72, "mirror": "x", "medianM": 2.5, "p90M": 4.9, "ok": true},
   // ... Seby31's Créquy (the game calls it "Créquy (2025)") and Albert Palahí's Tossa de Mar - Sant Feliu, the same way
   "Rallye du Touquet Créquy (2025)": {"lat": 50.5033859, "lon": 2.0365312, "rotDeg": 45.16, "mirror": "x", "medianM": 3.4, "p90M": 9.9, "ok": true},
   "Costa Brava Rally Tram Nord": {"lat": 41.7578287, "lon": 2.9877449, "rotDeg": 180.04, "mirror": "x", "medianM": 1.7, "p90M": 2.8, "ok": true},

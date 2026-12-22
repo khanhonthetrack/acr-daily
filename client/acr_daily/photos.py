@@ -71,12 +71,16 @@ def for_stage(stage, rally=None):
 # (the community stages' places, 22 Dec 2026: an event on them had no picture; a place with several sets: one of them)
 RALLY_ALIAS = {'sweden': 'sweden-3', 'finland': 'balti-ouninpohja', 'world:-finland': 'balti-ouninpohja',
                'world:-portugal': 'balti-fafe', 'poland': 'acrp-goworow', 'costa-brava': 'spain', 'costa-brava-rally': 'spain',
-               'thiérache': 'thierache', "côte-d'opale": 'neyte-frencq-widehem', 'rallye-du-touquet': 'seby31-crequy',
+               'thiérache': 'thierache', "côte-d'opale": 'neyte-rallye-du-touquet', 'rallye-du-touquet': 'seby31-crequy',
                'chile': 'community',                    # (Sando's BioBio: no photo of it yet, the community's own)
                'janvi-stages': 'janvi-demo', 'janvi': 'janvi-demo'}
 # the community stages' own photos: (how their stage ids start, the photo), the first that fits
 STAGE_PHOTOS = (('RSFafeFade', 'balti-fafe'), ('RSOuninpohjaFade', 'balti-ouninpohja'), ('RsgLaukaa', 'lari-laukaa'),
                 ('AcrXsVt99', 'acrp-goworow'), ('AcrXsVp53', 'acrp-spalona'), ('AcrXsYf39', 'acrp-spalona-1983'),
+                # (Neyte's pack: the new versions first, their ids start as the old ones')
+                ('FrencqWidehemV2', 'neyte-rallye-du-touquet'), ('CamiersLongvilliersSisteron', 'neyte-camiers-longvilliers-2'),
+                ('BernieullesRollezV2', 'neyte-bernieulles-rollez-2'), ('VerlincthunHalinghen', 'neyte-verlincthun-halinghen'),
+                ('VerchocqErgny', 'neyte-verchocq-ergny'),
                 ('FrencqWidehem', 'neyte-frencq-widehem'), ('CamiersLongvilliers', 'neyte-camiers-longvilliers'),
                 ('BernieullesRollez', 'neyte-bernieulles-rollez'), ('Crequy', 'seby31-crequy'),
                 ('Fafe', 'janvi-demo'), ('Bassacutena', 'janvi-demo'), ('Bessenay', 'janvi-demo'), ('Ouninpohja', 'janvi-demo'),

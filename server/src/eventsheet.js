@@ -401,6 +401,12 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
   for (const g of groups.slice(0, SHEET.maxEvents)) {
     const ev = buildEvent(g);
     if (ev) { events.push(ev); if (ev.body.closes) prevClose = ev.body.closes; }
+    // (a stage whose new version comes while the event is open: src/leagues.js catalog `changes`)
+    const all = ev ? cat.rallies.flatMap((r) => r.stages).filter((s) => s.changes && ev.body.stages.some((x) => x.track === s.track)) : [];
+    for (const at of new Set(all.map((s) => s.changes))) {
+      if ((ev.body.closes && ev.body.closes <= at) || (ev.body.opens && ev.body.opens >= at)) continue;
+      warn(`${g.name ? `Event "${g.name}": ` : ''}${all.filter((s) => s.changes === at).map((s) => s.name).join(', ')}: a new version comes on ${new Date(at).toISOString().slice(0, 16).replace('T', ' ')} UTC. Close the event before then, or open it after: one open at that moment changes stages halfway.`, g.first);
+    }
   }
   // (the problems in the order of the sheet: the rows, then those of the whole file)
   errors.sort((a, b) => (a.row == null ? -1 : b.row == null ? 1 : a.row - b.row || order.get(a) - order.get(b)));
