@@ -173,7 +173,8 @@ class Downloads:
             fix = dot == 'bad' and bool(man) and not it.get('install')
             return {'state': 'ready', 'words': why or words, 'remove': True, 'dot': dot, 'button': _('REPAIR') if fix else None,
                     'repair': fix}
-        return {'state': {'installed': 'ready', 'update': 'update'}.get(st, 'none' if label else 'no'), 'words': words, 'button': label}
+        return {'state': {'installed': 'ready', 'update': 'update'}.get(st, 'none' if label else 'no'), 'words': words, 'button': label,
+                'remove': st == 'update' and not it.get('install')}      # (older items it takes the place of go this way too)
 
     def _livery(self, ident):
         from . import liveries

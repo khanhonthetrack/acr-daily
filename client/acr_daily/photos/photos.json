@@ -927,8 +927,8 @@
   "focus": [
    0.4,
    0.75
-   ]
-  },
+  ]
+ },
  "practice-l": {
   "file": "practice-l.jpg",
   "title": "White VW Polo RED driving school car with dual L-plates crossing Gillingham Level Crossing on Ingram Road, Gillingham (number plate blurred)",
@@ -939,6 +939,66 @@
   "focus": [
    0.5,
    0.42
+  ]
+ },
+ "neyte-rallye-du-touquet": {
+  "file": "neyte-rallye-du-touquet.jpg",
+  "title": "Rallye du Touquet, Frencq - Widehem by Neyte: the start (in-game screenshot)",
+  "author": "ACR DAILY, an in-game screenshot of Neyte's stage (overtake.gg), shown with the credit",
+  "licence": "In-game screenshot",
+  "url": "https://www.overtake.gg/downloads/rallye-du-touquet-5-stages-pas-de-calais-france.90026/",
+  "licence_url": "https://www.overtake.gg/downloads/rallye-du-touquet-5-stages-pas-de-calais-france.90026/",
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
+ "neyte-camiers-longvilliers-2": {
+  "file": "neyte-camiers-longvilliers-2.jpg",
+  "title": "Rallye du Touquet, Camiers - Longvilliers by Neyte: the start (in-game screenshot)",
+  "author": "ACR DAILY, an in-game screenshot of Neyte's stage (overtake.gg), shown with the credit",
+  "licence": "In-game screenshot",
+  "url": "https://www.overtake.gg/downloads/rallye-du-touquet-5-stages-pas-de-calais-france.90026/",
+  "licence_url": "https://www.overtake.gg/downloads/rallye-du-touquet-5-stages-pas-de-calais-france.90026/",
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
+ "neyte-bernieulles-rollez-2": {
+  "file": "neyte-bernieulles-rollez-2.jpg",
+  "title": "Rallye du Touquet, Bernieulles - Rollez by Neyte: the start (in-game screenshot)",
+  "author": "ACR DAILY, an in-game screenshot of Neyte's stage (overtake.gg), shown with the credit",
+  "licence": "In-game screenshot",
+  "url": "https://www.overtake.gg/downloads/rallye-du-touquet-5-stages-pas-de-calais-france.90026/",
+  "licence_url": "https://www.overtake.gg/downloads/rallye-du-touquet-5-stages-pas-de-calais-france.90026/",
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
+ "neyte-verlincthun-halinghen": {
+  "file": "neyte-verlincthun-halinghen.jpg",
+  "title": "Rallye du Touquet, Verlincthun - Halinghen by Neyte: the start (in-game screenshot)",
+  "author": "ACR DAILY, an in-game screenshot of Neyte's stage (overtake.gg), shown with the credit",
+  "licence": "In-game screenshot",
+  "url": "https://www.overtake.gg/downloads/rallye-du-touquet-5-stages-pas-de-calais-france.90026/",
+  "licence_url": "https://www.overtake.gg/downloads/rallye-du-touquet-5-stages-pas-de-calais-france.90026/",
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
+ "neyte-verchocq-ergny": {
+  "file": "neyte-verchocq-ergny.jpg",
+  "title": "Rallye du Touquet, Verchocq - Ergny by Neyte: the start (in-game screenshot)",
+  "author": "ACR DAILY, an in-game screenshot of Neyte's stage (overtake.gg), shown with the credit",
+  "licence": "In-game screenshot",
+  "url": "https://www.overtake.gg/downloads/rallye-du-touquet-5-stages-pas-de-calais-france.90026/",
+  "licence_url": "https://www.overtake.gg/downloads/rallye-du-touquet-5-stages-pas-de-calais-france.90026/",
+  "focus": [
+   0.5,
+   0.6
   ]
  }
 }

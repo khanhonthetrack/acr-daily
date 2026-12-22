@@ -151,7 +151,8 @@ def status(item, man, game, build=None, packs=None, env=None):
       'unavailable' no package yet (no manifest)
       'install'     not installed, its package fits this game
       'installed'   installed and up to date
-      'update'      installed, a newer package fits this game
+      'update'      installed, a newer package fits this game; or items it takes the place of are in (manifest
+                    'replaces': replaced())
       'wait'        its package is for another build of the game (an update of it is coming)
       'newer'       its package is built on this PC from the game's own files (manifest 'assemble': deltas against
                     them and retoc), which this app doesn't do yet: nothing is downloaded (ACR DAILY London from its
@@ -210,7 +211,33 @@ def status(item, man, game, build=None, packs=None, env=None):
     fits = not man.get('acrBuild') or not build or str(man['acrBuild']) == str(build)
     if have and str(have.get('version')) == str(man.get('version')) and fits:
         return 'installed'
-    return ('update' if have else 'install') if fits else 'wait'
+    return ('update' if have or replaced(game, man) else 'install') if fits else 'wait'
+
+
+def replaced(game, man):
+    """The items installed that this package takes the place of (manifest 'replaces': {items: [ids], files: [the names
+    of their files]}): Neyte's Rallye du Touquet pack has new versions of the three stages he put out one by one, under
+    the same names in the game, so both can't be in it (22 Dec 2026)."""
+    ids = ((man or {}).get('replaces') or {}).get('items') or ()
+    have = installed(game) if ids else {}
+    return [i for i in ids if i in have]
+
+
+def older_files(game, man):
+    """Files of the items it takes the place of that the player put in by hand: anywhere under ~mods, as the zips have
+    them in a folder of their own. [path from ~mods]"""
+    from .stageswitch import OFF
+    names = {n.lower() for n in ((man or {}).get('replaces') or {}).get('files') or ()}
+    if not names:
+        return []
+    ours = {n.lower() for it in installed(game).values() for n in it.get('files', [])}
+    top, out = mods_dir(game), []
+    for d, _dirs, files in os.walk(top):
+        for n in files:
+            low = (n[:-len(OFF)] if n.endswith(OFF) else n).lower()
+            if low in names and not (d == top and low in ours):
+                out.append(os.path.relpath(os.path.join(d, n), top))
+    return sorted(out)
 
 
 def requires_ok(item_id, game=None, stage_id=None, packs=None):
@@ -290,6 +317,10 @@ def manifest(item, timeout=30):
             assert re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.\-]*', f['name'])
             assert m.get('kit') or len(f.get('sha256', '')) == 64
             assert 'from' not in f or (isinstance(f['from'], str) and _path_parts(f['from']))
+        if m.get('replaces'):                                # (older items and their files, taken out: names in ~mods only)
+            assert all(re.fullmatch(r'[a-z0-9-]{1,60}', i) and i != m['id'] for i in m['replaces']['items'])
+            assert all(re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.\-]*', n) for n in m['replaces']['files'])
+            assert not {n.lower() for n in m['replaces']['files']} & {f['name'].lower() for f in m['files']}
         if m.get('registry'):
             r = m['registry']
             assert re.fullmatch(r'zz_[a-z0-9_]+_P', r['name']) and re.fullmatch(r'[a-z0-9-]{1,40}', r['group'])
@@ -729,7 +760,8 @@ def repair_renamed(game, broken=None):
 
 def clashes(game, man):
     """Packages in ~mods that aren't ours and would be replaced or would replace ours: files of the same name, and
-    other acr-extrastages packages (zz_acrxs_*: only one menu registry works at a time)."""
+    other acr-extrastages packages (zz_acrxs_*: only one menu registry works at a time), and older versions of its
+    stages put in by hand (older_files)."""
     from .stageswitch import OFF
     ours = {n for it in installed(game).values() for n in it.get('files', [])}
     # (a set's stage list we packed under its own name: ours too, place_registry)
@@ -748,9 +780,9 @@ def clashes(game, man):
         return []
     acrxs = any(n.lower().startswith('zz_acrxs_') for n in names)
     # (ours hidden by the stage switch, <name>.acrdaily-off: still ours, never in the way)
-    return sorted(n for n in present if (n[:-len(OFF)] if n.endswith(OFF) else n) not in ours and n != INSTALLED and
-                  not n.lower().startswith(PREFIX) and
-                  (n in names or (acrxs and n.lower().startswith('zz_acrxs_'))))
+    return sorted({n for n in present if (n[:-len(OFF)] if n.endswith(OFF) else n) not in ours and n != INSTALLED and
+                   not n.lower().startswith(PREFIX) and
+                   (n in names or (acrxs and n.lower().startswith('zz_acrxs_')))} | set(older_files(game, man)))
 
 
 # ---------------------------------------------------------------------- built on this PC
@@ -1262,8 +1294,15 @@ def _install(game, man, zip_path, clash, say, tell):
             raise CommunityError('running', 'close the game first: it keeps its packages open')
         if man['id'] in installed(game):
             uninstall(game, man['id'])
+        for i in replaced(game, man):                    # (the items it takes the place of: the same names in the game)
+            uninstall(game, i)
         for n in clash:
             _rm(os.path.join(dest, n))
+            if os.path.dirname(n):                       # (put in by hand in a folder of its own: that goes when empty)
+                try:
+                    os.rmdir(os.path.join(dest, os.path.dirname(n)))
+                except OSError:
+                    pass
         for tmp, n in parts:
             os.replace(tmp, os.path.join(dest, n))
             written.append(n)
@@ -1291,6 +1330,14 @@ def _install(game, man, zip_path, clash, say, tell):
     if os.path.abspath(zip_path) == os.path.abspath(cache_path(man)):
         _rm(zip_path)                                    # (in the game now: the download goes, not one kept a version)
     return written
+
+
+def remove(game, item):
+    """REMOVE on an item: its files, and those of the older items it takes the place of (no longer listed themselves)."""
+    gone = uninstall(game, item['id'])
+    for i in replaced(game, item.get('package') if isinstance(item.get('package'), dict) else None):
+        gone += uninstall(game, i)
+    return gone
 
 
 def build_stage(game, man, zip_path, say=None, tell=None):

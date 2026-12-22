@@ -22,7 +22,9 @@ PARTS += SCREENSHOTS
 # (the overtake.gg stages' banners: in-game screenshots of each from its start, credited to whose stage it is, its page
 # linked, 14 Dec 2026)
 OVERTAKE_SHOTS = {'neyte-frencq-widehem': "Neyte's", 'neyte-bernieulles-rollez': "Neyte's",
-                  'neyte-camiers-longvilliers': "Neyte's", 'seby31-crequy': "Seby31's", 'janvi-demo': "JAnVi Sim Tech's"}
+                  'neyte-camiers-longvilliers': "Neyte's", 'neyte-rallye-du-touquet': "Neyte's",
+                  'neyte-camiers-longvilliers-2': "Neyte's", 'neyte-bernieulles-rollez-2': "Neyte's",
+                  'neyte-verlincthun-halinghen': "Neyte's", 'neyte-verchocq-ergny': "Neyte's", 'seby31-crequy': "Seby31's", 'janvi-demo': "JAnVi Sim Tech's"}
 PARTS += tuple(OVERTAKE_SHOTS)
 # (Fafe, Ouninpohja and Laukaa: in-game screenshots, credited to whose stage it is, the maker's own page linked, 22 Dec 2026)
 MAKER_SHOTS = {'balti-fafe': ('Balti Racing', 'https://www.patreon.com/cw/BaltiRacingTracks'),
