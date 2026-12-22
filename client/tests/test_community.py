@@ -85,6 +85,15 @@ class TestCommunity(Base):
         self.assertEqual(self.mods(), [])
         self.assertFalse(cm.requires_ok('acrdaily-london', self.game))
 
+    def test_requires_ok_reads_forward_and_fullforward_as_one_stage(self):
+        # the server's stage is <id>FullForward, the package's <id>Forward (the .tcacr stages: Goworow, 22 Dec 2026)
+        packs = {'~mods\\zz_acrxs_tc_vt99_P.utoc': ['AcrXsVt99Forward']}
+        self.assertTrue(cm.requires_ok('acrp-goworow', self.game, 'AcrXsVt99FullForward', packs))
+        self.assertTrue(cm.requires_ok('acrp-goworow', self.game, 'AcrXsVt99Forward', packs))
+        self.assertFalse(cm.requires_ok('acrp-goworow', self.game, 'AcrXsVt99FullReverse', packs))
+        self.assertFalse(cm.requires_ok('acrp-spalona', self.game, 'AcrXsVp53FullForward', packs))
+        self.assertFalse(cm.requires_ok('acrp-goworow', self.game, 'AcrXsVt99FullForward', {}))
+
     def test_a_zip_in_parts(self):
         """A zip over GitHub's 2 GB a file: in parts next to the manifest, joined as they come."""
         with open(self.zip, 'rb') as f:
