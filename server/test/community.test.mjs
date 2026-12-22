@@ -292,7 +292,7 @@ test('Sando Rally\'s Chile BioBio: the official download, installed by its own m
   assert.deepEqual((await dailyPool(env)).tracks, ['Wales Afon Bidno']);
 });
 
-test('Marcin Steblej\'s stages (22 Dec 2026): .tcacr files from their MEGA, made on the PC, credited, not in events', () => {
+test('Marcin Steblej\'s stages (22 Dec 2026): .tcacr files from their MEGA, made on the PC, credited, in events', () => {
   const app = catalog('', { app: '0.2.26' }).categories[0].items, ours = app.filter((it) => it.group === 'tcacr');
   assert.deepEqual(ours.map((it) => it.name), ['Goworów', 'Spalona', 'Spalona 1983']);
   assert.ok(!catalog('', { app: '0.2.25' }).categories[0].items.some((it) => it.group === 'tcacr'), 'an app that can\'t build them');
@@ -303,6 +303,6 @@ test('Marcin Steblej\'s stages (22 Dec 2026): .tcacr files from their MEGA, made
     assert.match(p.zip.sha256, /^[0-9a-f]{64}$/);
     assert.ok(p.zip.size > 7e8 && /^https:\/\/mega\.nz\/file\/\w+#[\w-]{43}$/.test(p.zip.page) && !p.zip.url);
     assert.match(it.credits, /Marcin Steblej/);
-    assert.ok(!COMMUNITY_EVENT_GROUPS.includes(it.group));
+    assert.ok(COMMUNITY_EVENT_GROUPS.includes(it.group));
   }
 });

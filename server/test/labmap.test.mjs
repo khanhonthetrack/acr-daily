@@ -65,3 +65,12 @@ test('the pages draw lined-up stages as they are on Earth (not mirrored)', () =>
   assert.equal(ctx.earthScreen(undefined)([3, 4])[0], 3);            // not lined up: unchanged
   assert.equal(ctx.earthAngle([[0, 0], [10, 0], [20, 1]], 640, 360, 20, true), 0);   // wide route: north up
 });
+
+test('the stage list shows the names people read, not the game\'s doubled ones (22 Dec 2026)', () => {
+  const names = JSON.parse(page.match(/var NAMES=(\{.*?\});/)[1]);
+  assert.equal(names['Goworów Goworów'], 'Poland Goworów');
+  assert.equal(names['Spalona 1983 Spalona 1983'], 'Poland Spalona 1983');
+  assert.equal(names['World: Portugal Full'], 'Portugal Fafe');
+  assert.ok(!('Finland Laukaa' in names));
+  assert.match(page, /o\.textContent=nameOf\(t\)/);
+});

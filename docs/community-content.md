@@ -20,8 +20,8 @@ COMMUNITY in the game has four tabs: TRACKS, CARS, LIVERIES and SETUPS. The list
 | Laukaa (Finland, gravel, 18.2 km) | Lari Hoppula | acr.lari.dev |
 | Goworów (Poland, tarmac, 14.5 km), Spalona (Poland, 26.5 km): gravel, and its 1983 version on tarmac | Marcin Steblej | Their MEGA links |
 
-All of them but Goworów and Spalona (Free Practice for now) can be used in rallies, championships, cups, 1V1s, custom events and
-time trials, which get a Rally Weekend set up on them. DRIVE on an event that needs a track you don't have offers to install it. The dailies never use
+All of them can be used in rallies, championships, cups, 1V1s, custom events and time trials, which get a Rally
+Weekend set up on them. DRIVE on an event that needs a track you don't have offers to install it. The dailies never use
 community tracks, since not everyone has them.
 
 Test builds also get stages made from the player's own copy of WRC Generations (through Albert Palahí's Stage

@@ -725,7 +725,7 @@ const LARI_LAUKAA = {
 // as .tcacr files (TreCorsa's, a zip with the stage in the open acrxs/stage-ir format) in a .rar on MEGA. MEGA downloads in
 // the browser only: INSTALL opens the page, the app finds the .rar, and makes the stage on the player's PC from it and their
 // own game (`package.tcacr`: the id it gets, client tcstage.py; its names in the game: tcstage.CATALOGUE). Never hosted here.
-// Not in events yet: no routes of theirs on the server (leagues.js COMMUNITY_EVENT_GROUPS).
+// In events under Poland (leagues.js COMMUNITY_EVENT_GROUPS): their Rally Weekend calendars are made with them.
 const STEBLEJ_CREDITS = 'By Marcin Steblej (AssettoCorsa RallyPoland), downloaded from their MEGA. Made with TreCorsa. Built on '
   + 'your PC with ACR Extra Stages\' builder (cherrymcgerry), CUE4Parse (FabianFG) and retoc (Truman Kilen and Archengius). '
   + 'The host level, the plants and the crowds are the game\'s own, from your copy of it.';
@@ -738,7 +738,7 @@ const steblej = (id, name, km, surface, about, tcacr, file, mega) => ({
   description: `${about} INSTALL opens its MEGA page: download it there, and the app builds the stage on your PC in 5 to 10 `
     + 'minutes. 16 GB of memory recommended.',
   author: 'Marcin Steblej',
-  location: name,                              // (each a place of its own in the game's menu)
+  location: 'Poland',                          // (each a place of its own in the game's menu, called as the stage)
   surface,
   stages: [{ stageId: `${tcacr}FullForward`, name }],
   photo: `acrp-${id}`,                         // (shot in the game: as Neyte's)

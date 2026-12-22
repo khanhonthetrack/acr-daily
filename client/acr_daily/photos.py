@@ -70,7 +70,7 @@ def for_stage(stage, rally=None):
 # 21 Dec 2026 every Sweden event's card had none)
 # (the community stages' places, 22 Dec 2026: an event on them had no picture; a place with several sets: one of them)
 RALLY_ALIAS = {'sweden': 'sweden-3', 'finland': 'balti-ouninpohja', 'world:-finland': 'balti-ouninpohja',
-               'world:-portugal': 'balti-fafe', 'costa-brava': 'spain', 'costa-brava-rally': 'spain',
+               'world:-portugal': 'balti-fafe', 'poland': 'acrp-goworow', 'costa-brava': 'spain', 'costa-brava-rally': 'spain',
                'thiérache': 'thierache', "côte-d'opale": 'neyte-frencq-widehem', 'rallye-du-touquet': 'seby31-crequy',
                'chile': 'community',                    # (Sando's BioBio: no photo of it yet, the community's own)
                'janvi-stages': 'janvi-demo', 'janvi': 'janvi-demo'}

@@ -6,11 +6,19 @@
 // where the start line is on Earth and how the stage is turned, so a game point (x, z) becomes a latitude and
 // longitude. Imagery: Esri World Imagery (free with attribution for this non-commercial use), OpenTopoMap as the
 // other layer. Not linked from the site yet: a page to try things on.
+import { stageParts } from './conditions.js';
 import { FAVICON } from './logo.js';
 import { GEO_FITS } from './geofits.js';
 import { TM_JS } from './tmtext.js';
 import { GLIDE_JS } from './glide.js';
 import { I18N_JS, langTag, t, tq, ts } from './i18n.js';
+
+// The stages whose name in the game isn't the one people read ("Goworów Goworów", "World: Portugal Full"): {track: "Poland
+// Goworów"}. The game's stays the key.
+const NAMES = Object.fromEntries(Object.keys(GEO_FITS).map((track) => {
+  const p = stageParts(track);
+  return [track, [p.rally, p.stageName].filter(Boolean).join(' ')];
+}).filter(([track, name]) => name && name !== track));
 
 export function labMapPage() {
   return `<!doctype html>
@@ -74,6 +82,8 @@ document.getElementById('back').onclick=function(e){
   try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}
 };
 var FITS=${JSON.stringify(GEO_FITS)};
+var NAMES=${JSON.stringify(NAMES)};
+function nameOf(t){return NAMES[t]||t}
 var PAL=['#5BA8FF','#FF7AB6','#4CD6C0','#FF9F43','#B48CFF','#7BE07B','#FFD60A','#3DD5F3','#F2A0FF','#C8E06B'];
 // a colour each (by Steam id, the next free one on a clash); one bought in the shop (chosen: {steamId: colour}) first
 function colours(ids,chosen){chosen=chosen||{};var out={},used={};
@@ -207,11 +217,11 @@ function tick(){
 setInterval(function(){if(!document.hidden&&n++%(anyCars?BUSY:IDLE)===0)tick()},1000);
 setInterval(function(){if(demo)tick()},200);
 var pick=document.getElementById('pick');
-Object.keys(FITS).sort(function(a,b){return (FITS[b].ok-FITS[a].ok)||a.localeCompare(b)}).forEach(function(t){
-  var o=document.createElement('option');o.value=t;o.textContent=t+(FITS[t].ok?'':' '+${tq('(not lined up)')});pick.appendChild(o)});
+Object.keys(FITS).sort(function(a,b){return (FITS[b].ok-FITS[a].ok)||nameOf(a).localeCompare(nameOf(b))}).forEach(function(t){
+  var o=document.createElement('option');o.value=t;o.textContent=nameOf(t)+(FITS[t].ok?'':' '+${tq('(not lined up)')});pick.appendChild(o)});
 pick.onchange=function(){var t=pick.value;if(!t)return;
   fetch('/api/route?track='+encodeURIComponent(t)).then(function(r){return r.json()}).then(function(j){
-    stages[0]={track:t,menuName:t,car:'',route:j.route||[]};fitted[0]=0;show(0)})};
+    stages[0]={track:t,menuName:nameOf(t),car:'',route:j.route||[]};fitted[0]=0;show(0)})};
 document.getElementById('t1').onclick=function(){FOLLOW=false;show(1)};
 document.getElementById('t2').onclick=function(){FOLLOW=false;show(2)};
 if(EV){   // a league event (a cup match): a tab a stage

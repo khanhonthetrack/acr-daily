@@ -471,6 +471,10 @@ export const GEO_FITS = {
   "World: Finland Short 4 Reverse": {"lat": 61.7842944, "lon": 25.0112003, "rotDeg": 179.99, "mirror": "x", "medianM": 3.8, "p90M": 7.9, "ok": true},
   // ... and Lari Hoppula's Laukaa
   "Finland Laukaa": {"lat": 62.3794193, "lon": 25.979937, "rotDeg": 180.88, "mirror": "x", "medianM": 3.2, "p90M": 7.5, "ok": true},
+  // ... and Marcin Steblej's in Poland (tools/gamefiles/tcacr_routes.py, geo/fit_line.py)
+  "Goworów Goworów": {"lat": 50.1486999, "lon": 16.7446485, "rotDeg": 122.98, "mirror": "x", "medianM": 1.6, "p90M": 2.4, "ok": true},
+  "Spalona Spalona": {"lat": 50.2878862, "lon": 16.5366398, "rotDeg": 95.99, "mirror": "x", "medianM": 2.1, "p90M": 4.2, "ok": true},
+  "Spalona 1983 Spalona 1983": {"lat": 50.2878858, "lon": 16.5366391, "rotDeg": 95.99, "mirror": "x", "medianM": 2.1, "p90M": 4.2, "ok": true},
   // Oxmod's Thiérache S1 (a community stage, IGN data: Braye-en-Thiérache - Harcigny): its route from the stage's own files
   // (tools/gamefiles/community_routes.py) fitted to OpenStreetMap roads (tools/gamefiles/geo/fit_community.py), 25 Nov 2026.
   // (Chemin des Érables is made up: its map is the route alone.)

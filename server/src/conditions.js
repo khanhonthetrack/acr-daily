@@ -57,10 +57,12 @@ export const SURFACE = { Alsace: 'Tarmac', 'Monte Carlo': 'Tarmac', Wales: 'Grav
  *  names their locations: Neyte's Côte d'Opale, Seby31's Rallye du Touquet (Créquy), JAnVi Sim Tech's JAnVi Stages. (Not
  *  seen in a run yet: the game's own words for them come with the first route driven.) A third word: what the stage's
  *  name lacks (Balti Racing's stages, 22 Dec 2026: the game says "World: Portugal Short 1", Fafe's; their only stage in
- *  each country so far, another one there needs telling apart by its stage id). */
+ *  each country so far, another one there needs telling apart by its stage id). Marcin Steblej's stages (Poland, 22 Dec
+ *  2026) are each a location of their own in the game, called as the stage: "Goworów Goworów" (the longer name first). */
 const NAMED_PLACES = [['Costa Brava Rally', 'Costa Brava'], ['Côte d\'Opale', 'Côte d\'Opale'],
   ['Rallye du Touquet', 'Rallye du Touquet'], ['JAnVi Stages', 'JAnVi Stages'],
-  ['World: Portugal', 'Portugal', 'Fafe'], ['World: Finland', 'Finland', 'Ouninpohja']];
+  ['World: Portugal', 'Portugal', 'Fafe'], ['World: Finland', 'Finland', 'Ouninpohja'],
+  ['Goworów', 'Poland'], ['Spalona 1983', 'Poland'], ['Spalona', 'Poland']];
 // (the same letters either way: "Côte d’Opale" with the typographic apostrophe; case as it comes)
 const placeKey = (s) => s.replace(/[’‘`´]/g, '\'').toLowerCase();
 

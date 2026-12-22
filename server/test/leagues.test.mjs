@@ -1,6 +1,7 @@
 // Leagues: invite codes, the event builder's checks (the game's Rally Weekend rules), event standings with the
 // stewards' decisions, seasons and their championships, banners, the league's Discord posts.
 // node --test test/*.test.mjs
+import { GEO_FITS } from '../src/geofits.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { BANNER, catalog, checkBanner, checkDivisions, checkEvent, checkLeague, checkPenalty, checkSeason, DEFAULT_SEASON,
@@ -495,6 +496,24 @@ test('Fafe, Ouninpohja and Laukaa in events (22 Dec 2026): the places by their c
     closes: Date.now() + 7 * 86400e3, stages: T.map((t, i) => ({ track: t[0], day: i + 1, weather: 'Clear', time: '10:00' })).slice(0, 3) }, cat);
   assert.ok(!c.error, c.error);
   assert.equal(c.value.rally, 'Portugal · Finland');
+});
+
+test('Goworów and Spalona in events (22 Dec 2026): under Poland, each with its surface, on a satellite map', () => {
+  const T = [['Goworów Goworów', 'AcrXsVt99xc1ec94adFullForward', 'Goworów', 'acrp-goworow', 'Tarmac'],
+    ['Spalona Spalona', 'AcrXsVp53xa7835a88FullForward', 'Spalona', 'acrp-spalona', 'Gravel'],
+    ['Spalona 1983 Spalona 1983', 'AcrXsYf39x7e508d3aFullForward', 'Spalona 1983', 'acrp-spalona-1983', 'Tarmac']];
+  const routes = T.map(([track, stage_id]) => ({ track, stage_id, length: 9000 }));
+  const cat = catalog(routes), place = cat.rallies.filter((r) => r.community);
+  assert.deepEqual(place.map((r) => [r.name, r.surface]), [['Poland', null]]);
+  assert.deepEqual(place[0].stages.map((s) => [s.track, s.stageId, s.name, s.requires, s.surface, s.minApp]), T.map((t) => [...t, '0.2.26']));
+  for (const [track, , name] of T) {
+    assert.deepEqual(stageParts(track), { rally: 'Poland', stageName: name, surface: null });
+    assert.ok(GEO_FITS[track].ok && GEO_FITS[track].medianM < 3);
+  }
+  const c = checkEvent({ name: 'Rajd', rally: 'Poland', carClass: CARS[0].cls, opens: Date.now() + 3600e3, closes: Date.now() + 7 * 86400e3,
+    stages: T.map((t, i) => ({ track: t[0], day: i + 1, weather: 'Clear', time: '10:00' })) }, cat);
+  assert.ok(!c.error, c.error);
+  assert.equal(c.value.rally, 'Poland');
 });
 
 test('a community location the game names in more words: its place and its stage', () => {

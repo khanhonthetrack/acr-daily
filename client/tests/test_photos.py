@@ -107,7 +107,7 @@ class Photos(unittest.TestCase):
         for i in ids:
             self.assertIn(photos.for_stage(i), photos.meta(), i)
         for place in ('Finland', 'Portugal', 'Costa Brava', 'Costa Brava Rally', 'Thiérache', "Côte d'Opale", 'Côte d’Opale',
-                      'Rallye du Touquet', 'JAnVi Stages', 'London', 'World: Finland', 'World: Portugal'):
+                      'Rallye du Touquet', 'JAnVi Stages', 'London', 'World: Finland', 'World: Portugal', 'Poland'):
             self.assertIsNotNone(photos.for_rally(place), place)
         # (its own before its place's: two sets in Finland; another stage: its rally's)
         self.assertEqual(photos.for_stage({'stageId': 'RsgLaukaa01R2Forward', 'rally': 'Finland'}), 'lari-laukaa')

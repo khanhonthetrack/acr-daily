@@ -59,7 +59,7 @@ class RallyWeekendGuard(unittest.TestCase):
         from test_rallyweekend import fake_save
         page = mock.Mock(_community_game='/games/ACR')
         ident = 'AcrXsVp53xa7835a88'
-        save = fake_save([(0, ident + 'FullForward', 43200, 'ServiceParkDefault')], preset='WalesWeekendShort')
+        save = fake_save([(0, ident + 'FullForward', 43200, 'ServiceParkDefault')], preset='AcrXsVpWeekendShort')
         written = []
         with mock.patch.object(communityui.community, 'game_running', return_value=False), \
                 mock.patch.object(communityui.saveslot, 'read_save', return_value=save), \

@@ -1564,8 +1564,10 @@ class CommunityUI:
         stages = tuple(p for g in shown for p in SET_NAMES.get(g, ()))
         presets = tuple(p for g in shown if g != 'sando' and (g not in stagecalendars.PACKS or stagecalendars.present(game, g))
                         for p in SET_NAMES.get(g, ()))
-        if 'tcacr' in shown:                            # (the stages made here from .tcacr files, tcstage.py: no calendars)
-            stages += tuple(tcstage.installed(game))
+        if 'tcacr' in shown:                            # (the stages made here from .tcacr files, tcstage.py, and their calendars)
+            made = tuple(tcstage.installed(game))
+            stages += made
+            presets += tuple(p[:-len('Short')] for p in map(rallyweekend.location_preset, made) if p)
         if self._list_current(game):                    # (the calendars our one list adds: stagelist.OPEN, 14 Dec 2026)
             presets += tuple(set((settings.load().get(stagelist.LOCATIONS) or {}).values()))
         try:

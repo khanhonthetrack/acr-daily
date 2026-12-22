@@ -20,7 +20,10 @@ SURFACE_OF = {'wales': 'Gravel', 'weles': 'Gravel', 'greece': 'Gravel', 'alsace'
               'sweden': 'Snow', 'portugal': 'Gravel', 'livigno': 'Snow', 'finland': 'Gravel',
               # (Fafe, Ouninpohja and Laukaa: the game's names of their places, and their stage ids)
               'world: portugal': 'Gravel', 'world: finland': 'Gravel', 'rsfafe': 'Gravel', 'rsouninpohja': 'Gravel',
-              'rsglaukaa': 'Gravel'}
+              'rsglaukaa': 'Gravel',
+              # (Marcin Steblej's: the longer name first)
+              'goworów': 'Tarmac', 'spalona 1983': 'Tarmac', 'spalona': 'Gravel', 'acrxsvt99': 'Tarmac', 'acrxsvp53': 'Gravel',
+              'acrxsyf39': 'Tarmac'}
 
 
 def _mem(ig):
