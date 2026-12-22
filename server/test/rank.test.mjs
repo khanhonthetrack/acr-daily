@@ -107,10 +107,10 @@ test('the pages: /api/ranking?kind=rank, the driver page\'s number, graph and ea
   const f = world();
   const s = session(f, { ids: ids(6) });
   await rankTick(f.env, s.closes + 35 * MIN);
-  const call = async (path) => {
+  const call = async (path, now = s.closes + HOUR) => {
     const url = new URL('https://acrdaily.com' + path);
     const j = (o, status = 200) => ({ status, data: o });
-    return (await driversApi(new Request(url), f.env, url.pathname, url, { steam_id: sid(1) }, true, s.closes + HOUR,
+    return (await driversApi(new Request(url), f.env, url.pathname, url, { steam_id: sid(1) }, true, now,
       { json: j, err: (m, st) => j({ error: m }, st), site: 'https://acrdaily.com', namesChanged() {} })).data;
   };
   const rk = await call('/api/ranking?kind=rank');
@@ -122,4 +122,8 @@ test('the pages: /api/ranking?kind=rank, the driver page\'s number, graph and ea
   assert.deepEqual([d.rankOn, d.rankRating.rank, d.rankRating.of, d.rankRating.races], [true, 1, 6, 1]);
   assert.deepEqual(d.rankHistory.map((h) => [h.ref, h.name, h.at, h.rating]), [[`live:${s.id}`, 'Rally2', T0 + HOUR, d.rankRating.rating]]);
   assert.equal(d.rating, null);
+  // (before RANK_FROM: it starts soon)
+  assert.equal((await call('/api/ranking?kind=rank', T0 - 1)).ratingOn, false);
+  assert.equal((await call(`/api/drivers/${sid(0)}?full=1`, T0 - 1)).rankOn, false);
+  assert.equal((await call('/api/ranking?kind=rank', T0)).ratingOn, true);
 });

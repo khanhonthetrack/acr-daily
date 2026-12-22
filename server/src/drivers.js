@@ -26,7 +26,7 @@ import { stageParts } from './conditions.js';
 import { COUNTRIES, countryName } from './countries.js';
 import { newCode, newLeagueId, normCode, showCode, sniffImage, text } from './leagues.js';
 import { DAILY_BOOK, placeSql, RANK_BOOK, RANK_SQL, rankingPage, rankOut } from './rating.js';
-import { rankFrom, rankHistoryOut, rankHistoryStmt } from './rankpoints.js';
+import { rankFrom, rankHistoryOut, rankHistoryStmt, rankOn } from './rankpoints.js';
 import { ACHIEVEMENTS } from './achievements.js';
 import { cached } from './cache.js';
 import { LOOK_COLS, lookJoin, lookOfRow } from './shop.js';
@@ -173,7 +173,7 @@ export async function driversApi(req, env, path, url, me, sameOrigin, now, { jso
   // the app asks for the driver strip only (its rating and name, every 15 minutes): the light answer, not the whole page;
   // its driver page (the profile, the achievements: ?full=1) the whole page, as the website's
   const app = /^ACR-Daily\//.test(req.headers.get('User-Agent') || '');
-  if (m && !post) return driverPage(env, m[1], me, json, err, (app || url.searchParams.has('lite')) && !url.searchParams.has('full'));
+  if (m && !post) return driverPage(env, m[1], me, now, json, err, (app || url.searchParams.has('lite')) && !url.searchParams.has('full'));
   if (path === '/api/countries' && !post) return json(COUNTRIES.map((c) => [c.code, c.name]));
   if (path === '/api/ranking' && !post) {
     const country = /^[a-z]{2}(-[a-z]{3})?$/.test(url.searchParams.get('country') || '') ? url.searchParams.get('country') : null;
@@ -187,7 +187,7 @@ export async function driversApi(req, env, path, url, me, sameOrigin, now, { jso
     ]);
     return json({ ...r, country, countries: countries.results.map((c) => ({ code: c.country, drivers: c.n })),
       me: me ? { steamId: me.steam_id, ...(rankOut(mine) || {}) } : null, kind: rank ? 'rank' : 'rating',
-      ratingOn: rank ? from != null : !!env.RATING_FROM, ratingFrom: rank ? (from == null ? null : new Date(from).toISOString()) : env.RATING_FROM || null });
+      ratingOn: rank ? rankOn(env, now) : !!env.RATING_FROM, ratingFrom: rank ? (from == null ? null : new Date(from).toISOString()) : env.RATING_FROM || null });
   }
   if (path === '/api/teams' && !post) {
     const [{ results }, mine] = await Promise.all([
@@ -396,7 +396,7 @@ export async function adminDeleteTeam(env, id) {
 
 // ------------------------------------------------------------------ the pages' data
 
-async function driverPage(env, sid, me, json, err, lite = false) {
+async function driverPage(env, sid, me, now, json, err, lite = false) {
   const mine = !!me && me.steam_id === sid;
   const q = (sql, ...b) => env.DB.prepare(sql).bind(...b);
   if (lite) {                                          // the app's driver strip, every 15 minutes: the name and the rating
@@ -408,7 +408,7 @@ async function driverPage(env, sid, me, json, err, lite = false) {
     return json({ steamId: p.steam_id, name: p.name, avatar: p.avatar || null, country: p.country || null, look: lookOfRow(p),
       team: p.team_id ? { id: p.team_id, name: p.team_name, tag: p.look_tag, color: p.look_tag_color, tagFmt: p.look_tag_fmt || null } : null,
       rating: rankOut(rk.results[0]), ratingOn: !!env.RATING_FROM,
-      rankRating: rankOut(pt.results[0]), rankOn: rankFrom(env) != null, lite: true });
+      rankRating: rankOut(pt.results[0]), rankOn: rankOn(env, now), lite: true });
   }
   const [pl, rk, hist, agg, recent, distance, cars, tracks, leagues, cups, duels, ach, rankedRows, tw, lcRows, wrsRows, pt, ptHist] = await env.DB.batch([
     q(`SELECT p.*, ${LOOK_COLS}, lkt.id AS team_id, lkt.name AS team_name, lkt.name_fmt AS team_name_fmt, lkt.captain AS team_captain
@@ -466,7 +466,7 @@ async function driverPage(env, sid, me, json, err, lite = false) {
     twitch, twitchOn: twitchReady(env),
     rating: rankOut(rk.results[0]), history: hist.results.reverse().map((h) => ({ ref: h.ref, delta: h.delta, rating: Math.round(h.after), at: h.created })),
     ratingOn: !!env.RATING_FROM,
-    rankRating: rankOut(pt.results[0]), rankHistory: rankHistoryOut(ptHist.results), rankOn: rankFrom(env) != null,
+    rankRating: rankOut(pt.results[0]), rankHistory: rankHistoryOut(ptHist.results), rankOn: rankOn(env, now),
     achievements: (() => {
       const got = new Map(ach.results.map((a) => [a.id, a.at]));
       // (what each is, too: the app draws them from this, the website from its own copy, ACH_PAGE_JS)

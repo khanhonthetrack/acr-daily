@@ -24,6 +24,8 @@ export const RANK = { start: RANK_BOOK.start, min: 6, settledMs: LIMITS.graceMs 
 
 /** RANK's first moment (ms), or null: not on. */
 export const rankFrom = (env) => { const t = Date.parse((env && env.RANK_FROM) || ''); return Number.isFinite(t) ? t : null; };
+/** Has RANK begun? (Until then the pages say it starts soon.) */
+export const rankOn = (env, now) => rankFrom(env) != null && now >= rankFrom(env);
 const hourly = (key) => SERIES.some((s) => s.key === key);   // (asked, not kept: liverallies.js and this one import each other)
 const isWrsKey = (key) => /^wrs\d/.test(String(key));
 /** Does a session (its series' key, its start) count for RANK, with enough drivers? */
