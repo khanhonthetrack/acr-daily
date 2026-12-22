@@ -603,7 +603,8 @@ class CommunityUI:
             button = bool(st in buttons and not busy) or self._export_mine(it) is not None or bool(
                 self._community_cancelling(it['id']))
         frac = (getattr(self, '_community_frac', None) or {}).get(it['id']) if busy else None
-        own = it.get('photo') if photos.has(it.get('photo')) else None     # (bundled with the app: London's render)
+        own = it.get('photo') if photos.has(it.get('photo')) else \
+            photos.for_stage(it['stages'][0].get('stageId')) if it.get('stages') else None     # (bundled with the app: London's render)
         credits = _('Credits: %s') % it['credits'] if it.get('credits') else ''
         return st, {'photo': key or own or 'community', 'bottom': True, 'badge': badge, 'title': it.get('name', ''),
                     'sizes': (26, 23, 20), 'button': button, 'progress': frac,
@@ -1070,6 +1071,9 @@ class CommunityUI:
         if ig is not None and ig.shown:
             ig.browser()
         words = _('Download %s on its page (your browser opened it): the install goes on by itself.') % it.get('name', it['id'])
+        if it.get('signup'):                             # (Balti Racing's: their Patreon's members only, a free sign-up)
+            words = _('Your browser opened %s: sign up there (free) or sign in, then download %s. The install goes on by itself.') % (
+                it['signup'], it.get('name', it['id']))
         self._community_paging = set(getattr(self, '_community_paging', ())) | {it['id']}     # (waiting for the player)
         if self._community_cancel is None:
             self._community_cancel = {}
@@ -2416,6 +2420,10 @@ class CommunityUI:
     def _lists_done(self, failed):
         """The lists made (or not: the sets then show one at a time, the page says so): the page and the save."""
         self._community_list = self._list_current(self._community_game)
+        self._lists_left_kept = None
+        d = getattr(self, 'downloads', None)
+        if d is not None:
+            d.mods.look(True)                           # (the dots)
         lists = [e for e in failed if isinstance(e, stagelist.ListError)]
         if lists:
             self._lists_problem = str(lists[-1])        # (said on the cards of the sets it leaves out: _list_missing)
@@ -2423,6 +2431,8 @@ class CommunityUI:
             self._lists_problem = None
         if failed:
             self._lists_log(' / '.join(str(e) for e in failed))
+        if self._lists_left():
+            self._lists_log('left out: ' + ' / '.join('%s: %s' % x for x in sorted(self._lists_left().items())))
         self._rally_weekend_guard()                     # (a calendar or stage not in the game: not left in the save)
         if self._community_game:
             self._community_rescan()
@@ -2508,7 +2518,10 @@ class CommunityUI:
 
     def _list_missing(self, it):
         """An installed set of OPEN's whose stages aren't in the game's Rally Weekend yet (no list made with them) ->
-        what to say on its card, or None."""
+        what to say on its card, or None. Any set whose stage list the game's one couldn't take in too."""
+        left = self._lists_left().get(it.get('group'))
+        if left and not getattr(self, '_lists_busy', False):
+            return _("Its stage list can't be read with this version of the game: it needs an update from its author.")
         if it.get('group') not in stagelist.OPEN:
             return None
         ids = [s.get('stageId') for s in it.get('stages') or [] if s.get('stageId')]
@@ -2519,6 +2532,13 @@ class CommunityUI:
         if getattr(self, '_lists_busy', False):
             return _('Adding it to the game…')
         return getattr(self, '_lists_problem', None) or ''
+
+    def _lists_left(self):
+        """The sets the list in the game was made without (stagelist.notes), read again after each one made."""
+        got = getattr(self, '_lists_left_kept', None)
+        if got is None:
+            got = self._lists_left_kept = stagelist.notes()['left']
+        return got
 
     _calendars_update = _lists_update
 

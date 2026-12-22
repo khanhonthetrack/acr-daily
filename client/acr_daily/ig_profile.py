@@ -389,9 +389,9 @@ def cal_tag(e, sz=13):
 
 def cal_photo(e):
     """Its rally's photo when the app has one ('Monte Carlo' -> monte-carlo), else its part's."""
-    key = str(e.get('where') or '').strip().lower().replace(' ', '-')
     try:
-        if key and key in photos.meta():
+        key = photos.for_rally(e.get('where'))
+        if key:
             return key
     except Exception:
         pass

@@ -324,7 +324,7 @@ class TimeTrialUI:
         private = (_('Private time trial · closes in %s') % _left(left) if left > 0 else _('Private time trial · closed')) \
             if ch.get('private') else ''
         tile.render({'active': slot == self.tt_sel, 'lock': ('TT%d' % slot, (ch.get('rally') or '').upper()),
-                     'photo': photos.for_rally(ch.get('rally')), 'bottom': True,
+                     'photo': photos.for_stage(ch), 'bottom': True,
                      'chips': [x for x in (km, (ch.get('surface') or '').upper()) if x], 'title': c.stage_name(ch).upper(),
                      'lines': [(ch.get('car', '') + ('  ·  %s' % ch['carClass'] if ch.get('carClass') else ''), 'sub'),
                                (c.conditions(ch), 'info'),

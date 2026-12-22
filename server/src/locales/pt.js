@@ -1,5 +1,9 @@
 // pt: the website's and the API's words (tools/i18n/extract.py check). English -> pt.
 export default {
+ "DOWNLOADS has MY MODS: drop a mod's .zip, .7z or .rar on it and it goes into the game. ✕ takes it out again.": "DOWNLOADS tem MEUS MODS: solte o .zip, .7z ou .rar de um mod e ele entra no jogo. ✕ tira de novo.",
+ "Every mod has a dot, green, yellow or red, and the reason when something is wrong with it.": "Cada mod tem um ponto, verde, amarelo ou vermelho, e o motivo quando algo está errado.",
+ "PROBLEM REPORT, in MY MODS, saves a file with your mods and logs for whoever helps you, without your name or Steam id. Nothing is sent.": "RELATÓRIO DE PROBLEMA, em MEUS MODS, salva um arquivo com seus mods e logs para quem ajuda você, sem seu nome nem Steam ID. Nada é enviado.",
+ "Every community stage has its picture, and one broken track no longer keeps the others out of the game's stage list.": "Cada especial da comunidade tem sua foto, e um traçado quebrado não deixa mais os outros fora da lista de especiais do jogo.",
  "COMMUNITY: Fafe and Ouninpohja by Balti Racing, and Laukaa by Lari Hoppula. 21 gravel stages in Portugal and Finland, up to 24 km.": "COMUNIDADE: Fafe e Ouninpohja, da Balti Racing, e Laukaa, de Lari Hoppula. 21 especiais de terra em Portugal e na Finlândia, de até 24 km.",
  "Rallies, championships, cups, 1V1s and time trials can be set on Fafe, Ouninpohja and Laukaa, with their maps on satellite pictures.": "Ralis, campeonatos, copas, 1V1 e contra o relógio podem ser disputados em Fafe, Ouninpohja e Laukaa, com os mapas sobre imagens de satélite.",
  "Balti Racing · 6 stages, up to 11.1 km · gravel · Portugal": "Balti Racing · 6 especiais, até 11,1 km · terra · Portugal",

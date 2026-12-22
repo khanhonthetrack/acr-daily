@@ -87,6 +87,10 @@ export const CHANGELOG = [
       BETTER(N_("RALLIES: an event in several countries shows its first country's photo, and Sweden's events have their photo again.")),
       NEW(N_("COMMUNITY: Fafe and Ouninpohja by Balti Racing, and Laukaa by Lari Hoppula. 21 gravel stages in Portugal and Finland, up to 24 km.")),
       NEW(N_("Rallies, championships, cups, 1V1s and time trials can be set on Fafe, Ouninpohja and Laukaa, with their maps on satellite pictures.")),
+      NEW(N_("DOWNLOADS has MY MODS: drop a mod's .zip, .7z or .rar on it and it goes into the game. ✕ takes it out again.")),
+      NEW(N_("Every mod has a dot, green, yellow or red, and the reason when something is wrong with it.")),
+      NEW(N_("PROBLEM REPORT, in MY MODS, saves a file with your mods and logs for whoever helps you, without your name or Steam id. Nothing is sent.")),
+      BETTER(N_("Every community stage has its picture, and one broken track no longer keeps the others out of the game's stage list.")),
     ],
   },
   {

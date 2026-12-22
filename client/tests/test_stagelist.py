@@ -238,10 +238,25 @@ class Built(unittest.TestCase):
             with open(os.path.join(d, stem + '.' + x), 'wb') as f:
                 f.write(stem.encode())
 
+    def ours(self):
+        out = {}
+        for x in sl.EXTS:
+            with open(os.path.join(self.mods, sl.NAME + '.' + x), 'rb') as f:
+                out[x] = f.read()
+        return out
+
     def fake(self, args, what):
         if args[1] == 'to-legacy':
             src, out = args[-2], args[-1]
             stems = [n[:-len('.utoc')] for n in os.listdir(src) if n.endswith('.utoc') and not n.startswith('global')]
+            if stems == [sl.NAME] and 'check' in src:                            # (the list just packed, read back)
+                for t, rows in self.packed.items():
+                    if args[args.index('--filter') + 1].strip('/.') in t:
+                        p = os.path.join(out, 'acr', 'Content', 'Data', *t.split('/')) + '.uasset'
+                        os.makedirs(os.path.dirname(p), exist_ok=True)
+                        with open(p, 'w', encoding='utf-8') as f:
+                            f.write('packed')
+                return
             assert all(not s.startswith(sl.NAME) for s in stems)                 # (never our own list as a set's)
             have = set()
             for s in stems:
@@ -259,6 +274,10 @@ class Built(unittest.TestCase):
             with open(args[2], encoding='utf-8') as f:
                 stems = f.read().split(',')
             name = os.path.basename(args[2])[:-len('.uasset')]
+            if stems == ['packed']:
+                with open(args[-1], 'w', encoding='utf-8') as f:
+                    json.dump(next(j for t, j in self.packed.items() if t.endswith('/' + name)), f)
+                return
             self.read.append((stems, name))
             rows = [row('Wales', 'W')]
             names = ['Wales', 'W']
@@ -277,6 +296,8 @@ class Built(unittest.TestCase):
                 self.written[os.path.basename(args[-1])] = json.load(f)
             open(args[-1], 'wb').close()
         elif args[1] == 'to-zen':
+            self.packed = {t: copy.deepcopy(self.written[t.rsplit('/', 1)[-1] + '.uasset']) for t in sl.TABLES
+                           if os.path.isfile(os.path.join(args[-2], 'acr', 'Content', 'Data', *t.split('/')) + '.uasset')}
             for x in sl.EXTS:
                 with open(args[-1][:-len('utoc')] + x, 'wb') as f:
                     f.write(b'list ' + x.encode())
@@ -584,7 +605,7 @@ class Built(unittest.TestCase):
             self.assertEqual(sl.tools(self.tool, self.game)['usmap'], os.path.join(sl.MAPPINGS, '26756580.usmap'))
             sl.build(self.game, self.tool, run=lambda a, w: (used.append(a[3]) if a[1] in ('dumpjson', 'fromjson') else None,
                                                               self.fake(a, w)))
-        self.assertTrue(used and all(u == os.path.join(sl.MAPPINGS, '26756580.usmap') for u in used))
+        self.assertTrue(used and all(os.path.basename(u) == '26756580.usmap' for u in used))
         self.assertEqual(sl.tools(self.tool, self.game)['usmap'], os.path.join(self.tool, 'bin', 'acr_stage.usmap'))
         with mock.patch('acr_daily.community.game_build', return_value='26999999'):        # (a build with none: not made)
             self.assertFalse(sl.supported(self.game))
@@ -601,8 +622,81 @@ class Built(unittest.TestCase):
         self.assertIsNone(sl.build(self.game, self.tool, run=self.fake))
         self.assertFalse(sl.present(self.game))
 
+    def test_the_list_made_is_read_back_and_a_wrong_one_never_goes_in(self):
+        def cut(args, what):                             # (packed with a row missing)
+            self.fake(args, what)
+            if args[1] == 'to-zen':
+                sl._rows(self.packed[TRACKS]).pop()
+        with self.assertRaises(sl.ListError) as e:
+            sl.build(self.game, self.tool, run=cut)
+        self.assertIn('4 of the 5 rows of DT_Tracks', str(e.exception))
+        self.assertFalse(sl.present(self.game))
+        # one made from these very sets before stays, whole, when making it again goes wrong
+        sl.build(self.game, self.tool, run=self.fake)
+        before = self.ours()
+        with self.assertRaises(sl.ListError):
+            sl.build(self.game, self.tool, run=cut)
+        self.assertTrue(sl.present(self.game))
+        self.assertFalse(sl.stale(self.game))
+        real = shutil.move
+
+        def full(a, b):                                  # (the disk full on the second file)
+            if os.path.basename(os.path.dirname(a)) == 'out' and b.endswith('.ucas'):
+                raise OSError('no space')
+            return real(a, b)
+        with mock.patch.object(sl.shutil, 'move', full), self.assertRaises(sl.ListError):
+            sl.build(self.game, self.tool, run=self.fake)
+        self.assertEqual(self.ours(), before)
+        self.assertFalse(os.path.exists(self.work))
+
+    def test_a_set_that_cant_be_read_is_left_out_and_the_others_go_in(self):
+        def bad(args, what):
+            if args[1] == 'dumpjson':
+                with open(args[2], encoding='utf-8') as f:
+                    if 'zz_acrxs_lousa_registry_P' in f.read():
+                        raise sl.ListError('build', 'reading DT_Tracks failed')
+            self.fake(args, what)
+        got = sl.build(self.game, self.tool, run=bad)
+        self.assertEqual(sorted(got), ['acrdaily', 'sando', 'wrcg'])
+        self.assertEqual(sl.notes()['left'], {'lousa': 'reading DT_Tracks failed'})
+        self.assertFalse(sl.stale(self.game), 'not made again at every start')
+        sl.build(self.game, self.tool, run=self.fake)
+        self.assertEqual(sl.notes(), {'left': {}, 'gaps': {}, 'converted': []})
+
+    def test_a_set_of_an_older_build_is_read_with_its_mappings_and_written_as_the_game_has_them(self):
+        old = self.sets['zz_acrxs_lousa_registry_P'][2]
+
+        def run(args, what):
+            if args[1] == 'dumpjson':
+                with open(args[2], encoding='utf-8') as f:
+                    lousa = 'zz_acrxs_lousa_registry_P' in f.read()
+                if lousa:
+                    j = table([row('Wales', 'as it was'), {'Name': old, 'Value': [
+                        {'Name': 'Location', 'Value': 'Lousa'}, {'Name': 'GoneIn07', 'Value': 1}]}], ['Wales', old, 'Lousa'])
+                    if not args[3].endswith('acr_stage.usmap'):     # (the game's own mappings: no table)
+                        j['Exports'] = [{'Data': 'raw'}]
+                    with open(args[-1], 'w', encoding='utf-8') as f:
+                        json.dump(j, f)
+                    return
+            self.fake(args, what)
+        with mock.patch('acr_daily.community.game_build', return_value='26756580'):
+            sl.build(self.game, self.tool, run=run)
+        rows = {r['Name']: r for r in sl._rows(self.written['DT_Tracks.uasset'])}
+        self.assertEqual(rows[old], row(old, 'Lousa'), "what the game's rows don't have any more is gone")
+        self.assertEqual(rows['Wales'], row('Wales', 'W'), "the game's own row, not the old build's")
+        self.assertEqual(sl.notes()['converted'], ['lousa'])
+        with open(os.path.join(self.mods, 'zz_acrxs_lousa_registry_P.ucas'), 'rb') as f:
+            self.assertEqual(f.read(), b'zz_acrxs_lousa_registry_P', "its author's files: never changed")
+
+    def test_a_track_that_names_a_stage_not_there_is_said(self):
+        t = {'rows': [track('Fafe', 'Portugal', 'FafeFull'), track('Lost', 'Portugal', 'Nowhere')],
+             'variants': {'FafeFull'}, 'places': {'Portugal'}}
+        self.assertEqual(sl.gaps(t, {'balti': ['Fafe'], 'x': ['Lost']}), {'x': ['Lost']})
+
     def test_one_that_cant_be_made_leaves_none_of_ours(self):
         sl.build(self.game, self.tool, run=self.fake)
+        with open(os.path.join(self.mods, 'zz_acrxs_lousa_registry_P.ucas'), 'ab') as f:
+            f.write(b' built again')                                  # (made from other sets now)
 
         def broken(args, what):
             if args[1] == 'fromjson':

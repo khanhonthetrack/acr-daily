@@ -93,6 +93,25 @@ class Photos(unittest.TestCase):
         self.assertEqual(photos.for_rally('Sweden'), 'sweden-3', 'Sweden\'s photos are numbered')
         self.assertEqual(photos.for_rally('Monte Carlo · Wales'), 'monte-carlo')
 
+    def test_every_community_stage_and_place_has_a_photo(self):
+        # (the server's catalogue: each item's stages and its place, as the game names it and as events do)
+        with open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'server', 'src',
+                               'community.js'), encoding='utf-8') as f:
+            js = f.read()
+        import re
+        ids = set(re.findall(r"stageId: '(\w+)'", js)) - {'SandoChlBioFull', 'SandoChlBioRevFull'}      # (off the list)
+        self.assertGreater(len(ids), 8)
+        for i in ids:
+            self.assertIn(photos.for_stage(i), photos.meta(), i)
+        for place in ('Finland', 'Portugal', 'Costa Brava', 'Costa Brava Rally', 'Thiérache', "Côte d'Opale", 'Côte d’Opale',
+                      'Rallye du Touquet', 'JAnVi Stages', 'London', 'World: Finland', 'World: Portugal'):
+            self.assertIsNotNone(photos.for_rally(place), place)
+        # (its own before its place's: two sets in Finland; another stage: its rally's)
+        self.assertEqual(photos.for_stage({'stageId': 'RsgLaukaa01R2Forward', 'rally': 'Finland'}), 'lari-laukaa')
+        self.assertEqual(photos.for_stage({'stageId': 'RSOuninpohjaFadeCut1Forward', 'rally': 'Finland'}), 'balti-ouninpohja')
+        self.assertEqual(photos.for_stage({'stageId': 'WalesS4HafrenSouthFullForward', 'rally': 'Wales'}), 'wales')
+        self.assertEqual((photos.for_stage({}), photos.for_stage(None)), (None, None))
+
     @unittest.skipIf(photos.Image is None, 'Pillow (with ImageTk) not installed')
     def test_cut_to_the_cards_size(self):
         img = photos.compose('wales', 300, 120, active=True, road=[10, 10, 100, 50, 200, 30])

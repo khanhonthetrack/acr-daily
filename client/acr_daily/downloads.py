@@ -32,7 +32,7 @@ BG, PANEL, PANEL2, LINE2 = '#0A0A0B', '#141417', '#1C1C21', '#2B2B31'
 WHITE, SOFT, FG2, MUTED = '#F4F4F5', '#D4D4D8', '#A1A1AA', '#85858E'
 ACC, GOOD, BAD, WAIT = '#E30613', '#30D158', '#FF6961', '#FFD60A'
 TABS = (('comm', _('COMMENTARY')), ('tracks', _('TRACKS')), ('cars', _('CARS')), ('liveries', _('LIVERIES')),
-        ('setups', _('SETUPS')), ('lic', _('LICENCES')))
+        ('setups', _('SETUPS')), ('lic', _('LICENCES')), ('mods', _('MY MODS')))
 SIZE = (900, 720)
 TICK_MS = 400
 LV_PAGE = 30                    # liveries shown at a time (SHOW MORE)
@@ -63,6 +63,8 @@ class Downloads:
         self._clock = {}             # key -> [time, fraction at that time, the last one]
         self._ticking = False
         self.moving = None           # the downloads on their way to another folder: {to, done, total, stop, over, error, left}
+        from .modsui import Mods
+        self.mods = Mods(app)        # how each mod in the game is, one added by hand (modsui.py)
         self.moved = None            # how the last move ended: (words, went well)
 
     # ---- what there is
@@ -96,7 +98,7 @@ class Downloads:
         'failed' | 'no' (nothing to press); button: the main button's words or None; remove, stop: can it be."""
         s = {'comm': self._comm, 'item': self._item, 'livery': self._livery, 'lic': self._licence,
              'school': self._school}[key[0]](key[1])
-        s = dict({'state': 'none', 'words': '', 'frac': None, 'button': None, 'remove': False, 'stop': False}, **s)
+        s = dict({'state': 'none', 'words': '', 'frac': None, 'button': None, 'remove': False, 'stop': False, 'dot': None}, **s)
         if key in self.queue and s['state'] not in ('busy', 'waiting'):
             s.update(state='queued', words=_('Waiting for its turn'), button=None, remove=False, stop=True)
         elif key in self.why and s['state'] in ('none', 'update'):
@@ -154,7 +156,8 @@ class Downloads:
         st = a._community_status(it)
         man = (a._community_man or {}).get(i) or {}
         size = _size((man.get('zip') or {}).get('size') or 0)
-        words = '  ·  '.join(x for x in (_(SHORT.get(st, st)), size if st in ('install', 'update') else '') if x)
+        words = '  ·  '.join(x for x in (_(SHORT.get(st, st)), size if st in ('install', 'update') else '',
+                                       _('free sign-up on %s') % it['signup'] if it.get('signup') and st in ('install', 'update') else '') if x)
         act = action(a, it, st)
         label = EXPORT_BUTTON.get(st) if act and act[0] == 'window' else act[0].rstrip(' ›') if act else None
         if st == 'installed' and it.get('install') not in ('manager', 'link'):
@@ -162,10 +165,13 @@ class Downloads:
             if miss is not None:
                 if getattr(a, '_lists_tools_busy', False) or getattr(a, '_lists_busy', False):
                     return {'state': 'busy', 'words': _('Installed') + '  ·  ' + miss}
-                return {'state': 'failed', 'remove': True, 'button': _('TRY AGAIN'), 'listfix': True,
+                return {'state': 'failed', 'remove': True, 'button': _('TRY AGAIN'), 'listfix': True, 'dot': 'bad',
                         'words': _('Installed, but not in the game yet.') + '  ' + (
                             miss or _('Close Assetto Corsa Rally: ACR Daily then adds it to the game.'))}
-            return {'state': 'ready', 'words': words, 'remove': True}
+            dot, why = self.mods.health.get(str(i)) or ('good', '')
+            fix = dot == 'bad' and bool(man) and not it.get('install')
+            return {'state': 'ready', 'words': why or words, 'remove': True, 'dot': dot, 'button': _('REPAIR') if fix else None,
+                    'repair': fix}
         return {'state': {'installed': 'ready', 'update': 'update'}.get(st, 'none' if label else 'no'), 'words': words, 'button': label}
 
     def _livery(self, ident):
@@ -277,7 +283,7 @@ class Downloads:
             if liveries.status(self.livery(ident)) == 'page':
                 a.livery_page(self.livery(ident))
                 return
-        if kind == 'item' and not self._in_line(self.item(ident)):
+        if kind == 'item' and not st.get('repair') and not self._in_line(self.item(ident)):
             return
         self.why.pop(key, None)
         if kind == 'lic' and (a.licences.batch or {}).get('lic') == ident:
@@ -789,21 +795,40 @@ class DownloadsPage:
                 'cars': _('Cars made by the community.'),
                 'lic': _('The stages of the licence tests, made on your PC from your own game. The game doesn\'t need to run for this.')}.get(tab, '')
         self.every = None
-        self.pane = None
+        self.pane = self.zone = None
         if tab == 'setups':                                  # (car setups: picked, not downloaded; setupsui.py)
             from .setupsui import SetupsPane
             for w in self.area.inner.winfo_children():
                 w.destroy()
             self.rows, self.pane = {}, SetupsPane(self)
+        elif tab == 'mods':
+            from .modsui import ModsPane
+            for w in self.area.inner.winfo_children():
+                w.destroy()
+            self.rows, self.pane = {}, ModsPane(self)
         elif tab == 'liveries':
             self._lv_head()
         else:
+            one = tk.Frame(self.head, bg=BG)
+            one.pack(fill='x')
             if tab in ('tracks', 'cars'):
-                self.every = self.L._button(self.head, _('INSTALL ALL'), lambda: self._press_all(tab))
-            tk.Label(self.head, text=note, bg=BG, fg=FG2, font=(self.font, 10), anchor='w', justify='left',
+                self.every = self.L._button(one, _('INSTALL ALL'), lambda: self._press_all(tab))
+                from .modsui import DropZone
+                self.zone = DropZone(self, self.head, small=True)
+            tk.Label(one, text=note, bg=BG, fg=FG2, font=(self.font, 10), anchor='w', justify='left',
                      wraplength=round((600 if self.every else 820) * self.k)).pack(side='left')
         self._shown = None
         self.draw()
+
+    def pick_mod(self):
+        """A mod's file picked, for who doesn't drop it."""
+        from tkinter import filedialog
+        got = filedialog.askopenfilenames(parent=self.app.root, title=_('Pick a mod'), filetypes=[
+            (_('Mods'), '*.zip *.7z *.rar *.pak *.ucas *.utoc'), (_('All files'), '*.*')])
+        if got:
+            self.d.mods.add([os.path.normpath(p) for p in got])
+            if self.tab != 'mods':
+                self.show('mods')
 
     def _press_all(self, tab):
         for key in self.d.todo(tab):
@@ -930,6 +955,13 @@ class DownloadsPage:
             self.pane.draw()
             self._foot()
             return
+        if self.zone is not None:
+            before = self.d.mods.msg, self.d.mods.busy
+            self.zone.draw()
+            if (self.d.mods.msg, self.d.mods.busy) != before:    # (one dropped: how it goes is said in MY MODS)
+                self.show('mods')
+                return
+            self.d.mods.look()
         keys, more = self.keys()
         sig = (self.tab, tuple(keys), more)
         if sig != self._shown:
@@ -1035,9 +1067,12 @@ class DownloadsPage:
         if by:
             tk.Label(mid, text=by, bg=PANEL, fg=MUTED, font=(self.font, 8), anchor='w', justify='left',
                      wraplength=round(540 * self.k)).pack(fill='x')
-        r['words'] = tk.Label(mid, text='', bg=PANEL, fg=MUTED, font=(self.font, 9), anchor='w', justify='left',
-                              wraplength=round(520 * self.k))
-        r['words'].pack(fill='x')
+        said = tk.Frame(mid, bg=PANEL)
+        said.pack(fill='x')
+        r['dot'] = tk.Label(said, text='●', bg=PANEL, bd=0, padx=0, font=(self.font, 10)) if key[0] == 'item' else None
+        r['words'] = tk.Label(said, text='', bg=PANEL, fg=MUTED, font=(self.font, 9), anchor='w', justify='left',
+                              wraplength=round(500 * self.k))
+        r['words'].pack(side='right', fill='x', expand=True)
         from .launcher import Bar
         r['bar'] = Bar(box, h=6)
         return r
@@ -1096,7 +1131,15 @@ class DownloadsPage:
                 from .communityui import _span
                 words += '  ·  ' + _('about %s left') % _span(left)
         r['words'].configure(text=words, fg={'busy': SOFT, 'waiting': WAIT, 'failed': BAD, 'ready': GOOD, 'update': WAIT,
-                                             'queued': SOFT}.get(state, MUTED))
+                                             'queued': SOFT}.get(state, MUTED) if st['dot'] in (None, 'good') else
+                             {'warn': WAIT, 'bad': BAD}[st['dot']])
+        if r.get('dot') is not None:
+            if st['dot']:
+                r['dot'].configure(fg={'good': GOOD, 'warn': WAIT, 'bad': BAD}[st['dot']])
+                if not r['dot'].winfo_manager():
+                    r['dot'].pack(side='left', padx=(0, 6), anchor='n')
+            elif r['dot'].winfo_manager():
+                r['dot'].pack_forget()
         if st['button']:
             r['go'].configure(text=st['button'])
         for w, on in ((r['go'], bool(st['button'])), (r['stop'], st['stop']), (r['out'], st['remove'])):
@@ -1125,6 +1168,8 @@ class DownloadsPage:
         x = x or {}
         own = x.get('photo') if photos.has(x.get('photo')) else None
         k = photos.fetch(x.get('image') or x.get('shot')) or own
+        if not k and x.get('stages'):                 # (no picture given: its stages')
+            k = photos.for_stage(x['stages'][0].get('stageId'))
         im = photos.thumb(r['pic'], k, w, h) if k else None
         if im is not None:
             r['pic'].configure(image=im)

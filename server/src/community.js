@@ -645,6 +645,7 @@ const balti = (id, name, subtitle, about, place, page, data, stages, zip, files)
   credits: `By Balti Racing (Balti Racing Tracks), downloaded from their Patreon. Map data (c) OpenStreetMap contributors `
     + `(ODbL); terrain: ${data}. Plants, props and materials are the game's own, from your copy of it.`,
   support: { name: 'Patreon', url: BALTI_PAGE },
+  signup: 'Patreon',                           // (its download is for their Patreon's members, a free sign-up: said before INSTALL)
   page,
   package: { version: '1', acrBuild: '26756580', zip: { ...zip, page }, files, tools: STAGE_EXPORTER.base.download },
 });
@@ -767,6 +768,7 @@ export const COMMUNITY = [
           + 'Hattori Rally\'s installer is free on his Patreon: INSTALL downloads it from there and the app does the '
           + 'rest. Built on your PC from your own copy of the game: about 10 minutes, and about '
           + '20 GB free on the game\'s drive while it builds.',
+        photo: 'portugal',                       // (until its own picture is in)
         author: 'Hattori Rally',
         location: 'Portugal',
         surface: 'Gravel',

@@ -1,0 +1,207 @@
+"""MY MODS, a tab of DOWNLOADS (22 Dec 2026), and what TRACKS and CARS show of it: how each mod in the game is (modhealth), a mod
+dropped or picked put in (addmod), a PROBLEM REPORT made (problemfile). Mods does it (in threads, tk-free); ModsPane draws."""
+import os
+import subprocess
+import threading
+import time
+import tkinter as tk
+
+from . import addmod, community, modhealth, problemfile, stagelist, stageswitch
+from .dropfiles import Drop
+from .i18n import _
+
+LOOK_S = 20.0                            # the mods looked at again at most this often while the page is open
+
+
+class Mods:
+    def __init__(self, app):
+        self.app = app
+        self.health = {}                 # item id -> (state, why)
+        self.rows = None                 # modhealth.others' (None: not looked at yet)
+        self.busy = None                 # what goes on, in words
+        self.msg = ('', True)            # how the last thing went: (words, went well)
+        self._at, self._looking, self._again = -1e9, False, False
+        self._todo = []                  # mods still to put in: [paths of one]
+
+    def _ui(self, fn, *a):
+        from .communityui import _c
+        _c().ui(self.app.root, fn, *a)
+
+    def _items(self):
+        return [x for cat in ('tracks', 'cars') for x in self.app._items(cat)]
+
+    def look(self, force=False):
+        """The mods looked at, in a thread."""
+        game = getattr(self.app, '_community_game', None)
+        if self._looking:
+            self._again = self._again or force
+            return
+        if not game or (not force and time.monotonic() - self._at < LOOK_S):
+            return
+        self._looking, items = True, self._items()
+
+        def go():
+            try:
+                self.scan(game, items)
+            finally:
+                self._at, self._looking = time.monotonic(), False
+                if self._again:
+                    self._again = False
+                    self.look(True)
+        threading.Thread(target=go, daemon=True, name='mod-health').start()
+
+    def scan(self, game, items):
+        notes, build, switch = stagelist.notes(), community.game_build(game), stageswitch.state(game)
+        by = {str(x['id']): x for x in items}
+        self.health = {k: modhealth.item(game, by[k], rec, build, switch, notes)
+                       for k, rec in community.installed(game).items() if k in by}
+        self.rows = modhealth.others(game, notes, items)
+
+    # ---- a mod put in
+    def add(self, paths):
+        """What was dropped: a track or car of the catalogue goes in as that one; else each archive or folder is a mod, the
+        loose files together one."""
+        hit = addmod.given(paths, getattr(self.app, '_community_man', None))
+        if hit:
+            self.catalogue(*hit)
+            paths = [p for p in paths if p != hit[1]]
+        loose = [p for p in paths if not os.path.isdir(p) and p.rsplit('.', 1)[-1].lower() in addmod.EXTS]
+        self._todo += [[p] for p in paths if p not in loose] + ([loose] if loose else [])
+        self._next()
+
+    def catalogue(self, ident, path):
+        """A track's or car's own download, dropped: installed from there, as its INSTALL does."""
+        man = self.app._community_man[ident]
+        community.GIVEN[man['zip']['sha256'].lower()] = path
+        d = self.app.downloads
+        name, st = d.name(('item', ident)), d.status(('item', ident))
+        if st['state'] == 'ready':
+            self.msg = (_('%s is in the game already.') % name, True)
+            return
+        d.press(('item', ident))                         # (waiting for that very zip already: it finds it by itself)
+        self.msg = (_('%s: its install goes on in TRACKS.') % name, True)
+
+    def _next(self):
+        if self.busy or not self._todo:
+            return
+        paths, game = self._todo.pop(0), getattr(self.app, '_community_game', None)
+        name = os.path.basename(os.path.normpath(paths[0]))
+        self.busy, self.msg = _('Looking at %s…') % name, ('', True)
+        mans, names = dict(getattr(self.app, '_community_man', None) or {}), {x['id']: x.get('name', x['id']) for x in self._items()}
+
+        def go():
+            err = None
+            try:
+                addmod.add(game, paths, mans, names, say=lambda w: setattr(self, 'busy', '%s: %s' % (name, w)))
+            except addmod.AddError as e:
+                err = str(e)
+            except Exception as e:
+                err = _("Couldn't put it in the game: %s") % e
+            self._ui(self._ended, err, _('%s is in the game.') % name)
+        threading.Thread(target=go, daemon=True, name='add-mod').start()
+
+    def _ended(self, err, words):
+        self.busy, self.msg = None, (err or words, err is None)
+        if err is None:
+            self.app._lists_update(force=True)           # (its stages, if it has any, in the one list)
+        self.look(True)
+        self._next()
+
+    def remove(self, ident, name):
+        from tkinter import messagebox
+        if self.busy or not messagebox.askyesno('ACR Daily', _('Take %s out of the game?') % name):
+            return
+        try:
+            addmod.remove(self.app._community_game, ident)
+            self._ended(None, _('%s is out of the game.') % name)
+        except addmod.AddError as e:
+            self.msg = (str(e), False)
+
+    def report(self):
+        if self.busy:
+            return
+        self.busy, game, items = _('Making the report…'), getattr(self.app, '_community_game', None), self._items()
+
+        def go():
+            try:
+                path = problemfile.make(game, items)
+                self.msg = (_('Saved: %s. Nothing is sent: give it to whoever helps you. Your name, Steam id and sign-in are left out.')
+                            % path, True)
+                if os.name == 'nt':
+                    subprocess.Popen('explorer /select,"%s"' % path)
+            except Exception as e:
+                self.msg = (_("Couldn't make the report: %s") % e, False)
+            self.busy = None
+            self._ui(self._next)
+        threading.Thread(target=go, daemon=True, name='problem-report').start()
+
+
+class DropZone:
+    """The box files are dropped on (a click: picked instead). small: one line, over TRACKS and CARS."""
+
+    def __init__(self, page, parent, small=False):
+        from .downloads import ACC, LINE2, PANEL, SOFT
+        self.page = page
+        words = _('Got a mod as a file? Drop it here, or click to pick it.') if small else \
+            _('Drop a mod here, or click to pick it') + '\n' + _('a .zip, .7z or .rar, or its .pak, .ucas and .utoc files')
+        # (a canvas: a label is a Windows button to Tk, whose window it takes over itself; the two took the app down
+        # together as the page closed)
+        c = self.l = tk.Canvas(parent, bg=PANEL, cursor='hand2', highlightthickness=1, highlightbackground=LINE2, bd=0,
+                               height=round((32 if small else 76) * page.k), width=100)
+        t = c.create_text(0, 0, text=words, fill=SOFT, font=(page.font, 10), justify='center')
+        c.bind('<Configure>', lambda e: (c.coords(t, e.width / 2, e.height / 2), c.itemconfigure(t, width=max(80, e.width - 24))))
+        c.pack(fill='x', pady=(8, 0))
+        c.bind('<Button-1>', lambda _e: page.pick_mod())
+        c.bind('<Enter>', lambda _e: c.configure(highlightbackground=ACC))
+        c.bind('<Leave>', lambda _e: c.configure(highlightbackground=LINE2))
+        self.drop = Drop(c)
+
+    def draw(self):
+        for paths in self.drop.take():
+            self.page.d.mods.add(paths)
+
+
+class ModsPane:
+    def __init__(self, page):
+        from .downloads import BG, FG2
+        self.page, self.mods, self._shown = page, page.d.mods, None
+        one = tk.Frame(page.head, bg=BG)
+        one.pack(fill='x')
+        tk.Label(one, bg=BG, fg=FG2, font=(page.font, 10), anchor='w', justify='left', wraplength=round(640 * page.k), text=_(
+            "The other mods in the game's folder, and how each one is. TRACKS and CARS have their own dots.")).pack(side='left')
+        page.L._button(one, _('PROBLEM REPORT'), self.mods.report, size=10).pack(side='right')
+        self.zone = DropZone(page, page.head)
+        self.said = tk.Label(page.head, bg=BG, font=(page.font, 10), anchor='w', justify='left', wraplength=round(820 * page.k))
+        self.said.pack(fill='x', pady=(8, 0))
+
+    def draw(self):
+        from .downloads import BAD, BG, FG2, GOOD, MUTED, PANEL, SOFT, WAIT, WHITE, _size
+        m, page = self.mods, self.page
+        self.zone.draw()
+        m.look()
+        words, well = (m.busy, None) if m.busy else m.msg
+        self.said.configure(text=words, fg=SOFT if well is None else GOOD if well else BAD)
+        sig = None if m.rows is None else [tuple(x[k] for k in ('key', 'name', 'size', 'state', 'why', 'added')) for x in m.rows]
+        if sig == self._shown and self._shown is not None:
+            return
+        self._shown, inner = sig, page.area.inner
+        for w in inner.winfo_children():
+            w.destroy()
+        if not m.rows:
+            tk.Label(inner, bg=BG, fg=MUTED, font=(page.font, 11), anchor='w', text=_('Loading…') if m.rows is None else _(
+                'No other mods in the game.')).pack(fill='x', pady=20)
+            return
+        for x in m.rows:
+            box = tk.Frame(inner, bg=PANEL)
+            box.pack(fill='x', pady=(0, 8), padx=(0, 6))
+            colour = {'good': GOOD, 'warn': WAIT, 'bad': BAD}[x['state']]
+            tk.Label(box, text='●', bg=PANEL, fg=colour, font=(page.font, 13)).pack(side='left', padx=(14, 0))
+            if x['added']:
+                page.L._button(box, '✕', lambda x=x: m.remove(x['added'], x['name']), size=10).pack(side='right', padx=14)
+            mid = tk.Frame(box, bg=PANEL)
+            mid.pack(side='left', fill='x', expand=True, padx=12, pady=8)
+            tk.Label(mid, text=x['name'], bg=PANEL, fg=WHITE, font=(page.cond, 13), anchor='w').pack(fill='x')
+            about = '  ·  '.join(w for w in (_size(x['size']), _('Added here') if x['added'] else _('Not put in by ACR Daily')) if w)
+            tk.Label(mid, text=about, bg=PANEL, fg=FG2, font=(page.font, 9), anchor='w').pack(fill='x')
+            tk.Label(mid, text=x['why'] or _('No problem found.'), bg=PANEL, fg=colour if x['why'] else MUTED, font=(page.font, 9),
+                     anchor='w', justify='left', wraplength=round(680 * page.k)).pack(fill='x')

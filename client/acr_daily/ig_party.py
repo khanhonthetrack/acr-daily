@@ -101,7 +101,7 @@ def _stage_of(ig, what):
 
 def _picture(ig, what, w, h):
     ch = _stage_of(ig, what) or {}
-    photo = picture(photos.for_rally(ch.get('rally')) or {'cp': 'codriver', 'ss1': 'dailies', 'ss2': 'dailies'}.get(what, 'tt'), w, h)
+    photo = picture(photos.for_stage(ch) or {'cp': 'codriver', 'ss1': 'dailies', 'ss2': 'dailies'}.get(what, 'tt'), w, h)
     return banner(ch.get('stageId'), w, h, photo)
 
 
@@ -229,7 +229,7 @@ def _rally(ig, p, d):
         go = (primary(tab_id(TAB, 'turncar'), _('PICK A CAR  ›')) if (t or {}).get('needsCar') else
               primary(tab_id(TAB, 'start'), _('ONE MOMENT…') if wait else _('START  ›')))
         h = HERO_H
-        pic = banner(stage.get('stageId'), W, h, picture(photos.for_rally(stage.get('rally')) or 'community', W, h))
+        pic = banner(stage.get('stageId'), W, h, picture(photos.for_stage(stage) or 'community', W, h))
         top = _over(pic, W, h, row(kicker(place, fg=COLOUR, va='c'), sp(fill=1), chip(_('SERVICE: A REPAIRED CAR'), bg=GOOD, fg=BG) if stage.get('service') else None, va='c'),
                     sp(h=1, fill=1), txt(_("%s'S TURN") % str((t or {}).get('name') or '?').upper(), 48, 'bold', WHITE, sh=True),
                     row(go, sp(12), quiet(tab_id(TAB, 'skip'), _('LAST CHANCE: SKIP = DNF') if (t or {}).get('skipped') else _('SKIP TURN'), bg=PANEL), sp(16),

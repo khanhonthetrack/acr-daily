@@ -47,6 +47,21 @@ Every download is checked against its SHA-256 before anything is copied. The gam
 takes out exactly that. INSTALL ALL, over the TRACKS list (the app's DOWNLOADS), puts in every track you don't have, one after another,
 after one question.
 
+A track whose maker asks for an account (Balti Racing: a free Patreon sign-up) has `signup` in the catalogue: its row says
+so before INSTALL.
+
+### Mods of your own, and how each one is
+
+DOWNLOADS › MY MODS lists the other mods in the game's folder. A .zip, .7z or .rar, a folder, or a mod's .pak, .ucas and .utoc
+files dropped there (or picked) go into `~mods` with the game closed (`addmod.py`, `dropfiles.py`): only those files, nothing
+in an archive is run, a file already there is never written over, and `~mods\ACRDaily-added.json` lists them so ✕ takes out
+exactly that. The zip of a track in the catalogue goes in as that track, wherever it was downloaded to.
+
+Each mod there, and each track and car the app put in, has a dot (`modhealth.py`): red for files missing, empty or damaged, or a
+stage list the game's version can't read; yellow for one that is hidden, clashes with another or names parts that aren't
+there; green otherwise. PROBLEM REPORT (`problemfile.py`) saves a .zip with the mods, their dots and the logs; the player's
+name, Steam id, sign-in and Windows user are taken out, and it's never sent.
+
 ### One stage list for all of them
 
 The game lists its stages in nine data tables (levels, tracks, variants, locations, their pictures, the Rally Weekend
@@ -59,6 +74,10 @@ It's built on the PC with retoc, UaTool and the game's mappings (Sando Rally's t
 copy of his Stage Export Tool, checked by SHA-256, if they aren't already there), and rebuilt whenever a set is added,
 removed or rebuilt. Sets that only come with Free Practice (the overtake.gg ones) are opened to the offline Rally
 Weekend in it, with three calendars per location. `client/acr_daily/stagelist.py`, `stagecalendars.py`.
+
+Before it goes in, the new list is read back and compared with what was meant to be in it; if they differ, the one before stays.
+A set whose tables can't be read is left out and the others go in. Tables laid out for an older game version are read with
+that version's mappings and written the way the game has them now.
 
 When the list can't be made (a game build whose tables the mappings don't read yet), the app shows one set at a time
 instead, renaming the others' files so the game skips them (`stageswitch.py`). Nothing is deleted or rebuilt for a

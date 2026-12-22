@@ -536,7 +536,10 @@ class LeaguesUI:
         """An event card's picture: {'banner': its league's banner (its cup's), as its admins put it on the website} once
         it is here, else {'photo': the rally's photo} (until then, or if there is none)."""
         b = self.banner_key(ev.get('leagueBanner'), lambda: self.league_view and self._render_leagues())
-        return {'banner': b} if b else {'photo': photos.for_rally(ev.get('rally'))}
+        if b:
+            return {'banner': b}
+        first = next((s for s in ev.get('stages') or [] if isinstance(s, dict) and s.get('stageId')), {})   # (not hidden)
+        return {'photo': photos.for_stage(first.get('stageId'), ev.get('rally') or first.get('rally'))}
 
     def _status_line(self, ev, now):
         """Where I am in an event, in a line: -> (text, colour)."""

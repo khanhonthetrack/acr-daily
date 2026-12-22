@@ -11,6 +11,7 @@ one its admins put on the website) is fetched by its address (fetch): its key is
 import io
 import json
 import os
+import re
 import threading
 import urllib.request
 from collections import OrderedDict
@@ -50,15 +51,37 @@ def meta():
 def for_rally(rally):
     """A rally's photo key ('Monte Carlo' -> 'monte-carlo'), or None for one without a photo. An event across several
     places ('Sweden · Alsace · Greece', the server's PLACES_SEP): the first place's (the preseason's had none, 21 Dec 2026)."""
-    first = (rally or '').split(' · ')[0]
-    key = first.strip().lower().replace(' ', '-')
+    first = str(rally or '').split(' · ')[0]
+    key = re.sub('[’‘`´]', "'", first).strip().lower().replace(' ', '-')
     key = RALLY_ALIAS.get(key, key)
     return key if key in meta() else None
 
 
+def for_stage(stage, rally=None):
+    """A stage's photo key: its own when it has one (a community stage's, by its id: STAGE_PHOTOS), else its rally's.
+    stage: a daily's, a time trial's or an event's stage (its stageId and rally), or a stage id (rally: its rally)."""
+    if isinstance(stage, dict):
+        stage, rally = stage.get('stageId'), stage.get('rally') or rally
+    own = next((key for start, key in STAGE_PHOTOS if str(stage or '').startswith(start)), None)
+    return own if own in meta() else for_rally(rally)
+
+
 # (a rally whose photo has another key: Sweden's are numbered, sweden-2 to -5; sweden-3 leads ig_careerpages'. Until
 # 21 Dec 2026 every Sweden event's card had none)
-RALLY_ALIAS = {'sweden': 'sweden-3'}
+# (the community stages' places, 22 Dec 2026: an event on them had no picture; a place with several sets: one of them)
+RALLY_ALIAS = {'sweden': 'sweden-3', 'finland': 'balti-ouninpohja', 'world:-finland': 'balti-ouninpohja',
+               'world:-portugal': 'balti-fafe', 'costa-brava': 'spain', 'costa-brava-rally': 'spain',
+               'thiérache': 'thierache', "côte-d'opale": 'neyte-frencq-widehem', 'rallye-du-touquet': 'seby31-crequy',
+               'chile': 'community',                    # (Sando's BioBio: no photo of it yet, the community's own)
+               'janvi-stages': 'janvi-demo', 'janvi': 'janvi-demo'}
+# the community stages' own photos: (how their stage ids start, the photo), the first that fits
+STAGE_PHOTOS = (('RSFafeFade', 'balti-fafe'), ('RSOuninpohjaFade', 'balti-ouninpohja'), ('RsgLaukaa', 'lari-laukaa'),
+                ('FrencqWidehem', 'neyte-frencq-widehem'), ('CamiersLongvilliers', 'neyte-camiers-longvilliers'),
+                ('BernieullesRollez', 'neyte-bernieulles-rollez'), ('Crequy', 'seby31-crequy'),
+                ('Fafe', 'janvi-demo'), ('Bassacutena', 'janvi-demo'), ('Bessenay', 'janvi-demo'), ('Ouninpohja', 'janvi-demo'),
+                ('AcrXsThi04', 'thierache'), ('AcrXsThi', 'chemin-erables'), ('AcrXsLn', 'london'), ('AcrXsPt', 'portugal'), ('SandoChl', 'community'),
+                ('WrcgTossa', 'spain'), ('WrcgEs', 'spain'), ('WrcgFr', 'corsica'), ('WrcgGr', 'greece'), ('WrcgIt', 'italy'),
+                ('WrcgKe', 'kenya'), ('WrcgMx', 'mexico'), ('WrcgDe', 'germany'), ('WrcgPt', 'portugal'), ('WrcgSe', 'livigno'))
 
 
 def credits():

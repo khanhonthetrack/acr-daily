@@ -2645,7 +2645,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         ch, j = d['ch'], d.get('judge')
         km = '%.1f KM' % (ch['lengthM'] / 1000) if ch.get('lengthM') else ''
         return {'active': slot == self.active, 'lock': ('SS%d' % slot, i18n.data(ch.get('rally') or '').upper()),
-                'photo': photos.for_rally(ch.get('rally')), 'bottom': True,
+                'photo': photos.for_stage(ch), 'bottom': True,
                 'chips': [x for x in (km, i18n.data(ch.get('surface') or '').upper()) if x], 'title': stage_name(ch).upper(),
                 'lines': [(ch.get('car', '') + ('  ·  %s' % ch['carClass'] if ch.get('carClass') else ''), 'sub'),
                           (' · '.join(x for x in (conditions(ch), set_by(ch)) if x), 'info')],

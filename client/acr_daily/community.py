@@ -368,12 +368,22 @@ def download_places(depth=2):
     return out
 
 
+GIVEN = {}                               # a zip the player dropped on DOWNLOADS (modsui.py): {its SHA-256: its path}
+
+
 def find_page_download(man, places=None):
     """A zip downloaded by the player from its page (manifest zip 'page': a host only a browser downloads from, as
     file.kiwi): where downloads go (download_places: Downloads, Desktop, Documents, the browsers' download folders and
     the folders right in them), a file of exactly its size and SHA-256, whatever the browser named it (also a download
     Chrome or Edge keeps as 'Unconfirmed 123.crdownload' until the player says Keep). -> its path, or None."""
     size, want = int(man['zip'].get('size') or 0), man['zip']['sha256'].lower()
+    given = GIVEN.get(want)
+    if given and os.path.isfile(given):                      # (dropped: its size and sum checked then, and here again)
+        try:
+            if _file_sha(given) == want:
+                return given
+        except OSError:
+            pass
     roots = places if places is not None else download_places()
     for root, depth in roots:
         stack = [(root, 0)]
@@ -425,6 +435,10 @@ def download(man, progress=None, cancel=None, timeout=60):
     want, size = man['zip']['sha256'].lower(), int(man['zip'].get('size') or 0)
     if os.path.isfile(path) and _file_sha(path) == want:
         return path
+    if want in GIVEN and not man['zip'].get('page'):
+        found = find_page_download(man, places=[])
+        if found:
+            return found
     if man['zip'].get('page') and not man['zip'].get('url'):    # (only a browser downloads it: the player does)
         found = find_page_download(man)
         if found:

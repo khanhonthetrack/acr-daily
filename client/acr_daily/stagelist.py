@@ -14,6 +14,12 @@ Stage Export Tool or Sando's stage download), from the game's own files and the 
 nothing of any set is changed (their files stay where they are, only read), and it never leaves the PC. A set
 added, taken out or made again makes it stale (signature): it is made again, or taken out when it can't be.
 
+Before it goes in it is read back from the container just packed, and every table must hold the rows put in it (_check);
+the one in the game before, made from the same sets, stays until then (_swap). A set whose tables can't be read is left
+out and the others go in (notes: said on its row in DOWNLOADS). One made for an older build of the game, its tables laid
+out as they were then, is read with that build's mappings and its rows written as the game has them now (_convert): its
+author's files are never changed.
+
 The sets whose own tables keep their tracks to Free Practice and bring no Rally Weekend calendar (OPEN: the overtake.gg
 ones) are opened to the offline Rally Weekend in it, with three calendars for each of their locations, as
 stagecalendars.py does for Stage Exporter's and Tossa's: events and time trials set a Rally Weekend up on them
@@ -22,9 +28,11 @@ stagecalendars.py does for Stage Exporter's and Tossa's: events and time trials 
 import copy
 import json
 import os
+import queue
 import re
 import shutil
 import subprocess
+from concurrent.futures import ThreadPoolExecutor
 
 from . import dlfolder, settings
 
@@ -64,6 +72,7 @@ SETTING = 'stageList'                            # settings: the containers the 
 # ACR Extra Stages' too.)
 FIRST = ('acrdaily', 'lousa', 'oxmod', 'uzuschool')
 WORK = 'ACRDaily-build'
+READERS = max(1, min(4, (os.cpu_count() or 2) // 2))   # tables read at once (UaTool, one core each: half the PC's at most)
 _STOCK = re.compile(r'^(global|pakchunk\d+(optional)?-windows)$', re.I)
 # ACR Remixer's tables (remix.py, REMIX): written by its install from the copy of the tables that wins in ~mods then (its
 # 0.4.3 reads ~mods in name order: Oxmod's zz_acrxs_oxmod_registry_P, or ours), with its stages' rows added. A copy, so
@@ -95,6 +104,7 @@ OPEN = {'neyte': 'Stages by Neyte (overtake.gg).', 'crequy': 'Stage by Seby31 (o
 # our list's, made from its tracks (OWN_TRACKS).
 OWN_TRACKS = 'Database/Rsg/DT_TracksRsg'
 OWN_FILTERS = ('Database/Rsg/',)
+NOTES = 'listNotes'                              # settings: what notes() says
 LOCATIONS = 'listLocations'                      # settings: {stage id: its calendars' key} (rallyweekend.location_preset)
 CALENDARS = 'Database/Main/Common/DT_RallyWeekendCalendarPreset'
 TRACKS = 'Database/Main/TrackSelection/DT_Tracks'
@@ -427,7 +437,7 @@ def remove(game):
             except OSError:
                 pass
     s = settings.load()
-    if [s.pop(k, None) for k in (SETTING, LOCATIONS)] != [None, None]:   # (its calendars gone with it)
+    if [s.pop(k, None) for k in (SETTING, LOCATIONS, NOTES)] != [None] * 3:   # (its calendars gone with it)
         settings.save(s)
     return gone
 
@@ -453,9 +463,29 @@ def tools(tool=None, game=None):
         t = {'retoc': os.path.join(b, 'retoc', 'retoc.exe'), 'uatool': os.path.join(b, 'uatool', 'UaTool.exe'),
              'usmap': os.path.join(b, 'acr_stage.usmap')}
         if all(os.path.isfile(p) for p in t.values()):
-            t['usmap'] = mappings(game) or t['usmap']
+            his = t['usmap']
+            t['usmap'] = mappings(game) or his
+            # (the other builds' too: a set made for one of them is read with its own, _convert)
+            t['older'] = [p for p in dict.fromkeys([his] + _all_mappings() + [os.path.join(x, 'acr_stage.usmap') for x in places])
+                          if p != t['usmap'] and os.path.isfile(p)]
             return t
     return None
+
+
+def _all_mappings():
+    """Every build's mappings in the app, the newest first."""
+    try:
+        return [os.path.join(MAPPINGS, n) for n in sorted(os.listdir(MAPPINGS), reverse=True) if n.endswith('.usmap')]
+    except OSError:
+        return []
+
+
+def notes():
+    """What the last list made said of the sets: {'left': {set: why it was left out}, 'gaps': {set: [stages of it that
+    name something not there]}, 'converted': [sets made for an older build of the game]}."""
+    n = settings.load().get(NOTES)
+    n = n if isinstance(n, dict) else {}
+    return {'left': n.get('left') or {}, 'gaps': n.get('gaps') or {}, 'converted': n.get('converted') or []}
 
 
 # ---------------------------------------------------------------------- the tables put together (UaTool's JSON)
@@ -520,12 +550,79 @@ def _union(old, new, prop):
     return out
 
 
-def merge(stock, theirs):
+def _shape(rows):
+    """The properties a table's rows have, each by its path of names (a list's entries, named by number, as one)."""
+    out = set()
+
+    def walk(v, at):
+        if isinstance(v, list):
+            for e in v:
+                if isinstance(e, dict) and 'Name' in e:
+                    here = at + ('#' if str(e['Name']).isdigit() else e['Name'],)
+                    out.add(here)
+                    walk(e.get('Value'), here)
+    for r in rows:
+        walk(r.get('Value'), ())
+    return out
+
+
+def _convert(asset, stock):
+    """A set's table read with an older build's mappings, its rows as the game's table (stock) has them now: what the
+    game's rows don't have any more goes; what they have and it hasn't is the game's default. -> asset."""
+    shape = _shape(_rows(stock))
+
+    def fit(v, at):
+        if not isinstance(v, list):
+            return
+        keep = []
+        for e in v:
+            if isinstance(e, dict) and 'Name' in e:
+                here = at + ('#' if str(e['Name']).isdigit() else e['Name'],)
+                if here not in shape and here[-1] != '#':
+                    continue
+                if here in shape:
+                    fit(e.get('Value'), here)
+            keep.append(e)
+        v[:] = keep
+    for r in _rows(asset):
+        fit(r.get('Value'), ())
+    return asset
+
+
+def _foreign(stock, asset, new_only=False):
+    """The first row of a set's copy that can't go into the game's: it refers to an import, and its copy's imports
+    aren't the game's. None: they all can."""
+    if _same(asset.get('Imports'), stock.get('Imports')):
+        return None
+    base = {r['Name']: r for r in _rows(stock)}
+    return next((r['Name'] for r in _rows(asset) if _imports_used(r) and not (
+        r['Name'] in base and (new_only or _same(r, base[r['Name']])))), None)
+
+
+def gaps(tables, brought):
+    """The sets' tracks that name a stage or a place none of the tables has (tables: {DT_ table: its rows' names},
+    brought: DT_Tracks' merge's, tracks: its rows): {set: [track]}. Picked in the game's menu, one shows nothing."""
+    from . import stagecalendars as sc
+    out = {}
+    for who, names in brought.items():
+        for r in tables['rows']:
+            if r['Name'] not in names:
+                continue
+            loc = sc._prop(r, 'Location')
+            place = sc._ref(loc)[1] if loc is not None and isinstance(loc.get('Value'), list) else None
+            stages = [sc._ref(v)[1] for v in (sc._prop(r, 'Variants') or {}).get('Value') or []]
+            if (place and place not in tables['places']) or any(v and v not in tables['variants'] for v in stages):
+                out.setdefault(who, []).append(r['Name'])
+    return out
+
+
+def merge(stock, theirs, converted=()):
     """The game's table (stock, UaTool's JSON) with the rows each set adds or changes (theirs: [(the set's name, its
     copy)], in the order the game loads them: a later one wins a row both have). A row brought that refers to an
     import needs its copy's imports to be the game's (the sets' rows name their pictures by path and their texts'
     string tables by key: none does so far; a copy read on its own can't name an import of another package of the
-    game's, which reads back as /Engine/UnknownPackage). -> (the table, {set: [rows it brought]}, [rows two sets both
+    game's, which reads back as /Engine/UnknownPackage). converted: the sets made for an older build (_convert): the
+    game's own rows stay the game's, a location's list with their stages added. -> (the table, {set: [rows it brought]}, [rows two sets both
     have, the later one's kept])."""
     base = {r['Name']: r for r in _rows(stock)}
     rows = _rows(stock)
@@ -537,6 +634,16 @@ def merge(stock, theirs):
             name = r['Name']
             if name in base and _same(r, base[name]):
                 continue                                 # (the game's own row, as it is)
+            if name in base and who in converted:
+                at = next(i for i, x in enumerate(rows) if x['Name'] == name)
+                for prop in union:
+                    both = _union(rows[at], r, prop)
+                    have = next((p for p in rows[at].get('Value') or [] if p.get('Name') == prop), None)
+                    more = next((p for p in both.get('Value') or [] if p.get('Name') == prop), None)
+                    if have is not None and more is not None:
+                        rows[at] = copy.deepcopy(rows[at])
+                        next(p for p in rows[at]['Value'] if p.get('Name') == prop)['Value'] = more['Value']
+                continue
             if name in base and who in NEW_ONLY:
                 continue                                 # (the game's row as another build had it: the game's stays)
             if not same and _imports_used(r):
@@ -744,19 +851,62 @@ def _read(t, run, game, stems, out, filters=FILTERS):
             'reading %s' % os.path.basename(stems[0]))
 
 
+def _check(t, run, game, stem, wants, load, ahead, out):
+    """The list just packed (stem), read back: every table (wants: {table: its rows' names}) with the rows put in it.
+    Raises ListError('build')."""
+    _read(t, run, game, [stem], out)
+    ahead([(out, table, 'check-%d' % k) for k, table in enumerate(wants)])
+    for k, (table, names) in enumerate(wants.items()):
+        name = table.rsplit('/', 1)[-1]
+        got = load(out, table, 'check-%d' % k)
+        have = [r['Name'] for r in _rows(got)] if got is not None else []
+        if have != names:
+            raise ListError('build', 'the list made has %d of the %d rows of %s' % (len(set(have) & set(names)), len(names), name))
+
+
+def _swap(out, mods, work):
+    """The list made (its files in out) in ~mods in place of the one there, which comes back if they can't all go in.
+    The .utoc last in and first out: a list half there is no list (present)."""
+    kept, put = [], []
+    order = ('utoc', 'ucas', 'pak')
+    try:
+        for x in order:
+            p, k = os.path.join(mods, NAME + '.' + x), os.path.join(work, 'before.' + x)
+            if os.path.isfile(p):
+                shutil.move(p, k)
+                kept.append((k, p))
+        for x in reversed(order):
+            p = os.path.join(mods, NAME + '.' + x)
+            put.append(p)
+            shutil.move(os.path.join(out, NAME + '.' + x), p)
+    except OSError:
+        for p in put:
+            try:
+                os.remove(p)
+            except OSError:
+                pass
+        for k, p in reversed(kept):
+            shutil.move(k, p)
+        raise
+
+
 def build(game, tool=None, run=None):
     """The list made for the sets in the game now and put in ~mods (None: fewer than two sets, and any list of ours
     taken out). -> {set: number of rows it brought}. Raises ListError ('tools', 'build'): then no list of ours is
-    left in the game."""
+    left in the game, save one made from these very sets before (still right: a forced remake that failed)."""
     run = run or _run
     if run is _run and _game_running():                  # (never under a running game: it read the old list as it
         raise ListError('running', 'the game is running')   # started, and runs with it; the tests' run fakes skip this)
-    remove(game)                                         # (ours out first: the sets' copies are read as they are)
-    found = carriers(game)
+    found = carriers(game)                               # (never ours: the sets' copies are read as they are)
+    same = present(game) and not stale(game)
+    if not same:
+        remove(game)                                     # (made from other sets: it may name stages not there)
     if not needed(game, found):
+        remove(game)
         return None
     t = tools(tool, game)
     if not t:
+        remove(game)
         raise ListError('tools', "Sando's tools aren't on this PC")
     work = work_dir(game)
     shutil.rmtree(work, ignore_errors=True)
@@ -766,56 +916,133 @@ def build(game, tool=None, run=None):
         if not stock:
             raise ListError('build', "the game's stage list isn't where it should be")
         _read(t, run, game, stock, os.path.join(work, 'stock'))
-        legacy = []
+        legacy, left, converted = [], {}, set()
         found = _listed(found)                           # (ACR Remixer's above ours: left out, remixer_above)
         found = sorted(found, key=lambda x: FIRST.index(group_of(x[0])) if group_of(x[0]) in FIRST else len(FIRST))
         for i, (stem, _have) in enumerate(found):
             out = os.path.join(work, 'c%d' % i)
-            _read(t, run, game, [stem], out)
+            try:
+                _read(t, run, game, [stem], out)
+            except (ListError, subprocess.SubprocessError) as e:
+                left[group_of(stem)] = str(e)
+                continue
             legacy.append((group_of(stem), out, bool(REMIXER.match(os.path.basename(stem)))))
 
-        def load(root, table, key):
+        spare = queue.Queue()                            # (UaTool holds its mappings to itself: a copy each reader)
+        for n in range(READERS):
+            d = os.path.join(work, 'maps', str(n))
+            os.makedirs(d)
+            shutil.copy2(t['usmap'], d)
+            spare.put(os.path.join(d, os.path.basename(t['usmap'])))
+        ready = {}                                       # key -> a table read ahead (ahead), or why it couldn't be
+
+        def ahead(jobs):
+            def one(job):
+                mine = spare.get()
+                try:
+                    ready[job[2]] = load(*job, mine)
+                except Exception as e:                   # (raised where it is asked for: load)
+                    ready[job[2]] = e
+                finally:
+                    spare.put(mine)
+            with ThreadPoolExecutor(READERS) as ex:
+                list(ex.map(one, jobs))
+
+        def load(root, table, key, usmap=None):
+            if key in ready:
+                got = ready.pop(key)
+                if isinstance(got, Exception):
+                    raise got
+                return got
             src = os.path.join(root, 'acr', 'Content', 'Data', *table.split('/')) + '.uasset'
             if not os.path.isfile(src):
                 return None
             dst = os.path.join(work, 'json', key + '.json')
             os.makedirs(os.path.dirname(dst), exist_ok=True)
-            run([t['uatool'], 'dumpjson', src, t['usmap'], dst], 'reading %s' % table.rsplit('/', 1)[-1])
+            run([t['uatool'], 'dumpjson', src, usmap or t['usmap'], dst], 'reading %s' % table.rsplit('/', 1)[-1])
             with open(dst, encoding='utf-8') as f:
                 return json.load(f)
+
+        def theirs_of(root, table, key, base):
+            """A set's copy of a table -> (it, or None; whether it was an older build's, converted)."""
+            why = None
+            for n, usmap in enumerate([t['usmap']] + t.get('older', [])):
+                try:
+                    j = load(root, table, '%s-%d' % (key, n), usmap)
+                    if j is None:
+                        return None, False
+                    _rows(j)
+                    return (_convert(j, base), True) if n else (j, False)
+                except (ListError, OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as e:
+                    why = why or e
+            raise ListError('build', str(why))
+
+        # every set's tables read first: one that can't be is left out whole, the others go on
+        bases, copies = {}, {}
+        ahead([(root, table, 'c%d-%d-0' % (i, k)) for i, (_w, root, _r) in enumerate(legacy) for k, table in enumerate(TABLES)]
+              + [(os.path.join(work, 'stock'), table, 'stock-%d' % k) for k, table in enumerate(TABLES)
+                 if any(table in have for _s, have in found)])
+        for i, (who, root, remixer) in enumerate(legacy):
+            mine = {}
+            try:
+                for k, table in enumerate(TABLES):
+                    if not os.path.isfile(os.path.join(root, 'acr', 'Content', 'Data', *table.split('/')) + '.uasset'):
+                        continue
+                    if k not in bases:
+                        bases[k] = load(os.path.join(work, 'stock'), table, 'stock-%d' % k)
+                    if bases[k] is None:                 # (the game's own: nothing can be made without it)
+                        raise ListError('stock', "the game's %s isn't where it should be" % table.rsplit('/', 1)[-1])
+                    mine[k], old = theirs_of(root, table, 'c%d-%d' % (i, k), bases[k])
+                    if old:
+                        converted.add(who)
+                    bad = _foreign(bases[k], mine[k], who in NEW_ONLY or old)
+                    if bad:
+                        raise ListError('build', "%s's %s refers to other packages" % (bad, table.rsplit('/', 1)[-1]))
+            except ListError as e:
+                if e.kind == 'stock':
+                    raise ListError('build', e.detail)
+                left[who] = str(e)
+                continue
+            copies[i] = mine
+        if legacy and not copies or found and not legacy:
+            raise ListError('build', ' / '.join(left.values()))
 
         mod, counts, whole = os.path.join(work, 'mod'), {}, remixed_in_game(game)
         opened, owner, places, keys = {}, {}, None, {}
         for i, stem in enumerate(own_db(game)):          # (a stage list of its own: its tracks read, for its calendars)
             out, who = os.path.join(work, 'own%d' % i), group_of(stem)
-            _read(t, run, game, [stem], out, OWN_FILTERS)
-            own = load(out, OWN_TRACKS, 'own%d' % i)
-            if own is None:
-                raise ListError('build', "%s's own tracks aren't where they should be" % who)
-            _open(opened, owner, open_sets(own, {who: [r['Name'] for r in _rows(own)]}))
+            try:
+                _read(t, run, game, [stem], out, OWN_FILTERS)
+                own = load(out, OWN_TRACKS, 'own%d' % i)
+                if own is None:
+                    raise ListError('build', "%s's own tracks aren't where they should be" % who)
+                _open(opened, owner, open_sets(own, {who: [r['Name'] for r in _rows(own)]}))
+            except (ListError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as e:
+                left[who] = str(e)
+        wants, tracks, variants = {}, None, None
         # (the calendars last: the OPEN sets' tracks and locations, merged first, say what theirs hold)
         for k in sorted(range(len(TABLES)), key=lambda i: TABLES[i] == CALENDARS):
             table = TABLES[k]
-            theirs = []
-            for i, (who, root, remixer) in enumerate(legacy):
-                j = load(root, table, 'c%d-%d' % (i, k))
-                if j is not None:
-                    theirs.append((who, j, remixer))
+            theirs = [(legacy[i][0], mine[k], legacy[i][2]) for i, mine in copies.items() if k in mine]
             if not theirs and not (table == CALENDARS and opened):
                 continue
-            base = load(os.path.join(work, 'stock'), table, 'stock-%d' % k)
+            base = bases.get(k) or load(os.path.join(work, 'stock'), table, 'stock-%d' % k)
             if base is None:
                 raise ListError('build', "the game's %s isn't where it should be" % table.rsplit('/', 1)[-1])
             theirs = [(who, remixer_rows(j, base, whole) if remixer else j) for who, j, remixer in theirs]
-            merged, brought, _clash = merge(base, theirs)
+            merged, brought, _clash = merge(base, theirs, converted)
             for who, names in brought.items():
                 counts[who] = counts.get(who, 0) + len(names)
             if table == TRACKS:
                 _open(opened, owner, open_sets(merged, brought))
+                tracks = (_rows(merged), brought)
+            elif table.endswith('/DT_TracksVariants'):
+                variants = {r['Name'] for r in _rows(merged)}
             elif table == PLACES:
                 places = merged
             elif table == CALENDARS and opened:
                 keys = open_calendars(merged, opened, owner, places)
+            wants[table] = [r['Name'] for r in _rows(merged)]
             jp = os.path.join(work, 'json', 'merged-%d.json' % k)
             with open(jp, 'w', encoding='utf-8') as f:
                 json.dump(merged, f)
@@ -825,13 +1052,21 @@ def build(game, tool=None, run=None):
         out = os.path.join(work, 'out')
         os.makedirs(out)
         run([t['retoc'], 'to-zen', '--no-parallel', '--version', 'UE5_6', mod, os.path.join(out, NAME + '.utoc')], 'packing')
+        _check(t, run, game, os.path.join(out, NAME), wants, load, ahead, os.path.join(work, 'check'))
         mods = os.path.join(_paks(game), '~mods')
         os.makedirs(mods, exist_ok=True)
         if run is _run and _game_running():              # (the game started meanwhile: the list left out, made again
             raise ListError('running', 'the game started')   # with the game closed; it never changes under the game)
-        for x in EXTS:
-            shutil.move(os.path.join(out, NAME + '.' + x), os.path.join(mods, NAME + '.' + x))
+        _swap(out, mods, work)
+        same = False                                     # (the one before is gone: its settings are written now)
+        holes = gaps({'rows': tracks[0], 'variants': variants, 'places': {r['Name'] for r in _rows(places)}}, tracks[1]) \
+            if tracks and variants is not None and places else {}
         s = settings.load()
+        said = {k: v for k, v in (('left', left), ('gaps', holes), ('converted', sorted(converted - set(left)))) if v}
+        if said:
+            s[NOTES] = said
+        else:
+            s.pop(NOTES, None)
         s[SETTING] = sig
         if keys:
             s[LOCATIONS] = keys
@@ -840,10 +1075,12 @@ def build(game, tool=None, run=None):
         settings.save(s)
         return counts
     except ListError:
-        remove(game)
+        if not same:
+            remove(game)
         raise
     except (OSError, ValueError, KeyError, TypeError, StopIteration, subprocess.SubprocessError) as e:
-        remove(game)
+        if not same or not present(game):
+            remove(game)
         raise ListError('build', str(e))
     finally:
         shutil.rmtree(work, ignore_errors=True)

@@ -4,10 +4,10 @@ opens it over the pages; START does what DRIVE did before (its questions, the st
 
     ig.prep = {'kind': 'daily' | 'tt' | 'event', 'key': the slot or the event's id}
 """
-from . import gear, i18n, settings
+from . import gear, i18n, photos, settings
 from .i18n import _
 from .ingamekit import (BG, FG2, FOCUS, LINE2, MUTED, PANEL, PANEL2, SOFT, WHITE, banner, box, btn, col, kicker,
-                        primary, quiet, row, size, sp, stack, tab_id, txt)
+                        primary, quiet, row, size, sp, stack, tab_id, txt, picture)
 
 TAB = 'prep'
 W = 1180                                 # the screen's width (the page's middle)
@@ -233,7 +233,7 @@ def setup_click(ig, car, stage, key):
 def page(ig):
     a = ig.app
     head, name, stage_id, car, ev, cars = _what(ig)
-    out = [stack(banner(stage_id, W, 220), col(sp(h=1, fill=1), txt(head, 15, 'bold', WHITE, sp=120, sh=True),
+    out = [stack(banner(stage_id, W, 220, picture(photos.for_stage(stage_id), W, 220)), col(sp(h=1, fill=1), txt(head, 15, 'bold', WHITE, sp=120, sh=True),
                                                 txt(name.upper(), 34, 'bold', WHITE, sh=True, wrap=True),
                                                 pad=[26, 18, 26, 18], al='f', va='f'))]
     body = []

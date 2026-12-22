@@ -28,7 +28,7 @@ def page(ig):
     for i, slot in enumerate(slots):
         t = tt[slot]
         ch = t['ch']
-        photo = picture(photos.for_rally(ch.get('rally')) or 'tt', w, ig_daily.HEAD_H)
+        photo = picture(photos.for_stage(ch) or 'tt', w, ig_daily.HEAD_H)
         # (DAILIES' grid: ig_daily.card_head / card_info, the same on every card; its length and surface as theirs)
         km = '%.1f KM' % (ch['lengthM'] / 1000) if ch.get('lengthM') else ''
         head = ig_daily.card_head(w, banner(ch.get('stageId'), w, ig_daily.HEAD_H, photo),

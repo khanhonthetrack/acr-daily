@@ -7,9 +7,9 @@ import os
 from . import settings
 from .casual import LANG_FLAG, LANGS, MAX_LANGS
 from .i18n import _, n_
-from . import i18n
+from . import i18n, photos
 from .ingamekit import (ACC, BAD, BG, FG2, GOOD, LINE2, MUTED, PANEL, PANEL2, SLOW, SOFT, WHITE, banner, box, btn, chip, col,
-                        edit, empty, img, kicker, primary, quiet, row, scroll, size, sp, stack, tab_id, txt)
+                        edit, empty, img, kicker, primary, quiet, row, scroll, size, sp, stack, tab_id, txt, picture)
 
 TAB = 'casual'
 COLOUR = 'FF9F0A'
@@ -138,8 +138,9 @@ def _setup(ig, cs):
                                       fg=BG if on else SOFT, hfg=WHITE, sz=17, f='bold', sp=60, p=[18, 7, 18, 7], r=2,
                                       ol=None if on else LINE2, pad=[8, 0, 0, 0])
     vis = row(pick('public', _('PUBLIC'), not private), pick('private', _('PRIVATE'), private), pad=[0, 12, 0, 0])
-    sid = next((s.get('stageId') for s in (cs.options or {}).get('stages') or [] if s['track'] == chosen(ig, 'stage')), None)
-    pic = banner(sid, 652, 150) if sid else None
+    st = next((s for s in (cs.options or {}).get('stages') or [] if s['track'] == chosen(ig, 'stage')), {})
+    sid = st.get('stageId')
+    pic = banner(sid, 652, 150, picture(photos.for_stage(st), 652, 150)) if sid else None
     return box(col(kicker(_('Set up a lobby'), fg=COLOUR), col(pic, pad=[0, 10, 0, 0]) if pic else None, col(*rows, pad=[0, 10, 0, 0]), vis,
                    row(primary(tab_id(TAB, 'create'), _('SET UP  ›')), pad=[0, 16, 0, 0]),
                    row(txt(_('You drive; up to 3 co-drivers read the notes. Alone is fine.'), 15, 'medium', MUTED, wrap=True,
@@ -248,7 +249,7 @@ def _lobby(ig, cs):
     started = l.get('state') == 'started'
     st, car = l.get('stage') or {}, (l.get('car') or {}).get('name') or ''
     note = txt(cs.msg, 17, 'semi', BAD, wrap=True, pad=[0, 0, 0, 10]) if cs.msg else None
-    stage = col(banner(st.get('stageId'), 900, 130, pad=[0, 0, 0, 10]) if st.get('stageId') else None,
+    stage = col(banner(st.get('stageId'), 900, 130, picture(photos.for_stage(st), 900, 130), pad=[0, 0, 0, 10]) if st.get('stageId') else None,
                 kicker(_('Stage'), fg=COLOUR), txt((st.get('menuName') or st.get('stageName') or '').upper(), 26, 'bold', WHITE, wrap=True),
                 txt(' · '.join(p for p in (st.get('rally'), car, (l.get('weather') or {}).get('label'),
                                            (l.get('time') or {}).get('label')) if p), 16, 'semi', FG2, wrap=True),

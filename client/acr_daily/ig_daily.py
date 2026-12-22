@@ -174,7 +174,7 @@ def card(ig, slot, w, **o):
     d = a.dailies[slot]
     ch = d['ch']
     km = '%.1f KM' % (ch['lengthM'] / 1000) if ch.get('lengthM') else ''
-    photo = picture(photos.for_rally(ch.get('rally')) or 'dailies', w, HEAD_H)
+    photo = picture(photos.for_stage(ch) or 'dailies', w, HEAD_H)
     # (the country in the chip: on the picture alone it couldn't be read, 22 Nov 2026)
     head = card_head(w, banner(ch.get('stageId'), w, HEAD_H, photo),     # (the game's own picture of the stage)
                      chip(' · '.join(x for x in ('SS%d' % slot, (ch.get('rally') or '').upper()) if x)),
