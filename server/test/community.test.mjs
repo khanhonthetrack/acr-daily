@@ -113,15 +113,16 @@ test('a time trial car drawn ("*") is never the car a daily of that week has on 
   assert.ok(CARS.some((c) => c.name === again.car));
 });
 
-test('other tools\' stages: Lousã to an app that installs it (0.1.6 on), WRC Generations\' to test builds only', async () => {
+test('other tools\' stages: Lousã to an app that installs it (0.1.6 on), WRC Generations\' to test builds only', async (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 25, 4) });       // (from TOUQUET_FROM on: Neyte's pack of five)
   const ids = (c) => c.categories[0].items.map((it) => it.id);
   assert.deepEqual(ids(catalog('')), ['acrdaily-london']);                      // (an app that doesn't say its version)
   assert.deepEqual(ids(catalog('', { app: '0.1.5' })), ['acrdaily-london']);
   const testIds = ids(catalog('', { test: true }));
-  assert.deepEqual(testIds.slice(0, 13), ['acrdaily-london', 'hattori-lousa', 'oxmod-thierache-s1', 'oxmod-chemin-erables',
-    'palahi-tossa', 'neyte-frencq-widehem', 'neyte-camiers-longvilliers', 'neyte-bernieulles-rollez', 'seby31-crequy',
+  assert.deepEqual(testIds.slice(0, 11), ['acrdaily-london', 'hattori-lousa', 'oxmod-thierache-s1', 'oxmod-chemin-erables',
+    'palahi-tossa', 'neyte-rallye-du-touquet', 'seby31-crequy',
     'acrp-goworow', 'acrp-spalona', 'acrp-spalona-1983', 'wrcg-es-ss1']);
-  assert.equal(testIds.length, 34);
+  assert.equal(testIds.length, 32);
   for (const app of ['0.1.6', '0.1.7', '0.2.0']) {
     assert.deepEqual(ids(catalog('', { app })), ['acrdaily-london', 'hattori-lousa']);
   }
@@ -162,11 +163,13 @@ test('Tossa de Mar: Albert Palahí\'s demo, from his own site, apps from 0.2.8, 
   assert.equal(it.group, 'palahi');
 });
 
-test('overtake.gg stages (13 Dec 2026): from their pages, credited, apps from 0.2.15, every file checked', () => {
+test('overtake.gg stages (13 Dec 2026): from their pages, credited, apps from 0.2.15, every file checked', (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 25, 4) });       // (from TOUQUET_FROM on: Neyte's pack of five)
   const ids = (c) => c.categories[0].items.map((it) => it.id);
-  const ours = ['neyte-frencq-widehem', 'neyte-camiers-longvilliers', 'neyte-bernieulles-rollez', 'seby31-crequy'];
+  const ours = ['neyte-rallye-du-touquet', 'seby31-crequy'];
   assert.ok(!ids(catalog('', { app: '0.2.14' })).some((x) => ours.includes(x)), 'an app that would take their lists for Sando\'s');
-  const items = catalog('', { app: '0.2.15' }).categories[0].items.filter((x) => ours.includes(x.id));
+  assert.deepEqual(ids(catalog('', { app: '0.2.15' })).filter((x) => ours.includes(x)), ['seby31-crequy']);
+  const items = catalog('', { app: '0.2.27' }).categories[0].items.filter((x) => ours.includes(x.id));
   assert.deepEqual(items.map((x) => x.id), ours);
   for (const it of items) {
     const z = it.package.zip;
@@ -178,13 +181,8 @@ test('overtake.gg stages (13 Dec 2026): from their pages, credited, apps from 0.
     assert.ok(it.author && it.credits.includes(it.author.split(' ')[0]) && it.support.url.startsWith('https://'), it.id);
     assert.ok(it.stages.length >= 1 && it.stages.every((s) => itemOfStage(s.stageId).id === it.id));
   }
-  // (Neyte's two menus of one name: Bernieulles - Rollez's goes in under a name of its own, its index renamed)
   const all = items.flatMap((it) => it.package.files.map((f) => f.name));
   assert.equal(new Set(all).size, all.length, 'no two items put a file of one name in ~mods');
-  const br = items.find((x) => x.id === 'neyte-bernieulles-rollez').package.files.filter((f) => f.name.startsWith('CoteOpaleMenu'));
-  assert.deepEqual(br.map((f) => [f.name, !!f.renamed]), [['CoteOpaleMenu_21_P.pak', false], ['CoteOpaleMenu_21_P.ucas', false],
-    ['CoteOpaleMenu_21_P.utoc', true]]);
-  assert.ok(br.every((f) => f.from.endsWith('/CoteOpaleMenu_20_P.' + f.name.split('.')[1])));
   // (JAnVi's demo: its packages versioned, which ACR Remixer reads from acrd.11 on (leaves out): only to an app that
   // can fetch it, test builds too)
   const has = (o) => catalog('', o).categories[0].items.some((x) => x.id === 'janvi-demo');
@@ -196,7 +194,28 @@ test('overtake.gg stages (13 Dec 2026): from their pages, credited, apps from 0.
   assert.ok(!catalog('', { test: true, remixers: ['0.4.5-acrd.11'] }).categories[0].items.some((x) => 'minRemixer' in x));
   assert.equal(itemOfStage('OuninpohjaCut1').id, 'janvi-demo');
   assert.ok(items.find((x) => x.id === 'seby31-crequy').package.zip.name.endsWith('.7z'));
-  assert.deepEqual(items.map((x) => x.group), ['neyte', 'neyte', 'neyte', 'crequy']);
+  assert.deepEqual(items.map((x) => x.group), ['neyte', 'crequy']);
+});
+
+test('Neyte\'s Rallye du Touquet pack (22 Dec 2026) takes the place of his three single stages, from the app that swaps them', (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 25, 4) });       // (from TOUQUET_FROM on: Neyte's pack of five)
+  const old = ['neyte-frencq-widehem', 'neyte-camiers-longvilliers', 'neyte-bernieulles-rollez'];
+  const ids = (o) => catalog('', o).categories[0].items.map((it) => it.id);
+  assert.ok(!ids({ app: '0.2.26' }).includes('neyte-rallye-du-touquet'), 'an app that would leave the old ones in');
+  for (const o of [{ app: '0.2.26' }, { app: '0.2.27' }, { test: true }]) assert.ok(!ids(o).some((x) => old.includes(x)));
+  const it = catalog('', { app: '0.2.27' }).categories[0].items.find((x) => x.id === 'neyte-rallye-du-touquet');
+  assert.deepEqual(it.stages.map((s) => s.name), ['Frencq - Widehem', 'Camiers - Longvilliers', 'Bernieulles - Rollez',
+    'Verlincthun - Halinghen', 'Verchocq - Ergny']);
+  assert.equal(it.package.files.length, 27);
+  assert.ok(it.package.files.every((f) => f.from === `Rallye-du-Touquet/~mods/Rallye-du-Touquet/${f.name}`));
+  assert.deepEqual(it.package.replaces.items, old);
+  // (the old files by the names we gave them and by their zips' own; none of the pack's)
+  const gone = it.package.replaces.files, mine = new Set(it.package.files.map((f) => f.name.toLowerCase()));
+  assert.equal(gone.length, 27);
+  for (const n of ['CoteOpaleMenu_19_P.utoc', 'CoteOpaleMenu_20_P.utoc', 'CoteOpaleMenu_21_P.utoc', 'frencqwidehem_P.ucas']) assert.ok(gone.includes(n));
+  assert.ok(!gone.some((n) => mine.has(n.toLowerCase())));
+  // (past events on the old ones still say their names; no new event asks for them)
+  assert.equal(itemOfStage('FrencqWidehemNord').id, 'neyte-frencq-widehem');
 });
 
 test('Chile BioBio: off the list for now (the game\'s 0.7 update), its stages still known', () => {

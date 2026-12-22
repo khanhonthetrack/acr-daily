@@ -11,6 +11,16 @@ CREATE TABLE IF NOT EXISTS routes (
   remix TEXT                      -- a stage ACR Remixer makes: JSON {level, seed, length, version} (0063, src/remixstages.js)
 );
 
+-- routes that change at a set time (0103, src/routesnext.js): moved into routes by the cron, then gone from here
+CREATE TABLE IF NOT EXISTS routes_next (
+  track   TEXT PRIMARY KEY,
+  points  TEXT NOT NULL,          -- as in routes
+  length  REAL NOT NULL,
+  stage_id TEXT,
+  contributed_by TEXT,
+  from_ms INTEGER NOT NULL        -- when it takes the place of the one in routes
+);
+
 -- stages the dailies rotate through; car '*' = a random car (src/cars.js) each time, or a fixed car name
 CREATE TABLE IF NOT EXISTS pool (
   track   TEXT NOT NULL,

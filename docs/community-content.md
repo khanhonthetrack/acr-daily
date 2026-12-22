@@ -12,7 +12,7 @@ DOWNLOADS, in the app's launcher, has tabs for TRACKS, CARS, LIVERIES and SETUPS
 | Lousã (Portugal, gravel) | Hattori Rally | Hattori Rally's installer kit, built on your PC |
 | Thiérache: Le Bois du Mont, and Chemin des Érables (with and without ruts) | Oxmod | Oxmod's Patreon posts |
 | Tossa de Mar - Sant Feliu (Costa Brava, tarmac) | Albert Palahí | His demo installer |
-| Frencq - Widehem, Camiers - Longvilliers, Bernieulles - Rollez (Côte d'Opale) | Neyte | overtake.gg |
+| Rallye du Touquet (Côte d'Opale): Frencq - Widehem, Camiers - Longvilliers, Bernieulles - Rollez, Verlincthun - Halinghen, Verchocq - Ergny | Neyte | overtake.gg |
 | Créquy - St-Michel-sous-Bois (Rallye du Touquet) | Seby31 | overtake.gg |
 | JAnVi Stages demo: twelve stages in Portugal, Sardinia, France and Finland | JAnVi Sim Tech | overtake.gg |
 | Fafe (Portugal, gravel): six stages, up to 11.1 km | Balti Racing | Their Patreon (free membership) |
@@ -51,6 +51,10 @@ Every download is checked against its SHA-256 before anything is copied. The gam
 `acr\Content\Paks\~mods`, and the app records exactly what it put there in `~mods\ACRDaily-community.json`, so REMOVE
 takes out exactly that. INSTALL ALL, over the TRACKS list (the app's DOWNLOADS), puts in every track you don't have, one after another,
 after one question.
+
+A pack can take the place of older items (`package.replaces`: their ids and their files): Neyte's Rallye du Touquet has new versions
+of three stages that were put out one by one, under the same names in the game. A player with the old ones sees UPDATE; they come out
+once the new files are in and checked. Old files put in by hand are asked about first.
 
 A track whose maker asks for an account (Balti Racing: a free Patreon sign-up) has `signup` in the catalogue: its row says
 so before INSTALL.

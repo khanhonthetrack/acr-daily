@@ -69,7 +69,8 @@ export function eventAppOf(item) {
 }
 /** The newest app any COMMUNITY track in events needs: an app this new is never refused for one. */
 export const COMMUNITY_EVENTS_NEWEST = COMMUNITY.flatMap((c) => c.items)
-  .filter((it) => it.kind === 'track' && (it.stages || []).some((s) => eventItemOf(s.stageId) === it))
+  // (whether one is `off` may change with the clock, which stands at 0 while a Worker starts: not looked at here)
+  .filter((it) => it.kind === 'track' && !it.testOnly && COMMUNITY_EVENT_GROUPS.includes(it.group))
   .map(eventAppOf).reduce((a, v) => (olderApp(a, v) ? v : a), COMMUNITY_EVENTS_APP);
 /** The first app that can drive an event on these tracks (routes: routesRows'), or null when none is a COMMUNITY one. */
 export function communityAppFor(tracks, routes) {
@@ -161,7 +162,7 @@ export const text = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u00
 
 /** The stages a league event can use (the routes with the game's stage id), the cars and classes, the weathers.
  *  routes: [{track, stage_id, length}]. */
-export function catalog(routes) {
+export function catalog(routes, now = Date.now()) {
   const byRally = new Map(EVENT_RALLIES.map((r) => [r, []]));
   const community = new Map();                     // place -> its community stages (COMMUNITY_EVENT_GROUPS)
   for (const r of routes) {
@@ -171,7 +172,9 @@ export function catalog(routes) {
       if (!community.has(rally)) community.set(rally, []);
       // (minApp: the first app that drives it in an event, eventAppOf)
       community.get(rally).push({ track: r.track, stageId: r.stage_id, name: menuName(r.stage_id) || stageParts(r.track).stageName,
-        lengthM: Math.round(r.length || 0), surface: item.surface || null, requires: item.id, minApp: eventAppOf(item) });
+        lengthM: Math.round(r.length || 0), surface: item.surface || null, requires: item.id, minApp: eventAppOf(item),
+        // (when a new version takes its place: the form and the sheets warn, an event open at that moment changes stages)
+        ...(item.changes > now ? { changes: item.changes } : {}) });
       continue;
     }
     if (!r.stage_id || r.remix || !byRally.has(rally)) continue;   // (never a remixed one: src/remixstages.js)

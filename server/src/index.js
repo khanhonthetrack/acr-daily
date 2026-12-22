@@ -43,6 +43,7 @@
 // Runs, live positions and routes only come from apps >= MIN_APP_VERSION (wrangler.toml); older ones get 426.
 // Boards and the stage stats are built once and kept for a while (src/cache.js), not built per request.
 
+import { routesDue } from './routesnext.js';
 import { IMAGES } from './communityimages.js';
 import { steamLoginUrl, steamProfile, verifySteam } from './steam.js';
 import { MAX_AVG_KMH, PENALTY_MS, routeInfo, validateRun } from './validate.js';
@@ -2481,6 +2482,8 @@ export default {
       env.DB.prepare('DELETE FROM event_live WHERE updated < ?').bind(t - 2 * 60000),   // (the league events' too: one query)
       env.DB.prepare('DELETE FROM tt_live WHERE updated < ?').bind(t - 2 * 60000)])     // (and the time trial's)
       .catch((e) => console.error('live cleanup', e)));
+    // stages whose new version comes at a set time: their roads (src/routesnext.js)
+    ctx.waitUntil(routesDue(env, t).catch((e) => console.error('routes due', e)));
     // the post-race interview's voice messages: deleted as soon as their daily is over (src/comments.js voiceCleanup;
     // its own query: before 0060 the table isn't there, and that mustn't stop the live cleanup above)
     ctx.waitUntil(voiceCleanup(env, t).run().catch((e) => console.error('voice cleanup', e)));
