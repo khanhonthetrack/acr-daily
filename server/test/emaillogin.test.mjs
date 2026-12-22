@@ -178,27 +178,23 @@ test('limits: an address, a PC, a day; an address mail can\'t reach; off without
   assert.match((await w.call('/login/steam?next=/tt')).to, /^https:\/\/steamcommunity\.com\//);
 });
 
-test('no stakes and no fees without Steam; not in the rating\'s field, but on the board', async () => {
+test('an email account has full access: rated like everyone, its stake on SS2 taken', async () => {
   const w = world();
   const { cookie } = await w.signIn('ann@example.com');
   const id = w.db.prepare('SELECT steam_id FROM emails').get().steam_id;
   const today = new Date().toISOString().slice(0, 10);
+  w.db.prepare("INSERT OR REPLACE INTO credits (steam_id, balance, last_day) VALUES (?, 500, 'x')").run(id);
   const r = await w.call('/api/credits/wager', { body: { date: today }, cookie });
-  assert.deepEqual([r.status, /link your Steam account/.test(r.data.error)], [403, true]);
-  for (const i of [1, 2]) w.db.prepare('INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)').run(sid(i), 'S' + i);
+  assert.deepEqual([r.status, r.data.entered, r.data.balance], [200, true, 400]);
   const entries = [{ steamId: sid(1), status: 'finished', totalMs: 1000, gapMs: 0 }, { steamId: id, status: 'finished', totalMs: 1500, gapMs: 500 },
     { steamId: sid(2), status: 'finished', totalMs: 2000, gapMs: 1000 }];
+  for (const i of [1, 2]) w.db.prepare('INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)').run(sid(i), 'S' + i);
   assert.equal((await takeDaily(w.env, '2026-12-01', 1, 0, { entries })).rated, true);
-  const row = (s) => ({ ...w.db.prepare('SELECT place, delta FROM daily_results WHERE steam_id = ?').get(s) });
-  assert.deepEqual(row(id), { place: 2, delta: null });
-  assert.equal(row(sid(2)).place, 3);
-  const alone = world();
-  for (const i of [1, 2]) alone.db.prepare('INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)').run(sid(i), 'S' + i);
-  await takeDaily(alone.env, '2026-12-01', 1, 0, { entries: entries.filter((e) => e.steamId !== id) });
-  assert.equal(row(sid(1)).delta, alone.db.prepare('SELECT delta FROM daily_results WHERE steam_id = ?').get(sid(1)).delta, 'as if they had not been there');
-  assert.equal(w.db.prepare('SELECT COUNT(*) AS n FROM ratings WHERE steam_id = ?').get(id).n, 0);
-  const all = await takeDaily(w.env, '2026-12-02', 1, 0, { entries: entries.slice(0, 2) });
-  assert.equal(all.rated, false, 'one Steam driver is no race');
+  const row = (s) => w.db.prepare("SELECT place, delta FROM daily_results WHERE steam_id = ? AND date = '2026-12-01'").get(s);
+  assert.equal(row(id).place, 2);
+  assert.ok(row(sid(1)).delta > row(id).delta && row(id).delta > row(sid(2)).delta);
+  assert.equal(w.db.prepare('SELECT races FROM ratings WHERE steam_id = ?').get(id).races, 1);
+  assert.equal((await takeDaily(w.env, '2026-12-02', 1, 0, { entries: entries.slice(0, 2) })).rated, true, 'a Steam and an email driver are a race');
 });
 
 test('every place a driver\'s id is kept is in the list that moves an account', () => {

@@ -23,7 +23,6 @@
 //   POST /api/party/<code>/<action>      the host: guest {name}, ok {seat}, remove {seat}, rally {stages | random, car...},
 //                                        official {what}, time {seat, no, status, totalMs, penaltyMs}, skip {seat}, end
 
-import { isEmailId, NEEDS_STEAM } from './accounts.js';
 import { POOL_CARS, carByName } from './cars.js';
 import { MENU_TIMES, TIMES, WEATHER, describe } from './conditions.js';
 import { LIVE_SLOT, copilotOn, stageOut } from './copilot.js';
@@ -233,7 +232,6 @@ async function whyNot(env, what, cid, me, now) {
     const [date, slot] = cid.split('/');
     if (await q('SELECT 1 AS x FROM attempts WHERE steam_id = ? AND date = ? AND slot = ?', me.steam_id, date, +slot)) return driven;
     if (what === 'ss2' && creditsOn(env, date)) {
-      if (isEmailId(me.steam_id)) return { text: NEEDS_STEAM };
       if (!await q('SELECT 1 AS x FROM wagers WHERE steam_id = ? AND date = ? AND slot = 2', me.steam_id, date)) return { text: N_('place your stake first'), pay: 'wager' };
     }
   } else if (what === 'cp') {
@@ -241,7 +239,6 @@ async function whyNot(env, what, cid, me, now) {
   } else {
     const [, week, slot] = cid.match(/^tt:(.+)\/(\d)$/), fee = feeOf(env, week, +slot);
     if (fee) {
-      if (isEmailId(me.steam_id)) return { text: NEEDS_STEAM };
       if (!await q('SELECT 1 AS x FROM tt_entries WHERE steam_id = ? AND week = ? AND slot = ?', me.steam_id, week, +slot)) return { text: N_('pay the entry fee first'), pay: 'tt', slot: +slot, fee };
     }
   }

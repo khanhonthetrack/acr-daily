@@ -7,7 +7,7 @@ page and the app's PROFILE show the number, the place in the world and its graph
 
 - Every hourly RANKED session and every World Rally Series session (each of a weekend's six on its own), starting from
   `RANK_FROM` on (`server/wrangler.toml`). Nothing before it is counted.
-- 6 or more signed up when registration closes. Email accounts are not counted, nor ranked.
+- 6 or more signed up when registration closes. Email accounts count as everyone's (since 22 Dec 2026).
 - CUSTOM and special events never count.
 
 ## How it moves

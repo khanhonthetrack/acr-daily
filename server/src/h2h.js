@@ -13,7 +13,6 @@
 //   POST /api/h2h/<id>/accept | decline | cancel    (cancel: the challenger, before it is answered)
 //   POST /api/h2h/<id>/rematch {stake?}             either driver, once it is over: the same again, from now
 
-import { NEEDS_STEAM, isEmailId } from './accounts.js';
 import { stageParts } from './conditions.js';
 import { clash, giveWhenStmts, takeWhenStmts } from './credits.js';
 import { LIMITS, text } from './leagues.js';
@@ -120,7 +119,6 @@ export async function h2hApi(req, env, path, me, sameOrigin, now, { json, err })
   // accept: the opponent's stake, then the match
   if (h.opponent !== me.steam_id) return err('only the challenged driver accepts', 403);
   if (now >= h.answer_by) return err('too late: it has expired', 409);
-  if (h.stake && isEmailId(me.steam_id)) return err(NEEDS_STEAM, 403);
   await env.DB.batch([
     env.DB.prepare(`UPDATE h2h SET status = 'accepted', answered = ?1 WHERE id = ?2 AND status = 'sent'
       AND (stake = 0 OR (SELECT balance FROM credits WHERE steam_id = ?3) >= stake)`).bind(now, h.id, me.steam_id),
@@ -155,8 +153,6 @@ async function challenge(env, me, oppId, stakeIn, ev, now, { json, err }) {
   if (spec.closes - spec.opens > H2H.windowDays * 86400000 || spec.opens > now + H2H.windowDays * 86400000) {
     return err(`a 1V1 is open for ${H2H.windowDays} days at most, from within the next ${H2H.windowDays} days`);
   }
-  if (stake && isEmailId(me.steam_id)) return err(NEEDS_STEAM, 403);
-  if (stake && isEmailId(opp.steam_id)) return err('that driver has no Steam account linked: challenge them without a stake', 409);
   const answerBy = Math.min(now + H2H.answerMs, spec.closes - 3600000);
   const me2 = [me.steam_id, now];
   // the challenge and the challenger's stake together: the row only when they have the credits, the stake only with it

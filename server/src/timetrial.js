@@ -38,7 +38,6 @@
 // app keeps the open ones by slot beside TT1 and TT2, and next week's community stages are TT3 and TT4 again (the
 // user, 24 Nov 2026: "i dont want 6 time trials, i want 4 only"), as TT1 and TT2 are every week.
 
-import { NEEDS_STEAM, isEmailId } from './accounts.js';
 import { POOL_CARS as CARS, carByName } from './cars.js';   // (the held cars: never picked, cars.js)
 import { describe, pickConditions, stageParts, TIMES, WEATHER } from './conditions.js';
 import { menuName } from './stages.js';
@@ -575,7 +574,6 @@ async function enter(env, me, b, now, deps) {
   if (!(await ttPicks(env, week, deps, now)).some((p) => p.slot === slot)) return err('no stage TT' + slot + ' this week', 409);
   const fee = feeOf(env, week, slot);
   if (!fee) return json({ entered: true, free: true, fee: 0, week, slot });
-  if (isEmailId(me.steam_id)) return err(NEEDS_STEAM, 403);
   const pot = async () => env.DB.prepare('SELECT COUNT(*) AS entrants, COALESCE(SUM(fee), 0) AS pot FROM tt_entries WHERE week = ? AND slot = ?')
     .bind(week, slot).first();
   const had = await env.DB.prepare('SELECT created FROM tt_entries WHERE week = ? AND slot = ? AND steam_id = ?').bind(week, slot, me.steam_id).first();

@@ -20,7 +20,6 @@
 //   POST /api/cups {name, about, size, fee, split, event, starts, roundHours}
 //   POST /api/cups/<id>/join | leave | cancel (its maker, before the start)
 
-import { NEEDS_STEAM, isEmailId } from './accounts.js';
 import { stageParts } from './conditions.js';
 import { N_ } from './i18n.js';
 import { clash, giveManyWhenStmts, giveWhenStmts, potPayouts, takeWhenStmts } from './credits.js';
@@ -448,7 +447,6 @@ export async function cupsApi(req, env, path, me, sameOrigin, now, { json, err }
     if (await env.DB.prepare('SELECT 1 AS x FROM cup_entries WHERE cup_id = ? AND steam_id = ?').bind(c.id, me.steam_id).first()) {
       return json({ entered: true, already: true });
     }
-    if (c.fee && isEmailId(me.steam_id)) return err(NEEDS_STEAM, 403);
     // a nations cup: the driver joins for the country of their flag now, kept for the whole cup (src/nations.js); no
     // flag, no entry. Its size is the most countries, not drivers: any number of drivers a country
     const nat = nationsOf(JSON.parse(c.spec));

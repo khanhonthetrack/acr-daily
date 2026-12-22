@@ -8,12 +8,11 @@
 //
 // The places are the session's own results: RANKED's finishers by their time, everyone else last together; a WRS session as
 // its table counts it (a stage not finished 30:00, so a DNF is ranked by how far it got). Signed up and never started:
-// last, as a DNF. Email accounts are left out, of the 6 too (src/accounts.js: one person could have several).
+// last, as a DNF. Email accounts count as everyone's.
 //
 // The cron (rankTick) takes each session once (rank_done), the first closed first, once late results can no longer
 // arrive. A result changed by hand after that doesn't move RANK, as with the dailies.
 
-import { isEmailId } from './accounts.js';
 import { LIMITS } from './leagues.js';
 import { eventsRows } from './leaguesapi.js';
 import { dnsEntries, SERIES, seriesOf } from './liverallies.js';
@@ -32,7 +31,7 @@ const isWrsKey = (key) => /^wrs\d/.test(String(key));
 export const rankable = (env, key, starts) => rankFrom(env) != null && starts >= rankFrom(env) && (hourly(key) || isWrsKey(key));
 /** What the app says of it: {min, have} (have: its sign-ups that count), or null: a session that never counts. */
 export const rankRule = (env, key, starts, ids) => (rankable(env, key, starts)
-  ? { min: RANK.min, have: ids.filter((id) => !isEmailId(id)).length } : null);
+  ? { min: RANK.min, have: ids.length } : null);
 
 /** A session's places for RANK. rows: its standings; ids: everyone signed up; stages: how many (a WRS one's). */
 export function sessionPlaces(key, rows, ids, stages) {
@@ -59,7 +58,7 @@ export async function rankTick(env, now, { perRun = RANK.perRun } = {}) {
     ORDER BY e.closes, e.id LIMIT 40`).bind(from, now - RANK.settledMs, JSON.stringify(SERIES.map((s) => s.key))).all();
   const out = [], small = [];
   for (const s of results) {
-    const ids = JSON.parse(s.only_ids || '[]').filter((id) => !isEmailId(id));
+    const ids = JSON.parse(s.only_ids || '[]');
     const ref = `live:${s.id}`;
     if (ids.length < RANK.min) { small.push({ ref, n: ids.length }); out.push({ ref, drivers: ids.length, rated: false }); continue; }
     if (out.filter((x) => x.rated).length >= perRun) break;

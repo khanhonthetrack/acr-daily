@@ -88,3 +88,10 @@ test('the admin puts past supporters in by hand: a coffee for 30 days from its d
   assert.match((await adminSupporterAdd(env, { name: 'X', kind: 'gold' }, NOW)).error, /^admin:/);
   assert.match((await adminSupporterAdd(env, { name: 'X', kind: 'coffee', date: day(NOW + 5 * 86400000) }, NOW)).error, /^admin:/);
 });
+
+test('no limit on how many are listed (the user, 22 Dec 2026)', async () => {
+  const { env } = fakeD1({});
+  for (let i = 0; i < 230; i++) await adminSupporterAdd(env, { name: 'Fan ' + i, kind: 'coffee' }, NOW);
+  assert.equal((await names(env)).length, 230);
+  assert.equal((await adminSupporters(env, NOW)).supporters.length, 230);
+});

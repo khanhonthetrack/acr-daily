@@ -2,15 +2,12 @@
 // (src/emaillogin.js), whose id is our own: 17 digits too, so every table, address and check that holds a Steam id holds
 // it, but starting with 1 (Steam's start with 7656119).
 //
-// Anyone can make several email accounts, so they count everywhere but where a second account would pay: not rated
-// (src/rating.js leaves them out of the field: they would hand rating to everyone above them), no stakes and no entry
-// fees (1V1s, SS2, TT2, cups). LINK STEAM makes them a Steam account, with everything they have.
+// Both can do everything: rated and ranked, stakes and entry fees (the user, 22 Dec 2026: "people who signed up with email
+// have full access"; until then email accounts had none of these, as one person can make several). LINK STEAM makes an
+// email account a Steam one, with everything it has.
 
 export const isSteamId = (id) => /^7656119\d{10}$/.test(String(id || ''));
 export const isEmailId = (id) => /^1\d{16}$/.test(String(id || ''));
-
-/** What an email-only driver is told where a stake or a fee is asked for. */
-export const NEEDS_STEAM = 'link your Steam account first (your driver page): stakes and entry fees need one';
 
 /** A new email account's id. */
 export function newEmailId() {

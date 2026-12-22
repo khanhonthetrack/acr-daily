@@ -1,6 +1,6 @@
 """Signing in by email (server src/emaillogin.js; docs/party-mode.md): the driver types their address, gets an email with a
-six-digit code and types it here. Nothing to open on this PC. For whoever has no Steam account at hand: they are on the
-boards, but not rated and without stakes until they link Steam on the website.
+six-digit code and types it here. Nothing to open on this PC. For whoever has no Steam account at hand: they can do
+everything a Steam account can, and link Steam on the website later.
 
 One for the app, as the phone's QR (qrsignin.py): the launcher's sign-in screen (signinui.py) and the game's PROFILE page
 (ig_profile.py) show the same. The server says whether it can send emails at all (available): if not, neither offers it."""

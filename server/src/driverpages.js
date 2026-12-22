@@ -216,7 +216,7 @@ export function driverPage(sid, env, meta = {}) {
     if(!d.me&&d.signedIn){var mg=el('a','btn ghost',${tq('Message')});mg.href='/inbox?with='+d.steamId;
       var ch=el('a','btn',${tq('Challenge to a 1V1')});ch.href='/1v1?to='+d.steamId+'&name='+encodeURIComponent(d.name);add(a,mg,ch)}
     if(/^7656119/.test(d.steamId)){var sp=el('a','btn ghost small',${tq('Steam profile')});sp.href='https://steamcommunity.com/profiles/'+d.steamId;sp.target='_blank';sp.rel='noopener';a.appendChild(sp)}
-    else if(d.me){var ls=el('a','btn',${tq('Link Steam')});ls.href='/auth/link/steam';ls.title=${tq('Then you are rated, and can stake credits. Your results come along.')};
+    else if(d.me){var ls=el('a','btn',${tq('Link Steam')});ls.href='/auth/link/steam';ls.title=${tq('Your results come along.')};
       var da=el('button','btn ghost small',${tq('Delete my account')});da.type='button';
       da.onclick=function(){if(confirm(${tq('Delete your account? Your email address, name, picture and messages are gone for good. Your results stay, without your name.')}))
         api('/auth/email/delete',{sure:true}).then(function(){location.href='/'},function(e){alert(e.message)})};add(a,ls,da)}
@@ -262,7 +262,6 @@ export function driverPage(sid, env, meta = {}) {
   function race(h){if(h.name)return h.name+' · '+day(new Date(h.at).toISOString().slice(0,10));var m=/^daily:(\\d{4}-\\d{2}-\\d{2})\\/(\\d)$/.exec(h.ref||'');return m?F(${tq('Daily SS{0}')},m[2])+' · '+day(m[1]):/^cup:/.test(h.ref||'')?${tq('Cup match')}+' · '+day(new Date(h.at).toISOString().slice(0,10)):${tq('Race')}}
   function rating(d){var box=$('rating');box.innerHTML='';
     if(!d.ratingOn){box.appendChild(el('p','note',F(${tq('The rating starts soon. Everyone starts at {0}.')},START)));return}
-    if(!d.rating&&!/^7656119/.test(d.steamId)){box.appendChild(el('p','note',${tq('Not rated: the rating is for drivers with a Steam account linked.')}));return}
     if(!d.rating){box.appendChild(el('p','note',F(${tq('Not rated yet. Drive a daily to get a rating. Everyone starts at {0}.')},START)));return}
     chart(box,d.history,START,${tq('Rating history')},${tq('Rating after each race')});
     var rl=el('a',null,${tq('world ranking')});rl.href='/ranking';
@@ -353,7 +352,7 @@ export function driverPage(sid, env, meta = {}) {
     ['click','submit','change'].forEach(function(k){grid.addEventListener(k,function(ev){var c=ev.target.closest&&ev.target.closest('.card');if(c&&em.parentNode!==c){em.textContent='';c.appendChild(em)}},true)});
     sec(null,true).appendChild(em);var first=el('div');first.style.display='contents';card.insertBefore(first,em);
     if(/^7656119/.test(d.steamId))mailbox(first);
-    else{var lk=el('a','btn small',${tq('Link Steam')});lk.href='/auth/link/steam';add(first,el('h3',null,${tq('Link Steam')}),lk,el('p','note',${tq('Then you are rated, and can stake credits. Your results come along.')}))}
+    else{var lk=el('a','btn small',${tq('Link Steam')});lk.href='/auth/link/steam';add(first,el('h3',null,${tq('Link Steam')}),lk,el('p','note',${tq('Your results come along.')}))}
     sec(${tq('Your name on ACR Daily')});var ni=el('input');ni.type='text';ni.maxLength=${NAME.max};ni.value=me.customName||'';ni.setAttribute('aria-label',${tq('Your name on ACR Daily')});if(me.steamName)ni.placeholder=F(${tq('{0} (your Steam name)')},me.steamName);card.appendChild(ni);
     var nb=el('div','row');card.appendChild(nb);var sv=el('button','btn small',${tq('Save the name')});var rs=el('button','btn ghost small',${tq('Use my Steam name')});add(nb,sv,me.customName?rs:null);
     var soon=me.nextNameChange&&me.nextNameChange>Date.now();

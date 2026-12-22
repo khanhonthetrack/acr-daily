@@ -121,7 +121,7 @@ ${siteHeader(env, { me: true })}
       <p>${t("Open ACR Daily and click <b>SIGN IN WITH STEAM</b>. With Steam running, it's one click on Steam's own page. We never see your password.")}</p>
       <span class="btn steam">${STEAM} ${t('Sign in with Steam')}</span>
       <p>${t("Sign in with your phone: scan the QR code in the launcher or the game. You can also sign in by email, or add an email on your driver page.")}</p>
-      <p class="small">${t('You drive Assetto Corsa Rally? Use Steam. By email you are on every board too, but not rated, and without stakes, until you link Steam.')}</p>
+      <p class="small">${t('You sign in with Steam already? Use Steam. An account by email can do the same, and you can link Steam to it later.')}</p>
     </div></li>
     <li><div>
       <h3>${t('Open ACR DAILY in the game')}</h3>

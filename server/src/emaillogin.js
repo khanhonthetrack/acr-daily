@@ -225,7 +225,7 @@ export function signInPage(env, next) {
   <div class="or">${esc(t('or by email'))}</div>
   <form id="f1"><label for="email">${esc(t('Your email address'))}</label><input id="email" type="email" autocomplete="email" inputmode="email" maxlength="254" required>
   <button class="btn" id="b1">${esc(t('Send me a code'))}</button></form>
-  <p class="note">${esc(t('You drive Assetto Corsa Rally? Use Steam. By email you are on every board too, but not rated, and without stakes, until you link Steam.'))}
+  <p class="note">${esc(t('You sign in with Steam already? Use Steam. An account by email can do the same, and you can link Steam to it later.'))}
   <a href="/privacy">${esc(t('What we keep'))}</a></p></div>
   <form id="s2" hidden><label for="code" id="sent"></label><input class="code" id="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required>
   <button class="btn" id="b2">${esc(t('Sign in'))}</button><button class="btn ghost" id="again" type="button">${esc(t('Another address'))}</button>

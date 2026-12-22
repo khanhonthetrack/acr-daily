@@ -8,7 +8,6 @@ import { badWord } from './wordfilter.js';
 
 export const BMC_URL = 'https://buymeacoffee.com/acrdaily';
 export const ONE_TIME_DAYS = 30;
-const MAX_LIST = 50;
 const utf8 = new TextEncoder();
 
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
@@ -90,7 +89,7 @@ export async function currentSupporters(env, now = Date.now()) {
   const since = Math.floor(now / 1000) - ONE_TIME_DAYS * 86400;
   const { results } = await env.DB.prepare(`SELECT kind, name, coffees, level, at FROM supporters
     WHERE (kind IN ('member', 'monthly') AND active = 1) OR (kind IN ('coffee', 'shop') AND at >= ?)
-    ORDER BY CASE WHEN kind IN ('member', 'monthly') THEN 0 ELSE 1 END, at DESC LIMIT ?`).bind(since, MAX_LIST).all();
+    ORDER BY CASE WHEN kind IN ('member', 'monthly') THEN 0 ELSE 1 END, at DESC`).bind(since).all();
   return { url: BMC_URL, supporters: results.map((r) => ({ name: r.name, kind: r.kind, coffees: r.coffees || undefined,
     level: r.level || undefined })) };
 }
@@ -103,7 +102,7 @@ export async function currentSupporters(env, now = Date.now()) {
 export async function adminSupporters(env, now = Date.now()) {
   const since = Math.floor(now / 1000) - ONE_TIME_DAYS * 86400;
   const { results } = await env.DB.prepare(`SELECT id, kind, name, coffees, level, active, at FROM supporters
-    ORDER BY at DESC LIMIT 200`).all();
+    ORDER BY at DESC`).all();
   return { supporters: results.map((r) => ({ id: r.id, kind: r.kind, name: r.name, coffees: r.coffees || null, level: r.level || null,
     at: r.at * 1000, byHand: r.id.startsWith('manual:'),
     shown: (r.kind === 'member' || r.kind === 'monthly') ? r.active === 1 : r.at >= since })) };

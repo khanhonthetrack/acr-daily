@@ -235,7 +235,7 @@ test('a seat is never more than driving, and never anyone else\'s', async () => 
   assert.equal((await as('/api/runs', 1, { challengeId: `${today()}/1` })).status, 403);
 });
 
-test('stakes and fees: on the driver\'s own phone before READY; an email account has none', async () => {
+test('stakes and fees: on the driver\'s own phone before READY; an email account\'s as everyone\'s, 1V1s and cups too', async () => {
   const w = world();
   w.person(7, '1' + '0'.repeat(16));
   const { P } = await w.party(2, 7);
@@ -245,10 +245,28 @@ test('stakes and fees: on the driver\'s own phone before READY; an email account
   assert.equal((await w.call(`${P}/ready`, 2, {})).status, 409);
   assert.equal((await w.call('/api/credits/wager', 2, {})).status, 200);
   assert.equal((await w.call(`${P}/ready`, 2, {})).status, 200);
-  assert.match((await w.call(P, 7)).data.party.official.mine.why.text, /link your Steam account/);
+  assert.equal((await w.call(P, 7)).data.party.official.mine.why.pay, 'wager');
+  assert.equal((await w.call('/api/credits/wager', 7, {})).status, 200);
+  assert.equal((await w.call(`${P}/ready`, 7, {})).status, 200);
   await w.call(`${P}/official`, 1, { what: 'tt2' });
   mine = (await w.call(P, 2)).data.party.official;
   assert.deepEqual([mine.id, mine.mine.why.pay, mine.mine.why.slot], [`tt:${weekOf(Date.now())}/2`, 'tt', 2]);
+  assert.equal((await w.call(P, 7)).data.party.official.mine.why.pay, 'tt');
+  const paid = (await w.call('/api/tt/enter', 7, { slot: 2 })).data;
+  assert.ok(paid.entered && paid.fee > 0, JSON.stringify(paid));
+  // a 1V1 with a stake between two email accounts, and a cup with a fee
+  w.person(8, '1' + '0'.repeat(15) + '8');
+  const H = 3600000, now = Date.now();
+  const made = await w.call('/api/h2h', 7, { opponent: '1' + '0'.repeat(15) + '8', stake: 50, event: { rally: 'Wales', car: 'Skoda Fabia RS Rally2', stages: [{ day: 1, track: 'Wales 0', weather: 'Clear', time: '12:00' }], opens: now + H, closes: now + 48 * H } });
+  assert.equal(made.status, 200, JSON.stringify(made.data));
+  const yes = await w.call(`/api/h2h/${made.data.id}/accept`, 8, {});
+  assert.equal(yes.data.status, 'accepted', JSON.stringify(yes.data));
+  assert.equal(w.db.prepare('SELECT balance FROM credits WHERE steam_id = ?').get('1' + '0'.repeat(15) + '8').balance, 450);
+  const cup = await w.call('/api/cups', 1, { name: 'Paid cup', size: 4, fee: 100, split: 'all', roundHours: 24, starts: now + 2 * H, event: { rally: 'Wales', car: 'Skoda Fabia RS Rally2', stages: [{ day: 1, track: 'Wales 0', weather: 'Clear', time: '12:00' }] } });
+  assert.equal(cup.status, 200, JSON.stringify(cup.data));
+  const inCup = await w.call(`/api/cups/${cup.data.id}/join`, 8, {});
+  assert.equal(inCup.data.entered, true, JSON.stringify(inCup.data));
+  assert.equal(w.db.prepare('SELECT fee FROM cup_entries WHERE steam_id = ?').get('1' + '0'.repeat(15) + '8').fee, 100);
   await w.call(`${P}/official`, 1, { what: 'tt1' });
   assert.equal((await w.call(`${P}/ready`, 7, {})).status, 200, 'the free one is for everyone');
   const off = await w.call(`${P}/ready`, 7, { on: false });

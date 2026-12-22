@@ -30,7 +30,7 @@ Four parts, each useful on its own and built in this order:
 
 | Question | Answer |
 |---|---|
-| What email-only drivers may do | They count on the boards but aren't rated. No stakes, entry fees or paid cups until they link Steam. |
+| What email-only drivers may do | Everything a Steam account may (since 22 Dec 2026; before that no rating, stakes or entry fees). |
 | Hotseat runs on a daily's board | They count fully, with no mark. |
 | Official events in the first version | SS1, SS2, the CODRIVER daily and the time trial. Rallies and championships later. |
 | Turns in a party rally | Stage by stage. From SS2 on, last place drives first and the leader drives last. |
@@ -59,7 +59,7 @@ The first time, the driver picks a name (today's rules: 3 to 20 characters, uniq
 
 - **The account.** Every table is keyed by `steam_id`, and the code expects 17 digits in about fifteen places. Email
   drivers get a 17-digit id of our own starting with `1` (Steam's start with `7656119`). No table changes its key and the
-  pages keep working. One helper, `isSteamId()`, decides what is Steam-only: the rating, stakes, the Steam profile link
+  pages keep working. One helper, `isSteamId()`, decides what is Steam-only: the Steam profile link
   and fetching Steam's name and picture.
 - **The address** goes in a table of its own (`emails`), never in `players`: `playerFrom` reads all of `players`, so a
   column there could end up in an answer by mistake. No page or API shows an address to anyone but its owner.
@@ -74,12 +74,12 @@ The first time, the driver picks a name (today's rules: 3 to 20 characters, uniq
 |---|---|---|
 | Driver page, name, picture, flag, team, inbox | yes | yes |
 | SS1, CODRIVER, TT1, free events | yes | yes |
-| SS2, TT2, 1V1 stakes, cups with a fee | no | yes |
-| Credits | earned, not staked | yes |
-| World rating | no | yes |
+| SS2, TT2, 1V1 stakes, cups with a fee | yes | yes |
+| Credits | yes | yes |
+| World rating, RANK | yes | yes |
 
-When a daily is rated, email-only drivers are left out of the field altogether. Otherwise every extra account that finishes
-last would give rating to everyone above it.
+Until 22 Dec 2026 email-only drivers were not rated and could not stake, because one person can make several accounts: each
+extra one that finishes last gives rating to everyone above it, and collects credits it can stake against its owner.
 
 ### Linking Steam later
 

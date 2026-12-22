@@ -44,7 +44,7 @@ test('what counts: the hourly and the World Rally Series sessions from RANK_FROM
     [true, true, true, true, true, false, false, false]);
   assert.equal(rankable(env, 'rally2', T0 - 1), false);
   assert.equal(rankable({}, 'rally2', T0), false);
-  assert.deepEqual(rankRule(env, 'rally2', T0, [sid(1), sid(2), EMAIL]), { min: 6, have: 2 });   // (an email account: not one of the 6)
+  assert.deepEqual(rankRule(env, 'rally2', T0, [sid(1), sid(2), EMAIL]), { min: 6, have: 3 });   // (an email account counts too)
   assert.equal(rankRule(env, 'skoda', T0, [sid(1)]), null);
 });
 
@@ -72,14 +72,14 @@ test('a session of 6: everyone from 1200, the winner up, a no-show down as a DNF
   assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM ratings').get().n, 0);   // (the dailies' rating is not touched)
 });
 
-test('fewer than 6 signed up, or 6 with an email account: marked, nothing moves; before RANK_FROM: not looked at', async () => {
+test('fewer than 6 signed up: marked, nothing moves; 6 with an email account: ranked; before RANK_FROM: not looked at', async () => {
   const f = world();
   f.db.prepare('INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)').run(EMAIL, 'Mail');
   const a = session(f, { ids: ids(5) }), b = session(f, { series: 'junior', ids: [...ids(5), EMAIL], starts: T0 + 2 * HOUR });
   session(f, { series: 'classic', ids: ids(7), starts: T0 - HOUR });
   const got = await rankTick(f.env, b.closes + 35 * MIN);
-  assert.deepEqual(got.map((x) => [x.ref, x.drivers, x.rated]), [[`live:${a.id}`, 5, false], [`live:${b.id}`, 5, false]]);
-  assert.equal(ranks(f).size, 0);
+  assert.deepEqual(got.map((x) => [x.ref, x.drivers, x.rated]), [[`live:${a.id}`, 5, false], [`live:${b.id}`, 6, true]]);
+  assert.deepEqual([ranks(f).size, ranks(f).get(EMAIL).races], [6, 1]);
   assert.deepEqual(await rankTick(f.env, b.closes + 60 * MIN), []);
 });
 
