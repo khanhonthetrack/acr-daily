@@ -94,6 +94,18 @@ class TestCommunity(Base):
         self.assertFalse(cm.requires_ok('acrp-spalona', self.game, 'AcrXsVp53FullForward', packs))
         self.assertFalse(cm.requires_ok('acrp-goworow', self.game, 'AcrXsVt99FullForward', {}))
 
+    def test_requires_ok_knows_every_stage_put_in_by_hand(self):
+        # (the names in the authors' real packages, 22 Dec 2026; no record of ours, as for files put in by hand)
+        for stage, name in (('RSFafeFadeFullForward', 'FafeFadeFullForward'), ('RSOuninpohjaFadeFullForward', 'OuninpohjaFadeFullForward'),
+                            ('RsgLaukaa01R2Forward', 'RsgLaukaa01Forward'), ('AcrXsVp53xa7835a88FullForward', 'AcrXsVp53xa7835a88Forward'),
+                            ('FrencqWidehemV2Nord', 'FrencqWidehemV2Nord'), ('VerchocqErgnyV2Nord', 'VerchocqErgnyV2Nord')):
+            packs = {'~mods\\x_P.utoc': [name]}
+            self.assertTrue(cm.requires_ok('x', self.game, stage, packs), stage)
+            self.assertEqual(cm.stages_in_game({'stages': [{'stageId': stage}]}, packs), [stage])
+        # (one stage of a pack isn't another, nor an old version the new one)
+        self.assertFalse(cm.requires_ok('x', self.game, 'RSFafeFadeFullForward', {'p': ['FafeFadeFullReverse', 'FafeFadeCut1Forward', 'FafeFull']}))
+        self.assertFalse(cm.requires_ok('x', self.game, 'FrencqWidehemV2Nord', {'p': ['FrencqWidehemNord']}))
+
     def test_a_zip_in_parts(self):
         """A zip over GitHub's 2 GB a file: in parts next to the manifest, joined as they come."""
         with open(self.zip, 'rb') as f:

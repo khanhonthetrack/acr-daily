@@ -1873,11 +1873,17 @@ def stage_packs(game, ids=()):
     return out
 
 
+# Stages whose package names them otherwise than the game's stage list (read from the packages, 22 Dec 2026): put in by hand,
+# with no record of ours, DRIVE and their cards asked to install them again. {the list's id: the package's}
+PACK_NAMES = {'rsfafefadefullforward': 'fafefadefullforward', 'rsouninpohjafadefullforward': 'ouninpohjafadefullforward',
+              'rsglaukaa01r2forward': 'rsglaukaa01forward'}
+
+
 def _stage_keys(stage_id):
     k = str(stage_id or '').lower()
     if not k:
         return set()
-    return {k, k.replace('fullforward', 'forward').replace('fullreverse', 'reverse')}
+    return {x.replace('fullforward', 'forward').replace('fullreverse', 'reverse') for x in (k, PACK_NAMES.get(k, k))} | {k}
 
 
 def car_in_game(item, game):
