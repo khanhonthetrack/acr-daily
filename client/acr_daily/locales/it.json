@@ -4177,5 +4177,10 @@
  "Off your Service Park time.": "Sul tuo tempo al parco assistenza.",
  "Off recovery trucks, up to %s each.": "Sui carri attrezzi, fino a %s ciascuno.",
  "Off borrowed historic cars, up to %s each.": "Sulle auto storiche a noleggio, fino a %s ciascuna.",
- "Up to %s each.": "Fino a %s ciascuno."
+ "Up to %s each.": "Fino a %s ciascuno.",
+ "Pick it in the game's settings: Text Language, Co-Driver Language.": "Sceglilo nelle impostazioni del gioco: Text Language, Co-Driver Language.",
+ "Made for another version of the game: wait for a newer one.": "Fatto per un'altra versione del gioco: aspettane uno più recente.",
+ "Uninstall %s? If you use it, first pick another Text Language and Co-Driver Language in the game's settings.": "Disinstallare %s? Se lo usi, scegli prima un'altra Text Language e Co-Driver Language nelle impostazioni del gioco.",
+ "The game's own menus in Japanese, and two Japanese co-drivers for its pace notes.": "I menu del gioco in giapponese e due copiloti giapponesi per le sue note.",
+ "%s changes the same files of the game: take it out first.": "%s modifica gli stessi file del gioco: toglilo prima."
 }

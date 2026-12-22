@@ -54,6 +54,8 @@ def _ours(game):
     out |= {p['name'].lower() for p in stagecalendars.PACKS.values()}
     out |= {str(f.get('path') or '').replace('\\', '/').rsplit('/', 1)[-1].rsplit('.', 1)[0].lower()
             for f in (school.record(game) or {}).get('files') or ()}
+    from . import langpack                           # (its row is in COMMENTARY)
+    out.add(langpack.STEM.lower())
     return out - {''}
 
 

@@ -81,6 +81,9 @@ class Downloads:
         if kind == 'school':
             from . import school
             return school.NAME
+        if kind == 'lang':
+            from . import langpack
+            return langpack.NAME
         if kind == 'comm':
             from . import commentator
             return commentator.LANG_NAMES.get(ident, ident)
@@ -98,7 +101,7 @@ class Downloads:
         """{state, words, frac, button, remove, stop}: state 'none' | 'update' | 'ready' | 'busy' | 'queued' | 'waiting' |
         'failed' | 'no' (nothing to press); button: the main button's words or None; remove, stop: can it be."""
         s = {'comm': self._comm, 'item': self._item, 'livery': self._livery, 'lic': self._licence,
-             'school': self._school}[key[0]](key[1])
+             'school': self._school, 'lang': self._lang}[key[0]](key[1])
         s = dict({'state': 'none', 'words': '', 'frac': None, 'button': None, 'remove': False, 'stop': False, 'dot': None}, **s)
         if key in self.queue and s['state'] not in ('busy', 'waiting'):
             s.update(state='queued', words=_('Waiting for its turn'), button=None, remove=False, stop=True)
@@ -230,6 +233,30 @@ class Downloads:
         return {'words': _('Built on your PC from your own game in about two minutes. Needs %d GB free.') % school.FREE_GB,
                 'button': _('INSTALL')}
 
+    def _lang(self, _ident):
+        """Uzu Rally Lab's Japanese for the game itself (langpack.py)."""
+        from . import langpack
+        lp = langpack.of(self.app)
+        if lp.busy:
+            return {'state': 'busy', 'words': lp.busy, 'frac': lp.frac, 'stop': lp.can_stop()}
+        if not lp.game():
+            return {'state': 'no', 'words': _("Can't find the game.")}
+        st = lp.state()
+        there = st != 'none'
+        if lp.error:
+            return {'state': 'failed', 'words': lp.error, 'button': _('TRY AGAIN') if st != 'ready' else None, 'remove': there}
+        if st == 'ready':
+            return {'state': 'ready', 'remove': True,
+                    'words': _('Installed') + '  ·  ' + _("Pick it in the game's settings: Text Language, Co-Driver Language.")}
+        if not langpack.fits(lp.game()):
+            return {'state': 'no', 'words': _('Made for another version of the game: wait for a newer one.'), 'remove': there}
+        if st == 'update':
+            return {'state': 'update', 'words': _('An update is ready.'), 'button': _('UPDATE'), 'remove': True}
+        if st == 'broken':
+            return {'words': _('The game was updated, or files of it are gone: install it again.'), 'button': _('INSTALL'),
+                    'remove': True}
+        return {'words': _size(langpack.PACK['zip']['size']), 'button': _('INSTALL')}
+
     def _licence(self, ident):
         lc, x = self.app.licences, self._lic(ident)
         if x is None:
@@ -343,6 +370,13 @@ class Downloads:
                 messagebox.showinfo('ACR Daily', _('Close the game first.'))
             elif messagebox.askyesno('ACR Daily', _('Uninstall %s? Your progress in it stays.') % self.name(key)):
                 school.of(a).uninstall()
+        elif kind == 'lang':
+            from . import langpack
+            if saveslot.game_running():
+                messagebox.showinfo('ACR Daily', _('Close the game first.'))
+            elif messagebox.askyesno('ACR Daily', _("Uninstall %s? If you use it, first pick another Text Language and Co-Driver "
+                                                    "Language in the game's settings.") % self.name(key)):
+                langpack.of(a).uninstall()
         elif a.licences.busy():
             messagebox.showinfo('ACR Daily', _('Wait until the stages being made are done.'))
         elif saveslot.game_running():
@@ -373,6 +407,9 @@ class Downloads:
         elif kind == 'school':
             from . import school
             school.of(a).stop()
+        elif kind == 'lang':
+            from . import langpack
+            langpack.of(a).stop()
         else:
             it = self.item(ident)
             if it.get('install') == 'export' and a._export_mine(it):
@@ -482,6 +519,9 @@ class Downloads:
         elif kind == 'school':
             from . import school
             school.of(a).install()
+        elif kind == 'lang':
+            from . import langpack
+            langpack.of(a).install()
         else:
             it = self.item(ident)
             man = (a._community_man or {}).get(it['id'])
@@ -497,7 +537,8 @@ class Downloads:
         a = self.app
         sc = getattr(a, 'school', None)
         if self.active() or a.licences.busy() or any((getattr(a, n, None) or {}) for n in (
-                '_community_busy', '_community_pending', '_livery_busy', '_export_now')) or getattr(sc, 'busy', None) or any(
+                '_community_busy', '_community_pending', '_livery_busy', '_export_now')) or getattr(sc, 'busy', None) or getattr(
+                getattr(a, 'langpack', None), 'busy', None) or any(
                 commentator.packs.state(c)['state'] in ('downloading', 'removing') for c in commentator.packs.manifest()):
             return _('Wait until the downloads are done, then change the folder.')
         if saveslot.game_running():
@@ -931,8 +972,11 @@ class DownloadsPage:
         a = self.app
         if self.tab == 'comm':
             from . import commentator
-            return [('comm', c) for c in commentator.LANG_NAMES if c in commentator.packs.manifest()
-                    or commentator.packs.state(c)['state'] == 'shipped'], 0
+            ks = [('comm', c) for c in commentator.LANG_NAMES if c in commentator.packs.manifest()
+                  or commentator.packs.state(c)['state'] == 'shipped']
+            from . import i18n                           # (the game in Japanese: first for who reads it, else last)
+            ks.insert(0 if i18n.lang() == 'ja' else len(ks), ('lang', 'ja'))
+            return ks, 0
         if self.tab in ('tracks', 'cars'):
             ks = [('item', str(x['id'])) for x in a._items(self.tab)]
             if self.tab == 'tracks' and _school_open(a):  # (the school first: its own mode, school.py; only for
@@ -1032,6 +1076,9 @@ class DownloadsPage:
         if kind == 'school':
             from . import school
             return _('by %s') % school.AUTHOR + '  ·  ' + _('Hokkaido, Japan. Lessons, free drive with everyone and a daily leaderboard.')
+        if kind == 'lang':
+            from . import langpack
+            return _('by %s') % langpack.AUTHOR + '  ·  ' + _("The game's own menus in Japanese, and two Japanese co-drivers for its pace notes.")
         about = (self.d._lic(ident) or {}).get('about') or ''
         return about.split('. ')[0].rstrip('.') + '.' if '. ' in about else about
 
@@ -1214,7 +1261,7 @@ class DownloadsPage:
             if kind == 'item':
                 n += any(str(x['id']) == ident for x in self.app._items(tab)) if tab in ('tracks', 'cars') else 0
             else:
-                n += {'comm': 'comm', 'livery': 'liveries', 'lic': 'lic', 'school': 'tracks'}[kind] == tab
+                n += {'comm': 'comm', 'livery': 'liveries', 'lic': 'lic', 'school': 'tracks', 'lang': 'comm'}[kind] == tab
         return n
 
     def _free(self):

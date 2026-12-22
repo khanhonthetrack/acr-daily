@@ -4119,5 +4119,10 @@
  "Off your Service Park time.": "サービスパークの作業時間が割引。",
  "Off recovery trucks, up to %s each.": "レッカー車が割引。1回につき最大 %s。",
  "Off borrowed historic cars, up to %s each.": "ヒストリックカーのレンタルが割引。1回につき最大 %s。",
- "Up to %s each.": "1回につき最大 %s。"
+ "Up to %s each.": "1回につき最大 %s。",
+ "Pick it in the game's settings: Text Language, Co-Driver Language.": "ゲームの設定の「Text Language」と「Co-Driver Language」で選んでください。",
+ "Made for another version of the game: wait for a newer one.": "別のバージョンのゲーム向けです：新しいものを待ってください。",
+ "Uninstall %s? If you use it, first pick another Text Language and Co-Driver Language in the game's settings.": "%s をアンインストールしますか？使用中の場合は、先にゲームの設定で Text Language と Co-Driver Language を別の言語にしてください。",
+ "The game's own menus in Japanese, and two Japanese co-drivers for its pace notes.": "ゲーム本体のメニューの日本語化と、ペースノートを読む日本語コ・ドライバー2人。",
+ "%s changes the same files of the game: take it out first.": "%s がゲームの同じファイルを変更しています：先に取り外してください。"
 }

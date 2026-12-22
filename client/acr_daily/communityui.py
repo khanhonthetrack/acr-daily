@@ -426,6 +426,8 @@ class CommunityUI:
                 game = None
             build = community.game_build(game)
             gone = community.guard(game, build) if game else []
+            from . import langpack
+            langpack.guard(game)
             packs = community.stage_packs(game, self._catalogue_stage_ids(data)) if game else {}
             switch = stageswitch.state(game) if game else {}
             parked = stageswitch.parked_packs(game, self._catalogue_stage_ids(data)) if game else {}

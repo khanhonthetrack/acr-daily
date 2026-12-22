@@ -4119,5 +4119,10 @@
  "Off your Service Park time.": "用于抵扣维修区时间费用。",
  "Off recovery trucks, up to %s each.": "救援车抵扣，每次最多 %s。",
  "Off borrowed historic cars, up to %s each.": "借用历史赛车抵扣，每次最多 %s。",
- "Up to %s each.": "每场最多 %s。"
+ "Up to %s each.": "每场最多 %s。",
+ "Pick it in the game's settings: Text Language, Co-Driver Language.": "在游戏设置中选择：Text Language、Co-Driver Language。",
+ "Made for another version of the game: wait for a newer one.": "适用于其他版本的游戏：请等待新版本。",
+ "Uninstall %s? If you use it, first pick another Text Language and Co-Driver Language in the game's settings.": "卸载 %s？如果正在使用，请先在游戏设置中选择其他 Text Language 和 Co-Driver Language。",
+ "The game's own menus in Japanese, and two Japanese co-drivers for its pace notes.": "游戏本身的日语菜单，以及两位播报路书的日语领航员。",
+ "%s changes the same files of the game: take it out first.": "%s 修改了游戏的相同文件：请先将其移除。"
 }

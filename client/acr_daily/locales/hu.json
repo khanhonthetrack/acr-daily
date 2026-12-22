@@ -4119,5 +4119,10 @@
  "Off your Service Park time.": "Kedvezmény a szervizpark idejére.",
  "Off recovery trucks, up to %s each.": "Kedvezmény az autómentőkre, egyenként legfeljebb %s.",
  "Off borrowed historic cars, up to %s each.": "Kedvezmény a kölcsönzött történelmi autókra, egyenként legfeljebb %s.",
- "Up to %s each.": "Egyenként legfeljebb %s."
+ "Up to %s each.": "Egyenként legfeljebb %s.",
+ "Pick it in the game's settings: Text Language, Co-Driver Language.": "Válaszd ki a játék beállításaiban: Text Language, Co-Driver Language.",
+ "Made for another version of the game: wait for a newer one.": "A játék másik verziójához készült: várj egy újabbra.",
+ "Uninstall %s? If you use it, first pick another Text Language and Co-Driver Language in the game's settings.": "Eltávolítod: %s? Ha használod, előbb válassz másik Text Language és Co-Driver Language beállítást a játékban.",
+ "The game's own menus in Japanese, and two Japanese co-drivers for its pace notes.": "A játék menüi japánul, és két japán navigátor az itinerhez.",
+ "%s changes the same files of the game: take it out first.": "%s a játék ugyanazon fájljait módosítja: előbb azt vedd ki."
 }

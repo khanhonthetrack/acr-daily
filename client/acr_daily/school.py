@@ -52,10 +52,13 @@ LEVEL = 'AcrXsUzuSchool'
 # ACR Daily on its GitHub releases, uzu's thumbs up the same day: INSTALL downloads it, no private link any more)
 # (0.9.4, uzu 19 Dec 2026: school_roads.lua's "surf" after "pts" again, no crash when its stage row is missing. uzu sent
 # the 14 changed files; the full zip is 0.9.3's with those over it, every file checked against 0.9.4's school.json)
-PACKAGE = {'version': '0.9.4', 'file': 'SapporoTeineRallySchool-0.9.4-acrdaily.zip', 'size': 547730979,
-           'sha256': '11fd679a954b2e4536db49df389bdf4566c049511b1a8fb8c6616f8397989e5a',
-           'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/school-0.9.4/'
-                  'SapporoTeineRallySchool-0.9.4-acrdaily.zip'}
+# (0.9.5, uzu 22 Dec 2026: the game's off-track cut and wrong-way / height respawn, and the camera round the car at the
+# start, were off on every stage with the school installed, the dailies' too, since 0.9.0: now in the school only. Made
+# as 0.9.4 was, from uzu's 5 changed files)
+PACKAGE = {'version': '0.9.5', 'file': 'SapporoTeineRallySchool-0.9.5-acrdaily.zip', 'size': 547732346,
+           'sha256': '72e4a6e57e60a036d1cb61872ef6031dae70f79d973e40ac9298485538ba3116',
+           'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/school-0.9.5/'
+                  'SapporoTeineRallySchool-0.9.5-acrdaily.zip'}
 SCRIPT = 'school-install.ps1'
 RECORD = 'SapporoTeineRallySchool.install.json'      # (in ~mods: what the script put in, with each file's SHA-256)
 PLAIN = 'zz_acrxs_registry_P'                        # (the kit's name for a stage list: London's too)
