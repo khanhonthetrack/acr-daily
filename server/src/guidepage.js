@@ -103,7 +103,7 @@ ${siteHeader(env, { me: true })}
   <nav class="toc" aria-label="${t('Contents')}">
     <a href="#start">${t('Set up')}</a><a href="#dailies">${t('The dailies')}</a><a href="#rules">${t('Rules')}</a><a href="#credits">${t('Credits')}</a>
     <a class="mode m-tt" href="#tt">${t('Time trial')}</a><a class="mode m-ranked" href="#ranked">${t('RANKED')}</a><a class="mode m-leagues" href="#leagues">${t('Championships')}</a><a class="mode m-1v1" href="#1v1">1V1</a><a class="mode m-cups" href="#cups">${t('Cups')}</a>
-    <a href="#licences">${t('Licences')}</a><a href="#watch">${t('Watch')}</a><a href="#community">${t('Community')}</a>
+    <a href="#roadtopro">${t('Road to Pro')}</a><a href="#licences">${t('Licences')}</a><a href="#school">${t('School')}</a><a href="#party">${t('Party')}</a><a href="#watch">${t('Watch')}</a><a href="#community">${t('Community')}</a>
     <a href="#rating">${t('Rating')}</a><a href="#driver">${t('Your page')}</a><a href="#shop">${t('Shop')}</a><a class="mode m-inbox" href="#inbox">${t('Inbox')}</a>
     <a href="#app">${t('The app')}</a><a href="#faq">${t('FAQ')}</a>
   </nav>
@@ -120,6 +120,8 @@ ${siteHeader(env, { me: true })}
       <h3>${t('Sign in with Steam')}</h3>
       <p>${t("Open ACR Daily and click <b>SIGN IN WITH STEAM</b>. With Steam running, it's one click on Steam's own page. We never see your password.")}</p>
       <span class="btn steam">${STEAM} ${t('Sign in with Steam')}</span>
+      <p>${t("Sign in with your phone: scan the QR code in the launcher or the game. You can also sign in by email, or add an email on your driver page.")}</p>
+      <p class="small">${t('You drive Assetto Corsa Rally? Use Steam. By email you are on every board too, but not rated, and without stakes, until you link Steam.')}</p>
     </div></li>
     <li><div>
       <h3>${t('Open ACR DAILY in the game')}</h3>
@@ -180,6 +182,8 @@ ${siteHeader(env, { me: true })}
   <div class="part">
     <p>${t("A ranked rally every hour, four series in turn: Rally2, Rally4 Junior Cup, Group 4 Classics and Sixties Heroes. Register in the app's <b>RANKED</b> tab in the 30 minutes before the hour.")}</p>
     <p>${t("At the hour its 3 stages are drawn. One car starts at a time: the game shows your place, red while you wait, green when it's your turn. Each rally gets its results page.")}</p>
+    <p>${t("World Rally Series '27: a season championship for the World Rally Cars. One event a weekend, six sessions: Friday, Saturday and Sunday at 12:00 and 20:00 UTC.")} ${t('Points to the top 100 of each event; the season counts your best 8 of 12.')}</p>
+    <p>${t("Its calendar, standings and every event's itinerary on acrdaily.com/wrs.").replace('acrdaily.com/wrs', '<a href="/wrs">acrdaily.com/wrs</a>')}</p>
     <p>${t('Anyone can set up a live event of their own ({0}): its stages, cars, start time and the gap between cars, for solo drivers or crews of driver and co-driver. Drivers register under <b>MULTIPLAYER › CUSTOM</b> or on the event\'s page.', `<a href="/custom">${t('Custom events')}</a>`)}</p>
   </div>
 
@@ -204,10 +208,27 @@ ${siteHeader(env, { me: true })}
     <p>${t('Anyone can run a cup and decide how the pot is shared: a % for each place, down the bracket. <b>Official</b> cups are ours: prize credits on top, sometimes new stages each round, and posts on {0}.', '<a href="/discord">Discord</a>')}</p>
   </div>
 
+  <h2 id="roadtopro">${t('Road to Pro')}</h2>
+  <div class="part">
+    <p>${t('Rally seasons with your own cars and money. Five tiers, Rookie to World.')} ${t("Play it in the app: CAREER in the game's menu.")}</p>
+    <p><a href="/career">${t('Road to Pro')}</a></p>
+  </div>
+
   <h2 id="licences">${t('Licences')}</h2>
   <div class="part">
     <p>${t("Five licences, Rookie to World: 75 short tests, each teaching one thing (braking, pace notes, crests, snow, the Scandinavian flick...) with its own car, conditions and a stage made on your PC. Drive a test as often as you like. A medal on every test of a licence earns it, and it shows on your profile.")}</p>
-    <p>${t('In the game: <b>CAREER › LICENCE</b>. Every test, its medal times and its board: {0}.', `<a href="/licences">${t('Licences')}</a>`)}</p>
+    <p>${t('In the game: <b>CAREER › LICENCES</b>. Every test, its medal times and its board: {0}.', `<a href="/licences">${t('Licences')}</a>`)}</p>
+  </div>
+
+  <h2 id="school">${t('School')}</h2>
+  <div class="part">
+    <p>${t('<b>SCHOOL</b>: SAPPORO TEINE RALLY SCHOOL by Uzu Rally Lab. Install it in DOWNLOADS, then take its lessons or drive freely with everyone online.')}</p>
+    <p>${t("SCHOOL DAILY: a new run, car, weather and time each day in the school's free drive. A time on its board: +40 credits, each daily task +20.")}</p>
+  </div>
+
+  <h2 id="party">${t('Party')}</h2>
+  <div class="part">
+    <p>${t("PARTY: friends on one PC take turns at the Service Park, in a party rally or the dailies. Each driver's time counts as their own.")}</p>
   </div>
 
   <h2 id="watch">${t('Watch')}</h2>
@@ -218,8 +239,8 @@ ${siteHeader(env, { me: true })}
 
   <h2 id="community">${t('Community')}</h2>
   <div class="part">
-    <p>${t("Tracks made by the community install in one click from <b>COMMUNITY › TRACKS</b>: London, Lousã, Thiérache, Tossa de Mar, the Côte d'Opale and Créquy stages, JAnVi's demo, Fafe, Ouninpohja, Laukaa, Goworów and Spalona. Rallies, championships and time trials can use them, and DRIVE offers to install one you don't have.")}</p>
-    <p>${t("<b>COMMUNITY</b> also has the drivers' liveries ({0}), installed in one click, and car setups to share and use ({1}).", `<a href="/liveries">${t('Liveries')}</a>`, `<a href="/setups">${t('Setups')}</a>`)}</p>
+    <p>${t("Tracks made by the community install in one click from <b>DOWNLOADS › TRACKS</b> in the app: London, Lousã, Thiérache, Tossa de Mar, the Côte d'Opale and Créquy stages, JAnVi's demo, Fafe, Ouninpohja, Laukaa, Goworów and Spalona. Rallies, championships and time trials can use them, and DRIVE offers to install one you don't have.")}</p>
+    <p>${t("<b>DOWNLOADS</b> also has the drivers' liveries ({0}), car setups to share and use ({1}), and <b>MY MODS</b> for mods of your own.", `<a href="/liveries">${t('Liveries')}</a>`, `<a href="/setups">${t('Setups')}</a>`)}</p>
   </div>
 
   <h2 id="rating">${t('Rating')}</h2>
@@ -277,7 +298,7 @@ ${siteHeader(env, { me: true })}
     <dt>${t('How do I update?')}</dt>
     <dd>${t('Click <b>UPDATE</b> in the ACR Daily window when it shows. The app installs the new version by itself.')}</dd>
     <dt>${t("The timer doesn't show in the game.")}</dt>
-    <dd>${t('Start the game again after the app first adds its mod, and check SETTINGS › Timer › Show the timer.')}</dd>
+    <dd>${t('Start the game again after the app first adds its mod, and check SETTINGS › In-game displays › Show the timer.')}</dd>
     <dt>${t('My time went missing.')}</dt>
     <dd>${t('Most lost finishes come back by themselves through your replay. If yours doesn\'t, open SETTINGS › Game save › <b>Send diagnostics</b> in the game: it sends us the app\'s notes and your save.')}</dd>
     <dt>${t('Does the app change my game?')}</dt>
