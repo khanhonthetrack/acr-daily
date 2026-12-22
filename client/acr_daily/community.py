@@ -256,7 +256,10 @@ def requires_ok(item_id, game=None, stage_id=None, packs=None):
         return False
     if packs is None:
         packs = stage_packs(game, [stage_id])
-    return any(s.lower() == str(stage_id).lower() for ids in packs.values() for s in ids)
+    # (a package may call its stage <id>Forward where the server says <id>FullForward: read as stages_in_game does. Before,
+    # DRIVE asked to install Goworów and Spalona again, already in the game: 22 Dec 2026)
+    want = _stage_keys(stage_id)
+    return any(want & _stage_keys(s) for ids in packs.values() for s in ids)
 
 
 def _game():
