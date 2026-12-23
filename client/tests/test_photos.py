@@ -33,6 +33,7 @@ MAKER_SHOTS = {'balti-fafe': ('Balti Racing', 'https://www.patreon.com/cw/BaltiR
                'acrp-goworow': ('Marcin Steblej', 'https://mega.nz/file/eWJFDYwI#kmYHmA6vlVfhnWMUeGrE8Xg2aEcZV7Mc1o56pn7cRPM'),
                'acrp-goworow-gravel': ('Marcin Steblej', 'https://mega.nz/file/Ha4w3QiY#oafAWpArptKqglilvwuiZXzKc7lr3EkrCV3k6v60Vmk'),
                'acrp-goworow-snow': ('Marcin Steblej', 'https://mega.nz/file/yOoDGZ4K#l-y711PPtAKV50FcDKVta5oUiI3KLTOW9XTtpxDAgwI'),
+               'acrp-jaszkowa': ('Marcin Steblej', 'https://mega.nz/file/uaohVQwJ#4jydgrGb1sed2VfthU6tHqUMxV_xHrCJRPt3dnVDHp0'),
                'acrp-spalona': ('Marcin Steblej', 'https://mega.nz/file/jCZUSJzB#cCuduT3xBXamWZSdBbZuTwpaF1fQfA_KiUGJZXMnqgc'),
                'acrp-spalona-1983': ('Marcin Steblej', 'https://mega.nz/file/TK5lwb7Q#bDdpE74zMjHXTT0ihf1vZ5OwFN0XA3xpMv3_k0ePTMc'),
                'x7r1-puma-rally1': ('X7R1', 'https://www.patreon.com/X7R1/posts/ford-puma-rally1-179073256')}

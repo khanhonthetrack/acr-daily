@@ -867,6 +867,12 @@ const STEBLEJ_ITEMS = [
   steblej('goworow-snow', 'Goworów Snow', '14.4', 'Snow', 'The road of Goworów in winter: snow on the road, snow banks beside it, and '
     + 'pace notes.', 'AcrXsSx31x31acf99c', { name: 'acrp_goworow_acr_snow_t (1).rar', size: 788818998,
     sha256: '53cbadddfa8a9ded14e71ce660bb486cc09d9f064b7688c51e466e154a1b3bdc' }, 'yOoDGZ4K#l-y711PPtAKV50FcDKVta5oUiI3KLTOW9XTtpxDAgwI', TCACR_FILE_APP),
+  // (23 Dec 2026, the user: "the same as others from poland made by Marci"; a .rar as Goworów Snow's. Its name and country in
+  // the game's menu from the app after 0.2.28, tcstage.CATALOGUE: before, the file's own, "ACRP Jaszkowa REV ACR". Not in
+  // events until its route is in: routes come from the built stage or a driven run)
+  steblej('jaszkowa', 'Jaszkowa Reverse', '15.3', 'Tarmac', 'Tarmac at Jaszkowa, driven the other way: fields, wooden houses and '
+    + 'crowds by the road, with pace notes.', 'AcrXsZr31xef05c233', { name: 'acrp_jaszkowa_rev_acr (1).rar', size: 856318691,
+    sha256: '364b07cc06c32f98819ab75fd44c71b57759827a34520f2537100cafc0f82d89' }, 'uaohVQwJ#4jydgrGb1sed2VfthU6tHqUMxV_xHrCJRPt3dnVDHp0'),
 ];
 
 // X7R1's Ford Puma Rally1 (patreon.com/X7R1; the user, 23 Dec 2026: "Integrate to the launcher"): plain game packages,
