@@ -69,7 +69,7 @@ test('made on the website, listed; a private one: its code to see and register; 
   assert.equal(mine.key, `cu${id}`);
   assert.equal(mine.stagesList.length, 2);
   assert.ok(mine.code && mine.form.event.stages.length === 2);
-  assert.ok(mine.openMin >= 75);
+  assert.ok(mine.openMin >= 60);
   // (someone else: it is there, no more)
   const other = (await custom(f, `/api/custom/${id}`, BEN)).body;
   assert.equal(other.canSee, false);
@@ -538,4 +538,10 @@ test('its REMIX stages told to a registered driver ahead, to make before the sta
   const H2 = `/api/liverallies/cu${hid}/${START}`;
   assert.equal((await live(f, `${H2}/signup`, CAT, NOW, { car: 'Skoda Fabia RS Rally2' })).body.me.remix, undefined);
   assert.equal((await live(f, H2, CAT, START - H + 1000)).body.me.remix.length, 1);
+});
+
+test('runs for 1:00 at the shortest (hourly sessions: Discord #suggestions, 23 Dec 2026); shorter is raised to it', async () => {
+  const { checkCustom } = await import('../src/customrules.js');
+  const at = (openMin) => checkCustom({ name: 'Hourly', starts: NOW + 3600000, openMin }, NOW).value.openMs / 60000;
+  assert.deepEqual([at(60), at(45), at(0), at(720), at(800)], [60, 60, 0, 720, 720]);
 });

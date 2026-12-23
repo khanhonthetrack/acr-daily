@@ -557,7 +557,7 @@ export function customEditPage(env, id = null) {
       ${tq('Missed: to the end of the queue (out after three).')});
     field(g,${tq('Break between stages')},choose([0,1,2,3,5,10,15,20,30],['0','1 min','2 min','3 min','5 min','10 min','15 min','20 min','30 min'],C.breakMin,function(v){C.breakMin=+v},' min'));
     field(g,${tq('Car 1 starts')},choose([1,2,3,5,10,15,30],['1 min','2 min','3 min','5 min','10 min','15 min','30 min'],C.firstMin,function(v){C.firstMin=+v},' min'),${tq('after the start')});
-    field(g,${tq('Runs for')},choose([0,75,90,120,150,180,240,300,360,480,720],[${tq('Worked out from the stages')},'1:15','1:30','2:00','2:30','3:00','4:00','5:00','6:00','8:00','12:00'],C.openMin,function(v){C.openMin=+v},function(m){return Math.floor(m/60)+':'+pad2(m%60)}),
+    field(g,${tq('Runs for')},choose([0,60,75,90,120,150,180,240,300,360,480,720],[${tq('Worked out from the stages')},'1:00','1:15','1:30','2:00','2:30','3:00','4:00','5:00','6:00','8:00','12:00'],C.openMin,function(v){C.openMin=+v},function(m){return Math.floor(m/60)+':'+pad2(m%60)}),
       ${tq('Then whoever has not finished: DNF.')});
     if(!LG)field(g,${tq('Who can register')},choose(['1','0'],[${tq('Public: in everyone\'s app')},${tq('Private: its code or invite link')}],C.public?'1':'0',function(v){C.public=v==='1'}));
     field(g,${tq('Drivers')},choose(['0','1'],[${tq('Solo')},${tq('Crews: a driver and a co-driver sign up as a pair')}],C.crew?'1':'0',function(v){C.crew=v==='1'}),
