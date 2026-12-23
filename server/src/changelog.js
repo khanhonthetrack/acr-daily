@@ -75,6 +75,15 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.2.28', date: '2026-12-23', title: N_("X7R1's Ford Puma Rally1, and community cars side by side"), photo: 'x7r1-puma-rally1',
+    changes: [
+      NEW(N_("DOWNLOADS › CARS: the Ford Puma Rally1 2024 by X7R1, one car for tarmac and one for gravel, with or without the helmet camera. For offline practice.")),
+      FIX(N_("You can have several community cars in the game together. Before, only one of them showed in the car list.")),
+      BETTER(N_("Mitsubishi Evo VIII 3.1.0.4 by JJ SimLab: its engine sound is fixed. If you have the older one, update it in DOWNLOADS › CARS.")),
+      FIX(N_("CAREER's dates: your tier and start money come on 1 January, and Season 1 starts with Monte Carlo on 5 January. Its calendar says so now.")),
+    ],
+  },
+  {
     version: '0.2.27', date: '2026-12-23', title: N_("Goworów in the snow and on gravel, split times you can hide"), photo: 'acrp-goworow-snow',
     changes: [
       NEW(N_("Two new stages in DOWNLOADS by Marcin Steblej: Goworów Snow and Goworów Gravel, 14.4 km each. Rallies, cups and time trials can be set on them too.")),

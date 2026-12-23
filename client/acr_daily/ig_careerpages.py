@@ -1493,7 +1493,8 @@ def _weeks(d):
 
 
 def _begins(d, wk, ws):
-    """When a week begins: its Tuesday, but the first of all with the career's opening (Friday 1 January 2027, 01:00 UTC)."""
+    """From when a week is the current one: its Tuesday, but the first of all from the career's opening (Friday 1 January
+    2027, 01:00 UTC). Its date on the page stays its Tuesday, the day its rally starts."""
     o = (d.get('season') or {}).get('opens')
     return o if wk == 1 and o and o < ws else ws
 
@@ -1553,7 +1554,7 @@ def calendar(ig, d, cr):
     gap = 4
     cw = (w - gap * 12) // 13
     head = row(*[size(col(txt('W%d' % wk, 13, 'bold', WHITE if _begins(d, wk, ws) <= now < ws + WEEK_MS else MUTED, sp=100),
-                          txt(_when(_begins(d, wk, ws), '%d %b'), 12, 'semi', MUTED)), w=cw, pad=[0 if i == 0 else gap, 0, 0, 6])
+                          txt(_when(ws, '%d %b'), 12, 'semi', MUTED)), w=cw, pad=[0 if i == 0 else gap, 0, 0, 6])
                  for i, (wk, _k, ws) in enumerate(weeks)])
     # (Weekend Warriors shares its week with that week's side event: a strip of its own under it)
     sides = {x.get('week'): x for x in d.get('sides') or [] if x.get('kind') != 'weekend'}

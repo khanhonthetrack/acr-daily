@@ -483,7 +483,8 @@ class Actions(unittest.TestCase):
     def test_season_ones_first_week_begins_with_the_opening(self):
         d = load('started')
         words = texts(ig_career.page(Ig(d, sub='calendar')))
-        self.assertIn('01 JAN', [w.upper() for w in words])
+        self.assertIn('05 JAN', [w.upper() for w in words])            # (Monte Carlo's start, not the opening's 1 January)
+        self.assertNotIn('01 JAN', [w.upper() for w in words])
         self.assertNotIn('WEEK 0', words)
         self.assertNotIn('WARRIORS', words)
 
