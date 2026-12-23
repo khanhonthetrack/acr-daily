@@ -1195,7 +1195,8 @@ export function eventPage(id, env, meta = {}) {
      hk==='live'?null:${tq('You can stop between stages and carry on later: <b>CONTINUE</b> on the event puts you on the next stage.')}+' '+${tq('Quit the game from a service park: the game keeps its rally only then. Otherwise it takes the rally back and you drive the stages done again (they count only once).')}].forEach(function(x){if(!x)return;var li=el('li');li.innerHTML=x;how.appendChild(li)});
     var rt=$('rulestext');rt.innerHTML='';
     [${tq('One go: your first start counts.')},${tq("The game's stage times plus penalties.")},
-     ${tq('Retire, restart or drive without the app: DNF.')}+(R.retire?' '+F(${tq('A DNF stays in the results: each stage not driven counts as its slowest time + {0} min.')},R.retire):''),${tq('Damage carries over between service parks.')},
+     ${tq('Retire, restart or drive without the app: DNF.')}+(R.retire?' '+F(${tq('A DNF stays in the results: each stage not driven counts as its slowest time + {0} min.')},R.retire):''),
+     R.superrally?F(${tq('Retired? You can rejoin once, at the next Service Park (SUPERRALLY on the event in the app): each stage missed counts {0} min.')},R.superrally):null,${tq('Damage carries over between service parks.')},
      R.realWeather&&R.realWeather.name?F(${tq("The weather: the real weather of {0} on the day, at each stage's start time.")},R.realWeather.name):null,
      ${tq('Finish before the event closes.')},
      hk==='h2h'?${tq('Lower total wins the stakes. No finisher or a tie: stakes back.')}:
@@ -1491,7 +1492,13 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     if(S.rules.splits&&S.hide)S.hide.times=false;
     var rl=el('label');add(rl,el('span',null,${tq('A retirement (DNF)')}));var rs=el('select');
     [0,1,2,5,10,15,30].forEach(function(m){opt(rs,String(m),m?F(${tq('Stays in: slowest time + {0} min per stage missed')},m):${tq('Out of the event')},String(S.rules.retire||0))});
-    rs.onchange=function(){var m=+this.value;if(m)S.rules.retire=m;else delete S.rules.retire};rl.appendChild(rs);g.appendChild(rl);b.appendChild(g);realWx(b)}
+    rs.onchange=function(){var m=+this.value;if(m)S.rules.retire=m;else delete S.rules.retire};rl.appendChild(rs);g.appendChild(rl);
+    // back in after a retirement, once, at the next Service Park (CAREER's superrally for every event: Discord #general,
+    // 23 Dec 2026, e/922: a night stage retired on, day 2 not driven); each stage missed counts as these minutes, flat
+    var sl=el('label');add(sl,el('span',null,${tq('Back in after a retirement')}));var ss=el('select');
+    [0,5,10,15,30].forEach(function(m){opt(ss,String(m),m?F(${tq('Once, at the next Service Park: each stage missed counts {0} min')},m):${tq('Off')},String(S.rules.superrally||0))});
+    ss.onchange=function(){var m=+this.value;if(m)S.rules.superrally=m;else delete S.rules.superrally};sl.appendChild(ss);g.appendChild(sl);
+    b.appendChild(g);realWx(b)}
   // real-world weather (Ballaround, 3 Dec 2026; src/realweather.js): a place anywhere, its weather on each stage's day at
   // its start time, looked up before the event opens; the weather set by hand on each stage until then, and if none is found
   function realWx(b){var rw=S.rules.realWeather,l=el('label');add(l,el('span',null,${tq('Weather')}));var s=el('select');
