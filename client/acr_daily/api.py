@@ -159,20 +159,25 @@ class Api:
 
     def _open(self, req_for, timeout):
         """urlopen(req_for(base)) -> the response, trying acrdaily.com once when the workers.dev name doesn't answer
-        (_try_site). HTTP errors are answers: never retried."""
+        (_try_site), also when another request switched while this one was waiting on the workers.dev name (the sign-in
+        beside the start's other requests). HTTP errors are answers: never retried."""
+        base, mine = self.base, False
         try:
-            return urllib.request.urlopen(req_for(self.base), timeout=timeout)
+            return urllib.request.urlopen(req_for(base), timeout=timeout)
         except urllib.error.HTTPError:
             raise
         except (urllib.error.URLError, OSError):
-            if not self._try_site():
-                raise
+            if self.base == base:                     # (else: switched meanwhile, by another request)
+                mine = self._try_site()
+                if self.base == base:
+                    raise
         try:
-            return urllib.request.urlopen(req_for(self.base), timeout=timeout)
+            return urllib.request.urlopen(req_for(site_of(base)), timeout=timeout)
         except urllib.error.HTTPError:
             raise
         except (urllib.error.URLError, OSError):
-            self._site_down()
+            if mine:                                  # (only the one that switched takes it back)
+                self._site_down()
             raise
 
     @property

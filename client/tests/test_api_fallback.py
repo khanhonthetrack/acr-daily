@@ -59,6 +59,18 @@ class Fallback(unittest.TestCase):
                 self.a._req('GET', '/api/version')
         self.assertEqual(seen, [WORKER + '/api/version', 'https://acrdaily.com/api/version', WORKER + '/api/version'])
 
+    def test_switched_by_another_request_while_waiting(self):
+        urlopen, seen = opener({'acr-daily.acr-daily-server.workers.dev'})
+
+        def slow(req, timeout=None):                      # (another request switches while the sign-in still waits)
+            if req.full_url == WORKER + '/auth/exchange':
+                self.assertEqual(self.a._req('GET', '/api/version'), {'ok': 'acrdaily.com'})
+            return urlopen(req, timeout)
+        with mock.patch('urllib.request.urlopen', slow):
+            self.assertEqual(self.a._req('POST', '/auth/exchange', {'code': 'x'}), {'ok': 'acrdaily.com'})
+        self.assertEqual(self.a.base, 'https://acrdaily.com')
+        self.assertEqual(seen[-1], 'https://acrdaily.com/auth/exchange')
+
     def test_http_error_is_an_answer(self):
         def urlopen(req, timeout=None):
             raise urllib.error.HTTPError(req.full_url, 404, 'nf', {}, io.BytesIO(b'{"error":"no"}'))
