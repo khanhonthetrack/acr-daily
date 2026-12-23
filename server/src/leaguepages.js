@@ -311,7 +311,9 @@ function teamTag(p,x){var t=x&&(x.team||(x.look&&x.look.tag));if(t&&(t.tag||t.te
 // a phone's width (the standings' columns: the totals first) and a table wider than its place: a shade on the side that
 // has more and a line saying it scrolls, until it is scrolled (scrollHint(wrap))
 var NARROW=window.matchMedia?matchMedia('(max-width:760px)'):{matches:false};
-function scrollHint(w,text){if(!w)return;var hint=w.previousElementSibling&&w.previousElementSibling.classList.contains('swipe')?w.previousElementSibling:null;
+function scrollHint(w,text){if(!w)return;var hint=w.previousElementSibling;   // (a few back: the All / My team bar may sit between: stars.js whoBar)
+  for(var i=0;hint&&i<3&&!hint.classList.contains('swipe');i++)hint=hint.previousElementSibling;
+  if(hint&&!hint.classList.contains('swipe'))hint=null;
   if(!hint){hint=el('div','swipe',(text||${tq('Swipe the table sideways for each stage')})+'  →');w.parentNode.insertBefore(hint,w)}
   // the swipe bar: our own, under the table and stuck to the bottom of the screen while the table is on it (its own
   // scrollbar was at the table's end, off the screen on a long table; a phone hides it anyway). Drag it, or tap where
