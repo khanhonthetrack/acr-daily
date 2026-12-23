@@ -1232,7 +1232,7 @@ class CommunityUI:
             words, kind = _('Installed. %s updates or removes it: MANAGE opens it.') % tool, 'good'
         elif st == 'update' and man:
             words, kind = _('Version %s is out (yours: %s). UPDATE downloads it (%s), and %s installs it.') % (
-                man['version'], community.manager_version(man) or '?', community.size_text(man['zip']['size']), tool), 'good'
+                man['version'], self._version_in(it, man), community.size_text(man['zip']['size']), tool), 'good'
         elif st == 'install' and man:
             words, kind = _('Not installed. INSTALL downloads it from %s (%s), and %s installs it.') % (
                 urllib.parse.urlsplit(man['zipUrl']).hostname or '', community.size_text(man['zip']['size']), tool), 'info'
@@ -1247,6 +1247,11 @@ class CommunityUI:
             words += ' ' + _("Another tool's stages are in the game too: only one tool's show at a time.")
             kind = 'muted'
         return words, kind
+
+    def _version_in(self, it, man):
+        """The version in the game of an item its own manager puts in (a car: its files', community.car_version)."""
+        car = it.get('kind') == 'car'
+        return (community.car_version(it, self._community_game) if car else community.manager_version(man)) or '?'
 
     def _community_page_open(self, it, anchor=None):
         """GET IT / OPEN PAGE: the tool's page in the browser. A card more than one tool makes (its `tools`: WRC
@@ -1297,7 +1302,7 @@ class CommunityUI:
         if updating:
             ask = _('%s %s is out (yours: %s). ACR Daily downloads it from %s (%s), checks it, and %s installs it.'
                     '\n\nIts terms: %s\n\nDownload and install the update?') % (
-                it.get('name', it['id']), man['version'], community.manager_version(man) or '?', host, size, tool,
+                it.get('name', it['id']), man['version'], self._version_in(it, man), host, size, tool,
                 it.get('terms') or '')
         elif not installing and car:
             ask = _("%s comes with the car's download, which isn't on this PC any more. Download it again (%s)?") % (tool, size)

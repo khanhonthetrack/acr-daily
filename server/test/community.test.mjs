@@ -30,13 +30,19 @@ test('the first car: JJ SimLab\'s Evo VIII, public from 0.2.12, from its own Git
   const evo = cars[0];
   assert.equal(evo.kind, 'car');
   assert.equal(evo.install, 'manager');                               // (its maker's installer: backs up saves first)
-  assert.match(evo.download.url, /^https:\/\/github\.com\/JJSimLab\/Mitsubishi-Evo-VIII-ACR\/releases\/download\/v2\.0\//);
+  assert.match(evo.download.url, /^https:\/\/github\.com\/JJSimLab\/Mitsubishi-Evo-VIII-ACR\/releases\/download\/v3\.1\.0\.4\//);
   assert.equal(evo.download.url.split('/').pop(), evo.download.name);
   assert.match(evo.download.sha256, /^[0-9a-f]{64}$/);
-  assert.equal(evo.download.size, 136090382);
+  assert.equal(evo.download.size, 465232993);
   assert.match(evo.download.manager, /^[^/]+\/[^/]+\.exe$/);              // (in one folder of the download)
   assert.equal(evo.download.acrBuild, '26756580');
   assert.ok(evo.carFiles.length && evo.carFiles.every((f) => /^zz_JJSEvo8/.test(f)));
+  // (what the installer wrote: over 2.0 another package than in a clean game; 2.0's own is an older version)
+  const sets = Object.fromEntries(evo.carSets.map((s) => [s.files[0], s.version]));
+  assert.equal(sets['zz_JJSEvo8GroupN_3100_P.pak'], evo.download.version);
+  assert.equal(sets['zz_JJSEvo8GroupN_3000_P.pak'], evo.download.version);
+  assert.equal(sets['zz_JJSEvo8Standalone2_P.pak'], '2.0');
+  assert.ok(evo.carSets.every((s) => s.files.length === 3));
   assert.ok(!evo.stages);                                            // (a car: never a stage, never in a pool)
   assert.match(evo.terms, /offline practice/);
   assert.match(evo.credits, /JJ SimLab/);

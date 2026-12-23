@@ -66,8 +66,8 @@ def _is_ours(stem, ours):
 
 
 def containers(game, items=()):
-    """The other mods' containers (not the catalogue's cars, items' carFiles: they have their row in CARS): {(folder, name without extension): {extension: its size}}, a parked one's as it is."""
-    ours, out = _ours(game) | {str(n).rsplit('.', 1)[0].lower() for x in items for n in x.get('carFiles') or ()}, {}
+    """The other mods' containers (not the catalogue's cars, items' carFiles and carSets: they have their row in CARS): {(folder, name without extension): {extension: its size}}, a parked one's as it is."""
+    ours, out = _ours(game) | {n.rsplit('.', 1)[0] for x in items for _, names in community.car_sets(x) for n in names}, {}
     paks = os.path.dirname(community.mods_dir(game))
     for d in (paks, community.mods_dir(game)):
         try:

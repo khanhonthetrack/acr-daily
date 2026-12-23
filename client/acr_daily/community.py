@@ -31,7 +31,7 @@ Stages from other tools (the test builds: an item's `install`):
              lets it go.
              A car (kind 'car': JJ SimLab's Mitsubishi Evo VIII) comes the same way, from its maker's own release, and
              its maker's installer puts it in (it backs up the player's saves and settings first); the app only opens
-             it, and finds the car in the game by its files (the item's `carFiles`, in Paks: car_in_game).
+             it, and finds the car in the game by its files (the item's `carSets`, `carFiles`, in Paks: car_version).
   'link'     stages a tool makes on the player's PC: only a link to the tool (its `page`, or its `tools`).
   'export'   a stage made on the player's PC from their own copy of another game (WRC Generations', by Stage Exporter,
              the catalogue's `tools`): INSTALL runs the tool for it, REMOVE takes it out (stageexport.py).
@@ -160,7 +160,8 @@ def status(item, man, game, build=None, packs=None, env=None):
       an item of another tool's (`install` 'manager' or 'link'):
       'installed'   some of its stages are in the game's packages (a car, kind 'car': its files: car_in_game)
       'update'      (manager) in the game at a version its manager says is older than the catalogue's download
-                    (manager_version): UPDATE downloads that and its manager installs it
+                    (manager_version; a car: the version its files are of, car_version): UPDATE downloads that and its
+                    manager installs it
       'ready'       (manager) downloaded and unpacked here: its manager installs it
       'install'     (manager) not downloaded yet
       'link'        (link) not in the game: the tool makes it on the player's PC
@@ -189,8 +190,9 @@ def status(item, man, game, build=None, packs=None, env=None):
             return 'cantmake'
         return 'install'
     if item.get('install') == 'manager' and item.get('kind') == 'car':
-        if car_in_game(item, game):
-            return 'installed'
+        have = car_version(item, game)
+        if have is not None:
+            return 'update' if man and have and older(have, man['version']) else 'installed'
         return 'ready' if man and manager_exe(man) else 'install'
     if item.get('install') in ('manager', 'link'):
         if stages_in_game(item, packs):
@@ -1889,20 +1891,38 @@ def _stage_keys(stage_id):
     return {x.replace('fullforward', 'forward').replace('fullreverse', 'reverse') for x in (k, PACK_NAMES.get(k, k))} | {k}
 
 
-def car_in_game(item, game):
-    """Whether a car its maker's installer puts in (kind 'car') is in the game: every one of its `carFiles` (names of
-    its packages, as its release lists them) in the game's Paks, or in Paks\\~mods. Its installer can take the car
-    out again (and put it back), so this is looked at each time."""
-    names = [str(n).lower() for n in item.get('carFiles') or [] if re.fullmatch(_FILE, str(n))]
-    if not game or not names:
-        return False
+def car_sets(item):
+    """The packages a car (kind 'car') may be in the game as: [(version, [file names, lower case])], the first found
+    counts. Its item's `carSets` ([{version, files}]: JJ SimLab's Evo 3.1 names its package by what was there before it,
+    and 2.0's is an older version), then its `carFiles` ('' = no version said)."""
+    sets = [(str(s.get('version') or ''), s.get('files')) for s in item.get('carSets') or [] if isinstance(s, dict)]
+    out = []
+    for version, files in sets + [('', item.get('carFiles'))]:
+        names = [str(n).lower() for n in files or [] if re.fullmatch(_FILE, str(n))]
+        if names:
+            out.append((version, names))
+    return out
+
+
+def car_version(item, game):
+    """The version of a car its maker's installer puts in (kind 'car') that is in the game: that of the first of its
+    car_sets with every file in the game's Paks, or in Paks\\~mods ('' = in, its version not said), or None: not in.
+    Its installer can take the car out again (and put it back), so this is looked at each time."""
+    sets = car_sets(item)
+    if not game or not sets:
+        return None
     have = set()
     for folder in (os.path.dirname(mods_dir(game)), mods_dir(game)):
         try:
             have.update(n.lower() for n in os.listdir(folder))
         except OSError:
             pass
-    return all(n in have for n in names)
+    return next((version for version, names in sets if all(n in have for n in names)), None)
+
+
+def car_in_game(item, game):
+    """Whether the car (kind 'car') is in the game, in any version (car_version)."""
+    return car_version(item, game) is not None
 
 
 def stages_in_game(item, packs):

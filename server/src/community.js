@@ -87,6 +87,11 @@ const SANDO_CHILE_BIOBIO = {
 // official release zip from GitHub (checked by size and SHA-256), unpacks it and opens that installer; it never
 // repacks his files. The car is found in the game by its package (`carFiles`, in Paks, as his CONTENTS.json lists
 // it). Offline practice only, as its notes say: the dailies, leagues and CAREER use the game's own cars.
+// 3.1.0.4 (20 Dec 2026, Group N: the engine sound that was missing under the turbo's, anti-lag; made to share ACR
+// Daily's UE4SS) names its package by what was there before: GroupN_3100 in a game without the car, GroupN_3000 over
+// 2.0 or an earlier 3.x, GroupNOnly_3201 beside his private cars. `carSets` has them all, and 2.0's as an older
+// version (UPDATE); the apps up to 0.2.27 read only `carFiles` (a game without the car before).
+const packageFiles = (stem) => ['pak', 'ucas', 'utoc'].map((x) => `${stem}.${x}`);
 const JJSIMLAB_EVO8 = {
   id: 'jjsimlab-evo8',
   kind: 'car',
@@ -95,26 +100,32 @@ const JJSIMLAB_EVO8 = {
   managerName: "JJ SimLab's Evo 8 installer",
   tool: "JJ SimLab's Evo 8 installer",
   name: 'Mitsubishi Lancer Evolution VIII',
-  subtitle: 'JJ SimLab · Evo VIII full build · offline practice',
+  subtitle: 'JJ SimLab · Evo VIII Group N · offline practice',
   photo: 'jjsimlab-evo8',                      // (in the Service Park, shot in the game: as Neyte's)
   image: `${PHOTOS_URL}/jjsimlab-evo8.jpg`,
-  description: 'A free custom Evo VIII: its own engine, gearbox and suspension setup, cameras, rally wheels and '
-    + "sound, in JJ SimLab's own livery. ACR Daily downloads the official release from GitHub and opens "
-    + "JJ SimLab's installer, which backs up your saves and settings before it adds the car, and takes it out again. "
+  description: 'A free custom Evo VIII in Group N trim: its own engine, gearbox and suspension setup, new engine '
+    + 'sound, anti-lag you can switch, shift lights and three liveries. ACR Daily downloads the official release from '
+    + "GitHub and opens JJ SimLab's installer, which adds the car or updates version 2.0, and takes it out again. "
     + 'Offline practice only: dailies, leagues and CAREER use the game\'s own cars.',
   author: 'JJ SimLab',
-  carFiles: ['zz_JJSEvo8Standalone2_P.pak', 'zz_JJSEvo8Standalone2_P.ucas', 'zz_JJSEvo8Standalone2_P.utoc'],
+  carFiles: [...packageFiles('zz_JJSEvo8GroupN_3100_P'), ...packageFiles('zz_JJSEvo8Register_3100_P')],
+  carSets: [
+    { version: '3.1.0.4', files: packageFiles('zz_JJSEvo8GroupN_3100_P') },
+    { version: '3.1.0.4', files: packageFiles('zz_JJSEvo8GroupN_3000_P') },
+    { version: '3.1.0.4', files: packageFiles('zzzzzzzzzzzzzzz_JJSGroupNOnly_3201_P') },
+    { version: '2.0', files: packageFiles('zz_JJSEvo8Standalone2_P') },
+  ],
   page: 'https://github.com/JJSimLab/Mitsubishi-Evo-VIII-ACR',
   support: { name: 'YouTube', url: 'https://www.youtube.com/@JJ.SimLab' },   // ({name, url}: a bare string broke the apps' CARS page)
   download: {
-    version: '2.0',
+    version: '3.1.0.4',
     acrBuild: '26756580',
-    url: 'https://github.com/JJSimLab/Mitsubishi-Evo-VIII-ACR/releases/download/v2.0/JJSimLab_Mitsubishi_Evo_VIII_ACR_v2.0.zip',
-    name: 'JJSimLab_Mitsubishi_Evo_VIII_ACR_v2.0.zip',
-    size: 136090382,
-    sha256: '085295417af880791c3b278536ed99e785bd7d11a51ea915928cc143d351bb86',
-    manager: 'JJSimLab Evo8 Installer 2.0/JJSimLab_Evo8_Installer_2.0.exe',
-    gameSize: 745000000,                       // (what it puts in the game: its packages, 715 MB, and two sound banks)
+    url: 'https://github.com/JJSimLab/Mitsubishi-Evo-VIII-ACR/releases/download/v3.1.0.4/JJSimLab-Evo-VIII-Group-N-3.1.0.4.zip',
+    name: 'JJSimLab-Evo-VIII-Group-N-3.1.0.4.zip',
+    size: 465232993,
+    sha256: '246c44dd331c4cfceb8db2d5280203855ce80d73a220be7860f812cc0a7f4815',
+    manager: 'JJ SimLab - Evo VIII Group N 3.1.0.4/JJSimLab_Evo8_GroupN_3.1.exe',
+    gameSize: 4000000000,                      // (its notes ask for 4 GB free: a 2.4 GB package, and its backups)
   },
   terms: 'Free. An independent development mod for offline practice; servers may reject modified cars. Provided '
     + 'as-is by JJ SimLab. Not an official Assetto Corsa Rally or Mitsubishi release, and not affiliated with them.',
