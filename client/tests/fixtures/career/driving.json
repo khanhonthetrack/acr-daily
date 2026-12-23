@@ -1,6 +1,7 @@
 {
  "now": 1799240400000,
  "epoch": 1798765200000,
+ "racing": 1799107200000,
  "season": {
   "index": 0,
   "name": "Winter 2027",
@@ -31,7 +32,7 @@
     "rally": "Monte Carlo",
     "name": "Rally 1 · Monte Carlo",
     "finale": false,
-    "opens": 1798765200000,
+    "opens": 1799107200000,
     "closes": 1800316800000
    },
    {
@@ -1266,7 +1267,7 @@
   "no": 1,
   "name": "Rally 1 · Monte Carlo",
   "rally": "Monte Carlo",
-  "opens": 1798765200000,
+  "opens": 1799107200000,
   "closes": 1800316800000,
   "status": "open",
   "finale": false,
@@ -1293,7 +1294,7 @@
    "no": 1,
    "name": "Rally 1 · Monte Carlo",
    "rally": "Monte Carlo",
-   "opens": 1798765200000,
+   "opens": 1799107200000,
    "closes": 1800316800000,
    "status": "open",
    "finale": false,
@@ -3294,7 +3295,7 @@
   {
    "at": 1799236800001,
    "kind": "career",
-   "text": "Winter 2027 starts. You drive in the Junior Rally Cup, with €25,000 to start with. Pick a sponsor and buy a car",
+   "text": "You drive in the Junior Rally Cup, with €25,000 to start with. Winter 2027 starts on 5 January. Pick a sponsor and buy a car",
    "amount": 25000
   },
   {

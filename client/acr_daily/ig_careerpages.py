@@ -274,7 +274,7 @@ def hero(ig, d, subs, on, sub=None):
         words = row(size(box(None, bg=PRESEASON_C), w=6, h=HERO_H), sp(20),
                     mark, sp(30) if mark else None,
                     col(txt(_('PRESEASON'), 24, 'bold', WHITE), txt((ps.get('name') or '').upper(), 16, 'bold', ACC_TEXT, sp=80),
-                        txt(_('SEASON 1 STARTS %s') % _when(d.get('epoch')).upper() if d.get('epoch') else '', 14, 'bold', MUTED, sp=60)),
+                        txt(_('SEASON 1 STARTS %s') % _when(_racing(d)).upper() if _racing(d) else '', 14, 'bold', MUTED, sp=60)),
                     sp(fill=1),
                     col(kicker(_('money')), txt(eur(me.get('money')), 40, 'bold', WHITE),
                         txt(_('%s HELD IN BIDS') % eur(held) if held else ' ', 14, 'bold', MUTED)), sp(60),
@@ -304,6 +304,12 @@ def hero(ig, d, subs, on, sub=None):
                         + '  ·  ' + _('%d PTS') % pts, 14, 'bold', SOFT)), sp(34), va='c')
     top = size(stack(back, veil, dict(words, al='f', va='f')), w=PAGE_W, h=HERO_H, clip=True)
     return col(top, tabs(tab_id(TAB, 'sub'), subs, on, pad=[0, 12, 0, 16]))
+
+
+def _racing(d):
+    """When the first season starts, Rally 1 with it (Tuesday 5 January 2027): days after the career opens with its tiers,
+    money and shops (`epoch`, 1 January; a server from before 23 Dec 2026 says that one only)."""
+    return d.get('racing') or d.get('epoch')
 
 
 # ---------------------------------------------------------------------- ABOUT
@@ -344,9 +350,9 @@ def about(ig, d):
     medals = econ.get('licenceMedals') or {}
     rents = [t.get('rent') for t in rules.get('tiers') or [] if t.get('rent')]
     warm = [(_('the warm-up'), _('A rally before the first season, in a car lent to you. Repairs are free and it pays money. The first season starts on %s.')
-             % _when(d.get('epoch'), '%d %b %Y %H:%M'))] if early else []
+             % _when(_racing(d), '%d %b %Y'))] if early else []
     parts = warm + [
-        (_('your tier'), _('Everyone has a career. When the first season starts, your place in the daily ranking decides your tier: the first 30 drivers start in World, the next 60 in Continental, then 120 in National and 240 in Club. Everyone else starts in Rookie, and so does anyone who joins later.')),
+        (_('your tier'), _('Everyone has a career. On 1 January 2027 your place in the daily ranking decides your tier: the first 30 drivers start in World, the next 60 in Continental, then 120 in National and 240 in Club. Everyone else starts in Rookie, and so does anyone who joins later.')),
         (_('a season'), _('A season is 13 weeks: four rallies of two weeks each, then the Season Finale in week 12. The Finale pays double prize money and 1.5x points. Your best 4 results of 5 count.')),
         (_('a rally'), _('Each rally has 20 stages. Rookie drives the first 8, Club 12, National 16, Continental 18 and World all 20.') + ' '
          + _('Start it any time while it is open, and stop and go on when you like. It is Hardcore Mode with no respawn. If you retire you can rejoin once, at the next Service Park: each stage missed counts 30 minutes.')),
@@ -465,7 +471,7 @@ def preseason(ig, d, cr):
     starts = (d.get('rules') or {}).get('startMoneys') or {}
     money = _panel(_head(_('your money')),
                    txt(eur(me.get('money')), 40, 'bold', WHITE),
-                   txt(_('Until Season 1 starts on %s you have what you earn: your licence medals and the Warm-Up. Then you get your start money: %s in Rookie, more if your place in the daily ranking puts you in a higher tier (up to %s in World).')
+                   txt(_('Until %s you have what you earn: your licence medals and the Warm-Up. Then you get your start money: %s in Rookie, more if your place in the daily ranking puts you in a higher tier (up to %s in World).')
                        % (_when(d.get('epoch')), eur(starts.get('rookie') or (d.get('rules') or {}).get('startMoney')), eur(starts.get('world'))),
                        16, 'medium', SOFT, wrap=True, pad=[0, 6, 0, 12]),
                    row(quiet(tab_id(TAB, 'sub', 'dealer'), _('DEALER  ›'), sz=15), sp(10),
@@ -1487,7 +1493,7 @@ def _weeks(d):
 
 
 def _begins(d, wk, ws):
-    """When a week begins: its Tuesday, but the first of all with the opening (Friday 1 January 2027, 01:00 UTC)."""
+    """When a week begins: its Tuesday, but the first of all with the career's opening (Friday 1 January 2027, 01:00 UTC)."""
     o = (d.get('season') or {}).get('opens')
     return o if wk == 1 and o and o < ws else ws
 

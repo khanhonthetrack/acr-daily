@@ -100,15 +100,19 @@ test('1 January 2027 by the cron alone, with every ranked driver; then the seaso
   assert.deepEqual([money(order[0]), money(order[89]), money(order[449]), money(order[450]), money(sid(5000))],
     [START_MONEY.world, START_MONEY.continental, START_MONEY.club, START_MONEY.rookie, START_MONEY.rookie]);
   assert.match(one("SELECT text FROM career_news WHERE steam_id = ? AND kind = 'career'", order[0]).text, /number 1 in the daily ranking, so you drive in the World Rally Series, with €556,000/);
-  // Rally 1 open in all five, all the season's rallies made; what a World driver sees, one who never opened CAREER
+  // all the season's rallies made, none open before Tuesday 5 January; what a World driver sees, one who never opened CAREER
   assert.equal(one("SELECT COUNT(*) AS n FROM career_rounds WHERE kind = 'round'").n, 25);
   const q = count.queries;
   o = await api(env, order[0], CAREER.opens + 2 * H);
   assert.ok(count.queries - q <= 50, `${count.queries - q}`);
-  assert.deepEqual([o.me.champ, o.round.no, o.round.status, o.round.stages, o.standings.length, o.season.week], ['world-m', 1, 'open', 20, 30, 1]);
+  assert.deepEqual([o.me.champ, o.me.money, o.round, o.season.rally, o.season.next.no, o.season.next.opens, o.racing, o.standings.length, o.season.week],
+    ['world-m', START_MONEY.world, null, null, 1, CAREER.epoch, CAREER.epoch, 30, 1]);
   assert.equal(o.sponsor.offers.length, 3);
   assert.equal(o.press.open.length, 0);
   assert.ok(o.auction.lots.length >= 15, 'the house has its lots from the first day');
+  assert.equal((await api(env, order[0], CAREER.epoch - 1)).round, null);
+  o = await api(env, order[0], CAREER.epoch);
+  assert.deepEqual([o.round.no, o.round.rally, o.round.status, o.round.stages], [1, 'Monte Carlo', 'open', 20]);
   // the season's end: a thousand drivers who drove nothing, a championship a run
   const s = seasonByIndex(0), end = offSeasonOf(s).opens;
   assert.ok(rallyWindow(s, 5).closes <= end);

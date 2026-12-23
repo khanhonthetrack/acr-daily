@@ -1,6 +1,7 @@
 {
  "now": 1797944400000,
  "epoch": 1798765200000,
+ "racing": 1799107200000,
  "season": {
   "index": -1,
   "name": "Autumn 2026",
@@ -2161,7 +2162,7 @@
   {
    "at": 1797940800000,
    "kind": "career",
-   "text": "Your career starts. Drive the New Year Warm-Up in a car the career lends you. When Winter 2027 starts you get your start money: €25,000 in Rookie, more if your place in the daily ranking puts you in a higher tier.",
+   "text": "Your career starts. Drive the New Year Warm-Up in a car the career lends you. On 1 January you get your start money: €25,000 in Rookie, more if your place in the daily ranking puts you in a higher tier. Winter 2027 starts on 5 January.",
    "amount": null
   }
  ],

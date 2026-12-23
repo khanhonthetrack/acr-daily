@@ -260,7 +260,7 @@ export function careerSoonPage() {
 
 export function careerPage(env, now = Date.now(), on = true) {
   const R = rulesOut();
-  const base = epochOf(env), epoch = opensAt(base);        // (when the first season starts: 1 January 2027, 01:00 UTC)
+  const base = epochOf(env), epoch = opensAt(base);        // (when the career opens: 1 January 2027, 01:00 UTC; its first rally: base)
   const CAL = calendarLinks((env && env.SITE_URL) || 'https://acrdaily.com');
   const s = seasonAt(Math.max(now, epoch), base);
   const rot = ROTATIONS[s.quarter];
@@ -421,7 +421,7 @@ export function careerPage(env, now = Date.now(), on = true) {
         <div class="pr"><span>${esc(t('Bonus for your overall place'))}</span><b>${ladderText(P_.top)}</b></div>
         <div class="pr"><span>${esc(t('Bonus for your Power Stage place'))}</span><b>${ladderText(P_.power)}</b></div>
         <p>${esc(t('Example: win the rally and the Power Stage = {0}. Finish 50th = {1}.', eur(P_.finish + P_.top.first + P_.power.first), eur(P_.finish + P_.top.first - 49 * P_.top.step)))}</p></div>
-      <div class="sd"><span class="tag">${esc(t('Your money'))}</span><p>${esc(t('Until Season 1 starts you have what you earn: licence medals and the Warm-Up. Spend it at the dealer, on packs and at the auction house. When Season 1 starts you get your start money: {0} in Rookie, more if your place in the daily ranking puts you in a higher tier (up to {1} in World).', eur(R.startMoneys.rookie), eur(R.startMoneys.world)))}</p></div></div>
+      <div class="sd"><span class="tag">${esc(t('Your money'))}</span><p>${esc(t('Until 1 January you have what you earn: licence medals and the Warm-Up. Spend it at the dealer, on packs and at the auction house. On 1 January you get your start money: {0} in Rookie, more if your place in the daily ranking puts you in a higher tier (up to {1} in World).', eur(R.startMoneys.rookie), eur(R.startMoneys.world)))}</p></div></div>
   </div></section>` : '';
 
   // the tabs, in order: the preseason first while it runs, else the season
@@ -430,7 +430,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   // ABOUT, the last tab: all of it in short (the user, 22 Dec 2026: "this page would explain everything"), as the app's
   const about = [
     ...(pre ? [[t('Warm-Up'), t('A rally before the first season, in a car lent to you. Repairs are free and it pays money.')]] : []),
-    [t('Your tier'), t('Everyone has a career. When the first season starts, your place in the daily ranking decides your tier: the first 30 drivers start in World, the next 60 in Continental, then 120 in National and 240 in Club. Everyone else starts in Rookie, and so does anyone who joins later.')],
+    [t('Your tier'), t('Everyone has a career. On 1 January 2027 your place in the daily ranking decides your tier: the first 30 drivers start in World, the next 60 in Continental, then 120 in National and 240 in Club. Everyone else starts in Rookie, and so does anyone who joins later.')],
     [t('A season'), t('A season is 13 weeks: four rallies of two weeks each, then the Season Finale in week 12. The Finale pays double prize money and 1.5x points. Your best 4 results of 5 count.')],
     [t('A rally'), t('Each rally has 20 stages. Rookie drives the first 8, Club 12, National 16, Continental 18 and World all 20. Start it any time while it is open, and stop and go on when you like. It is Hardcore Mode with no respawn.')],
     [t('Points and promotion'), t('A win is 60 points, P10 is 22 and P30 is 1. The ten fastest on the Power Stage get 10 to 1 points. You race in a group of 30. At the end of the season the top 5 go up a tier and the bottom 10 go down. If you drive no rally, you go down.')],
@@ -450,7 +450,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   <div class="chero"><div class="bg" style="background-image:url(${shot})"></div>
     <div class="txt"><div class="kick">${esc(t('Career'))} · ${esc(s.name)} · ${esc(kick)}</div>
       <h1>${esc(t('Road to Pro'))}</h1>
-      <p>${esc(t('Seasons of rallies with your own cars, money and sponsor. Five tiers from Rookie to World, with promotion and relegation. Everyone has a career. The first season starts on Friday 1 January 2027 at 01:00 UTC. You don\'t need a licence.'))}</p>
+      <p>${esc(t('Seasons of rallies with your own cars, money and sponsor. Five tiers from Rookie to World, with promotion and relegation. Everyone has a career. You get your tier and start money on 1 January 2027, and the first season starts on Tuesday 5 January. You don\'t need a licence.'))}</p>
       <div class="steps"><div><b>5</b>${esc(t('Events a season'))}</div><div><b>${R.best}</b>${esc(t('Results that count'))}</div><div><b>5</b>${esc(t('Tiers'))}</div><div><b>5</b>${esc(t('Championships'))}</div></div>
       <div class="cal"><a class="btn small" href="${esc(CAL.google)}" target="_blank" rel="noopener">${esc(t('Add to Google Calendar'))}</a><a class="btn small" href="${esc(CAL.outlook)}" target="_blank" rel="noopener">${esc(t('Add to Outlook'))}</a><a class="btn ghost small" href="${esc(CAL.webcal)}">${esc(t('Apple Calendar'))}</a><a class="btn ghost small" href="${esc(CAL.download)}">${esc(t('Download .ics'))}</a></div>
       <p style="font-size:14px;color:#a1a1aa">${esc(t('Play it in the app: CAREER in the game\'s menu.'))}${on ? '' : ' ' + esc(t('CAREER opens soon.'))}</p></div>

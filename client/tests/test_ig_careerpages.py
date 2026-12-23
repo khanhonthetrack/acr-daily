@@ -372,9 +372,11 @@ class Preseason(unittest.TestCase):
             ig.m['career']['sub'] = sub
             ingamekit.check(ig_career.page(ig))
             self.assertEqual(ig.m['career']['sub'], 'menu', '%s: not open in the preseason' % sub)
-        # the first season started (the server's clock, 1 January 2027 01:00 UTC): ROAD TO PRO's own pages, by themselves
+        # the career opened (the server's clock, 1 January 2027 01:00 UTC; Season 1's first rally: 5 January): ROAD TO PRO's own pages, by themselves
         pre = load('preseason')
         self.assertEqual(time.strftime('%Y-%m-%d %H:%M', time.gmtime(pre['epoch'] / 1000)), '2027-01-01 01:00')
+        self.assertEqual(time.strftime('%Y-%m-%d %H:%M', time.gmtime(ig_careerpages._racing(pre) / 1000)), '2027-01-05 00:00')
+        self.assertEqual(ig_careerpages._racing({'epoch': 5}), 5, 'a server that says the opening only')
         after = Ig(dict(pre, now=pre['epoch'], preseason=None), sub='preseason')
         self.assertEqual(ig_career.open_subs(after.app), ig_career.SUBS)
         self.assertEqual(ingamekit.check(ig_career.page(after)), [])

@@ -37,6 +37,7 @@ const DAY = 86400000, WEEK = 7 * DAY, HOUR = 3600000;
 const ROUTE_STAGES = TIERS[TIERS.length - 1].stages;     // (a rally's whole route: the World tier's)
 const parse = (s, d = null) => { try { return s ? JSON.parse(s) : d; } catch { return d; } };
 const opensOf = (env) => opensAt(epochOf(env));              // (when the career opens: 1 January 2027, 01:00 UTC)
+const dayName = (t) => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });   // "5 January"
 const mark = (env, key) => env.DB.prepare('SELECT at FROM career_marks WHERE key = ?').bind(key).first();
 const markStmt = (env, key, now) => env.DB.prepare('INSERT OR IGNORE INTO career_marks (key, at) VALUES (?, ?)').bind(key, now);
 const memberStmt = (env, leagueId, sid, now) => env.DB.prepare(`INSERT OR IGNORE INTO league_members (league_id, steam_id, joined, role)
@@ -247,8 +248,8 @@ async function seedStmts(env, rows, s, now) {
     pays.push({ sid: r.steam_id, kind: 'start', amount: CAREER.startMoney, ref: 'start', note: 'Your savings' });
     if (extra) pays.push({ sid: r.steam_id, kind: 'start', amount: extra, ref: 'seed', note: `Seeded in the ${c.name}` });
     news.push({ sid: r.steam_id, kind: 'career', amount: money, text: rank
-      ? `${s.name} starts. You are number ${rank} in the daily ranking, so you drive in the ${c.name}, with ${eur(money)} to start with. Pick a sponsor and buy a car`
-      : `${s.name} starts. You drive in the ${c.name}, with ${eur(money)} to start with. Pick a sponsor and buy a car` });
+      ? `You are number ${rank} in the daily ranking, so you drive in the ${c.name}, with ${eur(money)} to start with. ${s.name} starts on ${dayName(s.starts)}. Pick a sponsor and buy a car`
+      : `You drive in the ${c.name}, with ${eur(money)} to start with. ${s.name} starts on ${dayName(s.starts)}. Pick a sponsor and buy a car` });
   };
   ranked.forEach((x, i) => {
     while (left <= 0) { ti++; left = placesOf(tiers[ti].id); }
@@ -305,7 +306,7 @@ export async function startCareer(env, sid, now) {
     env.DB.prepare('INSERT OR IGNORE INTO career_drivers (steam_id, champ, started, updated) VALUES (?, ?, ?, ?)').bind(sid, champ, now, now),
     // (two looks at once: the news once, straight after the row it tells of)
     env.DB.prepare(`INSERT INTO career_news (steam_id, at, kind, text, amount) SELECT ?, ?, 'career', ?, NULL ${isNew}`).bind(sid, now, early
-      ? `Your career starts. Drive the ${PRESEASON.name} in a car the career lends you. When ${seasonByIndex(0, epochOf(env)).name} starts you get your start money: ${eur(CAREER.startMoney)} in Rookie, more if your place in the daily ranking puts you in a higher tier.`
+      ? `Your career starts. Drive the ${PRESEASON.name} in a car the career lends you. On ${dayName(opensOf(env))} you get your start money: ${eur(CAREER.startMoney)} in Rookie, more if your place in the daily ranking puts you in a higher tier. ${seasonByIndex(0, epochOf(env)).name} starts on ${dayName(epochOf(env))}.`
       : `You start in the ${champOf(champ).name} with ${eur(CAREER.startMoney)}. Pick a sponsor and buy a car.`),
     ...(early ? [] : [payStmt(env, sid, s.index, 'start', CAREER.startMoney, 'start', null, 'Your savings', now)]),
     memberStmt(env, leagues.get(champ), sid, now),
@@ -855,14 +856,14 @@ export function rulesOut() {
 const siteOf = (env) => (env && env.SITE_URL) || 'https://acrdaily.com';
 
 /** GET /api/career: everything of a driver's career (begun here if they have none: startCareer), or, signed out, the
- *  rules. epoch: when the first season starts (opensAt). */
+ *  rules. epoch: when the career opens (opensAt); racing: when its first season starts, Rally 1 with it. */
 export async function careerOverview(env, sid, now) {
   const epoch = epochOf(env), opens = opensOf(env);
   const s = seasonAt(now, epoch);
   const no = now >= opens ? rallyAt(s, now) : null;
   const next = [...Array(CAREER.rallies).keys()].map((i) => i + 1).find((n) => rallyWindow(s, n).opens > now) || null;
   const off = offSeasonOf(s);
-  const out = { now, epoch: opens, season: { index: s.index, name: s.name, week: s.week, weeks: CAREER.weeks, starts: s.starts, opens: s.opens, ends: s.ends,
+  const out = { now, epoch: opens, racing: epoch, season: { index: s.index, name: s.name, week: s.week, weeks: CAREER.weeks, starts: s.starts, opens: s.opens, ends: s.ends,
     weekEnds: s.weekEnds, quarter: s.quarter, rally: no, next: next ? { no: next, rally: ROTATIONS[s.quarter][next - 1], ...rallyWindow(s, next) } : null,
     offSeason: { ...off, now: inOffSeason(s, now), next: seasonByIndex(s.index + 1, epoch).name, nextStarts: s.ends },
     rallies: ROTATIONS[s.quarter].map((rally, i) => ({ no: i + 1, rally, name: rallyName(i + 1, rally), finale: isFinale(i + 1), ...rallyWindow(s, i + 1) })),
