@@ -35,6 +35,8 @@ export const RALLY_WEATHER = {
   Sweden: { Clear: 4, LightCloud: 3, HeavyCloud: 2, LightFog: 0.7, HeavyFog: 0.3, LightSnow: 2, HeavySnow: 1, Blizzard: 0.3 },
 };
 const OTHER = RALLY_WEATHER.Alsace;   // a rally not listed: no snow
+// Community stages of snow in a country that isn't: Sweden's odds, never rain (Marcin Steblej's Goworów Snow, 22 Dec 2026)
+const SNOW_STAGES = ['Goworów Snow'];
 
 // Start times of the dailies. The game stores any time of day (seconds since midnight), and time stands still
 // during the run (TimeSpeed WT_SPEEDFIX) so everyone drives in the same light.
@@ -62,7 +64,7 @@ export const SURFACE = { Alsace: 'Tarmac', 'Monte Carlo': 'Tarmac', Wales: 'Grav
 const NAMED_PLACES = [['Costa Brava Rally', 'Costa Brava'], ['Côte d\'Opale', 'Côte d\'Opale'],
   ['Rallye du Touquet', 'Rallye du Touquet'], ['JAnVi Stages', 'JAnVi Stages'],
   ['World: Portugal', 'Portugal', 'Fafe'], ['World: Finland', 'Finland', 'Ouninpohja'],
-  ['Goworów Gravel', 'Poland'], ['Goworów', 'Poland'], ['Spalona 1983', 'Poland'], ['Spalona', 'Poland']];
+  ['Goworów Gravel', 'Poland'], ['Goworów Snow', 'Poland'], ['Goworów', 'Poland'], ['Spalona 1983', 'Poland'], ['Spalona', 'Poland']];
 // (the same letters either way: "Côte d’Opale" with the typographic apostrophe; case as it comes)
 const placeKey = (s) => s.replace(/[’‘`´]/g, '\'').toLowerCase();
 
@@ -103,7 +105,7 @@ function weighted(list, weightOf, h) {
 
 /** Conditions for a daily, chosen from a stable hash (same day + slot + stage = same conditions). */
 export function pickConditions(track, h1, h2) {
-  const odds = RALLY_WEATHER[rallyOf(track)] || OTHER;
+  const odds = RALLY_WEATHER[rallyOf(track)] || (SNOW_STAGES.some((s) => String(track || '').startsWith(s + ' ')) ? RALLY_WEATHER.Sweden : OTHER);
   const weather = weighted(Object.keys(odds), (w) => odds[w], h1);
   const time = weighted(TIMES, (t) => t.weight, h2);
   return { weather, time: time.id };

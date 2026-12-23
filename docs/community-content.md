@@ -18,7 +18,7 @@ DOWNLOADS, in the app's launcher, has tabs for TRACKS, CARS, LIVERIES and SETUPS
 | Fafe (Portugal, gravel): six stages, up to 11.1 km | Balti Racing | Their Patreon (free membership) |
 | Ouninpohja (Finland, gravel): fourteen stages, up to 24 km | Balti Racing | Their Patreon (free membership) |
 | Laukaa (Finland, gravel, 18.2 km) | Lari Hoppula | acr.lari.dev |
-| Goworów (Poland, 14.5 km): tarmac, and gravel from app 0.2.27; Spalona (Poland, 26.5 km): gravel, and its 1983 version on tarmac | Marcin Steblej | Their MEGA links |
+| Goworów (Poland, 14.5 km): tarmac, and gravel and snow from app 0.2.27; Spalona (Poland, 26.5 km): gravel, and its 1983 version on tarmac | Marcin Steblej | Their MEGA links |
 
 All of them can be used in rallies, championships, cups, 1V1s, custom events and time trials, which get a Rally
 Weekend set up on them. DRIVE on an event that needs a track you don't have offers to install it. The dailies never use

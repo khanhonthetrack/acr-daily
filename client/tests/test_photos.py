@@ -32,6 +32,7 @@ MAKER_SHOTS = {'balti-fafe': ('Balti Racing', 'https://www.patreon.com/cw/BaltiR
                'lari-laukaa': ('Lari Hoppula', 'https://acr.lari.dev/'),
                'acrp-goworow': ('Marcin Steblej', 'https://mega.nz/file/eWJFDYwI#kmYHmA6vlVfhnWMUeGrE8Xg2aEcZV7Mc1o56pn7cRPM'),
                'acrp-goworow-gravel': ('Marcin Steblej', 'https://mega.nz/file/Ha4w3QiY#oafAWpArptKqglilvwuiZXzKc7lr3EkrCV3k6v60Vmk'),
+               'acrp-goworow-snow': ('Marcin Steblej', 'https://mega.nz/file/yOoDGZ4K#l-y711PPtAKV50FcDKVta5oUiI3KLTOW9XTtpxDAgwI'),
                'acrp-spalona': ('Marcin Steblej', 'https://mega.nz/file/jCZUSJzB#cCuduT3xBXamWZSdBbZuTwpaF1fQfA_KiUGJZXMnqgc'),
                'acrp-spalona-1983': ('Marcin Steblej', 'https://mega.nz/file/TK5lwb7Q#bDdpE74zMjHXTT0ihf1vZ5OwFN0XA3xpMv3_k0ePTMc')}
 PARTS += tuple(MAKER_SHOTS)
@@ -117,6 +118,7 @@ class Photos(unittest.TestCase):
         self.assertEqual(photos.for_stage({'stageId': 'RsgLaukaa01R2Forward', 'rally': 'Finland'}), 'lari-laukaa')
         self.assertEqual(photos.for_stage('AcrXsVp53xa7835a88FullForward'), 'acrp-spalona')
         self.assertEqual(photos.for_stage('AcrXsLf27xd53532deFullForward'), 'acrp-goworow-gravel')
+        self.assertEqual(photos.for_stage('AcrXsSx31x31acf99cFullForward'), 'acrp-goworow-snow')
         self.assertEqual(photos.for_stage({'stageId': 'RSOuninpohjaFadeCut1Forward', 'rally': 'Finland'}), 'balti-ouninpohja')
         self.assertEqual(photos.for_stage({'stageId': 'WalesS4HafrenSouthFullForward', 'rally': 'Wales'}), 'wales')
         self.assertEqual((photos.for_stage({}), photos.for_stage(None)), (None, None))

@@ -35,6 +35,9 @@ class Tyres(unittest.TestCase):
 
     def test_compounds_by_rally(self):
         self.assertEqual(gear.compounds({'rally': 'Sweden'}), ('FullSnow',))
+        # (Marcin Steblej's three on one road, each on its own tyres: the longer names before Goworów's tarmac)
+        for track, rows in (('Goworów Snow Goworów Snow', gear.SNOW), ('Goworów Gravel Goworów Gravel', gear.GRAVEL), ('Goworów Goworów', gear.TARMAC)):
+            self.assertEqual(gear.compounds({'rally': 'Poland', 'stages': [{'track': track}]}), rows)
         self.assertIn('TarmacWet', gear.compounds({'rally': 'Alsace'}))
         self.assertEqual(gear.compounds({'rally': 'Somewhere new'}), ())
 

@@ -61,6 +61,10 @@ test('weather: snow only in Monte Carlo and Wales, and rare there; Greece mostly
   assert.ok(monte > 0.04 && monte < 0.11, `Monte Carlo snow ${monte}`);
   assert.ok(wales > 0.02 && wales < 0.06, `Wales snow ${wales}`);
   assert.equal(share('Wales Afon Bidno', /Blizzard/), 0);
+  // (a community stage of snow: as Sweden, never rain; the same road on tarmac and gravel never snow)
+  assert.equal(share('Goworów Snow Goworów Snow', /Rain|Storm/), 0);
+  assert.ok(share('Goworów Snow Goworów Snow', /Snow|Blizzard/) > 0.15);
+  for (const t of ['Goworów Goworów', 'Goworów Gravel Goworów Gravel']) assert.equal(share(t, /Snow|Blizzard/), 0, t);
   assert.ok(share('Greece Elatia', /Rain|Storm/) < 0.15);
   assert.ok(share('Wales Afon Bidno', /Rain|Storm|Fog/) > 0.4);
 });

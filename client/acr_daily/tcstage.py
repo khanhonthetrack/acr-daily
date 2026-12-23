@@ -41,7 +41,8 @@ TAKEN = {'Ln', 'Pt', 'Th', 'Uz'}
 # never gets their letters; one dropped on MY MODS is that item too.
 CATALOGUE = {'c1ec94ad': ('Vt', 'acrp-goworow', 'Goworów', 'PolAnd'), 'a7835a88': ('Vp', 'acrp-spalona', 'Spalona', 'PolAnd'),
              '7e508d3a': ('Yf', 'acrp-spalona-1983', 'Spalona 1983', 'PolAnd'),
-             'd53532de': ('Lf', 'acrp-goworow-gravel', 'Goworów Gravel', 'PolAnd')}
+             'd53532de': ('Lf', 'acrp-goworow-gravel', 'Goworów Gravel', 'PolAnd'),
+             '31acf99c': ('Sx', 'acrp-goworow-snow', 'Goworów Snow', 'PolAnd')}
 
 # what the builder starts from, of the game's own packages (parts of their paths)
 HOST = ('Data/Database/Main/', 'Data/UITextures/Tracks/Tracks/Wales', 'Data/UITextures/Tracks/T_HafrenSouthBackground',

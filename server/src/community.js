@@ -852,6 +852,10 @@ const STEBLEJ_ITEMS = [
   steblej('goworow-gravel', 'Goworów Gravel', '14.5', 'Gravel', 'The road of Goworów on gravel, between fields and rows of trees, with '
     + 'pace notes.', 'AcrXsLf27xd53532de', { name: 'acrp_goworow_acr_grawel (5).tcacr', size: 2120312401,
     sha256: '0f77a221ff94e7d0d91ed2df1a6a93e18613a2ceb5926c447bf2b112a2bc1da1' }, 'Ha4w3QiY#oafAWpArptKqglilvwuiZXzKc7lr3EkrCV3k6v60Vmk', TCACR_FILE_APP),
+  // (a .rar as the first three; 0.2.27 is the first app that knows its name and its tyres)
+  steblej('goworow-snow', 'Goworów Snow', '14.4', 'Snow', 'The road of Goworów in winter: snow on the road, snow banks beside it, and '
+    + 'pace notes.', 'AcrXsSx31x31acf99c', { name: 'acrp_goworow_acr_snow_t (1).rar', size: 788818998,
+    sha256: '53cbadddfa8a9ded14e71ce660bb486cc09d9f064b7688c51e466e154a1b3bdc' }, 'yOoDGZ4K#l-y711PPtAKV50FcDKVta5oUiI3KLTOW9XTtpxDAgwI', TCACR_FILE_APP),
 ];
 
 export const COMMUNITY = [
