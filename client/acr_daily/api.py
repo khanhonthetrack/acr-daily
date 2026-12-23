@@ -124,6 +124,14 @@ def site_of(base):
 class Api:
     _pending_n = None      # how many runs wait to be sent, as last read or written (pending_count)
     seat = None            # hotseat: this turn's driver, {'id', 'steamId', 'name'} (who.py); None: the one signed in
+    # The official server's workers.dev name doesn't answer on some networks (an ISP or a firewall blocking
+    # *.workers.dev: Discord "Can't connect Steam account", 23 Dec 2026: the browser reached acrdaily.com and Steam,
+    # the app's /auth/exchange timed out). acrdaily.com is the same Worker: on no answer the app tries it, and keeps
+    # it for the rest of the run once it answers (shared by every Api). _site_failed: when both last failed (no
+    # second try for SITE_RETRY_S, so a server that is down doesn't double every wait).
+    _use_site = False
+    _site_failed = 0.0
+    SITE_RETRY_S = 300
 
     def __init__(self, s):
         self.s = s
@@ -131,7 +139,41 @@ class Api:
 
     @property
     def base(self):
-        return settings.server_url(self.s)
+        b = settings.server_url(self.s)
+        return site_of(b) if Api._use_site else b
+
+    def _try_site(self):
+        """No answer from the server: switch to acrdaily.com if that is worth a try (the official workers.dev name,
+        not switched yet, not both down lately) -> True when switched (try the request again)."""
+        if Api._use_site or OFFICIAL_WORKER not in settings.server_url(self.s):
+            return False
+        if time.time() - Api._site_failed < self.SITE_RETRY_S:
+            return False
+        Api._use_site = True
+        return True
+
+    def _site_down(self):
+        """The retry on acrdaily.com got no answer either: back to the workers.dev name, no new try for a while."""
+        Api._use_site = False
+        Api._site_failed = time.time()
+
+    def _open(self, req_for, timeout):
+        """urlopen(req_for(base)) -> the response, trying acrdaily.com once when the workers.dev name doesn't answer
+        (_try_site). HTTP errors are answers: never retried."""
+        try:
+            return urllib.request.urlopen(req_for(self.base), timeout=timeout)
+        except urllib.error.HTTPError:
+            raise
+        except (urllib.error.URLError, OSError):
+            if not self._try_site():
+                raise
+        try:
+            return urllib.request.urlopen(req_for(self.base), timeout=timeout)
+        except urllib.error.HTTPError:
+            raise
+        except (urllib.error.URLError, OSError):
+            self._site_down()
+            raise
 
     @property
     def site(self):
@@ -166,9 +208,9 @@ class Api:
             headers['X-ACR-Seat'] = str(seat)
         if admin:
             headers['Authorization'] = 'Bearer ' + (self.s.get('adminKey') or '')
-        req = urllib.request.Request(self.base + path, data=data, headers=headers, method=method)
         try:
-            with urllib.request.urlopen(req, timeout=timeout) as r:
+            with self._open(lambda b: urllib.request.Request(b + path, data=data, headers=headers, method=method),
+                            timeout) as r:
                 return json.loads(r.read().decode('utf-8') or 'null')
         except urllib.error.HTTPError as e:
             try:
@@ -291,9 +333,8 @@ class Api:
         headers = {'User-Agent': USER_AGENT}
         if self.s.get('token'):
             headers['Authorization'] = 'Bearer ' + self.s['token']
-        req = urllib.request.Request(self.base + '/api/replays/%s/file' % code, headers=headers)
         try:
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with self._open(lambda b: urllib.request.Request(b + '/api/replays/%s/file' % code, headers=headers), 30) as r:
                 return r.read(8 * 1024 * 1024)
         except urllib.error.HTTPError as e:
             raise ApiError(_('no such replay (private, or no longer kept)') if e.code == 404 else str(e), e.code) from None
@@ -925,9 +966,9 @@ class Api:
         headers = {'User-Agent': USER_AGENT}
         if self.s.get('token'):
             headers['Authorization'] = 'Bearer ' + self.s['token']
-        req = urllib.request.Request(self.base + '/api/comments/voice/%d' % int(vid), headers=headers)
         try:
-            with urllib.request.urlopen(req, timeout=20) as r:
+            with self._open(lambda b: urllib.request.Request(b + '/api/comments/voice/%d' % int(vid), headers=headers),
+                            20) as r:
                 return r.read(2 * 1024 * 1024)
         except urllib.error.HTTPError as e:
             raise ApiError(str(e), e.code) from None
