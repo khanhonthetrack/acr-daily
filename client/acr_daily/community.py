@@ -213,7 +213,9 @@ def status(item, man, game, build=None, packs=None, env=None):
     fits = not man.get('acrBuild') or not build or str(man['acrBuild']) == str(build)
     if have and str(have.get('version')) == str(man.get('version')) and fits:
         return 'installed'
-    return ('update' if have or replaced(game, man) else 'install') if fits else 'wait'
+    # (another version of the same car in the game, the player's choice of the two (`swap`): INSTALL changes to this one)
+    old = replaced(game, man) and not (man.get('replaces') or {}).get('swap')
+    return ('update' if have or old else 'install') if fits else 'wait'
 
 
 def replaced(game, man):

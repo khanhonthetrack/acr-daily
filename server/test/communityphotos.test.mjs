@@ -22,9 +22,9 @@ test('every item photo is one of the app\'s, credited', () => {
 test('the new community stages: a banner of their own, from GitHub for apps without it', () => {
   const ours = ITEMS.filter((x) => typeof x.image === 'string' && x.image.startsWith(RAW));
   assert.deepEqual(ours.map((x) => x.id).sort(), ['acrp-goworow', 'acrp-goworow-gravel', 'acrp-goworow-snow', 'acrp-spalona', 'acrp-spalona-1983', 'balti-fafe', 'balti-ouninpohja', 'janvi-demo', 'jjsimlab-evo8',
-    'lari-laukaa', 'neyte-bernieulles-rollez', 'neyte-camiers-longvilliers', 'neyte-frencq-widehem', 'neyte-rallye-du-touquet', 'seby31-crequy']);
+    'lari-laukaa', 'neyte-bernieulles-rollez', 'neyte-camiers-longvilliers', 'neyte-frencq-widehem', 'neyte-rallye-du-touquet', 'seby31-crequy', 'x7r1-puma-rally1', 'x7r1-puma-rally1-nocam']);
   for (const it of ours) {
-    assert.equal(it.photo, it.id);
+    assert.equal(it.photo, it.id.replace(/-nocam$/, ''));               // (X7R1's Puma: one picture for its two versions)
     assert.equal(it.image, RAW + META[it.photo].file);
     assert.match(META[it.photo].title, /in-game screenshot|the stage file's own picture/);
   }

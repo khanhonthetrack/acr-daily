@@ -22,12 +22,14 @@ test('the catalog: tracks and cars; ACR DAILY London among the tracks, with its 
   const cars = (app) => catalog('https://acrdaily.com', { app }).categories[1].items.map((it) => it.id);
   assert.deepEqual(cars('0.2.11'), []);                              // (before 0.2.12: no car item known)
   assert.deepEqual(cars('0.2.12'), ['jjsimlab-evo8']);               // (public from 0.2.12)
+  assert.deepEqual(cars('0.2.27'), ['jjsimlab-evo8']);               // (two cars need the app's one car list, 0.2.28)
+  assert.deepEqual(cars('0.2.28'), ['jjsimlab-evo8', 'x7r1-puma-rally1', 'x7r1-puma-rally1-nocam']);
 });
 
 test('the first car: JJ SimLab\'s Evo VIII, public from 0.2.12, from its own GitHub release, opened in its own installer', () => {
   const cars = catalog('https://acrdaily.com', { test: true }).categories.find((c) => c.id === 'cars').items;
-  assert.deepEqual(cars.map((it) => it.id), ['jjsimlab-evo8']);
   const evo = cars[0];
+  assert.equal(evo.id, 'jjsimlab-evo8');
   assert.equal(evo.kind, 'car');
   assert.equal(evo.install, 'manager');                               // (its maker's installer: backs up saves first)
   assert.match(evo.download.url, /^https:\/\/github\.com\/JJSimLab\/Mitsubishi-Evo-VIII-ACR\/releases\/download\/v3\.1\.0\.4\//);
@@ -47,6 +49,23 @@ test('the first car: JJ SimLab\'s Evo VIII, public from 0.2.12, from its own Git
   assert.match(evo.terms, /offline practice/);
   assert.match(evo.credits, /JJ SimLab/);
   assert.match(evo.credits, /youtube\.com\/@JJ\.SimLab/);
+});
+
+test('X7R1\'s Ford Puma Rally1: two versions, from his own Patreon, one at a time in the game', () => {
+  const [, a, b] = catalog('https://acrdaily.com', { app: '0.2.28' }).categories[1].items;
+  for (const [it, other] of [[a, b], [b, a]]) {
+    assert.equal(it.kind, 'car');
+    assert.ok(!it.install && !it.stages && !it.manifest);              // (the app installs it; never in a pool)
+    assert.match(it.package.zip.url, /^https:\/\/www\.patreon\.com\/file\?h=179073256&m=\d+$/);
+    assert.match(it.package.zip.page, /^https:\/\/www\.patreon\.com\/X7R1\/posts\//);
+    assert.match(it.package.zip.sha256, /^[0-9a-f]{64}$/);
+    assert.deepEqual(it.package.replaces, { items: [other.id], files: [], swap: true });
+    assert.deepEqual(it.package.files.map((f) => f.name), other.package.files.map((f) => f.name));
+    assert.ok(it.package.files.every((f) => /^[0-9a-f]{64}$/.test(f.sha256) && f.size > 0));
+    assert.match(it.credits, /X7R1/);
+    assert.match(it.terms, /never hosted here/);
+  }
+  assert.notEqual(a.package.zip.sha256, b.package.zip.sha256);
 });
 
 test('a community stage: its item (any case), its menu name', () => {

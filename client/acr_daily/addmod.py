@@ -12,7 +12,7 @@ import subprocess
 import time
 import zipfile
 
-from . import community, liveries, modhealth, stagelist, stageswitch, tcstage
+from . import carlist, community, liveries, modhealth, stagelist, stageswitch, tcstage
 from .i18n import _
 
 RECORD = 'ACRDaily-added.json'
@@ -232,7 +232,7 @@ def add(game, paths, mans=None, names=None, say=None):
         there = {n.lower() for d in (mods, os.path.dirname(mods)) for n in os.listdir(d)}
         for k, v in sets.items():
             files = {x: v[x] for x in EXTS if x in v}
-            if not NAME.match(v['stem']) or stagelist._STOCK.match(v['stem']) or k.startswith(stageswitch.LIST):
+            if not NAME.match(v['stem']) or stagelist._STOCK.match(v['stem']) or k.startswith(stageswitch.LIST) or k == carlist.NAME.lower():
                 raise AddError(_("%s has a name the game's own files use, or one it can't load.") % v['stem'])
             bad = modhealth.files_problem({x: modhealth._size(p) or 0 for x, p in files.items()}, files.get('utoc'))
             if bad:

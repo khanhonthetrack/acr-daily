@@ -1,0 +1,192 @@
+"""carlist.py: one car list for the community's cars, and X7R1's Puma in DOWNLOADS (two versions of one car)."""
+import copy
+import hashlib
+import json
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+import zipfile
+from unittest import mock
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from acr_daily import carlist as cl  # noqa: E402
+from acr_daily import community as cm  # noqa: E402
+from acr_daily import modhealth  # noqa: E402
+from acr_daily import settings  # noqa: E402
+from acr_daily import stagelist as sl  # noqa: E402
+
+IMPORTS = [{'ObjectName': 'FMODBankLookup'}]
+
+
+def bank_list(banks):
+    """The sound bank list as UaTool reads it: the outer table first, a table of one bank each, the package last."""
+    ex = [{'ObjectName': 'DataTable', 'OuterIndex': len(banks) + 2, 'CreateBeforeSerializationDependencies': [], 'Table': {'Data': []}}]
+    for i, (guid, path) in enumerate(banks):
+        ex.append({'ObjectName': '../x/' + path, 'OuterIndex': 1, 'CreateBeforeCreateDependencies': [1],
+                   'SerializationBeforeCreateDependencies': [-1, -3],
+                   'Table': {'Data': [{'Name': '<NON-LOCALIZED>', 'Value': [{'Name': 'Path', 'Value': path}]}]}})
+        ex[0]['Table']['Data'].append({'Name': guid, 'Value': [{'Name': 'Banks', 'Value': i + 2}]})
+        ex[0]['CreateBeforeSerializationDependencies'].append(i + 2)
+    ex.append({'ObjectName': 'FMBL_BankLookup', 'OuterIndex': 0})
+    return {'NameMap': ['DataTable'] + [g for g, _p in banks], 'NamesReferencedFromExportDataCount': 1 + len(banks),
+            'Imports': copy.deepcopy(IMPORTS), 'Exports': ex, 'DependsMap': [[] for _ in ex], 'Generations': [{'ExportCount': len(ex), 'NameCount': 9}]}
+
+
+def paths(asset):
+    return {k: v[0]['Value'][0]['Value'] for k, v in cl.bank_rows(asset).items()}
+
+
+class Banks(unittest.TestCase):
+    STOCK = [('{A}', 'a.bank'), ('{B}', 'b.bank')]
+
+    def test_both_cars_banks_go_in(self):
+        evo = bank_list(self.STOCK + [('{E}', 'evo.bank')])
+        puma = bank_list([('{P}', 'puma.bank'), ('{Q}', 'puma2.bank')] + self.STOCK)      # (another order: other numbers)
+        m = cl.merge_banks(bank_list(self.STOCK), [puma, evo])
+        self.assertEqual(paths(m), {'{A}': 'a.bank', '{B}': 'b.bank', '{E}': 'evo.bank', '{P}': 'puma.bank', '{Q}': 'puma2.bank'})
+        self.assertEqual(len(m['Exports']), 7)
+        self.assertEqual((len(m['DependsMap']), m['Generations'][0]['ExportCount']), (7, 7))
+        self.assertTrue({'{E}', '{P}', '{Q}'} <= set(m['NameMap']))
+        self.assertEqual(m['Exports'][0]['CreateBeforeSerializationDependencies'], [2, 3, 5, 6, 7])
+        self.assertTrue(all(e['OuterIndex'] == 1 for e in m['Exports'][4:]))
+        self.assertEqual(paths(evo)['{E}'], 'evo.bank', "the car's own copy isn't touched")
+
+    def test_the_same_bank_twice_goes_in_once_and_a_changed_one_is_the_last_cars(self):
+        one = bank_list(self.STOCK + [('{E}', 'evo.bank')])
+        two = bank_list([('{A}', 'louder.bank'), ('{B}', 'b.bank'), ('{E}', 'evo.bank')])
+        m = cl.merge_banks(bank_list(self.STOCK), [one, two])
+        self.assertEqual(paths(m), {'{A}': 'louder.bank', '{B}': 'b.bank', '{E}': 'evo.bank'})
+
+    def test_other_imports_are_refused(self):
+        bad = bank_list(self.STOCK)
+        bad['Imports'] = []
+        with self.assertRaises(cl.ListError):
+            cl.merge_banks(bank_list(self.STOCK), [bad])
+
+
+class Game(unittest.TestCase):
+    def setUp(self):
+        self.game = tempfile.mkdtemp()
+        self.paks = os.path.join(self.game, 'acr', 'Content', 'Paks')
+        os.makedirs(os.path.join(self.paks, '~mods'))
+        self.addCleanup(shutil.rmtree, self.game, ignore_errors=True)
+        self.kept = {}
+        for t, name, fn in ((settings, 'load', lambda: dict(self.kept)), (settings, 'save', self.keep),
+                            (sl, 'supported', lambda _g: True)):
+            p = mock.patch.object(t, name, fn)
+            p.start()
+            self.addCleanup(p.stop)
+        self.put('pakchunk1-Windows', cl._CARS_ID)
+
+    def keep(self, s):
+        self.kept = dict(s)
+
+    def put(self, stem, ids=b'', mods=False):
+        for x in cl.sl.EXTS:
+            with open(os.path.join(self.paks, '~mods' if mods else '', stem + '.' + x), 'wb') as f:
+                f.write(b'x' * 20 + (ids if x == 'utoc' else b''))
+
+    def test_needed_with_two_cars_only_in_the_games_order(self):
+        self.assertFalse(cl.needed(self.game))
+        self.put('zz_JJSEvo8GroupN_3000_P', cl._CARS_ID)
+        self.put('SomeStage_P', b'tracks', mods=True)
+        self.assertFalse(cl.needed(self.game))
+        self.assertFalse(cl.due(self.game))
+        self.put('pakchunk99-X7R1PumaRally1_1_P', cl._CARS_ID, mods=True)
+        self.assertEqual([os.path.basename(s) for s in cl.carriers(self.game)], ['pakchunk99-X7R1PumaRally1_1_P', 'zz_JJSEvo8GroupN_3000_P'])
+        self.assertTrue(cl.needed(self.game) and cl.due(self.game))
+        self.assertGreater(sl.pak_order(cl.NAME), sl.pak_order('zzzzzzzzzzzzzzz_JJSGroupNOnly_3201_P'), 'above every car')
+
+    def test_stale_when_a_car_changes_and_gone_when_one_is_left(self):
+        self.put('zz_JJSEvo8GroupN_3000_P', cl._CARS_ID)
+        self.put('pakchunk99-X7R1PumaRally1_1_P', cl._CARS_ID, mods=True)
+        self.put(cl.NAME, cl._CARS_ID, mods=True)
+        self.kept = {cl.SETTING: cl.signature(self.game)}
+        self.assertFalse(cl.due(self.game), 'ours is no car of its own')
+        with open(os.path.join(self.paks, 'zz_JJSEvo8GroupN_3000_P.ucas'), 'ab') as f:
+            f.write(b'new version')
+        self.assertTrue(cl.stale(self.game) and cl.due(self.game))
+        for x in cl.sl.EXTS:
+            os.remove(os.path.join(self.paks, 'zz_JJSEvo8GroupN_3000_P.' + x))
+        self.assertTrue(cl.due(self.game))
+        self.assertIsNone(cl.build(self.game, run=lambda *_a: self.fail('nothing to make')))
+        self.assertFalse(cl.present(self.game) or cl.SETTING in self.kept)
+
+    def test_no_tools_leaves_no_list_of_other_cars(self):
+        self.put('One_1_P', cl._CARS_ID)
+        self.put('Two_2_P', cl._CARS_ID)
+        self.put(cl.NAME, cl._CARS_ID, mods=True)
+        with mock.patch.object(sl, 'tools', lambda *_a: None), self.assertRaises(cl.ListError) as e:
+            cl.build(self.game, run=lambda *_a: None)
+        self.assertEqual((e.exception.kind, cl.present(self.game)), ('tools', False))
+
+    def test_the_list_is_ours_not_another_mod(self):
+        self.assertTrue(modhealth._is_ours(cl.NAME, set()))
+
+
+class TwoVersions(unittest.TestCase):
+    """The Puma's two downloads hold files of the same names: INSTALL on one changes to it, neither is an UPDATE."""
+    def setUp(self):
+        self.game = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.game, ignore_errors=True)
+        os.makedirs(cm.mods_dir(self.game))
+        self.items = {k: self.item(k, o) for k, o in (('puma', 'puma-nocam'), ('puma-nocam', 'puma'))}
+        for fn in ('game_running', 'game_build'):
+            p = mock.patch.object(cm, fn, lambda *_a: None)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def item(self, ident, other):
+        z = os.path.join(self.game, ident + '.zip')
+        data = {'Puma_1_P.' + x: ('%s %s' % (ident, x)).encode() for x in ('pak', 'ucas', 'utoc')}
+        with zipfile.ZipFile(z, 'w') as f:
+            for n, b in data.items():
+                f.writestr(n, b)
+        with open(z, 'rb') as f:
+            sha = hashlib.sha256(f.read()).hexdigest()
+        return {'id': ident, 'kind': 'car', 'zip': z, 'package': {
+            'version': '1', 'zip': {'name': ident + '.zip', 'size': os.path.getsize(z), 'sha256': sha, 'url': 'https://example.com/' + ident},
+            'files': [{'name': n, 'size': len(b), 'sha256': hashlib.sha256(b).hexdigest()} for n, b in data.items()],
+            'replaces': {'items': [other], 'files': [], 'swap': True}}}
+
+    def status(self, ident):
+        it = self.items[ident]
+        return cm.status(it, cm.manifest(it), self.game)
+
+    def test_install_swap_remove(self):
+        self.assertEqual((self.status('puma'), self.status('puma-nocam')), ('install', 'install'))
+        for ident, other in (('puma', 'puma-nocam'), ('puma-nocam', 'puma'), ('puma', 'puma-nocam')):
+            it = self.items[ident]
+            man = cm.manifest(it)
+            self.assertEqual(cm.clashes(self.game, man), [])
+            cm.install(self.game, man, it['zip'])
+            self.assertEqual((self.status(ident), self.status(other)), ('installed', 'install'))
+            with open(os.path.join(cm.mods_dir(self.game), 'Puma_1_P.ucas'), 'rb') as f:
+                self.assertEqual(f.read(), (ident + ' ucas').encode())
+            self.assertEqual(list(cm.installed(self.game)), [ident])
+        cm.remove(self.game, self.items['puma'])
+        self.assertEqual([n for n in os.listdir(cm.mods_dir(self.game)) if n.startswith('Puma')], [])
+        self.assertEqual((self.status('puma'), self.status('puma-nocam')), ('install', 'install'))
+
+    def test_install_all_takes_one_of_the_two(self):
+        from types import SimpleNamespace as NS
+        from acr_daily.downloads import Downloads
+        items = list(self.items.values())
+        app = NS(_items=lambda _t: items, _community_man={k: cm.manifest(i) for k, i in self.items.items()},
+                 _community_status=lambda x: self.status(x['id']))
+        line = NS(app=app, status=lambda _k: {'button': 'INSTALL'})
+        self.assertEqual(Downloads.todo(line, 'cars'), [('item', 'puma')])
+        cm.install(self.game, cm.manifest(self.items['puma-nocam']), self.items['puma-nocam']['zip'])
+        self.assertEqual(Downloads.todo(line, 'cars'), [], "the player's choice stays")
+
+    def test_without_swap_it_is_an_update(self):
+        cm.install(self.game, cm.manifest(self.items['puma']), self.items['puma']['zip'])
+        it = json.loads(json.dumps(self.items['puma-nocam']))
+        del it['package']['replaces']['swap']
+        self.assertEqual(cm.status(it, cm.manifest(it), self.game), 'update')
+
+
+if __name__ == '__main__':
+    unittest.main()

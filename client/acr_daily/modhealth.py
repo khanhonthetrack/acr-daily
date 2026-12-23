@@ -3,7 +3,7 @@ tracks and cars the app put in (item), and on every other mod in the game's fold
 Only looks: nothing is changed here. Read in a thread (Mods, modsui.py): an index of a big stage is a few MB."""
 import os
 
-from . import community, settings, stagelist, stageswitch
+from . import carlist, community, settings, stagelist, stageswitch
 from .i18n import _
 
 GOOD, WARN, BAD = 'good', 'warn', 'bad'
@@ -61,7 +61,7 @@ def _ours(game):
 
 def _is_ours(stem, ours):
     low = stem.lower()
-    return low in ours or low.startswith(stageswitch.LIST) or stagelist.REMIXER.match(stem) is not None or \
+    return low in ours or low.startswith(stageswitch.LIST) or low == carlist.NAME.lower() or stagelist.REMIXER.match(stem) is not None or \
         low.startswith('pakchunk99-sg') and '_stagegen_' in low
 
 

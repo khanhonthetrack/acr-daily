@@ -33,7 +33,7 @@ import urllib.parse
 import webbrowser
 from tkinter import messagebox, ttk
 
-from . import (community, liveries, photos, rallyweekend, saveslot, settings, stagecalendars, stageexport, stagelist,
+from . import (carlist, community, liveries, photos, rallyweekend, saveslot, settings, stagecalendars, stageexport, stagelist,
                stageswitch, tcstage, tiles)
 from .i18n import N_, _, n_
 
@@ -1148,6 +1148,8 @@ class CommunityUI:
         self._community_say(it['id'], None)
         if e is None and it.get('group') in stageswitch.GROUPS:
             self._show_installed(it['group'])                      # (just installed: shown, with the others or alone)
+        elif e is None and it.get('kind') == 'car':
+            self._lists_update(force=True)                         # (one list for all the cars in the game)
         if getattr(self, '_all_queue', None) is not None:
             self._all_step_done(it, e)                             # (INSTALL ALL: the next one, said once at the end)
             return
@@ -1418,6 +1420,8 @@ class CommunityUI:
                 ui(self.root, self._manager_closed, it, man, community.stage_packs(game, ids), err)
             threading.Thread(target=run, daemon=True).start()
             return
+        if it.get('kind') == 'car':
+            carlist.remove(game)                          # (its installer sees the game as it is: no list of ours)
         try:
             proc = community.open_manager(man)
         except community.CommunityError as e:
@@ -1445,6 +1449,7 @@ class CommunityUI:
         if it.get('kind') == 'car':                       # (a car: no stage list to make, the card says where it stands)
             if not relaunch:
                 self._progress_close()
+            self._lists_update(force=True)                # (put in or taken out: the one list for all cars)
             if relaunch:
                 self._launch_game_after_lists()
             self._render_community()
@@ -2337,6 +2342,8 @@ class CommunityUI:
             if self._lists_fetch_tools(game, force):    # (Sando's tools fetched first, then this again)
                 return
             gone = False
+            if carlist.stale(game) and not community.game_running():
+                carlist.remove(game)                    # (the cars': it may name cars not there)
             if stagelist.present(game) and stagelist.stale(game) and not community.game_running():
                 stagelist.remove(game)                  # (no tools to make it again: an old one would name gone stages)
                 self._community_list = False
@@ -2369,8 +2376,11 @@ class CommunityUI:
             return bool(stagecalendars.tools(tool) and stagecalendars.pack_dir(game, k)) and \
                 (not stagecalendars.present(game, k) or stagecalendars.stale(game, k))
         need, have = stagelist.needed(game), stagelist.present(game)
-        if not hidden and not any(cal_due(k) for k in stagecalendars.PACKS) and not tables_due and not broken and \
-                (need == have) and not (have and stagelist.stale(game)) and not relist:
+        stages_due = bool(hidden or any(cal_due(k) for k in stagecalendars.PACKS) or tables_due or broken or
+                          (need != have) or (have and stagelist.stale(game)) or relist)
+        # (the community's cars: one list for all of them, carlist.py)
+        cars_due = carlist.due(game) and (force or not getattr(self, '_cars_failed', False))
+        if not stages_due and not cars_due:
             return                                      # (all as it should be: no thread started for nothing)
         if community.game_running():
             return
@@ -2380,6 +2390,16 @@ class CommunityUI:
 
         def go():
             try:
+                if cars_due:
+                    self._cars_failed = False
+                    try:
+                        carlist.build(game, tool)
+                    except carlist.ListError as e:
+                        if e.kind != 'running':          # (the game started meanwhile: made once it is closed)
+                            failed.append(e)
+                            self._cars_failed = True
+                if not stages_due:
+                    return
                 for g in hidden:
                     try:
                         stageswitch.unpark(game, g)
@@ -2489,7 +2509,7 @@ class CommunityUI:
         try:
             # (two sets or more, shown or hidden, need it too: London and the school alone got no list, their two tables
             # side by side, and the school's rows were lost, Uzu Rally Lab, 18 Dec 2026)
-            if not stagelist.open_present(game) and len(stageswitch.state(game)) < 2:
+            if not stagelist.open_present(game) and len(stageswitch.state(game)) < 2 and len(carlist.carriers(game)) < 2:
                 return False
             if not stagelist.supported(game):
                 why = _("This version of Assetto Corsa Rally is one ACR Daily can't add these stages to yet.")

@@ -456,12 +456,19 @@ class Downloads:
         self.go()
 
     def todo(self, tab):
-        """INSTALL ALL: the tab's tracks or cars that only need pressing."""
+        """INSTALL ALL: the tab's tracks or cars that only need pressing. Of two versions of one car (`swap`: only one fits
+        in the game), the one there stays; with neither there, the first."""
         out = []
-        for x in self.app._items(tab):
+        items = self.app._items(tab)
+        taken = {str(x['id']) for x in items if self.app._community_status(x) in ('installed', 'update')}
+        for x in items:
             key = ('item', str(x['id']))
+            rep = ((self.app._community_man or {}).get(x['id']) or {}).get('replaces') or {}
+            if rep.get('swap') and taken & {str(i) for i in rep.get('items') or ()}:
+                continue
             if not x.get('install') and self.app._community_status(x) in ('install', 'update') and self.status(key)['button']:
                 out.append(key)
+                taken.add(key[1])
         return out
 
     def go(self):

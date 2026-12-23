@@ -869,6 +869,63 @@ const STEBLEJ_ITEMS = [
     sha256: '53cbadddfa8a9ded14e71ce660bb486cc09d9f064b7688c51e466e154a1b3bdc' }, 'yOoDGZ4K#l-y711PPtAKV50FcDKVta5oUiI3KLTOW9XTtpxDAgwI', TCACR_FILE_APP),
 ];
 
+// X7R1's Ford Puma Rally1 (patreon.com/X7R1; the user, 23 Dec 2026: "Integrate to the launcher"): plain game packages,
+// no installer, so the app installs it itself as it does a stage: from his own Patreon post, each file checked, never
+// hosted here. Two cars in the game (tarmac, gravel). His two downloads, with and without the helmet camera, hold files of
+// the same names: one at a time, `replaces` with `swap` (a choice, not an update). It carries its own copy of the game's car
+// lists, as JJ SimLab's Evo does: with both in the game only one showed, so the app makes one list for them (carlist.py),
+// from 0.2.28.
+const X7R1_POST = 'https://www.patreon.com/X7R1/posts/ford-puma-rally1-179073256';
+const x7r1Puma = ({ id, other, name, subtitle, description, zip, sums }) => ({
+  id,
+  kind: 'car',
+  minApp: '0.2.28',
+  name,
+  subtitle,
+  description,
+  photo: 'x7r1-puma-rally1',
+  image: `${PHOTOS_URL}/x7r1-puma-rally1.jpg`,
+  author: 'X7R1',
+  tool: 'ACR Daily',
+  terms: 'Downloaded only from X7R1\'s Patreon, never hosted here. An independent mod for offline practice; servers may '
+    + 'reject modified cars. Not affiliated with Ford or M-Sport. ' + UNOFFICIAL,
+  credits: 'By X7R1 (patreon.com/X7R1), downloaded from their Patreon.',
+  support: { name: 'Patreon', url: X7R1_POST },
+  package: {
+    version: '1', acrBuild: '26756580',
+    zip: { ...zip, page: X7R1_POST },
+    files: ['pak', 'ucas', 'utoc'].map((x) => ({ name: `pakchunk99-X7R1PumaRally1_1_P.${x}`, size: sums[x][0], sha256: sums[x][1] })),
+    replaces: { items: [other], files: [], swap: true },
+  },
+});
+const X7R1_PAK = [8832470, '76ae8b0af05e082d0c54b626c703e7088a4381a62e4221b8a166ba9883f5fd72'];
+const X7R1_PUMA = [
+  x7r1Puma({
+    id: 'x7r1-puma-rally1', other: 'x7r1-puma-rally1-nocam',
+    name: 'Ford Puma Rally1 2024',
+    subtitle: "X7R1 · Rally1 2024 · tarmac and gravel · offline practice",
+    description: "The Ford Puma Rally1 as two cars, one set up for tarmac and one for gravel: 500 hp, four-wheel drive, a working dash and 32 liveries. The cockpit view moves like a helmet camera. INSTALL downloads it from X7R1's Patreon and puts both in your game, beside the other cars. Offline practice only: dailies, leagues and CAREER use the game's own cars.",
+    zip: { name: 'X7R1-Ford-Puma-Rally1-2024-Tarmac-Gravel-v1.zip', size: 212812572,
+      sha256: 'f31a6afe4a7961c1ca849a02e830e7e15e5be8194b4a14ec6aa442792e57f413',
+      url: 'https://www.patreon.com/file?h=179073256&m=809323842' },
+    sums: { pak: X7R1_PAK,
+      ucas: [1451792398, 'ebcefccfce522d0e6bc95c17b1a1d36d2374a4c6b23dd92dded105128b7cdb23'],
+      utoc: [389372, '122915cb88ad5ff3e870aa73381208845c6280ddb068be95ad66b7bf2bb6bd62'] },
+  }),
+  x7r1Puma({
+    id: 'x7r1-puma-rally1-nocam', other: 'x7r1-puma-rally1',
+    name: 'Ford Puma Rally1 2024 (no helmet cam)',
+    subtitle: "X7R1 · Rally1 2024 · without the helmet camera · offline practice",
+    description: "The same two Ford Pumas, tarmac and gravel, with the game's usual cockpit view in place of the helmet camera. Only one of the two versions can be in the game: INSTALL changes to this one. Offline practice only: dailies, leagues and CAREER use the game's own cars.",
+    zip: { name: 'X7R1-Ford-Puma-Rally1-2024-Tarmac-Gravel-No-Helmet-Cam-v1.zip', size: 212597362,
+      sha256: '94cac1bb6fe84714f03f44d5ea58129ffc10d3c754ba7f43af4c311e610391fc',
+      url: 'https://www.patreon.com/file?h=179073256&m=809678760' },
+    sums: { pak: X7R1_PAK,
+      ucas: [1451771203, 'f1c80c40ec2fd8f4adcb1d8b679f81b68479797b78119425d2dac8763ced1832'],
+      utoc: [388814, '59e72d5c662d17876d63041ecb1ece8260dbdab5e1a144ab47121d2287762d16'] },
+  }),
+];
+
 export const COMMUNITY = [
   {
     id: 'tracks',
@@ -953,7 +1010,7 @@ export const COMMUNITY = [
       ...WRCG_ITEMS,
     ],
   },
-  { id: 'cars', name: 'CARS', items: [JJSIMLAB_EVO8] },
+  { id: 'cars', name: 'CARS', items: [JJSIMLAB_EVO8, ...X7R1_PUMA] },
 ];
 
 const ITEMS = COMMUNITY.flatMap((c) => c.items);
