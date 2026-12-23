@@ -34,7 +34,10 @@ export const STARS_JS = () => `
   // a row's team tag (an entry's look.tag or an event row's team)
   function rowTag(x){var t=x&&(x.team||(x.look&&x.look.tag));var s=t&&(t.tag||t.text);return s?String(s).toUpperCase():''}
   // the bar over a table (made once, before \`before\`): All / My team (signed in, in a team) / Starred; redraw() on a change
+  // (found again a few elements back: the swipe hint goes in front of a wide table too, so a bar looked for only right
+  // before it was made again on every click: rows of ALL / MY TEAM / STARRED on a phone, e/952, 23 Dec 2026)
   function whoBar(before,redraw){var bar=before.previousElementSibling;
+    for(var i=0;bar&&i<3&&bar.className!=='whobar';i++)bar=bar.previousElementSibling;
     if(!bar||bar.className!=='whobar'){bar=document.createElement('div');bar.className='whobar';before.parentNode.insertBefore(bar,before)}
     bar._redraw=redraw;
     whoMe().then(function(me){var team=me&&me.team&&me.team.tag;bar.innerHTML='';
