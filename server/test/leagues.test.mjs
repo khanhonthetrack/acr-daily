@@ -272,6 +272,10 @@ test('the retirement rule: a DNF stays classified, each stage missed at its slow
   assert.equal(checkEvent(ev({ rules: { retire: 5 } }), CAT, NOW).value.rules.retire, 5);
   assert.equal('retire' in checkEvent(ev({ rules: { retire: 0 } }), CAT, NOW).value.rules, false);
   assert.match(checkEvent(ev({ rules: { retire: 61 } }), CAT, NOW).error, /at most 60 minutes/);
+  // back in after a retirement (rules.superrally: every organizer's event, Discord 23 Dec 2026)
+  assert.equal(checkEvent(ev({ rules: { superrally: 10 } }), CAT, NOW).value.rules.superrally, 10);
+  assert.equal('superrally' in checkEvent(ev({ rules: { superrally: 0 } }), CAT, NOW).value.rules, false);
+  assert.match(checkEvent(ev({ rules: { superrally: 61 } }), CAT, NOW).error, /at most 60 minutes/);
 });
 
 test('still running when the event has closed: a DNF', () => {

@@ -13,7 +13,8 @@ export const CUSTOM = {
   turnS: [10, 120], turnDefault: 20,   // a driver's turn: this long to start
   breakMin: [0, 30], breakDefault: 3,  // between stages
   firstMin: [1, 30], firstDefault: 3,  // car 1's turn this long after the start
-  openMin: [75, 12 * 60],              // how long it runs (left at 0: worked out, autoOpen)
+  openMin: [60, 12 * 60],              // how long it runs (left at 0: worked out, autoOpen); 1:00 from 23 Dec 2026
+                                       // (Discord #suggestions: hourly sessions at 21, 22 and 23 JST)
   leadMin: 10,                         // it starts this long from now at the soonest
   aheadDays: 60,                       // ...and within this many days
   stages: 12,
