@@ -4514,5 +4514,12 @@ export default {
   "only the car of an off-week event of yours that is still to come can be borrowed": "借りられるのは、これから行われる自分のオフウィークのイベントの車だけです",
   "you have borrowed this car already": "この車はすでに借りています",
   "CAREER has its own tab in the top menu, with two parts: Road to Pro and Licences. PRACTICE is now SCHOOL and opens the school's page directly.": "キャリアが上部メニューのタブになりました。プロへの道とライセンスの2つがあります。練習はスクールになり、スクールのページが直接開きます。",
-  "Season 1 starts by itself on 1 January, 01:00 UTC, with everyone in it. The daily ranking sets your tier and start money. CAREER's ABOUT tab explains it.": "シーズン1は1月1日 01:00 UTC に自動で始まり、全員が参加します。デイリーのランキングでティアとスタート資金が決まります。キャリアの「概要」タブですべて説明しています。"
+  "Season 1 starts by itself on 1 January, 01:00 UTC, with everyone in it. The daily ranking sets your tier and start money. CAREER's ABOUT tab explains it.": "シーズン1は1月1日 01:00 UTC に自動で始まり、全員が参加します。デイリーのランキングでティアとスタート資金が決まります。キャリアの「概要」タブですべて説明しています。",
+  "Goworów in the snow and on gravel, split times you can hide": "雪とグラベルの Goworów、スプリットタイムは非表示にも",
+  "Two new stages in DOWNLOADS by Marcin Steblej: Goworów Snow and Goworów Gravel, 14.4 km each. Rallies, cups and time trials can be set on them too.": "ダウンロードに Marcin Steblej 制作の新ステージが2つ：Goworów Snow と Goworów Gravel、各14.4 km。ラリー、カップ、タイムトライアルにも使えます。",
+  "SETTINGS › Timer › Show split times: turn it off and no split window opens while you drive. Your finish always shows.": "設定 › タイマー › スプリットタイムを表示：オフにすると、走行中にスプリットの表示が出ません。フィニッシュは常に表示されます。",
+  "DRIVE no longer says a community stage is missing when you have it: Goworów, Spalona, or Fafe, Ouninpohja and Laukaa put in by hand.": "ドライブで、入っているコミュニティステージが「ない」と言われる問題を修正：Goworów、Spalona、手動で入れた Fafe、Ouninpohja、Laukaa。",
+  "SAPPORO TEINE RALLY SCHOOL 0.9.5 in DOWNLOADS: the versions before it turned the game's off-track rules off on every stage. Please update it.": "ダウンロードに SAPPORO TEINE RALLY SCHOOL 0.9.5：以前の版は全ステージでゲームのコース外ルールを無効にしていました。更新してください。",
+  "DOWNLOADS › COMMENTARY: Uzu Rally Lab's Japanese Language Pack, the game's menus in Japanese and two Japanese co-drivers.": "ダウンロード › 実況：Uzu Rally Lab の Japanese Language Pack。ゲームのメニューの日本語化と、日本語のコ・ドライバー2人。",
+  "On 25 December, 04:00 UTC, Neyte's Rallye du Touquet pack of five stages takes the place of the three there now. It needs this version.": "12月25日 04:00 UTC に、Neyte の Rallye du Touquet パック（5ステージ）が現在の3ステージと入れ替わります。このバージョンが必要です。",
 };

@@ -75,6 +75,17 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.2.27', date: '2026-12-23', title: N_("Goworów in the snow and on gravel, split times you can hide"), photo: 'acrp-goworow-snow',
+    changes: [
+      NEW(N_("Two new stages in DOWNLOADS by Marcin Steblej: Goworów Snow and Goworów Gravel, 14.4 km each. Rallies, cups and time trials can be set on them too.")),
+      NEW(N_("SETTINGS › Timer › Show split times: turn it off and no split window opens while you drive. Your finish always shows.")),
+      FIX(N_("DRIVE no longer says a community stage is missing when you have it: Goworów, Spalona, or Fafe, Ouninpohja and Laukaa put in by hand.")),
+      FIX(N_("SAPPORO TEINE RALLY SCHOOL 0.9.5 in DOWNLOADS: the versions before it turned the game's off-track rules off on every stage. Please update it.")),
+      NEW(N_("DOWNLOADS › COMMENTARY: Uzu Rally Lab's Japanese Language Pack, the game's menus in Japanese and two Japanese co-drivers.")),
+      NOTE(N_("On 25 December, 04:00 UTC, Neyte's Rallye du Touquet pack of five stages takes the place of the three there now. It needs this version.")),
+    ],
+  },
+  {
     version: '0.2.26', date: '2026-12-22', title: N_("Road to Pro opens with the New Year Warm-Up"), photo: 'sweden-3',
     changes: [
       NEW(N_("CAREER's preseason: the New Year Warm-Up, 8 stages in Sweden, Alsace and Greece until 1 January, in a Peugeot 208 Rally4 lent for it, repairs free.")),

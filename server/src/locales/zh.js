@@ -4514,5 +4514,12 @@ export default {
   "only the car of an off-week event of yours that is still to come can be borrowed": "只能借用你尚未结束的休赛周赛事的赛车",
   "you have borrowed this car already": "你已经借了这辆车",
   "CAREER has its own tab in the top menu, with two parts: Road to Pro and Licences. PRACTICE is now SCHOOL and opens the school's page directly.": "生涯在顶部菜单有了自己的标签页，分为两部分：职业之路和执照。“练习”现改为“学校”，直接打开学校页面。",
-  "Season 1 starts by itself on 1 January, 01:00 UTC, with everyone in it. The daily ranking sets your tier and start money. CAREER's ABOUT tab explains it.": "第 1 赛季于 1 月 1 日 01:00 UTC 自动开始，所有人都会参加。每日赛段排名决定你的级别和启动资金。生涯的“说明”标签页会解释一切。"
+  "Season 1 starts by itself on 1 January, 01:00 UTC, with everyone in it. The daily ranking sets your tier and start money. CAREER's ABOUT tab explains it.": "第 1 赛季于 1 月 1 日 01:00 UTC 自动开始，所有人都会参加。每日赛段排名决定你的级别和启动资金。生涯的“说明”标签页会解释一切。",
+  "Goworów in the snow and on gravel, split times you can hide": "Goworów 雪地与砂石赛段，分段时间可隐藏",
+  "Two new stages in DOWNLOADS by Marcin Steblej: Goworów Snow and Goworów Gravel, 14.4 km each. Rallies, cups and time trials can be set on them too.": "下载新增 Marcin Steblej 制作的两个赛段：Goworów Snow 和 Goworów Gravel，各 14.4 公里。拉力赛、杯赛和计时赛也可使用。",
+  "SETTINGS › Timer › Show split times: turn it off and no split window opens while you drive. Your finish always shows.": "设置 › 计时器 › 显示分段时间：关闭后，驾驶时不再弹出分段时间窗口。完赛成绩始终显示。",
+  "DRIVE no longer says a community stage is missing when you have it: Goworów, Spalona, or Fafe, Ouninpohja and Laukaa put in by hand.": "出发不再把你已有的社区赛段说成缺失：Goworów、Spalona，或手动安装的 Fafe、Ouninpohja 和 Laukaa。",
+  "SAPPORO TEINE RALLY SCHOOL 0.9.5 in DOWNLOADS: the versions before it turned the game's off-track rules off on every stage. Please update it.": "下载中的 SAPPORO TEINE RALLY SCHOOL 0.9.5：之前的版本会在所有赛段关闭游戏的驶出赛道规则。请更新。",
+  "DOWNLOADS › COMMENTARY: Uzu Rally Lab's Japanese Language Pack, the game's menus in Japanese and two Japanese co-drivers.": "下载 › 解说：Uzu Rally Lab 的 Japanese Language Pack，游戏菜单日语化，并有两位日语领航员。",
+  "On 25 December, 04:00 UTC, Neyte's Rallye du Touquet pack of five stages takes the place of the three there now. It needs this version.": "12 月 25 日 04:00 UTC，Neyte 的 Rallye du Touquet 五赛段包将取代现有的三个赛段。需要此版本。",
 };
