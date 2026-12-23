@@ -95,15 +95,15 @@ test('the year: 13-week seasons from Tuesday 5 January 2027; rallies in weeks 1-
   assert.equal(seasonByIndex(4).name, 'Winter 2028');
   assert.equal(seasonByIndex(3).name, 'Autumn 2027');
   assert.equal(weekIndex(NOW + 7 * DAY), 1);
-  assert.deepEqual([1, 2, 3, 4, 5].map((no) => (rallyWindow(s, no).opens - EPOCH) / WEEK).slice(1), [3, 6, 9, 11]);
-  // the first season opens before its first Tuesday, on 1 January at 01:00 UTC (the user, 22 Dec 2026), Rally 1 with it
+  assert.deepEqual([1, 2, 3, 4, 5].map((no) => (rallyWindow(s, no).opens - EPOCH) / WEEK), [0, 3, 6, 9, 11]);
+  // the career opens on 1 January at 01:00 UTC (tiers, money, shops), its first rally on Tuesday the 5th (the user, 23 Dec 2026)
   assert.equal(new Date(s.opens).toISOString(), '2027-01-01T01:00:00.000Z');
-  assert.equal(rallyWindow(s, 1).opens, s.opens);
+  assert.equal(new Date(rallyWindow(s, 1).opens).toISOString(), '2027-01-05T00:00:00.000Z');
   assert.equal(rallyWindow(s, 1).closes, EPOCH + 2 * WEEK);
   assert.equal(rallyWindow(seasonByIndex(1), 1).opens, seasonByIndex(1).starts, 'every other season on its Tuesday');
   assert.deepEqual([s.opens - 1, s.opens, EPOCH - 1, EPOCH].map((t) => [seasonAt(t).index, weekIndex(t)]), [[-1, -1], [0, 0], [0, 0], [0, 0]]);
-  assert.deepEqual([seasonAt(s.opens).week, rallyAt(seasonAt(s.opens), s.opens)], [1, 1]);
-  assert.deepEqual([1, 2, 3, 4, 5].map((no) => (rallyWindow(s, no).closes - rallyWindow(s, no).opens) / WEEK).slice(1), [2, 2, 2, 1]);
+  assert.deepEqual([seasonAt(s.opens).week, rallyAt(seasonAt(s.opens), s.opens), rallyAt(s, EPOCH - 1), rallyAt(s, EPOCH)], [1, null, null, 1]);
+  assert.deepEqual([1, 2, 3, 4, 5].map((no) => (rallyWindow(s, no).closes - rallyWindow(s, no).opens) / WEEK), [2, 2, 2, 2, 1]);
   assert.equal(rallyWindow(s, 5).closes, s.ends - WEEK, 'the Finale closes as the off-season starts');
   assert.deepEqual([0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map((w) => rallyAt(s, EPOCH + w * WEEK + DAY)),
     [1, 1, null, 2, 2, null, 3, 3, null, 4, 4, 5, null]);
@@ -261,8 +261,8 @@ test('ROAD TO PRO\'s rules: groups dealt evenly, interviews, the calendar', () =
   assert.ok(ev.some((x) => /^side-0-\d+-weekend$/.test(x.uid)) && ev.some((x) => x.uid === 'off-0') && !ev.some((x) => /pitch/.test(x.uid)));
   const ics = icsOf(ev, 'ACR Daily · Road to Pro', NOW);
   assert.match(ics, /^BEGIN:VCALENDAR\r\n/);
-  assert.match(ics, /DTSTART;VALUE=DATE:20270101/);                           // (open two weeks: all-day, issue #170)
-  assert.match(ics.replace(/\r\n /g, ''), /Opens: Fri\\, 1 Jan 2027\\, 01:00/);
+  assert.match(ics, /DTSTART;VALUE=DATE:20270105/);                           // (open two weeks: all-day, issue #170)
+  assert.match(ics.replace(/\r\n /g, ''), /Opens: Tue\\, 5 Jan 2027\\, 00:00/);
   assert.match(ics, /TRIGGER;VALUE=DATE-TIME:/);
   assert.ok(ics.split('\r\n').every((l) => new TextEncoder().encode(l).length <= 75), 'lines folded at 75 octets');
 });

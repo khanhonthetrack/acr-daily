@@ -1,8 +1,8 @@
 # Licences and career
 
 CAREER in the game has two parts, both open since app 0.2.26. **LICENCES**: 75 short tests from Rookie to World.
-**ROAD TO PRO**: the career itself, seasons with your own cars, money and sponsor. The preseason is on now; Season 1
-starts on 1 January 2027 at 01:00 UTC.
+**ROAD TO PRO**: the career itself, seasons with your own cars, money and sponsor. The preseason is on now; the career opens on
+1 January 2027 at 01:00 UTC (tiers, start money, shops) and Season 1 starts with Monte Carlo on Tuesday 5 January.
 
 ## Licences
 
@@ -45,7 +45,7 @@ The app has had its CAREER tab since 0.2.26. While it is off, the app's CAREER p
 it opens soon (the API answers 404) and LICENCES stays open.
 
 **ROAD TO PRO** (the user, 14 Dec 2026, branch `road-to-pro`; the design canvas:
-https://claude.ai/artifact/5HyCQPA9uRwTRa4VMDKMdS): seasons of 13 weeks, the first from Friday 1 January 2027, 01:00 UTC (twelve of racing,
+https://claude.ai/artifact/5HyCQPA9uRwTRa4VMDKMdS): seasons of 13 weeks, the first from Tuesday 5 January 2027 (twelve of racing,
 the off-season the thirteenth), five events a season of which the best four count, a Season Finale open all of week 12 on a shorter route, a
 pyramid of groups of 30 (one championship a tier), a calendar for Google Calendar and Outlook. No sanctioned events (the user: "Skip sanctioned events,
 dont introduce them"). Migration 0082.
@@ -128,12 +128,15 @@ ranking of dailies; warm up switches to full career mode with people in appropri
 to switch to career". The Warm-Up closes at 00:00 UTC and is settled by the cron within the hour; from 01:00 UTC the
 cron's next run (`careerDue`: every run in the first hour, then once in ten minutes) or the first driver to open CAREER:
 
-- makes Season 1 (*Winter 2027*) and its events, the first rally open at once;
+- makes Season 1 (*Winter 2027*) and its events; the first rally, Monte Carlo, opens on Tuesday 5 January, 00:00 UTC;
 - starts a career for **everyone in the daily ranking** and everyone who has opened CAREER (`startCareer`: nobody presses
   START; "everyone automatically starts career");
 - seeds them all by the daily ranking (The ladder, below) and deals the groups, the start money and the rivals.
 
-Season 1's week 1 is longer: from 1 January to Tuesday 12 January. Every later week starts on a Tuesday, as before. All of
+The user, 23 Dec 2026: "seeding can already allocate on 1st of jan, so you get money etc according to the seeding", the
+season itself from the 5th. So from 1 to 5 January drivers have their tier, group, start money, sponsor offers and the
+shops, and no rally is open; the server says both dates (`/api/career`: `epoch` the opening, `racing` Season 1). These
+days count as week 1. Every rally opens on its Tuesday. All of
 it is written in bulk (`server/src/careerbulk.js`): the size of the field doesn't add D1 queries (the free plan's 50 a run,
 shared by all of a run's jobs, so the opening's runs are the career's alone: `careerAlone`);
 `server/test/careeropening.test.mjs` plays it with 1,113 drivers.
@@ -144,7 +147,7 @@ shared by all of a run's jobs, so the opening's runs are the career's alone: `ca
 |---|---|
 | A year | 4 seasons of 13 weeks (91 days), from `CAREER_EPOCH` (**Tuesday 5 January 2027**, 00:00 UTC; the user: "Season starts from first tuesday of 2027"). 4 × 13 weeks = 364 days, so every season starts on a Tuesday (Spring 6 April, Summer 6 July, Autumn 5 October, Winter 2028 4 January). |
 | Seasons | Named by the weather they get: **Winter** (January to March), **Spring**, **Summer**, **Autumn**, and their year: *Winter 2027*, *Spring 2027*... |
-| A week | Tuesday 00:00 UTC to the next Tuesday (Season 1's first: from Friday 1 January, 01:00 UTC). |
+| A week | Tuesday 00:00 UTC to the next Tuesday (Season 1's first also has the days since the opening on Friday 1 January, 01:00 UTC). |
 | Events | **Five** a season, the championship's rounds: rallies in weeks **1-2, 4-5, 7-8 and 10-11** (open two weeks each), and the **Season Finale in week 12** (open one week). **The best 4 of the 5 count** (the user: "It's 1-12 and 13 is free. So 1-2, 4-5, 7-8, 10-11 and 12. Only performance from best 4 out of 5 events is counted"). |
 | Off weeks | Weeks 3, 6 and 9: the **side events** (below). No points. |
 | The season's end | As the Finale closes (week 12's end): the standings are final, prize money paid, drivers promoted and relegated, contracts end. |
@@ -178,7 +181,7 @@ seats sends that many fewer down (they would only come back up). After every cha
 filled from the top down** by the best of the tier below who stayed, each group's P1 first, then the P2s (`vacancyStmts`).
 
 **The opening** (the user: "build with the seeding"): everyone in the daily ranking, and everyone with a career, is
-**seeded by their place in it** (`seedStmts`) as the first season starts (Friday 1 January 2027, 01:00 UTC): the best 30 in World, the next 60 in
+**seeded by their place in it** (`seedStmts`) as the career opens (Friday 1 January 2027, 01:00 UTC): the best 30 in World, the next 60 in
 Continental, 120 in National, 240 in Club, the rest (and anyone with no rating) in Rookie. A seeded driver gets the
 **start money of their tier** (`START_MONEY`: the cheapest championship car of the tier and €11,000 × M to run it):
 

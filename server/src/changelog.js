@@ -93,7 +93,7 @@ export const CHANGELOG = [
       NEW(N_("CAREER has its own tab in the top menu, with two parts: Road to Pro and Licences. PRACTICE is now SCHOOL and opens the school's page directly.")),
       NEW(N_("RANK: a new number for ranked and World Rally Series sessions. Everyone starts at 1200. With 6 or more signed up, a session moves it.")),
       NEW(N_("CAREER's shops are open: DEALER, packs, AUCTION HOUSE, GARAGE. Licence medals pay career money, the ones you have too.")),
-      NOTE(N_("Season 1 starts by itself on 1 January, 01:00 UTC, with everyone in it. The daily ranking sets your tier and start money. CAREER's ABOUT tab explains it.")),
+      NOTE(N_("On 1 January, 01:00 UTC, the daily ranking sets everyone's tier and start money. Season 1 starts on 5 January with Monte Carlo. More in CAREER's ABOUT tab.")),
       BETTER(N_("RALLIES: an event in several countries shows its first country's photo, and Sweden's events have their photo again.")),
       NEW(N_("COMMUNITY: 24 stages. Fafe and Ouninpohja by Balti Racing, Laukaa by Lari Hoppula, Goworów and Spalona in Poland by Marcin Steblej.")),
       NEW(N_("Rallies, championships, cups, 1V1s and time trials can be set on Fafe, Ouninpohja, Laukaa, Goworów and Spalona, with their maps on satellite pictures.")),

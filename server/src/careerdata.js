@@ -25,10 +25,12 @@ const DAY = 86400000;
 // twelve of racing and the off-season (week 13: no event, the next season's showroom batch, its media day and sponsor
 // offers). 4 x 13 weeks = 364 days, so every season starts on a Tuesday.
 export const CAREER = {
-  epoch: Date.UTC(2027, 0, 5),        // Tuesday 5 January 2027, 00:00 UTC: the first of the calendar's weeks (env CAREER_EPOCH)
-  // The first season opens before its first Tuesday (the user, 22 Dec 2026: "Set up already to run automatically from
-  // january 1st 01:00 UTC"): from then the drivers are in their tiers and Rally 1 is open; every other date stays on its
-  // Tuesday. An hour after the Warm-Up closes: its last results are in and paid first.
+  epoch: Date.UTC(2027, 0, 5),        // Tuesday 5 January 2027, 00:00 UTC: Season 1 and its Rally 1 start (env CAREER_EPOCH)
+  // The career opens before its first season starts (the user, 22 Dec 2026: "Set up already to run automatically from
+  // january 1st 01:00 UTC"; 23 Dec: "seeding can already allocate on 1st of jan, so you get money etc according to the
+  // seeding", the season itself from the 5th): from then the drivers are in their tiers with their start money, and the
+  // shops and sponsors are open; no rally until the epoch. An hour after the Warm-Up closes: its last results are in and
+  // paid first.
   opens: Date.UTC(2027, 0, 1, 1),
   weeks: 13, seasonDays: 91,
   racingWeeks: 12, offWeek: 13,       // week 13: the off-season
@@ -54,10 +56,11 @@ export const FINALE_POWER = CAREER.power.map((x) => Math.round(x * CAREER.finale
 export const isFinale = (no) => no === CAREER.rallies;
 export const QUARTERS = ['Winter', 'Spring', 'Summer', 'Autumn'];
 
-/** When the career opens: its first season's rallies, tiers and money. (An epoch of its own, env CAREER_EPOCH: at it.) */
+/** When the career opens: its tiers, money and shops; its first rally opens at the epoch. (An epoch of its own, env CAREER_EPOCH: at it.) */
 export const opensAt = (epoch = CAREER.epoch) => (epoch === CAREER.epoch ? CAREER.opens : epoch);
 /** The season `index` (0 = Winter 2027): {index, quarter (0-3), year, name, starts, opens, ends}. starts: its first
- *  Tuesday (the weeks count from it); opens: when it opens (the same, but for the first: opensAt). */
+ *  Tuesday (the weeks and the rallies count from it); opens: when its drivers are dealt (the same, but for the first:
+ *  opensAt). */
 export function seasonByIndex(index, epoch = CAREER.epoch) {
   const starts = epoch + index * CAREER.seasonDays * DAY;
   return { index, quarter: ((index % 4) + 4) % 4, year: 2027 + Math.floor(index / 4), name: `${QUARTERS[((index % 4) + 4) % 4]} ${2027 + Math.floor(index / 4)}`,
@@ -73,11 +76,10 @@ export function seasonAt(t, epoch = CAREER.epoch) {
 }
 /** A week's index since the epoch (the auction house's weekly lots); the days the career is open before it: week 0. */
 export const weekIndex = (t, epoch = CAREER.epoch) => (t >= opensAt(epoch) && t < epoch ? 0 : Math.floor((t - epoch) / (7 * DAY)));
-/** A season's rally `no` (1-5): when it opens (the first season's first: as the career opens) and closes (the Finale
- *  before the off-season). */
+/** A season's rally `no` (1-5): when it opens (on its Tuesday) and closes (the Finale before the off-season). */
 export function rallyWindow(s, no) {
   const opens = s.starts + (CAREER.rallyWeeks[no - 1] - 1) * 7 * DAY;
-  return { opens: no === 1 && s.opens != null ? s.opens : opens, closes: Math.min(s.starts + CAREER.racingWeeks * 7 * DAY, opens + CAREER.rallyDays[no - 1] * DAY) };
+  return { opens, closes: Math.min(s.starts + CAREER.racingWeeks * 7 * DAY, opens + CAREER.rallyDays[no - 1] * DAY) };
 }
 /** The off-season of season s: week 13, from the Finale's close to the next season. */
 export const offSeasonOf = (s) => ({ opens: s.starts + (CAREER.offWeek - 1) * 7 * DAY, closes: s.ends });
