@@ -459,6 +459,37 @@ class CommunityUI:
             _c().ui(self.root, self._set_liveries, lv, lmsg)
         threading.Thread(target=go, daemon=True).start()
 
+    def look_mods(self, every=30):
+        """The list again while DOWNLOADS is open, or after a run on a mod of mine: one I sent in on the website a moment ago is
+        there to install and drive, what is left of it to drive. Only the list: no package is fetched again. (Signed out there
+        is nothing of mine in it.)"""
+        now = time.monotonic()
+        if now - getattr(self, '_mods_at', -1e9) < every or not (getattr(self, 's', None) or {}).get('token'):
+            return
+        self._mods_at = now
+
+        def go():
+            try:
+                data = community.catalog(self.api)
+            except Exception:                        # (no internet: what is there stays)
+                return
+            have, mans = getattr(self, '_community_man', None) or {}, {}
+            for cat in data.get('categories', []):
+                for it in cat.get('items', []):
+                    if it.get('mod') or it['id'] not in have:
+                        try:
+                            mans[it['id']] = community.manifest(it)
+                        except community.CommunityError:
+                            mans[it['id']] = have.get(it['id'])
+            _c().ui(self.root, self._mods_looked, data, mans)
+        threading.Thread(target=go, daemon=True).start()
+
+    def _mods_looked(self, data, mans):
+        self.community_data = data
+        self._community_man = dict(self._community_man or {}, **mans)
+        if self.community_view:
+            self._render_community()
+
     def _set_liveries(self, data, msg):
         if data is not None:
             self.liveries_data = data
@@ -1217,6 +1248,9 @@ class CommunityUI:
             return CLOSE_GAME
         if kind == 'build':
             return _('This package was made for another version of the game (%s). A package for yours is on its way.') % e.detail
+        if kind == 'changed' and (it.get('mod') or {}).get('test'):         # (my own, before it is up)
+            return _("The file at your link isn't the one you picked in the form for %s. Put that file at the link, or pick the new one "
+                     'with "change" on the MODS page.') % it.get('name', it['id'])
         if kind == 'changed':
             return _("The file at %s's link isn't the one that was checked any more: its author has put another there, and it hasn't "
                      'been checked yet. Nothing was installed. Try again in a day or two.') % it.get('name', it['id'])
@@ -3039,7 +3073,7 @@ class CommunityUI:
     def _mod_changed(self, it):
         """The file at its link isn't the approved one any more: the admin told (signed in; nothing said if it can't be)."""
         n = (it.get('mod') or {}).get('id')
-        if n:
+        if n and not it['mod'].get('test'):                  # (my own, before it is up: nobody else has it)
             threading.Thread(target=lambda: self._quietly(self.api.mod_flag, n, 'changed'), daemon=True).start()
 
     @staticmethod
@@ -3050,8 +3084,10 @@ class CommunityUI:
             pass
 
     def mod_page(self, it):
-        """Its card on the website's MODS page: what drivers say of it, a rally on it, a problem with it reported."""
-        webbrowser.open('%s/mods#m%d' % (self.api.site, int((it.get('mod') or {}).get('id') or 0)))
+        """Its card on the website's MODS page: what drivers say of it, a rally on it, a problem with it reported. One of mine that
+        isn't up yet: where it stands, there, to change or delete."""
+        mod = it.get('mod') or {}
+        webbrowser.open('%s/mods#%s' % (self.api.site, 'mine' if mod.get('test') else 'm%d' % int(mod.get('id') or 0)))
 
     def mod_rate(self, it):
         """RATE on a driver's mod, as a livery's."""

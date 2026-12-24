@@ -96,15 +96,18 @@
                                                          publish one (it shows on /liveries and in the app), turn it
                                                          down or take it off (the sender is told, with the note),
                                                          clear its "link not working" reports, mend its link, delete it
-  python admin.py mods [pending|flagged|published|rejected|hidden|removed|all]
+  python admin.py mods [pending|testing|flagged|published|rejected|hidden|removed|all]
                                                          the mods drivers sent (default: waiting to be published, new
-                                                         versions of ones that are up too), with their link and file;
-                                                         or look at them on the /admin page, Mods tab
-  python admin.py mod 12 publish|reject|hide|clear|set|delete ["note for the sender"] [--link https://...]
-                         [--events on|off] [--file C:\\Downloads\\mod.zip]
+                                                         versions of ones that are up too), with their link and file
+                                                         and their sender's runs (testing: not all driven yet); or
+                                                         look at them on the /admin page, Mods tab
+  python admin.py mod 12 publish|reject|redrive|hide|clear|set|delete ["note for the sender"] [--link https://...]
+                         [--events on|off] [--file C:\\Downloads\\mod.zip] [--stage <its id>]
                                                          publish one (or its new version), turn it down or take it off
                                                          (the sender is told, with the note), clear its reports, change
-                                                         it (set), let its car into events or not, delete it. --file:
+                                                         it (set), let its car into events or not, delete it. redrive:
+                                                         its sender drives a stage again (--stage; without, all of
+                                                         them) before it can be published. --file:
                                                          the one you downloaded from its link and tried: nothing is done
                                                          unless it is the very file the sender picked
   python admin.py livery-import liveries\found.json [--pending]
@@ -277,14 +280,21 @@ def print_mod(m):
     if m.get('stages'):
         print('      stages: %s' % ', '.join('%s (%s)%s' % (s['name'], s['stageId'], ' in events' if s.get('rally') else '') for s in m['stages']))
     if m.get('car'):
-        print('      car: %s, %s, %s%s' % (m['car']['id'], m['car']['cls'], m['car']['telemetry'], ', in events' if m.get('events') else ', not in events'))
+        print('      car: %s, %s, %s%s' % (m['car']['id'] or '(id from its run)', m['car']['cls'], m['car']['telemetry'] or '(name from its run)', ', in events' if m.get('events') else ', not in events'))
     if m.get('flags'):
         print('      reported: %s' % ', '.join('%s x%d' % x for x in sorted((m.get('reasons') or {}).items())))
     n = m.get('next')
     if n:
-        print('      NEW VERSION WAITING: %s, %s' % (n['version'], n['link']))
+        ready = (m.get('drive') or {}).get('ready', True)
+        print('      %s: %s, %s' % ('NEW VERSION WAITING' if ready else 'NEW VERSION, ITS SENDER STILL DRIVES IT', n['version'], n['link']))
         print('      %s' % size({'name': n.get('file_name'), 'size': n.get('file_size'), 'sha256': n.get('sha256')}))
-    if m['status'] != 'pending':
+    d = m.get('drive') or {}
+    if d.get('total') and (n or m['status'] in ('testing', 'pending')):
+        print('      driven by its sender: %d of %d%s' % (d['done'], d['total'], ', left: ' + ', '.join(d['left']) if d.get('left') else ''))
+        for r in m.get('runs') or ():
+            print('        %-28s %5.1f km  %d:%06.3f  %s (%s)' % (r.get('name') or r.get('stageId') or 'the car', (r.get('length') or 0) / 1000,
+                                                               r['clockMs'] // 60000, r['clockMs'] % 60000 / 1000, r.get('car'), r.get('track')))
+    if m['status'] not in ('testing', 'pending'):
         print('      %d vote(s), %s stars, %d download(s)' % (m['votes'], m['stars'], m['clicks']))
 
 
@@ -604,10 +614,14 @@ def main(a):
                 body['events'] = rest.pop(0) == 'on'
             elif x == '--file' and rest:
                 path = rest.pop(0)
+            elif x == '--stage' and rest:
+                body['stageId'] = rest.pop(0)
             else:
                 body['note'] = x
         if path:
             same_file(int(a[1]), path)
+        if a[2] == 'redrive' and 'stageId' not in body:
+            body['all'] = True
         r = call('POST', '/api/admin/mods/%s' % a[1], body)
         print('mod #%s: %s%s%s' % (r['id'], 'deleted' if r.get('deleted') else r['status'], ', in events' if r.get('events') else '',
                                    ' (the sender is told)' if r.get('told') else ''))

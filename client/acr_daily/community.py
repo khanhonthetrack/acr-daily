@@ -500,7 +500,9 @@ def builds(man):
 
 
 def cache_path(man):
-    return dlfolder.path('community', '%s-%s.zip' % (man['id'], man['version']))
+    # (a driver's mod by its file too: its author may send in another one under the same number while it isn't up yet)
+    own = '-' + str(man['zip']['sha256'])[:8] if man.get('mod') else ''
+    return dlfolder.path('community', '%s-%s%s.zip' % (man['id'], man['version'], own))
 
 
 def _parts(man):

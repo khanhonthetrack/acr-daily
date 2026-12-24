@@ -56,9 +56,10 @@ const CSS = `<style>
 .stars.can button:hover~button{color:#3A3A42}
 .stars button[disabled]{cursor:default}
 .stars .s{margin-left:8px;color:var(--fg3)}
-.steps4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
-.steps4 div{padding:14px 16px;border:1px solid var(--line);background:var(--panel);color:var(--fg2);font-size:14px}
-.steps4 b{display:block;margin-bottom:6px;font:700 18px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--fg)}
+.steps5{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+@media(min-width:1000px){.steps5{grid-template-columns:repeat(5,1fr)}}
+.steps5 div{padding:14px 16px;border:1px solid var(--line);background:var(--panel);color:var(--fg2);font-size:14px}
+.steps5 b{display:block;margin-bottom:6px;font:700 18px/1.1 'Barlow Condensed',sans-serif;text-transform:uppercase;color:var(--fg)}
 .mdform{max-width:860px}
 .mdform [hidden]{display:none!important}
 .mdform .two{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
@@ -83,6 +84,11 @@ input[type=file]{color:var(--fg2);font:14px Barlow,sans-serif;max-width:100%}
 .st.rejected,.st.hidden{border-color:var(--bad);color:var(--bad)}
 .mine .item .t{font-size:18px;overflow-wrap:anywhere}
 .mine .nt{color:var(--fg2);font-size:13px;white-space:pre-wrap;margin-top:4px}
+.mine .drv{max-width:560px;margin-top:8px}
+.mine .drv .n{color:var(--fg);font-size:14px;font-weight:600}
+.mine .pbar{height:6px;margin:5px 0;background:var(--line)}
+.mine .pbar i{display:block;height:100%;background:var(--good)}
+.st.testing{border-color:#FFD60A;color:#FFD60A}
 .mine img{width:120px;aspect-ratio:16/9;object-fit:cover;border:1px solid var(--line);flex:none;background:#0E0E10}
 @media(max-width:560px){.mine img{display:none}}
 .zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:24px;z-index:50;cursor:zoom-out}
@@ -108,11 +114,12 @@ export function modsPage(env) {
   <div id="list"><div class="empty">${t('Loading…')}</div></div>
 
   <h2 id="how">${t('How it works')}</h2>
-  <div class="steps4">
+  <div class="steps5">
     <div><b>1 · ${t('Share the link')}</b>${t('Upload your mod wherever you like and fill in the form. ACR Daily hosts no files: your browser only reads its checksum.')}</div>
-    <div><b>2 · ${t('We check it')}</b>${t('The admin looks at it before anyone sees it. A new version waits the same way, and the one that is up stays up until then.')}</div>
-    <div><b>3 · ${t('Drivers install and rate it')}</b>${t('The app installs only the exact file that was approved. If the file at the link changes, it is refused and reported.')}</div>
-    <div><b>4 · ${t('Race on it')}</b>${t('A stage can be in online rallies and championships once one driver has done a clean run on it with the app. A car can be once the admin has cleared it. Whoever joins is asked to install it first.')}</div>
+    <div><b>2 · ${t('Drive it yourself')}</b>${t('Install it from DOWNLOADS in the app: until it is published, only you see it there. Then drive every stage in it once, start to finish with no resets: 24 stages, 24 clean runs. A car needs one, on any stage.')}</div>
+    <div><b>3 · ${t('We check it')}</b>${t('Once you have driven it all, the admin looks at it. Nobody else sees it before that. A new version goes the same way, and the one that is up stays up until then.')}</div>
+    <div><b>4 · ${t('Drivers install and rate it')}</b>${t('The app installs only the exact file that was approved. If the file at the link changes, it is refused and reported.')}</div>
+    <div><b>5 · ${t('Race on it')}</b>${t('A stage can be in online rallies and championships as soon as it is published. A car can be once the admin has cleared it. Whoever joins is asked to install it first.')}</div>
   </div>
 
   <h2 id="send">${t('Share your mod')}</h2>
@@ -140,23 +147,21 @@ export function modsPage(env) {
         <label><span>${t('Surface')}</span><select id="f-surface"><option value="">${t('Pick the surface')}</option>${SURFACES.map((s) => `<option value="${s}">${t(s)}</option>`).join('')}</select></label>
       </div>
       <label><span>${t('Its stages')}</span></label>
-      <div class="hint">${t("Each stage's id in the game, and its name. The ids are read from the file when it is a .zip or a .tcacr; for a .7z or .rar, type them in.")}</div>
+      <div class="hint">${t("Each stage's id in the game, and its name. The ids are read from the file when it is a .zip or a .tcacr; for a .7z or .rar, type them in.")}
+        ${t('You drive every stage in this list once before the mod goes to the admin.')}</div>
       <div id="f-stages"></div>
       <button class="btn ghost small" type="button" id="f-more" style="margin-top:10px">${t('Add a stage')}</button>
     </div>
-    <details data-for="car" id="f-cardet"><summary>${t('For online rallies (optional)')}</summary>
-      <div class="hint">${t("What the game calls the car, so an event can be driven in it: its id in the game's list of cars and the name it reports while driving.")}</div>
-      <div class="two">
-        <label><span>${t("The car's id")}</span><input type="text" id="f-carid" maxlength="60"></label>
-        <label><span>${t('Name it reports')}</span><input type="text" id="f-cartel" maxlength="80"></label>
-        <label><span>${t('Class')}</span><select id="f-carcls"><option value="">${t('Pick the class')}</option>${classes.map((c) => `<option>${c}</option>`).join('')}</select></label>
-      </div></details>
+    <div data-for="car">
+      <div class="two"><label><span>${t('Class, for online rallies (optional)')}</span><select id="f-carcls"><option value="">${t('Pick the class')}</option>${classes.map((c) => `<option>${c}</option>`).join('')}</select></label></div>
+      <div class="hint">${t("A new car in the game's list. A mod that changes one of the game's own cars goes under <b>Something else</b>. What the game calls yours is read from your run in it.")}</div>
+    </div>
     <label><span>${t('Description (optional)')}</span><textarea id="f-desc" maxlength="${MOD.description}" placeholder="${t('What it is, what is special about it, whose work it builds on.')}"></textarea></label>
     <div class="two"><label><span>${t('Made for game build (optional)')}</span><input type="text" id="f-build" maxlength="12" inputmode="numeric" placeholder="${GAME_BUILD}"></label></div>
     <label><span>${t('Preview')}</span><input type="file" id="f-shot" accept="image/png,image/jpeg,image/webp">
       <div class="hint">${t('A screenshot from the game, ideally 16:9. This picture is sent, made smaller in your browser first ({0} MB at most).', mb)}</div><img id="f-prev" alt="" hidden></label>
     ${tick('f-rights', t('I made this mod, or its author lets me share it here.'))}
-    <div class="row" style="margin-top:16px"><button class="btn" id="f-send" type="submit">${t('Send for approval')}</button>
+    <div class="row" style="margin-top:16px"><button class="btn" id="f-send" type="submit">${t('Send your mod')}</button>
       <button class="btn ghost" id="f-cancel" type="button" hidden>${t('Cancel')}</button></div>
     <div class="msg" id="f-msg"></div>
   </form>
@@ -234,7 +239,6 @@ export function modsPage(env) {
     if(l.direct){var ap=el('span','badge app',${tq('App installs it')});ap.title=${tq('The ACR Daily app downloads it and puts it into the game: DOWNLOADS')};bg.appendChild(ap)}
     if(l.rally){var rb=el('span','badge on',${tq('Rally ready')});rb.title=${tq('It can be in online rallies and championships')};bg.appendChild(rb)}
     if(bg.firstChild)bd.appendChild(bg);
-    if(l.kind==='track'&&!l.rally)bd.appendChild(el('div','by',${tq('Not in online rallies yet: the first clean run on it with the ACR Daily app gets it ready.')}));
     var f=el('div','foot'),info=function(){return F(${tq('from {0}')},l.hostName||l.host)+' · '+size(l.file.size)+' · '+P(DLS,l.clicks,l.clicks)};
     var d=el('a','btn small',${tq('Download')}),cnt=el('span','s',info());d.href=l.go;d.target='_blank';d.rel='noopener nofollow';
     d.onclick=function(){l.clicks++;setTimeout(function(){cnt.textContent=info()},50)};add(f,d);
@@ -311,16 +315,16 @@ export function modsPage(env) {
     shrink(file,1600,.85).then(function(d){return d.length*.75>MAX?shrink(file,1280,.7):d}).then(function(d){
       if(d.length*.75>MAX)throw new Error(${tq('That picture is too big even made smaller')});FORM.shot=d;pv.src=d;pv.hidden=false},function(e){msg('f-msg',e.message)})};
 
-  function clear(){['title','link','version','location','surface','desc','build','carid','cartel','carcls','file','shot'].forEach(function(i){$('f-'+i).value=''});
+  function clear(){['title','link','version','location','surface','desc','build','carcls','file','shot'].forEach(function(i){$('f-'+i).value=''});
     FORM.shot='';FORM.file=null;FORM.edit=null;FORM.pick++;FORM.busy=false;$('f-prev').hidden=true;$('f-read').innerHTML='';$('f-bar').hidden=true;$('f-rights').checked=false;
-    $('f-edit').hidden=true;$('f-cancel').hidden=true;$('f-send').textContent=${tq('Send for approval')};setStages([]);setKind('track');$('f-author').value=recall('acr-mod-author')||(ME&&ME.name)||''}
+    $('f-edit').hidden=true;$('f-cancel').hidden=true;$('f-send').textContent=${tq('Send your mod')};setStages([]);setKind('track');$('f-author').value=recall('acr-mod-author')||(ME&&ME.name)||''}
   function keepFile(){var e=FORM.edit.edit;FORM.file={name:e.file_name,size:e.file_size,sha256:e.sha256};fileLine()}
   // one of mine changed: the form with what it says now; the file only when it is a new one
   function edit(l){clear();FORM.edit=l;var e=l.edit,c=e.car||{};setKind(e.kind);setStages(e.stages||[]);
     [['title',e.title],['author',e.author],['version',e.version],['link',e.link],['location',e.location],['surface',e.surface],['desc',e.description],['build',e.build],
-      ['carid',c.id],['cartel',c.telemetry],['carcls',c.cls]].forEach(function(x){$('f-'+x[0]).value=x[1]||''});
-    $('f-cardet').open=!!e.car;$('f-rights').checked=true;keepFile();
-    var n=$('f-edit');n.textContent=F(l.status==='published'?${tq('Changing {0}. What is up stays up until the admin has looked at the change. For a new file, pick it and give it a new version.')}:${tq('Changing {0}. It goes to the admin again.')},l.title);n.hidden=false;
+      ['carcls',c.cls]].forEach(function(x){$('f-'+x[0]).value=x[1]||''});
+    $('f-rights').checked=true;keepFile();
+    var n=$('f-edit');n.textContent=F(l.status==='published'?${tq('Changing {0}. What is up stays up until the admin has looked at the change. A new file needs a new version number, and you drive it all again.')}:${tq('Changing {0}. With a new file, you drive it all again; then it goes to the admin.')},l.title);n.hidden=false;
     $('f-cancel').hidden=false;$('f-send').textContent=${tq('Send the change')};$('send').scrollIntoView()}
   $('f-cancel').onclick=function(){clear();msg('f-msg','')};
   $('f-send').onclick=function(){var b=this,k=kind(),ed=FORM.edit;
@@ -331,19 +335,31 @@ export function modsPage(env) {
     var body={kind:k,file:FORM.file,rights:true};
     [['title'],['author'],['version'],['link'],['build'],['desc','description']].forEach(function(x){body[x[1]||x[0]]=$('f-'+x[0]).value});
     if(k==='track'){body.location=$('f-location').value;body.surface=$('f-surface').value;body.stages=stagesNow()}
-    if(k==='car')body.car={id:$('f-carid').value.trim(),telemetry:$('f-cartel').value.trim(),cls:$('f-carcls').value};
+    if(k==='car')body.car={cls:$('f-carcls').value};
     if(FORM.shot)body.shot=FORM.shot;
     b.disabled=true;msg('f-msg',${tq('Sending…')},true);
-    api('/api/mods'+(ed?'/'+ed.id:''),body).then(function(){remember('acr-mod-author',body.author.trim());clear();
-      msg('f-msg',${tq('Received, thanks! It shows here once the admin has published it (you are told in your inbox).')},true);mine()},
+    api('/api/mods'+(ed?'/'+ed.id:''),body).then(function(j){remember('acr-mod-author',body.author.trim());clear();var d=j.drive;
+      msg('f-msg',d.ready?${tq('Received, thanks! It shows here once the admin has published it (you are told in your inbox).')}
+        :k==='car'?${tq('Received! Now drive it: install it from DOWNLOADS in the app (only you see it there) and do one clean run in it, on any stage. Then it goes to the admin.')}
+        :P(${tqp('Received! Now drive it: install it from DOWNLOADS in the app (only you see it there) and do a clean run on its stage. Then it goes to the admin.',
+    'Received! Now drive it: install it from DOWNLOADS in the app (only you see it there) and do a clean run on each of its {0} stages. Then it goes to the admin.')},d.left.length,d.left.length),true);mine()},
       function(e){msg('f-msg',e.message)}).then(function(){b.disabled=false})};
 
   // ---- my own: where each stands; change or take back one
-  var SAID={pending:${tq('Waiting for the admin')},published:${tq('Published')},rejected:${tq('Not published')},hidden:${tq('Taken off')}};
-  function mine(){api('/api/mods/mine').then(function(j){var box=$('mine');box.innerHTML='';$('minebox').hidden=!j.mods.length;
-    j.mods.forEach(function(l){var it=el('div','item');var im=el('img');im.alt='';if(l.status==='published'&&l.shot)im.src=l.shot;
+  var SAID={testing:${tq('Now drive it')},pending:${tq('Waiting for the admin')},published:${tq('Published')},rejected:${tq('Not published')},hidden:${tq('Taken off')}};
+  // what its sender still has to drive: how many of its stages are done, and which are left
+  function toDrive(l){var d=l.drive,b=el('div','drv');if(l.waiting)b.appendChild(el('div','nt',F(${tq('Version {0} is yours to drive now. The one that is up stays up until then.')},l.waiting)));
+    if(l.kind==='track'){var br=el('div','pbar'),i=el('i');i.style.width=(100*d.done/d.total)+'%';br.appendChild(i);
+      add(b,el('div','n',P(${tqp('{1} of {0} stage driven', '{1} of {0} stages driven')},d.total,d.done)),br);
+      var left=el('div','nt'),say=function(n){left.textContent=F(${tq('Still to drive: {0}')},d.left.slice(0,n).join(', '))};say(6);b.appendChild(left);
+      if(d.left.length>6){var m=el('button','linkbtn',P(${tqp('and {0} more', 'and {0} more')},d.left.length-6,d.left.length-6));m.type='button';m.onclick=function(){say(99);m.remove()};b.appendChild(m)}}
+    b.appendChild(el('div','nt',l.kind==='car'?${tq('Install it from DOWNLOADS in the ACR Daily app, where only you see it, and do one clean run in it on any stage: start to finish, no resets. The app sends it by itself, and then it goes to the admin.')}
+      :${tq('Install it from DOWNLOADS in the ACR Daily app, where only you see it, and drive every stage once: start to finish, no resets. The app sends each run by itself, and after the last one it goes to the admin.')}));return b}
+  function mine(){return api('/api/mods/mine').then(function(j){var box=$('mine');box.innerHTML='';$('minebox').hidden=!j.mods.length;
+    j.mods.forEach(function(l){var it=el('div','item');var im=el('img');im.alt='';if(l.shot)im.src=l.shot;
       var d=el('div','grow');add(d,el('div','t',l.title),el('div','s',KIND[l.kind]+' · '+F(${tq('version {0}')},l.version)+' · '+F(${tq('sent {0}')},FDATE(l.created))+(l.status==='published'?' · '+votesText(l)+' · '+P(DLS,l.clicks,l.clicks):'')));
-      if(l.waiting)d.appendChild(el('div','nt',F(${tq('Your change (version {0}) is waiting for the admin.')},l.waiting)));
+      if(l.status==='testing'||l.waiting&&!l.drive.ready)d.appendChild(toDrive(l));
+      if(l.waiting&&l.drive.ready)d.appendChild(el('div','nt',F(${tq('Your change (version {0}) is waiting for the admin.')},l.waiting)));
       if(l.note)d.appendChild(el('div','nt',l.note));
       var r=el('div','r'),ed=el('button','linkbtn',${tq('change')}),del=el('button','linkbtn',${tq('delete')});ed.type=del.type='button';
       ed.onclick=function(){edit(l)};
@@ -358,5 +374,5 @@ export function modsPage(env) {
   account().then(function(me){
     if(!me){var s=$('signin');add(s,el('p','note',${tq('Sign in with Steam to share a mod and to rate them.')}+' '),steamBtn())}
     else{$('f').hidden=false;$('f-author').value=recall('acr-mod-author')||me.name||'';mine()}
-    return load()}).then(function(){if(location.hash==='#send')$('send').scrollIntoView()});`, env);
+    return load()}).then(function(){if(location.hash==='#send')$('send').scrollIntoView();if(location.hash==='#mine'&&ME)mine().then(function(){$('minebox').scrollIntoView()})});`, env);
 }

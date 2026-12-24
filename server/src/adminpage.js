@@ -395,10 +395,10 @@ function liveries(){var p=$('p-liveries');p.innerHTML='';
   LV.published.forEach(function(l){p.appendChild(livery(l,'published'))})}
 
 // ---- mods drivers sent (src/mods.js, docs/mods.md): look at one (its link, its file: CHECK A DOWNLOAD says whether what the
-// link gives is the very file the sender's browser read), publish it or say why not; a new version of one that is up waits
-// here beside it; reports with their reasons; what is wrong on a card put right; a car cleared for online events.
-function loadMods(){return Promise.all(['pending','flagged','published','hidden'].map(function(s){return api('/api/admin/mods?status='+s)}))
-  .then(function(x){MD={pending:x[0].mods,flagged:x[1].mods,published:x[2].mods,hidden:x[3].mods,build:x[0].build};mods();show()},function(e){if(e.message!=='refused')say(e.message,true)})}
+// link gives is the very file the sender's browser read), its sender's clean runs (every stage: it only comes here once all
+// are in, and they are its routes), publish it or say why not; a new version of one that is up waits here beside it; reports with their reasons; what is wrong on a card put right; a car cleared for online events.
+function loadMods(){return Promise.all(['pending','flagged','published','hidden','testing'].map(function(s){return api('/api/admin/mods?status='+s)}))
+  .then(function(x){MD={pending:x[0].mods,flagged:x[1].mods,published:x[2].mods,hidden:x[3].mods,testing:x[4].mods,build:x[0].build};mods();show()},function(e){if(e.message!=='refused')say(e.message,true)})}
 var MODWHY={link:'the link does not work',changed:'not the file described',broken:'crashes or breaks the game',stolen:"someone else's work"};
 function mb(n){return n>=1e9?(n/1e9).toFixed(2)+' GB':(n/1e6).toFixed(1)+' MB'}
 function stageLines(l){return (l||[]).map(function(s){return s.stageId+' = '+s.name}).join('\\n')}
@@ -413,23 +413,29 @@ function modBody(it,f,old){var ch=el('div','chips'),a=link(f.link||'',f.link||''
   chip(f.direct?'the app downloads it itself':'a page: the app opens it in the browser');chip(f.file.name+' · '+mb(f.file.size),old&&old.file.sha256!==f.file.sha256);it.appendChild(ch);
   it.appendChild(el('div','s','SHA-256 '+f.file.sha256));
   if(f.description)it.appendChild(el('div','body',f.description));
-  if(f.stages.length)it.appendChild(el('div','body',f.stages.map(function(s){return s.stageId+' = '+s.name+(s.rally?'  (has a route: in events)':'')}).join('\\n')));
-  if(f.car)it.appendChild(el('div','body','Car '+f.car.id+' · reports "'+f.car.telemetry+'" · '+f.car.cls));
+  if(f.stages.length)it.appendChild(el('div','body',f.stages.map(function(s){return s.stageId+' = '+s.name}).join('\\n')));
+  if(f.car)it.appendChild(el('div','body',(f.car.id?'Car '+f.car.id+' · reports "'+f.car.telemetry+'"':'Car not driven yet')+' · '+(f.car.cls||'no class given')));
   // the file the link gives, against the one approved
   var l=el('label','s','Check a download: '),i=el('input'),o=el('b');i.type='file';l.appendChild(i);l.appendChild(o);l.style.cssText='display:block;margin-top:8px';it.appendChild(l);
   i.onchange=function(){var x=i.files[0];if(!x)return;o.textContent=' reading…';Promise.all([fileSha(x,function(d){o.textContent=' '+Math.round(d*100)+'%'}),lookInside(x)]).then(function(r){
     o.textContent=r[0]===f.file.sha256?' It is the same file.'+(r[1].read?' Inside: '+(r[1].kind||(r[1].game?'game files':'nothing for the game'))+(r[1].stages.length?', '+r[1].stages.map(function(s){return s.stageId}).join(', '):''):''):' NOT the same file ('+mb(x.size)+', '+r[0]+')'},
     function(){o.textContent=' could not read it'})}}
+// its sender's runs with that file: what the game called each stage, how long it is, the time; one that isn't right asked for again
+function modRuns(it,m,p,kind){var d=m.drive;if(!d.total)return;
+  it.appendChild(el('h3',null,'Driven by its sender: '+d.done+' of '+d.total));var b=el('div','body');
+  m.runs.forEach(function(r){var l=el('div',null,(r.name?r.name+' (in the game: '+r.track+')':r.track)+' · '+(r.length/1000).toFixed(2)+' km · '+ms(r.clockMs)+' · '+Math.round(r.length/r.clockMs*3600)+' km/h · '+r.car+(r.carId?' ('+r.carId+')':'')+' ');
+    if(kind==='pending')l.appendChild(button('Again','',function(x){var w=prompt('Why does it need another run? (the sender sees it)','');if(w!=null)act(x,p,{action:'redrive',stageId:r.stageId||undefined,note:w},'Asked for again.')}));b.appendChild(l)});
+  if(d.left.length)b.appendChild(el('div',null,'Still to drive: '+d.left.join(', ')));it.appendChild(b)}
 function modEdit(m,p){var d=el('details'),s=el('summary','s','Put its card right'),f=modFacts(m),i={};d.style.marginTop='10px';d.appendChild(s);
   [['title','Name'],['author','Made by'],['version','Version'],['build','Game build']].concat(m.kind==='track'?[['location','Place'],['surface','Surface (Tarmac, Gravel, Snow, Mixed)']]:[]).concat([['link','Link']]).forEach(function(x){
     var l=el('label','s',x[1]+' '),n=el('input');n.type='text';n.value=f[x[0]]||'';n.style.width='100%';i[x[0]]=n;l.appendChild(n);l.style.display='block';d.appendChild(l)});
   function area(k,words,v){var l=el('label','s',words+' '),n=el('textarea');n.value=v;n.rows=4;n.style.width='100%';i[k]=n;l.appendChild(n);l.style.display='block';d.appendChild(l)}
   area('description','Description',f.description);
   if(m.kind==='track')area('stages','Stages, one a line: id = name',stageLines(f.stages));
-  if(m.kind==='car')area('car','Car: its id, the name it reports, its class, a line each',f.car?[f.car.id,f.car.telemetry,f.car.cls].join('\\n'):'');
+  if(m.kind==='car')area('car','Car: its id, the name it reports, its class, a line each',f.car?[f.car.id||'',f.car.telemetry||'',f.car.cls||''].join('\\n'):'');
   d.appendChild(button('Save','go',function(b){var o={action:'set'};Object.keys(i).forEach(function(k){o[k]=i[k].value});
     if(o.stages!==undefined)o.stages=o.stages.split('\\n').filter(function(x){return x.trim()}).map(function(x){var at=x.indexOf('=');return{stageId:x.slice(0,at<0?undefined:at).trim(),name:at<0?'':x.slice(at+1).trim()}});
-    if(o.car!==undefined){var c=o.car.split('\\n').map(function(x){return x.trim()});o.car=c[0]?{id:c[0],telemetry:c[1]||'',cls:c[2]||''}:null}
+    if(o.car!==undefined){var c=o.car.split('\\n').map(function(x){return x.trim()});o.car=c[0]||c[2]?{id:c[0],telemetry:c[1]||'',cls:c[2]||''}:null}
     act(b,p,o,'Saved.')}));return d}
 function mod(m,kind){var it=el('div','item'),top=el('div','top'),p='/api/admin/mods/'+m.id,next=m.next&&modFacts(m.next);
   add(top,el('span','t',m.title),el('span','s',{track:'stage',car:'car',other:'other'}[m.kind]+' · by '+m.author+' · sent by'),drv(m.by),el('span','s',when(m.created)),
@@ -439,13 +445,14 @@ function mod(m,kind){var it=el('div','item'),top=el('div','top'),p='/api/admin/m
   if(m.flags){var fl=el('div','chips');Object.keys(m.reasons).forEach(function(k){fl.appendChild(el('span','chip rep',m.reasons[k]+' × '+(MODWHY[k]||k)))});it.appendChild(fl)}
   modBody(it,modFacts(m));if(m.note)it.appendChild(el('div','body','Said to the sender: '+m.note));
   if(next&&kind==='pending'){it.appendChild(el('h3',null,'The new version waiting'));var im2=el('img');im2.alt='';im2.style.cssText=img.style.cssText;shot(im2,m.next.shot);im2.onerror=function(){im2.remove()};it.appendChild(im2);modBody(it,next,modFacts(m))}
+  if(kind==='pending'||kind==='testing')modRuns(it,m,p,kind);
   var acts=el('div','acts'),why=function(q){return prompt(q+' (the sender sees it)','')};
   if(kind==='pending')add(acts,button(next?'Publish the new version':'Publish','go',function(b){act(b,p,{action:'publish'},m.title+' published.')}),
     button('Turn down','bad',function(b){var w=why('Why is '+m.title+' not published?');if(w!=null)act(b,p,{action:'reject',note:w},m.title+' turned down.')}));
   if(kind==='flagged')acts.appendChild(button('It is fine: clear the reports','go',function(b){act(b,p,{action:'clear'},'Reports cleared.')}));
   if(kind==='hidden')acts.appendChild(button('Put it back up','go',function(b){act(b,p,{action:'publish'},m.title+' is up again.')}));
-  if(m.status==='published'){if(m.car)acts.appendChild(button(m.events?'Not in online events any more':'Clear it for online events','',function(b){
-      if(m.events||confirm('Has '+m.title+' been driven with the app, does the game report it as "'+m.car.telemetry+'", and is it fair in '+m.car.cls+'? An event can then be all in it.'))act(b,p,{action:'set',events:!m.events},'Saved.')}));
+  if(m.status==='published'){if(m.car&&m.car.id&&m.car.cls)acts.appendChild(button(m.events?'Not in online events any more':'Clear it for online events','',function(b){
+      if(m.events||confirm('The game reports '+m.title+' as "'+m.car.telemetry+'". Is it fair in '+m.car.cls+'? An event can then be all in it.'))act(b,p,{action:'set',events:!m.events},'Saved.')}));
     acts.appendChild(button('Take it off','bad',function(b){var w=why('Why is '+m.title+' taken off?');if(w!=null)act(b,p,{action:'hide',note:w},m.title+' taken off.')}))}
   if(m.votes)acts.appendChild(button('Reviews','',function(b){api('/api/mods/'+m.id+'/reviews').then(function(j){var box=el('div','body');
     if(!j.reviews.length)box.textContent='No words, stars only.';j.reviews.forEach(function(r){var l=el('div',null,r.stars+' stars · '+(r.by.name||'')+': '+r.text+' ');
@@ -453,8 +460,8 @@ function mod(m,kind){var it=el('div','item'),top=el('div','top'),p='/api/admin/m
   acts.appendChild(button('Delete','bad',function(b){if(confirm('Delete '+m.title+' for good (its stars and reviews too)?'))act(b,p,{action:'delete'},'Deleted.')}));
   it.appendChild(acts);it.appendChild(modEdit(m,p));return it}
 function mods(){var p=$('p-mods');p.innerHTML='';
-  [['pending','Mods to look at','Mods drivers sent (/mods), and new versions of the ones that are up. The file is at its author\\'s link, never here: download it, CHECK A DOWNLOAD, try it in the game. Publish: it is on the page and in the app, which installs only the file with this checksum; the sender is told. The catalogue\\'s newest packages are for build '+MD.build+'.','Nothing waiting.'],
-    ['flagged','Reported','What drivers say about ones that are up.','None.'],['published','Published','','None yet.'],['hidden','Taken off','','None.']].forEach(function(s){
+  [['pending','Mods to look at','Mods drivers sent (/mods), and new versions of the ones that are up, once their senders have driven every stage of them. The file is at its author\\'s link, never here: download it, CHECK A DOWNLOAD, try it in the game. Publish: it is on the page and in the app, which installs only the file with this checksum; the sender is told. The catalogue\\'s newest packages are for build '+MD.build+'.','Nothing waiting.'],
+    ['flagged','Reported','What drivers say about ones that are up.','None.'],['published','Published','','None yet.'],['hidden','Taken off','','None.'],['testing','Being driven by their senders','Nothing to do yet: each comes to the top once every stage in it has a clean run.','None.']].forEach(function(s){
     add(p,el('h2',null,s[1]),s[2]?el('p','lead',s[2]):null);var l=MD[s[0]];if(!l.length)p.appendChild(el('div','empty',s[3]));l.forEach(function(m){p.appendChild(mod(m,s[0]))})})}
 
 if(KEY)start();else forget('');

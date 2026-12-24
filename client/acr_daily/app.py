@@ -15,8 +15,8 @@ from . import __version__, i18n, settings
 from .i18n import N_, _, local, n_, said
 from .api import TOO_OLD, Api, ApiError, refused
 from .judge import Judge, fmt_ms
-from . import (assists, autodrive, gamelog, gamewatch, ghostui, ingamedrive, ingamehud, leagues, liverally, notify, modinstall,
-               nextcard, photos,
+from . import (assists, autodrive, commentator, community, drivermods, gamelog, gamewatch, ghostui, ingamedrive, ingamehud,
+               leagues, liverally, notify, modinstall, nextcard, photos,
                rallyweekend, saveslot, single, tiles, tmtext, updater, waiting, whatsnew, widgets)
 from .ghosts import GhostSet
 from .copilot import CP_SLOT
@@ -188,6 +188,9 @@ STATUS = {
     'late': (_('MISSED'), '#FF9F0A', '#0A0A0C'),    # ... my turn gone by: to the end of the queue
 }
 TICK_MS = 50
+# a clean run on a mod of mine that isn't up yet (_mod_run): how long its stage is waited for in the game's save, how often it
+# is tried again while the site can't be reached, how long how it went stays on the timer
+MOD_SAVE_S, MOD_RETRY_S, MOD_TRIES, MOD_SAID_S = 14, 30, 40, 20
 LR_EVERY_MIN = 5          # live rallies' sessions, now and then (their page open: every minute, liverallyui.py)
 # The app's displays are drawn by the game (ingamehud.py, the game mod's hud.lua), and the game mod is always in: from
 # 0.1.5.50 (the user, 19 Nov 2026: "using the internal/drawn in game will be mandatory (but you still turn off or on the
@@ -4071,6 +4074,11 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         if rec and rec.state == 'recording':
             return rec.message, '', ('rec', _('RECORDING ROUTE · %s') % rec.track.upper(), f.clock_ms if f else 0, 0,
                                      _('Drive cleanly to the finish'), SOFT)
+        said = getattr(self, '_mod_said', None)     # (a run on a mod of mine: how many of its stages are driven, _mod_run)
+        if said:
+            if time.monotonic() < said[0] and (f is None or f.clock_ms == said[2]):      # (until the next stage is there)
+                return said[1], '', ('finished', said[1].upper(), said[2], 0, said[3], GOOD if said[4] else SLOW)
+            self._mod_said = None
         league = self._league_overlay_state(f)      # following a league event
         if league:
             return league
@@ -4615,21 +4623,25 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         threading.Thread(target=go, daemon=True).start()
 
     def _contribute(self, rec):
-        """A clean run just finished: if its stage has no route yet, it becomes the stage's route."""
-        if not rec or self.known_routes is None or norm(rec['track']) in self.known_routes:
+        """A clean run just finished. On a mod I sent in that isn't up yet, it is that mod's (_mod_run: its sender drives all of
+        it first); else, if its stage has no route yet, it becomes the stage's route."""
+        if not rec or not self.s.get('token') or not self.api.configured:
             return
-        if not self.s.get('token') or not self.api.configured:
+        game = getattr(self, '_community_game', None)
+        tests = drivermods.tests(self.community_data)
+        mine = bool(tests) or bool(game) and drivermods.marked(game)
+        new = self.known_routes is not None and norm(rec['track']) not in self.known_routes
+        if not new and not mine:
             return
-        self.known_routes.add(norm(rec['track']))      # once per stage per session
-        stage_id = None
-        try:   # the game's own stage id, from its save (only if the save's car is the car just driven)
-            setup = saveslot.read_setup(saveslot.read_save_idle())   # (just after a finish: the game may write it)
-            if same_car(rec['car'], {'carId': setup['car'][1].decode()}):
-                stage_id = setup['stage'][1].decode()
-        except (OSError, saveslot.SaveError):
-            pass
+        if new:
+            self.known_routes.add(norm(rec['track']))      # once per stage per session
 
         def go():
+            stage_id, car_id = self._save_says(rec, MOD_SAVE_S if mine else 0)
+            if mine and self._mod_run(rec, tests, stage_id, car_id, new):
+                return
+            if not new:
+                return
             try:
                 r = self.api.contribute_route(rec, stage_id)
                 msg = (_('New stage recorded: %s (%.1f km). It joins the dailies once it is checked.') % (rec['track'], r['length'] / 1000)
@@ -4641,6 +4653,92 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             if msg:
                 ui(self.root, self.sub_l.configure, {'text': msg})
         threading.Thread(target=go, daemon=True).start()
+
+    @staticmethod
+    def _save_says(rec, wait=0):
+        """The stage and the car of the run just finished, as the game itself calls them: from its save, only if the save's car is
+        the one driven. -> (stage id, car id), or (None, None). The save is read only once the game has left it alone for 10 s
+        (saveslot.QUIET_S), so what is read within `wait` s of the finish was written before it: never the next stage's."""
+        until = time.monotonic() + wait
+        while True:
+            try:
+                setup = saveslot.read_setup(saveslot.read_save_idle())
+                break
+            except (OSError, saveslot.SaveError):          # (just after a finish: the game may write it)
+                if time.monotonic() >= until:
+                    return None, None
+                time.sleep(1)
+        stage, car = setup['stage'][1].decode(), setup['car'][1].decode()
+        # (the game's own cars by the words of their names: 'Lancia 037' is LanciaRally037Evo2; both S4s say 'Lancia Delta S4')
+        a, b = commentator.car_id(rec['car']), next((c for c, _w in commentator.CARS if c.lower() == car.lower()), None)
+        if b:
+            same = a == b or bool(a) and a.startswith('LanciaDeltaS4') and b.startswith('LanciaDeltaS4')
+        else:                                              # (a mod's car: whatever it calls itself, the save has no other)
+            same = True
+        return (stage, car) if same or same_car(rec['car'], {'carId': car}) else (None, None)
+
+    def _mod_run(self, rec, tests, stage_id, car_id, new=True):
+        """A clean run on a mod I sent in (drivermods.py), sent to the site: it goes to the admin once every stage in it has one,
+        or the car one. new: a stage with no route that this app knows of. In a thread. -> whether it was on one (said, whatever came
+        of it)."""
+        game = getattr(self, '_community_game', None) or community._game()
+        if not game:
+            return False
+        if not tests:                                      # (the app just started, or the list is from before I sent it in)
+            try:
+                tests = drivermods.tests(community.catalog(self.api))
+            except Exception:
+                return False
+        if not stage_id and (new or commentator.car_id(rec['car']) is None) and any(drivermods.here(game, it) for it in tests):
+            self._mod_say(rec, '', _("The game hasn't said which stage or car that was. If it was your mod, drive it once more."), False)
+            return False
+        on = drivermods.driven(game, tests, stage_id, car_id)
+        for it, why in on:
+            name, good = it.get('name') or it['id'], False
+            if why:
+                self._mod_say(rec, name, why, False)
+                continue
+            body = {'sha256': it['package']['zip']['sha256'], 'stageId': stage_id, 'carId': car_id, 'track': rec['track'], 'car': rec['car'],
+                    'clockMs': rec['clockMs'], 'points': rec['points']}
+            for left in range(MOD_TRIES, -1, -1):
+                try:
+                    r = self.api.mod_run(it['mod']['id'], body)
+                    break
+                except ApiError as e:
+                    r = None
+                    if not e.unreachable or not left:
+                        self._mod_say(rec, name, str(e), False)
+                        break
+                    if left == MOD_TRIES:
+                        self._mod_say(rec, name, _("your run couldn't be sent (no connection). ACR Daily keeps trying: leave it open."), False)
+                    time.sleep(MOD_RETRY_S)
+            if r is None:
+                continue
+            t = {k: r.get(k) for k in ('total', 'done', 'left', 'ready')}
+            it['mod']['test'] = t
+            if t['ready']:
+                words, good = _('all of it is driven. The admin looks at it now, and you are told in your inbox when it is up.'), True
+            else:
+                words, good = drivermods.progress(t), True
+                if r.get('again'):
+                    words += ' ' + _('%s is to be driven once more: the run sent for it was on this stage.') % r['again']
+            if r.get('added'):
+                self._mod_say(rec, name, words, good)
+        if on:
+            self._mods_at = -1e9
+            ui(self.root, self.look_mods)
+        return bool(on)
+
+    def _mod_say(self, rec, name, words, good):
+        """How a run on a mod of mine went: on the timer in the game for a while (_overlay_state), in the window, and in a Windows
+        notification when ACR DAILY isn't in the game. (From a thread.)"""
+        line = '%s: %s' % (name, words) if name else words
+
+        def show():
+            self._mod_said = (time.monotonic() + MOD_SAID_S, name or rec['track'], rec['clockMs'], words, good)
+            self.sub_l.configure(text=line)
+            self._notify(good, name or _('Your mod'), words)
+        ui(self.root, show)
 
     def _others_shown(self):
         """Are the other drivers on a stage shown now? The in-game EVENTS cards' WATCH · N LIVE, while their DAILIES or

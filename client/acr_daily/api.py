@@ -1119,8 +1119,9 @@ class Api:
         return self._req('POST', '/api/shop/daily', body, auth=True)
 
     def community(self):
-        """The COMMUNITY page's list (community.py): {categories: [{id, name, items: [...]}]}."""
-        return self._req('GET', '/api/community')
+        """The COMMUNITY page's list (community.py): {categories: [{id, name, items: [...]}]}. Signed in: with the mods I sent
+        in that aren't up yet, for me to drive (drivermods.tests)."""
+        return self._req('GET', '/api/community', auth=True)
 
     def liveries(self):
         """COMMUNITY > LIVERIES (liveries.py, server src/liveries.js): the published liveries, my stars when signed in:
@@ -1138,6 +1139,11 @@ class Api:
     def mod_flag(self, mod_id, reason):
         """What is wrong with a driver's mod, for the admin: 'link', 'changed', 'broken' or 'stolen'."""
         return self._req('POST', '/api/mods/%d/flag' % int(mod_id), {'reason': reason}, auth=True)
+
+    def mod_run(self, mod_id, run):
+        """My clean run on a mod I sent in (server src/mods.js modRun): {sha256, stageId, carId, track, car, clockMs, points} ->
+        {added, stage, again, total, done, left: [names], ready}."""
+        return self._req('POST', '/api/mods/%d/run' % int(mod_id), run, auth=True, timeout=30)
 
     def routes(self):
         """Stages that already have a route: [{track, stageId, length}]."""

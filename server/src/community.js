@@ -1191,7 +1191,7 @@ export const COMMUNITY_MENU_NAMES = Object.fromEntries(ITEMS.flatMap((it) => (it
  *  unknown); `tools` (the stage makers an item's `exporter` names) go with the items that need them. An item `off`
  *  goes to no app; one with `minRemixer` only to an app that can fetch that ACR Remixer (remixers: the versions its
  *  X-ACR-Remixers header names), test builds too: an older one fails with the item in the game (JAnVi's). */
-export function catalog(siteUrl = '', { test = false, app = null, remixers = null } = {}) {
+export function catalog(siteUrl = '', { test = false, app = null, remixers = null, mine = [] } = {}) {
   const newEnough = (it) => !it.minApp || test || (app != null && !olderThan(app, it.minApp));
   const remixerOk = (it) => !it.minRemixer || (Array.isArray(remixers) && remixers.includes(it.minRemixer));
   const out = {
@@ -1203,10 +1203,11 @@ export function catalog(siteUrl = '', { test = false, app = null, remixers = nul
     })),
   };
   // the drivers' mods, after the catalogue's own: their picture and their file's link are this site's (its /go counts the
-  // download and sends on to the author's; without an https address of ours, in a test, the page only)
-  const mods = liveMods().filter(newEnough).map(({ minApp, ...it }) => {
+  // download and sends on to the author's; without an https address of ours, in a test, the page only). mine: the ones the
+  // driver asking has sent, still to be driven or looked at, in place of the version of them that is up (mods.js testItems)
+  const mods = mine.concat(liveMods().filter((it) => !mine.some((x) => x.id === it.id))).filter(newEnough).map(({ minApp, ...it }) => {
     const { car, place, live, ...mod } = it.mod, zip = { ...it.package.zip };
-    if (zip.url) { if (siteUrl.startsWith('https://')) zip.url = siteUrl + zip.url; else delete zip.url; }
+    if (zip.url && zip.url.startsWith('/')) { if (siteUrl.startsWith('https://')) zip.url = siteUrl + zip.url; else delete zip.url; }
     return { ...it, image: it.image && siteUrl + it.image, package: { ...it.package, zip }, mod };
   });
   for (const [kind, id, name] of [['track', 'tracks'], ['car', 'cars'], ['other', 'other', 'OTHER']]) {

@@ -12,17 +12,39 @@ App 0.2.30 or newer (`MODS_APP` in `server/src/modset.js`); older apps don't get
 1. **Sending one.** On `/mods`, signed in with Steam: a stage, a car or something else; the file; its link; name, author,
    version; for a stage its place, surface and the stages in it; a preview picture. The browser reads the file on the
    driver's own PC (`server/src/modfile.js`): its size, its SHA-256 and, in a `.zip` or a `.tcacr`, the ids of its stages.
-   **The file is never uploaded**, only the preview is. Five a day and five waiting at most.
-2. **The check.** It waits on the admin page's Mods tab. The admin downloads it from its link like anyone would, tries it in
+   **The file is never uploaded**, only the preview is. Five a day, and five at most that aren't up yet.
+2. **Driving it.** Nobody else sees it yet: it's in the sender's own DOWNLOADS, at the top, and they install it from their own
+   link like everyone will. **Each stage in it needs one clean run of theirs** (24 stages, 24 runs); a car needs one, on any stage;
+   something else needs none. The app sends each run by itself, and says how many are left. See below.
+3. **The check.** With the last run in, it waits on the admin page's Mods tab. The admin downloads it from its link like anyone would, tries it in
    the game, and publishes it or turns it down with a note. The sender is told in their inbox. *Check a download* on that tab (or
    `admin.py mod 12 publish --file mod.zip`) says whether the file you downloaded is the one the sender picked.
-3. **In the app.** Published, it's in DOWNLOADS under TRACKS, CARS or OTHER (a tab that shows once there is one), after ACR
+4. **In the app.** Published, it's in DOWNLOADS under TRACKS, CARS or OTHER (a tab that shows once there is one), after ACR
    Daily's own items: installed ones first, then the best rated. INSTALL ALL leaves them out: they're picked one by one.
-4. **Rating it.** 1 to 5 stars and a few words, from the app (RATE) or the site; not your own. "Report a problem" says the link
+5. **Rating it.** 1 to 5 stars and a few words, from the app (RATE) or the site; not your own. "Report a problem" says the link
    is dead, the file isn't the one described, it breaks the game, or it's someone else's work. The admin sees the reports.
-5. **Racing on it.** See below.
-6. **A new version.** The sender changes theirs from *Your mods*. The version that is up stays up until the admin has looked.
-   A new file needs a new version number. Apps then show UPDATE.
+6. **Racing on it.** See below.
+7. **A new version.** The sender changes theirs from *Your mods*. The version that is up stays up until the admin has looked.
+   A new file needs a new version number, and all its runs again; new words, a new link to the same file or a new picture need
+   none. Apps then show UPDATE.
+
+## Driving it first
+
+The sender's runs are the proof that the link, the file and every stage in it work, and they give what the site can't know:
+
+- **which stage it was**, by the id the game itself writes in its save. If the form has another id for a stage, the run is
+  refused and the sender is told the one the game uses;
+- **the stage's route**, start to finish, however long or short it is. It's what online events check runs against, so a stage can
+  be raced on the moment the mod is published;
+- **the car's id and the name it reports**, for a car mod.
+
+A run counts when it's clean (start to finish, no resets), the sender is signed in, and the file in their game is the very one
+the form was sent with (its SHA-256: `POST /api/mods/:id/run`). The app looks at the save right after the finish, so for a car
+mod the other car mods have to be out for that one run: a save names the car, not the mod it's from.
+
+Two stages of a mod driven over the same road can't both be right: the later run stays, and the earlier stage has to be driven
+again. The admin can ask for a run again too (*Again* on the Mods tab, or `admin.py mod 12 redrive`), and nobody, the admin
+included, can publish a mod with a run missing.
 
 ## Installing one
 
@@ -50,11 +72,10 @@ with a Rally Weekend calendar (`stagelist.is_open`), and a mod never writes over
 
 ## In online rallies
 
-- **A stage** can be in rallies, championships, cups, 1V1s, custom events and time trials once its route is known: the first
-  clean run on it by anyone with the app gives it. Until then its card says so, and *Rally ready only* on `/mods` leaves it out.
-  It's listed under its place, with the mod's name.
-- **A car** can be a rally's one car once the admin has cleared it (`--events on`, or *Clear it for online events* on the Mods tab). For that the
-  form asks for its id in the game's list of cars, the name it reports while driving, and its class. A new file takes the
+- **A stage** can be in rallies, championships, cups, 1V1s, custom events and time trials as soon as its mod is published: its
+  sender's run is its route. It's listed under its place, with the mod's name.
+- **A car** can be a rally's one car once the admin has cleared it (`--events on`, or *Clear it for online events* on the Mods tab). Its id in the
+  game and the name it reports come from its sender's run, its class from the form. A new file takes the
   clearance back until the admin gives it again.
 - **DRIVE** on an event with a mod the driver doesn't have offers to install it first.
 - The dailies, ranked and CAREER never use them: not everyone has them.
@@ -67,7 +88,9 @@ The admin page's Mods tab, or:
 ```bat
 python tools/admin.py mods                    :: waiting to be published (also: flagged, published, rejected, hidden, all)
 python tools/admin.py mod 12 publish --file C:\Downloads\hill.zip
+python tools/admin.py mods testing            :: still being driven by their senders
 python tools/admin.py mod 12 reject "The link asks for a password"
+python tools/admin.py mod 12 redrive --stage HillClimbForward "The run cut the first hairpin"
 python tools/admin.py mod 12 set --link https://... --events on
 python tools/admin.py mod 12 clear            :: its reports looked at
 python tools/admin.py mod 12 hide "Someone else's work"
@@ -83,8 +106,9 @@ it), and is a car fair in its class? The checksum says the file is the one you l
 | `server/src/mods.js` | The API, the form's rules, the ratings and reports, the admin's side |
 | `server/src/modset.js` | The published mods as the rest of the server looks them up (which mod a stage or a car is of) |
 | `server/src/modspage.js`, `modfile.js` | The `/mods` page; reading a file in the browser |
-| `server/migrations/0108_mods.sql` | `mods`, `mod_shots`, `mod_votes`, `mod_flags` |
-| `client/acr_daily/drivermods.py` | Installing, updating and removing one |
+| `server/migrations/0108_mods.sql` | `mods`, `mod_runs` (the senders' runs), `mod_shots`, `mod_votes`, `mod_flags` |
+| `client/acr_daily/drivermods.py` | Installing, updating and removing one; which of mine a run was on |
+| `client/acr_daily/app.py` (`_contribute`, `_mod_run`) | Sending the runs, saying how many are left |
 | `client/acr_daily/community.py`, `downloads.py`, `communityui.py` | Downloading it, its row in DOWNLOADS, asking before DRIVE |
 | `server/test/mods.test.mjs`, `client/tests/test_drivermods.py` | The tests |
 

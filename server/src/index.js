@@ -116,9 +116,9 @@ import { syncModscloud } from './liveryimport.js';
 import { commentsAt } from './commentboard.js';
 import { reportPage } from './reportpage.js';
 import { liveriesApi } from './liveries.js';
-import { freshMods, modsApi, modsChanged, stageIdFixed } from './mods.js';
+import { freshMods, modsApi, testItems } from './mods.js';
 import { modsPage } from './modspage.js';
-import { modOfStage, modStageLike } from './modset.js';
+import { modOfStage } from './modset.js';
 import { liveriesPage } from './liverypage.js';
 import { h2hApi, h2hTick } from './h2h.js';
 import { liveApi, trimChat } from './liverallies.js';
@@ -1268,8 +1268,11 @@ async function listRoutes(env) {
 export function checkContribution(b) {
   // (brackets: the WRC Generations stages' names, "[MOD] Germany Full"; the drivers' mods name theirs as they like)
   if (!b || typeof b.track !== 'string' || !/^[\p{L}\p{N} '’.,:&+/()_\-[\]]{3,60}$/u.test(b.track.trim())) return 'bad stage name';
+  // (as short or as long as it is: "remove the limitation of between 1.5 and 30 km", the user, 24 Dec 2026. A point every 5 m:
+  // under 10 there is no road to follow, and one of 60000, 300 km, is as much as a row of the database holds)
   const pts = b.points;
-  if (!Array.isArray(pts) || pts.length < 200 || pts.length > 20000) return 'route too short';
+  if (!Array.isArray(pts) || pts.length < 10) return 'route too short';
+  if (pts.length > 60000) return 'route: too many points';
   let len = 0;
   for (let i = 0; i < pts.length; i++) {
     const p = pts[i];
@@ -1280,7 +1283,6 @@ export function checkContribution(b) {
       len += d;
     }
   }
-  if (len < 1500 || len > 30000) return 'stage length not plausible';
   const clock = Number(b.clockMs);
   if (!Number.isFinite(clock) || clock <= 0) return 'missing stage time';
   const kmh = len / 1000 / (clock / 3600000);
@@ -1360,19 +1362,12 @@ async function contributeRoute(req, env) {
   // a stage whose telemetry name was only guessed (route from the game's files) is reported under another name:
   // the run still goes to that stage, under the name the dailies already use
   const { results: all } = await env.DB.prepare('SELECT track, points, length, stage_id, contributed_by FROM routes').all();
-  // the stage's id as the game spells it: its own, a community track's, or a driver's published mod's (src/mods.js: the
-  // first clean run on it gives its route, and events can have it from then on; the save's own spelling, so what DRIVE
-  // writes into the others' saves is what the game has)
-  const known = GAME_STAGE_IDS.get(String(b.stageId || '').toLowerCase()) || null;
-  const mod = known ? null : modStageLike(b.stageId), stageId = known || (mod ? String(b.stageId) : null);
+  // the stage's id as the game spells it: its own or a community track's. (A driver's mod's stages have their routes from its
+  // sender's own runs, before anyone else can have it: src/mods.js.)
+  const stageId = GAME_STAGE_IDS.get(String(b.stageId || '').toLowerCase()) || null;
+  if (!stageId && modOfStage(b.stageId, true)) return json({ ok: true, added: false, reason: 'this stage already has a route' });
   let stored = all.find((r) => r.track === track);
-  if (mod) {
-    // (only its own route counts as one: another stage may start and end at the same coordinates, in a level of its own)
-    const same = (r) => String(r.stage_id || '').toLowerCase() === stageId.toLowerCase();
-    if (stored && !same(stored)) return err('route refused: another stage has that name in the game', 422);
-    stored = stored || all.find(same);
-    if (stored) track = stored.track;
-  } else if (!stored) {
+  if (!stored) {
     stored = sameStage(b, all);
     if (stored) track = stored.track;
   }
@@ -1400,13 +1395,8 @@ async function contributeRoute(req, env) {
     `INSERT OR IGNORE INTO routes (track, points, length, updated, stage_id, contributed_by) VALUES (?, ?, ?, ?, ?, ?)`)
     .bind(track, JSON.stringify(b.points), info.length, Date.now(), stageId, player.steam_id).run();
   if (!res.meta.changes) return json({ ok: true, added: false, reason: 'this stage already has a route' });
-  // (a mod's stage: never in the dailies' pool; its events know it at once)
-  if (mod) {
-    if (mod.stageId !== stageId) await stageIdFixed(env, mod.item.mod.id, mod.stageId, stageId);
-    await modsChanged(env);
-  }
-  else await env.DB.prepare("INSERT OR IGNORE INTO pool (track, car, enabled) VALUES (?, '*', 0)").bind(track).run();
-  return json({ ok: true, added: true, track, length: Math.round(info.length), checked: false, ...(mod ? { mod: true } : {}) });
+  await env.DB.prepare("INSERT OR IGNORE INTO pool (track, car, enabled) VALUES (?, '*', 0)").bind(track).run();
+  return json({ ok: true, added: true, track, length: Math.round(info.length), checked: false });
 }
 
 /** A finished run with its resets corrected (e.g. ones an older app missed). body: {resets, at?, dryRun?}
@@ -2006,7 +1996,9 @@ async function route(req, env, ctx, L) {
     if (path === '/api/community') {
       const app = appVersionOf(req);
       const remixers = String(req.headers.get('X-ACR-Remixers') || '').split(',').map((x) => x.trim()).filter(Boolean);
-      return json(catalog(env.SITE_URL || '', { test: testBuild(app), app, remixers }));
+      // (signed in: the mods I sent that aren't up yet, for me alone: I drive them first, src/mods.js)
+      const me = bearerToken(req) ? await playerFrom(req, env) : null;
+      return json(catalog(env.SITE_URL || '', { test: testBuild(app), app, remixers, mine: me ? await testItems(env, me) : [] }));
     }
     if (path === '/api/stats') {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(qDate) || ![1, 2].includes(qSlot) || qDate > dayOf(Date.now())) return err('bad date or slot');
@@ -2101,7 +2093,7 @@ async function route(req, env, ctx, L) {
       if (res) return res;
     }
     if (path === '/api/mods' || path.startsWith('/api/mods/') || path.startsWith('/api/admin/mods')) {   // src/mods.js
-      const res = await modsApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), { json, err, admin: isAdmin(req, env) });
+      const res = await modsApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), { json, err, admin: isAdmin(req, env), check: checkContribution });
       if (res) return res;
     }
     if (path === '/api/liveries' || path.startsWith('/api/liveries/') || path.startsWith('/api/admin/liveries')) {   // src/liveries.js

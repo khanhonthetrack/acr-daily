@@ -60,7 +60,7 @@ class InAndOut(Mod):
         self.assertEqual(self.mine(), sorted('%s.%s' % (n, x) for n in ('HillClimb_P', 'HillTables_P') for x in addmod.EXTS))
         self.assertEqual(self.status(it), 'installed')
         rec = cm.installed(self.game)['mod-7']
-        self.assertEqual((rec['version'], rec['mod'], rec['about']), ('1.0', True, {
+        self.assertEqual((rec['version'], rec['mod'], rec['sha256'], rec['about']), ('1.0', True, cm._file_sha(one), {
             'name': 'Hill Climb', 'author': 'Ana', 'kind': 'track', 'stages': ['HillClimbFull']}))
         self.assertTrue(cm.requires_ok('mod-7', self.game, 'HillClimbFull', {}))
         self.assertEqual(mh.item(self.game, it, rec, BUILD, {}, self.notes), ('good', ''))
@@ -242,6 +242,70 @@ class Lists(Mod):
         self.assertEqual(desc['CultureInvariantString'], 'Stages by Ana.')
 
 
+def to_drive(it, total=2, left=('Hill Climb',)):
+    """Mine, not up yet: what the server says is left of it to drive (src/mods.js testItems)."""
+    it['mod']['test'] = {'total': total, 'done': total - len(left), 'left': list(left), 'ready': not left}
+    return it
+
+
+class ToDrive(Mod):
+    """One I sent in: every stage of it driven by me before it goes up."""
+
+    def test_which_run_was_on_it(self):
+        one = self.zip('hill.zip', 'HillClimb_P')
+        with open(os.path.join(self.mods, 'x'), 'w'):
+            pass
+        os.remove(os.path.join(self.mods, 'x'))
+        it = to_drive(item(7, one, stages=(('HillClimbForward', 'Hill Climb'), ('HillClimbReverse', 'Hill Climb Reverse'))))
+        up = item(8, one, name='Up')
+        data = {'categories': [{'id': 'tracks', 'items': [up, it]}]}
+        self.assertEqual(dm.tests(data), [it])
+        self.assertEqual((dm.tests({'categories': [{'items': [to_drive(item(9, one), 1, ())]}]}), dm.tests(None)), ([], []))
+        self.assertEqual((dm.marked(self.game), dm.here(self.game, it)), (False, False))
+        # not the file I sent in the game: it says so
+        (got, why), = dm.driven(self.game, [it], 'HillClimbFullForward', 'MiniCooperS1275')
+        self.assertIn('Install it from DOWNLOADS', why)
+        self.install(it, one)
+        self.assertEqual((dm.marked(self.game), dm.here(self.game, it)), (True, True))
+        for sid, on in (('HillClimbFullForward', True), ('HillClimbReverse', True), ('hillclimbforward', True), ('WelesS4HafrenSouthFullForward', False), (None, False)):
+            self.assertEqual(dm.driven(self.game, [it], sid, 'MiniCooperS1275'), [(it, None)] if on else [], sid)
+        # another file sent in under the same number: UPDATE, and until then no run counts
+        two = self.zip('hill2.zip', 'HillClimb_P', extra=('more.txt',))
+        new = to_drive(item(7, two))
+        self.assertEqual(self.status(new), 'update')
+        self.assertNotEqual(cm.cache_path(cm.manifest(it)), cm.cache_path(cm.manifest(new)))
+        self.assertIsNotNone(dm.driven(self.game, [new], 'HillClimbFull', None)[0][1])
+        # up at last: put in as everyone has it, nothing of mine left to look for
+        self.install(item(7, two), two)
+        self.assertFalse(dm.marked(self.game))
+
+    def test_the_id_its_files_have_and_its_card_doesnt(self):
+        one = self.zip('hill.zip', 'HillClimb_P')
+        it = to_drive(item(7, one, stages=(('Hillclimb1', 'Hill Climb'),)))
+        self.install(it, one)
+        with mock.patch.object(cm, 'stage_packs', return_value={'~mods/HillClimb_P.utoc': ['HillClimbForward'], '~mods/Other_P.utoc': ['OtherForward']}):
+            self.assertEqual(dm.driven(self.game, [it], 'HillClimbFullForward', None), [(it, None)], 'the site says which id it is')
+            self.assertEqual(dm.driven(self.game, [it], 'OtherFullForward', None), [])
+
+    def test_a_car(self):
+        one = self.zip('goat.zip', 'Goat_P')
+        it = to_drive(item(8, one, name='Rally Goat', kind='car'), 1, ('Rally Goat',))
+        self.assertEqual(dm.driven(self.game, [it], 'HillClimbFull', 'RallyGoat'), [], 'not in the game')
+        self.install(it, one)
+        self.assertEqual(dm.driven(self.game, [it], 'HillClimbFull', 'MiniCooperS1275'), [], "a car of the game's own")
+        self.assertEqual(dm.driven(self.game, [it], 'HillClimbFull', None), [])
+        with mock.patch.object(dm.carlist, 'carriers', return_value=[os.path.join(self.mods, 'Goat_P')]):
+            self.assertEqual(dm.driven(self.game, [it], None, 'RallyGoat'), [(it, None)])
+        with mock.patch.object(dm.carlist, 'carriers', return_value=[os.path.join(self.mods, 'Goat_P'), os.path.join(self.mods, 'Puma_P')]):
+            self.assertIn('(Puma_P)', dm.driven(self.game, [it], None, 'RallyGoat')[0][1])
+
+    def test_how_far_it_is_in_words(self):
+        self.assertEqual(dm.progress({'total': 24, 'done': 3, 'left': ['S%d' % n for n in range(4, 25)]}),
+                         '3 of 24 stages driven. Still to drive: S4, S5, S6 +18.')
+        self.assertEqual(dm.progress({'total': 1, 'done': 0, 'left': ['Hill']}), '0 of 1 stage driven. Still to drive: Hill.')
+        self.assertEqual(dm.progress({'total': 2, 'done': 2, 'left': []}), '2 of 2 stages driven.')
+
+
 class BuiltHere(test_tcstage.Tcacr):
     """A driver's .tcacr: made into a stage on the PC, with the id the site gave it from the same file."""
     forget, install, mine, status = Mod.forget, Mod.install, Mod.mine, Mod.status
@@ -260,6 +324,9 @@ class BuiltHere(test_tcstage.Tcacr):
         self.assertEqual((self.status(it), dm.group(self.game, it)), ('installed', 'tcacr'))
         self.assertEqual(cm.status(it, cm.manifest(it), self.game, '999'), 'update')     # (the game updated: made again)
         self.assertEqual([x['item'] for x in mh.others(self.game, self.notes, [it])], ['mod-7'])
+        self.assertFalse(dm.marked(self.game))
+        self.install(to_drive(it), p)
+        self.assertEqual((dm.marked(self.game), dm.driven(self.game, [it], sid + 'FullForward', None)), (True, [(it, None)]))
         two = self.tcacr('two.tcacr', name='Goworow 2')
         new = item(7, two, version='2')
         self.assertEqual(self.status(new), 'update')

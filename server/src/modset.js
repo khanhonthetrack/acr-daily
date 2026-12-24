@@ -40,14 +40,13 @@ export function modOfStage(stageId, live = false) {
   const s = stageId ? SET.stages.get(low(stageId)) : null;
   return s && (!live || s.item.mod.live) ? s : null;
 }
-/** The live mod a stage in someone's save is of, though the mod's card spells its id another way (it is read from the names
- *  of the mod's pace notes, and packages say Forward where the game's list says FullForward: client community._stage_keys). */
-export function modStageLike(stageId) {
+/** Of these stages ([{stageId, ...}]) the one with this id, as a driver's save has it, though a mod's card may spell it another
+ *  way: the form reads them from the names of its pace notes, and packages say Forward where the game's list says FullForward
+ *  (client community._stage_keys). Or null. */
+export function stageLike(stages, stageId) {
   const key = (s) => low(s).replace('fullforward', 'forward').replace('fullreverse', 'reverse');
-  const exact = modOfStage(stageId, true);
-  if (exact || !stageId) return exact;
-  for (const s of SET.stages.values()) if (s.item.mod.live && key(s.stageId) === key(stageId)) return s;
-  return null;
+  if (!stageId) return null;
+  return stages.find((s) => low(s.stageId) === low(stageId)) || stages.find((s) => key(s.stageId) === key(stageId)) || null;
 }
 /** A track's name in the telemetry -> {rally, stageName, surface} when it is a mod's stage with a route, or null. */
 export const modTrack = (track) => SET.tracks.get(track) || null;

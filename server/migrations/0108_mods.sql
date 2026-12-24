@@ -18,11 +18,12 @@ CREATE TABLE IF NOT EXISTS mods (
   file_size   INTEGER,                   -- bytes
   sha256      TEXT,                      -- of the whole file, taken in the sender's browser (never uploaded)
   stages      TEXT,                      -- JSON [{stageId, name}]: the game's ids of a stage mod's stages
-  car         TEXT,                      -- JSON {id, telemetry, cls}: a car's id in the game's list, its name in the telemetry
+  car         TEXT,                      -- JSON {id, telemetry, cls}: a car's id in the game's list, its name in the telemetry (both from its sender's run)
   events      INTEGER NOT NULL DEFAULT 0,   -- a car the admin has cleared for events (a stage: once it has a route)
-  status      TEXT NOT NULL,             -- pending / published / rejected / hidden / removed (src/mods.js STATUSES)
+  status      TEXT NOT NULL,             -- testing / pending / published / rejected / hidden / removed (src/mods.js STATUSES)
   note        TEXT,                      -- for the sender: why it was turned down or taken off
   next        TEXT,                      -- a new version waiting for the admin: JSON of the fields above (this one stays up)
+  next_ready  INTEGER NOT NULL DEFAULT 0,   -- its sender has done the runs with it: the admin's turn
   clicks      INTEGER NOT NULL DEFAULT 0,
   votes       INTEGER NOT NULL DEFAULT 0,   -- kept with mod_votes
   stars_sum   INTEGER NOT NULL DEFAULT 0,
@@ -63,6 +64,23 @@ CREATE TABLE IF NOT EXISTS mod_flags (
   reason   TEXT NOT NULL,                -- link / changed / broken / stolen (src/mods.js REASONS)
   created  INTEGER NOT NULL,
   PRIMARY KEY (mod_id, steam_id)
+);
+
+-- The clean runs its sender has done with a mod's file (the user, 24 Dec 2026: "The stages have to be run at least once by
+-- the submitter. If you submit 24 then drive 24"): every stage of a stage mod, a car once. All in: the admin's turn; once
+-- it is up they are its stages' routes (src/mods.js)
+CREATE TABLE IF NOT EXISTS mod_runs (
+  mod_id   INTEGER NOT NULL,
+  sha256   TEXT NOT NULL,                -- the file they were driven with: another file, all of them again
+  stage    TEXT NOT NULL,                -- the stage's id as the game itself has it (its save); a car's: '' (whatever stage)
+  track    TEXT NOT NULL,                -- the stage's name in the telemetry
+  car      TEXT NOT NULL,                -- the car's name in the telemetry
+  car_id   TEXT,                         -- its id in the game's list, from the save
+  points   TEXT,                         -- JSON [[x, z], ...]: the stage's route; a car's run: none
+  length   REAL NOT NULL,                -- m
+  clock_ms INTEGER NOT NULL,
+  created  INTEGER NOT NULL,
+  PRIMARY KEY (mod_id, sha256, stage)
 );
 
 -- (a mod's stages looked up by their id: src/mods.js loadMods)

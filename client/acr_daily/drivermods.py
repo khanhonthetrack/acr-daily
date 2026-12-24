@@ -11,14 +11,18 @@ manifest names no files: they are looked for in the archive, as for a mod droppe
 only .pak / .ucas / .utoc files are taken out, never a name of the game's own or of another mod's, never a broken container,
 and nothing in it is ever run. A .tcacr in it is a stage to be built here (tcstage.py).
 
+Its sender drives it before anyone else has it ("The stages have to be run at least once by the submitter", the user, 24 Dec
+2026): the site gives it to their app alone, marked mod.test {total, done, left}, and every clean run on it is sent there by
+itself (tests, driven; app.App._contribute) until each stage has one, or the car one.
+
 Its containers are a set of their own whatever their names (stageswitch.learn), and its stages get their Rally Weekend from
 the one stage list (stagelist.is_open), which is what makes them drivable in leagues, rallies and cups."""
 import os
 import shutil
 import time
 
-from . import addmod, community, stageswitch, tcstage
-from .i18n import _
+from . import addmod, carlist, community, gear, stageswitch, tcstage
+from .i18n import _, n_
 
 WORK = 'ACRDaily-mod'                    # (on the game's drive, beside Paks: moved into ~mods from there)
 
@@ -29,7 +33,77 @@ def fill(item, m):
     m['files'] = []
     m['about'] = {'name': str(item.get('name') or item['id'])[:80], 'author': str(item.get('author') or '')[:80],
                   'kind': item.get('kind') or 'other', 'stages': [str(s['stageId']) for s in item.get('stages') or () if s.get('stageId')]}
+    if (item.get('mod') or {}).get('test'):                 # (mine, put in to be driven first)
+        m['about']['test'] = True
     return m
+
+
+def test(it):
+    """What is left to drive of a mod of mine that isn't up yet: {total, done, left: [names], ready (all driven: the admin's
+    turn)}, or None (anyone's that is up)."""
+    return (it.get('mod') or {}).get('test') or None
+
+
+def tests(data):
+    """The ones of mine in the catalogue ({categories: [...]}) that still have runs to be done."""
+    return [it for c in (data or {}).get('categories') or () for it in c.get('items') or () if (test(it) or {}).get('left')]
+
+
+def marked(game):
+    """Whether one put in as mine to drive is in this game (the catalogue may not be here yet: the app just started)."""
+    have, made = _records(game)
+    return any((r.get('about') or {}).get('test') for r in have.values()) or any(r.get('test') for r in made.values())
+
+
+_CARS = {c.lower() for c in gear.GAME_CARS}
+
+
+def _its_ids(game, rec):
+    """The stages' ids its containers name themselves (their pace notes), whatever its card says."""
+    mine = {str(n).lower() for n in rec.get('files') or ()}
+    return [i for p, ids in community.stage_packs(game).items() if os.path.basename(p).lower() in mine for i in ids]
+
+
+def here(game, it):
+    """Whether this one is in the game (in any version)."""
+    return it['id'] in _records(game)[0] or bool(_made(game, it['id']))
+
+
+def driven(game, items, stage_id, car_id):
+    """Which of my mods still to be driven (tests()) a clean run was on, by the stage and the car the game's save has:
+    [(item, None, or why the run can't count)]. It has to be the file I sent in that is in the game: the one everybody gets."""
+    out = []
+    for it in items:
+        rec = _records(game)[0].get(it['id']) or next(iter(_made(game, it['id'])), None)
+        if it.get('kind') == 'track':
+            want = community._stage_keys(stage_id)
+            ids = [s.get('stageId') for s in it.get('stages') or ()]
+            on = any(want & community._stage_keys(i) for i in ids)
+            if not on and rec and want:                      # (its card has another id for it: the site says which it is)
+                on = any(want & community._stage_keys(i) for i in _its_ids(game, rec))
+        else:
+            on = it.get('kind') == 'car' and bool(rec and car_id) and str(car_id).lower() not in _CARS
+        if not on:
+            continue
+        why = None
+        if not rec or not _same(rec, it.get('package') or {}):
+            why = _("this run doesn't count, because the file you sent isn't the one in your game. Install it from DOWNLOADS, then drive it.")
+        elif it.get('kind') == 'car':
+            mine = {str(n).lower() for n in rec.get('files') or ()}
+            others = [os.path.basename(s) for s in carlist.carriers(game) if os.path.basename(s).lower() + '.utoc' not in mine]
+            if others:
+                why = _('there are other car mods in your game (%s), so it is not certain which car this was. Take them out for this one run.') \
+                    % ', '.join(others[:3])
+        out.append((it, why))
+    return out
+
+
+def progress(t):
+    """How far my driving of it is, in words: '3 of 24 stages driven. Still to drive: ...'"""
+    left = [str(x) for x in t.get('left') or ()]
+    some = ', '.join(left[:3]) + (' +%d' % (len(left) - 3) if len(left) > 3 else '')
+    return n_('%d of %d stage driven.', '%d of %d stages driven.', t['total']) % (t['done'], t['total']) + (
+        ' ' + _('Still to drive: %s.') % some if left else '')
 
 
 _kept = {}                               # game -> [the two records' files as they were, community.installed(), tcstage.installed()]
@@ -63,8 +137,10 @@ def group(game, it):
 
 
 def _same(rec, man):
-    """An installed one's record is of this very version."""
-    return str(rec.get('version')) == str(man.get('version'))
+    """An installed one's record is of this very version, and this very file (its author may put another file under the same
+    number while it isn't up yet)."""
+    sha = str((man.get('zip') or {}).get('sha256') or '').lower()
+    return str(rec.get('version')) == str(man.get('version')) and str(rec.get('sha256') or sha) == sha
 
 
 def status(game, item, man, build):
@@ -136,6 +212,10 @@ def install(game, man, path, say=None, tell=None):
     return out
 
 
+def _sha(man):
+    return str(man['zip'].get('sha256') or '').lower()
+
+
 def _put(game, man, sets, say, tell):
     """Its containers into ~mods (sets: addmod._collect's), listed as ours before the last step, so whatever went in can be
     taken out."""
@@ -159,7 +239,7 @@ def _put(game, man, sets, say, tell):
             community.uninstall(game, man['id'])
         d = community.installed(game)
         d[man['id']] = {'version': str(man['version']), 'acrBuild': str(man.get('acrBuild') or ''), 'files': [n for _p, n in parts],
-                        'at': int(time.time()), 'mod': True, 'about': man.get('about') or {}}
+                        'at': int(time.time()), 'mod': True, 'sha256': _sha(man), 'about': man.get('about') or {}}
         community._save_installed(game, d)
     except (OSError, community.CommunityError):
         for p, _n in parts:
@@ -198,7 +278,9 @@ def _build(game, man, path, say, tell):
             tell(*(('install', 0.5) if frac >= 0.99 else ('build', frac)))
     got = tcstage.install(game, path, say=on, item=man['id'])
     d = tcstage.installed(game)
-    d[got['id']].update(version=str(man['version']), mod=True)
+    d[got['id']].update(version=str(man['version']), mod=True, sha256=_sha(man))
+    if (man.get('about') or {}).get('test'):
+        d[got['id']]['test'] = True
     tcstage._save(game, d)
     tell('install', 1.0)
     return got['files']

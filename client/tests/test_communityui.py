@@ -698,6 +698,51 @@ class DriversMods(ToolsHarness):
             opened.assert_called_once_with('https://acr-daily.example/mods#send')
             L.hide()
 
+    def test_mine_not_up_yet(self):
+        """One I sent in: first in the list, only for me, what I have to drive of it; nothing to rate."""
+        from acr_daily import downloads, launcher
+        a = self.a
+        a.s, a.licences, a.liveries_data, a.downloads = {'token': 't'}, mock.Mock(data=None, batch=None, phase='idle'), None, None
+        a.licences.batching.return_value = a.licences.busy.return_value = False
+        mine, goat = self.mod(70, 'Quarry'), self.mod(71, 'Rally Goat', 'car')
+        mine['mod']['test'] = {'total': 24, 'done': 0, 'left': ['Stage %d' % n for n in range(1, 25)], 'ready': False}
+        goat['mod']['test'] = {'total': 1, 'done': 1, 'left': [], 'ready': True}
+        self.loaded(self.mod(7, 'Hill Climb', stars=5, votes=3))
+        L = a.launcher = launcher.Launcher(a)
+        data = {'categories': [{'id': 'tracks', 'items': [self.mod(7, 'Hill Climb', stars=5, votes=3), mine]}, {'id': 'cars', 'items': [goat]}]}
+        a.api.community.return_value = data
+        with mock.patch.object(launcher.saveslot, 'game_running', return_value=False), mock.patch.object(a.root, 'after', lambda _ms, fn=None, *x: fn(*x) if _ms == 0 else None), \
+                mock.patch.object(downloads, '_school_open', return_value=False), mock.patch('acr_daily.modsui.Mods.look'), \
+                mock.patch.object(communityui, 'threading', mock.Mock(Thread=Now)), mock.patch.object(communityui, '_c', lambda: mock.Mock(ui=lambda _r, fn, *x: fn(*x))):
+            L.show()
+            L.open_downloads('tracks')                       # (the list looked at again: sent in on the website a moment ago)
+            p = L.dl
+            p.draw()
+            self.assertEqual(list(p.rows), [('item', 'mod-70'), ('item', 'mod-7')])
+            a.api.community.assert_called_once()
+            words = ' '.join(texts(p.rows[('item', 'mod-70')]['box']))
+            for w in ('ONLY YOU SEE THIS ONE', 'YOUR MODS', 'INSTALL', 'drive each of its 24 stages once'):
+                self.assertIn(w, words)
+            self.assertNotIn('RATE', words)
+            with mock.patch.object(a, '_community_status', return_value='installed'), mock.patch.object(a, '_list_missing', return_value=None):
+                mine['mod']['test'].update(done=3, left=['Stage %d' % n for n in range(4, 25)])
+                p.draw()
+                self.assertIn('3 of 24 stages driven. Still to drive: Stage 4, Stage 5, Stage 6 +18.', p.rows[('item', 'mod-70')]['words'].cget('text'))
+                p.show('cars')
+                self.assertIn('With the admin now', p.rows[('item', 'mod-71')]['words'].cget('text'))
+            with mock.patch.object(communityui.webbrowser, 'open') as opened:
+                a.mod_page(mine)
+            opened.assert_called_once_with('https://acr-daily.example/mods#mine')
+            L.hide()
+        self.assertIn("isn't the one you picked in the form", a._community_why(mine, communityui.community.CommunityError('changed', 'x')))
+        with mock.patch.object(communityui, 'threading', mock.Mock(Thread=Now)):
+            a._mod_changed(mine)
+        a.api.mod_flag.assert_not_called()
+        # signed out: nothing of mine to look for
+        a.s, a._mods_at = {}, -1e9
+        a.look_mods()
+        a.api.community.assert_called_once()
+
 
 class OtherTools(ToolsHarness):
     """Other tools' stages (the test builds): Sando's (INSTALL: the official download, unpacked, Sando's Stage Manager
