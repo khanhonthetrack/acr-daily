@@ -584,12 +584,17 @@ export function teamPage(id, env, meta = {}) {
       g.drivers.forEach(function(d){var r=el('div');add(r,el('span','muted',F(${tq('P{0} of {1}')},d.pos,g.size)+' · '+F(${tq('{0} pts')},d.points)+'  '),d.name);card.appendChild(r)})});
     var me=t.me,lead=me&&me.member&&(me.captain||t.members.some(function(m){return m.steamId===me.steamId&&m.manager}));
     if(!lead)return;
-    var row=el('div','row');row.style.marginTop='16px';var b1=el('button','btn',${tq('Last rally (PNG)')}),b2=el('button','btn ghost',${tq('Season standings (PNG)')});
-    b1.onclick=function(){picture(c,'rally')};b2.onclick=function(){picture(c,'season')};add(row,b1,' ',b2);card.appendChild(row);
-    card.appendChild(el('p','note',${tq("A picture of the team's results to post on your Discord. Only the captain and managers see these buttons.")}))},
+    // (what: the last rally or the season's standings; then a picture, the same as text to paste, or the data as a sheet)
+    var kind='rally',seg=el('div','row');seg.style.marginTop='16px';var k1=el('button','btn small',${tq('Last rally')}),k2=el('button','btn ghost small',${tq('Season standings')});
+    var pick=function(k){kind=k;k1.className='btn small'+(k==='rally'?'':' ghost');k2.className='btn small'+(k==='season'?'':' ghost')};
+    k1.onclick=function(){pick('rally')};k2.onclick=function(){pick('season')};add(seg,k1,' ',k2);card.appendChild(seg);
+    var row=el('div','row');row.style.marginTop='10px';var b1=el('button','btn',${tq('Picture (PNG)')}),b2=el('button','btn ghost',${tq('Copy as text')}),
+      b3=el('button','btn ghost',${tq('Data (CSV)')});b3.title=${tq('Every rally of the season and the standings, one row a driver: for a spreadsheet or a bot')};
+    b1.onclick=function(){picture(c,kind)};b2.onclick=function(){copyText(c,kind,b2)};b3.onclick=function(){sheet(c)};add(row,b1,' ',b2,' ',b3);card.appendChild(row);
+    card.appendChild(el('p','note',${tq("The team's results to post on your Discord: a picture, or text to paste. Only the captain and managers see these buttons.")}))},
     function(){box.innerHTML=''})}
-  function picture(c,kind){var no=kind==='rally'?lastRound(c):null;
-    if(kind==='rally'&&!no){msg('m',${tq('No rally driven by the team yet this season.')});return}
+  function lines(c,kind){var no=kind==='rally'?lastRound(c):null;
+    if(kind==='rally'&&!no){msg('m',${tq('No rally driven by the team yet this season.')});return null}
     var L=[];c.groups.forEach(function(g){if(!g.drivers.length)return;
       if(kind==='rally'){var r=g.rounds.filter(function(x){return x.no===no})[0];L.push({h:gTitle(g),sub:r?r.name:''});
         var ds=g.drivers.map(function(d){var x=r&&d.cells&&d.cells[r.eventId];return {d:d,x:x,k:x?(x.dnf?9e3:x.pos):1e4}});
@@ -598,6 +603,29 @@ export function teamPage(id, env, meta = {}) {
       else{L.push({h:gTitle(g),sub:F(${tq('{0} in the group')},g.size)});
         g.drivers.forEach(function(d){L.push({left:'P'+d.pos,name:d.name,right:F(${tq('{0} pts')},d.points),zone:d.zone})})}});
     var title=kind==='rally'?F(${tq('{0} · Rally {1}')},c.season,no):F(${tq('{0} · Standings')},c.season);
+    return {L:L,title:title,no:no}}
+  function fileName(c,what,ext){return (c.team.tag+'-'+what).toLowerCase().replace(/[^a-z0-9-]+/g,'-')+'.'+ext}
+  function save(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+    document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)}
+  // the same as the picture, as text for Discord: in a code block, so the places line up
+  function copyText(c,kind,btn){var o=lines(c,kind);if(!o)return;var pad=function(x,n){x=String(x);while(x.length<n)x+=' ';return x};
+    var out=['**'+c.team.tag+' '+c.team.name+'** · '+${tq('Road to Pro')}+' · '+o.title,'\x60\x60\x60'];
+    o.L.forEach(function(x){if(x.h){if(out.length>2)out.push('');out.push(x.h+(x.sub?'  ('+x.sub+')':''));return}
+      out.push(('  '+pad(x.left,5)+pad(x.name,24)+(x.zone==='up'?'▲ ':x.zone==='down'?'▼ ':'')+(x.right||'')).replace(/\\s+$/,''))});
+    out.push('\x60\x60\x60');var txt=out.join('\\n');
+    var done=function(){msg('m',${tq('Copied: paste it in Discord.')},true)};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(done,function(){prompt(${tq('Copy this:')},txt)});
+    else prompt(${tq('Copy this:')},txt)}
+  // the season's data: one row a driver, every rally's place (or DNF) and points, the standings
+  function sheet(c){var q=function(v){v=v==null?'':String(v);return /[",\\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+    var n=0;c.groups.forEach(function(g){g.rounds.forEach(function(r){if(r.no>n)n=r.no})});
+    var head=['season','team','tier','championship','group','driver','place','of','points','zone'];for(var i=1;i<=n;i++)head.push('rally'+i+'_place','rally'+i+'_points');
+    var rows=[head];c.groups.forEach(function(g){g.drivers.forEach(function(d){
+      var r=[c.season,c.team.tag,g.tierNo+' '+g.tierName,g.champName,g.group,d.name,d.pos,g.size,d.points,d.zone||''];
+      for(var i=1;i<=n;i++){var rd=g.rounds.filter(function(x){return x.no===i})[0],x=rd&&d.cells&&d.cells[rd.eventId];
+        r.push(x?(x.dnf?'DNF':x.pos):'',x&&x.pts!=null?x.pts:'')}rows.push(r)})});
+    save(new Blob(['\\ufeff'+rows.map(function(r){return r.map(q).join(',')}).join('\\r\\n')],{type:'text/csv'}),fileName(c,'road-to-pro','csv'))}
+  function picture(c,kind){var o=lines(c,kind);if(!o)return;var L=o.L,title=o.title,no=o.no;
     var draw=function(){var W=1080,P=56,y=0,H=P+150+L.reduce(function(a,x){return a+(x.h?84:46)},0)+96;
       var cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d');
       var FONT=' "Barlow Condensed", "Arial Narrow", Arial, sans-serif';
@@ -615,9 +643,7 @@ export function teamPage(id, env, meta = {}) {
         var rt=(x.zone==='up'?'▲ ':x.zone==='down'?'▼ ':'')+(x.right||'');if(rt){g.fillStyle=x.zone==='up'?'#30D158':x.zone==='down'?'#FF453A':'#9a9aa0';
           var w2=g.measureText(rt).width;g.fillText(rt,W-P-w2,y)}});
       g.fillStyle='#6b6b70';g.font='500 20px'+FONT;g.fillText('acrdaily.com',P,H-30);
-      cv.toBlob(function(b){if(!b)return;var a=document.createElement('a');a.href=URL.createObjectURL(b);
-        a.download=(c.team.tag+'-'+(kind==='rally'?'rally-'+no:'standings')).toLowerCase().replace(/[^a-z0-9-]+/g,'-')+'.png';
-        document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)},'image/png')};
+      cv.toBlob(function(b){if(b)save(b,fileName(c,kind==='rally'?'rally-'+no:'standings','png'))},'image/png')};
     if(document.fonts&&document.fonts.load)document.fonts.load('700 28px "Barlow Condensed"').then(draw,draw);else draw()}
   // ---- the captain: the name, tag and colour; a new invite code
   function captain(t){var box=$('captain');box.innerHTML='';if(!t.me||!t.me.captain)return;
