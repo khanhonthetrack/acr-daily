@@ -41,6 +41,13 @@ export function gameWeather(code, visibility, wind) {
 
 const day = (ms) => new Date(ms).toISOString().slice(0, 10);
 
+/** A place's country: a territory (Puerto Rico, Mayotte...) comes with its code only, so a hamlet there named Vietnam
+ *  read "Vietnam, Guaynabo" and was taken for the country (issue #125). */
+function countryOf(p) {
+  if (p.country) return p.country;
+  try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(p.country_code); } catch { return p.country_code || null; }
+}
+
 /** Places matching q (Open-Meteo's geocoding): [{name, label, lat, lon}], label 'Rome, Lazio, Italy'. */
 export async function findPlaces(q, fetchFn = fetch) {
   const s = String(q || '').trim().slice(0, 60);
@@ -49,7 +56,7 @@ export async function findPlaces(q, fetchFn = fetch) {
   if (!r.ok) throw new Error(`geocoding ${r.status}`);
   const j = await r.json();
   return (j.results || []).filter((p) => Number.isFinite(+p.latitude) && Number.isFinite(+p.longitude)).map((p) => ({
-    name: p.name, label: [p.name, p.admin1, p.country].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join(', '),
+    name: p.name, label: [p.name, p.admin1, countryOf(p)].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join(', '),
     lat: +p.latitude, lon: +p.longitude }));
 }
 

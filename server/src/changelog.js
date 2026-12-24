@@ -84,6 +84,7 @@ export const CHANGELOG = [
       FIX(N_("Cockpit-only events: if the game hangs or crashes, it no longer counts as leaving the cockpit camera.")),
       FIX(N_("DRIVE no longer stops when you have a mod with a hyphen in its stage's name.")),
       FIX(N_("A finished run is kept on your PC until the server has it. Closing the app too soon no longer loses your time.")),
+      FIX(N_("When the stewards cancel the last stage of a rally, you're finished without driving it.")),
     ],
   },
   {

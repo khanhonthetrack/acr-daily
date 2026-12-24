@@ -688,6 +688,12 @@ class LeaguesUI:
                         run['over'] = True
                         self.drive_target = 'daily'
                         self.sub_l.configure(text='%s: %s (%s).' % (fresh['name'], fe['status'].upper(), fe.get('reason') or ''))
+                    elif fe.get('status') == 'finished' and not run.get('over') and not run.get('wait') and \
+                            run['judge'].state != 'running':
+                        # only stages the stewards cancelled were left: the server says it is over (issue #126)
+                        run['over'] = True
+                        self.drive_target = 'daily'
+                        self.sub_l.configure(text=_('%s finished: %s') % (fresh['name'], fmt_ms(fe.get('totalMs') or 0)))
             self.league_events = evs
             self._league_autofollow()
         if self.league_view:
@@ -2239,14 +2245,18 @@ class LeaguesUI:
         ev, k, r = run['ev'], run['no'], run['wait']['result']
         run['wait'] = None
         time_ms, pen_ms = self._league_send_stage(ev['id'], k, r, o)
-        self._notify(True, _('Official time saved'), '%s · SS%d: %s' % (ev['name'], k + 1, fmt_ms(time_ms + pen_ms)))
+        done = 'SS%d · %s' % (k + 1, fmt_ms(time_ms + pen_ms))
+        if k + 1 < len(ev['stages']) and leagues.leg_starts(ev, k + 1):
+            # (the game goes to its main menu here, as at a rally's end: say that this one goes on, issue #125)
+            done += ' · ' + _('Next: leg %d · CONTINUE on the event') % (leagues.leg_of(ev, k + 1) + 1)
+        self._notify(True, _('Official time saved'), '%s · %s' % (ev['name'], done))
         # a comment on the stage, for whoever runs the event: its card pops up (commentui.py; sent after the stage's result)
-        self.offer_comment('event:%d/%d' % (ev['id'], k), '%s · SS%d · %s' % (ev['name'], k + 1, fmt_ms(time_ms + pen_ms)),
+        self.offer_comment('event:%d/%d' % (ev['id'], k), '%s · %s' % (ev['name'], done),
                            ev.get('kind') or 'league', 'SS%d' % (k + 1), title=_('SS%d FINISHED') % (k + 1),
                            mode=ev.get('commentsMode'))
         # (several classes, split by class: my place in mine, on the stage and after it; not when one table, #119)
         if len(ev.get('carClasses') or ()) > 1 and ev.get('byClass') is not False:
-            self._league_class_after(ev, k, '%s · SS%d · %s' % (ev['name'], k + 1, fmt_ms(time_ms + pen_ms)))
+            self._league_class_after(ev, k, '%s · %s' % (ev['name'], done))
         e = ev['entry'] = ev.get('entry') or {'status': 'running', 'done': 0, 'totalMs': 0}
         e['done'], e['totalMs'] = k + 1, (e.get('totalMs') or 0) + time_ms + pen_ms
         n = len(ev['stages'])

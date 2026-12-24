@@ -1349,13 +1349,14 @@ async function stewardEntry(env, ev, b, me, nStages, now) {
   if (reason.length < 3) return err('give a reason: everyone sees it');
   const log = (op, stage = null, ms = null, pen = null) => env.DB.prepare(`INSERT INTO league_decisions (event_id, steam_id, op,
     stage_no, ms, penalty_ms, reason, by, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(ev.id, sid, op, stage, ms, pen, reason, me.steam_id, now);
-  const op = String(b.op || '');
+  const op = String(b.op || ''), stages = JSON.parse(ev.stages);
   if (op === 'reinstate') {
     if (entry.status !== 'dnf') return err('that entry is not a DNF', 409);
-    const status = entry.done >= nStages ? 'finished' : 'running';
-    await env.DB.batch([env.DB.prepare(`UPDATE league_entries SET status = ?, reason = NULL, on_stage = NULL, updated = ?
-      WHERE event_id = ? AND steam_id = ?`).bind(status, now, ev.id, sid), log('reinstate', entry.done < nStages ? entry.done : null)]);
-    return json({ status, done: entry.done });
+    const done = nextStage(stages, entry.done), status = statusAt(stages, done);
+    await env.DB.batch([...skipStmts(env, ev, sid, entry.done, stages, now),
+      env.DB.prepare(`UPDATE league_entries SET status = ?, done = ?, reason = NULL, on_stage = NULL, updated = ?
+        WHERE event_id = ? AND steam_id = ?`).bind(status, done, now, ev.id, sid), log('reinstate', entry.done < nStages ? entry.done : null)]);
+    return json({ status, done });
   }
   if (op === 'retire') {
     if (entry.status !== 'running') return err(`this entry is ${entry.status}`, 409);
@@ -1381,11 +1382,11 @@ async function stewardEntry(env, ev, b, me, nStages, now) {
     }
     if (no !== entry.done) return err(`times go in order: SS${entry.done + 1} is this driver's next`, 409);
     if (entry.dsq) return err('disqualified: reinstate the entry first', 409);
-    const done = entry.done + 1;
-    const status = done >= nStages ? 'finished' : 'running';
+    const done = nextStage(stages, entry.done + 1), status = statusAt(stages, done);
     await env.DB.batch([
       env.DB.prepare(`INSERT INTO league_stage_times (event_id, steam_id, stage_no, time_ms, penalty_ms, created) VALUES (?, ?, ?, ?, ?, ?)`)
         .bind(ev.id, sid, no, timeMs, penMs, now),
+      ...skipStmts(env, ev, sid, entry.done + 1, stages, now),
       env.DB.prepare(`UPDATE league_entries SET done = ?3, status = ?4, reason = NULL, on_stage = NULL, total_ms = ${total}, updated = ?5
         WHERE event_id = ?1 AND steam_id = ?2`).bind(ev.id, sid, done, status, now),
       log('time', no, timeMs, penMs)]);
@@ -1417,8 +1418,9 @@ async function stewardEntry(env, ev, b, me, nStages, now) {
  *    cancel    the stage counts for nobody (leagues.js eventStandings: no times, positions or penalties on it); kept on
  *              the event's stage ({cancelled: {reason, by, at}}). Every entry out on it (a DNF there, not a DSQ) goes on:
  *              a stand-in time row (0 ms, `retired` 'cancelled') and the next stage, or finished on the last. A DNF sent
- *              on it later does the same (the 'dnf' action).
- *    uncancel  it counts again; the stand-ins become retired stages (priced by the event's retirement rule, or none).
+ *              on it later does the same (the 'dnf' action). Whoever has only cancelled stages left is finished (#126).
+ *    uncancel  it counts again; the stand-ins become retired stages (priced by the event's retirement rule, or none),
+ *              and whoever was finished without coming to it is back in, with it to drive.
  *  Logged in league_decisions (steam_id '', the stage) and shown with the event's decisions. -> {ok, moved} */
 async function stewardStage(env, ev, b, me, nStages, now) {
   const no = Math.round(+b.stage) - 1;
@@ -1434,23 +1436,50 @@ async function stewardStage(env, ev, b, me, nStages, now) {
     .bind(ev.id, b.op, no, reason, me.steam_id, now);
   const put = env.DB.prepare('UPDATE league_events SET stages = ? WHERE id = ?').bind(JSON.stringify(stages), ev.id);
   if (!cancel) {
+    const skipped = '(SELECT steam_id FROM league_stage_times WHERE event_id = ?1 AND stage_no = ?2 AND retired = ?3)';
     await env.DB.batch([put, log, env.DB.prepare(`UPDATE league_stage_times SET retired = ? WHERE event_id = ? AND stage_no = ? AND retired = ?`)
-      .bind(`SS${no + 1} was cancelled, then counted again`, ev.id, no, CANCELLED)]);
+      .bind(`SS${no + 1} was cancelled, then counted again`, ev.id, no, CANCELLED),
+    env.DB.prepare(`UPDATE league_entries SET done = ?2, status = CASE status WHEN 'finished' THEN 'running' ELSE status END, updated = ?4
+      WHERE event_id = ?1 AND steam_id IN ${skipped}`).bind(ev.id, no, NOT_NEEDED, now),
+    env.DB.prepare(`DELETE FROM league_stage_times WHERE event_id = ?1 AND stage_no >= ?2 AND retired = ?3 AND steam_id IN ${skipped}`)
+      .bind(ev.id, no, NOT_NEEDED)]);
     return json({ ok: true, moved: 0 });
   }
   const out = (await env.DB.prepare(`SELECT steam_id FROM league_entries WHERE event_id = ? AND status = 'dnf' AND done = ? AND dsq IS NULL`)
     .bind(ev.id, no).all()).results;
-  await env.DB.batch([put, log, ...out.flatMap((e) => moveOnStmts(env, ev, e.steam_id, no, nStages, now))]);
-  return json({ ok: true, moved: out.length });
+  // whoever has only cancelled stages left now: finished (issue #126)
+  const last = stages.findIndex((_, k) => nextStage(stages, k) === stages.length);
+  const over = last < 0 ? [] : (await env.DB.prepare(`SELECT steam_id, done FROM league_entries WHERE event_id = ? AND status = 'running'
+    AND done >= ? AND done < ? AND dsq IS NULL`).bind(ev.id, last, nStages).all()).results;
+  await env.DB.batch([put, log, ...out.flatMap((e) => moveOnStmts(env, ev, e.steam_id, no, stages, now)),
+    ...over.flatMap((e) => [...skipStmts(env, ev, e.steam_id, e.done, stages, now),
+      env.DB.prepare(`UPDATE league_entries SET done = ?, status = 'finished', on_stage = NULL, updated = ? WHERE event_id = ? AND steam_id = ?`)
+        .bind(nStages, now, ev.id, e.steam_id)])]);
+  return json({ ok: true, moved: out.length + over.length });
 }
 
 const CANCELLED = 'cancelled';                       // (league_stage_times.retired: a stand-in on a cancelled stage)
-/** An entry past a cancelled stage `no`: its stand-in row, the next stage (or finished). */
-const moveOnStmts = (env, ev, sid, no, nStages, now) => [
+const NOT_NEEDED = 'cancelled, not driven';          // (the same, on a stage the entry never came to: nothing was left to drive)
+/** Where an entry with `done` stages done goes on: that stage, or the event's end when every stage left is cancelled
+ *  (issue #126: they count for nobody, so nobody has to drive them). A cancelled stage with one to drive after it is
+ *  still the entry's next: the game's rally can't skip it. */
+export const nextStage = (stages, done) => (stages.slice(done).every((s) => s && s.cancelled) ? stages.length : done);
+const statusAt = (stages, done) => (done >= stages.length ? 'finished' : 'running');
+/** The stand-ins of an entry finished by nextStage: its stages from `done` on. */
+const skipStmts = (env, ev, sid, done, stages, now) => Array.from({ length: nextStage(stages, done) - done }, (_, i) =>
   env.DB.prepare(`INSERT OR IGNORE INTO league_stage_times (event_id, steam_id, stage_no, time_ms, penalty_ms, created, retired)
-    VALUES (?, ?, ?, 0, 0, ?, ?)`).bind(ev.id, sid, no, now, CANCELLED),
-  env.DB.prepare(`UPDATE league_entries SET done = ?, status = ?, reason = NULL, on_stage = NULL, updated = ?
-    WHERE event_id = ? AND steam_id = ?`).bind(no + 1, no + 1 >= nStages ? 'finished' : 'running', now, ev.id, sid)];
+    VALUES (?, ?, ?, 0, 0, ?, ?)`).bind(ev.id, sid, done + i, now, NOT_NEEDED));
+/** An entry past a cancelled stage `no`: its stand-in row, the next stage (or finished). */
+const moveOnStmts = (env, ev, sid, no, stages, now) => {
+  const done = nextStage(stages, no + 1);
+  return [
+    env.DB.prepare(`INSERT OR IGNORE INTO league_stage_times (event_id, steam_id, stage_no, time_ms, penalty_ms, created, retired)
+      VALUES (?, ?, ?, 0, 0, ?, ?)`).bind(ev.id, sid, no, now, CANCELLED),
+    ...skipStmts(env, ev, sid, no + 1, stages, now),
+    env.DB.prepare(`UPDATE league_entries SET done = ?, status = ?, reason = NULL, on_stage = NULL, updated = ?
+      WHERE event_id = ? AND steam_id = ?`).bind(done, statusAt(stages, done), now, ev.id, sid)];
+};
+const movedOn = (stages, no) => { const done = nextStage(stages, no + 1); return { done, status: statusAt(stages, done), cancelled: true }; };
 
 /** A stage's time from the driver's replay (src/replays.js: a clean one, the DNF on that stage taken back): as the
  *  stewards' "time", logged as the replay check's. -> {ok, done, status} or {error}. */
@@ -1752,6 +1781,8 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
   if (action === 'stage') {
     const no2 = Math.round(+b.no);
     const timeMs = Math.round(+b.timeMs), penMs = Math.round(+b.penaltyMs);
+    // (on the last stage when the stewards cancelled it: finished already, its time is not needed, issue #126)
+    if (entry.status === 'finished' && (JSON.parse(ev.stages)[no2] || {}).cancelled) return json({ done: entry.done, status: 'finished', cancelled: true });
     if (entry.status !== 'running') return err(`this entry is ${entry.status}`, 409);
     if (now > ev.closes + LIMITS.graceMs) return err('the event is closed', 409);
     if (no2 !== entry.done) return err(`expected SS${entry.done + 1}`, 409);
@@ -1761,7 +1792,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
       return err('cockpit camera verification required: keep the ACR Daily mod running and drive in cockpit view', 422);
     }
     if (!(timeMs > 0 && timeMs < 4 * 3600000) || !(penMs >= 0 && penMs < 3600000)) return err('no official result from the game');
-    const st = JSON.parse(ev.stages)[no2];
+    const stages = JSON.parse(ev.stages), st = stages[no2];
     const route = st && await env.DB.prepare('SELECT length FROM routes WHERE track = ?').bind(st.track).first();
     if (route && impossiblyFast(timeMs, route.length)) return err('invalid: impossibly fast for the stage\'s length', 422);
     const splits = Array.isArray(b.splitsMs) ? b.splitsMs.slice(0, 10).map((x) => Math.round(+x)).filter(Number.isFinite) : null;
@@ -1770,14 +1801,15 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     const live0 = Array.isArray(b.liveSplitsMs) ? b.liveSplitsMs.slice(0, 10).map((x) => Math.round(+x)) : [];
     const live = live0.length && live0.every((x, i) => Number.isFinite(x) && x > 0 && x <= timeMs + penMs && (!i || x >= live0[i - 1]))
       ? live0 : null;
-    const done = entry.done + 1;
-    const status = done >= nStages ? 'finished' : 'running';
+    const done = nextStage(stages, entry.done + 1);      // (only cancelled stages left: finished, issue #126)
+    const status = statusAt(stages, done);
     const dmg = carDamage(b.damage, no2);                // (the car at the finish line: the next stage after a crash)
     const whole = carState(b.carState, no2);             // (all of it, the mod's copy: kept too, replacing the last)
     await env.DB.batch([
       env.DB.prepare(`INSERT INTO league_stage_times (event_id, steam_id, stage_no, time_ms, penalty_ms, splits, live_splits, started, created)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(ev.id, me.steam_id, no2, timeMs, penMs, splits ? JSON.stringify(splits) : null,
         live ? JSON.stringify(live) : null, Number.isFinite(+b.startedAt) ? Math.round(+b.startedAt) : null, now),
+      ...skipStmts(env, ev, me.steam_id, entry.done + 1, stages, now),
       env.DB.prepare(`UPDATE league_entries SET done = ?, on_stage = NULL, total_ms = total_ms + ?, status = ?, updated = ?, app_version = ?,
         damage = ?, car_state = ? WHERE event_id = ? AND steam_id = ?`)
         .bind(done, timeMs + penMs, status, now, v, dmg, whole, ev.id, me.steam_id),
@@ -1798,20 +1830,22 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     if (entry.status !== 'running') return json({ status: entry.status, reason: entry.reason || '' });
     if (no2 !== entry.done) return err(`expected SS${entry.done + 1}`, 409);
     const reason = text(b.reason, 120) || `SS${no2 + 1} driven without ACR Daily watching`;
-    if ((JSON.parse(ev.stages)[no2] || {}).cancelled) {     // (a stage the stewards cancelled: counts for nobody, #117)
-      await env.DB.batch(moveOnStmts(env, ev, me.steam_id, no2, nStages, now));
-      return json({ done: no2 + 1, status: no2 + 1 >= nStages ? 'finished' : 'running', cancelled: true });
+    const stages = JSON.parse(ev.stages);
+    if ((stages[no2] || {}).cancelled) {                    // (a stage the stewards cancelled: counts for nobody, #117)
+      await env.DB.batch(moveOnStmts(env, ev, me.steam_id, no2, stages, now));
+      return json(movedOn(stages, no2));
     }
     if (!evSpec(ev).retireMs) {
       await env.DB.prepare('UPDATE league_entries SET status = \'dnf\', reason = ?, updated = ? WHERE event_id = ? AND steam_id = ?')
         .bind(reason, now, ev.id, me.steam_id).run();
       return json({ status: 'dnf', reason });
     }
-    const done = entry.done + 1;
-    const status = done >= nStages ? 'finished' : 'running';
+    const done = nextStage(stages, entry.done + 1);
+    const status = statusAt(stages, done);
     await env.DB.batch([
       env.DB.prepare(`INSERT OR IGNORE INTO league_stage_times (event_id, steam_id, stage_no, time_ms, penalty_ms, created, retired)
         VALUES (?, ?, ?, 0, 0, ?, ?)`).bind(ev.id, me.steam_id, no2, now, reason),
+      ...skipStmts(env, ev, me.steam_id, entry.done + 1, stages, now),
       env.DB.prepare(`UPDATE league_entries SET done = ?, on_stage = NULL, status = ?, updated = ?, app_version = ?
         WHERE event_id = ? AND steam_id = ?`).bind(done, status, now, v, ev.id, me.steam_id),
     ]);
@@ -1848,8 +1882,8 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     // (on a stage the stewards cancelled, issue #117: no DNF, the entry goes on to the next stage)
     const sts = JSON.parse(ev.stages);
     if (sts[entry.done] && sts[entry.done].cancelled && Math.round(+b.no) === entry.done) {
-      await env.DB.batch(moveOnStmts(env, ev, me.steam_id, entry.done, nStages, now));
-      return json({ done: entry.done + 1, status: entry.done + 1 >= nStages ? 'finished' : 'running', cancelled: true });
+      await env.DB.batch(moveOnStmts(env, ev, me.steam_id, entry.done, sts, now));
+      return json(movedOn(sts, entry.done));
     }
     const reason = text(b.reason, 120) || 'retired';
     // (the car as it finished the stage, when the app read it there: kept for a DNF the stewards take back)

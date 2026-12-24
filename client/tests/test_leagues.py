@@ -1237,10 +1237,26 @@ class FollowingLegs(TempDirs):
         a.league_events = [ev]
         a._render_leagues = a.refresh_league_board = a.refresh_leagues = a.toggle_league_view = mock.Mock()
         a._league_send = mock.Mock()
+        a._notify, a.offer_comment = mock.Mock(), mock.Mock()
         a._follow(ev, CAR)
 
     def sent(self):
         return [c.args[0] for c in self.a._league_send.call_args_list]
+
+    def test_the_server_says_it_is_over_only_cancelled_stages_left(self):
+        """#126: the last stage cancelled by the stewards, the entry finished without it: no more followed."""
+        a, run_ = self.a, self.a.league_run
+        a.league_view, a._league_autofollow, a._render_strip = False, mock.Mock(), mock.Mock()
+        done = event(3, LONG_IDS, days=LONG_DAYS, entry=dict(running(len(LONG_IDS)), status='finished', totalMs=600000))
+        with mock.patch('acr_daily.leagues.pending', return_value=[]):
+            run_['judge'].state = 'running'               # on the cancelled stage right now: left to end it
+            a._set_league_events([done], '')
+            self.assertFalse(run_.get('over'))
+            run_['judge'].state = 'idle'
+            a._set_league_events([done], '')
+        self.assertTrue(run_['over'])
+        self.assertEqual(a.drive_target, 'daily')
+        self.assertIn('finished: 10:00', a.sub_l.configure.call_args.kwargs['text'])
 
     def test_the_end_of_a_leg_says_continue_and_its_next_stage_needs_the_next_leg(self):
         a, run_ = self.a, self.a.league_run
@@ -1252,6 +1268,9 @@ class FollowingLegs(TempDirs):
         self.assertIn('Leg 1 of the rally is done', a.sub_l.configure.call_args.kwargs['text'])
         self.assertIn('click CONTINUE on the event', a.sub_l.configure.call_args.kwargs['text'])
         self.assertEqual(a._league_overlay_state(None)[2][4], 'Next: leg 2 · CONTINUE on the event')
+        # ... as do the notification and the stage's card: the game is at its main menu, as if it were over (#125)
+        self.assertIn('Next: leg 2 · CONTINUE on the event', a._notify.call_args.args[2])
+        self.assertIn('Next: leg 2 · CONTINUE on the event', a.offer_comment.call_args.args[1])
         # SS8 started with leg 1's calendar still in the game: not counted, CONTINUE asked for
         with open(self.save, 'wb') as f:
             f.write(fake_save(as_saved(leagues.calendar(self.ev, 0))))

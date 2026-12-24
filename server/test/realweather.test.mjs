@@ -107,3 +107,12 @@ test('checkEvent keeps a real-weather place, refuses one without coordinates, dr
   assert.match(checkEvent(b({}), cat).error, /place for the real weather/);
   assert.equal(checkEvent(b(undefined), cat).value.rules.realWeather, undefined);
 });
+
+test('a place in a territory is named with it, not taken for a country of that name (#125)', async () => {
+  const answer = { results: [
+    { name: 'Vietnam', country: 'Vietnam', country_code: 'VN', latitude: 16.17, longitude: 107.83 },
+    { name: 'Vietnam', admin1: 'Guaynabo', country_code: 'PR', latitude: 18.43689, longitude: -66.11156 },
+    { name: 'Nowhere', country_code: '??', latitude: 1, longitude: 2 }] };
+  const got = await findPlaces('Vietnam', async () => ({ ok: true, json: async () => answer }));
+  assert.deepEqual(got.map((p) => p.label), ['Vietnam', 'Vietnam, Guaynabo, Puerto Rico', 'Nowhere, ??']);
+});

@@ -103,7 +103,7 @@ export const COLUMNS = [
   { key: 'splits', head: 'Live splits', modes: MODES, width: 9, list: 'yesno', aliases: ['splits', 'livesplit'],
     help: 'yes: each driver sees where they stand at every split. The stage times are then not hidden.', def: 'no' },
   { key: 'real_weather', head: 'Real weather', modes: ['league', 'rally', 'custom'], width: 24, text: true, aliases: ['realweather', 'realworldweather', 'weatherof', 'place'],
-    help: 'The real weather of a place: a town or city anywhere ("Rome", "Rome, Italy") or its coordinates ("Rome (41.89, 12.48)"). Each stage gets its real weather on its day (day 1 is the day the event opens), at its start time, looked up 3 hours before it opens; until then each stage keeps its own Weather.',
+    help: 'The real weather of a place: a town or city anywhere ("Rome", "Rome, Italy") or its coordinates ("Rome (41.89, 12.48)"). Each stage gets its real weather on its day (day 1 is the day the event opens), at its start time, looked up 3 hours before it opens; until then each stage keeps its own Weather. It replaces Turns to as well.',
     def: 'the Weather of each stage' },
   { key: 'hide_stages', head: 'Hide stages', modes: MODES, width: 9, list: 'yesno', aliases: ['hidestages', 'stageshidden'],
     help: 'yes: the stage names, lengths and maps are kept from the drivers until the event ends (each sees them when pressing DRIVE).', def: 'yes' },

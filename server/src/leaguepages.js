@@ -1364,7 +1364,11 @@ export function eventPage(id, env, meta = {}) {
     // (a copy to change: the itinerary and settings in the importer's template; not while it hides them)
     var dlp=$('itdl');dlp.innerHTML='';dlp.hidden=!(e.revealed!==false&&!e.locked&&!gone.length&&S.length);
     if(!dlp.hidden)add(dlp,${tq('Copy this event: download it as a spreadsheet, change what you like, and import it as a new event.')}+' ',sheetLinks('/api/events/'+id+'/sheet'));
-    $('itnote').hidden=!gone.length;$('itnote').textContent=gone.length?F(${tq('Hidden for now: {0}.')},gone.join(', '))+' '+revealWhen(e):'';
+    // (a cancelled stage: whether it still has to be driven, issue #126: not with only cancelled ones after it)
+    var off=function(s){return!!s.cancelled},left=S.length;while(left&&off(S[left-1]))left--;
+    var notes=gone.length?[F(${tq('Hidden for now: {0}.')},gone.join(', '))+' '+revealWhen(e)]:[];
+    S.forEach(function(s,k){if(off(s))notes.push(F(k<left?${tq('SS{0} is cancelled and counts for nobody. The game cannot skip it: drive it or retire on it, then go on.')}:${tq('SS{0} is cancelled: nobody has to drive it.')},s.no))});
+    $('itnote').hidden=!notes.length;$('itnote').textContent=notes.join(' ');
     var cols=1+(noName?0:1)+(noLen?0:1)+(noTime?0:1)+(noWx?0:1);
     var h=el('tr');h.appendChild(el('th',null,''));if(!noName)h.appendChild(el('th',null,${tq('Stage')}));if(!noLen)h.appendChild(el('th','r',${tq('Length')}));
     if(!noTime)h.appendChild(el('th','r',${tq('Start')}));if(!noWx)h.appendChild(el('th',null,${tq('Weather')}));if(cols>1)t.appendChild(h);
@@ -1511,7 +1515,7 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     var q=el('input');q.type='text';q.maxLength=60;q.placeholder=${tq('A town or city, anywhere: Rome')};q.value=rw.name||'';
     var go=el('button','btn ghost small',${tq('Find')});go.type='button';var pick=el('select');pick.style.display='none';
     var note=el('p','note');
-    function says(){note.textContent=rw.name?F(${tq('Each stage gets the real weather of {0} on its day (day 1 is the day the event opens), at its start time. It is looked up 3 hours before the event opens. Until then, and if nothing is found, each stage keeps the weather set below.')},rw.name):${tq('Find the place, then pick it.')}}
+    function says(){note.textContent=rw.name?F(${tq('Each stage gets the real weather of {0} on its day (day 1 is the day the event opens), at its start time. It is looked up 3 hours before the event opens. Until then, and if nothing is found, each stage keeps the weather set below.')},rw.name)+' '+${tq('It replaces the weather changes set below too.')}:${tq('Find the place, then pick it.')}}
     go.onclick=function(){go.disabled=true;api('/api/places?q='+encodeURIComponent(q.value)).then(function(j){go.disabled=false;pick.innerHTML='';
       if(!j.places||!j.places.length){pick.style.display='none';note.textContent=${tq('No place found by that name.')};return}
       j.places.forEach(function(p,i){opt(pick,String(i),p.label,'0')});pick.style.display='';
