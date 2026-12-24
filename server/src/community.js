@@ -820,6 +820,56 @@ const LARI_LAUKAA = {
   },
 };
 
+// SKNN's RP24 Szuter (24 Dec 2026, the user: "SKNN made it. Maker is ok to download from this link. Google drive is
+// official"): ACR Extra Stages' built containers and its own stage list in a .zip on Google Drive. Drive asks before a
+// file this big ("can't scan it for viruses"), so INSTALL opens the page and the app finds the zip in the downloads by its
+// size and SHA-256 (as overtake.gg's). Its files start zz_acrxs_ as London's: the app before 0.2.29 took them for London's
+// set (stageswitch.GROUPS: 'sknn' from 0.2.29), so it's offered from there. Its own list keeps it to Free Practice: the
+// app's one stage list opens it to the Rally Weekend with three calendars of its place (stagelist.OPEN, from 0.2.29), so
+// it is in events from that app on, once its route is in (the first clean run driven with the app).
+const SKNN_APP = '0.2.29';
+const SKNN_PAGE = 'https://drive.google.com/file/d/15dxDaq4y7HMTAiTiDJH3-OniTVbqqMEB/view';
+const SKNN_PAK = '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd';
+const SKNN_SZUTER = {
+  id: 'sknn-rp24-szuter',
+  kind: 'track',
+  minApp: SKNN_APP,
+  eventsApp: SKNN_APP,
+  name: 'RP24 Szuter',
+  subtitle: 'SKNN · 18 km · gravel · Poland',
+  description: 'Masuria gravel: a forest cutting, crests and chicanes, a village on tarmac and cobbles, a lake, a level '
+    + 'crossing, a wind farm and the Rosochackie jump, then the full Olecko stage of Rally Poland 2024 (SS4 and SS7), made '
+    + 'from survey data. INSTALL opens its Google Drive page: download it there (2.4 GB, about 4.7 GB in the game), and '
+    + 'the app finds it in your downloads and puts it in your game.',
+  author: 'SKNN',
+  location: 'RP24 Szuter',
+  surface: 'Gravel',
+  stages: [{ stageId: 'AcrXsLB00FullForward', name: 'RP24 Szuter' }],
+  photo: 'community',                          // (until a picture of its own)
+  group: 'sknn',
+  tool: 'ACR Daily',
+  terms: 'Shared by SKNN: downloaded only from its Google Drive page, never hosted here. ' + UNOFFICIAL,
+  credits: 'By SKNN, downloaded from their Google Drive. Built with ACR Extra Stages (cherrymcgerry). The host level, '
+    + 'trees and props are the game\'s own, from your copy of it.',
+  support: { name: 'Google Drive', url: SKNN_PAGE },
+  page: SKNN_PAGE,
+  package: {
+    version: '3', acrBuild: '26756580',
+    zip: { name: 'OLECKO.zip', size: 2400611699, sha256: '348cbbca0b238deabef059409d0f50bfbe81af1a2338329eb6eeb9610bce4efb', page: SKNN_PAGE },
+    files: [
+      { name: 'zz_acrxs_s_acrxslb00_rp24v10_P.pak', size: 347, sha256: SKNN_PAK },
+      { name: 'zz_acrxs_s_acrxslb00_rp24v10_P.ucas', size: 4733445372, sha256: '97d594fb366d331cda299cba2daa78a7f3f5b17aa41e42bd4e41b37a6126a789' },
+      { name: 'zz_acrxs_s_acrxslb00_rp24v10_P.utoc', size: 1309630, sha256: 'a3eb94ac0a9b143a6573ae0490e21d5ab208c52b712e957ff201c01abdb95a94' },
+      { name: 'zz_acrxs_s_acrxslb00_pilot_P.pak', size: 347, sha256: SKNN_PAK },
+      { name: 'zz_acrxs_s_acrxslb00_pilot_P.ucas', size: 19748, sha256: '10f17a78df55a28b69e7972193c87d8cd47451e21242088b7e234e58714201e9' },
+      { name: 'zz_acrxs_s_acrxslb00_pilot_P.utoc', size: 488, sha256: '431fdf0d21bed490b2a7fd83d5dcc35f19d30e827645cbff965d83ff33565d3d' },
+      { name: 'zz_acrxs_registry_acrxslb00_P.pak', size: 347, sha256: SKNN_PAK },
+      { name: 'zz_acrxs_registry_acrxslb00_P.ucas', size: 683364, sha256: '9aed479410edc503edcd856b4dddc8a78873167912d50109110fe290670dbab1' },
+      { name: 'zz_acrxs_registry_acrxslb00_P.utoc', size: 1316, sha256: '4f0a0e7d59d7962f18dac452e9d5fa74cd3c8dfe0dd99e7ed1ad9a480c6fc480' },
+    ],
+  },
+};
+
 // Marcin Steblej's stages in Poland (22 Dec 2026, the user: "add them to the installer ... with pictures and credit"), shared
 // as .tcacr files (TreCorsa's, a zip with the stage in the open acrxs/stage-ir format) in a .rar on MEGA. MEGA downloads in
 // the browser only: INSTALL opens the page, the app finds the .rar, and makes the stage on the player's PC from it and their
@@ -867,6 +917,12 @@ const STEBLEJ_ITEMS = [
   steblej('goworow-snow', 'Goworów Snow', '14.4', 'Snow', 'The road of Goworów in winter: snow on the road, snow banks beside it, and '
     + 'pace notes.', 'AcrXsSx31x31acf99c', { name: 'acrp_goworow_acr_snow_t (1).rar', size: 788818998,
     sha256: '53cbadddfa8a9ded14e71ce660bb486cc09d9f064b7688c51e466e154a1b3bdc' }, 'yOoDGZ4K#l-y711PPtAKV50FcDKVta5oUiI3KLTOW9XTtpxDAgwI', TCACR_FILE_APP),
+  // (23 Dec 2026, the user: "the same as others from poland made by Marci"; a .rar as Goworów Snow's. Its name and country in
+  // the game's menu from the app after 0.2.28, tcstage.CATALOGUE: before, the file's own, "ACRP Jaszkowa REV ACR". Not in
+  // events until its route is in: routes come from the built stage or a driven run)
+  steblej('jaszkowa', 'Jaszkowa Reverse', '15.3', 'Tarmac', 'Tarmac at Jaszkowa, driven the other way: fields, wooden houses and '
+    + 'crowds by the road, with pace notes.', 'AcrXsZr31xef05c233', { name: 'acrp_jaszkowa_rev_acr (1).rar', size: 856318691,
+    sha256: '364b07cc06c32f98819ab75fd44c71b57759827a34520f2537100cafc0f82d89' }, 'uaohVQwJ#4jydgrGb1sed2VfthU6tHqUMxV_xHrCJRPt3dnVDHp0'),
 ];
 
 // X7R1's Ford Puma Rally1 (patreon.com/X7R1; the user, 23 Dec 2026: "Integrate to the launcher"): plain game packages,
@@ -1006,6 +1062,7 @@ export const COMMUNITY = [
       ...BALTI_ITEMS,
       LARI_LAUKAA,
       ...STEBLEJ_ITEMS,
+      SKNN_SZUTER,
       SANDO_CHILE_BIOBIO,
       ...WRCG_ITEMS,
     ],

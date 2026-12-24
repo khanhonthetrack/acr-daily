@@ -144,10 +144,10 @@ test('other tools\' stages: Lousã to an app that installs it (0.1.6 on), WRC Ge
   assert.deepEqual(ids(catalog('')), ['acrdaily-london']);                      // (an app that doesn't say its version)
   assert.deepEqual(ids(catalog('', { app: '0.1.5' })), ['acrdaily-london']);
   const testIds = ids(catalog('', { test: true }));
-  assert.deepEqual(testIds.slice(0, 13), ['acrdaily-london', 'hattori-lousa', 'oxmod-thierache-s1', 'oxmod-chemin-erables',
+  assert.deepEqual(testIds.slice(0, 15), ['acrdaily-london', 'hattori-lousa', 'oxmod-thierache-s1', 'oxmod-chemin-erables',
     'palahi-tossa', 'neyte-rallye-du-touquet', 'seby31-crequy',
-    'acrp-goworow', 'acrp-spalona', 'acrp-spalona-1983', 'acrp-goworow-gravel', 'acrp-goworow-snow', 'wrcg-es-ss1']);
-  assert.equal(testIds.length, 34);
+    'acrp-goworow', 'acrp-spalona', 'acrp-spalona-1983', 'acrp-goworow-gravel', 'acrp-goworow-snow', 'acrp-jaszkowa', 'sknn-rp24-szuter', 'wrcg-es-ss1']);
+  assert.equal(testIds.length, 36);
   for (const app of ['0.1.6', '0.1.7', '0.2.0']) {
     assert.deepEqual(ids(catalog('', { app })), ['acrdaily-london', 'hattori-lousa']);
   }
@@ -338,9 +338,10 @@ test('Sando Rally\'s Chile BioBio: the official download, installed by its own m
 
 test('Marcin Steblej\'s stages (22 Dec 2026): .tcacr files from their MEGA, made on the PC, credited, in events', () => {
   const of = (app) => catalog('', { app }).categories[0].items.filter((it) => it.group === 'tcacr'), ours = of('0.2.27');
-  assert.deepEqual(ours.map((it) => it.name), ['Goworów', 'Spalona', 'Spalona 1983', 'Goworów Gravel', 'Goworów Snow']);
-  // (Goworów Gravel's download is the .tcacr itself, which 0.2.26 can't put in; it doesn't know Goworów Snow's name)
-  assert.deepEqual(of('0.2.26').map((it) => it.name), ['Goworów', 'Spalona', 'Spalona 1983']);
+  assert.deepEqual(ours.map((it) => it.name), ['Goworów', 'Spalona', 'Spalona 1983', 'Goworów Gravel', 'Goworów Snow', 'Jaszkowa Reverse']);
+  // (Goworów Gravel's download is the .tcacr itself, which 0.2.26 can't put in; it doesn't know Goworów Snow's name;
+  // Jaszkowa Reverse, a .rar as the first three: from 0.2.26, its name in the game's menu the file's own until the app after 0.2.28)
+  assert.deepEqual(of('0.2.26').map((it) => it.name), ['Goworów', 'Spalona', 'Spalona 1983', 'Jaszkowa Reverse']);
   assert.ok(!catalog('', { app: '0.2.25' }).categories[0].items.some((it) => it.group === 'tcacr'), 'an app that can\'t build them');
   for (const it of ours) {
     const p = it.package;
@@ -351,4 +352,27 @@ test('Marcin Steblej\'s stages (22 Dec 2026): .tcacr files from their MEGA, made
     assert.match(it.credits, /Marcin Steblej/);
     assert.ok(COMMUNITY_EVENT_GROUPS.includes(it.group));
   }
+});
+
+test("SKNN's RP24 Szuter (24 Dec 2026): a zip on Google Drive, found in the downloads; from the app that keeps it apart from London", () => {
+  const find = (app) => catalog('', { app }).categories[0].items.find((it) => it.id === 'sknn-rp24-szuter');
+  assert.equal(find('0.2.28'), undefined, 'an app that takes its zz_acrxs_ files for London\'s');
+  const it = find('0.2.29');
+  assert.ok(it);
+  assert.deepEqual([it.name, it.author, it.surface, it.group, it.stages[0].stageId], ['RP24 Szuter', 'SKNN', 'Gravel', 'sknn', 'AcrXsLB00FullForward']);
+  const p = it.package;
+  assert.ok(p.zip.page.startsWith('https://drive.google.com/file/d/') && !p.zip.url, 'opened in the browser: Drive asks first');
+  assert.match(p.zip.sha256, /^[0-9a-f]{64}$/);
+  assert.equal(p.files.length, 9);
+  for (const f of p.files) {
+    assert.match(f.name, /^zz_acrxs_(s_acrxslb00_(rp24v10|pilot)|registry_acrxslb00)_P\.(pak|ucas|utoc)$/);
+    assert.match(f.sha256, /^[0-9a-f]{64}$/);
+    assert.ok(f.size > 0);
+  }
+  assert.match(it.credits, /SKNN/);
+  // (in events from the app whose one stage list opens it to the Rally Weekend, stagelist.OPEN: the same 0.2.29)
+  const own = COMMUNITY[0].items.find((x) => x.id === 'sknn-rp24-szuter');     // (the server's own: eventsApp isn't sent)
+  assert.equal(own.eventsApp, '0.2.29');
+  assert.ok(COMMUNITY_EVENT_GROUPS.includes('sknn'));
+  assert.doesNotMatch(it.description, /Free Practice/);
 });
