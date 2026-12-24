@@ -78,6 +78,7 @@ RALLY_ALIAS = {'sweden': 'sweden-3', 'finland': 'balti-ouninpohja', 'world:-finl
 STAGE_PHOTOS = (('RSFafeFade', 'balti-fafe'), ('RSOuninpohjaFade', 'balti-ouninpohja'), ('RsgLaukaa', 'lari-laukaa'),
                 ('AcrXsVt99', 'acrp-goworow'), ('AcrXsVp53', 'acrp-spalona'), ('AcrXsYf39', 'acrp-spalona-1983'),
                 ('AcrXsLf27', 'acrp-goworow-gravel'), ('AcrXsSx31', 'acrp-goworow-snow'), ('AcrXsZr31', 'acrp-jaszkowa'),
+                ('AcrXsLB00', 'community'),               # (SKNN's RP24 Szuter: no picture of its own yet, as its card)
                 # (Neyte's pack: the new versions first, their ids start as the old ones')
                 ('FrencqWidehemV2', 'neyte-rallye-du-touquet'), ('CamiersLongvilliersSisteron', 'neyte-camiers-longvilliers-2'),
                 ('BernieullesRollezV2', 'neyte-bernieulles-rollez-2'), ('VerlincthunHalinghen', 'neyte-verlincthun-halinghen'),
