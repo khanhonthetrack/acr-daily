@@ -334,6 +334,17 @@ class Lessons(unittest.TestCase):
             ls.feed('[UZUQS] MENU open (from driving)\n' + out)
             self.assertFalse(ls.menu, out)
 
+    def test_backed_up_and_counted_again(self):
+        """0.9.6 (uzu, 24 Dec 2026): behind the start before crossing it, the count again, no "ended" between."""
+        ls = school.Lessons()
+        ls.feed('[UZUQS] SCHOOL T1 count (20 cones laid)\n[UZUQS] SCHOOL T1 released, the count runs; the clock waits for the start line\n'
+                '[UZUQS] SCHOOL T1 backed 0.62 m behind the start: the count again\n')
+        self.assertEqual(ls.lesson, 'T1', 'still in it')
+        ls.feed('[UZUQS] SCHOOL T1 count (20 cones laid)\n')
+        self.assertEqual(ls.lesson, 'T1')
+        ls.feed('[UZUQS] SCHOOL T1 ended (left)\n')
+        self.assertIsNone(ls.lesson)
+
     def test_its_briefing_replay(self):
         """uzu, 19 Dec 2026: picking a lesson plays a replay before its count; our props go for it too."""
         ls = school.Lessons()

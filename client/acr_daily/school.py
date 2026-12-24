@@ -55,10 +55,14 @@ LEVEL = 'AcrXsUzuSchool'
 # (0.9.5, uzu 22 Dec 2026: the game's off-track cut and wrong-way / height respawn, and the camera round the car at the
 # start, were off on every stage with the school installed, the dailies' too, since 0.9.0: now in the school only. Made
 # as 0.9.4 was, from uzu's 5 changed files)
-PACKAGE = {'version': '0.9.5', 'file': 'SapporoTeineRallySchool-0.9.5-acrdaily.zip', 'size': 547732346,
-           'sha256': '72e4a6e57e60a036d1cb61872ef6031dae70f79d973e40ac9298485538ba3116',
-           'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/school-0.9.5/'
-                  'SapporoTeineRallySchool-0.9.5-acrdaily.zip'}
+# (0.9.6, uzu 24 Dec 2026: the snow lessons' tyres right with a stage mod that brings its own database, no run-up from
+# behind the start, a fairer off-road rule, fences felt better. Made the same way, from 0.9.5 and uzu's 15 changed files,
+# all 580 checked against 0.9.6's school.json. After backing up the count begins again: a second "count (...)" line with no
+# "ended" between: the lesson goes on, as Lessons reads it)
+PACKAGE = {'version': '0.9.6', 'file': 'SapporoTeineRallySchool-0.9.6-acrdaily.zip', 'size': 547738705,
+           'sha256': '1b1c81afead7408e9ce7991b5029f5bbc11b2a4fc26795867c4f6562bf9bd0d1',
+           'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/school-0.9.6/'
+                  'SapporoTeineRallySchool-0.9.6-acrdaily.zip'}
 SCRIPT = 'school-install.ps1'
 RECORD = 'SapporoTeineRallySchool.install.json'      # (in ~mods: what the script put in, with each file's SHA-256)
 PLAIN = 'zz_acrxs_registry_P'                        # (the kit's name for a stage list: London's too)

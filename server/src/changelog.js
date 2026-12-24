@@ -82,6 +82,9 @@ export const CHANGELOG = [
       FIX(N_("REPLAYS and TV: no more stutter on the cockpit, in-car and passenger cameras. The game's co-driver no longer tries to call the notes of the car you watch.")),
       FIX(N_("Sign in with Steam on networks that block the app's server address: the app switches to acrdaily.com by itself.")),
       BETTER(N_("Jaszkowa Reverse shows under its own name, and under Poland, in the game's menus.")),
+      BETTER(N_("DOWNLOADS: SAPPORO TEINE RALLY SCHOOL 0.9.6 by Uzu Rally Lab: the right tyres in the snow, a fairer off-road rule, no run-up before the start.")),
+      FIX(N_("The Japanese co-drivers are heard with car mods installed too: update the Japanese Language Pack (0.10.1) in DOWNLOADS › COMMENTARY.")),
+      FIX(N_("Mods that bring sounds or names of their own work side by side: ACR Daily puts their lists together, as it does for cars and stages.")),
     ],
   },
   {

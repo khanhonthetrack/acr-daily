@@ -163,6 +163,8 @@ def others(game, notes=None, items=()):
             rows['added:' + ident] = {'key': 'added:' + ident, 'name': r['name'], 'folder': community.mods_dir(game), 'stems': [], 'size': 0,
                                       'state': BAD, 'why': _('Its files are gone from the game.'), 'added': ident}
     lists = {stagelist._CHUNKS[t] for t in stagelist.TABLES}      # (the stage list's: put together, no clash)
+    if stagelist.supported(game):
+        lists |= carlist.SHARED_IDS                               # (the sound banks and the names: carlist.py's)
     ks = sorted(holds)
     for i, a in enumerate(ks):
         for b in ks[i + 1:]:
