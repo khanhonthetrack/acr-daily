@@ -34,7 +34,7 @@ import webbrowser
 from tkinter import messagebox, ttk
 
 from . import (carlist, community, liveries, photos, rallyweekend, saveslot, settings, stagecalendars, stageexport, stagelist,
-               stageswitch, tcstage, tiles)
+               stageswitch, setupprogress, tcstage, tiles)
 from .i18n import N_, _, n_
 
 CATEGORIES = (('tracks', _('TRACKS')), ('cars', _('CARS')), ('liveries', _('LIVERIES')))
@@ -1027,7 +1027,7 @@ class CommunityUI:
         except Exception:
             pass
         try:                                        # (up until the game is back: installprogress.py)
-            self._progress().show(what='', step=_('Closing Assetto Corsa Rally…'), frac=None)
+            self._progress().show(what='', step=_('Closing Assetto Corsa Rally…'), clock='close')
         except tk.TclError:
             pass
         quit_game(self)
@@ -2254,7 +2254,7 @@ class CommunityUI:
         p = getattr(self, '_install_progress', None)
         if getattr(self, '_lists_busy', False) and waited < self.LISTS_WAIT_S:
             if p is not None and p.shown and waited == 0:
-                p.show(step=_('Making the stage list for all your stages…'), frac=None)
+                p.show(step=_('Making the stage list for all your stages…'), job=setupprogress.current())
             self.root.after(500, lambda: self._launch_game_after_lists(waited + 0.5))
             return
         try:
@@ -2351,10 +2351,12 @@ class CommunityUI:
             if (tables_due or gone or relist) and not community.game_running():
                 self._lists_busy = True
                 self._school_relist = False
+                job = setupprogress.job(['tables']).begin()
 
                 def tables():
                     try:
-                        remix.refresh_tables(game, force=True)
+                        with job:
+                            remix.refresh_tables(game, force=True)
                     finally:
                         self._lists_busy = False
                 threading.Thread(target=tables, daemon=True).start()
@@ -2387,8 +2389,15 @@ class CommunityUI:
         self._lists_busy = True
         self._school_relist = False
         ui, failed = _c().ui, []
+        cals = [k for k in stagecalendars.PACKS if cal_due(k)]
+        # (how far it is: the progress windows and DOWNLOADS, setupprogress.py)
+        job = setupprogress.job((['cars'] if cars_due else []) + (['calendars'] * len(cals) + ['list', 'tables'] if stages_due else [])).begin()
 
         def go():
+            with job:
+                work()
+
+        def work():
             try:
                 if cars_due:
                     self._cars_failed = False
@@ -2409,6 +2418,8 @@ class CommunityUI:
                     community.repair_renamed(game, broken)
                 for k in stagecalendars.PACKS:
                     if cal_due(k):
+                        if k in cals:
+                            job.step(int(bool(cars_due)) + cals.index(k))
                         try:
                             stagecalendars.build(game, tool, kind=k)
                         except stagecalendars.CalendarError as e:
@@ -2420,7 +2431,7 @@ class CommunityUI:
                 made = False                            # (our list made from the sets as they are now)
                 for _pass in range(3):
                     try:
-                        stagelist.build(game, tool)
+                        stagelist.build(game, tool, tell=lambda f: job.tell('list', f))
                     except stagelist.ListError as e:
                         if e.kind != 'running':                 # (the game started meanwhile: made once it is closed)
                             failed.append(e)
@@ -2438,6 +2449,7 @@ class CommunityUI:
                 # or a set just put in or taken out wasn't in the game's menu until the next remixed stage; made from
                 # the same sets, the list stays theirs: stagelist.resign)
                 if not community.game_running():
+                    job.tell('tables')
                     if remix.refresh_tables(game, force=tables_due or relist) and made:
                         try:
                             stagelist.resign(game)

@@ -480,7 +480,7 @@ class ScrollArea:
         self.outer = tk.Frame(parent, bg=bg)
         # (asks for little height: it takes the place it is packed into, so a page in a scrolling view doesn't scroll twice)
         self.cv = tk.Canvas(self.outer, bg=bg, highlightthickness=0, bd=0, yscrollincrement=20, height=40)
-        self.bar = tk.Canvas(self.outer, width=6, bg=bg, highlightthickness=0, bd=0)
+        self.bar = tk.Canvas(self.outer, width=12, bg=bg, highlightthickness=0, bd=0, cursor='hand2')
         self.inner = tk.Frame(self.cv, bg=bg)
         self._win = self.cv.create_window(0, 0, window=self.inner, anchor='nw')
         self.cv.pack(side='left', fill='both', expand=True)
@@ -488,6 +488,14 @@ class ScrollArea:
         self.cv.bind('<Configure>', lambda e: (self.cv.itemconfigure(self._win, width=e.width), self._sized()))
         self.cv.configure(yscrollcommand=self._moved)
         self.bar.bind('<Configure>', lambda _e: self._moved(*self.cv.yview()))   # (shown: where the page is, drawn)
+        # (dragged by its handle, a click over or under it a page up or down: a player whose wheel didn't scroll DOWNLOADS
+        # had nothing else to scroll it with, Woldy4 on Discord, 24 Dec 2026)
+        self._grip, self._over = None, False
+        self.bar.bind('<Button-1>', self._bar_press)
+        self.bar.bind('<B1-Motion>', self._bar_drag)
+        self.bar.bind('<ButtonRelease-1>', self._bar_release)
+        for seq, over in (('<Enter>', True), ('<Leave>', False)):
+            self.bar.bind(seq, lambda _e, over=over: self._bar_over(over))
         ScrollArea._areas[str(self.cv)] = self
         self.cv.bind('<Destroy>', lambda _e: ScrollArea._areas.pop(str(self.cv), None), add='+')
         self._seen = None
@@ -526,7 +534,7 @@ class ScrollArea:
         self.cv.configure(scrollregion=(0, 0, self.inner.winfo_reqwidth(), max(need, have) if self.fill else need))
         more = need > have > 1
         if more and not self.bar.winfo_manager():
-            self.bar.pack(side='right', fill='y', padx=(0, 4))
+            self.bar.pack(side='right', fill='y')
         elif not more and self.bar.winfo_manager():
             self.bar.pack_forget()
             self.cv.yview_moveto(0)
@@ -565,6 +573,28 @@ class ScrollArea:
             area.cv.yview_scroll(ScrollArea._steps(e) * 3, 'units')
         return None
 
+    @staticmethod
+    def in_front(root):
+        """The area Page Up / Page Down are for: the nearest under the mouse, else the tallest one on the screen with more to
+        show and nothing over it (DOWNLOADS over the app's own view), or None."""
+        try:
+            area = ScrollArea.area_at(root.winfo_containing(*root.winfo_pointerxy()))
+        except (tk.TclError, KeyError):
+            area = None
+        if area is not None:
+            return area
+        found = []
+        for a in list(ScrollArea._areas.values()):
+            try:
+                if a.cv.winfo_toplevel() is not root or not a.cv.winfo_viewable() or not a.more():
+                    continue
+                w = root.winfo_containing(a.cv.winfo_rootx() + a.cv.winfo_width() // 2, a.cv.winfo_rooty() + a.cv.winfo_height() // 2)
+                if w is not None and ScrollArea.area_at(w) is a:
+                    found.append((a.cv.winfo_height(), id(a), a))
+            except (tk.TclError, KeyError):
+                pass
+        return max(found)[2] if found else None
+
     def page(self, n):
         """Page Up (-1) / Page Down (1), when there is more."""
         if self.more():
@@ -586,10 +616,51 @@ class ScrollArea:
         elif bottom > last:
             self.cv.yview_moveto(max(0.0, (bottom - (last - first)) / total))
 
+    HANDLE_MIN = 28                   # the bar's handle, at least this tall (a long page's could not be caught)
+
+    def _handle(self, first=None, last=None):
+        """The bar's handle: (its top, its bottom, the bar's height) in pixels."""
+        if first is None:
+            first, last = self.cv.yview()
+        h, first, last = self.bar.winfo_height(), float(first), float(last)
+        tall = min(h, max(self.HANDLE_MIN, (last - first) * h))
+        rest = 1 - (last - first)
+        top = (first / rest if rest > 0 else 0.0) * (h - tall)
+        return top, top + tall, h
+
     def _moved(self, first, last):
         self.bar.delete('all')
-        h = self.bar.winfo_height()
-        self.bar.create_rectangle(1, float(first) * h, 5, float(last) * h, fill='#3A3A42', outline='')
+        top, bottom, _h = self._handle(first, last)
+        self.bar.create_rectangle(3, top, 9, bottom, fill='#5A5A64' if self._over or self._grip is not None else '#3A3A42',
+                                  outline='')
+
+    def _bar_over(self, over):
+        self._over = over
+        self._moved(*self.cv.yview())
+
+    def _bar_press(self, e):
+        top, bottom, _h = self._handle()
+        if top <= e.y <= bottom:
+            self._grip = e.y - top
+            self._bar_over(True)
+        else:
+            self.page(-1 if e.y < top else 1)
+        return 'break'
+
+    def _bar_drag(self, e):
+        if self._grip is None:
+            return 'break'
+        top, bottom, h = self._handle()
+        first, last = self.cv.yview()
+        room = h - (bottom - top)
+        if room > 0:
+            self.cv.yview_moveto(max(0.0, min(1.0, (e.y - self._grip) / room)) * (1 - (last - first)))
+        return 'break'
+
+    def _bar_release(self, e):
+        self._grip = None
+        self._bar_over(0 <= e.x < self.bar.winfo_width() and 0 <= e.y < self.bar.winfo_height())
+        return 'break'
 
     def top(self):
         self.cv.yview_moveto(0)

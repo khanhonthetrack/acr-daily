@@ -1,0 +1,163 @@
+"""How far a long set-up of the game is, in %, for the windows up while the game is closed for it (restartwin.py,
+installprogress.py) and DOWNLOADS: remixed and licence stages put in, the one stage list of every set made (stagelist.py),
+ACR Remixer's menu tables. The user, 24 Dec 2026: "it should show progress (in %) instead of just moving bar and time
+elapsed. E.g. for community showcase I spent 10 minutes ... with no indication how long left".
+
+A job is a list of steps, each as long as it took on this PC the last time (TOOK, before that a guess). A step that can say
+how far it is does (at); one that can't (another program at work, the game starting) goes by the clock, slower and slower
+towards its end: it never says done before it is. The whole never goes back.
+"""
+import json
+import math
+import os
+import threading
+import time
+
+from . import settings
+
+TOOK = 'setup-times.json'
+# (seconds, before this PC's own are known)
+GUESS = {'close': 15, 'setup': 8, 'start': 25, 'back': 45, 'install': 60, 'copy': 30, 'list': 90, 'tables': 40, 'cars': 40, 'calendars': 30}
+_lock = threading.RLock()
+_jobs = []                                           # the ones going on, the last started last
+_took = None
+
+
+def _times():
+    global _took
+    if _took is None:
+        try:
+            with open(os.path.join(settings.DIR, TOOK), encoding='utf-8') as f:
+                got = json.load(f)
+            _took = {k: float(v) for k, v in got.items() if k in GUESS and 0 < float(v) < 7200}
+        except (OSError, ValueError, TypeError, AttributeError):
+            _took = {}
+    return _took
+
+
+def usual(key):
+    """How long a step takes on this PC (s): as the last time."""
+    with _lock:
+        return max(1.0, _times().get(key) or GUESS.get(key, 30))
+
+
+def took(key, seconds):
+    """A step done, and how long it took: the next one's guess."""
+    if key not in GUESS or not 0.5 <= seconds < 7200:
+        return
+    with _lock:
+        t = _times()
+        t[key] = round(seconds, 1)
+        path = os.path.join(settings.DIR, TOOK)
+        try:
+            with open(path + '.tmp', 'w', encoding='utf-8') as f:
+                json.dump(t, f)
+            os.replace(path + '.tmp', path)
+        except OSError:
+            pass
+
+
+def by_clock(seconds, of):
+    """0..1 for a step that can't say how far it is, `seconds` into one that takes `of`: even up to 80%, then ever slower."""
+    x = max(0.0, seconds) / max(1.0, of)
+    return x if x <= 0.8 else 1 - 0.2 * math.exp(-(x - 0.8) / 0.2)
+
+
+class Job:
+    """steps: their keys (GUESS), in order. Used as a context (`with setupprogress.job(...) as j`): over when it is left."""
+
+    def __init__(self, steps, now=time.monotonic):
+        self.keys, self.now = list(steps), now
+        self.est = [usual(k) for k in self.keys]
+        self.i, self.since, self.f, self.top = 0, now(), None, 0.0
+
+    def step(self, i):
+        """Step i under way (the ones before it done)."""
+        with _lock:
+            if not self.i < i < len(self.keys):
+                return
+            if i == self.i + 1:
+                took(self.keys[self.i], self.now() - self.since)
+            self.i, self.since, self.f = i, self.now(), None
+
+    def tell(self, key, f=None):
+        """The step `key` (this one, or the next of that name) is under way, f (0..1) of it done (None: by the clock)."""
+        with _lock:
+            i = next((n for n in range(self.i, len(self.keys)) if self.keys[n] == key), None)
+            if i is None:
+                return
+            self.step(i)
+            if f is not None:
+                self.f = min(1.0, max(0.0, float(f)))
+
+    def share(self, f, n):
+        """The first n steps together f done (0..1): stages copied one after another."""
+        with _lock:
+            at = min(n, int(f * n + 1e-6))
+            self.step(at)
+            if at < n:
+                self.f = f * n - at
+
+    def fraction(self):
+        with _lock:
+            if not self.keys:
+                return 0.0
+            f = self.f if self.f is not None else by_clock(self.now() - self.since, self.est[self.i])
+            self.top = max(self.top, (sum(self.est[:self.i]) + self.est[self.i] * f) / sum(self.est))
+            return min(0.99, self.top)
+
+    def left(self):
+        """Seconds still to go, about."""
+        with _lock:
+            if not self.keys:
+                return 0.0
+            t, est = self.now() - self.since, self.est[self.i]
+            if self.f is not None and self.f >= 0.1 and t > 3:      # (as fast as it goes now, not as the last time)
+                here = t * (1 - self.f) / self.f
+            else:
+                here = est * (1 - (self.f if self.f is not None else by_clock(t, est)))
+            return here + sum(self.est[self.i + 1:])
+
+    def begin(self):
+        """Going on from now (current())."""
+        with _lock:
+            if self not in _jobs:
+                _jobs.append(self)
+        return self
+
+    __enter__ = begin
+
+    def __exit__(self, kind, _e, _tb):
+        with _lock:
+            if self in _jobs:
+                _jobs.remove(self)
+            if kind is None and self.keys:
+                took(self.keys[self.i], self.now() - self.since)
+
+
+def job(steps, **k):
+    return Job(steps, **k)
+
+
+def current():
+    """The job going on (the last one started), or None."""
+    with _lock:
+        return _jobs[-1] if _jobs else None
+
+
+class Phases:
+    """A job's own count of its work in phases, each a share of the whole: phase(upto, n) then done() n times. tell(0..1)."""
+
+    def __init__(self, tell):
+        self.tell, self.lo, self.hi, self.n, self.k, self.lock = tell, 0.0, 0.0, 1, 0, threading.Lock()
+
+    def phase(self, upto, n):
+        with self.lock:
+            self.lo, self.hi, self.n, self.k = self.hi, upto, max(1, n), 0
+
+    def done(self):
+        with self.lock:
+            self.k += 1
+            f = self.lo + (self.hi - self.lo) * min(1.0, self.k / self.n)
+        if self.tell:
+            self.tell(f)

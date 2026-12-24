@@ -77,10 +77,14 @@ export const CHANGELOG = [
   {
     version: '0.2.29', date: '2026-12-24', title: N_("RP24 Szuter, and smoother replays from inside the car"), photo: 'replay',
     changes: [
+      NOTE(N_("Ghost cars are now ON for everyone: the drivers on your stage show as cars in the game. Don't want them, or fewer FPS? SETTINGS › Ghost cars turns them off.")),
       NEW(N_("DOWNLOADS › TRACKS: RP24 Szuter by SKNN, Masuria gravel ending with Rally Poland 2024's Olecko stage. Rally Weekend and events too.")),
       FIX(N_("REPLAYS and TV: no more stutter on the cockpit, in-car and passenger cameras. The game's co-driver no longer tries to call the notes of the car you watch.")),
       FIX(N_("Sign in with Steam on networks that block the app's server address: the app switches to acrdaily.com by itself.")),
       BETTER(N_("Jaszkowa Reverse shows under its own name, and under Poland, in the game's menus.")),
+      BETTER(N_("Setting up the game now shows its progress in % and about how long is left.")),
+      NEW(N_("WHAT'S NEW has a Previously button: a list of every version before, each with its own page. In the game's SETTINGS too.")),
+      FIX(N_("DOWNLOADS: the scrollbar can be dragged with the mouse, and Page Up and Page Down work. The same drive is no longer listed twice.")),
     ],
   },
   {

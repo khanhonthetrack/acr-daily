@@ -220,6 +220,15 @@ class CameraKeySettings(unittest.TestCase):
         # (real cars on: the app puts the game mod in itself)
         self.assertEqual((cfg['on'], cfg['adjust'], cfg['follow'], cfg['ingame']), (True, {}, True, True))
 
+    def test_on_for_everyone_once_then_as_the_player_leaves_them(self):
+        """0.2.29 (the user, 24 Dec 2026: "ghosts are on by default"): an old "off" was the default, not a choice."""
+        from acr_daily import ghostui
+        self.assertTrue(ghostui.config({})['on'])
+        s = {'ghostCars': {'on': False, 'view': 'helmet'}}
+        self.assertTrue(ghostui.config(s)['on'])
+        ghostui.config(s)['on'] = False                                 # (SETTINGS: switched off)
+        self.assertFalse(ghostui.config(s)['on'])
+
     def test_the_cars_class_for_the_mod(self):
         self.assertEqual(gc.car_class('Hyundai i20N Rally2'),
                          '/Game/Data/Vehicles/HyundaiI20NRally2/BC_HyundaiI20NRally2.BC_HyundaiI20NRally2_C')

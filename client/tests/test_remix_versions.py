@@ -119,7 +119,7 @@ class Relist(unittest.TestCase):
         from acr_daily import stagelist
         calls = []
 
-        def build(game):
+        def build(game, tell=None):
             calls.append('build')
             if fail:
                 raise stagelist.ListError('build', 'no')

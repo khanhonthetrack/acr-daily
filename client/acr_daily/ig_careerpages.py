@@ -1993,7 +1993,7 @@ def click(ig, action, arg):
             def table():
                 ig_packs.opened(ig, m, ((cr.data or {}).get('store') or {}).get('last'))
             ig.ask(_('OPEN A PACK'), [_('A %s pack for %s?') % (p['name'].lower(), eur(p['price']))],
-                   _('OPEN'), lambda: cr.act('pack', {'pack': arg}, '', table))
+                   _('OPEN IT'), lambda: cr.act('pack', {'pack': arg}, '', table))
     elif action in ('tear', 'turn', 'skipwalk', 'packsound', 'packdone'):
         ig_packs.click(ig, m, d.get('store') or {}, action, arg)
         cr.msg = ''

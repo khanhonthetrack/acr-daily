@@ -168,7 +168,10 @@ class Downloads:
             miss = a._list_missing(it)                   # (an overtake.gg set the game's Rally Weekend hasn't yet)
             if miss is not None:
                 if getattr(a, '_lists_tools_busy', False) or getattr(a, '_lists_busy', False):
-                    return {'state': 'busy', 'words': _('Installed') + '  ·  ' + miss}
+                    job = setupprogress.current() if getattr(a, '_lists_busy', False) else None
+                    f = job.fraction() if job is not None else None
+                    return {'state': 'busy', 'words': _('Installed') + '  ·  ' + miss + (' %d%%' % int(f * 100) if f is not None else ''),
+                            'frac': f}
                 return {'state': 'failed', 'remove': True, 'button': _('TRY AGAIN'), 'listfix': True, 'dot': 'bad',
                         'words': _('Installed, but not in the game yet.') + '  ' + (
                             miss or _('Close Assetto Corsa Rally: ACR Daily then adds it to the game.'))}
@@ -721,7 +724,7 @@ class DownloadsPage:
         where.pack(side='bottom', fill='x', padx=28, pady=(10, 0))
         self.change = launcher._button(where, _('CHANGE FOLDER'), self.change_folder, size=10)
         self.change.pack(side='right', padx=(8, 0))
-        launcher._button(where, _('OPEN'), self.open_folder, size=10).pack(side='right', padx=(12, 0))
+        launcher._button(where, _('OPEN FOLDER'), self.open_folder, size=10).pack(side='right', padx=(12, 0))
         # (and where what's installed is: the game's own folder; a player who moved the downloads off a full C: found
         # the community folder empty and asked where the tracks were, #160)
         self.open_game = launcher._button(where, _('OPEN GAME FOLDER'), self.open_game_folder, size=10)
@@ -1276,6 +1279,7 @@ class DownloadsPage:
         out = []
         for path in (self.app._community_game, dlfolder.root()):
             drive = os.path.splitdrive(os.path.abspath(path))[0] if path else ''
+            drive = drive.upper()                            # (c: and C: are one: listed twice, Woldy4, 24 Dec 2026)
             if drive and drive not in [d for d, _n in out]:
                 try:
                     out.append((drive, shutil.disk_usage(drive + os.sep).free))

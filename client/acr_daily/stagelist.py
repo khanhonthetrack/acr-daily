@@ -35,6 +35,7 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 
 from . import dlfolder, settings
+from .setupprogress import Phases
 
 NAME = 'zz_acrdaily_stagelist_999_P'
 # Our list's names before (made again under NAME, the old copies taken out: remove). _9_P tied with ACR Remixer's own
@@ -892,12 +893,17 @@ def _swap(out, mods, work):
         raise
 
 
-def build(game, tool=None, run=None):
+def build(game, tool=None, run=None, tell=None):
     """The list made for the sets in the game now and put in ~mods (None: fewer than two sets, and any list of ours
     taken out). -> {set: number of rows it brought}. Raises ListError ('tools', 'build'): then no list of ours is
-    left in the game, save one made from these very sets before (still right: a forced remake that failed)."""
-    run = run or _run
-    if run is _run and _game_running():                  # (never under a running game: it read the old list as it
+    left in the game, save one made from these very sets before (still right: a forced remake that failed).
+    tell(0..1): how far it is (its programs' runs counted, setupprogress.Phases)."""
+    real, tool_run, ph = run is None or run is _run, run or _run, Phases(tell)
+
+    def run(args, what):
+        tool_run(args, what)
+        ph.done()
+    if real and _game_running():                  # (never under a running game: it read the old list as it
         raise ListError('running', 'the game is running')   # started, and runs with it; the tests' run fakes skip this)
     found = carriers(game)                               # (never ours: the sets' copies are read as they are)
     same = present(game) and not stale(game)
@@ -917,6 +923,7 @@ def build(game, tool=None, run=None):
         stock = _stock(game)
         if not stock:
             raise ListError('build', "the game's stage list isn't where it should be")
+        ph.phase(0.35, (1 + len(found)) * len(FILTERS))
         _read(t, run, game, stock, os.path.join(work, 'stock'))
         legacy, left, converted = [], {}, set()
         found = _listed(found)                           # (ACR Remixer's above ours: left out, remixer_above)
@@ -981,9 +988,12 @@ def build(game, tool=None, run=None):
 
         # every set's tables read first: one that can't be is left out whole, the others go on
         bases, copies = {}, {}
-        ahead([(root, table, 'c%d-%d-0' % (i, k)) for i, (_w, root, _r) in enumerate(legacy) for k, table in enumerate(TABLES)]
-              + [(os.path.join(work, 'stock'), table, 'stock-%d' % k) for k, table in enumerate(TABLES)
-                 if any(table in have for _s, have in found)])
+        jobs = [(root, table, 'c%d-%d-0' % (i, k)) for i, (_w, root, _r) in enumerate(legacy) for k, table in enumerate(TABLES)] \
+            + [(os.path.join(work, 'stock'), table, 'stock-%d' % k) for k, table in enumerate(TABLES)
+               if any(table in have for _s, have in found)]
+        ph.phase(0.7, sum(os.path.isfile(os.path.join(root, 'acr', 'Content', 'Data', *table.split('/')) + '.uasset')
+                          for root, table, _k in jobs))
+        ahead(jobs)
         for i, (who, root, remixer) in enumerate(legacy):
             mine = {}
             try:
@@ -1011,6 +1021,7 @@ def build(game, tool=None, run=None):
 
         mod, counts, whole = os.path.join(work, 'mod'), {}, remixed_in_game(game)
         opened, owner, places, keys = {}, {}, None, {}
+        ph.phase(0.75, len(own_db(game)) * (len(OWN_FILTERS) + 1))
         for i, stem in enumerate(own_db(game)):          # (a stage list of its own: its tracks read, for its calendars)
             out, who = os.path.join(work, 'own%d' % i), group_of(stem)
             try:
@@ -1022,6 +1033,7 @@ def build(game, tool=None, run=None):
             except (ListError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as e:
                 left[who] = str(e)
         wants, tracks, variants = {}, None, None
+        ph.phase(0.85, len({k for mine in copies.values() for k in mine}))
         # (the calendars last: the OPEN sets' tracks and locations, merged first, say what theirs hold)
         for k in sorted(range(len(TABLES)), key=lambda i: TABLES[i] == CALENDARS):
             table = TABLES[k]
@@ -1053,11 +1065,12 @@ def build(game, tool=None, run=None):
             run([t['uatool'], 'fromjson', jp, t['usmap'], dst], 'writing %s' % table.rsplit('/', 1)[-1])
         out = os.path.join(work, 'out')
         os.makedirs(out)
+        ph.phase(1.0, 1 + len(FILTERS) + len(wants))
         run([t['retoc'], 'to-zen', '--no-parallel', '--version', 'UE5_6', mod, os.path.join(out, NAME + '.utoc')], 'packing')
         _check(t, run, game, os.path.join(out, NAME), wants, load, ahead, os.path.join(work, 'check'))
         mods = os.path.join(_paks(game), '~mods')
         os.makedirs(mods, exist_ok=True)
-        if run is _run and _game_running():              # (the game started meanwhile: the list left out, made again
+        if real and _game_running():                     # (the game started meanwhile: the list left out, made again
             raise ListError('running', 'the game started')   # with the game closed; it never changes under the game)
         _swap(out, mods, work)
         same = False                                     # (the one before is gone: its settings are written now)

@@ -8,6 +8,10 @@
                 and LET'S DRIVE along the bottom. It scrolls (mouse wheel, arrows, Page Up / Down) when it is taller
                 than the window. Escape, Enter, the ✕, a click beside it or LET'S DRIVE close it.
 
+PREVIOUSLY, at the bottom, opens a list of every version before this one (number, day, headline); a click on one opens
+that version's own page, as it came up then, BACK goes to the list and to this version (the user, 24 Dec 2026: "This way
+anyone who misses a few updates knows what they missed").
+
 It is drawn inside the app's own window, over everything in it (a frame, not a window of its own): it moves and sizes
 with the app, is never lost behind the app or the game, and has no Windows title bar.
 
@@ -43,6 +47,7 @@ KINDS = {
     'fix': (N_('FIXED'), GOOD, False),
     'note': (N_('NOTE'), SLOW, False),
 }
+FIRST = '0.0.30'                  # the first version with an entry (server CHANGELOG): none before it
 SLIDE = (8, 16)                   # its arrival: this many steps, ms apart, rising into place
 
 
@@ -109,6 +114,22 @@ def reopen(app, version=None):
         else:
             _c().ui(app.root, webbrowser.open, url(app, version))
     threading.Thread(target=go, daemon=True).start()
+
+
+def previous(app, version, got):
+    """Every version before `version`, newest first, handed to got([entries]) as the server gives them (its EARLIER_MAX at a
+    time), back to the first. ApiError when it can't be reached."""
+    while _ver(version) > _ver(FIRST):
+        try:
+            some = (app.api.changelog(version, since='0') or {}).get('earlier') or []
+        except ApiError as e:
+            if e.code == 404:
+                return
+            raise
+        if not some or _ver(some[-1]['version']) >= _ver(version):
+            return
+        got(some)
+        version = some[-1]['version']
 
 
 def url(app, version):
@@ -193,7 +214,10 @@ class WhatsNew:
         self.app, self.entry, self.since = app, entry, since
         self.root = root = app.root
         self.k = root.winfo_fpixels('1i') / 96
-        self.key = entry.get('photo') if photos.has(entry.get('photo')) else DEFAULT_PHOTO
+        self.page = None                  # what the card shows: None this version, 'list' PREVIOUSLY's, or one of its entries
+        self.before = []                  # PREVIOUSLY's: every version before this one, newest first
+        self.asking = None                # ... 'going' (being asked for), 'failed', 'all' (all there), None (not asked)
+        self._list_y = 0                  # ... how far down it was, in pixels
         self.card = self.cv = self._back_img = self._hero_img = None
         self._size = None
         self._fonts = {}
@@ -232,13 +256,18 @@ class WhatsNew:
             self._layout()
             self._focus()
 
-    def _layout(self, slide=False):
-        """The card at the window's size (made again when it changes), in its middle, on the backdrop."""
+    def _layout(self, slide=False, top=None):
+        """The card at the window's size (made again when it changes), in its middle, on the backdrop. top: scrolled this many
+        pixels down (another page), else as it was."""
         k = self.k
         W, H = self._size = self._room()
         self._gen = getattr(self, '_gen', 0) + 1           # (a slide under way stops: this card is placed anew)
         cw = round(max(CARD_MIN_W * k, min(CARD_W * k, W - 2 * MARGIN * k)))   # (rounded: 659.9 px on a screen of 95.97 dpi is 660)
         at = self.cv.yview()[0] if self.cv is not None else 0.0
+        if top is not None:
+            at = None
+        shown = self._shown()
+        self.key = shown.get('photo') if photos.has(shown.get('photo')) else DEFAULT_PHOTO
         if self.card is not None:
             self.card.destroy()
         self.card = card = tk.Frame(self.win, bg=SURFACE, highlightthickness=1, highlightbackground=LINE2)
@@ -269,8 +298,8 @@ class WhatsNew:
         self.back.delete('all')
         if self._back_img is not None:
             self.back.create_image(0, 0, image=self._back_img, anchor='nw')
-        if at:
-            cv.yview_moveto(at)
+        if top or at:
+            cv.yview_moveto(top / max(1, content_h) if top else at)
         if slide:
             self._slide(x, y, 0, self._gen)
         else:
@@ -302,10 +331,92 @@ class WhatsNew:
             except tk.TclError:
                 pass
 
+    # ---- the versions before: PREVIOUSLY's list, and each one's own page
+    def _shown(self):
+        """The entry on the card (the list: this version's photo behind it)."""
+        return self.page if isinstance(self.page, dict) else self.entry
+
+    def _go(self, page):
+        if self.page == 'list':
+            self._list_y = self.cv.canvasy(0)
+        self.page = page
+        self._layout(top=self._list_y if page == 'list' else 0)
+        self._focus()
+
+    def previously(self):
+        """PREVIOUSLY: the list, asked of the server (in a thread) the first time, longer as its answers come."""
+        self._go('list')
+        self._ask()
+
+    def go_back(self):
+        self._go('list' if isinstance(self.page, dict) else None)
+
+    def _ask(self):
+        if self.asking in ('going', 'all'):
+            return
+        self.asking = 'going'
+        self._relist()
+        ui, last = _c().ui, (self.before or [self.entry])[-1]['version']
+
+        def go():
+            try:
+                previous(self.app, last, lambda some: ui(self.root, self._got, some))
+                end = 'all'
+            except Exception:
+                end = 'failed'
+            ui(self.root, self._got, [], end)
+        threading.Thread(target=go, daemon=True).start()
+
+    def _got(self, some, end=None):
+        self.before = self.before + some
+        self.asking = end or self.asking
+        self._relist()
+
+    def _relist(self):
+        if self.alive and self.page == 'list':
+            self._layout(top=self.cv.canvasy(0))
+            self._focus()
+
+    def _draw_list(self, cv, cw):
+        """Every version before this one: its number and day, its headline; each a button to its page. -> its height."""
+        k = self.k
+        pad = round(28 * k)
+        head = cv.create_text(pad, round(22 * k), text=_('EARLIER VERSIONS'), anchor='nw', fill=WHITE, font=(FONT_C, 16),
+                              tags='list-head')
+        self._close_button(cv, cw)
+        y = max(cv.bbox(head)[3] + round(16 * k), round(54 * k))
+        for e in self.before:
+            tag = 'row-' + e['version']
+            cv.create_line(pad, y, cw - pad, y, fill=LINE)
+            meta = cv.create_text(pad, y + round(10 * k), text='%s   ·   %s' % (e['version'], day(e.get('date'))), anchor='nw',
+                                  fill=MUTED, font=(FONT_C, 10), tags=(tag, 'row'))
+            y2 = cv.bbox(meta)[3]
+            title = cv.create_text(pad, y2 + round(2 * k), text=e.get('title') or (e.get('changes') or [''])[0], anchor='nw',
+                                   width=cw - 2 * pad - round(24 * k), fill=SOFT, font=(FONT_C, 13), tags=(tag, 'row', 'row-title'))
+            y2 = cv.bbox(title)[3] + round(10 * k)
+            cv.create_text(cw - pad, (y + y2) / 2, text='›', anchor='e', fill=FG2, font=(FONT_C, 14), tags=tag)
+            back = cv.create_rectangle(round(14 * k), y + 1, cw - round(14 * k), y2, fill=SURFACE, width=0, tags=tag)
+            cv.tag_lower(back)
+            cv.tag_bind(tag, '<Button-1>', lambda _e, e=e: self._go(e))
+            for seq, bg, fg, cur in (('<Enter>', LINE, WHITE, 'hand2'), ('<Leave>', SURFACE, SOFT, '')):
+                cv.tag_bind(tag, seq, lambda _e, b=back, t=title, bg=bg, fg=fg, cur=cur: (
+                    cv.itemconfigure(b, fill=bg), cv.itemconfigure(t, fill=fg), cv.configure(cursor=cur)))
+            y = y2
+        if self.asking in ('going', 'failed'):
+            t = cv.create_text(pad, y + round(12 * k), anchor='nw', fill=FG2, font=(FONT, 10), width=cw - 2 * pad, tags='list-says',
+                               text=_('Loading…') if self.asking == 'going' else
+                               _("The server can't be reached.") + '  ' + _('TRY AGAIN') + ' ›')
+            if self.asking == 'failed':
+                cv.tag_bind(t, '<Button-1>', lambda _e: self._ask())
+            y = cv.bbox(t)[3]
+        return y + round(14 * k)
+
     # ---- the card's words
     def _draw(self, cv, cw):
         """The photo with the headline, the changes, the versions before it, on the canvas cw wide. -> its height."""
-        k, e = self.k, self.entry
+        if self.page == 'list':
+            return self._draw_list(cv, cw)
+        k, e = self.k, self._shown()
         pad = round(28 * k)
         # the headline over the photo: its words first, measured, then the photo as tall as they need
         title = (e.get('title') or 'ACR Daily %s' % e['version']).upper()
@@ -340,7 +451,7 @@ class WhatsNew:
         y = hero_h + round(24 * k)
         y = self._lines(cv, pad, y, cw - pad, e, big=True)
         # the versions before it
-        earlier = e.get('earlier') or []
+        earlier = e.get('earlier') or [] if self.page is None else []
         if earlier:
             y += round(16 * k)
             label = _('EARLIER VERSIONS') if self.since in (None, '0') else _('ALSO NEW SINCE %s') % self.since
@@ -428,9 +539,14 @@ class WhatsNew:
         row.pack(fill='x', padx=round(28 * k), pady=(round(14 * k), round(16 * k)))
         self.drive = self.app._btn(row, _("LET'S DRIVE"), self.close, primary=True, surface=SURFACE)
         self.drive.pack(side='right')
-        self.more = self.app._link(row, _('Full changelog on the website ›'), self.website)
-        self.more.configure(bg=SURFACE)
-        self.more.pack(side='left')
+        links = tk.Frame(row, bg=SURFACE)
+        links.pack(side='left')
+        self.prev = self.app._link(links, _('Previously ›') if self.page is None else _('‹  BACK'),
+                                   self.previously if self.page is None else self.go_back)
+        self.more = self.app._link(links, _('Full changelog on the website ›'), self.website)
+        for w in (self.prev, self.more):
+            w.configure(bg=SURFACE)
+            w.pack(anchor='w')
         return foot
 
     # ---- scrolling
@@ -471,7 +587,7 @@ class WhatsNew:
             return False
 
     def website(self):
-        webbrowser.open(url(self.app, self.entry['version']))
+        webbrowser.open(url(self.app, self._shown()['version']))
         self.close()
 
     def close(self):

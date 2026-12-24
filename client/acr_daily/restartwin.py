@@ -7,7 +7,8 @@ installation or ANYTHING. DONT LET USER BE CONFUSED AFTER THE GAME JUST CLOSES")
     ✓  Closing the game
     ●  Putting the new stage into the game and setting it up     (the app's own words under it, as they come)
     ○  Starting the game again
-    ▬▬▬▬▬▬▬▬▬──────────   1:12
+    ▬▬▬▬▬▬▬▬▬──────────   46%
+    1:12  ·  about 2 minutes left
     [ SHOW ACR DAILY ]  [ CLOSE ]
 
 It follows what happens without being told: the game's process (saveslot.game_running), the app's status line (the
@@ -18,8 +19,9 @@ with the app's last words until closed.
 import time
 import tkinter as tk
 
-from . import i18n, saveslot
+from . import i18n, saveslot, setupprogress
 from .i18n import _
+from .installprogress import span
 
 BG, PANEL2, LINE2 = '#0A0A0B', '#1C1C20', '#2B2B31'
 WHITE, SOFT, FG2, MUTED = '#F4F4F5', '#D4D4D8', '#A1A1AA', '#85858E'
@@ -28,7 +30,8 @@ FONT, FONT_C = i18n.font('Bahnschrift'), i18n.font('Bahnschrift SemiBold Condens
 W = 520
 POLL_MS = 400
 DONE_S = 6           # the game running again this long: said, then the window goes
-GIVE_UP_S = 20 * 60  # never left up for good
+GIVE_UP_S = 20 * 60  # never left up for good (from the set-up's last sign of work on)
+CLOSED, READY = 0.05, 0.9      # how far it is with the game closed, and set up
 
 
 def steps(closed, launched, running_again):
@@ -56,11 +59,13 @@ class RestartWindow:
 
     def __init__(self, app, what, now=time.time):
         self.app, self.what, self.now = app, what, now
-        self.t0 = now()
+        self.t0 = self.busy_at = now()
         self.closed = False            # the game seen closed
         self.launched = False          # the app started the game again (saveslot.LAUNCHED_AT)
         self.running_since = None      # ... and its process seen since
         self.first_text = self._status()
+        self.top, self.worked = 0.0, False     # how far, never back; a set-up that says how far it is seen (setupprogress)
+        self.closed_at = self.launched_at = None
         self.alive = True
         self.win = tk.Toplevel(app.root)
         self.win.title('ACR Daily')
@@ -97,9 +102,11 @@ class RestartWindow:
         bar.pack(fill='x', padx=22, pady=(10, 4))
         self.track = tk.Canvas(bar, height=4, bg=LINE2, highlightthickness=0, width=W - 110)
         self.track.pack(side='left', fill='x', expand=True)
-        self.dot = self.track.create_rectangle(0, 0, 60, 4, fill=ACC, width=0)
-        self.clock = tk.Label(bar, text='0:00', bg=BG, fg=MUTED, font=(FONT_C, 11), width=6, anchor='e')
-        self.clock.pack(side='right')
+        self.dot = self.track.create_rectangle(0, 0, 0, 4, fill=ACC, width=0)
+        self.pct = tk.Label(bar, text='0%', bg=BG, fg=WHITE, font=(FONT_C, 13), width=5, anchor='e')
+        self.pct.pack(side='right')
+        self.clock = tk.Label(self.win, text='0:00', bg=BG, fg=MUTED, font=(FONT, 9), anchor='w')
+        self.clock.pack(fill='x', padx=22)
         btns = tk.Frame(self.win, bg=BG)
         btns.pack(fill='x', padx=22, pady=(8, 18))
         tk.Button(btns, text=_('SHOW ACR DAILY'), command=self._show_app, bg=PANEL2, fg=WHITE, relief='flat',
@@ -154,15 +161,39 @@ class RestartWindow:
         running = saveslot.game_running() if running is None else running
         launched_at = getattr(saveslot, 'LAUNCHED_AT', None) if launched_at is None else launched_at
         if not running:
+            if not self.closed:
+                self.closed_at = now
+                setupprogress.took('close', now - self.t0)
             self.closed = True
         if launched_at and launched_at >= self.t0:
-            self.launched = True
+            self.launched, self.launched_at = True, launched_at
         if self.closed and running:                  # (started again: by the app, or by the player when told to)
             if self.running_since is None:
                 self.running_since = now
+                if self.launched:
+                    setupprogress.took('start', now - self.launched_at)
         else:
             self.running_since = None
         return steps(self.closed, self.launched, self.running_since is not None)
+
+    def share(self, step, now):
+        """How far it all is, 0..1 (never back): closing the game up to CLOSED, the set-up up to READY (its own count when
+        it says, setupprogress), then the game's start, those two as long as they took on this PC the last time."""
+        by, usual, job = setupprogress.by_clock, setupprogress.usual, setupprogress.current()
+        if step == 0:
+            f = CLOSED * by(now - self.t0, usual('close'))
+        elif step == 1:
+            if job is not None:
+                self.worked = True
+                f = CLOSED + (READY - CLOSED) * job.fraction()
+            else:                                    # (nothing said yet, or all said: a little at most)
+                f = 0.0 if self.worked else CLOSED + 0.1 * by(now - (self.closed_at or now), usual('setup'))
+        elif step == 2:
+            f = READY + (1 - READY) * by(now - (self.launched_at or now), usual('start'))
+        else:
+            f = 1.0
+        self.top = max(self.top, f)
+        return self.top
 
     def _tick(self):
         if not self.alive:
@@ -187,15 +218,19 @@ class RestartWindow:
                 text = ''                            # (still the words from before the game closed)
             self.detail.configure(text=text)
             el = int(now - self.t0)
-            self.clock.configure(text='%d:%02d' % (el // 60, el % 60))
+            job = setupprogress.current() if step == 1 else None
+            left = job.left() + setupprogress.usual('start') if job is not None else 0
+            self.clock.configure(text='%d:%02d' % (el // 60, el % 60) + (
+                '  ·  ' + _('about %s left') % span(left) if left >= 30 else ''))
             wd = max(int(self.track.winfo_width()), 100)
-            x = (now * 160) % (wd + 60) - 60          # (a block running along the bar: something is happening)
+            f = self.share(step, now)
+            self.pct.configure(text='%d%%' % int(f * 100))
+            self.track.coords(self.dot, 0, 0, wd * f, 4)
             if step == 3:
-                self.track.coords(self.dot, 0, 0, wd, 4)
                 self.track.itemconfigure(self.dot, fill=GOOD)
-            else:
-                self.track.coords(self.dot, x, 0, x + 60, 4)
-            if step == 3 and now - self.running_since >= DONE_S or now - self.t0 > GIVE_UP_S:
+            if job is not None:
+                self.busy_at = now
+            if step == 3 and now - self.running_since >= DONE_S or now - self.busy_at > GIVE_UP_S:
                 self.close()
                 return
         except tk.TclError:

@@ -223,6 +223,51 @@ class Screen(unittest.TestCase):
         opened = self.show(dict(ENTRY, earlier=OLDER), '0')
         self.assertEqual(self.words(opened, 'earlier'), ['EARLIER VERSIONS'])
 
+    def click(self, d, tag):
+        """A click on the canvas item, scrolled into sight."""
+        x0, y0, x1, y1 = d.cv.bbox(tag)
+        d.cv.yview_moveto(max(0, y0 - 40) / float(d.cv.cget('scrollregion').split()[3]))
+        self.root.update()
+        x, y = int(x0 + 30), int((y0 + y1) / 2 - d.cv.canvasy(0))
+        d.cv.event_generate('<Motion>', x=x, y=y)
+        d.cv.event_generate('<Button-1>', x=x, y=y)
+        self.root.update()
+
+    def press(self, w):
+        thread, ui = inline()
+        with thread, ui:
+            w.event_generate('<Button-1>')
+            self.root.update()
+
+    def test_previously_a_list_and_each_versions_own_page(self):
+        self.shown()
+        old = [dict(OLDER[0], version='0.0.%d' % n, title='Number %d' % n) for n in range(39, 29, -1)]
+        d = self.show(dict(ENTRY, version='0.0.40', earlier=old[:1]), '0.0.38')
+        self.a.api.changelog.side_effect = [{'earlier': old[:8]}, ApiError(0, 'offline'), {'earlier': old[8:]}]
+        self.assertEqual(d.prev.cget('text'), 'Previously ›')
+        self.press(d.prev)
+        self.assertEqual(self.words(d, 'row-title'), [e['title'] for e in old[:8]])
+        self.assertIn("can't be reached", self.words(d, 'list-says')[0])
+        thread, ui = inline()
+        with thread, ui:
+            self.click(d, 'list-says')                                  # (TRY AGAIN: on from where it stopped)
+        self.assertEqual(self.words(d, 'row-title'), [e['title'] for e in old])
+        self.assertEqual(self.words(d, 'list-says'), [])
+        self.assertEqual(self.a.api.changelog.call_args_list,
+                         [mock.call('0.0.40', since='0')] + [mock.call('0.0.32', since='0')] * 2)
+        self.click(d, 'row-0.0.31')
+        self.assertEqual((self.words(d, 'title'), self.words(d, 'earlier')), (['NUMBER 31'], []))
+        self.assertEqual(d.key, 'wales', 'its own photo')
+        with mock.patch.object(whatsnew.webbrowser, 'open') as site, mock.patch.object(d, 'close'):
+            d.website()
+        site.assert_called_once_with('https://acrdaily.com/changelog#v0.0.31')
+        self.assertEqual(d.prev.cget('text'), '‹  BACK')
+        self.press(d.prev)
+        self.assertEqual(len(self.words(d, 'row-title')), 10)
+        self.press(d.prev)
+        self.assertEqual((self.words(d, 'title'), self.words(d, 'earlier')), ([ENTRY['title'].upper()], ['ALSO NEW SINCE 0.0.38']))
+        self.assertEqual(self.a.s['seenVersion'], '0.0.40')
+
     def test_an_old_server_lines_without_kinds_and_an_unknown_photo(self):
         e = {k: v for k, v in ENTRY.items() if k != 'kinds'}
         d = self.show(dict(e, photo='not-a-photo'))

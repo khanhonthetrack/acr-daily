@@ -571,7 +571,7 @@ class SetupsPane:
         self._label(p, _('A setup\'s code is the end of its link: acrdaily.com/setups/<code>.'), SOFT, pady=(0, 8))
         e = self._entry(p, 'setcode', s.get('code') or '', 24)
         e.bind('<Return>', lambda _e: self.do('setopen'))
-        self._buttons(p, [(_('OPEN'), lambda: self.do('setopen'), True), self._back()], pady=(12, 0))
+        self._buttons(p, [(_('OPEN IT'), lambda: self.do('setopen'), True), self._back()], pady=(12, 0))
 
     def _files(self, s):
         from .downloads import MUTED, PANEL, SOFT, WHITE

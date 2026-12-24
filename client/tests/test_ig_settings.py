@@ -108,6 +108,43 @@ class InterviewOff(unittest.TestCase):
         go.assert_called_once()
 
 
+class News(unittest.TestCase):
+    """WHAT'S NEW in the page: Previously lists every version before, each opens its own page."""
+
+    def entry(self, n, earlier=()):
+        return {'version': '0.1.%d' % n, 'date': '2026-12-01', 'title': 'T%d' % n, 'changes': ['c'], 'kinds': ['new'],
+                'earlier': [self.entry(x) for x in earlier]}
+
+    def test_previously(self):
+        ig = ig_for(app())
+        ig.browser = mock.Mock()
+        ig.app.api.changelog.side_effect = [self.entry(20, (19, 18)), self.entry(20, (19, 18)), OSError(), self.entry(18, (17,)),
+                                            self.entry(17)]
+
+        def text():
+            return json.dumps(ig_settings.news(ig.mem(ig_settings.TAB)), ensure_ascii=False)
+
+        def press(action, arg=None):
+            ig_settings.click(ig, action, arg)
+            return text()
+        with mock.patch.object(ig_settings.threading, 'Thread', lambda target, daemon=None: types.SimpleNamespace(start=target)):
+            self.assertIn('Previously ›', press('whatsnew'))
+            got = press('newslist')
+            self.assertEqual(re.findall(r'T(\d+)', got), ['19', '18'])
+            self.assertIn("The server can't be reached.", got)
+            got = press('newslist')
+            self.assertEqual(re.findall(r'T(\d+)', got), ['19', '18', '17'])
+            self.assertNotIn("can't be reached", got)
+            got = press('newspick', '0.1.18')
+            self.assertEqual(re.findall(r'"T(\d+)"', got), ['18'])
+            self.assertIn("NEW IN 0.1.18", got)
+            with mock.patch.object(ig_settings.webbrowser, 'open') as site:
+                press('changelog')
+            self.assertTrue(site.call_args.args[0].endswith('#v0.1.18'))
+            self.assertEqual(re.findall(r'T(\d+)', press('newsback')), ['19', '18', '17'])
+            self.assertEqual(re.findall(r'"T(\d+)"', press('newsback')), ['20', '19', '18'])
+
+
 class SplitWindow(unittest.TestCase):
     def test_the_switch_in_the_game(self):
         a = mock.Mock(s={'overlay': {}})

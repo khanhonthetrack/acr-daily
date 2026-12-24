@@ -19,6 +19,7 @@ DRIVE on a test (the in-game CAREER tab, ig_career.py):
 import threading
 import time
 
+from . import setupprogress
 from .i18n import _
 
 LC_SLOT = 93                     # a licence test's stage in the app's tt (ttui.py: never shown as a time trial's)
@@ -371,9 +372,10 @@ class Licences:
                         if t != shown[0]:
                             shown[0] = t
                             say(t)
-                    remix.install_all(names, game, cmd, far)
-                    say(_('Adding them to the stage list...'))
-                    remix.relist(game)
+                    with setupprogress.job(['copy'] * len(names) + ['tables', 'list', 'tables']) as job:
+                        remix.install_all(names, game, cmd, lambda i, of, f: (job.share(f, len(names)), far(i, of, f)))
+                        say(_('Adding them to the stage list...'))
+                        remix.relist(game, job.tell)
                 except remix.RemixError as e:
                     a.root.after(0, self._batch_end, _("The stages couldn't be put into the game: %s") % e.detail)
                     return
@@ -517,11 +519,13 @@ class Licences:
 
             def go():
                 try:
-                    if not remix.installed(game, rx['name']):
-                        remix.install(rx['name'], game, cmd, keep=self._lc_installed(game))
-                    else:
-                        remix.relist(game)
-                        remix.mark_installed(rx['name'])
+                    new = not remix.installed(game, rx['name'])
+                    with setupprogress.job((['install'] if new else []) + ['list', 'tables']) as job:
+                        if new:
+                            remix.install(rx['name'], game, cmd, keep=self._lc_installed(game), relist_after=False)
+                        remix.relist(game, job.tell)
+                        if not new:
+                            remix.mark_installed(rx['name'])
                 except remix.RemixError as e:
                     a.root.after(0, self._failed, _("The stage couldn't be put into the game: %s") % e.detail)
                     return

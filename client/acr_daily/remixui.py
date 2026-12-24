@@ -14,6 +14,7 @@ import threading
 
 from tkinter import messagebox
 
+from . import setupprogress
 from .i18n import _
 
 MINUTES_EACH = 4                 # about how long the remixer takes a stage (2 to 6 minutes, 2 Dec 2026)
@@ -123,13 +124,22 @@ class RemixUI:
 
             def go():
                 try:
+                    # (the list and the menu tables once, after the last stage: made again after each of them, an event
+                    # with several took minutes more, 24 Dec 2026)
+                    with setupprogress.job(['install'] * len(need) + ['list', 'tables']) as job:
+                        try:
+                            for i, sp in enumerate(need):
+                                job.step(i)
+                                if len(need) > 1:
+                                    self._remix_say(_('Putting the new stages into the game: %d of %d...') % (i + 1, len(need)))
+                                cmd = remix.fetch(sp['version'])
+                                if not remix.installed(game, sp['name']):
+                                    remix.install(sp['name'], game, cmd, keep=keep, relist_after=False)
+                            self._remix_say(_('Adding them to the stage list...'))
+                        finally:                                 # (one that failed: the ones before it are listed)
+                            remix.relist(game, job.tell)
                     for sp in need:
-                        cmd = remix.fetch(sp['version'])
-                        if remix.installed(game, sp['name']):
-                            remix.relist(game)
-                            remix.mark_installed(sp['name'])     # (the game closed: it starts with it from now)
-                        else:
-                            remix.install(sp['name'], game, cmd, keep=keep)
+                        remix.mark_installed(sp['name'])         # (the game closed: it starts with them from now)
                 except remix.RemixError as e:
                     self.root.after(0, self._remix_failed, what, e.detail)
                     return

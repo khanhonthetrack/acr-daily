@@ -379,6 +379,21 @@ def news(m):
                            sp(12), txt(words, 17 if big else 15, 'medium', SOFT if big else FG2, wrap=True, fill=1),
                            pad=[0, 6, 0, 0]))
         return out
+    page = m.get('news_page')                        # (None: this version; 'list': every one before it; else one of them)
+    before = m.get('news_before') or []
+    if page == 'list':
+        asked = m.get('news_asking')
+        return box(col(kicker(_('EARLIER VERSIONS'), fg=WHITE),
+                       *[link(_id('newspick', e['version']), '%s  ·  %s  ·  %s  ›' % (
+                           e['version'], whatsnew.day(e.get('date')), e.get('title') or (e.get('changes') or [''])[0]),
+                           pad=[0, 8, 0, 0]) for e in before],
+                       txt(_('Loading…'), 17, 'medium', MUTED, pad=[0, 10, 0, 0]) if asked == 'going' else None,
+                       link(_id('newslist'), _("The server can't be reached.") + '  ' + _('TRY AGAIN') + '  ›',
+                            pad=[0, 10, 0, 0]) if asked == 'failed' else None,
+                       link(_id('newsback'), _('‹  BACK'), pad=[0, 14, 0, 0])),
+                   bg=PANEL2, p=[18, 14, 18, 16], pad=[0, 14, 0, 0])
+    if page:
+        n = next((dict(e, earlier=[]) for e in before if e['version'] == page), n)
     parts = [kicker(_("WHAT'S NEW IN %s") % n.get('version', __version__), fg=WHITE),
              txt(n.get('title') or '', 22, 'bold', WHITE, wrap=True, pad=[0, 4, 0, 0]) if n.get('title') else None,
              txt(whatsnew.day(n.get('date')), 15, 'medium', MUTED) if n.get('date') else None]
@@ -392,7 +407,9 @@ def news(m):
             if e.get('title'):
                 parts.append(txt(e['title'], 18, 'semi', WHITE, wrap=True))
             parts += lines(e, False)
-    parts.append(link(_id('changelog'), _('Full changelog on the website ›'), pad=[0, 12, 0, 0]))
+    parts.append(link(_id('newsback'), _('‹  BACK'), pad=[0, 14, 0, 0]) if page else
+                 link(_id('newslist'), _('Previously ›'), pad=[0, 14, 0, 0]))
+    parts.append(link(_id('changelog'), _('Full changelog on the website ›'), pad=[0, 4, 0, 0]))
     return box(col(*parts), bg=PANEL2, p=[18, 14, 18, 16], pad=[0, 14, 0, 0])
 
 
@@ -572,10 +589,19 @@ def click(ig, action, arg):
         a.diagnostics_click()                        # (asks for a line: in the game)
     elif action == 'whatsnew':
         whats_new(ig)
+    elif action == 'newslist':
+        previous_news(ig)
+    elif action == 'newspick':
+        ig.mem(TAB)['news_page'] = arg
+    elif action == 'newsback':
+        m = ig.mem(TAB)
+        m['news_page'] = 'list' if m.get('news_page') not in (None, 'list') else None
     elif action == 'changelog':
         from . import whatsnew
-        n = ig.mem(TAB).get('news')
-        webbrowser.open(whatsnew.url(a, n.get('version') if isinstance(n, dict) else __version__))
+        m = ig.mem(TAB)
+        n, page = m.get('news'), m.get('news_page')
+        webbrowser.open(whatsnew.url(a, page if page not in (None, 'list') else
+                                     n.get('version') if isinstance(n, dict) else __version__))
         ig.browser()
     elif action == 'credits':
         m = ig.mem(TAB)
@@ -641,6 +667,32 @@ def set_ghosts(a, on):
     a.poke_game_mod()
 
 
+def previous_news(ig):
+    """Previously: the list of every version before this one, asked of the server (in a thread) the first time; a click on
+    one opens its own page (whatsnew.py's, in the game)."""
+    from . import whatsnew
+    m = ig.mem(TAB)
+    n = m.get('news')
+    if not isinstance(n, dict):
+        return
+    m['news_page'] = 'list'
+    if m.get('news_asking') in ('going', 'all'):
+        return
+    m['news_asking'] = 'going'
+    last = (m.get('news_before') or [n])[-1]['version']
+
+    def got(some):
+        m['news_before'] = (m.get('news_before') or []) + some
+
+    def go():
+        try:
+            whatsnew.previous(ig.app, last, got)
+            m['news_asking'] = 'all'
+        except Exception:
+            m['news_asking'] = 'failed'
+    threading.Thread(target=go, daemon=True).start()
+
+
 def whats_new(ig):
     """WHAT'S NEW: open in the page (the server's changelog, asked in a thread, as whatsnew.reopen), or closed again."""
     a = ig.app
@@ -648,7 +700,7 @@ def whats_new(ig):
     if m.get('news') not in (None, 'failed'):
         m['news'] = None
         return
-    m['news'] = 'loading'
+    m['news'], m['news_page'] = 'loading', None
 
     def go():
         try:

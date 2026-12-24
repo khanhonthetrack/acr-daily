@@ -916,23 +916,26 @@ def tables_behind(game):
         return False
 
 
-def relist(game):
+def relist(game, tell=None):
     """ACR DAILY's one stage list for every set (stagelist.py) made again when it isn't the one for the game now, then
     ACR Remixer's menu tables made again from it. Its install writes them from the list in the game as it runs, and
     they load over every list: written from a list made before, they named the stages taken out since, and the game
     crashed as it started (a whole licence put in at once, 14 Dec 2026, issue #140). Quiet when the list can't be made
-    (the sets then show one at a time, as before)."""
+    (the sets then show one at a time, as before). tell(step, 0..1 or None): how far ('list', then 'tables':
+    setupprogress.Job.tell)."""
     from . import stagelist
+    tell = tell or (lambda _k, _f=None: None)
     try:
         need, have = stagelist.needed(game), stagelist.present(game)
         if need == have and not (have and stagelist.stale(game)):
             return                               # (the list the game has is the one for it: the tables were made from it)
         try:
-            stagelist.build(game)
+            stagelist.build(game, tell=lambda f: tell('list', f))
         except stagelist.ListError:
             pass
     except OSError:
         return
+    tell('tables')
     refresh_tables(game, force=True)             # (our list made again, or taken out: the remixer's from it)
 
 

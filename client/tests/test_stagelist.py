@@ -340,6 +340,15 @@ class Built(unittest.TestCase):
         sl.build(self.game, self.tool, run=self.fake)
         self.assertFalse(sl.stale(self.game))
 
+    def test_it_says_how_far_it_is(self):
+        said = []
+        sl.build(self.game, self.tool, run=self.fake, tell=said.append)
+        self.assertEqual(said, sorted(said))
+        self.assertGreater(len(set(said)), 15)
+        self.assertLess(said[0], 0.05)
+        self.assertAlmostEqual(said[-1], 1.0)
+        self.assertLess(max(b - a for a, b in zip(said, said[1:])), 0.2, 'no long stand-still, no big jump')
+
     def test_acr_remixers_tables_bring_only_its_own_rows(self):
         # (issue #104, 5-10 Dec 2026: Thiérache taken out, Tossa put in, and Thiérache still in the game's menu with none
         # of its stages, the game crashing on it. ACR Remixer's tables, written by a REMIX day's install from the list

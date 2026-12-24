@@ -1310,7 +1310,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         self._build_lr_bar(r, before=self._view_scroll.outer)
         body = self._body = self._view_scroll.inner
         for seq, n in (('<Prior>', -1), ('<Next>', 1)):      # (Page Up / Page Down: the view, as the wheel does)
-            r.bind(seq, lambda e, n=n: self._view_scroll.page(n) if e.widget.winfo_class() not in ('Entry', 'Text', 'TCombobox') else None)
+            r.bind(seq, lambda e, n=n: (tiles.ScrollArea.in_front(r) or self._view_scroll).page(n)
+                   if e.widget.winfo_class() not in ('Entry', 'Text', 'TCombobox') else None)
         # ---- the driver's panel, on the left (its width fixed: what is in it fills it)
         side = self._side = tk.Frame(body, bg=BG, width=round(SIDE_W * k))
         side.pack(side='left', fill='y', padx=(20, 0))

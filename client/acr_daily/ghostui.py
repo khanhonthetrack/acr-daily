@@ -127,6 +127,8 @@ def config(s):
         cfg['view'] = 'bonnet'
     if not isinstance(cfg.get('adjust'), dict):
         cfg['adjust'] = {}
+    if not cfg.get('nowOn'):        # (0.2.29: on for everyone, once; switched off after that, they stay off. An "off" from
+        cfg['on'], cfg['nowOn'] = True, True       # before was the old default as a rule, not told apart from a choice)
     for k, v in gc.DEFAULTS.items():
         cfg.setdefault(k, v if not isinstance(v, dict) else dict(v))
     cfg['ingame'] = True           # (real cars in the game, always: the game mod is always in, app.IN_GAME; the boxes
@@ -375,7 +377,9 @@ class GhostOverlay:
             f = self.src.read()
         except Exception:
             f = None
-        live = self._live_link(watch=True)
+        # (the relay only while you are on a stage, as with them off: on for everyone since 0.2.29, each app left open in
+        # the menus would hold one of its connections)
+        live = self._live_link(watch=True, on=self._watching() or self._roaming() or self._relay_due(f))
         if live is not None:
             live.spectating = self._watching()          # (WATCH: your car waits at the start: never shown standing)
             live.feed(f)
@@ -447,6 +451,15 @@ class GhostOverlay:
                     pass
         return self.live
 
+    def _relay_due(self, f):
+        """The relay is wanted now: you are on a stage, or were up to SHARE_IDLE_S ago, or in a crew's lobby."""
+        now = time.monotonic()
+        if f is not None and f.track:
+            self._share_seen = now
+        owner = getattr(self.app, 'crew_owner', lambda: None)()
+        crew = bool(owner is not None and getattr(owner, 'room', lambda: None)())   # (a crew's lobby: its voice by the relay)
+        return crew or now - getattr(self, '_share_seen', -1e9) < SHARE_IDLE_S
+
     def _share(self):
         """Ghost cars off: your car still sent to the relay while you are on a stage (everyone with ghost cars on sees
         every driver), nothing drawn, nobody else's received. Signed in only (the relay wants the server's ticket);
@@ -456,14 +469,7 @@ class GhostOverlay:
             f = self.src.read()
         except Exception:
             f = None
-        now = time.monotonic()
-        if f is not None and f.track:
-            self._share_seen = now
-        signed_in = bool(self.app.s.get('token'))
-        owner = getattr(self.app, 'crew_owner', lambda: None)()
-        crew = bool(owner is not None and getattr(owner, 'room', lambda: None)())   # (a crew's lobby: its voice by the relay)
-        keep = signed_in and (crew or now - getattr(self, '_share_seen', -1e9) < SHARE_IDLE_S)
-        live = self._live_link(watch=False, on=keep)
+        live = self._live_link(watch=False, on=bool(self.app.s.get('token')) and self._relay_due(f))
         if live is None:
             self._fine_timer(False)
             if self._phys is not None:
