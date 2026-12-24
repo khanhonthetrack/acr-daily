@@ -40,3 +40,18 @@ stages under Rallye du Touquet besides Créquy, each asking for the pack; `/lab/
 
 Their results stay as they are. Their stage maps and lengths come from the routes, so an old event on Frencq - Widehem
 shows the new road, which stops 1.6 km earlier. Camiers and Bernieulles run on the same roads as before.
+
+## Albert Palahí's full Tossa de Mar: the same moment
+
+The full version (`palahi-tossa-full`, app 0.2.29 or newer) takes the demo's place on 25 December 2026, 04:00 UTC too
+(`TOSSA_FROM`). The game calls the demo's stage "Costa Brava Rally Tram Nord" and the full one's "Costa Brava Tram Nord", so
+the first cron run after that also moves the events that haven't opened yet over to the new name. Past events keep the
+demo's road. His Semetín is offered from the deploy on.
+
+Run its migration before the deploy, after 0103:
+
+```
+npx wrangler d1 execute acr-daily --remote --file=migrations/0107_palahi_tossa_semetin.sql
+```
+
+If the deploy comes after that moment, nothing else changes: the first cron run does it all.
