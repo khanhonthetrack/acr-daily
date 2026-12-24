@@ -99,6 +99,58 @@ class Game(unittest.TestCase):
         self.assertTrue(cl.needed(self.game) and cl.due(self.game))
         self.assertGreater(sl.pak_order(cl.NAME), sl.pak_order('zzzzzzzzzzzzzzz_JJSGroupNOnly_3201_P'), 'above every car')
 
+    def test_a_shared_table_of_a_mod_that_is_no_car(self):
+        # (Uzu Rally Lab, 24 Dec 2026: the Japanese pack and X7R1's Puma both brought the sound banks, the Puma's copy won)
+        self.put('pakchunk99-X7R1PumaRally1_1_P', cl._CARS_ID + cl._BANKS_ID, mods=True)
+        self.put('zz_Names_P', cl._STRINGS_ID, mods=True)
+        self.assertFalse(cl.needed(self.game), 'nothing two of them have')
+        self.assertEqual(len(cl.carriers(self.game)), 1)
+        self.put('zz_URLJaLangPak_P', cl._BANKS_ID + cl._STRINGS_ID, mods=True)
+        self.assertEqual({os.path.basename(s) for s in cl.carriers(self.game)}, {'pakchunk99-X7R1PumaRally1_1_P', 'zz_Names_P', 'zz_URLJaLangPak_P'})
+        self.assertTrue(cl.needed(self.game) and cl.due(self.game))
+
+    def test_the_list_made_with_one_car_and_a_sound_mod(self):
+        """build() with stand-ins for retoc and UaTool: a table's JSON is its .uasset."""
+        self.put('Puma_1_P', cl._CARS_ID + cl._BANKS_ID, mods=True)
+        self.put('zz_Voices_P', cl._BANKS_ID, mods=True)
+        def rows(*names):
+            return {'NameMap': list(names), 'NamesReferencedFromExportDataCount': len(names), 'Imports': [],
+                    'Exports': [{'ObjectName': 'T', 'Table': {'Data': [{'Name': n, 'Value': []} for n in names]}}]}
+        other = 'Database/Main/CarSelection/DT_Classes'
+        stock = [('{A}', 'a.bank')]
+        held = {'pakchunk1-Windows': {cl.CARS: rows('Evo'), other: rows('R5'), cl.BANKS: bank_list(stock)},
+                'Puma_1_P': {cl.CARS: rows('Evo', 'Puma'), other: rows('R5', 'Rally1'), cl.BANKS: bank_list(stock + [('{P}', 'puma.bank')])},
+                # (no car, with an old copy of a car table: not taken from it)
+                'zz_Voices_P': {other: rows('Old'), cl.BANKS: bank_list(stock + [('{J}', 'ja.bank')])}}
+        made = {}
+
+        def read(_t, _run, _game, stems, out, _filters):
+            for s in stems:
+                for table, asset in (made if os.path.basename(s) == cl.NAME else held[os.path.basename(s)]).items():
+                    p = os.path.join(out, 'acr', 'Content', 'Data', *table.split('/')) + '.uasset'
+                    os.makedirs(os.path.dirname(p), exist_ok=True)
+                    with open(p, 'w') as f:
+                        json.dump(asset, f)
+
+        def run(args, _what):
+            if args[1] in ('dumpjson', 'fromjson'):
+                shutil.copyfile(args[2], args[4])
+                return
+            for t, p in cl._tables(args[-2]).items():
+                with open(p) as f:
+                    made[t] = json.load(f)
+            for x in sl.EXTS:
+                with open(args[-1][:-len('utoc')] + x, 'wb') as f:
+                    f.write(b'made')
+        usmap = os.path.join(self.game, 'x.usmap')
+        open(usmap, 'w').close()
+        with mock.patch.object(sl, '_read', read), mock.patch.object(sl, 'work_dir', lambda g: os.path.join(g, 'work', 'list')), \
+                mock.patch.object(sl, 'tools', lambda *_a: {'retoc': 'r', 'uatool': 'u', 'usmap': usmap}):
+            self.assertIsNotNone(cl.build(self.game, run=run))
+        self.assertEqual(set(made), {cl.BANKS}, 'only what two of them bring')
+        self.assertEqual(paths(made[cl.BANKS]), {'{A}': 'a.bank', '{P}': 'puma.bank', '{J}': 'ja.bank'})
+        self.assertTrue(cl.present(self.game) and not cl.due(self.game))
+
     def test_stale_when_a_car_changes_and_gone_when_one_is_left(self):
         self.put('zz_JJSEvo8GroupN_3000_P', cl._CARS_ID)
         self.put('pakchunk99-X7R1PumaRally1_1_P', cl._CARS_ID, mods=True)

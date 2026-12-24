@@ -11,6 +11,11 @@ on the player's PC with the stage list's tools (stagelist.tools: retoc, UaTool, 
 files and the cars' as they are in the game: nothing of a car is changed, and it never leaves the PC. A car put in, taken
 out or updated makes it stale (signature): made again, or taken out when it can't be.
 
+Two of the tables are other mods' too (SHARED: the sound banks, and the names and texts, DT_StringIds): a language pack's,
+a sound mod's. The Japanese Language Pack 0.10.0 beside X7R1's Puma: both brought the sound banks, the Puma's copy won and
+the co-driver was silent (Uzu Rally Lab, 24 Dec 2026). So whatever brings one of the two that something else brings as well
+is in the list, with that table only when it is no car.
+
 It is read back from the container just packed before it goes in, and every table must hold what was put in it.
 """
 import copy
@@ -30,23 +35,33 @@ NAME = 'zz_acrdaily_carlist_9000_P'
 SETTING = 'carList'                              # settings: the containers the list was made from
 CARS = 'Database/Main/CarSelection/DT_Cars'      # (what makes a container a car mod)
 BANKS = 'Audio/PrivateIntegrationData/FMBL_BankLookup'
+STRINGS = 'Database/Main/Options/DT_StringIds'   # (the names and texts, by key)
+SHARED = (BANKS, STRINGS)                        # (the ones a mod that is no car may bring)
 FILTERS = ('Database/Main/', 'Audio/PrivateIntegrationData/')
 _CARS_ID = sl.package_id('/Game/Data/' + CARS).to_bytes(8, 'little') + b'\x00\x00\x00\x01'
 _BANKS_ID = sl.package_id('/Game/Data/' + BANKS).to_bytes(8, 'little') + b'\x00\x00\x00\x01'
+_STRINGS_ID = sl.package_id('/Game/Data/' + STRINGS).to_bytes(8, 'little') + b'\x00\x00\x00\x01'
+SHARED_IDS = frozenset((_BANKS_ID, _STRINGS_ID))  # (as a container's index has them: modhealth.chunks)
 
 
-def _holds(stem, *ids):
+def _held(stem, *ids):
+    """Which of ids a container holds."""
     try:
         with open(stem + '.utoc', 'rb') as f:
             data = f.read()
     except OSError:
-        return False
-    return any(i in data for i in ids)
+        return set()
+    return {i for i in ids if i in data}
+
+
+def _holds(stem, *ids):
+    return bool(_held(stem, *ids))
 
 
 def carriers(game):
-    """The car mods in the game: [path without extension], in the order the game loads them (the last wins)."""
-    out = []
+    """The car mods in the game, and any other mod with a table of SHARED that one more mod has: [path without extension],
+    in the order the game loads them (the last wins)."""
+    held = {}
     for d in sl._folders(game):
         try:
             names = os.listdir(d)
@@ -54,14 +69,16 @@ def carriers(game):
             continue
         for n in names:
             stem = n[:-len('.utoc')]
-            if n.lower().endswith('.utoc') and not sl._STOCK.match(stem) and stem.lower() != NAME.lower() and \
-                    _holds(os.path.join(d, stem), _CARS_ID):
-                out.append(os.path.join(d, stem))
-    return sorted(out, key=lambda s: (sl.pak_order(s), s.lower()))
+            if n.lower().endswith('.utoc') and not sl._STOCK.match(stem) and stem.lower() != NAME.lower():
+                ids = _held(os.path.join(d, stem), _CARS_ID, *SHARED_IDS)
+                if ids:
+                    held[os.path.join(d, stem)] = ids
+    twice = {i for i in SHARED_IDS if sum(i in ids for ids in held.values()) >= 2}
+    return sorted((s for s, ids in held.items() if _CARS_ID in ids or ids & twice), key=lambda s: (sl.pak_order(s), s.lower()))
 
 
 def needed(game, found=None):
-    """Two car mods or more in the game, on a build the list can be made for."""
+    """Two car mods or more in the game (or two mods with one table of SHARED), on a build the list can be made for."""
     return len(carriers(game) if found is None else found) >= 2 and sl.supported(game)
 
 
@@ -70,7 +87,7 @@ def _stock(game):
     paks = sl._paks(game)
     return sorted(os.path.join(paks, n[:-len('.utoc')]) for n in os.listdir(paks)
                   if n.lower().endswith('.utoc') and sl._STOCK.match(n[:-len('.utoc')])
-                  and _holds(os.path.join(paks, n[:-len('.utoc')]), _CARS_ID, _BANKS_ID))
+                  and _holds(os.path.join(paks, n[:-len('.utoc')]), _CARS_ID, *SHARED_IDS))
 
 
 def signature(game, found=None):
@@ -231,9 +248,11 @@ def build(game, tool=None, run=None):
         roots = [os.path.join(work, 'c%d' % i) for i in range(len(found))]
         for stem, root in zip(found, roots):
             sl._read(t, run, game, [stem], root, FILTERS)
-        carried = [_tables(r) for r in roots]
+        # (a mod that is no car: only the tables any mod may share)
+        carried = [t_ if _holds(stem, _CARS_ID) else {k: v for k, v in t_.items() if k in SHARED}
+                   for stem, t_ in zip(found, map(_tables, roots))]
         shared = sorted(k for k in set().union(*carried) if sum(k in c for c in carried) >= 2)
-        if CARS not in shared:
+        if not shared or CARS not in shared and sum(_holds(s, _CARS_ID) for s in found) >= 2:
             raise ListError('build', "the cars' lists can't be read")
         sl._read(t, run, game, _stock(game), os.path.join(work, 'stock'), FILTERS)
         stock = _tables(os.path.join(work, 'stock'))
