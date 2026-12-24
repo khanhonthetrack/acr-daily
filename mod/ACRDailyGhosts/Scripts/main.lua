@@ -2115,6 +2115,18 @@ end
 
 local NOTES = {on = nil}
 local function notes_follow(pc, me, actor)
+    -- (pacenotes.lua: handed over only when what they follow changes, the component kept per world; issue #174, the
+    -- interior shots' stutter. Without the file, as before)
+    if NOTES.mod == nil then
+        local ok, m = pcall(require, "pacenotes")
+        NOTES.mod = ok and type(m) == "table" and m or false
+        if not NOTES.mod then log("no pacenotes.lua (%s)", tostring(m)) end
+    end
+    if NOTES.mod then
+        NOTES.mod.follow(me, actor, nil, log)
+        NOTES.on = NOTES.mod.on
+        return
+    end
     local st = nil
     pcall(function()
         for _, x in ipairs(FindAllOf("PacenoteStateComponent") or {}) do
