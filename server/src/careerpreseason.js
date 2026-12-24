@@ -9,7 +9,7 @@
 import { carName } from './careerhooks.js';
 import { CAREER_RULES, careerWeather, champsOfTier, PRESEASON, PRESEASON_STAGES, preseasonOpen, seeded } from './careerdata.js';
 import { drawStages } from './cups.js';
-import { catalog, checkEvent } from './leagues.js';
+import { siteCatalog, checkEvent } from './leagues.js';
 import { routesRows } from './leaguesapi.js';
 
 const HOUR = 3600000;
@@ -55,7 +55,7 @@ export async function makePreseason(env, now, leagues) {
   if (!preseasonOpen(now + HOUR)) return 0;
   if (await env.DB.prepare('SELECT 1 AS x FROM career_marks WHERE key = ?').bind(PRESEASON.key).first()) return 0;
   const champ = champsOfTier('rookie')[0].key;
-  const cat = catalog(await routesRows(env));
+  const cat = siteCatalog(await routesRows(env));
   const stages = preseasonStages(cat);
   if (!stages) { console.error('career preseason: no roads'); return 0; }
   const k = checkEvent({ name: PRESEASON.name, rally: PRESEASON.rallies[0], car: carName(PRESEASON.car), rules: CAREER_RULES,

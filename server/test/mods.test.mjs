@@ -12,8 +12,13 @@ import { checkMod, fileUrl, itemId, MOD, modsChanged, placeOf, toDrive } from '.
 import { clearMods, eventModCars, modCar, modOfStage, MODS_APP, stageLike } from '../src/modset.js';
 import { modFileJs, TC_OWN, TC_TAKEN } from '../src/modfile.js';
 import { modsPage } from '../src/modspage.js';
+import { checkEarth, placeJs, thinLine } from '../src/modmap.js';
+import { EARTH, earthJs } from '../src/earth.js';
+import { labMapPage } from '../src/labmap.js';
+import { importEvents, templateXlsx } from '../src/eventsheet.js';
+import { unzip } from '../src/xlsx.js';
 import { adminPage } from '../src/adminpage.js';
-import { catalog, checkEvent, COMMUNITY_EVENTS_NEWEST, olderApp } from '../src/leagues.js';
+import { catalog, checkEvent, siteCatalog, COMMUNITY_EVENTS_NEWEST, olderApp } from '../src/leagues.js';
 import { eventOut, rallyPool } from '../src/leaguesapi.js';
 import { anyCar, carByName, CARS } from '../src/cars.js';
 import { menuName } from '../src/stages.js';
@@ -422,6 +427,115 @@ test('a car: driven once by its sender it is in the pool as it goes up, as an ev
   assert.equal(eventModCars().length, 0);
   assert.equal(modCar(CAR.title).id, 'Skoda130RS', 'an event that has it goes on');
   await modsChanged(env);
+});
+
+test('the pool: community time trials and what organizers make, their spreadsheet template with them; nothing the site draws by itself', async () => {
+  // (the user, 24 Dec 2026: "Its only use for community time trials and the templates for organizers. Same do with tracks")
+  const { env, call } = setup();
+  env.TIME_TRIAL_FROM = '2026-01-05';
+  const t = (await call('/api/mods', { me: 1, body: TRACK })).data.id, c = (await call('/api/mods', { me: 2, body: CAR })).data.id;
+  await driveAll(call, t, TRACK, 1); await driveAll(call, c, CAR, 2);
+  const TR = 'GB Hill Road', admin = (path, body) => call(path, { admin: true, body });
+  const tt = (car, track = TR) => admin('/api/admin/tt-private', { title: 'Mods night', stages: [{ track, car }] });
+  assert.match((await tt(CAR.title)).data.error, /not in the pool now|unknown car/, 'not up yet');
+  assert.equal((await tt(CARS[0].name)).data.stages[0].warning, 'no route for that track yet');
+  await up(call, t); await up(call, c);
+  // a community time trial: its stage, and its car
+  const made = await tt(CAR.title);
+  assert.equal(made.status, 200, JSON.stringify(made.data));
+  const week = made.data.week, out = (await call('/api/tt?week=' + week)).data, st = out.stages[0];
+  assert.deepEqual([st.track, st.car, st.requires, st.modCar, out.minApp], [TR, CAR.title, itemId(t), { id: 'Skoda130RS', name: CAR.title, telemetry: 'Skoda 130 RS Gr2', requires: itemId(c) }, MODS_APP]);
+  assert.ok(st.carAliases.includes('Skoda 130 RS Gr2'), 'a run in it is matched by the name the game gives it');
+  assert.equal((await tt(CAR.title, 'Wales Afon Bidno')).data.minApp, MODS_APP, 'the game\'s own stage in a mod car needs that app too');
+  // the week's own, a daily by hand: neither
+  const monday = new Date(Date.now() + (15 - (new Date().getUTCDay() || 7)) * 86400e3).toISOString().slice(0, 10);
+  for (const x of [{ track: TR, car: CARS[0].name }, { track: 'Wales Afon Bidno', car: CAR.title }]) assert.match((await admin('/api/admin/tt-schedule', { week: monday, slot: 1, ...x })).data.error, /a driver's mod/, JSON.stringify(x));
+  const day = new Date(Date.now() + 5 * 86400e3).toISOString().slice(0, 10);
+  const daily = await admin('/api/admin/schedule', { date: day, slot: 1, track: TR, car: CARS[0].name });
+  assert.match(daily.data.error, /a driver's mod/, JSON.stringify(daily.data));
+  // drawn by the site: a cup's round never has one; picked by hand it is in the catalogue
+  assert.deepEqual(await rallyPool(env, 'Scotland'), []);
+  const cat = (await call('/api/catalog', { me: 3 })).data;
+  assert.deepEqual(cat.rallies.filter((r) => r.name === 'Scotland').map((r) => r.stages.length), [2]);
+  const own = siteCatalog([{ track: TR, stage_id: ID, length: 6000 }, { track: 'Wales Afon Bidno', stage_id: 'WelesS4HafrenSouthFullForward', length: 4793 }]);
+  assert.deepEqual([own.rallies.filter((r) => r.stages.length).map((r) => r.name), own.modCars], [['Wales'], []], 'ranked, CAREER and the official championships draw from this');
+  // the organizers' template: in its lists, its Guide says how to get them, and a sheet with them comes in
+  const list = Object.values(await unzip(templateXlsx(cat, 'rally', { now: Date.now() }))).map((f) => new TextDecoder().decode(f)).join('\n');
+  for (const w of ['Scotland: Hill Road', CAR.title]) assert.ok(list.includes(w), w);
+  assert.match(list, /Cars made by drivers \(Skoda 130 RS\)/);
+  const sheet = [['Name', 'Opens', 'Closes', 'Car', 'Stage', 'Time', 'Weather'], ['Hill Night', '2030-01-01 18:00', '2030-01-03 18:00', CAR.title, 'Scotland: Hill Road', '10:00', 'Clear']];
+  const got = importEvents(sheet, cat, { mode: 'rally', tz: 'UTC', now: Date.UTC(2029, 11, 30) });
+  assert.deepEqual([got.errors, got.events[0].body.car, got.events[0].body.stages[0].track], [[], CAR.title, TR]);
+  // out of the pool: in no new time trial
+  await admin(`/api/admin/mods/${c}`, { action: 'set', events: false });
+  assert.match((await tt(CAR.title)).data.error, /not in the pool now/);
+  await admin(`/api/admin/mods/${t}`, { action: 'hide', note: 'x' });
+  assert.match((await tt(CARS[0].name)).data.error, /not in the pool now/);
+});
+
+test('a line with few points, its shape kept', () => {
+  const p = road(), t = thinLine(p);
+  assert.ok(t.length <= 40 && t.length > 8, String(t.length));
+  assert.deepEqual([t[0], t.at(-1)], [p[0], p.at(-1)].map((q) => q.map(Math.round)));
+  const off = Math.max(...p.map((q) => Math.min(...t.slice(1).map((b, i) => { const a = t[i], dx = b[0] - a[0], dz = b[1] - a[1], k = Math.max(0, Math.min(1, ((q[0] - a[0]) * dx + (q[1] - a[1]) * dz) / (dx * dx + dz * dz)));
+    return Math.hypot(q[0] - a[0] - k * dx, q[1] - a[1] - k * dz); }))));
+  assert.ok(off < 25, `${off} m`);
+  assert.deepEqual([thinLine([[0, 0], [1, 1]]), thinLine(null)], [[[0, 0], [1, 1]], []]);
+});
+
+test('on the map: the two ends on the real road give the place the game\'s own stages have', () => {
+  // the dialog's own maths (src/modmap.js placeJs), against stages laid on the real roads long ago
+  const js = placeJs(), one = (n) => js.match(new RegExp(`  function ${n}\\([\\s\\S]*?\\n(?=  (?:function|//|\\$))`))[0];
+  const { fitOf, earthLL } = new Function(one('metres') + one('fitOf') + earthJs() + ';return {fitOf,earthLL}')();
+  let n = 0;
+  for (const [track, fit] of Object.entries(EARTH)) {
+    const a = [120, -340], b = [5200, 2100], got = fitOf(a, b, earthLL(fit, a), earthLL(fit, b));
+    for (const p of [a, b, [2500, 3000], [-900, 400]]) { const w = earthLL(fit, p), g = earthLL(got, p); assert.ok(Math.hypot((w[0] - g[0]) * 111133, (w[1] - g[1]) * 111320 * Math.cos(w[0] / 57.2958)) < 2, `${track}: ${w} / ${g}`); }
+    n++;
+  }
+  assert.ok(n > 80);
+  assert.deepEqual(checkEarth([41.1234567891, -8.5, -90, 1]), [41.1234568, -8.5, 270, 1]);
+  for (const bad of [null, [1, 2, 3], [91, 0, 0, 1], [0, 181, 0, 1], [0, 0, 0, 2], [0, 0, NaN, 1], ['1', 0, 0, 1], { 0: 1 }]) assert.equal(checkEarth(bad), null, JSON.stringify(bad));
+});
+
+test('its sender puts its stages on the map once they are driven; the satellite pictures have them from then on', async () => {
+  const { db, call } = setup();
+  const id = (await call('/api/mods', { me: 1, body: TRACK })).data.id, map = (o) => call(`/api/mods/${id}/map`, o), at = [57.1, -4.2, 270, 1];
+  assert.deepEqual((await map({ me: 1 })).data.stages, [], 'nothing driven: no line to put anywhere');
+  await call(`/api/mods/${id}/run`, { me: 1, body: run({ track: 'GB Hill Road' }) });
+  const j = (await map({ me: 1 })).data;
+  assert.deepEqual([j.location, j.stages.map((s) => [s.stageId, s.earth])], ['Scotland', [[ID, null]]]);
+  assert.ok(j.stages[0].points.length > 10);
+  assert.deepEqual([(await map({ me: 2 })).status, (await map({})).status, (await map({ me: 2, body: { stages: { [ID]: at } } })).status], [404, 401, 404], 'nobody else\'s business');
+  for (const stages of [{ [ID]: [200, 0, 0, 1] }, { Other: at }]) assert.equal((await map({ me: 1, body: { stages } })).status, 422);
+  assert.deepEqual((await map({ me: 1, body: { stages: { [ID]: at } } })).data, { id, placed: 1, total: 2 });
+  assert.doesNotMatch(earthJs(), /GB Hill Road/, 'not up yet');
+  await driveAll(call, id, TRACK); await up(call, id);
+  assert.match(earthJs(), /"GB Hill Road":\[57\.1,-4\.2,270,1\]/);
+  assert.match(labMapPage(), /"GB Hill Road":\{"lat":57\.1/);
+  const [m] = (await call('/api/mods')).data.mods;
+  assert.deepEqual(m.stages.map((s) => [s.earth || null, s.lengthM > 5000, s.line.length > 5]), [[at, true, true], [null, true, true]]);
+  assert.equal((await call('/api/mods/mine', { me: 1 })).data.mods[0].road.filter((s) => s.line).length, 2);
+  assert.equal((await inApp(call))[0].mod.earth, undefined, 'the app has no use for it');
+  // moved once it is up: at once; a new file of it keeps its place; taken off
+  await map({ me: 1, body: { stages: { [ID]: null, [ID2]: at } } });
+  assert.match(earthJs(), /"GB Hill Road Reverse":\[57\.1/);
+  assert.doesNotMatch(earthJs(), /"GB Hill Road":/);
+  await call(`/api/mods/${id}`, { me: 1, body: { ...TRACK, version: '1.1', file: { ...FILE, sha256: SHA('two') } } });
+  assert.deepEqual(JSON.parse(db.prepare('SELECT earth FROM mods WHERE id = ?').get(id).earth), { [ID2.toLowerCase()]: at });
+  const c = (await call('/api/mods', { me: 1, body: CAR })).data.id;
+  assert.equal((await call(`/api/mods/${c}/map`, { me: 1 })).status, 422, 'a car has no place');
+});
+
+test('the page has the stages and the cars the site has had all along, with the roads it knows', async () => {
+  const { db, call } = setup();
+  db.prepare("INSERT INTO routes (track, points, length, updated, stage_id) VALUES ('Barum Czech Rally Zlín Tam', ?, 11843, 0, 'SemetinFull')").run(JSON.stringify(road()));
+  const { shelf, mods } = (await call('/api/mods')).data, by = new Map(shelf.map((x) => [x.id, x]));
+  assert.deepEqual([mods.length, shelf.length > 15], [0, true]);
+  const s = by.get('palahi-semetin');
+  assert.deepEqual([s.kind, s.stages[0].track, s.stages[0].lengthM, s.stages[0].line.length > 5, s.stages[0].place, s.stages[1].line], ['track', 'Barum Czech Rally Zlín Tam', 11843, true, 'Czechia', undefined]);
+  assert.ok(shelf.every((x) => x.title && x.author && ['track', 'car'].includes(x.kind)));
+  assert.equal(shelf.filter((x) => /Puma/.test(x.title)).length, 1, 'one car in two versions: once');
 });
 
 test('without the tables there are just no mods', async () => {

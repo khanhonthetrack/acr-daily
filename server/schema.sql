@@ -883,7 +883,7 @@ CREATE TABLE IF NOT EXISTS livery_flags (
   created   INTEGER NOT NULL,
   PRIMARY KEY (livery_id, steam_id)
 );
--- The drivers' mods (src/mods.js, /mods, the app's DOWNLOADS; migration 0108): stages, cars and anything else for the game.
+-- The drivers' mods (src/mods.js, /mods, the app's DOWNLOADS; migration 0108): stages and cars.
 -- Never the file: its author's link, and the size and SHA-256 of the file the admin approved, which the app checks
 CREATE TABLE IF NOT EXISTS mods (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,   -- (the catalogue's item: mod-<id>)
@@ -902,7 +902,8 @@ CREATE TABLE IF NOT EXISTS mods (
   sha256      TEXT,                      -- of the whole file, taken in the sender's browser (never uploaded)
   stages      TEXT,                      -- JSON [{stageId, name}]: the game's ids of a stage mod's stages
   car         TEXT,                      -- JSON {id, telemetry, cls}: a car's id in the game's list, its name in the telemetry (both from its sender's run)
-  events      INTEGER NOT NULL DEFAULT 0,   -- a car in the pool for events (from its publishing on, unless the admin takes it out)
+  earth       TEXT,                      -- JSON {stage id: [lat, lon, rotDeg, scale]}: where its stages are, as its sender put them on the map (src/modmap.js)
+  events      INTEGER NOT NULL DEFAULT 0,   -- a car in the pool (from its publishing on, unless the admin takes it out)
   status      TEXT NOT NULL,             -- testing / pending / published / rejected / hidden / removed (src/mods.js STATUSES)
   note        TEXT,                      -- for the sender: why it was turned down or taken off
   next        TEXT,                      -- a new version waiting for the admin: JSON of the fields above (this one stays up)
@@ -960,6 +961,7 @@ CREATE TABLE IF NOT EXISTS mod_runs (
   car      TEXT NOT NULL,                -- the car's name in the telemetry
   car_id   TEXT,                         -- its id in the game's list, from the save
   points   TEXT,                         -- JSON [[x, z], ...]: the stage's route; a car's run: none
+  line     TEXT,                         -- the same with few points, for the page's cards (src/modmap.js thinLine)
   length   REAL NOT NULL,                -- m
   clock_ms INTEGER NOT NULL,
   created  INTEGER NOT NULL,

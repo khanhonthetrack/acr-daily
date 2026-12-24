@@ -26,7 +26,7 @@ export function setMods(data, at = Date.now()) {
   }
   for (const [track, id] of (data && data.tracks) || []) {
     const s = stages.get(low(id));
-    if (s) tracks.set(track, { rally: s.item.mod.place, stageName: s.name, surface: s.item.surface || null });
+    if (s) tracks.set(track, { rally: s.item.mod.place, stageName: s.name, surface: s.item.surface || null, earth: (s.item.mod.earth || {})[low(id)] || null });
   }
   SET = { items, stages, cars, tracks, at };
 }
@@ -48,9 +48,14 @@ export function stageLike(stages, stageId) {
   if (!stageId) return null;
   return stages.find((s) => low(s.stageId) === low(stageId)) || stages.find((s) => key(s.stageId) === key(stageId)) || null;
 }
-/** A track's name in the telemetry -> {rally, stageName, surface} when it is a mod's stage with a route, or null. */
+/** A track's name in the telemetry -> {rally, stageName, surface, earth} when it is a mod's stage with a route, or null. */
 export const modTrack = (track) => SET.tracks.get(track) || null;
+/** {track: [lat, lon, rotDeg, scale]} of the mods' stages their senders have placed on Earth (src/modmap.js, src/earth.js). */
+export const modEarths = () => Object.fromEntries([...SET.tracks].filter(([, x]) => x.earth).map(([track, x]) => [track, x.earth]));
 /** A mod's car by its exact name: {name, id, cls, telemetry, group, requires (its item), minApp, events}, or null. */
 export const modCar = (name) => (SET.cars.get(low(name)) || {}).car || null;
-/** The pool of mod cars an event can be made for: on offer now (so driven by their senders), not taken out by the admin. */
+/** The pool's cars, for community time trials and the events organizers make: on offer now (so driven by their senders), not
+ *  taken out by the admin. */
 export const eventModCars = () => liveMods().map((it) => it.mod.car).filter((c) => c && c.events);
+/** One of the pool's cars by its name, or null. */
+export const poolCar = (name) => { const c = modCar(name); return c && eventModCars().includes(c) ? c : null; };

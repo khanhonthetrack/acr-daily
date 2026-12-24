@@ -41,7 +41,7 @@ const REPO = 'https://github.com/khanhonthetrack/acr-daily';
 // the app's own photos as GitHub serves them (client/acr_daily/photos): an item's `image` there reaches every app, the
 // ones without the photo bundled too (photos.fetch), and costs the Worker nothing (embedded, the five banners of 14 Dec
 // 2026 took its bundle over the 3 MB a free plan allows)
-const PHOTOS_URL = 'https://raw.githubusercontent.com/khanhonthetrack/acr-daily/main/client/acr_daily/photos';
+export const PHOTOS_URL = 'https://raw.githubusercontent.com/khanhonthetrack/acr-daily/main/client/acr_daily/photos';
 
 // Sando Rally's Chile BioBio (sandorally.com/original-stages): its registration.json in the download names the rows.
 const SANDO_CHILE_BIOBIO = {
@@ -1206,7 +1206,7 @@ export function catalog(siteUrl = '', { test = false, app = null, remixers = nul
   // download and sends on to the author's; without an https address of ours, in a test, the page only). mine: the ones the
   // driver asking has sent, still to be driven or looked at, in place of the version of them that is up (mods.js testItems)
   const mods = mine.concat(liveMods().filter((it) => !mine.some((x) => x.id === it.id))).filter(newEnough).map(({ minApp, ...it }) => {
-    const { car, place, live, ...mod } = it.mod, zip = { ...it.package.zip };
+    const { car, place, live, earth, ...mod } = it.mod, zip = { ...it.package.zip };
     if (zip.url && zip.url.startsWith('/')) { if (siteUrl.startsWith('https://')) zip.url = siteUrl + zip.url; else delete zip.url; }
     return { ...it, image: it.image && siteUrl + it.image, package: { ...it.package, zip }, mod };
   });

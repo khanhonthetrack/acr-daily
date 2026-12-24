@@ -48,9 +48,12 @@ export const EVENT_RALLIES = [...RALLIES, 'Sweden'];
 // app's one stage list makes (client stagelist.OPEN), so only from that app on (the item's `eventsApp`: eventAppOf).
 // Balti Racing's Fafe and Ouninpohja and Lari Hoppula's Laukaa too (22 Dec 2026), under Portugal and Finland; Marcin
 // Steblej's Goworów and Spalona, under Poland (their calendars come with them: the stage builder's).
-// And the drivers' own mods (src/mods.js, /mods; the user, 24 Dec 2026: "It can be used in online rallies etc"): a stage
-// of a published one once its route is in, under the place it was sent with; a car of one, for an event
-// that is all in that car (everyone needs the same mod, so never one of a class's cars).
+// And the drivers' own mods (src/mods.js, /mods), stages and cars in one pool (the user, 24 Dec 2026: "The pool of modded
+// cars. Its only use for community time trials and the templates for organizers. Same do with tracks, they go to the pool
+// once approved"): what an organizer picks by hand, in the event form or in its spreadsheet template (src/eventsheet.js),
+// and the community time trials (src/timetrial.js setTtPrivate). A stage is under the place it was sent with; a car is an
+// event's one car (everyone needs the same mod, so never one of a class's cars). Nothing the site draws or
+// schedules by itself has one: siteCatalog (ranked, CAREER, official championships), rallyPool (cups' rounds), the dailies.
 export const COMMUNITY_EVENT_GROUPS = ['acrdaily', 'lousa', 'oxmod', 'palahi', 'neyte', 'crequy', 'janvi', 'balti', 'laukaa', 'tcacr', 'sknn', 'albert'];
 /** The first app that asks for a community track before DRIVE on an event and knows all their Rally Weekends. */
 export const COMMUNITY_EVENTS_APP = '0.2.8';
@@ -164,6 +167,10 @@ export async function keyOpens(env, l, q) {
 export const text = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 
 // ------------------------------------------------------------------ what an event can be made of
+
+/** The same for what the site draws or schedules by itself (ranked, CAREER, the official championships): never a driver's
+ *  mod, whatever place it was sent with ("The pool" at the top). */
+export const siteCatalog = (routes, now = Date.now()) => ({ ...catalog(routes.filter((r) => !modOfStage(r.stage_id)), now), modCars: [] });
 
 /** The stages a league event can use (the routes with the game's stage id), the cars and classes, the weathers.
  *  routes: [{track, stage_id, length}]. */

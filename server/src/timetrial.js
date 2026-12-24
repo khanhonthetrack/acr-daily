@@ -36,13 +36,16 @@
 // and calls), with the page's key ('p-<code>') for the week and a slot of their own: TT3, TT4... from TT3 on each
 // page, after the numbers of any page open at the same time (migration 0047: a stage is its page + its number), so the
 // app keeps the open ones by slot beside TT1 and TT2, and next week's community stages are TT3 and TT4 again (the
-// user, 24 Nov 2026: "i dont want 6 time trials, i want 4 only"), as TT1 and TT2 are every week.
+// user, 24 Nov 2026: "i dont want 6 time trials, i want 4 only"), as TT1 and TT2 are every week. They are where the drivers'
+// mods are raced, stages and cars both, beside the events organizers make (24 Dec 2026, leagues.js "The pool"): the
+// week's own TT1 and TT2 never have one.
 
-import { POOL_CARS as CARS, carByName } from './cars.js';   // (the held cars: never picked, cars.js)
+import { anyCar, POOL_CARS as CARS, carByName } from './cars.js';   // (the held cars: never picked, cars.js)
 import { describe, pickConditions, stageParts, TIMES, WEATHER } from './conditions.js';
 import { menuName } from './stages.js';
 import { itemOfStage } from './community.js';
 import { communityAppFor, COMMUNITY_EVENTS_APP, olderApp } from './leagues.js';
+import { modCar, modOfStage, MODS_APP, poolCar } from './modset.js';
 import { WEEKEND_RULES } from './weekend.js';
 import { routeInfo, validateRun } from './validate.js';
 import { timesAt } from './realism.js';
@@ -276,16 +279,18 @@ export async function setTtSlot(env, body, hash, now = Date.now()) {
     const h = hash(week + '|tt|' + slot + '|' + body.track);
     name = (CARS.map((_c, i) => CARS[(h + i) % CARS.length]).find((c) => !taken.has(c.name)) || CARS[h % CARS.length]).name;
   }
+  if (modCar(name)) return { error: "status: a driver's mod: for a community time trial (tt-private), never the week's own" };
   const car = carByName(name);
   if (!car) return { error: 'unknown car (see /api/cars)' };
   if (body.weather && !WEATHER[body.weather]) return { error: 'weather: ' + Object.keys(WEATHER).join(', ') };
   if (body.time && !TIMES.some((t) => t.id === body.time)) return { error: 'time: ' + TIMES.map((t) => t.id).join(', ') };
+  const route = await env.DB.prepare('SELECT stage_id FROM routes WHERE track = ?').bind(String(body.track)).first();
+  if (route && modOfStage(route.stage_id)) return { error: "status: a driver's mod: for a community time trial (tt-private), never the week's own" };
   const auto = pickConditions(body.track, hash(week + '|ttw|' + slot), hash(week + '|ttt|' + slot));
   const row = { week, slot, track: String(body.track), car: car.name, weather: body.weather || auto.weather, time: body.time || auto.time };
   await env.DB.prepare(`INSERT INTO tt_schedule (week, slot, track, car, weather, time) VALUES (?, ?, ?, ?, ?, ?)
     ON CONFLICT (week, slot) DO UPDATE SET track = excluded.track, car = excluded.car, weather = excluded.weather, time = excluded.time`)
     .bind(row.week, row.slot, row.track, row.car, row.weather, row.time).run();
-  const route = await env.DB.prepare('SELECT stage_id FROM routes WHERE track = ?').bind(row.track).first();
   // (a COMMUNITY track only a newer app sets up, 14 Dec 2026: said, as every app gets the week's stages)
   const need = route ? communityAppFor([row.track], [{ track: row.track, stage_id: route.stage_id }]) : null;
   const late = need && olderApp(env.MIN_APP_VERSION || '0.0.0', need) ? { warning: `only ACR Daily ${need} or newer can drive it` } : {};
@@ -294,11 +299,12 @@ export async function setTtSlot(env, body, hash, now = Date.now()) {
 
 /** A private page's first app: the one given (none: every app), or the newer one its stages on a COMMUNITY track need
  *  (leagues.js eventAppOf: the overtake.gg ones, 14 Dec 2026, from the app whose stage list gives them a Rally Weekend;
- *  an older one would DRIVE into a Rally Weekend it can't make). The old community tracks' 0.2.8: as given. */
-async function stagesMinApp(env, tracks, given) {
+ *  an older one would DRIVE into a Rally Weekend it can't make), or a car that is a driver's mod. The old community
+ *  tracks' 0.2.8: as given. */
+async function stagesMinApp(env, tracks, given, cars = []) {
   const { results } = await env.DB.prepare('SELECT track, stage_id FROM routes WHERE track IN (SELECT value FROM json_each(?))')
     .bind(JSON.stringify(tracks)).all();
-  const need = communityAppFor(tracks, results);
+  const track = communityAppFor(tracks, results), need = cars.some(modCar) && (!track || olderApp(track, MODS_APP)) ? MODS_APP : track;
   return need && olderApp(COMMUNITY_EVENTS_APP, need) && (!given || olderApp(given, need)) ? need : given || null;
 }
 
@@ -319,7 +325,7 @@ export async function setTtPrivate(env, body, hash, now = Date.now()) {
     const ends = body.endsAt == null ? null : Number(body.endsAt);
     if (ends != null && !(Number.isFinite(ends) && ends > rows[0].starts_at)) return { error: 'endsAt: a moment (ms) after it opens' };
     const listed = body.listed == null ? null : (body.listed ? 1 : 0);
-    const minApp = body.minApp != null ? await stagesMinApp(env, rows.map((r) => r.track), body.minApp) : null;
+    const minApp = body.minApp != null ? await stagesMinApp(env, rows.map((r) => r.track), body.minApp, rows.map((r) => r.car)) : null;
     await env.DB.prepare(`UPDATE tt_private SET title = COALESCE(?, title), min_app = CASE WHEN ? THEN ? ELSE min_app END,
         ends_at = COALESCE(?, ends_at), listed = COALESCE(?, listed) WHERE page = ?`)
       .bind(title, body.minApp != null ? 1 : 0, minApp, ends, listed, week).run();
@@ -335,13 +341,17 @@ export async function setTtPrivate(env, body, hash, now = Date.now()) {
   const rows = [];
   for (const s of stages) {
     if (!s || !s.track) return { error: 'each stage needs its track (the game\'s telemetry name)' };
-    const car = carByName(s.car);
-    if (!car) return { error: `unknown car ${JSON.stringify(s.car)} (see /api/cars)` };
+    const car = poolCar(s.car) || carByName(s.car);       // (or a driver's mod, from the pool)
+    if (!car) return { error: modCar(s.car) ? `status: ${s.car}: that mod is not in the pool now` : `unknown car ${JSON.stringify(s.car)} (see /api/cars)` };
     if (s.weather && !WEATHER[s.weather]) return { error: 'weather: ' + Object.keys(WEATHER).join(', ') };
     if (s.time && !TIMES.some((t) => t.id === s.time)) return { error: 'time: ' + TIMES.map((t) => t.id).join(', ') };
     rows.push({ track: String(s.track), car: car.name, weather: s.weather, time: s.time });
   }
-  const minApp = await stagesMinApp(env, rows.map((r) => r.track), body.minApp);
+  const { results: ids } = await env.DB.prepare('SELECT track, stage_id FROM routes WHERE track IN (SELECT value FROM json_each(?))')
+    .bind(JSON.stringify(rows.map((r) => r.track))).all();
+  const gone = ids.find((r) => modOfStage(r.stage_id) && !modOfStage(r.stage_id, true));
+  if (gone) return { error: `status: ${gone.track}: that mod is not in the pool now` };
+  const minApp = await stagesMinApp(env, rows.map((r) => r.track), body.minApp, rows.map((r) => r.car));
   const bytes = crypto.getRandomValues(new Uint8Array(PRIVATE.codeLength));
   const week = 'p-' + Array.from(bytes, (b) => '0123456789abcdefghijklmnopqrstuvwxyz'[b % 36]).join('');
   // (numbered from TT3, after any page open at the same time: two open at once never share a number)
@@ -397,7 +407,7 @@ export async function ttPicks(env, week, deps, now = Date.now()) {
 /** A stage as the app and the website take it: what a daily's challenge has (index.js challengeFor), for the time
  *  trial. route: its routes row ({points?, length, stage_id}). */
 export function stageOut(env, week, p, route, deps) {
-  const car = carByName(p.car), parts = stageParts(p.track), priv = isPrivateWeek(week);
+  const car = anyCar(p.car), parts = stageParts(p.track), priv = isPrivateWeek(week);
   const start = priv ? p.starts_at : weekStart(week), end = priv ? p.ends_at : start + WEEK;
   // a community stage (src/community.js): the item the app must have installed to drive it, and where it is
   const item = route ? itemOfStage(route.stage_id) : null;
@@ -411,6 +421,8 @@ export function stageOut(env, week, p, route, deps) {
     stageId: route ? route.stage_id || null : null,
     car: p.car, carId: car ? car.id : null, carClass: car ? car.cls : null,
     carAliases: car ? [car.telemetry, ...(car.aliases || [])].filter(Boolean) : [],
+    // (a car that is a driver's mod: what the app asks for before DRIVE, as an event's: client communityui.community_missing)
+    ...(car && car.requires ? { modCar: { id: car.id, name: car.name, telemetry: car.telemetry, requires: car.requires } } : {}),
     ...describe(p.weather, p.time),
     mode: 'weekend', weekend: WEEKEND_RULES, penaltyMs: 0,
     splits: deps.splits, timing: deps.timing,

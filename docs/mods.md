@@ -4,7 +4,7 @@ Drivers share their own stages and cars for the game, and nothing else: no sound
 the game's own cars or stages. ACR Daily **never hosts the file**: its author keeps it
 at a link of their own (overtake.gg, Google Drive, Dropbox, a GitHub release, MEGA, MediaFire, their own site), and the site
 holds what the mod is, that link, and the size and SHA-256 of the file. Everyone else finds it on the website's `/mods` page
-and in the app's DOWNLOADS, installs it, rates it, and drives it in online rallies.
+and in the app's DOWNLOADS, installs it, rates it, and drives it in community time trials and in the events organizers make.
 
 App 0.2.30 or newer (`MODS_APP` in `server/src/modset.js`); older apps don't get the drivers' mods in their lists.
 
@@ -24,7 +24,7 @@ App 0.2.30 or newer (`MODS_APP` in `server/src/modset.js`); older apps don't get
    Daily's own items: installed ones first, then the best rated. INSTALL ALL leaves them out: they're picked one by one.
 5. **Rating it.** 1 to 5 stars and a few words, from the app (RATE) or the site; not your own. "Report a problem" says the link
    is dead, the file isn't the one described, it breaks the game, or it's someone else's work. The admin sees the reports.
-6. **Racing on it.** See below.
+6. **Racing on it.** Community time trials and organizers' events: see [the pool](#the-pool).
 7. **A new version.** The sender changes theirs from *Your mods*. The version that is up stays up until the admin has looked.
    A new file needs a new version number, and all its runs again; new words, a new link to the same file or a new picture need
    none. Apps then show UPDATE.
@@ -35,8 +35,8 @@ The sender's runs are the proof that the link, the file and every stage in it wo
 
 - **which stage it was**, by the id the game itself writes in its save. If the form has another id for a stage, the run is
   refused and the sender is told the one the game uses;
-- **the stage's route**, start to finish, however long or short it is. It's what online events check runs against, so a stage can
-  be raced on the moment the mod is published;
+- **the stage's route**, start to finish, however long or short it is. It's what runs are checked against, so a stage can
+  be raced on the moment the mod is published, and it's the line on every map of it;
 - **the car's id and the name it reports**, for a car mod: this run is what puts the car in the pool. In one of the game's own
   cars it's refused, so a mod that only changes one of those can't get in.
 
@@ -72,17 +72,37 @@ the game updates, until its author sends a new one; one with no build stated sta
 Each mod is a set of its own (`stageswitch.learn`), whatever its files are called. Its stages are added to the one stage list
 with a Rally Weekend calendar (`stagelist.is_open`), and a mod never writes over the game's own rows there.
 
-## In online rallies
+## The map and the satellite picture
 
-- **A stage** can be in rallies, championships, cups, 1V1s, custom events and time trials as soon as its mod is published: its
-  sender's run is its route. It's listed under its place, with the mod's name.
-- **A car** goes into the pool of online rallies' cars as its mod is published: its sender has driven it, and that run gave its id
-  in the game and the name it reports; its class comes from the form. A rally can then be all in that car. The admin can take
-  it out of the pool and put it back (*Take it out of the online rallies' pool* on the Mods tab, or `--events off` / `on`), and
-  it stays out through new versions. `mod 12 publish --events off` publishes one without the pool.
-- **DRIVE** on an event with a mod the driver doesn't have offers to install it first.
-- The dailies, ranked and CAREER never use them: not everyone has them.
-- A mod taken off the site can't be picked for a new event. Events already made on it keep their stages' names and results.
+**The map** needs nothing from the sender: a stage's line is the road they drove.
+
+**The satellite picture** needs to know where on Earth that road is, and the game's files don't say. Once a stage is driven, *Put it on
+the map* in *Your mods* shows its line on satellite pictures: the sender finds the place (a town, or coordinates), pulls the start
+onto the real start, and the other end until the line lies on the road. The other stages of the mod come along unless they untick
+it. It can be done or changed at any time, also when the mod is up, and a new version keeps it. An invented place has none: leave it.
+
+What is kept (`mods.earth`) is what `geofits.js` has for the game's own stages, and the same pages use it: the stage maps' SATELLITE
+thumbnail, `/lab/map`, the run viewer, the mod's card. Code: `server/src/modmap.js`.
+
+## The pool
+
+A mod's stages and its car go into the pool as it's published. The pool is for two things:
+
+- **community time trials**: `admin.py tt-private "<track>|<car>"` takes a mod's stage, a mod's car or both, and `tt-random` draws from
+  them too (`--car "Rally Goat"`: that car on every stage). `admin.py mods published` prints the track names to use. The time trial is then for app
+  0.2.30 or newer;
+- **what organizers make**: rallies, championships, cups and custom events, in the form and in the spreadsheet template
+  (its lists of stages and cars, and a note in its Guide). A stage is listed under its place, with the mod's name; a car is the
+  event's one car, never one of a class.
+
+**Nothing the site draws or schedules by itself uses it**: not the dailies, the week's own time trial, ranked, CAREER, the official
+championships, or a cup's drawn rounds (`siteCatalog` in `leagues.js`, `rallyPool`, and refusals in the admin's own tools).
+
+- A car's class comes from the form, its id in the game and the name it reports from its sender's run. The admin can take a car out
+  of the pool and put it back (*Take it out of the pool* on the Mods tab, or `--events off` / `on`), and it stays out through new
+  versions. `mod 12 publish --events off` publishes one without the pool. A stage is out when its mod is hidden.
+- **DRIVE** on an event or a time trial with a mod the driver doesn't have offers to install it first.
+- A mod taken off the site can't be picked any more. Events already made on it keep their stages' names and results.
 
 ## Moderation
 
@@ -95,7 +115,7 @@ python tools/admin.py mods testing            :: still being driven by their sen
 python tools/admin.py mod 12 reject "The link asks for a password"
 python tools/admin.py mod 12 redrive --stage HillClimbForward "The run cut the first hairpin"
 python tools/admin.py mod 12 set --link https://...
-python tools/admin.py mod 12 set --events off  :: a car out of the online rallies' pool (on: back in)
+python tools/admin.py mod 12 set --events off  :: a car out of the pool (on: back in)
 python tools/admin.py mod 12 clear            :: its reports looked at
 python tools/admin.py mod 12 hide "Someone else's work"
 ```
@@ -109,7 +129,7 @@ it), and is a car fair in its class (publishing puts it in the pool)? The checks
 |---|---|
 | `server/src/mods.js` | The API, the form's rules, the ratings and reports, the admin's side |
 | `server/src/modset.js` | The published mods as the rest of the server looks them up (which mod a stage or a car is of) |
-| `server/src/modspage.js`, `modfile.js` | The `/mods` page; reading a file in the browser |
+| `server/src/modspage.js`, `modfile.js`, `modmap.js` | The `/mods` page; reading a file in the browser; putting a stage on the map |
 | `server/migrations/0108_mods.sql` | `mods`, `mod_runs` (the senders' runs), `mod_shots`, `mod_votes`, `mod_flags` |
 | `client/acr_daily/drivermods.py` | Installing, updating and removing one; which of mine a run was on |
 | `client/acr_daily/app.py` (`_contribute`, `_mod_run`) | Sending the runs, saying how many are left |

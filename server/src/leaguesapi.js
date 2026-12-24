@@ -2009,10 +2009,10 @@ const hiddenMinApp = (env) => env.HIDDEN_MIN_APP || '0.0.25';
 /** The first app that checks a cockpit-only event's camera (rules.camera, PR #102: COCKPIT_MIN_APP in wrangler.toml). */
 const cockpitMinApp = (env) => env.COCKPIT_MIN_APP || '0.2.13';
 
-/** A rally's stages an event can use (the routes with the game's stage id): [{track, stageId, lengthM}] (a cup's draw). */
+/** A rally's stages a cup's rounds are drawn from (the routes with the game's stage id): [{track, stageId, lengthM}]. Never a
+ *  driver's mod: those are only where someone picked them (leagues.js, "The pool"). */
 export async function rallyPool(env, rally) {
-  return (await routesRows(env)).filter((r) => stageParts(r.track).rally === rally && !r.remix   // (never a remixed one drawn, nor a mod's taken off)
-    && (!modOfStage(r.stage_id) || modOfStage(r.stage_id, true)))
+  return (await routesRows(env)).filter((r) => stageParts(r.track).rally === rally && !r.remix && !modOfStage(r.stage_id))   // (never a remixed one either)
     .map((r) => ({ track: r.track, stageId: r.stage_id, lengthM: Math.round(r.length || 0) }));
 }
 

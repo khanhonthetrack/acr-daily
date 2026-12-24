@@ -231,6 +231,12 @@ export async function dailyPool(env) {
   return { byTrack, tracks: spreadByCountry([...byTrack.keys()]) };
 }
 
+/** Is this track a driver's mod's stage (src/modset.js)? Those are for community time trials and organizers' events only. */
+const modTrackAsked = async (env, track) => {
+  const r = await env.DB.prepare('SELECT stage_id FROM routes WHERE track = ?').bind(String(track)).first();
+  return !!r && !!modOfStage(r.stage_id);
+};
+
 // The days rotate through the stages in this order. Each country's stages are spread evenly through it (a country with
 // a third of the stages comes every third one), not in hash order, where Sweden's 16 of 58 could come day after day.
 // The user, 22 Dec 2026, of the dailies: "I see so many repetitions" -> "spread cars and countries out".
@@ -1534,6 +1540,7 @@ async function adminCall(req, env, path) {
     if (!body.track) return err('need track');
     const car = body.car || '*';   // '*' = a random car each time
     if (car !== '*' && !carByName(car)) return err('unknown car (see /api/cars)');
+    if (await modTrackAsked(env, body.track)) return err("status: a driver's mod: never in the dailies, not everyone has it");
     await env.DB.prepare(
       `INSERT INTO pool (track, car, enabled) VALUES (?, ?, ?)
        ON CONFLICT (track, car) DO UPDATE SET enabled = excluded.enabled`)
@@ -1556,6 +1563,7 @@ async function adminCall(req, env, path) {
       if (!body.track || !body.car) return err('need track and car');
       const car = carByName(body.car);
       if (!car) return err('unknown car (see /api/cars)');
+      if (await modTrackAsked(env, body.track)) return err("status: a driver's mod: never in the dailies, not everyone has it");
       if (body.weather && !WEATHER[body.weather]) return err('weather: ' + Object.keys(WEATHER).join(', '));
       if (body.time && !TIMES.some((t) => t.id === body.time)) return err('time: ' + TIMES.map((t) => t.id).join(', '));
       const auto = pickConditions(body.track, hashStr(body.date + '|w|' + slot), hashStr(body.date + '|t|' + slot));

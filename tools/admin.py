@@ -60,10 +60,11 @@
                                 [--listed | --unlisted]  a private page changed: its title, its apps, its close (UTC);
                                                          --listed makes it public (the main time trial page points to
                                                          it while it is open), --unlisted link-only again
-  python admin.py tt-random [stages] [--title "..."] [--days 7] [--starts ...] [--max-km 16] [--min-app V] [--dry-run]
+  python admin.py tt-random [stages] [--title "..."] [--days 7] [--starts ...] [--max-km 16] [--car "..."] [--min-app V] [--dry-run]
                                                          a community time trial page (public while open) with stages drawn
                                                          at random (2) from every community stage the server has a route
-                                                         for, each of another place, each with a random car
+                                                         for, the drivers' mods with them, each of another place, each
+                                                         with a random car, the drivers' too (--car: that one)
   python admin.py comments [days]                       the drivers' comments of the last 7 days (or `days`), every
                                                          kind: dailies, time trial, league events, cup and 1V1 matches
   python admin.py comment-hide 12 [--show]               take a comment down (off the boards and pages; its driver still
@@ -105,8 +106,9 @@
                          [--events on|off] [--file C:\\Downloads\\mod.zip] [--stage <its id>]
                                                          publish one (or its new version), turn it down or take it off
                                                          (the sender is told, with the note), clear its reports, change
-                                                         it (set), take its car out of the online rallies'
-                                                         pool or put it back (--events), delete it. redrive:
+                                                         it (set), take its car out of the pool (community
+                                                         time trials, organizers' events) or put it back
+                                                         (--events), delete it. redrive:
                                                          its sender drives a stage again (--stage; without, all of
                                                          them) before it can be published. --file:
                                                          the one you downloaded from its link and tried: nothing is done
@@ -137,9 +139,10 @@ SERVER = os.environ.get('ACR_DAILY_SERVER', '').rstrip('/')
 KEY = os.environ.get('ACR_DAILY_ADMIN_KEY', '')
 
 
-def draw_community(cat, n, max_km=16.0, rng=random):
-    """n community stages at random from /api/catalog's answer, each with a random car -> ['track|car', ...]. The place
-    is drawn first, then its stage: one with many variants comes up no more often than one with a single road."""
+def draw_community(cat, n, max_km=16.0, rng=random, car=None):
+    """n community stages at random from /api/catalog's answer (the drivers' mods with them), each with a random car of the
+    game's or of the drivers' -> ['track|car', ...]. The place is drawn first, then its stage: one with many variants comes
+    up no more often than one with a single road. car: this one on all of them."""
     places = {}
     for r in cat['rallies']:
         fits = [s['track'] for s in r['stages'] if s['lengthM'] <= max_km * 1000] if r.get('community') else []
@@ -147,7 +150,7 @@ def draw_community(cat, n, max_km=16.0, rng=random):
             places[r['name']] = fits
     if len(places) < n:
         sys.exit('only %d community places with a stage of up to %g km' % (len(places), max_km))
-    cars = rng.sample([c['name'] for c in cat['cars']], n)
+    cars = [car] * n if car else rng.sample([c['name'] for c in cat['cars'] + cat.get('modCars', [])], n)
     return ['%s|%s' % (rng.choice(places[p]), car) for p, car in zip(rng.sample(sorted(places), n), cars)]
 
 
@@ -292,6 +295,7 @@ def print_mod(m):
     d = m.get('drive') or {}
     if d.get('total') and (n or m['status'] in ('testing', 'pending')):
         print('      driven by its sender: %d of %d%s' % (d['done'], d['total'], ', left: ' + ', '.join(d['left']) if d.get('left') else ''))
+    if d.get('total'):                                      # (its track's name in the game: what tt-private takes)
         for r in m.get('runs') or ():
             print('        %-28s %5.1f km  %d:%06.3f  %s (%s)' % (r.get('name') or r.get('stageId') or 'the car', (r.get('length') or 0) / 1000,
                                                                r['clockMs'] // 60000, r['clockMs'] % 60000 / 1000, r.get('car'), r.get('track')))
@@ -475,17 +479,19 @@ def main(a):
             print('  warning:', r['warning'])
     elif a[0] in ('tt-private', 'tt-random'):
         if a[0] == 'tt-random':                              # (its stages drawn, then a page like any other)
-            km, keep, i = 16.0, [], 1
+            km, car, keep, i = 16.0, None, [], 1
             while i < len(a):
                 if a[i] == '--max-km' and i + 1 < len(a):
                     km, i = float(a[i + 1]), i + 2
+                elif a[i] == '--car' and i + 1 < len(a):
+                    car, i = a[i + 1], i + 2
                 else:
                     keep.append(a[i])
                     i += 1
             n = int(keep.pop(0)) if keep and keep[0].isdigit() else 2
             if not 1 <= n <= 4:
                 sys.exit('1 to 4 stages')
-            drawn = draw_community(call('GET', '/api/catalog'), n, km)
+            drawn = draw_community(call('GET', '/api/catalog'), n, km, car=car)
             for d in drawn:
                 print('drawn:', d.replace('|', ' · '))
             if '--dry-run' in keep:

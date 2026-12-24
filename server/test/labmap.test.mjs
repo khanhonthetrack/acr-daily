@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { labMapPage } from '../src/labmap.js';
 import { GEO_FITS } from '../src/geofits.js';
 import { statsPage } from '../src/statspage.js';
-import { EARTH, EARTH_JS } from '../src/earth.js';
+import { EARTH, earthJs } from '../src/earth.js';
 
 // the page's conversion, taken from the page itself so the test checks what the browser runs
 const page = labMapPage();
@@ -52,7 +52,7 @@ test('stage pages link the satellite map for the stages on it', () => {
   assert.ok(h.includes(JSON.stringify(EARTH)));                     // the stages on Earth, for the link and the map
 });
 test('the pages draw lined-up stages as they are on Earth (not mirrored)', () => {
-  const ctx = new Function(EARTH_JS + '; return {EARTH, earthScreen, earthLL, earthAngle};')();
+  const ctx = new Function(earthJs() + '; return {EARTH, earthScreen, earthLL, earthAngle};')();
   const [track, g] = Object.entries(ctx.EARTH).find(([, v]) => v[3] === 1);
   const T = ctx.earthScreen(g);
   // the same point moved 100 m in game x and z: on screen, the turn from one to the other must keep its direction

@@ -2,13 +2,15 @@
 // The game's coordinates are a mirror image of the real place; for a stage lined up with the real roads (geofits.js)
 // the pages draw it as it really is: earthScreen() turns game (x, z) into screen metres (east right, north up).
 import { GEO_FITS } from './geofits.js';
+import { modEarths } from './modset.js';
 
 /** track -> [lat, lon, rotDeg, scale] of the game's (0, 0), for the stages that line up (every map is mirrored in x). */
 export const EARTH = Object.fromEntries(Object.entries(GEO_FITS).filter(([, f]) => f.ok)
   .map(([t, f]) => [t, [f.lat, f.lon, f.rotDeg, f.scale || 1]]));
 
-/** The same, as browser code to put in a page's script. */
-export const EARTH_JS = `var EARTH=${JSON.stringify(EARTH)};
+/** The same, as browser code to put in a page's script, with the drivers' stages their senders have placed (src/modmap.js):
+ *  asked for as a page is made. */
+export const earthJs = () => `var EARTH=${JSON.stringify({ ...EARTH, ...modEarths() })};
 function earthEN(g,p){var q=g[3],xm=-p[0]*q,zm=p[1]*q,r=g[2]*Math.PI/180,c=Math.cos(r),s=Math.sin(r);return [xm*c-zm*s,xm*s+zm*c]}
 function earthLL(g,p){var en=earthEN(g,p);return [g[0]+en[1]/111132.954,g[1]+en[0]/(111319.49*Math.cos(g[0]*Math.PI/180))]}
 function earthScreen(g){return g?function(p){var en=earthEN(g,p);return [en[0],-en[1]]}:function(p){return p}}

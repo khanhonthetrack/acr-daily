@@ -14,8 +14,8 @@ and nothing in it is ever run. A .tcacr in it is a stage to be built here (tcsta
 
 Its sender drives it before anyone else has it ("The stages have to be run at least once by the submitter", the user, 24 Dec
 2026): the site gives it to their app alone, marked mod.test {total, done, left}, and every clean run on it is sent there by
-itself (tests, driven; app.App._contribute) until each stage has one, or the car one: that is what puts them in the pool of
-online rallies' stages and cars.
+itself (tests, driven; app.App._contribute) until each stage has one, or the car one: that is what puts them in the pool,
+for community time trials and what organizers make.
 
 Its containers are a set of their own whatever their names (stageswitch.learn), and its stages get their Rally Weekend from
 the one stage list (stagelist.is_open), which is what makes them drivable in leagues, rallies and cups."""

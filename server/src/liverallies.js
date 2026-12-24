@@ -49,7 +49,7 @@ import { modCar } from './modset.js';
 import { TIMES } from './conditions.js';
 import { drawStages } from './cups.js';
 import { withTeams } from './drivers.js';
-import { catalog, checkEvent, DEFAULT_RULES, entryState, newCode, normCode, OFFICIAL_OWNER, RALLIES, text } from './leagues.js';
+import { siteCatalog, checkEvent, DEFAULT_RULES, entryState, newCode, normCode, OFFICIAL_OWNER, RALLIES, text } from './leagues.js';
 import { eventOut, eventsRows, holderMemberStmt, matchRows, routesRows } from './leaguesapi.js';
 import { drawWeather } from './officialleagues.js';
 import { badWord } from './wordfilter.js';
@@ -422,7 +422,7 @@ const hhmm = (min) => `${String(Math.floor(min / 60) % 24).padStart(2, '0')}:${S
  *  damage carries through), the class's cars. Any stage of the country, a daily's or the time trial's too: the app tells
  *  each run's mode apart (START SSn for ranked, START OFFICIAL RALLY for a daily). -> checkEvent's value, or null. */
 export function drawSession(s, starts, routes, rand = Math.random, car = null) {
-  const cat = catalog(routes);
+  const cat = siteCatalog(routes);
   if (isCustom(s)) {                                   // (a CUSTOM event: its maker's stages, nothing drawn)
     const sp = s.spec;
     const c = checkEvent({ name: s.name, rally: (sp.rally || '').split(' · ')[0],
