@@ -75,6 +75,17 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    // (not released yet: LATEST_VERSION is 0.2.29. Its test builds, 0.2.29.N, show it. English only, and the date to set:
+    // at release)
+    version: '0.2.30', date: '2026-12-26', title: N_("Fixes: no more false retirements in events, and times that get sent"), photo: 'leagues',
+    changes: [
+      FIX(N_("A stage driven outside your event, like a time attack or practice, no longer counts as the event's run, so it can't put you out.")),
+      FIX(N_("Cockpit-only events: if the game hangs or crashes, it no longer counts as leaving the cockpit camera.")),
+      FIX(N_("DRIVE no longer stops when you have a mod with a hyphen in its stage's name.")),
+      FIX(N_("A finished run is kept on your PC until the server has it. Closing the app too soon no longer loses your time.")),
+    ],
+  },
+  {
     version: '0.2.29', date: '2026-12-24', title: N_("RP24 Szuter, and smoother replays from inside the car"), photo: 'replay',
     changes: [
       NOTE(N_("Merry Christmas from ACR Daily! Thank you for driving with us.")),
