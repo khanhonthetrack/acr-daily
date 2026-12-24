@@ -2112,17 +2112,16 @@ class CreditsApi(unittest.TestCase):
 
 class TooOldForTheServer(unittest.TestCase):
     def test_refused_run_is_not_queued_and_queued_ones_are_dropped(self):
+        import tempfile
         a = api_mod.Api({'token': 'x' * 64})
         refuse = api_mod.ApiError('invalid: ACR Daily 0.14.1 is too old', api_mod.TOO_OLD)
-        with mock.patch.object(a, '_req', side_effect=refuse), mock.patch.object(a, '_queue') as q:
-            with self.assertRaises(api_mod.ApiError):
-                a.submit({'challengeId': '2026-10-06/1'})
-            q.assert_not_called()
         offline = api_mod.ApiError('server not reachable')
-        with mock.patch.object(a, '_req', side_effect=offline), mock.patch.object(a, '_queue') as q:
-            with self.assertRaises(api_mod.ApiError):
-                a.submit({'challengeId': '2026-10-06/1'})
-            q.assert_called_once()
+        home = tempfile.mkdtemp()
+        with mock.patch('acr_daily.settings.PENDING', os.path.join(home, 'pending.json')), mock.patch('acr_daily.settings.DIR', home):
+            for n, (err, queued) in enumerate(((refuse, 0), (offline, 1), (refuse, 0))):   # (then the queued one too)
+                with mock.patch.object(a, '_req', side_effect=err), self.assertRaises(api_mod.ApiError):
+                    a.submit({'challengeId': '2026-10-06/1', 'startedAt': n})
+                self.assertEqual(len(a._pending()), queued)
 
 
 if __name__ == '__main__':

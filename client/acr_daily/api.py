@@ -1,6 +1,7 @@
 """Talks to the ACR Daily server."""
 import hashlib
 import html
+import http.client
 import http.server
 import json
 import os
@@ -13,7 +14,7 @@ import urllib.request
 import webbrowser
 
 from . import USER_AGENT, __version__, settings
-from . import i18n, who
+from . import i18n, waiting, who
 from .i18n import _
 
 
@@ -136,6 +137,7 @@ class Api:
     def __init__(self, s):
         self.s = s
         self.lock = threading.Lock()
+        self._sending = []     # the runs being sent right now, as pending.json holds them (submit)
 
     @property
     def base(self):
@@ -226,7 +228,8 @@ class Api:
                 self.s['token'] = ''
                 settings.save(self.s)
             raise ApiError(msg, e.code) from None
-        except (urllib.error.URLError, OSError, ValueError) as e:
+        except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as e:
+            # (HTTPException: an answer cut off half way, IncompleteRead, is none of the others)
             why = str(getattr(e, 'reason', e))
             raise ApiError(_('server not reachable (%s)') % why, unreachable=True, why=why) from None
 
@@ -440,23 +443,38 @@ class Api:
     # ---------------------------------------------------------------- runs
 
     def submit(self, result):
-        """Send a run; if that fails it is queued and sent later by flush(). Runs reach the server in the order they were
-        driven (it counts each daily's first run to arrive): older ones still queued go first, and while they can't, this
-        one waits behind them."""
+        """Send a run; if that fails it stays queued and is sent later by flush(). Runs reach the server in the order they
+        were driven (it counts each daily's first run to arrive): older ones still queued go first, and while they can't,
+        this one waits behind them. It is on disk before it is sent and comes off once the server has answered: the app
+        closed (or crashed) meanwhile lost it for good (what most likely became of the runs of reports #712 and #738)."""
         body = dict(who.stamp(self, dict(result)), appVersion=__version__)
         if not who.sendable(body, self.s):         # (another driver signed in meanwhile: it waits for its own)
             self._queue(body)
             raise ApiError(_('it waits until its driver signs in here again'))
-        if self.flush():
-            self._queue(body)
-            raise ApiError(_('older runs are still waiting to be sent'))
+        what = self._what(body)
         try:
+            self._queue(body, sending=True)
+        except OSError as e:                       # (a full disk: sent all the same)
+            waiting.note('%s: could not be kept until it is sent: %s' % (what, e))
+        keep = True
+        try:
+            if self.flush():
+                raise ApiError(_('older runs are still waiting to be sent'))
             r = self._req('POST', run_path(body), body, auth=True, seat=body.get('seat'))
+            keep = False
+            waiting.note('%s: sent' % what)
             return r
         except ApiError as e:
-            if e.code != TOO_OLD and not refused(e):   # a run the server won't take now never will be
-                self._queue(body)
+            keep = e.code != TOO_OLD and not refused(e)   # a run the server won't take now never will be
+            waiting.note('%s: %s (%s): %s' % (what, 'not sent yet' if keep else 'not taken by the server', e.code, e.why or e))
             raise
+        finally:
+            self._sent(body, keep)
+
+    @staticmethod
+    def _what(body):
+        """A run in the app's notes: its challenge and its result."""
+        return 'run %s (%s, %s)' % (body.get('challengeId'), body.get('status'), body.get('totalMs'))
 
     def report(self, fields):
         """A bug report (server/src/reports.js), as the website's /report files one: {title, body, area, appVersion,
@@ -469,18 +487,48 @@ class Api:
         return self._req('POST', '/api/reports/%d/files?%s' % (int(report_id), q), raw=(data, 'application/gzip'),
                          auth=True, timeout=60)
 
-    def _queue(self, body):
+    def _queue(self, body, sending=False):
+        """A run kept in pending.json; sending: submit is sending it now (flush leaves it alone, and it isn't counted as
+        waiting) until _sent says how that went."""
         with self.lock:
+            if sending:
+                self._sending.append(json.dumps(body))
             q = self._pending()
             q.append(body)
-            os.makedirs(settings.DIR, exist_ok=True)
-            with open(settings.PENDING, 'w', encoding='utf-8') as f:
-                json.dump(q[-50:], f)
-            self._pending_n = self._mine(q[-50:])
+            self._save_pending(q[-50:])
+
+    def _sent(self, body, keep):
+        """submit is done with this run: off the queue, or (keep) waiting there like any other."""
+        key = json.dumps(body)
+        with self.lock:
+            self._sending.remove(key)
+            q = self._pending()
+            at = next((i for i, b in enumerate(q) if json.dumps(b) == key), None)
+            if keep == (at is not None):
+                self._pending_n = self._mine(q)
+                return
+            if keep:                               # (it couldn't be written before: once more)
+                q.append(body)
+            else:
+                del q[at]
+            try:
+                self._save_pending(q[-50:])
+            except OSError as e:
+                waiting.note('%s: the runs waiting to be sent could not be written: %s' % (self._what(body), e))
+
+    def _save_pending(self, q):
+        os.makedirs(settings.DIR, exist_ok=True)
+        with open(settings.PENDING, 'w', encoding='utf-8') as f:
+            json.dump(q, f)
+        self._pending_n = self._mine(q)
 
     def _mine(self, q):
-        """How many of the runs waiting this sign-in can send (another driver's wait for theirs: who.py)."""
-        return sum(1 for b in q if isinstance(b, dict) and who.sendable(b, self.s))
+        """How many of the runs waiting this sign-in can send (another driver's wait for theirs: who.py), the ones being
+        sent right now left out."""
+        return sum(1 for b in q if isinstance(b, dict) and who.sendable(b, self.s) and not self._in_flight(b))
+
+    def _in_flight(self, body):
+        return bool(self._sending) and json.dumps(body) in self._sending
 
     def _pending(self):
         try:
@@ -525,14 +573,16 @@ class Api:
                 self._pending_n = 0
                 return 0
             for body in q:
-                if not who.sendable(body, self.s):
+                if not who.sendable(body, self.s) or self._in_flight(body):
                     left.append(body)
                     continue
                 try:
                     self._req('POST', run_path(body), body, auth=True, seat=body.get('seat'))
                     sent += 1
+                    waiting.note('%s: sent (it was waiting)' % self._what(body))
                 except ApiError as e:
                     if 'too late' in str(e) or 'invalid' in str(e).lower() or e.code == TOO_OLD:
+                        waiting.note('%s: not taken by the server, dropped (%s): %s' % (self._what(body), e.code, e))
                         continue   # the server will never take it, drop it
                     left.append(body)
             with open(settings.PENDING, 'w', encoding='utf-8') as f:
