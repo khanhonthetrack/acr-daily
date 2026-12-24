@@ -39,8 +39,9 @@ check(gp(0.6) == false and count("WB_ReplayPage_C") == 1, "not again before SEAR
 check(gp(2.1) == false and count("WB_ReplayPage_C") == 2, "again after SEARCH_S")
 SLOW.moving = true
 local before = total()
-for i = 1, 40 do gp(3.0 + i * 0.5) end
-check(total() == before, "no search while driving")
+for i = 1, 40 do gp(3.0 + i * 0.5) end                -- (20 s of a stage: one class every 5 s, the three in turn)
+check(total() - before <= 4, "hardly a search while driving: " .. (total() - before))
+check(total() - before >= 3, "a replay of the car moving is still seen")
 SLOW.moving = false
 -- a page found is kept: asked whether it is up, not searched for again
 local up = false
@@ -55,6 +56,11 @@ check(gp(30.6) == true, "the page kept: seen up while the car is said to move")
 check(total() == n, "no search for it")
 up = false
 check(gp(31.2) == false, "put away")
+up = true
+for i = 1, 200 do gp(32.0 + i * 0.6) end
+check(gp(160.0) == true, "still known after two minutes of moving")
+up = false
+gp(161.0)
 SLOW.moving = false
 FOUND = nil
 

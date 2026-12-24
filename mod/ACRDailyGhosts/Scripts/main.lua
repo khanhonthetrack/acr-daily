@@ -141,11 +141,21 @@ end
 -- Every SUM_S on a stage, one line: the game's frames (how many, the long ones), this mod's share of them (its average
 -- and its longest, each part's longest). A freeze report then says whether it was the mod's own frames or not.
 SLOW.SUM_S = 10
+-- Is your car driving? By where it was a moment ago (x, y, z in cm, at t), more than 2 m/s. Not by its GetVelocity: the
+-- game moves a car itself and that says 0 at any speed (never once "driving" in 587 summaries of 10 s of stages being
+-- driven, 0.2.25 to 0.2.28), so all that waits for the car to stop never did.
+function SLOW.at(t, x, y, z)
+    local p = SLOW.was
+    if p and t > p[1] then
+        SLOW.moving = math.sqrt((x - p[2]) ^ 2 + (y - p[3]) ^ 2 + (z - p[4]) ^ 2) / (t - p[1]) > 200
+    end
+    SLOW.was = {t, x, y, z}
+end
 SLOW.REOPEN_S = 10                               -- (the app's files opened again at most this often: never driving)
 function SLOW.sum(t0, ms, parts)
     local s = SLOW.win
     if not s or SLOW.stage_frames <= 300 then
-        SLOW.win = {t = t0, n = 0, mod = 0, mod_max = 0, gap_max = 0, g33 = 0, g50 = 0, g100 = 0, parts = {}, last = t0}
+        SLOW.win = {t = t0, n = 0, mod = 0, mod_max = 0, gap_max = 0, g33 = 0, g50 = 0, g100 = 0, parts = {}, sums = {}, last = t0}
         return
     end
     local gap = (t0 - s.last) * 1000
@@ -158,16 +168,57 @@ function SLOW.sum(t0, ms, parts)
     if gap >= 100 then s.g100 = s.g100 + 1 end
     for _, x in ipairs(parts) do
         if x[2] > (s.parts[x[1]] or 0) then s.parts[x[1]] = x[2] end
+        s.sums[x[1]] = (s.sums[x[1]] or 0) + x[2]
     end
     if t0 - s.t >= SLOW.SUM_S then
         local p = {}
-        for _, x in ipairs(parts) do p[#p + 1] = string.format("%s %.1f", x[1], s.parts[x[1]] or 0) end
+        for _, x in ipairs(parts) do
+            p[#p + 1] = string.format("%s %.1f, %.2f a frame", x[1], s.parts[x[1]] or 0, (s.sums[x[1]] or 0) / math.max(1, s.n))
+        end
         SLOW.say("frames: %d in %.0f s (%.0f a second), longest %.0f ms, %d of 33+ ms, %d of 50+, %d of 100+; this mod: " ..
                  "%.2f ms a frame, longest %.1f (%s)%s", s.n, t0 - s.t, s.n / (t0 - s.t), s.gap_max, s.g33, s.g50, s.g100,
-                 s.mod / math.max(1, s.n), s.mod_max, table.concat(p, ", "), SLOW.moving and ", driving" or "")
-        SLOW.win = {t = t0, n = 0, mod = 0, mod_max = 0, gap_max = 0, g33 = 0, g50 = 0, g100 = 0, parts = {}, last = t0}
+                 s.mod / math.max(1, s.n), s.mod_max, table.concat(p, "; "), SLOW.moving and ", driving" or "")
+        SLOW.win = {t = t0, n = 0, mod = 0, mod_max = 0, gap_max = 0, g33 = 0, g50 = 0, g100 = 0, parts = {}, sums = {}, last = t0}
     end
 end
+
+-- The player's controller without a search. UEHelpers' own GetPlayerController (UE4SS's, version 3) walks every object of
+-- the engine each time it is asked, and its GetWorld asks it too: this mod asks both, on every frame (pawn, the pages,
+-- drive.lua, hud.lua), so each frame of a stage paid several walks, ghost cars off too. In 10 drivers' logs of stages
+-- driven (0.2.25 to 0.2.28, read 24 Dec 2026) the mod took 1 to 5.4 ms a frame, 7 to 27 % of it, and a walk was the
+-- longest thing in half of its slow frames (24 ms the middle one, up to 232).
+-- The game's own player (a LocalPlayer, there for the game's whole life) says which controller is its own now: a level
+-- loaded, a restart, another car, always the one of the moment. Not to be read (between two levels, a game that changed):
+-- searched for, as before. UEHelpers' table is this mod's own copy (each mod has its own Lua), so all its scripts get it.
+MINE = {player = nil, said = nil}                -- (a global: main.lua is at Lua's 200 locals)
+function MINE.install(H)
+    local search = H.GetPlayerController
+    H.GetPlayerController = function()
+        if MINE.player then
+            local ok, pc = pcall(function()
+                local c = MINE.player:IsValid() and MINE.player.PlayerController or nil
+                return c and c:IsValid() and c or nil
+            end)
+            if ok and pc then return pc end
+        end
+        local pc = search()
+        local ok, p = pcall(function()
+            if not pc:IsValid() then return nil end
+            local x = pc.Player
+            return x:IsValid() and x.PlayerController:GetAddress() == pc:GetAddress() and x or false
+        end)
+        MINE.player = ok and p or nil
+        if not ok or p ~= nil then                       -- (a controller found: is its player to be read? said once)
+            local how = MINE.player and "from the game's own player" or "searched for each time"
+            if how ~= MINE.said then
+                MINE.said = how
+                log("the player's controller: %s", how)
+            end
+        end
+        return pc
+    end
+end
+MINE.install(UEHelpers)
 
 -- This mod's clock (seconds, wall time since the game started: the C library's clock() on Windows), and the app's
 -- clock mapped onto it: the app writes a file at most a frame or so before it is read here, so the smallest
@@ -1152,8 +1203,7 @@ end
 local function warm_up(me, me_at, t)
     -- (while you stand still) one more car made ahead of time, of a model the app says may come and short of
     if spawned_this_frame or t - warm_t < WARM_S or pooled >= POOL_MAX then return end
-    local ok, v = pcall(function() return me:GetVelocity() end)
-    if not ok or not v or math.sqrt(v.X * v.X + v.Y * v.Y + v.Z * v.Z) > 200 then return end
+    if SLOW.moving then return end
     for cls, want in pairs(warm) do
         local have = #(pool[cls] or {})
         for _, c in pairs(cars) do
@@ -1196,13 +1246,12 @@ local settings_comp, settings_event, settings_now = nil, nil, nil
 local MISS_S = 5.0
 local missed_at = {}
 local function may_search(what)
-    -- (and never again while your car is driving: one walk through every object froze the game for a moment, in the
-    -- middle of a stage, every MISS_S, a player's "brief freezes every few seconds", 5 Dec 2026; looked for again when
-    -- the car stops: the finish, a crash, the next start line)
-    if SLOW.moving then return false end
+    -- (while your car is driving, only every 30 s: one walk through every object froze the game for a moment, in the
+    -- middle of a stage, every MISS_S, a player's "brief freezes every few seconds", 5 Dec 2026. Not never: what is
+    -- first there on the move, the penalties, is still found)
     local t = os.clock()
     local at = missed_at[what]
-    if at and t - at < MISS_S then return false end
+    if at and t - at < (SLOW.moving and 30.0 or MISS_S) then return false end
     missed_at[what] = nil
     return true
 end
@@ -2865,11 +2914,11 @@ local function tick()
     if me then                                         -- (slow frames: on a stage, and driving or not)
         SLOW.stage_frames = SLOW.stage_frames + 1
         if frame % 15 == 0 then
-            local okv, v = pcall(function() return me:GetVelocity() end)
-            SLOW.moving = okv and v ~= nil and math.sqrt(v.X * v.X + v.Y * v.Y + v.Z * v.Z) > 200
+            local okl, l = pcall(function() return me:K2_GetActorLocation() end)
+            if okl and l then SLOW.at(t, l.X, l.Y, l.Z) else SLOW.was, SLOW.moving = nil, false end
         end
     elseif SLOW.stage_frames > 0 then
-        SLOW.stage_frames, SLOW.moving, SLOW.miss = 0, false, {}
+        SLOW.stage_frames, SLOW.moving, SLOW.miss, SLOW.was = 0, false, {}, nil
     end
     if me then
         SLOW.run("penalty", read_penalty, t)

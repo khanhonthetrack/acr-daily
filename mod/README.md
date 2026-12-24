@@ -100,4 +100,8 @@ The app plays each driver back slightly in the past, along a smooth curve throug
 - The files the app and the mod share are kept open for good and overwritten in place, with each update's number on
   every line, so a half-written one is skipped. Opening a file that was just changed costs several milliseconds each
   time (Windows' virus check): the game thread went from 5 to 10 ms a frame with 60 updates a second before this.
+- UE4SS's `UEHelpers.GetPlayerController()` and `GetWorld()` walk every object of the engine on every call. The mod
+  called them several times a frame, ghost cars off too. `main.lua` (`MINE`) puts its own in their
+  place, which asks the game's `LocalPlayer`; keep every other `FindAllOf` off the frames of a stage.
+- Your car's `GetVelocity()` says 0 at any speed: whether it drives is told by where it is (`SLOW.at`).
 - More in [docs/ingame-app.md](../docs/ingame-app.md#drive-without-restarting-the-game).

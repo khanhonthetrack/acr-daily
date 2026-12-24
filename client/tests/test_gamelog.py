@@ -337,6 +337,18 @@ class SentByTheDriver(unittest.TestCase):
         with mock.patch.object(gamelog, 'ue4ss_dir', lambda exe=None: None):
             self.assertEqual(gamelog.ue4ss_timing(), '')                         # (no game found: nothing)
 
+    def test_the_log_is_found_where_the_game_is(self):
+        # (Send diagnostics asked for the log of no game at all: "(none)" in every report from 0.2.25 to 0.2.29)
+        game = tempfile.mkdtemp()
+        d = os.path.join(game, 'acr', 'Binaries', 'Win64', 'ue4ss')
+        os.makedirs(d)
+        with open(os.path.join(d, 'UE4SS.log'), 'w', encoding='utf-8') as f:
+            f.write(self.LOG)
+        api = FakeApi()
+        with mock.patch.dict(os.environ, ENV), mock.patch('acr_daily.modinstall.game_dir', lambda *a, **k: game):
+            gamelog.send_manual(api, 'freezes').join(5)
+        self.assertIn("The game mod's frame timings: 1 game frames of 150 ms", api.reports[0]['body'])
+
     def test_a_failure_is_said(self):
         api, got = FakeApi(), []
         api.report = mock.Mock(side_effect=OSError('offline'))

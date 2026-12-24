@@ -145,10 +145,11 @@ end
 -- the game's own replay or Photo Mode on screen: the displays hidden there unless the app says keep them (hud.replay;
 -- DashimakiG's suggestion, 3 Dec 2026). Only these few page classes, twice a second; each one found is kept and only
 -- asked whether it is up. A search goes through every object of the engine (three of them, twice a second, on the game's
--- thread: a player's "brief freezes every few seconds" with everything off, 5-10 Dec 2026), so none while your car is
--- driving (main.lua's SLOW.moving: no replay or Photo Mode then), and none again for SEARCH_S after one.
+-- thread: a player's "brief freezes every few seconds" with everything off, 5-10 Dec 2026), so none again for SEARCH_S
+-- after one, and while your car moves (main.lua's SLOW.moving: driving, or a replay of it) one class every MOVING_S.
 local PAGES = {"WB_ReplayPage_C", "WB_PhotomodePage_C", "WB_Photo_Page_C"}
-local page = {on = false, at = -1, said = nil, kept = {}, search_at = -1e9, SEARCH_S = 2.0}
+local page = {on = false, at = -1, said = nil, kept = {}, search_at = -1e9, SEARCH_S = 2.0,
+              MOVING_S = 5.0, turn = 0}
 local function shown(w)
     if not (w and w:IsValid()) then return false end
     local ok, v = pcall(function()
@@ -167,10 +168,15 @@ local function game_page(t)
         if shown(k.w) then on = k.cls break end
     end
     local slow = rawget(_G, "SLOW")
-    if not on and not (slow and slow.moving) and t - page.search_at >= page.SEARCH_S then
+    local moving = slow and slow.moving
+    if not on and t - page.search_at >= (moving and page.MOVING_S or page.SEARCH_S) then
         page.search_at = t
-        local kept = {}
-        for _, cls in ipairs(PAGES) do
+        page.turn = page.turn % #PAGES + 1
+        local look, kept = moving and {PAGES[page.turn]} or PAGES, {}
+        for _, k in ipairs(moving and page.kept or {}) do     -- (moving: the other classes' known ones stay)
+            if k.cls ~= look[1] then kept[#kept + 1] = k end
+        end
+        for _, cls in ipairs(look) do
             local ok, all = pcall(FindAllOf, cls)
             if ok and all then
                 for _, w in ipairs(all) do

@@ -194,6 +194,14 @@ def ue4ss_dir(exe=None):
     return d if d and os.path.isdir(d) else None
 
 
+def game_exe():
+    """The game's acr.exe where Steam (or the running game) has it, or None: for a report made with no game watch (Send
+    diagnostics), which had no path and so never found UE4SS.log: every one from 0.2.25 to 0.2.29 said "(none)"."""
+    from . import modinstall
+    d = modinstall.game_dir()
+    return os.path.join(d, 'acr', 'Binaries', 'Win64', 'acr.exe') if d else None
+
+
 def dump_info(path):
     """What a minidump says of its crash: 'code (name) at module+offset, thread n', or why it couldn't say. Reads the
     header, the exception stream and the module list only (a dump may be large)."""
@@ -538,7 +546,7 @@ def manual_report(text, context, save=None, events=(), crashes=(), folders=(), t
              'appVersion': __version__, 'eventUrl': None, 'happened': None, 'system': None}, diag[:DIAG_MAX])
 
 
-def send_manual(api, text, context='', save=None, on_done=None, now=time.time):
+def send_manual(api, text, context='', save=None, on_done=None, now=time.time, exe=None):
     """The driver's own "send diagnostics" (settings): what they wrote, the app's notes, the game's save, as their
     report (ACRK's "Send diagnostics to the organiser", with a code to quote: the report's number). On its own thread;
     on_done(report id or None, error or None) is called on it. -> the thread, or None when not signed in."""
@@ -550,11 +558,15 @@ def send_manual(api, text, context='', save=None, on_done=None, now=time.time):
     def go():
         try:
             since = now() - 6 * 3600
-            folders = saved_folders(None)
+            try:
+                game = exe or game_exe()
+            except Exception:
+                game = None
+            folders = saved_folders(game)
             events = [scrub(e) for e in windows_events(since)]
             crashes = [(n, f, '') for n, f, _c in crash_reports(since, folders)]
             try:
-                timing = scrub(ue4ss_timing())
+                timing = scrub(ue4ss_timing(game))
             except Exception:
                 timing = ''
             fields, diag = manual_report(scrub(text or ''), context, save, events, crashes, folders, timing)

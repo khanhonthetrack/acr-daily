@@ -79,6 +79,7 @@ export const CHANGELOG = [
     // at release)
     version: '0.2.30', date: '2026-12-26', title: N_("Fixes: no more false retirements in events, and times that get sent"), photo: 'leagues',
     changes: [
+      FIX(N_("Smoother driving: ACR Daily did needless work in the game on every frame, with ghost cars off too. Still stutters? Use Send diagnostics.")),
       FIX(N_("A stage driven outside your event, like a time attack or practice, no longer counts as the event's run, so it can't put you out.")),
       FIX(N_("Cockpit-only events: if the game hangs or crashes, it no longer counts as leaving the cockpit camera.")),
       FIX(N_("DRIVE no longer stops when you have a mod with a hyphen in its stage's name.")),
