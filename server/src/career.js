@@ -997,6 +997,33 @@ export async function champStandings(env, champ, now, grp = 1) {
       cells: Object.fromEntries(Object.entries(r.cells).map(([k, v]) => [k, { pos: v.pos, pts: v.pts, dnf: !!v.dnf, dropped: !!v.dropped }])) })) };
 }
 
+/** A Rally Team's drivers in CAREER (Road to Pro), for its page's pictures to post (huguis487 in #suggestions, 24 Dec 2026:
+ *  "export a picture at the end of each race showing the team drivers' results relative to their respective ladders" and
+ *  "at the end of each season ... the standings for each split, highlighting the team's drivers"): each championship and
+ *  group (split) a member races in, highest tier first, with its rallies and the members' rows of its standings (place,
+ *  points, each rally's place or DNF). -> {team, season, groups} or null (no such team). At most TEAM_GROUPS groups. */
+const TEAM_GROUPS = 12;
+export async function teamCareer(env, teamId, now) {
+  const team = await env.DB.prepare('SELECT id, name, tag, color FROM teams WHERE id = ?').bind(teamId).first();
+  if (!team) return null;
+  const { results } = await env.DB.prepare(`SELECT d.steam_id, d.champ, COALESCE(d.grp, 1) AS grp FROM team_members m
+    JOIN career_drivers d ON d.steam_id = m.steam_id WHERE m.team_id = ?`).bind(teamId).all();
+  const ours = new Set(results.map((r) => r.steam_id));
+  const pairs = [...new Map(results.filter((r) => champOf(r.champ)).map((r) => [`${r.champ}:${r.grp}`, r])).values()];
+  pairs.sort((a, b) => tierIndex(champOf(b.champ).tier) - tierIndex(champOf(a.champ).tier) || a.grp - b.grp);
+  const groups = [];
+  let season = seasonAt(now, epochOf(env)).name;
+  for (const p of pairs.slice(0, TEAM_GROUPS)) {
+    const st = await champStandings(env, p.champ, now, p.grp);
+    const c = champOf(p.champ), ti = tierIndex(c.tier);
+    season = st.season || season;
+    groups.push({ champ: p.champ, tier: c.tier, tierNo: ti + 1, tierName: TIERS[ti].name, champName: c.name, group: st.group,
+      groups: st.groups.length, size: st.standings.length, rounds: st.rounds,
+      drivers: st.standings.filter((r) => ours.has(r.steamId)) });
+  }
+  return { team: { id: team.id, name: team.name, tag: team.tag, color: team.color }, season, groups };
+}
+
 /** Is a car the driver's and in use in a career event not over (its damage still being written)? */
 async function carBusy(env, sid, carId) {
   return !!(await env.DB.prepare(`SELECT 1 AS x FROM career_results r JOIN league_entries e ON e.event_id = r.event_id AND e.steam_id = r.steam_id

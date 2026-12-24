@@ -201,6 +201,13 @@ export async function driversApi(req, env, path, url, me, sameOrigin, now, { jso
   }
   m = path.match(/^\/api\/teams\/([a-z0-9]{8})$/);
   if (m && !post) return teamPage(env, m[1], me, json, err);
+  // its drivers in CAREER, for the team page's pictures (src/career.js teamCareer)
+  m = path.match(/^\/api\/teams\/([a-z0-9]{8})\/career$/);
+  if (m && !post) {
+    const { teamCareer } = await import('./career.js');
+    const out = await teamCareer(env, m[1], now);
+    return out ? json(out) : err('no such team', 404);
+  }
 
   if (!(path.startsWith('/api/me/') || path.startsWith('/api/teams')) || !post) return null;
   if (!me) return err('sign in with Steam first', 401);
