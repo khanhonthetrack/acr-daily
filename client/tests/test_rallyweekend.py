@@ -207,6 +207,15 @@ class GoneCalendars(unittest.TestCase):
         self.assertIsNone(rw.calendar_gone(going))                                          # (in progress: left alone)
         self.assertIsNone(rw.calendar_gone(fake_save(THREE_DAYS, rally=False)))
 
+    def test_a_mods_stage_with_a_hyphen_in_its_id_is_read(self):
+        """(Reports #727 and #729: Gran Canaria's LOSDRAGOS-AZUAJE on the player's own calendar, "unexpected stage in the
+        Rally Weekend calendar at 136": no DRIVE could set anything up.)"""
+        b = fake_save([(0, 'LOSDRAGOS-AZUAJE', 43200, 'ServiceParkDefault'), (0, 'AZUAJE-LOSDRAGOS', 50400, 'NoZone')],
+                      preset='GranCanariaWeekendShort',
+                      results=[entry('LOSDRAGOS-AZUAJE', [run('HyundaiI20NRally2', [80.0, 160.0], 0)], T0)])
+        self.assertEqual([s['stage'] for s in rw.read_weekend(b)['stages']], ['LOSDRAGOS-AZUAJE', 'AZUAJE-LOSDRAGOS'])
+        self.assertEqual(len(rw.known(b)), 1)                          # (and its results)
+
     def test_sweden_is_one_of_the_games_own(self):
         """The game's 0.7 (19 Nov 2026) added Sweden: a player's own Sweden Rally Weekend is the game's, never set back
         to Wales; and the app sets one up in Sweden's own calendar (checked in the game: Vargåsvägen East, Delta S4)."""

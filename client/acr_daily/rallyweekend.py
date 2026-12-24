@@ -87,7 +87,8 @@ PRESET_RE = re.compile(rb'^[A-Za-z]+Weekend(Short|Medium|Long)$')
 # or in its results, must keep a save the app reads: a result of one in the list read as no list at all, so a daily's
 # official time next to it was "not found" and the run went for nothing, and a Rally Weekend of one left on the game's
 # calendar stopped DRIVE. (What makes a list or a calendar one is the rest of its layout: counts, car ids, splits, dates.)
-ANY_STAGE_RE = re.compile(rb'^[A-Za-z][A-Za-z0-9_]{2,95}$')
+# A hyphen too: a mod's LOSDRAGOS-AZUAJE (Gran Canaria) on the calendar stopped every DRIVE (reports #727 and #729).
+ANY_STAGE_RE = re.compile(rb'^[A-Za-z][A-Za-z0-9_-]{2,95}$')
 # The game's own "DefaultRally" settings entry for a new player (one Rally Weekend started, nothing changed; game
 # v0.6.0.100866, tests/fixtures/saves/new-player.sav): added to the per-mode settings of a save that has none (a player
 # who never started a Rally Weekend), then set up like any other (_with_rally).
