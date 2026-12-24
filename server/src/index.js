@@ -880,13 +880,22 @@ export function appVersionOf(req, body) {
 /** A public build of the app (0.0.1 on), not one of the test builds before it. */
 export const publicBuild = (req) => /^ACR-Daily\/[\d.]+ public\b/.test(req.headers.get('User-Agent') || '');
 
+/** The oldest app taken for a daily's date (null: anything else, the newest rule), and from which day: {min, from}, min null
+ *  when none. A day before MIN_APP_FROM keeps the rule before it (MIN_APP_BEFORE from MIN_APP_BEFORE_FROM on), so a new
+ *  minimum set for tomorrow doesn't lift today's. */
+export function minApp(env, date) {
+  if (!date || !env.MIN_APP_FROM || date >= env.MIN_APP_FROM) return { min: env.MIN_APP_VERSION || null, from: env.MIN_APP_FROM || null };
+  const from = env.MIN_APP_BEFORE_FROM || null;
+  return env.MIN_APP_BEFORE && (!from || date >= from) ? { min: env.MIN_APP_BEFORE, from } : { min: null, from: null };
+}
+
 /** The 426 answer for an app too old to send this (date = the daily's, null = anything else), or null if it may. */
 /** The second sentence of an API message: translated on its own (tools/i18n/extract.py lists it as one). */
 const apiTail = (s) => s;
 
 export function tooOld(env, req, body, date) {
-  const min = env.MIN_APP_VERSION;
-  if (!min || (date && env.MIN_APP_FROM && date < env.MIN_APP_FROM)) return null;
+  const { min } = minApp(env, date);
+  if (!min) return null;
   const v = appVersionOf(req, body);
   // "invalid" makes the test builds up to 0.14.1 drop the run from their retry queue (it would never be taken)
   if (!publicBuild(req)) {
@@ -2060,10 +2069,12 @@ async function route(req, env, ctx, L) {
       const [sha256, siteSha] = await Promise.all([releaseSha256(env, ctx),
         site === downloadUrl(env) ? null : releaseSha256(env, ctx, site)]);
       // min / minFrom: the oldest app the server takes from that day (MIN_APP_VERSION / MIN_APP_FROM): an app below it
-      // updates itself at once (client app.check_update)
+      // updates itself at once (client app.check_update). Today's rule; none today: the one to come
+      const today = minApp(env, dayOf(Date.now()));
+      const rule = today.min ? today : minApp(env, null);
       return json({ latest: latestVersion(env), url: downloadUrl(env), sha256, download: site,
                     downloadSha256: site === downloadUrl(env) ? sha256 : siteSha, release: releasePage(env),
-                    min: env.MIN_APP_VERSION || null, minFrom: env.MIN_APP_FROM || null });
+                    min: rule.min, minFrom: rule.from });
     }
     // old links to the download on this server go to the current GitHub release
     if ((path === '/download/ACR-Daily.exe' || path === '/download/ACR-Daily.exe.sha256') && /^https:/.test(downloadUrl(env))) {

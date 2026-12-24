@@ -24,7 +24,8 @@ gh attestation verify ACR-Daily-0.2.17.zip --repo khanhonthetrack/acr-daily
    app shows its UPDATE button, and within 10 minutes the bot posts the version's notes in Discord's #changelog. After
    updating, each app shows its WHAT'S NEW screen with every version the driver skipped.
 4. **Make it required** if older apps judge runs differently: set `MIN_APP_VERSION` to the new version and
-   `MIN_APP_FROM` to the first daily it applies to, usually tomorrow, so a day already under way keeps its apps. From
+   `MIN_APP_FROM` to the first daily it applies to, usually tomorrow, so a day already under way keeps its apps. The
+   rule it takes the place of moves to `MIN_APP_BEFORE` and `MIN_APP_BEFORE_FROM`, so the days before keep it. From
    then the server refuses older apps' runs, live positions and routes (HTTP 426), and they show their UPDATE bar.
 
 What a release contains:

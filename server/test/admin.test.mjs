@@ -2,7 +2,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { appVersionOf, fixedRun, olderThan, publicBuild, sameStage, tooOld } from '../src/index.js';
+import { appVersionOf, fixedRun, olderThan, minApp, publicBuild, sameStage, tooOld } from '../src/index.js';
 import { MENU_NAMES, menuName } from '../src/stages.js';
 import { timesAt } from '../src/realism.js';
 
@@ -40,6 +40,18 @@ test('old public apps are refused (426) from MIN_APP_FROM on; that day\'s board 
   assert.equal(tooOld(ENV, req('ACR-Daily/0.0.1 public'), null, null).status, 426);     // routes: no date, always
   assert.equal(tooOld(ENV, req('python-urllib'), null, '2026-10-09').status, 426);       // no version = too old
   assert.equal(tooOld({}, req('ACR-Daily/0.3.0'), null, '2026-10-09'), null);              // no minimum set
+});
+
+test('a new minimum for tomorrow keeps today\'s (MIN_APP_BEFORE)', () => {
+  const env = { ...ENV, MIN_APP_VERSION: '0.2.30', MIN_APP_FROM: '2026-12-26', MIN_APP_BEFORE: '0.2.29', MIN_APP_BEFORE_FROM: '2026-12-25' };
+  const says = (v, date) => tooOld(env, req(`ACR-Daily/${v} public`), { appVersion: v }, date)?.status || 200;
+  assert.deepEqual(['0.2.28', '0.2.29', '0.2.30'].map((v) => says(v, '2026-12-24')), [200, 200, 200]);
+  assert.deepEqual(['0.2.28', '0.2.29', '0.2.29.4', '0.2.30'].map((v) => says(v, '2026-12-25')), [426, 200, 200, 200]);
+  assert.deepEqual(['0.2.28', '0.2.29', '0.2.29.4', '0.2.30'].map((v) => says(v, '2026-12-26')), [426, 426, 426, 200]);
+  assert.deepEqual(minApp(env, '2026-12-25'), { min: '0.2.29', from: '2026-12-25' });
+  assert.deepEqual(minApp(env, '2026-12-26'), { min: '0.2.30', from: '2026-12-26' });
+  assert.deepEqual(minApp(env, '2026-12-24'), { min: null, from: null });
+  assert.deepEqual(minApp({}, null), { min: null, from: null });
 });
 
 test('the test builds are refused from MIN_APP_FROM on, whatever their number, and told where the app is', async () => {

@@ -45,8 +45,13 @@ LATEST_VERSION = "0.2.30"
 # 0.2.27 from the 2026-12-24 dailies (the user, 23 Dec 2026: "Yes, require it from tomorrow").
 # 0.2.28 from the same 2026-12-24 dailies (the user, 23 Dec 2026: "from tomorrow mandatory is 0.2.28").
 # 0.2.29 from the 2026-12-25 dailies (the user, 24 Dec 2026: "Make it mandatory from 25 December").
-MIN_APP_VERSION = "0.2.29"
-MIN_APP_FROM = "2026-12-25"
+# 0.2.30 from the 2026-12-26 dailies (the user, 24 Dec 2026: "Yes, make it mandatory from 26 December").
+MIN_APP_VERSION = "0.2.30"
+MIN_APP_FROM = "2026-12-26"
+# The rule before it, for the dailies before MIN_APP_FROM (src/index.js minApp): a new minimum set for tomorrow doesn't
+# lift today's. Raising the minimum: the two above move down here.
+MIN_APP_BEFORE = "0.2.29"
+MIN_APP_BEFORE_FROM = "2026-12-25"
 # From this daily on (YYYY-MM-DD), each daily is a one-stage Rally Weekend in the game, and the game's own stage time +
 # penalty is the board time (src/index.js WEEKEND_RULES). Empty = Single Rally Stage, timed by the app (+60 s a reset).
 # Switch it on with MIN_APP_VERSION = the first app that does Rally Weekends and MIN_APP_FROM = the same day.
