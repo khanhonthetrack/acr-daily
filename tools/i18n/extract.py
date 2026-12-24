@@ -216,7 +216,8 @@ def load_catalog(kind, code):
     except OSError:
         return {}
     body = src[src.index('{'):src.rindex('}') + 1]
-    return json.loads(body)
+    # (an entry added by hand at the end keeps its comma: fine in JavaScript, not in JSON)
+    return json.loads(re.sub(r',\s*}$', '}', body))
 
 
 PY_SPEC = re.compile(r'%(?:\((\w+)\))?[-+ #0]*\d*(?:\.\d+)?[sdfrxi%]|%\d+\$[-+ #0]*\d*(?:\.\d+)?[sdfrxi]')

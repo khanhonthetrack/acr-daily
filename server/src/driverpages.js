@@ -529,6 +529,7 @@ export function teamPage(id, env, meta = {}) {
     <div id="labels" style="margin-top:12px"></div><p id="about" class="tabout" style="white-space:pre-line;max-width:760px;margin:12px 0 0"></p>
     <div class="row" style="margin-top:18px" id="acts"></div><div class="msg" id="m"></div></div>
   <h2>${t('Drivers')}</h2><div class="tablewrap"><table id="members"></table></div>
+  <div id="career"></div>
   <div id="captain"></div>`, `${DRV_JS()}
   var ID=${JSON.stringify(id)},X=null;
   function fact(k){var d=el('div'),b=el('b');for(var i=1;i<arguments.length;i++)add(b,arguments[i]);add(d,el('span','k',k),b);$('facts').appendChild(d)}
@@ -568,7 +569,56 @@ export function teamPage(id, env, meta = {}) {
         var mg=el('button','btn ghost small',m.manager?${tq('Not a manager')}:${tq('Make manager')});mg.title=${tq('Managers sign the team up for team cups, send and answer team 1V1s and name who drives')};
         mg.onclick=function(){api('/api/teams/'+ID+'/manager',{steamId:m.steamId,on:!m.manager}).then(load,function(e){msg('m',e.message)})};add(ac,mg,' ',cp,' ',kk)}
       tr.appendChild(ac);tb.appendChild(tr)});
-    captain(t)}
+    career(t);captain(t)}
+  // ---- ROAD TO PRO: the team's drivers in CAREER by tier and group, and pictures of it to post (huguis487, #suggestions,
+  // 24 Dec 2026: "export a picture (PNG?) at the end of each race showing the team drivers' results relative to their
+  // respective ladders", "at the end of each season ... the standings for each split"): drawn here, nothing kept
+  function gTitle(g){return g.tierNo+'. '+g.tierName+' · '+g.champName+(g.groups>1?' · '+F(${tq('Group {0}')},g.group):'')}
+  function lastRound(c){var no=0;c.groups.forEach(function(g){g.rounds.forEach(function(r){
+    if(r.no>no&&g.drivers.some(function(d){return d.cells&&d.cells[r.eventId]}))no=r.no})});return no||null}
+  function career(t){var box=$('career');api('/api/teams/'+ID+'/career').then(function(c){box.innerHTML='';
+    var gs=(c&&c.groups||[]).filter(function(g){return g.drivers.length});if(!gs.length)return;
+    add(box,el('h2',null,${tq('Road to Pro')}));var card=el('div','card');box.appendChild(card);
+    card.appendChild(el('p','note',F(${tq("{0}: the team's drivers in CAREER, by tier and group.")},c.season)));
+    gs.forEach(function(g){var h=el('div');h.style.marginTop='12px';h.appendChild(el('b',null,gTitle(g)));card.appendChild(h);
+      g.drivers.forEach(function(d){var r=el('div');add(r,el('span','muted',F(${tq('P{0} of {1}')},d.pos,g.size)+' · '+F(${tq('{0} pts')},d.points)+'  '),d.name);card.appendChild(r)})});
+    var me=t.me,lead=me&&me.member&&(me.captain||t.members.some(function(m){return m.steamId===me.steamId&&m.manager}));
+    if(!lead)return;
+    var row=el('div','row');row.style.marginTop='16px';var b1=el('button','btn',${tq('Last rally (PNG)')}),b2=el('button','btn ghost',${tq('Season standings (PNG)')});
+    b1.onclick=function(){picture(c,'rally')};b2.onclick=function(){picture(c,'season')};add(row,b1,' ',b2);card.appendChild(row);
+    card.appendChild(el('p','note',${tq("A picture of the team's results to post on your Discord. Only the captain and managers see these buttons.")}))},
+    function(){box.innerHTML=''})}
+  function picture(c,kind){var no=kind==='rally'?lastRound(c):null;
+    if(kind==='rally'&&!no){msg('m',${tq('No rally driven by the team yet this season.')});return}
+    var L=[];c.groups.forEach(function(g){if(!g.drivers.length)return;
+      if(kind==='rally'){var r=g.rounds.filter(function(x){return x.no===no})[0];L.push({h:gTitle(g),sub:r?r.name:''});
+        var ds=g.drivers.map(function(d){var x=r&&d.cells&&d.cells[r.eventId];return {d:d,x:x,k:x?(x.dnf?9e3:x.pos):1e4}});
+        ds.sort(function(a,b){return a.k-b.k});
+        ds.forEach(function(o){L.push({left:o.x?(o.x.dnf?'DNF':'P'+o.x.pos):'–',name:o.d.name,right:o.x&&!o.x.dnf&&o.x.pts?F(${tq('+{0} pts')},o.x.pts):'',dim:!o.x||o.x.dnf})})}
+      else{L.push({h:gTitle(g),sub:F(${tq('{0} in the group')},g.size)});
+        g.drivers.forEach(function(d){L.push({left:'P'+d.pos,name:d.name,right:F(${tq('{0} pts')},d.points),zone:d.zone})})}});
+    var title=kind==='rally'?F(${tq('{0} · Rally {1}')},c.season,no):F(${tq('{0} · Standings')},c.season);
+    var draw=function(){var W=1080,P=56,y=0,H=P+150+L.reduce(function(a,x){return a+(x.h?84:46)},0)+96;
+      var cv=document.createElement('canvas');cv.width=W;cv.height=H;var g=cv.getContext('2d');
+      var FONT=' "Barlow Condensed", "Arial Narrow", Arial, sans-serif';
+      g.fillStyle='#0d0d0f';g.fillRect(0,0,W,H);g.fillStyle='#E30613';g.fillRect(0,0,W,8);
+      y=P+40;g.fillStyle=c.team.color||'#E30613';g.font='700 30px'+FONT;var tw=g.measureText(c.team.tag).width+24;
+      g.fillRect(P,y-30,tw,40);g.fillStyle='#0d0d0f';g.fillText(c.team.tag,P+12,y);
+      g.fillStyle='#fff';g.font='700 40px'+FONT;g.fillText(c.team.name,P+tw+16,y+2);
+      y+=44;g.fillStyle='#E30613';g.font='700 22px'+FONT;g.fillText(${tq('ROAD TO PRO')},P,y);
+      y+=40;g.fillStyle='#fff';g.font='700 34px'+FONT;g.fillText(title,P,y);y+=24;
+      L.forEach(function(x){if(x.h){y+=58;g.fillStyle='#fff';g.font='700 28px'+FONT;g.fillText(x.h.toUpperCase(),P,y);
+          if(x.sub){g.fillStyle='#9a9aa0';g.font='500 22px'+FONT;var w=g.measureText(x.sub).width;g.fillText(x.sub,W-P-w,y)}
+          g.fillStyle='#2a2a2e';g.fillRect(P,y+12,W-2*P,2);y+=26;return}
+        y+=46;g.font='700 28px'+FONT;g.fillStyle=x.dim?'#9a9aa0':(x.left==='P1'?'#FFD60A':'#fff');g.fillText(x.left,P+16,y);
+        g.fillStyle=x.dim?'#9a9aa0':'#fff';g.font='500 28px'+FONT;g.fillText(x.name,P+120,y);
+        var rt=(x.zone==='up'?'▲ ':x.zone==='down'?'▼ ':'')+(x.right||'');if(rt){g.fillStyle=x.zone==='up'?'#30D158':x.zone==='down'?'#FF453A':'#9a9aa0';
+          var w2=g.measureText(rt).width;g.fillText(rt,W-P-w2,y)}});
+      g.fillStyle='#6b6b70';g.font='500 20px'+FONT;g.fillText('acrdaily.com',P,H-30);
+      cv.toBlob(function(b){if(!b)return;var a=document.createElement('a');a.href=URL.createObjectURL(b);
+        a.download=(c.team.tag+'-'+(kind==='rally'?'rally-'+no:'standings')).toLowerCase().replace(/[^a-z0-9-]+/g,'-')+'.png';
+        document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},2000)},'image/png')};
+    if(document.fonts&&document.fonts.load)document.fonts.load('700 28px "Barlow Condensed"').then(draw,draw);else draw()}
   // ---- the captain: the name, tag and colour; a new invite code
   function captain(t){var box=$('captain');box.innerHTML='';if(!t.me||!t.me.captain)return;
     add(box,el('h2',null,${tq('Captain')}));var c=el('div','card');box.appendChild(c);var fields=teamFields(c,t,t.colors);

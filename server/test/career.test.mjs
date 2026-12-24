@@ -8,7 +8,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { leaguesApi } from '../src/leaguesapi.js';
-import { careerApi, careerLeagues, careerTick, dealSeasonGroups, drawRally, endSeason, makeSeason, settleRound, vacancyStmts } from '../src/career.js';
+import { careerApi, careerLeagues, careerTick, dealSeasonGroups, drawRally, endSeason, makeSeason, settleRound, teamCareer, vacancyStmts } from '../src/career.js';
 import { rentPrice, carsOfChamp, placesOf, CAREER, CHAMPS, champMoved, dealGroups, dealSeason, ECON, estimateOf, expectedPlace, finaleSlots, FINALE_POINTS, GROUPS, groupsFor,
   guidePrice, houseLots, inOffSeason, offerPay, offSeasonOf, pairRivals, patchUp, PRICES, promotionOf, purseOf, rallyAt, rallyWindow,
   recoveryOf, repairQuote, routeLoops, routeSlots, runOf, seasonAt, seasonByIndex, serviceRate, slotsOf, sponsorOffers, targetOf,
@@ -1305,4 +1305,33 @@ test('the superrally: once a rally; with no Service Park left, at the Power Stag
   const res = db.prepare('SELECT pos, facts FROM career_results WHERE event_id = ? AND steam_id = ?').get(ev.event_id, BEN);
   assert.ok(res.pos >= 1);
   assert.equal(JSON.parse(res.facts).powerPos, 1, 'fastest on the Power Stage');
+});
+
+test("a Rally Team's drivers in ROAD TO PRO (huguis487, 24 Dec 2026): by tier and group, each rally's place, only the team's", async () => {
+  const { env, db } = setup();
+  await makeSeason(env, seasonAt(NOW), NOW);
+  const CAT = DRIVERS[2];
+  for (const s of [ANN, BEN, CAT]) {
+    await ok(career(env, s, '/api/career/start', {}));
+    await ok(career(env, s, '/api/career/car/buy', { car: 'Peugeot208Rally4' }));
+  }
+  db.prepare("INSERT INTO teams (id, name, tag, tag_key, color, captain, code, created) VALUES ('team0001', 'Blue Boys', 'BBR', 'BBR', '#3366ff', ?, 'CODE1234', 0)").run(ANN);
+  db.prepare("INSERT INTO team_members (steam_id, team_id, joined) VALUES (?, 'team0001', 0), (?, 'team0001', 0)").run(ANN, BEN);
+  const ev = roundOf(db, 'rookie-m', 1);
+  await drive(env, CAT, ev, 'Peugeot 208 Rally4', { timeMs: 200000 });
+  await drive(env, ANN, ev, 'Peugeot 208 Rally4', { timeMs: 210000 });
+  await drive(env, BEN, ev, 'Peugeot 208 Rally4', { timeMs: 190000, dnfAfter: 1 });
+  const c = await teamCareer(env, 'team0001', NOW);
+  assert.deepEqual(c.team, { id: 'team0001', name: 'Blue Boys', tag: 'BBR', color: '#3366ff' });
+  assert.ok(c.season);
+  assert.equal(c.groups.length, 1);
+  const g = c.groups[0];
+  assert.deepEqual([g.champ, g.tierNo, g.tierName, g.group], ['rookie-m', 1, 'Rookie', 'A']);
+  assert.equal(g.size, 3, 'the whole group counted: "P2 of 3"');
+  assert.deepEqual(g.drivers.map((d) => d.steamId).sort(), [ANN, BEN].sort(), 'only the team\'s drivers');
+  const r1 = g.rounds.find((r) => r.no === 1);
+  const ann = g.drivers.find((d) => d.steamId === ANN), ben = g.drivers.find((d) => d.steamId === BEN);
+  assert.equal(ann.cells[r1.eventId].pos, 2, 'behind CAT, who isn\'t in the team');
+  assert.equal(ben.cells[r1.eventId].dnf, true);
+  assert.equal(await teamCareer(env, 'nosuchte', NOW), null);
 });
