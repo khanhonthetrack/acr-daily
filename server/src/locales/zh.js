@@ -4528,7 +4528,7 @@ export default {
   "REPLAYS and TV: no more stutter on the cockpit, in-car and passenger cameras. The game's co-driver no longer tries to call the notes of the car you watch.": "回放和 TV：座舱、车内和副驾驶视角不再卡顿。游戏里的领航员不再试图念你所观看赛车的路书。",
   "Sign in with Steam on networks that block the app's server address: the app switches to acrdaily.com by itself.": "在屏蔽应用服务器地址的网络上通过 Steam 登录：应用会自动切换到 acrdaily.com。",
   "Jaszkowa Reverse shows under its own name, and under Poland, in the game's menus.": "Jaszkowa Reverse 在游戏菜单中以自己的名称显示，并归在波兰之下。",
-  "Ghost cars are now ON for everyone: the drivers on your stage show as cars in the game. Don't want them, or fewer FPS? SETTINGS › Ghost cars turns them off.": "幽灵车现已对所有人默认开启：与你同在一个赛段的车手会以赛车的形式出现在游戏中。不想要，或帧数下降？在“设置 › 幽灵车”中关闭。",
+  "Ghost cars are now ON for everyone: drivers on your stage show as cars in the game. Turn off: SETTINGS › Ghost cars. Sorry if you have to do it again :)": "幽灵车现已对所有人默认开启：与你同在一个赛段的车手会以赛车的形式出现在游戏中。关闭方法：“设置 › 幽灵车”。如果你需要再关一次，抱歉 :)",
   "Setting up the game now shows its progress in % and about how long is left.": "设置游戏时现在会显示百分比进度和大致剩余时间。",
   "WHAT'S NEW has a Previously button: a list of every version before, each with its own page. In the game's SETTINGS too.": "“更新内容”新增“往期更新”按钮：列出所有更早的版本，每个版本都有自己的页面。游戏内的设置中也可使用。",
   "DOWNLOADS: the scrollbar can be dragged with the mouse, and Page Up and Page Down work. The same drive is no longer listed twice.": "下载：滚动条可以用鼠标拖动，Page Up 和 Page Down 也可使用。同一个磁盘不再列出两次。",

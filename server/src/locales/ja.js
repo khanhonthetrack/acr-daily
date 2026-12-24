@@ -4528,7 +4528,7 @@ export default {
   "REPLAYS and TV: no more stutter on the cockpit, in-car and passenger cameras. The game's co-driver no longer tries to call the notes of the car you watch.": "リプレイと TV：コックピット、車内、助手席のカメラでカクつかなくなりました。ゲームのコ・ドライバーが、観ている車のペースノートを読もうとしなくなりました。",
   "Sign in with Steam on networks that block the app's server address: the app switches to acrdaily.com by itself.": "アプリのサーバーアドレスをブロックするネットワークでの Steam サインイン：アプリが自動で acrdaily.com に切り替えます。",
   "Jaszkowa Reverse shows under its own name, and under Poland, in the game's menus.": "Jaszkowa Reverse が、ゲームのメニューで本来の名前で、ポーランドの下に表示されます。",
-  "Ghost cars are now ON for everyone: the drivers on your stage show as cars in the game. Don't want them, or fewer FPS? SETTINGS › Ghost cars turns them off.": "ゴーストカーが全員オンになりました：同じステージを走るドライバーが、ゲーム内に車として表示されます。不要な場合や FPS が下がる場合は、設定 › ゴーストカーでオフにできます。",
+  "Ghost cars are now ON for everyone: drivers on your stage show as cars in the game. Turn off: SETTINGS › Ghost cars. Sorry if you have to do it again :)": "ゴーストカーが全員オンになりました：同じステージを走るドライバーが、ゲーム内に車として表示されます。オフにするには、設定 › ゴーストカー。もう一度オフにする必要がある方、ごめんなさい :)",
   "Setting up the game now shows its progress in % and about how long is left.": "ゲームの準備中に、進み具合が % で、残り時間の目安とともに表示されます。",
   "WHAT'S NEW has a Previously button: a list of every version before, each with its own page. In the game's SETTINGS too.": "更新情報に「これまでの更新」ボタンを追加：以前のすべてのバージョンの一覧から、それぞれのページを開けます。ゲーム内の設定でも使えます。",
   "DOWNLOADS: the scrollbar can be dragged with the mouse, and Page Up and Page Down work. The same drive is no longer listed twice.": "ダウンロード：スクロールバーをマウスでドラッグでき、Page Up と Page Down も使えます。同じドライブが2回表示されることもなくなりました。",
