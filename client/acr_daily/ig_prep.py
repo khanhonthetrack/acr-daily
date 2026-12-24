@@ -4,7 +4,7 @@ opens it over the pages; START does what DRIVE did before (its questions, the st
 
     ig.prep = {'kind': 'daily' | 'tt' | 'event', 'key': the slot or the event's id}
 """
-from . import gear, i18n, photos, settings
+from . import gear, i18n, leagues, photos, settings
 from .i18n import _
 from .ingamekit import (BG, FG2, FOCUS, LINE2, MUTED, PANEL, PANEL2, SOFT, WHITE, banner, box, btn, col, kicker,
                         primary, quiet, row, size, sp, stack, tab_id, txt, picture)
@@ -42,7 +42,6 @@ def _what(ig):
                 ch.get('stageId'), {'id': ch.get('carId'), 'name': ch.get('car')} if ch.get('carId') else None, None, [])
     ev = a._league_event(p['key']) or {}
     entry = ev.get('entry') or {}
-    from . import leagues
     car = (leagues.car_of(ev, entry.get('car')) if entry.get('car') else None) or a._league_car(ev)
     cars = [] if ev.get('car') or entry.get('status') else (ev.get('cars') or [])
     first = next((s.get('stageId') for s in ev.get('stages') or [] if s.get('stageId')), None)
@@ -97,7 +96,7 @@ def tyres(ig, ev):
             here = k == on
             mine = len(gear.compounds(ev, surface=k)) > 1 and gear.tyres_of(a.s, ev, surface=k)
             label = '%s · %s' % (i18n.data(gear.SURFACE_NAMES[k]).upper(),
-                                 ', '.join('SS%d' % n for n in gear.surface_stages(ev, k)))
+                                 leagues.named(', '.join('SS%d' % n for n in gear.surface_stages(ev, k))))
             face = row(txt(label, 16, 'bold', WHITE if here else FG2, sp=60, va='c'),
                        # (the dot's room kept on every tab: a pick doesn't move the tabs after it)
                        size(box(None, bg=WHITE if mine else '-', r=1), w=6, h=6, va='c', pad=[8, 0, 0, 0]))

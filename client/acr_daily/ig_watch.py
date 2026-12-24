@@ -92,7 +92,7 @@ def _tower(w, rows, fol, now, board_entries, codes):
     nsz = 18 if len(name) <= 14 else (15 if len(name) <= 18 else 13)
     if len(name) > 24:
         name = name[:23].rstrip() + '…'
-    head = box(row(txt(('TT%d' % w.slot) if w.kind == 'tt' else ('SS%d' % w.slot), 20, 'bold', WHITE, va='c'),
+    head = box(row(txt(('TT%d' % w.slot) if w.kind == 'tt' else stage_label(w), 20, 'bold', WHITE, va='c'),
                    _slash(WHITE, 20, 3),
                    txt(name, nsz, 'bold', WHITE, va='c', fill=1)),
                bg=RED, p=[12, 5, 12, 5])
@@ -166,7 +166,7 @@ def _bug(w, now, following=True, anyone=True):
         live = box(txt(_('STANDBY'), 18, 'bold', WHITE, sp=120, va='c'), bg=GREY, p=[12, 5, 14, 5])
     if w.kind == 'event':
         ev = w.held()
-        what = '%s · SS%d' % (_fit(ev.get('name') or _('EVENT'), 26), w.slot)
+        what = '%s · %s' % (_fit(ev.get('name') or _('EVENT'), 26), stage_label(w))
     else:
         what = (_('DAILY · SS%d') % w.slot) if w.kind == 'daily' else (_('TIME TRIAL · TT%d') % w.slot)
     name = box(txt(what, 15, 'bold', WHITE, sp=100, va='c'), bg=NAVY, a=NA, p=[12, 6, 14, 6])
@@ -1052,7 +1052,7 @@ def _studio(w, entries, now, why=None):
                box(row(size(box(None, bg=WHITE, r=4), w=8, h=8, va='c'), sp(8),
                        txt(_('BETWEEN CARS'), 13, 'bold', WHITE, sp=140, va='c')), bg=GREY, p=[12, 6, 12, 6]))
     kind = {'daily': _('DAILY · SS%d') % w.slot, 'tt': _('TIME TRIAL · TT%d') % w.slot}.get(w.kind) or \
-        ('%s · SS%d' % (_fit((w.held() or {}).get('name') or _('EVENT'), 30), w.slot))
+        ('%s · %s' % (_fit((w.held() or {}).get('name') or _('EVENT'), 30), stage_label(w)))
     head = box(row(txt(kind, 16, 'bold', WHITE, sp=120, va='c'), _slash(WHITE, 22, 3),
                    txt(stage_name(ch).upper(), 26, 'bold', WHITE, va='c', fill=1),
                    txt(((ch.get('rally') or '').upper()), 16, 'bold', WHITE, sp=120, va='c')),
@@ -1659,7 +1659,13 @@ def event_held(x):
         except Exception:
             judge = None
     return {'ch': ch, 'judge': judge, 'live': [], 'board': None, 'name': x.get('event') or '', 'eventId': x['eventId'],
-            'kind': x.get('kind'), 'cars': cars, 'session': x.get('session')}
+            'kind': x.get('kind'), 'cars': cars, 'session': x.get('session'), 'ss': x.get('ss')}
+
+
+def stage_label(w):
+    """The stage watched, as its event numbers it (the server's `ss`: 'Shakedown', and SS1 after it), else its place."""
+    ss = (w.held() or {}).get('ss') if w.kind == 'event' else None
+    return _('Shakedown') if ss == 'Shakedown' else ss or 'SS%d' % w.slot
 
 
 RANKED_POLL_S = 15.0                   # a ranked session watched: its queues (the stage's times) asked again this often

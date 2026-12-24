@@ -27,7 +27,7 @@
 // What a driver writes is theirs, put on pages as text (textContent, never HTML), not instructions to whoever reads it.
 
 import { noticesStmt } from './social.js';
-import { text } from './leagues.js';
+import { ssName, text } from './leagues.js';
 import { boardKey as ttBoardKey, isWeek, weekStart, weekOf } from './timetrial.js';
 import { dropCached } from './cache.js';
 import { badWord } from './wordfilter.js';
@@ -177,7 +177,7 @@ export async function mayComment(env, t, sid, now) {
       .bind(sid, t.week, t.slot).first();
     return r ? {} : { error: 'finish that time trial stage first', status: 409 };
   }
-  const ev = await env.DB.prepare('SELECT id, league_id, name, closes FROM league_events WHERE id = ?').bind(t.eventId).first();
+  const ev = await env.DB.prepare('SELECT id, league_id, name, closes, stages FROM league_events WHERE id = ?').bind(t.eventId).first();
   if (!ev) return { error: 'no such event', status: 404 };
   if (now > ev.closes + COMMENT.eventDays * DAY) return { error: 'too late to comment on that event', status: 409 };
   const [st, en] = await env.DB.batch([
@@ -255,7 +255,7 @@ async function setComment(env, me, t, body, now, { json, err, dropDaily }, qa = 
       const to = (await readersOf(env, l)).filter((x) => x !== me.steam_id);
       // (not its words: they are read on the event's page, where a comment the admin took down, or its driver changed
       // or took back, is as it is now; a notice keeps what it says for good)
-      const said = `${me.name} commented on ${ok.ev.name}, SS${t.no + 1}.`;
+      const said = `${me.name} commented on ${ok.ev.name}, ${ssName(JSON.parse(ok.ev.stages || '[]'), t.no)}.`;
       if (to.length) stmts.push(noticesStmt(env, 'comment', to.map((x) => ({ to: x, body: said })), `event:${t.eventId}`, now));
     }
   }

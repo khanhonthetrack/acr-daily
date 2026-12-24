@@ -4128,5 +4128,15 @@
  "Made for another version of the game: wait for a newer one.": "A játék másik verziójához készült: várj egy újabbra.",
  "Uninstall %s? If you use it, first pick another Text Language and Co-Driver Language in the game's settings.": "Eltávolítod: %s? Ha használod, előbb válassz másik Text Language és Co-Driver Language beállítást a játékban.",
  "The game's own menus in Japanese, and two Japanese co-drivers for its pace notes.": "A játék menüi japánul, és két japán navigátor az itinerhez.",
- "%s changes the same files of the game: take it out first.": "%s a játék ugyanazon fájljait módosítja: előbb azt vedd ki."
+ "%s changes the same files of the game: take it out first.": "%s a játék ugyanazon fájljait módosítja: előbb azt vedd ki.",
+ "In progress · Shakedown": "Folyamatban · Shakedown",
+ "SHAKEDOWN": "SHAKEDOWN",
+ "Shakedown": "Shakedown",
+ "%s: shakedown over (%s). It counts for nothing. Next: SS1 with a fresh car: click CONTINUE on the event.": "%s: vége a shakedownnak (%s). Nem számít semmibe. Következik: SS1, hibátlan autóval: kattints a FOLYTATÁS gombra az eseménynél.",
+ "%s: shakedown done in %s. It counts for nothing. Next: SS1 %s with a fresh car: click CONTINUE on the event.": "%s: shakedown teljesítve, idő: %s. Nem számít semmibe. Következik: SS1 %s, hibátlan autóval: kattints a FOLYTATÁS gombra az eseménynél.",
+ "Shakedown next · closes in %s": "Következik: shakedown · zárul: %s múlva",
+ "The shakedown was driven without ACR Daily watching. It counts for nothing: SS1 is next.": "A shakedownt az ACR Daily figyelése nélkül teljesítetted. Nem számít semmibe: az SS1 következik.",
+ "Shakedown over": "Vége a shakedownnak",
+ "the shakedown was driven without ACR Daily watching": "a shakedownt az ACR Daily figyelése nélkül teljesítetted",
+ "%s · Shakedown LIVE": "%s · Shakedown ÉLŐ"
 }

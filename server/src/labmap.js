@@ -120,7 +120,8 @@ var stages={},slot=1,layer=L.layerGroup().addTo(map),cars={},demo=/[?&]demo=1/.t
 var PB=null,TRK=null,raf=0,DELAY=9000,GAP=15000;
 function route(ch){return (ch&&ch.route)||[]}
 var QS=new URLSearchParams(location.search),EV=(QS.get('event')||'').replace(/\\D/g,''),CUP=(QS.get('cup')||'').replace(/[^a-z0-9]/g,''),
-  EVNAME='',FOLLOW=true,ELSE=[];
+  EVNAME='',FOLLOW=true,ELSE=[],SDN=0;   // (SDN 1: the event's first tab is its shakedown, SS1 the second)
+function ssl(no){return SDN&&no===1?'SD':'SS'+(no-SDN)}
 // an event's or a cup's stage asked for (&ss=n, from a live map's satellite button): shown, not followed
 function first(){var w=+(QS.get('ss')||0);if(w&&stages[w]){FOLLOW=false;show(w)}else show(1)}
 function show(s){   // s: 1 or 2 (today's dailies, with live drivers; an event's SS1, SS2...) or 0 (a stage from the picker, no drivers)
@@ -130,10 +131,10 @@ function show(s){   // s: 1 or 2 (today's dailies, with live drivers; an event's
   var ch=stages[s],fit=ch&&FITS[ch.track];
   var info=document.getElementById('info');
   if(!ch){info.innerHTML='<h1>${ts('No stage')}</h1>';return}
-  if(EV&&s&&!ch.track){info.innerHTML='<h1>SS'+s+' · ${ts('hidden')}</h1><div class="sub">'+esc(EVNAME)+'</div><div class="note">${ts('This event hides its stages until it ends.')}</div>';return}
+  if(EV&&s&&!ch.track){info.innerHTML='<h1>'+ssl(s)+' · ${ts('hidden')}</h1><div class="sub">'+esc(EVNAME)+'</div><div class="note">${ts('This event hides its stages until it ends.')}</div>';return}
   if((EV||CUP)&&s&&!ch.route){fetch('/api/route?track='+encodeURIComponent(ch.track)).then(function(r){return r.json()}).then(function(j){ch.route=j.route||[];if(slot===s)show(s)})
     .catch(function(){ch.route=[];if(slot===s)show(s)});info.innerHTML='<h1>${ts('Loading…')}</h1>';return}
-  var head='<h1>'+(s?'SS'+s+' · ':'')+''+esc(ch.menuName||ch.stageName||ch.track)+'</h1><div class="sub">'+[EVNAME,TD(ch.rally),ch.lengthM?(ch.lengthM/1000).toFixed(1)+' km':'',ch.car].filter(Boolean).map(esc).join(' · ')+'</div>';
+  var head='<h1>'+(s?ssl(s)+' · ':'')+''+esc(ch.menuName||ch.stageName||ch.track)+'</h1><div class="sub">'+[EVNAME,TD(ch.rally),ch.lengthM?(ch.lengthM/1000).toFixed(1)+' km':'',ch.car].filter(Boolean).map(esc).join(' · ')+'</div>';
   if(!fit||!fit.ok){info.innerHTML=head+'<div class="note">'+esc(fit?F(${tq('This stage is not lined up with the real map yet (fit off by about {0} m).')},Math.round(fit.p90M)):${tq('This stage is not lined up with the real map yet.')})+'</div>';
     map.setView(fit?[fit.lat,fit.lon]:[50,5],fit?13:4);return}
   var pts=route(ch).map(function(p){return toLL(fit,p[0],p[1])});TRK=routeTrack(route(ch));
@@ -171,7 +172,7 @@ function place(list,srvNow){
   if(who)who.innerHTML=list.map(function(d){return '<span><b style="background:'+col[d.steamId]+'"></b>'+esc(d.name)+
     (d.state==='finished'?' · '+esc(${tq('finished')}):d.state==='dnf'?' · '+esc(${tq('DNF')}):' · '+Math.round((d.progress||0)*100)+' %')+'</span>'}).join('');
   if(note)note.textContent=(list.length?(demo?${tq('Demo cars: not real drivers.')}:''):${tq('Nobody on this stage right now.')})+
-    (ELSE.length?' '+ELSE.map(function(d){return F(${tq('{0} is on SS{1}')},d.name,d.stageNo+1)+(d.state==='live'?' ('+Math.round(100*d.progress)+' %)':' ('+(d.state==='finished'?${tq('finished')}:${tq('DNF')})+')')}).join(', ')+'.':'');
+    (ELSE.length?' '+ELSE.map(function(d){return (d.stageNo<SDN?F(${tq('{0} is on the shakedown')},d.name):F(${tq('{0} is on SS{1}')},d.name,d.stageNo+1-SDN))+(d.state==='live'?' ('+Math.round(100*d.progress)+' %)':' ('+(d.state==='finished'?${tq('finished')}:${tq('DNF')})+')')}).join(', ')+'.':'');
 }
 // a car to its place: Leaflet puts a marker on whole pixels (a car at 2 px a second would move a pixel, stop, move a
 // pixel), so to the fraction of a pixel here (latLngToLayerPoint rounds too); while the map zooms, Leaflet's own
@@ -227,8 +228,9 @@ document.getElementById('t2').onclick=function(){FOLLOW=false;show(2)};
 if(EV){   // a league event (a cup match): a tab a stage
   fetch('/api/events/'+EV).then(function(r){if(!r.ok)throw r;return r.json()}).then(function(ev){
     EVNAME=ev.name;document.title=ev.name+' · ACR Daily';var tabs=document.querySelector('.tabs');tabs.innerHTML='';
+    SDN=ev.stages[0]&&ev.stages[0].shakedown?1:0;
     ev.stages.forEach(function(s,k){stages[k+1]={track:s.track,menuName:s.name,lengthM:s.lengthM,rally:s.rally||ev.rally,car:ev.car||(ev.carClass?F(${tq('{0} class')},ev.carClass):''),route:null};
-      var b=document.createElement('button');b.textContent='SS'+(k+1);b.setAttribute('data-s',k+1);b.onclick=function(){FOLLOW=false;show(k+1)};tabs.appendChild(b)});
+      var b=document.createElement('button');b.textContent=ssl(k+1);b.setAttribute('data-s',k+1);b.onclick=function(){FOLLOW=false;show(k+1)};tabs.appendChild(b)});
     var bk=document.getElementById('back');bk.href=ev.league&&ev.league.kind==='cup'?'/cup/'+ev.league.id:'/e/'+ev.id;
     first()}).catch(function(){document.getElementById('info').innerHTML='<h1>${ts('No such event')}</h1>'});
 }else if(CUP){   // a cup: its round's stages (every match races them), a tab each; none while the cup hides them

@@ -76,7 +76,9 @@ def lines(ig):
         car = car if isinstance(car, dict) else {'name': car if isinstance(car, str) else ''}
         if not car.get('name'):
             car = next((c for c in x.get('cars') or [] if isinstance(c, dict)), car)
-        what = '%s · SS%d' % (x.get('event') or _('EVENT'), int(x.get('stageNo') or 1))
+        # (ss: the stage as the event numbers it, 'Shakedown' the one before SS1; a server without it: its place)
+        ss = x.get('ss') or 'SS%d' % int(x.get('stageNo') or 1)
+        what = '%s · %s' % (x.get('event') or _('EVENT'), _('Shakedown') if ss == 'Shakedown' else ss)
         out.append({'key': 'e:%s:%s:%s' % (x.get('eventId'), x.get('stageNo'), x.get('steamId') or ''), 'what': what,
                     'sub': x.get('league') or '', 'colour': COLOUR.get('league', WHITE),
                     'stage': st.get('name') or st.get('track') or '', 'name': x.get('name') or '',

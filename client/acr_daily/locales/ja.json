@@ -4128,5 +4128,15 @@
  "Made for another version of the game: wait for a newer one.": "別のバージョンのゲーム向けです：新しいものを待ってください。",
  "Uninstall %s? If you use it, first pick another Text Language and Co-Driver Language in the game's settings.": "%s をアンインストールしますか？使用中の場合は、先にゲームの設定で Text Language と Co-Driver Language を別の言語にしてください。",
  "The game's own menus in Japanese, and two Japanese co-drivers for its pace notes.": "ゲーム本体のメニューの日本語化と、ペースノートを読む日本語コ・ドライバー2人。",
- "%s changes the same files of the game: take it out first.": "%s がゲームの同じファイルを変更しています：先に取り外してください。"
+ "%s changes the same files of the game: take it out first.": "%s がゲームの同じファイルを変更しています：先に取り外してください。",
+ "In progress · Shakedown": "進行中 · シェイクダウン",
+ "SHAKEDOWN": "シェイクダウン",
+ "Shakedown": "シェイクダウン",
+ "%s: shakedown over (%s). It counts for nothing. Next: SS1 with a fresh car: click CONTINUE on the event.": "%s: シェイクダウン終了（%s）。結果には数えません。次は SS1、車は新品の状態です。イベントで「続ける」を押してください。",
+ "%s: shakedown done in %s. It counts for nothing. Next: SS1 %s with a fresh car: click CONTINUE on the event.": "%s: シェイクダウン完走 %s。結果には数えません。次は SS1 %s、車は新品の状態です。イベントで「続ける」を押してください。",
+ "Shakedown next · closes in %s": "次はシェイクダウン · 終了まで %s",
+ "The shakedown was driven without ACR Daily watching. It counts for nothing: SS1 is next.": "シェイクダウンは ACR Daily の記録なしで走られました。結果には数えません。次は SS1 です。",
+ "Shakedown over": "シェイクダウン終了",
+ "the shakedown was driven without ACR Daily watching": "シェイクダウンは ACR Daily の記録なしで走られました",
+ "%s · Shakedown LIVE": "%s · シェイクダウン ライブ"
 }

@@ -22,6 +22,9 @@
 // several sessions (the game keeps the rally between them) until the event closes; each stage's time is the game's own
 // (its stage time + its penalties), read from its save by the app. A retire, a restart, a stage started a second
 // time, a stage driven without the app watching or not finishing before the event closes is a DNF.
+// A shakedown (dg_uba1988 on Discord, 24 Dec 2026: practice in an event whose stages nobody knows): the first of an
+// event's stages may be one (its `shakedown`). Driven before SS1 to get to know the car and set it up: its time counts for
+// nobody, and retiring on it ends nothing, the driver goes on to SS1. SS1 opens with a service park and a fresh car.
 // Stewards (the owner and admins) can add time penalties (on a stage or to the total; negative gives time back) and
 // disqualify an entry, each with a reason everyone sees.
 
@@ -158,6 +161,11 @@ export async function keyOpens(env, l, q) {
 
 export const text = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 
+/** 1 when an event's first stage is its shakedown, else 0: stage k (0..) is SS k + 1 - shakedownOf(stages). */
+export const shakedownOf = (stages) => (stages && stages[0] && stages[0].shakedown ? 1 : 0);
+/** Stage k (0..) as drivers call it: 'SS1', or 'Shakedown'. */
+export const ssName = (stages, k) => (shakedownOf(stages) && k === 0 ? 'Shakedown' : `SS${k + 1 - shakedownOf(stages)}`);
+
 // ------------------------------------------------------------------ what an event can be made of
 
 /** The stages a league event can use (the routes with the game's stage id), the cars and classes, the weathers.
@@ -252,12 +260,12 @@ export const PLACES_SEP = ' · ';
 export const placesOf = (stages, cat) => [...new Set(stages.map((s) =>
   (cat.rallies.find((r) => r.stages.some((x) => x.track === s.track)) || {}).name).filter(Boolean))];
 export function checkEvent(b, cat, now = Date.now(), opts = {}) {
-  const { maxStages = LIMITS.stages } = opts;
+  const { maxStages = LIMITS.stages, shakedown = false } = opts;   // (shakedown: this kind of event may open with one)
   if (!b || typeof b !== 'object') return { error: 'nothing sent' };
   const name = text(b.name, LIMITS.name);
   if (name.length < 3) return { error: 'give the event a name (3 to 60 characters)' };
   const list0 = Array.isArray(b.stages) ? b.stages : [];
-  if (list0.some(isRemixed)) return { error: `SS${list0.findIndex(isRemixed) + 1}: remixed stages are no longer available: pick another stage` };
+  if (list0.some(isRemixed)) return { error: `${ssName(list0, list0.findIndex(isRemixed))}: remixed stages are no longer available: pick another stage` };
   const rally = cat.rallies.find((r) => r.name === b.rally) ||
     cat.rallies.find((r) => r.stages.some((x) => x.track === (list0[0] && list0[0].track)));
   if (!rally) return { error: 'pick a location' };
@@ -270,7 +278,7 @@ export function checkEvent(b, cat, now = Date.now(), opts = {}) {
   } else if (Array.isArray(b.cars) && b.cars.length) {  // exact cars (#119): their classes follow from them
     const picked = [...new Set(b.cars.map(String))].map(carByName);
     if (picked.some((c) => !c)) return { error: 'unknown car' };
-    if (picked.length === 1) return checkEvent({ ...b, cars: undefined, car: picked[0].name }, cat, now);
+    if (picked.length === 1) return checkEvent({ ...b, cars: undefined, car: picked[0].name }, cat, now, opts);
     const names = new Set(picked.map((c) => c.name));
     cars = CARS.filter((c) => names.has(c.name)).map((c) => c.name);    // (in the catalog's order)
     const cls = cat.classes.map((x) => x.cls).filter((k) => picked.some((c) => c.cls === k));
@@ -337,28 +345,38 @@ export function checkEvent(b, cat, now = Date.now(), opts = {}) {
   const list = Array.isArray(b.stages) ? b.stages : [];
   if (!list.length) return { error: 'add at least one stage' };
   if (list.length > maxStages) return { error: `at most ${maxStages} stages` };
+  // the shakedown: the first stage only, with a stage that counts after it, on a stage the rally doesn't use (it would
+  // give that one away, and the app tells the two rallies in the game apart by their stages)
+  const sd = list[0] && list[0].shakedown === true ? 1 : 0;
+  if (list.some((s, k) => k && s && s.shakedown === true)) return { error: 'only the first stage can be the shakedown' };
+  if (sd && !shakedown) return { error: 'only a rally or a championship event can have a shakedown' };
+  if (sd && list.length < 2) return { error: 'add a stage after the shakedown' };
+  if (sd && list.some((s, k) => k && s && s.track === list[0].track)) return { error: 'the shakedown: pick a stage the rally doesn\'t use' };
+  if (sd && list[1] && list[1].day !== 1) return { error: 'the shakedown is on day 1, before SS1' };
+  const ss = (k) => ssName(list, k);
   const stages = [];
   for (const [k, s] of list.entries()) {
     const st = rally.stages.find((x) => x.track === (s && s.track)) ||
       cat.rallies.map((r) => r.stages.find((x) => x.track === (s && s.track))).find(Boolean);
-    if (!st) return { error: `SS${k + 1}: pick a stage of ${rally.name}` };
+    if (!st) return { error: `${ss(k)}: pick a stage of ${rally.name}` };
     const day = Number.isInteger(s.day) ? s.day : NaN;
     const prev = stages[k - 1];
     if (k === 0 ? day !== 1 : !(day === prev.day || day === prev.day + 1)) return { error: 'the days come in order, from day 1' };
-    if (!WEATHER[s.weather]) return { error: `SS${k + 1}: pick the weather` };
+    if (!WEATHER[s.weather]) return { error: `${ss(k)}: pick the weather` };
     // dynamic weather (testers, 29 Nov 2026): the weather it turns to during the stage, the game's own dynamic weather
     // from a seed the server gives (the same for every driver: eventOut), timed from each driver's own start (the mod)
     const turnsTo = s.turnsTo == null || s.turnsTo === '' || s.turnsTo === s.weather ? null : s.turnsTo;
-    if (turnsTo && !WEATHER[turnsTo]) return { error: `SS${k + 1}: unknown weather to turn to` };
+    if (turnsTo && !WEATHER[turnsTo]) return { error: `${ss(k)}: unknown weather to turn to` };
     const min = toMin(s.time);
-    if (min === null) return { error: `SS${k + 1}: the start time is HH:MM` };
-    if (prev && prev.day === day && min <= toMin(prev.time)) return { error: `SS${k + 1} starts after SS${k} on the same day` };
-    stages.push({ track: st.track, day, service: !prev || prev.day !== day ? true : !!s.service, weather: s.weather,
+    if (min === null) return { error: `${ss(k)}: the start time is HH:MM` };
+    const opening = k === sd;                          // (SS1 after a shakedown: a rally of its own, from a service park)
+    if (prev && !opening && prev.day === day && min <= toMin(prev.time)) return { error: `${ss(k)} starts after ${ss(k - 1)} on the same day` };
+    stages.push({ track: st.track, day, service: !prev || opening || prev.day !== day ? true : !!s.service, weather: s.weather,
       ...(turnsTo ? { turnsTo } : {}),
       // (the World Rally Series' extras, src/wrs.js: the service park's kind (the game's Short 30 / Long 90 min), a stage
       // set up as a rally of its own (leg), the power stage)
-      ...(['short', 'long'].includes(s.zone) ? { zone: s.zone } : {}), ...(s.leg === true ? { leg: true } : {}),
-      ...(s.power === true ? { power: true } : {}),
+      ...(['short', 'long'].includes(s.zone) ? { zone: s.zone } : {}), ...(s.leg === true || (sd && opening) ? { leg: true } : {}),
+      ...(s.power === true ? { power: true } : {}), ...(sd && k === 0 ? { shakedown: true } : {}),
       time: `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}` });
   }
   const days = stages[stages.length - 1].day;
@@ -495,7 +513,15 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
   const n = ev.stages.length;
   // a stage the stewards cancelled (leaguesapi stewardStage, issue #117): nobody's time, position or penalty on it
   // counts; a driver's cell there says so ({cancelled: true, totalMs: 0}), and it isn't one of the stages driven
-  const off = ev.stages.map((s) => !!(s && s.cancelled));
+  // the shakedown the same: its cell {shakedown: true, totalMs: 0, timeMs (what it was driven in; null: retired on it)}
+  const sd = shakedownOf(ev.stages);
+  const off = ev.stages.map((s) => !!(s && (s.cancelled || s.shakedown)));
+  const offCell = (x, k) => (k < sd
+    ? { shakedown: true, timeMs: x && !x.retired ? x.time_ms + x.penalty_ms : null, penaltyMs: 0, stewardMs: 0, totalMs: 0, pos: null, cumPos: null, splits: null }
+    : { cancelled: true, timeMs: null, penaltyMs: 0, stewardMs: 0, totalMs: 0, pos: null, cumPos: null, splits: null });
+  // (the shakedown driven and SS1 never started: not a DNF of the rally once it is over, but no start)
+  if (sd) entries = entries.filter((e) => e.dsq || e.status !== 'running' || e.done > sd || (e.done === sd && e.on_stage != null)
+    || now <= ev.closes + LIMITS.graceMs);
   const byDriver = new Map(entries.map((e) => [e.steam_id, { e, t: new Array(n).fill(null), pen: new Array(n).fill(0), over: 0 }]));
   for (const t of times) {
     const d = byDriver.get(t.steam_id);
@@ -542,7 +568,7 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
     // the stewards' penalties on stages not driven (yet) count on the total
     const stewardMs = d.over + d.pen.reduce((a, x) => a + x, 0);
     const cells = t.map((x, k) => {
-      if (off[k]) return x ? { cancelled: true, timeMs: null, penaltyMs: 0, stewardMs: 0, totalMs: 0, pos: null, cumPos: null, splits: null } : null;
+      if (off[k]) return x ? offCell(x, k) : null;
       if (!x) return null;
       if (x.retired) return standIn(d, k, x);
       const s = stages[k].find((y) => y.steamId === e.steam_id) || {};
@@ -565,8 +591,7 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
   for (const r of rows) {                              // a DNF kept in: every stage it did not drive priced as retired
     if (ev.retireMs > 0 && r.status === 'dnf' && r.totalMs != null && r.stages.every((x, k) => x || off[k] || slowest[k] != null)) {
       const d = byDriver.get(r.steamId);
-      r.stages = r.stages.map((x, k) => x || (off[k] ? { cancelled: true, timeMs: null, penaltyMs: 0, stewardMs: 0, totalMs: 0, pos: null,
-        cumPos: null, splits: null } : standIn(d, k, null)));
+      r.stages = r.stages.map((x, k) => x || (off[k] ? offCell(null, k) : standIn(d, k, null)));
       r.totalMs = r.stages.reduce((a, x) => a + x.totalMs, 0) + d.over;
       r.classified = true;
     }
@@ -597,7 +622,7 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
       }
       for (const r of rows) {
         const cell = r.stages[k], x = on.find((y) => y.steamId === r.steamId);
-        if (cell && x && !cell.retired && !cell.cancelled) Object.assign(cell, { clsPos: x.clsPos, clsCumPos: x.clsCumPos });
+        if (cell && x && !off[k] && !cell.retired) Object.assign(cell, { clsPos: x.clsPos, clsCumPos: x.clsCumPos });
       }
     });
   }
@@ -634,9 +659,9 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
   });
   for (const r of rows) {
     const c = cums.get(r.steamId);
-    if (!c || !c.length) continue;
-    c.forEach((v, k) => { r.stages[k].cumGapMs = v - best[k]; });
-    if (r.gapMs === undefined) Object.assign(r, { liveGapMs: c[c.length - 1] - best[c.length - 1], liveGapAfter: c.length });
+    if (!c || c.length <= sd) continue;
+    c.forEach((v, k) => { if (k >= sd) r.stages[k].cumGapMs = v - best[k]; });
+    if (r.gapMs === undefined) Object.assign(r, { liveGapMs: c[c.length - 1] - best[c.length - 1], liveGapAfter: c.length - sd });
   }
   return { rows, stages };
 }

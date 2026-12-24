@@ -114,7 +114,7 @@ function timeAtProgress(rows,prog,p){let lo=0,hi=prog.length-1;if(p<=prog[0])ret
   const chips=(m.verdict==='clean'?'<span class="chip" style="background:var(--ok)">'+esc(L.clean)+'</span>':'<span class="chip" style="background:var(--warn)">'+esc(L.review)+'</span>');
   const checks=[[rep.live,rep.live?L.live:L.notLive],[rep.signed,L.signed]].map(([ok,s])=>'<li class="'+(ok?'ok':'bad')+'">'+esc(s)+'</li>').join('')
     +(rep.notes||[]).map((n)=>'<li class="bad">'+esc(n)+'</li>').join('');
-  const ev=m.event?'<a href="/e/'+m.event.id+'">'+esc(m.event.name)+'</a> · SS'+m.event.stage+' · ':'';
+  const ev=m.event?'<a href="/e/'+m.event.id+'">'+esc(m.event.name)+'</a> · '+esc(m.event.label||'SS'+m.event.stage)+' · ':'';
   $('#app').innerHTML='<div class="head"><div><div class="lbl">'+ev+esc(h.kind==='daily'?('DAILY '+(h.ref||'')):(h.title||h.kind||''))+'</div><h1>'+esc(m.track)+'</h1>'
     +'<div class="note">'+(m.name?'<a href="/d/'+esc(m.steamId)+'">'+esc(m.name)+'</a> · ':'')+esc(m.car)+'</div></div>'
     +'<div><div class="lbl">'+esc(m.finMs!=null?L.finish:L.dnf)+'</div><div class="big">'+fmt(total)+'</div>'+(m.penaltyMs?'<div class="note">+'+(m.penaltyMs/1000).toFixed(1)+' s '+esc(L.penalty)+'</div>':'')+'</div>'

@@ -4186,5 +4186,15 @@
  "Made for another version of the game: wait for a newer one.": "Hecho para otra versión del juego: espera a uno más nuevo.",
  "Uninstall %s? If you use it, first pick another Text Language and Co-Driver Language in the game's settings.": "¿Desinstalar %s? Si lo usas, elige antes otro Text Language y Co-Driver Language en los ajustes del juego.",
  "The game's own menus in Japanese, and two Japanese co-drivers for its pace notes.": "Los menús del juego en japonés y dos copilotos japoneses para sus notas.",
- "%s changes the same files of the game: take it out first.": "%s cambia los mismos archivos del juego: quítalo primero."
+ "%s changes the same files of the game: take it out first.": "%s cambia los mismos archivos del juego: quítalo primero.",
+ "In progress · Shakedown": "En curso · Shakedown",
+ "SHAKEDOWN": "SHAKEDOWN",
+ "Shakedown": "Shakedown",
+ "%s: shakedown over (%s). It counts for nothing. Next: SS1 with a fresh car: click CONTINUE on the event.": "%s: shakedown terminado (%s). No cuenta para nada. Siguiente: SS1 con un coche nuevo: pulsa CONTINUAR en el evento.",
+ "%s: shakedown done in %s. It counts for nothing. Next: SS1 %s with a fresh car: click CONTINUE on the event.": "%s: shakedown hecho en %s. No cuenta para nada. Siguiente: SS1 %s con un coche nuevo: pulsa CONTINUAR en el evento.",
+ "Shakedown next · closes in %s": "Siguiente: shakedown · cierra en %s",
+ "The shakedown was driven without ACR Daily watching. It counts for nothing: SS1 is next.": "El shakedown se corrió sin que ACR Daily lo viera. No cuenta para nada: sigue el SS1.",
+ "Shakedown over": "Shakedown terminado",
+ "the shakedown was driven without ACR Daily watching": "el shakedown se corrió sin que ACR Daily lo viera",
+ "%s · Shakedown LIVE": "%s · Shakedown EN VIVO"
 }
