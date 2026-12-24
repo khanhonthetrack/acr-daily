@@ -1,5 +1,6 @@
 """A driver's mod (24 Dec 2026, the user: "set up a way for people to add their own mods so that it can be integrated in game
-and for others"): one a player sent in on the site's MODS page, put into the game from DOWNLOADS or by a rally that needs it.
+and for others"): a stage or a car (nothing else) one sent in on the site's MODS page, put into the game from DOWNLOADS or by
+a rally that needs it.
 
 ACR DAILY never has the file: its author keeps it at a link of their own. The site holds what the mod is, that link, and the
 size and SHA-256 of the very file its author picked in the form and the admin looked at. The app downloads from the link (or
@@ -13,7 +14,8 @@ and nothing in it is ever run. A .tcacr in it is a stage to be built here (tcsta
 
 Its sender drives it before anyone else has it ("The stages have to be run at least once by the submitter", the user, 24 Dec
 2026): the site gives it to their app alone, marked mod.test {total, done, left}, and every clean run on it is sent there by
-itself (tests, driven; app.App._contribute) until each stage has one, or the car one.
+itself (tests, driven; app.App._contribute) until each stage has one, or the car one: that is what puts them in the pool of
+online rallies' stages and cars.
 
 Its containers are a set of their own whatever their names (stageswitch.learn), and its stages get their Rally Weekend from
 the one stage list (stagelist.is_open), which is what makes them drivable in leagues, rallies and cups."""
@@ -32,7 +34,7 @@ def fill(item, m):
     day): m, the manifest, with it."""
     m['files'] = []
     m['about'] = {'name': str(item.get('name') or item['id'])[:80], 'author': str(item.get('author') or '')[:80],
-                  'kind': item.get('kind') or 'other', 'stages': [str(s['stageId']) for s in item.get('stages') or () if s.get('stageId')]}
+                  'kind': item.get('kind') or 'track', 'stages': [str(s['stageId']) for s in item.get('stages') or () if s.get('stageId')]}
     if (item.get('mod') or {}).get('test'):                 # (mine, put in to be driven first)
         m['about']['test'] = True
     return m

@@ -1,6 +1,7 @@
 # The drivers' mods
 
-Drivers share their own stages, cars and other mods for the game. ACR Daily **never hosts the file**: its author keeps it
+Drivers share their own stages and cars for the game, and nothing else: no sounds, no graphics, and no mod that changes one of
+the game's own cars or stages. ACR Daily **never hosts the file**: its author keeps it
 at a link of their own (overtake.gg, Google Drive, Dropbox, a GitHub release, MEGA, MediaFire, their own site), and the site
 holds what the mod is, that link, and the size and SHA-256 of the file. Everyone else finds it on the website's `/mods` page
 and in the app's DOWNLOADS, installs it, rates it, and drives it in online rallies.
@@ -9,17 +10,17 @@ App 0.2.30 or newer (`MODS_APP` in `server/src/modset.js`); older apps don't get
 
 ## End to end
 
-1. **Sending one.** On `/mods`, signed in with Steam: a stage, a car or something else; the file; its link; name, author,
-   version; for a stage its place, surface and the stages in it; a preview picture. The browser reads the file on the
+1. **Sending one.** On `/mods`, signed in with Steam: a stage or a car; the file; its link; name, author,
+   version; for a stage its place, surface and the stages in it, for a car its class; a preview picture. The browser reads the file on the
    driver's own PC (`server/src/modfile.js`): its size, its SHA-256 and, in a `.zip` or a `.tcacr`, the ids of its stages.
    **The file is never uploaded**, only the preview is. Five a day, and five at most that aren't up yet.
 2. **Driving it.** Nobody else sees it yet: it's in the sender's own DOWNLOADS, at the top, and they install it from their own
-   link like everyone will. **Each stage in it needs one clean run of theirs** (24 stages, 24 runs); a car needs one, on any stage;
-   something else needs none. The app sends each run by itself, and says how many are left. See below.
+   link like everyone will. **Each stage in it needs one clean run of theirs** (24 stages, 24 runs); a car needs one, on any stage.
+   The app sends each run by itself, and says how many are left. See below.
 3. **The check.** With the last run in, it waits on the admin page's Mods tab. The admin downloads it from its link like anyone would, tries it in
    the game, and publishes it or turns it down with a note. The sender is told in their inbox. *Check a download* on that tab (or
    `admin.py mod 12 publish --file mod.zip`) says whether the file you downloaded is the one the sender picked.
-4. **In the app.** Published, it's in DOWNLOADS under TRACKS, CARS or OTHER (a tab that shows once there is one), after ACR
+4. **In the app.** Published, it's in DOWNLOADS under TRACKS or CARS, after ACR
    Daily's own items: installed ones first, then the best rated. INSTALL ALL leaves them out: they're picked one by one.
 5. **Rating it.** 1 to 5 stars and a few words, from the app (RATE) or the site; not your own. "Report a problem" says the link
    is dead, the file isn't the one described, it breaks the game, or it's someone else's work. The admin sees the reports.
@@ -36,7 +37,8 @@ The sender's runs are the proof that the link, the file and every stage in it wo
   refused and the sender is told the one the game uses;
 - **the stage's route**, start to finish, however long or short it is. It's what online events check runs against, so a stage can
   be raced on the moment the mod is published;
-- **the car's id and the name it reports**, for a car mod.
+- **the car's id and the name it reports**, for a car mod: this run is what puts the car in the pool. In one of the game's own
+  cars it's refused, so a mod that only changes one of those can't get in.
 
 A run counts when it's clean (start to finish, no resets), the sender is signed in, and the file in their game is the very one
 the form was sent with (its SHA-256: `POST /api/mods/:id/run`). The app looks at the save right after the finish, so for a car
@@ -74,9 +76,10 @@ with a Rally Weekend calendar (`stagelist.is_open`), and a mod never writes over
 
 - **A stage** can be in rallies, championships, cups, 1V1s, custom events and time trials as soon as its mod is published: its
   sender's run is its route. It's listed under its place, with the mod's name.
-- **A car** can be a rally's one car once the admin has cleared it (`--events on`, or *Clear it for online events* on the Mods tab). Its id in the
-  game and the name it reports come from its sender's run, its class from the form. A new file takes the
-  clearance back until the admin gives it again.
+- **A car** goes into the pool of online rallies' cars as its mod is published: its sender has driven it, and that run gave its id
+  in the game and the name it reports; its class comes from the form. A rally can then be all in that car. The admin can take
+  it out of the pool and put it back (*Take it out of the online rallies' pool* on the Mods tab, or `--events off` / `on`), and
+  it stays out through new versions. `mod 12 publish --events off` publishes one without the pool.
 - **DRIVE** on an event with a mod the driver doesn't have offers to install it first.
 - The dailies, ranked and CAREER never use them: not everyone has them.
 - A mod taken off the site can't be picked for a new event. Events already made on it keep their stages' names and results.
@@ -91,13 +94,14 @@ python tools/admin.py mod 12 publish --file C:\Downloads\hill.zip
 python tools/admin.py mods testing            :: still being driven by their senders
 python tools/admin.py mod 12 reject "The link asks for a password"
 python tools/admin.py mod 12 redrive --stage HillClimbForward "The run cut the first hairpin"
-python tools/admin.py mod 12 set --link https://... --events on
+python tools/admin.py mod 12 set --link https://...
+python tools/admin.py mod 12 set --events off  :: a car out of the online rallies' pool (on: back in)
 python tools/admin.py mod 12 clear            :: its reports looked at
 python tools/admin.py mod 12 hide "Someone else's work"
 ```
 
 Before publishing: does the link give that very file, does the game start with it, is the sender its author (or may they share
-it), and is a car fair in its class? The checksum says the file is the one you looked at; it doesn't say the file is good.
+it), and is a car fair in its class (publishing puts it in the pool)? The checksum says the file is the one you looked at; it doesn't say the file is good.
 
 ## Code
 

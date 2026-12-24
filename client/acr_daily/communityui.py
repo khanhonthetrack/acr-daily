@@ -37,9 +37,8 @@ from . import (carlist, community, drivermods, liveries, photos, rallyweekend, s
                stageswitch, setupprogress, tcstage, tiles)
 from .i18n import N_, _, n_
 
-# (other: the drivers' mods that are neither, drivermods.py; its tab only while there are any)
-CATEGORIES = (('tracks', _('TRACKS')), ('cars', _('CARS')), ('other', _('OTHER')), ('liveries', _('LIVERIES')))
-ITEM_CATS = ('tracks', 'cars', 'other')
+CATEGORIES = (('tracks', _('TRACKS')), ('cars', _('CARS')), ('liveries', _('LIVERIES')))
+ITEM_CATS = ('tracks', 'cars')
 COMMUNITY_COLOUR = '#30D158'
 HEAD_H = 170                   # the photo across the top
 CARD_H = 250                   # an item's card, at least
@@ -558,8 +557,6 @@ class CommunityUI:
         row = tk.Frame(page, bg=c.BG)
         row.pack(fill='x', padx=20, pady=(0, 12))
         for cat, label in CATEGORIES:
-            if cat == 'other' and not self._items(cat):
-                continue
             on = cat == self.community_cat
             f = tk.Frame(row, bg=c.BG, cursor='hand2')
             f.pack(side='left', padx=(0, 22))
@@ -1232,8 +1229,8 @@ class CommunityUI:
                 self._community_poll_game()
             return
         if e is None:
-            messagebox.showinfo('ACR Daily', (_('%s is installed: the game has it the next time it starts.') if it.get('kind') == 'other' else
-                                              _('%s is installed. Start the game: it is in the rally selection.')) % it.get('name', it['id']))
+            messagebox.showinfo('ACR Daily', _('%s is installed. Start the game: it is in the rally selection.')
+                                % it.get('name', it['id']))
         else:
             (messagebox.showinfo if e.kind in ('running', 'build', 'gamefiles') else messagebox.showwarning)(
                 'ACR Daily', self._community_why(it, e))

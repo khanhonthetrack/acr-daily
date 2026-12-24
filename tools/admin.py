@@ -105,7 +105,8 @@
                          [--events on|off] [--file C:\\Downloads\\mod.zip] [--stage <its id>]
                                                          publish one (or its new version), turn it down or take it off
                                                          (the sender is told, with the note), clear its reports, change
-                                                         it (set), let its car into events or not, delete it. redrive:
+                                                         it (set), take its car out of the online rallies'
+                                                         pool or put it back (--events), delete it. redrive:
                                                          its sender drives a stage again (--stage; without, all of
                                                          them) before it can be published. --file:
                                                          the one you downloaded from its link and tried: nothing is done
@@ -280,7 +281,7 @@ def print_mod(m):
     if m.get('stages'):
         print('      stages: %s' % ', '.join('%s (%s)%s' % (s['name'], s['stageId'], ' in events' if s.get('rally') else '') for s in m['stages']))
     if m.get('car'):
-        print('      car: %s, %s, %s%s' % (m['car']['id'] or '(id from its run)', m['car']['cls'], m['car']['telemetry'] or '(name from its run)', ', in events' if m.get('events') else ', not in events'))
+        print('      car: %s, %s, %s%s' % (m['car']['id'] or '(id from its run)', m['car']['cls'], m['car']['telemetry'] or '(name from its run)', ', in the pool' if m.get('events') else ', not in the pool'))
     if m.get('flags'):
         print('      reported: %s' % ', '.join('%s x%d' % x for x in sorted((m.get('reasons') or {}).items())))
     n = m.get('next')

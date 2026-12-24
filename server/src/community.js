@@ -33,7 +33,7 @@ import { liveMods, modOfStage } from './modset.js';
 // `off`: taken off the list for now (no app is offered it), but still known by its stages (their names, old results).
 //
 // The drivers' own mods (src/mods.js, /mods) join the list as items `mod-<id>` (src/modset.js has them), with `mod: {...}`
-// (their stars, who sent them); the ones that are neither a track nor a car in a third category, OTHER.
+// (their stars, who sent them).
 //
 // API: GET /api/community -> {categories: [{id, name, items: [...]}]}
 
@@ -1210,10 +1210,8 @@ export function catalog(siteUrl = '', { test = false, app = null, remixers = nul
     if (zip.url && zip.url.startsWith('/')) { if (siteUrl.startsWith('https://')) zip.url = siteUrl + zip.url; else delete zip.url; }
     return { ...it, image: it.image && siteUrl + it.image, package: { ...it.package, zip }, mod };
   });
-  for (const [kind, id, name] of [['track', 'tracks'], ['car', 'cars'], ['other', 'other', 'OTHER']]) {
-    const list = mods.filter((it) => it.kind === kind), into = out.categories.find((c) => c.id === id);
-    if (into) into.items.push(...list);
-    else if (list.length) out.categories.push({ id, name, items: list });
+  for (const [kind, id] of [['track', 'tracks'], ['car', 'cars']]) {
+    out.categories.find((c) => c.id === id).items.push(...mods.filter((it) => it.kind === kind));
   }
   if (out.categories.some((c) => c.items.some((it) => it.exporter === STAGE_EXPORTER.id))) {
     out.tools = { [STAGE_EXPORTER.id]: STAGE_EXPORTER };           // (what an `exporter` item's INSTALL runs)

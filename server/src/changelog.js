@@ -77,13 +77,13 @@ export const CHANGELOG = [
   {
     version: '0.2.30', date: '2026-12-24', title: N_("Share your own mods, and race on them online"), photo: 'community',
     changes: [
-      NEW(N_("MODS on the website: send in your own stage, car or other mod with a link to its file. Once it is checked, everyone has it in DOWNLOADS.")),
+      NEW(N_("MODS on the website: send in your own stage or car with a link to its file. Once it is checked, everyone has it in DOWNLOADS.")),
       NEW(N_("Give the drivers' mods 1 to 5 stars and a few words, and say when a link is dead or a file isn't right: RATE in DOWNLOADS, or on the MODS page.")),
       NEW(N_("You drive your mod before anyone else has it: DOWNLOADS shows it only to you, and each of its stages needs one clean run of yours. A car needs one.")),
-      NEW(N_("Rallies, championships and cups on the drivers' own stages, as soon as a mod is published.")),
+      NEW(N_("Rallies, championships and cups on the drivers' own stages, and rallies in their cars, as soon as a mod is published.")),
       NEW(N_("DRIVE on a rally with a mod you don't have offers to install it first: its stage, or its car.")),
       NOTE(N_("Mods stay on their author's own link. The app installs only the very file that was checked, and says so when it was changed since.")),
-      NEW(N_("DOWNLOADS › OTHER: the drivers' mods that are neither a track nor a car. SHARE YOUR MOD opens the form.")),
+      NEW(N_("SHARE YOUR MOD in DOWNLOADS › TRACKS and CARS opens the form.")),
       NEW(N_("A stage can be any length now: the first clean run on a new one no longer has to be between 1.5 and 30 km.")),
     ],
   },

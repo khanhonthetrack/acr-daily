@@ -1,5 +1,6 @@
-// Mods (the /mods page, src/modspage.js; the app's DOWNLOADS, client acr_daily/drivermods.py): the stages, cars and other
-// mods for the game that drivers send in themselves. How one goes, end to end (docs/mods.md):
+// Mods (the /mods page, src/modspage.js; the app's DOWNLOADS, client acr_daily/drivermods.py): the stages and cars that
+// drivers send in themselves; nothing else ("Only allow cars and stages", the user, 24 Dec 2026): not a mod that changes
+// one of the game's own cars or stages either. How one goes, end to end (docs/mods.md):
 //
 //   1. A driver signed in with Steam fills in the form on /mods: what it is, its link, a preview, and the file itself,
 //      which their browser only reads (its size, its SHA-256, the stages inside): it is NEVER uploaded. The site hosts
@@ -8,7 +9,8 @@
 //      a car once on any stage ("The stages have to be run at least once by the submitter", the user, 24 Dec 2026). It is
 //      in their own DOWNLOADS and nobody else's (testItems), from their own link, and the app sends each run (`run`): so
 //      its link gives that file, the game loads it, and each stage's id, name in the game and route are the game's own.
-//      A car's id and name come from its run too. Another file later: all of them again.
+//      A car's id and name come from its run too: that run is what puts it in the pool of online rallies' cars ("driving
+//      once with the car, to put it in the pool", the user, 24 Dec 2026). Another file later: all of them again.
 //   3. All driven, the admin looks at it (the /admin page's Mods tab, tools/admin.py mods) and publishes it or says why
 //      not. The sender is told in their inbox. A new version goes the same way: the one that is up stays up until then.
 //   4. Published, it is on /mods and in the app's DOWNLOADS (GET /api/community lists it as an item, mod-<id>). INSTALL
@@ -16,8 +18,8 @@
 //      admin approved. Drivers rate it (stars and a few words) and report a dead link, a changed file, a mod that breaks.
 //   5. Online: its sender's runs are its stages' routes, so a stage mod can be driven in events, rallies and time trials
 //      the moment it is up. Events list it under its place, and DRIVE offers to install it first (`requires`), as with the
-//      other community tracks. A car mod the admin has cleared can be an event's one car. Never in the dailies' pool: not
-//      everyone has it.
+//      other community tracks. A car is in the pool from then on too, in the class its sender gave it: a rally can be all in it.
+//      The admin can take one out again (`set` events). Never in the dailies: not everyone has it.
 //
 //   GET  /api/mods?kind=                    the published ones (+ my stars when signed in)
 //   GET  /api/mods/mine                     my own, all of them, and where each stands
@@ -61,7 +63,7 @@ export const MOD = {
   stages: 24,                // one mod's stages (each direction and short version is one)
   maxFileBytes: 20e9,
 };
-export const KINDS = ['track', 'car', 'other'];
+export const KINDS = ['track', 'car'];
 export const SURFACES = ['Tarmac', 'Gravel', 'Snow', 'Mixed'];
 // testing: its sender still has runs to do; pending: all done, waiting for the admin; published: on the page and in the app; rejected: turned down (the note says why); hidden:
 // taken off by the admin; removed: taken back by its sender after it was up (its words and link are gone, its stages' names
@@ -104,7 +106,7 @@ const range = (s, [a, b]) => s.length >= a && s.length <= b;
 export function checkMod(b) {
   b = b && typeof b === 'object' ? b : {};
   const kind = KINDS.includes(b.kind) ? b.kind : null;
-  if (!kind) return { error: 'pick what it is: a stage, a car or something else' };
+  if (!kind) return { error: 'pick what it is: a stage or a car' };
   const title = text(b.title, MOD.title[1] + 1), author = text(b.author, MOD.author[1] + 1);
   if (!range(title, MOD.title)) return { error: `a name of ${MOD.title[0]} to ${MOD.title[1]} characters` };
   if (!range(author, MOD.author)) return { error: `the author: ${MOD.author[0]} to ${MOD.author[1]} characters` };
@@ -152,11 +154,12 @@ export function checkMod(b) {
     if (new Set(list.map((s) => s.stageId.toLowerCase())).size < list.length) return { error: 'two stages with the same id' };
     v.stages = list;
   }
-  if (kind === 'car' && b.car && (b.car.id || b.car.cls)) {      // (its id and its name in the telemetry: from its sender's run)
-    const car = { id: text(b.car.id, 61) || null, telemetry: text(b.car.telemetry, 80) || null, cls: text(b.car.cls, 20) || null };
+  if (kind === 'car') {                                  // (its id and its name in the telemetry: from its sender's run)
+    const c = b.car && typeof b.car === 'object' ? b.car : {};
+    const car = { id: text(c.id, 61) || null, telemetry: text(c.telemetry, 80) || null, cls: text(c.cls, 20) };
     if (car.id && !CAR_RE.test(car.id)) return { error: 'the car\'s id: letters and numbers, as in the game\'s list of cars' };
     if (car.id && ownCar(car.id)) return { error: 'that id is a car of the game\'s own' };
-    if (car.cls && !CARS.some((c) => c.cls === car.cls)) return { error: 'pick the car\'s class' };
+    if (!CARS.some((x) => x.cls === car.cls)) return { error: 'pick the car\'s class' };
     v.car = { ...car, telemetry: car.id ? car.telemetry || car.id : null };
   }
   if (kind === 'car' && CARS.some((c) => [c.name, c.id, c.telemetry, ...(c.aliases || [])].some((n) => String(n).toLowerCase() === title.toLowerCase()))) {
@@ -202,8 +205,8 @@ export function modOut(r, origin = '', mine = null) {
   return { id: r.id, item: itemId(r.id), kind: f.kind, title: f.title, author: f.author, version: f.version, build: f.build, location: f.location, place: placeOf(f.location),
     surface: f.surface, description: f.description || '', link: f.link || '', host, hostName: HOSTS[host] || host,
     file: { name: f.file_name, size: f.file_size, sha256: f.sha256 }, stages: f.stages, car: f.car,
-    // (can be driven in online events now: a stage once it is up, its sender's runs its routes; a car once the admin has cleared it)
-    rally: r.status === 'published' && (f.kind === 'track' || !!(f.kind === 'car' && r.events)),
+    // (can be driven in online events now: once it is up, by its sender's runs; a car unless the admin has taken it out)
+    rally: r.status === 'published' && (f.kind === 'track' || !!r.events),
     by: { steamId: r.steam_id, name: r.sender || null }, direct: !!(f.link && fileUrl(f.link)),
     shot: r.shot_v ? `${origin}/api/mods/${r.id}/shot?v=${r.shot_v}` : null, go: f.link ? `${origin}/api/mods/${r.id}/go` : null,
     clicks: r.clicks, votes: r.votes, stars: avg(r), mine: (mine && mine.stars) || 0, mineText: (mine && mine.body) || '',
@@ -275,13 +278,13 @@ async function runsOf(env, ids) {
   return out;
 }
 /** The ones that count for a version (its fields): with its very file; a stage mod's on a stage, a car's with none ('': any). */
-const runsWith = (v, runs = []) => runs.filter((x) => x.sha256 === v.sha256 && (v.kind === 'track' ? !!x.stage : v.kind === 'car' && !x.stage));
+const runsWith = (v, runs = []) => runs.filter((x) => x.sha256 === v.sha256 && (v.kind === 'track') === !!x.stage);
 /** What its sender has driven of a version and still has to: EVERY stage, or the car once. -> {total, done, left: [names], ready}. */
 export function toDrive(v, runs) {
   const mine = runsWith(v, runs);
   const left = v.kind === 'track' ? (v.stages || []).filter((s) => !mine.some((x) => low(x.stage) === low(s.stageId))).map((s) => s.name)
-    : v.kind === 'car' && !(mine.length && v.car && v.car.id) ? [v.title] : [];
-  const total = v.kind === 'track' ? (v.stages || []).length : v.kind === 'car' ? 1 : 0;
+    : mine.length && v.car && v.car.id ? [] : [v.title];
+  const total = v.kind === 'track' ? (v.stages || []).length : 1;
   return { total, done: total - left.length, left, ready: !left.length };
 }
 /** A version sent again with a file that was driven already: its stages' ids and the car's as the runs have them. car: the one
@@ -290,9 +293,9 @@ function asDriven(v, runs, car = null) {
   const mine = runsWith(v, runs);
   if (v.kind === 'track') {
     for (const x of mine) { const s = stageLike(v.stages, x.stage); if (s) s.stageId = x.stage; }
-  } else if (v.kind === 'car') {
-    const x = mine[mine.length - 1], is = x ? { id: x.car_id, telemetry: x.car } : { id: (car && car.id) || null, telemetry: (car && car.telemetry) || null };
-    v.car = is.id || v.car ? { ...is, cls: (v.car && v.car.cls) || null } : null;
+  } else {
+    const x = mine[mine.length - 1];
+    v.car = { id: x ? x.car_id : (car && car.id) || null, telemetry: x ? x.car : (car && car.telemetry) || null, cls: v.car.cls };
   }
   return v;
 }
@@ -361,9 +364,9 @@ async function modRun(req, env, id, me, now, { json, err, check }) {
     s.stageId = stage;                                    // (as the game itself spells it: what DRIVE writes into the others' saves)
   } else {
     if (!carId || !telemetry) return err('the game has not said which car that was: drive it once more', 422);
-    if (ownCar(carId)) return err(`that is the game's own ${ownCar(carId).name}. A mod that changes one of the game's cars is "something else", not a car`, 422);
+    if (ownCar(carId)) return err(`that is the game's own ${ownCar(carId).name}: only new cars can be shared, not changes to the game's`, 422);
     if (row.published && f.car && f.car.id && low(f.car.id) !== low(carId)) return err(`online rallies know your car as ${f.car.id}: in a new version too, it needs the same id`, 422);
-    v.car = { id: carId, telemetry, cls: (v.car && v.car.cls) || null };
+    v.car = { id: carId, telemetry, cls: v.car.cls };
     const clash = await taken(env, v, id);
     if (clash.error) return err(clash.error, 409);
   }
@@ -516,7 +519,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
       if (!up) await modsChanged(env, now);              // (one taken off, sent again: off the names' list too until it is up)
       return json({ id, status: up ? 'published' : status, waiting: true, drive });
     }
-    const day = now - 86400000, drive = toDrive(v, []), status = drive.ready ? 'pending' : 'testing';
+    const day = now - 86400000, drive = toDrive(v, []), status = 'testing';
     // the limits in the insert itself: two sent at once can't both slip under them
     const r = await env.DB.prepare(`INSERT INTO mods (steam_id, ${FIELDS.join(', ')}, status, shot_v, created, updated)
       SELECT ?1, ${FIELDS.map((_f, i) => '?' + (i + 2)).join(', ')}, '${status}', ?${FIELDS.length + 2}, ?${FIELDS.length + 3}, ?${FIELDS.length + 3}
@@ -653,7 +656,7 @@ async function adminMods(req, env, path, url, now, { json, err }) {
   }
   if (action === 'redrive') {                             // one stage's run asked for again (stageId), or all of them: not right as it is
     const v = next || (['testing', 'pending'].includes(row.status) ? fieldsOf(row) : null), s = v && b.stageId && stageLike(v.stages || [], String(b.stageId));
-    if (!v || v.kind === 'other' || (b.stageId && !s)) return err('status: it has no such run to do again', 409);
+    if (!v || (b.stageId && !s)) return err('status: it has no such run to do again', 409);
     await env.DB.batch([
       env.DB.prepare('DELETE FROM mod_runs WHERE mod_id = ?1 AND sha256 = ?2 AND (?3 IS NULL OR lower(stage) = ?3)').bind(id, v.sha256, s ? low(s.stageId) : null),
       env.DB.prepare(`UPDATE mods SET ${next ? 'next_ready = 0' : "status = 'testing'"}, note = ?, updated = ? WHERE id = ?`).bind(note, now, id),
@@ -681,9 +684,10 @@ async function adminMods(req, env, path, url, now, { json, err }) {
   if (to === 'published' && !drive.ready) return err(`status: its sender still has to drive ${drive.left.length} of ${drive.total} (${drive.left.slice(0, 3).join(', ')}${drive.left.length > 3 ? '...' : ''})`, 409);
   const roads = to === 'published' ? await routeStmts(env, id, v, row.steam_id, now) : { stmts: [] };
   if (roads.error) return err(roads.error, 409);
-  // (a car in events: the admin's word, given back when its file changes)
-  const events = v.kind === 'car' && v.car && v.car.id && v.car.cls ? (b.events !== undefined ? !!b.events : !!row.events && v.sha256 === row.sha256) : false;
-  if (b.events && !events) return err('status: only a car with its class, once its sender has driven it, can be cleared for events', 422);
+  // a car goes into the pool of online rallies' cars as it goes up: its sender has driven it. The admin's word otherwise
+  // (events: false) stays, with a new version too
+  const events = v.kind === 'car' && !!v.car.id && (b.events !== undefined ? !!b.events : row.published ? !!row.events : to === 'published');
+  if (b.events && !events) return err('status: only a car, once its sender has driven it, can be in online rallies', 422);
   const newShot = action === 'publish' && next && await env.DB.prepare('SELECT created FROM mod_shots WHERE mod_id = ? AND waiting = 1').bind(id).first();
   const clean = action === 'clear' || action === 'publish';
   const updated = action === 'publish' && next && to === row.status;

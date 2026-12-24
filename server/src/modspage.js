@@ -102,7 +102,7 @@ export function modsPage(env) {
   const tick = (id, words) => `<label class="tick"><input type="checkbox" id="${id}"><span style="all:unset">${words}</span></label>`;
   return shell(t('Mods') + ' · ACR Daily', `${CSS}
   <div class="top"><div class="kick">ACR Daily · ${t('community')}</div><h1>${t('Mods')}</h1>
-  <p class="note">${t('Stages, cars and more, made by the drivers. Install one from the ACR Daily app (<b>DOWNLOADS</b>, app {0} or newer), rate it, and take it to an online rally.', MODS_APP)}</p>
+  <p class="note">${t('Stages and cars made by the drivers. Install one from the ACR Daily app (<b>DOWNLOADS</b>, app {0} or newer), rate it, and take it to an online rally.', MODS_APP)}</p>
   <div class="md-top"><a class="btn" href="#send">${t('Share your mod')}</a><a class="btn ghost" href="#how">${t('How it works')}</a></div></div>
 
   <div class="md-filters">
@@ -119,7 +119,7 @@ export function modsPage(env) {
     <div><b>2 · ${t('Drive it yourself')}</b>${t('Install it from DOWNLOADS in the app: until it is published, only you see it there. Then drive every stage in it once, start to finish with no resets: 24 stages, 24 clean runs. A car needs one, on any stage.')}</div>
     <div><b>3 · ${t('We check it')}</b>${t('Once you have driven it all, the admin looks at it. Nobody else sees it before that. A new version goes the same way, and the one that is up stays up until then.')}</div>
     <div><b>4 · ${t('Drivers install and rate it')}</b>${t('The app installs only the exact file that was approved. If the file at the link changes, it is refused and reported.')}</div>
-    <div><b>5 · ${t('Race on it')}</b>${t('A stage can be in online rallies and championships as soon as it is published. A car can be once the admin has cleared it. Whoever joins is asked to install it first.')}</div>
+    <div><b>5 · ${t('Race on it')}</b>${t('Your runs put it in the pool: once it is published, its stages, or the car, can be picked for online rallies and championships. Whoever joins is asked to install it first.')}</div>
   </div>
 
   <h2 id="send">${t('Share your mod')}</h2>
@@ -129,8 +129,8 @@ export function modsPage(env) {
     <label><span>${t('What it is')}</span></label>
     <div class="radio" id="f-kind">
       <label><input type="radio" name="kind" value="track" checked><span>${t('A stage')}</span></label>
-      <label><input type="radio" name="kind" value="car"><span>${t('A car')}</span></label>
-      <label><input type="radio" name="kind" value="other"><span>${t('Something else')}</span></label></div>
+      <label><input type="radio" name="kind" value="car"><span>${t('A car')}</span></label></div>
+    <div class="hint">${t("Only new stages and new cars: not a mod that changes the game's own.")}</div>
     <label><span>${t('The file people download')}</span><input type="file" id="f-file" accept=".zip,.7z,.rar,.tcacr">
       <div class="hint">${t('A .zip, .7z or .rar with the mod in it, or a .tcacr stage. It is not uploaded: your browser reads its checksum and the stages in it.')}</div>
       <div id="f-bar" hidden><i></i></div><div id="f-read"></div></label>
@@ -153,8 +153,8 @@ export function modsPage(env) {
       <button class="btn ghost small" type="button" id="f-more" style="margin-top:10px">${t('Add a stage')}</button>
     </div>
     <div data-for="car">
-      <div class="two"><label><span>${t('Class, for online rallies (optional)')}</span><select id="f-carcls"><option value="">${t('Pick the class')}</option>${classes.map((c) => `<option>${c}</option>`).join('')}</select></label></div>
-      <div class="hint">${t("A new car in the game's list. A mod that changes one of the game's own cars goes under <b>Something else</b>. What the game calls yours is read from your run in it.")}</div>
+      <div class="two"><label><span>${t('Class')}</span><select id="f-carcls"><option value="">${t('Pick the class')}</option>${classes.map((c) => `<option>${c}</option>`).join('')}</select></label></div>
+      <div class="hint">${t('Online rallies list it in this class. You drive it once before it goes to the admin: that run is what puts it in the pool.')}</div>
     </div>
     <label><span>${t('Description (optional)')}</span><textarea id="f-desc" maxlength="${MOD.description}" placeholder="${t('What it is, what is special about it, whose work it builds on.')}"></textarea></label>
     <div class="two"><label><span>${t('Made for game build (optional)')}</span><input type="text" id="f-build" maxlength="12" inputmode="numeric" placeholder="${GAME_BUILD}"></label></div>
@@ -174,11 +174,11 @@ export function modsPage(env) {
   function remember(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function recall(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
   var params=new URLSearchParams(location.search);
-  L.kind=['track','car','other'].indexOf(params.get('kind'))>=0?params.get('kind'):'';
+  L.kind=['track','car'].indexOf(params.get('kind'))>=0?params.get('kind'):'';
   L.sort=['top','new','clicks'].indexOf(recall('acr-mod-sort'))>=0?recall('acr-mod-sort'):'top';
   $('sort').value=L.sort;
 
-  var KIND={track:${tq('Stage')},car:${tq('Car')},other:${tq('Other')}},KINDS=[['',${tq('All')}],['track',${tq('Stages')}],['car',${tq('Cars')}],['other',${tq('Other')}]];
+  var KIND={track:${tq('Stage')},car:${tq('Car')}},KINDS=[['',${tq('All')}],['track',${tq('Stages')}],['car',${tq('Cars')}]];
   var VOTES=${tqp('{0} vote', '{0} votes')},DLS=${tqp('{0} download', '{0} downloads')},SURF=${JSON.stringify(Object.fromEntries(SURFACES.map((s) => [s, t(s)]))).replace(/</g, '\\u003c')};
   function size(n){return n>=1e9?(n/1e9).toFixed(1)+' GB':n>=1e6?Math.round(n/1e6)+' MB':Math.max(1,Math.round(n/1e3))+' KB'}
   function votesText(l){var n=!l.votes?${tq('No votes')}:P(VOTES,l.votes,l.votes);return l.votes?l.stars.toFixed(1)+' · '+n:n}
@@ -303,6 +303,7 @@ export function modsPage(env) {
       var had={};stagesNow().forEach(function(s){had[s.stageId.toLowerCase()]=s.name});
       setStages(i.stages.slice(0,${MOD.stages}).map(function(s){return{stageId:s.stageId,name:had[s.stageId.toLowerCase()]||s.name||nameOf(s.stageId)}}));
       if(!$('f-title').value.trim())$('f-title').value=(i.stages[0].name||nameOf(i.stages[0].stageId)).slice(0,${MOD.title[1]})}
+    else if(i.read&&i.game&&!i.kind)say(${tq('No stage and no new car were found in it, and only those can be shared. If it is a stage, type its id in below.')},true);
     else if(kind()==='track')say(i.read?${tq('No stage ids found in it: type them in below.')}:${tq('A .7z or .rar cannot be looked into here: type its stages in below.')},i.read)}
 
   // the preview, made smaller here (a JPEG at most 1600 px wide)

@@ -49,7 +49,7 @@ export const EVENT_RALLIES = [...RALLIES, 'Sweden'];
 // Balti Racing's Fafe and Ouninpohja and Lari Hoppula's Laukaa too (22 Dec 2026), under Portugal and Finland; Marcin
 // Steblej's Goworów and Spalona, under Poland (their calendars come with them: the stage builder's).
 // And the drivers' own mods (src/mods.js, /mods; the user, 24 Dec 2026: "It can be used in online rallies etc"): a stage
-// of a published one once its route is in, under the place it was sent with; a car the admin has cleared, for an event
+// of a published one once its route is in, under the place it was sent with; a car of one, for an event
 // that is all in that car (everyone needs the same mod, so never one of a class's cars).
 export const COMMUNITY_EVENT_GROUPS = ['acrdaily', 'lousa', 'oxmod', 'palahi', 'neyte', 'crequy', 'janvi', 'balti', 'laukaa', 'tcacr', 'sknn', 'albert'];
 /** The first app that asks for a community track before DRIVE on an event and knows all their Rally Weekends. */

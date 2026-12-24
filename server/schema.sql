@@ -888,7 +888,7 @@ CREATE TABLE IF NOT EXISTS livery_flags (
 CREATE TABLE IF NOT EXISTS mods (
   id          INTEGER PRIMARY KEY AUTOINCREMENT,   -- (the catalogue's item: mod-<id>)
   steam_id    TEXT NOT NULL,             -- who sent it (signed in with Steam)
-  kind        TEXT NOT NULL,             -- track / car / other (src/mods.js KINDS)
+  kind        TEXT NOT NULL,             -- track / car (src/mods.js KINDS)
   title       TEXT NOT NULL,
   author      TEXT NOT NULL,             -- who made it, as the sender gives it
   version     TEXT NOT NULL,             -- the author's own
@@ -902,7 +902,7 @@ CREATE TABLE IF NOT EXISTS mods (
   sha256      TEXT,                      -- of the whole file, taken in the sender's browser (never uploaded)
   stages      TEXT,                      -- JSON [{stageId, name}]: the game's ids of a stage mod's stages
   car         TEXT,                      -- JSON {id, telemetry, cls}: a car's id in the game's list, its name in the telemetry (both from its sender's run)
-  events      INTEGER NOT NULL DEFAULT 0,   -- a car the admin has cleared for events (a stage: once it has a route)
+  events      INTEGER NOT NULL DEFAULT 0,   -- a car in the pool for events (from its publishing on, unless the admin takes it out)
   status      TEXT NOT NULL,             -- testing / pending / published / rejected / hidden / removed (src/mods.js STATUSES)
   note        TEXT,                      -- for the sender: why it was turned down or taken off
   next        TEXT,                      -- a new version waiting for the admin: JSON of the fields above (this one stays up)

@@ -32,10 +32,9 @@ BG, PANEL, PANEL2, LINE2 = '#0A0A0B', '#141417', '#1C1C21', '#2B2B31'
 WHITE, SOFT, FG2, MUTED = '#F4F4F5', '#D4D4D8', '#A1A1AA', '#85858E'
 ACC, GOOD, BAD, WAIT = '#E30613', '#30D158', '#FF6961', '#FFD60A'
 # (the user, 22 Dec 2026: "for launcher, move commentary tab between licences and my mods"; it opens on the first)
-# (other: the drivers' mods that are neither a stage nor a car, drivermods.py; there only while there are any)
-TABS = (('tracks', _('TRACKS')), ('cars', _('CARS')), ('other', _('OTHER')), ('liveries', _('LIVERIES')), ('setups', _('SETUPS')),
+TABS = (('tracks', _('TRACKS')), ('cars', _('CARS')), ('liveries', _('LIVERIES')), ('setups', _('SETUPS')),
         ('lic', _('LICENCES')), ('comm', _('COMMENTARY')), ('mods', _('MY MODS')))
-ITEM_TABS = ('tracks', 'cars', 'other')
+ITEM_TABS = ('tracks', 'cars')
 SIZE = (900, 720)
 TICK_MS = 400
 LV_PAGE = 30                    # liveries shown at a time (SHOW MORE)
@@ -728,8 +727,7 @@ class DownloadsPage:
         self.free.pack(side='right', padx=(0, 16))
         bar = tk.Frame(f, bg=BG)
         bar.pack(fill='x', padx=28)
-        self.tabs, self._tabs_fit = {}, None
-        bar.bind('<Configure>', lambda _e: self._fit_tabs())
+        self.tabs = {}
         for key, label in TABS:
             t = tk.Frame(bar, bg=BG, cursor='hand2')
             t.pack(side='left', padx=(0, 22))
@@ -740,9 +738,6 @@ class DownloadsPage:
             for x in (t, w):
                 x.bind('<Button-1>', lambda _e, key=key: self.show(key))
             self.tabs[key] = (w, line, label)
-            if key == 'other':
-                self.other = t
-                t.pack_forget()                              # (_foot: once there are any)
         tk.Frame(f, bg=LINE2, height=1).pack(fill='x', padx=28)
         # what goes on now, under every tab (packed before the list: it keeps its place on a small window)
         low = self.low = tk.Frame(f, bg=PANEL2, highlightthickness=1, highlightbackground=LINE2)
@@ -875,7 +870,6 @@ class DownloadsPage:
         note = {'comm': _('The voices of WATCH and TV. Download the languages you want, then USE one.'),
                 'tracks': _('Tracks made by the community. They are in the game\'s rally selection once they are in.'),
                 'cars': _('Cars made by the community.'),
-                'other': _('Mods the drivers share that are neither a track nor a car.'),
                 'lic': _('The stages of the licence tests, made on your PC from your own game. The game doesn\'t need to run for this.')}.get(tab, '')
         self.every = None
         self.pane = self.zone = None
@@ -1315,39 +1309,13 @@ class DownloadsPage:
             elif not on and w.winfo_manager():
                 w.pack_forget()
         self.L._show_bar(self.bar, (c[2] or 0.0) if c else None, padx=16, pady=(0, 14))
-        some = bool(self.app._items('other'))
-        if some != bool(self.other.winfo_manager()):
-            if some:
-                self.other.pack(side='left', padx=(0, 22), after=self.tabs['cars'][0].master)
-            else:
-                self.other.pack_forget()
-            self._tabs_fit = None
         for tab, (w, _line, label) in self.tabs.items():
             n = self._going(tab)
             w.configure(text=label + ('  %d' % n if n else ''))
-        self._fit_tabs()
         now = time.monotonic()
         if now - self._slow > 5:
             self._slow = now
             self.free.configure(text=self._free())
-
-    def _fit_tabs(self):
-        """The tabs in one row, whole, whatever their words and how many (OTHER, a count, a longer language): closer together,
-        then smaller."""
-        from tkinter import font as tkfont
-        there = [w for w, _line, _l in self.tabs.values() if w.master.winfo_manager()]
-        room = self.tabs['tracks'][0].master.master.winfo_width()
-        sig = (room, [w.cget('text') for w in there])
-        if room < 100 or sig == self._tabs_fit:
-            return
-        self._tabs_fit = sig
-        for size, gap in ((14, 22), (14, 14), (13, 12), (12, 10), (11, 8), (10, 6)):
-            f = tkfont.Font(root=self.f, font=(self.cond, size))
-            if sum(f.measure(t) + 6 + gap for t in sig[1]) <= room:
-                break
-        for w in there:
-            w.configure(font=(self.cond, size))
-            w.master.pack_configure(padx=(0, gap))
 
     def _going(self, tab):
         """How many of a tab's things go on or are in line: beside its name."""

@@ -29,7 +29,7 @@ Test builds also get stages made from the player's own copy of WRC Generations (
 Exporter and Sando Rally's Stage Export Tool, about 40 minutes per stage; nothing made leaves the PC), and Sando Rally's
 Chile BioBio, which is switched off for now.
 
-The drivers' own stages, cars and other mods come after these in the lists: see [mods.md](mods.md).
+The drivers' own stages and cars come after these in the lists: see [mods.md](mods.md).
 
 ### How installing works
 

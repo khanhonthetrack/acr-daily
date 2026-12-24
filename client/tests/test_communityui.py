@@ -605,23 +605,22 @@ class DriversMods(ToolsHarness):
     def loaded(self, *mods):
         a = self.a
         a.api = mock.Mock(site='https://acr-daily.example')
-        cats = [('tracks', 'track'), ('cars', 'car'), ('other', 'other')]
+        cats = [('tracks', 'track'), ('cars', 'car')]
         data = {'categories': [{'id': c, 'name': c, 'items': [m for m in mods if m['kind'] == k]} for c, k in cats]}
         a._set_community(data, {m['id']: communityui.community.manifest(m) for m in mods}, '', '/games/ACR', '25170642', [], {})
         self.root.update()
 
     def test_its_card_and_no_place_in_install_all(self):
         a = self.a
-        hill, horn = self.mod(7, 'Hill Climb', stars=4.5, votes=2), self.mod(9, 'Horn', 'other')
+        hill, goat = self.mod(7, 'Hill Climb', stars=4.5, votes=2), self.mod(9, 'Rally Goat', 'car')
         a.open_community()
         self.loaded(hill)
         words = self.words(self.card('mod-7'))
         self.assertTrue(any('by Ana' in w and '4.5 · 2 votes' in w and '5.0 MB' in w for w in words), words)
         self.assertEqual(self.card('mod-7').button.cget('text'), 'INSTALL  ›')
         self.assertEqual(a._all_todo(), [], 'picked one by one, never all of them at once')
-        self.assertNotIn('OTHER', ' '.join(texts(a._community_page)))
-        self.loaded(hill, horn)
-        self.assertIn('OTHER  1', texts(a._community_page.winfo_children()[1].winfo_children()[2]))
+        self.loaded(hill, goat)
+        self.assertIn('CARS  1', texts(a._community_page))
 
     def test_rated(self):
         a, hill = self.a, self.mod(7, 'Hill Climb')
@@ -674,7 +673,7 @@ class DriversMods(ToolsHarness):
         a.licences.batching.return_value = a.licences.busy.return_value = False
         many = [self.mod(n, 'Stage %d' % n, stars=n % 5, votes=1) for n in range(20, 60)]
         hill = self.mod(7, 'Hill Climb', stars=5, votes=3)
-        self.loaded(hill, self.mod(9, 'Horn', 'other'), *many)
+        self.loaded(hill, self.mod(9, 'Rally Goat', 'car'), *many)
         L = a.launcher = launcher.Launcher(a)
         with mock.patch.object(launcher.saveslot, 'game_running', return_value=False), mock.patch.object(a.root, 'after'), \
                 mock.patch.object(downloads, '_school_open', return_value=False), mock.patch('acr_daily.modsui.Mods.look'):
@@ -682,7 +681,6 @@ class DriversMods(ToolsHarness):
             L.open_downloads('tracks')
             p = L.dl
             self.assertEqual((len(p.rows), list(p.rows)[0]), (downloads.LV_PAGE, ('item', 'mod-7')), 'the best first, a page of them')
-            self.assertTrue(p.other.winfo_manager())
             words = ' '.join(texts(p.rows[('item', 'mod-7')]['box']))
             for w in ('Hill Climb', 'by Ana', '★★★★★ 5.0 · 3 votes', 'RATE', 'REVIEWS AND PROBLEMS', 'INSTALL'):
                 self.assertIn(w, words)
@@ -691,7 +689,7 @@ class DriversMods(ToolsHarness):
             p.upto += downloads.LV_PAGE
             p.draw()
             self.assertEqual(len(p.rows), 41)
-            p.show('other')
+            p.show('cars')
             self.assertEqual(list(p.rows), [('item', 'mod-9')])
             with mock.patch('webbrowser.open') as opened:
                 p._share()
@@ -1861,8 +1859,7 @@ class GameRunningAndCancel(Harness):
             p, k = L.dl, a.root.winfo_fpixels('1i') / 96
             self.assertEqual(a.root.minsize(), (round(900 * k), round(720 * k)))
             self.assertEqual(([k for k, _l in dl_mod.TABS], p.tab),
-                             (['tracks', 'cars', 'other', 'liveries', 'setups', 'lic', 'comm', 'mods'], 'tracks'))
-            self.assertFalse(p.other.winfo_manager(), 'OTHER only once a driver shares one')
+                             (['tracks', 'cars', 'liveries', 'setups', 'lic', 'comm', 'mods'], 'tracks'))
             p.show('comm')
             page = texts(p.f)
             for tab in ('COMMENTARY', 'TRACKS', 'CARS', 'LIVERIES', 'LICENCES', 'ENGLISH', 'DEUTSCH', 'Nothing is downloading'):

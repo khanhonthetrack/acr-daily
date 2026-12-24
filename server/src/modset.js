@@ -52,5 +52,5 @@ export function stageLike(stages, stageId) {
 export const modTrack = (track) => SET.tracks.get(track) || null;
 /** A mod's car by its exact name: {name, id, cls, telemetry, group, requires (its item), minApp, events}, or null. */
 export const modCar = (name) => (SET.cars.get(low(name)) || {}).car || null;
-/** The mod cars an event can be made for: on offer now and cleared for events by the admin. */
+/** The pool of mod cars an event can be made for: on offer now (so driven by their senders), not taken out by the admin. */
 export const eventModCars = () => liveMods().map((it) => it.mod.car).filter((c) => c && c.events);

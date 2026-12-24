@@ -15,7 +15,6 @@ import { modsPage } from '../src/modspage.js';
 import { adminPage } from '../src/adminpage.js';
 import { catalog, checkEvent, COMMUNITY_EVENTS_NEWEST, olderApp } from '../src/leagues.js';
 import { eventOut, rallyPool } from '../src/leaguesapi.js';
-import { catalog as community } from '../src/community.js';
 import { anyCar, carByName, CARS } from '../src/cars.js';
 import { menuName } from '../src/stages.js';
 import { stageParts } from '../src/conditions.js';
@@ -37,8 +36,8 @@ test('what the form takes', () => {
   assert.ok(!c.error, c.error);
   assert.deepEqual([c.value.kind, c.value.location, c.value.surface, c.value.stages.length, c.value.sha256, c.value.car], ['track', 'Scotland', 'Gravel', 2, FILE.sha256, null]);
   assert.deepEqual(checkMod(CAR).value.car, { id: null, telemetry: null, cls: CARS[0].cls }, 'its id and name: from its sender\'s run');
-  assert.equal(checkMod({ ...CAR, car: null }).value.car, null, 'a car without its class: fine, it just is in no event');
-  assert.equal(checkMod({ ...TRACK, kind: 'other', stages: [] }).value.stages, null);
+  assert.match(checkMod({ ...CAR, car: null }).error, /pick the car's class/, 'it goes into the pool in its class');
+  assert.match(checkMod({ ...TRACK, kind: 'other' }).error, /a stage or a car/, 'nothing else');
   const bad = { kind: { kind: 'virus' }, name: { title: 'x' }, author: { author: '' }, version: { version: '1/0' }, build: { build: 'latest' },
     'no link': { link: '' }, http: { link: 'http://x.com/a.zip' }, script: { link: 'javascript:alert(1)' }, 'a password in it': { link: 'https://a:b@x.com/a.zip' },
     'no file': { file: null }, 'no checksum': { file: { ...FILE, sha256: 'abc' } }, 'a program': { file: { ...FILE, name: 'setup.exe' } }, 'too big': { file: { ...FILE, size: 1e12 } },
@@ -229,7 +228,7 @@ test('a new version waits while the one that is up stays; turned down or publish
   const file2 = { name: 'HillRoad_1.1.zip', size: 260e6, sha256: SHA('two') };
   assert.equal((await call(`/api/mods/${id}`, { me: 2, body: TRACK })).status, 404, 'not theirs');
   assert.equal((await call(`/api/mods/${id}`, { me: 1, body: { ...TRACK, file: file2 } })).status, 422, 'another file, the same version');
-  assert.equal((await call(`/api/mods/${id}`, { me: 1, body: { ...TRACK, kind: 'other' } })).status, 422, 'it stays a stage');
+  assert.equal((await call(`/api/mods/${id}`, { me: 1, body: { ...CAR, version: '1.1' } })).status, 422, 'it stays a stage');
   const v2 = { ...TRACK, version: '1.1', file: file2, shot: undefined };
   assert.deepEqual((await call(`/api/mods/${id}`, { me: 1, body: v2 })).data, { id, status: 'published', waiting: true,
     drive: { total: 2, done: 0, left: ['Hill Road', 'Hill Road Reverse'], ready: false } }, 'another file: driven again, all of it');
@@ -332,7 +331,7 @@ test('what is left to drive', () => {
   const v = checkMod(TRACK).value, one = { sha256: v.sha256, stage: ID.toLowerCase() };
   assert.deepEqual(toDrive(v, [one]), { total: 2, done: 1, left: ['Hill Road Reverse'], ready: false });
   assert.equal(toDrive(v, [{ ...one, sha256: 'x' }]).done, 0);
-  assert.deepEqual(toDrive(checkMod({ ...TRACK, kind: 'other' }).value, []), { total: 0, done: 0, left: [], ready: true });
+  assert.deepEqual(toDrive(checkMod(CAR).value, []), { total: 1, done: 0, left: [CAR.title], ready: false });
   assert.equal(stageLike(v.stages, 'HillRoadForward').name, 'Hill Road');
   assert.equal(stageLike(v.stages, 'HillRoadShortForward'), null);
 });
@@ -374,24 +373,28 @@ test('up, its stages are in online events at once; DRIVE asks for the mod', asyn
     ['Hill Road', { link: null, description: null, status: 'removed' }]);
 });
 
-test('a car: in no event until the admin has cleared it, then as an event\'s one car; the classes and the dailies never have it', async () => {
+test('a car: driven once by its sender it is in the pool as it goes up, as an event\'s one car; the classes and the dailies never have it', async () => {
   const { env, call } = setup();
   const sent = (await call('/api/mods', { me: 1, body: { ...CAR, car: { ...CAR.car, id: CARS[0].id, telemetry: 'Made up' } } })).data, id = sent.id;
   assert.deepEqual([sent.status, sent.drive.left], ['testing', [CAR.title]]);
-  assert.match((await call(`/api/mods/${id}/run`, { me: 1, body: run({ sha256: CAR.file.sha256 }) })).data.error, /the game's own Lancia Rally 037 Evo2/);
+  assert.match((await call(`/api/mods/${id}/run`, { me: 1, body: run({ sha256: CAR.file.sha256 }) })).data.error, /the game's own Lancia Rally 037 Evo2: only new cars/);
+  assert.equal((await call(`/api/admin/mods/${id}`, { admin: true, body: { action: 'publish' } })).status, 409, 'not driven yet: not in the pool, not up');
   await driveAll(call, id, CAR);
   assert.deepEqual((await call('/api/admin/mods', { admin: true })).data.mods[0].car, { id: 'Skoda130RS', telemetry: 'Skoda 130 RS Gr2', cls: CARS[0].cls }, 'the game\'s own words for it');
   await up(call, id);
   const [it] = await inApp(call);
   assert.deepEqual([it.cat, it.package.zip.url, it.package.zip.page], ['cars', undefined, CAR.link], 'a page: the browser gets it');
   assert.equal((await call(`/api/mods/${id}/go?direct=1`)).status, 409);
-  assert.deepEqual([anyCar(CAR.title).id, eventModCars().length, carByName(CAR.title) === null || carByName(CAR.title).id !== 'Skoda130RS'], ['Skoda130RS', 0, true]);
+  assert.deepEqual([anyCar(CAR.title).id, eventModCars().length, carByName(CAR.title) === null || carByName(CAR.title).id !== 'Skoda130RS'], ['Skoda130RS', 1, true]);
   const routes = [{ track: 'Wales Afon Bidno', stage_id: 'WelesS4HafrenSouthFullForward', length: 4793 }];
   const b = { name: 'Skoda Cup', rally: 'Wales', car: CAR.title, opens: Date.now() + 3600e3, closes: Date.now() + 5 * 86400e3,
     stages: [{ track: 'Wales Afon Bidno', day: 1, weather: 'Clear', time: '10:00' }] };
+  // (the admin can take it out of the pool, and put it back)
+  assert.equal((await call(`/api/admin/mods/${id}`, { admin: true, body: { action: 'set', events: false } })).data.events, false);
+  assert.deepEqual([(await call('/api/mods')).data.mods[0].rally, eventModCars().length], [false, 0]);
   assert.match(checkEvent(b, catalog(routes)).error, /can't be driven in events now/);
-
   assert.equal((await call(`/api/admin/mods/${id}`, { admin: true, body: { action: 'set', events: true } })).data.events, true);
+  assert.equal((await call('/api/mods')).data.mods[0].rally, true);
   const cat = catalog(routes);
   assert.deepEqual(cat.modCars, [{ name: CAR.title, id: 'Skoda130RS', cls: CAR.car.cls, group: 'Mods', requires: itemId(id), minApp: MODS_APP }]);
   assert.ok(!cat.cars.some((c) => c.name === CAR.title));
@@ -402,25 +405,27 @@ test('a car: in no event until the admin has cleared it, then as an event\'s one
   assert.deepEqual(eventOut(ev, routes, Date.now()).cars.map((x) => [x.id, x.telemetry, x.requires]), [['Skoda130RS', 'Skoda 130 RS Gr2', itemId(id)]]);
   assert.ok(!olderApp(COMMUNITY_EVENTS_NEWEST, MODS_APP));
 
-  // its name is what its events know it by; a new file has to be cleared again
+  // its name is what its events know it by; a new file is driven again, and the pool has it from then on
   assert.equal((await call(`/api/mods/${id}`, { me: 1, body: { ...CAR, title: 'Skoda 200 RS' } })).status, 422);
   const car2 = { ...CAR, version: '1.0', file: { ...CAR.file, sha256: SHA('car2') } };
   await call(`/api/mods/${id}`, { me: 1, body: car2 });
   assert.match((await call(`/api/mods/${id}/run`, { me: 1, body: run({ sha256: SHA('car2'), car: 'Skoda 130', carId: 'Skoda130' }) })).data.error, /know your car as Skoda130RS/);
   await driveAll(call, id, car2);
+  assert.equal((await call(`/api/admin/mods/${id}`, { admin: true, body: { action: 'publish' } })).data.events, true);
+  assert.equal(eventModCars().length, 1);
+  // one the admin has taken out stays out, a new version of it too
+  await call(`/api/admin/mods/${id}`, { admin: true, body: { action: 'set', events: false } });
+  const car3 = { ...CAR, version: '1.1', file: { ...CAR.file, sha256: SHA('car3') } };
+  await call(`/api/mods/${id}`, { me: 1, body: car3 });
+  await driveAll(call, id, car3);
   assert.equal((await call(`/api/admin/mods/${id}`, { admin: true, body: { action: 'publish' } })).data.events, false);
   assert.equal(eventModCars().length, 0);
   assert.equal(modCar(CAR.title).id, 'Skoda130RS', 'an event that has it goes on');
   await modsChanged(env);
 });
 
-test('something else has a list of its own in the app; without the tables there are just no mods', async () => {
+test('without the tables there are just no mods', async () => {
   const { call, db } = setup();
-  const sent = (await call('/api/mods', { me: 1, body: { ...TRACK, kind: 'other', title: 'Night lights' } })).data, id = sent.id;
-  assert.equal(sent.status, 'pending', 'nothing to drive');
-  assert.ok(!community('https://acrdaily.com', Date.now()).categories.some((c) => c.id === 'other'));
-  await call(`/api/admin/mods/${id}`, { admin: true, body: { action: 'publish' } });
-  assert.deepEqual((await inApp(call)).map((x) => [x.cat, x.name]), [['other', 'Night lights']]);
   for (const t of ['mods', 'mod_shots', 'mod_votes', 'mod_flags', 'mod_runs']) db.prepare(`DROP TABLE ${t}`).run();
   db.prepare("DELETE FROM cache WHERE key = 'mods'").run();
   clearMods();

@@ -396,7 +396,7 @@ function liveries(){var p=$('p-liveries');p.innerHTML='';
 
 // ---- mods drivers sent (src/mods.js, docs/mods.md): look at one (its link, its file: CHECK A DOWNLOAD says whether what the
 // link gives is the very file the sender's browser read), its sender's clean runs (every stage: it only comes here once all
-// are in, and they are its routes), publish it or say why not; a new version of one that is up waits here beside it; reports with their reasons; what is wrong on a card put right; a car cleared for online events.
+// are in, and they are its routes), publish it or say why not; a new version of one that is up waits here beside it; reports with their reasons; what is wrong on a card put right; a car taken out of the online rallies' pool, or put back.
 function loadMods(){return Promise.all(['pending','flagged','published','hidden','testing'].map(function(s){return api('/api/admin/mods?status='+s)}))
   .then(function(x){MD={pending:x[0].mods,flagged:x[1].mods,published:x[2].mods,hidden:x[3].mods,testing:x[4].mods,build:x[0].build};mods();show()},function(e){if(e.message!=='refused')say(e.message,true)})}
 var MODWHY={link:'the link does not work',changed:'not the file described',broken:'crashes or breaks the game',stolen:"someone else's work"};
@@ -421,7 +421,7 @@ function modBody(it,f,old){var ch=el('div','chips'),a=link(f.link||'',f.link||''
     o.textContent=r[0]===f.file.sha256?' It is the same file.'+(r[1].read?' Inside: '+(r[1].kind||(r[1].game?'game files':'nothing for the game'))+(r[1].stages.length?', '+r[1].stages.map(function(s){return s.stageId}).join(', '):''):''):' NOT the same file ('+mb(x.size)+', '+r[0]+')'},
     function(){o.textContent=' could not read it'})}}
 // its sender's runs with that file: what the game called each stage, how long it is, the time; one that isn't right asked for again
-function modRuns(it,m,p,kind){var d=m.drive;if(!d.total)return;
+function modRuns(it,m,p,kind){var d=m.drive;
   it.appendChild(el('h3',null,'Driven by its sender: '+d.done+' of '+d.total));var b=el('div','body');
   m.runs.forEach(function(r){var l=el('div',null,(r.name?r.name+' (in the game: '+r.track+')':r.track)+' · '+(r.length/1000).toFixed(2)+' km · '+ms(r.clockMs)+' · '+Math.round(r.length/r.clockMs*3600)+' km/h · '+r.car+(r.carId?' ('+r.carId+')':'')+' ');
     if(kind==='pending')l.appendChild(button('Again','',function(x){var w=prompt('Why does it need another run? (the sender sees it)','');if(w!=null)act(x,p,{action:'redrive',stageId:r.stageId||undefined,note:w},'Asked for again.')}));b.appendChild(l)});
@@ -438,7 +438,7 @@ function modEdit(m,p){var d=el('details'),s=el('summary','s','Put its card right
     if(o.car!==undefined){var c=o.car.split('\\n').map(function(x){return x.trim()});o.car=c[0]||c[2]?{id:c[0],telemetry:c[1]||'',cls:c[2]||''}:null}
     act(b,p,o,'Saved.')}));return d}
 function mod(m,kind){var it=el('div','item'),top=el('div','top'),p='/api/admin/mods/'+m.id,next=m.next&&modFacts(m.next);
-  add(top,el('span','t',m.title),el('span','s',{track:'stage',car:'car',other:'other'}[m.kind]+' · by '+m.author+' · sent by'),drv(m.by),el('span','s',when(m.created)),
+  add(top,el('span','t',m.title),el('span','s',{track:'stage',car:'car'}[m.kind]+' · by '+m.author+' · sent by'),drv(m.by),el('span','s',when(m.created)),
     m.status==='published'?el('span','s',m.votes+' votes · '+m.stars+' stars · '+m.clicks+' downloads'):null);it.appendChild(top);
   var img=el('img');img.alt='';img.style.cssText='display:block;margin-top:10px;max-width:480px;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0C0C0E';
   shot(img,m.shot);it.appendChild(img);
@@ -447,11 +447,13 @@ function mod(m,kind){var it=el('div','item'),top=el('div','top'),p='/api/admin/m
   if(next&&kind==='pending'){it.appendChild(el('h3',null,'The new version waiting'));var im2=el('img');im2.alt='';im2.style.cssText=img.style.cssText;shot(im2,m.next.shot);im2.onerror=function(){im2.remove()};it.appendChild(im2);modBody(it,next,modFacts(m))}
   if(kind==='pending'||kind==='testing')modRuns(it,m,p,kind);
   var acts=el('div','acts'),why=function(q){return prompt(q+' (the sender sees it)','')};
-  if(kind==='pending')add(acts,button(next?'Publish the new version':'Publish','go',function(b){act(b,p,{action:'publish'},m.title+' published.')}),
+  if(kind==='pending')add(acts,button(next?'Publish the new version':'Publish','go',function(b){var v=next||m;
+      if(m.kind==='car'&&!m.published&&!confirm('The game reports '+m.title+' as "'+v.car.telemetry+'". Publishing it puts it in the online rallies\\' pool too, in '+v.car.cls+'. Is it fair there?'))return;
+      act(b,p,{action:'publish'},m.title+' published.')}),
     button('Turn down','bad',function(b){var w=why('Why is '+m.title+' not published?');if(w!=null)act(b,p,{action:'reject',note:w},m.title+' turned down.')}));
   if(kind==='flagged')acts.appendChild(button('It is fine: clear the reports','go',function(b){act(b,p,{action:'clear'},'Reports cleared.')}));
   if(kind==='hidden')acts.appendChild(button('Put it back up','go',function(b){act(b,p,{action:'publish'},m.title+' is up again.')}));
-  if(m.status==='published'){if(m.car&&m.car.id&&m.car.cls)acts.appendChild(button(m.events?'Not in online events any more':'Clear it for online events','',function(b){
+  if(m.status==='published'){if(m.car&&m.car.id&&m.car.cls)acts.appendChild(button(m.events?'Take it out of the online rallies\\' pool':'Put it in the online rallies\\' pool','',function(b){
       if(m.events||confirm('The game reports '+m.title+' as "'+m.car.telemetry+'". Is it fair in '+m.car.cls+'? An event can then be all in it.'))act(b,p,{action:'set',events:!m.events},'Saved.')}));
     acts.appendChild(button('Take it off','bad',function(b){var w=why('Why is '+m.title+' taken off?');if(w!=null)act(b,p,{action:'hide',note:w},m.title+' taken off.')}))}
   if(m.votes)acts.appendChild(button('Reviews','',function(b){api('/api/mods/'+m.id+'/reviews').then(function(j){var box=el('div','body');
