@@ -109,7 +109,7 @@ mode". One rally before the first season (`PRESEASON` in `server/src/careerdata.
 | Open | **Monday 21 December 2026** (the user: "open from tomorrow 00:00 utc", then "Switch the rally to today actually"; made by the cron's first run with `CAREER_FROM` set, open from then; live event 943 moved by hand to 21 Dec 00:00 UTC) until **Friday 1 January 2027, 00:00 UTC**; settled by the cron after it closes. |
 | Who | Every career driver, one field (no tiers yet: the seeding is on 1 January, 01:00 UTC). In the Rookie league with no season: no points, no standings. |
 | Car | A **Peugeot 208 Rally4 lent for it** ("only loaned until the end of the event. Its not given"): a `career_cars` row of source `preseason`, made as SS1 starts, gone when the rally is settled. Not to be sold, listed, repaired in the garage or raced elsewhere. Its repairs at the parks and its truck are free. |
-| Pay | €5,000 to finish; the rally's **top 100**: P1 €10,000 down €100 a place to P100 €100; the **Power Stage's top 20**: P1 €2,000 down €100 a place to P20 €100 (finishers). |
+| Pay | €5,000 to finish; the rally's **top 100**: P1 €10,000 down €100 a place to P100 €100; the **Power Stage's top 20**: P1 €2,000 down €100 a place to P20 €100 (finishers). The €5,000 comes at once, as the last stage's time arrives (the user, 24 Dec 2026; `finishPayStmts`, the cron pays whoever finished another way); the bonuses when the rally is settled, as places can change until then. |
 
 **Before the first season a career has only what it earns** (the user: "Earned only"): `/api/career/start` pays no
 savings before the opening (`opensAt`); the seeding (`seedStmts`, the first season's groups) pays everyone's €25,000 then, once

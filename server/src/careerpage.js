@@ -420,7 +420,8 @@ export function careerPage(env, now = Date.now(), on = true) {
         <div class="pr"><span>${esc(t('Finish the rally'))}</span><b>${eur(P_.finish)}</b></div>
         <div class="pr"><span>${esc(t('Bonus for your overall place'))}</span><b>${ladderText(P_.top)}</b></div>
         <div class="pr"><span>${esc(t('Bonus for your Power Stage place'))}</span><b>${ladderText(P_.power)}</b></div>
-        <p>${esc(t('Example: win the rally and the Power Stage = {0}. Finish 50th = {1}.', eur(P_.finish + P_.top.first + P_.power.first), eur(P_.finish + P_.top.first - 49 * P_.top.step)))}</p></div>
+        <p>${esc(t('Example: win the rally and the Power Stage = {0}. Finish 50th = {1}.', eur(P_.finish + P_.top.first + P_.power.first), eur(P_.finish + P_.top.first - 49 * P_.top.step)))}</p>
+        <p>${esc(t('The money for finishing is yours as soon as you finish. The bonuses come when the rally closes.'))}</p></div>
       <div class="sd"><span class="tag">${esc(t('Your money'))}</span><p>${esc(t('Until 1 January you have what you earn: licence medals and the Warm-Up. Spend it at the dealer, on packs and at the auction house. On 1 January you get your start money: {0} in Rookie, more if your place in the daily ranking puts you in a higher tier (up to {1} in World).', eur(R.startMoneys.rookie), eur(R.startMoneys.world)))}</p></div></div>
   </div></section>` : '';
 

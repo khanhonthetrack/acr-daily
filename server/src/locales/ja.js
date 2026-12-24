@@ -4368,6 +4368,7 @@ export default {
  "Bonus for your overall place": "総合順位のボーナス",
  "Bonus for your Power Stage place": "パワーステージ順位のボーナス",
  "Example: win the rally and the Power Stage = {0}. Finish 50th = {1}.": "例：ラリーとパワーステージで優勝 = {0}。50位で完走 = {1}。",
+ "The money for finishing is yours as soon as you finish. The bonuses come when the rally closes.": "完走の賞金は、完走するとすぐに受け取れます。ボーナスはラリーの終了時に支払われます。",
  "Until Season 1 starts you have what you earn: licence medals and the Warm-Up. Spend it at the dealer, on packs and at the auction house. When Season 1 starts you get your start money: {0} in Rookie, more if your driver rating places you in a higher tier (up to {1} in World).": "シーズン1が始まるまでは、稼いだ分だけ：ライセンスのメダルとウォームアップ。ディーラー、パック、オークションハウスで使えます。シーズン1開始時にスタート資金が入ります：Rookie で {0}、ドライバーレーティングで上のティアに入ればさらに多く（World で最大 {1}）。",
  "Then {0} for P11, one less a place, to {1} for P{2}.": "その後 P11 は {0}、順位が 1 つ下がるごとに 1 減り、P{2} は {1}。",
  "Ladder": "ティア",

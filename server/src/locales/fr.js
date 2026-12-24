@@ -4404,6 +4404,7 @@ export default {
  "Bonus for your overall place": "Bonus selon votre place au général",
  "Bonus for your Power Stage place": "Bonus selon votre place dans la Power Stage",
  "Example: win the rally and the Power Stage = {0}. Finish 50th = {1}.": "Exemple : gagner le rallye et la Power Stage = {0}. Finir 50e = {1}.",
+ "The money for finishing is yours as soon as you finish. The bonuses come when the rally closes.": "L'argent pour l'arrivée est à toi dès que tu finis. Les bonus arrivent à la clôture du rallye.",
  "Until Season 1 starts you have what you earn: licence medals and the Warm-Up. Spend it at the dealer, on packs and at the auction house. When Season 1 starts you get your start money: {0} in Rookie, more if your driver rating places you in a higher tier (up to {1} in World).": "Jusqu'au début de la saison 1, vous avez ce que vous gagnez : les médailles de licence et le Warm-Up. Dépensez-le chez le concessionnaire, en packs et à la maison d'enchères. Au début de la saison 1, vous recevez votre argent de départ : {0} en Rookie, plus si votre cote de pilote vous place dans un niveau supérieur (jusqu'à {1} en World).",
  "Then {0} for P11, one less a place, to {1} for P{2}.": "Puis {0} pour P11, un de moins par place, jusqu’à {1} pour P{2}.",
  "Ladder": "Niveaux",

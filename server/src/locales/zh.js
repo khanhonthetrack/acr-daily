@@ -4368,6 +4368,7 @@ export default {
  "Bonus for your overall place": "总成绩名次奖金",
  "Bonus for your Power Stage place": "强力赛段名次奖金",
  "Example: win the rally and the Power Stage = {0}. Finish 50th = {1}.": "示例：赢得拉力赛和强力赛段 = {0}。第 50 名完赛 = {1}。",
+ "The money for finishing is yours as soon as you finish. The bonuses come when the rally closes.": "完赛奖金在你完赛后立即到账。名次奖金在拉力赛关闭时发放。",
  "Until Season 1 starts you have what you earn: licence medals and the Warm-Up. Spend it at the dealer, on packs and at the auction house. When Season 1 starts you get your start money: {0} in Rookie, more if your driver rating places you in a higher tier (up to {1} in World).": "在第 1 赛季开始前，你只有自己赚的钱：执照奖牌和热身赛。可以花在车行、卡包和拍卖行。第 1 赛季开始时你会拿到启动资金：Rookie 为 {0}，车手评分让你进入更高级别则更多（World 最高 {1}）。",
  "Then {0} for P11, one less a place, to {1} for P{2}.": "之后 P11 得 {0} 分，名次每降一位少 1 分，直到 P{2} 得 {1} 分。",
  "Ladder": "级别",

@@ -28,7 +28,7 @@ import { finalMany, groupMany, joinMany, moveMany, newsMany, payMany, pressMany,
 import { makeSides, payText, sidesLeft, sidesOut } from './careersides.js';
 import { auctionOut, chassisText, closeAuctions, houseWeek, listCar, loanBackStmts, placeBid, relistHouse, sellToHouse, storiesOf,
   valueOf, withdrawLot } from './careerauction.js';
-import { billStmt, carName, carOf, costStmt, driverOf, epochOf, eur, freeSql, moneyOf, newsStmt, payStmt, tierOfChamp, truckStmts, wreckOf } from './careerhooks.js';
+import { billStmt, carName, carOf, costStmt, driverOf, epochOf, eur, finishPayStmts, freeSql, moneyOf, newsStmt, payStmt, tierOfChamp, truckStmts, wreckOf } from './careerhooks.js';
 import { buyPack, lastPackStmt, packsOut, storeOut } from './careerpacks.js';
 import { lotDetail, setWatch, WATCH, watchAlerts, watchCounts, watchOf } from './careerwatch.js';
 import { perksOf, perksStmt, useStmts, withCards } from './careerperks.js';
@@ -357,6 +357,9 @@ export async function settleRound(env, round, now) {
     goals = new Map(gs.map((g) => [g.steam_id, g]));
     offers = new Map(cs.map((c) => [c.steam_id, offerKeyOf(c)]));
   }
+  // (the preseason's finish money, paid as each driver finished: careerhooks.js finishPayStmts)
+  const paid = new Map((pre ? (await env.DB.prepare('SELECT steam_id, amount FROM career_ledger WHERE ref = ? AND steam_id IN (SELECT value FROM json_each(?))')
+    .bind(`finish:${ev.id}`, JSON.stringify([...inCareer])).all()).results : []).map((x) => [x.steam_id, x.amount]));
   const viewOf = (sid) => (champRound && views.get(groupOf.get(sid))) || x0;
   const s = seasonByIndex(round.season, epochOf(env));
   const pressCloses = champRound ? (round.no < CAREER.rallies ? rallyWindow(s, round.no + 1).opens : s.ends) : null;
@@ -444,11 +447,13 @@ export async function settleRound(env, round, now) {
       const wreck = r.car_id ? wreckOf(parse(r.wreck)) : null;
       if (wreck && !pre) stmts.push(env.DB.prepare('UPDATE career_cars SET condition = ? WHERE id = ?').bind(JSON.stringify(wreck), r.car_id));
       if (!pre) stmts.push(...truckStmts(env, sid, round.season, recoveryOf(round.tier), ev.id, now));   // (the preseason's truck: free)
+      // (paid for finishing, then disqualified or put out by the stewards: back, as far as the money is still there)
+      if (paid.has(sid)) stmts.push(billStmt(env, sid, round.season, 'finish', paid.get(sid), `unfinish:${ev.id}`, ev.id, `${ev.name}: not finished after all`, now));
     }
     stmts.push(env.DB.prepare('UPDATE career_results SET pos = ?, finished = ?, facts = ?, earned = ?, settled = ? WHERE event_id = ? AND steam_id = ?')
       .bind(pos, finished ? 1 : 0, JSON.stringify(f), earned, now, ev.id, sid));
     stmts.push(newsStmt(env, sid, pre ? 'preseason' : side ? 'side' : 'round', `${finished ? `${ev.name}: P${pos} of ${ranked.length}` : `${ev.name}: retired${row && row.reason ? ` (${row.reason})` : ''}`}${words}`,
-      now, earned || null));
+      now, (finished ? earned - (paid.get(sid) || 0) : earned) || null));
     if (champRound && pressCloses > now) {               // the press: 3 questions on how it went (src/careerpress.js)
       const winner = finishers[0] && finishers[0].steamId !== sid ? finishers[0] : null;
       const ctx = { rally: ev.rally, pos, winner: winner ? winner.name : null, winnerSid: winner ? winner.steamId : null,
@@ -743,6 +748,8 @@ export async function careerTick(env, now = Date.now()) {
       WHERE r.settled IS NULL AND e.closes + ? < ? ORDER BY e.closes LIMIT 1`).bind(LIMITS.graceMs, now).all();
     let settled = 0;
     for (const r of due) settled += await settleRound(env, r, now);
+    // (the Warm-Up's finishers not paid for finishing yet; a run that settles it pays them itself)
+    if (!due.length) await env.DB.batch(finishPayStmts(env, now));
     const closed = pre || due.length ? 0 : await closeAuctions(env, now);   // (the drivers' own lots: the house's come with the seasons)
     const alerts = await watchAlerts(env, now).catch((e) => { console.error('career watch', e); return 0; });
     return { before: true, preseason: pre, rounds: due.length, settled, auctions: { closed }, alerts };

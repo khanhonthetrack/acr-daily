@@ -1814,7 +1814,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
         damage = ?, car_state = ? WHERE event_id = ? AND steam_id = ?`)
         .bind(done, timeMs + penMs, status, now, v, dmg, whole, ev.id, me.steam_id),
     ]);
-    await careerStage(env, ev, me.steam_id, dmg, route ? route.length : 0);   // (a career car: its damage and km kept)
+    await careerStage(env, ev, me.steam_id, dmg, route ? route.length : 0, status === 'finished', now);   // (a career car: its damage and km kept)
     return json({ done, status });
   }
   // the repairs at a service park, paid from the entry's team (a season with a team budget: src/teambudget.js)

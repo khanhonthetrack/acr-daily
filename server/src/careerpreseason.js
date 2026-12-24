@@ -4,7 +4,8 @@
 // 'preseason'). Every career driver may drive it, whatever their championship, in the Peugeot 208 Rally4 the career
 // lends for it: its own career_cars row (source 'preseason'), made as SS1 starts (careerhooks.js careerStart) and given
 // back as the rally is settled. Repairs at its Service Parks and the truck after a retirement are free. settleRound
-// (src/career.js) pays it: preseasonPay.
+// (src/career.js) pays it: preseasonPay; the money for finishing comes at once, as a driver finishes (careerhooks.js
+// finishPayStmts).
 
 import { carName } from './careerhooks.js';
 import { CAREER_RULES, careerWeather, champsOfTier, PRESEASON, PRESEASON_STAGES, preseasonOpen, seeded } from './careerdata.js';
@@ -101,7 +102,8 @@ export const lendStmts = (env, sid, eventId, champ, now) => [
 export async function preseasonOut(env, sid, now) {
   const r = await env.DB.prepare(`SELECT x.event_id, x.settled AS done, e.name, e.rally, e.opens, e.closes, e.stages,
       (SELECT COUNT(*) FROM league_entries WHERE event_id = x.event_id) AS drivers,
-      le.status AS my_status, le.done AS my_done, cr.pos AS my_pos, cr.earned AS my_earned, cr.settled AS my_settled
+      le.status AS my_status, le.done AS my_done, cr.pos AS my_pos, cr.settled AS my_settled,
+      COALESCE(cr.earned, (SELECT amount FROM career_ledger WHERE steam_id = ?1 AND ref = 'finish:' || x.event_id)) AS my_earned   -- (so far)
     FROM career_rounds x JOIN league_events e ON e.id = x.event_id
     LEFT JOIN league_entries le ON le.event_id = x.event_id AND le.steam_id = ?1
     LEFT JOIN career_results cr ON cr.event_id = x.event_id AND cr.steam_id = ?1

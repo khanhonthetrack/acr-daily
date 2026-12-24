@@ -77,6 +77,24 @@ export const truckStmts = (env, sid, season, amount, eventId, now) => {
 export const newsStmt = (env, sid, kind, text, now, amount = null) => env.DB.prepare(
   'INSERT INTO career_news (steam_id, at, kind, text, amount) VALUES (?, ?, ?, ?, ?)').bind(sid, now, kind, text, amount);
 
+/** The preseason's money for finishing, paid as its last stage's time comes in (the user, 24 Dec 2026: "everyone who
+ *  finishes the rally warm up should get the finishing money immediately"); its bonuses by place wait for the close
+ *  (src/career.js settleRound, whose own `finish:` row is then this one: paid once). For one driver (careerStage), or
+ *  everyone finished and not paid yet (the cron: finished by the stewards, or before this). -> the statements */
+export const finishPayStmts = (env, now, sid = null) => {
+  const due = `FROM career_rounds x JOIN league_entries e ON e.event_id = x.event_id
+    JOIN career_results r ON r.event_id = e.event_id AND r.steam_id = e.steam_id
+    WHERE x.kind = 'preseason' AND x.settled IS NULL AND e.status = 'finished' AND e.dsq IS NULL AND (?1 IS NULL OR e.steam_id = ?1)
+      AND NOT EXISTS (SELECT 1 FROM career_ledger l WHERE l.steam_id = e.steam_id AND l.ref = 'finish:' || x.event_id)`;
+  return [
+    env.DB.prepare(`INSERT INTO career_news (steam_id, at, kind, text, amount) SELECT e.steam_id, ?2, 'preseason', ?3, ?4 ${due}`)
+      .bind(sid, now, `You finished the ${PRESEASON.name}: here is your money for finishing. The bonuses for your place and the Power Stage come when it closes`, PRESEASON.pay.finish),
+    env.DB.prepare(`INSERT OR IGNORE INTO career_ledger (steam_id, season, kind, amount, event_id, ref, note, created)
+      SELECT e.steam_id, x.season, 'finish', ?3, x.event_id, 'finish:' || x.event_id, ?4, ?2 ${due}`)
+      .bind(sid, now, PRESEASON.pay.finish, `${PRESEASON.name}, finished`),
+  ];
+};
+
 /** A career round's or side event's row (career_rounds), or null. */
 export const roundOf = (env, eventId) => env.DB.prepare('SELECT * FROM career_rounds WHERE event_id = ?').bind(eventId).first();
 
@@ -154,8 +172,8 @@ export function wreckOf(x) {
 }
 
 /** A stage of a career event finished: the car keeps its damage (as the finish line had it) and the km; the stage's
- *  live reading is done with. */
-export async function careerStage(env, ev, sid, dmgJson, lengthM) {
+ *  live reading is done with. finished: it was the event's last (the preseason pays its finish now). */
+export async function careerStage(env, ev, sid, dmgJson, lengthM, finished = false, now = Date.now()) {
   const car = await resultCar(env, ev.id, sid);
   if (!car) return;
   const parts = partsOf(dmgJson);
@@ -163,6 +181,7 @@ export async function careerStage(env, ev, sid, dmgJson, lengthM) {
     env.DB.prepare('UPDATE career_cars SET condition = COALESCE(?, condition), km = km + ? WHERE id = ?')
       .bind(parts ? JSON.stringify(parts) : null, Math.max(0, (lengthM || 0) / 1000), car.id),
     env.DB.prepare('UPDATE career_results SET wreck = NULL WHERE event_id = ? AND steam_id = ?').bind(ev.id, sid),
+    ...(finished ? finishPayStmts(env, now, sid) : []),
   ]);
 }
 

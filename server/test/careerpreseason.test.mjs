@@ -92,7 +92,7 @@ test('what it pays: €5,000 to finish, P1 €10,000 down €100 a place to P100
   assert.equal(sum({ finished: false, pos: null, powerPos: 1 }), 0, 'a retirement: nothing');
 });
 
-test('the preseason driven: made by the cron, a lent 208 for everyone, repairs and truck free, paid as it closes, the car back; savings on the seeding', async () => {
+test('the preseason driven: made by the cron, a lent 208 for everyone, repairs and truck free, the finish paid at once and the places as it closes, the car back; savings on the seeding', async () => {
   const { env, db } = setup();
   for (const s of [ANN, BEN, CAL, DAN]) {
     await ok(career(env, s, '/api/career/start', {}, NOW));
@@ -131,7 +131,16 @@ test('the preseason driven: made by the cron, a lent 208 for everyone, repairs a
   assert.ok((await drive(env, DAN, ev, { car: 'Peugeot306Maxi' })).status >= 400);
   // Ann fastest, Ben second, Cal retires on SS6
   await drive(env, ANN, ev, { timeMs: 290000 });
+  assert.equal(money(db, ANN), 5000, 'the money for finishing, at once');
+  assert.equal((await ok(career(env, ANN, '/api/career'))).preseason.me.earned, 5000, 'shown (the app: EARNED)');
   await drive(env, BEN, ev, { timeMs: 300000 });
+  // (Ben as if finished before it was paid at once, or by the stewards: the cron pays him, once)
+  db.prepare("DELETE FROM career_ledger WHERE steam_id = ? AND kind = 'finish'").run(BEN);
+  db.prepare("DELETE FROM career_news WHERE steam_id = ? AND kind = 'preseason'").run(BEN);
+  await careerTick(env, NOW + H);
+  await careerTick(env, NOW + 2 * H);
+  const news = (s) => db.prepare("SELECT amount FROM career_news WHERE steam_id = ? AND kind = 'preseason' ORDER BY id").all(s).map((x) => x.amount);
+  assert.deepEqual([money(db, ANN), money(db, BEN), news(ANN), news(BEN)], [5000, 5000, [5000], [5000]]);
   const car = db.prepare("SELECT * FROM career_cars WHERE steam_id = ? AND source = 'preseason'").get(ANN);
   assert.ok(car && car.gone == null, 'the car lent');
   assert.equal((await career(env, ANN, '/api/career/car/sell', { id: car.id })).status, 409, 'not theirs to sell');
@@ -140,6 +149,10 @@ test('the preseason driven: made by the cron, a lent 208 for everyone, repairs a
   assert.equal(repaired.charged, 0, 'the Service Park free');
   await drive(env, CAL, ev, { timeMs: 280000, dnfAfter: 5 });
   assert.equal(money(db, CAL), 0, 'the truck free');
+  // Dan finishes and is paid, then the stewards disqualify him: it goes back as the rally is settled
+  await drive(env, DAN, ev, { timeMs: 310000 });
+  assert.equal(money(db, DAN), 5000);
+  db.prepare("UPDATE league_entries SET dsq = 'a cut' WHERE steam_id = ? AND event_id = ?").run(DAN, ev.event_id);
 
   // closed: settled by the cron (before the first season too)
   const after = PRESEASON.closes + 35 * 60000;            // (00:35, the first run past the half hour's grace; the season opens at 01:00)
@@ -147,6 +160,9 @@ test('the preseason driven: made by the cron, a lent 208 for everyone, repairs a
   assert.equal(money(db, ANN), 5000 + 10000 + 2000);
   assert.equal(money(db, BEN), 5000 + 9900 + 1900);
   assert.equal(money(db, CAL), 0, 'retired: nothing');
+  assert.equal(money(db, DAN), 0, 'disqualified: nothing kept');
+  assert.deepEqual(news(ANN), [5000, 12000], 'the bonuses alone, as the rest was paid');
+  assert.equal(db.prepare('SELECT earned FROM career_results WHERE steam_id = ?').get(ANN).earned, 17000, 'all of it in the result');
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM career_cars WHERE source = 'preseason' AND gone IS NULL").get().n, 0, 'every lent car back');
   assert.ok(db.prepare("SELECT 1 FROM career_news WHERE steam_id = ? AND kind = 'preseason'").get(ANN));
 

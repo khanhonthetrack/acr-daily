@@ -4368,6 +4368,7 @@ export default {
  "Bonus for your overall place": "Bónusz az összesített helyezésedért",
  "Bonus for your Power Stage place": "Bónusz a Power Stage-helyezésedért",
  "Example: win the rally and the Power Stage = {0}. Finish 50th = {1}.": "Példa: megnyered a ralit és a Power Stage-et = {0}. 50. hely a célban = {1}.",
+ "The money for finishing is yours as soon as you finish. The bonuses come when the rally closes.": "A célba érésért járó pénzt azonnal megkapod, amint célba érsz. A bónuszok a rali zárásakor jönnek.",
  "Until Season 1 starts you have what you earn: licence medals and the Warm-Up. Spend it at the dealer, on packs and at the auction house. When Season 1 starts you get your start money: {0} in Rookie, more if your driver rating places you in a higher tier (up to {1} in World).": "Az 1. szezon kezdetéig annyid van, amennyit keresel: a licencérmeid és a Warm-Up. Költsd a kereskedőnél, csomagokra és az aukciósházban. Az 1. szezon kezdetekor megkapod az induló pénzed: {0} a Rookie-ban, több, ha a versenyzői értékszámod magasabb szintre helyez (a World-ben akár {1}).",
  "Then {0} for P11, one less a place, to {1} for P{2}.": "Utána P11: {0}, helyezésenként eggyel kevesebb, P{2}: {1}.",
  "Ladder": "Szintek",
