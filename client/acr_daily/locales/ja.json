@@ -1644,6 +1644,7 @@
  "These couldn't be installed:": "次のものはインストールできませんでした：",
  "Stop installing? The one going in now finishes (a stage being made stops: the game keeps the stages it had), and the ones waiting are taken off.": "インストールを止めますか？今進行中のものは完了します（作成中のステージは止まり、ゲームは元のステージを保持します）。待機中のものは取り消されます。",
  "An older version of these stages is in the game (%s). Installing %s takes it out.\n\nInstall it?": "これらのステージの古いバージョンがゲームに入っています (%s)。%s をインストールすると古いほうは外れます。\n\nインストールしますか？",
+ "%s is in the game already, put in another way (%s). Installing it here takes that copy out.\n\nInstall it?": "%sは別の方法ですでにゲームに入っています（%s）。ここでインストールすると、そのコピーは取り除かれます。\n\nインストールしますか？",
  "an older version is in the way (%s)": "古いバージョンが妨げています（%s）",
  "other converted stages are in the way (%s)": "他の変換済みステージが妨げています（%s）",
  "not downloaded from its page": "ページからダウンロードされていません",

@@ -1676,6 +1676,7 @@
  "These couldn't be installed:": "Não foi possível instalar estes:",
  "Stop installing? The one going in now finishes (a stage being made stops: the game keeps the stages it had), and the ones waiting are taken off.": "Parar a instalação? O que está a entrar termina (uma especial em criação para: o jogo mantém as especiais que tinha), e os que esperam são retirados.",
  "An older version of these stages is in the game (%s). Installing %s takes it out.\n\nInstall it?": "Uma versão mais antiga destas especiais está no jogo (%s). Instalar %s a remove.\n\nInstalar?",
+ "%s is in the game already, put in another way (%s). Installing it here takes that copy out.\n\nInstall it?": "%s já está no jogo, instalado de outra forma (%s). Instalá-lo aqui retira essa cópia.\n\nInstalar?",
  "an older version is in the way (%s)": "uma versão mais antiga está no caminho (%s)",
  "other converted stages are in the way (%s)": "outras especiais convertidas estão no caminho (%s)",
  "not downloaded from its page": "não foi baixado da página",

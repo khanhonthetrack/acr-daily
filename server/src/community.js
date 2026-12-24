@@ -982,6 +982,79 @@ const X7R1_PUMA = [
   }),
 ];
 
+// ACR Launcher's two cars (github.com/VictorLab75/AssettoCorsaRally-Launcher, catalog/mods.json; the user, 24 Dec 2026: in ACR
+// Daily, without the launcher): plain game packages in a zip at the maker's own address, installed as X7R1's Puma is, each file
+// checked, never hosted here. Their sound banks go beside the game's (`folder`, from acr\Content): apps before 0.2.29 don't know
+// that and would put them in ~mods, hence minApp. Each carries its own car lists: carlist.py makes one for them.
+// `off`: they are "ACRLauncher exclusive" and the launcher's licence allows no reuse without written permission. No app is
+// offered them until VictorLab75 has agreed; then take `off` out, and add a picture of our own (`photo`, `image`: not theirs).
+const ACR_LAUNCHER = 'https://github.com/VictorLab75/AssettoCorsaRally-Launcher';
+const launcherCar = ({ id, name, subtitle, description, maker, zip, stem, bank, sums }) => ({
+  id,
+  kind: 'car',
+  off: true,
+  minApp: '0.2.29',
+  name,
+  subtitle,
+  description: description + " INSTALL downloads it from its maker and adds it beside the other cars, with its own engine sound. "
+    + "Offline practice only: dailies, leagues and CAREER use the game's own cars.",
+  author: 'ACR Launcher (VictorLab75)',
+  tool: 'ACR Daily',
+  terms: 'Downloaded only from ACR Launcher\'s own address, never hosted here. An independent mod for offline practice; servers '
+    + `may reject modified cars. Not affiliated with ${maker}. ` + UNOFFICIAL,
+  credits: 'By ACR Launcher (VictorLab75, github.com/VictorLab75/AssettoCorsaRally-Launcher), downloaded from their own address.',
+  support: { name: 'Patreon', url: 'https://www.patreon.com/ACRLauncher' },
+  package: {
+    version: '1.0', acrBuild: '26756580',
+    zip,
+    files: [
+      ...['pak', 'ucas', 'utoc'].map((x) => ({ name: `${stem}.${x}`, size: sums[x][0], sha256: sums[x][1] })),
+      ...['bank', 'assets.bank'].map((x) => ({ name: `${bank}.${x}`, folder: 'FMod/Desktop/EngExh/General', size: sums[x][0], sha256: sums[x][1] })),
+    ],
+  },
+  page: ACR_LAUNCHER,
+});
+const LAUNCHER_CARS = [
+  launcherCar({
+    id: 'acrlauncher-focus-wrc-2001',
+    name: 'Ford Focus WRC 2001',
+    subtitle: 'ACR Launcher · WRC 2001 · offline practice',
+    description: "Ford's 2001 World Rally Car: a 2.0-litre turbo engine, four-wheel drive and a six-speed sequential gearbox.",
+    maker: 'Ford or M-Sport',
+    zip: { name: 'FordFocusWRC01-1.0.zip', size: 37250164,
+      sha256: 'ee67047d79ceb4a2857e12e58ce41901f239ccac54ffbe8ccb6e5187728dfc4a',
+      url: 'https://pub-7cfb07f8cb444e788c221e91d034478f.r2.dev/cars/FordFocusWRC01-1.0.zip' },
+    stem: 'FordFocusWRC01_P',
+    bank: 'FMB_I4FordFocusWRC01EngExh01',
+    sums: {
+      pak: [347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ucas: [237349444, 'a0e2d0d647e3070ede7d7748c6f3d7017b6fc44b00fcfd6ca0a12c47f34917b6'],
+      utoc: [93731, '213db1ab347d79605e0671760725c00281b41991d4f8de59aded17eb6a984bb8'],
+      bank: [125110, '1005d07a6a64d2fb9866159a92653406d98a74c7c14f1b1a384bb4baef4a0c4b'],
+      'assets.bank': [1476768, '0642ec4e0407913bcbb0412eae6c8230066883032ee980310ed53e4ece06ff48'],
+    },
+  }),
+  launcherCar({
+    id: 'acrlauncher-quattro-s1-e2',
+    name: 'Audi Quattro S1 E2 1986',
+    subtitle: 'ACR Launcher · Group B 1986 · offline practice',
+    description: "Audi's last Group B rally car: a 2.1-litre turbo five-cylinder engine and four-wheel drive.",
+    maker: 'Audi',
+    zip: { name: 'AudiQuattroS1E2-1.0.zip', size: 61592782,
+      sha256: '8c0a0f73e94afd67d8d637519cf0a8faf9ef3ef8047653eb83863612cc636b36',
+      url: 'https://pub-7cfb07f8cb444e788c221e91d034478f.r2.dev/cars/AudiQuattroS1E2-1.0.zip' },
+    stem: 'AudiQuattroS1E2_P',
+    bank: 'FMB_I5AudiQuattroS1E2EngExh01',
+    sums: {
+      pak: [347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ucas: [220397364, '636bad3ffd3fbb9123ad7a7631cc39f80a34fbe90fc16bbc8650d5350d0c7d4f'],
+      utoc: [75248, 'ddeb4589d5a6c93fbecb1e07093db89a9ebfe9899c8ec17194141d128f0d2edb'],
+      bank: [174946, '2e85673f9dbb3696d9dc3621886128df049659c8850ad30ec698a42609dae980'],
+      'assets.bank': [1258592, 'c38d95ef2fe776c3d7b09fa046b9ef90edea6d329feb0c03f1100779aed298e8'],
+    },
+  }),
+];
+
 export const COMMUNITY = [
   {
     id: 'tracks',
@@ -1067,7 +1140,7 @@ export const COMMUNITY = [
       ...WRCG_ITEMS,
     ],
   },
-  { id: 'cars', name: 'CARS', items: [JJSIMLAB_EVO8, ...X7R1_PUMA] },
+  { id: 'cars', name: 'CARS', items: [JJSIMLAB_EVO8, ...X7R1_PUMA, ...LAUNCHER_CARS] },
 ];
 
 const ITEMS = COMMUNITY.flatMap((c) => c.items);

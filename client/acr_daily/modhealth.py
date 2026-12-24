@@ -32,6 +32,11 @@ def item(game, it, rec, build=None, switch=None, notes=None):
             return BAD, _('Some of its files are gone from the game: press REPAIR.')
         if size == 0:
             return BAD, _('Some of its files are empty: press REPAIR.')
+    for b in rec.get('banks') or ():                     # (a car's sound: a check of the game's files on Steam may take it out)
+        size = _size(community.bank_path(game, b) or '')
+        if not size:
+            return BAD, _('Some of its files are gone from the game: press REPAIR.') if size is None else \
+                _('Some of its files are empty: press REPAIR.')
     if build and rec.get('acrBuild') and str(rec['acrBuild']) != str(build):
         return BAD, _('Made for another version of the game: it needs an update from its author.')
     if off:

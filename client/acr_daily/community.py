@@ -129,6 +129,24 @@ def installed(game):
         return {}
 
 
+# A car's own sound banks go beside the game's, not in ~mods (the game reads them as plain files): a manifest file with a
+# `folder` (from acr\Content) is one, and only a car's bank can have it. Listed apart, `banks`: [path from acr\Content].
+_BANK_FOLDER = r'FMod/Desktop(?:/[A-Za-z0-9_]+){1,4}'
+_BANK_FILE = r'FMB_[A-Za-z0-9_]+(?:\.assets)?\.bank'
+
+
+def bank_path(game, rel):
+    """Where a sound bank is in the game (rel: from acr\\Content, as `banks` lists it), or None: not a bank's path."""
+    if not re.fullmatch('%s/%s' % (_BANK_FOLDER, _BANK_FILE), str(rel)):
+        return None
+    return os.path.join(game, 'acr', 'Content', *rel.split('/'))
+
+
+def _bank_of(f):
+    """A manifest file's path from acr\\Content when it is a sound bank, else None."""
+    return '%s/%s' % (f['folder'], f['name']) if f.get('folder') else None
+
+
 def _save_installed(game, d):
     path = os.path.join(mods_dir(game), INSTALLED)
     if not d:
@@ -324,6 +342,9 @@ def manifest(item, timeout=30):
             assert re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.\-]*', f['name'])
             assert m.get('kit') or len(f.get('sha256', '')) == 64
             assert 'from' not in f or (isinstance(f['from'], str) and _path_parts(f['from']))
+            # (a sound bank, and only one, goes in the game's own folder of them: bank_path)
+            assert bool(f.get('folder')) == f['name'].lower().endswith('.bank')
+            assert not f.get('folder') or bank_path('', _bank_of(f))
         if m.get('replaces'):                                # (older items and their files, taken out: names in ~mods only)
             assert all(re.fullmatch(r'[a-z0-9-]{1,60}', i) and i != m['id'] for i in m['replaces']['items'])
             assert all(re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.\-]*', n) for n in m['replaces']['files'])
@@ -768,7 +789,8 @@ def repair_renamed(game, broken=None):
 def clashes(game, man):
     """Packages in ~mods that aren't ours and would be replaced or would replace ours: files of the same name, and
     other acr-extrastages packages (zz_acrxs_*: only one menu registry works at a time), and older versions of its
-    stages put in by hand (older_files)."""
+    stages put in by hand (older_files). For a car with sound banks of its own, the same containers in a folder of ~mods too
+    (ACR Launcher puts them in Cars\\<its name>: the game would load the car twice), and a bank there with other sounds."""
     from .stageswitch import OFF
     ours = {n for it in installed(game).values() for n in it.get('files', [])}
     # (a set's stage list we packed under its own name: ours too, place_registry)
@@ -780,16 +802,28 @@ def clashes(game, man):
     ours |= {re.split(r'[\\/]', str(f.get('path') or ''))[-1] for f in (school.record(game) or {}).get('files') or ()}
     # (the stages made here from .tcacr files: one stage list of their own name for all of them, in nobody's way)
     from .tcstage import PREFIX
-    names = {f['name'] for f in man['files']}
+    names = {f['name'] for f in man['files'] if not f.get('folder')}
+    top, extra = mods_dir(game), set()
+    our_banks = {b.lower() for it in installed(game).values() for b in it.get('banks') or ()}
+    for f in man['files']:
+        rel = _bank_of(f)
+        path = rel and bank_path(game, rel)
+        if path and rel.lower() not in our_banks and os.path.isfile(path) and _file_sha(path) != f['sha256'].lower():
+            extra.add(os.path.relpath(path, top))
+    low = {n.lower() for n in names}
+    for d, _dirs, files in os.walk(top) if len(names) < len(man['files']) else ():
+        if d != top:
+            extra |= {os.path.relpath(os.path.join(d, n), top) for n in files
+                      if (n[:-len(OFF)] if n.endswith(OFF) else n).lower() in low}
     try:
-        present = os.listdir(mods_dir(game))
+        present = os.listdir(top)
     except OSError:
-        return []
+        return sorted(extra)
     acrxs = any(n.lower().startswith('zz_acrxs_') for n in names)
     # (ours hidden by the stage switch, <name>.acrdaily-off: still ours, never in the way)
     return sorted({n for n in present if (n[:-len(OFF)] if n.endswith(OFF) else n) not in ours and n != INSTALLED and
                    not n.lower().startswith(PREFIX) and
-                   (n in names or (acrxs and n.lower().startswith('zz_acrxs_')))} | set(older_files(game, man)))
+                   (n in names or (acrxs and n.lower().startswith('zz_acrxs_')))} | set(older_files(game, man)) | extra)
 
 
 # ---------------------------------------------------------------------- built on this PC
@@ -1295,7 +1329,14 @@ def _install(game, man, zip_path, clash, say, tell):
         if seven:
             shutil.rmtree(seven, ignore_errors=True)
     # every file is here and checked: the older version and what is in the way go, the new files in their place
-    written = []
+    written, banks = [], {f['name']: _bank_of(f) for f in man['files'] if f.get('folder')}
+
+    def record(**more):
+        r = {'version': str(man['version']), 'acrBuild': made_for, 'files': [n for n in written if n not in banks],
+             'at': int(time.time()), **more}
+        if banks:
+            r['banks'] = [banks[n] for n in written if n in banks]
+        return r
     try:
         if game_running():                               # (started while the package was being unpacked)
             raise CommunityError('running', 'close the game first: it keeps its packages open')
@@ -1311,7 +1352,10 @@ def _install(game, man, zip_path, clash, say, tell):
                 except OSError:
                     pass
         for tmp, n in parts:
-            os.replace(tmp, os.path.join(dest, n))
+            to = bank_path(game, banks[n]) if n in banks else os.path.join(dest, n)
+            if n in banks:
+                os.makedirs(os.path.dirname(to), exist_ok=True)
+            os.replace(tmp, to)
             written.append(n)
     except (CommunityError, OSError) as e:
         for tmp, n in parts:                             # (no .part left in ~mods, taken for another mod's file later)
@@ -1319,14 +1363,13 @@ def _install(game, man, zip_path, clash, say, tell):
                 _rm(tmp)
         if written:                                      # (what did go in is ours: REMOVE takes it out)
             d = installed(game)
-            d[man['id']] = {'version': str(man['version']), 'acrBuild': made_for,
-                            'files': written, 'at': int(time.time()), 'partial': True}
+            d[man['id']] = record(partial=True)
             _save_installed(game, d)
         if isinstance(e, CommunityError):
             raise
         raise CommunityError('files', str(e))
     d = installed(game)
-    d[man['id']] = {'version': str(man['version']), 'acrBuild': made_for, 'files': written, 'at': int(time.time())}
+    d[man['id']] = record()
     if reg:
         d[man['id']]['registry'] = reg
     _save_installed(game, d)
@@ -1410,8 +1453,20 @@ def uninstall(game, item_id):
             left.append(n)
             continue
         gone.append(n)
-    if left:
-        d[item_id] = dict(it, files=left)
+    held = []                                            # (its sound banks: only paths that are a bank's)
+    for b in it.get('banks') or []:
+        p = bank_path(game, b)
+        try:
+            if p:
+                os.remove(p)
+        except FileNotFoundError:
+            pass
+        except OSError:
+            held.append(b)
+            continue
+        gone.append(b.rsplit('/', 1)[-1])
+    if left or held:
+        d[item_id] = dict(it, files=left, **({'banks': held} if it.get('banks') else {}))
     _save_installed(game, d)
     if it.get('registry') and not left:                    # (a set's stage list: now for the items of it left)
         try:
@@ -1423,8 +1478,8 @@ def uninstall(game, item_id):
     stageswitch.forget(game, 'acrdaily', gone)            # (taken out while hidden: its parked copies go too)
     stagecalendars.drop_orphans(game)                     # (Tossa's Rally Weekend calendars of ours: with it)
     drop_orphan_registries(game)                          # (a set's stage list with none of its stages left)
-    if left:
-        raise CommunityError('files', "couldn't take out %s" % ', '.join(left))
+    if left or held:
+        raise CommunityError('files', "couldn't take out %s" % ', '.join(left + held))
     return gone
 
 

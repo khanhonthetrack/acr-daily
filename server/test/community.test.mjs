@@ -68,6 +68,26 @@ test('X7R1\'s Ford Puma Rally1: two versions, from his own Patreon, one at a tim
   assert.notEqual(a.package.zip.sha256, b.package.zip.sha256);
 });
 
+test('ACR Launcher\'s two cars: off until their maker agrees; from their own address, sound banks in the game\'s folder', () => {
+  const cars = COMMUNITY[1].items.filter((it) => it.id.startsWith('acrlauncher-'));
+  assert.equal(cars.length, 2);
+  for (const opts of [{ app: '9.9.9' }, { app: '9.9.9', test: true }]) {
+    assert.ok(!catalog('https://acrdaily.com', opts).categories[1].items.some((it) => it.id.startsWith('acrlauncher-')));
+  }
+  for (const it of cars) {
+    assert.equal(it.off, true);
+    assert.equal(it.minApp, '0.2.29');                                 // (an older app puts the banks in ~mods)
+    assert.equal(it.package.zip.url.split('/').pop(), it.package.zip.name);
+    assert.match(it.package.zip.sha256, /^[0-9a-f]{64}$/);
+    const banks = it.package.files.filter((f) => f.folder);
+    assert.deepEqual(banks.map((f) => f.folder), Array(2).fill('FMod/Desktop/EngExh/General'));
+    assert.ok(it.package.files.every((f) => Boolean(f.folder) === f.name.endsWith('.bank') && /^[0-9a-f]{64}$/.test(f.sha256)));
+    assert.equal(it.package.files.length, 5);
+    assert.ok(!it.photo && !it.image);                                 // (none of the launcher's pictures)
+    assert.match(it.credits, /VictorLab75/);
+  }
+});
+
 test('a community stage: its item (any case), its menu name', () => {
   assert.ok(COMMUNITY_STAGE_IDS.includes('AcrXsLn02r0FullForward'));
   assert.equal(itemOfStage('acrxsln02r0fullforward').id, 'acrdaily-london');

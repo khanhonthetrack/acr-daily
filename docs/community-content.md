@@ -103,6 +103,14 @@ new one, and the TRACKS page says which.
 JJ SimLab's **Mitsubishi Lancer Evolution VIII**, installed by its own installer, which the app runs for you. It's for
 offline practice: dailies, events and CAREER use the game's own cars.
 
+X7R1's **Ford Puma Rally1**, plain game packages the app installs itself, from X7R1's Patreon.
+
+ACR Launcher's **Ford Focus WRC 2001** and **Audi Quattro S1 E2 1986** are in the catalogue but switched off (`off`), until
+their maker (VictorLab75) agrees to them being offered here. They would be downloaded from the maker's own address; ACR
+Launcher isn't needed. A car's sound banks aren't packages: a manifest file with a `folder` (`FMod/Desktop/...`, from
+`acr\Content`) goes there instead of `~mods`, is listed apart in `ACRDaily-community.json` (`banks`), and REMOVE takes it out
+too. A copy ACR Launcher put in (`~mods\Cars\...`) is asked about and replaced, as the game would load the car twice.
+
 ## Liveries
 
 The website's `/liveries` page and DOWNLOADS › LIVERIES in the app. In the game a livery is a folder,

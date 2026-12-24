@@ -844,6 +844,12 @@ class CommunityUI:
                     ', '.join(clash[:4]) + (' …' if len(clash) > 4 else ''), it.get('name', it['id']))):
                 return
             force = True
+        elif clash and it.get('kind') == 'car':
+            if not messagebox.askyesno('ACR Daily', _('%s is in the game already, put in another way (%s). Installing it here '
+                                                      'takes that copy out.\n\nInstall it?') % (
+                    it.get('name', it['id']), ', '.join(clash[:4]) + (' …' if len(clash) > 4 else ''))):
+                return
+            force = True
         elif clash:
             if not messagebox.askyesno('ACR Daily', _('Other converted stages are installed in the game (%s). Only one '
                                                       'set of converted stages works at a time, so installing %s takes them out.\n\n'
