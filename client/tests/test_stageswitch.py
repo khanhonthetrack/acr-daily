@@ -180,5 +180,19 @@ class Three(unittest.TestCase):
             sw.park_others(self.game, 'wrcg', running=lambda: True)
 
 
+class OwnNames(unittest.TestCase):
+    """ACR Extra Stages' sets of other makers: their files start zz_acrxs_ as London's, each set by its own names."""
+
+    def test_sknn_szuter_is_not_londons(self):
+        # (24 Dec 2026: SKNN's RP24 Szuter. Taken for London's, hiding London hid it, and with only the two in the game
+        # one stage list hid the other's stages)
+        for f in ('zz_acrxs_registry_acrxslb00_P.utoc', 'zz_acrxs_s_acrxslb00_rp24v10_P.ucas', 'zz_acrxs_s_acrxslb00_pilot_P.pak'):
+            self.assertEqual(sw._group_of(f), 'sknn', f)
+        for f in ('zz_acrxs_registry_P.utoc', 'zz_acrxs_s_acrxsln02r0_P.utoc'):
+            self.assertEqual(sw._group_of(f), 'acrdaily', f)
+        self.assertEqual(sw._group_of('zz_acrxs_s_acrxsuzuschool_P.utoc'), 'uzuschool')
+        self.assertEqual(sw._group_of('zz_acrxs_tc_acrxsvt99_P.utoc'), 'tcacr')
+
+
 if __name__ == '__main__':
     unittest.main()

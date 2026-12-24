@@ -47,6 +47,9 @@ GROUPS = {'acrdaily': (('~mods',), ('zz_acrxs_',)), 'lousa': (('~mods',), ('zz_a
           'laukaa': (('', '~mods'), ('zzz_rsg_laukaa',)),
           # (22 Dec 2026: the stages built here from .tcacr files, and their one stage list: tcstage.py)
           'tcacr': (('~mods',), ('zz_acrxs_tc_',)),
+          # (24 Dec 2026: SKNN's RP24 Szuter, ACR Extra Stages' kit as London's: without its own names here its files
+          # were London's set, and with only the two in the game one stage list hid the other's stages)
+          'sknn': (('~mods',), ('zz_acrxs_registry_acrxslb00', 'zz_acrxs_s_acrxslb00')),
           'wrcg': (('', '~mods'), ('pakchunk99-wrcg',)), 'sando': None}
 _PACENOTE = re.compile(rb'DT_Pacenote([A-Za-z0-9_]{3,60})')
 _STOCK = re.compile(r'^(global|pakchunk\d+(optional)?-windows)\.', re.I)
