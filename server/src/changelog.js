@@ -75,9 +75,7 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
-    // (not released yet: LATEST_VERSION is 0.2.29. Its test builds, 0.2.29.N, show it. English only, and the date to set:
-    // at release)
-    version: '0.2.30', date: '2026-12-26', title: N_("Fixes: no more false retirements in events, and times that get sent"), photo: 'leagues',
+    version: '0.2.30', date: '2026-12-25', title: N_("Fixes: no more false retirements in events, and times that get sent"), photo: 'leagues',
     changes: [
       FIX(N_("Smoother driving: ACR Daily did needless work in the game on every frame, with ghost cars off too. Still stutters? Use Send diagnostics.")),
       FIX(N_("A stage driven outside your event, like a time attack or practice, no longer counts as the event's run, so it can't put you out.")),
@@ -86,6 +84,8 @@ export const CHANGELOG = [
       FIX(N_("A finished run is kept on your PC until the server has it. Closing the app too soon no longer loses your time.")),
       FIX(N_("When the stewards cancel the last stage of a rally, you're finished without driving it.")),
       FIX(N_("CAREER shows a finished rally at once. The Warm-Up could still say 7 / 8 for a moment after the last stage.")),
+      BETTER(N_("The Warm-Up pays its €5,000 for finishing as soon as you finish, not when the rally closes.")),
+      BETTER(N_("Gold is easier to reach in eight licence tests that asked for too fast a time, like Club 4.")),
     ],
   },
   {
