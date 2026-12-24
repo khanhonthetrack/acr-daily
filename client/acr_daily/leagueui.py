@@ -43,6 +43,9 @@ STOP_WAIT_S = 6.0
 LEAGUES_EVERY_MIN = 5
 SHOWN = 4                      # events listed as full cards: the one picked, the others under it (1V1)
 LISTED = 7                     # with more than that, the others as slim cards, at most this many (the rest: a drop-down)
+# the game's modes (the game mod says it: app.game_mode) that are never an event's Rally Weekend. Not 'other': a race the
+# mod has no name for
+OTHER_MODES = ('single', 'practice', 'timeattack', 'championship')
 KINDS = {'h2h': '1V1', 'cup': _('CUP')}   # an event's kind other than 'league': its tag
 # each tab of events (tabsui.py): what it lists, and where the website has more
 # (signed out, none open, the link, its page)
@@ -1629,6 +1632,8 @@ class LeaguesUI:
         if not (0 < f.clock_ms < s['clock'] - 2000):
             return False                           # (still on its results screen: the clock stopped at the finish)
         run['sent'] = None
+        if run['ev'].get('kind') != 'live' and self._league_other_mode() is not None:
+            return False                           # (the same road in Free Practice, say: the results were left, no restart)
         if s.get('legEnd'):
             # the last stage of the game's rally (a leg of a long or several-place event, leagues.legs): the game's own
             # button on its results screen loads that stage again (MicheleDalDosso, event 315, 5 Dec 2026: NEXT STAGE
@@ -1758,12 +1763,43 @@ class LeaguesUI:
                 'detail': _jsonable(detail)}
         threading.Thread(target=self.api.league_ignored, args=(ev['id'], body), daemon=True).start()
 
+    def _league_other_mode(self):
+        """The game on another mode than a Rally Weekend, as the game mod says it (Free Practice, a Single Rally Stage,
+        Time Attack: app.game_mode) -> its name, or None (a Rally Weekend, one the mod has no name for, or it can't be
+        told). An event is only ever driven in its own Rally Weekend, so a run there is the driver's own: nothing of the
+        event starts, changes or ends by it. Report #744 (and #714): the event's next stage practised in Free Practice
+        while the app followed the event, the save still holding the event's rally at that very stage. Judged as the
+        event's run, its settings (Hardcore Mode off there) ended the entry."""
+        m = self.game_mode()
+        return m if m in OTHER_MODES else None
+
+    def _league_not_here(self):
+        """The stage loaded isn't one ACR DAILY took the game to for the event: its rally resumed or set up by hand in
+        the game's menus (app.set_up_here), or another mode of the game (_league_other_mode). Nothing there counts."""
+        return self.set_up_here() is False or self._league_other_mode() is not None
+
+    def _league_ignore_not_here(self, run):
+        """The run just started isn't the event's (_league_not_here): it doesn't count, and nothing ends."""
+        run['ignore'] = _("not started from ACR DAILY: this run does not count. Quit to the game's menu and click "
+                          'CONTINUE on the event in ACR DAILY')
+        run['ignore_short'] = _('not started from ACR DAILY')
+        run['ignore_kind'] = run['ignore_code'] = 'here'       # (its button then reads CONTINUE, not DRIVE AGAIN: ig_comp)
+        run['watch'] = False                       # (nor is it watched for the event's rules: app._watch_rules)
+        self.sub_l.configure(text=_('SS%d: %s.') % (run['no'] + 1, run['ignore']))
+
     def _league_judge_start(self, run):
         ev, k = run['ev'], run['no']
         run['known'] = None
         run['ignore'] = None
         run['missed'] = None
         run['again'] = False
+        mode = self._league_other_mode() if ev.get('kind') != 'live' else None   # (ranked: any start on its stages counts)
+        if mode is not None:                       # (before the save is looked at: it holds the event's rally all the same)
+            run['ignore_diag'] = {'mode': mode, 'setUpHere': self.set_up_here(), 'entry': bool(ev.get('entry'))}
+            waiting.note('%s: SS%d driven in another mode of the game (%s): not the event\'s run, not counted' % (
+                ev.get('name'), k + 1, mode))
+            self._league_ignore_not_here(run)
+            return
         changed, again = [], False
         p = state = err = None                     # (the save's rally, as read: for _league_report_ignored too)
         ig = run.get('ingame')                     # (its leg set up in the running game: ingamedrive.py)
@@ -1829,11 +1865,7 @@ class LeaguesUI:
         if not live and self.set_up_here() is False:
             # the game not taken here by ACR DAILY (its rally resumed or set up by hand in the game's menus): nothing
             # counts (21 Nov 2026)
-            run['ignore'] = _("not started from ACR DAILY: this run does not count. Quit to the game's menu and click "
-                              'CONTINUE on the event in ACR DAILY')
-            run['ignore_short'] = _('not started from ACR DAILY')
-            run['ignore_kind'] = run['ignore_code'] = 'here'   # (its button then reads CONTINUE, not DRIVE AGAIN: ig_comp)
-            self.sub_l.configure(text=_('SS%d: %s.') % (k + 1, run['ignore']))
+            self._league_ignore_not_here(run)
             return
         if not ok and k and leagues.leg_starts(ev, k):
             # a long event's next leg not set up in the game yet (its rally: the leg before, or none)
@@ -2464,7 +2496,7 @@ class LeaguesUI:
         if not (j.state == 'armed' or getattr(j, 'approaching', False)):
             return None
         c = _c()
-        if run['ev'].get('kind') != 'live' and self.set_up_here() is False:      # (not started from ACR DAILY)
+        if run['ev'].get('kind') != 'live' and self._league_not_here():          # (not started from ACR DAILY)
             return c.START_HEAD_NORALLY, (_("This run won't count"), _('CONTINUE on the event in ACR DAILY')), 'stop'
         ev = run['ev']
         problems = self.settings_changed(ev.get('rules'))
@@ -2526,7 +2558,7 @@ class LeaguesUI:
         if live:
             return live
         if j.state == 'armed':
-            if ev.get('kind') != 'live' and self.set_up_here() is False:    # (not started from ACR DAILY)
+            if ev.get('kind') != 'live' and self._league_not_here():        # (not started from ACR DAILY)
                 return (j.message, '', ('ready_off', stage, 0, 0, _("Doesn't count · CONTINUE in ACR DAILY"), c.BAD))
             problems = self.settings_changed(ev.get('rules'))   # (the game mod: what the race runs now)
             if problems:

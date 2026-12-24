@@ -13,7 +13,7 @@ def frame(track, clock):
 
 class Restart(unittest.TestCase):
     def setUp(self):
-        self.ui = types.SimpleNamespace(_league_failed=mock.Mock())
+        self.ui = types.SimpleNamespace(_league_failed=mock.Mock(), _league_other_mode=lambda: None)
         self.run = {'ev': {'name': 'Cup'}, 'no': 2,
                     'sent': {'k': 1, 'track': 'Monte Carlo Sommet de Turini', 'clock': 300000,
                              'next': 'Monte Carlo La Bollène'}}
@@ -35,6 +35,13 @@ class Restart(unittest.TestCase):
         self.ui._league_failed.assert_not_called()
         self.assertIsNone(self.run['sent'])                                        # (left behind for good)
         self.assertFalse(self.look(frame('Monte Carlo Sommet de Turini', 1500)))
+
+    def test_the_same_road_in_another_mode_of_the_game_is_no_restart(self):
+        # (report #744: practised in Free Practice, the results screen left: nothing of the event is driven again)
+        self.ui._league_other_mode = lambda: 'practice'
+        self.assertFalse(self.look(frame('Monte Carlo Sommet de Turini', 1500)))
+        self.ui._league_failed.assert_not_called()
+        self.assertEqual(self.run['no'], 2)
 
     def test_the_end_of_a_leg_driven_again_is_no_dnf(self):
         # (event 315, 5 Dec 2026: SS5 a leg of its own, the game's button on its results screen loaded it again)

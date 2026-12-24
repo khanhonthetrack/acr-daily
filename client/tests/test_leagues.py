@@ -865,6 +865,38 @@ class Following(TempDirs):
         self.assertIsNone(run_['ignore'])
         self.assertEqual(self.sent()[-1]['kind'], 'start')
 
+    def test_the_events_stage_driven_in_another_mode_is_not_the_events_run(self):
+        """(Report #744, and #714 and #745) The event followed, its rally in the save at SS2, and SS2 practised in the
+        game's Free Practice, its settings all off: a DNF "the event's Hardcore Mode changed in the game". Not the event's
+        run: it doesn't count, nothing is sent and nothing ends, not at its start, during it or as it is left."""
+        a = self.a
+        self.ev['entry'] = running(1)
+        a._follow(self.ev, CAR)
+        run_ = a.league_run
+        self.assertEqual(run_['no'], 1)
+        with open(self.save, 'wb') as f:                              # (the event's rally, SS1 done; its Damage off)
+            b = bytearray(fake_save(self.cal, done=1))
+            b[rw.read_weekend(bytes(b))['data'] + rw.DAMAGE] = 0
+            f.write(bytes(b))
+        a.settings_judged = lambda rules: ['Hardcore Mode']           # (what the race there runs with)
+        a.set_up_here = lambda: None
+        run_['judge']._start_wall = 1791482963.0
+        for mode in ('practice', 'single', 'timeattack', 'championship'):
+            a.game_mode = lambda m=mode: m
+            run_['judge'].state = 'running'
+            a._watch_run(run_, run_['judge'], ['start'], self.ev['rules'])
+            self.assertEqual(self.reported(run_)[-1][1]['code'], 'here', mode)
+            self.assertIn('not started from ACR DAILY', run_['ignore'])
+            self.assertEqual(a._watch_run(run_, run_['judge'], [], self.ev['rules']), [])
+            a._league_failed(run_, 'retired or left the stage')
+            self.assertEqual((run_['no'], run_['ignore'], run_.get('over')), (1, None, None))
+        self.assertEqual(self.sent(), [])
+        self.assertEqual(self.ev['entry']['status'], 'running')
+        # the event's own Rally Weekend with a setting changed: the DNF it always was
+        a.game_mode = lambda: 'weekend'
+        a._league_started(run_)
+        self.assertEqual([x['kind'] for x in self.sent()], ['dnf'])
+
     def reported(self, run_):
         """_league_started with its report to the server caught -> [(event id, body)]."""
         with mock.patch('acr_daily.leagueui.threading.Thread') as th:
