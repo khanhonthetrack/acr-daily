@@ -36,6 +36,14 @@ the event can't be restarted.
 **During the stage** the same values are read twice a second. Any change is a DNF (`app._watch_run`,
 `judge.disqualify`), and the start line says so beforehand.
 
+On a cockpit-only event the mod has to be running for the camera to be read. A few seconds of silence are no DNF (the
+game hanging or crashing stops the mod too): the stage has to be driven 30 seconds of its own clock without it, all its
+silences added up (`app._mod_gone`).
+
+An event is only driven in its own Rally Weekend. The same stage in Free Practice, a Single Rally Stage, Time Attack or a
+championship, with the app still following the event, is not the event's run: it doesn't count and nothing ends
+(`leagueui._league_other_mode`).
+
 **Without the mod** (not installed yet, or UE4SS broken by a game update) none of this can be read live. The game's
 save shows the settings once the stage is over, and that check still applies.
 

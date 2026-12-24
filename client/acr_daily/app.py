@@ -99,6 +99,7 @@ CHECK_OK = _('Pre-start check: settings and driving aids as the event says')
 CHECK_OK_RULES = _('Checked: %s')       # (the event's conditions named: leagues.conditions, App.check_ok_line)
 CHECK_ROWS = 8                # rows the check shows at most (7 settings and 3 aids can't all be wrong at once)
 CONFIRM_S = 1.0               # a setting read as changed this long before a run is judged by it (settings_judged)
+MOD_GONE_MS = 30000           # a cockpit-only stage driven this long (its own clock) with the game mod silent: a DNF
 SETTINGS_HINT = _("%s: not counted, its settings were changed in the game (%s). DRIVE in ACR Daily sets them back.")
 AIDS_HINT = _("%s: not counted, driving aids not allowed here (%s). Switch them off in the game's Driving Assists.")
 CAMERA_HINT = _('%s: not counted, cockpit camera required (%s). Use an interior cockpit view with the ACR Daily mod running.')
@@ -1796,17 +1797,35 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         as a DNF (the judge's 'dnf', handled as any other). -> the events to handle after evs."""
         if 'start' in evs:
             holder['watch'] = True
+            holder['mod_clock'], holder['mod_silent'] = None, 0
             holder['camera_checked'] = (rules or {}).get('camera') == 'cockpit'
             return []
         if not holder.get('watch') or j.state != 'running':
             return []
-        what = self.settings_judged(rules)
+        what = self._mod_gone(holder, j, self.settings_judged(rules))
         if not what:
             return []
         holder['watch'] = False
         holder['camera_checked'] = False
         waiting.note('%s: not allowed by the event, during the stage: %s (DNF)' % (j.ch.get('id') or 'run', ', '.join(what)))
         return j.disqualify(said("%s changed during the stage: not as the event allows", ', '.join(what)))
+
+    @staticmethod
+    def _mod_gone(holder, j, what):
+        """What settings_judged says of the run going, the game mod's silence on a cockpit-only event left out until the
+        stage was driven MOD_GONE_MS of its own clock without it (all its silences added up, so it can't be switched off
+        for a look from outside now and then). A game that hangs for a few seconds, or crashes, stops the mod and the
+        clock alike: no camera was changed there, and the run goes on, or ends as the judge says it (reports #734 and
+        GitHub #144: "cockpit camera (mod required)" DNFs of drivers who never touched the camera)."""
+        clock, was = j.clock_ms, holder.get('mod_clock')
+        holder['mod_clock'] = clock
+        if not what or leagues.CAMERA_MOD_PROBLEM not in what:
+            return what
+        if was is not None:
+            holder['mod_silent'] = holder.get('mod_silent', 0) + max(0, clock - was)
+        if holder.get('mod_silent', 0) >= MOD_GONE_MS:
+            return what
+        return [x for x in what if x != leagues.CAMERA_MOD_PROBLEM]
 
     def mode_label(self):
         """The game's mode in its own menu's words, and its colour (green: the Rally Weekend, the only one that counts;

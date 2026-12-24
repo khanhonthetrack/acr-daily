@@ -3,6 +3,7 @@ import os
 import tempfile
 import time
 import unittest
+from unittest import mock
 
 from acr_daily import app as app_mod
 from acr_daily import ig_casual, ingamehud, leagues
@@ -37,6 +38,7 @@ class _FakeJudge:
         self.state = state
         self.approaching = False
         self.ch = {'id': 'event:1/0'}
+        self.clock_ms = 0
         self.disqualified = None
 
     def disqualify(self, reason):
@@ -129,6 +131,49 @@ class CockpitCameraTests(unittest.TestCase):
         self.assertEqual(evs, ['dnf'])
         self.assertFalse(holder['camera_checked'])
         self.assertIn('cockpit camera', j.disqualified)
+
+    def silent(self):
+        """A cockpit-only stage going, its camera seen fine, then the game mod silent -> (app, holder, judge, rules)."""
+        a = app_mod.App.__new__(app_mod.App)
+        rules = {'penalty': 'light', 'respawn': True, 'damage': True, 'damageIntensity': 'light', 'wear': 'light',
+                 'failures': 'off', 'hardcore': False, 'assists': 'any', 'camera': 'cockpit'}
+        self.good = _FakePulse(settings={'respawn': 1, 'damage': 1, 'intensity': 1, 'wear': 1, 'failures': 0, 'penalty': 1,
+                                         'hardcore': 0}, camera={'ok': 1, 'cam': 3})
+        a._mod_pulse, holder, j = self.good, {}, _FakeJudge(state='running')
+        a._pulse = lambda: a._mod_pulse
+        a.game_settings = lambda: a._mod_pulse.settings()
+        a._watch_rules(holder, j, ['start'], rules)
+        j.clock_ms = 100000
+        self.assertEqual(a._watch_rules(holder, j, [], rules), [])
+        a._mod_pulse = _FakePulse(alive=False)
+        return a, holder, j, rules
+
+    def test_the_game_hanging_or_crashing_is_no_camera_change(self):
+        """(Report #734, GitHub #144: the mod silent for a few seconds as the game hung, "cockpit camera (mod required)
+        changed during the stage", a DNF.) The stage clock stands still: nothing ends here, however long."""
+        a, holder, j, rules = self.silent()
+        with mock.patch.object(app_mod, 'CONFIRM_S', 0):
+            for _ in range(200):
+                self.assertEqual(a._watch_rules(holder, j, [], rules), [])
+            j.clock_ms += 3000                                        # (it goes on, the mod a moment behind)
+            self.assertEqual(a._watch_rules(holder, j, [], rules), [])
+            a._mod_pulse = self.good
+            j.clock_ms += 60000
+            self.assertEqual(a._watch_rules(holder, j, [], rules), [])
+        self.assertTrue(holder['watch'])
+        self.assertIsNone(j.disqualified)
+
+    def test_driven_on_without_the_mod_is_still_a_dnf(self):
+        a, holder, j, rules = self.silent()
+        with mock.patch.object(app_mod, 'CONFIRM_S', 0):
+            j.clock_ms += app_mod.MOD_GONE_MS - 1000
+            self.assertEqual(a._watch_rules(holder, j, [], rules), [])
+            a._mod_pulse = self.good                                  # (back for a moment: its silences add up)
+            self.assertEqual(a._watch_rules(holder, j, [], rules), [])
+            a._mod_pulse = _FakePulse(alive=False)
+            j.clock_ms += 1000
+            self.assertEqual(a._watch_rules(holder, j, [], rules), ['dnf'])
+        self.assertIn('mod required', j.disqualified)
 
     def test_cockpit_required_active_rules(self):
         a = app_mod.App.__new__(app_mod.App)
