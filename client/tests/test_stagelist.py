@@ -146,6 +146,16 @@ class Merge(unittest.TestCase):
         self.assertEqual([(r['Name'], r['Value'][0]['Value']) for r in sl._rows(merged)], [('Wales', 'W'), ('Fafe', 'JAnVi')])
         self.assertEqual(brought, {'janvi': ['Fafe']})
 
+    def test_sknn_szuter_opened_to_the_rally_weekend(self):
+        # (24 Dec 2026: SKNN's RP24 Szuter, ACR Extra Stages' kit, Free Practice only in its own list: in events from 0.2.29)
+        self.assertIn('sknn', sl.OPEN)
+        tracks = table([track('AcrXsLB00', 'AcrXsRP24SzuterSample', 'AcrXsLB00FullForward', ('FreePractice',))],
+                       ['AcrXsRP24SzuterSample', 'FreePractice', 'RaceEventTypes'])
+        stages, owner = sl.open_sets(tracks, {'sknn': ['AcrXsLB00']})
+        self.assertEqual(stages, {'AcrXsRP24SzuterSample': ['AcrXsLB00FullForward']})
+        self.assertEqual(owner, {'AcrXsRP24SzuterSample': 'sknn'})
+        self.assertEqual(types({r['Name']: r for r in sl._rows(tracks)}['AcrXsLB00']), ['FreePractice', 'Rally'])
+
     def test_the_open_sets_tracks_opened_to_the_rally_weekend_with_calendars_of_their_own(self):
         # (14 Dec 2026: the overtake.gg stages, Free Practice only in their own tables, in events and time trials)
         tracks = table([track('Wales', 'Wales', 'WelesS4HafrenSouthFullForward', ()),

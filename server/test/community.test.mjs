@@ -370,4 +370,9 @@ test("SKNN's RP24 Szuter (24 Dec 2026): a zip on Google Drive, found in the down
     assert.ok(f.size > 0);
   }
   assert.match(it.credits, /SKNN/);
+  // (in events from the app whose one stage list opens it to the Rally Weekend, stagelist.OPEN: the same 0.2.29)
+  const own = COMMUNITY[0].items.find((x) => x.id === 'sknn-rp24-szuter');     // (the server's own: eventsApp isn't sent)
+  assert.equal(own.eventsApp, '0.2.29');
+  assert.ok(COMMUNITY_EVENT_GROUPS.includes('sknn'));
+  assert.doesNotMatch(it.description, /Free Practice/);
 });

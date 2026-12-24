@@ -824,7 +824,9 @@ const LARI_LAUKAA = {
 // official"): ACR Extra Stages' built containers and its own stage list in a .zip on Google Drive. Drive asks before a
 // file this big ("can't scan it for viruses"), so INSTALL opens the page and the app finds the zip in the downloads by its
 // size and SHA-256 (as overtake.gg's). Its files start zz_acrxs_ as London's: the app before 0.2.29 took them for London's
-// set (stageswitch.GROUPS: 'sknn' from 0.2.29), so it's offered from there. Free Practice: no Rally Weekend calendar.
+// set (stageswitch.GROUPS: 'sknn' from 0.2.29), so it's offered from there. Its own list keeps it to Free Practice: the
+// app's one stage list opens it to the Rally Weekend with three calendars of its place (stagelist.OPEN, from 0.2.29), so
+// it is in events from that app on, once its route is in (the first clean run driven with the app).
 const SKNN_APP = '0.2.29';
 const SKNN_PAGE = 'https://drive.google.com/file/d/15dxDaq4y7HMTAiTiDJH3-OniTVbqqMEB/view';
 const SKNN_PAK = '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd';
@@ -832,12 +834,13 @@ const SKNN_SZUTER = {
   id: 'sknn-rp24-szuter',
   kind: 'track',
   minApp: SKNN_APP,
+  eventsApp: SKNN_APP,
   name: 'RP24 Szuter',
   subtitle: 'SKNN · 18 km · gravel · Poland',
   description: 'Masuria gravel: a forest cutting, crests and chicanes, a village on tarmac and cobbles, a lake, a level '
     + 'crossing, a wind farm and the Rosochackie jump, then the full Olecko stage of Rally Poland 2024 (SS4 and SS7), made '
     + 'from survey data. INSTALL opens its Google Drive page: download it there (2.4 GB, about 4.7 GB in the game), and '
-    + 'the app finds it in your downloads and puts it in your game. Free Practice.',
+    + 'the app finds it in your downloads and puts it in your game.',
   author: 'SKNN',
   location: 'RP24 Szuter',
   surface: 'Gravel',
