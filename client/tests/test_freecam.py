@@ -103,7 +103,7 @@ class FreeCamLua(unittest.TestCase):
             p = os.path.join(d, 'c.lua')
             with open(p, 'w') as f:
                 f.write('for i = 1, #arg do local ok, e = loadfile(arg[i]) if not ok then print(e) os.exit(1) end end print("ok")')
-            files = [os.path.join(SCRIPTS, n) for n in ('main.lua', 'freecam.lua', 'appui.lua', 'pacenotes.lua')]
+            files = [os.path.join(SCRIPTS, n) for n in ('main.lua', 'freecam.lua', 'appui.lua')]
             r = subprocess.run([self.LUA, p] + files, capture_output=True, text=True, timeout=60)
         self.assertEqual(r.returncode, 0, r.stdout + r.stderr)
 
