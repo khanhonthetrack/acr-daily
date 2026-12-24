@@ -1,5 +1,6 @@
 // zh: the website's and the API's words (tools/i18n/extract.py check). English -> zh.
 export default {
+ "Stage swap on 25 December, 04:00 UTC: full Tossa for its demo, Neyte's Touquet pack for his three old stages. Rallies that open after it need the new ones.": "赛段更换，12 月 25 日 04:00 UTC：完整版 Tossa 取代演示版，Neyte 的 Touquet 包取代他原来的三个赛段。此后开放的拉力赛需要新版。",
  "Albert Palahí · 6 stages, 7.7 to 19.9 km · tarmac · Spain": "Albert Palahí · 6 个赛段，7.7 至 19.9 km · 柏油 · 西班牙",
  "The GI-682 between Tossa de Mar and Sant Feliu de Guíxols, from a LiDAR scan: a narrow road that twists along the Costa Brava cliffs, the sea on one side and rock on the other. The full version, free since Christmas 2026: the whole road both ways and four shorter stages. It takes the place of the demo. In the game it is under Costa Brava, in Free Practice and Rally Weekend. INSTALL downloads it from his Patreon (2.4 GB).": "Tossa de Mar 与 Sant Feliu de Guíxols 之间的 GI-682 公路，由 LiDAR 扫描制作：狭窄的道路沿布拉瓦海岸的悬崖蜿蜒，一侧是大海，一侧是岩壁。完整版，自 2026 年圣诞节起免费：全程往返双向，另有四个较短的赛段。它会取代演示版。在游戏中位于 Costa Brava 下，可用于 Free Practice 和 Rally Weekend。点击安装会从作者的 Patreon 下载（2.4 GB）。",
  "Albert Palahí · 11.8 km, both ways · tarmac · Czechia · beta": "Albert Palahí · 11.8 km，双向 · 柏油 · 捷克 · 测试版",
