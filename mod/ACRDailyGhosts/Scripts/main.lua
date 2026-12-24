@@ -1825,10 +1825,6 @@ local function sound_tick(c, id, t, dt)
     end
 end
 
--- The co-driver calling the followed car's notes on in-car and cockpit shots (the user, 22 Nov 2026: "when in cockpit or
--- in car we should be able to hear the copilot giving out notes"): the game's pacenotes follow the pawn its
--- PacenoteStateComponent names (OnPossessedPawnChanged: probed 22 Nov 2026), pointed at the ghost meanwhile, back at
--- your car otherwise.
 -- The car followed in its driver's own livery (the user, 22 Nov 2026: "we should be able to see THEIR LIVERY"). The game
 -- paints only the player's car (PlayerCustomization:ApplyLivery; aimed at a ghost it did nothing: probed 22 Nov 2026), so
 -- your car, out of sight while watching, is painted in it, and its finished paint (its meshes' materials) put on the
@@ -1849,8 +1845,8 @@ end
 -- reference doesn't keep a UObject alive), the game frees them, and SetMaterial with one CRASHED the game (null + 0x38
 -- in SetMaterial, the user's game 22 Nov 22:28 and 24 Nov 08:47, both as the car followed finished: WATCH off put the
 -- paint back). A painted ghost keeps that paint and is never kept for another driver (park: removed when it goes);
--- not removed here either: the game's pace notes may still point at it (notes_follow), and a removed car there is the
--- same kind of crash.
+-- not removed here either (the game's pace notes pointed at it then, before #174, and a removed car there was the same
+-- kind of crash).
 local function livery_restore()
     LIV.ghost, LIV.saved, LIV.copy_at = nil, nil, nil
 end
@@ -2113,38 +2109,12 @@ local function codriver_off(t)
     end
 end
 
-local NOTES = {on = nil}
-local function notes_follow(pc, me, actor)
-    local st = nil
-    pcall(function()
-        for _, x in ipairs(FindAllOf("PacenoteStateComponent") or {}) do
-            local n = x:GetFullName()
-            if n:find("PersistentLevel", 1, true) and not n:find("Default__", 1, true) then st = x end
-        end
-    end)
-    if not st then return end
-    local want = actor or me
-    local okc, cur = pcall(function() return st.Pawn end)
-    local same = okc and cur and cur:IsValid() and want and want:IsValid() and cur:GetAddress() == want:GetAddress()
-    if same then return end
-    local ok, e = pcall(function()
-        st:OnPossessedPawnChanged((okc and cur and cur:IsValid()) and cur or me, want)
-        st.Pawn = want
-    end)
-    if NOTES.on ~= (actor ~= nil) then
-        NOTES.on = actor ~= nil
-        log("watch: pace notes for %s: %s %s", actor and "the car followed" or "your car", ok and "ok" or "failed",
-            ok and "" or tostring(e))
-    end
-end
-
 function watch_off(pc, me)
     if W.hidden then                                     -- (your own car back in sight: see watch_tick)
         local h = W.hidden
         W.hidden, W.hidden_addr = nil, nil
         pcall(function() if h:IsValid() then h:SetActorHiddenInGame(false) end end)
     end
-    if NOTES.on then pcall(notes_follow, pc, me, nil) end
     if W.drv_car and W.drv_car.driver_hidden then
         pcall(driver_visible, W.drv_car, true)
         W.drv_car.driver_hidden = false
@@ -2551,7 +2521,6 @@ function W.free_tick(pc, me, t)
             pcall(driver_visible, W.drv_car, true, true)
             W.drv_car.codriver_hidden = false
         end
-        if NOTES.on then pcall(notes_follow, pc, me, nil) end
     end
     local loc, rot, fov = W.free.tick(pc, me, t, dt, h)
     cam:K2_SetActorLocationAndRotation({X = loc[1], Y = loc[2], Z = loc[3]}, rot, false, {}, false)
@@ -2821,13 +2790,9 @@ function watch_tick(pc, me, t)
     pcall(livery_tick, c, me, t)
     crumb("watch: damage")
     pcall(LOOK.tick, c)
-    if frame % 15 == 0 then
-        local inside = s.name == "cockpit" or s.name == "incar" or s.name == "seat"
-        crumb("watch: pace notes")
-        if not rawget(_G, "ACRDAILY_COPILOT") then          -- (COPILOT: the crew's co-driver reads them, not the game)
-            pcall(notes_follow, pc, me, inside and c.actor or nil)
-        end
-    end
+    -- (the game's pace notes are left on your own car: pointed at the car followed on the in-car shots (22 Nov 2026), they
+    -- were never heard on TV, and the hand-over, tried again every 15 frames after a search through every object, is
+    -- the likeliest cause of replays and TV stuttering on the interior cameras only: issue #174, 24 Dec 2026)
     -- the driver's own figure away on the cockpit shot (the camera is at their eyes: it showed the inside of their
     -- helmet, 22 Nov 2026); back on any other
     local no_driver = s.name == "cockpit"

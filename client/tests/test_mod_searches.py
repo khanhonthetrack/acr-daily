@@ -16,5 +16,15 @@ class Searches(unittest.TestCase):
         self.assertEqual(r.stdout.strip().splitlines()[-1:], ['ok'], r.stdout + r.stderr)
 
 
+class WatchPaceNotes(unittest.TestCase):
+    def test_the_game_pace_notes_not_handed_to_the_car_watched(self):
+        """(issue #174, 24 Dec 2026: replays and TV stuttered on the interior cameras only, where the game's pace notes were
+        handed to the car followed again and again after a search through every object; never heard on TV either)"""
+        with open(os.path.join(SCRIPTS, 'main.lua'), encoding='utf-8') as f:
+            src = f.read()
+        self.assertNotIn('OnPossessedPawnChanged', src)
+        self.assertNotIn('FindAllOf("PacenoteStateComponent")', src)
+
+
 if __name__ == '__main__':
     unittest.main()
