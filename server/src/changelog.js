@@ -77,6 +77,7 @@ export const CHANGELOG = [
   {
     version: '0.2.29', date: '2026-12-24', title: N_("RP24 Szuter, and smoother replays from inside the car"), photo: 'replay',
     changes: [
+      NOTE(N_("Merry Christmas from ACR Daily! Thank you for driving with us.")),
       NOTE(N_("Ghost cars are now ON for everyone: drivers on your stage show as cars in the game. Turn off: SETTINGS › Ghost cars. Sorry if you have to do it again :)")),
       NEW(N_("DOWNLOADS › TRACKS: RP24 Szuter by SKNN, Masuria gravel ending with Rally Poland 2024's Olecko stage. Rally Weekend and events too.")),
       FIX(N_("REPLAYS and TV: no more stutter on the cockpit, in-car and passenger cameras. The game's co-driver no longer tries to call the notes of the car you watch.")),
