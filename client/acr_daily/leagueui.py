@@ -2445,6 +2445,13 @@ class LeaguesUI:
             leagues.save_pending(q)
         threading.Thread(target=self.flush_leagues, daemon=True).start()
 
+    def _career_after(self, eid):
+        """A stage (or a DNF) of a career rally is with the server: CAREER's pages asked again (its stages done, the money)."""
+        ev = next((e for e in getattr(self, 'league_events', None) or [] if e.get('id') == eid), None)
+        cr = getattr(self, 'career', None)
+        if cr is not None and ev and ev.get('career'):
+            cr.refresh(force=True)
+
     def flush_leagues(self):
         """Send what waits, oldest first; stop at the first network failure (the order matters)."""
         if not self.s.get('token'):
@@ -2473,6 +2480,8 @@ class LeaguesUI:
                     else:
                         r = self.api.league_dnf(it['eventId'], it['no'], it['reason'], damage=it.get('damage'),
                                                 car_state=it.get('carState'), wreck=it.get('wreck'))
+                    if it['kind'] in ('stage', 'dnf'):
+                        _c().ui(self.root, self._career_after, it['eventId'])
                     if it['kind'] == 'start' and (r or {}).get('budget') is True:    # the team can't pay the entry
                         _c().ui(self.root, self._budget_refused, it['eventId'], r.get('reason') or '')
                     elif it['kind'] in ('start', 'begin', 'missed') and (r or {}).get('status') == 'dnf':   # a stage started again

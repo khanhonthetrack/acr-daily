@@ -83,6 +83,8 @@ class Career:
     # ---- the career
     def refresh(self, force=False):
         a = self.app
+        if force:
+            self._at = -1e9                      # (one on its way now may have been asked too early: once more after it)
         if self._fetching or (not force and time.monotonic() - self._at < REFRESH_S) or not a.api.configured:
             return
         self._at, self._fetching = time.monotonic(), True
@@ -210,6 +212,18 @@ class Career:
             return None
         ev_of = getattr(self.app, '_league_event', None)
         return ev_of(r['eventId']) if callable(ev_of) else None
+
+    @staticmethod
+    def run_of(mine, ev):
+        """My run of a career rally: the overview's (`mine`), or the RALLIES list's entry (`ev`) when that is further on. The
+        overview can be from before the stage just driven, the list has it at the finish line (osiek, 24 Dec 2026: the
+        Warm-Up finished, its page still at 7 / 8)."""
+        mine = mine or {}
+        e = (ev or {}).get('entry') or {}
+        done, was = e.get('done') or 0, mine.get('done') or 0
+        if done > was or (done == was and e.get('status') == 'finished' and mine.get('status') == 'running'):
+            return dict(mine, status=e.get('status'), done=done)
+        return mine
 
     def round_event(self):
         """This week's round as the RALLIES list has it (its budget, entry, DRIVE), or None."""

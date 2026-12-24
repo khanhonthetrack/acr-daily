@@ -409,6 +409,44 @@ class Preseason(unittest.TestCase):
         self.assertIn('P1', settled)
         self.assertIn('EARNED €17,000', settled)
 
+    def test_finished_shown_at_the_finish_line(self):
+        """osiek, 24 Dec 2026: the Warm-Up finished, its page still "7 / 8": the overview was from before SS8, the RALLIES
+        list had the finish already."""
+        d = load('preseason')
+        d['preseason']['me'] = dict(d['preseason']['me'], status='running', done=7)
+        ev = load('preseason-events')[0]
+
+        def words(**entry):
+            ev['entry'] = dict(ev['entry'], **entry)
+            return ' | '.join(texts(ig_career.page(Ig(d, sub='preseason', events=[ev]))))
+        self.assertIn('7 / 8', words(status='running', done=7))
+        w = words(status='finished', done=8)
+        self.assertNotIn('7 / 8', w)
+        self.assertNotIn('IN PROGRESS', w.upper())
+        self.assertIn('YOUR RESULT', w.upper())
+        # the overview the newer of the two (the list not read again yet): it stands
+        d['preseason']['me'].update(status='finished', done=8)
+        self.assertNotIn('IN PROGRESS', words(status='running', done=7).upper())
+
+    def test_asked_again_once_the_stage_is_sent(self):
+        from acr_daily import leagueui
+        asked = []
+        api = NS(configured=True, career=lambda: asked.append(1) or {'n': len(asked)})
+        app = Ig({}, api=api).app
+        app.league_events = [{'id': 943, 'career': {'preseason': True}}, {'id': 5}]
+        app.career.refresh()
+        app.career.refresh()
+        self.assertEqual(len(asked), 1, 'once a minute')
+        leagueui.LeaguesUI._career_after(app, 943)
+        self.assertEqual(len(asked), 2, 'a stage sent: at once')
+        leagueui.LeaguesUI._career_after(app, 5)
+        self.assertEqual(len(asked), 2, 'not for a league\'s rally')
+        app.career._fetching = True              # (one on its way, asked before the stage was in: again after it)
+        leagueui.LeaguesUI._career_after(app, 943)
+        app.career._fetching = False
+        app.career.refresh()
+        self.assertEqual(len(asked), 3)
+
     def test_the_lent_car_in_the_garage(self):
         d = load('preseason')
         lent = next(c for c in d['cars'] if c['source'] == 'preseason')

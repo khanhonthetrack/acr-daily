@@ -388,7 +388,8 @@ def preseason(ig, d, cr):
     ps = d.get('preseason') or {}
     if not ps:
         return empty(_('No preseason rally now.'))
-    mine = ps.get('me') or {}
+    ev = cr.preseason_event()
+    mine = cr.run_of(ps.get('me'), ev)
     status = mine.get('status')
     h = 340
     pic = picture(_turn(PAGE_PHOTOS['preseason'], 0), LEFT_W, h)
@@ -396,7 +397,6 @@ def preseason(ig, d, cr):
     open_ = ps.get('status') == 'open'
     chips = row(chip(_('PRESEASON'), bg=ACC), sp(8),
                 chip(_('OPEN NOW'), fg=BG, bg=GOOD) if open_ else chip(_('CLOSED') if ps.get('status') == 'closed' else _('SOON'), bg=PANEL2))
-    ev = cr.preseason_event()
     try:
         from . import ig_comp
         action = ig_comp.event_action(ig, ev, now) if ev and open_ else None
@@ -498,13 +498,13 @@ def _rally_card(ig, d, cr, w):
     pic = picture(rally_photo(d, shown.get('rally')), w, h)
     back = img(pic, w, h) if pic else size(box(None, bg=PANEL2), w=w, h=h)
     if rd:
-        mine = rd.get('me') or {}
+        ev = cr.round_event()
+        mine = cr.run_of(rd.get('me'), ev)
         pts = mine.get('points') or {}
         status = mine.get('status')
         label = _('SEASON FINALE') if rd.get('finale') else _('RALLY %d OF %d') % (rd.get('no') or 1, len(s.get('rallies') or []) or 5)
         chips = row(chip(label, bg=ACC), sp(8),
                     chip(_('OPEN NOW'), fg=BG, bg=GOOD) if rd.get('status') == 'open' else chip(_('CLOSED'), bg=PANEL2))
-        ev = cr.round_event()
         try:
             from . import ig_comp
             action = ig_comp.event_action(ig, ev, now) if ev else None
