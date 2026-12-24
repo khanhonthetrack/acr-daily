@@ -219,7 +219,8 @@ def event_figures(ev, now):
         else:
             out.append(('%d' % days, n_('DAY LEFT', 'DAYS LEFT', days)) if days >= 1 else
                        ('%d' % hours, n_('HOUR LEFT', 'HOURS LEFT', hours)) if hours >= 1 else ('<1', _('HOUR LEFT')))
-    out.append(('%d' % len(ev.get('stages') or ()), n_('STAGE', 'STAGES', len(ev.get('stages') or ()))))
+    n = len(ev.get('stages') or ()) - leagues.shakedown_of(ev)
+    out.append(('%d' % n, n_('STAGE', 'STAGES', n)))
     return out
 
 
@@ -239,7 +240,7 @@ def class_line(ev, me, k):
     cell = cells[k] if k < len(cells) else None
     if not row or not cell or not cell.get('clsPos') or not row.get('cls'):
         return None
-    return _('%s: P%d on SS%d · P%d in the class after it') % (row['cls'], cell['clsPos'], k + 1,
+    return _('%s: P%d on SS%d · P%d in the class after it') % (row['cls'], cell['clsPos'], leagues.ss_no(ev, k),
                                                               cell.get('clsCumPos') or cell['clsPos'])
 
 
@@ -334,8 +335,11 @@ class LeaguesUI:
 
     def _progress_text(self, ev, now):
         e = ev.get('entry') or {}
-        done = e.get('done', 0)
-        return _('SS%d of %d next%s · closes in %s') % (done + 1, len(ev['stages']),
+        done, sd = e.get('done', 0), leagues.shakedown_of(ev)
+        if done < sd:
+            return _('Shakedown next · closes in %s') % _left(ev['closes'] - now)
+        done -= sd
+        return _('SS%d of %d next%s · closes in %s') % (done + 1, len(ev['stages']) - sd,
                                                      ((' ' + _('· %s so far')) % fmt_ms(e.get('totalMs') or 0)) if done else '',
                                                      _left(ev['closes'] - now))
 
@@ -600,7 +604,7 @@ class LeaguesUI:
                          'lines': [('%s · %s%s' % (self._event_of(ev), (_('In progress ·') + ' ') if status == 'running' else '', txt),
                                     'good' if status == 'running' else 'muted')]})
             return
-        km = sum(s.get('lengthM') or 0 for s in ev['stages']) / 1000
+        km = sum(s.get('lengthM') or 0 for s in ev['stages'] if not s.get('shakedown')) / 1000
         secret = hidden_text(ev)                          # (a hidden event not driven yet: server src/hidden.js)
         if ev.get('locked'):
             secret = _('Private: enter its code to drive it. Ask its maker for it.')
@@ -623,8 +627,8 @@ class LeaguesUI:
         legs = leagues.legs(ev)                           # (a long event: driven in legs in the game, leagues.py)
         if len(legs) > 1 and not secret and status != 'running':
             secret = _('In the game: %d legs (%s), each set up by CONTINUE when the one before is done.') % (
-                len(legs), ', '.join('SS%d-SS%d' % (a + 1, b) if b - a > 1 else 'SS%d' % b for a, b in legs))
-        tile.render({'active': True, 'lock': ('%d SS' % len(ev['stages']), i18n.data(ev.get('rally') or '').upper()),
+                len(legs), leagues.legs_text(ev, legs))
+        tile.render({'active': True, 'lock': ('%d SS' % (len(ev['stages']) - leagues.shakedown_of(ev)), i18n.data(ev.get('rally') or '').upper()),
                      **self._event_photo(ev), 'bottom': True, 'figures': event_figures(ev, now),
                      'chips': [_('STAGES HIDDEN') if ev.get('lengthM') is None else '%.1f KM' % km,
                                n_('%d DAY', '%d DAYS', ev['days']) % ev['days']] +
@@ -719,10 +723,10 @@ class LeaguesUI:
         if ev and not (self.league_run and not self.league_run.get('over')):
             self._follow(ev, car)
             if getattr(self, 'ingame_app', None) is not None:     # (its CONTINUE takes the game there itself)
-                self.sub_l.configure(text=_('Following %s: SS%d next.') % (ev['name'], ev['entry'].get('done', 0) + 1))
+                self._league_say(_('Following %s: SS%d next.') % (ev['name'], leagues.ss_no(ev, ev['entry'].get('done', 0))))
                 return
-            self.sub_l.configure(text=_('Following %s: SS%d next. In the game: Racing › Rally › Rally Weekend › RESUME.')
-                                 % (ev['name'], ev['entry'].get('done', 0) + 1))
+            self._league_say(_('Following %s: SS%d next. In the game: Racing › Rally › Rally Weekend › RESUME.')
+                             % (ev['name'], leagues.ss_no(ev, ev['entry'].get('done', 0))))
 
     def _fill_routes(self, ev):
         """The routes already fetched into the event's stages. -> True when every stage has one. (A stage ACR Remixer
@@ -1047,7 +1051,7 @@ class LeaguesUI:
         rejoin = sr is not None and entry.get('status') == 'running' and entry.get('done') == sr
         if rejoin and not saveslot.game_running():
             messagebox.showinfo('ACR Daily', _('Superrally: open Assetto Corsa Rally (to its main menu, with the ACR Daily mod), '
-                                               'then CONTINUE: %s goes on from SS%d\'s Service Park.') % (ev['name'], sr + 1))
+                                               'then CONTINUE: %s goes on from SS%d\'s Service Park.') % (ev['name'], leagues.ss_no(ev, sr)))
             return
         if saveslot.game_running():
             # the game is open: if its rally is already this event's, follow it from here without a restart
@@ -1065,7 +1069,7 @@ class LeaguesUI:
                 return
             if rejoin:                             # (a superrally only goes on from its park: leagues.recover)
                 messagebox.showinfo('ACR Daily', _('Superrally: go to the game\'s main menu (the ACR Daily mod running), then '
-                                                   'CONTINUE: %s goes on from SS%d\'s Service Park.') % (ev['name'], sr + 1))
+                                                   'CONTINUE: %s goes on from SS%d\'s Service Park.') % (ev['name'], leagues.ss_no(ev, sr)))
                 return
             # (a leg of the event in the game, all of it driven: not resumed, the next leg set up below: legs())
             if state == 'this' and p['done'] == done and not changed and not leagues.is_parked(ev['id']) and \
@@ -1074,17 +1078,17 @@ class LeaguesUI:
                     return
                 self._follow(ev, car)
                 if getattr(self, 'ingame_app', None) is not None:     # (0.2: back to it by CONTINUE, never by hand)
-                    self.sub_l.configure(text=_('Following %s: SS%d next. Go to the game\'s main menu, then CONTINUE.')
-                                         % (ev['name'], done + 1))
+                    self._league_say(_('Following %s: SS%d next. Go to the game\'s main menu, then CONTINUE.')
+                                     % (ev['name'], leagues.ss_no(ev, done)))
                 else:
-                    self.sub_l.configure(text=_('Following %s: SS%d next. In the game: Racing › Rally › Rally Weekend › '
-                                                'RESUME.') % (ev['name'], done + 1))
+                    self._league_say(_('Following %s: SS%d next. In the game: Racing › Rally › Rally Weekend › '
+                                       'RESUME.') % (ev['name'], leagues.ss_no(ev, done)))
                 return
             if self._league_drive_in_game(ev, car, b if state is not None else None):
                 return
             if not messagebox.askyesno('ACR Daily', _('Assetto Corsa Rally is running.\n\nACR Daily will close it, set up '
                                        '%s (%s, %d stages) and start it again. This takes about a minute.\n\nGo?')
-                                       % (ev['name'], ev['rally'], len(ev['stages']))):
+                                       % (ev['name'], ev['rally'], len(ev['stages']) - leagues.shakedown_of(ev))):
                 return
             self._restart_into_league(ev, car)
             return
@@ -1153,7 +1157,7 @@ class LeaguesUI:
             if run is not None and run.get('ev') is ev:   # (its stages judged on the stage as the game runs it)
                 run['ingame'] = {'setup': setup, 'first': rec['start']}
             self.sub_l.configure(text=_('%s: on from SS%d with your car as it finished SS%d.') % (
-                ev['name'], rec['start'] + 1, rec['start']))
+                ev['name'], leagues.ss_no(ev, rec['start']), leagues.ss_no(ev, rec['start'] - 1)))
         self.sub_l.configure(text=_('Setting up %s in the game...') % ev['name'])
         self.ingame_drive(setup, ok, ev['name'], lambda: self._restart_into_league(ev, car))
         return True
@@ -1181,7 +1185,7 @@ class LeaguesUI:
             run = self.league_run
             if run is not None and run.get('ev') is ev:   # (its stages judged on the stage as the game runs it)
                 run['ingame'] = {'setup': setup, 'first': first}
-            self.sub_l.configure(text=_('%s: SS%d next.') % (ev['name'], done + 1))
+            self._league_say(_('%s: SS%d next.') % (ev['name'], leagues.ss_no(ev, done)))
 
         def old_way():                               # (why it couldn't be done kept in front: ingame_drive's fail)
             # (no "RESUME it in the game's menus": a stage got to by hand doesn't count, set_up_here)
@@ -1209,6 +1213,9 @@ class LeaguesUI:
             return False
         try:
             action, _details = leagues.plan(ev, b, self.league_events)
+            if action == 'missed' and (ev.get('entry') or {}).get('done', 0) < leagues.shakedown_of(ev):
+                self._league_missed(ev, 1)             # (the shakedown driven without the app: on to SS1)
+                action, _details = leagues.plan(ev, b, self.league_events)
             if action not in ('setup', 'next-leg'):
                 return False
             entry = ev.get('entry') or {}
@@ -1309,8 +1316,7 @@ class LeaguesUI:
                 other = details
                 ask = (self._own_text(other, ev['name']) if action == 'park-own' else
                        _('The game holds your rally for %s (%d of %d stages done).\n\nACR Daily will set it aside and put '
-                       'it back when you click CONTINUE on it.') % (other['name'], (other.get('entry') or {}).get('done', 0),
-                                                                   len(other['stages'])))
+                       'it back when you click CONTINUE on it.') % (other['name'], *self._stages_done(other)))
                 if not messagebox.askyesno('ACR Daily', ask + ('\n\n' + _('Go on?'))):
                     return
                 b = leagues.apply_plan(ev, car, action, details, b)   # (it waits in its own file; the save is written once)
@@ -1336,7 +1342,11 @@ class LeaguesUI:
                 leagues.forget_own(details)
                 self._render_strip()
             if action == 'missed':
+                shaken = (ev.get('entry') or {}).get('done', 0) < leagues.shakedown_of(ev)
                 if not self._league_missed(ev, details):
+                    return
+                if shaken:                             # (the shakedown: over, SS1 set up in its place)
+                    self._league_setup_and_launch(ev, car)
                     return
         except leagues.Gone as g:
             why = g.args[0] if g.args else str(g)
@@ -1351,15 +1361,15 @@ class LeaguesUI:
             path = (_('In the game: any key › E (Racing) › Rally › Rally Weekend › START RALLY › J (automatic tyres) › '
                     'CONFIRM AND START RALLY › Start Stage. Everything is set up.'))
         else:
-            path = _('In the game: Racing › Rally › Rally Weekend › RESUME, then Start Stage (SS%d).') % ((details or 0) + 1 if
-                                                                                                  action == 'resume' else
-                                                                                                  (ev.get('entry') or {}).get('done', 0) + 1)
+            path = leagues.named(_('In the game: Racing › Rally › Rally Weekend › RESUME, then Start Stage (SS%d).') % leagues.ss_no(
+                ev, (details or 0) if action == 'resume' else (ev.get('entry') or {}).get('done', 0)))
         done = (ev.get('entry') or {}).get('done', 0)
         back = leagues.rally_from(ev, action, details, done)
         if (ev.get('entry') or {}).get('status') == 'running' and back < done:
             # the game took its rally back (quit away from a service park, a crash): the counted stages again
-            path += ' ' + self._again_text(back, done)
-            messagebox.showinfo('ACR Daily', self._again_text(back, done) + '\n\n' + STOP_HINT)
+            sd = leagues.shakedown_of(ev)
+            path += ' ' + self._again_text(back - sd, done - sd)
+            messagebox.showinfo('ACR Daily', self._again_text(back - sd, done - sd) + '\n\n' + STOP_HINT)
         self.sub_l.configure(text=(_('Starting the game...') + ' ') + path)
         try:
             saveslot.launch_game(set_up=True)
@@ -1378,11 +1388,17 @@ class LeaguesUI:
         done, n = e.get('done', 0), len(ev['stages'])
         for k in range(done, upto):
             self._league_send({'kind': 'missed', 'eventId': ev['id'], 'no': k,
-                               'reason': said('SS%d was driven without ACR Daily watching', k + 1)})
+                               'reason': said('SS%d was driven without ACR Daily watching', leagues.ss_no(ev, k))
+                               if leagues.ss_no(ev, k) else said('the shakedown was driven without ACR Daily watching')})
         e['done'] = upto
         if upto >= n:
             e['status'] = 'finished'
         self._render_leagues()
+        sd = leagues.shakedown_of(ev)
+        if done < sd:
+            self._league_say(_('The shakedown was driven without ACR Daily watching. It counts for nothing: SS1 is next.'))
+            return True
+        done, upto, n = done - sd, upto - sd, n - sd
         minutes = (ev.get('rules') or {}).get('retire') or 0
         which = 'SS%d' % upto if upto - done == 1 else 'SS%d–SS%d' % (done + 1, upto)
         messagebox.showinfo('ACR Daily', _('%s was driven without ACR Daily watching, so it counts as retired: the slowest '
@@ -1430,10 +1446,19 @@ class LeaguesUI:
             return None
 
     @staticmethod
+    def _stages_done(ev):
+        """(stages done, of how many): the shakedown not one of them."""
+        sd = leagues.shakedown_of(ev)
+        return max(0, (ev.get('entry') or {}).get('done', 0) - sd), len(ev['stages']) - sd
+
+    def _league_say(self, text):
+        """A line under the app's status about a stage of an event (the shakedown by its name: leagues.named)."""
+        self.sub_l.configure(text=leagues.named(text))
+
+    @staticmethod
     def _set_aside_text(ev):
-        e = ev.get('entry') or {}
         return (_('Your rally %s is in progress (%d of %d stages).\n\nIt will be set aside for the daily. Nothing is '
-                'lost: CONTINUE on the event puts it back.') % (ev['name'], e.get('done', 0), len(ev['stages'])))
+                'lost: CONTINUE on the event puts it back.') % (ev['name'], *LeaguesUI._stages_done(ev)))
 
     @staticmethod
     def _own_text(info, what=_('the daily')):
@@ -1591,7 +1616,7 @@ class LeaguesUI:
                 if hasattr(self, '_replay_tag'):   # (its replay, followed by the server: a proof of its finish)
                     st = (run['ev'].get('stages') or [{}] * (run['no'] + 1))[run['no']] or {}
                     self._replay_tag('event', 'event:%d:%d' % (run['ev']['id'], run['no']),
-                                     '%s · SS%d' % (run['ev'].get('name') or '', run['no'] + 1), not run.get('ignore'),
+                                     '%s · %s' % (run['ev'].get('name') or '', leagues.ss_name(run['ev'], run['no'])), not run.get('ignore'),
                                      stageId=st.get('stageId'), carId=(run.get('car') or {}).get('id'),
                                      weather=st.get('weatherGame'), startSeconds=st.get('startSeconds'))
             elif e == 'finished':
@@ -1641,7 +1666,7 @@ class LeaguesUI:
         run['no'] = s['k']                         # (the DNF on the stage restarted)
         run['wreck'] = None                        # (after its finish: the car as the line had it stands, not the reset one)
         waiting.note('%s: SS%d started again after its time was sent: DNF' % (run['ev'].get('name'), s['k'] + 1))
-        self._league_failed(run, said("SS%d restarted after its finish: a restart doesn't count, the entry ends", s['k'] + 1))
+        self._league_failed(run, said("SS%d restarted after its finish: a restart doesn't count, the entry ends", leagues.ss_no(run['ev'], s['k'])))
         return True
 
     # -------------------------------------------------------------- live splits (the event's rules.splits)
@@ -1765,6 +1790,7 @@ class LeaguesUI:
         run['missed'] = None
         run['again'] = False
         changed, again = [], False
+        first = leagues.opens_rally(ev, k) or not ev.get('entry')   # (nothing that counts driven yet: a run can be made again)
         p = state = err = None                     # (the save's rally, as read: for _league_report_ignored too)
         ig = run.get('ingame')                     # (its leg set up in the running game: ingamedrive.py)
         live = setup_live = ingamedrive.live_setup() if ig else None
@@ -1807,7 +1833,7 @@ class LeaguesUI:
         live_said = self.settings_judged(ev.get('rules')) or []
         changed = changed + [x for x in live_said if x not in changed]
         live = ev.get('kind') == 'live'
-        if live and not again and read and (not ok or changed and (k == 0 or not ev.get('entry'))):
+        if live and not again and read and (not ok or changed and first):
             # a ranked rally: every start on its stages counts (nobody prepares them): outside its Rally Weekend, or with
             # its settings changed in the game, a DNF, not a run that just doesn't count (liverallyui.py)
             self._lr_out(ev, k, said('SS%d driven outside the session\'s Rally Weekend', k + 1) if not ok else
@@ -1822,9 +1848,10 @@ class LeaguesUI:
                               'entry': bool(ev.get('entry'))}
         if again:                                 # the game took its rally back: a counted stage driven again
             run['again'] = True
-            run['ignore'] = _('SS%d counted already: driven again it changes nothing. Go on to SS%d') % (p['done'] + 1, k + 1)
-            run['ignore_short'] = _('SS%d counted already') % (p['done'] + 1)
-            self.sub_l.configure(text=_('SS%d: %s.') % (k + 1, run['ignore']))
+            run['ignore'] = _('SS%d counted already: driven again it changes nothing. Go on to SS%d') % (
+                leagues.ss_no(ev, p['done']), leagues.ss_no(ev, k))
+            run['ignore_short'] = _('SS%d counted already') % leagues.ss_no(ev, p['done'])
+            self._league_say(_('SS%d: %s.') % (leagues.ss_no(ev, k), run['ignore']))
             return
         if not live and self.set_up_here() is False:
             # the game not taken here by ACR DAILY (its rally resumed or set up by hand in the game's menus): nothing
@@ -1833,16 +1860,16 @@ class LeaguesUI:
                               'CONTINUE on the event in ACR DAILY')
             run['ignore_short'] = _('not started from ACR DAILY')
             run['ignore_kind'] = run['ignore_code'] = 'here'   # (its button then reads CONTINUE, not DRIVE AGAIN: ig_comp)
-            self.sub_l.configure(text=_('SS%d: %s.') % (k + 1, run['ignore']))
+            self._league_say(_('SS%d: %s.') % (leagues.ss_no(ev, k), run['ignore']))
             return
         if not ok and k and leagues.leg_starts(ev, k):
             # a long event's next leg not set up in the game yet (its rally: the leg before, or none)
             leg = leagues.leg_of(ev, k) + 1
             run['ignore'] = _('SS%d starts leg %d of the rally: this run does not count. Click CONTINUE on the event: ACR '
-                              'Daily sets leg %d up in the game') % (k + 1, leg, leg)
+                              'Daily sets leg %d up in the game') % (leagues.ss_no(ev, k), leg, leg)
             run['ignore_short'] = _('leg %d not set up yet') % leg
             run['ignore_code'] = 'leg'
-            self.sub_l.configure(text=_('SS%d: %s') % (k + 1, run['ignore']))
+            self._league_say(_('SS%d: %s') % (leagues.ss_no(ev, k), run['ignore']))
             return
         if not ok:
             run['ignore'] = (_('not in the event\'s rally: this run does not count. Click DRIVE AGAIN on the event')
@@ -1851,23 +1878,23 @@ class LeaguesUI:
                                'Rally Weekend › Resume)'))
             run['ignore_short'] = _('not the event\'s rally')
             run['ignore_code'] = 'rally'
-            self.sub_l.configure(text=_('SS%d: %s') % (k + 1, run['ignore']))
+            self._league_say(_('SS%d: %s') % (leagues.ss_no(ev, k), run['ignore']))
             return
-        if changed and (k == 0 or not ev.get('entry')) and all(x in leagues.AID_NAMES.values() for x in changed):
+        if changed and first and all(x in leagues.AID_NAMES.values() for x in changed):
             # driving aids on that the event forbids (the player's own settings: DRIVE can't set them)
             run['ignore'] = (_("driving aids not allowed in this event (%s): this run does not count. Switch them off in "
                                "the game's Driving Assists") % ', '.join(_(x) for x in changed))
             run['ignore_short'] = _('driving aids not allowed')
             run['ignore_code'] = 'aids'
-            self.sub_l.configure(text=_('SS%d: %s.') % (k + 1, run['ignore']))
+            self._league_say(_('SS%d: %s.') % (leagues.ss_no(ev, k), run['ignore']))
             return
-        if changed and (k == 0 or not ev.get('entry')):
+        if changed and first:
             # changed in the game's menus before the rally started: nothing counts yet, set it up again
             run['ignore'] = (_('the event\'s %s changed in the game\'s menus: this run does not count. Click DRIVE AGAIN on '
                              'the event: ACR Daily sets it up afresh') % ', '.join(_(x) for x in changed))
             run['ignore_short'] = _('%s changed in the game') % ', '.join(_(x) for x in changed)
             run['ignore_code'] = 'settings'
-            self.sub_l.configure(text=_('SS%d: %s.') % (k + 1, run['ignore']))
+            self._league_say(_('SS%d: %s.') % (leagues.ss_no(ev, k), run['ignore']))
             return
         if changed:                                # the rally ran with other settings: the entry ends
             self._league_failed(run, said('the event\'s %s changed in the game', ', '.join(changed)))
@@ -1886,7 +1913,11 @@ class LeaguesUI:
                 self._league_send(run.pop('repairs'))
         else:
             self._league_send(dict({'kind': 'begin', 'eventId': ev['id'], 'no': k, 'at': at}, **live))
-        self.sub_l.configure(text=_('%s · SS%d of %d LIVE') % (ev['name'], k + 1, len(ev['stages'])))
+        if leagues.ss_no(ev, k):
+            self.sub_l.configure(text=_('%s · SS%d of %d LIVE') % (ev['name'], leagues.ss_no(ev, k),
+                                                                  len(ev['stages']) - leagues.shakedown_of(ev)))
+        else:
+            self.sub_l.configure(text=_('%s · Shakedown LIVE') % ev['name'])
 
     def _league_finished(self, run):
         if run['ignore']:
@@ -1942,11 +1973,12 @@ class LeaguesUI:
                          'carId': run['car']['id'], 'result': r, 'until': w['until'],
                          'known': leagues.known_to_json(run['known']) if run['known'] is not None else None,
                          'event': {'name': ev['name'], 'rules': ev.get('rules'),
-                                   'stages': [{x: s.get(x) for x in ('stageId', 'weatherGame', 'startSeconds', 'day', 'service')}
+                                   'stages': [{x: s.get(x) for x in ('stageId', 'weatherGame', 'startSeconds', 'day', 'service',
+                                                               'leg', 'shakedown') if x in s or x not in ('leg', 'shakedown')}
                                               for s in ev['stages']]}})
         except (OSError, TypeError, ValueError):
             pass
-        self.sub_l.configure(text=_('SS%d finished. %s') % (k + 1, waiting.HINT))
+        self._league_say(_('SS%d finished. %s') % (leagues.ss_no(ev, k), waiting.HINT))
         self.root.after(OFFICIAL_CHECK_MS, self._league_check_official)
 
     def _league_wait_step(self, b, w, ev, stage_id, car_id, known):
@@ -2149,8 +2181,9 @@ class LeaguesUI:
         """League stages left waiting for the game's official result when the app last closed: looked for again."""
         if self._league_restored:
             x = self._league_restored[0]
-            self.sub_l.configure(text=_('%s: SS%d is still waiting for the game\'s official time: looking for it in the '
-                                      'game\'s save. %s') % (x['event'].get('name') or _('League event'), x['no'] + 1, waiting.HINT))
+            self._league_say(_('%s: SS%d is still waiting for the game\'s official time: looking for it in the '
+                               'game\'s save. %s') % (x['event'].get('name') or _('League event'),
+                                                     leagues.ss_no(x['event'], x['no']), waiting.HINT))
             self._restored_watch = saveslot.SaveWatch()
             self.root.after(OFFICIAL_CHECK_MS, self._league_check_restored)
 
@@ -2169,8 +2202,8 @@ class LeaguesUI:
             name, k = x['event'].get('name') or _('League event'), x['no']
             if out[0] == 'stage':
                 t, p = self._league_send_stage(x['eventId'], k, x['result'], out[1])
-                self.sub_l.configure(text=_('%s · SS%d: %s + %d s (official), sent. CONTINUE on the event goes on from '
-                                          'there.') % (name, k + 1, fmt_ms(t), round(p / 1000)))
+                self._league_say(_('%s · SS%d: %s + %d s (official), sent. CONTINUE on the event goes on from '
+                                   'there.') % (name, leagues.ss_no(x['event'], k), fmt_ms(t), round(p / 1000)))
             else:
                 dnf = {'kind': 'dnf', 'eventId': x['eventId'], 'no': k, 'reason': out[1]}
                 if isinstance((x.get('result') or {}).get('damage'), dict):
@@ -2178,7 +2211,10 @@ class LeaguesUI:
                 if isinstance((x.get('result') or {}).get('carState'), str):
                     dnf['carState'] = x['result']['carState']
                 self._league_send(dnf)
-                self.sub_l.configure(text=_('%s: DNF on SS%d (%s).') % (name, k + 1, local(out[1])))
+                if leagues.ss_no(x['event'], k):
+                    self.sub_l.configure(text=_('%s: DNF on SS%d (%s).') % (name, leagues.ss_no(x['event'], k), local(out[1])))
+                else:                                    # (the shakedown: on to SS1, no DNF of the rally)
+                    self.sub_l.configure(text=self._shaken_text(name, local(out[1])))
                 if x.get('lost'):
                     self._league_game_log(x['eventId'], name, k, x['stageId'], x['carId'], x, out[1])
         if self._league_restored:
@@ -2207,14 +2243,20 @@ class LeaguesUI:
         ev, k, r = run['ev'], run['no'], run['wait']['result']
         run['wait'] = None
         time_ms, pen_ms = self._league_send_stage(ev['id'], k, r, o)
-        self._notify(True, _('Official time saved'), '%s · SS%d: %s' % (ev['name'], k + 1, fmt_ms(time_ms + pen_ms)))
+        self._notify(True, _('Official time saved'), '%s · %s: %s' % (ev['name'], leagues.ss_name(ev, k), fmt_ms(time_ms + pen_ms)))
+        if k < leagues.shakedown_of(ev):
+            self._league_shaken(run, k, r, _('%s: shakedown done in %s. It counts for nothing. Next: SS1 %s with a fresh car: '
+                                             'click CONTINUE on the event.') % (
+                ev['name'], fmt_ms(time_ms + pen_ms), ev['stages'][k + 1]['name']))
+            return
+        no = leagues.ss_no(ev, k)
         # a comment on the stage, for whoever runs the event: its card pops up (commentui.py; sent after the stage's result)
-        self.offer_comment('event:%d/%d' % (ev['id'], k), '%s · SS%d · %s' % (ev['name'], k + 1, fmt_ms(time_ms + pen_ms)),
-                           ev.get('kind') or 'league', 'SS%d' % (k + 1), title=_('SS%d FINISHED') % (k + 1),
+        self.offer_comment('event:%d/%d' % (ev['id'], k), '%s · SS%d · %s' % (ev['name'], no, fmt_ms(time_ms + pen_ms)),
+                           ev.get('kind') or 'league', 'SS%d' % no, title=_('SS%d FINISHED') % no,
                            mode=ev.get('commentsMode'))
         # (several classes, split by class: my place in mine, on the stage and after it; not when one table, #119)
         if len(ev.get('carClasses') or ()) > 1 and ev.get('byClass') is not False:
-            self._league_class_after(ev, k, '%s · SS%d · %s' % (ev['name'], k + 1, fmt_ms(time_ms + pen_ms)))
+            self._league_class_after(ev, k, '%s · SS%d · %s' % (ev['name'], no, fmt_ms(time_ms + pen_ms)))
         e = ev['entry'] = ev.get('entry') or {'status': 'running', 'done': 0, 'totalMs': 0}
         e['done'], e['totalMs'] = k + 1, (e.get('totalMs') or 0) + time_ms + pen_ms
         n = len(ev['stages'])
@@ -2223,7 +2265,7 @@ class LeaguesUI:
             run['over'] = True
             self.drive_target = 'daily'
             self.sub_l.configure(text=_('%s finished: %s (SS%d: %s + %d s). Well driven!') % (
-                ev['name'], fmt_ms(e['totalMs']), k + 1, fmt_ms(time_ms), round(pen_ms / 1000)))
+                ev['name'], fmt_ms(e['totalMs']), no, fmt_ms(time_ms), round(pen_ms / 1000)))
         else:
             run['no'] = k + 1
             run['judge'] = Judge(leagues.stage_ch(ev, k + 1, run['car']))
@@ -2236,16 +2278,16 @@ class LeaguesUI:
                 run['new_leg'] = leg
                 self.sub_l.configure(text=_('SS%d: %s + %d s (official). Leg %d of the rally is done. Next: SS%d %s, in leg '
                                             '%d: click CONTINUE on the event, ACR Daily sets it up in the game.')
-                                     % (k + 1, fmt_ms(time_ms), round(pen_ms / 1000), leg - 1, k + 2,
+                                     % (no, fmt_ms(time_ms), round(pen_ms / 1000), leg - 1, no + 1,
                                         ev['stages'][k + 1]['name'], leg))
             elif getattr(self, 'ingame_app', None) is not None:   # (0.2: back to it by CONTINUE here, never by hand)
                 self.sub_l.configure(text=_('SS%d: %s + %d s (official). Next: SS%d %s. NEXT STAGE in the game, or stop '
                                             'and come back before the event closes: CONTINUE on the event.') % (
-                                                k + 1, fmt_ms(time_ms), round(pen_ms / 1000), k + 2, ev['stages'][k + 1]['name']))
+                                                no, fmt_ms(time_ms), round(pen_ms / 1000), no + 1, ev['stages'][k + 1]['name']))
             else:
                 self.sub_l.configure(text=_('SS%d: %s + %d s (official). Next: SS%d %s. Go on in the game, or stop and come '
                                             'back before the event closes (Rally Weekend › Resume).') % (
-                                                k + 1, fmt_ms(time_ms), round(pen_ms / 1000), k + 2, ev['stages'][k + 1]['name'])
+                                                no, fmt_ms(time_ms), round(pen_ms / 1000), no + 1, ev['stages'][k + 1]['name'])
                                      + ' ' + STOP_HINT)
         self._render_leagues()
 
@@ -2274,7 +2316,7 @@ class LeaguesUI:
 
         def said_it(line):
             self.offer_comment('event:%d/%d' % (ev['id'], k), '%s · %s' % (what, line), ev.get('kind') or 'league',
-                               'SS%d' % (k + 1), title=_('SS%d FINISHED') % (k + 1), mode=ev.get('commentsMode'))
+                               'SS%d' % leagues.ss_no(ev, k), title=_('SS%d FINISHED') % leagues.ss_no(ev, k), mode=ev.get('commentsMode'))
             cur = self.sub_l.cget('text') if hasattr(self, 'sub_l') else ''
             if line not in cur:
                 self.sub_l.configure(text=('%s  ·  %s' % (cur, line)) if cur else line)
@@ -2299,17 +2341,44 @@ class LeaguesUI:
             self._league_rearm(run)
             self.sub_l.configure(text=_('Not started: %s') % local(reason))
             return
+        if run['no'] < leagues.shakedown_of(run['ev']):   # (the shakedown: nothing ends, SS1 is next)
+            self._league_send({'kind': 'dnf', 'eventId': run['ev']['id'], 'no': run['no'], 'reason': reason})
+            text = self._shaken_text(run['ev']['name'], local(reason))
+            self._notify(False, _('Shakedown over'), text)
+            self._league_shaken(run, run['no'], (run.get('wait') or {}).get('result') or run['judge'].result or {}, text)
+            return
         res = (run.get('wait') or {}).get('result') or {}
         self._league_dnf_entry(run['ev'], reason, run['no'], damage=res.get('damage'), car_state=res.get('carState'),
                                wreck=run.get('wreck'))
-        self._notify(False, _('DNF'), '%s · SS%d: %s' % (run['ev']['name'], run['no'] + 1, local(reason)))
+        no = leagues.ss_no(run['ev'], run['no'])
+        self._notify(False, _('DNF'), '%s · SS%d: %s' % (run['ev']['name'], no, local(reason)))
         ev = run['ev']                              # a comment on the stage it ended on (commentui.py)
-        self.offer_comment('event:%d/%d' % (ev['id'], run['no']), '%s · SS%d · %s' % (ev['name'], run['no'] + 1, _('DNF')),
-                           ev.get('kind') or 'league', 'SS%d' % (run['no'] + 1), title='SS%d %s' % (run['no'] + 1, _('DNF')),
+        self.offer_comment('event:%d/%d' % (ev['id'], run['no']), '%s · SS%d · %s' % (ev['name'], no, _('DNF')),
+                           ev.get('kind') or 'league', 'SS%d' % (no), title='SS%d %s' % (no, _('DNF')),
                            mode=ev.get('commentsMode'))
         run['over'] = True
         self.drive_target = 'daily'
-        self.sub_l.configure(text=_('%s: DNF on SS%d (%s).') % (run['ev']['name'], run['no'] + 1, local(reason)))
+        self.sub_l.configure(text=_('%s: DNF on SS%d (%s).') % (run['ev']['name'], no, local(reason)))
+
+    @staticmethod
+    def _shaken_text(name, why):
+        return _('%s: shakedown over (%s). It counts for nothing. Next: SS1 with a fresh car: click CONTINUE on the event.') % (
+            name, why)
+
+    def _league_shaken(self, run, k, r, text):
+        """The shakedown behind the driver, finished or not (the server has been told): the entry goes on to SS1, which
+        CONTINUE sets up in the game as a rally of its own (leagues.legs)."""
+        ev = run['ev']
+        e = ev['entry'] = ev.get('entry') or {'status': 'running', 'done': 0, 'totalMs': 0}
+        e['done'] = max(k + 1, e.get('done', 0))
+        run['wait'] = run['wreck'] = None
+        run['no'] = k + 1
+        run['judge'] = Judge(leagues.stage_ch(ev, k + 1, run['car']))
+        run['sent'] = {'k': k, 'track': ev['stages'][k].get('track'), 'clock': r.get('clockMs') or 0,
+                       'next': ev['stages'][k + 1].get('track'), 'legEnd': True}
+        run['new_leg'] = leagues.leg_of(ev, k + 1) + 1
+        self.sub_l.configure(text=text)
+        self._render_leagues()
 
     def _league_server_dnf(self, eid, reason):
         """The server ended the entry (a stage started a second time): stop following the event."""
@@ -2471,7 +2540,7 @@ class LeaguesUI:
         if problems:
             # (a ranked session: any start counts; a later stage of a started entry: the rally ran with them, the entry
             # ends; else the run just doesn't count: _league_started)
-            dnf = ev.get('kind') == 'live' or (run.get('no', 0) > 0 and bool(ev.get('entry')))
+            dnf = ev.get('kind') == 'live' or (not leagues.opens_rally(ev, run.get('no', 0)) and bool(ev.get('entry')))
             return self.problems_alert(problems, self.check_rows(ev.get('rules')), dnf=dnf)
         if ev.get('kind') == 'live':
             return None
@@ -2487,7 +2556,10 @@ class LeaguesUI:
         ev, k, j = run['ev'], run['no'], run['judge']
         n = len(ev['stages'])
         st = ev['stages'][min(k, n - 1)]
-        stage = 'SS%d/%d · %s' % (min(k, n - 1) + 1, n, st['name'].upper())
+        sd = leagues.shakedown_of(ev)
+        no = min(k, n - 1) + 1 - sd                # (its number: 0 the shakedown)
+        stage = ('SS%d/%d · %s' % (no, n - sd, st['name'].upper()) if no else
+                 '%s · %s' % (_('SHAKEDOWN'), st['name'].upper()))
         if self.drive_target != 'league':
             # an event just over (a DNF, or finished): its result stays on screen while the game is still on its stage
             if not (run.get('over') and f is not None and f.track and j._right(f)):
@@ -2532,28 +2604,33 @@ class LeaguesUI:
             if problems:
                 return (j.message, '', ('ready_off', stage, 0, 0) + self.problems_line(problems))
             return (j.message, '', ('ready', stage, 0, 0, c.COUNTS_LINE, c.SLOW))
+        if run.get('new_leg') and sd and leagues.opens_rally(ev, k):   # (the shakedown over: SS1 to set up)
+            return (_('%s: SS%d %s next · CONTINUE on the event') % (ev['name'], no, st['name']), '',
+                    ('standby', stage, 0, 0, _('Next: SS%d · CONTINUE on the event') % no, c.SOFT))
         if run.get('new_leg'):                     # a long event's next leg, not set up in the game yet
-            return (_('%s: SS%d starts leg %d · CONTINUE on the event sets it up') % (ev['name'], k + 1, run['new_leg']), '',
+            return (_('%s: SS%d starts leg %d · CONTINUE on the event sets it up') % (ev['name'], no, run['new_leg']), '',
                     ('standby', stage, 0, 0, _('Next: leg %d · CONTINUE on the event') % run['new_leg'], c.SOFT))
         if f is None:
             return (_('Waiting for Assetto Corsa Rally'), '', ('standby', (_('LEAGUE ·') + ' ') + ev['name'].upper(), 0, 0, _('Waiting for the game'), c.MUTED))
         if j.approaching:
             return (j.message, '', ('standby', stage, 0, 0, _('Drive up to the start line'), c.SOFT))
         back = self._counted_again(run, f)
+        if back is not None and back < sd:         # (still on the shakedown: SS1 is set up by CONTINUE)
+            back = None
         if back is not None:                       # the game took its rally back: a counted stage, driven again
-            return (_('SS%d counted already: drive it to get back to SS%d. It changes nothing.') % (back + 1, k + 1), '',
-                    ('standby', stage, 0, 0, _('SS%d counted already · on to SS%d') % (back + 1, k + 1), c.SOFT))
+            return (_('SS%d counted already: drive it to get back to SS%d. It changes nothing.') % (leagues.ss_no(ev, back), no), '',
+                    ('standby', stage, 0, 0, _('SS%d counted already · on to SS%d') % (leagues.ss_no(ev, back), no), c.SOFT))
         ingame = getattr(self, 'ingame_app', None) is not None
         if run.get('missed'):                      # the last run didn't count: say why until the next start
             again = (_('NOT COUNTED: %s · CONTINUE on the event') if run.get('missed_kind') == 'here' else
                      _('NOT COUNTED: %s · DRIVE AGAIN on the event'))
-            return (_('SS%d did not count: %s.') % (k + 1, run['missed']), '',
+            return (leagues.named(_('SS%d did not count: %s.') % (no, run['missed'])), '',
                     ('standby', stage, 0, 0, again % run['missed_short'], c.BAD))
         if ingame and ev.get('kind') != 'live':    # (0.2: CONTINUE in ACR DAILY, never the game's own RESUME)
-            return (_('%s: SS%d %s next · CONTINUE on the event') % (ev['name'], k + 1, st['name']), '',
-                    ('standby', stage, 0, 0, _('Next: SS%d · CONTINUE on the event') % (k + 1), c.MUTED))
-        return (_('%s: load SS%d %s · %s (Rally Weekend › Resume)') % (ev['name'], k + 1, st['name'], run['car']['name']), '',
-                ('standby', stage, 0, 0, _('Next: SS%d in the event\'s rally') % (k + 1), c.MUTED))
+            return (leagues.named(_('%s: SS%d %s next · CONTINUE on the event') % (ev['name'], no, st['name'])), '',
+                    ('standby', stage, 0, 0, leagues.named(_('Next: SS%d · CONTINUE on the event') % no), c.MUTED))
+        return (leagues.named(_('%s: load SS%d %s · %s (Rally Weekend › Resume)') % (ev['name'], no, st['name'], run['car']['name'])), '',
+                ('standby', stage, 0, 0, leagues.named(_('Next: SS%d in the event\'s rally') % no), c.MUTED))
 
     @staticmethod
     def _counted_again(run, f):

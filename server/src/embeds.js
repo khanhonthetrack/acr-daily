@@ -113,12 +113,15 @@ function foot(url,txt){var f=el('div','foot'),w=T(txt||'Results from {0}'),k=w.i
 function head(t,s){if(!C.title)return;add(root,el('h1',null,t));if(s)add(root,el('p','sub',s))}
 function drv(td,r){var tg=r.team&&(r.team.tag||r.team.name);if(tg)add(td,el('span','tag','['+tg+']'));add(td,r.steamId&&/^\d{17}$/.test(r.steamId)?add(el('span','drv'),link(C.site+'/d/'+r.steamId,r.name)):el('span','drv',r.name));
   if(r.country)add(td,el('span','cc',String(r.country).toUpperCase()));return td}
+// (a shakedown before SS1: its stage is no 1, its times count for nobody)
+function sdOf(e){return e&&e.stages&&e.stages[0]&&e.stages[0].shakedown?1:0}
+function ssOf(e,no){var d=sdOf(e);return no==null?'SS?':d&&no===1?'SD':'SS'+(no-d)}
 function fail(e){root.innerHTML='';add(root,el('div','empty',e.message||T('Not available')))}
 var timer=null;function again(f,s){clearTimeout(timer);timer=setTimeout(f,s*1000)}
 
 // ---- an event's results
 function results(){api('/events/'+C.id+q()).then(function(e){root.innerHTML='';
-  head(e.name,[T(e.rally),e.car||e.carClass,P(STAGES,e.stages.length),e.status==='open'?T('open until {0}',new Date(e.closes).toLocaleString(LANG)):T(e.status)].filter(Boolean).join(' · '));
+  head(e.name,[T(e.rally),e.car||e.carClass,P(STAGES,e.stages.length-sdOf(e)),e.status==='open'?T('open until {0}',new Date(e.closes).toLocaleString(LANG)):T(e.status)].filter(Boolean).join(' · '));
   if(e.locked){add(root,el('div','empty',T("This private rally's results need its code.")));return}
   var groups=[{name:T('Overall'),results:e.results}].concat(e.groups||[]),cur=0;
   var bar=el('div','bar'),tw=el('div','tw');
@@ -127,7 +130,7 @@ function results(){api('/events/'+C.id+q()).then(function(e){root.innerHTML='';
   if(e.hidden&&e.hidden.times)add(root,el('p','sub',T('Times are hidden until the event closes.')));
   function draw(){tw.innerHTML='';var rows=groups[cur].results||[];if(!rows.length){add(tw,el('div','empty',T('No results yet.')));return}
     var t=el('table'),hr=el('tr');['Pos','Driver','Car','Total','Gap'].forEach(function(h,i){add(hr,el('th',i>2?'n':(i===2?'wide':null),T(h)))});
-    e.stages.forEach(function(s){add(hr,el('th','n wide','SS'+s.no))});add(t,add(el('thead'),hr));var tb=el('tbody');
+    e.stages.forEach(function(s){add(hr,el('th','n wide',ssOf(e,s.no)))});add(t,add(el('thead'),hr));var tb=el('tbody');
     rows.forEach(function(r){var tr=el('tr',r.rank===1?'p1':null);add(tr,el('td','pos',r.rank==null?'–':String(r.rank)));add(tr,drv(el('td'),r));
       add(tr,el('td','wide muted',r.car||''));
       add(tr,el('td','n'+(r.status==='dnf'||r.status==='dsq'?' dnf':''),r.status==='finished'||r.classified?ms(r.totalMs):(r.status||'').toUpperCase()));
@@ -169,7 +172,7 @@ function show(e,l){root.innerHTML='';head(e.name,T(e.rally)+' · '+T('LIVE'));
   if(!l.drivers.length){add(tw,el('div','empty',T('Nobody on a stage right now.')))}
   else{var t=el('table'),hr=el('tr'),tb=el('tbody');['','Driver','Stage','Progress','Time'].forEach(function(h,i){add(hr,el('th',i>1?'n':null,h?T(h):''))});
     l.drivers.slice().sort(function(a,b){return (b.progress||0)-(a.progress||0)}).forEach(function(d){var tr=el('tr'),dot=el('td');
-      if(d.state!=='finished'&&d.state!=='dnf')add(dot,el('span','live'));add(tr,dot,drv(el('td'),d),el('td','n','SS'+(d.stageNo!=null?d.stageNo:'?')),
+      if(d.state!=='finished'&&d.state!=='dnf')add(dot,el('span','live'));add(tr,dot,drv(el('td'),d),el('td','n',ssOf(e,d.stageNo)),
         el('td','n muted',d.state==='finished'?T('finished'):d.state==='dnf'?T('retired'):d.progress!=null?Math.round(d.progress*100)+'%':''),el('td','n',ms(d.totalMs)));add(tb,tr)});
     add(tw,add(t,add(el('thead'),hr),tb))}
   again(live,l.pollSeconds||5)}

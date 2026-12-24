@@ -4,7 +4,7 @@
 // mentions anyone, and names are shown as plain text.
 
 import { clean, flag, fmt, footer, identity, tagText } from './discord.js';
-import { describeSeason, LIMITS } from './leagues.js';
+import { describeSeason, LIMITS, shakedownOf } from './leagues.js';
 
 const RED = 0xE30613, GREEN = 0x30D158, AMBER = 0xFF9F0A;
 const H = 3600000;
@@ -35,7 +35,8 @@ const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 function facts(ev) {
   const car = ev.car || `${ev.carClass} class (each driver picks a car)`;
   const hid = ev.hidden ? [ev.hidden.stages && 'stage names', ev.hidden.weather && 'weather', ev.hidden.times && 'times'].filter(Boolean) : [];
-  return `${ev.rally} · ${plural(ev.stages.length, 'stage', 'stages')} over ${plural(ev.days, 'day', 'days')}` +
+  const n = ev.stages.length - shakedownOf(ev.stages);
+  return `${ev.rally} · ${plural(n, 'stage', 'stages')}${n < ev.stages.length ? ' and a shakedown' : ''} over ${plural(ev.days, 'day', 'days')}` +
     `${ev.lengthM == null ? '' : ` · ${km(ev.lengthM)}`}\n${car}` + (hid.length ? `\nHidden until it ends: ${hid.join(', ')}.` : '');
 }
 

@@ -31,6 +31,7 @@
 // Documented for people at /developers (src/developerspage.js); embeds that draw these on another site: src/embeds.js.
 
 import { SERIES, SPECIALS } from './liverallies.js';
+import { shakedownOf } from './leagues.js';
 
 export const API_VERSION = 1;
 const seriesOfHolder = (id) => ([...SERIES, ...SPECIALS].find((s) => s.holder === id) || {}).key || null;
@@ -125,14 +126,17 @@ function seasonTables(l, s) {
 // ------------------------------------------------------------------ events
 
 const stageOut = (s) => ({ no: s.no, day: s.day ?? null, name: s.name ?? null, track: s.track ?? null, lengthM: s.lengthM ?? null,
-  rally: s.rally ?? null, weather: s.weatherLabel ?? s.weather ?? null, time: s.time ?? null, serviceBefore: !!s.service });
+  rally: s.rally ?? null, weather: s.weatherLabel ?? s.weather ?? null, time: s.time ?? null, serviceBefore: !!s.service,
+  // (the stage before SS1 whose times count for nobody: SS1 is no 2 then)
+  ...(s.shakedown ? { shakedown: true } : {}) });
 
-const timeRow = (r) => ({ rank: r.rank ?? null, steamId: r.steamId, name: r.name, country: r.country || null, team: look(r),
+const timeRow = (r, sd = 0) => ({ rank: r.rank ?? null, steamId: r.steamId, name: r.name, country: r.country || null, team: look(r),
   car: r.car || null, carClass: r.cls || null, division: r.division || null, status: r.status, reason: r.reason || null,
-  stagesDone: r.done ?? null, totalMs: r.totalMs ?? null, gapMs: r.gapMs ?? null, gamePenaltyMs: r.penaltyMs ?? null,
+  stagesDone: r.done == null ? null : Math.max(0, r.done - sd), totalMs: r.totalMs ?? null, gapMs: r.gapMs ?? null, gamePenaltyMs: r.penaltyMs ?? null,
   stewardMs: r.stewardMs ?? null, classified: r.classified ?? null,
   stages: (r.stages || []).map((s) => (s ? { timeMs: s.timeMs ?? null, penaltyMs: s.penaltyMs ?? null, stewardMs: s.stewardMs ?? null,
-    totalMs: s.totalMs ?? null, pos: s.pos ?? null, overallPos: s.cumPos ?? null, retired: s.retired || null } : null)) });
+    totalMs: s.shakedown ? null : s.totalMs ?? null, pos: s.pos ?? null, overallPos: s.cumPos ?? null, retired: s.retired || null,
+    ...(s.shakedown ? { shakedown: true } : {}) } : null)) });
 
 function eventOut(o, site) {
   const lg = o.league || {};
@@ -141,6 +145,7 @@ function eventOut(o, site) {
       : { kind: lg.kind || null, id: lg.id, name: lg.name,
         // (a ranked session's: its series, or special event, by its key: the overlays' logo, /series/<key>-logo.webp)
         ...(lg.kind === 'live' && seriesOfHolder(lg.id) ? { series: seriesOfHolder(lg.id) } : {}) };
+  const row = (r) => timeRow(r, shakedownOf(o.stages));
   return {
     id: o.id, name: o.name, url: site + PAGE.event + o.id, holder, season: o.season ? { id: o.season.id, name: o.season.name } : null,
     rally: o.rally, surface: o.surface || null, car: o.car || null, carClass: o.carClass || null, carClasses: o.carClasses || null,
@@ -148,8 +153,8 @@ function eventOut(o, site) {
     days: o.days ?? null, lengthM: o.lengthM ?? null, opens: o.opens, closes: o.closes, status: o.status,
     hidden: o.hidden || null, revealsAt: o.revealsAt ?? null, locked: !!o.locked,
     rules: o.rules || null, stages: (o.stages || []).map(stageOut),
-    results: (o.standings || []).map(timeRow),
-    groups: (o.groups || []).map((g) => ({ kind: g.kind, name: g.name, results: (g.standings || []).map(timeRow) })),
+    results: (o.standings || []).map(row),
+    groups: (o.groups || []).map((g) => ({ kind: g.kind, name: g.name, results: (g.standings || []).map(row) })),
     penalties: (o.decisions || []).map((d) => ({ ...d })),
   };
 }
@@ -157,7 +162,8 @@ function eventOut(o, site) {
 function eventCsv(e) {
   const n = e.stages.length;
   const head = ['Pos', 'Driver', 'Country', 'Team', 'Car', 'Class', 'Division', 'Status', 'Total', 'Gap', 'Total (ms)'];
-  for (let k = 1; k <= n; k++) head.push(`SS${k}`);
+  const sd = shakedownOf(e.stages);
+  for (let k = 0; k < n; k++) head.push(k < sd ? 'Shakedown' : `SS${k + 1 - sd}`);
   head.push('Game penalties (ms)', 'Steward (ms)');
   const rows = e.results.map((r) => [r.rank ?? '', r.name, (r.country || '').toUpperCase(), r.team ? r.team.tag || r.team.name : '',
     r.car || '', r.carClass || '', r.division || '', r.status, fmtMs(r.totalMs), r.rank > 1 ? '+' + fmtMs(r.gapMs) : '', r.totalMs ?? '',
@@ -248,8 +254,8 @@ async function v1(env, url, p, call, site) {
       if (!r.ok) return passFail(r);
       const d = r.data;
       return out({ eventId: id, now: d.now, pollSeconds: Math.max(TTL.live, (d.timing && d.timing.livePollS) || TTL.live),
-        hidden: d.hidden || null, stageCount: d.count,
-        stages: d.stages ? d.stages.map((s) => ({ no: s.no, name: s.name || null, track: s.track || null })) : null,
+        hidden: d.hidden || null, stageCount: d.count, ...(d.shakedown ? { shakedown: true } : {}),   // (its stage no 1 is the shakedown)
+        stages: d.stages ? d.stages.map((s) => ({ no: s.no, name: s.name || null, track: s.track || null, ...(s.shakedown ? { shakedown: true } : {}) })) : null,
         drivers: (d.drivers || []).map((x) => ({ steamId: x.steamId, name: x.name, country: x.country || null, team: look(x),
           // (stageNo from 1, as the stages' no: the site keeps them from 0)
           stageNo: x.stageNo != null ? x.stageNo + 1 : null, progress: x.progress ?? null, totalMs: x.totalMs ?? null, state: x.state || null,
@@ -264,7 +270,7 @@ async function v1(env, url, p, call, site) {
         const rt = await ask(call, `/api/route?track=${encodeURIComponent(s.track)}`);
         const pts = rt.ok && Array.isArray(rt.data.route) ? rt.data.route : null;
         const len = pts ? pts.reduce((a, q, i) => (i ? a + Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]) : 0), 0) : null;
-        stages.push({ no: s.no, name: s.name || null, track: s.track, lengthM: len == null ? null : Math.round(len), points: pts });
+        stages.push({ no: s.no, ...(s.shakedown ? { shakedown: true } : {}), name: s.name || null, track: s.track, lengthM: len == null ? null : Math.round(len), points: pts });
       }
       return out({ eventId: id, hidden: false, units: 'the game\'s x and z (as live positions), metres', stages }, TTL.map);
     }

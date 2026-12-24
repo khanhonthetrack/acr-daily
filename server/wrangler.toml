@@ -59,6 +59,8 @@ HIDDEN_MIN_APP = "0.0.25"
 # The first app that checks the camera on a cockpit-only event (rules.camera: the game mod reports it): older ones
 # are refused at its start
 COCKPIT_MIN_APP = "0.2.13"
+# The first app that knows an event's shakedown (src/leagues.js shakedownOf): older ones are refused at its start
+SHAKEDOWN_MIN_APP = "0.2.29"
 # Credits (src/credits.js): from this day (YYYY-MM-DD) drivers earn credits (daily bonus, the free daily finished),
 # drive the wager daily (SS2) with a stake, pay 1V1 stakes and cup entry fees and buy looks in the shop. Empty = off.
 # Credits are only ever earned: never let them be bought or cashed out (that would make the wager daily gambling).

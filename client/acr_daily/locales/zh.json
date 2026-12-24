@@ -4128,5 +4128,15 @@
  "Made for another version of the game: wait for a newer one.": "适用于其他版本的游戏：请等待新版本。",
  "Uninstall %s? If you use it, first pick another Text Language and Co-Driver Language in the game's settings.": "卸载 %s？如果正在使用，请先在游戏设置中选择其他 Text Language 和 Co-Driver Language。",
  "The game's own menus in Japanese, and two Japanese co-drivers for its pace notes.": "游戏本身的日语菜单，以及两位播报路书的日语领航员。",
- "%s changes the same files of the game: take it out first.": "%s 修改了游戏的相同文件：请先将其移除。"
+ "%s changes the same files of the game: take it out first.": "%s 修改了游戏的相同文件：请先将其移除。",
+ "In progress · Shakedown": "进行中 · 试车赛段",
+ "SHAKEDOWN": "试车赛段",
+ "Shakedown": "试车赛段",
+ "%s: shakedown over (%s). It counts for nothing. Next: SS1 with a fresh car: click CONTINUE on the event.": "%s：试车赛段已结束（%s）。不计入任何成绩。下一个：SS1，车辆全新：在赛事上点击“继续”。",
+ "%s: shakedown done in %s. It counts for nothing. Next: SS1 %s with a fresh car: click CONTINUE on the event.": "%s：试车赛段用时 %s。不计入任何成绩。下一个：SS1 %s，车辆全新：在赛事上点击“继续”。",
+ "Shakedown next · closes in %s": "下一个：试车赛段 · %s 后关闭",
+ "The shakedown was driven without ACR Daily watching. It counts for nothing: SS1 is next.": "试车赛段是在 ACR Daily 未记录时跑的。不计入任何成绩：下一个是 SS1。",
+ "Shakedown over": "试车赛段结束",
+ "the shakedown was driven without ACR Daily watching": "试车赛段是在 ACR Daily 未记录时跑的",
+ "%s · Shakedown LIVE": "%s · 试车赛段 直播中"
 }

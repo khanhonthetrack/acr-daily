@@ -55,6 +55,13 @@ rally) or imported from a spreadsheet.
   (the game's dynamic weather, at the same moment of everyone's run). An event can mix countries. Each country is
   driven as a leg of its own, and so is a fourth day (the game's own menus stop at three). CONTINUE sets up the next
   leg in the running game, without a restart.
+- **Shakedown.** Optional, for rallies and championship events: one more stage before SS1, on day 1 and on a stage the
+  rally doesn't use, to try the car and its setup. Its time and penalties count for nothing. Retiring on it isn't a DNF:
+  the driver goes on to SS1, which always starts with a fresh car (the shakedown is a Rally Weekend of its own). A
+  driver who drives only the shakedown isn't in the results. Tick "Shakedown before SS1" in the builder, or write
+  `shakedown` in the Service park column of the event's first row in a spreadsheet. It needs ACR Daily 0.2.29
+  (`SHAKEDOWN_MIN_APP` in `server/wrangler.toml`): older apps can't start such an event. In the data it is
+  `stages[0].shakedown`, so SS1 is `stages[1]` (`shakedownOf`, `ssName`).
 - **Stages from outside the game.** Community tracks that set up a Rally Weekend can be used (London, Lousã,
   Thiérache, Tossa de Mar, the Côte d'Opale and Créquy stages, JAnVi's demo, Fafe, Ouninpohja, Laukaa,
   Goworów, Spalona). DRIVE offers to install a missing one.
