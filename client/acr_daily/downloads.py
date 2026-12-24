@@ -32,8 +32,10 @@ BG, PANEL, PANEL2, LINE2 = '#0A0A0B', '#141417', '#1C1C21', '#2B2B31'
 WHITE, SOFT, FG2, MUTED = '#F4F4F5', '#D4D4D8', '#A1A1AA', '#85858E'
 ACC, GOOD, BAD, WAIT = '#E30613', '#30D158', '#FF6961', '#FFD60A'
 # (the user, 22 Dec 2026: "for launcher, move commentary tab between licences and my mods"; it opens on the first)
-TABS = (('tracks', _('TRACKS')), ('cars', _('CARS')), ('liveries', _('LIVERIES')), ('setups', _('SETUPS')),
+# (other: the drivers' mods that are neither a stage nor a car, drivermods.py; there only while there are any)
+TABS = (('tracks', _('TRACKS')), ('cars', _('CARS')), ('other', _('OTHER')), ('liveries', _('LIVERIES')), ('setups', _('SETUPS')),
         ('lic', _('LICENCES')), ('comm', _('COMMENTARY')), ('mods', _('MY MODS')))
+ITEM_TABS = ('tracks', 'cars', 'other')
 SIZE = (900, 720)
 TICK_MS = 400
 LV_PAGE = 30                    # liveries shown at a time (SHOW MORE)
@@ -71,7 +73,7 @@ class Downloads:
     # ---- what there is
     def item(self, ident):
         a = self.app
-        return next((x for cat in ('tracks', 'cars') for x in a._items(cat) if str(x['id']) == ident), None)
+        return next((x for cat in ITEM_TABS for x in a._items(cat) if str(x['id']) == ident), None)
 
     def livery(self, ident):
         return next((x for x in (self.app.liveries_data or {}).get('liveries') or [] if str(x['id']) == ident), None)
@@ -469,7 +471,10 @@ class Downloads:
             rep = ((self.app._community_man or {}).get(x['id']) or {}).get('replaces') or {}
             if rep.get('swap') and taken & {str(i) for i in rep.get('items') or ()}:
                 continue
-            if not x.get('install') and self.app._community_status(x) in ('install', 'update') and self.status(key)['button']:
+            st = self.app._community_status(x)
+            if x.get('mod') and st == 'install':             # (a driver's mod: picked one by one, never all of them at once)
+                continue
+            if not x.get('install') and st in ('install', 'update') and self.status(key)['button']:
                 out.append(key)
                 taken.add(key[1])
         return out
@@ -647,7 +652,7 @@ class Downloads:
         from . import commentator
         n = sum(1 for c in commentator.packs.manifest() if commentator.packs.state(c)['state'] == 'update')
         a = self.app
-        for cat in ('tracks', 'cars'):
+        for cat in ITEM_TABS:
             n += sum(1 for x in a._items(cat) if a._community_status(x) == 'update')
         return n
 
@@ -703,7 +708,8 @@ class DownloadsPage:
         self.free.pack(side='right', padx=(0, 16))
         bar = tk.Frame(f, bg=BG)
         bar.pack(fill='x', padx=28)
-        self.tabs = {}
+        self.tabs, self._tabs_fit = {}, None
+        bar.bind('<Configure>', lambda _e: self._fit_tabs())
         for key, label in TABS:
             t = tk.Frame(bar, bg=BG, cursor='hand2')
             t.pack(side='left', padx=(0, 22))
@@ -714,6 +720,9 @@ class DownloadsPage:
             for x in (t, w):
                 x.bind('<Button-1>', lambda _e, key=key: self.show(key))
             self.tabs[key] = (w, line, label)
+            if key == 'other':
+                self.other = t
+                t.pack_forget()                              # (_foot: once there are any)
         tk.Frame(f, bg=LINE2, height=1).pack(fill='x', padx=28)
         # what goes on now, under every tab (packed before the list: it keeps its place on a small window)
         low = self.low = tk.Frame(f, bg=PANEL2, highlightthickness=1, highlightbackground=LINE2)
@@ -846,6 +855,7 @@ class DownloadsPage:
         note = {'comm': _('The voices of WATCH and TV. Download the languages you want, then USE one.'),
                 'tracks': _('Tracks made by the community. They are in the game\'s rally selection once they are in.'),
                 'cars': _('Cars made by the community.'),
+                'other': _('Mods the drivers share that are neither a track nor a car.'),
                 'lic': _('The stages of the licence tests, made on your PC from your own game. The game doesn\'t need to run for this.')}.get(tab, '')
         self.every = None
         self.pane = self.zone = None
@@ -864,14 +874,20 @@ class DownloadsPage:
         else:
             one = tk.Frame(self.head, bg=BG)
             one.pack(fill='x')
-            if tab in ('tracks', 'cars'):
+            if tab in ITEM_TABS:
+                self.L._button(one, _('SHARE YOUR MOD'), self._share, size=10).pack(side='right', padx=(8, 0))
                 self.every = self.L._button(one, _('INSTALL ALL'), lambda: self._press_all(tab))
                 from .modsui import DropZone
                 self.zone = DropZone(self, self.head, small=True)
             tk.Label(one, text=note, bg=BG, fg=FG2, font=(self.font, 10), anchor='w', justify='left',
-                     wraplength=round((600 if self.every else 820) * self.k)).pack(side='left')
+                     wraplength=round((480 if self.every else 820) * self.k)).pack(side='left')
         self._shown = None
         self.draw()
+
+    def _share(self):
+        """The website's form to send in a mod of one's own (server src/modspage.js): seen and rated by all, here once it is up."""
+        import webbrowser
+        webbrowser.open(self.app.api.site + '/mods#send')
 
     def pick_mod(self):
         """A mod's file picked, for who doesn't drop it."""
@@ -988,11 +1004,16 @@ class DownloadsPage:
             from . import i18n                           # (the game in Japanese: first for who reads it, else last)
             ks.insert(0 if i18n.lang() == 'ja' else len(ks), ('lang', 'ja'))
             return ks, 0
-        if self.tab in ('tracks', 'cars'):
-            ks = [('item', str(x['id'])) for x in a._items(self.tab)]
+        if self.tab in ITEM_TABS:
+            # (the catalogue's own, then the drivers' mods: the ones in the game first, then the best rated, a page at a time)
+            mods = [x for x in a._items(self.tab) if x.get('mod')]
+            mods.sort(key=lambda x: (a._community_status(x) not in ('installed', 'update', 'off'), -float(x['mod'].get('stars') or 0),
+                                     -int(x['mod'].get('votes') or 0)))
+            more, mods = max(0, len(mods) - self.upto), mods[:self.upto]
+            ks = [('item', str(x['id'])) for x in [x for x in a._items(self.tab) if not x.get('mod')] + mods]
             if self.tab == 'tracks' and _school_open(a):  # (the school first: its own mode, school.py; only for
                 ks.insert(0, ('school', 'uzu'))              # those who have it or its zip: COMING SOON to the others)
-            return ks, 0
+            return ks, more
         if self.tab == 'lic':
             return [('lic', x['id']) for x in (a.licences.data or {}).get('licences') or []], 0
         want = self.find.strip().lower().split()
@@ -1078,7 +1099,9 @@ class DownloadsPage:
             by, what = x.get('author') or '', x.get('subtitle') or ''
             if by and what.startswith(by):                   # ('Oxmod · 2.7 km · gravel': whose it is, said once)
                 what = what[len(by):].lstrip(' ·')
-            return '  ·  '.join(w for w in (_('by %s') % by if by else '', what) if w)
+            mod = x.get('mod') or {}
+            from . import liveries
+            return '  ·  '.join(w for w in (_('by %s') % by if by else '', what, liveries.stars_text(mod) if mod else '') if w)
         if kind == 'livery':
             x = self.d.livery(ident) or {}
             from . import liveries
@@ -1120,12 +1143,21 @@ class DownloadsPage:
         tk.Label(mid, text=self.d.name(key), bg=PANEL, fg=WHITE, font=(self.cond, 13), anchor='w').pack(fill='x')
         about = ' '.join(self._about(key).split())
         if about:
-            tk.Label(mid, text=about, bg=PANEL, fg=FG2, font=(self.font, 9), anchor='w', justify='left',
-                     wraplength=round(540 * self.k)).pack(fill='x')
+            r['about'] = tk.Label(mid, text=about, bg=PANEL, fg=FG2, font=(self.font, 9), anchor='w', justify='left',
+                                  wraplength=round(540 * self.k))
+            r['about'].pack(fill='x')
         by = self._credits(key)
         if by:
             tk.Label(mid, text=by, bg=PANEL, fg=MUTED, font=(self.font, 8), anchor='w', justify='left',
                      wraplength=round(540 * self.k)).pack(fill='x')
+        mod = self.d.item(key[1]) if key[0] == 'item' else None
+        if (mod or {}).get('mod'):                           # (a driver's mod: its stars given, what others say of it)
+            acts = tk.Frame(mid, bg=PANEL)
+            acts.pack(fill='x')
+            for words, fn in ((_('RATE'), self.app.mod_rate), (_('REVIEWS AND PROBLEMS'), self.app.mod_page)):
+                w = tk.Label(acts, text=words + '  ›', bg=PANEL, fg=SOFT, font=(self.font, 9, 'bold'), cursor='hand2')
+                w.pack(side='left', padx=(0, 16))
+                w.bind('<Button-1>', lambda _e, fn=fn: fn(self.d.item(key[1]) or mod))
         said = tk.Frame(mid, bg=PANEL)
         said.pack(fill='x')
         r['dot'] = tk.Label(said, text='●', bg=PANEL, bd=0, padx=0, font=(self.font, 10)) if key[0] == 'item' else None
@@ -1201,6 +1233,8 @@ class DownloadsPage:
                 r['dot'].pack_forget()
         if st['button']:
             r['go'].configure(text=st['button'])
+        if r.get('about') is not None and key[0] == 'item' and (self.d.item(key[1]) or {}).get('mod'):
+            r['about'].configure(text=' '.join(self._about(key).split()))        # (its stars, once one more is given)
         for w, on in ((r['go'], bool(st['button'])), (r['stop'], st['stop']), (r['out'], st['remove'])):
             if on and not w.winfo_manager():
                 w.pack(side='right', padx=(8, 0))
@@ -1257,20 +1291,46 @@ class DownloadsPage:
             elif not on and w.winfo_manager():
                 w.pack_forget()
         self.L._show_bar(self.bar, (c[2] or 0.0) if c else None, padx=16, pady=(0, 14))
+        some = bool(self.app._items('other'))
+        if some != bool(self.other.winfo_manager()):
+            if some:
+                self.other.pack(side='left', padx=(0, 22), after=self.tabs['cars'][0].master)
+            else:
+                self.other.pack_forget()
+            self._tabs_fit = None
         for tab, (w, _line, label) in self.tabs.items():
             n = self._going(tab)
             w.configure(text=label + ('  %d' % n if n else ''))
+        self._fit_tabs()
         now = time.monotonic()
         if now - self._slow > 5:
             self._slow = now
             self.free.configure(text=self._free())
+
+    def _fit_tabs(self):
+        """The tabs in one row, whole, whatever their words and how many (OTHER, a count, a longer language): closer together,
+        then smaller."""
+        from tkinter import font as tkfont
+        there = [w for w, _line, _l in self.tabs.values() if w.master.winfo_manager()]
+        room = self.tabs['tracks'][0].master.master.winfo_width()
+        sig = (room, [w.cget('text') for w in there])
+        if room < 100 or sig == self._tabs_fit:
+            return
+        self._tabs_fit = sig
+        for size, gap in ((14, 22), (14, 14), (13, 12), (12, 10), (11, 8), (10, 6)):
+            f = tkfont.Font(root=self.f, font=(self.cond, size))
+            if sum(f.measure(t) + 6 + gap for t in sig[1]) <= room:
+                break
+        for w in there:
+            w.configure(font=(self.cond, size))
+            w.master.pack_configure(padx=(0, gap))
 
     def _going(self, tab):
         """How many of a tab's things go on or are in line: beside its name."""
         n = 0
         for kind, ident in ([self.d.now] if self.d.now else []) + self.d.waiting + self.d.queue:
             if kind == 'item':
-                n += any(str(x['id']) == ident for x in self.app._items(tab)) if tab in ('tracks', 'cars') else 0
+                n += any(str(x['id']) == ident for x in self.app._items(tab)) if tab in ITEM_TABS else 0
             else:
                 n += {'comm': 'comm', 'livery': 'liveries', 'lic': 'lic', 'school': 'tracks', 'lang': 'comm'}[kind] == tab
         return n

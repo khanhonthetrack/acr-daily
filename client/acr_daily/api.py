@@ -1131,6 +1131,14 @@ class Api:
         """My stars (1 to 5) for a livery -> {votes, stars, mine}."""
         return self._req('POST', '/api/liveries/%d/vote' % int(livery_id), {'stars': int(stars)}, auth=True)
 
+    def mod_vote(self, mod_id, stars):
+        """My stars (1 to 5) for a driver's mod (server src/mods.js) -> {votes, stars, mine}."""
+        return self._req('POST', '/api/mods/%d/vote' % int(mod_id), {'stars': int(stars)}, auth=True)
+
+    def mod_flag(self, mod_id, reason):
+        """What is wrong with a driver's mod, for the admin: 'link', 'changed', 'broken' or 'stolen'."""
+        return self._req('POST', '/api/mods/%d/flag' % int(mod_id), {'reason': reason}, auth=True)
+
     def routes(self):
         """Stages that already have a route: [{track, stageId, length}]."""
         return self._req('GET', '/api/routes')

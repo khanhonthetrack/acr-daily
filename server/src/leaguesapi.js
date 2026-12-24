@@ -49,7 +49,8 @@
 //                                             src/leagueteams.js)
 // GET /l/:id/banner (the picture) and the cron's leagueDiscordTick are called from src/index.js.
 
-import { CARS, carByName } from './cars.js';
+import { anyCar, CARS } from './cars.js';
+import { modCar, modOfStage, MODS_APP } from './modset.js';
 import { stageParts, SURFACE, WEATHER } from './conditions.js';
 import { webhook } from './discord.js';
 import { BANNER, bannerUrl, catalog, checkBanner, checkDivisions, checkEvent, checkLeague, checkPenalty, checkSeason,
@@ -174,13 +175,13 @@ export const weatherSeed = (eventId, k) => 1 + ((Math.imul((+eventId || 0) + 7, 
 export function eventOut(ev, routes, now) {
   const stages = JSON.parse(ev.stages);
   const rt = new Map(routes.map((r) => [r.track, r]));
-  const car = ev.car ? carByName(ev.car) : null, classes = eventClasses(ev);
+  const car = ev.car ? anyCar(ev.car) : null, classes = eventClasses(ev);
   const cars = car ? [car] : CARS.filter((c) => carFits(ev, c));   // (its class's or classes', or the exact ones picked: #119)
   const out = stages.map((s, k) => {
     const r = rt.get(s.track) || {};
     const [hh, mm] = s.time.split(':').map(Number);
     const w = WEATHER[s.weather] || {};
-    const p = stageParts(s.track);
+    const mod = modOfStage(r.stage_id), p = mod ? { rally: mod.item.mod.place, stageName: mod.name, surface: mod.item.surface } : stageParts(s.track);
     const item = eventItemOf(r.stage_id);           // (a COMMUNITY track's stage: the app asks for it before DRIVE)
     return { no: k + 1, day: s.day, service: s.service, track: s.track, stageId: r.stage_id || null,
       // (the World Rally Series, src/wrs.js: its service park's kind, a stage driven as a rally of its own (leg: retired
@@ -207,7 +208,9 @@ export function eventOut(ev, routes, now) {
     car: ev.car, carClass: classes.length > 1 ? classes.join(' or ') : ev.car_class, carClasses: classes.length > 1 ? classes : undefined,
     // (#119: the cars its maker picked, by name, and whether its results are split by class: not when one table)
     pickedCars: eventCars(ev) || undefined, byClass: classes.length > 1 ? !ev.one_table : undefined,
-    cars: cars.map((c) => ({ name: c.name, id: c.id, cls: c.cls, telemetry: c.telemetry, aliases: [c.telemetry, ...(c.aliases || [])].filter(Boolean) })),
+    // (requires: a driver's mod, src/mods.js: the app asks for it before DRIVE)
+    cars: cars.map((c) => ({ name: c.name, id: c.id, cls: c.cls, telemetry: c.telemetry, aliases: [c.telemetry, ...(c.aliases || [])].filter(Boolean),
+      ...(c.requires ? { requires: c.requires } : {}) })),
     rules: JSON.parse(ev.rules), stages: out, days: stages.length ? stages[stages.length - 1].day : 0,
     lengthM: out.reduce((a, s) => a + s.lengthM, 0), opens: ev.opens, closes: ev.closes, status: eventStatus(ev, now),
   };
@@ -1643,6 +1646,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
   if ((action === 'start' || action === 'begin' || action === 'reveal') && older(v, COMMUNITY_EVENTS_NEWEST)) {
     const need = communityAppFor(JSON.parse(ev.stages).map((s) => s.track), await routesRows(env));
     if (need && older(v, need)) return err(`this rally has stages on COMMUNITY tracks: it needs ACR Daily ${need} or newer`, 426);
+    if (ev.car && modCar(ev.car) && older(v, MODS_APP)) return err(`this rally is in a car mod: it needs ACR Daily ${MODS_APP} or newer`, 426);
   }
   const hide = activeHide(ev, l.kind, now);
   if (hide && older(v, hiddenMinApp(env))) return err(`this event's details are hidden: it needs ACR Daily ${hiddenMinApp(env)} or newer`, 426);
@@ -1681,7 +1685,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
       return same(entry) ? json({ started: true, car: entry.car, status: 'running' }) : again(0);
     }
     if (entry) return json({ error: 'already started: the first start counts', entry: { status: entry.status, done: entry.done } }, 409);
-    const car = carByName(b.car) || CARS.find((c) => c.id === b.car);
+    const car = anyCar(ev.car && modCar(ev.car) ? ev.car : b.car) || CARS.find((c) => c.id === b.car);
     if (!carFits(ev, car)) return err('not a car of this event', 422);
     if (isLiveEvent(ev, l.kind)) {                      // a live rally: out of it for missing SS1's start too often
       const why = await liveRefused(env, ev, me.steam_id, b, now);
@@ -2007,7 +2011,8 @@ const cockpitMinApp = (env) => env.COCKPIT_MIN_APP || '0.2.13';
 
 /** A rally's stages an event can use (the routes with the game's stage id): [{track, stageId, lengthM}] (a cup's draw). */
 export async function rallyPool(env, rally) {
-  return (await routesRows(env)).filter((r) => stageParts(r.track).rally === rally && !r.remix)   // (never a remixed one drawn)
+  return (await routesRows(env)).filter((r) => stageParts(r.track).rally === rally && !r.remix   // (never a remixed one drawn, nor a mod's taken off)
+    && (!modOfStage(r.stage_id) || modOfStage(r.stage_id, true)))
     .map((r) => ({ track: r.track, stageId: r.stage_id, lengthM: Math.round(r.length || 0) }));
 }
 

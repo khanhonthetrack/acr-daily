@@ -36,6 +36,8 @@
 // Calendar: GET /api/me/calendar, POST /api/me/calendar/reset, GET /cal/<token>.ics: every event I'm in as a feed that
 //          Google Calendar, Outlook and Apple Calendar subscribe to (src/calendar.js)
 // Time trial: /tt (src/timetrialpage.js), /api/tt... (src/timetrial.js): two stages a week, each driver's best time counts
+// Mods: /mods (src/modspage.js), /api/mods... (src/mods.js): stages, cars and other mods the drivers send in, a link each;
+//          published by the admin (/api/admin/mods...), then in /api/community too, and their stages in events
 // Liveries: /liveries (src/liverypage.js), /api/liveries... (src/liveries.js): the drivers' liveries, published by the admin
 // Live rallies: /api/liverallies... (src/liverallies.js, the app only): ranked, a session every hour, four series in turn,
 //          sign-up, start list, a queue per stage; special events and CUSTOM events run the same way
@@ -114,6 +116,9 @@ import { syncModscloud } from './liveryimport.js';
 import { commentsAt } from './commentboard.js';
 import { reportPage } from './reportpage.js';
 import { liveriesApi } from './liveries.js';
+import { freshMods, modsApi, modsChanged, stageIdFixed } from './mods.js';
+import { modsPage } from './modspage.js';
+import { modOfStage, modStageLike } from './modset.js';
 import { liveriesPage } from './liverypage.js';
 import { h2hApi, h2hTick } from './h2h.js';
 import { liveApi, trimChat } from './liverallies.js';
@@ -1261,8 +1266,8 @@ async function listRoutes(env) {
 
 /** Checks on a contributed route; returns an error message or null. */
 export function checkContribution(b) {
-  // (brackets: the WRC Generations stages' names, "[MOD] Germany Full")
-  if (!b || typeof b.track !== 'string' || !/^[\p{L}\p{N} '.\-[\]]{3,60}$/u.test(b.track.trim())) return 'bad stage name';
+  // (brackets: the WRC Generations stages' names, "[MOD] Germany Full"; the drivers' mods name theirs as they like)
+  if (!b || typeof b.track !== 'string' || !/^[\p{L}\p{N} '’.,:&+/()_\-[\]]{3,60}$/u.test(b.track.trim())) return 'bad stage name';
   const pts = b.points;
   if (!Array.isArray(pts) || pts.length < 200 || pts.length > 20000) return 'route too short';
   let len = 0;
@@ -1280,7 +1285,7 @@ export function checkContribution(b) {
   if (!Number.isFinite(clock) || clock <= 0) return 'missing stage time';
   const kmh = len / 1000 / (clock / 3600000);
   if (kmh < 25 || kmh > MAX_AVG_KMH) return 'average speed not plausible';
-  if (b.stageId != null && !/^[A-Za-z0-9]{6,60}$/.test(b.stageId)) return 'bad stage id';
+  if (b.stageId != null && !/^[A-Za-z0-9_]{3,60}$/.test(b.stageId)) return 'bad stage id';
   return null;
 }
 
@@ -1355,8 +1360,19 @@ async function contributeRoute(req, env) {
   // a stage whose telemetry name was only guessed (route from the game's files) is reported under another name:
   // the run still goes to that stage, under the name the dailies already use
   const { results: all } = await env.DB.prepare('SELECT track, points, length, stage_id, contributed_by FROM routes').all();
+  // the stage's id as the game spells it: its own, a community track's, or a driver's published mod's (src/mods.js: the
+  // first clean run on it gives its route, and events can have it from then on; the save's own spelling, so what DRIVE
+  // writes into the others' saves is what the game has)
+  const known = GAME_STAGE_IDS.get(String(b.stageId || '').toLowerCase()) || null;
+  const mod = known ? null : modStageLike(b.stageId), stageId = known || (mod ? String(b.stageId) : null);
   let stored = all.find((r) => r.track === track);
-  if (!stored) {
+  if (mod) {
+    // (only its own route counts as one: another stage may start and end at the same coordinates, in a level of its own)
+    const same = (r) => String(r.stage_id || '').toLowerCase() === stageId.toLowerCase();
+    if (stored && !same(stored)) return err('route refused: another stage has that name in the game', 422);
+    stored = stored || all.find(same);
+    if (stored) track = stored.track;
+  } else if (!stored) {
     stored = sameStage(b, all);
     if (stored) track = stored.track;
   }
@@ -1369,14 +1385,13 @@ async function contributeRoute(req, env) {
     const up = await env.DB.prepare(
       `UPDATE routes SET points = ?, length = ?, updated = ?, contributed_by = ?, stage_id = COALESCE(stage_id, ?)
         WHERE track = ? AND contributed_by = 'game-files'`)
-      .bind(JSON.stringify(b.points), info.length, Date.now(), player.steam_id, GAME_STAGE_IDS.get(String(b.stageId || '').toLowerCase()) || null,
+      .bind(JSON.stringify(b.points), info.length, Date.now(), player.steam_id, stageId,
         track).run();
     if (up.meta.changes) return json({ ok: true, added: true, replaced: 'estimated route', track, length: Math.round(info.length) });
     return json({ ok: true, added: false, reason: 'this stage already has a route' });
   }
   // a stage with no route: one of the game's own (its id from the save) that has none yet; off the pool until the admin
   // turns it on
-  const stageId = GAME_STAGE_IDS.get(String(b.stageId || '').toLowerCase());
   if (!stageId) return err('route refused: not a stage of the game', 422);
   if (all.some((r) => String(r.stage_id || '').toLowerCase() === stageId.toLowerCase())) {
     return err('route refused: that stage has a route already', 422);
@@ -1385,8 +1400,13 @@ async function contributeRoute(req, env) {
     `INSERT OR IGNORE INTO routes (track, points, length, updated, stage_id, contributed_by) VALUES (?, ?, ?, ?, ?, ?)`)
     .bind(track, JSON.stringify(b.points), info.length, Date.now(), stageId, player.steam_id).run();
   if (!res.meta.changes) return json({ ok: true, added: false, reason: 'this stage already has a route' });
-  await env.DB.prepare("INSERT OR IGNORE INTO pool (track, car, enabled) VALUES (?, '*', 0)").bind(track).run();
-  return json({ ok: true, added: true, track, length: Math.round(info.length), checked: false });
+  // (a mod's stage: never in the dailies' pool; its events know it at once)
+  if (mod) {
+    if (mod.stageId !== stageId) await stageIdFixed(env, mod.item.mod.id, mod.stageId, stageId);
+    await modsChanged(env);
+  }
+  else await env.DB.prepare("INSERT OR IGNORE INTO pool (track, car, enabled) VALUES (?, '*', 0)").bind(track).run();
+  return json({ ok: true, added: true, track, length: Math.round(info.length), checked: false, ...(mod ? { mod: true } : {}) });
 }
 
 /** A finished run with its resets corrected (e.g. ones an older app missed). body: {resets, at?, dryRun?}
@@ -2080,6 +2100,10 @@ async function route(req, env, ctx, L) {
         { json, err, admin: isAdmin(req, env), dropDaily: (date, slot) => dropDaily(env, date, slot) });
       if (res) return res;
     }
+    if (path === '/api/mods' || path.startsWith('/api/mods/') || path.startsWith('/api/admin/mods')) {   // src/mods.js
+      const res = await modsApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), { json, err, admin: isAdmin(req, env) });
+      if (res) return res;
+    }
     if (path === '/api/liveries' || path.startsWith('/api/liveries/') || path.startsWith('/api/admin/liveries')) {   // src/liveries.js
       const res = await liveriesApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(),
         { json, err, admin: isAdmin(req, env) });
@@ -2111,6 +2135,7 @@ async function route(req, env, ctx, L) {
     }
     if (path === '/remixer') return Response.redirect(new URL('/', url).toString(), 302);   // (a page until 22 Dec 2026)
     if (path === '/donate') return html(inLang(L, () => donatePage(env)));   // support ACR Daily (src/donatepage.js)
+    if (path === '/mods') return html(inLang(L, () => modsPage(env)));   // the drivers' mods (src/modspage.js)
     if (path === '/liveries') return html(inLang(L, () => liveriesPage(env)));   // the drivers' liveries (src/liverypage.js)
     if (path.startsWith('/api/replays')) {             // REPLAYS: proofs of a run, shared runs (src/replays.js)
       // (the website's share button posts with its cookie: from this site's own pages only; the app signs in by token)
@@ -2464,6 +2489,7 @@ async function route(req, env, ctx, L) {
 export default {
   async fetch(req, env, ctx) {
     const L = pickLang(req);   // the language: ?lang=, the cookie, the browser's (src/i18n.js)
+    await freshMods(env, ctx);   // the drivers' mods, known to what follows as the catalogue's own are (src/modset.js)
     return localized(await route(req, env, ctx, L), L, req);
   },
 
@@ -2473,6 +2499,7 @@ export default {
   // traces (trimTraces)
   async scheduled(event, env, ctx) {
     const t = event.scheduledTime, at = new Date(t);
+    await freshMods(env, ctx);
     // (the career's opening and its weeks' turns: a run of its own, the rest with the next one)
     if (careerOn(env, t) && careerAlone(env, t)) {
       ctx.waitUntil(careerTick(env, t).catch((e) => console.error('career', e)));

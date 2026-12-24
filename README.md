@@ -35,7 +35,7 @@ ACR Daily is a free fan project, open source under the [MIT licence](LICENSE). I
 | Party | Friends on one PC take turns at the Service Park, in a party rally or the dailies. |
 | School | Sapporo Teine Rally School by Uzu Rally Lab: lessons, free drive with everyone online, and its own daily. |
 | Watch | A TV-style broadcast of whoever is on a stage right now, with commentary in ten languages, a free camera and replays. |
-| Downloads | Community tracks, a car, liveries and car setups, installed by the app. MY MODS adds your own mods and checks them. |
+| Downloads | Community tracks, a car, liveries and car setups, installed by the app. MY MODS adds your own mods and checks them. Drivers share their own stages and cars by link on the website's MODS page, for everyone to install, rate and race on. |
 | Your profile | Rating and world ranking for the dailies, RANK for ranked sessions, teams, achievements, credits, a cosmetics shop, an inbox and a calendar feed of your events. |
 
 ACR Daily is in ten languages: English, Polski, Magyar, 日本語, Deutsch, Français, Español, Italiano, Português (Brasil)
@@ -192,6 +192,7 @@ tests and the release workflow stop (see [docs/releasing.md](docs/releasing.md))
 - [docs/codriver.md](docs/codriver.md), [docs/party-mode.md](docs/party-mode.md)
 - [docs/watch.md](docs/watch.md), [docs/replays.md](docs/replays.md)
 - [docs/community-content.md](docs/community-content.md): tracks, cars, liveries and setups
+- [docs/mods.md](docs/mods.md): the drivers' own mods, by link: sending, installing, rating and racing on them
 - [SETUP.md](SETUP.md): running your own server
 
 ## Limits worth knowing

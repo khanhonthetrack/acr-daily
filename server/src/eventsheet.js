@@ -446,8 +446,9 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
     }
     else if (!carC.val && !clsC.val) bad(first, 'car', 'No car for this event: fill "Car" (everyone drives it) or "Class" (each driver picks a car of it) on its first row.');
     else if (carC.val) {
-      const names = cat.cars.map((c) => ({ label: c.name, keys: [norm(c.name)] }));
-      const found = cat.cars.find((c) => norm(c.name) === norm(carC.val)) || (() => { const c = carByName(carC.val); return c && cat.cars.find((x) => x.name === c.name); })();
+      const all = cat.cars.concat(cat.modCars || []);       // (a driver's mod cleared for events: by its own name)
+      const names = all.map((c) => ({ label: c.name, keys: [norm(c.name)] }));
+      const found = all.find((c) => norm(c.name) === norm(carC.val)) || (() => { const c = carByName(carC.val); return c && cat.cars.find((x) => x.name === c.name); })();
       if (found) car = found.name;
       else bad(carC.at, 'car', `${q(carC.val)} is not a car in the game.${didYouMean(suggest(carC.val, names))}${encodingHint(carC.val)} Pick it from the drop-down, or see the Lists sheet.`, { value: shown(carC.val) });
     } else {

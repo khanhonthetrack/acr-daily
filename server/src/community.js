@@ -1,4 +1,5 @@
 import { t, registerData } from './i18n.js';
+import { liveMods, modOfStage } from './modset.js';
 
 // Community content: what the app's COMMUNITY page lists and installs into the game (client acr_daily/community.py).
 // Two categories, tracks and cars. Every item says who made it (`author`) and everyone it owes (`credits`: its makers,
@@ -30,6 +31,9 @@ import { t, registerData } from './i18n.js';
 // `stages`: the game's ids of their variants (the stage list's rows), which the app finds in the game's packages, and
 // which join the game's own for routes; like London's, they never enter the dailies' pool on their own.
 // `off`: taken off the list for now (no app is offered it), but still known by its stages (their names, old results).
+//
+// The drivers' own mods (src/mods.js, /mods) join the list as items `mod-<id>` (src/modset.js has them), with `mod: {...}`
+// (their stars, who sent them); the ones that are neither a track nor a car in a third category, OTHER.
 //
 // API: GET /api/community -> {categories: [{id, name, items: [...]}]}
 
@@ -1160,7 +1164,7 @@ export function itemOfStage(stageId) {
   const id = String(stageId || '').toLowerCase();
   // (Tossa's demo and its full version share a stage id: the one on offer now)
   const has = ITEMS.filter((it) => (it.stages || []).some((s) => s.stageId.toLowerCase() === id));
-  return has.find((it) => !it.off) || has[0] || null;
+  return has.find((it) => !it.off) || has[0] || (modOfStage(stageId) || {}).item || null;   // (or a driver's mod's)
 }
 
 /** Each item's words as its card shows them (subtitle, description), for their translations: tools/i18n/extract.py
@@ -1198,6 +1202,18 @@ export function catalog(siteUrl = '', { test = false, app = null, remixers = nul
         .map(({ minApp, minRemixer, eventsApp, off, changes, ...it }) => ({ ...it, image: it.image && it.image.startsWith('/') ? siteUrl + it.image : it.image })),
     })),
   };
+  // the drivers' mods, after the catalogue's own: their picture and their file's link are this site's (its /go counts the
+  // download and sends on to the author's; without an https address of ours, in a test, the page only)
+  const mods = liveMods().filter(newEnough).map(({ minApp, ...it }) => {
+    const { car, place, live, ...mod } = it.mod, zip = { ...it.package.zip };
+    if (zip.url) { if (siteUrl.startsWith('https://')) zip.url = siteUrl + zip.url; else delete zip.url; }
+    return { ...it, image: it.image && siteUrl + it.image, package: { ...it.package, zip }, mod };
+  });
+  for (const [kind, id, name] of [['track', 'tracks'], ['car', 'cars'], ['other', 'other', 'OTHER']]) {
+    const list = mods.filter((it) => it.kind === kind), into = out.categories.find((c) => c.id === id);
+    if (into) into.items.push(...list);
+    else if (list.length) out.categories.push({ id, name, items: list });
+  }
   if (out.categories.some((c) => c.items.some((it) => it.exporter === STAGE_EXPORTER.id))) {
     out.tools = { [STAGE_EXPORTER.id]: STAGE_EXPORTER };           // (what an `exporter` item's INSTALL runs)
   }

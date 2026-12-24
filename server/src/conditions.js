@@ -5,6 +5,8 @@
 // stage, time and weather gave 13.0 °C, then 15.7 °C), so nothing checks the conditions.
 
 // game = the game's own weather name (acr.exe), written into the save by the app's "Drive daily" button
+import { modTrack } from './modset.js';
+
 export const WEATHER = {
   Clear: { label: 'Clear', game: 'WT_CLEAR' },
   LightCloud: { label: 'Light clouds', game: 'WT_LIGHT_CLOUDS' },
@@ -72,6 +74,8 @@ const placeKey = (s) => s.replace(/[’‘`´]/g, '\'').toLowerCase();
  *  maker in brackets ("Portugal (Hattori Rally) Lousã", as the game names Lousã) -> {rally: 'Portugal', stageName:
  *  'Lousã'}. */
 export function stageParts(track) {
+  const mod = modTrack(track);                     // (a driver's mod's: the place and the name it was sent with, src/mods.js)
+  if (mod) return { ...mod };
   const rally = rallyOf(track);
   const t = String(track || '');
   // (a community location the game names in more words: Albert Palahí's "Costa Brava Rally" + "Tram Nord"; one with a

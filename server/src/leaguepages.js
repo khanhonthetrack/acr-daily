@@ -1459,7 +1459,9 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
         var many=CAT.classes.filter(function(k){return CAT.cars.some(function(c){return c.cls===k.cls&&S.cars.indexOf(c.name)>=0})}).length>1;
         if(many)byClassBox(b)}
       else{var cs=el('select');cs.style.marginTop='8px';b.appendChild(cs);
-        if(S.carMode==='car'){CAT.cars.forEach(function(c){opt(cs,c.name,c.name+' · '+c.cls,S.car)});cs.onchange=function(){S.car=this.value}}
+        if(S.carMode==='car'){CAT.cars.forEach(function(c){opt(cs,c.name,c.name+' · '+c.cls,S.car)});
+          // (the drivers' mods cleared for events, src/mods.js: every driver installs it first)
+          (CAT.modCars||[]).forEach(function(c){opt(cs,c.name,c.name+' · '+c.cls+' · '+${tq('mod')},S.car)});cs.onchange=function(){S.car=this.value}}
         else{CAT.classes.forEach(function(k){opt(cs,k.cls,k.cls+' ('+k.group+'): '+carsOf(k.cls),S.carClass)});cs.onchange=function(){S.carClass=this.value}}}
       rules(b);hiding(b);days(b)}
     if(o.after)o.after(b);summary()}
@@ -1634,7 +1636,8 @@ function eventImporter(box,o){var mode=o.mode||'league',tz='',last=null;
 // ------------------------------------------------------------------ /rallies/new: a rally (0033), anyone's
 // One event, held by a league of its own (kind 'event'): public (every app lists it) or private (listed with a lock:
 // its code, or its invite link with the code in it, lets a driver in; 0043).
-// ?edit=<event id>: its maker changes it; ?from=<event id>: a new rally like that event.
+// ?edit=<event id>: its maker changes it; ?from=<event id>: a new rally like that event; ?rally=<place>, ?car=<name>: a
+// new one there, or in that car (a mod's card, src/modspage.js).
 export function rallyNewPage(env) {
   return shell(t('New rally') + ' · ACR Daily', `
   <div class="top"><div class="kick"><span class="kindtag rally">${t('Rally')}</span></div><h1 id="h">${t('New rally')}</h1>
@@ -1652,7 +1655,10 @@ export function rallyNewPage(env) {
         var hs=EV.hideSet||EV.hidden;S.hide=hs?{weather:!!hs.weather,times:!!hs.times,stages:!!hs.stages}:{weather:false,times:false,stages:false}}
       else if(src){builderFrom(S,src);S.name=src.name;var len=src.closes-src.opens;S.opens=Math.max(src.closes,Math.ceil(now/3600000)*3600000);S.closes=S.opens+len;
         if(src.league.kind==='event'){S.about=src.league.about||'';S.pub=src.league.public;S.hidden=!!src.league.hidden}}
-      else{S.opens=Math.ceil(now/3600000)*3600000;S.closes=S.opens+7*86400000;}
+      else{S.opens=Math.ceil(now/3600000)*3600000;S.closes=S.opens+7*86400000;
+        // (from a mod's card, /mods: its place, or its car)
+        var pl=Q.get('rally'),ca=Q.get('car');if(CAT.rallies.some(function(x){return x.name===pl}))S.rally=pl;
+        if(CAT.cars.concat(CAT.modCars||[]).some(function(c){return c.name===ca}))S.car=ca}
       B=eventBuilder($('b'),{cat:CAT,state:S,seasons:null,window:true,limited:limited,multi:true,after:function(b){
         var f=el('div');f.style.marginTop='22px';
         f.innerHTML='<label><span>${ts('About (optional)')}</span><textarea id="ra" maxlength="600" placeholder="${ts("What it is, what you would like drivers to keep to, your Discord...")}"></textarea></label>'+

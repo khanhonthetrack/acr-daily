@@ -75,6 +75,17 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.2.30', date: '2026-12-24', title: N_("Share your own mods, and race on them online"), photo: 'community',
+    changes: [
+      NEW(N_("MODS on the website: send in your own stage, car or other mod with a link to its file. Once it is checked, everyone has it in DOWNLOADS.")),
+      NEW(N_("Give the drivers' mods 1 to 5 stars and a few words, and say when a link is dead or a file isn't right: RATE in DOWNLOADS, or on the MODS page.")),
+      NEW(N_("Rallies, championships and cups on the drivers' own stages: a stage can be picked once somebody has driven it with the app.")),
+      NEW(N_("DRIVE on a rally with a mod you don't have offers to install it first: its stage, or its car.")),
+      NOTE(N_("Mods stay on their author's own link. The app installs only the very file that was checked, and says so when it was changed since.")),
+      NEW(N_("DOWNLOADS › OTHER: the drivers' mods that are neither a track nor a car. SHARE YOUR MOD opens the form.")),
+    ],
+  },
+  {
     version: '0.2.29', date: '2026-12-24', title: N_("RP24 Szuter, and smoother replays from inside the car"), photo: 'replay',
     changes: [
       NOTE(N_("Merry Christmas from ACR Daily! Thank you for driving with us.")),

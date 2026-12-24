@@ -589,6 +589,116 @@ class ToolsHarness(Harness):
 
 
 
+class DriversMods(ToolsHarness):
+    """The drivers' own mods (drivermods.py, 24 Dec 2026) among the tracks and cars: whose, their stars, one given; asked for
+    before DRIVE, a car's too; the file at a link changed since: said, and the admin told."""
+
+    @staticmethod
+    def mod(n, name, kind='track', stars=0, votes=0, **zip_):
+        i = 'mod-%d' % n
+        return {'id': i, 'kind': kind, 'name': name, 'author': 'Ana', 'subtitle': 'Ana · Peneda · gravel', 'description': 'Words.', 'group': i,
+                'stages': [{'stageId': 'HillClimbFull', 'name': 'Hill Climb'}] if kind == 'track' else [],
+                'package': {'version': '1.0', 'mod': True, 'files': [], 'zip': dict({
+                    'name': 'x.zip', 'size': 5 << 20, 'sha256': '%064d' % n, 'page': 'https://overtake.gg/%d' % n}, **zip_)},
+                'mod': {'id': n, 'stars': stars, 'votes': votes}}
+
+    def loaded(self, *mods):
+        a = self.a
+        a.api = mock.Mock(site='https://acr-daily.example')
+        cats = [('tracks', 'track'), ('cars', 'car'), ('other', 'other')]
+        data = {'categories': [{'id': c, 'name': c, 'items': [m for m in mods if m['kind'] == k]} for c, k in cats]}
+        a._set_community(data, {m['id']: communityui.community.manifest(m) for m in mods}, '', '/games/ACR', '25170642', [], {})
+        self.root.update()
+
+    def test_its_card_and_no_place_in_install_all(self):
+        a = self.a
+        hill, horn = self.mod(7, 'Hill Climb', stars=4.5, votes=2), self.mod(9, 'Horn', 'other')
+        a.open_community()
+        self.loaded(hill)
+        words = self.words(self.card('mod-7'))
+        self.assertTrue(any('by Ana' in w and '4.5 · 2 votes' in w and '5.0 MB' in w for w in words), words)
+        self.assertEqual(self.card('mod-7').button.cget('text'), 'INSTALL  ›')
+        self.assertEqual(a._all_todo(), [], 'picked one by one, never all of them at once')
+        self.assertNotIn('OTHER', ' '.join(texts(a._community_page)))
+        self.loaded(hill, horn)
+        self.assertIn('OTHER  1', texts(a._community_page.winfo_children()[1].winfo_children()[2]))
+
+    def test_rated(self):
+        a, hill = self.a, self.mod(7, 'Hill Climb')
+        self.loaded(hill)
+        a.api.mod_vote.return_value = {'votes': 1, 'stars': 5, 'mine': 5}
+        with mock.patch.object(communityui, 'threading', mock.Mock(Thread=Now)):
+            a.mod_vote(hill, 5)
+            self.root.update()
+        a.api.mod_vote.assert_called_once_with(7, 5)
+        self.assertEqual((hill['mod']['stars'], hill['mod']['votes']), (5, 1))
+        with mock.patch.object(communityui.webbrowser, 'open') as opened:
+            a.mod_page(hill)
+        opened.assert_called_once_with('https://acr-daily.example/mods#m7')
+
+    def test_drive_in_a_car_that_isnt_in_the_game(self):
+        a, car = self.a, self.mod(8, 'Rally Goat', 'car')
+        self.loaded(car)
+        ch = {'name': 'Rally Goat', 'id': 'RallyGoat', 'telemetry': 'RallyGoat', 'requires': 'mod-8'}
+        with mock.patch.object(communityui.community, 'requires_ok', return_value=False), \
+                mock.patch.object(communityui.messagebox, 'askyesno', return_value=True) as asked, mock.patch.object(a, 'community_install') as go:
+            self.assertTrue(a.community_missing(ch, 'Goat Rally'))
+        self.assertIn('Goat Rally is driven in Rally Goat, a car', asked.call_args.args[1])
+        self.assertEqual((a.community_cat, go.call_args.args[0]['id']), ('cars', 'mod-8'))
+        with mock.patch.object(communityui.community, 'requires_ok', return_value=True):
+            self.assertFalse(a.community_missing(ch, 'Goat Rally'))
+        # off the site since the rally was made: said, nothing to install
+        with mock.patch.object(communityui.community, 'requires_ok', return_value=False), \
+                mock.patch.object(communityui.messagebox, 'showinfo') as said:
+            self.assertTrue(a.community_missing(dict(ch, requires='mod-99'), 'Goat Rally'))
+        self.assertIn("DOWNLOADS doesn't have it now", said.call_args.args[1])
+
+    def test_the_file_at_its_link_changed(self):
+        a, hill = self.a, self.mod(7, 'Hill Climb')
+        a.open_community()
+        self.loaded(hill)
+        err = communityui.community.CommunityError('changed', 'https://overtake.gg/7')
+        with mock.patch.object(communityui, 'threading', mock.Mock(Thread=Now, Event=communityui.threading.Event)), \
+                mock.patch.object(communityui.community, 'download', side_effect=err), \
+                mock.patch.object(communityui.community, 'clashes', return_value=[]), \
+                mock.patch.object(communityui.messagebox, 'showwarning') as said:
+            a.community_install(hill, a._community_man['mod-7'])
+            self.root.update()
+        self.assertIn("isn't the one that was checked", said.call_args.args[1])
+        a.api.mod_flag.assert_called_once_with(7, 'changed')
+
+    def test_its_row_in_downloads(self):
+        from acr_daily import downloads, launcher
+        a = self.a
+        a.s, a.licences, a.liveries_data, a.downloads = {}, mock.Mock(data=None, batch=None, phase='idle'), None, None
+        a.licences.batching.return_value = a.licences.busy.return_value = False
+        many = [self.mod(n, 'Stage %d' % n, stars=n % 5, votes=1) for n in range(20, 60)]
+        hill = self.mod(7, 'Hill Climb', stars=5, votes=3)
+        self.loaded(hill, self.mod(9, 'Horn', 'other'), *many)
+        L = a.launcher = launcher.Launcher(a)
+        with mock.patch.object(launcher.saveslot, 'game_running', return_value=False), mock.patch.object(a.root, 'after'), \
+                mock.patch.object(downloads, '_school_open', return_value=False), mock.patch('acr_daily.modsui.Mods.look'):
+            L.show()
+            L.open_downloads('tracks')
+            p = L.dl
+            self.assertEqual((len(p.rows), list(p.rows)[0]), (downloads.LV_PAGE, ('item', 'mod-7')), 'the best first, a page of them')
+            self.assertTrue(p.other.winfo_manager())
+            words = ' '.join(texts(p.rows[('item', 'mod-7')]['box']))
+            for w in ('Hill Climb', 'by Ana', '★★★★★ 5.0 · 3 votes', 'RATE', 'REVIEWS AND PROBLEMS', 'INSTALL'):
+                self.assertIn(w, words)
+            self.assertIn('SHARE YOUR MOD', texts(p.f))
+            self.assertEqual(a.downloads.todo('tracks'), [])
+            p.upto += downloads.LV_PAGE
+            p.draw()
+            self.assertEqual(len(p.rows), 41)
+            p.show('other')
+            self.assertEqual(list(p.rows), [('item', 'mod-9')])
+            with mock.patch('webbrowser.open') as opened:
+                p._share()
+            opened.assert_called_once_with('https://acr-daily.example/mods#send')
+            L.hide()
+
+
 class OtherTools(ToolsHarness):
     """Other tools' stages (the test builds): Sando's (INSTALL: the official download, unpacked, Sando's Stage Manager
     opened; MANAGE: it again) and a card of tools' links (GET IT: which tool, then its page). Only one tool's stages
@@ -1706,7 +1816,8 @@ class GameRunningAndCancel(Harness):
             p, k = L.dl, a.root.winfo_fpixels('1i') / 96
             self.assertEqual(a.root.minsize(), (round(900 * k), round(720 * k)))
             self.assertEqual(([k for k, _l in dl_mod.TABS], p.tab),
-                             (['tracks', 'cars', 'liveries', 'setups', 'lic', 'comm', 'mods'], 'tracks'))
+                             (['tracks', 'cars', 'other', 'liveries', 'setups', 'lic', 'comm', 'mods'], 'tracks'))
+            self.assertFalse(p.other.winfo_manager(), 'OTHER only once a driver shares one')
             p.show('comm')
             page = texts(p.f)
             for tab in ('COMMENTARY', 'TRACKS', 'CARS', 'LIVERIES', 'LICENCES', 'ENGLISH', 'DEUTSCH', 'Nothing is downloading'):

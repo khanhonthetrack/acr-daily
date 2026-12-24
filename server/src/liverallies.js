@@ -44,7 +44,8 @@
 // not a counted daily's, not the time trial's): a DNF, before the entry is made too (outRun).
 
 import { N_ } from './i18n.js';
-import { CARS, carByName } from './cars.js';
+import { anyCar, CARS, carByName } from './cars.js';
+import { modCar } from './modset.js';
 import { TIMES } from './conditions.js';
 import { drawStages } from './cups.js';
 import { withTeams } from './drivers.js';
@@ -182,7 +183,7 @@ export function customSeries(r) {
   let spec = null;
   try { spec = JSON.parse(r.spec); } catch { return null; }
   if (!spec || !Array.isArray(spec.stages)) return null;
-  const car = spec.car ? carByName(spec.car) : null;
+  const car = spec.car ? anyCar(spec.car) : null;
   // (several classes, each with its own results: the user, 4 Dec 2026, "multi stage, multi country, and multiclass")
   const several = !car && Array.isArray(spec.car_classes) && spec.car_classes.length > 1 ? spec.car_classes : null;
   // (a championship's live round, 0073: its rally made in the championship, counted in its season if it has one)
@@ -197,9 +198,9 @@ export function customSeries(r) {
 }
 /** A series' classes: a CUSTOM event's several, else its one (a one-car series: that car's). */
 export const classesOf = (s) => (s.carClasses && s.carClasses.length ? s.carClasses
-  : s.car ? [(carByName(s.car) || {}).cls].filter(Boolean) : s.carClass ? [s.carClass] : []);
+  : s.car ? [(anyCar(s.car) || {}).cls].filter(Boolean) : s.carClass ? [s.carClass] : []);
 /** The cars a series may be driven in: its one car, else every car of its classes. */
-export const carsOfSeries = (s) => (s.car ? CARS.filter((c) => c.name === s.car)
+export const carsOfSeries = (s) => (s.car ? [modCar(s.car)].filter(Boolean).concat(CARS.filter((c) => c.name === s.car)).slice(0, 1)
   : s.cars ? CARS.filter((c) => s.cars.includes(c.name))          // (exact cars: the World Rally Series' two WRCs)
     : CARS.filter((c) => classesOf(s).includes(c.cls)));
 const pickWords = (s) => `pick a ${classesOf(s).join(' or ')} car`;
@@ -1380,7 +1381,7 @@ async function customAction(env, s, starts, me, action, b, now) {
     const stmts = was && was !== role ? [freeOf([sid])] : [];   // (another role now: no crew left)
     let car = '';
     if (role === 'driver') {
-      const c = s.car ? carByName(s.car) : carByName(b.car) || CARS.find((x) => x.id === b.car);
+      const c = s.car ? anyCar(s.car) : carByName(b.car) || CARS.find((x) => x.id === b.car);
       if (!c || !classesOf(s).includes(c.cls)) return { error: s.car ? 'unknown car' : pickWords(s), status: 422 };
       car = c.name;
       // (a championship's live round: its driver a member of the championship, as by driving one of its events)
@@ -1470,7 +1471,7 @@ export async function liveApi(req, env, path, me, now = Date.now(), rand = Math.
     if (now >= starts) return err('sign-up closed at the start', 409);
     // (a special event's one car: given or not, it is the car; a mystery car: MYSTERY until the start draws it; a
     // series: one of its class)
-    const car = s.mystery ? { name: MYSTERY, cls: s.carClass } : s.car ? carByName(s.car) : carByName(b.car) || CARS.find((c) => c.id === b.car);
+    const car = s.mystery ? { name: MYSTERY, cls: s.carClass } : s.car ? anyCar(s.car) : carByName(b.car) || CARS.find((c) => c.id === b.car);
     if (!car || !classesOf(s).includes(car.cls)) return err(pickWords(s), 422);
     await env.DB.batch([
       env.DB.prepare(`INSERT INTO live_signups (series, starts, steam_id, car, at) VALUES (?, ?, ?, ?, ?)

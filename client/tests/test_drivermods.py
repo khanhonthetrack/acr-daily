@@ -1,0 +1,289 @@
+"""The drivers' mods in the app (drivermods.py, 24 Dec 2026): one from the site's MODS page downloaded from its author's link,
+only ever the approved file, put into the game and taken out; a set of its own whatever its files are called (stageswitch.learn),
+its stages in the Rally Weekend (stagelist.is_open); one no longer on the site still has a way out."""
+import json
+import os
+import sys
+import time
+import unittest
+import zipfile
+from unittest import mock
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from test_mods import Game, utoc, write  # noqa: E402
+from test_stagelist import calendars, ref, row, table, track, types  # noqa: E402
+import test_tcstage  # noqa: E402
+from acr_daily import addmod, community as cm, drivermods as dm, modhealth as mh, stagelist as sl, stageswitch as sw, tcstage as ts  # noqa: E402
+
+BUILD = '26756580'
+
+
+def item(n, path, name='Hill Climb', kind='track', version='1.0', stages=(('HillClimbFull', 'Hill Climb'),), **zip_):
+    """The catalogue's item of a driver's mod, as the server gives it (src/mods.js itemOf), its file at `path`."""
+    i = 'mod-%d' % n
+    return {'id': i, 'kind': kind, 'name': name, 'author': 'Ana', 'location': 'Peneda', 'surface': 'Gravel', 'group': i,
+            'stages': [{'stageId': s, 'name': w} for s, w in stages] if kind == 'track' else [],
+            'package': {'version': version, 'mod': True, 'files': [], 'zip': dict({
+                'name': os.path.basename(path), 'size': os.path.getsize(path), 'sha256': cm._file_sha(path), 'page': 'https://overtake.gg/x'}, **zip_)},
+            'mod': {'id': n, 'by': '1', 'sender': 'Ana', 'stars': 4.5, 'votes': 2, 'published': 1}}
+
+
+class Mod(Game):
+    def setUp(self):
+        super().setUp()
+        self.addCleanup(self.forget)
+
+    def forget(self):
+        """(stageswitch keeps the sets of the last game looked at)"""
+        sw._mods.update(key=None, of={}, by={})
+        for g in [g for g in sw.GROUPS if g.startswith(sw.MOD)]:
+            del sw.GROUPS[g]
+
+    def install(self, it, path):
+        cm.install(self.game, cm.manifest(it), path)
+
+    def mine(self):
+        return sorted(n for n in os.listdir(self.mods) if not n.endswith('.json'))
+
+    def status(self, it):
+        return cm.status(it, cm.manifest(it), self.game, BUILD)
+
+
+class InAndOut(Mod):
+    def test_in_a_new_version_and_out(self):
+        one = self.zip('hill.zip', 'HillClimb_P', 'HillTables_P', folder='~mods/', extra=('readme.txt', 'setup.exe'))
+        it = item(7, one)
+        self.assertEqual(self.status(it), 'install')
+        said = []
+        cm.install(self.game, cm.manifest(it), one, progress=lambda s, f: said.append((s, f)))
+        self.assertEqual(said[-1], ('install', 1.0))
+        self.assertEqual(self.mine(), sorted('%s.%s' % (n, x) for n in ('HillClimb_P', 'HillTables_P') for x in addmod.EXTS))
+        self.assertEqual(self.status(it), 'installed')
+        rec = cm.installed(self.game)['mod-7']
+        self.assertEqual((rec['version'], rec['mod'], rec['about']), ('1.0', True, {
+            'name': 'Hill Climb', 'author': 'Ana', 'kind': 'track', 'stages': ['HillClimbFull']}))
+        self.assertTrue(cm.requires_ok('mod-7', self.game, 'HillClimbFull', {}))
+        self.assertEqual(mh.item(self.game, it, rec, BUILD, {}, self.notes), ('good', ''))
+        # its next version, other files in it: UPDATE, and the old ones go
+        two = self.zip('hill2.zip', 'HillClimb_P')
+        new = item(7, two, version='1.1')
+        self.assertEqual(self.status(new), 'update')
+        self.install(new, two)
+        self.assertEqual(self.mine(), ['HillClimb_P.pak', 'HillClimb_P.ucas', 'HillClimb_P.utoc'])
+        self.assertEqual(self.status(new), 'installed')
+        self.assertEqual(cm.remove(self.game, new), ['HillClimb_P.pak', 'HillClimb_P.ucas', 'HillClimb_P.utoc'])
+        self.assertEqual(os.listdir(self.mods), [])
+        self.assertFalse(os.path.exists(os.path.join(self.game, 'acr', 'Content', dm.WORK)))
+
+    def test_what_is_refused_leaves_the_game_as_it_was(self):
+        self.mod('Other_P')
+        one = self.zip('hill.zip', 'HillClimb_P')
+        self.install(item(7, one), one)
+        before = self.mine()
+        for name, stems, kw in (('a.zip', ('Other_P',), {}), ('b.zip', ('pakchunk0-Windows',), {}), ('c.zip', (), {'extra': ('run.exe',)}),
+                                ('d.zip', (sw.LIST + 'x',), {}), ('e.zip', ('HillClimb_P',), {}), ('f.zip', ('Two_P',), {'extra': ('a/Two_P.pak',)})):
+            p = self.zip(name, *stems, **kw)
+            with self.assertRaises(cm.CommunityError, msg=name) as e:
+                self.install(item(8, p), p)
+            self.assertEqual(e.exception.kind, 'files')
+            self.assertEqual(self.mine(), before)
+        self.assertEqual(sorted(cm.installed(self.game)), ['mod-7'])
+        # the game open: nothing; made for another build of the game: nothing
+        self.running = True
+        with self.assertRaises(cm.CommunityError) as e:
+            self.install(item(7, one), one)
+        self.assertEqual(e.exception.kind, 'running')
+        self.running = False
+        old = item(9, one)
+        old['package']['acrBuild'] = '1'
+        self.assertEqual(self.status(old), 'wait')
+        with self.assertRaises(cm.CommunityError) as e:
+            self.install(old, one)
+        self.assertEqual(e.exception.kind, 'build')
+
+    def test_a_package_of_the_catalogues_never_goes_over_one(self):
+        """Two made with one kit share its names: the one the player has stays, and is named."""
+        p = self.zip('kit.zip', 'zz_acrxs_registry_P')
+        self.install(item(7, p), p)
+        with self.assertRaises(cm.CommunityError) as e:
+            cm.install(self.game, {'id': 'acrdaily-london', 'version': '1', 'files': [{'name': 'zz_acrxs_registry_P.pak', 'sha256': '0' * 64}]}, p)
+        self.assertIn('Hill Climb', str(e.exception))
+        self.assertEqual(len(self.mine()), 3)
+
+    def test_one_taken_off_the_site_has_a_row_in_my_mods(self):
+        p = self.zip('hill.zip', 'HillClimb_P')
+        it = item(7, p)
+        self.install(it, p)
+        self.assertEqual(mh.others(self.game, self.notes, [it]), [])                    # (its row is TRACKS')
+        rows = mh.others(self.game, self.notes, [])
+        self.assertEqual([(x['name'], x['added'], x['state']) for x in rows], [('Hill Climb', 'mod-7', 'good')])
+        addmod.remove(self.game, 'mod-7')
+        self.assertEqual(os.listdir(self.mods), [])
+        self.assertEqual(mh.others(self.game, self.notes, []), [])
+
+
+class Download(Mod):
+    """Only ever the approved file: what its link gives, or what the player's browser got from its page."""
+    def man(self, it, url):
+        m = cm.manifest(it)
+        m['zipUrl'] = url                                # (a file here, in place of its address)
+        m['zip']['url'] = 'https://acr-daily.example/api/mods/7/go?direct=1'
+        return m
+
+    def setUp(self):
+        super().setUp()
+        self.dl = os.path.join(self.tmp, 'Downloads')
+        os.makedirs(self.dl)
+        p = mock.patch.object(cm, 'download_places', lambda depth=2: [(self.dl, depth)])
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_the_file_or_nothing(self):
+        good = self.zip('hill.zip', 'HillClimb_P')
+        it = item(7, good)
+        self.assertTrue(cm.download(self.man(it, good)))
+        os.remove(cm.cache_path(cm.manifest(it)))
+        # its author put another file there: said so
+        other = self.zip('hill-new.zip', 'HillClimb_P', extra=('more.txt',))
+        with self.assertRaises(cm.CommunityError) as e:
+            cm.download(self.man(it, other))
+        self.assertEqual((e.exception.kind, e.exception.detail), ('changed', 'https://overtake.gg/x'))
+        # its host shows a page first (Google Drive's "can't scan it for viruses"): the browser gets it
+        html = write(os.path.join(self.tmp, 'warn.html'), b'<!DOCTYPE html><p>Download anyway</p>')
+        with self.assertRaises(cm.CommunityError) as e:
+            cm.download(self.man(it, html))
+        self.assertEqual(e.exception.kind, 'page')
+        self.assertEqual([n for n in os.listdir(os.path.dirname(cm.cache_path(cm.manifest(it)))) if n.startswith('mod-')], [])
+
+    def test_from_its_page(self):
+        good = self.zip('Hill Climb.zip', 'HillClimb_P')
+        it, since = item(7, good), time.time() - 5
+        man = cm.manifest(it)
+        with self.assertRaises(cm.CommunityError) as e:
+            cm.download(man)
+        self.assertEqual((e.exception.kind, e.exception.detail), ('page', 'https://overtake.gg/x'))
+        self.assertIsNone(cm.find_changed(man, since))
+        # another file of its name comes from the page: it was changed; not one from before, nor one still on its way
+        write(os.path.join(self.dl, 'Hill Climb (1).zip'), b'')
+        old = write(os.path.join(self.dl, 'hill climb.zip'), b'old')
+        os.utime(old, (since - 100, since - 100))
+        write(os.path.join(self.dl, 'Hill Climbing.zip'), b'something else')
+        self.assertIsNone(cm.find_changed(man, since))
+        changed = write(os.path.join(self.dl, 'Hill Climb (2).zip'), b'another')
+        self.assertEqual(cm.find_changed(man, since), changed)
+        # the file itself, whatever the browser named it
+        os.remove(changed)
+        os.replace(good, os.path.join(self.dl, 'Hill Climb (2).zip'))
+        self.assertIsNone(cm.find_changed(man, since))
+        self.assertEqual(cm.download(man), os.path.join(self.dl, 'Hill Climb (2).zip'))
+        self.install(it, os.path.join(self.dl, 'Hill Climb (2).zip'))
+        self.assertTrue(os.path.isfile(os.path.join(self.dl, 'Hill Climb (2).zip')), "the player's own download stays")
+
+    def test_what_a_manifest_may_say(self):
+        it = item(7, self.zip('hill.zip', 'HillClimb_P'))
+        for bad in ({'version': '../1'}, {'version': ''}, {'zip': dict(it['package']['zip'], page='http://x')},
+                    {'zip': dict(it['package']['zip'], sha256='')}):
+            with self.assertRaises(cm.CommunityError, msg=bad):
+                cm.manifest(dict(it, package=dict(it['package'], **bad)))
+
+
+class Sets(Mod):
+    """A set of its own (stageswitch.py), whatever its containers' names."""
+    def test_shown_and_hidden_apart_from_the_kits_other_stages(self):
+        p = self.zip('kit.zip', 'zz_acrxs_s_acrxsqq01_P', 'zz_acrxs_registry_acrxsqq01_P')
+        self.mod('zz_acrxs_s_acrxsln02r0_P')                                            # (London's)
+        self.assertEqual(sw.state(self.game), {'acrdaily': 'on'})
+        self.install(item(7, p, stages=(('AcrXsQq01FullForward', 'Quay'),)), p)
+        self.assertEqual(sw.state(self.game), {'acrdaily': 'on', 'mod-7': 'on'})
+        self.assertEqual(sl.group_of(os.path.join(self.mods, 'zz_acrxs_registry_acrxsqq01_P')), 'mod-7')
+        self.assertEqual(dm.shown_stages(self.game), ['AcrXsQq01FullForward'])
+        sw.show(self.game, 'acrdaily')
+        self.assertEqual(sw.state(self.game), {'acrdaily': 'on', 'mod-7': 'off'})
+        self.assertEqual(dm.shown_stages(self.game), [])
+        sw.show(self.game, 'mod-7')
+        self.assertEqual(sw.state(self.game), {'acrdaily': 'off', 'mod-7': 'on'})
+        sw.show(self.game, 'acrdaily')
+        cm.uninstall(self.game, 'mod-7')                                                # (out while hidden: all of it)
+        self.assertEqual(self.mine(), ['zz_acrxs_s_acrxsln02r0_P.%s' % x for x in addmod.EXTS])
+        self.assertEqual(sw.state(self.game), {'acrdaily': 'on'})
+        self.assertNotIn('mod-7', sw.GROUPS)
+
+    def test_a_car_is_no_set_of_stages(self):
+        p = self.zip('car.zip', 'zz_acrxs_MyCar_P')
+        self.install(item(8, p, name='My Car', kind='car'), p)
+        self.assertEqual(sw.state(self.game), {})
+        self.assertEqual(sw._group_of('zz_acrxs_MyCar_P.utoc'), 'mod-8')                 # (nor London's)
+        self.assertTrue(cm.requires_ok('mod-8', self.game))
+
+
+class Lists(Mod):
+    """Its stages in the one stage list (stagelist.py)."""
+    def test_its_rows_come_in_and_the_games_own_stay(self):
+        stock = table([row('Wales', 'W')], ['Wales', 'W'])
+        mod = table([row('Wales', 'Changed'), row('HillClimb', 'Peneda')], ['Wales', 'Changed', 'HillClimb', 'Peneda'])
+        merged, brought, _c = sl.merge(stock, [('mod-7', mod)])
+        self.assertEqual([(r['Name'], r['Value'][0]['Value']) for r in sl._rows(merged)], [('Wales', 'W'), ('HillClimb', 'Peneda')])
+        self.assertEqual(brought, {'mod-7': ['HillClimb']})
+
+    def test_opened_to_the_rally_weekend(self):
+        p = self.zip('hill.zip', 'HillClimb_P')
+        self.install(item(7, p), p)
+        sw.learn(self.game)
+        self.assertEqual((sl.is_open('mod-7'), sl.is_open('neyte'), sl.is_open('wrcg'), sl.is_open(None)), (True, True, False, False))
+        tracks = table([track('HillClimb', 'Peneda', 'HillClimbFull'), track('WrcgFrSS1R', 'WrcgFrance', 'WrcgFrSS1RFull')],
+                       ['Peneda', 'FreePractice', 'RaceEventTypes'])
+        stages, owner = sl.open_sets(tracks, {'mod-7': ['HillClimb'], 'wrcg': ['WrcgFrSS1R']})
+        self.assertEqual((stages, owner), ({'Peneda': ['HillClimbFull']}, {'Peneda': 'mod-7'}))
+        self.assertEqual(types({r['Name']: r for r in sl._rows(tracks)}['HillClimb']), ['FreePractice', 'Rally'])
+        cal = calendars()
+        self.assertEqual(sl.open_calendars(cal, stages, owner), {'HillClimbFull': 'Peneda'})
+        got = {r['Name']: r for r in sl._rows(cal)}
+        desc = [p for p in got['PenedaWeekendShort']['Value'] if p['Name'] == 'PresetDescription'][0]
+        self.assertEqual(desc['CultureInvariantString'], 'Stages by Ana.')
+
+
+class BuiltHere(test_tcstage.Tcacr):
+    """A driver's .tcacr: made into a stage on the PC, with the id the site gave it from the same file."""
+    forget, install, mine, status = Mod.forget, Mod.install, Mod.mine, Mod.status
+
+    def setUp(self):
+        super().setUp()
+        self.addCleanup(self.forget)
+
+    def test_in_a_new_version_and_out(self):
+        p = self.tcacr()
+        sid = ts.about(p)['id']
+        it = item(7, p, stages=((sid + 'FullForward', 'Goworow'),))
+        self.assertEqual(self.status(it), 'install')
+        self.install(it, p)
+        self.assertEqual(list(ts.installed(self.game)), [sid])
+        self.assertEqual((self.status(it), dm.group(self.game, it)), ('installed', 'tcacr'))
+        self.assertEqual(cm.status(it, cm.manifest(it), self.game, '999'), 'update')     # (the game updated: made again)
+        self.assertEqual([x['item'] for x in mh.others(self.game, self.notes, [it])], ['mod-7'])
+        two = self.tcacr('two.tcacr', name='Goworow 2')
+        new = item(7, two, version='2')
+        self.assertEqual(self.status(new), 'update')
+        self.install(new, two)
+        self.assertEqual((list(ts.installed(self.game)), self.status(new)), ([ts.about(two)['id']], 'installed'))
+        cm.remove(self.game, new)
+        self.assertEqual(os.listdir(self.mods), [])
+
+    def test_two_stages_with_the_same_letters_cant_be_in_together(self):
+        """(tcstage would give the second one other letters: no rally on it would find it)"""
+        p = self.tcacr()
+        a = ts.about(p)
+        ts._save(self.game, {'AcrXs%s99x00000000' % a['id'][5:7]: {'name': 'Quarry', 'files': ['zz_acrxs_tc_x.pak'], 'build': BUILD}})
+        with self.assertRaises(cm.CommunityError) as e:
+            self.install(item(7, p), p)
+        self.assertIn('Quarry', str(e.exception))
+        self.assertEqual(self.ran, [])
+
+    # (the parent's own tests: run in their own file)
+    for _n in [n for n in dir(test_tcstage.Tcacr) if n.startswith('test_')]:
+        locals()[_n] = None
+    del _n
+
+
+del test_tcstage.Tcacr                                  # (nor a second time from this module)
+if __name__ == '__main__':
+    unittest.main()

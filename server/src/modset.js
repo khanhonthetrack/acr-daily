@@ -1,0 +1,57 @@
+// The drivers' mods as the rest of the server looks them up (src/mods.js fills this in; no imports, so anything may ask):
+// which mod a stage, a car or a track is of. The catalogue's own items (src/community.js) are written in the code; the
+// mods are in the database, and what asks about them is not (itemOfStage, menuName, stageParts, carByName's callers: plain
+// functions, called in the middle of others). So each request starts by making sure the set kept here is fresh enough
+// (mods.js freshMods), and everything after it reads it as it reads the code.
+//
+// A mod that was ever published stays in the set: once hidden or taken back it is on no list and in no new event, but the
+// events driven on its stages keep their stages' names.
+
+/** The first app that installs a driver's mod, asks for one before DRIVE and gives its stages their Rally Weekend. */
+export const MODS_APP = '0.2.30';
+
+const none = { items: [], stages: new Map(), cars: new Map(), tracks: new Map(), at: 0 };
+let SET = none;
+
+const low = (s) => String(s == null ? '' : s).toLowerCase();
+
+/** data: {items: [the catalogue's items (mods.js itemOf), each with mod: {live, car...}], tracks: [[track, stage id]]}. */
+export function setMods(data, at = Date.now()) {
+  const items = (data && data.items) || [];
+  const stages = new Map(), cars = new Map(), tracks = new Map();
+  // (the ones taken off first: a live mod with the same stage wins)
+  for (const it of [...items].sort((a, b) => a.mod.live - b.mod.live)) {
+    for (const s of it.stages || []) stages.set(low(s.stageId), { item: it, stageId: s.stageId, name: s.name });
+    if (it.mod.car) cars.set(low(it.mod.car.name), { item: it, car: it.mod.car });
+  }
+  for (const [track, id] of (data && data.tracks) || []) {
+    const s = stages.get(low(id));
+    if (s) tracks.set(track, { rally: s.item.mod.place, stageName: s.name, surface: s.item.surface || null });
+  }
+  SET = { items, stages, cars, tracks, at };
+}
+export const clearMods = () => { SET = none; };
+export const modsAt = () => SET.at;
+
+/** The mods on offer now, as the catalogue lists them. */
+export const liveMods = () => SET.items.filter((it) => it.mod.live);
+/** A stage's mod: {item, stageId (as the game spells it), name}, or null. live: only one on offer now. */
+export function modOfStage(stageId, live = false) {
+  const s = stageId ? SET.stages.get(low(stageId)) : null;
+  return s && (!live || s.item.mod.live) ? s : null;
+}
+/** The live mod a stage in someone's save is of, though the mod's card spells its id another way (it is read from the names
+ *  of the mod's pace notes, and packages say Forward where the game's list says FullForward: client community._stage_keys). */
+export function modStageLike(stageId) {
+  const key = (s) => low(s).replace('fullforward', 'forward').replace('fullreverse', 'reverse');
+  const exact = modOfStage(stageId, true);
+  if (exact || !stageId) return exact;
+  for (const s of SET.stages.values()) if (s.item.mod.live && key(s.stageId) === key(stageId)) return s;
+  return null;
+}
+/** A track's name in the telemetry -> {rally, stageName, surface} when it is a mod's stage with a route, or null. */
+export const modTrack = (track) => SET.tracks.get(track) || null;
+/** A mod's car by its exact name: {name, id, cls, telemetry, group, requires (its item), minApp, events}, or null. */
+export const modCar = (name) => (SET.cars.get(low(name)) || {}).car || null;
+/** The mod cars an event can be made for: on offer now and cleared for events by the admin. */
+export const eventModCars = () => liveMods().map((it) => it.mod.car).filter((c) => c && c.events);

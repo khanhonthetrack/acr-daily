@@ -96,6 +96,17 @@
                                                          publish one (it shows on /liveries and in the app), turn it
                                                          down or take it off (the sender is told, with the note),
                                                          clear its "link not working" reports, mend its link, delete it
+  python admin.py mods [pending|flagged|published|rejected|hidden|removed|all]
+                                                         the mods drivers sent (default: waiting to be published, new
+                                                         versions of ones that are up too), with their link and file;
+                                                         or look at them on the /admin page, Mods tab
+  python admin.py mod 12 publish|reject|hide|clear|set|delete ["note for the sender"] [--link https://...]
+                         [--events on|off] [--file C:\\Downloads\\mod.zip]
+                                                         publish one (or its new version), turn it down or take it off
+                                                         (the sender is told, with the note), clear its reports, change
+                                                         it (set), let its car into events or not, delete it. --file:
+                                                         the one you downloaded from its link and tried: nothing is done
+                                                         unless it is the very file the sender picked
   python admin.py livery-import liveries\found.json [--pending]
                                                          liveries found on the web, put on /liveries and in the app at
                                                          once (--pending: to look at them on /admin first). The file: a
@@ -110,6 +121,7 @@ import_routes.py. Stage and car names must be exactly what the game reports (the
 import base64
 import datetime
 import glob
+import hashlib
 import json
 import os
 import random
@@ -249,6 +261,49 @@ def import_liveries(path, pending=False):
             added += 1
             print('  added      #%-4s %s (%s)' % (res['id'], name, res['status']))
     print('%d added, %d already there, %d not added' % (added, there, failed))
+
+
+def _all_mods():
+    return call('GET', '/api/admin/mods?status=all')['mods'] + call('GET', '/api/admin/mods?status=pending')['mods']
+
+
+def print_mod(m):
+    """mods: one of them: what it is, whose, its link, its file, and its new version when one waits."""
+    by, size = m.get('by') or {}, lambda f: '%s, %.1f MB, SHA-256 %s' % (f.get('name'), (f.get('size') or 0) / 1e6, f.get('sha256'))
+    print('#%-4s %-9s %-5s %-28s %-8s by %s (sent by %s, %s)' % (m['id'], m['status'], m['kind'], m['title'], m['version'], m['author'],
+                                                               by.get('name') or by.get('steamId'), utc(m['created'])))
+    print('      %s%s' % (m['link'] or '(no link)', '   (the app downloads it)' if m.get('direct') else '   (a page: the browser downloads it)'))
+    print('      %s' % size(m['file']))
+    if m.get('stages'):
+        print('      stages: %s' % ', '.join('%s (%s)%s' % (s['name'], s['stageId'], ' in events' if s.get('rally') else '') for s in m['stages']))
+    if m.get('car'):
+        print('      car: %s, %s, %s%s' % (m['car']['id'], m['car']['cls'], m['car']['telemetry'], ', in events' if m.get('events') else ', not in events'))
+    if m.get('flags'):
+        print('      reported: %s' % ', '.join('%s x%d' % x for x in sorted((m.get('reasons') or {}).items())))
+    n = m.get('next')
+    if n:
+        print('      NEW VERSION WAITING: %s, %s' % (n['version'], n['link']))
+        print('      %s' % size({'name': n.get('file_name'), 'size': n.get('file_size'), 'sha256': n.get('sha256')}))
+    if m['status'] != 'pending':
+        print('      %d vote(s), %s stars, %d download(s)' % (m['votes'], m['stars'], m['clicks']))
+
+
+def same_file(mod_id, path):
+    """mod --file: the file downloaded from its link is the one its sender picked (the version waiting, when there is one):
+    else nothing is done, and why is said."""
+    m = next((x for x in _all_mods() if x['id'] == mod_id), None)
+    if m is None:
+        sys.exit('no mod #%d' % mod_id)
+    n = m.get('next') or {}
+    size, want = (n.get('file_size'), n.get('sha256')) if n else (m['file']['size'], m['file']['sha256'])
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''):
+            h.update(b)
+    if h.hexdigest() != want:
+        sys.exit('NOT the file its sender picked: this one is %d bytes, SHA-256 %s; theirs %d bytes, %s. Nothing done.' % (
+            os.path.getsize(path), h.hexdigest(), size or 0, want))
+    print('the file is the one its sender picked')
 
 
 def upload(path):
@@ -535,6 +590,27 @@ def main(a):
                 body['note'] = x
         r = call('POST', '/api/admin/liveries/%s' % a[1], body)
         print('livery #%s: %s%s' % (r['id'], 'deleted' if r.get('deleted') else r['status'], ' (the sender is told)' if r.get('told') else ''))
+    elif a[0] == 'mods':                                  # (their previews: the /admin page's Mods tab)
+        which = a[1] if len(a) > 1 else 'pending'
+        for m in call('GET', '/api/admin/mods?status=%s' % which)['mods']:
+            print_mod(m)
+    elif a[0] == 'mod':
+        body, rest, path = {'action': a[2]}, a[3:], None
+        while rest:
+            x = rest.pop(0)
+            if x == '--link' and rest:
+                body['link'] = rest.pop(0)
+            elif x == '--events' and rest:
+                body['events'] = rest.pop(0) == 'on'
+            elif x == '--file' and rest:
+                path = rest.pop(0)
+            else:
+                body['note'] = x
+        if path:
+            same_file(int(a[1]), path)
+        r = call('POST', '/api/admin/mods/%s' % a[1], body)
+        print('mod #%s: %s%s%s' % (r['id'], 'deleted' if r.get('deleted') else r['status'], ', in events' if r.get('events') else '',
+                                   ' (the sender is told)' if r.get('told') else ''))
     elif a[0] == 'livery-import':
         import_liveries(a[1], pending='--pending' in a[2:])
     elif a[0] == 'move-traces':

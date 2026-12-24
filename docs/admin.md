@@ -16,6 +16,7 @@ Security Policy, since a page holding the admin key must not run anyone's script
 | Comments | The drivers' comments on their runs: hide or show. |
 | Reported messages | Inbox messages drivers reported: dismiss, delete, or ban the sender. |
 | Liveries | Liveries waiting to be published, and "link not working" reports. |
+| Mods | The drivers' mods waiting to be published, new versions of ones that are up, and reports; checks that a file you downloaded is the one its sender picked, and clears a car for events (see [mods.md](mods.md)). |
 | Drivers | Find a driver: reset their name or picture to Steam's, ban or unban. |
 | Teams | Close a team (an offensive name or tag). |
 | Banned | Everyone banned. |
@@ -47,7 +48,7 @@ python admin.py state
 | Stages | `route <file>`, `routes <folder>`, `stageid "<telemetry name>" <stage id>` |
 | Time trial | `tt-schedule <monday> <1\|2> "<track>" "<car>\|*" [weather] [time]`, `tt-private ...` (a private time trial page) |
 | Official competitions | `cup new\|set\|off`, `tcup new\|set\|off`, `league new\|set` from the JSON files in `tools/cups`, `tools/tcups` and `tools/leagues` |
-| Content | `comments [days]`, `comment-hide <id> [--show]`, `rally-delete <id>`, `league-banner <id>`, `team-delete <id>`, `liveries`, `livery <id> publish\|reject\|hide\|clear\|delete`, `livery-import <list.json>` |
+| Content | `comments [days]`, `comment-hide <id> [--show]`, `rally-delete <id>`, `league-banner <id>`, `team-delete <id>`, `liveries`, `livery <id> publish\|reject\|hide\|clear\|delete`, `livery-import <list.json>`, `mods [status]`, `mod <id> publish\|reject\|hide\|clear\|set\|delete ["note"] [--link <address>] [--events on\|off] [--file <path>]` |
 | Other | `discord [force]` (run the Discord bot now and say what it did), `move-traces` (into R2 once a bucket exists) |
 
 ## Bug reports

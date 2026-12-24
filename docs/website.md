@@ -20,7 +20,7 @@ reaches the site) and keeps a session cookie.
 | `/career`, `/licences` | CAREER in the menu: Road to Pro, and the licence tests, their medal times and boards. |
 | `/ranking`, `/teams`, `/t/<id>`, `/d/<steamId>`, `/me` | The world ranking, teams, and driver pages. |
 | `/credits`, `/inbox` | Your credits and the shop, and your messages. |
-| `/liveries`, `/setups` | Community content. |
+| `/mods`, `/liveries`, `/setups` | Community content: the drivers' mods (see [mods.md](mods.md)), liveries and setups. |
 | `/r/<code>` | A replay. |
 | `/guide`, `/changelog`, `/report`, `/developers`, `/donate` | How to play, what's new, reporting a problem, the API, supporting the project. |
 | `/admin` | The moderation page (see [admin.md](admin.md)). |
