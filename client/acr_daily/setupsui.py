@@ -21,6 +21,8 @@ SURFACE_OF = {'wales': 'Gravel', 'weles': 'Gravel', 'greece': 'Gravel', 'alsace'
               # (Fafe, Ouninpohja and Laukaa: the game's names of their places, and their stage ids)
               'world: portugal': 'Gravel', 'world: finland': 'Gravel', 'rsfafe': 'Gravel', 'rsouninpohja': 'Gravel',
               'rsglaukaa': 'Gravel',
+              # (Albert Palahí's Tossa and Semetín)
+              'costa brava': 'Tarmac', 'wrcgtossa': 'Tarmac', 'barum czech rally': 'Tarmac', 'semetin': 'Tarmac',
               # (Marcin Steblej's: the longer name first)
               'goworów gravel': 'Gravel', 'acrxslf27': 'Gravel', 'goworów snow': 'Snow', 'acrxssx31': 'Snow',
               'goworów': 'Tarmac', 'spalona 1983': 'Tarmac', 'spalona': 'Gravel', 'acrxsvt99': 'Tarmac', 'acrxsvp53': 'Gravel',

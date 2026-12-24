@@ -61,7 +61,7 @@ export const SURFACE = { Alsace: 'Tarmac', 'Monte Carlo': 'Tarmac', Wales: 'Grav
  *  name lacks (Balti Racing's stages, 22 Dec 2026: the game says "World: Portugal Short 1", Fafe's; their only stage in
  *  each country so far, another one there needs telling apart by its stage id). Marcin Steblej's stages (Poland, 22 Dec
  *  2026) are each a location of their own in the game, called as the stage: "Goworów Goworów" (the longer name first). */
-const NAMED_PLACES = [['Costa Brava Rally', 'Costa Brava'], ['Côte d\'Opale', 'Côte d\'Opale'],
+const NAMED_PLACES = [['Costa Brava Rally', 'Costa Brava'], ['Costa Brava', 'Costa Brava'], ['Barum Czech Rally Zlín', 'Czechia'], ['Côte d\'Opale', 'Côte d\'Opale'],
   ['Rallye du Touquet', 'Rallye du Touquet'], ['JAnVi Stages', 'JAnVi Stages'],
   ['World: Portugal', 'Portugal', 'Fafe'], ['World: Finland', 'Finland', 'Ouninpohja'],
   ['Goworów Gravel', 'Poland'], ['Goworów Snow', 'Poland'], ['Goworów', 'Poland'], ['Spalona 1983', 'Poland'], ['Spalona', 'Poland']];

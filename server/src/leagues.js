@@ -47,7 +47,7 @@ export const EVENT_RALLIES = [...RALLIES, 'Sweden'];
 // app's one stage list makes (client stagelist.OPEN), so only from that app on (the item's `eventsApp`: eventAppOf).
 // Balti Racing's Fafe and Ouninpohja and Lari Hoppula's Laukaa too (22 Dec 2026), under Portugal and Finland; Marcin
 // Steblej's Goworów and Spalona, under Poland (their calendars come with them: the stage builder's).
-export const COMMUNITY_EVENT_GROUPS = ['acrdaily', 'lousa', 'oxmod', 'palahi', 'neyte', 'crequy', 'janvi', 'balti', 'laukaa', 'tcacr', 'sknn'];
+export const COMMUNITY_EVENT_GROUPS = ['acrdaily', 'lousa', 'oxmod', 'palahi', 'neyte', 'crequy', 'janvi', 'balti', 'laukaa', 'tcacr', 'sknn', 'albert'];
 /** The first app that asks for a community track before DRIVE on an event and knows all their Rally Weekends. */
 export const COMMUNITY_EVENTS_APP = '0.2.8';
 /** The COMMUNITY item an event's stage needs (stage id as the game spells it), or null: a stage of the game's own. */

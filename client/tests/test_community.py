@@ -369,7 +369,9 @@ class TestCommunity(Base):
         self.write(own, 'FrencqWidehem_P.ucas', b'old')
         self.write(d, 'CoteOpaleMenu_20_P.utoc.acrdaily-off', b'old')
         self.write(d, 'other_mod_P.pak', b'unrelated')
-        want = sorted(['CoteOpaleMenu_20_P.utoc.acrdaily-off', os.path.join('Frencq-Widehem', 'FrencqWidehem_P.ucas')])
+        self.write(os.path.dirname(d), 'FrencqWidehem_P.ucas', b'old')    # (Paks itself: a maker's own installer's)
+        want = sorted(['CoteOpaleMenu_20_P.utoc.acrdaily-off', os.path.join('Frencq-Widehem', 'FrencqWidehem_P.ucas'),
+                       os.path.join('..', 'FrencqWidehem_P.ucas')])
         self.assertEqual(cm.older_files(self.game, man), want)
         self.assertEqual(cm.clashes(self.game, man), want)
         with self.assertRaises(cm.CommunityError) as e:

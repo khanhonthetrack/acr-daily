@@ -193,6 +193,13 @@ class OwnNames(unittest.TestCase):
         self.assertEqual(sw._group_of('zz_acrxs_s_acrxsuzuschool_P.utoc'), 'uzuschool')
         self.assertEqual(sw._group_of('zz_acrxs_tc_acrxsvt99_P.utoc'), 'tcacr')
 
+    def test_albert_palahis_full_tossa_apart_from_the_demo(self):
+        # (24 Dec 2026: the demo has calendars of ours beside it, stagecalendars.PACKS; the full one is in the one list)
+        for f in ('tossasantfeliu_P.utoc', 'semetin_30_P.ucas', 'tramosmenu_41_P.pak'):
+            self.assertEqual(sw._group_of(f), 'albert', f)
+        for f in ('tossasantfeliudemo_P.utoc', 'tossasantfeliuzcalendars_P.utoc'):
+            self.assertEqual(sw._group_of(f), 'palahi', f)
+
 
 if __name__ == '__main__':
     unittest.main()

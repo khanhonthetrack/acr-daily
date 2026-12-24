@@ -72,12 +72,13 @@ def for_stage(stage, rally=None):
 RALLY_ALIAS = {'sweden': 'sweden-3', 'finland': 'balti-ouninpohja', 'world:-finland': 'balti-ouninpohja',
                'world:-portugal': 'balti-fafe', 'poland': 'acrp-goworow', 'costa-brava': 'spain', 'costa-brava-rally': 'spain',
                'thiérache': 'thierache', "côte-d'opale": 'neyte-rallye-du-touquet', 'rallye-du-touquet': 'seby31-crequy',
-               'chile': 'community',                    # (Sando's BioBio: no photo of it yet, the community's own)
+               'czechia': 'community', 'chile': 'community',                    # (Sando's BioBio: no photo of it yet, the community's own)
                'janvi-stages': 'janvi-demo', 'janvi': 'janvi-demo'}
 # the community stages' own photos: (how their stage ids start, the photo), the first that fits
 STAGE_PHOTOS = (('RSFafeFade', 'balti-fafe'), ('RSOuninpohjaFade', 'balti-ouninpohja'), ('RsgLaukaa', 'lari-laukaa'),
                 ('AcrXsVt99', 'acrp-goworow'), ('AcrXsVp53', 'acrp-spalona'), ('AcrXsYf39', 'acrp-spalona-1983'),
                 ('AcrXsLf27', 'acrp-goworow-gravel'), ('AcrXsSx31', 'acrp-goworow-snow'), ('AcrXsZr31', 'acrp-jaszkowa'),
+                ('Semetin', 'community'),                 # (Albert Palahí's: none of its own yet)
                 ('AcrXsLB00', 'community'),               # (SKNN's RP24 Szuter: no picture of its own yet, as its card)
                 # (Neyte's pack: the new versions first, their ids start as the old ones')
                 ('FrencqWidehemV2', 'neyte-rallye-du-touquet'), ('CamiersLongvilliersSisteron', 'neyte-camiers-longvilliers-2'),

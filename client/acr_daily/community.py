@@ -241,6 +241,12 @@ def older_files(game, man):
             low = (n[:-len(OFF)] if n.endswith(OFF) else n).lower()
             if low in names and not (d == top and low in ours):
                 out.append(os.path.relpath(os.path.join(d, n), top))
+    paks = os.path.dirname(top)                          # (Paks itself: where Albert Palahí's own installer puts his demo)
+    try:
+        out += [os.path.relpath(os.path.join(paks, n), top) for n in os.listdir(paks)
+                if (n[:-len(OFF)] if n.endswith(OFF) else n).lower() in names]
+    except OSError:
+        pass
     return sorted(out)
 
 

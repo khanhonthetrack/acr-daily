@@ -438,6 +438,15 @@ export const GEO_FITS = {
   // ... Seby31's Créquy (the game calls it "Créquy (2025)") and Albert Palahí's Tossa de Mar - Sant Feliu, the same way
   "Rallye du Touquet Créquy (2025)": {"lat": 50.5033859, "lon": 2.0365312, "rotDeg": 45.16, "mirror": "x", "medianM": 3.4, "p90M": 9.9, "ok": true},
   "Costa Brava Rally Tram Nord": {"lat": 41.7578287, "lon": 2.9877449, "rotDeg": 180.04, "mirror": "x", "medianM": 1.7, "p90M": 2.8, "ok": true},
+  // ... his full Tossa (24 Dec 2026): the demo's road and place, all six stages on it; and his Semetín
+  "Costa Brava Les 365 Corbes": {"lat": 41.7578287, "lon": 2.9877449, "rotDeg": 180.04, "mirror": "x", "medianM": 1.7, "p90M": 2.8, "ok": true},
+  "Costa Brava Invers": {"lat": 41.7578287, "lon": 2.9877449, "rotDeg": 180.04, "mirror": "x", "medianM": 1.7, "p90M": 2.8, "ok": true},
+  "Costa Brava Tram Nord": {"lat": 41.7578287, "lon": 2.9877449, "rotDeg": 180.04, "mirror": "x", "medianM": 1.7, "p90M": 2.8, "ok": true},
+  "Costa Brava Penya-segats": {"lat": 41.7578287, "lon": 2.9877449, "rotDeg": 180.04, "mirror": "x", "medianM": 1.7, "p90M": 2.8, "ok": true},
+  "Costa Brava Tram Sud": {"lat": 41.7578287, "lon": 2.9877449, "rotDeg": 180.04, "mirror": "x", "medianM": 1.7, "p90M": 2.8, "ok": true},
+  "Costa Brava Pujada de Tossa": {"lat": 41.7578287, "lon": 2.9877449, "rotDeg": 180.04, "mirror": "x", "medianM": 1.7, "p90M": 2.8, "ok": true},
+  "Barum Czech Rally Zlín Tam": {"lat": 49.337577, "lon": 17.9219671, "rotDeg": 177.76, "mirror": "x", "medianM": 2.7, "p90M": 7.0, "ok": true},
+  "Barum Czech Rally Zlín Zpět": {"lat": 49.337577, "lon": 17.9219671, "rotDeg": 177.76, "mirror": "x", "medianM": 2.7, "p90M": 7.0, "ok": true},
   // ... JAnVi Sim Tech's demo: each place's whole road fitted (11 to 16 km, in the files), its stages the demo's 1.5 km of it
   "JAnVi Stages Fafe": {"lat": 41.4768851, "lon": -8.0873479, "rotDeg": 179.46, "mirror": "x", "medianM": 1.8, "p90M": 3.2, "ok": true},
   "JAnVi Stages Ruivães – Vila Pouc": {"lat": 41.4768851, "lon": -8.0873479, "rotDeg": 179.46, "mirror": "x", "medianM": 1.8, "p90M": 3.2, "ok": true},

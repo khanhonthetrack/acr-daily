@@ -416,7 +416,8 @@ test('Sweden (the game\'s 0.7) is a location events can be made in, with its sta
   assert.equal(sw.stages.length, 2);
 });
 
-test('community tracks in events: their places after the game\'s, each stage with the COMMUNITY item it needs', () => {
+test('community tracks in events: their places after the game\'s, each stage with the COMMUNITY item it needs', (t) => {
+  t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 24, 12) });      // (before TOSSA_FROM: Tossa's demo)
   const routes = [{ track: 'Sweden Vargåsvägen', stage_id: 'SwedenS1VargasenFullForward', length: 18651 },
     { track: 'Costa Brava Rally Tram Nord', stage_id: 'WrcgTossaNord', length: 7634 },
     { track: 'Portugal (Hattori Rally) Lousã', stage_id: 'AcrXsPtLousaFullForward', length: 6741 },
@@ -444,29 +445,29 @@ test('community tracks in events: their places after the game\'s, each stage wit
 });
 
 test('the overtake.gg stages in events too (14 Dec 2026), each place with the first app that sets its Rally Weekend up', (t) => {
-  t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 25, 4) });       // (from TOUQUET_FROM on: Neyte's pack of five)
+  t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 25, 4) });       // (from TOUQUET_FROM on: Neyte's pack of five, Tossa in full)
   // (the user: "add the community stages to the list/pool of tracks, to the csv league templates and everywhere else")
   const routes = [{ track: 'Wales Afon Bidno', stage_id: 'WelesS4HafrenSouthFullForward', length: 4793 },
-    { track: 'Costa Brava Rally Tram Nord', stage_id: 'WrcgTossaNord', length: 7634 },
+    { track: 'Thiérache S1', stage_id: 'AcrXsThi04FullForward', length: 7634 },
     { track: 'Côte d\'Opale Frencq - Widehem', stage_id: 'FrencqWidehemV2Nord', length: 11154 },
     { track: 'Côte d’Opale (Rallye du Touquet) Camiers - Longvilliers', stage_id: 'CamiersLongvilliersSisteronNord', length: 12476 },
     { track: 'Rallye du Touquet Créquy - St-Michel-sous-Bois', stage_id: 'CrequyFullForward', length: 15100 },
     { track: 'JAnVi Stages Fafe', stage_id: 'FafeFull', length: 1500 }];
   const cat = catalog(routes);
-  assert.deepEqual(cat.rallies.slice(5).map((r) => r.name), ['Costa Brava', 'Côte d\'Opale', 'JAnVi Stages', 'Rallye du Touquet']);
+  assert.deepEqual(cat.rallies.slice(5).map((r) => r.name), ['Côte d\'Opale', 'JAnVi Stages', 'Rallye du Touquet', 'Thiérache']);
   const by = Object.fromEntries(cat.rallies.map((r) => [r.name, r]));
   assert.deepEqual(by['Côte d\'Opale'].stages.map((s) => [s.name, s.requires, s.minApp]),
     [['Camiers - Longvilliers', 'neyte-rallye-du-touquet', '0.2.27'], ['Frencq - Widehem', 'neyte-rallye-du-touquet', '0.2.27']]);
   assert.equal(by['Rallye du Touquet'].stages[0].requires, 'seby31-crequy');
   assert.equal(by['JAnVi Stages'].stages[0].requires, 'janvi-demo');
-  assert.deepEqual([by['Côte d\'Opale'].minApp, by['Costa Brava'].minApp, by.Wales.minApp], ['0.2.27', COMMUNITY_EVENTS_APP, undefined]);
+  assert.deepEqual([by['Côte d\'Opale'].minApp, by['Thiérache'].minApp, by.Wales.minApp], ['0.2.27', COMMUNITY_EVENTS_APP, undefined]);
   // the first app each needs: the item's own (the old tracks keep 0.2.8), the newest of an event's
-  assert.equal(eventAppOf(itemOfStage('WrcgTossaNord')), '0.2.8');
+  assert.equal(eventAppOf(itemOfStage('AcrXsThi04FullForward')), '0.2.8');
   assert.equal(eventAppOf(itemOfStage('CrequyFullForward')), '0.2.16');
   assert.equal(COMMUNITY_EVENTS_NEWEST, '0.2.29');      // (SKNN's RP24 Szuter, 24 Dec 2026: its Rally Weekend from 0.2.29)
   assert.equal(communityAppFor(['Wales Afon Bidno'], routes), null);
-  assert.equal(communityAppFor(['Wales Afon Bidno', 'Costa Brava Rally Tram Nord'], routes), '0.2.8');
-  assert.equal(communityAppFor(['Costa Brava Rally Tram Nord', 'JAnVi Stages Fafe'], routes), '0.2.16');
+  assert.equal(communityAppFor(['Wales Afon Bidno', 'Thiérache S1'], routes), '0.2.8');
+  assert.equal(communityAppFor(['Thiérache S1', 'JAnVi Stages Fafe'], routes), '0.2.16');
   assert.ok(olderApp('0.2.15', '0.2.16') && olderApp('0.2.15.3', '0.2.16') && !olderApp('0.2.16', '0.2.16') && !olderApp('0.2.16.1', '0.2.16'));
   // never the test builds' nor the ones taken off
   assert.equal(eventItemOf('WrcgDePanzerplatteFull'), null);

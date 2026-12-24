@@ -89,7 +89,7 @@ BADGE = {'installed': (_('INSTALLED'), '#30D158'), 'update': (_('UPDATE'), '#1F6
 SWITCH_NAMES = {'acrdaily': 'London', 'lousa': 'Lousã', 'wrcg': 'WRC Generations', 'sando': 'Sando Rally'}
 # ...and the starts of their Rally Weekend calendars' and stages' names (Sando's have no calendars: Free Practice)
 SET_NAMES = {'acrdaily': ('AcrXsLn',), 'lousa': ('AcrXsPt',), 'wrcg': ('Wrcg',), 'sando': ('Sando',),
-             'palahi': ('WrcgTossa', 'WrcgCostaBrava'),
+             'palahi': ('WrcgTossa', 'WrcgCostaBrava'), 'albert': ('WrcgTossa', 'WrcgCostaBrava', 'Semetin'),
              'neyte': ('FrencqWidehem', 'CamiersLongvilliers', 'BernieullesRollez', 'VerlincthunHalinghen', 'VerchocqErgny',
                        'CoteOpale'),
              'janvi': ('Fafe', 'Bassacutena', 'Bessenay', 'Ouninpohja', 'JAnVi'), 'crequy': ('Crequy', 'Touquet'),

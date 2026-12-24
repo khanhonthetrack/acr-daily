@@ -236,7 +236,7 @@ test('a rally on community tracks: each track\'s own first app, the newest of th
   // (14 Dec 2026: the overtake.gg stages in events, from the app whose stage list gives them a Rally Weekend; the old
   // community tracks keep 0.2.8)
   const { env, db, id } = world();
-  db.prepare("INSERT INTO routes (track, points, length, updated, stage_id) VALUES ('Costa Brava Rally Tram Nord', '[]', 7634, 0, 'WrcgTossaNord'), ('Rallye du Touquet Créquy - St-Mi', '[]', 15100, 0, 'CrequyFullForward')").run();
+  db.prepare("INSERT INTO routes (track, points, length, updated, stage_id) VALUES ('Thiérache S1', '[]', 7634, 0, 'AcrXsThi04FullForward'), ('Rallye du Touquet Créquy - St-Mi', '[]', 15100, 0, 'CrequyFullForward')").run();
   const as = async (ua, eventId) => {
     const url = new URL(`https://acrdaily.com/api/events/${eventId}/start`);
     const req = new Request(url, { method: 'POST', headers: { 'User-Agent': `ACR-Daily/${ua} public` },
@@ -247,11 +247,11 @@ test('a rally on community tracks: each track\'s own first app, the newest of th
   const on = (...tracks) => db.prepare(`INSERT INTO league_events (league_id, name, rally, car, rules, stages, opens, closes, created, hide)
     VALUES ('club0001', 'Round 2', 'x', 'Skoda Fabia RS Rally2', '{}', ?, ?, ?, 0, NULL)`).run(JSON.stringify(tracks.map((track, k) =>
     ({ track, day: 1, service: k === 0, weather: 'Clear', time: `1${k}:00` }))), NOW - 3600000, NOW + 86400000).lastInsertRowid;
-  const tossa = on('Wales Afon Biga', 'Costa Brava Rally Tram Nord');
-  const crequy = on('Costa Brava Rally Tram Nord', 'Rallye du Touquet Créquy - St-Mi');
-  assert.equal((await as('0.2.7', tossa)).status, 426);
-  assert.match((await as('0.2.7', tossa)).body.error, /needs ACR Daily 0\.2\.8 or newer/);
-  assert.equal((await as('0.2.15', tossa)).status, 200, 'the old ones: as before');
+  const thi = on('Wales Afon Biga', 'Thiérache S1');
+  const crequy = on('Thiérache S1', 'Rallye du Touquet Créquy - St-Mi');
+  assert.equal((await as('0.2.7', thi)).status, 426);
+  assert.match((await as('0.2.7', thi)).body.error, /needs ACR Daily 0\.2\.8 or newer/);
+  assert.equal((await as('0.2.15', thi)).status, 200, 'the old ones: as before');
   const old = await as('0.2.15', crequy);
   assert.equal(old.status, 426);
   assert.match(old.body.error, /COMMUNITY tracks: it needs ACR Daily 0\.2\.16 or newer/);

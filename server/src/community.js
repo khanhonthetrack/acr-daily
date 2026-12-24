@@ -341,6 +341,9 @@ const PALAHI_TOSSA = {
   // (0.2.8: the first app whose stage switch knows its files, stageswitch GROUPS 'palahi'; an older one takes a
   // container of no set's that carries the stage list for Sando Rally's, and would show and hide it with his)
   minApp: '0.2.8',
+  // (the full version takes its place, PALAHI_TOSSA_FULL; `changes`: whoever makes an event on it before is told)
+  get off() { return Date.now() >= TOSSA_FROM; },
+  get changes() { return TOSSA_FROM; },
   name: 'Tossa de Mar - Sant Feliu',
   subtitle: 'Albert Palahí · 7.7 km · tarmac · Spain · demo',
   description: 'The GI-682 between Tossa de Mar and Sant Feliu de Guíxols, from a LiDAR scan: a narrow road that '
@@ -870,6 +873,81 @@ const SKNN_SZUTER = {
   },
 };
 
+// Albert Palahí's Christmas gift (24 Dec 2026, the user: "Add these 2 to community tracks. From Albert Palahi"): the full Tossa
+// de Mar and the first beta of Semetín, free on a public post of his Patreon (its files download without an account). Each
+// zip has the stage's one container, which carries its own copy of the stage list; the small menu containers beside it
+// (tramosmenu_41_P, one for each combination of his stages, all of one name) are his installer's: the app's own one stage
+// list does that work (client stagelist.OPEN 'albert'), with a Rally Weekend for both, so they are left out.
+const ALBERT_APP = '0.2.29';                   // (the first app that knows the set: stageswitch.GROUPS, stagelist.OPEN)
+const ALBERT_POST = 'https://www.patreon.com/posts/179189650';
+/** The full Tossa takes the demo's place at this moment (with Neyte's pack, TOUQUET_FROM): the last open event on the demo
+ *  closes then. The game calls the demo's place "Costa Brava Rally" and the full one's "Costa Brava": the routes and the
+ *  events still to come change with the cron (src/routesnext.js, migration 0107). */
+export const TOSSA_FROM = TOUQUET_FROM;
+const albert = (it, version, zip, stem, folder, files, replaces) => ({
+  kind: 'track',
+  minApp: ALBERT_APP,
+  eventsApp: ALBERT_APP,
+  author: 'Albert Palahí',
+  surface: 'Tarmac',
+  group: 'albert',
+  tool: 'ACR Daily',
+  terms: 'Free from Albert Palahí, downloaded from his own Patreon, never hosted here. ' + UNOFFICIAL,
+  support: { name: 'Patreon', url: 'https://www.patreon.com/cw/AlbertPalahi' },
+  page: ALBERT_POST,
+  package: {
+    version, acrBuild: '26756580',
+    zip: { ...zip, page: ALBERT_POST },
+    files: files.map(([x, size, sha256]) => ({ name: `${stem}.${x}`, from: `${folder}/paks/${stem}.${x}`, size, sha256 })),
+    ...(replaces ? { replaces } : {}),
+    // (Sando's tools, unless on the PC already: the app makes its one stage list with them)
+    tools: STAGE_EXPORTER.base.download,
+  },
+  ...it,
+});
+const PALAHI_TOSSA_FULL = Object.defineProperty(albert({
+  id: 'palahi-tossa-full',
+  name: 'Tossa de Mar - Sant Feliu',
+  subtitle: "Albert Palahí · 6 stages, 7.7 to 19.9 km · tarmac · Spain",
+  description: "The GI-682 between Tossa de Mar and Sant Feliu de Guíxols, from a LiDAR scan: a narrow road that twists along the Costa Brava cliffs, the sea on one side and rock on the other. The full version, free since Christmas 2026: the whole road both ways and four shorter stages. It takes the place of the demo. In the game it is under Costa Brava, in Free Practice and Rally Weekend. INSTALL downloads it from his Patreon (2.4 GB).",
+  location: 'Costa Brava',
+  stages: [
+    { stageId: 'WrcgTossaFull', name: 'Tossa - Sant Feliu (Les 365 Corbes)' },
+    { stageId: 'WrcgTossaRFull', name: 'Sant Feliu - Tossa (Invers)' },
+    { stageId: 'WrcgTossaNord', name: 'Rosamar - Sant Feliu (Tram Nord)' },
+    { stageId: 'WrcgTossaPenya', name: 'Sant Feliu - Rosamar (Penya-segats)' },
+    { stageId: 'WrcgTossaSud', name: 'Rosamar - Tossa (Tram Sud)' },
+    { stageId: 'WrcgTossaPujada', name: 'Tossa - Rosamar (Pujada de Tossa)' },
+  ],
+  photo: 'spain',
+  credits: 'By Albert Palahí (patreon.com/cw/AlbertPalahi), made from a LiDAR scan, downloaded from his Patreon. Pace notes: '
+    + 'Xavi; road signs: Danilo. Sign faces from Wikimedia Commons, four of them CC BY-SA (Gigillo83, Majafego).',
+}, '0.9.8-r3', { name: 'ACR_Tossa_Sant_Feliu_FULL_Installer_v0.9.8_r3.zip', size: 2382536687,
+  sha256: '246ab4069dd887e8d872180f067a775d08114f5c9eff1061c0817d32066d4ea1',
+  url: 'https://www.patreon.com/file?h=179189650&m=810433681' }, 'tossasantfeliu_P', 'ACR_Tossa_Sant_Feliu_FULL_Installer_v0.9.8_r3', [
+  ['pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+  ['ucas', 2315822656, 'e555cdecd4e2e92865e4ca430c75f524f295272bd892cfcca4796c404dd74563'],
+  ['utoc', 1993786, 'b45aee069954fc67a7722a89c679d8dd995a0a9ff629caa9b8b9959053c38e57'],
+], { items: ['palahi-tossa'], files: ['pak', 'ucas', 'utoc'].map((x) => `tossasantfeliudemo_P.${x}`) }),
+'off', { get: () => Date.now() < TOSSA_FROM, enumerable: true });
+const PALAHI_SEMETIN = albert({
+  id: 'palahi-semetin',
+  name: 'Semetín',
+  subtitle: "Albert Palahí · 11.8 km, both ways · tarmac · Czechia · beta",
+  description: "A classic of the Barum Czech Rally Zlín, from a LiDAR scan: fast, very narrow tarmac through woods and villages by Vsetín, with crowds, log piles and pace notes. A first beta. In the game it is under Barum Czech Rally Zlín, in Free Practice and Rally Weekend. INSTALL downloads it from his Patreon (0.9 GB).",
+  location: 'Barum Czech Rally Zlín',
+  stages: [{ stageId: 'SemetinFull', name: 'Semetín' }, { stageId: 'SemetinBack', name: 'Semetín (zpět)' }],
+  photo: 'community',                          // (until a picture of its own)
+  credits: 'By Albert Palahí (patreon.com/cw/AlbertPalahi), downloaded from his Patreon. LiDAR and orthophoto: ČÚZK, 2026 '
+    + '(CC BY 4.0); buildings and side roads (c) OpenStreetMap contributors. Pace notes: Xavi; road signs: Danilo.',
+}, '0.8.1-r3', { name: 'ACR_Semetin_Installer_v0.8.1_r3.zip', size: 877986075,
+  sha256: 'f8d8de49161b12d0bcfe4e9e5833a4203aa3560b62ead5630345827e1cb0c3fb',
+  url: 'https://www.patreon.com/file?h=179189650&m=810433737' }, 'semetin_30_P', 'ACR_Semetin_Installer_v0.8.1_r3', [
+  ['pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+  ['ucas', 812777824, '378534a7a10558eab325a56309839d9314f8a18b941b9f434990064064466f32'],
+  ['utoc', 510841, '6b7a4f03fea395735322e22ca6e1cf13443b293106cd8ef98148e1f64aee6200'],
+]);
+
 // Marcin Steblej's stages in Poland (22 Dec 2026, the user: "add them to the installer ... with pictures and credit"), shared
 // as .tcacr files (TreCorsa's, a zip with the stage in the open acrxs/stage-ir format) in a .rar on MEGA. MEGA downloads in
 // the browser only: INSTALL opens the page, the app finds the .rar, and makes the stage on the player's PC from it and their
@@ -1056,6 +1134,8 @@ export const COMMUNITY = [
       },
       ...OXMOD_ITEMS,
       PALAHI_TOSSA,
+      PALAHI_TOSSA_FULL,
+      PALAHI_SEMETIN,
       TOUQUET, ...NEYTE_ITEMS,
       SEBY31_CREQUY,
       JANVI_DEMO,
@@ -1078,7 +1158,9 @@ export const COMMUNITY_STAGE_IDS = ITEMS.flatMap((it) => (it.stages || []).map((
 /** The item a stage id belongs to (case-insensitive: the save's case varies), or null. */
 export function itemOfStage(stageId) {
   const id = String(stageId || '').toLowerCase();
-  return ITEMS.find((it) => (it.stages || []).some((s) => s.stageId.toLowerCase() === id)) || null;
+  // (Tossa's demo and its full version share a stage id: the one on offer now)
+  const has = ITEMS.filter((it) => (it.stages || []).some((s) => s.stageId.toLowerCase() === id));
+  return has.find((it) => !it.off) || has[0] || null;
 }
 
 /** Each item's words as its card shows them (subtitle, description), for their translations: tools/i18n/extract.py

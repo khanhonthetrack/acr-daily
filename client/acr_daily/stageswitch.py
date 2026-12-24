@@ -50,6 +50,9 @@ GROUPS = {'acrdaily': (('~mods',), ('zz_acrxs_',)), 'lousa': (('~mods',), ('zz_a
           # (24 Dec 2026: SKNN's RP24 Szuter, ACR Extra Stages' kit as London's: without its own names here its files
           # were London's set, and with only the two in the game one stage list hid the other's stages)
           'sknn': (('~mods',), ('zz_acrxs_registry_acrxslb00', 'zz_acrxs_s_acrxslb00')),
+          # (24 Dec 2026: Albert Palahí's full Tossa and Semetín, each with a stage list of its own in it; and the small list his
+          # installer adds for the stages of his it finds, which _sando would take for Sando's)
+          'albert': (('', '~mods'), ('tossasantfeliu_', 'semetin_', 'tramosmenu_')),
           'wrcg': (('', '~mods'), ('pakchunk99-wrcg',)), 'sando': None}
 _PACENOTE = re.compile(rb'DT_Pacenote([A-Za-z0-9_]{3,60})')
 _STOCK = re.compile(r'^(global|pakchunk\d+(optional)?-windows)\.', re.I)

@@ -578,6 +578,25 @@ class Built(unittest.TestCase):
         self.assertEqual(settings.load()[sl.LOCATIONS], {'RsgLaukaa01R2Forward': 'Finland', 'RSFafeFadeFullForward': 'BaltiRacingPortugal'})
         self.assertEqual(rw.location_preset('RSFafeFadeFullForward'), 'BaltiRacingPortugalWeekendShort')
 
+    def test_albert_palahis_tossa_and_semetin_in_one_list_without_his_installers_menu(self):
+        # (24 Dec 2026: each stage's container has a stage list of its own, one hiding the other's; his installer's menu may
+        # still name a stage taken out here)
+        from acr_daily import rallyweekend as rw
+        run = self._only([('tossasantfeliu_P', [TRACKS], [track('WrcgTossa', 'WrcgCostaBravaRally', 'WrcgTossaFull', ('FreePractice',))]),
+                          ('semetin_30_P', [TRACKS], [track('Semetin', 'SemetinRally', 'SemetinFull', ('FreePractice', 'Rally'))]),
+                          ('tramosmenu_41_P', [TRACKS], [track('Biskupice', 'SemetinRally', 'BiskupiceFull', ('FreePractice',))])])
+        self.assertEqual([os.path.basename(c[0]) for c in sl.carriers(self.game)], ['tossasantfeliu_P', 'semetin_30_P'])
+        self.assertTrue(sl.needed(self.game))
+        sl.build(self.game, self.tool, run=run)
+        rows = {r['Name']: r for r in sl._rows(self.written['DT_Tracks.uasset'])}
+        self.assertTrue({'WrcgTossa', 'Semetin'} <= set(rows))
+        self.assertNotIn('Biskupice', rows)
+        self.assertEqual(types(rows['WrcgTossa']), ['FreePractice', 'Rally'])
+        self.assertEqual(rw.location_preset('WrcgTossaFull'), 'WrcgCostaBravaRallyWeekendShort')
+        self.assertEqual(rw.location_preset('SemetinFull'), 'SemetinRallyWeekendShort')
+        cal = {r['Name'] for r in sl._rows(self.written['DT_RallyWeekendCalendarPreset.uasset'])}
+        self.assertTrue({'WrcgCostaBravaRallyWeekendShort', 'SemetinRallyWeekendShort'} <= cal)
+
     def test_two_stages_of_one_maker_bring_their_data_layers_both(self):
         # (22 Dec 2026, Balti Racing's Fafe and Ouninpohja: a stage's start, finish and marshals are in the data layers its
         # variants name; the game loads one copy of the table)

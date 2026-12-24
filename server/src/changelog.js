@@ -80,6 +80,7 @@ export const CHANGELOG = [
       NOTE(N_("Merry Christmas from ACR Daily! Thank you for driving with us.")),
       NOTE(N_("Ghost cars are now ON for everyone: drivers on your stage show as cars in the game. Turn off: SETTINGS › Ghost cars. Sorry if you have to do it again :)")),
       NEW(N_("DOWNLOADS › TRACKS: RP24 Szuter by SKNN, Masuria gravel ending with Rally Poland 2024's Olecko stage. Rally Weekend and events too.")),
+      NEW(N_("DOWNLOADS › TRACKS, free from Albert Palahí: Semetín, a Barum Rally classic, and from 25 December, 04:00 UTC, the full Tossa de Mar with six stages.")),
       FIX(N_("REPLAYS and TV: no more stutter on the cockpit, in-car and passenger cameras. The game's co-driver no longer tries to call the notes of the car you watch.")),
       FIX(N_("Sign in with Steam on networks that block the app's server address: the app switches to acrdaily.com by itself.")),
       BETTER(N_("Jaszkowa Reverse shows under its own name, and under Poland, in the game's menus.")),

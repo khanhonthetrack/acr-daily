@@ -100,7 +100,12 @@ OPEN = {'neyte': 'Stages by Neyte (overtake.gg).', 'crequy': 'Stage by Seby31 (o
         'balti': 'Stages by Balti Racing (patreon.com/cw/BaltiRacingTracks).',
         'laukaa': 'Stage by Lari Hoppula (acr.lari.dev).',
         # (24 Dec 2026: SKNN's RP24 Szuter, Free Practice only in its own list: three calendars of its place here)
-        'sknn': 'Stage by SKNN (Google Drive).'}
+        'sknn': 'Stage by SKNN (Google Drive).',
+        # (24 Dec 2026: Albert Palahí's full Tossa, no calendars in its own list, and Semetín, one of its own)
+        'albert': 'Stages by Albert Palahí (patreon.com/cw/AlbertPalahi).'}
+# The list Albert Palahí's own installer adds beside his stages (one of a fixed set, by which of them it found): every row of
+# it is in the stages' own containers, and after a stage is taken out here it still names it, a stage the game hasn't.
+MENU = re.compile(r'^tramosmenu_\d+_P$', re.I)
 # Lari Hoppula's Laukaa brings none of TABLES: its database (DA_DBMain, its own copy) names tables of its own for the
 # stage list, each made of the game's (whichever copy loads: ours) and its own rows, so it needs nothing of our list to
 # show, and its rows stay where they are (own_db). Only its location's Rally Weekend calendars are missing: they go in
@@ -232,7 +237,7 @@ def carriers(game):
             if not n.lower().endswith('.utoc'):
                 continue
             stem = n[:-len('.utoc')]
-            if _STOCK.match(stem) or stem.lower() in (NAME.lower(), *(o.lower() for o in OLD_NAMES)):
+            if _STOCK.match(stem) or MENU.match(stem) or stem.lower() in (NAME.lower(), *(o.lower() for o in OLD_NAMES)):
                 continue
             try:
                 with open(os.path.join(d, n), 'rb') as f:
