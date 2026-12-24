@@ -120,7 +120,12 @@ export const LC = {
   // (14 Dec 2026, 61 best times of 21 drivers, the fit centred on R1-R4, server/tools/licence-tune.mjs --min 5: R1-R4 as
   // they were, within 2 %; R5's two blind crests 17 % slower than the model for all three who drove it: no gold, no
   // silver. Made easier only: a medal once shown stays.)
-  tune: { 'rookie-01': 0.95, 'rookie-02': 1.01, 'rookie-03': 1.03, 'rookie-04': 1.03, 'rookie-05': 1.11 },
+  // (24 Dec 2026, 3,488 best times of 415 drivers, the same tool with --min 10: the eight tests whose gold was out of
+  // reach. Club 4's crests are 17 % slower than the model: 1 gold in 49, where a Club test's usual is 9 in 10. Easier
+  // only, again; the tests the model has too slow stay as they are.)
+  tune: { 'rookie-01': 0.95, 'rookie-02': 1.01, 'rookie-03': 1.03, 'rookie-04': 1.03, 'rookie-05': 1.18,
+    'club-04': 1.17, 'club-06': 1.08, 'continental-04': 1.10, 'continental-06': 1.11, 'continental-12': 1.12,
+    'world-04': 1.12, 'world-06': 1.17 },
 };
 export const MEDALS = ['gold', 'silver', 'bronze'];
 
