@@ -4626,4 +4626,5 @@ export default {
   "SETTINGS › In-game displays: set a key, or a wheel or pad button, to hide and show the ghost cars while you drive.": "設定 › ゲーム内表示：走行中にゴーストカーを表示・非表示するキー、またはハンドルやパッドのボタンを設定できます。",
   "DOWNLOADS › TRACKS: RP24 Szuter (Olecko) by SKNN has a new version: the road on its real line and width, and a lighter load on your PC.": "ダウンロード › コース：SKNN 制作の RP24 Szuter（Olecko）に新バージョン。道が実際の位置と幅になり、PC への負荷も軽くなりました。",
   "DRIVE now asks you to update a community track first when its road has changed since your version.": "「ドライブ」は、お使いのバージョンから道が変わったコミュニティのコースを、先に更新するよう確認するようになりました。",
+  "Events and ranked: starting Forêt de Munster right after Forêt in Alsace is no longer taken for a restart that ends your rally.": "イベントとランク戦：アルザスで Forêt の直後に Forêt de Munster をスタートしても、リスタートとみなされてラリーが終わることはなくなりました。",
 };
