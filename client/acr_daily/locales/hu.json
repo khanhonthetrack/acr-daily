@@ -4151,5 +4151,9 @@
  "SS%d was already started, so this run doesn't count. If ACR Daily closed during it, send diagnostics in SETTINGS: the stewards can add your time.": "Az SS%d már el lett kezdve, ezért ez a futam nem számít. Ha az ACR Daily közben bezárult, küldj diagnosztikát itt: BEÁLLÍTÁSOK. A versenybírók beírhatják az idődet.",
  "%s is damaged. Download it again.": "A(z) %s sérült. Töltsd le újra.",
  "Found %s, but ACR Daily needs %s. Is there a newer version on its page? Tell us: acrdaily.com/report": "Megvan: %s, de az ACR Dailynek ez kell: %s. Van újabb verzió az oldalán? Írd meg: acrdaily.com/report",
- "%s not found in your downloads yet. Have the file? Drop it on the box above the list, or click the box to pick it.": "%s még nincs a letöltéseid között. Megvan a fájl? Húzd a lista feletti mezőre, vagy kattints a mezőre a kiválasztásához."
+ "%s not found in your downloads yet. Have the file? Drop it on the box above the list, or click the box to pick it.": "%s még nincs a letöltéseid között. Megvan a fájl? Húzd a lista feletti mezőre, vagy kattints a mezőre a kiválasztásához.",
+ "ACR DAILY IS CLOSED": "AZ ACR DAILY BEZÁRULT",
+ "Open it again before you start, or your run won't count.": "Nyisd meg újra a rajt előtt, különben a futamod nem számít.",
+ "This run isn't being timed. Open ACR Daily again before your next start.": "Ezt a futamot most nem méri semmi. Nyisd meg újra az ACR Dailyt a következő rajtod előtt.",
+ "Open it again so your time can be sent.": "Nyisd meg újra, hogy el lehessen küldeni az idődet."
 }

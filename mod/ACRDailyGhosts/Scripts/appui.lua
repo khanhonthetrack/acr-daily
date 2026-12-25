@@ -41,7 +41,8 @@ local TAG = "[ACRDailyApp] "
 local DIR = (os.getenv("APPDATA") or ".") .. "\\ACR Daily\\"
 local FILE = DIR .. "ingame-app.txt"
 local EVENTS = DIR .. "ingame-app-events.txt"
-local ALIVE_S = 4.0              -- the app's file not written for this long: the app is gone (tile and pages away)
+local ALIVE_S = 4.0              -- the app's file not written for this long: the app is gone (tile and pages away; on a
+                                 -- stage of ours, said a little later: GONE)
 local Z = 400                    -- over the game's menus and our other displays
 
 local function log(fmt, ...) print(TAG .. string.format(fmt, ...) .. "\n") end
@@ -1569,12 +1570,85 @@ end
 --- (this file about to be loaded again, testing: its pages away, the game's menu back; the tile is kept and taken over)
 function M.unload()
     if shown then show(false) end
+    pcall(GONE.drop)
     drop_page()
     drop_overlay()                                       -- (WATCH's broadcast: not left behind by a dev reload)
     if chatbox then pcall(chat_close, os.clock()) end   -- (the chat's box too: one stayed on screen after a reload)
     if f then f:close() f = nil end
     if ev_f then ev_f:close() ev_f = nil end
 end
+
+-- ---------------------------------------------------------------------- the app gone on one of its stages
+-- ACR Daily closed (or crashed) while the driver is on a stage it took the game to: said over the stage. Nothing did, and
+-- a ranked rally's SS6 was driven on untimed (Kasp3rrr's, 25 Dec 2026). The words are the app's own, sent while it runs
+-- (data.gone = {title, start, run, finish}, in its language); which one depends on where the run is:
+--   start   the stage clock not running: the app open again before it does, the run counts. Stays up.
+--   run     the clock running: the app takes no run it didn't see start. Up for RUN_S, then out of the driver's way, and
+--           again past the finish line.
+--   finish  the app went KEPT_S or more after the line: it kept the run and sends it when it is open again. Stays up.
+local GONE = {
+    AFTER_S = 8.0,            -- (past ALIVE_S, counted in frames seen: a level loading, or the app busy, is not it gone)
+    RUN_S = 15.0,
+    KEPT_S = 4.0,             -- (it takes the clock stopped a moment for the finish: judge.py)
+    for_s = 0.0, at = nil, what = nil, since = 0.0, P = nil, key = nil,
+}
+function GONE.drop()
+    local P = GONE.P
+    GONE.P, GONE.key = nil, nil
+    if P and P.w:IsValid() then P.w:RemoveFromParent() end
+end
+-- a level loaded: its widget is gone with the old one, only forgotten (new_world); the next stage may still count
+function GONE.new_world()
+    GONE.P, GONE.key, GONE.what = nil, nil, nil
+end
+-- -> which of the words to show now, or nil. line: when the finish line was crossed (nil: not yet); clock: the stage
+-- clock, s (0: not running); seen: when the app was last there
+function GONE.say(t, line, clock, seen)
+    local what = line and (seen >= line + GONE.KEPT_S and "finish" or "over") or clock > 0 and "run" or "start"
+    if what ~= GONE.what then GONE.what, GONE.since = what, t end
+    if what == "run" and t - GONE.since > GONE.RUN_S then return nil end
+    return what == "over" and "run" or what
+end
+function GONE.show(title, line)
+    local key = title .. "\n" .. line
+    if GONE.P and GONE.key == key and GONE.P.w:IsValid() and GONE.P.w:IsInViewport() then return end
+    GONE.drop()
+    local P = K.root(Z + 30)
+    if not P then return end
+    P.buttons, P.scrolls, P.edits, P.texts, P.lives = {}, {}, {}, {}, {}
+    local body = build(P, {t = "box", bg = "0A1428", a = 0.94, r = 6, p = {22, 12, 22, 14}, ol = "FF2D3A", olw = 2,
+                           c = {t = "col", gap = 2, c = {{t = "txt", s = title, sz = 22, f = "bold", fg = "FF5A64", al = "c"},
+                                                         {t = "txt", s = line, sz = 18, f = "semi", fg = "F4F4F5", al = "c"}}}})
+    if not body then P.w:RemoveFromParent() return end
+    local s = P.canvas:AddChildToCanvas(body)
+    local _k, w, h, x = ov_scale()                       -- (triple screens: on the middle one, as the overlay)
+    s:SetAutoSize(true)
+    s:SetAnchors({Minimum = {X = 0.0, Y = 0.0}, Maximum = {X = 0.0, Y = 0.0}})
+    s:SetAlignment({X = 0.5, Y = 0.0})
+    s:SetPosition({X = x + w / 2.0, Y = h * 0.14})
+    GONE.P, GONE.key = P, key
+end
+-- (looked at four times a second) mine: on a stage ACR DAILY took the game to; -> is it saying so
+function GONE.tick(t, alive, mine, words)
+    local dt = math.min(math.max(t - (GONE.at or t), 0.0), 1.0)
+    GONE.at = t
+    if alive then
+        GONE.for_s, GONE.what = 0.0, nil
+    elseif state.seq_t then                              -- (never there in this game: nothing of ours went away)
+        GONE.for_s = GONE.for_s + dt
+    end
+    local line = nil
+    if not alive and mine and type(words) == "table" and GONE.for_s >= GONE.AFTER_S and drive and drive.race_time then
+        local f = rawget(_G, "ACRDAILY_FINISH")
+        line = words[GONE.say(t, type(f) == "table" and f.at or nil, drive.race_time(), state.seq_t) or ""]
+    end
+    if type(line) == "string" and type(words.title) == "string" then
+        GONE.show(words.title, line)
+    elseif GONE.P then
+        GONE.drop()
+    end
+end
+-- (GONE ends)
 
 -- ---------------------------------------------------------------------- every frame
 local world_at, world_name = nil, nil
@@ -1604,6 +1678,7 @@ local function new_world()
     local cmd_n = menu.cmd_n
     menu = {cmd_n = cmd_n}
     page = nil
+    GONE.new_world()
     ov = nil                                             -- (WATCH's broadcast: gone with the old level, made anew)
     if chatbox then                                      -- (a box typed in: gone with it too, the interview's words kept)
         if chatbox.target == "quiz" then tell("text", "quiz.words " .. (chatbox.words or ""))
@@ -1706,6 +1781,11 @@ function M.tick(t)
         if not shown and tile_ok() then pcall(function() menu.tile:SetKeyboardFocus() end) end
     end
 
+    if frame % 15 == 0 then
+        local ok, e = pcall(GONE.tick, t, alive, ours and world_name ~= nil and not world_name:find("MainMenu", 1, true),
+                            type(state.data) == "table" and state.data.gone or nil)
+        if not ok then print("[ACRDailyApp] app gone: " .. tostring(e) .. "\n") end
+    end
     if not alive then
         if shown then show(false) end
         if page then drop_page() end

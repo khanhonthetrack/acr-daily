@@ -4151,5 +4151,9 @@
  "SS%d was already started, so this run doesn't count. If ACR Daily closed during it, send diagnostics in SETTINGS: the stewards can add your time.": "SS%d 已经发车，因此本次行驶不计入成绩。如果 ACR Daily 在途中自行关闭，请在“设置”中发送诊断信息：赛事干事可以补录你的成绩。",
  "%s is damaged. Download it again.": "%s 已损坏，请重新下载。",
  "Found %s, but ACR Daily needs %s. Is there a newer version on its page? Tell us: acrdaily.com/report": "找到了 %s，但 ACR Daily 需要的是 %s。它的页面上有更新的版本吗？请告诉我们：acrdaily.com/report",
- "%s not found in your downloads yet. Have the file? Drop it on the box above the list, or click the box to pick it.": "在你的下载中还没找到 %s。已有文件？把它拖到列表上方的框中，或点击该框进行选择。"
+ "%s not found in your downloads yet. Have the file? Drop it on the box above the list, or click the box to pick it.": "在你的下载中还没找到 %s。已有文件？把它拖到列表上方的框中，或点击该框进行选择。",
+ "ACR DAILY IS CLOSED": "ACR DAILY 已关闭",
+ "Open it again before you start, or your run won't count.": "请在出发前重新打开，否则本次成绩不计。",
+ "This run isn't being timed. Open ACR Daily again before your next start.": "本次驾驶未计时。请在下次出发前重新打开 ACR Daily。",
+ "Open it again so your time can be sent.": "请重新打开，以便发送你的成绩。"
 }

@@ -4209,5 +4209,9 @@
  "SS%d was already started, so this run doesn't count. If ACR Daily closed during it, send diagnostics in SETTINGS: the stewards can add your time.": "La SS%d era già stata iniziata: questo passaggio non conta. Se ACR Daily si è chiuso durante la prova, invia la diagnostica in IMPOSTAZIONI: i commissari possono aggiungere il tuo tempo.",
  "%s is damaged. Download it again.": "%s è danneggiato. Scaricalo di nuovo.",
  "Found %s, but ACR Daily needs %s. Is there a newer version on its page? Tell us: acrdaily.com/report": "Trovato %s, ma ad ACR Daily serve %s. C'è una versione più nuova sulla sua pagina? Diccelo: acrdaily.com/report",
- "%s not found in your downloads yet. Have the file? Drop it on the box above the list, or click the box to pick it.": "%s non è ancora nei tuoi download. Hai il file? Trascinalo sul riquadro sopra l'elenco, o cliccalo per sceglierlo."
+ "%s not found in your downloads yet. Have the file? Drop it on the box above the list, or click the box to pick it.": "%s non è ancora nei tuoi download. Hai il file? Trascinalo sul riquadro sopra l'elenco, o cliccalo per sceglierlo.",
+ "ACR DAILY IS CLOSED": "ACR DAILY È CHIUSO",
+ "Open it again before you start, or your run won't count.": "Riaprilo prima di partire, o la tua prova non conterà.",
+ "This run isn't being timed. Open ACR Daily again before your next start.": "Questa prova non viene cronometrata. Riapri ACR Daily prima della prossima partenza.",
+ "Open it again so your time can be sent.": "Riaprilo per poter inviare il tuo tempo."
 }

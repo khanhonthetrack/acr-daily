@@ -4658,4 +4658,5 @@ export default {
   "Ranked and World Rally Series: if the app closed during a stage, driving that stage again afterwards is no longer a DNF.": "Rallies clasificatorios y World Rally Series: si la app se cerró durante un tramo, volver a correrlo después ya no es un DNF.",
   "SETTINGS › Send diagnostics now includes why ACR Daily itself closed or crashed, so we can fix it.": "AJUSTES › Enviar diagnóstico incluye ahora por qué se cerró o falló el propio ACR Daily, para que podamos arreglarlo.",
   "DOWNLOADS: when a file you downloaded yourself can't be found or is the wrong version, the app now says so and what to do.": "DESCARGAS: si un archivo que descargaste tú no se encuentra o es otra versión, la app ahora lo dice y explica qué hacer.",
+  "If ACR Daily closes while you're on a stage, the game now shows a warning and tells you what to do.": "Si ACR Daily se cierra mientras estás en un tramo, el juego ahora muestra un aviso y te dice qué hacer.",
 };

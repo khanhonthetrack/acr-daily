@@ -148,6 +148,16 @@ def head_size(labels):
     return sz
 
 
+def gone_words():
+    """What the mod says over a stage once the app has gone (closed or crashed: appui.lua GONE), sent while it runs. By
+    where the run is: before the start, on the clock (a run the app didn't see start is never taken: judge.py), or past
+    the finish line with the app there (the run waits on disk: waiting.py)."""
+    return {'title': _('ACR DAILY IS CLOSED'),
+            'start': _("Open it again before you start, or your run won't count."),
+            'run': _("This run isn't being timed. Open ACR Daily again before your next start."),
+            'finish': _('Open it again so your time can be sent.')}
+
+
 class Writer:
     """ingame-app.txt, kept open and overwritten in place (opening a changed file costs the game ms: ghostui.open_kept),
     cut to what was just written."""
@@ -1041,7 +1051,8 @@ class InGameApp:
                 # (an event locked to interior cockpit views: main.lua hooks CycleCamera + enforces cockpit views)
                 'cockpitOnly': 1 if self._cockpit_only() else 0,
                 # (the game started by the app with its set-up in the save: its stages count, appui.lua's own)
-                'own': int(saveslot.SET_UP_AT) if saveslot.SET_UP_AT else None}
+                'own': int(saveslot.SET_UP_AT) if saveslot.SET_UP_AT else None,
+                'gone': gone_words()}
 
     def _service(self):
         try:

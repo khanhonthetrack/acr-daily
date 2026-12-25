@@ -118,6 +118,11 @@ costs several milliseconds each time, because of the virus scanner).
 | `ingame-tyres.txt`, `ingame-livery.txt`, `ingame-carlook.txt`, `ingame-carsetup.json` | both | Tyres, livery, the car's look, and its setup for SETUPS. |
 | `ingame-stopsave.json` | mod → app | When the results screen came up and the game saved. |
 
+**The app gone on a stage.** ACR Daily closed or crashed while the driver is on a stage it took the game to: about 12
+seconds later the mod says so at the top of the screen (`appui.lua` `GONE`, the words sent ahead by the app: `gone` in the
+JSON). Before the start it stays up (the app opened again in time, the run counts); on the clock it goes after 15 seconds
+and comes back at the finish line; after a finish the app had seen, it asks to open the app so the time can be sent.
+
 **Questions in the game.** While the pages are on screen, anything the app would ask in a window (a message box, a
 typed answer) is asked in the game instead, since its window would sit unseen behind the game. YES repeats the click
 with the question answered.

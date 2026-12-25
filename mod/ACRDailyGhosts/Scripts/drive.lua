@@ -1355,6 +1355,7 @@ local function race_time()
     end)
     return okr and type(rt) == "number" and rt or 0
 end
+D.race_time = race_time                                -- (appui.lua: the app gone, before the start or in a run)
 local function weather_hold(t)
     local okw, w = pcall(UEHelpers.GetWorld)
     local name = okw and w and w:IsValid() and w:GetFullName() or ""
