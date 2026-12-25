@@ -39,5 +39,5 @@ test('their routes go in once, and a driven one stays', () => {
   }
   // (told apart from Balti Racing's in the same country)
   assert.deepEqual(stageParts('World: Portugal Full').stageName, 'Fafe');
-  assert.ok(GEO_FITS['Portugal - PEC de Fafe Fafe'].ok && GEO_FITS['Contour Stages Kuri Bush - Deser'].ok && GEO_FITS['Giraglia 2006 Macinaggio - Centu'].ok);
+  assert.ok(GEO_FITS['Portugal - PEC de Fafe Fafe'].ok && GEO_FITS['Contour Stages Kuri Bush - Deser'].ok && GEO_FITS['Giraglia 2006 Macinaggio - Centu'].ok && GEO_FITS['RP24 Szuter RP24 Szuter'].ok);
 });

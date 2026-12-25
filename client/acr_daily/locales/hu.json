@@ -4162,5 +4162,6 @@
  "Ghost cars on / off while driving": "Szellemautók be / ki vezetés közben",
  "Pick a key, or a button on your wheel or pad: a press on the stage hides them, another shows them again.": "Válassz egy billentyűt, vagy egy gombot a kormányodon vagy a kontrolleren: a szakaszon egy nyomás elrejti őket, még egy visszahozza.",
  "WHEEL / PAD": "KORMÁNY / PAD",
- "KEY": "BILLENTYŰ"
+ "KEY": "BILLENTYŰ",
+ "%s is on %s, and the road has changed since your version of it: your time would be on the old road.\n\nUpdate it now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.": "%s a(z) %s pályán van, és az út megváltozott a te verziód óta: az időd a régi úton születne.\n\nFrissíted most? A LETÖLTÉSEK megnyílik az ACR DAILY appban, és mutatja, hol tart; ha kész, kattints újra az INDULÁS gombra."
 }

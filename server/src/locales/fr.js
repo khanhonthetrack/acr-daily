@@ -4661,4 +4661,5 @@ export default {
   "If ACR Daily closes while you're on a stage, the game now shows a warning and tells you what to do.": "Si ACR Daily se ferme pendant que tu es en spéciale, le jeu affiche maintenant un avertissement et te dit quoi faire.",
   "SETTINGS › In-game displays: set a key, or a wheel or pad button, to hide and show the ghost cars while you drive.": "PARAMÈTRES › Affichages en jeu : choisis une touche ou un bouton du volant ou de la manette pour masquer et afficher les voitures fantômes en roulant.",
   "DOWNLOADS › TRACKS: RP24 Szuter (Olecko) by SKNN has a new version: the road on its real line and width, and a lighter load on your PC.": "TÉLÉCHARGEMENTS › TRACÉS : nouvelle version de RP24 Szuter (Olecko) de SKNN : la route sur son vrai tracé et à sa vraie largeur, et plus légère pour ton PC.",
+  "DRIVE now asks you to update a community track first when its road has changed since your version.": "ROULER te demande maintenant de mettre d'abord à jour un tracé de la communauté si sa route a changé depuis ta version.",
 };

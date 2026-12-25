@@ -4220,5 +4220,6 @@
  "Ghost cars on / off while driving": "Voitures fantômes oui / non en roulant",
  "Pick a key, or a button on your wheel or pad: a press on the stage hides them, another shows them again.": "Choisis une touche, ou un bouton de ton volant ou de ta manette : un appui en spéciale les masque, un autre les réaffiche.",
  "WHEEL / PAD": "VOLANT / MANETTE",
- "KEY": "TOUCHE"
+ "KEY": "TOUCHE",
+ "%s is on %s, and the road has changed since your version of it: your time would be on the old road.\n\nUpdate it now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.": "%s se court sur %s, et la route a changé depuis ta version : ton temps serait sur l'ancienne route.\n\nMettre à jour maintenant ? TÉLÉCHARGEMENTS s'ouvre dans l'app ACR DAILY et montre l'avancement ; une fois en place, clique à nouveau sur ROULER."
 }

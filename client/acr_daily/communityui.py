@@ -319,6 +319,12 @@ class CommunityUI:
         need = (ch or {}).get('requires')
         if self.community_ready(need, look=True, stage_id=(ch or {}).get('stageId')):
             it = next((x for x in self._items('tracks') if x['id'] == need), None) if need else None
+            if it is not None and community.old_road(self._community_game or community._game(),
+                                                     (self._community_man or {}).get(need)):
+                return self._community_offer(it, _(
+                    '%s is on %s, and the road has changed since your version of it: your time would be on the old road.\n\n'
+                    'Update it now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE '
+                    'again.') % (what, self.community_name(need)))
             if it is None or self._list_missing(it) is None:
                 return False
             return self._not_in_game_yet(it, what)
@@ -328,6 +334,10 @@ class CommunityUI:
         if it is not None and it.get('install') == 'export':
             words += '\n\n' + _('It is made on your PC from your own WRC Generations: about %d minutes.') % int(
                 (self._exporter(it) or {}).get('minutes') or 40)
+        return self._community_offer(it, words)
+
+    def _community_offer(self, it, words):
+        """Asked; yes: the item's INSTALL or UPDATE started, the download manager open on it. -> True (DRIVE stops here)."""
         if messagebox.askyesno('ACR Daily', words):
             ig = getattr(self, 'ingame_app', None)
             if ig is not None and ig.shown:

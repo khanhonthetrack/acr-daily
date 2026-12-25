@@ -17,6 +17,7 @@ class NoCommunity(unittest.TestCase):
         ig = NS(shown=True, prep={'x': 1}, tab='daily', downloads=mock.Mock())
         a = NS(ingame_app=ig, _items=lambda cat: [it], community_ready=lambda *x, **k: False, community_name=lambda i: 'London',
                _community_start=mock.Mock())
+        a._community_offer = lambda *x: communityui.CommunityUI._community_offer(a, *x)
         if line is not None:
             a.downloads = line
         return a, ig, it

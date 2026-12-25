@@ -86,6 +86,26 @@ class TestCommunity(Base):
         self.assertEqual(self.mods(), [])
         self.assertFalse(cm.requires_ok('acrdaily-london', self.game))
 
+    def test_a_copy_from_before_its_road_changed(self):
+        """SKNN's Olecko, whose road moved in its version 4: an older copy, ours or put in by hand, is told apart."""
+        man = {'id': 'sknn', 'version': '5', 'roadSince': '4', 'files': [{'name': 'a_v17.ucas', 'size': 4}, {'name': 'a_v17.pak', 'size': 1}]}
+        for version, old in (('3', True), ('4', False), ('5', False), ('', True)):
+            os.makedirs(cm.mods_dir(self.game), exist_ok=True)
+            cm._save_installed(self.game, {'sknn': {'version': version, 'files': []}})
+            self.assertEqual(cm.old_road(self.game, man), old, version)
+        cm._save_installed(self.game, {'sknn': {'version': '3', 'files': []}})
+        self.assertFalse(cm.old_road(self.game, {**man, 'roadSince': None}), 'an update that leaves the road as it was')
+        self.assertFalse(cm.old_road(self.game, None))
+        cm._save_installed(self.game, {})
+        sub = os.path.join(cm.mods_dir(self.game), 'OLECKO')
+        os.makedirs(sub)
+        with open(os.path.join(sub, 'a_v10.ucas'), 'wb') as f:
+            f.write(b'1234')
+        self.assertTrue(cm.old_road(self.game, man), 'by hand, the version before')
+        with open(os.path.join(sub, 'A_v17.ucas'), 'wb') as f:
+            f.write(b'1234')
+        self.assertFalse(cm.old_road(self.game, man), 'by hand, this one')
+
     def test_requires_ok_reads_forward_and_fullforward_as_one_stage(self):
         # the server's stage is <id>FullForward, the package's <id>Forward (the .tcacr stages: Goworow, 22 Dec 2026)
         packs = {'~mods\\zz_acrxs_tc_vt99_P.utoc': ['AcrXsVt99Forward']}

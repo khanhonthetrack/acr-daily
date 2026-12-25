@@ -274,6 +274,30 @@ def requires_ok(item_id, game=None, stage_id=None, packs=None):
     return any(want & _stage_keys(s) for ids in packs.values() for s in ids)
 
 
+def old_road(game, man):
+    """Whether the copy in the game is from before its road was changed (the package's `roadSince`: the first version with
+    the road as it is now): a run on it would be on another road than everyone else's (SKNN's Olecko moved up to 14 m in
+    its version 4, within what judge.py allows, 25 Dec 2026). One put in by hand has no version: read by the sizes of the
+    package's containers, anywhere under ~mods."""
+    since = (man or {}).get('roadSince')
+    if not game or not since:
+        return False
+    have = installed(game).get(man['id'])
+    if have:
+        return older(have.get('version') or '0', since)
+    from .stageswitch import OFF
+    want = {f['name'].lower(): int(f.get('size') or 0) for f in man.get('files') or () if f['name'].lower().endswith('.ucas')}
+    for d, _dirs, files in os.walk(mods_dir(game)):
+        for n in files:
+            low = (n[:-len(OFF)] if n.endswith(OFF) else n).lower()
+            try:
+                if low in want and os.path.getsize(os.path.join(d, n)) == want[low]:
+                    del want[low]
+            except OSError:
+                pass
+    return bool(want)
+
+
 def _game():
     from .modinstall import game_dir
     return game_dir()

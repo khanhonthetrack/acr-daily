@@ -507,6 +507,23 @@ class DriveNeedsIt(Community):
         self.assertFalse(a.community_ready('acrdaily-london'))
         self.assertTrue(a.community_ready(None))
 
+    def test_an_older_road_is_updated_first(self):
+        a = self.a
+        a._set_community(CATALOG, {'acrdaily-london': dict(MAN, roadSince='1')}, '', '/games/ACR', '25170642', [])
+        ch = {'requires': 'acrdaily-london'}
+        for have, stops in (('0', True), ('1', False)):
+            for yes in (True, False):
+                with mock.patch.object(communityui.community, 'installed',
+                                       return_value={'acrdaily-london': {'version': have, 'acrBuild': '25170642'}}), \
+                        mock.patch.object(communityui.community, 'game_build', return_value='25170642'), \
+                        mock.patch.object(communityui.messagebox, 'askyesno', return_value=yes) as asked, \
+                        mock.patch.object(a, 'community_install') as install:
+                    self.assertEqual(a.community_missing(ch, 'TT1'), stops)
+                self.assertEqual(asked.called, stops)
+                self.assertEqual(install.called, stops and yes)
+                if stops:
+                    self.assertIn('the road has changed since your version', asked.call_args.args[1])
+
     def test_a_stage_another_tool_put_in_is_found_in_the_games_packages(self):
         """A WRC Generations stage (Stage Exporter's: never in the app's own install record) counts as installed when
         it is in the game's packages: DRIVE goes on (a private time trial's TT4, 18 Nov 2026, was refused)."""

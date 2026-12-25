@@ -860,7 +860,7 @@ const SKNN_SZUTER = {
   support: { name: 'Google Drive', url: SKNN_PAGE },
   page: SKNN_PAGE,
   package: {
-    version: '4', acrBuild: '26756580',
+    version: '4', acrBuild: '26756580', roadSince: '4',     // (DRIVE asks for the UPDATE first on an older road: client community.old_road)
     zip: { name: 'OleckoV4.zip', size: 2493319924, sha256: 'f1f09f405a2b41180d02968d11fb607f59004990641123c488c3c5daf63ff92e', page: SKNN_PAGE },
     files: [
       { name: 'zz_acrxs_s_acrxslb00_rp24v17_P.pak', size: 347, sha256: SKNN_PAK },

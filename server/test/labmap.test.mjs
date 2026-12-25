@@ -23,7 +23,9 @@ test('fits: most stages line up, the rest are marked', () => {
   const all = Object.values(GEO_FITS), ok = all.filter((f) => f.ok);
   assert.ok(all.length >= 40);
   assert.ok(ok.length >= 44);
-  for (const f of ok) assert.ok(f.p90M <= 40);
+  // (a stage that starts on a road of its maker's own, Olecko's first 5 km: the part on real roads)
+  for (const f of ok) assert.ok((f.realFromKm ? f.realP90M : f.p90M) <= 40);
+  assert.equal(ok.filter((f) => f.realFromKm).length, 1, 'only Olecko');
   for (const f of all) assert.equal(f.mirror, 'x');
 });
 

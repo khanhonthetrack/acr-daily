@@ -4220,5 +4220,6 @@
  "Ghost cars on / off while driving": "Coches fantasma sí / no al conducir",
  "Pick a key, or a button on your wheel or pad: a press on the stage hides them, another shows them again.": "Elige una tecla o un botón del volante o mando: al pulsarlo en el tramo se ocultan y, al pulsarlo otra vez, vuelven.",
  "WHEEL / PAD": "VOLANTE / MANDO",
- "KEY": "TECLA"
+ "KEY": "TECLA",
+ "%s is on %s, and the road has changed since your version of it: your time would be on the old road.\n\nUpdate it now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.": "%s es en %s, y la carretera ha cambiado desde tu versión: tu tiempo sería en la carretera antigua.\n\n¿Actualizarlo ahora? DESCARGAS se abre en la app ACR DAILY y muestra el progreso; cuando esté, pulsa CONDUCIR de nuevo."
 }

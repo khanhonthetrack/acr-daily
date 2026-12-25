@@ -4625,4 +4625,5 @@ export default {
   "If ACR Daily closes while you're on a stage, the game now shows a warning and tells you what to do.": "如果你在赛段中时 ACR Daily 关闭了，游戏现在会显示警告并告诉你该怎么做。",
   "SETTINGS › In-game displays: set a key, or a wheel or pad button, to hide and show the ghost cars while you drive.": "设置 › 游戏内显示：可设置按键或方向盘、手柄按钮，在驾驶时隐藏和显示幽灵车。",
   "DOWNLOADS › TRACKS: RP24 Szuter (Olecko) by SKNN has a new version: the road on its real line and width, and a lighter load on your PC.": "下载 › 赛道：SKNN 制作的 RP24 Szuter（Olecko）有新版本：道路采用真实走向和宽度，对电脑的负担也更轻。",
+  "DRIVE now asks you to update a community track first when its road has changed since your version.": "如果社区赛道的道路自你的版本之后有改动，“出发”现在会先请你更新。",
 };

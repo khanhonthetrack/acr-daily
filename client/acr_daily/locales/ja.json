@@ -4162,5 +4162,6 @@
  "Ghost cars on / off while driving": "走行中のゴーストカー オン / オフ",
  "Pick a key, or a button on your wheel or pad: a press on the stage hides them, another shows them again.": "キー、またはハンドルやパッドのボタンを選んでください。ステージ中に押すと非表示、もう一度押すと再表示します。",
  "WHEEL / PAD": "ハンドル / パッド",
- "KEY": "キー"
+ "KEY": "キー",
+ "%s is on %s, and the road has changed since your version of it: your time would be on the old road.\n\nUpdate it now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.": "%s は %s で行われますが、お使いのバージョンから道が変わっています。このままだと古い道でのタイムになります。\n\n今すぐ更新しますか？ ACR DAILY アプリの「ダウンロード」が開き、進み具合が表示されます。完了したら、もう一度「ドライブ」をクリックしてください。"
 }

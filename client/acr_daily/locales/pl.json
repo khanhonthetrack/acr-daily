@@ -4272,5 +4272,6 @@
  "Ghost cars on / off while driving": "Auta-duchy wł. / wył. podczas jazdy",
  "Pick a key, or a button on your wheel or pad: a press on the stage hides them, another shows them again.": "Wybierz klawisz albo przycisk na kierownicy lub padzie: naciśnięcie na odcinku je ukrywa, kolejne znów pokazuje.",
  "WHEEL / PAD": "KIEROWNICA / PAD",
- "KEY": "KLAWISZ"
+ "KEY": "KLAWISZ",
+ "%s is on %s, and the road has changed since your version of it: your time would be on the old road.\n\nUpdate it now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.": "%s jest na %s, a droga zmieniła się od Twojej wersji: Twój czas byłby na starej drodze.\n\nZaktualizować teraz? POBRANIA otworzą się w aplikacji ACR DAILY i pokażą postęp; gdy trasa będzie gotowa, kliknij znowu JEDŹ."
 }

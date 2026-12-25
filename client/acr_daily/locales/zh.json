@@ -4162,5 +4162,6 @@
  "Ghost cars on / off while driving": "驾驶时开 / 关幽灵车",
  "Pick a key, or a button on your wheel or pad: a press on the stage hides them, another shows them again.": "选择一个按键，或方向盘、手柄上的按钮：在赛段中按一下隐藏，再按一下重新显示。",
  "WHEEL / PAD": "方向盘 / 手柄",
- "KEY": "按键"
+ "KEY": "按键",
+ "%s is on %s, and the road has changed since your version of it: your time would be on the old road.\n\nUpdate it now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.": "%s 在 %s 上进行，而这条赛道的道路自你的版本之后已有改动：你的成绩会是在旧道路上跑出的。\n\n现在更新吗？ACR DAILY 应用中会打开“下载”并显示进度；完成后，请再次点击“出发”。"
 }

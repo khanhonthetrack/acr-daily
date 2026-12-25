@@ -390,6 +390,7 @@ test("SKNN's RP24 Szuter (24 Dec 2026): a zip on Google Drive, found in the down
   assert.deepEqual([it.name, it.author, it.surface, it.group, it.stages[0].stageId], ['RP24 Szuter (Olecko)', 'SKNN', 'Gravel', 'sknn', 'AcrXsLB00FullForward']);
   const p = it.package;
   assert.equal(p.version, '4', 'the version before is offered the UPDATE');
+  assert.equal(p.roadSince, '4', 'its road moved: DRIVE asks for the update first');
   assert.deepEqual([it.page, it.support.url], [p.zip.page, p.zip.page], 'one page everywhere');
   assert.ok(p.zip.page.startsWith('https://drive.google.com/file/d/') && !p.zip.url, 'opened in the browser: Drive asks first');
   assert.match(p.zip.sha256, /^[0-9a-f]{64}$/);

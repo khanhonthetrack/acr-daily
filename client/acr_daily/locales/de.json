@@ -4220,5 +4220,6 @@
  "Ghost cars on / off while driving": "Geisterautos beim Fahren an / aus",
  "Pick a key, or a button on your wheel or pad: a press on the stage hides them, another shows them again.": "Wähle eine Taste oder einen Knopf an Lenkrad oder Pad: Ein Druck auf der Prüfung blendet sie aus, ein weiterer wieder ein.",
  "WHEEL / PAD": "LENKRAD / PAD",
- "KEY": "TASTE"
+ "KEY": "TASTE",
+ "%s is on %s, and the road has changed since your version of it: your time would be on the old road.\n\nUpdate it now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.": "%s ist auf %s, und die Straße hat sich seit deiner Version geändert: Deine Zeit wäre auf der alten Straße.\n\nJetzt aktualisieren? DOWNLOADS öffnet sich in der ACR-DAILY-App und zeigt den Fortschritt; wenn die Strecke drin ist, klick wieder auf FAHREN."
 }
