@@ -26,9 +26,12 @@ stagecalendars.py does for Stage Exporter's and Tossa's: events and time trials 
 (rallyweekend.location_preset, by LOCATIONS in the settings). Such a set alone needs the list too.
 
 ACR Launcher (github.com/VictorLab75/AssettoCorsaRally-Launcher) makes merged tables of its own, LAUNCHER, and sorts the
-player's mods into folders in ~mods. Each app reads the mods themselves, never the other's merged copy: a copy keeps the
-rows of a stage taken out since. So the sets are looked for in ~mods' folders too, its merged tables are no set, and our
-list, which loads over them (_999_P; theirs stay below), has every stage table they have (launcher_paks, needed, build).
+player's mods into folders in ~mods. Agreed with its developer, 25 Dec 2026: with ACR Daily on the PC its stage tables are
+AcrLauncherTables_998_P in ~mods itself, just under our list, with the stages of its folders; it never reads our lists, and
+has ours made again before it starts the game (rebuild.py). The sets are looked for in ~mods' folders too, and its tables
+are read as one more set, after them: they only add what no set brings (merge), and only while every stage they add is in
+the game (launcher_whole): a copy keeps the rows of a stage taken out since. Our list is made whenever they have stages in
+them, with every stage table they have (needed, build).
 """
 import copy
 import json
@@ -38,6 +41,7 @@ import re
 import shutil
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 
 from . import dlfolder, settings
 from .setupprogress import Phases
@@ -130,6 +134,7 @@ NOTES = 'listNotes'                              # settings: what notes() says
 LOCATIONS = 'listLocations'                      # settings: {stage id: its calendars' key} (rallyweekend.location_preset)
 CALENDARS = 'Database/Main/Common/DT_RallyWeekendCalendarPreset'
 TRACKS = 'Database/Main/TrackSelection/DT_Tracks'
+LEVELS = 'Database/Main/Common/DT_Levels'
 PLACES = 'Database/Main/TrackSelection/DT_TracksLocations'
 
 
@@ -181,11 +186,41 @@ def _weak(s, i, a, b):
     return (a + z) & _M, (b + c) & _M
 
 
+def _swap8(v):
+    return int.from_bytes(v.to_bytes(8, 'little'), 'big')
+
+
+def _short(s):
+    """CityHash64 of 8 to 64 bytes (a level's package: '/Game/Levels/Olecko' is 38 of them)."""
+    n = len(s)
+    if n < 8:
+        raise ValueError('only names of 8 bytes or more')
+    mul = (_K2 + 2 * n) & _M
+    if n <= 16:
+        a, b = (_f64(s, 0) + _K2) & _M, _f64(s, n - 8)
+        return _h16((_rot(b, 37) * mul + a) & _M, ((_rot(a, 25) + b) * mul) & _M, mul)
+    if n <= 32:
+        a, b = (_f64(s, 0) * _K1) & _M, _f64(s, 8)
+        c, d = (_f64(s, n - 8) * mul) & _M, (_f64(s, n - 16) * _K2) & _M
+        return _h16((_rot((a + b) & _M, 43) + _rot(c, 30) + d) & _M, (a + _rot((b + _K2) & _M, 18) + c) & _M, mul)
+    a, b, c, d = (_f64(s, 0) * _K2) & _M, _f64(s, 8), _f64(s, n - 24), _f64(s, n - 32)
+    e, f, g, h = (_f64(s, 16) * _K2) & _M, (_f64(s, 24) * 9) & _M, _f64(s, n - 8), (_f64(s, n - 16) * mul) & _M
+    u = (_rot((a + g) & _M, 43) + (_rot(b, 30) + c) * 9) & _M
+    v = (((a + g) & _M ^ d) + f + 1) & _M
+    w = (_swap8(((u + v) * mul) & _M) + h) & _M
+    x = (_rot((e + f) & _M, 42) + c) & _M
+    y = ((_swap8(((v + w) * mul) & _M) + g) * mul) & _M
+    z = (e + f + c) & _M
+    a = (_swap8(((x + z) * mul + y) & _M) + b) & _M
+    b = ((z + a) * mul + d + h) & _M
+    return ((b ^ (b >> 47)) * mul + x) & _M
+
+
 def cityhash64(s):
-    """CityHash64 (v1.1, as Unreal Engine has it) of bytes longer than 64 (a package's name is: package_id)."""
+    """CityHash64 (v1.1, as Unreal Engine has it) of 8 bytes or more (a package's name: package_id)."""
     n = len(s)
     if n <= 64:
-        raise ValueError('only names longer than 64 bytes')
+        return _short(s)
     x = _f64(s, n - 40)
     y = (_f64(s, n - 16) + _f64(s, n - 56)) & _M
     z = _h16((_f64(s, n - 48) + n) & _M, _f64(s, n - 24))
@@ -254,6 +289,62 @@ def carriers(game):
 def launcher_paks(game):
     """ACR Launcher's merged tables in the game, when they have any of the stage list's: as carriers."""
     return [c for c in _carrying(game) if LAUNCHER.match(os.path.basename(c[0]))]
+
+
+@contextmanager
+def launcher_aside(game):
+    """ACR Launcher's merged tables out of the game while another tool reads its folder and would copy their rows into
+    its own (school.py's script, ACR Remixer over our list, Stage Exporter, Sando's manager): their index renamed as
+    school.set_aside does, so one left by a crash comes back as the app starts (school.put_back)."""
+    from .school import ASIDE
+    away = []
+    try:
+        for stem, _t in launcher_paks(game) if game else ():
+            try:
+                os.replace(stem + '.utoc', stem + '.utoc' + ASIDE)
+                away.append(stem + '.utoc')
+            except OSError:                              # (the game has it open: read as it is)
+                pass
+        yield
+    finally:
+        for p in away:
+            try:
+                if os.path.exists(p):                    # (made again meanwhile: the new one stays)
+                    os.remove(p + ASIDE)
+                else:
+                    os.replace(p + ASIDE, p)
+            except OSError:
+                pass
+
+
+def _levels_of(row):
+    """The packages a DT_Levels row names ('/Game/Levels/Olecko')."""
+    return {x.split('.')[0] for x in re.findall(r'"(/[A-Za-z0-9_][^"\\:]*)"', json.dumps(row)) if not x.startswith('/Script/')}
+
+
+def launcher_whole(game, rows, base):
+    """Every stage ACR Launcher's merged tables add (rows, base: DT_Levels' in them and in the game) is in the game: its
+    level's package in a container's index. One that isn't (or can't be told): they are from before a mod was taken out,
+    and nothing of them is read (the sets in the game are, each on its own)."""
+    have = {r['Name'] for r in base}
+    levels = [_levels_of(r) for r in rows if r['Name'] not in have]
+    if not all(levels):
+        return False
+    want = {package_id(p).to_bytes(8, 'little') + b'\x00\x00\x00\x01' for ps in levels for p in ps}
+    for d in _folders(game) if want else ():
+        try:
+            names = os.listdir(d)
+        except OSError:
+            continue
+        for n in names:
+            if want and n.lower().endswith('.utoc') and not LAUNCHER.match(n[:-len('.utoc')]):
+                try:
+                    with open(os.path.join(d, n), 'rb') as f:
+                        data = f.read()
+                except OSError:
+                    continue
+                want = {i for i in want if i not in data}
+    return not want
 
 
 def _launcher_tables(game):
@@ -352,6 +443,9 @@ def group_of(stem):
     return 'other:' + os.path.basename(stem).lower()
 
 
+LAUNCHER_SET = 'launcher'                        # (ACR Launcher's merged tables, among the sets read: build)
+
+
 def sets(game, found=None):
     """The sets whose stage lists are in the game: [group], in the order the game loads them."""
     out = []
@@ -396,7 +490,12 @@ def _listed(found):
 
 
 def needed(game, found=None):
-    """Two sets or more in the game, on a build it can be made for: the list is needed (one set shows its own). ACR
+    """The list is wanted, on a build it can be made for."""
+    return supported(game) and wanted(game, found)
+
+
+def wanted(game, found=None):
+    """Two sets or more in the game: the list is needed (one set shows its own). ACR
     Remixer's tables below ours count as two: alone they may name remixed stages not (or not all) in the game, and the
     game crashes on one picked (remixed_in_game); our list carries only the ones there. Above ours they don't count:
     the game takes their copy anyway (remixer_above). An OPEN set alone too: only our list gives it a Rally Weekend
@@ -404,8 +503,6 @@ def needed(game, found=None):
     they load over a set's own list and are as the mods were when it made them (a stage put in since missing, one taken
     out still listed). A set in a folder of ~mods under ACR Remixer's tables: they are made from what is in ~mods itself,
     so only our list brings them its rows."""
-    if not supported(game):
-        return False
     found = carriers(game) if found is None else found
     mine = _listed(found)
     return len(sets(game, mine)) >= 2 or any(REMIXER.match(os.path.basename(s)) for s, _t in mine) or \
@@ -431,7 +528,8 @@ def signature(game, found=None):
     parts = []
     found = carriers(game) if found is None else found
     for stem, exts in [(s, ('utoc',)) for s in own] + [(c[0], ('utoc', 'ucas')) for c in _listed(found)] + \
-            [(s, ('utoc', 'ucas')) for s in own_db(game)]:
+            [(s, ('utoc', 'ucas')) for s in own_db(game)] + \
+            [(s, ('utoc', 'ucas')) for s, _t in (launcher_paks(game) if _launcher_tables(game) else ())]:
         for x in exts:
             try:
                 st = os.stat(stem + '.' + x)
@@ -448,9 +546,6 @@ def signature(game, found=None):
             parts.append('remixed:' + ','.join(whole))
     if any(group_of(s) in OPEN for s, _t in found):      # (a list made before OPEN, 14 Dec 2026: made again, with their
         parts.append('open:1')                           # Rally Weekend)
-    over = sorted(_launcher_tables(game))                # (which tables, not its file: made again by ACR Launcher from
-    if over:                                             # the same mods, it changes nothing in ours)
-        parts.append('launcher:' + ','.join(t.rsplit('/', 1)[-1] for t in over))
     return ';'.join(parts)
 
 
@@ -673,7 +768,8 @@ def merge(stock, theirs, converted=()):
     import needs its copy's imports to be the game's (the sets' rows name their pictures by path and their texts'
     string tables by key: none does so far; a copy read on its own can't name an import of another package of the
     game's, which reads back as /Engine/UnknownPackage). converted: the sets made for an older build (_convert): the
-    game's own rows stay the game's, a location's list with their stages added. -> (the table, {set: [rows it brought]}, [rows two sets both
+    game's own rows stay the game's, a location's list with their stages added; ACR Launcher's (LAUNCHER_SET, the last)
+    likewise over the game's and every set's. -> (the table, {set: [rows it brought]}, [rows two sets both
     have, the later one's kept])."""
     base = {r['Name']: r for r in _rows(stock)}
     rows = _rows(stock)
@@ -685,8 +781,8 @@ def merge(stock, theirs, converted=()):
             name = r['Name']
             if name in base and _same(r, base[name]):
                 continue                                 # (the game's own row, as it is)
-            if name in base and who in converted:
-                at = next(i for i, x in enumerate(rows) if x['Name'] == name)
+            at = next((i for i, x in enumerate(rows) if x['Name'] == name), None)
+            if at is not None and (who == LAUNCHER_SET or name in base and who in converted):
                 for prop in union:
                     both = _union(rows[at], r, prop)
                     have = next((p for p in rows[at].get('Value') or [] if p.get('Name') == prop), None)
@@ -699,7 +795,6 @@ def merge(stock, theirs, converted=()):
                 continue                                 # (the game's row as another build had it: the game's stays)
             if not same and _imports_used(r):
                 raise ListError('build', "%s's %s refers to other packages" % (who, _table_name(stock)))
-            at = next((i for i, x in enumerate(rows) if x['Name'] == name), None)
             if at is None:
                 rows.append(r)
             else:
@@ -971,7 +1066,8 @@ def build(game, tool=None, run=None, tell=None):
         stock = _stock(game)
         if not stock:
             raise ListError('build', "the game's stage list isn't where it should be")
-        ph.phase(0.35, (1 + len(found)) * len(FILTERS))
+        theirs_too = launcher_paks(game) if _launcher_tables(game) else []
+        ph.phase(0.35, (1 + len(found) + len(theirs_too)) * len(FILTERS))
         _read(t, run, game, stock, os.path.join(work, 'stock'))
         legacy, left, converted = [], {}, set()
         found = _listed(found)                           # (ACR Remixer's above ours: left out, remixer_above)
@@ -984,6 +1080,15 @@ def build(game, tool=None, run=None, tell=None):
                 left[group_of(stem)] = str(e)
                 continue
             legacy.append((group_of(stem), out, bool(REMIXER.match(os.path.basename(stem)))))
+        own = len(legacy)
+        for i, (stem, _have) in enumerate(theirs_too):   # (ACR Launcher's merged tables, after every set)
+            out = os.path.join(work, 'l%d' % i)
+            try:
+                _read(t, run, game, [stem], out)
+            except (ListError, subprocess.SubprocessError) as e:
+                left[LAUNCHER_SET] = str(e)
+                continue
+            legacy.append((LAUNCHER_SET, out, False))
 
         spare = queue.Queue()                            # (UaTool holds its mappings to itself: a copy each reader)
         for n in range(READERS):
@@ -1038,7 +1143,7 @@ def build(game, tool=None, run=None, tell=None):
         bases, copies = {}, {}
         jobs = [(root, table, 'c%d-%d-0' % (i, k)) for i, (_w, root, _r) in enumerate(legacy) for k, table in enumerate(TABLES)] \
             + [(os.path.join(work, 'stock'), table, 'stock-%d' % k) for k, table in enumerate(TABLES)
-               if any(table in have for _s, have in found)]
+               if any(table in have for _s, have in found + theirs_too)]
         ph.phase(0.7, sum(os.path.isfile(os.path.join(root, 'acr', 'Content', 'Data', *table.split('/')) + '.uasset')
                           for root, table, _k in jobs))
         ahead(jobs)
@@ -1055,16 +1160,19 @@ def build(game, tool=None, run=None, tell=None):
                     mine[k], old = theirs_of(root, table, 'c%d-%d' % (i, k), bases[k])
                     if old:
                         converted.add(who)
-                    bad = _foreign(bases[k], mine[k], who in NEW_ONLY or old)
+                    bad = _foreign(bases[k], mine[k], who in NEW_ONLY or old or who == LAUNCHER_SET)
                     if bad:
                         raise ListError('build', "%s's %s refers to other packages" % (bad, table.rsplit('/', 1)[-1]))
+                lv = TABLES.index(LEVELS)
+                if who == LAUNCHER_SET and not (lv in mine and launcher_whole(game, _rows(mine[lv]), _rows(bases[lv]))):
+                    raise ListError('build', "ACR Launcher's merged tables name stages that aren't in the game")
             except ListError as e:
                 if e.kind == 'stock':
                     raise ListError('build', e.detail)
                 left[who] = str(e)
                 continue
             copies[i] = mine
-        if legacy and not copies or found and not legacy:
+        if own and not copies or found and not own:
             raise ListError('build', ' / '.join(left.values()))
 
         mod, counts, whole = os.path.join(work, 'mod'), {}, remixed_in_game(game)

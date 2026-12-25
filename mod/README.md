@@ -33,7 +33,7 @@ How the app and the mod talk (small text files in `%APPDATA%\ACR Daily`) is desc
 The app puts UE4SS and this mod into the game's `acr\Binaries\Win64` folder the first time it runs
 (`client/acr_daily/modinstall.py`). UE4SS comes from `ue4ss/UE4SS_v3.0.1-1208-g6f8dc3cc.zip` (the experimental build
 for Unreal 5.4, MIT licence), checked against its SHA-256; the mod's files come inside the app. If you already have
-UE4SS, only this mod and its line in `mods.txt` are added. Windows won't replace a DLL the game is using, so some steps
+UE4SS, only this mod and its line in `mods.txt` are added; the other mods in that list always stay. Windows won't replace a DLL the game is using, so some steps
 wait until the game is closed.
 
 By hand (Windows, Steam):

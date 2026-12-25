@@ -110,6 +110,33 @@ class InAndOut(Base):
         with open(os.path.join(self.win64, 'ue4ss', 'Mods', 'mods.json')) as f:
             self.assertEqual(json.load(f), [{'mod_name': 'BPModLoaderMod', 'mod_enabled': True}])
 
+    def mods_txt(self):
+        with open(os.path.join(self.win64, 'ue4ss', 'Mods', 'mods.txt'), 'rb') as f:
+            return f.read()
+
+    def test_the_players_other_mods_on_our_ue4ss_stay_on(self):
+        # (ACR Launcher's developer, 25 Dec 2026: the file written with our line alone switched them off)
+        mi.sync(True, self.game, [ZIP])
+        self.put('ue4ss/Mods/AcrQuickLaunch/Scripts/main.lua', b'-- theirs')
+        self.put('ue4ss/Mods/mods.txt', b'\xef\xbb\xbfACRDailyGhosts : 1\r\nAcrQuickLaunch : 1\r\nCaf\xe9 : 0\r\n')
+        mi.install(self.game, [ZIP])
+        self.assertEqual(self.mods_txt(), b'AcrQuickLaunch : 1\nCaf\xe9 : 0\nACRDailyGhosts : 1\n')
+        self.assertEqual(mi.install(self.game, [ZIP]), [])                       # (nothing to write again)
+        self.assertEqual(mi.state(self.game), 'ours')
+        # ours out: UE4SS stays for theirs, and is theirs from then on
+        self.assertEqual(mi.sync(False, self.game), 'off')
+        self.assertEqual(self.mods_txt(), b'AcrQuickLaunch : 1\nCaf\xe9 : 0\n')
+        self.assertIn('ue4ss/UE4SS.dll', self.files())
+        self.assertIn('dwmapi.dll', self.files())
+        self.assertFalse([f for f in self.files() if 'ACRDaily' in f])
+        self.assertEqual(mi.state(self.game), 'theirs')
+
+    def test_a_line_of_a_mod_that_isnt_there_keeps_nothing_in(self):
+        mi.sync(True, self.game, [ZIP])
+        self.put('ue4ss/Mods/mods.txt', b'Gone : 1\nACRDailyGhosts : 1\n')
+        mi.sync(False, self.game)
+        self.assertEqual(self.files(), ['acr.exe'])
+
     def test_another_mods_dll_in_the_way(self):
         self.put('dwmapi.dll', b'someone else')
         self.assertEqual(mi.sync(True, self.game, [ZIP]), 'clash')

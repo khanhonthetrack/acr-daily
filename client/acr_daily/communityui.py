@@ -1452,7 +1452,8 @@ class CommunityUI:
             def run():
                 err = None
                 try:
-                    community.manager_install(man, game, it)
+                    with stagelist.launcher_aside(game):
+                        community.manager_install(man, game, it)
                 except community.CommunityError as e:
                     err = e
                 except Exception as e:                   # (anything else: said)
@@ -2147,10 +2148,11 @@ class CommunityUI:
                 stagecalendars.remove(game)
                 stagelist.remove(game)
                 watch = [env['tool'], os.path.join(game, 'acr', 'Content', 'Paks')]
-                job = state['job'] = stageexport.start(env['tool'], args, line, watch)
-                if state['stop']:
-                    job.cancel()
-                err = self._export_wait(job, game)
+                with stagelist.launcher_aside(game):      # (nor ACR Launcher's)
+                    job = state['job'] = stageexport.start(env['tool'], args, line, watch)
+                    if state['stop']:
+                        job.cancel()
+                    err = self._export_wait(job, game)
             except stageexport.ExportError as e:
                 err = e
             except Exception as e:                       # (anything else: said)

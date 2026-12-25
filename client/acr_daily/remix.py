@@ -454,6 +454,17 @@ def installer(cmd):
 def _run(cmd, args, progress=None, timeout=1800, flags=0):
     """The remixer with these arguments; its progress lines to progress(fraction, what). -> its output. Raises
     RemixError('build') with its last lines when it fails."""
+    if args[:1] and args[0] in ('install', 'uninstall', 'tables') and '--paks' in args:
+        # (its menu tables are written from the lists in ~mods: ours, which has ACR Launcher's rows checked, not theirs too)
+        from . import stagelist
+        game = os.path.dirname(os.path.dirname(os.path.dirname(args[args.index('--paks') + 1])))
+        if stagelist.present(game) and stagelist.launcher_paks(game):
+            with stagelist.launcher_aside(game):
+                return _run_now(cmd, args, progress, timeout, flags)
+    return _run_now(cmd, args, progress, timeout, flags)
+
+
+def _run_now(cmd, args, progress, timeout, flags):
     env = dict(os.environ, PYTHONIOENCODING='utf-8', PYTHONUTF8='1')
     p = subprocess.Popen(list(cmd) + list(args), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                          stderr=subprocess.STDOUT, creationflags=NO_WINDOW | flags, env=env)

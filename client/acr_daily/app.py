@@ -4871,6 +4871,9 @@ def record_closed():
 
 
 def main():
+    from . import rebuild
+    if rebuild.FLAG in sys.argv:                     # (ACR Launcher, before it starts the game: no window, an exit code)
+        sys.exit(rebuild.main())
     record_crashes()
     try:
         ctypes.windll.shcore.SetProcessDpiAwareness(1)   # sharp text on high-DPI screens
@@ -4887,15 +4890,18 @@ def main():
     # one copy at a time (single.py): the updater's new one waits for the old one to quit
     again = '--updated' in sys.argv or '--restarted' in sys.argv     # (--restarted: a new language, settingsui.py)
     from . import proton                                             # (Linux: the game's mod opened it, proton.py)
-    if not single.acquire(wait_s=20.0 if again else 0.0):
+    # (or the lists being made for ACR Launcher, a minute at most as a rule: started once they are)
+    if not single.acquire(wait_s=rebuild.START_WAIT_S if rebuild.being_made() else 20.0 if again else 0.0):
         if not proton.with_game():
             single.tell_running()
         return
+    rebuild.say_where()
     App.start_hidden = True                          # (seen first as the launcher: launcher.show puts it on the screen)
     app = App()
     # real cars in the game: the game mod goes in when ghost cars want it and out when they don't (only here, never
     # in tests: it works on the real game folder)
     app.gamemod = modinstall.Keeper(app.want_game_mod)
+    app.rebuild_asked = rebuild.Listener(app)        # (--rebuild-lists with the app open: this one does it)
     app.root.after(1000, app.ingame_tick)            # (the timer in the game: written only while it is on)
     # ACR DAILY inside the game (0.2): MULTIPLAYER's tile and the app's pages, drawn by the game mod (ingameapp.py, appui.lua)
     from . import ingameapp

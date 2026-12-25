@@ -339,7 +339,8 @@ def set_aside(game):
     London's, whose name the script's own would take, whole. -> the files renamed, as they were named."""
     from . import stagelist
     mine = {os.path.basename(str(f.get('path') or '')).lower() for f in (record(game) or {}).get('files') or ()}
-    names = [os.path.basename(s) for s, _t in stagelist.carriers(game) if os.path.dirname(s) == _mods(game)]
+    names = [os.path.basename(s) for s, _t in stagelist.carriers(game) + stagelist.launcher_paks(game)
+             if os.path.dirname(s) == _mods(game)]
     if stagelist.present(game):
         names.append(stagelist.NAME)
     gone = []

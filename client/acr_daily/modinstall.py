@@ -6,9 +6,10 @@ The game mod is two parts, both put into <game>\\acr\\Binaries\\Win64:
     this project on GitHub (this version's release, else mod\\ue4ss in the code) and checked against UE4SS_SHA256
     before anything is unpacked;
   - the ACR Daily mod (ue4ss\\Mods\\ACRDailyGhosts): shipped inside the app, so it always matches it.
-ue4ss\\Mods\\mods.txt starts only our mod. ue4ss\\ACRDaily-install.json lists what was put there, so taking it out
-removes exactly that. A UE4SS someone installed themselves is left alone: only our mod and its line in their
-mods.txt come and go.
+ue4ss\\Mods\\mods.txt gets our mod's line; every other line in it stays (a player's own mods beside ours, put in by hand or
+with ACR Launcher: its developer, 25 Dec 2026, writing the file with ours alone had switched them off).
+ue4ss\\ACRDaily-install.json lists what was put there, so taking it out removes exactly that. A UE4SS someone installed
+themselves is left alone: only our mod and its line in their mods.txt come and go; so is ours once other mods run on it.
 
 Windows won't replace or delete a DLL the running game has loaded: those steps wait until the game is closed
 (Keeper tries again every RETRY_S).
@@ -48,6 +49,7 @@ MOD_FILES = ('main.lua', 'wheels.lua', 'hud.lua', 'hudkit.lua', 'appui.lua', 'dr
 MOD_LINE = '%s : 1' % MOD
 MANIFEST = 'ue4ss/ACRDaily-install.json'
 LEFTOVERS = ('ue4ss/UE4SS.log', 'ue4ss/Mods/mods.txt')      # UE4SS's own log; ours: the mod list we wrote
+LISTS = ('ue4ss/Mods/mods.txt', 'ue4ss/Mods/mods.json')     # (shared with the player's other mods: never "a file of ours")
 RETRY_S = 20
 CHECK_S = 300
 
@@ -316,12 +318,34 @@ def _manifest(win64):
 
 def _mods_list(text, on):
     """Their mods.txt with our line in (before UE4SS's Keybinds line, which must stay last) or out."""
-    lines = [l for l in text.splitlines() if l.split(':')[0].strip() != MOD]
+    lines = [l for l in text.lstrip('\ufeff').splitlines() if l.split(':')[0].strip() != MOD]
     if on:
         at = next((i for i, l in enumerate(lines) if l.strip().startswith('; Built-in keybinds') or
                    l.split(':')[0].strip() == 'Keybinds'), len(lines))
         lines.insert(at, MOD_LINE)
     return '\n'.join(lines) + '\n'
+
+
+def _list_text(data):
+    """A mods.txt's words, and back (_list_bytes): any byte that isn't UTF-8 kept as it is."""
+    return (data or b'').decode('utf-8', 'surrogateescape')
+
+
+def _list_bytes(text):
+    return text.encode('utf-8', 'surrogateescape')
+
+
+def _other_mods(win64):
+    """The other mods here: the names in mods.txt that have a folder (switched off too), the folders with an enabled.txt."""
+    d = os.path.join(win64, 'ue4ss', 'Mods')
+    out = set()
+    for l in _list_text(_read(os.path.join(d, 'mods.txt'))).lstrip('\ufeff').splitlines():
+        name, sep, _on = l.partition(':')
+        name = name.strip()
+        if sep and name and not name.startswith(';') and name != MOD and os.path.isdir(os.path.join(d, name)):
+            out.add(name)
+    out |= {os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(glob.escape(d), '*', 'enabled.txt'))}
+    return sorted(out - {MOD})
 
 
 # ---------------------------------------------------------------------- in and out
@@ -359,21 +383,18 @@ def install(game, zip_urls=None):
         else:
             for rel in UE4SS_FILES.values():
                 want[rel] = None                          # (in place and unchanged)
-        want['ue4ss/Mods/mods.txt'] = (MOD_LINE + '\n').encode('ascii')
-    else:                                                 # their UE4SS: our mod, and its line in their list(s)
-        for name in ('mods.txt',):
-            p = os.path.join(win64, 'ue4ss', 'Mods', name)
-            text = (_read(p) or b'').decode('utf-8', 'replace')
-            want['ue4ss/Mods/' + name] = _mods_list(text, True).encode('utf-8')
-        mj = os.path.join(win64, 'ue4ss', 'Mods', 'mods.json')
-        if os.path.isfile(mj):
-            try:
-                mods = json.loads(_read(mj).decode('utf-8'))
-                if isinstance(mods, list) and not any(isinstance(m, dict) and m.get('mod_name') == MOD for m in mods):
-                    mods.append({'mod_name': MOD, 'mod_enabled': True})
-                    want['ue4ss/Mods/mods.json'] = json.dumps(mods, indent=4).encode('utf-8')
-            except ValueError:
-                pass
+    # our mod's line in the list(s), whoever's UE4SS it is: the other mods' stay as they are
+    text = _list_text(_read(os.path.join(win64, 'ue4ss', 'Mods', 'mods.txt')))
+    want['ue4ss/Mods/mods.txt'] = _list_bytes(_mods_list(text, True))
+    mj = os.path.join(win64, 'ue4ss', 'Mods', 'mods.json')
+    if os.path.isfile(mj):
+        try:
+            mods = json.loads(_read(mj).decode('utf-8'))
+            if isinstance(mods, list) and not any(isinstance(m, dict) and m.get('mod_name') == MOD for m in mods):
+                mods.append({'mod_name': MOD, 'mod_enabled': True})
+                want['ue4ss/Mods/mods.json'] = json.dumps(mods, indent=4).encode('utf-8')
+        except ValueError:
+            pass
     written = []
     # the DLLs last: if the game holds them, everything else is already in place
     for rel in sorted(want, key=lambda r: r.endswith('.dll')):
@@ -385,7 +406,7 @@ def install(game, zip_urls=None):
             _write(p, data)
             written.append(rel)
     files = {rel: _sha(_read(os.path.join(win64, rel)) or b'') for rel in want
-             if kind != 'theirs' or rel.startswith('ue4ss/Mods/%s/' % MOD)}
+             if rel.startswith('ue4ss/Mods/%s/' % MOD) or kind != 'theirs' and rel not in LISTS}
     record = {'ue4ss': 'ours' if kind in ('none', 'ours') else 'theirs', 'build': UE4SS_ZIP, 'files': files}
     if record != man:
         _write(os.path.join(win64, MANIFEST), json.dumps(record, indent=1).encode('utf-8'))
@@ -400,14 +421,17 @@ def uninstall(game):
         return []
     removed = []
     rels = list(man.get('files') or {})
-    if man.get('ue4ss') == 'ours':
+    others = man.get('ue4ss') == 'ours' and _other_mods(win64)
+    if others:                                             # (the player's own mods run on it: it stays, theirs from now on)
+        rels = [r for r in rels if r.startswith('ue4ss/Mods/%s/' % MOD)]
+    if man.get('ue4ss') == 'ours' and not others:
         rels += [r for r in LEFTOVERS if r not in rels]
         rels += [os.path.relpath(p, win64).replace('\\', '/') for p in glob.glob(os.path.join(win64, 'ue4ss', '*.dmp'))]
     else:                                                  # their UE4SS: take our line out of their list(s)
         p = os.path.join(win64, 'ue4ss', 'Mods', 'mods.txt')
         text = _read(p)
-        if text is not None and MOD_LINE.encode() in text:
-            _write(p, _mods_list(text.decode('utf-8', 'replace'), False).encode('utf-8'))
+        if text is not None and MOD.encode() in text:
+            _write(p, _list_bytes(_mods_list(_list_text(text), False)))
         mj = os.path.join(win64, 'ue4ss', 'Mods', 'mods.json')
         if os.path.isfile(mj):
             try:
