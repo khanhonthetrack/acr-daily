@@ -10,7 +10,7 @@ import re
 import time
 import zipfile
 
-from . import __version__, community, gamelog, modhealth, settings
+from . import __version__, community, gamelog, modhealth, proton, settings
 
 KEEP = ('lang', 'overlay', 'autoDrive', 'replays', 'liveCars', 'ghostCars', 'window', 'stageList', 'carList', 'listNotes', 'listLocations',
         'palahiCalendars', 'wrcgCalendars')
@@ -46,7 +46,7 @@ def make(game, items=(), folder=None, now=None, exe=None):
     stamp = time.strftime('%Y-%m-%d %H%M%S', time.localtime(now))
     folder = folder or os.path.join(settings.DIR, 'reports')
     os.makedirs(folder, exist_ok=True)
-    lines = ['ACR Daily problem report', 'App %s on %s' % (__version__, platform.platform()), 'Game build %s' % (
+    lines = ['ACR Daily problem report', 'App %s on %s' % (__version__, platform.platform() + proton.system()), 'Game build %s' % (
         community.game_build(game) or 'not found'), '', '== Mods ==']
     try:
         lines += modhealth.report(game, items) if game else ['(the game is not found)']

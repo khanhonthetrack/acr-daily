@@ -27,7 +27,7 @@ import subprocess
 import threading
 import time
 
-from . import __version__, gamewatch, rallyweekend, saveslot, settings, waiting
+from . import __version__, gamewatch, proton, rallyweekend, saveslot, settings, waiting
 from .judge import fmt_ms
 
 LOGS = os.path.join(os.environ.get('LOCALAPPDATA') or '', 'acr', 'Saved', 'Logs')
@@ -349,7 +349,7 @@ def diagnostics(runs, watch, events, crashes, folders, log, context, save=None, 
     mod_log: ue4ss_crashes(), ue4ss_log()."""
     w = watch or {}
     parts = ['ACR Daily diagnostics: finished runs whose official result the game did not save',
-             'App %s on %s. %s' % (__version__, platform.platform(), context or ''), '']
+             'App %s on %s. %s' % (__version__, platform.platform() + proton.system(), context or ''), '']
     for r in runs:
         done = r['startedAt'] + (r.get('clockMs') or 0) / 1000 if r.get('startedAt') else None
         parts.append('%s: %s, %s, stage clock %s, finished about %s. DNF: %s.' % (
@@ -534,7 +534,7 @@ def manual_report(text, context, save=None, events=(), crashes=(), folders=(), t
                 text, context or '', ' and the game\'s save' if save is not None else ''))
     if timing:
         body += '\n\nThe game mod\'s frame timings: ' + timing.split('\n', 1)[0] + '.'
-    diag = '\n'.join(['ACR Daily diagnostics, sent by the driver', 'App %s on %s. %s' % (__version__, platform.platform(),
+    diag = '\n'.join(['ACR Daily diagnostics, sent by the driver', 'App %s on %s. %s' % (__version__, platform.platform() + proton.system(),
                                                                                        context or ''),
                        '', 'The driver: ' + text, '', "== The game's save now =="] + save_summary(save) +
                       ['', "== Windows' records of the game (the last hours) =="] + (list(events) or ['(none)']) +

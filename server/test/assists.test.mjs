@@ -5,7 +5,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import worker from '../src/index.js';
-import { packAssists, unpackAssists } from '../src/assists.js';
+import { ASSISTS_JS, packAssists, unpackAssists } from '../src/assists.js';
 import { statsPage } from '../src/statspage.js';
 import { timeTrialPage } from '../src/timetrialpage.js';
 import { fakeD1, sid } from './faked1.mjs';
@@ -28,17 +28,17 @@ test('a daily\'s run keeps its assists: on the board with it (its DNF too); an o
     env, { waitUntil() {} });
     assert.equal(r.status, 200, JSON.stringify(await r.clone().json()));
   };
-  await send(1, { assists: { abs: false, tc: false, cockpit: true } });
+  await send(1, { assists: { abs: false, tc: false, cockpit: true, controller: 'gamepad' } });
   await send(2, { assists: { abs: true, tc: true, cockpit: false } });
   await send(3, {});
   await send(4, { status: 'dnf', reason: 'retired', official: null, assists: { abs: true, tc: null, cockpit: null } });
   const b = await (await worker.fetch(new Request(`https://acrdaily.com/api/leaderboard?date=${today}&slot=1`), env,
     { waitUntil() {} })).json();
   assert.deepEqual(b.entries.map((e) => [e.steamId, e.status, e.assists]), [
-    [sid(1), 'finished', { abs: false, tc: false, cockpit: true }],
-    [sid(2), 'finished', { abs: true, tc: true, cockpit: false }],
+    [sid(1), 'finished', { abs: false, tc: false, cockpit: true, controller: 'gamepad' }],
+    [sid(2), 'finished', { abs: true, tc: true, cockpit: false, controller: null }],
     [sid(3), 'finished', null],
-    [sid(4), 'dnf', { abs: true, tc: null, cockpit: null }]]);
+    [sid(4), 'dnf', { abs: true, tc: null, cockpit: null, controller: null }]]);
   assert.equal(db.prepare('SELECT assists FROM runs WHERE steam_id = ?').get(sid(2)).assists, '110');
 });
 
@@ -49,7 +49,7 @@ test('the app\'s assists kept as three characters and read back', () => {
   assert.equal(packAssists(undefined), null, 'an older app');
   assert.equal(packAssists('111'), null);
   assert.equal(packAssists({ abs: 1, tc: 'yes' }), null, 'only true / false count');
-  assert.deepEqual(unpackAssists('10-'), { abs: true, tc: false, cockpit: null });
+  assert.deepEqual(unpackAssists('10-'), { abs: true, tc: false, cockpit: null, controller: null });
   assert.equal(unpackAssists(null), null);
   assert.equal(unpackAssists('1'), null);
 });
@@ -60,4 +60,25 @@ test('the daily\'s page and the time trial page draw the icons, and their script
     const scripts = [...h.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
     for (const s of scripts) assert.doesNotThrow(() => new Function(s), `${name}: a script that doesn't parse`);
   }
+});
+
+test('the controller: a fourth character, known without the assists too, only the three there are', () => {
+  for (const [c, s] of [['wheel', '10-w'], ['gamepad', '10-p'], ['keyboard', '10-k'], [null, '10-'], ['constructor', '10-'], [1, '10-']]) {
+    assert.equal(packAssists({ abs: true, tc: false, cockpit: null, controller: c }), s);
+  }
+  assert.equal(packAssists({ abs: null, tc: null, cockpit: null, controller: 'wheel' }), '---w');
+  assert.deepEqual(unpackAssists('---k'), { abs: null, tc: null, cockpit: null, controller: 'keyboard' });
+  assert.equal(unpackAssists('10-x').controller, null);
+  assert.equal(unpackAssists('10-ww'), null);
+});
+
+test('one controller only: its drivers placed among themselves, their gaps to the first of them', () => {
+  const js = ASSISTS_JS((s) => JSON.stringify(s));
+  const { byController, CTLPICK } = new Function('F', js + ';return {byController,CTLPICK}')((s) => s);
+  const es = [['wheel', 1, 100], ['gamepad', 2, 130], [null, 3, 140], ['gamepad', 4, 150], ['gamepad', null, null]]
+    .map(([controller, rank, totalMs]) => ({ rank, totalMs, gapMs: rank && totalMs - 100, assists: controller && { controller } }));
+  assert.deepEqual(byController(es, 'day').map((x) => [x.pos, x.gap]), [[1, 0], [2, 30], [3, 40], [4, 50], [null, null]]);
+  CTLPICK.day = 'gamepad';
+  assert.deepEqual(byController(es, 'day').map((x) => [x.e.rank, x.pos, x.gap]), [[2, 1, 0], [4, 2, 20], [null, null, null]]);
+  assert.equal(byController(es, 'tt').length, 5, 'each board its own');
 });

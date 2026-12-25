@@ -10,7 +10,7 @@ import ctypes
 import re
 import tkinter as tk
 
-from . import ghostui, saveslot
+from . import ghostui, proton, saveslot
 from .i18n import _, n_
 
 BG, PANEL, LINE2 = '#0A0A0B', '#141417', '#2B2B31'
@@ -20,6 +20,12 @@ SIZE = (520, 680)               # (with the supporters' card: supporters.py)
 PIC_H = 198                     # (the ACR DAILY banner, 1640 x 624, at the launcher's width)
 EVERY_MS = 1500
 DL_EVERY_MS = 500               # (DOWNLOADS' page drawn again)
+
+
+# (Linux, proton.py: the game can't start while the app is open)
+LINUX_PLAY = _('Starting the game… ACR Daily closes now and opens again with the game. If the game does not start, press PLAY '
+               'in Steam.')
+LINUX_HINT = _('Linux: start the game with PLAY here. To start it from Steam, close ACR Daily first: it opens with the game.')
 
 
 class Bar(tk.Canvas):
@@ -291,7 +297,9 @@ class Launcher:
         self._show_bar(self.state_bar, far, after=self.state, pady=(6, 0))
         n = a.downloads.updates()
         self.dl_button.configure(text=_('DOWNLOADS') + ('  (%s)' % (n_('%d update', '%d updates', n) % n) if n else ''))
-        self.state.configure(text=busy or (_('Sign in to use ACR DAILY in the game.') if not signed else ''))
+        if not (proton.SESSION is not None and proton.SESSION.leaving):     # (Linux: PLAY's words until it closes)
+            self.state.configure(text=busy or (_('Sign in to use ACR DAILY in the game.') if not signed else
+                                               LINUX_HINT if proton.is_wine() and not running else ''))
         info = getattr(a, 'update_info', None)
         if info and not busy:
             self.upd.configure(text=_('UPDATE TO %s') % info.get('version', ''))
@@ -422,7 +430,7 @@ class Launcher:
                     pass
             return
         saveslot.launch_game()
-        self.state.configure(text=_('Starting the game…'))
+        self.state.configure(text=LINUX_PLAY if proton.is_wine() else _('Starting the game…'))
 
     def sign_in(self):
         try:

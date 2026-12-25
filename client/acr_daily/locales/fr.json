@@ -4203,5 +4203,7 @@
  "Drivers' names": "Noms des pilotes",
  "The name over each ghost car.": "Le nom au-dessus de chaque voiture fantôme.",
  "What to ask": "Que demander",
- "Show only the steps you use. At least one stays on.": "N'afficher que les étapes que vous utilisez. Au moins une reste activée."
+ "Show only the steps you use. At least one stays on.": "N'afficher que les étapes que vous utilisez. Au moins une reste activée.",
+ "Starting the game… ACR Daily closes now and opens again with the game. If the game does not start, press PLAY in Steam.": "Lancement du jeu… ACR Daily se ferme maintenant et se rouvre avec le jeu. Si le jeu ne démarre pas, appuie sur JOUER dans Steam.",
+ "Linux: start the game with PLAY here. To start it from Steam, close ACR Daily first: it opens with the game.": "Linux : lance le jeu ici avec JOUER. Pour le lancer depuis Steam, ferme d'abord ACR Daily : il s'ouvre avec le jeu."
 }

@@ -665,7 +665,7 @@ class TimeTrialUI:
                 continue
             evs = j.feed(f, unloaded)
             if slot != LC_SLOT:                      # (a licence test: a Single Rally Stage, the player's own settings
-                evs = evs + self._watch_run(t, j, evs, (t.get('ch') or {}).get('weekend'))   # there; not allowed: DNF)
+                evs = evs + self._watch_run(t, j, evs, (t.get('ch') or {}).get('weekend'), f)   # there; not allowed: DNF)
             cp = self.crew_for((t.get('ch') or {}).get('id')) if slot in ONE_GO else None
             if cp is not None:                       # (COPILOT: the game's own co-driver on during the stage: a DNF)
                 evs = evs + cp.watch_run(t, j, evs)

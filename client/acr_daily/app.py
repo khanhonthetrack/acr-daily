@@ -1769,9 +1769,9 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             return AIDS_LINE, BAD
         return CAMERA_LINE, BAD
 
-    def _watch_run(self, holder, j, evs, rules):
+    def _watch_run(self, holder, j, evs, rules, f=None):
         """_watch_rules, and what the run is driven with (assists.py: ABS, TC, the camera, as the game mod reads them
-        while its clock runs), put into its result as it ends: the website shows them on the results once the daily
+        while its clock runs, and wheel, pad or keyboard by the frame f's steering, controller.py), put into its result as it ends: the website shows them on the results once the daily
         or the time trial week is over. -> the events to handle after evs."""
         if 'start' in evs:
             holder['assists'] = assists.Noted()
@@ -1781,6 +1781,11 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 p = self._pulse()
                 noted.note(p.aids(), p.dash(), p.camera())
             except Exception:                      # (never the run's end: the icons are only shown)
+                pass
+            try:
+                if f is not None and f.speed > 5:
+                    noted.steered(f.steer)
+            except Exception:
                 pass
         out = self._watch_rules(holder, j, evs, rules)
         ended = any(e in ('finished', 'dnf', 'invalid') for e in list(evs) + list(out))
@@ -3865,7 +3870,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             if not j:
                 continue
             evs = j.feed(f, unloaded)
-            evs = evs + self._watch_run(d, j, evs, d['ch'].get('weekend'))   # (not allowed, during the stage: DNF)
+            evs = evs + self._watch_run(d, j, evs, d['ch'].get('weekend'), f)   # (not allowed, during the stage: DNF)
             on_line = not evs and (j.state == 'armed' or j.approaching)
             # on the start line: the race's settings as the game runs them, against the daily's (the game mod reads
             # them: settings_changed; None where it can't)
@@ -4829,8 +4834,10 @@ def main():
         pass
     # one copy at a time (single.py): the updater's new one waits for the old one to quit
     again = '--updated' in sys.argv or '--restarted' in sys.argv     # (--restarted: a new language, settingsui.py)
+    from . import proton                                             # (Linux: the game's mod opened it, proton.py)
     if not single.acquire(wait_s=20.0 if again else 0.0):
-        single.tell_running()
+        if not proton.with_game():
+            single.tell_running()
         return
     App.start_hidden = True                          # (seen first as the launcher: launcher.show puts it on the screen)
     app = App()
@@ -4852,6 +4859,7 @@ def main():
     from . import launcher
     app.launcher = launcher.Launcher(app)
     app.launcher.show()
+    proton.start(app)
     if '--updated' in sys.argv:
         app.root.after(300, app.just_updated)
     elif '--restarted' in sys.argv:

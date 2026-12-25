@@ -4145,5 +4145,7 @@
  "Drivers' names": "车手名字",
  "The name over each ghost car.": "每辆幽灵车上方显示的名字。",
  "What to ask": "询问内容",
- "Show only the steps you use. At least one stays on.": "只显示你使用的步骤。至少保留一项开启。"
+ "Show only the steps you use. At least one stays on.": "只显示你使用的步骤。至少保留一项开启。",
+ "Starting the game… ACR Daily closes now and opens again with the game. If the game does not start, press PLAY in Steam.": "正在启动游戏… ACR Daily 现在会关闭，并随游戏重新打开。如果游戏没有启动，请在 Steam 中点击“开始游戏”。",
+ "Linux: start the game with PLAY here. To start it from Steam, close ACR Daily first: it opens with the game.": "Linux：请用这里的“开始游戏”启动游戏。要从 Steam 启动，请先关闭 ACR Daily：它会随游戏打开。"
 }

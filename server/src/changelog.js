@@ -81,6 +81,8 @@ export const CHANGELOG = [
       NEW(N_("DOWNLOADS › TRACKS: Macinaggio - Centuri by vbrdjgreg, 13.4 km of tarmac from Corsica's 2006 Giraglia. Also for Rally Weekend and events.")),
       NEW(N_("DOWNLOADS › TRACKS: four Contour stages by generaljudas, desert gravel from 1.3 to 15 km. Also for Rally Weekend and events.")),
       NEW(N_("DOWNLOADS › TRACKS: pick tracks by country, author, surface or what's installed, or search. Each track's credits are now a click away.")),
+      NEW(N_("Linux, a first version: install ACR Daily next to the game with protontricks and it finds the game by itself. How to: acrdaily.com/guide")),
+      NEW(N_("Results of a past daily or time trial week show wheel, gamepad or keyboard next to the assists, and can be filtered by it.")),
       NEW(N_("SETTINGS: with ghost cars on, the drivers' names over them can now be switched off.")),
       NEW(N_("SETTINGS: choose which parts of the post-race interview you see: the question, the voice message, the text.")),
       FIX(N_("Ghost cars no longer stay parked at the stop control: they go once their driver's results screen opens, or a few seconds after they stop.")),

@@ -17,6 +17,7 @@ and the second half is for anyone working on the code or running a server.
 - [watch.md](watch.md): WATCH, TV, the commentary and the post-race interview
 - [voice-messages.md](voice-messages.md): what happens to your team radio messages
 - [replays.md](replays.md): replays, and how they prove a finish the game lost
+- [linux.md](linux.md): installing ACR Daily on Linux, next to the game in Proton
 - [community-content.md](community-content.md): community tracks and cars, liveries and setups
 - [profile-and-credits.md](profile-and-credits.md): driver pages, the rating, teams, credits, the shop, the inbox and
   the calendar

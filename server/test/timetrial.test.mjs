@@ -243,7 +243,7 @@ test('a week of time trial on TT2: enter, drive as often as you like (the best c
   now += H;
   for (const [i, ms] of Object.entries(times)) {
     // (driver 2's app read the assists: ABS on, TC off, the cockpit view all the way; src/assists.js)
-    const as = +i === 2 ? { assists: { abs: true, tc: false, cockpit: true } } : {};
+    const as = +i === 2 ? { assists: { abs: true, tc: false, cockpit: true, controller: 'wheel' } } : {};
     r = await call('POST', '/api/tt/runs', { who: +i, now, body: run(s2, ms, { startedAt: now - 5 * 60000, ...as }) });
     assert.equal(r.status, 200);
   }
@@ -257,7 +257,7 @@ test('a week of time trial on TT2: enter, drive as often as you like (the best c
   assert.equal(b.entries[1].clockMs, 195000);
   assert.equal(b.entries[1].gapMs, 6000);
   assert.ok(Array.isArray(b.entries[0].splits) && b.entries[0].splits.length === 3);
-  assert.deepEqual(b.entries[0].assists, { abs: true, tc: false, cockpit: true }, 'the best run\'s assists');
+  assert.deepEqual(b.entries[0].assists, { abs: true, tc: false, cockpit: true, controller: 'wheel' }, 'the best run\'s assists');
   assert.equal(b.entries[2].assists, null, 'an app that sent none: not known');
   // 5 with a time: 3 places paid; the pot of 6 fees: the 2 outside the top 3 pay the prizes, the 6th driver's fee goes back
   assert.deepEqual(b.entries.map((e) => e.prize), [401, 333, 266, 0, 0]);

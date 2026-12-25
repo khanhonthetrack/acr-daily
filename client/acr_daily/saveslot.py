@@ -638,4 +638,8 @@ def launch_game(set_up=False):
     LAUNCHED_AT = time.time()                     # (restartwin.py: the game started again by the app)
     if set_up:
         SET_UP_AT = time.time()
+    from . import proton
+    if proton.is_wine():                          # (Linux: the app closes for it, and comes back with it)
+        proton.play(set_up)
+        return
     os.startfile('steam://rungameid/%d' % STEAM_APP)

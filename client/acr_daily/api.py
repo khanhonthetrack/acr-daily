@@ -57,7 +57,8 @@ def open_signin(url):
     2026: "wary about signing into steam through some unsigned .exe"); else in the PC's browser. Either way the page
     is Steam's (steamcommunity.com, OpenID), and ACR DAILY gets the Steam ID and name it gives, never a password.
     (settings signInBrowser: always the PC's browser.) -> 'steam' or 'browser'."""
-    if os.name == 'nt' and steam_running() and not settings.load().get('signInBrowser'):
+    from . import proton                                     # (Linux: Proton's steam.exe isn't the Steam client)
+    if os.name == 'nt' and not proton.is_wine() and steam_running() and not settings.load().get('signInBrowser'):
         try:
             os.startfile('steam://openurl/' + url)          # noqa: S606  (Steam's own URL handler)
             return 'steam'

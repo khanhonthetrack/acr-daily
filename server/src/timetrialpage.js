@@ -179,13 +179,15 @@ export function timeTrialPage(env, opts = {}) {
   function sheet(tw,b,s){tw.innerHTML='';if(!b.entries.length){tw.appendChild(el('div','empty',${tq('No times yet.')}));return}
     // (each best run's ABS / TC / cockpit view, src/assists.js: once the week is over, the user 20 Dec 2026)
     var over=!!T&&(T.private?Date.now()>=T.endsAt:T.week!==T.current);
-    var tb=el('table'),hr=el('tr');[[${tq('Pos')}],[${tq('Driver')}],[${tq('Time')},'r'],[${tq('Gap')},'r'],[${tq('Runs')},'r']].concat(over?[[${tq('Assists')},'asth']]:[]).concat(b.prizes?[[${tq('Prize')},'r']]:[]).forEach(function(h){var th=el('th',h[1]||null,h[0]);
+    var key='tt'+b.week+'/'+b.slot,flt=over?controllerFilter(b.entries,key,function(){sheet(tw,b,s)}):null,rows=over?byController(b.entries,key):b.entries.map(function(e){return{e:e,pos:e.rank,gap:e.gapMs}});if(flt)tw.appendChild(flt);
+    var tb=el('table'),hr=el('tr');[[${tq('Pos')}],[${tq('Driver')}],[${tq('Time')},'r'],[${tq('Gap')},'r'],[${tq('Runs')},'r']].concat(over?[['','ctlh'],[${tq('Assists')},'asth']]:[]).concat(b.prizes?[[${tq('Prize')},'r']]:[]).forEach(function(h){var th=el('th',h[1]||null,h[0]);
+      if(h[1]==='ctlh'){th.title=${tq('Controller')};th.setAttribute('aria-label',th.title)}
       if(h[1]==='asth')th.title=${tq('ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)')};hr.appendChild(th)});
     var th=el('thead');th.appendChild(hr);tb.appendChild(th);var body=el('tbody');tb.appendChild(body);
     var paid=b.stats.paidPlaces;
     var mine=null;
-    b.entries.forEach(function(e){var tr=el('tr',(e.rank===1?'p1 ':'')+(b.prizes&&e.rank<=paid?'paid ':'')+(b.prizes&&e.rank===paid&&b.entries.length>paid?'cut ':'')+(ME&&e.steamId===ME.steamId?'me':''));
-      tr.appendChild(el('td','pos',String(e.rank)));
+    rows.forEach(function(x){var e=x.e,tr=el('tr',(x.pos===1?'p1 ':'')+(b.prizes&&e.rank<=paid?'paid ':'')+(b.prizes&&!CTLPICK[key]&&e.rank===paid&&b.entries.length>paid?'cut ':'')+(ME&&e.steamId===ME.steamId?'me':''));
+      tr.appendChild(el('td','pos',String(x.pos)));
       var d=el('td','drv'),a=el('a');a.href='/d/'+e.steamId;a.style.textDecoration='none';flag(a,e.country);teamTag(a,e);if(e.look&&e.look.badge)add(a,e.look.badge+' ');
       // the name in its colour from the shop, a gradient across it as on the daily sheets
       var nm=el('span',null,e.name||${tq('a driver')}),lk=e.look;a.appendChild(nm);
@@ -195,13 +197,13 @@ export function timeTrialPage(env, opts = {}) {
       if(ME&&e.steamId===ME.steamId)mine=d;
       tr.appendChild(d);
       var tm=el('td','t r',ms(e.totalMs));if(e.totalMs>e.clockMs)tm.appendChild(el('small','pen',F(${tq('{0} penalty')},pen(e.totalMs-e.clockMs))));tr.appendChild(tm);
-      tr.appendChild(el('td','t r',e.rank===1?'':gap(e.gapMs)));
+      tr.appendChild(el('td','t r',x.pos===1?'':gap(x.gap)));
       tr.appendChild(el('td','runs r',String(e.runs)));
-      if(over)tr.appendChild(assistIcons(e.assists));
+      if(over){tr.appendChild(controllerIcon(e.assists));tr.appendChild(assistIcons(e.assists))}
       if(b.prizes){var pz=el('td','prize r');if(e.prize)pz.appendChild(cr(e.prize));tr.appendChild(pz)}
       body.appendChild(tr)});
     tw.appendChild(tb);
-    paginate(body,'tt'+b.week+'/'+b.slot,tb);   // (30 a page: src/pager.js)
+    paginate(body,key+(CTLPICK[key]||''),tb);   // (30 a page: src/pager.js)
     // the comments are everyone's once the week is over (src/commentboard.js); until then a driver sees their own
     if(mine&&b.commentsAt&&Date.now()<b.commentsAt){var on='tt:'+b.week+'/'+b.slot;
       api('/api/comments/mine?on='+encodeURIComponent(on)).then(function(j){var t=j&&j.comments&&j.comments[on];if(!t||!mine.isConnected)return;

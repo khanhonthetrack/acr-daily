@@ -295,6 +295,8 @@ ${siteHeader(env, { me: true })}
     <dd>${t('In ACR DAILY, under <b>ONLINE RALLIES › 1V1</b> and <b>CUPS</b>.')}</dd>
     <dt>${t("The ACR DAILY tile isn't in the game.")}</dt>
     <dd>${t("Start the game with the app's <b>PLAY</b> and keep the app open while you play. The first time, the app adds its game mod: if the game was already running, start it again.")}</dd>
+    <dt id="linux">${t('Does it run on Linux?')}</dt>
+    <dd>${t("A first version does. With protontricks installed and the game started once, run {0} in a terminal. Then start the game with <b>PLAY</b> in the app: it closes and opens again with the game. {1}", '<code>protontricks-launch --appid 3917090 "/path/to/ACR-Daily-Setup.exe"</code>', `<a href="https://github.com/khanhonthetrack/acr-daily/blob/main/docs/linux.md">${t('More about Linux')}</a>`)}</dd>
     <dt>${t('How do I update?')}</dt>
     <dd>${t('Click <b>UPDATE</b> in the ACR Daily window when it shows. The app installs the new version by itself.')}</dd>
     <dt>${t("The timer doesn't show in the game.")}</dt>

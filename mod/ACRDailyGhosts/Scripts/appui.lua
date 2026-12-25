@@ -51,6 +51,22 @@ do
     local f = io.open(DIR .. "app-dev.on", "r")
     if f then f:close() DEV_LOG = true end
 end
+-- Linux only (the app's proton.py writes the file, never on Windows): Proton can't start the game while the app is open in
+-- its prefix, so the game opens the app. Once a game; the app there already just goes away again by itself.
+if not rawget(_G, "ACRDAILY_APP_OPENED") then
+    _G.ACRDAILY_APP_OPENED = true
+    local f = io.open(DIR .. "proton-start.txt", "r")
+    if f then
+        local exe = (f:read("l") or ""):gsub("%s+$", "")
+        f:close()
+        local there = exe:match("^%a:\\[^\"%%&|<>^]+%.exe$") and io.open(exe, "rb")
+        if there then
+            there:close()
+            local ok, e = pcall(os.execute, 'start "" "' .. exe .. '" --with-game')
+            log("Linux: ACR Daily opened (%s %s)", tostring(ok), tostring(e))
+        end
+    end
+end
 
 -- ---------------------------------------------------------------------- JSON (the app's pages)
 local json_decode

@@ -613,6 +613,16 @@ def _tar():
     return p if os.path.isfile(p) else 'tar'
 
 
+def _unpack_command(archive, d, want):
+    """Windows' tar, or the app's own 7-Zip where there is none (Wine on Linux, an older Windows 10)."""
+    tar = _tar()
+    if tar == 'tar':
+        from .liveries import seven_zip
+        if seven_zip():
+            return [seven_zip(), 'x', '-y', '-bd', '-bso0', '-bsp0', '-o' + d, archive] + want
+    return [tar, '-xf', archive, '-C', d] + want
+
+
 def unpack_7z(game, man, archive):
     """The manifest's files (their `from`) out of a 7-Zip archive into unpack_dir, all in one go (a solid archive
     read once, not once a file). -> the folder. Raises CommunityError('files')."""
@@ -621,7 +631,7 @@ def unpack_7z(game, man, archive):
     os.makedirs(d, exist_ok=True)
     want = sorted({f.get('from') or f['name'] for f in man['files']})
     try:
-        r = subprocess.run([_tar(), '-xf', archive, '-C', d] + want, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
+        r = subprocess.run(_unpack_command(archive, d, want), stdin=subprocess.DEVNULL, stdout=subprocess.PIPE,
                            stderr=subprocess.STDOUT, creationflags=0x08000000 if os.name == 'nt' else 0, timeout=7200)
     except (OSError, subprocess.TimeoutExpired) as e:
         shutil.rmtree(d, ignore_errors=True)

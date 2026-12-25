@@ -127,15 +127,19 @@ ${I18N_JS()}
   function results(app,b){
     app.appendChild(el('h2',null,${tq('Results')}));
     var es=(b&&b.entries)||[];if(!es.length){app.appendChild(el('p','empty',${tq('No finishers yet.')}));return}
+    var box=el('div');app.appendChild(box);
+    function draw(){box.innerHTML='';var flt=controllerFilter(es,'day',draw);if(flt)box.appendChild(flt);sheet(box,byController(es,'day'))}
+    draw()}
+  function sheet(box,rows){
     var tw=el('div','tablewrap'),t=el('table','results'),hr=el('tr');
-    [[${tq('Pos')}],[${tq('Driver')}],[${tq('Time')}],[${tq('Gap')}],[${tq('Assists')},'asth']].forEach(function(h){var th=el('th',h[1]||null,h[0]);
-      if(h[1])th.title=${tq('ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)')};hr.appendChild(th)});t.appendChild(hr);
-    es.forEach(function(e){var dnf=e.status==='dnf',tr=el('tr',e.rank===1?'p1':(dnf?'dnf':''));tr.appendChild(el('td','pos',dnf?'–':String(e.rank)));
+    [[${tq('Pos')}],[${tq('Driver')}],[${tq('Time')}],[${tq('Gap')}],[${tq('Controller')},'ctlh'],[${tq('Assists')},'asth']].forEach(function(h){var th=el('th',h[1]||null,h[0]);
+      if(h[1]==='asth')th.title=${tq('ABS · traction control · cockpit view. Lit: used (cockpit: driven in the cockpit view the whole way)')};hr.appendChild(th)});t.appendChild(hr);
+    rows.forEach(function(x){var e=x.e,dnf=e.status==='dnf',tr=el('tr',x.pos===1?'p1':(dnf?'dnf':''));tr.appendChild(el('td','pos',dnf?'–':String(x.pos)));
       var n=el('td','drv'),a=el('a',null,e.name||'?');a.href='/d/'+e.steamId;flag(n,e.country);n.appendChild(a);tr.appendChild(n);
       var tm=el('td');if(dnf){tm.textContent=${tq('DNF')};tm.title=e.reason||''}else{var ta=el('a',null,fmt(e.totalMs));ta.href='/run/'+e.runId;tm.appendChild(ta)}tr.appendChild(tm);
-      tr.appendChild(el('td',null,dnf||e.rank===1||e.gapMs==null?'':'+'+(e.gapMs/1000).toFixed(3)));
-      tr.appendChild(assistIcons(e.assists));t.appendChild(tr)});
-    tw.appendChild(t);app.appendChild(tw)}
+      tr.appendChild(el('td',null,dnf||x.pos===1||x.gap==null?'':'+'+(x.gap/1000).toFixed(3)));
+      tr.appendChild(controllerIcon(e.assists));tr.appendChild(assistIcons(e.assists));t.appendChild(tr)});
+    tw.appendChild(t);box.appendChild(tw)}
 
   function render(d,board){
     var app=$('app');app.innerHTML='';

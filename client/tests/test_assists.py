@@ -14,7 +14,7 @@ class Noting(unittest.TestCase):
     def test_nothing_read_is_not_known(self):
         n = assists.Noted()
         n.note(None, None, None, now=0)
-        self.assertEqual(n.result(), {'abs': None, 'tc': None, 'cockpit': None})
+        self.assertEqual(n.result(), {'abs': None, 'tc': None, 'cockpit': None, 'controller': None})
 
     def test_an_aid_on_once_is_used(self):
         n = assists.Noted()
@@ -54,7 +54,7 @@ class IntoTheResult(unittest.TestCase):
         watch(holder, j, [], {})
         j.state, j.result = 'finished', {'status': 'finished'}
         watch(holder, j, ['finished'], {})
-        self.assertEqual(j.result['assists'], {'abs': True, 'tc': False, 'cockpit': True})
+        self.assertEqual(j.result['assists'], {'abs': True, 'tc': False, 'cockpit': True, 'controller': None})
         self.assertIsNone(holder['assists'], 'one run each')
 
     def test_a_dnf_for_a_rule_broken_carries_them_too(self):
@@ -72,7 +72,7 @@ class IntoTheResult(unittest.TestCase):
         watch(holder, j, ['start'], {})
         j.state = 'running'
         self.assertEqual(watch(holder, j, [], {}), ['dnf'])
-        self.assertEqual(j.result['assists'], {'abs': None, 'tc': None, 'cockpit': None})
+        self.assertEqual(j.result['assists'], {'abs': None, 'tc': None, 'cockpit': None, 'controller': None})
 
 
 if __name__ == '__main__':

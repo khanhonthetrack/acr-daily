@@ -77,6 +77,9 @@ def _steam_dirs():
             continue
         if p not in out:
             out.append(p)
+    from . import proton
+    if proton.is_wine():                      # (Linux: the game's Proton prefix, #748)
+        out = proton.steam_dirs() + out
     return out
 
 
@@ -89,7 +92,11 @@ def libraries(steam):
     except OSError:
         return out
     for m in re.finditer(r'"path"\s+"([^"]+)"', text):
-        p = os.path.normpath(m.group(1).replace('\\\\', '\\'))
+        p = m.group(1).replace('\\\\', '\\')
+        if p.startswith('/') and os.name == 'nt':           # (Steam for Linux's own: '/mnt/games', proton.py)
+            from . import proton
+            p = proton.dos_path(p)
+        p = os.path.normpath(p)
         if p not in out:
             out.append(p)
     return out

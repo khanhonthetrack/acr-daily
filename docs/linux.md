@@ -1,0 +1,55 @@
+# Linux
+
+Assetto Corsa Rally runs on Linux through Proton, and ACR Daily runs next to it: in the game's own Proton prefix, where it
+sees the game as on Windows. This is a first version. It was tested with Wine 11 and a stand-in for the game, not yet with
+Proton and the real game, so [tell us](https://acrdaily.com/report) how it goes.
+
+## Installing
+
+1. Start the game once from Steam, so its prefix exists, and close it.
+2. Install [protontricks](https://github.com/Matoking/protontricks).
+3. Download ACR Daily, unzip it, and run in a terminal:
+
+   ```sh
+   protontricks-launch --appid 3917090 "/path/to/ACR-Daily-Setup.exe"
+   ```
+
+4. Sign in. The sign-in page opens in your browser.
+
+To open the app again later:
+
+```sh
+protontricks-launch --appid 3917090 "<library>/steamapps/compatdata/3917090/pfx/drive_c/users/steamuser/AppData/Local/Programs/ACR Daily/ACR-Daily.exe"
+```
+
+`<library>` is the Steam library the game is in, often `~/.local/share/Steam`.
+
+## Playing
+
+Press **PLAY** in the app. It asks Steam for the game and closes, and the game opens it again. The app closes by itself a
+moment after the game does. Once the app has run, starting the game from Steam opens the app too.
+
+**Don't start the game from Steam while the app is open.** Proton starts a game only when nothing else runs in its prefix, so
+the game would wait until you close ACR Daily.
+
+## If ACR DAILY isn't in the game
+
+The app tells Wine to load the game mod by itself. If the tile is still missing from MULTIPLAYER, set this in Steam under the
+game's Properties › Launch options:
+
+```sh
+WINEDLLOVERRIDES="dwmapi=n,b" %command%
+```
+
+## Not tested
+
+The tools some community stages are built with, and VR.
+
+## How it works
+
+Everything that differs is in `client/acr_daily/proton.py`, which does nothing on Windows:
+
+- the game's folder is found from the prefix (`steamapps/compatdata/3917090/pfx` is beside `steamapps/common`) and from
+  Steam's `libraryfolders.vdf`, whose Linux paths become `Z:\...`;
+- a registry value for `acr.exe` makes Wine load the game folder's own `dwmapi.dll` (UE4SS);
+- the app writes where it is to `proton-start.txt`, and the mod (`appui.lua`) starts it from there with `--with-game`.

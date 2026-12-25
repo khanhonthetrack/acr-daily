@@ -1586,7 +1586,7 @@ class LeaguesUI:
         if self._league_restarted(run, f):
             return
         evs = j.feed(f, unloaded)
-        evs = evs + self._watch_run(run, j, evs, run['ev'].get('rules'))   # (not allowed, during it: DNF, app.py)
+        evs = evs + self._watch_run(run, j, evs, run['ev'].get('rules'), f)   # (not allowed, during it: DNF, app.py)
         for e in evs:
             if e == 'start':
                 run['sent'] = None                 # (the next stage under way: the last one's results left behind)
