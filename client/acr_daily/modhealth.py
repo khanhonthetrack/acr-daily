@@ -61,7 +61,7 @@ def _ours(game):
 
 def _is_ours(stem, ours):
     low = stem.lower()
-    return low in ours or low.startswith(stageswitch.LIST) or low == carlist.NAME.lower() or stagelist.REMIXER.match(stem) is not None or \
+    return low in ours or low.startswith((stageswitch.LIST, *stageswitch.LAUNCHER)) or low == carlist.NAME.lower() or stagelist.REMIXER.match(stem) is not None or \
         low.startswith('pakchunk99-sg') and '_stagegen_' in low
 
 

@@ -2561,7 +2561,9 @@ class CommunityUI:
         try:
             # (two sets or more, shown or hidden, need it too: London and the school alone got no list, their two tables
             # side by side, and the school's rows were lost, Uzu Rally Lab, 18 Dec 2026)
-            if not stagelist.open_present(game) and len(stageswitch.state(game)) < 2 and len(carlist.carriers(game)) < 2:
+            # (and sets in ~mods' folders, or ACR Launcher's merged tables: stagelist.needed)
+            if not stagelist.open_present(game) and len(stageswitch.state(game)) < 2 and not stagelist.needed(game) and \
+                    not carlist.wanted(game):
                 return False
             if not stagelist.supported(game):
                 why = _("This version of Assetto Corsa Rally is one ACR Daily can't add these stages to yet.")

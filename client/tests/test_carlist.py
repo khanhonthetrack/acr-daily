@@ -122,6 +122,21 @@ class Game(unittest.TestCase):
             cl.build(self.game, run=lambda *_a: None)
         self.assertEqual((e.exception.kind, cl.present(self.game)), ('tools', False))
 
+    def test_cars_in_folders_count_and_acr_launchers_merged_tables_dont(self):
+        for d in ('Cars', 'AcrLauncher Merged Tables'):
+            os.makedirs(os.path.join(self.paks, '~mods', d))
+        self.put('One_1_P', cl._CARS_ID, mods=True)
+        self.put(os.path.join('AcrLauncher Merged Tables', 'AcrLauncherTables_9_P'), cl._CARS_ID, mods=True)
+        self.assertFalse(cl.needed(self.game), "a merged copy is no car")
+        self.put(os.path.join('Cars', 'Two_2_P'), cl._CARS_ID, mods=True)
+        self.assertEqual([os.path.basename(s) for s in cl.carriers(self.game)], ['One_1_P', 'Two_2_P'])
+        self.assertTrue(cl.needed(self.game))
+        for x in sl.EXTS:                                # (every car in its folders: ACR Launcher's to merge)
+            shutil.move(os.path.join(self.paks, '~mods', 'One_1_P.' + x), os.path.join(self.paks, '~mods', 'Cars'))
+        self.assertFalse(cl.needed(self.game))
+        shutil.rmtree(os.path.join(self.paks, '~mods', 'AcrLauncher Merged Tables'))
+        self.assertTrue(cl.needed(self.game))
+
     def test_the_list_is_ours_not_another_mod(self):
         self.assertTrue(modhealth._is_ours(cl.NAME, set()))
 

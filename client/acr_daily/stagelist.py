@@ -24,6 +24,11 @@ The sets whose own tables keep their tracks to Free Practice and bring no Rally 
 ones) are opened to the offline Rally Weekend in it, with three calendars for each of their locations, as
 stagecalendars.py does for Stage Exporter's and Tossa's: events and time trials set a Rally Weekend up on them
 (rallyweekend.location_preset, by LOCATIONS in the settings). Such a set alone needs the list too.
+
+ACR Launcher (github.com/VictorLab75/AssettoCorsaRally-Launcher) makes merged tables of its own, LAUNCHER, and sorts the
+player's mods into folders in ~mods. Each app reads the mods themselves, never the other's merged copy: a copy keeps the
+rows of a stage taken out since. So the sets are looked for in ~mods' folders too, its merged tables are no set, and our
+list, which loads over them (_999_P; theirs stay below), has every stage table they have (launcher_paks, needed, build).
 """
 import copy
 import json
@@ -82,6 +87,9 @@ _STOCK = re.compile(r'^(global|pakchunk\d+(optional)?-windows)$', re.I)
 # installed in its place, #bug-reports, 5-10 Dec 2026, issue #104). Only its own rows are taken from it: its stages'
 # (REMIXED: SG<seed>L<length><stage>...) and the game's rows it adds them to (remixer_rows).
 REMIXER = re.compile(r'^pakchunk99-Tables_Stagegen_\d+_P$', re.I)
+# ACR Launcher's merged tables (its TableMods.cs; the zz_ one its first versions'): the game's, with every mod's rows as
+# they were when it made them
+LAUNCHER = re.compile(r'^(zz_)?AcrLauncherTables_\d+_P$', re.I)
 # (its stages' names: a REMIX day's SG<seed>L<length><stage>, a licence test's SGN<FNV-1a of its notes><stage>: both
 # its own, 11 Dec 2026: the licences' left out of our list, the game's rows naming them kept, and the game crashed on
 # DT_TracksTextures as a licence stage went in, "Serial size mismatch")
@@ -215,7 +223,13 @@ def _paks(game):
 
 
 def _folders(game):
-    return [_paks(game), os.path.join(_paks(game), '~mods')]
+    """Paks, ~mods and every folder in it (the game loads those too: ACR Launcher sorts the mods into them)."""
+    return [_paks(game)] + [d for d, _dirs, _files in os.walk(os.path.join(_paks(game), '~mods'))]
+
+
+def in_subfolder(game, stem):
+    """The container is in a folder of ~mods, not in Paks or ~mods itself (where the app puts its own)."""
+    return os.path.dirname(stem) not in (_paks(game), os.path.join(_paks(game), '~mods'))
 
 
 def pak_order(stem):
@@ -232,7 +246,23 @@ def pak_order(stem):
 
 def carriers(game):
     """The containers in the game (not parked) that carry the stage list's tables, other than the game's own and
-    ours: [(path without extension, [its tables])], in the order the game loads them (the last wins)."""
+    ours: [(path without extension, [its tables])], in the order the game loads them (the last wins). ACR Launcher's
+    merged tables are none of them (launcher_paks)."""
+    return [c for c in _carrying(game) if not LAUNCHER.match(os.path.basename(c[0]))]
+
+
+def launcher_paks(game):
+    """ACR Launcher's merged tables in the game, when they have any of the stage list's: as carriers."""
+    return [c for c in _carrying(game) if LAUNCHER.match(os.path.basename(c[0]))]
+
+
+def _launcher_tables(game):
+    """The stage list's tables in ACR Launcher's merged tables; none when it has no LISTING one (no stages in it)."""
+    have = {t for _s, tables in launcher_paks(game) for t in tables}
+    return have if have.intersection(LISTING) else set()
+
+
+def _carrying(game):
     out = []
     for d in _folders(game):
         try:
@@ -370,13 +400,17 @@ def needed(game, found=None):
     Remixer's tables below ours count as two: alone they may name remixed stages not (or not all) in the game, and the
     game crashes on one picked (remixed_in_game); our list carries only the ones there. Above ours they don't count:
     the game takes their copy anyway (remixer_above). An OPEN set alone too: only our list gives it a Rally Weekend
-    (and Neyte's three lists each name only their own stage)."""
+    (and Neyte's three lists each name only their own stage). ACR Launcher's merged tables with stages in them: always,
+    they load over a set's own list and are as the mods were when it made them (a stage put in since missing, one taken
+    out still listed). A set in a folder of ~mods under ACR Remixer's tables: they are made from what is in ~mods itself,
+    so only our list brings them its rows."""
     if not supported(game):
         return False
     found = carriers(game) if found is None else found
     mine = _listed(found)
     return len(sets(game, mine)) >= 2 or any(REMIXER.match(os.path.basename(s)) for s, _t in mine) or \
-        any(group_of(s) in OPEN for s, _t in found) or bool(own_db(game))
+        any(group_of(s) in OPEN for s, _t in found) or bool(own_db(game)) or bool(_launcher_tables(game)) or \
+        remixer_above(found) and any(in_subfolder(game, s) for s, _t in mine)
 
 
 def open_present(game, found=None):
@@ -414,6 +448,9 @@ def signature(game, found=None):
             parts.append('remixed:' + ','.join(whole))
     if any(group_of(s) in OPEN for s, _t in found):      # (a list made before OPEN, 14 Dec 2026: made again, with their
         parts.append('open:1')                           # Rally Weekend)
+    over = sorted(_launcher_tables(game))                # (which tables, not its file: made again by ACR Launcher from
+    if over:                                             # the same mods, it changes nothing in ours)
+        parts.append('launcher:' + ','.join(t.rsplit('/', 1)[-1] for t in over))
     return ';'.join(parts)
 
 
@@ -1043,13 +1080,14 @@ def build(game, tool=None, run=None, tell=None):
                 _open(opened, owner, open_sets(own, {who: [r['Name'] for r in _rows(own)]}))
             except (ListError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as e:
                 left[who] = str(e)
-        wants, tracks, variants = {}, None, None
+        wants, tracks, variants, over = {}, None, None, _launcher_tables(game)
         ph.phase(0.85, len({k for mine in copies.values() for k in mine}))
         # (the calendars last: the OPEN sets' tracks and locations, merged first, say what theirs hold)
         for k in sorted(range(len(TABLES)), key=lambda i: TABLES[i] == CALENDARS):
             table = TABLES[k]
             theirs = [(legacy[i][0], mine[k], legacy[i][2]) for i, mine in copies.items() if k in mine]
-            if not theirs and not (table == CALENDARS and opened):
+            # (one ACR Launcher's merged tables have and no set does: the game's own, over the rows of mods gone since)
+            if not theirs and not (table == CALENDARS and opened) and table not in over:
                 continue
             base = bases.get(k) or load(os.path.join(work, 'stock'), table, 'stock-%d' % k)
             if base is None:

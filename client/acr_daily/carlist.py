@@ -55,6 +55,7 @@ def carriers(game):
         for n in names:
             stem = n[:-len('.utoc')]
             if n.lower().endswith('.utoc') and not sl._STOCK.match(stem) and stem.lower() != NAME.lower() and \
+                    not sl.LAUNCHER.match(stem) and \
                     _holds(os.path.join(d, stem), _CARS_ID):
                 out.append(os.path.join(d, stem))
     return sorted(out, key=lambda s: (sl.pak_order(s), s.lower()))
@@ -62,7 +63,26 @@ def carriers(game):
 
 def needed(game, found=None):
     """Two car mods or more in the game, on a build the list can be made for."""
-    return len(carriers(game) if found is None else found) >= 2 and sl.supported(game)
+    return sl.supported(game) and wanted(game, found)
+
+
+def wanted(game, found=None):
+    """needed, whatever the game's build. Every car in folders of ~mods, with ACR Launcher's merged tables there: its
+    cars, left to it."""
+    found = carriers(game) if found is None else found
+    return len(found) >= 2 and (any(not sl.in_subfolder(game, s) for s in found) or not _launcher(game))
+
+
+def _launcher(game):
+    """ACR Launcher's merged tables are in the game, with the cars' in them."""
+    for d in sl._folders(game):
+        try:
+            stems = [n[:-len('.utoc')] for n in os.listdir(d) if n.lower().endswith('.utoc')]
+        except OSError:
+            continue
+        if any(sl.LAUNCHER.match(s) and _holds(os.path.join(d, s), _CARS_ID) for s in stems):
+            return True
+    return False
 
 
 def _stock(game):

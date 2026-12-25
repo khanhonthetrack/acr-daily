@@ -172,7 +172,7 @@ def table_without_row(game):
     if not game:
         return None
     try:
-        found = [(s, have) for s, have in stagelist.carriers(game)]
+        found = stagelist.carriers(game) + stagelist.launcher_paks(game)
         if stagelist.present(game):
             found.append((os.path.join(_mods(game), stagelist.NAME), [VARIANTS]))
         with_table = [s for s, have in found if VARIANTS in have]

@@ -660,6 +660,96 @@ class Built(unittest.TestCase):
                          sorted(sl.NAME + '.' + x for x in sl.EXTS))
         self.assertFalse(sl.stale(self.game))
 
+    def only(self, *stems):
+        """These sets alone in the game."""
+        for stem in [s for s in self.sets if s not in stems]:
+            for x in sl.EXTS:
+                os.remove(os.path.join(self.sets[stem][0], stem + '.' + x))
+            del self.sets[stem]
+
+    def launcher(self, *tables, n=9):
+        """ACR Launcher's merged tables, in their folder: naming a stage whose files are gone."""
+        d, stem = os.path.join(self.mods, 'AcrLauncher Merged Tables'), 'AcrLauncherTables_%d_P' % n
+        os.makedirs(d, exist_ok=True)
+        self.put(d, stem, index(*tables))
+        self.sets[stem] = (d, list(tables), 'GoneStage')
+        return os.path.join(d, stem)
+
+    def test_a_set_in_a_folder_of_mods_is_in_the_list(self):
+        # (ACR Launcher sorts the mods into folders in ~mods, which the game loads too: its developer, 25 Dec 2026)
+        self.only('zz_acrxs_registry_P')
+        self.assertFalse(sl.needed(self.game))
+        d = os.path.join(self.mods, 'Stages', 'Some Track')
+        os.makedirs(d)
+        self.put(d, 'SomeTrack_P', index(TRACKS, LEVELS))
+        self.sets['SomeTrack_P'] = (d, [TRACKS, LEVELS], 'SomeTrack')
+        self.assertTrue(sl.needed(self.game))
+        sl.build(self.game, self.tool, run=self.fake)
+        self.assertEqual([r['Name'] for r in sl._rows(self.written['DT_Tracks.uasset'])], ['Wales', 'AcrXsLn02r0', 'SomeTrack'])
+        self.assertFalse(sl.stale(self.game))
+        shutil.rmtree(d)                                                         # (switched off in ACR Launcher)
+        self.assertTrue(sl.stale(self.game))
+
+    def test_a_set_in_a_folder_alone_under_acr_remixers_tables_needs_the_list(self):
+        self.only('zz_acrxs_registry_P')
+        self.put(self.mods, 'pakchunk99-Tables_Stagegen_9999_P', index(TRACKS))
+        self.assertFalse(sl.needed(self.game))
+        d = os.path.join(self.mods, 'Stages')
+        os.makedirs(d)
+        for x in sl.EXTS:
+            shutil.move(os.path.join(self.mods, 'zz_acrxs_registry_P.' + x), d)
+        self.assertTrue(sl.needed(self.game))
+
+    def test_acr_launchers_merged_tables_are_no_set_and_ours_covers_them(self):
+        self.only('zz_acrxs_registry_P')
+        plates = 'Database/Main/Customization/DT_StickersTrackLogos'
+        stem = self.launcher(TRACKS, LEVELS, plates)
+        self.assertNotIn(stem, [s for s, _t in sl.carriers(self.game)])
+        self.assertEqual([s for s, _t in sl.launcher_paks(self.game)], [stem])
+        self.assertLess(sl.pak_order(stem), sl.pak_order(sl.NAME))
+        # one set is enough: theirs loads over its list, with the rows of a stage gone since
+        self.assertTrue(sl.needed(self.game))
+        self.assertEqual(sl.build(self.game, self.tool, run=self.fake), {'acrdaily': 2})
+        self.assertEqual([r['Name'] for r in sl._rows(self.written['DT_Tracks.uasset'])], ['Wales', 'AcrXsLn02r0'])
+        self.assertEqual([r['Name'] for r in sl._rows(self.written['DT_StickersTrackLogos.uasset'])], ['Wales'])
+        # theirs made again: ours is as right as before; theirs gone: one set shows its own
+        with open(stem + '.ucas', 'ab') as f:
+            f.write(b'made again')
+        self.assertFalse(sl.stale(self.game))
+        shutil.rmtree(os.path.dirname(stem))
+        self.assertTrue(sl.stale(self.game))
+        self.assertFalse(sl.needed(self.game))
+
+    def test_the_last_set_out_leaves_the_games_own_rows_over_acr_launchers(self):
+        self.only()
+        self.launcher(TRACKS)
+        self.assertTrue(sl.needed(self.game))
+        self.assertEqual(sl.build(self.game, self.tool, run=self.fake), {})
+        self.assertEqual([r['Name'] for r in sl._rows(self.written['DT_Tracks.uasset'])], ['Wales'])
+        self.assertTrue(sl.present(self.game) and not sl.stale(self.game))
+
+    def test_acr_launchers_merged_tables_with_no_stages_change_nothing(self):
+        self.only('zz_acrxs_registry_P')
+        before = sl.signature(self.game)
+        self.launcher('Database/Main/Common/DT_DataLayers')
+        self.assertFalse(sl.needed(self.game))
+        self.assertEqual(sl.signature(self.game), before)
+
+    def test_acr_launchers_merged_tables_are_not_sando_rallys(self):
+        from acr_daily import modhealth, stageswitch
+        self.only('zz_acrxs_registry_P')
+        self.put(self.mods, 'AcrLauncherTables_998_P', index(TRACKS) + b'DT_TracksVariants')
+        self.assertEqual(stageswitch.state(self.game), {'acrdaily': 'on'})
+        self.assertTrue(modhealth._is_ours('AcrLauncherTables_998_P', set()))
+
+    def test_a_stage_missing_from_acr_launchers_tables_over_ours_is_seen(self):
+        from acr_daily import remix
+        self.only('zz_acrxs_registry_P')
+        stem = self.launcher(remix.TRACKS_TABLE, n=1000)                         # (above ours: the game loads its copy)
+        with open(stem + '.ucas', 'wb') as f:
+            f.write(b'WelesS4HafrenSouthFullForward')
+        self.assertEqual(remix.table_without(self.game, 'AcrXsLn02r0'), 'AcrLauncherTables_1000_P')
+
     def test_none_on_a_game_build_its_mappings_dont_read(self):
         sl.build(self.game, self.tool, run=self.fake)
         with mock.patch('acr_daily.community.game_build', return_value='25300000'):          # (the game updated)

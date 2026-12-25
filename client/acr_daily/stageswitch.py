@@ -96,10 +96,11 @@ def _group_of(base):
 
 
 LIST = 'zz_acrdaily_stagelist_'                       # (stagelist.py's one list for all sets: no set's own)
+LAUNCHER = ('acrlaunchertables_', 'zz_acrlaunchertables_')   # (ACR Launcher's merged tables: no set's either, not Sando's)
 
 
 def _ours(base):
-    return _group_of(base) is not None or base.lower().startswith(LIST)
+    return _group_of(base) is not None or base.lower().startswith((LIST, *LAUNCHER))
 
 
 def _sando(game):

@@ -954,7 +954,7 @@ def table_without(game, stage_id):
     if not game or not stage_id:
         return None
     try:
-        found = list(stagelist.carriers(game))
+        found = stagelist.carriers(game) + stagelist.launcher_paks(game)
         if stagelist.present(game):
             found.append((os.path.join(mods(game), stagelist.NAME), [TRACKS_TABLE]))
         with_table = [s for s, have in found if TRACKS_TABLE in have]
