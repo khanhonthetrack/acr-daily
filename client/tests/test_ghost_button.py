@@ -5,7 +5,7 @@ import types
 import unittest
 from unittest import mock
 
-from acr_daily import app as app_mod, cardbuttons, ghostui, ig_settings, ingameapp
+from acr_daily import app as app_mod, cardbuttons, ghostui, ig_settings, ingameapp, nextcard
 from acr_daily.ingamekit import check
 from test_ig_settings import app, ig_for, page
 from test_typing import APPUI
@@ -26,6 +26,7 @@ class Base(unittest.TestCase):
         p = mock.patch('acr_daily.settings.save')
         self.save = p.start()
         self.addCleanup(p.stop)
+        self.addCleanup(nextcard.set_keys, nextcard.DEFAULT_KEYS)     # (set_ingame_key: the whole app's, not this test's)
 
 
 class Flip(Base):
