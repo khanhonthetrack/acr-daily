@@ -24,7 +24,13 @@ test('the catalog: tracks and cars; ACR DAILY London among the tracks, with its 
   assert.deepEqual(cars('0.2.11'), []);                              // (before 0.2.12: no car item known)
   assert.deepEqual(cars('0.2.12'), ['jjsimlab-evo8']);               // (public from 0.2.12)
   assert.deepEqual(cars('0.2.27'), ['jjsimlab-evo8']);               // (two cars need the app's one car list, 0.2.28)
-  assert.deepEqual(cars('0.2.28'), ['jjsimlab-evo8', 'x7r1-puma-rally1', 'x7r1-puma-rally1-nocam']);
+  assert.deepEqual(cars('0.2.28'), ['jjsimlab-evo8', 'x7r1-puma-rally1-nocam', 'x7r1-puma-rally1']);
+  // (the steady view is the plain one, first; the one that moves says so: it made a player motion sick, 25 Dec 2026)
+  const [steady, moving] = catalog('', { app: '0.2.28' }).categories[1].items.slice(1);
+  assert.equal(steady.name, 'Ford Puma Rally1 2024');
+  assert.match(steady.package.zip.name, /No-Helmet-Cam/);
+  assert.match(moving.name, /helmet cam/);
+  assert.match(moving.description, /motion sick/);
 });
 
 test('the first car: JJ SimLab\'s Evo VIII, public from 0.2.12, from its own GitHub release, opened in its own installer', () => {

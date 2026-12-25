@@ -1182,29 +1182,31 @@ const x7r1Puma = ({ id, other, name, subtitle, description, zip, sums }) => ({
 });
 const X7R1_PAK = [8832470, '76ae8b0af05e082d0c54b626c703e7088a4381a62e4221b8a166ba9883f5fd72'];
 const X7R1_PUMA = [
-  x7r1Puma({
-    id: 'x7r1-puma-rally1', other: 'x7r1-puma-rally1-nocam',
-    name: 'Ford Puma Rally1 2024',
-    subtitle: "X7R1 · Rally1 2024 · tarmac and gravel · offline practice",
-    description: "The Ford Puma Rally1 as two cars, one set up for tarmac and one for gravel: 500 hp, four-wheel drive, a working dash and 32 liveries. The cockpit view moves like a helmet camera. INSTALL downloads it from X7R1's Patreon and puts both in your game, beside the other cars. Offline practice only: dailies, leagues and CAREER use the game's own cars.",
-    zip: { name: 'X7R1-Ford-Puma-Rally1-2024-Tarmac-Gravel-v1.zip', size: 212812572,
-      sha256: 'f31a6afe4a7961c1ca849a02e830e7e15e5be8194b4a14ec6aa442792e57f413',
-      url: 'https://www.patreon.com/file?h=179073256&m=809323842' },
-    sums: { pak: X7R1_PAK,
-      ucas: [1451792398, 'ebcefccfce522d0e6bc95c17b1a1d36d2374a4c6b23dd92dded105128b7cdb23'],
-      utoc: [389372, '122915cb88ad5ff3e870aa73381208845c6280ddb068be95ad66b7bf2bb6bd62'] },
-  }),
+  // (the steady one first and by the plain name, 25 Dec 2026: a player on Discord took the first of the two, and the moving
+  // view made them motion sick in 15 seconds. INSTALL ALL takes the first as well)
   x7r1Puma({
     id: 'x7r1-puma-rally1-nocam', other: 'x7r1-puma-rally1',
-    name: 'Ford Puma Rally1 2024 (no helmet cam)',
-    subtitle: "X7R1 · Rally1 2024 · without the helmet camera · offline practice",
-    description: "The same two Ford Pumas, tarmac and gravel, with the game's usual cockpit view in place of the helmet camera. Only one of the two versions can be in the game: INSTALL changes to this one. Offline practice only: dailies, leagues and CAREER use the game's own cars.",
+    name: 'Ford Puma Rally1 2024',
+    subtitle: "X7R1 · Rally1 2024 · tarmac and gravel · offline practice",
+    description: "The Ford Puma Rally1 as two cars, one set up for tarmac and one for gravel: 500 hp, four-wheel drive, a working dash and 32 liveries. The cockpit view is the game's usual, steady one. INSTALL downloads it from X7R1's Patreon and puts both in your game, beside the other cars. Offline practice only: dailies, leagues and CAREER use the game's own cars.",
     zip: { name: 'X7R1-Ford-Puma-Rally1-2024-Tarmac-Gravel-No-Helmet-Cam-v1.zip', size: 212597362,
       sha256: '94cac1bb6fe84714f03f44d5ea58129ffc10d3c754ba7f43af4c311e610391fc',
       url: 'https://www.patreon.com/file?h=179073256&m=809678760' },
     sums: { pak: X7R1_PAK,
       ucas: [1451771203, 'f1c80c40ec2fd8f4adcb1d8b679f81b68479797b78119425d2dac8763ced1832'],
       utoc: [388814, '59e72d5c662d17876d63041ecb1ece8260dbdab5e1a144ab47121d2287762d16'] },
+  }),
+  x7r1Puma({
+    id: 'x7r1-puma-rally1', other: 'x7r1-puma-rally1-nocam',
+    name: 'Ford Puma Rally1 2024 (helmet cam)',
+    subtitle: "X7R1 · Rally1 2024 · moving helmet camera · offline practice",
+    description: "The same two Ford Pumas, tarmac and gravel, with a cockpit view that moves like a helmet camera, which can make you motion sick. Only one of the two versions can be in the game: INSTALL changes to this one. Offline practice only: dailies, leagues and CAREER use the game's own cars.",
+    zip: { name: 'X7R1-Ford-Puma-Rally1-2024-Tarmac-Gravel-v1.zip', size: 212812572,
+      sha256: 'f31a6afe4a7961c1ca849a02e830e7e15e5be8194b4a14ec6aa442792e57f413',
+      url: 'https://www.patreon.com/file?h=179073256&m=809323842' },
+    sums: { pak: X7R1_PAK,
+      ucas: [1451792398, 'ebcefccfce522d0e6bc95c17b1a1d36d2374a4c6b23dd92dded105128b7cdb23'],
+      utoc: [389372, '122915cb88ad5ff3e870aa73381208845c6280ddb068be95ad66b7bf2bb6bd62'] },
   }),
 ];
 
