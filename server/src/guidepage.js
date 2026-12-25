@@ -8,6 +8,7 @@
 const STEAM = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.979 0C5.678 0 .511 4.86.022 11.037l6.432 2.658c.545-.371 1.203-.59 1.912-.59.063 0 .125.004.188.006l2.861-4.142V8.91c0-2.495 2.028-4.524 4.524-4.524 2.494 0 4.524 2.031 4.524 4.527s-2.03 4.525-4.524 4.525h-.105l-4.076 2.911c0 .052.004.105.004.159 0 1.875-1.515 3.396-3.39 3.396-1.635 0-3.016-1.173-3.331-2.727L.436 15.27C1.862 20.307 6.486 24 11.979 24c6.627 0 11.999-5.373 11.999-12S18.605 0 11.979 0zM7.54 18.21l-1.473-.61c.262.543.714.999 1.314 1.25 1.297.539 2.793-.076 3.332-1.375.263-.63.264-1.319.005-1.949s-.75-1.121-1.377-1.383c-.624-.26-1.29-.249-1.878-.03l1.523.63c.956.4 1.409 1.5 1.009 2.455-.397.957-1.497 1.41-2.454 1.012H7.54zm11.415-9.303c0-1.662-1.353-3.015-3.015-3.015-1.665 0-3.015 1.353-3.015 3.015 0 1.665 1.35 3.015 3.015 3.015 1.663 0 3.015-1.35 3.015-3.015zm-5.273-.005c0-1.252 1.013-2.266 2.265-2.266 1.249 0 2.266 1.014 2.266 2.266 0 1.251-1.017 2.265-2.266 2.265-1.253 0-2.265-1.014-2.265-2.265z"/></svg>';
 
 import { siteDownloadUrl, latestVersion, releasePage } from './release.js';
+import { compareVersions } from './changelog.js';
 import { coinSvg, envelopeSvg, FAVICON } from './logo.js';
 import { CREDITS, WAGER } from './credits.js';
 import { H2H } from './h2h.js';
@@ -24,6 +25,7 @@ export function guidePage(env) {
   // the file it gives (ACR-Daily-0.2.1.zip): what the checks below are run on
   const dlName = (download.split('/').pop() || 'ACR-Daily.exe').replace(/[^\w.-]/g, '');
   const release = releasePage(env);
+  const linux = compareVersions(latestVersion(env), '0.2.31') >= 0;   // (the first app that runs there, docs/linux.md)
   const repo = (env.SOURCE_URL || '').replace(/^https:\/\/github\.com\//, '');
   const coin = coinSvg();
   // an amount of credits with the coin: "1,000" (by hand: a Worker's first Intl call costs ~14 ms of CPU)
@@ -295,8 +297,8 @@ ${siteHeader(env, { me: true })}
     <dd>${t('In ACR DAILY, under <b>ONLINE RALLIES › 1V1</b> and <b>CUPS</b>.')}</dd>
     <dt>${t("The ACR DAILY tile isn't in the game.")}</dt>
     <dd>${t("Start the game with the app's <b>PLAY</b> and keep the app open while you play. The first time, the app adds its game mod: if the game was already running, start it again.")}</dd>
-    <dt id="linux">${t('Does it run on Linux?')}</dt>
-    <dd>${t("A first version does. With protontricks installed and the game started once, run {0} in a terminal. Then start the game with <b>PLAY</b> in the app: it closes and opens again with the game. {1}", '<code>protontricks-launch --appid 3917090 "/path/to/ACR-Daily-Setup.exe"</code>', `<a href="https://github.com/khanhonthetrack/acr-daily/blob/main/docs/linux.md">${t('More about Linux')}</a>`)}</dd>
+    ${linux ? `<dt id="linux">${t('Does it run on Linux?')}</dt>
+    <dd>${t("A first version does. With protontricks installed and the game started once, run {0} in a terminal. Then start the game with <b>PLAY</b> in the app: it closes and opens again with the game. {1}", '<code>protontricks-launch --appid 3917090 "/path/to/ACR-Daily-Setup.exe"</code>', `<a href="https://github.com/khanhonthetrack/acr-daily/blob/main/docs/linux.md">${t('More about Linux')}</a>`)}</dd>` : ''}
     <dt>${t('How do I update?')}</dt>
     <dd>${t('Click <b>UPDATE</b> in the ACR Daily window when it shows. The app installs the new version by itself.')}</dd>
     <dt>${t("The timer doesn't show in the game.")}</dt>

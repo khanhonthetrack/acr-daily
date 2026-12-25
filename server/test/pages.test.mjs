@@ -39,3 +39,8 @@ test('the home page has no Live map button any more; the guide covers the parts 
   for (const id of ['dailies', 'credits', '1v1', 'cups', 'leagues', 'rating', 'driver', 'shop', 'inbox', 'app', 'faq']) assert.match(g, new RegExp(`id="${id}"`));
   assert.match(g, /Can I buy credits\?/);
 });
+
+test('the guide says how on Linux once the app that runs there is out (0.2.31)', () => {
+  assert.doesNotMatch(guidePage({ LATEST_VERSION: '0.2.30' }), /protontricks/);
+  for (const v of ['0.2.31', '0.3.0']) assert.match(guidePage({ LATEST_VERSION: v }), /protontricks-launch --appid 3917090/, v);
+});
