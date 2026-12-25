@@ -81,10 +81,10 @@ def say_where():
 
 
 def right(game):
-    """The lists in the game are the ones for the mods there now, none where one is wanted being wrong too (a build of the
+    """The lists in the game (and ACR Remixer's menu tables over them) are the ones for the mods there now, none where one is wanted being wrong too (a build of the
     game they can't be made for)."""
-    from . import carlist, stagelist
-    return stagelist.wanted(game) == stagelist.present(game) and not stagelist.stale(game) and \
+    from . import carlist, remix, stagelist
+    return not remix.tables_wrong(game) and stagelist.wanted(game) == stagelist.present(game) and not stagelist.stale(game) and \
         carlist.wanted(game) == carlist.present(game) and not carlist.stale(game)
 
 
@@ -120,6 +120,8 @@ def run(game):
         ours = made and not stagelist.stale(game)
         if remix.refresh_tables(game, force=True) and ours:
             stagelist.resign(game)
+    if remix.tables_wrong(game):
+        log("ACR Remixer's menu tables couldn't be made again for the remixed stages there now")
     if community.game_running() and not right(game):
         return GAME_OPEN
     return DONE if right(game) else FAILED

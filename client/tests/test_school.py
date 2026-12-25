@@ -771,6 +771,8 @@ class BesideTheOthers(unittest.TestCase):
                 with open(p, 'wb') as f:
                     f.write(data)
                 os.utime(p, (at, at))
+        for x in ('utoc', 'stagegen.json'):              # (the licence stage they name: there)
+            open(os.path.join(mods, 'pakchunk99-SGN010D7419Bollene_Stagegen_1_P.' + x), 'wb').close()
         self.assertEqual(school.table_without_row(g), remix.REMIXER_TABLES)
         self.assertTrue(remix.tables_behind(g), 'made again at the next look, the game closed')
         os.utime(os.path.join(mods, remix.REMIXER_TABLES + '.utoc'), (9000, 9000))

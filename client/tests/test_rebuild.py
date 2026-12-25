@@ -11,6 +11,8 @@ from unittest import mock
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from acr_daily import carlist, community, rebuild as rb, remix, settings, single, stagelist  # noqa: E402
 
+REFRESH = remix.refresh_tables
+
 
 class Base(unittest.TestCase):
     def setUp(self):
@@ -76,6 +78,92 @@ class Run(Base):
         self.assertEqual(rb.run(self.game), rb.GAME_OPEN)
         self.assertEqual(rb.run(None), rb.NO_GAME)
         self.assertEqual(self.built, [])
+
+
+class Remixed(Base):
+    """A remixed or licence stage switched off (or on again) in ACR Launcher: its files moved out of ~mods."""
+    A, B = 'SG418302L6000HafrenSouth', 'SGN0A1B2C3DElatia'
+
+    def setUp(self):
+        super().setUp()
+        self.on['wanted'] = False
+        self.mods = os.path.join(self.game, 'acr', 'Content', 'Paks', '~mods')
+        self.patch(remix, 'refresh_tables', REFRESH)
+        self.patch(remix, 'tables_due', lambda _g: False)
+        self.patch(remix, 'installer', lambda _c: ['remixer'])
+        self.patch(remix, '_run_now', self.remixer)
+        self.ran, self.leaves = 0, b''
+        for n in (self.A, self.B):
+            self.stage(n)
+        self.remixer(None, ['tables'], None, 0, 0)
+        self.ran = 0
+
+    def stage(self, name):
+        for x in ('pak', 'ucas', 'utoc', 'stagegen.json'):
+            with open(os.path.join(self.mods, 'pakchunk99-%s_Stagegen_1_P.%s' % (name, x)), 'wb') as f:
+                f.write(b'{}')
+
+    def off(self, name):
+        for x in ('pak', 'ucas', 'utoc'):                # (as ACR Launcher: the pak's files only)
+            os.remove(os.path.join(self.mods, 'pakchunk99-%s_Stagegen_1_P.%s' % (name, x)))
+
+    def remixer(self, _cmd, args, *_a):
+        """ACR Remixer's `tables`: the stages there, or no tables at all."""
+        self.assertEqual(args[0], 'tables')
+        self.ran += 1
+        names = [n for n in (self.A, self.B) if os.path.exists(os.path.join(self.mods, 'pakchunk99-%s_Stagegen_1_P.utoc' % n))]
+        for x in ('utoc', 'ucas', 'pak'):
+            p = os.path.join(self.mods, remix.REMIXER_TABLES + '.' + x)
+            if os.path.exists(p):
+                os.remove(p)
+            if names:
+                with open(p, 'wb') as f:
+                    f.write(b'Wales' + b''.join(n.encode() + b'FullForwardSTAGEGEN_' + n.encode() for n in names) + self.leaves)
+
+    def tables(self):
+        try:
+            with open(os.path.join(self.mods, remix.REMIXER_TABLES + '.ucas'), 'rb') as f:
+                return f.read()
+        except OSError:
+            return None
+
+    def test_one_switched_off_leaves_the_menu_and_comes_back(self):
+        self.assertEqual((rb.run(self.game), self.ran), (rb.DONE, 0), 'as they were: nothing made')
+        self.off(self.B)
+        self.assertTrue(remix.tables_behind(self.game), 'the app sees it too')
+        self.assertEqual((rb.run(self.game), self.ran), (rb.DONE, 1))
+        self.assertNotIn(self.B.encode(), self.tables())
+        self.assertIn(self.A.encode(), self.tables())
+        self.stage(self.B)
+        self.assertEqual((rb.run(self.game), self.ran), (rb.DONE, 2))
+        self.assertIn(self.B.encode(), self.tables())
+
+    def test_all_off_then_on(self):
+        self.off(self.A)
+        self.off(self.B)
+        self.assertEqual(rb.run(self.game), rb.DONE)
+        self.assertIsNone(self.tables())
+        self.stage(self.A)
+        self.assertEqual(rb.run(self.game), rb.DONE)
+        self.assertIn(self.A.encode(), self.tables())
+
+    def test_a_name_it_leaves_in_isnt_made_again_for_ever(self):
+        self.leaves = b'SG1L5000Munster'
+        self.off(self.B)
+        self.assertEqual([rb.run(self.game), rb.run(self.game), self.ran], [rb.DONE, rb.DONE, 1])
+
+    def test_one_that_couldnt_be_made_again_is_said(self):
+        self.off(self.B)
+        with mock.patch.object(remix, 'installer', side_effect=remix.RemixError('backend', 'no internet')):
+            self.assertEqual(rb.run(self.game), rb.FAILED)
+        self.assertEqual(rb.run(self.game), rb.DONE, 'tried again the next time')
+
+    def test_a_stage_with_no_entry_of_its_own_is_none(self):
+        os.remove(os.path.join(self.mods, 'pakchunk99-%s_Stagegen_1_P.stagegen.json' % self.B))
+        self.remixer(None, ['tables'])
+        with open(os.path.join(self.mods, remix.REMIXER_TABLES + '.ucas'), 'wb') as f:
+            f.write(self.A.encode())
+        self.assertFalse(remix.tables_wrong(self.game))
 
 
 class Main(Base):

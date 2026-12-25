@@ -17,6 +17,9 @@ agreed on (25 Dec 2026); the code: `client/acr_daily/stagelist.py`, `carlist.py`
   Its rows only add to the other sets', and only while every stage it adds is in the game: otherwise none of them is read.
 - ACR Daily also reads the mods in the folders of `~mods`.
 
+- A remixed or licence stage (`pakchunk99-SG...`) switched off or on in ACR Launcher: ACR Remixer's menu tables are made
+  again without it, or with it, by the command below and by the app itself.
+
 ## `ACR-Daily.exe --rebuild-lists`
 
 Makes both lists right for the mods in the game now, with no window, then ends. Under a second when nothing changed, else

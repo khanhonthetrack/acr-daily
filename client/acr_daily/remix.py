@@ -847,7 +847,7 @@ def refresh_tables(game, force=False):
     installed, the Single Rally Stage set on one fell back to the game's Wales). force: made again even when the sets'
     tables are the ones it noted (it says "up to date" without looking at what it wrote). -> True when it ran. Never
     raises."""
-    if not game or not os.path.isfile(os.path.join(mods(game), REMIXER_TABLES + '.utoc')):
+    if not game or not os.path.isfile(os.path.join(mods(game), REMIXER_TABLES + '.utoc')) and not tables_wrong(game):
         return False
     try:
         cmd = installer(None)
@@ -856,10 +856,52 @@ def refresh_tables(game, force=False):
         _run(cmd, ['tables', '--paks', paks(game)] + (['--force'] if force else []), timeout=900)
         _s, st = _state()
         _tables_written(st, True, force=force)       # (not forced, "up to date" writes nothing: as they were)
+        if force:                                    # (what it leaves so, it leaves so again: not made at every look)
+            st[TABLES_LEFT] = _tables_differ(game)
         _put(st)
         return True
     except (RemixError, OSError):
         return False
+
+
+# Remixed stages (a REMIX day's, the licences') switched off or on by another program: ACR Launcher moves a mod's files out
+# of ~mods and back. ACR Remixer's menu tables then still name a stage whose files are gone (picked in the game's menu, the
+# game crashes), or lack one that is back; nothing here noticed, its own check looks at the other sets only (25 Dec 2026).
+TABLES_LEFT = 'tablesLeft'         # state: what they differed in right after they were made again
+
+
+def _tables_differ(game):
+    """The remixed stages in the game's files or in the remixer's menu tables but not in both, sorted (the tables' names
+    are plain in their .ucas). A stage of no menu entry of its own (no .stagegen.json) isn't one."""
+    from .stagelist import STAGE_NAME
+    d = mods(game)
+    try:
+        names = os.listdir(d)
+    except OSError:
+        return []
+    here = {n.lower() for n in names}
+    want = set()
+    for n in names:
+        m = re.match(r'^pakchunk99-(' + STAGE_NAME + r'[A-Za-z]+)_Stagegen_\d+_P\.utoc$', n)
+        if m and n[:-len('.utoc')].lower() + '.stagegen.json' in here:
+            want.add(m.group(1).lower())
+    told = set()
+    if (REMIXER_TABLES + '.utoc').lower() in here:
+        try:
+            with open(os.path.join(d, REMIXER_TABLES + '.ucas'), 'rb') as f:
+                data = f.read()
+        except OSError:
+            return []
+        shorts = '|'.join(sorted(LEVELS, key=len, reverse=True))
+        told = {x.decode('ascii').lower() for x in re.findall(('(?i)' + STAGE_NAME + '(?:' + shorts + ')').encode('ascii'), data)}
+    return sorted(want ^ told)
+
+
+def tables_wrong(game):
+    """The remixer's menu tables name a remixed stage that isn't in the game, or lack one that is (_tables_differ), and
+    making them again hasn't been tried for that."""
+    differ = _tables_differ(game) if game else []
+    return bool(differ) and _state()[1].get(TABLES_LEFT) != differ
 
 
 # Which remixer wrote the menu tables (state 'tablesBy'): INSTALLER, or None when another one did (or it isn't known).
@@ -909,9 +951,12 @@ def tables_behind(game):
     list, a set's own): they rank above every list and hold a copy of every set's rows, so that set's rows aren't in
     the game. Their own check says "up to date" from its notes. SAPPORO TEINE RALLY SCHOOL installed beside remixed
     stages: its row only in its own list, the Remixer's tables winning, and the game crashed on its way to the school
-    ("no row AcrXsUzuSchoolFullForward", a player on 0.2.21, 18 Dec 2026)."""
+    ("no row AcrXsUzuSchoolFullForward", a player on 0.2.21, 18 Dec 2026). Or their own stages aren't the ones there
+    (tables_wrong)."""
     if not game:
         return False
+    if tables_wrong(game):
+        return True
     p = os.path.join(mods(game), REMIXER_TABLES + '.utoc')
     try:
         t = os.path.getmtime(p)
