@@ -110,6 +110,51 @@ class InstallAll(unittest.TestCase):
         relist.assert_called_once()
         self.assertIsNone(remix.built('SGNA1'))
 
+    def table(self, rows, name=None):
+        """ACR Remixer's menu tables in the game, with these rows (their names plain in the .ucas)."""
+        from acr_daily import stagelist
+        open(os.path.join(remix.paks(self.game), 'pakchunk0-Windows.utoc'), 'wb').close()
+        p = os.path.join(remix.mods(self.game), name or remix.REMIXER_TABLES)
+        with open(p + '.utoc', 'wb') as f:
+            f.write(b'h' + stagelist._CHUNKS[remix.TRACKS_TABLE])
+        with open(p + '.ucas', 'wb') as f:
+            f.write(b'\x00'.join(r.encode() for r in rows))
+
+    def test_the_tables_failing_after_the_files_are_written_again(self):
+        """Report #765: the game crashed setting up every Continental test. A licence's files copied in, the tables'
+        writing failing after them: the stages count as installed and nothing wrote the tables again."""
+        own, sid = 'WelesS4HafrenSouthFullForward', 'SGNC1HafrenSouthFullForward'
+        self.made('SGNC1HafrenSouth')
+        self.assertEqual(remix.table_without(self.game, sid), '', 'no table at all')
+        self.table([own, 'SGNA1HafrenSouthFullForward'])
+        with mock.patch.object(remix, '_run', side_effect=remix.RemixError('build', 'too long')), \
+                self.assertRaises(remix.RemixError):
+            remix.install_all(['SGNC1HafrenSouth'], self.game, ['m'])
+        self.assertTrue(remix.installed(self.game, 'SGNC1HafrenSouth'), 'the trap: it counts as installed')
+        self.assertEqual(remix.table_without(self.game, sid), remix.REMIXER_TABLES)
+        self.assertIsNone(remix.table_without(self.game, 'sgna1HafrenSouthFullForward'), 'there, in any case')
+
+        def tables(_cmd, args, *_a, **_k):
+            self.runs.append(args)
+            self.table([own, 'SGNA1HafrenSouthFullForward', sid])
+        with mock.patch.object(remix, '_run', side_effect=tables):
+            remix.tables_with(self.game, sid)
+            remix.tables_with(self.game, sid)
+        self.assertEqual([a[0] for a in self.runs], ['tables'], 'written once, then left alone')
+        self.assertIn('--force', self.runs[0])
+
+    def test_a_stage_still_without_its_row_is_an_error_not_a_crash(self):
+        self.table(['WelesS4HafrenSouthFullForward'])
+        with self.assertRaises(remix.RemixError):
+            remix.tables_with(self.game, 'SGNC1HafrenSouthFullForward')
+        with mock.patch.object(remix, '_run', side_effect=PermissionError('held')), self.assertRaises(remix.RemixError):
+            remix.tables_with(self.game, 'SGNC1HafrenSouthFullForward')
+
+    def test_a_table_that_cannot_be_read_stops_nobody(self):
+        self.table(['compressed: no names in it'])
+        self.assertIsNone(remix.table_without(self.game, 'SGNC1HafrenSouthFullForward'))
+        self.assertIsNone(remix.table_without(None, 'SGNC1HafrenSouthFullForward'))
+
     def test_room_for_them(self):
         free = mock.Mock(free=20 * 2 ** 30)
         with mock.patch('shutil.disk_usage', return_value=free):

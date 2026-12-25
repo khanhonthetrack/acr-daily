@@ -65,6 +65,8 @@ local function fail(why)
 end
 
 local function step_said(what)
+    -- (in the log too: after a crash of the game, how far the set-up had come; report #765's log said nothing of it)
+    log("DRIVE %s: %s done", tostring(job and job.n), tostring(what))
     if job then job.tell("drive", string.format("%s step %s", job.n, what)) end
 end
 

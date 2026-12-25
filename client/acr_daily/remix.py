@@ -939,6 +939,59 @@ def relist(game, tell=None):
     refresh_tables(game, force=True)             # (our list made again, or taken out: the remixer's from it)
 
 
+TRACKS_TABLE = 'Database/Main/TrackSelection/DT_TracksVariants'   # (the game's stage table: stagelist.TABLES)
+GAME_ROW = b'weless4hafrensouthfullforward'         # (a stage of the game's own, in every whole table, lower case)
+
+
+def table_without(game, stage_id):
+    """The container whose stage table the game loads (the highest in its load order; tied ones all looked at), when it
+    has no row for `stage_id`: its name; '' when no table of ours is there at all; else None (there, or not known: a
+    table whose names can't be read, the game's own stage not found in it either). A stage whose files are in ~mods but
+    not in this table counts as installed(), and the game crashes setting a rally up on it (its tyres picked for a
+    stage it has no row for): the tables' writing failed after the files went in, and nothing wrote them again (what
+    most likely became of the Continental tests of report #765)."""
+    from . import stagelist
+    if not game or not stage_id:
+        return None
+    try:
+        found = list(stagelist.carriers(game))
+        if stagelist.present(game):
+            found.append((os.path.join(mods(game), stagelist.NAME), [TRACKS_TABLE]))
+        with_table = [s for s, have in found if TRACKS_TABLE in have]
+        if not with_table:
+            return ''
+        top = max(stagelist.pak_order(s) for s in with_table)
+        for s in with_table:
+            if stagelist.pak_order(s) != top:
+                continue
+            with open(s + '.ucas', 'rb') as f:
+                data = f.read().lower()
+            if stage_id.encode('ascii').lower() not in data and GAME_ROW in data:
+                return os.path.basename(s)
+    except (OSError, ValueError, KeyError):
+        pass
+    return None
+
+
+def tables_with(game, stage_id):
+    """The game closed: the menu tables written again when they have no row for `stage_id` (table_without). Raises
+    RemixError when it still isn't there: the game would crash on it."""
+    if table_without(game, stage_id) is None:
+        return
+    cmd = installer(None)
+    if not cmd:
+        raise RemixError('backend', "the stage isn't in the game's stage list, and the tool that adds it couldn't be had")
+    try:
+        _run(cmd, ['tables', '--paks', paks(game), '--force'], timeout=900)
+        _s, st = _state()
+        _tables_written(st, True, force=True)
+        _put(st)
+    except OSError as e:                             # (the tool not started: said, not a page left "installing")
+        raise RemixError('install', str(e)) from None
+    if table_without(game, stage_id) is not None:
+        raise RemixError('install', "the stage isn't in the game's stage list")
+
+
 # ---------------------------------------------------------------------- a remixed stage anywhere (events, cups, 1V1s...)
 # An organizer's remixed stage (server src/remixstages.js) is known by its stage id alone: SG<seed>L<length><stage>
 # FullForward says all the remixer needs. Its version: the one the event names (stage 'remix'), else the app's own.

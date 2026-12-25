@@ -39,7 +39,7 @@ class FakeApp:
 
 
 class InGameDrive(unittest.TestCase):
-    def go(self, moves, why=None, app=None):
+    def go(self, moves, why=None, app=None, bad=None):
         from acr_daily import ingamedrive
         app = app or FakeApp(moves)
         lc = licences.Licences(app)
@@ -47,6 +47,7 @@ class InGameDrive(unittest.TestCase):
         with mock.patch.object(saveslot, 'game_started_at', lambda: 200.0), \
                 mock.patch.object(remix, 'installed_at', lambda name: 100.0), \
                 mock.patch.object(remix, 'installed', lambda game, name: True), \
+                mock.patch.object(remix, 'table_without', return_value=bad), \
                 mock.patch.object(ingamedrive, 'not_ready_why', return_value=why), \
                 mock.patch.object(ingamedrive, 'held_by_rally', return_value={'done': 3, 'stages': [1, 2, 3, 4, 5, 6]}):
             lc._to_game('D:/game', ['remixer.exe'])
@@ -69,6 +70,14 @@ class InGameDrive(unittest.TestCase):
             app, lc = self.go(True, why='packages')
         self.assertEqual(app.asked, [], 'not set up in a game that has no rows for it')
         self.assertEqual(getattr(app, 'closed', None), licences.NAME, 'closed, then started again on the test')
+
+    def test_a_stage_with_no_row_in_the_games_table_is_never_set_up_in_it(self):
+        """#765 (24 Dec 2026): the game crashed on every Continental test, setting its rally up."""
+        for bad in ('pakchunk99-Tables_Stagegen_9999_P', ''):
+            with mock.patch.object(saveslot, 'game_running', return_value=True):
+                app, lc = self.go(True, bad=bad)
+            self.assertEqual(app.asked, [])
+            self.assertEqual(getattr(app, 'closed', None), licences.NAME, 'closed: the tables written again, then the test')
 
     def test_the_running_game_is_set_up_and_sent_on(self):
         app, lc = self.go(True)

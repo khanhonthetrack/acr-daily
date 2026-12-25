@@ -497,6 +497,13 @@ class Licences:
             waiting.note('licence %s: a package changed since the game started: the game started again' % self.ch.get('code'))
             mounted = False
         if mounted:
+            bad = remix.table_without(game, self.ch.get('stageId'))
+            if bad is not None:
+                # (its files in the game, its row not: the game crashed setting it up, #765; closed, the tables written again)
+                waiting.note('licence %s: %s is not in the stage table the game loads (%s): the game started again' % (
+                    self.ch.get('code'), self.ch.get('stageId'), bad or 'none'))
+                mounted = False
+        if mounted:
             # (the game runs with it: set up in the running game and on to its Service Park, as a daily's DRIVE
             # (ttui._tt_drive_in_game, ingamedrive.py); the user, 13 Dec 2026: "When clicking drive: it should
             # automatically move to the stage, just like dailies". Only if the mod can't: the way there in the menus)
@@ -524,6 +531,7 @@ class Licences:
                         if new:
                             remix.install(rx['name'], game, cmd, keep=self._lc_installed(game), relist_after=False)
                         remix.relist(game, job.tell)
+                        remix.tables_with(game, self.ch.get('stageId'))
                         if not new:
                             remix.mark_installed(rx['name'])
                 except remix.RemixError as e:

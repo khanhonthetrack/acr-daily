@@ -24,6 +24,11 @@ def app():
 
 
 class SingleStage(unittest.TestCase):
+    def setUp(self):
+        p = mock.patch.object(remix, 'table_without', return_value=None)     # (its row in the game's stage table)
+        p.start()
+        self.addCleanup(p.stop)
+
     def lc(self, a):
         lc = licences.Licences(a)
         lc.ch, lc.test = dict(CH), CH['test']
