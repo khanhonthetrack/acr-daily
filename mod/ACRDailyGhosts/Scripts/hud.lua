@@ -1109,9 +1109,9 @@ local function keys(A, cd, t)
     A.click_was = pressed
     -- (a key no card here takes: kept for the post-race interview over the stage, appui.lua: its comment key, the old
     -- card's F9, records or opens its box; the user, 2 Dec 2026)
-    if k and not cd then _G.ACRDAILY_FREEKEY = {k = k, at = os.clock()} end
-    if not (k and cd) then return end
-    local what = key_of(cd, k)
+    local what = k and cd and key_of(cd, k) or nil
+    if k and not what then _G.ACRDAILY_FREEKEY = {k = k, at = os.clock()} end   -- (or the ghost cars' key: appui.lua)
+    if not what then return end
     if what == "drive" then
         act(cd.id, "drive")
     elseif what == "close" then

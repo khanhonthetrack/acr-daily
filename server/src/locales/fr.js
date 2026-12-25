@@ -4659,4 +4659,5 @@ export default {
   "SETTINGS › Send diagnostics now includes why ACR Daily itself closed or crashed, so we can fix it.": "PARAMÈTRES › Envoyer le diagnostic indique maintenant pourquoi ACR Daily s'est fermé ou a planté, pour qu'on puisse le corriger.",
   "DOWNLOADS: when a file you downloaded yourself can't be found or is the wrong version, the app now says so and what to do.": "TÉLÉCHARGEMENTS : si un fichier que tu as téléchargé toi-même est introuvable ou d'une autre version, l'appli le dit maintenant et explique quoi faire.",
   "If ACR Daily closes while you're on a stage, the game now shows a warning and tells you what to do.": "Si ACR Daily se ferme pendant que tu es en spéciale, le jeu affiche maintenant un avertissement et te dit quoi faire.",
+  "SETTINGS › In-game displays: set a key, or a wheel or pad button, to hide and show the ghost cars while you drive.": "PARAMÈTRES › Affichages en jeu : choisis une touche ou un bouton du volant ou de la manette pour masquer et afficher les voitures fantômes en roulant.",
 };

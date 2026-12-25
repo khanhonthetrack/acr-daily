@@ -1571,11 +1571,46 @@ end
 function M.unload()
     if shown then show(false) end
     pcall(GONE.drop)
+    pcall(strip_drop, FLASH)
     drop_page()
     drop_overlay()                                       -- (WATCH's broadcast: not left behind by a dev reload)
     if chatbox then pcall(chat_close, os.clock()) end   -- (the chat's box too: one stayed on screen after a reload)
     if f then f:close() f = nil end
     if ev_f then ev_f:close() ev_f = nil end
+end
+
+-- ---------------------------------------------------------------------- a few words over the stage
+-- node drawn at the top in the middle, S its holder ({P, key}); the same key: left as it is
+local function strip_drop(S)
+    local P = S.P
+    S.P, S.key = nil, nil
+    if P and P.w:IsValid() then P.w:RemoveFromParent() end
+end
+local function strip(S, key, node)
+    if S.P and S.key == key and S.P.w:IsValid() and S.P.w:IsInViewport() then return end
+    strip_drop(S)
+    local P = K.root(Z + 30)
+    if not P then return end
+    P.buttons, P.scrolls, P.edits, P.texts, P.lives = {}, {}, {}, {}, {}
+    local body = build(P, node)
+    if not body then P.w:RemoveFromParent() return end
+    local s = P.canvas:AddChildToCanvas(body)
+    local _k, w, h, x = ov_scale()                       -- (triple screens: on the middle one, as the overlay)
+    s:SetAutoSize(true)
+    s:SetAnchors({Minimum = {X = 0.0, Y = 0.0}, Maximum = {X = 0.0, Y = 0.0}})
+    s:SetAlignment({X = 0.5, Y = 0.0})
+    s:SetPosition({X = x + w / 2.0, Y = h * 0.14})
+    S.P, S.key = P, key
+end
+-- the app's own few words (data.flash, there for as long as they are to be seen): the ghost cars' button pressed
+local FLASH = {}
+local function flash(words)
+    if type(words) == "string" and words ~= "" then
+        strip(FLASH, words, {t = "box", bg = "0A1428", a = 0.88, r = 6, p = {20, 8, 20, 9},
+                             c = {t = "txt", s = words, sz = 20, f = "bold", fg = "F4F4F5"}})
+    elseif FLASH.P then
+        strip_drop(FLASH)
+    end
 end
 
 -- ---------------------------------------------------------------------- the app gone on one of its stages
@@ -1592,11 +1627,7 @@ local GONE = {
     KEPT_S = 4.0,             -- (it takes the clock stopped a moment for the finish: judge.py)
     for_s = 0.0, at = nil, what = nil, since = 0.0, P = nil, key = nil,
 }
-function GONE.drop()
-    local P = GONE.P
-    GONE.P, GONE.key = nil, nil
-    if P and P.w:IsValid() then P.w:RemoveFromParent() end
-end
+function GONE.drop() strip_drop(GONE) end
 -- a level loaded: its widget is gone with the old one, only forgotten (new_world); the next stage may still count
 function GONE.new_world()
     GONE.P, GONE.key, GONE.what = nil, nil, nil
@@ -1610,23 +1641,10 @@ function GONE.say(t, line, clock, seen)
     return what == "over" and "run" or what
 end
 function GONE.show(title, line)
-    local key = title .. "\n" .. line
-    if GONE.P and GONE.key == key and GONE.P.w:IsValid() and GONE.P.w:IsInViewport() then return end
-    GONE.drop()
-    local P = K.root(Z + 30)
-    if not P then return end
-    P.buttons, P.scrolls, P.edits, P.texts, P.lives = {}, {}, {}, {}, {}
-    local body = build(P, {t = "box", bg = "0A1428", a = 0.94, r = 6, p = {22, 12, 22, 14}, ol = "FF2D3A", olw = 2,
-                           c = {t = "col", gap = 2, c = {{t = "txt", s = title, sz = 22, f = "bold", fg = "FF5A64", al = "c"},
-                                                         {t = "txt", s = line, sz = 18, f = "semi", fg = "F4F4F5", al = "c"}}}})
-    if not body then P.w:RemoveFromParent() return end
-    local s = P.canvas:AddChildToCanvas(body)
-    local _k, w, h, x = ov_scale()                       -- (triple screens: on the middle one, as the overlay)
-    s:SetAutoSize(true)
-    s:SetAnchors({Minimum = {X = 0.0, Y = 0.0}, Maximum = {X = 0.0, Y = 0.0}})
-    s:SetAlignment({X = 0.5, Y = 0.0})
-    s:SetPosition({X = x + w / 2.0, Y = h * 0.14})
-    GONE.P, GONE.key = P, key
+    strip(GONE, title .. "\n" .. line, {
+        t = "box", bg = "0A1428", a = 0.94, r = 6, p = {22, 12, 22, 14}, ol = "FF2D3A", olw = 2,
+        c = {t = "col", gap = 2, c = {{t = "txt", s = title, sz = 22, f = "bold", fg = "FF5A64", al = "c"},
+                                      {t = "txt", s = line, sz = 18, f = "semi", fg = "F4F4F5", al = "c"}}}})
 end
 -- (looked at four times a second) mine: on a stage ACR DAILY took the game to; -> is it saying so
 function GONE.tick(t, alive, mine, words)
@@ -1679,6 +1697,7 @@ local function new_world()
     menu = {cmd_n = cmd_n}
     page = nil
     GONE.new_world()
+    FLASH.P, FLASH.key = nil, nil
     ov = nil                                             -- (WATCH's broadcast: gone with the old level, made anew)
     if chatbox then                                      -- (a box typed in: gone with it too, the interview's words kept)
         if chatbox.target == "quiz" then tell("text", "quiz.words " .. (chatbox.words or ""))
@@ -1789,6 +1808,7 @@ function M.tick(t)
     if not alive then
         if shown then show(false) end
         if page then drop_page() end
+        pcall(flash, nil)
         return
     end
     if state.changed and not (shown and typing.on) then      -- (not while a box is typed in: drawn once it's left)
@@ -1927,6 +1947,12 @@ function M.tick(t)
     local fk = rawget(_G, "ACRDAILY_FREEKEY")
     _G.ACRDAILY_FREEKEY = nil
     local fkey = type(fk) == "table" and os.clock() - (fk.at or 0) < 0.5 and fk.k or nil
+    -- the ghost cars' key (picked in SETTINGS: data.ghostKey): the app hides them, or shows them again
+    if fkey and fkey == state.data.ghostKey and fkey ~= (quiz and quiz.key) and on_stage and not shown and not chatbox and
+            not rawget(_G, "ACRDAILY_TYPING") then
+        tell("ghosts")
+    end
+    pcall(flash, on_stage and state.data.flash or nil)
     if quiz and fkey and fkey == quiz.key and not chatbox and not rawget(_G, "ACRDAILY_TYPING") then
         if quiz.act == "type" then
             pcall(chat_open, t, "quiz", tostring(quiz.text or ""), tostring(quiz.hint or ""), quiz_anchor())

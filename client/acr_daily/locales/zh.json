@@ -4155,5 +4155,12 @@
  "ACR DAILY IS CLOSED": "ACR DAILY 已关闭",
  "Open it again before you start, or your run won't count.": "请在出发前重新打开，否则本次成绩不计。",
  "This run isn't being timed. Open ACR Daily again before your next start.": "本次驾驶未计时。请在下次出发前重新打开 ACR Daily。",
- "Open it again so your time can be sent.": "请重新打开，以便发送你的成绩。"
+ "Open it again so your time can be sent.": "请重新打开，以便发送你的成绩。",
+ "Hidden with your button": "已用你的按键隐藏",
+ "GHOST CARS ON": "幽灵车：开",
+ "GHOST CARS OFF": "幽灵车：关",
+ "Ghost cars on / off while driving": "驾驶时开 / 关幽灵车",
+ "Pick a key, or a button on your wheel or pad: a press on the stage hides them, another shows them again.": "选择一个按键，或方向盘、手柄上的按钮：在赛段中按一下隐藏，再按一下重新显示。",
+ "WHEEL / PAD": "方向盘 / 手柄",
+ "KEY": "按键"
 }

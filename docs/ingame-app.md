@@ -123,6 +123,11 @@ seconds later the mod says so at the top of the screen (`appui.lua` `GONE`, the 
 JSON). Before the start it stays up (the app opened again in time, the run counts); on the clock it goes after 15 seconds
 and comes back at the finish line; after a finish the app had seen, it asks to open the app so the time can be sent.
 
+**Ghost cars hidden while driving.** SETTINGS › In-game displays sets a key (F1 to F12, not one of the cards') or a wheel's / pad's
+button for it; none until then. The mod catches the key and tells the app (`ghosts`); the app reads the button itself
+(`cardbuttons.py` `GhostButton`). Either way `app.flip_ghosts` stops telling the mod of the cars, keeps the connection to
+the relay, and says GHOST CARS OFF / ON over the stage (`flash` in the JSON). WATCH and the school's free drive ignore it.
+
 **Questions in the game.** While the pages are on screen, anything the app would ask in a window (a message box, a
 typed answer) is asked in the game instead, since its window would sit unseen behind the game. YES repeats the click
 with the question answered.

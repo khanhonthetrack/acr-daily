@@ -414,6 +414,12 @@ class GhostOverlay:
             # (parked after their finish: ten of them hid the stop control from the next to finish. WATCH keeps them)
             now = time.monotonic()
             others = [d for d in others if not d.parked(now)]
+            if self.cfg.get('hidden') and not self._roaming():   # (the driver's own button: app.flip_ghosts)
+                self.status = _('Hidden with your button')
+                if self._ingame_cfg():
+                    self._write_ingame([])
+                self._show(False)
+                return FRAME_MS
         if not others:
             self.status = _('Nobody else on %s right now%s') % (f.track, self._live_note())
             if self._ingame_cfg():

@@ -4213,5 +4213,12 @@
  "ACR DAILY IS CLOSED": "ACR DAILY EST FERMÉ",
  "Open it again before you start, or your run won't count.": "Rouvre-le avant de partir, sinon ton passage ne comptera pas.",
  "This run isn't being timed. Open ACR Daily again before your next start.": "Ce passage n'est pas chronométré. Rouvre ACR Daily avant ton prochain départ.",
- "Open it again so your time can be sent.": "Rouvre-le pour que ton temps puisse être envoyé."
+ "Open it again so your time can be sent.": "Rouvre-le pour que ton temps puisse être envoyé.",
+ "Hidden with your button": "Masquées avec ton bouton",
+ "GHOST CARS ON": "VOITURES FANTÔMES : OUI",
+ "GHOST CARS OFF": "VOITURES FANTÔMES : NON",
+ "Ghost cars on / off while driving": "Voitures fantômes oui / non en roulant",
+ "Pick a key, or a button on your wheel or pad: a press on the stage hides them, another shows them again.": "Choisis une touche, ou un bouton de ton volant ou de ta manette : un appui en spéciale les masque, un autre les réaffiche.",
+ "WHEEL / PAD": "VOLANT / MANETTE",
+ "KEY": "TOUCHE"
 }

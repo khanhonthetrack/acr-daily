@@ -1,7 +1,7 @@
 -- appui.lua's note over a stage once the app has gone, its own code run with made-up widgets (test_app_gone.py).
 -- arg[1]: appui.lua
 local src = assert(io.open(arg[1], "rb")):read("a"):gsub("\r\n", "\n")
-local from = assert(src:find("local GONE = {", 1, true))
+local from = assert(src:find("local function strip_drop(S)", 1, true))
 local to = assert(src:find("-- (GONE ends)", from, true)) - 1
 local shown, made, clock = nil, 0, 0
 local state = {}
@@ -18,9 +18,10 @@ end
 local env = setmetatable({
     K = {root = root}, Z = 1, state = state, drive = {race_time = function() return clock end},
     ov_scale = function() return 1, 1920, 1080, 0 end,
-    build = function(P, n) P.says = n.c.c[2].s return {} end,
+    build = function(P, n) P.says = n.c.c and n.c.c[2].s or n.c.s return {} end,
 }, {__index = _G})
-local GONE = assert(load(src:sub(from, to) .. "\nreturn GONE", "appui", "t", env))()
+local got = assert(load(src:sub(from, to) .. "\nreturn {GONE, flash, FLASH}", "appui", "t", env))()
+local GONE, flash = got[1], got[2]
 local words = {title = "CLOSED", start = "start", run = "run", finish = "finish"}
 local t, app, mine = 100.0, true, true
 local function go(s, step)
@@ -57,4 +58,7 @@ go(1) assert(says() == "start") back()
 mine = false app = false go(60) assert(not says(), "not ours")
 -- an app from before this: no words, no error
 mine, words = true, nil go(5) assert(not says())
+-- the app's own few words: there while it says them, drawn once
+made = 0 flash("GHOST CARS OFF") flash("GHOST CARS OFF") assert(says() == "GHOST CARS OFF" and made == 1)
+flash("GHOST CARS ON") assert(says() == "GHOST CARS ON") flash(nil) assert(not says()) flash(nil)
 print("ok")

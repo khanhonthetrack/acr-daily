@@ -42,6 +42,7 @@ FILE = 'ingame-app.txt'
 EVENTS_FILE = 'ingame-app-events.txt'
 ALIVE_S = 1.0                           # written at least this often: the mod takes the app for gone after 4 s
 TICK_MS = 100
+FLASH_S = 2.0                           # InGameApp.flash: how long it stays
 NAV_MS = 30                             # the wheel / pad looked at this often while the pages are on screen
 KEY_LATER_MS = 60                       # a wheel's arrow sent as a key this long after its press (appui.lua focus_guard)
 STATUS_S = 15.0                         # the app's status line shown over the pages this long after it changed
@@ -474,6 +475,9 @@ class InGameApp:
         self.writer.write(body, now)
 
     def event(self, what, rest):
+        if what == 'ghosts':                         # (their key pressed on the stage: cardbuttons.ghost_key)
+            self.app.flip_ghosts()
+            return
         if what == 'open':
             self.shown = True
             self.ask_open = False
@@ -1052,7 +1056,24 @@ class InGameApp:
                 'cockpitOnly': 1 if self._cockpit_only() else 0,
                 # (the game started by the app with its set-up in the save: its stages count, appui.lua's own)
                 'own': int(saveslot.SET_UP_AT) if saveslot.SET_UP_AT else None,
-                'gone': gone_words()}
+                'gone': gone_words(),
+                # (the ghost cars' key, told back as "ghosts"; what to say over the stage for a moment)
+                'ghostKey': self._ghost_key(), 'flash': self._flash_now()}
+
+    def _ghost_key(self):
+        try:
+            from . import cardbuttons
+            return cardbuttons.ghost_key(self.app)
+        except Exception:
+            return None
+
+    def flash(self, words):
+        """Said over the stage for FLASH_S (appui.lua), in place of the one before."""
+        self._flash = (words, time.monotonic() + FLASH_S)
+
+    def _flash_now(self):
+        words, until = getattr(self, '_flash', None) or (None, 0.0)
+        return words if time.monotonic() < until else None
 
     def _service(self):
         try:

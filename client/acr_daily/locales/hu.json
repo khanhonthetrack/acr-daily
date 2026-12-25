@@ -4155,5 +4155,12 @@
  "ACR DAILY IS CLOSED": "AZ ACR DAILY BEZÁRULT",
  "Open it again before you start, or your run won't count.": "Nyisd meg újra a rajt előtt, különben a futamod nem számít.",
  "This run isn't being timed. Open ACR Daily again before your next start.": "Ezt a futamot most nem méri semmi. Nyisd meg újra az ACR Dailyt a következő rajtod előtt.",
- "Open it again so your time can be sent.": "Nyisd meg újra, hogy el lehessen küldeni az idődet."
+ "Open it again so your time can be sent.": "Nyisd meg újra, hogy el lehessen küldeni az idődet.",
+ "Hidden with your button": "A gomboddal elrejtve",
+ "GHOST CARS ON": "SZELLEMAUTÓK BE",
+ "GHOST CARS OFF": "SZELLEMAUTÓK KI",
+ "Ghost cars on / off while driving": "Szellemautók be / ki vezetés közben",
+ "Pick a key, or a button on your wheel or pad: a press on the stage hides them, another shows them again.": "Válassz egy billentyűt, vagy egy gombot a kormányodon vagy a kontrolleren: a szakaszon egy nyomás elrejti őket, még egy visszahozza.",
+ "WHEEL / PAD": "KORMÁNY / PAD",
+ "KEY": "BILLENTYŰ"
 }

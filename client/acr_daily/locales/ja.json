@@ -4155,5 +4155,12 @@
  "ACR DAILY IS CLOSED": "ACR DAILY が終了しています",
  "Open it again before you start, or your run won't count.": "スタート前にもう一度開いてください。開かないと、この走行は記録されません。",
  "This run isn't being timed. Open ACR Daily again before your next start.": "この走行は計測されていません。次のスタート前に ACR Daily を開いてください。",
- "Open it again so your time can be sent.": "タイムを送信するため、もう一度開いてください。"
+ "Open it again so your time can be sent.": "タイムを送信するため、もう一度開いてください。",
+ "Hidden with your button": "ボタンで非表示中",
+ "GHOST CARS ON": "ゴーストカー オン",
+ "GHOST CARS OFF": "ゴーストカー オフ",
+ "Ghost cars on / off while driving": "走行中のゴーストカー オン / オフ",
+ "Pick a key, or a button on your wheel or pad: a press on the stage hides them, another shows them again.": "キー、またはハンドルやパッドのボタンを選んでください。ステージ中に押すと非表示、もう一度押すと再表示します。",
+ "WHEEL / PAD": "ハンドル / パッド",
+ "KEY": "キー"
 }

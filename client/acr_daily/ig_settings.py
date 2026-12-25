@@ -240,6 +240,30 @@ def language_panel(a):
                          under=choices('lang', langs, i18n.lang(), per_row=5)))
 
 
+def button_row(a, action, label, i=0, w=120):
+    """A wheel's / pad's button for an action (cardbuttons.py): what it is, SET, CLEAR."""
+    from . import cardbuttons
+    now, cb = cardbuttons.bound(a.s).get(action), getattr(a, '_card_buttons', None)
+    cap = cb is not None and bool(cb.capturing) and cb.capturing[0] == action
+    return row(size(txt(label, 15, 'bold', FG2), w=w, va='c'), sp(8),
+               size(txt(_('PRESS A BUTTON…') if cap else cardbuttons.name(now), 15, 'bold', WHITE if now or cap else FG2,
+                        va='c'), w=170),
+               choice('btn', 'set-' + action, _('SET'), cap, sz=15, p=[10, 5, 10, 5]), sp(4),
+               choice('btn', 'clear-' + action, _('CLEAR'), False, sz=15, p=[10, 5, 10, 5]) if now else None,
+               pad=[0, 0 if not i else 6, 0, 0])
+
+
+def ghost_buttons(a):
+    """The key and the wheel's / pad's button that hide and show the ghost cars while driving: none until set."""
+    from . import cardbuttons
+    key = cardbuttons.ghost_key(a)
+    items = [('off', _('NONE'))] + [(k, k) for k in cardbuttons.ghost_keys(a)]
+    return col(row(size(txt(_('KEY'), 15, 'bold', FG2), w=170, va='c'), sp(8),
+                   row(*[choice('gkey', arg, label, arg == (key or 'off'), sz=15, p=[8, 5, 8, 5], pad=[0 if i == 0 else 4, 0, 0, 0])
+                         for i, (arg, label) in enumerate(items)])),
+               button_row(a, 'ghosts', _('WHEEL / PAD'), 1, w=170), pad=[0, 6, 0, 0])
+
+
 def timer_panel(a, o):
     keys = a.ingame_keys()
     from .nextcard import GAME_KEYS
@@ -251,19 +275,7 @@ def timer_panel(a, o):
                                         pad=[0 if i == 0 else 4, 0, 0, 0]) for i, (arg, k) in enumerate(items)]),
                            pad=[0, 0 if not pickers else 6, 0, 0]))
     # a wheel's / pad's buttons for the same (cardbuttons.py): SET, then the button
-    from . import cardbuttons
-    binds = cardbuttons.bound(a.s)
-    cb = getattr(a, '_card_buttons', None)
-    cap = cb.capturing[0] if cb is not None and cb.capturing else None
-    buttons = []
-    for action, label in (('comment', _('COMMENT')), ('close', _('CLOSE'))):
-        now = _('PRESS A BUTTON…') if cap == action else cardbuttons.name(binds.get(action))
-        buttons.append(row(size(txt(label, 15, 'bold', FG2), w=120, va='c'), sp(8),
-                           size(txt(now, 15, 'bold', WHITE if binds.get(action) or cap == action else FG2, va='c'), w=170),
-                           choice('btn', 'set-' + action, _('SET'), cap == action, sz=15, p=[10, 5, 10, 5]), sp(4),
-                           choice('btn', 'clear-' + action, _('CLEAR'), False, sz=15, p=[10, 5, 10, 5])
-                           if binds.get(action) else None,
-                           pad=[0, 0 if not buttons else 6, 0, 0]))
+    buttons = [button_row(a, action, label, i) for i, (action, label) in enumerate((('comment', _('COMMENT')), ('close', _('CLOSE'))))]
     scale = '%d %%' % round(100 * float(o.get('scale') or 1.0))
     how_big = row(choice('size', 'down', '-', False, p=[14, 4, 14, 4]),
                   size(txt(scale, 18, 'bold', WHITE, j=1), w=80, va='c'),
@@ -316,6 +328,9 @@ def displays_panel(a):
                     if (status or note) else None)
     rows.append(setting(_('Ghost cars (test)'), _('The drivers on your stage right now, as cars in the game.'),
                         switch('ghosts', on), under))
+    rows.append(setting(_('Ghost cars on / off while driving'), _('Pick a key, or a button on your wheel or pad: a press on the '
+                                                                  'stage hides them, another shows them again.'),
+                        under=ghost_buttons(a)))
     from . import rankedchat
     rows.append(setting(_('Ranked chat'), _('The drivers of your ranked session, on the stage. T to write.'),
                         switch('chat', rankedchat.on(a))))
@@ -510,6 +525,9 @@ def click(ig, action, arg):
     elif action == 'key':
         what, _sep, key = (arg or '').partition('-')
         a.set_ingame_key(what, key)                  # (a key another button had: they swap)
+    elif action == 'gkey':                           # (the ghost cars' own key on the stage: cardbuttons.ghost_key)
+        from . import cardbuttons
+        cardbuttons.set_ghost_key(a, None if arg == 'off' else arg)
     elif action == 'btn':                            # (a wheel's / pad's button for the cards: cardbuttons.py)
         what, _sep, which = (arg or '').partition('-')
         from . import cardbuttons
@@ -679,7 +697,7 @@ def set_ghosts(a, on):
         a.toggle_ghosts()
         return
     cfg = ghost_cfg(a)
-    cfg['on'] = True
+    cfg['on'], cfg['hidden'] = True, False
     a.save_settings()
     a.ghost_buttons()
     a.poke_game_mod()

@@ -43,7 +43,8 @@ LIVE_SERVER = 'wss://immich.tail0d617f.ts.net:10000/live'   # the live relay (li
 DEFAULTS = dict(on=True, view='bonnet', follow=True, adjust={}, always=False, mirror=False, liveServer=LIVE_SERVER,
                 ingame=True,    # (real cars: the app puts the game mod in when ghost cars go on, modinstall.py)
                 glass=True,     # (a ghost near your car in see-through glass, main.lua SEE; off: fewer FPS lost)
-                names=True)     # (the driver's name over each; WATCH shows them whatever this says)
+                names=True,     # (the driver's name over each; WATCH shows them whatever this says)
+                hidden=False)   # (put away with the driver's own key or button while driving: cardbuttons.GhostButton)
 # (no longer used: the first test's hand-set view; your own past runs as ghosts, gone for live drivers only)
 LEGACY = ('fov', 'fwd', 'up', 'side', 'tilt', 'level', 'source', 'earlierS', 'line', 'live')
 

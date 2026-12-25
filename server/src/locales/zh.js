@@ -4623,4 +4623,5 @@ export default {
   "SETTINGS › Send diagnostics now includes why ACR Daily itself closed or crashed, so we can fix it.": "“设置”›“发送诊断信息”现在会包含 ACR Daily 自身关闭或崩溃的原因，方便我们修复。",
   "DOWNLOADS: when a file you downloaded yourself can't be found or is the wrong version, the app now says so and what to do.": "下载：如果你自己下载的文件找不到或版本不对，应用现在会说明情况并告诉你该怎么做。",
   "If ACR Daily closes while you're on a stage, the game now shows a warning and tells you what to do.": "如果你在赛段中时 ACR Daily 关闭了，游戏现在会显示警告并告诉你该怎么做。",
+  "SETTINGS › In-game displays: set a key, or a wheel or pad button, to hide and show the ghost cars while you drive.": "设置 › 游戏内显示：可设置按键或方向盘、手柄按钮，在驾驶时隐藏和显示幽灵车。",
 };

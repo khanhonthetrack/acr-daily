@@ -1873,6 +1873,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         keys = self.ingame_keys()
         if action not in keys or key not in nextcard.GAME_KEYS or keys[action] == key:
             return
+        if self.s['overlay'].get('ghostKey') == key:   # (the ghost cars' key: that one gets this one's, cardbuttons.py)
+            self.s['overlay']['ghostKey'] = keys[action]
         for a, k in keys.items():
             if k == key:
                 keys[a] = keys[action]
@@ -1896,7 +1898,23 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             self.mod_start.tick()
         except Exception:
             pass
+        try:
+            self._ghost_button()
+        except Exception:
+            pass
         self.root.after(int(ingamehud.FEED_S * 1000), self.ingame_tick)
+
+    def _ghost_button(self):
+        """The wheel's / pad's button that hides and shows the ghost cars while driving (cardbuttons.GhostButton)."""
+        from . import cardbuttons
+        if not cardbuttons.bound(self.s).get('ghosts'):
+            return
+        b = getattr(self, '_ghost_btn', None)
+        if b is None:
+            b = self._ghost_btn = cardbuttons.GhostButton()
+        cb, ig = getattr(self, '_card_buttons', None), getattr(self, 'ingame_app', None)
+        if b.tick(self.s, ig is not None and ig._on_a_stage() and ig._game_in_front(), bool(cb is not None and cb.capturing)):
+            self.flip_ghosts()
 
     CARD_NAMES = ('comment_card', 'next_card', 'tt_next_card')   # the cards that take keys in the game, first first
 
@@ -2086,12 +2104,35 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
 
     def toggle_ghosts(self):
         cfg = ghostui.config(self.s)
-        cfg['on'] = not cfg.get('on')
+        if cfg.get('on') and cfg.get('hidden'):    # (put away with the driver's button: shown again, already set up)
+            cfg['hidden'] = False
+            settings.save(self.s)
+            self.ghost_buttons()
+            return
+        cfg['on'], cfg['hidden'] = not cfg.get('on'), False
         settings.save(self.s)
         self.ghost_buttons()
         self.poke_game_mod()
         if cfg['on'] and not self.ghost_setup:
             self.open_ghost_setup()
+
+    def flip_ghosts(self):
+        """The driver's own key or button on the stage (cardbuttons.py): the ghost cars hidden, or shown again, said there
+        for a moment. Kept for the next stages. Hidden, the connection to the others stays: back at once."""
+        view = getattr(self, 'ghostcars', None)
+        if view is not None and (view._watching() or view._roaming()):
+            return                                     # (WATCH, the school's free drive: the others are what it is for)
+        cfg = ghostui.config(self.s)
+        show = not self.ghost_cars_on()
+        if show and not cfg.get('on'):
+            cfg['on'] = True
+            self.poke_game_mod()
+        cfg['hidden'] = not show
+        settings.save(self.s)
+        self.ghost_buttons()
+        ig = getattr(self, 'ingame_app', None)
+        if ig is not None:
+            ig.flash(_('GHOST CARS ON') if show else _('GHOST CARS OFF'))
 
     def want_game_mod(self):
         """The game mod wanted: always (IN_GAME: the displays are drawn by the game, and the mod tells the game's mode;
@@ -2103,7 +2144,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             self.gamemod.poke()
 
     def ghost_cars_on(self):
-        return bool(ghostui.config(self.s).get('on'))
+        cfg = ghostui.config(self.s)
+        return bool(cfg.get('on')) and not cfg.get('hidden')
 
     def ghost_buttons(self):
         """Ghost cars on or off, as they are: its switch on the settings page (settingsui.py), the set-up's tick."""
