@@ -830,9 +830,11 @@ const LARI_LAUKAA = {
 // size and SHA-256 (as overtake.gg's). Its files start zz_acrxs_ as London's: the app before 0.2.29 took them for London's
 // set (stageswitch.GROUPS: 'sknn' from 0.2.29), so it's offered from there. Its own list keeps it to Free Practice: the
 // app's one stage list opens it to the Rally Weekend with three calendars of its place (stagelist.OPEN, from 0.2.29), so
-// it is in events from that app on, once its route is in (the first clean run driven with the app).
+// it is in events from that app on. Version 4 (25 Dec 2026, the maker's "v17"): the whole Olecko road moved onto its real
+// line (up to 14 m) at its real width, so its route is read from that version's own files (migration 0111); nobody had a time
+// on the one before.
 const SKNN_APP = '0.2.29';
-const SKNN_PAGE = 'https://drive.google.com/file/d/15dxDaq4y7HMTAiTiDJH3-OniTVbqqMEB/view';
+const SKNN_PAGE = 'https://drive.google.com/file/d/17nj7DEPSQIujrsLg-5Zn4h-wsuyVEe3E/view';
 const SKNN_PAK = '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd';
 const SKNN_SZUTER = {
   id: 'sknn-rp24-szuter',
@@ -840,10 +842,10 @@ const SKNN_SZUTER = {
   minApp: SKNN_APP,
   eventsApp: SKNN_APP,
   name: 'RP24 Szuter (Olecko)',                // (the user, 25 Dec 2026; the game's own menu says RP24 Szuter)
-  subtitle: 'SKNN · 18 km · gravel · Poland',
+  subtitle: 'SKNN · 18.7 km · gravel · Poland',
   description: 'Masuria gravel: a forest cutting, crests and chicanes, a village on tarmac and cobbles, a lake, a level '
     + 'crossing, a wind farm and the Rosochackie jump, then the full Olecko stage of Rally Poland 2024 (SS4 and SS7), made '
-    + 'from survey data. INSTALL opens its Google Drive page: download it there (2.4 GB, about 4.7 GB in the game), and '
+    + 'from survey data. INSTALL opens its Google Drive page: download it there (2.5 GB, about 4.4 GB in the game), and '
     + 'the app finds it in your downloads and puts it in your game.',
   author: 'SKNN',
   location: 'RP24 Szuter',
@@ -858,18 +860,18 @@ const SKNN_SZUTER = {
   support: { name: 'Google Drive', url: SKNN_PAGE },
   page: SKNN_PAGE,
   package: {
-    version: '3', acrBuild: '26756580',
-    zip: { name: 'OLECKO.zip', size: 2400611699, sha256: '348cbbca0b238deabef059409d0f50bfbe81af1a2338329eb6eeb9610bce4efb', page: SKNN_PAGE },
+    version: '4', acrBuild: '26756580',
+    zip: { name: 'OleckoV4.zip', size: 2493319924, sha256: 'f1f09f405a2b41180d02968d11fb607f59004990641123c488c3c5daf63ff92e', page: SKNN_PAGE },
     files: [
-      { name: 'zz_acrxs_s_acrxslb00_rp24v10_P.pak', size: 347, sha256: SKNN_PAK },
-      { name: 'zz_acrxs_s_acrxslb00_rp24v10_P.ucas', size: 4733445372, sha256: '97d594fb366d331cda299cba2daa78a7f3f5b17aa41e42bd4e41b37a6126a789' },
-      { name: 'zz_acrxs_s_acrxslb00_rp24v10_P.utoc', size: 1309630, sha256: 'a3eb94ac0a9b143a6573ae0490e21d5ab208c52b712e957ff201c01abdb95a94' },
+      { name: 'zz_acrxs_s_acrxslb00_rp24v17_P.pak', size: 347, sha256: SKNN_PAK },
+      { name: 'zz_acrxs_s_acrxslb00_rp24v17_P.ucas', size: 4415499147, sha256: 'b6a3e209231b4f976968b56ab4d3fd0ca0948e14af6191402b443349071151c8' },
+      { name: 'zz_acrxs_s_acrxslb00_rp24v17_P.utoc', size: 1076712, sha256: '8a84a514e6fe9d23dcea796395dc7de01a68ef7e15e97c54d501a754957162b6' },
       { name: 'zz_acrxs_s_acrxslb00_pilot_P.pak', size: 347, sha256: SKNN_PAK },
-      { name: 'zz_acrxs_s_acrxslb00_pilot_P.ucas', size: 19748, sha256: '10f17a78df55a28b69e7972193c87d8cd47451e21242088b7e234e58714201e9' },
-      { name: 'zz_acrxs_s_acrxslb00_pilot_P.utoc', size: 488, sha256: '431fdf0d21bed490b2a7fd83d5dcc35f19d30e827645cbff965d83ff33565d3d' },
+      { name: 'zz_acrxs_s_acrxslb00_pilot_P.ucas', size: 20360, sha256: 'dbdf5da94a6f6b44e0388bd0b09445ab1c5ff830015483136083cc35f0a6e7dc' },
+      { name: 'zz_acrxs_s_acrxslb00_pilot_P.utoc', size: 488, sha256: '9e52f7daacdd7d74169a13c0383cbdb6e30cf4cefe943a9f2d7d9e5915145fd4' },
       { name: 'zz_acrxs_registry_acrxslb00_P.pak', size: 347, sha256: SKNN_PAK },
-      { name: 'zz_acrxs_registry_acrxslb00_P.ucas', size: 683364, sha256: '9aed479410edc503edcd856b4dddc8a78873167912d50109110fe290670dbab1' },
-      { name: 'zz_acrxs_registry_acrxslb00_P.utoc', size: 1316, sha256: '4f0a0e7d59d7962f18dac452e9d5fa74cd3c8dfe0dd99e7ed1ad9a480c6fc480' },
+      { name: 'zz_acrxs_registry_acrxslb00_P.ucas', size: 683364, sha256: '9352897cd2e075942bfb0d3239a9ce72f875502d0a82e701ccd7d9ceb1241eb4' },
+      { name: 'zz_acrxs_registry_acrxslb00_P.utoc', size: 1316, sha256: '77c346680166caad503da684ae1527e0da308720f99f2094664cba5c645b4378' },
     ],
   },
 };

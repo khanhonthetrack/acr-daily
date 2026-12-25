@@ -9,8 +9,8 @@ export default {
  "<b>SCHOOL</b>: SAPPORO TEINE RALLY SCHOOL by Uzu Rally Lab. Install it in DOWNLOADS, then take its lessons or drive freely with everyone online.": "<b>学校</b>：Uzu Rally Lab 出品的 SAPPORO TEINE RALLY SCHOOL。在“下载”中安装，然后上课，或与在线的所有人自由驾驶。",
  "Marcin Steblej · 14.5 km · tarmac · Poland": "Marcin Steblej · 14.5 km · 柏油 · 波兰",
  "Marcin Steblej · 26.5 km · gravel · Poland": "Marcin Steblej · 26.5 km · 砂石 · 波兰",
- "SKNN · 18 km · gravel · Poland": "SKNN · 18 km · 砂石 · 波兰",
- "Masuria gravel: a forest cutting, crests and chicanes, a village on tarmac and cobbles, a lake, a level crossing, a wind farm and the Rosochackie jump, then the full Olecko stage of Rally Poland 2024 (SS4 and SS7), made from survey data. INSTALL opens its Google Drive page: download it there (2.4 GB, about 4.7 GB in the game), and the app finds it in your downloads and puts it in your game.": "马祖里的砂石路：林间小道、坡顶和减速弯、柏油与石板路的村庄、湖泊、铁路道口、风电场和 Rosochackie 飞跳，然后是 2024 波兰拉力赛完整的 Olecko 赛段（SS4 和 SS7），根据测绘数据制作。点击“安装”会打开其 Google 云端硬盘页面：在那里下载（2.4 GB，游戏内约 4.7 GB），应用会在你的下载中找到它并放进游戏。",
+ "SKNN · 18.7 km · gravel · Poland": "SKNN · 18.7 km · 砂石 · 波兰",
+ "Masuria gravel: a forest cutting, crests and chicanes, a village on tarmac and cobbles, a lake, a level crossing, a wind farm and the Rosochackie jump, then the full Olecko stage of Rally Poland 2024 (SS4 and SS7), made from survey data. INSTALL opens its Google Drive page: download it there (2.5 GB, about 4.4 GB in the game), and the app finds it in your downloads and puts it in your game.": "马祖里的砂石路：林间小道、坡顶和减速弯、柏油与石板路的村庄、湖泊、铁路道口、风电场和 Rosochackie 飞跳，然后是 2024 波兰拉力赛完整的 Olecko 赛段（SS4 和 SS7），根据测绘数据制作。点击“安装”会打开其 Google 云端硬盘页面：在那里下载（2.5 GB，游戏内约 4.4 GB），应用会在你的下载中找到它并放进游戏。",
  "Marcin Steblej · 26.5 km · tarmac · Poland": "Marcin Steblej · 26.5 km · 柏油 · 波兰",
  "Tarmac between fields and rows of poplars at Goworów, with a jump, crowds and pace notes. INSTALL opens its MEGA page: download it there, and the app builds the stage on your PC in 5 to 10 minutes. 16 GB of memory recommended.": "Goworów 的柏油赛段，穿过田野和成排的白杨，有飞坡、观众和路书。点击“安装”会打开其 MEGA 页面：在那里下载，应用会在你的电脑上用 5 到 10 分钟构建赛段。建议 16 GB 内存。",
  "Marcin Steblej · 14.5 km · gravel · Poland": "Marcin Steblej · 14.5 km · 砂石 · 波兰",
@@ -4624,4 +4624,5 @@ export default {
   "DOWNLOADS: when a file you downloaded yourself can't be found or is the wrong version, the app now says so and what to do.": "下载：如果你自己下载的文件找不到或版本不对，应用现在会说明情况并告诉你该怎么做。",
   "If ACR Daily closes while you're on a stage, the game now shows a warning and tells you what to do.": "如果你在赛段中时 ACR Daily 关闭了，游戏现在会显示警告并告诉你该怎么做。",
   "SETTINGS › In-game displays: set a key, or a wheel or pad button, to hide and show the ghost cars while you drive.": "设置 › 游戏内显示：可设置按键或方向盘、手柄按钮，在驾驶时隐藏和显示幽灵车。",
+  "DOWNLOADS › TRACKS: RP24 Szuter (Olecko) by SKNN has a new version: the road on its real line and width, and a lighter load on your PC.": "下载 › 赛道：SKNN 制作的 RP24 Szuter（Olecko）有新版本：道路采用真实走向和宽度，对电脑的负担也更轻。",
 };

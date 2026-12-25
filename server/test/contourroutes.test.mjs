@@ -1,4 +1,4 @@
-// The Contour stages', PEC de Fafe's and Macinaggio - Centuri's routes (migrations 0108 to 0110, 25 Dec 2026): in once, never over a driven one, and
+// The Contour stages', PEC de Fafe's and Macinaggio - Centuri's and RP24 Szuter's routes (migrations 0108 to 0111, 25 Dec 2026): in once, never over a driven one, and
 // each track read as its place and stage. node --test test/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -16,13 +16,14 @@ const WANT = [
   ['Contour Stages Free Draw Hairpin', 1298, 'contour-free-draw-hairpin', 'Contour Stages', 'Free Draw Hairpin'],
   ['Giraglia 2006 Macinaggio - Centu', 13416, 'vbrdjgreg-giraglia', 'Giraglia 2006', 'Macinaggio - Centu'],
   ['Portugal - PEC de Fafe Fafe', 11083, 'pf-fafe', 'Portugal', 'PEC de Fafe'],
+  ['RP24 Szuter RP24 Szuter', 18679, 'sknn-rp24-szuter', 'Poland', 'RP24 Szuter', '0.2.29'],
 ];
 
 test('their routes go in once, and a driven one stays', () => {
   const { db } = fakeD1();
   db.exec("INSERT INTO routes (track, points, length, updated, stage_id, contributed_by) VALUES ('Contour Stages Free Draw Hairpin', '[[0,0],[1,1]]', 1300, 1, 'x', '76561198000000001')");
-  for (const f of ['0108_contour_stages.sql', '0109_pf_fafe.sql', '0110_giraglia.sql']) { db.exec(sql(f)); db.exec(sql(f)); }
-  for (const [track, length, item, rally, stageName] of WANT) {
+  for (const f of ['0108_contour_stages.sql', '0109_pf_fafe.sql', '0110_giraglia.sql', '0111_olecko.sql']) { db.exec(sql(f)); db.exec(sql(f)); }
+  for (const [track, length, item, rally, stageName, app = '0.2.31'] of WANT) {
     const r = db.prepare('SELECT * FROM routes WHERE track = ?').all(track);
     assert.equal(r.length, 1, track);
     assert.ok(track.length <= 32);
@@ -31,7 +32,7 @@ test('their routes go in once, and a driven one stays', () => {
     assert.equal(r[0].contributed_by, 'game-files');
     assert.equal(Math.round(r[0].length), length);
     const it = eventItemOf(r[0].stage_id);
-    assert.deepEqual([it.id, eventAppOf(it)], [item, '0.2.31']);
+    assert.deepEqual([it.id, eventAppOf(it)], [item, app]);
     const pts = JSON.parse(r[0].points);
     const m = pts.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
     assert.ok(Math.abs(m - length) < 25, `${track}: ${m}`);

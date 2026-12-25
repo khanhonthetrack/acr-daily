@@ -82,6 +82,7 @@ export const CHANGELOG = [
       BETTER(N_("DOWNLOADS: when a file you downloaded yourself can't be found or is the wrong version, the app now says so and what to do.")),
       NEW(N_("If ACR Daily closes while you're on a stage, the game now shows a warning and tells you what to do.")),
       NEW(N_("SETTINGS › In-game displays: set a key, or a wheel or pad button, to hide and show the ghost cars while you drive.")),
+      BETTER(N_("DOWNLOADS › TRACKS: RP24 Szuter (Olecko) by SKNN has a new version: the road on its real line and width, and a lighter load on your PC.")),
     ],
   },
   {

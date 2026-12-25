@@ -29,7 +29,7 @@ SURFACE_OF = {'wales': 'Gravel', 'weles': 'Gravel', 'greece': 'Gravel', 'alsace'
               # (Marcin Steblej's: the longer name first)
               'goworów gravel': 'Gravel', 'acrxslf27': 'Gravel', 'goworów snow': 'Snow', 'acrxssx31': 'Snow',
               'goworów': 'Tarmac', 'spalona 1983': 'Tarmac', 'spalona': 'Gravel', 'acrxsvt99': 'Tarmac', 'acrxsvp53': 'Gravel',
-              'acrxsyf39': 'Tarmac',
+              'acrxsyf39': 'Tarmac', 'rp24 szuter': 'Gravel', 'acrxslb00': 'Gravel',     # (SKNN's)
               # (Rallye du Touquet: Neyte's stages, old and new, and Seby31's Créquy)
               'rallye du touquet': 'Tarmac', 'frencqwidehem': 'Tarmac', 'camierslongvilliers': 'Tarmac', 'bernieullesrollez': 'Tarmac',
               'verlincthunhalinghen': 'Tarmac', 'verchocqergny': 'Tarmac', 'crequy': 'Tarmac'}

@@ -389,11 +389,13 @@ test("SKNN's RP24 Szuter (24 Dec 2026): a zip on Google Drive, found in the down
   assert.ok(it);
   assert.deepEqual([it.name, it.author, it.surface, it.group, it.stages[0].stageId], ['RP24 Szuter (Olecko)', 'SKNN', 'Gravel', 'sknn', 'AcrXsLB00FullForward']);
   const p = it.package;
+  assert.equal(p.version, '4', 'the version before is offered the UPDATE');
+  assert.deepEqual([it.page, it.support.url], [p.zip.page, p.zip.page], 'one page everywhere');
   assert.ok(p.zip.page.startsWith('https://drive.google.com/file/d/') && !p.zip.url, 'opened in the browser: Drive asks first');
   assert.match(p.zip.sha256, /^[0-9a-f]{64}$/);
   assert.equal(p.files.length, 9);
   for (const f of p.files) {
-    assert.match(f.name, /^zz_acrxs_(s_acrxslb00_(rp24v10|pilot)|registry_acrxslb00)_P\.(pak|ucas|utoc)$/);
+    assert.match(f.name, /^zz_acrxs_(s_acrxslb00_(rp24v17|pilot)|registry_acrxslb00)_P\.(pak|ucas|utoc)$/);
     assert.match(f.sha256, /^[0-9a-f]{64}$/);
     assert.ok(f.size > 0);
   }

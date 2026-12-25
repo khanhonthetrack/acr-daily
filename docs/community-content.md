@@ -22,6 +22,7 @@ DOWNLOADS, in the app's launcher, has tabs for TRACKS, CARS, LIVERIES and SETUPS
 | Goworów (Poland, 14.5 km): tarmac, and gravel and snow from app 0.2.27; Spalona (Poland, 26.5 km): gravel, and its 1983 version on tarmac | Marcin Steblej | Their MEGA links |
 | Contour Stages (gravel, desert): El Habal – La Noria 6.2 km, Pánuco – Copala 13.4 km, Kuri Bush – Desert 15.1 km, Free Draw Hairpin Test 1.3 km, from app 0.2.31 | generaljudas | The GitHub releases of their track editor, Contour |
 | PEC de Fafe (Portugal, gravel, 11.1 km), from app 0.2.31 | PF track creator | Their MEGA link: an installer kit, built on your PC |
+| RP24 Szuter (Olecko, Poland, gravel, 18.7 km), from app 0.2.29 | SKNN | Their Google Drive link |
 | Macinaggio - Centuri (Giraglia 2006, Corsica, tarmac, 13.4 km), from app 0.2.31 | vbrdjgreg | Their Google Drive link; if it gives nothing, their overtake.gg page |
 
 All of them can be used in rallies, championships, cups, 1V1s, custom events and time trials, which get a Rally

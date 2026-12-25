@@ -9,8 +9,8 @@ export default {
  "<b>SCHOOL</b>: SAPPORO TEINE RALLY SCHOOL by Uzu Rally Lab. Install it in DOWNLOADS, then take its lessons or drive freely with everyone online.": "<b>スクール</b>：Uzu Rally LabのSAPPORO TEINE RALLY SCHOOL。「ダウンロード」でインストールして、レッスンを受けるか、オンラインのみんなとフリー走行。",
  "Marcin Steblej · 14.5 km · tarmac · Poland": "Marcin Steblej · 14.5 km · ターマック · ポーランド",
  "Marcin Steblej · 26.5 km · gravel · Poland": "Marcin Steblej · 26.5 km · グラベル · ポーランド",
- "SKNN · 18 km · gravel · Poland": "SKNN · 18 km · グラベル · ポーランド",
- "Masuria gravel: a forest cutting, crests and chicanes, a village on tarmac and cobbles, a lake, a level crossing, a wind farm and the Rosochackie jump, then the full Olecko stage of Rally Poland 2024 (SS4 and SS7), made from survey data. INSTALL opens its Google Drive page: download it there (2.4 GB, about 4.7 GB in the game), and the app finds it in your downloads and puts it in your game.": "マズーリのグラベル。森の切り通し、クレストとシケイン、ターマックと石畳の村、湖、踏切、風力発電所、Rosochackieのジャンプ、そしてラリー・ポーランド2024のOleckoステージ（SS4・SS7）全体。測量データから作られています。「インストール」でGoogleドライブのページが開きます。そこでダウンロードすると（2.4 GB、ゲーム内で約4.7 GB）、アプリがダウンロードから見つけてゲームに入れます。",
+ "SKNN · 18.7 km · gravel · Poland": "SKNN · 18.7 km · グラベル · ポーランド",
+ "Masuria gravel: a forest cutting, crests and chicanes, a village on tarmac and cobbles, a lake, a level crossing, a wind farm and the Rosochackie jump, then the full Olecko stage of Rally Poland 2024 (SS4 and SS7), made from survey data. INSTALL opens its Google Drive page: download it there (2.5 GB, about 4.4 GB in the game), and the app finds it in your downloads and puts it in your game.": "マズーリのグラベル。森の切り通し、クレストとシケイン、ターマックと石畳の村、湖、踏切、風力発電所、Rosochackieのジャンプ、そしてラリー・ポーランド2024のOleckoステージ（SS4・SS7）全体。測量データから作られています。「インストール」でGoogleドライブのページが開きます。そこでダウンロードすると（2.5 GB、ゲーム内で約4.4 GB）、アプリがダウンロードから見つけてゲームに入れます。",
  "Marcin Steblej · 26.5 km · tarmac · Poland": "Marcin Steblej · 26.5 km · ターマック · ポーランド",
  "Tarmac between fields and rows of poplars at Goworów, with a jump, crowds and pace notes. INSTALL opens its MEGA page: download it there, and the app builds the stage on your PC in 5 to 10 minutes. 16 GB of memory recommended.": "Goworówの畑とポプラ並木の間を走るターマック。ジャンプ、観客、ペースノートつき。「インストール」でMEGAのページが開きます。そこでダウンロードすると、アプリが5〜10分でPC上にステージを作ります。メモリ16 GB推奨。",
  "Marcin Steblej · 14.5 km · gravel · Poland": "Marcin Steblej · 14.5 km · グラベル · ポーランド",
@@ -4624,4 +4624,5 @@ export default {
   "DOWNLOADS: when a file you downloaded yourself can't be found or is the wrong version, the app now says so and what to do.": "ダウンロード：自分でダウンロードしたファイルが見つからない、またはバージョンが違う場合、アプリがそのことと対処方法を表示するようになりました。",
   "If ACR Daily closes while you're on a stage, the game now shows a warning and tells you what to do.": "ステージ中に ACR Daily が終了した場合、ゲーム内に警告と対処方法が表示されるようになりました。",
   "SETTINGS › In-game displays: set a key, or a wheel or pad button, to hide and show the ghost cars while you drive.": "設定 › ゲーム内表示：走行中にゴーストカーを表示・非表示するキー、またはハンドルやパッドのボタンを設定できます。",
+  "DOWNLOADS › TRACKS: RP24 Szuter (Olecko) by SKNN has a new version: the road on its real line and width, and a lighter load on your PC.": "ダウンロード › コース：SKNN 制作の RP24 Szuter（Olecko）に新バージョン。道が実際の位置と幅になり、PC への負荷も軽くなりました。",
 };

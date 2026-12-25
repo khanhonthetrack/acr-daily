@@ -60,11 +60,12 @@ export const SURFACE = { Alsace: 'Tarmac', 'Monte Carlo': 'Tarmac', Wales: 'Grav
  *  seen in a run yet: the game's own words for them come with the first route driven.) A third word: what the stage's
  *  name lacks (Balti Racing's stages, 22 Dec 2026: the game says "World: Portugal Short 1", Fafe's; their only stage in
  *  each country so far, another one there needs telling apart by its stage id; PF track creator's Fafe is "Portugal - PEC de Fafe Fafe": PEC de Fafe). Marcin Steblej's stages (Poland, 22 Dec
- *  2026) are each a location of their own in the game, called as the stage: "Goworów Goworów" (the longer name first). */
+ *  2026) are each a location of their own in the game, called as the stage: "Goworów Goworów" (the longer name first); SKNN's too: "RP24 Szuter RP24 Szuter". */
 const NAMED_PLACES = [['Costa Brava Rally', 'Costa Brava'], ['Costa Brava', 'Costa Brava'], ['Barum Czech Rally Zlín', 'Czechia'], ['Côte d\'Opale', 'Côte d\'Opale'],
   ['Rallye du Touquet', 'Rallye du Touquet'], ['JAnVi Stages', 'JAnVi Stages'], ['Contour Stages', 'Contour Stages'], ['Giraglia 2006', 'Giraglia 2006'],
   ['World: Portugal', 'Portugal', 'Fafe'], ['Portugal - PEC de Fafe', 'Portugal', 'PEC de'], ['World: Finland', 'Finland', 'Ouninpohja'],
-  ['Goworów Gravel', 'Poland'], ['Goworów Snow', 'Poland'], ['Goworów', 'Poland'], ['Spalona 1983', 'Poland'], ['Spalona', 'Poland']];
+  ['Goworów Gravel', 'Poland'], ['Goworów Snow', 'Poland'], ['Goworów', 'Poland'], ['Spalona 1983', 'Poland'], ['Spalona', 'Poland'],
+  ['RP24 Szuter', 'Poland']];
 // (the same letters either way: "Côte d’Opale" with the typographic apostrophe; case as it comes)
 const placeKey = (s) => s.replace(/[’‘`´]/g, '\'').toLowerCase();
 
