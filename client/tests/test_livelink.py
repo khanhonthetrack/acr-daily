@@ -9,6 +9,7 @@ import sys
 import threading
 import time
 import unittest
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
@@ -804,6 +805,105 @@ class FinishTime(unittest.TestCase):
         e.add([[k * 20, 0, 0, k, 0, 0, 0] for k in range(1, 51)], now)
         e.add_dash([1000, 80, 3, 5000, 1, 0, 0])                                # (an ordinary dash: no finish)
         self.assertIsNone(e.fin_ms)
+
+class ParkedAfterTheFinish(unittest.TestCase):
+    """Ten cars parked at the stop control: "next drivers cant even see where to park" (the user, 25 Dec 2026)."""
+
+    def setUp(self):
+        self.now, self.sent = 1000.0, []
+        self.a = livelink.LiveLink.__new__(livelink.LiveLink)
+        for k, v in dict(state='live', name='A', car='', room=None, root=None, watch=True, _at_track=None, _at=None, _track=None,
+                         _run=None, _last_clock=-1, _joined=None, _was_on_stage=False, _batch=[], _wait_id=None, _last_send=0.0,
+                         _last_sample=-1, _clock_wall=0.0, _roll=None, spectating=False,
+                         _ticket=None).items():
+            setattr(self.a, k, v)
+        self.a._put = self.sent.append
+        self.b = livelink.LiveLink.__new__(livelink.LiveLink)
+        self.b.drivers, self.b.watch, self.b._lock = {}, True, threading.Lock()
+        for p in (mock.patch.object(livelink.time, 'monotonic', lambda: self.now),
+                  mock.patch.object(livelink.time, 'time', lambda: 5e8 + self.now)):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def go(self, seconds, clock, z, speed=0.0, running=False, old=False):
+        """The car for so long: the clock running or stopped, the car at `speed` m/s. -> (clock, z) at the end; what is
+        sent goes to the other one's app as the relay passes it on (old: from an app that never says the run is over)."""
+        for _ in range(int(seconds / 0.025)):
+            self.now += 0.025
+            clock += 25 if running else 0
+            z += speed * 0.025
+            self.a.feed(frame(clock, 0.0, z))
+            for m in self.sent:
+                if m.get('t') == 's':
+                    m = json.loads(json.dumps(m))
+                    if old and m['run'] < 0:
+                        m.pop('d', None)
+                    self.assertTrue('d' not in m or relay.good_dash(m['d']), 'the relay passes it on')
+                    self.b._got(dict(m, id=7, sid='7', name='A'))
+            del self.sent[:]
+        return clock, z
+
+    def shown(self):
+        return [d for d in self.b.others() if not d.parked(self.now)]
+
+    def finish(self, old=False):
+        c, z = self.go(3, 0, 0.0, 20.0, True, old)
+        return self.go(2, c, z, 10.0, old=old)                        # (over the line, the clock stopped, rolling on)
+
+    def test_gone_a_few_seconds_after_stopping_kept_for_those_who_watch(self):
+        for old in (False, True):
+            with self.subTest(old=old):
+                self.setUp()
+                c, z = self.finish(old)
+                self.assertEqual(len(self.shown()), 1, 'rolling to the stop control')
+                self.go(3, c, z, old=old)
+                self.assertEqual(len(self.shown()), 1)
+                self.go(4, c, z, old=old)
+                self.assertEqual(self.shown(), [])
+                self.assertEqual(len(self.b.others()), 1, 'WATCH / TV: still there for its official time')
+                self.go(3, c, z, 5.0, old=old)
+                self.assertEqual(len(self.shown()), 1, 'driving on: seen again')
+
+    def test_gone_at_once_with_the_results_screen(self):
+        c, z = self.finish()
+        self.a.results_at = 5e8 + self.now - 500                      # (an earlier stage's)
+        self.go(1.5, c, z)
+        self.assertEqual(len(self.shown()), 1)
+        self.a.results_at = int(5e8 + self.now)
+        self.go(1, c, z)
+        self.assertEqual(self.shown(), [])
+
+    def test_the_next_driver_never_sees_those_already_parked(self):
+        c, z = self.finish()
+        self.go(8, c, z)
+        self.b.drivers.clear()                                         # (someone who comes onto the stage only now)
+        self.go(2, c, z)
+        self.assertEqual((len(self.b.others()), self.shown()), (1, []))
+
+    def test_a_paused_game_or_a_car_stopped_on_the_stage_stays(self):
+        c, z = self.go(3, 0, 0.0, 20.0, True)
+        c, z = self.go(60, c, z)                                       # (paused)
+        self.assertEqual(len(self.shown()), 1)
+        c, z = self.go(60, c, z, running=True)                         # (broken down: the clock runs)
+        self.assertEqual(len(self.shown()), 1)
+        self.b.drivers.clear()
+        self.a._run = None
+        self.go(20, 0, 0.0)                                            # (waiting at the start line)
+        self.assertEqual(len(self.shown()), 1)
+
+    def test_not_sent_for_ten_minutes_any_more(self):
+        c, z = self.finish()
+        self.go(80, c, z)
+        self.assertEqual(len(self.b.others()), 1)
+        self.go(30, c, z)
+        self.assertEqual(self.b.others(), [], 'gone for older apps too')
+
+    def test_at_the_start_line_again_a_new_car(self):
+        c, z = self.finish()
+        self.go(8, c, z)
+        self.go(2, 0, 0.0)                                             # (the stage again, waiting at its start)
+        self.assertEqual([(d.standing, d.pose(self.now)[2]) for d in self.shown()], [(True, 0.0)])
+
 
 class BeforeTheStart(unittest.TestCase):
     """From the Service Park to the start line (the user, 26 Nov 2026: "very very laggy" there, better after the start):

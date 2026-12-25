@@ -81,6 +81,7 @@ export const CHANGELOG = [
       NEW(N_("DOWNLOADS › TRACKS: Macinaggio - Centuri by vbrdjgreg, 13.4 km of tarmac from Corsica's 2006 Giraglia. Also for Rally Weekend and events.")),
       NEW(N_("DOWNLOADS › TRACKS: four Contour stages by generaljudas, desert gravel from 1.3 to 15 km. Also for Rally Weekend and events.")),
       NEW(N_("DOWNLOADS › TRACKS: pick tracks by country, author, surface or what's installed, or search. Each track's credits are now a click away.")),
+      FIX(N_("Ghost cars no longer stay parked at the stop control: they go once their driver's results screen opens, or a few seconds after they stop.")),
       FIX(N_("Pressing DRIVE on a licence test whose stage is missing from the game no longer crashes the game.")),
     ],
   },

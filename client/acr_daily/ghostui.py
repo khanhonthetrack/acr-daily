@@ -382,6 +382,7 @@ class GhostOverlay:
         live = self._live_link(watch=True, on=self._watching() or self._roaming() or self._relay_due(f))
         if live is not None:
             live.spectating = self._watching()          # (WATCH: your car waits at the start: never shown standing)
+            live.results_at = self._results_at()
             live.feed(f)
         if f is None or not f.track:
             self.status = _('Waiting for the game')
@@ -409,6 +410,10 @@ class GhostOverlay:
         # (TV's comparison of two runs: the other car beside it, tvshow.Director.compare)
         others = ([rp] + list(getattr(rp, 'pair', None) or ())) if rp is not None else \
             live.others() if live is not None else []
+        if rp is None and not self._watching():
+            # (parked after their finish: ten of them hid the stop control from the next to finish. WATCH keeps them)
+            now = time.monotonic()
+            others = [d for d in others if not d.parked(now)]
         if not others:
             self.status = _('Nobody else on %s right now%s') % (f.track, self._live_note())
             if self._ingame_cfg():
@@ -460,6 +465,14 @@ class GhostOverlay:
         crew = bool(owner is not None and getattr(owner, 'room', lambda: None)())   # (a crew's lobby: its voice by the relay)
         return crew or now - getattr(self, '_share_seen', -1e9) < SHARE_IDLE_S
 
+    def _results_at(self):
+        """When the game's results screen last came up, as the mod tells it (app._results_screen_at), or None."""
+        fn = getattr(self.app, '_results_screen_at', None)
+        try:
+            return (fn() or None) if callable(fn) else None
+        except Exception:
+            return None
+
     def _share(self):
         """Ghost cars off: your car still sent to the relay while you are on a stage (everyone with ghost cars on sees
         every driver), nothing drawn, nobody else's received. Signed in only (the relay wants the server's ticket);
@@ -476,6 +489,7 @@ class GhostOverlay:
                 self._phys.close()
                 self._phys = None
             return 500
+        live.results_at = self._results_at()
         live.feed(f)
         if f is None or not f.track:
             self._fine_timer(False)

@@ -67,6 +67,12 @@ GUESS_HYST_KMH = 6.0     # a guessed gear changes only this far past its change 
 STAND_S = 0.5
 PRE_MOVE_KMH = 2.0       # faster than this before the start: sent as a run is (LiveLink._pre_move), not a standing pose
 STAND_MAX_S = 600        # standing this long after the clock stopped: no longer sent (gone for the others)
+# Stopped after the finish, their run over: not shown to those driving any more (ten cars parked at the stop control, "next
+# drivers cant even see where to park", the user, 25 Dec 2026): once the game's results screen is up, or stopped this long.
+# Their app says so with a dash on the standing pose (none before: an older app and the relay take it as it is), and keeps
+# sending the car itself for those who WATCH (TV shows the finish and waits for the official time) FIN_STAND_S.
+PARK_S = 5.0
+FIN_STAND_S = 90.0
 FROZEN_S = 0.3           # the clock not moving on this long: stopped (a frame or two of the same clock: not)
 ROLL_LOOK_S = 0.5        # moving or not: looked at this often...
 ROLL_M = 0.5             # ...moved further than this since: moving
@@ -274,6 +280,20 @@ class LiveDriver:
         self.seen = now
 
     standing = False                 # a car standing on the stage: before the start, or stopped after the finish
+    over = False                     # their app says their run is over (its results screen up, or stopped after the finish)
+    stood_at = None                  # standing since (this PC's clock)
+
+    def parked(self, now):
+        """Their run over and their car left standing: not shown to those driving (PARK_S). An app from before that says
+        nothing: told by their clock, stopped while they rolled on (the finish; the game paused stops the car too)."""
+        if not self.standing:
+            return False
+        return self.over or (self.fin_ms is not None and self.stood_at is not None and now - self.stood_at >= PARK_S)
+
+    def _stands(self, now, over):
+        if not self.standing:
+            self.stood_at = now
+        self.standing, self.over, self.seen = True, over, now
 
     def stand(self, samples, now):
         """A standing car's pose (one sample at clock 0, LiveLink._stand): kept as its only sample (moved there if it
@@ -732,11 +752,13 @@ class LiveLink:
         self._wait_id = None
         self._was_on_stage = True
         if new_run:
+            self._coasted, self._still_at = False, None
             self._track, self._run, self._last_sample, self._batch = f.track, int(time.time() * 1000), -1, []
             self._last_clock, self._clock_wall, self._roll = -1, now, None
         run_id = self._run
         if f.clock_ms > self._last_clock:                # the stage clock running
             self._last_clock, self._clock_wall, self._roll = f.clock_ms, now, None
+            self._coasted, self._still_at = False, None
             if f.clock_ms >= self._last_sample + SAMPLE_MS:
                 self._last_sample, self._sample_wall = f.clock_ms, now
                 self._batch.append([f.clock_ms, round(f.x, 2), round(f.y, 2), round(f.z, 2), round(f.heading, 4),
@@ -749,14 +771,22 @@ class LiveLink:
                 moved = self._roll is not None and math.dist(self._roll[0], (f.x, f.y, f.z)) > ROLL_M
                 self._roll = ((f.x, f.y, f.z), now, moved)
             if self._roll[2]:
+                self._coasted, self._still_at = True, None   # (moving with the clock stopped: past the finish line)
                 virt = self._last_sample + (now - getattr(self, '_sample_wall', now)) * 1000.0
                 if virt >= self._last_sample + SAMPLE_MS and virt < 3 * 3600 * 1000:
                     self._last_sample, self._sample_wall = int(virt), now
                     self._batch.append([self._last_sample, round(f.x, 2), round(f.y, 2), round(f.z, 2),
                                         round(f.heading, 4), round(f.pitch, 4), round(f.roll, 4), _acc_of(f)])
-            elif now - self._clock_wall < STAND_MAX_S:
+            else:
+                if self._still_at is None:
+                    self._still_at = now
+                over = self._run_over(now)
+                if now - self._clock_wall >= STAND_MAX_S or \
+                        (over and now - self._still_at >= FIN_STAND_S and not str(room or '').startswith('cp:')):
+                    self._batch = []                 # (a COPILOT crew's: its co-driver sits in this car)
+                    return
                 self._batch = []
-                self._stand(f, now, -int(run_id or 1))
+                self._stand(f, now, -int(run_id or 1), over)
                 return
         every = CREW_SEND_S if str(room or '').startswith('cp:') else SEND_S   # (a COPILOT crew's: sooner)
         if self._batch and now - self._last_send >= every:
@@ -782,6 +812,18 @@ class LiveLink:
             self._put(m)
             self._tee(m)
             self._batch = []
+
+    results_at = None                 # when the game's results screen last came up (unix s: ghostui, from the mod), or None
+    _coasted, _still_at = False, None  # the car moved with the stage clock stopped (the finish), and stopped since when
+
+    def _run_over(self, now):
+        """Your car standing with the clock stopped: is the run over (not the game paused, or a car stopped on the
+        stage)? The results screen has come up since the clock stopped, or it rolled past the finish and has stopped
+        PARK_S."""
+        r = self.results_at
+        if isinstance(r, (int, float)) and not isinstance(r, bool) and r >= time.time() - (now - self._clock_wall) - 1.0:
+            return True
+        return self._coasted and self._still_at is not None and now - self._still_at >= PARK_S
 
     def _pre_move(self, f, now, run_id):
         """Your car driving before the start (from the Service Park to the start line; the user, 26 Nov 2026: "between
@@ -812,16 +854,19 @@ class LiveLink:
             self._tee(m)
             pre['batch'] = []
 
-    def _stand(self, f, now, run_id):
+    def _stand(self, f, now, run_id, over=False):
         """Your car standing on the stage (at the start line before the clock runs, stopped after the finish or while
         the game is paused): its pose every STAND_S, on a run of its own whose id is below 0 (the relay passes any
-        run id on as it is; the others' apps tell a standing car by it: LiveDriver.standing)."""
+        run id on as it is; the others' apps tell a standing car by it: LiveDriver.standing). over: the run is over
+        (PARK_S), said with a dash of its stopped clock."""
         if now - getattr(self, '_stand_sent', 0.0) < STAND_S:
             return
         self._stand_sent = now
         m = {'t': 's', 'track': f.track, 'at': self._at, 'run': int(run_id),
              's': [[0, round(f.x, 2), round(f.y, 2), round(f.z, 2), round(f.heading, 4), round(f.pitch, 4),
                     round(f.roll, 4)]]}
+        if over:
+            m['d'] = [int(self._last_clock), 0.0, 1, 0, 0.0, 0.0, 0.0]
         if self.room:
             m['room'] = self.room
         if self.root:
@@ -949,15 +994,17 @@ class LiveLink:
                 if isinstance(run, int) and run < 0:
                     # standing (at the start line, or stopped after the finish / paused): a driver moving on their run
                     # keeps it (played to its end, then held there); one not driving yet gets a car standing there
-                    if d is not None and isinstance(d.run, int) and d.run > 0:
-                        d.standing, d.seen = True, now
+                    good = [x for x in (m.get('s') or []) if isinstance(x, (list, tuple)) and len(x) == 7]
+                    moving = bool(good and good[-1][0] > 0)
+                    over = bool(good) and not moving and isinstance(m.get('d'), list)      # (_stand: over)
+                    if d is not None and isinstance(d.run, int) and d.run > 0 and not (d.over and run != -d.run):
+                        d._stands(now, over)         # (over, then standing on another run: at a start line again)
                         return
                     if d is None or d.run != run:
                         d = self.drivers[did] = LiveDriver(did, m.get('name') or _('Driver'), m.get('car') or '', run)
                         d.sid = m.get('sid') or ''
-                    d.standing = True
-                    good = [x for x in (m.get('s') or []) if isinstance(x, (list, tuple)) and len(x) == 7]
-                    if good and good[-1][0] > 0:
+                    d._stands(now, over)
+                    if moving:
                         # (moving before the start, on a clock of its own: played back as a run, its time shown 0)
                         if not d.pre:
                             d.trace = gc.GhostTrace({'samples': []})
@@ -977,7 +1024,7 @@ class LiveLink:
                     d.livery_id = m.get('liveryId') if isinstance(m.get('liveryId'), int) else None
                     return
                 if d is not None and d.run == run:
-                    d.standing = False               # (moving on in the same run: paused, then driving again)
+                    d.standing = d.over = False      # (moving on in the same run: paused, then driving again)
                 if d is None or d.run != m.get('run'):
                     d = self.drivers[did] = LiveDriver(did, m.get('name') or _('Driver'), m.get('car') or '', m.get('run'))
                     d.sid = m.get('sid') or ''

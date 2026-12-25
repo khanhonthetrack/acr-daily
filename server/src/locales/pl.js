@@ -4676,4 +4676,5 @@ export default {
   "DOWNLOADS › TRACKS: Macinaggio - Centuri by vbrdjgreg, 13.4 km of tarmac from Corsica's 2006 Giraglia. Also for Rally Weekend and events.": "POBRANIA › TRASY: Macinaggio - Centuri od vbrdjgreg, 13,4 km asfaltu z korsykańskiej Giraglii 2006. Także do Rally Weekend i wydarzeń.",
   "vbrdjgreg · 13.4 km · tarmac · Corsica": "vbrdjgreg · 13,4 km · asfalt · Korsyka",
   "The 2006 Ronde de la Giraglia's stage across Cap Corse, made from France's lidar terrain: tarmac over the hills between stone walls, with real landmarks and some 400 spectators. In the game it is under Giraglia 2006. 0.4 GB to download, 1 GB in the game.": "Odcinek Ronde de la Giraglia 2006 przez Cap Corse, zrobiony z francuskich danych lidarowych: asfalt przez wzgórza między kamiennymi murami, z prawdziwymi miejscami i około 400 kibicami. W grze jest pod Giraglia 2006. 0,4 GB pobierania, 1 GB w grze.",
+  "Ghost cars no longer stay parked at the stop control: they go once their driver's results screen opens, or a few seconds after they stop.": "Auta-duchy nie stoją już na kontroli stop: znikają, gdy kierowcy otworzy się ekran wyników, albo kilka sekund po zatrzymaniu.",
 };
