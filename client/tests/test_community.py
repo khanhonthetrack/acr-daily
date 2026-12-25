@@ -852,6 +852,12 @@ class OtherTools(Base):
         self.assertEqual(cm.stages_in_game(SANDO, packs), ['SandoChlBioFull', 'SandoChlBioRevFull'])
         self.assertEqual(cm.stages_in_game(WRCG, packs), ['WrcgEsSS1Full'])
         self.assertEqual(cm.stage_packs(None), {})
+        # (generaljudas' Contour stages, 25 Dec 2026: the index names the level; PF track creator's Fafe by its pace notes)
+        self.put('~mods/pakchunk99-ContourPaintLidar83d59aac2cc7_97_P.utoc', b'\x00/Game/Contour/ContourLidar83d59aac2cc7\x00')
+        self.put('~mods/zz_acrxs_s_acrxsptfafe_P.utoc', b'\x00DT_PacenoteAcrXsPtFafeForward\x00')
+        ids = ['ContourLidar83d59aac2cc7FullForward', 'ContourLidar50fc9107d53dFullForward', 'AcrXsPtFafeFullForward']
+        packs = cm.stage_packs(self.game, ids)
+        self.assertEqual(cm.stages_in_game({'stages': [{'stageId': i} for i in ids]}, packs), [ids[0], ids[2]])
 
     def test_where_each_stands(self):
         man = cm.manifest(SANDO)

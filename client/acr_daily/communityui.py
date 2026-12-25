@@ -88,12 +88,13 @@ BADGE = {'installed': (_('INSTALLED'), '#30D158'), 'update': (_('UPDATE'), '#1F6
 # London or WRC Generations shown (stageswitch.py): the names its buttons say
 SWITCH_NAMES = {'acrdaily': 'London', 'lousa': 'Lousã', 'wrcg': 'WRC Generations', 'sando': 'Sando Rally'}
 # ...and the starts of their Rally Weekend calendars' and stages' names (Sando's have no calendars: Free Practice)
-SET_NAMES = {'acrdaily': ('AcrXsLn',), 'lousa': ('AcrXsPt',), 'wrcg': ('Wrcg',), 'sando': ('Sando',),
+SET_NAMES = {'acrdaily': ('AcrXsLn',), 'lousa': ('AcrXsPtLousa', 'AcrXsPtWeekend'), 'wrcg': ('Wrcg',), 'sando': ('Sando',),
              'palahi': ('WrcgTossa', 'WrcgCostaBrava'), 'albert': ('WrcgTossa', 'WrcgCostaBrava', 'Semetin'),
              'neyte': ('FrencqWidehem', 'CamiersLongvilliers', 'BernieullesRollez', 'VerlincthunHalinghen', 'VerchocqErgny',
                        'CoteOpale'),
              'janvi': ('Fafe', 'Bassacutena', 'Bessenay', 'Ouninpohja', 'JAnVi'), 'crequy': ('Crequy', 'Touquet'),
-             'balti': ('RSFafeFade', 'RSOuninpohjaFade', 'BaltiRacing'), 'laukaa': ('RsgLaukaa', 'Finland')}
+             'balti': ('RSFafeFade', 'RSOuninpohjaFade', 'BaltiRacing'), 'laukaa': ('RsgLaukaa', 'Finland'),
+             'contour': ('ContourLidar', 'ContourCommunityStages'), 'pftrack': ('AcrXsPtFafe', 'PortugalFafe')}
 # settings: the game build each set's stage list was made for, and the sets hidden since an update (_check_stale)
 STALE_BUILDS, STALE_SETS = 'stageSetBuilds', 'stageSetStale'
 CLOSE_GAME = _('Close Assetto Corsa Rally first: it keeps its packages open while it runs.')

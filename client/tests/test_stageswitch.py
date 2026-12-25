@@ -193,6 +193,19 @@ class OwnNames(unittest.TestCase):
         self.assertEqual(sw._group_of('zz_acrxs_s_acrxsuzuschool_P.utoc'), 'uzuschool')
         self.assertEqual(sw._group_of('zz_acrxs_tc_acrxsvt99_P.utoc'), 'tcacr')
 
+    def test_fafe_by_pf_track_creator_is_neither_londons_nor_lousas(self):
+        # (25 Dec 2026: a kit like Lousã's; its own installer numbers its list _100_P)
+        for f in ('zz_acrxs_fafe_registry_P.utoc', 'zz_acrxs_fafe_registry_100_P.utoc', 'zz_acrxs_s_acrxsptfafe_P.ucas'):
+            self.assertEqual(sw._group_of(f), 'pftrack', f)
+        for f in ('zz_acrxs_lousa_registry_99_P.utoc', 'zz_acrxs_s_acrxsptlousa_P.ucas'):
+            self.assertEqual(sw._group_of(f), 'lousa', f)
+
+    def test_the_contour_stages_are_not_sandos(self):
+        # (25 Dec 2026: each with a stage list of its own in its Menu container)
+        for f in ('pakchunk99-ContourMenuLidar83d59aac2cc7_1_P.utoc', 'pakchunk99-ContourPaintLidar50fc9107d53d_99_P.ucas'):
+            self.assertEqual(sw._group_of(f), 'contour', f)
+        self.assertNotEqual(sw._group_of('pakchunk99-SandoRegistry_2_P.utoc'), 'contour')
+
     def test_albert_palahis_full_tossa_apart_from_the_demo(self):
         # (24 Dec 2026: the demo has calendars of ours beside it, stagecalendars.PACKS; the full one is in the one list)
         for f in ('tossasantfeliu_P.utoc', 'semetin_30_P.ucas', 'tramosmenu_41_P.pak'):

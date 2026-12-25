@@ -1043,5 +1043,65 @@
    0.5,
    0.6
   ]
+ },
+ "contour-el-habal": {
+  "file": "contour-el-habal.jpg",
+  "title": "El Habal – La Noria by generaljudas (Contour): in-game screenshot from the stage's page",
+  "author": "generaljudas's own picture of their stage, shown with its credit",
+  "licence": "In-game screenshot",
+  "url": "https://generaljudas.github.io/contour-track-painter/",
+  "licence_url": "https://generaljudas.github.io/contour-track-painter/",
+  "focus": [
+   0.55,
+   0.5
+  ]
+ },
+ "contour-panuco": {
+  "file": "contour-panuco.jpg",
+  "title": "Pánuco – Copala by generaljudas (Contour): in-game screenshot from the stage's page",
+  "author": "generaljudas's own picture of their stage, shown with its credit",
+  "licence": "In-game screenshot",
+  "url": "https://generaljudas.github.io/contour-track-painter/",
+  "licence_url": "https://generaljudas.github.io/contour-track-painter/",
+  "focus": [
+   0.5,
+   0.6
+  ]
+ },
+ "contour-kuri-bush": {
+  "file": "contour-kuri-bush.jpg",
+  "title": "Kuri Bush – Desert by generaljudas (Contour): its road and heights, the stage file's own picture",
+  "author": "generaljudas's own picture of their stage, shown with its credit",
+  "licence": "Stage picture",
+  "url": "https://generaljudas.github.io/contour-track-painter/",
+  "licence_url": "https://generaljudas.github.io/contour-track-painter/",
+  "focus": [
+   0.5,
+   0.4
+  ]
+ },
+ "contour-free-draw-hairpin": {
+  "file": "contour-free-draw-hairpin.jpg",
+  "title": "Free Draw Hairpin Test by generaljudas (Contour): its road, the stage file's own picture",
+  "author": "generaljudas's own picture of their stage, shown with its credit",
+  "licence": "Stage picture",
+  "url": "https://generaljudas.github.io/contour-track-painter/",
+  "licence_url": "https://generaljudas.github.io/contour-track-painter/",
+  "focus": [
+   0.5,
+   0.45
+  ]
+ },
+ "pf-fafe": {
+  "file": "pf-fafe.jpg",
+  "title": "Fafe by PF track creator: the hills and wind turbines, the stage file's own picture",
+  "author": "PF track creator's own picture of their stage, shown with its credit",
+  "licence": "Stage picture",
+  "url": "https://www.youtube.com/@PF_track_creator",
+  "licence_url": "https://www.youtube.com/@PF_track_creator",
+  "focus": [
+   0.5,
+   0.5
+  ]
  }
 }

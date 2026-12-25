@@ -597,6 +597,28 @@ class Built(unittest.TestCase):
         cal = {r['Name'] for r in sl._rows(self.written['DT_RallyWeekendCalendarPreset.uasset'])}
         self.assertTrue({'WrcgCostaBravaRallyWeekendShort', 'SemetinRallyWeekendShort'} <= cal)
 
+    def test_the_contour_stages_and_fafe_in_one_list_with_calendars_of_their_places(self):
+        # (25 Dec 2026: generaljudas' stages, each with a stage list of its own, all in one place; PF track creator's Fafe,
+        # whose id has Lousã's code and whose place is its own)
+        from acr_daily import rallyweekend as rw
+        a, b = 'ContourLidar83d59aac2cc7', 'ContourLidar50fc9107d53d'
+        run = self._only([('pakchunk99-ContourMenuLidar%s_1_P' % i[12:], [TRACKS],
+                           [track(i, 'ContourCommunityStages', i + 'FullForward', ('FreePractice',))]) for i in (a, b)] + [
+                          ('zz_acrxs_fafe_registry_P', [TRACKS],
+                           [track('AcrXsPtFafe', 'PortugalFafe', 'AcrXsPtFafeFullForward', ('FreePractice',))])])
+        self.assertIsNone(rw.location_preset('AcrXsPtFafeFullForward'))         # (never Lousã's calendar)
+        self.assertEqual(sorted(sl.sets(self.game)), ['contour', 'pftrack'])
+        self.assertTrue(sl.needed(self.game))
+        sl.build(self.game, self.tool, run=run)
+        rows = {r['Name']: r for r in sl._rows(self.written['DT_Tracks.uasset'])}
+        self.assertEqual([types(rows[n]) for n in (a, b, 'AcrXsPtFafe')], [['FreePractice', 'Rally']] * 3)
+        for i in (a, b):
+            self.assertEqual(rw.location_preset(i + 'FullForward'), 'ContourCommunityStagesWeekendShort')
+        self.assertEqual(rw.location_preset('AcrXsPtFafeFullForward'), 'PortugalFafeWeekendShort')
+        self.assertEqual(rw.location_preset('AcrXsPtLousaFullForward'), 'AcrXsPtWeekendShort')
+        cal = {r['Name'] for r in sl._rows(self.written['DT_RallyWeekendCalendarPreset.uasset'])}
+        self.assertTrue({'ContourCommunityStagesWeekendLong', 'PortugalFafeWeekendShort'} <= cal)
+
     def test_two_stages_of_one_maker_bring_their_data_layers_both(self):
         # (22 Dec 2026, Balti Racing's Fafe and Ouninpohja: a stage's start, finish and marshals are in the data layers its
         # variants name; the game loads one copy of the table)

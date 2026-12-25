@@ -871,7 +871,7 @@ ROADS = (('MonteCarloS1Bollene', 'turini', 'montecarlo'), ('MonteCarloS2Sisteron
          ('GreeceS3Elatia', 'elatia', 'greece'), ('GreeceS4Loutraki', 'loutraki', 'greece'),
          ('WelesS3HafrenNorth', 'hafren_n', 'wales'), ('WelesS4HafrenSouth', 'hafren_s', 'wales'),
          ('SwedenS1Vargasen', 'vargasen', 'sweden'), ('SwedenS3Fredriksberg', 'fredriksberg', 'sweden'),
-         ('AcrXsLn', 'london', 'london'), ('AcrXsPtLousa', 'lousa', 'portugal'), ('AcrXsThi04', 'thierache', 'thierache'),
+         ('AcrXsLn', 'london', 'london'), ('AcrXsPtLousa', 'lousa', 'portugal'), ('AcrXsPtFafe', None, 'portugal'), ('AcrXsThi04', 'thierache', 'thierache'),
          ('AcrXsThi05', 'erables', 'thierache'), ('AcrXsThi06', 'erables', 'thierache'), ('SandoChl', 'chile', 'chile'),
          ('WrcgEs', 'catalunya', 'spain'), ('WrcgFr', 'corsica', 'corsica'), ('WrcgGr', 'greece_wrc', 'greece'),
          ('WrcgIt', None, 'italy'), ('WrcgKe', 'kenya', 'kenya'), ('WrcgMx', 'mexico', 'mexico'),

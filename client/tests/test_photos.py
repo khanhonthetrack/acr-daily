@@ -36,8 +36,14 @@ MAKER_SHOTS = {'balti-fafe': ('Balti Racing', 'https://www.patreon.com/cw/BaltiR
                'acrp-jaszkowa': ('Marcin Steblej', 'https://mega.nz/file/uaohVQwJ#4jydgrGb1sed2VfthU6tHqUMxV_xHrCJRPt3dnVDHp0'),
                'acrp-spalona': ('Marcin Steblej', 'https://mega.nz/file/jCZUSJzB#cCuduT3xBXamWZSdBbZuTwpaF1fQfA_KiUGJZXMnqgc'),
                'acrp-spalona-1983': ('Marcin Steblej', 'https://mega.nz/file/TK5lwb7Q#bDdpE74zMjHXTT0ihf1vZ5OwFN0XA3xpMv3_k0ePTMc'),
+               'contour-el-habal': ('generaljudas', 'https://generaljudas.github.io/contour-track-painter/'),
+               'contour-panuco': ('generaljudas', 'https://generaljudas.github.io/contour-track-painter/'),
+               'contour-kuri-bush': ('generaljudas', 'https://generaljudas.github.io/contour-track-painter/'),
+               'contour-free-draw-hairpin': ('generaljudas', 'https://generaljudas.github.io/contour-track-painter/'),
+               'pf-fafe': ('PF track creator', 'https://www.youtube.com/@PF_track_creator'),
                'x7r1-puma-rally1': ('X7R1', 'https://www.patreon.com/X7R1/posts/ford-puma-rally1-179073256')}
 PARTS += tuple(MAKER_SHOTS)
+STAGE_PICTURES = ('acrp-goworow-gravel', 'contour-kuri-bush', 'contour-free-draw-hairpin', 'pf-fafe')   # (the stage file's own)
 PARTS += ('jjsimlab-evo8',)             # (JJ SimLab's car, shot in the game, 17 Dec 2026)
 PARTS += ('school-uzu',)                # (the school's own menu backdrop, from uzu's package: PRACTICE > SCHOOL, 17 Dec 2026)
 PARTS += ('practice-l',)                # (PRACTICE's tile: a driving school's Polo with its L plates, CC0, 18 Dec 2026)
@@ -76,7 +82,7 @@ class Photos(unittest.TestCase):
                 continue
             if key in MAKER_SHOTS:
                 # (Goworów Gravel's: the stage file's own picture, until it is shot in the game)
-                self.assertEqual((p['licence'], p['url']), ('Stage picture' if key == 'acrp-goworow-gravel' else 'In-game screenshot', MAKER_SHOTS[key][1]))
+                self.assertEqual((p['licence'], p['url']), ('Stage picture' if key in STAGE_PICTURES else 'In-game screenshot', MAKER_SHOTS[key][1]))
                 self.assertIn(MAKER_SHOTS[key][0] + "'s", p['author'])
                 continue
             if key == 'school-uzu':              # (no public page yet: its package is shared by link only)
@@ -110,15 +116,20 @@ class Photos(unittest.TestCase):
             js = f.read()
         import re
         ids = set(re.findall(r"stageId: '(\w+)'", js)) - {'SandoChlBioFull', 'SandoChlBioRevFull'}      # (off the list)
+        ids |= {i + 'FullForward' for i in re.findall(r"level: '(\w+)'", js)}                            # (Contour's)
         self.assertGreater(len(ids), 8)
         for i in ids:
             self.assertIn(photos.for_stage(i), photos.meta(), i)
         for place in ('Finland', 'Portugal', 'Costa Brava', 'Costa Brava Rally', 'Thiérache', "Côte d'Opale", 'Côte d’Opale',
-                      'Rallye du Touquet', 'JAnVi Stages', 'London', 'World: Finland', 'World: Portugal', 'Poland'):
+                      'Rallye du Touquet', 'JAnVi Stages', 'London', 'World: Finland', 'World: Portugal', 'Poland',
+                      'Contour Stages', 'Portugal - PEC de Fafe'):
             self.assertIsNotNone(photos.for_rally(place), place)
         # (its own before its place's: two sets in Finland; another stage: its rally's)
         self.assertEqual(photos.for_stage({'stageId': 'RsgLaukaa01R2Forward', 'rally': 'Finland'}), 'lari-laukaa')
         self.assertEqual(photos.for_stage('AcrXsVp53xa7835a88FullForward'), 'acrp-spalona')
+        self.assertEqual(photos.for_stage('AcrXsPtFafeFullForward'), 'pf-fafe')
+        self.assertEqual(photos.for_stage('AcrXsPtLousaFullForward'), 'portugal')
+        self.assertEqual(photos.for_stage('ContourLidar50fc9107d53dFullForward'), 'contour-panuco')
         self.assertEqual(photos.for_stage('AcrXsLf27xd53532deFullForward'), 'acrp-goworow-gravel')
         self.assertEqual(photos.for_stage('AcrXsSx31x31acf99cFullForward'), 'acrp-goworow-snow')
         self.assertEqual(photos.for_stage({'stageId': 'RSOuninpohjaFadeCut1Forward', 'rally': 'Finland'}), 'balti-ouninpohja')

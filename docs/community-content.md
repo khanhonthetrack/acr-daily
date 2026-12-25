@@ -20,6 +20,8 @@ DOWNLOADS, in the app's launcher, has tabs for TRACKS, CARS, LIVERIES and SETUPS
 | Ouninpohja (Finland, gravel): fourteen stages, up to 24 km | Balti Racing | Their Patreon (free membership) |
 | Laukaa (Finland, gravel, 18.2 km) | Lari Hoppula | acr.lari.dev |
 | Goworów (Poland, 14.5 km): tarmac, and gravel and snow from app 0.2.27; Spalona (Poland, 26.5 km): gravel, and its 1983 version on tarmac | Marcin Steblej | Their MEGA links |
+| Contour Stages (gravel, desert): El Habal – La Noria 6.2 km, Pánuco – Copala 13.4 km, Kuri Bush – Desert 15.1 km, Free Draw Hairpin Test 1.3 km, from app 0.2.31 | generaljudas | The GitHub releases of their track editor, Contour |
+| PEC de Fafe (Portugal, gravel, 11.1 km), from app 0.2.31 | PF track creator | Their MEGA link: an installer kit, built on your PC |
 
 All of them can be used in rallies, championships, cups, 1V1s, custom events and time trials, which get a Rally
 Weekend set up on them. DRIVE on an event that needs a track you don't have offers to install it. The dailies never use
@@ -40,7 +42,7 @@ installs, and starts it again):
 - **Downloads from the maker's site** are taken from where the maker publishes them. When the site only lets a browser
   download (Patreon, overtake.gg), the app opens the page and then finds the file in your Downloads folder by its size
   and SHA-256.
-- **Kits** (Lousã) are built on the PC with the maker's own script, which reads your game and needs about 15 GB of
+- **Kits** (Lousã, PEC de Fafe) are built on the PC with the maker's own script, which reads your game and needs 15 to 20 GB of
   temporary space while it runs.
 
 - **Stage files** (Goworów, Spalona) are `.tcacr` files: the stage's shape, textures and notes, not the game's packages. The app

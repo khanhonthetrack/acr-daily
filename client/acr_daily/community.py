@@ -1863,7 +1863,8 @@ def stage_packs(game, ids=()):
     paks = os.path.join(game, 'acr', 'Content', 'Paks') if game else ''
     if not paks or not os.path.isdir(paks):
         return {}
-    want = [(i, i.encode()) for i in ids if i]
+    # (a Contour stage's index names its level, ContourLidar<12 hex>, never the stage in the list, ...FullForward)
+    want = [(i, re.sub(r'^(ContourLidar[0-9a-f]{12})Full(?:Forward|Reverse)$', r'\1', i).encode()) for i in ids if i]
     out = {}
     for dirpath, dirs, names in os.walk(paks):
         if dirpath[len(paks):].count(os.sep) >= 3:

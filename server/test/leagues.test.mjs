@@ -464,7 +464,7 @@ test('the overtake.gg stages in events too (14 Dec 2026), each place with the fi
   // the first app each needs: the item's own (the old tracks keep 0.2.8), the newest of an event's
   assert.equal(eventAppOf(itemOfStage('AcrXsThi04FullForward')), '0.2.8');
   assert.equal(eventAppOf(itemOfStage('CrequyFullForward')), '0.2.16');
-  assert.equal(COMMUNITY_EVENTS_NEWEST, '0.2.29');      // (SKNN's RP24 Szuter, 24 Dec 2026: its Rally Weekend from 0.2.29)
+  assert.equal(COMMUNITY_EVENTS_NEWEST, '0.2.31');      // (the Contour stages and PEC de Fafe, 25 Dec 2026: from 0.2.31)
   assert.equal(communityAppFor(['Wales Afon Bidno'], routes), null);
   assert.equal(communityAppFor(['Wales Afon Bidno', 'Thiérache S1'], routes), '0.2.8');
   assert.equal(communityAppFor(['Thiérache S1', 'JAnVi Stages Fafe'], routes), '0.2.16');

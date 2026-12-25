@@ -483,6 +483,12 @@ export const GEO_FITS = {
   "World: Finland Short 4 Reverse": {"lat": 61.7842944, "lon": 25.0112003, "rotDeg": 179.99, "mirror": "x", "medianM": 3.8, "p90M": 7.9, "ok": true},
   // ... and Lari Hoppula's Laukaa
   "Finland Laukaa": {"lat": 62.3794193, "lon": 25.979937, "rotDeg": 180.88, "mirror": "x", "medianM": 3.2, "p90M": 7.5, "ok": true},
+  // ... and generaljudas' Kuri Bush (Contour, 25 Dec 2026), on Otago's real road. (Its maker's other three
+  // aren't on the map: El Habal and Pánuco are Welsh forest roads scaled and changed, 18 m and more off, and the Hairpin Test is drawn by hand)
+  "Contour Stages Kuri Bush - Deser": {"lat": -45.9865344, "lon": 170.230679, "rotDeg": 326.9, "mirror": "x", "medianM": 2.5, "p90M": 8.2, "ok": true},
+  // PF track creator's Fafe (25 Dec 2026): not fitted, worked out: the kit's own map grid (EPSG:3763) and where its builder puts
+  // it (tools/gamefiles/kit_routes.py); Lousã done the same way comes within 1.1 m of its fit above
+  "Portugal - PEC de Fafe Fafe": {"lat": 41.4789952, "lon": -8.080551, "rotDeg": 155.0, "mirror": "x", "medianM": 1.0, "p90M": 1.0, "ok": true},
   // ... and Marcin Steblej's in Poland (tools/gamefiles/tcacr_routes.py, geo/fit_line.py)
   "Goworów Goworów": {"lat": 50.1486999, "lon": 16.7446485, "rotDeg": 122.98, "mirror": "x", "medianM": 1.6, "p90M": 2.4, "ok": true},
   "Goworów Gravel Goworów Gravel": {"lat": 50.1486999, "lon": 16.7446485, "rotDeg": 122.98, "mirror": "x", "medianM": 1.6, "p90M": 2.4, "ok": true},   // (the same road, on gravel)

@@ -121,6 +121,9 @@ WRCG_LOCATIONS = {'Es': 'WrcgSpain', 'Fr': 'WrcgFrance', 'Gr': 'WrcgGreece', 'It
 # and one or two small letters: Ln, Pt, Thi), with its own calendars (AcrXsLnWeekendShort, AcrXsThiWeekendShort...).
 # (Wales' calendar with London in it crashed the game at the tyre allocation, 18 Nov 2026: London is its own level.)
 ACRXS_RE = re.compile(r'^AcrXs([A-Z][a-z]{1,2})(?=[A-Z0-9])[A-Za-z0-9]*$')
+# (PF track creator's Fafe has Lousã's code, Pt, but a location of its own, PortugalFafe, whose calendars the one stage
+# list makes: stagelist.OPEN and LOCATIONS below, 25 Dec 2026)
+OWN_PLACE = ('AcrXsPtFafe',)
 
 
 # A stage ACR Remixer made (SG418302L6000ElatiaFullForward, remix.py) is listed under the
@@ -139,7 +142,7 @@ def location_preset(stage_id):
     m = REMIX_RE.match(s)
     if m:
         return PRESETS[REMIX_LOCATIONS[m.group(1)]]
-    m = ACRXS_RE.match(s)
+    m = None if s.startswith(OWN_PLACE) else ACRXS_RE.match(s)
     if m:
         return 'AcrXs%sWeekendShort' % m.group(1)
     m = saveslot.STAGE_RE.match(s.encode('ascii', 'replace'))

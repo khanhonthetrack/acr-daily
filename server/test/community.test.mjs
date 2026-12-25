@@ -144,10 +144,11 @@ test('other tools\' stages: Lousã to an app that installs it (0.1.6 on), WRC Ge
   assert.deepEqual(ids(catalog('')), ['acrdaily-london']);                      // (an app that doesn't say its version)
   assert.deepEqual(ids(catalog('', { app: '0.1.5' })), ['acrdaily-london']);
   const testIds = ids(catalog('', { test: true }));
-  assert.deepEqual(testIds.slice(0, 16), ['acrdaily-london', 'hattori-lousa', 'oxmod-thierache-s1', 'oxmod-chemin-erables',
+  assert.deepEqual(testIds.slice(0, 21), ['acrdaily-london', 'hattori-lousa', 'oxmod-thierache-s1', 'oxmod-chemin-erables',
     'palahi-tossa-full', 'palahi-semetin', 'neyte-rallye-du-touquet', 'seby31-crequy',
-    'acrp-goworow', 'acrp-spalona', 'acrp-spalona-1983', 'acrp-goworow-gravel', 'acrp-goworow-snow', 'acrp-jaszkowa', 'sknn-rp24-szuter', 'wrcg-es-ss1']);
-  assert.equal(testIds.length, 37);
+    'acrp-goworow', 'acrp-spalona', 'acrp-spalona-1983', 'acrp-goworow-gravel', 'acrp-goworow-snow', 'acrp-jaszkowa', 'sknn-rp24-szuter',
+    'contour-el-habal', 'contour-panuco', 'contour-kuri-bush', 'contour-free-draw-hairpin', 'pf-fafe', 'wrcg-es-ss1']);
+  assert.equal(testIds.length, 42);
   for (const app of ['0.1.6', '0.1.7', '0.2.0']) {
     assert.deepEqual(ids(catalog('', { app })), ['acrdaily-london', 'hattori-lousa']);
   }
@@ -395,4 +396,49 @@ test("SKNN's RP24 Szuter (24 Dec 2026): a zip on Google Drive, found in the down
   assert.equal(own.eventsApp, '0.2.29');
   assert.ok(COMMUNITY_EVENT_GROUPS.includes('sknn'));
   assert.doesNotMatch(it.description, /Free Practice/);
+});
+
+test("generaljudas' Contour stages (25 Dec 2026): zips from their GitHub, one in two parts, every file checked", () => {
+  const items = (app) => catalog('', { app }).categories[0].items.filter((x) => x.group === 'contour');
+  assert.deepEqual(items('0.2.30'), [], 'an app that takes their lists for Sando\'s');
+  const its = items('0.2.31');
+  assert.deepEqual(its.map((x) => x.id), ['contour-el-habal', 'contour-panuco', 'contour-kuri-bush', 'contour-free-draw-hairpin']);
+  for (const it of its) {
+    const z = it.package.zip;
+    assert.ok(z.url.startsWith('https://github.com/generaljudas/contour-track-painter/releases/download/christmas-rally-r2/'));
+    assert.match(z.sha256, /^[0-9a-f]{64}$/);
+    // (GitHub takes 2 GB a file: a bigger zip comes in parts that make it up)
+    assert.equal(!!z.parts, z.size > 2 ** 31, it.id);
+    if (z.parts) assert.equal(z.parts.reduce((a, p) => a + p.size, 0), z.size);
+    assert.ok(it.package.files.length >= 9);
+    for (const f of it.package.files) {
+      assert.match(f.name, /^pakchunk99-Contour(LidarWorld|PaintLidar|MenuLidar|EventCard)[0-9a-f]+_\d+_P\.(pak|ucas|utoc)$/);
+      assert.match(f.sha256, /^[0-9a-f]{64}$/);
+      assert.ok(f.size > 0 && f.from.endsWith('/' + f.name));
+    }
+    assert.match(it.stages[0].stageId, /^ContourLidar[0-9a-f]{12}FullForward$/);
+    assert.equal(itemOfStage(it.stages[0].stageId).id, it.id);
+    assert.match(it.credits, /^By generaljudas/);
+    assert.match(it.terms, /offline only/);                      // (what its maker asks)
+    assert.ok(!('level' in it) && !('eventsApp' in it));
+  }
+  const all = its.flatMap((x) => x.package.files.map((f) => f.name));
+  assert.equal(new Set(all).size, all.length, 'no two put a file of one name in ~mods');
+  assert.ok(COMMUNITY_EVENT_GROUPS.includes('contour'));
+});
+
+test("PF track creator's Fafe (25 Dec 2026): a kit on MEGA, found in the downloads, built on the player's PC", () => {
+  const find = (app) => catalog('', { app }).categories[0].items.find((x) => x.id === 'pf-fafe');
+  assert.equal(find('0.2.30'), undefined, 'an app that takes its zz_acrxs_ files for London\'s and Lousã\'s calendars for its');
+  const it = find('0.2.31'), p = it.package;
+  assert.deepEqual([it.name, it.author, it.group, it.location], ['PEC de Fafe', 'PF track creator', 'pftrack', 'Portugal']);
+  assert.ok(p.zip.page.startsWith('https://mega.nz/file/') && !p.zip.url, 'opened in the browser');
+  assert.match(p.zip.sha256, /^[0-9a-f]{64}$/);
+  assert.equal(p.kit.registry.name, 'zz_acrxs_fafe_registry_P');
+  assert.deepEqual(p.files.map((f) => f.name), ['zz_acrxs_fafe_registry_P', 'zz_acrxs_s_acrxsptfafe_P']
+    .flatMap((s) => ['pak', 'ucas', 'utoc'].map((x) => `${s}.${x}`)));
+  assert.equal(itemOfStage('AcrXsPtFafeFullForward').id, 'pf-fafe');
+  assert.equal(itemOfStage('AcrXsPtLousaFullForward').id, 'hattori-lousa');
+  assert.match(it.credits, /PF track creator.*Direção-Geral do Território/s);
+  assert.ok(COMMUNITY_EVENT_GROUPS.includes('pftrack'));
 });

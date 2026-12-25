@@ -948,6 +948,153 @@ const PALAHI_SEMETIN = albert({
   ['utoc', 510841, '6b7a4f03fea395735322e22ca6e1cf13443b293106cd8ef98148e1f64aee6200'],
 ]);
 
+// generaljudas' Contour Community Stages (25 Dec 2026, the user: "integrate 4 stages from here, do the usual job"): four gravel
+// stages for their Christmas Rally, each a .zip on the GitHub releases of their track editor, from their own address and
+// checked by SHA-256. Each brings a stage list naming only itself, all four under one place, "Contour Stages": the app's one
+// list puts them together (client stagelist.OPEN 'contour', UNION) and gives the place its Rally Weekend. Kuri Bush is over
+// GitHub's 2 GB a file: two parts, which the app joins (zip.parts, next to zip.url). Another build of a stage may have
+// the same name in the game (their page): the SHA-256 tells them apart, so a new release needs its own here.
+const CONTOUR_APP = '0.2.31';                  // (the first app that knows the set: stageswitch.GROUPS, stagelist.OPEN)
+const CONTOUR_PAGE = 'https://generaljudas.github.io/contour-track-painter/';
+const CONTOUR_RELEASE = 'https://github.com/generaljudas/contour-track-painter/releases/download/christmas-rally-r2/';
+const CONTOUR_PAK = '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd';
+const contour = (it, menu, credits, zip, folder, containers) => ({
+  kind: 'track',
+  minApp: CONTOUR_APP,
+  eventsApp: CONTOUR_APP,
+  author: 'generaljudas',
+  location: 'Contour Stages',
+  surface: 'Gravel',
+  stages: [{ stageId: `${it.level}FullForward`, name: menu }],
+  photo: it.id,
+  image: `https://raw.githubusercontent.com/khanhonthetrack/acr-daily/main/client/acr_daily/photos/${it.id}.jpg`,
+  group: 'contour',
+  tool: 'ACR Daily',
+  terms: 'By generaljudas, downloaded from their GitHub, never hosted here. Its maker asks: offline only, and take the '
+    + 'stages out before online play, official events or leaderboard attempts in the game. ' + UNOFFICIAL,
+  credits: 'By generaljudas, made with Contour (generaljudas.github.io/contour-track-painter), downloaded from their GitHub. '
+    + credits + 'Dunes: USGS 3DEP. The host level, trees and props are the game\'s own, from your copy of it.',
+  support: { name: 'Contour', url: CONTOUR_PAGE },
+  page: CONTOUR_PAGE,
+  package: {
+    version: 'R2', acrBuild: '26756580',
+    zip: { ...zip, url: CONTOUR_RELEASE + zip.name, page: CONTOUR_PAGE },
+    files: containers.flatMap(([stem, ucas, ucasSha, utoc, utocSha]) => [['pak', 347, CONTOUR_PAK], ['ucas', ucas, ucasSha], ['utoc', utoc, utocSha]]
+      .map(([x, size, sha256]) => ({ name: `${stem}.${x}`, from: `${folder}/${stem}.${x}`, size, sha256 }))),
+    // (Sando's tools, unless on the PC already: the app makes its one stage list with them)
+    tools: STAGE_EXPORTER.base.download,
+  },
+  ...(({ level, ...rest }) => rest)(it),
+});
+const OSM_ROADS = 'Road guide (c) OpenStreetMap contributors (ODbL). ';
+const WALES_LIDAR = 'Terrain: Welsh Government LiDAR via DataMapWales, public sector information under the Open Government Licence v3.0. ';
+const CONTOUR_ITEMS = [
+  contour({
+    id: 'contour-el-habal', level: 'ContourLidar83d59aac2cc7',
+    name: 'El Habal – La Noria',
+    subtitle: 'generaljudas · 6.2 km · gravel · desert',
+    description: 'A desert climb, 170 m up between scrub and dunes. After the last right, 160 m flat out to the finish, then room to slow down. In the game it is under Contour Stages. 1.6 GB to download, 2.9 GB in the game.',
+  }, 'El Habal – La Noria', OSM_ROADS + WALES_LIDAR, { name: 'El-Habal-Forward-R2.zip', size: 1550589950,
+    sha256: 'bcedd07d57c5d5a2161c417d9e9a40c1a67c684dd929b542ebe162715484021c' }, 'Contour El Habal', [
+    ['pakchunk99-ContourLidarWorld83d59aac2cc75e2b529d_9_P', 297077552, '007d4a8719682a2b0f995026a83b1415dd78f91797e245f064f0c061700d478a',
+      71936, '06decd978253d5b5932aae71a8ac0d2207d7358bf0e84e624f141a010f13308e'],
+    ['pakchunk99-ContourPaintLidar83d59aac2cc7_97_P', 2616594768, '2e62fee6a8b52940c1000d3588d0b257eee49152a13483989959cde6c33deadb',
+      2335684, 'c054384f71e9858767a9aaed1499a85bbcd8ba18ea293dc7a7c75dcf81027fa2'],
+    ['pakchunk99-ContourMenuLidar83d59aac2cc7_1_P', 70272, '6be37f3b3843e1cef61034f6e347d759ffe4b49b413f9be07606ecad2b9cd68f',
+      1080, '6d8f499e0194a2f0a4e30f4b209a019931622fbf972439a77a1e475d47dcc816'],
+  ]),
+  contour({
+    id: 'contour-panuco', level: 'ContourLidar50fc9107d53d',
+    name: 'Pánuco – Copala',
+    subtitle: 'generaljudas · 13.4 km · gravel · desert',
+    description: 'A long desert road of banked turns that ends 151 m lower than it starts, and one last hairpin. In the game it is under Contour Stages. 1.7 GB to download, 3.3 GB in the game.',
+  }, 'Pánuco – Copala', OSM_ROADS + WALES_LIDAR, { name: 'Panuco-Forward-R2.zip', size: 1684962200,
+    sha256: 'fda0ca96a19e8d069c82a432879aafb232975f96000abcfd2ae45fb0ef838194' }, 'Contour Panuco Forward', [
+    ['pakchunk99-ContourLidarWorld50fc9107d53dde94e7bd_9_P', 320369712, '9e9293b715f15487e56f6a1cd1216d30786768de7f6be53aefab8201abeac950',
+      76208, 'd5df2046cdf40b452a03e952e59a402c7b67f1ac2a21f3f31d76ed0c0826c09f'],
+    ['pakchunk99-ContourPaintLidar50fc9107d53d_99_P', 2930068192, 'da7c91fe7c0118ac0ca2bbeb62a6c549ad86273471281a8d4c69d0e0e23fa427',
+      2466520, '74ebb4e69e5da2d382953488b37b53f34ab4f8ac6a7113713b249708b13277e1'],
+    ['pakchunk99-ContourMenuLidar50fc9107d53d_1_P', 70256, 'b29a4c1511f03ccec741cb99dd48cf9be13c33b6c947e7af7d7173bb0772f7c1',
+      1080, '700d9a22a11d94181b12cbc7d3109cfcc1fd52f5be1e8abeed26960bcec4ac23'],
+  ]),
+  contour({
+    id: 'contour-kuri-bush', level: 'ContourLidar7d9337491888',
+    name: 'Kuri Bush – Desert',
+    subtitle: 'generaljudas · 15.1 km · gravel · desert',
+    description: "Otago's Kuri Bush Road in New Zealand, turned into a desert: the longest of the Contour stages. In the game it is under Contour Stages, as Kuri Bush - Desert R1. 2.7 GB to download, 5 GB in the game.",
+  }, 'Kuri Bush - Desert R1', OSM_ROADS + 'Terrain: LiDAR 1 m DEM, Toitū Te Whenua Land Information New Zealand (CC BY 4.0), changed. ',
+  { name: 'Kuri-Bush-R2.zip', size: 2662178225, sha256: '5e7a338fbf2459ed798bbe6b27aff9c5aa591136cf90d61641cc13d4fc19243b', parts: [
+    { name: 'Kuri-Bush-R2.zip.001', size: 1342177280, sha256: 'aad12b19230327e9b617ab13ee83abbfd553404a3993ebce8756ae38f4687b65' },
+    { name: 'Kuri-Bush-R2.zip.002', size: 1320000945, sha256: '1b02701c8d682b46d383dddc5d4d8bf501c1c7fcc60be6df959e4d142a869a20' },
+  ] }, 'Contour Kuri Bush', [
+    ['pakchunk99-ContourLidarWorld7d933749188892a21444_9_P', 337982272, '00a5ee53b967de739f676344b2596208ccd5cff3afaec393af47a972ac6bc968',
+      79424, '792f21cd03448f35555b495795adb51fa767541d39567206fa7767d2edfc0e11'],
+    ['pakchunk99-ContourPaintLidar7d9337491888_86_P', 4567475616, 'd104cb712eef0a3531e0412626930623a1ea0671c88978607a642f0d1834ec3c',
+      4269385, '9069ee5d6a10b8b99cf798eb5141ffaf90c0e575ef9f3e0d4f5412f403cc0000'],
+    ['pakchunk99-ContourEventCard7d9337491888_1_P', 66355840, '8bbd5c823a8a48478f7975bb309e9c114cbc8df8121dbd0c5d45459935c24270',
+      12610, 'b8626958807b96c545019fe5b5b76cbcdb4471129c8138703c367e4537b35432'],
+    ['pakchunk99-ContourMenuLidar7d9337491888_1_P', 70208, '82f41de8a39c0701dced2571f738f2e347e6cbb04c35becc1444b4de409cf3e3',
+      1080, '359847fd8278ef192a64ac47ccab899d70237489855ed36a0b4ac2857d22027c'],
+  ]),
+  contour({
+    id: 'contour-free-draw-hairpin', level: 'ContourLidarebbcea16b100',
+    name: 'Free Draw Hairpin Test',
+    subtitle: 'generaljudas · 1.3 km · gravel · desert · test stage',
+    description: 'A short test stage drawn by hand: linked bends 156 m down the hill, with one tight, banked hairpin. In the game it is under Contour Stages. 0.4 GB to download, 0.9 GB in the game.',
+  }, 'Free Draw Hairpin Test', '', { name: 'Free-Draw-Hairpin-R2.zip', size: 417236929,
+    sha256: 'd24e5aa10b4397fc379cb2e31dd02dafdc1dd3d25accc12ff8e17b6d8d6d834a' }, 'Contour Free Draw Hairpin', [
+    ['pakchunk99-ContourLidarWorldebbcea16b100cfcf57e4_9_P', 279270096, 'a5195f258a9c62c47d35e038144b27f350e5a3a038f6514cd19bc81e1e2462fb',
+      68672, '328ccd31dd8a18319fffea551e3505c909a0f95a6056bd6341be59519bdc0b76'],
+    ['pakchunk99-ContourPaintLidarebbcea16b100_97_P', 536501088, 'b2107f48e746a8e884076fc16b16de208afed97510529f5f50944e4d6c5dd533',
+      382210, 'dbe97bf9539442f61de07f11cbdc43d643dba2a9713519b1286d0b267a500080'],
+    ['pakchunk99-ContourEventCardebbcea16b100_1_P', 66355840, '818b58eb7261f8915e7009a9d22603527cddd8d13fe339e7cc3bd25ab9c295b4',
+      12610, '60f4703bc6816441eb73c9bd3e54fd2dc566d4bf59b0f14e2eee93fe887b3868'],
+    ['pakchunk99-ContourMenuLidarebbcea16b100_1_P', 70208, '2e27dcd37832d6ed0697f3e01c25cecd94b77b2140094f886edd0c19fa93a01a',
+      1080, '215d33abe2026fb3e0bff5367bf584d74a43d6e4c5762b974656c0396403f5cd'],
+  ]),
+];
+
+// PF track creator's Fafe (25 Dec 2026, the user: "also integrate this"), free as a Christmas present: an installer kit of the
+// same kind as Hattori Rally's Lousã (it builds the stage on the player's PC from their own game: client community.build_kit),
+// on MEGA, which downloads in the browser only: INSTALL opens the page and the app finds the zip. Called PEC de Fafe here, as
+// the game's menu says, next to Balti Racing's Fafe. Never hosted here.
+const PF_MEGA = 'https://mega.nz/file/ZXASVZaR#udQ2qkq9s3rLxdP3BGdeVl8G-lLrbSvzclAN-FFHUrI';
+const PF_FAFE = {
+  id: 'pf-fafe',
+  kind: 'track',
+  minApp: CONTOUR_APP,                         // (stageswitch.GROUPS, stagelist.OPEN, rallyweekend.OWN_PLACE: the same 0.2.31)
+  eventsApp: CONTOUR_APP,
+  name: 'PEC de Fafe',
+  subtitle: 'PF track creator · 11.1 km · gravel · Portugal',
+  description: "Rally de Portugal's Fafe as driven in 2026 (SS21 and SS23, the Wolf Power Stage), made from Portugal's lidar terrain. INSTALL opens its MEGA page: download it there, and the app builds the stage on your PC in 5 to 15 minutes. About 20 GB free on the game's drive while it builds, 1 GB after.",
+  author: 'PF track creator',
+  location: 'Portugal',
+  surface: 'Gravel',
+  stages: [{ stageId: 'AcrXsPtFafeFullForward', name: 'Fafe' }],
+  photo: 'pf-fafe',
+  image: 'https://raw.githubusercontent.com/khanhonthetrack/acr-daily/main/client/acr_daily/photos/pf-fafe.jpg',
+  group: 'pftrack',
+  tool: 'ACR Daily',
+  terms: 'By PF track creator, downloaded from their MEGA, never hosted here. Share the download, never the stage files it builds '
+    + 'in your game. ' + UNOFFICIAL,
+  credits: 'By PF track creator (ko-fi.com/pftrackcreator, YouTube @PF_track_creator), downloaded from their MEGA. Built with ACR '
+    + 'Extra Stages (cherrymcgerry), CUE4Parse (FabianFG) and retoc (Truman Kilen and Archengius). Terrain: Direção-Geral do '
+    + 'Território, Portugal (CC BY 4.0); route after rally-maps.com. The host level, trees, rocks, road and ground are the game\'s '
+    + 'own, from your copy of it.',
+  support: { name: 'Ko-fi', url: 'https://ko-fi.com/pftrackcreator' },
+  page: PF_MEGA,
+  package: {
+    version: '1',
+    zip: { name: 'Fafe - Assetto Corsa Rally.zip', size: 335268658, sha256: 'c0ce18937ae7943eb12b1d616ad88cf20cc9f22967f88c689cdd6ffab8c74e21',
+      page: PF_MEGA },
+    kit: { format: 1, script: 'Fafe-installer/install.ps1', dist: 'kit/work/acr/additive/dist',
+      registry: { from: 'kit/work/acr/additive/mod-registry', name: 'zz_acrxs_fafe_registry_P', tool: 'kit/work/bin/bin/retoc.exe' } },
+    files: ['zz_acrxs_fafe_registry_P', 'zz_acrxs_s_acrxsptfafe_P'].flatMap((stem) => ['pak', 'ucas', 'utoc'].map((x) => ({ name: `${stem}.${x}` }))),
+    // (Sando's tools, unless on the PC already: the app makes its one stage list with them)
+    tools: STAGE_EXPORTER.base.download,
+  },
+};
+
 // Marcin Steblej's stages in Poland (22 Dec 2026, the user: "add them to the installer ... with pictures and credit"), shared
 // as .tcacr files (TreCorsa's, a zip with the stage in the open acrxs/stage-ir format) in a .rar on MEGA. MEGA downloads in
 // the browser only: INSTALL opens the page, the app finds the .rar, and makes the stage on the player's PC from it and their
@@ -1143,6 +1290,8 @@ export const COMMUNITY = [
       LARI_LAUKAA,
       ...STEBLEJ_ITEMS,
       SKNN_SZUTER,
+      ...CONTOUR_ITEMS,
+      PF_FAFE,
       SANDO_CHILE_BIOBIO,
       ...WRCG_ITEMS,
     ],

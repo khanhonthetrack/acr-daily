@@ -75,6 +75,14 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.2.31', date: '2026-12-26', title: N_("Five new stages: PEC de Fafe and four in the Contour desert"), photo: 'pf-fafe',
+    changes: [
+      NEW(N_("DOWNLOADS › TRACKS: PEC de Fafe by PF track creator, 11 km of Rally de Portugal gravel, built on your PC. Also for Rally Weekend and events.")),
+      NEW(N_("DOWNLOADS › TRACKS: four Contour stages by generaljudas, desert gravel from 1.3 to 15 km. Also for Rally Weekend and events.")),
+      FIX(N_("Pressing DRIVE on a licence test whose stage is missing from the game no longer crashes the game.")),
+    ],
+  },
+  {
     version: '0.2.30', date: '2026-12-25', title: N_("Fixes: no more false retirements in events, and times that get sent"), photo: 'leagues',
     changes: [
       FIX(N_("Smoother driving: ACR Daily did needless work in the game on every frame, with ghost cars off too. Still stutters? Use Send diagnostics.")),

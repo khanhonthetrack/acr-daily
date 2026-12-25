@@ -53,6 +53,10 @@ GROUPS = {'acrdaily': (('~mods',), ('zz_acrxs_',)), 'lousa': (('~mods',), ('zz_a
           # (24 Dec 2026: Albert Palahí's full Tossa and Semetín, each with a stage list of its own in it; and the small list his
           # installer adds for the stages of his it finds, which _sando would take for Sando's)
           'albert': (('', '~mods'), ('tossasantfeliu_', 'semetin_', 'tramosmenu_')),
+          # (25 Dec 2026: generaljudas' Contour stages, each with a stage list of its own; by hand in ~mods, as their page says)
+          'contour': (('', '~mods'), ('pakchunk99-contour',)),
+          # (25 Dec 2026: PF track creator's Fafe, a kit like Lousã's: its own names, or its files were London's)
+          'pftrack': (('~mods',), ('zz_acrxs_fafe_', 'zz_acrxs_s_acrxsptfafe_')),
           'wrcg': (('', '~mods'), ('pakchunk99-wrcg',)), 'sando': None}
 _PACENOTE = re.compile(rb'DT_Pacenote([A-Za-z0-9_]{3,60})')
 _STOCK = re.compile(r'^(global|pakchunk\d+(optional)?-windows)\.', re.I)

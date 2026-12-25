@@ -102,7 +102,11 @@ OPEN = {'neyte': 'Stages by Neyte (overtake.gg).', 'crequy': 'Stage by Seby31 (o
         # (24 Dec 2026: SKNN's RP24 Szuter, Free Practice only in its own list: three calendars of its place here)
         'sknn': 'Stage by SKNN (Google Drive).',
         # (24 Dec 2026: Albert Palahí's full Tossa, no calendars in its own list, and Semetín, one of its own)
-        'albert': 'Stages by Albert Palahí (patreon.com/cw/AlbertPalahi).'}
+        'albert': 'Stages by Albert Palahí (patreon.com/cw/AlbertPalahi).',
+        # (25 Dec 2026: generaljudas' four Contour stages, Free Practice only, all under one place, Contour Stages: UNION)
+        'contour': 'Contour Stages by generaljudas (generaljudas.github.io/contour-track-painter).',
+        # (25 Dec 2026: PF track creator's Fafe, a place of its own beside Lousã's: rallyweekend.OWN_PLACE)
+        'pftrack': 'Stage by PF track creator (ko-fi.com/pftrackcreator).'}
 # The list Albert Palahí's own installer adds beside his stages (one of a fixed set, by which of them it found): every row of
 # it is in the stages' own containers, and after a stage is taken out here it still names it, a stage the game hasn't.
 MENU = re.compile(r'^tramosmenu_\d+_P$', re.I)

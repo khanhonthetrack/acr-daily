@@ -58,7 +58,7 @@ def arc(pts):
     for a, b in zip(pts, pts[1:]): c.append(c[-1] + math.hypot(b[0] - a[0], b[1] - a[1]))
     return c
 
-MARKER = re.compile(r'^(BC_EndSequenceTrigger_C|BC_StartSequenceTrigger_C|BC_CompleStartTargetPoint_C|BC_StopMarshalEndSequence_C|BC_StopMarshalStartSequence_C|MarshalEndSequence|MarshalStartSequence|StartTrigger1|Start$|SplineTrigger|PacenoteSetupActor)')
+MARKER = re.compile(r'^(BC_EndSequenceTrigger_C|BC_StartSequenceTrigger_C|BC_CompleStartTargetPoint_C|BC_StopMarshalEndSequence_C|BC_StopMarshalStartSequence_C|MarshalEndSequence|MarshalStartSequence|StartTrigger1|Start$|SplineTrigger|PacenoteSetupActor|RaceSector)')
 
 def scan(env_dir):
     splines, markers = [], []
