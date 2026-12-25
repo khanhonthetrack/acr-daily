@@ -3544,6 +3544,7 @@
  "The game mod is not in yet: start the app with the game closed, then try again.": "ゲームのModがまだ入っていません：ゲームを閉じた状態でアプリを起動し、もう一度試してください。",
  "An older copy of the school is in the game: take out its folder UZUQuickStart first.": "古いスクールがゲームに入っています：先にそのUZUQuickStartフォルダーを取り除いてください。",
  "Stopped.": "中止しました。",
+ "Couldn't make the stage. Press Send diagnostics in SETTINGS, so we can see why.": "ステージを作成できませんでした。原因を調べるため、「設定」の「診断情報を送信」を押してください。",
  "Couldn't make the stage. It needs the internet once, for its tools.": "ステージを作成できませんでした。ツールのために一度だけインターネットが必要です。",
  "%d GB free needed on the game's drive.": "ゲームのドライブに%d GBの空きが必要です。",
  "Downloading…": "ダウンロード中…",

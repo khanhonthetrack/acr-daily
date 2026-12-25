@@ -3544,6 +3544,7 @@
  "The game mod is not in yet: start the app with the game closed, then try again.": "游戏模组还没装好：请在关闭游戏的情况下启动应用，然后重试。",
  "An older copy of the school is in the game: take out its folder UZUQuickStart first.": "游戏里有旧版的学校：请先移除它的 UZUQuickStart 文件夹。",
  "Stopped.": "已停止。",
+ "Couldn't make the stage. Press Send diagnostics in SETTINGS, so we can see why.": "无法制作赛段。请在“设置”中点击“发送诊断信息”，以便我们查明原因。",
  "Couldn't make the stage. It needs the internet once, for its tools.": "无法制作赛段。它需要联网一次，用于获取工具。",
  "%d GB free needed on the game's drive.": "游戏所在磁盘需要 %d GB 可用空间。",
  "Downloading…": "正在下载…",

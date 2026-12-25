@@ -3652,6 +3652,7 @@
  "The game mod is not in yet: start the app with the game closed, then try again.": "Moda gry jeszcze nie ma: uruchom aplikację przy zamkniętej grze, potem spróbuj ponownie.",
  "An older copy of the school is in the game: take out its folder UZUQuickStart first.": "W grze jest starsza kopia szkoły: najpierw usuń jej folder UZUQuickStart.",
  "Stopped.": "Zatrzymano.",
+ "Couldn't make the stage. Press Send diagnostics in SETTINGS, so we can see why.": "Nie udało się zbudować odcinka. Naciśnij „Wyślij diagnostykę” w USTAWIENIACH, żebyśmy zobaczyli dlaczego.",
  "Couldn't make the stage. It needs the internet once, for its tools.": "Nie udało się zbudować odcinka. Raz potrzebuje internetu, dla swoich narzędzi.",
  "%d GB free needed on the game's drive.": "Na dysku gry potrzeba %d GB wolnego miejsca.",
  "Downloading…": "Pobieranie…",

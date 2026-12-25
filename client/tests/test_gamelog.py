@@ -328,6 +328,21 @@ class SentByTheDriver(unittest.TestCase):
         with mock.patch.object(settings, 'DIR', tempfile.mkdtemp()):
             self.assertIn('(none)', '\n'.join(gamelog.app_trace(T0)))
 
+    def test_the_diagnostics_carry_the_install_logs(self):
+        """#bug-reports, 25 Dec 2026: the school couldn't be made, and the log that says why stayed on the player's PC."""
+        d = tempfile.mkdtemp()
+        os.makedirs(os.path.join(d, 'logs'))
+        with open(os.path.join(d, 'logs', 'school-install.log'), 'w', encoding='utf-8') as f:
+            f.write('its start\n' + 'x' * gamelog.INSTALL_MAX + '\nno ACR Paks at C:\\Users\\Khanh\\Game\n')
+        with mock.patch.object(settings, 'DIR', d), mock.patch.dict(os.environ, ENV), \
+                mock.patch.object(gamelog, 'windows_events', return_value=[]):
+            text = '\n'.join(gamelog.app_trace(T0))
+        self.assertIn('== school-install.log (written ', text)
+        self.assertIn('no ACR Paks at', text)
+        self.assertNotIn('its start', text)                                   # (its end only)
+        self.assertNotIn('Khanh', text)
+        self.assertNotIn('stagelist.log', text)                               # (none here: not named)
+
     LOG = ('[2026-12-20 01:13:27.6] [Lua] [ACRDailyGhosts] loaded\n'
            '[2026-12-20 01:16:33.3] [Lua] [ACRDailyGhosts] slow: game frame 323 ms (this mod\'s frame before it: 2 ms)\n'
            '[2026-12-20 01:16:40.1] [Lua] [ACRDailyApp] tile: made again (none): ok\n'

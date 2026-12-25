@@ -84,9 +84,17 @@ class SchoolError(Exception):
         self.kind, self.detail = kind, detail
 
 
+# what a build step's own words say when it couldn't reach the internet (retoc fetches the Oodle library the first time)
+_OFFLINE = re.compile(r'(?i)oodle|oo2core|https?:|\bdns\b|error sending request|failed to lookup|connection|timed out|certificate')
+
+
 def why(e):
     """A SchoolError in the player's words."""
     k = getattr(e, 'kind', '')
+    if k in ('build_host', 'build_stage') and not _OFFLINE.search(getattr(e, 'detail', '') or ''):
+        # (every failed step said "needs the internet" till 26 Dec 2026, whatever it was: the player looked at their
+        # internet and nobody at the log)
+        return _("Couldn't make the stage. Press Send diagnostics in SETTINGS, so we can see why.")
     return {'running': _('Close the game first.'), 'game_running': _('Close the game first.'),
             'package': _('The package is not on this PC.'),
             'game_not_found': _("Can't find the game."),
@@ -467,20 +475,26 @@ def _running():
     return community.game_running()
 
 
-def _keep_log(work):
+def _keep_log(work, failed=None):
     """The script's build log kept in the app's logs (school-install.log) before its scratch folder goes: why a build
     failed is in it (the kit's own tools' words). The script removes its own scratch folder; a failed one's log it copies
-    beside itself first (school-install.failed.log, in the package unpacked)."""
+    beside itself first (school-install.failed.log, in the package unpacked). failed: the SchoolError it ended in, kept
+    on its own when the script left no log (a build that stopped with no error, a full disk)."""
     src = None
     for d, _dirs, names in os.walk(os.path.join(work, 'package')):
         if 'school-install.failed.log' in names:
             src = os.path.join(d, 'school-install.failed.log')
             break
-    if src is None:
+    if src is None and (failed is None or failed.kind == 'stopped'):
         return
+    keep = os.path.join(settings.DIR, 'logs', 'school-install.log')
     try:
-        os.makedirs(os.path.join(settings.DIR, 'logs'), exist_ok=True)
-        shutil.copy2(src, os.path.join(settings.DIR, 'logs', 'school-install.log'))
+        os.makedirs(os.path.dirname(keep), exist_ok=True)
+        if src is not None:
+            shutil.copy2(src, keep)
+        else:
+            with open(keep, 'w', encoding='utf-8') as f:
+                f.write('%s  %s: %s\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), failed.kind, failed.detail))
     except OSError:
         pass
 
@@ -520,7 +534,7 @@ def install(game, tell=None, stop=None, popen=subprocess.Popen, run=None, tools_
     if _running():
         raise SchoolError('running')
     put_back(game)
-    work = _build(game)
+    work, failed = _build(game), None
     try:
         os.makedirs(work, exist_ok=True)
         if shutil.disk_usage(work).free < FREE_GB * 1e9:
@@ -570,11 +584,15 @@ def install(game, tell=None, stop=None, popen=subprocess.Popen, run=None, tools_
         if z == _cache():
             _drop(z)                               # (the app's own download: in the game now, 553 MB not kept)
         return got
+    except SchoolError as e:
+        failed = e
+        raise
     except (zipfile.BadZipFile, OSError) as e:
-        raise SchoolError('error', str(e))
+        failed = SchoolError('error', str(e))
+        raise failed
     finally:
         put_back(game)
-        _keep_log(work)
+        _keep_log(work, failed)
         shutil.rmtree(work, ignore_errors=True)
         try:
             os.rmdir(os.path.dirname(work))

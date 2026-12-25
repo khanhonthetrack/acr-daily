@@ -3601,6 +3601,7 @@
  "The game mod is not in yet: start the app with the game closed, then try again.": "Le mod du jeu n'est pas encore installé : lance l'appli jeu fermé, puis réessaie.",
  "An older copy of the school is in the game: take out its folder UZUQuickStart first.": "Une ancienne copie de l'école est dans le jeu : retire d'abord son dossier UZUQuickStart.",
  "Stopped.": "Arrêté.",
+ "Couldn't make the stage. Press Send diagnostics in SETTINGS, so we can see why.": "Impossible de fabriquer la spéciale. Appuie sur « Envoyer le diagnostic » dans PARAMÈTRES, pour qu'on voie pourquoi.",
  "Couldn't make the stage. It needs the internet once, for its tools.": "Impossible de fabriquer la spéciale. Elle a besoin d'internet une fois, pour ses outils.",
  "%d GB free needed on the game's drive.": "%d Go libres nécessaires sur le disque du jeu.",
  "Downloading…": "Téléchargement…",

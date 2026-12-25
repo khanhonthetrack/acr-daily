@@ -3601,6 +3601,7 @@
  "The game mod is not in yet: start the app with the game closed, then try again.": "La mod del gioco non c'è ancora: avvia l'app a gioco chiuso, poi riprova.",
  "An older copy of the school is in the game: take out its folder UZUQuickStart first.": "Nel gioco c'è una vecchia copia della scuola: togli prima la sua cartella UZUQuickStart.",
  "Stopped.": "Fermato.",
+ "Couldn't make the stage. Press Send diagnostics in SETTINGS, so we can see why.": "Impossibile creare la prova. Premi «Invia diagnostica» in IMPOSTAZIONI, così vediamo perché.",
  "Couldn't make the stage. It needs the internet once, for its tools.": "Impossibile creare la prova. Serve internet una volta, per i suoi strumenti.",
  "%d GB free needed on the game's drive.": "Servono %d GB liberi sul disco del gioco.",
  "Downloading…": "Download in corso…",

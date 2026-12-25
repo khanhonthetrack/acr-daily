@@ -190,6 +190,44 @@ class Script(unittest.TestCase):
             self.run_lines(['Exception: something broke'], 1)
         self.assertIn('something broke', str(e.exception))
 
+    def test_a_build_that_failed_blames_the_internet_only_when_it_was_that(self):
+        """#bug-reports, 25 Dec 2026: every failed step said "It needs the internet once, for its tools"."""
+        said = lambda kind, t: school.why(school.SchoolError(kind, "the step 'host' failed. Log: D:\\x\\build.log\n" + t))   # noqa: E731
+        self.assertIn('internet', said('build_host', 'Error: failed to load oo2core_9_win64.dll: error sending request for url'))
+        for kind in ('build_host', 'build_stage'):
+            got = said(kind, 'throw: no ACR Paks at D:\\Game')
+            self.assertNotIn('internet', got)
+            self.assertIn('Send diagnostics', got)
+
+    def text(self, p):
+        with open(p, encoding='utf-8') as f:
+            return f.read()
+
+    def test_why_it_failed_is_kept(self):
+        d, work = tempfile.mkdtemp(), tempfile.mkdtemp()
+        p = os.path.join(d, 'logs', 'school-install.log')
+        with mock.patch.object(school.settings, 'DIR', d):
+            school._keep_log(work, school.SchoolError('stopped'))
+            self.assertFalse(os.path.exists(p), 'the player stopped it: nothing went wrong')
+            school._keep_log(work, school.SchoolError('build_stage', 'the build did not make x.pak'))
+            self.assertIn('build_stage: the build did not make x.pak', self.text(p))
+            os.makedirs(os.path.join(work, 'package', 'S'))
+            with open(os.path.join(work, 'package', 'S', 'school-install.failed.log'), 'w') as f:
+                f.write("the script's own log")
+            school._keep_log(work, school.SchoolError('build_host', 'x'))
+            self.assertEqual(self.text(p), "the script's own log")
+
+    def test_install_keeps_the_reason_and_still_raises(self):
+        d = tempfile.mkdtemp()
+        with mock.patch.object(school.settings, 'DIR', d), mock.patch.object(school, '_running', return_value=False), \
+                mock.patch.object(school, '_build', return_value=os.path.join(d, 'b', 'school')), \
+                mock.patch.object(school, 'put_back'), mock.patch.object(school, 'FREE_GB', 0), \
+                mock.patch.object(school, 'found', return_value='z.zip'), \
+                mock.patch.object(school, '_sha', return_value=school.PACKAGE['sha256']):
+            with self.assertRaises(school.SchoolError):           # (no such zip)
+                school.install('G')
+            self.assertIn('z.zip', self.text(os.path.join(d, 'logs', 'school-install.log')))
+
 
 class Versions(unittest.TestCase):
     def test_a_newer_school_is_up_to_date(self):

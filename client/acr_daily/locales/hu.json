@@ -3544,6 +3544,7 @@
  "The game mod is not in yet: start the app with the game closed, then try again.": "A játék modja még nincs benne: indítsd el az appot zárt játékkal, aztán próbáld újra.",
  "An older copy of the school is in the game: take out its folder UZUQuickStart first.": "Az iskola egy régebbi példánya van a játékban: előbb vedd ki az UZUQuickStart mappáját.",
  "Stopped.": "Leállítva.",
+ "Couldn't make the stage. Press Send diagnostics in SETTINGS, so we can see why.": "Nem sikerült elkészíteni a szakaszt. Nyomd meg a „Diagnosztika küldése” gombot itt: BEÁLLÍTÁSOK, hogy lássuk, miért.",
  "Couldn't make the stage. It needs the internet once, for its tools.": "Nem sikerült elkészíteni a szakaszt. Egyszer internet kell hozzá, az eszközeihez.",
  "%d GB free needed on the game's drive.": "%d GB szabad hely kell a játék meghajtóján.",
  "Downloading…": "Letöltés…",
