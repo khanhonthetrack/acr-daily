@@ -4206,5 +4206,8 @@
  "Show only the steps you use. At least one stays on.": "Muestra solo los pasos que usas. Al menos uno queda activado.",
  "Starting the game… ACR Daily closes now and opens again with the game. If the game does not start, press PLAY in Steam.": "Iniciando el juego… ACR Daily se cierra ahora y se vuelve a abrir con el juego. Si el juego no se inicia, pulsa JUGAR en Steam.",
  "Linux: start the game with PLAY here. To start it from Steam, close ACR Daily first: it opens with the game.": "Linux: inicia el juego aquí con JUGAR. Para iniciarlo desde Steam, cierra antes ACR Daily: se abre con el juego.",
- "SS%d was already started, so this run doesn't count. If ACR Daily closed during it, send diagnostics in SETTINGS: the stewards can add your time.": "La SS%d ya se había empezado, así que esta pasada no cuenta. Si ACR Daily se cerró durante el tramo, envía el diagnóstico en AJUSTES: los comisarios pueden añadir tu tiempo."
+ "SS%d was already started, so this run doesn't count. If ACR Daily closed during it, send diagnostics in SETTINGS: the stewards can add your time.": "La SS%d ya se había empezado, así que esta pasada no cuenta. Si ACR Daily se cerró durante el tramo, envía el diagnóstico en AJUSTES: los comisarios pueden añadir tu tiempo.",
+ "%s is damaged. Download it again.": "%s está dañado. Descárgalo de nuevo.",
+ "Found %s, but ACR Daily needs %s. Is there a newer version on its page? Tell us: acrdaily.com/report": "Se encontró %s, pero ACR Daily necesita %s. ¿Hay una versión más nueva en su página? Avísanos: acrdaily.com/report",
+ "%s not found in your downloads yet. Have the file? Drop it on the box above the list, or click the box to pick it.": "%s aún no está en tus descargas. ¿Tienes el archivo? Suéltalo en el recuadro encima de la lista, o haz clic en él para elegirlo."
 }

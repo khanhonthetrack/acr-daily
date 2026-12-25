@@ -79,6 +79,7 @@ export const CHANGELOG = [
     changes: [
       FIX(N_("Ranked and World Rally Series: if the app closed during a stage, driving that stage again afterwards is no longer a DNF.")),
       BETTER(N_("SETTINGS › Send diagnostics now includes why ACR Daily itself closed or crashed, so we can fix it.")),
+      BETTER(N_("DOWNLOADS: when a file you downloaded yourself can't be found or is the wrong version, the app now says so and what to do.")),
     ],
   },
   {

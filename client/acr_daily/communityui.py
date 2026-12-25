@@ -98,6 +98,7 @@ SET_NAMES = {'acrdaily': ('AcrXsLn',), 'lousa': ('AcrXsPtLousa', 'AcrXsPtWeekend
              'acrmg': ('AcrMg',)}
 # settings: the game build each set's stage list was made for, and the sets hidden since an update (_check_stale)
 STALE_BUILDS, STALE_SETS = 'stageSetBuilds', 'stageSetStale'
+PAGE_HINT_S = 90                  # a browser's download waited for this long: how to hand the file over, said
 CLOSE_GAME = _('Close Assetto Corsa Rally first: it keeps its packages open while it runs.')
 BUTTON = {'install': _('INSTALL'), 'update': _('UPDATE'), 'installed': _('REMOVE'), 'off': _('SHOW')}
 # another tool's stages: installed by its own manager, or a link to the tool (community.py)
@@ -1078,7 +1079,8 @@ class CommunityUI:
 
     def _community_wait_page(self, it, man, page):
         """Its zip downloads only in a browser (manifest zip 'page'): the page opened, and the install goes on by
-        itself once the zip is where downloads go (community.find_page_download: its size and SHA-256), for 30 minutes."""
+        itself once the zip is where downloads go (community.find_page_download: its size and SHA-256), for 30 minutes. One that
+        looks like it but isn't it is said (community.other_download), and after PAGE_HINT_S that a file can be dropped."""
         webbrowser.open(page)
         ig = getattr(self, 'ingame_app', None)
         if ig is not None and ig.shown:
@@ -1092,13 +1094,14 @@ class CommunityUI:
             self._community_cancel = {}
         cancel_ev = self._community_cancel[it['id']] = _Event()
         self._community_say(it['id'], words)
-        until = time.time() + 30 * 60
+        began = time.time()
+        until = began + 30 * 60
         ui = _c().ui
-        probing = [False]
+        probing, saying = [False], [words]
 
-        def found(path):
+        def found(path, other=None):
             probing[0] = False
-            if cancel_ev.is_set() or (self._community_busy or {}).get(it['id']) != words:
+            if cancel_ev.is_set() or (self._community_busy or {}).get(it['id']) != saying[0]:
                 return
             mine = getattr(self, '_all_queue', None) is not None and (self._all_now or {}).get('id') == it['id']
             if path:
@@ -1110,25 +1113,50 @@ class CommunityUI:
             if time.time() > until:
                 (self._community_cancel or {}).pop(it['id'], None)
                 self._community_say(it['id'], None)
+                late = community.CommunityError('page', _('not downloaded from its page'))
                 if mine:                                 # (INSTALL ALL: the next one)
-                    self._all_step_done(it, community.CommunityError('page', _('not downloaded from its page')))
+                    self._all_step_done(it, late)
+                else:
+                    self._dl_ended('item', it['id'], late)
                 return
+            say = self._page_words(it, man, other, began) or words
+            if say != saying[0]:
+                saying[0] = say
+                self._community_say(it['id'], say)
             self.root.after(3000, look)
 
         def probe():
             try:
                 path = community.find_page_download(man)
+                other = None if path else community.other_download(man, it.get('author') or '')
             except Exception:
-                path = None
-            ui(self.root, found, path)
+                path = other = None
+            ui(self.root, found, path, other)
 
         def look():
-            if cancel_ev.is_set() or (self._community_busy or {}).get(it['id']) != words:
+            if cancel_ev.is_set() or (self._community_busy or {}).get(it['id']) != saying[0]:
                 return                                   # (something else since, or cancelled)
             if not probing[0]:
                 probing[0] = True
                 threading.Thread(target=probe, daemon=True).start()
         self.root.after(3000, look)
+
+    @staticmethod
+    def _page_words(it, man, other, began):
+        """What the wait for a browser's download says beside its first words: the file found isn't the one (other:
+        community.other_download; one from before the wait, maybe an old version, only after PAGE_HINT_S), or then how to hand it
+        over. None: nothing more."""
+        late = time.time() - began > PAGE_HINT_S
+        if other and (late or other[2] >= began):
+            name = os.path.basename(other[0])
+            if other[1] == 'damaged':
+                return _('%s is damaged. Download it again.') % name
+            return _('Found %s, but ACR Daily needs %s. Is there a newer version on its page? Tell us: acrdaily.com/report') % (
+                name, man['zip'].get('name') or it.get('name', it['id']))
+        if late:
+            return _('%s not found in your downloads yet. Have the file? Drop it on the box above the list, or click the box to pick it.') % (
+                it.get('name', it['id']))
+        return None
 
     def _community_done(self, it, e, relaunch=False):
         self._community_installing = False

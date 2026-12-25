@@ -4621,4 +4621,5 @@ export default {
   "Fixes for ranked rallies, and clearer crash reports": "Javítások a rangsorolt ralikhoz és érthetőbb hibajelentések",
   "Ranked and World Rally Series: if the app closed during a stage, driving that stage again afterwards is no longer a DNF.": "Rangsorolt ralik és World Rally Series: ha az app egy szakasz közben bezárult, a szakasz későbbi újravezetése már nem DNF.",
   "SETTINGS › Send diagnostics now includes why ACR Daily itself closed or crashed, so we can fix it.": "A BEÁLLÍTÁSOK › Diagnosztika küldése már azt is tartalmazza, miért zárult be vagy omlott össze maga az ACR Daily, hogy kijavíthassuk.",
+  "DOWNLOADS: when a file you downloaded yourself can't be found or is the wrong version, the app now says so and what to do.": "LETÖLTÉSEK: ha egy általad letöltött fájl nem található vagy más verzió, az app most már szól, és megmondja, mit tegyél.",
 };

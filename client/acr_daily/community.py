@@ -43,6 +43,7 @@ show at a time (Sando's and Stage Exporter's notes say so); pack_groups() names 
 the game, and the page warns when there are more than one. Nothing here moves another tool's files.
 """
 import contextlib
+import glob
 import hashlib
 import json
 import os
@@ -50,6 +51,7 @@ import re
 import shutil
 import subprocess
 import time
+import unicodedata
 import urllib.error
 import urllib.request
 import zipfile
@@ -378,8 +380,11 @@ def _browser_folders():
     downloads anywhere."""
     out = []
     local, roaming = os.environ.get('LOCALAPPDATA') or '', os.environ.get('APPDATA') or ''
-    prefs = [os.path.join(local, p, 'User Data', 'Default', 'Preferences')
-             for p in (r'Google\Chrome', r'Microsoft\Edge', r'BraveSoftware\Brave-Browser', 'Vivaldi')]
+    prefs = []
+    for p in (r'Google\Chrome', r'Microsoft\Edge', r'BraveSoftware\Brave-Browser', 'Vivaldi'):
+        data = os.path.join(local, p, 'User Data')           # (every profile's: a second one is 'Profile 1')
+        prefs += sorted(glob.glob(os.path.join(glob.escape(data), 'Default', 'Preferences')) +
+                        glob.glob(os.path.join(glob.escape(data), 'Profile *', 'Preferences')))
     prefs += [os.path.join(roaming, r'Opera Software\Opera Stable', 'Preferences'),
               os.path.join(roaming, r'Opera Software\Opera GX Stable', 'Preferences')]
     for p in prefs:
@@ -453,6 +458,52 @@ def find_page_download(man, places=None):
             except OSError:
                 continue
     return None
+
+
+ARCHIVES = ('.zip', '.7z', '.rar')
+SETTLED_S = 15                           # a file not written for this long: the browser is done with it
+
+
+ANY_NAME = {'assetto', 'corsa', 'rally', 'rallye', 'stage', 'stages', 'demo', 'installer'}      # (says nothing of which one)
+
+
+def _name_words(name):
+    """A name in words, without accents, versions and the browser's "(1)": 'Rallye-du-Touquet_v0.3.8_Neyte.zip' ->
+    {'rallye', 'touquet', 'neyte'}."""
+    plain = unicodedata.normalize('NFKD', name).encode('ascii', 'ignore').decode().lower()
+    return {w for w in re.findall(r'[a-z]+', plain) if len(w) >= 4}
+
+
+def other_download(man, author='', places=None, now=time.time):
+    """A download that looks like the item's but isn't the file its install takes (find_page_download found none): another
+    version of it, or one that didn't arrive whole. The app waited for its exact zip without a word (Rallye du Touquet and
+    Créquy on Discord, Dec 2026). Told by its name: every word of the item's, its author's left out (their other stages have
+    it too). -> (its path, 'damaged' (the right size, another SHA-256) or 'other', when it came), the newest one, or None. One
+    still being written is left alone."""
+    words, size = _name_words((man['zip'].get('name') or '').rsplit('.', 1)[0]), int(man['zip'].get('size') or 0)
+    want = words - ANY_NAME - _name_words(author) or words
+    best = None
+    for root, depth in places if places is not None else download_places():
+        stack = [(root, 0)]
+        while stack:
+            d, n = stack.pop()
+            try:
+                with os.scandir(d) as it:
+                    for e in it:
+                        if e.is_dir(follow_symlinks=False):
+                            if n < depth - 1 and not e.name.startswith('.'):
+                                stack.append((e.path, n + 1))
+                            continue
+                        if not e.name.lower().endswith(ARCHIVES) or not want or not want <= _name_words(e.name.rsplit('.', 1)[0]):
+                            continue
+                        st = e.stat()
+                        if st.st_size < 1024 or now() - st.st_mtime < SETTLED_S or os.path.exists(e.path + '.part'):
+                            continue                     # (Firefox: an empty file and its .part until it is done)
+                        if best is None or st.st_mtime > best[0]:
+                            best = st.st_mtime, e.path, 'damaged' if st.st_size == size else 'other', st.st_mtime
+            except OSError:
+                continue
+    return best and best[1:]
 
 
 def _beside(where, name):

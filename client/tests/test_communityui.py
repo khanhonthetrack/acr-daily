@@ -1590,6 +1590,7 @@ class GameRunningAndCancel(Harness):
                 mock.patch.object(a.root, 'after', side_effect=lambda ms, fn: after_jobs.append(fn) or len(after_jobs)), \
                 mock.patch.object(communityui, 'threading', mock.Mock(Thread=Now)), \
                 mock.patch.object(communityui.community, 'find_page_download', side_effect=[None, '/dl/London.zip']) as find, \
+                mock.patch.object(communityui.community, 'other_download', return_value=None), \
                 mock.patch.object(a, 'community_install') as inst:
             a._community_wait_page(LONDON, man, 'https://file.kiwi/abc')
             web.assert_called_once_with('https://file.kiwi/abc')
@@ -1599,6 +1600,36 @@ class GameRunningAndCancel(Harness):
             inst.assert_not_called()
             after_jobs.pop(0)()                    # probe #2 -> found -> installs
             inst.assert_called_once_with(LONDON, man, quiet=False)
+
+        # its own zip never came: another version of it said, then how to hand the file over, then why it stopped
+        a._community_cancel, t = {}, [1000.0]
+        other = [('/dl/London_v2.zip', 'other', 900.0)]
+        after_jobs.clear()
+        with mock.patch.object(communityui.webbrowser, 'open'), \
+                mock.patch.object(a.root, 'after', side_effect=lambda ms, fn: after_jobs.append(fn) or len(after_jobs)), \
+                mock.patch.object(communityui, 'threading', mock.Mock(Thread=Now)), \
+                mock.patch.object(communityui.time, 'time', side_effect=lambda: t[0]), \
+                mock.patch.object(communityui.community, 'find_page_download', return_value=None), \
+                mock.patch.object(communityui.community, 'other_download', side_effect=lambda *x: other[0]), \
+                mock.patch.object(a, '_dl_ended') as ended:
+            said = lambda: (a._community_busy or {}).get('acrdaily-london') or ''
+            a._community_wait_page(LONDON, man, 'https://file.kiwi/abc')
+            after_jobs.pop(0)()
+            self.assertIn('the install goes on by itself', said())          # (there before the wait: an old one, maybe)
+            other[0] = ('/dl/London_v2.zip', 'other', 1001.0)
+            after_jobs.pop(0)()
+            self.assertIn('Found London_v2.zip', said())
+            other[0] = ('/dl/London.zip', 'damaged', 1002.0)
+            after_jobs.pop(0)()
+            self.assertIn('London.zip is damaged', said())
+            other[0] = None
+            t[0] += communityui.PAGE_HINT_S + 1
+            after_jobs.pop(0)()
+            self.assertIn('Drop it on the box', said())
+            t[0] += 30 * 60
+            after_jobs.pop(0)()
+            self.assertEqual((said(), after_jobs), ('', []))
+            self.assertEqual(ended.call_args.args[2].kind, 'page')
 
         # Cancelled mid-probe: neither resumes _community_wait_page nor installs
         def download_cancelled_page(m, progress=None, cancel=None):

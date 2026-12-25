@@ -4657,4 +4657,5 @@ export default {
   "Fixes for ranked rallies, and clearer crash reports": "Correções nos ralis classificados e relatórios de falhas mais claros",
   "Ranked and World Rally Series: if the app closed during a stage, driving that stage again afterwards is no longer a DNF.": "Ralis classificados e World Rally Series: se a app se fechou durante uma especial, voltar a fazê-la depois já não é um DNF.",
   "SETTINGS › Send diagnostics now includes why ACR Daily itself closed or crashed, so we can fix it.": "CONFIGURAÇÕES › Enviar diagnóstico inclui agora a razão pela qual o próprio ACR Daily se fechou ou falhou, para o podermos corrigir.",
+  "DOWNLOADS: when a file you downloaded yourself can't be found or is the wrong version, the app now says so and what to do.": "DOWNLOADS: quando um arquivo que você baixou não é encontrado ou é outra versão, o app agora avisa e diz o que fazer.",
 };

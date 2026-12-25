@@ -4621,4 +4621,5 @@ export default {
   "Fixes for ranked rallies, and clearer crash reports": "排位拉力赛修复，崩溃报告更清楚",
   "Ranked and World Rally Series: if the app closed during a stage, driving that stage again afterwards is no longer a DNF.": "排位拉力赛和 World Rally Series：如果应用在赛段途中关闭，之后再跑该赛段不再算作 DNF。",
   "SETTINGS › Send diagnostics now includes why ACR Daily itself closed or crashed, so we can fix it.": "“设置”›“发送诊断信息”现在会包含 ACR Daily 自身关闭或崩溃的原因，方便我们修复。",
+  "DOWNLOADS: when a file you downloaded yourself can't be found or is the wrong version, the app now says so and what to do.": "下载：如果你自己下载的文件找不到或版本不对，应用现在会说明情况并告诉你该怎么做。",
 };

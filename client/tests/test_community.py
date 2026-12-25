@@ -795,6 +795,49 @@ class TestKit(Base):
             f.write(zb)
         self.assertEqual(cm.find_page_download(man, places), held)
 
+    def test_a_download_that_looks_like_it_but_isnt_the_file(self):
+        """Rallye du Touquet's zip downloaded, the app waiting for it without a word (Discord, 25 Dec 2026)."""
+        d = os.path.join(self.tmp, 'Downloads')
+        os.makedirs(os.path.join(d, 'mods'))
+        man = {'zip': {'name': 'Rallye-du-Touquet_v0.3.8_Neyte.zip', 'size': 3000, 'sha256': '0' * 64}}
+
+        def put(name, size, age):
+            p = os.path.join(d, name)
+            with open(p, 'wb') as f:
+                f.write(b'x' * size)
+            os.utime(p, (T - age, T - age))
+            return p
+        T = 1798212000
+
+        def look(m=man, author='Neyte'):
+            got = cm.other_download(m, author, [(d, 2)], now=lambda: T)
+            return got and got[:2]
+        put('Frencq-Widehem_v2_Neyte.zip', 5000, 60)                           # (his other stage)
+        put('Rallye-du-Touquet_v0.4.txt', 5000, 60)
+        put('Rallye-du-Touquet_v0.4.zip', 5000, 2)                             # (still coming)
+        put('Rallye du Touquet v0.4 (1).zip', 0, 60)                           # (Firefox: its .part beside it)
+        self.assertIsNone(look())
+        new = put(os.path.join('mods', 'Rallye du Touquet - v0.4 (2).zip'), 5000, 60)
+        self.assertEqual(look(), (new, 'other'))
+        broken = put('Rallye-du-Touquet_v0.3.8_Neyte.zip', 3000, 30)
+        self.assertEqual(look(), (broken, 'damaged'))                          # (the newest)
+        fafe = {'zip': {'name': 'Fafe - Assetto Corsa Rally.zip', 'size': 3000, 'sha256': '0' * 64}}
+        put('Ouninpohja - Assetto Corsa Rally.zip', 5000, 60)
+        self.assertIsNone(look(fafe, ''))
+        got = put('Créquy_ACR08_v4.7z', 5000, 60)
+        self.assertEqual(look({'zip': {'name': 'Crequy_ACR07_v3.7z', 'size': 1, 'sha256': '0' * 64}}, 'Seby31'), (got, 'other'))
+
+    def test_every_browser_profiles_download_folder(self):
+        for prof, to in (('Default', 'one'), ('Profile 1', 'two')):
+            p = os.path.join(self.tmp, r'Google\Chrome'.replace('\\', os.sep) if os.sep != '\\' else r'Google\Chrome', 'User Data', prof)
+            os.makedirs(p)
+            with open(os.path.join(p, 'Preferences'), 'w', encoding='utf-8') as f:
+                json.dump({'download': {'default_directory': to}}, f)
+        real = os.path.join
+        with mock.patch.dict(os.environ, {'LOCALAPPDATA': self.tmp, 'APPDATA': real(self.tmp, 'none')}), \
+                mock.patch.object(cm.os.path, 'join', side_effect=lambda *a: real(*(x.replace('\\', os.sep) for x in a))):
+            self.assertEqual(cm._browser_folders(), ['one', 'two'])
+
     def test_a_page_in_place_of_the_file_sends_the_player_to_its_own_page(self):
         """Google Drive past its daily limit answers 200 with a web page (vbrdjgreg's Giraglia, 25 Dec 2026)."""
         self.man['zip'] = dict(self.man['zip'], url='https://drive.usercontent.google.com/download?id=x', page='https://www.overtake.gg/threads/x/')
