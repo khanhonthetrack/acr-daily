@@ -4662,4 +4662,5 @@ export default {
   "SETTINGS › In-game displays: set a key, or a wheel or pad button, to hide and show the ghost cars while you drive.": "CONFIGURAÇÕES › Indicadores no jogo: defina uma tecla ou um botão do volante ou controle para esconder e mostrar os carros fantasmas enquanto dirige.",
   "DOWNLOADS › TRACKS: RP24 Szuter (Olecko) by SKNN has a new version: the road on its real line and width, and a lighter load on your PC.": "DOWNLOADS › TRAÇADOS: nova versão de RP24 Szuter (Olecko), da SKNN: a estrada no seu traçado e largura reais, e mais leve para o teu PC.",
   "DRIVE now asks you to update a community track first when its road has changed since your version.": "PILOTAR agora pede-te para atualizar primeiro um traçado da comunidade quando a estrada mudou desde a tua versão.",
+  "Events and ranked: starting Forêt de Munster right after Forêt in Alsace is no longer taken for a restart that ends your rally.": "Eventos e ranked: partir para Forêt de Munster logo a seguir a Forêt na Alsácia já não é tomado por um reinício que acaba com o teu rali.",
 };

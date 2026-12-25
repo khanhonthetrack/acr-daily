@@ -598,6 +598,29 @@ class Following(TempDirs):
         self.assertEqual(self.sent()[-1], {'kind': 'begin', 'eventId': 2, 'no': 1, 'at': 1791483163500})
         self.assertIsNone(run_['ignore'])
 
+    def test_the_next_stage_of_the_same_name_goes_on_and_a_restart_does_not(self):
+        """Event 1040 (25 Dec 2026): Forêt sent, then Forêt de Munster, which the game calls "Alsace Forêt" too. The
+        whole way: the first stage sent by the app itself, the next one's clock started."""
+        from types import SimpleNamespace
+        from acr_daily.leagueui import LeaguesUI
+        roads = ([[1622.0 + 10 * i, 451.0] for i in range(200)], [[-4526.0 + 10 * i, 844.0] for i in range(200)])
+        for at, out in ((roads[1][0], False), (roads[0][0], True)):
+            a = self.a
+            for s, track, road in zip(self.ev['stages'], ('Alsace Forêt', 'Alsace Forêt de Munster'), roads):
+                s.update(track=track, route=road)
+            self.ev['entry'] = running(0)
+            a._follow(self.ev, CAR)
+            run_ = a.league_run
+            run_['wait'] = {'result': {'clockMs': 294342}}
+            with mock.patch.object(a, '_league_send_stage', return_value=(294342, 0)):
+                a._league_stage_done(run_, {'time': 294.342, 'penalty': 0.0})
+            self.assertEqual(run_['no'], 1)
+            self.assertEqual(run_['sent']['start'], tuple(roads[0][0]))
+            with mock.patch.object(a, '_league_failed') as failed, mock.patch.object(a, '_league_other_mode', return_value=None):
+                f = SimpleNamespace(track='Alsace Forêt', clock_ms=40, x=at[0], z=at[1])
+                self.assertIs(LeaguesUI._league_restarted(a, run_, f), out)
+                self.assertEqual(failed.called, out)
+
     def test_the_stage_sent_with_the_games_own_save_from_its_results_screen(self):
         # the mod saves the rally as NEXT STAGE does once the car has stopped (stopsave.lua): the stage waits for that
         # save a moment after the game's results save, and goes with the rally as the game saved it

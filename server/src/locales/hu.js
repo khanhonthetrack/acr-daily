@@ -4626,4 +4626,5 @@ export default {
   "SETTINGS › In-game displays: set a key, or a wheel or pad button, to hide and show the ghost cars while you drive.": "BEÁLLÍTÁSOK › Játékbeli kijelzők: állíts be egy billentyűt vagy kormány-, illetve kontrollergombot, amivel vezetés közben elrejtheted és visszahozhatod a szellemautókat.",
   "DOWNLOADS › TRACKS: RP24 Szuter (Olecko) by SKNN has a new version: the road on its real line and width, and a lighter load on your PC.": "LETÖLTÉSEK › PÁLYÁK: új változat az RP24 Szuterből (Olecko), készítette SKNN: az út a valódi nyomvonalán és szélességében, és kevésbé terheli a gépedet.",
   "DRIVE now asks you to update a community track first when its road has changed since your version.": "Az INDULÁS mostantól előbb a közösségi pálya frissítését kéri, ha az útja megváltozott a te verziód óta.",
+  "Events and ranked: starting Forêt de Munster right after Forêt in Alsace is no longer taken for a restart that ends your rally.": "Események és ranked: ha Elzászban a Forêt után a Forêt de Munster jön, a rajtja már nem számít újraindításnak, ami véget vet a ralidnak.",
 };
