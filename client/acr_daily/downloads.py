@@ -24,6 +24,7 @@ import shutil
 import threading
 import time
 import tkinter as tk
+import webbrowser
 
 from . import dlfolder, photos, trackfilter
 from .i18n import _, n_
@@ -1138,6 +1139,13 @@ class DownloadsPage:
         x = (self.d.item(key[1]) if key[0] == 'item' else None) or {}
         return _('Credits: %s') % x['credits'] if x.get('credits') else ''
 
+    def _page(self, key):
+        """Its maker's own page, as (its site's name, its address), or ('', '')."""
+        from . import community
+        sup = community.support_of((self.d.item(key[1]) if key[0] == 'item' else None) or {})
+        url = str(sup.get('url') or '')
+        return (str(sup['name']), url) if sup.get('name') and url.startswith('https://') else ('', '')
+
     def _row(self, key):
         box = tk.Frame(self.area.inner, bg=PANEL)
         box.pack(fill='x', pady=(0, 8), padx=(0, 6))
@@ -1178,6 +1186,11 @@ class DownloadsPage:
                 full.pack(fill='x') if key in self.wide else full.pack_forget()
             c.bind('<Button-1>', lambda _e: credits(True))
             credits()
+        name, url = self._page(key)
+        if url:                                              # (its maker's own page: overtake.gg, Patreon, Ko-fi)
+            link = tk.Label(said, text=name + '  ›', bg=PANEL, fg=FG2, font=(self.font, 9), cursor='hand2')
+            link.pack(side='right', padx=(10, 0), anchor='n')
+            link.bind('<Button-1>', lambda _e: webbrowser.open(url))
         r['dot'] = tk.Label(said, text='●', bg=PANEL, bd=0, padx=0, font=(self.font, 10)) if key[0] == 'item' else None
         r['words'] = tk.Label(said, text='', bg=PANEL, fg=MUTED, font=(self.font, 9), anchor='w', justify='left',
                               wraplength=round(500 * self.k))

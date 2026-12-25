@@ -116,6 +116,17 @@ class Line(unittest.TestCase):
         self.assertFalse(d.active())
         self.assertIsNone(d.current())
 
+    def test_a_tracks_row_links_its_makers_own_page(self):
+        # (vbrdjgreg's Giraglia, 25 Dec 2026: "Put credits and link to overtake page")
+        page = downloads.DownloadsPage.__new__(downloads.DownloadsPage)
+        page.d = mock.Mock()
+        url = 'https://www.overtake.gg/threads/x/'
+        for sup, want in (({'name': 'overtake.gg', 'url': url}, ('overtake.gg', url)), ('https://youtube.com/@x', ('YouTube', 'https://youtube.com/@x')),
+                          ({'name': 'x', 'url': 'file:///C:/x.exe'}, ('', '')), (None, ('', ''))):
+            page.d.item.return_value = {'id': 'x', 'support': sup}
+            self.assertEqual(page._page(('item', 'x')), want)
+        self.assertEqual(page._page(('school', '')), ('', ''))
+
     def test_waiting_for_the_player_lets_the_next_go(self):
         d = self.d
         d.press(('item', 'london'))
