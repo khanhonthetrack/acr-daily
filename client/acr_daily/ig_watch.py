@@ -67,8 +67,6 @@ def _slash(colour=RED, h=30, w=6):
 
 
 def _flag(code, w=36, h=24):
-    if not code:
-        return None
     try:
         from .ig_ranked import flag_png
         p = flag_png(code)
@@ -79,7 +77,7 @@ def _flag(code, w=36, h=24):
 
 def _tower_flag(code):
     """A driver's flag in the tower, before their letters (the user, 24 Nov 2026: "include the flags of the users");
-    room kept for one not known, the letters in line."""
+    room kept while it comes, the letters in line."""
     f = _flag(code, 27, 18)
     return row(f if f is not None else sp(27), sp(8), va='c')
 

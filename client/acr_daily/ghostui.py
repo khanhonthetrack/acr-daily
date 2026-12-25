@@ -735,8 +735,6 @@ class GhostOverlay:
 
     @staticmethod
     def _flag_tk(country, w, h):
-        if not country:
-            return None
         try:
             from . import avatars
             return avatars.flag(country, w, h)
@@ -745,8 +743,6 @@ class GhostOverlay:
 
     @staticmethod
     def _flag_png(country):
-        if not country:
-            return None
         try:
             from .ig_ranked import flag_png
             return flag_png(country)

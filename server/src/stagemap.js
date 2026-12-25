@@ -119,8 +119,8 @@ export const STAGE_MAP_JS = () => `
         var R=d.avatar?11:6;g.appendChild(sv('circle',{r:R+2,'stroke-width':1.5}));
         if(d.avatar){var cid='av'+d.steamId+'s'+x.slot;var cp=sv('clipPath',{id:cid});cp.appendChild(sv('circle',{r:R}));g.appendChild(cp);
           var av=sv('image',{x:-R,y:-R,width:2*R,height:2*R,'clip-path':'url(#'+cid+')',preserveAspectRatio:'xMidYMid slice'});av.setAttribute('href',d.avatar);g.appendChild(av)}
-        if(d.country){var im=sv('image',{x:R+6,y:-6,width:18,height:12,preserveAspectRatio:'xMidYMid slice'});im.setAttribute('href','https://flagcdn.com/w40/'+d.country+'.png');g.appendChild(im)}
-        g.appendChild(sv('text',{x:d.country?R+28:R+6,y:4}));m.dots.appendChild(g);m.nodes[d.steamId]=g}
+        var im=sv('image',{x:R+6,y:-6,width:18,height:12,preserveAspectRatio:'xMidYMid slice'});im.setAttribute('href',d.country?'https://flagcdn.com/w40/'+d.country+'.png':'/brand/no-flag.png');g.appendChild(im);
+        g.appendChild(sv('text',{x:R+28,y:4}));m.dots.appendChild(g);m.nodes[d.steamId]=g}
       g.col=col[d.steamId];g.fr=d.look&&d.look.frame;g.st=null;   // (its ring: the next frame)
       dotLabel(g.lastChild,d,col[d.steamId]);
     });

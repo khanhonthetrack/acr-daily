@@ -82,7 +82,7 @@ body.bg{background:radial-gradient(ellipse at 30% 30%,#2c3a2a,#0b0f0a 70%)}
 .tr{display:flex;align-items:center;gap:8px;padding:3px 12px 3px 10px;height:34px;transition:background .3s}
 .pos{min-width:30px;padding:0 4px;box-sizing:border-box;height:26px;background:#fff;color:var(--navy);font-weight:700;font-size:18px;display:flex;align-items:center;justify-content:center;flex:none}
 .tr .bar{width:4px;height:24px;background:var(--red);transform:skewX(-18deg);flex:none}
-.fl{width:27px;height:18px;object-fit:cover;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}.fl0{width:27px;flex:none}
+.fl{width:27px;height:18px;object-fit:cover;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
 .cd{font-weight:700;font-size:22px;letter-spacing:.04em}.rt{margin-left:auto;font-weight:600;font-size:18px;color:var(--soft)}
 .tr.lv .pos{min-width:44px;font-size:16px}.tr .sn{font-size:15px;font-weight:700;color:var(--soft);margin-left:6px}.tr.on .sn{color:#fff}
 .tr.on{background:var(--red)}.tr.on .pos,.tr.lv.on .pos{background:var(--navy);color:#fff}.tr.lv .pos{background:var(--soft)}
@@ -157,7 +157,7 @@ function gap(v){return v==null?'':(v>0?'+':'−')+(Math.abs(v)/1000).toFixed(1)}
 function span(v){v=Math.max(0,v);var s=Math.floor(v/1000),d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60),x=s%60;
   return (d?d+'d ':'')+(d||h?h+':'+String(m).padStart(2,'0'):String(m))+':'+String(x).padStart(2,'0')}
 function hm(t){return new Date(t).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
-function flag(c,cls){if(!c){return el('span','fl0')}var i=el('img',cls||'fl');i.src='https://flagcdn.com/w80/'+String(c).toLowerCase()+'.png';i.alt=String(c).toUpperCase();return i}
+function flag(c,cls){var i=el('img',cls||'fl');i.src=c?'https://flagcdn.com/w80/'+String(c).toLowerCase()+'.png':'/brand/no-flag.png';i.alt=c?String(c).toUpperCase():'?';return i}
 function code(n,taken){var l=Array.from(String(n||'').toUpperCase().replace(/[^\\p{L}\\p{N}]/gu,'')).join('')||'DRV';l=Array.from(l);l={slice:function(a,b){return this.c.slice(a,b).join('')},c:l};var cs=[l.slice(0,3),l.slice(0,2)+l.slice(-1),l.slice(0,1)+l.slice(2,4)];
   for(var i=0;i<cs.length;i++){var c=(cs[i]+'XXX').slice(0,3);if(!taken[c]){taken[c]=1;return c}}return l.slice(0,3)}
 function tagOf(x){var tm=x&&(x.team||(x.look&&x.look.tag?{tag:x.look.tag.text,color:x.look.tag.color}:null));return tm&&tm.tag?tm:null}

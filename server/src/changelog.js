@@ -85,6 +85,10 @@ export const CHANGELOG = [
       NEW(N_("SETTINGS › In-game displays: set a key, or a wheel or pad button, to hide and show the ghost cars while you drive.")),
       BETTER(N_("DOWNLOADS › TRACKS: RP24 Szuter (Olecko) by SKNN has a new version: the road on its real line and width, and a lighter load on your PC.")),
       BETTER(N_("DRIVE now asks you to update a community track first when its road has changed since your version.")),
+      NEW(N_("Drivers without a profile picture or a flag now show a \"?\" one, in the app and on the website.")),
+      BETTER(N_("Tracks and cars kept in subfolders of the game's mods folder now show in the game's menu together with those from DOWNLOADS.")),
+      FIX(N_("REMIX and licence stages whose files were taken out of the game by something else now leave the game's menu too: picking one could crash it.")),
+      FIX(N_("ACR Daily no longer switches off your other UE4SS mods. Any it had switched off need switching on once more.")),
     ],
   },
   {

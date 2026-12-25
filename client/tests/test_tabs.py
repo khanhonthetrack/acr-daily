@@ -106,6 +106,7 @@ class Harness(unittest.TestCase):
         sync = lambda target, daemon: mock.Mock(start=target)
         for p in (mock.patch('acr_daily.app.ui', side_effect=lambda w, fn, *x: fn(*x)),
                   mock.patch('acr_daily.tabsui.threading.Thread', side_effect=sync),
+                  mock.patch('acr_daily.avatars._tk', {}),                        # (pictures of this window only)
                   mock.patch('acr_daily.inboxui.threading.Thread', side_effect=sync)):
             p.start()
             self.addCleanup(p.stop)

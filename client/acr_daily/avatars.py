@@ -3,6 +3,7 @@
 get(url, size) returns a Tk image once it has been downloaded (in a thread), None until then or without Pillow,
 so the overlays draw a coloured dot instead.
 """
+import base64
 import io
 import threading
 import urllib.request
@@ -71,10 +72,41 @@ def get(url, size):
 
 FLAG_URL = 'https://flagcdn.com/w40/%s.png'      # (the website's flags, src/site.js: the same pictures)
 
+# a driver who set no flag: a "?" (the user, 25 Dec 2026), the website's /brand/no-flag.png (brand/no-flag.png)
+NO_FLAG = 'none'
+_NO_FLAG_PNG = (
+    'iVBORw0KGgoAAAANSUhEUgAAAHgAAABQBAMAAAAgtay6AAAAMFBMVEXv8/rn6/Lk5+7j5+7i5+7h5ezg5OvHzNOTmKBMUVsuND4tMz0sMjwr'
+    'MTsmLDYfJTBy7KUQAAADUUlEQVR42u2YT2wUVRzHPzOzwYTgzpsuGhTYPygHWbbdpSZNFSUavAhCQgJoiEYOaEmM/EuQE4EDpB7k4AGJicaD'
+    'oVGUQ0looiYqxIOBurWNCX+kHXe3J6TzZuegCd19HJaQ9rDtvMcJwtxe5n3m/eZ9f7/3+85YNzC/bB7BDwicmOtmEFjCM4LVuFMCdaNSajvF'
+    'apdhzdEt02cl3mvuZUdowqqy9suJ4HKi5OW23a4KvbBHN3zycejlpr8NFkz0rNZ756kN/Ue2NmVgdXcs6u8TU0WNsJUzcPjd8t3BMz/sPlrV'
+    'gOXSp3eO3BulLh3uzMaHK7/WyjOGXafr1dhwI50szErD6Q+TxbjpWfsiPVvz7PWu2Llt3VzXetk13S2FJ0+k44bdTOYzAM41ycokgFU5lRHx'
+    'dFZuHYCFfZ66EvmAej30i/HCdsqt5a70HPyoZ/CueHEzLBx2AZbtyH+ntl+t+kA4tSnmhv0zXQTsoQ+iNd2/PDsCIG+5cXNbplJATQko9O4T'
+    'gKXiF8bnAE/VAeVZeieJu6QfwA5nShoXTpcEQNMHrEABKCGteLB13QdwisBYrRPATYQxk4RU6l6+5C5kfUB4cZNkpmrPnfQBQiF0Ts9WbS7+'
+    'dMwH7NHJULdjqMlvjvmtaUntdjPa+/s7AOSPX9SFGxsPnR8BcAbSQrdX/fXTyZckwKr1L9fR27Bm+s2OEYAVgwOqqLly9P1vywGcH4+vjXT7'
+    'c3jtDQB74e69Y5pdEvX4CwKgc+izRkm3PzfdqgCc06fyjratsAMXYNWBHZG+J6n/7AL20PPnhL6tkDczEpS9sWrghkIlgGXvnTOyUlIAQtyH'
+    'D/vTFWY+zF6B5WMIn5FYCWFk4sRj77c97eevqpZxDMy85/iMR2jvttf01cRc7FxhN55wpTds5nqZ/GNCduwqZ40sc2/fVyKU++smcPXr87uk'
+    'OLGySxj47fSiTT4U0ptN4OXJAmDXKhV9qaKzLUsUKAOd5a3MfXwaqbkMxTywSISzH6IDu6+E8y3cXudGLgTIr6+0x5097UKK1OL//k8Nb5FL'
+    'DAojvPpWKjPeO9he5vYrs6CQTf799jopjEpSls7IJ1+MzOqZ8qv8GwlDmKkwB6bwox8ODw18BxpRFdw9lRRnAAAAAElFTkSuQmCC')
+
+
+def no_flag():
+    """The "?" flag as a PIL image, None without Pillow."""
+    if Image is None:
+        return None
+    if NO_FLAG not in _raw:
+        _raw[NO_FLAG] = Image.open(io.BytesIO(base64.b64decode(_NO_FLAG_PNG))).convert('RGBA')
+    return _raw[NO_FLAG]
+
 
 def flag(code, w=18, h=12):
-    """Tk image of a country's flag (ISO code, 'pl'), w x h px; None while loading, on failure or without Pillow."""
+    """Tk image of a country's flag (ISO code, 'pl'; none set: the "?"), w x h px; None while loading, on failure or
+    without Pillow."""
     code = str(code or '').lower()
+    if not code and Image is not None:
+        key = (NO_FLAG, w, h)
+        if key not in _tk:
+            _tk[key] = ImageTk.PhotoImage(no_flag().resize((w, h), Image.LANCZOS))
+        return _tk[key]
     if len(code) != 2 or not code.isalpha() or Image is None:
         return None
     url = FLAG_URL % code

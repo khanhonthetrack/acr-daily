@@ -205,7 +205,7 @@ export function specialPage(env, key) {
     bc:${tq('For streamers: the live overlay ›')},run:${tq('Under way')},open:${tq('Registration open')},n:${tq('{0} registered')},
     st:{driving:${tq('Driving')},done:${tq('Done')},turn:${tq('On turn')},waiting:${tq('Waiting')},'break':${tq('Break')},dnf:'DNF',dns:'DNS',retired:${tq('Out')}}};
   var P='/api/liverallies/'+SP.key+'/'+SP.starts,V=null,QN=0,busy=false;
-  function flag(c){if(!c)return null;var i=el('img','fl');i.src='https://flagcdn.com/w40/'+String(c).toLowerCase()+'.png';i.alt=String(c).toUpperCase();return i}
+  function flag(c){var i=el('img','fl');i.src=c?'https://flagcdn.com/w40/'+String(c).toLowerCase()+'.png':'/brand/no-flag.png';i.alt=c?String(c).toUpperCase():'?';return i}
   function who(x){var d=el('span');add(d,flag(x.country));if(x.team&&x.team.tag)add(d,el('b',null,'['+String(x.team.tag).replace(/\\$[0-9a-fA-F]{3}|\\$[a-zA-Z<>]/g,'')+'] '));
     add(d,document.createTextNode(x.name||''));return d}
   function ms(v){if(v==null)return '';var m=Math.floor(v/60000),s=((v%60000)/1000).toFixed(3);return m+':'+s.padStart(6,'0')}

@@ -119,7 +119,7 @@ addEventListener('resize',fit);fit();
 function $(id){return document.getElementById(id)}
 function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
 function add(p){for(var i=1;i<arguments.length;i++)if(arguments[i]!=null)p.appendChild(arguments[i]);return p}
-function flag(c){if(!c)return null;var i=el('img','fl');i.src='https://flagcdn.com/w80/'+String(c).toLowerCase()+'.png';i.alt=String(c).toUpperCase();return i}
+function flag(c){var i=el('img','fl');i.src=c?'https://flagcdn.com/w80/'+String(c).toLowerCase()+'.png':'/brand/no-flag.png';i.alt=c?String(c).toUpperCase():'?';return i}
 function ms(v){if(v==null)return '';var t=Math.max(0,v),m=Math.floor(t/60000),s=Math.floor((t%60000)/1000*1000)/1000;return m+':'+s.toFixed(3).padStart(6,'0')}
 function span(v){v=Math.max(0,v);var s=Math.floor(v/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return (h?h+':'+String(m).padStart(2,'0'):String(m).padStart(2,'0'))+':'+String(x).padStart(2,'0')}
 function words(s){return String(s||'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/_/g,' ')}

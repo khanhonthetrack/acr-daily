@@ -43,6 +43,7 @@
 // app, a run on one of its stages before the driver's run on it that belongs to no mode (practice: not this session's,
 // not a counted daily's, not the time trial's): a DNF, before the entry is made too (outRun).
 
+import { jsonText } from './nopicture.js';
 import { N_ } from './i18n.js';
 import { CARS, carByName } from './cars.js';
 import { TIMES } from './conditions.js';
@@ -1266,7 +1267,7 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
 
 // ------------------------------------------------------------------ the API
 
-const json = (data, status = 200) => new Response(JSON.stringify(data), {
+const json = (data, status = 200) => new Response(jsonText(data), {
   status, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' } });
 const err = (msg, status = 400) => json({ error: msg }, status);
 async function readBody(req) {

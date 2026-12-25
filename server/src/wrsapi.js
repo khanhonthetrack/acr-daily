@@ -8,6 +8,7 @@
 // for. The awards (wrsTick, the cron): each round's podium in wrs_awards once it is over (a trophy on the winner's driver
 // page), the season's top three once its last round is, and the champion's badge (src/shop.js).
 
+import { jsonText } from './nopicture.js';
 import { classify, loadItineraries, wrsArt, revealed, roundOf, roundsOf, SEASONS, seasonAt, seasonOf, standings, WRS, wrsSeries } from './wrs.js';
 import { eventsRows, routesRows } from './leaguesapi.js';
 import { phaseOf, DRIVER_ROW } from './liverallies.js';
@@ -17,7 +18,7 @@ import { WEATHER } from './conditions.js';
 
 export { wrsArt };
 
-const json = (data, status = 200) => new Response(JSON.stringify(data), {
+const json = (data, status = 200) => new Response(jsonText(data), {
   status, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' } });
 
 /** The stage lengths (game stage id -> m). */

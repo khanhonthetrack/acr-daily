@@ -1193,8 +1193,6 @@ def speaker_card(a, w, booth, now, kit):
 
 
 def _flag_img(code, img):
-    if not code:
-        return None
     try:
         from .ig_ranked import flag_png
         p = flag_png(code)

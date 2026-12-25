@@ -4627,4 +4627,8 @@ export default {
   "DOWNLOADS › TRACKS: RP24 Szuter (Olecko) by SKNN has a new version: the road on its real line and width, and a lighter load on your PC.": "ダウンロード › コース：SKNN 制作の RP24 Szuter（Olecko）に新バージョン。道が実際の位置と幅になり、PC への負荷も軽くなりました。",
   "DRIVE now asks you to update a community track first when its road has changed since your version.": "「ドライブ」は、お使いのバージョンから道が変わったコミュニティのコースを、先に更新するよう確認するようになりました。",
   "Events and ranked: starting Forêt de Munster right after Forêt in Alsace is no longer taken for a restart that ends your rally.": "イベントとランク戦：アルザスで Forêt の直後に Forêt de Munster をスタートしても、リスタートとみなされてラリーが終わることはなくなりました。",
+  "Drivers without a profile picture or a flag now show a \"?\" one, in the app and on the website.": "プロフィール画像や国旗を設定していないドライバーに、アプリとウェブサイトで「?」の画像や旗が表示されるようになりました。",
+  "Tracks and cars kept in subfolders of the game's mods folder now show in the game's menu together with those from DOWNLOADS.": "ゲームの mods フォルダー内のサブフォルダーに置いたコースと車が、ダウンロード のものと一緒にゲームのメニューに表示されるようになりました。",
+  "REMIX and licence stages whose files were taken out of the game by something else now leave the game's menu too: picking one could crash it.": "ほかの手段でファイルがゲームから外された REMIX とライセンスのステージが、ゲームのメニューからも消えるようになりました。選ぶとゲームが落ちることがありました。",
+  "ACR Daily no longer switches off your other UE4SS mods. Any it had switched off need switching on once more.": "ACR Daily がほかの UE4SS Mod をオフにすることはなくなりました。すでにオフになったものは、もう一度オンにしてください。",
 };

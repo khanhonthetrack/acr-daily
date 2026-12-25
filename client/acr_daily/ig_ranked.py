@@ -95,9 +95,9 @@ _flags = {}                             # code -> (its PNG or None, when looked)
 def flag_png(code):
     """A country's flag as a local PNG, made once (avatars.py fetches it, in a thread, the first time it is asked for:
     0.2 has no window that fetched it before, and no flag showed in the game, 22 Nov 2026). -> its path or None while
-    it comes (the page then says the code)."""
-    code = str(code or '').lower()
-    if len(code) != 2 or not code.isalpha():
+    it comes (the page then says the code). None set: the "?" flag."""
+    code = str(code or '').lower() or avatars.NO_FLAG
+    if code != avatars.NO_FLAG and (len(code) != 2 or not code.isalpha()):
         return None
     got = _flags.get(code)
     if got and (got[0] or time.monotonic() - got[1] < 5):
@@ -105,7 +105,7 @@ def flag_png(code):
     out = os.path.join(settings.DIR, PICS_DIR, 'flag-%s.png' % code)
     path = out if os.path.exists(out) else None
     if path is None:
-        raw = avatars._raw_of(avatars.FLAG_URL % code)
+        raw = avatars.no_flag() if code == avatars.NO_FLAG else avatars._raw_of(avatars.FLAG_URL % code)
         if raw:
             try:
                 os.makedirs(os.path.dirname(out), exist_ok=True)

@@ -105,7 +105,7 @@ ${I18N_JS()}
   function sv(tag,a){var e=document.createElementNS(NS,tag);for(var k in a||{})e.setAttribute(k,a[k]);return e}
   function fmt(ms){if(ms==null)return'–';var m=Math.floor(ms/60000),s=(ms%60000)/1000;return m+':'+(s<10?'0':'')+s.toFixed(3)}
   function secs(ms){return ms==null?'–':(ms/1000).toFixed(2)}
-  function flag(p,c){if(!c)return;var i=el('img','flagimg');i.src='https://flagcdn.com/w40/'+c+'.png';i.alt=c.toUpperCase();p.appendChild(i)}
+  function flag(p,c){var i=el('img','flagimg');i.src=c?'https://flagcdn.com/w40/'+c+'.png':'/brand/no-flag.png';i.alt=c?c.toUpperCase():'?';p.appendChild(i)}
   ${TM_JS}
   // a driver: their flag and team tag (x: {country, tag}), then the text
   function who(p,x,text){if(x){flag(p,x.country);if(x.tag)tmInto(p,x.tag.fmt,x.tag.text,x.tag.color,'teamtag')}p.appendChild(document.createTextNode(text||''));return p}

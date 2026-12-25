@@ -304,7 +304,7 @@ function seasonAbout(s){if(!s||!s.points)return (s&&s.about)||'';var t=s.points.
   return o+(s.points.retired===false?${tq('. A DNF or DSQ scores nothing.')}:${tq('. A DSQ scores nothing. A DNF scores nothing, unless an event\'s retirement rule keeps it in the results: then it scores for its place.')})}
 var COIN=${JSON.stringify(coinSvg())};   // an amount of credits (the credits pages): the coin by it
 ${BONUS_JS()}function cr(n,cls){var s=el('span','cr'+(cls?' '+cls:''),String(n));s.insertAdjacentHTML('beforeend',COIN);return s}
-function flag(p,c){if(!c)return;var i=el('img','flagimg');i.src='https://flagcdn.com/w40/'+c+'.png';i.alt=c.toUpperCase();p.appendChild(i)}
+function flag(p,c){var i=el('img','flagimg');i.src=c?'https://flagcdn.com/w40/'+c+'.png':'/brand/no-flag.png';i.alt=c?c.toUpperCase():'?';p.appendChild(i)}
 ${TM_JS}
 // a driver's team tag before their name: x.team {tag, color, tagFmt} (src/drivers.js), or x.look.tag {text, color, fmt}
 function teamTag(p,x){var t=x&&(x.team||(x.look&&x.look.tag));if(t&&(t.tag||t.text))tmInto(p,t.tagFmt||t.fmt,t.tag||t.text,t.color,'teamtag');return p}

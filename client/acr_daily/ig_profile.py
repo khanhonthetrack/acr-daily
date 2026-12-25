@@ -78,14 +78,15 @@ def avatar_png(url, px):
 
 
 def flag_png(code, w=30, h=20):
-    """A country's flag (the website's pictures, avatars.FLAG_URL) -> a PNG's path, or None."""
-    code = str(code or '').lower()
-    if len(code) != 2 or not code.isalpha() or avatars.Image is None:
+    """A country's flag (the website's pictures, avatars.FLAG_URL) -> a PNG's path, or None. None set:
+    the "?" flag."""
+    code = str(code or '').lower() or avatars.NO_FLAG
+    if code != avatars.NO_FLAG and (len(code) != 2 or not code.isalpha()) or avatars.Image is None:
         return None
-    url = avatars.FLAG_URL % code
+    url = avatars.NO_FLAG if code == avatars.NO_FLAG else avatars.FLAG_URL % code
     if (url, w) in _pics:
         return _pics[(url, w)]
-    raw = avatars._raw_of(url)
+    raw = avatars.no_flag() if url == avatars.NO_FLAG else avatars._raw_of(url)
     if not raw:
         return None
     return _saved((url, w), 'flag-%s-%dx%d.png' % (code, w, h), lambda: raw.convert('RGB').resize((w, h)))
@@ -281,7 +282,7 @@ def who(ig, d):
     colour = hexc(look.get('color'), WHITE) if not look.get('grad') else WHITE
     since = (_('Driving since %s') % i18n.strftime(_('%B %Y'), dt.datetime.fromtimestamp(d['since'] / 1000).timetuple())
              if d.get('since') else '')
-    place = row(img(flag_png(d.get('country')), 30, 20, va='c', pad=[0, 0, 10, 0]) if d.get('country') else None,
+    place = row(img(flag_png(d.get('country')), 30, 20, va='c', pad=[0, 0, 10, 0]),
                 txt('  ·  '.join(x for x in (a._country_name(d.get('country')), since) if x), 16, 'medium', FG2, va='c'),
                 pad=[0, 6, 0, 0])
     team_line = row(tag_pieces(team, 18), sp(10) if team.get('tag') else None,
@@ -615,7 +616,7 @@ def part_customize(ig, d):
     flag = chosen(ig, 'flag')
     code = next((cc for cc, n in (a.countries or []) if n == flag), None)
     flags = [note(_('By your name everywhere, and the ranking of your country.')),
-             row(img(flag_png(code), 30, 20, va='c', pad=[0, 0, 12, 0]) if code else None,
+             row(img(flag_png(code), 30, 20, va='c', pad=[0, 0, 12, 0]) if a.countries is not None else None,
                  size(quiet(tab_id(TAB, 'open', 'flag'), flag + '  ›', fg=WHITE, cal='l', al='f'), minw=420, va='c')
                  if a.countries is not None else txt(_('Loading…'), 18, 'medium', MUTED, va='c'),
                  sp(12), primary(tab_id(TAB, 'save_flag'), _('SAVE'), va='c') if a.countries is not None else None,

@@ -93,7 +93,7 @@ export function dailiesOverlayPage(q, site) {
 .r:nth-child(odd){background:rgba(19,33,61,.6)}
 .r .ps{min-width:30px;padding:0 4px;box-sizing:border-box;height:22px;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--navy);font-weight:800;font-size:16px;flex:none}
 .r.p1 .ps{background:var(--red);color:#fff}
-.r .fl{width:24px;height:16px;object-fit:cover;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}.r .fl0{width:24px;flex:none}
+.r .fl{width:24px;height:16px;object-fit:cover;flex:none;border-radius:2px;box-shadow:0 0 0 1px rgba(255,255,255,.15)}
 .r .dn{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:700}
 .tag{font-weight:700;font-size:14px;padding:1px 6px;letter-spacing:.05em;flex:none}
 .r .tm{width:96px;text-align:right;font-weight:700}.r .gp{color:var(--soft);font-weight:600}
@@ -157,7 +157,7 @@ function hoursLeft(v){var m=Math.max(0,Math.round(v/60000)),h=Math.floor(m/60);r
 function hm(t){return new Date(t).toLocaleTimeString(C.lang,{hour:'2-digit',minute:'2-digit',hour12:false})}
 function words(s){return String(s||'').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/_/g,' ')}
 function low(s){s=words(s);return s.charAt(0)+s.slice(1).toLowerCase()}
-function flag(c,cls){if(!c)return el('span','fl0');var i=el('img',cls||'fl');i.src='https://flagcdn.com/w80/'+String(c).toLowerCase()+'.png';i.alt=String(c).toUpperCase();return i}
+function flag(c,cls){var i=el('img',cls||'fl');i.src=c?'https://flagcdn.com/w80/'+String(c).toLowerCase()+'.png':'/brand/no-flag.png';i.alt=c?String(c).toUpperCase():'?';return i}
 function tagBox(tm){if(!tm||!tm.tag)return null;var b=el('span','tag',String(tm.tag).replace(/\\$[0-9a-fA-F]{3}|\\$[a-zA-Z<>]/g,'').slice(0,6).toUpperCase());
   b.style.background=tm.color?('#'+String(tm.color).replace('#','')):'#3A4F78';return b}
 function api(p){return fetch('/api/v1'+p,{cache:'no-store'}).then(function(r){return r.json().then(function(j){if(!r.ok)throw new Error(j.error||('error '+r.status));return j})})}

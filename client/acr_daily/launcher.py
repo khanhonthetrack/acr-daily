@@ -270,7 +270,7 @@ class Launcher:
             self.who.configure(text=drv.get('name') or a.s.get('name') or '')
             bal = (getattr(a, 'credits', None) or {}).get('balance')
             self.coins.configure(text=(_('%d credits') % bal) if bal is not None else '')
-            self._show_flag(drv.get('country'))
+            self._show_flag(drv.get('country') or '' if drv else None)
             self._show_team((drv.get('look') or {}).get('tag'))
         else:
             self.who.configure(text='')
@@ -317,9 +317,9 @@ class Launcher:
         a.root.after(EVERY_MS, self._refresh)
 
     def _show_flag(self, code):
-        """The driver's flag before their name (ig_ranked.flag_png: fetched once), none when not set."""
+        """The driver's flag before their name (ig_ranked.flag_png: fetched once; '': the "?"), none while signed out."""
         path = None
-        if code:
+        if code is not None:
             try:
                 from .ig_ranked import flag_png
                 path = flag_png(code)

@@ -49,6 +49,7 @@
 //                                             src/leagueteams.js)
 // GET /l/:id/banner (the picture) and the cron's leagueDiscordTick are called from src/index.js.
 
+import { jsonText } from './nopicture.js';
 import { CARS, carByName } from './cars.js';
 import { stageParts, SURFACE, WEATHER } from './conditions.js';
 import { webhook } from './discord.js';
@@ -79,7 +80,7 @@ import { budgetForApp, budgetOf, chargeRepairs, entryFeeStmt, eventBudget, PAID_
   seasonBudgetOut, teamBalance, teamIdOf } from './teambudget.js';
 import { careerDnf, careerForEvents, careerRepairs, careerStage, careerStart, careerSuperrally, careerWreck } from './careerhooks.js';
 
-const json = (data, status = 200) => new Response(JSON.stringify(data), {
+const json = (data, status = 200) => new Response(jsonText(data), {
   status, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' } });
 const err = (msg, status = 400) => json({ error: msg }, status);
 const verParts = (v) => String(v || '').split('.').map((x) => parseInt(x, 10) || 0);

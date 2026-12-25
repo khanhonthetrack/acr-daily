@@ -98,7 +98,7 @@ def _line(r, k):
     if r.get('team') and team_text(r['team']):
         tbg, tfg = tag_colours(r['team'])
         team = box(txt(team_text(r['team']), 14, 'bold', tfg, sp=40), bg=tbg, p=[7, 1, 7, 1], va='c', pad=[0, 0, 10, 0])
-    who = row(_flag(r.get('country'), 33, 22), sp(10) if r.get('country') else None, team,
+    who = row(_flag(r.get('country'), 33, 22), sp(10), team,
               txt(r['name'], 22, 'bold', WHITE, va='c'), va='c')
     where = col(row(chip(r['what'].upper(), fg='0A0A0B', bg=r['colour'].lstrip('#')), sp(fill=1)),
                 txt(r['stage'], 18, 'semi', SOFT, pad=[0, 6, 0, 0]),

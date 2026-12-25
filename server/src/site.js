@@ -332,7 +332,7 @@ ${STARS_JS()}
 
 ${STAGE_MAP_JS()}
 
-  function flag(parent,code){if(!code)return;var i=el('img','flagimg');i.src='https://flagcdn.com/w40/'+code+'.png';i.alt=code.toUpperCase();i.title=code.toUpperCase();i.width=18;i.height=12;parent.appendChild(i)}
+  function flag(parent,code){var i=el('img','flagimg');i.src=code?'https://flagcdn.com/w40/'+code+'.png':'/brand/no-flag.png';i.alt=i.title=code?code.toUpperCase():'?';i.width=18;i.height=12;parent.appendChild(i)}
   function sheet(x,b){
     var st=b.stats||{};x.stats.innerHTML='';
     [[st.drivers||0,${tq('drivers')}],[st.dnfs||0,${tq('DNF')}]].forEach(function(p,i){

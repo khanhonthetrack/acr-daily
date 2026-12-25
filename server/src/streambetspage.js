@@ -109,7 +109,7 @@ function draw(){var card=$('card');var now=Date.now()+SKEW;
   else st.appendChild(el('b',null,B.status==='resolved'?'RESULT':'REFUNDED'));
   // the subject: the driver (flag, progress, clock) / the two drivers / the line
   var sub=$('sub');sub.innerHTML='';var s=B.subject||{};
-  function fl(c){if(!c)return null;var i=el('img');i.src='https://flagcdn.com/w80/'+String(c).toLowerCase()+'.png';return i}
+  function fl(c){var i=el('img');i.src=c?'https://flagcdn.com/w80/'+String(c).toLowerCase()+'.png':'/brand/no-flag.png';return i}
   function live(sid){return LV&&LV.drivers?LV.drivers.filter(function(d){return d.steamId===sid})[0]:null}
   if(s.sid){var d=live(s.sid);var f1=fl(s.country);if(f1)sub.appendChild(f1);sub.appendChild(el('span',null,String(s.name||'').toUpperCase()));
     if(B.kind==='line')sub.appendChild(el('span',null,'· LINE '+cl(s.line)));if(B.kind==='win'&&s.gap!=null)sub.appendChild(el('span',null,'· LEADS BY '+cl(s.gap)));

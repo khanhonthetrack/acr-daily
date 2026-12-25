@@ -110,7 +110,7 @@ const commonJs = () => `
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
   function add(p){for(var i=1;i<arguments.length;i++)if(arguments[i]!=null)p.appendChild(arguments[i]);return p}
   function F(w){var a=arguments;return String(w).replace(/\\{(\\d)\\}/g,function(_,i){return a[+i+1]})}
-  function flag(c){if(!c)return null;var i=el('img','fl');i.src='https://flagcdn.com/w40/'+String(c).toLowerCase()+'.png';i.alt=String(c).toUpperCase();return i}
+  function flag(c){var i=el('img','fl');i.src=c?'https://flagcdn.com/w40/'+String(c).toLowerCase()+'.png':'/brand/no-flag.png';i.alt=c?String(c).toUpperCase():'?';return i}
   function who(x){var d=el('span');add(d,flag(x.country));if(x.team&&x.team.tag)add(d,el('b',null,'['+String(x.team.tag).replace(/\\$[0-9a-fA-F]{3}|\\$[a-zA-Z<>]/g,'')+'] '));
     var a=el('a',null,x.name||'');a.href='/d/'+x.steamId;add(d,a);return d}
   function ms(v){if(v==null)return '';var h=Math.floor(v/3600000),m=Math.floor(v%3600000/60000),s=((v%60000)/1000).toFixed(1);

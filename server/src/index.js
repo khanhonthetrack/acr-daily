@@ -13,6 +13,7 @@
 //          GET  /discord                  -> the Discord invite (the server widget's, else DISCORD_URL)
 //          POST /discord/interactions     Discord's calls for /event and its buttons (signed; src/discordrsvp.js)
 //          GET  /brand/acr-daily-icon-512.png  the logo as a PNG (the Discord bot's avatar)
+//          GET  /brand/no-picture.png, /brand/no-flag.png  the "?" of a driver without a picture, without a flag
 // Auth:    /auth/email/..., /auth/methods, /login's page: signing in by email (src/emaillogin.js)
 //          GET  /auth/steam/start?state=&port=&challenge=  -> Steam sign-in; /auth/steam/callback -> back to the app on
 //          127.0.0.1:port with a one-time code; POST /auth/exchange {state, code, verifier} -> the app's token
@@ -61,6 +62,8 @@ import { ADMIN_CSP, adminPage } from './adminpage.js';
 import { labMapPage } from './labmap.js';
 import { discordInvite, downloadUrl, latestVersion, releasePage, releaseSha256, siteDownloadUrl } from './release.js';
 import { ICON_PNG } from './brandpng.js';
+import { jsonText, NO_FLAG, NO_PICTURE, pictureSite } from './nopicture.js';
+import { NO_FLAG_PNG, NO_PICTURE_PNG } from './nopicturepng.js';
 import { CARS, POOL_CARS, carByName } from './cars.js';
 import { countryCode } from './countries.js';
 import { describe, pickConditions, stageParts, TIMES, WEATHER } from './conditions.js';
@@ -176,7 +179,7 @@ const ttDeps = (env) => ({ json, err, pool: () => dailyPool(env), hash: hashStr,
   tooOld: (req, body) => tooOld(env, req, body, dayOf(Date.now())), appVersion: appVersionOf, olderThan, startedMs });
 
 const json = (data, status = 200, extra = {}) =>
-  new Response(JSON.stringify(data), {
+  new Response(jsonText(data), {
     status,
     headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store', ...extra },
   });
@@ -1827,6 +1830,7 @@ async function adminCall(req, env, path) {
 async function route(req, env, ctx, L) {
   const url = new URL(req.url);
   const path = url.pathname.replace(/\/+$/, '') || '/';
+  pictureSite(env.SITE_URL || url.origin);
   // a page of one thing (an event, a championship, a cup, a driver, a team): its row read first (src/pagemeta.js), so
   // one that doesn't exist answers 404 with a page saying so, and a shared link shows its name and a line on it
   const thingPage = async (kind, id, make) => {
@@ -2017,6 +2021,10 @@ async function route(req, env, ctx, L) {
     if (path === '/brand/acr-daily-icon-512.png') {   // the logo as a PNG (the Discord bot's avatar)
       return new Response(Uint8Array.from(atob(ICON_PNG), (c) => c.charCodeAt(0)),
         { headers: { 'Content-Type': 'image/png', 'Cache-Control': 'public, max-age=86400' } });
+    }
+    if (path === NO_PICTURE || path === NO_FLAG) {   // the "?" of a driver without a picture, or a flag (src/nopicture.js)
+      return new Response(Uint8Array.from(atob(path === NO_FLAG ? NO_FLAG_PNG : NO_PICTURE_PNG), (c) => c.charCodeAt(0)),
+        { headers: { 'Content-Type': 'image/png', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'public, max-age=86400' } });
     }
     const cm = path.match(/^\/community\/([a-z0-9-]+)\.webp$/);   // a community's picture (the home page's spotlight)
     if (cm && Object.hasOwn(IMAGES, cm[1])) {
