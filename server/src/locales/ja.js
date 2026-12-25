@@ -4606,4 +4606,6 @@ export default {
   "The 2006 Ronde de la Giraglia's stage across Cap Corse, made from France's lidar terrain: tarmac over the hills between stone walls, with real landmarks and some 400 spectators. In the game it is under Giraglia 2006. 0.4 GB to download, 1 GB in the game.": "2006年のRonde de la Giragliaで使われた、カップ・コルスを横断するステージ。フランスのLiDAR地形データから作られ、石垣に挟まれた丘越えのターマックに実在のランドマークと約400人の観客が並びます。ゲームではGiraglia 2006にあります。ダウンロード0.4 GB、ゲーム内で1 GB。",
   "Ghost cars no longer stay parked at the stop control: they go once their driver's results screen opens, or a few seconds after they stop.": "ゴーストカーがストップコントロールに止まったままにならなくなりました。ドライバーのリザルト画面が開いたとき、または停止して数秒後に消えます。",
   "SETTINGS: with ghost cars on, the drivers' names over them can now be switched off.": "設定：ゴーストカーがオンのとき、その上のドライバー名を非表示にできるようになりました。",
+  "SETTINGS: choose which parts of the post-race interview you see: the question, the voice message, the text.": "設定：レース後インタビューで表示する項目（質問、ボイスメッセージ、テキスト）を選べるようになりました。",
+  "Writing a comment after a stage: the box no longer closes on its own while you type.": "ステージ後のコメント入力：入力中に入力欄が勝手に閉じなくなりました。",
 };

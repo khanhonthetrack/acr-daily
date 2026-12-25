@@ -4143,5 +4143,7 @@
  "%d of %d tracks": "%d / %d コース",
  "All": "すべて",
  "Drivers' names": "ドライバー名",
- "The name over each ghost car.": "ゴーストカーの上に表示される名前。"
+ "The name over each ghost car.": "ゴーストカーの上に表示される名前。",
+ "What to ask": "質問する内容",
+ "Show only the steps you use. At least one stays on.": "使う項目だけを表示します。少なくとも1つはオンのままです。"
 }

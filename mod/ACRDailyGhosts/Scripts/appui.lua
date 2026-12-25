@@ -1004,6 +1004,38 @@ end
 -- box's alone meanwhile (the game's input to the UI: the car isn't driven by the letters typed); Enter sends it, Esc
 -- puts it away. Only while the app says the chat is on the stage (data.chat).
 local chatbox = nil      -- {w, e (the EditableText), had (it had the keyboard), esc_t}
+
+-- HOLD: a box being typed in keeps the keyboard until the driver leaves it: Enter, Esc or a click. The game takes the
+-- keyboard to its own menu whenever that refreshes (the results screen, the main menu), and the box took that for "done"
+-- and went, a few words typed (NemethR, 25 Dec 2026: "[F9] You write a word [F9] another word"). Taken so, it is put
+-- back, the same box, its words and its cursor as they were.
+local HOLD = {
+    LEFT_S = 0.4,             -- (Enter / Esc / a click seen this long ago at most: the driver left it)
+    LOOK_S = 0.06,            -- (the key may be seen a frame or two after the keyboard went: waited for)
+    MAX = 12, IN_S = 10.0,    -- (taken this often in this long: let go, never a tug of war with the game)
+    GONE_S = 2.0,             -- (the app's interview missing this long: over; less, a refresh: the box stays)
+    left_t = -1e9,
+}
+function HOLD.left(t) HOLD.left_t = t end
+-- e: the box's own table, its keyboard gone now. -> "left" (the driver's doing), "wait" (not known yet), "back" (the
+-- game's: put it back)
+function HOLD.why(e, t)
+    if not (rawget(_G, "ACRDAILY_APPKEYS") and rawget(_G, "ACRDAILY_APPCLICK_ON")) then return "left" end   -- (no keys heard)
+    if t - HOLD.left_t < HOLD.LEFT_S then e.lost_t = nil return "left" end
+    if not e.lost_t then e.lost_t = t end
+    if t - e.lost_t < HOLD.LOOK_S then return "wait" end
+    e.lost_t = nil
+    if t - (e.back_t or -1e9) > HOLD.IN_S then e.back_t, e.backs = t, 0 end
+    e.backs = e.backs + 1
+    return e.backs > HOLD.MAX and "left" or "back"
+end
+-- the interview the box writes for, up now or not: -> is the box still wanted
+function HOLD.wanted(e, up, t)
+    if up then e.gone_t = nil return true end
+    e.gone_t = e.gone_t or t
+    return t - e.gone_t < HOLD.GONE_S
+end
+-- (HOLD ends)
 local function chat_input(pc, ui)
     pcall(function()
         local wbl = StaticFindObject("/Script/UMG.Default__WidgetBlueprintLibrary")
@@ -1074,7 +1106,8 @@ local function chat_open(t, target, words, hint, at, up)
     end
     local e = P.edits[1]
     if not e then w:RemoveFromParent() return end
-    chatbox = {w = w, e = e.w, had = false, t = t, target = target}
+    chatbox = {w = w, e = e.w, had = false, t = t, target = target, words = words or ""}
+    HOLD.left_t = -1e9                                 -- (the click on TYPE that opened it isn't one that leaves it)
     typing_flag(true)
     pcall(function() w:SetIsFocusable(true) end)
     chat_input(UEHelpers.GetPlayerController(), e.w)
@@ -1119,9 +1152,11 @@ local function quiz_anchor()
     return nil
 end
 
-local function chat_tick(t, key, on_stage, quiz_on, up)
+-- stay: over the stage still, no page or PAUSE menu up (the interview may be missing from one state of the app's: HOLD)
+local function chat_tick(t, key, on_stage, quiz_on, up, stay)
     if chatbox then
-        local alive = chatbox.target == "quiz" and quiz_on or chatbox.target ~= "quiz" and on_stage
+        local alive = chatbox.target ~= "quiz" and on_stage
+        if chatbox.target == "quiz" then alive = stay and HOLD.wanted(chatbox, quiz_on, t) end
         if not alive or not (chatbox.w and chatbox.w:IsValid()) then chat_close(t) return end
         if key == "ESCAPE" then
             chatbox.esc_t = t
@@ -1129,8 +1164,18 @@ local function chat_tick(t, key, on_stage, quiz_on, up)
         end
         local f = false
         pcall(function() f = chatbox.e:HasKeyboardFocus() end)
-        if f then chatbox.had = true end
-        if chatbox.had and not f then                   -- (Enter, or the box left: sent unless Esc left it)
+        if f then
+            chatbox.had, chatbox.lost_t = true, nil
+            if chatbox.target == "quiz" and frame % 15 == 0 then   -- (its words, for a level loading over it: new_world)
+                local ok, words = pcall(function() return chatbox.e:GetText():ToString() end)
+                if ok and words then chatbox.words = words end
+            end
+        end
+        local why = chatbox.had and not f and HOLD.why(chatbox, t) or nil
+        if why == "back" then                           -- (the game took the keyboard: the box has it again)
+            chat_input(UEHelpers.GetPlayerController(), chatbox.e)
+            pcall(function() chatbox.e:SetKeyboardFocus() end)
+        elseif why == "left" then                       -- (Enter, or the box left: sent unless Esc left it)
             if chatbox.target ~= "quiz" and not (chatbox.esc_t and t - chatbox.esc_t < 0.4) then
                 local ok, words = pcall(function() return chatbox.e:GetText():ToString() end)
                 if ok and words and words:gsub("%s", "") ~= "" then tell("chat", words) end
@@ -1458,8 +1503,23 @@ local function edits(t)
     for _, e in ipairs(page.edits) do
         if e.w:IsValid() then
             local f = e.w:HasKeyboardFocus()
-            if f then now_on = e end
+            if f then now_on, e.lost_t = e, nil end
+            local why = nil
             if e.had and not f then
+                why = "left"                             -- (one of the page's buttons has it: the driver went there)
+                local ours_ = false
+                for _, b in ipairs(page.buttons) do
+                    if b.btn:IsValid() and b.btn:HasKeyboardFocus() then ours_ = true break end
+                end
+                for _, o in ipairs(page.edits) do
+                    if o ~= e and o.w:IsValid() and o.w:HasKeyboardFocus() then ours_ = true break end
+                end
+                if not ours_ then why = HOLD.why(e, t) end
+            end
+            if why == "back" then pcall(function() e.w:SetKeyboardFocus() end) end
+            if why == "back" or why == "wait" then       -- (still the one typed in: HOLD)
+                now_on, f = e, true
+            elseif why == "left" then
                 if not (typing.esc_t and t - typing.esc_t < 0.4) and e.id then
                     local ok, words = pcall(function() return e.w:GetText():ToString() end)
                     tell("text", e.id .. " " .. (ok and words or ""))
@@ -1529,6 +1589,13 @@ local function new_world()
     menu = {cmd_n = cmd_n}
     page = nil
     ov = nil                                             -- (WATCH's broadcast: gone with the old level, made anew)
+    if chatbox then                                      -- (a box typed in: gone with it too, the interview's words kept)
+        if chatbox.target == "quiz" then tell("text", "quiz.words " .. (chatbox.words or ""))
+        else tell("chatkey", "idle") end
+        chatbox = nil
+        typing_flag(false)
+        chat_input(UEHelpers.GetPlayerController(), nil)
+    end
     if shown then
         shown = false
         tell("close")
@@ -1604,6 +1671,7 @@ function M.tick(t)
     end
     local key = rawget(_G, "ACRDAILY_APPKEY")
     _G.ACRDAILY_APPKEY = nil
+    if key == "RETURN" or key == "ESCAPE" or rawget(_G, "ACRDAILY_APPCLICK") == true then HOLD.left(t) end
     local clicked = rawget(_G, "ACRDAILY_TILE_CLICKED")
     _G.ACRDAILY_TILE_CLICKED = nil
 
@@ -1767,7 +1835,15 @@ function M.tick(t)
         if quiz.act == "type" then
             pcall(chat_open, t, "quiz", tostring(quiz.text or ""), tostring(quiz.hint or ""), quiz_anchor())
         else
+            if quiz.act == "text" then menu.type_t = t end   -- (no voice step: the app goes to the text, then the box)
             tell("click", "quiz:hot")
+        end
+    end
+    if menu.type_t and quiz and quiz.act == "type" and not chatbox then
+        local at = quiz_anchor()                         -- (nil until the text's step has been drawn once)
+        if at or t - menu.type_t > 1.5 then
+            menu.type_t = nil
+            pcall(chat_open, t, "quiz", tostring(quiz.text or ""), tostring(quiz.hint or ""), at)
         end
     end
     if ov and ov.w and ov.w:IsValid() and #(ov.buttons or {}) > 0 then
@@ -1783,6 +1859,8 @@ function M.tick(t)
                         pcall(chat_open, t, "quiz", tostring(quiz.text or ""), tostring(quiz.hint or ""), quiz_anchor())
                     end
                 else
+                    -- (the box still open: its words first, or SEND went without them)
+                    if chatbox and chatbox.target == "quiz" then pcall(chat_close, t) end
                     tell("click", b.id)                  -- (its answers, tabs, RECORD, SEND, LATER: the app's)
                 end
             end
@@ -1808,7 +1886,8 @@ function M.tick(t)
             b.pressed = p
         end
     end
-    pcall(chat_tick, t, key, chat_on, quiz ~= nil, state.data and state.data.chat_up)
+    pcall(chat_tick, t, key, chat_on, quiz ~= nil, state.data and state.data.chat_up,
+          on_stage and not shown and not menu.paused)
     -- ... and its keys (the keyboard's arrows: the driver before / after, the camera; Enter: the spectator menu)
     if want_ov and not chatbox and (key == "LEFT_ARROW" or key == "RIGHT_ARROW" or key == "UP_ARROW" or
                                     key == "DOWN_ARROW" or key == "RETURN" or key == "F") then

@@ -4678,4 +4678,6 @@ export default {
   "The 2006 Ronde de la Giraglia's stage across Cap Corse, made from France's lidar terrain: tarmac over the hills between stone walls, with real landmarks and some 400 spectators. In the game it is under Giraglia 2006. 0.4 GB to download, 1 GB in the game.": "Odcinek Ronde de la Giraglia 2006 przez Cap Corse, zrobiony z francuskich danych lidarowych: asfalt przez wzgórza między kamiennymi murami, z prawdziwymi miejscami i około 400 kibicami. W grze jest pod Giraglia 2006. 0,4 GB pobierania, 1 GB w grze.",
   "Ghost cars no longer stay parked at the stop control: they go once their driver's results screen opens, or a few seconds after they stop.": "Auta-duchy nie stoją już na kontroli stop: znikają, gdy kierowcy otworzy się ekran wyników, albo kilka sekund po zatrzymaniu.",
   "SETTINGS: with ghost cars on, the drivers' names over them can now be switched off.": "USTAWIENIA: przy włączonych autach-duchach można teraz wyłączyć nazwy kierowców nad nimi.",
+  "SETTINGS: choose which parts of the post-race interview you see: the question, the voice message, the text.": "USTAWIENIA: wybierz, które części wywiadu na mecie widzisz: pytanie, wiadomość głosową, tekst.",
+  "Writing a comment after a stage: the box no longer closes on its own while you type.": "Pisanie komentarza po odcinku: pole nie zamyka się już samo podczas pisania.",
 };

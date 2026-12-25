@@ -37,6 +37,8 @@ DEFAULTS = {
     'replays': {'on': True, 'keep': 100, 'send': 'auto'},
     # the post-race interview after a run (questionnaire.py): asked, or never
     'interview': True,
+    # ... and which of its three steps: 'question', 'voice', 'text' (None: all three)
+    'interviewParts': None,
     'admin': False,
     'adminKey': '',
 }

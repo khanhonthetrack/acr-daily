@@ -4606,4 +4606,6 @@ export default {
   "The 2006 Ronde de la Giraglia's stage across Cap Corse, made from France's lidar terrain: tarmac over the hills between stone walls, with real landmarks and some 400 spectators. In the game it is under Giraglia 2006. 0.4 GB to download, 1 GB in the game.": "2006 年 Ronde de la Giraglia 横穿科西嘉角的赛段，采用法国激光雷达地形数据制作：柏油路翻越丘陵、两侧石墙，有真实地标和约 400 名观众。游戏中位于 Giraglia 2006 下。下载 0.4 GB，游戏中占 1 GB。",
   "Ghost cars no longer stay parked at the stop control: they go once their driver's results screen opens, or a few seconds after they stop.": "幽灵车不再一直停在停车检查点：车手的成绩画面打开时，或停车几秒后，幽灵车就会消失。",
   "SETTINGS: with ghost cars on, the drivers' names over them can now be switched off.": "设置：开启幽灵车时，现在可以关闭车上方的车手名字。",
+  "SETTINGS: choose which parts of the post-race interview you see: the question, the voice message, the text.": "设置：可以选择赛后采访显示哪些部分：问题、语音留言、文字。",
+  "Writing a comment after a stage: the box no longer closes on its own while you type.": "赛段后写评论：输入时输入框不再自行关闭。",
 };

@@ -120,6 +120,71 @@ class InterviewOff(unittest.TestCase):
         go.assert_called_once()
 
 
+class InterviewParts(unittest.TestCase):
+    """NemethR, 25 Dec 2026: "I never add an audio message, would there be an option to just not even show it"."""
+
+    def off(self, a, *parts):
+        for p in parts:
+            ig_settings.click(ig_for(a), 'ask', p)
+
+    def test_all_three_until_picked_and_never_none(self):
+        a = app()
+        self.assertEqual(questionnaire.parts(a), questionnaire.TABS)
+        self.off(a, 'voice')
+        self.assertEqual(a.s['interviewParts'], ['question', 'text'])
+        a.save_settings.assert_called_once()
+        self.off(a, 'question', 'text')
+        self.assertEqual(questionnaire.parts(a), ('text',), 'the last one stays')
+        self.off(a, 'voice', 'question')
+        self.assertEqual(questionnaire.parts(a), questionnaire.TABS)
+
+    def test_shown_while_the_interview_is_on(self):
+        a = app()
+        self.assertIn('ask:voice', json.dumps(ig_settings.interview_panel(a)))
+        a.s['interview'] = False
+        self.assertNotIn('ask:voice', json.dumps(ig_settings.interview_panel(a)))
+
+    def test_no_voice_step(self):
+        a = app()
+        self.off(a, 'voice')
+        questionnaire.offer(a, DAILY)
+        self.assertEqual(a.quiz['tab'], 'question')
+        questionnaire.next_step(a)
+        self.assertEqual(a.quiz['tab'], 'question', 'an answer first')
+        questionnaire.pick(a, 0)
+        questionnaire.next_step(a)
+        self.assertEqual(a.quiz['tab'], 'text')
+        questionnaire.next_step(a)
+        self.assertEqual(a.quiz['tab'], 'text')
+        questionnaire.back(a)
+        self.assertEqual(a.quiz['tab'], 'question')
+        with mock.patch.object(questionnaire, 'voice') as v:
+            self.assertEqual(questionnaire.hotkey(a), 'text')      # (the comment key: to the text, nothing recorded)
+            self.assertEqual(questionnaire.hotkey(a), 'type')
+        v.assert_not_called()
+
+    def test_one_alone(self):
+        for part in questionnaire.TABS:
+            a = app()
+            self.off(a, *(t for t in questionnaire.TABS if t != part))
+            questionnaire.offer(a, DAILY)
+            self.assertEqual((a.quiz['tab'], a.quiz['tabs']), (part, (part,)))
+
+    def test_no_text_an_event_that_asks_for_it_alone_shows_nothing(self):
+        a = app()
+        self.off(a, 'text')
+        questionnaire.offer(a, dict(DAILY, kind='league', on='event:8/1'))
+        self.assertIsNone(a.quiz)
+        questionnaire.offer(a, DAILY)
+        self.assertEqual(a.quiz['tabs'], ('question', 'voice'))
+
+    def test_the_one_up_follows(self):
+        a = app()
+        questionnaire.offer(a, DAILY)
+        self.off(a, 'question')
+        self.assertEqual((a.quiz['tab'], a.quiz['tabs']), ('voice', ('voice', 'text')))
+
+
 class News(unittest.TestCase):
     """WHAT'S NEW in the page: Previously lists every version before, each opens its own page."""
 

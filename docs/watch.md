@@ -45,6 +45,8 @@ the app's language.
 After a daily or a ranked stage, a short post-race interview appears top left once your time is in. It has three
 steps: a question (everyone on the same daily or ranked stage gets the same one, so TV's poll adds up), a voice message
 of up to 20 seconds, and a line of text. After any other event's stage there's only the line of text.
+SETTINGS › General › POST-RACE INTERVIEW turns it off, or shows only the steps you use (question, voice, text). The box
+you type in stays open until you press Enter or Esc or click somewhere else, even when the game refreshes its menu.
 
 The comment key (F9, or the one set in SETTINGS › Timer › Keys in the game, or a wheel button) records the voice
 message or opens the text box. The microphone is the one in SETTINGS › Microphone.

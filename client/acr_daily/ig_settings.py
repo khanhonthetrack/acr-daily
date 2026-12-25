@@ -111,10 +111,16 @@ def interview_panel(a):
     """The post-race interview (questionnaire.py) after a run, or never (a player, 15 Dec 2026: "it's annoying to have to
     skip everytime during a rally weekend")."""
     from . import questionnaire
+    on, now = questionnaire.wanted(a), questionnaire.parts(a)
+    names = (('question', _('QUESTION')), ('voice', _('VOICE')), ('text', _('TEXT')))
+    which = row(*[choice('ask', t, (u'\u2713  ' if t in now else '') + name, t in now, pad=[0 if i == 0 else 6, 0, 0, 0])
+                  for i, (t, name) in enumerate(names)])
     return panel(_('POST-RACE INTERVIEW'),
                  setting(_('Ask me after each stage'),
                          _('A question, a voice message or a comment about your run. Off: no window to skip.'),
-                         switch('interview', questionnaire.wanted(a))))
+                         switch('interview', on)),
+                 setting(_('What to ask'), _('Show only the steps you use. At least one stays on.'),
+                         under=which) if on else None)
 
 
 def replays_panel(a):
@@ -475,6 +481,10 @@ def click(ig, action, arg):
             a.save_settings()
             if not on:
                 questionnaire.turned_off(a)
+    elif action == 'ask':                            # (which of its three steps)
+        from . import questionnaire
+        if questionnaire.set_part(a, arg, arg not in questionnaire.parts(a)):
+            a.save_settings()
     elif action == 'timer':
         if on != bool(o.get('visible', True)):
             a.toggle_overlay(on)

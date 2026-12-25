@@ -4201,5 +4201,7 @@
  "%d of %d tracks": "%d tracés sur %d",
  "All": "Tous",
  "Drivers' names": "Noms des pilotes",
- "The name over each ghost car.": "Le nom au-dessus de chaque voiture fantôme."
+ "The name over each ghost car.": "Le nom au-dessus de chaque voiture fantôme.",
+ "What to ask": "Que demander",
+ "Show only the steps you use. At least one stays on.": "N'afficher que les étapes que vous utilisez. Au moins une reste activée."
 }

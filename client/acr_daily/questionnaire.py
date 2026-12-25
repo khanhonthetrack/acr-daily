@@ -63,6 +63,49 @@ def wanted(app):
     return (getattr(app, 's', None) or {}).get('interview', True) is not False
 
 
+TABS = ('question', 'voice', 'text')   # the interview's steps, in order (1 of 3, 2 of 3, 3 of 3)
+
+
+def parts(app):
+    """SETTINGS > What to ask: the steps the driver wants of the three (NemethR, 25 Dec 2026: "I never add an audio
+    message, would there be an option to just not even show it"); all three until they pick, never none."""
+    p = (getattr(app, 's', None) or {}).get('interviewParts')
+    p = tuple(t for t in TABS if t in p) if isinstance(p, (list, tuple)) else ()
+    return p or TABS
+
+
+def set_part(app, part, on):
+    """One of the three switched on or off (the last one on stays on: none at all is SETTINGS' switch above it). The
+    interview up now follows. -> changed?"""
+    now = parts(app)
+    want = tuple(t for t in TABS if (on if t == part else t in now))
+    if part not in TABS or want == now or not want:
+        return False
+    app.s['interviewParts'] = list(want)
+    z = pending(app)
+    if z is not None and z['state'] in ('ask', 'failed'):
+        left = _tabs_for(app, z.get('full', True), z.get('q'))
+        if not left:
+            later(app)
+        else:
+            z['tabs'] = left
+            if z.get('tab') not in left:
+                m = getattr(app, '_mic', None)
+                if m is not None and m.state == 'recording':
+                    m.stop()
+                _to(z, left[0])
+    return True
+
+
+def _tabs_for(app, full, q):
+    """The steps of an interview for this driver: those they want (a run asked for its text alone: that, or none)."""
+    return tuple(t for t in parts(app) if (full or t == 'text') and (t != 'question' or q))
+
+
+def _tabs(z):
+    return z.get('tabs') or (TABS if z.get('full', True) else ('text',))
+
+
 def turned_off(app):
     """Switched off in SETTINGS: the one up goes, as LATER does it (one being sent still goes)."""
     z = pending(app)
@@ -130,6 +173,8 @@ def offer(app, o, title=None, early=False, held=False):
         return
     if not wanted(app):                               # (off in SETTINGS: no window after a run, of any kind)
         return
+    if o.get('kind') not in FULL_KINDS and 'text' not in parts(app):   # (it asks for a text only, not wanted)
+        return
     if o.get('kind') in HELD_KINDS and not held and o['on'] not in (getattr(app, 'quiz_done', None) or ()):
         h = _held(app)
         mine = dict(o, _early=early)
@@ -147,6 +192,9 @@ def offer(app, o, title=None, early=False, held=False):
     full = o.get('kind') in FULL_KINDS
     q = question_for(o['on']) if full else None
     full = full and q is not None
+    tabs = _tabs_for(app, full, q)
+    if not tabs:
+        return
     done = getattr(app, 'quiz_done', None)
     if done is None:
         done = app.quiz_done = set()
@@ -159,7 +207,7 @@ def offer(app, o, title=None, early=False, held=False):
     app.quiz = {'on': o['on'], 'what': o['what'], 'kind': o['kind'], 'short': o['short'],
                 'title': title or _('%s · YOUR RUN') % o['short'], 'q': q['id'] if full else None, 'a': None,
                 'state': 'ask', 'err': None, 'step': 'answer', 'text': before, 'before': before,
-                'tab': 'question' if full else 'text', 'full': full, 'voice': None, 'ready': not early,
+                'tab': tabs[0], 'tabs': tabs, 'full': full, 'voice': None, 'ready': not early,
                 'mode': o.get('mode') or None, 'open': None}
 
 
@@ -222,12 +270,22 @@ def pick(app, i):
         z['a'] = i
 
 
-TABS = ('question', 'voice', 'text')   # the interview's steps, in order (1 of 3, 2 of 3, 3 of 3)
-
-
 def _to(z, t):
     z['tab'], z['err'] = t, None
     z['step'] = 'answer' if t == 'question' else 'comment'
+
+
+def _step(app, z, by):
+    """The step after (1) or before (-1) the one shown, of those this driver wants."""
+    tabs, t = _tabs(z), z.get('tab', 'question')
+    k = (tabs.index(t) if t in tabs else 0) + by
+    if not 0 <= k < len(tabs) or by > 0 and t == 'question' and z['a'] is None:
+        return
+    if t == 'voice':
+        m = getattr(app, '_mic', None)
+        if m is not None and m.state == 'recording':
+            m.stop()
+    _to(z, tabs[k])
 
 
 def next_step(app):
@@ -238,14 +296,7 @@ def next_step(app):
     z = pending(app)
     if not z or not z.get('full', True):
         return
-    t = z.get('tab', 'question')
-    if t == 'question' and z['a'] is not None:
-        _to(z, 'voice')
-    elif t == 'voice':
-        m = getattr(app, '_mic', None)
-        if m is not None and m.state == 'recording':
-            m.stop()
-        _to(z, 'text')
+    _step(app, z, 1)
 
 
 def back(app):
@@ -253,33 +304,41 @@ def back(app):
     z = pending(app)
     if not z or not z.get('full', True):
         return
-    t = z.get('tab', 'question')
-    if t == 'text':
-        _to(z, 'voice')
-    elif t == 'voice':
-        m = getattr(app, '_mic', None)
-        if m is not None and m.state == 'recording':
-            m.stop()
-        _to(z, 'question')
+    _step(app, z, -1)
 
 
 def tab(app, t):
     """A step of the post-race interview by name (no tabs drawn any more: NEXT / BACK; kept for the comment key)."""
     z = pending(app)
-    if z and t in TABS and (z.get('full', True) or t == 'text'):
+    if z and t in _tabs(z):
         _to(z, t)
+
+
+def _key_act(z):
+    """What the comment key does now (hotkey): 'type', 'rec', 'text', or 'none' (the question alone wanted)."""
+    if z.get('tab') == 'text':
+        return 'type'
+    tabs = _tabs(z)
+    return 'rec' if 'voice' in tabs else 'text' if 'text' in tabs else 'none'
 
 
 def hotkey(app):
     """The comment key (F9, or the one picked in SETTINGS › Timer › Keys in the game; a wheel's COMMENT button) with the
     interview up, as the old comment card had it (the user, 2 Dec 2026: "for comment or record use also the old key
     binding (like F9 in my case)"): on the text, or a text-only interview, the box to type in (opened by the mod:
-    stage_state's 'act'); else the voice message, recorded or stopped. -> 'type', 'rec' or None (none up)."""
+    stage_state's 'act'); else the voice message, recorded or stopped; no voice step: on to the text, its box opened by
+    the mod once it is there. -> 'type', 'rec', 'text' or None (none up, or the question alone)."""
     z = pending(app)
     if z is None:
         return None
-    if not z.get('full', True) or z.get('tab') == 'text':
+    act = _key_act(z)
+    if act == 'type':
         return 'type'
+    if act == 'text':
+        _to(z, 'text')
+        return 'text'
+    if act != 'rec':
+        return None
     _to(z, 'voice')
     voice(app, 'rec')
     return 'rec'
@@ -381,8 +440,8 @@ def send(app, ui):
     vo = z.get('voice')
     flip = z.get('open') is not None and may_open(z) and bool(words)   # (FOR EVERYONE changed, on a line)
     if z['a'] is None and line is None and not vo and not flip:   # (nothing to send yet)
-        z['err'] = _('Answer the question, record a message or write a line first.') if z.get('full', True) else \
-            _('Write a line first.')
+        z['err'] = _('Write a line first.') if _tabs(z) == ('text',) else \
+            _('Answer the question, record a message or write a line first.')
         return
     z['_ui'] = ui
     m = getattr(app, '_mic', None)
@@ -520,9 +579,12 @@ def _interview(app, z, q, kit):
     m = _voice_state(app, z)
     head = col(txt(_('POST-RACE INTERVIEW') if full else z.get('title') or _('YOUR COMMENT'), 20, 'bold', c['WHITE']),
                txt(z['what'], 16, 'medium', c['SOFT'], pad=[0, 2, 0, 0]))
-    step = TABS.index(z['tab']) if full and z.get('tab') in TABS else len(TABS) - 1
-    last = step == len(TABS) - 1
-    if last:                                           # (3 OF 3, or the text alone: SEND)
+    tabs = _tabs(z)                                    # (those of the three this driver wants: SETTINGS)
+    step = tabs.index(z['tab']) if z.get('tab') in tabs else len(tabs) - 1
+    last = step == len(tabs) - 1
+    if last and z['tab'] == 'question' and z['a'] is None:   # (the question alone: SEND once an answer is picked)
+        go = None
+    elif last:                                         # (3 OF 3, or the text alone: SEND)
         go = primary('quiz:send', _('SENDING…') if sending else _('SEND'))
     elif z['tab'] == 'question':                       # (1 OF 3: NEXT once an answer is picked)
         go = primary('quiz:next', _('NEXT')) if z['a'] is not None else None
@@ -530,11 +592,11 @@ def _interview(app, z, q, kit):
         go = primary('quiz:next', _('NEXT'))
     buttons = row(quiet('quiz:back', _('BACK')) if full and step > 0 else None, sp(8) if full and step > 0 else None,
                   go, sp(8) if go else None, quiet('quiz:close', _('LATER')), va='c')
-    if full:                                           # ('QUESTION  ·  1 OF 3' and three marks, the step's lit)
-        label = (_('QUESTION'), _('VOICE'), _('TEXT'))[step]
+    if full and len(tabs) > 1:                         # ('QUESTION  ·  1 OF 3' and three marks, the step's lit)
+        label = {'question': _('QUESTION'), 'voice': _('VOICE'), 'text': _('TEXT')}[tabs[step]]
         marks = [box(sp(w=28, h=4), bg=c['WHITE'] if i <= step else c['PANEL2'], r=2,
-                     pad=[0 if not i else 4, 0, 0, 0]) for i in range(len(TABS))]
-        steps = row(txt('%s  ·  %s' % (label, _('%d OF %d') % (step + 1, len(TABS))), 15, 'bold', c['SOFT']),
+                     pad=[0 if not i else 4, 0, 0, 0]) for i in range(len(tabs))]
+        steps = row(txt('%s  ·  %s' % (label, _('%d OF %d') % (step + 1, len(tabs))), 15, 'bold', c['SOFT']),
                     sp(12), *marks, va='c', pad=[0, 12, 0, 12])
     else:
         steps = sp(h=12)
@@ -630,11 +692,11 @@ def comment_key(app):
 
 def stage_state(app):
     """What the mod needs for the interview's box over the stage (appui.lua data.quiz): its words, its hint, the comment
-    key and what it does now ('type': the mod opens the box itself; 'rec': it tells the app, quiz:hot -> hotkey); None
-    while it isn't up."""
+    key and what it does now ('type': the mod opens the box itself; 'rec': it tells the app, quiz:hot -> hotkey; 'text':
+    both, the app's step first); None while it isn't up."""
     z = pending(app) if on_stage(app) else None
     if z is None:
         return None
-    act = 'type' if not z.get('full', True) or z.get('tab') == 'text' else 'rec'
+    act = _key_act(z)
     return {'text': z.get('text') or '', 'hint': _('How did it go? One line. Enter to keep it.'),
             'key': comment_key(app), 'act': act}

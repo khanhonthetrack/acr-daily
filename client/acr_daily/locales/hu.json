@@ -4143,5 +4143,7 @@
  "%d of %d tracks": "%d / %d pálya",
  "All": "Összes",
  "Drivers' names": "Versenyzők nevei",
- "The name over each ghost car.": "A név minden szellemautó fölött."
+ "The name over each ghost car.": "A név minden szellemautó fölött.",
+ "What to ask": "Mit kérdezzünk",
+ "Show only the steps you use. At least one stays on.": "Csak azok a lépések látszanak, amelyeket használsz. Legalább egy bekapcsolva marad."
 }

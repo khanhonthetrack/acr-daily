@@ -4143,5 +4143,7 @@
  "%d of %d tracks": "%d / %d 条赛道",
  "All": "全部",
  "Drivers' names": "车手名字",
- "The name over each ghost car.": "每辆幽灵车上方显示的名字。"
+ "The name over each ghost car.": "每辆幽灵车上方显示的名字。",
+ "What to ask": "询问内容",
+ "Show only the steps you use. At least one stays on.": "只显示你使用的步骤。至少保留一项开启。"
 }

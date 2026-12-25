@@ -291,6 +291,14 @@ class Offers(unittest.TestCase):
         self.assertIn('quiz:type', page)
         self.assertNotIn('quiz.words', page)                          # (no box of the pages' over the stage)
         self.assertEqual(questionnaire.stage_state(a)['text'], '')
+        a.s['interviewParts'] = ['question']                          # (SETTINGS: the question alone: SEND once answered)
+        a.quiz['tab'], a.quiz['tabs'], a.quiz['a'] = 'question', ('question',), None
+        page = json.dumps(questionnaire.stage_panel(a, kit))
+        self.assertNotIn('quiz:send', page)
+        self.assertNotIn(' OF ', page)
+        self.assertEqual(questionnaire.stage_state(a)['act'], 'none')
+        questionnaire.pick(a, 0)
+        self.assertIn('quiz:send', json.dumps(questionnaire.stage_panel(a, kit)))
         judge.state = 'running'
         self.assertIsNone(questionnaire.stage_panel(a, kit))
         self.assertIsNone(questionnaire.stage_state(a))
