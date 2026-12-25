@@ -200,6 +200,12 @@ class OwnNames(unittest.TestCase):
         for f in ('zz_acrxs_lousa_registry_99_P.utoc', 'zz_acrxs_s_acrxsptlousa_P.ucas'):
             self.assertEqual(sw._group_of(f), 'lousa', f)
 
+    def test_giraglia_and_other_acr_map_generator_stages_are_a_set_of_their_own(self):
+        # (25 Dec 2026: vbrdjgreg's, its menu tables and scenery in containers of their own)
+        for f in ('zz_acrmg_registry_2_P.utoc', 'zz_acrmg_s_acrmggiragliass1_P.ucas', 'zz_acrmg_s_perafortss4_P.utoc',
+                  'pakchunk99-GiragliaMenu_P.utoc', 'pakchunk99-PublicCorse_P.pak'):
+            self.assertEqual(sw._group_of(f), 'acrmg', f)
+
     def test_the_contour_stages_are_not_sandos(self):
         # (25 Dec 2026: each with a stage list of its own in its Menu container)
         for f in ('pakchunk99-ContourMenuLidar83d59aac2cc7_1_P.utoc', 'pakchunk99-ContourPaintLidar50fc9107d53d_99_P.ucas'):

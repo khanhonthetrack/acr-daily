@@ -489,6 +489,8 @@ export const GEO_FITS = {
   // PF track creator's Fafe (25 Dec 2026): not fitted, worked out: the kit's own map grid (EPSG:3763) and where its builder puts
   // it (tools/gamefiles/kit_routes.py); Lousã done the same way comes within 1.1 m of its fit above
   "Portugal - PEC de Fafe Fafe": {"lat": 41.4789952, "lon": -8.080551, "rotDeg": 155.0, "mirror": "x", "medianM": 1.0, "p90M": 1.0, "ok": true},
+  // vbrdjgreg's Macinaggio - Centuri in Cap Corse (25 Dec 2026), on its real road
+  "Giraglia 2006 Macinaggio - Centu": {"lat": 42.96968, "lon": 9.4156505, "rotDeg": 173.4, "mirror": "x", "medianM": 2.3, "p90M": 7.4, "ok": true},
   // ... and Marcin Steblej's in Poland (tools/gamefiles/tcacr_routes.py, geo/fit_line.py)
   "Goworów Goworów": {"lat": 50.1486999, "lon": 16.7446485, "rotDeg": 122.98, "mirror": "x", "medianM": 1.6, "p90M": 2.4, "ok": true},
   "Goworów Gravel Goworów Gravel": {"lat": 50.1486999, "lon": 16.7446485, "rotDeg": 122.98, "mirror": "x", "medianM": 1.6, "p90M": 2.4, "ok": true},   // (the same road, on gravel)

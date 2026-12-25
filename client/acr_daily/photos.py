@@ -74,7 +74,7 @@ RALLY_ALIAS = {'sweden': 'sweden-3', 'finland': 'balti-ouninpohja', 'world:-finl
                'thiérache': 'thierache', "côte-d'opale": 'neyte-rallye-du-touquet', 'rallye-du-touquet': 'seby31-crequy',
                'czechia': 'community', 'chile': 'community',                    # (Sando's BioBio: no photo of it yet, the community's own)
                'janvi-stages': 'janvi-demo', 'janvi': 'janvi-demo', 'contour-stages': 'contour-panuco',
-               'portugal---pec-de-fafe': 'pf-fafe'}
+               'portugal---pec-de-fafe': 'pf-fafe', 'giraglia-2006': 'vbrdjgreg-giraglia'}
 # the community stages' own photos: (how their stage ids start, the photo), the first that fits
 STAGE_PHOTOS = (('RSFafeFade', 'balti-fafe'), ('RSOuninpohjaFade', 'balti-ouninpohja'), ('RsgLaukaa', 'lari-laukaa'),
                 ('AcrXsVt99', 'acrp-goworow'), ('AcrXsVp53', 'acrp-spalona'), ('AcrXsYf39', 'acrp-spalona-1983'),
@@ -82,7 +82,7 @@ STAGE_PHOTOS = (('RSFafeFade', 'balti-fafe'), ('RSOuninpohjaFade', 'balti-ouninp
                 ('Semetin', 'community'),                 # (Albert Palahí's: none of its own yet)
                 # (generaljudas' Contour stages, 25 Dec 2026)
                 ('ContourLidar83d59aac2cc7', 'contour-el-habal'), ('ContourLidar50fc9107d53d', 'contour-panuco'),
-                ('ContourLidar7d9337491888', 'contour-kuri-bush'), ('ContourLidarebbcea16b100', 'contour-free-draw-hairpin'),
+                ('ContourLidar7d9337491888', 'contour-kuri-bush'), ('ContourLidarebbcea16b100', 'contour-free-draw-hairpin'), ('AcrMgGiraglia', 'vbrdjgreg-giraglia'),
                 ('AcrXsLB00', 'community'),               # (SKNN's RP24 Szuter: no picture of its own yet, as its card)
                 # (Neyte's pack: the new versions first, their ids start as the old ones')
                 ('FrencqWidehemV2', 'neyte-rallye-du-touquet'), ('CamiersLongvilliersSisteron', 'neyte-camiers-longvilliers-2'),

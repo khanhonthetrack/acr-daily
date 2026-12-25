@@ -75,9 +75,10 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
-    version: '0.2.31', date: '2026-12-26', title: N_("Five new stages: PEC de Fafe and four in the Contour desert"), photo: 'pf-fafe',
+    version: '0.2.31', date: '2026-12-26', title: N_("Six new stages: PEC de Fafe, Giraglia and four in the Contour desert"), photo: 'pf-fafe',
     changes: [
       NEW(N_("DOWNLOADS › TRACKS: PEC de Fafe by PF track creator, 11 km of Rally de Portugal gravel, built on your PC. Also for Rally Weekend and events.")),
+      NEW(N_("DOWNLOADS › TRACKS: Macinaggio - Centuri by vbrdjgreg, 13.4 km of tarmac from Corsica's 2006 Giraglia. Also for Rally Weekend and events.")),
       NEW(N_("DOWNLOADS › TRACKS: four Contour stages by generaljudas, desert gravel from 1.3 to 15 km. Also for Rally Weekend and events.")),
       NEW(N_("DOWNLOADS › TRACKS: pick tracks by country, author, surface or what's installed, or search. Each track's credits are now a click away.")),
       FIX(N_("Pressing DRIVE on a licence test whose stage is missing from the game no longer crashes the game.")),

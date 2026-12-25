@@ -151,11 +151,11 @@ test('other tools\' stages: Lousã to an app that installs it (0.1.6 on), WRC Ge
   assert.deepEqual(ids(catalog('')), ['acrdaily-london']);                      // (an app that doesn't say its version)
   assert.deepEqual(ids(catalog('', { app: '0.1.5' })), ['acrdaily-london']);
   const testIds = ids(catalog('', { test: true }));
-  assert.deepEqual(testIds.slice(0, 21), ['acrdaily-london', 'hattori-lousa', 'oxmod-thierache-s1', 'oxmod-chemin-erables',
+  assert.deepEqual(testIds.slice(0, 22), ['acrdaily-london', 'hattori-lousa', 'oxmod-thierache-s1', 'oxmod-chemin-erables',
     'palahi-tossa-full', 'palahi-semetin', 'neyte-rallye-du-touquet', 'seby31-crequy',
     'acrp-goworow', 'acrp-spalona', 'acrp-spalona-1983', 'acrp-goworow-gravel', 'acrp-goworow-snow', 'acrp-jaszkowa', 'sknn-rp24-szuter',
-    'contour-el-habal', 'contour-panuco', 'contour-kuri-bush', 'contour-free-draw-hairpin', 'pf-fafe', 'wrcg-es-ss1']);
-  assert.equal(testIds.length, 42);
+    'contour-el-habal', 'contour-panuco', 'contour-kuri-bush', 'contour-free-draw-hairpin', 'pf-fafe', 'vbrdjgreg-giraglia', 'wrcg-es-ss1']);
+  assert.equal(testIds.length, 43);
   for (const app of ['0.1.6', '0.1.7', '0.2.0']) {
     assert.deepEqual(ids(catalog('', { app })), ['acrdaily-london', 'hattori-lousa']);
   }
@@ -464,4 +464,25 @@ test('every track says its country, for the filter in DOWNLOADS (25 Dec 2026), n
   const res = new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } });
   const pl = await (await localized(res, 'pl', new Request('https://acrdaily.com/api/community'))).json();
   assert.deepEqual(of(pl, 'sknn-rp24-szuter'), [{ code: 'pl', name: 'Polska' }]);
+});
+
+test("vbrdjgreg's Macinaggio - Centuri (25 Dec 2026): from their own link, their overtake.gg page behind it, everyone credited", () => {
+  const find = (app) => catalog('', { app }).categories[0].items.find((x) => x.id === 'vbrdjgreg-giraglia');
+  assert.equal(find('0.2.30'), undefined, "an app that takes its stage list for Sando's");
+  const it = find('0.2.31'), z = it.package.zip, page = 'https://www.overtake.gg/threads/giraglia-2006-macinaggio-centuri-corsica.303728/';
+  assert.deepEqual([it.name, it.author, it.group, it.location, it.surface], ['Macinaggio - Centuri', 'vbrdjgreg', 'acrmg', 'Giraglia 2006', 'Tarmac']);
+  assert.ok(z.url.startsWith('https://drive.usercontent.google.com/download?id='));
+  assert.deepEqual([z.page, it.page, it.support.url], [page, page, page]);
+  assert.deepEqual(it.countries, [{ code: 'fr', name: 'France' }]);
+  assert.equal(it.package.files.length, 12);
+  assert.equal(it.package.files.reduce((a, f) => a + f.size, 0), 958814940);
+  for (const f of it.package.files) {
+    assert.match(f.name, /^(zz_acrmg_|pakchunk99-(GiragliaMenu|PublicCorse)_)[a-z0-9_]*P\.(pak|ucas|utoc)$/);
+    assert.match(f.sha256, /^[0-9a-f]{64}$/);
+    assert.ok(f.from.endsWith('/COPY INTO ~mods/' + f.name));
+  }
+  // (its maker's name, the tool as its terms ask, and the open data's)
+  assert.match(it.credits, /^By vbrdjgreg.*Made with ACR Map Generator \(github\.com\/icq4ever\/ACRMapGenerator\).*© IGN.*© OpenStreetMap/);
+  assert.equal(itemOfStage('AcrMgGiragliaSS1FullForward').id, it.id);
+  assert.ok(COMMUNITY_EVENT_GROUPS.includes('acrmg'));
 });

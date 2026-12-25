@@ -517,6 +517,10 @@ def download(man, progress=None, cancel=None, timeout=60):
                     if have:
                         headers['Range'] = 'bytes=%d-' % have
                     src = urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=timeout)
+                    # (a page in place of the file: Google Drive's "too many downloads today". Its own page has it)
+                    if man['zip'].get('page') and (src.headers.get('Content-Type') or '').startswith('text/html'):
+                        src.close()
+                        raise CommunityError('page', man['zip']['page'])
                     if have and getattr(src, 'status', 200) != 206:   # (no range: the whole file again)
                         have = 0
                         out.seek(0)

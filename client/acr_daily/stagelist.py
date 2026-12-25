@@ -106,7 +106,9 @@ OPEN = {'neyte': 'Stages by Neyte (overtake.gg).', 'crequy': 'Stage by Seby31 (o
         # (25 Dec 2026: generaljudas' four Contour stages, Free Practice only, all under one place, Contour Stages: UNION)
         'contour': 'Contour Stages by generaljudas (generaljudas.github.io/contour-track-painter).',
         # (25 Dec 2026: PF track creator's Fafe, a place of its own beside Lousã's: rallyweekend.OWN_PLACE)
-        'pftrack': 'Stage by PF track creator (ko-fi.com/pftrackcreator).'}
+        'pftrack': 'Stage by PF track creator (ko-fi.com/pftrackcreator).',
+        # (25 Dec 2026: ACR Map Generator's stages, vbrdjgreg's Giraglia the first: none brings a calendar)
+        'acrmg': 'Made with ACR Map Generator (github.com/icq4ever/ACRMapGenerator).'}
 # The list Albert Palahí's own installer adds beside his stages (one of a fixed set, by which of them it found): every row of
 # it is in the stages' own containers, and after a stage is taken out here it still names it, a stage the game hasn't.
 MENU = re.compile(r'^tramosmenu_\d+_P$', re.I)

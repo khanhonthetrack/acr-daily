@@ -57,6 +57,9 @@ GROUPS = {'acrdaily': (('~mods',), ('zz_acrxs_',)), 'lousa': (('~mods',), ('zz_a
           'contour': (('', '~mods'), ('pakchunk99-contour',)),
           # (25 Dec 2026: PF track creator's Fafe, a kit like Lousã's: its own names, or its files were London's)
           'pftrack': (('~mods',), ('zz_acrxs_fafe_', 'zz_acrxs_s_acrxsptfafe_')),
+          # (25 Dec 2026: ACR Map Generator's stages, any maker's: its own names; and vbrdjgreg's Giraglia, which adds a container of
+          # menu tables, the loading screens among them, and one of scenery)
+          'acrmg': (('', '~mods'), ('zz_acrmg_', 'pakchunk99-giragliamenu', 'pakchunk99-publiccorse')),
           'wrcg': (('', '~mods'), ('pakchunk99-wrcg',)), 'sando': None}
 _PACENOTE = re.compile(rb'DT_Pacenote([A-Za-z0-9_]{3,60})')
 _STOCK = re.compile(r'^(global|pakchunk\d+(optional)?-windows)\.', re.I)

@@ -597,6 +597,19 @@ class Built(unittest.TestCase):
         cal = {r['Name'] for r in sl._rows(self.written['DT_RallyWeekendCalendarPreset.uasset'])}
         self.assertTrue({'WrcgCostaBravaRallyWeekendShort', 'SemetinRallyWeekendShort'} <= cal)
 
+    def test_giraglia_gets_calendars_of_its_place(self):
+        # (25 Dec 2026: vbrdjgreg's, made with ACR Map Generator: Free Practice only in its own list)
+        from acr_daily import rallyweekend as rw
+        run = self._only([('zz_acrmg_registry_2_P', [TRACKS],
+                           [track('AcrMgGiragliaSS1', 'AcrMgGiraglia', 'AcrMgGiragliaSS1FullForward', ('FreePractice',))])])
+        self.assertEqual(list(sl.sets(self.game)), ['acrmg'])
+        self.assertTrue(sl.needed(self.game))
+        sl.build(self.game, self.tool, run=run)
+        rows = {r['Name']: r for r in sl._rows(self.written['DT_Tracks.uasset'])}
+        self.assertEqual(types(rows['AcrMgGiragliaSS1']), ['FreePractice', 'Rally'])
+        self.assertEqual(rw.location_preset('AcrMgGiragliaSS1FullForward'), 'AcrMgGiragliaWeekendShort')
+        self.assertIn('AcrMgGiragliaWeekendLong', {r['Name'] for r in sl._rows(self.written['DT_RallyWeekendCalendarPreset.uasset'])})
+
     def test_the_contour_stages_and_fafe_in_one_list_with_calendars_of_their_places(self):
         # (25 Dec 2026: generaljudas' stages, each with a stage list of its own, all in one place; PF track creator's Fafe,
         # whose id has Lousã's code and whose place is its own)

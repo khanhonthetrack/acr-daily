@@ -1096,6 +1096,58 @@ const PF_FAFE = {
   },
 };
 
+// vbrdjgreg's Macinaggio - Centuri (25 Dec 2026, the user: "Put credits and link to overtake page"), the Ronde de la Giraglia's stage in
+// Cap Corse, made with ACR Map Generator from IGN's open lidar. Its maker asked for it in our list, with their name, the tool's
+// (its terms ask for it on every stage) and their overtake.gg page, and gave this Google Drive link so it installs by itself; if
+// Drive no longer gives it (its daily limit), INSTALL opens the overtake.gg page. A stage list of its own in ACR Map Generator's
+// name for one, and a container of menu tables: one set from 0.2.31 (stageswitch.GROUPS 'acrmg'). Never hosted here.
+const GIRAGLIA_PAGE = 'https://www.overtake.gg/threads/giraglia-2006-macinaggio-centuri-corsica.303728/';
+const GIRAGLIA = {
+  id: 'vbrdjgreg-giraglia',
+  kind: 'track',
+  minApp: CONTOUR_APP,
+  eventsApp: CONTOUR_APP,
+  name: 'Macinaggio - Centuri',
+  subtitle: 'vbrdjgreg · 13.4 km · tarmac · Corsica',
+  description: "The 2006 Ronde de la Giraglia's stage across Cap Corse, made from France's lidar terrain: tarmac over the "
+    + 'hills between stone walls, with real landmarks and some 400 spectators. In the game it is under Giraglia 2006. 0.4 GB to '
+    + 'download, 1 GB in the game.',
+  author: 'vbrdjgreg',
+  location: 'Giraglia 2006',
+  surface: 'Tarmac',
+  stages: [{ stageId: 'AcrMgGiragliaSS1FullForward', name: 'Macinaggio - Centuri' }],
+  photo: 'vbrdjgreg-giraglia',
+  image: `${PHOTOS_URL}/vbrdjgreg-giraglia.jpg`,
+  group: 'acrmg',
+  tool: 'ACR Daily',
+  terms: 'By vbrdjgreg, downloaded from their own link, never hosted here. Free to share, not for sale. An unofficial tribute, not '
+    + 'affiliated with the rally, its organisers, the clubs or the brands shown. ' + UNOFFICIAL,
+  credits: 'By vbrdjgreg (overtake.gg). Made with ACR Map Generator (github.com/icq4ever/ACRMapGenerator). Stage design: CC BY-SA 4.0. '
+    + 'Terrain, trees and ground: © IGN – LiDAR HD, BD ORTHO, BD TOPO, BD CARTO, BD Forêt; ASP/IGN – RPG; Ministère de '
+    + 'l\'Agriculture/IGN – BCAE 2 (Etalab 2.0). Route: © OpenStreetMap contributors (ODbL).',
+  support: { name: 'overtake.gg', url: GIRAGLIA_PAGE },
+  page: GIRAGLIA_PAGE,
+  package: {
+    version: '1.0', acrBuild: '26756580',
+    zip: { name: 'Giraglia 2006 - Macinaggio Centuri v1.0.zip', size: 383704799,
+      sha256: '486d375fa9b25e5ae5f0fcf9e02161525c6220fb020c7c7702a06d36951e5987',
+      url: 'https://drive.usercontent.google.com/download?id=1lgArxC07-rHzIf5HpZIs0OKahj18oFl7&export=download&confirm=t', page: GIRAGLIA_PAGE },
+    files: [
+      ['pakchunk99-GiragliaMenu_P', 29592512, 'ca511b8a6d9d14e70f69f3fd028bb0e863b4c897fc545d647ebeda031b9b3b05',
+        6582, '717be8eedc5340e33bb60885691d1fb22aeffe36adac9dd8be38216742dce00d'],
+      ['pakchunk99-PublicCorse_P', 192378240, '941dd9c7fe3af9119da8e0b33c36c2c09c97043bc9c3be14f59e0c2783949235',
+        80972, '25f359d2f8293e9306f5a556db13846ef93c7cdc030e0019b0180a711aaadc94'],
+      ['zz_acrmg_registry_2_P', 1883159, '99a294cae50ed44edb781f9dbc3b2abb5aa13f45749ee5c9047df4a5ee8ca1ef',
+        1739, '9b0ed30d23016ca1ff02692feb458979687079cb43ddbadec644c4d57578827d'],
+      ['zz_acrmg_s_acrmggiragliass1_P', 734713949, '4c4a1ad5b3785c3c8f7d48515907f0961de81be71961a0389e48640ec6f8c838',
+        156399, '08a9204b1523ea330aed76b2f65dac40f83c981ddf0f895aebef8a689fc1540b'],
+    ].flatMap(([stem, ucas, ucasSha, utoc, utocSha]) => [['pak', 347, CONTOUR_PAK], ['ucas', ucas, ucasSha], ['utoc', utoc, utocSha]]
+      .map(([x, size, sha256]) => ({ name: `${stem}.${x}`, from: `Giraglia 2006 - Macinaggio Centuri/COPY INTO ~mods/${stem}.${x}`, size, sha256 }))),
+    // (Sando's tools, unless on the PC already: the app makes its one stage list with them)
+    tools: STAGE_EXPORTER.base.download,
+  },
+};
+
 // Marcin Steblej's stages in Poland (22 Dec 2026, the user: "add them to the installer ... with pictures and credit"), shared
 // as .tcacr files (TreCorsa's, a zip with the stage in the open acrxs/stage-ir format) in a .rar on MEGA. MEGA downloads in
 // the browser only: INSTALL opens the page, the app finds the .rar, and makes the stage on the player's PC from it and their
@@ -1295,6 +1347,7 @@ export const COMMUNITY = [
       SKNN_SZUTER,
       ...CONTOUR_ITEMS,
       PF_FAFE,
+      GIRAGLIA,
       SANDO_CHILE_BIOBIO,
       ...WRCG_ITEMS,
     ],
@@ -1322,7 +1375,7 @@ const COUNTRY_AT = {
   London: ['gb'], Portugal: ['pt'], 'Thiérache': ['fr'], 'Costa Brava Rally': ['es'], 'Costa Brava': ['es'],
   'Barum Czech Rally Zlín': ['cz'], "Côte d'Opale": ['fr'], 'Rallye du Touquet': ['fr'], Finland: ['fi'], Poland: ['pl'],
   'RP24 Szuter': ['pl'], Chile: ['cl'], Spain: ['es'], Corsica: ['fr'], Greece: ['gr'], Italy: ['it'], Kenya: ['ke'],
-  Mexico: ['mx'], Germany: ['de'], Sweden: ['se'],
+  'Giraglia 2006': ['fr'], Mexico: ['mx'], Germany: ['de'], Sweden: ['se'],
 };
 const COUNTRY_OF = {
   'janvi-demo': ['pt', 'it', 'fr', 'fi'],

@@ -1,6 +1,7 @@
 """Community content (community.py): an item's package checked, put into the game's ~mods and taken out again; only on
 the game build it was made for, and out again after the game is updated."""
 import hashlib
+import io
 import json
 import os
 import shutil
@@ -793,6 +794,21 @@ class TestKit(Base):
         with open(held, 'wb') as f:
             f.write(zb)
         self.assertEqual(cm.find_page_download(man, places), held)
+
+    def test_a_page_in_place_of_the_file_sends_the_player_to_its_own_page(self):
+        """Google Drive past its daily limit answers 200 with a web page (vbrdjgreg's Giraglia, 25 Dec 2026)."""
+        self.man['zip'] = dict(self.man['zip'], url='https://drive.usercontent.google.com/download?id=x', page='https://www.overtake.gg/threads/x/')
+        with open(self.man_path, 'w') as f:
+            json.dump(self.man, f)
+        man = cm.manifest(self.item)
+
+        class Answer(io.BytesIO):
+            status, headers = 200, {'Content-Type': 'text/html; charset=utf-8', 'Content-Length': '20'}
+        with mock.patch.object(cm, 'find_page_download', return_value=None), \
+                mock.patch.object(cm.urllib.request, 'urlopen', return_value=Answer(b'<html>Quota exceeded')), \
+                self.assertRaises(cm.CommunityError) as e:
+            cm.download(man)
+        self.assertEqual((e.exception.kind, e.exception.detail), ('page', 'https://www.overtake.gg/threads/x/'))
 
     def test_download_places_follow_moved_folders_and_browsers(self):
         """Downloads moved to another drive (Windows' own setting) or set in a browser: looked in too, each once."""

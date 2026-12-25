@@ -239,7 +239,7 @@ ${siteHeader(env, { me: true })}
 
   <h2 id="community">${t('Community')}</h2>
   <div class="part">
-    <p>${t("Tracks made by the community install in one click from <b>DOWNLOADS › TRACKS</b> in the app: London, Lousã, Thiérache, Tossa de Mar, Semetín, the Côte d'Opale and Créquy stages, JAnVi's demo, Fafe, Ouninpohja, Laukaa, Goworów, Spalona and the Contour stages. Rallies, championships and time trials can use them, and DRIVE offers to install one you don't have.")}</p>
+    <p>${t("Tracks made by the community install in one click from <b>DOWNLOADS › TRACKS</b> in the app: London, Lousã, Thiérache, Tossa de Mar, Semetín, the Côte d'Opale and Créquy stages, JAnVi's demo, Fafe, Ouninpohja, Laukaa, Goworów, Spalona, the Contour stages and Macinaggio - Centuri. Rallies, championships and time trials can use them, and DRIVE offers to install one you don't have.")}</p>
     <p>${t("<b>DOWNLOADS</b> also has the drivers' liveries ({0}), car setups to share and use ({1}), and <b>MY MODS</b> for mods of your own.", `<a href="/liveries">${t('Liveries')}</a>`, `<a href="/setups">${t('Setups')}</a>`)}</p>
   </div>
 

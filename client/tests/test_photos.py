@@ -41,9 +41,10 @@ MAKER_SHOTS = {'balti-fafe': ('Balti Racing', 'https://www.patreon.com/cw/BaltiR
                'contour-kuri-bush': ('generaljudas', 'https://generaljudas.github.io/contour-track-painter/'),
                'contour-free-draw-hairpin': ('generaljudas', 'https://generaljudas.github.io/contour-track-painter/'),
                'pf-fafe': ('PF track creator', 'https://www.youtube.com/@PF_track_creator'),
+               'vbrdjgreg-giraglia': ('vbrdjgreg', 'https://www.overtake.gg/threads/giraglia-2006-macinaggio-centuri-corsica.303728/'),
                'x7r1-puma-rally1': ('X7R1', 'https://www.patreon.com/X7R1/posts/ford-puma-rally1-179073256')}
 PARTS += tuple(MAKER_SHOTS)
-STAGE_PICTURES = ('acrp-goworow-gravel', 'contour-kuri-bush', 'contour-free-draw-hairpin', 'pf-fafe')   # (the stage file's own)
+STAGE_PICTURES = ('acrp-goworow-gravel', 'contour-kuri-bush', 'contour-free-draw-hairpin', 'pf-fafe', 'vbrdjgreg-giraglia')   # (the stage file's own)
 PARTS += ('jjsimlab-evo8',)             # (JJ SimLab's car, shot in the game, 17 Dec 2026)
 PARTS += ('school-uzu',)                # (the school's own menu backdrop, from uzu's package: PRACTICE > SCHOOL, 17 Dec 2026)
 PARTS += ('practice-l',)                # (PRACTICE's tile: a driving school's Polo with its L plates, CC0, 18 Dec 2026)
@@ -122,12 +123,13 @@ class Photos(unittest.TestCase):
             self.assertIn(photos.for_stage(i), photos.meta(), i)
         for place in ('Finland', 'Portugal', 'Costa Brava', 'Costa Brava Rally', 'Thiérache', "Côte d'Opale", 'Côte d’Opale',
                       'Rallye du Touquet', 'JAnVi Stages', 'London', 'World: Finland', 'World: Portugal', 'Poland',
-                      'Contour Stages', 'Portugal - PEC de Fafe'):
+                      'Contour Stages', 'Portugal - PEC de Fafe', 'Giraglia 2006'):
             self.assertIsNotNone(photos.for_rally(place), place)
         # (its own before its place's: two sets in Finland; another stage: its rally's)
         self.assertEqual(photos.for_stage({'stageId': 'RsgLaukaa01R2Forward', 'rally': 'Finland'}), 'lari-laukaa')
         self.assertEqual(photos.for_stage('AcrXsVp53xa7835a88FullForward'), 'acrp-spalona')
         self.assertEqual(photos.for_stage('AcrXsPtFafeFullForward'), 'pf-fafe')
+        self.assertEqual(photos.for_stage('AcrMgGiragliaSS1FullForward'), 'vbrdjgreg-giraglia')
         self.assertEqual(photos.for_stage('AcrXsPtLousaFullForward'), 'portugal')
         self.assertEqual(photos.for_stage('ContourLidar50fc9107d53dFullForward'), 'contour-panuco')
         self.assertEqual(photos.for_stage('AcrXsLf27xd53532deFullForward'), 'acrp-goworow-gravel')

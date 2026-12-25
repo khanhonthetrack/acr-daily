@@ -94,7 +94,8 @@ SET_NAMES = {'acrdaily': ('AcrXsLn',), 'lousa': ('AcrXsPtLousa', 'AcrXsPtWeekend
                        'CoteOpale'),
              'janvi': ('Fafe', 'Bassacutena', 'Bessenay', 'Ouninpohja', 'JAnVi'), 'crequy': ('Crequy', 'Touquet'),
              'balti': ('RSFafeFade', 'RSOuninpohjaFade', 'BaltiRacing'), 'laukaa': ('RsgLaukaa', 'Finland'),
-             'contour': ('ContourLidar', 'ContourCommunityStages'), 'pftrack': ('AcrXsPtFafe', 'PortugalFafe')}
+             'contour': ('ContourLidar', 'ContourCommunityStages'), 'pftrack': ('AcrXsPtFafe', 'PortugalFafe'),
+             'acrmg': ('AcrMg',)}
 # settings: the game build each set's stage list was made for, and the sets hidden since an update (_check_stale)
 STALE_BUILDS, STALE_SETS = 'stageSetBuilds', 'stageSetStale'
 CLOSE_GAME = _('Close Assetto Corsa Rally first: it keeps its packages open while it runs.')
