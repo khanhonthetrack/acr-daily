@@ -4147,5 +4147,6 @@
  "What to ask": "質問する内容",
  "Show only the steps you use. At least one stays on.": "使う項目だけを表示します。少なくとも1つはオンのままです。",
  "Starting the game… ACR Daily closes now and opens again with the game. If the game does not start, press PLAY in Steam.": "ゲームを起動しています… ACR Dailyはいったん閉じ、ゲームと一緒にもう一度開きます。ゲームが起動しない場合は、Steamでプレイを押してください。",
- "Linux: start the game with PLAY here. To start it from Steam, close ACR Daily first: it opens with the game.": "Linux：ゲームはここの「プレイ」で起動してください。Steamから起動する場合は、先にACR Dailyを閉じてください。ゲームと一緒に開きます。"
+ "Linux: start the game with PLAY here. To start it from Steam, close ACR Daily first: it opens with the game.": "Linux：ゲームはここの「プレイ」で起動してください。Steamから起動する場合は、先にACR Dailyを閉じてください。ゲームと一緒に開きます。",
+ "SS%d was already started, so this run doesn't count. If ACR Daily closed during it, send diagnostics in SETTINGS: the stewards can add your time.": "SS%d はすでにスタート済みのため、この走行は記録されません。走行中に ACR Daily が終了してしまった場合は、「設定」から診断情報を送信してください。スチュワードがタイムを追加できます。"
 }

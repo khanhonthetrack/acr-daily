@@ -4818,6 +4818,16 @@ def record_crashes():
         pass
 
 
+def record_closed():
+    """crash.txt told that the app was closed (quit, an update, a restart): a start without this line after it is an app
+    that went away by itself (gamelog.crash_text)."""
+    try:
+        _crash_file.write('== closed %s (pid %d)\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), os.getpid()))
+        _crash_file.flush()
+    except Exception:
+        pass
+
+
 def main():
     record_crashes()
     try:
@@ -4867,6 +4877,7 @@ def main():
     # what's new in this version, once (whatsnew.py): after the window is up
     app.root.after(1500, lambda: whatsnew.check(app, __version__, '--updated' in sys.argv))
     app.root.mainloop()
+    record_closed()
 
 
 if __name__ == '__main__':

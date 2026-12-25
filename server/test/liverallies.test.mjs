@@ -460,6 +460,21 @@ test('a stage driven outside the rally (practice before the start, the wrong mod
   assert.equal(f.db.prepare('SELECT status FROM league_entries WHERE event_id = ? AND steam_id = ?').get(id, CAT).status, 'dnf');
 });
 
+test('a stage already started, driven again after the app closed: no DNF "before its start" (reports #772, #773)', async () => {
+  const f = world();
+  const id = await published(f);
+  const t0 = H + LIVE.firstStartMs;
+  await league(f, `/api/events/${id}/start`, CAT, t0, { car: 'Skoda Fabia RS Rally2', at: 1, serverAt: t0 });
+  assert.equal((await live(f, S(), CAT, t0 + 1000)).body.event.entry.onStage, 0);
+  const out = (no, reason) => live(f, `${S()}/dnf`, CAT, t0 + 3 * MIN, { no, reason });
+  assert.deepEqual((await out(0, 'SS1 driven outside the rally, before its start')).body, { status: 'running' });
+  const row = () => f.db.prepare('SELECT status, reason FROM league_entries WHERE event_id = ? AND steam_id = ?').get(id, CAT);
+  assert.deepEqual([row().status, row().reason], ['running', null]);
+  // the stage after it, not started: still a DNF
+  await out(1, 'SS2 driven outside the rally, before its start');
+  assert.deepEqual([row().status, row().reason], ['dnf', 'SS2 driven outside the rally, before its start']);
+});
+
 test('for the testers only: a release app, the website or anyone else is told nothing', async () => {
   const f = world();
   await signUp(f, ANN);

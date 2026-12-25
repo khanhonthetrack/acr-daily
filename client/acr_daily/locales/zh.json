@@ -4147,5 +4147,6 @@
  "What to ask": "询问内容",
  "Show only the steps you use. At least one stays on.": "只显示你使用的步骤。至少保留一项开启。",
  "Starting the game… ACR Daily closes now and opens again with the game. If the game does not start, press PLAY in Steam.": "正在启动游戏… ACR Daily 现在会关闭，并随游戏重新打开。如果游戏没有启动，请在 Steam 中点击“开始游戏”。",
- "Linux: start the game with PLAY here. To start it from Steam, close ACR Daily first: it opens with the game.": "Linux：请用这里的“开始游戏”启动游戏。要从 Steam 启动，请先关闭 ACR Daily：它会随游戏打开。"
+ "Linux: start the game with PLAY here. To start it from Steam, close ACR Daily first: it opens with the game.": "Linux：请用这里的“开始游戏”启动游戏。要从 Steam 启动，请先关闭 ACR Daily：它会随游戏打开。",
+ "SS%d was already started, so this run doesn't count. If ACR Daily closed during it, send diagnostics in SETTINGS: the stewards can add your time.": "SS%d 已经发车，因此本次行驶不计入成绩。如果 ACR Daily 在途中自行关闭，请在“设置”中发送诊断信息：赛事干事可以补录你的成绩。"
 }

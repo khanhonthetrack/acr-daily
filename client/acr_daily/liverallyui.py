@@ -445,11 +445,15 @@ class LiveRallyUI:
         follows that stage: its start is the leagues' to judge, leagueui.py, and the turns', on red or not), a daily (its
         judge took it, START OFFICIAL RALLY pressed) or the time trial (its judge took it); else practice on a ranked
         stage before my run on it (before DRIVE, a later stage early, in any mode): a DNF. A stage counted already, driven again (the
-        game took its rally back), changes nothing."""
+        game took its rally back), changes nothing; nor does one already started in the session (_lr_started_before)."""
         if self._lr_pending is not None:
             ev, i = self._lr_pending
             self._lr_pending = None
-            if not self._lr_run_of_a_mode(ev, i):
+            if self._lr_run_of_a_mode(ev, i):
+                pass
+            elif (ev.get('entry') or {}).get('onStage') == i:
+                self._lr_started_before(ev, i)
+            else:
                 self._lr_out(ev, i, said('SS%d driven outside the rally, before its start', i + 1))
         clock = f.clock_ms if f is not None and f.track else 0
         started = clock > 0 and self._lr_clock_was == 0 and clock < 3000
@@ -465,6 +469,14 @@ class LiveRallyUI:
                     continue                             # (another stage of that name: "Alsace Forêt" is two)
                 self._lr_pending = (ev, i)
                 return
+
+    def _lr_started_before(self, ev, i):
+        """Stage i driven again when the server has its start in the session already (the app closed by itself in the middle
+        of it and was opened again; reports #772 and #773, 25 Dec 2026: "SS6 driven outside the rally, before its start",
+        with its result in the game's save): this run counts for nothing and ends nothing. The driver is told what to do
+        about the first one: the stewards set its time (leaguesapi.js stewardEntry)."""
+        self.sub_l.configure(text=_("SS%d was already started, so this run doesn't count. If ACR Daily closed during it, "
+                                    'send diagnostics in SETTINGS: the stewards can add your time.') % (i + 1))
 
     def _lr_run_of_a_mode(self, ev, i):
         """The run just started on stage i of a session: one of a mode (see _lr_watch)?"""

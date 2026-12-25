@@ -745,11 +745,14 @@ export async function liveRevived(env, ev, entry, no, b, now) {
 
 /** A stage of the session driven outside it (the app saw it: before the driver's start, in another mode, or with the
  *  session's settings changed in the game): the entry a DNF, made if not started yet (with the car signed up with), and
- *  out of every queue. Once: an entry already over stays as it is. -> {status, reason}. */
+ *  out of every queue. Once: an entry already over stays as it is. Not for "before its start" on the stage the entry is
+ *  on: its start is here (reports #772 and #773, 25 Dec 2026: the app closed by itself during SS6, the driver practised it
+ *  after, and apps up to 0.2.31 sent that). -> {status, reason}. */
 export async function outRun(env, s, starts, ev, steamId, no, reason, now) {
   const entry = await env.DB.prepare('SELECT * FROM league_entries WHERE event_id = ? AND steam_id = ?').bind(ev.id, steamId).first();
   if (entry && entry.status !== 'running') return { status: entry.status, reason: entry.reason || '' };
   const why = text(reason, 120) || `SS${no + 1} driven outside the rally`;
+  if (entry && entry.on_stage === no && /before its start$/.test(why)) return { status: 'running' };
   const up = await env.DB.prepare('SELECT car FROM live_signups WHERE series = ? AND starts = ? AND steam_id = ?')
     .bind(s.key, starts, steamId).first();
   const car = (entry && entry.car) || (up && up.car) || s.car || (carsOfSeries(s)[0] || {}).name;
@@ -1219,7 +1222,7 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
   o.sessionStarts = starts;
   o.drivers = only.length;
   o.entry = mineEntry ? { car: mineEntry.car, ...entryState(mineEntry, ev, now), done: mineEntry.done, totalMs: mineEntry.total_ms,
-    started: mineEntry.started } : null;
+    started: mineEntry.started, onStage: mineEntry.on_stage ?? null } : null;
   // my next turn: my earliest queue row not started and still in the queue
   const next = sid ? slots.find((x) => x.steam_id === sid && ['turn', 'waiting', 'break'].includes(x.state)) || null : null;
   const myCar = sid ? (who.get(sid) || {}).car || (mineEntry && mineEntry.car) || null : null;

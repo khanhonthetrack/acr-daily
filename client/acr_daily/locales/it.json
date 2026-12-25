@@ -4205,5 +4205,6 @@
  "What to ask": "Cosa chiedere",
  "Show only the steps you use. At least one stays on.": "Mostra solo i passaggi che usi. Almeno uno resta attivo.",
  "Starting the game… ACR Daily closes now and opens again with the game. If the game does not start, press PLAY in Steam.": "Avvio del gioco… ACR Daily ora si chiude e si riapre con il gioco. Se il gioco non parte, premi GIOCA in Steam.",
- "Linux: start the game with PLAY here. To start it from Steam, close ACR Daily first: it opens with the game.": "Linux: avvia il gioco da qui con GIOCA. Per avviarlo da Steam, chiudi prima ACR Daily: si apre con il gioco."
+ "Linux: start the game with PLAY here. To start it from Steam, close ACR Daily first: it opens with the game.": "Linux: avvia il gioco da qui con GIOCA. Per avviarlo da Steam, chiudi prima ACR Daily: si apre con il gioco.",
+ "SS%d was already started, so this run doesn't count. If ACR Daily closed during it, send diagnostics in SETTINGS: the stewards can add your time.": "La SS%d era già stata iniziata: questo passaggio non conta. Se ACR Daily si è chiuso durante la prova, invia la diagnostica in IMPOSTAZIONI: i commissari possono aggiungere il tuo tempo."
 }

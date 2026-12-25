@@ -726,6 +726,21 @@ class Following(unittest.TestCase):
         self.start_on(a, 'Wales Stage 0')
         self.assertEqual(a.api.live_out.call_args.args[2:], (0, 'SS1 driven outside the rally, before its start'))
 
+    def test_a_stage_already_started_driven_again_after_the_app_closed(self):
+        """Reports #772 and #773: the app closed by itself in the middle of SS1 and was opened again; SS1 practised after it
+        is no DNF (its start is on the server), SS2 still is."""
+        a = self.app()
+        self.sync(a)
+        a._notify = mock.Mock()
+        a.league_run, a.drive_target = None, 'daily'
+        a.lr_data[('rally2', H)]['event'] = dict(a.lr_data[('rally2', H)]['event'],
+                                                 entry={'status': 'running', 'done': 0, 'totalMs': 0, 'onStage': 0})
+        self.start_on(a, 'Wales Stage 0')
+        a.api.live_out.assert_not_called()
+        self.assertIn('SS1 was already started', a.sub_l.configure.call_args.kwargs['text'])
+        self.start_on(a, 'Wales Stage 1')
+        self.assertEqual(a.api.live_out.call_args.args[2:], (1, 'SS2 driven outside the rally, before its start'))
+
     def test_the_counted_run_another_stage_and_a_counted_one_again(self):
         a = self.app()
         self.sync(a)

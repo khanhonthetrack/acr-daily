@@ -4147,5 +4147,6 @@
  "What to ask": "Mit kérdezzünk",
  "Show only the steps you use. At least one stays on.": "Csak azok a lépések látszanak, amelyeket használsz. Legalább egy bekapcsolva marad.",
  "Starting the game… ACR Daily closes now and opens again with the game. If the game does not start, press PLAY in Steam.": "A játék indul… Az ACR Daily most bezárul, és a játékkal együtt újra megnyílik. Ha a játék nem indul el, nyomd meg a JÁTÉK gombot a Steamben.",
- "Linux: start the game with PLAY here. To start it from Steam, close ACR Daily first: it opens with the game.": "Linux: itt, a JÁTÉK gombbal indítsd a játékot. Ha a Steamből indítanád, előbb zárd be az ACR Dailyt: a játékkal együtt megnyílik."
+ "Linux: start the game with PLAY here. To start it from Steam, close ACR Daily first: it opens with the game.": "Linux: itt, a JÁTÉK gombbal indítsd a játékot. Ha a Steamből indítanád, előbb zárd be az ACR Dailyt: a játékkal együtt megnyílik.",
+ "SS%d was already started, so this run doesn't count. If ACR Daily closed during it, send diagnostics in SETTINGS: the stewards can add your time.": "Az SS%d már el lett kezdve, ezért ez a futam nem számít. Ha az ACR Daily közben bezárult, küldj diagnosztikát itt: BEÁLLÍTÁSOK. A versenybírók beírhatják az idődet."
 }

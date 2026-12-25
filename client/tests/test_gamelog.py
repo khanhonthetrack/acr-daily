@@ -305,6 +305,29 @@ class SentByTheDriver(unittest.TestCase):
         self.assertIn('Rally Weekend results: 0', diag)
         self.assertIsNone(gamelog.send_manual(FakeApi(token=''), 'x'))          # signed out: nothing
 
+    def test_the_apps_own_crash_goes_with_it(self):
+        """Reports #772 and #773: the app closed by itself during a stage, and nothing sent said why."""
+        os.makedirs(os.path.join(settings.DIR, 'logs'))
+        with open(os.path.join(settings.DIR, 'logs', 'crash.txt'), 'w', encoding='utf-8') as f:
+            f.write('== 0.2.29 started\n' + 'x' * gamelog.CRASH_MAX + '\n== 0.2.31 started 2026-12-25 13:10:00 (pid 7)\n'
+                    'Windows fatal exception: access violation\n  File "C:\\Users\\Khanh\\app.py", line 12 in look\n')
+        seen = []
+
+        def events(since, exe=gamelog.GAME_EXE, **kw):
+            seen.append(exe)
+            return ['Faulting application name: ACR-Daily.exe'] if exe == gamelog.APP_EXE else []
+        api = FakeApi()
+        with mock.patch.dict(os.environ, ENV), mock.patch.object(gamelog, 'windows_events', side_effect=events):
+            gamelog.send_manual(api, 'it closed').join(5)
+        diag = {x[2]: x for x in api.files}['acr-daily-diagnostics.txt'][1]
+        self.assertIn('line 12 in look', diag)
+        self.assertIn('Faulting application name: ACR-Daily.exe', diag)
+        self.assertNotIn('0.2.29 started', diag)                               # (its end only)
+        self.assertNotIn('Khanh', diag)
+        self.assertEqual(sorted(seen), sorted([gamelog.GAME_EXE, gamelog.APP_EXE]))
+        with mock.patch.object(settings, 'DIR', tempfile.mkdtemp()):
+            self.assertIn('(none)', '\n'.join(gamelog.app_trace(T0)))
+
     LOG = ('[2026-12-20 01:13:27.6] [Lua] [ACRDailyGhosts] loaded\n'
            '[2026-12-20 01:16:33.3] [Lua] [ACRDailyGhosts] slow: game frame 323 ms (this mod\'s frame before it: 2 ms)\n'
            '[2026-12-20 01:16:40.1] [Lua] [ACRDailyApp] tile: made again (none): ok\n'
@@ -373,6 +396,9 @@ class WhatWindowsKeeps(unittest.TestCase):
         self.assertEqual(len(got), 2)
         self.assertIn('nvwgf2umx.dll', got[0])
         self.assertIn('acr-Win64-Shipping.exe', got[1])
+        text = text.replace('chrome.exe', 'ACR-Daily.exe')
+        self.assertEqual(len(gamelog.windows_events(T0, run=run, now=lambda: T0 + 900)), 2)        # (the app isn't the game)
+        self.assertIn('ACR-Daily.exe', gamelog.windows_events(T0, run=run, now=lambda: T0 + 900, exe=gamelog.APP_EXE)[0])
         q = next(a for a in seen['args'] if a.startswith('/q:'))
         self.assertIn('EventID=1000 or EventID=1001 or EventID=1002', q)
         self.assertIn('timediff(@SystemTime) <= 960000', q)                 # (since a minute before the run)

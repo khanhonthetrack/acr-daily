@@ -45,6 +45,7 @@ FOLDER = r'%LOCALAPPDATA%\acr\Saved\Logs'                             # (said in
 SAVED = os.path.dirname(LOGS)                                         # the game's Saved folder (Logs, Crashes)
 EVENT_IDS = (1000, 1001, 1002)    # Windows' Application log: Application Error (a crash, the module that failed),
                                   # Windows Error Reporting, Application Hang
+CRASH_MAX = 48 * 1024              # ... of the app's own crash.txt in it (its end)
 DIAG_MAX = 400 * 1024             # characters of the diagnostics file
 
 _sent = {}                # the session (its start, or its log's path) -> the report its log went with
@@ -118,9 +119,14 @@ def find_log(since, folders):
     return None
 
 
-def windows_events(since, run=subprocess.run, now=time.time):
+GAME_EXE = r'(?i)\bacr(-win64-shipping)?\.exe\b'
+APP_EXE = r'(?i)\bacr-daily[^\\/\s]*\.exe\b'
+
+
+def windows_events(since, run=subprocess.run, now=time.time, exe=GAME_EXE):
     """Windows' Application log entries about the game (errors, crash reports, hangs) since a minute before `since`, as
-    text blocks, newest first (wevtutil, which any user may run). [] elsewhere or when it fails."""
+    text blocks, newest first (wevtutil, which any user may run). [] elsewhere or when it fails. exe: APP_EXE for the
+    ones about ACR Daily itself (app_trace)."""
     if os.name != 'nt' and run is subprocess.run:
         return []
     ms = int(max(120.0, now() - since + 60) * 1000)
@@ -143,7 +149,7 @@ def windows_events(since, run=subprocess.run, now=time.time):
     if text is None:
         text = raw.decode('utf-8', 'replace')
     blocks = [b.strip() for b in re.split(r'(?m)^(?=Event\[\d+\])', text) if b.strip()]
-    return [b[:6000] for b in blocks if re.search(r'(?i)\bacr(-win64-shipping)?\.exe\b', b)][:10]
+    return [b[:6000] for b in blocks if re.search(exe, b)][:10]
 
 
 def crash_reports(since, folders):
@@ -344,9 +350,9 @@ def save_summary(b):
     return out
 
 
-def diagnostics(runs, watch, events, crashes, folders, log, context, save=None, dumps=(), mod_log=''):
+def diagnostics(runs, watch, events, crashes, folders, log, context, save=None, dumps=(), mod_log='', app=()):
     """The diagnostics file: everything the app knows about the lost runs, as text (scrubbed by the caller). dumps,
-    mod_log: ue4ss_crashes(), ue4ss_log()."""
+    mod_log, app: ue4ss_crashes(), ue4ss_log(), app_trace()."""
     w = watch or {}
     parts = ['ACR Daily diagnostics: finished runs whose official result the game did not save',
              'App %s on %s. %s' % (__version__, platform.platform() + proton.system(), context or ''), '']
@@ -373,6 +379,7 @@ def diagnostics(runs, watch, events, crashes, folders, log, context, save=None, 
     parts += ['', "== UE4SS.log's end (the game mod) =="] + [mod_log[-DIAG_MAX // 4:] if mod_log else '(none)']
     parts += ['', "== The game's save when the app gave up (attached) =="] + save_summary(save)
     parts += ['', "== The game's log ==", 'Sent: %s' % (log.get('name') or 'none found')] + looked_in(folders)
+    parts += app
     parts += ['', "== The app's notes (official.log, this PC's time) ==", notes([r['id'] for r in runs], DIAG_MAX // 2)]
     return '\n'.join(parts)[:DIAG_MAX]
 
@@ -515,6 +522,31 @@ def _note(runs, text):
         waiting.note('%s: %s' % (r['id'], text))
 
 
+def crash_text(limit=CRASH_MAX):
+    """The end of logs/crash.txt (app.record_crashes): when the app was started, when it was closed, and every thread's
+    stack when it crashed. A start with no "closed" after it: the app went away by itself. '' without the file."""
+    try:
+        with open(os.path.join(settings.DIR, 'logs', 'crash.txt'), 'rb') as f:
+            f.seek(0, os.SEEK_END)
+            size = f.tell()
+            f.seek(max(0, size - limit))
+            text = f.read().decode('utf-8', 'replace')
+    except OSError:
+        return ''
+    return (text if size <= limit else '...\n' + text.split('\n', 1)[-1]).strip()
+
+
+def app_trace(since):
+    """The diagnostics' lines about ACR Daily itself (reports #772 and #773, 25 Dec 2026: the app closed by itself in the
+    middle of a stage, and nothing sent said why): its crash.txt and Windows' records of it. Never raises."""
+    try:
+        events = [scrub(e) for e in windows_events(since, exe=APP_EXE)]
+    except Exception:
+        events = []
+    return (['', "== The app's own starts, closes and crashes (crash.txt; a start with no close: it went away by itself) =="] +
+            [crash_text() or '(none)'] + ['', "== Windows' records of the app =="] + (events or ['(none)']))
+
+
 def log_tail(limit):
     """official.log's last `limit` characters (whole lines), or ''."""
     try:
@@ -525,9 +557,9 @@ def log_tail(limit):
     return text if len(text) <= limit else '...\n' + text[-limit:].split('\n', 1)[-1]
 
 
-def manual_report(text, context, save=None, events=(), crashes=(), folders=(), timing=''):
+def manual_report(text, context, save=None, events=(), crashes=(), folders=(), timing='', app=()):
     """-> (the report's fields, the diagnostics text) of the driver's own "send diagnostics" (send_manual). timing:
-    ue4ss_timing()."""
+    ue4ss_timing(); app: app_trace()."""
     text = (text or '').strip() or '(no description)'
     body = ('Sent from the app by the driver (Settings › Send diagnostics):\n\n%s\n\n%s\n\nAttached: diagnostics (the '
             'app\'s notes, the game\'s save summed up, Windows\' records of the game, the game mod\'s frame timings)%s.' % (
@@ -540,7 +572,7 @@ def manual_report(text, context, save=None, events=(), crashes=(), folders=(), t
                       ['', "== Windows' records of the game (the last hours) =="] + (list(events) or ['(none)']) +
                       ['', '== Crash reports the game left =='] + ['%s: %s' % (n, ', '.join(f)) for n, f, _c in crashes] +
                       ['', "== The game's log folders =="] + looked_in(folders) +
-                      ['', "== The game mod's frame timings (UE4SS.log) =="] + [timing[-DIAG_MAX // 4:] if timing else '(none)'] +
+                      ['', "== The game mod's frame timings (UE4SS.log) =="] + [timing[-DIAG_MAX // 4:] if timing else '(none)'] + list(app) +
                       ['', "== The app's notes (official.log, this PC's time) ==", log_tail(DIAG_MAX // 4)])
     return ({'title': ('Sent from the app: ' + text.splitlines()[0])[:120], 'body': body[:BODY_MAX], 'area': 'app',
              'appVersion': __version__, 'eventUrl': None, 'happened': None, 'system': None}, diag[:DIAG_MAX])
@@ -569,7 +601,8 @@ def send_manual(api, text, context='', save=None, on_done=None, now=time.time, e
                 timing = scrub(ue4ss_timing(game))
             except Exception:
                 timing = ''
-            fields, diag = manual_report(scrub(text or ''), context, save, events, crashes, folders, timing)
+            fields, diag = manual_report(scrub(text or ''), context, save, events, crashes, folders, timing,
+                                         app_trace(since))
             rid = api.report(fields)
             diag = scrub(diag)
             api.report_file(rid, gzip.compress(diag.encode('utf-8')), 'acr-daily-diagnostics.txt', kind='log',
@@ -647,7 +680,8 @@ def _send(api, runs, area, url, context, on_sent, folder, watch=None, save=None)
             except Exception as e:
                 _note(runs, "the save not sent: %s" % e)
         try:
-            diag = scrub(diagnostics(runs, watch, events, crashes, folders, log, context, save, dumps, mod_log))
+            diag = scrub(diagnostics(runs, watch, events, crashes, folders, log, context, save, dumps, mod_log,
+                                     app_trace(since)))
             api.report_file(rid, gzip.compress(diag.encode('utf-8')), 'acr-daily-diagnostics.txt', kind='log',
                             size=len(diag.encode('utf-8')))
         except Exception as e:                              # (the report itself is in: its log may still go)
