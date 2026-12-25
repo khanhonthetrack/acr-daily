@@ -4618,4 +4618,7 @@ export default {
   "Does it run on Linux?": "能在 Linux 上运行吗？",
   "More about Linux": "关于 Linux 的更多信息",
   "A first version does. With protontricks installed and the game started once, run {0} in a terminal. Then start the game with <b>PLAY</b> in the app: it closes and opens again with the game. {1}": "初步版本可以。安装 protontricks 并启动过一次游戏后，在终端运行 {0}。之后用应用中的<b>开始游戏</b>启动游戏：应用会关闭，并随游戏重新打开。{1}",
+  "Fixes for ranked rallies, and clearer crash reports": "排位拉力赛修复，崩溃报告更清楚",
+  "Ranked and World Rally Series: if the app closed during a stage, driving that stage again afterwards is no longer a DNF.": "排位拉力赛和 World Rally Series：如果应用在赛段途中关闭，之后再跑该赛段不再算作 DNF。",
+  "SETTINGS › Send diagnostics now includes why ACR Daily itself closed or crashed, so we can fix it.": "“设置”›“发送诊断信息”现在会包含 ACR Daily 自身关闭或崩溃的原因，方便我们修复。",
 };

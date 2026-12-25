@@ -4690,4 +4690,7 @@ export default {
   "Does it run on Linux?": "Czy działa na Linuksie?",
   "More about Linux": "Więcej o Linuksie",
   "A first version does. With protontricks installed and the game started once, run {0} in a terminal. Then start the game with <b>PLAY</b> in the app: it closes and opens again with the game. {1}": "Pierwsza wersja tak. Zainstaluj protontricks, uruchom raz grę i wpisz w terminalu {0}. Potem uruchamiaj grę przyciskiem <b>GRAJ</b> w aplikacji: zamknie się ona i otworzy ponownie razem z grą. {1}",
+  "Fixes for ranked rallies, and clearer crash reports": "Poprawki w rajdach rankingowych i dokładniejsze zgłoszenia awarii",
+  "Ranked and World Rally Series: if the app closed during a stage, driving that stage again afterwards is no longer a DNF.": "Rajdy rankingowe i World Rally Series: jeśli aplikacja zamknęła się w trakcie odcinka, późniejszy przejazd tego odcinka nie oznacza już DNF.",
+  "SETTINGS › Send diagnostics now includes why ACR Daily itself closed or crashed, so we can fix it.": "USTAWIENIA › Wyślij diagnostykę zawiera teraz także powód, dla którego samo ACR Daily się zamknęło lub uległo awarii, żebyśmy mogli to naprawić.",
 };

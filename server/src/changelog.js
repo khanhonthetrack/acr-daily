@@ -75,6 +75,13 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.2.32', date: '2026-12-26', title: N_("Fixes for ranked rallies, and clearer crash reports"), photo: 'sweden-3',
+    changes: [
+      FIX(N_("Ranked and World Rally Series: if the app closed during a stage, driving that stage again afterwards is no longer a DNF.")),
+      BETTER(N_("SETTINGS › Send diagnostics now includes why ACR Daily itself closed or crashed, so we can fix it.")),
+    ],
+  },
+  {
     version: '0.2.31', date: '2026-12-25', title: N_("Six new stages: PEC de Fafe, Giraglia and four in the Contour desert"), photo: 'pf-fafe',
     changes: [
       NEW(N_("DOWNLOADS › TRACKS: PEC de Fafe by PF track creator, 11 km of Rally de Portugal gravel, built on your PC. Also for Rally Weekend and events.")),
