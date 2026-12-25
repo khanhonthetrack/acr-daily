@@ -4199,5 +4199,7 @@
  "SHOW ALL": "ALLE ZEIGEN",
  "Not a real place": "Kein echter Ort",
  "%d of %d tracks": "%d von %d Strecken",
- "All": "Alle"
+ "All": "Alle",
+ "Drivers' names": "Fahrernamen",
+ "The name over each ghost car.": "Der Name über jedem Geisterauto."
 }

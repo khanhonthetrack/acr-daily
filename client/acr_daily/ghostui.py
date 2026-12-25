@@ -642,7 +642,7 @@ class GhostOverlay:
             # ... and their names, for the game to draw over them (whether one is in sight: the stretch of road
             # between, gc.in_sight; "show through trees and hills" shows them all; near and in front: the mod's)
             names = {cid: (label, colour, bool(seen or cfg.get('always')), self._flag_png(countries.get(cid)))
-                     for cid, _p, colour, label, seen, _c in cars}
+                     for cid, _p, colour, label, seen, _c in cars} if self._names_on() else {}
             cmp = self._compare_colours() if self._watching() else {}
             free = self._watching() and self.app.watch.free()
             if free:                                 # (FREE CAM: everyone's name, wherever they are: that's what it is for)
@@ -670,6 +670,8 @@ class GhostOverlay:
                                                         # the mod not running, e.g. just installed: boxes meanwhile)
             for dist, pose, colour, _label, _cid in sorted(drawn, key=lambda x: -x[0]):
                 self._car(cam, pose, colour)            # far ones first: the nearest on top
+        if not self._names_on():
+            return
         labels = []                                     # (the nearest car's label keeps its place; the others move up)
         for dist, pose, colour, label, cid in sorted(drawn, key=lambda x: x[0]):
             top = cam.project(gc.add(pose[:3], (0.0, 1.6, 0.0)))
@@ -690,6 +692,11 @@ class GhostOverlay:
                 self.c.create_image(tx - tw / 2.0 - gap, y, image=flag_img, anchor='se')
             self.c.create_text(tx + 1, y + 1, text=text, fill=BG, font=(FONT_C, 14), anchor='s')
             self.c.create_text(tx, y, text=text, fill=colour, font=(FONT_C, 14), anchor='s')
+
+    def _names_on(self):
+        """The drivers' names over the ghost cars: SETTINGS (the user, 25 Dec 2026: "turn on or off usernames"); WATCH and
+        TV, a broadcast, always."""
+        return bool(self.cfg.get('names', True)) or self._watching()
 
     def _name_font_obj(self):
         if hasattr(self, '_name_font'):
@@ -1034,6 +1041,7 @@ TUNE = [  # key, label, from, to, step: your own changes to the camera you are i
 ]
 CHECKS = [  # key, label (real cars in the game: always, config)
     ('on', _('Ghost cars on')),
+    ('names', _("Drivers' names")),
     ('always', _('Show through trees and hills')),
     ('glass', _('See-through up close')),
     ('mirror', _('Swap left and right')),

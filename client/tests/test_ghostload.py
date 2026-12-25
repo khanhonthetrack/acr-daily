@@ -345,6 +345,19 @@ class GhostFlagLabels(unittest.TestCase):
         self.assertEqual(ty, iy)
         self.assertLess(ix, tx)  # flag is to the left of the nickname
 
+        # SETTINGS: the drivers' names off (25 Dec 2026): the car still there, no name or flag; WATCH keeps them
+        told = []
+        ov.cfg['ingame'], ov._write_ingame = True, lambda cars, now, warm, names: told.append((len(cars), sorted(names)))
+        ov._draw(f, others=[drv], labels=True)
+        ov.cfg['names'] = False
+        del drawn_texts[:], drawn_imgs[:]
+        ov._draw(f, others=[drv], labels=True)
+        self.assertEqual((told, drawn_texts, drawn_imgs), ([(1, ['L1']), (1, [])], [], []))
+        ov._watching = lambda: True
+        self.assertTrue(ov._names_on())
+        del ov._watching, ov._write_ingame
+        ov.cfg.update(names=True, ingame=False)
+
         # Also verify _write_ingame emits flag line with spaces in path
         with mock.patch.object(gu, 'open_kept', side_effect=lambda p, write=False, binary=False: open(p, 'w+' if write else 'r')):
             ov._write_ingame([('L1', (1.0, 2.0, 3.0, 0.1, 0.0, 0.0), None, ('Skoda Fabia RS Rally2', None))],

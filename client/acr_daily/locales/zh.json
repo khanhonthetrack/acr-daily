@@ -4141,5 +4141,7 @@
  "SHOW ALL": "显示全部",
  "Not a real place": "虚构地点",
  "%d of %d tracks": "%d / %d 条赛道",
- "All": "全部"
+ "All": "全部",
+ "Drivers' names": "车手名字",
+ "The name over each ghost car.": "每辆幽灵车上方显示的名字。"
 }

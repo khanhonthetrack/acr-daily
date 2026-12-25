@@ -4141,5 +4141,7 @@
  "SHOW ALL": "すべて表示",
  "Not a real place": "架空の場所",
  "%d of %d tracks": "%d / %d コース",
- "All": "すべて"
+ "All": "すべて",
+ "Drivers' names": "ドライバー名",
+ "The name over each ghost car.": "ゴーストカーの上に表示される名前。"
 }

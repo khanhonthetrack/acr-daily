@@ -45,11 +45,23 @@ class Tabs(unittest.TestCase):
                 seen[i] = sub
         for i, sub in (('lang', 'general'), ('interview', 'general'), ('signout', 'general'), ('restore', 'general'),
                        ('diag', 'general'), ('record', 'general'), ('timer', 'displays'), ('key', 'displays'),
-                       ('btn', 'displays'), ('ghosts', 'displays'), ('glass', 'displays'), ('chat', 'displays'),
+                       ('btn', 'displays'), ('ghosts', 'displays'), ('names', 'displays'), ('glass', 'displays'), ('chat', 'displays'),
                        ('comm_on', 'watch'), ('rpl_on', 'watch'), ('stream', 'watch'), ('mot_on', 'watch'),
                        ('whatsnew', 'about'), ('guide', 'about'), ('credits', 'about')):
             self.assertEqual(seen.get('settings.' + i), sub, i)
         self.assertEqual((seen.get('copilot.mic'), seen.get('copilot.talk')), ('mic', 'mic'))
+
+    def test_the_names_over_the_ghost_cars_on_until_switched_off(self):
+        ig = ig_for(app(admin=True))
+        ids = lambda: set(re.findall(r'"id": "settings\.(\w+)', json.dumps(page(ig, 'displays'))))
+        self.assertTrue(ig_settings.ghost_cfg(ig.app)['names'])
+        self.assertLessEqual({'names', 'always'}, ids())
+        ig_settings.click(ig, 'names', 'off')
+        self.assertFalse(ig_settings.ghost_cfg(ig.app)['names'])
+        self.assertIn('names', ids())
+        self.assertNotIn('always', ids(), 'it is about the names')
+        ig_settings.click(ig, 'names', 'on')
+        self.assertTrue(ig_settings.ghost_cfg(ig.app)['names'])
 
     def test_general_first_then_the_one_last_shown(self):
         ig = ig_for(app())

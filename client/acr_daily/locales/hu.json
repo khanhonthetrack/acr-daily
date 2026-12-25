@@ -4141,5 +4141,7 @@
  "SHOW ALL": "MIND MUTATÁSA",
  "Not a real place": "Kitalált hely",
  "%d of %d tracks": "%d / %d pálya",
- "All": "Összes"
+ "All": "Összes",
+ "Drivers' names": "Versenyzők nevei",
+ "The name over each ghost car.": "A név minden szellemautó fölött."
 }

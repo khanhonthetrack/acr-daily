@@ -4199,5 +4199,7 @@
  "SHOW ALL": "VER TODOS",
  "Not a real place": "Lugar ficticio",
  "%d of %d tracks": "%d de %d trazados",
- "All": "Todos"
+ "All": "Todos",
+ "Drivers' names": "Nombres de los pilotos",
+ "The name over each ghost car.": "El nombre sobre cada coche fantasma."
 }

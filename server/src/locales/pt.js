@@ -4641,4 +4641,5 @@ export default {
   "vbrdjgreg · 13.4 km · tarmac · Corsica": "vbrdjgreg · 13,4 km · asfalto · Córsega",
   "The 2006 Ronde de la Giraglia's stage across Cap Corse, made from France's lidar terrain: tarmac over the hills between stone walls, with real landmarks and some 400 spectators. In the game it is under Giraglia 2006. 0.4 GB to download, 1 GB in the game.": "A especial da Ronde de la Giraglia 2006 pelo Cap Corse, feita com o terreno lidar da França: asfalto pelas colinas entre muros de pedra, com locais reais e cerca de 400 espectadores. No jogo ela fica em Giraglia 2006. 0,4 GB de download, 1 GB no jogo.",
   "Ghost cars no longer stay parked at the stop control: they go once their driver's results screen opens, or a few seconds after they stop.": "Os carros fantasma não ficam mais parados no controle de parada: somem quando a tela de resultados do piloto abre, ou alguns segundos depois de pararem.",
+  "SETTINGS: with ghost cars on, the drivers' names over them can now be switched off.": "CONFIGURAÇÕES: com os carros fantasma ligados, agora dá para desligar os nomes dos pilotos acima deles.",
 };

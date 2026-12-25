@@ -4199,5 +4199,7 @@
  "SHOW ALL": "MOSTRAR TODAS",
  "Not a real place": "Lugar fictício",
  "%d of %d tracks": "%d de %d pistas",
- "All": "Todas"
+ "All": "Todas",
+ "Drivers' names": "Nomes dos pilotos",
+ "The name over each ghost car.": "O nome acima de cada carro fantasma."
 }

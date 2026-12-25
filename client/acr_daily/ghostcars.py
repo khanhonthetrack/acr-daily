@@ -42,7 +42,8 @@ ADJUST = ('fwd', 'up', 'side', 'tilt', 'fov')      # your own fine-tuning of a v
 LIVE_SERVER = 'wss://immich.tail0d617f.ts.net:10000/live'   # the live relay (live/relay.py on the Raspberry Pi)
 DEFAULTS = dict(on=True, view='bonnet', follow=True, adjust={}, always=False, mirror=False, liveServer=LIVE_SERVER,
                 ingame=True,    # (real cars: the app puts the game mod in when ghost cars go on, modinstall.py)
-                glass=True)     # (a ghost near your car in see-through glass, main.lua SEE; off: fewer FPS lost)
+                glass=True,     # (a ghost near your car in see-through glass, main.lua SEE; off: fewer FPS lost)
+                names=True)     # (the driver's name over each; WATCH shows them whatever this says)
 # (no longer used: the first test's hand-set view; your own past runs as ghosts, gone for live drivers only)
 LEGACY = ('fov', 'fwd', 'up', 'side', 'tilt', 'level', 'source', 'earlierS', 'line', 'live')
 

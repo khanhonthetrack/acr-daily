@@ -4251,5 +4251,7 @@
  "SHOW ALL": "POKAŻ WSZYSTKIE",
  "Not a real place": "Miejsce zmyślone",
  "%d of %d tracks": "%d z %d tras",
- "All": "Wszystkie"
+ "All": "Wszystkie",
+ "Drivers' names": "Nazwy kierowców",
+ "The name over each ghost car.": "Nazwa nad każdym autem-duchem."
 }

@@ -293,8 +293,11 @@ def displays_panel(a):
         status = getattr(getattr(a, 'ghostcars', None), 'status', None) or ''
         keeper = getattr(a, 'gamemod', None)
         note = keeper.note() if keeper is not None and hasattr(keeper, 'note') else ''
-        under = col(row(txt(_('Show through trees and hills'), 17, 'semi', SOFT, va='c', fill=1),
-                        switch('always', bool(cfg.get('always')))),
+        names = bool(cfg.get('names', True))
+        under = col(row(txt(_("Drivers' names"), 17, 'semi', SOFT, va='c', fill=1), switch('names', names)),
+                    txt(_('The name over each ghost car.'), 15, 'medium', MUTED, wrap=True),
+                    row(txt(_('Show through trees and hills'), 17, 'semi', SOFT, va='c', fill=1),    # (the names)
+                        switch('always', bool(cfg.get('always'))), pad=[0, 8, 0, 0]) if names else None,
                     row(txt(_('See-through up close'), 17, 'semi', SOFT, va='c', fill=1),
                         switch('glass', bool(cfg.get('glass', True))), pad=[0, 8, 0, 0]),
                     txt(_('A ghost near your car turns to glass. Off if it costs you frames.'), 15, 'medium', MUTED,
@@ -573,6 +576,11 @@ def click(ig, action, arg):
         cfg = ghost_cfg(a)
         if on != bool(cfg.get('always')):
             cfg['always'] = on
+            a.save_settings()
+    elif action == 'names':                          # (the drivers' names over the ghost cars)
+        cfg = ghost_cfg(a)
+        if on != bool(cfg.get('names', True)):
+            cfg['names'] = on
             a.save_settings()
     elif action == 'glass':                          # (ghosts in see-through glass near your car: main.lua SEE)
         cfg = ghost_cfg(a)
