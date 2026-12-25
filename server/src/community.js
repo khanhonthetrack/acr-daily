@@ -1,4 +1,5 @@
-import { t, registerData } from './i18n.js';
+import { t, registerData, langTag } from './i18n.js';
+import { countryName } from './countries.js';
 
 // Community content: what the app's COMMUNITY page lists and installs into the game (client acr_daily/community.py).
 // Two categories, tracks and cars. Every item says who made it (`author`) and everyone it owes (`credits`: its makers,
@@ -838,7 +839,7 @@ const SKNN_SZUTER = {
   kind: 'track',
   minApp: SKNN_APP,
   eventsApp: SKNN_APP,
-  name: 'RP24 Szuter',
+  name: 'RP24 Szuter (Olecko)',                // (the user, 25 Dec 2026; the game's own menu says RP24 Szuter)
   subtitle: 'SKNN · 18 km · gravel · Poland',
   description: 'Masuria gravel: a forest cutting, crests and chicanes, a village on tarmac and cobbles, a lake, a level '
     + 'crossing, a wind farm and the Rosochackie jump, then the full Olecko stage of Rally Poland 2024 (SS4 and SS7), made '
@@ -847,7 +848,7 @@ const SKNN_SZUTER = {
   author: 'SKNN',
   location: 'RP24 Szuter',
   surface: 'Gravel',
-  stages: [{ stageId: 'AcrXsLB00FullForward', name: 'RP24 Szuter' }],
+  stages: [{ stageId: 'AcrXsLB00FullForward', name: 'RP24 Szuter (Olecko)' }],
   photo: 'community',                          // (until a picture of its own)
   group: 'sknn',
   tool: 'ACR Daily',
@@ -1312,6 +1313,25 @@ export function itemOfStage(stageId) {
   return has.find((it) => !it.off) || has[0] || null;
 }
 
+// Which country a track is in, for DOWNLOADS › TRACKS' filter (the user, 25 Dec 2026: "maybe add filters or sth to pick based
+// on country or author"): by its place in the game's menu, or by the item where that place says nothing (JAnVi's demo is
+// in four; Contour's roads are real ones laid in a desert, its Hairpin drawn by hand: in none).
+const COUNTRY_AT = {
+  London: ['gb'], Portugal: ['pt'], 'Thiérache': ['fr'], 'Costa Brava Rally': ['es'], 'Costa Brava': ['es'],
+  'Barum Czech Rally Zlín': ['cz'], "Côte d'Opale": ['fr'], 'Rallye du Touquet': ['fr'], Finland: ['fi'], Poland: ['pl'],
+  'RP24 Szuter': ['pl'], Chile: ['cl'], Spain: ['es'], Corsica: ['fr'], Greece: ['gr'], Italy: ['it'], Kenya: ['ke'],
+  Mexico: ['mx'], Germany: ['de'], Sweden: ['se'],
+};
+const COUNTRY_OF = {
+  'janvi-demo': ['pt', 'it', 'fr', 'fi'],
+  'contour-el-habal': ['mx'], 'contour-panuco': ['mx'], 'contour-kuri-bush': ['nz'], 'contour-free-draw-hairpin': [],
+};
+/** A track's countries: [{code, name}], [] for one that is nowhere real, null when nobody said (a test keeps it from that). */
+export function countriesOf(it) {
+  const codes = COUNTRY_OF[it.id] || COUNTRY_AT[it.location];
+  return codes ? codes.map((code) => ({ code, name: countryName(code) })) : null;
+}
+
 /** Each item's words as its card shows them (subtitle, description), for their translations: tools/i18n/extract.py
  *  reads them from here (they are put together from pieces, so it can't read them from the code). */
 export const CARD_WORDS = [...new Set(ITEMS.flatMap((it) => [it.subtitle, it.description]).filter((s) => typeof s === 'string' && s))];
@@ -1323,6 +1343,9 @@ registerData(/^\/api\/community$/, (j) => {
   for (const c of (j && j.categories) || []) {
     for (const it of c.items || []) {
       for (const k of ['subtitle', 'description']) if (typeof it[k] === 'string' && it[k]) it[k] = t(it[k]);
+      for (const x of it.countries || []) {
+        try { x.name = new Intl.DisplayNames([langTag()], { type: 'region' }).of(x.code.toUpperCase()) || x.name; } catch { /* (English) */ }
+      }
     }
   }
 });
@@ -1344,7 +1367,9 @@ export function catalog(siteUrl = '', { test = false, app = null, remixers = nul
       id: c.id,
       name: c.name,
       items: c.items.filter((it) => !it.off && (test || !it.testOnly) && newEnough(it) && remixerOk(it))
-        .map(({ minApp, minRemixer, eventsApp, off, changes, ...it }) => ({ ...it, image: it.image && it.image.startsWith('/') ? siteUrl + it.image : it.image })),
+        .map(({ minApp, minRemixer, eventsApp, off, changes, ...it }) => ({ ...it,
+          ...(c.id === 'tracks' ? { countries: countriesOf(it) || undefined } : {}),
+          image: it.image && it.image.startsWith('/') ? siteUrl + it.image : it.image })),
     })),
   };
   if (out.categories.some((c) => c.items.some((it) => it.exporter === STAGE_EXPORTER.id))) {

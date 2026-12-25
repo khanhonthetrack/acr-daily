@@ -4130,5 +4130,16 @@
  "Made for another version of the game: wait for a newer one.": "A játék másik verziójához készült: várj egy újabbra.",
  "Uninstall %s? If you use it, first pick another Text Language and Co-Driver Language in the game's settings.": "Eltávolítod: %s? Ha használod, előbb válassz másik Text Language és Co-Driver Language beállítást a játékban.",
  "The game's own menus in Japanese, and two Japanese co-drivers for its pace notes.": "A játék menüi japánul, és két japán navigátor az itinerhez.",
- "%s changes the same files of the game: take it out first.": "%s a játék ugyanazon fájljait módosítja: előbb azt vedd ki."
+ "%s changes the same files of the game: take it out first.": "%s a játék ugyanazon fájljait módosítja: előbb azt vedd ki.",
+ "Japan": "Japán",
+ "Credits": "Készítők",
+ "Country": "Ország",
+ "Author": "Készítő",
+ "Surface": "Burkolat",
+ "Status": "Állapot",
+ "Search": "Keresés",
+ "SHOW ALL": "MIND MUTATÁSA",
+ "Not a real place": "Kitalált hely",
+ "%d of %d tracks": "%d / %d pálya",
+ "All": "Összes"
 }

@@ -25,7 +25,7 @@ import threading
 import time
 import tkinter as tk
 
-from . import dlfolder, photos
+from . import dlfolder, photos, trackfilter
 from .i18n import _, n_
 
 BG, PANEL, PANEL2, LINE2 = '#0A0A0B', '#141417', '#1C1C21', '#2B2B31'
@@ -458,14 +458,16 @@ class Downloads:
             self.asked.discard(key)
         self.go()
 
-    def todo(self, tab):
+    def todo(self, tab, only=None):
         """INSTALL ALL: the tab's tracks or cars that only need pressing. Of two versions of one car (`swap`: only one fits
-        in the game), the one there stays; with neither there, the first."""
+        in the game), the one there stays; with neither there, the first. only: just these keys (TRACKS' filter)."""
         out = []
         items = self.app._items(tab)
         taken = {str(x['id']) for x in items if self.app._community_status(x) in ('installed', 'update')}
         for x in items:
             key = ('item', str(x['id']))
+            if only is not None and key not in only:
+                continue
             rep = ((self.app._community_man or {}).get(x['id']) or {}).get('replaces') or {}
             if rep.get('swap') and taken & {str(i) for i in rep.get('items') or ()}:
                 continue
@@ -694,6 +696,10 @@ class DownloadsPage:
         self.find, self.upto = '', LV_PAGE
         self.car, self.sort = getattr(launcher, '_dl_car', ''), 'top'    # LIVERIES: '' the cars, 'here' the installed ones
         self.rows, self._shown, self._slow = {}, None, -1e9
+        # TRACKS: what they are narrowed down to (trackfilter.py), and the ones whose credits are open
+        if getattr(launcher, '_dl_filter', None) is None:
+            launcher._dl_filter = trackfilter.state()
+        self.filter, self.tbar, self.wide = launcher._dl_filter, None, set()
         f = self.f = tk.Frame(parent, bg=BG)
         top = tk.Frame(f, bg=BG)
         top.pack(fill='x', padx=28, pady=(20, 10))
@@ -848,7 +854,7 @@ class DownloadsPage:
                 'cars': _('Cars made by the community.'),
                 'lic': _('The stages of the licence tests, made on your PC from your own game. The game doesn\'t need to run for this.')}.get(tab, '')
         self.every = None
-        self.pane = self.zone = None
+        self.pane = self.zone = self.tbar = None
         if tab == 'setups':                                  # (car setups: picked, not downloaded; setupsui.py)
             from .setupsui import SetupsPane
             for w in self.area.inner.winfo_children():
@@ -868,8 +874,13 @@ class DownloadsPage:
                 self.every = self.L._button(one, _('INSTALL ALL'), lambda: self._press_all(tab))
                 from .modsui import DropZone
                 self.zone = DropZone(self, self.head, small=True)
-            tk.Label(one, text=note, bg=BG, fg=FG2, font=(self.font, 10), anchor='w', justify='left',
-                     wraplength=round((600 if self.every else 820) * self.k)).pack(side='left')
+                tk.Frame(one, bg=BG, width=1, height=self.every.winfo_reqheight()).pack(side='right')   # (as tall without it)
+            said = tk.Label(one, text=note, bg=BG, fg=FG2, font=(self.font, 10), anchor='w', justify='left',
+                            wraplength=round((600 if self.every else 820) * self.k))
+            said.pack(side='left')
+            if tab == 'tracks':
+                self.tbar = trackfilter.TrackBar(self, self.head, said, self.filter, self._tracks, self._track_status,
+                                                 self._refilter)
         self._shown = None
         self.draw()
 
@@ -884,9 +895,36 @@ class DownloadsPage:
                 self.show('mods')
 
     def _press_all(self, tab):
-        for key in self.d.todo(tab):
+        for key in self.d.todo(tab, self._only()):           # (what is shown: the filter's)
             self.d.press(key)
         self.draw()
+
+    # ---- TRACKS: the filter (trackfilter.py)
+    def _tracks(self):
+        """Every track, the school among them where it is shown (it is no item of the catalogue's)."""
+        xs = list(self.app._items('tracks'))
+        if _school_open(self.app):                           # (first: its own mode, school.py; only for those who have it
+            from . import school                             # or its zip: COMING SOON to the others)
+            xs.insert(0, {'id': 'uzu', '_key': ('school', 'uzu'), 'name': school.NAME, 'author': school.AUTHOR,
+                          'countries': [{'code': 'jp', 'name': _('Japan')}]})
+        return xs
+
+    @staticmethod
+    def _track_key(it):
+        return it.get('_key') or ('item', str(it['id']))
+
+    def _track_status(self, it):
+        if it.get('_key'):
+            return {'ready': 'installed', 'update': 'update'}.get(self.d.status(it['_key'])['state'], '')
+        return self.app._community_status(it)
+
+    def _refilter(self):
+        self._shown = None                                   # (another list: from its top)
+        self.draw()
+
+    def _only(self):
+        """INSTALL ALL's keys while TRACKS are narrowed down, else None (all)."""
+        return set(self.keys()[0]) if self.tab == 'tracks' and trackfilter.on(self.filter) else None
 
     def _found(self, words):
         if words.strip().lower() != self.find.strip().lower():
@@ -988,11 +1026,10 @@ class DownloadsPage:
             from . import i18n                           # (the game in Japanese: first for who reads it, else last)
             ks.insert(0 if i18n.lang() == 'ja' else len(ks), ('lang', 'ja'))
             return ks, 0
-        if self.tab in ('tracks', 'cars'):
-            ks = [('item', str(x['id'])) for x in a._items(self.tab)]
-            if self.tab == 'tracks' and _school_open(a):  # (the school first: its own mode, school.py; only for
-                ks.insert(0, ('school', 'uzu'))              # those who have it or its zip: COMING SOON to the others)
-            return ks, 0
+        if self.tab == 'tracks':
+            return [self._track_key(x) for x in self._tracks() if trackfilter.match(x, self.filter, self._track_status(x))], 0
+        if self.tab == 'cars':
+            return [('item', str(x['id'])) for x in a._items('cars')], 0
         if self.tab == 'lic':
             return [('lic', x['id']) for x in (a.licences.data or {}).get('licences') or []], 0
         want = self.find.strip().lower().split()
@@ -1019,6 +1056,8 @@ class DownloadsPage:
                 return
             self.d.mods.look()
         keys, more = self.keys()
+        if self.tbar is not None:
+            self.tbar.draw(len(keys), len(self._tracks()))
         sig = (self.tab, tuple(keys), more)
         if sig != self._shown:
             if self.tab == 'liveries':
@@ -1041,7 +1080,8 @@ class DownloadsPage:
                     self.rows[key] = self._row(key)
             if not keys:
                 a = self.app
-                text = {'tracks': a.community_msg or (_('No tracks yet. They will be here as the community makes them.')
+                text = {'tracks': a.community_msg or (_('Nothing found.') if a._items('tracks') else
+                                                      _('No tracks yet. They will be here as the community makes them.')
                                                       if a.community_data is not None else _('Loading…')),
                         'cars': a.community_msg or (_('No cars yet. They will be here as the community makes them.')
                                                     if a.community_data is not None else _('Loading…')),
@@ -1059,7 +1099,7 @@ class DownloadsPage:
             elif r['key'] is None:
                 self._picture(key, r)
         if self.every is not None:
-            n = len(self.d.todo(self.tab))
+            n = len(self.d.todo(self.tab, self._only()))
             self.every.configure(text=_('INSTALL ALL') + '  (%d)' % n)
             if n > 1 and not self.every.winfo_manager():
                 self.every.pack(side='right')
@@ -1122,12 +1162,22 @@ class DownloadsPage:
         if about:
             tk.Label(mid, text=about, bg=PANEL, fg=FG2, font=(self.font, 9), anchor='w', justify='left',
                      wraplength=round(540 * self.k)).pack(fill='x')
-        by = self._credits(key)
-        if by:
-            tk.Label(mid, text=by, bg=PANEL, fg=MUTED, font=(self.font, 8), anchor='w', justify='left',
-                     wraplength=round(540 * self.k)).pack(fill='x')
         said = tk.Frame(mid, bg=PANEL)
         said.pack(fill='x')
+        by = self._credits(key)
+        if by:                                               # (whole, a click away: five lines of them on every row
+            full = tk.Label(mid, text=by, bg=PANEL, fg=MUTED, font=(self.font, 8), anchor='w', justify='left',   # made the
+                            wraplength=round(540 * self.k))                                       # list two screens longer)
+            c = tk.Label(said, text='', bg=PANEL, fg=MUTED, font=(self.font, 9), cursor='hand2')
+            c.pack(side='right', padx=(10, 0), anchor='n')
+
+            def credits(turn=False):
+                if turn:
+                    self.wide ^= {key}
+                c.configure(text=_('Credits') + ('  ▴' if key in self.wide else '  ▾'))
+                full.pack(fill='x') if key in self.wide else full.pack_forget()
+            c.bind('<Button-1>', lambda _e: credits(True))
+            credits()
         r['dot'] = tk.Label(said, text='●', bg=PANEL, bd=0, padx=0, font=(self.font, 10)) if key[0] == 'item' else None
         r['words'] = tk.Label(said, text='', bg=PANEL, fg=MUTED, font=(self.font, 9), anchor='w', justify='left',
                               wraplength=round(500 * self.k))

@@ -4130,5 +4130,16 @@
  "Made for another version of the game: wait for a newer one.": "适用于其他版本的游戏：请等待新版本。",
  "Uninstall %s? If you use it, first pick another Text Language and Co-Driver Language in the game's settings.": "卸载 %s？如果正在使用，请先在游戏设置中选择其他 Text Language 和 Co-Driver Language。",
  "The game's own menus in Japanese, and two Japanese co-drivers for its pace notes.": "游戏本身的日语菜单，以及两位播报路书的日语领航员。",
- "%s changes the same files of the game: take it out first.": "%s 修改了游戏的相同文件：请先将其移除。"
+ "%s changes the same files of the game: take it out first.": "%s 修改了游戏的相同文件：请先将其移除。",
+ "Japan": "日本",
+ "Credits": "鸣谢",
+ "Country": "国家",
+ "Author": "作者",
+ "Surface": "路面",
+ "Status": "状态",
+ "Search": "搜索",
+ "SHOW ALL": "显示全部",
+ "Not a real place": "虚构地点",
+ "%d of %d tracks": "%d / %d 条赛道",
+ "All": "全部"
 }

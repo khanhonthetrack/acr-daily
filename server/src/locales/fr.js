@@ -4636,4 +4636,5 @@ export default {
   "DOWNLOADS › TRACKS: PEC de Fafe by PF track creator, 11 km of Rally de Portugal gravel, built on your PC. Also for Rally Weekend and events.": "TÉLÉCHARGEMENTS › TRACÉS : PEC de Fafe de PF track creator, 11 km de terre du Rallye du Portugal, faite sur ton PC. Aussi en Rally Weekend et épreuves.",
   "DOWNLOADS › TRACKS: four Contour stages by generaljudas, desert gravel from 1.3 to 15 km. Also for Rally Weekend and events.": "TÉLÉCHARGEMENTS › TRACÉS : quatre spéciales Contour de generaljudas, terre du désert, de 1,3 à 15 km. Aussi en Rally Weekend et en épreuves.",
   "Pressing DRIVE on a licence test whose stage is missing from the game no longer crashes the game.": "ROULER sur un test de licence dont la spéciale manque dans le jeu ne fait plus planter le jeu.",
+  "DOWNLOADS › TRACKS: pick tracks by country, author, surface or what's installed, or search. Each track's credits are now a click away.": "TÉLÉCHARGEMENTS › TRACÉS : filtrez par pays, auteur, revêtement ou installés, ou faites une recherche. Les crédits de chaque tracé sont à un clic.",
 };

@@ -55,6 +55,10 @@ Every download is checked against its SHA-256 before anything is copied. The gam
 takes out exactly that. INSTALL ALL, over the TRACKS list (the app's DOWNLOADS), puts in every track you don't have, one after another,
 after one question.
 
+Over the TRACKS list are menus for the country, the author, the surface and what is installed, and a search
+(`client/acr_daily/trackfilter.py`); INSTALL ALL then takes only the tracks shown. A new track needs its country: its
+`location` in `COUNTRY_AT`, or its id in `COUNTRY_OF` (`server/src/community.js`; a test checks that each has one).
+
 A pack can take the place of older items (`package.replaces`: their ids and their files): Neyte's Rallye du Touquet has new versions
 of three stages that were put out one by one, under the same names in the game. A player with the old ones sees UPDATE; they come out
 once the new files are in and checked. Old files put in by hand are asked about first.

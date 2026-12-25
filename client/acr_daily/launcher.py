@@ -67,6 +67,7 @@ class Launcher:
         self._pic_key = None
         self._pic = None              # (the PhotoImage kept: Tk drops one nobody holds)
         self.dl = None                # DOWNLOADS' page over the launcher
+        self._dl_filter = None        # its TRACKS' filter, kept while the app runs (trackfilter.py)
         if getattr(app, 'downloads', None) is None:
             from .downloads import Downloads
             app.downloads = Downloads(app)
@@ -368,8 +369,11 @@ class Launcher:
         """tab: the one to show (GET IT IN THE APP, from the in-game pages), else the last one."""
         if tab:
             self._dl_tab = tab
+            if self._dl_filter and tab == 'tracks':          # (sent here for a track: none hidden by an earlier filter)
+                from . import trackfilter
+                self._dl_filter.update(trackfilter.state())
         if self.dl is not None:
-            if tab and self.dl.tab != tab:
+            if tab and (self.dl.tab != tab or tab == 'tracks'):
                 self.dl.show(tab)
             return
         a = self.app

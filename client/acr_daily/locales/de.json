@@ -4188,5 +4188,16 @@
  "Made for another version of the game: wait for a newer one.": "Für eine andere Version des Spiels gemacht: Warte auf eine neuere.",
  "Uninstall %s? If you use it, first pick another Text Language and Co-Driver Language in the game's settings.": "%s deinstallieren? Falls du es benutzt, wähle zuerst in den Spieleinstellungen eine andere Text Language und Co-Driver Language.",
  "The game's own menus in Japanese, and two Japanese co-drivers for its pace notes.": "Die Menüs des Spiels auf Japanisch und zwei japanische Beifahrer für die Streckenansagen.",
- "%s changes the same files of the game: take it out first.": "%s ändert dieselben Dateien des Spiels: Nimm es zuerst heraus."
+ "%s changes the same files of the game: take it out first.": "%s ändert dieselben Dateien des Spiels: Nimm es zuerst heraus.",
+ "Japan": "Japan",
+ "Credits": "Credits",
+ "Country": "Land",
+ "Author": "Autor",
+ "Surface": "Belag",
+ "Status": "Status",
+ "Search": "Suchen",
+ "SHOW ALL": "ALLE ZEIGEN",
+ "Not a real place": "Kein echter Ort",
+ "%d of %d tracks": "%d von %d Strecken",
+ "All": "Alle"
 }

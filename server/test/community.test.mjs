@@ -2,8 +2,9 @@
 // and a week's time trial fixed ahead on one (src/timetrial.js setTtSlot).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { catalog, COMMUNITY, COMMUNITY_STAGE_IDS, itemOfStage, STAGE_EXPORTER } from '../src/community.js';
+import { catalog, countriesOf, COMMUNITY, COMMUNITY_STAGE_IDS, itemOfStage, STAGE_EXPORTER } from '../src/community.js';
 import { COMMUNITY_EVENT_GROUPS } from '../src/leagues.js';
+import { localized } from '../src/i18n.js';
 import { menuName } from '../src/stages.js';
 import { pickWeek, setTtSlot, ttPicks } from '../src/timetrial.js';
 import { CARS } from '../src/cars.js';
@@ -380,7 +381,7 @@ test("SKNN's RP24 Szuter (24 Dec 2026): a zip on Google Drive, found in the down
   assert.equal(find('0.2.28'), undefined, 'an app that takes its zz_acrxs_ files for London\'s');
   const it = find('0.2.29');
   assert.ok(it);
-  assert.deepEqual([it.name, it.author, it.surface, it.group, it.stages[0].stageId], ['RP24 Szuter', 'SKNN', 'Gravel', 'sknn', 'AcrXsLB00FullForward']);
+  assert.deepEqual([it.name, it.author, it.surface, it.group, it.stages[0].stageId], ['RP24 Szuter (Olecko)', 'SKNN', 'Gravel', 'sknn', 'AcrXsLB00FullForward']);
   const p = it.package;
   assert.ok(p.zip.page.startsWith('https://drive.google.com/file/d/') && !p.zip.url, 'opened in the browser: Drive asks first');
   assert.match(p.zip.sha256, /^[0-9a-f]{64}$/);
@@ -441,4 +442,20 @@ test("PF track creator's Fafe (25 Dec 2026): a kit on MEGA, found in the downloa
   assert.equal(itemOfStage('AcrXsPtLousaFullForward').id, 'hattori-lousa');
   assert.match(it.credits, /PF track creator.*Direção-Geral do Território/s);
   assert.ok(COMMUNITY_EVENT_GROUPS.includes('pftrack'));
+});
+
+test('every track says its country, for the filter in DOWNLOADS (25 Dec 2026), named in the player\'s language', async () => {
+  for (const it of COMMUNITY[0].items) {
+    const cs = countriesOf(it);
+    assert.ok(cs, `${it.id}: no country for '${it.location}' (src/community.js COUNTRY_AT / COUNTRY_OF)`);
+    for (const c of cs) assert.ok(/^[a-z]{2}$/.test(c.code) && c.name, it.id);
+  }
+  const body = catalog('', { test: true });
+  const of = (b, id) => b.categories[0].items.find((it) => it.id === id).countries;
+  assert.deepEqual(of(body, 'sknn-rp24-szuter'), [{ code: 'pl', name: 'Poland' }]);
+  assert.deepEqual(of(body, 'contour-free-draw-hairpin'), [], 'drawn by hand: nowhere');
+  assert.ok(body.categories[1].items.every((it) => !('countries' in it)), 'cars have none');
+  const res = new Response(JSON.stringify(body), { headers: { 'Content-Type': 'application/json' } });
+  const pl = await (await localized(res, 'pl', new Request('https://acrdaily.com/api/community'))).json();
+  assert.deepEqual(of(pl, 'sknn-rp24-szuter'), [{ code: 'pl', name: 'Polska' }]);
 });
