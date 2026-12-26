@@ -53,6 +53,9 @@ npx wrangler d1 execute acr-daily --remote --file=migrations/0112_lebiez_crequy.
 
 Drivers with v0.3.8 then see UPDATE. No new app is needed (0.2.27 on); the next one hides the new stage's files with the pack's.
 
+v0.5.2 (26 December 2026) reworks the wet roads and the lighting. Its six roads, stage list and houses are v0.5's, so there is no
+migration of its own: deploy the server (after 0112, if that hasn't run yet). Drivers with an older one then see UPDATE.
+
 ## Albert Palahí's full Tossa de Mar: the same moment
 
 The full version (`palahi-tossa-full`, app 0.2.29 or newer) takes the demo's place on 25 December 2026, 04:00 UTC too
