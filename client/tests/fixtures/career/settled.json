@@ -1276,6 +1276,7 @@
    "stages": 8,
    "days": 1,
    "drivers": 5,
+   "shakedown": true,
    "me": {
     "status": "finished",
     "done": 8,
@@ -1302,6 +1303,7 @@
    "stages": 8,
    "days": 1,
    "drivers": 0,
+   "shakedown": true,
    "me": null,
    "winner": null
   },
@@ -1317,6 +1319,7 @@
    "stages": 8,
    "days": 1,
    "drivers": 0,
+   "shakedown": true,
    "me": null,
    "winner": null
   },
@@ -1332,6 +1335,7 @@
    "stages": 8,
    "days": 1,
    "drivers": 0,
+   "shakedown": true,
    "me": null,
    "winner": null
   },
@@ -1347,6 +1351,7 @@
    "stages": 4,
    "days": 1,
    "drivers": 0,
+   "shakedown": true,
    "me": null,
    "winner": null
   }

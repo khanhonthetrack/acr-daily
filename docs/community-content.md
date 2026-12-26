@@ -22,7 +22,7 @@ DOWNLOADS, in the app's launcher, has tabs for TRACKS, CARS, LIVERIES and SETUPS
 | Goworów (Poland, 14.5 km): tarmac, and gravel and snow from app 0.2.27; Spalona (Poland, 26.5 km): gravel, and its 1983 version on tarmac | Marcin Steblej | Their MEGA links |
 | Contour Stages (gravel, desert): El Habal – La Noria 6.2 km, Pánuco – Copala 13.4 km, Kuri Bush – Desert 15.1 km, Free Draw Hairpin Test 1.3 km, from app 0.2.31 | generaljudas | The GitHub releases of their track editor, Contour |
 | PEC de Fafe (Portugal, gravel, 11.1 km), from app 0.2.31 | PF track creator | Their MEGA link: an installer kit, built on your PC |
-| RP24 Szuter (Olecko, Poland, gravel, 18.7 km), from app 0.2.29 | SKNN | Their Google Drive link |
+| Rally Poland 24: Olecko (Poland, gravel, 18.7 km), from app 0.2.33 (RP24 Szuter until its version 5) | SKNN | Their Google Drive link |
 | Macinaggio - Centuri (Giraglia 2006, Corsica, tarmac, 13.4 km), from app 0.2.31 | vbrdjgreg | Their Google Drive link; if it gives nothing, their overtake.gg page |
 
 All of them can be used in rallies, championships, cups, 1V1s, custom events and time trials, which get a Rally
@@ -82,6 +82,16 @@ DOWNLOADS › MY MODS lists the other mods in the game's folder. A .zip, .7z or 
 files dropped there (or picked) go into `~mods` with the game closed (`addmod.py`, `dropfiles.py`): only those files, nothing
 in an archive is run, a file already there is never written over, and `~mods\ACRDaily-added.json` lists them so ✕ takes out
 exactly that. The zip of a track in the catalogue goes in as that track, wherever it was downloaded to.
+
+FIND MODS ON THIS PC (`modfind.py`) looks for mods for this game that aren't in it: in Downloads, Desktop, Documents and the browsers'
+own folders (archives too), folders on the PC's drives named after mods or the game, Vortex, another copy of the game, and folders of
+the game it loads nothing from. LOOK IN A FOLDER looks in one the player picks. INSTALL puts a copy in; the player's own files stay.
+Another Unreal game's mod is left out: one of this game's names the folder `acr` in its index. So is what is in the game already, by
+its files' names or its stages or cars. Those switched off in ACR Launcher are named. A .7z or .rar over 3 GB isn't looked into.
+
+That is all ours does with mods in general: managing them (switching off, order, profiles) is ACR Launcher's, and MY MODS says so and opens
+it. TRACKS and CARS have no box of their own; a track or car whose zip comes from a web page has one on its row while the app waits
+for that file, and takes only that file.
 
 Each mod there, and each track and car the app put in, has a dot (`modhealth.py`): red for files missing, empty or damaged, or a
 stage list the game's version can't read; yellow for one that is hidden, clashes with another or names parts that aren't

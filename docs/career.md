@@ -96,6 +96,12 @@ Then career opens with `CAREER_FROM` in `server/wrangler.toml` (the first day; e
 "opens soon") and an app release with this code (CAREER's preseason pages; ROAD TO PRO's seasons open by themselves on
 1 January 2027, 01:00 UTC: the switch, below).
 
+**Season 1's rallies (26 Dec 2026).** The live D1 still held Season 1 as the cron made it on 7 December, by the calendar of
+then (Rally 2, Sweden, open from 28 December; its `made:0` mark kept the real Season 1 from ever being made).
+`0114_career_season1.sql` takes those rallies away (none had an entry) with their marks. **First deploy the server with the
+shakedown, then apply 0114**, before 28 December or as soon after as can be (a rally somebody has started stays). The cron
+makes Season 1 again on 1 January, 01:00 UTC. ACR Daily **0.2.33 must be out before 5 January**, when Rally 1 opens.
+
 ## The preseason: New Year Warm-Up
 
 The user, 21 Dec 2026: "prepare a preseason ... Its basiclally a practice for career ... Basically i slowly open career
@@ -235,6 +241,28 @@ Every career event (the championships' rallies, the side events) is in the game'
 with no respawn** (`CAREER_RULES`; the user, 7 Dec 2026): damage, wear, failures and penalties locked at Realistic, and
 a car that can't go on is retired (a DNF, below). Each tier's last stage is its **Power Stage**. The stages and their weather
 are hidden until a driver's DRIVE; the results show as they come in.
+
+### Shakedown
+
+The user, 26 Dec 2026: "Put this in career as well, starting from first official one. The shakedown is free, single stage,
+you can skip or take part and retire. Its free, no damage carries. There are still results from it."
+
+- **Which rallies.** Every championship rally, the Finale too, from Season 1's Rally 1. Not the Warm-Up, not the side events.
+- **The stage** (`career.js` `drawShakedown`): one of the three shortest of the country that no tier drives, on a road the
+  route doesn't use when there is one; seeded, the same for every tier, in SS1's weather and time. It is `stages[0]` with
+  `shakedown` (docs/competitions.md); every tier's own stage count is as before. `addShakedowns` puts one before a rally
+  made without it, if it is not open and nobody is in it (the cron, a rally a run).
+- **Free.** The career starts at **SS1**, not at the shakedown: `careerhooks.js` `careerShakedown` only checks the driver, the
+  championship and the car. No `career_results` row, no repairs charged, no km, no condition, no recovery truck, no
+  sponsor's goals, and the car can still be repaired or changed. `careerStart` runs at SS1's `begin`, with the career car of
+  then. Refused there (no car, say): `{status: 'dnf', budget: true}`, the entry stays before SS1.
+- **Skip.** SKIP SHAKEDOWN by the event's button (`leagueui.league_skip`; `POST /api/events/:id/skip {car}`), started or not.
+  Any event with a shakedown has it, but a live rally (its drivers go in turn); where a team pays the entry, the shakedown
+  is started first. Retiring on it goes on to SS1 as well.
+- **Its results.** `eventStandings` gives `shakedown` (by time; the event page's and the app's Shakedown list, NEXT RALLY's
+  in the driver's group: `round.shakedownResults`). In no total, point, stage win or gap to the rival. They stay after the
+  close, also for whoever never started SS1: that driver is not in the rally's results and pays nothing.
+- It needs **ACR Daily 0.2.33** (`SHAKEDOWN_MIN_APP`): an older app can't start a championship rally.
 
 ### Superrally
 

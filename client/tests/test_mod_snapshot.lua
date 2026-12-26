@@ -185,4 +185,24 @@ D._damage_where(d2, true, false)                         -- (the park seen, not 
 check(D._damage_where(d2, false, false) == "drop", "the stage's car after the park: never")
 check(D._damage_where({}, false, false) == "put", "no park: on the start line")
 check(D._damage_where({}, false, true) == "drop", "no park, the stage clock running: never")
+
+-- a remixed stage with no row in the stage table the game has loaded is refused, not set up (report #765)
+print = function() end
+local rows = nil
+StaticFindObject = function()
+    if not rows then return nil end
+    return {IsValid = function() return true end, ForEachRow = function(_, fn) for _, r in ipairs(rows) do fn(r, {}) end end}
+end
+local own, there, lost = "WelesS4HafrenSouthFullForward", "SGNAA0375C8SaverneFullForward", "SGNBB0375C8ElatiaFullForward"
+check(D._without_row({{track = lost}}) == nil, "no table: not known, as before")
+rows = {there}
+check(D._without_row({{track = lost}}) == nil, "a table without the game's own stage: not read right, as before")
+rows = {own, there}
+check(D._without_row({{track = own}, {track = there:upper()}}) == nil, "all there, in any case")
+check(D._without_row({{track = own}, {track = lost}}) == lost, "a licence test's without its row")
+check(D._without_row({{track = "SG418302L6000ElatiaFullForward"}}) ~= nil, "a remixed one's too")
+check(D._without_row({{track = "AcrXsLn02r0FullForward"}}) == nil, "a community stage: only noted")
+rows = {name(own), name(there)}
+check(D._without_row({{track = lost}}) == lost, "the names as the engine's FNames")
+print = say
 print("ok")

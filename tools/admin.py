@@ -693,8 +693,14 @@ def main(a):
     elif a[0] == 'modfiles' and len(a) in (3, 4):
         print_files(call('GET', '/api/admin/modfiles?%s' % (urllib.parse.urlencode({a[1]: a[2] if a[1] == 'event' else '%s/%s' % (a[2], a[3])}))))
     elif a[0] == 'poolmods' and len(a) == 1:
-        for m in call('GET', '/api/admin/poolmods')['mods']:
+        got = call('GET', '/api/admin/poolmods')
+        for m in got['mods']:
             print_pool(m)
+        lib = got.get('library') or {}
+        if lib.get('error'):
+            print("ACR LAUNCHER'S LIBRARY CAN'T BE READ: %s" % lib['error'])
+        if lib.get('other'):
+            print('New kinds of mods in the library, left out here: %s' % ', '.join(lib['other']))
     elif a[0] == 'poolmods' and a[1] == 'sync':
         r = call('POST', '/api/admin/poolmods/sync', {})
         if r.get('error'):

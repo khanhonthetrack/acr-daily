@@ -1,8 +1,8 @@
 # Linux
 
 Assetto Corsa Rally runs on Linux through Proton, and ACR Daily runs next to it: in the game's own Proton prefix, where it
-sees the game as on Windows. This is a first version. It was tested with Wine 11 and a stand-in for the game, not yet with
-Proton and the real game, so [tell us](https://acrdaily.com/report) how it goes.
+sees the game as on Windows. This is a first version. It was tested in Proton (GE-Proton 11-20) with a stand-in for the game,
+not yet with the real game and Steam, so [tell us](https://acrdaily.com/report) how it goes.
 
 ## Installing
 
@@ -29,8 +29,24 @@ protontricks-launch --appid 3917090 "<library>/steamapps/compatdata/3917090/pfx/
 Press **PLAY** in the app. It asks Steam for the game and closes, and the game opens it again. The app closes by itself a
 moment after the game does. Once the app has run, starting the game from Steam opens the app too.
 
+Sometimes DRIVE has to close the game and start it again. If the game doesn't come back by itself, press PLAY in Steam within
+ten minutes: your set-up is ready in it.
+
 **Don't start the game from Steam while the app is open.** Proton starts a game only when nothing else runs in its prefix, so
 the game would wait until you close ACR Daily.
+
+## ACR Launcher
+
+[ACR Launcher](acr-launcher.md) has a Linux version of its own since 0.1.21. Take `AcrLauncher-Linux-<version>.tar.gz` from
+[its releases](https://github.com/VictorLab75/AssettoCorsaRally-Launcher/releases), unpack it in your home folder and run `AcrLauncher`;
+the README in it says the rest. Its maker says it has had little testing, and that wheels and pedals, voice pacenotes and Car Studio
+aren't in it yet.
+
+- It runs outside Proton, so it can stay open while you play.
+- The **ACR LAUNCHER** tile opens its download page: ACR Daily can't see where you unpacked it, so open it from its folder.
+- After putting mods in or out, start the game with **PLAY** in ACR Daily: it can't add them to the game's stages while the game runs.
+- Its Windows version runs in the game's Proton prefix too, and the tile opens it if it is there. Then close it before you play: the
+  game doesn't start while it is open (ACR Daily reminds you).
 
 ## If ACR DAILY isn't in the game
 

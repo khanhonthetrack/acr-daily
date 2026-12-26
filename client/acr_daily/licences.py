@@ -608,6 +608,26 @@ class Licences:
         a.drive_target = 'tt'
         a.tt_active = self.SLOT
 
+    def start_again(self):
+        """The game closed after the running one couldn't set the test up: _launch. When the stage wasn't in the table that
+        game had loaded (drive.lua without_row; the files said it was: remix.table_without), the menu tables are written
+        again first, whatever the files say."""
+        from . import remix
+        a = self.app
+        if not str(getattr(a, 'drive_why', '') or '').startswith('no stage row'):
+            self._launch()
+            return
+        game = _game()
+        self.phase = 'installing'
+
+        def go():
+            if not remix.refresh_tables(game, force=True):
+                a.root.after(0, self._failed, _("The stage couldn't be put into the game: %s") %
+                             "the game's stage list couldn't be written")
+                return
+            a.root.after(0, self._launch)
+        threading.Thread(target=go, daemon=True).start()
+
     def _launch(self):
         """The game closed: its save set up on the test as a Single Rally Stage, the game started on it."""
         from . import saveslot

@@ -42,7 +42,7 @@ class LegacyMenu(Community):
         a, L = self.a, self.L
         L.show()
         self.assertIn('LEGACY MENU', texts(L.f))
-        self.assertEqual(L.legacy.cget('text'), 'LEGACY MENU')
+        self.assertEqual(L.legacy.name.cget('text'), 'LEGACY MENU')
         L.open_legacy()                                             # (its click: the window is never mapped here)
         self.assertFalse(L.on)                                      # (the launcher put away)
         self.assertEqual(L.f.winfo_manager(), '')
@@ -60,53 +60,77 @@ class LegacyMenu(Community):
         self.a.launcher = None                                      # (no launcher: nothing happens)
         self.a.back_to_launcher()
 
-    def test_the_launcher_still_fits_its_window(self):
-        """LEGACY MENU beside the steps, no line more: all of it still in 520 x 680, an update's button shown too (a line
-        of its own made it 719 px), beside ACR LAUNCHER."""
+    def fits(self):
+        self.root.update_idletasks()
+        self.assertLessEqual(self.L.f.winfo_reqheight(), round(self.launcher.SIZE[1] * self.root.winfo_fpixels('1i') / 96))
+
+    def test_four_tiles_like_a_phone_s(self):
+        """The user, 26 Dec 2026: "make it all icons with buttons to click, like on a smart phone"."""
+        L, a, opened = self.L, self.a, []
+        a.launcher_open = lambda it=None: opened.append(it)
+        L.show()
+        tiles = (L.dl_button, L.mods, L.legacy, L.news)
+        self.assertEqual([t.name.cget('text') for t in tiles], ['DOWNLOADS', 'ACR LAUNCHER', 'LEGACY MENU', "WHAT'S NEW"])
+        for t in tiles:
+            self.assertTrue(t.pic.cget('image'), t.name.cget('text'))
+            for w in (t.f, t.pic, t.name, t.bar):                    # (its picture and its name are the button too)
+                self.assertTrue(w.bind('<Button-1>'))
+            at = t.pic.winfo_reqwidth()
+            t.look(True)
+            self.assertEqual(t.pic.winfo_reqwidth(), at, 'bigger in the room it has: nothing moves')
+            t.look(False)
+        self.fits()
+        L._offer('0.2.34')                                          # (an update's button too)
+        self.assertEqual(L.upd.winfo_manager(), 'pack')
+        self.fits()
+        L._offer(None)
+        self.assertEqual(L.upd.winfo_manager(), '')
+
+    def test_what_waits_in_downloads_is_counted_on_its_tile(self):
         L = self.L
         L.show()
-        L._offer('0.2.20')
-        self.root.update_idletasks()
-        k = self.root.winfo_fpixels('1i') / 96
-        self.assertLessEqual(L.f.winfo_reqheight(), round(self.launcher.SIZE[1] * k))
+        none = L.dl_button.pic.cget('image')
+        with mock.patch.object(self.a.downloads, 'updates', return_value=3):
+            L._refresh()
+        self.assertEqual(L.dl_button.badge, 3)
+        self.assertNotEqual(L.dl_button.pic.cget('image'), none)
+        for n in (0, 12):
+            L.dl_button.count(n)
+            self.assertTrue(L.dl_button.pic.cget('image'))
 
-    def test_beside_the_steps_in_every_language(self):
-        """The longest step and LEGACY MENU side by side in the launcher's 520 px, in every language."""
+    def test_the_names_under_the_tiles_in_every_language(self):
         import json
         import tkinter.font as tkfont
         from acr_daily import app as app_mod
         loc = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'acr_daily', 'locales')
-        k = self.root.winfo_fpixels('1i') / 96
-        text = tkfont.Font(root=self.root, family=app_mod.FONT, size=10)
-        cond = tkfont.Font(root=self.root, family=app_mod.FONT_C, size=10)
-        room = (self.launcher.SIZE[0] - 56) * k
-        steps = ('Press PLAY to start the game.', 'In its main menu, go to MULTIPLAYER.', 'Press the ACR DAILY tile.')
-        for code in ['en'] + sorted(n[:-5] for n in os.listdir(loc) if n.endswith('.json')):
-            d = {}
-            if code != 'en':
-                with open(os.path.join(loc, code + '.json'), encoding='utf-8') as f:
-                    d = json.load(f)
-            step = max(text.measure(d.get(x) or x) for x in steps) + cond.measure('00') + 8 * k + 8 * k
-            button = cond.measure(d.get('LEGACY MENU') or 'LEGACY MENU') + 2 * (14 * k + 1) + 12 * k
-            self.assertLessEqual(step + button, room, code)
-            # ACR LAUNCHER with its words under them; beside an update, without
-            name = tkfont.Font(root=self.root, family=app_mod.FONT_C, size=11).measure
-            card = name('ACR LAUNCHER') + tkfont.Font(root=self.root, family=app_mod.FONT, size=11).measure('\u2197') + (14 + 10 + 14 + 2) * k
-            self.assertLessEqual(card + 12 * k + text.measure(d.get('Its tracks and cars can be driven here') or 'Its tracks and cars can be driven here'), room, code)
-            self.assertLessEqual(card + 8 * k + name((d.get('UPDATE TO %s') or 'UPDATE TO %s') % '0.2.34') + 28 * k, room, code)
+        name = tkfont.Font(root=self.root, family=app_mod.FONT_C, size=11)
+        room = self.launcher.DOOR_W * self.root.winfo_fpixels('1i') / 96
+        self.assertLessEqual(4 * self.launcher.DOOR_W, self.launcher.SIZE[0] - 56)
+        for code in sorted(n for n in os.listdir(loc) if n.endswith('.json')):
+            with open(os.path.join(loc, code), encoding='utf-8') as f:
+                d = json.load(f)
+            for x in ('DOWNLOADS', 'LEGACY MENU', "WHAT'S NEW"):     # (two lines at most, no word cut)
+                for word in (d.get(x) or x).split():
+                    self.assertLessEqual(name.measure(word), room, (code, word))
 
-    def test_acr_launcher_is_opened_from_its_card(self):
-        L, seen = self.L, []
-        self.a.launcher_open = lambda it=None: seen.append(it)
+    def test_a_tile_without_its_picture(self):
+        """ACR Launcher's logo can't be read: a drawing of ours; no picture at all: the names alone."""
+        from acr_daily import acrlauncher
+        with mock.patch.object(acrlauncher, 'icon', return_value=None):
+            self.L.show()
+        self.assertTrue(self.L.mods.pic.cget('image'))
+        with mock.patch.object(self.launcher, 'tile_picture', side_effect=OSError):
+            self.L.news.count(1)
+        self.assertEqual((self.L.news.pic.cget('image'), self.L.news.name.cget('text')), ('', "WHAT'S NEW"))
+
+    def test_acr_launchers_setup_on_its_way(self):
+        L = self.L
         L.show()
-        self.assertIn('ACR LAUNCHER', texts(L.f))
-        self.root.update_idletasks()
-        for w in (L.mods, *L.mods.winfo_children()):                 # (its words are the button too)
-            self.assertTrue(w.bind('<Button-1>'))
-        L._offer('0.2.34')
-        self.assertEqual((L.mods_said.winfo_manager(), L.upd.winfo_manager()), ('', 'pack'))
-        L._offer(None)
-        self.assertEqual((L.mods_said.winfo_manager(), L.upd.winfo_manager()), ('pack', ''))
+        L.mods_progress(0.4)
+        self.assertEqual((L.mods.name.cget('text'), L.mods.bar.winfo_manager(), L.mods.bar.frac), ('40 %', 'place', 0.4))
+        self.fits()
+        L.mods_progress(None)
+        self.assertEqual((L.mods.name.cget('text'), L.mods.bar.winfo_manager()), ('ACR LAUNCHER', ''))
 
 
 if __name__ == '__main__':

@@ -73,6 +73,7 @@ export const EVENT_LIVE_JS = () => `
     function label(live){var w=live?${tq('LIVE')}:${tq('Live map')},f=title.firstChild;
       if(f&&f.nodeType===3&&(f.nodeValue===${tq('LIVE')}||f.nodeValue===${tq('Live map')}))f.nodeValue=w;else if(!o.title)title.textContent=w}
     add(head,el('span','pulse'),title,tabs);add(box,head,mb,on);
+    var SD=0;function ss(no){return SD&&no===1?'SD':'SS'+(no-SD)}   // (no: 1.. ; the first is the shakedown: SS1 is the second)
     function sk(st){return st?st.map(function(s){return s.track}).join('|'):''}
     function nameOf(no){return (o.names&&o.names[no-1])||S[no-1].name||''}
     function show(no){sel=no;[].forEach.call(tabs.children,function(b,i){b.classList.toggle('on',i+1===no)});
@@ -82,10 +83,10 @@ export const EVENT_LIVE_JS = () => `
         satButton(mb,{track:s.track,route:r},true,o.sat?o.sat(no):null);if(last)feed(last)})}
     function feed(j){var all=j.drivers||[],live=all.filter(function(d){return d.state==='live'}),c={};
       live.forEach(function(d){c[d.stageNo+1]=(c[d.stageNo+1]||0)+1});
-      [].forEach.call(tabs.children,function(b,i){b.textContent='SS'+(i+1);if(c[i+1])b.appendChild(el('b',null,String(c[i+1])))});
+      [].forEach.call(tabs.children,function(b,i){b.textContent=ss(i+1);if(c[i+1])b.appendChild(el('b',null,String(c[i+1])))});
       box.classList.toggle('on',live.length>0);box.classList.toggle('idle',!live.length);label(live.length>0);
       var x=maps[key];if(x&&x.m)drawLive(x,{drivers:all.filter(function(d){return d.stageNo+1===sel})},j.now);
-      on.innerHTML='';add(on,'SS'+sel+(nameOf(sel)?' · ':''),nameOf(sel)?el('span','nm',nameOf(sel)):null,' · ');
+      on.innerHTML='';add(on,ss(sel)+(nameOf(sel)?' · ':''),nameOf(sel)?el('span','nm',nameOf(sel)):null,' · ');
       if(c[sel])add(on,FN(P(${tqp('{1} driver on the stage now', '{1} drivers on the stage now')},c[sel],'{1}'),'',el('b',null,'● '+c[sel])));
       else if(live.length)add(on,${tq('Nobody on this stage right now.')});
       else{add(on,${tq('Nobody is on a stage right now.')}+' ');var mbtn=el('button','mapbtn',box.classList.contains('open')?${tq('Hide the map')}:${tq('Show the map')});
@@ -94,19 +95,19 @@ export const EVENT_LIVE_JS = () => `
     // the stages hidden from me: no map (it would show them), but who is on which stage, and why
     function secret(j){var all=j.drivers||[],c={},by={};
       if(SEC!==j.count){SEC=j.count;S=null;sel=0;delete maps[key];delete PB[key];mb.innerHTML='';tabs.innerHTML='';
-        for(var i=1;i<=SEC;i++)tabs.appendChild(el('span',null,'SS'+i))}
+        for(var i=1;i<=SEC;i++)tabs.appendChild(el('span',null,ss(i)))}
       mb.hidden=true;box.hidden=false;last=null;
       all.forEach(function(d){var k=d.stageNo+1;(by[k]=by[k]||[]).push(d);if(d.state==='live')c[k]=(c[k]||0)+1});
-      [].forEach.call(tabs.children,function(b,i){b.textContent='SS'+(i+1);b.classList.toggle('on',!!c[i+1]);if(c[i+1])b.appendChild(el('b',null,String(c[i+1])))});
+      [].forEach.call(tabs.children,function(b,i){b.textContent=ss(i+1);b.classList.toggle('on',!!c[i+1]);if(c[i+1])b.appendChild(el('b',null,String(c[i+1])))});
       var busy=Object.keys(c).length>0;box.classList.toggle('on',busy);box.classList.toggle('idle',!busy);label(busy);
       on.innerHTML='';add(on,el('div','why',o.secret||${tq('The live map stays hidden with the stage names until the event ends (a driver sees it once they press DRIVE in the app). Who is on which stage:')}));
       var ks=Object.keys(by).map(Number).sort(function(a,b){return a-b});
       if(!ks.length)add(on,el('div','who',${tq('Nobody is on a stage right now.')}));
-      ks.forEach(function(k){var r=el('div','who');add(r,el('b',null,'SS'+k));
+      ks.forEach(function(k){var r=el('div','who');add(r,el('b',null,ss(k)));
         by[k].forEach(function(d){var x=el('span','d');if(typeof flag==='function')flag(x,d.country);add(x,el('span','nm',d.name||'?'));
           if(d.state!=='live')add(x,el('small',null,d.state==='finished'?${tq('finished')}:${tq('DNF')}));r.appendChild(x)});
         on.appendChild(r)})}
-    function got(j){if(o.onData)o.onData(j);var all=j.drivers||[];any=all.length>0;
+    function got(j){if(o.onData)o.onData(j);var all=j.drivers||[];any=all.length>0;SD=j.shakedown?1:0;
       var tm=j.timing;if(tm){BUSY=Math.max(Math.min(tm.livePollS,Math.ceil(tm.liveSendS/2)),2*tm.liveSendS-2);IDLE=tm.liveIdleS;
         LIVE_DELAY=(tm.liveSendS+BUSY+1)*1000;LIVE_GAP=3*tm.liveSendS*1000}
       // stages hidden from me: who is on which, without the map
@@ -115,7 +116,7 @@ export const EVENT_LIVE_JS = () => `
       if(!j.stages||!j.stages.length){box.hidden=true;S=null;sel=0;SEC=0;last=null;delete maps[key];delete PB[key];return}
       if(SEC){SEC=0;tabs.innerHTML='';mb.hidden=false}
       if(sk(j.stages)!==sk(S)){S=j.stages;sel=0;follow=true;tabs.innerHTML='';
-        S.forEach(function(s,i){var b=el('button',null,'SS'+(i+1));b.type='button';b.onclick=function(){follow=false;show(i+1);if(last)feed(last)};tabs.appendChild(b)})}
+        S.forEach(function(s,i){var b=el('button',null,ss(i+1));b.type='button';b.onclick=function(){follow=false;show(i+1);if(last)feed(last)};tabs.appendChild(b)})}
       box.hidden=false;last=j;
       // the stage most drivers are on, until a tab is clicked
       if(follow){var c={},best=0;all.forEach(function(d){if(d.state==='live')c[d.stageNo+1]=(c[d.stageNo+1]||0)+1});

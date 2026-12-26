@@ -271,7 +271,7 @@ async function buildShelf(env) {
     .filter((it, i, all) => it.kind !== 'car' || !it.image || !all.slice(0, i).some((x) => x.kind === 'car' && x.image === it.image));
   const ids = items.flatMap((it) => (it.stages || []).map((s) => s.stageId));
   const { results } = await env.DB.prepare('SELECT track, stage_id, length, points FROM routes WHERE stage_id IN (SELECT value FROM json_each(?))').bind(JSON.stringify(ids)).all();
-  return items.map((it) => ({ id: it.id, kind: it.kind, title: it.name, author: it.author, location: it.location || null, surface: it.surface || null, description: it.description || '',
+  return items.map((it) => ({ id: it.id, kind: it.kind, title: it.name, author: it.author, location: it.location || null, surface: it.surface || null, description: it.description || '', ...(it.install === 'launcher' && it.credits ? { about: it.about || '', credit: it.credits } : {}),
     link: (it.support && it.support.url) || null, hostName: (it.support && it.support.name) || null,
     // (the pool's that the app doesn't install, src/poolmods.js: ACR Launcher's, or their maker's page is all there is)
     ...(it.install === 'launcher' ? { elsewhere: it.library ? 'launcher' : 'maker', get: it.page } : {}), ...(it.members ? { members: true } : {}), ...(it.cls ? { car: { cls: it.cls } } : {}),
@@ -489,7 +489,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
     const mine = new Map(votes.results.map((v) => [v.mod_id, v])), rated = await ratings(env, me);
     return json({ mods: list.results.map((r) => modOut(r, origin, mine.get(r.id), roadsOf.get(r.id) || [])), signedIn: !!me, build: GAME_BUILD,
       // (their stars aren't kept with the rest of them: src/ratings.js)
-      shelf: (await cached(env, SHELF_KEY, 3600000, () => buildShelf(env))).map((it) => ({ ...it, votes: 0, stars: 0, mine: 0, ...rated[it.id], description: it.description && t(it.description) })) });
+      shelf: (await cached(env, SHELF_KEY, 3600000, () => buildShelf(env))).map((it) => ({ ...it, votes: 0, stars: 0, mine: 0, ...rated[it.id], description: [it.about, it.description && t(it.description)].filter(Boolean).join(' '), ...(it.credit ? { credit: t(it.credit) } : {}) })) });
   }
 
   const sm = path.match(/^\/api\/mods\/(\d+)\/shot$/);

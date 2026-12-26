@@ -107,6 +107,8 @@ class SignInUI:
             self._lang_picker(links, c.PANEL).pack(side='right', padx=(0, 14))
         self._gate_box = cv.create_window(0, 0, window=box, anchor='w')
         cv.bind('<Configure>', lambda e: self._gate_later(e.width, e.height))
+        # (its own size known only once it is laid out, and another with the QR code or another language: placed again)
+        box.bind('<Configure>', lambda e: e.widget is box and cv.coords(self._gate_box, self._gate_x(cv.winfo_width()), cv.winfo_height() / 2))
         self._gate_drawn(max(r.winfo_width(), 2), max(r.winfo_height(), 2))
 
     # -------------------------------------------------------------- the phone's way (qrsignin.py)
@@ -234,10 +236,16 @@ class SignInUI:
             fr.after_cancel(fr._job)
         fr._job = fr.after(1000, self._gate_qr_tick)
 
+    def _gate_x(self, w):
+        """The box's left side: 80 pixels in, less where it wouldn't fit (the launcher's small window)."""
+        at = round(80 * self.root.winfo_fpixels('1i') / 96)
+        box = self.root.nametowidget(self._gate_cv.itemcget(self._gate_box, 'window'))
+        return max(0, min(at, (w - box.winfo_reqwidth()) // 2)) if w > 2 else at
+
     def _gate_later(self, w, h):
         """The window resized: the box moved now, the photo drawn again once it stops (a big photo takes a moment)."""
         cv = self._gate_cv
-        cv.coords(self._gate_box, round(80 * self.root.winfo_fpixels('1i') / 96), h / 2)
+        cv.coords(self._gate_box, self._gate_x(w), h / 2)
         if getattr(self, '_gate_job', None):
             cv.after_cancel(self._gate_job)
         self._gate_job = cv.after(150, lambda: self._gate_drawn(w, h))
@@ -254,7 +262,7 @@ class SignInUI:
             cv._img = img
             cv.create_image(0, 0, image=img, anchor='nw', tags=('photo',))
             cv.tag_lower('photo')
-        cv.coords(self._gate_box, round(80 * k), h / 2)
+        cv.coords(self._gate_box, self._gate_x(w), h / 2)
 
     def _hide_gate(self):
         g, self._gate = self._gate, None

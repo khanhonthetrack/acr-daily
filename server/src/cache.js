@@ -20,9 +20,9 @@ export async function cached(env, key, ttlMs, build) {
   return value;
 }
 
-/** Forget these copies (keys), or every copy (no keys). */
+/** Forget these copies (keys), or every copy (no keys; what is kept under state: is no copy and stays). */
 export async function dropCached(env, keys = null) {
-  if (!keys) return env.DB.prepare('DELETE FROM cache').run();
+  if (!keys) return env.DB.prepare("DELETE FROM cache WHERE key NOT LIKE 'state:%'").run();
   if (!keys.length) return null;
   return env.DB.prepare(`DELETE FROM cache WHERE key IN (${keys.map(() => '?').join(',')})`).bind(...keys).run();
 }

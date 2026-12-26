@@ -1,12 +1,18 @@
 """ACR Launcher beside this app (acrlauncher.py): its program found and opened, or its page; what it put in the game or switched off
 recognised by the game's folder; its library's stages and cars, and the ones only their makers have, in DOWNLOADS and at DRIVE; a clean
 run on a stage or in a car the site doesn't know sent to it with the mod's file. (docs/acr-launcher.md)"""
+import hashlib
+import io
+import json
 import os
 import shutil
+import struct
 import sys
 import tempfile
 import unittest
 from unittest import mock
+
+from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -134,6 +140,139 @@ class Opened(unittest.TestCase):
             run.side_effect = OSError
             self.assertEqual(acrlauncher.open_it(), 'page')
 
+    def test_on_linux_it_is_told_where_the_game_is(self):
+        from acr_daily import modinstall, proton
+        self.exe('Programs', 'ACR Launcher')
+        for wine, want in ((False, None), (True, 'Z:\\g')):
+            with mock.patch.dict(os.environ), mock.patch.object(proton, 'is_wine', return_value=wine), \
+                    mock.patch.object(modinstall, 'game_dir', return_value='Z:\\g'), mock.patch.object(acrlauncher.subprocess, 'Popen') as run:
+                os.environ.pop('ACR_GAME_DIR', None)
+                self.assertEqual(acrlauncher.open_it(), 'open')
+                self.assertEqual(run.call_args.kwargs['env'].get('ACR_GAME_DIR'), want)
+
+
+def program(*pics):
+    """A Windows program with nothing in it but an icon of these pictures ([(side, PNG bytes)]): what acrlauncher.icon reads."""
+    va, blobs = 0x1000, [p for _s, p in pics]
+    blobs.append(struct.pack('<3H', 0, 1, len(pics)) + b''.join(struct.pack('<4B2HIH', s % 256, s % 256, 0, 0, 1, 32, len(p), n + 1) for n, (s, p) in enumerate(pics)))
+
+    def folder(rows):
+        return struct.pack('<IIHHHH', 0, 0, 0, 0, 0, len(rows)) + b''.join(struct.pack('<2I', *r) for r in rows)
+    size, sub = lambda n: 16 + 8 * n, 0x80000000
+    kinds, icons = size(2), size(2) + size(len(pics))
+    langs = icons + size(1)                              # (one folder of a language for each picture, then the group's)
+    leaves = langs + size(1) * len(blobs)
+    data = leaves + 16 * len(blobs)
+    tree = folder([(3, kinds | sub), (14, icons | sub)]) + folder([(n + 1, (langs + size(1) * n) | sub) for n in range(len(pics))])
+    tree += folder([(1, (langs + size(1) * len(pics)) | sub)]) + b''.join(folder([(1033, leaves + 16 * n)]) for n in range(len(blobs)))
+    at = data
+    for b in blobs:
+        tree += struct.pack('<4I', va + at, len(b), 0, 0)
+        at += len(b)
+    tree += b''.join(blobs)
+    head = b'MZ'.ljust(0x3c, b'\0') + struct.pack('<I', 0x40) + b'PE\0\0' + struct.pack('<2H3I2H', 0x8664, 1, 0, 0, 0, 240, 0)
+    head += (struct.pack('<H', 0x20b).ljust(112 + 16, b'\0') + struct.pack('<2I', va, len(tree))).ljust(240, b'\0')
+    head += b'.rsrc\0\0\0' + struct.pack('<4I', len(tree), va, len(tree), 0x400) + b'\0' * 16
+    return head.ljust(0x400, b'\0') + tree
+
+
+class Icon(unittest.TestCase):
+    """Its icon on our buttons: out of its own program, else the copy that comes with the app."""
+    exe = Opened.exe
+
+    def setUp(self):
+        Opened.setUp(self)
+        p = mock.patch.dict(acrlauncher._icon, clear=True)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def png(self, side, colour):
+        b = io.BytesIO()
+        Image.new('RGBA', (side, side), colour).save(b, 'PNG')
+        return side, b.getvalue()
+
+    def test_the_largest_picture_in_its_program(self):
+        self.assertIsNone(acrlauncher._own_icon(18))                # (not on this PC: the app's copy)
+        self.assertEqual(acrlauncher.icon(18).size, (18, 18))
+        with mock.patch.object(acrlauncher, 'LOGO', 'gone.png'):
+            self.assertIsNone(acrlauncher.icon(18))
+        p = self.exe('Programs', 'ACR Launcher')
+        with open(p, 'wb') as f:
+            f.write(program(self.png(16, 'blue'), self.png(256, 'red'), self.png(48, 'green')))
+        pic = acrlauncher.icon(18)
+        self.assertEqual((pic.size, pic.getpixel((9, 9))), ((18, 18), (255, 0, 0, 255)))
+
+    def test_one_that_cant_be_read_is_no_picture(self):
+        p, whole = self.exe('Programs', 'ACR Launcher'), program(self.png(32, 'red'))
+        for n, bad in enumerate((b'', b'MZ', b'no program at all', whole[:0x60], whole[:0x410], whole[:-20], whole.replace(b'\x0e\0\0\0', b'\x0f\0\0\0'))):
+            with self.subTest(n), open(p, 'wb') as f:
+                f.write(bad)
+                f.flush()
+                acrlauncher._icon.clear()
+                self.assertIsNone(acrlauncher._own_icon(18))
+
+
+class Setup(unittest.TestCase):
+    """Not on this PC: its setup from its own releases, checked, and opened with its window."""
+    NAME = 'AcrLauncher-Setup-0.1.21.exe'
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.file = b'MZ' + os.urandom(3 << 20)
+        self.asset = {'name': self.NAME, 'browser_download_url': acrlauncher.FILES + 'v0.1.21/' + self.NAME, 'size': len(self.file),
+                      'digest': 'sha256:' + hashlib.sha256(self.file).hexdigest()}
+        self.sent, self.asked = self.file, []
+        from acr_daily import dlfolder
+        for p in (mock.patch.object(dlfolder, 'root', return_value=self.tmp), mock.patch.object(acrlauncher.urllib.request, 'urlopen', self.answer)):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def answer(self, req, timeout=None):
+        self.asked.append(req.full_url)
+        body = json.dumps({'assets': [{'name': 'notes.txt'}, self.asset]}).encode() if req.full_url == acrlauncher.API else self.sent
+        r = mock.MagicMock(headers={'Content-Length': str(len(body))}, status=200, read=io.BytesIO(body).read)
+        r.__enter__.return_value = r
+        return r
+
+    def test_downloaded_checked_and_kept_for_the_next_time(self):
+        seen = []
+        p = acrlauncher.get_setup(lambda done, total: seen.append((done, total)))
+        with open(p, 'rb') as f:
+            self.assertEqual((os.path.basename(p), f.read() == self.file), (self.NAME, True))
+        self.assertEqual(seen[-1], (len(self.file), len(self.file)))
+        self.assertEqual(acrlauncher.get_setup(), p)
+        self.assertEqual(self.asked, [acrlauncher.API, self.asset['browser_download_url'], acrlauncher.API])
+        acrlauncher.drop_setups()
+        self.assertFalse(os.path.exists(p))
+
+    def test_another_file_or_none_to_trust_is_never_kept(self):
+        self.sent = b'MZ' + bytes(len(self.file) - 2)
+        with self.assertRaises(community.CommunityError) as e:
+            acrlauncher.get_setup()
+        self.assertEqual(e.exception.kind, 'checksum')
+        self.sent = b'PK' + self.file[2:]                           # (the very file GitHub has, and no program)
+        self.asset['digest'] = 'sha256:' + hashlib.sha256(self.sent).hexdigest()
+        with self.assertRaises(community.CommunityError):
+            acrlauncher.get_setup()
+        self.assertEqual([n for _d, _s, names in os.walk(self.tmp) for n in names if n.endswith('.exe')], [])
+        self.asked.clear()
+        for bad in ({'digest': None}, {'digest': 'md5:1'}, {'browser_download_url': 'https://example.com/' + self.NAME}, {'size': 0},
+                    {'name': '..\\' + self.NAME}, {'name': 'AcrLauncher-portable.zip'}):
+            with self.subTest(bad), mock.patch.dict(self.asset, bad), self.assertRaises(community.CommunityError):
+                acrlauncher.get_setup()
+        self.assertEqual(set(self.asked), {acrlauncher.API})
+
+    def test_stopped(self):
+        with self.assertRaises(community.CommunityError) as e:
+            acrlauncher.get_setup(cancel=lambda: True)
+        self.assertEqual(e.exception.detail, 'cancelled')
+
+    def test_opened_as_a_double_click_does_with_nothing_said_to_it(self):
+        with mock.patch.object(acrlauncher.os, 'startfile', create=True) as start:
+            acrlauncher.run_setup('C:\\s.exe')
+        start.assert_called_once_with('C:\\s.exe')                  # (no /SILENT)
+
 
 class Shown(Folder):
     """What DOWNLOADS and DRIVE say and do."""
@@ -180,15 +319,56 @@ class Shown(Folder):
         self.assertIsNone(communityui.launcher_button(dict(MEMBERS, page=None), 'maker'))
         self.assertIn('only to their supporters', self.a._launcher_words(MEMBERS, 'maker')[0])
 
-    def test_not_on_this_pc_its_page_is_offered(self):
+    def get(self, **result):
+        """Its button pressed, the player's yes said: its setup's download over at once."""
         self.path.return_value = None
+        now = lambda _w, fn, *x: fn(*x)
+        with mock.patch.object(communityui.proton, 'is_wine', return_value=False), mock.patch.object(app_mod, 'ui', now), \
+                mock.patch.object(communityui.threading, 'Thread', lambda target, daemon: mock.Mock(start=target)), \
+                mock.patch.object(acrlauncher, 'get_setup', **result) as get, mock.patch.object(acrlauncher, 'run_setup') as run:
+            self.a.launcher_open()
+        return get, run
+
+    def test_not_on_this_pc_its_setup_is_downloaded_and_opened(self):
         self.ask.return_value = False
-        self.a.launcher_open()
-        self.open.assert_not_called()
+        get, run = self.get(return_value='s.exe')
+        self.assertEqual((get.called, run.called), (False, False))
         self.ask.return_value = True
-        self.a.launcher_open()
-        self.open.assert_called_once_with()
-        self.assertIn("isn't on this PC", self.a._launcher_words(POLAND, 'launcher')[0])
+        shown = self.a.launcher = mock.Mock()
+        _get, run = self.get(side_effect=lambda progress, cancel: progress(1, 2) or 's.exe')
+        run.assert_called_once_with('s.exe')
+        self.assertEqual([c.args[0] for c in shown.mods_progress.call_args_list], [0.0, 0.5, None])
+        self.assertIsNone(self.a._launcher_getting)
+        self.open.assert_not_called()
+
+    def test_its_setup_that_cant_be_had_its_page_instead(self):
+        _get, run = self.get(side_effect=community.CommunityError('download', 'offline'))
+        run.assert_not_called()
+        self.assertIn('offline', self.ask.call_args.args[1])
+        self.web.assert_called_once_with(GET)
+
+    def test_pressed_again_while_it_comes_stops_it(self):
+        def coming(progress, cancel):
+            self.a.launcher_open()
+            self.assertTrue(cancel())
+            raise community.CommunityError('download', 'cancelled')
+        get, run = self.get(side_effect=coming)
+        get.assert_called_once()
+        self.assertEqual((run.called, self.web.called, self.ask.call_count), (False, False, 2))
+
+    def test_on_linux_its_own_version_from_its_page(self):
+        """A Linux program since 0.1.21, outside the prefix: its Windows setup is never put there from here."""
+        self.path.return_value = None
+        with mock.patch.object(communityui.proton, 'is_wine', return_value=True), mock.patch.object(communityui.threading, 'Thread') as t:
+            self.ask.return_value = False
+            self.a.launcher_open()
+            self.open.assert_not_called()
+            self.assertIn('.tar.gz', self.ask.call_args.args[1])
+            self.ask.return_value = True
+            self.a.launcher_open()
+            self.open.assert_called_once_with()
+            t.assert_not_called()
+            self.assertIsNone(self.a._launcher_words(POLAND, 'launcher'))     # (not "isn't on this PC": it can't be seen from here)
 
     def test_drive_without_it_says_who_has_it(self):
         ch = {'requires': 'pool-poland', 'stageId': 'RallyMikolajkiFullForward'}
@@ -380,8 +560,24 @@ class Setups(unittest.TestCase):
         self.assertEqual(s['setup'], {'by': {'Wheels.FrontLeft.Camber': '-3.300000', 'Brakes.Discs': '(Discs:Row)'}})
         self.assertEqual(setups.from_file_data(setups.file_data(s))['setup'], s['setup'])
 
+    def test_ours_for_its_import(self):
+        s = {'car': 'SkodaFabiaRSRally2', 'track': None, 'surface': 'Gravel', 'title': 'Fabia: gravel', 'author': None, 'code': 'abcd2345ef',
+             'setup': {'id': 'Custom', 'by': {'Wheels.FrontLeft.Camber': '-3.300000', 'Brakes.Discs': '(Discs:Row)'}}}
+        doc = setups.for_launcher(s, now=0)
+        self.assertEqual(set(doc['Setup']), set(self.DOC['Setup']), 'the same fields as its own files')
+        self.assertEqual({k: type(v) for k, v in doc['Setup'].items()}, {k: type(v) for k, v in self.DOC['Setup'].items()}, 'no null: it takes none')
+        self.assertEqual(doc['Setup']['Ticks'], 621355968000000000)
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(setups, 'DIR', d):
+            p = setups.write_file(s, launcher=True)
+            self.assertEqual(setups.files(), [], 'not listed as one more setup')
+            got = setups.read_file(p)
+        self.assertEqual((got['car'], got['surface'], got['title'], got['setup']['by']), (s['car'], 'Gravel', s['title'], s['setup']['by']))
+        with self.assertRaises(setups.SetupError):
+            setups.for_launcher(dict(s, setup={}))
+
     def test_one_that_is_not_whole(self):
-        for bad in ({'FormatVersion': 2}, {'Setup': None}, {'Setup': dict(self.DOC['Setup'], Values=[])}, {'Setup': dict(self.DOC['Setup'], Car='')},
+        self.assertEqual(setups.from_file_data(dict(self.DOC, FormatVersion=2))['car'], 'SkodaFabiaRSRally2', 'newer, said the same way')
+        for bad in ({'FormatVersion': 0}, {'FormatVersion': 2, 'Setup': dict(self.DOC['Setup'], Values=[{'Path': 'a', 'Value': '1'}])}, {'Setup': None}, {'Setup': dict(self.DOC['Setup'], Values=[])}, {'Setup': dict(self.DOC['Setup'], Car='')},
                     {'Setup': dict(self.DOC['Setup'], Values=[{'Key': None, 'Value': '1'}])}, {'Setup': dict(self.DOC['Setup'], Values=[{'Key': 'a', 'Value': {}}])}):
             with self.assertRaises(setups.SetupError):
                 setups.from_file_data(dict(self.DOC, **bad))

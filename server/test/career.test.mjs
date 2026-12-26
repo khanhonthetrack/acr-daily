@@ -22,6 +22,7 @@ import { catalog, describeSeason } from '../src/leagues.js';
 import { routesRows } from '../src/leaguesapi.js';
 import { LICENCES, medalTimes, testId } from '../src/licences.js';
 import { MENU_NAMES } from '../src/stages.js';
+import { APP, fromSs1, ssStages } from './career-skip.mjs';
 import { fakeD1, sid } from './faked1.mjs';
 
 const H = 3600000, DAY = 24 * H, WEEK = 7 * DAY;
@@ -41,7 +42,7 @@ function setup() {
   for (const [s, n] of Object.entries(NAMES)) f.db.prepare('INSERT INTO players (steam_id, name, created) VALUES (?, ?, 0)').run(s, n);
   return f;
 }
-const UA = { 'User-Agent': 'ACR-Daily/0.2.12 public' };
+const UA = { 'User-Agent': APP };
 async function career(env, who, path, body = null, now = NOW) {
   const url = new URL(`https://acrdaily.com${path}`);
   const req = new Request(url, body ? { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json', ...UA } } : { headers: UA });
@@ -49,7 +50,9 @@ async function career(env, who, path, body = null, now = NOW) {
     json: (o, status = 200) => Response.json(o, { status }), err: (e, status = 400) => Response.json({ error: e }, { status }) });
   return { status: res.status, body: await res.json() };
 }
-async function league(env, who, path, body = null, now = NOW) {
+/** An event's calls by SS number, the shakedown before SS1 skipped (career-skip.mjs). */
+const league = (env, who, path, body = null, now = NOW) => fromSs1(env, (p, b) => rawLeague(env, who, p, b, now))(path, body);
+async function rawLeague(env, who, path, body = null, now = NOW) {
   const url = new URL(`https://acrdaily.com${path}`);
   const req = new Request(url, body ? { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json', ...UA } } : { headers: UA });
   const res = await leaguesApi(req, env, url.pathname, url, who ? { steam_id: who, name: NAMES[who] } : null, true, now);
@@ -57,8 +60,10 @@ async function league(env, who, path, body = null, now = NOW) {
 }
 const ok = async (p) => { const r = await p; assert.ok(r.status < 300, JSON.stringify(r.body)); return r.body; };
 const money = (db, s) => db.prepare('SELECT COALESCE(SUM(amount), 0) AS m FROM career_ledger WHERE steam_id = ?').get(s).m;
-const roundOf = (db, champ, no) => db.prepare(`SELECT r.*, e.stages, e.opens, e.closes, e.name, e.hide, e.rules FROM career_rounds r
+const rawRound = (db, champ, no) => db.prepare(`SELECT r.*, e.stages, e.opens, e.closes, e.name, e.hide, e.rules FROM career_rounds r
   JOIN league_events e ON e.id = r.event_id WHERE r.champ = ? AND r.no = ?`).get(champ, no);
+/** A round, its stages from SS1. */
+const roundOf = (db, champ, no) => { const r = rawRound(db, champ, no); return r && { ...r, stages: ssStages(r.stages) }; };
 /** A whole round driven: start, each stage (its damage at the finish), or a retirement after stage `dnfAfter`. */
 async function drive(env, who, ev, car, { timeMs = 300000, damage = null, dnfAfter = null, now = NOW } = {}) {
   const n = JSON.parse(ev.stages).length;
@@ -1241,12 +1246,13 @@ test('the superrally: a retirement back in at the next Service Park, each stage 
   // Ann retires on SS2: the superrally offered, at SS5
   await drive(env, ANN, ev, 'Peugeot 208 Rally4', { timeMs: 190000, dnfAfter: 1, damage: { no: 1, parts: { Engine: 40 } } });
   let mine = (await ok(league(env, ANN, '/api/me/events'))).events.find((e) => e.id === ev.event_id);
-  assert.deepEqual(mine.entry.superrallyOffer, { at: 4, minutes: 30, park: false });
+  // (the server's own stage numbers: 0 the shakedown, so SS5 is 5)
+  assert.deepEqual(mine.entry.superrallyOffer, { at: 5, minutes: 30, park: false });
   const r = await ok(league(env, ANN, `/api/events/${ev.event_id}/superrally`, {}));
-  assert.deepEqual([r.status, r.done, r.superrally], ['running', 4, 4]);
-  assert.equal(r.damage.no, 3, 'the car as the retirement left it, put on at SS5\'s park (the app\'s leagues.recover)');
+  assert.deepEqual([r.status, r.done, r.superrally], ['running', 5, 5]);
+  assert.equal(r.damage.no, 4, 'the car as the retirement left it, put on at SS5\'s park (the app\'s leagues.recover)');
   mine = (await ok(league(env, ANN, '/api/me/events'))).events.find((e) => e.id === ev.event_id);
-  assert.deepEqual([mine.entry.status, mine.entry.done, mine.entry.superrally, mine.entry.superrallyOffer], ['running', 4, 4, undefined]);
+  assert.deepEqual([mine.entry.status, mine.entry.done, mine.entry.superrally, mine.entry.superrallyOffer], ['running', 5, 5, undefined]);
   assert.equal((await league(env, ANN, `/api/events/${ev.event_id}/superrally`, {})).status, 409, 'running: nothing to rejoin');
   // SS5 to SS8 driven: finished, the three stages missed (SS2-SS4) 30 minutes each
   for (let k = 4; k < stages.length; k++) {
@@ -1257,12 +1263,13 @@ test('the superrally: a retirement back in at the next Service Park, each stage 
   const rows = view.standings || view.rows;
   const ann = rows.find((x) => x.steamId === ANN), ben = rows.find((x) => x.steamId === BEN);
   assert.equal(ann.status, 'finished');
-  assert.equal(ann.superrally, 4);
+  assert.equal(ann.superrally, 5);
+  assert.match(db.prepare("SELECT text FROM career_news WHERE steam_id = ? AND text LIKE '%superrally%'").get(ANN).text, /rejoined at SS5 /);
   const missed = 3 * 30 * 60000;
   const own = 190000 + [4, 5, 6, 7].reduce((a, k) => a + 190000 + k * 1000, 0);
   assert.equal(ann.totalMs, own + missed);
   assert.deepEqual([ben.rank, ann.rank], [1, 2], 'ranked with the finishers by total');
-  assert.ok([1, 2, 3].every((k) => ann.stages[k].superrally && ann.stages[k].pos == null));
+  assert.ok([2, 3, 4].every((k) => ann.stages[k].superrally && ann.stages[k].pos == null));
   // settled: a finisher's money and points (P2)
   await settleRound(env, db.prepare('SELECT * FROM career_rounds WHERE event_id = ?').get(ev.event_id), ev.closes + H);
   const res = db.prepare('SELECT pos FROM career_results WHERE event_id = ? AND steam_id = ?').get(ev.event_id, ANN);
@@ -1291,9 +1298,9 @@ test('the superrally: once a rally; with no Service Park left, at the Power Stag
   }
   await drive(env, BEN, ev, 'Peugeot 208 Rally4', { dnfAfter: 5 });
   const mine = (await ok(league(env, BEN, '/api/me/events'))).events.find((e) => e.id === ev.event_id);
-  assert.deepEqual(mine.entry.superrallyOffer, { at: 7, minutes: 30, park: true });
+  assert.deepEqual(mine.entry.superrallyOffer, { at: 8, minutes: 30, park: true });
   const b = await ok(league(env, BEN, `/api/events/${ev.event_id}/superrally`, {}));
-  assert.deepEqual([b.done, b.damage.no], [7, 6]);
+  assert.deepEqual([b.done, b.damage.no], [8, 7]);
   await ok(league(env, BEN, `/api/events/${ev.event_id}/begin`, { no: 7, at: NOW + 60 }));
   assert.equal((await ok(league(env, BEN, `/api/events/${ev.event_id}/stage`, { no: 7, timeMs: 150000, penaltyMs: 0 }))).status, 'finished');
   // retired on the Power Stage itself: nothing left

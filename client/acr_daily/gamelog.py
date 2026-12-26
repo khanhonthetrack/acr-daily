@@ -47,6 +47,8 @@ EVENT_IDS = (1000, 1001, 1002)    # Windows' Application log: Application Error 
                                   # Windows Error Reporting, Application Hang
 CRASH_MAX = 48 * 1024              # ... of the app's own crash.txt in it (its end)
 DIAG_MAX = 400 * 1024             # characters of the diagnostics file
+INSTALL_LOGS = ('school-install.log', 'stagelist.log')
+INSTALL_MAX = 16 * 1024            # ... of each of those in it (its end)
 
 _sent = {}                # the session (its start, or its log's path) -> the report its log went with
 _lock = threading.Lock()
@@ -536,6 +538,20 @@ def crash_text(limit=CRASH_MAX):
     return (text if size <= limit else '...\n' + text.split('\n', 1)[-1]).strip()
 
 
+def install_logs(limit=INSTALL_MAX):
+    """The ends of the app's own logs of what it puts in the game (the school's build, the one stage list), for the
+    diagnostics: a school that couldn't be made said nothing in them of why (#bug-reports, 25 Dec 2026)."""
+    out = []
+    for n in INSTALL_LOGS:
+        try:
+            text, size = read_part(os.path.join(settings.DIR, 'logs', n), 0, limit)
+            at = time.strftime('%Y-%m-%d %H:%M', time.gmtime(os.path.getmtime(os.path.join(settings.DIR, 'logs', n))))
+        except OSError:
+            continue
+        out += ['', '== %s (written %s UTC) ==' % (n, at), scrub(text).strip()]
+    return out
+
+
 def app_trace(since):
     """The diagnostics' lines about ACR Daily itself (reports #772 and #773, 25 Dec 2026: the app closed by itself in the
     middle of a stage, and nothing sent said why): its crash.txt and Windows' records of it. Never raises."""
@@ -544,7 +560,7 @@ def app_trace(since):
     except Exception:
         events = []
     return (['', "== The app's own starts, closes and crashes (crash.txt; a start with no close: it went away by itself) =="] +
-            [crash_text() or '(none)'] + ['', "== Windows' records of the app =="] + (events or ['(none)']))
+            [crash_text() or '(none)'] + ['', "== Windows' records of the app =="] + (events or ['(none)']) + install_logs())
 
 
 def log_tail(limit):

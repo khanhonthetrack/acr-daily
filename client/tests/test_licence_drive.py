@@ -79,6 +79,26 @@ class InGameDrive(unittest.TestCase):
             self.assertEqual(app.asked, [])
             self.assertEqual(getattr(app, 'closed', None), licences.NAME, 'closed: the tables written again, then the test')
 
+    def test_a_stage_the_game_itself_has_no_row_for_gets_its_tables_written_again(self):
+        """#765: the files said the row was there, the running game's own table not (drive.lua without_row)."""
+        class Now:
+            def __init__(self, target, daemon=None):
+                self.start = target
+        for why, runs, launched in (('no stage row SGNX', True, 1), ('no stage row SGNX', False, 0), ('busy', True, 1), (None, True, 1)):
+            app = FakeApp(True)
+            if why:
+                app.drive_why = why
+            lc = licences.Licences(app)
+            lc.ch, lc.test = dict(CH), 'rookie-01'
+            with mock.patch.object(lc, '_launch') as go, mock.patch.object(lc, '_failed') as failed, \
+                    mock.patch.object(licences, '_game', return_value='D:/game'), \
+                    mock.patch.object(licences.threading, 'Thread', Now), \
+                    mock.patch.object(remix, 'refresh_tables', return_value=runs) as tables:
+                lc.start_again()
+            self.assertEqual(go.call_count, launched, why)
+            self.assertEqual(failed.call_count, 1 - launched, why)
+            self.assertEqual(tables.call_count, 1 if (why or '').startswith('no stage') else 0, why)
+
     def test_the_running_game_is_set_up_and_sent_on(self):
         app, lc = self.go(True)
         self.assertEqual(app.asked, [licences.LC_SLOT])

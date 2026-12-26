@@ -847,24 +847,28 @@ const LARI_LAUKAA = {
 // it is in events from that app on. Version 4 (25 Dec 2026, the maker's "v17"): the whole Olecko road moved onto its real
 // line (up to 14 m) at its real width, so its route is read from that version's own files (migration 0111); nobody had a time
 // on the one before.
-const SKNN_APP = '0.2.29';
-const SKNN_PAGE = 'https://drive.google.com/file/d/17nj7DEPSQIujrsLg-5Zn4h-wsuyVEe3E/view';
+// Version 5 (26 Dec 2026): the road's line is version 4's to the centimetre, but the stage has a new id (AcrXsOL01, was AcrXsLB00),
+// a new name in the game (RALLY POLAND 24 Olecko, was RP24 Szuter RP24 Szuter: its route and the events still to come, migration
+// 0113) and new file names, which the apps before 0.2.33 take for Sando's (client stageswitch.GROUPS): offered from there.
+// `roadSince`: an older copy hasn't the stage of that id, so DRIVE asks for the UPDATE first.
+const SKNN_APP = '0.2.33';
+const SKNN_PAGE = 'https://drive.google.com/file/d/1CrQsxXJjlZQAawbiuRfkLxWhcWhSPBHX/view';
 const SKNN_PAK = '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd';
 const SKNN_SZUTER = {
   id: 'sknn-rp24-szuter',
   kind: 'track',
   minApp: SKNN_APP,
   eventsApp: SKNN_APP,
-  name: 'RP24 Szuter (Olecko)',                // (the user, 25 Dec 2026; the game's own menu says RP24 Szuter)
+  name: 'Rally Poland 24: Olecko',             // (until version 5: RP24 Szuter (Olecko), whose item id it keeps)
   subtitle: 'SKNN · 18.7 km · gravel · Poland',
   description: 'Masuria gravel: a forest cutting, crests and chicanes, a village on tarmac and cobbles, a lake, a level '
     + 'crossing, a wind farm and the Rosochackie jump, then the full Olecko stage of Rally Poland 2024 (SS4 and SS7), made '
-    + 'from survey data. INSTALL opens its Google Drive page: download it there (2.5 GB, about 4.4 GB in the game), and '
+    + 'from survey data. INSTALL opens its Google Drive page: download it there (2.4 GB, about 4.4 GB in the game), and '
     + 'the app finds it in your downloads and puts it in your game.',
   author: 'SKNN',
-  location: 'RP24 Szuter',
+  location: 'RALLY POLAND 24',
   surface: 'Gravel',
-  stages: [{ stageId: 'AcrXsLB00FullForward', name: 'RP24 Szuter (Olecko)' }],
+  stages: [{ stageId: 'AcrXsOL01FullForward', name: 'Olecko' }],
   photo: 'community',                          // (until a picture of its own)
   group: 'sknn',
   tool: 'ACR Daily',
@@ -874,19 +878,25 @@ const SKNN_SZUTER = {
   support: { name: 'Google Drive', url: SKNN_PAGE },
   page: SKNN_PAGE,
   package: {
-    version: '4', acrBuild: '26756580', roadSince: '4',     // (DRIVE asks for the UPDATE first on an older road: client community.old_road)
-    zip: { name: 'OleckoV4.zip', size: 2493319924, sha256: 'f1f09f405a2b41180d02968d11fb607f59004990641123c488c3c5daf63ff92e', page: SKNN_PAGE },
+    version: '5', acrBuild: '26756580', roadSince: '5',     // (DRIVE asks for the UPDATE first on an older one: client community.old_road)
+    zip: { name: 'RallyPoland_Olecko-v5.zip', size: 2359556147, sha256: 'dea93dc0384ad1a530a0bbbbabc0a65073d98ed2f933248e5e066b29d6f303e1', page: SKNN_PAGE },
     files: [
-      { name: 'zz_acrxs_s_acrxslb00_rp24v17_P.pak', size: 347, sha256: SKNN_PAK },
-      { name: 'zz_acrxs_s_acrxslb00_rp24v17_P.ucas', size: 4415499147, sha256: 'b6a3e209231b4f976968b56ab4d3fd0ca0948e14af6191402b443349071151c8' },
-      { name: 'zz_acrxs_s_acrxslb00_rp24v17_P.utoc', size: 1076712, sha256: '8a84a514e6fe9d23dcea796395dc7de01a68ef7e15e97c54d501a754957162b6' },
-      { name: 'zz_acrxs_s_acrxslb00_pilot_P.pak', size: 347, sha256: SKNN_PAK },
-      { name: 'zz_acrxs_s_acrxslb00_pilot_P.ucas', size: 20360, sha256: 'dbdf5da94a6f6b44e0388bd0b09445ab1c5ff830015483136083cc35f0a6e7dc' },
-      { name: 'zz_acrxs_s_acrxslb00_pilot_P.utoc', size: 488, sha256: '9e52f7daacdd7d74169a13c0383cbdb6e30cf4cefe943a9f2d7d9e5915145fd4' },
-      { name: 'zz_acrxs_registry_acrxslb00_P.pak', size: 347, sha256: SKNN_PAK },
-      { name: 'zz_acrxs_registry_acrxslb00_P.ucas', size: 683364, sha256: '9352897cd2e075942bfb0d3239a9ce72f875502d0a82e701ccd7d9ceb1241eb4' },
-      { name: 'zz_acrxs_registry_acrxslb00_P.utoc', size: 1316, sha256: '77c346680166caad503da684ae1527e0da308720f99f2094664cba5c645b4378' },
+      { name: 'RallyPoland_Olecko_P.pak', size: 347, sha256: SKNN_PAK },
+      { name: 'RallyPoland_Olecko_P.ucas', size: 4405280615, sha256: '6c68f89968a53d78bfa8e6a3ec12160c7c5c1154095a6135d96e3c9d05ec82e4' },
+      { name: 'RallyPoland_Olecko_P.utoc', size: 1097921, sha256: '0ce088a15928e312f5be8bb19b4747d57bff2e2746e7b63ad4db214eaa476425' },
+      { name: 'RallyPoland_Olecko_Menu_P.pak', size: 347, sha256: SKNN_PAK },
+      { name: 'RallyPoland_Olecko_Menu_P.ucas', size: 1885638, sha256: '0badfde90486643ccf7885dc6b04b6e20543ea6afdd881c8392d1d8c3d9b2afb' },
+      { name: 'RallyPoland_Olecko_Menu_P.utoc', size: 1890, sha256: '3424722d9d9b144a7ba98de3732cf63be934c60d8bbb4f55b39ffc80504257ea' },
+      { name: 'RallyPoland_Olecko_Pilot_P.pak', size: 347, sha256: SKNN_PAK },
+      { name: 'RallyPoland_Olecko_Pilot_P.ucas', size: 20360, sha256: '5cb1533e3f6714184723784ed5f6c58ce4f9c6e7ec22221af20e78736e358572' },
+      { name: 'RallyPoland_Olecko_Pilot_P.utoc', size: 488, sha256: '88f2e1f3e85b9d9a2a6957fd062c7b73b50e85c009294b600d9040267fc449b1' },
     ],
+    // (versions 3 and 4, put in by hand: the maker asks to take them out; the app's own copy goes with the UPDATE)
+    replaces: {
+      items: [],
+      files: ['s_acrxslb00_rp24v10', 's_acrxslb00_rp24v17', 's_acrxslb00_pilot', 'registry_acrxslb00']
+        .flatMap((n) => ['pak', 'ucas', 'utoc'].map((x) => `zz_acrxs_${n}_P.${x}`)),
+    },
   },
 };
 
@@ -1390,7 +1400,7 @@ export function itemOfStage(stageId) {
 const COUNTRY_AT = {
   London: ['gb'], Portugal: ['pt'], 'Thiérache': ['fr'], 'Costa Brava Rally': ['es'], 'Costa Brava': ['es'],
   'Barum Czech Rally Zlín': ['cz'], "Côte d'Opale": ['fr'], 'Rallye du Touquet': ['fr'], Finland: ['fi'], Poland: ['pl'],
-  'RP24 Szuter': ['pl'], Chile: ['cl'], Spain: ['es'], Corsica: ['fr'], Greece: ['gr'], Italy: ['it'], Kenya: ['ke'],
+  'RALLY POLAND 24': ['pl'], Chile: ['cl'], Spain: ['es'], Corsica: ['fr'], Greece: ['gr'], Italy: ['it'], Kenya: ['ke'],
   'Giraglia 2006': ['fr'], Mexico: ['mx'], Germany: ['de'], Sweden: ['se'],
 };
 const COUNTRY_OF = {
@@ -1408,6 +1418,7 @@ export const POOL_WORDS = {
   library: "In ACR Launcher's mod library: ACR Launcher installs, updates and removes it. Once it is in your game, DRIVE knows it.",
   found: 'Some drivers have it in their game. ACR Daily has no download of it: get it from its maker. Once it is in your game, DRIVE knows it.',
   members: "For its maker's supporters only: get it from their page. ACR Daily has no download of it. Once it is in your game, DRIVE knows it.",
+  theirs: 'Picture and description: ACR Launcher',
 };
 
 /** Each item's words as its card shows them (subtitle, description), for their translations: tools/i18n/extract.py
@@ -1421,6 +1432,7 @@ registerData(/^\/api\/community$/, (j) => {
   for (const c of (j && j.categories) || []) {
     for (const it of c.items || []) {
       for (const k of ['subtitle', 'description']) if (typeof it[k] === 'string' && it[k]) it[k] = t(it[k]);
+      if (it.credits === POOL_WORDS.theirs) it.credits = t(it.credits);                       // (ours about ACR Launcher's; its own words, `about`, as written)
       for (const x of it.countries || []) {
         try { x.name = new Intl.DisplayNames([langTag()], { type: 'region' }).of(x.code.toUpperCase()) || x.name; } catch { /* (English) */ }
       }

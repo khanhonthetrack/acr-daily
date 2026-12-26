@@ -222,6 +222,7 @@ export const cardJs = () => `
     if(!sample)right.appendChild(stars(l,l.shelf?null:function(){words(l,ask,again)}));
     if(l.description){var p=el('p','desc',l.description),more=el('button','lk more',${tq('Show all')});more.type='button';more.hidden=true;
       more.onclick=function(){var o=p.classList.toggle('open');more.textContent=o?${tq('Show less')}:${tq('Show all')}};add(right,p,more)}
+    if(l.credit)right.appendChild(el('div','by',l.credit));
     bd.appendChild(right);c.appendChild(bd);
 
     if(many&&l.stages.some(function(s){return s.line})){var row=el('div','sgs'),put=function(s){var b=el('button');b.type='button';b.title=s.name+(s.lengthM?' · '+km(s.lengthM):'');b.setAttribute('aria-label',b.title);

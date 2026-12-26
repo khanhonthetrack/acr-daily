@@ -5,7 +5,7 @@ import types
 import unittest
 from unittest import mock
 
-from acr_daily import modinstall, proton, saveslot, settings
+from acr_daily import modinstall, proton, restartwin, saveslot, settings, setupprogress
 
 PFX = '/home/me/Games/steamapps/compatdata/3917090/pfx'
 
@@ -54,7 +54,7 @@ class Play(unittest.TestCase):
             self.addCleanup(p.stop)
         self.later = []
         self.app = mock.MagicMock(gamemod=types.SimpleNamespace(status='ready'), s={'token': 't'}, update_busy='',
-                                  _community_busy={})
+                                  _community_busy={}, _restarting=False)
         self.app.downloads.current.return_value = None
         self.app.licences.batching.return_value = False
         self.app.root.after = lambda ms, fn: self.later.append((ms, fn))
@@ -76,6 +76,37 @@ class Play(unittest.TestCase):
         self.assertTrue(set_up)
         self.assertIsNone(proton.last_launch())
 
+    def test_closing_the_game_to_set_a_stage_up_is_not_the_player_leaving(self):
+        """Report #782: the set-up took longer than GAME_GONE_S, and the app closed before it asked Steam for the game."""
+        s = proton.Session(self.app)
+        window = types.SimpleNamespace(alive=True)
+        with mock.patch.object(s, 'gone', return_value=True), mock.patch.object(saveslot, 'game_running', return_value=False):
+            self.app._restarting = 'league'                           # (the game closing)
+            s.tick()
+            self.assertFalse(s.leaving)
+            self.app._restarting = False
+            with setupprogress.job(['list']):                         # (its files going in)
+                s.tick()
+                self.assertFalse(s.leaving)
+            with mock.patch.object(restartwin.RestartWindow, 'current', window):
+                s.tick()                                              # (between the steps, or it failed: its words still up)
+                self.assertFalse(s.leaving)
+            s.tick()
+            self.assertTrue(s.leaving)
+
+    def test_started_again_from_an_app_the_game_opened_says_to_press_play_in_steam(self):
+        proton.SESSION = proton.Session(self.app)
+        window = types.SimpleNamespace(alive=True)
+        with mock.patch.object(proton, 'open_url'), mock.patch.object(proton, 'with_game', return_value=True), \
+                mock.patch.object(restartwin.RestartWindow, 'current', window):
+            saveslot.launch_game(set_up=True)
+            self.run_one()
+        self.assertIn('Steam', self.app.sub_l.configure.call_args[1]['text'])
+        self.assertEqual(self.later[0][0], proton.AGAIN_MS)
+        self.app.quit.assert_not_called()
+        self.run_one()
+        self.app.quit.assert_called_once_with(ask=False)
+
     def test_the_first_play_waits_for_the_mod(self):
         s = proton.Session(self.app)
         self.app.gamemod.status = 'downloading'
@@ -85,6 +116,28 @@ class Play(unittest.TestCase):
         self.app.quit.assert_not_called()
         self.app.gamemod.status = 'ready'
         self.run_one()
+        self.app.quit.assert_called_once()
+
+    def test_acr_launcher_open_is_to_be_closed_first(self):
+        """Proton starts the game once nothing is left in its prefix: this app stays, and says so once, until it is closed."""
+        s = proton.Session(self.app)
+        with mock.patch.object(proton.acrlauncher, 'running', return_value=True) as open_, mock.patch('tkinter.messagebox.showinfo') as say:
+            s.leave()
+            for _n in range(3):
+                self.run_one()
+            say.assert_called_once()
+            self.assertIn('ACR Launcher', say.call_args.args[1])
+            self.app.quit.assert_not_called()
+            open_.return_value = False
+            self.run_one()
+            self.app.quit.assert_called_once_with(ask=False)
+
+    def test_after_the_game_acr_launcher_is_left_alone(self):
+        s = proton.Session(self.app)
+        with mock.patch.object(proton.acrlauncher, 'running', return_value=True), mock.patch('tkinter.messagebox.showinfo') as say:
+            s.leave(0)
+            self.run_one()
+        say.assert_not_called()
         self.app.quit.assert_called_once()
 
     def test_an_old_launch_is_not_this_one(self):

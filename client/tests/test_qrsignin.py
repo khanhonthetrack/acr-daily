@@ -202,6 +202,18 @@ class OnTheLaunchersScreen(unittest.TestCase):
             setattr(a, name, mock.Mock())
         self.a = a
 
+    def test_the_box_fits_the_small_window(self):
+        """Signed out with the launcher's window (520 wide): the box was cut at the right."""
+        a = self.a
+        a._gate_check()
+        self.root.update_idletasks()
+        box = self.root.nametowidget(a._gate_cv.itemcget(a._gate_box, 'window')).winfo_reqwidth()
+        k = self.root.winfo_fpixels('1i') / 96
+        self.assertIn('<Configure>', self.root.nametowidget(a._gate_cv.itemcget(a._gate_box, 'window')).bind())
+        self.assertEqual(a._gate_x(box + 40), 20)
+        self.assertEqual(a._gate_x(box - 40), 0)
+        self.assertEqual(a._gate_x(box + 1000), round(80 * k))
+
     def test_the_qr_up_with_its_code_then_cancelled(self):
         a = self.a
         a._gate_check()

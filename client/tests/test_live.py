@@ -159,6 +159,7 @@ class ServerLoad(unittest.TestCase):
     def hour_of_periodic(self, a):
         """periodic() once a minute for an hour (the clock moved along)."""
         a.root, a.api, a.update_info, a.check_update = mock.Mock(), mock.Mock(), {'version': 'x'}, mock.Mock()
+        a.update_busy = ''
         for name in ('refresh_challenge', 'refresh_routes', 'refresh_board', 'refresh_leagues',
                      'flush_leagues', 'refresh_credits', 'refresh_live_rallies'):
             setattr(a, name, mock.Mock())

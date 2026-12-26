@@ -55,10 +55,14 @@ LEVEL = 'AcrXsUzuSchool'
 # (0.9.5, uzu 22 Dec 2026: the game's off-track cut and wrong-way / height respawn, and the camera round the car at the
 # start, were off on every stage with the school installed, the dailies' too, since 0.9.0: now in the school only. Made
 # as 0.9.4 was, from uzu's 5 changed files)
-PACKAGE = {'version': '0.9.5', 'file': 'SapporoTeineRallySchool-0.9.5-acrdaily.zip', 'size': 547732346,
-           'sha256': '72e4a6e57e60a036d1cb61872ef6031dae70f79d973e40ac9298485538ba3116',
-           'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/school-0.9.5/'
-                  'SapporoTeineRallySchool-0.9.5-acrdaily.zip'}
+# (0.9.6, uzu 24 Dec 2026: the snow lessons' tyres right with a stage mod that brings its own database, no run-up from
+# behind the start, a fairer off-road rule, fences felt better. Made the same way, from 0.9.5 and uzu's 15 changed files,
+# all 580 checked against 0.9.6's school.json. After backing up the count begins again: a second "count (...)" line with no
+# "ended" between: the lesson goes on, as Lessons reads it)
+PACKAGE = {'version': '0.9.6', 'file': 'SapporoTeineRallySchool-0.9.6-acrdaily.zip', 'size': 547738705,
+           'sha256': '1b1c81afead7408e9ce7991b5029f5bbc11b2a4fc26795867c4f6562bf9bd0d1',
+           'url': 'https://github.com/khanhonthetrack/acr-daily/releases/download/school-0.9.6/'
+                  'SapporoTeineRallySchool-0.9.6-acrdaily.zip'}
 SCRIPT = 'school-install.ps1'
 RECORD = 'SapporoTeineRallySchool.install.json'      # (in ~mods: what the script put in, with each file's SHA-256)
 PLAIN = 'zz_acrxs_registry_P'                        # (the kit's name for a stage list: London's too)
@@ -84,9 +88,17 @@ class SchoolError(Exception):
         self.kind, self.detail = kind, detail
 
 
+# what a build step's own words say when it couldn't reach the internet (retoc fetches the Oodle library the first time)
+_OFFLINE = re.compile(r'(?i)oodle|oo2core|https?:|\bdns\b|error sending request|failed to lookup|connection|timed out|certificate')
+
+
 def why(e):
     """A SchoolError in the player's words."""
     k = getattr(e, 'kind', '')
+    if k in ('build_host', 'build_stage') and not _OFFLINE.search(getattr(e, 'detail', '') or ''):
+        # (every failed step said "needs the internet" till 26 Dec 2026, whatever it was: the player looked at their
+        # internet and nobody at the log)
+        return _("Couldn't make the stage. Press Send diagnostics in SETTINGS, so we can see why.")
     return {'running': _('Close the game first.'), 'game_running': _('Close the game first.'),
             'package': _('The package is not on this PC.'),
             'game_not_found': _("Can't find the game."),
@@ -467,20 +479,26 @@ def _running():
     return community.game_running()
 
 
-def _keep_log(work):
+def _keep_log(work, failed=None):
     """The script's build log kept in the app's logs (school-install.log) before its scratch folder goes: why a build
     failed is in it (the kit's own tools' words). The script removes its own scratch folder; a failed one's log it copies
-    beside itself first (school-install.failed.log, in the package unpacked)."""
+    beside itself first (school-install.failed.log, in the package unpacked). failed: the SchoolError it ended in, kept
+    on its own when the script left no log (a build that stopped with no error, a full disk)."""
     src = None
     for d, _dirs, names in os.walk(os.path.join(work, 'package')):
         if 'school-install.failed.log' in names:
             src = os.path.join(d, 'school-install.failed.log')
             break
-    if src is None:
+    if src is None and (failed is None or failed.kind == 'stopped'):
         return
+    keep = os.path.join(settings.DIR, 'logs', 'school-install.log')
     try:
-        os.makedirs(os.path.join(settings.DIR, 'logs'), exist_ok=True)
-        shutil.copy2(src, os.path.join(settings.DIR, 'logs', 'school-install.log'))
+        os.makedirs(os.path.dirname(keep), exist_ok=True)
+        if src is not None:
+            shutil.copy2(src, keep)
+        else:
+            with open(keep, 'w', encoding='utf-8') as f:
+                f.write('%s  %s: %s\n' % (time.strftime('%Y-%m-%d %H:%M:%S'), failed.kind, failed.detail))
     except OSError:
         pass
 
@@ -520,7 +538,7 @@ def install(game, tell=None, stop=None, popen=subprocess.Popen, run=None, tools_
     if _running():
         raise SchoolError('running')
     put_back(game)
-    work = _build(game)
+    work, failed = _build(game), None
     try:
         os.makedirs(work, exist_ok=True)
         if shutil.disk_usage(work).free < FREE_GB * 1e9:
@@ -570,11 +588,15 @@ def install(game, tell=None, stop=None, popen=subprocess.Popen, run=None, tools_
         if z == _cache():
             _drop(z)                               # (the app's own download: in the game now, 553 MB not kept)
         return got
+    except SchoolError as e:
+        failed = e
+        raise
     except (zipfile.BadZipFile, OSError) as e:
-        raise SchoolError('error', str(e))
+        failed = SchoolError('error', str(e))
+        raise failed
     finally:
         put_back(game)
-        _keep_log(work)
+        _keep_log(work, failed)
         shutil.rmtree(work, ignore_errors=True)
         try:
             os.rmdir(os.path.dirname(work))

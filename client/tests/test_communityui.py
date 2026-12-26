@@ -749,6 +749,84 @@ class DriversMods(ToolsHarness):
             opened.assert_called_once_with('https://acr-daily.example/mods/new')
             L.hide()
 
+    def test_what_acr_launcher_says_of_its_own(self):
+        """A card of its library: its words, whose they are, and what we say of it (server: poolmods.THEIRS); without them, as before."""
+        from acr_daily import downloads, launcher
+        a = self.a
+        a.s, a.licences, a.liveries_data, a.downloads = {}, mock.Mock(data=None, batch=None, phase='idle'), None, None
+        a.licences.batching.return_value = a.licences.busy.return_value = False
+        hill = {'id': 'pool-hill', 'kind': 'track', 'name': 'Hill', 'author': 'Ann', 'subtitle': 'ACR Launcher · Finland', 'install': 'launcher', 'library': True,
+                'page': 'https://x.example/', 'group': 'pool-hill', 'stages': [{'stageId': 'RallyHillFullForward', 'name': 'Hill'}], 'paks': ['Hill_P'],
+                'description': 'Ours.', 'about': 'A fast gravel road.', 'credits': 'Picture and description: ACR Launcher', 'image': 'https://x.example/hill.jpg'}
+        plain = {k: v for k, v in dict(hill, id='pool-bare', name='Bare', group='pool-bare').items() if k not in ('about', 'credits', 'image')}
+        self.loaded(hill, plain)
+        L = a.launcher = launcher.Launcher(a)
+        with mock.patch.object(launcher.saveslot, 'game_running', return_value=False), mock.patch.object(a.root, 'after'), \
+                mock.patch.object(downloads, '_school_open', return_value=False), mock.patch('acr_daily.modsui.Mods.look'), \
+                mock.patch.object(downloads.photos, 'fetch', return_value=None) as fetch:
+            L.show()
+            L.open_downloads('tracks')
+            rows = L.dl.rows
+            self.assertEqual(rows[('item', 'pool-hill')]['desc'].cget('text'), 'A fast gravel road.')
+            self.assertIn('Credits: Picture and description: ACR Launcher', texts(rows[('item', 'pool-hill')]['box']))
+            self.assertNotIn('desc', rows[('item', 'pool-bare')])
+            self.assertIn('https://x.example/hill.jpg', [c.args[0] for c in fetch.call_args_list])
+            L.hide()
+        lines = dict((k, w) for w, k in reversed(a._community_spec(hill)[1]['lines']))
+        self.assertEqual(lines['info'], 'A fast gravel road. Ours.')
+        self.assertEqual(dict((k, w) for w, k in reversed(a._community_spec(plain)[1]['lines']))['info'], 'Ours.')
+
+    def test_a_zip_is_dropped_on_the_row_that_waits_for_it(self):
+        """No box over TRACKS any more (ACR Launcher manages mods): only a track waiting for its zip from a web page has one, and only
+        its own file goes in there. MY MODS keeps its box, and sends to ACR Launcher for the rest."""
+        import hashlib, tempfile
+        from acr_daily import downloads, launcher, modsui
+        a, cm = self.a, communityui.community
+        a.s, a.licences, a.liveries_data, a.downloads = {}, mock.Mock(data=None, batch=None, phase='idle'), None, None
+        a.licences.batching.return_value = a.licences.busy.return_value = False
+        self.loaded(self.mod(7, 'Hill Climb'), self.mod(8, 'Quarry'))
+        L = a.launcher = launcher.Launcher(a)
+        d = tempfile.mkdtemp()
+        right, wrong = os.path.join(d, 'hill (1).zip'), os.path.join(d, 'other.zip')
+        for p, b in ((right, b'the hill'), (wrong, b'not that')):
+            with open(p, 'wb') as f:
+                f.write(b)
+        sha = hashlib.sha256(b'the hill').hexdigest()
+        a._community_man = {'mod-7': {'id': 'mod-7', 'version': '1', 'files': [], 'zip': {'size': 8, 'sha256': sha, 'page': 'https://x'}}}
+        with mock.patch.object(launcher.saveslot, 'game_running', return_value=False), mock.patch.object(a.root, 'after'), \
+                mock.patch.object(downloads, '_school_open', return_value=False), mock.patch('acr_daily.modsui.Mods.look'), \
+                mock.patch.object(modsui, 'threading', mock.Mock(Thread=lambda target, **_k: Now(target))), mock.patch.object(modsui.Mods, '_ui', lambda _s, fn, *x: fn(*x)), \
+                mock.patch.object(modsui.Mods, 'add') as add, mock.patch.dict(cm.GIVEN, clear=True):
+            L.show()
+            L.open_downloads('tracks')
+            p = L.dl
+            p.draw()
+            hill, quarry = p.rows[('item', 'mod-7')], p.rows[('item', 'mod-8')]
+            self.assertIsNone(hill.get('zone'), 'nothing waited for')
+            a._community_busy, a._community_paging = {'mod-7': 'Download it on its page'}, {'mod-7'}
+            p.draw()
+            z, said = hill['zone'], lambda: hill['zone'].l.itemcget(hill['zone'].t, 'text')
+            self.assertEqual((said(), quarry.get('zone')), ('Drop the zip here, or click to pick it', None))
+            z.drop.got.append([wrong])
+            p.draw()
+            self.assertIn("other.zip isn't the file this one needs", said())
+            self.assertEqual(cm.GIVEN, {})
+            with mock.patch('tkinter.filedialog.askopenfilenames', return_value=(right,)):
+                z.pick()
+            self.assertEqual((said(), cm.GIVEN), ('Got it: the install goes on by itself.', {sha: right}))
+            add.assert_not_called()
+            a._community_busy, a._community_paging = {}, set()
+            p.draw()
+            self.assertIsNone(hill.get('zone'))
+            z.tell('late')                                   # (its row's box is gone: nothing happens)
+            p.show('mods')
+            self.assertIn('To manage all your mods, use ACR Launcher.', texts(p.head))
+            self.assertIn('ACR LAUNCHER', p.launcher_b.cget('text'))
+            with mock.patch('tkinter.filedialog.askopenfilenames', return_value=(wrong,)):
+                p.pane.zone.pick()
+            add.assert_called_once_with([wrong])
+            L.hide()
+
     def test_mine_not_up_yet(self):
         """One I sent in: first in the list, only for me, what I have to drive of it; nothing to rate."""
         from acr_daily import downloads, launcher
@@ -1831,7 +1909,7 @@ class GameRunningAndCancel(Harness):
             other[0] = None
             t[0] += communityui.PAGE_HINT_S + 1
             after_jobs.pop(0)()
-            self.assertIn('Drop it on the box', said())
+            self.assertIn('Drop it on its box in DOWNLOADS', said())
             t[0] += 30 * 60
             after_jobs.pop(0)()
             self.assertEqual((said(), after_jobs), ('', []))
@@ -1994,7 +2072,7 @@ class GameRunningAndCancel(Harness):
             self.assertFalse(p.rows[('lic', 'world')]['go'].winfo_manager())
             self._setups_tab(L, p)
             L.close_downloads()
-            self.assertEqual(a.root.minsize(), (round(520 * k), round(680 * k)))
+            self.assertEqual(a.root.minsize(), (round(520 * k), round(696 * k)))
             L._refresh()
             self.assertIn('ENGLISH', L.state.cget('text'), 'on the front as well')
             self.assertEqual(L.state_bar.frac, 0.4)

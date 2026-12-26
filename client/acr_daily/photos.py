@@ -83,7 +83,7 @@ STAGE_PHOTOS = (('RSFafeFade', 'balti-fafe'), ('RSOuninpohjaFade', 'balti-ouninp
                 # (generaljudas' Contour stages, 25 Dec 2026)
                 ('ContourLidar83d59aac2cc7', 'contour-el-habal'), ('ContourLidar50fc9107d53d', 'contour-panuco'),
                 ('ContourLidar7d9337491888', 'contour-kuri-bush'), ('ContourLidarebbcea16b100', 'contour-free-draw-hairpin'), ('AcrMgGiraglia', 'vbrdjgreg-giraglia'),
-                ('AcrXsLB00', 'community'),               # (SKNN's RP24 Szuter: no picture of its own yet, as its card)
+                ('AcrXsLB00', 'community'), ('AcrXsOL01', 'community'),   # (SKNN's Olecko, old and new: no picture of its own yet, as its card)
                 # (Neyte's pack: the new versions first, their ids start as the old ones')
                 ('FrencqWidehemV2', 'neyte-rallye-du-touquet'), ('CamiersLongvilliersSisteron', 'neyte-camiers-longvilliers-2'),
                 ('BernieullesRollezV2', 'neyte-bernieulles-rollez-2'), ('VerlincthunHalinghen', 'neyte-verlincthun-halinghen'),

@@ -440,7 +440,8 @@ WHY = {'rally in progress': _('a Rally Weekend of yours is in progress in the ga
        'no rally in progress': _('the game has no Rally Weekend in progress'),
        'no answer': _('the game did not answer'),
        'no drive.lua': _('the game mod is too old'),
-       'bad set-up': _('the set-up was refused')}
+       'bad set-up': _('the set-up was refused'),
+       'no stage row': _('the stage is missing from the stage list the game loaded')}
 
 
 def why_words(why):

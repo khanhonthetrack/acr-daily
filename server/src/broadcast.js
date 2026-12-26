@@ -170,6 +170,7 @@ var Q=C.code?'?code='+encodeURIComponent(C.code):'';
 // and an event's / a ranked session's: ev {id, name, stages}, rows (its classification: each with stages[k].totalMs),
 // entry (the entry list), queues (a ranked session's: one a stage), champ (the season's table), phase, starts
 var D={info:null,board:[],live:[],poll:5,at:0,ev:null,rows:[],entry:null,queues:null,champ:null,phase:null,starts:null,special:null};
+var SD=0;   // 1: the event opens with a shakedown
 var MULTI=C.kind==='event'||C.kind==='championship'||C.kind==='ranked';
 
 // ---- the data
@@ -183,7 +184,10 @@ function loadDaily(){
 }
 function loadEvent(id){
   return api('/events/'+id+Q).then(function(e){
-    D.ev={id:e.id,name:e.name,stages:e.stages||[]};D.rows=e.results||[];D.phase=e.status;D.hidden=e.hidden&&e.hidden.stages?e.hidden:null;
+    // (a shakedown before SS1 is no part of the rally shown: left out, SS1 the first stage)
+    SD=e.stages&&e.stages[0]&&e.stages[0].shakedown?1:0;
+    D.ev={id:e.id,name:e.name,stages:(e.stages||[]).slice(SD).map(function(s){return SD?Object.assign({},s,{no:s.no-SD}):s})};
+    D.rows=(e.results||[]).map(function(r){return SD?Object.assign({},r,{stages:(r.stages||[]).slice(SD)}):r});D.phase=e.status;D.hidden=e.hidden&&e.hidden.stages?e.hidden:null;
     D.info={label:String(e.name||'').toUpperCase(),best:T('STAGE BEST'),rally:e.rally,car:e.car,carClass:e.carClass||(e.carClasses||[]).join(' · '),surface:e.surface};
     // (a championship's: its members as the entry list, its season's table)
     var h=e.holder||{};if(h.kind==='live'&&h.series)D.seriesKey=h.series;   // (a ranked session's: its series' logo)
@@ -217,7 +221,8 @@ function loadRanked(){
   })}
 function load(){return C.kind==='daily'||C.kind==='tt'?loadDaily():C.kind==='event'?loadEvent(C.id):C.kind==='championship'?loadChampionship():loadRanked()}
 function loadLive(){var p=MULTI?(D.ev?'/events/'+D.ev.id+'/live'+Q:null):D.base?D.base+'/live':null;if(!p)return Promise.resolve();
-  return api(p).then(function(l){D.live=(l.drivers||[]).filter(function(d){return d.state==='live'||d.state==null});D.poll=l.pollSeconds||5;D.at=Date.now()})}
+  return api(p).then(function(l){D.live=(l.drivers||[]).filter(function(d){return (d.state==='live'||d.state==null)&&!(SD&&d.stageNo<=SD)})
+    .map(function(d){return SD&&d.stageNo?Object.assign({},d,{stageNo:d.stageNo-SD}):d});D.poll=l.pollSeconds||5;D.at=Date.now()})}
 
 // ---- the stage in focus (an event's): the one the furthest car is on, else the last one driven
 function lead(){return D.live.slice().sort(function(a,b){return ((b.stageNo||0)-(a.stageNo||0))||((b.progress||0)-(a.progress||0))})[0]}

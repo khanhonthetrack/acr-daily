@@ -508,8 +508,14 @@ def _rally_card(ig, d, cr, w):
         try:
             from . import ig_comp
             action = ig_comp.event_action(ig, ev, now) if ev else None
+            skip = ig_comp.skip_button(ev) if ev else None
         except Exception:
-            action = None
+            action = skip = None
+        # (the shakedown first, free and in no total: server career.js drawShakedown; SS1 not started: `warming`, or none yet)
+        warm = rd.get('shakedown') and status in (None, 'running') and not mine.get('done') and rd.get('status') == 'open'
+        warm = None if not warm else _('SHAKEDOWN DONE. SS1 IS NEXT') if mine.get('warming') == 'over' else _('A FREE SHAKEDOWN FIRST')
+        if mine.get('warming'):
+            status = None                        # (nothing of the rally itself driven)
         if status == 'finished':
             result = col(kicker(_('your result'), fg=SOFT), txt('P%s' % (mine.get('pos') or '?'), 64, 'bold', WHITE, sh=True),
                          txt(_('%d PTS') % pts['pts'] + (_('  ·  POWER STAGE +%d') % pts['power'] if pts.get('power') else ''),
@@ -521,8 +527,10 @@ def _rally_card(ig, d, cr, w):
         else:
             result = None
         right = col(sp(h=1, fill=1), result, sp(h=10) if result else None,
+                    txt(warm, 15, 'bold', GOOD, sp=100, sh=True, pad=[0, 0, 0, 10]) if warm else None,
                     col(action, al='r') if action else None if status in ('finished', 'dnf')
                     else txt(_('Drive it from RALLIES'), 16, 'medium', SOFT, sh=True),
+                    col(sp(h=8), skip, al='r') if skip else None,
                     txt(_('CLOSES IN %s') % _left(rd['closes'] - now), 15, 'bold', SOFT, sp=120, sh=True, pad=[0, 8, 0, 0]),
                     al='r', va='f')
         words = col(chips, sp(h=1, fill=1), txt((rd.get('rally') or '').upper(), 78, 'bold', WHITE, sh=True),
@@ -718,6 +726,10 @@ def next_event(ig, d, cr):
                          txt(_('and %d more') % (len(perks) - 4), 14, 'bold', MUTED, pad=[0, 8, 0, 0]) if len(perks) > 4 else None, w=RIGHT_W), sp(h=14)]
     else:
         right += [ig_packs.tile(d, RIGHT_W), sp(h=14)]
+    if rd.get('shakedownResults'):               # (its times in my group: they count for nothing)
+        from . import ig_comp
+        right += [_panel(_head(_('shakedown'), txt(_('counts for nothing'), 13, 'bold', MUTED, sp=60)),
+                         *ig_comp.shakedown_rows(rd['shakedownResults'], None, 'career', title=False), w=RIGHT_W), sp(h=14)]
     pr = cr.open_press()
     if pr:
         right += [size(btn(tab_id(TAB, 'sub', 'press'), c=row(txt(_('PRESS INTERVIEW'), 16, 'bold', WHITE, sp=80), sp(fill=1),

@@ -6,9 +6,9 @@ import threading
 import time
 import tkinter as tk
 
-from . import addmod, community, modhealth, problemfile, stagelist, stageswitch
+from . import addmod, community, modfind, modhealth, problemfile, stagelist, stageswitch
 from .dropfiles import Drop
-from .i18n import _
+from .i18n import _, n_
 
 LOOK_S = 20.0                            # the mods looked at again at most this often while the page is open
 
@@ -22,6 +22,7 @@ class Mods:
         self.msg = ('', True)            # how the last thing went: (words, went well)
         self._at, self._looking, self._again = -1e9, False, False
         self._todo = []                  # mods still to put in: [paths of one]
+        self.finder = modfind.Finder(app)
 
     def _ui(self, fn, *a):
         from .communityui import _c
@@ -72,6 +73,46 @@ class Mods:
         self._todo += [[p] for p in paths if p not in loose] + ([loose] if loose else [])
         self._next()
 
+    def put(self, rows):
+        """Ones it found on this PC (modfind), into the game: each one mod, one after another."""
+        mans = dict(getattr(self.app, '_community_man', None) or {})
+
+        def one(x, hit):
+            x['err'] = ''
+            if hit:
+                self.catalogue(*hit)
+                self.finder.took(x)
+            elif x['paths'] not in self._todo:
+                self._todo.append(x['paths'])
+                self._next()
+
+        def go():                                        # (a big zip's SHA-256 takes seconds)
+            for x in list(rows):
+                try:
+                    hit = addmod.given(x['paths'], mans)
+                except OSError:
+                    hit = None
+                self._ui(one, x, hit)
+        threading.Thread(target=go, daemon=True, name='mod-put').start()
+
+    def hand(self, ident, paths, tell):
+        """The file a track or car waits for (its download is on a web page), dropped on its row: checked in a thread, then its install
+        finds it by itself (community.find_page_download). Any other file is only said, never put in as a mod. tell(words)."""
+        man = (getattr(self.app, '_community_man', None) or {}).get(ident)
+        if not man or not paths:
+            return
+        tell(_('Looking at %s…') % os.path.basename(paths[0]))
+
+        def go():
+            try:
+                hit = addmod.given(paths, {ident: man})
+            except OSError:
+                hit = None
+            if hit:
+                community.GIVEN[man['zip']['sha256'].lower()] = hit[1]
+            self._ui(tell, _('Got it: the install goes on by itself.') if hit else _("%s isn't the file this one needs. Drop another, or click to pick it") % os.path.basename(paths[0]))
+        threading.Thread(target=go, daemon=True, name='mod-handed').start()
+
     def catalogue(self, ident, path):
         """A track's or car's own download, dropped: installed from there, as its INSTALL does."""
         man = self.app._community_man[ident]
@@ -100,6 +141,11 @@ class Mods:
                 err = str(e)
             except Exception as e:
                 err = _("Couldn't put it in the game: %s") % e
+            for x in [x for x in self.finder.rows or [] if x['paths'] == paths]:
+                if err is None:
+                    self.finder.took(x)
+                else:                                    # (on its row: the next one's words take the line above)
+                    x['err'] = err
             self._ui(self._ended, err, _('%s is in the game.') % name)
         threading.Thread(target=go, daemon=True, name='add-mod').start()
 
@@ -140,33 +186,46 @@ class Mods:
 
 
 class DropZone:
-    """The box files are dropped on (a click: picked instead). small: in the line of buttons over TRACKS and CARS, what is left of it."""
+    """The box files are dropped on (a click: picked instead): MY MODS' own, or with ident a small one on the row of a track or car that
+    waits for its zip from a web page (the user, 26 Dec 2026: ACR Launcher manages mods, ours takes what a race needs)."""
 
-    def __init__(self, page, parent, small=False):
+    def __init__(self, page, parent, ident=None):
         from .downloads import ACC, LINE2, PANEL, SOFT
-        self.page = page
-        words = _('Got a mod file? Drop it here, or click to pick it') if small else \
+        self.page, self.ident = page, ident
+        words = _('Drop the zip here, or click to pick it') if ident else \
             _('Drop a mod here, or click to pick it') + '\n' + _('a .zip, .7z or .rar, a .tcacr stage, or its .pak, .ucas and .utoc files')
         # (a canvas: a label is a Windows button to Tk, whose window it takes over itself; the two took the app down
         # together as the page closed)
         c = self.l = tk.Canvas(parent, bg=PANEL, cursor='hand2', highlightthickness=1, highlightbackground=LINE2, bd=0,
-                               height=1 if small else round(76 * page.k), width=100)
-        t = c.create_text(0, 0, text=words, fill=SOFT, font=(page.font, 10), justify='center')
+                               height=round((34 if ident else 76) * page.k), width=100)
+        t = self.t = c.create_text(0, 0, text=words, fill=SOFT, font=(page.font, 9 if ident else 10), justify='center')
         c.bind('<Configure>', lambda e: (c.coords(t, e.width / 2, e.height / 2), c.itemconfigure(t, width=max(80, e.width - 24))))
-        c.pack(side='left', fill='both', expand=True) if small else c.pack(fill='x', pady=(8, 0))
-        c.bind('<Button-1>', lambda _e: page.pick_mod())
+        c.pack(fill='x', pady=(6 if ident else 8, 0))
+        c.bind('<Button-1>', lambda _e: self.pick())
         c.bind('<Enter>', lambda _e: c.configure(highlightbackground=ACC))
         c.bind('<Leave>', lambda _e: c.configure(highlightbackground=LINE2))
         self.drop = Drop(c)
 
     def draw(self):
         for paths in self.drop.take():
-            self.page.d.mods.add(paths)
+            self.took(paths)
+
+    def pick(self):
+        paths = self.page.pick_mod()
+        if paths:
+            self.took(paths)
+
+    def took(self, paths):
+        self.page.d.mods.hand(self.ident, paths, self.tell) if self.ident else self.page.d.mods.add(paths)
+
+    def tell(self, words):
+        if self.l.winfo_exists():                            # (its row may be gone by then)
+            self.l.itemconfigure(self.t, text=words)
 
 
 class ModsPane:
     def __init__(self, page):
-        from .downloads import BG, FG2
+        from .downloads import BG, FG2, MUTED
         self.page, self.mods, self._shown = page, page.d.mods, None
         one = tk.Frame(page.head, bg=BG)
         one.pack(fill='x')
@@ -174,8 +233,79 @@ class ModsPane:
             "Other mods in your game that aren't from TRACKS or CARS, and whether they're fine.")).pack(side='left')
         page.L._button(one, _('PROBLEM REPORT'), self.mods.report, size=10).pack(side='right')
         self.zone = DropZone(page, page.head)
+        low = tk.Frame(page.head, bg=BG)
+        low.pack(fill='x', pady=(8, 0))
+        page.launcher_button(low).pack(side='right')
+        tk.Label(low, bg=BG, fg=FG2, font=(page.font, 10), anchor='w', text=_('To manage all your mods, use ACR Launcher.')).pack(side='left')
+        # a mod on this PC that isn't in the game (modfind.py): the usual places, or a folder the player picks
+        look = tk.Frame(page.head, bg=BG)
+        look.pack(fill='x', pady=(8, 0))
+        self.find_b = page.L._button(look, _('FIND MODS ON THIS PC'), self.find, size=10)
+        self.find_b.pack(side='left')
+        self.pick_b = page.L._button(look, _('LOOK IN A FOLDER…'), self.find_in, size=10)
+        self.pick_b.pack(side='left', padx=(8, 0))
+        self.at = tk.Label(look, bg=BG, fg=MUTED, font=(page.font, 9), anchor='w')
+        self.at.pack(side='left', fill='x', expand=True, padx=(12, 0))
         self.said = tk.Label(page.head, bg=BG, font=(page.font, 10), anchor='w', justify='left', wraplength=round(820 * page.k))
         self.said.pack(fill='x', pady=(8, 0))
+
+    def find(self):
+        f = self.mods.finder
+        f.stop() if f.looking else f.start()
+        self.draw()
+
+    def find_in(self):
+        from tkinter import filedialog
+        if self.mods.finder.looking:
+            return
+        d = filedialog.askdirectory(parent=self.page.app.root, mustexist=True, title=_('Where to look for mods'))
+        if d:
+            self.mods.finder.start(os.path.normpath(d))
+            self.draw()
+
+    @staticmethod
+    def _about(x):
+        """What a found one is: where, and what is in it."""
+        kind = {'game': _('in a folder the game loads nothing from'), 'copy': _('in another copy of the game'),
+                'vortex': _('in Vortex')}.get(x['kind'], '')
+        what = n_('%d stage', '%d stages', len(x['stages'])) % len(x['stages']) if x['stages'] else _('a car') if x['cars'] else ''
+        return what, kind
+
+    def _found(self, inner):
+        """The found ones, over the ones in the game."""
+        from .downloads import BAD, BG, FG2, MUTED, PANEL, SOFT, WAIT, WHITE, _size
+        m, page = self.mods, self.page
+        f = m.finder
+        if f.rows is None:
+            return
+        head = tk.Frame(inner, bg=BG)
+        head.pack(fill='x', pady=(4, 6), padx=(0, 6))
+        tk.Label(head, text=_('ON THIS PC, NOT IN YOUR GAME'), bg=BG, fg=WHITE, font=(page.cond, 13)).pack(side='left')
+        ready = [x for x in f.rows if not x['why']]
+        if len(ready) > 1:
+            page.L._button(head, _('INSTALL ALL'), lambda: m.put(ready), size=10).pack(side='right')
+        if not f.rows:
+            tk.Label(inner, bg=BG, fg=MUTED, font=(page.font, 10), anchor='w', justify='left', wraplength=round(820 * page.k), text=_(
+                'Nothing found. Is a mod somewhere else? Use LOOK IN A FOLDER, or drop it in the box above.')).pack(fill='x', pady=(0, 10))
+        for x in f.rows:
+            box = tk.Frame(inner, bg=PANEL)
+            box.pack(fill='x', pady=(0, 8), padx=(0, 6))
+            if not x['why']:
+                page.L._button(box, _('INSTALL'), lambda x=x: m.put([x]), primary=True, size=10).pack(side='right', padx=14)
+            mid = tk.Frame(box, bg=PANEL)
+            mid.pack(side='left', fill='x', expand=True, padx=14, pady=8)
+            tk.Label(mid, text=x['name'], bg=PANEL, fg=WHITE, font=(page.cond, 13), anchor='w').pack(fill='x')
+            tk.Label(mid, text='  \u00b7  '.join(w for w in (*self._about(x), _size(x['size'])) if w), bg=PANEL, fg=SOFT, font=(page.font, 9),
+                     anchor='w').pack(fill='x')
+            tk.Label(mid, text=x['where'], bg=PANEL, fg=FG2, font=(page.font, 9), anchor='w', justify='left', wraplength=round(640 * page.k)).pack(fill='x')
+            if x['why'] or x.get('err'):
+                tk.Label(mid, text=x['why'] or x['err'], bg=PANEL, fg=BAD, font=(page.font, 9), anchor='w', justify='left',
+                         wraplength=round(640 * page.k)).pack(fill='x')
+        if f.off:
+            tk.Label(inner, bg=BG, fg=WAIT, font=(page.font, 10), anchor='w', justify='left', wraplength=round(820 * page.k), text=_(
+                'Switched off in ACR Launcher, switch them on there: %s') % (', '.join(f.off[:8]) + ('…' if len(f.off) > 8 else ''))).pack(
+                    fill='x', pady=(0, 8))
+        tk.Label(inner, text=_('IN YOUR GAME'), bg=BG, fg=WHITE, font=(page.cond, 13), anchor='w').pack(fill='x', pady=(8, 6))
 
     def draw(self):
         from .downloads import BAD, BG, FG2, GOOD, MUTED, PANEL, SOFT, WAIT, WHITE, _size
@@ -184,12 +314,19 @@ class ModsPane:
         m.look()
         words, well = (m.busy, None) if m.busy else m.msg
         self.said.configure(text=words, fg=SOFT if well is None else GOOD if well else BAD)
-        sig = None if m.rows is None else [tuple(x[k] for k in ('key', 'name', 'size', 'state', 'why', 'added')) for x in m.rows]
+        f = m.finder
+        self.find_b.configure(text=_('STOP') if f.looking else _('FIND MODS ON THIS PC'))
+        self.at.configure(text=(_('Looking in %s') % f.at if f.at else _('Looking…')) if f.looking else '')
+        sig = None
+        if m.rows is not None or f.rows is not None:
+            sig = [f.rows is None, f.off, [(x['name'], x['where'], x['at'], x['why'], x.get('err')) for x in f.rows or ()]] + \
+                [tuple(x[k] for k in ('key', 'name', 'size', 'state', 'why', 'added')) for x in m.rows or ()]
         if sig == self._shown and self._shown is not None:
             return
         self._shown, inner = sig, page.area.inner
         for w in inner.winfo_children():
             w.destroy()
+        self._found(inner)
         if not m.rows:
             tk.Label(inner, bg=BG, fg=MUTED, font=(page.font, 11), anchor='w', text=_('Loading…') if m.rows is None else _(
                 'No other mods in the game.')).pack(fill='x', pady=20)

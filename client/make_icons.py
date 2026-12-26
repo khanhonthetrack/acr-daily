@@ -21,6 +21,7 @@ LUCIDE = {
     'help': 'circle-help', 'quit': 'power', 'user': 'user', 'live': 'radio', 'dailies': 'flag', 'tt': 'timer',
     'leagues': 'users', 'h2h': 'swords', 'cups': 'trophy', 'trophy': 'trophy', 'medal': 'medal', 'wrench': 'wrench',
     'calendar': 'calendar-days', 'map': 'map', 'gauge': 'gauge', 'play': 'play', 'check': 'check', 'globe': 'globe',
+    'download': 'download', 'window': 'app-window', 'sparkles': 'sparkles',      # (the app window's tiles: launcher.py)
 }
 DISCORD = ('M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495'
            '-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 '

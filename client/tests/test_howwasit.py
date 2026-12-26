@@ -160,7 +160,7 @@ class Asked(unittest.TestCase):
 
     def test_an_event_once_it_is_over(self):
         a = an_app()
-        a.league_run = {'ev': {'id': 5, 'stages': [{'stageId': STAGE}, {'stageId': STAGE2}, {'stageId': STAGE}]}, 'no': 0}
+        a.league_run = {'ev': {'id': 5, 'stages': [{'stageId': STAGE, 'shakedown': True}, {'stageId': STAGE2}, {'stageId': STAGE}]}, 'no': 0}
         self.assertEqual((finish(a), finish(a, STAGE2)), ([], []), 'its stages one after another: no window')
         a.league_run['over'] = True
         self.assertEqual([x['id'] for x in hw.up(a)], ['hill', 'mod-7'])

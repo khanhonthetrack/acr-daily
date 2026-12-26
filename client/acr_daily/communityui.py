@@ -33,7 +33,7 @@ import urllib.parse
 import webbrowser
 from tkinter import messagebox, ttk
 
-from . import (acrlauncher, carlist, community, drivermods, liveries, modprint, photos, rallyweekend, saveslot, settings, stagecalendars, stageexport, stagelist,
+from . import (acrlauncher, carlist, community, drivermods, liveries, modprint, photos, proton, rallyweekend, saveslot, settings, stagecalendars, stageexport, stagelist,
                stageswitch, setupprogress, tcstage, tiles)
 from .i18n import N_, _, n_
 from .stars import weight
@@ -452,11 +452,80 @@ class CommunityUI:
             if it.get('page'):
                 webbrowser.open(it['page'])
             return
-        if acrlauncher.path() is None and not messagebox.askyesno('ACR Daily', _(
-                "ACR Launcher isn't on this PC. It is a free mod manager by VictorLab75, made apart from ACR Daily: what you install with it "
-                'can be driven here too.\n\nOpen its download page?')):
-            return
+        if acrlauncher.path() is not None:
+            acrlauncher.drop_setups()
+        elif proton.is_wine():                            # (Linux: a program of its own there, outside Proton, unpacked anywhere: docs/linux.md)
+            if not messagebox.askyesno('ACR Daily', _(
+                    'ACR Launcher, the free mod manager by VictorLab75, has a Linux version of its own: what you install with it can be '
+                    'driven here too. If you have it, open it from its folder.\n\nOpen its download page? Take the .tar.gz: the README '
+                    'in it says the rest.')):
+                return
+        else:
+            return self._launcher_get()
         acrlauncher.open_it()
+
+    _launcher_getting = None                              # ACR Launcher's setup on its way: {'stop': pressed again, 'frac': how far}
+
+    def _launcher_get(self):
+        """ACR Launcher isn't on this PC: its setup downloaded from its own page and opened, once the player says yes. Pressed again
+        meanwhile: stopped, if they want."""
+        now = self._launcher_getting
+        if now is not None:
+            if messagebox.askyesno('ACR Daily', _('ACR Launcher is being downloaded. Stop it?')):
+                now['stop'] = True
+            return
+        if not messagebox.askyesno('ACR Daily', _(
+                "ACR Launcher isn't on this PC. It is a free mod manager by VictorLab75, made apart from ACR Daily: what you install with it "
+                'can be driven here too.\n\nDownload it from its page on GitHub and open its setup? Windows may ask first whether you trust it.')):
+            return
+        now = self._launcher_getting = {'stop': False, 'frac': 0.0}
+        self._launcher_show()
+        ui, last = _c().ui, [0]
+
+        def progress(done, total):
+            pct = int(100 * done / total) if total else 0
+            if pct != last[0]:
+                last[0] = pct
+                ui(self.root, at, pct / 100)
+
+        def at(frac):
+            now['frac'] = frac
+            self._launcher_show()
+
+        def go():
+            try:
+                p, err = acrlauncher.get_setup(progress, lambda: now['stop']), None
+            except community.CommunityError as e:
+                p, err = None, e
+            except Exception as e:                        # (never a button that stays at 40 %)
+                p, err = None, community.CommunityError('download', str(e))
+            try:
+                ui(self.root, done, p, err)
+            except RuntimeError:                          # (the app closed meanwhile)
+                pass
+
+        def done(p, err):
+            self._launcher_getting = None
+            self._launcher_show()
+            if now['stop']:
+                return
+            if err is None:
+                try:
+                    return acrlauncher.run_setup(p)
+                except OSError as e:                      # (Windows wouldn't, or the player said no to its question)
+                    if getattr(e, 'winerror', None) == 1223:
+                        return
+                    err = e
+            if messagebox.askyesno('ACR Daily', _("ACR Launcher's setup couldn't be downloaded or opened (%s).\n\nOpen its download page?")
+                                   % (getattr(err, 'detail', '') or err)):
+                webbrowser.open(acrlauncher.PAGE)
+        threading.Thread(target=go, daemon=True).start()
+
+    def _launcher_show(self):
+        """How far its download is, on both its buttons: the app window's and DOWNLOADS'."""
+        L = getattr(self, 'launcher', None)
+        if L is not None:
+            L.mods_progress(self._launcher_getting and self._launcher_getting['frac'])
 
     def _mods_changed(self):
         """This window is in front again: mods put in, switched or taken out meanwhile (in ACR Launcher, or by hand) are seen at once,
@@ -801,7 +870,7 @@ class CommunityUI:
         credits = _('Credits: %s') % it['credits'] if it.get('credits') else ''
         return st, {'photo': key or own or 'community', 'bottom': True, 'badge': badge, 'title': it.get('name', ''),
                     'sizes': (26, 23, 20), 'button': button, 'progress': frac,
-                    'lines': [(it.get('subtitle'), 'sub'), (it.get('description'), 'info'),
+                    'lines': [(it.get('subtitle'), 'sub'), (' '.join(w for w in (it.get('about'), it.get('description')) if w), 'info'),
                               ('   ·   '.join(info), 'muted'), (credits, 'muted'), (words, kind)]}
 
     def _community_fill(self, t, it):
@@ -1354,7 +1423,7 @@ class CommunityUI:
             return _('Found %s, but ACR Daily needs %s. Is there a newer version on its page? Tell us: acrdaily.com/report') % (
                 name, man['zip'].get('name') or it.get('name', it['id']))
         if late:
-            return _('%s not found in your downloads yet. Have the file? Drop it on the box above the list, or click the box to pick it.') % (
+            return _('%s not found in your downloads yet. Have the file? Drop it on its box in DOWNLOADS, or click the box to pick it.') % (
                 it.get('name', it['id']))
         return None
 
@@ -1500,8 +1569,8 @@ class CommunityUI:
                     miss or _('Close Assetto Corsa Rally: ACR Daily then adds it to the game.')), 'info'
             return (_('In your game. ACR Launcher updates it or takes it out.') if it.get('library') else
                     _("In your game. ACR Daily didn't put it there, and doesn't take it out.")), 'good'
-        if st == 'launcher' and acrlauncher.path() is None:
-            return _("Not in your game. ACR Launcher installs it, and that isn't on this PC yet: the button opens its download page."), 'info'
+        if st == 'launcher' and acrlauncher.path() is None and not proton.is_wine():     # (Linux: it can be there, unseen)
+            return _("Not in your game. ACR Launcher installs it, and that isn't on this PC yet: the button gets it."), 'info'
         if st == 'maker' and it.get('members'):
             return _("Not in your game. Its maker gives it only to their supporters: get it from them, and once it is in your game it shows "
                      'here.'), 'info'
