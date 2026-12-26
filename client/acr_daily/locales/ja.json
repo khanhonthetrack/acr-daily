@@ -4163,5 +4163,15 @@
  "Pick a key, or a button on your wheel or pad: a press on the stage hides them, another shows them again.": "キー、またはハンドルやパッドのボタンを選んでください。ステージ中に押すと非表示、もう一度押すと再表示します。",
  "WHEEL / PAD": "ハンドル / パッド",
  "KEY": "キー",
- "%s is on %s, and the road has changed since your version of it: your time would be on the old road.\n\nUpdate it now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.": "%s は %s で行われますが、お使いのバージョンから道が変わっています。このままだと古い道でのタイムになります。\n\n今すぐ更新しますか？ ACR DAILY アプリの「ダウンロード」が開き、進み具合が表示されます。完了したら、もう一度「ドライブ」をクリックしてください。"
+ "%s is on %s, and the road has changed since your version of it: your time would be on the old road.\n\nUpdate it now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.": "%s は %s で行われますが、お使いのバージョンから道が変わっています。このままだと古い道でのタイムになります。\n\n今すぐ更新しますか？ ACR DAILY アプリの「ダウンロード」が開き、進み具合が表示されます。完了したら、もう一度「ドライブ」をクリックしてください。",
+ "In progress · Shakedown": "進行中 · シェイクダウン",
+ "SHAKEDOWN": "シェイクダウン",
+ "Shakedown": "シェイクダウン",
+ "%s: shakedown over (%s). It counts for nothing. Next: SS1 with a fresh car: click CONTINUE on the event.": "%s: シェイクダウン終了（%s）。結果には数えません。次は SS1、車は新品の状態です。イベントで「続ける」を押してください。",
+ "%s: shakedown done in %s. It counts for nothing. Next: SS1 %s with a fresh car: click CONTINUE on the event.": "%s: シェイクダウン完走 %s。結果には数えません。次は SS1 %s、車は新品の状態です。イベントで「続ける」を押してください。",
+ "Shakedown next · closes in %s": "次はシェイクダウン · 終了まで %s",
+ "The shakedown was driven without ACR Daily watching. It counts for nothing: SS1 is next.": "シェイクダウンは ACR Daily の記録なしで走られました。結果には数えません。次は SS1 です。",
+ "Shakedown over": "シェイクダウン終了",
+ "the shakedown was driven without ACR Daily watching": "シェイクダウンは ACR Daily の記録なしで走られました",
+ "%s · Shakedown LIVE": "%s · シェイクダウン ライブ"
 }

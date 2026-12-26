@@ -77,6 +77,7 @@ export const CHANGELOG = [
   {
     version: '0.2.33', date: '2026-12-28', title: N_("A sixth stage for Rallye du Touquet"), photo: 'neyte-rallye-du-touquet',
     changes: [
+      NEW(N_("ONLINE RALLIES: a rally or championship event can open with a shakedown, one stage to try the car. It counts for nothing: retire on it and you go on to SS1.")),
       NEW(N_("DOWNLOADS › TRACKS: Rallye du Touquet by Neyte has a new version: a sixth stage, Lebiez - Créquy, service parks and new road edges.")),
       NOTE(N_("Rallye du Touquet's other five stages keep the same roads: your times on them stay.")),
       BETTER(N_("DOWNLOADS › TRACKS: Olecko by SKNN has a new version, now under Rally Poland 24: rebuilt junctions, hay bales that stop you, a lighter load on your PC.")),

@@ -4163,5 +4163,15 @@
  "Pick a key, or a button on your wheel or pad: a press on the stage hides them, another shows them again.": "选择一个按键，或方向盘、手柄上的按钮：在赛段中按一下隐藏，再按一下重新显示。",
  "WHEEL / PAD": "方向盘 / 手柄",
  "KEY": "按键",
- "%s is on %s, and the road has changed since your version of it: your time would be on the old road.\n\nUpdate it now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.": "%s 在 %s 上进行，而这条赛道的道路自你的版本之后已有改动：你的成绩会是在旧道路上跑出的。\n\n现在更新吗？ACR DAILY 应用中会打开“下载”并显示进度；完成后，请再次点击“出发”。"
+ "%s is on %s, and the road has changed since your version of it: your time would be on the old road.\n\nUpdate it now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.": "%s 在 %s 上进行，而这条赛道的道路自你的版本之后已有改动：你的成绩会是在旧道路上跑出的。\n\n现在更新吗？ACR DAILY 应用中会打开“下载”并显示进度；完成后，请再次点击“出发”。",
+ "In progress · Shakedown": "进行中 · 试车赛段",
+ "SHAKEDOWN": "试车赛段",
+ "Shakedown": "试车赛段",
+ "%s: shakedown over (%s). It counts for nothing. Next: SS1 with a fresh car: click CONTINUE on the event.": "%s：试车赛段已结束（%s）。不计入任何成绩。下一个：SS1，车辆全新：在赛事上点击“继续”。",
+ "%s: shakedown done in %s. It counts for nothing. Next: SS1 %s with a fresh car: click CONTINUE on the event.": "%s：试车赛段用时 %s。不计入任何成绩。下一个：SS1 %s，车辆全新：在赛事上点击“继续”。",
+ "Shakedown next · closes in %s": "下一个：试车赛段 · %s 后关闭",
+ "The shakedown was driven without ACR Daily watching. It counts for nothing: SS1 is next.": "试车赛段是在 ACR Daily 未记录时跑的。不计入任何成绩：下一个是 SS1。",
+ "Shakedown over": "试车赛段结束",
+ "the shakedown was driven without ACR Daily watching": "试车赛段是在 ACR Daily 未记录时跑的",
+ "%s · Shakedown LIVE": "%s · 试车赛段 直播中"
 }

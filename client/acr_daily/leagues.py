@@ -50,6 +50,8 @@ def stage_field(rows, k):
     for r in rows or []:
         cells = r.get('stages') or []
         c = cells[k] if 0 <= k < len(cells) else None
+        if isinstance(c, dict) and c.get('shakedown'):   # (counts for nobody: its time beside the total, 0)
+            c = dict(c, totalMs=c.get('timeMs'))
         if not isinstance(c, dict) or c.get('retired') or c.get('totalMs') is None:
             continue
         out.append({'steamId': r.get('steamId'), 'name': r.get('name') or '?', 'look': r.get('look'),
@@ -131,6 +133,41 @@ def legs(ev, split=None):
     return [(a, b) for a, b, _n in out]
 
 
+# ---- the shakedown (dg_uba1988 on Discord, 24 Dec 2026; server src/leagues.js shakedownOf): an event's first stage may be
+# one (its 'shakedown'), driven before SS1 to try the car and set it up. A rally of its own in the game (SS1's 'leg' flag),
+# its time counts for nobody, and retiring on it ends nothing: SS1 is set up next, from its service park with a fresh car.
+def shakedown_of(ev):
+    """1 when the event opens with a shakedown, else 0: how far its stage numbers are behind its stages' places."""
+    st = (ev or {}).get('stages') or ()
+    return 1 if st and isinstance(st[0], dict) and st[0].get('shakedown') else 0
+
+
+def ss_no(ev, k):
+    """Stage k (0..) of the event as its number: SS1 is 1 (the shakedown: 0, which named() then writes out)."""
+    return k + 1 - shakedown_of(ev)
+
+
+def ss_name(ev, k):
+    """Stage k (0..) as drivers call it: 'SS1', or 'Shakedown'."""
+    return 'SS%d' % ss_no(ev, k) if ss_no(ev, k) else _('Shakedown')
+
+
+def named(text):
+    """A line made with ss_no: its 'SS0' said as the shakedown it is."""
+    return re.sub(r'\bSS0\b', lambda _m: _('Shakedown'), text)
+
+
+def opens_rally(ev, k):
+    """Nothing that counts was driven before stage k: SS1 (or the shakedown before it)."""
+    return k <= shakedown_of(ev)
+
+
+def legs_text(ev, ls):
+    """The legs (legs()) by their stages: 'SS1-SS5, SS6'."""
+    sd = shakedown_of(ev)
+    return ', '.join(ss_name(ev, a) if b - a == 1 else 'SS%d-SS%d' % (a + 1 - sd, b - sd) for a, b in ls)
+
+
 def location(ev, k):
     """Stage k's place: its location's Rally Weekend (rallyweekend.location_preset), or its own id when the app has
     none. An event may take its stages from several places (the user, 24 Nov 2026): the game holds one place a Rally
@@ -145,6 +182,8 @@ def carried(ev, k):
     """Stage k starts a leg on the same day as the stage before (a new place, legs()): the car goes on from that
     stage's finish line (put on at the start line or its Service Park: drive.lua, setup.damage), with no Service Park
     the event doesn't have (an extra one would let a driver repair what the others couldn't)."""
+    if k and opens_rally(ev, k):                   # (SS1 after the shakedown: a fresh car, from a service park)
+        return False
     return 0 < k < len(ev['stages']) and ev['stages'][k]['day'] == ev['stages'][k - 1]['day'] and \
         location(ev, k) != location(ev, k - 1)
 
@@ -159,7 +198,7 @@ def car_goes_on(ev, k, entry=None):
     World Rally Series changes country at SS4's short service park and opens SS6 with a long one: the car came fresh to
     both, nothing to repair ("it just default full repairs between countries", issue #150, 18 Dec 2026). Not for a
     driver back for the rejoin stage after retiring (the server's rejoin: a repaired car, as the series' rules say)."""
-    if not 0 < k < len(ev.get('stages') or []):
+    if not 0 < k < len(ev.get('stages') or []) or opens_rally(ev, k):   # (SS1 after the shakedown: a fresh car)
         return False
     if carried(ev, k):
         return True
@@ -665,9 +704,12 @@ def with_pending(events, items):
             ev['entry'] = {'status': 'running', 'done': 0, 'totalMs': 0, 'car': it.get('car'), 'reason': ''}
         elif e and e.get('status') == 'running' and it['kind'] == 'stage' and it.get('no') == e.get('done', 0):
             e['done'] = e.get('done', 0) + 1
-            e['totalMs'] = (e.get('totalMs') or 0) + it['timeMs'] + it['penaltyMs']
+            if it['no'] >= shakedown_of(ev):        # (the shakedown's time: in no total)
+                e['totalMs'] = (e.get('totalMs') or 0) + it['timeMs'] + it['penaltyMs']
             if e['done'] >= len(ev['stages']):
                 e['status'] = 'finished'
+        elif e and it['kind'] in ('dnf', 'missed') and (it.get('no') or 0) < shakedown_of(ev):
+            e['done'] = max(1, e.get('done', 0))   # (retired on the shakedown: on to SS1)
         elif e and e.get('status') == 'running' and it['kind'] == 'dnf':
             e['status'], e['reason'] = 'dnf', it.get('reason') or 'retired'
     return events
@@ -893,7 +935,8 @@ def plan(ev, b, events=()):
             if restored(b, ev, done) is not None:
                 return 'restore', done
             return 'resume', p['done']
-        if state == 'this' and (ev.get('rules') or {}).get('retire'):
+        if state == 'this' and (done < shakedown_of(ev) or (ev.get('rules') or {}).get('retire')):
+            # (the shakedown too, whatever the rules say: it counts for nothing)
             # stages driven without the app watching: with the event's retirement rule they count as retired (the
             # slowest time + its minutes) and the entry goes on (from 0.1.5; leagueui sends them as missed)
             return 'missed', p['done']

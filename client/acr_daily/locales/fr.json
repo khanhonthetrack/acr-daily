@@ -4221,5 +4221,15 @@
  "Pick a key, or a button on your wheel or pad: a press on the stage hides them, another shows them again.": "Choisis une touche, ou un bouton de ton volant ou de ta manette : un appui en spéciale les masque, un autre les réaffiche.",
  "WHEEL / PAD": "VOLANT / MANETTE",
  "KEY": "TOUCHE",
- "%s is on %s, and the road has changed since your version of it: your time would be on the old road.\n\nUpdate it now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.": "%s se court sur %s, et la route a changé depuis ta version : ton temps serait sur l'ancienne route.\n\nMettre à jour maintenant ? TÉLÉCHARGEMENTS s'ouvre dans l'app ACR DAILY et montre l'avancement ; une fois en place, clique à nouveau sur ROULER."
+ "%s is on %s, and the road has changed since your version of it: your time would be on the old road.\n\nUpdate it now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.": "%s se court sur %s, et la route a changé depuis ta version : ton temps serait sur l'ancienne route.\n\nMettre à jour maintenant ? TÉLÉCHARGEMENTS s'ouvre dans l'app ACR DAILY et montre l'avancement ; une fois en place, clique à nouveau sur ROULER.",
+ "In progress · Shakedown": "En cours · Shakedown",
+ "SHAKEDOWN": "SHAKEDOWN",
+ "Shakedown": "Shakedown",
+ "%s: shakedown over (%s). It counts for nothing. Next: SS1 with a fresh car: click CONTINUE on the event.": "%s : shakedown terminé (%s). Il ne compte pas. Ensuite : SS1 avec une voiture neuve : clique sur CONTINUER sur l'épreuve.",
+ "%s: shakedown done in %s. It counts for nothing. Next: SS1 %s with a fresh car: click CONTINUE on the event.": "%s : shakedown bouclé en %s. Il ne compte pas. Ensuite : SS1 %s avec une voiture neuve : clique sur CONTINUER sur l'épreuve.",
+ "Shakedown next · closes in %s": "Prochaine : shakedown · ferme dans %s",
+ "The shakedown was driven without ACR Daily watching. It counts for nothing: SS1 is next.": "Le shakedown a été couru sans qu'ACR Daily le suive. Il ne compte pas : SS1 ensuite.",
+ "Shakedown over": "Shakedown terminé",
+ "the shakedown was driven without ACR Daily watching": "le shakedown a été couru sans qu'ACR Daily le suive",
+ "%s · Shakedown LIVE": "%s · Shakedown EN DIRECT"
 }

@@ -4221,5 +4221,15 @@
  "Pick a key, or a button on your wheel or pad: a press on the stage hides them, another shows them again.": "Escolha uma tecla, ou um botão do volante ou controle: um toque na especial os esconde, outro os mostra de novo.",
  "WHEEL / PAD": "VOLANTE / CONTROLE",
  "KEY": "TECLA",
- "%s is on %s, and the road has changed since your version of it: your time would be on the old road.\n\nUpdate it now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.": "%s é em %s, e a estrada mudou desde a tua versão: o teu tempo seria na estrada antiga.\n\nAtualizar agora? DOWNLOADS abre na app ACR DAILY e mostra o progresso; quando estiver pronto, clica de novo em PILOTAR."
+ "%s is on %s, and the road has changed since your version of it: your time would be on the old road.\n\nUpdate it now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.": "%s é em %s, e a estrada mudou desde a tua versão: o teu tempo seria na estrada antiga.\n\nAtualizar agora? DOWNLOADS abre na app ACR DAILY e mostra o progresso; quando estiver pronto, clica de novo em PILOTAR.",
+ "In progress · Shakedown": "Em andamento · Shakedown",
+ "SHAKEDOWN": "SHAKEDOWN",
+ "Shakedown": "Shakedown",
+ "%s: shakedown over (%s). It counts for nothing. Next: SS1 with a fresh car: click CONTINUE on the event.": "%s: shakedown encerrado (%s). Não conta para nada. Próxima: SS1 com um carro novo: clique em CONTINUAR no evento.",
+ "%s: shakedown done in %s. It counts for nothing. Next: SS1 %s with a fresh car: click CONTINUE on the event.": "%s: shakedown feito em %s. Não conta para nada. Próxima: SS1 %s com um carro novo: clique em CONTINUAR no evento.",
+ "Shakedown next · closes in %s": "Próxima: shakedown · fecha em %s",
+ "The shakedown was driven without ACR Daily watching. It counts for nothing: SS1 is next.": "O shakedown foi corrido sem o ACR Daily acompanhar. Não conta para nada: a próxima é a SS1.",
+ "Shakedown over": "Shakedown encerrado",
+ "the shakedown was driven without ACR Daily watching": "o shakedown foi corrido sem o ACR Daily acompanhar",
+ "%s · Shakedown LIVE": "%s · Shakedown AO VIVO"
 }
