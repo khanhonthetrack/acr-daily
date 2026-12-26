@@ -4272,5 +4272,17 @@
  "Skip the shakedown of %s?\n\nSS1 is next, whenever you want. You can't come back to the shakedown.": "Kihagyod a shakedownt? (%s)\n\nAz SS1 következik, amikor csak akarod. A shakedownhoz nem térhetsz vissza.",
  "Skipping the shakedown of %s...": "Shakedown kihagyása: %s...",
  "%s: shakedown done in %s. Its time and damage count for nothing. Next: SS1 %s. Click CONTINUE on the event.": "%s: shakedown teljesítve, idő: %s. Az ideje és a sérülései nem számítanak. Következik: SS1 %s. Kattints a FOLYTATÁS gombra az eseménynél.",
- "Shakedown of %s not skipped: %s": "%s: a shakedown nem lett kihagyva: %s"
+ "Shakedown of %s not skipped: %s": "%s: a shakedown nem lett kihagyva: %s",
+ "FIND MODS ON THIS PC": "MODOK KERESÉSE EZEN A GÉPEN",
+ "LOOK IN A FOLDER…": "KERESÉS EGY MAPPÁBAN…",
+ "Where to look for mods": "Hol keressük a modokat",
+ "in a folder the game loads nothing from": "olyan mappában, ahonnan a játék semmit sem tölt be",
+ "in another copy of the game": "a játék egy másik példányában",
+ "in Vortex": "a Vortexben",
+ "a car": "egy autó",
+ "ON THIS PC, NOT IN YOUR GAME": "EZEN A GÉPEN, DE NINCS A JÁTÉKBAN",
+ "IN YOUR GAME": "A JÁTÉKODBAN",
+ "Nothing found. Is a mod somewhere else? Use LOOK IN A FOLDER, or drop it in the box above.": "Nincs találat. Máshol van a mod? Használd a KERESÉS EGY MAPPÁBAN gombot, vagy húzd a fenti mezőbe.",
+ "Switched off in ACR Launcher, switch them on there: %s": "Kikapcsolva az ACR Launcherben, ott kapcsold be: %s",
+ "Looking in %s": "Keresés itt: %s"
 }

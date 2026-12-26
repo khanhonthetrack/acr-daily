@@ -4272,5 +4272,17 @@
  "Skip the shakedown of %s?\n\nSS1 is next, whenever you want. You can't come back to the shakedown.": "跳过 %s 的试车赛段？\n\n接下来是 SS1，随时可以开始。跳过后无法再回到试车赛段。",
  "Skipping the shakedown of %s...": "正在跳过 %s 的试车赛段...",
  "%s: shakedown done in %s. Its time and damage count for nothing. Next: SS1 %s. Click CONTINUE on the event.": "%s：试车赛段用时 %s。用时和损伤均不计。下一个：SS1 %s。在赛事上点击“继续”。",
- "Shakedown of %s not skipped: %s": "未能跳过 %s 的试车赛段：%s"
+ "Shakedown of %s not skipped: %s": "未能跳过 %s 的试车赛段：%s",
+ "FIND MODS ON THIS PC": "查找此电脑上的模组",
+ "LOOK IN A FOLDER…": "在文件夹中查找…",
+ "Where to look for mods": "在哪里查找模组",
+ "in a folder the game loads nothing from": "在游戏不会加载的文件夹中",
+ "in another copy of the game": "在游戏的另一份副本中",
+ "in Vortex": "在 Vortex 中",
+ "a car": "一辆车",
+ "ON THIS PC, NOT IN YOUR GAME": "在此电脑上，但不在游戏中",
+ "IN YOUR GAME": "在你的游戏中",
+ "Nothing found. Is a mod somewhere else? Use LOOK IN A FOLDER, or drop it in the box above.": "什么也没找到。模组在别处吗？请使用“在文件夹中查找”，或将其拖到上方的框中。",
+ "Switched off in ACR Launcher, switch them on there: %s": "已在 ACR Launcher 中关闭，请在那里开启：%s",
+ "Looking in %s": "正在查找 %s"
 }
