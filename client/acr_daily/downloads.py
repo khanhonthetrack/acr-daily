@@ -35,6 +35,7 @@ ACC, GOOD, BAD, WAIT = '#E30613', '#30D158', '#FF6961', '#FFD60A'
 # (the user, 22 Dec 2026: "for launcher, move commentary tab between licences and my mods"; it opens on the first)
 TABS = (('tracks', _('TRACKS')), ('cars', _('CARS')), ('liveries', _('LIVERIES')), ('setups', _('SETUPS')),
         ('lic', _('LICENCES')), ('comm', _('COMMENTARY')), ('mods', _('MY MODS')))
+ITEM_TABS = ('tracks', 'cars')
 SIZE = (900, 720)
 TICK_MS = 400
 LV_PAGE = 30                    # liveries shown at a time (SHOW MORE)
@@ -72,7 +73,7 @@ class Downloads:
     # ---- what there is
     def item(self, ident):
         a = self.app
-        return next((x for cat in ('tracks', 'cars') for x in a._items(cat) if str(x['id']) == ident), None)
+        return next((x for cat in ITEM_TABS for x in a._items(cat) if str(x['id']) == ident), None)
 
     def livery(self, ident):
         return next((x for x in (self.app.liveries_data or {}).get('liveries') or [] if str(x['id']) == ident), None)
@@ -177,11 +178,31 @@ class Downloads:
                         'words': _('Installed, but not in the game yet.') + '  ' + (
                             miss or _('Close Assetto Corsa Rally: ACR Daily then adds it to the game.'))}
             dot, why = self.mods.health.get(str(i)) or ('good', '')
+            words = '  ·  '.join(x for x in (words, self._to_drive(it)) if x)
             fix = dot == 'bad' and bool(man) and not it.get('install')
             return {'state': 'ready', 'words': why or words, 'remove': True, 'dot': dot, 'button': _('REPAIR') if fix else None,
                     'repair': fix}
+        if label:
+            words = '  ·  '.join(x for x in (words, self._to_drive(it, here=False)) if x)
         return {'state': {'installed': 'ready', 'update': 'update'}.get(st, 'none' if label else 'no'), 'words': words, 'button': label,
                 'remove': st == 'update' and not it.get('install')}      # (older items it takes the place of go this way too)
+
+    @staticmethod
+    def _to_drive(it, here=True):
+        """A mod I sent in that isn't up yet: what I have to do with it now. ('' for any other)"""
+        from . import drivermods
+        t = drivermods.test(it)
+        if not t:
+            return ''
+        if t.get('ready'):
+            return _('With the admin now, who looks at it before it goes up.')
+        if it.get('kind') == 'car':
+            return _('Now drive it: one clean run in it on any stage, start to finish with no resets. Then it goes to the admin.') if here \
+                else _('Install it and do one clean run in it, before it goes to the admin.')
+        if not here:
+            return n_('Install it and drive its %d stage once, before it goes to the admin.',
+                      'Install it and drive each of its %d stages once, before it goes to the admin.', t['total']) % t['total']
+        return _('Now drive every stage in it once, start to finish with no resets.') + ' ' + drivermods.progress(t)
 
     def _livery(self, ident):
         from . import liveries
@@ -472,7 +493,10 @@ class Downloads:
             rep = ((self.app._community_man or {}).get(x['id']) or {}).get('replaces') or {}
             if rep.get('swap') and taken & {str(i) for i in rep.get('items') or ()}:
                 continue
-            if not x.get('install') and self.app._community_status(x) in ('install', 'update') and self.status(key)['button']:
+            st = self.app._community_status(x)
+            if x.get('mod') and st == 'install':             # (a driver's mod: picked one by one, never all of them at once)
+                continue
+            if not x.get('install') and st in ('install', 'update') and self.status(key)['button']:
                 out.append(key)
                 taken.add(key[1])
         return out
@@ -650,7 +674,7 @@ class Downloads:
         from . import commentator
         n = sum(1 for c in commentator.packs.manifest() if commentator.packs.state(c)['state'] == 'update')
         a = self.app
-        for cat in ('tracks', 'cars'):
+        for cat in ITEM_TABS:
             n += sum(1 for x in a._items(cat) if a._community_status(x) == 'update')
         return n
 
@@ -871,7 +895,8 @@ class DownloadsPage:
         else:
             one = tk.Frame(self.head, bg=BG)
             one.pack(fill='x')
-            if tab in ('tracks', 'cars'):
+            if tab in ITEM_TABS:
+                self.L._button(one, _('SHARE YOUR MOD'), self._share, size=10).pack(side='right', padx=(8, 0))
                 self.every = self.L._button(one, _('INSTALL ALL'), lambda: self._press_all(tab))
                 from .modsui import DropZone
                 self.zone = DropZone(self, self.head, small=True)
@@ -884,6 +909,11 @@ class DownloadsPage:
                                                  self._refilter)
         self._shown = None
         self.draw()
+
+    def _share(self):
+        """The website's form to send in a mod of one's own (server src/modspage.js): seen and rated by all, here once it is up."""
+        import webbrowser
+        webbrowser.open(self.app.api.site + '/mods#send')
 
     def pick_mod(self):
         """A mod's file picked, for who doesn't drop it."""
@@ -1027,10 +1057,15 @@ class DownloadsPage:
             from . import i18n                           # (the game in Japanese: first for who reads it, else last)
             ks.insert(0 if i18n.lang() == 'ja' else len(ks), ('lang', 'ja'))
             return ks, 0
-        if self.tab == 'tracks':
-            return [self._track_key(x) for x in self._tracks() if trackfilter.match(x, self.filter, self._track_status(x))], 0
-        if self.tab == 'cars':
-            return [('item', str(x['id'])) for x in a._items('cars')], 0
+        if self.tab in ITEM_TABS:
+            # (the catalogue's own, then the drivers' mods: mine that aren't up yet, the ones in the game, then the best rated, a page at a time)
+            shown = [x for x in self._tracks() if trackfilter.match(x, self.filter, self._track_status(x))] if self.tab == 'tracks' \
+                else list(a._items('cars'))
+            mods = [x for x in shown if x.get('mod')]
+            mods.sort(key=lambda x: (not x['mod'].get('test'), a._community_status(x) not in ('installed', 'update', 'off'), -float(x['mod'].get('stars') or 0),
+                                     -int(x['mod'].get('votes') or 0)))
+            more, mods = max(0, len(mods) - self.upto), mods[:self.upto]
+            return [self._track_key(x) for x in [x for x in shown if not x.get('mod')] + mods], more
         if self.tab == 'lic':
             return [('lic', x['id']) for x in (a.licences.data or {}).get('licences') or []], 0
         want = self.find.strip().lower().split()
@@ -1119,7 +1154,9 @@ class DownloadsPage:
             by, what = x.get('author') or '', x.get('subtitle') or ''
             if by and what.startswith(by):                   # ('Oxmod · 2.7 km · gravel': whose it is, said once)
                 what = what[len(by):].lstrip(' ·')
-            return '  ·  '.join(w for w in (_('by %s') % by if by else '', what) if w)
+            mod = x.get('mod') or {}
+            from . import liveries
+            return '  ·  '.join(w for w in (_('by %s') % by if by else '', what, liveries.stars_text(mod) if mod else '') if w)
         if kind == 'livery':
             x = self.d.livery(ident) or {}
             from . import liveries
@@ -1168,8 +1205,21 @@ class DownloadsPage:
         tk.Label(mid, text=self.d.name(key), bg=PANEL, fg=WHITE, font=(self.cond, 13), anchor='w').pack(fill='x')
         about = ' '.join(self._about(key).split())
         if about:
-            tk.Label(mid, text=about, bg=PANEL, fg=FG2, font=(self.font, 9), anchor='w', justify='left',
-                     wraplength=round(540 * self.k)).pack(fill='x')
+            r['about'] = tk.Label(mid, text=about, bg=PANEL, fg=FG2, font=(self.font, 9), anchor='w', justify='left',
+                                  wraplength=round(540 * self.k))
+            r['about'].pack(fill='x')
+        mod = self.d.item(key[1]) if key[0] == 'item' else None
+        if (mod or {}).get('mod'):                           # (a driver's mod: its stars given, what others say of it)
+            acts = tk.Frame(mid, bg=PANEL)
+            acts.pack(fill='x')
+            own = bool(mod['mod'].get('test'))               # (mine, not up yet: nothing to rate; where it stands, on the site)
+            if own:
+                tk.Label(acts, text=_('ONLY YOU SEE THIS ONE'), bg=PANEL, fg=WAIT, font=(self.font, 9, 'bold')).pack(side='left', padx=(0, 16))
+            for words, fn in ((_('YOUR MODS'), self.app.mod_page),) if own else (
+                    (_('RATE'), self.app.mod_rate), (_('REVIEWS AND PROBLEMS'), self.app.mod_page)):
+                w = tk.Label(acts, text=words + '  ›', bg=PANEL, fg=SOFT, font=(self.font, 9, 'bold'), cursor='hand2')
+                w.pack(side='left', padx=(0, 16))
+                w.bind('<Button-1>', lambda _e, fn=fn: fn(self.d.item(key[1]) or mod))
         said = tk.Frame(mid, bg=PANEL)
         said.pack(fill='x')
         by = self._credits(key)
@@ -1264,6 +1314,8 @@ class DownloadsPage:
                 r['dot'].pack_forget()
         if st['button']:
             r['go'].configure(text=st['button'])
+        if r.get('about') is not None and key[0] == 'item' and (self.d.item(key[1]) or {}).get('mod'):
+            r['about'].configure(text=' '.join(self._about(key).split()))        # (its stars, once one more is given)
         for w, on in ((r['go'], bool(st['button'])), (r['stop'], st['stop']), (r['out'], st['remove'])):
             if on and not w.winfo_manager():
                 w.pack(side='right', padx=(8, 0))
@@ -1333,7 +1385,7 @@ class DownloadsPage:
         n = 0
         for kind, ident in ([self.d.now] if self.d.now else []) + self.d.waiting + self.d.queue:
             if kind == 'item':
-                n += any(str(x['id']) == ident for x in self.app._items(tab)) if tab in ('tracks', 'cars') else 0
+                n += any(str(x['id']) == ident for x in self.app._items(tab)) if tab in ITEM_TABS else 0
             else:
                 n += {'comm': 'comm', 'livery': 'liveries', 'lic': 'lic', 'school': 'tracks', 'lang': 'comm'}[kind] == tab
         return n

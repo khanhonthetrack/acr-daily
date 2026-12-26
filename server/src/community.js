@@ -1,5 +1,6 @@
 import { t, registerData, langTag } from './i18n.js';
 import { countryName } from './countries.js';
+import { liveMods, modOfStage } from './modset.js';
 
 // Community content: what the app's COMMUNITY page lists and installs into the game (client acr_daily/community.py).
 // Two categories, tracks and cars. Every item says who made it (`author`) and everyone it owes (`credits`: its makers,
@@ -32,13 +33,16 @@ import { countryName } from './countries.js';
 // which join the game's own for routes; like London's, they never enter the dailies' pool on their own.
 // `off`: taken off the list for now (no app is offered it), but still known by its stages (their names, old results).
 //
+// The drivers' own mods (src/mods.js, /mods) join the list as items `mod-<id>` (src/modset.js has them), with `mod: {...}`
+// (their stars, who sent them).
+//
 // API: GET /api/community -> {categories: [{id, name, items: [...]}]}
 
 const REPO = 'https://github.com/khanhonthetrack/acr-daily';
 // the app's own photos as GitHub serves them (client/acr_daily/photos): an item's `image` there reaches every app, the
 // ones without the photo bundled too (photos.fetch), and costs the Worker nothing (embedded, the five banners of 14 Dec
 // 2026 took its bundle over the 3 MB a free plan allows)
-const PHOTOS_URL = 'https://raw.githubusercontent.com/khanhonthetrack/acr-daily/main/client/acr_daily/photos';
+export const PHOTOS_URL = 'https://raw.githubusercontent.com/khanhonthetrack/acr-daily/main/client/acr_daily/photos';
 
 // Sando Rally's Chile BioBio (sandorally.com/original-stages): its registration.json in the download names the rows.
 const SANDO_CHILE_BIOBIO = {
@@ -1367,7 +1371,7 @@ export function itemOfStage(stageId) {
   const id = String(stageId || '').toLowerCase();
   // (Tossa's demo and its full version share a stage id: the one on offer now)
   const has = ITEMS.filter((it) => (it.stages || []).some((s) => s.stageId.toLowerCase() === id));
-  return has.find((it) => !it.off) || has[0] || null;
+  return has.find((it) => !it.off) || has[0] || (modOfStage(stageId) || {}).item || null;   // (or a driver's mod's)
 }
 
 // Which country a track is in, for DOWNLOADS › TRACKS' filter (the user, 25 Dec 2026: "maybe add filters or sth to pick based
@@ -1416,7 +1420,7 @@ export const COMMUNITY_MENU_NAMES = Object.fromEntries(ITEMS.flatMap((it) => (it
  *  unknown); `tools` (the stage makers an item's `exporter` names) go with the items that need them. An item `off`
  *  goes to no app; one with `minRemixer` only to an app that can fetch that ACR Remixer (remixers: the versions its
  *  X-ACR-Remixers header names), test builds too: an older one fails with the item in the game (JAnVi's). */
-export function catalog(siteUrl = '', { test = false, app = null, remixers = null } = {}) {
+export function catalog(siteUrl = '', { test = false, app = null, remixers = null, mine = [] } = {}) {
   const newEnough = (it) => !it.minApp || test || (app != null && !olderThan(app, it.minApp));
   const remixerOk = (it) => !it.minRemixer || (Array.isArray(remixers) && remixers.includes(it.minRemixer));
   const out = {
@@ -1429,6 +1433,17 @@ export function catalog(siteUrl = '', { test = false, app = null, remixers = nul
           image: it.image && it.image.startsWith('/') ? siteUrl + it.image : it.image })),
     })),
   };
+  // the drivers' mods, after the catalogue's own: their picture and their file's link are this site's (its /go counts the
+  // download and sends on to the author's; without an https address of ours, in a test, the page only). mine: the ones the
+  // driver asking has sent, still to be driven or looked at, in place of the version of them that is up (mods.js testItems)
+  const mods = mine.concat(liveMods().filter((it) => !mine.some((x) => x.id === it.id))).filter(newEnough).map(({ minApp, ...it }) => {
+    const { car, place, live, earth, ...mod } = it.mod, zip = { ...it.package.zip };
+    if (zip.url && zip.url.startsWith('/')) { if (siteUrl.startsWith('https://')) zip.url = siteUrl + zip.url; else delete zip.url; }
+    return { ...it, image: it.image && siteUrl + it.image, package: { ...it.package, zip }, mod };
+  });
+  for (const [kind, id] of [['track', 'tracks'], ['car', 'cars']]) {
+    out.categories.find((c) => c.id === id).items.push(...mods.filter((it) => it.kind === kind));
+  }
   if (out.categories.some((c) => c.items.some((it) => it.exporter === STAGE_EXPORTER.id))) {
     out.tools = { [STAGE_EXPORTER.id]: STAGE_EXPORTER };           // (what an `exporter` item's INSTALL runs)
   }

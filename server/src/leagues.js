@@ -26,12 +26,13 @@
 // disqualify an entry, each with a reason everyone sees.
 
 import { N_ } from './i18n.js';
-import { CARS, carByName } from './cars.js';
+import { anyCar, CARS, carByName } from './cars.js';
 import { stageParts, SURFACE, WEATHER } from './conditions.js';
 import { menuName } from './stages.js';
 import { isRemixed } from './remixstages.js';
 import { checkPlace } from './realweather.js';
 import { COMMUNITY, itemOfStage } from './community.js';
+import { eventModCars, modCar, modOfStage, MODS_APP } from './modset.js';
 
 export const RALLIES = ['Alsace', 'Greece', 'Monte Carlo', 'Wales'];
 /** The locations a rally or championship event can be made in: the four above (the ranked series' weekly rotation and the
@@ -48,12 +49,19 @@ export const EVENT_RALLIES = [...RALLIES, 'Sweden'];
 // Balti Racing's Fafe and Ouninpohja and Lari Hoppula's Laukaa too (22 Dec 2026), under Portugal and Finland; Marcin
 // Steblej's Goworów and Spalona, under Poland (their calendars come with them: the stage builder's). generaljudas' four
 // Contour stages, under Contour Stages, and vbrdjgreg's Macinaggio - Centuri, under Giraglia 2006 (25 Dec 2026).
+// And the drivers' own mods (src/mods.js, /mods), stages and cars in one pool (the user, 24 Dec 2026: "The pool of modded
+// cars. Its only use for community time trials and the templates for organizers. Same do with tracks, they go to the pool
+// once approved"): what an organizer picks by hand, in the event form or in its spreadsheet template (src/eventsheet.js),
+// and the community time trials (src/timetrial.js setTtPrivate). A stage is under the place it was sent with; a car is an
+// event's one car (everyone needs the same mod, so never one of a class's cars). Nothing the site draws or
+// schedules by itself has one: siteCatalog (ranked, CAREER, official championships), rallyPool (cups' rounds), the dailies.
 export const COMMUNITY_EVENT_GROUPS = ['acrdaily', 'lousa', 'oxmod', 'palahi', 'neyte', 'crequy', 'janvi', 'balti', 'laukaa', 'tcacr', 'sknn', 'albert', 'contour', 'pftrack', 'acrmg'];
 /** The first app that asks for a community track before DRIVE on an event and knows all their Rally Weekends. */
 export const COMMUNITY_EVENTS_APP = '0.2.8';
 /** The COMMUNITY item an event's stage needs (stage id as the game spells it), or null: a stage of the game's own. */
 export function eventItemOf(stageId) {
   const it = stageId ? itemOfStage(stageId) : null;
+  if (it && it.mod) return modOfStage(stageId, true) ? it : null;
   return it && !it.off && !it.testOnly && COMMUNITY_EVENT_GROUPS.includes(it.group) ? it : null;
 }
 const verParts = (v) => String(v || '').split('.').map((x) => parseInt(x, 10) || 0);
@@ -72,7 +80,7 @@ export function eventAppOf(item) {
 export const COMMUNITY_EVENTS_NEWEST = COMMUNITY.flatMap((c) => c.items)
   // (whether one is `off` may change with the clock, which stands at 0 while a Worker starts: not looked at here)
   .filter((it) => it.kind === 'track' && !it.testOnly && COMMUNITY_EVENT_GROUPS.includes(it.group))
-  .map(eventAppOf).reduce((a, v) => (olderApp(a, v) ? v : a), COMMUNITY_EVENTS_APP);
+  .map(eventAppOf).concat(MODS_APP).reduce((a, v) => (olderApp(a, v) ? v : a), COMMUNITY_EVENTS_APP);
 /** The first app that can drive an event on these tracks (routes: routesRows'), or null when none is a COMMUNITY one. */
 export function communityAppFor(tracks, routes) {
   const want = new Set(tracks);
@@ -161,13 +169,18 @@ export const text = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u00
 
 // ------------------------------------------------------------------ what an event can be made of
 
+/** The same for what the site draws or schedules by itself (ranked, CAREER, the official championships): never a driver's
+ *  mod, whatever place it was sent with ("The pool" at the top). */
+export const siteCatalog = (routes, now = Date.now()) => ({ ...catalog(routes.filter((r) => !modOfStage(r.stage_id)), now), modCars: [] });
+
 /** The stages a league event can use (the routes with the game's stage id), the cars and classes, the weathers.
  *  routes: [{track, stage_id, length}]. */
 export function catalog(routes, now = Date.now()) {
   const byRally = new Map(EVENT_RALLIES.map((r) => [r, []]));
   const community = new Map();                     // place -> its community stages (COMMUNITY_EVENT_GROUPS)
   for (const r of routes) {
-    const { rally } = stageParts(r.track);
+    const mod = modOfStage(r.stage_id);           // (a driver's: under the place it was sent with, known before its track is)
+    const rally = mod ? mod.item.mod.place : stageParts(r.track).rally;
     const item = r.stage_id && !byRally.has(rally) && rally ? eventItemOf(r.stage_id) : null;
     if (item) {
       if (!community.has(rally)) community.set(rally, []);
@@ -196,6 +209,8 @@ export function catalog(routes, now = Date.now()) {
         return { name, surface: surfaces.length === 1 ? surfaces[0] : null, stages, community: true, minApp };
       })),
     cars: CARS.map((c) => ({ name: c.name, id: c.id, cls: c.cls, group: c.group })),
+    // (apart: the drivers' mods an event may be all in, its one car; nothing draws from these, no class has them)
+    modCars: eventModCars().map((c) => ({ name: c.name, id: c.id, cls: c.cls, group: c.group, requires: c.requires, minApp: c.minApp })),
     classes,
     weathers: Object.entries(WEATHER).map(([id, w]) => ({ id, label: w.label, game: w.game })),
     rules: { penalty: PENALTIES, levels: LEVELS, assists: ASSISTS, camera: CAMERAS, defaults: DEFAULT_RULES },
@@ -265,8 +280,9 @@ export function checkEvent(b, cat, now = Date.now(), opts = {}) {
   let car = null, carClass = null, carClasses = null, cars = null;
   const several = Array.isArray(b.carClasses) ? [...new Set(b.carClasses.map(String))] : [];
   if (b.car) {
-    const c = carByName(b.car);
+    const c = anyCar(b.car);
     if (!c) return { error: 'unknown car' };
+    if (modCar(b.car) && !eventModCars().includes(c)) return { error: `${c.name} can't be driven in events now` };
     car = c.name;
   } else if (Array.isArray(b.cars) && b.cars.length) {  // exact cars (#119): their classes follow from them
     const picked = [...new Set(b.cars.map(String))].map(carByName);
@@ -556,7 +572,7 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
     const totalMs = unpriced ? null : cells.reduce((a, x, k) => a + (x ? x.totalMs : d.pen[k]), 0) + d.over;
     return {
       steamId: e.steam_id, name: e.name || 'Driver', country: e.country || null, avatar: e.avatar || null, car: e.car,
-      cls: (carByName(e.car) || {}).cls || null, division: e.division || null,
+      cls: (anyCar(e.car) || {}).cls || null, division: e.division || null,
       status: st.status, reason: st.reason, done, driven: t.filter((x, k) => counted(x) && !off[k]).length, totalMs, stewardMs,
       penaltyMs: t.reduce((a, x, k) => a + (driven(x) && !off[k] ? x.penalty_ms : 0), 0), stages: cells,
       ...(cells.some((x) => x && x.retired) ? { retiredStages: cells.filter((x) => x && x.retired).length } : {}),
@@ -646,7 +662,7 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
  *  league's divisions (entries' `division`): positions, stage positions and gaps among them only. ->
  *  [{kind: 'class' | 'division', name, rows, stages}], in the order given (the same for every event of a season). */
 export function groupStandings(ev, entries, times, now, penalties, classes, divisions) {
-  const groups = [...(classes.length > 1 ? classes.map((name) => ({ kind: 'class', name, of: (e) => (carByName(e.car) || {}).cls === name })) : []),
+  const groups = [...(classes.length > 1 ? classes.map((name) => ({ kind: 'class', name, of: (e) => (anyCar(e.car) || {}).cls === name })) : []),
     ...divisions.map((name) => ({ kind: 'division', name, of: (e) => e.division === name }))];
   return groups.map((g) => ({ kind: g.kind, name: g.name, ...eventStandings(ev, entries.filter(g.of), times, now, penalties) }));
 }

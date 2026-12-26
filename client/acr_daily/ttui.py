@@ -326,7 +326,9 @@ class TimeTrialUI:
                                (private, 'muted'),
                                ('' if j else _('No route for this stage yet: check back later.'), 'muted'),
                                ('' if self.community_ready(ch.get('requires'), stage_id=ch.get('stageId')) else
-                                _('A community track: install it from COMMUNITY (one click), then DRIVE.'), 'good')],
+                                _('A community track: install it from COMMUNITY (one click), then DRIVE.'), 'good'),
+                               ('' if self.community_ready((ch.get('modCar') or {}).get('requires')) else
+                                _("Its car is a driver's mod: install it from DOWNLOADS (one click), then DRIVE."), 'good')],
                      'road': j.route.points if j else ch.get('route'),
                      # its board on the website (no timing sheet in the window from 0.1.6): a private one's on its page
                      'below': [[self._link(tile.cv, _('Best times ›'), lambda p=ch.get('page') or '/tt': self.open_page(p))]]})
@@ -472,6 +474,8 @@ class TimeTrialUI:
             return
         if self.community_missing(ch, 'TT%d' % slot):   # a community track not installed yet (communityui.py)
             return
+        if ch.get('modCar') and self.community_missing(ch['modCar'], 'TT%d' % slot):
+            return                                 # (its car is a driver's mod: drivermods.py)
         ends = ch.get('endsAt') or (self.tt_info or {}).get('endsAt')       # (a private stage: its own close)
         if ends and ends <= time.time() * 1000:
             messagebox.showinfo('ACR Daily', _('TT%d is over.') % slot if ch.get('private') else

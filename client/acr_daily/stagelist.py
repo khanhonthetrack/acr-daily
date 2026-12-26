@@ -121,6 +121,27 @@ OPEN = {'neyte': 'Stages by Neyte (overtake.gg).', 'crequy': 'Stage by Seby31 (o
         'pftrack': 'Stage by PF track creator (ko-fi.com/pftrackcreator).',
         # (25 Dec 2026: ACR Map Generator's stages, vbrdjgreg's Giraglia the first: none brings a calendar)
         'acrmg': 'Made with ACR Map Generator (github.com/icq4ever/ACRMapGenerator).'}
+
+
+def is_open(group):
+    """A set whose stages have their Rally Weekend from our list: OPEN's, and every driver's mod's (drivermods.py: whatever its
+    own tables say, its stages can be raced in rallies; a location with calendars of its own keeps them)."""
+    return group in OPEN or _drivers(group)
+
+
+def _drivers(group):
+    """A driver's mod's set (stageswitch.learn)."""
+    from . import stageswitch
+    return str(group or '').startswith(stageswitch.MOD)
+
+
+def open_text(group, other=None):
+    """Its calendars' text in the game: who made the stages."""
+    from . import stageswitch
+    by = stageswitch.mod_author(group)
+    return OPEN.get(group) or ('Stages by %s.' % by if by else other)
+
+
 # The list Albert Palahí's own installer adds beside his stages (one of a fixed set, by which of them it found): every row of
 # it is in the stages' own containers, and after a stage is taken out here it still names it, a stage the game hasn't.
 MENU = re.compile(r'^tramosmenu_\d+_P$', re.I)
@@ -354,6 +375,8 @@ def _launcher_tables(game):
 
 
 def _carrying(game):
+    from . import stageswitch
+    stageswitch.learn(game)                              # (group_of, for each of them: whose it is)
     out = []
     for d in _folders(game):
         try:
@@ -381,6 +404,8 @@ def _carrying(game):
 def own_db(game):
     """The containers in the game (not parked) with a stage list of their own beside the game's (OWN_TRACKS), of OPEN's
     sets: [path without extension]."""
+    from . import stageswitch
+    stageswitch.learn(game)
     out = []
     for d in _folders(game):
         try:
@@ -404,7 +429,7 @@ def own_db(game):
 def _own_group(stem):
     from . import stageswitch
     g = stageswitch._group_of(os.path.basename(stem) + '.utoc')
-    return g if g in OPEN else None
+    return g if is_open(g) else None
 
 
 def _stock(game):
@@ -506,7 +531,7 @@ def wanted(game, found=None):
     found = carriers(game) if found is None else found
     mine = _listed(found)
     return len(sets(game, mine)) >= 2 or any(REMIXER.match(os.path.basename(s)) for s, _t in mine) or \
-        any(group_of(s) in OPEN for s, _t in found) or bool(own_db(game)) or bool(_launcher_tables(game)) or \
+        any(is_open(group_of(s)) for s, _t in found) or bool(own_db(game)) or bool(_launcher_tables(game)) or \
         remixer_above(found) and any(in_subfolder(game, s) for s, _t in mine)
 
 
@@ -514,7 +539,7 @@ def open_present(game, found=None):
     """An OPEN set is in the game: its stages are in the game's Rally Weekend only through our list, whatever the
     game's build (needed is False on a build the list can't be made for)."""
     found = carriers(game) if found is None else found
-    return any(group_of(s) in OPEN for s, _t in found) or bool(own_db(game))
+    return any(is_open(group_of(s)) for s, _t in found) or bool(own_db(game))
 
 
 def signature(game, found=None):
@@ -544,7 +569,7 @@ def signature(game, found=None):
         whole = sorted(remixed_in_game(game))            # (a remixed stage come or gone: made again)
         if whole:
             parts.append('remixed:' + ','.join(whole))
-    if any(group_of(s) in OPEN for s, _t in found):      # (a list made before OPEN, 14 Dec 2026: made again, with their
+    if any(is_open(group_of(s)) for s, _t in found):     # (a list made before OPEN, 14 Dec 2026: made again, with their
         parts.append('open:1')                           # Rally Weekend)
     return ';'.join(parts)
 
@@ -768,8 +793,9 @@ def merge(stock, theirs, converted=()):
     import needs its copy's imports to be the game's (the sets' rows name their pictures by path and their texts'
     string tables by key: none does so far; a copy read on its own can't name an import of another package of the
     game's, which reads back as /Engine/UnknownPackage). converted: the sets made for an older build (_convert): the
-    game's own rows stay the game's, a location's list with their stages added; ACR Launcher's (LAUNCHER_SET, the last)
-    likewise over the game's and every set's. -> (the table, {set: [rows it brought]}, [rows two sets both
+    game's own rows stay the game's, a location's list with their stages added; so for every driver's mod: nobody's mod
+    changes the game's own stages, which the dailies are driven on; ACR Launcher's (LAUNCHER_SET, the last) likewise over
+    the game's and every set's. -> (the table, {set: [rows it brought]}, [rows two sets both
     have, the later one's kept])."""
     base = {r['Name']: r for r in _rows(stock)}
     rows = _rows(stock)
@@ -782,7 +808,7 @@ def merge(stock, theirs, converted=()):
             if name in base and _same(r, base[name]):
                 continue                                 # (the game's own row, as it is)
             at = next((i for i, x in enumerate(rows) if x['Name'] == name), None)
-            if at is not None and (who == LAUNCHER_SET or name in base and who in converted):
+            if at is not None and (who == LAUNCHER_SET or name in base and (who in converted or _drivers(who))):
                 for prop in union:
                     both = _union(rows[at], r, prop)
                     have = next((p for p in rows[at].get('Value') or [] if p.get('Name') == prop), None)
@@ -868,7 +894,7 @@ def open_sets(tracks, brought):
     Rally Weekend: stagecalendars.TYPES added to their RaceEventTypes, the ones they have kept (none: every mode, as the
     game's own rows, left so). -> ({location row: [its stages' variant rows]}, {location row: the set})."""
     from . import stagecalendars as sc
-    whose = {n: who for who in OPEN for n in brought.get(who, ())}
+    whose = {n: who for who in brought if is_open(who) for n in brought[who]}
     stages, owner = {}, {}
     for row in _rows(tracks):
         if row['Name'] not in whose:
@@ -928,7 +954,7 @@ def open_calendars(calendars, stages, owner=None, places=None):
                 key += 'X'                               # (another location's calendars have its letters)
             try:
                 sc.add_calendars(calendars, {place: variants}, {place: names.get(place) or place}, {place: key},
-                                 text=OPEN.get((owner or {}).get(place), sc.TEXT))
+                                 text=open_text((owner or {}).get(place), sc.TEXT))
             except sc.CalendarError as e:
                 raise ListError('build', str(e))
         if re.fullmatch(r'[A-Za-z]+', key):
@@ -1160,7 +1186,7 @@ def build(game, tool=None, run=None, tell=None):
                     mine[k], old = theirs_of(root, table, 'c%d-%d' % (i, k), bases[k])
                     if old:
                         converted.add(who)
-                    bad = _foreign(bases[k], mine[k], who in NEW_ONLY or old or who == LAUNCHER_SET)
+                    bad = _foreign(bases[k], mine[k], who in NEW_ONLY or _drivers(who) or old or who == LAUNCHER_SET)
                     if bad:
                         raise ListError('build', "%s's %s refers to other packages" % (bad, table.rsplit('/', 1)[-1]))
                 lv = TABLES.index(LEVELS)

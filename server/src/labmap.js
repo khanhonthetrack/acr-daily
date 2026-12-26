@@ -9,18 +9,21 @@
 import { stageParts } from './conditions.js';
 import { FAVICON } from './logo.js';
 import { GEO_FITS } from './geofits.js';
+import { modEarths } from './modset.js';
 import { TM_JS } from './tmtext.js';
 import { GLIDE_JS } from './glide.js';
 import { I18N_JS, langTag, t, tq, ts } from './i18n.js';
 
 // The stages whose name in the game isn't the one people read ("Goworów Goworów", "World: Portugal Full"): {track: "Poland
 // Goworów"}. The game's stays the key.
-const NAMES = Object.fromEntries(Object.keys(GEO_FITS).map((track) => {
+const namesOf = (fits) => Object.fromEntries(Object.keys(fits).map((track) => {
   const p = stageParts(track);
   return [track, [p.rally, p.stageName].filter(Boolean).join(' ')];
 }).filter(([track, name]) => name && name !== track));
 
 export function labMapPage() {
+  // (the drivers' stages too, where their senders have placed them: src/modmap.js)
+  const fits = { ...GEO_FITS, ...Object.fromEntries(Object.entries(modEarths()).map(([track, [lat, lon, rotDeg, scale]]) => [track, { lat, lon, rotDeg, scale, mirror: 'x', ok: true }])) };
   return `<!doctype html>
 <html lang="${langTag()}">
 <head>
@@ -81,8 +84,8 @@ ${I18N_JS()}
 document.getElementById('back').onclick=function(e){
   try{if(document.referrer&&new URL(document.referrer).origin===location.origin&&history.length>1){e.preventDefault();history.back()}}catch(_){}
 };
-var FITS=${JSON.stringify(GEO_FITS)};
-var NAMES=${JSON.stringify(NAMES)};
+var FITS=${JSON.stringify(fits)};
+var NAMES=${JSON.stringify(namesOf(fits))};
 function nameOf(t){return NAMES[t]||t}
 var PAL=['#5BA8FF','#FF7AB6','#4CD6C0','#FF9F43','#B48CFF','#7BE07B','#FFD60A','#3DD5F3','#F2A0FF','#C8E06B'];
 // a colour each (by Steam id, the next free one on a clash); one bought in the shop (chosen: {steamId: colour}) first

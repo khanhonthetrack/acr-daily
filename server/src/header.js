@@ -26,7 +26,7 @@ const BURGER = '<svg class="hic" viewBox="0 0 24 24" aria-hidden="true"><path d=
 
 // the parts' colours: the game's modes (client tabsui.py TABS, NAV_COLOUR); COMMUNITY's green; Ranking red, Teams turquoise
 const C = { daily: '#F4F4F5', tt: '#BF5AF2', leagues: '#5BA8FF', '1v1': '#FF9F43', cups: '#FFD60A', comm: '#30D158',
-  liveries: '#30D158', ranking: '#FF453A', teams: '#40E0D0', discord: '#8C9EFF',
+  liveries: '#30D158', mods: '#FF9F0A', ranking: '#FF453A', teams: '#40E0D0', discord: '#8C9EFF',
   donate: '#FFDD00', career: '#FF4655', licences: '#FF8A3D' };
 
 /** The header's HTML (with HEADER_FIT and its script after it). opts.me: fetch /api/me here (the page doesn't). */
@@ -61,6 +61,8 @@ ${group('career', t('Career'), C.career, [
 ${group('comm', t('Community'), C.comm, [
     item('ranking', '/ranking', t('Ranking'), t('Driver rating and world rank'), C.ranking),
     item('teams', '/teams', t('Teams'), t('Teams and their drivers'), C.teams),
+    // MODS: the drivers' own stages and cars (the user, 24 Dec 2026; src/modspage.js)
+    item('mods', '/mods', t('Mods'), t('Stages and cars made by the drivers'), C.mods),
     item('liveries', '/liveries', t('Liveries'), t('Painted by the drivers, ready for your car'), C.liveries),
     hasDiscord(env) ? item('discord', '/discord', 'Discord', t('Chat, ideas and live timing'), C.discord, true) : '',
     // DONATE (the user, 27 Nov 2026; src/donatepage.js)
@@ -117,7 +119,7 @@ var headerMe=(function(){var h=document.querySelector('header.site'),LP=h&&h.que
     // the part this page is in, from its address (a page can say otherwise: navOn)
     var p=location.pathname;
     navOn(p==='/'||/^\\/stage\\//.test(p)?'daily':/^\\/tt$/.test(p)?'tt':/^\\/(leagues|rallies|l\\/|e\\/|join\\/)/.test(p)?'leagues':
-      /^\\/1v1/.test(p)?'1v1':/^\\/cups?(\\/|$)/.test(p)?'cups':/^\\/wrs/.test(p)?'wrs':/^\\/ranked/.test(p)?'ranked':/^\\/career/.test(p)?'roadtopro':/^\\/licences/.test(p)?'licences':/^\\/liveries/.test(p)?'liveries':/^\\/(ranking|d\\/)/.test(p)?'ranking':
+      /^\\/1v1/.test(p)?'1v1':/^\\/cups?(\\/|$)/.test(p)?'cups':/^\\/wrs/.test(p)?'wrs':/^\\/ranked/.test(p)?'ranked':/^\\/career/.test(p)?'roadtopro':/^\\/licences/.test(p)?'licences':/^\\/liveries/.test(p)?'liveries':/^\\/mods/.test(p)?'mods':/^\\/(ranking|d\\/)/.test(p)?'ranking':
       /^\\/(teams|t\\/)/.test(p)?'teams':/^\\/inbox/.test(p)?'inbox':/^\\/donate/.test(p)?'donate':/^\\/guide/.test(p)?'guide':'')}
   // me: /api/me's answer (signed out: null or {signedIn: false})
   return function(me){var a=document.getElementById('acct');if(!h||!a)return;var inn=!!(me&&me.signedIn);

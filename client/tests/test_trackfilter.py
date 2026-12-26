@@ -81,7 +81,7 @@ class InstallAll(unittest.TestCase):
 class Page(unittest.TestCase):
     def page(self, st):
         p = downloads.DownloadsPage.__new__(downloads.DownloadsPage)
-        p.tab, p.filter = 'tracks', st
+        p.tab, p.filter, p.upto = 'tracks', st, downloads.LV_PAGE
         p.app = NS(_items=lambda tab: ITEMS, _community_status=status)
         p.d = NS(status=lambda key: {'state': 'none'})
         return p

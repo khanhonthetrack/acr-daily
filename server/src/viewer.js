@@ -3,7 +3,7 @@
 // Chart colours: this run = blue, comparison = orange (validated on the #141418 panel).
 
 import { FAVICON, logoSvg } from './logo.js';
-import { EARTH_JS } from './earth.js';
+import { earthJs } from './earth.js';
 import { I18N_JS, LANG_CSS, langPicker, langTag, t, tq, tqp } from './i18n.js';
 
 export function viewerPage(id) {
@@ -79,7 +79,7 @@ ${LANG_CSS}
 <script>
 ${I18N_JS()}
 (function(){
-  ${EARTH_JS}
+  ${earthJs()}
   var RUN_ID = ${Number(id)};
   var $ = function(id){return document.getElementById(id)};
   function el(tag, attrs, text){var e=document.createElement(tag);for(var k in attrs||{})e.setAttribute(k,attrs[k]);if(text!=null)e.textContent=text;return e}

@@ -23,7 +23,7 @@
 //   GET  /c/:id/logo                    the logo
 // Registering, pairing, the queues and the standings: /api/liverallies/cu<id>/<starts>/... (src/liverallies.js).
 
-import { carByName } from './cars.js';
+import { anyCar } from './cars.js';
 import { stageParts } from './conditions.js';
 import { menuName } from './stages.js';
 import { LIMITS, newCode, normCode, showCode, sniffImage, text } from './leagues.js';
@@ -420,7 +420,7 @@ export async function customApi(req, env, path, url, me, sameOrigin, now = Date.
         .bind(x.key, x.starts).first();
       if (!ups.n) continue;                            // (drivers in: their cars and their crews stay what they signed up for)
       const carNow = sp.value.car || null;
-      const clsNow = (sp.value.car ? [(carByName(sp.value.car) || {}).cls] : sp.value.car_classes || [sp.value.car_class]).join('|');
+      const clsNow = (sp.value.car ? [(anyCar(sp.value.car) || {}).cls] : sp.value.car_classes || [sp.value.car_class]).join('|');
       if (carNow !== s.car || clsNow !== classesOf(s).join('|')) return err('drivers have registered: the car stays as it is', 409);
       if (v.crew !== (s.crew ? 1 : 0)) return err('drivers have registered: solo or crews stays as it is', 409);
       if (v.maxDrivers < ups.n) return err(`${ups.n} have registered already`, 409);

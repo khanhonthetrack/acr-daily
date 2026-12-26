@@ -1043,6 +1043,8 @@ class LeaguesUI:
         for st in needs.values():
             if self.community_missing(st, ev['name']):
                 return
+        if car.get('requires') and self.community_missing(car, ev['name']):
+            return                                         # (its car is a driver's mod: drivermods.py)
         run = self.league_run
         if any(d.get('judge') and d['judge'].state == 'running' for d in self.dailies.values()) or self._tt_running() or \
                 (run and not run.get('over') and run['judge'].state == 'running'):

@@ -406,6 +406,7 @@ class Launcher:
     def _refresh_downloads(self):
         if self.dl is None or not self.on:
             return
+        self.app.look_mods()                                 # (one I sent in on the website a moment ago: communityui.py)
         self.dl.draw()
         self.app.root.after(DL_EVERY_MS, self._refresh_downloads)
 

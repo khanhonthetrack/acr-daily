@@ -284,6 +284,21 @@ class Private(Harness):
             a.tt_drive(3)
         self.assertEqual(said.call_args.args[1], 'TT3 is over.')
 
+    def test_a_driver_s_car_not_in_the_game_yet_is_asked_for_before_drive(self):
+        # (24 Dec 2026: community time trials in the drivers' cars; asked as a rally's car is, communityui.community_missing)
+        a = self.a
+        car = {'id': 'RallyGoat', 'name': 'Rally Goat', 'telemetry': 'Rally Goat', 'requires': 'mod-3'}
+        a._set_tt(week(private=[private(3, modCar=car)]), '')
+        a._tt_setup_and_launch, a._league_before_daily = mock.Mock(), mock.Mock(return_value=False)
+        a._drive_wait, a._waiting_text, a.league_run = None, lambda: None, None
+        asked = []
+        a.community_missing = lambda ch, what: asked.append((ch.get('requires'), what)) or 'telemetry' in ch
+        with mock.patch('acr_daily.ttui.saveslot.game_running', return_value=False), \
+                mock.patch('acr_daily.ttui.messagebox.askyesno') as ask, mock.patch('acr_daily.ttui.messagebox.showinfo') as info:
+            a.tt_drive(3)
+        self.assertEqual(asked[-1], ('mod-3', 'TT3'))
+        self.assertFalse(ask.called or info.called or a._tt_setup_and_launch.called)
+
     def test_its_run_sent_by_its_own_slot(self):
         self.assertEqual(ttui.parse_id(private(4)['id']), 4)
 

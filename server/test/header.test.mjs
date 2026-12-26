@@ -9,6 +9,7 @@ import { guidePage } from '../src/guidepage.js';
 import { statsPage } from '../src/statspage.js';
 import { leaguesPage } from '../src/leaguepages.js';
 import { liveriesPage } from '../src/liverypage.js';
+import { modsPage } from '../src/modspage.js';
 import { rankingPage } from '../src/driverpages.js';
 import { changelogPage } from '../src/changelogpage.js';
 import { inboxPage } from '../src/socialpages.js';
@@ -16,7 +17,7 @@ import { inboxPage } from '../src/socialpages.js';
 const ENV = { LATEST_VERSION: '1.0.0', DOWNLOAD_URL: 'https://x/{version}/a.exe', DISCORD_URL: 'https://discord.gg/x' };
 const PAGES = {
   home: () => sitePage(ENV), guide: () => guidePage(ENV), stats: () => statsPage('2026-11-15', 1, ENV), rallies: () => leaguesPage(ENV),
-  liveries: () => liveriesPage(ENV), ranking: () => rankingPage(ENV), changelog: () => changelogPage(ENV), inbox: () => inboxPage(ENV),
+  liveries: () => liveriesPage(ENV), mods: () => modsPage(ENV), ranking: () => rankingPage(ENV), changelog: () => changelogPage(ENV), inbox: () => inboxPage(ENV),
 };
 const hrefs = (h) => [...h.matchAll(/ data-k="([a-z0-9]+)"/g)].map((m) => m[1]);
 
@@ -25,10 +26,15 @@ test('every page has the one header, and no other', () => {
     const h = make();
     assert.equal((h.match(/<header\b/g) || []).length, 1, `${name}: one header`);
     assert.match(h, /<header class="site">/, name);
-    assert.deepEqual(hrefs(h), ['daily', 'tt', 'leagues', 'wrs', 'cups', 'ranked', 'custom', '1v1', 'roadtopro', 'licences', 'ranking', 'teams', 'liveries', 'discord', 'donate', 'guide', 'inbox'], name);
+    assert.deepEqual(hrefs(h), ['daily', 'tt', 'leagues', 'wrs', 'cups', 'ranked', 'custom', '1v1', 'roadtopro', 'licences', 'ranking', 'teams', 'mods', 'liveries', 'discord', 'donate', 'guide', 'inbox'], name);
     assert.match(h, /header\.site \.dd\{/, `${name}: the header's CSS`);
     assert.doesNotMatch(h, /class="hof|class="hnav"><a class="l home"/, `${name}: no old header`);
   }
+});
+
+test("a page's own script leaves the header's links alone", () => {
+  // (24 Dec 2026: the mods form hid everything with a data-k but its own, Dailies and Time trial with it)
+  for (const [name, make] of Object.entries(PAGES)) assert.doesNotMatch(make(), /querySelectorAll\(['"]\[data-k\]/, name);
 });
 
 test('the parts as the app names them; COMPETITIONS and COMMUNITY drop-downs; the right side', () => {
@@ -41,7 +47,7 @@ test('the parts as the app names them; COMPETITIONS and COMMUNITY drop-downs; th
   const career = h.slice(h.indexOf('data-g="career"'), h.indexOf('data-g="comm"'));
   assert.match(career, /href="\/career" data-k="roadtopro"[^]*Road to Pro[^]*href="\/licences" data-k="licences"/);
   const comm = h.slice(h.indexOf('data-g="comm"'));
-  for (const k of ['liveries', 'ranking', 'teams', 'discord', 'donate']) assert.match(comm, new RegExp(`data-k="${k}"`));
+  for (const k of ['mods', 'liveries', 'ranking', 'teams', 'discord', 'donate']) assert.match(comm, new RegExp(`data-k="${k}"`));
   assert.match(h, /aria-expanded="false" aria-haspopup="true">Competitions/);
   assert.match(h, /href="\/discord" data-k="discord"[^>]*target="_blank"/);
   assert.match(h, /href="\/guide" data-k="guide"/);

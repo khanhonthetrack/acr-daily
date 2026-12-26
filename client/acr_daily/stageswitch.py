@@ -13,9 +13,13 @@ closed (it keeps its files open). Stage Exporter's builds stay where they are, s
 is never made again for a switch; Sando's files are only renamed, never changed, and are back as they were before his
 manager is opened.
 
+A driver's mod (drivermods.py, 24 Dec 2026) is a set of its own whatever its containers are called (many come from the same
+kits as the sets below, under their names): learn() reads which are whose from the app's own record of what it put in.
+
 Stage Exporter wants no other stage mod in Paks while it makes a stage (it reads the folder as the game's own): the
 other sets are parked for that too (park_others).
 """
+import json
 import os
 import re
 
@@ -61,6 +65,8 @@ GROUPS = {'acrdaily': (('~mods',), ('zz_acrxs_',)), 'lousa': (('~mods',), ('zz_a
           # menu tables, the loading screens among them, and one of scenery)
           'acrmg': (('', '~mods'), ('zz_acrmg_', 'pakchunk99-giragliamenu', 'pakchunk99-publiccorse')),
           'wrcg': (('', '~mods'), ('pakchunk99-wrcg',)), 'sando': None}
+MOD = 'mod-'                                             # (a driver's mod's set: 'mod-12', its item's id)
+_mods = {'key': None, 'of': {}, 'by': {}}                # learn()'s: {container's name, lower case: its set}, {set: its author}
 _PACENOTE = re.compile(rb'DT_Pacenote([A-Za-z0-9_]{3,60})')
 _STOCK = re.compile(r'^(global|pakchunk\d+(optional)?-windows)\.', re.I)
 _LIST = b'DT_TracksVariants'                             # (a container that carries the game's stage list)
@@ -85,10 +91,50 @@ def _named(n):
     return base if _EXT.search(base) else None
 
 
+def learn(game):
+    """The drivers' mods in the game now, from the app's record of what it put into ~mods (read again when it has changed):
+    each a set of its own, its containers known by their whole names; one with stages is in GROUPS while it is in."""
+    from .community import INSTALLED, mods_dir
+    p = os.path.join(mods_dir(game), INSTALLED)
+    try:
+        st = os.stat(p)
+        key = (p, st.st_mtime_ns, st.st_size, st.st_ino)
+    except OSError:
+        key = (p,)
+    if key == _mods['key']:
+        return
+    try:
+        with open(p, encoding='utf-8') as f:
+            d = json.load(f)
+    except (OSError, ValueError):
+        d = {}
+    of, by, stages = {}, {}, set()
+    for k, r in (d.items() if isinstance(d, dict) else ()):
+        if not (isinstance(r, dict) and r.get('mod') and k.startswith(MOD)):
+            continue
+        about = r.get('about') or {}
+        of.update({str(n).rsplit('.', 1)[0].lower(): k for n in r.get('files') or ()})
+        by[k] = about.get('author') or about.get('name') or ''
+        if about.get('kind') == 'track':
+            stages.add(k)
+    _mods.update(of=of, by=by, key=key)
+    for g in [g for g in GROUPS if g.startswith(MOD) and g not in stages]:
+        GROUPS.pop(g, None)
+    for g in stages:
+        GROUPS[g] = (('~mods',), ())
+
+
+def mod_author(group):
+    """Who made a driver's mod's set, or '' (another set)."""
+    return _mods['by'].get(group, '')
+
+
 def _group_of(base):
-    """The group a file is by its name (the longest start that fits), or None."""
+    """The group a file is by its name (a driver's mod's: its whole name; else the longest start that fits), or None."""
     low, best = base.lower(), (0, None)
-    for g, spec in GROUPS.items():
+    if _EXT.sub('', low) in _mods['of']:
+        return _mods['of'][_EXT.sub('', low)]
+    for g, spec in list(GROUPS.items()):
         for p in (spec or ((), ()))[1]:
             if low.startswith(p) and len(p) > best[0]:
                 best = (len(p), g)
@@ -130,6 +176,9 @@ def _sando(game):
 
 def files(game, group):
     """The group's files: (shown, parked), full paths (parked: with OFF at the end)."""
+    learn(game)
+    if group not in GROUPS:                               # (a driver's mod taken out meanwhile)
+        return [], []
     if GROUPS[group] is None:
         found = _sando(game)
     else:
@@ -146,8 +195,9 @@ def files(game, group):
 
 def state(game):
     """{group: 'on' (in the game) or 'off' (parked only)} for the groups with any files."""
+    learn(game)
     out = {}
-    for g in GROUPS:
+    for g in list(GROUPS):
         shown, parked = files(game, g)
         if shown:
             out[g] = 'on'
@@ -161,7 +211,8 @@ def parked_packs(game, ids=()):
     shown ones: their index names each stage's pace notes)."""
     paks, out = os.path.join(game, 'acr', 'Content', 'Paks'), {}
     want = [(i, i.encode()) for i in ids if i]
-    for g in GROUPS:
+    learn(game)
+    for g in list(GROUPS):
         for p in files(game, g)[1]:
             if not p.lower().endswith('.utoc' + OFF):
                 continue

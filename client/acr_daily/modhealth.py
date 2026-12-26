@@ -44,11 +44,12 @@ def item(game, it, rec, build=None, switch=None, notes=None):
     return GOOD, ''
 
 
-def _ours(game):
+def _ours(game, ids=None):
     """The names (lower case, no extension) of the containers that have a row of their own elsewhere, or none: the app's, the
-    school's, ACR Remixer's."""
-    from . import school, stagecalendars, tcstage
-    out = {n.rsplit('.', 1)[0].lower() for v in community.installed(game).values() for n in v.get('files') or ()}
+    school's, ACR Remixer's. ids: the catalogue's: a driver's mod it has no more (drivermods.orphans) has its row here."""
+    from . import drivermods, school, stagecalendars, tcstage
+    lone = drivermods.orphans(game, ids) if ids is not None else {}
+    out = {n.rsplit('.', 1)[0].lower() for k, v in community.installed(game).items() if k not in lone for n in v.get('files') or ()}
     out |= {(v.get('registry') or {}).get('name', '').lower() for v in community.installed(game).values()}
     out |= {n.lower() for n in community.REGISTRY_NAMES} | {tcstage.REGISTRY.lower()}
     out |= {p['name'].lower() for p in stagecalendars.PACKS.values()}
@@ -67,7 +68,7 @@ def _is_ours(stem, ours):
 
 def containers(game, items=()):
     """The other mods' containers (not the catalogue's cars, items' carFiles and carSets: they have their row in CARS): {(folder, name without extension): {extension: its size}}, a parked one's as it is."""
-    ours, out = _ours(game) | {n.rsplit('.', 1)[0] for x in items for _, names in community.car_sets(x) for n in names}, {}
+    ours, out = _ours(game, {x.get('id') for x in items}) | {n.rsplit('.', 1)[0] for x in items for _, names in community.car_sets(x) for n in names}, {}
     paks = os.path.dirname(community.mods_dir(game))
     for d in (paks, community.mods_dir(game)):
         try:
@@ -124,9 +125,10 @@ def others(game, notes=None, items=()):
     'state', 'why', 'added'}] by name; added: the id MY MODS put it in under (it can take it out), else None. One added is
     one row, whatever number of containers it has. 'item': the catalogue's track it is (a .tcacr's stage, tcstage): its row is
     in TRACKS (modsui.scan)."""
-    from . import addmod, tcstage
+    from . import addmod, drivermods, tcstage
     notes = notes or stagelist.notes()
     here = dict(addmod.added(game), **tcstage.installed(game))   # (a .tcacr's stage: built here, one row as any other)
+    here.update(drivermods.orphans(game, {x.get('id') for x in items}))      # (a driver's mod taken off the site since)
     found = containers(game, items)
     owner = {}
     for ident, r in here.items():

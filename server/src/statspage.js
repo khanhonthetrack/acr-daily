@@ -3,7 +3,7 @@
 // Speed map colour: one-hue sequential ramp, dark (slow) -> ACR red (fast), on the black ground.
 
 import { FAVICON } from './logo.js';
-import { EARTH_JS } from './earth.js';
+import { earthJs } from './earth.js';
 import { TM_JS } from './tmtext.js';
 import { I18N_JS, LANG_CSS, langTag, t, tq, tqp } from './i18n.js';
 import { HEADER_CSS, siteHeader } from './header.js';
@@ -98,7 +98,7 @@ ${siteHeader(env, { me: true })}
 ${I18N_JS()}
 (function(){
   var DATE='${date}',SLOT=${Number(slot)};
-  ${EARTH_JS}
+  ${earthJs()}
   function $(id){return document.getElementById(id)}
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
   var NS='http://www.w3.org/2000/svg';

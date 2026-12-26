@@ -28,7 +28,8 @@ class Mods:
         _c().ui(self.app.root, fn, *a)
 
     def _items(self):
-        return [x for cat in ('tracks', 'cars') for x in self.app._items(cat)]
+        from .communityui import ITEM_CATS
+        return [x for cat in ITEM_CATS for x in self.app._items(cat)]
 
     def look(self, force=False):
         """The mods looked at, in a thread."""

@@ -12,7 +12,7 @@
 
 import { drawStages } from './cups.js';
 import { RALLY_WEATHER } from './conditions.js';
-import { catalog, checkBanner, checkEvent, checkLeague, checkSeason, LIMITS, newCode, newLeagueId, OFFICIAL_OWNER, RALLIES,
+import { siteCatalog, checkBanner, checkEvent, checkLeague, checkSeason, LIMITS, newCode, newLeagueId, OFFICIAL_OWNER, RALLIES,
   text } from './leagues.js';
 import { routesRows, storeBanner } from './leaguesapi.js';
 
@@ -49,7 +49,7 @@ export function planRounds(plan, routes, { made = new Set(), used = new Set(), n
   const slots = Array.isArray(plan.stages) ? plan.stages : [];
   if (!slots.length) return { error: 'rounds.stages: the stages every round has ({day, time})' };
   const maxKm = Number(plan.maxKm) > 0 ? Number(plan.maxKm) : null;
-  const cat = catalog(routes);
+  const cat = siteCatalog(routes);
   const pools = new Map(cat.rallies.map((r) => [r.name, r.stages.map((s) => ({ track: s.track, stageId: s.stageId, lengthM: s.lengthM }))]));
   const taken = new Set(used);
   const out = [];

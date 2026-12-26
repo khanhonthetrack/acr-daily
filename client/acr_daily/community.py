@@ -75,7 +75,8 @@ def support_of(it):
 
 class CommunityError(Exception):
     """kind: 'nogame', 'running', 'build', 'download', 'checksum', 'clash', 'files', 'manifest', 'page' (only a
-    browser downloads it: detail, its page)."""
+    browser downloads it: detail, its page), 'changed' (a driver's mod: the file at its link isn't the approved one any
+    more; detail, its page)."""
 
     def __init__(self, kind, detail=''):
         super().__init__(detail or kind)
@@ -204,6 +205,9 @@ def status(item, man, game, build=None, packs=None, env=None):
             return 'link'
         return 'ready' if man and manager_exe(man) else 'install'
     build = build or game_build(game)
+    if item.get('mod'):
+        from . import drivermods
+        return drivermods.status(game, item, man, build)
     if man and man.get('tcacr'):
         from . import tcstage
         return tcstage.status(game, item['id'], man, build)
@@ -344,7 +348,7 @@ def manifest(item, timeout=30):
             raise CommunityError('download', str(e))
     try:
         m = json.loads(data.decode('utf-8'))
-        assert m.get('id') == item['id'] and m.get('version') and m.get('zip', {}).get('sha256') and (m.get('files') or m.get('tcacr'))
+        assert m.get('id') == item['id'] and m.get('version') and m.get('zip', {}).get('sha256') and (m.get('files') or m.get('tcacr') or m.get('mod'))
         # (the version and id name the download's file in the app's folder: plain words only, no path in them)
         assert re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,39}', str(m['version'])) and re.fullmatch(r'[a-z0-9-]{1,60}', m['id'])
         if m.get('tcacr'):                                   # (made on the PC whole: no files of its own named ahead)
@@ -368,6 +372,9 @@ def manifest(item, timeout=30):
             assert all(len(str(s)) == 64 for s in r['sha256'].values())
     except (ValueError, AssertionError, KeyError, TypeError, AttributeError):
         raise CommunityError('manifest', 'not a package manifest: %s' % url)
+    if m.get('mod'):                                         # (a driver's: whose, its stages, kept with what is put in)
+        from . import drivermods
+        drivermods.fill(item, m)
     page = m['zip'].get('page')
     if page and not re.fullmatch(r'https://[^\s]+', str(page)):
         raise CommunityError('manifest', 'not a download page: %s' % page)
@@ -530,6 +537,28 @@ def other_download(man, author='', places=None, now=time.time):
     return best and best[1:]
 
 
+def find_changed(man, since, places=None):
+    """A driver's mod's page gave the player another file than the approved one: a download of its name, come since then
+    (time.time()) and all there, that find_page_download doesn't take. -> its path, or None."""
+    name, size, want = str(man['zip'].get('name') or ''), int(man['zip'].get('size') or 0), man['zip']['sha256'].lower()
+    stem, _dot, ext = name.lower().rpartition('.')
+    if not man.get('mod') or not stem:
+        return None
+    # (a browser numbers a second one of the name: "Hill Climb (1).zip"; while it comes it has another name, or no bytes)
+    like = re.compile(re.escape(stem) + r'(?: ?\(\d+\))?\.' + re.escape(ext))
+    for root, _depth in places if places is not None else download_places():
+        try:
+            with os.scandir(root) as it:
+                for e in it:
+                    if like.fullmatch(e.name.lower()) and e.is_file():
+                        st = e.stat()
+                        if st.st_mtime >= since and st.st_size > 0 and (st.st_size != size or _file_sha(e.path) != want):
+                            return e.path
+        except OSError:
+            continue
+    return None
+
+
 def _beside(where, name):
     """The file `name` next to `where`: an address (its folder on the web) or a path on this PC (tests, a copy at hand:
     C:\\...\\manifest.json on Windows, which has no / to split at)."""
@@ -538,8 +567,17 @@ def _beside(where, name):
     return os.path.join(os.path.dirname(where), name)
 
 
+def builds(man):
+    """Its install builds something on this PC first (its 'build' step): a driver's mod when the file its author sent in is a
+    stage to be made here (one inside an archive is only known once it is open)."""
+    return bool(man.get('assemble') or man.get('kit') or man.get('tcacr')
+                or man.get('mod') and str(man['zip'].get('name') or '').lower().endswith('.tcacr'))
+
+
 def cache_path(man):
-    return dlfolder.path('community', '%s-%s.zip' % (man['id'], man['version']))
+    # (a driver's mod by its file too: its author may send in another one under the same number while it isn't up yet)
+    own = '-' + str(man['zip']['sha256'])[:8] if man.get('mod') else ''
+    return dlfolder.path('community', '%s-%s%s.zip' % (man['id'], man['version'], own))
 
 
 def _parts(man):
@@ -641,10 +679,27 @@ def download(man, progress=None, cancel=None, timeout=60):
             raise CommunityError('page', man['zip']['page'])
         raise CommunityError('download', str(e))
     if h.hexdigest() != want:
+        kind = _not_it(tmp, done, size) if man.get('mod') and man['zip'].get('page') else 'checksum'
+        if kind != 'checksum':
+            _rm(tmp)
+            raise CommunityError(kind, man['zip']['page'])
         _rm(tmp)
         raise CommunityError('checksum', 'the download is not the expected file (try again)')
     os.replace(tmp, path)
     return path
+
+
+def _not_it(path, done, size):
+    """What a driver's mod's link gave in place of the approved file: 'changed' (a mod, whole, but another: its author has
+    put a new one there), 'page' (a web page: Google Drive shows one before a big file, so the player's browser gets it)
+    or 'checksum' (cut short, or anything else: try again)."""
+    from . import liveries
+    with open(path, 'rb') as f:
+        head = f.read(512).lstrip(b'\xef\xbb\xbf \t\r\n')
+    if head.startswith(b'<'):
+        return 'page'
+    kind = liveries.archive_kind(path)                   # (a zip cut short doesn't read as one; a .rar and a .7z do)
+    return 'changed' if kind == 'zip' or kind and done >= size else 'checksum'
 
 
 def _file_sha(path):
@@ -1275,8 +1330,14 @@ def install(game, man, zip_path, force=False, say=None, progress=None):
     build = game_build(game)
     if man.get('acrBuild') and build and str(man['acrBuild']) != str(build):
         raise CommunityError('build', 'made for ACR build %s; yours is %s' % (man['acrBuild'], build))
+    from . import drivermods
+    if man.get('mod'):
+        return drivermods.install(game, man, zip_path, say, tell)
     if man.get('tcacr'):
         return build_stage(game, man, zip_path, say, tell)
+    theirs = drivermods.in_the_way(game, man)
+    if theirs:
+        raise CommunityError('files', _('%s has files of the same names in the game: take that one out first.') % theirs)
     clash = clashes(game, man)
     if clash and not force:
         raise CommunityError('clash', ', '.join(clash))
