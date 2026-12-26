@@ -102,10 +102,10 @@
                                                          versions of ones that are up too), with their link and file
                                                          and their sender's runs (testing: not all driven yet); or
                                                          look at them on the /admin page, Mods tab
-  python admin.py pool                                   the stages and cars in the pool that the app doesn't install:
+  python admin.py poolmods                               the stages and cars in the pool that the app doesn't install:
                                                          ACR Launcher's mod library and what drivers have in their games
-  python admin.py pool sync                              ACR Launcher's library read now (it is read every hour)
-  python admin.py pool <its ref> list|hide|set|free [--title "..."] [--author "..."] [--page https://...] [--place "..."]
+  python admin.py poolmods sync                          ACR Launcher's library read now (it is read every hour)
+  python admin.py poolmods <its ref> list|hide|set|free [--title "..."] [--author "..."] [--page https://...] [--place "..."]
                          [--surface Gravel] [--access members|""] [--class "WR EVO1"] [--telemetry "..."]
                                                          put one in the pool, hide it, put it right (what you set stays
                                                          when the library changes; free: the library's word again)
@@ -312,7 +312,7 @@ def print_mod(m):
 
 
 def print_pool(m):
-    """pool: one of the stages and cars the app doesn't install itself (server/src/poolmods.js)."""
+    """poolmods: one of the stages and cars the app doesn't install itself (server/src/poolmods.js)."""
     car = m.get('car') or {}
     print('%-30s %-8s %-5s %-28s by %s%s' % (m['ref'], m['status'], m['kind'], m['title'], m['author'], ', SUPPORTERS ONLY' if m.get('access') == 'members' else ''))
     print('      %s%s%s' % ("ACR Launcher's library" if m['source'] == 'acrlauncher' else "found in drivers' games",
@@ -655,15 +655,15 @@ def main(a):
         r = call('POST', '/api/admin/mods/%s' % a[1], body)
         print('mod #%s: %s%s%s' % (r['id'], 'deleted' if r.get('deleted') else r['status'], ', in events' if r.get('events') else '',
                                    ' (the sender is told)' if r.get('told') else ''))
-    elif a[0] == 'pool' and len(a) == 1:
+    elif a[0] == 'poolmods' and len(a) == 1:
         for m in call('GET', '/api/admin/poolmods')['mods']:
             print_pool(m)
-    elif a[0] == 'pool' and a[1] == 'sync':
+    elif a[0] == 'poolmods' and a[1] == 'sync':
         r = call('POST', '/api/admin/poolmods/sync', {})
         if r.get('error'):
             sys.exit(r['error'])
         print('%d in the pool%s' % (r['listed'], ''.join('; %s: %s' % (k, ', '.join(r[k])) for k in ('added', 'changed', 'gone', 'errors') if r[k])))
-    elif a[0] == 'pool':
+    elif a[0] == 'poolmods':
         body, rest = {'action': a[2]}, a[3:]
         while rest:
             x = rest.pop(0)
@@ -674,7 +674,7 @@ def main(a):
             elif x in ('--class', '--telemetry'):
                 body.setdefault('car', {})['cls' if x == '--class' else 'telemetry'] = v
             else:
-                sys.exit('%s: not an option of pool' % x)
+                sys.exit('%s: not an option of poolmods' % x)
         r = call('POST', '/api/admin/poolmods/%s' % a[1], body)
         print('%s: %s%s' % (r['ref'], r['status'], ', set by you: %s' % ', '.join(r['held']) if r['held'] else ''))
     elif a[0] == 'livery-import':

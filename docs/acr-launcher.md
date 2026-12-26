@@ -73,8 +73,8 @@ stage ids in it. No list of the player's mods and no paths. A car is sent once f
 **In the app** the entry says where it stands: *Installed*, *In ACR Launcher*, *Switched off* (it's in `<game>\ACR-Disabled-Mods`), or *Not
 installed*. Its button opens ACR Launcher or the maker's page. DRIVE on a rally that needs it asks the same way.
 
-**The admin** has the list on the admin page's Mods tab (*In the pool, installed elsewhere*) and in `tools/admin.py pool`: list, hide, rename, set the
-class, surface, place or access. What the admin set is kept when the library changes. `pool sync` reads the library now.
+**The admin** has the list on the admin page's Mods tab (*In the pool, installed elsewhere*) and in `tools/admin.py poolmods`: list, hide, rename, set the
+class, surface, place or access. What the admin set is kept when the library changes. `poolmods sync` reads the library now.
 
 None of these ever get into the dailies, ranked, 1v1s or anything else the site schedules: only what a driver makes on purpose.
 
