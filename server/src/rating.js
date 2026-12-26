@@ -170,6 +170,66 @@ export async function takeDaily(env, date, slot, now, b) {
   return { date, slot, drivers: entries.length, rated };
 }
 
+/** A run put back on its daily's board after the daily was taken (a lost result reinstated: src/index.js reinstateRun; edk,
+ *  26 Dec 2026: the replay sent the morning after, no points for it): its driver is rated as if it had been there in
+ *  time, against the field as it was taken, with the ratings everyone had then. A DNF taken for it is made up for. The
+ *  others keep their places and points. Their later entries in the history move along with it. The run must be the one
+ *  that counts on the board (the caller's to know). Once a run (rating_done). -> {delta, was, place, field} or
+ *  {skipped: why} */
+export async function rateLate(env, runId, now) {
+  const run = await env.DB.prepare(`SELECT r.id, r.date, r.slot, r.steam_id, r.track, r.car, r.total_ms, d.rated, d.created AS taken
+      FROM runs r LEFT JOIN daily_done d ON d.date = r.date AND d.slot = r.slot
+     WHERE r.id = ? AND r.status = 'finished' AND r.total_ms IS NOT NULL`).bind(runId).first();
+  if (!run) return { skipped: 'no finished run' };
+  if (run.taken == null) return { skipped: 'the daily is not taken yet' };
+  const { date, slot, steam_id: sid } = run, ref = `daily:${date}/${slot}`;
+  const [field, mineBefore] = await env.DB.batch([
+    env.DB.prepare(`SELECT d.steam_id, d.status, d.total_ms, d.delta, h.after - h.delta AS before FROM daily_results d
+        LEFT JOIN rating_history h ON h.steam_id = d.steam_id AND h.ref = ?1 WHERE d.date = ?2 AND d.slot = ?3`).bind(ref, date, slot),
+    env.DB.prepare(`SELECT after FROM rating_history WHERE steam_id = ?1 AND (created < ?2 OR (created = ?2 AND ref < ?3))
+        ORDER BY created DESC, ref DESC LIMIT 1`).bind(sid, run.taken, ref),
+  ]);
+  const had = field.results.find((r) => r.steam_id === sid) || null;
+  if (had && had.status === 'finished') return { skipped: 'counted already' };
+  const others = field.results.filter((r) => r.steam_id !== sid);
+  const places = racePlaces([...others.map((r) => ({ steamId: r.steam_id, status: r.status, totalMs: r.total_ms })),
+    { steamId: sid, status: 'finished', totalMs: run.total_ms }]);
+  const before = mineBefore.results[0] ? mineBefore.results[0].after : RATING.start;
+  const was = new Map(others.map((r) => [r.steam_id, r.before]));
+  const rated = !!run.rated && places.length >= 2;
+  const round = (x) => Math.round(10 * x) / 10;
+  const delta = rated ? raceDeltas(places.map((p) => ({ ...p, rating: p.steamId === sid ? before : was.get(p.steamId) }))).get(sid) : null;
+  const old = had && had.delta != null ? had.delta : null;
+  const more = rated ? round(delta - (old || 0)) : 0;
+  const place = places.find((p) => p.steamId === sid).pos;
+  const best = Math.min(run.total_ms, ...others.filter((r) => r.status === 'finished' && r.total_ms != null).map((r) => r.total_ms));
+  try {
+    await env.DB.batch([
+      env.DB.prepare('INSERT INTO rating_done (ref, created) VALUES (?, ?)').bind(`late:${run.id}`, now),
+      env.DB.prepare(`INSERT INTO daily_results (date, slot, steam_id, place, field, status, total_ms, gap_ms, run_id, track, car, delta)
+          VALUES (?1, ?2, ?3, ?4, ?5, 'finished', ?6, ?7, ?8, ?9, ?10, ?11)
+        ON CONFLICT(steam_id, date, slot) DO UPDATE SET place = excluded.place, field = excluded.field, status = excluded.status,
+          total_ms = excluded.total_ms, gap_ms = excluded.gap_ms, run_id = excluded.run_id, delta = excluded.delta`)
+        .bind(date, slot, sid, place, places.length, run.total_ms, run.total_ms - best, run.id, run.track, run.car, delta),
+      ...(rated ? [
+        env.DB.prepare(`UPDATE rating_history SET after = ROUND(after + ?1, 1)
+            WHERE steam_id = ?2 AND (created > ?3 OR (created = ?3 AND ref > ?4))`).bind(more, sid, run.taken, ref),
+        env.DB.prepare(`INSERT INTO rating_history (steam_id, ref, delta, after, created) VALUES (?1, ?2, ?3, ?4, ?5)
+          ON CONFLICT(steam_id, ref) DO UPDATE SET delta = excluded.delta, after = excluded.after`)
+          .bind(sid, ref, delta, round(before + delta), run.taken),
+        env.DB.prepare(`INSERT INTO ratings (steam_id, rating, races, peak, updated) VALUES (?1, ?2 + ?3, 1, MAX(?2, ?2 + ?3), ?4)
+          ON CONFLICT(steam_id) DO UPDATE SET rating = ratings.rating + ?3, races = ratings.races + ?5, updated = ?4,
+            peak = MAX(ratings.peak, ratings.rating + ?3, (SELECT MAX(after) FROM rating_history WHERE steam_id = ?1))`)
+          .bind(sid, RATING.start, more, now, old == null ? 1 : 0),
+      ] : []),
+    ]);
+  } catch (e) {
+    if (!/UNIQUE|constraint/i.test(String((e && e.message) || e))) throw e;   // (rated late already)
+    return { skipped: 'counted already' };
+  }
+  return { date, slot, steamId: sid, place, field: places.length, delta, was: old, more };
+}
+
 // ------------------------------------------------------------------ the world ranking
 
 /** A page of the world ranking (everyone rated, banned drivers left out), by country if asked, of the rating or of RANK

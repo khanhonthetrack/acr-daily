@@ -4,7 +4,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { checkAvatar, checkName, checkTeam, driversApi, nameKey, withTeams } from '../src/drivers.js';
-import { chance, cupMatchStmts, cupRated, racePlaces, raceDeltas, RATING, resultsTick, takeDaily } from '../src/rating.js';
+import { chance, cupMatchStmts, cupRated, racePlaces, raceDeltas, rateLate, RATING, resultsTick, takeDaily } from '../src/rating.js';
 import { ACHIEVEMENTS } from '../src/achievements.js';
 import { lookOfRow } from '../src/shop.js';
 import { tmPlain, tmSpans, tmStyled } from '../src/tmtext.js';
@@ -143,6 +143,48 @@ test('a daily taken once: its results kept; rated from RATING_FROM; a second go 
   // the next daily builds on it
   await takeDaily(env, '2026-10-12', 2, 3000, board(2));
   assert.equal(db.prepare('SELECT races FROM ratings WHERE steam_id = ?').get(sid(0)).races, 2);
+});
+
+test('a run put back after its daily was taken: rated as if it had been there in time, once', async () => {
+  // the same two dailies and a third, with everyone there in time (want) or with sid(2) late on the first (got)
+  const T = { [sid(0)]: 300000, [sid(1)]: 301000, [sid(2)]: 302500, [sid(3)]: 304000 };
+  const all = (ids) => ({ entries: ids.map((i) => fin(sid(i), T[sid(i)])) });
+  const world = async (first) => {
+    const { env, db } = fakeD1({ RATING_FROM: '2026-10-12' });
+    players(db, 5);
+    const id = Number(db.prepare(`INSERT INTO runs (date, slot, steam_id, track, car, status, total_ms, created)
+      VALUES ('2026-10-13', 1, ?, 'wal_1', 'Ford Fiesta Rally2', 'finished', 302500, 5000)`).run(sid(2)).lastInsertRowid);
+    await takeDaily(env, '2026-10-12', 1, 1000, all([1, 2, 0]));
+    assert.deepEqual(await rateLate(env, id, 1500), { skipped: 'the daily is not taken yet' });
+    await takeDaily(env, '2026-10-13', 1, 2000, first);
+    await takeDaily(env, '2026-10-13', 2, 2000, all([0, 1, 2]));
+    return { env, db, id };
+  };
+  const row = (db, q) => db.prepare(q).get(sid(2));
+  const want = await world(all([0, 1, 2, 3]));
+  const w = row(want.db, "SELECT * FROM rating_history WHERE steam_id = ? AND ref = 'daily:2026-10-13/1'");
+  assert.deepEqual(await rateLate(want.env, want.id, 6000), { skipped: 'counted already' });
+  for (const first of [all([0, 1, 3]), { entries: [...all([0, 1, 3]).entries, dnf(sid(2))] }]) {   // (not there; there as a DNF)
+    const { env, db, id } = await world(first);
+    const others = () => db.prepare('SELECT * FROM ratings WHERE steam_id != ? ORDER BY steam_id').all(sid(2));
+    const kept = others(), was = row(db, 'SELECT * FROM ratings WHERE steam_id = ?');
+    const r = await rateLate(env, id, 6000);
+    assert.deepEqual([r.place, r.field, r.was], [3, 4, first.entries.length === 4 ? r.was : null]);
+    const h = row(db, "SELECT * FROM rating_history WHERE steam_id = ? AND ref = 'daily:2026-10-13/1'");
+    assert.deepEqual([h.delta, h.after, h.created], [w.delta, w.after, 2000], 'what it would have been');
+    const now = row(db, 'SELECT * FROM ratings WHERE steam_id = ?');
+    assert.ok(Math.abs(now.rating - (was.rating + r.more)) < 1e-6);
+    assert.equal(now.races, 3);
+    const last = row(db, 'SELECT * FROM rating_history WHERE steam_id = ? ORDER BY created DESC, ref DESC LIMIT 1');
+    assert.equal(last.ref, 'daily:2026-10-13/2');
+    assert.ok(Math.abs(last.after - now.rating) < 0.05, 'the history ends at the rating');
+    const d = row(db, "SELECT * FROM daily_results WHERE steam_id = ? AND date = '2026-10-13' AND slot = 1");
+    assert.deepEqual([d.status, d.place, d.field, d.total_ms, d.gap_ms, d.run_id, d.delta], ['finished', 3, 4, 302500, 2500, id, w.delta]);
+    assert.deepEqual(others(), kept, 'nobody else moves');
+    // once
+    assert.deepEqual(await rateLate(env, id, 7000), { skipped: 'counted already' });
+    assert.deepEqual(row(db, 'SELECT * FROM ratings WHERE steam_id = ?'), now);
+  }
 });
 
 test('the cron takes the days in order, a few a run, rating only from RATING_FROM', async () => {

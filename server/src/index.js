@@ -142,7 +142,7 @@ import { teamCupPage, teamCupsPage, teamH2hPage } from './teampages.js';
 import { adminDeleteTeam, adminResetDriver, avatarResponse, driversApi, withTeams } from './drivers.js';
 import { driverPage, rankingPage, teamPage, teamsPage } from './driverpages.js';
 import { calendarApi } from './calendar.js';
-import { resultsTick } from './rating.js';
+import { rateLate, resultsTick } from './rating.js';
 import { rankTick } from './rankpoints.js';
 import { isPrivateWeek, privateListed, rejectTtRun, setTtPrivate, setTtSlot, ttApi, ttTick } from './timetrial.js';
 import { timeTrialPage } from './timetrialpage.js';
@@ -1497,7 +1497,10 @@ async function reinstateRun(env, id, body = {}) {
   await dropDaily(env, run.date, run.slot || 1, true);
   const bonus = await freeDailyCounted(env, run, id) ? await payFinish(env, run.steam_id, run.date, run.slot || 1, Date.now()) : 0;
   const me = (await leaderboard(env, run.date, run.slot || 1)).entries.find((e) => e.runId === id);
-  return json({ ok: true, id, totalMs: run.total_ms, rank: me ? me.rank : null, credits: bonus });
+  // its daily rated already: rated now, as if it had been there (the run is back on the board either way)
+  const late = me ? await rateLate(env, id, Date.now()).catch((e) => { console.error('rated late', id, e); return null; }) : null;
+  return json({ ok: true, id, totalMs: run.total_ms, rank: me ? me.rank : null, credits: bonus,
+    ...(late && !late.skipped ? { rating: late.more } : {}) });
 }
 
 /** What src/replays.js needs from here: the daily's reinstate (as the admin's), an event stage's time (as a steward's),
