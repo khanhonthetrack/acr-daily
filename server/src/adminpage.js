@@ -6,6 +6,7 @@
 
 import { FAVICON, logoSvg } from './logo.js';
 import { modFileJs } from './modfile.js';
+import { FOUND_DRIVERS } from './poolmods.js';
 
 export const ADMIN_CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; " +
   "font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
@@ -397,8 +398,8 @@ function liveries(){var p=$('p-liveries');p.innerHTML='';
 // ---- mods drivers sent (src/mods.js, docs/mods.md): look at one (its link, its file: CHECK A DOWNLOAD says whether what the
 // link gives is the very file the sender's browser read), its sender's clean runs (every stage: it only comes here once all
 // are in, and they are its routes), publish it or say why not; a new version of one that is up waits here beside it; reports with their reasons; what is wrong on a card put right; a car taken out of the pool, or put back.
-function loadMods(){return Promise.all(['pending','flagged','published','hidden','testing'].map(function(s){return api('/api/admin/mods?status='+s)}))
-  .then(function(x){MD={pending:x[0].mods,flagged:x[1].mods,published:x[2].mods,hidden:x[3].mods,testing:x[4].mods,build:x[0].build};mods();show()},function(e){if(e.message!=='refused')say(e.message,true)})}
+function loadMods(){return Promise.all(['pending','flagged','published','hidden','testing'].map(function(s){return api('/api/admin/mods?status='+s)}).concat(api('/api/admin/poolmods')))
+  .then(function(x){MD={pool:x[5],pending:x[0].mods,flagged:x[1].mods,published:x[2].mods,hidden:x[3].mods,testing:x[4].mods,build:x[0].build};mods();show()},function(e){if(e.message!=='refused')say(e.message,true)})}
 var MODWHY={link:'the link does not work',changed:'not the file described',broken:'crashes or breaks the game',stolen:"someone else's work"};
 function mb(n){return n>=1e9?(n/1e9).toFixed(2)+' GB':(n/1e6).toFixed(1)+' MB'}
 function stageLines(l){return (l||[]).map(function(s){return s.stageId+' = '+s.name}).join('\\n')}
@@ -461,10 +462,43 @@ function mod(m,kind){var it=el('div','item'),top=el('div','top'),p='/api/admin/m
       l.appendChild(button('Take the words down','bad',function(x){act(x,p,{action:'unreview',steamId:r.by.steamId},'Taken down.')}));box.appendChild(l)});b.disabled=true;it.appendChild(box)},function(e){say(e.message,true)})}));
   acts.appendChild(button('Delete','bad',function(b){if(confirm('Delete '+m.title+' for good (its stars and reviews too)?'))act(b,p,{action:'delete'},'Deleted.')}));
   it.appendChild(acts);it.appendChild(modEdit(m,p));return it}
+// ---- the pool's stages and cars the app doesn't install (src/poolmods.js, docs/acr-launcher.md): ACR Launcher's library, read every
+// hour, and what drivers have in their own games. What to do here: say a car's class, put a found one's name and place right, list or hide it.
+var POOLSAYS={waiting:'waiting',listed:'in the pool',gone:'gone from the library',hidden:'hidden'};
+function poolMod(m){var it=el('div','item'),top=el('div','top'),p='/api/admin/poolmods/'+m.ref,i={},car=m.car||{},ch=el('div','chips');
+  add(top,el('span','t',m.title),el('span','s',{track:'stage',car:'car'}[m.kind]+' · by '+m.author+' · '+(m.source==='acrlauncher'?'ACR Launcher library':'found in drivers\\' games')+' · '+POOLSAYS[m.status]));it.appendChild(top);
+  [m.version&&'version '+m.version,m.location&&m.location+(m.surface?' · '+m.surface:''),m.access==='members'&&'supporters only',m.paks.join(', '),m.held.length&&'set by you: '+m.held.join(', ')].forEach(function(x){if(x)ch.appendChild(el('span','chip',x))});
+  it.appendChild(ch);
+  if(m.stages.length)it.appendChild(el('div','body',m.stages.map(function(s){return s.name+' ('+s.stageId+')'+(s.track?' · '+(s.lengthM/1000).toFixed(2)+' km · '+(s.driven?'driven':'route from the game files, no run yet'):' · no route: the first clean run makes it')}).join('\\n')));
+  if(m.kind==='car')it.appendChild(el('div','body','Car '+(car.id||'(id not known yet)')+' · '+(car.telemetry?'reports "'+car.telemetry+'"':'its name comes with the first run in it')+' · '+(car.cls||'NO CLASS: pick one')));
+  if(m.runs.length)it.appendChild(el('div','body','Runs: '+m.runs.map(function(r){return r.name+' ('+r.id+') × '+r.drivers}).join(', ')));
+  var d=el('details'),s=el('summary','s','Put it right');d.style.marginTop='10px';d.appendChild(s);
+  function field(k,words,n){var l=el('label','s',words+' ');n.style.width='100%';i[k]=n;l.appendChild(n);l.style.display='block';d.appendChild(l)}
+  function pick(k,words,list,v){var n=el('select');[['','-']].concat(list.map(function(x){return [x,x]})).forEach(function(x){var o=el('option',null,x[1]);o.value=x[0];if(x[0]===(v||''))o.selected=true;n.appendChild(o)});field(k,words,n)}
+  function line(k,words,v){var n=el('input');n.type='text';n.value=v||'';field(k,words,n)}
+  line('title','Name',m.title);line('author','Made by',m.author);line('author_url','Its maker\\'s page (https)',m.author_url);
+  if(m.kind==='track'){line('location','Place',m.location);pick('surface','Surface',['Tarmac','Gravel','Snow','Mixed'],m.surface);
+    if(m.stages.length){var n=el('textarea');n.rows=4;n.value=stageLines(m.stages);field('stages','Stages\\' names, one a line: id = name',n)}}
+  else{pick('cls','Class',MD.pool.classes,car.cls);line('telemetry','The name the game reports',car.telemetry)}
+  pick('access','Who can get it (empty: anyone)',['members'],m.access);
+  d.appendChild(button('Save','go',function(b){var o={action:'set'};Object.keys(i).forEach(function(k){if(k!=='stages'&&k!=='cls'&&k!=='telemetry'&&i[k].value!==(m[k]||''))o[k]=i[k].value});
+    if(i.stages)o.stages=i.stages.value.split('\\n').map(function(x){var at=x.indexOf('=');return{stageId:x.slice(0,at).trim(),name:x.slice(at+1).trim()}});
+    if(i.cls){o.car={telemetry:i.telemetry.value};if(i.cls.value)o.car.cls=i.cls.value}
+    act(b,p,o,'Saved.')}));it.appendChild(d);
+  var acts=el('div','acts');
+  if(m.status!=='listed'&&m.status!=='gone')acts.appendChild(button('Put it in the pool','go',function(b){act(b,p,{action:'list'},m.title+' is in the pool.')}));
+  if(m.status!=='hidden')acts.appendChild(button('Hide it','bad',function(b){act(b,p,{action:'hide'},m.title+' is hidden.')}));
+  if(m.held.length&&m.source==='acrlauncher')acts.appendChild(button('Follow the library again','',function(b){act(b,p,{action:'free'},'The next reading puts it as the library has it.')}));
+  it.appendChild(acts);return it}
 function mods(){var p=$('p-mods');p.innerHTML='';
   [['pending','Mods to look at','Mods drivers sent (/mods), and new versions of the ones that are up, once their senders have driven every stage of them. The file is at its author\\'s link, never here: download it, CHECK A DOWNLOAD, try it in the game. Publish: it is on the page and in the app, which installs only the file with this checksum; the sender is told. The catalogue\\'s newest packages are for build '+MD.build+'.','Nothing waiting.'],
     ['flagged','Reported','What drivers say about ones that are up.','None.'],['published','Published','','None yet.'],['hidden','Taken off','','None.'],['testing','Being driven by their senders','Nothing to do yet: each comes to the top once every stage in it has a clean run.','None.']].forEach(function(s){
-    add(p,el('h2',null,s[1]),s[2]?el('p','lead',s[2]):null);var l=MD[s[0]];if(!l.length)p.appendChild(el('div','empty',s[3]));l.forEach(function(m){p.appendChild(mod(m,s[0]))})})}
+    add(p,el('h2',null,s[1]),s[2]?el('p','lead',s[2]):null);var l=MD[s[0]];if(!l.length)p.appendChild(el('div','empty',s[3]));l.forEach(function(m){p.appendChild(mod(m,s[0]))})});
+  // (what waits for a decision first)
+  var rank=function(m){return m.status==='waiting'?0:m.status==='listed'&&m.kind==='car'&&!(m.car&&m.car.cls)?1:m.status==='listed'?2:3},pl=MD.pool.mods.slice().sort(function(a,b){return rank(a)-rank(b)});
+  add(p,el('h2',null,'In the pool, installed elsewhere'),el('p','lead','ACR Launcher\\'s mod library (read every hour) and stages and cars drivers have in their own games. ACR Daily has no download of these. A stage found in games joins by itself once ${FOUND_DRIVERS} drivers have driven it; a found car waits here for its class.'));
+  p.appendChild(button('Read the library now','',function(b){b.disabled=true;api('/api/admin/poolmods/sync',{}).then(function(r){b.disabled=false;say(r.error||(r.added.length+' new, '+r.changed.length+' changed, '+r.gone.length+' gone'+(r.errors.length?' · '+r.errors.join(' / '):'')),!!r.error);loadMods()},function(e){b.disabled=false;say(e.message,true)})}));
+  if(!pl.length)p.appendChild(el('div','empty','None.'));pl.forEach(function(m){p.appendChild(poolMod(m))})}
 
 if(KEY)start();else forget('');
 })();

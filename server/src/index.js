@@ -119,7 +119,8 @@ import { syncModscloud } from './liveryimport.js';
 import { commentsAt } from './commentboard.js';
 import { reportPage } from './reportpage.js';
 import { liveriesApi } from './liveries.js';
-import { freshMods, modsApi, testItems } from './mods.js';
+import { freshMods, modsApi, modsChanged, testItems } from './mods.js';
+import { poolAdmin, poolCleanup, poolRun, poolStageId, syncLibrary } from './poolmods.js';
 import { modsPage } from './modspage.js';
 import { modOfStage } from './modset.js';
 import { liveriesPage } from './liverypage.js';
@@ -1382,8 +1383,10 @@ async function contributeRoute(req, env) {
   const { results: all } = await env.DB.prepare('SELECT track, points, length, stage_id, contributed_by FROM routes').all();
   // the stage's id as the game spells it: its own or a community track's. (A driver's mod's stages have their routes from its
   // sender's own runs, before anyone else can have it: src/mods.js.)
-  const stageId = GAME_STAGE_IDS.get(String(b.stageId || '').toLowerCase()) || null;
+  // Those of ACR Launcher's library and the pool's others nobody here installs have it from whoever drives them first: src/poolmods.js.)
+  const outside = poolStageId(b.stageId), stageId = GAME_STAGE_IDS.get(String(b.stageId || '').toLowerCase()) || outside;
   if (!stageId && modOfStage(b.stageId, true)) return json({ ok: true, added: false, reason: 'this stage already has a route' });
+  const said = track;
   let stored = all.find((r) => r.track === track);
   if (!stored) {
     stored = sameStage(b, all);
@@ -1395,11 +1398,14 @@ async function contributeRoute(req, env) {
     // exactly where the stage clock stops, if it keeps to the same road
     const off = followsRoute(b.points, JSON.parse(stored.points));
     if (off) return err(`route refused: not the road of ${track} (${off})`, 422);
+    // (an outside mod's name was read from its files: what the game calls it in a run is its name from now on)
+    if (outside && String(stored.stage_id || '').toLowerCase() === outside.toLowerCase()) track = said;
     const up = await env.DB.prepare(
-      `UPDATE routes SET points = ?, length = ?, updated = ?, contributed_by = ?, stage_id = COALESCE(stage_id, ?)
+      `UPDATE routes SET points = ?, length = ?, updated = ?, contributed_by = ?, stage_id = COALESCE(stage_id, ?), track = ?
         WHERE track = ? AND contributed_by = 'game-files'`)
-      .bind(JSON.stringify(b.points), info.length, Date.now(), player.steam_id, stageId,
-        track).run();
+      .bind(JSON.stringify(b.points), info.length, Date.now(), player.steam_id, stageId, track,
+        stored.track).run();
+    if (up.meta.changes && outside) await modsChanged(env);
     if (up.meta.changes) return json({ ok: true, added: true, replaced: 'estimated route', track, length: Math.round(info.length) });
     return json({ ok: true, added: false, reason: 'this stage already has a route' });
   }
@@ -1413,6 +1419,10 @@ async function contributeRoute(req, env) {
     `INSERT OR IGNORE INTO routes (track, points, length, updated, stage_id, contributed_by) VALUES (?, ?, ?, ?, ?, ?)`)
     .bind(track, JSON.stringify(b.points), info.length, Date.now(), stageId, player.steam_id).run();
   if (!res.meta.changes) return json({ ok: true, added: false, reason: 'this stage already has a route' });
+  if (outside) {                                        // (in the mods' pool at once; never in the dailies')
+    await modsChanged(env);
+    return json({ ok: true, added: true, track, length: Math.round(info.length), pool: 'mods' });
+  }
   await env.DB.prepare("INSERT OR IGNORE INTO pool (track, car, enabled) VALUES (?, '*', 0)").bind(track).run();
   return json({ ok: true, added: true, track, length: Math.round(info.length), checked: false });
 }
@@ -2066,6 +2076,14 @@ async function route(req, env, ctx, L) {
     }
     if (path === '/lab/map') return html(inLang(L, () => labMapPage()));   // EXPERIMENTAL: the stages on satellite imagery
     if (path === '/api/routes/contribute' && req.method === 'POST') return contributeRoute(req, env);
+    // a clean run on a stage or in a car the site doesn't know all of: ACR Launcher's, or put in by hand (src/poolmods.js)
+    if (path === '/api/pool/run' && req.method === 'POST') {
+      const p = await playerFrom(req, env);
+      if (!p) return err('sign in with Steam first', 401);
+      if (p.banned) return err('this account is banned', 403);
+      return tooOld(env, req, null, null) || poolRun(req, env, p, Date.now(), { json, err, check: checkContribution });
+    }
+    if (path.startsWith('/api/admin/poolmods')) return isAdmin(req, env) ? poolAdmin(req, env, path, Date.now(), { json, err }) : err('not allowed', 403);
     let rm = path.match(/^\/api\/runs\/(\d+)$/);
     if (rm) {
       const d = await runDetail(env, +rm[1]);
@@ -2538,11 +2556,17 @@ export default {
       ctx.waitUntil(alertsCleanupStmt(env, t).run().catch((e) => console.error('twitch alerts cleanup', e)));   // (a day's kept)
       ctx.waitUntil(presenceCleanup(env, t).run().catch((e) => console.error('presence cleanup', e)));   // (closed apps' rows)
     }
+    if (at.getUTCHours() === 3 && at.getUTCMinutes() === 25) ctx.waitUntil(poolCleanup(env, t).run().catch((e) => console.error('pool runs cleanup', e)));
     if (at.getUTCHours() === 3 && at.getUTCMinutes() === 20) ctx.waitUntil(trimTraces(env, t).catch((e) => console.error('trace trim', e)));
     // ModsCloud's newest liveries, with their authors' credits (src/liveryimport.js): once an hour
     if (at.getUTCMinutes() === 45) {
       ctx.waitUntil(syncModscloud(env, t).then((r) => { if (r.error) console.error('modscloud liveries', r.error); })
         .catch((e) => console.error('modscloud liveries', e)));
+    }
+    // ACR Launcher's library: what is new in it joins the pool (src/poolmods.js), once an hour
+    if (at.getUTCMinutes() === 50) {
+      ctx.waitUntil(syncLibrary(env, t).then((r) => { if (r.error || r.errors.length) console.error('ACR Launcher library', r.error || r.errors.join(' / ')); })
+        .catch((e) => console.error('ACR Launcher library', e)));
     }
     ctx.waitUntil(discordTick(env, event.scheduledTime).then((r) => { if (r.error) console.error('discord', r.error); })
       .catch((e) => console.error('discord', e)));

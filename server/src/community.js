@@ -1393,9 +1393,16 @@ export function countriesOf(it) {
   return codes ? codes.map((code) => ({ code, name: countryName(code) })) : null;
 }
 
+/** What the cards say of the stages and cars in the pool that the app doesn't install itself (src/poolmods.js). */
+export const POOL_WORDS = {
+  library: "In ACR Launcher's mod library: ACR Launcher installs, updates and removes it. Once it is in your game, DRIVE knows it.",
+  found: 'Some drivers have it in their game. ACR Daily has no download of it: get it from its maker. Once it is in your game, DRIVE knows it.',
+  members: "For its maker's supporters only: get it from their page. ACR Daily has no download of it. Once it is in your game, DRIVE knows it.",
+};
+
 /** Each item's words as its card shows them (subtitle, description), for their translations: tools/i18n/extract.py
  *  reads them from here (they are put together from pieces, so it can't read them from the code). */
-export const CARD_WORDS = [...new Set(ITEMS.flatMap((it) => [it.subtitle, it.description]).filter((s) => typeof s === 'string' && s))];
+export const CARD_WORDS = [...new Set(ITEMS.flatMap((it) => [it.subtitle, it.description]).concat(Object.values(POOL_WORDS)).filter((s) => typeof s === 'string' && s))];
 // The cards in the request's language (the app sends its own as Accept-Language; 13 Dec 2026, the user: "Translate
 // everything missing"): the subtitle and description only. The name, the author, the stages' names and the location
 // stay as they are (the game's menu shows them so; the app matches the stages by them), and so do the terms and the
@@ -1436,7 +1443,9 @@ export function catalog(siteUrl = '', { test = false, app = null, remixers = nul
   // the drivers' mods, after the catalogue's own: their picture and their file's link are this site's (its /go counts the
   // download and sends on to the author's; without an https address of ours, in a test, the page only). mine: the ones the
   // driver asking has sent, still to be driven or looked at, in place of the version of them that is up (mods.js testItems)
+  // (and the pool's others, ACR Launcher's library and what drivers have in their games: nothing of theirs to download, src/poolmods.js)
   const mods = mine.concat(liveMods().filter((it) => !mine.some((x) => x.id === it.id))).filter(newEnough).map(({ minApp, ...it }) => {
+    if (it.install === 'launcher') { const { mod, ...x } = it; return { ...x, ...(x.kind === 'track' ? { countries: countriesOf(x) || undefined } : {}) }; }
     const { car, place, live, earth, ...mod } = it.mod, zip = { ...it.package.zip };
     if (zip.url && zip.url.startsWith('/')) { if (siteUrl.startsWith('https://')) zip.url = siteUrl + zip.url; else delete zip.url; }
     return { ...it, image: it.image && siteUrl + it.image, package: { ...it.package, zip }, mod };

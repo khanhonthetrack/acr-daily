@@ -231,7 +231,9 @@ export function modsPage(env) {
         <div class="hint">${t('A .zip, .7z or .rar with the mod in it, or a .tcacr stage. It is not uploaded: your browser reads its checksum and the stages in it.')}</div>
         <div id="f-bar" hidden><i></i></div><div id="f-read"></div></label>
       <label><span>${t('Download link')}</span><input type="url" id="f-link" maxlength="${MOD.link}" placeholder="https://">
-        <div class="hint">${t('Where that same file can be downloaded: overtake.gg, Google Drive (shared with "Anyone with the link"), Dropbox, a GitHub release, MEGA, MediaFire, your own site. Where the link leads to the file itself, the app gets it on its own; otherwise it opens your page and picks the download up.')}</div></label></fieldset>
+        <div class="hint">${t('Where that same file can be downloaded: overtake.gg, Google Drive (shared with "Anyone with the link"), Dropbox, a GitHub release, MEGA, MediaFire, your own site. Where the link leads to the file itself, the app gets it on its own; otherwise it opens your page and picks the download up.')}</div></label>
+      ${tick('f-members', t('Only my supporters can get it (Patreon, Ko-fi...).'))}
+      <div class="hint">${t('The link is then the page where they get it, not the file. Its card says so, and organizers see it before they pick it. ACR Daily never gives anyone the file.')}</div></fieldset>
     <fieldset><legend>${t('On its card')}</legend>
       <div class="two">
         <label><span>${t('Name')}</span><input type="text" id="f-title" maxlength="${MOD.title[1]}"></label>
@@ -341,6 +343,7 @@ export function modsPage(env) {
     else if(sample)pic.appendChild(el('div','none',${tq('The preview picture goes here')}));
     if(l.kind==='car')tg.appendChild(el('span',null,KIND.car));
     else{var sf=el('span',null,SURF[l.surface]||KIND.track);if(SFC[l.surface])sf.style.setProperty('--sf',SFC[l.surface]);add(tg,sf,total?el('span',null,km(total)):null,many?el('span',null,P(${tqp('{0} stage', '{0} stages')},l.stages.length,l.stages.length)):null)}
+    if(l.members){var sup=el('span',null,${tq('Supporters only')});sup.style.cssText='background:#F96854;color:#0A0A0B';tg.appendChild(sup)}
     add(nm,el('h3',null,l.title||${tq('Its name')}),l.location?el('div',null,l.location):null);add(pic,tg,nm);c.appendChild(pic);
 
     var bd=el('div','bd'),left=el('div'),right=el('div');
@@ -373,7 +376,8 @@ export function modsPage(env) {
       d.title=F(${tq('from {0}')},l.hostName||l.host)+' · '+size(l.file.size)+(l.direct?' · '+${tq('The ACR Daily app downloads it and puts it into the game: DOWNLOADS')}:'');
       d.onclick=function(){l.clicks++;c.querySelector('.dl').textContent=P(DLS,l.clicks,l.clicks)};f.appendChild(d)}
     if(l.shelf?place:l.rally){var mk=el('a','btn small ghost',${tq('Make a rally')});mk.href='/rallies/new?'+(l.kind==='car'?'car='+encodeURIComponent(l.title):'rally='+encodeURIComponent(place));f.appendChild(mk)}
-    if(l.shelf)f.appendChild(el('span','s',${tq('In the app: DOWNLOADS')}));
+    if(l.elsewhere&&l.get){var gt=el('a','btn small',l.elsewhere==='launcher'?${tq('Get ACR Launcher')}:${tq("Its maker's page")});gt.href=l.get;gt.target='_blank';gt.rel='noopener nofollow';f.insertBefore(gt,f.firstChild)}
+    if(l.shelf)f.appendChild(el('span','s',l.elsewhere==='launcher'?${tq('Installed with ACR Launcher')}:l.elsewhere?${tq('Not in our DOWNLOADS')}:${tq('In the app: DOWNLOADS')}));
     else{if(l.votes){var rl=el('button','lk',${tq('Reviews')});rl.type='button';rl.onclick=function(){if(rv.firstChild){rv.innerHTML='';return}reviews(l,rv).catch(function(e){alert(e.message)})};f.appendChild(rl)}
       var fl=el('button','lk',${tq('Report')});fl.type='button';fl.title=${tq('Report a problem')};fl.onclick=function(){if(!ME){location.href=signin();return}report(l,sl,fl)};f.appendChild(fl)}
     c.appendChild(f);return c}
@@ -419,7 +423,7 @@ export function modsPage(env) {
   $('f-more').onclick=function(){stageRow({})};
   // its card, as it is so far
   function see(){if(!FORM.ready)return;var k=kind(),v=function(i){return $('f-'+i).value.trim()},old=FORM.edit&&FORM.edit.road||[];$('see').innerHTML='';
-    $('see').appendChild(card({kind:k,title:v('title'),author:v('author'),version:v('version'),location:k==='track'?v('location'):'',surface:v('surface'),description:v('desc'),
+    $('see').appendChild(card({kind:k,title:v('title'),author:v('author'),version:v('version'),location:k==='track'?v('location'):'',surface:v('surface'),description:v('desc'),members:$('f-members').checked,
       shot:FORM.shot||(FORM.edit&&FORM.edit.shot)||'',car:{cls:v('carcls')},stages:k==='track'?stagesNow().map(function(s,i){return{name:s.name,line:old[i]&&old[i].line,earth:old[i]&&old[i].earth,lengthM:old[i]&&old[i].lengthM}}):[]},true))}
   $('f').addEventListener('input',see);$('f').addEventListener('change',see);
   // a name to start from: AcrXsLn01WestminsterBridgeFullForward -> Westminster Bridge
@@ -458,14 +462,14 @@ export function modsPage(env) {
       if(d.length*.75>MAX)throw new Error(${tq('That picture is too big even made smaller')});FORM.shot=d;see()},function(e){msg('f-msg',e.message)})};
 
   function clear(){['title','link','version','location','surface','desc','build','carcls','file','shot'].forEach(function(i){$('f-'+i).value=''});
-    FORM.shot='';FORM.file=null;FORM.edit=null;FORM.pick++;FORM.busy=false;$('f-read').innerHTML='';$('f-bar').hidden=true;$('f-rights').checked=false;
+    FORM.shot='';FORM.file=null;FORM.edit=null;FORM.pick++;FORM.busy=false;$('f-read').innerHTML='';$('f-bar').hidden=true;$('f-rights').checked=$('f-members').checked=false;
     $('f-edit').hidden=true;$('f-cancel').hidden=true;$('f-send').textContent=${tq('Send your mod')};setStages([]);setKind('track');$('f-author').value=recall('acr-mod-author')||(ME&&ME.name)||''}
   function keepFile(){var e=FORM.edit.edit;FORM.file={name:e.file_name,size:e.file_size,sha256:e.sha256};fileLine()}
   // one of mine changed: the form with what it says now; the file only when it is a new one
   function edit(l){clear();FORM.edit=l;var e=l.edit,c=e.car||{};setKind(e.kind);setStages(e.stages||[]);
     [['title',e.title],['author',e.author],['version',e.version],['link',e.link],['location',e.location],['surface',e.surface],['desc',e.description],['build',e.build],
       ['carcls',c.cls]].forEach(function(x){$('f-'+x[0]).value=x[1]||''});
-    $('f-rights').checked=true;keepFile();see();
+    $('f-rights').checked=true;$('f-members').checked=e.access==='members';keepFile();see();
     var n=$('f-edit');n.textContent=F(l.status==='published'?${tq('Changing {0}. What is up stays up until the admin has looked at the change. A new file needs a new version number, and you drive it all again.')}:${tq('Changing {0}. With a new file, you drive it all again; then it goes to the admin.')},l.title);n.hidden=false;
     $('f-cancel').hidden=false;$('f-send').textContent=${tq('Send the change')};$('send').scrollIntoView()}
   $('f-cancel').onclick=function(){clear();msg('f-msg','')};
@@ -474,7 +478,7 @@ export function modsPage(env) {
     if(!FORM.file){msg('f-msg',${tq('Pick the file people download from your link.')});return}
     if(!FORM.shot&&!ed){msg('f-msg',${tq('Add the preview picture.')});return}
     if(!$('f-rights').checked){msg('f-msg',${tq('Tick that it is yours to share.')});return}
-    var body={kind:k,file:FORM.file,rights:true};
+    var body={kind:k,file:FORM.file,rights:true,access:$('f-members').checked?'members':null};
     [['title'],['author'],['version'],['link'],['build'],['desc','description']].forEach(function(x){body[x[1]||x[0]]=$('f-'+x[0]).value});
     if(k==='track'){body.location=$('f-location').value;body.surface=$('f-surface').value;body.stages=stagesNow()}
     if(k==='car')body.car={cls:$('f-carcls').value};

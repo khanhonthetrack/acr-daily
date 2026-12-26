@@ -56,6 +56,7 @@ import { stageParts } from './conditions.js';
 import { t } from './i18n.js';
 import { checkEarth, thinLine } from './modmap.js';
 import { modsAt, MODS_APP, setMods, stageLike } from './modset.js';
+import { poolItems, poolRows } from './poolmods.js';
 import { routeInfo } from './validate.js';
 
 export const MOD = {
@@ -90,7 +91,7 @@ const STAGE_RE = /^[A-Za-z][A-Za-z0-9_]{2,59}$/;
 const CAR_RE = /^[A-Za-z][A-Za-z0-9_]{1,59}$/;
 const ownCar = (id) => CARS.find((c) => c.id.toLowerCase() === String(id || '').toLowerCase()) || null;
 const VERSION_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$/;        // (names the download's file on the PC: client community.manifest)
-const OWN_STAGES = new Set(Object.keys(MENU_NAMES).concat(COMMUNITY_STAGE_IDS).map((s) => s.toLowerCase()));
+export const OWN_STAGES = new Set(Object.keys(MENU_NAMES).concat(COMMUNITY_STAGE_IDS).map((s) => s.toLowerCase()));
 
 /** The address of the file itself, for the app to download with no web page in the way, or null (a page: the browser). */
 export function fileUrl(link) {
@@ -137,7 +138,9 @@ export function checkMod(b) {
   if (!FILE_RE.test(name)) return { error: 'the file: a .zip, .7z or .rar with the mod in it, or a .tcacr stage' };
   if (size > MOD.maxFileBytes) return { error: 'that file is too big' };
   const v = { kind, title, author, version, build: build || null, location: null, surface: null, description: description || null, link,
-    file_name: name, file_size: size, sha256, stages: null, car: null };
+    file_name: name, file_size: size, sha256, stages: null, car: null, access: b.access === 'members' ? 'members' : null };
+  // (for its maker's supporters: the site gives everyone the page where they get it, and never the file's own address)
+  if (v.access && fileUrl(link)) return { error: 'for supporters only: the link of the page where they get it (Patreon, Ko-fi...), not of the file itself' };
 
   if (kind === 'track') {
     v.location = text(b.location, MOD.location[1] + 1);
@@ -197,7 +200,7 @@ export const itemId = (id) => `mod-${id}`;
 /** The place events list its stages under: its own, or beside the game's own places, never mixed with their stages. */
 export const placeOf = (location) => (EVENT_RALLIES.some((r) => r.toLowerCase() === String(location || '').toLowerCase()) ? `${location} (mods)` : location || null);
 
-const FIELDS = ['kind', 'title', 'author', 'version', 'build', 'location', 'surface', 'description', 'link', 'file_name', 'file_size', 'sha256', 'stages', 'car'];
+const FIELDS = ['kind', 'title', 'author', 'version', 'build', 'location', 'surface', 'description', 'link', 'file_name', 'file_size', 'sha256', 'stages', 'car', 'access'];
 const COLS = `m.id, m.steam_id, ${FIELDS.map((f) => 'm.' + f).join(', ')}, m.events, m.earth, m.status, m.note, m.next, m.next_ready, m.clicks, m.votes, m.stars_sum, m.flags,
   m.shot_v, m.created, m.updated, m.published, p.name AS sender`;
 const low = (s) => String(s == null ? '' : s).toLowerCase();
@@ -211,7 +214,7 @@ const fieldsOf = (r) => ({ ...Object.fromEntries(FIELDS.map((f) => [f, r[f] == n
 export function modOut(r, origin = '', mine = null, roads = null) {
   const f = fieldsOf(r), host = f.link ? hostOf(f.link) : '';
   return { id: r.id, item: itemId(r.id), kind: f.kind, title: f.title, author: f.author, version: f.version, build: f.build, location: f.location, place: placeOf(f.location),
-    surface: f.surface, description: f.description || '', link: f.link || '', host, hostName: HOSTS[host] || host,
+    surface: f.surface, description: f.description || '', members: f.access === 'members', link: f.link || '', host, hostName: HOSTS[host] || host,
     file: { name: f.file_name, size: f.file_size, sha256: f.sha256 }, stages: roads ? f.stages.map((s) => { const x = roads.find((y) => low(y.stage) === low(s.stageId)), at = placed(r)[low(s.stageId)];
       return { ...s, ...(x ? { track: x.track, lengthM: Math.round(x.length), line: parse(x.line, []) } : {}), ...(at ? { earth: at } : {}) }; }) : f.stages, car: f.car,
     // (in the pool now, for community time trials and organizers' events: once it is up, by its sender's runs; a car unless the admin has taken it out)
@@ -229,7 +232,7 @@ export function itemOf(r, f = fieldsOf(r)) {
   return {
     id, kind: f.kind, name: f.title, subtitle: [f.author, f.location, f.surface && f.surface.toLowerCase()].filter(Boolean).join(' · '),
     description: f.description || '', author: f.author, location: f.location, surface: f.surface, stages: f.stages,
-    image: r.shot_v ? `/api/mods/${r.id}/shot?v=${r.shot_v}` : null, group: id, minApp: MODS_APP,
+    image: r.shot_v ? `/api/mods/${r.id}/shot?v=${r.shot_v}` : null, group: id, minApp: MODS_APP, ...(f.access === 'members' ? { members: true } : {}),
     // (its author's own page: where it is from, and where the browser gets it)
     support: f.link ? { name: HOSTS[host] || host, url: f.link } : null, page: f.link,
     package: { version: f.version, ...(f.build ? { acrBuild: f.build } : {}), mod: true, files: [],
@@ -243,11 +246,12 @@ export function itemOf(r, f = fieldsOf(r)) {
 // ------------------------------------------------------------------ the set the rest of the server reads (src/modset.js)
 
 const ITEM_CATS = ['tracks', 'cars'], KEY = 'mods', SHELF_KEY = 'modshelf', KEEP_MS = 5 * 60000, FRESH_MS = 60000;
-/** Every mod that was ever published as the catalogue's items, and the tracks of the ones with a route. */
+/** Every mod that was ever published as the catalogue's items, the pool's that the app doesn't install after them (src/poolmods.js:
+ *  ACR Launcher's library...), and the tracks of the ones with a route. */
 async function buildMods(env) {
   const { results } = await env.DB.prepare(`SELECT ${COLS} FROM mods m LEFT JOIN players p ON p.steam_id = m.steam_id
     WHERE m.published IS NOT NULL ORDER BY m.id LIMIT 2000`).all();
-  const items = results.map((r) => itemOf(r));
+  const own = results.map((r) => itemOf(r)), items = own.concat(poolItems(await poolRows(env), own));
   const ids = items.flatMap((it) => it.stages.map((s) => s.stageId));
   const tracks = ids.length ? (await env.DB.prepare('SELECT r.track, r.stage_id FROM json_each(?) j JOIN routes r ON r.stage_id = j.value')
     .bind(JSON.stringify(ids)).all()).results.map((r) => [r.track, r.stage_id]) : [];
@@ -259,11 +263,13 @@ const SHELF_PHOTOS = ['london', 'thierache', 'chemin-erables'];   // (the app's 
 async function buildShelf(env) {
   const items = catalog('', { app: '99' }).categories.filter((c) => ITEM_CATS.includes(c.id)).flatMap((c) => c.items).filter((it) => !it.mod)
     // (one car in two versions, with a camera and without: once)
-    .filter((it, i, all) => it.kind !== 'car' || !all.slice(0, i).some((x) => x.kind === 'car' && x.image === it.image));
+    .filter((it, i, all) => it.kind !== 'car' || !it.image || !all.slice(0, i).some((x) => x.kind === 'car' && x.image === it.image));
   const ids = items.flatMap((it) => (it.stages || []).map((s) => s.stageId));
   const { results } = await env.DB.prepare('SELECT track, stage_id, length, points FROM routes WHERE stage_id IN (SELECT value FROM json_each(?))').bind(JSON.stringify(ids)).all();
   return items.map((it) => ({ id: it.id, kind: it.kind, title: it.name, author: it.author, location: it.location || null, surface: it.surface || null, description: it.description || '',
     link: (it.support && it.support.url) || null, hostName: (it.support && it.support.name) || null,
+    // (the pool's that the app doesn't install, src/poolmods.js: ACR Launcher's, or their maker's page is all there is)
+    ...(it.install === 'launcher' ? { elsewhere: it.library ? 'launcher' : 'maker', get: it.page } : {}), ...(it.members ? { members: true } : {}), ...(it.cls ? { car: { cls: it.cls } } : {}),
     shot: SHELF_PHOTOS.includes(it.photo) ? `${PHOTOS_URL}/${it.photo}.jpg` : it.image && it.image.startsWith('https:') && it.photo !== 'portugal' ? it.image : null,
     stages: (it.stages || []).map((s) => { const r = results.find((x) => low(x.stage_id) === low(s.stageId));
       return { stageId: s.stageId, name: s.name, ...(r ? { track: r.track, lengthM: Math.round(r.length), line: thinLine(parse(r.points, [])), place: eventItemOf(s.stageId) ? stageParts(r.track).rally : null } : {}) }; }) }));
@@ -273,7 +279,7 @@ export async function loadMods(env, now = Date.now()) {
   setMods(await cached(env, KEY, KEEP_MS, () => buildMods(env)), now);
 }
 export async function modsChanged(env, now = Date.now()) {
-  await dropCached(env, [KEY]);
+  await dropCached(env, [KEY, SHELF_KEY]);
   await loadMods(env, now);
 }
 let going = null;
@@ -341,7 +347,7 @@ export async function testItems(env, me) {
 
 const near = (p, q, m) => Math.hypot(p[0] - q[0], p[1] - q[1]) <= m;
 /** Two runs on one road: the same start and finish, about the same length. */
-const sameRoad = (a, b, la, lb) => near(a[0], b[0], 60) && near(a[a.length - 1], b[b.length - 1], 400) && Math.abs(la - lb) <= 0.15 * la;
+export const sameRoad = (a, b, la, lb) => near(a[0], b[0], 60) && near(a[a.length - 1], b[b.length - 1], 400) && Math.abs(la - lb) <= 0.15 * la;
 
 /** The sender's own clean run on their mod, from their app: which stage and car it was is what the game's save says. */
 async function modRun(req, env, id, me, now, { json, err, check }) {
@@ -725,7 +731,7 @@ async function adminMods(req, env, path, url, now, { json, err }) {
 
   // what goes up: the version waiting, or the one there; `set`'s (or publish's) own changes over it
   const base = { ...fieldsOf(row), ...(action === 'publish' && next ? next : {}) };
-  const own = ['title', 'author', 'version', 'build', 'location', 'surface', 'description', 'link', 'stages', 'car'].filter((k) => b[k] !== undefined);
+  const own = ['title', 'author', 'version', 'build', 'location', 'surface', 'description', 'link', 'stages', 'car', 'access'].filter((k) => b[k] !== undefined);
   let v = base;
   if (own.length || action === 'publish') {
     const c = checkMod({ ...base, ...Object.fromEntries(own.map((k) => [k, b[k]])), file: { name: base.file_name, size: base.file_size, sha256: base.sha256 } });

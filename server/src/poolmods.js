@@ -1,0 +1,375 @@
+// The stages and cars that are in the pool though ACR Daily doesn't install them (the user, 26 Dec 2026, on ACR Launcher,
+// github.com/VictorLab75/AssettoCorsaRally-Launcher: "any tracks and cars there should be compatible with acr daily and
+// automatically added to the pool"). docs/acr-launcher.md has the whole picture; this is the site's side of it.
+//
+// A stage is a stage whichever tool put it in the game: what an event needs of it is its id in the game, its name in the
+// telemetry and its route, never its file. So the pool has two kinds of rows here (table pool_mods), beside the catalogue's own
+// tracks (src/community.js) and the mods drivers share (src/mods.js):
+//
+//   acrlauncher  ACR Launcher's mod library: its list is public (catalog/mods.json) and read every hour (syncLibrary). A new
+//                stage or car there is in the app's DOWNLOADS at the next look, marked as ACR Launcher's: that installs it,
+//                updates it and takes it out, ACR Daily never downloads it. Its stages' and cars' ids are read from the
+//                package's own index, a few hundred KB of it (packageIds).
+//   found        anything else drivers have in their game: put in by hand, or their maker's supporters' only. The app tells the
+//                site of a clean run on a stage nobody has listed (poolRun); once FOUND_DRIVERS different drivers have driven
+//                the same road it is in the pool, before that if the admin says so. A car waits for the admin: its class can't
+//                be read from a run.
+//
+// Each stage is drivable online once it has a route: the first clean run on it, whoever's (src/index.js contributeRoute, as for
+// the game's own new stages); a car once a run has said its name in the telemetry. As every mod they are for community time
+// trials and for what organizers make, never for the dailies, ranked, CAREER or the site's championships (src/leagues.js "The
+// pool"): so nothing that ranks or pays ever needs a mod, bought or not.
+//
+// Members only (`access`: the user, 26 Dec 2026, "the issue of exclusive access for premium patreon members"): some makers give
+// a stage to their supporters first, or only. ACR Daily has no way in: it never hosts, links to or unlocks such a file. Whoever
+// has it in their game drives it online with the others who have it; everyone else sees what it is, whose, and its maker's page.
+// The mark goes by itself when it comes to the public library.
+//
+//   POST /api/pool/run                {track, car, clockMs, points; stageId, pak, ids (the stages in that container); carId, carPak}
+//                                     from the app -> {added, stage: {name, listed, drivers}, car: {name, listed}}
+// Admin (Bearer ADMIN_KEY):
+//   GET  /api/admin/poolmods          every row, with how many drivers have driven it
+//   POST /api/admin/poolmods/sync     the library read now
+//   POST /api/admin/poolmods/:ref     {action: list|hide|set|free, title, author, author_url, location, surface, access, stages:
+//                                     [{stageId, name}], car: {cls, telemetry}} (free: the sync's again)
+
+import { CARS, carByName } from './cars.js';
+import { COMMUNITY, POOL_WORDS } from './community.js';
+import { text } from './leagues.js';
+import { modsChanged, OWN_STAGES, placeOf, sameRoad, SURFACES } from './mods.js';
+import { liveMods, modOfStage, MODS_APP, stageLike } from './modset.js';
+import { routeInfo } from './validate.js';
+import { badWord } from './wordfilter.js';
+import { zipEntries, zipFile } from './zipremote.js';
+
+const REPO = 'VictorLab75/AssettoCorsaRally-Launcher';
+export const LAUNCHER = { name: 'ACR Launcher', page: `https://github.com/${REPO}`, get: `https://github.com/${REPO}/releases/latest`,
+  library: `https://raw.githubusercontent.com/${REPO}/main/catalog/mods.json` };
+/** Different drivers whose clean runs on the same road put a stage nobody listed into the pool. */
+export const FOUND_DRIVERS = 3;
+const MAX = { library: 2e6, mods: 500, stages: 60, runsPerDay: 60 };
+
+const low = (s) => String(s == null ? '' : s).toLowerCase();
+const parse = (s, or) => { try { return s ? JSON.parse(s) : or; } catch { return or; } };
+const REF_RE = /^[a-z0-9][a-z0-9-]{1,79}$/, ID_RE = /^[A-Za-z][A-Za-z0-9_]{2,59}$/, PAK_RE = /^[A-Za-z0-9][A-Za-z0-9 ._()+-]{0,119}$/;
+const https = (u) => { try { const x = new URL(String(u)); return x.protocol === 'https:' && !x.username && x.hostname.includes('.') ? x.href.slice(0, 300) : null; } catch { return null; } };
+const place = (s) => text(s, 30).replace(/[·()<>]/g, '').trim();
+
+export const poolId = (ref) => `pool-${ref}`;
+const COLS = ['ref', 'source', 'kind', 'title', 'author', 'author_url', 'version', 'sha256', 'location', 'surface', 'paks', 'stages', 'car', 'access', 'held', 'status', 'looked', 'created', 'updated'];
+const LISTS = { paks: [], stages: [], car: null, held: [] };
+const rowOf = (r) => ({ ...r, ...Object.fromEntries(Object.entries(LISTS).map(([k, or]) => [k, parse(r[k], or) || or])) });
+const stored = (r) => COLS.map((k) => (k in LISTS ? (r[k] == null ? null : JSON.stringify(r[k])) : r[k] == null ? null : r[k]));
+const putStmt = (env, r) => env.DB.prepare(`INSERT INTO pool_mods (${COLS.join(', ')}) VALUES (${COLS.map(() => '?').join(', ')})
+  ON CONFLICT (ref) DO UPDATE SET ${COLS.slice(1).map((k) => `${k} = excluded.${k}`).join(', ')}`).bind(...stored(r));
+
+/** Every row (a database without the table yet: none). */
+export async function poolRows(env) {
+  try {
+    return (await env.DB.prepare('SELECT * FROM pool_mods ORDER BY created, ref').all()).results.map(rowOf);
+  } catch (e) {
+    if (/no such table/i.test(String(e && e.message))) return [];
+    throw e;
+  }
+}
+
+// ------------------------------------------------------------------ as the catalogue and the events have them (src/modset.js)
+
+/** A row -> the catalogue's item. install 'launcher': the app only looks whether it is in the game (its stages' ids, a car's
+ *  files: carFiles), and opens ACR Launcher for it. library: it is in that one's list; else its maker's page is all there is. */
+export function poolItem(r) {
+  const id = poolId(r.ref), lib = r.source === 'acrlauncher', car = r.car, paks = r.paks;
+  const name = lib ? LAUNCHER.name : 'From drivers’ games';
+  return {
+    id, kind: r.kind, name: r.title, subtitle: [name, r.location, r.surface && r.surface.toLowerCase()].filter(Boolean).join(' · '),
+    description: POOL_WORDS[r.access === 'members' ? 'members' : lib ? 'library' : 'found'],
+    author: r.author, location: r.location || null, surface: r.surface || null, stages: r.stages, image: null, group: id, minApp: MODS_APP,
+    install: 'launcher', library: lib, ...(r.access === 'members' ? { members: true } : {}), version: r.version || null,
+    page: lib ? LAUNCHER.get : r.author_url || null, support: r.author_url ? { name: r.author, url: r.author_url } : null, paks,
+    ...(r.kind === 'car' ? { cls: (car && car.cls) || null, carFiles: paks.flatMap((p) => ['pak', 'ucas', 'utoc'].map((x) => `${p}.${x}`)) } : {}),
+    mod: { live: r.status === 'listed', place: r.kind === 'track' ? placeOf(r.location || place(r.title)) : null,
+      car: r.kind === 'car' && car && car.id && car.telemetry && car.cls ? { name: r.title, id: car.id, cls: car.cls, telemetry: car.telemetry, group: 'Mods',
+        aliases: [], requires: id, minApp: MODS_APP, events: r.status === 'listed' } : null },
+  };
+}
+/** The rows as items beside the drivers' own mods (their items): a stage or a car someone shares there, or the catalogue has, is
+ *  that one, once. Those that were never listed are nobody's yet. */
+export function poolItems(rows, others = []) {
+  const live = others.filter((it) => it.mod.live), has = new Set(live.flatMap((it) => it.stages.map((s) => low(s.stageId))));
+  const cars = new Set(live.map((it) => it.mod.car && low(it.mod.car.id)).filter(Boolean));
+  const out = [];
+  for (const r of rows) {
+    const stages = r.stages.filter((s) => !has.has(low(s.stageId)) && !OWN_STAGES.has(low(s.stageId)));
+    if (r.status === 'waiting' || (r.stages.length && !stages.length) || (r.car && r.car.id && cars.has(low(r.car.id)))) continue;
+    out.push(poolItem({ ...r, stages }));
+  }
+  return out;
+}
+
+// ------------------------------------------------------------------ ACR Launcher's library
+
+/** The class of the game's a car of the library is in, from its name and what is said of it, or null (the admin's to say). */
+export function classOf(words) {
+  const s = low(words), year = +(/\b(19[5-9]\d|20[0-4]\d)\b/.exec(s) || [])[1] || 0;
+  if (/rally ?4\b/.test(s)) return 'Rally4';
+  if (/rally ?2\b|\br5\b/.test(s)) return 'Rally2/R5';
+  if (/\bwrc\b|world rally car/.test(s)) return year && year < 1997 ? null : year > 2003 ? 'WR EVO2' : 'WR EVO1';
+  if (/group ?b\b|\bgr\.? ?b\b/.test(s)) return /rear[- ]wheel/.test(s) ? 'B2' : 'B1';
+  if (/kit ?car|\bmaxi\b/.test(s)) return 'K11';
+  if (/group ?a\b|\bgr\.? ?a\b/.test(s)) return year > 1993 ? 'A8 EVO3' : 'A8 EVO2';
+  if (/group ?4\b|\bgr\.? ?4\b/.test(s)) return 'H1';
+  return null;
+}
+const surfaceOf = (words) => {
+  const is = [['Gravel', /gravel|dirt/], ['Tarmac', /tarmac|asphalt/], ['Snow', /\bsnow|\bice\b/]].filter(([, re]) => re.test(low(words))).map(([s]) => s);
+  return is.length > 1 ? 'Mixed' : is[0] || null;
+};
+/** Whether the library says an entry is not for everyone: a field of its own for it (it has none yet), or nothing to download but a
+ *  page where makers have supporters. */
+const membersOnly = (m) => (m.members === true || /member|patreon|supporter|premium|early/i.test([m.access, m.tier].filter((x) => typeof x === 'string').join(' ')) ||
+  (!(m.download && https(m.download.url)) && /^https:\/\/(www\.)?(patreon|ko-fi|buymeacoffee)\.com\//i.test(String(m.page || m.author_url))) ? 'members' : null);
+
+/** An entry of the library's list -> a row's fields, or null: a livery, or not one we can read. */
+export function libraryRow(m) {
+  const kind = m && { stage: 'track', car: 'car' }[m.kind], ref = String((m && m.id) || '');
+  if (!kind || !REF_RE.test(ref)) return null;
+  const whole = text(m.name, 80), cut = kind === 'track' ? whole.indexOf(' - ') : -1;
+  if (whole.length < 2 || badWord(whole)) return null;
+  const said = `${whole} ${text(m.description, 400)}`, d = m.download || {}, sha = low(d.sha256);
+  // ("ACRLauncher exclusive": theirs)
+  const author = text(m.author, 60);
+  return { ref, source: 'acrlauncher', kind, title: (cut > 0 ? whole.slice(cut + 3) : kind === 'car' ? whole.replace(/ - /g, ' ') : whole).slice(0, 60),
+    author: !author || /^acr ?launcher/i.test(author) ? LAUNCHER.name : author, author_url: https(m.author_url), version: text(m.version, 40) || null,
+    sha256: /^[0-9a-f]{64}$/.test(sha) ? sha : null, location: kind === 'track' ? place(cut > 0 ? whole.slice(0, cut) : whole) || null : null,
+    surface: kind === 'track' ? surfaceOf(said) : null, paks: (Array.isArray(m.paks) ? m.paks : []).map(String).filter((p) => PAK_RE.test(p)).slice(0, 20),
+    cls: kind === 'car' ? classOf(said) : null, access: membersOnly(m), url: https(d.url), size: Math.round(+d.size) || 0 };
+}
+
+/** The catalogue's own item an entry is the very file of, or has the same containers as (Costa Brava: Albert Palahí's), or null. */
+export function ownItem(r) {
+  const paks = new Set(r.paks.map(low));
+  return COMMUNITY.flatMap((c) => c.items).find((it) => {
+    const p = it.package || {}, files = (p.files || []).map((f) => low(f.name).replace(/\.[a-z]+$/, ''));
+    return (r.sha256 && p.zip && low(p.zip.sha256) === r.sha256) || files.some((f) => paks.has(f));
+  }) || null;
+}
+
+/** What a package's containers name in the game: {stages: [ids], cars: [ids]} (their pace notes' names; the car's own data table
+ *  folder), read from their index alone. */
+export async function packageIds(url, size, opts = {}) {
+  const list = (await zipEntries(url, size, opts)).filter((e) => /\.utoc$/i.test(e.name) && e.size < 64 << 20).slice(0, 12);
+  if (!list.length) throw new Error('no containers in it');
+  const stages = new Map(), cars = new Map();
+  for (const e of list) {
+    const s = new TextDecoder('latin1').decode(await zipFile(url, e, opts));
+    for (const [re, to] of [[/DT_Pacenote([A-Za-z0-9_]{3,60})/g, stages], [/\bBC_([A-Za-z0-9]{3,60})\.uasset/g, cars]]) {
+      for (const m of s.matchAll(re)) if (ID_RE.test(m[1])) to.set(low(m[1]), m[1]);
+    }
+    // (a car's own blueprint is BC_<its id>, beside other BC_ ones of its parts: its folder's name says which)
+    for (const k of [...cars.keys()]) if (!new RegExp(`(^|[^A-Za-z0-9])${cars.get(k)}[^A-Za-z0-9]`).test(s.replaceAll(`BC_${cars.get(k)}.uasset`, ''))) cars.delete(k);
+  }
+  return { stages: [...stages.values()].slice(0, MAX.stages), cars: [...cars.values()] };
+}
+
+/** Names for stages nobody has named yet, from their ids: what they all start with off, their direction in words.
+ *  (RallyMikolajkiCut1Reverse -> 'Mikolajki 1 Reverse') */
+export function stageName(id) {
+  const reverse = /reverse$/i.test(id);
+  const s = id.replace(/(Full)?(Forward|Reverse)$/i, '').replace(/^(Rally|Rs|Stage)(?=[A-Z])/i, '').replace(/_/g, ' ').replace(/Cut(?=\d)/g, ' ')
+    .replace(/([a-z])([A-Z0-9])/g, '$1 $2').replace(/(\d)([A-Z])/g, '$1 $2').replace(/\s+/g, ' ').trim();
+  return ((s || id) + (reverse ? ' Reverse' : '')).slice(0, 60);
+}
+const named = (ids, had) => ids.map((id) => stageLike(had, id) || { stageId: id, name: stageName(id) });
+
+/** The library read and the pool put right by it. Nothing is changed when its list can't be read or is empty. -> {listed, added, changed,
+ *  gone, read, errors} or {error}. One new package's index is read at a time (reads), 10 to 50 ms of work: more than the free plan's 10 ms,
+ *  so a run may be cut short by it. That one is marked before ('tried <sha256>') and not read again until the admin asks (force); a
+ *  driver's run on its stage or in its car says the same (poolRun). */
+export async function syncLibrary(env, now = Date.now(), { get = fetch, reads = 1, force = false } = {}) {
+  let list;
+  try {
+    const r = await get(LAUNCHER.library, { headers: { 'User-Agent': 'ACR-Daily' }, signal: AbortSignal.timeout(15000), cf: { cacheTtl: 300 } });
+    if (!r.ok) return { error: `the library's list: ${r.status}` };
+    const s = await r.text();
+    if (s.length > MAX.library) return { error: "the library's list is too big" };
+    list = JSON.parse(s).mods;
+  } catch (e) {
+    return { error: `the library's list: ${(e && e.message) || e}` };
+  }
+  const rows = (Array.isArray(list) ? list : []).slice(0, MAX.mods).map(libraryRow).filter(Boolean);
+  if (!rows.length) return { error: "the library's list has no stages or cars in it" };
+  const had = await poolRows(env), out = { listed: 0, added: [], changed: [], gone: [], read: [], errors: [] }, stmts = [];
+  for (const x of rows) {
+    if (ownItem(x)) continue;                             // (the catalogue has it, with an INSTALL of its own)
+    const { url, size, cls, ...m } = x, old = had.find((r) => r.ref === x.ref && r.source === 'acrlauncher');
+    if (!old && had.some((r) => r.ref === x.ref)) continue;
+    const held = old ? old.held : [], r = { ...(old || { stages: [], car: null, held: [], looked: null, created: now }), ...m };
+    for (const k of held) if (k !== 'car' && k !== 'stages') r[k] = old[k];
+    // (a place or a surface it says no more of: what was known stays)
+    if (old) for (const k of ['surface', 'location']) if (!r[k]) r[k] = old[k];
+    if (x.kind === 'car' && !r.car) r.car = { id: null, telemetry: null, cls: null };
+    if (x.kind === 'car' && !r.car.cls) r.car = { ...r.car, cls };
+    r.status = old && old.status === 'hidden' ? 'hidden' : 'listed';
+    if (url && size && x.sha256 && r.looked !== x.sha256 && (force || r.looked !== `tried ${x.sha256}`) && out.read.length + out.errors.length < reads) {
+      try {
+        await putStmt(env, { ...r, looked: `tried ${x.sha256}`, updated: now }).run();
+        const ids = await packageIds(url, size, { get });
+        if (x.kind === 'track' && ids.stages.length) r.stages = named(ids.stages.filter((id) => !OWN_STAGES.has(low(id))), r.stages);
+        const id = ids.cars.find((c) => !CARS.some((o) => low(o.id) === low(c)));
+        // (another id: another car, its name in the telemetry to be learned again)
+        if (x.kind === 'car' && id) r.car = low(id) === low(r.car.id) ? { ...r.car, id } : { ...r.car, id, telemetry: null };
+        r.looked = x.sha256;
+        out.read.push(x.ref);
+      } catch (e) {
+        out.errors.push(`${x.ref}: ${(e && e.message) || e}`);   // (tried again in an hour)
+        r.looked = null;
+      }
+    }
+    if (r.status === 'listed') out.listed += 1;
+    if (!old || out.errors.some((e) => e.startsWith(`${x.ref}:`)) || COLS.some((k) => k !== 'updated' && JSON.stringify(old[k] ?? null) !== JSON.stringify(r[k] ?? null))) {
+      stmts.push(putStmt(env, { ...r, updated: now }));
+      out[old ? 'changed' : 'added'].push(x.ref);
+    }
+  }
+  for (const r of had) {                                  // (off the library: off the pool; its events keep their names)
+    if (r.source !== 'acrlauncher' || r.status !== 'listed' || rows.some((x) => x.ref === r.ref)) continue;
+    stmts.push(env.DB.prepare("UPDATE pool_mods SET status = 'gone', updated = ? WHERE ref = ?").bind(now, r.ref));
+    out.gone.push(r.ref);
+  }
+  if (stmts.length) {
+    await env.DB.batch(stmts);
+    await modsChanged(env, now);
+  }
+  return out;
+}
+
+// ------------------------------------------------------------------ what drivers have in their games
+
+/** The stage of a pool item, as contributeRoute asks: its id as its card has it when it is one of these (listed), else null. (The
+ *  names of a package's pace notes, which the ids are read from, may spell it another way than a driver's save: modset stageLike.) */
+export function poolStageId(id) {
+  const s = modOfStage(id, true);
+  if (s) return s.item.install === 'launcher' ? s.stageId : null;
+  for (const it of liveMods()) { const x = it.install === 'launcher' && stageLike(it.stages, id); if (x) return x.stageId; }
+  return null;
+}
+
+const slug = (pak) => 'x-' + (low(pak).replace(/_\d*_?p$|_p$/, '').replace(/^z+_|^pakchunk\d+[-_]?/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70) || 'mod');
+const titleOf = (pak) => stageName(pak.replace(/_\d*_?P$/, '').replace(/^z+_|^pakchunk\d+[-_]?/gi, '').replace(/[^A-Za-z0-9]+/g, '_')) || pak;
+const stmtRun = (env, x, me, now) => env.DB.prepare(`INSERT INTO pool_runs (key, steam_id, id, name, pak, ids, points, length, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+  ON CONFLICT (key, steam_id) DO UPDATE SET id = excluded.id, name = excluded.name, pak = excluded.pak, ids = excluded.ids, points = excluded.points,
+    length = excluded.length, created = excluded.created`).bind(x.key, me.steam_id, x.id, x.name, x.pak, JSON.stringify(x.ids), x.points || null, x.length || null, now);
+
+/** A driver's clean run on a stage or in a car the site doesn't know all of (the app sends no others). */
+export async function poolRun(req, env, me, now, { json, err, check }) {
+  const b = await req.json().catch(() => null) || {};
+  const track = String(b.track || '').trim(), bad = check({ ...b, track, stageId: null });
+  if (bad) return err(`that run does not count: ${bad}`, 422);
+  const day = await env.DB.prepare('SELECT COUNT(*) AS n FROM pool_runs WHERE steam_id = ? AND created > ?').bind(me.steam_id, now - 86400000).first();
+  if (day.n >= MAX.runsPerDay) return json({ added: false, reason: 'enough for today' });
+  const stage = await stageRun(env, me, now, b, track, await poolRows(env)), car = await carRun(env, me, now, b, await poolRows(env));
+  if ((stage && stage.listed) || (car && car.listed)) await modsChanged(env, now);
+  return json({ added: !!(stage || car), ...(stage ? { stage } : {}), ...(car ? { car } : {}) });
+}
+
+/** The run's stage, when it is in no list: -> {name, listed, drivers} or null (nothing to learn from it). */
+async function stageRun(env, me, now, b, track, rows) {
+  const id = ID_RE.test(b.stageId) ? b.stageId : null, pak = PAK_RE.test(b.pak) ? b.pak : null;
+  if (!id || !pak || OWN_STAGES.has(low(id)) || modOfStage(id) || poolStageId(id)) return null;
+  const ids = [...new Set([id, ...(Array.isArray(b.ids) ? b.ids : []).filter((x) => ID_RE.test(x) && !OWN_STAGES.has(low(x)) && !modOfStage(x))])].slice(0, MAX.stages);
+  const info = routeInfo(b.points), x = { key: `stage:${low(id)}`, id, name: track, pak, ids, points: JSON.stringify(b.points.map((p) => [p[0], p[1]])), length: info.length };
+  await stmtRun(env, x, me, now).run();
+  const { results: runs } = await env.DB.prepare(`SELECT r.steam_id, r.ids, r.points, r.length FROM pool_runs r JOIN players p ON p.steam_id = r.steam_id
+    WHERE r.key = ? AND r.name = ? AND COALESCE(p.banned, 0) = 0`).bind(x.key, track).all();
+  const same = runs.filter((r) => r.steam_id === me.steam_id || sameRoad(b.points, parse(r.points, [[0, 0]]), info.length, r.length));
+  // its mod: one the library has whose package couldn't be read, or one found before by its container; else a new one
+  const row = rows.find((r) => r.kind === 'track' && r.paks.some((p) => low(p) === low(pak))) ||
+    { ref: slug(pak), source: 'found', kind: 'track', title: titleOf(pak), author: 'its maker', location: null, surface: null, paks: [pak], stages: [], car: null, held: [], status: 'waiting', created: now };
+  if (row.status === 'hidden' || rows.some((r) => r.ref === row.ref && r !== row)) return { name: track, listed: false, drivers: same.length };
+  const taken = await env.DB.prepare('SELECT stage_id FROM routes WHERE track = ?').bind(track).first();
+  const known = row.status === 'listed', words = [row.title, track, ...ids.map(stageName)];
+  const enough = (known || same.length >= FOUND_DRIVERS) && !taken && !words.some(badWord);
+  // (only the ids every one of them has: one driver's app can't put others in)
+  const all = enough && !known ? ids.filter((i) => same.every((r) => parse(r.ids, []).some((y) => low(y) === low(i)))) : [id];
+  const stages = row.stages.concat(all.filter((i) => !row.stages.some((s) => low(s.stageId) === low(i))).map((i) => ({ stageId: i, name: stageName(i) })));
+  const to = { ...row, stages: enough || !known ? stages : row.stages, status: enough ? 'listed' : row.status, updated: now };
+  await env.DB.batch([putStmt(env, to), ...(enough ? [env.DB.prepare(`INSERT OR IGNORE INTO routes (track, points, length, updated, stage_id, contributed_by)
+    SELECT ?1, ?2, ?3, ?4, ?5, ?6 WHERE NOT EXISTS (SELECT 1 FROM routes WHERE lower(stage_id) = lower(?5))`).bind(track, x.points, info.length, now, id, me.steam_id)] : [])]);
+  return { name: track, listed: enough, drivers: same.length };
+}
+
+/** The run's car, when it is a mod whose name in the telemetry isn't known -> {name, listed} or null. */
+async function carRun(env, me, now, b, rows) {
+  const id = ID_RE.test(b.carId) ? b.carId : null, name = text(b.car, 80), pak = PAK_RE.test(b.carPak) ? b.carPak : null, is = (c) => !!(c && low(c.id) === low(id));
+  if (!id || !name || !pak || CARS.some(is) || liveMods().some((it) => is(it.mod.car))) return null;
+  const cars = rows.filter((r) => r.kind === 'car');
+  const of = cars.find((r) => is(r.car)) || cars.find((r) => !(r.car && r.car.id) && r.paks.some((p) => low(p) === low(pak)));
+  if (of && (of.status === 'hidden' || (of.car && of.car.telemetry))) return null;
+  await stmtRun(env, { key: `car:${low(id)}`, id, name, pak, ids: [] }, me, now).run();
+  // (a mod made from one of the game's own cars may keep its name: that only when two drivers say so)
+  const { n } = await env.DB.prepare(`SELECT COUNT(*) AS n FROM pool_runs r JOIN players p ON p.steam_id = r.steam_id
+    WHERE r.key = ? AND r.name = ? AND COALESCE(p.banned, 0) = 0`).bind(`car:${low(id)}`, name).first();
+  const row = of || { ref: slug(pak), source: 'found', kind: 'car', title: titleOf(id), author: 'its maker', location: null, surface: null, paks: [pak], stages: [], car: null, held: [], status: 'waiting', created: now };
+  if ((carByName(name) && n < 2) || (!of && rows.some((r) => r.ref === row.ref)) || badWord(row.title)) return { name, listed: false };
+  const car = { cls: null, ...(row.car || {}), id, telemetry: name };
+  await putStmt(env, { ...row, car, updated: now }).run();
+  return { name, listed: row.status === 'listed' && !!car.cls };
+}
+
+// ------------------------------------------------------------------ the admin's
+
+export async function poolAdmin(req, env, path, now, { json, err }, opts = {}) {
+  if (path === '/api/admin/poolmods' && req.method === 'GET') {
+    const [rows, runs] = [await poolRows(env), (await env.DB.prepare('SELECT key, pak, id, name, COUNT(*) AS drivers FROM pool_runs GROUP BY key, name').all()).results];
+    const ids = rows.flatMap((r) => r.stages.map((s) => s.stageId));
+    const routes = (await env.DB.prepare('SELECT stage_id, track, length, contributed_by FROM routes WHERE lower(stage_id) IN (SELECT lower(value) FROM json_each(?))').bind(JSON.stringify(ids)).all()).results;
+    return json({ classes: [...new Set(CARS.map((c) => c.cls))], mods: rows.map((r) => ({ ...r, item: poolId(r.ref),
+      stages: r.stages.map((s) => { const x = routes.find((y) => low(y.stage_id) === low(s.stageId)); return { ...s, ...(x ? { track: x.track, lengthM: Math.round(x.length), driven: x.contributed_by !== 'game-files' } : {}) }; }),
+      runs: runs.filter((x) => r.paks.some((p) => low(p) === low(x.pak))).map((x) => ({ id: x.id, name: x.name, drivers: x.drivers })) })) });
+  }
+  if (req.method !== 'POST') return err('not found', 404);
+  if (path === '/api/admin/poolmods/sync') return json(await syncLibrary(env, now, { ...opts, force: true }));
+  const m = path.match(/^\/api\/admin\/poolmods\/([a-z0-9-]{2,80})$/), row = m && (await poolRows(env)).find((r) => r.ref === m[1]);
+  if (!row) return err('no such mod', 404);
+  const b = await req.json().catch(() => ({})) || {}, r = { ...row, held: [...row.held] };
+  if (!['list', 'hide', 'set', 'free'].includes(b.action)) return err('status: the action is list, hide, set or free');
+  const hold = (k, v) => { r[k] = v; if (!r.held.includes(k)) r.held.push(k); };
+  if (b.title !== undefined) { const t = text(b.title, 60); if (t.length < 2) return err('status: a name of 2 to 60 characters'); hold('title', t); }
+  if (b.author !== undefined) hold('author', text(b.author, 60) || 'its maker');
+  if (b.author_url !== undefined) { const u = b.author_url ? https(b.author_url) : null; if (b.author_url && !u) return err('status: its page: an https:// address'); hold('author_url', u); }
+  if (b.location !== undefined) hold('location', place(b.location) || null);
+  if (b.surface !== undefined) { if (b.surface && !SURFACES.includes(b.surface)) return err(`status: the surface: ${SURFACES.join(', ')}`); hold('surface', b.surface || null); }
+  if (b.access !== undefined) { if (![null, '', 'members'].includes(b.access)) return err('status: access: members, or empty'); hold('access', b.access || null); }
+  if (Array.isArray(b.stages)) {                          // (names only: which stages it has, its package or the drivers' games say)
+    r.stages = r.stages.map((s) => { const to = b.stages.find((x) => x && low(x.stageId) === low(s.stageId)), n = to && text(to.name, 60); return n ? { ...s, name: n } : s; });
+  }
+  if (b.car && r.kind === 'car') {
+    const c = { id: null, telemetry: null, cls: null, ...(r.car || {}) };
+    if (b.car.cls !== undefined) { if (!CARS.some((x) => x.cls === b.car.cls)) return err("status: the car's class: one of the game's"); c.cls = b.car.cls; }
+    if (b.car.telemetry !== undefined) c.telemetry = text(b.car.telemetry, 80) || null;
+    r.car = c;
+  }
+  if (b.action === 'free') r.held = [];
+  if (b.action === 'hide') r.status = 'hidden';
+  if (b.action === 'list') {
+    if (r.kind === 'track' && !r.stages.length) return err('status: it has no stages yet', 409);
+    if (r.kind === 'car' && !(r.car && r.car.id && r.car.cls)) return err("status: say the car's class first", 409);
+    r.status = 'listed';
+  }
+  const stmts = [putStmt(env, { ...r, updated: now })];
+  if (r.status === 'listed') {
+    // the stages someone has driven already have their road from it (the one with the most drivers' name, the last run)
+    const { results } = await env.DB.prepare(`SELECT id, name, points, length, steam_id FROM pool_runs WHERE points IS NOT NULL AND key IN (SELECT 'stage:' || lower(value) FROM json_each(?))
+      ORDER BY created`).bind(JSON.stringify(r.stages.map((s) => s.stageId))).all();
+    for (const x of new Map(results.map((y) => [low(y.id), y])).values()) {
+      stmts.push(env.DB.prepare(`INSERT OR IGNORE INTO routes (track, points, length, updated, stage_id, contributed_by)
+        SELECT ?1, ?2, ?3, ?4, ?5, ?6 WHERE NOT EXISTS (SELECT 1 FROM routes WHERE lower(stage_id) = lower(?5))`).bind(x.name, x.points, x.length, now, x.id, x.steam_id));
+    }
+  }
+  await env.DB.batch(stmts);
+  await modsChanged(env, now);
+  return json({ ref: r.ref, status: r.status, held: r.held });
+}
+
+/** The runs kept only to find what nobody listed: gone after a year (src/index.js scheduled). */
+export const poolCleanup = (env, now) => env.DB.prepare('DELETE FROM pool_runs WHERE created < ?').bind(now - 366 * 86400000);

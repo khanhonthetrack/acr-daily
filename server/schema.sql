@@ -915,7 +915,8 @@ CREATE TABLE IF NOT EXISTS mods (
   shot_v      TEXT,                      -- the preview's version (its address changes with it)
   created     INTEGER NOT NULL,
   updated     INTEGER NOT NULL,
-  published   INTEGER                    -- first shown
+  published   INTEGER,                   -- first shown
+  access      TEXT                       -- NULL: anyone's / members: for its maker's supporters only, whose link is their page (0113)
 );
 CREATE INDEX IF NOT EXISTS mods_status ON mods (status, kind);
 CREATE INDEX IF NOT EXISTS mods_driver ON mods (steam_id, created);
@@ -970,6 +971,45 @@ CREATE TABLE IF NOT EXISTS mod_runs (
 
 -- (a mod's stages looked up by their id: src/mods.js loadMods)
 CREATE INDEX IF NOT EXISTS routes_stage ON routes (stage_id);
+
+-- Stages and cars that are in the pool though ACR Daily doesn't install them (src/poolmods.js; migration 0113): ACR Launcher's
+-- library, and the ones found in drivers' own games. Never a file, never a link to one
+CREATE TABLE IF NOT EXISTS pool_mods (
+  ref         TEXT PRIMARY KEY,          -- the library's own id ('poland-gmina-mragowo'), or a found one's ('x-' + its pak)
+  source      TEXT NOT NULL,             -- acrlauncher (its library) / found (in drivers' games)
+  kind        TEXT NOT NULL,             -- track / car
+  title       TEXT NOT NULL,
+  author      TEXT NOT NULL,
+  author_url  TEXT,                      -- its maker's page (https), for who wants it
+  version     TEXT,
+  sha256      TEXT,                      -- the library's, of its package: when it changes, its ids are read again
+  location    TEXT,                      -- a stage's place, as events list it
+  surface     TEXT,                      -- Tarmac / Gravel / Snow / Mixed, when known
+  paks        TEXT NOT NULL DEFAULT '[]',   -- JSON: its containers' names in the game, without extension
+  stages      TEXT NOT NULL DEFAULT '[]',   -- JSON [{stageId, name}]
+  car         TEXT,                      -- JSON {id, telemetry, cls}: in the pool once all three are known
+  access      TEXT,                      -- NULL: anyone's / members: for its maker's supporters (Patreon...) only
+  held        TEXT NOT NULL DEFAULT '[]',   -- JSON: the fields the admin set, which the sync leaves as they are
+  status      TEXT NOT NULL,             -- listed / waiting (found, not enough drivers yet) / gone (off the library) / hidden (the admin)
+  looked      TEXT,                      -- the sha256 its ids were read from
+  created     INTEGER NOT NULL,
+  updated     INTEGER NOT NULL
+);
+
+-- Clean runs on a stage or in a car the site doesn't know (or whose name in the telemetry it doesn't): one a driver each
+CREATE TABLE IF NOT EXISTS pool_runs (
+  key      TEXT NOT NULL,                -- 'stage:<id>' / 'car:<id>', in small letters
+  steam_id TEXT NOT NULL,
+  id       TEXT NOT NULL,                -- as the game spells it
+  name     TEXT NOT NULL,                -- the stage's or the car's in the telemetry
+  pak      TEXT NOT NULL,                -- the container it is in
+  ids      TEXT NOT NULL,                -- JSON: that container's stages
+  points   TEXT,                         -- JSON [[x, z], ...]: a stage's
+  length   REAL,
+  created  INTEGER NOT NULL,
+  PRIMARY KEY (key, steam_id)
+);
+CREATE INDEX IF NOT EXISTS pool_runs_created ON pool_runs (created);
 
 -- A test build's daily runs that didn't count (src/voids.js): started with START OFFICIAL RALLY and finished, but without
 -- the game's official time (Practice, Single Rally Stage, or a time the game lost). Not DNFs: their start is forgotten

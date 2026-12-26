@@ -102,6 +102,13 @@
                                                          versions of ones that are up too), with their link and file
                                                          and their sender's runs (testing: not all driven yet); or
                                                          look at them on the /admin page, Mods tab
+  python admin.py pool                                   the stages and cars in the pool that the app doesn't install:
+                                                         ACR Launcher's mod library and what drivers have in their games
+  python admin.py pool sync                              ACR Launcher's library read now (it is read every hour)
+  python admin.py pool <its ref> list|hide|set|free [--title "..."] [--author "..."] [--page https://...] [--place "..."]
+                         [--surface Gravel] [--access members|""] [--class "WR EVO1"] [--telemetry "..."]
+                                                         put one in the pool, hide it, put it right (what you set stays
+                                                         when the library changes; free: the library's word again)
   python admin.py mod 12 publish|reject|redrive|hide|clear|set|delete ["note for the sender"] [--link https://...]
                          [--events on|off] [--file C:\\Downloads\\mod.zip] [--stage <its id>]
                                                          publish one (or its new version), turn it down or take it off
@@ -142,15 +149,16 @@ KEY = os.environ.get('ACR_DAILY_ADMIN_KEY', '')
 def draw_community(cat, n, max_km=16.0, rng=random, car=None):
     """n community stages at random from /api/catalog's answer (the drivers' mods with them), each with a random car of the
     game's or of the drivers' -> ['track|car', ...]. The place is drawn first, then its stage: one with many variants comes
-    up no more often than one with a single road. car: this one on all of them."""
+    up no more often than one with a single road. car: this one on all of them. Never one that only its maker's supporters
+    can get (docs/acr-launcher.md: what the site itself makes is for everyone)."""
     places = {}
     for r in cat['rallies']:
-        fits = [s['track'] for s in r['stages'] if s['lengthM'] <= max_km * 1000] if r.get('community') else []
+        fits = [s['track'] for s in r['stages'] if s['lengthM'] <= max_km * 1000 and not s.get('members')] if r.get('community') else []
         if fits:
             places[r['name']] = fits
     if len(places) < n:
         sys.exit('only %d community places with a stage of up to %g km' % (len(places), max_km))
-    cars = [car] * n if car else rng.sample([c['name'] for c in cat['cars'] + cat.get('modCars', [])], n)
+    cars = [car] * n if car else rng.sample([c['name'] for c in cat['cars'] + cat.get('modCars', []) if not c.get('members')], n)
     return ['%s|%s' % (rng.choice(places[p]), car) for p, car in zip(rng.sample(sorted(places), n), cars)]
 
 
@@ -301,6 +309,21 @@ def print_mod(m):
                                                                r['clockMs'] // 60000, r['clockMs'] % 60000 / 1000, r.get('car'), r.get('track')))
     if m['status'] not in ('testing', 'pending'):
         print('      %d vote(s), %s stars, %d download(s)' % (m['votes'], m['stars'], m['clicks']))
+
+
+def print_pool(m):
+    """pool: one of the stages and cars the app doesn't install itself (server/src/poolmods.js)."""
+    car = m.get('car') or {}
+    print('%-30s %-8s %-5s %-28s by %s%s' % (m['ref'], m['status'], m['kind'], m['title'], m['author'], ', SUPPORTERS ONLY' if m.get('access') == 'members' else ''))
+    print('      %s%s%s' % ("ACR Launcher's library" if m['source'] == 'acrlauncher' else "found in drivers' games",
+                            ', %s' % m['location'] if m.get('location') else '', ', %s' % ', '.join(m['paks']) if m['paks'] else ''))
+    for s in m['stages']:
+        print('      %-40s %s' % ('%s (%s)' % (s['name'], s['stageId']), '%.2f km, %s' % (s['lengthM'] / 1000, 'driven' if s['driven'] else 'route from the game files')
+                                  if s.get('track') else 'no route yet: the first clean run makes it'))
+    if m['kind'] == 'car':
+        print('      car: %s, %s, %s' % (car.get('id') or '(id not known)', car.get('cls') or 'NO CLASS', car.get('telemetry') or '(its name comes with the first run in it)'))
+    if m.get('runs'):
+        print('      runs: %s' % ', '.join('%s (%s) x%d' % (r['name'], r['id'], r['drivers']) for r in m['runs']))
 
 
 def same_file(mod_id, path):
@@ -632,6 +655,28 @@ def main(a):
         r = call('POST', '/api/admin/mods/%s' % a[1], body)
         print('mod #%s: %s%s%s' % (r['id'], 'deleted' if r.get('deleted') else r['status'], ', in events' if r.get('events') else '',
                                    ' (the sender is told)' if r.get('told') else ''))
+    elif a[0] == 'pool' and len(a) == 1:
+        for m in call('GET', '/api/admin/poolmods')['mods']:
+            print_pool(m)
+    elif a[0] == 'pool' and a[1] == 'sync':
+        r = call('POST', '/api/admin/poolmods/sync', {})
+        if r.get('error'):
+            sys.exit(r['error'])
+        print('%d in the pool%s' % (r['listed'], ''.join('; %s: %s' % (k, ', '.join(r[k])) for k in ('added', 'changed', 'gone', 'errors') if r[k])))
+    elif a[0] == 'pool':
+        body, rest = {'action': a[2]}, a[3:]
+        while rest:
+            x = rest.pop(0)
+            v = rest.pop(0) if rest else sys.exit('%s: its value is missing' % x)
+            k = {'--title': 'title', '--author': 'author', '--page': 'author_url', '--place': 'location', '--surface': 'surface', '--access': 'access'}.get(x)
+            if k:
+                body[k] = v
+            elif x in ('--class', '--telemetry'):
+                body.setdefault('car', {})['cls' if x == '--class' else 'telemetry'] = v
+            else:
+                sys.exit('%s: not an option of pool' % x)
+        r = call('POST', '/api/admin/poolmods/%s' % a[1], body)
+        print('%s: %s%s' % (r['ref'], r['status'], ', set by you: %s' % ', '.join(r['held']) if r['held'] else ''))
     elif a[0] == 'livery-import':
         import_liveries(a[1], pending='--pending' in a[2:])
     elif a[0] == 'move-traces':

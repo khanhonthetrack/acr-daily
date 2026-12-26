@@ -408,6 +408,10 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
       if ((ev.body.closes && ev.body.closes <= at) || (ev.body.opens && ev.body.opens >= at)) continue;
       warn(`${g.name ? `Event "${g.name}": ` : ''}${all.filter((s) => s.changes === at).map((s) => s.name).join(', ')}: a new version comes on ${new Date(at).toISOString().slice(0, 16).replace('T', ' ')} UTC. Close the event before then, or open it after: one open at that moment changes stages halfway.`, g.first);
     }
+    // (a mod its maker gives to supporters only: src/poolmods.js)
+    const own = !ev ? [] : cat.rallies.flatMap((r) => r.stages).filter((s) => s.members && ev.body.stages.some((x) => x.track === s.track))
+      .concat((cat.modCars || []).filter((c) => c.members && c.name === ev.body.car)).map((x) => x.name);
+    if (own.length) warn(`${g.name ? `Event "${g.name}": ` : ''}${own.join(', ')}: only its maker's supporters can get it. Nobody else can drive this event.`, g.first);
   }
   // (the problems in the order of the sheet: the rows, then those of the whole file)
   errors.sort((a, b) => (a.row == null ? -1 : b.row == null ? 1 : a.row - b.row || order.get(a) - order.get(b)));

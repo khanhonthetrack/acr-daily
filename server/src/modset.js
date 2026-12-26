@@ -1,4 +1,5 @@
-// The drivers' mods as the rest of the server looks them up (src/mods.js fills this in; no imports, so anything may ask):
+// The drivers' mods, and ACR Launcher's and the others in the pool that the app doesn't install itself (src/poolmods.js), as the
+// rest of the server looks them up (src/mods.js fills this in; no imports, so anything may ask):
 // which mod a stage, a car or a track is of. The catalogue's own items (src/community.js) are written in the code; the
 // mods are in the database, and what asks about them is not (itemOfStage, menuName, stageParts, carByName's callers: plain
 // functions, called in the middle of others). So each request starts by making sure the set kept here is fresh enough

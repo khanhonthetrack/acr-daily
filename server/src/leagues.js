@@ -186,7 +186,7 @@ export function catalog(routes, now = Date.now()) {
       if (!community.has(rally)) community.set(rally, []);
       // (minApp: the first app that drives it in an event, eventAppOf)
       community.get(rally).push({ track: r.track, stageId: r.stage_id, name: menuName(r.stage_id) || stageParts(r.track).stageName,
-        lengthM: Math.round(r.length || 0), surface: item.surface || null, requires: item.id, minApp: eventAppOf(item),
+        lengthM: Math.round(r.length || 0), surface: item.surface || null, requires: item.id, minApp: eventAppOf(item), ...(item.members ? { members: true } : {}),
         // (when a new version takes its place: the form and the sheets warn, an event open at that moment changes stages)
         ...(item.changes > now ? { changes: item.changes } : {}) });
       continue;
@@ -210,7 +210,7 @@ export function catalog(routes, now = Date.now()) {
       })),
     cars: CARS.map((c) => ({ name: c.name, id: c.id, cls: c.cls, group: c.group })),
     // (apart: the drivers' mods an event may be all in, its one car; nothing draws from these, no class has them)
-    modCars: eventModCars().map((c) => ({ name: c.name, id: c.id, cls: c.cls, group: c.group, requires: c.requires, minApp: c.minApp })),
+    modCars: eventModCars().map((c) => ({ name: c.name, id: c.id, cls: c.cls, group: c.group, requires: c.requires, minApp: c.minApp, ...(c.members ? { members: true } : {}) })),
     classes,
     weathers: Object.entries(WEATHER).map(([id, w]) => ({ id, label: w.label, game: w.game })),
     rules: { penalty: PENALTIES, levels: LEVELS, assists: ASSISTS, camera: CAMERAS, defaults: DEFAULT_RULES },
