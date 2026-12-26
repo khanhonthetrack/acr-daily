@@ -211,7 +211,7 @@ export default {
  "{0} new mods a day, and {1} at most that are not up yet: drive the ones you sent, or delete one": "{0} nouveaux mods par jour, et {1} au maximum qui ne sont pas encore en ligne : parcours ceux qui sont envoyés, ou supprimes-en un",
  "made by {0}": "fait par {0}",
  "Share your own mods, and race on them online": "Partage tes propres mods, et cours en ligne avec",
- "Rate every stage, car, livery and setup with 1 to 5 stars: click the stars in DOWNLOADS or on the website. Sort by top rated to find the good ones.": "Donne de 1 à 5 étoiles à chaque spéciale, voiture, livrée et réglage : clique dessus dans TÉLÉCHARGEMENTS ou sur le site. Trie par note pour trouver les meilleurs.",
+ "Rate every stage, car, livery and setup with 1 to 5 stars: in DOWNLOADS, on the website, or right after you finish a community track. Sort by top rated.": "Donne de 1 à 5 étoiles à chaque spéciale, voiture, livrée et réglage : dans TÉLÉCHARGEMENTS, sur le site, ou dès l'arrivée d'un tracé de la communauté. Tri par note.",
  "DRIVE on a rally with a mod you don't have offers to install it first: its stage, or its car.": "ROULER dans un rallye avec un mod que tu n'as pas propose de l'installer d'abord : sa spéciale, ou sa voiture.",
  "Mods": "Mods",
  "Stages and cars made by the drivers": "Spéciales et voitures faites par les pilotes",

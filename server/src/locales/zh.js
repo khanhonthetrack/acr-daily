@@ -211,7 +211,7 @@ export default {
  "{0} new mods a day, and {1} at most that are not up yet: drive the ones you sent, or delete one": "每天最多 {0} 个新模组，未发布的最多 {1} 个：请先跑完已发送的，或删除一个",
  "made by {0}": "制作者：{0}",
  "Share your own mods, and race on them online": "分享你自己的模组，并在线上用它比赛",
- "Rate every stage, car, livery and setup with 1 to 5 stars: click the stars in DOWNLOADS or on the website. Sort by top rated to find the good ones.": "可以给每个赛段、赛车、涂装和调校打 1 到 5 颗星：在“下载”里或网站上点星星即可。按评分排序，更容易找到好的。",
+ "Rate every stage, car, livery and setup with 1 to 5 stars: in DOWNLOADS, on the website, or right after you finish a community track. Sort by top rated.": "可以给每个赛段、赛车、涂装和调校打 1 到 5 颗星：在“下载”里、网站上，或刚跑完社区赛道时。还可以按评分排序。",
  "DRIVE on a rally with a mod you don't have offers to install it first: its stage, or its car.": "拉力赛用到你没有的模组时，点 出发 会先提示你安装：它的赛段，或它的赛车。",
  "Mods": "模组",
  "Stages and cars made by the drivers": "车手们制作的赛段和赛车",

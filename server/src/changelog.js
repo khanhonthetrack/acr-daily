@@ -78,7 +78,7 @@ export const CHANGELOG = [
     version: '0.2.33', date: '2026-12-28', title: N_("Share your own mods, and race on them online"), photo: 'community',
     changes: [
       NEW(N_("MODS on the website: send in your own stage or car and drive each stage clean once. Once it is checked, everyone has it in DOWNLOADS.")),
-      NEW(N_("Rate every stage, car, livery and setup with 1 to 5 stars: click the stars in DOWNLOADS or on the website. Sort by top rated to find the good ones.")),
+      NEW(N_("Rate every stage, car, livery and setup with 1 to 5 stars: in DOWNLOADS, on the website, or right after you finish a community track. Sort by top rated.")),
       NEW(N_("Published mods are in the pool: for community time trials, and for your own rallies, championships and cups, in the form and in the spreadsheet template.")),
       NEW(N_("Shakedown, one stage to try the car that counts for nothing: in ONLINE RALLIES if the organizer adds one, in ROAD TO PRO before every championship rally.")),
       NEW(N_("ACR LAUNCHER opens ACR Launcher, the mod manager. DOWNLOADS lists its library and shows what's in your game: stages and cars from it can be driven here too.")),

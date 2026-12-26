@@ -31,7 +31,7 @@ from . import liverally, photos, saveslot, settings
 from .i18n import _
 from . import ingamekit
 from .ingamekit import (ACC, BG, FG2, LINE2, MUTED, PANEL, PANEL2, PICS_DIR, SOFT, WHITE, box, btn, col, count_chip, edit,
-                        empty, kicker, primary, quiet, row, rule, scroll, size, sp, stack, txt)
+                        empty, img, kicker, primary, quiet, row, rule, scroll, size, sp, stack, txt)
 
 try:
     from PIL import Image
@@ -580,8 +580,9 @@ class InGameApp:
         # start): the user, 1 Dec 2026, "Design such a window also in the results menu"
         quiz = None
         try:
-            from . import questionnaire
-            q = questionnaire.stage_panel(self.app, self._quiz_kit()) if not self._in_menus() and not in_school else None
+            from . import howwasit, questionnaire
+            q = (questionnaire.stage_panel(self.app, self._quiz_kit()) or howwasit.stage_panel(self.app, self._quiz_kit())) \
+                if not self._in_menus() and not in_school else None
             if q is not None:
                 quiz = col(sp(h=QUIZ_TOP), row(sp(w=24), size(q, w=QUIZ_W), sp(fill=1)), sp(fill=1), fill=1)
         except Exception as e:
@@ -717,6 +718,9 @@ class InGameApp:
                 questionnaire.toggle_open(self.app)
             elif what in ('rec', 'play', 'redo'):  # (its voice message: record / stop, listen as team radio, again)
                 questionnaire.voice(self.app, what)
+            elif what == 'star':                  # (HOW WAS IT?: a star, or NO THANKS)
+                from . import howwasit
+                howwasit.click(self.app, n)
             elif what == 'hot':                   # (the comment key over the stage: appui.lua, questionnaire.hotkey)
                 questionnaire.hotkey(self.app)
         elif kind == 'card':                      # the card up, on the pages (card_bar): SEND, DRIVE, CLOSE
@@ -1129,15 +1133,15 @@ class InGameApp:
 
     @staticmethod
     def _quiz_kit():
-        return {'box': box, 'col': col, 'row': row, 'sp': sp, 'size': size, 'txt': txt, 'edit': edit,
+        return {'box': box, 'col': col, 'row': row, 'sp': sp, 'size': size, 'txt': txt, 'edit': edit, 'img': img,
                 'primary': primary, 'quiet': quiet, 'btn': btn, 'kicker': kicker,
                 'c': {'WHITE': WHITE, 'SOFT': SOFT, 'PANEL': PANEL, 'PANEL2': PANEL2, 'LINE2': LINE2,
                       'ACC': ACC, 'BG': BG, 'BAD': 'FF453A'}}
 
     def _quiz_state(self):
         try:
-            from . import questionnaire
-            return questionnaire.stage_state(self.app) if not self._in_menus() else None
+            from . import howwasit, questionnaire
+            return (questionnaire.stage_state(self.app) or howwasit.stage_state(self.app)) if not self._in_menus() else None
         except Exception:
             return None
 
@@ -1145,8 +1149,8 @@ class InGameApp:
         """The card up (the comment on a run...) on the pages too: the game's own card is drawn under them, and the
         pages open by themselves back in the game's menus after a stage, so it was gone from sight there (the user,
         29 Nov 2026: "the comment box shouldn't disappear after the scene changes"). Its box and buttons work here."""
-        from . import questionnaire                       # (the interview after a run; over the stage: stage_overlay)
-        quiz = questionnaire.panel(self.app, self._quiz_kit())
+        from . import howwasit, questionnaire             # (the interview after a run; over the stage: stage_overlay)
+        quiz = questionnaire.panel(self.app, self._quiz_kit()) or howwasit.panel(self.app, self._quiz_kit())
         card = self._card()
         s = card.snapshot() if card is not None else None
         if not s:

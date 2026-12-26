@@ -14,7 +14,7 @@ import os
 import re
 import threading
 
-from . import i18n
+from . import howwasit, i18n
 from .i18n import _
 
 PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'questions.json')
@@ -108,6 +108,7 @@ def _tabs(z):
 
 def turned_off(app):
     """Switched off in SETTINGS: the one up goes, as LATER does it (one being sent still goes)."""
+    howwasit.put_away(app)
     z = pending(app)
     if z is not None and z.get('state') in ('ask', 'failed'):
         later(app)
@@ -427,6 +428,7 @@ def later(app):
         app.quiz_done = getattr(app, 'quiz_done', None) or set()
         app.quiz_done.add(z['on'])
         app.quiz = None
+        howwasit.put_away(app)                      # (the track's stars were in it, or to come after it)
 
 
 def send(app, ui):
@@ -645,7 +647,8 @@ def _interview(app, z, q, kit):
     note = z['err'] and txt(_('Not sent: %s') % z['err'], 15, 'medium', c['BAD'], wrap=True, pad=[0, 6, 0, 0])
     if z['state'] == 'queued':
         note = txt(_('Sent as soon as your time is in.'), 15, 'medium', c['SOFT'], wrap=True, pad=[0, 6, 0, 0])
-    return box(col(row(head, sp(fill=1), buttons, va='c'), steps, body, note),
+    more = howwasit.beside(app, kit) if not full else None     # (a community track's stars, with the comment)
+    return box(col(row(head, sp(fill=1), buttons, va='c'), steps, body, note, more),
                bg=c['PANEL'], p=[18, 12, 18, 14], r=3, ol=c['ACC'], pad=[0, 0 if stage else 12, 0, 0])
 
 
