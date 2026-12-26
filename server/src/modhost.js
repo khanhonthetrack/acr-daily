@@ -220,7 +220,7 @@ export async function claim(req, env, b, now, { json, err }) {
 export async function adminClaims(req, env, id, now, { json, err }) {
   if (id == null) {
     const { results } = await env.DB.prepare(`SELECT c.id, c.mod_id, c.name, c.email, c.body, c.status, c.created, m.title, m.status AS mod_status FROM mod_claims c LEFT JOIN mods m ON m.id = c.mod_id
-      ORDER BY c.status = 'done', c.created DESC LIMIT 100`).all();
+      ORDER BY c.status = 'done', c.created DESC, c.id DESC LIMIT 100`).all();
     return json({ claims: results });
   }
   const { action } = await req.json().catch(() => ({})) || {};

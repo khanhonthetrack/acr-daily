@@ -77,9 +77,8 @@ export const CHANGELOG = [
   {
     version: '0.2.33', date: '2026-12-28', title: N_("Share your own mods, and race on them online"), photo: 'community',
     changes: [
-      NEW(N_("MODS on the website: send in your own stage or car (SHARE YOUR MOD in DOWNLOADS opens the form). Once it is checked, everyone has it in DOWNLOADS.")),
+      NEW(N_("MODS on the website: send in your own stage or car and drive each stage clean once. Once it is checked, everyone has it in DOWNLOADS.")),
       NEW(N_("Rate every stage, car, livery and setup with 1 to 5 stars: click the stars in DOWNLOADS or on the website. Sort by top rated to find the good ones.")),
-      NEW(N_("You drive your mod before anyone else has it: DOWNLOADS shows it only to you, and each of its stages needs one clean run of yours. A car needs one.")),
       NEW(N_("Published mods are in the pool: for community time trials, and for your own rallies, championships and cups, in the form and in the spreadsheet template.")),
       NEW(N_("DRIVE on a rally with a mod you don't have offers to install it first: its stage, or its car.")),
       NOTE(N_("The app installs only the very file that was checked, and a time on a mod now says which version it was driven with: an event's organizer sees it.")),
@@ -87,11 +86,9 @@ export const CHANGELOG = [
       NEW(N_("DOWNLOADS has the stages and cars of ACR Launcher's library: it installs them, and the app sees which are in your game or switched off.")),
       NEW(N_("Any other stage in your game: once three drivers have driven it clean, it joins the pool. Mods only a maker's supporters get are marked.")),
       FIX(N_("A big download that gets cut off goes on from where it stopped, instead of from the start.")),
-      NEW(N_("DOWNLOADS › TRACKS: Rallye du Touquet by Neyte has a new version: a sixth stage, Lebiez - Créquy, service parks and new road edges.")),
-      NOTE(N_("Rallye du Touquet's other five stages keep the same roads: your times on them stay.")),
+      NEW(N_("DOWNLOADS › TRACKS: Rallye du Touquet by Neyte has a sixth stage, Lebiez - Créquy, and service parks. Your times on the other five stay.")),
       BETTER(N_("DOWNLOADS: SAPPORO TEINE RALLY SCHOOL 0.9.6 by Uzu Rally Lab: the right tyres in the snow, a fairer off-road rule, no run-up before the start.")),
-      FIX(N_("The Japanese co-drivers are heard with car mods installed too: update the Japanese Language Pack (0.10.1) in DOWNLOADS › COMMENTARY.")),
-      FIX(N_("Mods that bring sounds or names of their own work side by side: ACR Daily puts their lists together, as it does for cars and stages.")),
+      FIX(N_("Mods with sounds or names of their own work side by side. Japanese co-drivers silent with car mods? Update the Japanese Language Pack (0.10.1).")),
     ],
   },
   {

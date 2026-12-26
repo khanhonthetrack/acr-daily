@@ -204,6 +204,7 @@ test("somebody else's work: a report says whose, and anyone can ask without an a
   assert.deepEqual([(await ask()).status, (await ask({ mod: '' })).status, (await ask()).status, (await ask()).status, (await ask({}, '5.6.7.8')).status], [200, 200, 200, 429, 200]);
   assert.equal((await call('/api/admin/mods/claims')).status, 403);
   const { claims } = (await call('/api/admin/mods/claims', { admin: true })).data, one = claims.at(-1);
+  assert.deepEqual(claims.map((c) => c.id), [4, 3, 2, 1], 'the newest first, those of one moment too');
   assert.deepEqual([claims.length, one.title, one.mod_status, one.email, one.status, 'ip' in one], [4, 'Hill Road', 'published', 'bea@example.com', 'new', false]);
   assert.equal((await call(`/api/admin/mods/claims/${one.id}`, { admin: true, body: { action: 'done' } })).data.status, 'done');
   await hostCleanup(env, Date.now() + 2 * DAY);

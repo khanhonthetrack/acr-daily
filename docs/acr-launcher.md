@@ -45,6 +45,9 @@ switches, profiles or folders of its own for other people's mods.
 ## The button
 
 **ACR LAUNCHER** is in the app's window under the steps, and at the top of DOWNLOADS › TRACKS and CARS (`client/acr_daily/acrlauncher.py`).
+Its icon is on the button once it is on the PC: read out of its own program there (`acrlauncher.icon`), as Windows does. Its licence keeps its
+pictures to itself, so none comes with ACR Daily; without the program the button has its name alone.
+
 It starts the program, or brings its window to the front if it's open. It is looked for where its setup says it is (the registry's
 uninstall entry), then in its usual folder, then by its Start menu shortcut. If it isn't on the PC, the app offers its download page.
 

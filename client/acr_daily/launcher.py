@@ -64,6 +64,19 @@ class Bar(tk.Canvas):
             self._on = False
 
 
+def launcher_logo(widget, px=18):
+    """ACR Launcher's own icon for a button (acrlauncher.icon), `px` pixels at 100 % scaling; None while it isn't on this PC."""
+    from . import acrlauncher
+    try:
+        pic = acrlauncher.icon(round(px * widget.winfo_fpixels('1i') / 96))
+        if pic is None:
+            return None
+        from PIL import ImageTk
+        return ImageTk.PhotoImage(pic, master=widget)
+    except Exception:                                    # (a picture is never worth the window)
+        return None
+
+
 class Launcher:
     def __init__(self, app):
         self.app = app
@@ -245,7 +258,8 @@ class Launcher:
         Its name is the same in every language; the arrow: it leads out of here."""
         font, cond = self._fonts()
         f = tk.Frame(parent, bg=PANEL, highlightthickness=1, highlightbackground=LINE2, cursor='hand2')
-        name = tk.Label(f, text='ACR LAUNCHER', bg=PANEL, fg=WHITE, font=(cond, 11), padx=0, pady=5)
+        logo = self.mods_logo = tk.Label(f, bg=PANEL, bd=0, padx=0, pady=0)   # (its icon, once it is on this PC: _show_mods_logo)
+        name = self.mods_name = tk.Label(f, text='ACR LAUNCHER', bg=PANEL, fg=WHITE, font=(cond, 11), padx=0, pady=5)
         name.pack(side='left', padx=(14, 0))
         arrow = tk.Label(f, text='\u2197', bg=PANEL, fg=FG2, font=(font, 11), padx=0, pady=5)
         arrow.pack(side='right', padx=(10, 14))
@@ -257,12 +271,27 @@ class Launcher:
             f.configure(bg=bg, highlightbackground=ACC if bg == ACC else LINE2)
             for w, fg in zip((name, arrow, said), fgs):
                 w.configure(bg=bg, fg=fg)
+            logo.configure(bg=bg)
         # (the pointer over the words inside it is still over it)
         f.bind('<Enter>', lambda _e: look(ACC, WHITE, WHITE, WHITE))
-        f.bind('<Leave>', lambda e: None if f.winfo_containing(e.x_root, e.y_root) in (f, name, arrow, said) else look(PANEL, WHITE, FG2, FG2))
-        for w in (f, name, arrow, said):
+        f.bind('<Leave>', lambda e: None if f.winfo_containing(e.x_root, e.y_root) in (f, logo, name, arrow, said) else look(PANEL, WHITE, FG2, FG2))
+        for w in (f, logo, name, arrow, said):
             w.bind('<Button-1>', lambda _e: self.app.launcher_open())
+        self._show_mods_logo()
+        # (put on this PC meanwhile: its icon is there as this window is in front again)
+        self.app.root.bind('<FocusIn>', lambda _e: self._show_mods_logo() if self.on and not self.mods_logo.image else None, add='+')
         return f
+
+    def _show_mods_logo(self):
+        """ACR Launcher's icon before its name, read from its program (acrlauncher.icon); its name alone while it isn't on this PC."""
+        pic = launcher_logo(self.app.root)
+        self.mods_logo.configure(image=pic or '')
+        self.mods_logo.image = pic                       # (tkinter keeps no picture by itself)
+        if pic and not self.mods_logo.winfo_manager():
+            self.mods_logo.pack(side='left', padx=(10, 0), before=self.mods_name)
+        elif not pic:
+            self.mods_logo.pack_forget()
+        self.mods_name.pack_configure(padx=(7 if pic else 14, 0))
 
     def _offer(self, version):
         """UPDATE TO <version> at the left of ACR LAUNCHER, or gone again (None)."""

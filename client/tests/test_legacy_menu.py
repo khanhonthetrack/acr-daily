@@ -91,9 +91,24 @@ class LegacyMenu(Community):
             self.assertLessEqual(step + button, room, code)
             # ACR LAUNCHER with its words under them; beside an update, without
             name = tkfont.Font(root=self.root, family=app_mod.FONT_C, size=11).measure
-            card = name('ACR LAUNCHER') + tkfont.Font(root=self.root, family=app_mod.FONT, size=11).measure('\u2197') + (14 + 10 + 14 + 2) * k
+            card = name('ACR LAUNCHER') + tkfont.Font(root=self.root, family=app_mod.FONT, size=11).measure('\u2197') + (10 + 18 + 7 + 10 + 14 + 2) * k
             self.assertLessEqual(card + 12 * k + text.measure(d.get('Its tracks and cars can be driven here') or 'Its tracks and cars can be driven here'), room, code)
             self.assertLessEqual(card + 8 * k + name((d.get('UPDATE TO %s') or 'UPDATE TO %s') % '0.2.34') + 28 * k, room, code)
+
+    def test_acr_launchers_icon_once_it_is_on_the_pc(self):
+        from PIL import Image
+        from acr_daily import acrlauncher
+        L = self.L
+        with mock.patch.object(acrlauncher, 'icon', return_value=None) as icon:
+            L.show()
+            self.assertEqual((L.mods_logo.winfo_manager(), L.mods_logo.image), ('', None))
+            icon.side_effect = lambda px: Image.new('RGBA', (px, px), 'red')
+            L._show_mods_logo()
+        self.assertEqual(L.mods_logo.winfo_manager(), 'pack')
+        self.assertLess(L.mods.pack_slaves().index(L.mods_logo), L.mods.pack_slaves().index(L.mods_name))
+        L._offer('0.2.34')                                          # (beside an update too, in the window's height)
+        self.root.update_idletasks()
+        self.assertLessEqual(L.f.winfo_reqheight(), round(self.launcher.SIZE[1] * self.root.winfo_fpixels('1i') / 96))
 
     def test_acr_launcher_is_opened_from_its_card(self):
         L, seen = self.L, []

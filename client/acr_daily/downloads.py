@@ -911,7 +911,12 @@ class DownloadsPage:
             one = tk.Frame(self.head, bg=BG)
             one.pack(fill='x')
             if tab in ITEM_TABS:                             # (a mod's file, one of your own shared, ACR Launcher: one line, all as high)
-                self.L._button(one, 'ACR LAUNCHER  \u2197', lambda: self.app.launcher_open(), size=10).pack(side='right', padx=(8, 0))
+                b = self.L._button(one, 'ACR LAUNCHER  \u2197', lambda: self.app.launcher_open(), size=10)
+                from .launcher import launcher_logo
+                b.image = launcher_logo(b, 16)               # (its icon, when it is on this PC)
+                if b.image:
+                    b.configure(image=b.image, compound='left', text=' ' + b.cget('text'))
+                b.pack(side='right', padx=(8, 0))
                 self.L._button(one, _('SHARE YOUR MOD'), self._share, size=10).pack(side='right', padx=(8, 0))
                 from .modsui import DropZone
                 self.zone = DropZone(self, one, small=True)

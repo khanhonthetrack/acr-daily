@@ -12,7 +12,9 @@ the game is a stage or a car like any other, so this app finds it by looking at 
 
 The other way round, it runs this app to have the lists made again before it starts the game (rebuild.py). docs/acr-launcher.md has
 who does what."""
+import io
 import os
+import struct
 import subprocess
 import webbrowser
 
@@ -55,6 +57,80 @@ def path():
             return p
     lnk = os.path.join(menu, 'Microsoft', 'Windows', 'Start Menu', 'Programs', 'ACR Launcher.lnk') if menu else ''
     return lnk if lnk and os.path.isfile(lnk) else None
+
+
+_icon = {}                               # its program's (path, time, size) -> its icon as an .ico's bytes, or None
+
+
+def icon(size):
+    """Its own icon, `size` pixels a side (a PIL picture), read out of its program on this PC as Windows does for a shortcut: none
+    comes with this app (its licence keeps its pictures to itself). None: not on this PC, or it can't be read."""
+    p = path()
+    if not p or not p.lower().endswith('.exe'):
+        return None
+    try:
+        st = os.stat(p)
+        key = (p, st.st_mtime_ns, st.st_size)
+        if key not in _icon:
+            _icon.clear()
+            _icon[key] = None                            # (one that can't be read isn't tried at each look)
+            with open(p, 'rb') as f:
+                _icon[key] = _exe_icon(f)
+        if not _icon[key]:
+            return None
+        from PIL import Image
+        return Image.open(io.BytesIO(_icon[key])).convert('RGBA').resize((size, size), Image.LANCZOS)
+    except (ImportError, OSError, ValueError, LookupError, SyntaxError, struct.error, MemoryError):
+        return None
+
+
+def _exe_icon(f):
+    """The largest picture of a Windows program's first icon, as an .ico's bytes; None without one. Only its resources are read: the
+    program can be 100 MB."""
+    def at(pos, fmt):
+        f.seek(pos)
+        return struct.unpack('<' + fmt, f.read(struct.calcsize('<' + fmt)))
+    if at(0, '2s')[0] != b'MZ':
+        return None
+    pe = at(0x3c, 'I')[0]
+    if at(pe, '4s')[0] != b'PE\0\0':
+        return None
+    sections, opt = at(pe + 6, 'H')[0], pe + 24
+    res = at(opt + (112 if at(opt, 'H')[0] == 0x20b else 96) + 2 * 8, 'I')[0]             # (64-bit or 32; the resources: the third)
+    table = [at(opt + at(pe + 20, 'H')[0] + 40 * n + 8, '4I') for n in range(sections)]   # (its size, address, size and place in the file)
+
+    def place(rva):
+        for size, va, raw, pos in table:
+            if va <= rva < va + max(size, raw):
+                return pos + rva - va
+        raise ValueError('not in the file')
+    if not res:
+        return None
+    root = place(res)
+
+    def entries(off):
+        named, ids = at(root + off + 12, '2H')
+        return [at(root + off + 16 + 8 * n, '2I') for n in range(named + ids)]
+
+    def data(off):
+        """What is under an entry, in its first language."""
+        for _depth in range(3):
+            if not off & 0x80000000:
+                break
+            off = entries(off & 0x7fffffff)[0][1]
+        rva, size = at(root + off, '2I')
+        if size > 4 << 20:
+            raise ValueError('no icon is that big')
+        f.seek(place(rva))
+        return f.read(size)
+    kinds = dict(entries(0))
+    if 3 not in kinds or 14 not in kinds:                # (RT_ICON, RT_GROUP_ICON)
+        return None
+    group = data(entries(kinds[14] & 0x7fffffff)[0][1])
+    pics = [struct.unpack_from('<4B2HIH', group, 6 + 14 * n) for n in range(struct.unpack_from('<H', group, 4)[0])]
+    best = max(pics, key=lambda p: (p[0] or 256, p[5]))  # (0: 256 pixels)
+    pic = data(dict(entries(kinds[3] & 0x7fffffff))[best[7]])
+    return struct.pack('<3H4B2H2I', 0, 1, 1, *best[:6], len(pic), 22) + pic
 
 
 def open_it():

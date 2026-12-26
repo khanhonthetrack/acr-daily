@@ -1,12 +1,16 @@
 """ACR Launcher beside this app (acrlauncher.py): its program found and opened, or its page; what it put in the game or switched off
 recognised by the game's folder; its library's stages and cars, and the ones only their makers have, in DOWNLOADS and at DRIVE; a clean
 run on a stage or in a car the site doesn't know sent to it with the mod's file. (docs/acr-launcher.md)"""
+import io
 import os
 import shutil
+import struct
 import sys
 import tempfile
 import unittest
 from unittest import mock
+
+from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -133,6 +137,64 @@ class Opened(unittest.TestCase):
             self.assertEqual((run.call_args.args[0], run.call_args.kwargs['cwd']), ([p], os.path.dirname(p)))
             run.side_effect = OSError
             self.assertEqual(acrlauncher.open_it(), 'page')
+
+
+def program(*pics):
+    """A Windows program with nothing in it but an icon of these pictures ([(side, PNG bytes)]): what acrlauncher.icon reads."""
+    va, blobs = 0x1000, [p for _s, p in pics]
+    blobs.append(struct.pack('<3H', 0, 1, len(pics)) + b''.join(struct.pack('<4B2HIH', s % 256, s % 256, 0, 0, 1, 32, len(p), n + 1) for n, (s, p) in enumerate(pics)))
+
+    def folder(rows):
+        return struct.pack('<IIHHHH', 0, 0, 0, 0, 0, len(rows)) + b''.join(struct.pack('<2I', *r) for r in rows)
+    size, sub = lambda n: 16 + 8 * n, 0x80000000
+    kinds, icons = size(2), size(2) + size(len(pics))
+    langs = icons + size(1)                              # (one folder of a language for each picture, then the group's)
+    leaves = langs + size(1) * len(blobs)
+    data = leaves + 16 * len(blobs)
+    tree = folder([(3, kinds | sub), (14, icons | sub)]) + folder([(n + 1, (langs + size(1) * n) | sub) for n in range(len(pics))])
+    tree += folder([(1, (langs + size(1) * len(pics)) | sub)]) + b''.join(folder([(1033, leaves + 16 * n)]) for n in range(len(blobs)))
+    at = data
+    for b in blobs:
+        tree += struct.pack('<4I', va + at, len(b), 0, 0)
+        at += len(b)
+    tree += b''.join(blobs)
+    head = b'MZ'.ljust(0x3c, b'\0') + struct.pack('<I', 0x40) + b'PE\0\0' + struct.pack('<2H3I2H', 0x8664, 1, 0, 0, 0, 240, 0)
+    head += (struct.pack('<H', 0x20b).ljust(112 + 16, b'\0') + struct.pack('<2I', va, len(tree))).ljust(240, b'\0')
+    head += b'.rsrc\0\0\0' + struct.pack('<4I', len(tree), va, len(tree), 0x400) + b'\0' * 16
+    return head.ljust(0x400, b'\0') + tree
+
+
+class Icon(unittest.TestCase):
+    """Its icon on our buttons: out of its own program, never a copy of ours."""
+    exe = Opened.exe
+
+    def setUp(self):
+        Opened.setUp(self)
+        p = mock.patch.dict(acrlauncher._icon, clear=True)
+        p.start()
+        self.addCleanup(p.stop)
+
+    def png(self, side, colour):
+        b = io.BytesIO()
+        Image.new('RGBA', (side, side), colour).save(b, 'PNG')
+        return side, b.getvalue()
+
+    def test_the_largest_picture_in_its_program(self):
+        self.assertIsNone(acrlauncher.icon(18))                     # (not on this PC)
+        p = self.exe('Programs', 'ACR Launcher')
+        with open(p, 'wb') as f:
+            f.write(program(self.png(16, 'blue'), self.png(256, 'red'), self.png(48, 'green')))
+        pic = acrlauncher.icon(18)
+        self.assertEqual((pic.size, pic.getpixel((9, 9))), ((18, 18), (255, 0, 0, 255)))
+
+    def test_one_that_cant_be_read_is_no_picture(self):
+        p, whole = self.exe('Programs', 'ACR Launcher'), program(self.png(32, 'red'))
+        for n, bad in enumerate((b'', b'MZ', b'no program at all', whole[:0x60], whole[:0x410], whole[:-20], whole.replace(b'\x0e\0\0\0', b'\x0f\0\0\0'))):
+            with self.subTest(n), open(p, 'wb') as f:
+                f.write(bad)
+                f.flush()
+                acrlauncher._icon.clear()
+                self.assertIsNone(acrlauncher.icon(18))
 
 
 class Shown(Folder):
