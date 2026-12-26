@@ -1,0 +1,43 @@
+ACR DAILY: ABS AND TRACTION CONTROL TEST
+========================================
+Thanks for helping! It takes about 20 minutes. This small mod switches ABS and
+traction control on and off by itself, and measures whether the car really
+follows. You don't need to change any setting, just drive and brake hard.
+
+You need: Assetto Corsa Rally on Windows, with ACR Daily installed
+(at least one DRIVE done with it, so its game mod is in place).
+
+PUT IT IN
+ 1. Close the game and ACR Daily.
+ 2. In Steam: right-click Assetto Corsa Rally > Manage > Browse local files.
+ 3. Open these folders:  acr > Binaries > Win64 > ue4ss > Mods
+ 4. Copy the folder "ACRDailyAidsTest" in there.
+
+DRIVE (keep ACR Daily closed, and use the same car every time)
+ 5. Start the game and wait 10 seconds in its main menu.
+ 6. PART 1, with the aids on: drive any stage for about 2 minutes.
+    Then go back to the main menu and wait 10 seconds.
+ 7. PART 2, with the aids off: make a Rally Weekend with two short stages.
+    Drive the first to the finish, press NEXT STAGE, and drive the second one
+    for about 2 minutes.
+    Then go back to the main menu and wait 10 seconds.
+
+    On every stage, at least five times: get up to 80 km/h or more on a straight
+    piece of road, then press the brake fully until you almost stop. Don't use
+    the handbrake for it. Pull away with full throttle.
+
+ 8. Quit the game from its main menu.
+
+SEND THE RESULT
+ 9. Press Windows+R, type  %APPDATA%\ACR Daily  and press Enter.
+    Send the file  aids-test-result.txt
+    It holds what the aids said and how the wheels turned. No name, no Steam id.
+
+TAKE IT OUT
+10. Delete the folder "ACRDailyAidsTest" again.
+    Your own ABS and traction control settings are put back in step 7, as you
+    get back to the main menu. Have a look at them in the game's Driving Assists.
+
+If the game crashes: just start it again. The test goes on where it was.
+If you want to stop early: delete the folder, then check ABS and traction
+control in the game's Driving Assists yourself.
