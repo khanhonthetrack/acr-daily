@@ -18,7 +18,7 @@ export async function bytesOfUrl(url, from, to, { get = fetch, timeout = 20000 }
   return { bytes: new Uint8Array(await r.arrayBuffer()), total };
 }
 
-/** Its list: [{name, method, packed, size, at}]. length: how big the whole file is (asked for by its last bytes' places: ACR
+/** Its list: [{name, method, crc (the CRC-32 of the file unpacked, eight letters), packed, size, at}]. length: how big the whole file is (asked for by its last bytes' places: ACR
  *  Launcher's server sends the whole file for a range counted from the end). Throws when it isn't a zip. */
 export async function zipEntries(url, length, opts) {
   const { bytes: b, total } = await bytesOfUrl(url, Math.max(0, length - 65557), length, opts);
@@ -37,7 +37,7 @@ export async function zipEntries(url, length, opts) {
   const out = [], td = new TextDecoder();
   for (let o = 0; o + 46 <= d.length && num(d, o, 4) === 0x02014b50;) {
     const nl = num(d, o + 28, 2), xl = num(d, o + 30, 2), cl = num(d, o + 32, 2);
-    const e = { name: td.decode(d.subarray(o + 46, o + 46 + nl)).replace(/\\/g, '/'), method: num(d, o + 10, 2), packed: num(d, o + 20, 4),
+    const e = { name: td.decode(d.subarray(o + 46, o + 46 + nl)).replace(/\\/g, '/'), method: num(d, o + 10, 2), crc: num(d, o + 16, 4).toString(16).padStart(8, '0'), packed: num(d, o + 20, 4),
       size: num(d, o + 24, 4), at: num(d, o + 42, 4) };
     for (let x = o + 46 + nl; x + 4 <= o + 46 + nl + xl; x += 4 + num(d, x + 2, 2)) {
       if (num(d, x, 2) !== 1) continue;

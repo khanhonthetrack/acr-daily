@@ -52,6 +52,7 @@
 import { jsonText } from './nopicture.js';
 import { anyCar, CARS, carByName } from './cars.js';
 import { modCar, modOfStage, MODS_APP } from './modset.js';
+import { dropEventFiles, eventFiles, keepRunFiles } from './modprints.js';
 import { stageParts, SURFACE, WEATHER } from './conditions.js';
 import { webhook } from './discord.js';
 import { BANNER, bannerUrl, catalog, checkBanner, checkDivisions, checkEvent, checkLeague, checkPenalty, checkSeason,
@@ -463,6 +464,7 @@ export async function adminDeleteRally(env, eventId) {
   const ev = await env.DB.prepare(`SELECT e.id, e.league_id FROM league_events e JOIN leagues l ON l.id = e.league_id
     WHERE e.id = ? AND l.kind = '${RALLY}'`).bind(Math.round(+eventId) || 0).first();
   if (!ev) return { error: 'no rally with that event id' };
+  await dropEventFiles(env, { eventId: ev.id });
   await env.DB.batch([env.DB.prepare('DELETE FROM league_stage_times WHERE event_id = ?').bind(ev.id),
     env.DB.prepare('DELETE FROM league_entries WHERE event_id = ?').bind(ev.id),
     env.DB.prepare('DELETE FROM league_penalties WHERE event_id = ?').bind(ev.id),
@@ -1189,6 +1191,7 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
   if (action === 'delete') {
     if (b.confirm !== l.name) return err('type the league\'s name to delete it');
     const inLeague = 'event_id IN (SELECT id FROM league_events WHERE league_id = ?)';
+    await dropEventFiles(env, { leagueId: l.id });
     await env.DB.batch([
       env.DB.prepare(`DELETE FROM league_stage_times WHERE ${inLeague}`).bind(l.id),
       env.DB.prepare(`DELETE FROM league_entries WHERE ${inLeague}`).bind(l.id),
@@ -1322,6 +1325,12 @@ async function eventView(env, ev, l, role, me, now, codeOk = false) {
   }
   o.me = { signedIn: !!me, member: !!role && (!o.only || o.only.includes(me.steam_id)), owner: role === 'owner' && !holder, role,
     staff: isStaff(role) && !holder, entry: mine || null, division, readsComments: readsAll };
+  // a mod's stages or car: who drove other files than most (src/modprints.js), for whoever runs it and judges what that is worth
+  if (o.me.staff && !(v && v.results)) {
+    const mods = o.stages.map((s, k) => (s.requires || (o.car && o.cars.some((c) => c.requires)) ? k : -1)).filter((k) => k >= 0);
+    const f = mods.length ? await eventFiles(env, ev.id, mods) : null;
+    if (f) o.modFiles = f;
+  }
   // what it was set to hide, for those who can change it or copy it (its edit and copy forms start from it: a copy
   // came up with all three ticked whatever the event hid, and hid a rally whose maker wanted it all shown; Timo,
   // 21 Nov 2026). Its hidden note goes once it has closed; this stays.
@@ -1561,6 +1570,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
   if (['edit', 'delete', 'penalty', 'dsq', 'steward'].includes(action) && !staff) return err('only the league\'s owner and admins can do that', 403);
   if (action === 'steward') return stewardEntry(env, ev, b, me, nStages, now);
   if (action === 'delete') {
+    await dropEventFiles(env, { eventId: ev.id });
     await env.DB.batch([env.DB.prepare('DELETE FROM league_stage_times WHERE event_id = ?').bind(ev.id),
       env.DB.prepare('DELETE FROM league_entries WHERE event_id = ?').bind(ev.id),
       env.DB.prepare('DELETE FROM league_penalties WHERE event_id = ?').bind(ev.id),
@@ -1819,6 +1829,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
         damage = ?, car_state = ? WHERE event_id = ? AND steam_id = ?`)
         .bind(done, timeMs + penMs, status, now, v, dmg, whole, ev.id, me.steam_id),
     ]);
+    await keepRunFiles(env, { kind: 'event', id: ev.id, stage: no2, steamId: me.steam_id }, b.modFiles, now);   // (a mod's stage or car: which files they were)
     await careerStage(env, ev, me.steam_id, dmg, route ? route.length : 0, status === 'finished', now);   // (a career car: its damage and km kept)
     return json({ done, status });
   }

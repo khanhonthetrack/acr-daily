@@ -1296,6 +1296,18 @@ export function eventPage(id, env, meta = {}) {
     C.forEach(function(c){var it=el('div','decision'),d=el('div'),q=el('div','cmt','“'+c.text+'”');q.style.maxWidth='none';
       add(d,el('b',null,'SS'+(c.no+1)),' '+c.name,q,el('div','muted',when(c.updated)+(c.open&&md==='driver'?' · '+${tq('for everyone')}:'')+(c.hidden?' · '+${tq('taken down by ACR Daily')}:'')));
       it.appendChild(d);box.appendChild(it)})}
+  // a mod's stages or car (src/modprints.js): which files most drove, and who drove others; only whoever runs the event gets it
+  function modFiles(M,box){if(!M.items.length&&!M.silent.length)return;
+    var ss=function(a){return a.map(function(n){return 'SS'+n}).join(', ')},line=function(b,t,sub){var d=el('div');add(d,el('b',null,b),' '+t);if(sub)add(d,el('div','muted',sub));var it=el('div','decision');it.appendChild(d);box.appendChild(it)};
+    var what=function(x){return x.state==='changed'?F(${tq("not the files of version {0} any more")},x.version):x.state==='made'?(x.version?F(${tq("version {0}, built on the driver's PC")},x.version):${tq("built on the driver's PC")}):
+      x.version?F(${tq('version {0}')},x.version):${tq("a version ACR Daily doesn't know")}};
+    add(box,el('h3',null,${tq('Mod versions driven')}));
+    M.items.forEach(function(x){line(x.name||${tq('mod')},what(x),ss(x.stages)+' · '+P(${tqp('{0} driver', '{0} drivers')},x.drivers))});
+    M.odd.forEach(function(x){line(x.name,(x.mod||${tq('mod')})+': '+(x.state==='over'?F(${tq('another mod in their game changes the same files: {0}')},x.by.join(', ')):what(x)),
+      ss(x.stages)+(x.state!=='over'&&x.most?' · '+F(${tq('most drove version {0}')},x.most):''))});
+    if(M.silent.length)line(${tq('Not known')},M.silent.map(function(x){return x.name+' ('+ss(x.stages)+')'}).join(', '),${tq("Their app didn't send which files they drove.")});
+    if(M.odd.length)add(box,el('p','note',${tq("No time changes because of this. Another version can have a different road or car, so it's for you to decide.")}));
+    else if(M.items.length&&!M.silent.length)add(box,el('p','note',${tq('Everyone drove the same files.')}))}
   // the stewards' decisions, for everyone; the owner and admins add and take them back
   function stewards(e){var box=$('stewards');box.innerHTML='';var D=e.decisions||[];if(!D.length&&!e.me.staff)return;
     add(box,el('h2',null,${tq('Stewards')}));
@@ -1313,6 +1325,7 @@ export function eventPage(id, env, meta = {}) {
         (x.kind==='dsq'?api('/api/events/'+id+'/dsq',{steamId:x.steamId,remove:true}):api('/api/events/'+id+'/penalty',{remove:x.id})).then(load,function(er){msg('swm',er.message)})};it.appendChild(rb)}
       box.appendChild(it)});
     if(!e.me.staff)return;
+    if(e.modFiles)modFiles(e.modFiles,box);
     if(!e.standings.length){add(box,el('p','note',${tq('Penalties can be given once drivers have started.')}));return}
     var f=el('div','stewform');
     f.innerHTML='<label><span>${ts('Driver')}</span><select id="pd"></select></label><label><span>${ts('Applies to')}</span><select id="ps"></select></label>'+

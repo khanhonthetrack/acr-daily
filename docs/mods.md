@@ -111,6 +111,30 @@ championships, or a cup's drawn rounds (`siteCatalog` in `leagues.js`, `rallyPoo
 - **DRIVE** on an event or a time trial with a mod the driver doesn't have offers to install it first.
 - A mod taken off the site can't be picked any more. Events already made on it keep their stages' names and results.
 
+## Which files a time was driven with
+
+A stage or a car is known by its id in the game, so DRIVE takes any copy of it: an older version, one put in by hand, one somebody
+has changed. That's why each time on one says which files it was driven with (26 Dec 2026). It can't be asked for later, so it's kept from the first
+run on.
+
+- **What the app sends** (`client/acr_daily/modprint.py`): the names, sizes and CRC-32s of the containers that very stage and that very car are in,
+  and the names of other mods in the game that change something in the same files. Never a file, and no list of the player's mods. A container is
+  1 to 4 GB, so it's read from DRIVE on, in a thread, and once: what was read is kept in `modfiles.json` until the file changes. If it isn't read by the
+  finish, the time goes without it.
+- **Where**: every stage of an event, time trials, and dailies on a community track. The site keeps it apart from the times (`run_files`), after them: no time
+  is ever refused or lost for it.
+- **Which version it is** (`server/src/modprints.js`): a shared mod's files are known from its sender's own runs, which are with the very file everyone
+  gets; an ACR Launcher mod's from its package's own list, a few KB of it (a zip keeps every file's CRC-32). Older versions stay known. For the
+  rest (the catalogue's own tracks, mods found in drivers' games) the drivers' files are compared with each other's. A stage built on the player's PC is
+  different on each one, so only its version number is compared.
+- **Who sees it**: whoever runs the event, on its page under *Stewards*: what most drove, who drove something else, whose app said nothing. The
+  admin, for time trials and dailies too: `admin.py modfiles event 12`, `modfiles tt 2026-12-21 3`.
+
+It changes no time and stops nobody: what an older version is worth is the organizer's to say. And it's no lock. An app can be changed to send anything; this finds the versions
+that got mixed and the file somebody edited.
+
+Not covered: a mod that changes one of the *game's own* cars or stages. Nothing looks for one yet, in dailies and ranked either.
+
 ## Moderation
 
 The admin page's Mods tab, or:
@@ -137,10 +161,11 @@ it), and is a car fair in its class (publishing puts it in the pool)? The checks
 | `server/src/mods.js` | The API, the form's rules, the ratings and reports, the admin's side |
 | `server/src/modset.js` | The published mods as the rest of the server looks them up (which mod a stage or a car is of) |
 | `server/src/modspage.js`, `modfile.js`, `modmap.js` | The `/mods` page; reading a file in the browser; putting a stage on the map |
+| `server/src/modprints.js`, `client/acr_daily/modprint.py`, `server/migrations/0114_mod_files.sql` | Which files a time was driven with |
 | `server/migrations/0112_mods.sql` | `mods`, `mod_runs` (the senders' runs), `mod_shots`, `mod_votes`, `mod_flags` |
 | `client/acr_daily/drivermods.py` | Installing, updating and removing one; which of mine a run was on |
 | `client/acr_daily/app.py` (`_contribute`, `_mod_run`) | Sending the runs, saying how many are left |
 | `client/acr_daily/community.py`, `downloads.py`, `communityui.py` | Downloading it, its row in DOWNLOADS, asking before DRIVE |
 | `server/test/mods.test.mjs`, `client/tests/test_drivermods.py` | The tests |
 
-The migration goes in before the server that uses it: Actions → *deploy*, with `0112_mods.sql` as its migration.
+The migration goes in before the server that uses it: Actions → *deploy*, with `0112_mods.sql` as its migration (then `0113_pool_mods.sql` and `0114_mod_files.sql`).

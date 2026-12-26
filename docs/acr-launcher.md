@@ -37,8 +37,9 @@ A stage or a car is *one* thing to ACR Daily, however it got into the game:
 | The one stage list and car list, with Rally Weekends for every stage | gives its rows | ✔ makes them |
 | DRIVE, timing, routes, rankings, commentary, the school | | ✔ |
 
-Why our downloader stays: a race needs everyone on the same road. It installs one exact file and knows which version is in; a
-general manager can't promise that. What went to ACR Launcher is everything that is only *managing*: ACR Daily gets no
+Why our downloader stays: a race needs everyone on the same road, and it installs one exact file and knows which version is in; a
+general manager can't promise that. It can't promise it either once a mod is in: DRIVE takes any copy with the stage in it, whoever put it there, so each
+time carries which files it was driven with ([mods.md](mods.md#which-files-a-time-was-driven-with)). What went to ACR Launcher is everything that is only *managing*: ACR Daily gets no
 switches, profiles or folders of its own for other people's mods.
 
 ## The button

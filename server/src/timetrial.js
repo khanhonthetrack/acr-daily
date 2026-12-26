@@ -46,6 +46,7 @@ import { menuName } from './stages.js';
 import { itemOfStage } from './community.js';
 import { communityAppFor, COMMUNITY_EVENTS_APP, olderApp } from './leagues.js';
 import { modCar, modOfStage, MODS_APP, poolCar } from './modset.js';
+import { keepRunFiles } from './modprints.js';
 import { WEEKEND_RULES } from './weekend.js';
 import { routeInfo, validateRun } from './validate.js';
 import { timesAt } from './realism.js';
@@ -667,6 +668,7 @@ async function submit(req, env, me, now, deps) {
       splits ? JSON.stringify(splits) : null, String(sub.appVersion || '').slice(0, 20), started, now, trace,
       packAssists(sub.assists)).run();
   const rid = res.meta.last_row_id;
+  await keepRunFiles(env, { kind: 'tt', id: rid, steamId: me.steam_id }, sub.modFiles, now);      // (a mod's stage or car: which files they were)
   // only the best run keeps its trace (the leader's is the app's ghost)
   if (best) {
     await env.DB.prepare('UPDATE tt_runs SET trace = NULL WHERE week = ? AND slot = ? AND steam_id = ? AND id != ? AND trace IS NOT NULL')

@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { deflateRawSync } from 'node:zlib';
+import { crc32 } from '../src/xlsx.js';
 import worker from '../src/index.js';
 import { classOf, FOUND_DRIVERS, LAUNCHER, libraryRow, ownItem, packageIds, poolId, poolRows, stageName, syncLibrary as syncOnce } from '../src/poolmods.js';
 import { bytesOfUrl, zipEntries, zipFile } from '../src/zipremote.js';
@@ -29,7 +30,7 @@ function zip(files) {
   let at = 0;
   for (const [name, data, store] of files) {
     const n = Buffer.from(name), raw = Buffer.from(data), z = store ? raw : deflateRawSync(raw), h = Buffer.alloc(30), d = Buffer.alloc(46);
-    h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(store ? 0 : 8, 8); h.writeUInt32LE(z.length, 18); h.writeUInt32LE(raw.length, 22); h.writeUInt16LE(n.length, 26);
+    h.writeUInt32LE(0x04034b50, 0); d.writeUInt32LE(crc32(raw), 16); h.writeUInt16LE(store ? 0 : 8, 8); h.writeUInt32LE(z.length, 18); h.writeUInt32LE(raw.length, 22); h.writeUInt16LE(n.length, 26);
     d.writeUInt32LE(0x02014b50, 0); d.writeUInt16LE(store ? 0 : 8, 10); d.writeUInt32LE(z.length, 20); d.writeUInt32LE(raw.length, 24); d.writeUInt16LE(n.length, 28); d.writeUInt32LE(at, 42);
     parts.push(h, n, z); dir.push(d, n); at += 30 + n.length + z.length;
   }
@@ -97,7 +98,9 @@ test('a zip on the web: its list and one small file of it, never the whole', asy
   await assert.rejects(zipEntries('u', HILL.length - 5, { get }), /not/, 'another file than the one listed');
   await assert.rejects(zipEntries('u', 9000, { get: web({ u: Buffer.alloc(9000) }) }), /./, 'no zip at all');
   await assert.rejects(bytesOfUrl('gone', 0, 10, { get }));
-  assert.deepEqual(await packageIds('u', HILL.length, { get }), { stages: ['RallyHillFullForward', 'RallyHillFullReverse', 'RallyHillCut1Forward'], cars: [] });
+  assert.deepEqual(await packageIds('u', HILL.length, { get }), { stages: ['RallyHillFullForward', 'RallyHillFullReverse', 'RallyHillCut1Forward'], cars: [], files: [
+    ['Hill_P.pak', 1, crc32(Buffer.from('p')).toString(16).padStart(8, '0')], ['Hill_P.ucas', 3e6, crc32(Buffer.alloc(3e6, 7)).toString(16).padStart(8, '0')],
+    ['Hill_P.utoc', UTOC.length, crc32(UTOC).toString(16).padStart(8, '0')]] });
   assert.deepEqual((await packageIds('f', TALBOT.length, { get: web({ f: TALBOT }) })).cars, ['TalbotLotus'], "its own blueprint, not a part's");
 });
 

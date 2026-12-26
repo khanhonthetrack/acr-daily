@@ -16,7 +16,7 @@ from .i18n import N_, _, local, n_, said
 from .api import TOO_OLD, Api, ApiError, refused
 from .judge import Judge, fmt_ms
 from . import (assists, autodrive, commentator, community, drivermods, gamelog, gamewatch, ghostui, ingamedrive, ingamehud,
-               leagues, liverally, notify, modinstall, nextcard, photos,
+               leagues, liverally, modprint, notify, modinstall, nextcard, photos,
                rallyweekend, saveslot, single, tiles, tmtext, updater, waiting, whatsnew, widgets)
 from .ghosts import GhostSet
 from .copilot import CP_SLOT
@@ -2283,6 +2283,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             return
         if self.community_missing(ch, 'SS%d' % slot):   # a community track not installed yet (communityui.py)
             return
+        self.mod_files_read([ch])                  # (which version of it: sent with the time, modprint.py)
         if self.remix_missing([ch.get('stageId')], 'SS%d' % slot, lambda: self.drive_click(slot, confirm=False, agreed=agreed),
                               {ch.get('stageId'): ch.get('remix')}):
             return                                 # (a stage ACR Remixer makes: made first, remixui.py)
@@ -3286,6 +3287,9 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         the driver goes on from its results screen); without one it is a DNF. The run waits on disk too (waiting.py),
         so closing the app loses nothing."""
         ch = (self._held_by(kind).get(slot) or {}).get('ch') or {}
+        files = self.mod_files(ch, ch.get('modCar'))
+        if files:                                  # (a mod's stage or car: which files they were, modprint.py)
+            result = dict(result, modFiles=files)
         item = {'id': '%s:%s:%s' % (kind, ch.get('id') or slot, result.get('startedAt')), 'kind': kind, 'slot': slot,
                 'stageId': ch.get('stageId') or '', 'carId': ch.get('carId') or '', 'result': result,
                 # (as DRIVE wrote them: the save with the result is checked against them, _official_found)
@@ -4828,6 +4832,10 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 continue
             body = {'sha256': it['package']['zip']['sha256'], 'stageId': stage_id, 'carId': car_id, 'track': rec['track'], 'car': rec['car'],
                     'clockMs': rec['clockMs'], 'points': rec['points']}
+            # (what this version of it is in the game: other drivers' times are compared with it, modprint.py)
+            files = modprint.read(game, None, car_id, None, it['id']) if it.get('kind') == 'car' else modprint.read(game, stage_id, None, it['id'])
+            if files:
+                body['modFiles'] = files
             for left in range(MOD_TRIES, -1, -1):
                 try:
                     r = self.api.mod_run(it['mod']['id'], body)

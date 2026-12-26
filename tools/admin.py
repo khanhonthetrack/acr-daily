@@ -109,6 +109,9 @@
                          [--surface Gravel] [--access members|""] [--class "WR EVO1"] [--telemetry "..."]
                                                          put one in the pool, hide it, put it right (what you set stays
                                                          when the library changes; free: the library's word again)
+  python admin.py modfiles event <id> | tt <week> <slot> | daily <date> <slot>
+                                                         a mod's stages and cars there: which version most drove, and who
+                                                         drove other files (an event's organizer sees it on its page)
   python admin.py mod 12 publish|reject|redrive|hide|clear|set|delete ["note for the sender"] [--link https://...]
                          [--events on|off] [--file C:\\Downloads\\mod.zip] [--stage <its id>]
                                                          publish one (or its new version), turn it down or take it off
@@ -140,6 +143,7 @@ import os
 import random
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 SERVER = os.environ.get('ACR_DAILY_SERVER', '').rstrip('/')
@@ -309,6 +313,24 @@ def print_mod(m):
                                                                r['clockMs'] // 60000, r['clockMs'] % 60000 / 1000, r.get('car'), r.get('track')))
     if m['status'] not in ('testing', 'pending'):
         print('      %d vote(s), %s stars, %d download(s)' % (m['votes'], m['stars'], m['clicks']))
+
+
+def print_files(r):
+    """modfiles: which files of the mods most drove, and who drove others (server/src/modprints.js)."""
+    def what(x):
+        v = 'version %s' % x['version'] if x.get('version') else 'a version the site has no list of'
+        return {'changed': 'NOT the files of %s any more' % v, 'made': v + ', built on their PC', 'over': 'also in their game, changing the same files: %s' % ', '.join(x.get('by') or ())}.get(x['state'], v)
+    if not (r and (r['items'] or r['silent'])):
+        print('no mod driven')
+        return
+    def ss(x):
+        return ','.join('SS%d' % n for n in x['stages'])
+    for x in r['items']:
+        print('%-30s %-5s %-14s %s (%d drivers)' % (x['name'], x['part'], ss(x), what(x), x['drivers']))
+    for x in r['odd']:
+        print('   %-24s %-17s %-14s %s: %s%s' % (x['name'], x['steamId'], ss(x), x['mod'], what(x), ' (most: %s)' % x['most'] if x.get('most') else ''))
+    for x in r['silent']:
+        print('   %-24s %-17s %-14s their app sent nothing' % (x['name'], x['steamId'], ss(x)))
 
 
 def print_pool(m):
@@ -655,6 +677,8 @@ def main(a):
         r = call('POST', '/api/admin/mods/%s' % a[1], body)
         print('mod #%s: %s%s%s' % (r['id'], 'deleted' if r.get('deleted') else r['status'], ', in events' if r.get('events') else '',
                                    ' (the sender is told)' if r.get('told') else ''))
+    elif a[0] == 'modfiles' and len(a) in (3, 4):
+        print_files(call('GET', '/api/admin/modfiles?%s' % (urllib.parse.urlencode({a[1]: a[2] if a[1] == 'event' else '%s/%s' % (a[2], a[3])}))))
     elif a[0] == 'poolmods' and len(a) == 1:
         for m in call('GET', '/api/admin/poolmods')['mods']:
             print_pool(m)
@@ -662,7 +686,8 @@ def main(a):
         r = call('POST', '/api/admin/poolmods/sync', {})
         if r.get('error'):
             sys.exit(r['error'])
-        print('%d in the pool%s' % (r['listed'], ''.join('; %s: %s' % (k, ', '.join(r[k])) for k in ('added', 'changed', 'gone', 'errors') if r[k])))
+        print('%d in the pool%s%s' % (r['listed'], ''.join('; %s: %s' % (k, ', '.join(r[k])) for k in ('added', 'changed', 'gone', 'errors') if r[k]),
+              ', files not read: %s' % ', '.join(r['noFiles']) if r.get('noFiles') else ''))
     elif a[0] == 'poolmods':
         body, rest = {'action': a[2]}, a[3:]
         while rest:

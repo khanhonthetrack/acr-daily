@@ -56,6 +56,7 @@ import { stageParts } from './conditions.js';
 import { t } from './i18n.js';
 import { checkEarth, thinLine } from './modmap.js';
 import { modCar, modOfStage, modsAt, MODS_APP, setMods, stageLike } from './modset.js';
+import { cleanFiles, learn } from './modprints.js';
 import { poolItems, poolRows } from './poolmods.js';
 import { routeInfo } from './validate.js';
 
@@ -405,6 +406,9 @@ async function modRun(req, env, id, me, now, { json, err, check }) {
     env.DB.prepare('INSERT INTO mod_runs (mod_id, sha256, stage, track, car, car_id, points, line, length, clock_ms, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)')
       .bind(id, sha, stage, track, telemetry, carId, ...(v.kind === 'track' ? [JSON.stringify(b.points.map((p) => [p[0], p[1]])), JSON.stringify(thinLine(b.points))] : [null, null]), info.length, Math.round(b.clockMs), now),
   ]);
+  // (what this very file is in the game: other drivers' times are compared with it, src/modprints.js. One built on each PC: nothing to compare)
+  const mine = (b.modFiles || {})[v.kind === 'car' ? 'car' : 'stage'] || {};
+  if (!mine.made) await learn(env, { item: itemId(id), sha256: sha, version: v.version }, cleanFiles(mine.files), now, { more: true });
   runs = (await runsOf(env, [id]))[id] || [];
   const is = toDrive(v, runs);
   await (v === f ? env.DB.prepare("UPDATE mods SET stages = ?, car = ?, status = ?, updated = ? WHERE id = ? AND status = 'testing' AND sha256 = ?")

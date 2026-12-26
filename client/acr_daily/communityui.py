@@ -33,7 +33,7 @@ import urllib.parse
 import webbrowser
 from tkinter import messagebox, ttk
 
-from . import (acrlauncher, carlist, community, drivermods, liveries, photos, rallyweekend, saveslot, settings, stagecalendars, stageexport, stagelist,
+from . import (acrlauncher, carlist, community, drivermods, liveries, modprint, photos, rallyweekend, saveslot, settings, stagecalendars, stageexport, stagelist,
                stageswitch, setupprogress, tcstage, tiles)
 from .i18n import N_, _, n_
 
@@ -343,6 +343,25 @@ class CommunityUI:
 
     def community_name(self, item_id):
         return (self.community_item(item_id) or {}).get('name') or item_id
+
+    def mod_files_read(self, stages, car=None):
+        """DRIVE on these stages (and this car): which files of a mod's they are is read now, in a thread, to be there with the times
+        (modprint.py). Those of no mod: nothing is read."""
+        jobs = [modprint.job(s, car) for s in stages]
+        if any(j[2] or j[3] for j in jobs):
+            modprint.warm(self._community_game or community._game(), jobs)
+
+    def mod_files(self, stage, car=None):
+        """What goes with a time on this stage in this car: the mod's files it was driven with, or None (no mod's, or not read yet: read
+        now, for the next time it is asked)."""
+        j = modprint.job(stage, car)
+        if not (j[2] or j[3]):
+            return None
+        game = self._community_game or community._game()
+        got = modprint.now(game, j[0], j[1]) if game else None
+        if got is None:
+            modprint.warm(game, [j])
+        return got or None
 
     def community_missing(self, ch, what):
         """DRIVE on a stage of a community item not installed in the game (ch['requires']), or in a driver's car that isn't

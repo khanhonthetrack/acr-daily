@@ -476,6 +476,7 @@ class TimeTrialUI:
             return
         if ch.get('modCar') and self.community_missing(ch['modCar'], 'TT%d' % slot):
             return                                 # (its car is a driver's mod: drivermods.py)
+        self.mod_files_read([ch], ch.get('modCar'))    # (which version of them: sent with the time, modprint.py)
         ends = ch.get('endsAt') or (self.tt_info or {}).get('endsAt')       # (a private stage: its own close)
         if ends and ends <= time.time() * 1000:
             messagebox.showinfo('ACR Daily', _('TT%d is over.') % slot if ch.get('private') else

@@ -120,6 +120,7 @@ import { commentsAt } from './commentboard.js';
 import { reportPage } from './reportpage.js';
 import { liveriesApi } from './liveries.js';
 import { freshMods, modsApi, modsChanged, testItems } from './mods.js';
+import { adminFiles, keepRunFiles } from './modprints.js';
 import { poolAdmin, poolCleanup, poolRun, poolStageId, syncLibrary } from './poolmods.js';
 import { modsPage } from './modspage.js';
 import { modOfStage } from './modset.js';
@@ -1149,6 +1150,7 @@ async function submitRun(req, env) {
       packAssists(sub.assists))   // (ABS / TC / cockpit as the app read them: src/assists.js)
     .run();
   const id = res.meta.last_row_id;
+  if (status === 'finished') await keepRunFiles(env, { kind: 'daily', id, steamId: player.steam_id }, sub.modFiles, now);   // (a community track's: which files it was)
   if (!player.seat) await setCountry(env, player.steam_id, sub.country);
   await dropDaily(env, date, slot);     // a first run goes on the board; any run changes its run count
   const mine = (await countedRuns(env, date, slot)).counted.get(player.steam_id);
@@ -2086,6 +2088,7 @@ async function route(req, env, ctx, L) {
       if (p.banned) return err('this account is banned', 403);
       return tooOld(env, req, null, null) || poolRun(req, env, p, Date.now(), { json, err, check: checkContribution });
     }
+    if (path === '/api/admin/modfiles') return isAdmin(req, env) ? adminFiles(env, url, { json, err }) : err('not allowed', 403);   // (src/modprints.js)
     if (path.startsWith('/api/admin/poolmods')) return isAdmin(req, env) ? poolAdmin(req, env, path, Date.now(), { json, err }) : err('not allowed', 403);
     let rm = path.match(/^\/api\/runs\/(\d+)$/);
     if (rm) {

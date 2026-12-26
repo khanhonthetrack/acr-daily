@@ -41,6 +41,7 @@ import { modsChanged, OWN_STAGES, placeOf, sameRoad, SURFACES } from './mods.js'
 import { liveMods, modCar, modOfStage, MODS_APP, stageLike } from './modset.js';
 import { routeInfo } from './validate.js';
 import { badWord } from './wordfilter.js';
+import { learn, learned, packedFiles } from './modprints.js';
 import { zipEntries, zipFile } from './zipremote.js';
 
 const REPO = 'VictorLab75/AssettoCorsaRally-Launcher';
@@ -175,9 +176,9 @@ export function ownItem(r) {
 }
 
 /** What a package's containers name in the game: {stages: [ids], cars: [ids]} (their pace notes' names; the car's own data table
- *  folder), read from their index alone. */
+ *  folder), read from their index alone; files: each one's size and checksum, as the package's list has them (src/modprints.js). */
 export async function packageIds(url, size, opts = {}) {
-  const list = (await zipEntries(url, size, opts)).filter((e) => /\.utoc$/i.test(e.name) && e.size < 64 << 20).slice(0, 12);
+  const all = await zipEntries(url, size, opts), list = all.filter((e) => /\.utoc$/i.test(e.name) && e.size < 64 << 20).slice(0, 12);
   if (!list.length) throw new Error('no containers in it');
   const stages = new Map(), cars = new Map();
   for (const e of list) {
@@ -188,7 +189,7 @@ export async function packageIds(url, size, opts = {}) {
       if (ID_RE.test(id) && new RegExp(`(^|[^A-Za-z0-9])${id}[^A-Za-z0-9]`).test(s.replaceAll(`BC_${id}.uasset`, ''))) cars.set(low(id), id);
     }
   }
-  return { stages: [...stages.values()].slice(0, MAX.stages), cars: [...cars.values()] };
+  return { stages: [...stages.values()].slice(0, MAX.stages), cars: [...cars.values()], files: packedFiles(all) };
 }
 
 /** Names for stages nobody has named yet, from their ids: what they all start with off, their direction in words.
@@ -231,7 +232,7 @@ function foundBefore(r, had) {
 }
 
 /** The library read and the pool put right by it. Nothing is changed when its list can't be read or is empty. -> {listed, added, changed,
- *  gone, read, errors} or {error}. One new package's index is read at a time (reads), 10 to 50 ms of work: more than the free plan's 10 ms,
+ *  gone, read, errors} (noFiles: the ones whose list of files couldn't be read) or {error}. One new package's index is read at a time (reads), 10 to 50 ms of work: more than the free plan's 10 ms,
  *  so a run may be cut short by it. That one is marked before ('tried <sha256>') and not read again until the admin asks (force); a
  *  driver's run on its stage or in its car says the same (poolRun). One that couldn't be got ('failed <sha256> <when>') waits its turn
  *  behind the others, so it never keeps them out. */
@@ -264,6 +265,16 @@ export async function syncLibrary(env, now = Date.now(), { get = fetch, reads = 
       ids.set(x.ref, null);
       out.errors.push(`${x.ref}: ${(e && e.message) || e}`);
     }
+  }
+  // (and what each version's files are, to tell the drivers' by: with its ids, or by a look at its list alone, a few KB;
+  // another one each hour, so that one that can't be got never keeps the others out)
+  const told = await learned(env), left = told ? known.filter((x) => x.url && x.size && x.sha256 && !told.has(`${poolId(x.ref)} ${x.sha256}`)) : [];
+  const turn = Math.floor(now / 3600000) % Math.max(1, left.length), list1 = left.slice(turn).concat(left.slice(0, turn)).filter((x) => !ids.has(x.ref)).slice(0, reads);
+  for (const x of left.filter((x) => ids.get(x.ref)).concat(list1)) {
+    try {
+      const got = (ids.get(x.ref) || {}).files || packedFiles(await zipEntries(x.url, x.size, { get }));
+      await learn(env, { item: poolId(x.ref), sha256: x.sha256, version: x.version }, got, now);
+    } catch { out.noFiles = [...(out.noFiles || []), x.ref]; }
   }
   const had = await poolRows(env), stmts = [], differs = (a, b, but) => COLS.some((k) => !but.includes(k) && JSON.stringify(a[k] ?? null) !== JSON.stringify(b[k] ?? null));
   for (const x of known) {

@@ -36,6 +36,8 @@ export function setMods(data, at = Date.now()) {
 export const clearMods = () => { SET = none; };
 export const modsAt = () => SET.at;
 
+/** A mod by the catalogue's id for it, on offer or not any more, or null. */
+export const modItem = (id) => (id ? SET.items.find((it) => it.id === id) : null) || null;
 /** The mods on offer now, as the catalogue lists them. */
 export const liveMods = () => SET.items.filter((it) => it.mod.live);
 /** A stage's mod: {item, stageId (as the game spells it), name, guessed}, or null. live: only one on offer now. */
