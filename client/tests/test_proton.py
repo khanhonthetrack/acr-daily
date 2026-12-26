@@ -87,6 +87,28 @@ class Play(unittest.TestCase):
         self.run_one()
         self.app.quit.assert_called_once()
 
+    def test_acr_launcher_open_is_to_be_closed_first(self):
+        """Proton starts the game once nothing is left in its prefix: this app stays, and says so once, until it is closed."""
+        s = proton.Session(self.app)
+        with mock.patch.object(proton.acrlauncher, 'running', return_value=True) as open_, mock.patch('tkinter.messagebox.showinfo') as say:
+            s.leave()
+            for _n in range(3):
+                self.run_one()
+            say.assert_called_once()
+            self.assertIn('ACR Launcher', say.call_args.args[1])
+            self.app.quit.assert_not_called()
+            open_.return_value = False
+            self.run_one()
+            self.app.quit.assert_called_once_with(ask=False)
+
+    def test_after_the_game_acr_launcher_is_left_alone(self):
+        s = proton.Session(self.app)
+        with mock.patch.object(proton.acrlauncher, 'running', return_value=True), mock.patch('tkinter.messagebox.showinfo') as say:
+            s.leave(0)
+            self.run_one()
+        say.assert_not_called()
+        self.app.quit.assert_called_once()
+
     def test_an_old_launch_is_not_this_one(self):
         proton.said_launch(True, now=1000)
         self.assertIsNone(proton.last_launch(now=1000 + proton.LAUNCH_KEEP_S + 1))

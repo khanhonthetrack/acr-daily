@@ -140,6 +140,16 @@ class Opened(unittest.TestCase):
             run.side_effect = OSError
             self.assertEqual(acrlauncher.open_it(), 'page')
 
+    def test_on_linux_it_is_told_where_the_game_is(self):
+        from acr_daily import modinstall, proton
+        self.exe('Programs', 'ACR Launcher')
+        for wine, want in ((False, None), (True, 'Z:\\g')):
+            with mock.patch.dict(os.environ), mock.patch.object(proton, 'is_wine', return_value=wine), \
+                    mock.patch.object(modinstall, 'game_dir', return_value='Z:\\g'), mock.patch.object(acrlauncher.subprocess, 'Popen') as run:
+                os.environ.pop('ACR_GAME_DIR', None)
+                self.assertEqual(acrlauncher.open_it(), 'open')
+                self.assertEqual(run.call_args.kwargs['env'].get('ACR_GAME_DIR'), want)
+
 
 def program(*pics):
     """A Windows program with nothing in it but an icon of these pictures ([(side, PNG bytes)]): what acrlauncher.icon reads."""
@@ -346,17 +356,18 @@ class Shown(Folder):
         get.assert_called_once()
         self.assertEqual((run.called, self.web.called, self.ask.call_count), (False, False, 2))
 
-    def test_not_on_this_pc_its_page_is_offered_on_linux(self):
+    def test_not_on_this_pc_its_setup_on_linux_too(self):
+        """Into the game's own Proton prefix, as this app (tried with 0.1.21 in GE-Proton 11, 26 Dec 2026)."""
         self.path.return_value = None
-        p = mock.patch.object(communityui.proton, 'is_wine', return_value=True)
-        p.start()
-        self.addCleanup(p.stop)
-        self.ask.return_value = False
-        self.a.launcher_open()
+        with mock.patch.object(communityui.proton, 'is_wine', return_value=True), mock.patch.object(communityui.threading, 'Thread') as t:
+            self.ask.return_value = False
+            self.a.launcher_open()
+            t.assert_not_called()
+            self.assertNotIn('Windows', self.ask.call_args.args[1])
+            self.ask.return_value = True
+            self.a.launcher_open()
+            t.assert_called_once()
         self.open.assert_not_called()
-        self.ask.return_value = True
-        self.a.launcher_open()
-        self.open.assert_called_once_with()
         self.assertIn("isn't on this PC", self.a._launcher_words(POLAND, 'launcher')[0])
 
     def test_drive_without_it_says_who_has_it(self):

@@ -454,11 +454,6 @@ class CommunityUI:
             return
         if acrlauncher.path() is not None:
             acrlauncher.drop_setups()
-        elif proton.is_wine():                            # (Linux: its setup isn't for the game's own Windows there)
-            if not messagebox.askyesno('ACR Daily', _(
-                    "ACR Launcher isn't on this PC. It is a free mod manager by VictorLab75, made apart from ACR Daily: what you install with it "
-                    'can be driven here too.\n\nOpen its download page?')):
-                return
         else:
             return self._launcher_get()
         acrlauncher.open_it()
@@ -473,7 +468,10 @@ class CommunityUI:
             if messagebox.askyesno('ACR Daily', _('ACR Launcher is being downloaded. Stop it?')):
                 now['stop'] = True
             return
+        # (Linux: its setup goes into the game's own Proton prefix, where this app is; it finds the game there. docs/linux.md)
         if not messagebox.askyesno('ACR Daily', _(
+                "ACR Launcher isn't on this PC. It is a free mod manager by VictorLab75, made apart from ACR Daily: what you install with it "
+                'can be driven here too.\n\nDownload it from its page on GitHub and open its setup?') if proton.is_wine() else _(
                 "ACR Launcher isn't on this PC. It is a free mod manager by VictorLab75, made apart from ACR Daily: what you install with it "
                 'can be driven here too.\n\nDownload it from its page on GitHub and open its setup? Windows may ask first whether you trust it.')):
             return

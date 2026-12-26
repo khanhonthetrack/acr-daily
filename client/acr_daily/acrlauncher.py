@@ -157,11 +157,35 @@ def _exe_icon(f):
     return struct.pack('<3H4B2H2I', 0, 1, 1, *best[:6], len(pic), 22) + pic
 
 
+def running():
+    """Is it open? (Linux: the game can't start until it is closed, proton.py)"""
+    from .saveslot import _procs
+    k = _procs()
+    if k is None:
+        return False
+    try:
+        from .modinstall import _game_pids
+        return bool(_game_pids(k, EXE))
+    except Exception:
+        return False
+
+
+def _say_game():
+    """Linux: where the game is, for ACR Launcher started from here (it looks there first). By itself it finds only what Proton wrote
+    down at the game's last start, and nothing in a prefix the game hasn't run in yet."""
+    from . import modinstall, proton
+    if proton.is_wine() and not os.environ.get('ACR_GAME_DIR'):
+        game = modinstall.game_dir()
+        if game:
+            os.environ['ACR_GAME_DIR'] = game
+
+
 def open_it():
     """ACR Launcher started, or its window brought to the front when it is open already (it runs once: started again, it shows the
     one there is). Not on this PC: its download page in the browser. -> 'open' or 'page'."""
     p = path()
     if p:
+        _say_game()
         try:
             if p.lower().endswith('.lnk'):
                 os.startfile(p)                          # noqa: S606
@@ -221,6 +245,9 @@ def get_setup(progress=None, cancel=None):
 def _from_the_web(p, url):
     """Marked as a browser marks a download, so that Windows checks it as it would then (SmartScreen, Smart App Control): it isn't
     ours, and the player is to be asked what they would be asked anyway."""
+    from . import proton
+    if proton.is_wine():                                 # (Linux: no such marks, and nothing that reads them)
+        return
     try:
         with open(p + ':Zone.Identifier', 'w', encoding='ascii') as f:
             f.write('[ZoneTransfer]\r\nZoneId=3\r\nHostUrl=%s\r\n' % url)
@@ -230,6 +257,7 @@ def _from_the_web(p, url):
 
 def run_setup(p):
     """Its setup opened, with its own window and questions, as a double click on it does (Windows' warnings too). Raises OSError."""
+    _say_game()                                          # (it can start ACR Launcher at its end)
     try:
         os.startfile(p)                                  # noqa: S606
     except AttributeError:
