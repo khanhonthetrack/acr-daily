@@ -44,10 +44,10 @@ export const MATCH_PRESETS = {
   places: { label: N_('Finishing positions added up'), value: { lineup: 'open', count: 'best', best: 3, by: 'places', short: 'slowest', min: 1 } },
 };
 export const CHAMP_METHODS = {
-  drivers: N_("Drivers' points: the counted drivers' championship points added up"),
-  reranked: N_('Re-ranked: the counted drivers ranked among themselves, the team table by position'),
-  result: N_("Team result: the teams ranked on each event, the team table by the team's place"),
-  season: N_("Season: each team's best drivers' season points added up"),
+  drivers: N_("Drivers' points added up"),
+  reranked: N_('Team drivers ranked separately'),
+  result: N_('One result per team'),
+  season: N_('Best drivers of the season'),
 };
 export const DEFAULT_CHAMP = { method: 'drivers', best: 2, nominate: 0, fallback: 'all', by: 'time', short: 'fewer', plusS: 0, plusPct: 0,
   min: 1, table: DEFAULT_TABLE, power: true, drop: 0 };

@@ -203,6 +203,7 @@ tr.me td.drv{color:var(--acct,#FF4655)}tr.me td{background:rgba(227,6,19,.12)}  
 .sheetdl{display:inline-flex;gap:8px;flex-wrap:wrap;vertical-align:middle}
 .imp .acts{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
 .twocol{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}
+.tcg label>small{display:block;margin-top:6px;color:var(--fg3);font-size:13px}
 .sum{margin-top:14px;color:var(--fg2)}
 .danger-zone{margin-top:40px;padding-top:16px;border-top:1px solid var(--line)}
 .banner{display:block;width:100%;aspect-ratio:3/1;object-fit:cover;margin-top:24px;background:var(--panel);border:1px solid var(--line)}
@@ -921,13 +922,18 @@ const DISCORD_BOX_JS = () => `
 // ------------------------------------------------------------------ teams (src/leagueteams.js, teamscore.js)
 // A season's team championship in words, in the page's language (the API's teamAbout is English)
 const CHAMP_JS = () => `
-var BYNAME={time:${tq('times added up')},avg:${tq('average time')},places:${tq('places added up, lowest wins')}};
-function champAbout(c){if(!c)return '';var who=c.best?F(${tq('the best {0} of each team count')},c.best):${tq('every driver of a team counts')};
-  var how=c.method==='drivers'?(c.power?${tq('their championship points')}:${tq('their championship points, without the Power Stage')}):
-    c.method==='reranked'?F(${tq('ranked among themselves, team points {0}')},(c.table||[]).join('-')):
-    c.method==='result'?F(${tq("the team's place on the event ({0}), team points {1}")},BYNAME[c.by]||c.by,(c.table||[]).join('-')):${tq('their points over the season')};
-  var o=who+': '+how;if(c.nominate)o+='; '+F(${tq('each team nominates up to {0} drivers for an event before it opens')},c.nominate)+(c.fallback==='none'?' ('+${tq('none nominated: no points')}+')':'');
-  if(c.drop)o+='; '+F(${tq("each team's worst {0} rounds dropped")},c.drop);return o+'. '+${tq('Points stay with the team a driver drove the event for.')}}
+function champAbout(c){if(!c)return '';var o=[c.best?P(${tqp("Each team's best driver counts.", "Each team's best {0} drivers count.")},c.best):${tq('Every driver in a team counts.')}],pts=(c.table||[]).join('-');
+  if(c.method==='drivers'){o.push(${tq('Their championship points are added up at each event.')});if(!c.power)o.push(${tq("Power Stage points don't count.")})}
+  else if(c.method==='reranked')o.push(F(${tq('Only drivers in teams are ranked, and their positions score {0} points.')},pts));
+  else if(c.method==='season')o.push(${tq('Their points over the whole season are added up.')});
+  // (one missing: src/teamscore.js teamResult)
+  else{o.push(F(c.by==='avg'?${tq('Teams are ranked by average time at each event and score {0} points.')}:c.by==='places'?${tq('Teams are ranked by their total of finishing positions at each event and score {0} points.')}:${tq('Teams are ranked by total time at each event and score {0} points.')},pts));
+    if(!c.best&&c.min>1)o.push(F(${tq('At least {0} drivers have to finish.')},c.min));
+    o.push(c.short!=='slowest'?${tq('A team with fewer finishers ranks lower.')}:c.by==='places'?${tq('A missing driver counts as one place behind last.')}:
+      F(${tq('A missing driver gets the slowest time{0}.')},(c.plusPct?' + '+c.plusPct+' %':'')+(c.plusS?' + '+c.plusS+' s':'')))}
+  if(c.nominate){o.push(P(${tqp('Teams nominate {0} driver before each event opens.', 'Teams nominate up to {0} drivers before each event opens.')},c.nominate));o.push(c.fallback==='none'?${tq('A team that nominates nobody scores nothing.')}:${tq('If a team nominates nobody, all its drivers count.')})}
+  if(c.drop)o.push(P(${tqp("Each team's worst round is dropped.", "Each team's worst {0} rounds are dropped.")},c.drop));
+  o.push(${tq('Drivers score for the team they were in at the time.')});return o.join(' ')}
 function tTag(p,t){if(t&&t.tag)tmInto(p,t.tagFmt,t.tag,t.color,'teamtag');return p}`;
 
 // The league page's teams: the settings (staff), the teams and who is in them, a season's team standings and penalties,
@@ -1058,26 +1064,30 @@ const TEAMS_JS = () => `${CHAMP_JS()}
     add(box,el('div','msg'));box.lastChild.id='bgm'}
   // the season form's team championship (a league with teams): -> a function giving its part of the body, or null
   function champFields(f,tc){if(!L.teams)return null;add(f,el('h3',null,${tq('Team championship')}));var tg=el('div','twocol');
-    tg.innerHTML='<label><span>${ts('How teams score')}</span><select id="tcm"><option value="">${ts('No team championship')}</option></select></label>'+
-      '<label class="tc"><span>${ts('Drivers who count for a team (0: all)')}</span><input type="number" id="tcb" min="0" max="20"></label>'+
-      '<label class="tc"><span>${ts('Nominated drivers per team and event (0: no nominations)')}</span><input type="number" id="tcn" min="0" max="20"></label>'+
-      '<label class="tcn"><span>${ts('A team that nominated nobody')}</span><select id="tcf"><option value="all">${ts('All its drivers count')}</option><option value="none">${ts('Scores nothing')}</option></select></label>'+
-      '<label class="tcr"><span>${ts('Teams ranked by')}</span><select id="tcy"><option value="time">${ts('Times added up')}</option><option value="avg">${ts('Average time')}</option><option value="places">${ts('Places added up (lowest wins)')}</option></select></label>'+
-      '<label class="tcr"><span>${ts('A team short of finishers')}</span><select id="tcs"><option value="fewer">${ts('Ranks after the teams with more')}</option><option value="slowest">${ts("Each missing one: the slowest finisher's time + a penalty")}</option></select></label>'+
-      '<label class="tcr tcp"><span>${ts('Penalty: seconds')}</span><input type="number" id="tcps" min="0" max="3600"></label>'+
-      '<label class="tcr tcp"><span>${ts('Penalty: % of the slowest time')}</span><input type="number" id="tcpp" min="0" max="100"></label>'+
-      '<label class="tcr"><span>${ts('At least this many drivers count (the rest: missing)')}</span><input type="number" id="tcmin" min="1" max="8"></label>'+
-      '<label class="tct"><span>${ts('Team points from P1 down')}</span><input type="text" id="tctb" placeholder="25, 18, 15, 12, 10, 8, 6, 4, 2, 1"></label>'+
-      '<label class="tcd"><span>${ts('The Power Stage bonus counts for teams')}</span><select id="tcw"><option value="1">${ts('Yes')}</option><option value="0">${ts('No')}</option></select></label>'+
-      '<label class="tco"><span>${ts('Worst rounds dropped (each team)')}</span><input type="number" id="tcdr" min="0" max="20"></label>';
+    tg.className='twocol tcg';tg.innerHTML='<label><span>${ts('How do teams score?')}</span><select id="tcm"><option value="">${ts('No team championship')}</option></select></label>'+
+      '<label class="tc"><span>${ts('How many drivers count?')}</span><input type="number" id="tcb" min="0" max="20"><small>${ts('0 for all of them.')}</small></label>'+
+      '<label class="tcr"><span>${ts("What decides a team's result?")}</span><select id="tcy"><option value="time">${ts('Total time')}</option><option value="avg">${ts('Average time')}</option><option value="places">${ts('Finishing positions')}</option></select></label>'+
+      '<label class="tcr tcmn"><span>${ts('Minimum finishers')}</span><input type="number" id="tcmin" min="1" max="8"></label>'+
+      '<label class="tcr"><span>${ts('If a team is short of finishers')}</span><select id="tcs"><option value="fewer">${ts('It ranks lower')}</option><option value="slowest">${ts('Missing drivers count as last')}</option></select></label>'+
+      '<label class="tcr tcp"><span>${ts('Time penalty (seconds)')}</span><input type="number" id="tcps" min="0" max="3600"></label>'+
+      '<label class="tcr tcp"><span>${ts('Time penalty (% of the slowest time)')}</span><input type="number" id="tcpp" min="0" max="100"></label>'+
+      '<label class="tct"><span>${ts('Points for each position')}</span><input type="text" id="tctb" placeholder="25, 18, 15, 12, 10, 8, 6, 4, 2, 1"><small>${ts('Start with first place.')}</small></label>'+
+      '<label class="tcd"><span>${ts('Do Power Stage points count?')}</span><select id="tcw"><option value="1">${ts('Yes')}</option><option value="0">${ts('No')}</option></select></label>'+
+      '<label class="tc"><span>${ts('Nominated drivers per event')}</span><input type="number" id="tcn" min="0" max="20"><small>${ts("0 if teams don't nominate anyone.")}</small></label>'+
+      '<label class="tcn"><span>${ts('If a team nominates nobody')}</span><select id="tcf"><option value="all">${ts('All its drivers count')}</option><option value="none">${ts('It scores nothing')}</option></select></label>'+
+      '<label class="tco"><span>${ts('Worst rounds to drop')}</span><input type="number" id="tcdr" min="0" max="20"><small>${ts('For each team.')}</small></label>';
     f.appendChild(tg);Object.keys(METHODS).forEach(function(k){var o=el('option',null,METHODS[k]);o.value=k;$('tcm').appendChild(o)});
     $('tcm').value=tc?tc.method:'';$('tcb').value=String(tc?tc.best:2);$('tcn').value=String(tc?tc.nominate||0:0);$('tcf').value=tc&&tc.fallback||'all';
     $('tcy').value=tc&&tc.by||'time';$('tcs').value=tc&&tc.short||'fewer';$('tcps').value=String(tc&&tc.plusS||0);$('tcpp').value=String(tc&&tc.plusPct||0);$('tcmin').value=String(tc&&tc.min||1);
     $('tctb').value=(tc&&tc.table||[25,18,15,12,10,8,6,4,2,1]).join(', ');$('tcw').value=tc&&tc.power===false?'0':'1';$('tcdr').value=String(tc&&tc.drop||0);
     function sh(c,on){[].forEach.call(tg.querySelectorAll('.'+c),function(x){x.style.display=on?'':'none'})}
-    function tvis(){var m=$('tcm').value;sh('tc',!!m);sh('tcn',!!m&&+$('tcn').value>0);sh('tcr',m==='result');sh('tcp',m==='result'&&$('tcs').value==='slowest');
-      sh('tct',m==='reranked'||m==='result');sh('tcd',m==='drivers');sh('tco',!!m&&m!=='season')}
-    $('tcm').onchange=tvis;$('tcn').oninput=tvis;$('tcs').onchange=tvis;tvis();
+    var ab=el('p','note');f.appendChild(ab);
+    // (what it comes to, in words, as it is filled in; the minimum only when everyone counts, the time penalty only when times decide)
+    function tvis(){var m=$('tcm').value,by=$('tcy').value,slow=$('tcs').value==='slowest',best=+$('tcb').value||0;sh('tc',!!m);sh('tcn',!!m&&+$('tcn').value>0);sh('tcr',m==='result');sh('tcmn',m==='result'&&!best);sh('tcp',m==='result'&&slow&&by!=='places');
+      sh('tct',m==='reranked'||m==='result');sh('tcd',m==='drivers');sh('tco',!!m&&m!=='season');
+      ab.textContent=m?champAbout({method:m,best:best,nominate:+$('tcn').value||0,fallback:$('tcf').value,by:by,short:$('tcs').value,plusS:+$('tcps').value||0,plusPct:+$('tcpp').value||0,min:+$('tcmin').value||1,
+        table:$('tctb').value.split(/[\\s,;-]+/).filter(Boolean),power:$('tcw').value==='1',drop:m==='season'?0:+$('tcdr').value||0}):''}
+    [].forEach.call(tg.querySelectorAll('input,select'),function(x){x.addEventListener('input',tvis);x.addEventListener('change',tvis)});tvis();
     return function(){var m=$('tcm').value;return m?{method:m,best:$('tcb').value,nominate:$('tcn').value,fallback:$('tcf').value,by:$('tcy').value,short:$('tcs').value,
       plusS:$('tcps').value,plusPct:$('tcpp').value,min:$('tcmin').value,table:$('tctb').value,power:$('tcw').value==='1',drop:$('tcdr').value}:{off:true}}}`;
 
