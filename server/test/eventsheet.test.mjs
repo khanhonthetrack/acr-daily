@@ -5,9 +5,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { catalog } from '../src/leagues.js';
+import { checkEvent, catalog } from '../src/leagues.js';
 import { MENU_NAMES } from '../src/stages.js';
-import { importEvents, parseCsv, parseTime, parseWhen, placeCell, placeNames, readUpload, templateCsv, templateTable, templateXlsx, decodeText, norm } from '../src/eventsheet.js';
+import { exportEvents, importEvents, parseCsv, parseTime, parseWhen, placeCell, placeNames, readUpload, templateCsv, templateTable, templateXlsx, decodeText, norm } from '../src/eventsheet.js';
 import { xlsxRead, xlsxWrite, serialText, unzip } from '../src/xlsx.js';
 import { leaguesApi } from '../src/leaguesapi.js';
 import { fakeD1, sid } from './faked1.mjs';
@@ -92,7 +92,7 @@ test('the league template: two rounds, the second one opening when the first clo
 test('the template: the cup\'s has no name, dates or season; the rally\'s no season', () => {
   assert.ok(!templateTable(CAT, 'cup').head.some((h) => ['Event', 'Opens', 'Closes', 'Season'].includes(h)));
   assert.ok(!templateTable(CAT, 'rally').head.includes('Season') && templateTable(CAT, 'rally').head.includes('Opens'));
-  assert.equal(templateTable(CAT, 'league').head.length, 26);
+  assert.equal(templateTable(CAT, 'league').head.length, 29);
   assert.ok(templateTable(CAT, 'league').head.includes('Camera'));
   assert.ok(templateCsv(CAT).startsWith('\ufeffEvent,Opens,'), 'the BOM that makes Excel read UTF-8');
 });
@@ -604,7 +604,10 @@ test('Turns to, Live splits and Real weather: read and checked; the coordinates 
     const h = templateTable(CAT, mode).head;
     assert.ok(h.includes('Turns to') && h.includes('Live splits'), mode);
     assert.equal(h.includes('Real weather'), mode !== 'cup', mode);
+    assert.equal(h.includes('Results to own stage'), mode === 'league' || mode === 'rally', mode);
   }
+  const own = imp('Event,Opens,Closes,Car,Day,Stage,Time,Results to own stage,Hide times\nOwn One,2026-12-05 18:00,2026-12-09 20:00,VW Polo GTI R5,1,Wales: Afon Bidno - Severn,09:00,yes,yes');
+  assert.deepEqual([own.errors, own.events[0].body.rules.ownStages, own.events[0].body.hide.times], [[], true, false]);
   assert.equal(imp(templateCsv(CAT, 'league', { now: NOW })).events[0].body.stages[1].turnsTo, 'LightRain', 'the example shows it');
 });
 
@@ -650,4 +653,23 @@ test('GET /api/events/template.csv?for=custom: the custom event\'s template; POS
   const r = await call(f, '/api/events/import?for=custom&tz=UTC', BEN, null, { raw: csv(text) });
   assert.equal(r.body.ok, true);
   assert.equal(r.body.events[0].custom.maxDrivers, 20);
+});
+
+test('coming back after a retirement, results by class and cars picked one by one: read, checked, and kept when an event is copied through a sheet', () => {
+  const H = 'Event,Opens,Closes,Car,Class,Stage,Time,Back in (min),Results by class', names = CAT.cars.slice(0, 3).map((c) => c.name);
+  const one = (car, cls, back, by, o) => imp(`${H}\nHill Night,2026-12-05 18:00,2026-12-09 20:00,"${car}","${cls}",Wales: Afon Bidno - Severn,09:00,${back},${by}`, o);
+  const r = one(names.join('; '), '', '15', 'no');
+  assert.deepEqual(r.errors, []);
+  const b = r.events[0].body;
+  assert.deepEqual([b.rules.superrally, b.cars, b.pickedCars, b.byClass, b.car], [15, b.pickedCars, b.cars, !(new Set(CAT.cars.slice(0, 3).map((c) => c.cls)).size > 1), undefined]);
+  assert.deepEqual([...b.cars].sort(), [...names].sort());
+  // out again and in again: the same event
+  const v = checkEvent({ ...b, stages: b.stages }, CAT, NOW).value, row = { ...v, rules: JSON.stringify(v.rules), stages: JSON.stringify(v.stages), cars: JSON.stringify(v.cars), car_classes: v.car_classes && JSON.stringify(v.car_classes), hide: v.hide && JSON.stringify(v.hide) };
+  const again = importEvents(parseCsv(templateCsv(CAT, 'league', { now: NOW, events: exportEvents([row], CAT) })), CAT, { mode: 'league', tz: 'UTC', now: NOW, seasons: [] });
+  assert.deepEqual(again.errors, []);
+  assert.deepEqual(again.events[0].body, b);
+  const two = CAT.classes.slice(0, 2).map((c) => c.cls).join(', ');
+  assert.deepEqual([one('', two, '', 'no').events[0].body.byClass, one('', two, '', '').events[0].body.byClass, one('', two, '', '').events[0].body.rules.superrally], [false, true, undefined]);
+  for (const bad of [one('', two, '99999', ''), one(names[0] + '; Batmobile', '', '', ''), one('', two, '', 'perhaps')]) assert.equal(bad.errors.length, 1, JSON.stringify(bad.errors));
+  assert.match(imp(`Car,Stage,Time\n"${names.slice(0, 2).join('; ')}",Wales: Afon Bidno - Severn,09:00`, { mode: 'cup' }).errors[0].message, /one car or one class/);
 });

@@ -31,7 +31,7 @@ import { checkForm, eventsRows, routesRows } from './leaguesapi.js';
 import { carsOfSeries, classesOf, customLogoUrl, customSeries, DRIVER_ROW, holderStmt, phaseOf, timesOf } from './liverallies.js';
 import { deliver, hookView, SITE_HOOK, siteHookSetting } from './sitehooks.js';
 import { localNotes } from './copilot.js';
-import { lang, registerData, t, tq, ts } from './i18n.js';
+import { lang, registerData, t, tq, tqp, ts } from './i18n.js';
 import { BUILDER_JS, IMPORT_JS, shell } from './leaguepages.js';
 import { autoOpen, checkCustom, CUSTOM } from './customrules.js';
 import { checkGroup, combine, GROUP, spacedError } from './customgroups.js';
@@ -523,8 +523,7 @@ export function customListPage(env) {
 export function customEditPage(env, id = null) {
   return shell((id ? t('Edit custom event') : t('New custom event')) + ' · ACR Daily', `${CSS}
   <div class="top"><div class="kick">${t('Custom event')}</div><h1 id="h">${id ? t('Edit custom event') : t('New custom event')}</h1>
-  <p class="note">${t('Your stages, car and rules, then how the session runs. Drivers register in the app or here; at the start the start list comes out and car 1 goes, one car at a time.')}</p>
-  <p class="note">${t('Stages from several countries: pick another Location and add its stages; the ones already in stay. Several classes: each class has its own results.')}</p></div>
+  <p class="note">${t('A live session. Drivers sign up beforehand, then start one at a time.')}</p></div>
   <div id="imp"></div>
   <div class="builder" id="b"><div class="empty">${t('Loading…')}</div></div>`, `${BUILDER_JS()}${IMPORT_JS()}
   navOn('ranked');
@@ -544,37 +543,43 @@ export function customEditPage(env, id = null) {
     var n=el('a',null,LG.name);n.href='/l/'+LG.id;field(g,${tq('A live round of')},n,${tq('Its results count in the championship\'s standings; its members can register.')});
     var ss=LG.seasons||[];field(g,${tq('Season')},choose([''].concat(ss.map(function(x){return String(x.id)})),[${tq('None: a one-off event of the championship')}].concat(ss.map(function(x){return x.name})),
       C.championship.season==null?'':String(C.championship.season),function(v){C.championship.season=v?+v:null}))}
-  function settings(b){champ(b);add(b,el('h3',null,${tq('The session')}));var g=el('div','cuf');b.appendChild(g);
-    var st=el('input');st.type='datetime-local';st.value=loc(C.starts);st.onchange=function(){C.starts=new Date(this.value).getTime()};
-    field(g,${tq('Starts (your time)')},st,${tq('Registration closes; the start list and the stages come out.')});
-    var su=el('input');su.type='datetime-local';su.value=loc(C.signupFrom);su.onchange=function(){C.signupFrom=new Date(this.value).getTime()};
-    field(g,${tq('Registration opens (your time)')},su);
-    var md=el('input');md.type='number';md.min=2;md.max=60;md.value=C.maxDrivers;md.onchange=function(){C.maxDrivers=+this.value};
-    field(g,${tq('Most drivers (crews)')},md,${tq('2 to 60')});
-    field(g,${tq('Interval between drivers')},choose([0,15,30,45,60,90,120,180,300],['0 s','15 s','30 s','45 s','1 min','1 min 30','2 min','3 min','5 min'],C.gapS,function(v){C.gapS=+v},' s'),
-      ${tq('The next car can start this long after the one before, at the soonest.')});
-    field(g,${tq('Time to start on a turn')},choose([10,15,20,30,45,60,90,120],['10 s','15 s','20 s','30 s','45 s','60 s','90 s','2 min'],C.turnS,function(v){C.turnS=+v},' s'),
-      ${tq('Missed: to the end of the queue (out after three).')});
+  // beside the name: the championship, and when it starts
+  function starts(b){champ(b);var g=el('div','cuf');g.style.marginTop='14px';b.appendChild(g);
+    var st=el('input');st.type='datetime-local';st.id='cu-st';st.value=loc(C.starts);st.onchange=function(){C.starts=new Date(this.value).getTime()};
+    field(g,${tq('Starts')},st,${tq('Sign-ups close at this time.')});
+    var su=el('input');su.type='datetime-local';su.id='cu-su';su.value=loc(C.signupFrom);su.onchange=function(){C.signupFrom=new Date(this.value).getTime()};
+    field(g,${tq('Sign-ups open')},su);add(b,el('small',null,${tq('Times are in your time zone.')}))}
+  function startsCheck(){if(!(C.starts>0))return [${tq('Choose a start time.')},$('cu-st')];if(!(C.signupFrom>0))return [${tq('Choose when sign-ups open.')},$('cu-su')]}
+  // how the session runs
+  function session(b){var g=el('div','cuf');g.style.marginTop='14px';b.appendChild(g);
+    field(g,${tq('Gap between cars')},choose([0,15,30,45,60,90,120,180,300],['0 s','15 s','30 s','45 s','1 min','1 min 30','2 min','3 min','5 min'],C.gapS,function(v){C.gapS=+v},' s'),
+      '');
+    field(g,${tq('Time to start')},choose([10,15,20,30,45,60,90,120],['10 s','15 s','20 s','30 s','45 s','60 s','90 s','2 min'],C.turnS,function(v){C.turnS=+v},' s'),
+      ${tq('Miss it and you go to the back of the queue. Three misses and you are out.')});
     field(g,${tq('Break between stages')},choose([0,1,2,3,5,10,15,20,30],['0','1 min','2 min','3 min','5 min','10 min','15 min','20 min','30 min'],C.breakMin,function(v){C.breakMin=+v},' min'));
-    field(g,${tq('Car 1 starts')},choose([1,2,3,5,10,15,30],['1 min','2 min','3 min','5 min','10 min','15 min','30 min'],C.firstMin,function(v){C.firstMin=+v},' min'),${tq('after the start')});
-    field(g,${tq('Runs for')},choose([0,60,75,90,120,150,180,240,300,360,480,720],[${tq('Worked out from the stages')},'1:00','1:15','1:30','2:00','2:30','3:00','4:00','5:00','6:00','8:00','12:00'],C.openMin,function(v){C.openMin=+v},function(m){return Math.floor(m/60)+':'+pad2(m%60)}),
-      ${tq('Then whoever has not finished: DNF.')});
-    if(!LG)field(g,${tq('Who can register')},choose(['1','0'],[${tq('Public: in everyone\'s app')},${tq('Private: its code or invite link')}],C.public?'1':'0',function(v){C.public=v==='1'}));
-    field(g,${tq('Drivers')},choose(['0','1'],[${tq('Solo')},${tq('Crews: a driver and a co-driver sign up as a pair')}],C.crew?'1':'0',function(v){C.crew=v==='1'}),
-      ${tq('Crews: a driver and a co-driver sign up as a pair; a driver without one drives alone. The co-driver reads the notes from inside the car, in the app, or from a phone.')});
-    sessions(b);
+    field(g,${tq('First car starts')},choose([1,2,3,5,10,15,30],['1 min','2 min','3 min','5 min','10 min','15 min','30 min'],C.firstMin,function(v){C.firstMin=+v},' min'),${tq('After the session starts.')});
+    field(g,${tq('Session length')},choose([0,60,75,90,120,150,180,240,300,360,480,720],[${tq('Automatic')},'1:00','1:15','1:30','2:00','2:30','3:00','4:00','5:00','6:00','8:00','12:00'],C.openMin,function(v){C.openMin=+v},function(m){return Math.floor(m/60)+':'+pad2(m%60)}),
+      ${tq('Anyone still driving at the end is a DNF.')});
+    sessions(b)}
+  // who drives it, a few words about it, its logo
+  function who(b){var g=el('div','cuf');g.style.marginTop='14px';b.appendChild(g);
+    var md=el('input');md.type='number';md.min=2;md.max=60;md.value=C.maxDrivers;md.onchange=function(){C.maxDrivers=+this.value};
+    field(g,${tq('Maximum entries')},md,${tq('2 to 60')});
+    if(!LG)field(g,${tq('Who can join?')},choose(['1','0'],[${tq('Anyone')},${tq('People with the code')}],C.public?'1':'0',function(v){C.public=v==='1'}));
+    field(g,${tq('Entries')},choose(['0','1'],[${tq('Drivers only')},${tq('Drivers and co-drivers')}],C.crew?'1':'0',function(v){C.crew=v==='1'}),
+      C.crew?${tq('Pairs sign up together. A driver can still enter alone.')}:'');
     var ab=el('textarea');ab.maxLength=600;ab.value=C.about;ab.oninput=function(){C.about=this.value};
-    var al=el('label');add(al,el('span',null,${tq('About (optional)')}),ab);al.style.marginTop='12px';b.appendChild(al);
+    var al=el('label');add(al,el('span',null,${tq('Description (optional)')}),ab);ab.placeholder=${tq('House rules, a Discord link, anything drivers should know')};b.appendChild(al);
     add(b,el('h3',null,${tq('Logo (optional)')}));var lf=el('input');lf.type='file';lf.accept='image/png,image/jpeg,image/webp';
-    lf.onchange=function(){LOGO=lf.files[0]||null};add(b,lf,el('p','note',${tq('A PNG, JPEG or WebP, about square, 64 to 1024 pixels, 200 KB at most.')}));
-    if(ID&&EV&&EV.logo){var rm=el('button','btn ghost small',${tq('Remove the logo')});rm.onclick=function(){api('/api/custom/'+ID+'/logo',{remove:true}).then(function(){rm.textContent=${tq('Removed')}})};b.appendChild(rm)}
-    var sv=el('button','btn',ID?${tq('Save changes')}:${tq('Create the event')});sv.style.marginTop='22px';sv.onclick=save;b.appendChild(sv);add(b,el('div','msg'));b.lastChild.id='fm'}
+    lf.onchange=function(){LOGO=lf.files[0]||null};add(b,lf,el('p','note',(LOGO?LOGO.name+' · ':'')+${tq('Square PNG, JPEG or WebP, up to 1024 pixels and 200 KB.')}));
+    if(ID&&EV&&EV.logo){var rm=el('button','btn ghost small',${tq('Remove the logo')});rm.onclick=function(){api('/api/custom/'+ID+'/logo',{remove:true}).then(function(){rm.textContent=${tq('Removed')}})};b.appendChild(rm)}}
+  function whoCheck(){if(!(C.maxDrivers>=2&&C.maxDrivers<=60))return ${tq('Maximum entries')}+': '+${tq('2 to 60')}}
   // (the same event in more sessions, its results added up across them: src/customgroups.js, #153)
   function sessions(b){if(LG)return;var grouped=EV&&EV.group;if(ID&&!grouped)return;
-    add(b,el('h3',null,${tq('Sessions')}));var box=el('div');b.appendChild(box);
+    add(b,el('h3',null,${tq('More sessions')}));var box=el('div');b.appendChild(box);
     function draw(){box.innerHTML='';
       if(grouped)add(box,el('p','note',F(${tq('One of {0} sessions: what you change goes to every session still to come.')},EV.group.of)));
-      else{add(box,el('p','note',${tq('Run it more than once: drivers register for each session, and the results add up across them.')}));
+      else{add(box,el('p','note',${tq('Run the same event more than once and combine the results. Drivers sign up for each session.')}));
         C.sessions.forEach(function(t,i){var r=el('div','row');r.style.cssText='display:flex;gap:10px;align-items:center;margin:6px 0';
           var x=el('input');x.type='datetime-local';x.value=loc(t);x.onchange=function(){C.sessions[i]=new Date(this.value).getTime()};
           var rm=el('button','btn ghost small',${tq('Remove')});rm.onclick=function(){C.sessions.splice(i,1);draw()};
@@ -582,10 +587,10 @@ export function customEditPage(env, id = null) {
         if(C.sessions.length<${GROUP.maxSessions - 1}){var ad=el('button','btn ghost small',${tq('Add a session')});
           ad.onclick=function(){var last=C.sessions.length?C.sessions[C.sessions.length-1]:C.starts;C.sessions.push(last+24*3600000);draw()};box.appendChild(ad)}}
       if(grouped||C.sessions.length){var g=el('div','cuf');g.style.marginTop='10px';box.appendChild(g);
-        field(g,${tq('Each driver\'s result')},choose(['best2','best','average'],[${tq('Best of 1 or 2 starts, the average of 3 or more (as the World Rally Series)')},
-          ${tq('Their best start')},${tq('The average of all their starts')}],C.count,function(v){C.count=v}));
-        field(g,${tq('A stage not finished counts as')},choose([10,15,20,30,45,60],['10:00','15:00','20:00','30:00','45:00','60:00'],C.dnfMin,function(v){C.dnfMin=+v},' min'),
-          ${tq('Retired, not driven or disqualified: so a start that ends early still counts.')})}}
+        field(g,${tq('What counts')},choose(['best2','best','average'],[${tq('Best of 2 starts, or the average of 3 or more')},
+          ${tq('Best start')},${tq('Average of all starts')}],C.count,function(v){C.count=v}));
+        field(g,${tq('Unfinished stages count as')},choose([10,15,20,30,45,60],['10:00','15:00','20:00','30:00','45:00','60:00'],C.dnfMin,function(v){C.dnfMin=+v},' min'),
+          '')}}
     draw()}
   function save(){var bt=this;bt.disabled=true;var body=Object.assign({},C,{name:S.name,event:B.body()});
     api(ID?'/api/custom/'+ID+'/edit':'/api/custom',body).then(function(j){var id=ID||j.id;
@@ -603,7 +608,11 @@ export function customEditPage(env, id = null) {
           firstMin:EV.firstMin,openMin:EV.openMin,public:EV.public,crew:EV.crew,about:EV.about||'',
           count:EV.form.count||'best2',dnfMin:EV.form.dnfMin||30});
         builderFrom(S,EV.form.event);S.name=EV.name;var hs=EV.form.event.hide;S.hide=hs?{weather:!!hs.weather,times:!!hs.times,stages:!!hs.stages}:{weather:false,times:false,stages:false}}
-      B=eventBuilder($('b'),{cat:CAT,state:S,seasons:null,window:false,multi:true,name:{label:${tq('Event name')},placeholder:${tq('e.g. Friday Night Rally')}},after:settings});
+      B=eventBuilder($('b'),{cat:CAT,state:S,seasons:null,window:false,multi:true,name:{label:${tq('Event name')},placeholder:${tq('e.g. Friday Night Rally')}},
+        basics:starts,basicsCheck:startsCheck,basicsSum:function(){return when(C.starts)+(LG?' · '+LG.name:'')},edit:!!EV,imp:$('imp'),msg:'fm',send:{label:ID?${tq('Save changes')}:${tq('Create event')},fn:save},
+        more:[{id:'session',name:${tq('Session')},title:${tq('Session')},draw:session,sum:function(){return [${tq('Gap between cars')}+' '+C.gapS+' s · '+${tq('Break between stages')}+' '+C.breakMin+' min',
+            C.sessions.length?P(${tqp('{0} session', '{0} sessions')},C.sessions.length+1):'']}},
+          {id:'who',name:${tq('Entries')},title:${tq('Entries')},draw:who,check:whoCheck,sum:function(){return [(LG?LG.name:C.public?${tq('Public')}:${tq('Private')})+' · '+(C.crew?F(${tq('{0} crews at most.')},C.maxDrivers):F(${tq('{0} drivers at most.')},C.maxDrivers)),C.about]}}]});
       B.draw();
       // (a custom event from a spreadsheet, src/eventsheet.js mode 'custom': its session settings and its event into the form)
       if(!ID)eventImporter($('imp'),{mode:'custom',scroll:$('b'),load:function(ev){var c=ev.custom||{};S.name=ev.name;

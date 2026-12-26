@@ -36,12 +36,12 @@ export const DEFAULT_TABLE = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1];
 
 // What a team match can be scored by (the website's choices; custom: any of the settings)
 export const MATCH_PRESETS = {
-  top: { label: N_('Top X: the best X times added up'), value: { lineup: 'open', count: 'best', best: 3, by: 'time', short: 'fewer', min: 1 } },
-  average: { label: N_('Average: the average time of everyone who drove (at least X)'),
+  top: { label: N_('Fastest times added up'), value: { lineup: 'open', count: 'best', best: 3, by: 'time', short: 'fewer', min: 1 } },
+  average: { label: N_('Average time of the team'),
     value: { lineup: 'open', count: 'all', by: 'avg', short: 'slowest', plusS: 60, plusPct: 0, min: 2 } },
-  named: { label: N_('Named: the team names X drivers, their times added up'),
+  named: { label: N_('Chosen drivers, times added up'),
     value: { lineup: 'named', size: 3, count: 'all', by: 'time', short: 'slowest', plusS: 60, plusPct: 0, min: 1 } },
-  places: { label: N_('Cross-country: the best X places added up, lowest wins'), value: { lineup: 'open', count: 'best', best: 3, by: 'places', short: 'slowest', min: 1 } },
+  places: { label: N_('Finishing positions added up'), value: { lineup: 'open', count: 'best', best: 3, by: 'places', short: 'slowest', min: 1 } },
 };
 export const CHAMP_METHODS = {
   drivers: N_("Drivers' points: the counted drivers' championship points added up"),

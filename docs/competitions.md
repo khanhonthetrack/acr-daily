@@ -82,7 +82,20 @@ rally) or imported from a spreadsheet.
   results) can each be hidden until the event ends. All three are hidden by default. Location, cars, rules and number
   of stages stay visible. A driver sees the set-up once they press DRIVE. The organizers always see everything. The
   event's live map is drawn only for those who can see the stages (`server/src/hidden.js`).
+- **Results up to your own stage** (*When can drivers see the results?*: straight away, stage by
+  stage, or when the event is over, which is the *Hidden* times above; `rules.ownStages`; off unless the organizer turns it on, always on in
+  ROAD TO PRO from Season 1's first rally; not in the New Year Warm-Up). Whoever is in the middle of the event sees its results as they stood after the last stage they finished: those
+  stages' times, and the places and gaps after them (`hidden.js` `upTo`, `leaguesapi.js` `upToOf`). A later retirement doesn't show
+  yet either. All of it shows once they finish or retire, or the event ends. The organizers and whoever isn't driving in it see
+  everything. For championships' events and rallies; not live ones, and not together with live splits.
 - **Copy as the next round** fills the builder with the event, numbered and dated as the round after it.
+
+### The form, step by step
+
+Every form that makes an event is a few small steps with Back and Next, like the mods' (`server/src/steps.js`): a rally, a championship's event, a custom
+event, a 1V1, a cup, a team 1V1 and a team cup. They share the builder (`leaguepages.js` `eventBuilder`): details, stages, cars, rules, visibility; each
+page adds its own steps before or after those. A step says what is missing when Next is pressed. The last one is a look at all of it, with an Edit beside each
+part. Editing an event, copying one and loading one from a spreadsheet start at that last look. An event drivers have started stays one short page.
 
 ### From a spreadsheet
 
@@ -90,7 +103,8 @@ Events can be written in Excel or a CSV file instead of the builder, for champio
 rallies, cups and custom events. **One row is one stage.** The event's settings go on its first row and stay empty
 below; the next event name starts the next event. Each page offers the template to download: an Excel one with
 drop-down lists for every stage, car, class, weather and setting, a tip on every column and a guide sheet, and a CSV
-one (with a `;` variant for European Excel). Choosing a filled-in file checks it on the server without saving
+one (with a `;` variant for European Excel), the same lists in columns on its right. The lists are made at each download, so a mod is in them within a
+minute of being approved, and one that comes into DOWNLOADS by itself from its first clean run (its name in the game isn't known before). Choosing a filled-in file checks it on the server without saving
 anything, and every problem comes back with its row and column, what's wrong and what's allowed. Any event can be
 downloaded in the same format, changed, and imported again as a new one. `server/src/eventsheet.js`, `xlsx.js`.
 

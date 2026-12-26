@@ -160,7 +160,7 @@ test('a stage cancelled by the stewards counts for nobody; its DNFs go on; count
     ['finished', 3]);
   // SS3 counted again: Ben's stand-in is a retired stage (no retirement rule here: no total), not a 0 s time
   await st(ANN, { op: 'uncancel', stage: 3, reason: 'a mistake' });
-  ev = (await call(env, `/api/events/${id}`, CAT)).body;
+  ev = (await call(env, `/api/events/${id}`, ANN)).body;   // (Cat, back in it, sees no SS3 before driving it: hidden.js upTo)
   ev = ev.event || ev;
   const ben2 = ev.standings.find((r) => r.steamId === BEN);
   assert.equal(ben2.stages[2].retired, true);

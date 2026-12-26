@@ -329,6 +329,9 @@ export function checkEvent(b, cat, now = Date.now(), opts = {}) {
   // live splits on its stages (the app's, as the dailies'): off unless the admins turn them on (the user, 28 Nov 2026).
   // They show the others' times, so the stage times are not hidden then (the hide below)
   if (r.splits === true || r.splits === 1 || r.splits === 'true') rules.splits = true;
+  // each driver sees the results up to their own last stage only (hidden.js upTo; the user, 26 Dec 2026: "organisers can use it if
+  // they want to"): off unless they turn it on. The times show then, stage by stage, so they are not hidden till the end; not with live splits
+  else if (r.ownStages === true || r.ownStages === 1 || r.ownStages === 'true') rules.ownStages = true;
 
   // real-world weather (Ballaround, 3 Dec 2026): a place anywhere, its real weather on each stage's day and start time
   // (src/realweather.js, looked up before it opens; the stages' own weather until then). Edited: looked up again
@@ -409,7 +412,7 @@ export function checkEvent(b, cat, now = Date.now(), opts = {}) {
   if (closes - opens > LIMITS.windowDays * 86400000) return { error: `an event is open for at most ${LIMITS.windowDays} days` };
   if (closes < now + 3600000) return { error: 'the event must stay open for at least another hour' };
   return { value: { name, rally: placesOf(stages, cat).join(PLACES_SEP), car, car_class: carClass, car_classes: carClasses,
-    cars, one_table: carClasses && b.byClass === false ? 1 : 0, rules, stages, opens, closes, hide: checkHide(rules.splits ? { ...(b.hide || {}), times: false } : b.hide) } };
+    cars, one_table: carClasses && b.byClass === false ? 1 : 0, rules, stages, opens, closes, hide: checkHide(rules.splits || rules.ownStages ? { ...(b.hide || {}), times: false } : b.hide) } };
 }
 
 /** What of an event is kept from its drivers until it ends (src/hidden.js): b.hide = {weather, times, stages} (each

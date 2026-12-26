@@ -4281,7 +4281,6 @@
  "KEY": "TECLA",
  "%s is on %s, and the road has changed since your version of it: your time would be on the old road.\n\nUpdate it now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.": "%s é em %s, e a estrada mudou desde a tua versão: o teu tempo seria na estrada antiga.\n\nAtualizar agora? DOWNLOADS abre na app ACR DAILY e mostra o progresso; quando estiver pronto, clica de novo em PILOTAR.",
  "%s is in the pool now: rallies can be made on it.": "%s já está na seleção: dá para criar ralis nela.",
- "%s is new to ACR Daily. It joins the pool once %d drivers have driven it clean (%d so far).": "%s é nova no ACR Daily. Ela entra na seleção quando %d pilotos a tiverem feito de forma limpa (%d até agora).",
  "%s is new to ACR Daily: an admin looks at it.": "%s é novidade no ACR Daily: um admin vai olhar.",
  "%s is in the pool now: rallies can be driven in it.": "%s já está na seleção: dá para correr ralis com ele.",
  "New stage recorded: %s (%.1f km). Rallies can be made on it now.": "Nova especial gravada: %s (%.1f km). Já dá para criar ralis nela.",

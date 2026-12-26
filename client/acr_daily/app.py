@@ -4754,7 +4754,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
 
     def _pool_run(self, rec, stage_id, car_id):
         """A clean run on a stage (its id, or None: not asked) or in a car the site doesn't have, sent with the name of the mod's file
-        it is in (server src/poolmods.js): a stage more drivers have driven joins the pool, a car of ACR Launcher's library too. In a
+        it is in (server src/poolmods.js): a stage joins the pool with it, a car of ACR Launcher's library too. In a
         thread. -> what to say, or ''."""
         game = getattr(self, '_community_game', None) or community._game()
         if not game:
@@ -4780,8 +4780,6 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         st, car = r.get('stage'), r.get('car')
         if st and st.get('listed'):
             return _('%s is in the pool now: rallies can be made on it.') % st['name']
-        if st and st.get('drivers', 0) < st.get('of', 0):
-            return _('%s is new to ACR Daily. It joins the pool once %d drivers have driven it clean (%d so far).') % (st['name'], st['of'], st['drivers'])
         if st:
             return _('%s is new to ACR Daily: an admin looks at it.') % st['name']
         if car and car.get('listed'):

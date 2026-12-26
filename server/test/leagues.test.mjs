@@ -112,6 +112,10 @@ test('live splits: off unless the admins turn them on; on, the stage times are n
   assert.equal(on.rules.splits, true);
   assert.deepEqual(on.hide, { weather: true, times: false, stages: false });
   assert.equal(checkEvent(ev({ rules: { splits: 'yes please' } }), CAT, NOW).value.rules.splits, undefined);
+  // the results up to each driver's own stage: the same, and never together with live splits
+  const own = checkEvent(ev({ rules: { ownStages: true }, hide: { weather: true, times: true, stages: false } }), CAT, NOW).value;
+  assert.deepEqual([own.rules.ownStages, own.hide.times, off.rules.ownStages], [true, false, undefined]);
+  assert.equal(checkEvent(ev({ rules: { ownStages: true, splits: true } }), CAT, NOW).value.rules.ownStages, undefined);
   // each stage's live splits (the app's) in the standings, beside the game's
   const st = eventStandings({ stages: [{}, {}], opens: NOW - H, closes: NOW + H },
     [{ steam_id: 'a', name: 'A', status: 'running', done: 1, started: NOW - H }],

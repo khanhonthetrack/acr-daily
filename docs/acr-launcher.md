@@ -78,8 +78,8 @@ Liveries are left out. What we already have (Costa Brava) isn't listed twice.
   its name; the admin can change it. Events know it by the name it has then, for good, whatever its card says later.
 - A package that can't be read is tried again after the others. If it never can be, the first driver's run says which stage it has.
 
-**Any other mod.** After a clean run on a stage the site has never heard of, the app sends it (`POST /api/pool/run`). When **three
-drivers** have driven the same road, the stage joins the pool. The same goes for a new stage of a mod that's in already. A car found this way waits for the admin, who says its class.
+**Any other mod.** After a clean run on a stage the site has never heard of, the app sends it (`POST /api/pool/run`), and the stage
+joins the pool with that run. The admin can hide it. The same goes for a new stage of a mod that's in already. A car found this way waits for the admin, who says its class.
 
 What the app sends with such a run: the stage's and the car's names and ids, the line driven, the time, and the name of the mod's file with the
 stage ids in it. No list of the player's mods and no paths. A car is sent once from each PC.

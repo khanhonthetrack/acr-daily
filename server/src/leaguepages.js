@@ -18,6 +18,7 @@ import { EVENT_LIVE_CSS, EVENT_LIVE_JS } from './eventlive.js';
 import { escMeta, metaTags } from './pagemeta.js';
 import { PAGER_CSS, PAGER_JS } from './pager.js';
 import { STARS_CSS, STARS_JS } from './stars.js';
+import { STEPS_CSS, STEPS_JS } from './steps.js';
 
 const CSS = `
 :root{--bg:#0A0A0B;--panel:#111113;--line:#1F1F23;--line2:#2B2B31;--fg:#F4F4F5;--fg2:#A1A1AA;--fg3:#85858E;--acc:#E30613;--acct:#FF4655;--bad:#FF453A;--slow:#FF9F0A;--good:#30D158;--steam:#171A21}
@@ -175,9 +176,9 @@ tr.me td.drv{color:var(--acct,#FF4655)}tr.me td{background:rgba(227,6,19,.12)}  
 .builder .dayhead{display:flex;justify-content:space-between;align-items:center}
 .builder .dayhead b{font:700 18px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.06em}
 .builder .sprow{color:var(--fg3);font-size:13px;padding:10px 0 6px;border-bottom:1px solid var(--line)}
-.builder .st{display:grid;grid-template-columns:44px minmax(160px,2.4fr) 92px minmax(120px,1.3fr) auto auto;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.builder .st{display:grid;grid-template-columns:44px minmax(150px,2.2fr) 92px minmax(90px,1fr) minmax(90px,1fr) 116px 92px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
 .builder .st .no{font:700 16px/1 'Barlow Condensed',sans-serif;color:var(--fg2)}
-.builder .st .sp{font-size:12px;color:var(--fg2);display:flex;align-items:center;gap:5px;margin:0;white-space:nowrap}
+.builder .st .sp{font-size:12px;color:var(--fg2);display:flex;align-items:center;gap:5px;margin:0;line-height:1.2}
 .builder .st .tools{display:flex;gap:4px}
 .builder .st .stc{display:flex;flex-direction:column;gap:6px;min-width:0}
 .builder .st .tools button{background:none;border:1px solid var(--line2);color:var(--fg2);width:28px;height:28px;cursor:pointer}
@@ -394,7 +395,7 @@ ${metaTags({ ...meta, title: meta.title ? meta.title + ' · ACR Daily' : title.r
 <link rel="icon" href="${FAVICON}">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<style>${CSS}${HEADER_CSS}${BONUS_CSS}${LANG_CSS}</style>
+<style>${CSS}${STEPS_CSS}${HEADER_CSS}${BONUS_CSS}${LANG_CSS}</style>
 </head>
 <body>
 ${siteHeader(env)}
@@ -1170,7 +1171,7 @@ export function eventPage(id, env, meta = {}) {
     if(e.budget){var bu=e.budget;fact(${tq('Team budget')},(bu.team?bu.team.name:${tq('No team')})+': '+F(${tq('{0} credits')},Math.round(bu.balance).toLocaleString('en'))+
       (bu.fee&&!bu.paid?' · '+F(${tq('entry {0}')},bu.fee.toLocaleString('en')):'')+' · '+(bu.perMin?F(${tq('repairs {0}/min')},bu.perMin.toLocaleString('en')):${tq('repairs free')})+(bu.why?' · '+bu.why:''))}
     var r=$('rules');r.innerHTML='';var R=e.rules;
-    [R.damage?F(${tq('Damage {0}')},LEVEL[R.damageIntensity]):${tq('No damage')},F(${tq('Wear {0}')},LEVEL[R.wear]),F(${tq('Failures {0}')},LEVEL[R.failures]),R.respawn?${tq('Respawn on')}:${tq('No respawn')},F(${tq('Penalties {0}')},LEVEL[R.penalty]||R.penalty),${tq('Time stands still')}].concat(R.hardcore?[${tq('Hardcore Mode')}]:[]).concat(R.assists==='off'?[${tq('No driving aids')}]:[]).concat(R.camera==='cockpit'?[${tq('Cockpit only')}]:[]).concat(R.retire?[F(${tq('DNF: slowest + {0} min')},R.retire)]:[]).concat(R.splits?[${tq('Live splits')}]:[]).forEach(function(x){r.appendChild(el('span','chip',x))});
+    [R.damage?F(${tq('Damage {0}')},LEVEL[R.damageIntensity]):${tq('No damage')},F(${tq('Wear {0}')},LEVEL[R.wear]),F(${tq('Failures {0}')},LEVEL[R.failures]),R.respawn?${tq('Respawn on')}:${tq('No respawn')},F(${tq('Penalties {0}')},LEVEL[R.penalty]||R.penalty),${tq('Time stands still')}].concat(R.hardcore?[${tq('Hardcore Mode')}]:[]).concat(R.assists==='off'?[${tq('No driving aids')}]:[]).concat(R.camera==='cockpit'?[${tq('Cockpit only')}]:[]).concat(R.retire?[F(${tq('DNF: slowest + {0} min')},R.retire)]:[]).concat(R.splits?[${tq('Live splits')}]:[]).concat(R.ownStages?[${tq('Results up to your own stage')}]:[]).forEach(function(x){r.appendChild(el('span','chip',x))});
     if(e.season&&e.season.power&&e.season.power.length)r.appendChild(el('span','chip',F(${tq('Power Stage: SS{0}')},e.stages.length-sdOf(e))));
     if(e.hidden){var hn=hiddenNote(e.hidden);if(hn)r.appendChild(el('span','chip',${tq('Hidden until it ends')}));
       $('hidn').textContent=hn?hn+' '+(e.revealed?(e.me.staff&&!rk?${tq('You see the set-up: you run the championship.')}:${tq('You see the set-up: you made it, or have pressed DRIVE on it.')}):${tq('Drivers see the set-up when they press DRIVE in the app.')})+' '+revealWhen(e):'';
@@ -1237,6 +1238,8 @@ export function eventPage(id, env, meta = {}) {
     // times hidden: the standings list who has driven which stage (✓), by name; when the times show, said over them
     var masked=!!(e.hidden&&e.hidden.times&&e.standings.length&&e.standings.every(function(r){return r.rank==null}));
     $('stnote').hidden=!masked;$('stnote').textContent=masked?${tq('The times are hidden until it ends: until then this lists who has driven which stage.')}+' '+revealWhen(e):'';
+    // (in the middle of it: the results up to the viewer's own last stage, hidden.js upTo)
+    if(!masked&&e.upTo!=null){$('stnote').hidden=false;$('stnote').textContent=${tq("Your results go up to the last stage you've finished. The later stages show as you drive on.")}}
     // overall, or within a class (a multi-class event) or a division
     var G=e.groups||[],g=G.filter(function(x){return x.kind+':'+x.name===GSEL})[0],rows=g?g.standings:e.standings,gt=$('gtabs');gt.innerHTML='';
     if(G.length){var tb=el('div','tabs sub');[{kind:'',name:${tq('Overall')}}].concat(G).forEach(function(x){var k=x.kind?x.kind+':'+x.name:'';
@@ -1417,15 +1420,17 @@ export function eventPage(id, env, meta = {}) {
 // What an event races, as a form: its location, car or class, settings and itinerary (days, stages, service parks,
 // weather, start times), and as asked its name, season and opening/closing time. A league's event (below), a
 // head-to-head's challenge and a cup's matches (src/socialpages.js) are made with it. In a page's script:
-//   var B=eventBuilder(box,{cat (GET /api/catalog), state: S, name: false | {label, placeholder}, seasons: [...] | null,
+//   var B=eventBuilder(box,{cat (GET /api/catalog), state: S, name: false | {label, placeholder, optional}, seasons: [...] | null,
 //     window: true | false, windowNote, limited, multi (several classes offered: a league's event),
-//     shakedown (it may open with one), after: function(box){...}}); B.draw();
-// It draws into box and draws again on every change (`after` adds the page's own buttons each time); S holds the
-// form ({name, rally, carMode, car, carClass, rules, days: [[{track, time, weather, service}]], opens, closes,
-// seasonId, hide: {weather, times, stages}}; what is missing gets the defaults, everything hidden for hide); B.body() is
-// the event as the API takes it (checkEvent).
+//     shakedown (it may open with one), basics: function(section) and basicsCheck, basicsSum (the page's own fields beside the name),
+//     before: [step...], more: [step...] (the page's own steps, before the event's and after them: src/steps.js), edit (starts at the
+//     last look), imp (the importer's box: beside the first step, and where a file led to), send: {label, fn}, msg}); B.draw();
+// It is a few steps with Back and Next (src/steps.js), the last one a look at all of it; an event drivers have started (limited) has
+// so little left to change that it stays one page. S holds the form ({name, rally, carMode, car, carClass, rules, days: [[{track, time,
+// weather, service}]], opens, closes, seasonId, hide: {weather, times, stages}}; what is missing gets the defaults, everything hidden for
+// hide); B.body() is the event as the API takes it (checkEvent); B.load(event) puts one from a sheet in and goes to the last look.
 // builderFrom(S, event) fills S from an event of the API.
-export const BUILDER_JS = () => `
+export const BUILDER_JS = () => `${STEPS_JS()}
 function pad(n){return String(n).padStart(2,'0')}
 function localInput(t){var d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
 function opt(sel,v,t,cur){var o=el('option',null,t);o.value=v;if(v===cur)o.selected=true;sel.appendChild(o)}
@@ -1436,6 +1441,12 @@ function builderFrom(S,x){S.rally=x.rally;S.carMode=x.car?'car':x.pickedCars?'ca
   // (what it hides, as its maker set it: a copy came up with all three ticked whatever the source hid, Timo 21 Nov 2026)
   var hs=x.hideSet||x.hidden;if(hs)S.hide={weather:!!hs.weather,times:!!hs.times,stages:!!hs.stages}}
 var LEVELS={off:${tq('off')},light:${tq('light')},severe:${tq('severe')},realistic:${tq('realistic')}};
+// a labelled field, with a line under it if it needs one; one of a few, each with a line of its own; a box to tick
+function bField(p,label,node,hint){var l=el('label');add(l,el('span',null,label),node);if(hint)l.appendChild(el('small',null,hint));p.appendChild(l);return l}
+function bPick(p,name,list,cur,set,off){list.forEach(function(x){if(!x)return;var l=el('label','op'+(off&&x[0]!==cur?' off':'')),i=el('input'),s=el('span',null,x[1]);i.type='radio';i.name=name;i.value=x[0];i.checked=x[0]===cur;i.disabled=!!off&&x[0]!==cur;
+  i.onchange=function(){set(x[0])};if(x[2])s.appendChild(el('small',null,x[2]));add(l,i,s);p.appendChild(l)})}
+function bTick(p,label,hint,on,set,off){var l=el('label','tk'),i=el('input'),s=el('span',null,label);i.type='checkbox';i.checked=!!on;i.disabled=!!off;i.onchange=function(){set(i.checked)};if(hint)s.appendChild(el('small',null,hint));add(l,i,s);p.appendChild(l);return i}
+function bAsk(p,text,hint){var q=el('div','q',text);if(hint)q.appendChild(el('small',null,hint));p.appendChild(q)}
 function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
   // (the stages may come from several locations, checkEvent: S.rally is the one new stages are taken from)
   function rally(){return CAT.rallies.filter(function(r){return r.name===S.rally})[0]}
@@ -1457,11 +1468,34 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
   if((S.carMode==='classes'||S.carMode==='cars')&&!o.multi)S.carMode='class';
   if(!S.hide)S.hide={weather:true,times:true,stages:true};   // (src/hidden.js: the default for every new event)
   if(!S.days||!S.days.some(function(d){return d.length})){S.days=[[]];fresh()}
-  function draw(){var b=box;b.innerHTML='';
-    var top=el('div','twocol');b.appendChild(top);
-    if(o.name!==false){var nm=o.name||{},nl=el('label'),ni=el('input');add(nl,el('span',null,nm.label||${tq('Event name')}));
-      ni.type='text';ni.id='fn';ni.maxLength=60;ni.placeholder=nm.placeholder||${tq('e.g. Round 3: Rally Wales')};ni.value=S.name||'';
+  // ---- its parts, a step each
+  // its name, its season and when it is open, with the page's own beside them (o.basics)
+  function basics(b){var top=el('div','twocol');b.appendChild(top);
+    if(o.name!==false){var nm=o.name||{},nl=el('label'),ni=el('input');add(nl,el('span',null,nm.label||${tq('Name')}));
+      ni.type='text';ni.id='fn';ni.maxLength=60;ni.placeholder=nameHint()||${tq('e.g. Round 3: Rally Wales')};ni.value=S.name||'';
       ni.oninput=function(){S.name=this.value};nl.appendChild(ni);top.appendChild(nl)}
+    if(o.seasons){var sl=el('label');sl.innerHTML='<span>${ts('Season')}</span>';var ss=el('select');
+      o.seasons.forEach(function(s){opt(ss,String(s.id),s.name,S.seasonId)});
+      opt(ss,'new',o.seasons.length?${tq('New season')}:${tq('Season 1')},S.seasonId);
+      opt(ss,'',${tq('None, this is a one-off')},S.seasonId);ss.onchange=function(){S.seasonId=this.value};add(sl,ss,el('small',null,${tq('You can change how points work on the championship page.')}));b.appendChild(sl)}
+    if(o.window){var w=el('div','twocol');w.innerHTML='<label><span>${ts('Opens')}</span><input type="datetime-local" id="fo"></label><label><span>${ts('Closes')}</span><input type="datetime-local" id="fc"></label>';b.appendChild(w);
+      $('fo').value=localInput(S.opens);$('fc').value=localInput(S.closes);
+      $('fo').onchange=function(){S.opens=new Date(this.value).getTime()};$('fc').onchange=function(){S.closes=new Date(this.value).getTime()};
+      add(b,el('small',null,${tq('Times are in your time zone.')}+(o.windowNote?' '+o.windowNote:'')))}
+    if(o.basics)o.basics(b)}
+  function basicsCheck(){var n=String(S.name||'').trim();
+    if(o.name!==false&&!(o.name&&o.name.optional)&&n.length<3)return [${tq('Enter a name with at least 3 characters.')},$('fn')];
+    if(o.window){if(!(S.opens>0&&S.closes>0))return [${tq('Choose when it opens and closes.')},$(S.opens>0?'fc':'fo')];
+      if(S.closes<=S.opens)return [${tq('The closing time has to be after the opening time.')},$('fc')];
+      if(S.closes-S.opens>CAT.limits.windowDays*86400000)return [F(${tq('an event is open for at most {0} days')},CAT.limits.windowDays),$('fc')];
+      if(S.closes<Date.now()+3600000)return [${tq('the event must stay open for at least another hour')},$('fc')]}
+    return o.basicsCheck&&o.basicsCheck()}
+  function basicsSum(){var a=[],n=String(S.name||'').trim();if(o.window)a.push(when(S.opens)+' – '+when(S.closes));
+    if(o.seasons)a.push(S.seasonId===''?${tq('One-off')}:S.seasonId==='new'?${tq('A new season')}:(o.seasons.filter(function(x){return String(x.id)===S.seasonId})[0]||{}).name||'');
+    if(o.basicsSum)a.push(o.basicsSum());return [n||nameHint(),a.filter(Boolean).join(' · ')]}
+  function nameHint(){var x=o.name&&o.name.placeholder;return (typeof x==='function'?x():x)||''}
+  // the stages: where new ones come from, the weather, the itinerary
+  function stages(b){var top=el('div','twocol');b.appendChild(top);
     var rl=el('label'),rs=el('select');add(rl,el('span',null,${tq('Location')}));rs.id='fr';rl.appendChild(rs);top.appendChild(rl);
     // (a community place some app can't drive yet: the first that can, 14 Dec 2026, leagues.js eventAppOf)
     CAT.rallies.forEach(function(r){opt(rs,r.name,TD(r.name)+(r.surface?' ('+TD(r.surface).toLowerCase()+')':'')+(r.community?' · '+${tq('Community tracks')}+
@@ -1469,92 +1503,118 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     // (where new stages come from; the itinerary kept, unless it is still the one stage a new event starts with)
     rs.onchange=function(){var all=S.days.reduce(function(a,d){return a.concat(d)},[]),only=all.length===1&&!S.touched;
       S.rally=this.value;if(only)fresh();draw()};
-    if(limited){rs.disabled=true}
-    if(o.seasons){var sl=el('label');sl.innerHTML='<span>${ts('Season (its championship)')}</span>';var ss=el('select');
-      o.seasons.forEach(function(s){opt(ss,String(s.id),s.name,S.seasonId)});
-      opt(ss,'new',o.seasons.length?${tq('A new season (WRC points; set it on the championship page)')}:${tq('Season 1 (made now, WRC points; set it on the championship page)')},S.seasonId);
-      opt(ss,'',${tq('One-off: no championship')},S.seasonId);ss.onchange=function(){S.seasonId=this.value};sl.appendChild(ss);b.appendChild(sl)}
-    if(o.window){var w=el('div','twocol');w.innerHTML='<label><span>${ts('Opens (your time)')}</span><input type="datetime-local" id="fo"></label><label><span>${ts('Closes (your time)')}</span><input type="datetime-local" id="fc"></label>';b.appendChild(w);
-      $('fo').value=localInput(S.opens);$('fc').value=localInput(S.closes);
-      $('fo').onchange=function(){S.opens=new Date(this.value).getTime()};$('fc').onchange=function(){S.closes=new Date(this.value).getTime()};
-      if(o.windowNote)add(b,el('p','note',o.windowNote))}
-    if(limited){if(o.window)$('fo').disabled=true;add(b,el('p','note',${tq('Drivers have started. Only the name, season, a later close and what it hides can change: it can show more, not hide more.')}));hiding(b,true)}
-    if(!limited){
-      var cm=el('label');cm.innerHTML='<span>${ts('Car')}</span>';b.appendChild(cm);
-      var rd=el('div','radio');rd.innerHTML='<label><input type="radio" name="cm" value="car"><span>${ts('One car for everyone')}</span></label><label><input type="radio" name="cm" value="class"><span>${ts('A class: each driver picks a car of it')}</span></label>'+
-        (o.multi?'<label><input type="radio" name="cm" value="classes"><span>${ts('Several classes')}</span></label>'+
-          '<label><input type="radio" name="cm" value="cars"><span>${ts('Pick the cars one by one')}</span></label>':'');b.appendChild(rd);
-      [].forEach.call(document.querySelectorAll('input[name=cm]'),function(x){x.checked=x.value===S.carMode;x.onchange=function(){S.carMode=this.value;draw()}});
-      var carsOf=function(k){return CAT.cars.filter(function(c){return c.cls===k}).map(function(c){return c.name}).join(', ')};
-      if(S.carMode==='classes'){var ck=el('div','classes');b.appendChild(ck);
-        CAT.classes.forEach(function(k){var l=el('label','sp'),cb=el('input');cb.type='checkbox';cb.checked=S.carClasses.indexOf(k.cls)>=0;
-          cb.onchange=function(){S.carClasses=CAT.classes.map(function(x){return x.cls}).filter(function(c){return c===k.cls?cb.checked:S.carClasses.indexOf(c)>=0})};
-          add(l,cb,el('b',null,k.cls),' ('+k.group+'): '+carsOf(k.cls));ck.appendChild(l)});byClassBox(b)}
-      // (#119: "RWD without the Audi": the exact cars, by class; their classes follow from them)
-      else if(S.carMode==='cars'){var cl=el('div','classes');b.appendChild(cl);
-        CAT.classes.forEach(function(k){var cs2=CAT.cars.filter(function(c){return c.cls===k.cls});if(!cs2.length)return;
-          var hd=el('div');hd.style.marginTop='6px';add(hd,el('b',null,k.cls),' ('+k.group+')');cl.appendChild(hd);
-          cs2.forEach(function(c){var l=el('label','sp'),cb=el('input');cb.type='checkbox';cb.checked=S.cars.indexOf(c.name)>=0;
-            cb.onchange=function(){S.cars=CAT.cars.map(function(x){return x.name}).filter(function(n){return n===c.name?cb.checked:S.cars.indexOf(n)>=0});draw()};
-            add(l,cb,c.name);cl.appendChild(l)})});
-        var many=CAT.classes.filter(function(k){return CAT.cars.some(function(c){return c.cls===k.cls&&S.cars.indexOf(c.name)>=0})}).length>1;
-        if(many)byClassBox(b)}
-      else{var cs=el('select');cs.style.marginTop='8px';b.appendChild(cs);
-        if(S.carMode==='car'){CAT.cars.forEach(function(c){opt(cs,c.name,c.name+' · '+c.cls,S.car)});
-          // (the drivers' cars in the pool, src/mods.js: every driver installs it first)
-          (CAT.modCars||[]).forEach(function(c){opt(cs,c.name,c.name+' · '+c.cls+' · '+(c.members?${tq('supporters only')}:${tq('mod')}),S.car)});cs.onchange=function(){S.car=this.value;summary()}}
-        else{CAT.classes.forEach(function(k){opt(cs,k.cls,k.cls+' ('+k.group+'): '+carsOf(k.cls),S.carClass)});cs.onchange=function(){S.carClass=this.value}}}
-      rules(b);hiding(b);days(b)}
-    if(o.after)o.after(b);summary()}
+    realWx(top);days(b);summary()}
+  function mins(x){var m=/^(\\d{1,2}):(\\d{2})/.exec(x||'');return m?+m[1]*60+ +m[2]:null}
+  function stagesCheck(){var st=flat(),sd=sdn(),bad='',ss=function(k){return k<sd?${tq('Shakedown')}:'SS'+(k+1-sd)};
+    if(S.rules.realWeather&&!S.rules.realWeather.name)return ${tq('pick the place for the real weather')};
+    if(st.length-sd>CAT.limits.stages)return F(${tq('at most {0} stages')},CAT.limits.stages);
+    if(S.days.some(function(d,i){return d.length-(i?0:sd)>CAT.limits.stagesPerDay}))return F(${tq('at most {0} stages a day')},CAT.limits.stagesPerDay);
+    if(sd&&st.length<2)return ${tq('add a stage after the shakedown')};
+    if(sd&&st.slice(1).some(function(x){return x.track===st[0].track}))return ${tq("the shakedown: pick a stage the rally doesn't use")};
+    st.forEach(function(x,k){if(bad)return;var p=st[k-1];if(mins(x.time)===null)bad=F(${tq('{0}: the start time is HH:MM')},ss(k));
+      else if(p&&k!==sd&&p.day===x.day&&mins(x.time)<=mins(p.time))bad=F(${tq('{0} starts after {1} on the same day')},ss(k),ss(k-1))});return bad}
+  function stagesSum(){var st=flat(),m=0,at=[];st.forEach(function(x){var g=stageOf(x.track),p=placeOf(x.track);if(g&&!x.shakedown)m+=g.lengthM;if(p&&at.indexOf(TD(p.name))<0)at.push(TD(p.name))});
+    var rw=S.rules.realWeather;return [P(${tqp('{0} stage', '{0} stages')},st.length-sdn())+' · '+P(${tqp('{0} day', '{0} days')},S.days.length)+' · '+km(m),
+      at.join(', ')+(sdn()?' · '+${tq('Shakedown')}:'')+(rw&&rw.name?' · '+${tq('Real weather')}+': '+rw.name:'')]}
+  // the car
+  function cars(b){bAsk(b,${tq('Which cars are allowed?')});
+    var rd=el('div','radio');rd.innerHTML='<label><input type="radio" name="cm" value="car"><span>${ts('One car')}</span></label><label><input type="radio" name="cm" value="class"><span>${ts('One class')}</span></label>'+
+      (o.multi?'<label><input type="radio" name="cm" value="classes"><span>${ts('Several classes')}</span></label>'+
+        '<label><input type="radio" name="cm" value="cars"><span>${ts('Specific cars')}</span></label>':'');b.appendChild(rd);
+    [].forEach.call(document.querySelectorAll('input[name=cm]'),function(x){x.checked=x.value===S.carMode;x.onchange=function(){S.carMode=this.value;draw()}});
+    var carsOf=function(k){return CAT.cars.filter(function(c){return c.cls===k}).map(function(c){return c.name}).join(', ')};
+    if(S.carMode==='classes'){var ck=el('div','classes');b.appendChild(ck);
+      CAT.classes.forEach(function(k){var l=el('label','sp'),cb=el('input');cb.type='checkbox';cb.checked=S.carClasses.indexOf(k.cls)>=0;
+        cb.onchange=function(){S.carClasses=CAT.classes.map(function(x){return x.cls}).filter(function(c){return c===k.cls?cb.checked:S.carClasses.indexOf(c)>=0})};
+        add(l,cb,el('b',null,k.cls),' ('+k.group+'): '+carsOf(k.cls));ck.appendChild(l)});byClassBox(b)}
+    // (#119: "RWD without the Audi": the exact cars, by class; their classes follow from them)
+    else if(S.carMode==='cars'){var cl=el('div','classes');b.appendChild(cl);
+      CAT.classes.forEach(function(k){var cs2=CAT.cars.filter(function(c){return c.cls===k.cls});if(!cs2.length)return;
+        var hd=el('div');hd.style.marginTop='6px';add(hd,el('b',null,k.cls),' ('+k.group+')');cl.appendChild(hd);
+        cs2.forEach(function(c){var l=el('label','sp'),cb=el('input');cb.type='checkbox';cb.checked=S.cars.indexOf(c.name)>=0;
+          cb.onchange=function(){S.cars=CAT.cars.map(function(x){return x.name}).filter(function(n){return n===c.name?cb.checked:S.cars.indexOf(n)>=0});draw()};
+          add(l,cb,c.name);cl.appendChild(l)})});
+      var many=CAT.classes.filter(function(k){return CAT.cars.some(function(c){return c.cls===k.cls&&S.cars.indexOf(c.name)>=0})}).length>1;
+      if(many)byClassBox(b)}
+    else{var cs=el('select');bField(b,S.carMode==='car'?${tq('Car')}:${tq('Class')},cs,S.carMode==='car'?'':${tq('Each driver picks any car from this class.')});
+      if(S.carMode==='car'){CAT.cars.forEach(function(c){opt(cs,c.name,c.name+' · '+c.cls,S.car)});
+        // (the drivers' cars in the pool, src/mods.js: every driver installs it first)
+        (CAT.modCars||[]).forEach(function(c){opt(cs,c.name,c.name+' · '+c.cls+' · '+(c.members?${tq('supporters only')}:${tq('mod')}),S.car)});cs.onchange=function(){S.car=this.value;summary()}}
+      else{CAT.classes.forEach(function(k){opt(cs,k.cls,k.cls+' ('+k.group+'): '+carsOf(k.cls),S.carClass)});cs.onchange=function(){S.carClass=this.value}}}
+  }
+  function carsCheck(){if(S.carMode==='classes'&&!S.carClasses.length||S.carMode==='cars'&&!S.cars.length||S.carMode==='car'&&!S.car)return ${tq('Choose at least one car or class.')}}
+  function carsSum(){return S.carMode==='car'?[S.car,'']:S.carMode==='cars'?[S.cars.join(', '),'']:S.carMode==='classes'?[S.carClasses.join(', '),'']:[S.carClass,'']}
+  function rulesSum(){var R=S.rules,L=function(x){return LEVELS[x]||x};
+    return [R.hardcore?${tq('Hardcore Mode')}:[R.damage?F(${tq('Damage {0}')},L(R.damageIntensity)):${tq('No damage')},F(${tq('Wear {0}')},L(R.wear)),F(${tq('Failures {0}')},L(R.failures)),F(${tq('Penalties {0}')},L(R.penalty))].join(' · '),
+      [R.respawn?${tq('Respawn on')}:${tq('No respawn')}].concat(R.assists==='off'?[${tq('No driving aids')}]:[],R.camera==='cockpit'?[${tq('Cockpit only')}]:[],R.retire?[F(${tq('DNF: slowest + {0} min')},R.retire)]:[],
+        R.superrally?[${tq('Back in after a retirement')}]:[]).join(' · ')]}
+  function seeSum(){var H=S.hide,hid=[H.stages?${tq('Stages')}:'',H.weather?${tq('Weather')}:''].filter(Boolean),R=S.rules;
+    return [F(${tq('Results: {0}')},(R.ownStages?${tq('Stage by stage')}:H.times?${tq('When the event is over')}:${tq('Straight away')}))+(R.splits?' · '+${tq('Live splits')}:''),
+      hid.length?F(${tq('Hidden until a driver starts: {0}')},hid.join(', ')):'']}
+  var W=null,LAND=false;
+  function draw(){if(!limited){if(!W)W=wizard();W.draw();return}
+    // (drivers have started it: what is left to change, on one page)
+    var b=box;b.innerHTML='';b.classList.add('wiz');add(b,el('p','note',${tq('Drivers have already started, so only these can change. You can move the closing time later, not earlier.')}));basics(b);if(o.window)$('fo').disabled=true;hiding(b);
+    (o.more||[]).forEach(function(s){add(b,el('h3',null,s.title));s.draw(b)});
+    var sv=el('button','btn',o.send.label);sv.style.marginTop='22px';sv.onclick=o.send.fn;b.appendChild(sv);add(b,el('div','msg'));b.lastChild.id=o.msg}
+  function wizard(){return stepper(box,{msg:o.msg,edit:o.edit,send:o.send,
+    steps:(o.before||[]).concat([
+      {id:'basics',name:${tq('Details')},title:${tq('Details')},draw:basics,check:basicsCheck,sum:basicsSum,skip:function(){return o.name===false&&!o.window&&!o.seasons}},
+      {id:'stages',name:${tq('Stages')},title:${tq('Stages')},draw:stages,check:stagesCheck,sum:stagesSum},
+      {id:'car',name:${tq('Cars')},title:${tq('Cars')},draw:cars,check:carsCheck,sum:carsSum},
+      {id:'rules',name:${tq('Rules')},title:${tq('Rules')},draw:rules,sum:rulesSum},
+      {id:'see',name:${tq('Visibility')},title:${tq('Visibility')},draw:results,sum:seeSum}],o.more||[]),
+    look:{name:${tq('Review')},title:${tq('Review')},draw:cautions},
+    // (the importer: beside the first step, and with what it says where its file led to)
+    onshow:function(id,first){if(o.imp)o.imp.hidden=!(first||LAND)}})}
   // several classes: their results split by class, or all in one table (#119)
-  function byClassBox(b){var l=el('label','sp'),cb=el('input');cb.type='checkbox';cb.checked=S.byClass!==false;l.style.marginTop='8px';
-    cb.onchange=function(){S.byClass=this.checked};add(l,cb,${tq('Results split by class (each class its own places), as well as overall')});b.appendChild(l)}
+  function byClassBox(b){bTick(b,${tq('Separate results for each class')},'',S.byClass!==false,function(on){S.byClass=on})}
   // what the drivers don't see until it ends (src/hidden.js), so nobody practises it beforehand
-  function hiding(b,showOnly){add(b,el('h3',null,${tq('Hidden until it ends')}));
-    add(b,el('p','note',${tq('Kept from the drivers so nobody practises it beforehand. Each driver sees the set-up when they press DRIVE in the app; you see everything.')}));
-    var g=el('div','classes');[['stages',${tq('Stage names (and their lengths and maps)')}],['weather',${tq('Weather')}],['times',${tq("Stage times: the start time of day, and the drivers' results")}]].forEach(function(x){
-      var l=el('label','sp'),cb=el('input');cb.type='checkbox';cb.checked=!!S.hide[x[0]];cb.onchange=function(){S.hide[x[0]]=this.checked};
-      if(showOnly&&!cb.checked)cb.disabled=true;   // (started: it can show more, not hide more)
-      if(x[0]==='times'&&S.rules&&S.rules.splits){cb.checked=false;cb.disabled=true}   // (live splits show the times)
-      add(l,cb,x[1]);g.appendChild(l)});
-    if(S.rules&&S.rules.splits)add(b,el('p','note',${tq('Live splits are on, so stage times are not hidden.')}));
-    b.appendChild(g)}
-  function sel(label,key,values,names){var l=el('label');add(l,el('span',null,label));var s=el('select');var cur=S.rules[key]!=null?String(S.rules[key]):String(values[0]);values.forEach(function(v,i){opt(s,v,names?names[i]:LEVELS[v]||v,cur)});
-    s.onchange=function(){S.rules[key]=this.value==='true'?true:this.value==='false'?false:this.value;draw()};l.appendChild(s);return l}
-  function rules(b){add(b,el('h3',null,${tq('Settings')}));var g=el('div','twocol');
-    g.appendChild(sel(${tq("Hardcore Mode (the game's own)")},'hardcore',['false','true'],[${tq('Off')},${tq('On: damage, wear, failures and penalties at Realistic')}]));
-    if(S.rules.hardcore)Object.assign(S.rules,{damage:true,damageIntensity:'realistic',wear:'realistic',failures:'realistic',penalty:'realistic'});
-    else{g.appendChild(sel(${tq('Damage')},'damage',['true','false'],[${tq('On (repair it in the service parks)')},${tq('Off')}]));
-      if(S.rules.damage)g.appendChild(sel(${tq('Damage intensity')},'damageIntensity',['light','severe','realistic']));
-      g.appendChild(sel(${tq('Wear')},'wear',CAT.rules.levels));g.appendChild(sel(${tq('Mechanical failures')},'failures',CAT.rules.levels))}
-    g.appendChild(sel(${tq('Manual respawn')},'respawn',['true','false'],[${tq('On')},${tq('Off (stuck = retire)')}]));
-    if(!S.rules.hardcore)g.appendChild(sel(${tq('Penalties (cuts, respawns, jump starts...)')},'penalty',CAT.rules.penalty));
-    g.appendChild(sel(${tq('Driving aids')},'assists',CAT.rules.assists||['any','off'],[${tq("Each driver's choice")},${tq('Off: no ABS or traction control (starting handbrake assist allowed)')}]));
-    g.appendChild(sel(${tq('Camera')},'camera',CAT.rules.camera||['any','cockpit'],[${tq("Each driver's choice")},${tq('Cockpit only (interior views only)')}]));
-    // live splits on the stages, as the dailies' (off unless the admins turn it on: the user, 28 Nov 2026); they show the
-    // others' times, so the stage times are not hidden then (src/leagues.js checkEvent)
-    g.appendChild(sel(${tq('Live splits')},'splits',['false','true'],[${tq('Off')},${tq('On: each driver sees where they stand at every split')}]));
-    if(S.rules.splits&&S.hide)S.hide.times=false;
-    var rl=el('label');add(rl,el('span',null,${tq('A retirement (DNF)')}));var rs=el('select');
-    [0,1,2,5,10,15,30].forEach(function(m){opt(rs,String(m),m?F(${tq('Stays in: slowest time + {0} min per stage missed')},m):${tq('Out of the event')},String(S.rules.retire||0))});
-    rs.onchange=function(){var m=+this.value;if(m)S.rules.retire=m;else delete S.rules.retire};rl.appendChild(rs);g.appendChild(rl);
-    // back in after a retirement, once, at the next Service Park (CAREER's superrally for every event: Discord #general,
-    // 23 Dec 2026, e/922: a night stage retired on, day 2 not driven); each stage missed counts as these minutes, flat
-    var sl=el('label');add(sl,el('span',null,${tq('Back in after a retirement')}));var ss=el('select');
-    [0,5,10,15,30].forEach(function(m){opt(ss,String(m),m?F(${tq('Once, at the next Service Park: each stage missed counts {0} min')},m):${tq('Off')},String(S.rules.superrally||0))});
-    ss.onchange=function(){var m=+this.value;if(m)S.rules.superrally=m;else delete S.rules.superrally};sl.appendChild(ss);g.appendChild(sl);
-    b.appendChild(g);realWx(b)}
+  // (what: the event has started, so what is hidden can be shown but nothing more hidden)
+  function hiding(b){bAsk(b,${tq('Hidden from drivers')},${tq('You can show these now, but not hide anything else.')});
+    [['stages',${tq('Stages')}],['weather',${tq('Weather')}],['times',${tq('Results')}]].forEach(function(x){bTick(b,x[1],'',S.hide[x[0]],function(on){S.hide[x[0]]=on},!S.hide[x[0]])})}
+  function level(x){var s=LEVELS[x]||String(x);return s.charAt(0).toUpperCase()+s.slice(1)}
+  function sel(p,label,key,values,names,hint){var s=el('select'),cur=S.rules[key]!=null?String(S.rules[key]):String(values[0]);values.forEach(function(v,i){opt(s,v,names?names[i]:level(v),cur)});
+    s.onchange=function(){S.rules[key]=this.value==='true'?true:this.value==='false'?false:this.value;draw()};bField(p,label,s,hint)}
+  function mins0(p,label,key,none,some,hint){var s=el('select');(key==='retire'?[0,1,2,5,10,15,30]:[0,5,10,15,30]).forEach(function(m){opt(s,String(m),m?F(some,m):none,String(S.rules[key]||0))});
+    s.onchange=function(){var m=+this.value;if(m)S.rules[key]=m;else delete S.rules[key]};bField(p,label,s,hint)}
+  function rules(b){var g=el('div','twocol'),R=S.rules;b.appendChild(g);
+    sel(g,${tq('Hardcore Mode')},'hardcore',['false','true'],[${tq('Off')},${tq('On')}],${tq('Sets damage, wear, failures and penalties to Realistic.')});
+    if(R.hardcore)Object.assign(R,{damage:true,damageIntensity:'realistic',wear:'realistic',failures:'realistic',penalty:'realistic'});
+    else{var ds=el('select');['off','light','severe','realistic'].forEach(function(v){opt(ds,v,level(v),R.damage?R.damageIntensity||'light':'off')});
+      ds.onchange=function(){R.damage=this.value!=='off';if(R.damage)R.damageIntensity=this.value};bField(g,${tq('Damage')},ds,${tq('Can be repaired in service parks.')});
+      sel(g,${tq('Tyre and car wear')},'wear',CAT.rules.levels);sel(g,${tq('Mechanical failures')},'failures',CAT.rules.levels);
+      sel(g,${tq('Penalties')},'penalty',CAT.rules.penalty,null,${tq('For cutting corners, respawning and jump starts.')})}
+    sel(g,${tq('Respawning')},'respawn',['true','false'],[${tq('Allowed')},${tq('Not allowed')}]);
+    sel(g,${tq('Driving aids')},'assists',CAT.rules.assists||['any','off'],[${tq('Allowed')},${tq('No ABS or traction control')}]);
+    sel(g,${tq('Camera')},'camera',CAT.rules.camera||['any','cockpit'],[${tq('Any')},${tq('Cockpit only')}]);
+    // (a retirement: out, or in with the slowest time and minutes for each stage missed, src/leagues.js eventStandings; and CAREER's superrally for
+    // every event: Discord #general, 23 Dec 2026, e/922, a night stage retired on, day 2 not driven)
+    add(b,el('h3',null,${tq('If someone retires')}));var g2=el('div','twocol');b.appendChild(g2);
+    mins0(g2,${tq('Their result')},'retire',${tq('DNF')},${tq('Slowest time + {0} min for each stage they miss')});
+    mins0(g2,${tq('Can they rejoin?')},'superrally',${tq('No')},${tq('Yes, once, with {0} min for each stage they miss')},${tq('They rejoin at the next service park.')})}
+  // what the drivers see of each other while they drive
+  // The results as they come in, up to each driver's own last stage (a championship's event or a rally: src/hidden.js upTo), or once it is over
+  // (hide.times). Live splits show the others' times on the stage, so nothing is held back with them (src/leagues.js checkEvent)
+  function results(b){var R=S.rules,H=S.hide;if(R.splits)delete R.ownStages;if(R.splits||R.ownStages)H.times=false;
+    bAsk(b,${tq('When can drivers see the results?')});
+    bPick(b,'bres',[['all',${tq('Straight away')}],o.shakedown?['own',${tq('Stage by stage')},${tq("They see times up to the last stage they've finished.")}]:null,
+      ['end',${tq('When the event is over')},${tq("Stage start times are hidden until then too.")}]],R.ownStages?'own':H.times?'end':'all',
+      function(v){if(v==='own')R.ownStages=true;else delete R.ownStages;H.times=v==='end'},R.splits);
+    bTick(b,${tq('Show live splits')},${tq("Drivers see how they compare at each split. Results can't be held back with this on.")},R.splits,function(on){if(on)R.splits=true;else delete R.splits;draw()});
+    bAsk(b,${tq('Keep these secret until a driver starts?')},${tq('So nobody can practise beforehand.')});
+    bTick(b,${tq('Stages')},'',H.stages,function(on){H.stages=on});bTick(b,${tq('Weather')},'',H.weather,function(on){H.weather=on})}
   // real-world weather (Ballaround, 3 Dec 2026; src/realweather.js): a place anywhere, its weather on each stage's day at
   // its start time, looked up before the event opens; the weather set by hand on each stage until then, and if none is found
   function realWx(b){var rw=S.rules.realWeather,l=el('label');add(l,el('span',null,${tq('Weather')}));var s=el('select');
-    opt(s,'hand',${tq('Set by hand for each stage')},rw?'real':'hand');opt(s,'real',${tq('The real weather of a place')},rw?'real':'hand');
+    opt(s,'hand',${tq('Set for each stage')},rw?'real':'hand');opt(s,'real',${tq('Real weather')},rw?'real':'hand');
     s.onchange=function(){if(this.value==='real')S.rules.realWeather=S.rules.realWeather||{};else delete S.rules.realWeather;draw()};
-    l.appendChild(s);b.appendChild(l);if(!rw)return;
+    l.appendChild(s);b.appendChild(l);if(!rw)return;b=b.parentNode;
     var box=el('div');box.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px';
-    var q=el('input');q.type='text';q.maxLength=60;q.placeholder=${tq('A town or city, anywhere: Rome')};q.value=rw.name||'';
+    var q=el('input');q.type='text';q.maxLength=60;q.placeholder=${tq('Town or city')};q.value=rw.name||'';
     var go=el('button','btn ghost small',${tq('Find')});go.type='button';var pick=el('select');pick.style.display='none';
     var note=el('p','note');
-    function says(){note.textContent=rw.name?F(${tq('Each stage gets the real weather of {0} on its day (day 1 is the day the event opens), at its start time. It is looked up 3 hours before the event opens. Until then, and if nothing is found, each stage keeps the weather set below.')},rw.name)+' '+${tq('It replaces the weather changes set below too.')}:${tq('Find the place, then pick it.')}}
+    function says(){note.textContent=rw.name?F(${tq('Every stage uses the real weather in {0} for its day and start time. We look it up 3 hours before the event opens.')},rw.name):${tq('Which place should the weather come from?')}}
     go.onclick=function(){go.disabled=true;api('/api/places?q='+encodeURIComponent(q.value)).then(function(j){go.disabled=false;pick.innerHTML='';
       if(!j.places||!j.places.length){pick.style.display='none';note.textContent=${tq('No place found by that name.')};return}
       j.places.forEach(function(p,i){opt(pick,String(i),p.label,'0')});pick.style.display='';
@@ -1563,15 +1623,12 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     q.onkeydown=function(e){if(e.key==='Enter'){e.preventDefault();go.onclick()}};
     add(box,q,go,pick);b.appendChild(box);b.appendChild(note);says()}
   // the shakedown on or off: a stage the rally doesn't use, at SS1's time and weather to begin with
-  function sdBox(b){var l=el('label','sp'),cb=el('input');cb.type='checkbox';cb.checked=!!sdn();
-    cb.onchange=function(){var d=S.days[0];if(this.checked){var x=newStage([]),f=d[0];if(f){x.time=f.time;x.weather=f.weather;x.turnsTo=f.turnsTo||null;f.service=true}
-      x.service=true;x.shakedown=true;d.unshift(x)}else{d.shift();fixSp(d)}S.touched=true;draw()};
-    add(l,cb,' ',${tq('Shakedown before SS1')});b.appendChild(l);
-    add(b,el('p','note',${tq('One stage to try the car and set it up, on a stage the rally does not use. Its time counts for nothing, and a driver who retires on it goes on to SS1. SS1 then starts from a service park with a fresh car.')}))}
-  function days(b){add(b,el('h3',null,${tq('Itinerary')}));var no=0,sd=sdn();if(o.shakedown)sdBox(b);
+  function sdBox(b){bTick(b,${tq('Add a shakedown')},${tq("A practice stage before SS1. It doesn't count towards the results.")},sdn(),function(on){var d=S.days[0];
+      if(on){var x=newStage([]),f=d[0];if(f){x.time=f.time;x.weather=f.weather;x.turnsTo=f.turnsTo||null;f.service=true}x.service=true;x.shakedown=true;d.unshift(x)}else{d.shift();fixSp(d)}S.touched=true;draw()})}
+  function days(b){var no=0,sd=sdn();if(o.shakedown)sdBox(b);
     S.days.forEach(function(d,di){var box=el('div','day');var hd=el('div','dayhead');add(hd,el('b',null,F(${tq('Day {0}')},di+1)));
       if(S.days.length>1){var x=el('button','btn ghost small',${tq('Remove day')});x.onclick=function(){S.days.splice(di,1);draw()};hd.appendChild(x)}
-      box.appendChild(hd);box.appendChild(el('div','sprow',${tq('Service park (the day starts here)')}));
+      box.appendChild(hd);var th=el('div','st hd');add(th,el('span'),el('span',null,${tq('Stage')}),el('span',null,${tq('Start')}),el('span',null,${tq('Weather')}),el('span',null,${tq('Changes to')}));box.appendChild(el('div','sprow',${tq('Service park')}));box.appendChild(th);
       d.forEach(function(s,si){no++;var sh=!di&&sd&&!si,first=!di&&sd&&si===1;if(si>0&&(s.service||first))box.appendChild(el('div','sprow',${tq('Service park')}));
         var r=el('div','st');add(r,el('span','no',sh?'SD':'SS'+(no-sd)));if(sh)r.title=${tq('Shakedown')};
         // (every location's stages, the one new stages come from first: an event may cross several)
@@ -1579,14 +1636,14 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
           var og=el('optgroup');og.label=TD(g.name);g.stages.forEach(function(x){opt(og,x.track,x.name+' · '+km(x.lengthM)+(x.members?' · '+${tq('supporters only')}:''),s.track)});ss.appendChild(og)});
         // (a stage no event can take any more, in an event made before: shown as it is, until another is picked)
         if(!stageOf(s.track))opt(ss,s.track,String(s.track||'?'),s.track);
-        ss.onchange=function(){s.track=this.value;S.touched=true;summary()};
+        ss.setAttribute('aria-label',${tq('Stage')});ss.onchange=function(){s.track=this.value;S.touched=true;summary()};
         var cell=el('div','stc');cell.appendChild(ss);r.appendChild(cell);
-        var ti=el('input');ti.type='time';ti.value=s.time;ti.onchange=function(){s.time=this.value};r.appendChild(ti);
-        var ws=el('select','w');CAT.weathers.forEach(function(w){opt(ws,w.id,TD(w.label),s.weather)});ws.onchange=function(){s.weather=this.value};r.appendChild(ws);
+        var ti=el('input');ti.type='time';ti.setAttribute('aria-label',${tq('Start')});ti.value=s.time;ti.onchange=function(){s.time=this.value};r.appendChild(ti);
+        var ws=el('select','w');ws.setAttribute('aria-label',${tq('Weather')});CAT.weathers.forEach(function(w){opt(ws,w.id,TD(w.label),s.weather)});ws.onchange=function(){s.weather=this.value};r.appendChild(ws);
         // (dynamic weather: what it turns to during the stage, the same for every driver)
-        var wt=el('select','w');wt.title=${tq('Dynamic weather: what it turns to during the stage')};opt(wt,'',${tq('stays')},s.turnsTo||'');
-        CAT.weathers.forEach(function(w){opt(wt,w.id,'→ '+TD(w.label),s.turnsTo||'')});wt.onchange=function(){s.turnsTo=this.value||null};r.appendChild(wt);
-        var spl=el('label','sp');if(sh)add(spl,${tq('Shakedown')});else if(si>0&&!first){var cb=el('input');cb.type='checkbox';cb.checked=!!s.service;cb.onchange=function(){s.service=this.checked;draw()};add(spl,cb,${tq('service park before')})}r.appendChild(spl);
+        var wt=el('select','w');wt.title=${tq('Changes to')};wt.setAttribute('aria-label',wt.title);opt(wt,'',${tq('No change')},s.turnsTo||'');
+        CAT.weathers.forEach(function(w){opt(wt,w.id,TD(w.label),s.turnsTo||'')});wt.onchange=function(){s.turnsTo=this.value||null};r.appendChild(wt);
+        var spl=el('label','sp');if(sh)add(spl,${tq('Shakedown')});else if(si>0&&!first){var cb=el('input');cb.type='checkbox';cb.checked=!!s.service;cb.onchange=function(){s.service=this.checked;draw()};add(spl,cb,${tq('Service first')})}r.appendChild(spl);
         var tools=el('span','tools');
         var up=el('button',null,'↑');up.title=${tq('Move up')};up.disabled=si===0||sh||first;up.onclick=function(){d.splice(si-1,0,d.splice(si,1)[0]);fixSp(d);draw()};
         var dn=el('button',null,'↓');dn.title=${tq('Move down')};dn.disabled=si===d.length-1||sh;dn.onclick=function(){d.splice(si+1,0,d.splice(si,1)[0]);fixSp(d);draw()};
@@ -1597,8 +1654,11 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     if(S.days.length>=CAT.limits.days)ad.disabled=true;b.appendChild(ad);add(b,el('div','sum'));b.lastChild.id='sum'}
   function fixSp(d){if(d.length)d[0].service=true;if(d[1]&&d[0].shakedown)d[1].service=true}
   function flat(){var out=[];S.days.forEach(function(d,di){d.forEach(function(s,si){out.push({track:s.track,day:di+1,service:si===0?true:!!s.service,weather:s.weather,turnsTo:s.turnsTo||null,time:s.time,shakedown:s.shakedown?true:undefined})})});return out}
-  function summary(){var s=$('sum');if(!s||limited)return;var st=flat(),m=0;st.forEach(function(x){var g=stageOf(x.track);if(g&&!x.shakedown)m+=g.lengthM});
-    s.textContent=F(${tq('{0} · {1} · {2} of stages (limits: {3} stages, {4} days)')},P(${tqp('{0} stage', '{0} stages')},st.length-sdn()),P(${tqp('{0} day', '{0} days')},S.days.length),km(m),CAT.limits.stages,CAT.limits.days);
+  function summary(){var s=$('sum');if(!s)return;var st=flat(),m=0;st.forEach(function(x){var g=stageOf(x.track);if(g&&!x.shakedown)m+=g.lengthM});
+    s.textContent=P(${tqp('{0} stage', '{0} stages')},st.length-sdn())+', '+km(m)+'. '+F(${tq('You can have up to {0} stages over {1} days.')},CAT.limits.stages,CAT.limits.days);
+    cautions(s)}
+  // what an organizer should know of what they picked: under the itinerary, and on the last look
+  function cautions(s){var st=flat();
     // (a stage whose new version comes at a set time, src/leagues.js catalog changes: an event open then would change halfway)
     var ch=[],at=0;st.forEach(function(x){var g=stageOf(x.track);if(g&&g.changes>Date.now()&&ch.indexOf(g.name)<0){ch.push(g.name);at=g.changes}});
     if(ch.length){var wn=el('p','note',F(${tq('{0}: a new version comes on {1}. Close the event before then, or open it after: one open at that moment changes stages halfway.')},ch.join(', '),FDATETIME(at)));wn.style.color='#FFD60A';s.appendChild(wn)}
@@ -1611,7 +1671,7 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     if(S.carMode==='cars'||S.carMode==='classes')b.byClass=S.byClass!==false;return b}
   // an event from a sheet (src/eventsheet.js: the body of an imported event) put in the form; the page sets its name and dates
   function load(x){builderFrom(S,x);noSd();var f0=S.days.reduce(function(a,d){return a.concat(d)},[])[0];
-    S.rally=(f0&&placeOf(f0.track)||{}).name||S.rally;S.touched=true;draw()}
+    S.rally=(f0&&placeOf(f0.track)||{}).name||S.rally;S.touched=true;draw();if(W){LAND=true;W.loaded();LAND=false}}
   return {S:S,draw:draw,body:body,load:load}}
 `;
 
@@ -1692,7 +1752,7 @@ function eventImporter(box,o){var mode=o.mode||'league',tz='',last=null;
 export function rallyNewPage(env) {
   return shell(t('New rally') + ' · ACR Daily', `
   <div class="top"><div class="kick"><span class="kindtag rally">${t('Rally')}</span></div><h1 id="h">${t('New rally')}</h1>
-  <p class="note">${t("One event, open to every driver: a public one is in everyone's app, under RALLIES. One location or several, a service park at the start of each day, stages in time order. Each driver gets one go.")}</p></div>
+  <p class="note">${t('Set up a rally for other drivers. Everyone gets one attempt.')}</p></div>
   <div id="imp"></div>
   <div class="builder" id="b"><div class="empty">${t('Loading…')}</div></div>`, `${BUILDER_JS()}${IMPORT_JS()}
   var Q=new URLSearchParams(location.search),eventId=+Q.get('edit')||null,FROM=+Q.get('from')||null,CAT=null,EV=null,limited=false,B=null;
@@ -1710,17 +1770,12 @@ export function rallyNewPage(env) {
         // (from a mod's card, /mods: its place, or its car)
         var pl=Q.get('rally'),ca=Q.get('car');if(CAT.rallies.some(function(x){return x.name===pl}))S.rally=pl;
         if(CAT.cars.concat(CAT.modCars||[]).some(function(c){return c.name===ca}))S.car=ca}
-      B=eventBuilder($('b'),{cat:CAT,state:S,seasons:null,window:true,limited:limited,multi:true,shakedown:true,after:function(b){
-        var f=el('div');f.style.marginTop='22px';
-        f.innerHTML='<label><span>${ts('About (optional)')}</span><textarea id="ra" maxlength="600" placeholder="${ts("What it is, what you would like drivers to keep to, your Discord...")}"></textarea></label>'+
-          '<label><span>${ts('Who can drive it')}</span></label><div class="radio"><label><input type="radio" name="rp" value="1"><span>${ts("Public: in every driver's app")}</span></label>'+
-          '<label><input type="radio" name="rp" value="0"><span>${ts('Private: listed with a lock, drivers need its code')}</span></label>'+
-          '<label><input type="radio" name="rp" value="h"><span>${ts('Hidden: on no list, only drivers with its link or code see it')}</span></label></div>';
-        b.appendChild(f);$('ra').value=S.about;$('ra').oninput=function(){S.about=this.value};
+      B=eventBuilder($('b'),{cat:CAT,state:S,seasons:null,window:true,limited:limited,multi:true,shakedown:true,edit:!!(EV||src),imp:$('imp'),msg:'fm',
+        send:{label:eventId?${tq('Save changes')}:${tq('Create rally')},fn:save},basicsSum:function(){return S.hidden?${tq('Hidden')}:S.pub?${tq('Public')}:${tq('Private')}},basics:function(b){
+        var ab=el('textarea');ab.maxLength=600;ab.placeholder=${tq('House rules, a Discord link, anything drivers should know')};ab.value=S.about;ab.oninput=function(){S.about=this.value};bField(b,${tq('Description (optional)')},ab);
         // (hidden: 0058, on no list; its code, or its invite link with the code in it, the only way in)
-        var vis=S.hidden?'h':S.pub?'1':'0';
-        [].forEach.call(f.querySelectorAll('input[name=rp]'),function(x){x.checked=x.value===vis;x.onchange=function(){S.pub=this.value==='1';S.hidden=this.value==='h'}});
-        var sv=el('button','btn',eventId?${tq('Save changes')}:${tq('Create the rally')});sv.style.marginTop='22px';sv.onclick=save;b.appendChild(sv);add(b,el('div','msg'));b.lastChild.id='fm'}});
+        bAsk(b,${tq('Who can join?')});bPick(b,'rp',[['1',${tq('Anyone')},${tq('It shows up for everyone in the app.')}],['0',${tq('People with the code')},${tq('Everyone can see it, but joining needs a code.')}],['h',${tq('People with the link')},${tq("It isn't listed anywhere.")}]],
+          S.hidden?'h':S.pub?'1':'0',function(v){S.pub=v==='1';S.hidden=v==='h'})}});
       B.draw();
       if(!eventId)eventImporter($('imp'),{mode:'rally',scroll:$('b'),load:function(ev){S.name=ev.name;S.opens=ev.body.opens;S.closes=ev.body.closes;B.load(ev.body)}})}).catch(function(e){fail(e.status===401?${tq('Sign in with Steam first.')}:e.message)})}
   function fail(t){var b=$('b');b.innerHTML='';add(b,el('div','empty',t));if(!ME)b.appendChild(steamBtn())}
@@ -1735,7 +1790,7 @@ export function rallyNewPage(env) {
 export function eventEditPage({ leagueId = null, eventId = null }, env) {
   return shell((eventId ? t('Edit event') : t('New event')) + ' · ACR Daily', `
   <div class="top"><div class="kick" id="kick">${t('New event')}</div><h1 id="h">${eventId ? t('Edit event') : t('New event')}</h1>
-  <p class="note">${t('One location or several, a service park at the start of each day, stages in time order. Each driver gets one go.')}</p></div>
+  <p class="note">${t('Add an event to your championship. Everyone gets one attempt.')}</p></div>
   <div id="imp"></div>
   <div class="builder" id="b"><div class="empty">${t('Loading…')}</div></div>`, `${BUILDER_JS()}${IMPORT_JS()}
   var leagueId=${JSON.stringify(leagueId)},eventId=${JSON.stringify(eventId)},CAT=null,EV=null,LG=null,limited=false,B=null;
@@ -1754,8 +1809,8 @@ export function eventEditPage({ leagueId = null, eventId = null }, env) {
           if(src){builderFrom(S,src);S.name=nextName(src.name);var len=src.closes-src.opens;S.opens=Math.max(src.closes,Math.ceil(Date.now()/3600000)*3600000);S.closes=S.opens+len;
             S.seasonId=src.seasonId==null?'':String(src.seasonId);$('h').textContent=${tq('Next round')}}
           else{var now=Date.now();S.opens=Math.ceil(now/3600000)*3600000;S.closes=S.opens+7*86400000}}
-        B=eventBuilder($('b'),{cat:CAT,state:S,seasons:LG.seasons,window:true,limited:limited,multi:true,shakedown:true,after:function(b){
-          var sv=el('button','btn',eventId?${tq('Save changes')}:${tq('Create event')});sv.style.marginTop='22px';sv.onclick=save;b.appendChild(sv);add(b,el('div','msg'));b.lastChild.id='fm'}});
+        B=eventBuilder($('b'),{cat:CAT,state:S,seasons:LG.seasons,window:true,limited:limited,multi:true,shakedown:true,edit:!!(EV||src),imp:$('imp'),msg:'fm',
+          send:{label:eventId?${tq('Save changes')}:${tq('Create event')},fn:save}});
         B.draw();
         // (new events only: a sheet makes events, it does not change one)
         if(!eventId)eventImporter($('imp'),{mode:'league',leagueId:leagueId,open:true,scroll:$('b'),

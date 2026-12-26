@@ -67,8 +67,8 @@ export const COLUMNS = [
     help: 'yes: a driver and a co-driver sign up as a pair (a driver without one drives alone). no: solo drivers.', def: 'no' },
   { key: 'about', head: 'About', modes: ['custom'], width: 30, text: true, aliases: ['description', 'info'],
     help: 'A few words about the event, shown on its page (600 characters at most).', def: 'none' },
-  { key: 'car', head: 'Car', modes: MODES, width: 30, list: 'cars', aliases: [],
-    help: 'One car for everyone. Fill Car or Class, not both.' },
+  { key: 'car', head: 'Car', modes: MODES, width: 30, list: 'cars', warn: true, aliases: ['cars'],
+    help: 'One car for everyone. Several to choose from: write them with a semicolon, e.g. Lancia Stratos; Fiat 131 (a cup takes one). Fill Car or Class, not both.' },
   { key: 'class', head: 'Class', modes: MODES, width: 16, list: 'classes', warn: true, aliases: ['carclass', 'classes', 'carclasses'],
     help: 'A class: each driver picks a car of it. Several classes (each with its own results): write them with a comma, e.g. Rally2/R5, Rally4. A cup takes one.' },
   { key: 'day', head: 'Day', modes: MODES, width: 6, number: [1, LIMITS.days], aliases: [],
@@ -101,8 +101,14 @@ export const COLUMNS = [
     help: "yes: the game's Hardcore Mode, which locks damage, wear, failures and penalties at realistic.", def: 'no' },
   { key: 'retire', head: 'Retire (min)', modes: MODES, width: 9, number: [0, LIMITS.retireMinutes], aliases: ['retiremin', 'retiremins', 'retireminutes', 'retirement', 'dnf'],
     help: `A retirement keeps the driver in: the slowest time + this many minutes for each stage missed (0 to ${LIMITS.retireMinutes}). 0: a retirement is out of the event.`, def: '0' },
+  { key: 'back_in', head: 'Back in (min)', modes: MODES, width: 9, number: [0, LIMITS.retireMinutes], aliases: ['backin', 'rejoin', 'superrally', 'backinafteraretirement'],
+    help: `A driver who retires may come back once, at the next service park: each stage missed counts as this many minutes (0 to ${LIMITS.retireMinutes}). 0: no coming back.`, def: '0' },
+  { key: 'by_class', head: 'Results by class', modes: ['league', 'rally', 'custom'], width: 9, list: 'yesno', aliases: ['resultssplitbyclass', 'splitbyclass', 'byclass'],
+    help: 'With several classes. yes: each class has its own places, as well as the overall ones. no: one table for everyone.', def: 'yes' },
   { key: 'splits', head: 'Live splits', modes: MODES, width: 9, list: 'yesno', aliases: ['splits', 'livesplit'],
     help: 'yes: each driver sees where they stand at every split. The stage times are then not hidden.', def: 'no' },
+  { key: 'own_stages', head: 'Results to own stage', modes: ['league', 'rally'], width: 12, list: 'yesno', aliases: ['ownstages', 'resultstoownstage', 'resultsuptoownstage'],
+    help: "yes: while driving, each driver sees the results only up to the last stage they finished. The stage times are then not hidden until the end. Not together with live splits.", def: 'no' },
   { key: 'real_weather', head: 'Real weather', modes: ['league', 'rally', 'custom'], width: 24, text: true, aliases: ['realweather', 'realworldweather', 'weatherof', 'place'],
     help: 'The real weather of a place: a town or city anywhere ("Rome", "Rome, Italy") or its coordinates ("Rome (41.89, 12.48)"). Each stage gets its real weather on its day (day 1 is the day the event opens), at its start time, looked up 3 hours before it opens; until then each stage keeps its own Weather. It replaces Turns to as well.',
     def: 'the Weather of each stage' },
@@ -292,6 +298,12 @@ export const stageLabels = (cat) => lookups(cat).stages.map((x) => x.label);
 
 function boolOf(v) { const n = norm(v); return YES.includes(n) ? true : NO.includes(n) ? false : null; }
 
+// A CSV has no drop-downs and no second sheet: what can be written in it is listed in columns of its own, right of the event's (the user, 26 Dec
+// 2026: a mod that is approved or in DOWNLOADS "automatically gets included in the template csv etc"). Read back, they are passed over
+const LISTS = ['List: stages', 'List: cars', 'List: classes', 'List: weather'];
+const isList = (h) => LISTS.some((x) => norm(x) === norm(h));
+const listCells = (cat) => [stageLabels(cat), cat.cars.concat(cat.modCars || []).map((c) => c.name), cat.classes.map((c) => c.cls), cat.weathers.map((w) => w.label)];
+
 /** The column a header cell is (by its head, an alias or its key), or undefined. */
 const columnOf = (h) => { const n = norm(h); return n ? COLUMNS.find((x) => norm(x.head) === n || x.aliases.includes(n) || norm(x.key) === n) : undefined; };
 
@@ -339,9 +351,10 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
   // the header: the first row with anything in it
   const hi = rows.findIndex((r) => r.some((c) => clean(c)));
   if (hi < 0) { fail(null, null, 'The file is empty: it needs the header row of the template and a row for each stage.'); return { events, errors, warnings }; }
-  const known = [];
+  const known = [], aside = new Set();                     // (aside: a CSV's lists)
   for (const [j, h] of rows[hi].entries()) {
     if (!norm(h)) continue;
+    if (isList(h)) { aside.add(j); continue; }
     const c = columnOf(h);
     if (!c) { known.push(h); continue; }
     if (col.has(c.key)) fail(hi + 1, c.key, `The column "${c.head}" is there twice (columns ${colLetter(col.get(c.key))} and ${colLetter(j)}). Keep one.`);
@@ -361,7 +374,7 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
   const recs = [];
   for (let i = hi + 1; i < rows.length; i++) {
     const cells = rows[i] || [];
-    if (!cells.some((c) => clean(c))) continue;
+    if (!cells.some((c, j) => clean(c) && !aside.has(j))) continue;
     recs.push({ row: i + 1, v: (k) => (col.has(k) && !col.has('~' + k) ? clean(cells[col.get(k)]) : '') ,
       raw: (k) => (col.has(k) ? clean(cells[col.get(k)]) : '') });
   }
@@ -444,7 +457,7 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
 
     // the car
     const carC = setting('car'), clsC = setting('class');
-    let car = null, carClass = null, carClasses = null;
+    let car = null, cars = null, carClass = null, carClasses = null;
     if (carC.val && clsC.val) {
       const later = carC.at > clsC.at ? 'car' : 'class';
       bad(later === 'car' ? carC.at : clsC.at, later, `Car (${q(carC.val)}, row ${carC.at}) and Class (${q(clsC.val)}, row ${clsC.at}) are both filled for this event. Fill Car when everyone drives one car, or Class when each driver picks a car of it, and leave the other empty.`);
@@ -453,9 +466,18 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
     else if (carC.val) {
       const all = cat.cars.concat(cat.modCars || []);       // (a driver's mod from the pool: by its own name)
       const names = all.map((c) => ({ label: c.name, keys: [norm(c.name)] }));
-      const found = all.find((c) => norm(c.name) === norm(carC.val)) || (() => { const c = carByName(carC.val); return c && cat.cars.find((x) => x.name === c.name); })();
-      if (found) car = found.name;
-      else bad(carC.at, 'car', `${q(carC.val)} is not a car in the game.${didYouMean(suggest(carC.val, names))}${encodingHint(carC.val)} Pick it from the drop-down, or see the Lists sheet.`, { value: shown(carC.val) });
+      const picked = [], parts = carC.val.split(';').map(clean).filter(Boolean);
+      for (const part of parts) {
+        const found = all.find((c) => norm(c.name) === norm(part)) || (() => { const c = carByName(part); return c && cat.cars.find((x) => x.name === c.name); })();
+        if (found) { if (!picked.includes(found)) picked.push(found); }
+        else bad(carC.at, 'car', `${q(part)} is not a car in the game.${didYouMean(suggest(part, names))}${encodingHint(part)} Pick it from the drop-down, or see the Lists sheet.`, { value: shown(part) });
+      }
+      const mod = picked.length > 1 && picked.find((c) => !cat.cars.includes(c));
+      if (!parts.length) bad(carC.at, 'car', 'The car is empty.');
+      else if (picked.length > 1 && mode === 'cup') bad(carC.at, 'car', `A cup's matches take one car or one class: this has ${picked.length} cars.`);
+      else if (mod) bad(carC.at, 'car', `${q(mod.name)} is a mod: it can only be an event's one car, not one of several.`);
+      else if (picked.length > 1) cars = picked.map((c) => c.name);
+      else if (picked.length) car = picked[0].name;
     } else {
       const picks = [];
       let ok = true;
@@ -508,6 +530,12 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
       if (!/^\d+(\.0+)?$/.test(rt.val) || +rt.val > LIMITS.retireMinutes) bad(rt.at, 'retire', `${q(rt.val)} is not allowed for "Retire (min)": a whole number of minutes from 0 to ${LIMITS.retireMinutes}.`, { value: shown(rt.val) });
       else if (+rt.val > 0) rules.retire = Math.round(+rt.val);
     }
+    const bi = setting('back_in');
+    if (bi.val) {
+      if (!/^\d+(\.0+)?$/.test(bi.val) || +bi.val > LIMITS.retireMinutes) bad(bi.at, 'back_in', `${q(bi.val)} is not allowed for "Back in (min)": a whole number of minutes from 0 to ${LIMITS.retireMinutes}.`, { value: shown(bi.val) });
+      else if (+bi.val > 0) rules.superrally = Math.round(+bi.val);
+    }
+    const byClass = flag('by_class');
     let hide;
     for (const [key, k] of [['hide_stages', 'stages'], ['hide_weather', 'weather'], ['hide_times', 'times']]) {
       const b = flag(key);
@@ -518,6 +546,9 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
     if (flag('splits')) {                    // (live splits show the others' times: the times are not hidden then, checkEvent)
       rules.splits = true;
       if (hide && hide.times) warn(`Event "${label}": live splits show the stage times, so they are not hidden ("Hide times" is read as no).`, setting('hide_times').at);
+    } else if (flag('own_stages')) {         // (the times show stage by stage: not hidden till the end, checkEvent)
+      rules.ownStages = true;
+      if (hide && hide.times) warn(`Event "${label}": the results show up to each driver's own stage, so they are not hidden until the end ("Hide times" is read as no).`, setting('hide_times').at);
     }
     const rw = setting('real_weather');
     if (rw.val) {
@@ -671,7 +702,7 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
       return null;
     }
     // the last word: the builder's own checks (what the rows can't see)
-    const input = { name: g.name || 'Cup match', rally: where[0].rally, ...(car ? { car } : carClass ? { carClass } : { carClasses }), rules, stages, hide,
+    const input = { name: g.name || 'Cup match', rally: where[0].rally, ...(car ? { car } : cars ? { cars } : carClass ? { carClass } : { carClasses }), ...(byClass === undefined ? {} : { byClass }), rules, stages, hide,
       opens: mode === 'cup' ? now : opens, closes: mode === 'cup' ? now + 2 * 3600000 : closes };
     const sdn = shakedownOf(stages);
     const c = checkEvent(input, cat, now, { shakedown: mode === 'league' || mode === 'rally' });
@@ -683,13 +714,15 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
     const v = c.value;
     const locs = [...new Set(where.map((w) => w.rally))];
     const body = { name: g.name || '', rally: where[0].rally, ...(v.car ? { car: v.car } : v.car_classes ? { carClasses: v.car_classes } : { carClass: v.car_class }),
+      // (cars: what the event is made from; pickedCars: the same, as the form reads an event)
+      ...(v.cars ? { cars: v.cars, pickedCars: v.cars } : {}), ...(v.car ? {} : { byClass: !v.one_table }),
       rules: v.rules, stages: v.stages, hide: v.hide || { weather: false, times: false, stages: false },
       hideSet: v.hide || { weather: false, times: false, stages: false } };
     if (mode === 'league' || mode === 'rally') { body.opens = v.opens; body.closes = v.closes; }
     return { name: g.name, rows: [first, g.rows[g.rows.length - 1].row], season: mode === 'league' ? (seasons ? seasonId : seasonName) : undefined,
       seasonName: mode === 'league' ? seasonName : undefined, body, ...(custom ? { custom } : {}),
       summary: { stages: v.stages.length - sdn, days: v.stages[v.stages.length - 1].day, km: Math.round(where.slice(sdn).reduce((a, w) => a + (w.len || 0), 0) / 100) / 10,
-        places: locs, car: v.car || null, classes: v.car_classes || (v.car_class ? [v.car_class] : []),
+        places: locs, car: v.car || (v.cars ? v.cars.join(', ') : null), classes: v.car_classes || (v.car_class ? [v.car_class] : []),
         ...(mode === 'cup' ? {} : mode === 'custom' ? { opens: v.opens, closes: custom.openMin ? v.closes : null } : { opens: v.opens, closes: v.closes }) } };
   }
 }
@@ -757,11 +790,13 @@ export function templateTable(cat, mode = 'league', now = Date.now(), given = nu
 }
 
 const csvLine = (cells, d) => cells.map((c) => { const s = String(c == null ? '' : c); return s.includes(d) || /["\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(d);
-/** The CSV template: UTF-8 with the BOM Excel wants, CRLF lines. sep: ',' or ';' (a European Excel's list separator). */
+/** The CSV template, with the lists of what it takes on its right: UTF-8 with the BOM Excel wants, CRLF lines. sep: ',' or ';' (a European Excel's list separator). */
 export function templateCsv(cat, mode = 'league', { sep = ',', now = Date.now(), events = null } = {}) {
   const t = templateTable(cat, mode, now, events);
   const d = sep === ';' ? ';' : ',';
-  return '﻿' + [t.head, ...t.rows].map((r) => csvLine(r, d)).join('\r\n') + '\r\n';
+  const lists = listCells(cat), blank = t.head.map(() => ''), n = Math.max(t.rows.length, ...lists.map((l) => l.length));
+  const body = Array.from({ length: n }, (_, i) => [...(t.rows[i] || blank), '', ...lists.map((l) => l[i] || '')]);
+  return '﻿' + [[...t.head, '', ...LISTS], ...body].map((r) => csvLine(r, d)).join('\r\n') + '\r\n';
 }
 
 const WHAT = { league: 'a league', rally: 'a rally', cup: "a cup's matches", custom: 'a custom event' };
@@ -789,7 +824,8 @@ export function templateXlsx(cat, mode = 'league', { now = Date.now(), events: g
       // (a rally or a championship event may open with a shakedown)
       const values = c.key === 'service' && (mode === 'league' || mode === 'rally') ? ['yes', 'no', 'shakedown'] : c.values || (c.list === 'yesno' ? ['yes', 'no'] : c.list === 'onoff' ? ['on', 'off'] : null);
       Object.assign(v, { type: 'list', f1: c.list === 'levels' ? inline(c.values) : values && c.key === 'service' ? inline(values) : SRC[c.list], warn: !!c.warn, errorTitle: c.head,
-        error: c.warn ? 'Not in the list. A class can be typed (several with commas); the import checks it.'
+        error: c.key === 'car' ? 'Not in the list. Several cars can be typed, with a semicolon between them; the import checks them.'
+          : c.warn ? 'Not in the list. A class can be typed (several with commas); the import checks it.'
           : values ? `Pick one of: ${values.join(', ')}.` : `Pick it from the list (the Lists sheet has them all).` });
     } else if (c.number) {
       Object.assign(v, { type: 'whole', op: 'between', f1: String(c.number[0]), f2: String(c.number[1]), errorTitle: c.head, error: `A whole number from ${c.number[0]} to ${c.number[1]}.` });
@@ -836,7 +872,7 @@ export function templateXlsx(cat, mode = 'league', { now = Date.now(), events: g
   if (comm.length) {
     const newer = comm.filter((r) => r.minApp && r.minApp !== COMMUNITY_EVENTS_APP);
     const byApp = [...new Set(newer.map((r) => r.minApp))].map((v) => `${newer.filter((r) => r.minApp === v).map((r) => r.name).join(', ')}: ACR Daily ${v} or newer.`);
-    para(`Community tracks (${comm.map((r) => r.name).join(', ')}) are not in the game itself: each driver installs them from the app's COMMUNITY page, and DRIVE offers it.${byApp.length ? ' ' + byApp.join(' ') : ''}`);
+    para(`Community tracks (${comm.map((r) => r.name).join(', ')}) are not in the game itself: each driver installs them from the app's DOWNLOADS page, and DRIVE offers it.${byApp.length ? ' ' + byApp.join(' ') : ''}`);
   }
   if (mods.length) para(`Cars made by drivers (${mods.map((c) => c.name).join(', ')}) are at the end of the Car list, group Mods. They are not in the game itself: each driver installs the car from the app's DOWNLOADS page, and DRIVE offers it (ACR Daily ${MODS_APP} or newer). Put one under Car; the drivers of a Class never have them.`);
   para('Weather: Weather is how a stage starts; Turns to (if filled) is what it changes to during the stage, the same for every driver.' + (mode === 'cup' ? '' : ' Real weather (a place) gives every stage the real weather of that place instead.'));
@@ -892,10 +928,10 @@ export function exportEvents(evs, cat, { tz = null } = {}) {
     const rules = ev.rules ? json(ev.rules) : {};
     const classes = ev.car_classes ? json(ev.car_classes) : ev.car_class ? [ev.car_class] : [];
     const hide = ev.hide ? json(ev.hide) : null;
-    const head = { event: ev.name, opens: when(ev.opens), closes: when(ev.closes), car: ev.car || '', class: classes.join(', '),
+    const head = { event: ev.name, opens: when(ev.opens), closes: when(ev.closes), car: ev.car || (ev.cars ? json(ev.cars).join('; ') : ''), class: ev.cars ? '' : classes.join(', '),
       respawn: rules.respawn === false ? 'off' : 'on', assists: rules.assists || 'any', camera: rules.camera === 'cockpit' ? 'cockpit' : 'any', hardcore: yn(rules.hardcore),
-      retire: rules.retire ? String(rules.retire) : '', hide_stages: yn(hide && hide.stages), hide_weather: yn(hide && hide.weather), hide_times: yn(hide && hide.times),
-      splits: yn(rules.splits), real_weather: rules.realWeather && rules.realWeather.name ? `${rules.realWeather.name} (${rules.realWeather.lat}, ${rules.realWeather.lon})` : '' };
+      retire: rules.retire ? String(rules.retire) : '', back_in: rules.superrally ? String(rules.superrally) : '', ...(ev.one_table ? { by_class: 'no' } : {}), hide_stages: yn(hide && hide.stages), hide_weather: yn(hide && hide.weather), hide_times: yn(hide && hide.times),
+      splits: yn(rules.splits), own_stages: yn(rules.ownStages), real_weather: rules.realWeather && rules.realWeather.name ? `${rules.realWeather.name} (${rules.realWeather.lat}, ${rules.realWeather.lon})` : '' };
     if (!rules.hardcore) {                                  // (Hardcore Mode locks these: leaving them empty says so)
       Object.assign(head, { damage: rules.damage === false ? 'off' : rules.damageIntensity || 'light', wear: rules.wear || 'light',
         failures: rules.failures || 'off', penalty: rules.penalty || 'light' });

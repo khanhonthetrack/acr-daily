@@ -67,7 +67,7 @@ import { impossiblyFast } from './validate.js';
 import { LOOK_COLS, lookJoin, lookOfRow } from './shop.js';
 import { balanceOf, creditsOn } from './credits.js';
 import { withTeams } from './drivers.js';
-import { activeHide, hideOf, maskEvent, maskRows, viewerOf, viewHide } from './hidden.js';
+import { activeHide, hideOf, maskEvent, maskRows, placesUpTo, upTo, viewerOf, viewHide } from './hidden.js';
 import { COMMENT_MODES, commentMode, eventComments } from './comments.js';
 import { liveTiming } from './glide.js';
 import { isLiveEvent, liveRefused, liveRevived, liveSessionOf, liveStarted } from './liverallies.js';
@@ -80,6 +80,7 @@ import { noticesStmt, noticeStmt } from './social.js';
 import { applyRealWeather, findPlaces } from './realweather.js';
 import { budgetForApp, budgetOf, chargeRepairs, entryFeeStmt, eventBudget, PAID_SQL, refusal, seasonBudgetAdjust, seasonBudgetField,
   seasonBudgetOut, teamBalance, teamIdOf } from './teambudget.js';
+import { CAREER } from './careerdata.js';
 import { careerDnf, careerForEvents, careerRepairs, careerShakedown, careerStage, careerStart, careerSuperrally, careerWreck } from './careerhooks.js';
 
 const json = (data, status = 200) => new Response(jsonText(data), {
@@ -926,10 +927,13 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
       // it hides them from this viewer (who then sees who is on which stage, without the map: count, its number of
       // stages); privateMap: they see a map the others don't (the league's staff, a driver who pressed DRIVE);
       // timing: how often to ask again
+      // (a driver in the middle of it: no times from the stages still before them, upToOf)
+      const mine = me && await env.DB.prepare('SELECT * FROM league_entries WHERE event_id = ? AND steam_id = ?').bind(ev.id, me.steam_id).first();
+      const seen = upToOf(ev, l, role, mine, now);
       const all = JSON.parse(ev.stages), stages = liveStages(all, v);
       return json(await withTeams(env, { now, eventId: ev.id, hidden: h ? maskEvent({ stages: [] }, h, v).hidden : null,
         stages, count: all.length, ...(shakedownOf(all) ? { shakedown: true } : {}), privateMap: !!(h && h.stages && stages), timing: liveTiming(env),
-        drivers: maskLive(await eventLive(env, [ev.id], now), v) }));
+        drivers: maskLive(await eventLive(env, [ev.id], now), v).map((d) => (seen == null || d.stageNo < seen ? d : { ...d, totalMs: null, timesHidden: true })) }));
     }
     if (!post) return err('not found', 404);
     const no = need(); if (no) return no;
@@ -1232,14 +1236,26 @@ export async function crewsOfEvent(env, eventId) {
   return new Map(results.map((x) => [x.driver, { steamId: x.steam_id, name: x.name, country: x.country || null, avatar: x.avatar || null }]));
 }
 
+/** How many stages of an event a driver in the middle of it sees the results of: those they have done (hidden.js upTo), or null: all.
+ *  A championship's or a rally's whose organizer turned it on (rules.ownStages), and CAREER's from its first official
+ *  rally on (the user, 26 Dec 2026; not the New Year Warm-Up before it); not a live one's (its drivers follow each
+ *  other), nor for its staff, who steward it. entry: the driver's, or null. */
+function upToOf(ev, l, role, entry, now) {
+  if (!entry || !STEWARDED.has(l.kind) || isStaff(role) || isLiveEvent(ev, l.kind)) return null;
+  if (!(l.career && ev.opens >= CAREER.opens) && !(JSON.parse(ev.rules || '{}') || {}).ownStages) return null;
+  return entryState(entry, ev, now).status === 'running' ? entry.done : null;
+}
+
 async function eventView(env, ev, l, role, me, now, codeOk = false) {
   // a private rally without its code: what it races (it is listed, with a lock), not its results (0043); codeOk: its code
   // came with the request (?code=: what the public API takes), its results show (nothing else of a member's)
   const locked = lockedRally(l, role) && !codeOk;
   if (!canSee(l, role) && !locked && !codeOk) return err('no such event', 404);
   const o = eventOut(ev, await routesRows(env), now);
-  const res = (await resultsOf(env, { eventId: ev.id })).get(ev.id) || EMPTY;
+  const all = (await resultsOf(env, { eventId: ev.id })).get(ev.id) || EMPTY;
+  const seen = upToOf(ev, l, role, me && all.entries.find((e) => e.steam_id === me.steam_id), now), res = seen == null ? all : upTo(all, seen);
   const st = standingsOf(ev, res, now);
+  if (seen != null) { st.rows = placesUpTo(st.rows, seen); o.upTo = seen; }   // (the page says so)
   const season = ev.season_id && await env.DB.prepare('SELECT * FROM league_seasons WHERE id = ?').bind(ev.season_id).first();
   // kind: league (a championship), event (a rally: its maker stewards it), or h2h / cup (a 1V1's or a cup's match: its
   // page is /1v1 or /cup/<id>, no stewards)
@@ -1259,7 +1275,7 @@ async function eventView(env, ev, l, role, me, now, codeOk = false) {
   if (st.shakedown) o.shakedownResults = st.shakedown;   // (its own results: in no total: leagues.js eventStandings)
   // the standings within each class (a multi-class event) and each of the league's divisions
   const divisions = divisionsOf(l);
-  o.groups = groupsOf(ev, res, now, standingClasses(ev), divisions).map((g) => ({ kind: g.kind, name: g.name, standings: g.rows }));
+  o.groups = groupsOf(ev, res, now, standingClasses(ev), divisions).map((g) => ({ kind: g.kind, name: g.name, standings: seen == null ? g.rows : placesUpTo(g.rows, seen) }));
   // a CUSTOM crew event's: each driver's co-driver beside them (the user, 4 Dec 2026: "the codriver should also be listed
   // in the list and in results ... this is a team competition"); a driver alone: codriver null
   const crews = await crewsOfEvent(env, ev.id);
@@ -1270,7 +1286,8 @@ async function eventView(env, ev, l, role, me, now, codeOk = false) {
   const { results: entryDecisions } = await env.DB.prepare(`SELECT d.*, s.name AS by_name, p.name AS driver_name
       FROM league_decisions d LEFT JOIN players s ON s.steam_id = d.by LEFT JOIN players p ON p.steam_id = d.steam_id
      WHERE d.event_id = ? ORDER BY d.created`).bind(ev.id).all();
-  o.decisions = decisions(res, o.stages.length, entryDecisions);
+  o.decisions = decisions(res, o.stages.length, seen == null ? entryDecisions
+    : entryDecisions.filter((d) => d.stage_no == null || d.stage_no < seen || d.op === 'cancel' || d.op === 'uncancel'));
   const td = l.kind === 'league' ? await leagueTeamData(env, l, now) : null;
   const mine = me && st.rows.find((r) => r.steamId === me.steam_id);
   // a hidden event (src/hidden.js): its set-up and the results kept from whoever may not see them yet

@@ -498,6 +498,8 @@ const NEYTE_ITEMS = [
 // v0.5 (24 Dec 2026): a sixth stage, Lebiez - Créquy (its route: migration 0112), service parks, road edges, TV cameras. The
 // five's centre lines are v0.3.8's to the centimetre, so their routes and times stay and no `roadSince` is needed; the apps
 // from TOUQUET_APP on read its stage list as they did (its containers of the new stage carry none).
+// v0.5.2 (26 Dec 2026): wet roads and lighting. The six centre lines are v0.5's to the point, its stage list and houses are the
+// same files: only the stages' own containers are new, so nothing else changes here.
 const TOUQUET_SLUG = 'rallye-du-touquet-6-stages-pas-de-calais-france.90026/';
 const TOUQUET = {
   id: 'neyte-rallye-du-touquet',
@@ -532,16 +534,16 @@ const TOUQUET = {
   support: { name: 'Ko-fi', url: 'https://ko-fi.com/neyte' },
   page: OVERTAKE + TOUQUET_SLUG,
   package: {
-    version: '0.5', acrBuild: '26756580',
-    zip: { name: 'Rallye-du-Touquet_v0.5_Neyte.zip', size: 2669276928,
-      sha256: 'c599f701ebd7b8aa374e120eb9d530ab994bdf264e56cd9c17a8b07ff515773f', page: OVERTAKE + TOUQUET_SLUG },
+    version: '0.5.2', acrBuild: '26756580',
+    zip: { name: 'Rallye-du-Touquet_v0.5.2_Neyte.zip', size: 2699502165,
+      sha256: '491744b4c340de26d70b8befec1c0481d2dcc89f448c54377f8c1d0cdec10779', page: OVERTAKE + TOUQUET_SLUG },
     files: [
       ['bernieullesrollezv2_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['bernieullesrollezv2_P.ucas', 995663630, '1e0ec454365953160ee54fe11d7ac8f163b4a3b9a177011e939fa39a352adff8'],
-      ['bernieullesrollezv2_P.utoc', 212934, 'e53ed119150c7276286cb729b6fc8f6b9f0a9158f07541fd80c20dac86754be8'],
+      ['bernieullesrollezv2_P.ucas', 1035867439, '780bac6c08c898fa8ddd100bc9214126fd740373b720a46b27935e7c5329772b'],
+      ['bernieullesrollezv2_P.utoc', 221112, 'd5b2594d632bf3023c5c9f0b9cb86958dbce315f7bf8f62282c9f8b9319de4bd'],
       ['camierslongvillierssisteron_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['camierslongvillierssisteron_P.ucas', 1339821896, '1c57af31055581e4772879353536e6cf682ef83dcec9e206b20e3ee17c431887'],
-      ['camierslongvillierssisteron_P.utoc', 283512, '6299d1338579c2a3a3a0d8188d35263105ffb665b6958312d333e53edc910d85'],
+      ['camierslongvillierssisteron_P.ucas', 1403468241, '7a14fe5eb9c60d3347e42db662970b5007fff5ffb651917bcc86b538defff99d'],
+      ['camierslongvillierssisteron_P.utoc', 296006, '400610e11cd047755c275ded59897fe67945655a009dd8e94a574640e8771718'],
       ['CoteOpaleMaisons_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
       ['CoteOpaleMaisons_P.ucas', 266931740, '1237c827addf6a6887c2ea3a80c79c5da23a6cdb58969b6532931cd4827b0d08'],
       ['CoteOpaleMaisons_P.utoc', 237976, '51920965491a887c1e11e7c3dfeb14914b8fe32036588cc5d7d5f5382de8d7b1'],
@@ -549,11 +551,11 @@ const TOUQUET = {
       ['CoteOpaleMenu_31_P.ucas', 104142205, '96b5bf9b435c671b6f82b942744d408d081cf48519e7ed2055ef8fd9de80aad4'],
       ['CoteOpaleMenu_31_P.utoc', 25235, 'e884dc2f1bc1685c48056abee098aee6ae0e34cb8e2fa3d974335d25b3c10f8e'],
       ['frencqwidehemv2_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['frencqwidehemv2_P.ucas', 1402845115, 'e99efcf5bf0d654b6c066f4f3a667ef985c018c5815779563e3d86cf197457a1'],
-      ['frencqwidehemv2_P.utoc', 293643, '372390bd83aed1ffb6f4518a4aeb7c4312460ff77aec662ef8623f8294707809'],
+      ['frencqwidehemv2_P.ucas', 1467767396, 'e9063bd69aba95e3d3b5dc83c64963ec17113334397f9e6a1653590bb0c84abb'],
+      ['frencqwidehemv2_P.utoc', 306365, '5e1a27a1135aeb0b5b69db1458094df9b975a65c034de959d151530b446657b4'],
       ['lebiezcrequy_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['lebiezcrequy_P.ucas', 1144035890, '393c96e17505c9edd8520a0b3e572455923dc266e33f4fad8f3bfa99d0d0f47c'],
-      ['lebiezcrequy_P.utoc', 241512, '7ac14b9ad5dc1861ca12c86074f1d566a8a5de3787498c7886a4698305aa18dd'],
+      ['lebiezcrequy_P.ucas', 1186546307, 'a2e92ff79bc3e61cde5f9f922b9fda700a7a6caa89b3319fa3f42b43f2d24e97'],
+      ['lebiezcrequy_P.utoc', 250115, '87159dc1cfb098f0347eb476ce96ed0386d18c57ddf1ae43b6e2a8509a123aa4'],
       ['MaisonsLebiez_41_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
       ['MaisonsLebiez_41_P.ucas', 90098446, 'fde1e176892f3a9a31d85a435d32d71cafa433d7067cb2e8dfb9d2ef6fa2a7dc'],
       ['MaisonsLebiez_41_P.utoc', 48279, '417b5280590b4ffcadf5479800baa520ee9f65f2587420c807794dd2c2d11c07'],
@@ -564,11 +566,11 @@ const TOUQUET = {
       ['RallyeDuTouquetTables_30_P.ucas', 78970, 'f19e60be856d89d245b07164cd633c9b4699af103e06d49b81613784142870e0'],
       ['RallyeDuTouquetTables_30_P.utoc', 969, '2ec8bd4fd51a358e5ef451f88fb89b1e579ac90afa515c4d87932028eeeee5af'],
       ['verchocqergnyv2_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['verchocqergnyv2_P.ucas', 1318450719, '6083215bc1e36efbb6bb184d32ae2823c23bb76af7ebb7ca60179ecac3896833'],
-      ['verchocqergnyv2_P.utoc', 277089, 'ed71f939650fe4d600f37e16e77b7bef89c0198736ba313932c36c46046dc2ef'],
+      ['verchocqergnyv2_P.ucas', 1377872056, '4766d4f0771318f36dc534feb24bbc96926b4694fe80fc16510f44ce06ce00f0'],
+      ['verchocqergnyv2_P.utoc', 288767, 'eb096934d54f24d8d95dfd3bc4b7eed00707fc189ac667e1977b2017daf8e2c3'],
       ['verlincthunhalinghenv2_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['verlincthunhalinghenv2_P.ucas', 1204132293, '07a6d4bfa44c3bc93b73e068bbfd95ca4aac89628f033933cef05cf01acbaadf'],
-      ['verlincthunhalinghenv2_P.utoc', 254468, 'de898f7f934a8d4c5d1695ae741dbbddc53c4963a55641c604c68d22d7b0c0fa'],
+      ['verlincthunhalinghenv2_P.ucas', 1255859378, '097659c9b6248df1f17c31baf718ae5a9bd1e00e85e4299bfdb21aaacfc1db20'],
+      ['verlincthunhalinghenv2_P.utoc', 264761, '85b64eb8fd917406540ed2bf0f50bd80a23104f4eda47c0d2157fe53118cafae'],
     ].map(([name, size, sha256]) => ({ name, from: `Rallye-du-Touquet/~mods/Rallye-du-Touquet/${name}`, size, sha256 })),
     // (the items it takes the place of, and their files, as we put them in and as their zips have them)
     replaces: {

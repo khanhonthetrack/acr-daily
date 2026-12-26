@@ -15,6 +15,8 @@ import { driverPage, rankingPage, teamsPage, teamPage } from '../src/driverpages
 import { changelogPage } from '../src/changelogpage.js';
 import { liveriesPage } from '../src/liverypage.js';
 import { modsPage } from '../src/modspage.js';
+import { modSendPage } from '../src/modsendpage.js';
+import { customEditPage, customPage } from '../src/customevents.js';
 import { donatePage } from '../src/donatepage.js';
 import { teamH2hPage, teamCupsPage, teamCupPage } from '../src/teampages.js';
 import { qrPage } from '../src/qrlogin.js';
@@ -32,7 +34,7 @@ const pages = {
   newEvent: () => eventEditPage({ leagueId: '7' }, env), editEvent: () => eventEditPage({ eventId: 3 }, env), join: () => joinPage('ABCDEFGH', env), newRally: () => rallyNewPage(env),
   tt: () => timeTrialPage(env), ttPrivate: () => timeTrialPage(env, { week: 'p-abcdefghij' }), credits: () => creditsPage(env), report: () => reportPage(env), inbox: () => inboxPage(env),
   h2h: () => h2hPage(env), cups: () => cupsPage(env), cup: () => cupPage('abcd1234', env), driver: () => driverPage('76561198000000000', env),
-  ranking: () => rankingPage(env), teams: () => teamsPage(env), team: () => teamPage('12', env), changelog: () => changelogPage(env), liveries: () => liveriesPage(env), mods: () => modsPage(env), donate: () => donatePage(env),
+  ranking: () => rankingPage(env), teams: () => teamsPage(env), team: () => teamPage('12', env), changelog: () => changelogPage(env), liveries: () => liveriesPage(env), mods: () => modsPage(env), modSend: () => modSendPage(env), newCustom: () => customEditPage(env), editCustom: () => customEditPage(env, 'abcd1234'), custom: () => customPage(env, 'abcd1234'), donate: () => donatePage(env),
   teamH2h: () => teamH2hPage(env), teamCups: () => teamCupsPage(env), teamCup: () => teamCupPage('abcd1234', env),
   // signing in the PC with a phone (src/qrlogin.js): signed in, signed out, a code out of time
   qr: () => qrPage(env, 'A'.repeat(64), QRC, { name: 'Ann "<x>"' }), qrSignedOut: () => qrPage(env, 'A'.repeat(64), QRC, null),

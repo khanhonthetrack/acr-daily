@@ -28,12 +28,14 @@ const CSS = `<style>
 export const SCORING_JS = () => `
 var SPRESETS=${JSON.stringify(Object.fromEntries(Object.entries(MATCH_PRESETS).map(([k, v]) => [k, { label: t(v.label), value: v.value }])))};
 function scoringAbout(s){if(!s)return '';var o=[];
-  o.push(s.lineup==='named'?P(${tqp('each team names {0} driver', 'each team names {0} drivers')},s.size):${tq('any driver of the team drives it')});
-  o.push(s.count==='best'?F(${tq('the best {0} count')},s.best):s.min>1?F(${tq('everyone who drove counts (at least {0})')},s.min):${tq('everyone who drove counts')});
-  o.push(s.by==='time'?${tq('their times added up, lowest wins')}:s.by==='avg'?${tq('their average time, lowest wins')}:s.by==='places'?${tq('their places added up, lowest wins')}:
-    F(${tq('points by place ({0}) added up, highest wins')},(s.points||[]).join('-')));
-  o.push(s.short==='slowest'?F(${tq("a missing finisher counts as the slowest finisher's time{0}")},(s.plusPct?' + '+s.plusPct+' %':'')+(s.plusS?' + '+s.plusS+' s':'')):${tq('a team short of finishers ranks behind')});
-  return o.join(' · ')}
+  o.push(s.lineup==='named'?P(${tqp('Each team picks {0} driver.', 'Each team picks {0} drivers.')},s.size):${tq('Anyone in the team can drive.')});
+  o.push(s.count==='best'?P(${tqp('The best result counts.', 'The best {0} results count.')},s.best):s.min>1?F(${tq('Everyone who drives counts, and at least {0} have to finish.')},s.min):${tq('Everyone who drives counts.')});
+  o.push(s.by==='time'?${tq('The lowest total time wins.')}:s.by==='avg'?${tq('The lowest average time wins.')}:s.by==='places'?${tq('The lowest total of finishing positions wins.')}:
+    F(${tq('Positions score {0} points, and the highest total wins.')},(s.points||[]).join('-')));
+  // (one missing: src/teamscore.js teamResult)
+  o.push(s.short!=='slowest'?${tq('A team with fewer finishers ranks lower.')}:s.by==='places'?${tq('A missing driver counts as one place behind last.')}:s.by==='points'?${tq('A missing driver scores nothing.')}:
+    F(${tq('A missing driver gets the slowest time{0}.')},(s.plusPct?' + '+s.plusPct+' %':'')+(s.plusS?' + '+s.plusS+' s':'')));
+  return o.join(' ')}
 function score(s,v){if(v==null)return '–';return s.by==='time'||s.by==='avg'?ms(v):s.by==='places'?P(${tqp('{0} place', '{0} places')},v):P(${tqp('{0} point', '{0} points')},v)}
 function teamName(p,x){if(x&&x.tag)tmInto(p,x.tagFmt,x.tag,x.color,'teamtag');add(p,x?x.name:${tq('a team')});return p}
 var ROLE={captain:${tq('captain')},manager:${tq('manager')},member:${tq('driver')}};
@@ -41,16 +43,16 @@ function scoringForm(box,maxSize){var f=el('div');box.appendChild(f);var g=el('d
   function fld(label,node,cls){var l=el('label',cls||null);add(l,el('span',null,label),node);g.appendChild(l);return l}
   function num(id,min,max,v){var i=el('input');i.type='number';i.id=id;i.min=min;i.max=max;i.value=String(v);return i}
   function sel(id,opts,v){var s=el('select');s.id=id;opts.forEach(function(o){var x=el('option',null,o[1]);x.value=o[0];s.appendChild(x)});s.value=v;return s}
-  fld(${tq('How the teams are scored')},sel('scp',Object.keys(SPRESETS).map(function(k){return[k,SPRESETS[k].label]}).concat([['custom',${tq('Your own…')}]]),'top'));
-  fld(${tq('Drivers each team names')},num('scsz',1,maxSize,3),'sc-size');
-  fld(${tq('X: the best how many count')},num('scbest',1,20,3),'sc-best');
-  fld(${tq('At least this many count (the rest: missing)')},num('scmin',1,8,2),'sc-min');
-  fld(${tq('Who drives')},sel('sclu',[['open',${tq('Any driver of the team')}],['named',${tq('The drivers the team names')}]],'open'),'sc-c');
-  fld(${tq('Who counts')},sel('sccount',[['all',${tq('Everyone who drove')}],['best',${tq('The best X')}]],'best'),'sc-c');
-  fld(${tq('Added up by')},sel('scby',[['time',${tq('Times added up')}],['avg',${tq('Average time')}],['places',${tq('Places added up (lowest wins)')}],['points',${tq('Points by place')}]],'time'),'sc-c');
-  var pt=el('input');pt.type='text';pt.id='scpts';pt.value='10, 8, 6, 5, 4, 3, 2, 1';fld(${tq('Points by place, from P1')},pt,'sc-pts');
-  fld(${tq('A team short of finishers')},sel('scshort',[['fewer',${tq('Ranks behind the teams with more')}],['slowest',${tq("Each missing one: the slowest finisher's time + a penalty")}]],'fewer'),'sc-c');
-  fld(${tq('Penalty: seconds')},num('scps',0,3600,60),'sc-pen');fld(${tq('Penalty: % of the slowest time')},num('scpp',0,100,0),'sc-pen');
+  fld(${tq('How do teams score?')},sel('scp',Object.keys(SPRESETS).map(function(k){return[k,SPRESETS[k].label]}).concat([['custom',${tq('Custom')}]]),'top'));
+  fld(${tq('Who drives?')},sel('sclu',[['open',${tq('Anyone in the team')}],['named',${tq('Drivers the team picks')}]],'open'),'sc-c');
+  fld(${tq('Drivers per team')},num('scsz',1,maxSize,3),'sc-size');
+  fld(${tq('Whose results count?')},sel('sccount',[['all',${tq('Everyone who drives')}],['best',${tq('Only the best')}]],'best'),'sc-c');
+  fld(${tq('How many results count?')},num('scbest',1,20,3),'sc-best');
+  fld(${tq('Minimum finishers')},num('scmin',1,8,2),'sc-min');
+  fld(${tq('What decides the match?')},sel('scby',[['time',${tq('Total time')}],['avg',${tq('Average time')}],['places',${tq('Finishing positions')}],['points',${tq('Points')}]],'time'),'sc-c');
+  var pt=el('input');pt.type='text';pt.id='scpts';pt.value='10, 8, 6, 5, 4, 3, 2, 1';fld(${tq('Points for each position')},pt,'sc-pts').appendChild(el('small',null,${tq('Start with first place.')}));
+  fld(${tq('If a team is short of finishers')},sel('scshort',[['fewer',${tq('It ranks lower')}],['slowest',${tq('Missing drivers count as last')}]],'fewer'),'sc-c');
+  fld(${tq('Time penalty (seconds)')},num('scps',0,3600,60),'sc-pen');fld(${tq('Time penalty (% of the slowest time)')},num('scpp',0,100,0),'sc-pen');
   var ab=el('p','note');f.appendChild(ab);
   function sh(c,on){[].forEach.call(g.querySelectorAll('.'+c),function(x){x.style.display=on?'':'none'})}
   function val(){var p=$('scp').value,v;
@@ -59,7 +61,7 @@ function scoringForm(box,maxSize){var f=el('div');box.appendChild(f);var g=el('d
     if(v.lineup==='named')v.size=+$('scsz').value;if(v.count==='best')v.best=+$('scbest').value;if(v.by==='points')v.points=$('scpts').value.split(/[\\s,;-]+/).filter(Boolean).map(Number);
     if(v.short==='slowest'){v.plusS=+$('scps').value;v.plusPct=+$('scpp').value}return v}
   function vis(){var p=$('scp').value,c=p==='custom',v=val();sh('sc-c',c);sh('sc-size',v.lineup==='named');sh('sc-best',v.count==='best');
-    sh('sc-min',p==='average'||(c&&v.count==='all'));sh('sc-pts',c&&v.by==='points');sh('sc-pen',c&&v.short==='slowest');ab.textContent=scoringAbout(v);if(f.onscoring)f.onscoring(v)}
+    sh('sc-min',p==='average'||(c&&v.count==='all'));sh('sc-pts',c&&v.by==='points');sh('sc-pen',c&&v.short==='slowest'&&(v.by==='time'||v.by==='avg'));ab.textContent=scoringAbout(v);if(f.onscoring)f.onscoring(v)}
   [].forEach.call(g.querySelectorAll('input,select'),function(x){x.addEventListener('change',vis);x.addEventListener('input',vis)});
   var out=function(){var v=val();return $('scp').value==='custom'?v:{preset:$('scp').value,size:v.size,best:v.best,min:v.min}};out.value=val;out.box=f;setTimeout(vis,0);return out}
 // a match's teams: each its lineup (who counts in bold, their time or how far they are) and its score
@@ -142,18 +144,19 @@ export function teamH2hPage(env) {
   // ---- the challenge: which team, how it is scored, the event (the league event builder, with its window)
   function form(){var f=$('form');f.innerHTML='';
     if(!H.team.runs){add(f,el('p','muted',${tq("Your team's captain and managers challenge other teams.")}));return}
-    var g=el('div','twocol');f.appendChild(g);var ol=el('label'),os=el('select');os.id='oppt';add(ol,el('span',null,${tq('The team you challenge')}),os);g.appendChild(ol);
+    var bx=el('div','builder');f.appendChild(bx);add(bx,el('div','empty',${tq('Loading…')}));
+    api('/api/catalog').then(function(c){CAT=c;var now=Date.now();HS.opens=Math.ceil(now/900000)*900000;HS.closes=HS.opens+3*86400000;
+      B=eventBuilder(bx,{cat:CAT,state:HS,name:{label:${tq('Name (optional)')},placeholder:${tq('e.g. Friday team duel')},optional:true},window:true,
+        windowNote:${tq('Up to {0} days. They have {1} hours to answer.', days, hours)},msg:'hm',send:{label:${tq('Send the challenge')},fn:send},before:[
+          {id:'who',name:${tq('Opponent')},title:${tq('Opponent')},keep:true,draw:rival,check:function(){if(!$('oppt').value)return [${tq('Pick the team you challenge first.')},$('oppt')]},
+            sum:function(){var x=$('oppt');return [x.value?x.options[x.selectedIndex].textContent:'','']}},
+          {id:'score',name:${tq('Scoring')},title:${tq('Scoring')},keep:true,draw:function(b){SF=scoringForm(b,H.maxSize)},sum:function(){return [$('scp').options[$('scp').selectedIndex].textContent,scoringAbout(SF())]}}]});
+      B.draw();if(new URLSearchParams(location.search).get('team'))$('new').scrollIntoView()},function(e){bx.innerHTML='';add(bx,el('div','empty',e.message))})}
+  function rival(f){var g=el('div','twocol');f.appendChild(g);var ol=el('label'),os=el('select');os.id='oppt';add(ol,el('span',null,${tq('Team')}),os);g.appendChild(ol);
     api('/api/teams').then(function(r){var o0=el('option',null,${tq('Pick a team…')});o0.value='';os.appendChild(o0);
       r.teams.filter(function(x){return x.id!==H.team.id}).forEach(function(x){var o=el('option',null,(x.tag?'['+x.tag+'] ':'')+x.name+' · '+P(${tqp('{0} driver', '{0} drivers')},x.members));o.value=x.id;os.appendChild(o)});
-      var q=new URLSearchParams(location.search).get('team');if(q)os.value=q},function(){});
-    add(f,el('h3',null,${tq('How the teams are scored')}));SF=scoringForm(f,H.maxSize);
-    add(f,el('h3',null,${tq('The event')}));var bx=el('div','builder');f.appendChild(bx);add(bx,el('div','empty',${tq('Loading…')}));
-    api('/api/catalog').then(function(c){CAT=c;var now=Date.now();HS.opens=Math.ceil(now/900000)*900000;HS.closes=HS.opens+3*86400000;
-      B=eventBuilder(bx,{cat:CAT,state:HS,name:{label:${tq('Name (optional)')},placeholder:${tq('e.g. Friday team duel')}},window:true,
-        windowNote:${tq('Up to {0} days. They have {1} hours to answer.', days, hours)},
-        after:function(b){var sb=el('button','btn',${tq('Send the challenge')});sb.style.marginTop='22px';sb.onclick=send;b.appendChild(sb);add(b,el('div','msg'));b.lastChild.id='hm'}});
-      B.draw();if(new URLSearchParams(location.search).get('team'))$('new').scrollIntoView()},function(e){bx.innerHTML='';add(bx,el('div','empty',e.message))})}
-  function send(){var b=this,to=$('oppt').value;if(!to){msg('hm',${tq('Pick the team you challenge first.')});return}
+      var q=new URLSearchParams(location.search).get('team');if(q)os.value=q},function(){})}
+  function send(){var b=this,to=$('oppt').value;
     b.disabled=true;api('/api/th2h',{opponent:to,event:B.body(),scoring:SF()}).then(function(){b.disabled=false;msg('hm',${tq('Sent: their captain and managers are told.')},true);
       load().then(function(){$('outgoing').scrollIntoView({behavior:'smooth',block:'center'})})},function(e){b.disabled=false;msg('hm',e.message)})}
   account().then(function(me){if(!me){['incoming','outgoing','active','past'].forEach(function(id){$(id).innerHTML=''});
@@ -191,32 +194,38 @@ export function teamCupsPage(env) {
     add(l,inp,el('span',null,labels[i]));d.appendChild(l)});return d}
   function picked(name){var x=document.querySelector('input[name='+name+']:checked');return x?x.value:''}
   function field(p,label,node,cls){var l=el('label',cls||null);add(l,el('span',null,label),node);p.appendChild(l);return l}
-  function form(){var f=$('form');f.innerHTML='';var L=C.limits;
+  function form(){var f=$('form');f.innerHTML='';
     if(!ME){add(f,el('p','muted',${tq('Sign in with Steam to create a team cup.')}));f.appendChild(steamBtn());return}
+    var bx=el('div','builder');f.appendChild(bx);add(bx,el('div','empty',${tq('Loading…')}));
+    api('/api/catalog').then(function(c){CAT=c;B=eventBuilder(bx,{cat:CAT,state:CS,name:false,window:false,msg:'cm',send:{label:${tq('Create team cup')},fn:create},before:[
+        {id:'cup',name:${tq('Cup')},title:${tq('Cup')},keep:true,draw:cupPart,check:function(){if($('cn').value.trim().length<3)return [${tq('give the cup a name (3 to 60 characters)')},$('cn')]},
+          sum:function(){return [$('cn').value.trim(),P(${tqp('{0} team', '{0} teams')},+picked('csz'))]}},
+        {id:'when',name:${tq('Schedule')},title:${tq('Schedule')},keep:true,draw:whenPart,check:function(){if(!new Date($('cst').value).getTime())return [${tq('Set when the cup starts.')},$('cst')]},
+          sum:function(){return [when(new Date($('cst').value).getTime()),${tq('Round length')}+': '+roundLength(+picked('crh'))]}},
+        {id:'score',name:${tq('Scoring')},title:${tq('Scoring')},keep:true,draw:scorePart,sum:function(){return [$('scp').options[$('scp').selectedIndex].textContent,scoringAbout(SF())]}}]});B.draw()},
+      function(e){bx.innerHTML='';add(bx,el('div','empty',e.message))})}
+  function cupPart(f){var L=C.limits;
     var g=el('div','twocol');f.appendChild(g);
     var nm=el('input');nm.type='text';nm.id='cn';nm.maxLength=60;nm.placeholder=${tq('e.g. Autumn Team Cup')};field(g,${tq('Name')},nm);
-    var sz=el('div');sz.appendChild(radios('csz',L.sizes,L.sizes.map(function(n){return P(${tqp('{0} team', '{0} teams')},n)}),8));field(g,${tq('Size (at most)')},sz);
-    var ab=el('textarea');ab.id='ca';ab.maxLength=600;ab.placeholder=${tq('Who it is for, your Discord...')};field(f,${tq('About (optional)')},ab);
+    var sz=el('div');sz.appendChild(radios('csz',L.sizes,L.sizes.map(function(n){return P(${tqp('{0} team', '{0} teams')},n)}),8));field(g,${tq('Maximum teams')},sz);
+    var ab=el('textarea');ab.id='ca';ab.maxLength=600;ab.placeholder=${tq('House rules, a Discord link, anything drivers should know')};field(f,${tq('Description (optional)')},ab);}
+  function whenPart(f){var L=C.limits;
     var g2=el('div','twocol');f.appendChild(g2);
-    var stt=el('input');stt.type='datetime-local';stt.id='cst';stt.value=localInput(Math.ceil(Date.now()/3600000)*3600000+2*86400000);field(g2,${tq('Starts (your time): entries close, round 1 opens')},stt);
-    var rh=el('div');rh.appendChild(radios('crh',L.roundHours,L.roundHours.map(function(h){return roundLength(h)}),48));field(g2,${tq('Each round is open')},rh);
-    add(f,el('h3',null,${tq('How a match is scored')}));SF=scoringForm(f,L.maxSize);
+    var stt=el('input');stt.type='datetime-local';stt.id='cst';stt.value=localInput(Math.ceil(Date.now()/3600000)*3600000+2*86400000);field(g2,${tq('Starts')},stt).appendChild(el('small',null,${tq('Entries close and round 1 begins. Your time zone.')}));
+    var rh=el('div');rh.appendChild(radios('crh',L.roundHours,L.roundHours.map(function(h){return roundLength(h)}),48));field(g2,${tq('Round length')},rh);}
+  function scorePart(f){var L=C.limits;
+    SF=scoringForm(f,L.maxSize);
     var g3=el('div','twocol');f.appendChild(g3);
-    var lf=el('select');lf.id='clf';[['match',${tq('Named for each match, from its roster')}],['cup',${tq('Its roster, for the whole cup')}]].forEach(function(o){var x=el('option',null,o[1]);x.value=o[0];lf.appendChild(x)});
-    var lfl=field(g3,${tq('Who a team names to drive')},lf);
-    var rmin=el('input');rmin.type='number';rmin.id='crmin';rmin.min=L.roster[0];rmin.max=L.roster[1];rmin.value='3';var rminl=field(g3,${tq('Drivers a team signs up: at least')},rmin);
-    var rmax=el('input');rmax.type='number';rmax.id='crmax';rmax.min=L.roster[0];rmax.max=L.roster[1];rmax.value='6';var rmaxl=field(g3,${tq('… and at most')},rmax);
+    var lf=el('select');lf.id='clf';[['match',${tq('Before each match')}],['cup',${tq('Once, for the whole cup')}]].forEach(function(o){var x=el('option',null,o[1]);x.value=o[0];lf.appendChild(x)});
+    var lfl=field(g3,${tq('When do teams pick their drivers?')},lf);
+    var rmin=el('input');rmin.type='number';rmin.id='crmin';rmin.min=L.roster[0];rmin.max=L.roster[1];rmin.value='3';var rminl=field(g3,${tq('Minimum drivers per team')},rmin);
+    var rmax=el('input');rmax.type='number';rmax.id='crmax';rmax.min=L.roster[0];rmax.max=L.roster[1];rmax.value='6';var rmaxl=field(g3,${tq('Maximum drivers per team')},rmax);
     var rn=el('p','note');f.appendChild(rn);
     function rost(){var v=SF.value(),named=v.lineup==='named',whole=named&&lf.value==='cup';lfl.style.display=named?'':'none';rminl.style.display=rmaxl.style.display=whole?'none':'';
-      rn.textContent=whole?P(${tqp('Each team signs up exactly {0} driver: they drive every match.', 'Each team signs up exactly {0} drivers: they drive every match.')},v.size):
-        named?F(${tq("For each match, the team's captain or a manager names {0} of its roster.")},v.size):${tq('Any driver on the roster can drive each match.')}}
-    SF.box.onscoring=rost;lf.onchange=rost;setTimeout(rost,0);
-    add(f,el('h3',null,${tq('All matches')}),el('p','note',${tq('The stages, car and settings for all matches.')}));
-    var bx=el('div','builder');f.appendChild(bx);add(bx,el('div','empty',${tq('Loading…')}));
-    api('/api/catalog').then(function(c){CAT=c;B=eventBuilder(bx,{cat:CAT,state:CS,name:false,window:false,after:function(b){
-      var sb=el('button','btn',${tq('Create the team cup')});sb.style.marginTop='22px';sb.onclick=create;b.appendChild(sb);add(b,el('div','msg'));b.lastChild.id='cm'}});B.draw()},
-      function(e){bx.innerHTML='';add(bx,el('div','empty',e.message))})}
-  function create(){var b=this,st=new Date($('cst').value).getTime();if(!st){msg('cm',${tq('Set when the cup starts.')});return}
+      rn.textContent=whole?P(${tqp('Teams sign up with {0} driver, who drives every match.', 'Teams sign up with {0} drivers, who drive every match.')},v.size):
+        named?P(${tqp('The captain or a manager picks {0} driver before each match.', 'The captain or a manager picks {0} drivers before each match.')},v.size):${tq('Anyone signed up with the team can drive in any match.')}}
+    SF.box.onscoring=rost;lf.onchange=rost;setTimeout(rost,0);}
+  function create(){var b=this,st=new Date($('cst').value).getTime();
     b.disabled=true;api('/api/tcups',{name:$('cn').value,about:$('ca').value,size:+picked('csz'),event:B.body(),starts:st,roundHours:+picked('crh'),
       scoring:SF(),lineupFor:$('clf').value,rosterMin:+$('crmin').value,rosterMax:+$('crmax').value})
       .then(function(j){location.href='/tcup/'+j.id},function(e){b.disabled=false;msg('cm',e.message)})}
