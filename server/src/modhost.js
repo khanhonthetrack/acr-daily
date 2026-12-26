@@ -120,8 +120,12 @@ export async function uploadStep(req, env, me, id, step, now, { json, err }) {
   try {
     whole = await up.complete(results.map((x) => ({ partNumber: x.part, etag: x.etag })));
   } catch (e) {
-    await drop(env, u, now, false);
-    return err(`the parts could not be put together: send it again (${(e && e.message) || e})`, 409);
+    // (put together by a try before this one, whose word of it never reached the database: it is all there)
+    whole = await env.MODS.head(keyOf(id));
+    if (!whole) {
+      await drop(env, u, now, false);
+      return err(`the parts could not be put together: send it again (${(e && e.message) || e})`, 409);
+    }
   }
   if (whole.size !== u.size) {
     await drop(env, { ...u, status: 'done' }, now, false);
@@ -166,7 +170,7 @@ export async function hostedFile(req, env, id, { err }) {
 async function drop(env, u, now, mark = true) {
   if (env.MODS) {
     if (u.status === 'open' && u.r2) await env.MODS.resumeMultipartUpload(keyOf(u.id), u.r2).abort().catch(() => {});       // (R2 lets go of it by itself after a week)
-    else await env.MODS.delete(keyOf(u.id));
+    await env.MODS.delete(keyOf(u.id));                    // (an open one too: its parts may have been put together already)
   }
   await env.DB.batch([mark ? env.DB.prepare("UPDATE mod_uploads SET status = 'gone', r2 = NULL, updated = ? WHERE id = ?").bind(now, u.id) : env.DB.prepare('DELETE FROM mod_uploads WHERE id = ?').bind(u.id),
     env.DB.prepare('DELETE FROM mod_upload_parts WHERE upload = ?').bind(u.id)]);
@@ -182,7 +186,9 @@ export async function dropUploads(env, ids, now) {
 export async function hostCleanup(env, now, max = 15) {
   const { results } = await env.DB.prepare(`SELECT u.*, u.id IN (${USED}) AS used FROM mod_uploads u WHERE
     (u.status = 'open' AND u.updated < ?1) OR (u.status IN ('done', 'gone') AND u.updated < ?2 AND u.id NOT IN (${USED}))
-    OR (u.status = 'done' AND EXISTS (SELECT 1 FROM mods m WHERE m.upload = u.id AND m.updated < ?3 AND m.status IN ('testing', 'rejected', 'hidden')))
+    OR (u.status = 'done' AND EXISTS (SELECT 1 FROM mods m WHERE m.upload = u.id AND m.updated < ?3 AND m.status IN ('testing', 'rejected', 'hidden'))
+      AND NOT EXISTS (SELECT 1 FROM mods m WHERE (m.upload = u.id AND (m.updated >= ?3 OR m.status NOT IN ('testing', 'rejected', 'hidden')))
+        OR (m.next IS NOT NULL AND json_extract(m.next, '$.upload') = u.id)))
     ORDER BY u.updated LIMIT ?4`).bind(now - HOST.openMs, now - HOST.spareMs, now - HOST.offMs, max).all();
   for (const u of results) await drop(env, u, now, !!u.used);
   await env.DB.batch([env.DB.prepare('UPDATE mod_claims SET ip = NULL WHERE ip IS NOT NULL AND created < ?').bind(now - DAY),

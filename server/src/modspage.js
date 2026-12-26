@@ -375,7 +375,7 @@ export function modsPage(env) {
     if(l.kind==='track'&&(l.shot||many))show(at);
     if(!left.firstChild)bd.className='bd solo';else bd.appendChild(left);
 
-    var by=el('div','by'),who=el(l.shelf&&l.link?'a':'b',null,l.author||'…');if(l.shelf&&l.link){who.href=l.link;who.target='_blank';who.rel='noopener'}
+    var by=el('div','by'),own=l.link&&(l.shelf||l.hosted),who=el(own?'a':'b',null,l.author||'…');if(own){who.href=l.link;who.target='_blank';who.rel='noopener'}
     add(by,FN(${tq('made by {0}')},who),l.version?' · '+F(${tq('version {0}')},l.version):null);
     if(!sample&&l.by&&l.by.steamId&&l.by.name&&l.by.name!==l.author){var a=el('a',null,l.by.name);a.href='/d/'+encodeURIComponent(l.by.steamId);add(by,' · ',FN(${tq('sent by {0}')},a))}
     var ask=el('div'),rv=el('div'),sl=el('div'),again=function(){if(rv.firstChild)reviews(l,rv)};right.appendChild(by);
@@ -498,7 +498,7 @@ export function modsPage(env) {
       function next(i){var from=(i-1)*u.part;if(i>u.parts)return api('/api/mods/upload/'+u.id+'/done',{}).then(function(){return u.id});if(have[i])return next(i+1);at(from);
         return putPart(u.id,i,file.slice(from,Math.min(file.size,from+u.part)),function(n){at(from+n)},0).then(function(){return next(i+1)})}
       return next(1)}).then(function(id){FORM.up=false;bar.hidden=true;return id},function(e){FORM.up=false;bar.hidden=true;
-        if(!e.code||e.code>=500)e=new Error(F(${tq('The upload stopped ({0}). Press send again and it goes on where it was.')},e.message));throw e})}
+        var c=e.code||e.status;if(!c||c>=500)e=new Error(F(${tq('The upload stopped ({0}). Press send again and it goes on where it was.')},e.message));throw e})}
   window.addEventListener('beforeunload',function(e){if(FORM.up){e.preventDefault();e.returnValue=''}});
 
   function clear(){['title','link','version','location','surface','desc','build','carcls','file','shot'].forEach(function(i){$('f-'+i).value=''});

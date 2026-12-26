@@ -18,6 +18,7 @@ export function fakeR2({ minPart = 5 << 20 } = {}) {
     } });
   return { objects, ups,
     put: async (key, body) => { objects.set(key, await all(body)); },
+    head: async (key) => (objects.has(key) ? { key, size: objects.get(key).length } : null),
     delete: async (key) => { objects.delete(key); },
     get: async (key, { range } = {}) => {
       const b = objects.get(key);

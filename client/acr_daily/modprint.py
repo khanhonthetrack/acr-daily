@@ -10,7 +10,7 @@ It is no lock either (an app can be changed too): it finds the versions that got
 
 Only the containers of that very stage and car are read, and only when one is driven that a mod has: `over` names the others in the
 game that change something in them. Read once: 1 to 4 GB take seconds, so it starts at DRIVE, in a thread, and what was read is kept
-(KEPT) until the file changes. A stage built on this PC (tcstage, Stage Exporter) is never byte for byte the same on two: `made`."""
+(KEPT) until the file changes. A stage built on this PC (tcstage, Stage Exporter, its author's kit) is never byte for byte the same on two: `made`."""
 import json
 import os
 import threading
@@ -127,6 +127,8 @@ def _part(game, stems, item):
     r = rec.get(item) if item else None
     if r and names & {str(n).rsplit('.', 1)[0].lower() for n in r.get('files') or ()}:      # (put in by this app, as that version)
         out['version'] = str(r.get('version') or '')[:40]
+        if r.get('built'):                               # (its author's kit made it here, from this PC's game)
+            out['made'] = True
     m = next((v for v in made.values() if names & {str(n).rsplit('.', 1)[0].lower() for n in v.get('files') or ()}), None)
     if m:
         out['made'] = True

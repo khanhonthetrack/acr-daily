@@ -1498,6 +1498,8 @@ def _install(game, man, zip_path, clash, say, tell):
         raise CommunityError('files', str(e))
     d = installed(game)
     d[man['id']] = {'version': str(man['version']), 'acrBuild': made_for, 'files': written, 'at': int(time.time())}
+    if man.get('kit') or renamed:                        # (made or packed again on this PC: its files are like nobody else's, modprint.py)
+        d[man['id']]['built'] = True
     if reg:
         d[man['id']]['registry'] = reg
     _save_installed(game, d)

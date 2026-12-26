@@ -63,6 +63,12 @@ class Prints(Mods):
         got = mp.of(self.game, 'AcrXsAb12FullForward', None, 'mod-9')['stage']
         self.assertEqual((got['made'], got['version']), (True, '1.1'))
 
+    def test_one_its_authors_kit_made_here(self):
+        self.put('Fafe_P', b'a', names=b'DT_PacenoteFafeForward\0')
+        cm._save_installed(self.game, {'fafe': {'version': '1.2', 'files': ['Fafe_P.utoc'], 'built': True}})
+        got = mp.of(self.game, 'FafeFullForward', None, 'fafe')['stage']
+        self.assertEqual((got['made'], got['version']), (True, '1.2'))
+
     def test_another_mod_that_changes_the_same(self):
         tables = carlist._CARS_ID[:11]
         self.put('Focus_P', b'body', b'tyres', tables, names=b'..BC_FordFocusWRC01.uasset')

@@ -224,3 +224,22 @@ test('its sender is told how many events need it; the migrations give what the s
   for (const n of ['0112_mods.sql', '0113_pool_mods.sql', '0114_mod_files.sql', '0115_mod_uploads.sql']) db.exec(sql(n));
   for (const t of ['mods', 'mod_flags', 'mod_uploads', 'mod_upload_parts', 'mod_claims', 'mod_files', 'run_files', 'file_sets']) assert.deepEqual(cols(db, t), cols(whole, t), t);
 });
+
+test('a file two mods of one driver have stays while either is up', async () => {
+  const { env, db, MODS, call, upload, drive, publish } = setup(), a = await upload(BYTES), one = (await call('/api/mods', { me: 1, body: { ...FORM, upload: a } })).data.id;
+  await call(`/api/admin/mods/${one}`, { admin: true, body: { action: 'reject', note: 'no' } });
+  const two = (await call('/api/mods', { me: 1, body: { ...FORM, upload: await upload(BYTES) } })).data.id;
+  await drive(two, SHA(BYTES)); assert.equal((await publish(two)).status, 200);
+  await hostCleanup(env, Date.now() + 40 * DAY);
+  assert.deepEqual([MODS.objects.size, db.prepare('SELECT status FROM mod_uploads').get().status], [1, 'done']);
+});
+
+test('put together, but the database never heard: the next try finds it whole', async () => {
+  const { env, MODS, call } = setup(), { id } = (await call('/api/mods/upload', { me: 1, body: FORM })).data, batch = env.DB.batch;
+  for (const n of [1, 2, 3]) await call(`/api/mods/upload/${id}/${n}`, { me: 1, method: 'PUT', raw: BYTES.subarray((n - 1) * 1000, n * 1000) });
+  env.DB.batch = async () => { throw new Error('D1 is down'); };
+  await call(`/api/mods/upload/${id}/done`, { me: 1, body: {} }).catch(() => {});
+  env.DB.batch = batch;
+  assert.equal((await call(`/api/mods/upload/${id}/done`, { me: 1, body: {} })).data.done, true);
+  assert.deepEqual(MODS.objects.get('mods/' + id), BYTES);
+});
