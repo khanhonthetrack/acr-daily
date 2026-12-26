@@ -304,25 +304,28 @@ export function h2hPage(env) {
   // ---- the challenge: who, the stake, the event (the league event builder, with its window)
   function form(){var f=$('form');f.innerHTML='';
     if(!ME){add(f,el('p','muted',${tq('Sign in with Steam to challenge a driver.')}));f.appendChild(steamBtn());return}
-    var ol=el('label');add(ol,el('span',null,${tq('Who you challenge')}));f.appendChild(ol);var ob=el('div');ob.id='opp';f.appendChild(ob);opp();
+    var bx=el('div','builder');f.appendChild(bx);add(bx,el('div','empty',${tq('Loading…')}));
+    api('/api/catalog').then(function(c){CAT=c;var now=Date.now();HS.opens=Math.ceil(now/900000)*900000;HS.closes=HS.opens+3*86400000;
+      B=eventBuilder(bx,{cat:CAT,state:HS,name:{label:${tq('Name (optional)')},placeholder:namePh,optional:true},window:true,
+        windowNote:${tq('Up to {0} days. They have {1} hours to answer.', days, hours)},msg:'hm',send:{label:${tq('Send the challenge')},fn:send},
+        before:[{id:'who',name:${tq('Opponent')},title:${tq('Who do you challenge?')},keep:true,draw:rival,check:rivalCheck,
+          sum:function(){return [OPP?OPP.name:'',+stakeNow()?F(${tq('{0} credits each')},stakeNow()):${tq('a friendly')}]}}]});
+      B.draw();if(Q.get('to'))$('new').scrollIntoView()},function(e){bx.innerHTML='';add(bx,el('div','empty',e.message))})}
+  // who, and the stake
+  function rival(f){var ob=el('div');ob.id='opp';ob.style.marginTop='18px';f.appendChild(ob);opp();
     if(H.credits){var g=el('div','twocol'),sl=el('label'),si=el('input');add(sl,el('span',null,F(${tq('Stake each, in credits (0: a friendly; {0} at most)')},H.maxStake)));
       si.type='text';si.id='stake';si.inputMode='numeric';si.maxLength=4;si.value='0';sl.appendChild(si);g.appendChild(sl);f.appendChild(g);
-      add(f,el('p','note'));f.lastChild.id='bal'}
-    else add(f,el('p','note',${tq('A friendly: stakes come with credits, which are not on yet.')}));
-    add(f,el('h3',null,${tq('The event')}));var bx=el('div','builder');f.appendChild(bx);add(bx,el('div','empty',${tq('Loading…')}));
-    api('/api/catalog').then(function(c){CAT=c;var now=Date.now();HS.opens=Math.ceil(now/900000)*900000;HS.closes=HS.opens+3*86400000;
-      B=eventBuilder(bx,{cat:CAT,state:HS,name:{label:${tq('Name (optional)')},placeholder:namePh()},window:true,
-        windowNote:${tq('Up to {0} days. They have {1} hours to answer.', days, hours)},
-        after:function(b){var sb=el('button','btn',${tq('Send the challenge')});sb.style.marginTop='22px';sb.onclick=send;b.appendChild(sb);add(b,el('div','msg'));b.lastChild.id='hm'}});
-      B.draw();if(Q.get('to'))$('new').scrollIntoView()},function(e){bx.innerHTML='';add(bx,el('div','empty',e.message))})}
+      add(f,el('p','note'));f.lastChild.id='bal';balance()}
+    else add(f,el('p','note',${tq('A friendly: stakes come with credits, which are not on yet.')}))}
+  function stakeNow(){return H.credits&&$('stake')?$('stake').value.trim()||'0':'0'}
+  function rivalCheck(){if(!OPP)return [${tq('Pick who you challenge first.')},$('opp').querySelector('input')];
+    if(!/^\\d+$/.test(stakeNow())||+stakeNow()>H.maxStake)return [${tq('The stake: a whole number of credits, 0 for a friendly.')},$('stake')]}
   function namePh(){return OPP&&ME?F(${tq('{0} vs {1}')},ME.name,OPP.name):${tq('e.g. Friday duel')}}
   function opp(){var box=$('opp');box.innerHTML='';
     if(OPP){var c=el('div','opp');who(c,OPP);var x=el('button','linkbtn',${tq('change')});x.onclick=function(){OPP=null;opp()};add(c,x);box.appendChild(c)}
     else picker(box,function(p){OPP=p;opp()},${tq('Find a driver by name')});
     var fn=$('fn');if(fn)fn.placeholder=namePh()}
-  function send(){var b=this;if(!OPP){msg('hm',${tq('Pick who you challenge first.')});return}
-    var st=H.credits?$('stake').value.trim()||'0':'0';
-    if(!/^\\d+$/.test(st)){msg('hm',${tq('The stake: a whole number of credits, 0 for a friendly.')});return}
+  function send(){var b=this,st=stakeNow();
     if(+st&&!confirm(F(${tq('Challenge {0} with {1} credits each?')},OPP.name,st)))return;
     b.disabled=true;var to=OPP;
     api('/api/h2h',{opponent:to.steamId,stake:+st,event:B.body()}).then(function(){b.disabled=false;OPP=null;opp();msg('hm',F(${tq('Sent: {0} has {1} hours to answer.')},to.name,${hours}),true);
@@ -384,26 +387,31 @@ export function cupsPage(env) {
     add(l,inp,el('span',null,labels[i]));d.appendChild(l)});return d}
   function picked(name){var x=document.querySelector('input[name='+name+']:checked');return x?x.value:''}
   function field(p,label,node){var l=el('label');add(l,el('span',null,label),node);p.appendChild(l);return l}
-  function form(){var f=$('form');f.innerHTML='';var L=C.limits;
+  function form(){var f=$('form');f.innerHTML='';
     if(!ME){add(f,el('p','muted',${tq('Sign in with Steam to create a cup.')}));f.appendChild(steamBtn());return}
-    var g=el('div','twocol');f.appendChild(g);
+    var ib=el('div');f.appendChild(ib);
+    var bx=el('div','builder');f.appendChild(bx);add(bx,el('div','empty',${tq('Loading…')}));
+    api('/api/catalog').then(function(c){CAT=c;B=eventBuilder(bx,{cat:CAT,state:CS,name:false,window:false,imp:ib,msg:'cm',send:{label:${tq('Create the cup')},fn:create},before:[
+        {id:'cup',name:${tq('Cup')},title:${tq('Name your cup')},keep:true,draw:cupPart,check:cupCheck,sum:function(){return [$('cn').value.trim(),P(${tqp('{0} driver', '{0} drivers')},+picked('csz'))]}},
+        {id:'when',name:${tq('Rounds')},title:${tq('When it runs')},keep:true,draw:whenPart,check:whenCheck,sum:function(){return [when(new Date($('cst').value).getTime()),
+          ${tq('Each round is open')}+': '+roundLength(+picked('crh'))+(C.credits?' · '+(+$('cfee').value?F(${tq('Entry fee: {0} credits.')},+$('cfee').value):${tq('free entry')}):'')]}}]});B.draw();
+      eventImporter(ib,{mode:'cup',scroll:bx,load:function(ev){B.load(ev.body)}})},
+      function(e){bx.innerHTML='';add(bx,el('div','empty',e.message))})}
+  function cupPart(f){var L=C.limits,g=el('div','twocol');f.appendChild(g);
     var nm=el('input');nm.type='text';nm.id='cn';nm.maxLength=60;nm.placeholder=${tq('e.g. Wales Gravel Cup')};field(g,${tq('Name')},nm);
     var sz=el('div');sz.appendChild(radios('csz',L.sizes,L.sizes.map(function(n){return P(${tqp('{0} driver', '{0} drivers')},n)}),8));field(g,${tq('Size (at most)')},sz);sz.onchange=prizes;
-    var ab=el('textarea');ab.id='ca';ab.maxLength=600;ab.placeholder=${tq('Who it is for, your Discord...')};field(f,${tq('About (optional)')},ab);
-    var g2=el('div','twocol');f.appendChild(g2);
+    var ab=el('textarea');ab.id='ca';ab.maxLength=600;ab.placeholder=${tq('Who it is for, your Discord...')};field(f,${tq('About (optional)')},ab)}
+  function cupCheck(){if($('cn').value.trim().length<3)return [${tq('give the cup a name (3 to 60 characters)')},$('cn')]}
+  function whenPart(f){var L=C.limits,g2=el('div','twocol');f.appendChild(g2);
     var stt=el('input');stt.type='datetime-local';stt.id='cst';stt.value=localInput(Math.ceil(Date.now()/3600000)*3600000+86400000);field(g2,${tq('Starts (your time): entries close, round 1 opens')},stt);
     var rh=el('div');rh.appendChild(radios('crh',L.roundHours,L.roundHours.map(function(h){return F(${tq('{0} h')},h)}),24));field(g2,${tq('Each round is open')},rh);
     if(C.credits){var g3=el('div','twocol');f.appendChild(g3);
       var fe=el('input');fe.type='text';fe.id='cfee';fe.inputMode='numeric';fe.maxLength=4;fe.value='0';field(g3,F(${tq('Entry fee, in credits (0: free; {0} at most)')},L.maxFee),fe);
       var sp=el('select');sp.id='csp';Object.keys(L.splits).forEach(function(k){opt(sp,k,TD(L.splits[k].label),'all')});opt(sp,'custom',${tq('Custom: you set each place')},'all');
-      field(g3,${tq('The pot goes to')},sp);sp.onchange=prizes;var pz=el('div','prizes');pz.id='cpz';f.appendChild(pz)}
-    add(f,el('h3',null,${tq('All matches')}),el('p','note',${tq('The stages, car and settings for all matches.')}));
-    var ib=el('div');f.appendChild(ib);
-    var bx=el('div','builder');f.appendChild(bx);add(bx,el('div','empty',${tq('Loading…')}));
-    api('/api/catalog').then(function(c){CAT=c;B=eventBuilder(bx,{cat:CAT,state:CS,name:false,window:false,after:function(b){
-      var sb=el('button','btn',${tq('Create the cup')});sb.style.marginTop='22px';sb.onclick=create;b.appendChild(sb);add(b,el('div','msg'));b.lastChild.id='cm'}});B.draw();
-      eventImporter(ib,{mode:'cup',scroll:bx,load:function(ev){B.load(ev.body)}})},
-      function(e){bx.innerHTML='';add(bx,el('div','empty',e.message))})}
+      field(g3,${tq('The pot goes to')},sp);sp.onchange=prizes;var pz=el('div','prizes');pz.id='cpz';f.appendChild(pz)}}
+  function whenCheck(){if(!new Date($('cst').value).getTime())return [${tq('Set when the cup starts.')},$('cst')];
+    if(C.credits&&(!/^\\d+$/.test($('cfee').value.trim()||'0')||+$('cfee').value>C.limits.maxFee))return [${tq('The entry fee: a whole number of credits, 0 for free.')},$('cfee')];
+    if(C.credits&&$('csp').value==='custom'){var t=0;document.querySelectorAll('.pzi').forEach(function(x){t+=(+x.value||0)*(+x.dataset.n)});if(t!==100)return F(${tq('Total: {0}%')},t)+' ≠ 100%'}}
   // a custom split: a % for 1st, 2nd, then each of 3rd-4th, 5th-8th... down the bracket (src/cups.js checkSplit)
   var PZ=[60,30,5];
   function prizes(){var p=$('cpz');if(!p)return;p.innerHTML='';if($('csp').value!=='custom')return;
@@ -416,8 +424,7 @@ export function cupsPage(env) {
     function total(){var t=0;p.querySelectorAll('.pzi').forEach(function(x){t+=(+x.value||0)*(+x.dataset.n)});tot.textContent=F(${tq('Total: {0}%')},t);tot.className='tot'+(t===100?'':' bad')}
     total()}
   function create(){var b=this,fee=C.credits?$('cfee').value.trim()||'0':'0';
-    if(!/^\\d+$/.test(fee)){msg('cm',${tq('The entry fee: a whole number of credits, 0 for free.')});return}
-    var st=new Date($('cst').value).getTime();if(!st){msg('cm',${tq('Set when the cup starts.')});return}
+    var st=new Date($('cst').value).getTime();
     var custom=C.credits&&$('csp').value==='custom',pz=[].map.call(document.querySelectorAll('.pzi'),function(x){return x.value.trim()});
     b.disabled=true;
     api('/api/cups',{name:$('cn').value,about:$('ca').value,size:+picked('csz'),fee:+fee,split:C.credits&&!custom?$('csp').value:'all',

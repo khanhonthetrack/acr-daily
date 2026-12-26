@@ -474,6 +474,48 @@ test('the pool: community time trials and what organizers make, their spreadshee
   assert.match((await tt(CARS[0].name)).data.error, /not in the pool now/);
 });
 
+test('a mod in every template there is, by itself: in as it goes up, changed with it, out as it comes off', async () => {
+  // (the user, 26 Dec 2026: "For submitting a mod, all relevant templates should also be updated, make sure. Make super sure")
+  const { call } = setup(), MODES = ['league', 'rally', 'cup', 'custom'], admin = (path, body) => call(path, { admin: true, body });
+  // the files as they are downloaded, no sign-in, never from a cache
+  const lists = async (mode) => {
+    const r = await call(`/api/events/template.xlsx?for=${mode}`);
+    assert.equal(r.status, 200, mode);
+    const f = await unzip(new Uint8Array(r.data)), text = (n) => new TextDecoder().decode(f[`xl/worksheets/sheet${n}.xml`]);
+    // (what each drop-down reaches: Lists!$A$2:$A$n)
+    const to = (col) => +new RegExp(`Lists!\\$${col}\\$2:\\$${col}\\$(\\d+)`).exec(text(1))[1];
+    const cell = (col, row) => (new RegExp(`<c r="${col}${row}"[^>]*>.*?<t[^>]*>([^<]*)</t>`).exec(text(3)) || [])[1];
+    const all = (col) => Array.from({ length: to(col) - 1 }, (_, i) => cell(col, i + 2));
+    return { stages: all('A'), cars: all('F'), guide: text(2) };
+  };
+  const has = async (stages, car, why) => { for (const m of MODES) {
+    const x = await lists(m);
+    assert.deepEqual([x.stages.filter((s) => /^Scotland/.test(s)), x.cars.includes(CAR.title), x.guide.includes(`Cars made by drivers (${CAR.title})`), x.guide.includes('Community tracks (Scotland)')], [stages, car, car, stages.length > 0], `${m}: ${why}`);
+  } };
+  const t = (await call('/api/mods', { me: 1, body: TRACK })).data.id, c = (await call('/api/mods', { me: 2, body: CAR })).data.id;
+  await has([], false, 'sent only');
+  await driveAll(call, t, TRACK, 1); await driveAll(call, c, CAR, 2);
+  await has([], false, 'driven, not looked at yet');
+  await up(call, t); await up(call, c);
+  await has(['Scotland: Hill Road', 'Scotland: Hill Road Reverse'], true, 'up');
+  // a sheet with both comes in, in every mode, and the form's own catalogue has them too
+  const H = { league: ['Event', 'Opens', 'Closes'], rally: ['Event', 'Opens', 'Closes'], cup: [], custom: ['Event', 'Starts'] };
+  const V = { Event: 'Hill Night', Opens: '2030-01-01 18:00', Closes: '2030-01-03 18:00', Starts: '2030-01-01 18:00' };
+  const cat = (await call('/api/catalog')).data;
+  const sheet = (m) => importEvents([[...H[m], 'Car', 'Stage', 'Time'], [...H[m].map((h) => V[h]), CAR.title, 'Scotland: Hill Road', '10:00']], cat, { mode: m, tz: 'UTC', now: Date.UTC(2029, 11, 30) });
+  for (const m of MODES) { const g = sheet(m); assert.deepEqual([g.errors, g.events.map((e) => [e.body.car, e.body.stages[0].track])], [[], [[CAR.title, 'GB Hill Road']]], m); }
+  // an event copied out as a sheet names them as the lists do
+  assert.match(new TextDecoder().decode((await unzip(templateXlsx(cat, 'rally', { now: Date.now() })))['xl/worksheets/sheet3.xml']), /Scotland: Hill Road Reverse/);
+  // its sender changes a name: the templates say the new one once it is let through; off the site: gone from all of them
+  await call(`/api/mods/${t}`, { me: 1, body: { ...TRACK, stages: [TRACK.stages[0], { stageId: ID2, name: 'Hill Road Downhill' }] } });
+  await admin(`/api/admin/mods/${t}`, { action: 'publish' });
+  await has(['Scotland: Hill Road', 'Scotland: Hill Road Downhill'], true, 'a stage renamed');
+  await admin(`/api/admin/mods/${c}`, { action: 'set', events: false });
+  await has(['Scotland: Hill Road', 'Scotland: Hill Road Downhill'], false, 'the car out of the pool');
+  await admin(`/api/admin/mods/${t}`, { action: 'hide', note: 'x' });
+  await has([], false, 'off the site');
+});
+
 test('a line with few points, its shape kept', () => {
   const p = road(), t = thinLine(p);
   assert.ok(t.length <= 40 && t.length > 8, String(t.length));

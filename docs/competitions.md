@@ -90,6 +90,13 @@ rally) or imported from a spreadsheet.
   everything. For championships' events and rallies; not live ones, and not together with live splits.
 - **Copy as the next round** fills the builder with the event, numbered and dated as the round after it.
 
+### The form, step by step
+
+Every form that makes an event is a few small steps with Back and Next, like the mods' (`server/src/steps.js`): a rally, a championship's event, a custom
+event, a 1V1, a cup, a team 1V1 and a team cup. They share the builder (`leaguepages.js` `eventBuilder`): name and dates, stages, car, rules, results; each
+page adds its own steps before or after those. A step says what is missing when Next is pressed. The last one is a look at all of it, with an Edit beside each
+part. Editing an event, copying one and loading one from a spreadsheet start at that last look. An event drivers have started stays one short page.
+
 ### From a spreadsheet
 
 Events can be written in Excel or a CSV file instead of the builder, for championships (a whole season in one file),

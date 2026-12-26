@@ -16,19 +16,10 @@ import { cardJs, MODS_CSS } from './modcard.js';
 import { HOST, hosting } from './modhost.js';
 
 const CSS = `<style>${MODS_CSS}
-.wz{max-width:760px;margin:0 auto}
+.wz{max-width:760px;margin:0 auto;--sc:var(--mods)}   /* (.stp, .nv, .ln: src/steps.js, in every page's style) */
 .wz .bk{display:inline-block;margin:22px 0 10px;color:var(--fg2);font-size:14px;text-decoration:none}.wz .bk:hover{color:var(--fg)}
 .wz h1{margin:0;font:800 46px/1 'Barlow Condensed',sans-serif;letter-spacing:.01em;text-transform:uppercase}
 .wz .sub{margin:8px 0 0;color:var(--fg2);font-size:16px;line-height:1.5}
-/* where you are: a piece of road for each step, driven up to here */
-.stp{display:flex;gap:6px;margin:24px 0 14px;padding:0;list-style:none}
-.stp li{flex:1;min-width:0}
-.stp button{display:block;width:100%;padding:0;border:0;background:none;text-align:left;color:var(--fg3);font:600 13px/1.2 Barlow,sans-serif;cursor:pointer}
-.stp button:before{content:'';display:block;height:4px;margin-bottom:8px;background:var(--line2)}
-.stp .was button{color:var(--fg2)}.stp .was button:before{background:var(--mods)}
-.stp .on button{color:var(--fg)}.stp .on button:before{background:var(--mods)}
-.stp button[disabled]{cursor:default}.stp button:not([disabled]):hover{color:var(--fg)}
-@media(max-width:560px){.stp span{display:none}.stp .on span{display:block;white-space:nowrap}}
 .wz .box{border:1px solid var(--line);background:var(--panel);padding:28px}
 .wz .box h2{display:block;margin:0;font:800 30px/1.05 'Barlow Condensed',sans-serif;letter-spacing:.02em;text-transform:uppercase}.wz .box h2:before{display:none}
 .wz .box h2+p{margin:8px 0 0;color:var(--fg2);font-size:15px;line-height:1.5}
@@ -47,10 +38,8 @@ const CSS = `<style>${MODS_CSS}
 .dz .btn{pointer-events:none}
 .dz.pic{width:480px;max-width:100%;aspect-ratio:16/9;min-height:0;padding:0;overflow:hidden;box-sizing:border-box}.dz.has{border-style:solid;border-color:var(--line2)}.dz.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 /* the file picked, a step looked back at: a line with its button at the end */
-.ln{display:flex;align-items:center;gap:16px;margin:0;padding:14px 0;border-top:1px solid var(--line)}.ln:last-child{border-bottom:1px solid var(--line)}
-.ln>div{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px;line-height:1.45}.ln small{display:block;color:var(--fg3);font-size:13px;line-height:1.4}
 .got{margin:22px 0 0;padding:16px 18px;border:1px solid var(--line2)}
-.ln .btn,.got .btn{flex:none}
+.got .btn{flex:none}
 .pb{height:6px;margin-top:12px;background:var(--line2)}.pb i{display:block;height:100%;width:0;background:var(--mods);transition:width .2s}
 .warn{margin:12px 0 0;color:var(--slow);font-size:14px;line-height:1.45}
 /* one of two: the whole box is the button */
@@ -72,9 +61,6 @@ const CSS = `<style>${MODS_CSS}
 .wz .ck{display:flex;gap:11px;align-items:flex-start;margin:20px 0 0;color:var(--fg);font-size:15px;line-height:1.45;cursor:pointer}
 .wz .ck input{flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:var(--mods)}.wz .ck span{all:unset}
 .wz .er{min-height:20px;margin:18px 0 0;color:var(--bad);font-size:14px;line-height:1.4}
-/* Back and Next: always here, always as wide */
-.nv{display:flex;justify-content:space-between;gap:12px;margin:10px 0 0;padding:20px 0 0;border-top:1px solid var(--line)}
-.nv .btn{min-width:150px;height:46px;padding:0 20px;text-align:center;font-size:15px;line-height:44px}
 .look{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:26px;margin:22px 0 0;align-items:start}
 .look .md .foot,.look .md .zm{display:none}.look .md{padding-bottom:16px}
 .nx{margin:22px 0 0;padding:0;list-style:none;counter-reset:n}
@@ -84,7 +70,7 @@ const CSS = `<style>${MODS_CSS}
 .wz details{margin:20px 0 0}.wz summary{color:var(--fg2);font-size:14px;cursor:pointer}.wz summary:hover{color:var(--fg)}
 /* (the coffee button would lie on Next) */
 @media(max-width:900px){#bmc-wbtn{display:none!important}}
-@media(max-width:620px){.wz .box{padding:20px 16px}.wz section{min-height:0}.pk,.look{grid-template-columns:minmax(0,1fr)}.wz .g .f,.wz .g .f.w3,.wz .g .f.w4{grid-column:1/-1}.wz .g .f.h{grid-column:span 3}.wz h1{font-size:38px}.nv .btn,.wz .end .btn{flex:1;min-width:0}.look .md{max-width:360px}.ids .sg .two{grid-template-columns:1fr}}
+@media(max-width:620px){.wz .box{padding:20px 16px}.wz section{min-height:0}.pk,.look{grid-template-columns:minmax(0,1fr)}.wz .g .f,.wz .g .f.w3,.wz .g .f.w4{grid-column:1/-1}.wz .g .f.h{grid-column:span 3}.wz h1{font-size:38px}.wz .end .btn{flex:1;min-width:0}.look .md{max-width:360px}.ids .sg .two{grid-template-columns:1fr}}
 </style>`;
 
 export function modSendPage(env) {
