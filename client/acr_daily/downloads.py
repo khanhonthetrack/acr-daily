@@ -891,6 +891,17 @@ class DownloadsPage:
         if b is not None and b.winfo_exists():
             b.configure(text=(' ' if b.image else '') + launcher_name(frac) + ('  \u2197' if frac is None else ''))
 
+    def launcher_button(self, where):
+        """The button that opens ACR Launcher (or gets it), with its logo: TRACKS, CARS and MY MODS."""
+        from .launcher import launcher_logo
+        b = self.launcher_b = self.L._button(where, '', lambda: self.app.launcher_open(), size=10)
+        b.image = launcher_logo(b, 16)
+        if b.image:
+            b.configure(image=b.image, compound='left')
+        getting = getattr(self.app, '_launcher_getting', None)
+        self.launcher_progress(getting['frac'] if getting else None)
+        return b
+
     # ---- a tab
     def show(self, tab):
         self.tab = self.L._dl_tab = tab
@@ -903,7 +914,7 @@ class DownloadsPage:
         note = {'comm': _('The voices of WATCH and TV. Download the languages you want, then USE one.'),
                 'lic': _('The stages of the licence tests, made on your PC from your own game. The game doesn\'t need to run for this.')}.get(tab, '')
         self.every = None
-        self.pane = self.zone = self.tbar = None
+        self.pane = self.tbar = None
         if tab == 'setups':                                  # (car setups: picked, not downloaded; setupsui.py)
             from .setupsui import SetupsPane
             for w in self.area.inner.winfo_children():
@@ -919,20 +930,11 @@ class DownloadsPage:
         else:
             one = tk.Frame(self.head, bg=BG)
             one.pack(fill='x')
-            if tab in ITEM_TABS:                             # (a mod's file, one of your own shared, ACR Launcher: one line, all as high)
-                b = self.launcher_b = self.L._button(one, '', lambda: self.app.launcher_open(), size=10)
-                from .launcher import launcher_logo
-                b.image = launcher_logo(b, 16)               # (its logo)
-                if b.image:
-                    b.configure(image=b.image, compound='left')
-                getting = getattr(self.app, '_launcher_getting', None)
-                self.launcher_progress(getting['frac'] if getting else None)
-                b.pack(side='right', padx=(8, 0))
-                self.L._button(one, _('SHARE YOUR MOD'), self._share, size=10).pack(side='right', padx=(8, 0))
-                from .modsui import DropZone
-                self.zone = DropZone(self, one, small=True)
+            if tab in ITEM_TABS:                             # (ACR Launcher and one of your own shared: in the line that says how many there are)
                 self.filter = self.L._dl_filter if tab == 'tracks' else self.L._dl_cars
                 self.tbar = trackfilter.TrackBar(self, self.head, self.filter, self._list, self._track_status, self._refilter)
+                self.launcher_button(self.tbar.row).pack(side='right', padx=(8, 0))
+                self.L._button(self.tbar.row, _('SHARE YOUR MOD'), self._share, size=10).pack(side='right', padx=(8, 0))
                 self.every = self.L._button(self.tbar.row, _('INSTALL ALL'), lambda: self._press_all(tab), size=10)
                 tk.Frame(self.tbar.row, bg=BG, width=1, height=self.every.winfo_reqheight()).pack(side='right')   # (as tall without it)
             else:
@@ -947,14 +949,11 @@ class DownloadsPage:
         webbrowser.open(self.app.api.site + '/mods/new')
 
     def pick_mod(self):
-        """A mod's file picked, for who doesn't drop it."""
+        """A mod's files picked, for who doesn't drop them -> their paths."""
         from tkinter import filedialog
         got = filedialog.askopenfilenames(parent=self.app.root, title=_('Pick a mod'), filetypes=[
             (_('Mods'), '*.zip *.7z *.rar *.tcacr *.pak *.ucas *.utoc'), (_('All files'), '*.*')])
-        if got:
-            self.d.mods.add([os.path.normpath(p) for p in got])
-            if self.tab != 'mods':
-                self.show('mods')
+        return [os.path.normpath(p) for p in got or ()]
 
     def _press_all(self, tab):
         for key in self.d.todo(tab, self._only()):           # (what is shown: the filter's)
@@ -1128,13 +1127,8 @@ class DownloadsPage:
             self.pane.draw()
             self._foot()
             return
-        if self.zone is not None:
-            before = self.d.mods.msg, self.d.mods.busy
-            self.zone.draw()
-            if (self.d.mods.msg, self.d.mods.busy) != before:    # (one dropped: how it goes is said in MY MODS)
-                self.show('mods')
-                return
-            self.d.mods.look()
+        if self.tab in ITEM_TABS:
+            self.d.mods.look()                               # (the dots)
         keys, more = self.keys()
         if self.tbar is not None:
             self.tbar.draw(len(keys) + more, len(self._list()))
@@ -1184,7 +1178,7 @@ class DownloadsPage:
             n = len(self.d.todo(self.tab, self._only()))
             self.every.configure(text=_('INSTALL ALL') + '  (%d)' % n)
             if n > 1 and not self.every.winfo_manager():
-                self.every.pack(side='right')
+                self.every.pack(side='right', padx=(8, 0))
             elif n < 2 and self.every.winfo_manager():
                 self.every.pack_forget()
         self._foot()
@@ -1256,6 +1250,7 @@ class DownloadsPage:
                 r['stars'].said.configure(wraplength=round(STARS_W * self.k))
         mid = tk.Frame(line, bg=PANEL)
         mid.pack(side='left', fill='x', expand=True, padx=14, pady=8)
+        r['mid'] = mid
         wide = [tk.Label(mid, text=self.d.name(key), bg=PANEL, fg=WHITE, font=(self.cond, 13), anchor='w', justify='left')]
         wide[0].pack(fill='x')
         about = ' '.join(self._about(key).split())
@@ -1427,6 +1422,16 @@ class DownloadsPage:
         r['bar'].still = state == 'queued'
         if r['pic'] is not None and r['key'] is None:
             self._picture(key, r)
+        # its zip comes from a web page and the app waits for it: a place to drop it, on this row alone
+        waits = key[0] == 'item' and state == 'waiting' and key[1] in getattr(self.app, '_community_paging', ())
+        if waits and r.get('zone') is None:
+            from .modsui import DropZone
+            r['zone'] = DropZone(self, r['mid'], key[1])
+        elif r.get('zone') is not None:
+            if waits:
+                r['zone'].draw()
+            else:
+                r.pop('zone').l.destroy()
 
     def _picture(self, key, r):
         w, h = r.get('size') or (round(THUMB[0] * self.k), round(THUMB[1] * self.k))

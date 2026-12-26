@@ -1422,7 +1422,7 @@ class CommunityUI:
             return _('Found %s, but ACR Daily needs %s. Is there a newer version on its page? Tell us: acrdaily.com/report') % (
                 name, man['zip'].get('name') or it.get('name', it['id']))
         if late:
-            return _('%s not found in your downloads yet. Have the file? Drop it on the box above the list, or click the box to pick it.') % (
+            return _('%s not found in your downloads yet. Have the file? Drop it on its box in DOWNLOADS, or click the box to pick it.') % (
                 it.get('name', it['id']))
         return None
 

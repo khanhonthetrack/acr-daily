@@ -83,6 +83,10 @@ files dropped there (or picked) go into `~mods` with the game closed (`addmod.py
 in an archive is run, a file already there is never written over, and `~mods\ACRDaily-added.json` lists them so ✕ takes out
 exactly that. The zip of a track in the catalogue goes in as that track, wherever it was downloaded to.
 
+That is all ours does with mods in general: managing them (switching off, order, profiles) is ACR Launcher's, and MY MODS says so and opens
+it. TRACKS and CARS have no box of their own; a track or car whose zip comes from a web page has one on its row while the app waits
+for that file, and takes only that file.
+
 Each mod there, and each track and car the app put in, has a dot (`modhealth.py`): red for files missing, empty or damaged, or a
 stage list the game's version can't read; yellow for one that is hidden, clashes with another or names parts that aren't
 there; green otherwise. PROBLEM REPORT (`problemfile.py`) saves a .zip with the mods, their dots and the logs; the player's
