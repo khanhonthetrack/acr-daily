@@ -61,6 +61,29 @@ export function maskStage(s, v) {
   return out;
 }
 
+// ---- a rally's results up to the driver's own last stage (NemethR on Discord, 26 Dec 2026: "only see the stage times of the stage you
+// completed already, and see the overall times after that stage"): whoever is in the middle of a championship's or a rally's event sees it
+// as it stood after the stages they have done. leaguesapi.js upToOf says for whom.
+
+/** An event's entries, times and penalties (leaguesapi resultsOf) as they were after its first k stages: who went on, or retired later,
+ *  is still running there. */
+export function upTo(res, k) {
+  return {
+    entries: res.entries.map((e) => (e.done < k ? e
+      : { ...e, status: 'running', reason: null, done: k, on_stage: null, superrally: e.superrally != null && e.superrally < k ? e.superrally : null })),
+    times: res.times.filter((t) => t.stage_no < k),
+    penalties: res.penalties.filter((p) => p.stage_no == null || p.stage_no < k),
+  };
+}
+
+/** Those standings' rows with the places after stage k (0-based, the next one): everyone who has done as many, by total. The others after them. */
+export function placesUpTo(rows, k) {
+  const on = rows.filter((r) => r.status === 'running' && r.done >= k && r.driven && r.totalMs != null)
+    .sort((a, b) => b.driven - a.driven || a.totalMs - b.totalMs);
+  on.forEach((r, i) => { const p = on[i - 1]; r.rank = p && p.driven === r.driven && p.totalMs === r.totalMs ? p.rank : i + 1; });
+  return on.concat(rows.filter((r) => !on.includes(r)));
+}
+
 const ORDER = { finished: 0, running: 1, dnf: 2, dsq: 3 };
 
 /** Standings rows (eventStandings) without the results: everyone's status and how many stages they have driven, by

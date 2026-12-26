@@ -240,7 +240,8 @@ points ×1.5 (90 for the win, 33 for P10, 2 for P30; the Power Stage 15-14-12-11
 Every career event (the championships' rallies, the side events) is in the game's **Hardcore Mode
 with no respawn** (`CAREER_RULES`; the user, 7 Dec 2026): damage, wear, failures and penalties locked at Realistic, and
 a car that can't go on is retired (a DNF, below). Each tier's last stage is its **Power Stage**. The stages and their weather
-are hidden until a driver's DRIVE; the results show as they come in.
+are hidden until a driver's DRIVE; the results show as they come in, to a driver in the middle of it up to their own last stage
+([competitions.md](competitions.md), "Results up to your own stage").
 
 ### Shakedown
 

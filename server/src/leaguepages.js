@@ -1237,6 +1237,8 @@ export function eventPage(id, env, meta = {}) {
     // times hidden: the standings list who has driven which stage (✓), by name; when the times show, said over them
     var masked=!!(e.hidden&&e.hidden.times&&e.standings.length&&e.standings.every(function(r){return r.rank==null}));
     $('stnote').hidden=!masked;$('stnote').textContent=masked?${tq('The times are hidden until it ends: until then this lists who has driven which stage.')}+' '+revealWhen(e):'';
+    // (in the middle of it: the results up to the viewer's own last stage, hidden.js upTo)
+    if(!masked&&e.upTo!=null){$('stnote').hidden=false;$('stnote').textContent=${tq("Your results go up to the last stage you've finished. The later stages show as you drive on.")}}
     // overall, or within a class (a multi-class event) or a division
     var G=e.groups||[],g=G.filter(function(x){return x.kind+':'+x.name===GSEL})[0],rows=g?g.standings:e.standings,gt=$('gtabs');gt.innerHTML='';
     if(G.length){var tb=el('div','tabs sub');[{kind:'',name:${tq('Overall')}}].concat(G).forEach(function(x){var k=x.kind?x.kind+':'+x.name:'';

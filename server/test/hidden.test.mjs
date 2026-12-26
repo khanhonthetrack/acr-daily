@@ -322,3 +322,40 @@ test('the pages: the live maps on an event\'s, a championship\'s and a cup\'s pa
   const lab = labMapPage();
   assert.ok(lab.includes("'/api/cups/'+CUP+'/live'") && lab.includes("QS.get('ss')"));
 });
+
+test('in the middle of a rally: its results as they stood after my last stage, all of them once I am done', async () => {
+  const { env, db, id } = world(null);
+  const DEE = sid(4);
+  db.prepare("INSERT INTO players (steam_id, name, created) VALUES (?, 'Dee', 0)").run(DEE);
+  // Ann (250 s, 150 s) has finished, Dee was faster on SS1 and retired on SS2, Ben has done SS1
+  const entry = (s, status, done, reason) => db.prepare(`INSERT INTO league_entries (event_id, steam_id, car, status, done, on_stage, total_ms, reason, started, updated)
+    VALUES (?, ?, 'Ford Fiesta Rally2', ?, ?, NULL, 0, ?, 0, 0)`).run(id, s, status, done, reason);
+  const time = (s, no, ms) => db.prepare('INSERT INTO league_stage_times (event_id, steam_id, stage_no, time_ms, penalty_ms, splits, started, created) VALUES (?, ?, ?, ?, 0, NULL, 0, 0)').run(id, s, no, ms);
+  entry(DEE, 'dnf', 1, 'rolled'); time(DEE, 0, 240000);
+  entry(BEN, 'running', 0, null);
+  db.prepare(`INSERT INTO league_penalties (event_id, steam_id, stage_no, ms, reason, by, created) VALUES (?, ?, 1, 5000, 'cut', ?, 0)`).run(id, ANN, ANN);
+  const see = async (me, o) => (await call(env, `/api/events/${id}`, me, o)).body;
+  const table = (b) => b.standings.map((r) => [r.name, r.rank || null, r.status, r.totalMs, r.stages.map((x) => x && x.totalMs)]);
+  let b = await see(BEN);
+  assert.equal(b.upTo, 0);
+  assert.ok(b.standings.length === 3 && b.standings.every((r) => r.status === 'running' && !r.rank && r.stages.every((x) => x === null)), 'started, nothing driven: no times');
+  time(BEN, 0, 260000);
+  db.prepare('UPDATE league_entries SET done = 1 WHERE steam_id = ?').run(BEN);
+  b = await see(BEN);
+  assert.deepEqual(table(b), [['Dee', 1, 'running', 240000, [240000, null]], ['Ann', 2, 'running', 250000, [250000, null]], ['Ben', 3, 'running', 260000, [260000, null]]]);
+  assert.deepEqual([b.upTo, b.decisions, b.stageResults[1], b.standings.map((r) => r.liveGapMs)], [1, [], [], [0, 10000, 20000]]);
+  assert.doesNotMatch(JSON.stringify(b), /rolled|150000|400000|405000/, 'nothing of SS2 anywhere');
+  const live = async (me) => (await call(env, `/api/events/${id}/live`, me)).body.drivers.map((d) => d.totalMs);
+  assert.deepEqual([await live(BEN), await live(CID)], [[null], [400000]]);
+  // everyone else sees it all: who isn't in it, signed out, its owner, who has retired
+  for (const who of [CID, null, ANN, DEE]) assert.deepEqual([(await see(who)).upTo, (await see(who)).standings[0].totalMs], [undefined, 405000], String(who));
+  // its organizer wants the others' times on the stage (live splits): all of it; so too once it is over
+  db.prepare("UPDATE league_events SET rules = '{\"splits\":true}' WHERE id = ?").run(id);
+  assert.equal((await see(BEN)).upTo, undefined);
+  db.prepare("UPDATE league_events SET rules = '{}' WHERE id = ?").run(id);
+  assert.equal((await see(BEN, { now: NOW + 3 * 86400000 })).upTo, undefined);
+  time(BEN, 1, 160000);
+  db.prepare("UPDATE league_entries SET done = 2, status = 'finished' WHERE steam_id = ?").run(BEN);
+  b = await see(BEN);
+  assert.deepEqual([b.upTo, table(b)[0]], [undefined, ['Ann', 1, 'finished', 405000, [250000, 155000]]]);
+});

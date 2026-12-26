@@ -82,6 +82,10 @@ rally) or imported from a spreadsheet.
   results) can each be hidden until the event ends. All three are hidden by default. Location, cars, rules and number
   of stages stay visible. A driver sees the set-up once they press DRIVE. The organizers always see everything. The
   event's live map is drawn only for those who can see the stages (`server/src/hidden.js`).
+- **Results up to your own stage.** Whoever is in the middle of a championship's event or a rally sees its results as they stood after the
+  last stage they finished: those stages' times, and the places and gaps after them (`hidden.js` `upTo`, `leaguesapi.js` `upToOf`). A
+  later retirement doesn't show yet either. All of it shows once they finish or retire, or the event ends. Everything shows to the
+  organizers, to whoever isn't driving in it, in live rallies, and where live splits are on.
 - **Copy as the next round** fills the builder with the event, numbered and dated as the round after it.
 
 ### From a spreadsheet
