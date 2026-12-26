@@ -4907,7 +4907,7 @@ export default {
   "ACR Daily no longer switches off your other UE4SS mods. Any it had switched off need switching on once more.": "ACR Daily 不再关闭你的其他 UE4SS 模组。之前已被关闭的需要重新开启一次。",
   "ACR LAUNCHER opens ACR Launcher, the mod manager. DOWNLOADS lists its library and shows what's in your game: stages and cars from it can be driven here too.": "ACR LAUNCHER 会打开模组管理器 ACR Launcher。“下载”会列出它的模组库，并显示哪些已在你的游戏里：其中的赛段和赛车在这里也能开。",
   "DOWNLOADS › MY MODS: FIND MODS ON THIS PC finds stages and cars that aren't in your game yet, like a zip you never installed. INSTALL puts them in.": "下载 › 我的模组：“查找此电脑上的模组”会找出还不在游戏中的赛段和赛车，例如从未安装过的 zip。点“安装”即可加入。",
-  "ROAD TO PRO: while you drive a rally, its results go up to the last stage you've finished. Organizers can turn this on for their own rallies.": "ROAD TO PRO：拉力赛途中，你能看到截至你最后完成的赛段的成绩。组织者也可以在自己的拉力赛中开启。",
+  "ROAD TO PRO from Season 1: during a rally, its results go up to the last stage you've finished. Organizers can turn this on for their own rallies.": "ROAD TO PRO（第 1 赛季起）：拉力赛途中，你能看到截至你最后完成的赛段的成绩。组织者也可以在自己的拉力赛中开启。",
   "supporters only": "仅限支持者",
   "{0}: only its maker's supporters can get it. Nobody else can drive this event.": "{0}：只有作者的支持者能获取。其他人无法参加这场活动。",
   "Supporters only": "仅限支持者",

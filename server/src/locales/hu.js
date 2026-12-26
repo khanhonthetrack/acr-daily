@@ -4907,7 +4907,7 @@ export default {
   "ACR Daily no longer switches off your other UE4SS mods. Any it had switched off need switching on once more.": "Az ACR Daily többé nem kapcsolja ki a többi UE4SS-mododat. A már kikapcsoltakat egyszer újra be kell kapcsolni.",
   "ACR LAUNCHER opens ACR Launcher, the mod manager. DOWNLOADS lists its library and shows what's in your game: stages and cars from it can be driven here too.": "Az ACR LAUNCHER megnyitja az ACR Launchert, a modkezelőt. A LETÖLTÉSEK mutatja a könyvtárát és azt, mi van a játékodban: a szakaszai és autói itt is vezethetők.",
   "DOWNLOADS › MY MODS: FIND MODS ON THIS PC finds stages and cars that aren't in your game yet, like a zip you never installed. INSTALL puts them in.": "LETÖLTÉSEK › SAJÁT MODOK: a MODOK KERESÉSE EZEN A GÉPEN megtalálja a játékodból még hiányzó szakaszokat és autókat, pl. egy nem telepített zipet. A TELEPÍTÉS beteszi őket.",
-  "ROAD TO PRO: while you drive a rally, its results go up to the last stage you've finished. Organizers can turn this on for their own rallies.": "ROAD TO PRO: rali közben az utolsó befejezett szakaszodig látod az eredményeket. A szervezők a saját raliikon is bekapcsolhatják.",
+  "ROAD TO PRO from Season 1: during a rally, its results go up to the last stage you've finished. Organizers can turn this on for their own rallies.": "ROAD TO PRO az 1. szezontól: rali közben az utolsó befejezett szakaszodig látod az eredményeket. A szervezők a saját raliikon is bekapcsolhatják.",
   "supporters only": "csak támogatóknak",
   "{0}: only its maker's supporters can get it. Nobody else can drive this event.": "{0}: csak a készítője támogatói szerezhetik be. Más nem tud indulni ezen az eseményen.",
   "Supporters only": "Csak támogatóknak",
