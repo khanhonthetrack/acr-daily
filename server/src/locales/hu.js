@@ -209,7 +209,7 @@ export default {
  "{0} new mods a day, and {1} at most that are not up yet: drive the ones you sent, or delete one": "naponta legfeljebb {0} új mod, és egyszerre legfeljebb {1} olyan, ami még nincs fent: vezesd végig a beküldötteket, vagy törölj egyet",
  "made by {0}": "készítette: {0}",
  "Share your own mods, and race on them online": "Oszd meg a saját modjaidat, és versenyezz velük online",
- "Rate every stage, car, livery and setup with 1 to 5 stars: click the stars in DOWNLOADS or on the website. Sort by top rated to find the good ones.": "Adj 1–5 csillagot bármelyik szakasznak, autónak, festésnek és beállításnak: kattints rájuk a LETÖLTÉSEKBEN vagy a weboldalon. Értékelés szerint rendezve megtalálod a legjobbakat.",
+ "Rate every stage, car, livery and setup with 1 to 5 stars: in DOWNLOADS, on the website, or right after you finish a community track. Sort by top rated.": "Adj 1–5 csillagot bármelyik szakasznak, autónak, festésnek és beállításnak: a LETÖLTÉSEKBEN, a weboldalon, vagy rögtön egy közösségi pálya céljában. Értékelés szerint is rendezhető.",
  "DRIVE on a rally with a mod you don't have offers to install it first: its stage, or its car.": "Ha egy raliban olyan mod van, ami nincs meg neked, az INDULÁS felajánlja, hogy előbb telepíti: a szakaszt vagy az autót.",
  "Mods": "Modok",
  "Stages and cars made by the drivers": "A versenyzők által készített szakaszok és autók",

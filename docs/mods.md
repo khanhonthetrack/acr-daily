@@ -198,6 +198,11 @@ SETUPS in the app, on each card of `/mods` and `/liveries`, and on `/setups`. On
 | A livery | `livery_votes` | `POST /api/liveries/:id/vote` |
 | A setup | `setup_votes` | `POST /api/setups/:code/vote {stars}`; an app before 0.2.33 sends `{up}`, which is five stars or none |
 
+**HOW WAS IT?** (`client/acr_daily/howwasit.py`): a driver who finishes a community track, however they started it and with resets too, is shown its five
+stars in the game, once a track: not when they have rated it, said *no thanks*, or made it themselves, and never while driving. In an event it comes once
+the event is over, all its tracks in one window, under the comment when there is one. SETTINGS › Post-race interview has its switch. Which track it was,
+the game's own save says (`app._save_says`).
+
 `GET /api/community` has them all in `ratings`: `{item id: {votes, stars, mine}}`. *Top rated* counts three votes of 3.5 more for each, so that one
 driver's five doesn't come before twenty fours and fives. The votes setups had before there were stars count as fives.
 

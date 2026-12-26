@@ -120,7 +120,9 @@ def interview_panel(a):
                          _('A question, a voice message or a comment about your run. Off: no window to skip.'),
                          switch('interview', on)),
                  setting(_('What to ask'), _('Show only the steps you use. At least one stays on.'),
-                         under=which) if on else None)
+                         under=which) if on else None,
+                 setting(_('Rate the track'), _('Five stars to click after your first finish on a community track.'),
+                         switch('askstars', a.s.get('askStars', True) is not False)) if on else None)
 
 
 def replays_panel(a):
@@ -496,6 +498,12 @@ def click(ig, action, arg):
             a.save_settings()
             if not on:
                 questionnaire.turned_off(a)
+    elif action == 'askstars':                       # (HOW WAS IT?: howwasit.py)
+        from . import howwasit
+        a.s[howwasit.SETTING] = on
+        a.save_settings()
+        if not on:
+            howwasit.put_away(a)
     elif action == 'ask':                            # (which of its three steps)
         from . import questionnaire
         if questionnaire.set_part(a, arg, arg not in questionnaire.parts(a)):
