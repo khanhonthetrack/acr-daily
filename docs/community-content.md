@@ -83,6 +83,12 @@ files dropped there (or picked) go into `~mods` with the game closed (`addmod.py
 in an archive is run, a file already there is never written over, and `~mods\ACRDaily-added.json` lists them so ✕ takes out
 exactly that. The zip of a track in the catalogue goes in as that track, wherever it was downloaded to.
 
+FIND MODS ON THIS PC (`modfind.py`) looks for mods for this game that aren't in it: in Downloads, Desktop, Documents and the browsers'
+own folders (archives too), folders on the PC's drives named after mods or the game, Vortex, another copy of the game, and folders of
+the game it loads nothing from. LOOK IN A FOLDER looks in one the player picks. INSTALL puts a copy in; the player's own files stay.
+Another Unreal game's mod is left out: one of this game's names the folder `acr` in its index. So is what is in the game already, by
+its files' names or its stages or cars. Those switched off in ACR Launcher are named. A .7z or .rar over 3 GB isn't looked into.
+
 That is all ours does with mods in general: managing them (switching off, order, profiles) is ACR Launcher's, and MY MODS says so and opens
 it. TRACKS and CARS have no box of their own; a track or car whose zip comes from a web page has one on its row while the app waits
 for that file, and takes only that file.

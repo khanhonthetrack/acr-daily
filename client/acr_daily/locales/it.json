@@ -4328,5 +4328,17 @@
  "Skip the shakedown of %s?\n\nSS1 is next, whenever you want. You can't come back to the shakedown.": "Saltare lo shakedown di %s?\n\nPoi viene la SS1, quando vuoi. Non potrai tornare allo shakedown.",
  "Skipping the shakedown of %s...": "Shakedown di %s: lo saltiamo...",
  "%s: shakedown done in %s. Its time and damage count for nothing. Next: SS1 %s. Click CONTINUE on the event.": "%s: shakedown fatto in %s. Il tempo e i danni non contano. Prossima: SS1 %s. Premi CONTINUA sull'evento.",
- "Shakedown of %s not skipped: %s": "Shakedown di %s non saltato: %s"
+ "Shakedown of %s not skipped: %s": "Shakedown di %s non saltato: %s",
+ "FIND MODS ON THIS PC": "TROVA LE MOD SU QUESTO PC",
+ "LOOK IN A FOLDER…": "CERCA IN UNA CARTELLA…",
+ "Where to look for mods": "Dove cercare le mod",
+ "in a folder the game loads nothing from": "in una cartella da cui il gioco non carica nulla",
+ "in another copy of the game": "in un'altra copia del gioco",
+ "in Vortex": "in Vortex",
+ "a car": "un'auto",
+ "ON THIS PC, NOT IN YOUR GAME": "SU QUESTO PC, MA NON NEL TUO GIOCO",
+ "IN YOUR GAME": "NEL TUO GIOCO",
+ "Nothing found. Is a mod somewhere else? Use LOOK IN A FOLDER, or drop it in the box above.": "Non è stato trovato nulla. La mod è altrove? Usa CERCA IN UNA CARTELLA o trascinala nel riquadro qui sopra.",
+ "Switched off in ACR Launcher, switch them on there: %s": "Disattivate in ACR Launcher, attivale lì: %s",
+ "Looking in %s": "Ricerca in %s"
 }

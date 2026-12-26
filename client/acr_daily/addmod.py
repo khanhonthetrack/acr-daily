@@ -192,7 +192,8 @@ def add(game, paths, mans=None, names=None, say=None):
     paths = [os.path.abspath(p) for p in paths if os.path.exists(p)]
     if not paths:
         raise AddError(_('Nothing to add.'))
-    inside = os.path.normcase(os.path.abspath(game)) + os.sep
+    # (elsewhere in the game's folder it loads nothing: those may go in, modfind.py)
+    inside = os.path.normcase(os.path.join(os.path.abspath(game), 'acr', 'Content', 'Paks')) + os.sep
     if any((os.path.normcase(p) + os.sep).startswith(inside) for p in paths):
         raise AddError(_("Those files are in the game's folder already."))
     mods = community.mods_dir(game)

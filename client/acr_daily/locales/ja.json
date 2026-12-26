@@ -4270,5 +4270,17 @@
  "Skip the shakedown of %s?\n\nSS1 is next, whenever you want. You can't come back to the shakedown.": "%s のシェイクダウンをスキップしますか？\n\n次は SS1 で、いつでも始められます。シェイクダウンには戻れません。",
  "Skipping the shakedown of %s...": "%s のシェイクダウンをスキップしています...",
  "%s: shakedown done in %s. Its time and damage count for nothing. Next: SS1 %s. Click CONTINUE on the event.": "%s: シェイクダウン完走 %s。タイムもダメージも数えません。次は SS1 %s。イベントで「続ける」を押してください。",
- "Shakedown of %s not skipped: %s": "%s のシェイクダウンをスキップできませんでした: %s"
+ "Shakedown of %s not skipped: %s": "%s のシェイクダウンをスキップできませんでした: %s",
+ "FIND MODS ON THIS PC": "この PC の MOD を探す",
+ "LOOK IN A FOLDER…": "フォルダーを指定して探す…",
+ "Where to look for mods": "MOD を探す場所",
+ "in a folder the game loads nothing from": "ゲームが読み込まないフォルダーの中",
+ "in another copy of the game": "ゲームの別のコピーの中",
+ "in Vortex": "Vortex の中",
+ "a car": "車",
+ "ON THIS PC, NOT IN YOUR GAME": "この PC にあるが、ゲームに入っていないもの",
+ "IN YOUR GAME": "ゲームに入っているもの",
+ "Nothing found. Is a mod somewhere else? Use LOOK IN A FOLDER, or drop it in the box above.": "何も見つかりませんでした。別の場所にありますか？「フォルダーを指定して探す」を使うか、上の枠にドロップしてください。",
+ "Switched off in ACR Launcher, switch them on there: %s": "ACR Launcher でオフになっています。そちらでオンにしてください: %s",
+ "Looking in %s": "%s を探しています"
 }
