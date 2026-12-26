@@ -95,9 +95,17 @@ test('a lost result with respawns: a DNF; the admin may reinstate it case by cas
   assert.deepEqual([code, r.status, r.counted], [200, 'dnf', true]);
   assert.match(r.reason, /only counts without respawns \(1 seen\)/);       // (the app says so)
   const id = r.id;
+  // (its daily taken meanwhile, the run a DNF there: src/rating.js rateLate)
+  db.prepare('INSERT INTO daily_done (date, slot, rated, created) VALUES (?, 1, 1, 1000)').run(today);
+  const res = db.prepare('INSERT INTO daily_results (date, slot, steam_id, place, field, status, total_ms, delta) VALUES (?, 1, ?, ?, 2, ?, ?, ?)');
+  res.run(today, sid(9), 1, 'finished', 350000, 50); res.run(today, me, null, 'dnf', null, -50);
+  db.prepare("INSERT INTO rating_history (steam_id, ref, delta, after, created) VALUES (?, ?, -50, 1450, 1000)").run(me, `daily:${today}/1`);
+  db.prepare('INSERT INTO ratings (steam_id, rating, races, peak, updated) VALUES (?, 1450, 1, 1500, 1000)').run(me);
   [code, r] = await admin(`/api/admin/runs/${id}/reinstate`);
   assert.equal(code, 200, JSON.stringify(r));
   assert.deepEqual([r.totalMs, r.rank, r.credits], [340941, 1, 50]);       // + 10 s for its respawn; the finish bonus
+  const rated = db.prepare('SELECT rating, races FROM ratings WHERE steam_id = ?').get(me);
+  assert.ok(r.rating > 90 && Math.abs(rated.rating - 1450 - r.rating) < 1e-6 && rated.races === 1, JSON.stringify([r.rating, rated]));
   const row = db.prepare('SELECT status, total_ms, flags FROM runs WHERE id = ?').get(id);
   assert.deepEqual([row.status, row.total_ms, JSON.parse(row.flags)], ['finished', 340941, [REINSTATED]]);
   [code] = await admin(`/api/admin/runs/${id}/reinstate`);                  // (once: it is finished now)
