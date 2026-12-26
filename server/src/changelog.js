@@ -75,7 +75,7 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
-    version: '0.2.33', date: '2026-12-28', title: N_("Share your own mods, and race on them online"), photo: 'community',
+    version: '0.2.33', date: '2026-12-26', title: N_("Share your own mods, and race on them online"), photo: 'community',
     changes: [
       NEW(N_("MODS on the website: send in your own stage or car and drive each stage clean once. Once it is checked, everyone has it in DOWNLOADS.")),
       NEW(N_("Rate every stage, car, livery and setup with 1 to 5 stars: click the stars in DOWNLOADS or on the website. Sort by top rated to find the good ones.")),
