@@ -168,7 +168,6 @@ export default {
  "Results while driving": "Eredmények vezetés közben",
  "All of them, as they come in": "Mind, ahogy beérkeznek",
  "Only up to the driver's own last stage": "Csak a versenyző saját utolsó szakaszáig",
- "Drivers see the results up to their own last stage, so stage times are not hidden until the end.": "A versenyzők a saját utolsó szakaszukig látják az eredményeket, ezért a szakaszidők nincsenek a végéig elrejtve.",
  "Results up to your own stage": "Eredmények a saját szakaszodig",
  "Your results go up to the last stage you've finished. The later stages show as you drive on.": "Az eredményeket az utolsó befejezett szakaszodig látod. A későbbiek menet közben jelennek meg.",
  "Published mods are in the pool, for community time trials and your own events. Any other stage in your game joins it with its first clean run.": "A megjelent modok bekerülnek a választékba, a közösségi időfutamokhoz és a saját eseményeidhez. A játékod bármely más szakasza az első tiszta végigvezetéssel kerül be.",

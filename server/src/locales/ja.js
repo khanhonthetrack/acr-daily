@@ -168,7 +168,6 @@ export default {
  "Results while driving": "走行中の結果表示",
  "All of them, as they come in": "届いた結果をすべて表示",
  "Only up to the driver's own last stage": "ドライバー自身の最後のステージまで",
- "Drivers see the results up to their own last stage, so stage times are not hidden until the end.": "ドライバーには自分の最後のステージまでの結果が表示されるため、ステージタイムは終了まで隠されません。",
  "Results up to your own stage": "結果は自分のステージまで",
  "Your results go up to the last stage you've finished. The later stages show as you drive on.": "結果は、あなたが最後に完走したステージの分まで表示されます。その先は、走り進めると表示されます。",
  "Published mods are in the pool, for community time trials and your own events. Any other stage in your game joins it with its first clean run.": "公開された MOD は選択リストに入り、コミュニティタイムトライアルや自分のイベントで使えます。ゲーム内のほかのステージも、最初のクリーンな完走で入ります。",

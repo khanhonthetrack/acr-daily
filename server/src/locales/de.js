@@ -168,7 +168,6 @@ export default {
  "Results while driving": "Ergebnisse während der Fahrt",
  "All of them, as they come in": "Alle, sobald sie eingehen",
  "Only up to the driver's own last stage": "Nur bis zur eigenen letzten Prüfung",
- "Drivers see the results up to their own last stage, so stage times are not hidden until the end.": "Fahrer sehen die Ergebnisse bis zu ihrer eigenen letzten Prüfung, daher werden die Prüfungszeiten nicht bis zum Ende verborgen.",
  "Results up to your own stage": "Ergebnisse bis zur eigenen Prüfung",
  "Your results go up to the last stage you've finished. The later stages show as you drive on.": "Du siehst die Ergebnisse bis zu deiner letzten beendeten Prüfung. Die späteren kommen dazu, wenn du weiterfährst.",
  "Published mods are in the pool, for community time trials and your own events. Any other stage in your game joins it with its first clean run.": "Veröffentlichte Mods sind im Pool, für Community-Zeitfahren und deine eigenen Events. Jede andere Prüfung in deinem Spiel kommt mit der ersten sauberen Fahrt dazu.",

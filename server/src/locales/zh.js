@@ -168,7 +168,6 @@ export default {
  "Results while driving": "比赛途中的成绩",
  "All of them, as they come in": "全部，随到随显示",
  "Only up to the driver's own last stage": "仅显示到车手自己最后完成的赛段",
- "Drivers see the results up to their own last stage, so stage times are not hidden until the end.": "车手能看到截至自己最后完成赛段的成绩，因此赛段成绩不会隐藏到比赛结束。",
  "Results up to your own stage": "成绩显示到自己的赛段",
  "Your results go up to the last stage you've finished. The later stages show as you drive on.": "你能看到截至你最后完成的赛段的成绩。后面的赛段会随着你继续比赛而显示。",
  "Published mods are in the pool, for community time trials and your own events. Any other stage in your game joins it with its first clean run.": "已发布的模组都在可选范围内，社区计时赛和你自己办的赛事都能用。游戏里的其他赛段，只要有人干净跑完一次就会加入。",

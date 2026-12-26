@@ -1515,12 +1515,11 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
   function hiding(b,showOnly){add(b,el('h3',null,${tq('Hidden until it ends')}));
     add(b,el('p','note',${tq('Kept from the drivers so nobody practises it beforehand. Each driver sees the set-up when they press DRIVE in the app; you see everything.')}));
     var g=el('div','classes');[['stages',${tq('Stage names (and their lengths and maps)')}],['weather',${tq('Weather')}],['times',${tq("Stage times: the start time of day, and the drivers' results")}]].forEach(function(x){
-      var l=el('label','sp'),cb=el('input');cb.type='checkbox';cb.checked=!!S.hide[x[0]];cb.onchange=function(){S.hide[x[0]]=this.checked};
+      var l=el('label','sp'),cb=el('input');cb.type='checkbox';cb.checked=!!S.hide[x[0]];cb.onchange=function(){S.hide[x[0]]=this.checked;if(x[0]==='times'&&S.rules&&!showOnly){delete S.rules.ownStages;draw()}};
       if(showOnly&&!cb.checked)cb.disabled=true;   // (started: it can show more, not hide more)
-      if(x[0]==='times'&&S.rules&&(S.rules.splits||S.rules.ownStages)){cb.checked=false;cb.disabled=true}   // (live splits show the times)
+      if(x[0]==='times'&&S.rules&&S.rules.splits){cb.checked=false;cb.disabled=true}   // (live splits show the times)
       add(l,cb,x[1]);g.appendChild(l)});
     if(S.rules&&S.rules.splits)add(b,el('p','note',${tq('Live splits are on, so stage times are not hidden.')}));
-    else if(S.rules&&S.rules.ownStages)add(b,el('p','note',${tq('Drivers see the results up to their own last stage, so stage times are not hidden until the end.')}));
     b.appendChild(g)}
   function sel(label,key,values,names){var l=el('label');add(l,el('span',null,label));var s=el('select');var cur=S.rules[key]!=null?String(S.rules[key]):String(values[0]);values.forEach(function(v,i){opt(s,v,names?names[i]:LEVELS[v]||v,cur)});
     s.onchange=function(){S.rules[key]=this.value==='true'?true:this.value==='false'?false:this.value;draw()};l.appendChild(s);return l}
@@ -1538,8 +1537,12 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     // others' times, so the stage times are not hidden then (src/leagues.js checkEvent)
     g.appendChild(sel(${tq('Live splits')},'splits',['false','true'],[${tq('Off')},${tq('On: each driver sees where they stand at every split')}]));
     // (a championship's event or a rally: the results up to each driver's own last stage, src/hidden.js upTo; not with live splits)
-    if(o.shakedown&&!S.rules.splits)g.appendChild(sel(${tq('Results while driving')},'ownStages',['false','true'],[${tq('All of them, as they come in')},${tq("Only up to the driver's own last stage")}]));
+    // or hidden until it ends: the same as "Stage times" ticked below (hide.times), the two always say the same
+    if(S.rules.splits)delete S.rules.ownStages;
     if((S.rules.splits||S.rules.ownStages)&&S.hide)S.hide.times=false;
+    if(o.shakedown&&!S.rules.splits&&S.hide){var ol=el('label');add(ol,el('span',null,${tq('Results while driving')}));var os=el('select'),now=S.rules.ownStages?'own':S.hide.times?'end':'all';
+      opt(os,'all',${tq('All of them, as they come in')},now);opt(os,'own',${tq("Only up to the driver's own last stage")},now);opt(os,'end',${tq('Hidden until it ends')},now);
+      os.onchange=function(){if(this.value==='own')S.rules.ownStages=true;else delete S.rules.ownStages;S.hide.times=this.value==='end';draw()};ol.appendChild(os);g.appendChild(ol)}
     var rl=el('label');add(rl,el('span',null,${tq('A retirement (DNF)')}));var rs=el('select');
     [0,1,2,5,10,15,30].forEach(function(m){opt(rs,String(m),m?F(${tq('Stays in: slowest time + {0} min per stage missed')},m):${tq('Out of the event')},String(S.rules.retire||0))});
     rs.onchange=function(){var m=+this.value;if(m)S.rules.retire=m;else delete S.rules.retire};rl.appendChild(rs);g.appendChild(rl);

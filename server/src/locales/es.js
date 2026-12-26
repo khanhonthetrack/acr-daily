@@ -168,7 +168,6 @@ export default {
  "Results while driving": "Resultados mientras se corre",
  "All of them, as they come in": "Todos, según van llegando",
  "Only up to the driver's own last stage": "Solo hasta el último tramo del propio piloto",
- "Drivers see the results up to their own last stage, so stage times are not hidden until the end.": "Los pilotos ven los resultados hasta su último tramo, así que los tiempos de los tramos no se ocultan hasta el final.",
  "Results up to your own stage": "Resultados hasta tu propio tramo",
  "Your results go up to the last stage you've finished. The later stages show as you drive on.": "Ves los resultados hasta el último tramo que has terminado. Los siguientes aparecen según avanzas.",
  "Published mods are in the pool, for community time trials and your own events. Any other stage in your game joins it with its first clean run.": "Los mods publicados están en la selección, para las contrarreloj de la comunidad y tus propios eventos. Cualquier otro tramo de tu juego entra con su primera pasada limpia.",
