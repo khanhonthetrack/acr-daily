@@ -7,7 +7,8 @@ game share their memory, files and windows as on Windows; four things are differ
 - the game mod: Wine is told to load the game folder's own dwmapi.dll before its own (let_mod_load), what Linux players
   otherwise write in the game's launch options (WINEDLLOVERRIDES="dwmapi=n,b" %command%);
 - PLAY: Proton starts a game only once nothing runs in its prefix any more. With the app open, the game would wait for
-  good: the app asks Steam for the game, then closes (play);
+  good: the app asks Steam for the game, then closes (play). ACR Launcher in the prefix holds the game up the same way: the
+  player is told to close it, and the app closes after it;
 - so the game's mod opens the app with the game (START_FILE, appui.lua), and an app opened so closes with the game (Steam
   shows the game as running until then): with_game.
 
@@ -20,7 +21,8 @@ import subprocess
 import sys
 import time
 
-from . import settings
+from . import acrlauncher, settings
+from .i18n import _
 
 FLAG = '--with-game'                 # the app opened by the game's mod
 START_FILE = 'proton-start.txt'      # the app's exe, for the mod to open (only ever written on Linux)
@@ -187,6 +189,7 @@ class Session:
         self.seen = None                 # when the game was last seen running
         self.since = time.monotonic()
         self.leaving = False
+        self.told = False                # ... to close ACR Launcher
 
     def start(self):
         let_mod_load()
@@ -251,6 +254,14 @@ class Session:
                 left[0] -= 1
                 self.app.root.after(1000, go)
                 return
+            if ms and acrlauncher.running():                       # (PLAY: Steam's start waits for it too)
+                if not self.told:
+                    self.told = True
+                    from tkinter import messagebox
+                    messagebox.showinfo('ACR Daily', _('Close ACR Launcher too: on Linux the game starts only once it is closed.'))
+                self.app.root.after(1000, go)
+                return
+            self.told = False
             try:
                 self.app.quit(ask=False)
             except Exception:

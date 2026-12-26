@@ -127,6 +127,10 @@ class Page(unittest.TestCase):
         self.assertIsNone(setups.picked(car, stage))
         setupsui.click(ig, 'setfile', 'abcd2345ef')
         self.assertEqual(len(setups.files(self.d)), 1)
+        with mock.patch.object(setupsui.acrlauncher, 'open_it') as opened:
+            setupsui.click(ig, 'setedit', 'abcd2345ef')
+        opened.assert_called_once_with()
+        self.assertIn(os.path.join(self.d, 'ACR Launcher', 'Loutraki-safe-abcd2345ef.acrsetup'), setupsui._mem(ig)['msg'])
 
     def test_share_my_setup_named_by_the_driver(self):
         ig = FakeIg()

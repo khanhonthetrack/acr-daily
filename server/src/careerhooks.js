@@ -12,6 +12,7 @@ import { carByName, CARS } from './cars.js';
 import { CARD_WORTH, CAREER, carTier, champOf, ECON, isFinale, patchUp, PRESEASON, recoveryOf, rentPrice, repairTier, seasonAt, serviceRate } from './careerdata.js';
 import { beforeStart } from './careersponsor.js';
 import { lendStmts, preseasonCarOf } from './careerpreseason.js';
+import { shakedownOf, ssName } from './leagues.js';
 import { leftOf, onceStmt, perksOf, useStmts, withCards } from './careerperks.js';
 
 export const epochOf = (env) => (env && Number(env.CAREER_EPOCH)) || CAREER.epoch;
@@ -112,6 +113,27 @@ async function careerCase(env, ev, sid) {
   return { d, round, car: await eventCarOf(env, d, round, ev) };
 }
 
+/** Why this driver can't start a championship rally or side event in this car, or null. c: careerCase's; car: cars.js's. */
+function refusalOf({ d, round, car: mine }, ev, car) {
+  if (round.champ !== d.champ) return `you race in the ${(champOf(d.champ) || {}).name || d.champ} now, not in this championship`;
+  if (!mine || !car || mine.car !== car.id) {
+    return mine ? `a career event is driven in your career car: the ${carName(mine.car)}` : noCarWhy(round, ev);
+  }
+  return null;
+}
+const NO_CAREER = 'career rallies are for career drivers: open the CAREER page once';
+
+/** The shakedown of a career round starting, or skipped (the user, 26 Dec 2026: "The shakedown is free ... no damage
+ *  carries"): the checks alone. Nothing is made, paid or kept (no result row: careerStage, careerWreck, careerDnf and the
+ *  settlement leave it alone, the car can still be changed or repaired); the career's start is SS1's (careerStart).
+ *  -> as careerStart's. */
+export async function careerShakedown(env, ev, sid, car) {
+  const c = await careerCase(env, ev, sid);
+  if (!c) return null;
+  const why = c.d ? refusalOf(c, ev, car) : NO_CAREER;
+  return why ? { refuse: why } : { ok: true };
+}
+
 /** SS1 of a career round (or a side event) starting: the checks, the round's goals (and a sponsor, if none was picked:
  *  src/careersponsor.js), the free patch-up of a car its driver can't pay for. -> null (not a career event: nothing to
  *  do), {refuse: why} (no start), {ok: true} (its result row made). car: cars.js's. */
@@ -119,7 +141,7 @@ export async function careerStart(env, ev, sid, car, now) {
   const c = await careerCase(env, ev, sid);
   if (!c) return null;
   const { d, round } = c;
-  if (!d) return { refuse: 'career rallies are for career drivers: open the CAREER page once' };
+  if (!d) return { refuse: NO_CAREER };
   if (round.kind === 'preseason') {                    // (every career driver, in the car lent for it: src/careerpreseason.js)
     if (!car || car.id !== PRESEASON.car) return { refuse: `the ${PRESEASON.name} is driven in the ${carName(PRESEASON.car)} the career lends you` };
     if (await env.DB.prepare('SELECT 1 AS x FROM career_results WHERE event_id = ? AND steam_id = ?').bind(ev.id, sid).first()) return { ok: true };
@@ -127,12 +149,8 @@ export async function careerStart(env, ev, sid, car, now) {
       newsStmt(env, sid, 'garage', `The career lent you a ${carName(PRESEASON.car)} for the ${PRESEASON.name}: repairs are free`, now)]);
     return { ok: true };
   }
-  if (round.champ !== d.champ) {
-    return { refuse: `you race in the ${(champOf(d.champ) || {}).name || d.champ} now, not in this championship` };
-  }
-  if (!c.car || !car || c.car.car !== car.id) {
-    return { refuse: c.car ? `a career event is driven in your career car: the ${carName(c.car.car)}` : noCarWhy(round, ev) };
-  }
+  const why = refusalOf(c, ev, car);
+  if (why) return { refuse: why };
   const begun = await env.DB.prepare('SELECT 1 AS x FROM career_results WHERE event_id = ? AND steam_id = ?').bind(ev.id, sid).first();
   const perks = begun ? [] : await perksOf(env, sid), rent = begun ? 0 : startCost(round, c.car);
   const free = rent > 0 && leftOf(perks, 'borrow') > 0, due = free ? Math.max(0, rent - CARD_WORTH.borrow) : rent;   // (a card: so much off, once)
@@ -220,7 +238,7 @@ export async function careerSuperrally(env, ev, sid, at, now) {
   const car = await resultCar(env, ev.id, sid);
   if (!car) return null;
   const parts = parse(car.condition, {}) || {};
-  return { parts, stmts: [newsStmt(env, sid, 'rally', `${ev.name}: rejoined at SS${at + 1} (superrally)`, now)] };
+  return { parts, stmts: [newsStmt(env, sid, 'rally', `${ev.name}: rejoined at ${ssName(parse(ev.stages, []), at)} (superrally)`, now)] };
 }
 
 /** POST /api/events/:id/repairs {no, seconds} of a career event: the Service Park's minutes paid. -> null (not a career
@@ -245,7 +263,7 @@ export async function careerRepairs(env, ev, entry, b, nStages, now) {
   if (seconds > 0) {
     await env.DB.batch([...useStmts(env, d.steam_id, free.uses, now, ref),
       billStmt(env, d.steam_id, seasonAt(now, epochOf(env)).index, 'service', charged, ref, ev.id,
-        `SS${no + 1}, ${Math.round(seconds / 6) / 10} min${free.off ? ` (${Math.round(freeS / 6) / 10} free)` : ''}`, now)]);
+        `${ssName(parse(ev.stages, []), no)}, ${Math.round(seconds / 6) / 10} min${free.off ? ` (${Math.round(freeS / 6) / 10} free)` : ''}`, now)]);
   }
   const one = await careerForEvents(env, d.steam_id, [ev], [entry], now);
   return { charged, budget: (one.get(ev.id) || {}).budget || null };
@@ -287,8 +305,10 @@ export async function careerForEvents(env, sid, evs, entries, now) {
     const car = round.kind === 'side' ? await eventCarOf(env, d, round, ev) : race;
     const condition = car ? parse(car.condition, {}) : {};
     const fits = car && ev && (ev.car ? carName(car.car) === ev.car : (ev.car_classes ? JSON.parse(ev.car_classes) : [ev.car_class]).includes((carByName(car.car) || {}).cls));
-    const due = started || entry ? 0 : Math.max(0, startCost(round, car) - (leftOf(perks, 'borrow') ? CARD_WORTH.borrow : 0));
-    const why = started || entry ? null : !car ? noCarWhy(round, ev)
+    // (an entry with only the shakedown behind it: the rally starts at SS1, in the car they have then)
+    const begun = started || (!!entry && !shakedownOf(parse(ev && ev.stages, [])));
+    const due = begun ? 0 : Math.max(0, startCost(round, car) - (leftOf(perks, 'borrow') ? CARD_WORTH.borrow : 0));
+    const why = begun ? null : !car ? noCarWhy(round, ev)
       : !fits ? `your career car, the ${carName(car.car)}, is not one of this event's`
         : due > m.spendable ? `borrowing the ${carName(car.car)} costs ${eur(due)}: you don't have it` : null;
     const perMin = serviceRate(round.tier), freeMin = Math.floor(cardMin * CARD_WORTH.service / perMin);

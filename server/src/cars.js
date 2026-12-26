@@ -4,6 +4,8 @@
 // "Peugeot 208 Rally4"). The other names are best guesses: matching is lenient (see sameCar) so small
 // differences still match, and `aliases` can be extended once the game reports a different spelling.
 
+import { modCar } from './modset.js';
+
 export const CARS = [
   { id: 'AlfaRomeoGTA1300', telemetry: 'Alfa_Romeo_GTA', name: 'Alfa Romeo Giulia GTA Junior 1300', cls: 'H3', group: 'Group 2/4', aliases: ['Alfa Romeo GTA 1300 Junior', 'AlfaRomeoGiuliaGTAJunior1300'] },
   { id: 'MiniCooperS1275', telemetry: 'Mini Cooper S 1275', name: 'Mini Cooper S 1275', cls: 'H3', group: 'Group 2/4', aliases: ['Mini Cooper S'] },
@@ -59,3 +61,6 @@ export function sameCar(reported, car) {
 }
 
 export const carByName = (name) => CARS.find((c) => c.name === name || c.id === name || sameCar(name, c)) || null;
+/** The car an event or an entry names: a driver's mod (src/mods.js) by its exact name, else one of the game's own. Only for
+ *  what an event was made with: the dailies, the classes and CAREER know the game's own cars. */
+export const anyCar = (name) => modCar(name) || carByName(name);

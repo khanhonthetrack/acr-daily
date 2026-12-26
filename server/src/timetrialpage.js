@@ -81,6 +81,7 @@ export function timeTrialPage(env, opts = {}) {
       li(el('b',null,${tq('As many runs as you like')}),${tq(": after each run, leave the game's results screen (it saves your time there) and press DRIVE again. Only your best time counts; restarts and DNFs are not sent.")});
       li(el('b',null,${tq('Free')}),${tq(': no entry fee and no prizes. Sign in and drive.')});
       if(t.stages.some(function(s){return s.requires}))li(el('b',null,${tq('Community tracks')}),${tq(": install them from the app's DOWNLOADS page (one click), then DRIVE.")});
+      if(t.stages.some(function(s){return s.modCar}))li(el('b',null,${tq('Cars made by drivers')}),${tq(": install the car from the app's DOWNLOADS page (one click), then DRIVE.")});
       fin(t,li);li(${tq('Everyone on a stage shows on its map live, as on the dailies. Not rated.')});return}
     li(el('b',null,${tq('Two stages a week')}),${tq(", new every Monday at 00:00 UTC, each with its car, weather and time of day. DRIVE in the app sets it up in the game as a one-stage Rally Weekend; the game's own stage time + penalty goes on the sheet.")});
     li(el('b',null,${tq('As many runs as you like')}),${tq(": after each run, leave the game's results screen (it saves your time there) and press DRIVE again. Only your best time counts; restarts and DNFs are not sent.")});
@@ -158,7 +159,7 @@ export function timeTrialPage(env, opts = {}) {
       var go=el('a',null,${tq('Its page ›')});go.href=p.page;var d=el('div','acts');d.appendChild(go);c.appendChild(d);a.appendChild(c)})}
   function stage(t,s,open){var c=el('div','ttc');
     var ss=el('div','ss','TT'+s.slot);add(ss,el('span',null,stageLine(s)));c.appendChild(ss);
-    add(c,el('h2',null,s.menuName||s.stageName),el('div','car',s.car+(s.carClass?' · '+s.carClass:'')),
+    add(c,el('h2',null,s.menuName||s.stageName),el('div','car',s.car+(s.carClass?' · '+s.carClass:'')+(s.modCar?' · '+${tq('mod')}:'')),
       el('div','cond',[TD(s.weatherLabel),TD(s.timeLabel)].filter(Boolean).join(' · ')));
     var mb=el('div','map');c.appendChild(mb);var on=el('div','onstage');c.appendChild(on);
     var x={slot:s.slot,on:on};maps[s.slot]=x;

@@ -258,8 +258,10 @@ test('Neyte\'s Rallye du Touquet pack (22 Dec 2026) takes the place of his three
   for (const o of [{ app: '0.2.26' }, { app: '0.2.27' }, { test: true }]) assert.ok(!ids(o).some((x) => old.includes(x)));
   const it = catalog('', { app: '0.2.27' }).categories[0].items.find((x) => x.id === 'neyte-rallye-du-touquet');
   assert.deepEqual(it.stages.map((s) => s.name), ['Frencq - Widehem', 'Camiers - Longvilliers', 'Bernieulles - Rollez',
-    'Verlincthun - Halinghen', 'Verchocq - Ergny']);
-  assert.equal(it.package.files.length, 27);
+    'Verlincthun - Halinghen', 'Verchocq - Ergny', 'Lebiez - Créquy']);
+  assert.equal(it.package.version, '0.5');
+  assert.ok(it.package.zip.name.includes(`_v${it.package.version}_`));
+  assert.equal(it.package.files.length, 33);
   assert.ok(it.package.files.every((f) => f.from === `Rallye-du-Touquet/~mods/Rallye-du-Touquet/${f.name}`));
   assert.deepEqual(it.package.replaces.items, old);
   // (the old files by the names we gave them and by their zips' own; none of the pack's)
@@ -269,6 +271,8 @@ test('Neyte\'s Rallye du Touquet pack (22 Dec 2026) takes the place of his three
   assert.ok(!gone.some((n) => mine.has(n.toLowerCase())));
   // (past events on the old ones still say their names; no new event asks for them)
   assert.equal(itemOfStage('FrencqWidehemNord').id, 'neyte-frencq-widehem');
+  // (v0.5's Lebiez - Créquy isn't Seby31's Créquy)
+  assert.deepEqual([itemOfStage('LebiezCrequyNord').id, itemOfStage('CrequyFullForward').id], ['neyte-rallye-du-touquet', 'seby31-crequy']);
 });
 
 test('Chile BioBio: off the list for now (the game\'s 0.7 update), its stages still known', () => {
@@ -382,28 +386,30 @@ test('Marcin Steblej\'s stages (22 Dec 2026): .tcacr files from their MEGA, made
   }
 });
 
-test("SKNN's RP24 Szuter (24 Dec 2026): a zip on Google Drive, found in the downloads; from the app that keeps it apart from London", () => {
+test("SKNN's Olecko (version 5, 26 Dec 2026): a zip on Google Drive, found in the downloads; from the app that knows its files", () => {
   const find = (app) => catalog('', { app }).categories[0].items.find((it) => it.id === 'sknn-rp24-szuter');
-  assert.equal(find('0.2.28'), undefined, 'an app that takes its zz_acrxs_ files for London\'s');
-  const it = find('0.2.29');
+  assert.equal(find('0.2.32'), undefined, 'an app that takes its files for Sando\'s');
+  const it = find('0.2.33');
   assert.ok(it);
-  assert.deepEqual([it.name, it.author, it.surface, it.group, it.stages[0].stageId], ['RP24 Szuter (Olecko)', 'SKNN', 'Gravel', 'sknn', 'AcrXsLB00FullForward']);
+  assert.deepEqual([it.name, it.author, it.surface, it.group, it.stages[0].stageId], ['Rally Poland 24: Olecko', 'SKNN', 'Gravel', 'sknn', 'AcrXsOL01FullForward']);
   const p = it.package;
-  assert.equal(p.version, '4', 'the version before is offered the UPDATE');
-  assert.equal(p.roadSince, '4', 'its road moved: DRIVE asks for the update first');
+  assert.equal(p.version, '5', 'the version before is offered the UPDATE');
+  assert.equal(p.roadSince, '5', 'the one before hasn\'t this stage: DRIVE asks for the update first');
+  assert.equal(p.replaces.files.length, 12);
+  assert.ok(p.replaces.files.includes('zz_acrxs_s_acrxslb00_rp24v17_P.ucas') && !p.replaces.items.length, 'older ones put in by hand');
   assert.deepEqual([it.page, it.support.url], [p.zip.page, p.zip.page], 'one page everywhere');
   assert.ok(p.zip.page.startsWith('https://drive.google.com/file/d/') && !p.zip.url, 'opened in the browser: Drive asks first');
   assert.match(p.zip.sha256, /^[0-9a-f]{64}$/);
   assert.equal(p.files.length, 9);
   for (const f of p.files) {
-    assert.match(f.name, /^zz_acrxs_(s_acrxslb00_(rp24v17|pilot)|registry_acrxslb00)_P\.(pak|ucas|utoc)$/);
+    assert.match(f.name, /^RallyPoland_Olecko(_Menu|_Pilot)?_P\.(pak|ucas|utoc)$/);
     assert.match(f.sha256, /^[0-9a-f]{64}$/);
     assert.ok(f.size > 0);
   }
   assert.match(it.credits, /SKNN/);
-  // (in events from the app whose one stage list opens it to the Rally Weekend, stagelist.OPEN: the same 0.2.29)
+  // (in events from the app whose one stage list opens it to the Rally Weekend, stagelist.OPEN: the same 0.2.33)
   const own = COMMUNITY[0].items.find((x) => x.id === 'sknn-rp24-szuter');     // (the server's own: eventsApp isn't sent)
-  assert.equal(own.eventsApp, '0.2.29');
+  assert.equal(own.eventsApp, '0.2.33');
   assert.ok(COMMUNITY_EVENT_GROUPS.includes('sknn'));
   assert.doesNotMatch(it.description, /Free Practice/);
 });

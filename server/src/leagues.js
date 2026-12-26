@@ -22,16 +22,20 @@
 // several sessions (the game keeps the rally between them) until the event closes; each stage's time is the game's own
 // (its stage time + its penalties), read from its save by the app. A retire, a restart, a stage started a second
 // time, a stage driven without the app watching or not finishing before the event closes is a DNF.
+// A shakedown (dg_uba1988 on Discord, 24 Dec 2026: practice in an event whose stages nobody knows): the first of an
+// event's stages may be one (its `shakedown`). Driven before SS1 to get to know the car and set it up: its time counts for
+// nobody, and retiring on it ends nothing, the driver goes on to SS1. SS1 opens with a service park and a fresh car.
 // Stewards (the owner and admins) can add time penalties (on a stage or to the total; negative gives time back) and
 // disqualify an entry, each with a reason everyone sees.
 
 import { N_ } from './i18n.js';
-import { CARS, carByName } from './cars.js';
+import { anyCar, CARS, carByName } from './cars.js';
 import { stageParts, SURFACE, WEATHER } from './conditions.js';
 import { menuName } from './stages.js';
 import { isRemixed } from './remixstages.js';
 import { checkPlace } from './realweather.js';
 import { COMMUNITY, itemOfStage } from './community.js';
+import { eventModCars, modCar, modOfStage, MODS_APP } from './modset.js';
 
 export const RALLIES = ['Alsace', 'Greece', 'Monte Carlo', 'Wales'];
 /** The locations a rally or championship event can be made in: the four above (the ranked series' weekly rotation and the
@@ -48,12 +52,19 @@ export const EVENT_RALLIES = [...RALLIES, 'Sweden'];
 // Balti Racing's Fafe and Ouninpohja and Lari Hoppula's Laukaa too (22 Dec 2026), under Portugal and Finland; Marcin
 // Steblej's Goworów and Spalona, under Poland (their calendars come with them: the stage builder's). generaljudas' four
 // Contour stages, under Contour Stages, and vbrdjgreg's Macinaggio - Centuri, under Giraglia 2006 (25 Dec 2026).
+// And the drivers' own mods (src/mods.js, /mods), stages and cars in one pool (the user, 24 Dec 2026: "The pool of modded
+// cars. Its only use for community time trials and the templates for organizers. Same do with tracks, they go to the pool
+// once approved"): what an organizer picks by hand, in the event form or in its spreadsheet template (src/eventsheet.js),
+// and the community time trials (src/timetrial.js setTtPrivate). A stage is under the place it was sent with; a car is an
+// event's one car (everyone needs the same mod, so never one of a class's cars). Nothing the site draws or
+// schedules by itself has one: siteCatalog (ranked, CAREER, official championships), rallyPool (cups' rounds), the dailies.
 export const COMMUNITY_EVENT_GROUPS = ['acrdaily', 'lousa', 'oxmod', 'palahi', 'neyte', 'crequy', 'janvi', 'balti', 'laukaa', 'tcacr', 'sknn', 'albert', 'contour', 'pftrack', 'acrmg'];
 /** The first app that asks for a community track before DRIVE on an event and knows all their Rally Weekends. */
 export const COMMUNITY_EVENTS_APP = '0.2.8';
 /** The COMMUNITY item an event's stage needs (stage id as the game spells it), or null: a stage of the game's own. */
 export function eventItemOf(stageId) {
   const it = stageId ? itemOfStage(stageId) : null;
+  if (it && it.mod) return modOfStage(stageId, true) ? it : null;
   return it && !it.off && !it.testOnly && COMMUNITY_EVENT_GROUPS.includes(it.group) ? it : null;
 }
 const verParts = (v) => String(v || '').split('.').map((x) => parseInt(x, 10) || 0);
@@ -72,7 +83,7 @@ export function eventAppOf(item) {
 export const COMMUNITY_EVENTS_NEWEST = COMMUNITY.flatMap((c) => c.items)
   // (whether one is `off` may change with the clock, which stands at 0 while a Worker starts: not looked at here)
   .filter((it) => it.kind === 'track' && !it.testOnly && COMMUNITY_EVENT_GROUPS.includes(it.group))
-  .map(eventAppOf).reduce((a, v) => (olderApp(a, v) ? v : a), COMMUNITY_EVENTS_APP);
+  .map(eventAppOf).concat(MODS_APP).reduce((a, v) => (olderApp(a, v) ? v : a), COMMUNITY_EVENTS_APP);
 /** The first app that can drive an event on these tracks (routes: routesRows'), or null when none is a COMMUNITY one. */
 export function communityAppFor(tracks, routes) {
   const want = new Set(tracks);
@@ -159,7 +170,16 @@ export async function keyOpens(env, l, q) {
 
 export const text = (v, max) => String(v == null ? '' : v).replace(/[\u0000-\u001f\u007f]/g, ' ').replace(/\s+/g, ' ').trim().slice(0, max);
 
+/** 1 when an event's first stage is its shakedown, else 0: stage k (0..) is SS k + 1 - shakedownOf(stages). */
+export const shakedownOf = (stages) => (stages && stages[0] && stages[0].shakedown ? 1 : 0);
+/** Stage k (0..) as drivers call it: 'SS1', or 'Shakedown'. */
+export const ssName = (stages, k) => (shakedownOf(stages) && k === 0 ? 'Shakedown' : `SS${k + 1 - shakedownOf(stages)}`);
+
 // ------------------------------------------------------------------ what an event can be made of
+
+/** The same for what the site draws or schedules by itself (ranked, CAREER, the official championships): never a driver's
+ *  mod, whatever place it was sent with ("The pool" at the top). */
+export const siteCatalog = (routes, now = Date.now()) => ({ ...catalog(routes.filter((r) => !modOfStage(r.stage_id)), now), modCars: [] });
 
 /** The stages a league event can use (the routes with the game's stage id), the cars and classes, the weathers.
  *  routes: [{track, stage_id, length}]. */
@@ -167,13 +187,15 @@ export function catalog(routes, now = Date.now()) {
   const byRally = new Map(EVENT_RALLIES.map((r) => [r, []]));
   const community = new Map();                     // place -> its community stages (COMMUNITY_EVENT_GROUPS)
   for (const r of routes) {
-    const { rally } = stageParts(r.track);
+    const mod = modOfStage(r.stage_id);           // (a driver's: under the place it was sent with, known before its track is)
+    if (mod && mod.guessed) continue;              // (nobody has driven it yet: its name in a run isn't sure, src/modset.js)
+    const rally = mod ? mod.item.mod.place : stageParts(r.track).rally;
     const item = r.stage_id && !byRally.has(rally) && rally ? eventItemOf(r.stage_id) : null;
     if (item) {
       if (!community.has(rally)) community.set(rally, []);
       // (minApp: the first app that drives it in an event, eventAppOf)
       community.get(rally).push({ track: r.track, stageId: r.stage_id, name: menuName(r.stage_id) || stageParts(r.track).stageName,
-        lengthM: Math.round(r.length || 0), surface: item.surface || null, requires: item.id, minApp: eventAppOf(item),
+        lengthM: Math.round(r.length || 0), surface: item.surface || null, requires: item.id, minApp: eventAppOf(item), ...(item.members ? { members: true } : {}),
         // (when a new version takes its place: the form and the sheets warn, an event open at that moment changes stages)
         ...(item.changes > now ? { changes: item.changes } : {}) });
       continue;
@@ -196,6 +218,8 @@ export function catalog(routes, now = Date.now()) {
         return { name, surface: surfaces.length === 1 ? surfaces[0] : null, stages, community: true, minApp };
       })),
     cars: CARS.map((c) => ({ name: c.name, id: c.id, cls: c.cls, group: c.group })),
+    // (apart: the drivers' mods an event may be all in, its one car; nothing draws from these, no class has them)
+    modCars: eventModCars().map((c) => ({ name: c.name, id: c.id, cls: c.cls, group: c.group, requires: c.requires, minApp: c.minApp, ...(c.members ? { members: true } : {}) })),
     classes,
     weathers: Object.entries(WEATHER).map(([id, w]) => ({ id, label: w.label, game: w.game })),
     rules: { penalty: PENALTIES, levels: LEVELS, assists: ASSISTS, camera: CAMERAS, defaults: DEFAULT_RULES },
@@ -253,25 +277,26 @@ export const PLACES_SEP = ' · ';
 export const placesOf = (stages, cat) => [...new Set(stages.map((s) =>
   (cat.rallies.find((r) => r.stages.some((x) => x.track === s.track)) || {}).name).filter(Boolean))];
 export function checkEvent(b, cat, now = Date.now(), opts = {}) {
-  const { maxStages = LIMITS.stages } = opts;
+  const { maxStages = LIMITS.stages, shakedown = false } = opts;   // (shakedown: this kind of event may open with one)
   if (!b || typeof b !== 'object') return { error: 'nothing sent' };
   const name = text(b.name, LIMITS.name);
   if (name.length < 3) return { error: 'give the event a name (3 to 60 characters)' };
   const list0 = Array.isArray(b.stages) ? b.stages : [];
-  if (list0.some(isRemixed)) return { error: `SS${list0.findIndex(isRemixed) + 1}: remixed stages are no longer available: pick another stage` };
+  if (list0.some(isRemixed)) return { error: `${ssName(list0, list0.findIndex(isRemixed))}: remixed stages are no longer available: pick another stage` };
   const rally = cat.rallies.find((r) => r.name === b.rally) ||
     cat.rallies.find((r) => r.stages.some((x) => x.track === (list0[0] && list0[0].track)));
   if (!rally) return { error: 'pick a location' };
   let car = null, carClass = null, carClasses = null, cars = null;
   const several = Array.isArray(b.carClasses) ? [...new Set(b.carClasses.map(String))] : [];
   if (b.car) {
-    const c = carByName(b.car);
+    const c = anyCar(b.car);
     if (!c) return { error: 'unknown car' };
+    if (modCar(b.car) && !eventModCars().includes(c)) return { error: `${c.name} can't be driven in events now` };
     car = c.name;
   } else if (Array.isArray(b.cars) && b.cars.length) {  // exact cars (#119): their classes follow from them
     const picked = [...new Set(b.cars.map(String))].map(carByName);
     if (picked.some((c) => !c)) return { error: 'unknown car' };
-    if (picked.length === 1) return checkEvent({ ...b, cars: undefined, car: picked[0].name }, cat, now);
+    if (picked.length === 1) return checkEvent({ ...b, cars: undefined, car: picked[0].name }, cat, now, opts);
     const names = new Set(picked.map((c) => c.name));
     cars = CARS.filter((c) => names.has(c.name)).map((c) => c.name);    // (in the catalog's order)
     const cls = cat.classes.map((x) => x.cls).filter((k) => picked.some((c) => c.cls === k));
@@ -337,35 +362,46 @@ export function checkEvent(b, cat, now = Date.now(), opts = {}) {
   }
   const list = Array.isArray(b.stages) ? b.stages : [];
   if (!list.length) return { error: 'add at least one stage' };
-  if (list.length > maxStages) return { error: `at most ${maxStages} stages` };
+  if (list.length - shakedownOf(list) > maxStages) return { error: `at most ${maxStages} stages` };   // (the shakedown isn't one of them)
+  // the shakedown: the first stage only, with a stage that counts after it, on a stage the rally doesn't use (it would
+  // give that one away, and the app tells the two rallies in the game apart by their stages)
+  const sd = list[0] && list[0].shakedown === true ? 1 : 0;
+  if (list.some((s, k) => k && s && s.shakedown === true)) return { error: 'only the first stage can be the shakedown' };
+  if (sd && !shakedown) return { error: 'only a rally or a championship event can have a shakedown' };
+  if (sd && list.length < 2) return { error: 'add a stage after the shakedown' };
+  if (sd && list.some((s, k) => k && s && s.track === list[0].track)) return { error: 'the shakedown: pick a stage the rally doesn\'t use' };
+  if (sd && list[1] && list[1].day !== 1) return { error: 'the shakedown is on day 1, before SS1' };
+  const ss = (k) => ssName(list, k);
   const stages = [];
   for (const [k, s] of list.entries()) {
     const st = rally.stages.find((x) => x.track === (s && s.track)) ||
       cat.rallies.map((r) => r.stages.find((x) => x.track === (s && s.track))).find(Boolean);
-    if (!st) return { error: `SS${k + 1}: pick a stage of ${rally.name}` };
+    if (!st) return { error: `${ss(k)}: pick a stage of ${rally.name}` };
     const day = Number.isInteger(s.day) ? s.day : NaN;
     const prev = stages[k - 1];
     if (k === 0 ? day !== 1 : !(day === prev.day || day === prev.day + 1)) return { error: 'the days come in order, from day 1' };
-    if (!WEATHER[s.weather]) return { error: `SS${k + 1}: pick the weather` };
+    if (!WEATHER[s.weather]) return { error: `${ss(k)}: pick the weather` };
     // dynamic weather (testers, 29 Nov 2026): the weather it turns to during the stage, the game's own dynamic weather
     // from a seed the server gives (the same for every driver: eventOut), timed from each driver's own start (the mod)
     const turnsTo = s.turnsTo == null || s.turnsTo === '' || s.turnsTo === s.weather ? null : s.turnsTo;
-    if (turnsTo && !WEATHER[turnsTo]) return { error: `SS${k + 1}: unknown weather to turn to` };
+    if (turnsTo && !WEATHER[turnsTo]) return { error: `${ss(k)}: unknown weather to turn to` };
     const min = toMin(s.time);
-    if (min === null) return { error: `SS${k + 1}: the start time is HH:MM` };
-    if (prev && prev.day === day && min <= toMin(prev.time)) return { error: `SS${k + 1} starts after SS${k} on the same day` };
-    stages.push({ track: st.track, day, service: !prev || prev.day !== day ? true : !!s.service, weather: s.weather,
+    if (min === null) return { error: `${ss(k)}: the start time is HH:MM` };
+    const opening = k === sd;                          // (SS1 after a shakedown: a rally of its own, from a service park)
+    if (prev && !opening && prev.day === day && min <= toMin(prev.time)) return { error: `${ss(k)} starts after ${ss(k - 1)} on the same day` };
+    stages.push({ track: st.track, day, service: !prev || opening || prev.day !== day ? true : !!s.service, weather: s.weather,
       ...(turnsTo ? { turnsTo } : {}),
       // (the World Rally Series' extras, src/wrs.js: the service park's kind (the game's Short 30 / Long 90 min), a stage
       // set up as a rally of its own (leg), the power stage)
-      ...(['short', 'long'].includes(s.zone) ? { zone: s.zone } : {}), ...(s.leg === true ? { leg: true } : {}),
-      ...(s.power === true ? { power: true } : {}),
+      ...(['short', 'long'].includes(s.zone) ? { zone: s.zone } : {}), ...(s.leg === true || (sd && opening) ? { leg: true } : {}),
+      ...(s.power === true ? { power: true } : {}), ...(sd && k === 0 ? { shakedown: true } : {}),
       time: `${String(Math.floor(min / 60)).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}` });
   }
   const days = stages[stages.length - 1].day;
   if (days > LIMITS.days) return { error: `at most ${LIMITS.days} days` };
   for (let d = 1; d <= days; d++) {
-    if (stages.filter((s) => s.day === d).length > LIMITS.stagesPerDay) return { error: `at most ${LIMITS.stagesPerDay} stages a day` };
+    // (the shakedown is a rally of its own in the game: not one of its day's)
+    if (stages.filter((s) => s.day === d && !s.shakedown).length > LIMITS.stagesPerDay) return { error: `at most ${LIMITS.stagesPerDay} stages a day` };
   }
   const opens = Math.round(+b.opens), closes = Math.round(+b.closes);
   if (!Number.isFinite(opens) || !Number.isFinite(closes)) return { error: 'set when the event opens and closes' };
@@ -491,12 +527,30 @@ export function superrallyAt(ev, rules, stages, entry, now) {
  *  while a stage to price has no time from anyone yet (totalMs null). The gaps while it runs: cumGapMs on a stage's cell,
  *  liveGapMs / liveGapAfter on a row not finished (below). ev.superMs (rules.superrally, in ms): a stage missed under a
  *  superrally (`retired` SUPERRALLY) counts as superMs flat, whatever the retirement rule, and as driven: a superrally's
- *  finisher ranks among the finishers by total. */
+ *  finisher ranks among the finishers by total.
+ *  With a shakedown (shakedownOf): also shakedown: its own results [{steamId, name, country, car, totalMs, pos}], each cell
+ *  of it `place`, and a row `warming` while its driver has not started SS1. */
 export function eventStandings(ev, entries, times, now = Date.now(), penalties = []) {
   const n = ev.stages.length;
   // a stage the stewards cancelled (leaguesapi stewardStage, issue #117): nobody's time, position or penalty on it
   // counts; a driver's cell there says so ({cancelled: true, totalMs: 0}), and it isn't one of the stages driven
-  const off = ev.stages.map((s) => !!(s && s.cancelled));
+  // the shakedown the same: its cell {shakedown: true, totalMs: 0, timeMs (what it was driven in; null: retired on it)}
+  const sd = shakedownOf(ev.stages);
+  const off = ev.stages.map((s) => !!(s && (s.cancelled || s.shakedown)));
+  const offCell = (x, k) => (k < sd
+    ? { shakedown: true, timeMs: x && !x.retired ? x.time_ms + x.penalty_ms : null, place: x ? places.get(x.steam_id) || null : null, penaltyMs: 0, stewardMs: 0, totalMs: 0, pos: null, cumPos: null, splits: null }
+    : { cancelled: true, timeMs: null, penaltyMs: 0, stewardMs: 0, totalMs: 0, pos: null, cumPos: null, splits: null });
+  // its own results (the user, 26 Dec 2026: "There are still results from it"): everyone who finished it by time, no part
+  // of any total or point; also those who never started SS1 after it
+  const shakedown = !sd ? null : times.filter((t) => t.stage_no === 0 && !t.retired).flatMap((t) => {
+    const e = entries.find((x) => x.steam_id === t.steam_id);
+    return e && !e.dsq ? [{ steamId: e.steam_id, name: e.name || 'Driver', country: e.country || null, car: e.car, totalMs: t.time_ms + t.penalty_ms }] : [];
+  }).sort((a, b) => a.totalMs - b.totalMs);
+  if (shakedown) rankBy(shakedown, 'totalMs', 'pos');
+  const places = new Map((shakedown || []).map((x) => [x.steamId, x.pos]));
+  const warming = (e) => e.status === 'running' && (e.done < sd || (e.done === sd && e.on_stage == null));   // (SS1 not started)
+  // (the shakedown driven and SS1 never started: not a DNF of the rally once it is over, but no start)
+  if (sd) entries = entries.filter((e) => e.dsq || !warming(e) || now <= ev.closes + LIMITS.graceMs);
   const byDriver = new Map(entries.map((e) => [e.steam_id, { e, t: new Array(n).fill(null), pen: new Array(n).fill(0), over: 0 }]));
   for (const t of times) {
     const d = byDriver.get(t.steam_id);
@@ -543,7 +597,7 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
     // the stewards' penalties on stages not driven (yet) count on the total
     const stewardMs = d.over + d.pen.reduce((a, x) => a + x, 0);
     const cells = t.map((x, k) => {
-      if (off[k]) return x ? { cancelled: true, timeMs: null, penaltyMs: 0, stewardMs: 0, totalMs: 0, pos: null, cumPos: null, splits: null } : null;
+      if (off[k]) return x ? offCell(x, k) : null;
       if (!x) return null;
       if (x.retired) return standIn(d, k, x);
       const s = stages[k].find((y) => y.steamId === e.steam_id) || {};
@@ -556,18 +610,18 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
     const totalMs = unpriced ? null : cells.reduce((a, x, k) => a + (x ? x.totalMs : d.pen[k]), 0) + d.over;
     return {
       steamId: e.steam_id, name: e.name || 'Driver', country: e.country || null, avatar: e.avatar || null, car: e.car,
-      cls: (carByName(e.car) || {}).cls || null, division: e.division || null,
+      cls: (anyCar(e.car) || {}).cls || null, division: e.division || null,
       status: st.status, reason: st.reason, done, driven: t.filter((x, k) => counted(x) && !off[k]).length, totalMs, stewardMs,
       penaltyMs: t.reduce((a, x, k) => a + (driven(x) && !off[k] ? x.penalty_ms : 0), 0), stages: cells,
       ...(cells.some((x) => x && x.retired) ? { retiredStages: cells.filter((x) => x && x.retired).length } : {}),
       ...(e.superrally != null ? { superrally: e.superrally } : {}),
+      ...(sd && warming(e) ? { warming: true } : {}),   // (on the shakedown, or past it: SS1 not started)
     };
   });
   for (const r of rows) {                              // a DNF kept in: every stage it did not drive priced as retired
     if (ev.retireMs > 0 && r.status === 'dnf' && r.totalMs != null && r.stages.every((x, k) => x || off[k] || slowest[k] != null)) {
       const d = byDriver.get(r.steamId);
-      r.stages = r.stages.map((x, k) => x || (off[k] ? { cancelled: true, timeMs: null, penaltyMs: 0, stewardMs: 0, totalMs: 0, pos: null,
-        cumPos: null, splits: null } : standIn(d, k, null)));
+      r.stages = r.stages.map((x, k) => x || (off[k] ? offCell(null, k) : standIn(d, k, null)));
       r.totalMs = r.stages.reduce((a, x) => a + x.totalMs, 0) + d.over;
       r.classified = true;
     }
@@ -598,7 +652,7 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
       }
       for (const r of rows) {
         const cell = r.stages[k], x = on.find((y) => y.steamId === r.steamId);
-        if (cell && x && !cell.retired && !cell.cancelled) Object.assign(cell, { clsPos: x.clsPos, clsCumPos: x.clsCumPos });
+        if (cell && x && !off[k] && !cell.retired) Object.assign(cell, { clsPos: x.clsPos, clsCumPos: x.clsCumPos });
       }
     });
   }
@@ -635,18 +689,18 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
   });
   for (const r of rows) {
     const c = cums.get(r.steamId);
-    if (!c || !c.length) continue;
-    c.forEach((v, k) => { r.stages[k].cumGapMs = v - best[k]; });
-    if (r.gapMs === undefined) Object.assign(r, { liveGapMs: c[c.length - 1] - best[c.length - 1], liveGapAfter: c.length });
+    if (!c || c.length <= sd) continue;
+    c.forEach((v, k) => { if (k >= sd) r.stages[k].cumGapMs = v - best[k]; });
+    if (r.gapMs === undefined) Object.assign(r, { liveGapMs: c[c.length - 1] - best[c.length - 1], liveGapAfter: c.length - sd });
   }
-  return { rows, stages };
+  return { rows, stages, ...(shakedown ? { shakedown } : {}) };
 }
 
 /** An event's standings again within each of its classes (a multi-class event: classes has 2 or more) and each of the
  *  league's divisions (entries' `division`): positions, stage positions and gaps among them only. ->
  *  [{kind: 'class' | 'division', name, rows, stages}], in the order given (the same for every event of a season). */
 export function groupStandings(ev, entries, times, now, penalties, classes, divisions) {
-  const groups = [...(classes.length > 1 ? classes.map((name) => ({ kind: 'class', name, of: (e) => (carByName(e.car) || {}).cls === name })) : []),
+  const groups = [...(classes.length > 1 ? classes.map((name) => ({ kind: 'class', name, of: (e) => (anyCar(e.car) || {}).cls === name })) : []),
     ...divisions.map((name) => ({ kind: 'division', name, of: (e) => e.division === name }))];
   return groups.map((g) => ({ kind: g.kind, name: g.name, ...eventStandings(ev, entries.filter(g.of), times, now, penalties) }));
 }

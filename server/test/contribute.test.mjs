@@ -14,12 +14,16 @@ test('a jump (reset) is refused', () => {
   assert.match(checkContribution(b), /jump/);
 });
 test('too short / too fast / bad name are refused', () => {
-  const s = good(); s.points = s.points.slice(0, 150);
+  const s = good(); s.points = s.points.slice(0, 9);
   assert.match(checkContribution(s), /short/);
   const f = good(); f.clockMs = 60000;
   assert.match(checkContribution(f), /speed/);
   const n = good(); n.track = '<script>';
   assert.match(checkContribution(n), /name/);
+});
+test('a stage is as short or as long as it is: 400 m and 120 km count', () => {
+  const road = (km) => Array.from({ length: Math.round(km * 200) + 1 }, (_, k) => [k * 5, 40 * Math.sin(k / 50)]);
+  for (const km of [0.4, 1.4, 31, 120]) assert.equal(checkContribution({ track: 'Hill', clockMs: km / 80 * 3600e3, points: road(km) }), null, km + ' km');
 });
 test('a WRC Generations stage\'s name, with its brackets, is one', () => {
   assert.equal(checkContribution({ ...good(), track: '[MOD] Germany Full', stageId: 'WrcgDePanzerplatteFull' }), null);

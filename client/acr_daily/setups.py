@@ -7,6 +7,9 @@ public ones listed, private ones by their code), and as a file to send to someon
     {"format": "acrsetup", "v": 1, "code"?, "car": <game car id>, "track"?: <game stage id>, "surface"?,
      "title", "notes", "author"?, "setup": {"id"?, "by": {...}}}
 
+ACR Launcher shares setups in files with the same ending and another format in them (`acr-launcher-setup`): read here too
+(from_launcher), and written for it (for_launcher), since ours it doesn't know: it has the editor, this app has none.
+
 A setup picked (USE) for a car (and a stage: else for any stage) is kept here, picks.json, and goes on the car when DRIVE
 sets up a daily or an event in the running game (ingamedrive.setup_of: carSetup; drive.lua setup_preload)."""
 import json
@@ -45,8 +48,24 @@ def clean_setup(d):
     return out
 
 
+def from_launcher(doc):
+    """What ACR Launcher's setup file says ({"Format": "acr-launcher-setup", "FormatVersion": 1, "Setup": {"Car", "Name", "Author", "Track",
+    "Surfaces", "Values": [{"Key", "Value"}]}}), as a file of ours has it. The settings go by the game's own paths in both."""
+    s = doc.get('Setup')
+    v = doc.get('FormatVersion')                           # (a newer one that still says it the same way is read all the same)
+    if not isinstance(v, int) or v < 1 or not isinstance(s, dict) or not isinstance(s.get('Values'), list) or \
+            not all(isinstance(x, dict) and isinstance(x.get('Key'), str) and isinstance(x.get('Value'), str) for x in s['Values']):
+        raise SetupError('a setup of a newer ACR Launcher')
+    on = [x for x in s.get('Surfaces') or [] if x in ('Gravel', 'Tarmac', 'Snow')] if isinstance(s.get('Surfaces'), list) else []
+    return {'format': 'acrsetup', 'car': s.get('Car'), 'track': s.get('Track'), 'surface': on[0] if len(on) == 1 else None,
+            'title': s.get('Name'), 'author': s['Author'][:40] if isinstance(s.get('Author'), str) and s['Author'] else None,
+            'setup': {'by': {v.get('Key'): v.get('Value') for v in s['Values'] if isinstance(v, dict)}}}
+
+
 def from_file_data(doc):
     """A .acrsetup file's JSON -> {car, track, surface, title, notes, author, code, setup}. Raises SetupError."""
+    if isinstance(doc, dict) and doc.get('Format') == 'acr-launcher-setup':
+        doc = from_launcher(doc)
     if not isinstance(doc, dict) or doc.get('format') != 'acrsetup':
         raise SetupError('not an ACR DAILY setup file')
     car = doc.get('car')
@@ -80,13 +99,27 @@ def file_data(s):
             'author': s.get('author'), 'setup': clean_setup(s.get('setup') or s.get('data'))}
 
 
+def for_launcher(s, now=None):
+    """A setup -> what ACR Launcher's Import takes (its FormatVersion 1, as from_launcher reads it): there it goes into the game's own setups and can
+    be edited. The time is the game's: 100 ns steps since the year 1."""
+    setup = clean_setup(s.get('setup') or s.get('data'))
+    if not setup:
+        raise SetupError('not a setup')
+    return {'Format': 'acr-launcher-setup', 'FormatVersion': 1, 'Setup': {
+        'Car': s['car'], 'Name': s.get('title') or s['car'], 'Author': s.get('author') or '', 'Ticks': (int(time.time() if now is None else now) + 62135596800) * 10**7,
+        'GameVersion': '', 'Track': s.get('track') or '', 'Surfaces': [s['surface']] if s.get('surface') else [], 'Weathers': [], 'Tags': [],
+        'Values': [{'Key': k, 'Value': v} for k, v in setup['by'].items()]}}
+
+
 def safe_name(title):
     return re.sub(r'\s+', '-', re.sub(r'[^A-Za-z0-9 _-]+', '', title or '').strip())[:40] or 'setup'
 
 
-def write_file(s, folder=None):
-    """The setup saved as a file in the folder (DIR) -> its path (an existing one of the same name: a number added)."""
-    folder = folder or DIR
+def write_file(s, folder=None, launcher=False):
+    """The setup saved as a file in the folder (DIR) -> its path (an existing one of the same name: a number added). launcher: as ACR Launcher
+    reads it, in a folder of its own, so MY FILES doesn't list it twice."""
+    folder = folder or (os.path.join(DIR, 'ACR Launcher') if launcher else DIR)
+    doc = for_launcher(s) if launcher else file_data(s)
     os.makedirs(folder, exist_ok=True)
     base = safe_name(s.get('title')) + ('-' + s['code'] if s.get('code') else '')
     path = os.path.join(folder, base + EXT)
@@ -95,7 +128,7 @@ def write_file(s, folder=None):
         path = os.path.join(folder, '%s-%d%s' % (base, k, EXT))
         k += 1
     with open(path + '.tmp', 'w', encoding='utf-8') as f:
-        json.dump(file_data(s), f, indent=1, ensure_ascii=False)
+        json.dump(doc, f, indent=1, ensure_ascii=False)
     os.replace(path + '.tmp', path)
     return path
 

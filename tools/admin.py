@@ -60,10 +60,11 @@
                                 [--listed | --unlisted]  a private page changed: its title, its apps, its close (UTC);
                                                          --listed makes it public (the main time trial page points to
                                                          it while it is open), --unlisted link-only again
-  python admin.py tt-random [stages] [--title "..."] [--days 7] [--starts ...] [--max-km 16] [--min-app V] [--dry-run]
+  python admin.py tt-random [stages] [--title "..."] [--days 7] [--starts ...] [--max-km 16] [--car "..."] [--min-app V] [--dry-run]
                                                          a community time trial page (public while open) with stages drawn
                                                          at random (2) from every community stage the server has a route
-                                                         for, each of another place, each with a random car
+                                                         for, the drivers' mods with them, each of another place, each
+                                                         with a random car, the drivers' too (--car: that one)
   python admin.py comments [days]                       the drivers' comments of the last 7 days (or `days`), every
                                                          kind: dailies, time trial, league events, cup and 1V1 matches
   python admin.py comment-hide 12 [--show]               take a comment down (off the boards and pages; its driver still
@@ -96,6 +97,33 @@
                                                          publish one (it shows on /liveries and in the app), turn it
                                                          down or take it off (the sender is told, with the note),
                                                          clear its "link not working" reports, mend its link, delete it
+  python admin.py mods [pending|testing|flagged|published|rejected|hidden|removed|all]
+                                                         the mods drivers sent (default: waiting to be published, new
+                                                         versions of ones that are up too), with their link and file
+                                                         and their sender's runs (testing: not all driven yet); or
+                                                         look at them on the /admin page, Mods tab
+  python admin.py poolmods                               the stages and cars in the pool that the app doesn't install:
+                                                         ACR Launcher's mod library and what drivers have in their games
+  python admin.py poolmods sync                          ACR Launcher's library read now (it is read every hour)
+  python admin.py poolmods <its ref> list|hide|set|free [--title "..."] [--author "..."] [--page https://...] [--place "..."]
+                         [--surface Gravel] [--access members|""] [--class "WR EVO1"] [--telemetry "..."]
+                                                         put one in the pool, hide it, put it right (what you set stays
+                                                         when the library changes; free: the library's word again)
+  python admin.py claims [done|delete <n>]               who says that a mod on /mods is their work, and where to answer them
+  python admin.py modfiles event <id> | tt <week> <slot> | daily <date> <slot>
+                                                         a mod's stages and cars there: which version most drove, and who
+                                                         drove other files (an event's organizer sees it on its page)
+  python admin.py mod 12 publish|reject|redrive|hide|clear|set|delete ["note for the sender"] [--link https://...]
+                         [--events on|off] [--file C:\\Downloads\\mod.zip] [--stage <its id>]
+                                                         publish one (or its new version), turn it down or take it off
+                                                         (the sender is told, with the note), clear its reports, change
+                                                         it (set), take its car out of the pool (community
+                                                         time trials, organizers' events) or put it back
+                                                         (--events), delete it. redrive:
+                                                         its sender drives a stage again (--stage; without, all of
+                                                         them) before it can be published. --file:
+                                                         the one you downloaded from its link and tried: nothing is done
+                                                         unless it is the very file the sender picked
   python admin.py livery-import liveries\found.json [--pending]
                                                          liveries found on the web, put on /liveries and in the app at
                                                          once (--pending: to look at them on /admin first). The file: a
@@ -110,28 +138,32 @@ import_routes.py. Stage and car names must be exactly what the game reports (the
 import base64
 import datetime
 import glob
+import hashlib
 import json
 import os
 import random
 import sys
 import urllib.error
+import urllib.parse
 import urllib.request
 
 SERVER = os.environ.get('ACR_DAILY_SERVER', '').rstrip('/')
 KEY = os.environ.get('ACR_DAILY_ADMIN_KEY', '')
 
 
-def draw_community(cat, n, max_km=16.0, rng=random):
-    """n community stages at random from /api/catalog's answer, each with a random car -> ['track|car', ...]. The place
-    is drawn first, then its stage: one with many variants comes up no more often than one with a single road."""
+def draw_community(cat, n, max_km=16.0, rng=random, car=None):
+    """n community stages at random from /api/catalog's answer (the drivers' mods with them), each with a random car of the
+    game's or of the drivers' -> ['track|car', ...]. The place is drawn first, then its stage: one with many variants comes
+    up no more often than one with a single road. car: this one on all of them. Never one that only its maker's supporters
+    can get (docs/acr-launcher.md: what the site itself makes is for everyone)."""
     places = {}
     for r in cat['rallies']:
-        fits = [s['track'] for s in r['stages'] if s['lengthM'] <= max_km * 1000] if r.get('community') else []
+        fits = [s['track'] for s in r['stages'] if s['lengthM'] <= max_km * 1000 and not s.get('members')] if r.get('community') else []
         if fits:
             places[r['name']] = fits
     if len(places) < n:
         sys.exit('only %d community places with a stage of up to %g km' % (len(places), max_km))
-    cars = rng.sample([c['name'] for c in cat['cars']], n)
+    cars = [car] * n if car else rng.sample([c['name'] for c in cat['cars'] + cat.get('modCars', []) if not c.get('members')], n)
     return ['%s|%s' % (rng.choice(places[p]), car) for p, car in zip(rng.sample(sorted(places), n), cars)]
 
 
@@ -249,6 +281,95 @@ def import_liveries(path, pending=False):
             added += 1
             print('  added      #%-4s %s (%s)' % (res['id'], name, res['status']))
     print('%d added, %d already there, %d not added' % (added, there, failed))
+
+
+def _all_mods():
+    return call('GET', '/api/admin/mods?status=all')['mods'] + call('GET', '/api/admin/mods?status=pending')['mods']
+
+
+def print_mod(m):
+    """mods: one of them: what it is, whose, its link, its file, and its new version when one waits."""
+    by, size = m.get('by') or {}, lambda f: '%s, %.1f MB, SHA-256 %s' % (f.get('name'), (f.get('size') or 0) / 1e6, f.get('sha256'))
+    print('#%-4s %-9s %-5s %-28s %-8s by %s (sent by %s, %s)' % (m['id'], m['status'], m['kind'], m['title'], m['version'], m['author'],
+                                                               by.get('name') or by.get('steamId'), utc(m['created'])))
+    here = lambda at: 'hosted here: %s%s' % (SERVER, at)
+    print('      %s%s' % (m['link'] or '(no link)', '' if m.get('fileAt') else '   (the app downloads it)' if m.get('direct') else '   (a page: the browser downloads it)'))
+    if m.get('fileAt'):
+        print('      %s' % here(m['fileAt']))
+    for s in m.get('said') or ():
+        print('      %s says it is %s: %s' % (s['by'].get('name') or s['by']['steamId'], s['reason'], s['text']))
+    print('      %s' % size(m['file']))
+    if m.get('stages'):
+        print('      stages: %s' % ', '.join('%s (%s)%s' % (s['name'], s['stageId'], ' in events' if s.get('rally') else '') for s in m['stages']))
+    if m.get('car'):
+        print('      car: %s, %s, %s%s' % (m['car']['id'] or '(id from its run)', m['car']['cls'], m['car']['telemetry'] or '(name from its run)', ', in the pool' if m.get('events') else ', not in the pool'))
+    if m.get('flags'):
+        print('      reported: %s' % ', '.join('%s x%d' % x for x in sorted((m.get('reasons') or {}).items())))
+    n = m.get('next')
+    if n:
+        ready = (m.get('drive') or {}).get('ready', True)
+        print('      %s: %s, %s' % ('NEW VERSION WAITING' if ready else 'NEW VERSION, ITS SENDER STILL DRIVES IT', n['version'], here(n['fileAt']) if n.get('fileAt') else n['link']))
+        print('      %s' % size({'name': n.get('file_name'), 'size': n.get('file_size'), 'sha256': n.get('sha256')}))
+    d = m.get('drive') or {}
+    if d.get('total') and (n or m['status'] in ('testing', 'pending')):
+        print('      driven by its sender: %d of %d%s' % (d['done'], d['total'], ', left: ' + ', '.join(d['left']) if d.get('left') else ''))
+    if d.get('total'):                                      # (its track's name in the game: what tt-private takes)
+        for r in m.get('runs') or ():
+            print('        %-28s %5.1f km  %d:%06.3f  %s (%s)' % (r.get('name') or r.get('stageId') or 'the car', (r.get('length') or 0) / 1000,
+                                                               r['clockMs'] // 60000, r['clockMs'] % 60000 / 1000, r.get('car'), r.get('track')))
+    if m['status'] not in ('testing', 'pending'):
+        print('      %d vote(s), %s stars, %d download(s)' % (m['votes'], m['stars'], m['clicks']))
+
+
+def print_files(r):
+    """modfiles: which files of the mods most drove, and who drove others (server/src/modprints.js)."""
+    def what(x):
+        v = 'version %s' % x['version'] if x.get('version') else 'a version the site has no list of'
+        return {'changed': 'NOT the files of %s any more' % v, 'made': v + ', built on their PC', 'over': 'also in their game, changing the same files: %s' % ', '.join(x.get('by') or ())}.get(x['state'], v)
+    if not (r and (r['items'] or r['silent'])):
+        print('no mod driven')
+        return
+    def ss(x):
+        return ','.join('SS%d' % n for n in x['stages'])
+    for x in r['items']:
+        print('%-30s %-5s %-14s %s (%d drivers)' % (x['name'], x['part'], ss(x), what(x), x['drivers']))
+    for x in r['odd']:
+        print('   %-24s %-17s %-14s %s: %s%s' % (x['name'], x['steamId'], ss(x), x['mod'], what(x), ' (most: %s)' % x['most'] if x.get('most') else ''))
+    for x in r['silent']:
+        print('   %-24s %-17s %-14s their app sent nothing' % (x['name'], x['steamId'], ss(x)))
+
+
+def print_pool(m):
+    """poolmods: one of the stages and cars the app doesn't install itself (server/src/poolmods.js)."""
+    car = m.get('car') or {}
+    print('%-30s %-8s %-5s %-28s by %s%s' % (m['ref'], m['status'], m['kind'], m['title'], m['author'], ', SUPPORTERS ONLY' if m.get('access') == 'members' else ''))
+    print('      %s%s%s' % ("ACR Launcher's library" if m['source'] == 'acrlauncher' else "found in drivers' games",
+                            ', %s' % m['location'] if m.get('location') else '', ', %s' % ', '.join(m['paks']) if m['paks'] else ''))
+    for s in m['stages']:
+        print('      %-40s %s' % ('%s (%s)' % (s['name'], s['stageId']), '%.2f km, %s' % (s['lengthM'] / 1000, 'driven' if s['driven'] else 'route from the game files')
+                                  if s.get('track') else 'no route yet: the first clean run makes it'))
+    if m['kind'] == 'car':
+        print('      car: %s, %s, %s' % (car.get('id') or '(id not known)', car.get('cls') or 'NO CLASS', car.get('telemetry') or '(its name comes with the first run in it)'))
+    if m.get('runs'):
+        print('      runs: %s' % ', '.join('%s (%s) x%d' % (r['name'], r['id'], r['drivers']) for r in m['runs']))
+
+
+def same_file(mod_id, path):
+    """mod --file: the file downloaded from its link is the one its sender picked (the version waiting, when there is one):
+    else nothing is done, and why is said."""
+    m = next((x for x in _all_mods() if x['id'] == mod_id), None)
+    if m is None:
+        sys.exit('no mod #%d' % mod_id)
+    n = m.get('next') or {}
+    size, want = (n.get('file_size'), n.get('sha256')) if n else (m['file']['size'], m['file']['sha256'])
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for b in iter(lambda: f.read(1 << 20), b''):
+            h.update(b)
+    if h.hexdigest() != want:
+        sys.exit('NOT the file its sender picked: this one is %d bytes, SHA-256 %s; theirs %d bytes, %s. Nothing done.' % (
+            os.path.getsize(path), h.hexdigest(), size or 0, want))
+    print('the file is the one its sender picked')
 
 
 def upload(path):
@@ -409,17 +530,19 @@ def main(a):
             print('  warning:', r['warning'])
     elif a[0] in ('tt-private', 'tt-random'):
         if a[0] == 'tt-random':                              # (its stages drawn, then a page like any other)
-            km, keep, i = 16.0, [], 1
+            km, car, keep, i = 16.0, None, [], 1
             while i < len(a):
                 if a[i] == '--max-km' and i + 1 < len(a):
                     km, i = float(a[i + 1]), i + 2
+                elif a[i] == '--car' and i + 1 < len(a):
+                    car, i = a[i + 1], i + 2
                 else:
                     keep.append(a[i])
                     i += 1
             n = int(keep.pop(0)) if keep and keep[0].isdigit() else 2
             if not 1 <= n <= 4:
                 sys.exit('1 to 4 stages')
-            drawn = draw_community(call('GET', '/api/catalog'), n, km)
+            drawn = draw_community(call('GET', '/api/catalog'), n, km, car=car)
             for d in drawn:
                 print('drawn:', d.replace('|', ' · '))
             if '--dry-run' in keep:
@@ -535,6 +658,69 @@ def main(a):
                 body['note'] = x
         r = call('POST', '/api/admin/liveries/%s' % a[1], body)
         print('livery #%s: %s%s' % (r['id'], 'deleted' if r.get('deleted') else r['status'], ' (the sender is told)' if r.get('told') else ''))
+    elif a[0] == 'mods':                                  # (their previews: the /admin page's Mods tab)
+        which = a[1] if len(a) > 1 else 'pending'
+        for m in call('GET', '/api/admin/mods?status=%s' % which)['mods']:
+            print_mod(m)
+    elif a[0] == 'mod':
+        body, rest, path = {'action': a[2]}, a[3:], None
+        while rest:
+            x = rest.pop(0)
+            if x == '--link' and rest:
+                body['link'] = rest.pop(0)
+            elif x == '--events' and rest:
+                body['events'] = rest.pop(0) == 'on'
+            elif x == '--file' and rest:
+                path = rest.pop(0)
+            elif x == '--stage' and rest:
+                body['stageId'] = rest.pop(0)
+            else:
+                body['note'] = x
+        if path:
+            same_file(int(a[1]), path)
+        if a[2] == 'redrive' and 'stageId' not in body:
+            body['all'] = True
+        r = call('POST', '/api/admin/mods/%s' % a[1], body)
+        print('mod #%s: %s%s%s' % (r['id'], 'deleted' if r.get('deleted') else r['status'], ', in events' if r.get('events') else '',
+                                   ' (the sender is told)' if r.get('told') else ''))
+    elif a[0] == 'claims' and len(a) == 1:
+        for c in call('GET', '/api/admin/mods/claims')['claims']:
+            print('#%d %s  %s  %s <%s>\n      %s' % (c['id'], '(done)' if c['status'] == 'done' else 'NEW', 'mod %d: %s (%s)' % (c['mod_id'], c['title'], c['mod_status']) if c.get('title') else 'no mod picked',
+                                                 c['name'], c['email'], c['body'].replace('\n', '\n      ')))
+    elif a[0] == 'claims' and len(a) == 3:
+        r = call('POST', '/api/admin/mods/claims/%s' % a[2], {'action': a[1]})
+        print('claim #%s: %s' % (r['id'], r['status']))
+    elif a[0] == 'modfiles' and len(a) in (3, 4):
+        print_files(call('GET', '/api/admin/modfiles?%s' % (urllib.parse.urlencode({a[1]: a[2] if a[1] == 'event' else '%s/%s' % (a[2], a[3])}))))
+    elif a[0] == 'poolmods' and len(a) == 1:
+        got = call('GET', '/api/admin/poolmods')
+        for m in got['mods']:
+            print_pool(m)
+        lib = got.get('library') or {}
+        if lib.get('error'):
+            print("ACR LAUNCHER'S LIBRARY CAN'T BE READ: %s" % lib['error'])
+        if lib.get('other'):
+            print('New kinds of mods in the library, left out here: %s' % ', '.join(lib['other']))
+    elif a[0] == 'poolmods' and a[1] == 'sync':
+        r = call('POST', '/api/admin/poolmods/sync', {})
+        if r.get('error'):
+            sys.exit(r['error'])
+        print('%d in the pool%s%s' % (r['listed'], ''.join('; %s: %s' % (k, ', '.join(r[k])) for k in ('added', 'changed', 'gone', 'errors') if r[k]),
+              ', files not read: %s' % ', '.join(r['noFiles']) if r.get('noFiles') else ''))
+    elif a[0] == 'poolmods':
+        body, rest = {'action': a[2]}, a[3:]
+        while rest:
+            x = rest.pop(0)
+            v = rest.pop(0) if rest else sys.exit('%s: its value is missing' % x)
+            k = {'--title': 'title', '--author': 'author', '--page': 'author_url', '--place': 'location', '--surface': 'surface', '--access': 'access'}.get(x)
+            if k:
+                body[k] = v
+            elif x in ('--class', '--telemetry'):
+                body.setdefault('car', {})['cls' if x == '--class' else 'telemetry'] = v
+            else:
+                sys.exit('%s: not an option of poolmods' % x)
+        r = call('POST', '/api/admin/poolmods/%s' % a[1], body)
+        print('%s: %s%s' % (r['ref'], r['status'], ', set by you: %s' % ', '.join(r['held']) if r['held'] else ''))
     elif a[0] == 'livery-import':
         import_liveries(a[1], pending='--pending' in a[2:])
     elif a[0] == 'move-traces':

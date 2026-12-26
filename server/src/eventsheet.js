@@ -16,7 +16,8 @@
 // The row numbers are the spreadsheet's own (the header is row 1) so "row 7" is row 7 in Excel.
 
 import { carByName } from './cars.js';
-import { checkEvent, COMMUNITY_EVENTS_APP, LEVELS, LIMITS, PENALTIES, ASSISTS, CAMERAS, text } from './leagues.js';
+import { MODS_APP } from './modset.js';
+import { checkEvent, COMMUNITY_EVENTS_APP, LEVELS, LIMITS, PENALTIES, ASSISTS, CAMERAS, shakedownOf, text } from './leagues.js';
 import { xlsxRead, xlsxWrite, STYLE } from './xlsx.js';
 import { checkCustom, CUSTOM } from './customrules.js';
 import { checkPlace } from './realweather.js';
@@ -81,7 +82,7 @@ export const COLUMNS = [
   { key: 'turns_to', head: 'Turns to', modes: MODES, width: 14, list: 'weathers', aliases: ['turnsto', 'changesto', 'weatherturnsto', 'dynamicweather'],
     help: 'Changing weather: the weather turns to this during the stage, the same for every driver.', def: 'it stays as it is' },
   { key: 'service', head: 'Service park', modes: MODES, width: 9, list: 'yesno', aliases: ['servicepark', 'servicebefore', 'serviceparkbefore'],
-    help: 'yes: a service park before this stage (the damage is repaired there). The first stage of each day always has one.', def: 'no' },
+    help: 'yes: a service park before this stage (the damage is repaired there). Each day starts with one. shakedown: only on the first stage of a rally or a championship event, practice before SS1.', def: 'no' },
   { key: 'damage', head: 'Damage', modes: MODES, width: 11, list: 'levels', values: ['off', ...LEVELS.slice(1)], aliases: [],
     help: 'off, light, severe or realistic. The damage is carried from stage to stage.', def: 'light' },
   { key: 'wear', head: 'Wear', modes: MODES, width: 11, list: 'levels', values: LEVELS, aliases: [],
@@ -407,6 +408,10 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
       if ((ev.body.closes && ev.body.closes <= at) || (ev.body.opens && ev.body.opens >= at)) continue;
       warn(`${g.name ? `Event "${g.name}": ` : ''}${all.filter((s) => s.changes === at).map((s) => s.name).join(', ')}: a new version comes on ${new Date(at).toISOString().slice(0, 16).replace('T', ' ')} UTC. Close the event before then, or open it after: one open at that moment changes stages halfway.`, g.first);
     }
+    // (a mod its maker gives to supporters only: src/poolmods.js)
+    const own = !ev ? [] : cat.rallies.flatMap((r) => r.stages).filter((s) => s.members && ev.body.stages.some((x) => x.track === s.track))
+      .concat((cat.modCars || []).filter((c) => c.members && c.name === ev.body.car)).map((x) => x.name);
+    if (own.length) warn(`${g.name ? `Event "${g.name}": ` : ''}${own.join(', ')}: only its maker's supporters can get it. Nobody else can drive this event.`, g.first);
   }
   // (the problems in the order of the sheet: the rows, then those of the whole file)
   errors.sort((a, b) => (a.row == null ? -1 : b.row == null ? 1 : a.row - b.row || order.get(a) - order.get(b)));
@@ -446,8 +451,9 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
     }
     else if (!carC.val && !clsC.val) bad(first, 'car', 'No car for this event: fill "Car" (everyone drives it) or "Class" (each driver picks a car of it) on its first row.');
     else if (carC.val) {
-      const names = cat.cars.map((c) => ({ label: c.name, keys: [norm(c.name)] }));
-      const found = cat.cars.find((c) => norm(c.name) === norm(carC.val)) || (() => { const c = carByName(carC.val); return c && cat.cars.find((x) => x.name === c.name); })();
+      const all = cat.cars.concat(cat.modCars || []);       // (a driver's mod from the pool: by its own name)
+      const names = all.map((c) => ({ label: c.name, keys: [norm(c.name)] }));
+      const found = all.find((c) => norm(c.name) === norm(carC.val)) || (() => { const c = carByName(carC.val); return c && cat.cars.find((x) => x.name === c.name); })();
       if (found) car = found.name;
       else bad(carC.at, 'car', `${q(carC.val)} is not a car in the game.${didYouMean(suggest(carC.val, names))}${encodingHint(carC.val)} Pick it from the drop-down, or see the Lists sheet.`, { value: shown(carC.val) });
     } else {
@@ -580,17 +586,24 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
       }
       let service = false;
       const sv2 = r.v('service');
-      if (sv2) {
+      // (the event's first stage, "shakedown": driven before SS1, its time counts for nobody: leagues.js shakedownOf)
+      let sd = false;
+      if (norm(sv2) === 'shakedown') {
+        if (mode !== 'league' && mode !== 'rally') rowBad('service', 'Only a rally or a championship event can have a shakedown.', sv2);
+        else if (r !== g.rows[0]) rowBad('service', 'Only the first stage of an event can be its shakedown.', sv2);
+        else sd = true;
+      } else if (sv2) {
         const b = boolOf(sv2);
         if (b === null) rowBad('service', `${q(sv2)} is not yes or no.`, sv2); else service = b;
       }
       // (a stage with a good day and time still counts for the order of those after it)
-      if (dayOk && min !== null && !(prev && prev.day === day && min <= prev.min)) { prev = { day, min }; prevRow = r.row; }
+      // (after a shakedown any time goes: SS1 is set up as a rally of its own)
+      if (dayOk && min !== null && !(prev && prev.day === day && min <= prev.min)) { prev = { day, min: sd ? -1 : min }; prevRow = r.row; }
       if (!ok) { skip = true; continue; }
       const most = mode === 'custom' ? Math.min(CUSTOM.stages, LIMITS.stages) : LIMITS.stages;
       if (stages.length >= most) { bad(r.row, 'stage', `At most ${most} stages in ${mode === 'custom' ? 'a custom event' : 'an event'}: this is stage number ${stages.length + 1}.${mode === 'custom' ? '' : ' Split the event in two.'}`); skip = true; break; }
       if (stages.filter((x) => x.day === day).length >= LIMITS.stagesPerDay) { bad(r.row, 'stage', `At most ${LIMITS.stagesPerDay} stages on a day: day ${day} is full. Put this stage on day ${day + 1}.`); skip = true; continue; }
-      stages.push({ track: hit.st.track, day, service, weather, ...(turnsTo ? { turnsTo } : {}), time: hhmm(min) });
+      stages.push({ track: hit.st.track, day, service, weather, ...(sd ? { shakedown: true } : {}), ...(turnsTo ? { turnsTo } : {}), time: hhmm(min) });
       where.push({ row: r.row, rally: hit.rally, len: hit.st.lengthM });
     }
 
@@ -660,10 +673,11 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
     // the last word: the builder's own checks (what the rows can't see)
     const input = { name: g.name || 'Cup match', rally: where[0].rally, ...(car ? { car } : carClass ? { carClass } : { carClasses }), rules, stages, hide,
       opens: mode === 'cup' ? now : opens, closes: mode === 'cup' ? now + 2 * 3600000 : closes };
-    const c = checkEvent(input, cat, now);
+    const sdn = shakedownOf(stages);
+    const c = checkEvent(input, cat, now, { shakedown: mode === 'league' || mode === 'rally' });
     if (c.error) {
-      const m = /^SS(\d+):/.exec(c.error);
-      bad(m && where[+m[1] - 1] ? where[+m[1] - 1].row : first, null, c.error);
+      const m = /^SS(\d+):/.exec(c.error), at = m ? where[+m[1] - 1 + sdn] : null;
+      bad(at ? at.row : first, null, c.error);
       return null;
     }
     const v = c.value;
@@ -674,7 +688,7 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
     if (mode === 'league' || mode === 'rally') { body.opens = v.opens; body.closes = v.closes; }
     return { name: g.name, rows: [first, g.rows[g.rows.length - 1].row], season: mode === 'league' ? (seasons ? seasonId : seasonName) : undefined,
       seasonName: mode === 'league' ? seasonName : undefined, body, ...(custom ? { custom } : {}),
-      summary: { stages: v.stages.length, days: v.stages[v.stages.length - 1].day, km: Math.round(where.reduce((a, w) => a + (w.len || 0), 0) / 100) / 10,
+      summary: { stages: v.stages.length - sdn, days: v.stages[v.stages.length - 1].day, km: Math.round(where.slice(sdn).reduce((a, w) => a + (w.len || 0), 0) / 100) / 10,
         places: locs, car: v.car || null, classes: v.car_classes || (v.car_class ? [v.car_class] : []),
         ...(mode === 'cup' ? {} : mode === 'custom' ? { opens: v.opens, closes: custom.openMin ? v.closes : null } : { opens: v.opens, closes: v.closes }) } };
   }
@@ -761,7 +775,8 @@ export function templateXlsx(cat, mode = 'league', { now = Date.now(), events: g
   const t = templateTable(cat, mode, now, given);
   const L = lookups(cat);
   const stageList = L.stages.map((x) => ({ label: x.label, rally: x.rally, len: x.st.lengthM }));
-  const cars = cat.cars, classes = cat.classes, weathers = cat.weathers;
+  // (the pool's cars, drivers' mods, after the game's own: the user, 24 Dec 2026, "the templates for organizers")
+  const mods = cat.modCars || [], cars = cat.cars.concat(mods), classes = cat.classes, weathers = cat.weathers;
   const last = SHEET.validatedRows + 1;
   const range = (k) => { const l = colLetter(t.cols.findIndex((c) => c.key === k)); return `${l}2:${l}${last}`; };
   const inline = (a) => `"${a.join(',')}"`;
@@ -771,8 +786,9 @@ export function templateXlsx(cat, mode = 'league', { now = Date.now(), events: g
   const validations = t.cols.map((c) => {
     const v = { sqref: range(c.key), title: c.head, prompt: c.help + (c.def ? ` Empty: ${c.def}.` : '') };
     if (c.list) {
-      const values = c.values || (c.list === 'yesno' ? ['yes', 'no'] : c.list === 'onoff' ? ['on', 'off'] : null);
-      Object.assign(v, { type: 'list', f1: c.list === 'levels' ? inline(c.values) : SRC[c.list], warn: !!c.warn, errorTitle: c.head,
+      // (a rally or a championship event may open with a shakedown)
+      const values = c.key === 'service' && (mode === 'league' || mode === 'rally') ? ['yes', 'no', 'shakedown'] : c.values || (c.list === 'yesno' ? ['yes', 'no'] : c.list === 'onoff' ? ['on', 'off'] : null);
+      Object.assign(v, { type: 'list', f1: c.list === 'levels' ? inline(c.values) : values && c.key === 'service' ? inline(values) : SRC[c.list], warn: !!c.warn, errorTitle: c.head,
         error: c.warn ? 'Not in the list. A class can be typed (several with commas); the import checks it.'
           : values ? `Pick one of: ${values.join(', ')}.` : `Pick it from the list (the Lists sheet has them all).` });
     } else if (c.number) {
@@ -822,6 +838,7 @@ export function templateXlsx(cat, mode = 'league', { now = Date.now(), events: g
     const byApp = [...new Set(newer.map((r) => r.minApp))].map((v) => `${newer.filter((r) => r.minApp === v).map((r) => r.name).join(', ')}: ACR Daily ${v} or newer.`);
     para(`Community tracks (${comm.map((r) => r.name).join(', ')}) are not in the game itself: each driver installs them from the app's COMMUNITY page, and DRIVE offers it.${byApp.length ? ' ' + byApp.join(' ') : ''}`);
   }
+  if (mods.length) para(`Cars made by drivers (${mods.map((c) => c.name).join(', ')}) are at the end of the Car list, group Mods. They are not in the game itself: each driver installs the car from the app's DOWNLOADS page, and DRIVE offers it (ACR Daily ${MODS_APP} or newer). Put one under Car; the drivers of a Class never have them.`);
   para('Weather: Weather is how a stage starts; Turns to (if filled) is what it changes to during the stage, the same for every driver.' + (mode === 'cup' ? '' : ' Real weather (a place) gives every stage the real weather of that place instead.'));
   if (mode === 'cup') para("A cup has one event: every row under the header is a stage of it. Its dates and season are not used: the cup sets its rounds.");
   else if (mode === 'rally') para('A rally is one event. The Season column is not used.');
@@ -846,7 +863,7 @@ export function templateXlsx(cat, mode = 'league', { now = Date.now(), events: g
     const s = stageList[i], car = cars[i], k = classes[i], w = weathers[i];
     lrows.push([s ? s.label : '', s ? s.rally : '', s ? Math.round(s.len / 100) / 10 : '', s ? surface.get(s.rally) : '', '',
       car ? car.name : '', car ? car.cls : '', car ? car.group : '', '', k ? k.cls : '', k ? k.group : '',
-      k ? cars.filter((c) => c.cls === k.cls).map((c) => c.name).join(', ') : '', '', w ? w.label : '']);
+      k ? cat.cars.filter((c) => c.cls === k.cls).map((c) => c.name).join(', ') : '', '', w ? w.label : '']);
   }
   const lists = { name: 'Lists', freeze: { rows: 1 }, rows: lrows,
     cols: [42, 14, 11, 10, 3, 34, 11, 12, 3, 11, 12, 60, 3, 16].map((width) => ({ width })) };
@@ -885,6 +902,6 @@ export function exportEvents(evs, cat, { tz = null } = {}) {
     }
     return json(ev.stages).map((s, i, all) => ({ ...(i === 0 ? head : {}), day: String(s.day), stage: label.get(s.track) || s.track,
       time: s.time, weather: weather.get(s.weather) || s.weather, ...(s.turnsTo ? { turns_to: weather.get(s.turnsTo) || s.turnsTo } : {}),
-      service: s.service && i > 0 && all[i - 1].day === s.day ? 'yes' : '' }));
+      service: s.shakedown ? 'shakedown' : s.service && i > shakedownOf(all) && all[i - 1].day === s.day ? 'yes' : '' }));
   });
 }

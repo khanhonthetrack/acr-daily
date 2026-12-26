@@ -9,7 +9,7 @@
 import { tq } from './i18n.js';
 
 import { TM_JS } from './tmtext.js';
-import { EARTH_JS } from './earth.js';
+import { earthJs } from './earth.js';
 import { GLIDE_JS } from './glide.js';
 
 export const STAGE_MAP_CSS = `
@@ -142,7 +142,7 @@ export const STAGE_MAP_JS = () => `
 
   // ---- the real place: satellite thumbnail of the stage (Esri World Imagery) with the route on it, linking the
   // satellite view (today: live drivers on it). Only for stages lined up with the real roads (geofits.js).
-  ${EARTH_JS}
+  ${earthJs()}
   function mercY(lat){return Math.log(Math.tan(Math.PI/4+lat*Math.PI/360))}
   // live: the stage is on now (the satellite view follows its drivers); href: that view's own link (an event's or a
   // cup's stage, src/eventlive.js), else today's daily's

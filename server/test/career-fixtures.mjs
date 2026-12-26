@@ -23,7 +23,7 @@ const medal = (s, tests) => { for (const t of tests) f.db.prepare('INSERT OR REP
 for (const s of D.slice(1)) medal(s, rookie.tests);
 medal(D[0], rookie.tests.slice(0, 14));
 const env = f.env;
-const UA = { 'User-Agent': 'ACR-Daily/0.2.12 public' };
+const UA = { 'User-Agent': 'ACR-Daily/0.2.33 public' };
 async function call(api, who, path, body, now) {
   const url = new URL(`https://acrdaily.com${path}`);
   const req = new Request(url, body ? { method: 'POST', body: JSON.stringify(body), headers: { 'Content-Type': 'application/json', ...UA } } : { headers: UA });
@@ -49,10 +49,19 @@ const ev = f.db.prepare("SELECT r.*, e.stages, e.closes FROM career_rounds r JOI
 const n = JSON.parse(ev.stages).length;
 for (const [i, s] of D.entries()) {
   if (i) { await call('c', s, '/api/career/start', {}, NOW); await call('c', s, '/api/career/car/buy', { car: 'Peugeot208Rally4' }, NOW); }
-  await call('l', s, `/api/events/${ev.event_id}/start`, { car: 'Peugeot 208 Rally4', at: NOW }, NOW);
-  for (let k = 0; k < n; k++) {
-    if (k) await call('l', s, `/api/events/${ev.event_id}/begin`, { no: k, at: NOW + k }, NOW);
-    if (i === 4 && k === 1) { await call('l', s, `/api/events/${ev.event_id}/dnf`, { no: k, reason: 'crashed', damage: { Engine: 0 } }, NOW); break; }
+  // (the shakedown, stage 0: driven, but D[3] skips it; D[0] past it and before SS1: 'warming', 'warming-events')
+  if (i === 3) await call('l', s, `/api/events/${ev.event_id}/skip`, { car: 'Peugeot 208 Rally4' }, NOW);
+  else {
+    await call('l', s, `/api/events/${ev.event_id}/start`, { car: 'Peugeot 208 Rally4', at: NOW }, NOW);
+    await call('l', s, `/api/events/${ev.event_id}/stage`, { no: 0, timeMs: 200000 + i * 3000, penaltyMs: 0, damage: { Engine: 20 } }, NOW);
+  }
+  if (i === 0) {
+    save('warming', await call('c', s, '/api/career', null, NOW));
+    save('warming-events', (await call('l', s, '/api/me/events', null, NOW)).events.filter((e) => e.career).slice(0, 1));
+  }
+  for (let k = 1; k < n; k++) {
+    await call('l', s, `/api/events/${ev.event_id}/begin`, { no: k, at: NOW + k, car: 'Peugeot 208 Rally4' }, NOW);
+    if (i === 4 && k === 2) { await call('l', s, `/api/events/${ev.event_id}/dnf`, { no: k, reason: 'crashed', damage: { Engine: 0 } }, NOW); break; }
     await call('l', s, `/api/events/${ev.event_id}/stage`, { no: k, timeMs: 300000 + i * 4000 + k * 1000, penaltyMs: 0, damage: { Engine: 70 - i * 5, Radiator: 85 } }, NOW);
   }
 }

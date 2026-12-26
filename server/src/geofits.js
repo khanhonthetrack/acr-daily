@@ -435,6 +435,8 @@ export const GEO_FITS = {
   "Rallye du Touquet Camiers - Long": {"lat": 50.5636044, "lon": 1.6812888, "rotDeg": 181.0, "mirror": "x", "medianM": 3.3, "p90M": 7.7, "ok": true},
   "Rallye du Touquet Verlincthun -": {"lat": 50.6113112, "lon": 1.7023435, "rotDeg": 181.0, "mirror": "x", "medianM": 3.0, "p90M": 6.0, "ok": true},
   "Rallye du Touquet Verchocq - Erg": {"lat": 50.5719468, "lon": 2.0078347, "rotDeg": 180.72, "mirror": "x", "medianM": 2.5, "p90M": 4.9, "ok": true},
+  // ... and the sixth, from his v0.5 (26 Dec 2026)
+  "Rallye du Touquet Lebiez - Créqu": {"lat": 50.4795958, "lon": 2.015197, "rotDeg": 180.78, "mirror": "x", "medianM": 2.3, "p90M": 8.0, "ok": true},
   // ... Seby31's Créquy (the game calls it "Créquy (2025)") and Albert Palahí's Tossa de Mar - Sant Feliu, the same way
   "Rallye du Touquet Créquy (2025)": {"lat": 50.5033859, "lon": 2.0365312, "rotDeg": 45.16, "mirror": "x", "medianM": 3.4, "p90M": 9.9, "ok": true},
   "Costa Brava Rally Tram Nord": {"lat": 41.7578287, "lon": 2.9877449, "rotDeg": 180.04, "mirror": "x", "medianM": 1.7, "p90M": 2.8, "ok": true},
@@ -495,6 +497,8 @@ export const GEO_FITS = {
   // the real roads (within 14 m but for a stretch before 6 km); the first 5 km are the maker's own road, beside them: hence the 90 %.
   // realFromKm / realP90M: where the real road starts, and the 90 % of that part alone
   "RP24 Szuter RP24 Szuter": {"lat": 53.9882658, "lon": 22.4751952, "rotDeg": 350.77, "mirror": "x", "medianM": 3.6, "p90M": 140.9, "realFromKm": 5, "realP90M": 7.4, "ok": true},
+  // ... and its version 5, under its new name (26 Dec 2026): the same road
+  "RALLY POLAND 24 Olecko": {"lat": 53.9882658, "lon": 22.4751952, "rotDeg": 350.77, "mirror": "x", "medianM": 3.6, "p90M": 140.9, "realFromKm": 5, "realP90M": 7.4, "ok": true},
   // ... and Marcin Steblej's in Poland (tools/gamefiles/tcacr_routes.py, geo/fit_line.py)
   "Goworów Goworów": {"lat": 50.1486999, "lon": 16.7446485, "rotDeg": 122.98, "mirror": "x", "medianM": 1.6, "p90M": 2.4, "ok": true},
   "Goworów Gravel Goworów Gravel": {"lat": 50.1486999, "lon": 16.7446485, "rotDeg": 122.98, "mirror": "x", "medianM": 1.6, "p90M": 2.4, "ok": true},   // (the same road, on gravel)

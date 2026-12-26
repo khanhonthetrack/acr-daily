@@ -75,6 +75,23 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.2.33', date: '2026-12-28', title: N_("Share your own mods, and race on them online"), photo: 'community',
+    changes: [
+      NEW(N_("MODS on the website: send in your own stage or car and drive each stage clean once. Once it is checked, everyone has it in DOWNLOADS.")),
+      NEW(N_("Rate every stage, car, livery and setup with 1 to 5 stars: click the stars in DOWNLOADS or on the website. Sort by top rated to find the good ones.")),
+      NEW(N_("Published mods are in the pool: for community time trials, and for your own rallies, championships and cups, in the form and in the spreadsheet template.")),
+      NEW(N_("ONLINE RALLIES: an event can open with a shakedown, one stage to try the car. It counts for nothing: skip it, or retire on it and go on to SS1.")),
+      NEW(N_("ROAD TO PRO: every championship rally opens with a free shakedown, with its own times. No points, no money, no damage to your car.")),
+      NEW(N_("ACR LAUNCHER in the app's window opens ACR Launcher, the mod manager. The tracks and cars you put in with it can be driven here too.")),
+      NEW(N_("DOWNLOADS has the stages and cars of ACR Launcher's library: it installs them, and the app sees which are in your game or switched off.")),
+      NEW(N_("Any other stage in your game: once three drivers have driven it clean, it joins the pool. Mods only a maker's supporters get are marked.")),
+      NEW(N_("DOWNLOADS › TRACKS: Rallye du Touquet by Neyte has a sixth stage, Lebiez - Créquy, and service parks. Your times on the other five stay.")),
+      BETTER(N_("DOWNLOADS › TRACKS: Olecko by SKNN has a new version, now under Rally Poland 24: rebuilt junctions, hay bales that stop you, a lighter load on your PC.")),
+      BETTER(N_("DOWNLOADS: SAPPORO TEINE RALLY SCHOOL 0.9.6 by Uzu Rally Lab: the right tyres in the snow, a fairer off-road rule, no run-up before the start.")),
+      FIX(N_("Mods with sounds or names of their own work side by side. Japanese co-drivers silent with car mods? Update the Japanese Language Pack (0.10.1).")),
+    ],
+  },
+  {
     version: '0.2.32', date: '2026-12-26', title: N_("Fixes for ranked rallies, and clearer crash reports"), photo: 'sweden-3',
     changes: [
       FIX(N_("Ranked and World Rally Series: if the app closed during a stage, driving that stage again afterwards is no longer a DNF.")),

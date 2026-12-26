@@ -28,7 +28,8 @@ class Mods:
         _c().ui(self.app.root, fn, *a)
 
     def _items(self):
-        return [x for cat in ('tracks', 'cars') for x in self.app._items(cat)]
+        from .communityui import ITEM_CATS
+        return [x for cat in ITEM_CATS for x in self.app._items(cat)]
 
     def look(self, force=False):
         """The mods looked at, in a thread."""
@@ -70,6 +71,24 @@ class Mods:
         loose = [p for p in paths if not os.path.isdir(p) and p.rsplit('.', 1)[-1].lower() in addmod.EXTS]
         self._todo += [[p] for p in paths if p not in loose] + ([loose] if loose else [])
         self._next()
+
+    def hand(self, ident, paths, tell):
+        """The file a track or car waits for (its download is on a web page), dropped on its row: checked in a thread, then its install
+        finds it by itself (community.find_page_download). Any other file is only said, never put in as a mod. tell(words)."""
+        man = (getattr(self.app, '_community_man', None) or {}).get(ident)
+        if not man or not paths:
+            return
+        tell(_('Looking at %s…') % os.path.basename(paths[0]))
+
+        def go():
+            try:
+                hit = addmod.given(paths, {ident: man})
+            except OSError:
+                hit = None
+            if hit:
+                community.GIVEN[man['zip']['sha256'].lower()] = hit[1]
+            self._ui(tell, _('Got it: the install goes on by itself.') if hit else _("%s isn't the file this one needs. Drop another, or click to pick it") % os.path.basename(paths[0]))
+        threading.Thread(target=go, daemon=True, name='mod-handed').start()
 
     def catalogue(self, ident, path):
         """A track's or car's own download, dropped: installed from there, as its INSTALL does."""
@@ -139,28 +158,41 @@ class Mods:
 
 
 class DropZone:
-    """The box files are dropped on (a click: picked instead). small: one line, over TRACKS and CARS."""
+    """The box files are dropped on (a click: picked instead): MY MODS' own, or with ident a small one on the row of a track or car that
+    waits for its zip from a web page (the user, 26 Dec 2026: ACR Launcher manages mods, ours takes what a race needs)."""
 
-    def __init__(self, page, parent, small=False):
+    def __init__(self, page, parent, ident=None):
         from .downloads import ACC, LINE2, PANEL, SOFT
-        self.page = page
-        words = _('Got a mod as a file? Drop it here, or click to pick it.') if small else \
+        self.page, self.ident = page, ident
+        words = _('Drop the zip here, or click to pick it') if ident else \
             _('Drop a mod here, or click to pick it') + '\n' + _('a .zip, .7z or .rar, a .tcacr stage, or its .pak, .ucas and .utoc files')
         # (a canvas: a label is a Windows button to Tk, whose window it takes over itself; the two took the app down
         # together as the page closed)
         c = self.l = tk.Canvas(parent, bg=PANEL, cursor='hand2', highlightthickness=1, highlightbackground=LINE2, bd=0,
-                               height=round((32 if small else 76) * page.k), width=100)
-        t = c.create_text(0, 0, text=words, fill=SOFT, font=(page.font, 10), justify='center')
+                               height=round((34 if ident else 76) * page.k), width=100)
+        t = self.t = c.create_text(0, 0, text=words, fill=SOFT, font=(page.font, 9 if ident else 10), justify='center')
         c.bind('<Configure>', lambda e: (c.coords(t, e.width / 2, e.height / 2), c.itemconfigure(t, width=max(80, e.width - 24))))
-        c.pack(fill='x', pady=(8, 0))
-        c.bind('<Button-1>', lambda _e: page.pick_mod())
+        c.pack(fill='x', pady=(6 if ident else 8, 0))
+        c.bind('<Button-1>', lambda _e: self.pick())
         c.bind('<Enter>', lambda _e: c.configure(highlightbackground=ACC))
         c.bind('<Leave>', lambda _e: c.configure(highlightbackground=LINE2))
         self.drop = Drop(c)
 
     def draw(self):
         for paths in self.drop.take():
-            self.page.d.mods.add(paths)
+            self.took(paths)
+
+    def pick(self):
+        paths = self.page.pick_mod()
+        if paths:
+            self.took(paths)
+
+    def took(self, paths):
+        self.page.d.mods.hand(self.ident, paths, self.tell) if self.ident else self.page.d.mods.add(paths)
+
+    def tell(self, words):
+        if self.l.winfo_exists():                            # (its row may be gone by then)
+            self.l.itemconfigure(self.t, text=words)
 
 
 class ModsPane:
@@ -170,9 +202,13 @@ class ModsPane:
         one = tk.Frame(page.head, bg=BG)
         one.pack(fill='x')
         tk.Label(one, bg=BG, fg=FG2, font=(page.font, 10), anchor='w', justify='left', wraplength=round(640 * page.k), text=_(
-            "The other mods in the game's folder, and how each one is. TRACKS and CARS have their own dots.")).pack(side='left')
+            "Other mods in your game that aren't from TRACKS or CARS, and whether they're fine.")).pack(side='left')
         page.L._button(one, _('PROBLEM REPORT'), self.mods.report, size=10).pack(side='right')
         self.zone = DropZone(page, page.head)
+        low = tk.Frame(page.head, bg=BG)
+        low.pack(fill='x', pady=(8, 0))
+        page.launcher_button(low).pack(side='right')
+        tk.Label(low, bg=BG, fg=FG2, font=(page.font, 10), anchor='w', text=_('To manage all your mods, use ACR Launcher.')).pack(side='left')
         self.said = tk.Label(page.head, bg=BG, font=(page.font, 10), anchor='w', justify='left', wraplength=round(820 * page.k))
         self.said.pack(fill='x', pady=(8, 0))
 
@@ -199,11 +235,11 @@ class ModsPane:
             colour = {'good': GOOD, 'warn': WAIT, 'bad': BAD}[x['state']]
             tk.Label(box, text='●', bg=PANEL, fg=colour, font=(page.font, 13)).pack(side='left', padx=(14, 0))
             if x['added']:
-                page.L._button(box, '✕', lambda x=x: m.remove(x['added'], x['name']), size=10).pack(side='right', padx=14)
+                page.L._button(box, _('REMOVE'), lambda x=x: m.remove(x['added'], x['name']), size=10).pack(side='right', padx=14)
             mid = tk.Frame(box, bg=PANEL)
             mid.pack(side='left', fill='x', expand=True, padx=12, pady=8)
             tk.Label(mid, text=x['name'], bg=PANEL, fg=WHITE, font=(page.cond, 13), anchor='w').pack(fill='x')
-            about = '  ·  '.join(w for w in (_size(x['size']), _('Added here') if x['added'] else _('Not put in by ACR Daily')) if w)
+            about = '  ·  '.join(w for w in (_size(x['size']), _('You added it here') if x['added'] else _('Not from ACR Daily')) if w)
             tk.Label(mid, text=about, bg=PANEL, fg=FG2, font=(page.font, 9), anchor='w').pack(fill='x')
             tk.Label(mid, text=x['why'] or _('No problem found.'), bg=PANEL, fg=colour if x['why'] else MUTED, font=(page.font, 9),
                      anchor='w', justify='left', wraplength=round(680 * page.k)).pack(fill='x')

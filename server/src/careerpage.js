@@ -473,6 +473,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   <div class="tp" id="t-rules">
   <section class="sec"><h2>${esc(t('The route'))}</h2>
     <p class="lead">${esc(t('Each rally has three days. Each day is a loop of stages driven twice, with a Service Park before each pass. Higher tiers drive more of the stages.'))}</p>
+    <p class="lead">${esc(t('Every championship rally opens with a free shakedown: one short stage to try the road. You can skip it or retire on it. It has its own times, and nothing on it counts: no points, no money, no damage to your car.'))}</p>
     <p class="lead"><b>${esc(t('Hardcore Mode, no respawn. If your car can\'t go on, you retire, and the damage stays on it.'))}</b></p>
     <p class="lead">${esc(t('Superrally: after retiring you can rejoin once, at the next Service Park or at the Power Stage. Each stage you miss costs {0} minutes.', R.tiers[0].rules.superrally))}</p>
     <div class="route"><div class="g" style="--n:${n}"><div></div>${days}<div></div>${hdr}${tierRows}</div>

@@ -158,6 +158,22 @@ def _build(game, stages, say):
     return ident
 
 
+def check(sets, there, mine=()):
+    """Each container (sets: _collect's) looked at before it goes into ~mods: its name none of the game's own, its files whole,
+    and none in the game already (there: the names in Paks and ~mods, lower case) but this mod's own (mine). Raises AddError."""
+    for k, v in sets.items():
+        files = {x: v[x] for x in EXTS if x in v}
+        if not NAME.match(v['stem']) or stagelist._STOCK.match(v['stem']) or k.startswith(stageswitch.LIST) or k == carlist.NAME.lower():
+            raise AddError(_("%s has a name the game's own files use, or one it can't load.") % v['stem'])
+        bad = modhealth.files_problem({x: modhealth._size(p) or 0 for x, p in files.items()}, files.get('utoc'))
+        if bad:
+            raise AddError('%s: %s' % (v['stem'], bad))
+        for x in files:
+            n = '%s.%s' % (k, x)
+            if (n in there or n + stageswitch.OFF in there) and n not in mine:
+                raise AddError(_('%s is in the game already: take that one out first.') % (v['stem'] + '.' + x))
+
+
 def _title(paths, stems):
     base = os.path.basename(os.path.normpath(paths[0]))
     if len(paths) == 1 and not base.rsplit('.', 1)[-1].lower() in EXTS:
@@ -230,17 +246,7 @@ def add(game, paths, mans=None, names=None, say=None):
         ident = re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')[:60] or 'mod'
         mine = {n.lower() for n in (added(game).get(ident) or {}).get('files') or ()}
         there = {n.lower() for d in (mods, os.path.dirname(mods)) for n in os.listdir(d)}
-        for k, v in sets.items():
-            files = {x: v[x] for x in EXTS if x in v}
-            if not NAME.match(v['stem']) or stagelist._STOCK.match(v['stem']) or k.startswith(stageswitch.LIST) or k == carlist.NAME.lower():
-                raise AddError(_("%s has a name the game's own files use, or one it can't load.") % v['stem'])
-            bad = modhealth.files_problem({x: modhealth._size(p) or 0 for x, p in files.items()}, files.get('utoc'))
-            if bad:
-                raise AddError('%s: %s' % (v['stem'], bad))
-            for x in files:
-                n = '%s.%s' % (k, x)
-                if (n in there or n + stageswitch.OFF in there) and n not in mine:
-                    raise AddError(_('%s is in the game already: take that one out first.') % (v['stem'] + '.' + x))
+        check(sets, there, mine)
         say(_('Installing…'))
         parts = []
         try:
@@ -287,6 +293,12 @@ def remove(game, ident):
             return tcstage.remove(game, ident)
         except tcstage.StageError as e:
             raise AddError(str(e), e.kind if e.kind == 'running' else '')
+    if not r and (community.installed(game).get(ident) or {}).get('mod'):     # (a driver's mod no longer on the site: drivermods)
+        try:
+            community.uninstall(game, ident)
+        except community.CommunityError as e:
+            raise AddError(str(e), e.kind if e.kind == 'running' else '')
+        return
     if not r:
         return
     left = []

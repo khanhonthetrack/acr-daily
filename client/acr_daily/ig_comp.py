@@ -142,7 +142,8 @@ def fetch_board(ig, eid):
     def go():
         try:
             r = a.api.event(eid) or {}
-            entry = {'rows': r.get('standings') or [], 'n': len(r.get('stages') or ()), 'msg': ''}
+            entry = {'rows': r.get('standings') or [], 'n': len(r.get('stages') or ()), 'msg': '',
+                     'shakedown': r.get('shakedownResults') or []}
         except Exception as e:
             waiting_note('standings of %s: %r' % (eid, e))
             entry = {'rows': None, 'n': 0, 'msg': _("Couldn't load. It tries again in a moment.")}
@@ -299,13 +300,34 @@ def event_action(ig, ev, now):
                    _('DRIVE AGAIN  ›') if missed else _('CONTINUE  ›') if status == 'running' else _('DRIVE  ›'))
 
 
+def skip_button(ev, va='c'):
+    """SKIP SHAKEDOWN beside an event's button, while its shakedown is still to drive (leagueui.league_skip), or None."""
+    return quiet(tab_id(TAB, 'skipsd', ev['id']), _('SKIP SHAKEDOWN'), va=va) if leagues.can_skip(ev) else None
+
+
+def shakedown_rows(rows, me, sid, title=True):
+    """A shakedown's own results (server leagues.js eventStandings: [{steamId, name, pos, totalMs}]): its places and times,
+    which count for nothing; [] when nobody has one. sid: the lines' ids."""
+    if not rows:
+        return []
+    out = [row(kicker(_('Shakedown')), sp(fill=1), kicker(_('counts for nothing')), pad=[0, 0, 0, 6])] if title else []
+    for r in rows:
+        is_me = bool(r.get('me')) or (me is not None and r.get('steamId') == me)
+        fg = WHITE if is_me else SOFT
+        out.append(line_row(row(size(txt(r.get('pos') or '–', 17, 'bold', MUTED, j=2), w=40), sp(14),
+                                txt(cut(tmtext.tagged(r), 32), 17, 'bold' if is_me else 'semi', fg, fill=1), sp(12),
+                                size(txt(fmt_ms(r.get('totalMs') or 0), 17, 'semi', fg, j=2), w=110)),
+                            is_me, fid='sd:%s:%d' % (sid, len(out))))
+    return out
+
+
 def event_detail(ig, ev, w, now, photo=True):
     a = ig.app
     entry = ev.get('entry') or {}
     status = entry.get('status')
     colour = COLOUR.get(ev.get('kind') or 'league') or COLOUR['league']
     stages = ev.get('stages') or []
-    km = sum(s.get('lengthM') or 0 for s in stages) / 1000
+    km = sum(s.get('lengthM') or 0 for s in stages if not s.get('shakedown')) / 1000
     legs = leagues.legs(ev) if stages and all('day' in s for s in stages) else []
     tags = [_('HIDDEN') if ev.get('lengthM') is None else '%.1f KM' % km,
             n_('%d DAY', '%d DAYS', ev.get('days') or 0) % (ev.get('days') or 0)]
@@ -319,7 +341,7 @@ def event_detail(ig, ev, w, now, photo=True):
             pic = {}
         key = pic.get('banner') or pic.get('photo')
         part = {'h2h': 'h2h', 'cup': 'cups'}.get(ev.get('kind'), 'leagues')
-        top = col(row(chip('%d SS' % len(stages), bg=colour, fg=BG), sp(10),
+        top = col(row(chip('%d SS' % (len(stages) - leagues.shakedown_of(ev)), bg=colour, fg=BG), sp(10),
                       txt(i18n.data(ev.get('rally') or '').upper(), 16, 'bold', WHITE, sp=80, va='c', sh=True)),
                   sp(h=1, fill=1),
                   txt((ev.get('name') or '').upper(), 30, 'bold', WHITE, sh=True, wrap=True),
@@ -334,14 +356,14 @@ def event_detail(ig, ev, w, now, photo=True):
         hint = _('Private: enter its code to drive it. Ask its maker for it.')
     if len(legs) > 1 and not hint and status != 'running':
         hint = _('In the game: %d legs (%s), each set up by CONTINUE when the one before is done.') % (
-            len(legs), ', '.join('SS%d-SS%d' % (x + 1, y) if y - x > 1 else 'SS%d' % y for x, y in legs))
+            len(legs), leagues.legs_text(ev, legs))
     if status == 'running':
         try:
             hint = a._held_hint(ev)
         except Exception:
             pass
         if hint and 'RESUME' in hint:          # (in the game: CONTINUE does the game's RESUME itself; by hand doesn't count)
-            hint = _('CONTINUE takes you straight to SS%d.') % ((entry.get('done') or 0) + 1)
+            hint = leagues.named(_('CONTINUE takes you straight to SS%d.') % leagues.ss_no(ev, entry.get('done') or 0))
     kick = [kicker(a._event_of(ev), fg=colour)]
     if status == 'running':
         kick += [sp(14), kicker(_('•  IN PROGRESS'), fg=GOOD)]
@@ -355,7 +377,7 @@ def event_detail(ig, ev, w, now, photo=True):
                if budget_line(ev) else None,
                txt(hint, 16, 'medium', MUTED, wrap=True, pad=[0, 4, 0, 0]) if hint else None,
                # (the car, tyres and livery: DRIVE's own set-up screen, ig_prep.py: the page kept clean)
-               row(event_action(ig, ev, now), *_hide_button(ev), sp(fill=1), figures, pad=[0, 16, 0, 0]),
+               row(event_action(ig, ev, now), sp(12) if leagues.can_skip(ev) else None, skip_button(ev), *_hide_button(ev), sp(fill=1), figures, pad=[0, 16, 0, 0]),
                pad=[22, 16, 22, 18])
     if not photo:                     # (a cup's match under the cup: its name over it)
         info['c'].insert(1, txt(ev.get('name') or '', 24, 'bold', WHITE, wrap=True, pad=[0, 4, 0, 0]))
@@ -429,7 +451,7 @@ def gear_picker(ig, ev):
         head = _('Tyres · %d') % gear.tyres_total(ev, surface=k)
         if len(kinds) > 1:
             head += ' · %s · %s' % (i18n.data(gear.SURFACE_NAMES[k]),
-                                    ', '.join('SS%d' % n for n in gear.surface_stages(ev, k)))
+                                    leagues.named(', '.join('SS%d' % n for n in gear.surface_stages(ev, k))))
         out += [row(kicker(head, fg=WHITE if mine else SOFT, va='c'), sp(14), auto, pad=[0, 14, 0, 0]),
                 row(*cells, pad=[0, 6, 0, 0])]
     if car:
@@ -484,7 +506,7 @@ def stage_list(ev):
         when = ' · '.join(x for x in (i18n.data(s.get('weatherLabel') or ''), s.get('time') or '') if x)
         if s.get('cancelled'):                     # (cancelled by the stewards, server #117: counts for nobody)
             when = _('CANCELLED')
-        out.append(row(txt('SS%d' % (s.get('no') or k + 1), 17, 'bold', MUTED), sp(16),
+        out.append(row(txt(_('SHAKEDOWN') if s.get('shakedown') else 'SS%d' % leagues.ss_no(ev, k), 17, 'bold', MUTED), sp(16),
                        txt(cut(s.get('name') or s.get('track') or _('HIDDEN'), 52), 17, 'semi', WHITE, fill=1),
                        txt(when, 16, 'medium', FG2, j=2), sp(18), txt(km, 16, 'medium', FG2, j=2),
                        pad=[0, 6, 0, 0]))
@@ -507,10 +529,13 @@ def standings(ig, ev):
     rows = b.get('rows')
     if rows is None:
         return col(kicker(title), txt(b.get('msg') or '', 17, 'medium', BAD, pad=[0, 8, 0, 0]))
-    if not rows:
-        return col(kicker(title), txt(_('No times yet. Be the first.'), 17, 'medium', MUTED, pad=[0, 8, 0, 0]))
     me = ig.app.s.get('steamId')
-    n = b.get('n') or len(ev.get('stages') or ())
+    warm = shakedown_rows(b.get('shakedown'), me, ev['id'])
+    if not rows:
+        return col(kicker(title), txt(_('No times yet. Be the first.'), 17, 'medium', MUTED, pad=[0, 8, 0, 0]),
+                   *([sp(h=16)] + warm if warm else []))
+    sd = leagues.shakedown_of(ev)
+    n = (b.get('n') or len(ev.get('stages') or ())) - sd
     out = [row(kicker(title), sp(fill=1), kicker(n_('%d driver', '%d drivers', len(rows)) % len(rows)),
                pad=[0, 0, 0, 6])]
     # (every row, each one the wheel's arrows can step to: the event's panel scrolls with them; no gap to the leader)
@@ -519,7 +544,7 @@ def standings(ig, ev):
         st = r.get('status')
         total = fmt_ms(r['totalMs']) if r.get('totalMs') is not None else '–'
         state = (_('DNF') if st == 'dnf' else _('DSQ') if st == 'dsq' else
-                 'SS%d/%d' % (r.get('done') or 0, n) if st == 'running' else '')
+                 'SS%d/%d' % (max(0, (r.get('done') or 0) - sd), n) if st == 'running' else '')
         fg = WHITE if is_me else SOFT
         line = row(size(txt(r.get('rank') or '–', 17, 'bold', MUTED, j=2), w=40),
                    sp(14),
@@ -528,7 +553,7 @@ def standings(ig, ev):
                    txt(state, 15, 'bold', BAD if st in ('dnf', 'dsq') else GOOD if st == 'running' else MUTED, j=2),
                    sp(12), size(txt(total, 17, 'semi', fg, j=2), w=110))
         out.append(line_row(line, is_me, fid='st:%s:%d' % (ev['id'], len(out))))
-    return col(*out)
+    return col(*out, *([sp(h=16)] + warm if warm else []))
 
 
 # ---------------------------------------------------------------------- RALLIES
@@ -1282,6 +1307,8 @@ def click(ig, action, arg):
             drive(ig, _int(arg))                 # (CONTINUE, DRIVE AGAIN, a private one's code: straight on)
     elif action == 'superrally':
         a.league_superrally(_int(arg))
+    elif action == 'skipsd':
+        a.league_skip(_int(arg))
     elif action == 'code':
         a.rally_code(_int(arg))
     elif action == 'jgo':

@@ -186,12 +186,20 @@ class OwnNames(unittest.TestCase):
     def test_sknn_szuter_is_not_londons(self):
         # (24 Dec 2026: SKNN's RP24 Szuter. Taken for London's, hiding London hid it, and with only the two in the game
         # one stage list hid the other's stages)
-        for f in ('zz_acrxs_registry_acrxslb00_P.utoc', 'zz_acrxs_s_acrxslb00_rp24v10_P.ucas', 'zz_acrxs_s_acrxslb00_pilot_P.pak'):
+        for f in ('zz_acrxs_registry_acrxslb00_P.utoc', 'zz_acrxs_s_acrxslb00_rp24v10_P.ucas', 'zz_acrxs_s_acrxslb00_pilot_P.pak',
+                  # (its version 5, 26 Dec 2026)
+                  'RallyPoland_Olecko_P.ucas', 'RallyPoland_Olecko_Menu_P.utoc', 'RallyPoland_Olecko_Pilot_P.pak'):
             self.assertEqual(sw._group_of(f), 'sknn', f)
         for f in ('zz_acrxs_registry_P.utoc', 'zz_acrxs_s_acrxsln02r0_P.utoc'):
             self.assertEqual(sw._group_of(f), 'acrdaily', f)
         self.assertEqual(sw._group_of('zz_acrxs_s_acrxsuzuschool_P.utoc'), 'uzuschool')
         self.assertEqual(sw._group_of('zz_acrxs_tc_acrxsvt99_P.utoc'), 'tcacr')
+
+    def test_neytes_sixth_stage_is_his(self):
+        # (26 Dec 2026: Rallye du Touquet v0.5, Lebiez - Créquy and its houses; Seby31's Créquy is another set)
+        for f in ('lebiezcrequy_P.ucas', 'MaisonsLebiez_41_P.utoc', 'verchocqergnyv2_P.pak', 'RallyeDuTouquetTables_30_P.utoc'):
+            self.assertEqual(sw._group_of(f), 'neyte', f)
+        self.assertEqual(sw._group_of('zzz_ACR_MapsTablesCrequy_100_P.utoc'), 'crequy')
 
     def test_fafe_by_pf_track_creator_is_neither_londons_nor_lousas(self):
         # (25 Dec 2026: a kit like Lousã's; its own installer numbers its list _100_P)

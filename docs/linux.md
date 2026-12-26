@@ -1,8 +1,8 @@
 # Linux
 
 Assetto Corsa Rally runs on Linux through Proton, and ACR Daily runs next to it: in the game's own Proton prefix, where it
-sees the game as on Windows. This is a first version. It was tested with Wine 11 and a stand-in for the game, not yet with
-Proton and the real game, so [tell us](https://acrdaily.com/report) how it goes.
+sees the game as on Windows. This is a first version. It was tested in Proton (GE-Proton 11-20) with a stand-in for the game,
+not yet with the real game and Steam, so [tell us](https://acrdaily.com/report) how it goes.
 
 ## Installing
 
@@ -34,6 +34,15 @@ ten minutes: your set-up is ready in it.
 
 **Don't start the game from Steam while the app is open.** Proton starts a game only when nothing else runs in its prefix, so
 the game would wait until you close ACR Daily.
+
+## ACR Launcher
+
+[ACR Launcher](acr-launcher.md) is a Windows program too, and runs in the same place: the **ACR LAUNCHER** tile in the app
+downloads its setup and opens it, and it finds the game by itself. (0.1.21, tested in GE-Proton 11-20 and 10-34. Wine 9 is too old for it.)
+
+- **Close ACR Launcher before you play**: the game doesn't start while it is open. Press PLAY in ACR Daily and it reminds you.
+- Start the game from ACR Daily or from Steam. ACR Launcher's own Launch buttons didn't reach Steam in our test.
+- Its setup makes no menu entry on Linux. Open it with the tile.
 
 ## If ACR DAILY isn't in the game
 

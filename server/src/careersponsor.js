@@ -121,6 +121,7 @@ export function rivalScore(facts, rival) {
 export function gapTo(view, sid, rival) {
   let stages = 0, ms = 0;
   for (const st of (view && view.stages) || []) {
+    if (!st.length) continue;                            // (nobody's times: the shakedown, a cancelled stage)
     const a = st.find((x) => x.steamId === sid), b = st.find((x) => x.steamId === rival);
     if (!a || !b || a.totalMs == null || b.totalMs == null) break;
     ms += a.totalMs - b.totalMs;

@@ -9,6 +9,7 @@ from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from acr_daily import api as api_mod, app as app_mod, waiting  # noqa: E402
+from acr_daily.api import ApiError  # noqa: E402
 from acr_daily.app import App, stage_name  # noqa: E402
 
 LONG = {'track': 'Monte Carlo Peïra Cava', 'stageName': 'Peïra Cava', 'menuName': 'Peïra Cava - La Bollène-Vésubie'}
@@ -2122,6 +2123,112 @@ class TooOldForTheServer(unittest.TestCase):
                 with mock.patch.object(a, '_req', side_effect=err), self.assertRaises(api_mod.ApiError):
                     a.submit({'challengeId': '2026-10-06/1', 'startedAt': n})
                 self.assertEqual(len(a._pending()), queued)
+
+
+class ModRuns(unittest.TestCase):
+    """A clean run on a mod I sent in goes to that mod (App._contribute): the stage and the car as the game's save has them."""
+    REC = {'track': 'GB Hill Climb', 'car': 'Lancia 037', 'clockMs': 200000, 'length': 5000, 'points': [[0, 0], [5, 0]]}
+
+    def setUp(self):
+        a = self.a = App.__new__(App)
+        a.s, a.api, a.root, a.sub_l = {'token': 't'}, mock.Mock(configured=True), mock.Mock(), mock.Mock()
+        a.known_routes, a.dailies, a._community_game = set(), {}, '/games/ACR'
+        self.it = {'id': 'mod-7', 'kind': 'track', 'name': 'Hill Climb', 'stages': [{'stageId': 'HillClimbFull', 'name': 'Hill Climb'}],
+                   'package': {'version': '1', 'zip': {'sha256': 'ab' * 32}}, 'mod': {'id': 7, 'test': {'total': 2, 'done': 0, 'left': ['Hill Climb', 'Hill 2']}}}
+        a.community_data = {'categories': [{'id': 'tracks', 'items': [self.it]}]}
+        a._notify, a.look_mods, a._league_overlay_state = mock.Mock(), mock.Mock(), None
+        self.save = ('HillClimbFull', 'LanciaRally037Evo2')
+
+        def setup(_b):
+            if self.save is None:
+                raise app_mod.saveslot.SaveError('?')
+            return {'stage': (0, self.save[0].encode(), 9), 'car': (0, self.save[1].encode(), 9)}
+        self.on = lambda game, items, stage, car: [(i, None) for i in items if stage == 'HillClimbFull']
+        for p in (mock.patch.object(app_mod.saveslot, 'read_save_idle'), mock.patch.object(app_mod.saveslot, 'read_setup', setup),
+                  mock.patch.object(app_mod, 'ui', lambda _r, fn, *x: fn(*x) if not (x and isinstance(x[0], dict)) else fn(**x[0])),
+                  mock.patch.object(app_mod.threading, 'Thread', lambda target, daemon: mock.Mock(start=target)),
+                  mock.patch.object(app_mod.drivermods, 'driven', lambda *x: self.on(*x)),
+                  mock.patch.object(app_mod.drivermods, 'here', return_value=True), mock.patch.object(app_mod.drivermods, 'marked', return_value=False),
+                  mock.patch.object(app_mod, 'MOD_SAVE_S', 0), mock.patch.object(app_mod.time, 'sleep')):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def test_sent_to_it_and_how_many_are_left_said(self):
+        a = self.a
+        a.api.mod_run.return_value = {'added': True, 'stage': 'Hill Climb', 'again': None, 'total': 2, 'done': 1, 'left': ['Hill 2'], 'ready': False}
+        a._contribute(self.REC)
+        a.api.mod_run.assert_called_once_with(7, {'sha256': 'ab' * 32, 'stageId': 'HillClimbFull', 'carId': 'LanciaRally037Evo2', 'track': 'GB Hill Climb',
+                                                  'car': 'Lancia 037', 'clockMs': 200000, 'points': [[0, 0], [5, 0]]})
+        a.api.contribute_route.assert_not_called()
+        a.sub_l.configure.assert_called_once_with(text='Hill Climb: 1 of 2 stages driven. Still to drive: Hill 2.')
+        a._notify.assert_called_once_with(True, 'Hill Climb', '1 of 2 stages driven. Still to drive: Hill 2.')
+        self.assertEqual(self.it['mod']['test']['left'], ['Hill 2'])
+        # on the timer in the game for a while, until the next stage is there
+        a.recorder, a._league_overlay_state = None, lambda _f: ('league', '', ())
+        for name in ('challenge', 'judge'):
+            p = mock.patch.object(App, name, new_callable=mock.PropertyMock, return_value=None, create=True)
+            p.start()
+            self.addCleanup(p.stop)
+        f = mock.Mock(clock_ms=200000)
+        self.assertEqual(a._overlay_state(f)[2][:4], ('finished', 'HILL CLIMB', 200000, 0))
+        self.assertEqual(a._overlay_state(mock.Mock(clock_ms=0))[0], 'league')
+        self.assertEqual(a._overlay_state(f)[0], 'league', 'and not again')
+        # the last one; a stage driven for the second time today, its route known: it is still that mod's
+        a.api.mod_run.return_value = {'added': True, 'stage': 'Hill 2', 'again': None, 'total': 2, 'done': 2, 'left': [], 'ready': True}
+        a._contribute(self.REC)
+        self.assertIn('all of it is driven', a.sub_l.configure.call_args.kwargs['text'])
+        a._contribute(self.REC)
+        self.assertEqual(a.api.mod_run.call_count, 2, 'nothing left: nothing sent')
+
+    def test_what_the_site_or_the_save_says_against_it(self):
+        a = self.a
+        a.api.mod_run.side_effect = ApiError('the game calls that stage HillX', 422)
+        a._contribute(self.REC)
+        a._notify.assert_called_once_with(False, 'Hill Climb', 'the game calls that stage HillX')
+        # no connection: tried again until there is one
+        a.api.mod_run.side_effect = [ApiError('server not reachable', unreachable=True)] * 2 + [
+            {'added': True, 'stage': 'Hill Climb', 'again': 'Hill 2', 'total': 2, 'done': 1, 'left': ['Hill 2'], 'ready': False}]
+        a._notify.reset_mock()
+        a._contribute(self.REC)
+        self.assertEqual([c.args[0] for c in a._notify.call_args_list], [False, True])
+        self.assertIn('Hill 2 is to be driven once more', a._notify.call_args.args[2])
+        # not the file I sent in the game
+        self.on = lambda *x: [(self.it, 'not that file')]
+        a._contribute(self.REC)
+        a._notify.assert_called_with(False, 'Hill Climb', 'not that file')
+        # the save can't be read, or is of another car: which stage it was isn't known
+        a.api.mod_run.reset_mock()
+        for self.save in (None, ('HillClimbFull', 'MiniCooperS1275')):
+            a.known_routes = set()
+            a.api.contribute_route.side_effect = ApiError('not a stage of the game', 422)
+            a._contribute(self.REC)
+            self.assertIn("hasn't said which stage or car that was", a._notify.call_args.args[2])
+        a.api.mod_run.assert_not_called()
+
+    def test_any_other_run_is_as_before(self):
+        a = self.a
+        self.save = ('WelesS4HafrenSouthFullForward', 'LanciaRally037Evo2')
+        a.api.contribute_route.return_value = {'added': True, 'checked': False, 'length': 5000}
+        a._contribute(self.REC)
+        a.api.contribute_route.assert_called_once_with(self.REC, 'WelesS4HafrenSouthFullForward')
+        self.assertIn('It joins the dailies once it is checked', a.sub_l.configure.call_args.args[0]['text'] if a.sub_l.configure.call_args.args
+                      else a.sub_l.configure.call_args.kwargs['text'])
+        a._contribute(self.REC)
+        self.assertEqual(a.api.contribute_route.call_count, 1, 'once a stage a session')
+        a.api.mod_run.assert_not_called()
+
+    def test_the_app_just_started(self):
+        """The list isn't here yet, but one of mine is in the game: looked up."""
+        a, data = self.a, self.a.community_data
+        a.community_data, a.api.community.return_value = None, data
+        a.api.contribute_route.return_value = {}
+        a._contribute(self.REC)
+        a.api.mod_run.assert_not_called()
+        app_mod.drivermods.marked.return_value = True
+        a.api.mod_run.return_value = {'added': False, 'total': 2, 'done': 2, 'left': [], 'ready': True}
+        a._contribute(self.REC)
+        a.api.mod_run.assert_called_once()
+        a._notify.assert_not_called()
 
 
 if __name__ == '__main__':

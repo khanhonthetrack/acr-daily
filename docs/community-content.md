@@ -13,7 +13,7 @@ DOWNLOADS, in the app's launcher, has tabs for TRACKS, CARS, LIVERIES and SETUPS
 | Thiérache: Le Bois du Mont, and Chemin des Érables (with and without ruts) | Oxmod | Oxmod's Patreon posts |
 | Tossa de Mar - Sant Feliu (Costa Brava, tarmac): six stages, up to 19.9 km (the demo's one until 25 December 2026) | Albert Palahí | His Patreon post |
 | Semetín (Barum Czech Rally Zlín, tarmac, 11.8 km, both ways), beta | Albert Palahí | His Patreon post |
-| Rallye du Touquet (Côte d'Opale): Frencq - Widehem, Camiers - Longvilliers, Bernieulles - Rollez, Verlincthun - Halinghen, Verchocq - Ergny | Neyte | overtake.gg |
+| Rallye du Touquet (Côte d'Opale): Frencq - Widehem, Camiers - Longvilliers, Bernieulles - Rollez, Verlincthun - Halinghen, Verchocq - Ergny, Lebiez - Créquy | Neyte | overtake.gg |
 | Créquy - St-Michel-sous-Bois (Rallye du Touquet) | Seby31 | overtake.gg |
 | JAnVi Stages demo: twelve stages in Portugal, Sardinia, France and Finland | JAnVi Sim Tech | overtake.gg |
 | Fafe (Portugal, gravel): six stages, up to 11.1 km | Balti Racing | Their Patreon (free membership) |
@@ -22,7 +22,7 @@ DOWNLOADS, in the app's launcher, has tabs for TRACKS, CARS, LIVERIES and SETUPS
 | Goworów (Poland, 14.5 km): tarmac, and gravel and snow from app 0.2.27; Spalona (Poland, 26.5 km): gravel, and its 1983 version on tarmac | Marcin Steblej | Their MEGA links |
 | Contour Stages (gravel, desert): El Habal – La Noria 6.2 km, Pánuco – Copala 13.4 km, Kuri Bush – Desert 15.1 km, Free Draw Hairpin Test 1.3 km, from app 0.2.31 | generaljudas | The GitHub releases of their track editor, Contour |
 | PEC de Fafe (Portugal, gravel, 11.1 km), from app 0.2.31 | PF track creator | Their MEGA link: an installer kit, built on your PC |
-| RP24 Szuter (Olecko, Poland, gravel, 18.7 km), from app 0.2.29 | SKNN | Their Google Drive link |
+| Rally Poland 24: Olecko (Poland, gravel, 18.7 km), from app 0.2.33 (RP24 Szuter until its version 5) | SKNN | Their Google Drive link |
 | Macinaggio - Centuri (Giraglia 2006, Corsica, tarmac, 13.4 km), from app 0.2.31 | vbrdjgreg | Their Google Drive link; if it gives nothing, their overtake.gg page |
 
 All of them can be used in rallies, championships, cups, 1V1s, custom events and time trials, which get a Rally
@@ -32,6 +32,8 @@ community tracks, since not everyone has them.
 Test builds also get stages made from the player's own copy of WRC Generations (through Albert Palahí's Stage
 Exporter and Sando Rally's Stage Export Tool, about 40 minutes per stage; nothing made leaves the PC), and Sando Rally's
 Chile BioBio, which is switched off for now.
+
+The drivers' own stages and cars come after these in the lists: see [mods.md](mods.md).
 
 ### How installing works
 
@@ -68,12 +70,22 @@ once the new files are in and checked. Old files put in by hand are asked about 
 A track whose maker asks for an account (Balti Racing: a free Patreon sign-up) has `signup` in the catalogue: its row says
 so before INSTALL.
 
+### Stages and cars other programs install
+
+An item with `install: 'launcher'` is one ACR Daily knows but never installs, updates or removes: ACR Launcher's library, and
+mods drivers have from elsewhere. Its row says whether it's in the game (by its stages' ids, or a car's files), and its button opens ACR Launcher
+or the maker's page. [acr-launcher.md](acr-launcher.md) has who does what.
+
 ### Mods of your own, and how each one is
 
 DOWNLOADS › MY MODS lists the other mods in the game's folder. A .zip, .7z or .rar, a folder, or a mod's .pak, .ucas and .utoc
 files dropped there (or picked) go into `~mods` with the game closed (`addmod.py`, `dropfiles.py`): only those files, nothing
 in an archive is run, a file already there is never written over, and `~mods\ACRDaily-added.json` lists them so ✕ takes out
 exactly that. The zip of a track in the catalogue goes in as that track, wherever it was downloaded to.
+
+That is all ours does with mods in general: managing them (switching off, order, profiles) is ACR Launcher's, and MY MODS says so and opens
+it. TRACKS and CARS have no box of their own; a track or car whose zip comes from a web page has one on its row while the app waits
+for that file, and takes only that file.
 
 Each mod there, and each track and car the app put in, has a dot (`modhealth.py`): red for files missing, empty or damaged, or a
 stage list the game's version can't read; yellow for one that is hidden, clashes with another or names parts that aren't
@@ -91,7 +103,7 @@ last. No set's files are changed; they're only read.
 It's built on the PC with retoc, UaTool and the game's mappings (Sando Rally's tools; the app downloads an archived
 copy of his Stage Export Tool, checked by SHA-256, if they aren't already there), and rebuilt whenever a set is added,
 removed or rebuilt. Sets that only come with Free Practice (the overtake.gg ones) are opened to the offline Rally
-Weekend in it, with three calendars per location. `client/acr_daily/stagelist.py`, `stagecalendars.py`.
+Weekend in it, with three calendars per location. So are the stages of any other mod in the game, ACR Launcher's too. `client/acr_daily/stagelist.py`, `stagecalendars.py`.
 
 Before it goes in, the new list is read back and compared with what was meant to be in it; if they differ, the one before stays.
 A set whose tables can't be read is left out and the others go in. Tables laid out for an older game version are read with
@@ -144,6 +156,7 @@ Car setups shared by the drivers, for a car and a stage (or any stage of a surfa
 - USE puts one on your car for the next DRIVE, which applies it when it sets up a daily or an event.
 - A setup is also a file (`.acrsetup`) to send to someone. Public setups are listed, best voted first; private ones are
   reached by their code (`/setups/<code>`, or OPEN A CODE in the game).
+- ACR Launcher's setup files, also `.acrsetup`, open here too.
 
 Code: `server/src/setups.js`, `setupspage.js`; `client/acr_daily/setups.py`, `setupsui.py`.
 

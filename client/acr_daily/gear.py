@@ -46,7 +46,7 @@ WINTER = TARMAC + ('TarmacWinter', 'TarmacSnow')
 SNOW = ('FullSnow',)
 BY_RALLY = {'wales': GRAVEL, 'greece': GRAVEL, 'portugal': GRAVEL, 'chile': GRAVEL, 'kenya': GRAVEL, 'finland': GRAVEL,
             'goworów gravel': GRAVEL, 'goworów snow': SNOW, 'goworów': TARMAC, 'spalona 1983': TARMAC, 'spalona': GRAVEL,      # (the longer name first)
-            'rallye du touquet': TARMAC,                                       # (Neyte's five and Seby31's Créquy)
+            'rallye du touquet': TARMAC,                                       # (Neyte's six and Seby31's Créquy)
             'alsace': TARMAC, 'london': TARMAC, 'monte carlo': WINTER, 'sweden': SNOW}
 NAMES = {'GravelSoft': _('Soft'), 'GravelMedium': _('Medium'), 'GravelHard': _('Hard'), 'TarmacSoft': _('Soft'),
          'TarmacMedium': _('Medium'), 'TarmacHard': _('Hard'), 'TarmacWet': _('Wet'), 'TarmacWinter': _('Winter'),
@@ -99,8 +99,9 @@ def surfaces(ev, leg=None):
 
 
 def surface_stages(ev, surface):
-    """The stage numbers (1..) on that surface: what its picker says it is for."""
-    return [k + 1 for k, s in enumerate(ev.get('stages') or ()) if _KEY_OF.get(tuple(_surface(s.get('track')))) == surface]
+    """The stage numbers (1.., 0 a shakedown: leagues.named) on that surface: what its picker says it is for."""
+    from . import leagues
+    return [leagues.ss_no(ev, k) for k, s in enumerate(ev.get('stages') or ()) if _KEY_OF.get(tuple(_surface(s.get('track')))) == surface]
 
 
 def _one(ev, leg=None, surface=None):
