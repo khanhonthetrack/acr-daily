@@ -6,7 +6,7 @@
 // settleRound (src/career.js) pays them (sidePay); careerStart (src/careerhooks.js) lets a driver in with their career
 // car; the overview lists them (sidesOut).
 
-import { catalog, checkEvent, eventStatus } from './leagues.js';
+import { siteCatalog, checkEvent, eventStatus } from './leagues.js';
 import { drawStages } from './cups.js';
 import { routesRows } from './leaguesapi.js';
 import { carName } from './careerhooks.js';
@@ -114,7 +114,7 @@ export async function makeSides(env, s, now, leagues) {
 }
 
 async function makeSingle(env, s, x, now, leagues) {
-  const cat = catalog(await routesRows(env));
+  const cat = siteCatalog(await routesRows(env));
   const stages = sideStages(cat, s, x);
   if (!stages) { console.error('career side', s.index, x.week, x.kind, 'no roads'); return [[], 0]; }
   const stmts = [];

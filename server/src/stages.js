@@ -1,4 +1,5 @@
 import { COMMUNITY_MENU_NAMES } from './community.js';
+import { modOfStage } from './modset.js';
 
 // Each stage as the game's menu names it, by the game's stage id (routes.stage_id). From the game's string table
 // (Data/Localization/ContentTexts/ST_Track, TRACK_<STAGE>_<VARIANT>) and its DT_TracksVariants, which pairs each id
@@ -77,4 +78,4 @@ export const MENU_NAMES = {
 };
 
 /** The menu name of a stage id (the game's, or a community stage's: src/community.js), or null for ids not known. */
-export const menuName = (stageId) => MENU_NAMES[stageId] || COMMUNITY_MENU_NAMES[stageId] || null;
+export const menuName = (stageId) => MENU_NAMES[stageId] || COMMUNITY_MENU_NAMES[stageId] || (modOfStage(stageId) || {}).name || null;

@@ -243,10 +243,14 @@ td.t small.st.back{color:var(--good)}
 .decision b{font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;margin-right:8px}
 .decision .bad{color:var(--bad)}
 .decision .good{color:var(--good)}
-.stewform{display:grid;grid-template-columns:minmax(160px,1.4fr) 120px 110px minmax(180px,2fr) auto;gap:8px;align-items:end;margin-top:12px}
-.stewform label{margin:0}
+.stewform{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:16px}
+.stewform label{flex:1 1 150px;margin:0}.stewform label:has([maxlength="200"]){flex:3 1 260px}
+.stewform input,.stewform select{height:42px}.stewform .row{margin:0}
+.stewform .btn.small,.stewacts .btn.small{height:42px;padding:0 16px;font-size:13px;line-height:40px}
+.stewtwo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 28px}.stewtwo label{flex:1 1 110px}
+.stewacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-@media (max-width:760px){.stewform{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.stewtwo{grid-template-columns:minmax(0,1fr)}.stewacts .btn{flex:1 1 40%;text-align:center}}
 /* a list's rows on a phone: the name across the width, what it is under it, the drivers and the time left on their own
    line (the name had a third of a 360 px screen, one to four words a line, and the page went sideways: a UI review) */
 @media (max-width:560px){.item{flex-wrap:wrap;align-items:flex-start;gap:8px 12px}
@@ -1296,6 +1300,18 @@ export function eventPage(id, env, meta = {}) {
     C.forEach(function(c){var it=el('div','decision'),d=el('div'),q=el('div','cmt','“'+c.text+'”');q.style.maxWidth='none';
       add(d,el('b',null,'SS'+(c.no+1)),' '+c.name,q,el('div','muted',when(c.updated)+(c.open&&md==='driver'?' · '+${tq('for everyone')}:'')+(c.hidden?' · '+${tq('taken down by ACR Daily')}:'')));
       it.appendChild(d);box.appendChild(it)})}
+  // a mod's stages or car (src/modprints.js): which files most drove, and who drove others; only whoever runs the event gets it
+  function modFiles(M,box){if(!M.items.length&&!M.silent.length)return;
+    var ss=function(a){return a.map(function(n){return 'SS'+n}).join(', ')},line=function(b,t,sub){var d=el('div');add(d,el('b',null,b),' '+t);if(sub)add(d,el('div','muted',sub));var it=el('div','decision');it.appendChild(d);box.appendChild(it)};
+    var what=function(x){return x.state==='changed'?F(${tq("version {0}, but with changed files")},x.version):x.state==='made'?(x.version?F(${tq("version {0}, built on their PC")},x.version):${tq("built on their PC")}):
+      x.version?F(${tq('version {0}')},x.version):${tq("a version we don't know")}};
+    add(box,el('h3',null,${tq('Mod versions')}));
+    M.items.forEach(function(x){line(x.name||${tq('mod')},what(x),ss(x.stages)+' · '+P(${tqp('{0} driver', '{0} drivers')},x.drivers))});
+    M.odd.forEach(function(x){line(x.name,(x.mod||${tq('mod')})+': '+(x.state==='over'?F(${tq('has another mod that changes it: {0}')},x.by.join(', ')):what(x)),
+      ss(x.stages)+(x.state!=='over'&&x.most?' · '+F(${tq('most drove {0}')},x.most):''))});
+    if(M.silent.length)line(${tq('No info')},M.silent.map(function(x){return x.name+' ('+ss(x.stages)+')'}).join(', '),${tq("Their app didn't say which version they used.")});
+    if(M.odd.length)add(box,el('p','note',${tq("This doesn't change any times. A different version can mean a different road or car, so it's your call.")}));
+    else if(M.items.length&&!M.silent.length)add(box,el('p','note',${tq('Everyone drove the same version.')}))}
   // the stewards' decisions, for everyone; the owner and admins add and take them back
   function stewards(e){var box=$('stewards');box.innerHTML='';var D=e.decisions||[];if(!D.length&&!e.me.staff)return;
     add(box,el('h2',null,${tq('Stewards')}));
@@ -1313,11 +1329,14 @@ export function eventPage(id, env, meta = {}) {
         (x.kind==='dsq'?api('/api/events/'+id+'/dsq',{steamId:x.steamId,remove:true}):api('/api/events/'+id+'/penalty',{remove:x.id})).then(load,function(er){msg('swm',er.message)})};it.appendChild(rb)}
       box.appendChild(it)});
     if(!e.me.staff)return;
+    if(e.modFiles)modFiles(e.modFiles,box);
     if(!e.standings.length){add(box,el('p','note',${tq('Penalties can be given once drivers have started.')}));return}
     var f=el('div','stewform');
     f.innerHTML='<label><span>${ts('Driver')}</span><select id="pd"></select></label><label><span>${ts('Applies to')}</span><select id="ps"></select></label>'+
-      '<label><span>${ts('Seconds')}</span><input type="text" id="pt" placeholder="${ts('10 or -5')}"></label><label><span>${ts('Reason (everyone sees it)')}</span><input type="text" id="pr" maxlength="200" placeholder="${ts('e.g. cut at the hairpin after split 2')}"></label>';
-    var bt=el('div','row');var ab=el('button','btn small',${tq('Add penalty')});var qb=el('button','btn danger small',${tq('Disqualify')});add(bt,ab,qb);f.appendChild(bt);box.appendChild(f);
+      '<label><span>${ts('Reason (everyone sees it)')}</span><input type="text" id="pr" maxlength="200" placeholder="${ts('e.g. cut at the hairpin after split 2')}"></label>';
+    var ab=el('button','btn ghost small',${tq('Add penalty')}),qb=el('button','btn danger small',${tq('Disqualify')});box.appendChild(f);
+    // (who and why above; under it a time penalty, a stage's time, and the rest: each with its button beside it, all the same height)
+    var two=el('div','stewtwo'),p1=el('div','stewform');p1.innerHTML='<label><span>${ts('Time penalty (s)')}</span><input type="text" id="pt" placeholder="${ts('10 or -5')}"></label>';p1.appendChild(ab);two.appendChild(p1);box.appendChild(two);
     add(box,el('div','msg'));box.lastChild.id='swm';
     e.standings.forEach(function(r){var o=el('option',null,r.name+(r.status==='dsq'?' ('+${tq('DSQ')}+')':''));o.value=r.steamId;$('pd').appendChild(o)});
     var o0=el('option',null,${tq('The total')});o0.value='';$('ps').appendChild(o0);
@@ -1329,17 +1348,17 @@ export function eventPage(id, env, meta = {}) {
     // DNFs (24 Nov 2026): take a DNF back (the driver goes on from their next stage, the app with the car as it finished
     // the stage before), retire an entry, or set a stage's time (a finish the game lost: the entry moves on; or a
     // counted time corrected). The same driver, stage and reason fields; the time and its penalty below.
-    var f2=el('div','stewform');f2.innerHTML='<label><span>${ts('Stage time (m:ss.sss)')}</span><input type="text" id="pst" placeholder="4:12.345"></label>'+
+    var f2=el('div','stewform t2');f2.innerHTML='<label><span>${ts('Stage time (m:ss.sss)')}</span><input type="text" id="pst" placeholder="4:12.345"></label>'+
       '<label><span>${ts('Its penalty (s)')}</span><input type="text" id="psp" placeholder="0"></label>';
-    var bt2=el('div','row');var rb2=el('button','btn small',${tq('Take back DNF')}),tb2=el('button','btn small',${tq('Set stage time')}),
-      xb2=el('button','btn danger small',${tq('Retire (DNF)')}),yb2=el('button','btn ghost small',${tq('Ask for the replay')});add(bt2,rb2,tb2,xb2,yb2);
+    var bt2=el('div','stewacts');var rb2=el('button','btn ghost small',${tq('Take back DNF')}),tb2=el('button','btn ghost small',${tq('Set stage time')}),
+      xb2=el('button','btn danger small',${tq('Retire (DNF)')}),yb2=el('button','btn ghost small',${tq('Ask for the replay')});f2.appendChild(tb2);add(bt2,yb2,rb2,xb2,qb);
     // a stage cancelled for everyone (issue #117): the stage picked above, the reason; again: it counts again
     var cb2=el('button','btn danger small',${tq('Cancel the stage')});add(bt2,cb2);
     cb2.onclick=function(){var no=+$('ps').value;if(!no){msg('swm',${tq('Pick the stage to cancel.')});return}
       var on=!!(e.stages[no-1]&&e.stages[no-1].cancelled);
       if(!confirm(on?F(${tq('Count SS{0} again for everyone?')},no):F(${tq('Cancel SS{0} for everyone? Nobody\'s time on it counts, and the drivers out on it go on. The reason is shown to everyone.')},no)))return;
       api('/api/events/'+id+'/steward',{op:on?'uncancel':'cancel',stage:no,reason:$('pr').value}).then(load,function(er){msg('swm',er.message)})};
-    $('ps').onchange=function(){var s=e.stages[(+$('ps').value)-1];cb2.textContent=s&&s.cancelled?${tq('Count the stage again')}:${tq('Cancel the stage')}};f2.appendChild(bt2);box.insertBefore(f2,$('swm'));
+    $('ps').onchange=function(){var s=e.stages[(+$('ps').value)-1];cb2.textContent=s&&s.cancelled?${tq('Count the stage again')}:${tq('Cancel the stage')}};two.appendChild(f2);box.insertBefore(bt2,$('swm'));
     // (REPLAYS, src/replays.js: the driver's app sends that stage's replay by itself; the ones sent listed under)
     yb2.onclick=function(){if(!$('ps').value){msg('swm',${tq('Pick the stage the time is for.')});return}
       api('/api/events/'+id+'/steward',{steamId:$('pd').value,reason:$('pr').value||'stewards\\' check',op:'replay',stage:+$('ps').value})
@@ -1347,7 +1366,7 @@ export function eventPage(id, env, meta = {}) {
     fetch('/api/replays/event/'+id,{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(j){
       if(!j||!j.replays||!j.replays.length)return;var rl=el('div','decision');add(rl,el('b',null,${tq('Replays sent')}));
       j.replays.forEach(function(x){var a=el('a',null,' '+x.name+' · SS'+(x.stage)+' · '+(x.verdict==='clean'?${tq('clean')}:${tq('wants a look')}));a.href='/r/'+x.code;add(rl,el('div',null,a))});
-      box.insertBefore(rl,f2)});
+      box.insertBefore(rl,f)});
     function stw(body){return api('/api/events/'+id+'/steward',Object.assign({steamId:$('pd').value,reason:$('pr').value},body)).then(load,function(er){msg('swm',er.message)})}
     function parseT(s){var m=/^\\s*(?:(\\d+):)?(\\d+(?:[.,]\\d+)?)\\s*$/.exec(s||'');return m?Math.round(((+(m[1]||0))*60+parseFloat(m[2].replace(',','.')))*1000):NaN}
     rb2.onclick=function(){stw({op:'reinstate'})};
@@ -1463,7 +1482,9 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
         var many=CAT.classes.filter(function(k){return CAT.cars.some(function(c){return c.cls===k.cls&&S.cars.indexOf(c.name)>=0})}).length>1;
         if(many)byClassBox(b)}
       else{var cs=el('select');cs.style.marginTop='8px';b.appendChild(cs);
-        if(S.carMode==='car'){CAT.cars.forEach(function(c){opt(cs,c.name,c.name+' · '+c.cls,S.car)});cs.onchange=function(){S.car=this.value}}
+        if(S.carMode==='car'){CAT.cars.forEach(function(c){opt(cs,c.name,c.name+' · '+c.cls,S.car)});
+          // (the drivers' cars in the pool, src/mods.js: every driver installs it first)
+          (CAT.modCars||[]).forEach(function(c){opt(cs,c.name,c.name+' · '+c.cls+' · '+(c.members?${tq('supporters only')}:${tq('mod')}),S.car)});cs.onchange=function(){S.car=this.value;summary()}}
         else{CAT.classes.forEach(function(k){opt(cs,k.cls,k.cls+' ('+k.group+'): '+carsOf(k.cls),S.carClass)});cs.onchange=function(){S.carClass=this.value}}}
       rules(b);hiding(b);days(b)}
     if(o.after)o.after(b);summary()}
@@ -1531,7 +1552,7 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
         var r=el('div','st');add(r,el('span','no','SS'+no));
         // (every location's stages, the one new stages come from first: an event may cross several)
         var ss=el('select');[rally()].concat(CAT.rallies.filter(function(x){return x!==rally()})).forEach(function(g){if(!g)return;
-          var og=el('optgroup');og.label=TD(g.name);g.stages.forEach(function(x){opt(og,x.track,x.name+' · '+km(x.lengthM),s.track)});ss.appendChild(og)});
+          var og=el('optgroup');og.label=TD(g.name);g.stages.forEach(function(x){opt(og,x.track,x.name+' · '+km(x.lengthM)+(x.members?' · '+${tq('supporters only')}:''),s.track)});ss.appendChild(og)});
         // (a stage no event can take any more, in an event made before: shown as it is, until another is picked)
         if(!stageOf(s.track))opt(ss,s.track,String(s.track||'?'),s.track);
         ss.onchange=function(){s.track=this.value;S.touched=true;summary()};
@@ -1556,7 +1577,11 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     s.textContent=F(${tq('{0} · {1} · {2} of stages (limits: {3} stages, {4} days)')},P(${tqp('{0} stage', '{0} stages')},st.length),P(${tqp('{0} day', '{0} days')},S.days.length),km(m),CAT.limits.stages,CAT.limits.days);
     // (a stage whose new version comes at a set time, src/leagues.js catalog changes: an event open then would change halfway)
     var ch=[],at=0;st.forEach(function(x){var g=stageOf(x.track);if(g&&g.changes>Date.now()&&ch.indexOf(g.name)<0){ch.push(g.name);at=g.changes}});
-    if(ch.length){var wn=el('p','note',F(${tq('{0}: a new version comes on {1}. Close the event before then, or open it after: one open at that moment changes stages halfway.')},ch.join(', '),FDATETIME(at)));wn.style.color='#FFD60A';s.appendChild(wn)}}
+    if(ch.length){var wn=el('p','note',F(${tq('{0}: a new version comes on {1}. Close the event before then, or open it after: one open at that moment changes stages halfway.')},ch.join(', '),FDATETIME(at)));wn.style.color='#FFD60A';s.appendChild(wn)}
+    // (a mod its maker gives to supporters only, src/poolmods.js: whoever hasn't paid for it can't start)
+    var own=[];st.forEach(function(x){var g=stageOf(x.track);if(g&&g.members&&own.indexOf(g.name)<0)own.push(g.name)});
+    if(S.carMode==='car')(CAT.modCars||[]).forEach(function(c){if(c.members&&c.name===S.car)own.push(c.name)});
+    if(own.length){var on=el('p','note',F(${tq("{0}: only its maker's supporters can get it. Nobody else can drive this event.")},own.join(', ')));on.style.color='#FFD60A';s.appendChild(on)}}
   function body(){var b={rally:S.rally,rules:S.rules,stages:flat(),hide:S.hide};if(o.name!==false)b.name=S.name;if(o.window){b.opens=S.opens;b.closes=S.closes}
     if(S.carMode==='car')b.car=S.car;else if(S.carMode==='cars')b.cars=S.cars;else if(S.carMode==='classes')b.carClasses=S.carClasses;else b.carClass=S.carClass;
     if(S.carMode==='cars'||S.carMode==='classes')b.byClass=S.byClass!==false;return b}
@@ -1638,7 +1663,8 @@ function eventImporter(box,o){var mode=o.mode||'league',tz='',last=null;
 // ------------------------------------------------------------------ /rallies/new: a rally (0033), anyone's
 // One event, held by a league of its own (kind 'event'): public (every app lists it) or private (listed with a lock:
 // its code, or its invite link with the code in it, lets a driver in; 0043).
-// ?edit=<event id>: its maker changes it; ?from=<event id>: a new rally like that event.
+// ?edit=<event id>: its maker changes it; ?from=<event id>: a new rally like that event; ?rally=<place>, ?car=<name>: a
+// new one there, or in that car (a mod's card, src/modspage.js).
 export function rallyNewPage(env) {
   return shell(t('New rally') + ' · ACR Daily', `
   <div class="top"><div class="kick"><span class="kindtag rally">${t('Rally')}</span></div><h1 id="h">${t('New rally')}</h1>
@@ -1656,7 +1682,10 @@ export function rallyNewPage(env) {
         var hs=EV.hideSet||EV.hidden;S.hide=hs?{weather:!!hs.weather,times:!!hs.times,stages:!!hs.stages}:{weather:false,times:false,stages:false}}
       else if(src){builderFrom(S,src);S.name=src.name;var len=src.closes-src.opens;S.opens=Math.max(src.closes,Math.ceil(now/3600000)*3600000);S.closes=S.opens+len;
         if(src.league.kind==='event'){S.about=src.league.about||'';S.pub=src.league.public;S.hidden=!!src.league.hidden}}
-      else{S.opens=Math.ceil(now/3600000)*3600000;S.closes=S.opens+7*86400000;}
+      else{S.opens=Math.ceil(now/3600000)*3600000;S.closes=S.opens+7*86400000;
+        // (from a mod's card, /mods: its place, or its car)
+        var pl=Q.get('rally'),ca=Q.get('car');if(CAT.rallies.some(function(x){return x.name===pl}))S.rally=pl;
+        if(CAT.cars.concat(CAT.modCars||[]).some(function(c){return c.name===ca}))S.car=ca}
       B=eventBuilder($('b'),{cat:CAT,state:S,seasons:null,window:true,limited:limited,multi:true,after:function(b){
         var f=el('div');f.style.marginTop='22px';
         f.innerHTML='<label><span>${ts('About (optional)')}</span><textarea id="ra" maxlength="600" placeholder="${ts("What it is, what you would like drivers to keep to, your Discord...")}"></textarea></label>'+

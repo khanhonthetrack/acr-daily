@@ -144,6 +144,7 @@ def setup_options(ig, car, stage):
     public, to the car"): the car's own, the setup files saved here for that car (the player's own, a friend's), and
     the community's best for that car and stage (fetched once, in a thread) -> [{'key', 'title', 'sub'}]."""
     from . import setups
+    from .liveries import stars_text
     from .setupsui import surface_of
     a, p = ig.app, ig.prep
     out = [{'key': 'own', 'title': _('YOUR OWN'), 'sub': _('the setup in your garage')}]
@@ -171,7 +172,7 @@ def setup_options(ig, car, stage):
     for x in [x for x in p.get('setups') or () if x.get('code') not in have][:SETUPS_SHOWN]:
         who = (x.get('author') or {}).get('name') or '?'
         out.append({'key': 'pub:%s' % x['code'], 'title': x.get('title') or '?', 'code': x['code'],
-                    'sub': '%s · %s' % (who, i18n.n_('%d vote', '%d votes', x.get('votes', 0) or 0) % (x.get('votes', 0) or 0))})
+                    'sub': '%s · %s' % (who, stars_text(x, glyphs=False))})
     return out
 
 

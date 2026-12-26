@@ -33,6 +33,8 @@ Test builds also get stages made from the player's own copy of WRC Generations (
 Exporter and Sando Rally's Stage Export Tool, about 40 minutes per stage; nothing made leaves the PC), and Sando Rally's
 Chile BioBio, which is switched off for now.
 
+The drivers' own stages and cars come after these in the lists: see [mods.md](mods.md).
+
 ### How installing works
 
 Every item says what it needs, and INSTALL does all of it with the game closed (in the game, it closes the game,
@@ -68,6 +70,12 @@ once the new files are in and checked. Old files put in by hand are asked about 
 A track whose maker asks for an account (Balti Racing: a free Patreon sign-up) has `signup` in the catalogue: its row says
 so before INSTALL.
 
+### Stages and cars other programs install
+
+An item with `install: 'launcher'` is one ACR Daily knows but never installs, updates or removes: ACR Launcher's library, and
+mods drivers have from elsewhere. Its row says whether it's in the game (by its stages' ids, or a car's files), and its button opens ACR Launcher
+or the maker's page. [acr-launcher.md](acr-launcher.md) has who does what.
+
 ### Mods of your own, and how each one is
 
 DOWNLOADS › MY MODS lists the other mods in the game's folder. A .zip, .7z or .rar, a folder, or a mod's .pak, .ucas and .utoc
@@ -91,7 +99,7 @@ last. No set's files are changed; they're only read.
 It's built on the PC with retoc, UaTool and the game's mappings (Sando Rally's tools; the app downloads an archived
 copy of his Stage Export Tool, checked by SHA-256, if they aren't already there), and rebuilt whenever a set is added,
 removed or rebuilt. Sets that only come with Free Practice (the overtake.gg ones) are opened to the offline Rally
-Weekend in it, with three calendars per location. `client/acr_daily/stagelist.py`, `stagecalendars.py`.
+Weekend in it, with three calendars per location. So are the stages of any other mod in the game, ACR Launcher's too. `client/acr_daily/stagelist.py`, `stagecalendars.py`.
 
 Before it goes in, the new list is read back and compared with what was meant to be in it; if they differ, the one before stays.
 A set whose tables can't be read is left out and the others go in. Tables laid out for an older game version are read with
@@ -144,6 +152,7 @@ Car setups shared by the drivers, for a car and a stage (or any stage of a surfa
 - USE puts one on your car for the next DRIVE, which applies it when it sets up a daily or an event.
 - A setup is also a file (`.acrsetup`) to send to someone. Public setups are listed, best voted first; private ones are
   reached by their code (`/setups/<code>`, or OPEN A CODE in the game).
+- ACR Launcher's setup files, also `.acrsetup`, open here too.
 
 Code: `server/src/setups.js`, `setupspage.js`; `client/acr_daily/setups.py`, `setupsui.py`.
 

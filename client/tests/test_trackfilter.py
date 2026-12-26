@@ -35,6 +35,7 @@ class Filter(unittest.TestCase):
         self.assertEqual(len(ids()), len(ITEMS))
         self.assertFalse(tf.on(tf.state()))
         self.assertTrue(tf.on(dict(tf.state(), author='x')))
+        self.assertFalse(tf.on(dict(tf.state(), sort='top')), 'another order hides none')
 
     def test_by_country_author_surface_and_what_is_installed(self):
         self.assertEqual(ids(country='pt'), ['lousa', 'wrcg', 'demo'])
@@ -81,8 +82,8 @@ class InstallAll(unittest.TestCase):
 class Page(unittest.TestCase):
     def page(self, st):
         p = downloads.DownloadsPage.__new__(downloads.DownloadsPage)
-        p.tab, p.filter = 'tracks', st
-        p.app = NS(_items=lambda tab: ITEMS, _community_status=status)
+        p.tab, p.filter, p.upto, p.rank = 'tracks', st, downloads.LV_PAGE, {}
+        p.app = NS(_items=lambda tab: ITEMS, _community_status=status, rating=lambda i: {'gow': {'votes': 3, 'stars': 4.0}}.get(i, {}))
         p.d = NS(status=lambda key: {'state': 'none'})
         return p
 
@@ -96,6 +97,11 @@ class Page(unittest.TestCase):
             p.filter['country'] = 'pl'
             self.assertEqual(p.keys()[0], [('item', 'gow')])
             self.assertEqual(p._only(), {('item', 'gow')})
+            # in another order: all of them alike, the school too
+            p.filter.update(tf.state(), sort='name')
+            self.assertEqual([k[1] for k in p.keys()[0]], ['wrcg', 'gow', 'draw', 'demo', 'lousa', 'uzu', 'tossa'])
+            p.filter['sort'] = 'top'
+            self.assertEqual([k[1] for k in p.keys()[0]][:2], ['gow', 'uzu'])
 
 
 if __name__ == '__main__':

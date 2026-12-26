@@ -10,7 +10,7 @@
 import { CARS, carByName } from './cars.js';
 import { drawStages } from './cups.js';
 import { SURFACE } from './conditions.js';
-import { catalog, checkEvent, eventStatus, LIMITS, newCode, newLeagueId, OFFICIAL_OWNER, seasonStandings, text } from './leagues.js';
+import { siteCatalog, checkEvent, eventStatus, LIMITS, newCode, newLeagueId, OFFICIAL_OWNER, seasonStandings, text } from './leagues.js';
 import { eventsStandings, routesRows } from './leaguesapi.js';
 import { LICENCES, MEDALS, testId, medalOf, medalTimes } from './licences.js';
 import { CAREER, CHAMPS, champMoved, champOf, carFitsChamp, carsOfChamp, careerWeather, ECON, expectedPlace, finishPay, MAKES, OFFERS, offerPay, pairRivals,
@@ -127,7 +127,7 @@ export async function makeSeason(env, s, now, o = {}) {
   }
   if (!todo.length) { await markStmt(env, `made:${s.index}`, now).run(); return 0; }
   const leagues = o.leagues || await careerLeagues(env, now);
-  const cat = catalog(await routesRows(env));
+  const cat = siteCatalog(await routesRows(env));
   const seasons = await seasonRows(env, leagues, s, now);
   let made = 0;
   for (const no of todo) {

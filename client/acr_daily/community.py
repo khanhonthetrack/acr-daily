@@ -56,7 +56,7 @@ import urllib.error
 import urllib.request
 import zipfile
 
-from . import USER_AGENT, dlfolder, settings
+from . import USER_AGENT, acrlauncher, dlfolder, settings
 from .i18n import _
 from .saveslot import STEAM_APP
 
@@ -75,7 +75,8 @@ def support_of(it):
 
 class CommunityError(Exception):
     """kind: 'nogame', 'running', 'build', 'download', 'checksum', 'clash', 'files', 'manifest', 'page' (only a
-    browser downloads it: detail, its page)."""
+    browser downloads it: detail, its page), 'changed' (a driver's mod: the file at its link isn't the approved one any
+    more; detail, its page)."""
 
     def __init__(self, kind, detail=''):
         super().__init__(detail or kind)
@@ -177,6 +178,11 @@ def status(item, man, game, build=None, packs=None, env=None):
       'cantmake'    the tool couldn't convert something in it (env 'failed': stageexport.cant_make_in): left out of
                     INSTALL ALL; its own INSTALL tries again
       'install'     ready to be made
+      one the app doesn't install (`install` 'launcher', server src/poolmods.js):
+      'installed'   in the game, whoever put it there
+      'launcheroff' on this PC, switched off in ACR Launcher (acrlauncher.py)
+      'launcher'    in ACR Launcher's mod library: that installs it
+      'maker'       only its maker has it (their page, when it is known)
     """
     if not game:
         return 'nogame'
@@ -196,6 +202,12 @@ def status(item, man, game, build=None, packs=None, env=None):
         if have is not None:
             return 'update' if man and have and older(have, man['version']) else 'installed'
         return 'ready' if man and manager_exe(man) else 'install'
+    if item.get('install') == 'launcher':
+        if car_in_game(item, game) if item.get('kind') == 'car' else stages_in_game(item, packs):
+            return 'installed'
+        if acrlauncher.switched_off(game, item):
+            return 'launcheroff'
+        return 'launcher' if item.get('library') else 'maker'
     if item.get('install') in ('manager', 'link'):
         if stages_in_game(item, packs):
             have = manager_version(man) if item['install'] == 'manager' else None
@@ -204,6 +216,9 @@ def status(item, man, game, build=None, packs=None, env=None):
             return 'link'
         return 'ready' if man and manager_exe(man) else 'install'
     build = build or game_build(game)
+    if item.get('mod'):
+        from . import drivermods
+        return drivermods.status(game, item, man, build)
     if man and man.get('tcacr'):
         from . import tcstage
         return tcstage.status(game, item['id'], man, build)
@@ -344,7 +359,7 @@ def manifest(item, timeout=30):
             raise CommunityError('download', str(e))
     try:
         m = json.loads(data.decode('utf-8'))
-        assert m.get('id') == item['id'] and m.get('version') and m.get('zip', {}).get('sha256') and (m.get('files') or m.get('tcacr'))
+        assert m.get('id') == item['id'] and m.get('version') and m.get('zip', {}).get('sha256') and (m.get('files') or m.get('tcacr') or m.get('mod'))
         # (the version and id name the download's file in the app's folder: plain words only, no path in them)
         assert re.fullmatch(r'[A-Za-z0-9][A-Za-z0-9._-]{0,39}', str(m['version'])) and re.fullmatch(r'[a-z0-9-]{1,60}', m['id'])
         if m.get('tcacr'):                                   # (made on the PC whole: no files of its own named ahead)
@@ -368,6 +383,9 @@ def manifest(item, timeout=30):
             assert all(len(str(s)) == 64 for s in r['sha256'].values())
     except (ValueError, AssertionError, KeyError, TypeError, AttributeError):
         raise CommunityError('manifest', 'not a package manifest: %s' % url)
+    if m.get('mod'):                                         # (a driver's: whose, its stages, kept with what is put in)
+        from . import drivermods
+        drivermods.fill(item, m)
     page = m['zip'].get('page')
     if page and not re.fullmatch(r'https://[^\s]+', str(page)):
         raise CommunityError('manifest', 'not a download page: %s' % page)
@@ -530,6 +548,28 @@ def other_download(man, author='', places=None, now=time.time):
     return best and best[1:]
 
 
+def find_changed(man, since, places=None):
+    """A driver's mod's page gave the player another file than the approved one: a download of its name, come since then
+    (time.time()) and all there, that find_page_download doesn't take. -> its path, or None."""
+    name, size, want = str(man['zip'].get('name') or ''), int(man['zip'].get('size') or 0), man['zip']['sha256'].lower()
+    stem, _dot, ext = name.lower().rpartition('.')
+    if not man.get('mod') or not stem:
+        return None
+    # (a browser numbers a second one of the name: "Hill Climb (1).zip"; while it comes it has another name, or no bytes)
+    like = re.compile(re.escape(stem) + r'(?: ?\(\d+\))?\.' + re.escape(ext))
+    for root, _depth in places if places is not None else download_places():
+        try:
+            with os.scandir(root) as it:
+                for e in it:
+                    if like.fullmatch(e.name.lower()) and e.is_file():
+                        st = e.stat()
+                        if st.st_mtime >= since and st.st_size > 0 and (st.st_size != size or _file_sha(e.path) != want):
+                            return e.path
+        except OSError:
+            continue
+    return None
+
+
 def _beside(where, name):
     """The file `name` next to `where`: an address (its folder on the web) or a path on this PC (tests, a copy at hand:
     C:\\...\\manifest.json on Windows, which has no / to split at)."""
@@ -538,8 +578,17 @@ def _beside(where, name):
     return os.path.join(os.path.dirname(where), name)
 
 
+def builds(man):
+    """Its install builds something on this PC first (its 'build' step): a driver's mod when the file its author sent in is a
+    stage to be made here (one inside an archive is only known once it is open)."""
+    return bool(man.get('assemble') or man.get('kit') or man.get('tcacr')
+                or man.get('mod') and str(man['zip'].get('name') or '').lower().endswith('.tcacr'))
+
+
 def cache_path(man):
-    return dlfolder.path('community', '%s-%s.zip' % (man['id'], man['version']))
+    # (a driver's mod by its file too: its author may send in another one under the same number while it isn't up yet)
+    own = '-' + str(man['zip']['sha256'])[:8] if man.get('mod') else ''
+    return dlfolder.path('community', '%s-%s%s.zip' % (man['id'], man['version'], own))
 
 
 def _parts(man):
@@ -586,7 +635,7 @@ def download(man, progress=None, cancel=None, timeout=60):
     try:
         with open(tmp, 'ab' if have else 'wb') as out:
             for url, part_size, part_sha in parts:
-                ph = hashlib.sha256()
+                ph, whole = hashlib.sha256(), 0
                 if url.startswith(('http://', 'https://')):
                     headers = {'User-Agent': USER_AGENT}
                     if have:
@@ -600,8 +649,9 @@ def download(man, progress=None, cancel=None, timeout=60):
                         have = 0
                         out.seek(0)
                         out.truncate()
+                    whole = int(src.headers.get('Content-Length') or 0) + have if src.headers.get('Content-Length') else 0
                     if len(parts) == 1:
-                        size = int(src.headers.get('Content-Length') or 0) + have or size
+                        size = whole or size
                 else:                                    # (a file: tests, or a copy at hand)
                     src = open(url, 'rb')
                     if have:
@@ -625,6 +675,9 @@ def download(man, progress=None, cancel=None, timeout=60):
                         done += len(b)
                         if progress:
                             progress(done, size)
+                # (the connection closed in the middle of it: read() just ends, and half of it was taken for another file and thrown away)
+                if len(parts) == 1 and done < whole:
+                    raise OSError('cut off after %d of %d bytes' % (done, whole))
                 if part_sha and ph.hexdigest() != part_sha:
                     raise CommunityError('checksum', 'a part of the download is not the expected file (try again)')
     except CommunityError as e:
@@ -641,10 +694,27 @@ def download(man, progress=None, cancel=None, timeout=60):
             raise CommunityError('page', man['zip']['page'])
         raise CommunityError('download', str(e))
     if h.hexdigest() != want:
+        kind = _not_it(tmp, done, size) if man.get('mod') and man['zip'].get('page') else 'checksum'
+        if kind != 'checksum':
+            _rm(tmp)
+            raise CommunityError(kind, man['zip']['page'])
         _rm(tmp)
         raise CommunityError('checksum', 'the download is not the expected file (try again)')
     os.replace(tmp, path)
     return path
+
+
+def _not_it(path, done, size):
+    """What a driver's mod's link gave in place of the approved file: 'changed' (a mod, whole, but another: its author has
+    put a new one there), 'page' (a web page: Google Drive shows one before a big file, so the player's browser gets it)
+    or 'checksum' (cut short, or anything else: try again)."""
+    from . import liveries
+    with open(path, 'rb') as f:
+        head = f.read(512).lstrip(b'\xef\xbb\xbf \t\r\n')
+    if head.startswith(b'<'):
+        return 'page'
+    kind = liveries.archive_kind(path)                   # (a zip cut short doesn't read as one; a .rar and a .7z do)
+    return 'changed' if kind == 'zip' or kind and done >= size else 'checksum'
 
 
 def _file_sha(path):
@@ -1275,8 +1345,14 @@ def install(game, man, zip_path, force=False, say=None, progress=None):
     build = game_build(game)
     if man.get('acrBuild') and build and str(man['acrBuild']) != str(build):
         raise CommunityError('build', 'made for ACR build %s; yours is %s' % (man['acrBuild'], build))
+    from . import drivermods
+    if man.get('mod'):
+        return drivermods.install(game, man, zip_path, say, tell)
     if man.get('tcacr'):
         return build_stage(game, man, zip_path, say, tell)
+    theirs = drivermods.in_the_way(game, man)
+    if theirs:
+        raise CommunityError('files', _('%s has files of the same names in the game: take that one out first.') % theirs)
     clash = clashes(game, man)
     if clash and not force:
         raise CommunityError('clash', ', '.join(clash))
@@ -1422,6 +1498,8 @@ def _install(game, man, zip_path, clash, say, tell):
         raise CommunityError('files', str(e))
     d = installed(game)
     d[man['id']] = {'version': str(man['version']), 'acrBuild': made_for, 'files': written, 'at': int(time.time())}
+    if man.get('kit') or renamed:                        # (made or packed again on this PC: its files are like nobody else's, modprint.py)
+        d[man['id']]['built'] = True
     if reg:
         d[man['id']]['registry'] = reg
     _save_installed(game, d)
@@ -1959,21 +2037,65 @@ def stage_packs(game, ids=()):
         if dirpath[len(paks):].count(os.sep) >= 3:
             dirs[:] = []                                 # (a pack sits in Paks, ~mods or a folder in them)
         for n in names:
-            if not n.lower().endswith('.utoc') or _STOCK.match(n):
+            # (ACR Launcher's own: the pace notes edited there name stages that may not be in the game any more)
+            if not n.lower().endswith('.utoc') or _STOCK.match(n) or acrlauncher.own(n):
                 continue
             p = os.path.join(dirpath, n)
-            try:
-                if os.path.getsize(p) > PACK_MAX:
-                    continue
-                with open(p, 'rb') as f:
-                    data = f.read()
-            except OSError:
-                continue
-            found = {m.group(1).decode() for m in _PACENOTE.finditer(data)}
-            found.update(i for i, b in want if b in data)
+            found = pack_stages(p, want)
             if found:
-                out[os.path.relpath(p, paks)] = sorted(found)
+                out[os.path.relpath(p, paks)] = found
     return out
+
+
+def pack_of(game, stage_id=None, car_id=None):
+    """The container in the game that a stage or a car of a mod is in: (its name, [the stages' ids in it]), or None. A car's own
+    blueprint is BC_<its id>."""
+    if stage_id:
+        want = _stage_keys(stage_id)
+        for path, ids in stage_packs(game, [stage_id]).items():
+            if any(want & _stage_keys(i) for i in ids):
+                return os.path.splitext(os.path.basename(path))[0], ids
+        return None
+    want = str(car_id or '-').lower()
+    for d, _dirs, names in os.walk(os.path.dirname(mods_dir(game)) if game else ''):
+        for n in names:
+            if n.lower().endswith('.utoc') and not _STOCK.match(n) and not acrlauncher.own(n) and want in blueprints(os.path.join(d, n)):
+                return os.path.splitext(n)[0], []
+    return None
+
+
+_BLUEPRINT = re.compile(rb'BC_([A-Za-z0-9]{3,60})\.uasset')
+_blueprints = {}                 # path -> ((size, time), the names in it): a car is asked for as its row is drawn
+
+
+def blueprints(utoc):
+    """The cars (and their parts) a container has, by its index: their names in small letters. Read again only when it changes."""
+    try:
+        st = os.stat(utoc)
+        key = (st.st_size, st.st_mtime_ns)
+        if _blueprints.get(utoc, (None,))[0] != key:
+            found = frozenset()
+            if st.st_size <= PACK_MAX:
+                with open(utoc, 'rb') as f:
+                    found = frozenset(m.decode().lower() for m in _BLUEPRINT.findall(f.read()))
+            _blueprints[utoc] = (key, found)
+        return _blueprints[utoc][1]
+    except OSError:
+        return frozenset()
+
+
+def pack_stages(utoc, want=()):
+    """The stages a container has, by its index: sorted ids. want: [(id, its bytes)] looked for by name too."""
+    try:
+        if os.path.getsize(utoc) > PACK_MAX:
+            return []
+        with open(utoc, 'rb') as f:
+            data = f.read()
+    except OSError:
+        return []
+    found = {m.group(1).decode() for m in _PACENOTE.finditer(data)}
+    found.update(i for i, b in want if b in data)
+    return sorted(found)
 
 
 # Stages whose package names them otherwise than the game's stage list (read from the packages, 22 Dec 2026): put in by hand,
@@ -2004,18 +2126,24 @@ def car_sets(item):
 
 def car_version(item, game):
     """The version of a car its maker's installer puts in (kind 'car') that is in the game: that of the first of its
-    car_sets with every file in the game's Paks, or in Paks\\~mods ('' = in, its version not said), or None: not in.
-    Its installer can take the car out again (and put it back), so this is looked at each time."""
+    car_sets with every file in the game's Paks, in Paks\\~mods or in one folder of ~mods ('' = in, its version not said), or None:
+    not in. Its installer can take the car out again (and put it back), so this is looked at each time. One of the pool's
+    (`carId`: ACR Launcher's, a maker's own): by its id, whatever its files are called in this game."""
+    if game and item.get('carId') and pack_of(game, car_id=item['carId']):
+        return ''
     sets = car_sets(item)
     if not game or not sets:
         return None
-    have = set()
+    have, folders = set(), []
     for folder in (os.path.dirname(mods_dir(game)), mods_dir(game)):
         try:
             have.update(n.lower() for n in os.listdir(folder))
         except OSError:
             pass
-    return next((version for version, names in sets if all(n in have for n in names)), None)
+    # (ACR Launcher keeps each mod in a folder of its own: ~mods\\Cars\\<mod>)
+    for d, _dirs, names in os.walk(mods_dir(game)):
+        folders.append({n.lower() for n in names})
+    return next((version for version, names in sets if any(all(n in f for n in names) for f in [have] + folders)), None)
 
 
 def car_in_game(item, game):

@@ -1,21 +1,22 @@
-"""DOWNLOADS › TRACKS: the list narrowed down (the user, 25 Dec 2026: "maybe add filters or sth to pick based on country or
+"""DOWNLOADS › TRACKS and CARS: the list narrowed down (the user, 25 Dec 2026: "maybe add filters or sth to pick based on country or
 author or sth...the list is becoming very long"): by country, author, surface and what is installed, and by any word
 (accents don't matter: 'lousa' finds Lousã).
 
 match, choices: which tracks, and what each menu offers with how many it would leave (the other filters as they are).
-TrackBar: the line of it over the list. What is picked stays while the app runs (the launcher keeps it: state())."""
+TrackBar: the line of it over the list, with the order they come in. What is picked stays while the app runs (the launcher keeps it: state())."""
 import tkinter as tk
 import unicodedata
 
-from .i18n import _
+from .i18n import _, n_
 
 NOWHERE = '-'                    # country: a track drawn by hand, in none
 HERE = {'yes': lambda: _('Installed'), 'no': lambda: _('Not installed'), 'update': lambda: _('Update ready')}
 FIELDS = ('country', 'author', 'surface', 'here')
+SORTS = {'': lambda: _('Sort'), 'top': lambda: _('Top rated'), 'name': lambda: _('Name')}
 
 
 def state():
-    return {'find': '', 'country': '', 'author': '', 'surface': '', 'here': ''}
+    return {'find': '', 'country': '', 'author': '', 'surface': '', 'here': '', 'sort': ''}
 
 
 def plain(s):
@@ -71,35 +72,35 @@ def choices(items, st, field, status=lambda it: ''):
 
 
 def on(st):
-    return any(str(v).strip() for v in st.values())
+    return any(str(v).strip() for f, v in st.items() if f != 'sort')
 
 
 class TrackBar:
-    """note: the tab's own words over the list: how many are shown takes their place while some are not. items() -> the tracks as they come; status(item) -> how each is; changed(): the list drawn again."""
+    """items() -> the tracks (or cars) as they come; status(item) -> how each is; changed(): another list. every: the
+    page's INSTALL ALL, made in the line under the menus (row), beside how many are shown."""
 
-    def __init__(self, page, parent, note, st, items, status, changed):
-        from .downloads import ACC, BG, LINE2, MUTED, PANEL, WHITE
+    def __init__(self, page, parent, st, items, status, changed):
+        from .downloads import ACC, BG, FG2, LINE2, MUTED, PANEL, WHITE
         self.page, self.st, self.items, self.status, self.changed = page, st, items, status, changed
-        self.note, self._note = note, note.pack_info()
         self.names = {'country': _('Country'), 'author': _('Author'), 'surface': _('Surface'), 'here': _('Status')}
         line = self.f = tk.Frame(parent, bg=BG)
         line.pack(fill='x', pady=(8, 0))
         self.b = {}
-        for f in FIELDS:
+        for f in (*FIELDS, 'sort'):
             b = self.b[f] = page.L._button(line, '', lambda f=f: self.menu(f), size=10)
             b.configure(padx=10)
         e = self.entry = tk.Entry(line, bg=PANEL, fg=WHITE, insertbackground=WHITE, relief='flat', font=(page.font, 10),
-                                  width=20, highlightthickness=1, highlightbackground=LINE2, highlightcolor=ACC)
+                                  width=18, highlightthickness=1, highlightbackground=LINE2, highlightcolor=ACC)
         e.insert(0, st['find'])
-        e.pack(side='right', ipady=4)
+        e.pack(side='right', fill='y')
         tk.Label(line, text=_('Search'), bg=BG, fg=MUTED, font=(page.font, 9)).pack(side='right', padx=(8, 8))
         e.bind('<KeyRelease>', lambda _e: self.find(e.get()))
         # how many of them are shown, and all of them again (only while some are not)
-        self.said = tk.Frame(note.master, bg=BG)
-        self.count = tk.Label(self.said, bg=BG, fg=WHITE, font=(page.font, 10))
+        self.row = tk.Frame(parent, bg=BG)
+        self.row.pack(fill='x', pady=(8, 0))
+        self.count = tk.Label(self.row, bg=BG, fg=FG2, font=(page.font, 10), pady=2)
         self.count.pack(side='left')
-        a = tk.Label(self.said, text=_('SHOW ALL'), bg=BG, fg=ACC, font=(page.cond, 11), cursor='hand2')
-        a.pack(side='left', padx=(12, 0))
+        a = self.all = tk.Label(self.row, text=_('Show all'), bg=BG, fg=WHITE, font=(page.font, 10, 'underline'), cursor='hand2')
         a.bind('<Button-1>', lambda _e: self.clear())
 
     def find(self, words):
@@ -112,7 +113,7 @@ class TrackBar:
         self.changed()
 
     def clear(self):
-        self.st.update(state())
+        self.st.update(state(), sort=self.st['sort'])
         self.entry.delete(0, 'end')
         self.changed()
 
@@ -130,6 +131,8 @@ class TrackBar:
 
     def offers(self, field):
         """A menu's lines: [(words, what it does)], (None, None) a line between."""
+        if field == 'sort':
+            return [(w() if v else _('As they come'), lambda v=v: self.pick('sort', v)) for v, w in SORTS.items()]
         items = self.items()
         every = sum(match(it, self.st, self.status(it), skip=field) for it in items)
         out = [('%s (%d)' % (_('All'), every), lambda: self.pick(field, '')), (None, None)]
@@ -142,10 +145,10 @@ class TrackBar:
         from .downloads import LINE2, WHITE
         items = self.items()
         for f, b in self.b.items():
-            have = choices(items, self.st, f, self.status)
-            if self.st[f] and items and f != 'here' and self.st[f] not in [v for v, _w, _n in have]:
+            have = [(v, w(), 0) for v, w in SORTS.items()] if f == 'sort' else choices(items, self.st, f, self.status)
+            if self.st[f] and items and f not in ('here', 'sort') and self.st[f] not in [v for v, _w, _n in have]:
                 self.st[f] = ''                      # (its last track is gone from the catalogue)
-            words = dict([(v, w) for v, w, _n in have], **{'': self.names[f]}).get(self.st[f]) or HERE[self.st[f]]()
+            words = dict([(v, w) for v, w, _n in have], **({} if f == 'sort' else {'': self.names[f]})).get(self.st[f]) or HERE[self.st[f]]()
             words += '  ▾'
             if b['text'] != words:
                 b.configure(text=words)
@@ -154,11 +157,10 @@ class TrackBar:
                 b.pack(side='left', padx=(0, 8))
             elif not have and b.winfo_manager():
                 b.pack_forget()
-        if on(self.st):
-            self.count.configure(text=_('%d of %d tracks') % (shown, of))
-            if not self.said.winfo_manager():
-                self.note.pack_forget()
-                self.said.pack(side='left')
-        elif self.said.winfo_manager():
-            self.said.pack_forget()
-            self.note.pack(**self._note)
+        cars = self.page.tab == 'cars'
+        self.count.configure(text='' if not of else (_('%d of %d cars') if cars else _('%d of %d tracks')) % (shown, of) if on(self.st) else (
+            (_('%d car') if of == 1 else _('%d cars')) if cars else n_('%d track', '%d tracks', of)) % of)
+        if on(self.st) and not self.all.winfo_manager():
+            self.all.pack(side='left', padx=(12, 0))
+        elif not on(self.st) and self.all.winfo_manager():
+            self.all.pack_forget()

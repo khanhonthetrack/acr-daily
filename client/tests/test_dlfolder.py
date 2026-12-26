@@ -161,7 +161,7 @@ class Folder(Base):
 
 
 class Where(Base):
-    """#160: the line by CHANGE FOLDER says where the downloads are and where what's installed is (the game's folder),
+    """#160: the FOLDERS menu says where the downloads are and where what's installed is (the game's folder),
     with what each holds."""
 
     def test_both_places_and_their_sizes(self):
@@ -169,21 +169,17 @@ class Where(Base):
         self.put(game, {'acr/Content/Paks/~mods/zz_london_P.pak': b'p' * 3000, 'acr/Content/Paks/~mods/zz_london_P.utoc': b'u'})
         page = downloads.DownloadsPage.__new__(downloads.DownloadsPage)
         page.app = NS(_community_game=game)
-        self.assertIn(self.home, page.where_text())           # (not measured yet: the folders without sizes)
+        self.assertEqual([x[1:] for x in page.places()], [(self.home, None)])     # (not measured yet: the folders without sizes)
         page._measure()
         mods = os.path.join(game, 'acr', 'Content', 'Paks', '~mods')
         self.assertEqual(page._sizes, (dlfolder.size(), mods, 3001), 'the fast count = dlfolder.size')
-        lines = page.where_text().split('\n')
-        self.assertEqual(len(lines), 2)
-        self.assertIn(self.home, lines[0])
-        self.assertIn(mods, lines[1])
-        self.assertIn("game's folder", lines[1])
+        self.assertEqual([x[1:] for x in page.places()], [(self.home, dlfolder.size()), (mods, 3001)])
 
     def test_no_game_found(self):
         page = downloads.DownloadsPage.__new__(downloads.DownloadsPage)
         page.app = NS(_community_game=None)
         page._measure()
-        self.assertEqual(len(page.where_text().split('\n')), 1)
+        self.assertEqual(len(page.places()), 1)
 
 
 class Page(Base):

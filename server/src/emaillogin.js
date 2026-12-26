@@ -264,7 +264,10 @@ export function privacyPage(env) {
   ${p(t('Plus what you set yourself: a name, a picture, a flag, a team.'))}
   <h2>${esc(t('What you do here'))}</h2>
   ${p(t('Your runs and results, which are public, and your messages, which the site\'s admins can read to check a report. Messages are deleted after 180 days.'))}
+  ${p(t('When you drive a mod, the app tells us which version you have: the names, sizes and checksums of its files, and any other mod that changes them. It never sends the files. The event\'s organizer can see if your version is different from the others\'.'))}
+  ${p(t('If you drive a stage or a car we don\'t know yet, the app sends its ID, its file name and the line you drove, so others can race on it too. We delete that after a year.'))}
   ${p(t('For a day we keep a code made from your internet address when you ask for a sign-in email, so nobody can flood a mailbox. Cloudflare runs our servers and sends the emails.'))}
+  ${p(t('If you ask us to take a mod down, we only use your name and email to reply, and we delete them 90 days later.'))}
   <h2>${esc(t('Having it deleted'))}</h2>
   ${p(t('An email account: DELETE MY ACCOUNT on your driver page. Your address, name, picture and messages are gone at once; your results stay, without your name. A Steam account: ask through the report page.'))}
   </div>`, 'account().catch(function(){});', env);

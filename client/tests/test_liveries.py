@@ -237,6 +237,7 @@ class Download(Base):
     def test_stars(self):
         self.assertEqual(lvs.stars_text({'votes': 2, 'stars': 4.5}), '★★★★☆ 4.5 · 2 votes')
         self.assertEqual(lvs.stars_text({'votes': 0}), 'No votes yet')
+        self.assertEqual(lvs.stars_text({'votes': 3}, glyphs=False), '3 votes', 'a server that has only likes')
 
 
 if __name__ == '__main__':

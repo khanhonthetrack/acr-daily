@@ -867,6 +867,23 @@ CREATE TABLE IF NOT EXISTS livery_shots (
   created   INTEGER NOT NULL
 );
 
+-- Stars for the stages and cars that aren't a driver's own mod (src/ratings.js, migration 0116).
+-- What has no table of its own for them: the catalogue's stages and cars, ACR Launcher's, the rally school
+CREATE TABLE IF NOT EXISTS item_votes (
+  item     TEXT NOT NULL,                -- its id in /api/community ('acrdaily-london', 'pool-...'), or 'uzu'
+  steam_id TEXT NOT NULL,
+  stars    INTEGER NOT NULL,             -- 1..5
+  created  INTEGER NOT NULL,
+  PRIMARY KEY (item, steam_id)
+);
+CREATE INDEX IF NOT EXISTS item_votes_driver ON item_votes (steam_id);
+CREATE TABLE IF NOT EXISTS item_stars (  -- each one's sum, kept with item_votes
+  item      TEXT PRIMARY KEY,
+  votes     INTEGER NOT NULL DEFAULT 0,
+  stars_sum INTEGER NOT NULL DEFAULT 0
+);
+
+
 -- One vote a driver a livery (1 to 5 stars; a second vote changes the first)
 CREATE TABLE IF NOT EXISTS livery_votes (
   livery_id INTEGER NOT NULL,
@@ -883,6 +900,136 @@ CREATE TABLE IF NOT EXISTS livery_flags (
   created   INTEGER NOT NULL,
   PRIMARY KEY (livery_id, steam_id)
 );
+-- The drivers' mods (src/mods.js, /mods, the app's DOWNLOADS; migration 0112): stages and cars.
+-- Never the file: its author's link, and the size and SHA-256 of the file the admin approved, which the app checks
+CREATE TABLE IF NOT EXISTS mods (
+  id          INTEGER PRIMARY KEY AUTOINCREMENT,   -- (the catalogue's item: mod-<id>)
+  steam_id    TEXT NOT NULL,             -- who sent it (signed in with Steam)
+  kind        TEXT NOT NULL,             -- track / car (src/mods.js KINDS)
+  title       TEXT NOT NULL,
+  author      TEXT NOT NULL,             -- who made it, as the sender gives it
+  version     TEXT NOT NULL,             -- the author's own
+  build       TEXT,                      -- the game's build it is made for (Steam's build id); NULL: any
+  location    TEXT,                      -- a stage's place, as events list it ('Estonia')
+  surface     TEXT,                      -- a stage's: Tarmac / Gravel / Snow / Mixed
+  description TEXT,
+  link        TEXT,                      -- where the file is (https): its author's page, or the file itself
+  file_name   TEXT,
+  file_size   INTEGER,                   -- bytes
+  sha256      TEXT,                      -- of the whole file, taken in the sender's browser (never uploaded)
+  stages      TEXT,                      -- JSON [{stageId, name}]: the game's ids of a stage mod's stages
+  car         TEXT,                      -- JSON {id, telemetry, cls}: a car's id in the game's list, its name in the telemetry (both from its sender's run)
+  earth       TEXT,                      -- JSON {stage id: [lat, lon, rotDeg, scale]}: where its stages are, as its sender put them on the map (src/modmap.js)
+  events      INTEGER NOT NULL DEFAULT 0,   -- a car in the pool (from its publishing on, unless the admin takes it out)
+  status      TEXT NOT NULL,             -- testing / pending / published / rejected / hidden / removed (src/mods.js STATUSES)
+  note        TEXT,                      -- for the sender: why it was turned down or taken off
+  next        TEXT,                      -- a new version waiting for the admin: JSON of the fields above (this one stays up)
+  next_ready  INTEGER NOT NULL DEFAULT 0,   -- its sender has done the runs with it: the admin's turn
+  clicks      INTEGER NOT NULL DEFAULT 0,
+  votes       INTEGER NOT NULL DEFAULT 0,   -- kept with mod_votes
+  stars_sum   INTEGER NOT NULL DEFAULT 0,
+  flags       INTEGER NOT NULL DEFAULT 0,   -- reports since the admin last looked (mod_flags)
+  shot_v      TEXT,                      -- the preview's version (its address changes with it)
+  created     INTEGER NOT NULL,
+  updated     INTEGER NOT NULL,
+  published   INTEGER,                   -- first shown
+  access      TEXT,                      -- NULL: anyone's / members: for its maker's supporters only, whose link is their page (0113)
+  upload      TEXT                       -- mod_uploads.id: hosted here, as its author chose; NULL: at its author's link (0115)
+);
+CREATE INDEX IF NOT EXISTS mods_status ON mods (status, kind);
+CREATE INDEX IF NOT EXISTS mods_driver ON mods (steam_id, created);
+CREATE INDEX IF NOT EXISTS mods_created ON mods (created);
+
+-- A mod's preview, squeezed by the browser; waiting 1: the one of its new version, until the admin has looked
+CREATE TABLE IF NOT EXISTS mod_shots (
+  mod_id  INTEGER NOT NULL,
+  waiting INTEGER NOT NULL DEFAULT 0,
+  type    TEXT NOT NULL,                 -- image/jpeg / image/png / image/webp
+  data    BLOB NOT NULL,
+  created INTEGER NOT NULL,
+  PRIMARY KEY (mod_id, waiting)
+);
+
+-- One rating a driver a mod: 1 to 5 stars, and a few words if they like (a second one changes the first)
+CREATE TABLE IF NOT EXISTS mod_votes (
+  mod_id   INTEGER NOT NULL,
+  steam_id TEXT NOT NULL,
+  stars    INTEGER NOT NULL,
+  body     TEXT,
+  created  INTEGER NOT NULL,
+  PRIMARY KEY (mod_id, steam_id)
+);
+
+-- "Report": one a driver a mod, until the admin has looked (then cleared)
+CREATE TABLE IF NOT EXISTS mod_flags (
+  mod_id   INTEGER NOT NULL,
+  steam_id TEXT NOT NULL,
+  reason   TEXT NOT NULL,                -- link / changed / broken / stolen (src/mods.js REASONS)
+  created  INTEGER NOT NULL,
+  note     TEXT,                         -- "someone else's work": whose, and where the original is (0115)
+  PRIMARY KEY (mod_id, steam_id)
+);
+
+-- The clean runs its sender has done with a mod's file (the user, 24 Dec 2026: "The stages have to be run at least once by
+-- the submitter. If you submit 24 then drive 24"): every stage of a stage mod, a car once. All in: the admin's turn; once
+-- it is up they are its stages' routes (src/mods.js)
+CREATE TABLE IF NOT EXISTS mod_runs (
+  mod_id   INTEGER NOT NULL,
+  sha256   TEXT NOT NULL,                -- the file they were driven with: another file, all of them again
+  stage    TEXT NOT NULL,                -- the stage's id as the game itself has it (its save); a car's: '' (whatever stage)
+  track    TEXT NOT NULL,                -- the stage's name in the telemetry
+  car      TEXT NOT NULL,                -- the car's name in the telemetry
+  car_id   TEXT,                         -- its id in the game's list, from the save
+  points   TEXT,                         -- JSON [[x, z], ...]: the stage's route; a car's run: none
+  line     TEXT,                         -- the same with few points, for the page's cards (src/modmap.js thinLine)
+  length   REAL NOT NULL,                -- m
+  clock_ms INTEGER NOT NULL,
+  created  INTEGER NOT NULL,
+  PRIMARY KEY (mod_id, sha256, stage)
+);
+
+-- (a mod's stages looked up by their id: src/mods.js loadMods)
+CREATE INDEX IF NOT EXISTS routes_stage ON routes (stage_id);
+
+-- Stages and cars that are in the pool though ACR Daily doesn't install them (src/poolmods.js; migration 0113): ACR Launcher's
+-- library, and the ones found in drivers' own games. Never a file, never a link to one
+CREATE TABLE IF NOT EXISTS pool_mods (
+  ref         TEXT PRIMARY KEY,          -- the library's own id ('poland-gmina-mragowo'), or a found one's ('x-' + its pak)
+  source      TEXT NOT NULL,             -- acrlauncher (its library) / found (in drivers' games)
+  kind        TEXT NOT NULL,             -- track / car
+  title       TEXT NOT NULL,
+  author      TEXT NOT NULL,
+  author_url  TEXT,                      -- its maker's page (https), for who wants it
+  version     TEXT,
+  sha256      TEXT,                      -- the library's, of its package: when it changes, its ids are read again
+  location    TEXT,                      -- a stage's place, as events list it
+  surface     TEXT,                      -- Tarmac / Gravel / Snow / Mixed, when known
+  paks        TEXT NOT NULL DEFAULT '[]',   -- JSON: its containers' names in the game, without extension
+  stages      TEXT NOT NULL DEFAULT '[]',   -- JSON [{stageId, name}]
+  car         TEXT,                      -- JSON {id, telemetry, cls}: in the pool once all three are known
+  access      TEXT,                      -- NULL: anyone's / members: for its maker's supporters (Patreon...) only
+  held        TEXT NOT NULL DEFAULT '[]',   -- JSON: the fields the admin set, which the sync leaves as they are
+  status      TEXT NOT NULL,             -- listed / waiting (found, not enough drivers yet) / gone (off the library) / hidden (the admin)
+  looked      TEXT,                      -- the sha256 its ids were read from
+  created     INTEGER NOT NULL,
+  updated     INTEGER NOT NULL
+);
+
+-- Clean runs on a stage or in a car the site doesn't know (or whose name in the telemetry it doesn't): one a driver each
+CREATE TABLE IF NOT EXISTS pool_runs (
+  key      TEXT NOT NULL,                -- 'stage:<id>' / 'car:<id>', in small letters
+  steam_id TEXT NOT NULL,
+  id       TEXT NOT NULL,                -- as the game spells it
+  name     TEXT NOT NULL,                -- the stage's or the car's in the telemetry
+  pak      TEXT NOT NULL,                -- the container it is in
+  ids      TEXT NOT NULL,                -- JSON: that container's stages
+  points   TEXT,                         -- JSON [[x, z], ...]: a stage's
+  length   REAL,
+  created  INTEGER NOT NULL,
+  PRIMARY KEY (key, steam_id)
+);
+CREATE INDEX IF NOT EXISTS pool_runs_created ON pool_runs (created);
+
 -- A test build's daily runs that didn't count (src/voids.js): started with START OFFICIAL RALLY and finished, but without
 -- the game's official time (Practice, Single Rally Stage, or a time the game lost). Not DNFs: their start is forgotten
 -- (attempts), so the driver's next run can count. Kept for the admin. Public builds never send them.
@@ -1361,7 +1508,8 @@ CREATE TABLE IF NOT EXISTS setups (
   votes INTEGER NOT NULL DEFAULT 0,
   downloads INTEGER NOT NULL DEFAULT 0,
   created INTEGER NOT NULL,
-  updated INTEGER NOT NULL
+  updated INTEGER NOT NULL,
+  stars_sum INTEGER NOT NULL DEFAULT 0   -- kept with setup_votes, as votes (how many)
 );
 CREATE INDEX IF NOT EXISTS setups_car ON setups (car, public, votes);
 CREATE INDEX IF NOT EXISTS setups_driver ON setups (steam_id, created);
@@ -1369,6 +1517,7 @@ CREATE TABLE IF NOT EXISTS setup_votes (
   code TEXT NOT NULL,
   steam_id TEXT NOT NULL,
   created INTEGER NOT NULL,
+  stars INTEGER NOT NULL DEFAULT 5,      -- 1..5
   PRIMARY KEY (code, steam_id)
 );
 
@@ -1898,3 +2047,69 @@ CREATE TABLE IF NOT EXISTS rank_done (
 );
 -- (a session by its event: the driver page's graph names each)
 CREATE INDEX IF NOT EXISTS idx_live_sessions_event ON live_sessions (event_id);
+
+-- Which files a time on a mod's stage, or in a mod's car, was driven with (the user, 26 Dec 2026: "build the fingerprints first").
+-- src/modprints.js, docs/mods.md. Names, sizes and CRC-32s only, as a zip's own list has them: never a file.
+CREATE TABLE IF NOT EXISTS file_sets (
+  id      TEXT PRIMARY KEY,              -- the start of the SHA-256 of the list below: the same files, the same id
+  files   TEXT NOT NULL,                 -- JSON [[name, size, crc32], ...]
+  created INTEGER NOT NULL
+);
+
+-- What each version of a mod really holds: read from its package's list (ACR Launcher's library), or as its sender's own runs had it
+CREATE TABLE IF NOT EXISTS mod_files (
+  item    TEXT NOT NULL,                 -- the catalogue's: mod-<id>, pool-<ref>
+  sha256  TEXT NOT NULL,                 -- the package's
+  version TEXT,
+  files   TEXT NOT NULL,                 -- JSON [[name, size, crc32], ...]
+  created INTEGER NOT NULL,
+  PRIMARY KEY (item, sha256)
+);
+
+CREATE TABLE IF NOT EXISTS run_files (
+  kind     TEXT NOT NULL,                -- event / tt / daily
+  id       INTEGER NOT NULL,             -- the event's id, or the run's (tt_runs, runs)
+  stage    INTEGER NOT NULL,             -- an event's stage (0 = SS1); else 0
+  steam_id TEXT NOT NULL,
+  part     TEXT NOT NULL,                -- stage / car
+  item     TEXT,                         -- the mod it is (the catalogue's id)
+  files    TEXT NOT NULL,                -- file_sets.id
+  version  TEXT,                         -- the version the driver's app put in, when it did
+  made     INTEGER NOT NULL DEFAULT 0,   -- built on the driver's PC: its files are like nobody else's
+  over_by  TEXT,                         -- JSON: other mods in the game that change something in the same files
+  created  INTEGER NOT NULL,
+  PRIMARY KEY (kind, id, stage, steam_id, part)
+);
+
+-- Shared mods' files kept here when their authors want it (0115)
+CREATE TABLE IF NOT EXISTS mod_uploads (
+  id       TEXT PRIMARY KEY,             -- random, 32 letters: in the file's address, so one that isn't up yet is its sender's (and the admin's) alone
+  steam_id TEXT NOT NULL,                -- who uploaded it
+  name     TEXT NOT NULL,
+  size     INTEGER NOT NULL,             -- bytes, as the browser said; the whole file's once it is here
+  sha256   TEXT NOT NULL,                -- as the sender's browser read it: the app checks each download against it
+  r2       TEXT,                         -- R2's id for it while its parts come in
+  status   TEXT NOT NULL,                -- open (parts coming in) / done / gone (deleted: only the row is left)
+  created  INTEGER NOT NULL,
+  updated  INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS mod_uploads_who ON mod_uploads (steam_id, status);
+CREATE TABLE IF NOT EXISTS mod_upload_parts (
+  upload TEXT NOT NULL,
+  part   INTEGER NOT NULL,               -- from 1
+  etag   TEXT NOT NULL,
+  PRIMARY KEY (upload, part)
+);
+
+-- "This is my work, take it down": from anyone, with an account or without
+CREATE TABLE IF NOT EXISTS mod_claims (
+  id      INTEGER PRIMARY KEY AUTOINCREMENT,
+  mod_id  INTEGER,                       -- the one it is about, when they picked it
+  name    TEXT NOT NULL,
+  email   TEXT NOT NULL,                 -- where to answer; nobody but the admin sees it
+  body    TEXT NOT NULL,
+  ip      TEXT,                          -- a code made from their internet address, for a day (no flood)
+  status  TEXT NOT NULL,                 -- new / done
+  created INTEGER NOT NULL,
+  updated INTEGER NOT NULL
+);

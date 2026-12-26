@@ -323,8 +323,9 @@ class Api:
         """{car, track?, surface?, title, notes?, data, public} -> {code}."""
         return self._req('POST', '/api/setups', body, auth=True, timeout=15)
 
-    def setup_vote(self, code, up=True):
-        return self._req('POST', '/api/setups/%s/vote' % code, {'up': bool(up)}, auth=True, timeout=10)
+    def setup_vote(self, code, stars):
+        """My stars (1 to 5) for a setup -> {votes, stars, rated}."""
+        return self._req('POST', '/api/setups/%s/vote' % code, {'stars': int(stars)}, auth=True, timeout=10)
 
     def setup_delete(self, code):
         return self._req('POST', '/api/setups/%s/delete' % code, {}, auth=True, timeout=10)
@@ -1170,8 +1171,10 @@ class Api:
         return self._req('POST', '/api/shop/daily', body, auth=True)
 
     def community(self):
-        """The COMMUNITY page's list (community.py): {categories: [{id, name, items: [...]}]}."""
-        return self._req('GET', '/api/community')
+        """The COMMUNITY page's list (community.py): {categories: [{id, name, items: [...]}],
+        ratings: {item id: {votes, stars, mine}}}. Signed in: with the mods I sent
+        in that aren't up yet, for me to drive (drivermods.tests)."""
+        return self._req('GET', '/api/community', auth=True)
 
     def liveries(self):
         """COMMUNITY > LIVERIES (liveries.py, server src/liveries.js): the published liveries, my stars when signed in:
@@ -1181,6 +1184,28 @@ class Api:
     def livery_vote(self, livery_id, stars):
         """My stars (1 to 5) for a livery -> {votes, stars, mine}."""
         return self._req('POST', '/api/liveries/%d/vote' % int(livery_id), {'stars': int(stars)}, auth=True)
+
+    def rate(self, item, stars):
+        """My stars (1 to 5) for a stage or car that isn't a driver's own mod (server src/ratings.js) -> {votes, stars, mine}."""
+        return self._req('POST', '/api/rate', {'item': item, 'stars': int(stars)}, auth=True)
+
+    def mod_vote(self, mod_id, stars):
+        """My stars (1 to 5) for a driver's mod (server src/mods.js) -> {votes, stars, mine}."""
+        return self._req('POST', '/api/mods/%d/vote' % int(mod_id), {'stars': int(stars)}, auth=True)
+
+    def mod_flag(self, mod_id, reason):
+        """What is wrong with a driver's mod, for the admin: 'link', 'changed', 'broken' or 'stolen'."""
+        return self._req('POST', '/api/mods/%d/flag' % int(mod_id), {'reason': reason}, auth=True)
+
+    def mod_run(self, mod_id, run):
+        """My clean run on a mod I sent in (server src/mods.js modRun): {sha256, stageId, carId, track, car, clockMs, points} ->
+        {added, stage, again, total, done, left: [names], ready}."""
+        return self._req('POST', '/api/mods/%d/run' % int(mod_id), run, auth=True, timeout=30)
+
+    def pool_run(self, run):
+        """My clean run on a stage or in a car the site doesn't know all of, a mod someone installed (server src/poolmods.js poolRun):
+        {track, car, clockMs, points, stageId, pak, ids, carId, carPak} -> {added, stage: {name, listed, drivers, of}, car: {name, listed}}."""
+        return self._req('POST', '/api/pool/run', run, auth=True, timeout=30)
 
     def routes(self):
         """Stages that already have a route: [{track, stageId, length}]."""

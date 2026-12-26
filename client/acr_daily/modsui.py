@@ -28,7 +28,8 @@ class Mods:
         _c().ui(self.app.root, fn, *a)
 
     def _items(self):
-        return [x for cat in ('tracks', 'cars') for x in self.app._items(cat)]
+        from .communityui import ITEM_CATS
+        return [x for cat in ITEM_CATS for x in self.app._items(cat)]
 
     def look(self, force=False):
         """The mods looked at, in a thread."""
@@ -139,20 +140,20 @@ class Mods:
 
 
 class DropZone:
-    """The box files are dropped on (a click: picked instead). small: one line, over TRACKS and CARS."""
+    """The box files are dropped on (a click: picked instead). small: in the line of buttons over TRACKS and CARS, what is left of it."""
 
     def __init__(self, page, parent, small=False):
         from .downloads import ACC, LINE2, PANEL, SOFT
         self.page = page
-        words = _('Got a mod as a file? Drop it here, or click to pick it.') if small else \
+        words = _('Got a mod file? Drop it here, or click to pick it') if small else \
             _('Drop a mod here, or click to pick it') + '\n' + _('a .zip, .7z or .rar, a .tcacr stage, or its .pak, .ucas and .utoc files')
         # (a canvas: a label is a Windows button to Tk, whose window it takes over itself; the two took the app down
         # together as the page closed)
         c = self.l = tk.Canvas(parent, bg=PANEL, cursor='hand2', highlightthickness=1, highlightbackground=LINE2, bd=0,
-                               height=round((32 if small else 76) * page.k), width=100)
+                               height=1 if small else round(76 * page.k), width=100)
         t = c.create_text(0, 0, text=words, fill=SOFT, font=(page.font, 10), justify='center')
         c.bind('<Configure>', lambda e: (c.coords(t, e.width / 2, e.height / 2), c.itemconfigure(t, width=max(80, e.width - 24))))
-        c.pack(fill='x', pady=(8, 0))
+        c.pack(side='left', fill='both', expand=True) if small else c.pack(fill='x', pady=(8, 0))
         c.bind('<Button-1>', lambda _e: page.pick_mod())
         c.bind('<Enter>', lambda _e: c.configure(highlightbackground=ACC))
         c.bind('<Leave>', lambda _e: c.configure(highlightbackground=LINE2))
@@ -170,7 +171,7 @@ class ModsPane:
         one = tk.Frame(page.head, bg=BG)
         one.pack(fill='x')
         tk.Label(one, bg=BG, fg=FG2, font=(page.font, 10), anchor='w', justify='left', wraplength=round(640 * page.k), text=_(
-            "The other mods in the game's folder, and how each one is. TRACKS and CARS have their own dots.")).pack(side='left')
+            "Other mods in your game that aren't from TRACKS or CARS, and whether they're fine.")).pack(side='left')
         page.L._button(one, _('PROBLEM REPORT'), self.mods.report, size=10).pack(side='right')
         self.zone = DropZone(page, page.head)
         self.said = tk.Label(page.head, bg=BG, font=(page.font, 10), anchor='w', justify='left', wraplength=round(820 * page.k))
@@ -199,11 +200,11 @@ class ModsPane:
             colour = {'good': GOOD, 'warn': WAIT, 'bad': BAD}[x['state']]
             tk.Label(box, text='●', bg=PANEL, fg=colour, font=(page.font, 13)).pack(side='left', padx=(14, 0))
             if x['added']:
-                page.L._button(box, '✕', lambda x=x: m.remove(x['added'], x['name']), size=10).pack(side='right', padx=14)
+                page.L._button(box, _('REMOVE'), lambda x=x: m.remove(x['added'], x['name']), size=10).pack(side='right', padx=14)
             mid = tk.Frame(box, bg=PANEL)
             mid.pack(side='left', fill='x', expand=True, padx=12, pady=8)
             tk.Label(mid, text=x['name'], bg=PANEL, fg=WHITE, font=(page.cond, 13), anchor='w').pack(fill='x')
-            about = '  ·  '.join(w for w in (_size(x['size']), _('Added here') if x['added'] else _('Not put in by ACR Daily')) if w)
+            about = '  ·  '.join(w for w in (_size(x['size']), _('You added it here') if x['added'] else _('Not from ACR Daily')) if w)
             tk.Label(mid, text=about, bg=PANEL, fg=FG2, font=(page.font, 9), anchor='w').pack(fill='x')
             tk.Label(mid, text=x['why'] or _('No problem found.'), bg=PANEL, fg=colour if x['why'] else MUTED, font=(page.font, 9),
                      anchor='w', justify='left', wraplength=round(680 * page.k)).pack(fill='x')

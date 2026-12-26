@@ -50,8 +50,8 @@ test('after: the new stages ask for the pack and its app; no warning any more', 
   assert.equal(s.requires, PACK);
   assert.ok(!('changes' in s));
   assert.equal(communityAppFor([routes[0].track], routes), '0.2.27');
-  // (the newest app counts the pack before the switch too; the Contour stages, 25 Dec 2026, need 0.2.31: newer still)
-  assert.equal(COMMUNITY_EVENTS_NEWEST, '0.2.31');
+  // (the newest app counts the pack before the switch too; the drivers' own mods, src/mods.js, need 0.2.33: newer still)
+  assert.equal(COMMUNITY_EVENTS_NEWEST, '0.2.33');
 });
 
 test('the routes wait in routes_next and take the old ones\' place with the first cron run after the moment, once', async () => {
