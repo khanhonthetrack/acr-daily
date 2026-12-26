@@ -10,7 +10,7 @@
 --   note    under it: what must be done now (save your time...), with a bar while the time is on its way
 --   board   under it: the split's standings, its rows one after another
 --   gate    RANKED's start board, top right: the series' logo, one word, the time left draining, whose turn, three of
---           the queue; off the stage or with the game paused (gate mini = 1), a small one in the bottom right corner
+--           the queue; off the stage (gate mini = 1), with the game paused or on its results screen, a small one in the bottom right corner
 --           instead (put_mini), so the time to your turn is always in sight
 --   (track, the ticks under the game's km bar for the others and the ghosts: taken out 19 Nov 2026, the user: "remove
 --   this stage addon trackers altogether"; a feed that still sends it is ignored)
@@ -140,6 +140,34 @@ local function paused(t)
     end)
     pause.on = ok and v == true
     return pause.on
+end
+
+-- the game's results screen over the stage: its NEXT STAGE, times and gaps are where the big RANKED board goes (capkirk22,
+-- 26 Dec 2026: "cannot see next stage"). The stage is still loaded under it, so the app can't tell; the game's flow does
+-- (stopsave.lua's `results`, the moment it came up). Up until another stage is there: another world, or the stage clock
+-- back (a restart, or the next stage on the same map). Asked 4 times a second, no search.
+local results = {on = false, at = -1, seen = nil, FRESH_S = 10}
+local function race_now()
+    local ok, world, clock = pcall(function()
+        local rs = UEHelpers.GetPlayerController().PlayerState.RaceStateData
+        return UEHelpers.GetWorld():GetAddress(), rs.bRaceTimeValid and rs.RaceTime or 0
+    end)
+    if ok then return world, clock end
+end
+local function results_up(t)
+    if t - results.at < 0.25 then return results.on end
+    results.at = t
+    local last = rawget(_G, "ACRDAILY_STOPSAVE_LAST")
+    local came = last and last.results
+    if came and came ~= results.seen then
+        results.seen = came
+        results.world, results.clock = race_now()
+        results.on = results.world ~= nil and os.time() - came < results.FRESH_S   -- (an old one: hud.lua loaded again)
+    elseif results.on then
+        local world, clock = race_now()
+        results.on = world == results.world and clock > results.clock - 1.0
+    end
+    return results.on
 end
 
 -- the game's own replay or Photo Mode on screen: the displays hidden there unless the app says keep them (hud.replay;
@@ -1430,7 +1458,7 @@ local function put_gate(G, p, clock, t, dt)
 end
 
 -- RANKED's small board: where the big one isn't (the game's PAUSE menu over the stage, the results screen, the Service
--- Park, a stage loading: the app says mini = 1 off the stage), a small one in the bottom right corner, so the time to your
+-- Park, a stage loading: the app says mini = 1 off the stage, results_up the results screen), a small one in the bottom right corner, so the time to your
 -- turn is always in sight (the user, 18 Dec 2026: "you should always see the timer and know when you're next", above
 -- all with the game's automatic start, no drive from the Service Park to the line). On triple screens (wider than 3:1)
 -- the bottom right of the middle screen. Its own widget, over the game's menus (z MINI_Z), so it stays up while the game
@@ -1610,9 +1638,11 @@ function tick(t)
         _G.ACRDAILY_KEY = nil
         if k then _G.ACRDAILY_FREEKEY = {k = k, at = os.clock()} end
     end
-    -- RANKED's board: the big one on the stage; the small one where it isn't (the app's mini, or the game paused)
+    -- RANKED's board: the big one on the stage; the small one where it isn't (the app's mini, the game paused, or its
+    -- results screen up; WATCH's at the side stays there)
     local gate_p = fresh and data.gate or nil
-    local small = gate_p and (gate_p.mini == "1" or paused(t)) and gate_p or nil
+    local res = results_up(t)
+    local small = gate_p and (gate_p.mini == "1" or paused(t) or (res and gate_p.side ~= "1")) and gate_p or nil
     if small then measure(t) end
     put_mini(small, fresh and data.hud or {}, clock, t, dt)
     if small then gate_p = nil end
@@ -1644,5 +1674,6 @@ function tick(t)
 end
 
 M._game_page = game_page                                -- (tests: test_mod_searches.lua)
+M._results_up = results_up                              -- (tests: test_mod_results.lua)
 
 return M

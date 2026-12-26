@@ -2018,8 +2018,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         # main menu"); a note, the standings and the cards stay. The menus: the mod says no stage is loaded, or the
         # telemetry has none (the mod says the Rally Weekend's mode from the tyre allocation on, before any stage)
         menus = drawn and (self._pulse().in_menus() or not self._on_stage())
-        # RANKED's start board (WAIT / GO): big on the stage; off it (the Service Park, the results screen, a stage
-        # loading) small in the top right corner, so the time to your turn is always in sight (the user, 18 Dec 2026: for
+        # RANKED's start board (WAIT / GO): big on the stage; off it (the Service Park, a stage loading; the results
+        # screen, a stage still loaded under it: hud.lua results_up) small in the bottom right corner, so the time to your turn is always in sight (the user, 18 Dec 2026: for
         # the game's automatic start above all, no drive from the Service Park to the line). Never in the game's main
         # menu: its RANKED page says it there (ig_ranked.py), and not as soon as the game opens (the user, 19 Nov 2026)
         gate = getattr(self, '_lr_gate', None)
