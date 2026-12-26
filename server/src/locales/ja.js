@@ -4902,7 +4902,7 @@ export default {
   "ACR Daily no longer switches off your other UE4SS mods. Any it had switched off need switching on once more.": "ACR Daily がほかの UE4SS Mod をオフにすることはなくなりました。すでにオフになったものは、もう一度オンにしてください。",
   "ACR LAUNCHER opens ACR Launcher, the mod manager. DOWNLOADS lists its library and shows what's in your game: stages and cars from it can be driven here too.": "「ACR LAUNCHER」で MOD マネージャーの ACR Launcher が開きます。「ダウンロード」にそのライブラリとゲームにあるものが表示され、そのステージと車はここでも走れます。",
   "DOWNLOADS › MY MODS: FIND MODS ON THIS PC finds stages and cars that aren't in your game yet, like a zip you never installed. INSTALL puts them in.": "「ダウンロード」›「マイ MOD」：「この PC の MOD を探す」で、未インストールの zip など、まだゲームに入っていないステージや車が見つかります。「インストール」で追加できます。",
-  "Any other stage in your game: once three drivers have driven it clean, it joins the pool. Mods only a maker's supporters get are marked.": "ゲームに入っているそのほかのステージも、3人がクリーンに完走すると選択リストに入ります。作者のサポーター限定の MOD には印が付きます。",
+  "Any other stage in your game: it joins the pool with its first clean run. Mods only a maker's supporters get are marked.": "ゲームに入っているそのほかのステージも、最初のクリーンな完走で選択リストに入ります。作者のサポーター限定の MOD には印が付きます。",
   "supporters only": "サポーター限定",
   "{0}: only its maker's supporters can get it. Nobody else can drive this event.": "{0}: 入手できるのは作者のサポーターだけです。ほかの人はこのイベントを走れません。",
   "Supporters only": "サポーター限定",

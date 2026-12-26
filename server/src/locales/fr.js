@@ -4938,7 +4938,7 @@ export default {
   "ACR Daily no longer switches off your other UE4SS mods. Any it had switched off need switching on once more.": "ACR Daily ne désactive plus tes autres mods UE4SS. Ceux qu'il avait désactivés sont à réactiver une fois.",
   "ACR LAUNCHER opens ACR Launcher, the mod manager. DOWNLOADS lists its library and shows what's in your game: stages and cars from it can be driven here too.": "ACR LAUNCHER ouvre ACR Launcher, le gestionnaire de mods. TÉLÉCHARGEMENTS montre sa bibliothèque et ce qui est dans ton jeu : ses spéciales et voitures se roulent aussi ici.",
   "DOWNLOADS › MY MODS: FIND MODS ON THIS PC finds stages and cars that aren't in your game yet, like a zip you never installed. INSTALL puts them in.": "TÉLÉCHARGEMENTS › MES MODS : TROUVER LES MODS SUR CE PC trouve les spéciales et voitures absentes de ton jeu, comme un zip jamais installé. INSTALLER les y met.",
-  "Any other stage in your game: once three drivers have driven it clean, it joins the pool. Mods only a maker's supporters get are marked.": "Toute autre spéciale dans ton jeu : quand trois pilotes l'ont parcourue proprement, elle rejoint la sélection. Les mods réservés aux soutiens sont signalés.",
+  "Any other stage in your game: it joins the pool with its first clean run. Mods only a maker's supporters get are marked.": "Toute autre spéciale dans ton jeu : elle rejoint la sélection dès son premier passage propre. Les mods réservés aux soutiens sont signalés.",
   "supporters only": "réservé aux soutiens",
   "{0}: only its maker's supporters can get it. Nobody else can drive this event.": "{0} : seuls les soutiens de son créateur peuvent l'obtenir. Personne d'autre ne pourra courir cet événement.",
   "Supporters only": "Réservé aux soutiens",

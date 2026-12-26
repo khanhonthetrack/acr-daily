@@ -482,11 +482,11 @@ class Runs(Folder):
     def test_a_stage_nobody_knows(self):
         a = self.a
         a.api.contribute_route.side_effect = ApiError('route refused: not a stage of the game', 422)
-        a.api.pool_run.return_value = {'added': True, 'stage': {'name': 'Poland Mikolajki', 'listed': False, 'drivers': 1, 'of': 3}}
+        a.api.pool_run.return_value = {'added': True, 'stage': {'name': 'Poland Mikolajki', 'listed': True}}
         a._contribute(self.REC)
         a.api.pool_run.assert_called_once_with({'track': 'Poland Mikolajki', 'car': 'Lancia 037', 'clockMs': 300000, 'points': [[0, 0], [5, 0]],
                                                 'stageId': 'SomeStageFullForward', 'pak': 'SomeStages_P', 'ids': ['OtherForward', 'SomeStageForward']})
-        self.assertIn('once 3 drivers have driven it clean (1 so far)', self.said())
+        self.assertIn('Poland Mikolajki is in the pool now', self.said())
         a._contribute(self.REC)
         self.assertEqual(a.api.pool_run.call_count, 1, 'once a stage a session')
 

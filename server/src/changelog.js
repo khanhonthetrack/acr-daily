@@ -83,7 +83,7 @@ export const CHANGELOG = [
       NEW(N_("Shakedown, one stage to try the car that counts for nothing: in ONLINE RALLIES if the organizer adds one, in ROAD TO PRO before every championship rally.")),
       NEW(N_("ACR LAUNCHER opens ACR Launcher, the mod manager. DOWNLOADS lists its library and shows what's in your game: stages and cars from it can be driven here too.")),
       NEW(N_("DOWNLOADS › MY MODS: FIND MODS ON THIS PC finds stages and cars that aren't in your game yet, like a zip you never installed. INSTALL puts them in.")),
-      NEW(N_("Any other stage in your game: once three drivers have driven it clean, it joins the pool. Mods only a maker's supporters get are marked.")),
+      NEW(N_("Any other stage in your game: it joins the pool with its first clean run. Mods only a maker's supporters get are marked.")),
       NEW(N_("DOWNLOADS › TRACKS: Rallye du Touquet by Neyte has a sixth stage, Lebiez - Créquy, and service parks. Your times on the other five stay.")),
       BETTER(N_("DOWNLOADS › TRACKS: Olecko by SKNN has a new version, now under Rally Poland 24: rebuilt junctions, hay bales that stop you, a lighter load on your PC.")),
       BETTER(N_("DOWNLOADS: SAPPORO TEINE RALLY SCHOOL 0.9.6 by Uzu Rally Lab: the right tyres in the snow, a fairer off-road rule, no run-up before the start.")),

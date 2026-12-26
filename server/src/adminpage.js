@@ -6,7 +6,6 @@
 
 import { FAVICON, logoSvg } from './logo.js';
 import { modFileJs } from './modfile.js';
-import { FOUND_DRIVERS } from './poolmods.js';
 
 export const ADMIN_CSP = "default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline' https://fonts.googleapis.com; " +
   "font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'";
@@ -509,7 +508,7 @@ function mods(){var p=$('p-mods');p.innerHTML='';var S=MD.storage;
     add(p,el('h2',null,s[1]),s[2]?el('p','lead',s[2]):null);var l=MD[s[0]];if(!l.length)p.appendChild(el('div','empty',s[3]));l.forEach(function(m){p.appendChild(mod(m,s[0]))})});
   // (what waits for a decision first)
   var rank=function(m){return m.status==='waiting'?0:m.status==='listed'&&m.kind==='car'&&!(m.car&&m.car.cls)?1:m.status==='listed'?2:3},pl=MD.pool.mods.slice().sort(function(a,b){return rank(a)-rank(b)});
-  add(p,el('h2',null,'In the pool, installed elsewhere'),el('p','lead','ACR Launcher\\'s mod library (read every hour) and stages and cars drivers have in their own games. ACR Daily has no download of these. A stage found in games joins by itself once ${FOUND_DRIVERS} drivers have driven it; a found car waits here for its class.'));
+  add(p,el('h2',null,'In the pool, installed elsewhere'),el('p','lead','ACR Launcher\\'s mod library (read every hour) and stages and cars drivers have in their own games. ACR Daily has no download of these. A stage found in games joins by itself after one clean run on it; a found car waits here for its class.'));
   var lb=MD.pool.library||{};if(lb.error)p.appendChild(el('p','lead bad','The library has not been read since '+(when(lb.ok)||'it was first tried, '+when(lb.since))+': '+lb.error+'. What is in the pool stays as it was.'));
   else if(lb.ok)p.appendChild(el('p','lead','Last read '+when(lb.ok)+'.'));
   if(lb.newer)p.appendChild(el('p','lead','Its list is of a new version, '+lb.newer+', and still reads as before: new mods go on joining. Mods taken off it stay in the pool until this version is known in poolmods.js.'));

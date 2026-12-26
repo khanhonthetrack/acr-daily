@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { deflateRawSync } from 'node:zlib';
 import { crc32 } from '../src/xlsx.js';
 import worker from '../src/index.js';
-import { classOf, FOUND_DRIVERS, LAUNCHER, libraryRow, ownItem, packageIds, poolId, poolRows, stageName, syncLibrary as syncOnce, THEIRS } from '../src/poolmods.js';
+import { classOf, LAUNCHER, libraryRow, ownItem, packageIds, poolId, poolRows, stageName, syncLibrary as syncOnce, THEIRS } from '../src/poolmods.js';
 import { bytesOfUrl, zipEntries, zipFile } from '../src/zipremote.js';
 import { checkMod, modsChanged } from '../src/mods.js';
 import { clearMods, modCar, modOfStage, MODS_APP } from '../src/modset.js';
@@ -297,19 +297,14 @@ test('a car of it: in the pool once a run has said its name', async () => {
   assert.equal((await b.call('/api/pool/run', { me: 2, body: same })).data.car.listed, true);
 });
 
-test('a stage only drivers have: in the pool once three have driven the same road, or the admin says so', async () => {
+test('a stage only drivers have: in the pool with its first clean run, unless the admin hides it', async () => {
   const { env, db, call, items, events } = setup();
   const ids = ['AlpsColFullForward', 'AlpsColFullReverse'], body = (o) => run({ track: 'Alps Col', stageId: ids[0], pak: 'pakchunk77-AlpsCol_P', ids, ...o });
-  assert.deepEqual((await call('/api/pool/run', { me: 1, body: body() })).data, { added: true, stage: { name: 'Alps Col', listed: false, drivers: 1, of: FOUND_DRIVERS } });
-  assert.deepEqual((await call('/api/pool/run', { me: 1, body: body() })).data.stage.drivers, 1, 'one driver is one');
-  assert.deepEqual([await items(), (await events()).rallies.some((r) => /Alps/.test(r.name))], [[], false], 'nobody sees it before that');
-  assert.equal((await call('/api/pool/run', { me: 2, body: body({ points: road(3) }) })).data.stage.drivers, 1, 'another road is not agreeing');
-  assert.equal((await call('/api/pool/run', { me: 3, body: body({ points: road(0, 4), ids: [...ids, 'SneakedInFullForward'] }) })).data.stage.drivers, 2);
+  assert.deepEqual((await call('/api/pool/run', { me: 1, body: body() })).data, { added: true, stage: { name: 'Alps Col', listed: true } });
   const [w] = (await call('/api/admin/poolmods', { admin: true })).data.mods;
-  assert.deepEqual([w.ref, w.status, w.source, w.title, w.runs.reduce((a, r) => a + r.drivers, 0)], ['x-alpscol', 'waiting', 'found', 'Alps Col', 3]);
-  assert.deepEqual((await call('/api/pool/run', { me: 4, body: body({ points: road(0, -3) }) })).data.stage, { name: 'Alps Col', listed: true, drivers: FOUND_DRIVERS, of: FOUND_DRIVERS });
+  assert.deepEqual([w.ref, w.status, w.source, w.title], ['x-alpscol', 'listed', 'found', 'Alps Col']);
   const [it] = await items();
-  assert.deepEqual([it.library, it.stages.map((s) => s.stageId), it.page, it.subtitle], [false, ids, null, null], 'its other stages: the ones all of them have');
+  assert.deepEqual([it.library, it.stages.map((s) => s.stageId), it.page, it.subtitle], [false, ids, null, null], 'its other stages too');
   const place = (await events()).rallies.find((r) => r.name === 'Alps Col');
   assert.deepEqual(place.stages.map((s) => s.track), ['Alps Col']);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM pool WHERE track = 'Alps Col'").get().n, 0);
@@ -439,30 +434,30 @@ test('a car keeps the name its events know it by, never one of the game\'s own; 
   assert.deepEqual([await names(), modCar(`${own} (mod)`).id], [[], 'TalbotLotus']);
 });
 
-test('one driver can\'t put a stage into a mod that is in the pool, nor slip one in beside others\'; a new version\'s container is the same mod', async () => {
+test('a new stage of a mod that is in the pool joins it too; a new version\'s container is the same mod; a taken name waits for the admin', async () => {
   const { env, db, call, events } = setup();
   await syncLibrary(env, 1000, { get: web(library(STAGE)) });
-  const lie = run({ track: 'Nowhere', stageId: 'MadeUpFullForward', pak: 'Hill_P', ids: ['MadeUpFullForward'], points: road(8) });
-  assert.deepEqual((await call('/api/pool/run', { me: 1, body: lie })).data.stage, { name: 'Nowhere', listed: false, drivers: 1, of: FOUND_DRIVERS });
-  assert.deepEqual([(await poolRows(env))[0].stages.length, db.prepare("SELECT COUNT(*) AS n FROM routes WHERE track = 'Nowhere'").get().n], [3, 0]);
-  // a found one: what a single driver said of it isn't in when three agree on another of its stages
+  const more = run({ track: 'Hill Night', stageId: 'HillNightFullForward', pak: 'Hill_P', ids: ['HillNightFullForward', 'NeverDrivenFullForward'], points: road(8) });
+  assert.deepEqual((await call('/api/pool/run', { me: 1, body: more })).data.stage, { name: 'Hill Night', listed: true });
+  assert.deepEqual([(await poolRows(env))[0].stages.map((s) => s.stageId).slice(3), db.prepare("SELECT COUNT(*) AS n FROM routes WHERE track = 'Hill Night'").get().n],
+    [['HillNightFullForward'], 1], 'the one driven only');
   const at = (me, o) => call('/api/pool/run', { me, body: run({ track: 'Alps Col', stageId: 'AlpsColFullForward', pak: 'AlpsCol_1_P', ids: ['AlpsColFullForward'], ...o }) });
-  await at(5, { track: 'Bogus', stageId: 'BogusFullForward', ids: ['BogusFullForward'], points: road(9) });
-  await at(1);
-  assert.equal((await at(2, { pak: 'AlpsCol_2_P' })).data.stage.drivers, 2);
-  assert.equal((await at(3, { pak: 'AlpsCol_2_P' })).data.stage.listed, true);
+  assert.equal((await at(1)).data.stage.listed, true);
+  assert.equal((await at(2, { track: 'Alps Col 2', stageId: 'AlpsColTwoFullForward', pak: 'AlpsCol_2_P', ids: ['AlpsColTwoFullForward'], points: road(4) })).data.stage.listed, true);
   const found = (await poolRows(env)).filter((r) => r.source === 'found');
-  assert.deepEqual(found.map((r) => [r.ref, r.paks, r.stages.map((s) => s.stageId)]), [['x-alpscol', ['AlpsCol_1_P', 'AlpsCol_2_P'], ['AlpsColFullForward']]]);
-  assert.deepEqual((await events()).rallies.find((r) => r.name === 'Alps Col').stages.map((s) => s.track), ['Alps Col']);
+  assert.deepEqual(found.map((r) => [r.ref, r.paks, r.stages.map((s) => s.stageId)]), [['x-alpscol', ['AlpsCol_1_P', 'AlpsCol_2_P'], ['AlpsColFullForward', 'AlpsColTwoFullForward']]]);
+  assert.deepEqual((await events()).rallies.find((r) => r.name === 'Alps Col').stages.map((s) => s.track), ['Alps Col', 'Alps Col 2']);
+  assert.equal((await at(3, { stageId: 'CopyFullForward', pak: 'Copy_P', ids: ['CopyFullForward'], points: road(9) })).data.stage.listed, false, 'another stage has that name');
+  assert.equal((await poolRows(env)).find((r) => r.ref === 'x-copy').status, 'waiting');
 });
 
 test('the admin puts one in: with the road most of its drivers agree on, never a banned one\'s', async () => {
-  const { env, db, call } = setup(), at = (me, o) => call('/api/pool/run', { me, body: run({ track: 'Lone', stageId: 'LoneFullForward', pak: 'Lone_P', ids: ['LoneFullForward', 'OtherFullForward'], ...o }) });
-  await at(1); await at(2);
+  const { env, db, call } = setup(), at = (me, o) => call('/api/pool/run', { me, body: run({ track: 'Lone', stageId: 'LoneFullForward', pak: 'Fuck_Lone_P', ids: ['LoneFullForward', 'OtherFullForward'], ...o }) });
+  await at(1); await at(2);                                // (its file's name has a bad word in it: it waits for the admin)
   await at(3, { track: 'Another Road', points: road(4) });
   await at(4, { track: 'Cheat', points: road(5) });
   db.prepare('UPDATE players SET banned = 1 WHERE steam_id = ?').run(sid(4));
-  const r = await call('/api/admin/poolmods/x-lone', { admin: true, body: { action: 'list', stages: [{ stageId: 'LoneFullForward', name: 'Lone' }] } });
+  const r = await call('/api/admin/poolmods/x-fuck-lone', { admin: true, body: { action: 'list', title: 'Lone', stages: [{ stageId: 'LoneFullForward', name: 'Lone' }] } });
   assert.equal(r.data.status, 'listed', JSON.stringify(r.data));
   assert.deepEqual(db.prepare("SELECT track, contributed_by FROM routes WHERE stage_id = 'LoneFullForward'").all().map((x) => ({ ...x })), [{ track: 'Lone', contributed_by: sid(2) }]);
   assert.deepEqual((await poolRows(env))[0].stages.map((s) => s.stageId), ['LoneFullForward'], 'the line taken out of its list: not one of its stages');

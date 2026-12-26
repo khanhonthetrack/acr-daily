@@ -4223,7 +4223,6 @@
  "KEY": "按键",
  "%s is on %s, and the road has changed since your version of it: your time would be on the old road.\n\nUpdate it now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.": "%s 在 %s 上进行，而这条赛道的道路自你的版本之后已有改动：你的成绩会是在旧道路上跑出的。\n\n现在更新吗？ACR DAILY 应用中会打开“下载”并显示进度；完成后，请再次点击“出发”。",
  "%s is in the pool now: rallies can be made on it.": "%s 已进入可选范围：可以用它举办拉力赛。",
- "%s is new to ACR Daily. It joins the pool once %d drivers have driven it clean (%d so far).": "%s 对 ACR Daily 来说是新赛段。有 %d 位车手干净跑完后，它就会进入可选范围（目前 %d 位）。",
  "%s is new to ACR Daily: an admin looks at it.": "%s 对 ACR Daily 来说是新内容：管理员会查看。",
  "%s is in the pool now: rallies can be driven in it.": "%s 已进入可选范围：可以开它参加拉力赛。",
  "New stage recorded: %s (%.1f km). Rallies can be made on it now.": "已录制新赛段：%s（%.1f km）。现在可以用它举办拉力赛。",

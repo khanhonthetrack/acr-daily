@@ -1012,7 +1012,7 @@ CREATE TABLE IF NOT EXISTS pool_mods (
   about       TEXT,                      -- and what it says of it, as written there
   roads       TEXT,                      -- JSON {since, done: [ids]}: a stage with a new version, its road asked of drivers again (poolmods.js roadAsked)
   held        TEXT NOT NULL DEFAULT '[]',   -- JSON: the fields the admin set, which the sync leaves as they are
-  status      TEXT NOT NULL,             -- listed / waiting (found, not enough drivers yet) / gone (off the library) / hidden (the admin)
+  status      TEXT NOT NULL,             -- listed / waiting (found, the admin's turn) / gone (off the library) / hidden (the admin)
   looked      TEXT,                      -- the sha256 its ids were read from
   created     INTEGER NOT NULL,
   updated     INTEGER NOT NULL

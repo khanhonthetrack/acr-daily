@@ -11,9 +11,9 @@
 //                updates it and takes it out, ACR Daily never downloads it. Its stages' and cars' ids are read from the
 //                package's own index, a few hundred KB of it (packageIds).
 //   found        anything else drivers have in their game: put in by hand, or their maker's supporters' only. The app tells the
-//                site of a clean run on a stage nobody has listed (poolRun); once FOUND_DRIVERS different drivers have driven
-//                the same road it is in the pool, before that if the admin says so. A car waits for the admin: its class can't
-//                be read from a run.
+//                site of a clean run on a stage nobody has listed (poolRun), and that run puts it in the pool (the user, 26 Dec
+//                2026: no waiting for more drivers); the admin can hide it. A car waits for the admin: its class can't be read
+//                from a run.
 //
 // Each stage is drivable online once it has a route: the first clean run on it, whoever's (src/index.js contributeRoute, as for
 // the game's own new stages; one read from the files shows on its card, but its name there is a guess, so no event has it before
@@ -27,7 +27,7 @@
 // The mark goes by itself when it comes to the public library.
 //
 //   POST /api/pool/run                {track, car, clockMs, points; stageId, pak, ids (the stages in that container); carId, carPak}
-//                                     from the app -> {added, stage: {name, listed, drivers}, car: {name, listed}}
+//                                     from the app -> {added, stage: {name, listed}, car: {name, listed}}
 // Admin (Bearer ADMIN_KEY):
 //   GET  /api/admin/poolmods          every row, with how many drivers have driven it
 //   POST /api/admin/poolmods/sync     the library read now
@@ -48,8 +48,6 @@ import { zipEntries, zipFile } from './zipremote.js';
 const REPO = 'VictorLab75/AssettoCorsaRally-Launcher';
 export const LAUNCHER = { name: 'ACR Launcher', page: `https://github.com/${REPO}`, get: `https://github.com/${REPO}/releases/latest`,
   library: `https://raw.githubusercontent.com/${REPO}/main/catalog/mods.json` };
-/** Different drivers whose clean runs on the same road put a stage nobody listed into the pool. */
-export const FOUND_DRIVERS = 3;
 /** The library's own pictures and descriptions on our cards, as VictorLab75 has them, with their name. ACR Launcher's licence keeps both to
  *  itself: `shown` stands on their yes (docs/acr-launcher.md "What VictorLab75 said"). false: none is shown at once, and none is
  *  kept from the next reading on. */
@@ -409,28 +407,22 @@ export async function poolRun(req, env, me, now, { json, err, check }) {
   return json({ added: !!(stage || car), ...(stage ? { stage } : {}), ...(car ? { car } : {}) });
 }
 
-/** The run's stage, when it is in no list: -> {name, listed, drivers} or null (nothing to learn from it). */
+/** The run's stage, when it is in no list: -> {name, listed} or null (nothing to learn from it). */
 async function stageRun(env, me, now, b, track, rows) {
   const id = ID_RE.test(b.stageId) ? b.stageId : null, pak = PAK_RE.test(b.pak) ? b.pak : null;
   if (!id || !pak || OWN_STAGES.has(low(id)) || modOfStage(id) || poolStageId(id)) return null;
   const ids = [...new Set([id, ...(Array.isArray(b.ids) ? b.ids : []).filter((x) => ID_RE.test(x) && !OWN_STAGES.has(low(x)) && !modOfStage(x))])].slice(0, MAX.stages);
   const info = routeInfo(b.points), x = { key: `stage:${low(id)}`, id, name: track, pak, ids, points: JSON.stringify(b.points.map((p) => [p[0], p[1]])), length: info.length };
   await stmtRun(env, x, me, now).run();
-  const { results: runs } = await env.DB.prepare(`SELECT r.steam_id, r.name, r.ids, r.points, r.length FROM pool_runs r JOIN players p ON p.steam_id = r.steam_id
-    WHERE r.key = ? AND r.name = ? AND COALESCE(p.banned, 0) = 0 ORDER BY r.created DESC LIMIT 40`).bind(x.key, track).all();
-  const same = runs.filter((r) => r.steam_id === me.steam_id || agree(x, r)), says = { name: track, listed: false, drivers: same.length, of: FOUND_DRIVERS };
+  const says = { name: track, listed: false };
   // its mod: one in the pool by its container, or found before under another version's name of it; else a new one
   const tracks = rows.filter((r) => r.kind === 'track'), row = tracks.find((r) => r.paks.some((p) => low(p) === low(pak))) || tracks.find((r) => r.source === 'found' && r.ref === slug(pak)) ||
     { ref: freeRef(rows, slug(pak)), source: 'found', kind: 'track', title: titleOf(pak), author: 'its maker', location: null, surface: null, paks: [], stages: [], car: null, held: [], status: 'waiting', created: now };
   if (row.status === 'hidden' || row.status === 'gone') return says;
   const taken = await env.DB.prepare('SELECT stage_id FROM routes WHERE track = ?').bind(track).first();
-  // (one driver's word is enough only for a mod of the library's whose package couldn't be read: anyone can say what container they have)
-  const listed = row.status === 'listed', unread = listed && row.source === 'acrlauncher' && !(row.looked && row.looked === row.sha256);
-  const enough = (unread || same.length >= FOUND_DRIVERS) && !taken && ![row.title, track, ...ids.map(stageName)].some(badWord);
-  // (as it goes in, only the ids every one of these drivers has: one driver's app can't put others in. Until then all that were said, for the admin)
-  const all = enough && !listed ? ids.filter((i) => same.every((r) => parse(r.ids, []).some((y) => low(y) === low(i)))) : listed ? [id] : ids;
-  const had = enough && !listed ? row.stages.filter((s) => all.some((i) => low(i) === low(s.stageId))) : row.stages;
-  const stages = had.concat(all.filter((i) => !had.some((s) => low(s.stageId) === low(i))).map((i) => ({ stageId: i, name: stageName(i) })));
+  // (a name with a bad word in it, or one another stage's route has already: the admin's turn)
+  const listed = row.status === 'listed', enough = !me.banned && !taken && ![row.title, track, ...ids.map(stageName)].some(badWord);
+  const stages = row.stages.concat((listed ? [id] : ids).filter((i) => !row.stages.some((s) => low(s.stageId) === low(i))).map((i) => ({ stageId: i, name: stageName(i) })));
   const to = { ...row, paks: withPak(row, pak), stages: enough || !listed ? stages.slice(0, MAX.stages) : row.stages, status: enough ? 'listed' : row.status, updated: now };
   await env.DB.batch([...(enough || !listed ? [putStmt(env, to)] : []), ...(enough ? [env.DB.prepare(`INSERT OR IGNORE INTO routes (track, points, length, updated, stage_id, contributed_by)
     SELECT ?1, ?2, ?3, ?4, ?5, ?6 WHERE NOT EXISTS (SELECT 1 FROM routes WHERE lower(stage_id) = lower(?5))`).bind(track, x.points, info.length, now, id, me.steam_id)] : [])]);

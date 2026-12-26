@@ -4281,7 +4281,6 @@
  "KEY": "TOUCHE",
  "%s is on %s, and the road has changed since your version of it: your time would be on the old road.\n\nUpdate it now? DOWNLOADS opens in the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.": "%s se court sur %s, et la route a changé depuis ta version : ton temps serait sur l'ancienne route.\n\nMettre à jour maintenant ? TÉLÉCHARGEMENTS s'ouvre dans l'app ACR DAILY et montre l'avancement ; une fois en place, clique à nouveau sur ROULER.",
  "%s is in the pool now: rallies can be made on it.": "%s est maintenant dans la sélection : on peut y organiser des rallyes.",
- "%s is new to ACR Daily. It joins the pool once %d drivers have driven it clean (%d so far).": "%s est nouvelle dans ACR Daily. Elle rejoint la sélection quand %d pilotes l'ont parcourue proprement (%d pour l'instant).",
  "%s is new to ACR Daily: an admin looks at it.": "%s est une nouveauté dans ACR Daily : un admin regarde.",
  "%s is in the pool now: rallies can be driven in it.": "%s est maintenant dans la sélection : on peut courir des rallyes avec.",
  "New stage recorded: %s (%.1f km). Rallies can be made on it now.": "Nouvelle spéciale enregistrée : %s (%.1f km). On peut maintenant y organiser des rallyes.",
