@@ -4240,7 +4240,7 @@
  "%s needs %s, which isn't in your game yet. ACR Launcher installs it.\n\nOpen ACR Launcher now? Install it there, then click DRIVE again.": "%s 需要 %s，它还不在你的游戏里。由 ACR Launcher 安装。\n\n现在打开 ACR Launcher 吗？在那里安装，然后再点一次“出发”。",
  "%s needs %s, which isn't in your game, and its maker gives it only to their supporters.": "%s 需要 %s，它不在你的游戏里，而且作者只提供给自己的支持者。",
  "%s needs %s, which isn't in your game. Its maker has it.": "%s 需要 %s，它不在你的游戏里。它由作者提供。",
- "ACR Launcher isn't on this PC. It is a free mod manager by VictorLab75, made apart from ACR Daily: what you install with it can be driven here too.\n\nDownload it from its page on GitHub and open its setup?": "这台电脑上没有 ACR Launcher。它是 VictorLab75 制作的免费模组管理器，与 ACR Daily 相互独立：用它安装的内容在这里也能开。\n\n要从它的 GitHub 页面下载并打开安装程序吗？",
+ "ACR Launcher, the free mod manager by VictorLab75, has a Linux version of its own: what you install with it can be driven here too. If you have it, open it from its folder.\n\nOpen its download page? Take the .tar.gz: the README in it says the rest.": "VictorLab75 制作的免费模组管理器 ACR Launcher 有专门的 Linux 版本：用它安装的内容在这里也能开。如果你已经有了，请从它的文件夹中打开。\n\n要打开它的下载页面吗？请下载 .tar.gz，其余步骤见其中的 README。",
  "Close ACR Launcher too: on Linux the game starts only once it is closed.": "请同时关闭 ACR Launcher：在 Linux 上，只有关闭它之后游戏才会启动。",
  "ACR Launcher isn't on this PC. It is a free mod manager by VictorLab75, made apart from ACR Daily: what you install with it can be driven here too.\n\nDownload it from its page on GitHub and open its setup? Windows may ask first whether you trust it.": "这台电脑上没有 ACR Launcher。它是 VictorLab75 制作的免费模组管理器，与 ACR Daily 相互独立：用它安装的内容在这里也能开。\n\n要从它的 GitHub 页面下载并打开安装程序吗？Windows 可能会先询问你是否信任它。",
  "ACR Launcher is being downloaded. Stop it?": "正在下载 ACR Launcher。要停止吗？",

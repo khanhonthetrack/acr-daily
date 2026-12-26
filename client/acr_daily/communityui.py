@@ -454,6 +454,12 @@ class CommunityUI:
             return
         if acrlauncher.path() is not None:
             acrlauncher.drop_setups()
+        elif proton.is_wine():                            # (Linux: a program of its own there, outside Proton, unpacked anywhere: docs/linux.md)
+            if not messagebox.askyesno('ACR Daily', _(
+                    'ACR Launcher, the free mod manager by VictorLab75, has a Linux version of its own: what you install with it can be '
+                    'driven here too. If you have it, open it from its folder.\n\nOpen its download page? Take the .tar.gz: the README '
+                    'in it says the rest.')):
+                return
         else:
             return self._launcher_get()
         acrlauncher.open_it()
@@ -468,10 +474,7 @@ class CommunityUI:
             if messagebox.askyesno('ACR Daily', _('ACR Launcher is being downloaded. Stop it?')):
                 now['stop'] = True
             return
-        # (Linux: its setup goes into the game's own Proton prefix, where this app is; it finds the game there. docs/linux.md)
         if not messagebox.askyesno('ACR Daily', _(
-                "ACR Launcher isn't on this PC. It is a free mod manager by VictorLab75, made apart from ACR Daily: what you install with it "
-                'can be driven here too.\n\nDownload it from its page on GitHub and open its setup?') if proton.is_wine() else _(
                 "ACR Launcher isn't on this PC. It is a free mod manager by VictorLab75, made apart from ACR Daily: what you install with it "
                 'can be driven here too.\n\nDownload it from its page on GitHub and open its setup? Windows may ask first whether you trust it.')):
             return
@@ -1566,7 +1569,7 @@ class CommunityUI:
                     miss or _('Close Assetto Corsa Rally: ACR Daily then adds it to the game.')), 'info'
             return (_('In your game. ACR Launcher updates it or takes it out.') if it.get('library') else
                     _("In your game. ACR Daily didn't put it there, and doesn't take it out.")), 'good'
-        if st == 'launcher' and acrlauncher.path() is None:
+        if st == 'launcher' and acrlauncher.path() is None and not proton.is_wine():     # (Linux: it can be there, unseen)
             return _("Not in your game. ACR Launcher installs it, and that isn't on this PC yet: the button gets it."), 'info'
         if st == 'maker' and it.get('members'):
             return _("Not in your game. Its maker gives it only to their supporters: get it from them, and once it is in your game it shows "

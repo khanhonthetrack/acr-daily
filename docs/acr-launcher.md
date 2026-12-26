@@ -56,8 +56,8 @@ uninstall entry), then in its usual folder, then by its Start menu shortcut.
 else, and we keep no copy: its licence says builds come from there only), checks it against the SHA-256 GitHub gives for it, and opens it. The
 player sees its window and answers its questions; it is never run silently. The file is marked as downloaded from the web, so Windows warns
 about it, or blocks it, as it would for a browser's. The percentage is under the tile; pressing it again stops the download, and the next one
-goes on from there. Anything that goes wrong, a release without a checksum too, leads to the download page. On Linux the
-same, without Windows' warnings: it goes into the game's own Proton prefix, beside this app ([linux.md](linux.md#acr-launcher)).
+goes on from there. Anything that goes wrong, a release without a checksum too, leads to the download page. On Linux it
+is the page only: ACR Launcher has a Linux version of its own, unpacked by hand ([linux.md](linux.md#acr-launcher)).
 The setup is deleted the next time the button opens ACR Launcher.
 
 When ACR Daily's window is in front again, it looks at the mods' folders. If something was put in, switched or taken out meanwhile, it is
