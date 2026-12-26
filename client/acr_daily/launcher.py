@@ -287,7 +287,7 @@ class Launcher:
         body = tk.Frame(f, bg=BG)
         body.pack(fill='both', expand=True, padx=28)
         # who you are, or the Steam button
-        acct = self.acct = tk.Frame(body, bg=BG)
+        acct = tk.Frame(body, bg=BG)
         acct.pack(fill='x', pady=(18, 0))
         # (the flag and the team with the name: the user, 22 Nov 2026 "next to the nickname and credits, also show
         # flag and team")
@@ -357,18 +357,8 @@ class Launcher:
             self.upd.configure(text=_('UPDATE TO %s') % version)
             if not self.upd.winfo_manager():
                 self.upd.pack(fill='x', pady=(8, 0), before=self.doors)
-                self._tight(True)
         elif self.upd.winfo_manager():
             self.upd.pack_forget()
-            self._tight(False)
-
-    def _tight(self, on):
-        """The update's button has to fit too: a little less room around the rest while it is there (Windows' letters are taller
-        than Linux's: the window's foot was cut off by 11 pixels, the test build of 26 Dec 2026)."""
-        self.acct.pack_configure(pady=(10 if on else 18, 0))
-        self.play.configure(pady=8 if on else 14)
-        self.play.pack_configure(pady=(10 if on else 16, 8))
-        self.bar.f.pack_configure(pady=(0, 10 if on else 16))
 
     def _draw_picture(self):
         """ACR DAILY's banner across the top (the user, 22 Nov 2026: "just put the banner of ACR DAILY, your daily
