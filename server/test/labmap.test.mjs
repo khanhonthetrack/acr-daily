@@ -25,7 +25,7 @@ test('fits: most stages line up, the rest are marked', () => {
   assert.ok(ok.length >= 44);
   // (a stage that starts on a road of its maker's own, Olecko's first 5 km: the part on real roads)
   for (const f of ok) assert.ok((f.realFromKm ? f.realP90M : f.p90M) <= 40);
-  assert.equal(ok.filter((f) => f.realFromKm).length, 1, 'only Olecko');
+  assert.equal(ok.filter((f) => f.realFromKm).length, 2, 'only Olecko, by its old name and its new');
   for (const f of all) assert.equal(f.mirror, 'x');
 });
 

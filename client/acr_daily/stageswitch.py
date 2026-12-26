@@ -50,7 +50,8 @@ GROUPS = {'acrdaily': (('~mods',), ('zz_acrxs_',)), 'lousa': (('~mods',), ('zz_a
           'tcacr': (('~mods',), ('zz_acrxs_tc_',)),
           # (24 Dec 2026: SKNN's RP24 Szuter, ACR Extra Stages' kit as London's: without its own names here its files
           # were London's set, and with only the two in the game one stage list hid the other's stages)
-          'sknn': (('~mods',), ('zz_acrxs_registry_acrxslb00', 'zz_acrxs_s_acrxslb00')),
+          # (its version 5, 26 Dec 2026: names of its own, or they were Sando's)
+          'sknn': (('~mods',), ('zz_acrxs_registry_acrxslb00', 'zz_acrxs_s_acrxslb00', 'rallypoland_olecko_')),
           # (24 Dec 2026: Albert Palahí's full Tossa and Semetín, each with a stage list of its own in it; and the small list his
           # installer adds for the stages of his it finds, which _sando would take for Sando's)
           'albert': (('', '~mods'), ('tossasantfeliu_', 'semetin_', 'tramosmenu_')),

@@ -10,7 +10,7 @@ export default {
  "Marcin Steblej · 14.5 km · tarmac · Poland": "Marcin Steblej · 14.5 km · 柏油 · 波兰",
  "Marcin Steblej · 26.5 km · gravel · Poland": "Marcin Steblej · 26.5 km · 砂石 · 波兰",
  "SKNN · 18.7 km · gravel · Poland": "SKNN · 18.7 km · 砂石 · 波兰",
- "Masuria gravel: a forest cutting, crests and chicanes, a village on tarmac and cobbles, a lake, a level crossing, a wind farm and the Rosochackie jump, then the full Olecko stage of Rally Poland 2024 (SS4 and SS7), made from survey data. INSTALL opens its Google Drive page: download it there (2.5 GB, about 4.4 GB in the game), and the app finds it in your downloads and puts it in your game.": "马祖里的砂石路：林间小道、坡顶和减速弯、柏油与石板路的村庄、湖泊、铁路道口、风电场和 Rosochackie 飞跳，然后是 2024 波兰拉力赛完整的 Olecko 赛段（SS4 和 SS7），根据测绘数据制作。点击“安装”会打开其 Google 云端硬盘页面：在那里下载（2.5 GB，游戏内约 4.4 GB），应用会在你的下载中找到它并放进游戏。",
+ "Masuria gravel: a forest cutting, crests and chicanes, a village on tarmac and cobbles, a lake, a level crossing, a wind farm and the Rosochackie jump, then the full Olecko stage of Rally Poland 2024 (SS4 and SS7), made from survey data. INSTALL opens its Google Drive page: download it there (2.4 GB, about 4.4 GB in the game), and the app finds it in your downloads and puts it in your game.": "马祖里的砂石路：林间小道、坡顶和减速弯、柏油与石板路的村庄、湖泊、铁路道口、风电场和 Rosochackie 飞跳，然后是 2024 波兰拉力赛完整的 Olecko 赛段（SS4 和 SS7），根据测绘数据制作。点击“安装”会打开其 Google 云端硬盘页面：在那里下载（2.4 GB，游戏内约 4.4 GB），应用会在你的下载中找到它并放进游戏。",
  "Marcin Steblej · 26.5 km · tarmac · Poland": "Marcin Steblej · 26.5 km · 柏油 · 波兰",
  "Tarmac between fields and rows of poplars at Goworów, with a jump, crowds and pace notes. INSTALL opens its MEGA page: download it there, and the app builds the stage on your PC in 5 to 10 minutes. 16 GB of memory recommended.": "Goworów 的柏油赛段，穿过田野和成排的白杨，有飞坡、观众和路书。点击“安装”会打开其 MEGA 页面：在那里下载，应用会在你的电脑上用 5 到 10 分钟构建赛段。建议 16 GB 内存。",
  "Marcin Steblej · 14.5 km · gravel · Poland": "Marcin Steblej · 14.5 km · 砂石 · 波兰",
@@ -4633,5 +4633,7 @@ export default {
   "ACR Daily no longer switches off your other UE4SS mods. Any it had switched off need switching on once more.": "ACR Daily 不再关闭你的其他 UE4SS 模组。之前已被关闭的需要重新开启一次。",
   "A sixth stage for Rallye du Touquet": "Rallye du Touquet 新增第六个赛段",
   "DOWNLOADS › TRACKS: Rallye du Touquet by Neyte has a new version: a sixth stage, Lebiez - Créquy, service parks and new road edges.": "下载 › 赛道：Neyte 制作的 Rallye du Touquet 有新版本：新增第六个赛段 Lebiez - Créquy、维修区和新的路肩。",
+  "DOWNLOADS › TRACKS: Olecko by SKNN has a new version, now under Rally Poland 24: rebuilt junctions, hay bales that stop you, a lighter load on your PC.": "下载 › 赛道：SKNN 制作的 Olecko 有新版本，游戏内现归入 Rally Poland 24：路口重建，干草捆会挡停赛车，对电脑的负担也更轻。",
+  "Olecko's new version is a stage of its own: times on RP24 Szuter stay with the old one, and events that haven't opened yet move to the new one.": "Olecko 的新版本是独立的赛段：RP24 Szuter 的成绩保留在旧版本，尚未开放的赛事会改用新版本。",
   "Rallye du Touquet's other five stages keep the same roads: your times on them stay.": "Rallye du Touquet 的其他五个赛段道路不变：你在这些赛段上的成绩都会保留。",
 };

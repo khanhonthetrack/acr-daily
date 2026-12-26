@@ -10,7 +10,7 @@ export default {
  "Marcin Steblej · 14.5 km · tarmac · Poland": "Marcin Steblej · 14.5 km · ターマック · ポーランド",
  "Marcin Steblej · 26.5 km · gravel · Poland": "Marcin Steblej · 26.5 km · グラベル · ポーランド",
  "SKNN · 18.7 km · gravel · Poland": "SKNN · 18.7 km · グラベル · ポーランド",
- "Masuria gravel: a forest cutting, crests and chicanes, a village on tarmac and cobbles, a lake, a level crossing, a wind farm and the Rosochackie jump, then the full Olecko stage of Rally Poland 2024 (SS4 and SS7), made from survey data. INSTALL opens its Google Drive page: download it there (2.5 GB, about 4.4 GB in the game), and the app finds it in your downloads and puts it in your game.": "マズーリのグラベル。森の切り通し、クレストとシケイン、ターマックと石畳の村、湖、踏切、風力発電所、Rosochackieのジャンプ、そしてラリー・ポーランド2024のOleckoステージ（SS4・SS7）全体。測量データから作られています。「インストール」でGoogleドライブのページが開きます。そこでダウンロードすると（2.5 GB、ゲーム内で約4.4 GB）、アプリがダウンロードから見つけてゲームに入れます。",
+ "Masuria gravel: a forest cutting, crests and chicanes, a village on tarmac and cobbles, a lake, a level crossing, a wind farm and the Rosochackie jump, then the full Olecko stage of Rally Poland 2024 (SS4 and SS7), made from survey data. INSTALL opens its Google Drive page: download it there (2.4 GB, about 4.4 GB in the game), and the app finds it in your downloads and puts it in your game.": "マズーリのグラベル。森の切り通し、クレストとシケイン、ターマックと石畳の村、湖、踏切、風力発電所、Rosochackieのジャンプ、そしてラリー・ポーランド2024のOleckoステージ（SS4・SS7）全体。測量データから作られています。「インストール」でGoogleドライブのページが開きます。そこでダウンロードすると（2.4 GB、ゲーム内で約4.4 GB）、アプリがダウンロードから見つけてゲームに入れます。",
  "Marcin Steblej · 26.5 km · tarmac · Poland": "Marcin Steblej · 26.5 km · ターマック · ポーランド",
  "Tarmac between fields and rows of poplars at Goworów, with a jump, crowds and pace notes. INSTALL opens its MEGA page: download it there, and the app builds the stage on your PC in 5 to 10 minutes. 16 GB of memory recommended.": "Goworówの畑とポプラ並木の間を走るターマック。ジャンプ、観客、ペースノートつき。「インストール」でMEGAのページが開きます。そこでダウンロードすると、アプリが5〜10分でPC上にステージを作ります。メモリ16 GB推奨。",
  "Marcin Steblej · 14.5 km · gravel · Poland": "Marcin Steblej · 14.5 km · グラベル · ポーランド",
@@ -4633,5 +4633,7 @@ export default {
   "ACR Daily no longer switches off your other UE4SS mods. Any it had switched off need switching on once more.": "ACR Daily がほかの UE4SS Mod をオフにすることはなくなりました。すでにオフになったものは、もう一度オンにしてください。",
   "A sixth stage for Rallye du Touquet": "Rallye du Touquet に6つ目のステージ",
   "DOWNLOADS › TRACKS: Rallye du Touquet by Neyte has a new version: a sixth stage, Lebiez - Créquy, service parks and new road edges.": "ダウンロード › コース：Neyte 制作の Rallye du Touquet に新バージョン。6つ目のステージ Lebiez - Créquy、サービスパーク、新しい路肩が加わりました。",
+  "DOWNLOADS › TRACKS: Olecko by SKNN has a new version, now under Rally Poland 24: rebuilt junctions, hay bales that stop you, a lighter load on your PC.": "ダウンロード › コース：SKNN 制作の Olecko に新バージョン。ゲーム内では Rally Poland 24 になりました。交差点を作り直し、干し草の俵で車が止まるようになり、PC への負荷も軽くなりました。",
+  "Olecko's new version is a stage of its own: times on RP24 Szuter stay with the old one, and events that haven't opened yet move to the new one.": "Olecko の新バージョンは別のステージになります。RP24 Szuter のタイムは旧バージョンに残り、まだ始まっていないイベントは新バージョンに移ります。",
   "Rallye du Touquet's other five stages keep the same roads: your times on them stay.": "Rallye du Touquet のほかの5つのステージは道が変わらないため、これまでのタイムはそのまま残ります。",
 };
