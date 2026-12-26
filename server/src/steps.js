@@ -36,11 +36,31 @@ export const STEPS_CSS = `
 .wiz .stepbox{border:1px solid var(--line);background:var(--panel);padding:26px}
 .wiz section{min-height:330px}.wiz section[hidden]{display:none}
 .wiz section>h2{margin:0;font:800 30px/1.05 'Barlow Condensed',sans-serif}
-.wiz section>h2+.note{margin:8px 0 0}.wiz section>h2+.twocol{margin-top:14px}
+.wiz section>h2+.note{margin:8px 0 0}
+/* labels, fields, choices: as any form has them, and as the mods' */
+.wiz label{margin-top:20px}
+.wiz label>span,.wiz .q{display:block;margin-bottom:7px;font:600 14px/1.3 Barlow,sans-serif;letter-spacing:0;text-transform:none;color:var(--fg)}
+.wiz .q{margin:26px 0 10px}.wiz .q small{display:block;margin-top:3px;font-weight:400}
+.wiz small{color:var(--fg3);font-size:13px;line-height:1.45}.wiz label>small{display:block;margin-top:7px}
+.wiz input[type=text],.wiz input[type=number],.wiz input[type=time],.wiz input[type=datetime-local],.wiz select{height:44px;padding:0 12px;font-size:16px}
+.wiz textarea{min-height:96px;padding:11px 12px;font-size:16px;line-height:1.4}
+.wiz h3{margin:30px 0 0;font:600 17px/1.3 Barlow,sans-serif;letter-spacing:0;text-transform:none;color:var(--fg)}
+.wiz .radio label{margin:0}.wiz .radio span{margin:0;padding:12px 16px;font-size:14px;color:var(--fg2)}.wiz .radio input:checked+span{color:var(--fg)}
+.wiz .op{display:flex;gap:12px;align-items:flex-start;margin:0;padding:12px 14px;border:1px solid var(--line2);background:#0E0E10;cursor:pointer}.wiz .op+.op{border-top:0}
+.wiz .op input,.wiz .tk input{flex:none;width:18px;height:18px;margin:1px 0 0;accent-color:var(--sc,var(--acc))}
+.wiz .op>span,.wiz .tk>span{margin:0;font-weight:400;font-size:15px;line-height:1.35}.wiz .op small,.wiz .tk small{display:block;margin-top:2px}
+.wiz .op.off{opacity:.5;cursor:default}
+.wiz .tk{display:flex;gap:12px;align-items:flex-start;margin:12px 0 0;cursor:pointer}
+.wiz .classes label>span{all:unset}
+.wiz .day{margin-top:18px}.wiz .dayhead b{font:600 16px/1.2 Barlow,sans-serif;letter-spacing:0;text-transform:none}
+.wiz .st input,.wiz .st select{height:40px!important;padding:0 8px!important;font-size:15px!important}
+.wiz input,.wiz select{color-scheme:dark}
+.wiz .st.hd{padding:12px 0 0;border:0;color:var(--fg3);font-size:13px}
+@media(max-width:760px){.wiz .st.hd{display:none}}
 .wiz .day{background:#0E0E10}
 .wiz .bad{border-color:var(--bad)!important}.wiz .stepbox>.msg{min-height:20px;margin:16px 0 0}
 .wiz .msg.bad{border:0}.wiz .lns{margin-top:20px}
-.wiz .step-k{display:block;font:600 11px/1.3 Barlow,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--fg3)}
+.wiz .step-k{display:block;font:400 13px/1.4 Barlow,sans-serif;color:var(--fg3)}
 .formcard:has(.wiz){padding:0;border:0;background:none}
 /* (the coffee button would lie on Next) */
 @media(max-width:900px){body:has(.wiz) #bmc-wbtn{display:none!important}}

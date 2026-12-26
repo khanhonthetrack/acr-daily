@@ -82,8 +82,8 @@ rally) or imported from a spreadsheet.
   results) can each be hidden until the event ends. All three are hidden by default. Location, cars, rules and number
   of stages stay visible. A driver sees the set-up once they press DRIVE. The organizers always see everything. The
   event's live map is drawn only for those who can see the stages (`server/src/hidden.js`).
-- **Results up to your own stage** (*Results while driving*: all as they come in, up to
-  the driver's own last stage, or hidden until it ends, which is the *Hidden* times above; `rules.ownStages`; off unless the organizer turns it on, always on in
+- **Results up to your own stage** (*When can drivers see the results?*: straight away, stage by
+  stage, or when the event is over, which is the *Hidden* times above; `rules.ownStages`; off unless the organizer turns it on, always on in
   ROAD TO PRO from Season 1's first rally; not in the New Year Warm-Up). Whoever is in the middle of the event sees its results as they stood after the last stage they finished: those
   stages' times, and the places and gaps after them (`hidden.js` `upTo`, `leaguesapi.js` `upToOf`). A later retirement doesn't show
   yet either. All of it shows once they finish or retire, or the event ends. The organizers and whoever isn't driving in it see
@@ -93,7 +93,7 @@ rally) or imported from a spreadsheet.
 ### The form, step by step
 
 Every form that makes an event is a few small steps with Back and Next, like the mods' (`server/src/steps.js`): a rally, a championship's event, a custom
-event, a 1V1, a cup, a team 1V1 and a team cup. They share the builder (`leaguepages.js` `eventBuilder`): name and dates, stages, car, rules, results; each
+event, a 1V1, a cup, a team 1V1 and a team cup. They share the builder (`leaguepages.js` `eventBuilder`): details, stages, cars, rules, visibility; each
 page adds its own steps before or after those. A step says what is missing when Next is pressed. The last one is a look at all of it, with an Edit beside each
 part. Editing an event, copying one and loading one from a spreadsheet start at that last look. An event drivers have started stays one short page.
 

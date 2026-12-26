@@ -41,7 +41,7 @@ function scoringForm(box,maxSize){var f=el('div');box.appendChild(f);var g=el('d
   function fld(label,node,cls){var l=el('label',cls||null);add(l,el('span',null,label),node);g.appendChild(l);return l}
   function num(id,min,max,v){var i=el('input');i.type='number';i.id=id;i.min=min;i.max=max;i.value=String(v);return i}
   function sel(id,opts,v){var s=el('select');s.id=id;opts.forEach(function(o){var x=el('option',null,o[1]);x.value=o[0];s.appendChild(x)});s.value=v;return s}
-  fld(${tq('How the teams are scored')},sel('scp',Object.keys(SPRESETS).map(function(k){return[k,SPRESETS[k].label]}).concat([['custom',${tq('Your own…')}]]),'top'));
+  fld(${tq('How to score a match')},sel('scp',Object.keys(SPRESETS).map(function(k){return[k,SPRESETS[k].label]}).concat([['custom',${tq('Your own…')}]]),'top'));
   fld(${tq('Drivers each team names')},num('scsz',1,maxSize,3),'sc-size');
   fld(${tq('X: the best how many count')},num('scbest',1,20,3),'sc-best');
   fld(${tq('At least this many count (the rest: missing)')},num('scmin',1,8,2),'sc-min');
@@ -146,11 +146,11 @@ export function teamH2hPage(env) {
     api('/api/catalog').then(function(c){CAT=c;var now=Date.now();HS.opens=Math.ceil(now/900000)*900000;HS.closes=HS.opens+3*86400000;
       B=eventBuilder(bx,{cat:CAT,state:HS,name:{label:${tq('Name (optional)')},placeholder:${tq('e.g. Friday team duel')},optional:true},window:true,
         windowNote:${tq('Up to {0} days. They have {1} hours to answer.', days, hours)},msg:'hm',send:{label:${tq('Send the challenge')},fn:send},before:[
-          {id:'who',name:${tq('Opponent')},title:${tq('Who do you challenge?')},keep:true,draw:rival,check:function(){if(!$('oppt').value)return [${tq('Pick the team you challenge first.')},$('oppt')]},
+          {id:'who',name:${tq('Opponent')},title:${tq('Opponent')},keep:true,draw:rival,check:function(){if(!$('oppt').value)return [${tq('Pick the team you challenge first.')},$('oppt')]},
             sum:function(){var x=$('oppt');return [x.value?x.options[x.selectedIndex].textContent:'','']}},
-          {id:'score',name:${tq('Scoring')},title:${tq('How the teams are scored')},keep:true,draw:function(b){SF=scoringForm(b,H.maxSize)},sum:function(){return [$('scp').options[$('scp').selectedIndex].textContent,scoringAbout(SF())]}}]});
+          {id:'score',name:${tq('Scoring')},title:${tq('Scoring')},keep:true,draw:function(b){SF=scoringForm(b,H.maxSize)},sum:function(){return [$('scp').options[$('scp').selectedIndex].textContent,scoringAbout(SF())]}}]});
       B.draw();if(new URLSearchParams(location.search).get('team'))$('new').scrollIntoView()},function(e){bx.innerHTML='';add(bx,el('div','empty',e.message))})}
-  function rival(f){var g=el('div','twocol');f.appendChild(g);var ol=el('label'),os=el('select');os.id='oppt';add(ol,el('span',null,${tq('The team you challenge')}),os);g.appendChild(ol);
+  function rival(f){var g=el('div','twocol');f.appendChild(g);var ol=el('label'),os=el('select');os.id='oppt';add(ol,el('span',null,${tq('Team')}),os);g.appendChild(ol);
     api('/api/teams').then(function(r){var o0=el('option',null,${tq('Pick a team…')});o0.value='';os.appendChild(o0);
       r.teams.filter(function(x){return x.id!==H.team.id}).forEach(function(x){var o=el('option',null,(x.tag?'['+x.tag+'] ':'')+x.name+' · '+P(${tqp('{0} driver', '{0} drivers')},x.members));o.value=x.id;os.appendChild(o)});
       var q=new URLSearchParams(location.search).get('team');if(q)os.value=q},function(){})}
@@ -195,22 +195,22 @@ export function teamCupsPage(env) {
   function form(){var f=$('form');f.innerHTML='';
     if(!ME){add(f,el('p','muted',${tq('Sign in with Steam to create a team cup.')}));f.appendChild(steamBtn());return}
     var bx=el('div','builder');f.appendChild(bx);add(bx,el('div','empty',${tq('Loading…')}));
-    api('/api/catalog').then(function(c){CAT=c;B=eventBuilder(bx,{cat:CAT,state:CS,name:false,window:false,msg:'cm',send:{label:${tq('Create the team cup')},fn:create},before:[
-        {id:'cup',name:${tq('Cup')},title:${tq('Name your cup')},keep:true,draw:cupPart,check:function(){if($('cn').value.trim().length<3)return [${tq('give the cup a name (3 to 60 characters)')},$('cn')]},
+    api('/api/catalog').then(function(c){CAT=c;B=eventBuilder(bx,{cat:CAT,state:CS,name:false,window:false,msg:'cm',send:{label:${tq('Create team cup')},fn:create},before:[
+        {id:'cup',name:${tq('Cup')},title:${tq('Cup')},keep:true,draw:cupPart,check:function(){if($('cn').value.trim().length<3)return [${tq('give the cup a name (3 to 60 characters)')},$('cn')]},
           sum:function(){return [$('cn').value.trim(),P(${tqp('{0} team', '{0} teams')},+picked('csz'))]}},
-        {id:'when',name:${tq('Rounds')},title:${tq('When it runs')},keep:true,draw:whenPart,check:function(){if(!new Date($('cst').value).getTime())return [${tq('Set when the cup starts.')},$('cst')]},
-          sum:function(){return [when(new Date($('cst').value).getTime()),${tq('Each round is open')}+': '+roundLength(+picked('crh'))]}},
-        {id:'score',name:${tq('Scoring')},title:${tq('How a match is scored')},keep:true,draw:scorePart,sum:function(){return [$('scp').options[$('scp').selectedIndex].textContent,scoringAbout(SF())]}}]});B.draw()},
+        {id:'when',name:${tq('Schedule')},title:${tq('Schedule')},keep:true,draw:whenPart,check:function(){if(!new Date($('cst').value).getTime())return [${tq('Set when the cup starts.')},$('cst')]},
+          sum:function(){return [when(new Date($('cst').value).getTime()),${tq('Round length')}+': '+roundLength(+picked('crh'))]}},
+        {id:'score',name:${tq('Scoring')},title:${tq('Scoring')},keep:true,draw:scorePart,sum:function(){return [$('scp').options[$('scp').selectedIndex].textContent,scoringAbout(SF())]}}]});B.draw()},
       function(e){bx.innerHTML='';add(bx,el('div','empty',e.message))})}
   function cupPart(f){var L=C.limits;
     var g=el('div','twocol');f.appendChild(g);
     var nm=el('input');nm.type='text';nm.id='cn';nm.maxLength=60;nm.placeholder=${tq('e.g. Autumn Team Cup')};field(g,${tq('Name')},nm);
-    var sz=el('div');sz.appendChild(radios('csz',L.sizes,L.sizes.map(function(n){return P(${tqp('{0} team', '{0} teams')},n)}),8));field(g,${tq('Size (at most)')},sz);
-    var ab=el('textarea');ab.id='ca';ab.maxLength=600;ab.placeholder=${tq('Who it is for, your Discord...')};field(f,${tq('About (optional)')},ab);}
+    var sz=el('div');sz.appendChild(radios('csz',L.sizes,L.sizes.map(function(n){return P(${tqp('{0} team', '{0} teams')},n)}),8));field(g,${tq('Maximum teams')},sz);
+    var ab=el('textarea');ab.id='ca';ab.maxLength=600;ab.placeholder=${tq('House rules, a Discord link, anything drivers should know')};field(f,${tq('Description (optional)')},ab);}
   function whenPart(f){var L=C.limits;
     var g2=el('div','twocol');f.appendChild(g2);
-    var stt=el('input');stt.type='datetime-local';stt.id='cst';stt.value=localInput(Math.ceil(Date.now()/3600000)*3600000+2*86400000);field(g2,${tq('Starts (your time): entries close, round 1 opens')},stt);
-    var rh=el('div');rh.appendChild(radios('crh',L.roundHours,L.roundHours.map(function(h){return roundLength(h)}),48));field(g2,${tq('Each round is open')},rh);}
+    var stt=el('input');stt.type='datetime-local';stt.id='cst';stt.value=localInput(Math.ceil(Date.now()/3600000)*3600000+2*86400000);field(g2,${tq('Starts')},stt).appendChild(el('small',null,${tq('Entries close and round 1 begins. Your time zone.')}));
+    var rh=el('div');rh.appendChild(radios('crh',L.roundHours,L.roundHours.map(function(h){return roundLength(h)}),48));field(g2,${tq('Round length')},rh);}
   function scorePart(f){var L=C.limits;
     SF=scoringForm(f,L.maxSize);
     var g3=el('div','twocol');f.appendChild(g3);
