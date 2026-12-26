@@ -1,4 +1,4 @@
-// The Contour stages', PEC de Fafe's and Macinaggio - Centuri's and RP24 Szuter's routes (migrations 0108 to 0111, 25 Dec 2026): in once, never over a driven one, and
+// The Contour stages', PEC de Fafe's and Macinaggio - Centuri's and RP24 Szuter's routes, and Lebiez - Créquy's (migrations 0108 to 0112, 25 and 26 Dec 2026): in once, never over a driven one, and
 // each track read as its place and stage. node --test test/*.test.mjs
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,12 +17,13 @@ const WANT = [
   ['Giraglia 2006 Macinaggio - Centu', 13416, 'vbrdjgreg-giraglia', 'Giraglia 2006', 'Macinaggio - Centu'],
   ['Portugal - PEC de Fafe Fafe', 11083, 'pf-fafe', 'Portugal', 'PEC de Fafe'],
   ['RP24 Szuter RP24 Szuter', 18679, 'sknn-rp24-szuter', 'Poland', 'RP24 Szuter', '0.2.29'],
+  ['Rallye du Touquet Lebiez - Créqu', 8843, 'neyte-rallye-du-touquet', 'Rallye du Touquet', 'Lebiez - Créqu', '0.2.27'],
 ];
 
 test('their routes go in once, and a driven one stays', () => {
   const { db } = fakeD1();
   db.exec("INSERT INTO routes (track, points, length, updated, stage_id, contributed_by) VALUES ('Contour Stages Free Draw Hairpin', '[[0,0],[1,1]]', 1300, 1, 'x', '76561198000000001')");
-  for (const f of ['0108_contour_stages.sql', '0109_pf_fafe.sql', '0110_giraglia.sql', '0111_olecko.sql']) { db.exec(sql(f)); db.exec(sql(f)); }
+  for (const f of ['0108_contour_stages.sql', '0109_pf_fafe.sql', '0110_giraglia.sql', '0111_olecko.sql', '0112_lebiez_crequy.sql']) { db.exec(sql(f)); db.exec(sql(f)); }
   for (const [track, length, item, rally, stageName, app = '0.2.31'] of WANT) {
     const r = db.prepare('SELECT * FROM routes WHERE track = ?').all(track);
     assert.equal(r.length, 1, track);
@@ -39,5 +40,5 @@ test('their routes go in once, and a driven one stays', () => {
   }
   // (told apart from Balti Racing's in the same country)
   assert.deepEqual(stageParts('World: Portugal Full').stageName, 'Fafe');
-  assert.ok(GEO_FITS['Portugal - PEC de Fafe Fafe'].ok && GEO_FITS['Contour Stages Kuri Bush - Deser'].ok && GEO_FITS['Giraglia 2006 Macinaggio - Centu'].ok && GEO_FITS['RP24 Szuter RP24 Szuter'].ok);
+  assert.ok(GEO_FITS['Portugal - PEC de Fafe Fafe'].ok && GEO_FITS['Contour Stages Kuri Bush - Deser'].ok && GEO_FITS['Giraglia 2006 Macinaggio - Centu'].ok && GEO_FITS['RP24 Szuter RP24 Szuter'].ok && GEO_FITS['Rallye du Touquet Lebiez - Créqu'].ok);
 });

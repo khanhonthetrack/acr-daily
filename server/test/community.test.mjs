@@ -258,8 +258,10 @@ test('Neyte\'s Rallye du Touquet pack (22 Dec 2026) takes the place of his three
   for (const o of [{ app: '0.2.26' }, { app: '0.2.27' }, { test: true }]) assert.ok(!ids(o).some((x) => old.includes(x)));
   const it = catalog('', { app: '0.2.27' }).categories[0].items.find((x) => x.id === 'neyte-rallye-du-touquet');
   assert.deepEqual(it.stages.map((s) => s.name), ['Frencq - Widehem', 'Camiers - Longvilliers', 'Bernieulles - Rollez',
-    'Verlincthun - Halinghen', 'Verchocq - Ergny']);
-  assert.equal(it.package.files.length, 27);
+    'Verlincthun - Halinghen', 'Verchocq - Ergny', 'Lebiez - Créquy']);
+  assert.equal(it.package.version, '0.5');
+  assert.ok(it.package.zip.name.includes(`_v${it.package.version}_`));
+  assert.equal(it.package.files.length, 33);
   assert.ok(it.package.files.every((f) => f.from === `Rallye-du-Touquet/~mods/Rallye-du-Touquet/${f.name}`));
   assert.deepEqual(it.package.replaces.items, old);
   // (the old files by the names we gave them and by their zips' own; none of the pack's)
@@ -269,6 +271,8 @@ test('Neyte\'s Rallye du Touquet pack (22 Dec 2026) takes the place of his three
   assert.ok(!gone.some((n) => mine.has(n.toLowerCase())));
   // (past events on the old ones still say their names; no new event asks for them)
   assert.equal(itemOfStage('FrencqWidehemNord').id, 'neyte-frencq-widehem');
+  // (v0.5's Lebiez - Créquy isn't Seby31's Créquy)
+  assert.deepEqual([itemOfStage('LebiezCrequyNord').id, itemOfStage('CrequyFullForward').id], ['neyte-rallye-du-touquet', 'seby31-crequy']);
 });
 
 test('Chile BioBio: off the list for now (the game\'s 0.7 update), its stages still known', () => {

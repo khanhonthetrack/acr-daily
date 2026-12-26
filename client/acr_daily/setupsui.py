@@ -32,7 +32,7 @@ SURFACE_OF = {'wales': 'Gravel', 'weles': 'Gravel', 'greece': 'Gravel', 'alsace'
               'acrxsyf39': 'Tarmac', 'rp24 szuter': 'Gravel', 'acrxslb00': 'Gravel',     # (SKNN's)
               # (Rallye du Touquet: Neyte's stages, old and new, and Seby31's Créquy)
               'rallye du touquet': 'Tarmac', 'frencqwidehem': 'Tarmac', 'camierslongvilliers': 'Tarmac', 'bernieullesrollez': 'Tarmac',
-              'verlincthunhalinghen': 'Tarmac', 'verchocqergny': 'Tarmac', 'crequy': 'Tarmac'}
+              'verlincthunhalinghen': 'Tarmac', 'verchocqergny': 'Tarmac', 'lebiezcrequy': 'Tarmac', 'crequy': 'Tarmac'}
 
 
 def _mem(ig):

@@ -13,7 +13,7 @@ DOWNLOADS, in the app's launcher, has tabs for TRACKS, CARS, LIVERIES and SETUPS
 | Thiérache: Le Bois du Mont, and Chemin des Érables (with and without ruts) | Oxmod | Oxmod's Patreon posts |
 | Tossa de Mar - Sant Feliu (Costa Brava, tarmac): six stages, up to 19.9 km (the demo's one until 25 December 2026) | Albert Palahí | His Patreon post |
 | Semetín (Barum Czech Rally Zlín, tarmac, 11.8 km, both ways), beta | Albert Palahí | His Patreon post |
-| Rallye du Touquet (Côte d'Opale): Frencq - Widehem, Camiers - Longvilliers, Bernieulles - Rollez, Verlincthun - Halinghen, Verchocq - Ergny | Neyte | overtake.gg |
+| Rallye du Touquet (Côte d'Opale): Frencq - Widehem, Camiers - Longvilliers, Bernieulles - Rollez, Verlincthun - Halinghen, Verchocq - Ergny, Lebiez - Créquy | Neyte | overtake.gg |
 | Créquy - St-Michel-sous-Bois (Rallye du Touquet) | Seby31 | overtake.gg |
 | JAnVi Stages demo: twelve stages in Portugal, Sardinia, France and Finland | JAnVi Sim Tech | overtake.gg |
 | Fafe (Portugal, gravel): six stages, up to 11.1 km | Balti Racing | Their Patreon (free membership) |

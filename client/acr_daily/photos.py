@@ -87,7 +87,7 @@ STAGE_PHOTOS = (('RSFafeFade', 'balti-fafe'), ('RSOuninpohjaFade', 'balti-ouninp
                 # (Neyte's pack: the new versions first, their ids start as the old ones')
                 ('FrencqWidehemV2', 'neyte-rallye-du-touquet'), ('CamiersLongvilliersSisteron', 'neyte-camiers-longvilliers-2'),
                 ('BernieullesRollezV2', 'neyte-bernieulles-rollez-2'), ('VerlincthunHalinghen', 'neyte-verlincthun-halinghen'),
-                ('VerchocqErgny', 'neyte-verchocq-ergny'),
+                ('VerchocqErgny', 'neyte-verchocq-ergny'), ('LebiezCrequy', 'neyte-rallye-du-touquet'),   # (Lebiez: none of its own yet)
                 ('FrencqWidehem', 'neyte-frencq-widehem'), ('CamiersLongvilliers', 'neyte-camiers-longvilliers'),
                 ('BernieullesRollez', 'neyte-bernieulles-rollez'), ('Crequy', 'seby31-crequy'),
                 ('Fafe', 'janvi-demo'), ('Bassacutena', 'janvi-demo'), ('Bessenay', 'janvi-demo'), ('Ouninpohja', 'janvi-demo'),

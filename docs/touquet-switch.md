@@ -41,6 +41,18 @@ stages under Rallye du Touquet besides Créquy, each asking for the pack; `/lab/
 Their results stay as they are. Their stage maps and lengths come from the routes, so an old event on Frencq - Widehem
 shows the new road, which stops 1.6 km earlier. Camiers and Bernieulles run on the same roads as before.
 
+## v0.5: a sixth stage
+
+Neyte's v0.5 (24 December 2026) adds Lebiez - Créquy (8.7 km), service parks, new road edges and TV cameras. The roads of the
+other five are v0.3.8's, so their routes, events and times stay. overtake.gg only has the newest version: until the server asks
+for v0.5, whoever downloads the pack is told it is the wrong version. Run its one migration, then deploy the server:
+
+```
+npx wrangler d1 execute acr-daily --remote --file=migrations/0112_lebiez_crequy.sql
+```
+
+Drivers with v0.3.8 then see UPDATE. No new app is needed (0.2.27 on); the next one hides the new stage's files with the pack's.
+
 ## Albert Palahí's full Tossa de Mar: the same moment
 
 The full version (`palahi-tossa-full`, app 0.2.29 or newer) takes the demo's place on 25 December 2026, 04:00 UTC too
