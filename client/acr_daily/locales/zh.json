@@ -2473,6 +2473,8 @@
  "USE ON THIS STAGE": "在此赛段使用",
  "USE": "使用",
  "SAVE FILE": "保存文件",
+ "EDIT IN ACR LAUNCHER": "在 ACR LAUNCHER 中编辑",
+ "In ACR Launcher, with the game closed: Setups, Import, then this file: %s": "关闭游戏后，在 ACR Launcher 中：Setups、Import，然后选择此文件：%s",
  "COPY LINK": "复制链接",
  "VOTE": "投票",
  "VOTED": "已投票",

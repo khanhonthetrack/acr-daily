@@ -108,8 +108,44 @@ it's read from a field, when there is one (see below); until then an entry with 
 
 ## Setups
 
-Both programs save setups as `.acrsetup`, with different contents. ACR Daily opens ACR Launcher's (`setups.from_launcher`). ACR Launcher
-doesn't open ours.
+**ACR Daily shares setups and puts them on the car; ACR Launcher edits them.** We build no setup editor, and it needs no sharing of its own.
+
+- Both save them as `.acrsetup`, with different contents. ACR Daily opens ACR Launcher's (`setups.from_launcher`: put the file in MY FILES).
+  ACR Launcher doesn't open ours, so a setup picked in DOWNLOADS › SETUPS has EDIT IN ACR LAUNCHER (when it is on the PC): the file is written as
+  ACR Launcher reads it (`setups.for_launcher`), in `%APPDATA%\ACR Daily\setups\ACR Launcher`, and ACR Launcher opened. Import is the player's to press there.
+- Imported, it is one of the game's own setups for that car. To share what came out of the editing: drive a stage with it, then SHARE MY SETUP.
+- A setup loaded with LOAD ON MY CAR is put on the car by DRIVE, over the one picked in the game. TAKE OFF ends that.
+
+## Pace notes
+
+**ACR Launcher has the editor; ACR Daily builds none.** Two programs writing the same stage's notes into the game would undo each other's work.
+
+- What it puts in the game (`AcrLauncherPacenotes_9_P`) replaces the co-driver's words on that stage, and nothing of the road. So edited notes may be used
+  everywhere, dailies and ranked too. They aren't taken for a mod, nor shown to an organizer as a changed file.
+- CODRIVER and the site's stage pages have the game's own notes, as before, not a player's edited ones.
+- Sharing notes between players is the one thing neither does. It would be ours to do, as with setups (a file for a stage, stars, a code), with ACR Launcher
+  putting them in the game. It needs a file its editor exports and imports, which it doesn't have yet (see below).
+
+## When ACR Launcher changes
+
+| What changes | What happens | What we do |
+|---|---|---|
+| A new version of the program | It tells the player itself. Our button opens whatever is installed, and downloads the newest for who has none | Nothing |
+| A new stage or car in its library | In the pool within hours, raceable from the first clean run | A car whose class can't be read from its name: say it (Mods tab) |
+| A new version of a stage or car | The card says the new version, its package is read again, times carry which files they were driven with | Nothing, unless the road itself changed (below) |
+| A mod leaves the library | Off the pool. Events that have it go on | Nothing |
+| A new kind of mod in the library | Left out, and named on the Mods tab | Decide whether it is raced on: if not, add it to `KINDS` in `poolmods.js` |
+| Its list moves, breaks or gets another `version` | The pool stays as it was. The Mods tab says since when it can't be read | Look at the new list, then `readLibrary` in `poolmods.js` |
+| Its setup files get another `FormatVersion` | Ours still open there. Theirs are refused here | `setups.from_launcher` |
+| Its folders or the names of its containers change | Mods may be read twice or not seen | `acrlauncher.OWN`, `acrlauncher.off`: the one thing to be told of beforehand |
+| A new feature | | If it manages or edits mods, it is theirs and we open it. If it is about racing against others, it is ours |
+
+**A stage whose road changed under the same id** isn't noticed by itself: the site keeps the first road, so runs on the new one can be refused. When drivers
+report that, set the route again from a run on the new version (`/api/admin/route`).
+
+**The Car Tuner** on its roadmap (physics of modded cars) is the one to watch: a tuned car isn't the same car for everyone. The files a time was
+driven with show it to the organizer when the tuning is written into the car's own files. If it goes into a container of its own named
+`AcrLauncher...`, we'd leave it out as one of theirs. To be agreed with VictorLab75 before it comes out.
 
 ## What would help, from VictorLab75
 
@@ -118,6 +154,8 @@ Nothing depends on these; each would replace a guess.
 1. In `catalog/mods.json`: the stage ids and the car id of each entry, and `"access": "members"` for one that isn't for everyone.
 2. An argument to open a mod's page (`AcrLauncher.exe --mod <id>`), so the button leads straight to it.
 3. Permission to show the library's pictures and descriptions. Until then ACR Daily shows neither.
+4. Pace notes exported to a file and imported from one, as its setups are: then they can be shared here.
+5. The Car Tuner's changes in a container whose name says so (`AcrLauncherTuning...`), so an event can tell a tuned car.
 
 ## What the two apps agreed on (25 Dec 2026)
 

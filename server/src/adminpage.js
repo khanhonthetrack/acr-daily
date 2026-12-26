@@ -43,7 +43,7 @@ nav.tabs .n{display:inline-block;min-width:18px;margin-left:6px;padding:2px 5px;
 nav.tabs .n[hidden]{display:none}
 select{font:15px Barlow,sans-serif;color:var(--fg);background:#0C0C0E;border:1px solid var(--line2);padding:8px 10px}
 h2{font:700 22px/1 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.02em;margin:24px 0 6px}
-.lead{color:var(--fg2);font-size:14px;margin-bottom:12px;max-width:80ch}
+.lead{color:var(--fg2);font-size:14px;margin-bottom:12px;max-width:80ch}.lead.bad{color:#FF6B6B}
 .item{border:1px solid var(--line);background:var(--panel);padding:14px 16px;margin-top:10px}
 .item .top{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
 .item .t{font:600 18px/1.2 'Barlow Condensed',sans-serif}
@@ -507,6 +507,9 @@ function mods(){var p=$('p-mods');p.innerHTML='';var S=MD.storage;
   // (what waits for a decision first)
   var rank=function(m){return m.status==='waiting'?0:m.status==='listed'&&m.kind==='car'&&!(m.car&&m.car.cls)?1:m.status==='listed'?2:3},pl=MD.pool.mods.slice().sort(function(a,b){return rank(a)-rank(b)});
   add(p,el('h2',null,'In the pool, installed elsewhere'),el('p','lead','ACR Launcher\\'s mod library (read every hour) and stages and cars drivers have in their own games. ACR Daily has no download of these. A stage found in games joins by itself once ${FOUND_DRIVERS} drivers have driven it; a found car waits here for its class.'));
+  var lb=MD.pool.library||{};if(lb.error)p.appendChild(el('p','lead bad','The library has not been read since '+(when(lb.ok)||'it was first tried, '+when(lb.since))+': '+lb.error+'. What is in the pool stays as it was.'));
+  else if(lb.ok)p.appendChild(el('p','lead','Last read '+when(lb.ok)+'.'));
+  if((lb.other||[]).length)p.appendChild(el('p','lead bad','New kinds of mods in the library that ACR Daily leaves out: '+lb.other.join(', ')+'.'));
   p.appendChild(button('Read the library now','',function(b){b.disabled=true;api('/api/admin/poolmods/sync',{}).then(function(r){b.disabled=false;say(r.error||(r.added.length+' new, '+r.changed.length+' changed, '+r.gone.length+' gone'+(r.errors.length?' · '+r.errors.join(' / '):'')),!!r.error);loadMods()},function(e){b.disabled=false;say(e.message,true)})}));
   if(!pl.length)p.appendChild(el('div','empty','None.'));pl.forEach(function(m){p.appendChild(poolMod(m))})}
 

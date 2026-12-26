@@ -231,25 +231,50 @@ function foundBefore(r, had) {
   return [{ ...r, car, status: f.status === 'hidden' ? 'hidden' : r.status }, { ...f, status: 'gone' }];
 }
 
-/** The library read and the pool put right by it. Nothing is changed when its list can't be read or is empty. -> {listed, added, changed,
+/** The list's own version that is read here, and the kinds of mods known (docs/acr-launcher.md "When ACR Launcher changes"). */
+const LIST_VERSION = 1, KINDS = ['stage', 'car', 'livery'], STATE = 'state:acrlauncher';
+
+/** How the hourly reading goes, for the admin's page (the user, 26 Dec 2026: "What happens if the launcher updates?"): {ok: when it last worked,
+ *  since: from when it hasn't, error, other: kinds of mods in the list that nothing here knows}. In the table of kept copies: losing it costs nothing (src/cache.js). */
+export async function libraryState(env) {
+  const r = await env.DB.prepare('SELECT body FROM cache WHERE key = ?').bind(STATE).first();
+  return parse(r && r.body, {});
+}
+async function keepState(env, now, r) {
+  const was = await libraryState(env), to = r.error ? { ok: was.ok || null, since: was.since || now, error: r.error, other: was.other || [] } : { ok: now, since: null, error: null, other: r.other || [] };
+  await env.DB.prepare('INSERT INTO cache (key, body, expires) VALUES (?, ?, ?) ON CONFLICT (key) DO UPDATE SET body = excluded.body, expires = excluded.expires')
+    .bind(STATE, JSON.stringify(to), now + 90 * 86400000).run();
+}
+/** The library read (readLibrary), and how that went kept. */
+export async function syncLibrary(env, now = Date.now(), opts = {}) {
+  const r = await readLibrary(env, now, opts).catch((e) => ({ error: `the library's list: ${(e && e.message) || e}` }));
+  await keepState(env, now, r).catch((e) => console.error('ACR Launcher library state', e));
+  return r;
+}
+
+/** The library read and the pool put right by it. Nothing is changed when its list can't be read or is empty, or is of a version not known here
+ *  (its fields may mean something else then: what is in the pool stays). -> {listed, added, changed,
  *  gone, read, errors} (noFiles: the ones whose list of files couldn't be read) or {error}. One new package's index is read at a time (reads), 10 to 50 ms of work: more than the free plan's 10 ms,
  *  so a run may be cut short by it. That one is marked before ('tried <sha256>') and not read again until the admin asks (force); a
  *  driver's run on its stage or in its car says the same (poolRun). One that couldn't be got ('failed <sha256> <when>') waits its turn
  *  behind the others, so it never keeps them out. */
-export async function syncLibrary(env, now = Date.now(), { get = fetch, reads = 1, force = false } = {}) {
-  let list;
+async function readLibrary(env, now, { get = fetch, reads = 1, force = false } = {}) {
+  let list, version;
   try {
     const r = await get(LAUNCHER.library, { headers: { 'User-Agent': 'ACR-Daily' }, signal: AbortSignal.timeout(15000), cf: { cacheTtl: 300 } });
     if (!r.ok) return { error: `the library's list: ${r.status}` };
     const s = await r.text();
     if (s.length > MAX.library) return { error: "the library's list is too big" };
-    list = JSON.parse(s).mods;
+    ({ mods: list, version } = JSON.parse(s));
   } catch (e) {
     return { error: `the library's list: ${(e && e.message) || e}` };
   }
+  if (version !== undefined && version !== LIST_VERSION) return { error: `the library's list is of version ${text(version, 10)}, only ${LIST_VERSION} is known here: poolmods.js` };
   const rows = (Array.isArray(list) ? list : []).slice(0, MAX.mods).map(libraryRow).filter((x, i, all) => x && all.findIndex((y) => y && y.ref === x.ref) === i);
   if (!rows.length) return { error: "the library's list has no stages or cars in it" };
   const out = { listed: 0, added: [], changed: [], gone: [], read: [], errors: [] };
+  const other = [...new Set(list.map((m) => text(m && m.kind, 30)).filter((k) => k && !KINDS.includes(k)))].slice(0, 10);
+  if (other.length) out.other = other;
   // the packages first: they take seconds, and the admin or a driver's run may change a row meanwhile, so the rows are read again after them
   const mine = (all, x) => all.find((r) => r.ref === x.ref && r.source === 'acrlauncher'), before = await poolRows(env), ids = new Map();
   const known = rows.filter((x) => !ownItem(x) && !(!mine(before, x) && before.some((r) => r.ref === x.ref)));       // (the catalogue's own: with an INSTALL of its own there)
@@ -390,7 +415,7 @@ export async function poolAdmin(req, env, path, now, { json, err }, opts = {}) {
     const [rows, runs] = [await poolRows(env), (await env.DB.prepare('SELECT key, pak, id, name, COUNT(*) AS drivers FROM pool_runs GROUP BY key, name').all()).results];
     const ids = rows.flatMap((r) => r.stages.map((s) => s.stageId));
     const routes = (await env.DB.prepare('SELECT stage_id, track, length, contributed_by FROM routes WHERE lower(stage_id) IN (SELECT lower(value) FROM json_each(?))').bind(JSON.stringify(ids)).all()).results;
-    return json({ classes: [...new Set(CARS.map((c) => c.cls))], mods: rows.map((r) => ({ ...r, item: poolId(r.ref),
+    return json({ library: await libraryState(env), classes: [...new Set(CARS.map((c) => c.cls))], mods: rows.map((r) => ({ ...r, item: poolId(r.ref),
       stages: r.stages.map((s) => { const x = routes.find((y) => low(y.stage_id) === low(s.stageId)); return { ...s, ...(x ? { track: x.track, lengthM: Math.round(x.length), driven: x.contributed_by !== 'game-files' } : {}) }; }),
       runs: runs.filter((x) => r.paks.some((p) => low(p) === low(x.pak))).map((x) => ({ id: x.id, name: x.name, drivers: x.drivers })) })) });
   }

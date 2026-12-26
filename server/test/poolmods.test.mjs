@@ -158,6 +158,24 @@ test("the library's new stage and car are in the pool by themselves; changed, go
   assert.deepEqual((await syncLibrary(env, 7000, { get: web(library(next, CAR)) })).read, ['finland-hill']);
 });
 
+test("how the library's reading goes is kept for the admin; a list of another version changes nothing", async () => {
+  const { env, call, items } = setup(), said = async () => (await call('/api/admin/poolmods', { admin: true })).data.library;
+  assert.deepEqual(await said(), {});
+  await syncLibrary(env, 1000, { get: web(library(STAGE, CAR, LIVERY)) });
+  assert.deepEqual(await said(), { ok: 1000, since: null, error: null, other: [] });
+  const v2 = web({ ...library(CAR), [LAUNCHER.library]: { version: 2, mods: [CAR] } });
+  assert.match((await syncLibrary(env, 2000, { get: v2 })).error, /version 2/);
+  await syncLibrary(env, 3000, { get: web({}) });
+  const s = await said();
+  assert.deepEqual([s.ok, s.since, /404/.test(s.error), (await items()).length], [1000, 2000, true, 2]);
+  // (an admin's action clears the kept boards, not this)
+  await call('/api/admin/poolmods/talbot-lotus', { admin: true, body: { action: 'hide' } });
+  assert.equal((await said()).since, 2000);
+  // read again, with a kind of mod nobody here knows: the others join as ever, it is named
+  await syncLibrary(env, 4000, { get: web(library(STAGE, CAR, { ...LIVERY, id: 'gravel-notes', kind: 'pacenotes' })) });
+  assert.deepEqual(await said(), { ok: 4000, since: null, error: null, other: ['pacenotes'] });
+});
+
 test('one package read an hour; one that cut the job short is left until the admin asks', async () => {
   const { env, db } = setup(), get = web(library(STAGE, CAR)), ids = async () => (await poolRows(env)).map((r) => (r.kind === 'car' ? r.car.id : r.stages.length));
   assert.deepEqual((await syncOnce(env, 1000, { get })).read, ['finland-hill']);

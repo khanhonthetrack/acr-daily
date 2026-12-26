@@ -2473,6 +2473,8 @@
  "USE ON THIS STAGE": "HASZNÁLAT EZEN A SZAKASZON",
  "USE": "HASZNÁLAT",
  "SAVE FILE": "FÁJL MENTÉSE",
+ "EDIT IN ACR LAUNCHER": "SZERKESZTÉS AZ ACR LAUNCHERBEN",
+ "In ACR Launcher, with the game closed: Setups, Import, then this file: %s": "Az ACR Launcherben, bezárt játék mellett: Setups, Import, majd ez a fájl: %s",
  "COPY LINK": "LINK MÁSOLÁSA",
  "VOTE": "SZAVAZOK",
  "VOTED": "SZAVAZTÁL",

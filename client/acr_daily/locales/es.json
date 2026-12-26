@@ -2524,6 +2524,8 @@
  "USE ON THIS STAGE": "USAR EN ESTE TRAMO",
  "USE": "USAR",
  "SAVE FILE": "GUARDAR ARCHIVO",
+ "EDIT IN ACR LAUNCHER": "EDITAR EN ACR LAUNCHER",
+ "In ACR Launcher, with the game closed: Setups, Import, then this file: %s": "En ACR Launcher, con el juego cerrado: Setups, Import y luego este archivo: %s",
  "COPY LINK": "COPIAR ENLACE",
  "VOTE": "VOTAR",
  "VOTED": "VOTADO",

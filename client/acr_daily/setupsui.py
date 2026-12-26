@@ -1,7 +1,7 @@
 """SETUPS, a tab of the app's DOWNLOADS (the user, 17 Dec 2026: "move setups to the outside app"; before: COMMUNITY › SETUPS
 in the game, 29 Nov 2026; setups.py says what a setup is). Car setups the drivers share, for a car and a stage: the list for
 the car and stage picked (the stage's own and the any-stage ones), the one picked opened (its notes) with LOAD ON MY CAR
-(DRIVE puts it on the car: on this stage, or on any), SAVE FILE (to send to someone), COPY LINK, its stars (stars.py); over the list SHARE
+(DRIVE puts it on the car: on this stage, or on any), SAVE FILE (to send to someone), COPY LINK, EDIT IN ACR LAUNCHER (when it is on the PC), its stars (stars.py); over the list SHARE
 MY SETUP (the setup at one of the last finish lines, a name, notes, public or private), OPEN A CODE (a private one) and
 MY FILES (the .acrsetup files in the folder, a friend's to open). The first part says and does (tk-free), SetupsPane draws."""
 import os
@@ -10,7 +10,7 @@ import threading
 import time
 import tkinter as tk
 
-from . import gear, setups
+from . import acrlauncher, gear, setups
 from .i18n import _, n_
 from .ingamekit import stage_name
 from .stars import Stars
@@ -202,7 +202,7 @@ def click(ig, action, arg):
             s['form'] = {'public': True}
     elif action == 'setpick':
         s['pick'] = arg
-    elif action in ('setuse', 'setunuse', 'setfile', 'setcopy', 'setdel'):
+    elif action in ('setuse', 'setunuse', 'setfile', 'setedit', 'setcopy', 'setdel'):
         _on_setup(ig, action, arg)
     elif action == 'setlast':                    # (a finish's setup: its car and stage come with it)
         try:
@@ -274,6 +274,10 @@ def _on_setup(ig, action, code):
                 setups.pick(full, x.get('track'))    # (a stage's setup: on its stage; else on any)
                 s['msg'] = _('%s: DRIVE puts it on the %s.') % (x['title'], car_name(a, x['car']))
                 _put_now(ig, d['data'])
+            elif action == 'setedit':            # (the editor is ACR Launcher's: 26 Dec 2026, docs/acr-launcher.md "Setups")
+                path = setups.write_file(full, launcher=True)
+                s['msg'] = _('In ACR Launcher, with the game closed: Setups, Import, then this file: %s') % path
+                acrlauncher.open_it()
             else:
                 path = setups.write_file(full)
                 s['msg'] = _('Saved: %s') % path
@@ -532,6 +536,8 @@ class SetupsPane:
             (_('LOAD ON MY CAR'), lambda: self.do('setuse', c), True),
             (_('SAVE FILE'), lambda: self.do('setfile', c), False), (_('COPY LINK'), lambda: self.do('setcopy', c), False),
             *([(_('DELETE'), lambda: self._delete(x), False)] if x.get('mine') else [])], pady=(10, 0))
+        if acrlauncher.path():                   # (a line of its own: the others fill theirs in the longer languages)
+            self._buttons(p, [(_('EDIT IN ACR LAUNCHER'), lambda: self.do('setedit', c), False)], pady=(6, 0))
         self._label(p, _("DRIVE puts it on your car for you. Already at the Service Park or on the start line? Then it goes on "
                          "straight away."), MUTED, 9, pady=(8, 0))
 

@@ -2524,6 +2524,8 @@
  "USE ON THIS STAGE": "AUF DIESER PRÜFUNG NUTZEN",
  "USE": "NUTZEN",
  "SAVE FILE": "DATEI SPEICHERN",
+ "EDIT IN ACR LAUNCHER": "IN ACR LAUNCHER BEARBEITEN",
+ "In ACR Launcher, with the game closed: Setups, Import, then this file: %s": "In ACR Launcher, bei geschlossenem Spiel: Setups, Import, dann diese Datei: %s",
  "COPY LINK": "LINK KOPIEREN",
  "VOTE": "ABSTIMMEN",
  "VOTED": "ABGESTIMMT",

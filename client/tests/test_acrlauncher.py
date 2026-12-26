@@ -546,6 +546,21 @@ class Setups(unittest.TestCase):
         self.assertEqual(s['setup'], {'by': {'Wheels.FrontLeft.Camber': '-3.300000', 'Brakes.Discs': '(Discs:Row)'}})
         self.assertEqual(setups.from_file_data(setups.file_data(s))['setup'], s['setup'])
 
+    def test_ours_for_its_import(self):
+        s = {'car': 'SkodaFabiaRSRally2', 'track': None, 'surface': 'Gravel', 'title': 'Fabia: gravel', 'author': None, 'code': 'abcd2345ef',
+             'setup': {'id': 'Custom', 'by': {'Wheels.FrontLeft.Camber': '-3.300000', 'Brakes.Discs': '(Discs:Row)'}}}
+        doc = setups.for_launcher(s, now=0)
+        self.assertEqual(set(doc['Setup']), set(self.DOC['Setup']), 'the same fields as its own files')
+        self.assertEqual({k: type(v) for k, v in doc['Setup'].items()}, {k: type(v) for k, v in self.DOC['Setup'].items()}, 'no null: it takes none')
+        self.assertEqual(doc['Setup']['Ticks'], 621355968000000000)
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(setups, 'DIR', d):
+            p = setups.write_file(s, launcher=True)
+            self.assertEqual(setups.files(), [], 'not listed as one more setup')
+            got = setups.read_file(p)
+        self.assertEqual((got['car'], got['surface'], got['title'], got['setup']['by']), (s['car'], 'Gravel', s['title'], s['setup']['by']))
+        with self.assertRaises(setups.SetupError):
+            setups.for_launcher(dict(s, setup={}))
+
     def test_one_that_is_not_whole(self):
         for bad in ({'FormatVersion': 2}, {'Setup': None}, {'Setup': dict(self.DOC['Setup'], Values=[])}, {'Setup': dict(self.DOC['Setup'], Car='')},
                     {'Setup': dict(self.DOC['Setup'], Values=[{'Key': None, 'Value': '1'}])}, {'Setup': dict(self.DOC['Setup'], Values=[{'Key': 'a', 'Value': {}}])}):

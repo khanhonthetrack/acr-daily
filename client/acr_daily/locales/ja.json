@@ -2473,6 +2473,8 @@
  "USE ON THIS STAGE": "このステージで使う",
  "USE": "使う",
  "SAVE FILE": "ファイルに保存",
+ "EDIT IN ACR LAUNCHER": "ACR LAUNCHER で編集",
+ "In ACR Launcher, with the game closed: Setups, Import, then this file: %s": "ゲームを閉じて、ACR Launcher の Setups → Import でこのファイルを選択：%s",
  "COPY LINK": "リンクをコピー",
  "VOTE": "投票",
  "VOTED": "投票済み",
