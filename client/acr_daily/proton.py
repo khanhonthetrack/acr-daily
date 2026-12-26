@@ -29,6 +29,7 @@ LAUNCH_KEEP_S = 600
 GAME_GONE_S = 15                     # the game closed this long: the app it opened closes too
 GAME_WAIT_S = 180                    # ... or never seen at all
 QUIT_MS = 2500                       # the words read before the app closes for the game
+AGAIN_MS = 10000                     # ... when the game had opened the app: Steam may want PLAY pressed (play)
 MOD_WAIT_S = 60                      # PLAY while the game's mod is still being put in: waited for this long
 GAME_EXE = 'acr.exe'
 _wine = None
@@ -220,9 +221,17 @@ class Session:
         self.app.root.after(3000, self.tick)
 
     def busy(self):
-        """Something the app is still doing (a download, a build, an update): it stays until that is done."""
+        """Something the app is still doing (a download, a build, an update; the game closed by it to set a stage up and
+        start it again): it stays until that is done."""
         a = self.app
         try:
+            # (report #782, 26 Dec 2026: DRIVE closed the game to set a rally up, that took longer than GAME_GONE_S, and the
+            # app closed as if the player had left, before it had asked Steam for the game. The window stays after a
+            # set-up that failed, with why: so does the app, till the player closes it)
+            from . import restartwin, setupprogress
+            w = restartwin.RestartWindow.current
+            if getattr(a, '_restarting', False) or setupprogress.current() is not None or w is not None and w.alive:
+                return True
             lc = getattr(a, 'licences', None)
             return bool(a.downloads.current() or getattr(a, 'update_busy', '') or getattr(a, '_community_busy', None) or
                         lc is not None and lc.batching())
@@ -232,6 +241,8 @@ class Session:
     def leave(self, ms=QUIT_MS):
         """The app closes, so that Proton can start the game."""
         self.leaving = True
+        if ms > QUIT_MS:
+            self.say()
         left = [MOD_WAIT_S]
 
         def go():
@@ -247,17 +258,32 @@ class Session:
         self.app.root.after(ms, go)
 
 
+    def say(self):
+        """PLAY's words (launcher.LINUX_PLAY: "... press PLAY in Steam") on the app's status line, which the restart
+        window shows too; the app's window up when that one isn't."""
+        try:
+            from . import restartwin
+            from .launcher import LINUX_PLAY
+            self.app.sub_l.configure(text=LINUX_PLAY)
+            if restartwin.RestartWindow.current is None:
+                self.app.root.deiconify()
+        except Exception:
+            pass
+
+
 SESSION = None
 
 
 def play(set_up=False):
-    """saveslot.launch_game on Linux: Steam asked for the game, then the app closes (the game's mod opens it again)."""
+    """saveslot.launch_game on Linux: Steam asked for the game, then the app closes (the game's mod opens it again). An app
+    the game had opened: Steam counts the game as running until it has closed, and can let that ask go by. So the words
+    to press PLAY in Steam stay up for a while first; the set-up is in the save either way."""
     from .saveslot import STEAM_APP
     said_launch(set_up)
     open_url('steam://rungameid/%d' % STEAM_APP)
     if SESSION is not None:
-        s = SESSION
-        s.app.root.after(0, s.leave)
+        s, ms = SESSION, AGAIN_MS if with_game() else QUIT_MS
+        s.app.root.after(0, lambda: s.leave(ms))
 
 
 def start(app):

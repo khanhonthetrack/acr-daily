@@ -29,6 +29,9 @@ protontricks-launch --appid 3917090 "<library>/steamapps/compatdata/3917090/pfx/
 Press **PLAY** in the app. It asks Steam for the game and closes, and the game opens it again. The app closes by itself a
 moment after the game does. Once the app has run, starting the game from Steam opens the app too.
 
+Sometimes DRIVE has to close the game and start it again. If the game doesn't come back by itself, press PLAY in Steam within
+ten minutes: your set-up is ready in it.
+
 **Don't start the game from Steam while the app is open.** Proton starts a game only when nothing else runs in its prefix, so
 the game would wait until you close ACR Daily.
 
