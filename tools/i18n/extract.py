@@ -29,7 +29,7 @@ PAUSED = ()
 NFORMS = {'pl': 3, 'ja': 1, 'zh': 1, 'hu': 1}
 
 # the API's messages only admins (or a broken client) ever see: left in English
-API_SKIP = re.compile(r'^(bad |need |missing |not found$|server error$|no peeking$|unknown |admin|invalid json|'
+API_SKIP = re.compile(r'^(bad |that upload is finished$|no such part$|part \{0\} is |the action is |no such claim$|which\? |need |missing |not found$|server error$|no peeking$|unknown |admin|invalid json|'
                       r'posting |the route|route |stage id|a route|no route|pool|schedule|rejected|ban |unban|'
                       r'what every match races|move|trace|dry|fix|discord|webhook|no Discord|the webhook|'
                       r'reports key|.*\bADMIN_KEY\b|.*\bstageId\b|.*\btrack\b.*\bpoints\b|refused: |\{0\} \(or split|'
