@@ -2,7 +2,8 @@
 and for others"): a stage or a car (nothing else) one sent in on the site's MODS page, put into the game from DOWNLOADS or by
 a rally that needs it.
 
-ACR DAILY never has the file: its author keeps it at a link of their own. The site holds what the mod is, that link, and the
+Its author keeps the file at a link of their own, or uploads it to the site, as they choose (server src/modhost.js: then the package has an
+address of ours and no page). The site holds what the mod is, and the
 size and SHA-256 of the very file its author picked in the form and the admin looked at. The app downloads from the link (or
 finds what the player's browser downloaded from its page: community.find_page_download) and puts in that file and no other:
 one that differs by a byte is "changed since", said so, and reported to the admin (community.download, 'changed').

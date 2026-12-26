@@ -121,6 +121,7 @@ import { reportPage } from './reportpage.js';
 import { liveriesApi } from './liveries.js';
 import { freshMods, modsApi, modsChanged, testItems } from './mods.js';
 import { adminFiles, keepRunFiles } from './modprints.js';
+import { hostCleanup } from './modhost.js';
 import { poolAdmin, poolCleanup, poolRun, poolStageId, syncLibrary } from './poolmods.js';
 import { modsPage } from './modspage.js';
 import { modOfStage } from './modset.js';
@@ -2563,6 +2564,8 @@ export default {
       ctx.waitUntil(presenceCleanup(env, t).run().catch((e) => console.error('presence cleanup', e)));   // (closed apps' rows)
     }
     if (at.getUTCHours() === 3 && at.getUTCMinutes() === 25) ctx.waitUntil(poolCleanup(env, t).run().catch((e) => console.error('pool runs cleanup', e)));
+    // the shared mods' files kept here that no mod has any more (src/modhost.js)
+    if (at.getUTCHours() === 3 && at.getUTCMinutes() === 35) ctx.waitUntil(hostCleanup(env, t).catch((e) => console.error('mod files cleanup', e)));
     if (at.getUTCHours() === 3 && at.getUTCMinutes() === 20) ctx.waitUntil(trimTraces(env, t).catch((e) => console.error('trace trim', e)));
     // ModsCloud's newest liveries, with their authors' credits (src/liveryimport.js): once an hour
     if (at.getUTCMinutes() === 45) {

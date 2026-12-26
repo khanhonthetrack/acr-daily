@@ -635,7 +635,7 @@ def download(man, progress=None, cancel=None, timeout=60):
     try:
         with open(tmp, 'ab' if have else 'wb') as out:
             for url, part_size, part_sha in parts:
-                ph = hashlib.sha256()
+                ph, whole = hashlib.sha256(), 0
                 if url.startswith(('http://', 'https://')):
                     headers = {'User-Agent': USER_AGENT}
                     if have:
@@ -649,8 +649,9 @@ def download(man, progress=None, cancel=None, timeout=60):
                         have = 0
                         out.seek(0)
                         out.truncate()
+                    whole = int(src.headers.get('Content-Length') or 0) + have if src.headers.get('Content-Length') else 0
                     if len(parts) == 1:
-                        size = int(src.headers.get('Content-Length') or 0) + have or size
+                        size = whole or size
                 else:                                    # (a file: tests, or a copy at hand)
                     src = open(url, 'rb')
                     if have:
@@ -674,6 +675,9 @@ def download(man, progress=None, cancel=None, timeout=60):
                         done += len(b)
                         if progress:
                             progress(done, size)
+                # (the connection closed in the middle of it: read() just ends, and half of it was taken for another file and thrown away)
+                if len(parts) == 1 and done < whole:
+                    raise OSError('cut off after %d of %d bytes' % (done, whole))
                 if part_sha and ph.hexdigest() != part_sha:
                     raise CommunityError('checksum', 'a part of the download is not the expected file (try again)')
     except CommunityError as e:

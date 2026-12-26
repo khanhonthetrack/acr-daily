@@ -3,8 +3,8 @@
 // one of the game's own cars or stages either. How one goes, end to end (docs/mods.md):
 //
 //   1. A driver signed in with Steam fills in the form on /mods: what it is, its link, a preview, and the file itself,
-//      which their browser only reads (its size, its SHA-256, the stages inside): it is NEVER uploaded. The site hosts
-//      no mod: the file stays where its author put it.
+//      which their browser reads (its size, its SHA-256, the stages inside). Where the file is, is their choice: at a link
+//      of theirs, or uploaded and kept here (src/modhost.js).
 //   2. Its sender drives it before anyone else has it: EVERY stage of it once, cleanly to the finish (24 stages: 24 runs),
 //      a car once on any stage ("The stages have to be run at least once by the submitter", the user, 24 Dec 2026). It is
 //      in their own DOWNLOADS and nobody else's (testItems), from their own link, and the app sends each run (`run`): so
@@ -33,7 +33,8 @@
 //   POST /api/mods/:id/run                  {sha256, stageId, carId, track, car, clockMs, points} from the app: my clean run
 //                                           on it -> {added, stage, total, done, left, ready, again}
 //   POST /api/mods/:id/vote                 {stars: 1..5, text} (0: my rating taken back) -> {votes, stars, mine}
-//   POST /api/mods/:id/flag                 {reason: link|changed|broken|stolen} (once a driver, until the admin has looked)
+//   POST /api/mods/:id/flag                 {reason: link|changed|broken|stolen, text} (once a driver, until the admin has looked)
+//   ... /api/mods/upload, /api/mods/file, /api/mods/claim: src/modhost.js
 //   POST /api/mods/:id/delete               my own one, gone
 // Admin (Bearer ADMIN_KEY):
 //   GET  /api/admin/mods?status=pending|testing|published|rejected|hidden|removed|flagged|all
@@ -55,8 +56,9 @@ import { dataUrlBytes, directUrl, hostOf, HOSTS as LIVERY_HOSTS } from './liveri
 import { stageParts } from './conditions.js';
 import { t } from './i18n.js';
 import { checkEarth, thinLine } from './modmap.js';
-import { modCar, modOfStage, modsAt, MODS_APP, setMods, stageLike } from './modset.js';
+import { itemOfTrack, modCar, modOfStage, modsAt, MODS_APP, setMods, stageLike } from './modset.js';
 import { cleanFiles, learn } from './modprints.js';
+import { adminClaims, claim, dropUploads, filePath, filesHere, hosted, hostedFile, NOT_YET, startUpload, UPLOAD_RE, uploadRefused, uploadStep } from './modhost.js';
 import { poolItems, poolRows } from './poolmods.js';
 import { routeInfo } from './validate.js';
 
@@ -123,24 +125,25 @@ export function checkMod(b) {
   const description = para(b.description, MOD.description + 1);
   if (description.length > MOD.description) return { error: `the description: ${MOD.description} characters at most` };
   if ([title, author, description].some((s) => badWord(s))) return { error: 'please keep it clean' };
-  const link = String(b.link == null ? '' : b.link).trim();
-  if (!link) return { error: 'the link: where your mod can be downloaded' };
+  const link = String(b.link == null ? '' : b.link).trim(), upload = UPLOAD_RE.test(b.upload) ? b.upload : null;     // (kept here: the link is its page, if it has one)
+  if (!link && !upload) return { error: 'the link: where your mod can be downloaded' };
   if (link.length > MOD.link) return { error: `the link: ${MOD.link} characters at most` };
   let u;
   try {
-    u = new URL(link);
+    u = link ? new URL(link) : null;
   } catch {
     return { error: 'the link is not a web address' };
   }
-  if (u.protocol !== 'https:' || u.username || u.password || !u.hostname.includes('.')) return { error: 'the link: an https:// address' };
+  if (u && (u.protocol !== 'https:' || u.username || u.password || !u.hostname.includes('.'))) return { error: 'the link: an https:// address' };
   const f = b.file && typeof b.file === 'object' ? b.file : {};
   const name = text(f.name, 160), size = Math.round(+f.size), sha256 = String(f.sha256 || '').toLowerCase();
-  if (!name || !(size > 0) || !/^[0-9a-f]{64}$/.test(sha256)) return { error: 'pick the file people download from your link: your browser reads its checksum, it is not uploaded' };
+  if (!name || !(size > 0) || !/^[0-9a-f]{64}$/.test(sha256)) return { error: 'pick the file people download: your browser reads its checksum' };
   if (!FILE_RE.test(name)) return { error: 'the file: a .zip, .7z or .rar with the mod in it, or a .tcacr stage' };
   if (size > MOD.maxFileBytes) return { error: 'that file is too big' };
-  const v = { kind, title, author, version, build: build || null, location: null, surface: null, description: description || null, link,
+  const v = { kind, title, author, version, build: build || null, location: null, surface: null, description: description || null, link: link || null, upload,
     file_name: name, file_size: size, sha256, stages: null, car: null, access: b.access === 'members' ? 'members' : null };
   // (for its maker's supporters: the site gives everyone the page where they get it, and never the file's own address)
+  if (v.access && upload) return { error: 'for supporters only: ACR Daily gives nobody that file, so it can\'t host it. Give the link of the page where they get it' };
   if (v.access && fileUrl(link)) return { error: 'for supporters only: the link of the page where they get it (Patreon, Ko-fi...), not of the file itself' };
 
   if (kind === 'track') {
@@ -201,7 +204,7 @@ export const itemId = (id) => `mod-${id}`;
 /** The place events list its stages under: its own, or beside the game's own places, never mixed with their stages. */
 export const placeOf = (location) => (EVENT_RALLIES.some((r) => r.toLowerCase() === String(location || '').toLowerCase()) ? `${location} (mods)` : location || null);
 
-const FIELDS = ['kind', 'title', 'author', 'version', 'build', 'location', 'surface', 'description', 'link', 'file_name', 'file_size', 'sha256', 'stages', 'car', 'access'];
+const FIELDS = ['kind', 'title', 'author', 'version', 'build', 'location', 'surface', 'description', 'link', 'file_name', 'file_size', 'sha256', 'stages', 'car', 'access', 'upload'];
 const COLS = `m.id, m.steam_id, ${FIELDS.map((f) => 'm.' + f).join(', ')}, m.events, m.earth, m.status, m.note, m.next, m.next_ready, m.clicks, m.votes, m.stars_sum, m.flags,
   m.shot_v, m.created, m.updated, m.published, p.name AS sender`;
 const low = (s) => String(s == null ? '' : s).toLowerCase();
@@ -215,13 +218,13 @@ const fieldsOf = (r) => ({ ...Object.fromEntries(FIELDS.map((f) => [f, r[f] == n
 export function modOut(r, origin = '', mine = null, roads = null) {
   const f = fieldsOf(r), host = f.link ? hostOf(f.link) : '';
   return { id: r.id, item: itemId(r.id), kind: f.kind, title: f.title, author: f.author, version: f.version, build: f.build, location: f.location, place: placeOf(f.location),
-    surface: f.surface, description: f.description || '', members: f.access === 'members', link: f.link || '', host, hostName: HOSTS[host] || host,
+    surface: f.surface, description: f.description || '', members: f.access === 'members', link: f.link || '', host, hostName: f.upload ? 'ACR Daily' : HOSTS[host] || host, hosted: !!f.upload,
     file: { name: f.file_name, size: f.file_size, sha256: f.sha256 }, stages: roads ? f.stages.map((s) => { const x = roads.find((y) => low(y.stage) === low(s.stageId)), at = placed(r)[low(s.stageId)];
       return { ...s, ...(x ? { track: x.track, lengthM: Math.round(x.length), line: parse(x.line, []) } : {}), ...(at ? { earth: at } : {}) }; }) : f.stages, car: f.car,
     // (in the pool now, for community time trials and organizers' events: once it is up, by its sender's runs; a car unless the admin has taken it out)
     rally: r.status === 'published' && (f.kind === 'track' || !!r.events),
-    by: { steamId: r.steam_id, name: r.sender || null }, direct: !!(f.link && fileUrl(f.link)),
-    shot: r.shot_v ? `${origin}/api/mods/${r.id}/shot?v=${r.shot_v}` : null, go: f.link ? `${origin}/api/mods/${r.id}/go` : null,
+    by: { steamId: r.steam_id, name: r.sender || null }, direct: !!(f.upload || (f.link && fileUrl(f.link))),
+    shot: r.shot_v ? `${origin}/api/mods/${r.id}/shot?v=${r.shot_v}` : null, go: f.link || f.upload ? `${origin}/api/mods/${r.id}/go` : null,
     clicks: r.clicks, votes: r.votes, stars: avg(r), mine: (mine && mine.stars) || 0, mineText: (mine && mine.body) || '',
     published: r.published, updated: r.updated, created: r.created };
 }
@@ -229,15 +232,15 @@ export function modOut(r, origin = '', mine = null, roads = null) {
 /** A row -> the catalogue's item (src/community.js catalog), for the app's DOWNLOADS and for events (src/modset.js). */
 export function itemOf(r, f = fieldsOf(r)) {
   const id = itemId(r.id), host = hostOf(f.link || ''), live = r.status === 'published';
-  const url = f.link && fileUrl(f.link);
+  const url = f.upload || (f.link && fileUrl(f.link));
   return {
     id, kind: f.kind, name: f.title, subtitle: [f.author, f.location, f.surface && f.surface.toLowerCase()].filter(Boolean).join(' · '),
     description: f.description || '', author: f.author, location: f.location, surface: f.surface, stages: f.stages,
     image: r.shot_v ? `/api/mods/${r.id}/shot?v=${r.shot_v}` : null, group: id, minApp: MODS_APP, ...(f.access === 'members' ? { members: true } : {}),
-    // (its author's own page: where it is from, and where the browser gets it)
+    // (its author's own page: where it is from, and where the browser gets it, unless the file is kept here)
     support: f.link ? { name: HOSTS[host] || host, url: f.link } : null, page: f.link,
     package: { version: f.version, ...(f.build ? { acrBuild: f.build } : {}), mod: true, files: [],
-      zip: { name: f.file_name, size: f.file_size, sha256: f.sha256, page: f.link, ...(url ? { url: `/api/mods/${r.id}/go?direct=1` } : {}) } },
+      zip: { name: f.file_name, size: f.file_size, sha256: f.sha256, ...(f.upload ? {} : { page: f.link }), ...(url ? { url: `/api/mods/${r.id}/go?direct=1` } : {}) } },
     mod: { id: r.id, live, place: placeOf(f.location), ...(r.earth ? { earth: placed(r) } : {}), by: r.steam_id, sender: r.sender || null, stars: avg(r), votes: r.votes, published: r.published,
       car: f.kind === 'car' && f.car && f.car.id && f.car.cls ? { name: f.title, id: f.car.id, cls: f.car.cls, telemetry: f.car.telemetry, group: 'Mods', aliases: [],
         requires: id, minApp: MODS_APP, events: !!r.events, ...(f.access === 'members' ? { members: true } : {}) } : null },
@@ -339,8 +342,8 @@ export async function testItems(env, me) {
   if (!results.length) return [];
   const runs = await runsOf(env, results.map((r) => r.id));
   return results.map((r) => {
-    const v = parse(r.next) || fieldsOf(r), it = itemOf(r, v), url = fileUrl(v.link);
-    const { url: _go, ...zip } = it.package.zip;         // (its link itself: /go is for the ones that are up, and counted)
+    const v = parse(r.next) || fieldsOf(r), it = itemOf(r, v), url = v.upload ? filePath(v.upload, v.file_name) : fileUrl(v.link);
+    const { url: _go, ...zip } = it.package.zip;         // (the file or its link itself: /go is for the ones that are up, and counted)
     return { ...it, image: r.status === 'published' ? it.image : null, package: { ...it.package, zip: { ...zip, ...(url ? { url } : {}) } },
       mod: { ...it.mod, test: toDrive(v, runs[r.id]) } };
   });
@@ -492,13 +495,30 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
 
   const gm = path.match(/^\/api\/mods\/(\d+)\/go$/);
   if (gm && !post) {
-    const r = await env.DB.prepare("SELECT id, link FROM mods WHERE id = ? AND status = 'published'").bind(+gm[1]).first();
-    if (!r || !r.link) return err('no such mod', 404);
-    const to = url.searchParams.get('direct') === '1' ? fileUrl(r.link) : r.link;
+    const r = await env.DB.prepare("SELECT id, link, upload, file_name FROM mods WHERE id = ? AND status = 'published'").bind(+gm[1]).first();
+    if (!r || !(r.link || r.upload)) return err('no such mod', 404);
+    const to = r.upload ? origin + filePath(r.upload, r.file_name) : url.searchParams.get('direct') === '1' ? fileUrl(r.link) : r.link;
     if (!to) return err('its link is a page, not the file: open it in the browser', 409);
     await env.DB.prepare('UPDATE mods SET clicks = clicks + 1 WHERE id = ?').bind(r.id).run();
     return new Response(null, { status: 302, headers: { Location: to, 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' } });
   }
+
+  // a file kept here (src/modhost.js)
+  const fm = path.match(/^\/api\/mods\/file\/([0-9a-f]{32})(?:\/[^/]*)?$/);
+  if (fm && req.method === 'GET') return hostedFile(req, env, fm[1], { err });
+  if (path === '/api/mods/upload' && post) {               // (the form looked at first: nobody uploads 4 GB to be told that the name is too short)
+    const no = need();
+    if (no) return no;
+    const b = await req.json().catch(() => null) || {}, c = checkMod({ ...b, upload: NOT_YET, car: b.car && { cls: b.car.cls } });
+    if (c.error) return err(c.error);
+    if (b.rights !== true) return err('only your own mods, or ones you may share: tick the box', 422);
+    const clash = await taken(env, c.value, Math.round(+b.mod) || 0);
+    if (clash.error) return err(clash.error, 409);
+    return startUpload(env, me, { name: c.value.file_name, size: c.value.file_size, sha256: c.value.sha256 }, now, { json, err });
+  }
+  const um = path.match(/^\/api\/mods\/upload\/([0-9a-f]{32})\/([a-z]+|\d+)$/);
+  if (um) return need() || uploadStep(req, env, me, um[1], um[2], now, { json, err });
+  if (path === '/api/mods/claim' && post) return sameOrigin ? claim(req, env, await req.json().catch(() => null) || {}, now, { json, err }) : err('not allowed', 403);
 
   const vm = path.match(/^\/api\/mods\/(\d+)\/reviews$/);
   if (vm && !post) {
@@ -512,10 +532,12 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
     if (!me) return err('sign in with Steam first', 401);
     const { results } = await env.DB.prepare(`SELECT ${COLS} FROM mods m LEFT JOIN players p ON p.steam_id = m.steam_id
       WHERE m.steam_id = ? AND m.status <> 'removed' ORDER BY m.id DESC LIMIT 100`).bind(me.steam_id).all();
-    const runs = await runsOf(env, results.map((r) => r.id));
-    // (edit: what the form starts from: the version waiting when there is one; drive: what is left to drive of it)
+    const runs = await runsOf(env, results.map((r) => r.id)), here = await filesHere(env, results.flatMap((r) => [r.upload, (parse(r.next) || {}).upload]));
+    const events = await eventsOn(env, results, now);
+    // (edit: what the form starts from: the version waiting when there is one; drive: what is left to drive of it; events: how many that are open or
+    // coming need it; lost: its file isn't kept here any more)
     return json({ mods: results.map((r) => { const n = parse(r.next), v = n || fieldsOf(r); return { ...modOut(r, origin), status: r.status, note: r.note || '',
-      waiting: n ? n.version : null, edit: v, drive: toDrive(v, runs[r.id]),
+      waiting: n ? n.version : null, edit: v, drive: toDrive(v, runs[r.id]), events: events.get(r.id) || 0, ...(v.upload && !here.has(v.upload) ? { lost: true } : {}),
       // (its stages: the line of each one driven, where it is on Earth once they have placed it: src/modmap.js)
       road: v.kind === 'track' ? v.stages.map((s) => { const x = runsWith(v, runs[r.id]).find((y) => low(y.stage) === low(s.stageId)), at = placed(r)[low(s.stageId)];
         return { name: s.name, ...(x ? { lengthM: Math.round(x.length), line: parse(x.line, []) } : {}), ...(at ? { earth: at } : {}) }; }) : null }; }) });
@@ -560,7 +582,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
     const c = checkMod({ ...b, car: b.car && { cls: b.car.cls } });      // (what the game calls a car: its run says, never the form)
     if (c.error) return err(c.error);
     const v = c.value, id = em ? +em[1] : 0;
-    const row = em ? await env.DB.prepare('SELECT id, steam_id, status, sha256, version, kind, title, car, published FROM mods WHERE id = ?').bind(id).first() : null;
+    const row = em ? await env.DB.prepare('SELECT id, steam_id, status, sha256, version, kind, title, car, published, upload, next FROM mods WHERE id = ?').bind(id).first() : null;
     if (em && (!row || row.steam_id !== me.steam_id || row.status === 'removed')) return err('no such mod of yours', 404);
     if (row && row.published) {                          // (events and results know it as what it is)
       if (v.kind !== row.kind) return err('it stays what it is, a stage or a car: share the other one as a new mod', 422);
@@ -568,6 +590,8 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
     }
     const clash = await taken(env, v, id);
     if (clash.error) return err(clash.error, 409);
+    const no2 = await uploadRefused(env, me, v, row && ((parse(row.next) || {}).upload || row.upload));
+    if (no2) return err(no2, 409);
     let shot = null;
     if (!em || b.shot) {                                 // (a change may keep the preview it has)
       shot = checkShot(b.shot);
@@ -613,7 +637,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
     const no = need();
     if (no) return no;
     const id = +am[1];
-    const row = await env.DB.prepare('SELECT id, steam_id, status, published FROM mods WHERE id = ?').bind(id).first();
+    const row = await env.DB.prepare('SELECT id, steam_id, status, published, upload, next FROM mods WHERE id = ?').bind(id).first();
     if (am[2] === 'delete') {
       if (!row || row.steam_id !== me.steam_id || row.status === 'removed') return err('no such mod of yours', 404);
       await removeMod(env, row, now);
@@ -622,8 +646,9 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
     if (!row || row.status !== 'published') return err('no such mod', 404);
     const b = await req.json().catch(() => ({})) || {};
     if (am[2] === 'flag') {
-      const reason = REASONS.includes(b.reason) ? b.reason : 'link';
-      const f = await env.DB.prepare('INSERT OR IGNORE INTO mod_flags (mod_id, steam_id, reason, created) VALUES (?, ?, ?, ?)').bind(id, me.steam_id, reason, now).run();
+      const reason = REASONS.includes(b.reason) ? b.reason : 'link', note = para(b.text, MOD.review) || null;
+      if (reason === 'stolen' && !(note && note.length >= 10)) return err('say whose work it is and where the original is', 422);
+      const f = await env.DB.prepare('INSERT OR IGNORE INTO mod_flags (mod_id, steam_id, reason, note, created) VALUES (?, ?, ?, ?, ?)').bind(id, me.steam_id, reason, note, now).run();
       if (f.meta.changes) await env.DB.prepare('UPDATE mods SET flags = flags + 1 WHERE id = ?').bind(id).run();
       return json({ flagged: true });
     }
@@ -656,11 +681,22 @@ const countStmts = (env, id) => [
 /** A mod gone for good. One that was up keeps a bare row (its stages' names, for the events driven on them), nothing else. */
 async function removeMod(env, row, now) {
   await env.DB.batch([
-    row.published ? env.DB.prepare(`UPDATE mods SET status = 'removed', description = NULL, link = NULL, note = NULL, next = NULL, next_ready = 0, shot_v = NULL,
+    row.published ? env.DB.prepare(`UPDATE mods SET status = 'removed', description = NULL, link = NULL, upload = NULL, note = NULL, next = NULL, next_ready = 0, shot_v = NULL,
         events = 0, votes = 0, stars_sum = 0, flags = 0, updated = ? WHERE id = ?`).bind(now, row.id)
       : env.DB.prepare('DELETE FROM mods WHERE id = ?').bind(row.id),
     ...goneStmts(env, row.id, ['mod_shots', 'mod_votes', 'mod_flags', 'mod_runs'])]);
+  await dropUploads(env, [row.upload, (parse(row.next) || {}).upload], now);      // (kept here: gone too, at once)
   if (row.published) await modsChanged(env, now);
+}
+
+/** How many events that are open or still to come need each of these mods (rows): {id: n}. */
+async function eventsOn(env, rows, now) {
+  const out = new Map(), up = rows.filter((r) => r.published);
+  if (!up.length) return out;
+  const { results } = await env.DB.prepare('SELECT car, stages FROM league_events WHERE closes > ?').bind(now).all();
+  const evs = results.map((e) => ({ car: low(e.car), tracks: new Set((parse(e.stages, []) || []).map((s) => itemOfTrack(s.track))) }));
+  for (const r of up) out.set(r.id, evs.filter((e) => e.tracks.has(itemId(r.id)) || (r.kind === 'car' && e.car === low(r.title))).length);
+  return out;
 }
 
 /** A mod's preview: published ones for everyone (kept by browsers: its address has its version), any for the admin and its sender. */
@@ -685,17 +721,21 @@ async function adminMods(req, env, path, url, now, { json, err }) {
     const { results } = await env.DB.prepare(`SELECT ${COLS} FROM mods m LEFT JOIN players p ON p.steam_id = m.steam_id
       WHERE ${where} ORDER BY m.updated ${which === 'pending' ? 'ASC' : 'DESC'} LIMIT 200`).bind(...(where.includes('?1') ? [which] : [])).all();
     const flags = await env.DB.prepare('SELECT mod_id, reason, COUNT(*) AS n FROM mod_flags GROUP BY mod_id, reason').all();
-    const runs = await runsOf(env, results.map((r) => r.id));
-    return json({ build: GAME_BUILD, mods: results.map((r) => { const n = parse(r.next), v = n || fieldsOf(r); return { ...modOut(r, url.origin),
+    const said = await env.DB.prepare(`SELECT f.mod_id, f.reason, f.note, f.steam_id, p.name FROM mod_flags f LEFT JOIN players p ON p.steam_id = f.steam_id WHERE f.note IS NOT NULL ORDER BY f.created DESC LIMIT 200`).all();
+    const runs = await runsOf(env, results.map((r) => r.id)), file = (x) => (x.upload ? filePath(x.upload, x.file_name) : null);
+    return json({ build: GAME_BUILD, storage: await hosted(env), mods: results.map((r) => { const n = parse(r.next), v = n || fieldsOf(r); return { ...modOut(r, url.origin),
       status: r.status, note: r.note || '', events: !!r.events, flags: r.flags,
-      reasons: Object.fromEntries(flags.results.filter((f) => f.mod_id === r.id).map((f) => [f.reason, f.n])),
+      reasons: Object.fromEntries(flags.results.filter((f) => f.mod_id === r.id).map((f) => [f.reason, f.n])), fileAt: file(r),
+      said: said.results.filter((f) => f.mod_id === r.id).map((f) => ({ reason: f.reason, text: f.note, by: { steamId: f.steam_id, name: f.name } })),
       shot: `/api/admin/mods/${r.id}/shot`,
       // (its sender's runs with the version to look at: the waiting one when there is one)
       drive: toDrive(v, runs[r.id]), runs: runsWith(v, runs[r.id]).map((x) => ({ stageId: x.stage || null, name: ((v.stages || []).find((s) => low(s.stageId) === low(x.stage)) || {}).name || null,
         track: x.track, car: x.car, carId: x.car_id, length: Math.round(x.length), clockMs: x.clock_ms, at: x.created })),
       // (the version waiting: what changes, field by field)
-      next: n && { ...n, direct: !!fileUrl(n.link), shot: `/api/admin/mods/${r.id}/shot?waiting=1` } }; }) });
+      next: n && { ...n, direct: !!(n.upload || fileUrl(n.link)), fileAt: file(n), shot: `/api/admin/mods/${r.id}/shot?waiting=1` } }; }) });
   }
+  const cm = path.match(/^\/api\/admin\/mods\/claims(?:\/(\d+))?$/);         // ("this is my work": src/modhost.js)
+  if (cm && !!cm[1] === post) return adminClaims(req, env, cm[1] ? +cm[1] : null, now, { json, err });
   const sm = path.match(/^\/api\/admin\/mods\/(\d+)\/shot$/);
   if (sm && !post) return shotResponse(env, +sm[1], { err, any: true, waiting: url.searchParams.get('waiting') === '1' ? 1 : 0 });
   const um = path.match(/^\/api\/admin\/mods\/(\d+)$/);
@@ -751,6 +791,7 @@ async function adminMods(req, env, path, url, now, { json, err }) {
   // up only once its sender has driven it: every stage of it, with that very file (admin or not: the runs are its routes)
   const drive = toDrive(v, (await runsOf(env, [id]))[id]);
   if (action === 'set' && ['testing', 'pending'].includes(to)) to = drive.ready ? 'pending' : 'testing';     // (a stage taken off its list, or added)
+  if (to === 'published' && v.upload && !(await filesHere(env, [v.upload])).has(v.upload)) return err('status: its file is not here any more: its sender has to upload it again', 409);
   if (to === 'published' && !drive.ready) return err(`status: its sender still has to drive ${drive.left.length} of ${drive.total} (${drive.left.slice(0, 3).join(', ')}${drive.left.length > 3 ? '...' : ''})`, 409);
   const roads = to === 'published' ? await routeStmts(env, id, v, row.steam_id, now) : { stmts: [] };
   if (roads.error) return err(roads.error, 409);

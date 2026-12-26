@@ -130,7 +130,7 @@ $('signout').onclick=function(){forget('')};
 var TABS=[['dnfs','DNFs & lost times'],['runs','Reported runs'],['reports','Bug reports'],['comments','Comments'],['messages','Reported messages'],
   ['liveries','Liveries'],['mods','Mods'],['drivers','Drivers'],['teams','Teams'],['banned','Banned'],['supporters','Supporters'],['twitch','Twitch'],['tools','Tools']],LV=null,MD=null,SP=null,TW=null;
 function tabs(){var n=$('tabs');n.innerHTML='';TABS.forEach(function(t){var b=el('button',t[0]===TAB?'on':null,t[1]);b.type='button';
-  var c=t[0]==='runs'?R&&R.runs.length:t[0]==='messages'?R&&R.messages.length:t[0]==='liveries'?LV&&LV.pending.length+LV.flagged.length:t[0]==='mods'?MD&&MD.pending.length+MD.flagged.length:
+  var c=t[0]==='runs'?R&&R.runs.length:t[0]==='messages'?R&&R.messages.length:t[0]==='liveries'?LV&&LV.pending.length+LV.flagged.length:t[0]==='mods'?MD&&MD.pending.length+MD.flagged.length+MD.claims.filter(function(c){return c.status==='new'}).length:
     t[0]==='dnfs'?D&&(D.lost.length+D.appTime.length):t[0]==='reports'?RP&&RP.filter(function(r){return r.status==='new'}).length:0;var s=el('span','n',c||'');s.hidden=!c;b.appendChild(s);
   b.onclick=function(){TAB=t[0];show()};n.appendChild(b)})}
 function show(){tabs();TABS.forEach(function(t){$('p-'+t[0]).hidden=t[0]!==TAB})}
@@ -398,20 +398,21 @@ function liveries(){var p=$('p-liveries');p.innerHTML='';
 // ---- mods drivers sent (src/mods.js, docs/mods.md): look at one (its link, its file: CHECK A DOWNLOAD says whether what the
 // link gives is the very file the sender's browser read), its sender's clean runs (every stage: it only comes here once all
 // are in, and they are its routes), publish it or say why not; a new version of one that is up waits here beside it; reports with their reasons; what is wrong on a card put right; a car taken out of the pool, or put back.
-function loadMods(){return Promise.all(['pending','flagged','published','hidden','testing'].map(function(s){return api('/api/admin/mods?status='+s)}).concat(api('/api/admin/poolmods')))
-  .then(function(x){MD={pool:x[5],pending:x[0].mods,flagged:x[1].mods,published:x[2].mods,hidden:x[3].mods,testing:x[4].mods,build:x[0].build};mods();show()},function(e){if(e.message!=='refused')say(e.message,true)})}
+function loadMods(){return Promise.all(['pending','flagged','published','hidden','testing'].map(function(s){return api('/api/admin/mods?status='+s)}).concat(api('/api/admin/poolmods'),api('/api/admin/mods/claims')))
+  .then(function(x){MD={pool:x[5],claims:x[6].claims,storage:x[0].storage,pending:x[0].mods,flagged:x[1].mods,published:x[2].mods,hidden:x[3].mods,testing:x[4].mods,build:x[0].build};mods();show()},function(e){if(e.message!=='refused')say(e.message,true)})}
 var MODWHY={link:'the link does not work',changed:'not the file described',broken:'crashes or breaks the game',stolen:"someone else's work"};
 function mb(n){return n>=1e9?(n/1e9).toFixed(2)+' GB':(n/1e6).toFixed(1)+' MB'}
 function stageLines(l){return (l||[]).map(function(s){return s.stageId+' = '+s.name}).join('\\n')}
 // what one version says, whichever way it comes (the card's own, or the one waiting: the table's names)
-function modFacts(m){return {version:m.version,build:m.build,title:m.title,author:m.author,location:m.location,surface:m.surface,link:m.link,direct:m.direct,description:m.description||'',
+function modFacts(m){return {version:m.version,build:m.build,title:m.title,author:m.author,location:m.location,surface:m.surface,link:m.link,fileAt:m.fileAt,direct:m.direct,description:m.description||'',
   file:m.file||{name:m.file_name,size:m.file_size,sha256:m.sha256},stages:m.stages||[],car:m.car}}
-function modBody(it,f,old){var ch=el('div','chips'),a=link(f.link||'',f.link||'');a.rel='noopener noreferrer nofollow';
+function modBody(it,f,old){var ch=el('div','chips'),a=f.link?link(f.link,f.link):el('span',null,'no page of its own');a.rel='noopener noreferrer nofollow';
   function chip(words,changed){ch.appendChild(el('span','chip'+(changed?' flag':''),words))}
   chip('version '+f.version,old&&old.version!==f.version);if(f.build)chip('for build '+f.build,old&&old.build!==f.build);
   if(f.location)chip(f.location+' · '+f.surface,old&&(old.location!==f.location||old.surface!==f.surface));
   var c=el('span','chip'+(old&&old.link!==f.link?' flag':''));c.appendChild(a);ch.appendChild(c);
-  chip(f.direct?'the app downloads it itself':'a page: the app opens it in the browser');chip(f.file.name+' · '+mb(f.file.size),old&&old.file.sha256!==f.file.sha256);it.appendChild(ch);
+  if(f.fileAt){var h=el('span','chip'+(old&&!old.fileAt?' flag':'')),g=link(f.fileAt,'hosted here: download it');g.rel='noopener noreferrer nofollow';h.appendChild(g);ch.appendChild(h)}
+  else chip(f.direct?'the app downloads it itself':'a page: the app opens it in the browser',old&&!!old.fileAt);chip(f.file.name+' · '+mb(f.file.size),old&&old.file.sha256!==f.file.sha256);it.appendChild(ch);
   it.appendChild(el('div','s','SHA-256 '+f.file.sha256));
   if(f.description)it.appendChild(el('div','body',f.description));
   if(f.stages.length)it.appendChild(el('div','body',f.stages.map(function(s){return s.stageId+' = '+s.name}).join('\\n')));
@@ -444,6 +445,7 @@ function mod(m,kind){var it=el('div','item'),top=el('div','top'),p='/api/admin/m
   var img=el('img');img.alt='';img.style.cssText='display:block;margin-top:10px;max-width:480px;width:100%;aspect-ratio:16/9;object-fit:cover;background:#0C0C0E';
   shot(img,m.shot);it.appendChild(img);
   if(m.flags){var fl=el('div','chips');Object.keys(m.reasons).forEach(function(k){fl.appendChild(el('span','chip rep',m.reasons[k]+' × '+(MODWHY[k]||k)))});it.appendChild(fl)}
+  (m.said||[]).forEach(function(s){var l=el('div','body',(MODWHY[s.reason]||s.reason)+', says ');l.appendChild(drv(s.by));l.appendChild(document.createTextNode(': '+s.text));it.appendChild(l)});
   modBody(it,modFacts(m));if(m.note)it.appendChild(el('div','body','Said to the sender: '+m.note));
   if(next&&kind==='pending'){it.appendChild(el('h3',null,'The new version waiting'));var im2=el('img');im2.alt='';im2.style.cssText=img.style.cssText;shot(im2,m.next.shot);im2.onerror=function(){im2.remove()};it.appendChild(im2);modBody(it,next,modFacts(m))}
   if(kind==='pending'||kind==='testing')modRuns(it,m,p,kind);
@@ -490,8 +492,16 @@ function poolMod(m){var it=el('div','item'),top=el('div','top'),p='/api/admin/po
   if(m.status!=='hidden')acts.appendChild(button('Hide it','bad',function(b){act(b,p,{action:'hide'},m.title+' is hidden.')}));
   if(m.held.length&&m.source==='acrlauncher')acts.appendChild(button('Follow the library again','',function(b){act(b,p,{action:'free'},'The next reading puts it as the library has it.')}));
   it.appendChild(acts);return it}
-function mods(){var p=$('p-mods');p.innerHTML='';
-  [['pending','Mods to look at','Mods drivers sent (/mods), and new versions of the ones that are up, once their senders have driven every stage of them. The file is at its author\\'s link, never here: download it, CHECK A DOWNLOAD, try it in the game. Publish: it is on the page and in the app, which installs only the file with this checksum; the sender is told. The catalogue\\'s newest packages are for build '+MD.build+'.','Nothing waiting.'],
+// "this is my work, take it down" (/mods#claim): from anyone, with an address to answer
+function claimed(c){var it=el('div','item'),top=el('div','top'),p='/api/admin/mods/claims/'+c.id,acts=el('div','acts'),a=link(c.email,'mailto:'+c.email);
+  add(top,el('span','t',c.title||'(no mod picked)'),el('span','s',c.name+' ·'),a,el('span','s',when(c.created)+(c.status==='done'?' · done':'')));it.appendChild(top);it.appendChild(el('div','body',c.body));
+  if(c.mod_status==='published')acts.appendChild(button('Take the mod off','bad',function(b){var w=prompt('Why is '+c.title+' taken off? (the sender sees it)','');if(w!=null)act(b,'/api/admin/mods/'+c.mod_id,{action:'hide',note:w},c.title+' taken off: nobody can download it any more.')}));
+  if(c.status==='new')acts.appendChild(button('Done, answered','go',function(b){act(b,p,{action:'done'},'Done.')}));
+  acts.appendChild(button('Delete it','',function(b){act(b,p,{action:'delete'},'Deleted.')}));it.appendChild(acts);return it}
+function mods(){var p=$('p-mods');p.innerHTML='';var S=MD.storage;
+  add(p,el('p','lead',S.on?'Files hosted here: '+S.files+', '+mb(S.bytes)+' of '+mb(S.max)+'.':'No files are hosted here: there is no storage bucket (docs/mods.md).'));
+  if(MD.claims.length){add(p,el('h2',null,'Is it their work?'),el('p','lead','People who say a mod is theirs or has their work in it. Answer them by email.'));MD.claims.forEach(function(c){p.appendChild(claimed(c))})}
+  [['pending','Mods to look at','Mods drivers sent (/mods), and new versions of the ones that are up, once their senders have driven every stage of them. The file is at its author\\'s link, or hosted here when they chose that: download it, CHECK A DOWNLOAD, try it in the game. Publish: it is on the page and in the app, which installs only the file with this checksum; the sender is told. The catalogue\\'s newest packages are for build '+MD.build+'.','Nothing waiting.'],
     ['flagged','Reported','What drivers say about ones that are up.','None.'],['published','Published','','None yet.'],['hidden','Taken off','','None.'],['testing','Being driven by their senders','Nothing to do yet: each comes to the top once every stage in it has a clean run.','None.']].forEach(function(s){
     add(p,el('h2',null,s[1]),s[2]?el('p','lead',s[2]):null);var l=MD[s[0]];if(!l.length)p.appendChild(el('div','empty',s[3]));l.forEach(function(m){p.appendChild(mod(m,s[0]))})});
   // (what waits for a decision first)

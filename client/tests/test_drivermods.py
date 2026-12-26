@@ -1,9 +1,11 @@
 """The drivers' mods in the app (drivermods.py, 24 Dec 2026): one from the site's MODS page downloaded from its author's link,
 only ever the approved file, put into the game and taken out; a set of its own whatever its files are called (stageswitch.learn),
 its stages in the Rally Weekend (stagelist.is_open); one no longer on the site still has a way out."""
+import http.server
 import json
 import os
 import sys
+import threading
 import time
 import unittest
 import zipfile
@@ -154,6 +156,52 @@ class Download(Mod):
             cm.download(self.man(it, html))
         self.assertEqual(e.exception.kind, 'page')
         self.assertEqual([n for n in os.listdir(os.path.dirname(cm.cache_path(cm.manifest(it)))) if n.startswith('mod-')], [])
+
+    def test_kept_on_the_site(self):
+        """Its author picked "ACR Daily hosts it" (server src/modhost.js): no page, one address of ours that leads to the file; cut off, it goes on."""
+        good = self.zip('hill.zip', 'HillClimb_P', extra=['pad%d.txt' % i for i in range(4000)])
+        with open(good, 'rb') as f:
+            data = f.read()
+        asked, cut = [], [True]
+
+        class Site(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                asked.append((self.path, self.headers.get('Range')))
+                if self.path == '/api/mods/7/go?direct=1':
+                    self.send_response(302)
+                    self.send_header('Location', '/api/mods/file/abc/hill.zip')
+                    self.end_headers()
+                    return
+                at = int((self.headers.get('Range') or 'bytes=0-')[6:-1])
+                self.send_response(206 if at else 200)
+                self.send_header('Content-Type', 'application/octet-stream')
+                self.send_header('Content-Length', str(len(data) - at))
+                self.end_headers()
+                self.wfile.write(data[at:at + 100_000] if cut else data[at:])
+                if cut:
+                    cut.clear()
+
+            def log_message(self, *_a):
+                pass
+        srv = http.server.HTTPServer(('127.0.0.1', 0), Site)
+        threading.Thread(target=srv.serve_forever, daemon=True).start()
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+        it = item(7, good, url='https://acrdaily.com/api/mods/7/go?direct=1')
+        del it['package']['zip']['page']
+        man = cm.manifest(it)
+        self.assertEqual(man['zipUrl'], 'https://acrdaily.com/api/mods/7/go?direct=1')
+        man['zipUrl'] = 'http://127.0.0.1:%d/api/mods/7/go?direct=1' % srv.server_port
+        self.assertGreater(len(data), 200_000)
+        try:
+            path = cm.download(man)
+        except cm.CommunityError as e:                       # (cut off: pressed again)
+            self.assertEqual(e.kind, 'download')
+            path = cm.download(man)
+        self.assertEqual(cm._file_sha(path), it['package']['zip']['sha256'])
+        self.assertEqual(asked[-1], ('/api/mods/file/abc/hill.zip', 'bytes=100000-'), 'only the rest of it')
+        self.install(it, path)
+        self.assertEqual(self.status(it), 'installed')
 
     def test_from_its_page(self):
         good = self.zip('Hill Climb.zip', 'HillClimb_P')

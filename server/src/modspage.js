@@ -21,6 +21,7 @@ import { earthJs } from './earth.js';
 import { PLACE_CSS, placeHtml, placeJs } from './modmap.js';
 import { MODS_APP } from './modset.js';
 import { modFileJs } from './modfile.js';
+import { CLAIM, HOST, hosting } from './modhost.js';
 
 // (the picture at the top: Seby31's Créquy, one of the stages listed below, our own screenshot: client/acr_daily/photos/photos.json)
 const HERO = { src: `${PHOTOS_URL}/seby31-crequy.jpg`, stage: 'Créquy - St-Michel-sous-Bois', by: 'Seby31' };
@@ -173,6 +174,7 @@ input[type=file]::file-selector-button:hover{border-color:var(--fg2)}
 .zoom{position:fixed;inset:0;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:24px;z-index:50;cursor:zoom-out}
 .zoom img{max-width:100%;max-height:100%;box-shadow:0 10px 40px rgba(0,0,0,.6)}
 .zoom[hidden]{display:none}
+.claim{max-width:680px}.claim summary{cursor:pointer;font:600 16px/1.4 Barlow,sans-serif;color:var(--fg2);padding:6px 0}.claim summary:hover{color:var(--fg)}
 @media(prefers-reduced-motion:reduce){.md{transition:none}}
 ${PLACE_CSS}</style>`;
 
@@ -188,7 +190,7 @@ const BOARDS = {
 };
 
 export function modsPage(env) {
-  const mb = (MOD.maxShotBytes / 1e6).toFixed(1);
+  const mb = (MOD.maxShotBytes / 1e6).toFixed(1), here = hosting(env);         // (files can be kept here: the author picks, src/modhost.js)
   const classes = [...new Set(CARS.map((c) => c.cls))];
   const tick = (id, words) => `<label class="tick"><input type="checkbox" id="${id}"><span style="all:unset">${words}</span></label>`;
   return shell(t('Mods') + ' · ACR Daily', `${CSS}<div class="mds">
@@ -207,7 +209,8 @@ export function modsPage(env) {
 
   <h2 id="how">${t('How it works')}</h2>
   <div class="road">
-    <div>${BOARDS.clock}<b>${t('Share the link')}</b>${t('Upload your mod wherever you like and fill in the form. ACR Daily hosts no files: your browser only reads its checksum.')}</div>
+    <div>${BOARDS.clock}${here ? `<b>${t('Share the file')}</b>${t('Upload it here, or keep it where it is and give its link: you choose. Fill in the form, and your browser reads its checksum.')}`
+    : `<b>${t('Share the link')}</b>${t('Upload your mod wherever you like and fill in the form. ACR Daily hosts no files: your browser only reads its checksum.')}`}</div>
     <div>${BOARDS.flag}<b>${t('Drive it yourself')}</b>${t('Install it from DOWNLOADS in the app: until it is published, only you see it there. Then drive every stage in it once, start to finish with no resets: 24 stages, 24 clean runs. A car needs one, on any stage.')}</div>
     <div>${BOARDS.stop}<b>${t('We check it')}</b>${t('Once you have driven it all, the admin looks at it. Nobody else sees it before that. A new version goes the same way, and the one that is up stays up until then.')}</div>
     <div>${BOARDS.finish}<b>${t('Into the pool')}</b>${t('Once published, its stages or its car can be picked for community time trials, and by anyone who organizes a rally or a championship. The dailies, the weekly time trial and ranked never use mods.')}</div>
@@ -226,14 +229,21 @@ export function modsPage(env) {
         <label><input type="radio" name="kind" value="track" checked><span>${t('A stage')}</span></label>
         <label><input type="radio" name="kind" value="car"><span>${t('A car')}</span></label></div>
       <div class="hint">${t("Only new stages and new cars: not a mod that changes the game's own.")}</div></fieldset>
-    <fieldset><legend>${t('The file and its link')}</legend>
+    <fieldset><legend>${here ? t('The file') : t('The file and its link')}</legend>
+      ${here ? `<div class="radio" id="f-host">
+        <label><input type="radio" name="host" value="here" checked><span>${t('ACR Daily hosts it')}</span></label>
+        <label><input type="radio" name="host" value="link"><span>${t('I host it myself')}</span></label></div>
+      <div class="hint" data-host="here">${t('It is uploaded from this page ({0} GB at most), and everyone installs it in one click, with no link that can stop working. Delete your mod here and the file is deleted at once.', HOST.fileMax / 1e9)}</div>
+      <div class="hint" data-host="link">${t('The file stays where you put it, and ACR Daily only has its link. If the link stops working, nobody new can install your mod.')}</div>` : ''}
       <label><span>${t('The file people download')}</span><input type="file" id="f-file" accept=".zip,.7z,.rar,.tcacr">
-        <div class="hint">${t('A .zip, .7z or .rar with the mod in it, or a .tcacr stage. It is not uploaded: your browser reads its checksum and the stages in it.')}</div>
+        <div class="hint" data-host="here">${t('A .zip, .7z or .rar with the mod in it, or a .tcacr stage. Your browser reads its checksum and the stages in it. It is uploaded when you send the form.')}</div>
+        <div class="hint" data-host="link">${t('A .zip, .7z or .rar with the mod in it, or a .tcacr stage. It is not uploaded: your browser reads its checksum and the stages in it.')}</div>
         <div id="f-bar" hidden><i></i></div><div id="f-read"></div></label>
-      <label><span>${t('Download link')}</span><input type="url" id="f-link" maxlength="${MOD.link}" placeholder="https://">
-        <div class="hint">${t('Where that same file can be downloaded: overtake.gg, Google Drive (shared with "Anyone with the link"), Dropbox, a GitHub release, MEGA, MediaFire, your own site. Where the link leads to the file itself, the app gets it on its own; otherwise it opens your page and picks the download up.')}</div></label>
-      ${tick('f-members', t('Only my supporters can get it (Patreon, Ko-fi...).'))}
-      <div class="hint">${t('The link is then the page where they get it, not the file. Its card says so, and organizers see it before they pick it. ACR Daily never gives anyone the file.')}</div></fieldset>
+      <label><span data-host="link">${t('Download link')}</span><span data-host="here">${t('Its page elsewhere (optional)')}</span><input type="url" id="f-link" maxlength="${MOD.link}" placeholder="https://">
+        <div class="hint" data-host="here">${t('Your page for it, if it has one: overtake.gg, Patreon, your own site. It is on its card.')}</div>
+        <div class="hint" data-host="link">${t('Where that same file can be downloaded: overtake.gg, Google Drive (shared with "Anyone with the link"), Dropbox, a GitHub release, MEGA, MediaFire, your own site. Where the link leads to the file itself, the app gets it on its own; otherwise it opens your page and picks the download up.')}</div></label>
+      <div data-host="link">${tick('f-members', t('Only my supporters can get it (Patreon, Ko-fi...).'))}
+      <div class="hint">${t('The link is then the page where they get it, not the file. Its card says so, and organizers see it before they pick it. ACR Daily never gives anyone the file.')}</div></div></fieldset>
     <fieldset><legend>${t('On its card')}</legend>
       <div class="two">
         <label><span>${t('Name')}</span><input type="text" id="f-title" maxlength="${MOD.title[1]}"></label>
@@ -255,20 +265,30 @@ export function modsPage(env) {
       <div class="hint" style="margin-top:14px">${t('Its map is drawn from your runs. For the satellite picture, you put its line on the real road here, once you have driven it.')}</div></fieldset>
     <fieldset data-for="car"><legend>${t('Its run')}</legend>
       <div class="hint">${t('You drive it once, on any stage, before it goes to the admin. That run is what puts it in the pool, in the class you picked.')}</div></fieldset>
-    ${tick('f-rights', t('I made this mod, or its author lets me share it here.'))}
+    ${tick('f-rights', `<span style="all:unset" data-host="link">${t('I made this mod, or its author lets me share it here.')}</span><span style="all:unset" data-host="here">${t('I made this mod, or its author lets me upload it here. ACR Daily may keep the file and give it to drivers until I delete it.')}</span>`)}
     <div class="row" style="margin-top:16px"><button class="btn" id="f-send" type="submit">${t('Send your mod')}</button>
       <button class="btn ghost" id="f-cancel" type="button" hidden>${t('Cancel')}</button></div>
     <div class="msg" id="f-msg"></div>
   </form>
   <div class="see"><div class="cap">${t('Its card, as drivers will see it')}</div><div id="see"></div></div></div>
   </div>
+
+  <h2 id="claim">${t('Is something here your work?')}</h2>
+  <details class="claim"><summary>${t('Ask us to take it down')}</summary>
+    <p class="note">${t('If a mod on this page is yours, or has your work in it, and nobody asked you: tell us. You need no account. We look at it and answer by email.')}</p>
+    <form class="mdform" id="c" onsubmit="return false" novalidate>
+      <label><span>${t('Which mod')}</span><select id="c-mod"><option value="">${t('Pick it, or say which below')}</option></select></label>
+      <div class="two"><label><span>${t('Your name')}</span><input type="text" id="c-name" maxlength="${CLAIM.name[1]}" autocomplete="name"></label>
+        <label><span>${t('Email')}</span><input type="email" id="c-email" maxlength="254" autocomplete="email"></label></div>
+      <label><span>${t('What is yours, and where the original is')}</span><textarea id="c-text" maxlength="${CLAIM.text[1]}"></textarea></label>
+      <div class="row" style="margin-top:12px"><button class="btn" id="c-send" type="submit">${t('Send')}</button></div><div class="msg" id="c-msg"></div></form></details>
   ${placeHtml()}
   <div class="zoom" id="zoom" hidden><img id="zoomimg" alt=""></div>`, `
   ${modFileJs()}
   ${earthJs()}
   ${placeJs()}
   var LIST={all:[],shelf:[],kind:'',sort:'top',q:'',mine:[]};
-  var FORM={shot:'',file:null,edit:null,pick:0,busy:false,ready:false};
+  var FORM={shot:'',file:null,raw:null,edit:null,pick:0,busy:false,ready:false,up:false},HERE=${here ? 'true' : 'false'};
   function remember(k,v){try{localStorage.setItem(k,v)}catch(e){}}
   function recall(k){try{return localStorage.getItem(k)||''}catch(e){return ''}}
   var params=new URLSearchParams(location.search);
@@ -311,9 +331,10 @@ export function modsPage(env) {
   var WHY=[['link',${tq('The link does not work')}],['changed',${tq('It is not the file described here')}],['broken',${tq('It crashes or breaks the game')}],['stolen',${tq("It is someone else's work")}]];
   function report(l,slot,btn){slot.innerHTML='';var a=el('div','ask'),s=el('select'),r=el('div','row'),ok=el('button','btn small',${tq('Report')}),no=el('button','lk',${tq('Cancel')});
     WHY.forEach(function(w){var o=el('option',null,w[1]);o.value=w[0];s.appendChild(o)});ok.type=no.type='button';no.onclick=function(){slot.innerHTML=''};
-    ok.onclick=function(){ok.disabled=true;api('/api/mods/'+l.id+'/flag',{reason:s.value}).then(function(){slot.innerHTML='';btn.disabled=true;
+    var w=el('textarea');w.maxLength=${MOD.review};w.placeholder=${tq('Whose work it is, and where the original is')};w.setAttribute('aria-label',w.placeholder);w.hidden=true;s.onchange=function(){w.hidden=s.value!=='stolen'};
+    ok.onclick=function(){ok.disabled=true;api('/api/mods/'+l.id+'/flag',{reason:s.value,text:s.value==='stolen'?w.value:''}).then(function(){slot.innerHTML='';btn.disabled=true;
       btn.textContent=${tq('Reported, thanks: we will look into it.')}},function(e){ok.disabled=false;alert(e.message)})};
-    add(r,ok,no);add(a,s,r);slot.appendChild(a)}
+    add(r,ok,no);add(a,s,w,r);slot.appendChild(a)}
 
   // ---- a road: its line, north up where it is on Earth (then on the satellite picture), else as it is in the game
   function sv(tag,at){var e=document.createElementNS('http://www.w3.org/2000/svg',tag);for(var k in at)e.setAttribute(k,at[k]);return e}
@@ -414,6 +435,11 @@ export function modsPage(env) {
   function setKind(k){[].forEach.call(document.querySelectorAll('input[name=kind]'),function(x){x.checked=x.value===k});
     [].forEach.call(document.querySelectorAll('[data-for]'),function(x){x.hidden=x.getAttribute('data-for')!==k});see()}
   [].forEach.call(document.querySelectorAll('input[name=kind]'),function(x){x.onchange=function(){setKind(this.value)}});
+  // where the file is: kept here, or at a link of theirs (src/modhost.js)
+  function hosted(){return HERE&&document.querySelector('input[name=host]:checked').value==='here'}
+  function setHost(h){[].forEach.call(document.querySelectorAll('input[name=host]'),function(x){x.checked=x.value===h});
+    [].forEach.call(document.querySelectorAll('[data-host]'),function(x){x.hidden=x.getAttribute('data-host')!==h});if(h==='here')$('f-members').checked=false}
+  [].forEach.call(document.querySelectorAll('input[name=host]'),function(x){x.onchange=function(){setHost(this.value);see()}});
   function stageRow(s){var r=el('div','sgrow'),i=el('input'),n=el('input'),x=el('button','linkbtn',${tq('remove')});i.type=n.type='text';x.type='button';
     i.placeholder=${tq('id in the game')};n.placeholder=${tq('name')};i.setAttribute('aria-label',i.placeholder);n.setAttribute('aria-label',n.placeholder);
     i.maxLength=60;n.maxLength=${MOD.stageName[1]};i.value=s.stageId||'';n.value=s.name||'';
@@ -431,13 +457,13 @@ export function modsPage(env) {
     return s.replace(/([a-z0-9])([A-Z])/g,'$1 $2').replace(/\\s+/g,' ').trim()||id}
 
   // the file: its checksum and what is in it, read here
-  $('f-file').onchange=function(){var file=this.files[0],me=++FORM.pick,out=$('f-read'),bar=$('f-bar');FORM.file=null;out.innerHTML='';bar.hidden=true;msg('f-msg','');
+  $('f-file').onchange=function(){var file=this.files[0],me=++FORM.pick,out=$('f-read'),bar=$('f-bar');FORM.file=FORM.raw=null;out.innerHTML='';bar.hidden=true;msg('f-msg','');
     if(!file){if(FORM.edit)keepFile();return}
     if(!/\\.(zip|7z|rar|tcacr)$/i.test(file.name)){add(out,el('span','warn',${tq('A .zip, .7z, .rar or .tcacr file.')}));return}
     FORM.busy=true;bar.hidden=false;bar.firstChild.style.width='0';out.textContent=${tq('Reading the file…')};
     var gone=function(){return me!==FORM.pick},inside=lookInside(file);
     fileSha(file,function(x){if(!gone())bar.firstChild.style.width=(x*100).toFixed(1)+'%'},gone).then(function(sha){return inside.then(function(i){
-      if(gone())return;FORM.busy=false;bar.hidden=true;FORM.file={name:file.name,size:file.size,sha256:sha};told(i);see()})})
+      if(gone())return;FORM.busy=false;bar.hidden=true;FORM.file={name:file.name,size:file.size,sha256:sha};FORM.raw=file;told(i);see()})})
       .catch(function(e){if(gone())return;FORM.busy=false;bar.hidden=true;out.innerHTML='';add(out,el('span','warn',${tq('The file could not be read. Pick it again.')}))})};
   function fileLine(){var out=$('f-read'),f=FORM.file;out.innerHTML='';add(out,f.name+' · '+size(f.size),el('br'),el('code',null,'SHA-256 '+f.sha256))}
   function told(i){fileLine();var out=$('f-read'),say=function(s,w){add(out,el('br'),el('span',w?'warn':null,s))};
@@ -461,21 +487,38 @@ export function modsPage(env) {
     shrink(file,1600,.85).then(function(d){return d.length*.75>MAX?shrink(file,1280,.7):d}).then(function(d){
       if(d.length*.75>MAX)throw new Error(${tq('That picture is too big even made smaller')});FORM.shot=d;see()},function(e){msg('f-msg',e.message)})};
 
+  // the file sent here, a part at a time; one cut off goes on where it stopped when the same file is sent again
+  function putPart(id,i,b,on,tries){return new Promise(function(ok,no){var x=new XMLHttpRequest(),bad=function(code,m){var e=new Error(m);e.code=code;no(e)};x.open('PUT','/api/mods/upload/'+id+'/'+i);
+      x.upload.onprogress=function(e){on(e.loaded)};x.onerror=function(){bad(0,${tq('No connection to the site.')})};
+      x.onload=function(){if(x.status===200)return ok();var j={};try{j=JSON.parse(x.responseText)}catch(e){}bad(x.status,j.error||${tq('error')}+' '+x.status)};x.send(b)})
+    .catch(function(e){if(e.code&&e.code<500||tries>=6)throw e;return new Promise(function(ok){setTimeout(ok,1500*Math.pow(2,tries))}).then(function(){return putPart(id,i,b,on,tries+1)})})}
+  function sendFile(body){var file=FORM.raw,bar=$('f-bar'),q={};Object.keys(body).forEach(function(k){if(k!=='shot')q[k]=body[k]});q.mod=FORM.edit?FORM.edit.id:null;
+    return api('/api/mods/upload',q).then(function(u){if(u.done)return u.id;var have={};u.have.forEach(function(n){have[n]=1});bar.hidden=false;FORM.up=true;
+      function at(n){bar.firstChild.style.width=(100*n/file.size).toFixed(1)+'%';msg('f-msg',F(${tq('Uploading: {0} of {1}. Keep this page open.')},size(n),size(file.size)),true)}
+      function next(i){var from=(i-1)*u.part;if(i>u.parts)return api('/api/mods/upload/'+u.id+'/done',{}).then(function(){return u.id});if(have[i])return next(i+1);at(from);
+        return putPart(u.id,i,file.slice(from,Math.min(file.size,from+u.part)),function(n){at(from+n)},0).then(function(){return next(i+1)})}
+      return next(1)}).then(function(id){FORM.up=false;bar.hidden=true;return id},function(e){FORM.up=false;bar.hidden=true;
+        if(!e.code||e.code>=500)e=new Error(F(${tq('The upload stopped ({0}). Press send again and it goes on where it was.')},e.message));throw e})}
+  window.addEventListener('beforeunload',function(e){if(FORM.up){e.preventDefault();e.returnValue=''}});
+
   function clear(){['title','link','version','location','surface','desc','build','carcls','file','shot'].forEach(function(i){$('f-'+i).value=''});
-    FORM.shot='';FORM.file=null;FORM.edit=null;FORM.pick++;FORM.busy=false;$('f-read').innerHTML='';$('f-bar').hidden=true;$('f-rights').checked=$('f-members').checked=false;
+    if(HERE)setHost('here');FORM.shot='';FORM.file=FORM.raw=null;FORM.edit=null;FORM.pick++;FORM.busy=false;$('f-read').innerHTML='';$('f-bar').hidden=true;$('f-rights').checked=$('f-members').checked=false;
     $('f-edit').hidden=true;$('f-cancel').hidden=true;$('f-send').textContent=${tq('Send your mod')};setStages([]);setKind('track');$('f-author').value=recall('acr-mod-author')||(ME&&ME.name)||''}
   function keepFile(){var e=FORM.edit.edit;FORM.file={name:e.file_name,size:e.file_size,sha256:e.sha256};fileLine()}
   // one of mine changed: the form with what it says now; the file only when it is a new one
   function edit(l){clear();FORM.edit=l;var e=l.edit,c=e.car||{};setKind(e.kind);setStages(e.stages||[]);
     [['title',e.title],['author',e.author],['version',e.version],['link',e.link],['location',e.location],['surface',e.surface],['desc',e.description],['build',e.build],
       ['carcls',c.cls]].forEach(function(x){$('f-'+x[0]).value=x[1]||''});
-    $('f-rights').checked=true;$('f-members').checked=e.access==='members';keepFile();see();
+    if(HERE)setHost(e.upload?'here':'link');$('f-rights').checked=true;$('f-members').checked=e.access==='members';keepFile();see();
     var n=$('f-edit');n.textContent=F(l.status==='published'?${tq('Changing {0}. What is up stays up until the admin has looked at the change. A new file needs a new version number, and you drive it all again.')}:${tq('Changing {0}. With a new file, you drive it all again; then it goes to the admin.')},l.title);n.hidden=false;
     $('f-cancel').hidden=false;$('f-send').textContent=${tq('Send the change')};$('send').scrollIntoView()}
   $('f-cancel').onclick=function(){clear();msg('f-msg','')};
   $('f-send').onclick=function(){var b=this,k=kind(),ed=FORM.edit;
     if(FORM.busy){msg('f-msg',${tq('Your browser is still reading the file: a moment.')});return}
-    if(!FORM.file){msg('f-msg',${tq('Pick the file people download from your link.')});return}
+    if(!FORM.file){msg('f-msg',${tq('Pick the file people download.')});return}
+    // (kept here already, and still the same one: only its words change)
+    var mine0=hosted()&&ed&&!ed.lost&&ed.edit.upload&&ed.edit.sha256===FORM.file.sha256?ed.edit.upload:null;
+    if(hosted()&&!mine0&&!FORM.raw){msg('f-msg',${tq('Pick the file once more: this time it is uploaded.')});return}
     if(!FORM.shot&&!ed){msg('f-msg',${tq('Add the preview picture.')});return}
     if(!$('f-rights').checked){msg('f-msg',${tq('Tick that it is yours to share.')});return}
     var body={kind:k,file:FORM.file,rights:true,access:$('f-members').checked?'members':null};
@@ -484,7 +527,7 @@ export function modsPage(env) {
     if(k==='car')body.car={cls:$('f-carcls').value};
     if(FORM.shot)body.shot=FORM.shot;
     b.disabled=true;msg('f-msg',${tq('Sending…')},true);
-    api('/api/mods'+(ed?'/'+ed.id:''),body).then(function(j){remember('acr-mod-author',body.author.trim());clear();var d=j.drive;
+    (hosted()&&!mine0?sendFile(body):Promise.resolve(mine0)).then(function(up){body.upload=up;msg('f-msg',${tq('Sending…')},true);return api('/api/mods'+(ed?'/'+ed.id:''),body)}).then(function(j){remember('acr-mod-author',body.author.trim());clear();var d=j.drive;
       msg('f-msg',d.ready?${tq('Received, thanks! It shows here once the admin has published it (you are told in your inbox).')}
         :k==='car'?${tq('Received! Now drive it: install it from DOWNLOADS in the app (only you see it there) and do one clean run in it, on any stage. Then it goes to the admin.')}
         :P(${tqp('Received! Now drive it: install it from DOWNLOADS in the app (only you see it there) and do a clean run on its stage. Then it goes to the admin.',
@@ -505,6 +548,7 @@ export function modsPage(env) {
       var d=el('div','grow');add(d,el('div','t',l.title),el('div','s',KIND[l.kind]+' · '+F(${tq('version {0}')},l.version)+' · '+F(${tq('sent {0}')},FDATE(l.created))+(l.status==='published'?' · '+votesText(l)+' · '+P(DLS,l.clicks,l.clicks):'')));
       if(l.waiting&&l.drive.ready)d.appendChild(el('div','nt',F(${tq('Your change (version {0}) is waiting for the admin.')},l.waiting)));
       if(l.note)d.appendChild(el('div','nt',l.note));
+      if(l.lost)d.appendChild(el('div','nt',${tq('Its file is not here any more: it was deleted because nobody could get the mod for 30 days. Press change and upload it again.')}));
       add(hd,im,d,el('span','st '+l.status,SAID[l.status]||l.status));it.appendChild(hd);
       if(l.status==='testing'||l.waiting&&!l.drive.ready)it.appendChild(toDrive(l));
       // (where it is on Earth, for the satellite picture: once there is a road to put there, src/modmap.js)
@@ -515,14 +559,20 @@ export function modsPage(env) {
         else if(put<lines.length)ac.appendChild(el('span','s',F(${tq('On the map: {0} of {1}')},put,lines.length)))}
       var ed=el('button','linkbtn',${tq('change')}),del=el('button','linkbtn',${tq('delete')});ed.type=del.type='button';
       ed.onclick=function(){edit(l)};
-      del.onclick=function(){if(!confirm(F(${tq('Delete {0}? Its card, its stars and its reviews go, and no new event can use it.')},l.title)))return;
+      del.onclick=function(){if(!confirm(F(${tq('Delete {0}? Its card, its stars and its reviews go, and no new event can use it.')},l.title)+(l.events?'\\n\\n'+P(${tqp('{0} event that is open or coming needs it: a driver who does not have it yet cannot install it any more.',
+    '{0} events that are open or coming need it: a driver who does not have it yet cannot install it any more.')},l.events,l.events):'')))return;
         api('/api/mods/'+l.id+'/delete',{}).then(function(){mine();load()},function(e){alert(e.message)})};
       add(ac,ed,del);it.appendChild(ac);box.appendChild(it)})},function(){})}
 
-  function load(){return api('/api/mods').then(function(j){LIST.all=j.mods;LIST.shelf=j.shelf.map(function(x){x.shelf=true;return x});numbers();tabs();render();open()},
+  function load(){return api('/api/mods').then(function(j){LIST.all=j.mods;LIST.shelf=j.shelf.map(function(x){x.shelf=true;return x});claims();numbers();tabs();render();open()},
     function(e){$('list').innerHTML='';$('list').appendChild(el('div','empty',F(${tq('Could not load the mods: {0}')},e.message)))})}
 
-  setStages([]);setKind('track');
+  // ---- "this is my work": from anyone (src/modhost.js claim)
+  function claims(){var s=$('c-mod'),v=s.value;while(s.options.length>1)s.remove(1);LIST.all.slice().sort(function(a,b){return a.title.localeCompare(b.title)}).forEach(function(l){var o=el('option',null,l.title+' · '+l.author);o.value=l.id;s.appendChild(o)});s.value=v}
+  $('c-send').onclick=function(){var b=this;b.disabled=true;msg('c-msg',${tq('Sending…')},true);api('/api/mods/claim',{mod:$('c-mod').value,name:$('c-name').value,email:$('c-email').value,text:$('c-text').value}).then(function(){
+    $('c').reset();msg('c-msg',${tq('Received. We look at it and answer by email.')},true)},function(e){msg('c-msg',e.message)}).then(function(){b.disabled=false})};
+
+  setStages([]);setKind('track');setHost(HERE?'here':'link');
   account().then(function(me){
     if(!me){$('signin').hidden=false;$('steam').appendChild(steamBtn())}
     else{$('sh').hidden=false;FORM.ready=true;$('f-author').value=recall('acr-mod-author')||me.name||'';see();mine()}

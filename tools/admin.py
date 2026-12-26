@@ -109,6 +109,7 @@
                          [--surface Gravel] [--access members|""] [--class "WR EVO1"] [--telemetry "..."]
                                                          put one in the pool, hide it, put it right (what you set stays
                                                          when the library changes; free: the library's word again)
+  python admin.py claims [done|delete <n>]               who says that a mod on /mods is their work, and where to answer them
   python admin.py modfiles event <id> | tt <week> <slot> | daily <date> <slot>
                                                          a mod's stages and cars there: which version most drove, and who
                                                          drove other files (an event's organizer sees it on its page)
@@ -291,7 +292,12 @@ def print_mod(m):
     by, size = m.get('by') or {}, lambda f: '%s, %.1f MB, SHA-256 %s' % (f.get('name'), (f.get('size') or 0) / 1e6, f.get('sha256'))
     print('#%-4s %-9s %-5s %-28s %-8s by %s (sent by %s, %s)' % (m['id'], m['status'], m['kind'], m['title'], m['version'], m['author'],
                                                                by.get('name') or by.get('steamId'), utc(m['created'])))
-    print('      %s%s' % (m['link'] or '(no link)', '   (the app downloads it)' if m.get('direct') else '   (a page: the browser downloads it)'))
+    here = lambda at: 'hosted here: %s%s' % (SERVER, at)
+    print('      %s%s' % (m['link'] or '(no link)', '' if m.get('fileAt') else '   (the app downloads it)' if m.get('direct') else '   (a page: the browser downloads it)'))
+    if m.get('fileAt'):
+        print('      %s' % here(m['fileAt']))
+    for s in m.get('said') or ():
+        print('      %s says it is %s: %s' % (s['by'].get('name') or s['by']['steamId'], s['reason'], s['text']))
     print('      %s' % size(m['file']))
     if m.get('stages'):
         print('      stages: %s' % ', '.join('%s (%s)%s' % (s['name'], s['stageId'], ' in events' if s.get('rally') else '') for s in m['stages']))
@@ -302,7 +308,7 @@ def print_mod(m):
     n = m.get('next')
     if n:
         ready = (m.get('drive') or {}).get('ready', True)
-        print('      %s: %s, %s' % ('NEW VERSION WAITING' if ready else 'NEW VERSION, ITS SENDER STILL DRIVES IT', n['version'], n['link']))
+        print('      %s: %s, %s' % ('NEW VERSION WAITING' if ready else 'NEW VERSION, ITS SENDER STILL DRIVES IT', n['version'], here(n['fileAt']) if n.get('fileAt') else n['link']))
         print('      %s' % size({'name': n.get('file_name'), 'size': n.get('file_size'), 'sha256': n.get('sha256')}))
     d = m.get('drive') or {}
     if d.get('total') and (n or m['status'] in ('testing', 'pending')):
@@ -677,6 +683,13 @@ def main(a):
         r = call('POST', '/api/admin/mods/%s' % a[1], body)
         print('mod #%s: %s%s%s' % (r['id'], 'deleted' if r.get('deleted') else r['status'], ', in events' if r.get('events') else '',
                                    ' (the sender is told)' if r.get('told') else ''))
+    elif a[0] == 'claims' and len(a) == 1:
+        for c in call('GET', '/api/admin/mods/claims')['claims']:
+            print('#%d %s  %s  %s <%s>\n      %s' % (c['id'], '(done)' if c['status'] == 'done' else 'NEW', 'mod %d: %s (%s)' % (c['mod_id'], c['title'], c['mod_status']) if c.get('title') else 'no mod picked',
+                                                 c['name'], c['email'], c['body'].replace('\n', '\n      ')))
+    elif a[0] == 'claims' and len(a) == 3:
+        r = call('POST', '/api/admin/mods/claims/%s' % a[2], {'action': a[1]})
+        print('claim #%s: %s' % (r['id'], r['status']))
     elif a[0] == 'modfiles' and len(a) in (3, 4):
         print_files(call('GET', '/api/admin/modfiles?%s' % (urllib.parse.urlencode({a[1]: a[2] if a[1] == 'event' else '%s/%s' % (a[2], a[3])}))))
     elif a[0] == 'poolmods' and len(a) == 1:

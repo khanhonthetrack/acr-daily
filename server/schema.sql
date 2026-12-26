@@ -916,7 +916,8 @@ CREATE TABLE IF NOT EXISTS mods (
   created     INTEGER NOT NULL,
   updated     INTEGER NOT NULL,
   published   INTEGER,                   -- first shown
-  access      TEXT                       -- NULL: anyone's / members: for its maker's supporters only, whose link is their page (0113)
+  access      TEXT,                      -- NULL: anyone's / members: for its maker's supporters only, whose link is their page (0113)
+  upload      TEXT                       -- mod_uploads.id: hosted here, as its author chose; NULL: at its author's link (0115)
 );
 CREATE INDEX IF NOT EXISTS mods_status ON mods (status, kind);
 CREATE INDEX IF NOT EXISTS mods_driver ON mods (steam_id, created);
@@ -948,6 +949,7 @@ CREATE TABLE IF NOT EXISTS mod_flags (
   steam_id TEXT NOT NULL,
   reason   TEXT NOT NULL,                -- link / changed / broken / stolen (src/mods.js REASONS)
   created  INTEGER NOT NULL,
+  note     TEXT,                         -- "someone else's work": whose, and where the original is (0115)
   PRIMARY KEY (mod_id, steam_id)
 );
 
@@ -2058,4 +2060,37 @@ CREATE TABLE IF NOT EXISTS run_files (
   over_by  TEXT,                         -- JSON: other mods in the game that change something in the same files
   created  INTEGER NOT NULL,
   PRIMARY KEY (kind, id, stage, steam_id, part)
+);
+
+-- Shared mods' files kept here when their authors want it (0115)
+CREATE TABLE IF NOT EXISTS mod_uploads (
+  id       TEXT PRIMARY KEY,             -- random, 32 letters: in the file's address, so one that isn't up yet is its sender's (and the admin's) alone
+  steam_id TEXT NOT NULL,                -- who uploaded it
+  name     TEXT NOT NULL,
+  size     INTEGER NOT NULL,             -- bytes, as the browser said; the whole file's once it is here
+  sha256   TEXT NOT NULL,                -- as the sender's browser read it: the app checks each download against it
+  r2       TEXT,                         -- R2's id for it while its parts come in
+  status   TEXT NOT NULL,                -- open (parts coming in) / done / gone (deleted: only the row is left)
+  created  INTEGER NOT NULL,
+  updated  INTEGER NOT NULL
+);
+CREATE INDEX IF NOT EXISTS mod_uploads_who ON mod_uploads (steam_id, status);
+CREATE TABLE IF NOT EXISTS mod_upload_parts (
+  upload TEXT NOT NULL,
+  part   INTEGER NOT NULL,               -- from 1
+  etag   TEXT NOT NULL,
+  PRIMARY KEY (upload, part)
+);
+
+-- "This is my work, take it down": from anyone, with an account or without
+CREATE TABLE IF NOT EXISTS mod_claims (
+  id      INTEGER PRIMARY KEY AUTOINCREMENT,
+  mod_id  INTEGER,                       -- the one it is about, when they picked it
+  name    TEXT NOT NULL,
+  email   TEXT NOT NULL,                 -- where to answer; nobody but the admin sees it
+  body    TEXT NOT NULL,
+  ip      TEXT,                          -- a code made from their internet address, for a day (no flood)
+  status  TEXT NOT NULL,                 -- new / done
+  created INTEGER NOT NULL,
+  updated INTEGER NOT NULL
 );

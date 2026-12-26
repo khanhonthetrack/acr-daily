@@ -19,12 +19,21 @@ database_id = "a2f7071d-d7d1-489c-a10b-81708e724103"   # the official server's; 
 # binding = "TRACES"
 # bucket_name = "acr-daily-traces"
 
+# The shared mods whose authors pick "ACR Daily hosts it" (src/modhost.js, docs/mods.md). Off until there is a bucket for them: the form
+# then only takes links. `npx wrangler r2 bucket create acr-daily-mods`, remove the # in front of the three lines below, and deploy
+# (0115_mod_uploads.sql first). R2 costs 0.015 dollars a GB a month over the first 10; downloads cost nothing. MODS_MAX_GB (below, in
+# [vars]): how much is kept at most, 200 GB when it isn't set.
+# [[r2_buckets]]
+# binding = "MODS"
+# bucket_name = "acr-daily-mods"
+
 # Every 5 minutes: the Discord bot (src/discord.js; does nothing until DISCORD_WEBHOOK_URL is set) and the cleanups.
 # Not every minute: each run starts the Worker afresh, which alone goes over the free plan's 10 ms of CPU a run.
 [triggers]
 crons = ["*/5 * * * *"]
 
 [vars]
+# MODS_MAX_GB = "200"
 # The app version people get. Bump it only once GitHub has published that release (see SETUP.md).
 LATEST_VERSION = "0.2.32"
 # The oldest app whose runs, live positions and routes the server takes (older ones get 426 and their UPDATE bar),

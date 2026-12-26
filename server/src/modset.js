@@ -29,7 +29,7 @@ export function setMods(data, at = Date.now()) {
   for (const [track, id, guessed] of (data && data.tracks) || []) {
     const s = stages.get(low(id));
     if (s && guessed) s.guessed = true;
-    if (s) tracks.set(track, { rally: s.item.mod.place, stageName: s.name, surface: s.item.surface || null, earth: (s.item.mod.earth || {})[low(id)] || null });
+    if (s) tracks.set(track, { item: s.item.id, rally: s.item.mod.place, stageName: s.name, surface: s.item.surface || null, earth: (s.item.mod.earth || {})[low(id)] || null });
   }
   SET = { items, stages, cars, tracks, at };
 }
@@ -55,6 +55,8 @@ export function stageLike(stages, stageId) {
 }
 /** A track's name in the telemetry -> {rally, stageName, surface, earth} when it is a mod's stage with a route, or null. */
 export const modTrack = (track) => SET.tracks.get(track) || null;
+/** The mod's id in the catalogue whose stage that track is, or null. */
+export const itemOfTrack = (track) => (SET.tracks.get(track) || {}).item || null;
 /** {track: [lat, lon, rotDeg, scale]} of the mods' stages their senders have placed on Earth (src/modmap.js, src/earth.js). */
 export const modEarths = () => Object.fromEntries([...SET.tracks].filter(([, x]) => x.earth).map(([track, x]) => [track, x.earth]));
 /** A mod's car by its exact name: {name, id, cls, telemetry, group, requires (its item), minApp, events}, or null. */

@@ -1,9 +1,9 @@
 # The drivers' mods
 
 Drivers share their own stages and cars for the game, and nothing else: no sounds, no graphics, and no mod that changes one of
-the game's own cars or stages. ACR Daily **never hosts the file**: its author keeps it
-at a link of their own (overtake.gg, Google Drive, Dropbox, a GitHub release, MEGA, MediaFire, their own site), and the site
-holds what the mod is, that link, and the size and SHA-256 of the file. Everyone else finds it on the website's `/mods` page
+the game's own cars or stages. **Where the file is, its author chooses**: at a link of their own (overtake.gg, Google Drive, Dropbox, a
+GitHub release, MEGA, MediaFire, their own site), or uploaded to ACR Daily ([below](#where-the-file-is)). Either way the site
+holds what the mod is and the size and SHA-256 of the file. Everyone else finds it on the website's `/mods` page
 and in the app's DOWNLOADS, installs it, rates it, and drives it in community time trials and in the events organizers make.
 
 This is one of several ways a mod gets into the pool: ACR Launcher's library and mods put in by hand are the others, and
@@ -13,10 +13,10 @@ App 0.2.33 or newer (`MODS_APP` in `server/src/modset.js`); older apps don't get
 
 ## End to end
 
-1. **Sending one.** On `/mods`, signed in with Steam: a stage or a car; the file; its link; name, author,
+1. **Sending one.** On `/mods`, signed in with Steam: a stage or a car; the file; its link, or *ACR Daily hosts it*; name, author,
    version; for a stage its place, surface and the stages in it, for a car its class; a preview picture. The browser reads the file on the
    driver's own PC (`server/src/modfile.js`): its size, its SHA-256 and, in a `.zip` or a `.tcacr`, the ids of its stages.
-   **The file is never uploaded**, only the preview is. Five a day, and five at most that aren't up yet.
+   With a link, the file is never uploaded, only the preview is. Five a day, and five at most that aren't up yet.
 2. **Driving it.** Nobody else sees it yet: it's in the sender's own DOWNLOADS, at the top, and they install it from their own
    link like everyone will. **Each stage in it needs one clean run of theirs** (24 stages, 24 runs); a car needs one, on any stage.
    The app sends each run by itself, and says how many are left. See below.
@@ -26,7 +26,8 @@ App 0.2.33 or newer (`MODS_APP` in `server/src/modset.js`); older apps don't get
 4. **In the app.** Published, it's in DOWNLOADS under TRACKS or CARS, after ACR
    Daily's own items: installed ones first, then the best rated. INSTALL ALL leaves them out: they're picked one by one.
 5. **Rating it.** 1 to 5 stars and a few words, from the app (RATE) or the site; not your own. "Report a problem" says the link
-   is dead, the file isn't the one described, it breaks the game, or it's someone else's work. The admin sees the reports.
+   is dead, the file isn't the one described, it breaks the game, or it's someone else's work (then with whose, and where the original is). The
+   admin sees the reports.
 6. **Racing on it.** Community time trials and organizers' events: see [the pool](#the-pool).
 7. **A new version.** The sender changes theirs from *Your mods*. The version that is up stays up until the admin has looked.
    A new file needs a new version number, and all its runs again; new words, a new link to the same file or a new picture need
@@ -35,6 +36,37 @@ App 0.2.33 or newer (`MODS_APP` in `server/src/modset.js`); older apps don't get
 **For supporters only.** *Only my supporters can get it* on the form: the link is then the page where they get it (Patreon, Ko-fi), not
 the file, and ACR Daily gives nobody the file. Its author drives it first and the admin checks it like any other. Its card says
 *Supporters only*, the app opens that page, and organizers are warned that nobody else can drive an event on it.
+
+## Where the file is
+
+The form asks (26 Dec 2026): **ACR Daily hosts it** or **I host it myself**. `server/src/modhost.js`.
+
+| | ACR Daily hosts it | I host it myself |
+|---|---|---|
+| The file | uploaded from the form, up to 6 GB | stays at the author's link |
+| Installing | always one click | one click when the link is the file itself, else through the browser |
+| If the link dies | there is none | nobody new can install it, until the author mends it |
+| Off the site | with the mod, at once | not ours |
+
+- **Only its author's own upload is ever kept.** Nothing is copied here from a link, from ACR Launcher's library or from a driver's game, and a mod *for
+  supporters only* can't be hosted. The box they tick says that ACR Daily may keep the file and give it to drivers until they delete it.
+- **A Steam account is needed** (an email address can make many accounts). Limits: 6 GB a file, 15 GB a driver, 200 GB for everyone (`HOST` in `modhost.js`;
+  `MODS_MAX_GB` in `wrangler.toml` changes the last one). 200 GB is about 3 dollars a month on R2.
+- **Uploading**: in parts of 48 MB, one after the other. A part that fails is sent again; after a closed page, sending the same file again goes on where it was,
+  within two days. The form is checked before the first byte goes up.
+- **Is it the right file?** The site doesn't read it. Its checksum is the one the sender's browser read, the app installs a download only if it has that checksum, and the
+  sender installs it from here to drive it before anyone else can.
+- **Who gets it**: anyone, while the mod is up. Before that only its sender and the admin know its address. A mod taken off isn't given out from that moment.
+- **When a file goes**: with its mod; a day after a new version took its place or its author moved to a link; after 30 days of a mod nobody can get (turned down,
+  taken off, never driven to the end), and *Your mods* then says to upload it again.
+- **Deleting a mod that events need** is its author's right, and the page says first how many open or coming events need it.
+
+**Switching it on.** It's off until there is a bucket: `npx wrangler r2 bucket create acr-daily-mods`, the three lines in `wrangler.toml`, migration `0115_mod_uploads.sql`, deploy. Until then
+the form asks for a link, as before.
+
+**"This is my work."** Under the list on `/mods`, anyone can ask for a mod to be taken down, without an account: their name, an email address and where the original is.
+It waits on the admin page's Mods tab (*Is it their work?*) with a button that takes the mod off, or `admin.py claims`. The answer is yours, by email. Look there often: hosting a file makes this
+yours to answer.
 
 ## Driving it first
 
@@ -57,7 +89,7 @@ included, can publish a mod with a run missing.
 
 ## Installing one
 
-INSTALL (`client/acr_daily/drivermods.py`) gets the file from the link when it leads to the file itself (a GitHub release, a
+INSTALL (`client/acr_daily/drivermods.py`) gets the file from the site when it's hosted here, or from the link when it leads to the file itself (a GitHub release, a
 Google Drive or Dropbox file, an address ending in `.zip`, `.7z`, `.rar` or `.tcacr`). Otherwise it opens the author's page in
 the browser and picks the file up from the Downloads folder.
 
@@ -161,6 +193,7 @@ it), and is a car fair in its class (publishing puts it in the pool)? The checks
 | `server/src/mods.js` | The API, the form's rules, the ratings and reports, the admin's side |
 | `server/src/modset.js` | The published mods as the rest of the server looks them up (which mod a stage or a car is of) |
 | `server/src/modspage.js`, `modfile.js`, `modmap.js` | The `/mods` page; reading a file in the browser; putting a stage on the map |
+| `server/src/modhost.js`, `server/migrations/0115_mod_uploads.sql`, `server/test/modhost.test.mjs` | The files kept here, and "this is my work" |
 | `server/src/modprints.js`, `client/acr_daily/modprint.py`, `server/migrations/0114_mod_files.sql` | Which files a time was driven with |
 | `server/migrations/0112_mods.sql` | `mods`, `mod_runs` (the senders' runs), `mod_shots`, `mod_votes`, `mod_flags` |
 | `client/acr_daily/drivermods.py` | Installing, updating and removing one; which of mine a run was on |
@@ -168,4 +201,4 @@ it), and is a car fair in its class (publishing puts it in the pool)? The checks
 | `client/acr_daily/community.py`, `downloads.py`, `communityui.py` | Downloading it, its row in DOWNLOADS, asking before DRIVE |
 | `server/test/mods.test.mjs`, `client/tests/test_drivermods.py` | The tests |
 
-The migration goes in before the server that uses it: Actions → *deploy*, with `0112_mods.sql` as its migration (then `0113_pool_mods.sql` and `0114_mod_files.sql`).
+The migration goes in before the server that uses it: Actions → *deploy*, with `0112_mods.sql` as its migration (then `0113_pool_mods.sql`, `0114_mod_files.sql` and `0115_mod_uploads.sql`).

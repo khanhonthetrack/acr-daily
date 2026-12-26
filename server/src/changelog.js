@@ -77,18 +77,18 @@ export const CHANGELOG = [
   {
     version: '0.2.33', date: '2026-12-27', title: N_("Share your own mods, and race on them online"), photo: 'community',
     changes: [
-      NEW(N_("MODS on the website: send in your own stage or car with a link to its file. Once it is checked, everyone has it in DOWNLOADS.")),
+      NEW(N_("MODS on the website: send in your own stage or car (SHARE YOUR MOD in DOWNLOADS opens the form). Once it is checked, everyone has it in DOWNLOADS.")),
       NEW(N_("Give the drivers' mods 1 to 5 stars and a few words, and say when a link is dead or a file isn't right: RATE in DOWNLOADS, or on the MODS page.")),
       NEW(N_("You drive your mod before anyone else has it: DOWNLOADS shows it only to you, and each of its stages needs one clean run of yours. A car needs one.")),
       NEW(N_("Published mods are in the pool: for community time trials, and for your own rallies, championships and cups, in the form and in the spreadsheet template.")),
       NEW(N_("DRIVE on a rally with a mod you don't have offers to install it first: its stage, or its car.")),
-      NOTE(N_("Mods stay on their author's own link. The app installs only the very file that was checked, and says so when it was changed since.")),
+      NOTE(N_("The app installs only the very file that was checked, and a time on a mod now says which version it was driven with: an event's organizer sees it.")),
       NEW(N_("Put your stage on the map: pull its line onto the real road on the MODS page, and it has its satellite picture.")),
-      NEW(N_("SHARE YOUR MOD in DOWNLOADS › TRACKS and CARS opens the form.")),
       NEW(N_("ACR LAUNCHER in the app's window opens ACR Launcher, the mod manager. The tracks and cars you put in with it can be driven here too.")),
       NEW(N_("DOWNLOADS has the stages and cars of ACR Launcher's library: it installs them, and the app sees which are in your game or switched off.")),
       NEW(N_("Any other stage in your game: once three drivers have driven it clean, it joins the pool. Mods only a maker's supporters get are marked.")),
       NEW(N_("A stage can be any length now: the first clean run on a new one no longer has to be between 1.5 and 30 km.")),
+      FIX(N_("A big download that gets cut off goes on from where it stopped, instead of from the start.")),
     ],
   },
   {
