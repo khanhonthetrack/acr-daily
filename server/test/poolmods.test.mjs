@@ -188,14 +188,15 @@ test('ACR Launcher\'s Poland, in with the migration: its route from the files gi
   await modsChanged(env);
   const rows = await poolRows(env);
   assert.deepEqual(rows.map((r) => [r.ref, r.status, r.stages.length]).sort(), [['audi-quattro-s1-e2-1986', 'listed', 0], ['ford-focus-wrc-2001', 'listed', 0], ['poland-gmina-mragowo', 'listed', 6]]);
-  const pl = (await events()).rallies.find((r) => r.stages.some((s) => s.stageId === 'RallyMikolajkiFullForward'));
-  assert.equal(pl.stages.length, 6);
-  assert.ok(pl.community && !(await events(true)).rallies.some((r) => r.stages.some((s) => /Mikolajki/.test(s.stageId))));
+  const mragowo = async (site) => (await events(site)).rallies.flatMap((r) => (r.community ? r.stages : [])).filter((s) => /Mikolajki/.test(s.stageId)).map((s) => s.track);
+  assert.deepEqual(await mragowo(), [], 'nobody has driven one: what the game calls it in a run is only a guess, so no event can be made on it');
+  assert.equal((await call('/api/mods')).data.shelf.find((x) => x.title === 'Gmina Mragowo').stages.filter((s) => s.line.length && !s.place).length, 6, 'its maps are on its card');
   const of = db.prepare("SELECT points, length FROM routes WHERE track = 'Poland Zawada'").get(), points = JSON.parse(of.points);
   const drive = (o) => call('/api/routes/contribute', { me: 1, body: { stageId: 'RallyMikolajkiFullReverse', car: 'x', clockMs: Math.round(of.length / 25 * 1000), points, ...o } });
   assert.equal((await drive({ track: 'Poland Zawada', points: points.map((p) => [p[0] + 80, p[1]]) })).status, 422, 'another road');
   const first = (await drive({ track: 'Poland Zawada II' })).data;
   assert.deepEqual([first.replaced, first.pool], ['estimated route', 'mods'], 'told as a mod\'s: never in the dailies');
+  assert.deepEqual([await mragowo(), await mragowo(true)], [['Poland Zawada II'], []], 'in events from its first run on, by the name that run said');
   assert.deepEqual(db.prepare("SELECT track, contributed_by FROM routes WHERE stage_id = 'RallyMikolajkiFullReverse'").all().map((x) => ({ ...x })), [{ track: 'Poland Zawada II', contributed_by: sid(1) }]);
   // the sync leaves the names given here (its package was read already)
   const lib = { id: 'poland-gmina-mragowo', name: 'Poland - Gmina Mragowo', author: 'ACRLauncher exclusive', kind: 'stage', version: '1.0', description: 'gravel', paks: ['pakchunk98-PolandMikolajki_P'],
@@ -334,4 +335,80 @@ test('a stage someone shares themselves is that one, once; without the table the
   db.exec('DROP TABLE pool_mods');
   clearMods(); db.prepare("DELETE FROM cache WHERE key = 'mods'").run();
   assert.equal((await call('/api/community')).status, 200);
+});
+
+test('a package that can\'t be got waits behind the others; a car in several containers; a change made while one is read stays', async () => {
+  const { env, call } = setup(), dead = { ...STAGE, id: 'a-dead-link', name: 'Dead - Link', paks: ['Dead_P'], download: { ...STAGE.download, url: FILES + 'gone.zip', sha256: SHA('gone') } };
+  const get = web(library(dead, STAGE, CAR)), at = (t) => syncOnce(env, t, { get });
+  const seen = [];
+  for (let t = 1; t <= 4; t++) { const r = await at(t * 1000); seen.push(r.errors.length ? 'dead' : r.read[0]); }
+  assert.deepEqual(seen, ['dead', 'finland-hill', 'talbot-lotus', 'dead'], 'the others have their turn first');
+  assert.deepEqual((await at(5000)).changed, [], 'a try that fails again changes nothing');
+  // the id is in one container, the sounds in another
+  const two = zip([['x/Talbot_P.utoc', '..Vehicles\0TalbotLotus\0BC_TalbotLotus.uasset\0..'], ['x/TalbotAudio_P.utoc', '..Sounds\0BC_Horn.uasset\0..']]);
+  assert.deepEqual((await packageIds('f', two.length, { get: web({ f: two }) })).cars, ['TalbotLotus']);
+  // the admin hides it while its new version is being read
+  const next = { ...STAGE, version: '2', download: { ...STAGE.download, sha256: SHA('v2') } }, slow = web(library(next));
+  const during = async (u, o) => { if (String(u).endsWith('.zip')) await call('/api/admin/poolmods/finland-hill', { admin: true, body: { action: 'hide' } }); return slow(u, o); };
+  assert.deepEqual((await syncOnce(env, 6000, { get: during })).read, ['finland-hill']);
+  const row = (await poolRows(env)).find((r) => r.ref === 'finland-hill');
+  assert.deepEqual([row.status, row.version], ['hidden', '2']);
+});
+
+test('a car keeps the name its events know it by, never one of the game\'s own; for supporters only is said of a car too', async () => {
+  const { env, call, events } = setup(), own = CARS[0].name, twin = { ...CAR, name: own };
+  await syncLibrary(env, 1000, { get: web(library(twin)) });
+  await call('/api/pool/run', { me: 1, body: run({ stageId: 'WelesS4HafrenSouthFullForward', car: 'Talbot Lotus Gr.4', carId: 'TalbotLotus', carPak: 'Talbot_P' }) });
+  const names = async () => (await events()).modCars.map((c) => c.name);
+  assert.deepEqual(await names(), [`${own} (mod)`]);
+  assert.equal(modCar(own), null, 'an event in the game\'s own car stays in that one');
+  await syncLibrary(env, 2000, { get: web(library({ ...CAR, name: 'Talbot Sunbeam Lotus', access: 'members' })) });
+  assert.equal((await call('/api/community')).data.categories.flatMap((c) => c.items).find((x) => x.install === 'launcher').name, 'Talbot Sunbeam Lotus');
+  assert.deepEqual((await events()).modCars.map((c) => [c.name, c.members]), [[`${own} (mod)`, true]]);
+  // off the library: in no new event, known to those there are
+  await syncLibrary(env, 3000, { get: web(library(STAGE)) });
+  assert.deepEqual([await names(), modCar(`${own} (mod)`).id], [[], 'TalbotLotus']);
+});
+
+test('one driver can\'t put a stage into a mod that is in the pool, nor slip one in beside others\'; a new version\'s container is the same mod', async () => {
+  const { env, db, call, events } = setup();
+  await syncLibrary(env, 1000, { get: web(library(STAGE)) });
+  const lie = run({ track: 'Nowhere', stageId: 'MadeUpFullForward', pak: 'Hill_P', ids: ['MadeUpFullForward'], points: road(8) });
+  assert.deepEqual((await call('/api/pool/run', { me: 1, body: lie })).data.stage, { name: 'Nowhere', listed: false, drivers: 1, of: FOUND_DRIVERS });
+  assert.deepEqual([(await poolRows(env))[0].stages.length, db.prepare("SELECT COUNT(*) AS n FROM routes WHERE track = 'Nowhere'").get().n], [3, 0]);
+  // a found one: what a single driver said of it isn't in when three agree on another of its stages
+  const at = (me, o) => call('/api/pool/run', { me, body: run({ track: 'Alps Col', stageId: 'AlpsColFullForward', pak: 'AlpsCol_1_P', ids: ['AlpsColFullForward'], ...o }) });
+  await at(5, { track: 'Bogus', stageId: 'BogusFullForward', ids: ['BogusFullForward'], points: road(9) });
+  await at(1);
+  assert.equal((await at(2, { pak: 'AlpsCol_2_P' })).data.stage.drivers, 2);
+  assert.equal((await at(3, { pak: 'AlpsCol_2_P' })).data.stage.listed, true);
+  const found = (await poolRows(env)).filter((r) => r.source === 'found');
+  assert.deepEqual(found.map((r) => [r.ref, r.paks, r.stages.map((s) => s.stageId)]), [['x-alpscol', ['AlpsCol_1_P', 'AlpsCol_2_P'], ['AlpsColFullForward']]]);
+  assert.deepEqual((await events()).rallies.find((r) => r.name === 'Alps Col').stages.map((s) => s.track), ['Alps Col']);
+});
+
+test('the admin puts one in: with the road most of its drivers agree on, never a banned one\'s', async () => {
+  const { env, db, call } = setup(), at = (me, o) => call('/api/pool/run', { me, body: run({ track: 'Lone', stageId: 'LoneFullForward', pak: 'Lone_P', ids: ['LoneFullForward', 'OtherFullForward'], ...o }) });
+  await at(1); await at(2);
+  await at(3, { track: 'Another Road', points: road(4) });
+  await at(4, { track: 'Cheat', points: road(5) });
+  db.prepare('UPDATE players SET banned = 1 WHERE steam_id = ?').run(sid(4));
+  const r = await call('/api/admin/poolmods/x-lone', { admin: true, body: { action: 'list', stages: [{ stageId: 'LoneFullForward', name: 'Lone' }] } });
+  assert.equal(r.data.status, 'listed', JSON.stringify(r.data));
+  assert.deepEqual(db.prepare("SELECT track, contributed_by FROM routes WHERE stage_id = 'LoneFullForward'").all().map((x) => ({ ...x })), [{ track: 'Lone', contributed_by: sid(2) }]);
+  assert.deepEqual((await poolRows(env))[0].stages.map((s) => s.stageId), ['LoneFullForward'], 'the line taken out of its list: not one of its stages');
+});
+
+test('found in drivers\' games first, then in the library: one mod, its events go on', async () => {
+  const { env, call, items, events } = setup();
+  const found = (o) => call('/api/pool/run', { me: 1, body: run({ stageId: 'WelesS4HafrenSouthFullForward', car: 'Talbot Lotus Gr.4', carId: 'TalbotLotus', carPak: 'MyTalbot_P', ...o }) });
+  await found();
+  await call('/api/admin/poolmods/x-mytalbot', { admin: true, body: { action: 'list', title: 'Sunbeam', car: { cls: 'H1' } } });
+  await call('/api/pool/run', { me: 1, body: run({ track: 'Finland Hill', stageId: 'RallyHillFullForward', pak: 'HillEarly_P', ids: ['RallyHillFullForward'] }) });
+  await call('/api/admin/poolmods/x-hillearly', { admin: true, body: { action: 'list', access: 'members' } });
+  assert.deepEqual([(await events()).modCars.map((c) => c.name), (await items()).length], [['Sunbeam'], 2]);
+  await syncLibrary(env, Date.now() + 1000, { get: web(library(STAGE, CAR)) });
+  assert.deepEqual((await items()).map((x) => [x.id, x.members]).sort(), [[poolId('finland-hill'), undefined], [poolId('talbot-lotus'), undefined]], 'once, and no longer only for supporters');
+  assert.deepEqual((await events()).modCars.map((c) => [c.name, c.id, c.requires]), [['Sunbeam', 'TalbotLotus', poolId('talbot-lotus')]], 'under the name its events have');
+  assert.equal((await events()).rallies.find((r) => r.name === 'Finland').stages[0].requires, poolId('finland-hill'));
 });

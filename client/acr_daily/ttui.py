@@ -327,7 +327,7 @@ class TimeTrialUI:
                                ('' if j else _('No route for this stage yet: check back later.'), 'muted'),
                                ('' if self.community_ready(ch.get('requires'), stage_id=ch.get('stageId')) else
                                 _('A community track: install it from COMMUNITY (one click), then DRIVE.'), 'good'),
-                               ('' if self.community_ready((ch.get('modCar') or {}).get('requires')) else
+                               ('' if self.community_ready((ch.get('modCar') or {}).get('requires'), car_id=(ch.get('modCar') or {}).get('id')) else
                                 _("Its car is a driver's mod: install it from DOWNLOADS (one click), then DRIVE."), 'good')],
                      'road': j.route.points if j else ch.get('route'),
                      # its board on the website (no timing sheet in the window from 0.1.6): a private one's on its page

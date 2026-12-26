@@ -4734,9 +4734,9 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         threading.Thread(target=go, daemon=True).start()
 
     def _car_asked(self, game, name):
-        """Whether the site may want to hear of the car just driven: a mod's by its name (told once from this PC), or one of the pool in
-        this game whose name in a run it asks for."""
-        if commentator.car_id(name) is None and norm(name) not in (settings.load().get(POOL_CARS) or []):
+        """Whether the site may want to hear of the car just driven: one whose name is new to this PC (whether it is a mod's the game's
+        save says, _pool_run: an 'Impreza' may be one), or one of the pool in this game whose name in a run it asks for."""
+        if norm(name) not in (settings.load().get(POOL_CARS) or []):
             return True
         return bool(game) and any(it.get('asks') and community.car_in_game(it, game) for it in self._items('cars'))
 
@@ -4751,7 +4751,9 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         at = community.pack_of(game, stage_id=stage_id) if stage_id else None
         if at:
             body.update(stageId=stage_id, pak=at[0], ids=at[1])
-        if car_id and car_id.lower() not in drivermods._CARS:
+        if car_id and car_id.lower() in drivermods._CARS:  # (the game's own: nothing to tell, and not asked again)
+            self._car_told(rec['car'])
+        elif car_id:
             in_ = community.pack_of(game, car_id=car_id)
             if in_:
                 body.update(carId=car_id, carPak=in_[0])
@@ -4762,9 +4764,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         except ApiError:
             return ''
         if 'carPak' in body and not r.get('reason'):
-            s = settings.load()
-            s[POOL_CARS] = ([x for x in s.get(POOL_CARS) or [] if x != norm(rec['car'])] + [norm(rec['car'])])[-100:]
-            settings.save(s)
+            self._car_told(rec['car'])
         st, car = r.get('stage'), r.get('car')
         if st and st.get('listed'):
             return _('%s is in the pool now: rallies can be made on it.') % st['name']
@@ -4775,6 +4775,12 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         if car and car.get('listed'):
             return _('%s is in the pool now: rallies can be driven in it.') % car['name']
         return ''
+
+    @staticmethod
+    def _car_told(name):
+        s = settings.load()
+        s[POOL_CARS] = ([x for x in s.get(POOL_CARS) or [] if x != norm(name)] + [norm(name)])[-100:]
+        settings.save(s)
 
     @staticmethod
     def _save_says(rec, wait=0):

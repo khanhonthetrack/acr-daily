@@ -16,7 +16,8 @@ let SET = none;
 
 const low = (s) => String(s == null ? '' : s).toLowerCase();
 
-/** data: {items: [the catalogue's items (mods.js itemOf), each with mod: {live, car...}], tracks: [[track, stage id]]}. */
+/** data: {items: [the catalogue's items (mods.js itemOf), each with mod: {live, car...}], tracks: [[track, stage id, guessed]]}. guessed: its
+ *  name in the telemetry and its road were read from its files, nobody has driven it yet: in no event before that (the run may say another name). */
 export function setMods(data, at = Date.now()) {
   const items = (data && data.items) || [];
   const stages = new Map(), cars = new Map(), tracks = new Map();
@@ -25,8 +26,9 @@ export function setMods(data, at = Date.now()) {
     for (const s of it.stages || []) stages.set(low(s.stageId), { item: it, stageId: s.stageId, name: s.name });
     if (it.mod.car) cars.set(low(it.mod.car.name), { item: it, car: it.mod.car });
   }
-  for (const [track, id] of (data && data.tracks) || []) {
+  for (const [track, id, guessed] of (data && data.tracks) || []) {
     const s = stages.get(low(id));
+    if (s && guessed) s.guessed = true;
     if (s) tracks.set(track, { rally: s.item.mod.place, stageName: s.name, surface: s.item.surface || null, earth: (s.item.mod.earth || {})[low(id)] || null });
   }
   SET = { items, stages, cars, tracks, at };
@@ -36,7 +38,7 @@ export const modsAt = () => SET.at;
 
 /** The mods on offer now, as the catalogue lists them. */
 export const liveMods = () => SET.items.filter((it) => it.mod.live);
-/** A stage's mod: {item, stageId (as the game spells it), name}, or null. live: only one on offer now. */
+/** A stage's mod: {item, stageId (as the game spells it), name, guessed}, or null. live: only one on offer now. */
 export function modOfStage(stageId, live = false) {
   const s = stageId ? SET.stages.get(low(stageId)) : null;
   return s && (!live || s.item.mod.live) ? s : null;

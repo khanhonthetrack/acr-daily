@@ -351,6 +351,8 @@ export async function setTtPrivate(env, body, hash, now = Date.now()) {
     .bind(JSON.stringify(rows.map((r) => r.track))).all();
   const gone = ids.find((r) => modOfStage(r.stage_id) && !modOfStage(r.stage_id, true));
   if (gone) return { error: `status: ${gone.track}: that mod is not in the pool now` };
+  const guessed = ids.find((r) => (modOfStage(r.stage_id) || {}).guessed);
+  if (guessed) return { error: `status: ${guessed.track}: nobody has driven it yet, so its name in the game isn't sure. One clean run on it first` };
   const minApp = await stagesMinApp(env, rows.map((r) => r.track), body.minApp, rows.map((r) => r.car));
   const bytes = crypto.getRandomValues(new Uint8Array(PRIVATE.codeLength));
   const week = 'p-' + Array.from(bytes, (b) => '0123456789abcdefghijklmnopqrstuvwxyz'[b % 36]).join('');

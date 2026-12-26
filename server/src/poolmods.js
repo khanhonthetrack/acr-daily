@@ -16,7 +16,8 @@
 //                be read from a run.
 //
 // Each stage is drivable online once it has a route: the first clean run on it, whoever's (src/index.js contributeRoute, as for
-// the game's own new stages); a car once a run has said its name in the telemetry. As every mod they are for community time
+// the game's own new stages; one read from the files shows on its card, but its name there is a guess, so no event has it before
+// that run: src/modset.js guessed); a car once a run has said its name in the telemetry. As every mod they are for community time
 // trials and for what organizers make, never for the dailies, ranked, CAREER or the site's championships (src/leagues.js "The
 // pool"): so nothing that ranks or pays ever needs a mod, bought or not.
 //
@@ -37,7 +38,7 @@ import { CARS, carByName } from './cars.js';
 import { COMMUNITY, POOL_WORDS } from './community.js';
 import { text } from './leagues.js';
 import { modsChanged, OWN_STAGES, placeOf, sameRoad, SURFACES } from './mods.js';
-import { liveMods, modOfStage, MODS_APP, stageLike } from './modset.js';
+import { liveMods, modCar, modOfStage, MODS_APP, stageLike } from './modset.js';
 import { routeInfo } from './validate.js';
 import { badWord } from './wordfilter.js';
 import { zipEntries, zipFile } from './zipremote.js';
@@ -75,6 +76,18 @@ export async function poolRows(env) {
 
 // ------------------------------------------------------------------ as the catalogue and the events have them (src/modset.js)
 
+/** A car events can have: its id, its name in a run and its class are known. */
+const ready = (car) => !!(car && car.id && car.telemetry && car.cls);
+/** The row, its car named for events the first time it can be in one. That name stays for good, whatever its card says later (events
+ *  know their car by it), and is no other car's: not one of the game's own, not another mod's. */
+function carNamed(r, rows) {
+  if (r.kind !== 'car' || !ready(r.car) || r.car.name) return r;
+  const own = (n) => CARS.some((c) => [c.name, c.id, c.telemetry, ...(c.aliases || [])].some((x) => low(x) === low(n)));
+  const taken = (n) => own(n) || rows.some((x) => x.ref !== r.ref && x.car && low(x.car.name) === low(n)) || (modCar(n) && modCar(n).requires !== poolId(r.ref));
+  const name = [r.title, ...['mod', r.ref].map((x) => `${r.title.slice(0, 50)} (${x})`)].find((n) => !taken(n));
+  return { ...r, car: { ...r.car, name: name || r.ref } };
+}
+
 /** A row -> the catalogue's item. install 'launcher': the app only looks whether it is in the game (its stages' ids, a car's
  *  files: carFiles), and opens ACR Launcher for it. library: it is in that one's list; else its maker's page is all there is. */
 export function poolItem(r) {
@@ -85,25 +98,32 @@ export function poolItem(r) {
     author: r.author, location: r.location || null, surface: r.surface || null, stages: r.stages, image: null, group: id, minApp: MODS_APP,
     install: 'launcher', library: lib, ...(r.access === 'members' ? { members: true } : {}), version: r.version || null,
     page: lib ? LAUNCHER.get : r.author_url || null, support: r.author_url ? { name: r.author, url: r.author_url } : null, paks,
-    ...(r.kind === 'car' ? { cls: (car && car.cls) || null, carFiles: paks.flatMap((p) => ['pak', 'ucas', 'utoc'].map((x) => `${p}.${x}`)),
+    // (a car is found in the game by its id, whatever its file is called there: another version, another folder)
+    ...(r.kind === 'car' ? { cls: (car && car.cls) || null, ...(car && car.id ? { carId: car.id } : {}), carFiles: paks.flatMap((p) => ['pak', 'ucas', 'utoc'].map((x) => `${p}.${x}`)),
       ...(car && car.telemetry ? {} : { asks: true }) } : {}),                          // (its name in a run isn't known yet: the app sends one)
     mod: { live: r.status === 'listed', place: r.kind === 'track' ? placeOf(r.location || place(r.title)) : null,
-      car: r.kind === 'car' && car && car.id && car.telemetry && car.cls ? { name: r.title, id: car.id, cls: car.cls, telemetry: car.telemetry, group: 'Mods',
-        aliases: [], requires: id, minApp: MODS_APP, events: r.status === 'listed' } : null },
+      car: r.kind === 'car' && ready(car) && car.name ? { name: car.name, id: car.id, cls: car.cls, telemetry: car.telemetry, group: 'Mods',
+        aliases: [], requires: id, minApp: MODS_APP, events: r.status === 'listed', ...(r.access === 'members' ? { members: true } : {}) } : null },
   };
 }
 /** The rows as items beside the drivers' own mods (their items): a stage or a car someone shares there, or the catalogue has, is
- *  that one, once. Those that were never listed are nobody's yet. */
+ *  that one, once; one drivers have found that is in ACR Launcher's library too is the library's. Those that were never listed are nobody's yet. */
 export function poolItems(rows, others = []) {
   const live = others.filter((it) => it.mod.live), has = new Set(live.flatMap((it) => it.stages.map((s) => low(s.stageId))));
-  const cars = new Set(live.map((it) => it.mod.car && low(it.mod.car.id)).filter(Boolean));
-  const out = [];
-  for (const r of rows) {
-    const stages = r.stages.filter((s) => !has.has(low(s.stageId)) && !OWN_STAGES.has(low(s.stageId)));
-    if (r.status === 'waiting' || (r.stages.length && !stages.length) || (r.car && r.car.id && cars.has(low(r.car.id)))) continue;
-    out.push(poolItem({ ...r, stages }));
+  const cars = new Set(live.map((it) => it.mod.car && low(it.mod.car.id)).filter(Boolean)), out = new Map();
+  const first = (r) => (r.status !== 'listed' ? 2 : r.source === 'acrlauncher' ? 0 : 1);
+  for (const r of [...rows].sort((a, b) => first(a) - first(b))) {
+    const stages = r.stages.filter((s) => !has.has(low(s.stageId)) && !OWN_STAGES.has(low(s.stageId))), id = r.car && r.car.id ? low(r.car.id) : null;
+    if (r.status === 'waiting' || (r.stages.length && !stages.length)) continue;
+    // (a car that is another entry's now is on no list, but events made in it still know it by its name here)
+    const now = id && cars.has(id) ? 'gone' : r.status;
+    if (now === 'gone' && id && !r.car.name) continue;
+    out.set(r.ref, poolItem({ ...r, stages, status: now }));
+    if (now !== 'listed') continue;
+    stages.forEach((s) => has.add(low(s.stageId)));
+    if (id) cars.add(id);
   }
-  return out;
+  return rows.map((r) => out.get(r.ref)).filter(Boolean);
 }
 
 // ------------------------------------------------------------------ ACR Launcher's library
@@ -162,11 +182,11 @@ export async function packageIds(url, size, opts = {}) {
   const stages = new Map(), cars = new Map();
   for (const e of list) {
     const s = new TextDecoder('latin1').decode(await zipFile(url, e, opts));
-    for (const [re, to] of [[/DT_Pacenote([A-Za-z0-9_]{3,60})/g, stages], [/\bBC_([A-Za-z0-9]{3,60})\.uasset/g, cars]]) {
-      for (const m of s.matchAll(re)) if (ID_RE.test(m[1])) to.set(low(m[1]), m[1]);
+    for (const m of s.matchAll(/DT_Pacenote([A-Za-z0-9_]{3,60})/g)) if (ID_RE.test(m[1])) stages.set(low(m[1]), m[1]);
+    // (a car's own blueprint is BC_<its id>, beside other BC_ ones of its parts: its folder's name, in the same container, says which)
+    for (const id of new Set([...s.matchAll(/\bBC_([A-Za-z0-9]{3,60})\.uasset/g)].map((m) => m[1]))) {
+      if (ID_RE.test(id) && new RegExp(`(^|[^A-Za-z0-9])${id}[^A-Za-z0-9]`).test(s.replaceAll(`BC_${id}.uasset`, ''))) cars.set(low(id), id);
     }
-    // (a car's own blueprint is BC_<its id>, beside other BC_ ones of its parts: its folder's name says which)
-    for (const k of [...cars.keys()]) if (!new RegExp(`(^|[^A-Za-z0-9])${cars.get(k)}[^A-Za-z0-9]`).test(s.replaceAll(`BC_${cars.get(k)}.uasset`, ''))) cars.delete(k);
   }
   return { stages: [...stages.values()].slice(0, MAX.stages), cars: [...cars.values()] };
 }
@@ -181,10 +201,40 @@ export function stageName(id) {
 }
 const named = (ids, had) => ids.map((id) => stageLike(had, id) || { stageId: id, name: stageName(id) });
 
+/** An entry of the library (libraryRow) put on the row it has (or null) -> the row as it should be: what the admin set stays, and what a
+ *  package's index said. ids: that, read just now. */
+function merged(x, old, now, ids = null) {
+  const { url, size, cls, ...m } = x, held = old ? old.held : [], r = { ...(old || { stages: [], car: null, held: [], looked: null, created: now }), ...m };
+  for (const k of held) if (k !== 'car' && k !== 'stages') r[k] = old[k];
+  // (a place or a surface it says no more of: what was known stays)
+  if (old) for (const k of ['surface', 'location']) if (!r[k]) r[k] = old[k];
+  if (x.kind === 'car' && !r.car) r.car = { id: null, telemetry: null, cls: null };
+  if (x.kind === 'car' && !r.car.cls) r.car = { ...r.car, cls };
+  r.status = old && old.status === 'hidden' ? 'hidden' : 'listed';
+  if (ids) {
+    if (x.kind === 'track' && ids.stages.length) r.stages = named(ids.stages.filter((id) => !OWN_STAGES.has(low(id))), r.stages);
+    const id = ids.cars.find((c) => !CARS.some((o) => low(o.id) === low(c)));
+    // (another id: another car, its name in the telemetry to be learned again)
+    if (x.kind === 'car' && id) r.car = low(id) === low(r.car.id) ? { ...r.car, id } : { id, telemetry: null, cls: r.car.cls };
+    r.looked = x.sha256;
+  }
+  return r;
+}
+/** The same mod, found in drivers' games before the library had it: what they said of a car goes with it (its events know it by its name),
+ *  and one the admin hid stays hidden. */
+function foundBefore(r, had) {
+  const f = had.find((o) => o.source === 'found' && o.status !== 'gone' && o.kind === r.kind &&
+    (r.kind === 'car' ? !!(r.car.id && o.car && low(o.car.id) === low(r.car.id)) : o.stages.length > 0 && o.stages.every((s) => stageLike(r.stages, s.stageId))));
+  if (!f) return [r, null];
+  const car = r.kind === 'car' && !r.car.telemetry && f.car.telemetry ? { ...r.car, telemetry: f.car.telemetry, cls: f.car.cls || r.car.cls, ...(f.car.name ? { name: f.car.name } : {}) } : r.car;
+  return [{ ...r, car, status: f.status === 'hidden' ? 'hidden' : r.status }, { ...f, status: 'gone' }];
+}
+
 /** The library read and the pool put right by it. Nothing is changed when its list can't be read or is empty. -> {listed, added, changed,
  *  gone, read, errors} or {error}. One new package's index is read at a time (reads), 10 to 50 ms of work: more than the free plan's 10 ms,
  *  so a run may be cut short by it. That one is marked before ('tried <sha256>') and not read again until the admin asks (force); a
- *  driver's run on its stage or in its car says the same (poolRun). */
+ *  driver's run on its stage or in its car says the same (poolRun). One that couldn't be got ('failed <sha256> <when>') waits its turn
+ *  behind the others, so it never keeps them out. */
 export async function syncLibrary(env, now = Date.now(), { get = fetch, reads = 1, force = false } = {}) {
   let list;
   try {
@@ -196,50 +246,45 @@ export async function syncLibrary(env, now = Date.now(), { get = fetch, reads = 
   } catch (e) {
     return { error: `the library's list: ${(e && e.message) || e}` };
   }
-  const rows = (Array.isArray(list) ? list : []).slice(0, MAX.mods).map(libraryRow).filter(Boolean);
+  const rows = (Array.isArray(list) ? list : []).slice(0, MAX.mods).map(libraryRow).filter((x, i, all) => x && all.findIndex((y) => y && y.ref === x.ref) === i);
   if (!rows.length) return { error: "the library's list has no stages or cars in it" };
-  const had = await poolRows(env), out = { listed: 0, added: [], changed: [], gone: [], read: [], errors: [] }, stmts = [];
-  for (const x of rows) {
-    if (ownItem(x)) continue;                             // (the catalogue has it, with an INSTALL of its own)
-    const { url, size, cls, ...m } = x, old = had.find((r) => r.ref === x.ref && r.source === 'acrlauncher');
-    if (!old && had.some((r) => r.ref === x.ref)) continue;
-    const held = old ? old.held : [], r = { ...(old || { stages: [], car: null, held: [], looked: null, created: now }), ...m };
-    for (const k of held) if (k !== 'car' && k !== 'stages') r[k] = old[k];
-    // (a place or a surface it says no more of: what was known stays)
-    if (old) for (const k of ['surface', 'location']) if (!r[k]) r[k] = old[k];
-    if (x.kind === 'car' && !r.car) r.car = { id: null, telemetry: null, cls: null };
-    if (x.kind === 'car' && !r.car.cls) r.car = { ...r.car, cls };
-    r.status = old && old.status === 'hidden' ? 'hidden' : 'listed';
-    if (url && size && x.sha256 && r.looked !== x.sha256 && (force || r.looked !== `tried ${x.sha256}`) && out.read.length + out.errors.length < reads) {
-      try {
-        await putStmt(env, { ...r, looked: `tried ${x.sha256}`, updated: now }).run();
-        const ids = await packageIds(url, size, { get });
-        if (x.kind === 'track' && ids.stages.length) r.stages = named(ids.stages.filter((id) => !OWN_STAGES.has(low(id))), r.stages);
-        const id = ids.cars.find((c) => !CARS.some((o) => low(o.id) === low(c)));
-        // (another id: another car, its name in the telemetry to be learned again)
-        if (x.kind === 'car' && id) r.car = low(id) === low(r.car.id) ? { ...r.car, id } : { ...r.car, id, telemetry: null };
-        r.looked = x.sha256;
-        out.read.push(x.ref);
-      } catch (e) {
-        out.errors.push(`${x.ref}: ${(e && e.message) || e}`);   // (tried again in an hour)
-        r.looked = null;
-      }
+  const out = { listed: 0, added: [], changed: [], gone: [], read: [], errors: [] };
+  // the packages first: they take seconds, and the admin or a driver's run may change a row meanwhile, so the rows are read again after them
+  const mine = (all, x) => all.find((r) => r.ref === x.ref && r.source === 'acrlauncher'), before = await poolRows(env), ids = new Map();
+  const known = rows.filter((x) => !ownItem(x) && !(!mine(before, x) && before.some((r) => r.ref === x.ref)));       // (the catalogue's own: with an INSTALL of its own there)
+  const failed = (x) => { const m = /^failed ([0-9a-f]{64}) (\d+)$/.exec((mine(before, x) || {}).looked || ''); return m && m[1] === x.sha256 ? +m[2] : 0; };
+  const due = known.filter((x) => { const o = mine(before, x) || {}; return x.url && x.size && x.sha256 && o.status !== 'hidden' && o.looked !== x.sha256 && (force || o.looked !== `tried ${x.sha256}`); })
+    .sort((a, b) => failed(a) - failed(b)).slice(0, reads);
+  for (const x of due) {
+    try {
+      await putStmt(env, { ...merged(x, mine(before, x), now), looked: `tried ${x.sha256}`, updated: now }).run();
+      ids.set(x.ref, await packageIds(x.url, x.size, { get }));
+      out.read.push(x.ref);
+    } catch (e) {
+      ids.set(x.ref, null);
+      out.errors.push(`${x.ref}: ${(e && e.message) || e}`);
     }
+  }
+  const had = await poolRows(env), stmts = [], differs = (a, b, but) => COLS.some((k) => !but.includes(k) && JSON.stringify(a[k] ?? null) !== JSON.stringify(b[k] ?? null));
+  for (const x of known) {
+    const old = mine(had, x), was = mine(before, x);
+    let r = merged(x, old, now, ids.get(x.ref)), gone = null;
+    if (ids.has(x.ref) && !ids.get(x.ref)) r.looked = `failed ${x.sha256} ${now}`;
+    if (!was || ids.get(x.ref)) [r, gone] = foundBefore(r, had);
+    r = carNamed(r, had.filter((o) => o !== gone));
+    if (gone) stmts.push(putStmt(env, { ...gone, updated: now }));
     if (r.status === 'listed') out.listed += 1;
-    if (!old || out.errors.some((e) => e.startsWith(`${x.ref}:`)) || COLS.some((k) => k !== 'updated' && JSON.stringify(old[k] ?? null) !== JSON.stringify(r[k] ?? null))) {
-      stmts.push(putStmt(env, { ...r, updated: now }));
-      out[old ? 'changed' : 'added'].push(x.ref);
-    }
+    if (!old || differs(old, r, ['updated'])) stmts.push(putStmt(env, { ...r, updated: now }));
+    if (!was) out.added.push(x.ref);
+    else if (differs(was, r, ['updated', 'looked'])) out.changed.push(x.ref);
   }
   for (const r of had) {                                  // (off the library: off the pool; its events keep their names)
     if (r.source !== 'acrlauncher' || r.status !== 'listed' || rows.some((x) => x.ref === r.ref)) continue;
     stmts.push(env.DB.prepare("UPDATE pool_mods SET status = 'gone', updated = ? WHERE ref = ?").bind(now, r.ref));
     out.gone.push(r.ref);
   }
-  if (stmts.length) {
-    await env.DB.batch(stmts);
-    await modsChanged(env, now);
-  }
+  if (stmts.length) await env.DB.batch(stmts);
+  if (out.added.length || out.changed.length || out.gone.length) await modsChanged(env, now);
   return out;
 }
 
@@ -255,6 +300,15 @@ export function poolStageId(id) {
 }
 
 const slug = (pak) => 'x-' + (low(pak).replace(/_\d*_?p$|_p$/, '').replace(/^z+_|^pakchunk\d+[-_]?/g, '').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 70) || 'mod');
+const freeRef = (rows, ref) => { let k = ref, n = 1; while (rows.some((r) => r.ref === k)) k = `${ref}-${++n}`; return k; };
+const withPak = (r, pak) => (r.paks.some((p) => low(p) === low(pak)) ? r.paks : r.paks.concat(pak).slice(-20));
+/** Two stored runs that say the same of a stage: its name in the telemetry and its road. */
+const agree = (a, b) => a.name === b.name && sameRoad(parse(a.points, [[0, 0]]), parse(b.points, [[0, 0]]), a.length, b.length);
+/** The run of a stage most drivers agree with, the latest of those (runs: in the order they came). */
+function roadOf(runs) {
+  const last = runs.slice(-15), n = (x) => last.filter((y) => y === x || agree(x, y)).length;
+  return last.map((x) => [x, n(x)]).reduce((a, b) => (b[1] >= a[1] ? b : a))[0];
+}
 const titleOf = (pak) => stageName(pak.replace(/_\d*_?P$/, '').replace(/^z+_|^pakchunk\d+[-_]?/gi, '').replace(/[^A-Za-z0-9]+/g, '_')) || pak;
 const stmtRun = (env, x, me, now) => env.DB.prepare(`INSERT INTO pool_runs (key, steam_id, id, name, pak, ids, points, length, created) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
   ON CONFLICT (key, steam_id) DO UPDATE SET id = excluded.id, name = excluded.name, pak = excluded.pak, ids = excluded.ids, points = excluded.points,
@@ -279,23 +333,25 @@ async function stageRun(env, me, now, b, track, rows) {
   const ids = [...new Set([id, ...(Array.isArray(b.ids) ? b.ids : []).filter((x) => ID_RE.test(x) && !OWN_STAGES.has(low(x)) && !modOfStage(x))])].slice(0, MAX.stages);
   const info = routeInfo(b.points), x = { key: `stage:${low(id)}`, id, name: track, pak, ids, points: JSON.stringify(b.points.map((p) => [p[0], p[1]])), length: info.length };
   await stmtRun(env, x, me, now).run();
-  const { results: runs } = await env.DB.prepare(`SELECT r.steam_id, r.ids, r.points, r.length FROM pool_runs r JOIN players p ON p.steam_id = r.steam_id
-    WHERE r.key = ? AND r.name = ? AND COALESCE(p.banned, 0) = 0`).bind(x.key, track).all();
-  const same = runs.filter((r) => r.steam_id === me.steam_id || sameRoad(b.points, parse(r.points, [[0, 0]]), info.length, r.length));
-  // its mod: one the library has whose package couldn't be read, or one found before by its container; else a new one
-  const row = rows.find((r) => r.kind === 'track' && r.paks.some((p) => low(p) === low(pak))) ||
-    { ref: slug(pak), source: 'found', kind: 'track', title: titleOf(pak), author: 'its maker', location: null, surface: null, paks: [pak], stages: [], car: null, held: [], status: 'waiting', created: now };
-  if (row.status === 'hidden' || rows.some((r) => r.ref === row.ref && r !== row)) return { name: track, listed: false, drivers: same.length, of: FOUND_DRIVERS };
+  const { results: runs } = await env.DB.prepare(`SELECT r.steam_id, r.name, r.ids, r.points, r.length FROM pool_runs r JOIN players p ON p.steam_id = r.steam_id
+    WHERE r.key = ? AND r.name = ? AND COALESCE(p.banned, 0) = 0 ORDER BY r.created DESC LIMIT 40`).bind(x.key, track).all();
+  const same = runs.filter((r) => r.steam_id === me.steam_id || agree(x, r)), says = { name: track, listed: false, drivers: same.length, of: FOUND_DRIVERS };
+  // its mod: one in the pool by its container, or found before under another version's name of it; else a new one
+  const tracks = rows.filter((r) => r.kind === 'track'), row = tracks.find((r) => r.paks.some((p) => low(p) === low(pak))) || tracks.find((r) => r.source === 'found' && r.ref === slug(pak)) ||
+    { ref: freeRef(rows, slug(pak)), source: 'found', kind: 'track', title: titleOf(pak), author: 'its maker', location: null, surface: null, paks: [], stages: [], car: null, held: [], status: 'waiting', created: now };
+  if (row.status === 'hidden' || row.status === 'gone') return says;
   const taken = await env.DB.prepare('SELECT stage_id FROM routes WHERE track = ?').bind(track).first();
-  const known = row.status === 'listed', words = [row.title, track, ...ids.map(stageName)];
-  const enough = (known || same.length >= FOUND_DRIVERS) && !taken && !words.some(badWord);
-  // (only the ids every one of them has: one driver's app can't put others in)
-  const all = enough && !known ? ids.filter((i) => same.every((r) => parse(r.ids, []).some((y) => low(y) === low(i)))) : [id];
-  const stages = row.stages.concat(all.filter((i) => !row.stages.some((s) => low(s.stageId) === low(i))).map((i) => ({ stageId: i, name: stageName(i) })));
-  const to = { ...row, stages: enough || !known ? stages : row.stages, status: enough ? 'listed' : row.status, updated: now };
-  await env.DB.batch([putStmt(env, to), ...(enough ? [env.DB.prepare(`INSERT OR IGNORE INTO routes (track, points, length, updated, stage_id, contributed_by)
+  // (one driver's word is enough only for a mod of the library's whose package couldn't be read: anyone can say what container they have)
+  const listed = row.status === 'listed', unread = listed && row.source === 'acrlauncher' && !(row.looked && row.looked === row.sha256);
+  const enough = (unread || same.length >= FOUND_DRIVERS) && !taken && ![row.title, track, ...ids.map(stageName)].some(badWord);
+  // (as it goes in, only the ids every one of these drivers has: one driver's app can't put others in. Until then all that were said, for the admin)
+  const all = enough && !listed ? ids.filter((i) => same.every((r) => parse(r.ids, []).some((y) => low(y) === low(i)))) : listed ? [id] : ids;
+  const had = enough && !listed ? row.stages.filter((s) => all.some((i) => low(i) === low(s.stageId))) : row.stages;
+  const stages = had.concat(all.filter((i) => !had.some((s) => low(s.stageId) === low(i))).map((i) => ({ stageId: i, name: stageName(i) })));
+  const to = { ...row, paks: withPak(row, pak), stages: enough || !listed ? stages.slice(0, MAX.stages) : row.stages, status: enough ? 'listed' : row.status, updated: now };
+  await env.DB.batch([...(enough || !listed ? [putStmt(env, to)] : []), ...(enough ? [env.DB.prepare(`INSERT OR IGNORE INTO routes (track, points, length, updated, stage_id, contributed_by)
     SELECT ?1, ?2, ?3, ?4, ?5, ?6 WHERE NOT EXISTS (SELECT 1 FROM routes WHERE lower(stage_id) = lower(?5))`).bind(track, x.points, info.length, now, id, me.steam_id)] : [])]);
-  return { name: track, listed: enough, drivers: same.length, of: FOUND_DRIVERS };
+  return { ...says, listed: enough };
 }
 
 /** The run's car, when it is a mod whose name in the telemetry isn't known -> {name, listed} or null. */
@@ -303,16 +359,16 @@ async function carRun(env, me, now, b, rows) {
   const id = ID_RE.test(b.carId) ? b.carId : null, name = text(b.car, 80), pak = PAK_RE.test(b.carPak) ? b.carPak : null, is = (c) => !!(c && low(c.id) === low(id));
   if (!id || !name || !pak || CARS.some(is) || liveMods().some((it) => is(it.mod.car))) return null;
   const cars = rows.filter((r) => r.kind === 'car');
-  const of = cars.find((r) => is(r.car)) || cars.find((r) => !(r.car && r.car.id) && r.paks.some((p) => low(p) === low(pak)));
+  const of = cars.find((r) => is(r.car)) || cars.find((r) => !(r.car && r.car.id) && (r.paks.some((p) => low(p) === low(pak)) || (r.source === 'found' && r.ref === slug(pak))));
   if (of && (of.status === 'hidden' || (of.car && of.car.telemetry))) return null;
   await stmtRun(env, { key: `car:${low(id)}`, id, name, pak, ids: [] }, me, now).run();
   // (a mod made from one of the game's own cars may keep its name: that only when two drivers say so)
   const { n } = await env.DB.prepare(`SELECT COUNT(*) AS n FROM pool_runs r JOIN players p ON p.steam_id = r.steam_id
     WHERE r.key = ? AND r.name = ? AND COALESCE(p.banned, 0) = 0`).bind(`car:${low(id)}`, name).first();
-  const row = of || { ref: slug(pak), source: 'found', kind: 'car', title: titleOf(id), author: 'its maker', location: null, surface: null, paks: [pak], stages: [], car: null, held: [], status: 'waiting', created: now };
-  if ((carByName(name) && n < 2) || (!of && rows.some((r) => r.ref === row.ref)) || badWord(row.title)) return { name, listed: false };
+  const row = of || { ref: freeRef(rows, slug(pak)), source: 'found', kind: 'car', title: titleOf(id), author: 'its maker', location: null, surface: null, paks: [], stages: [], car: null, held: [], status: 'waiting', created: now };
+  if ((carByName(name) && n < 2) || badWord(row.title)) return { name, listed: false };
   const car = { cls: null, ...(row.car || {}), id, telemetry: name };
-  await putStmt(env, { ...row, car, updated: now }).run();
+  await putStmt(env, carNamed({ ...row, paks: withPak(row, pak), car, updated: now }, rows)).run();
   return { name, listed: row.status === 'listed' && !!car.cls };
 }
 
@@ -340,7 +396,8 @@ export async function poolAdmin(req, env, path, now, { json, err }, opts = {}) {
   if (b.location !== undefined) hold('location', place(b.location) || null);
   if (b.surface !== undefined) { if (b.surface && !SURFACES.includes(b.surface)) return err(`status: the surface: ${SURFACES.join(', ')}`); hold('surface', b.surface || null); }
   if (b.access !== undefined) { if (![null, '', 'members'].includes(b.access)) return err('status: access: members, or empty'); hold('access', b.access || null); }
-  if (Array.isArray(b.stages)) {                          // (names only: which stages it has, its package or the drivers' games say)
+  if (Array.isArray(b.stages)) {                          // (names; which stages it has, its package says. A found one's: those left in the list)
+    if (r.source === 'found' && b.stages.length) r.stages = r.stages.filter((s) => b.stages.some((x) => x && low(x.stageId) === low(s.stageId)));
     r.stages = r.stages.map((s) => { const to = b.stages.find((x) => x && low(x.stageId) === low(s.stageId)), n = to && text(to.name, 60); return n ? { ...s, name: n } : s; });
   }
   if (b.car && r.kind === 'car') {
@@ -356,12 +413,13 @@ export async function poolAdmin(req, env, path, now, { json, err }, opts = {}) {
     if (r.kind === 'car' && !(r.car && r.car.id && r.car.cls)) return err("status: say the car's class first", 409);
     r.status = 'listed';
   }
-  const stmts = [putStmt(env, { ...r, updated: now })];
+  const stmts = [putStmt(env, { ...(r.status === 'listed' ? carNamed(r, await poolRows(env)) : r), updated: now })];
   if (r.status === 'listed') {
-    // the stages someone has driven already have their road from it (the one with the most drivers' name, the last run)
-    const { results } = await env.DB.prepare(`SELECT id, name, points, length, steam_id FROM pool_runs WHERE points IS NOT NULL AND key IN (SELECT 'stage:' || lower(value) FROM json_each(?))
-      ORDER BY created`).bind(JSON.stringify(r.stages.map((s) => s.stageId))).all();
-    for (const x of new Map(results.map((y) => [low(y.id), y])).values()) {
+    // the stages someone has driven already have their road from it: the one most drivers agree on, a banned one's never
+    const { results } = await env.DB.prepare(`SELECT r.id, r.name, r.points, r.length, r.steam_id FROM pool_runs r JOIN players p ON p.steam_id = r.steam_id
+      WHERE r.points IS NOT NULL AND COALESCE(p.banned, 0) = 0 AND r.key IN (SELECT 'stage:' || lower(value) FROM json_each(?)) ORDER BY r.created`).bind(JSON.stringify(r.stages.map((s) => s.stageId))).all();
+    for (const id of new Set(results.map((y) => low(y.id)))) {
+      const x = roadOf(results.filter((y) => low(y.id) === id));
       stmts.push(env.DB.prepare(`INSERT OR IGNORE INTO routes (track, points, length, updated, stage_id, contributed_by)
         SELECT ?1, ?2, ?3, ?4, ?5, ?6 WHERE NOT EXISTS (SELECT 1 FROM routes WHERE lower(stage_id) = lower(?5))`).bind(x.name, x.points, x.length, now, x.id, x.steam_id));
     }

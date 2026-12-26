@@ -180,6 +180,7 @@ export function catalog(routes, now = Date.now()) {
   const community = new Map();                     // place -> its community stages (COMMUNITY_EVENT_GROUPS)
   for (const r of routes) {
     const mod = modOfStage(r.stage_id);           // (a driver's: under the place it was sent with, known before its track is)
+    if (mod && mod.guessed) continue;              // (nobody has driven it yet: its name in a run isn't sure, src/modset.js)
     const rally = mod ? mod.item.mod.place : stageParts(r.track).rally;
     const item = r.stage_id && !byRally.has(rally) && rally ? eventItemOf(r.stage_id) : null;
     if (item) {

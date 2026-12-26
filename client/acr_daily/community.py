@@ -2050,20 +2050,32 @@ def pack_of(game, stage_id=None, car_id=None):
             if any(want & _stage_keys(i) for i in ids):
                 return os.path.splitext(os.path.basename(path))[0], ids
         return None
-    mark = b'BC_%s.uasset' % str(car_id or '-').encode()
+    want = str(car_id or '-').lower()
     for d, _dirs, names in os.walk(os.path.dirname(mods_dir(game)) if game else ''):
         for n in names:
-            if not n.lower().endswith('.utoc') or _STOCK.match(n) or acrlauncher.own(n):
-                continue
-            try:
-                if os.path.getsize(os.path.join(d, n)) > PACK_MAX:
-                    continue
-                with open(os.path.join(d, n), 'rb') as f:
-                    if mark in f.read():
-                        return os.path.splitext(n)[0], []
-            except OSError:
-                pass
+            if n.lower().endswith('.utoc') and not _STOCK.match(n) and not acrlauncher.own(n) and want in blueprints(os.path.join(d, n)):
+                return os.path.splitext(n)[0], []
     return None
+
+
+_BLUEPRINT = re.compile(rb'BC_([A-Za-z0-9]{3,60})\.uasset')
+_blueprints = {}                 # path -> ((size, time), the names in it): a car is asked for as its row is drawn
+
+
+def blueprints(utoc):
+    """The cars (and their parts) a container has, by its index: their names in small letters. Read again only when it changes."""
+    try:
+        st = os.stat(utoc)
+        key = (st.st_size, st.st_mtime_ns)
+        if _blueprints.get(utoc, (None,))[0] != key:
+            found = frozenset()
+            if st.st_size <= PACK_MAX:
+                with open(utoc, 'rb') as f:
+                    found = frozenset(m.decode().lower() for m in _BLUEPRINT.findall(f.read()))
+            _blueprints[utoc] = (key, found)
+        return _blueprints[utoc][1]
+    except OSError:
+        return frozenset()
 
 
 def pack_stages(utoc, want=()):
@@ -2109,7 +2121,10 @@ def car_sets(item):
 def car_version(item, game):
     """The version of a car its maker's installer puts in (kind 'car') that is in the game: that of the first of its
     car_sets with every file in the game's Paks, in Paks\\~mods or in one folder of ~mods ('' = in, its version not said), or None:
-    not in. Its installer can take the car out again (and put it back), so this is looked at each time."""
+    not in. Its installer can take the car out again (and put it back), so this is looked at each time. One of the pool's
+    (`carId`: ACR Launcher's, a maker's own): by its id, whatever its files are called in this game."""
+    if game and item.get('carId') and pack_of(game, car_id=item['carId']):
+        return ''
     sets = car_sets(item)
     if not game or not sets:
         return None

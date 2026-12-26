@@ -55,7 +55,7 @@ import { dataUrlBytes, directUrl, hostOf, HOSTS as LIVERY_HOSTS } from './liveri
 import { stageParts } from './conditions.js';
 import { t } from './i18n.js';
 import { checkEarth, thinLine } from './modmap.js';
-import { modsAt, MODS_APP, setMods, stageLike } from './modset.js';
+import { modCar, modOfStage, modsAt, MODS_APP, setMods, stageLike } from './modset.js';
 import { poolItems, poolRows } from './poolmods.js';
 import { routeInfo } from './validate.js';
 
@@ -239,7 +239,7 @@ export function itemOf(r, f = fieldsOf(r)) {
       zip: { name: f.file_name, size: f.file_size, sha256: f.sha256, page: f.link, ...(url ? { url: `/api/mods/${r.id}/go?direct=1` } : {}) } },
     mod: { id: r.id, live, place: placeOf(f.location), ...(r.earth ? { earth: placed(r) } : {}), by: r.steam_id, sender: r.sender || null, stars: avg(r), votes: r.votes, published: r.published,
       car: f.kind === 'car' && f.car && f.car.id && f.car.cls ? { name: f.title, id: f.car.id, cls: f.car.cls, telemetry: f.car.telemetry, group: 'Mods', aliases: [],
-        requires: id, minApp: MODS_APP, events: !!r.events } : null },
+        requires: id, minApp: MODS_APP, events: !!r.events, ...(f.access === 'members' ? { members: true } : {}) } : null },
   };
 }
 
@@ -253,8 +253,8 @@ async function buildMods(env) {
     WHERE m.published IS NOT NULL ORDER BY m.id LIMIT 2000`).all();
   const own = results.map((r) => itemOf(r)), items = own.concat(poolItems(await poolRows(env), own));
   const ids = items.flatMap((it) => it.stages.map((s) => s.stageId));
-  const tracks = ids.length ? (await env.DB.prepare('SELECT r.track, r.stage_id FROM json_each(?) j JOIN routes r ON r.stage_id = j.value')
-    .bind(JSON.stringify(ids)).all()).results.map((r) => [r.track, r.stage_id]) : [];
+  const tracks = ids.length ? (await env.DB.prepare('SELECT r.track, r.stage_id, r.contributed_by FROM json_each(?) j JOIN routes r ON r.stage_id = j.value')
+    .bind(JSON.stringify(ids)).all()).results.map((r) => [r.track, r.stage_id, ...(r.contributed_by === 'game-files' ? [true] : [])]) : [];
   return { items, tracks };
 }
 /** The stages and cars the site has had all along (src/community.js: Neyte's, Oxmod's, ACR DAILY London...), as the /mods page
@@ -272,7 +272,7 @@ async function buildShelf(env) {
     ...(it.install === 'launcher' ? { elsewhere: it.library ? 'launcher' : 'maker', get: it.page } : {}), ...(it.members ? { members: true } : {}), ...(it.cls ? { car: { cls: it.cls } } : {}),
     shot: SHELF_PHOTOS.includes(it.photo) ? `${PHOTOS_URL}/${it.photo}.jpg` : it.image && it.image.startsWith('https:') && it.photo !== 'portugal' ? it.image : null,
     stages: (it.stages || []).map((s) => { const r = results.find((x) => low(x.stage_id) === low(s.stageId));
-      return { stageId: s.stageId, name: s.name, ...(r ? { track: r.track, lengthM: Math.round(r.length), line: thinLine(parse(r.points, [])), place: eventItemOf(s.stageId) ? stageParts(r.track).rally : null } : {}) }; }) }));
+      return { stageId: s.stageId, name: s.name, ...(r ? { track: r.track, lengthM: Math.round(r.length), line: thinLine(parse(r.points, [])), place: eventItemOf(s.stageId) && !(modOfStage(s.stageId) || {}).guessed ? stageParts(r.track).rally : null } : {}) }; }) }));
 }
 /** The set read again now (a mod published, a stage's route in). */
 export async function loadMods(env, now = Date.now()) {
@@ -439,6 +439,9 @@ async function routeStmts(env, id, v, me, now) {
 async function taken(env, v, id = 0) {
   const { results } = await env.DB.prepare(`SELECT id, title, sha256, stages, car, kind FROM mods WHERE id <> ? AND status = 'published'`).bind(id).all();
   const ids = new Set((v.stages || []).map((s) => s.stageId.toLowerCase()));
+  // (a car of the pool's that somebody else made, src/poolmods.js: events know theirs by its name)
+  const pool = v.kind === 'car' && modCar(v.title);
+  if (pool && String(pool.requires).startsWith('pool-') && low(pool.id) !== low(v.car && v.car.id)) return { error: `there is a car called ${v.title} already` };
   for (const r of results) {
     if (r.sha256 === v.sha256) return { error: `that file is on the page already: ${r.title}` };
     const s = (parse(r.stages, []) || []).find((x) => ids.has(x.stageId.toLowerCase()));

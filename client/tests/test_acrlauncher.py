@@ -67,6 +67,16 @@ class Game(Folder):
         self.put(os.path.join(self.game, 'ACR-Disabled-Mods', 'Cars', 'Focus'), 'FordFocusWRC01_P')
         self.assertEqual(self.status(FOCUS), 'launcheroff')
 
+    def test_a_car_is_known_by_its_id_whatever_its_file_is_called(self):
+        car = dict(FOCUS, carId='FordFocusWRC01')
+        self.put(os.path.join(self.mods, 'Cars', 'Focus'), 'FordFocusWRC01_2_P', b'..BC_FordFocusWRC01.uasset..')      # (its maker's next version)
+        self.assertEqual((self.status(FOCUS), self.status(car)), ('launcher', 'installed'))
+        shutil.move(os.path.join(self.mods, 'Cars', 'Focus'), os.path.join(self.game, 'ACR-Disabled-Mods', 'Focus'))
+        self.assertEqual(self.status(car), 'launcheroff')
+        # its index is read once, not at every look
+        with mock.patch('builtins.open', side_effect=AssertionError('read again')):
+            self.assertTrue(acrlauncher.switched_off(self.game, car))
+
     def test_a_stage_only_its_notes_were_edited_of_is_not_in_the_game(self):
         # (its pace note editor keeps the notes of every stage edited in one container, the stages gone or not)
         self.put(os.path.join(self.mods, 'AcrLauncher Pacenotes'), 'AcrLauncherPacenotes_9_P', b'DT_PacenoteRallyMikolajkiFullForward\0')
@@ -229,6 +239,44 @@ class Shown(Folder):
         self.assertEqual(len(seen), 1)
         self.assertEqual(list(seen[0][6].values()), [['RallyMikolajkiFullForward']])
 
+    def test_a_list_that_failed_is_made_again_only_with_other_mods(self):
+        a = self.a
+        a._set_community = lambda *x: None
+        with mock.patch.object(communityui.threading, 'Thread', lambda target, daemon: mock.Mock(start=target)), \
+                mock.patch('acr_daily.app.ui', side_effect=lambda w, fn, *x: fn(*x)):
+            def look():
+                a._mods_seen_at = -1e9
+                a._mods_changed()
+            self.put(self.mods, 'Broken_P')
+            look()
+            a._lists_failed = a._cars_failed = True
+            self.put(self.mods, 'zz_acrdaily_stagelist_999_P')                   # (this app's own list, tried)
+            look()
+            self.assertTrue(a._lists_failed and a._cars_failed, 'the same mods: not tried again and again')
+            os.remove(os.path.join(self.mods, 'Broken_P.utoc'))
+            look()
+            self.assertFalse(a._lists_failed or a._cars_failed)
+
+    def test_the_set_of_a_row_is_looked_for_once(self):
+        a = self.a
+        self.put(os.path.join(self.mods, 'Stages'), 'PolandGminaMragowo_P', b'DT_PacenoteRallyMikolajkiFullForward\0')
+        a._community_packs, a._lists_left_kept = community.stage_packs(self.game), {}
+        with mock.patch.object(communityui.stagelist, 'group_of', side_effect=communityui.stagelist.group_of) as g:
+            self.assertEqual({a._set_of(POLAND) for _ in range(5)}, {'other:polandgminamragowo_p'})
+            self.assertEqual(g.call_count, 1)
+            a._community_packs = dict(a._community_packs)                        # (the game's folder read again)
+            a._set_of(POLAND)
+            self.assertEqual(g.call_count, 2)
+
+    def test_a_rally_in_a_car_the_library_has_no_more(self):
+        a, car = self.a, {'name': 'Old Car', 'id': 'OldCar', 'telemetry': 'Old Car Gr.4', 'requires': 'pool-old-car'}
+        with mock.patch.object(communityui.messagebox, 'showinfo') as said:
+            self.assertTrue(a.community_missing(car, 'Night Rally'))
+            self.assertIn("Night Rally needs Old Car, which isn't in your game", said.call_args.args[1])
+            self.put(os.path.join(self.mods, 'Cars', 'Old'), 'OldCar_P', b'..BC_OldCar.uasset..')
+            self.assertFalse(a.community_missing(car, 'Night Rally'), 'whoever has it drives on')
+            said.assert_called_once()
+
 
 class Runs(Folder):
     """App._contribute: what the site has never heard of."""
@@ -292,6 +340,21 @@ class Runs(Folder):
         a._contribute(rec)
         self.assertEqual(a.api.pool_run.call_count, 2)
         a.api.contribute_route.assert_not_called()
+
+    def test_a_mod_named_like_one_of_the_games_cars_is_told_too(self):
+        a, rec = self.a, dict(self.REC, track='Hafren North', car='Subaru Impreza 555')
+        a.known_routes, self.save = {app_mod.norm('Hafren North')}, ('WelesS3HafrenNorthFullForward', 'SubaruImpreza555')
+        self.put(self.mods, 'Impreza555_P', b'..BC_SubaruImpreza555.uasset')
+        a.api.pool_run.return_value = {'added': True, 'car': {'name': 'Subaru Impreza 555', 'listed': False}}
+        a._contribute(rec)
+        self.assertEqual(a.api.pool_run.call_args.args[0]['carId'], 'SubaruImpreza555')
+        # one of the game's own: its save is read once, nothing is sent
+        self.save = ('WelesS3HafrenNorthFullForward', 'SubaruImprezaS3')
+        with mock.patch.object(a, '_save_says', wraps=a._save_says) as read:
+            for _ in range(3):
+                a._contribute(dict(rec, car='Subaru Impreza S3'))
+            self.assertLessEqual(read.call_count, 1)
+        a.api.pool_run.assert_called_once()
 
     def test_a_car_of_the_pool_that_keeps_one_of_the_games_names(self):
         a, rec = self.a, dict(self.REC, track='Hafren North')

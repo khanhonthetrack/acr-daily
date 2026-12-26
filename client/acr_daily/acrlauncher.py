@@ -94,6 +94,21 @@ def stamp(game):
     return _stamp(mods_dir(game)) + _stamp(os.path.join(game, OFF_DIR)) if game else ()
 
 
+def mods(game):
+    """The mods' own files in the game, {(path, size)}: not the lists this app and ACR Launcher make from them."""
+    from .community import mods_dir
+    from . import carlist, stagelist
+    ours, out = (stagelist.NAME.lower(), carlist.NAME.lower(), 'pakchunk99-tables_stagegen'), set()
+    for d, _dirs, names in os.walk(mods_dir(game)) if game else ():
+        for n in names:
+            if n.lower().endswith('.utoc') and not own(n) and not n.lower().startswith(ours):
+                try:
+                    out.add((os.path.join(d, n), os.path.getsize(os.path.join(d, n))))
+                except OSError:
+                    pass
+    return out
+
+
 def _stamp(root):
     out = []
     for d, _dirs, names in os.walk(root):
@@ -130,6 +145,10 @@ def switched_off(game, item):
     if not away:
         return False
     if item.get('kind') == 'car':
+        car = str(item.get('carId') or '-').lower()
+        if any(car in community.blueprints(os.path.join(d, n)) for d, _dirs, names in os.walk(os.path.join(game, OFF_DIR)) for n in names
+               if n.lower().endswith('.utoc') and not own(n)):
+            return True
         return any(all(n.rsplit('.', 1)[0] in away for n in names) for _v, names in community.car_sets(item))
     have = {k for ids in away.values() for i in ids for k in community._stage_keys(i)}
     return any(community._stage_keys(s.get('stageId')) & have for s in item.get('stages') or [])

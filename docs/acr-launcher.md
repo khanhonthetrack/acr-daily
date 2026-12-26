@@ -59,16 +59,19 @@ reads the names in the package's index from the library's own address: a few hun
 whole file. Those are the stage and car ids. Then it's listed: in DOWNLOADS, on the site's MODS page, and for rallies and community time trials.
 Liveries are left out. What we already have (Costa Brava) isn't listed twice.
 
-- A stage can be picked for a rally once its road is known: from the first clean run on it by anyone. (Poland's roads are in the migration, read from its files;
-  the first run replaces them.)
-- A car can be picked once its name in the telemetry is known: from the first clean run in it. Its class is worked out from
-  its name; the admin can change it.
+- A stage can be picked for a rally from the first clean run on it, by anyone: that run gives its road and its name in the telemetry.
+  (Poland's roads are in the migration, read from its files, so its maps show at once. Its names there are a guess, so it too waits for a run.)
+- A car can be picked from the first clean run in it: that run gives its name in the telemetry. Its class is worked out from
+  its name; the admin can change it. Events know it by the name it has then, for good, whatever its card says later.
+- A package that can't be read is tried again after the others. If it never can be, the first driver's run says which stage it has.
 
 **Any other mod.** After a clean run on a stage the site has never heard of, the app sends it (`POST /api/pool/run`). When **three
-drivers** have driven the same road, the stage joins the pool. A car found this way waits for the admin, who says its class.
+drivers** have driven the same road, the stage joins the pool. The same goes for a new stage of a mod that's in already. A car found this way waits for the admin, who says its class.
 
 What the app sends with such a run: the stage's and the car's names and ids, the line driven, the time, and the name of the mod's file with the
 stage ids in it. No list of the player's mods and no paths. A car is sent once from each PC.
+
+A mod found this way that later comes into ACR Launcher's library is the library's from then on, and its events go on.
 
 **In the app** the entry says where it stands: *Installed*, *In ACR Launcher*, *Switched off* (it's in `<game>\ACR-Disabled-Mods`), or *Not
 installed*. Its button opens ACR Launcher or the maker's page. DRIVE on a rally that needs it asks the same way.

@@ -310,11 +310,12 @@ class CommunityUI:
         self._mark_tabs()
 
     # -------------------------------------------------------------- a stage that needs an item (DRIVE)
-    def community_ready(self, need, look=False, stage_id=None):
+    def community_ready(self, need, look=False, stage_id=None, car_id=None):
         """Is the item a stage needs (its `requires`) installed? look: find the game now if it isn't known yet, and look
         at its packages afresh (DRIVE); else (a card being drawn) not known yet reads as not installed, and the
         packages are the ones looked at in the last minute. stage_id: the stage (one another tool put in the game is
-        found in its packages: community.requires_ok)."""
+        found in its packages: community.requires_ok). car_id: the event's car: one of the pool's is found by it, also when the
+        catalogue has it no more (off ACR Launcher's library since: the rally goes on for those who have it)."""
         if not need:
             return True
         game = self._community_game
@@ -323,6 +324,8 @@ class CommunityUI:
         it = self.community_item(need)
         if it is not None and it.get('install') == 'launcher' and it.get('kind') == 'car':   # (no record of it here: its files)
             return community.car_in_game(it, game or community._game())
+        if car_id and str(need).startswith('pool-'):
+            return bool(community.pack_of(game or community._game(), car_id=car_id))
         return community.requires_ok(need, game, stage_id, self._stages_in_game(game or community._game(), look)
                                      if stage_id else None)
 
@@ -347,7 +350,7 @@ class CommunityUI:
         download manager open on it, DRIVE again once it is in. -> True when DRIVE stops here."""
         need = (ch or {}).get('requires')
         it = self.community_item(need)
-        if self.community_ready(need, look=True, stage_id=(ch or {}).get('stageId')):
+        if self.community_ready(need, look=True, stage_id=(ch or {}).get('stageId'), car_id=None if (ch or {}).get('stageId') else (ch or {}).get('id')):
             it = next((x for x in self._items('tracks') if x['id'] == need), None) if need else None
             if it is not None and community.old_road(self._community_game or community._game(),
                                                      (self._community_man or {}).get(need)):
@@ -359,6 +362,10 @@ class CommunityUI:
                 return False
             return self._not_in_game_yet(it, what)
         car = 'telemetry' in ch and not ch.get('stageId')
+        if it is None and str(need).startswith('pool-'):
+            messagebox.showinfo('ACR Daily', _("%s needs %s, which isn't in your game. Its maker has it.") % (what, ch.get('name') or ch.get('stageName') or need)
+                                + '\n\n' + _('Once it is in your game, click DRIVE again.'))
+            return True
         if it is None and str(need).startswith(stageswitch.MOD):
             # (the list not here yet, or the mod off the site since the rally was made)
             messagebox.showinfo('ACR Daily', _("%s needs a driver's mod (%s) that isn't in your game, and DOWNLOADS doesn't have it now. "
@@ -443,6 +450,11 @@ class CommunityUI:
         if stamp == getattr(self, '_mods_stamp', None):
             return
         self._mods_looking = True
+        # (a list that couldn't be made with the mods there were is tried again with others: never again and again with the same)
+        mods = acrlauncher.mods(game)
+        if mods != getattr(self, '_mods_had', mods):
+            self._lists_failed = self._cars_failed = False
+        self._mods_had = mods
         ids = self._catalogue_stage_ids()
 
         def go():
@@ -612,6 +624,7 @@ class CommunityUI:
         self.community_msg = msg
         self._community_game, self._community_build = game, build
         self._mods_stamp = acrlauncher.stamp(game)
+        self._mods_had = acrlauncher.mods(game)
         if packs is not None:
             self._community_packs = packs
         if switch is not None:
@@ -2827,10 +2840,19 @@ class CommunityUI:
         return getattr(self, '_lists_problem', None) or ''
 
     def _set_of(self, it):
-        """The set the stages of an item nobody here installs are part of in this game (stagelist.group_of), or None."""
+        """The set the stages of an item nobody here installs are part of in this game (stagelist.group_of), or None. Kept until the
+        game's packages or the lists' notes are read again: DOWNLOADS asks for every row, twice a second."""
         game = self._community_game
         if not game:
             return None
+        now, kept = (self._community_packs, self._lists_left()), getattr(self, '_sets_kept', None)
+        if kept is None or kept[0][0] is not now[0] or kept[0][1] is not now[1]:
+            kept = self._sets_kept = (now, {})
+        if it['id'] not in kept[1]:
+            kept[1][it['id']] = self._set_looked(it, game)
+        return kept[1][it['id']]
+
+    def _set_looked(self, it, game):
         want = {k for s in it.get('stages') or [] for k in community._stage_keys(s.get('stageId'))}
         paks, left = os.path.dirname(community.mods_dir(game)), self._lists_left()
         at = [os.path.join(paks, path)[:-len('.utoc')] for path, ids in (self._community_packs or {}).items()
