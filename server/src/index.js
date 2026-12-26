@@ -1406,7 +1406,7 @@ async function contributeRoute(req, env) {
       .bind(JSON.stringify(b.points), info.length, Date.now(), player.steam_id, stageId, track,
         stored.track).run();
     if (up.meta.changes && outside) await modsChanged(env);
-    if (up.meta.changes) return json({ ok: true, added: true, replaced: 'estimated route', track, length: Math.round(info.length) });
+    if (up.meta.changes) return json({ ok: true, added: true, replaced: 'estimated route', track, length: Math.round(info.length), ...(outside ? { pool: 'mods' } : {}) });
     return json({ ok: true, added: false, reason: 'this stage already has a route' });
   }
   // a stage with no route: one of the game's own (its id from the save) that has none yet; off the pool until the admin

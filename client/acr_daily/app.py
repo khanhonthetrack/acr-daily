@@ -192,6 +192,7 @@ TICK_MS = 50
 # a clean run on a mod of mine that isn't up yet (_mod_run): how long its stage is waited for in the game's save, how often it
 # is tried again while the site can't be reached, how long how it went stays on the timer
 MOD_SAVE_S, MOD_RETRY_S, MOD_TRIES, MOD_SAID_S = 14, 30, 40, 20
+POOL_CARS = 'poolCars'            # settings: the mods' cars the site was told of (_pool_run), by their names in a run
 LR_EVERY_MIN = 5          # live rallies' sessions, now and then (their page open: every minute, liverallyui.py)
 # The app's displays are drawn by the game (ingamehud.py, the game mod's hud.lua), and the game mod is always in: from
 # 0.1.5.50 (the user, 19 Nov 2026: "using the internal/drawn in game will be mandatory (but you still turn off or on the
@@ -4690,35 +4691,90 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
 
     def _contribute(self, rec):
         """A clean run just finished. On a mod I sent in that isn't up yet, it is that mod's (_mod_run: its sender drives all of
-        it first); else, if its stage has no route yet, it becomes the stage's route."""
+        it first); else, if its stage has no route yet, it becomes the stage's route. A stage or a car the site has never heard
+        of, a mod put in with ACR Launcher or by hand: told to it (_pool_run), so that it gets into the pool by itself."""
         if not rec or not self.s.get('token') or not self.api.configured:
             return
         game = getattr(self, '_community_game', None)
         tests = drivermods.tests(self.community_data)
         mine = bool(tests) or bool(game) and drivermods.marked(game)
         new = self.known_routes is not None and norm(rec['track']) not in self.known_routes
-        if not new and not mine:
+        car = self._car_asked(game, rec['car'])
+        if not new and not mine and not car:
             return
         if new:
             self.known_routes.add(norm(rec['track']))      # once per stage per session
 
         def go():
-            stage_id, car_id = self._save_says(rec, MOD_SAVE_S if mine else 0)
+            stage_id, car_id = self._save_says(rec, MOD_SAVE_S)
             if mine and self._mod_run(rec, tests, stage_id, car_id, new):
                 return
             if not new:
+                said = self._pool_run(rec, None, car_id) if car else ''
+                if said:
+                    ui(self.root, self.sub_l.configure, {'text': said})
                 return
+            msg = ''
             try:
                 r = self.api.contribute_route(rec, stage_id)
-                msg = (_('New stage recorded: %s (%.1f km). It joins the dailies once it is checked.') % (rec['track'], r['length'] / 1000)
+                msg = (_('New stage recorded: %s (%.1f km). Rallies can be made on it now.') % (rec['track'], r['length'] / 1000)
+                       if r.get('added') and r.get('pool') == 'mods' else         # (a mod's: never in the dailies)
+                       _('New stage recorded: %s (%.1f km). It joins the dailies once it is checked.') % (rec['track'], r['length'] / 1000)
                        if r.get('added') and r.get('checked') is False else       # (a new stage: the admin turns it on)
                        _('New stage recorded: %s (%.1f km). It joins the daily rotation.') % (rec['track'], r['length'] / 1000)
                        if r.get('added') else '')
+                stage_id = None                            # (known: nothing more to say of it)
             except ApiError as e:
                 msg = _('Route of %s not used: %s') % (rec['track'], e)
+                if e.code != 422:
+                    stage_id = None
+            msg = self._pool_run(rec, stage_id, car_id if car else None) or msg
             if msg:
                 ui(self.root, self.sub_l.configure, {'text': msg})
         threading.Thread(target=go, daemon=True).start()
+
+    def _car_asked(self, game, name):
+        """Whether the site may want to hear of the car just driven: a mod's by its name (told once from this PC), or one of the pool in
+        this game whose name in a run it asks for."""
+        if commentator.car_id(name) is None and norm(name) not in (settings.load().get(POOL_CARS) or []):
+            return True
+        return bool(game) and any(it.get('asks') and community.car_in_game(it, game) for it in self._items('cars'))
+
+    def _pool_run(self, rec, stage_id, car_id):
+        """A clean run on a stage (its id, or None: not asked) or in a car the site doesn't have, sent with the name of the mod's file
+        it is in (server src/poolmods.js): a stage more drivers have driven joins the pool, a car of ACR Launcher's library too. In a
+        thread. -> what to say, or ''."""
+        game = getattr(self, '_community_game', None) or community._game()
+        if not game:
+            return ''
+        body = {k: rec[k] for k in ('track', 'car', 'clockMs', 'points')}
+        at = community.pack_of(game, stage_id=stage_id) if stage_id else None
+        if at:
+            body.update(stageId=stage_id, pak=at[0], ids=at[1])
+        if car_id and car_id.lower() not in drivermods._CARS:
+            in_ = community.pack_of(game, car_id=car_id)
+            if in_:
+                body.update(carId=car_id, carPak=in_[0])
+        if 'pak' not in body and 'carPak' not in body:
+            return ''
+        try:
+            r = self.api.pool_run(body)
+        except ApiError:
+            return ''
+        if 'carPak' in body and not r.get('reason'):
+            s = settings.load()
+            s[POOL_CARS] = ([x for x in s.get(POOL_CARS) or [] if x != norm(rec['car'])] + [norm(rec['car'])])[-100:]
+            settings.save(s)
+        st, car = r.get('stage'), r.get('car')
+        if st and st.get('listed'):
+            return _('%s is in the pool now: rallies can be made on it.') % st['name']
+        if st and st.get('drivers', 0) < st.get('of', 0):
+            return _('%s is new to ACR Daily. It joins the pool once %d drivers have driven it clean (%d so far).') % (st['name'], st['of'], st['drivers'])
+        if st:
+            return _('%s is new to ACR Daily: an admin looks at it.') % st['name']
+        if car and car.get('listed'):
+            return _('%s is in the pool now: rallies can be driven in it.') % car['name']
+        return ''
 
     @staticmethod
     def _save_says(rec, wait=0):

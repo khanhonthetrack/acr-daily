@@ -33,7 +33,7 @@ import urllib.parse
 import webbrowser
 from tkinter import messagebox, ttk
 
-from . import (carlist, community, drivermods, liveries, photos, rallyweekend, saveslot, settings, stagecalendars, stageexport, stagelist,
+from . import (acrlauncher, carlist, community, drivermods, liveries, photos, rallyweekend, saveslot, settings, stagecalendars, stageexport, stagelist,
                stageswitch, setupprogress, tcstage, tiles)
 from .i18n import N_, _, n_
 
@@ -62,7 +62,11 @@ STATUS = {'nogame': (_("Assetto Corsa Rally isn't found on this PC."), 'muted'),
                       "Sando's Stage Manager, which makes it for this version."), 'info'),
           'notool': (_("It is made with Sando Rally's Stage Export Tool 0.3.7, which isn't found on this PC. Sando no "
                        'longer offers it: if you have it (its folder or its zip), FIND TOOL shows ACR Daily where it is.'),
-                     'info')}
+                     'info'),
+          # (one ACR Daily doesn't install: acrlauncher.py; _launcher_words says more)
+          'launcher': (_("Not in your game. It is in ACR Launcher's library: install it there, and it shows here."), 'info'),
+          'launcheroff': (_('On your PC, but switched off in ACR Launcher: switch it on there.'), 'info'),
+          'maker': (_('Not in your game. Its maker has it: once it is in your game, it shows here.'), 'info')}
 # a stage made on this PC (stageexport.py): its button, and what it is doing
 EXPORT_BUTTON = {'install': _('INSTALL'), 'installed': _('REMOVE'), 'notool': _('FIND TOOL'), 'nowrcg': _('FIND GAME'),
                  'off': _('SHOW'), 'stale': _('REBUILD'), 'cantmake': _('TRY AGAIN'), 'update': _('UPDATE')}
@@ -85,7 +89,8 @@ LINK_TOOLS = _('Not in your game. One of its tools builds it on your PC from a g
                'opens its page.')
 BADGE = {'installed': (_('INSTALLED'), '#30D158'), 'update': (_('UPDATE'), '#1F6FD6'), 'unavailable': (_('SOON'), '#5A5A63'),
          'newer': (_('SOON'), '#5A5A63'), 'ready': (_('DOWNLOADED'), '#1F6FD6'), 'off': (_('HIDDEN'), '#5A5A63'),
-         'stale': (_('GAME UPDATED'), '#1F6FD6'), 'cantmake': (_("CAN'T BE MADE"), '#5A5A63')}
+         'stale': (_('GAME UPDATED'), '#1F6FD6'), 'cantmake': (_("CAN'T BE MADE"), '#5A5A63'),
+         'launcheroff': (_('SWITCHED OFF'), '#5A5A63')}
 # London or WRC Generations shown (stageswitch.py): the names its buttons say
 SWITCH_NAMES = {'acrdaily': 'London', 'lousa': 'Lousã', 'wrcg': 'WRC Generations', 'sando': 'Sando Rally'}
 # ...and the starts of their Rally Weekend calendars' and stages' names (Sando's have no calendars: Free Practice)
@@ -106,6 +111,8 @@ BUTTON = {'install': _('INSTALL'), 'update': _('UPDATE'), 'installed': _('REMOVE
 MANAGER_BUTTON = {'install': _('INSTALL'), 'ready': _('INSTALL'), 'installed': _('MANAGE'), 'off': _('SHOW'),
                   'stale': _('MANAGE'), 'update': _('UPDATE')}
 LINK_BUTTON = {'link': _('GET IT'), 'installed': _('OPEN PAGE')}
+# one ACR Launcher installs, or only its maker has (acrlauncher.py): its window opened, or the maker's page. (Its name: no words)
+LAUNCHER_BUTTON = {'launcher': 'ACR LAUNCHER', 'launcheroff': 'ACR LAUNCHER', 'installed': _('MANAGE'), 'maker': _('OPEN PAGE')}
 # the list's columns (key, heading, width at 96 dpi, anchor, stretches): browserui.table
 ITEM_COLS = ((('name', N_('NAME'), 230, 'w', True), ('by', N_('BY'), 150, 'w', False), ('what', N_('WHAT'), 300, 'w', True),
               ('size', N_('SIZE'), 80, 'center', False), ('state', N_('STATUS'), 160, 'w', False)))
@@ -119,9 +126,11 @@ SHORT = {'nogame': N_('No game found'), 'unavailable': N_('Coming soon'), 'insta
          'newer': N_('Coming soon'), 'ready': N_('Downloaded'), 'link': N_('Not installed'),
          'page': N_('On a web page'), 'showonly': N_('Shown only'), 'nowrcg': N_('Needs WRC Generations'),
          'notool': N_('Needs the export tool'), 'off': N_('Hidden'), 'stale': N_('Needs a rebuild'),
-         'cantmake': N_("Can't be made yet")}
+         'cantmake': N_("Can't be made yet"), 'launcher': N_('In ACR Launcher'), 'launcheroff': N_('Switched off'),
+         'maker': N_('Not installed')}
 ROW_COLOUR = {'installed': '#30D158', 'update': '#1F6FD6', 'ready': '#1F6FD6', 'install': '#D4D4D8', 'link': '#D4D4D8',
-              'page': '#D4D4D8', 'off': '#8E8E93', 'stale': '#1F6FD6', 'other': '#5A5A63'}
+              'page': '#D4D4D8', 'off': '#8E8E93', 'stale': '#1F6FD6', 'launcher': '#D4D4D8', 'launcheroff': '#8E8E93',
+              'maker': '#D4D4D8', 'other': '#5A5A63'}
 NO_TOOL = _("There's no Stage Export Tool there: pick Sando-Rally-Stage-Export-Tool.exe in its folder, or the zip it "
             'came in.')
 def quit_game(app, hard=False):
@@ -175,6 +184,13 @@ def _c():
     return app
 
 
+def launcher_button(it, st):
+    """An `install` 'launcher' item's button in this state, or None: no page is known for it, or nothing to press."""
+    if st == 'maker' and not it.get('page') or st == 'installed' and not (it.get('library') or acrlauncher.path()):
+        return None
+    return LAUNCHER_BUTTON.get(st)
+
+
 # ---------------------------------------------------------------------- an item's button (the download manager's: downloads.py)
 def action(a, it, st):
     """The card's button: (label, fn, primary, game_closed: it changes the game's files), ('window', label) for a file to
@@ -189,6 +205,11 @@ def action(a, it, st):
     go = '  ›'
     if pending and not busy:
         return (_('CLOSE GAME & INSTALL') + go, lambda: a.community_install(it, man), True, False)
+    if how == 'launcher':
+        label = launcher_button(it, st)
+        if not label or busy:
+            return None
+        return label + ('' if st == 'installed' else go), lambda: a.launcher_open(it), st != 'installed', False
     buttons = {'manager': MANAGER_BUTTON, 'link': LINK_BUTTON, 'export': EXPORT_BUTTON}.get(how, BUTTON)
     if not (st in buttons and not busy) and mine is None:
         return None
@@ -250,6 +271,7 @@ class CommunityUI:
         c = _c()
         self.community_box = tk.Frame(getattr(self, '_main', self.root), bg=c.BG)
         self._community_man, self._community_busy = {}, {}
+        self.root.bind('<FocusIn>', lambda _e: self._mods_changed(), add='+')
 
     def open_community(self, cat=None):
         if cat:
@@ -298,6 +320,9 @@ class CommunityUI:
         game = self._community_game
         if game is None and not look:
             return False
+        it = self.community_item(need)
+        if it is not None and it.get('install') == 'launcher' and it.get('kind') == 'car':   # (no record of it here: its files)
+            return community.car_in_game(it, game or community._game())
         return community.requires_ok(need, game, stage_id, self._stages_in_game(game or community._game(), look)
                                      if stage_id else None)
 
@@ -340,6 +365,8 @@ class CommunityUI:
                                                'Look at its page on the website.') % (what, ch.get('name') or ch.get('stageName') or need))
             self.refresh_community()
             return True
+        if it is not None and it.get('install') == 'launcher':
+            return self._launcher_offer(it, what)
         words = (_("%s is driven in %s, a car that isn't in your game yet.\n\nInstall it now? DOWNLOADS opens in "
                    'the ACR DAILY app and shows how it goes; when it is in, click DRIVE again.') if car else
                  _("%s is on %s, a community track that isn't in your game yet.\n\nInstall it now? DOWNLOADS opens in "
@@ -368,6 +395,71 @@ class CommunityUI:
                     self.community_pick(it['id'])
                     self._community_start(it)
         return True
+
+    def _launcher_offer(self, it, what):
+        """DRIVE on what this app doesn't install and the game hasn't (what: the rally's name): who has it, and that opened.
+        -> True (DRIVE stops here)."""
+        name, st = it.get('name') or it['id'], self._community_status(it)
+        if st == 'launcheroff':
+            ask = _('%s needs %s. It is on your PC, but switched off in ACR Launcher.\n\nOpen ACR Launcher now? Switch it on there, '
+                    'then click DRIVE again.') % (what, name)
+        elif it.get('library'):
+            ask = _("%s needs %s, which isn't in your game yet. ACR Launcher installs it.\n\nOpen ACR Launcher now? Install it there, "
+                    'then click DRIVE again.') % (what, name)
+        else:
+            who = _("%s needs %s, which isn't in your game, and its maker gives it only to their supporters.") if it.get('members') else \
+                _("%s needs %s, which isn't in your game. Its maker has it.")
+            ask = who % (what, name) + '\n\n' + (_("Open its maker's page now? Once it is in your game, click DRIVE again.") if it.get('page') else
+                                                 _('Once it is in your game, click DRIVE again.'))
+            if not it.get('page'):
+                messagebox.showinfo('ACR Daily', ask)
+                return True
+        if messagebox.askyesno('ACR Daily', ask):
+            self.launcher_open(it)
+        return True
+
+    def launcher_open(self, it=None):
+        """ACR Launcher opened: the app window's button (it None), or an item of its library, one switched off there, one to
+        manage there. One only its maker has: the maker's page."""
+        if it is not None and self._community_status(it) == 'maker':
+            if it.get('page'):
+                webbrowser.open(it['page'])
+            return
+        if acrlauncher.path() is None and not messagebox.askyesno('ACR Daily', _(
+                "ACR Launcher isn't on this PC. It is a free mod manager by VictorLab75, made apart from ACR Daily: what you install with it "
+                'can be driven here too.\n\nOpen its download page?')):
+            return
+        acrlauncher.open_it()
+
+    def _mods_changed(self):
+        """This window is in front again: mods put in, switched or taken out meanwhile (in ACR Launcher, or by hand) are seen at once,
+        and the lists made right for them, with nothing to press. (Their folders' times say whether there is anything to read.)"""
+        game, now = self._community_game, time.monotonic()
+        if not game or now - getattr(self, '_mods_seen_at', -1e9) < 3 or getattr(self, '_mods_looking', False) or self._community_busy or \
+                getattr(self, '_lists_busy', False) or getattr(self, '_lists_tools_busy', False) or getattr(self, '_export_now', None):
+            return
+        self._mods_seen_at = now
+        stamp = acrlauncher.stamp(game)
+        if stamp == getattr(self, '_mods_stamp', None):
+            return
+        self._mods_looking = True
+        ids = self._catalogue_stage_ids()
+
+        def go():
+            got = None
+            try:
+                got = (community.stage_packs(game, ids), stageswitch.state(game), stageswitch.parked_packs(game, ids))
+            except OSError:                              # (being moved just now: the next time)
+                pass
+            _c().ui(self.root, done, got)
+
+        def done(got):
+            self._mods_looking = False
+            if got is not None:
+                self._stage_scan = None
+                self._set_community(None, {}, self.community_msg, game, self._community_build, [], got[0], None, *got[1:])
+                self._mods_stamp = stamp
+        threading.Thread(target=go, daemon=True).start()
 
     def _not_in_game_yet(self, it, what):
         """DRIVE on a track installed but not in the game's Rally Weekend yet (_list_missing): said, and the tools and the
@@ -406,6 +498,9 @@ class CommunityUI:
         how = it.get('install')
         if st == 'off':
             self.community_show(it)
+        elif how == 'launcher':
+            if st != 'installed':
+                self.launcher_open(it)
         elif how == 'export':
             if st == 'stale':
                 self.community_export_rebuild(it)
@@ -516,6 +611,7 @@ class CommunityUI:
         self._community_man = dict(self._community_man or {}, **mans)
         self.community_msg = msg
         self._community_game, self._community_build = game, build
+        self._mods_stamp = acrlauncher.stamp(game)
         if packs is not None:
             self._community_packs = packs
         if switch is not None:
@@ -664,6 +760,8 @@ class CommunityUI:
             buttons = {'manager': MANAGER_BUTTON, 'link': LINK_BUTTON, 'export': EXPORT_BUTTON}.get(it.get('install'), BUTTON)
             button = bool(st in buttons and not busy) or self._export_mine(it) is not None or bool(
                 self._community_cancelling(it['id']))
+            if it.get('install') == 'launcher':
+                button = bool(launcher_button(it, st))
         frac = (getattr(self, '_community_frac', None) or {}).get(it['id']) if busy else None
         own = it.get('photo') if photos.has(it.get('photo')) else \
             photos.for_stage(it['stages'][0].get('stageId')) if it.get('stages') else None     # (bundled with the app: London's render)
@@ -706,6 +804,9 @@ class CommunityUI:
                                      primary=True)
             else:
                 t.button = self._btn(t.cv, EXPORT_BUTTON[st] + '  ›', lambda: self.community_export(it), primary=True)
+        elif spec['button'] and it.get('install') == 'launcher':
+            t.button = self._btn(t.cv, launcher_button(it, st) + ('' if st == 'installed' else '  ›'), lambda: self.launcher_open(it),
+                                 primary=st != 'installed')
         elif spec['button'] and it.get('install') == 'link':
             t.button = self._btn(t.cv, LINK_BUTTON[st] + ('' if st == 'installed' else '  ›'),
                                  lambda: self._community_page_open(it, t.button), primary=st != 'installed')
@@ -829,6 +930,8 @@ class CommunityUI:
             self.community_manager(it, man)
         elif it.get('install') == 'link' and st == 'link':
             self._community_page_open(it)
+        elif it.get('install') == 'launcher' and st != 'installed' and launcher_button(it, st):
+            self.launcher_open(it)
         elif not it.get('install') and st in ('install', 'update'):
             self.community_install(it, man)
 
@@ -1322,6 +1425,8 @@ class CommunityUI:
         """Another tool's item: its last line, as it stands in this game (None: STATUS's)."""
         if it.get('install') == 'export':
             return self._export_words(it, st)
+        if it.get('install') == 'launcher':
+            return self._launcher_words(it, st)
         if it.get('install') not in ('manager', 'link'):
             return None
         if st == 'stale':
@@ -1352,6 +1457,22 @@ class CommunityUI:
             words += ' ' + _("Another tool's stages are in the game too: only one tool's show at a time.")
             kind = 'muted'
         return words, kind
+
+    def _launcher_words(self, it, st):
+        """The last line of one this app doesn't install (None: STATUS's)."""
+        if st == 'installed':
+            miss = self._list_missing(it)
+            if miss is not None:
+                return _('In your game, but not in its rallies yet.') + ' ' + (
+                    miss or _('Close Assetto Corsa Rally: ACR Daily then adds it to the game.')), 'info'
+            return (_('In your game. ACR Launcher updates it or takes it out.') if it.get('library') else
+                    _("In your game. ACR Daily didn't put it there, and doesn't take it out.")), 'good'
+        if st == 'launcher' and acrlauncher.path() is None:
+            return _("Not in your game. ACR Launcher installs it, and that isn't on this PC yet: the button opens its download page."), 'info'
+        if st == 'maker' and it.get('members'):
+            return _("Not in your game. Its maker gives it only to their supporters: get it from them, and once it is in your game it shows "
+                     'here.'), 'info'
+        return None
 
     def _version_in(self, it, man):
         """The version in the game of an item its own manager puts in (a car: its files', community.car_version)."""
@@ -2684,10 +2805,14 @@ class CommunityUI:
     def _list_missing(self, it):
         """An installed set of OPEN's whose stages aren't in the game's Rally Weekend yet (no list made with them) ->
         what to say on its card, or None. Any set whose stage list the game's one couldn't take in too."""
-        left = self._lists_left().get(it.get('group'))
+        theirs = it.get('install') == 'launcher'         # (whoever's: the set is the one its stages are found in)
+        if theirs and it.get('kind') == 'car':
+            return None
+        group = self._set_of(it) if theirs else it.get('group')
+        left = self._lists_left().get(group)
         if left and not getattr(self, '_lists_busy', False):
             return _("Its stage list can't be read with this version of the game: it needs an update from its author.")
-        if not stagelist.is_open(it.get('group')):
+        if not theirs and not stagelist.is_open(group):
             return None
         ids = [s.get('stageId') for s in it.get('stages') or [] if s.get('stageId')]
         if not ids or all(rallyweekend.location_preset(s) is not None for s in ids):
@@ -2696,7 +2821,25 @@ class CommunityUI:
             return _('Getting the tools that add it to the game…')
         if getattr(self, '_lists_busy', False):
             return _('Adding it to the game…')
+        if theirs and not getattr(self, '_lists_problem', None) and getattr(self, '_community_list', False):
+            # (its files bring no menu entry: ACR Launcher makes one as it starts the game, and the list takes it from there)
+            return _('It brings no entry for the game\'s menus: start the game from ACR Launcher once, which makes one.')
         return getattr(self, '_lists_problem', None) or ''
+
+    def _set_of(self, it):
+        """The set the stages of an item nobody here installs are part of in this game (stagelist.group_of), or None."""
+        game = self._community_game
+        if not game:
+            return None
+        want = {k for s in it.get('stages') or [] for k in community._stage_keys(s.get('stageId'))}
+        paks, left = os.path.dirname(community.mods_dir(game)), self._lists_left()
+        at = [os.path.join(paks, path)[:-len('.utoc')] for path, ids in (self._community_packs or {}).items()
+              if want & {k for i in ids for k in community._stage_keys(i)}]
+        if left:                                         # (its stage list may be a file of its own, beside the stage's)
+            dirs = {os.path.dirname(s) for s in at}
+            at += [s for s, _t in stagelist.carriers(game) if os.path.dirname(s) in dirs and stagelist.in_subfolder(game, s)]
+        sets = [stagelist.group_of(s) for s in at]
+        return next((g for g in sets if g in left), sets[0] if sets else None)
 
     def _lists_left(self):
         """The sets the list in the game was made without (stagelist.notes), read again after each one made."""

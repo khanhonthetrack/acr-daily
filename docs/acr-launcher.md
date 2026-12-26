@@ -1,9 +1,115 @@
 # ACR Daily beside ACR Launcher
 
-[ACR Launcher](https://github.com/VictorLab75/AssettoCorsaRally-Launcher) merges the mods' tables too. What the two apps
-agreed on (25 Dec 2026); the code: `client/acr_daily/stagelist.py`, `carlist.py`, `rebuild.py`, `modinstall.py`.
+[ACR Launcher](https://github.com/VictorLab75/AssettoCorsaRally-Launcher) is VictorLab75's mod manager for the game. ACR Daily opens
+it, works with everything it puts in the game, and has its library's stages and cars in the pool. **Nothing in ACR Launcher is
+changed or copied**: we may use it, not alter it, and its licence allows no more. ACR Daily only looks at the game's folder and reads the public list of
+its library.
 
-## The lists
+## One pool, several ways into the game
+
+A stage or a car is *one* thing to ACR Daily, however it got into the game:
+
+```
+ our own packages ─────┐  ACR Daily installs
+ drivers' shared mods ─┤  ACR Daily installs, from the author's link
+ kits, .tcacr, WRC G. ─┤  ACR Daily builds, on the player's PC
+                       ├─►  the game's folder  ─►  one stage list, one car list  ─►  DRIVE, rallies, time trials
+ ACR Launcher library ─┤  ACR Launcher installs
+ any other mod ────────┘  the player installs (by hand, or with ACR Launcher)
+```
+
+- **What it is** is the game's own id: a stage's (`RallyMikolajkiFullForward`), a car's (`FordFocusWRC01`). The same id from two
+  places is one entry in the pool. Ours comes first, then a driver's shared mod, then the rest.
+- **Who installs it** is one program for each entry (`install` in the catalogue). ACR Daily never downloads, updates, moves or
+  deletes what isn't its own; it says who has it and opens that.
+- **Whether it's there** is read from the game's folder, never asked of ACR Launcher. So a mod put in by hand counts too, and a new version of
+  ACR Launcher breaks nothing as long as the mods end up in `~mods`.
+
+### Who does what
+
+| | ACR Launcher | ACR Daily |
+|---|---|---|
+| Its library: download, install, update, remove | ✔ | shows them, opens it |
+| Mods switched on and off, profiles, folders, duplicates, a mod's fixes | ✔ | sees the result |
+| Pace notes edited, car pictures, its setup and livery editors | ✔ | reads its setup files |
+| ACR DAILY London and other kits, WRC Generations, `.tcacr` stages, REMIX and licence stages | | ✔ built on the player's PC |
+| The drivers' shared mods, and any track an event needs | | ✔ only the very file that was checked (SHA-256) |
+| The one stage list and car list, with Rally Weekends for every stage | gives its rows | ✔ makes them |
+| DRIVE, timing, routes, rankings, commentary, the school | | ✔ |
+
+Why our downloader stays: a race needs everyone on the same road. It installs one exact file and knows which version is in; a
+general manager can't promise that. What went to ACR Launcher is everything that is only *managing*: ACR Daily gets no
+switches, profiles or folders of its own for other people's mods.
+
+## The button
+
+**ACR LAUNCHER** is in the app's window under the steps, and at the top of DOWNLOADS › TRACKS and CARS (`client/acr_daily/acrlauncher.py`).
+It starts the program, or brings its window to the front if it's open. It is looked for where its setup says it is (the registry's
+uninstall entry), then in its usual folder, then by its Start menu shortcut. If it isn't on the PC, the app offers its download page.
+
+When ACR Daily's window is in front again, it looks at the mods' folders. If something was put in, switched or taken out meanwhile, it is
+read at once, and the lists are made again as soon as the game is closed.
+
+## In the pool by themselves
+
+Server: `server/src/poolmods.js`, tables `pool_mods` and `pool_runs` (`migrations/0113_pool_mods.sql`). App 0.2.33 or newer.
+
+**ACR Launcher's library.** Every hour the site reads its public list (`catalog/mods.json`). For each new or changed stage or car it
+reads the names in the package's index from the library's own address: a few hundred KB, one package an hour, never the
+whole file. Those are the stage and car ids. Then it's listed: in DOWNLOADS, on the site's MODS page, and for rallies and community time trials.
+Liveries are left out. What we already have (Costa Brava) isn't listed twice.
+
+- A stage can be picked for a rally once its road is known: from the first clean run on it by anyone. (Poland's roads are in the migration, read from its files;
+  the first run replaces them.)
+- A car can be picked once its name in the telemetry is known: from the first clean run in it. Its class is worked out from
+  its name; the admin can change it.
+
+**Any other mod.** After a clean run on a stage the site has never heard of, the app sends it (`POST /api/pool/run`). When **three
+drivers** have driven the same road, the stage joins the pool. A car found this way waits for the admin, who says its class.
+
+What the app sends with such a run: the stage's and the car's names and ids, the line driven, the time, and the name of the mod's file with the
+stage ids in it. No list of the player's mods and no paths. A car is sent once from each PC.
+
+**In the app** the entry says where it stands: *Installed*, *In ACR Launcher*, *Switched off* (it's in `<game>\ACR-Disabled-Mods`), or *Not
+installed*. Its button opens ACR Launcher or the maker's page. DRIVE on a rally that needs it asks the same way.
+
+**The admin** has the list on the admin page's Mods tab (*In the pool, installed elsewhere*) and in `tools/admin.py pool`: list, hide, rename, set the
+class, surface, place or access. What the admin set is kept when the library changes. `pool sync` reads the library now.
+
+None of these ever get into the dailies, ranked, 1v1s or anything else the site schedules: only what a driver makes on purpose.
+
+## Mods for supporters only
+
+Some makers give a mod only to those who support them (Patreon, Ko-fi). ACR Daily's rule: **it never has the file, never links to it, never
+unlocks it, and never checks who pays.** The maker's own page does that. What ACR Daily does:
+
+- The entry is marked *Supporters only* and its button opens the maker's page (`access: 'members'`).
+- A supporter installs it as the maker says. Their app sees it in the game, and DRIVE works like on any other stage.
+- Anyone else is told whose it is when they press DRIVE on it, and nothing more.
+- An organizer sees *supporters only* beside it in the lists, and a warning before saving: nobody else can drive that event.
+- The site never picks one by itself, so no one ever has to pay to take part in something ACR Daily runs.
+
+A maker who shares a mod on `/mods` ticks *Only my supporters can get it*. For one in the pool the admin sets it. In ACR Launcher's library
+it's read from a field, when there is one (see below); until then an entry with no download and only a Patreon or Ko-fi page counts as one.
+
+## Setups
+
+Both programs save setups as `.acrsetup`, with different contents. ACR Daily opens ACR Launcher's (`setups.from_launcher`). ACR Launcher
+doesn't open ours.
+
+## What would help, from VictorLab75
+
+Nothing depends on these; each would replace a guess.
+
+1. In `catalog/mods.json`: the stage ids and the car id of each entry, and `"access": "members"` for one that isn't for everyone.
+2. An argument to open a mod's page (`AcrLauncher.exe --mod <id>`), so the button leads straight to it.
+3. Permission to show the library's pictures and descriptions. Until then ACR Daily shows neither.
+
+## What the two apps agreed on (25 Dec 2026)
+
+ACR Launcher merges the mods' tables too. The code: `client/acr_daily/stagelist.py`, `carlist.py`, `rebuild.py`, `modinstall.py`.
+
+### The lists
 
 | Container | Whose | Order |
 |---|---|---|
@@ -16,11 +122,14 @@ agreed on (25 Dec 2026); the code: `client/acr_daily/stagelist.py`, `carlist.py`
 - ACR Daily reads any `AcrLauncherTables_*_P` as one more stage set. It is never parked, nor taken for Sando Rally's list.
   Its rows only add to the other sets', and only while every stage it adds is in the game: otherwise none of them is read.
 - ACR Daily also reads the mods in the folders of `~mods`.
+- Since 26 Dec 2026 every stage in our list has a Rally Weekend, also one of a mod nobody here knows (most are Free Practice only on their own). A mod that
+  only changes the game's own stages is left alone.
+- ACR Launcher's own containers (`AcrLauncher...`: merged tables, a mod's fix, edited pace notes) are never taken for a mod.
 
 - A remixed or licence stage (`pakchunk99-SG...`) switched off or on in ACR Launcher: ACR Remixer's menu tables are made
   again without it, or with it, by the command below and by the app itself.
 
-## `ACR-Daily.exe --rebuild-lists`
+### `ACR-Daily.exe --rebuild-lists`
 
 Makes both lists right for the mods in the game now, with no window, then ends. Under a second when nothing changed, else
 about a minute. Wait for it, then start the game.
@@ -39,7 +148,7 @@ With ACR Daily open, the open one makes them, and the command waits for it.
 written at each start. **Without that file or `rebuildLists` in it, don't run the command**: an older ACR Daily doesn't know
 it and opens its window.
 
-## UE4SS
+### UE4SS
 
 ACR Daily adds its own line to `ue4ss\Mods\mods.txt` and leaves every other line. When its game mod is taken out while other
 mods are in the list, UE4SS stays.

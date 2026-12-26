@@ -130,7 +130,8 @@ test("the library's new stage and car are in the pool by themselves; changed, go
   const [stage, car] = await items();
   assert.deepEqual([stage.id, stage.cat, stage.kind, stage.name, stage.install, stage.library, stage.members, stage.page], [poolId('finland-hill'), 'tracks', 'track', 'Hill', 'launcher', true, undefined, LAUNCHER.get]);
   assert.deepEqual(stage.stages, [{ stageId: 'RallyHillFullForward', name: 'Hill' }, { stageId: 'RallyHillFullReverse', name: 'Hill Reverse' }, { stageId: 'RallyHillCut1Forward', name: 'Hill 1' }]);
-  assert.deepEqual([car.kind, car.name, car.stages, car.carFiles], ['car', 'Talbot Lotus', [], ['Talbot_P.pak', 'Talbot_P.ucas', 'Talbot_P.utoc']]);
+  assert.deepEqual([car.kind, car.name, car.stages, car.carFiles, car.asks], ['car', 'Talbot Lotus', [], ['Talbot_P.pak', 'Talbot_P.ucas', 'Talbot_P.utoc'], true]);
+  assert.deepEqual([stage.subtitle, stage.asks], ['ACR Launcher · Finland · gravel', undefined]);
   for (const it of [stage, car]) assert.ok(!it.package && !it.mod && !JSON.stringify(it).includes('files.example'), 'no download of ours, and no link to one');
   assert.deepEqual(await items({ app: '0.2.32' }), [], 'an app that can\'t open ACR Launcher is not told of them');
   // the same list again: nothing read, nothing written
@@ -193,7 +194,8 @@ test('ACR Launcher\'s Poland, in with the migration: its route from the files gi
   const of = db.prepare("SELECT points, length FROM routes WHERE track = 'Poland Zawada'").get(), points = JSON.parse(of.points);
   const drive = (o) => call('/api/routes/contribute', { me: 1, body: { stageId: 'RallyMikolajkiFullReverse', car: 'x', clockMs: Math.round(of.length / 25 * 1000), points, ...o } });
   assert.equal((await drive({ track: 'Poland Zawada', points: points.map((p) => [p[0] + 80, p[1]]) })).status, 422, 'another road');
-  assert.deepEqual((await drive({ track: 'Poland Zawada II' })).data.replaced, 'estimated route');
+  const first = (await drive({ track: 'Poland Zawada II' })).data;
+  assert.deepEqual([first.replaced, first.pool], ['estimated route', 'mods'], 'told as a mod\'s: never in the dailies');
   assert.deepEqual(db.prepare("SELECT track, contributed_by FROM routes WHERE stage_id = 'RallyMikolajkiFullReverse'").all().map((x) => ({ ...x })), [{ track: 'Poland Zawada II', contributed_by: sid(1) }]);
   // the sync leaves the names given here (its package was read already)
   const lib = { id: 'poland-gmina-mragowo', name: 'Poland - Gmina Mragowo', author: 'ACRLauncher exclusive', kind: 'stage', version: '1.0', description: 'gravel', paks: ['pakchunk98-PolandMikolajki_P'],
@@ -203,7 +205,7 @@ test('ACR Launcher\'s Poland, in with the migration: its route from the files gi
 });
 
 test('a car of it: in the pool once a run has said its name', async () => {
-  const { env, call, events } = setup();
+  const { env, call, items, events } = setup();
   await syncLibrary(env, 1000, { get: web(library(CAR)) });
   assert.deepEqual((await events()).modCars, []);
   const body = run({ track: 'Galles Hafren South', stageId: 'WelesS4HafrenSouthFullForward', car: 'Talbot Lotus Gr.4', carId: 'TalbotLotus', carPak: 'Talbot_P' });
@@ -213,6 +215,7 @@ test('a car of it: in the pool once a run has said its name', async () => {
   assert.deepEqual((await call('/api/pool/run', { me: 1, body })).data, { added: true, car: { name: 'Talbot Lotus Gr.4', listed: true } });
   assert.deepEqual((await events()).modCars, [{ name: 'Talbot Lotus', id: 'TalbotLotus', cls: 'H1', group: 'Mods', requires: poolId('talbot-lotus'), minApp: MODS_APP }]);
   assert.equal(modCar('Talbot Lotus').telemetry, 'Talbot Lotus Gr.4');
+  assert.equal((await items())[0].asks, undefined, 'no app sends it again');
   assert.deepEqual((await call('/api/pool/run', { me: 2, body })).data, { added: false }, 'known now');
   assert.deepEqual((await events(true)).modCars, []);
   // one that kept the name of the game's own car it was made from: two drivers have to say so
@@ -227,16 +230,16 @@ test('a car of it: in the pool once a run has said its name', async () => {
 test('a stage only drivers have: in the pool once three have driven the same road, or the admin says so', async () => {
   const { env, db, call, items, events } = setup();
   const ids = ['AlpsColFullForward', 'AlpsColFullReverse'], body = (o) => run({ track: 'Alps Col', stageId: ids[0], pak: 'pakchunk77-AlpsCol_P', ids, ...o });
-  assert.deepEqual((await call('/api/pool/run', { me: 1, body: body() })).data, { added: true, stage: { name: 'Alps Col', listed: false, drivers: 1 } });
+  assert.deepEqual((await call('/api/pool/run', { me: 1, body: body() })).data, { added: true, stage: { name: 'Alps Col', listed: false, drivers: 1, of: FOUND_DRIVERS } });
   assert.deepEqual((await call('/api/pool/run', { me: 1, body: body() })).data.stage.drivers, 1, 'one driver is one');
   assert.deepEqual([await items(), (await events()).rallies.some((r) => /Alps/.test(r.name))], [[], false], 'nobody sees it before that');
   assert.equal((await call('/api/pool/run', { me: 2, body: body({ points: road(3) }) })).data.stage.drivers, 1, 'another road is not agreeing');
   assert.equal((await call('/api/pool/run', { me: 3, body: body({ points: road(0, 4), ids: [...ids, 'SneakedInFullForward'] }) })).data.stage.drivers, 2);
   const [w] = (await call('/api/admin/poolmods', { admin: true })).data.mods;
   assert.deepEqual([w.ref, w.status, w.source, w.title, w.runs.reduce((a, r) => a + r.drivers, 0)], ['x-alpscol', 'waiting', 'found', 'Alps Col', 3]);
-  assert.deepEqual((await call('/api/pool/run', { me: 4, body: body({ points: road(0, -3) }) })).data.stage, { name: 'Alps Col', listed: true, drivers: FOUND_DRIVERS });
+  assert.deepEqual((await call('/api/pool/run', { me: 4, body: body({ points: road(0, -3) }) })).data.stage, { name: 'Alps Col', listed: true, drivers: FOUND_DRIVERS, of: FOUND_DRIVERS });
   const [it] = await items();
-  assert.deepEqual([it.library, it.stages.map((s) => s.stageId), it.page], [false, ids, null], 'its other stages: the ones all of them have');
+  assert.deepEqual([it.library, it.stages.map((s) => s.stageId), it.page, it.subtitle], [false, ids, null, null], 'its other stages: the ones all of them have');
   const place = (await events()).rallies.find((r) => r.name === 'Alps Col');
   assert.deepEqual(place.stages.map((s) => s.track), ['Alps Col']);
   assert.equal(db.prepare("SELECT COUNT(*) AS n FROM pool WHERE track = 'Alps Col'").get().n, 0);

@@ -124,9 +124,18 @@ OPEN = {'neyte': 'Stages by Neyte (overtake.gg).', 'crequy': 'Stage by Seby31 (o
 
 
 def is_open(group):
-    """A set whose stages have their Rally Weekend from our list: OPEN's, and every driver's mod's (drivermods.py: whatever its
-    own tables say, its stages can be raced in rallies; a location with calendars of its own keeps them)."""
-    return group in OPEN or _drivers(group)
+    """A set whose stages have their Rally Weekend from our list: OPEN's, every driver's mod's (drivermods.py: whatever its
+    own tables say, its stages can be raced in rallies; a location with calendars of its own keeps them), and since 26 Dec 2026
+    any set the app doesn't know, whoever put it in: by hand, or ACR Launcher, from its library or not, and the stages only its merged
+    tables list (LAUNCHER_SET). Its stages can be in the pool like the others (server src/poolmods.js), and most of these mods
+    are Free Practice only."""
+    return group in OPEN or _drivers(group) or _anyones(group)
+
+
+def _anyones(group):
+    """A set nobody here knows (group_of), or ACR Launcher's: not ACR Remixer's, whose stages are the game's own."""
+    g = str(group or '')
+    return g == LAUNCHER_SET or g.startswith('other:') and not REMIXER.match(g[len('other:'):])
 
 
 def _drivers(group):
@@ -531,7 +540,7 @@ def wanted(game, found=None):
     found = carriers(game) if found is None else found
     mine = _listed(found)
     return len(sets(game, mine)) >= 2 or any(REMIXER.match(os.path.basename(s)) for s, _t in mine) or \
-        any(is_open(group_of(s)) for s, _t in found) or bool(own_db(game)) or bool(_launcher_tables(game)) or \
+        _opens(game, found) or bool(own_db(game)) or bool(_launcher_tables(game)) or \
         remixer_above(found) and any(in_subfolder(game, s) for s, _t in mine)
 
 
@@ -539,7 +548,46 @@ def open_present(game, found=None):
     """An OPEN set is in the game: its stages are in the game's Rally Weekend only through our list, whatever the
     game's build (needed is False on a build the list can't be made for)."""
     found = carriers(game) if found is None else found
-    return any(is_open(group_of(s)) for s, _t in found) or bool(own_db(game))
+    return _opens(game, found) or bool(own_db(game)) or bool(_launcher_tables(game)) and brings(game)
+
+
+def _opens(game, found):
+    """One of the sets found is open (is_open). One nobody here knows: only when it lists stages and there is a new stage in the
+    game (brings): a mod that only shows the game's own in another way keeps its own list, as before."""
+    known = [(group_of(s), t) for s, t in found]
+    return any(is_open(g) and not _anyones(g) for g, _t in known) or \
+        any(_anyones(g) and any(x in LISTING for x in t) for g, t in known) and brings(game)
+
+
+_stages = {}                                     # brings(): {container's index: (its size and time, whether it has a new stage)}
+
+
+def brings(game):
+    """A stage nobody here knows is in the game: its pace notes in a container of no set of ours, of a stage that isn't the
+    game's own."""
+    from . import acrlauncher, community, rallyweekend, saveslot
+    def new(i):
+        m = saveslot.STAGE_RE.match(i.encode('ascii', 'replace'))
+        return not (m and m.group(1).decode() in rallyweekend.PRESETS)
+    for d in _folders(game):
+        try:
+            names = os.listdir(d)
+        except OSError:
+            continue
+        for n in names:
+            stem, p = n[:-len('.utoc')], os.path.join(d, n)
+            if not n.lower().endswith('.utoc') or _STOCK.match(stem) or acrlauncher.own(n) or stem.lower().startswith(NAME.lower()):
+                continue
+            try:
+                st = os.stat(p)
+            except OSError:
+                continue
+            key = (st.st_size, st.st_mtime_ns)
+            if _stages.get(p, (None,))[0] != key:
+                _stages[p] = (key, _anyones(group_of(p[:-len('.utoc')])) and any(new(i) for i in community.pack_stages(p)))
+            if _stages[p][1]:
+                return True
+    return False
 
 
 def signature(game, found=None):
@@ -569,7 +617,7 @@ def signature(game, found=None):
         whole = sorted(remixed_in_game(game))            # (a remixed stage come or gone: made again)
         if whole:
             parts.append('remixed:' + ','.join(whole))
-    if any(is_open(group_of(s)) for s, _t in found):     # (a list made before OPEN, 14 Dec 2026: made again, with their
+    if open_present(game, found):                        # (a list made before OPEN, 14 Dec 2026: made again, with their
         parts.append('open:1')                           # Rally Weekend)
     return ';'.join(parts)
 
@@ -896,27 +944,35 @@ def open_sets(tracks, brought):
     from . import stagecalendars as sc
     whose = {n: who for who in brought if is_open(who) for n in brought[who]}
     stages, owner = {}, {}
-    for row in _rows(tracks):
-        if row['Name'] not in whose:
+    for at, row in enumerate(_rows(tracks)):
+        who = whose.get(row['Name'])
+        if who is None:
             continue
-        loc = sc._prop(row, 'Location')
-        if loc is None or not sc._ref(loc)[1]:
-            continue
-        ev = sc._prop(row, 'RaceEventTypes')
-        if ev is not None and ev.get('Value'):
-            have = [sc._ref(e)[1] for e in ev['Value']]
-            for t in sc.TYPES:
-                if t not in have:
-                    e = copy.deepcopy(ev['Value'][0])
-                    sc._set_ref(e, t)
-                    ev['Value'].append(e)
-            for i, e in enumerate(ev['Value']):
-                e['Name'] = str(i)
-            sc._name(tracks, *sc.TYPES)
-        place = sc._ref(loc)[1]
-        stages.setdefault(place, []).extend(
-            v for v in (sc._ref(x)[1] for x in (sc._prop(row, 'Variants') or {}).get('Value') or []) if v)
-        owner.setdefault(place, whose[row['Name']])
+        new = copy.deepcopy(row) if _anyones(who) else row
+        try:
+            loc = sc._prop(new, 'Location')
+            if loc is None or not sc._ref(loc)[1]:
+                continue
+            ev = sc._prop(new, 'RaceEventTypes')
+            if ev is not None and ev.get('Value'):
+                have = [sc._ref(e)[1] for e in ev['Value']]
+                for t in sc.TYPES:
+                    if t not in have:
+                        e = copy.deepcopy(ev['Value'][0])
+                        sc._set_ref(e, t)
+                        ev['Value'].append(e)
+                for i, e in enumerate(ev['Value']):
+                    e['Name'] = str(i)
+                sc._name(tracks, *sc.TYPES)
+            place = sc._ref(loc)[1]
+            ids = [v for v in (sc._ref(x)[1] for x in (sc._prop(new, 'Variants') or {}).get('Value') or []) if v]
+        except (TypeError, KeyError, AttributeError, IndexError, StopIteration):
+            if not _anyones(who):
+                raise
+            continue                                     # (a mod nobody here has seen, written another way: in the list as it is)
+        _rows(tracks)[at] = new
+        stages.setdefault(place, []).extend(ids)
+        owner.setdefault(place, who)
     return stages, owner
 
 
@@ -952,11 +1008,15 @@ def open_calendars(calendars, stages, owner=None, places=None):
         if not own:
             while any(r['Name'] == '%sWeekend%s' % (key, n) for r in rows for n, _d in sc.LENGTHS):
                 key += 'X'                               # (another location's calendars have its letters)
+            before = list(rows)
             try:
                 sc.add_calendars(calendars, {place: variants}, {place: names.get(place) or place}, {place: key},
                                  text=open_text((owner or {}).get(place), sc.TEXT))
             except sc.CalendarError as e:
-                raise ListError('build', str(e))
+                if not _anyones((owner or {}).get(place)):
+                    raise ListError('build', str(e))
+                rows[:] = before                         # (a mod nobody here has seen: the others go on without it)
+                continue
         if re.fullmatch(r'[A-Za-z]+', key):
             out.update({v: key for v in variants})
     return out
@@ -1227,11 +1287,14 @@ def build(game, tool=None, run=None, tell=None):
             if base is None:
                 raise ListError('build', "the game's %s isn't where it should be" % table.rsplit('/', 1)[-1])
             theirs = [(who, remixer_rows(j, base, whole) if remixer else j) for who, j, remixer in theirs]
+            stock = {r['Name'] for r in _rows(base)}
             merged, brought, _clash = merge(base, theirs, converted)
             for who, names in brought.items():
                 counts[who] = counts.get(who, 0) + len(names)
             if table == TRACKS:
-                _open(opened, owner, open_sets(merged, brought))
+                # (what a mod nobody knows changes of the game's own places isn't its to open)
+                _open(opened, owner, open_sets(merged, {who: [n for n in names if not (_anyones(who) and n in stock)]
+                                                        for who, names in brought.items()}))
                 tracks = (_rows(merged), brought)
             elif table.endswith('/DT_TracksVariants'):
                 variants = {r['Name'] for r in _rows(merged)}

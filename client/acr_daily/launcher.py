@@ -1,6 +1,7 @@
 """The launcher (0.2): with ACR DAILY inside the game (ingameapp.py), the app's window is only a small one: a picture of
 today's rally, who you are (or SIGN IN WITH STEAM), PLAY, WHAT'S NEW and an update when there is one (its settings are in the game's SETTINGS).
 DOWNLOADS: the download manager (downloads.py), in the place of COMMUNITY and LICENCES (the user, 16 Dec 2026).
+ACR LAUNCHER: that program opened, whose mods are in this app's pool too (acrlauncher.py).
 PLAY starts the game (or brings it to the front); ACR DAILY is then a tile on the game's MULTIPLAYER page, where all
 the rest is (the user, 21 Nov 2026: "minimalistic: sign in, what's new and play, and some small settings").
 
@@ -212,8 +213,13 @@ class Launcher:
             tk.Label(line, text=str(k), bg=ACC, fg=WHITE, font=(cond, 10), width=2).pack(side='left')
             tk.Label(line, text=words, bg=BG, fg=SOFT, font=(font, 10), anchor='w').pack(side='left', padx=(8, 0))
 
-        # an update, when there is one: a line of its own (beside the buttons below it has no room in every language)
-        self.upd = self._button(body, '', self.update, primary=True)
+        # an update, when there is one, and ACR LAUNCHER (the user, 26 Dec 2026: "in the app, not in game, design a button to open ACR
+        # LAUNCHER directly"), one line for the two: 680 px have no room for a line each
+        doors = tk.Frame(body, bg=BG)
+        doors.pack(fill='x', pady=(10, 0))
+        self.upd = self._button(doors, '', self.update, primary=True)
+        self.mods = self._mods_card(doors)
+        self.mods.pack(side='right', fill='both', expand=True)
 
         low = tk.Frame(f, bg=BG)
         low.pack(side='bottom', fill='x', padx=28, pady=(0, 18))
@@ -233,6 +239,43 @@ class Launcher:
         from .supporters import SupportBar
         self.bar = SupportBar(f, a, font, cond, is_on=lambda: self.on)
         self.bar.f.pack(side='bottom', fill='x', padx=28, pady=(0, 16))
+
+    def _mods_card(self, parent):
+        """ACR LAUNCHER: that program opened (acrlauncher.py), with what it is to this app in a few words (left out beside an update).
+        Its name is the same in every language; the arrow: it leads out of here."""
+        font, cond = self._fonts()
+        f = tk.Frame(parent, bg=PANEL, highlightthickness=1, highlightbackground=LINE2, cursor='hand2')
+        name = tk.Label(f, text='ACR LAUNCHER', bg=PANEL, fg=WHITE, font=(cond, 11), padx=0, pady=5)
+        name.pack(side='left', padx=(14, 0))
+        arrow = tk.Label(f, text='\u2197', bg=PANEL, fg=FG2, font=(font, 11), padx=0, pady=5)
+        arrow.pack(side='right', padx=(10, 14))
+        said = self.mods_said = tk.Label(f, text=_('Its tracks and cars can be driven here'), bg=PANEL, fg=FG2, font=(font, 10), padx=0, pady=5,
+                                         anchor='w')
+        said.pack(side='left', padx=(12, 0))
+
+        def look(bg, *fgs):
+            f.configure(bg=bg, highlightbackground=ACC if bg == ACC else LINE2)
+            for w, fg in zip((name, arrow, said), fgs):
+                w.configure(bg=bg, fg=fg)
+        # (the pointer over the words inside it is still over it)
+        f.bind('<Enter>', lambda _e: look(ACC, WHITE, WHITE, WHITE))
+        f.bind('<Leave>', lambda e: None if f.winfo_containing(e.x_root, e.y_root) in (f, name, arrow, said) else look(PANEL, WHITE, FG2, FG2))
+        for w in (f, name, arrow, said):
+            w.bind('<Button-1>', lambda _e: self.app.launcher_open())
+        return f
+
+    def _offer(self, version):
+        """UPDATE TO <version> at the left of ACR LAUNCHER, or gone again (None)."""
+        if version:
+            self.upd.configure(text=_('UPDATE TO %s') % version)
+            if not self.upd.winfo_manager():
+                self.mods_said.pack_forget()
+                self.mods.pack_configure(expand=False)
+                self.upd.pack(side='left', fill='both', expand=True, padx=(0, 8))
+        elif self.upd.winfo_manager():
+            self.upd.pack_forget()
+            self.mods.pack_configure(expand=True)
+            self.mods_said.pack(side='left', padx=(12, 0))
 
     def _draw_picture(self):
         """ACR DAILY's banner across the top (the user, 22 Nov 2026: "just put the banner of ACR DAILY, your daily
@@ -301,12 +344,7 @@ class Launcher:
             self.state.configure(text=busy or (_('Sign in to use ACR DAILY in the game.') if not signed else
                                                LINUX_HINT if proton.is_wine() and not running else ''))
         info = getattr(a, 'update_info', None)
-        if info and not busy:
-            self.upd.configure(text=_('UPDATE TO %s') % info.get('version', ''))
-            if not self.upd.winfo_ismapped():
-                self.upd.pack(fill='x', pady=(8, 0))
-        elif self.upd.winfo_ismapped():
-            self.upd.pack_forget()
+        self._offer((info.get('version') or '?') if info and not busy else None)
         live = getattr(a, 'presence_n', 0)
         if live:
             self.live_l.configure(text=_('%d LIVE NOW') % live)

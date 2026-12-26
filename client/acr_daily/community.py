@@ -56,7 +56,7 @@ import urllib.error
 import urllib.request
 import zipfile
 
-from . import USER_AGENT, dlfolder, settings
+from . import USER_AGENT, acrlauncher, dlfolder, settings
 from .i18n import _
 from .saveslot import STEAM_APP
 
@@ -178,6 +178,11 @@ def status(item, man, game, build=None, packs=None, env=None):
       'cantmake'    the tool couldn't convert something in it (env 'failed': stageexport.cant_make_in): left out of
                     INSTALL ALL; its own INSTALL tries again
       'install'     ready to be made
+      one the app doesn't install (`install` 'launcher', server src/poolmods.js):
+      'installed'   in the game, whoever put it there
+      'launcheroff' on this PC, switched off in ACR Launcher (acrlauncher.py)
+      'launcher'    in ACR Launcher's mod library: that installs it
+      'maker'       only its maker has it (their page, when it is known)
     """
     if not game:
         return 'nogame'
@@ -197,6 +202,12 @@ def status(item, man, game, build=None, packs=None, env=None):
         if have is not None:
             return 'update' if man and have and older(have, man['version']) else 'installed'
         return 'ready' if man and manager_exe(man) else 'install'
+    if item.get('install') == 'launcher':
+        if car_in_game(item, game) if item.get('kind') == 'car' else stages_in_game(item, packs):
+            return 'installed'
+        if acrlauncher.switched_off(game, item):
+            return 'launcheroff'
+        return 'launcher' if item.get('library') else 'maker'
     if item.get('install') in ('manager', 'link'):
         if stages_in_game(item, packs):
             have = manager_version(man) if item['install'] == 'manager' else None
@@ -2020,21 +2031,53 @@ def stage_packs(game, ids=()):
         if dirpath[len(paks):].count(os.sep) >= 3:
             dirs[:] = []                                 # (a pack sits in Paks, ~mods or a folder in them)
         for n in names:
-            if not n.lower().endswith('.utoc') or _STOCK.match(n):
+            # (ACR Launcher's own: the pace notes edited there name stages that may not be in the game any more)
+            if not n.lower().endswith('.utoc') or _STOCK.match(n) or acrlauncher.own(n):
                 continue
             p = os.path.join(dirpath, n)
-            try:
-                if os.path.getsize(p) > PACK_MAX:
-                    continue
-                with open(p, 'rb') as f:
-                    data = f.read()
-            except OSError:
-                continue
-            found = {m.group(1).decode() for m in _PACENOTE.finditer(data)}
-            found.update(i for i, b in want if b in data)
+            found = pack_stages(p, want)
             if found:
-                out[os.path.relpath(p, paks)] = sorted(found)
+                out[os.path.relpath(p, paks)] = found
     return out
+
+
+def pack_of(game, stage_id=None, car_id=None):
+    """The container in the game that a stage or a car of a mod is in: (its name, [the stages' ids in it]), or None. A car's own
+    blueprint is BC_<its id>."""
+    if stage_id:
+        want = _stage_keys(stage_id)
+        for path, ids in stage_packs(game, [stage_id]).items():
+            if any(want & _stage_keys(i) for i in ids):
+                return os.path.splitext(os.path.basename(path))[0], ids
+        return None
+    mark = b'BC_%s.uasset' % str(car_id or '-').encode()
+    for d, _dirs, names in os.walk(os.path.dirname(mods_dir(game)) if game else ''):
+        for n in names:
+            if not n.lower().endswith('.utoc') or _STOCK.match(n) or acrlauncher.own(n):
+                continue
+            try:
+                if os.path.getsize(os.path.join(d, n)) > PACK_MAX:
+                    continue
+                with open(os.path.join(d, n), 'rb') as f:
+                    if mark in f.read():
+                        return os.path.splitext(n)[0], []
+            except OSError:
+                pass
+    return None
+
+
+def pack_stages(utoc, want=()):
+    """The stages a container has, by its index: sorted ids. want: [(id, its bytes)] looked for by name too."""
+    try:
+        if os.path.getsize(utoc) > PACK_MAX:
+            return []
+        with open(utoc, 'rb') as f:
+            data = f.read()
+    except OSError:
+        return []
+    found = {m.group(1).decode() for m in _PACENOTE.finditer(data)}
+    found.update(i for i, b in want if b in data)
+    return sorted(found)
 
 
 # Stages whose package names them otherwise than the game's stage list (read from the packages, 22 Dec 2026): put in by hand,
@@ -2065,18 +2108,21 @@ def car_sets(item):
 
 def car_version(item, game):
     """The version of a car its maker's installer puts in (kind 'car') that is in the game: that of the first of its
-    car_sets with every file in the game's Paks, or in Paks\\~mods ('' = in, its version not said), or None: not in.
-    Its installer can take the car out again (and put it back), so this is looked at each time."""
+    car_sets with every file in the game's Paks, in Paks\\~mods or in one folder of ~mods ('' = in, its version not said), or None:
+    not in. Its installer can take the car out again (and put it back), so this is looked at each time."""
     sets = car_sets(item)
     if not game or not sets:
         return None
-    have = set()
+    have, folders = set(), []
     for folder in (os.path.dirname(mods_dir(game)), mods_dir(game)):
         try:
             have.update(n.lower() for n in os.listdir(folder))
         except OSError:
             pass
-    return next((version for version, names in sets if all(n in have for n in names)), None)
+    # (ACR Launcher keeps each mod in a folder of its own: ~mods\\Cars\\<mod>)
+    for d, _dirs, names in os.walk(mods_dir(game)):
+        folders.append({n.lower() for n in names})
+    return next((version for version, names in sets if any(all(n in f for n in names) for f in [have] + folders)), None)
 
 
 def car_in_game(item, game):

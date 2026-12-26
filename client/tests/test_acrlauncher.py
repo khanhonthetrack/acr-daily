@@ -1,0 +1,328 @@
+"""ACR Launcher beside this app (acrlauncher.py): its program found and opened, or its page; what it put in the game or switched off
+recognised by the game's folder; its library's stages and cars, and the ones only their makers have, in DOWNLOADS and at DRIVE; a clean
+run on a stage or in a car the site doesn't know sent to it with the mod's file. (docs/acr-launcher.md)"""
+import os
+import shutil
+import sys
+import tempfile
+import unittest
+from unittest import mock
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from acr_daily import acrlauncher, app as app_mod, community, communityui, downloads, modhealth, setups, settings, trackfilter  # noqa: E402
+from acr_daily.api import ApiError  # noqa: E402
+
+GET = 'https://github.com/VictorLab75/AssettoCorsaRally-Launcher/releases/latest'
+POLAND = {'id': 'pool-poland', 'kind': 'track', 'name': 'Gmina Mragowo', 'install': 'launcher', 'library': True, 'page': GET, 'group': 'pool-poland',
+          'stages': [{'stageId': 'RallyMikolajkiFullForward', 'name': 'Mikolajki'}], 'paks': ['PolandGminaMragowo_P']}
+FOCUS = {'id': 'pool-focus', 'kind': 'car', 'name': 'Ford Focus WRC 2001', 'install': 'launcher', 'library': True, 'page': GET, 'group': 'pool-focus',
+         'stages': [], 'paks': ['FordFocusWRC01_P'], 'carFiles': ['FordFocusWRC01_P.' + x for x in ('pak', 'ucas', 'utoc')], 'asks': True}
+MEMBERS = {'id': 'pool-x-gravel', 'kind': 'track', 'name': 'Supporters Stage', 'install': 'launcher', 'library': False, 'members': True,
+           'page': 'https://www.patreon.com/amaker', 'group': 'pool-x-gravel', 'stages': [{'stageId': 'SupStageFullForward', 'name': 'S'}], 'paks': ['Sup_P']}
+
+
+class Folder(unittest.TestCase):
+    """A game's folder, with what ACR Launcher sorts into ~mods and what it switched off."""
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.game = os.path.join(self.tmp, 'ACR')
+        self.mods = community.mods_dir(self.game)
+        os.makedirs(self.mods)
+        for p in (mock.patch.object(settings, 'DIR', os.path.join(self.tmp, 'app')), mock.patch.dict(acrlauncher._kept, clear=True)):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def put(self, folder, stem, index=b'x'):
+        os.makedirs(folder, exist_ok=True)
+        for x in ('utoc', 'ucas', 'pak'):
+            with open(os.path.join(folder, stem + '.' + x), 'wb') as f:
+                f.write(index if x == 'utoc' else b'x')
+
+    def status(self, it):
+        return community.status(it, None, self.game, '1', community.stage_packs(self.game))
+
+
+class Game(Folder):
+    def test_a_stage_it_put_in_and_one_switched_off(self):
+        self.assertEqual(self.status(POLAND), 'launcher')
+        at = os.path.join(self.mods, 'Stages', 'Poland')
+        self.put(at, 'PolandGminaMragowo_P', b'..DT_PacenoteRallyMikolajkiFullForward\0')
+        self.assertEqual(self.status(POLAND), 'installed')
+        off = os.path.join(self.game, 'ACR-Disabled-Mods', 'Stages', 'Poland')
+        shutil.move(at, off)
+        self.assertEqual(self.status(POLAND), 'launcheroff')
+        shutil.rmtree(off)
+        self.assertEqual(self.status(POLAND), 'launcher')
+
+    def test_a_car_in_a_folder_of_its_own(self):
+        self.assertEqual(self.status(FOCUS), 'launcher')
+        at = os.path.join(self.mods, 'Cars', 'Ford Focus RS WRC 01')
+        self.put(at, 'FordFocusWRC01_P')
+        self.assertEqual(self.status(FOCUS), 'installed')
+        os.remove(os.path.join(at, 'FordFocusWRC01_P.ucas'))                     # (half of it is no car)
+        self.assertEqual(self.status(FOCUS), 'launcher')
+        self.put(os.path.join(self.game, 'ACR-Disabled-Mods', 'Cars', 'Focus'), 'FordFocusWRC01_P')
+        self.assertEqual(self.status(FOCUS), 'launcheroff')
+
+    def test_a_stage_only_its_notes_were_edited_of_is_not_in_the_game(self):
+        # (its pace note editor keeps the notes of every stage edited in one container, the stages gone or not)
+        self.put(os.path.join(self.mods, 'AcrLauncher Pacenotes'), 'AcrLauncherPacenotes_9_P', b'DT_PacenoteRallyMikolajkiFullForward\0')
+        self.assertEqual(community.stage_packs(self.game, ['RallyMikolajkiFullForward']), {})
+        self.assertEqual(self.status(POLAND), 'launcher')
+        self.assertEqual(self.status(MEMBERS), 'maker')
+
+    def test_which_file_a_stage_or_a_car_is_in(self):
+        self.put(os.path.join(self.mods, 'Stages', 'X'), 'SomeStages_P', b'DT_PacenoteSomeStageForward\0DT_PacenoteOtherFullForward\0')
+        self.put(os.path.join(self.mods, 'Cars', 'Y'), 'SomeCar_P', b'..BC_SomeCar.uasset..')
+        self.put(os.path.join(self.mods, 'AcrLauncher Mod Fixes'), 'AcrLauncherFix-SomeCar_9_P', b'..BC_SomeCar.uasset..')
+        self.assertEqual(community.pack_of(self.game, stage_id='SomeStageFullForward'), ('SomeStages_P', ['OtherFullForward', 'SomeStageForward']))
+        self.assertEqual(community.pack_of(self.game, car_id='SomeCar'), ('SomeCar_P', []))
+        self.assertIsNone(community.pack_of(self.game, stage_id='GoneFullForward'))
+        self.assertIsNone(community.pack_of(self.game, car_id='SomeCarToo'))
+
+    def test_my_mods_has_those_in_folders_but_none_twice(self):
+        self.put(os.path.join(self.mods, 'Stages', 'Hill'), 'Hill_P')
+        self.put(os.path.join(self.mods, 'Stages', 'Poland'), 'PolandGminaMragowo_P')
+        self.put(os.path.join(self.mods, 'Cars', 'Focus'), 'FordFocusWRC01_P')
+        self.put(os.path.join(self.mods, 'AcrLauncher Merged Tables'), 'zz_AcrLauncherTables_998_P')
+        self.put(os.path.join(self.mods, 'AcrLauncher Mod Fixes'), 'AcrLauncherFix-Hill_9_P')
+        self.assertEqual([s for _d, s in modhealth.containers(self.game, [POLAND, FOCUS])], ['Hill_P'])
+
+
+class Opened(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        for p in (mock.patch.dict(os.environ, {'LOCALAPPDATA': self.tmp, 'APPDATA': self.tmp}), mock.patch.object(acrlauncher, '_said', return_value=[])):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def exe(self, *folder):
+        p = os.path.join(self.tmp, *folder, 'AcrLauncher.exe')
+        os.makedirs(os.path.dirname(p))
+        open(p, 'wb').close()
+        return p
+
+    def test_where_its_setup_puts_it_or_says_it_is(self):
+        self.assertIsNone(acrlauncher.path())
+        p = self.exe('Programs', 'ACR Launcher')
+        self.assertEqual(acrlauncher.path(), p)
+        q = self.exe('D', 'Games')
+        acrlauncher._said.return_value = [os.path.join(self.tmp, 'gone', 'AcrLauncher.exe'), os.path.join(self.tmp, 'other.exe'), q]
+        self.assertEqual(acrlauncher.path(), q)
+
+    def test_started_by_itself_or_its_page(self):
+        with mock.patch.object(acrlauncher.webbrowser, 'open') as web, mock.patch.object(acrlauncher.subprocess, 'Popen') as run:
+            self.assertEqual(acrlauncher.open_it(), 'page')
+            web.assert_called_once_with(GET)
+            p = self.exe('Programs', 'ACR Launcher')
+            self.assertEqual(acrlauncher.open_it(), 'open')
+            self.assertEqual((run.call_args.args[0], run.call_args.kwargs['cwd']), ([p], os.path.dirname(p)))
+            run.side_effect = OSError
+            self.assertEqual(acrlauncher.open_it(), 'page')
+
+
+class Shown(Folder):
+    """What DOWNLOADS and DRIVE say and do."""
+
+    def setUp(self):
+        super().setUp()
+        a = self.a = communityui.CommunityUI()
+        a.root = mock.Mock()
+        a.community_data = {'categories': [{'id': 'tracks', 'items': [POLAND, MEMBERS]}, {'id': 'cars', 'items': [FOCUS]}]}
+        a._community_man, a._community_busy, a._community_game, a._community_build = {}, {}, self.game, '1'
+        a._community_packs, a._community_list = {}, True
+        a.ingame_app, a.refresh_community, a.s = None, mock.Mock(), {}
+        a.downloads = self.d = downloads.Downloads(a)
+        self.d.mods = mock.Mock(health={})
+        for name, p in (('path', mock.patch.object(acrlauncher, 'path', return_value='C:\\L\\AcrLauncher.exe')),
+                        ('open', mock.patch.object(acrlauncher, 'open_it')), ('web', mock.patch.object(communityui.webbrowser, 'open')),
+                        ('ask', mock.patch.object(communityui.messagebox, 'askyesno', return_value=True)),
+                        ('info', mock.patch.object(communityui.messagebox, 'showinfo'))):
+            setattr(self, name, p.start())
+            self.addCleanup(p.stop)
+
+    def row(self, it):
+        self.a._community_packs = community.stage_packs(self.game)
+        s = self.d.status(('item', it['id']))
+        return s['state'], s['button'], s['remove']
+
+    def test_its_row_opens_acr_launcher_and_never_takes_it_out(self):
+        self.assertEqual(self.row(POLAND), ('none', 'ACR LAUNCHER', False))
+        self.d.press(('item', 'pool-poland'))
+        self.open.assert_called_once_with()
+        self.assertEqual(self.d.queue, [])
+        self.put(os.path.join(self.mods, 'Stages'), 'PolandGminaMragowo_P', b'DT_PacenoteRallyMikolajkiFullForward\0')
+        with mock.patch.object(communityui.rallyweekend, 'location_preset', return_value='PolandWeekendShort'):
+            self.assertEqual(self.row(POLAND), ('ready', 'MANAGE', False))
+        self.put(os.path.join(self.mods, 'Cars', 'Focus'), 'FordFocusWRC01_P')
+        self.assertEqual(self.row(FOCUS), ('ready', 'MANAGE', False))
+
+    def test_a_makers_own_opens_their_page_and_says_whose_it_is(self):
+        self.assertEqual(self.row(MEMBERS), ('none', 'OPEN PAGE', False))
+        self.assertEqual(self.d.status(('item', MEMBERS['id']))['words'], 'For its maker’s supporters')
+        self.d.press(('item', MEMBERS['id']))
+        self.web.assert_called_once_with('https://www.patreon.com/amaker')
+        self.open.assert_not_called()
+        self.assertIsNone(communityui.launcher_button(dict(MEMBERS, page=None), 'maker'))
+        self.assertIn('only to their supporters', self.a._launcher_words(MEMBERS, 'maker')[0])
+
+    def test_not_on_this_pc_its_page_is_offered(self):
+        self.path.return_value = None
+        self.ask.return_value = False
+        self.a.launcher_open()
+        self.open.assert_not_called()
+        self.ask.return_value = True
+        self.a.launcher_open()
+        self.open.assert_called_once_with()
+        self.assertIn("isn't on this PC", self.a._launcher_words(POLAND, 'launcher')[0])
+
+    def test_drive_without_it_says_who_has_it(self):
+        ch = {'requires': 'pool-poland', 'stageId': 'RallyMikolajkiFullForward'}
+        self.assertTrue(self.a.community_missing(ch, 'SS1'))
+        self.assertIn('ACR Launcher installs it', self.ask.call_args.args[1])
+        self.open.assert_called_once_with()
+        self.put(os.path.join(self.game, 'ACR-Disabled-Mods', 'Stages'), 'PolandGminaMragowo_P', b'DT_PacenoteRallyMikolajkiFullForward\0')
+        self.assertTrue(self.a.community_missing(ch, 'SS1'))
+        self.assertIn('switched off in ACR Launcher', self.ask.call_args.args[1])
+        self.assertTrue(self.a.community_missing({'requires': MEMBERS['id'], 'stageId': 'SupStageFullForward'}, 'SS2'))
+        self.assertIn('only to their supporters', self.ask.call_args.args[1])
+        self.web.assert_called_once_with('https://www.patreon.com/amaker')
+        # a car: its files say it is there
+        car = {'requires': 'pool-focus', 'telemetry': 'Ford Focus'}
+        self.assertTrue(self.a.community_missing(car, 'SS1'))
+        self.put(os.path.join(self.mods, 'Cars', 'Focus'), 'FordFocusWRC01_P')
+        self.assertFalse(self.a.community_missing(car, 'SS1'))
+
+    def test_in_the_game_but_not_in_its_rallies_yet(self):
+        self.put(os.path.join(self.mods, 'Stages'), 'PolandGminaMragowo_P', b'DT_PacenoteRallyMikolajkiFullForward\0')
+        self.a._community_packs = community.stage_packs(self.game)
+        self.assertIn('start the game from ACR Launcher once', self.a._list_missing(POLAND))     # (our list is right, and hasn't it)
+        self.a._community_list = False
+        self.assertEqual(self.a._list_missing(POLAND), '')                                       # (our list is to be made)
+        self.a._lists_left_kept = {'other:polandgminamragowo_p': 'why'}
+        self.assertIn('needs an update from its author', self.a._list_missing(POLAND))
+
+    def test_filters(self):
+        self.assertEqual([list(trackfilter.values({}, 'here', s)) for s in ('installed', 'launcher', 'launcheroff', 'maker')], [['yes'], ['no'], ['no'], ['no']])
+
+    def test_mods_changed_meanwhile_are_seen_as_the_window_comes_back(self):
+        a, seen = self.a, []
+        a._set_community = lambda *x: seen.append(x)
+        with mock.patch.object(communityui.threading, 'Thread', lambda target, daemon: mock.Mock(start=target)), \
+                mock.patch('acr_daily.app.ui', side_effect=lambda w, fn, *x: fn(*x)):
+            a._mods_stamp = acrlauncher.stamp(self.game)
+            a._mods_changed()
+            self.assertEqual(seen, [])
+            self.put(os.path.join(self.mods, 'Stages'), 'PolandGminaMragowo_P', b'DT_PacenoteRallyMikolajkiFullForward\0')
+            a._mods_changed()
+            self.assertEqual(seen, [], 'at most every 3 s')
+            a._mods_seen_at = -1e9
+            a._community_busy = {'x': 'Downloading'}
+            a._mods_changed()
+            self.assertEqual(seen, [], 'not while something goes in here')
+            a._community_busy = {}
+            a._mods_changed()
+        self.assertEqual(len(seen), 1)
+        self.assertEqual(list(seen[0][6].values()), [['RallyMikolajkiFullForward']])
+
+
+class Runs(Folder):
+    """App._contribute: what the site has never heard of."""
+    REC = {'track': 'Poland Mikolajki', 'car': 'Lancia 037', 'clockMs': 300000, 'length': 9000, 'points': [[0, 0], [5, 0]]}
+
+    def setUp(self):
+        super().setUp()
+        a = self.a = app_mod.App.__new__(app_mod.App)
+        a.s, a.api, a.root, a.sub_l = {'token': 't'}, mock.Mock(configured=True), mock.Mock(), mock.Mock()
+        a.known_routes, a.dailies, a._community_game, a.community_data = set(), {}, self.game, {'categories': []}
+        self.save = ('SomeStageFullForward', 'LanciaRally037Evo2')
+        for p in (mock.patch.object(app_mod.saveslot, 'read_save_idle'),
+                  mock.patch.object(app_mod.saveslot, 'read_setup', lambda _b: {'stage': (0, self.save[0].encode()), 'car': (0, self.save[1].encode())}),
+                  mock.patch.object(app_mod, 'ui', lambda _r, fn, kw: fn(**kw)), mock.patch.object(app_mod, 'MOD_SAVE_S', 0),
+                  mock.patch.object(app_mod.threading, 'Thread', lambda target, daemon: mock.Mock(start=target))):
+            p.start()
+            self.addCleanup(p.stop)
+        self.put(os.path.join(self.mods, 'Stages', 'X'), 'SomeStages_P', b'DT_PacenoteSomeStageForward\0DT_PacenoteOtherForward\0')
+
+    def said(self):
+        return self.a.sub_l.configure.call_args.kwargs['text'] if self.a.sub_l.configure.called else ''
+
+    def test_a_stage_nobody_knows(self):
+        a = self.a
+        a.api.contribute_route.side_effect = ApiError('route refused: not a stage of the game', 422)
+        a.api.pool_run.return_value = {'added': True, 'stage': {'name': 'Poland Mikolajki', 'listed': False, 'drivers': 1, 'of': 3}}
+        a._contribute(self.REC)
+        a.api.pool_run.assert_called_once_with({'track': 'Poland Mikolajki', 'car': 'Lancia 037', 'clockMs': 300000, 'points': [[0, 0], [5, 0]],
+                                                'stageId': 'SomeStageFullForward', 'pak': 'SomeStages_P', 'ids': ['OtherForward', 'SomeStageForward']})
+        self.assertIn('once 3 drivers have driven it clean (1 so far)', self.said())
+        a._contribute(self.REC)
+        self.assertEqual(a.api.pool_run.call_count, 1, 'once a stage a session')
+
+    def test_a_stage_the_site_knows_or_a_run_it_does_not_take(self):
+        a = self.a
+        a.api.contribute_route.return_value = {'added': True, 'track': 'Poland Mikolajki', 'length': 9450, 'pool': 'mods'}
+        a._contribute(self.REC)
+        self.assertEqual(self.said(), 'New stage recorded: Poland Mikolajki (9.4 km). Rallies can be made on it now.')
+        a.known_routes = set()
+        a.api.contribute_route.side_effect = ApiError('server not reachable', unreachable=True)
+        a._contribute(self.REC)
+        a.api.pool_run.assert_not_called()
+        a.known_routes, self.save = set(), ('GoneStageFullForward', 'LanciaRally037Evo2')        # (in no mod's file: nothing to say of it)
+        a.api.contribute_route.side_effect = ApiError('route refused: average speed not plausible', 422)
+        a._contribute(self.REC)
+        a.api.pool_run.assert_not_called()
+        self.assertIn('average speed not plausible', self.said())
+
+    def test_a_car_nobody_knows_once(self):
+        a, rec = self.a, dict(self.REC, track='Hafren North', car='Ford Focus RS WRC 01')
+        a.known_routes, self.save = {app_mod.norm('Hafren North')}, ('WelesS3HafrenNorthFullForward', 'FordFocusWRC01')
+        self.put(os.path.join(self.mods, 'Cars', 'Focus'), 'FordFocusWRC01_P', b'..BC_FordFocusWRC01.uasset')
+        a.api.pool_run.side_effect = ApiError('server not reachable', unreachable=True)
+        a._contribute(rec)                                                       # (not sent: the next run in it)
+        a.api.pool_run.side_effect = None
+        a.api.pool_run.return_value = {'added': True, 'car': {'name': 'Ford Focus RS WRC 01', 'listed': True}}
+        a._contribute(rec)
+        body = a.api.pool_run.call_args.args[0]
+        self.assertEqual({k: body.get(k) for k in ('carId', 'carPak', 'stageId', 'pak')}, {'carId': 'FordFocusWRC01', 'carPak': 'FordFocusWRC01_P', 'stageId': None, 'pak': None})
+        self.assertEqual(self.said(), 'Ford Focus RS WRC 01 is in the pool now: rallies can be driven in it.')
+        a._contribute(rec)
+        self.assertEqual(a.api.pool_run.call_count, 2)
+        a.api.contribute_route.assert_not_called()
+
+    def test_a_car_of_the_pool_that_keeps_one_of_the_games_names(self):
+        a, rec = self.a, dict(self.REC, track='Hafren North')
+        a.known_routes, self.save = {app_mod.norm('Hafren North')}, ('WelesS3HafrenNorthFullForward', 'FordFocusWRC01')
+        a._contribute(rec)
+        a.api.pool_run.assert_not_called()                                       # (one of the game's own: nothing to look at)
+        a.community_data = {'categories': [{'id': 'cars', 'items': [FOCUS]}]}
+        self.put(os.path.join(self.mods, 'Cars', 'Focus'), 'FordFocusWRC01_P', b'..BC_FordFocusWRC01.uasset')
+        a.api.pool_run.return_value = {'added': True, 'car': {'name': 'Lancia 037', 'listed': False}}
+        a._contribute(rec)
+        self.assertEqual(a.api.pool_run.call_args.args[0]['carId'], 'FordFocusWRC01')
+
+
+class Setups(unittest.TestCase):
+    DOC = {'Format': 'acr-launcher-setup', 'FormatVersion': 1, 'Setup': {'Car': 'SkodaFabiaRSRally2', 'Name': 'Fabia gravel', 'Author': 'Someone', 'Ticks': 1,
+           'GameVersion': '0.7', 'Track': 'WelesS4HafrenSouthFullForward', 'Surfaces': ['Gravel'], 'Weathers': [], 'Tags': [],
+           'Values': [{'Key': 'Wheels.FrontLeft.Camber', 'Value': '-3.300000'}, {'Key': 'Brakes.Discs', 'Value': '(Discs:Row)'}]}}
+
+    def test_acr_launchers_file(self):
+        s = setups.from_file_data(self.DOC)
+        self.assertEqual((s['car'], s['track'], s['surface'], s['title'], s['author']),
+                         ('SkodaFabiaRSRally2', 'WelesS4HafrenSouthFullForward', 'Gravel', 'Fabia gravel', 'Someone'))
+        self.assertEqual(s['setup'], {'by': {'Wheels.FrontLeft.Camber': '-3.300000', 'Brakes.Discs': '(Discs:Row)'}})
+        self.assertEqual(setups.from_file_data(setups.file_data(s))['setup'], s['setup'])
+
+    def test_one_that_is_not_whole(self):
+        for bad in ({'FormatVersion': 2}, {'Setup': None}, {'Setup': dict(self.DOC['Setup'], Values=[])}, {'Setup': dict(self.DOC['Setup'], Car='')},
+                    {'Setup': dict(self.DOC['Setup'], Values=[{'Key': None, 'Value': '1'}])}, {'Setup': dict(self.DOC['Setup'], Values=[{'Key': 'a', 'Value': {}}])}):
+            with self.assertRaises(setups.SetupError):
+                setups.from_file_data(dict(self.DOC, **bad))
+
+
+if __name__ == '__main__':
+    unittest.main()

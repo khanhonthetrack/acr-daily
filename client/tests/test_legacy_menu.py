@@ -62,11 +62,10 @@ class LegacyMenu(Community):
 
     def test_the_launcher_still_fits_its_window(self):
         """LEGACY MENU beside the steps, no line more: all of it still in 520 x 680, an update's button shown too (a line
-        of its own made it 719 px)."""
+        of its own made it 719 px), beside ACR LAUNCHER."""
         L = self.L
         L.show()
-        L.upd.configure(text='UPDATE TO 0.2.20')
-        L.upd.pack(fill='x', pady=(12, 0))
+        L._offer('0.2.20')
         self.root.update_idletasks()
         k = self.root.winfo_fpixels('1i') / 96
         self.assertLessEqual(L.f.winfo_reqheight(), round(self.launcher.SIZE[1] * k))
@@ -90,6 +89,24 @@ class LegacyMenu(Community):
             step = max(text.measure(d.get(x) or x) for x in steps) + cond.measure('00') + 8 * k + 8 * k
             button = cond.measure(d.get('LEGACY MENU') or 'LEGACY MENU') + 2 * (14 * k + 1) + 12 * k
             self.assertLessEqual(step + button, room, code)
+            # ACR LAUNCHER with its words under them; beside an update, without
+            name = tkfont.Font(root=self.root, family=app_mod.FONT_C, size=11).measure
+            card = name('ACR LAUNCHER') + tkfont.Font(root=self.root, family=app_mod.FONT, size=11).measure('\u2197') + (14 + 10 + 14 + 2) * k
+            self.assertLessEqual(card + 12 * k + text.measure(d.get('Its tracks and cars can be driven here') or 'Its tracks and cars can be driven here'), room, code)
+            self.assertLessEqual(card + 8 * k + name((d.get('UPDATE TO %s') or 'UPDATE TO %s') % '0.2.34') + 28 * k, room, code)
+
+    def test_acr_launcher_is_opened_from_its_card(self):
+        L, seen = self.L, []
+        self.a.launcher_open = lambda it=None: seen.append(it)
+        L.show()
+        self.assertIn('ACR LAUNCHER', texts(L.f))
+        self.root.update_idletasks()
+        for w in (L.mods, *L.mods.winfo_children()):                 # (its words are the button too)
+            self.assertTrue(w.bind('<Button-1>'))
+        L._offer('0.2.34')
+        self.assertEqual((L.mods_said.winfo_manager(), L.upd.winfo_manager()), ('', 'pack'))
+        L._offer(None)
+        self.assertEqual((L.mods_said.winfo_manager(), L.upd.winfo_manager()), ('pack', ''))
 
 
 if __name__ == '__main__':

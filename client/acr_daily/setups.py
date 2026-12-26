@@ -7,6 +7,9 @@ public ones listed, private ones by their code), and as a file to send to someon
     {"format": "acrsetup", "v": 1, "code"?, "car": <game car id>, "track"?: <game stage id>, "surface"?,
      "title", "notes", "author"?, "setup": {"id"?, "by": {...}}}
 
+ACR Launcher shares setups in files with the same ending and another format in them (`acr-launcher-setup`): read here too
+(from_launcher). Ours it doesn't know.
+
 A setup picked (USE) for a car (and a stage: else for any stage) is kept here, picks.json, and goes on the car when DRIVE
 sets up a daily or an event in the running game (ingamedrive.setup_of: carSetup; drive.lua setup_preload)."""
 import json
@@ -45,8 +48,22 @@ def clean_setup(d):
     return out
 
 
+def from_launcher(doc):
+    """What ACR Launcher's setup file says ({"Format": "acr-launcher-setup", "FormatVersion": 1, "Setup": {"Car", "Name", "Author", "Track",
+    "Surfaces", "Values": [{"Key", "Value"}]}}), as a file of ours has it. The settings go by the game's own paths in both."""
+    s = doc.get('Setup')
+    if doc.get('FormatVersion') != 1 or not isinstance(s, dict) or not isinstance(s.get('Values'), list):
+        raise SetupError('a setup of a newer ACR Launcher')
+    on = [x for x in s.get('Surfaces') or [] if x in ('Gravel', 'Tarmac', 'Snow')] if isinstance(s.get('Surfaces'), list) else []
+    return {'format': 'acrsetup', 'car': s.get('Car'), 'track': s.get('Track'), 'surface': on[0] if len(on) == 1 else None,
+            'title': s.get('Name'), 'author': s['Author'][:40] if isinstance(s.get('Author'), str) and s['Author'] else None,
+            'setup': {'by': {v.get('Key'): v.get('Value') for v in s['Values'] if isinstance(v, dict)}}}
+
+
 def from_file_data(doc):
     """A .acrsetup file's JSON -> {car, track, surface, title, notes, author, code, setup}. Raises SetupError."""
+    if isinstance(doc, dict) and doc.get('Format') == 'acr-launcher-setup':
+        doc = from_launcher(doc)
     if not isinstance(doc, dict) or doc.get('format') != 'acrsetup':
         raise SetupError('not an ACR DAILY setup file')
     car = doc.get('car')

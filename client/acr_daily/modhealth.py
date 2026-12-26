@@ -3,7 +3,7 @@ tracks and cars the app put in (item), and on every other mod in the game's fold
 Only looks: nothing is changed here. Read in a thread (Mods, modsui.py): an index of a big stage is a few MB."""
 import os
 
-from . import carlist, community, settings, stagelist, stageswitch
+from . import acrlauncher, carlist, community, settings, stagelist, stageswitch
 from .i18n import _
 
 GOOD, WARN, BAD = 'good', 'warn', 'bad'
@@ -67,17 +67,19 @@ def _is_ours(stem, ours):
 
 
 def containers(game, items=()):
-    """The other mods' containers (not the catalogue's cars, items' carFiles and carSets: they have their row in CARS): {(folder, name without extension): {extension: its size}}, a parked one's as it is."""
-    ours, out = _ours(game, {x.get('id') for x in items}) | {n.rsplit('.', 1)[0] for x in items for _, names in community.car_sets(x) for n in names}, {}
-    paks = os.path.dirname(community.mods_dir(game))
-    for d in (paks, community.mods_dir(game)):
+    """The other mods' containers, in Paks, ~mods and its folders (ACR Launcher sorts them into some): {(folder, name without extension):
+    {extension: its size}}, a parked one's as it is. Not the catalogue's cars (items' carFiles and carSets) and what is in its pool from
+    elsewhere (`paks`): they have their row in TRACKS and CARS; nor ACR Launcher's own (acrlauncher.own)."""
+    ours, out = _ours(game, {x.get('id') for x in items}) | {n.rsplit('.', 1)[0] for x in items for _, names in community.car_sets(x) for n in names} | {
+        str(p).lower() for x in items if x.get('install') == 'launcher' for p in x.get('paks') or ()}, {}
+    for d in stagelist._folders(game):
         try:
             names = os.listdir(d)
         except OSError:
             continue
         for n in names:
             stem, dot, ext = n.rpartition('.')
-            if not dot or ext.lower() not in EXTS or stagelist._STOCK.match(stem) or _is_ours(stem, ours):
+            if not dot or ext.lower() not in EXTS or stagelist._STOCK.match(stem) or _is_ours(stem, ours) or acrlauncher.own(n):
                 continue
             size = _size(os.path.join(d, n))
             if size is not None:
@@ -134,7 +136,7 @@ def others(game, notes=None, items=()):
     for ident, r in here.items():
         for n in r.get('files') or ():
             owner[n.rsplit('.', 1)[0].lower()] = (ident, r)
-    rows, holds = {}, {}
+    rows, holds, cars = {}, {}, {}
     for (d, stem), have in sorted(found.items(), key=lambda x: x[0][1].lower()):
         ident, r = owner.get(stem.lower(), (None, None))
         key = 'added:' + ident if ident else 'file:' + stem.lower()
@@ -154,6 +156,7 @@ def others(game, notes=None, items=()):
             x['state'], x['why'] = BAD, bad
         elif 'utoc' in have:
             holds.setdefault(key, set()).update(chunks(utoc) or ())
+            cars.setdefault(key, set()).update(carlist.table_ids(utoc[:-len('.utoc')]))
             group = stagelist.group_of(os.path.join(d, stem))
             if x['state'] == GOOD and notes['gaps'].get(group):
                 x['state'], x['why'] = WARN, _("Some of its stages may not open (%s): they name parts that aren't there.") % ', '.join(
@@ -168,7 +171,7 @@ def others(game, notes=None, items=()):
     ks = sorted(holds)
     for i, a in enumerate(ks):
         for b in ks[i + 1:]:
-            if (holds[a] & holds[b]) - lists:
+            if (holds[a] & holds[b]) - lists - (cars[a] & cars[b]):       # (two cars' tables: put together too, carlist.py)
                 for x, y in ((a, b), (b, a)):
                     if rows[x]['state'] == GOOD:
                         rows[x]['state'], rows[x]['why'] = WARN, _('Changes the same game files as %s: only one of them works.') % rows[y]['name']

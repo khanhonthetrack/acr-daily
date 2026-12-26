@@ -79,14 +79,14 @@ export async function poolRows(env) {
  *  files: carFiles), and opens ACR Launcher for it. library: it is in that one's list; else its maker's page is all there is. */
 export function poolItem(r) {
   const id = poolId(r.ref), lib = r.source === 'acrlauncher', car = r.car, paks = r.paks;
-  const name = lib ? LAUNCHER.name : 'From drivers’ games';
   return {
-    id, kind: r.kind, name: r.title, subtitle: [name, r.location, r.surface && r.surface.toLowerCase()].filter(Boolean).join(' · '),
+    id, kind: r.kind, name: r.title, subtitle: [lib && LAUNCHER.name, r.location, r.surface && r.surface.toLowerCase()].filter(Boolean).join(' · ') || null,
     description: POOL_WORDS[r.access === 'members' ? 'members' : lib ? 'library' : 'found'],
     author: r.author, location: r.location || null, surface: r.surface || null, stages: r.stages, image: null, group: id, minApp: MODS_APP,
     install: 'launcher', library: lib, ...(r.access === 'members' ? { members: true } : {}), version: r.version || null,
     page: lib ? LAUNCHER.get : r.author_url || null, support: r.author_url ? { name: r.author, url: r.author_url } : null, paks,
-    ...(r.kind === 'car' ? { cls: (car && car.cls) || null, carFiles: paks.flatMap((p) => ['pak', 'ucas', 'utoc'].map((x) => `${p}.${x}`)) } : {}),
+    ...(r.kind === 'car' ? { cls: (car && car.cls) || null, carFiles: paks.flatMap((p) => ['pak', 'ucas', 'utoc'].map((x) => `${p}.${x}`)),
+      ...(car && car.telemetry ? {} : { asks: true }) } : {}),                          // (its name in a run isn't known yet: the app sends one)
     mod: { live: r.status === 'listed', place: r.kind === 'track' ? placeOf(r.location || place(r.title)) : null,
       car: r.kind === 'car' && car && car.id && car.telemetry && car.cls ? { name: r.title, id: car.id, cls: car.cls, telemetry: car.telemetry, group: 'Mods',
         aliases: [], requires: id, minApp: MODS_APP, events: r.status === 'listed' } : null },
@@ -285,7 +285,7 @@ async function stageRun(env, me, now, b, track, rows) {
   // its mod: one the library has whose package couldn't be read, or one found before by its container; else a new one
   const row = rows.find((r) => r.kind === 'track' && r.paks.some((p) => low(p) === low(pak))) ||
     { ref: slug(pak), source: 'found', kind: 'track', title: titleOf(pak), author: 'its maker', location: null, surface: null, paks: [pak], stages: [], car: null, held: [], status: 'waiting', created: now };
-  if (row.status === 'hidden' || rows.some((r) => r.ref === row.ref && r !== row)) return { name: track, listed: false, drivers: same.length };
+  if (row.status === 'hidden' || rows.some((r) => r.ref === row.ref && r !== row)) return { name: track, listed: false, drivers: same.length, of: FOUND_DRIVERS };
   const taken = await env.DB.prepare('SELECT stage_id FROM routes WHERE track = ?').bind(track).first();
   const known = row.status === 'listed', words = [row.title, track, ...ids.map(stageName)];
   const enough = (known || same.length >= FOUND_DRIVERS) && !taken && !words.some(badWord);
@@ -295,7 +295,7 @@ async function stageRun(env, me, now, b, track, rows) {
   const to = { ...row, stages: enough || !known ? stages : row.stages, status: enough ? 'listed' : row.status, updated: now };
   await env.DB.batch([putStmt(env, to), ...(enough ? [env.DB.prepare(`INSERT OR IGNORE INTO routes (track, points, length, updated, stage_id, contributed_by)
     SELECT ?1, ?2, ?3, ?4, ?5, ?6 WHERE NOT EXISTS (SELECT 1 FROM routes WHERE lower(stage_id) = lower(?5))`).bind(track, x.points, info.length, now, id, me.steam_id)] : [])]);
-  return { name: track, listed: enough, drivers: same.length };
+  return { name: track, listed: enough, drivers: same.length, of: FOUND_DRIVERS };
 }
 
 /** The run's car, when it is a mod whose name in the telemetry isn't known -> {name, listed} or null. */

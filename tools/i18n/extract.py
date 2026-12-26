@@ -41,7 +41,10 @@ API_SKIP = re.compile(r'^(bad |need |missing |not found$|server error$|no peekin
                       r"paste the webhook|the first round opens|action: hide or show|no such comment$|week: a Monday|that week has started|the link: the page it came from$|"
                       r"connect Twitch first$|Twitch is not set up$|set TWITCH_|set the TWITCH_|kind: one of |"
                       r"Channel Points reward|Twitch refused the app's credentials|\{0\}$|"
-                      r'geocoding |no place$|too far ahead for the forecast|forecast |no forecast)', re.I)
+                      r'geocoding |no place$|too far ahead for the forecast|forecast |no forecast|'
+                      # (what the sync of ACR Launcher's library says to the admin: src/poolmods.js, src/zipremote.js)
+                      r"the library's list|no containers in it$|no range of it |it is \{0\} bytes, not |not a zip$|"
+                      r'\{0\}: (?:too big|cut short|packed another way)$)', re.I)
 
 
 # ---------------------------------------------------------------------- the app (Python)

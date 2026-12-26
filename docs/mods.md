@@ -6,6 +6,9 @@ at a link of their own (overtake.gg, Google Drive, Dropbox, a GitHub release, ME
 holds what the mod is, that link, and the size and SHA-256 of the file. Everyone else finds it on the website's `/mods` page
 and in the app's DOWNLOADS, installs it, rates it, and drives it in community time trials and in the events organizers make.
 
+This is one of several ways a mod gets into the pool: ACR Launcher's library and mods put in by hand are the others, and
+[acr-launcher.md](acr-launcher.md) has the whole picture.
+
 App 0.2.33 or newer (`MODS_APP` in `server/src/modset.js`); older apps don't get the drivers' mods in their lists.
 
 ## End to end
@@ -28,6 +31,10 @@ App 0.2.33 or newer (`MODS_APP` in `server/src/modset.js`); older apps don't get
 7. **A new version.** The sender changes theirs from *Your mods*. The version that is up stays up until the admin has looked.
    A new file needs a new version number, and all its runs again; new words, a new link to the same file or a new picture need
    none. Apps then show UPDATE.
+
+**For supporters only.** *Only my supporters can get it* on the form: the link is then the page where they get it (Patreon, Ko-fi), not
+the file, and ACR Daily gives nobody the file. Its author drives it first and the admin checks it like any other. Its card says
+*Supporters only*, the app opens that page, and organizers are warned that nobody else can drive an event on it.
 
 ## Driving it first
 

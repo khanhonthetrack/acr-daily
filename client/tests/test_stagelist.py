@@ -710,6 +710,37 @@ class Built(unittest.TestCase):
         shutil.rmtree(d)                                                         # (switched off in ACR Launcher)
         self.assertTrue(sl.stale(self.game))
 
+    def test_a_stage_mod_nobody_here_knows_gets_a_rally_weekend(self):
+        # (26 Dec 2026: ACR Launcher's stages in the pool like the others; most stage mods are Free Practice only)
+        from acr_daily import rallyweekend as rw
+        run = self._only([('SomeTrack_P', [TRACKS], [track('SomeTrack', 'Poland', 'SomeTrackFullForward')])])
+        self.assertFalse(sl.needed(self.game))                                   # (a stage list alone, no stage of its own)
+        self.put(self.mods, 'SomeTrackLevel_P', b'its notes: DT_PacenoteSomeTrack\x00')
+        self.assertTrue(sl.needed(self.game))
+        self.assertTrue(sl.open_present(self.game))
+        self.assertEqual(sl.build(self.game, self.tool, run=run), {'other:sometrack_p': 1})
+        self.assertEqual(types(next(r for r in sl._rows(self.written['DT_Tracks.uasset']) if r['Name'] == 'SomeTrack')), ['FreePractice', 'Rally'])
+        self.assertEqual(rw.location_preset('SomeTrackFullForward'), 'PolandWeekendShort')
+        self.assertFalse(sl.stale(self.game))
+        self.assertTrue(sl.is_open(sl.LAUNCHER_SET))
+        self.assertFalse(sl.is_open('other:pakchunk99-tables_stagegen_9999_p'))  # (ACR Remixer's: the game's own stages)
+
+    def test_a_mod_of_the_games_own_stages_keeps_its_own_list(self):
+        self._only([('NightWales_P', [TRACKS], [track('Wales', 'Wales', 'WelesS4HafrenSouthFullForward')])])
+        self.put(self.mods, 'NightWalesNotes_P', b'DT_PacenoteWelesS4HafrenSouthFullForward\x00')
+        self.assertFalse(sl.needed(self.game))
+
+    def test_an_unknown_mod_written_another_way_does_not_stop_the_others(self):
+        from acr_daily import rallyweekend as rw
+        odd = {'Name': 'OddTrack', 'Value': [{'Name': 'Location', 'Value': 'a word'}, {'Name': 'RaceEventTypes', 'Value': 7}]}
+        run = self._only([('pakchunk98-RallyStagesListFafe_9_P', [TRACKS], [track('RSFafeFade', 'BaltiRacingPortugal', 'RSFafeFadeFullForward')]),
+                          ('OddTrack_P', [TRACKS], [odd])])
+        self.put(self.mods, 'OddTrackLevel_P', b'DT_PacenoteOddTrack\x00')
+        sl.build(self.game, self.tool, run=run)
+        self.assertEqual(self.rows('DT_Tracks'), ['Wales', 'OddTrack', 'RSFafeFade'])
+        self.assertEqual(rw.location_preset('RSFafeFadeFullForward'), 'BaltiRacingPortugalWeekendShort')
+        self.assertIsNone(rw.location_preset('OddTrackFullForward'))
+
     def test_a_set_in_a_folder_alone_under_acr_remixers_tables_needs_the_list(self):
         self.only('zz_acrxs_registry_P')
         self.put(self.mods, 'pakchunk99-Tables_Stagegen_9999_P', index(TRACKS))

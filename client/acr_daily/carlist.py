@@ -17,6 +17,7 @@ import copy
 import json
 import os
 import queue
+import re
 import shutil
 import subprocess
 from concurrent.futures import ThreadPoolExecutor
@@ -42,6 +43,24 @@ def _holds(stem, *ids):
     except OSError:
         return False
     return any(i in data for i in ids)
+
+
+# where the tables a car brings are (table_ids)
+DIRS = ('Database/Main/CarSelection/', 'Database/Main/Common/', 'Database/Main/Customization/', 'Audio/PrivateIntegrationData/')
+
+
+def table_ids(stem):
+    """The chunks of the cars' tables a car mod's container may carry: two cars that have the same ones don't clash, they are put
+    together here. (set(): it is no car.)"""
+    try:
+        with open(stem + '.utoc', 'rb') as f:
+            data = f.read()
+    except OSError:
+        return set()
+    if _CARS_ID not in data:
+        return set()
+    names = {n.decode() for n in re.findall(rb'DT_[A-Za-z0-9_]{2,60}', data)} | {BANKS.rsplit('/', 1)[1], CARS.rsplit('/', 1)[1]}
+    return {sl.package_id('/Game/Data/' + d + n).to_bytes(8, 'little') + b'\x00\x00\x00\x01' for d in DIRS for n in names}
 
 
 def carriers(game):

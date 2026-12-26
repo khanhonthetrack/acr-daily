@@ -166,6 +166,9 @@ class Downloads:
                                        _('free sign-up on %s') % it['signup'] if it.get('signup') and st in ('install', 'update') else '') if x)
         act = action(a, it, st)
         label = EXPORT_BUTTON.get(st) if act and act[0] == 'window' else act[0].rstrip(' ›') if act else None
+        theirs = it.get('install') == 'launcher'         # (in the game, but not by this app: it takes nothing of it out)
+        if theirs and it.get('members') and st == 'maker':
+            words = _('For its maker’s supporters')
         if st == 'installed' and it.get('install') not in ('manager', 'link'):
             miss = a._list_missing(it)                   # (an overtake.gg set the game's Rally Weekend hasn't yet)
             if miss is not None:
@@ -174,9 +177,11 @@ class Downloads:
                     f = job.fraction() if job is not None else None
                     return {'state': 'busy', 'words': _('Installed') + '  ·  ' + miss + (' %d%%' % int(f * 100) if f is not None else ''),
                             'frac': f}
-                return {'state': 'failed', 'remove': True, 'button': _('TRY AGAIN'), 'listfix': True, 'dot': 'bad',
+                return {'state': 'failed', 'remove': not theirs, 'button': _('TRY AGAIN'), 'listfix': True, 'dot': 'bad',
                         'words': _('Installed, but not in the game yet.') + '  ' + (
                             miss or _('Close Assetto Corsa Rally: ACR Daily then adds it to the game.'))}
+            if theirs:
+                return {'state': 'ready', 'words': words, 'button': label, 'dot': 'good'}
             dot, why = self.mods.health.get(str(i)) or ('good', '')
             words = '  ·  '.join(x for x in (words, self._to_drive(it)) if x)
             fix = dot == 'bad' and bool(man) and not it.get('install')
@@ -897,6 +902,7 @@ class DownloadsPage:
             one.pack(fill='x')
             if tab in ITEM_TABS:
                 self.L._button(one, _('SHARE YOUR MOD'), self._share, size=10).pack(side='right', padx=(8, 0))
+                self.L._button(one, 'ACR LAUNCHER  \u2197', lambda: self.app.launcher_open(), size=10).pack(side='right', padx=(8, 0))
                 self.every = self.L._button(one, _('INSTALL ALL'), lambda: self._press_all(tab))
                 from .modsui import DropZone
                 self.zone = DropZone(self, self.head, small=True)

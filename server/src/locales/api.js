@@ -454,6 +454,7 @@ export const API_MESSAGES = [
   "pick the file people download from your link: your browser reads its checksum, it is not uploaded",
   "the file: a .zip, .7z or .rar with the mod in it, or a .tcacr stage",
   "that file is too big",
+  "for supporters only: the link of the page where they get it (Patreon, Ko-fi...), not of the file itself",
   "the place: {0} to {1} letters, a country or a region",
   "pick the surface",
   "its stages: at least one, with its id in the game and its name",
