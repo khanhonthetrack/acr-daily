@@ -124,6 +124,7 @@ import { adminFiles, keepRunFiles } from './modprints.js';
 import { hostCleanup } from './modhost.js';
 import { poolAdmin, poolCleanup, poolRun, poolStageId, syncLibrary } from './poolmods.js';
 import { modsPage } from './modspage.js';
+import { modSendPage } from './modsendpage.js';
 import { modOfStage } from './modset.js';
 import { liveriesPage } from './liverypage.js';
 import { h2hApi, h2hTick } from './h2h.js';
@@ -2180,6 +2181,7 @@ async function route(req, env, ctx, L) {
     if (path === '/remixer') return Response.redirect(new URL('/', url).toString(), 302);   // (a page until 22 Dec 2026)
     if (path === '/donate') return html(inLang(L, () => donatePage(env)));   // support ACR Daily (src/donatepage.js)
     if (path === '/mods') return html(inLang(L, () => modsPage(env)));   // the drivers' mods (src/modspage.js)
+    if (path === '/mods/new') return html(inLang(L, () => modSendPage(env)));   // sharing one, step by step (src/modsendpage.js)
     if (path === '/liveries') return html(inLang(L, () => liveriesPage(env)));   // the drivers' liveries (src/liverypage.js)
     if (path.startsWith('/api/replays')) {             // REPLAYS: proofs of a run, shared runs (src/replays.js)
       // (the website's share button posts with its cookie: from this site's own pages only; the app signs in by token)

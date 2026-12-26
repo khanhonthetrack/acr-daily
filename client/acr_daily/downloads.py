@@ -919,7 +919,7 @@ class DownloadsPage:
     def _share(self):
         """The website's form to send in a mod of one's own (server src/modspage.js): seen and rated by all, here once it is up."""
         import webbrowser
-        webbrowser.open(self.app.api.site + '/mods#send')
+        webbrowser.open(self.app.api.site + '/mods/new')
 
     def pick_mod(self):
         """A mod's file picked, for who doesn't drop it."""

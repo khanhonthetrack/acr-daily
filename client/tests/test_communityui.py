@@ -710,7 +710,7 @@ class DriversMods(ToolsHarness):
             self.assertEqual(list(p.rows), [('item', 'mod-9')])
             with mock.patch('webbrowser.open') as opened:
                 p._share()
-            opened.assert_called_once_with('https://acr-daily.example/mods#send')
+            opened.assert_called_once_with('https://acr-daily.example/mods/new')
             L.hide()
 
     def test_mine_not_up_yet(self):

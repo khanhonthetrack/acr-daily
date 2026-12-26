@@ -1,6 +1,6 @@
 // The shared mods whose authors want their file kept here (the user, 26 Dec 2026: "ok build the fingerprints first, then the hosting choice").
-// On the /mods form an author picks: "ACR Daily hosts it" (uploaded, and everyone installs it in one click with no link that can die) or
-// "I host it myself" (their link, as before). docs/mods.md "Where the file is".
+// On the form (/mods/new) an author picks: "Upload it here" (uploaded, and everyone installs it in one click with no link that can die) or
+// "Use my own link" (their link, as before). docs/mods.md "Where the file is".
 //
 // It is only ever the author's own choice, by uploading the file: nothing is copied here from a link, from ACR Launcher's library or from a
 // driver's game, and a mod for its maker's supporters can't be hosted. The files are in an R2 bucket (binding MODS, wrangler.toml). Without
@@ -61,9 +61,9 @@ const TAKEN = "SELECT COALESCE(SUM(size), 0) FROM mod_uploads WHERE status IN ('
 
 /** An upload begun, or gone on with (the same file of the same driver). file: {name, size, sha256}, looked at already (mods.js checkMod). */
 export async function startUpload(env, me, file, now, { json, err }) {
-  if (!hosting(env)) return err('ACR Daily hosts no files now: give its link', 409);
-  if (!isSteamId(me.steam_id)) return err('hosting a file here needs a Steam account: link yours on your driver page, or give a link', 403);
-  if (file.size > HOST.fileMax) return err(`ACR Daily hosts files of ${gb(HOST.fileMax)} at most: host it yourself and give its link`, 413);
+  if (!hosting(env)) return err('uploads are off right now: use your own link', 409);
+  if (!isSteamId(me.steam_id)) return err('uploading needs a Steam account: link yours on your driver page, or use your own link', 403);
+  if (file.size > HOST.fileMax) return err(`uploads go up to ${gb(HOST.fileMax)}: use your own link for this one`, 413);
   const out = async (u) => ({ id: u.id, part: HOST.part, parts: Math.ceil(u.size / HOST.part),
     have: (await env.DB.prepare('SELECT part FROM mod_upload_parts WHERE upload = ? ORDER BY part').bind(u.id).all()).results.map((x) => x.part) });
   const had = await env.DB.prepare("SELECT * FROM mod_uploads WHERE steam_id = ? AND sha256 = ? AND size = ? AND status IN ('open', 'done') ORDER BY status LIMIT 1")
@@ -77,9 +77,9 @@ export async function startUpload(env, me, file, now, { json, err }) {
     .bind(id, me.steam_id, file.name, file.size, file.sha256, now, maxAll(env), HOST.driverMax, HOST.openMax).run();
   if (!r.meta.changes) {
     const q = await env.DB.prepare(`SELECT (${TAKEN}) AS all_, (${TAKEN} AND steam_id = ?1) AS mine`).bind(me.steam_id).first();
-    return q.all_ + file.size > maxAll(env) ? err('ACR Daily has no room for more files now: host it yourself and give its link', 507)
-      : q.mine + file.size > HOST.driverMax ? err(`${gb(HOST.driverMax)} of files at most for one driver: delete a mod of yours, or give a link`, 413)
-        : err('you have other uploads under way: finish them first', 429);
+    return q.all_ + file.size > maxAll(env) ? err("we're out of space for uploads right now: use your own link", 507)
+      : q.mine + file.size > HOST.driverMax ? err(`you can keep ${gb(HOST.driverMax)} here: delete one of your mods, or use your own link`, 413)
+        : err('you already have an upload running: finish that one first', 429);
   }
   try {
     const m = await env.MODS.createMultipartUpload(keyOf(id), { httpMetadata: { contentType: 'application/octet-stream' } });
@@ -94,7 +94,7 @@ export async function startUpload(env, me, file, now, { json, err }) {
 /** PUT a part; POST done, cancel. */
 export async function uploadStep(req, env, me, id, step, now, { json, err }) {
   const u = await row(env, id);
-  if (!u || u.steam_id !== me.steam_id || u.status === 'gone' || !hosting(env)) return err('no such upload: begin again', 404);
+  if (!u || u.steam_id !== me.steam_id || u.status === 'gone' || !hosting(env)) return err("we can't find that upload: start it again", 404);
   const n = Math.ceil(u.size / HOST.part), put = /^\d+$/.test(step) && req.method === 'PUT', post = req.method === 'POST';
   if (step === 'done' && post && u.status === 'done') return json({ id, done: true });
   if (u.status !== 'open' || !u.r2) return err('that upload is finished', 409);
@@ -115,7 +115,7 @@ export async function uploadStep(req, env, me, id, step, now, { json, err }) {
   }
   if (step !== 'done' || !post) return err('not found', 404);
   const { results } = await env.DB.prepare('SELECT part, etag FROM mod_upload_parts WHERE upload = ? ORDER BY part').bind(id).all();
-  if (results.length !== n) return err(`${n - results.length} of its ${n} parts are missing`, 409);
+  if (results.length !== n) return err(`${n - results.length} of ${n} parts are missing: send it again`, 409);
   let whole;
   try {
     whole = await up.complete(results.map((x) => ({ partNumber: x.part, etag: x.etag })));
@@ -124,12 +124,12 @@ export async function uploadStep(req, env, me, id, step, now, { json, err }) {
     whole = await env.MODS.head(keyOf(id));
     if (!whole) {
       await drop(env, u, now, false);
-      return err(`the parts could not be put together: send it again (${(e && e.message) || e})`, 409);
+      return err(`something went wrong while saving the file: send it again (${(e && e.message) || e})`, 409);
     }
   }
   if (whole.size !== u.size) {
     await drop(env, { ...u, status: 'done' }, now, false);
-    return err('what arrived is not the whole file: send it again', 409);
+    return err('part of the file got lost on the way: send it again', 409);
   }
   await env.DB.batch([env.DB.prepare("UPDATE mod_uploads SET status = 'done', r2 = NULL, updated = ? WHERE id = ?").bind(now, id),
     env.DB.prepare('DELETE FROM mod_upload_parts WHERE upload = ?').bind(id)]);
@@ -140,9 +140,9 @@ export async function uploadStep(req, env, me, id, step, now, { json, err }) {
 export async function uploadRefused(env, me, v, had = null) {
   if (!v.upload) return null;
   const u = await row(env, v.upload);
-  if (!u || u.steam_id !== me.steam_id || u.status === 'gone') return u && v.upload === had ? 'its file is not here any more (a mod nobody can get keeps its file for 30 days): upload it again' : 'that file is not here: upload it again';
-  if (u.status !== 'done') return 'the file is still being uploaded';
-  return u.sha256 !== v.sha256 || u.size !== v.file_size ? 'that is another file than the one uploaded: pick it again' : null;
+  if (!u || u.steam_id !== me.steam_id || u.status === 'gone') return u && v.upload === had ? "the file was deleted because the mod hadn't been available for 30 days: upload it again" : "we can't find that file: upload it again";
+  if (u.status !== 'done') return "the upload isn't finished yet";
+  return u.sha256 !== v.sha256 || u.size !== v.file_size ? "that's not the file you uploaded: pick it again" : null;
 }
 /** Whether these uploads' files are still here: a set of the ones that are. */
 export async function filesHere(env, ids) {
@@ -207,15 +207,15 @@ const range = (s, [a, b]) => s.length >= a && s.length <= b;
 /** From anyone (a maker may have no account here), about any mod on the page. */
 export async function claim(req, env, b, now, { json, err }) {
   const name = text(b.name, CLAIM.name[1] + 1), email = text(b.email, 255).toLowerCase(), body = para(b.text, CLAIM.text[1] + 1), mod = Math.round(+b.mod) || null;
-  if (!range(name, CLAIM.name)) return err('your name, or the one you make mods under');
-  if (!/^[^\s@<>()",;:\\]+@[^\s@<>()",;:\\]+\.[a-z0-9-]{2,}$/.test(email) || email.length > 254) return err('an email address we can answer');
-  if (!range(body, CLAIM.text)) return err(`say what is yours and where the original is: ${CLAIM.text[0]} to ${CLAIM.text[1]} characters`);
+  if (!range(name, CLAIM.name)) return err('tell us your name');
+  if (!/^[^\s@<>()",;:\\]+@[^\s@<>()",;:\\]+\.[a-z0-9-]{2,}$/.test(email) || email.length > 254) return err('we need an email address to reply to');
+  if (!range(body, CLAIM.text)) return err("tell us a bit more: what's yours, and where can we see the original?");
   const h = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`claim|${env.ADMIN_KEY || 'dev'}|${req.headers.get('CF-Connecting-IP') || ''}`));
   const ip = [...new Uint8Array(h).slice(0, 12)].map((x) => x.toString(16).padStart(2, '0')).join('');
   const r = await env.DB.prepare(`INSERT INTO mod_claims (mod_id, name, email, body, ip, status, created, updated) SELECT ?1, ?2, ?3, ?4, ?5, 'new', ?6, ?6
     WHERE (SELECT COUNT(*) FROM mod_claims WHERE ip = ?5 AND created > ?7) < ?8 AND (SELECT COUNT(*) FROM mod_claims WHERE created > ?7) < ?9`)
     .bind(mod, name, email, body, ip, now, now - DAY, CLAIM.perIp, CLAIM.perDay).run();
-  return r.meta.changes ? json({ received: true }) : err('too many of these today: try again tomorrow', 429);
+  return r.meta.changes ? json({ received: true }) : err("that's a lot for one day: try again tomorrow", 429);
 }
 export async function adminClaims(req, env, id, now, { json, err }) {
   if (id == null) {

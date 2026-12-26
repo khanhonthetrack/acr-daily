@@ -12,6 +12,7 @@ import { checkMod, fileUrl, itemId, MOD, modsChanged, placeOf, toDrive } from '.
 import { clearMods, eventModCars, modCar, modOfStage, MODS_APP, stageLike } from '../src/modset.js';
 import { modFileJs, TC_OWN, TC_TAKEN } from '../src/modfile.js';
 import { modsPage } from '../src/modspage.js';
+import { modSendPage } from '../src/modsendpage.js';
 import { checkEarth, placeJs, thinLine } from '../src/modmap.js';
 import { EARTH, earthJs } from '../src/earth.js';
 import { labMapPage } from '../src/labmap.js';
@@ -553,5 +554,5 @@ test('the page builds and its script parses, signed out too', async () => {
   assert.equal(p.status, 200);
   const text = new TextDecoder().decode(p.data);
   assert.match(text, /href="\/mods" data-k="mods"/);
-  for (const h of [text, modsPage({}), adminPage()]) for (const [, s] of h.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Function(s);
+  for (const h of [text, modsPage({}), modSendPage({}), modSendPage({ MODS: {} }), adminPage()]) for (const [, s] of h.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Function(s);
 });

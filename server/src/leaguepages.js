@@ -243,10 +243,14 @@ td.t small.st.back{color:var(--good)}
 .decision b{font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.06em;margin-right:8px}
 .decision .bad{color:var(--bad)}
 .decision .good{color:var(--good)}
-.stewform{display:grid;grid-template-columns:minmax(160px,1.4fr) 120px 110px minmax(180px,2fr) auto;gap:8px;align-items:end;margin-top:12px}
-.stewform label{margin:0}
+.stewform{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;margin-top:16px}
+.stewform label{flex:1 1 150px;margin:0}.stewform label:has([maxlength="200"]){flex:3 1 260px}
+.stewform input,.stewform select{height:42px}.stewform .row{margin:0}
+.stewform .btn.small,.stewacts .btn.small{height:42px;padding:0 16px;font-size:13px;line-height:40px}
+.stewtwo{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:0 28px}.stewtwo label{flex:1 1 110px}
+.stewacts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
-@media (max-width:760px){.stewform{grid-template-columns:1fr 1fr}}
+@media (max-width:760px){.stewtwo{grid-template-columns:minmax(0,1fr)}.stewacts .btn{flex:1 1 40%;text-align:center}}
 /* a list's rows on a phone: the name across the width, what it is under it, the drivers and the time left on their own
    line (the name had a third of a 360 px screen, one to four words a line, and the page went sideways: a UI review) */
 @media (max-width:560px){.item{flex-wrap:wrap;align-items:flex-start;gap:8px 12px}
@@ -1299,15 +1303,15 @@ export function eventPage(id, env, meta = {}) {
   // a mod's stages or car (src/modprints.js): which files most drove, and who drove others; only whoever runs the event gets it
   function modFiles(M,box){if(!M.items.length&&!M.silent.length)return;
     var ss=function(a){return a.map(function(n){return 'SS'+n}).join(', ')},line=function(b,t,sub){var d=el('div');add(d,el('b',null,b),' '+t);if(sub)add(d,el('div','muted',sub));var it=el('div','decision');it.appendChild(d);box.appendChild(it)};
-    var what=function(x){return x.state==='changed'?F(${tq("not the files of version {0} any more")},x.version):x.state==='made'?(x.version?F(${tq("version {0}, built on the driver's PC")},x.version):${tq("built on the driver's PC")}):
-      x.version?F(${tq('version {0}')},x.version):${tq("a version ACR Daily doesn't know")}};
-    add(box,el('h3',null,${tq('Mod versions driven')}));
+    var what=function(x){return x.state==='changed'?F(${tq("version {0}, but with changed files")},x.version):x.state==='made'?(x.version?F(${tq("version {0}, built on their PC")},x.version):${tq("built on their PC")}):
+      x.version?F(${tq('version {0}')},x.version):${tq("a version we don't know")}};
+    add(box,el('h3',null,${tq('Mod versions')}));
     M.items.forEach(function(x){line(x.name||${tq('mod')},what(x),ss(x.stages)+' · '+P(${tqp('{0} driver', '{0} drivers')},x.drivers))});
-    M.odd.forEach(function(x){line(x.name,(x.mod||${tq('mod')})+': '+(x.state==='over'?F(${tq('another mod in their game changes the same files: {0}')},x.by.join(', ')):what(x)),
-      ss(x.stages)+(x.state!=='over'&&x.most?' · '+F(${tq('most drove version {0}')},x.most):''))});
-    if(M.silent.length)line(${tq('Not known')},M.silent.map(function(x){return x.name+' ('+ss(x.stages)+')'}).join(', '),${tq("Their app didn't send which files they drove.")});
-    if(M.odd.length)add(box,el('p','note',${tq("No time changes because of this. Another version can have a different road or car, so it's for you to decide.")}));
-    else if(M.items.length&&!M.silent.length)add(box,el('p','note',${tq('Everyone drove the same files.')}))}
+    M.odd.forEach(function(x){line(x.name,(x.mod||${tq('mod')})+': '+(x.state==='over'?F(${tq('has another mod that changes it: {0}')},x.by.join(', ')):what(x)),
+      ss(x.stages)+(x.state!=='over'&&x.most?' · '+F(${tq('most drove {0}')},x.most):''))});
+    if(M.silent.length)line(${tq('No info')},M.silent.map(function(x){return x.name+' ('+ss(x.stages)+')'}).join(', '),${tq("Their app didn't say which version they used.")});
+    if(M.odd.length)add(box,el('p','note',${tq("This doesn't change any times. A different version can mean a different road or car, so it's your call.")}));
+    else if(M.items.length&&!M.silent.length)add(box,el('p','note',${tq('Everyone drove the same version.')}))}
   // the stewards' decisions, for everyone; the owner and admins add and take them back
   function stewards(e){var box=$('stewards');box.innerHTML='';var D=e.decisions||[];if(!D.length&&!e.me.staff)return;
     add(box,el('h2',null,${tq('Stewards')}));
@@ -1329,8 +1333,10 @@ export function eventPage(id, env, meta = {}) {
     if(!e.standings.length){add(box,el('p','note',${tq('Penalties can be given once drivers have started.')}));return}
     var f=el('div','stewform');
     f.innerHTML='<label><span>${ts('Driver')}</span><select id="pd"></select></label><label><span>${ts('Applies to')}</span><select id="ps"></select></label>'+
-      '<label><span>${ts('Seconds')}</span><input type="text" id="pt" placeholder="${ts('10 or -5')}"></label><label><span>${ts('Reason (everyone sees it)')}</span><input type="text" id="pr" maxlength="200" placeholder="${ts('e.g. cut at the hairpin after split 2')}"></label>';
-    var bt=el('div','row');var ab=el('button','btn small',${tq('Add penalty')});var qb=el('button','btn danger small',${tq('Disqualify')});add(bt,ab,qb);f.appendChild(bt);box.appendChild(f);
+      '<label><span>${ts('Reason (everyone sees it)')}</span><input type="text" id="pr" maxlength="200" placeholder="${ts('e.g. cut at the hairpin after split 2')}"></label>';
+    var ab=el('button','btn ghost small',${tq('Add penalty')}),qb=el('button','btn danger small',${tq('Disqualify')});box.appendChild(f);
+    // (who and why above; under it a time penalty, a stage's time, and the rest: each with its button beside it, all the same height)
+    var two=el('div','stewtwo'),p1=el('div','stewform');p1.innerHTML='<label><span>${ts('Time penalty (s)')}</span><input type="text" id="pt" placeholder="${ts('10 or -5')}"></label>';p1.appendChild(ab);two.appendChild(p1);box.appendChild(two);
     add(box,el('div','msg'));box.lastChild.id='swm';
     e.standings.forEach(function(r){var o=el('option',null,r.name+(r.status==='dsq'?' ('+${tq('DSQ')}+')':''));o.value=r.steamId;$('pd').appendChild(o)});
     var o0=el('option',null,${tq('The total')});o0.value='';$('ps').appendChild(o0);
@@ -1342,17 +1348,17 @@ export function eventPage(id, env, meta = {}) {
     // DNFs (24 Nov 2026): take a DNF back (the driver goes on from their next stage, the app with the car as it finished
     // the stage before), retire an entry, or set a stage's time (a finish the game lost: the entry moves on; or a
     // counted time corrected). The same driver, stage and reason fields; the time and its penalty below.
-    var f2=el('div','stewform');f2.innerHTML='<label><span>${ts('Stage time (m:ss.sss)')}</span><input type="text" id="pst" placeholder="4:12.345"></label>'+
+    var f2=el('div','stewform t2');f2.innerHTML='<label><span>${ts('Stage time (m:ss.sss)')}</span><input type="text" id="pst" placeholder="4:12.345"></label>'+
       '<label><span>${ts('Its penalty (s)')}</span><input type="text" id="psp" placeholder="0"></label>';
-    var bt2=el('div','row');var rb2=el('button','btn small',${tq('Take back DNF')}),tb2=el('button','btn small',${tq('Set stage time')}),
-      xb2=el('button','btn danger small',${tq('Retire (DNF)')}),yb2=el('button','btn ghost small',${tq('Ask for the replay')});add(bt2,rb2,tb2,xb2,yb2);
+    var bt2=el('div','stewacts');var rb2=el('button','btn ghost small',${tq('Take back DNF')}),tb2=el('button','btn ghost small',${tq('Set stage time')}),
+      xb2=el('button','btn danger small',${tq('Retire (DNF)')}),yb2=el('button','btn ghost small',${tq('Ask for the replay')});f2.appendChild(tb2);add(bt2,yb2,rb2,xb2,qb);
     // a stage cancelled for everyone (issue #117): the stage picked above, the reason; again: it counts again
     var cb2=el('button','btn danger small',${tq('Cancel the stage')});add(bt2,cb2);
     cb2.onclick=function(){var no=+$('ps').value;if(!no){msg('swm',${tq('Pick the stage to cancel.')});return}
       var on=!!(e.stages[no-1]&&e.stages[no-1].cancelled);
       if(!confirm(on?F(${tq('Count SS{0} again for everyone?')},no):F(${tq('Cancel SS{0} for everyone? Nobody\'s time on it counts, and the drivers out on it go on. The reason is shown to everyone.')},no)))return;
       api('/api/events/'+id+'/steward',{op:on?'uncancel':'cancel',stage:no,reason:$('pr').value}).then(load,function(er){msg('swm',er.message)})};
-    $('ps').onchange=function(){var s=e.stages[(+$('ps').value)-1];cb2.textContent=s&&s.cancelled?${tq('Count the stage again')}:${tq('Cancel the stage')}};f2.appendChild(bt2);box.insertBefore(f2,$('swm'));
+    $('ps').onchange=function(){var s=e.stages[(+$('ps').value)-1];cb2.textContent=s&&s.cancelled?${tq('Count the stage again')}:${tq('Cancel the stage')}};two.appendChild(f2);box.insertBefore(bt2,$('swm'));
     // (REPLAYS, src/replays.js: the driver's app sends that stage's replay by itself; the ones sent listed under)
     yb2.onclick=function(){if(!$('ps').value){msg('swm',${tq('Pick the stage the time is for.')});return}
       api('/api/events/'+id+'/steward',{steamId:$('pd').value,reason:$('pr').value||'stewards\\' check',op:'replay',stage:+$('ps').value})
@@ -1360,7 +1366,7 @@ export function eventPage(id, env, meta = {}) {
     fetch('/api/replays/event/'+id,{credentials:'same-origin'}).then(function(r){return r.ok?r.json():null}).then(function(j){
       if(!j||!j.replays||!j.replays.length)return;var rl=el('div','decision');add(rl,el('b',null,${tq('Replays sent')}));
       j.replays.forEach(function(x){var a=el('a',null,' '+x.name+' · SS'+(x.stage)+' · '+(x.verdict==='clean'?${tq('clean')}:${tq('wants a look')}));a.href='/r/'+x.code;add(rl,el('div',null,a))});
-      box.insertBefore(rl,f2)});
+      box.insertBefore(rl,f)});
     function stw(body){return api('/api/events/'+id+'/steward',Object.assign({steamId:$('pd').value,reason:$('pr').value},body)).then(load,function(er){msg('swm',er.message)})}
     function parseT(s){var m=/^\\s*(?:(\\d+):)?(\\d+(?:[.,]\\d+)?)\\s*$/.exec(s||'');return m?Math.round(((+(m[1]||0))*60+parseFloat(m[2].replace(',','.')))*1000):NaN}
     rb2.onclick=function(){stw({op:'reinstate'})};

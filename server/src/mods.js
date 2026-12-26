@@ -137,13 +137,13 @@ export function checkMod(b) {
   if (u && (u.protocol !== 'https:' || u.username || u.password || !u.hostname.includes('.'))) return { error: 'the link: an https:// address' };
   const f = b.file && typeof b.file === 'object' ? b.file : {};
   const name = text(f.name, 160), size = Math.round(+f.size), sha256 = String(f.sha256 || '').toLowerCase();
-  if (!name || !(size > 0) || !/^[0-9a-f]{64}$/.test(sha256)) return { error: 'pick the file people download: your browser reads its checksum' };
+  if (!name || !(size > 0) || !/^[0-9a-f]{64}$/.test(sha256)) return { error: "pick your mod's file first" };
   if (!FILE_RE.test(name)) return { error: 'the file: a .zip, .7z or .rar with the mod in it, or a .tcacr stage' };
   if (size > MOD.maxFileBytes) return { error: 'that file is too big' };
   const v = { kind, title, author, version, build: build || null, location: null, surface: null, description: description || null, link: link || null, upload,
     file_name: name, file_size: size, sha256, stages: null, car: null, access: b.access === 'members' ? 'members' : null };
   // (for its maker's supporters: the site gives everyone the page where they get it, and never the file's own address)
-  if (v.access && upload) return { error: 'for supporters only: ACR Daily gives nobody that file, so it can\'t host it. Give the link of the page where they get it' };
+  if (v.access && upload) return { error: "a supporters-only mod can't be uploaded here: link the page where they get it" };
   if (v.access && fileUrl(link)) return { error: 'for supporters only: the link of the page where they get it (Patreon, Ko-fi...), not of the file itself' };
 
   if (kind === 'track') {
@@ -647,7 +647,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
     const b = await req.json().catch(() => ({})) || {};
     if (am[2] === 'flag') {
       const reason = REASONS.includes(b.reason) ? b.reason : 'link', note = para(b.text, MOD.review) || null;
-      if (reason === 'stolen' && !(note && note.length >= 10)) return err('say whose work it is and where the original is', 422);
+      if (reason === 'stolen' && !(note && note.length >= 10)) return err('tell us whose work it is and where the original is', 422);
       const f = await env.DB.prepare('INSERT OR IGNORE INTO mod_flags (mod_id, steam_id, reason, note, created) VALUES (?, ?, ?, ?, ?)').bind(id, me.steam_id, reason, note, now).run();
       if (f.meta.changes) await env.DB.prepare('UPDATE mods SET flags = flags + 1 WHERE id = ?').bind(id).run();
       return json({ flagged: true });

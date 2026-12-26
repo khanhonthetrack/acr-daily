@@ -158,7 +158,7 @@ class Download(Mod):
         self.assertEqual([n for n in os.listdir(os.path.dirname(cm.cache_path(cm.manifest(it)))) if n.startswith('mod-')], [])
 
     def test_kept_on_the_site(self):
-        """Its author picked "ACR Daily hosts it" (server src/modhost.js): no page, one address of ours that leads to the file; cut off, it goes on."""
+        """Its author picked "Upload it here" (server src/modhost.js): no page, one address of ours that leads to the file; cut off, it goes on."""
         good = self.zip('hill.zip', 'HillClimb_P', extra=['pad%d.txt' % i for i in range(4000)])
         with open(good, 'rb') as f:
             data = f.read()

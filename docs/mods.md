@@ -13,7 +13,7 @@ App 0.2.33 or newer (`MODS_APP` in `server/src/modset.js`); older apps don't get
 
 ## End to end
 
-1. **Sending one.** On `/mods`, signed in with Steam: a stage or a car; the file; its link, or *ACR Daily hosts it*; name, author,
+1. **Sending one.** On `/mods/new` (*Share your mod*), signed in, one small step at a time with Back and Next: the file, how people get it, the details, its stages' names, a picture, and a last look at the card. What it asks for: a stage or a car; the file; its link, or *Upload it here*; name, author,
    version; for a stage its place, surface and the stages in it, for a car its class; a preview picture. The browser reads the file on the
    driver's own PC (`server/src/modfile.js`): its size, its SHA-256 and, in a `.zip` or a `.tcacr`, the ids of its stages.
    With a link, the file is never uploaded, only the preview is. Five a day, and five at most that aren't up yet.
@@ -39,9 +39,9 @@ the file, and ACR Daily gives nobody the file. Its author drives it first and th
 
 ## Where the file is
 
-The form asks (26 Dec 2026): **ACR Daily hosts it** or **I host it myself**. `server/src/modhost.js`.
+The form asks (26 Dec 2026): **Upload it here** or **Use my own link**. `server/src/modhost.js`.
 
-| | ACR Daily hosts it | I host it myself |
+| | Upload it here | Use my own link |
 |---|---|---|
 | The file | uploaded from the form, up to 6 GB | stays at the author's link |
 | Installing | always one click | one click when the link is the file itself, else through the browser |
@@ -49,7 +49,7 @@ The form asks (26 Dec 2026): **ACR Daily hosts it** or **I host it myself**. `se
 | Off the site | with the mod, at once | not ours |
 
 - **Only its author's own upload is ever kept.** Nothing is copied here from a link, from ACR Launcher's library or from a driver's game, and a mod *for
-  supporters only* can't be hosted. The box they tick says that ACR Daily may keep the file and give it to drivers until they delete it.
+  supporters only* can't be hosted. The box they tick says that ACR Daily can keep the file and pass it on until they delete it.
 - **A Steam account is needed** (an email address can make many accounts). Limits: 6 GB a file, 15 GB a driver, 200 GB for everyone (`HOST` in `modhost.js`;
   `MODS_MAX_GB` in `wrangler.toml` changes the last one). 200 GB is about 3 dollars a month on R2.
 - **Uploading**: in parts of 48 MB, one after the other. A part that fails is sent again; after a closed page, sending the same file again goes on where it was,
@@ -64,7 +64,7 @@ The form asks (26 Dec 2026): **ACR Daily hosts it** or **I host it myself**. `se
 **Switching it on.** It's off until there is a bucket: `npx wrangler r2 bucket create acr-daily-mods`, the three lines in `wrangler.toml`, migration `0115_mod_uploads.sql`, deploy. Until then
 the form asks for a link, as before.
 
-**"This is my work."** Under the list on `/mods`, anyone can ask for a mod to be taken down, without an account: their name, an email address and where the original is.
+**"Is this your work?"** At the end of `/mods`, anyone can ask for a mod to be taken down, without an account: their name, an email address and where the original is.
 It waits on the admin page's Mods tab (*Is it their work?*) with a button that takes the mod off, or `admin.py claims`. The answer is yours, by email. Look there often: hosting a file makes this
 yours to answer.
 
@@ -192,7 +192,8 @@ it), and is a car fair in its class (publishing puts it in the pool)? The checks
 |---|---|
 | `server/src/mods.js` | The API, the form's rules, the ratings and reports, the admin's side |
 | `server/src/modset.js` | The published mods as the rest of the server looks them up (which mod a stage or a car is of) |
-| `server/src/modspage.js`, `modfile.js`, `modmap.js` | The `/mods` page; reading a file in the browser; putting a stage on the map |
+| `server/src/modspage.js`, `modsendpage.js`, `modcard.js` | The `/mods` page; sharing one step by step (`/mods/new`, and `?edit=12`); the card both show |
+| `server/src/modfile.js`, `modmap.js` | Reading a file in the browser; putting a stage on the map |
 | `server/src/modhost.js`, `server/migrations/0115_mod_uploads.sql`, `server/test/modhost.test.mjs` | The files kept here, and "this is my work" |
 | `server/src/modprints.js`, `client/acr_daily/modprint.py`, `server/migrations/0114_mod_files.sql` | Which files a time was driven with |
 | `server/migrations/0112_mods.sql` | `mods`, `mod_runs` (the senders' runs), `mod_shots`, `mod_votes`, `mod_flags` |

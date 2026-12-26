@@ -1,5 +1,5 @@
--- A shared mod's file kept here when its author wants it to be (the user, 26 Dec 2026: "then the hosting choice"): "ACR Daily hosts it" or
--- "I host it myself", on the /mods form. src/modhost.js, docs/mods.md. The files are in an R2 bucket (binding MODS); without one the choice isn't
+-- A shared mod's file kept here when its author wants it to be (the user, 26 Dec 2026: "then the hosting choice"): "Upload it here" or
+-- "Use my own link", on the form. src/modhost.js, docs/mods.md. The files are in an R2 bucket (binding MODS); without one the choice isn't
 -- offered and every mod is at its author's link, as before.
 ALTER TABLE mods ADD COLUMN upload TEXT;       -- mod_uploads.id: hosted here; NULL: at its author's link
 ALTER TABLE mod_flags ADD COLUMN note TEXT;    -- "someone else's work": whose, and where the original is

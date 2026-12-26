@@ -9,7 +9,7 @@ import { DatabaseSync } from 'node:sqlite';
 import worker from '../src/index.js';
 import { filePath, HOST, hostCleanup } from '../src/modhost.js';
 import { clearMods, MODS_APP } from '../src/modset.js';
-import { modsPage } from '../src/modspage.js';
+import { modSendPage } from '../src/modsendpage.js';
 import { CARS } from '../src/cars.js';
 import { fakeD1, sid } from './faked1.mjs';
 import { fakeR2 } from './faker2.mjs';
@@ -100,15 +100,15 @@ test('an upload that was cut off goes on where it was; its parts and who may sen
   assert.equal((await put(id, 1, BYTES.subarray(0, 1000), 0)).status, 401);
   for (const [n, raw] of [[1, BYTES.subarray(0, 999)], [3, BYTES.subarray(0, 1000)], [4, BYTES.subarray(0, 1000)], [0, BYTES.subarray(0, 1000)]]) assert.equal((await put(id, n, raw)).status, 400, `part ${n}`);
   await put(id, 2, BYTES.subarray(1000, 2000)); await put(id, 1, Buffer.alloc(1000)); await put(id, 1, BYTES.subarray(0, 1000));      // (sent again: the last one counts)
-  assert.match((await call(`/api/mods/upload/${id}/done`, { me: 1, body: {} })).data.error, /1 of its 3 parts are missing/);
-  assert.match((await call('/api/mods', { me: 1, body: { ...FORM, upload: id } })).data.error, /still being uploaded/);
+  assert.match((await call(`/api/mods/upload/${id}/done`, { me: 1, body: {} })).data.error, /1 of 3 parts are missing/);
+  assert.match((await call('/api/mods', { me: 1, body: { ...FORM, upload: id } })).data.error, /isn't finished yet/);
   assert.deepEqual((await begin()).data, { id, part, parts, have: [1, 2] }, 'the same file again: from there');
   await put(id, 3, BYTES.subarray(2000));
   assert.equal((await call(`/api/mods/upload/${id}/done`, { me: 1, body: {} })).data.done, true);
   assert.deepEqual([MODS.objects.get('mods/' + id).equals(BYTES), (await begin()).data], [true, { id, done: true }]);
   assert.equal((await put(id, 1, BYTES.subarray(0, 1000))).status, 409, 'finished: nothing of it can be changed');
-  assert.match((await call('/api/mods', { me: 2, body: { ...FORM, upload: id } })).data.error, /not here/, "somebody else's file");
-  assert.match((await call('/api/mods', { me: 1, body: { ...FORM, upload: id, file: fileOf(Buffer.from('x')) } })).data.error, /another file/);
+  assert.match((await call('/api/mods', { me: 2, body: { ...FORM, upload: id } })).data.error, /can't find that file/, "somebody else's file");
+  assert.match((await call('/api/mods', { me: 1, body: { ...FORM, upload: id, file: fileOf(Buffer.from('x')) } })).data.error, /not the file you uploaded/);
   const b = (await begin(1, { file: fileOf(Buffer.alloc(1500, 3)) })).data;
   await call(`/api/mods/upload/${b.id}/cancel`, { me: 1, body: {} });
   assert.deepEqual([MODS.ups.size, (await call(`/api/mods/upload/${b.id}/done`, { me: 1, body: {} })).status], [0, 404]);
@@ -120,12 +120,12 @@ test('what is refused before anything is uploaded', async () => {
   assert.deepEqual([(await begin({}, 4)).status, /Steam account/.test((await begin({}, 4)).data.error)], [403, true], 'an account made with an email address');
   assert.match((await begin({ title: 'x' })).data.error, /a name of 2/, 'the form is looked at first');
   assert.equal((await begin({ rights: false })).status, 422);
-  assert.match((await begin({ access: 'members', link: 'https://www.patreon.com/a' })).data.error, /gives nobody that file/);
+  assert.match((await begin({ access: 'members', link: 'https://www.patreon.com/a' })).data.error, /supporters-only mod can't be uploaded/);
   assert.equal((await begin(big(6.1e9))).status, 413);
   assert.equal((await begin(big(6e9, 'a'))).status, 200);
   assert.equal((await begin(big(6e9, 'b'))).status, 200);
-  assert.match((await begin(big(4e9))).data.error, /15 GB of files at most for one driver/);
-  assert.match((await begin(big(1e9))).data.error, /other uploads under way/);
+  assert.match((await begin(big(4e9))).data.error, /you can keep 15 GB here/);
+  assert.match((await begin(big(1e9))).data.error, /already have an upload running/);
   env.MODS_MAX_GB = '13';
   assert.deepEqual([(await begin(big(2e9), 2)).status, (await begin(big(0.5e9), 2)).status], [507, 200], 'the whole site has its limit');
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM mod_uploads').get().n, 3);
@@ -176,7 +176,7 @@ test('nobody could get it for a month: its file goes, and its sender is told wha
   assert.deepEqual([MODS.objects.size, db.prepare('SELECT status FROM mod_uploads').get().status], [0, 'gone']);
   assert.equal((await call('/api/mods/mine', { me: 1 })).data.mods[0].lost, true);
   assert.match((await publish(id)).data.error, /upload it again/);
-  assert.match((await call(`/api/mods/${id}`, { me: 1, body: { ...FORM, upload: a } })).data.error, /30 days\): upload it again/);
+  assert.match((await call(`/api/mods/${id}`, { me: 1, body: { ...FORM, upload: a } })).data.error, /30 days: upload it again/);
   const again = await upload(BYTES, { form: { mod: id } });
   assert.notEqual(again, a);
   assert.equal((await call(`/api/mods/${id}`, { me: 1, body: { ...FORM, upload: again } })).data.drive.ready, true);
@@ -189,7 +189,7 @@ test('no bucket: the form asks for a link, as before', async () => {
   assert.equal((await call('/api/mods', { me: 1, body: FORM })).status, 400);
   assert.equal((await call('/api/mods', { me: 1, body: { ...FORM, upload: 'a'.repeat(32) } })).status, 409);
   assert.equal((await call('/api/mods', { me: 1, body: { ...FORM, link: 'https://example.com/a.zip' } })).status, 200);
-  assert.deepEqual([modsPage({}).includes('id="f-host"'), modsPage({ MODS: {} }).includes('id="f-host"'), /ACR Daily hosts no files/.test(modsPage({ MODS: {} }))], [false, true, false]);
+  assert.deepEqual([modSendPage({}).includes('id="f-host"'), modSendPage({ MODS: {} }).includes('id="f-host"')], [false, true]);
 });
 
 test("somebody else's work: a report says whose, and anyone can ask without an account", async () => {
