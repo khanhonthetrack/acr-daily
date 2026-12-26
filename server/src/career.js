@@ -8,9 +8,9 @@
 // career driver.
 
 import { CARS, carByName } from './cars.js';
-import { drawStages } from './cups.js';
+import { drawStages, sameRoad } from './cups.js';
 import { SURFACE } from './conditions.js';
-import { siteCatalog, checkEvent, eventStatus, LIMITS, newCode, newLeagueId, OFFICIAL_OWNER, seasonStandings, text } from './leagues.js';
+import { siteCatalog, checkEvent, eventStatus, LIMITS, newCode, newLeagueId, OFFICIAL_OWNER, seasonStandings, shakedownOf, text } from './leagues.js';
 import { eventsStandings, routesRows } from './leaguesapi.js';
 import { LICENCES, MEDALS, testId, medalOf, medalTimes } from './licences.js';
 import { CAREER, CHAMPS, champMoved, champOf, carFitsChamp, carsOfChamp, careerWeather, ECON, expectedPlace, finishPay, MAKES, OFFERS, offerPay, pairRivals,
@@ -112,6 +112,36 @@ export function drawRally(cat, s, no, rand = seeded(`rally:${s.index}:${no}`)) {
 }
 export { rallyName };
 
+/** The shakedown before a championship rally's SS1 (the user, 26 Dec 2026: "Put this in career as well, starting from
+ *  first official one. The shakedown is free, single stage, you can skip or take part and retire"): a short stage of the
+ *  country that no tier drives (used: the route's tracks), on a road the route doesn't use when there is one; SS1's
+ *  weather and time of day. One of the three shortest, seeded: the same for every tier, and the same again.
+ *  -> a stage of checkEvent's, or null (none left). ss1: the route's first stage. */
+export function drawShakedown(cat, s, no, ss1, used, rand = seeded(`shakedown:${s.index}:${no}`)) {
+  const r = cat.rallies.find((x) => x.name === ROTATIONS[s.quarter][no - 1]);
+  const spare = r ? r.stages.filter((x) => !used.has(x.track)) : [];
+  const on = r ? r.stages.filter((x) => used.has(x.track)) : [];
+  const fresh = spare.filter((x) => !on.some((y) => sameRoad(x, y)));
+  const pool = (fresh.length ? fresh : spare).sort((a, b) => a.lengthM - b.lengthM || a.track.localeCompare(b.track)).slice(0, 3);
+  if (!pool.length) return null;
+  return { track: pool[Math.floor(rand() * pool.length)].track, day: 1, service: true, weather: ss1.weather, time: ss1.time, shakedown: true };
+}
+/** The shakedown put before the season's championship rallies made without one (before 0.2.33), not open yet and nobody in
+ *  them: a rally (every tier's) a call. -> how many events changed. */
+export async function addShakedowns(env, s, now) {
+  const { results } = await env.DB.prepare(`SELECT x.no, e.id, e.stages FROM career_rounds x JOIN league_events e ON e.id = x.event_id
+    WHERE x.kind = 'round' AND x.season = ?1 AND e.opens > ?2 AND json_extract(e.stages, '$[0].shakedown') IS NULL
+      AND NOT EXISTS (SELECT 1 FROM league_entries n WHERE n.event_id = e.id) ORDER BY x.no`).bind(s.index, now).all();
+  const evs = results.filter((r) => r.no === results[0].no).map((r) => ({ id: r.id, was: r.stages, stages: JSON.parse(r.stages) }));
+  if (!evs.length) return 0;
+  const cat = siteCatalog(await routesRows(env));
+  const sd = drawShakedown(cat, s, results[0].no, evs[0].stages[0], new Set(evs.flatMap((e) => e.stages.map((x) => x.track))));
+  if (!sd) return 0;
+  await env.DB.batch(evs.map((e) => env.DB.prepare('UPDATE league_events SET stages = ? WHERE id = ? AND stages = ?')
+    .bind(JSON.stringify([sd, { ...e.stages[0], service: true, leg: true }, ...e.stages.slice(1)]), e.id, e.was)));
+  return evs.length;
+}
+
 /** A season's five rallies in every championship, made once (the ones not over yet): each rally in one batch with its
  *  mark ('made:0:1'), so a run cut short never makes one twice. o.one: one rally a call (the cron's: the free plan's 50
  *  queries a run). -> how many events made. */
@@ -134,6 +164,7 @@ export async function makeSeason(env, s, now, o = {}) {
     const { opens, closes } = rallyWindow(s, no);
     const d = drawRally(cat, s, no);
     if (!d) { console.error('career rally', s.index, no, 'no roads'); continue; }   // (not marked: tried again next run)
+    const sd = drawShakedown(cat, s, no, d.stages[0], new Set(d.stages.map((x) => x.track)));
     // (the mark first, a plain INSERT: made already, the whole batch fails)
     const stmts = [env.DB.prepare('INSERT INTO career_marks (key, at) VALUES (?, ?)').bind(`made:${s.index}:${no}`, now)];
     let n = 0;
@@ -141,8 +172,8 @@ export async function makeSeason(env, s, now, o = {}) {
       for (const c of champsOfTier(tier.id)) {
         if (!seasons.get(c.key)) { console.error('career rally', c.key, no, 'no season row'); continue; }
         const k = checkEvent({ name: rallyName(no, d.rally), rally: d.rally, carClasses: c.classes, rules: tier.rules,
-          hide: CAREER_HIDE, stages: d.stages.slice(0, isFinale(no) ? tier.finaleStages : tier.stages), opens, closes }, cat, now,
-          { maxStages: ROUTE_STAGES });
+          hide: CAREER_HIDE, stages: [...(sd ? [sd] : []), ...d.stages.slice(0, isFinale(no) ? tier.finaleStages : tier.stages)], opens, closes }, cat, now,
+          { maxStages: ROUTE_STAGES, shakedown: true });
         if (k.error) { console.error('career rally', c.key, no, k.error); continue; }
         const v = k.value;
         stmts.push(env.DB.prepare(`INSERT INTO league_events (league_id, season_id, name, rally, car, car_class, car_classes, rules,
@@ -177,7 +208,8 @@ export function groupView(x, sids) {
       const order = mine.filter((y) => y.pos != null).sort((a, b) => a.pos - b.pos);
       const pos = new Map(order.map((y, i) => [y.steamId, i + 1]));
       return mine.map((y) => ({ ...y, pos: pos.has(y.steamId) ? pos.get(y.steamId) : y.pos }));
-    }) };
+    }),
+    ...(x.shakedown ? { shakedown: x.shakedown.filter((y) => sids.has(y.steamId)).map((y, i, a) => ({ ...y, pos: 1 + a.findIndex((z) => z.totalMs === y.totalMs) })) } : {}) };
 }
 /** A championship's season, or one of its groups' (sids: a Set of its drivers): its events (in order) and standings, the
  *  best 4 of 5 counting, the Finale's points x1.5. -> {season, events: [{id, no, name, rally, opens, closes, status, rows,
@@ -196,10 +228,11 @@ async function champResults(env, leagueId, s, now) {
 function champView({ srow, evs, st }, now, sids = null) {
   if (!srow) return { season: null, events: [], standings: [] };
   const events = evs.map((e) => {
-    const x = groupView(st.get(e.id), sids);
+    const x = groupView(st.get(e.id), sids), all = JSON.parse(x.ev.stages);
     return { id: e.id, no: e.no, name: x.ev.name, rally: x.ev.rally, opens: x.ev.opens, closes: x.ev.closes,
-      status: eventStatus(x.ev, now), stagesN: JSON.parse(x.ev.stages).length, days: Math.max(1, ...JSON.parse(x.ev.stages).map((y) => y.day || 1)),
-      rows: x.rows, stages: x.stages, finale: isFinale(e.no),
+      status: eventStatus(x.ev, now), stagesN: all.length - shakedownOf(all), days: Math.max(1, ...all.map((y) => y.day || 1)),
+      // (who has only driven the shakedown is not in the rally yet: no row of it)
+      sd: shakedownOf(all), shakedown: x.shakedown || null, rows: x.rows.filter((r) => !r.warming), stages: x.stages, finale: isFinale(e.no),
       ...(isFinale(e.no) ? { points: FINALE_POINTS, power: FINALE_POWER } : {}) };
   });
   const standings = seasonStandings({ points: CAREER.points, power: CAREER.power, best: CAREER.best }, events);
@@ -777,6 +810,7 @@ export async function careerTick(env, now = Date.now()) {
   const dealt = s.index === 0 ? opened : busy || !await mark(env, `ended:${s.index - 1}`) ? false : await dealSeasonGroups(env, s, now);
   const made = busy ? 0 : await makeSeason(env, s, now, { one: true, leagues });   // (a rally a run until the season is made)
   busy = busy || made > 0;
+  if (!busy) busy = await addShakedowns(env, s, now) > 0;   // (rallies made before there were any)
   const sides = busy ? 0 : await makeSides(env, s, now, leagues);   // (the off weeks' side events, a week ahead)
   busy = busy || sides > 0;
   const media = busy || !inOffSeason(s, now) ? 0 : await mediaDay(env, s, now);   // (the next season's media day)
@@ -912,7 +946,9 @@ export async function careerOverview(env, sid, now) {
     return { eventId: e.id, no: e.no, name: e.name, rally: e.rally, opens: e.opens, closes: e.closes, status: e.status,
       finale: isFinale(e.no), stages: e.stagesN, days: e.days,
       drivers: e.rows.length,
-      me: en ? { status: en.status, done: en.done, pos: res && res.pos != null ? res.pos : myRow && myRow.status === 'finished' ? myRow.rank : null,
+      shakedown: !!e.sd,
+      // (done: of the stages that count; warming: the shakedown to drive, or driven, SS1 not started)
+      me: en ? { status: en.status, done: Math.max(0, en.done - e.sd), ...(e.sd && !res ? { warming: en.done < e.sd ? 'on' : 'over' } : {}), pos: res && res.pos != null ? res.pos : myRow && myRow.status === 'finished' ? myRow.rank : null,
         earned: res ? res.earned : null, settled: !!(res && res.settled), points: myStand ? myStand.cells[e.id] || null : null } : null,
       winner: e.status === 'closed' && e.rows[0] && e.rows[0].status === 'finished' ? e.rows[0].name : null };
   });
@@ -943,7 +979,7 @@ export async function careerOverview(env, sid, now) {
       grp, group: groupName(grp), money: m.money, held: m.held, spendable: m.spendable, started: d.started, carId: d.car_id || null,
       loan: now < opens ? null : await loanFor(env, d, cars, m.spendable, s, now),   // (before the first season: the preseason's car)
     },
-    round: thisRally, calendar, standings, groups: await groupsOf(env, d.champ),
+    round: thisRally && { ...thisRally, shakedownResults: shakedownOut(cs.events.find((e) => e.id === thisRally.eventId), sid) }, calendar, standings, groups: await groupsOf(env, d.champ),
     zones: { up: p.up.length, down: p.down.length, classified: p.classified.length },
     sides: await sidesOut(env, s, d.champ, tier, cars, sid, now),
     cars: await carsOut(env, cars, d, m.spendable, epoch, perks, sides),
@@ -964,6 +1000,12 @@ export async function careerOverview(env, sid, now) {
   });
   return out;
 }
+/** The shakedown's times in a driver's group, for CAREER's page: the best of them and mine ([{steamId, name, pos, totalMs,
+ *  me}]), or null (the rally has none). They count for nothing. */
+const SHAKEDOWN_SHOWN = 10;
+const shakedownOut = (e, sid) => (!e.sd ? null : (e.shakedown || []).filter((y, i) => i < SHAKEDOWN_SHOWN || y.steamId === sid)
+  .map((y) => ({ steamId: y.steamId, name: y.name, pos: y.pos, totalMs: y.totalMs, me: y.steamId === sid })));
+
 /** The sponsor's loan car a driver may have: nobody is kept from racing by an empty garage (no car of their championship's
  *  class of their own, up for auction ones included, and none at the dealer they have the money for: all too dear, or sold
  *  out). -> its cheapest car's id, or null. */

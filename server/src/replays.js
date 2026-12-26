@@ -26,6 +26,7 @@
 //   GET  /api/admin/replays             the ones sent to review, newest first (admin key)
 import { routeInfo, teleported } from './validate.js';
 import { noticeStmt } from './social.js';
+import { ssName } from './leagues.js';
 
 export const REPLAY = {
   maxBytes: 1500000,          // a gzip'd file (about 2 h 30 min of stage)
@@ -488,7 +489,7 @@ export async function replaysApi(req, env, path, url, me, now, deps) {
     const q = await env.DB.prepare(`UPDATE replay_requests SET state = 'none', answered = ? WHERE id = ? AND steam_id = ? AND state = 'open'
         RETURNING event_id, stage_no, by`).bind(now, +m[1], me.steam_id).first();
     if (!q) return err('no such request', 404);
-    await noticeStmt(env, q.by, 'replay', `${me.name || 'The driver'} has no replay of SS${q.stage_no + 1} to send (its app kept none).`,
+    await noticeStmt(env, q.by, 'replay', `${me.name || 'The driver'} has no replay of ${await stageLabel(env, q.event_id, q.stage_no)} to send (its app kept none).`,
       `event:${q.event_id}`, now).run();
     return json({ ok: true });
   }
@@ -545,7 +546,7 @@ export async function replaysApi(req, env, path, url, me, now, deps) {
     const evRow = ev && await env.DB.prepare('SELECT name, stages FROM league_events WHERE id = ?').bind(ev.id).first();
     // (routeTrack: the stage's own name, its road on the page's map; the head's is the game's, in the player's language)
     return json(rowOut(row, { mine: !!(me && me.steam_id === row.steam_id), routeTrack: (await stageTrack(env, row.kind, row.ref)) || row.track,
-      ...(evRow ? { event: { id: ev.id, name: evRow.name, stage: ev.no + 1 } } : {}),
+      ...(evRow ? { event: { id: ev.id, name: evRow.name, stage: ev.no + 1, label: ssName(JSON.parse(evRow.stages || '[]'), ev.no) } } : {}),
       publicFrom: await publicFrom(env, row.kind, row.ref) }));
   }
   return null;
@@ -657,7 +658,7 @@ async function upload(env, me, doc, bytes, wantPublic, now, deps) {
   if (run && (s || reqs.length)) stmts.push(env.DB.prepare('UPDATE replay_runs SET uploaded = ? WHERE rid = ?').bind(code, run.rid));
   for (const q of reqs) {
     stmts.push(env.DB.prepare(`UPDATE replay_requests SET state = 'sent', code = ?, answered = ? WHERE id = ?`).bind(code, now, q.id));
-    stmts.push(noticeStmt(env, q.by, 'replay', `${me.name || 'The driver'} sent the replay of SS${q.stage_no + 1} you asked for (${v.verdict === 'clean' ? 'its checks are clean' : 'its checks want a look'}): /r/${code}`,
+    stmts.push(noticeStmt(env, q.by, 'replay', `${me.name || 'The driver'} sent the replay of ${await stageLabel(env, q.event_id, q.stage_no)} you asked for (${v.verdict === 'clean' ? 'its checks are clean' : 'its checks want a look'}): /r/${code}`,
       `event:${q.event_id}`, now));
   }
   if (took) {                                          // (the driver's own note of it, in their inbox)
@@ -666,12 +667,18 @@ async function upload(env, me, doc, bytes, wantPublic, now, deps) {
   if (s && run.kind === 'event' && !took) {
     // (not taken back on its own: the stewards told, with the replay to watch)
     const staff = await env.DB.prepare(`SELECT l.owner FROM league_events ev JOIN leagues l ON l.id = ev.league_id WHERE ev.id = ?`).bind(s.target.id).first();
-    if (staff) stmts.push(noticeStmt(env, staff.owner, 'replay', `${me.name || 'A driver'} sent a replay of their ${s.why === 'missing' ? 'stage with no result' : 'DNF'} on SS${s.target.no + 1} for you to look at: /r/${code}`,
+    if (staff) stmts.push(noticeStmt(env, staff.owner, 'replay', `${me.name || 'A driver'} sent a replay of their ${s.why === 'missing' ? 'stage with no result' : 'DNF'} on ${await stageLabel(env, s.target.id, s.target.no)} for you to look at: /r/${code}`,
       `event:${s.target.id}`, now));
   }
   await env.DB.batch(stmts);
   const stamp = { code, verdict: v.verdict, at: now, mac: await stampOf(env, code, v.digest, v.verdict) };
   return json({ code, verdict: v.verdict, auto: v.auto, report, action, why, public: !!pub, stamp, url: `${deps.site || ''}/r/${code}` });
+}
+
+/** An event's stage as drivers call it (SS1..., Shakedown). */
+async function stageLabel(env, id, no) {
+  const ev = await env.DB.prepare('SELECT stages FROM league_events WHERE id = ?').bind(id).first();
+  return ssName(JSON.parse((ev && ev.stages) || '[]'), no);
 }
 
 const TOOK = /^(DNF taken back|Result put in|SS\d)/;     // (an action that put the run back)
@@ -716,9 +723,10 @@ async function applyProof(env, me, run, s, h, finMs, code, now, deps, back, pena
   } else if (run.kind === 'event') {
     const p = pen != null ? pen : ((h.resets || 0) > 0 ? null : 0);
     if (p == null) notes.push('the game\'s penalty at the finish is not known (respawns): the stewards set the time');
+    const label = await stageLabel(env, s.target.id, s.target.no);
     action = p == null ? 'sent to the stewards' : await back(() => deps.stageTime(s.target.id, me.steam_id, s.target.no,
       finMs, p, `finish shown by the driver's replay /r/${code}`, now, damage).then((r) => (r.error ? r
-      : { ok: true, text: `SS${s.target.no + 1}: ${fmt(finMs + p)}, the rally goes on` })));
+      : { ok: true, text: `${label}: ${fmt(finMs + p)}, the rally goes on` })));
   }
   return { action, notes };
 }

@@ -862,6 +862,11 @@ class Api:
         leaguesapi.js 'superrally'): -> {status 'running', done (the park's stage), superrally, damage {no, parts}}."""
         return self._req('POST', '/api/events/%d/superrally' % int(event_id), {}, auth=True)
 
+    def skip_shakedown(self, event_id, car):
+        """An event's shakedown skipped, started or not (server leaguesapi.js 'skip'; the entry is made in `car`): ->
+        {status 'running', done 1}, SS1 next."""
+        return self._req('POST', '/api/events/%d/skip' % int(event_id), {'car': car}, auth=True)
+
     def route(self, track):
         """A stage's route (to judge a league stage like a daily): [[x, z]...]."""
         return self._req('GET', '/api/route?track=' + urllib.parse.quote(track))['route']
@@ -873,10 +878,13 @@ class Api:
         body = dict({'car': car, 'at': at}, **({'serverAt': server_at} if server_at is not None else {}))
         return self._req('POST', '/api/events/%d/start' % int(event_id), body, auth=True)
 
-    def league_begin(self, event_id, no, at=None, server_at=None):
+    def league_begin(self, event_id, no, at=None, server_at=None, car=None):
         """Stage `no` (0 = SS1) of an event started: {'status': 'running'}, or 'dnf' if it had been started before
-        (not this same start, `at`, sent again). server_at: as league_start's."""
+        (not this same start, `at`, sent again). server_at: as league_start's. car: SS1's after a career rally's shakedown
+        (its career starts there: {'status': 'dnf', 'budget': True} when it can't, the entry still before SS1)."""
         body = dict({'no': no, 'at': at}, **({'serverAt': server_at} if server_at is not None else {}))
+        if car:
+            body['car'] = car
         return self._req('POST', '/api/events/%d/begin' % int(event_id), body, auth=True)
 
     def league_stage(self, event_id, body):

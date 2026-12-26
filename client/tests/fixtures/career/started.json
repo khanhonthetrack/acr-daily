@@ -1274,8 +1274,10 @@
   "stages": 8,
   "days": 1,
   "drivers": 0,
+  "shakedown": true,
   "me": null,
-  "winner": null
+  "winner": null,
+  "shakedownResults": []
  },
  "calendar": [
   {
@@ -1290,6 +1292,7 @@
    "stages": 8,
    "days": 1,
    "drivers": 0,
+   "shakedown": true,
    "me": null,
    "winner": null
   },
@@ -1305,6 +1308,7 @@
    "stages": 8,
    "days": 1,
    "drivers": 0,
+   "shakedown": true,
    "me": null,
    "winner": null
   },
@@ -1320,6 +1324,7 @@
    "stages": 8,
    "days": 1,
    "drivers": 0,
+   "shakedown": true,
    "me": null,
    "winner": null
   },
@@ -1335,6 +1340,7 @@
    "stages": 8,
    "days": 1,
    "drivers": 0,
+   "shakedown": true,
    "me": null,
    "winner": null
   },
@@ -1350,6 +1356,7 @@
    "stages": 4,
    "days": 1,
    "drivers": 0,
+   "shakedown": true,
    "me": null,
    "winner": null
   }

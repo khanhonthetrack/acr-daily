@@ -253,7 +253,11 @@ class BrowserUI:
         entry = ev.get('entry') or {}
         st = entry.get('status')
         if st == 'running':
-            return _('In progress · SS%d of %d') % (entry.get('done', 0) + 1, len(ev.get('stages') or ()))
+            from . import leagues
+            sd = leagues.shakedown_of(ev)
+            if entry.get('done', 0) < sd:
+                return _('In progress · Shakedown')
+            return _('In progress · SS%d of %d') % (entry.get('done', 0) + 1 - sd, len(ev.get('stages') or ()) - sd)
         if st == 'finished':
             return _('Finished · %s') % fmt_ms(entry.get('totalMs') or 0)
         if st in ('dnf', 'dsq'):
