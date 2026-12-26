@@ -75,6 +75,13 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.2.33', date: '2026-12-28', title: N_("A sixth stage for Rallye du Touquet"), photo: 'neyte-rallye-du-touquet',
+    changes: [
+      NEW(N_("DOWNLOADS › TRACKS: Rallye du Touquet by Neyte has a new version: a sixth stage, Lebiez - Créquy, service parks and new road edges.")),
+      NOTE(N_("Rallye du Touquet's other five stages keep the same roads: your times on them stay.")),
+    ],
+  },
+  {
     version: '0.2.32', date: '2026-12-26', title: N_("Fixes for ranked rallies, and clearer crash reports"), photo: 'sweden-3',
     changes: [
       FIX(N_("Ranked and World Rally Series: if the app closed during a stage, driving that stage again afterwards is no longer a DNF.")),

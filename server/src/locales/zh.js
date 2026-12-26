@@ -4631,4 +4631,7 @@ export default {
   "Tracks and cars kept in subfolders of the game's mods folder now show in the game's menu together with those from DOWNLOADS.": "放在游戏 mods 文件夹内子文件夹里的赛道和赛车，现在会与 下载 中的一起显示在游戏菜单里。",
   "REMIX and licence stages whose files were taken out of the game by something else now leave the game's menu too: picking one could crash it.": "文件被其他方式移出游戏的 REMIX 和执照赛段，现在也会从游戏菜单中消失：以前选中它们可能导致游戏崩溃。",
   "ACR Daily no longer switches off your other UE4SS mods. Any it had switched off need switching on once more.": "ACR Daily 不再关闭你的其他 UE4SS 模组。之前已被关闭的需要重新开启一次。",
+  "A sixth stage for Rallye du Touquet": "Rallye du Touquet 新增第六个赛段",
+  "DOWNLOADS › TRACKS: Rallye du Touquet by Neyte has a new version: a sixth stage, Lebiez - Créquy, service parks and new road edges.": "下载 › 赛道：Neyte 制作的 Rallye du Touquet 有新版本：新增第六个赛段 Lebiez - Créquy、维修区和新的路肩。",
+  "Rallye du Touquet's other five stages keep the same roads: your times on them stay.": "Rallye du Touquet 的其他五个赛段道路不变：你在这些赛段上的成绩都会保留。",
 };

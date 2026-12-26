@@ -4631,4 +4631,7 @@ export default {
   "Tracks and cars kept in subfolders of the game's mods folder now show in the game's menu together with those from DOWNLOADS.": "A játék mods mappáján belüli mappákban tartott pályák és autók mostantól a LETÖLTÉSEK pályáival és autóival együtt látszanak a játék menüjében.",
   "REMIX and licence stages whose files were taken out of the game by something else now leave the game's menu too: picking one could crash it.": "Azok a REMIX- és licencszakaszok, amelyek fájljait valami más vette ki a játékból, mostantól a menüjéből is eltűnnek: a kiválasztásuk összeomlaszthatta.",
   "ACR Daily no longer switches off your other UE4SS mods. Any it had switched off need switching on once more.": "Az ACR Daily többé nem kapcsolja ki a többi UE4SS-mododat. A már kikapcsoltakat egyszer újra be kell kapcsolni.",
+  "A sixth stage for Rallye du Touquet": "Hatodik szakasz a Rallye du Touquet-ban",
+  "DOWNLOADS › TRACKS: Rallye du Touquet by Neyte has a new version: a sixth stage, Lebiez - Créquy, service parks and new road edges.": "LETÖLTÉSEK › PÁLYÁK: új változat a Rallye du Touquet-ból, készítette Neyte: hatodik szakasz, Lebiez - Créquy, szervizparkok és új útszélek.",
+  "Rallye du Touquet's other five stages keep the same roads: your times on them stay.": "A Rallye du Touquet másik öt szakaszának útja nem változott: az ott futott időid megmaradnak.",
 };

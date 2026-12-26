@@ -4667,4 +4667,7 @@ export default {
   "Tracks and cars kept in subfolders of the game's mods folder now show in the game's menu together with those from DOWNLOADS.": "Strecken und Autos in Unterordnern des Mods-Ordners vom Spiel erscheinen jetzt zusammen mit denen aus DOWNLOADS im Spielmenü.",
   "REMIX and licence stages whose files were taken out of the game by something else now leave the game's menu too: picking one could crash it.": "REMIX- und Lizenzstrecken, deren Dateien von etwas anderem aus dem Spiel genommen wurden, verschwinden jetzt auch aus dem Spielmenü: Eine davon zu wählen konnte es abstürzen lassen.",
   "ACR Daily no longer switches off your other UE4SS mods. Any it had switched off need switching on once more.": "ACR Daily schaltet deine anderen UE4SS-Mods nicht mehr aus. Bereits ausgeschaltete musst du einmal wieder einschalten.",
+  "A sixth stage for Rallye du Touquet": "Eine sechste Etappe für die Rallye du Touquet",
+  "DOWNLOADS › TRACKS: Rallye du Touquet by Neyte has a new version: a sixth stage, Lebiez - Créquy, service parks and new road edges.": "DOWNLOADS › STRECKEN: Neue Version der Rallye du Touquet von Neyte: eine sechste Etappe, Lebiez - Créquy, Serviceparks und neue Straßenränder.",
+  "Rallye du Touquet's other five stages keep the same roads: your times on them stay.": "Die anderen fünf Etappen der Rallye du Touquet behalten ihre Straßen: deine Zeiten darauf bleiben.",
 };
