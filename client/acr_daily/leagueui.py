@@ -1762,7 +1762,7 @@ class LeaguesUI:
         run['wreck_at'] = 0
         run['ignore_code'] = run['ignore_diag'] = None
         self._league_judge_start(run)
-        self.mod_files(run['ev']['stages'][run['no']], run['car'])      # (an event gone on with since the app started: read now)
+        self.mod_files(run['ev']['stages'][run['no']], run.get('car'))      # (an event gone on with since the app started: read now)
         if run.get('ignore') and not run.get('again') and run.get('ignore_code'):
             self._league_report_ignored(run)
 
@@ -1955,7 +1955,7 @@ class LeaguesUI:
         r = dict(run['judge'].result)
         if run.get('camera_checked'):
             r['cameraChecked'] = True
-        files = self.mod_files(ev['stages'][k], run['car'])
+        files = self.mod_files(ev['stages'][k], run.get('car'))
         if files:                                  # (a mod's stage or car: which files they were, modprint.py)
             r['modFiles'] = files
         # the car as it crossed the line (the game mod keeps it from the line on: drive.lua, and puts it on the next
@@ -2270,7 +2270,7 @@ class LeaguesUI:
         ev, k, r = run['ev'], run['no'], run['wait']['result']
         run['wait'] = None
         if not r.get('modFiles'):                  # (still being read at the finish)
-            r['modFiles'] = self.mod_files(ev['stages'][k], run['car'])
+            r['modFiles'] = self.mod_files(ev['stages'][k], run.get('car'))
         time_ms, pen_ms = self._league_send_stage(ev['id'], k, r, o)
         done = 'SS%d · %s' % (k + 1, fmt_ms(time_ms + pen_ms))
         if k + 1 < len(ev['stages']) and leagues.leg_starts(ev, k + 1):
