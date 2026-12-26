@@ -107,6 +107,8 @@ class SignInUI:
             self._lang_picker(links, c.PANEL).pack(side='right', padx=(0, 14))
         self._gate_box = cv.create_window(0, 0, window=box, anchor='w')
         cv.bind('<Configure>', lambda e: self._gate_later(e.width, e.height))
+        # (its own size known only once it is laid out, and another with the QR code or another language: placed again)
+        box.bind('<Configure>', lambda e: e.widget is box and cv.coords(self._gate_box, self._gate_x(cv.winfo_width()), cv.winfo_height() / 2))
         self._gate_drawn(max(r.winfo_width(), 2), max(r.winfo_height(), 2))
 
     # -------------------------------------------------------------- the phone's way (qrsignin.py)
