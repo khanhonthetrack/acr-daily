@@ -204,6 +204,48 @@ def career_event(entry=None, **x):
                 budget={'kind': 'career', 'canEnter': True, 'why': None, 'balance': 900, 'perMin': 25, 'paid': False}, **x)
 
 
+class AnotherSurface(unittest.TestCase):
+    """A leg on another surface: the car goes on with its damage, not with the setup of the surface before (Discord, 26 Dec
+    2026: Sweden's ride height on in Alsace and Monte Carlo)."""
+    SNOW, TAR, OWN = ({'id': i, 'by': {'Ride': v}} for i, v in (('snow', '20'), ('tar', '5'), ('own', '6')))
+
+    def go(self, places, done, kept, picked=None):
+        ev = event(running(done, damage={'no': done - 1, 'parts': {'Engine': 40.0}}))
+        ev['stages'] = [dict(ev['stages'][0], shakedown=None, stageId=s, track=t, name=t, day=i + 1, service=True, leg=True)
+                        for i, (s, t) in enumerate(places)]
+        ui, sent = UI(ev, done), []
+        ui.ingame_app = None
+        ui.ingame_drive = lambda setup, *a, **k: sent.append(setup)
+        cars = {k: {'v': 1, 'car': {'dents': k}, 'tyres': {'t': 1}, 'setup': s} for k, s in kept.items()}
+        with mock.patch.object(leagueui.ingamedrive, 'ready', return_value=True), \
+                mock.patch.object(leagues, 'plan', return_value=('next-leg', 1)), \
+                mock.patch.object(leagues, 'kept_car', side_effect=lambda _id, no, entry=None: cars.get(no)), \
+                mock.patch('acr_daily.setups.picked', return_value=picked):
+            self.assertTrue(ui._league_drive_in_game(ev, CAR, b''))
+        self.assertEqual(sent[0]['damage'], {'Engine': 40.0})
+        self.assertEqual(sent[0]['whole']['car'], {'dents': done - 1}, 'the car itself goes on')
+        self.assertEqual(sent[0]['whole']['tyres'], {'t': 1})
+        return sent[0]['whole'].get('setup'), sent[0].get('carSetup')
+
+    SWE, ALS, MON, GRE = (('SwedenS1VargasenCut3Forward', 'Sweden Vargasen South'), ('AlsaceS4SaverneShort1Forward', 'Alsace Obersteigen'),
+                          ('MonteCarloS2SisteronFullForward', 'Monte Carlo Sisteron'), ('GreeceS3ElatiaFullForward', 'Greece Elatia'))
+
+    def test_the_setup_stays_with_its_surface(self):
+        self.assertEqual(self.go([self.SWE, self.ALS], 1, {0: self.SNOW}), (None, None), 'the game\'s own for the place')
+        self.assertEqual(self.go([self.ALS, self.MON], 1, {0: self.TAR}), (self.TAR, None), 'tarmac both: it goes on, as before')
+        self.assertEqual(self.go([('X1Y', 'Somewhere new'), self.ALS], 1, {0: self.SNOW}), (self.SNOW, None), 'not known: as before')
+
+    def test_back_on_a_surface_its_last_setup_there(self):
+        self.assertEqual(self.go([self.ALS, self.SWE, self.MON], 2, {0: self.TAR, 1: self.SNOW}), (None, self.TAR))
+        self.assertEqual(self.go([self.GRE, self.SWE, self.MON], 2, {0: self.TAR, 1: self.SNOW}), (None, None))
+
+    def test_the_one_picked_for_that_stage_first(self):
+        self.assertEqual(self.go([self.ALS, self.SWE, self.MON], 2, {0: self.TAR, 1: self.SNOW}, {'stage': 'x', 'setup': self.OWN}),
+                         (None, self.OWN))
+        self.assertEqual(self.go([self.SWE, self.ALS], 1, {0: self.SNOW}, {'stage': None, 'setup': self.SNOW}), (None, None),
+                         'one for any stage may be the snow\'s')
+
+
 class Career(unittest.TestCase):
     """The user, 26 Dec 2026: "Put this in career as well ... The shakedown is free, single stage, you can skip or take part
     and retire. Its free, no damage carries"."""

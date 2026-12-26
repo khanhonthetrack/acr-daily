@@ -258,7 +258,13 @@ class Party:
         kept = self.cars.get(str(seat)) or {}
         if rally.get('damage') != 'carry' or stage.get('service') or kept.get('carId') != car_id or kept.get('no') != (stage.get('no') or 0) - 1:
             return None
-        return kept.get('whole')
+        whole = kept.get('whole')
+        last = next((s for s in rally.get('stages') or [] if s.get('no') == kept.get('no')), {})
+        from .setupsui import surface_of
+        a, b = (surface_of(s.get('rally')) or surface_of(s.get('stageId')) for s in (last, stage))
+        if a and b and a != b and isinstance(whole, dict):   # (another surface: the game's own setup for it, leagues.carried_car)
+            whole = {k: v for k, v in whole.items() if k != 'setup'}
+        return whole
 
     def _keep_car(self, seat, no, car_id):
         from . import ingamedrive

@@ -1216,7 +1216,9 @@ class LeaguesUI:
             setup.update(gear.for_setup(self.s, ev, car['id'], rec['leg']))   # (the tyres and livery picked: gear.py)
             setup['damage'] = rec['damage']
             if rec.get('whole'):                   # (the whole car at that line, kept on this PC: body, tyres and all)
-                setup['whole'] = rec['whole']
+                setup['whole'], own = leagues.carried_car(ev, rec['start'], rec['whole'], car['id'])
+                if own:                            # (another surface: its own setup)
+                    setup['carSetup'] = own
         except (saveslot.SaveError, KeyError, ValueError, IndexError):
             return False
         waiting.note('%s: SS%d lost by the game; on from SS%d with the car as it finished (%s%s)' % (
@@ -1305,7 +1307,9 @@ class LeaguesUI:
                 setup['damage'] = dict(d['parts'])
                 whole = leagues.kept_car(ev['id'], done - 1, entry)
                 if whole is not None:
-                    setup['whole'] = whole
+                    setup['whole'], own = leagues.carried_car(ev, done, whole, car['id'])
+                    if own:                        # (another surface: its own setup)
+                        setup['carSetup'] = own
                 waiting.note('%s: SS%d starts a new leg, the car as it finished SS%d (%s)' % (
                     ev['name'], done + 1, done, ', '.join('%s %g' % x for x in sorted(d['parts'].items())) or 'intact'))
             wear = ss1_damage(ev, car)
