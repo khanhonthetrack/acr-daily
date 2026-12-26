@@ -92,7 +92,7 @@ test('the league template: two rounds, the second one opening when the first clo
 test('the template: the cup\'s has no name, dates or season; the rally\'s no season', () => {
   assert.ok(!templateTable(CAT, 'cup').head.some((h) => ['Event', 'Opens', 'Closes', 'Season'].includes(h)));
   assert.ok(!templateTable(CAT, 'rally').head.includes('Season') && templateTable(CAT, 'rally').head.includes('Opens'));
-  assert.equal(templateTable(CAT, 'league').head.length, 26);
+  assert.equal(templateTable(CAT, 'league').head.length, 27);
   assert.ok(templateTable(CAT, 'league').head.includes('Camera'));
   assert.ok(templateCsv(CAT).startsWith('\ufeffEvent,Opens,'), 'the BOM that makes Excel read UTF-8');
 });
@@ -604,7 +604,10 @@ test('Turns to, Live splits and Real weather: read and checked; the coordinates 
     const h = templateTable(CAT, mode).head;
     assert.ok(h.includes('Turns to') && h.includes('Live splits'), mode);
     assert.equal(h.includes('Real weather'), mode !== 'cup', mode);
+    assert.equal(h.includes('Results to own stage'), mode === 'league' || mode === 'rally', mode);
   }
+  const own = imp('Event,Opens,Closes,Car,Day,Stage,Time,Results to own stage,Hide times\nOwn One,2026-12-05 18:00,2026-12-09 20:00,VW Polo GTI R5,1,Wales: Afon Bidno - Severn,09:00,yes,yes');
+  assert.deepEqual([own.errors, own.events[0].body.rules.ownStages, own.events[0].body.hide.times], [[], true, false]);
   assert.equal(imp(templateCsv(CAT, 'league', { now: NOW })).events[0].body.stages[1].turnsTo, 'LightRain', 'the example shows it');
 });
 

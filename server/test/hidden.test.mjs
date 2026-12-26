@@ -336,6 +336,9 @@ test('in the middle of a rally: its results as they stood after my last stage, a
   db.prepare(`INSERT INTO league_penalties (event_id, steam_id, stage_no, ms, reason, by, created) VALUES (?, ?, 1, 5000, 'cut', ?, 0)`).run(id, ANN, ANN);
   const see = async (me, o) => (await call(env, `/api/events/${id}`, me, o)).body;
   const table = (b) => b.standings.map((r) => [r.name, r.rank || null, r.status, r.totalMs, r.stages.map((x) => x && x.totalMs)]);
+  assert.equal((await see(BEN)).upTo, undefined, 'its organizer has not turned it on');
+  const rules = (r) => db.prepare('UPDATE league_events SET rules = ? WHERE id = ?').run(JSON.stringify(r), id);
+  rules({ ownStages: true });
   let b = await see(BEN);
   assert.equal(b.upTo, 0);
   assert.ok(b.standings.length === 3 && b.standings.every((r) => r.status === 'running' && !r.rank && r.stages.every((x) => x === null)), 'started, nothing driven: no times');
@@ -349,10 +352,10 @@ test('in the middle of a rally: its results as they stood after my last stage, a
   assert.deepEqual([await live(BEN), await live(CID)], [[null], [400000]]);
   // everyone else sees it all: who isn't in it, signed out, its owner, who has retired
   for (const who of [CID, null, ANN, DEE]) assert.deepEqual([(await see(who)).upTo, (await see(who)).standings[0].totalMs], [undefined, 405000], String(who));
-  // its organizer wants the others' times on the stage (live splits): all of it; so too once it is over
-  db.prepare("UPDATE league_events SET rules = '{\"splits\":true}' WHERE id = ?").run(id);
-  assert.equal((await see(BEN)).upTo, undefined);
-  db.prepare("UPDATE league_events SET rules = '{}' WHERE id = ?").run(id);
+  // CAREER's have it without the rule; once it is over: all of it
+  rules({});
+  db.prepare("UPDATE leagues SET career = 'rookie-m'").run();
+  assert.equal((await see(BEN)).upTo, 1);
   assert.equal((await see(BEN, { now: NOW + 3 * 86400000 })).upTo, undefined);
   time(BEN, 1, 160000);
   db.prepare("UPDATE league_entries SET done = 2, status = 'finished' WHERE steam_id = ?").run(BEN);

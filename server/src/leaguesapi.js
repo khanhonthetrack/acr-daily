@@ -1236,10 +1236,11 @@ export async function crewsOfEvent(env, eventId) {
 }
 
 /** How many stages of an event a driver in the middle of it sees the results of: those they have done (hidden.js upTo), or null: all.
- *  A championship's or a rally's only; not a live one's (its drivers follow each other), nor with live splits on (the organizer wants
- *  the others' times beside the driver's on the stage), nor for its staff, who steward it. entry: the driver's, or null. */
+ *  A championship's or a rally's whose organizer turned it on (rules.ownStages), and CAREER's; not a live one's (its drivers follow each
+ *  other), nor for its staff, who steward it. entry: the driver's, or null. */
 function upToOf(ev, l, role, entry, now) {
-  if (!entry || !STEWARDED.has(l.kind) || isStaff(role) || isLiveEvent(ev, l.kind) || (JSON.parse(ev.rules || '{}') || {}).splits) return null;
+  if (!entry || !STEWARDED.has(l.kind) || isStaff(role) || isLiveEvent(ev, l.kind)) return null;
+  if (!l.career && !(JSON.parse(ev.rules || '{}') || {}).ownStages) return null;
   return entryState(entry, ev, now).status === 'running' ? entry.done : null;
 }
 

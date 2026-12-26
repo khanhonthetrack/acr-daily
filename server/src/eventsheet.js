@@ -103,6 +103,8 @@ export const COLUMNS = [
     help: `A retirement keeps the driver in: the slowest time + this many minutes for each stage missed (0 to ${LIMITS.retireMinutes}). 0: a retirement is out of the event.`, def: '0' },
   { key: 'splits', head: 'Live splits', modes: MODES, width: 9, list: 'yesno', aliases: ['splits', 'livesplit'],
     help: 'yes: each driver sees where they stand at every split. The stage times are then not hidden.', def: 'no' },
+  { key: 'own_stages', head: 'Results to own stage', modes: ['league', 'rally'], width: 12, list: 'yesno', aliases: ['ownstages', 'resultstoownstage', 'resultsuptoownstage'],
+    help: "yes: while driving, each driver sees the results only up to the last stage they finished. The stage times are then not hidden until the end. Not together with live splits.", def: 'no' },
   { key: 'real_weather', head: 'Real weather', modes: ['league', 'rally', 'custom'], width: 24, text: true, aliases: ['realweather', 'realworldweather', 'weatherof', 'place'],
     help: 'The real weather of a place: a town or city anywhere ("Rome", "Rome, Italy") or its coordinates ("Rome (41.89, 12.48)"). Each stage gets its real weather on its day (day 1 is the day the event opens), at its start time, looked up 3 hours before it opens; until then each stage keeps its own Weather. It replaces Turns to as well.',
     def: 'the Weather of each stage' },
@@ -518,6 +520,9 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
     if (flag('splits')) {                    // (live splits show the others' times: the times are not hidden then, checkEvent)
       rules.splits = true;
       if (hide && hide.times) warn(`Event "${label}": live splits show the stage times, so they are not hidden ("Hide times" is read as no).`, setting('hide_times').at);
+    } else if (flag('own_stages')) {         // (the times show stage by stage: not hidden till the end, checkEvent)
+      rules.ownStages = true;
+      if (hide && hide.times) warn(`Event "${label}": the results show up to each driver's own stage, so they are not hidden until the end ("Hide times" is read as no).`, setting('hide_times').at);
     }
     const rw = setting('real_weather');
     if (rw.val) {
@@ -895,7 +900,7 @@ export function exportEvents(evs, cat, { tz = null } = {}) {
     const head = { event: ev.name, opens: when(ev.opens), closes: when(ev.closes), car: ev.car || '', class: classes.join(', '),
       respawn: rules.respawn === false ? 'off' : 'on', assists: rules.assists || 'any', camera: rules.camera === 'cockpit' ? 'cockpit' : 'any', hardcore: yn(rules.hardcore),
       retire: rules.retire ? String(rules.retire) : '', hide_stages: yn(hide && hide.stages), hide_weather: yn(hide && hide.weather), hide_times: yn(hide && hide.times),
-      splits: yn(rules.splits), real_weather: rules.realWeather && rules.realWeather.name ? `${rules.realWeather.name} (${rules.realWeather.lat}, ${rules.realWeather.lon})` : '' };
+      splits: yn(rules.splits), own_stages: yn(rules.ownStages), real_weather: rules.realWeather && rules.realWeather.name ? `${rules.realWeather.name} (${rules.realWeather.lat}, ${rules.realWeather.lon})` : '' };
     if (!rules.hardcore) {                                  // (Hardcore Mode locks these: leaving them empty says so)
       Object.assign(head, { damage: rules.damage === false ? 'off' : rules.damageIntensity || 'light', wear: rules.wear || 'light',
         failures: rules.failures || 'off', penalty: rules.penalty || 'light' });
