@@ -118,6 +118,19 @@ test('the stewards: no time, penalty or cancelling on it', async () => {
   assert.equal((await post(env, id, ANN, 'penalty', { steamId: BEN, reason: 'a check', stage: '2', seconds: '5' })).status, 200);
 });
 
+test('a warm-up: its car\'s damage is never kept, SS1\'s is', async () => {
+  const { env, id } = world();
+  const damage = { Engine: 12.5 };
+  await post(env, id, BEN, 'start', { car: CAR, at: NOW - 900000 });
+  await post(env, id, BEN, 'stage', { no: 0, timeMs: 200000, penaltyMs: 0, damage, carState: 'eJwDAAAAAAE=' });
+  let e = await mine(env, id, BEN);
+  assert.deepEqual([e.done, e.damage, e.carState], [1, null, null]);
+  await post(env, id, BEN, 'begin', { no: 1, at: NOW - 600000 });
+  await post(env, id, BEN, 'stage', { no: 1, timeMs: 300000, penaltyMs: 0, damage });
+  e = await mine(env, id, BEN);
+  assert.deepEqual([e.damage.no, e.damage.parts], [1, damage]);
+});
+
 test('every stage after it cancelled: finished, the shakedown never holds anyone back', async () => {
   const { env, id } = world();
   const cancel = (op, no) => post(env, id, ANN, 'steward', { op, stage: no, reason: 'the stage broke' });

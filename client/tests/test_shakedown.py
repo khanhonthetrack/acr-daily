@@ -51,6 +51,22 @@ class Model(unittest.TestCase):
         self.assertTrue(leagues.opens_rally(ev, 1))
         self.assertFalse(leagues.opens_rally(ev, 2))
 
+    def test_a_wrecked_shakedown_car_never_reaches_ss1(self):
+        # DRIVE in the running game, the entry holding the shakedown's damage (a server that kept it): none of it set up
+        ev = event(running(1, damage={'no': 0, 'parts': {'Engine': 0.0}}, carState={'no': 0, 'z': 'x'}))
+        ui = UI(ev, 1)
+        sent = []
+        ui.ingame_app = None
+        ui.ingame_drive = lambda setup, *a, **k: sent.append(setup)
+        with mock.patch.object(leagueui.ingamedrive, 'ready', return_value=True), \
+                mock.patch.object(leagues, 'rally_state', return_value=('this', {'leg': 0, 'done': 1})), \
+                mock.patch.object(leagues, 'is_parked', return_value=False):
+            self.assertTrue(ui._league_drive_in_game(ev, CAR, b''))
+        self.assertEqual(len(sent), 1)
+        self.assertNotIn('damage', sent[0])
+        self.assertNotIn('whole', sent[0])
+        self.assertTrue(sent[0]['stages'])
+
     def test_what_waits_to_be_sent(self):
         ev = event(running(0))
         leagues.with_pending([ev], [{'kind': 'dnf', 'eventId': 9, 'no': 0, 'reason': 'retired'}])

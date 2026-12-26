@@ -1827,8 +1827,9 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
       ? live0 : null;
     const done = nextStage(stages, entry.done + 1);      // (only cancelled stages left: finished, issue #126)
     const status = statusAt(stages, done);
-    const dmg = carDamage(b.damage, no2);                // (the car at the finish line: the next stage after a crash)
-    const whole = carState(b.carState, no2);             // (all of it, the mod's copy: kept too, replacing the last)
+    // (the shakedown is a warm-up: its car's damage is never kept, SS1 starts with a fresh one)
+    const dmg = no2 < sd ? null : carDamage(b.damage, no2);     // (the car at the finish line: the next stage after a crash)
+    const whole = no2 < sd ? null : carState(b.carState, no2);  // (all of it, the mod's copy: kept too, replacing the last)
     await env.DB.batch([
       env.DB.prepare(`INSERT INTO league_stage_times (event_id, steam_id, stage_no, time_ms, penalty_ms, splits, live_splits, started, created)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`).bind(ev.id, me.steam_id, no2, timeMs, penMs, splits ? JSON.stringify(splits) : null,
