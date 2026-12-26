@@ -2339,7 +2339,10 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         ig = self.ingame_app
         from_game = ig.shown
 
+        self.drive_why = ''
+
         def fail(why):
+            self.drive_why = why                  # (why the running game couldn't: licences.start_again)
             words = _('Not set up in the game: %s.') % ingamedrive.why_words(why)
             waiting.note('in-game DRIVE %s failed: %s' % (what, why))
             self.sub_l.configure(text=words)

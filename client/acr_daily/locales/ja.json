@@ -1977,6 +1977,7 @@
  "the game did not answer": "ゲームが応答しませんでした",
  "the game mod is too old": "ゲームの MOD が古すぎます",
  "the set-up was refused": "設定が拒否されました",
+ "the stage is missing from the stage list the game loaded": "ゲームが読み込んだステージ一覧にこのステージがありません",
  "Today's times": "今日のタイム",
  "PLAY": "プレイ",
  "Press PLAY to start the game.": "「プレイ」を押してゲームを起動します。",

@@ -100,8 +100,40 @@ steps[2] = function(t)
     return true
 end
 
+-- The stages of a set-up with no row in the stage table the game itself has loaded: setting a rally up on one crashes the
+-- game as it picks the tyres (what report #765's crashes look like: every Continental test, 24-25 Dec 2026). The app looks
+-- in the mods' files before it asks (remix.table_without); this is what the game really has, whichever container won.
+-- -> the first such stage, or nil (all there, or the table can't be read: as before). Only a remixed or licence stage is
+-- refused for it: their row is named as the stage's id is; any other is only noted in the log.
+local VARIANTS = "/Game/Data/Database/Main/TrackSelection/DT_TracksVariants.DT_TracksVariants"
+local GAME_ROW = "weless4hafrensouthfullforward"         -- (a stage of the game's own, spelled so: with it, the table is a whole one)
+local function without_row(stages)
+    local have, n = {}, 0
+    pcall(function()
+        local dt = StaticFindObject(VARIANTS)
+        if not (dt and dt:IsValid()) then return end
+        dt:ForEachRow(function(name)
+            local nm = type(name) == "string" and name or nil
+            if not nm then pcall(function() nm = name:ToString() end) end
+            if nm then have[nm:lower()], n = true, n + 1 end
+        end)
+    end)
+    if not have[GAME_ROW] then log("the game's stage table not read (%d rows)", n) return nil end
+    for _, st in ipairs(stages) do
+        local id = tostring(st.track)
+        if not have[id:lower()] then
+            log("no row for %s in the game's stage table (%d rows)", id, n)
+            if id:match("^SG%d+L%d") or id:match("^SGN%x%x%x%x%x%x%x%x") then return id end
+        end
+    end
+    return nil
+end
+D._without_row = without_row                             -- (tests: test_mod_snapshot.lua)
+
 steps[3] = function(t)
     local s = job.setup
+    local lost = without_row(s.stages)
+    if lost then error("no stage row " .. lost, 0) end
     local L = lib()
     local pc = UEHelpers.GetPlayerController()
     L:SetRaceEventRallyWeekendCalendarPreset(pc, FName(s.preset))
