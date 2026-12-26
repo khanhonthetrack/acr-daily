@@ -108,7 +108,14 @@ a{color:inherit}
 .comm .links a:hover{color:var(--acct,#FF4655)}
 .comm .links svg{width:16px;height:16px;fill:currentColor}
 .stage{padding:20px 0 40px;border-top:2px solid var(--fg)}
-.plate{display:flex;align-items:baseline;gap:14px}
+/* side by side, both share their rows: the names, the specs, the maps and the sheets level, whatever one has more of (the wager's box, who set it, a
+   name on two lines: the user, 26 Dec 2026) */
+@media (min-width:861px){
+  .stages>.stage{display:grid;grid-row:span 6;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}
+  .stages>.stage>.plate{grid-row:1}.stages>.stage>.name{grid-row:2}.stages>.stage>.setby{grid-row:3}.stages>.stage>.spec{grid-row:4}
+  .stages>.stage>.map{grid-row:5;width:100%;align-self:start}.stages>.stage>.sheet{grid-row:6;min-width:0}
+}
+.plate{display:flex;align-items:center;gap:14px}
 .ss{font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.08em;color:var(--acct,#FF4655)}
 .where{font:600 13px/1 'Barlow Condensed',sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--fg2)}
 .name{font:700 clamp(40px,5vw,60px)/.95 'Barlow Condensed',sans-serif;text-transform:uppercase;letter-spacing:.01em;margin:12px 0 22px}

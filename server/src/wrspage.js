@@ -54,7 +54,7 @@ const CSS = `<style>
 .wrs .se .t{font:800 20px/1 "Barlow Condensed",sans-serif;letter-spacing:.03em;display:flex;justify-content:space-between;align-items:baseline;gap:6px}
 .wrs .se .t small{font:600 12px/1 Barlow,sans-serif;color:var(--fg2);letter-spacing:.04em}
 .wrs .se .s{font-size:13px;color:var(--fg2);font-variant-numeric:tabular-nums}
-.wrs .se .a{display:flex;gap:6px;flex-wrap:wrap}
+.wrs .se .a{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto}
 .wrs .btn{background:var(--wrs-orange);color:#fff;border:0;font:700 13px/1 Barlow,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:9px 12px;
   cursor:pointer;text-decoration:none;display:inline-block}
 .wrs .btn.q{background:transparent;color:var(--fg2);border:1px solid var(--line)}.wrs .btn.g{background:#30D158;color:#04140E}

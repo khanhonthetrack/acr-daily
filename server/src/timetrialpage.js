@@ -8,7 +8,12 @@ import { t, tq, tqp } from './i18n.js';
 import { ASSISTS_CSS, ASSISTS_JS } from './assists.js';
 
 const CSS = `<style>
-.tts{display:grid;grid-template-columns:1fr 1fr;gap:28px 40px;margin-top:30px}
+.tts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 40px;margin-top:30px}
+.tts>.ttc{padding-bottom:28px}
+/* side by side, both share their rows, as the dailies' (src/site.js): one may have a longer name, a button to enter, a pot */
+@media(min-width:901px){.tts>.ttc{display:grid;grid-row:span 9;grid-template-rows:subgrid;grid-template-columns:minmax(0,1fr)}
+  .tts .ss{grid-row:1}.tts h2{grid-row:2}.tts .car{grid-row:3}.tts .cond{grid-row:4}.tts .map{grid-row:5;width:100%;align-self:start}.tts .onstage{grid-row:6}
+  .tts .acts{grid-row:7}.tts .pot{grid-row:8}.tts .tablewrap{grid-row:9;min-width:0}}
 .ttc{border-top:3px solid var(--tt);padding-top:16px;min-width:0}
 .ttc .ss{font:700 15px/1 'Barlow Condensed',sans-serif;letter-spacing:.08em;color:var(--tt);text-transform:uppercase}
 .ttc .ss span{color:var(--fg3);margin-left:10px;letter-spacing:.12em;font-size:13px}
