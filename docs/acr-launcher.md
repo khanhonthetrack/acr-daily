@@ -154,12 +154,12 @@ driven with show it to the organizer when the tuning is written into the car's o
 | | |
 |---|---|
 | The logo on our buttons | **Yes** (26 Dec 2026) |
-| The library's pictures and descriptions on our cards | **ASSUMED, NOT ANSWERED YET** (the user, 26 Dec 2026: "assume agreed, will revisit when I get the answer"). Built for that yes: **don't release before it's here** |
+| The library's pictures and descriptions on our cards | **Yes** (told by the user, 26 Dec 2026) |
 
 What it does: the cards of the library's stages and cars, in DOWNLOADS and on the MODS page, have the picture and the words of its list, with *Picture and
 description: ACR Launcher* under them. Pictures are loaded from its own address; we keep no copy. Words stay in the language they're written in.
 
-If it's a no: `THEIRS.shown = false` in `server/src/poolmods.js`, and deploy. The cards are back to the stage's map or our own photo at once (the MODS page
+Should that ever change: `THEIRS.shown = false` in `server/src/poolmods.js`, and deploy. The cards are back to the stage's map or our own photo at once (the MODS page
 within the hour), and the next reading empties what was kept. Nothing in the app needs changing.
 
 ## What would help, from VictorLab75
@@ -168,9 +168,8 @@ Nothing depends on these; each would replace a guess.
 
 1. In `catalog/mods.json`: the stage ids and the car id of each entry, and `"access": "members"` for one that isn't for everyone.
 2. An argument to open a mod's page (`AcrLauncher.exe --mod <id>`), so the button leads straight to it.
-3. A yes, in writing, to the library's pictures and descriptions (below).
-4. Pace notes exported to a file and imported from one, as its setups are: then they can be shared here.
-5. The Car Tuner's changes in a container whose name says so (`AcrLauncherTuning...`), so an event can tell a tuned car.
+3. Pace notes exported to a file and imported from one, as its setups are: then they can be shared here.
+4. The Car Tuner's changes in a container whose name says so (`AcrLauncherTuning...`), so an event can tell a tuned car.
 
 ## What the two apps agreed on (25 Dec 2026)
 
