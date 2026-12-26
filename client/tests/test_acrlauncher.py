@@ -356,19 +356,19 @@ class Shown(Folder):
         get.assert_called_once()
         self.assertEqual((run.called, self.web.called, self.ask.call_count), (False, False, 2))
 
-    def test_not_on_this_pc_its_setup_on_linux_too(self):
-        """Into the game's own Proton prefix, as this app (tried with 0.1.21 in GE-Proton 11, 26 Dec 2026)."""
+    def test_on_linux_its_own_version_from_its_page(self):
+        """A Linux program since 0.1.21, outside the prefix: its Windows setup is never put there from here."""
         self.path.return_value = None
         with mock.patch.object(communityui.proton, 'is_wine', return_value=True), mock.patch.object(communityui.threading, 'Thread') as t:
             self.ask.return_value = False
             self.a.launcher_open()
-            t.assert_not_called()
-            self.assertNotIn('Windows', self.ask.call_args.args[1])
+            self.open.assert_not_called()
+            self.assertIn('.tar.gz', self.ask.call_args.args[1])
             self.ask.return_value = True
             self.a.launcher_open()
-            t.assert_called_once()
-        self.open.assert_not_called()
-        self.assertIn("isn't on this PC", self.a._launcher_words(POLAND, 'launcher')[0])
+            self.open.assert_called_once_with()
+            t.assert_not_called()
+            self.assertIsNone(self.a._launcher_words(POLAND, 'launcher'))     # (not "isn't on this PC": it can't be seen from here)
 
     def test_drive_without_it_says_who_has_it(self):
         ch = {'requires': 'pool-poland', 'stageId': 'RallyMikolajkiFullForward'}

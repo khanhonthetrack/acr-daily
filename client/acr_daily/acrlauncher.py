@@ -171,7 +171,7 @@ def running():
 
 
 def _say_game():
-    """Linux: where the game is, for ACR Launcher started from here (it looks there first). By itself it finds only what Proton wrote
+    """Linux: where the game is, for its Windows version in this prefix, started from here (it looks there first). By itself it finds only what Proton wrote
     down at the game's last start, and nothing in a prefix the game hasn't run in yet."""
     from . import modinstall, proton
     if proton.is_wine() and not os.environ.get('ACR_GAME_DIR'):
@@ -245,9 +245,6 @@ def get_setup(progress=None, cancel=None):
 def _from_the_web(p, url):
     """Marked as a browser marks a download, so that Windows checks it as it would then (SmartScreen, Smart App Control): it isn't
     ours, and the player is to be asked what they would be asked anyway."""
-    from . import proton
-    if proton.is_wine():                                 # (Linux: no such marks, and nothing that reads them)
-        return
     try:
         with open(p + ':Zone.Identifier', 'w', encoding='ascii') as f:
             f.write('[ZoneTransfer]\r\nZoneId=3\r\nHostUrl=%s\r\n' % url)
@@ -257,7 +254,6 @@ def _from_the_web(p, url):
 
 def run_setup(p):
     """Its setup opened, with its own window and questions, as a double click on it does (Windows' warnings too). Raises OSError."""
-    _say_game()                                          # (it can start ACR Launcher at its end)
     try:
         os.startfile(p)                                  # noqa: S606
     except AttributeError:

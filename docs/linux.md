@@ -34,12 +34,16 @@ the game would wait until you close ACR Daily.
 
 ## ACR Launcher
 
-[ACR Launcher](acr-launcher.md) is a Windows program too, and runs in the same place: the **ACR LAUNCHER** tile in the app
-downloads its setup and opens it, and it finds the game by itself. (0.1.21, tested in GE-Proton 11-20 and 10-34. Wine 9 is too old for it.)
+[ACR Launcher](acr-launcher.md) has a Linux version of its own since 0.1.21. Take `AcrLauncher-Linux-<version>.tar.gz` from
+[its releases](https://github.com/VictorLab75/AssettoCorsaRally-Launcher/releases), unpack it in your home folder and run `AcrLauncher`;
+the README in it says the rest. Its maker says it has had little testing, and that wheels and pedals, voice pacenotes and Car Studio
+aren't in it yet.
 
-- **Close ACR Launcher before you play**: the game doesn't start while it is open. Press PLAY in ACR Daily and it reminds you.
-- Start the game from ACR Daily or from Steam. ACR Launcher's own Launch buttons didn't reach Steam in our test.
-- Its setup makes no menu entry on Linux. Open it with the tile.
+- It runs outside Proton, so it can stay open while you play.
+- The **ACR LAUNCHER** tile opens its download page: ACR Daily can't see where you unpacked it, so open it from its folder.
+- After putting mods in or out, start the game with **PLAY** in ACR Daily: it can't add them to the game's stages while the game runs.
+- Its Windows version runs in the game's Proton prefix too, and the tile opens it if it is there. Then close it before you play: the
+  game doesn't start while it is open (ACR Daily reminds you).
 
 ## If ACR DAILY isn't in the game
 
