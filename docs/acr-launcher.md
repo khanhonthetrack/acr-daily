@@ -44,7 +44,7 @@ switches, profiles or folders of its own for other people's mods.
 
 ## The button
 
-**ACR LAUNCHER** is in the app's window under the steps, and at the top of DOWNLOADS › TRACKS and CARS (`client/acr_daily/acrlauncher.py`).
+**ACR LAUNCHER** is a tile in the app's window, and at the top of DOWNLOADS › TRACKS and CARS (`client/acr_daily/acrlauncher.py`).
 Its logo is on the button (`acrlauncher.icon`): read out of its own program when it is on the PC, else our copy, `client/acr_daily/acrlauncher.png`.
 Its licence keeps its pictures to itself; **VictorLab75 said yes to the logo (26 Dec 2026)**, and to that alone so far.
 
@@ -54,7 +54,7 @@ uninstall entry), then in its usual folder, then by its Start menu shortcut.
 **Not on the PC:** the app asks, then downloads the newest `AcrLauncher-Setup-<version>.exe` from ACR Launcher's own GitHub releases (nowhere
 else, and we keep no copy: its licence says builds come from there only), checks it against the SHA-256 GitHub gives for it, and opens it. The
 player sees its window and answers its questions; it is never run silently. The file is marked as downloaded from the web, so Windows warns
-about it, or blocks it, as it would for a browser's. The percentage is on the button; pressing it again stops the download, and the next one
+about it, or blocks it, as it would for a browser's. The percentage is under the tile; pressing it again stops the download, and the next one
 goes on from there. Anything that goes wrong, a release without a checksum too, leads to the download page. On Linux it is the page only.
 The setup is deleted the next time the button opens ACR Launcher.
 

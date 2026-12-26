@@ -1,18 +1,20 @@
 """The launcher (0.2): with ACR DAILY inside the game (ingameapp.py), the app's window is only a small one: a picture of
 today's rally, who you are (or SIGN IN WITH STEAM), PLAY, WHAT'S NEW and an update when there is one (its settings are in the game's SETTINGS).
-DOWNLOADS: the download manager (downloads.py), in the place of COMMUNITY and LICENCES (the user, 16 Dec 2026).
-ACR LAUNCHER: that program opened, whose mods are in this app's pool too (acrlauncher.py).
+Under them four tiles, like a phone's home screen (Tile; the user, 26 Dec 2026: "make it all icons with buttons to click, like on a
+smart phone ... instead of too much text"): DOWNLOADS, the download manager (downloads.py), in the place of COMMUNITY and LICENCES
+(16 Dec 2026); ACR LAUNCHER, that program opened, whose mods are in this app's pool too (acrlauncher.py); LEGACY MENU; WHAT'S NEW.
 PLAY starts the game (or brings it to the front); ACR DAILY is then a tile on the game's MULTIPLAYER page, where all
 the rest is (the user, 21 Nov 2026: "minimalistic: sign in, what's new and play, and some small settings").
 
 It sits over the app's window (placed over everything in it) and makes the window small; the in-game pages' few
 desktop-only things (a file to pick) put it away for a moment (hide)."""
 import ctypes
+import os
 import re
 import tkinter as tk
 
 from . import ghostui, proton, saveslot
-from .i18n import _, n_
+from .i18n import _
 
 BG, PANEL, LINE2 = '#0A0A0B', '#141417', '#2B2B31'
 WHITE, SOFT, FG2, MUTED = '#F4F4F5', '#D4D4D8', '#A1A1AA', '#85858E'
@@ -80,6 +82,97 @@ def launcher_logo(widget, px=18):
 def launcher_name(frac=None):
     """Its button's name, and how far its setup is on its way."""
     return 'ACR LAUNCHER' if frac is None else 'ACR LAUNCHER  %d %%' % (100 * frac)
+
+
+TILE, TILE_OVER, TILE_BOX = 80, 86, 100      # (a tile's side, under the pointer, and the room it has with its badge)
+DOOR_W = 116                                 # (four of them beside each other in the window)
+
+
+def tile_picture(side, box, colours, glyph, badge=0, own=None):
+    """A tile as a phone's: a rounded square, lighter at its top, with a white drawing of ours in it (icons/) or a picture of its own, and
+    a count on its corner. -> a PIL picture `box` pixels a side, on the window's colour."""
+    from PIL import Image, ImageChops, ImageDraw, ImageFont
+    from . import icons
+    n = 4                                                # (drawn four times as big: smooth edges)
+    big = side * n
+    shape = Image.new('L', (big, big), 0)
+    ImageDraw.Draw(shape).rounded_rectangle((0, 0, big - 1, big - 1), radius=round(big * 0.225), fill=255)
+    shape = shape.resize((side, side), Image.LANCZOS)
+    if own is not None:
+        face = Image.new('RGB', (side, side), PANEL)
+        own = own.convert('RGBA').resize((side, side), Image.LANCZOS)
+        face.paste(own, (0, 0), own)
+    else:
+        shade = Image.linear_gradient('L').resize((side, side))
+        face = Image.composite(Image.new('RGB', (side, side), colours[1]), Image.new('RGB', (side, side), colours[0]), shade)
+        g = round(side * 0.5)
+        with Image.open(os.path.join(os.path.dirname(os.path.abspath(icons.__file__)), 'icons', glyph + '-96.png')) as f:
+            white = f.convert('RGBA').resize((g, g), Image.LANCZOS)
+        face.paste(white, ((side - g) // 2, (side - g) // 2), white)
+    # (a hair of light round it: a dark one is seen on the dark window too)
+    line = Image.new('L', (big, big), 0)
+    ImageDraw.Draw(line).rounded_rectangle((n // 2, n // 2, big - 1 - n // 2, big - 1 - n // 2), radius=round(big * 0.225), outline=70, width=max(n, big // 70))
+    face.paste('#FFFFFF', (0, 0), ImageChops.multiply(line.resize((side, side), Image.LANCZOS), shape))
+    out, at = Image.new('RGB', (box, box), BG), (box - side) // 2
+    out.paste(face, (at, at), shape)
+    if badge:
+        words, h = '9+' if badge > 9 else str(badge), round(box * 0.25) * n
+        dot = Image.new('L', (h, h), 0)
+        ImageDraw.Draw(dot).ellipse((0, 0, h - 1, h - 1), fill=255)
+        disc = Image.new('RGB', (h, h), WHITE)
+        ImageDraw.Draw(disc).text((h / 2, h / 2), words, fill=ACC, font=ImageFont.load_default(h * 0.62), anchor='mm', stroke_width=n // 3, stroke_fill=ACC)
+        dot, disc = (x.resize((h // n, h // n), Image.LANCZOS) for x in (dot, disc))
+        out.paste(disc, (box - h // n, 0), dot)
+    return out
+
+
+class Tile:
+    """One of the window's four: its picture and its name under it, all of it the button. A little bigger under the pointer."""
+
+    def __init__(self, parent, text, cmd, fonts, colours=None, glyph=None, own=None):
+        self.colours, self.glyph, self.own, self.badge, self.over = colours, glyph, own, 0, False
+        k = self.k = parent.winfo_fpixels('1i') / 96
+        f = self.f = tk.Frame(parent, bg=BG, cursor='hand2')
+        self.pic = tk.Label(f, bg=BG, bd=0, padx=0, pady=0)
+        self.pic.pack()
+        self.name = tk.Label(f, text=text, bg=BG, fg=SOFT, font=(fonts[1], 11), padx=0, pady=0, wraplength=round(DOOR_W * k))
+        self.name.pack(pady=(2, 0))
+        self.bar = Bar(f, h=4)                           # (something on its way: progress)
+        self._pics = {}
+        for w in (f, self.pic, self.name, self.bar):
+            w.bind('<Button-1>', lambda _e: cmd())
+        f.bind('<Enter>', lambda _e: self.look(True))
+        # (the pointer over what is inside it is still over it)
+        f.bind('<Leave>', lambda e: None if f.winfo_containing(e.x_root, e.y_root) in (self.pic, self.name, self.bar) else self.look(False))
+        self.look(False)
+
+    def look(self, over):
+        self.over = over
+        self.name.configure(fg=WHITE if over else SOFT)
+        key = (over, self.badge)
+        if key not in self._pics:
+            try:
+                from PIL import ImageTk
+                side, box = round((TILE_OVER if over else TILE) * self.k), round(TILE_BOX * self.k)
+                own = self.own(side) if self.own else None
+                self._pics[key] = ImageTk.PhotoImage(tile_picture(side, box, self.colours, self.glyph, self.badge, own), master=self.f)
+            except Exception:                            # (a picture is never worth the window: its name alone)
+                self._pics[key] = None
+        self.pic.configure(image=self._pics[key] or '')
+
+    def count(self, n):
+        """How many wait there, on its corner (0: nothing)."""
+        if n != self.badge:
+            self.badge = n
+            self._pics.clear()                           # (the old counts' pictures aren't kept)
+            self.look(self.over)
+
+    def progress(self, frac):
+        self.bar.set(frac)
+        if frac is None:
+            self.bar.place_forget()
+        else:
+            self.bar.place(in_=self.pic, relx=0.22, rely=0.78, relwidth=0.56, anchor='w')
 
 
 class Launcher:
@@ -217,33 +310,25 @@ class Launcher:
         self.state.pack(fill='x')
         self.state_bar = Bar(body)                   # (a licence being made, the page put away: _refresh)
 
-        # how to get to it in the game (the user, 22 Nov 2026: the steps, numbered)
-        steps = tk.Frame(body, bg=BG)
-        steps.pack(fill='x', pady=(14, 0))
-        # LEGACY MENU: the app's whole window as before 0.2.19 (open_legacy), beside the steps: the row of buttons at the
-        # foot is full in French already, and a line more doesn't fit 680 px while an update is offered
-        self.legacy = self._button(steps, _('LEGACY MENU'), self.open_legacy, size=10)
-        self.legacy.pack(side='right', anchor='s', pady=(0, 3))
-        for k, words in enumerate((_('Press PLAY to start the game.'), _('In its main menu, go to MULTIPLAYER.'),
-                                   _('Press the ACR DAILY tile.')), start=1):
-            line = tk.Frame(steps, bg=BG)
-            line.pack(fill='x', pady=(0, 3))
-            tk.Label(line, text=str(k), bg=ACC, fg=WHITE, font=(cond, 10), width=2).pack(side='left')
-            tk.Label(line, text=words, bg=BG, fg=SOFT, font=(font, 10), anchor='w').pack(side='left', padx=(8, 0))
+        # an update, when there is one (_offer)
+        self.upd = self._button(body, '', self.update, primary=True, size=12)
 
-        # an update, when there is one, and ACR LAUNCHER (the user, 26 Dec 2026: "in the app, not in game, design a button to open ACR
-        # LAUNCHER directly"), one line for the two: 680 px have no room for a line each
-        doors = tk.Frame(body, bg=BG)
-        doors.pack(fill='x', pady=(10, 0))
-        self.upd = self._button(doors, '', self.update, primary=True)
-        self.mods = self._mods_card(doors)
-        self.mods.pack(side='right', fill='both', expand=True)
+        # what this window opens, as a phone's home screen
+        doors = self.doors = tk.Frame(body, bg=BG)
+        doors.pack(expand=True)
+        from . import acrlauncher
+        fonts = (font, cond)
+        self.dl_button = Tile(doors, _('DOWNLOADS'), self.open_downloads, fonts, ('#FF3B46', '#B0040F'), 'download')
+        self.mods = Tile(doors, launcher_name(), lambda: self.app.launcher_open(), fonts, ('#3A3A42', '#1C1C21'), 'wrench', own=acrlauncher.icon)
+        self.legacy = Tile(doors, _('LEGACY MENU'), self.open_legacy, fonts, ('#6C7486', '#3A3F4C'), 'window')
+        self.news = Tile(doors, _("WHAT'S NEW"), self.whats_new, fonts, ('#FFB02E', '#E06500'), 'sparkles')
+        k = a.root.winfo_fpixels('1i') / 96
+        for n, t in enumerate((self.dl_button, self.mods, self.legacy, self.news)):
+            doors.columnconfigure(n, minsize=round(DOOR_W * k), uniform='door')
+            t.f.grid(row=0, column=n, sticky='n')
 
         low = tk.Frame(f, bg=BG)
-        low.pack(side='bottom', fill='x', padx=28, pady=(0, 18))
-        self._button(low, _("WHAT'S NEW"), self.whats_new).pack(side='left')
-        self.dl_button = self._button(low, _('DOWNLOADS'), self.open_downloads)
-        self.dl_button.pack(side='left', padx=(8, 0))
+        low.pack(side='bottom', fill='x', padx=28, pady=(0, 12))
         # which version this is (the user, 27 Nov 2026: "launcher should specify what version this is")
         from . import __version__
         self.version = tk.Label(low, text='v' + __version__, bg=BG, fg=MUTED, font=(font, 10))
@@ -258,73 +343,22 @@ class Launcher:
         self.bar = SupportBar(f, a, font, cond, is_on=lambda: self.on)
         self.bar.f.pack(side='bottom', fill='x', padx=28, pady=(0, 16))
 
-    def _mods_card(self, parent):
-        """ACR LAUNCHER: that program opened (acrlauncher.py), with what it is to this app in a few words (left out beside an update).
-        Its name is the same in every language; the arrow: it leads out of here."""
-        font, cond = self._fonts()
-        f = tk.Frame(parent, bg=PANEL, highlightthickness=1, highlightbackground=LINE2, cursor='hand2')
-        logo = self.mods_logo = tk.Label(f, bg=PANEL, bd=0, padx=0, pady=0)   # (its logo: _show_mods_logo)
-        name = self.mods_name = tk.Label(f, text='ACR LAUNCHER', bg=PANEL, fg=WHITE, font=(cond, 11), padx=0, pady=5)
-        name.pack(side='left', padx=(14, 0))
-        arrow = tk.Label(f, text='\u2197', bg=PANEL, fg=FG2, font=(font, 11), padx=0, pady=5)
-        arrow.pack(side='right', padx=(10, 14))
-        said = self.mods_said = tk.Label(f, text=_('Its tracks and cars can be driven here'), bg=PANEL, fg=FG2, font=(font, 10), padx=0, pady=5,
-                                         anchor='w')
-        said.pack(side='left', padx=(12, 0))
-
-        bar = self.mods_bar = Bar(f, h=3)                # (its setup on its way: mods_progress)
-
-        def look(bg, *fgs):
-            f.configure(bg=bg, highlightbackground=ACC if bg == ACC else LINE2)
-            for w, fg in zip((name, arrow, said), fgs):
-                w.configure(bg=bg, fg=fg)
-            logo.configure(bg=bg)
-        # (the pointer over the words inside it is still over it)
-        f.bind('<Enter>', lambda _e: look(ACC, WHITE, WHITE, WHITE))
-        f.bind('<Leave>', lambda e: None if f.winfo_containing(e.x_root, e.y_root) in (f, logo, name, arrow, said, bar) else look(PANEL, WHITE, FG2, FG2))
-        for w in (f, logo, name, arrow, said, bar):
-            w.bind('<Button-1>', lambda _e: self.app.launcher_open())
-        self._show_mods_logo()
-        # (put on this PC meanwhile: its icon is there as this window is in front again)
-        self.app.root.bind('<FocusIn>', lambda _e: self._show_mods_logo() if self.on and not self.mods_logo.image else None, add='+')
-        return f
-
-    def _show_mods_logo(self):
-        """ACR Launcher's icon before its name, (acrlauncher.icon); its name alone when it can't be read."""
-        pic = launcher_logo(self.app.root)
-        self.mods_logo.configure(image=pic or '')
-        self.mods_logo.image = pic                       # (tkinter keeps no picture by itself)
-        if pic and not self.mods_logo.winfo_manager():
-            self.mods_logo.pack(side='left', padx=(10, 0), before=self.mods_name)
-        elif not pic:
-            self.mods_logo.pack_forget()
-        self.mods_name.pack_configure(padx=(7 if pic else 14, 0))
-
     def mods_progress(self, frac):
-        """ACR Launcher's setup is being downloaded (frac: how far; None: not, or not any more), on its card and on DOWNLOADS' button."""
+        """ACR Launcher's setup is being downloaded (frac: how far; None: not, or not any more), on its tile and on DOWNLOADS' button."""
         if self.f is not None:
-            self.mods_name.configure(text=launcher_name(frac))
-            self.mods_said.configure(text=_('Its tracks and cars can be driven here') if frac is None else _('Downloading its setup…'))
-            self.mods_bar.set(frac)
-            if frac is None:
-                self.mods_bar.place_forget()
-            else:
-                self.mods_bar.place(relx=0, rely=1, relwidth=1, anchor='sw')
+            self.mods.name.configure(text=launcher_name() if frac is None else '%d %%' % (100 * frac))
+            self.mods.progress(frac)
         if self.dl is not None:
             self.dl.launcher_progress(frac)
 
     def _offer(self, version):
-        """UPDATE TO <version> at the left of ACR LAUNCHER, or gone again (None)."""
+        """UPDATE TO <version> under PLAY, or gone again (None)."""
         if version:
             self.upd.configure(text=_('UPDATE TO %s') % version)
             if not self.upd.winfo_manager():
-                self.mods_said.pack_forget()
-                self.mods.pack_configure(expand=False)
-                self.upd.pack(side='left', fill='both', expand=True, padx=(0, 8))
+                self.upd.pack(fill='x', pady=(8, 0), before=self.doors)
         elif self.upd.winfo_manager():
             self.upd.pack_forget()
-            self.mods.pack_configure(expand=True)
-            self.mods_said.pack(side='left', padx=(12, 0))
 
     def _draw_picture(self):
         """ACR DAILY's banner across the top (the user, 22 Nov 2026: "just put the banner of ACR DAILY, your daily
@@ -333,7 +367,6 @@ class Launcher:
         w = max(1, cv.winfo_width())
         if self._pic_key != w:
             try:
-                import os
                 from PIL import Image, ImageTk
                 src = Image.open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'photos', 'banner.webp'))
                 h = round(src.height * w / src.width)
@@ -387,18 +420,18 @@ class Launcher:
             name, words, far, more = going
             busy, far = name + '  ·  ' + words + ('  (+%d)' % more if more else ''), far or 0.0
         self._show_bar(self.state_bar, far, after=self.state, pady=(6, 0))
-        n = a.downloads.updates()
-        self.dl_button.configure(text=_('DOWNLOADS') + ('  (%s)' % (n_('%d update', '%d updates', n) % n) if n else ''))
+        self.dl_button.count(a.downloads.updates())
         if not (proton.SESSION is not None and proton.SESSION.leaving):     # (Linux: PLAY's words until it closes)
             self.state.configure(text=busy or (_('Sign in to use ACR DAILY in the game.') if not signed else
-                                               LINUX_HINT if proton.is_wine() and not running else ''))
+                                               LINUX_HINT if proton.is_wine() and not running else
+                                               _('In the game: MULTIPLAYER, then the ACR DAILY tile.')))
         info = getattr(a, 'update_info', None)
         self._offer((info.get('version') or '?') if info and not busy else None)
         live = getattr(a, 'presence_n', 0)
         if live:
             self.live_l.configure(text=_('%d LIVE NOW') % live)
             if not self.live.winfo_manager():
-                self.live.pack(side='right', padx=(0, 14))      # (left of the version)
+                self.live.pack(side='left')
         elif self.live.winfo_manager():
             self.live.pack_forget()
         a.root.after(EVERY_MS, self._refresh)
