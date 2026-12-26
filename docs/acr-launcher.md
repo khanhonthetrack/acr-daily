@@ -2,7 +2,7 @@
 
 [ACR Launcher](https://github.com/VictorLab75/AssettoCorsaRally-Launcher) is VictorLab75's mod manager for the game. ACR Daily opens
 it, works with everything it puts in the game, and has its library's stages and cars in the pool. **Nothing in ACR Launcher is
-changed or copied**: we may use it, not alter it, and its licence allows no more. ACR Daily only looks at the game's folder and reads the public list of
+changed or copied**, but its logo, with its maker's yes: we may use it, not alter it, and its licence allows no more. ACR Daily only looks at the game's folder and reads the public list of
 its library.
 
 ## One pool, several ways into the game
@@ -45,8 +45,8 @@ switches, profiles or folders of its own for other people's mods.
 ## The button
 
 **ACR LAUNCHER** is in the app's window under the steps, and at the top of DOWNLOADS › TRACKS and CARS (`client/acr_daily/acrlauncher.py`).
-Its icon is on the button once it is on the PC: read out of its own program there (`acrlauncher.icon`), as Windows does. Its licence keeps its
-pictures to itself, so none comes with ACR Daily; without the program the button has its name alone.
+Its logo is on the button (`acrlauncher.icon`): read out of its own program when it is on the PC, else our copy, `client/acr_daily/acrlauncher.png`.
+Its licence keeps its pictures to itself; **VictorLab75 said yes to the logo (26 Dec 2026)**, and to that alone so far.
 
 It starts the program, or brings its window to the front if it's open. It is looked for where its setup says it is (the registry's
 uninstall entry), then in its usual folder, then by its Start menu shortcut.

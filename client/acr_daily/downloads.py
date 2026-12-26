@@ -922,7 +922,7 @@ class DownloadsPage:
             if tab in ITEM_TABS:                             # (a mod's file, one of your own shared, ACR Launcher: one line, all as high)
                 b = self.launcher_b = self.L._button(one, '', lambda: self.app.launcher_open(), size=10)
                 from .launcher import launcher_logo
-                b.image = launcher_logo(b, 16)               # (its icon, when it is on this PC)
+                b.image = launcher_logo(b, 16)               # (its logo)
                 if b.image:
                     b.configure(image=b.image, compound='left')
                 getting = getattr(self.app, '_launcher_getting', None)

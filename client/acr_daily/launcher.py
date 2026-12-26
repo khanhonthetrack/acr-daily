@@ -65,7 +65,7 @@ class Bar(tk.Canvas):
 
 
 def launcher_logo(widget, px=18):
-    """ACR Launcher's own icon for a button (acrlauncher.icon), `px` pixels at 100 % scaling; None while it isn't on this PC."""
+    """ACR Launcher's own icon for a button (acrlauncher.icon), `px` pixels at 100 % scaling; None when it can't be read."""
     from . import acrlauncher
     try:
         pic = acrlauncher.icon(round(px * widget.winfo_fpixels('1i') / 96))
@@ -263,7 +263,7 @@ class Launcher:
         Its name is the same in every language; the arrow: it leads out of here."""
         font, cond = self._fonts()
         f = tk.Frame(parent, bg=PANEL, highlightthickness=1, highlightbackground=LINE2, cursor='hand2')
-        logo = self.mods_logo = tk.Label(f, bg=PANEL, bd=0, padx=0, pady=0)   # (its icon, once it is on this PC: _show_mods_logo)
+        logo = self.mods_logo = tk.Label(f, bg=PANEL, bd=0, padx=0, pady=0)   # (its logo: _show_mods_logo)
         name = self.mods_name = tk.Label(f, text='ACR LAUNCHER', bg=PANEL, fg=WHITE, font=(cond, 11), padx=0, pady=5)
         name.pack(side='left', padx=(14, 0))
         arrow = tk.Label(f, text='\u2197', bg=PANEL, fg=FG2, font=(font, 11), padx=0, pady=5)
@@ -290,7 +290,7 @@ class Launcher:
         return f
 
     def _show_mods_logo(self):
-        """ACR Launcher's icon before its name, read from its program (acrlauncher.icon); its name alone while it isn't on this PC."""
+        """ACR Launcher's icon before its name, (acrlauncher.icon); its name alone when it can't be read."""
         pic = launcher_logo(self.app.root)
         self.mods_logo.configure(image=pic or '')
         self.mods_logo.image = pic                       # (tkinter keeps no picture by itself)

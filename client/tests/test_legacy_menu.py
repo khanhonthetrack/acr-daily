@@ -95,7 +95,7 @@ class LegacyMenu(Community):
             self.assertLessEqual(card + 12 * k + text.measure(d.get('Its tracks and cars can be driven here') or 'Its tracks and cars can be driven here'), room, code)
             self.assertLessEqual(card + 8 * k + name((d.get('UPDATE TO %s') or 'UPDATE TO %s') % '0.2.34') + 28 * k, room, code)
 
-    def test_acr_launchers_icon_once_it_is_on_the_pc(self):
+    def test_acr_launchers_logo_or_its_name_alone(self):
         from PIL import Image
         from acr_daily import acrlauncher
         L = self.L

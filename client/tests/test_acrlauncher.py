@@ -167,7 +167,7 @@ def program(*pics):
 
 
 class Icon(unittest.TestCase):
-    """Its icon on our buttons: out of its own program, never a copy of ours."""
+    """Its icon on our buttons: out of its own program, else the copy that comes with the app."""
     exe = Opened.exe
 
     def setUp(self):
@@ -182,7 +182,10 @@ class Icon(unittest.TestCase):
         return side, b.getvalue()
 
     def test_the_largest_picture_in_its_program(self):
-        self.assertIsNone(acrlauncher.icon(18))                     # (not on this PC)
+        self.assertIsNone(acrlauncher._own_icon(18))                # (not on this PC: the app's copy)
+        self.assertEqual(acrlauncher.icon(18).size, (18, 18))
+        with mock.patch.object(acrlauncher, 'LOGO', 'gone.png'):
+            self.assertIsNone(acrlauncher.icon(18))
         p = self.exe('Programs', 'ACR Launcher')
         with open(p, 'wb') as f:
             f.write(program(self.png(16, 'blue'), self.png(256, 'red'), self.png(48, 'green')))
@@ -196,7 +199,7 @@ class Icon(unittest.TestCase):
                 f.write(bad)
                 f.flush()
                 acrlauncher._icon.clear()
-                self.assertIsNone(acrlauncher.icon(18))
+                self.assertIsNone(acrlauncher._own_icon(18))
 
 
 class Setup(unittest.TestCase):

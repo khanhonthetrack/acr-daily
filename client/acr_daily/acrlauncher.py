@@ -70,9 +70,25 @@ def path():
 _icon = {}                               # its program's (path, time, size) -> its icon as an .ico's bytes, or None
 
 
+LOGO = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'acrlauncher.png')      # (its docs/images/icon.png)
+
+
 def icon(size):
-    """Its own icon, `size` pixels a side (a PIL picture), read out of its program on this PC as Windows does for a shortcut: none
-    comes with this app (its licence keeps its pictures to itself). None: not on this PC, or it can't be read."""
+    """Its logo, `size` pixels a side (a PIL picture): its program's own icon when it is on this PC, so a new one shows by itself, else the
+    copy that comes with this app (VictorLab75 said yes to the logo, 26 Dec 2026; to no other picture of theirs)."""
+    pic = _own_icon(size)
+    if pic is None:
+        try:
+            from PIL import Image
+            with Image.open(LOGO) as f:
+                pic = f.convert('RGBA').resize((size, size), Image.LANCZOS)
+        except (ImportError, OSError, ValueError, SyntaxError):
+            return None
+    return pic
+
+
+def _own_icon(size):
+    """Read out of its program, as Windows does for a shortcut. None: not on this PC, or it can't be read."""
     p = path()
     if not p or not p.lower().endswith('.exe'):
         return None
