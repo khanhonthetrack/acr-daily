@@ -49,7 +49,14 @@ Its icon is on the button once it is on the PC: read out of its own program ther
 pictures to itself, so none comes with ACR Daily; without the program the button has its name alone.
 
 It starts the program, or brings its window to the front if it's open. It is looked for where its setup says it is (the registry's
-uninstall entry), then in its usual folder, then by its Start menu shortcut. If it isn't on the PC, the app offers its download page.
+uninstall entry), then in its usual folder, then by its Start menu shortcut.
+
+**Not on the PC:** the app asks, then downloads the newest `AcrLauncher-Setup-<version>.exe` from ACR Launcher's own GitHub releases (nowhere
+else, and we keep no copy: its licence says builds come from there only), checks it against the SHA-256 GitHub gives for it, and opens it. The
+player sees its window and answers its questions; it is never run silently. The file is marked as downloaded from the web, so Windows warns
+about it, or blocks it, as it would for a browser's. The percentage is on the button; pressing it again stops the download, and the next one
+goes on from there. Anything that goes wrong, a release without a checksum too, leads to the download page. On Linux it is the page only.
+The setup is deleted the next time the button opens ACR Launcher.
 
 When ACR Daily's window is in front again, it looks at the mods' folders. If something was put in, switched or taken out meanwhile, it is
 read at once, and the lists are made again as soon as the game is closed.

@@ -1,7 +1,9 @@
 """ACR Launcher beside this app (acrlauncher.py): its program found and opened, or its page; what it put in the game or switched off
 recognised by the game's folder; its library's stages and cars, and the ones only their makers have, in DOWNLOADS and at DRIVE; a clean
 run on a stage or in a car the site doesn't know sent to it with the mod's file. (docs/acr-launcher.md)"""
+import hashlib
 import io
+import json
 import os
 import shutil
 import struct
@@ -197,6 +199,68 @@ class Icon(unittest.TestCase):
                 self.assertIsNone(acrlauncher.icon(18))
 
 
+class Setup(unittest.TestCase):
+    """Not on this PC: its setup from its own releases, checked, and opened with its window."""
+    NAME = 'AcrLauncher-Setup-0.1.21.exe'
+
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.file = b'MZ' + os.urandom(3 << 20)
+        self.asset = {'name': self.NAME, 'browser_download_url': acrlauncher.FILES + 'v0.1.21/' + self.NAME, 'size': len(self.file),
+                      'digest': 'sha256:' + hashlib.sha256(self.file).hexdigest()}
+        self.sent, self.asked = self.file, []
+        from acr_daily import dlfolder
+        for p in (mock.patch.object(dlfolder, 'root', return_value=self.tmp), mock.patch.object(acrlauncher.urllib.request, 'urlopen', self.answer)):
+            p.start()
+            self.addCleanup(p.stop)
+
+    def answer(self, req, timeout=None):
+        self.asked.append(req.full_url)
+        body = json.dumps({'assets': [{'name': 'notes.txt'}, self.asset]}).encode() if req.full_url == acrlauncher.API else self.sent
+        r = mock.MagicMock(headers={'Content-Length': str(len(body))}, status=200, read=io.BytesIO(body).read)
+        r.__enter__.return_value = r
+        return r
+
+    def test_downloaded_checked_and_kept_for_the_next_time(self):
+        seen = []
+        p = acrlauncher.get_setup(lambda done, total: seen.append((done, total)))
+        with open(p, 'rb') as f:
+            self.assertEqual((os.path.basename(p), f.read() == self.file), (self.NAME, True))
+        self.assertEqual(seen[-1], (len(self.file), len(self.file)))
+        self.assertEqual(acrlauncher.get_setup(), p)
+        self.assertEqual(self.asked, [acrlauncher.API, self.asset['browser_download_url'], acrlauncher.API])
+        acrlauncher.drop_setups()
+        self.assertFalse(os.path.exists(p))
+
+    def test_another_file_or_none_to_trust_is_never_kept(self):
+        self.sent = b'MZ' + bytes(len(self.file) - 2)
+        with self.assertRaises(community.CommunityError) as e:
+            acrlauncher.get_setup()
+        self.assertEqual(e.exception.kind, 'checksum')
+        self.sent = b'PK' + self.file[2:]                           # (the very file GitHub has, and no program)
+        self.asset['digest'] = 'sha256:' + hashlib.sha256(self.sent).hexdigest()
+        with self.assertRaises(community.CommunityError):
+            acrlauncher.get_setup()
+        self.assertEqual([n for _d, _s, names in os.walk(self.tmp) for n in names if n.endswith('.exe')], [])
+        self.asked.clear()
+        for bad in ({'digest': None}, {'digest': 'md5:1'}, {'browser_download_url': 'https://example.com/' + self.NAME}, {'size': 0},
+                    {'name': '..\\' + self.NAME}, {'name': 'AcrLauncher-portable.zip'}):
+            with self.subTest(bad), mock.patch.dict(self.asset, bad), self.assertRaises(community.CommunityError):
+                acrlauncher.get_setup()
+        self.assertEqual(set(self.asked), {acrlauncher.API})
+
+    def test_stopped(self):
+        with self.assertRaises(community.CommunityError) as e:
+            acrlauncher.get_setup(cancel=lambda: True)
+        self.assertEqual(e.exception.detail, 'cancelled')
+
+    def test_opened_as_a_double_click_does_with_nothing_said_to_it(self):
+        with mock.patch.object(acrlauncher.os, 'startfile', create=True) as start:
+            acrlauncher.run_setup('C:\\s.exe')
+        start.assert_called_once_with('C:\\s.exe')                  # (no /SILENT)
+
+
 class Shown(Folder):
     """What DOWNLOADS and DRIVE say and do."""
 
@@ -242,8 +306,48 @@ class Shown(Folder):
         self.assertIsNone(communityui.launcher_button(dict(MEMBERS, page=None), 'maker'))
         self.assertIn('only to their supporters', self.a._launcher_words(MEMBERS, 'maker')[0])
 
-    def test_not_on_this_pc_its_page_is_offered(self):
+    def get(self, **result):
+        """Its button pressed, the player's yes said: its setup's download over at once."""
         self.path.return_value = None
+        now = lambda _w, fn, *x: fn(*x)
+        with mock.patch.object(communityui.proton, 'is_wine', return_value=False), mock.patch.object(app_mod, 'ui', now), \
+                mock.patch.object(communityui.threading, 'Thread', lambda target, daemon: mock.Mock(start=target)), \
+                mock.patch.object(acrlauncher, 'get_setup', **result) as get, mock.patch.object(acrlauncher, 'run_setup') as run:
+            self.a.launcher_open()
+        return get, run
+
+    def test_not_on_this_pc_its_setup_is_downloaded_and_opened(self):
+        self.ask.return_value = False
+        get, run = self.get(return_value='s.exe')
+        self.assertEqual((get.called, run.called), (False, False))
+        self.ask.return_value = True
+        shown = self.a.launcher = mock.Mock()
+        _get, run = self.get(side_effect=lambda progress, cancel: progress(1, 2) or 's.exe')
+        run.assert_called_once_with('s.exe')
+        self.assertEqual([c.args[0] for c in shown.mods_progress.call_args_list], [0.0, 0.5, None])
+        self.assertIsNone(self.a._launcher_getting)
+        self.open.assert_not_called()
+
+    def test_its_setup_that_cant_be_had_its_page_instead(self):
+        _get, run = self.get(side_effect=community.CommunityError('download', 'offline'))
+        run.assert_not_called()
+        self.assertIn('offline', self.ask.call_args.args[1])
+        self.web.assert_called_once_with(GET)
+
+    def test_pressed_again_while_it_comes_stops_it(self):
+        def coming(progress, cancel):
+            self.a.launcher_open()
+            self.assertTrue(cancel())
+            raise community.CommunityError('download', 'cancelled')
+        get, run = self.get(side_effect=coming)
+        get.assert_called_once()
+        self.assertEqual((run.called, self.web.called, self.ask.call_count), (False, False, 2))
+
+    def test_not_on_this_pc_its_page_is_offered_on_linux(self):
+        self.path.return_value = None
+        p = mock.patch.object(communityui.proton, 'is_wine', return_value=True)
+        p.start()
+        self.addCleanup(p.stop)
         self.ask.return_value = False
         self.a.launcher_open()
         self.open.assert_not_called()

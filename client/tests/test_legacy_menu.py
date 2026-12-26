@@ -110,6 +110,17 @@ class LegacyMenu(Community):
         self.root.update_idletasks()
         self.assertLessEqual(L.f.winfo_reqheight(), round(self.launcher.SIZE[1] * self.root.winfo_fpixels('1i') / 96))
 
+    def test_acr_launchers_setup_on_its_way(self):
+        L = self.L
+        L.show()
+        L.mods_progress(0.4)
+        self.assertEqual((L.mods_name.cget('text'), L.mods_bar.winfo_manager(), L.mods_bar.frac), ('ACR LAUNCHER  40 %', 'place', 0.4))
+        L._offer('0.2.34')                                          # (beside an update: the figure alone)
+        self.root.update_idletasks()
+        self.assertLessEqual(L.f.winfo_reqheight(), round(self.launcher.SIZE[1] * self.root.winfo_fpixels('1i') / 96))
+        L.mods_progress(None)
+        self.assertEqual((L.mods_name.cget('text'), L.mods_bar.winfo_manager()), ('ACR LAUNCHER', ''))
+
     def test_acr_launcher_is_opened_from_its_card(self):
         L, seen = self.L, []
         self.a.launcher_open = lambda it=None: seen.append(it)

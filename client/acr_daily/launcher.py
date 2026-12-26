@@ -77,6 +77,11 @@ def launcher_logo(widget, px=18):
         return None
 
 
+def launcher_name(frac=None):
+    """Its button's name, and how far its setup is on its way."""
+    return 'ACR LAUNCHER' if frac is None else 'ACR LAUNCHER  %d %%' % (100 * frac)
+
+
 class Launcher:
     def __init__(self, app):
         self.app = app
@@ -267,6 +272,8 @@ class Launcher:
                                          anchor='w')
         said.pack(side='left', padx=(12, 0))
 
+        bar = self.mods_bar = Bar(f, h=3)                # (its setup on its way: mods_progress)
+
         def look(bg, *fgs):
             f.configure(bg=bg, highlightbackground=ACC if bg == ACC else LINE2)
             for w, fg in zip((name, arrow, said), fgs):
@@ -274,8 +281,8 @@ class Launcher:
             logo.configure(bg=bg)
         # (the pointer over the words inside it is still over it)
         f.bind('<Enter>', lambda _e: look(ACC, WHITE, WHITE, WHITE))
-        f.bind('<Leave>', lambda e: None if f.winfo_containing(e.x_root, e.y_root) in (f, logo, name, arrow, said) else look(PANEL, WHITE, FG2, FG2))
-        for w in (f, logo, name, arrow, said):
+        f.bind('<Leave>', lambda e: None if f.winfo_containing(e.x_root, e.y_root) in (f, logo, name, arrow, said, bar) else look(PANEL, WHITE, FG2, FG2))
+        for w in (f, logo, name, arrow, said, bar):
             w.bind('<Button-1>', lambda _e: self.app.launcher_open())
         self._show_mods_logo()
         # (put on this PC meanwhile: its icon is there as this window is in front again)
@@ -292,6 +299,19 @@ class Launcher:
         elif not pic:
             self.mods_logo.pack_forget()
         self.mods_name.pack_configure(padx=(7 if pic else 14, 0))
+
+    def mods_progress(self, frac):
+        """ACR Launcher's setup is being downloaded (frac: how far; None: not, or not any more), on its card and on DOWNLOADS' button."""
+        if self.f is not None:
+            self.mods_name.configure(text=launcher_name(frac))
+            self.mods_said.configure(text=_('Its tracks and cars can be driven here') if frac is None else _('Downloading its setup…'))
+            self.mods_bar.set(frac)
+            if frac is None:
+                self.mods_bar.place_forget()
+            else:
+                self.mods_bar.place(relx=0, rely=1, relwidth=1, anchor='sw')
+        if self.dl is not None:
+            self.dl.launcher_progress(frac)
 
     def _offer(self, version):
         """UPDATE TO <version> at the left of ACR LAUNCHER, or gone again (None)."""

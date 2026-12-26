@@ -882,6 +882,15 @@ class DownloadsPage:
         self.d.move_to(new)
         self._foot()
 
+    launcher_b = None                                        # (ACR Launcher's button, on the tabs that have it)
+
+    def launcher_progress(self, frac):
+        """ACR Launcher's button: its name, and how far its setup is on its way (None: it isn't)."""
+        from .launcher import launcher_name
+        b = self.launcher_b
+        if b is not None and b.winfo_exists():
+            b.configure(text=(' ' if b.image else '') + launcher_name(frac) + ('  \u2197' if frac is None else ''))
+
     # ---- a tab
     def show(self, tab):
         self.tab = self.L._dl_tab = tab
@@ -911,11 +920,13 @@ class DownloadsPage:
             one = tk.Frame(self.head, bg=BG)
             one.pack(fill='x')
             if tab in ITEM_TABS:                             # (a mod's file, one of your own shared, ACR Launcher: one line, all as high)
-                b = self.L._button(one, 'ACR LAUNCHER  \u2197', lambda: self.app.launcher_open(), size=10)
+                b = self.launcher_b = self.L._button(one, '', lambda: self.app.launcher_open(), size=10)
                 from .launcher import launcher_logo
                 b.image = launcher_logo(b, 16)               # (its icon, when it is on this PC)
                 if b.image:
-                    b.configure(image=b.image, compound='left', text=' ' + b.cget('text'))
+                    b.configure(image=b.image, compound='left')
+                getting = getattr(self.app, '_launcher_getting', None)
+                self.launcher_progress(getting['frac'] if getting else None)
                 b.pack(side='right', padx=(8, 0))
                 self.L._button(one, _('SHARE YOUR MOD'), self._share, size=10).pack(side='right', padx=(8, 0))
                 from .modsui import DropZone
