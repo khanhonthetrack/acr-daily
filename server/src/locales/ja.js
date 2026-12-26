@@ -5124,7 +5124,7 @@ export default {
  "{0} not driven yet": "{0} はまだ走行していません",
  "Every championship rally opens with a free shakedown: one short stage to try the road. You can skip it or retire on it. It has its own times, and nothing on it counts: no points, no money, no damage to your car.": "選手権のラリーはすべて無料のシェイクダウンで始まります。道を試すための短いステージです。スキップしてもリタイアしてもかまいません。独自のタイム表がありますが、ポイント、お金、車のダメージには一切影響しません。",
  "Shakedown, one stage to try the car that counts for nothing: in ONLINE RALLIES if the organizer adds one, in ROAD TO PRO before every championship rally.": "車を試すためのシェイクダウン。結果には数えません。オンラインラリーでは主催者が追加した場合に、ROAD TO PRO では選手権のラリーの前に毎回あります。",
- "An app left open now updates by itself when a new version is required. DRIVE on Linux restarts the game properly, and a failed school install says why.": "アプリを開いたままでも、新しいバージョンが必須になると自動で更新されます。Linux では「ドライブ」でゲームが正しく再起動し、スクールのインストールに失敗したときは理由が表示されます。",
+ "Rallies that go from snow to tarmac no longer keep the snow setup. An app left open installs a required update. DRIVE on Linux restarts the game properly.": "雪道からターマックへ移るラリーで、雪用のセッティングが残らなくなりました。アプリを開いたままでも、必須の更新は自動でインストールされます。Linux では「ドライブ」でゲームが正しく再起動します。",
  "A shakedown comes first: a stage to try the car and set it up. It is free, and its time and damage count for nothing. You can skip it, and retiring on it takes you on to SS1.": "最初にシェイクダウンがあります。車を試してセットアップするためのステージです。無料で、タイムもダメージも数えません。スキップでき、リタイアしても SS1 に進みます。",
  "The shakedown: its times count for nothing in the rally.": "シェイクダウン：タイムはラリーの結果に数えません。",
  "this event has no shakedown": "このイベントにシェイクダウンはありません",

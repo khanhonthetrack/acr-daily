@@ -418,8 +418,9 @@ steps[7] = function(t)
     end
     -- (a setup the driver picked for this car and stage, SETUPS: put on the car once it is there, setup_preload)
     local cs = job.setup.carSetup
-    -- (not with the carried car: it brings the setup it finished the stage before with)
-    if type(cs) == "table" and type(cs.by) == "table" and not whole then car_setup = {data = cs, n = job.n, at = t} end
+    -- (not with a carried car that brings the setup it finished the stage before with; one on to another surface comes
+    -- without: leagues.carried_car)
+    if type(cs) == "table" and type(cs.by) == "table" and not (whole and type(whole.setup) == "table") then car_setup = {data = cs, n = job.n, at = t} end
     job.tell("drive", string.format("%s ok", job.n))
     job = nil
     return true

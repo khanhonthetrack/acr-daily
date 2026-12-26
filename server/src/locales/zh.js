@@ -5124,7 +5124,7 @@ export default {
  "{0} not driven yet": "{0} 还没跑",
  "Every championship rally opens with a free shakedown: one short stage to try the road. You can skip it or retire on it. It has its own times, and nothing on it counts: no points, no money, no damage to your car.": "每场锦标赛拉力赛都以一个免费的试车赛段开场：一个用来熟悉道路的短赛段。你可以跳过，也可以中途退赛。它有自己的成绩表，但什么都不计：没有积分，没有奖金，车辆也不会留下损伤。",
  "Shakedown, one stage to try the car that counts for nothing: in ONLINE RALLIES if the organizer adds one, in ROAD TO PRO before every championship rally.": "试车赛段用来熟悉车辆，不计入任何成绩：在线拉力赛由组织者决定是否添加，ROAD TO PRO 则在每场锦标赛拉力赛之前都有。",
- "An app left open now updates by itself when a new version is required. DRIVE on Linux restarts the game properly, and a failed school install says why.": "应用一直开着时，如果新版本成为必需，现在会自动更新。在 Linux 上，“出发”会正确重启游戏；学校安装失败时会说明原因。",
+ "Rallies that go from snow to tarmac no longer keep the snow setup. An app left open installs a required update. DRIVE on Linux restarts the game properly.": "从雪地转到柏油路的拉力赛不再沿用雪地调校。应用一直开着时，会自动安装必需的更新。在 Linux 上，“出发”会正确重启游戏。",
  "A shakedown comes first: a stage to try the car and set it up. It is free, and its time and damage count for nothing. You can skip it, and retiring on it takes you on to SS1.": "首先是试车赛段：用来熟悉并调校车辆。它是免费的，用时和损伤均不计。你可以跳过，在此退赛也会进入 SS1。",
  "The shakedown: its times count for nothing in the rally.": "试车赛段：其用时不计入拉力赛成绩。",
  "this event has no shakedown": "该赛事没有试车赛段",

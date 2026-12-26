@@ -119,6 +119,12 @@ class Rally(Case):
         two, served = stages()[1], stages(True)[1]
         self.assertEqual(again.car_for(21, 'CarId', r, two), whole)
         self.assertIsNone(again.car_for(22, 'CarId', r, two), 'somebody else\'s is not mine')
+        # on another surface: without the setup of the one before (Discord, 26 Dec 2026)
+        again.cars['21']['whole'] = dict(whole, setup={'by': {'a': '1'}})
+        on = lambda x, y: again.car_for(21, 'CarId', dict(r, stages=[{'no': 1, 'rally': x}, {'no': 2, 'rally': y}]), {'no': 2, 'rally': y})   # noqa: E731
+        self.assertEqual(on('Sweden', 'Alsace'), whole)
+        self.assertIn('setup', on('Alsace', 'Monte Carlo'))
+        self.assertIn('setup', on('Sweden', 'Somewhere'), 'a place not known: as before')
         self.assertIsNone(again.car_for(21, 'CarId', r, served), 'a service: repaired')
         self.assertIsNone(again.car_for(21, 'Other', r, two), 'another car')
         self.assertIsNone(again.car_for(21, 'CarId', dict(r, damage='fresh'), two))

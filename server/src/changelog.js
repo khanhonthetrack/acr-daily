@@ -88,7 +88,7 @@ export const CHANGELOG = [
       BETTER(N_("DOWNLOADS › TRACKS: Olecko by SKNN has a new version, now under Rally Poland 24: rebuilt junctions, hay bales that stop you, a lighter load on your PC.")),
       BETTER(N_("DOWNLOADS: SAPPORO TEINE RALLY SCHOOL 0.9.6 by Uzu Rally Lab: the right tyres in the snow, a fairer off-road rule, no run-up before the start.")),
       FIX(N_("Mods with sounds or names of their own work side by side. Japanese co-drivers silent with car mods? Update the Japanese Language Pack (0.10.1).")),
-      FIX(N_("An app left open now updates by itself when a new version is required. DRIVE on Linux restarts the game properly, and a failed school install says why.")),
+      FIX(N_("Rallies that go from snow to tarmac no longer keep the snow setup. An app left open installs a required update. DRIVE on Linux restarts the game properly.")),
     ],
   },
   {

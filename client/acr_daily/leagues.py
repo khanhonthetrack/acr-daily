@@ -398,6 +398,39 @@ def kept_car(event_id, no, entry=None):
     return None
 
 
+def _surface(ev, k):
+    from .setupsui import surface_of                   # (late: the app's windows)
+    st = (ev.get('stages') or [])[k]
+    return surface_of(st.get('track')) or surface_of(st.get('stageId'))
+
+
+def carried_car(ev, k, whole, car_id=None):
+    """The car as it crossed the last finish line (kept_car), for stage k -> (the car, the setup to put on it or None).
+    On another surface it comes without its setup: Sweden's ride height and springs went on to Alsace and Monte Carlo
+    (Discord, 26 Dec 2026, the World Rally Series and a career rally). There: the setup picked for that very stage in
+    SETUPS, else the one the driver last had on that surface in this event, else the game's own for the place. (A setup
+    picked for any stage isn't taken: it may be the other surface's.) The same surface, or one not known: all of it."""
+    if not isinstance(whole, dict) or not 0 < k < len(ev.get('stages') or []):
+        return whole, None
+    here, before = _surface(ev, k), _surface(ev, k - 1)
+    if not here or not before or here == before:
+        return whole, None
+    from . import setups
+    car = {x: v for x, v in whole.items() if x != 'setup'}
+    try:
+        got = setups.picked(str(car_id or ''), ev['stages'][k].get('stageId'))
+    except Exception:
+        got = None
+    if got and got.get('stage'):
+        return car, got['setup']
+    for j in range(k - 2, shakedown_of(ev) - 1, -1):
+        if _surface(ev, j) == here:
+            own = setups.clean_setup((kept_car(ev['id'], j) or {}).get('setup'))
+            if own:
+                return car, own
+    return car, None
+
+
 CAR_STATE_MAX = 64000      # (the server's: src/leaguesapi.js carState)
 
 
