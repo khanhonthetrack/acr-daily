@@ -80,10 +80,15 @@ class LegacyMenu(Community):
             self.assertEqual(t.pic.winfo_reqwidth(), at, 'bigger in the room it has: nothing moves')
             t.look(False)
         self.fits()
+        self.root.update_idletasks()
+        tall, one = L.f.winfo_reqheight(), L.play.winfo_reqheight()
         L._offer('0.2.34')                                          # (an update's button too)
         self.assertEqual(L.upd.winfo_manager(), 'pack')
         self.fits()
+        self.assertLessEqual(L.f.winfo_reqheight(), tall + L.upd.winfo_reqheight() + 8 - 32)      # (Windows' letters are taller: tight there)
         L._offer(None)
+        self.root.update_idletasks()
+        self.assertEqual((L.f.winfo_reqheight(), L.play.winfo_reqheight()), (tall, one))
         self.assertEqual(L.upd.winfo_manager(), '')
 
     def test_what_waits_in_downloads_is_counted_on_its_tile(self):
