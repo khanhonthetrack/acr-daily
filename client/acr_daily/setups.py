@@ -52,7 +52,9 @@ def from_launcher(doc):
     """What ACR Launcher's setup file says ({"Format": "acr-launcher-setup", "FormatVersion": 1, "Setup": {"Car", "Name", "Author", "Track",
     "Surfaces", "Values": [{"Key", "Value"}]}}), as a file of ours has it. The settings go by the game's own paths in both."""
     s = doc.get('Setup')
-    if doc.get('FormatVersion') != 1 or not isinstance(s, dict) or not isinstance(s.get('Values'), list):
+    v = doc.get('FormatVersion')                           # (a newer one that still says it the same way is read all the same)
+    if not isinstance(v, int) or v < 1 or not isinstance(s, dict) or not isinstance(s.get('Values'), list) or \
+            not all(isinstance(x, dict) and isinstance(x.get('Key'), str) and isinstance(x.get('Value'), str) for x in s['Values']):
         raise SetupError('a setup of a newer ACR Launcher')
     on = [x for x in s.get('Surfaces') or [] if x in ('Gravel', 'Tarmac', 'Snow')] if isinstance(s.get('Surfaces'), list) else []
     return {'format': 'acrsetup', 'car': s.get('Car'), 'track': s.get('Track'), 'surface': on[0] if len(on) == 1 else None,

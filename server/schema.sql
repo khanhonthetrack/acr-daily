@@ -1008,6 +1008,9 @@ CREATE TABLE IF NOT EXISTS pool_mods (
   stages      TEXT NOT NULL DEFAULT '[]',   -- JSON [{stageId, name}]
   car         TEXT,                      -- JSON {id, telemetry, cls}: in the pool once all three are known
   access      TEXT,                      -- NULL: anyone's / members: for its maker's supporters (Patreon...) only
+  image       TEXT,                      -- the library's picture of it, at its own address (poolmods.js THEIRS)
+  about       TEXT,                      -- and what it says of it, as written there
+  roads       TEXT,                      -- JSON {since, done: [ids]}: a stage with a new version, its road asked of drivers again (poolmods.js roadAsked)
   held        TEXT NOT NULL DEFAULT '[]',   -- JSON: the fields the admin set, which the sync leaves as they are
   status      TEXT NOT NULL,             -- listed / waiting (found, not enough drivers yet) / gone (off the library) / hidden (the admin)
   looked      TEXT,                      -- the sha256 its ids were read from

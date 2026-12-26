@@ -4907,6 +4907,7 @@ export default {
   "{0}: only its maker's supporters can get it. Nobody else can drive this event.": "{0}：只有作者的支持者能获取。其他人无法参加这场活动。",
   "Supporters only": "仅限支持者",
   "Get ACR Launcher": "获取 ACR Launcher",
+  "Picture and description: ACR Launcher": "图片和说明：ACR Launcher",
   "In ACR Launcher's mod library: ACR Launcher installs, updates and removes it. Once it is in your game, DRIVE knows it.": "在 ACR Launcher 的模组库中：由 ACR Launcher 安装、更新和移除。装进游戏后，“出发”就能识别它。",
   "Some drivers have it in their game. ACR Daily has no download of it: get it from its maker. Once it is in your game, DRIVE knows it.": "有些车手的游戏里有它。ACR Daily 没有它的下载：请从作者那里获取。装进游戏后，“出发”就能识别它。",
   "For its maker's supporters only: get it from their page. ACR Daily has no download of it. Once it is in your game, DRIVE knows it.": "仅限作者的支持者：请在作者的页面获取。ACR Daily 没有它的下载。装进游戏后，“出发”就能识别它。",

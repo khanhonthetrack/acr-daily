@@ -4943,6 +4943,7 @@ export default {
   "{0}: only its maker's supporters can get it. Nobody else can drive this event.": "{0}: solo pueden conseguirlo los mecenas de su creador. Nadie más podrá correr este evento.",
   "Supporters only": "Solo para mecenas",
   "Get ACR Launcher": "Conseguir ACR Launcher",
+  "Picture and description: ACR Launcher": "Imagen y descripción: ACR Launcher",
   "In ACR Launcher's mod library: ACR Launcher installs, updates and removes it. Once it is in your game, DRIVE knows it.": "En la biblioteca de mods de ACR Launcher: ACR Launcher lo instala, lo actualiza y lo quita. Cuando está en tu juego, CONDUCIR lo reconoce.",
   "Some drivers have it in their game. ACR Daily has no download of it: get it from its maker. Once it is in your game, DRIVE knows it.": "Algunos pilotos lo tienen en su juego. ACR Daily no lo tiene para descargar: consíguelo de su creador. Cuando está en tu juego, CONDUCIR lo reconoce.",
   "For its maker's supporters only: get it from their page. ACR Daily has no download of it. Once it is in your game, DRIVE knows it.": "Solo para los mecenas de su creador: consíguelo en su página. ACR Daily no lo tiene para descargar. Cuando está en tu juego, CONDUCIR lo reconoce.",

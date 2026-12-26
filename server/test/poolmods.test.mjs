@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { deflateRawSync } from 'node:zlib';
 import { crc32 } from '../src/xlsx.js';
 import worker from '../src/index.js';
-import { classOf, FOUND_DRIVERS, LAUNCHER, libraryRow, ownItem, packageIds, poolId, poolRows, stageName, syncLibrary as syncOnce } from '../src/poolmods.js';
+import { classOf, FOUND_DRIVERS, LAUNCHER, libraryRow, ownItem, packageIds, poolId, poolRows, stageName, syncLibrary as syncOnce, THEIRS } from '../src/poolmods.js';
 import { bytesOfUrl, zipEntries, zipFile } from '../src/zipremote.js';
 import { checkMod, modsChanged } from '../src/mods.js';
 import { clearMods, modCar, modOfStage, MODS_APP } from '../src/modset.js';
@@ -74,9 +74,9 @@ function setup() {
     db.prepare('INSERT INTO sessions (token_hash, steam_id, created) VALUES (?, ?, 0)').run(SHA(token(i)), sid(i));
   }
   db.prepare('UPDATE players SET banned = 1 WHERE steam_id = ?').run(sid(6));
-  const call = async (path, { me = 0, admin = false, body, app = MODS_APP } = {}) => {
+  const call = async (path, { me = 0, admin = false, body, app = MODS_APP, lang } = {}) => {
     const r = await worker.fetch(new Request('https://acrdaily.com' + path, { method: body === undefined ? 'GET' : 'POST', redirect: 'manual',
-      headers: { 'Content-Type': 'application/json', 'User-Agent': `ACR-Daily/${app} public`, ...(me ? { Authorization: 'Bearer ' + token(me) } : {}), ...(admin ? { Authorization: 'Bearer ' + ADMIN } : {}) },
+      headers: { 'Content-Type': 'application/json', 'User-Agent': `ACR-Daily/${app} public`, ...(lang ? { 'Accept-Language': lang } : {}), ...(me ? { Authorization: 'Bearer ' + token(me) } : {}), ...(admin ? { Authorization: 'Bearer ' + ADMIN } : {}) },
       body: body === undefined ? undefined : JSON.stringify(body) }), env, { waitUntil() {} });
     return { status: r.status, data: /json/.test(r.headers.get('Content-Type') || '') ? await r.json() : await r.text() };
   };
@@ -158,22 +158,70 @@ test("the library's new stage and car are in the pool by themselves; changed, go
   assert.deepEqual((await syncLibrary(env, 7000, { get: web(library(next, CAR)) })).read, ['finland-hill']);
 });
 
-test("how the library's reading goes is kept for the admin; a list of another version changes nothing", async () => {
+test("how the library's reading goes is kept for the admin; a list of another version is read on only while it says the same things", async () => {
   const { env, call, items } = setup(), said = async () => (await call('/api/admin/poolmods', { admin: true })).data.library;
   assert.deepEqual(await said(), {});
   await syncLibrary(env, 1000, { get: web(library(STAGE, CAR, LIVERY)) });
   assert.deepEqual(await said(), { ok: 1000, since: null, error: null, other: [] });
-  const v2 = web({ ...library(CAR), [LAUNCHER.library]: { version: 2, mods: [CAR] } });
-  assert.match((await syncLibrary(env, 2000, { get: v2 })).error, /version 2/);
+  const v2 = (...mods) => web({ ...library(CAR), [LAUNCHER.library]: { version: 2, mods } });
+  assert.match((await syncLibrary(env, 2000, { get: v2(CAR, { ...STAGE, download: undefined, files: [] }) })).error, /version 2/);
   await syncLibrary(env, 3000, { get: web({}) });
   const s = await said();
   assert.deepEqual([s.ok, s.since, /404/.test(s.error), (await items()).length], [1000, 2000, true, 2]);
   // (an admin's action clears the kept boards, not this)
   await call('/api/admin/poolmods/talbot-lotus', { admin: true, body: { action: 'hide' } });
   assert.equal((await said()).since, 2000);
+  // a newer list that still says all it did: read on, and what is not in it stays
+  const on = await syncLibrary(env, 3500, { get: v2(CAR) });
+  assert.deepEqual([on.error, on.gone, (await said()).newer], [undefined, [], '2']);
   // read again, with a kind of mod nobody here knows: the others join as ever, it is named
   await syncLibrary(env, 4000, { get: web(library(STAGE, CAR, { ...LIVERY, id: 'gravel-notes', kind: 'pacenotes' })) });
   assert.deepEqual(await said(), { ok: 4000, since: null, error: null, other: ['pacenotes'] });
+});
+
+test("the library's pictures and words on its cards, with its name; none of them once that is switched off", async () => {
+  const at = LAUNCHER.library.replace('mods.json', ''), pic = (image) => libraryRow({ ...STAGE, image }).image;
+  assert.equal(pic('images/hill-plate.jpg'), at + 'images/hill-plate.jpg');
+  for (const bad of ['https://x.example/p.jpg', '//x.example/p.jpg', 'images/../../../x.jpg', 'images/a.svg', 'javascript:1', '', null]) assert.equal(pic(bad), null, String(bad));
+  const { env, call } = setup(), hill = { ...STAGE, image: 'images/hill-plate.jpg' };
+  const cards = async () => { const x = (await call('/api/community?app=0.2.33')).data.categories.flatMap((c) => c.items).find((i) => i.name === 'Hill'), y = (await call('/api/mods')).data.shelf.find((i) => i.title === 'Hill'); return [x, y]; };
+  await syncLibrary(env, 1000, { get: web(library(hill)) });
+  const [app, site] = await cards();
+  assert.deepEqual([app.image, app.about, app.credits], [at + 'images/hill-plate.jpg', 'A fast gravel road.', 'Picture and description: ACR Launcher']);
+  assert.deepEqual([site.shot, site.credit], [at + 'images/hill-plate.jpg', 'Picture and description: ACR Launcher']);
+  assert.match(site.description, /^A fast gravel road\. In ACR Launcher's mod library/);
+  const pl = (await call('/api/community', { lang: 'pl' })).data.categories.flatMap((c) => c.items).find((i) => i.name === 'Hill');
+  assert.deepEqual([pl.about, pl.credits], [app.about, 'Zdjęcie i opis: ACR Launcher']);
+  // a no from its maker
+  THEIRS.shown = false;
+  try {
+    await syncLibrary(env, 2000, { get: web(library(hill)) });
+    const [a, s] = await cards(), [row] = await poolRows(env);
+    assert.deepEqual([a.image, a.about, a.credits, s.shot, s.credit, row.image, row.about], [null, undefined, undefined, null, undefined, null, null]);
+    assert.match(s.description, /^In ACR Launcher/);
+  } finally { THEIRS.shown = true; }
+});
+
+test("a stage's new version: its road is asked of drivers again, and is the new one once two have driven it", async () => {
+  const { env, db, call } = setup(), id = 'RallyHillFullForward', wide = (n = 0) => road().map(([x, z]) => [x, z + 90 * Math.sin(Math.PI * Math.min(1, x / 5985)) + n]);
+  const estimated = async () => (await call('/api/routes')).data.find((r) => r.stageId === id).estimated, points = () => db.prepare('SELECT points FROM routes WHERE stage_id = ?').get(id).points;
+  const drive = async (me, pts) => (await call('/api/routes/contribute', { me, body: run({ stageId: id, points: pts }) })).data;
+  await syncLibrary(env, Date.now(), { get: web(library(STAGE)) });
+  assert.equal((await drive(1, road())).added, true);
+  assert.equal(await estimated(), false);
+  const first = points(), next = { ...STAGE, version: '1.1', download: { ...STAGE.download, sha256: SHA('new') } };
+  assert.equal((await drive(2, wide())).added, false, 'the same version: its road stays');
+  await syncLibrary(env, Date.now(), { get: web(library(next)) });
+  assert.equal(await estimated(), true, 'the apps send their first clean run again');
+  for (const [me, pts] of [[2, road(0, 3)], [2, wide()], [2, wide(2)], [3, wide(-200)], [6, wide()]]) await drive(me, pts);
+  assert.equal(points(), first, 'on the old road, one driver twice, another road, a banned one: nothing yet');
+  const r = await drive(4, wide(4));
+  assert.deepEqual([r.added, r.pool, await estimated()], [true, 'mods', false]);
+  assert.notEqual(points(), first);
+  // drivers with the old version still can't put the old road back
+  for (const me of [1, 3]) await drive(me, road());
+  assert.equal(JSON.parse(points())[200][1], wide(4)[200][1]);
+  assert.deepEqual((await poolRows(env))[0].roads.done, [id.toLowerCase()]);
 });
 
 test('one package read an hour; one that cut the job short is left until the admin asks', async () => {

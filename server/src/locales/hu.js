@@ -4907,6 +4907,7 @@ export default {
   "{0}: only its maker's supporters can get it. Nobody else can drive this event.": "{0}: csak a készítője támogatói szerezhetik be. Más nem tud indulni ezen az eseményen.",
   "Supporters only": "Csak támogatóknak",
   "Get ACR Launcher": "ACR Launcher letöltése",
+  "Picture and description: ACR Launcher": "Kép és leírás: ACR Launcher",
   "In ACR Launcher's mod library: ACR Launcher installs, updates and removes it. Once it is in your game, DRIVE knows it.": "Az ACR Launcher modkönyvtárában: az ACR Launcher telepíti, frissíti és veszi ki. Ha már a játékodban van, az INDULÁS ismeri.",
   "Some drivers have it in their game. ACR Daily has no download of it: get it from its maker. Once it is in your game, DRIVE knows it.": "Néhány versenyzőnek megvan a játékában. Az ACR Dailyből nem tölthető le: szerezd be a készítőjétől. Ha már a játékodban van, az INDULÁS ismeri.",
   "For its maker's supporters only: get it from their page. ACR Daily has no download of it. Once it is in your game, DRIVE knows it.": "Csak a készítője támogatóinak: szerezd be az oldaláról. Az ACR Dailyből nem tölthető le. Ha már a játékodban van, az INDULÁS ismeri.",

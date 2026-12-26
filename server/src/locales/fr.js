@@ -4943,6 +4943,7 @@ export default {
   "{0}: only its maker's supporters can get it. Nobody else can drive this event.": "{0} : seuls les soutiens de son créateur peuvent l'obtenir. Personne d'autre ne pourra courir cet événement.",
   "Supporters only": "Réservé aux soutiens",
   "Get ACR Launcher": "Obtenir ACR Launcher",
+  "Picture and description: ACR Launcher": "Image et description : ACR Launcher",
   "In ACR Launcher's mod library: ACR Launcher installs, updates and removes it. Once it is in your game, DRIVE knows it.": "Dans la bibliothèque de mods d'ACR Launcher : ACR Launcher l'installe, le met à jour et le retire. Une fois dans ton jeu, ROULER le connaît.",
   "Some drivers have it in their game. ACR Daily has no download of it: get it from its maker. Once it is in your game, DRIVE knows it.": "Des pilotes l'ont dans leur jeu. ACR Daily ne le propose pas au téléchargement : procure-le-toi auprès de son créateur. Une fois dans ton jeu, ROULER le connaît.",
   "For its maker's supporters only: get it from their page. ACR Daily has no download of it. Once it is in your game, DRIVE knows it.": "Réservé aux soutiens de son créateur : procure-le-toi sur sa page. ACR Daily ne le propose pas au téléchargement. Une fois dans ton jeu, ROULER le connaît.",

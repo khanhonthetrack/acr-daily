@@ -749,6 +749,33 @@ class DriversMods(ToolsHarness):
             opened.assert_called_once_with('https://acr-daily.example/mods/new')
             L.hide()
 
+    def test_what_acr_launcher_says_of_its_own(self):
+        """A card of its library: its words, whose they are, and what we say of it (server: poolmods.THEIRS); without them, as before."""
+        from acr_daily import downloads, launcher
+        a = self.a
+        a.s, a.licences, a.liveries_data, a.downloads = {}, mock.Mock(data=None, batch=None, phase='idle'), None, None
+        a.licences.batching.return_value = a.licences.busy.return_value = False
+        hill = {'id': 'pool-hill', 'kind': 'track', 'name': 'Hill', 'author': 'Ann', 'subtitle': 'ACR Launcher · Finland', 'install': 'launcher', 'library': True,
+                'page': 'https://x.example/', 'group': 'pool-hill', 'stages': [{'stageId': 'RallyHillFullForward', 'name': 'Hill'}], 'paks': ['Hill_P'],
+                'description': 'Ours.', 'about': 'A fast gravel road.', 'credits': 'Picture and description: ACR Launcher', 'image': 'https://x.example/hill.jpg'}
+        plain = {k: v for k, v in dict(hill, id='pool-bare', name='Bare', group='pool-bare').items() if k not in ('about', 'credits', 'image')}
+        self.loaded(hill, plain)
+        L = a.launcher = launcher.Launcher(a)
+        with mock.patch.object(launcher.saveslot, 'game_running', return_value=False), mock.patch.object(a.root, 'after'), \
+                mock.patch.object(downloads, '_school_open', return_value=False), mock.patch('acr_daily.modsui.Mods.look'), \
+                mock.patch.object(downloads.photos, 'fetch', return_value=None) as fetch:
+            L.show()
+            L.open_downloads('tracks')
+            rows = L.dl.rows
+            self.assertEqual(rows[('item', 'pool-hill')]['desc'].cget('text'), 'A fast gravel road.')
+            self.assertIn('Credits: Picture and description: ACR Launcher', texts(rows[('item', 'pool-hill')]['box']))
+            self.assertNotIn('desc', rows[('item', 'pool-bare')])
+            self.assertIn('https://x.example/hill.jpg', [c.args[0] for c in fetch.call_args_list])
+            L.hide()
+        lines = dict((k, w) for w, k in reversed(a._community_spec(hill)[1]['lines']))
+        self.assertEqual(lines['info'], 'A fast gravel road. Ours.')
+        self.assertEqual(dict((k, w) for w, k in reversed(a._community_spec(plain)[1]['lines']))['info'], 'Ours.')
+
     def test_mine_not_up_yet(self):
         """One I sent in: first in the list, only for me, what I have to drive of it; nothing to rate."""
         from acr_daily import downloads, launcher

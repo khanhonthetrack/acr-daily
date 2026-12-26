@@ -4907,6 +4907,7 @@ export default {
   "{0}: only its maker's supporters can get it. Nobody else can drive this event.": "{0}: 入手できるのは作者のサポーターだけです。ほかの人はこのイベントを走れません。",
   "Supporters only": "サポーター限定",
   "Get ACR Launcher": "ACR Launcher を入手",
+  "Picture and description: ACR Launcher": "画像と説明：ACR Launcher",
   "In ACR Launcher's mod library: ACR Launcher installs, updates and removes it. Once it is in your game, DRIVE knows it.": "ACR Launcher の MOD ライブラリにあります。インストール、更新、削除は ACR Launcher が行います。ゲームに入れば「ドライブ」が認識します。",
   "Some drivers have it in their game. ACR Daily has no download of it: get it from its maker. Once it is in your game, DRIVE knows it.": "ゲームに入れているドライバーがいます。ACR Daily からはダウンロードできません。作者から入手してください。ゲームに入れば「ドライブ」が認識します。",
   "For its maker's supporters only: get it from their page. ACR Daily has no download of it. Once it is in your game, DRIVE knows it.": "作者のサポーター限定です。作者のページで入手してください。ACR Daily からはダウンロードできません。ゲームに入れば「ドライブ」が認識します。",

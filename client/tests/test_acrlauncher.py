@@ -565,7 +565,8 @@ class Setups(unittest.TestCase):
             setups.for_launcher(dict(s, setup={}))
 
     def test_one_that_is_not_whole(self):
-        for bad in ({'FormatVersion': 2}, {'Setup': None}, {'Setup': dict(self.DOC['Setup'], Values=[])}, {'Setup': dict(self.DOC['Setup'], Car='')},
+        self.assertEqual(setups.from_file_data(dict(self.DOC, FormatVersion=2))['car'], 'SkodaFabiaRSRally2', 'newer, said the same way')
+        for bad in ({'FormatVersion': 0}, {'FormatVersion': 2, 'Setup': dict(self.DOC['Setup'], Values=[{'Path': 'a', 'Value': '1'}])}, {'Setup': None}, {'Setup': dict(self.DOC['Setup'], Values=[])}, {'Setup': dict(self.DOC['Setup'], Car='')},
                     {'Setup': dict(self.DOC['Setup'], Values=[{'Key': None, 'Value': '1'}])}, {'Setup': dict(self.DOC['Setup'], Values=[{'Key': 'a', 'Value': {}}])}):
             with self.assertRaises(setups.SetupError):
                 setups.from_file_data(dict(self.DOC, **bad))

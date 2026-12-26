@@ -129,8 +129,11 @@ $('signout').onclick=function(){forget('')};
 
 var TABS=[['dnfs','DNFs & lost times'],['runs','Reported runs'],['reports','Bug reports'],['comments','Comments'],['messages','Reported messages'],
   ['liveries','Liveries'],['mods','Mods'],['drivers','Drivers'],['teams','Teams'],['banned','Banned'],['supporters','Supporters'],['twitch','Twitch'],['tools','Tools']],LV=null,MD=null,SP=null,TW=null;
+// what is left to us of ACR Launcher (src/poolmods.js, src/launcherwatch.js): its list not read, what changed in it, new kinds of mods, cars without a class
+function launcherAsks(){var l=MD.pool.library||{},w=MD.pool.launcher||{};return (l.error?1:0)+(l.newer?1:0)+(l.other||[]).length+(w.other||[]).length+
+  MD.pool.mods.filter(function(m){return m.status==='listed'&&m.kind==='car'&&!(m.car&&m.car.cls)}).length}
 function tabs(){var n=$('tabs');n.innerHTML='';TABS.forEach(function(t){var b=el('button',t[0]===TAB?'on':null,t[1]);b.type='button';
-  var c=t[0]==='runs'?R&&R.runs.length:t[0]==='messages'?R&&R.messages.length:t[0]==='liveries'?LV&&LV.pending.length+LV.flagged.length:t[0]==='mods'?MD&&MD.pending.length+MD.flagged.length+MD.claims.filter(function(c){return c.status==='new'}).length:
+  var c=t[0]==='runs'?R&&R.runs.length:t[0]==='messages'?R&&R.messages.length:t[0]==='liveries'?LV&&LV.pending.length+LV.flagged.length:t[0]==='mods'?MD&&MD.pending.length+MD.flagged.length+MD.claims.filter(function(c){return c.status==='new'}).length+launcherAsks():
     t[0]==='dnfs'?D&&(D.lost.length+D.appTime.length):t[0]==='reports'?RP&&RP.filter(function(r){return r.status==='new'}).length:0;var s=el('span','n',c||'');s.hidden=!c;b.appendChild(s);
   b.onclick=function(){TAB=t[0];show()};n.appendChild(b)})}
 function show(){tabs();TABS.forEach(function(t){$('p-'+t[0]).hidden=t[0]!==TAB})}
@@ -469,7 +472,7 @@ function mod(m,kind){var it=el('div','item'),top=el('div','top'),p='/api/admin/m
 var POOLSAYS={waiting:'waiting',listed:'in the pool',gone:'gone from the library',hidden:'hidden'};
 function poolMod(m){var it=el('div','item'),top=el('div','top'),p='/api/admin/poolmods/'+m.ref,i={},car=m.car||{},ch=el('div','chips');
   add(top,el('span','t',m.title),el('span','s',{track:'stage',car:'car'}[m.kind]+' · by '+m.author+' · '+(m.source==='acrlauncher'?'ACR Launcher library':'found in drivers\\' games')+' · '+POOLSAYS[m.status]));it.appendChild(top);
-  [m.version&&'version '+m.version,m.location&&m.location+(m.surface?' · '+m.surface:''),m.access==='members'&&'supporters only',m.paks.join(', '),m.held.length&&'set by you: '+m.held.join(', ')].forEach(function(x){if(x)ch.appendChild(el('span','chip',x))});
+  [m.version&&'version '+m.version,m.location&&m.location+(m.surface?' · '+m.surface:''),m.access==='members'&&'supporters only',m.paks.join(', '),m.roads&&(m.roads.done.length?'new road since its update: '+m.roads.done.join(', '):'updated '+when(m.roads.since)+': roads asked of drivers again'),m.held.length&&'set by you: '+m.held.join(', ')].forEach(function(x){if(x)ch.appendChild(el('span','chip',x))});
   it.appendChild(ch);
   if(m.stages.length)it.appendChild(el('div','body',m.stages.map(function(s){return s.name+' ('+s.stageId+')'+(s.track?' · '+(s.lengthM/1000).toFixed(2)+' km · '+(s.driven?'driven':'route from the game files, no run yet'):' · no route: the first clean run makes it')}).join('\\n')));
   if(m.kind==='car')it.appendChild(el('div','body','Car '+(car.id||'(id not known yet)')+' · '+(car.telemetry?'reports "'+car.telemetry+'"':'its name comes with the first run in it')+' · '+(car.cls||'NO CLASS: pick one')));
@@ -509,6 +512,9 @@ function mods(){var p=$('p-mods');p.innerHTML='';var S=MD.storage;
   add(p,el('h2',null,'In the pool, installed elsewhere'),el('p','lead','ACR Launcher\\'s mod library (read every hour) and stages and cars drivers have in their own games. ACR Daily has no download of these. A stage found in games joins by itself once ${FOUND_DRIVERS} drivers have driven it; a found car waits here for its class.'));
   var lb=MD.pool.library||{};if(lb.error)p.appendChild(el('p','lead bad','The library has not been read since '+(when(lb.ok)||'it was first tried, '+when(lb.since))+': '+lb.error+'. What is in the pool stays as it was.'));
   else if(lb.ok)p.appendChild(el('p','lead','Last read '+when(lb.ok)+'.'));
+  if(lb.newer)p.appendChild(el('p','lead','Its list is of a new version, '+lb.newer+', and still reads as before: new mods go on joining. Mods taken off it stay in the pool until this version is known in poolmods.js.'));
+  var lw=MD.pool.launcher||{};(lw.other||[]).forEach(function(x){p.appendChild(el('p','lead bad','Changed in ACR Launcher since '+when(lw.since)+': '+x.what+' ('+x.where+'). Ours to look at: '+x.ours+'.'))});
+  if(lw.at)p.appendChild(el('p','lead',(lw.version?'ACR Launcher '+lw.version+'. ':'')+(lw.error?'It could not be looked at '+when(lw.at)+': '+lw.error+'.':'Looked at '+when(lw.at)+((lw.other||[]).length?'.':': all that ACR Daily counts on in it is as it was.'))));
   if((lb.other||[]).length)p.appendChild(el('p','lead bad','New kinds of mods in the library that ACR Daily leaves out: '+lb.other.join(', ')+'.'));
   p.appendChild(button('Read the library now','',function(b){b.disabled=true;api('/api/admin/poolmods/sync',{}).then(function(r){b.disabled=false;say(r.error||(r.added.length+' new, '+r.changed.length+' changed, '+r.gone.length+' gone'+(r.errors.length?' · '+r.errors.join(' / '):'')),!!r.error);loadMods()},function(e){b.disabled=false;say(e.message,true)})}));
   if(!pl.length)p.appendChild(el('div','empty','None.'));pl.forEach(function(m){p.appendChild(poolMod(m))})}

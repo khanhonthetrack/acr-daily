@@ -1263,6 +1263,10 @@ class DownloadsPage:
             r['about'] = tk.Label(mid, text=about, bg=PANEL, fg=FG2, font=(self.font, 9), anchor='w', justify='left')
             r['about'].pack(fill='x')
             wide.append(r['about'])
+        if mod.get('about'):                                 # (what ACR Launcher's library says of its own: server/src/poolmods.js)
+            r['desc'] = tk.Label(mid, text=mod['about'], bg=PANEL, fg=FG2, font=(self.font, 9), anchor='w', justify='left')
+            r['desc'].pack(fill='x')
+            wide.append(r['desc'])
         if own:
             tk.Label(mid, text=_('Only you can see this one'), bg=PANEL, fg=WAIT, font=(self.font, 9, 'bold'), anchor='w').pack(fill='x')
         said = tk.Frame(mid, bg=PANEL)

@@ -123,7 +123,8 @@ import { rateApi, ratings } from './ratings.js';
 import { freshMods, modsApi, modsChanged, testItems } from './mods.js';
 import { adminFiles, keepRunFiles } from './modprints.js';
 import { hostCleanup } from './modhost.js';
-import { poolAdmin, poolCleanup, poolRun, poolStageId, syncLibrary } from './poolmods.js';
+import { newRoad, poolAdmin, poolCleanup, poolRun, poolStageId, roadAsked, syncLibrary } from './poolmods.js';
+import { watchLauncher } from './launcherwatch.js';
 import { modsPage } from './modspage.js';
 import { modSendPage } from './modsendpage.js';
 import { modOfStage } from './modset.js';
@@ -1284,8 +1285,9 @@ async function reportRun(req, env, url, id) {
 
 async function listRoutes(env) {
   const { results } = await env.DB.prepare('SELECT track, stage_id AS stageId, length, contributed_by FROM routes ORDER BY track').all();
-  // estimated = taken from the game's files; the app still sends its first clean run of those stages
-  return results.map(({ contributed_by, ...r }) => ({ ...r, length: Math.round(r.length), estimated: contributed_by === 'game-files' }));
+  // estimated = taken from the game's files, or a mod's with a new version (its road may have changed: poolmods.js newRoad); the app still
+  // sends its first clean run of those stages
+  return results.map(({ contributed_by, ...r }) => ({ ...r, length: Math.round(r.length), estimated: contributed_by === 'game-files' || roadAsked(r.stageId) }));
 }
 
 /** Checks on a contributed route; returns an error message or null. */
@@ -1391,6 +1393,11 @@ async function contributeRoute(req, env) {
   // Those of ACR Launcher's library and the pool's others nobody here installs have it from whoever drives them first: src/poolmods.js.)
   const outside = poolStageId(b.stageId), stageId = GAME_STAGE_IDS.get(String(b.stageId || '').toLowerCase()) || outside;
   if (!stageId && modOfStage(b.stageId, true)) return json({ ok: true, added: false, reason: 'this stage already has a route' });
+  if (outside && roadAsked(outside)) {
+    const r = await newRoad(env, player, Date.now(), b, outside, followsRoute);
+    if (r && r.changed) return json({ ok: true, added: true, replaced: 'the road before its new version', track: r.track, length: Math.round(r.length), pool: 'mods' });
+    if (r) return json({ ok: true, added: false, reason: r.drivers ? 'a new road: another driver has to drive it too' : 'this stage already has a route' });
+  }
   const said = track;
   let stored = all.find((r) => r.track === track);
   if (!stored) {
@@ -2576,6 +2583,8 @@ export default {
       ctx.waitUntil(syncModscloud(env, t).then((r) => { if (r.error) console.error('modscloud liveries', r.error); })
         .catch((e) => console.error('modscloud liveries', e)));
     }
+    // ACR Launcher itself: its newest version, and whether what we count on in it is as it was (src/launcherwatch.js), twice a day
+    if (at.getUTCHours() % 12 === 4 && at.getUTCMinutes() === 40) ctx.waitUntil(watchLauncher(env, t).catch((e) => console.error('ACR Launcher watch', e)));
     // ACR Launcher's library: what is new in it joins the pool (src/poolmods.js), once an hour
     if (at.getUTCMinutes() === 50) {
       ctx.waitUntil(syncLibrary(env, t).then((r) => { if (r.error || r.errors.length) console.error('ACR Launcher library', r.error || r.errors.join(' / ')); })

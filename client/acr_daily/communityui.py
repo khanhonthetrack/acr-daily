@@ -869,7 +869,7 @@ class CommunityUI:
         credits = _('Credits: %s') % it['credits'] if it.get('credits') else ''
         return st, {'photo': key or own or 'community', 'bottom': True, 'badge': badge, 'title': it.get('name', ''),
                     'sizes': (26, 23, 20), 'button': button, 'progress': frac,
-                    'lines': [(it.get('subtitle'), 'sub'), (it.get('description'), 'info'),
+                    'lines': [(it.get('subtitle'), 'sub'), (' '.join(w for w in (it.get('about'), it.get('description')) if w), 'info'),
                               ('   ·   '.join(info), 'muted'), (credits, 'muted'), (words, kind)]}
 
     def _community_fill(self, t, it):

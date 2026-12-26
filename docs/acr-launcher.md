@@ -2,7 +2,8 @@
 
 [ACR Launcher](https://github.com/VictorLab75/AssettoCorsaRally-Launcher) is VictorLab75's mod manager for the game. ACR Daily opens
 it, works with everything it puts in the game, and has its library's stages and cars in the pool. **Nothing in ACR Launcher is
-changed or copied**, but its logo, with its maker's yes: we may use it, not alter it, and its licence allows no more. ACR Daily only looks at the game's folder and reads the public list of
+changed or copied**, but its logo and its library's
+pictures and descriptions ([what VictorLab75 said](#what-victorlab75-said)): we may use it, not alter it, and its licence allows no more. ACR Daily only looks at the game's folder and reads the public list of
 its library.
 
 ## One pool, several ways into the game
@@ -46,7 +47,7 @@ switches, profiles or folders of its own for other people's mods.
 
 **ACR LAUNCHER** is a tile in the app's window, and at the top of DOWNLOADS › TRACKS and CARS (`client/acr_daily/acrlauncher.py`).
 Its logo is on the button (`acrlauncher.icon`): read out of its own program when it is on the PC, else our copy, `client/acr_daily/acrlauncher.png`.
-Its licence keeps its pictures to itself; **VictorLab75 said yes to the logo (26 Dec 2026)**, and to that alone so far.
+Its licence keeps its pictures to itself; VictorLab75 said yes to the logo ([below](#what-victorlab75-said)).
 
 It starts the program, or brings its window to the front if it's open. It is looked for where its setup says it is (the registry's
 uninstall entry), then in its usual folder, then by its Start menu shortcut.
@@ -128,24 +129,38 @@ it's read from a field, when there is one (see below); until then an entry with 
 
 ## When ACR Launcher changes
 
-| What changes | What happens | What we do |
-|---|---|---|
-| A new version of the program | It tells the player itself. Our button opens whatever is installed, and downloads the newest for who has none | Nothing |
-| A new stage or car in its library | In the pool within hours, raceable from the first clean run | A car whose class can't be read from its name: say it (Mods tab) |
-| A new version of a stage or car | The card says the new version, its package is read again, times carry which files they were driven with | Nothing, unless the road itself changed (below) |
-| A mod leaves the library | Off the pool. Events that have it go on | Nothing |
-| A new kind of mod in the library | Left out, and named on the Mods tab | Decide whether it is raced on: if not, add it to `KINDS` in `poolmods.js` |
-| Its list moves, breaks or gets another `version` | The pool stays as it was. The Mods tab says since when it can't be read | Look at the new list, then `readLibrary` in `poolmods.js` |
-| Its setup files get another `FormatVersion` | Ours still open there. Theirs are refused here | `setups.from_launcher` |
-| Its folders or the names of its containers change | Mods may be read twice or not seen | `acrlauncher.OWN`, `acrlauncher.off`: the one thing to be told of beforehand |
-| A new feature | | If it manages or edits mods, it is theirs and we open it. If it is about racing against others, it is ours |
+All of it goes on by itself as far as it can; what can't is named on the admin page's Mods tab, with a number on the tab.
 
-**A stage whose road changed under the same id** isn't noticed by itself: the site keeps the first road, so runs on the new one can be refused. When drivers
-report that, set the route again from a run on the new version (`/api/admin/route`).
+| What changes | By itself | Left for us |
+|---|---|---|
+| A new version of the program | It tells the player. Our button opens whatever is installed, and gets the newest for who has none | Nothing |
+| A new stage or car in its library | In the pool within hours, with its picture and words; raceable from the first clean run | A car whose class can't be read from its name: say it |
+| A new version of a stage or car | The card, the package's ids and its files' fingerprints are read again; times carry which files they were driven with | Nothing |
+| **The road of a stage changed** in that version | The apps send their first clean run on it again, for 60 days. Two drivers on the same new road: that is the road (`newRoad`). Runs on the old one change nothing | Nothing |
+| A mod leaves the library | Off the pool. Events that have it go on | Nothing |
+| A new kind of mod in the library | Left out, and named | Decide whether it is raced on: if not, add it to `KINDS` in `poolmods.js` |
+| Its list gets another `version` | Read on, while every entry still says what it did; mods no longer in it are left alone meanwhile | Know the new version: `LIST_VERSION` |
+| Its list moves, breaks, or says things another way | The pool stays as it was; since when and why is said | `readLibrary` in `poolmods.js` |
+| Its setup files get another `FormatVersion` | Read all the same, if they still say it the same way | Else `setups.from_launcher`, `for_launcher` |
+| Its folders, its containers' names, its setup's name, where it is installed | Seen in its public source and newest release, twice a day (`server/src/launcherwatch.js`), mostly before players have it; our file concerned is named | That file |
+| A new feature | | If it manages or edits mods, it is theirs and we open it. If it is about racing against others, it is ours |
 
 **The Car Tuner** on its roadmap (physics of modded cars) is the one to watch: a tuned car isn't the same car for everyone. The files a time was
 driven with show it to the organizer when the tuning is written into the car's own files. If it goes into a container of its own named
 `AcrLauncher...`, we'd leave it out as one of theirs. To be agreed with VictorLab75 before it comes out.
+
+## What VictorLab75 said
+
+| | |
+|---|---|
+| The logo on our buttons | **Yes** (26 Dec 2026) |
+| The library's pictures and descriptions on our cards | **ASSUMED, NOT ANSWERED YET** (the user, 26 Dec 2026: "assume agreed, will revisit when I get the answer"). Built for that yes: **don't release before it's here** |
+
+What it does: the cards of the library's stages and cars, in DOWNLOADS and on the MODS page, have the picture and the words of its list, with *Picture and
+description: ACR Launcher* under them. Pictures are loaded from its own address; we keep no copy. Words stay in the language they're written in.
+
+If it's a no: `THEIRS.shown = false` in `server/src/poolmods.js`, and deploy. The cards are back to the stage's map or our own photo at once (the MODS page
+within the hour), and the next reading empties what was kept. Nothing in the app needs changing.
 
 ## What would help, from VictorLab75
 
@@ -153,7 +168,7 @@ Nothing depends on these; each would replace a guess.
 
 1. In `catalog/mods.json`: the stage ids and the car id of each entry, and `"access": "members"` for one that isn't for everyone.
 2. An argument to open a mod's page (`AcrLauncher.exe --mod <id>`), so the button leads straight to it.
-3. Permission to show the library's pictures and descriptions. Until then ACR Daily shows neither.
+3. A yes, in writing, to the library's pictures and descriptions (below).
 4. Pace notes exported to a file and imported from one, as its setups are: then they can be shared here.
 5. The Car Tuner's changes in a container whose name says so (`AcrLauncherTuning...`), so an event can tell a tuned car.
 

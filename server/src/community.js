@@ -1408,6 +1408,7 @@ export const POOL_WORDS = {
   library: "In ACR Launcher's mod library: ACR Launcher installs, updates and removes it. Once it is in your game, DRIVE knows it.",
   found: 'Some drivers have it in their game. ACR Daily has no download of it: get it from its maker. Once it is in your game, DRIVE knows it.',
   members: "For its maker's supporters only: get it from their page. ACR Daily has no download of it. Once it is in your game, DRIVE knows it.",
+  theirs: 'Picture and description: ACR Launcher',
 };
 
 /** Each item's words as its card shows them (subtitle, description), for their translations: tools/i18n/extract.py
@@ -1421,6 +1422,7 @@ registerData(/^\/api\/community$/, (j) => {
   for (const c of (j && j.categories) || []) {
     for (const it of c.items || []) {
       for (const k of ['subtitle', 'description']) if (typeof it[k] === 'string' && it[k]) it[k] = t(it[k]);
+      if (it.credits === POOL_WORDS.theirs) it.credits = t(it.credits);                       // (ours about ACR Launcher's; its own words, `about`, as written)
       for (const x of it.countries || []) {
         try { x.name = new Intl.DisplayNames([langTag()], { type: 'region' }).of(x.code.toUpperCase()) || x.name; } catch { /* (English) */ }
       }
