@@ -491,7 +491,10 @@ const NEYTE_ITEMS = [
 // Longvilliers on narrower roads) and two new ones, with one stage list, the houses in containers of their own and a Rally
 // Weekend calendar of its own. The game's names of the three are the same as before, and a run's track is known by its
 // name, so the old and the new can't both be in the game or in events: the app takes the old ones out (`replaces`).
-const TOUQUET_SLUG = 'rallye-du-touquet-5-stages-pas-de-calais-france.90026/';
+// v0.5 (24 Dec 2026): a sixth stage, Lebiez - Créquy (its route: migration 0112), service parks, road edges, TV cameras. The
+// five's centre lines are v0.3.8's to the centimetre, so their routes and times stay and no `roadSince` is needed; the apps
+// from TOUQUET_APP on read its stage list as they did (its containers of the new stage carry none).
+const TOUQUET_SLUG = 'rallye-du-touquet-6-stages-pas-de-calais-france.90026/';
 const TOUQUET = {
   id: 'neyte-rallye-du-touquet',
   kind: 'track',
@@ -499,9 +502,9 @@ const TOUQUET = {
   minApp: TOUQUET_APP,
   eventsApp: TOUQUET_APP,
   name: 'Rallye du Touquet',
-  subtitle: 'Neyte · 5 stages, 7.9 to 12.3 km · tarmac · France',
-  description: 'Five stages on the narrow, bumpy back roads of the Pas-de-Calais: Frencq - Widehem, Camiers - Longvilliers, '
-    + 'Bernieulles - Rollez, Verlincthun - Halinghen and Verchocq - Ergny. It takes the place of Neyte\'s three single '
+  subtitle: 'Neyte · 6 stages, 7.9 to 12.3 km · tarmac · France',
+  description: 'Six stages on the narrow, bumpy back roads of the Pas-de-Calais: Frencq - Widehem, Camiers - Longvilliers, '
+    + 'Bernieulles - Rollez, Verlincthun - Halinghen, Verchocq - Ergny and Lebiez - Créquy. It takes the place of Neyte\'s three single '
     + 'stages: INSTALL takes those out. In the game it is under Rallye du Touquet, in Free Practice and Rally Weekend. INSTALL '
     + 'opens its overtake.gg page: download it there (a free account), and the app finds it in your downloads and puts it in '
     + 'your game, beside the other stages.',
@@ -514,6 +517,7 @@ const TOUQUET = {
     { stageId: 'BernieullesRollezV2Nord', name: 'Bernieulles - Rollez' },
     { stageId: 'VerlincthunHalinghenV2Nord', name: 'Verlincthun - Halinghen' },
     { stageId: 'VerchocqErgnyV2Nord', name: 'Verchocq - Ergny' },
+    { stageId: 'LebiezCrequyNord', name: 'Lebiez - Créquy' },
   ],
   photo: 'neyte-rallye-du-touquet',
   image: `${PHOTOS_URL}/neyte-rallye-du-touquet.jpg`,
@@ -524,37 +528,43 @@ const TOUQUET = {
   support: { name: 'Ko-fi', url: 'https://ko-fi.com/neyte' },
   page: OVERTAKE + TOUQUET_SLUG,
   package: {
-    version: '0.3.8', acrBuild: '26756580',
-    zip: { name: 'Rallye-du-Touquet_v0.3.8_Neyte.zip', size: 1788401017,
-      sha256: '45203feb09abb063a7d6c693df1a6f2ec3a72bba93703d1a4e56823a27061a28', page: OVERTAKE + TOUQUET_SLUG },
+    version: '0.5', acrBuild: '26756580',
+    zip: { name: 'Rallye-du-Touquet_v0.5_Neyte.zip', size: 2669276928,
+      sha256: 'c599f701ebd7b8aa374e120eb9d530ab994bdf264e56cd9c17a8b07ff515773f', page: OVERTAKE + TOUQUET_SLUG },
     files: [
       ['bernieullesrollezv2_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['bernieullesrollezv2_P.ucas', 881781217, 'c6821da7d75435b27ae06c9ca0e20ecd142410aee1eeb33e954a4fd2e5a05721'],
-      ['bernieullesrollezv2_P.utoc', 190045, '9c3b0620546b1228389543d55fdae4179bd8d7edc54b85843c0f7e29f88a5974'],
+      ['bernieullesrollezv2_P.ucas', 995663630, '1e0ec454365953160ee54fe11d7ac8f163b4a3b9a177011e939fa39a352adff8'],
+      ['bernieullesrollezv2_P.utoc', 212934, 'e53ed119150c7276286cb729b6fc8f6b9f0a9158f07541fd80c20dac86754be8'],
       ['camierslongvillierssisteron_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['camierslongvillierssisteron_P.ucas', 1221187572, '009f91b3acc1993c2bd45b0b7372d3d1f1efdce4a66c3620de39392ea1132fe9'],
-      ['camierslongvillierssisteron_P.utoc', 260281, 'da35b098e3b88a42d94289ba673b67b937ba69546e6879f6a83e9825d9315927'],
+      ['camierslongvillierssisteron_P.ucas', 1339821896, '1c57af31055581e4772879353536e6cf682ef83dcec9e206b20e3ee17c431887'],
+      ['camierslongvillierssisteron_P.utoc', 283512, '6299d1338579c2a3a3a0d8188d35263105ffb665b6958312d333e53edc910d85'],
       ['CoteOpaleMaisons_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
       ['CoteOpaleMaisons_P.ucas', 266931740, '1237c827addf6a6887c2ea3a80c79c5da23a6cdb58969b6532931cd4827b0d08'],
       ['CoteOpaleMaisons_P.utoc', 237976, '51920965491a887c1e11e7c3dfeb14914b8fe32036588cc5d7d5f5382de8d7b1'],
       ['CoteOpaleMenu_31_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['CoteOpaleMenu_31_P.ucas', 87117870, 'd5c7939b7a36c65b4fca5aa75ba3747d1f15c8d78d1a9813b30e654d7bd5a59e'],
-      ['CoteOpaleMenu_31_P.utoc', 21417, 'a9d041eac6dcef56f574aa4337fd69496a5de9e292e254152b1757d71ccb01d8'],
+      ['CoteOpaleMenu_31_P.ucas', 104142205, '96b5bf9b435c671b6f82b942744d408d081cf48519e7ed2055ef8fd9de80aad4'],
+      ['CoteOpaleMenu_31_P.utoc', 25235, 'e884dc2f1bc1685c48056abee098aee6ae0e34cb8e2fa3d974335d25b3c10f8e'],
       ['frencqwidehemv2_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['frencqwidehemv2_P.ucas', 1288321067, '305d76cf9334b63256cd4aa12746e464d245d851131779956bb617b60be8b7fe'],
-      ['frencqwidehemv2_P.utoc', 270436, '21acefc4c3925bf1976c9e51caa63de113a7f771f942f5c4dec8d2aeeebcf7ec'],
+      ['frencqwidehemv2_P.ucas', 1402845115, 'e99efcf5bf0d654b6c066f4f3a667ef985c018c5815779563e3d86cf197457a1'],
+      ['frencqwidehemv2_P.utoc', 293643, '372390bd83aed1ffb6f4518a4aeb7c4312460ff77aec662ef8623f8294707809'],
+      ['lebiezcrequy_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['lebiezcrequy_P.ucas', 1144035890, '393c96e17505c9edd8520a0b3e572455923dc266e33f4fad8f3bfa99d0d0f47c'],
+      ['lebiezcrequy_P.utoc', 241512, '7ac14b9ad5dc1861ca12c86074f1d566a8a5de3787498c7886a4698305aa18dd'],
+      ['MaisonsLebiez_41_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+      ['MaisonsLebiez_41_P.ucas', 90098446, 'fde1e176892f3a9a31d85a435d32d71cafa433d7067cb2e8dfb9d2ef6fa2a7dc'],
+      ['MaisonsLebiez_41_P.utoc', 48279, '417b5280590b4ffcadf5479800baa520ee9f65f2587420c807794dd2c2d11c07'],
       ['MaisonsRelief_40_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['MaisonsRelief_40_P.ucas', 228232231, 'd1a85a8bc1fae3b7548982239ab6f7baf409fe0d7902234be8ed16feac80222b'],
-      ['MaisonsRelief_40_P.utoc', 199631, '038dd25e5105d84de8375224262b94c9283ec651c814c651d6e4492708f73f0c'],
+      ['MaisonsRelief_40_P.ucas', 228218681, '257497190893055edf36ae5edc81c3618048930f7ae1b6e70c7190aca7f2576f'],
+      ['MaisonsRelief_40_P.utoc', 199631, '03be3b804399fdd6d857c90b3b17ccdffe3a513dfbb76a2ee1461470c047020f'],
       ['RallyeDuTouquetTables_30_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['RallyeDuTouquetTables_30_P.ucas', 78035, '4520ca768dbdee4138434c71465f58c0b2e7eed32cdbacb62a95a4332a9b1b70'],
-      ['RallyeDuTouquetTables_30_P.utoc', 969, '31bc0e997af8bcf3fdc1beb22690851167db07a74c5da2a7347a3959293a417b'],
+      ['RallyeDuTouquetTables_30_P.ucas', 78970, 'f19e60be856d89d245b07164cd633c9b4699af103e06d49b81613784142870e0'],
+      ['RallyeDuTouquetTables_30_P.utoc', 969, '2ec8bd4fd51a358e5ef451f88fb89b1e579ac90afa515c4d87932028eeeee5af'],
       ['verchocqergnyv2_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['verchocqergnyv2_P.ucas', 1191098321, '2a82bfcc5bb1bbe5f19abab4c54c2c51bc79bb436772095ecc81a224f5b7bd8e'],
-      ['verchocqergnyv2_P.utoc', 250761, '827ffacaf091a3724a0637a36d6a4741fa76400763911f377ea5df6e6a94cb18'],
+      ['verchocqergnyv2_P.ucas', 1318450719, '6083215bc1e36efbb6bb184d32ae2823c23bb76af7ebb7ca60179ecac3896833'],
+      ['verchocqergnyv2_P.utoc', 277089, 'ed71f939650fe4d600f37e16e77b7bef89c0198736ba313932c36c46046dc2ef'],
       ['verlincthunhalinghenv2_P.pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
-      ['verlincthunhalinghenv2_P.ucas', 1087224792, '529165293966036e230bca07932db16462dbe32b7c313476ac20673eae41aa97'],
-      ['verlincthunhalinghenv2_P.utoc', 231170, 'e5e3350fb9731921d45ac18e672d6c6a6989c3e3041498d8cc2991da87d4a006'],
+      ['verlincthunhalinghenv2_P.ucas', 1204132293, '07a6d4bfa44c3bc93b73e068bbfd95ca4aac89628f033933cef05cf01acbaadf'],
+      ['verlincthunhalinghenv2_P.utoc', 254468, 'de898f7f934a8d4c5d1695ae741dbbddc53c4963a55641c604c68d22d7b0c0fa'],
     ].map(([name, size, sha256]) => ({ name, from: `Rallye-du-Touquet/~mods/Rallye-du-Touquet/${name}`, size, sha256 })),
     // (the items it takes the place of, and their files, as we put them in and as their zips have them)
     replaces: {
