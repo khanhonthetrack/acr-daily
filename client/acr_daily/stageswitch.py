@@ -36,10 +36,11 @@ GROUPS = {'acrdaily': (('~mods',), ('zz_acrxs_',)), 'lousa': (('~mods',), ('zz_a
           'palahi': (('', '~mods'), ('tossasantfeliu',)),
           # (13 Dec 2026, from overtake.gg: Neyte's Rallye du Touquet stages, each with its own stage list and menu
           # pictures; JAnVi Sim Tech's demo, one stage list for its four places; Seby31's Créquy, its own names)
-          # (his pack of all five, 22 Dec 2026: the houses and the stage list in containers of their own)
+          # (his pack of all five, 22 Dec 2026: the houses and the stage list in containers of their own; its sixth, Lebiez -
+          # Créquy, and that one's houses from v0.5)
           'neyte': (('~mods',), ('coteopalemenu_', 'frencqwidehem', 'camierslongvilliers', 'bernieullesrollez',
                                  'verlincthunhalinghen', 'verchocqergny', 'coteopalemaisons', 'maisonsrelief',
-                                 'rallyedutouquettables')),
+                                 'rallyedutouquettables', 'lebiezcrequy', 'maisonslebiez')),
           'janvi': (('~mods',), ('zz_janvi_',)),
           'crequy': (('~mods',), ('zzz_acr_maps',)),
           # (22 Dec 2026: Balti Racing's Fafe and Ouninpohja, a container and a stage list each; Lari Hoppula's Laukaa)
