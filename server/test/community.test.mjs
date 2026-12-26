@@ -259,7 +259,7 @@ test('Neyte\'s Rallye du Touquet pack (22 Dec 2026) takes the place of his three
   const it = catalog('', { app: '0.2.27' }).categories[0].items.find((x) => x.id === 'neyte-rallye-du-touquet');
   assert.deepEqual(it.stages.map((s) => s.name), ['Frencq - Widehem', 'Camiers - Longvilliers', 'Bernieulles - Rollez',
     'Verlincthun - Halinghen', 'Verchocq - Ergny', 'Lebiez - Créquy']);
-  assert.equal(it.package.version, '0.5');
+  assert.equal(it.package.version, '0.5.2');
   assert.ok(it.package.zip.name.includes(`_v${it.package.version}_`));
   assert.equal(it.package.files.length, 33);
   assert.ok(it.package.files.every((f) => f.from === `Rallye-du-Touquet/~mods/Rallye-du-Touquet/${f.name}`));
