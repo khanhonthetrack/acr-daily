@@ -103,7 +103,8 @@ Events can be written in Excel or a CSV file instead of the builder, for champio
 rallies, cups and custom events. **One row is one stage.** The event's settings go on its first row and stay empty
 below; the next event name starts the next event. Each page offers the template to download: an Excel one with
 drop-down lists for every stage, car, class, weather and setting, a tip on every column and a guide sheet, and a CSV
-one (with a `;` variant for European Excel). Choosing a filled-in file checks it on the server without saving
+one (with a `;` variant for European Excel), the same lists in columns on its right. The lists are made at each download, so a mod is in them within a
+minute of being approved, and one that comes into DOWNLOADS by itself from its first clean run (its name in the game isn't known before). Choosing a filled-in file checks it on the server without saving
 anything, and every problem comes back with its row and column, what's wrong and what's allowed. Any event can be
 downloaded in the same format, changed, and imported again as a new one. `server/src/eventsheet.js`, `xlsx.js`.
 

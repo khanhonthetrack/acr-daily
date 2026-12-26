@@ -7,14 +7,14 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { deflateRawSync } from 'node:zlib';
-import { crc32 } from '../src/xlsx.js';
+import { crc32, unzip } from '../src/xlsx.js';
 import worker from '../src/index.js';
 import { classOf, LAUNCHER, libraryRow, ownItem, packageIds, poolId, poolRows, stageName, syncLibrary as syncOnce, THEIRS } from '../src/poolmods.js';
 import { bytesOfUrl, zipEntries, zipFile } from '../src/zipremote.js';
 import { checkMod, modsChanged } from '../src/mods.js';
 import { clearMods, modCar, modOfStage, MODS_APP } from '../src/modset.js';
 import { catalog, siteCatalog } from '../src/leagues.js';
-import { importEvents } from '../src/eventsheet.js';
+import { MODES, parseCsv, templateXlsx, importEvents } from '../src/eventsheet.js';
 import { CARS } from '../src/cars.js';
 import { COMMUNITY } from '../src/community.js';
 import { fakeD1, sid } from './faked1.mjs';
@@ -385,6 +385,31 @@ test("a driver's own mod for their supporters: the link is their page, never the
   const it = (await call('/api/community')).data.categories.flatMap((c) => c.items).find((x) => x.mod);
   assert.deepEqual([it.members, it.package.zip.url, it.package.zip.page], [true, undefined, f.link]);
   assert.equal((await call('/api/mods')).data.mods[0].members, true);
+});
+
+test('what comes into DOWNLOADS by itself is in every template by itself: ACR Launcher\'s library, a stage found in games', async () => {
+  // (the user, 26 Dec 2026: "if a mod is added in the downloads, or approved, then it automatically gets included in the template csv etc")
+  const { env, call } = setup();
+  const inAll = async () => { const out = new Set();
+    for (const m of MODES) { const rows = parseCsv((await call(`/api/events/template.csv?for=${m}`)).data), xl = catalog((await env.DB.prepare('SELECT track, stage_id, length FROM routes').all()).results);
+      const of = (h) => rows.slice(1).map((r) => r[rows[0].indexOf(h)]).filter((x) => /Finland|Alps|Talbot/.test(x || ''));
+      const sheet = Object.values(await unzip(templateXlsx(xl, m))).map((f) => new TextDecoder().decode(f)).join('\n'), got = [...of('List: stages'), ...of('List: cars')];
+      for (const x of got) assert.ok(sheet.includes(`>${x}<`), `${m}: ${x} in the Excel one too`);
+      out.add(JSON.stringify(got)); }
+    assert.equal(out.size, 1, 'the same in every kind'); return JSON.parse([...out][0]); };
+  await syncLibrary(env, 1000, { get: web(library(STAGE, CAR)) });
+  assert.equal((await call('/api/community')).data.categories.flatMap((c) => c.items).filter((x) => x.install === 'launcher').length, 2, 'both in DOWNLOADS');
+  assert.deepEqual(await inAll(), [], 'nobody has driven them: their names in the game are not known yet');
+  await call('/api/routes/contribute', { me: 1, body: run({ stageId: 'RallyHillFullForward' }) });
+  await call('/api/pool/run', { me: 1, body: run({ stageId: 'WelesS4HafrenSouthFullForward', car: 'Talbot Lotus Gr.4', carId: 'TalbotLotus', carPak: 'Talbot_P' }) });
+  const two = await inAll();
+  assert.deepEqual([two.length, two[0].startsWith('Finland: '), two[1]], [2, true, 'Talbot Lotus'], 'one clean run each');
+  await call('/api/pool/run', { me: 2, body: run({ track: 'Alps Col', stageId: 'AlpsColFullForward', pak: 'AlpsCol_P', ids: ['AlpsColFullForward'], points: road(3) }) });
+  const three = await inAll();
+  assert.ok(three.length === 3 && three.some((x) => /^Alps Col/.test(x)), JSON.stringify(three));
+  // off the library: off the templates
+  await syncLibrary(env, 2000, { get: web(library(CAR)) });
+  assert.ok(!(await inAll()).some((x) => /^Finland/.test(x)));
 });
 
 test('a stage someone shares themselves is that one, once; without the table there is just none of these', async () => {

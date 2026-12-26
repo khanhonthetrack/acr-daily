@@ -16,7 +16,7 @@ import { modSendPage } from '../src/modsendpage.js';
 import { checkEarth, placeJs, thinLine } from '../src/modmap.js';
 import { EARTH, earthJs } from '../src/earth.js';
 import { labMapPage } from '../src/labmap.js';
-import { importEvents, templateXlsx } from '../src/eventsheet.js';
+import { importEvents, parseCsv, templateXlsx } from '../src/eventsheet.js';
 import { unzip } from '../src/xlsx.js';
 import { adminPage } from '../src/adminpage.js';
 import { catalog, checkEvent, siteCatalog, COMMUNITY_EVENTS_NEWEST, olderApp } from '../src/leagues.js';
@@ -486,7 +486,13 @@ test('a mod in every template there is, by itself: in as it goes up, changed wit
     const to = (col) => +new RegExp(`Lists!\\$${col}\\$2:\\$${col}\\$(\\d+)`).exec(text(1))[1];
     const cell = (col, row) => (new RegExp(`<c r="${col}${row}"[^>]*>.*?<t[^>]*>([^<]*)</t>`).exec(text(3)) || [])[1];
     const all = (col) => Array.from({ length: to(col) - 1 }, (_, i) => cell(col, i + 2));
-    return { stages: all('A'), cars: all('F'), guide: text(2) };
+    const out = { stages: all('A'), cars: all('F'), guide: text(2) };
+    // the CSV, either separator: the same lists
+    for (const sep of [',', ';']) {
+      const rows = parseCsv(new TextDecoder().decode((await call(`/api/events/template.csv?for=${mode}&sep=${sep}`)).data)), of = (h) => rows.slice(1).map((r) => r[rows[0].indexOf(h)]).filter(Boolean);
+      assert.deepEqual([of('List: stages'), of('List: cars')], [out.stages, out.cars], `${mode} ${sep}`);
+    }
+    return out;
   };
   const has = async (stages, car, why) => { for (const m of MODES) {
     const x = await lists(m);

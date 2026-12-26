@@ -298,6 +298,12 @@ export const stageLabels = (cat) => lookups(cat).stages.map((x) => x.label);
 
 function boolOf(v) { const n = norm(v); return YES.includes(n) ? true : NO.includes(n) ? false : null; }
 
+// A CSV has no drop-downs and no second sheet: what can be written in it is listed in columns of its own, right of the event's (the user, 26 Dec
+// 2026: a mod that is approved or in DOWNLOADS "automatically gets included in the template csv etc"). Read back, they are passed over
+const LISTS = ['List: stages', 'List: cars', 'List: classes', 'List: weather'];
+const isList = (h) => LISTS.some((x) => norm(x) === norm(h));
+const listCells = (cat) => [stageLabels(cat), cat.cars.concat(cat.modCars || []).map((c) => c.name), cat.classes.map((c) => c.cls), cat.weathers.map((w) => w.label)];
+
 /** The column a header cell is (by its head, an alias or its key), or undefined. */
 const columnOf = (h) => { const n = norm(h); return n ? COLUMNS.find((x) => norm(x.head) === n || x.aliases.includes(n) || norm(x.key) === n) : undefined; };
 
@@ -345,9 +351,10 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
   // the header: the first row with anything in it
   const hi = rows.findIndex((r) => r.some((c) => clean(c)));
   if (hi < 0) { fail(null, null, 'The file is empty: it needs the header row of the template and a row for each stage.'); return { events, errors, warnings }; }
-  const known = [];
+  const known = [], aside = new Set();                     // (aside: a CSV's lists)
   for (const [j, h] of rows[hi].entries()) {
     if (!norm(h)) continue;
+    if (isList(h)) { aside.add(j); continue; }
     const c = columnOf(h);
     if (!c) { known.push(h); continue; }
     if (col.has(c.key)) fail(hi + 1, c.key, `The column "${c.head}" is there twice (columns ${colLetter(col.get(c.key))} and ${colLetter(j)}). Keep one.`);
@@ -367,7 +374,7 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
   const recs = [];
   for (let i = hi + 1; i < rows.length; i++) {
     const cells = rows[i] || [];
-    if (!cells.some((c) => clean(c))) continue;
+    if (!cells.some((c, j) => clean(c) && !aside.has(j))) continue;
     recs.push({ row: i + 1, v: (k) => (col.has(k) && !col.has('~' + k) ? clean(cells[col.get(k)]) : '') ,
       raw: (k) => (col.has(k) ? clean(cells[col.get(k)]) : '') });
   }
@@ -783,11 +790,13 @@ export function templateTable(cat, mode = 'league', now = Date.now(), given = nu
 }
 
 const csvLine = (cells, d) => cells.map((c) => { const s = String(c == null ? '' : c); return s.includes(d) || /["\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s; }).join(d);
-/** The CSV template: UTF-8 with the BOM Excel wants, CRLF lines. sep: ',' or ';' (a European Excel's list separator). */
+/** The CSV template, with the lists of what it takes on its right: UTF-8 with the BOM Excel wants, CRLF lines. sep: ',' or ';' (a European Excel's list separator). */
 export function templateCsv(cat, mode = 'league', { sep = ',', now = Date.now(), events = null } = {}) {
   const t = templateTable(cat, mode, now, events);
   const d = sep === ';' ? ';' : ',';
-  return '﻿' + [t.head, ...t.rows].map((r) => csvLine(r, d)).join('\r\n') + '\r\n';
+  const lists = listCells(cat), blank = t.head.map(() => ''), n = Math.max(t.rows.length, ...lists.map((l) => l.length));
+  const body = Array.from({ length: n }, (_, i) => [...(t.rows[i] || blank), '', ...lists.map((l) => l[i] || '')]);
+  return '﻿' + [[...t.head, '', ...LISTS], ...body].map((r) => csvLine(r, d)).join('\r\n') + '\r\n';
 }
 
 const WHAT = { league: 'a league', rally: 'a rally', cup: "a cup's matches", custom: 'a custom event' };
