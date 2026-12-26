@@ -145,17 +145,17 @@ test('a time trial car drawn ("*") is never the car a daily of that week has on 
   assert.ok(CARS.some((c) => c.name === again.car));
 });
 
-test('other tools\' stages: Lousã to an app that installs it (0.1.6 on), WRC Generations\' to test builds only', async (t) => {
+test('other tools\' stages: Lousã to an app that installs it (0.1.6 on), WRC Generations\' to no app', async (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 25, 4) });       // (from TOUQUET_FROM on: Neyte's pack of five)
   const ids = (c) => c.categories[0].items.map((it) => it.id);
   assert.deepEqual(ids(catalog('')), ['acrdaily-london']);                      // (an app that doesn't say its version)
   assert.deepEqual(ids(catalog('', { app: '0.1.5' })), ['acrdaily-london']);
   const testIds = ids(catalog('', { test: true }));
-  assert.deepEqual(testIds.slice(0, 22), ['acrdaily-london', 'hattori-lousa', 'oxmod-thierache-s1', 'oxmod-chemin-erables',
+  assert.deepEqual(testIds, ['acrdaily-london', 'hattori-lousa', 'oxmod-thierache-s1', 'oxmod-chemin-erables',
     'palahi-tossa-full', 'palahi-semetin', 'neyte-rallye-du-touquet', 'seby31-crequy',
     'acrp-goworow', 'acrp-spalona', 'acrp-spalona-1983', 'acrp-goworow-gravel', 'acrp-goworow-snow', 'acrp-jaszkowa', 'sknn-rp24-szuter',
-    'contour-el-habal', 'contour-panuco', 'contour-kuri-bush', 'contour-free-draw-hairpin', 'pf-fafe', 'vbrdjgreg-giraglia', 'wrcg-es-ss1']);
-  assert.equal(testIds.length, 43);
+    'contour-el-habal', 'contour-panuco', 'contour-kuri-bush', 'contour-free-draw-hairpin', 'pf-fafe', 'vbrdjgreg-giraglia']);
+  assert.equal(testIds.length, 21);
   for (const app of ['0.1.6', '0.1.7', '0.2.0']) {
     assert.deepEqual(ids(catalog('', { app })), ['acrdaily-london', 'hattori-lousa']);
   }
@@ -169,7 +169,7 @@ test('other tools\' stages: Lousã to an app that installs it (0.1.6 on), WRC Ge
   assert.equal(catalog('').categories[0].items[0].name, 'London');              // (the user, 19 Nov 2026)
   assert.equal(catalog('').tools, undefined);                                   // (the stage maker: with its stages only)
   assert.equal(catalog('', { app: '0.1.6' }).tools, undefined);
-  assert.equal(catalog('', { test: true }).tools[STAGE_EXPORTER.id].version, STAGE_EXPORTER.version);
+  assert.ok(!(catalog('', { test: true }).tools || {})[STAGE_EXPORTER.id], 'nor its maker');
   assert.ok(!catalog('', { app: '0.1.6' }).categories[0].items.some((it) => 'minApp' in it));
   assert.ok(!catalog('', { test: true }).categories[0].items.some((it) => 'eventsApp' in it || 'minApp' in it), 'the server\'s own');
   const { default: worker } = await import('../src/index.js');
@@ -308,16 +308,17 @@ test('every stage credits who made it and what it was made with, on its card', (
   const by = (id) => items.find((x) => x.id === id).credits;
   assert.match(by('acrdaily-london'), /ACR Extra Stages \(cherrymcgerry\)/);
   assert.match(COMMUNITY[0].items.find((x) => x.id === 'sando-chile-biobio').credits, /Diego Sandoval & Sando Rally.*Poly Haven/);
-  assert.match(by('wrcg-ke-ss1'), /WRC Generations by KT Racing.*Stage Exporter \(Albert Palahi\).*Diego Sandoval/);
+  assert.match(COMMUNITY[0].items.find((x) => x.id === 'wrcg-ke-ss1').credits, /WRC Generations by KT Racing.*Stage Exporter \(Albert Palahi\).*Diego Sandoval/);
 });
 
-test('WRC Generations\' stages: one row each, made on the player\'s PC by Stage Exporter (pinned, checked file by file)', () => {
-  const c = catalog('', { test: true });
-  const wrcg = c.categories[0].items.filter((it) => it.group === 'wrcg');
+test('WRC Generations\' stages: off every app\'s list, their names still known; made by Stage Exporter (pinned, checked file by file)', () => {
+  const wrcg = COMMUNITY[0].items.filter((it) => it.group === 'wrcg');
+  assert.ok(wrcg.every((it) => it.off));
+  for (const o of [{}, { app: '0.2.32' }, { app: '9.9.9' }, { test: true }]) assert.doesNotMatch(JSON.stringify(catalog('', o)), /WRC Generations|"wrcg-/);
   // (every stage of 1.5's allowed_stages.json it can make: Belgium's, BE_YPRES, can't be)
   assert.equal(wrcg.length, 22);
   assert.ok(!wrcg.some((it) => it.slug.startsWith('be_')));
-  const ex = c.tools[STAGE_EXPORTER.id];
+  const ex = STAGE_EXPORTER;
   assert.equal(ex.name, 'Stage Exporter');
   assert.match(ex.commit, /^[0-9a-f]{40}$/);
   // (1.6.x for the game's 0.7: its release's own zip, the only one with payload/bin, pinned by its digest too)

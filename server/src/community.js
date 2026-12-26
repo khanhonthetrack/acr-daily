@@ -211,6 +211,7 @@ function wrcgItem([slug, stageId, name, surface]) {
     // the update: Sando's core takes a template from a test level 0.7 removed, DA_oval_cutscene_authoringBakedData;
     // tried 20 Nov 2026)
     testOnly: true,
+    off: true,                                 // (off the list, test builds too: the user, 26 Dec 2026; still known by their stages)
     group: 'wrcg',
     install: 'export',                         // (made on the player's PC: the app runs `exporter` for `slug`)
     exporter: STAGE_EXPORTER.id,
