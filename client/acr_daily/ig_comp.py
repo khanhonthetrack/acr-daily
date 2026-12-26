@@ -142,7 +142,8 @@ def fetch_board(ig, eid):
     def go():
         try:
             r = a.api.event(eid) or {}
-            entry = {'rows': r.get('standings') or [], 'n': len(r.get('stages') or ()), 'msg': ''}
+            entry = {'rows': r.get('standings') or [], 'n': len(r.get('stages') or ()), 'msg': '',
+                     'shakedown': r.get('shakedownResults') or []}
         except Exception as e:
             waiting_note('standings of %s: %r' % (eid, e))
             entry = {'rows': None, 'n': 0, 'msg': _("Couldn't load. It tries again in a moment.")}
@@ -299,6 +300,27 @@ def event_action(ig, ev, now):
                    _('DRIVE AGAIN  ›') if missed else _('CONTINUE  ›') if status == 'running' else _('DRIVE  ›'))
 
 
+def skip_button(ev, va='c'):
+    """SKIP SHAKEDOWN beside an event's button, while its shakedown is still to drive (leagueui.league_skip), or None."""
+    return quiet(tab_id(TAB, 'skipsd', ev['id']), _('SKIP SHAKEDOWN'), va=va) if leagues.can_skip(ev) else None
+
+
+def shakedown_rows(rows, me, sid, title=True):
+    """A shakedown's own results (server leagues.js eventStandings: [{steamId, name, pos, totalMs}]): its places and times,
+    which count for nothing; [] when nobody has one. sid: the lines' ids."""
+    if not rows:
+        return []
+    out = [row(kicker(_('Shakedown')), sp(fill=1), kicker(_('counts for nothing')), pad=[0, 0, 0, 6])] if title else []
+    for r in rows:
+        is_me = bool(r.get('me')) or (me is not None and r.get('steamId') == me)
+        fg = WHITE if is_me else SOFT
+        out.append(line_row(row(size(txt(r.get('pos') or '–', 17, 'bold', MUTED, j=2), w=40), sp(14),
+                                txt(cut(tmtext.tagged(r), 32), 17, 'bold' if is_me else 'semi', fg, fill=1), sp(12),
+                                size(txt(fmt_ms(r.get('totalMs') or 0), 17, 'semi', fg, j=2), w=110)),
+                            is_me, fid='sd:%s:%d' % (sid, len(out))))
+    return out
+
+
 def event_detail(ig, ev, w, now, photo=True):
     a = ig.app
     entry = ev.get('entry') or {}
@@ -355,7 +377,7 @@ def event_detail(ig, ev, w, now, photo=True):
                if budget_line(ev) else None,
                txt(hint, 16, 'medium', MUTED, wrap=True, pad=[0, 4, 0, 0]) if hint else None,
                # (the car, tyres and livery: DRIVE's own set-up screen, ig_prep.py: the page kept clean)
-               row(event_action(ig, ev, now), *_hide_button(ev), sp(fill=1), figures, pad=[0, 16, 0, 0]),
+               row(event_action(ig, ev, now), sp(12) if leagues.can_skip(ev) else None, skip_button(ev), *_hide_button(ev), sp(fill=1), figures, pad=[0, 16, 0, 0]),
                pad=[22, 16, 22, 18])
     if not photo:                     # (a cup's match under the cup: its name over it)
         info['c'].insert(1, txt(ev.get('name') or '', 24, 'bold', WHITE, wrap=True, pad=[0, 4, 0, 0]))
@@ -507,9 +529,11 @@ def standings(ig, ev):
     rows = b.get('rows')
     if rows is None:
         return col(kicker(title), txt(b.get('msg') or '', 17, 'medium', BAD, pad=[0, 8, 0, 0]))
-    if not rows:
-        return col(kicker(title), txt(_('No times yet. Be the first.'), 17, 'medium', MUTED, pad=[0, 8, 0, 0]))
     me = ig.app.s.get('steamId')
+    warm = shakedown_rows(b.get('shakedown'), me, ev['id'])
+    if not rows:
+        return col(kicker(title), txt(_('No times yet. Be the first.'), 17, 'medium', MUTED, pad=[0, 8, 0, 0]),
+                   *([sp(h=16)] + warm if warm else []))
     sd = leagues.shakedown_of(ev)
     n = (b.get('n') or len(ev.get('stages') or ())) - sd
     out = [row(kicker(title), sp(fill=1), kicker(n_('%d driver', '%d drivers', len(rows)) % len(rows)),
@@ -529,7 +553,7 @@ def standings(ig, ev):
                    txt(state, 15, 'bold', BAD if st in ('dnf', 'dsq') else GOOD if st == 'running' else MUTED, j=2),
                    sp(12), size(txt(total, 17, 'semi', fg, j=2), w=110))
         out.append(line_row(line, is_me, fid='st:%s:%d' % (ev['id'], len(out))))
-    return col(*out)
+    return col(*out, *([sp(h=16)] + warm if warm else []))
 
 
 # ---------------------------------------------------------------------- RALLIES
@@ -1283,6 +1307,8 @@ def click(ig, action, arg):
             drive(ig, _int(arg))                 # (CONTINUE, DRIVE AGAIN, a private one's code: straight on)
     elif action == 'superrally':
         a.league_superrally(_int(arg))
+    elif action == 'skipsd':
+        a.league_skip(_int(arg))
     elif action == 'code':
         a.rally_code(_int(arg))
     elif action == 'jgo':

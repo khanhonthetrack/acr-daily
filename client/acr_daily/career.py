@@ -9,6 +9,7 @@ import re
 import threading
 import time
 
+from . import leagues
 from .api import ApiError
 from .i18n import _
 
@@ -220,9 +221,11 @@ class Career:
         Warm-Up finished, its page still at 7 / 8)."""
         mine = mine or {}
         e = (ev or {}).get('entry') or {}
-        done, was = e.get('done') or 0, mine.get('done') or 0
+        done, was = max(0, (e.get('done') or 0) - leagues.shakedown_of(ev)), mine.get('done') or 0   # (the shakedown: none of them)
         if done > was or (done == was and e.get('status') == 'finished' and mine.get('status') == 'running'):
-            return dict(mine, status=e.get('status'), done=done)
+            return dict({k: v for k, v in mine.items() if k != 'warming'}, status=e.get('status'), done=done)
+        if mine.get('warming') and (e.get('done') or 0) >= leagues.shakedown_of(ev) > 0:
+            return dict(mine, warming='over')    # (the shakedown behind me: the overview is from before it)
         return mine
 
     def round_event(self):

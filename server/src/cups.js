@@ -102,7 +102,7 @@ function roadOf(s) {
 }
 // (a half holds two of the short ones: Balti Racing's Ouninpohja, 22 Dec 2026, Half 1 is Short 1 and 2, Half 2 is 3 and 4)
 const inHalf = (h, c) => /^Half\d+$/.test(h) && /^Cut\d+$/.test(c) && Math.ceil(+c.slice(3) / 2) === +h.slice(4);
-const sameRoad = (a, b) => {
+export const sameRoad = (a, b) => {
   const x = roadOf(a), y = roadOf(b);
   return x.base === y.base && (x.cut === y.cut || x.cut === 'Full' || y.cut === 'Full' || inHalf(x.cut, y.cut) || inHalf(y.cut, x.cut));
 };

@@ -1124,6 +1124,7 @@ export function eventPage(id, env, meta = {}) {
   <div id="evteams"></div><div id="evmatch"></div>
   <div id="stewards"></div>
   <div id="rallydc" style="margin-top:22px"></div>
+  <div id="shaken"></div>
   <div id="comments"></div>
   <h2>${t('Itinerary')}</h2><p class="note" id="itnote" hidden></p><p class="note" id="itdl" hidden></p><div class="tablewrap"><table class="itin" id="itin"></table></div>`, `
   var id=${JSON.stringify(id)},E=null,GSEL='',LM=null;
@@ -1199,7 +1200,7 @@ export function eventPage(id, env, meta = {}) {
      ${tq('Press <b>DRIVE</b>, pick your car if the event lets you, then <b>START</b>: the game goes to the Service Park with the rally set up. Press START STAGE.')},
      hk==='live'?null:${tq('You can stop between stages and carry on later: <b>CONTINUE</b> on the event puts you on the next stage.')}+' '+${tq('Quit the game from a service park: the game keeps its rally only then. Otherwise it takes the rally back and you drive the stages done again (they count only once).')}].forEach(function(x){if(!x)return;var li=el('li');li.innerHTML=x;how.appendChild(li)});
     var rt=$('rulestext');rt.innerHTML='';
-    [${tq('One go: your first start counts.')},sdOf(e)?${tq('A shakedown comes first: a stage to try the car and set it up. Its time counts for nothing, and retiring on it takes you on to SS1 with a fresh car.')}:null,${tq("The game's stage times plus penalties.")},
+    [${tq('One go: your first start counts.')},sdOf(e)?${tq('A shakedown comes first: a stage to try the car and set it up. It is free, and its time and damage count for nothing. You can skip it, and retiring on it takes you on to SS1.')}:null,${tq("The game's stage times plus penalties.")},
      ${tq('Retire, restart or drive without the app: DNF.')}+(R.retire?' '+F(${tq('A DNF stays in the results: each stage not driven counts as its slowest time + {0} min.')},R.retire):''),
      R.superrally?F(${tq('Retired? You can rejoin once, at the next Service Park (SUPERRALLY on the event in the app): each stage missed counts {0} min.')},R.superrally):null,${tq('Damage carries over between service parks.')},
      R.realWeather&&R.realWeather.name?F(${tq("The weather: the real weather of {0} on the day, at each stage's start time.")},R.realWeather.name):null,
@@ -1209,7 +1210,7 @@ export function eventPage(id, env, meta = {}) {
      hk==='th2h'||hk==='tcup'?${tq('The teams are scored as below: the drivers in their lineups only.')}+(hk==='tcup'?' '+${tq('No team with a finisher or a tie: the higher seed goes through.')}:''):
      ${tq('Stewards can add time penalties or disqualify, with a reason shown below.')}
     ].concat(e.season?[F(${tq('Season: {0}.')},e.season.name)+' '+seasonAbout(e.season)]:[]).filter(Boolean).forEach(function(x){rt.appendChild(el('li',null,x))});
-    standings(e);teamsEv(e);matchSec(e);stewards(e);comments(e);itin(e);
+    standings(e);shaken(e);teamsEv(e);matchSec(e);stewards(e);comments(e);itin(e);
     // open: the drivers on its stages live, as on the dailies; its stages hidden, on a map only for who sees them, else
     // who is on which stage (src/eventlive.js)
     if(!LM&&e.status==='open'&&!e.locked)LM=liveMap($('live'),{url:'/api/events/'+id+'/live',
@@ -1219,6 +1220,14 @@ export function eventPage(id, env, meta = {}) {
     inp.style.width='180px';var b=el('button','btn',${tq('Enter code')});b.onclick=function(){b.disabled=true;
       api('/api/events/'+id+'/join',{code:inp.value}).then(function(){msg('am','');return load()},function(x){b.disabled=false;msg('am',x.message)})};
     inp.onkeydown=function(ev){if(ev.key==='Enter')b.click()};add(r,inp,b);a.appendChild(r)}
+  // the shakedown's own results (leagues.js eventStandings): places and times of everyone who finished it, in no total
+  function shaken(e){var box=$('shaken');box.innerHTML='';var R=e.shakedownResults||[];if(!R.length)return;
+    add(box,el('h2',null,${tq('Shakedown')}));box.appendChild(el('p','note',${tq('The shakedown: its times count for nothing in the rally.')}));
+    var w=el('div','tablewrap'),t=el('table'),h=el('tr');add(h,el('th',null,${tq('Pos')}),el('th',null,${tq('Driver')}),e.car?null:el('th',null,${tq('Car')}),el('th','r',${tq('Time')}));t.appendChild(h);
+    var me=e.me.entry&&e.me.entry.steamId;
+    R.forEach(function(r){var tr=el('tr',r.steamId===me?'me':''),d=el('td','drv');flag(d,r.country);driverName(d,r);
+      add(tr,el('td','pos',String(r.pos)),d,e.car?null:el('td','muted',r.car),el('td','r t',ms(r.totalMs)));t.appendChild(tr)});
+    h.setAttribute('data-nopage','');w.appendChild(t);box.appendChild(w);paginate(t,'shaken',w)}
   function standings(e){var t=$('st');t.innerHTML='';var n=e.stages.length;
     if(e.locked){$('gtabs').innerHTML='';$('stnote').hidden=false;$('stnote').textContent=F(${tq('Drivers so far: {0}. Enter the code to see the results.')},e.drivers||0);return}
     // times hidden: the standings list who has driven which stage (✓), by name; when the times show, said over them
@@ -1252,7 +1261,7 @@ export function eventPage(id, env, meta = {}) {
       var car=e.car?null:el('td','muted',r.car+(e.carClasses&&!g?' · '+r.cls:''));
       var ss=r.stages.map(function(s){var td=el('td','r t'+(s&&s.pos===1?' w':''));
         if(s&&s.cancelled){add(td,'–');td.className='r t muted';td.title=${tq('cancelled by the stewards: it counts for nobody')}}
-        else if(s&&s.shakedown){add(td,s.timeMs==null?'–':ms(s.timeMs));td.className='r t muted';td.title=${tq('the shakedown: its time counts for nothing')}}
+        else if(s&&s.shakedown){add(td,s.timeMs==null?'–':ms(s.timeMs));if(s.place)td.appendChild(el('small',null,'P'+s.place));td.className='r t muted';td.title=${tq('the shakedown: its time counts for nothing')}}
         else if(s&&s.retired){add(td,ms(s.totalMs));td.className='r t muted';td.appendChild(el('small','pen',${tq('DNF')}));td.title=(s.reason?s.reason+' · ':'')+${tq('not driven: the slowest time on the stage + the retirement penalty')}}
         else if(s&&s.totalMs==null){add(td,'✓');td.title=${tq('driven (times hidden until the event ends)')}}
         else if(s){add(td,ms(s.totalMs));var bits=[];if(s.penaltyMs)bits.push(pen(s.penaltyMs));if(s.pos)bits.push('P'+s.pos);

@@ -162,6 +162,17 @@ def opens_rally(ev, k):
     return k <= shakedown_of(ev)
 
 
+def can_skip(ev):
+    """Whether SKIP SHAKEDOWN shows on an event: open, its shakedown not behind me yet (server leaguesapi.js 'skip'). Not in
+    a live rally (its drivers go in turn), nor before the start where a team pays the entry (it does as the shakedown
+    starts; it can be retired from then)."""
+    e = (ev or {}).get('entry') or {}
+    paid_by_team = isinstance(ev.get('budget'), dict) and ev['budget'].get('kind') != 'career' if ev else False
+    return bool(ev and shakedown_of(ev) and ev.get('status') == 'open' and ev.get('kind') != 'live' and not ev.get('locked')
+                and e.get('status') in (None, 'running') and (e.get('done') or 0) < shakedown_of(ev)
+                and (e.get('status') or not paid_by_team))
+
+
 def legs_text(ev, ls):
     """The legs (legs()) by their stages: 'SS1-SS5, SS6'."""
     sd = shakedown_of(ev)

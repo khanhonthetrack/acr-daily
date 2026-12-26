@@ -195,5 +195,117 @@ class Flow(unittest.TestCase):
         self.assertIn(('2', 'STAGES'), leagueui.event_figures(event(), now))
 
 
+def career_event(entry=None, **x):
+    """A CAREER round: the shakedown first, the career car with a worn engine."""
+    return dict(event(entry), career={'carId': 'car1', 'car': CAR['name'], 'condition': {'Engine': 60.0}},
+                budget={'kind': 'career', 'canEnter': True, 'why': None, 'balance': 900, 'perMin': 25, 'paid': False}, **x)
+
+
+class Career(unittest.TestCase):
+    """The user, 26 Dec 2026: "Put this in career as well ... The shakedown is free, single stage, you can skip or take part
+    and retire. Its free, no damage carries"."""
+    def test_the_career_car_is_ss1s_not_the_shakedowns(self):
+        self.assertIsNone(leagueui.ss1_damage(career_event(), CAR))
+        self.assertIsNone(leagueui.ss1_damage(career_event(running(0)), CAR))
+        self.assertEqual(leagueui.ss1_damage(career_event(running(1)), CAR), {'Engine': 60.0})
+        self.assertIsNone(leagueui.ss1_damage(career_event(running(2)), CAR))
+        for done, state, want in ((0, ('none', None), None), (1, ('this', {'leg': 0, 'done': 1}), {'Engine': 60.0})):
+            ev, sent = career_event(running(done)), []
+            ui = UI(ev, done)
+            ui.ingame_app = None
+            ui.ingame_drive = lambda setup, *a, **k: sent.append(setup)
+            with mock.patch.object(leagueui.ingamedrive, 'ready', return_value=True), \
+                    mock.patch.object(leagues, 'rally_state', return_value=state), \
+                    mock.patch.object(leagues, 'restored', return_value=None), \
+                    mock.patch.object(leagues, 'own_of_event', return_value=None), \
+                    mock.patch.object(leagues, 'is_parked', return_value=False):
+                self.assertTrue(ui._league_drive_in_game(ev, CAR, b''))
+            self.assertEqual(sent[0].get('damage'), want)
+
+    def test_with_the_game_closed_ss1s_park_gets_the_damage(self):
+        for action, done, want in (('setup', 0, 0), ('next-leg', 1, 1), ('setup', 1, 1), ('next-leg', 2, 0)):
+            ev = career_event(running(done))
+            ui, put = UI(ev, done), []
+            ui._follow = ui._league_pending_tyres = lambda *a: None
+            with mock.patch.object(leagueui, 'saveslot') as sv, mock.patch.object(leagues, 'plan', return_value=(action, 1)), \
+                    mock.patch.object(leagues, 'apply_plan', return_value=b'new'), mock.patch.object(leagues, 'is_parked', return_value=False), \
+                    mock.patch.object(leagues, 'forget_parked'), mock.patch.object(leagues, 'rally_from', return_value=done), \
+                    mock.patch.object(leagueui.ingamedrive, 'pending_damage', side_effect=lambda *a, **k: put.append(a)):
+                sv.SaveError = ValueError
+                ui._league_setup_and_launch(ev, CAR)
+            self.assertEqual(len(put), want, (action, done))
+            if want:
+                self.assertEqual(put[0], ('car1', STAGES[1][0], {'Engine': 60.0}))
+
+    def test_the_parks_repairs(self):
+        ev = career_event(running(0))
+        ui = UI(ev, 0)
+        ui.league_service('9:0 used 600 0 left')               # (the shakedown's: free)
+        self.assertEqual((ui.sent, ui.league_run.get('repairs')), ([], None))
+        ev['entry']['done'], ui.league_run['no'] = 1, 1
+        ui.league_service('9:1 used 600 0 left')               # (SS1's: once SS1 has started, the career with it)
+        self.assertEqual(ui.sent, [])
+        self.assertEqual(ui.league_run['repairs']['no'], 1)
+        ui.league_run['begun'] = 1
+        ui.league_service('9:1 used 600 0 left')
+        self.assertEqual([i['kind'] for i in ui.sent], ['repairs'])
+
+    def test_refused_at_ss1_is_no_dnf(self):
+        ev = career_event(running(2))
+        ui = UI(ev, 2)
+        ui._budget_refused(9, 'you have no car')
+        self.assertEqual((ev['entry']['status'], ev['entry']['done']), ('running', 1))
+        self.assertTrue(ui.league_run['over'])
+        ev['budget'].update(canEnter=False, why='you have no car')
+        self.assertIn('you have no car', leagueui.budget_refusal(ev))
+        ev['entry']['done'] = 2
+        self.assertIsNone(leagueui.budget_refusal(ev))
+
+    def test_when_it_can_be_skipped(self):
+        self.assertTrue(leagues.can_skip(career_event()))
+        self.assertTrue(leagues.can_skip(event(running(0))))
+        for ev in (event(running(1)), dict(event(), status='upcoming'), dict(event(), kind='live'), dict(event(), locked=True),
+                   event(running(0, status='dsq')), dict(event(), budget={'canEnter': True}), None,
+                   dict(event(), stages=event()['stages'][1:])):
+            self.assertFalse(leagues.can_skip(ev))
+        self.assertTrue(leagues.can_skip(dict(event(running(0)), budget={'canEnter': True})))
+
+    def skip(self, ev, yes=True, run=True):
+        ui, asked = UI(ev, 0), []
+        if not run:
+            ui.league_run = None
+        ui.api = types.SimpleNamespace(skip_shakedown=lambda eid, car: asked.append((eid, car)) or {'status': 'running', 'done': 1})
+        ui.root = None
+        ui.refresh_leagues = ui._career_after = lambda *a: None
+        now = lambda target, daemon=None: types.SimpleNamespace(start=target)
+        with mock.patch.object(leagueui.messagebox, 'askyesno', return_value=yes), mock.patch.object(leagueui.messagebox, 'showinfo') as said, \
+                mock.patch.object(leagueui.threading, 'Thread', now), \
+                mock.patch.object(leagueui, '_c', return_value=types.SimpleNamespace(ui=lambda root, fn, *a: fn(*a))):
+            ui.league_skip(9)
+        return ui, asked, said
+
+    def test_skipped(self):
+        ev = career_event()
+        ev['cars'] = [CAR]
+        ui, asked, _said = self.skip(ev, run=False)            # (never started)
+        self.assertEqual(asked, [(9, CAR['name'])])
+        self.assertEqual((ev['entry']['status'], ev['entry']['done'], ev['entry']['car']), ('running', 1, CAR['name']))
+        self.assertIn('SS1', ui.sub_l.text)
+        ev = dict(career_event(running(0)), cars=[CAR])
+        ui, asked, _said = self.skip(ev)                       # (set up in the game, waiting at its start)
+        self.assertEqual((ev['entry']['done'], ui.league_run['no'], ui.league_run['judge'].ch['stageId']), (1, 1, STAGES[1][0]))
+        self.assertEqual(ui.sent, [])
+
+    def test_not_skipped(self):
+        ev = dict(career_event(running(0)), cars=[CAR])
+        self.assertEqual(self.skip(ev, yes=False)[1], [])
+        ui = UI(ev, 0)
+        ui.league_run['judge'].state = 'running'
+        with mock.patch.object(leagueui.messagebox, 'showinfo') as said:
+            ui.league_skip(9)
+        said.assert_called_once()
+        self.assertEqual(ev['entry']['done'], 0)
+
+
 if __name__ == '__main__':
     unittest.main()

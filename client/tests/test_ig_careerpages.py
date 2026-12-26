@@ -1209,6 +1209,39 @@ class Drive(unittest.TestCase):
         self.assertFalse(os.path.exists(p))
 
 
+class Shakedown(unittest.TestCase):
+    """A championship rally's shakedown (server career.js drawShakedown): skipped or driven, its own times, none of the
+    rally's stages."""
+    def page(self, data, events):
+        with mock.patch.object(settings, 'DIR', tempfile.mkdtemp()):
+            node = ig_career.page(Ig(data, events=events))
+        self.assertEqual(ingamekit.check(node), [])
+        return json.dumps(node, ensure_ascii=False)
+
+    def test_to_drive_or_skip(self):
+        d, ev = load('warming'), load('warming-events')
+        now = ev[0]['opens'] / 1000 + 3600
+        with mock.patch.object(ig_careerpages.time, 'time', return_value=now):
+            page = self.page(d, ev)
+            for words in ('SHAKEDOWN DONE. SS1 IS NEXT', 'CONTINUE  ›', 'Driver 1', 'counts for nothing'):
+                self.assertIn(words, page)
+            self.assertNotIn('skipsd', page)
+            self.assertNotIn('0 / 8', page)
+            ev[0]['entry'], d['round']['me'], d['round']['shakedownResults'] = None, None, []
+            page = self.page(d, ev)
+            for words in ('A FREE SHAKEDOWN FIRST', 'DRIVE  ›', 'SKIP SHAKEDOWN', 'skipsd'):
+                self.assertIn(words, page)
+
+    def test_my_run_of_it(self):
+        ev = {'stages': [{'shakedown': True}, {}, {}], 'entry': {'status': 'running', 'done': 1}}
+        run = career.Career.run_of
+        self.assertEqual(run({'status': 'running', 'done': 0, 'warming': 'on'}, ev), {'status': 'running', 'done': 0, 'warming': 'over'})
+        ev['entry']['done'] = 2
+        self.assertEqual(run({'status': 'running', 'done': 0, 'warming': 'over'}, ev), {'status': 'running', 'done': 1})
+        ev['entry'].update(status='finished', done=3)
+        self.assertEqual(run({'status': 'running', 'done': 1}, ev), {'status': 'finished', 'done': 2})
+
+
 class Money(unittest.TestCase):
     def test_eur_and_condition(self):
         self.assertEqual(career.eur(12400), '€12,400')

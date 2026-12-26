@@ -78,7 +78,7 @@ import { noticesStmt, noticeStmt } from './social.js';
 import { applyRealWeather, findPlaces } from './realweather.js';
 import { budgetForApp, budgetOf, chargeRepairs, entryFeeStmt, eventBudget, PAID_SQL, refusal, seasonBudgetAdjust, seasonBudgetField,
   seasonBudgetOut, teamBalance, teamIdOf } from './teambudget.js';
-import { careerDnf, careerForEvents, careerRepairs, careerStage, careerStart, careerSuperrally, careerWreck } from './careerhooks.js';
+import { careerDnf, careerForEvents, careerRepairs, careerShakedown, careerStage, careerStart, careerSuperrally, careerWreck } from './careerhooks.js';
 
 const json = (data, status = 200) => new Response(jsonText(data), {
   status, headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*', 'Cache-Control': 'no-store' } });
@@ -841,7 +841,11 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
         o.budget = await budgetForApp(env, { id: ev.league_id, kind: ev.league_kind, teams: ev.league_teams }, ev, entry || null,
           me.steam_id, budgeted.get(ev.season_id));
       }
-      if (careerOf.has(ev.id)) Object.assign(o, careerOf.get(ev.id));
+      if (careerOf.has(ev.id)) {
+        Object.assign(o, careerOf.get(ev.id));
+        // (the shakedown behind them, SS1 not started: in the career car as it is now, whichever they had on the shakedown)
+        if (o.entry && o.career.car && shakedownOf(JSON.parse(ev.stages)) && !o.budget.paid) o.entry.car = o.career.car;
+      }
       out.push(o);
     }
     return json(await withTeams(env, { now, events: out }));
@@ -1246,6 +1250,7 @@ async function eventView(env, ev, l, role, me, now, codeOk = false) {
   o.season = season ? { id: season.id, name: season.name, ...seasonOut(season), about: describeSeason(seasonOut(season)) } : null;
   o.standings = st.rows;
   o.stageResults = st.stages;
+  if (st.shakedown) o.shakedownResults = st.shakedown;   // (its own results: in no total: leagues.js eventStandings)
   // the standings within each class (a multi-class event) and each of the league's divisions
   const divisions = divisionsOf(l);
   o.groups = groupsOf(ev, res, now, standingClasses(ev), divisions).map((g) => ({ kind: g.kind, name: g.name, standings: g.rows }));
@@ -1298,6 +1303,7 @@ async function eventView(env, ev, l, role, me, now, codeOk = false) {
     const sid = me ? me.steam_id : null;
     o.standings = maskRows(o.standings, sid);
     o.stageResults = [];
+    if (o.shakedownResults) o.shakedownResults = [];
     o.groups = o.groups.map((g) => ({ ...g, standings: maskRows(g.standings, sid) }));
   }
   const holder = !STEWARDED.has(l.kind);               // (a 1V1's or a cup's: no owner or stewards on its page)
@@ -1329,7 +1335,7 @@ async function eventView(env, ev, l, role, me, now, codeOk = false) {
     o.hideSet = { weather: !!hs.weather, times: !!hs.times, stages: !!hs.stages };
   }
   if (locked) {                                          // (its code first: POST /api/events/<id>/join)
-    Object.assign(o, { locked: true, drivers: st.rows.length, standings: [], stageResults: [], decisions: [], comments: [] });
+    Object.assign(o, { locked: true, drivers: st.rows.length, standings: [], stageResults: [], shakedownResults: undefined, decisions: [], comments: [] });
     o.groups = o.groups.map((g) => ({ ...g, standings: [] }));
   }
   return json(await withTeams(env, o));
@@ -1697,7 +1703,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     }
   }
   // a shakedown before SS1 (leagues.js shakedownOf): an app that knows it is one (an older one would end the rally on it)
-  if (sd && (action === 'start' || action === 'begin' || action === 'reveal') && older(v, shakedownMinApp(env))) {
+  if (sd && (action === 'start' || action === 'begin' || action === 'reveal' || action === 'skip') && older(v, shakedownMinApp(env))) {
     return err(`this event has a shakedown: it needs ACR Daily ${shakedownMinApp(env)} or newer`, 426);
   }
   if (action === 'reveal') {                              // DRIVE on a hidden event: its set-up, to set the rally up (src/hidden.js)
@@ -1745,8 +1751,9 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
       if (!r.ok) return r;
     }
     // a CAREER round or side event (src/careerhooks.js): the entry, crew, insurance and rent
-    // paid from the driver's money (a team's budget first), or no start (no entry made: budget, as a team's)
-    const cs = await careerStart(env, ev, me.steam_id, car, now);
+    // paid from the driver's money (a team's budget first), or no start (no entry made: budget, as a team's).
+    // On a shakedown only the checks: it is free, the career's own start is SS1's ('begin' below)
+    const cs = await (sd ? careerShakedown : careerStart)(env, ev, me.steam_id, car, now);
     if (cs && cs.refuse) return json({ status: 'dnf', reason: cs.refuse, budget: true });
     // a season with a team budget (src/teambudget.js): the car's entry paid from its team's credits, or no start (no
     // entry made: the driver may start again once the team has the credits, a grant from the staff)
@@ -1773,6 +1780,33 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     const live = isLiveEvent(ev, l.kind) ? { slot: await liveStarted(env, ev, me.steam_id, 0, b, now) } : {};
     return json({ started: true, car: car.name, status: 'running', ...live });
   }
+  // the shakedown skipped (the user, 26 Dec 2026: "you can skip or take part and retire"): on to SS1, whether it was
+  // started or not. Not in a live rally: its drivers go one at a time, in turn
+  if (action === 'skip') {
+    if (!sd) return err('this event has no shakedown', 409);
+    if (isLiveEvent(ev, l.kind)) return err('a live rally\'s shakedown can\'t be skipped', 409);
+    if (now < ev.opens) return err('the event is not open yet', 409);
+    if (now >= ev.closes) return err('the event is closed', 409);
+    if (entry) {
+      if (entry.dsq || entry.status !== 'running') return err(`this entry is ${entry.dsq ? 'disqualified' : entry.status}`, 409);
+      return entry.done >= sd ? json({ done: entry.done, status: entry.status, shakedown: true }) : shakedownOver(env, ev, me.steam_id, evStages, now);
+    }
+    const car = carByName(b.car) || CARS.find((c) => c.id === b.car);
+    if (!carFits(ev, car)) return err('not a car of this event', 422);
+    if (publicRally) {
+      const r = await addMember(env, l.id, me.steam_id, now);
+      if (!r.ok) return r;
+    }
+    const cs = await careerShakedown(env, ev, me.steam_id, car, now);
+    if (cs && cs.refuse) return err(cs.refuse, 409);
+    // (a team budget's entry is paid as the entry is made: its shakedown is driven, or retired from, not skipped before it)
+    if (await eventBudget(env, ev, l)) return err('start the shakedown first: your team pays the entry then. You can retire on it', 409);
+    await env.DB.batch([env.DB.prepare(`INSERT OR IGNORE INTO league_entries (event_id, steam_id, car, status, done, on_stage, total_ms, started, updated,
+      app_version) VALUES (?, ?, ?, 'running', 0, NULL, 0, ?, ?, ?)`).bind(ev.id, me.steam_id, car.name, now, now, v),
+      ...entryTeamStmts(env, l, ev.id, me.steam_id, now), ...moveOnStmts(env, ev, me.steam_id, 0, evStages, now, 'shakedown')]);
+    const { done, status } = movedOn(evStages, 0);
+    return json({ done, status, shakedown: true, car: car.name });
+  }
   if (!entry) return err('not started', 409);
   if (action === 'live') {                                // where the driver is on the stage, every few seconds (followed live)
     const no2 = Math.round(+b.no), state = ['live', 'finished', 'dnf'].includes(b.state) ? b.state : 'live';
@@ -1798,6 +1832,15 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     if (entry.status !== 'running') return json({ status: entry.status, reason: entry.reason || '' });
     if (no2 !== entry.done) return err(`expected ${ss(entry.done)}`, 409);
     if (entry.on_stage === no2) return same(entry) ? json({ status: 'running' }) : again(no2);
+    // SS1 after a shakedown: the rally starts here. A CAREER round's own start (its car, the free patch-up, its goals:
+    // src/careerhooks.js), in the career car as it is now, or no start (the entry stays before SS1)
+    if (sd && no2 === sd) {
+      if ((at ?? now) >= ev.closes) return err('the event is closed', 409);   // (when it was started: a start sent late counts)
+      const car = carByName(b.car) || carByName(entry.car);
+      const cs = await careerStart(env, ev, me.steam_id, car, now);
+      if (cs && cs.refuse) return json({ status: 'dnf', reason: cs.refuse, budget: true });
+      if (cs && car.name !== entry.car) await env.DB.prepare('UPDATE league_entries SET car = ? WHERE event_id = ? AND steam_id = ?').bind(car.name, ev.id, me.steam_id).run();
+    }
     await env.DB.prepare('UPDATE league_entries SET on_stage = ?, stage_at = ?, updated = ? WHERE event_id = ? AND steam_id = ?')
       .bind(no2, at, now, ev.id, me.steam_id).run();
     return json({ status: 'running', ...(isLiveEvent(ev, l.kind) ? { slot: await liveStarted(env, ev, me.steam_id, no2, b, now) } : {}) });
@@ -1845,6 +1888,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
   }
   // the repairs at a service park, paid from the entry's team (a season with a team budget: src/teambudget.js)
   if (action === 'repairs') {
+    if (Math.round(+b.no) < sd) return json({ charged: 0, budget: null });   // (the shakedown's park: free)
     const cr = await careerRepairs(env, ev, entry, b, nStages, now);   // (a career event: the driver's money, src/careerhooks.js)
     if (cr) return cr.error ? err(cr.error) : json(cr);
     return chargeRepairs(env, ev, l, entry, b, nStages, now, { json, err });

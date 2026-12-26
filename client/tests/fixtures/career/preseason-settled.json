@@ -2106,7 +2106,7 @@
  "money": {
   "ledger": [
    {
-    "id": 3,
+    "id": 6,
     "kind": "power",
     "amount": 2000,
     "note": "Power Stage P1",
@@ -2114,7 +2114,7 @@
     "at": 1798763700000
    },
    {
-    "id": 2,
+    "id": 5,
     "kind": "prize",
     "amount": 10000,
     "note": "New Year Warm-Up P1",
@@ -2127,7 +2127,7 @@
     "amount": 5000,
     "note": "New Year Warm-Up, finished",
     "eventId": 1,
-    "at": 1798763700000
+    "at": 1797940800000
    }
   ],
   "season": [
@@ -2150,7 +2150,13 @@
    "at": 1798763700000,
    "kind": "preseason",
    "text": "New Year Warm-Up: P1 of 3",
-   "amount": 17000
+   "amount": 12000
+  },
+  {
+   "at": 1797940800000,
+   "kind": "preseason",
+   "text": "You finished the New Year Warm-Up: here is your money for finishing. The bonuses for your place and the Power Stage come when it closes",
+   "amount": 5000
   },
   {
    "at": 1797940800000,

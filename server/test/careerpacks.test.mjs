@@ -15,13 +15,14 @@ import { withCards } from '../src/careerperks.js';
 import { careerRepairs, truckStmts } from '../src/careerhooks.js';
 import { makeSides } from '../src/careersides.js';
 import { MENU_NAMES } from '../src/stages.js';
+import { APP, fromSs1, ssStages } from './career-skip.mjs';
 import { fakeD1, sid } from './faked1.mjs';
 
 const H = 3600000, DAY = 24 * H;
 const NOW = CAREER.epoch + DAY + 12 * H;
 const RALLY_OF = { Alsace: 'Alsace', Greece: 'Greece', MonteCarlo: 'Monte Carlo', Weles: 'Wales', Sweden: 'Sweden' };
 const [ANN, BEN] = [sid(1), sid(2)];
-const UA = { 'User-Agent': 'ACR-Daily/0.2.12 public' };
+const UA = { 'User-Agent': APP };
 function setup() {
   const f = fakeD1();
   for (const [id, name] of Object.entries(MENU_NAMES)) {
@@ -40,7 +41,7 @@ async function call(api, env, who, path, body, now) {
   return { status: res.status, body: await res.json() };
 }
 const career = (env, who, path, body = null, now = NOW) => call(careerApi, env, who, path, body, now);
-const league = (env, who, path, body = null, now = NOW) => call(leaguesApi, env, who, path, body, now);
+const league = (env, who, path, body = null, now = NOW) => fromSs1(env, (p, b) => call(leaguesApi, env, who, p, b, now))(path, body);   // (from SS1: the shakedown skipped)
 const ok = async (p) => { const r = await p; assert.ok(r.status < 300, JSON.stringify(r.body)); return r.body; };
 const money = (db, s) => db.prepare('SELECT COALESCE(SUM(amount), 0) AS m FROM career_ledger WHERE steam_id = ?').get(s).m;
 const give = (db, s, n) => db.prepare("INSERT INTO career_ledger (steam_id, season, kind, amount, created) VALUES (?, 0, 'adjust', ?, 0)").run(s, n);
@@ -53,8 +54,9 @@ async function begin(env, db, who, extra = 0) {
   await ok(career(env, who, '/api/career/car/buy', { car: 'Peugeot208Rally4' }));
   if (extra) give(db, who, extra);
 }
-const roundOf = (db, no) => db.prepare(`SELECT r.*, e.stages, e.opens, e.closes FROM career_rounds r JOIN league_events e ON e.id = r.event_id
+const rawRound = (db, no) => db.prepare(`SELECT r.*, e.stages, e.opens, e.closes FROM career_rounds r JOIN league_events e ON e.id = r.event_id
   WHERE r.champ = 'rookie-m' AND r.no = ?`).get(no);
+const roundOf = (db, no) => { const r = rawRound(db, no); return r && { ...r, stages: ssStages(r.stages) }; };
 
 test('a pack: its cards and its odds, no car sure in any; a silver one has a rare card or better', () => {
   const rand = seeded('packs');

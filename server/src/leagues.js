@@ -345,7 +345,7 @@ export function checkEvent(b, cat, now = Date.now(), opts = {}) {
   }
   const list = Array.isArray(b.stages) ? b.stages : [];
   if (!list.length) return { error: 'add at least one stage' };
-  if (list.length > maxStages) return { error: `at most ${maxStages} stages` };
+  if (list.length - shakedownOf(list) > maxStages) return { error: `at most ${maxStages} stages` };   // (the shakedown isn't one of them)
   // the shakedown: the first stage only, with a stage that counts after it, on a stage the rally doesn't use (it would
   // give that one away, and the app tells the two rallies in the game apart by their stages)
   const sd = list[0] && list[0].shakedown === true ? 1 : 0;
@@ -383,7 +383,8 @@ export function checkEvent(b, cat, now = Date.now(), opts = {}) {
   const days = stages[stages.length - 1].day;
   if (days > LIMITS.days) return { error: `at most ${LIMITS.days} days` };
   for (let d = 1; d <= days; d++) {
-    if (stages.filter((s) => s.day === d).length > LIMITS.stagesPerDay) return { error: `at most ${LIMITS.stagesPerDay} stages a day` };
+    // (the shakedown is a rally of its own in the game: not one of its day's)
+    if (stages.filter((s) => s.day === d && !s.shakedown).length > LIMITS.stagesPerDay) return { error: `at most ${LIMITS.stagesPerDay} stages a day` };
   }
   const opens = Math.round(+b.opens), closes = Math.round(+b.closes);
   if (!Number.isFinite(opens) || !Number.isFinite(closes)) return { error: 'set when the event opens and closes' };
@@ -509,7 +510,9 @@ export function superrallyAt(ev, rules, stages, entry, now) {
  *  while a stage to price has no time from anyone yet (totalMs null). The gaps while it runs: cumGapMs on a stage's cell,
  *  liveGapMs / liveGapAfter on a row not finished (below). ev.superMs (rules.superrally, in ms): a stage missed under a
  *  superrally (`retired` SUPERRALLY) counts as superMs flat, whatever the retirement rule, and as driven: a superrally's
- *  finisher ranks among the finishers by total. */
+ *  finisher ranks among the finishers by total.
+ *  With a shakedown (shakedownOf): also shakedown: its own results [{steamId, name, country, car, totalMs, pos}], each cell
+ *  of it `place`, and a row `warming` while its driver has not started SS1. */
 export function eventStandings(ev, entries, times, now = Date.now(), penalties = []) {
   const n = ev.stages.length;
   // a stage the stewards cancelled (leaguesapi stewardStage, issue #117): nobody's time, position or penalty on it
@@ -518,11 +521,19 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
   const sd = shakedownOf(ev.stages);
   const off = ev.stages.map((s) => !!(s && (s.cancelled || s.shakedown)));
   const offCell = (x, k) => (k < sd
-    ? { shakedown: true, timeMs: x && !x.retired ? x.time_ms + x.penalty_ms : null, penaltyMs: 0, stewardMs: 0, totalMs: 0, pos: null, cumPos: null, splits: null }
+    ? { shakedown: true, timeMs: x && !x.retired ? x.time_ms + x.penalty_ms : null, place: x ? places.get(x.steam_id) || null : null, penaltyMs: 0, stewardMs: 0, totalMs: 0, pos: null, cumPos: null, splits: null }
     : { cancelled: true, timeMs: null, penaltyMs: 0, stewardMs: 0, totalMs: 0, pos: null, cumPos: null, splits: null });
+  // its own results (the user, 26 Dec 2026: "There are still results from it"): everyone who finished it by time, no part
+  // of any total or point; also those who never started SS1 after it
+  const shakedown = !sd ? null : times.filter((t) => t.stage_no === 0 && !t.retired).flatMap((t) => {
+    const e = entries.find((x) => x.steam_id === t.steam_id);
+    return e && !e.dsq ? [{ steamId: e.steam_id, name: e.name || 'Driver', country: e.country || null, car: e.car, totalMs: t.time_ms + t.penalty_ms }] : [];
+  }).sort((a, b) => a.totalMs - b.totalMs);
+  if (shakedown) rankBy(shakedown, 'totalMs', 'pos');
+  const places = new Map((shakedown || []).map((x) => [x.steamId, x.pos]));
+  const warming = (e) => e.status === 'running' && (e.done < sd || (e.done === sd && e.on_stage == null));   // (SS1 not started)
   // (the shakedown driven and SS1 never started: not a DNF of the rally once it is over, but no start)
-  if (sd) entries = entries.filter((e) => e.dsq || e.status !== 'running' || e.done > sd || (e.done === sd && e.on_stage != null)
-    || now <= ev.closes + LIMITS.graceMs);
+  if (sd) entries = entries.filter((e) => e.dsq || !warming(e) || now <= ev.closes + LIMITS.graceMs);
   const byDriver = new Map(entries.map((e) => [e.steam_id, { e, t: new Array(n).fill(null), pen: new Array(n).fill(0), over: 0 }]));
   for (const t of times) {
     const d = byDriver.get(t.steam_id);
@@ -587,6 +598,7 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
       penaltyMs: t.reduce((a, x, k) => a + (driven(x) && !off[k] ? x.penalty_ms : 0), 0), stages: cells,
       ...(cells.some((x) => x && x.retired) ? { retiredStages: cells.filter((x) => x && x.retired).length } : {}),
       ...(e.superrally != null ? { superrally: e.superrally } : {}),
+      ...(sd && warming(e) ? { warming: true } : {}),   // (on the shakedown, or past it: SS1 not started)
     };
   });
   for (const r of rows) {                              // a DNF kept in: every stage it did not drive priced as retired
@@ -664,7 +676,7 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
     c.forEach((v, k) => { if (k >= sd) r.stages[k].cumGapMs = v - best[k]; });
     if (r.gapMs === undefined) Object.assign(r, { liveGapMs: c[c.length - 1] - best[c.length - 1], liveGapAfter: c.length - sd });
   }
-  return { rows, stages };
+  return { rows, stages, ...(shakedown ? { shakedown } : {}) };
 }
 
 /** An event's standings again within each of its classes (a multi-class event: classes has 2 or more) and each of the

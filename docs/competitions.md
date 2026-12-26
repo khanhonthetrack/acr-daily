@@ -58,7 +58,9 @@ rally) or imported from a spreadsheet.
 - **Shakedown.** Optional, for rallies and championship events: one more stage before SS1, on day 1 and on a stage the
   rally doesn't use, to try the car and its setup. Its time and penalties count for nothing. Retiring on it isn't a DNF:
   the driver goes on to SS1, which always starts with a fresh car: no damage or wear is carried over (the shakedown is a Rally Weekend of its own). A
-  driver who drives only the shakedown isn't in the results. Tick "Shakedown before SS1" in the builder, or write
+  driver who drives only the shakedown isn't in the rally's results. The shakedown has its own list of times on the event's
+  page (`shakedownResults`), and SKIP SHAKEDOWN in the app goes straight on to SS1 (`POST /api/events/:id/skip`; not in a
+  live rally). Tick "Shakedown before SS1" in the builder, or write
   `shakedown` in the Service park column of the event's first row in a spreadsheet. It needs ACR Daily 0.2.33
   (`SHAKEDOWN_MIN_APP` in `server/wrangler.toml`): older apps can't start such an event. In the data it is
   `stages[0].shakedown`, so SS1 is `stages[1]` (`shakedownOf`, `ssName`).
