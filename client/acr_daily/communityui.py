@@ -3411,17 +3411,16 @@ class CommunityUI:
             ui(self.root, keep, r)
         threading.Thread(target=go, daemon=True).start()
 
-    def item_rate(self, ident, n, said=lambda _w: None, then=lambda: None):
-        """n stars for an item; the page shows them as it is drawn next. said(why): it didn't go through; then(): it did."""
-        mod = str(ident)[4:] if str(ident).startswith('mod-') else ''             # (a driver's own: server src/mods.js itemId)
+    def item_rate(self, ident, n, said=lambda _w: None):
+        """n stars for an item; the page shows them as it is drawn next."""
+        it = next((x for cat in ITEM_CATS for x in self._items(cat) if str(x['id']) == str(ident)), None) or {}
 
         def keep(r):
             if self.community_data is not None:
                 self.community_data.setdefault('ratings', {})[str(ident)] = {
                     'votes': r.get('votes', 0), 'stars': r.get('stars', 0), 'mine': r.get('mine', n)}
             self._community_redraw(ident)
-            then()
-        self._give(lambda: self.api.mod_vote(int(mod), n) if mod.isdigit() else self.api.rate(str(ident), n), keep, said)
+        self._give(lambda: self.api.mod_vote(it['mod']['id'], n) if it.get('mod') else self.api.rate(str(ident), n), keep, said)
 
     def livery_rate(self, lv):
         """RATE: 1 to 5 stars from a menu at the mouse (signed in; never one's own)."""

@@ -15,7 +15,7 @@ from . import __version__, i18n, settings
 from .i18n import N_, _, local, n_, said
 from .api import TOO_OLD, Api, ApiError, refused
 from .judge import Judge, fmt_ms
-from . import (assists, autodrive, commentator, community, drivermods, gamelog, gamewatch, ghostui, howwasit, ingamedrive, ingamehud,
+from . import (assists, autodrive, commentator, community, drivermods, gamelog, gamewatch, ghostui, ingamedrive, ingamehud,
                leagues, liverally, modprint, notify, modinstall, nextcard, photos,
                rallyweekend, saveslot, single, tiles, tmtext, updater, waiting, whatsnew, widgets)
 from .ghosts import GhostSet
@@ -989,7 +989,6 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         self.active = 1          # the daily on screen: the one being driven, or the one whose stage is loaded
         self.live_at = 0.0       # last live-position update sent
         self.recorder = None
-        self.finish_watch = howwasit.Finish()   # (every finish: HOW WAS IT? on a community track, howwasit.py)
         self.auto_rec = RouteRecorder()   # always on: new stages get their route from your first clean run
         self.country = saveslot.driver_country()   # nationality from the in-game driver profile (flag on the website)
         self.known_routes = None          # normalised names of stages that already have a route (None = unknown)
@@ -3905,7 +3904,6 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         if f is not None or getattr(self.shm, 'unloaded', False):
             self._game_at = now            # the game is open: on a stage or in its menus (_game_open)
         self.auto_rec.feed(f, now)
-        howwasit.finished(self, self.finish_watch.feed(f, now))
         self._replay_feed(f, now)          # (before the judges: their start / end tag the run being recorded)
         if self.auto_rec.state == 'done':
             self._contribute(self.auto_rec.saved)
