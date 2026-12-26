@@ -211,7 +211,7 @@ export default {
  "{0} new mods a day, and {1} at most that are not up yet: drive the ones you sent, or delete one": "新しい MOD は1日 {0} 個、未公開のものは {1} 個まで: 送ったものを走るか、1つ削除してください",
  "made by {0}": "作者: {0}",
  "Share your own mods, and race on them online": "自分の MOD を共有して、オンラインで競おう",
- "Rate every stage, car, livery and setup with 1 to 5 stars: in DOWNLOADS, on the website, or right after you finish a community track. Sort by top rated.": "ステージ、車、カラーリング、セットアップを星 1〜5 で評価できます。「ダウンロード」、サイト、またはコミュニティのコースを完走した直後にどうぞ。評価順の並べ替えもできます。",
+ "Rate every stage, car, livery and setup with 1 to 5 stars: click the stars in DOWNLOADS or on the website. Sort by top rated to find the good ones.": "ステージ、車、カラーリング、セットアップを星 1〜5 で評価できます。「ダウンロード」かサイトで星をクリックしてください。評価順に並べ替えて、良いものを見つけられます。",
  "DRIVE on a rally with a mod you don't have offers to install it first: its stage, or its car.": "持っていない MOD を使うラリーで「ドライブ」を押すと、先にそのステージや車のインストールを案内します。",
  "Mods": "MOD",
  "Stages and cars made by the drivers": "ドライバーが作ったステージと車",

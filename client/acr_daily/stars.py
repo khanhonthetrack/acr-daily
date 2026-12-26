@@ -21,24 +21,6 @@ def weight(x):
     return ((x.get('stars') or 0) * n + 10.5) / (n + 3)
 
 
-def _points(at, cy, s):
-    return [(at + (r := s * (0.5 if j % 2 == 0 else 0.215)) * math.sin(j * math.pi / 5), cy - r * math.cos(j * math.pi / 5)) for j in range(2 * N)]
-
-
-def one(size, colour, line=None):
-    """One star on nothing, size px, as a Pillow image; line: its outline alone, this thick (in stars)."""
-    from PIL import ImageDraw
-    s = size * TIMES
-    shape = photos.Image.new('L', (s, s), 0)
-    d = ImageDraw.Draw(shape)
-    d.polygon(_points(s / 2, s * 0.53, s), fill=255)
-    if line:
-        d.polygon(_points(s / 2, s * 0.53, s * (1 - 2.6 * line)), fill=0)
-    out = photos.Image.new('RGBA', (s, s), colour)
-    out.putalpha(shape)
-    return out.resize((size, size), photos.Image.LANCZOS)
-
-
 def picture(widget, value, size, colour, bg):
     """value (0 to 5, parts of a star too) of five stars, each size px, as a Tk image; None without Pillow."""
     if photos.Image is None:
@@ -51,7 +33,9 @@ def picture(widget, value, size, colour, bg):
         shape = photos.Image.new('L', (w, h), 0)
         d = ImageDraw.Draw(shape)
         for i in range(N):
-            d.polygon(_points(i * step + s / 2, s * 0.53, s), fill=255)
+            cx, cy = i * step + s / 2, s * 0.53
+            d.polygon([(cx + (r := s * (0.5 if j % 2 == 0 else 0.215)) * math.sin(j * math.pi / 5), cy - r * math.cos(j * math.pi / 5))
+                       for j in range(2 * N)], fill=255)
         full, part = int(value), value - int(value)
         fill = photos.Image.new('RGB', (w, h), EMPTY)
         fill.paste(colour, (0, 0, min(w, round(full * step + part * s)), h))

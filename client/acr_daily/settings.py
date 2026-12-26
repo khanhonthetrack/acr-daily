@@ -39,8 +39,6 @@ DEFAULTS = {
     'interview': True,
     # ... and which of its three steps: 'question', 'voice', 'text' (None: all three)
     'interviewParts': None,
-    # ... and the stars of a community track, once, after its first finish (howwasit.py)
-    'askStars': True,
     'admin': False,
     'adminKey': '',
 }
