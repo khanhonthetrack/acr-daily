@@ -79,6 +79,9 @@ export const CHANGELOG = [
     changes: [
       NEW(N_("DOWNLOADS › TRACKS: Rallye du Touquet by Neyte has a new version: a sixth stage, Lebiez - Créquy, service parks and new road edges.")),
       NOTE(N_("Rallye du Touquet's other five stages keep the same roads: your times on them stay.")),
+      BETTER(N_("DOWNLOADS: SAPPORO TEINE RALLY SCHOOL 0.9.6 by Uzu Rally Lab: the right tyres in the snow, a fairer off-road rule, no run-up before the start.")),
+      FIX(N_("The Japanese co-drivers are heard with car mods installed too: update the Japanese Language Pack (0.10.1) in DOWNLOADS › COMMENTARY.")),
+      FIX(N_("Mods that bring sounds or names of their own work side by side: ACR Daily puts their lists together, as it does for cars and stages.")),
     ],
   },
   {
