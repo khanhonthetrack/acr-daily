@@ -78,6 +78,37 @@ class Forced(unittest.TestCase):
             self.assertNotIn('forced', check(self.V, '0.2.1'))          # (before its day: still taken)
         self.assertIsNone(check(dict(self.V, latest='0.2.1'), '0.2.1'))  # (nothing newer: nothing to do)
 
+    def test_an_app_left_open_learns_its_version_became_required(self):
+        """An update offered while the app's version was still taken, the app left open past the day it no longer was: not
+        asked about again, it stayed on 0.2.25 and its daily was refused (25 Dec 2026)."""
+        class Now:
+            def __init__(self, target=None, args=(), daemon=None):
+                self.start = lambda: target(*args)
+        a = appmod.App.__new__(appmod.App)
+        a.update_info, a.update_busy = None, ''
+        a.learn_remixers = mock.Mock()
+        a.api = types.SimpleNamespace(version=mock.Mock(return_value=self.V), base='https://x')
+
+        def half_hour(day):
+            with mock.patch('time.gmtime', return_value=(2026, 11, day, 12, 0, 0, 0, 330, 0)), \
+                    mock.patch.object(appmod, '__version__', '0.2.1'), \
+                    mock.patch.object(appmod.updater, 'is_test_build', return_value=False), \
+                    mock.patch.object(appmod.threading, 'Thread', Now):
+                a.recheck_update()
+        half_hour(25)
+        self.assertNotIn('forced', a.update_info)                   # (offered: still taken that day)
+        a.update_info['ask'] = True
+        half_hour(25)
+        self.assertTrue(a.update_info['ask'], 'its question not answered yet: kept')
+        half_hour(26)
+        self.assertTrue(a.update_info['forced'])
+        asked = a.api.version.call_count
+        half_hour(26)
+        self.assertEqual(a.api.version.call_count, asked, 'known: not asked for again')
+        a.update_info, a.update_busy = {'version': '0.2.3', 'url': 'u'}, 'DOWNLOADING'
+        half_hour(26)
+        self.assertEqual(a.api.version.call_count, asked, 'an update on: left alone')
+
     def test_the_screen_reads_the_download_share(self):
         self.assertEqual(updatescreen.percent('DOWNLOADING 0.2.3  ·  42 %'), 0.42)
         self.assertIsNone(updatescreen.percent('INSTALLING 0.2.3 ...'))

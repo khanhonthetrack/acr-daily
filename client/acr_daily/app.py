@@ -2848,7 +2848,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         if offer:
             if forced:
                 offer['forced'] = True
-            elif launch:
+            elif launch or (self.update_info or {}).get('ask'):   # (asked as the app started, not answered yet: still)
                 offer['ask'] = True
             self.update_info = offer
 
@@ -3104,14 +3104,19 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 self.upd.configure(bg=ACC, fg=WHITE)
             self.root.after(20000, done)
 
+    def recheck_update(self):
+        """Every 30 min: a new version? One already offered is asked about again too: it may have become required since (an
+        app left open past the day its minimum came in would stay on its old version, its dailies refused: a driver's 0.2.25,
+        25 Dec 2026). Known to be required, or being installed: only new remixer builds."""
+        known = self.update_busy or (self.update_info or {}).get('forced')
+        threading.Thread(target=self.learn_remixers if known else self.check_update, daemon=True).start()
+
     def periodic(self):
         """Once a minute: the runs waiting to be sent; today's boards as often as the server says (more often with
         the game running), the rest less often (*_EVERY_MIN)."""
         n = self._periodic_n = getattr(self, '_periodic_n', 0) + 1
-        if n % 30 == 0 and not self.update_info:   # every 30 min: a new version?
-            threading.Thread(target=self.check_update, daemon=True).start()
-        elif n % 30 == 0:                           # (an update offered: new remixer builds all the same)
-            threading.Thread(target=self.learn_remixers, daemon=True).start()
+        if n % 30 == 0:
+            self.recheck_update()
         if n % CHALLENGE_EVERY_MIN == 0 or not self.dailies or self._day_over():
             self.refresh_challenge()
         if n % ROUTES_EVERY_MIN == 0:
