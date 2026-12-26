@@ -2072,7 +2072,7 @@ class GameRunningAndCancel(Harness):
             self.assertFalse(p.rows[('lic', 'world')]['go'].winfo_manager())
             self._setups_tab(L, p)
             L.close_downloads()
-            self.assertEqual(a.root.minsize(), (round(520 * k), round(680 * k)))
+            self.assertEqual(a.root.minsize(), (round(520 * k), round(696 * k)))
             L._refresh()
             self.assertIn('ENGLISH', L.state.cget('text'), 'on the front as well')
             self.assertEqual(L.state_bar.frac, 0.4)

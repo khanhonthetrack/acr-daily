@@ -19,7 +19,7 @@ from .i18n import _
 BG, PANEL, LINE2 = '#0A0A0B', '#141417', '#2B2B31'
 WHITE, SOFT, FG2, MUTED = '#F4F4F5', '#D4D4D8', '#A1A1AA', '#85858E'
 ACC, GOOD = '#E30613', '#30D158'
-SIZE = (520, 680)               # (with the supporters' card: supporters.py)
+SIZE = (520, 696)               # (with the supporters' card, supporters.py, and an update's button over the tiles)
 PIC_H = 198                     # (the ACR DAILY banner, 1640 x 624, at the launcher's width)
 EVERY_MS = 1500
 DL_EVERY_MS = 500               # (DOWNLOADS' page drawn again)
