@@ -36,6 +36,7 @@ from tkinter import messagebox, ttk
 from . import (acrlauncher, carlist, community, drivermods, liveries, modprint, photos, rallyweekend, saveslot, settings, stagecalendars, stageexport, stagelist,
                stageswitch, setupprogress, tcstage, tiles)
 from .i18n import N_, _, n_
+from .stars import weight
 
 CATEGORIES = (('tracks', _('TRACKS')), ('cars', _('CARS')), ('liveries', _('LIVERIES')))
 ITEM_CATS = ('tracks', 'cars')
@@ -774,8 +775,8 @@ class CommunityUI:
         st = self._community_status(it)
         busy = (self._community_busy or {}).get(it['id'])
         info = [_('by %s') % it['author']] if it.get('author') else []
-        if (it.get('mod') or {}).get('votes'):
-            info.append(liveries.stars_text(it['mod']))
+        if self.rating(it['id']).get('votes'):
+            info.append(liveries.stars_text(self.rating(it['id'])))
         if man and (man.get('zip') or {}).get('size'):
             info.append(community.size_text(man['zip']['size']))
         if man and man.get('version'):
@@ -2984,7 +2985,7 @@ class CommunityUI:
     def _livery_list(self):
         """The liveries shown: the car picked, in the order picked."""
         items = [x for x in (self.liveries_data or {}).get('liveries') or [] if not self.livery_car or x.get('car') == self.livery_car]
-        key = {'top': lambda x: (-(x.get('stars') or 0), -(x.get('votes') or 0), -(x.get('published') or 0)),
+        key = {'top': lambda x: (-weight(x), -(x.get('votes') or 0), -(x.get('published') or 0)),
                'new': lambda x: -(x.get('published') or 0),
                'clicks': lambda x: (-(x.get('clicks') or 0), -(x.get('published') or 0))}[self.livery_sort]
         return sorted(items, key=key)
@@ -3315,23 +3316,42 @@ class CommunityUI:
         mod = it.get('mod') or {}
         webbrowser.open('%s/mods#%s' % (self.api.site, 'mine' if mod.get('test') else 'm%d' % int(mod.get('id') or 0)))
 
-    def mod_rate(self, it):
-        """RATE on a driver's mod, as a livery's."""
-        self._stars_menu(lambda n: self.mod_vote(it, n))
+    # ---- stars (stars.py): a stage's or car's, whoever made it
+    def rating(self, ident):
+        """{'votes', 'stars', 'mine'} of an item, or {}."""
+        got = (self.community_data or {}).get('ratings')
+        if got is not None:
+            return got.get(str(ident)) or {}
+        # (a server that doesn't send them yet: the drivers' mods only)
+        it = next((x for cat in ITEM_CATS for x in self._items(cat) if str(x['id']) == str(ident)), None) or {}
+        return {k: it['mod'][k] for k in ('votes', 'stars', 'mine') if k in it['mod']} if it.get('mod') else {}
 
-    def mod_vote(self, it, stars):
+    def _give(self, ask, keep, said):
+        """A vote sent, in a thread: keep(its answer), or said(why it couldn't be) where the stars are."""
         ui = _c().ui
+        if not (self.s or {}).get('token'):
+            said(_('Sign in to rate it'))
+            return
 
         def go():
             try:
-                r = self.api.mod_vote(it['mod']['id'], stars)
+                r = ask()
             except Exception as e:
-                ui(self.root, messagebox.showinfo, 'ACR Daily', _("Couldn't rate it: %s.") % (
-                    _('sign in first (the driver panel)') if getattr(e, 'code', None) == 401 else e))
+                ui(self.root, said, _('Sign in to rate it') if getattr(e, 'code', None) == 401 else str(e))
                 return
-            it['mod'].update(votes=r.get('votes', 0), stars=r.get('stars', 0), mine=r.get('mine', stars))
-            ui(self.root, self._community_redraw, it['id'])
+            ui(self.root, keep, r)
         threading.Thread(target=go, daemon=True).start()
+
+    def item_rate(self, ident, n, said=lambda _w: None):
+        """n stars for an item; the page shows them as it is drawn next."""
+        it = next((x for cat in ITEM_CATS for x in self._items(cat) if str(x['id']) == str(ident)), None) or {}
+
+        def keep(r):
+            if self.community_data is not None:
+                self.community_data.setdefault('ratings', {})[str(ident)] = {
+                    'votes': r.get('votes', 0), 'stars': r.get('stars', 0), 'mine': r.get('mine', n)}
+            self._community_redraw(ident)
+        self._give(lambda: self.api.mod_vote(it['mod']['id'], n) if it.get('mod') else self.api.rate(str(ident), n), keep, said)
 
     def livery_rate(self, lv):
         """RATE: 1 to 5 stars from a menu at the mouse (signed in; never one's own)."""
@@ -3346,16 +3366,9 @@ class CommunityUI:
         finally:
             m.grab_release()
 
-    def livery_vote(self, lv, stars):
-        ui = _c().ui
-
-        def go():
-            try:
-                r = self.api.livery_vote(lv['id'], stars)
-            except Exception as e:
-                ui(self.root, messagebox.showinfo, 'ACR Daily', _("Couldn't rate it: %s.") % (
-                    _('sign in first (the driver panel)') if getattr(e, 'code', None) == 401 else e))
-                return
+    def livery_vote(self, lv, stars, said=None):
+        def keep(r):
             lv.update(votes=r.get('votes', lv.get('votes')), stars=r.get('stars', lv.get('stars')), mine=r.get('mine', stars))
-            ui(self.root, self._livery_redraw, lv['id'])
-        threading.Thread(target=go, daemon=True).start()
+            self._livery_redraw(lv['id'])
+        self._give(lambda: self.api.livery_vote(lv['id'], stars), keep, said or (
+            lambda why: messagebox.showinfo('ACR Daily', _("Couldn't rate it: %s.") % why)))

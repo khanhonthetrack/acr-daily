@@ -87,8 +87,8 @@ export function modsPage(env) {
       n.appendChild(add(el('span'),FN(f,el('b',null,String(x[1])))))})}
   function render(){var box=$('list');box.innerHTML='';var q=LIST.q.trim().toLowerCase(),fits=function(l){return (!LIST.kind||l.kind===LIST.kind)&&(!q||
       [l.title,l.author,l.location,l.description,l.by&&l.by.name].concat(l.stages.map(function(s){return s.name})).join(' ').toLowerCase().indexOf(q)>=0)};
-    // (the drivers' own first, in the order picked; then the ones the app has had all along)
-    var list=sorted(LIST.all.filter(fits)).concat(LIST.shelf.filter(fits));
+    // (best rated: all of them; else the drivers' own in the order picked, then the ones the app has had all along)
+    var all=LIST.all.filter(fits),shelf=LIST.shelf.filter(fits),list=LIST.sort==='top'?sorted(all.concat(shelf)):sorted(all).concat(shelf);
     if(!list.length){box.appendChild(el('div','empty',${tq('Nothing like that here yet.')}));return}
     var g=el('div','mg');list.forEach(function(l){g.appendChild(card(l))});box.appendChild(g);
     paginate(g,'md|'+LIST.kind+'|'+LIST.sort+'|'+q,g,12,clamp)}

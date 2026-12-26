@@ -10,9 +10,10 @@
 //   GET  /api/setups/<code>                                          -> {setup: row + data}  (anyone with the code)
 //   GET  /api/setups/<code>/file                                     -> the .acrsetup file (a download counted)
 //   POST /api/setups   {car, track?, surface?, title, notes?, data, public}   (signed in) -> {code}
-//   POST /api/setups/<code>/vote    {up: true|false}                (signed in) -> {votes}
+//   POST /api/setups/<code>/vote    {stars: 1..5 (0: taken back)}   (signed in) -> {votes, stars, rated}
 //   POST /api/setups/<code>/edit    {title?, notes?, public?}       (its author)
 //   POST /api/setups/<code>/delete                                  (its author, the admin)
+import { average, WEIGHT_SQL } from './ratings.js';
 import { badWord } from './wordfilter.js';
 
 export const SETUPS = {
@@ -55,9 +56,9 @@ export function cleanSetup(d) {
 function rowOut(r, me, withData) {
   const out = {
     code: r.code, car: r.car, track: r.track || null, surface: r.surface || null, title: r.title, notes: r.notes || '',
-    public: !!r.public, votes: r.votes || 0, downloads: r.downloads || 0, created: r.created, updated: r.updated,
+    public: !!r.public, votes: r.votes || 0, stars: average(r.votes, r.stars_sum), downloads: r.downloads || 0, created: r.created, updated: r.updated,
     author: { steamId: r.steam_id, name: r.name || null }, mine: !!(me && me.steam_id === r.steam_id),
-    voted: r.voted ? true : undefined,
+    voted: r.voted ? true : undefined, rated: r.voted || undefined,       // (rated: my stars; voted: for an app before 0.2.33)
   };
   if (withData) out.data = JSON.parse(r.data);
   return out;
@@ -93,9 +94,9 @@ export async function setupsApi(req, env, path, url, me, now, { json, err, admin
     } else if (surface && SURFACES.includes(surface)) { where.push('(s.surface = ? OR s.surface IS NULL)'); binds.push(surface); }
     const words = text(q.get('q'), 40);
     if (words) { where.push('(s.title LIKE ? OR p.name LIKE ?)'); binds.push('%' + words + '%', '%' + words + '%'); }
-    const order = q.get('sort') === 'new' ? 's.created DESC' : 's.votes DESC, s.downloads DESC, s.created DESC';
+    const order = q.get('sort') === 'new' ? 's.created DESC' : `${WEIGHT_SQL('s')} DESC, s.votes DESC, s.downloads DESC, s.created DESC`;
     const { results } = await env.DB.prepare(`SELECT s.code, s.steam_id, s.car, s.track, s.surface, s.title, s.notes, s.public,
-        s.votes, s.downloads, s.created, s.updated, p.name, ${me ? '(SELECT 1 FROM setup_votes v WHERE v.code = s.code AND v.steam_id = ?)' : 'NULL'} AS voted
+        s.votes, s.stars_sum, s.downloads, s.created, s.updated, p.name, ${me ? '(SELECT v.stars FROM setup_votes v WHERE v.code = s.code AND v.steam_id = ?)' : 'NULL'} AS voted
         FROM setups s LEFT JOIN players p ON p.steam_id = s.steam_id WHERE ${where.join(' AND ')} ORDER BY ${order} LIMIT ?`)
       .bind(...(me ? [me.steam_id] : []), ...binds, SETUPS.perPage).all();
     return json({ setups: results.map((r) => rowOut(r, me, false)) });
@@ -127,7 +128,7 @@ export async function setupsApi(req, env, path, url, me, now, { json, err, admin
   const m = path.match(/^\/api\/setups\/([a-z0-9]{10})(?:\/(file|vote|edit|delete))?$/);
   if (!m || !CODE_RE.test(m[1])) return err('not found', 404);
   const code = m[1], action = m[2] || '';
-  const row = await env.DB.prepare(`SELECT s.*, p.name, ${me ? '(SELECT 1 FROM setup_votes v WHERE v.code = s.code AND v.steam_id = ?)' : 'NULL'} AS voted
+  const row = await env.DB.prepare(`SELECT s.*, p.name, ${me ? '(SELECT v.stars FROM setup_votes v WHERE v.code = s.code AND v.steam_id = ?)' : 'NULL'} AS voted
       FROM setups s LEFT JOIN players p ON p.steam_id = s.steam_id WHERE s.code = ?`).bind(...(me ? [me.steam_id] : []), code).first();
   if (!row) return err('no such setup', 404);
 
@@ -150,15 +151,18 @@ export async function setupsApi(req, env, path, url, me, now, { json, err, admin
   if (action === 'vote') {
     const b = await req.json().catch(() => ({}));
     if (row.steam_id === me.steam_id) return err('not your own', 409);
-    const up = b.up !== false;
-    const r = up
-      ? await env.DB.prepare('INSERT OR IGNORE INTO setup_votes (code, steam_id, created) VALUES (?, ?, ?)').bind(code, me.steam_id, now).run()
-      : await env.DB.prepare('DELETE FROM setup_votes WHERE code = ? AND steam_id = ?').bind(code, me.steam_id).run();
-    if (r.meta && r.meta.changes) {
-      await env.DB.prepare('UPDATE setups SET votes = MAX(0, votes + ?) WHERE code = ?').bind(up ? 1 : -1, code).run();
-    }
-    const v = await env.DB.prepare('SELECT votes FROM setups WHERE code = ?').bind(code).first();
-    return json({ votes: v ? v.votes : 0, voted: up });
+    // (stars: 1 to 5, 0 takes them back; an app before 0.2.33 sends {up}: I like it, or no longer)
+    const stars = b.stars === undefined ? (b.up !== false ? 5 : 0) : Number(b.stars);
+    if (!Number.isInteger(stars) || stars < 0 || stars > 5) return err('stars: 1 to 5');
+    const v = (await env.DB.batch([
+      stars ? env.DB.prepare(`INSERT INTO setup_votes (code, steam_id, created, stars) VALUES (?, ?, ?, ?)
+          ON CONFLICT (code, steam_id) DO UPDATE SET stars = excluded.stars, created = excluded.created`).bind(code, me.steam_id, now, stars)
+        : env.DB.prepare('DELETE FROM setup_votes WHERE code = ? AND steam_id = ?').bind(code, me.steam_id),
+      env.DB.prepare(`UPDATE setups SET votes = (SELECT COUNT(*) FROM setup_votes WHERE code = ?1),
+        stars_sum = (SELECT COALESCE(SUM(stars), 0) FROM setup_votes WHERE code = ?1) WHERE code = ?1`).bind(code),
+      env.DB.prepare('SELECT votes, stars_sum FROM setups WHERE code = ?').bind(code),
+    ]))[2].results[0];
+    return json({ votes: v.votes, stars: average(v.votes, v.stars_sum), rated: stars, voted: stars > 0 });
   }
   const mine = row.steam_id === me.steam_id;
   if (action === 'edit') {

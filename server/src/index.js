@@ -119,6 +119,7 @@ import { syncModscloud } from './liveryimport.js';
 import { commentsAt } from './commentboard.js';
 import { reportPage } from './reportpage.js';
 import { liveriesApi } from './liveries.js';
+import { rateApi, ratings } from './ratings.js';
 import { freshMods, modsApi, modsChanged, testItems } from './mods.js';
 import { adminFiles, keepRunFiles } from './modprints.js';
 import { hostCleanup } from './modhost.js';
@@ -2036,7 +2037,7 @@ async function route(req, env, ctx, L) {
       const remixers = String(req.headers.get('X-ACR-Remixers') || '').split(',').map((x) => x.trim()).filter(Boolean);
       // (signed in: the mods I sent that aren't up yet, for me alone: I drive them first, src/mods.js)
       const me = bearerToken(req) ? await playerFrom(req, env) : null;
-      return json(catalog(env.SITE_URL || '', { test: testBuild(app), app, remixers, mine: me ? await testItems(env, me) : [] }));
+      return json({ ...catalog(env.SITE_URL || '', { test: testBuild(app), app, remixers, mine: me ? await testItems(env, me) : [] }), ratings: await ratings(env, me) });
     }
     if (path === '/api/stats') {
       if (!/^\d{4}-\d{2}-\d{2}$/.test(qDate) || ![1, 2].includes(qSlot) || qDate > dayOf(Date.now())) return err('bad date or slot');
@@ -2149,6 +2150,7 @@ async function route(req, env, ctx, L) {
       const res = await modsApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(), { json, err, admin: isAdmin(req, env), check: checkContribution });
       if (res) return res;
     }
+    if (path === '/api/rate') return rateApi(req, env, await playerFrom(req, env), sameSite(req, url) || !!bearerToken(req), Date.now(), { json, err });   // stars (src/ratings.js)
     if (path === '/api/liveries' || path.startsWith('/api/liveries/') || path.startsWith('/api/admin/liveries')) {   // src/liveries.js
       const res = await liveriesApi(req, env, path, url, await playerFrom(req, env), sameSite(req, url), Date.now(),
         { json, err, admin: isAdmin(req, env) });

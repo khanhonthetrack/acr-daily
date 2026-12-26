@@ -1,7 +1,7 @@
 """SETUPS, a tab of the app's DOWNLOADS (the user, 17 Dec 2026: "move setups to the outside app"; before: COMMUNITY › SETUPS
 in the game, 29 Nov 2026; setups.py says what a setup is). Car setups the drivers share, for a car and a stage: the list for
 the car and stage picked (the stage's own and the any-stage ones), the one picked opened (its notes) with LOAD ON MY CAR
-(DRIVE puts it on the car: on this stage, or on any), SAVE FILE (to send to someone), VOTE, COPY LINK; over the list SHARE
+(DRIVE puts it on the car: on this stage, or on any), SAVE FILE (to send to someone), COPY LINK, its stars (stars.py); over the list SHARE
 MY SETUP (the setup at one of the last finish lines, a name, notes, public or private), OPEN A CODE (a private one) and
 MY FILES (the .acrsetup files in the folder, a friend's to open). The first part says and does (tk-free), SetupsPane draws."""
 import os
@@ -13,6 +13,7 @@ import tkinter as tk
 from . import gear, setups
 from .i18n import _, n_
 from .ingamekit import stage_name
+from .stars import Stars
 
 TAB = 'setups'
 REFRESH_S = 30.0                          # the list asked for again at most this often (or on a change of filter)
@@ -201,7 +202,7 @@ def click(ig, action, arg):
             s['form'] = {'public': True}
     elif action == 'setpick':
         s['pick'] = arg
-    elif action in ('setuse', 'setunuse', 'setfile', 'setcopy', 'setvote', 'setdel'):
+    elif action in ('setuse', 'setunuse', 'setfile', 'setcopy', 'setdel'):
         _on_setup(ig, action, arg)
     elif action == 'setlast':                    # (a finish's setup: its car and stage come with it)
         try:
@@ -261,10 +262,6 @@ def _on_setup(ig, action, code):
 
     def go():
         try:
-            if action == 'setvote':
-                r = a.api.setup_vote(code, not x.get('voted'))
-                x['voted'], x['votes'] = r.get('voted'), r.get('votes', x.get('votes'))
-                return
             if action == 'setdel':
                 a.api.setup_delete(code)
                 s['list'] = [y for y in s['list'] or () if y['code'] != code]
@@ -323,7 +320,7 @@ def _share(ig, file_only):
             # (the list shows it at once, picked: its car and stage in the filters; a private one kept listed, as one
             # opened by its code)
             mine = {'code': r['code'], 'car': doc['car'], 'track': doc['track'], 'surface': doc['surface'], 'title': title,
-                    'notes': doc['notes'], 'public': bool(f.get('public', True)), 'votes': 0, 'downloads': 0,
+                    'notes': doc['notes'], 'public': bool(f.get('public', True)), 'votes': 0, 'stars': 0, 'downloads': 0,
                     'author': {'name': a.s.get('name')}, 'mine': True, 'data': doc['setup']}
             s['detail'][r['code']] = mine
             s['opened'] = [mine] + [x for x in s.get('opened') or () if x['code'] != r['code']]
@@ -396,7 +393,7 @@ class SetupsPane:
         if s['mode'] == 'list' and s['pick'] and lst:
             _detail(self, s['pick'])
         sig = (s['mode'], s['car'], s['stage'], s['sort'], s['pick'], s['msg'], bool(s.get('busy')) if lst is None else None,
-               None if lst is None else tuple((x['code'], x.get('votes'), x.get('voted')) for x in lst),
+               None if lst is None else tuple((x['code'], x.get('votes'), x.get('stars'), x.get('rated')) for x in lst),
                type(s['detail'].get(s['pick'])).__name__, (pick or {}).get('title'), (pick or {}).get('code'),
                f.get('setup') is None, f.get('public'), f.get('stage'), None if s['files'] is None else len(s['files']),
                len(_names(self.app)['cars']), len(stages))
@@ -479,20 +476,21 @@ class SetupsPane:
         self._picker(one, 'setstage', dict(stages).get(s['stage'], _('Any stage')), [n for _k, n in stages], 30)
         for words, mode, main in ((_('SHARE MY SETUP'), 'share', True), (_('OPEN A CODE'), 'code', False), (_('MY FILES'), 'files', False)):
             self.L._button(two, words, lambda mode=mode: self.do('setmode', mode), primary=main, size=10).pack(side='right', padx=(8, 0))
-        self._chips(two, [(_('BEST'), s['sort'] == 'top', lambda: self.do('setsort', 'top')),
-                          (_('NEWEST'), s['sort'] == 'new', lambda: self.do('setsort', 'new'))], side='left')
+        self._chips(two, [(_('Top rated'), s['sort'] == 'top', lambda: self.do('setsort', 'top')),
+                          (_('Newest'), s['sort'] == 'new', lambda: self.do('setsort', 'new'))], side='left')
         self._label(h, _('DRIVE puts on: %s') % pick['title'] if pick else
-                    _('On your car: your own setup. Pick one below, then LOAD ON MY CAR.'), GOOD if pick else FG2, pady=(8, 0))
+                    _('Your own setup is on the car. Pick another one below to try it.'), GOOD if pick else FG2, pady=(8, 0))
         if s['msg']:
             self._label(h, s['msg'], WAIT, pady=(4, 0))
 
     def _list(self, s):
-        from .downloads import FG2, MUTED, PANEL, PANEL2, WHITE
+        from .downloads import FG2, MUTED, PANEL, PANEL2, STARS_W, WHITE
         lst, inner = s['list'], self.page.area.inner
         if not lst:
             self._label(inner, (_('Couldn\'t load the setups.') if s['msg'] and not s.get('busy') else _('Loading…')) if lst is None
                         else _('No setups for this car and stage yet. Share yours: SHARE MY SETUP.'), MUTED, 11, pady=20)
             return
+        stars_of = {}
         for x in lst:
             on = x['code'] == s['pick']
             bg = PANEL2 if on else PANEL
@@ -501,14 +499,21 @@ class SetupsPane:
             i = tk.Frame(p, bg=bg)
             i.pack(fill='x', padx=16, pady=10)
             where = stage_label(self.app, x['track']) if x.get('track') else _(x['surface']) if x.get('surface') else _('Any stage')
-            votes, dls = x.get('votes', 0) or 0, x.get('downloads', 0) or 0
+            dls = x.get('downloads', 0) or 0
+            room = tk.Frame(i, bg=bg)                        # (its stars, on the right of every one, open or not)
+            room.pack(side='right', anchor='n', padx=(16, 0))
+            stars = Stars(room, lambda n, x=x: self._rate(x, n, stars_of[x['code']]), self.k, self.font)
+            stars.pack(anchor='w')
+            tk.Frame(room, bg=bg, width=round(STARS_W * self.k), height=1).pack()      # (one under the other, however long their words)
+            stars_of[x['code']] = stars
+            stars.show(dict(x, mine=x.get('rated')))
             self._label(i, x['title'], WHITE, 13, self.cond)
-            self._label(i, '  ·  '.join(((x.get('author') or {}).get('name') or '?', where, n_('%d vote', '%d votes', votes) % votes,
+            self._label(i, '  ·  '.join(((x.get('author') or {}).get('name') or '?', where,
                                          n_('%d download', '%d downloads', dls) % dls)), FG2, 9)
             if on:
                 self._opened(i, s, x)
             else:
-                for w in (p, i, *i.winfo_children()):
+                for w in (p, i, *(w for w in i.winfo_children() if w is not room)):
                     w.bind('<Button-1>', lambda _e, c=x['code']: self.do('setpick', c))
 
     def _opened(self, p, s, x):
@@ -526,10 +531,14 @@ class SetupsPane:
             (_('ON MY CAR  (TAKE OFF)'), lambda: self.do('setunuse', c), True) if used else
             (_('LOAD ON MY CAR'), lambda: self.do('setuse', c), True),
             (_('SAVE FILE'), lambda: self.do('setfile', c), False), (_('COPY LINK'), lambda: self.do('setcopy', c), False),
-            (_('DELETE'), lambda: self._delete(x), False) if x.get('mine') else
-            (_('VOTED') if x.get('voted') else _('VOTE'), lambda: self.do('setvote', c), False)], pady=(10, 0))
-        self._label(p, _("LOAD ON MY CAR: DRIVE puts it on your car (already at the Service Park or on the start line: at "
-                         "once). DRIVE's own screen offers it too, under SETUP."), MUTED, 9, pady=(8, 0))
+            *([(_('DELETE'), lambda: self._delete(x), False)] if x.get('mine') else [])], pady=(10, 0))
+        self._label(p, _("DRIVE puts it on your car for you. Already at the Service Park or on the start line? Then it goes on "
+                         "straight away."), MUTED, 9, pady=(8, 0))
+
+    def _rate(self, x, n, stars):
+        def keep(r):
+            x.update(votes=r.get('votes', 0), stars=r.get('stars', 0), rated=r.get('rated', n))
+        self.app._give(lambda: self.app.api.setup_vote(x['code'], n), keep, stars.tell)
 
     def _delete(self, x):
         from tkinter import messagebox

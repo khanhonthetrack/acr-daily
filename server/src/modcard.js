@@ -137,10 +137,12 @@ export const cardJs = () => `
   var KIND={track:${tq('Stage')},car:${tq('Car')}},KINDS=[['',${tq('All')}],['track',${tq('Stages')}],['car',${tq('Cars')}]];
   var VOTES=${tqp('{0} vote', '{0} votes')},DLS=${tqp('{0} download', '{0} downloads')},SURF=${JSON.stringify(Object.fromEntries(SURFACES.map((s) => [s, t(s)]))).replace(/</g, '\\u003c')};
   function size(n){return n>=1e9?(n/1e9).toFixed(1)+' GB':n>=1e6?Math.round(n/1e6)+' MB':Math.max(1,Math.round(n/1e3))+' KB'}
+  // (a driver's own mod, or one of the others: src/ratings.js)
+  function vote(l,n,text){return l.shelf?api('/api/rate',{item:l.id,stars:n}):api('/api/mods/'+l.id+'/vote',text===undefined?{stars:n}:{stars:n,text:text})}
   function votesText(l){var n=!l.votes?${tq('No votes')}:P(VOTES,l.votes,l.votes);return l.votes?l.stars.toFixed(1)+' · '+n:n}
   // (top rated: a single five doesn't beat twenty fours and fives: each mod starts with three votes of 3.5)
   function weight(l){return (l.stars*l.votes+10.5)/(l.votes+3)}
-  function sorted(list){var by={top:function(a,b){return weight(b)-weight(a)||b.votes-a.votes||b.published-a.published},
+  function sorted(list){var by={top:function(a,b){return weight(b)-weight(a)||b.votes-a.votes||(b.published||0)-(a.published||0)},
     new:function(a,b){return b.published-a.published},clicks:function(a,b){return b.clicks-a.clicks||b.published-a.published}}[LIST.sort];
     return list.slice().sort(by)}
 
@@ -152,14 +154,14 @@ export const cardJs = () => `
       b.title=!ME?${tq('Sign in with Steam to rate it')}:own?${tq('Your own mod')}:P(${tqp('{0} star', '{0} stars')},n,n);b.setAttribute('aria-label',b.title);
       if(own)b.disabled=true;
       b.onclick=function(){if(!ME){location.href=signin();return}if(!can)return;
-        api('/api/mods/'+l.id+'/vote',{stars:n}).then(function(d){l.votes=d.votes;l.stars=d.stars;l.mine=d.mine;box.replaceWith(stars(l,ask));ask()},
+        vote(l,n).then(function(d){l.votes=d.votes;l.stars=d.stars;l.mine=d.mine;box.replaceWith(stars(l,ask));if(ask)ask()},
           function(e){alert(e.message)})};
       box.appendChild(b)})(n);
-    add(box,el('span','s',votesText(l)+(l.mine?' · '+F(${tq('your vote: {0}')},l.mine):'')),el('span','s dl',P(DLS,l.clicks,l.clicks)));return box}
+    add(box,el('span','s',votesText(l)+(l.mine?' · '+F(${tq('your vote: {0}')},l.mine):'')),l.shelf?null:el('span','s dl',P(DLS,l.clicks,l.clicks)));return box}
   function words(l,slot,again){slot.innerHTML='';var a=el('div','ask'),tx=el('textarea');tx.maxLength=${MOD.review};tx.value=l.mineText||'';
     tx.placeholder=${tq('A few words for the others (optional)')};var r=el('div','row'),ok=el('button','btn small',${tq('Save')}),no=el('button','lk',${tq('Not now')});ok.type=no.type='button';
     no.onclick=function(){slot.innerHTML=''};
-    ok.onclick=function(){ok.disabled=true;api('/api/mods/'+l.id+'/vote',{stars:l.mine,text:tx.value}).then(function(){l.mineText=tx.value.trim();slot.innerHTML='';again()},
+    ok.onclick=function(){ok.disabled=true;vote(l,l.mine,tx.value).then(function(){l.mineText=tx.value.trim();slot.innerHTML='';again()},
       function(e){ok.disabled=false;alert(e.message)})};
     add(r,ok,no);add(a,tx,r);slot.appendChild(a)}
   // what drivers wrote with their stars
@@ -217,7 +219,7 @@ export const cardJs = () => `
     add(by,FN(${tq('made by {0}')},who),l.version?' · '+F(${tq('version {0}')},l.version):null);
     if(!sample&&l.by&&l.by.steamId&&l.by.name&&l.by.name!==l.author){var a=el('a',null,l.by.name);a.href='/d/'+encodeURIComponent(l.by.steamId);add(by,' · ',FN(${tq('sent by {0}')},a))}
     var ask=el('div'),rv=el('div'),sl=el('div'),again=function(){if(rv.firstChild)reviews(l,rv)};right.appendChild(by);
-    if(!l.shelf&&!sample)right.appendChild(stars(l,function(){words(l,ask,again)}));
+    if(!sample)right.appendChild(stars(l,l.shelf?null:function(){words(l,ask,again)}));
     if(l.description){var p=el('p','desc',l.description),more=el('button','lk more',${tq('Show all')});more.type='button';more.hidden=true;
       more.onclick=function(){var o=p.classList.toggle('open');more.textContent=o?${tq('Show less')}:${tq('Show all')}};add(right,p,more)}
     bd.appendChild(right);c.appendChild(bd);

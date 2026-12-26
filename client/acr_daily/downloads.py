@@ -9,14 +9,15 @@ in line, going (its words, how far, how long still), waiting for the player (the
 here, an update out, or why it failed (no window pops up for each: the row says it).
 
 DownloadsPage: the page over the launcher: the tabs, a row per thing with a bar of its own while it goes, and at the
-bottom what is going on now, seen from every tab. LIVERIES are picked by car, as in the game (the user, 16 Dec 2026: "the
+bottom what is going on now, seen from every tab (nothing there while nothing does), and FOLDERS. Each track, car, livery
+and setup has its stars, given with a click on them (stars.py), and one place for its button, as wide on every row. LIVERIES are picked by car, as in the game (the user, 16 Dec 2026: "the
 liveries should be like in game, so you can filter cars etc. not a whole list"): the cars first, then one's liveries.
 SETUPS: the car setups the drivers share (setupsui.py).
 
 The in-game pages send here for everything but liveries and what DRIVE needs (the user, the same day): a track DRIVE asks
 for goes at once, beside the line (beside()), and is seen here too.
 
-Where they are kept: the player's to pick (CHANGE FOLDER; dlfolder.py), what is here already moved along with it, in the
+Where they are kept: the player's to pick (FOLDERS; dlfolder.py), what is here already moved along with it, in the
 background, nothing else started meanwhile.
 """
 import os
@@ -28,6 +29,7 @@ import webbrowser
 
 from . import dlfolder, photos, trackfilter
 from .i18n import _, n_
+from .stars import Stars, weight
 
 BG, PANEL, PANEL2, LINE2 = '#0A0A0B', '#141417', '#1C1C21', '#2B2B31'
 WHITE, SOFT, FG2, MUTED = '#F4F4F5', '#D4D4D8', '#A1A1AA', '#85858E'
@@ -42,6 +44,7 @@ LV_PAGE = 30                    # liveries shown at a time (SHOW MORE)
 SIZES_S = 30                    # what the downloads' folder and the game's ~mods hold: measured again at most this often
 TILE, TILES = (268, 151), 3     # LIVERIES: a picture's size, how many beside each other
 THUMB = (112, 63)
+STARS_W = 128                   # the room a row's stars have beside its button
 LICENCE_GB = 18                 # a licence's fifteen stages (remix.STAGE_GB)
 
 
@@ -727,9 +730,13 @@ class DownloadsPage:
         self.car, self.sort = getattr(launcher, '_dl_car', ''), 'top'    # LIVERIES: '' the cars, 'here' the installed ones
         self.rows, self._shown, self._slow = {}, None, -1e9
         # TRACKS: what they are narrowed down to (trackfilter.py), and the ones whose credits are open
+        # (CARS have theirs)
         if getattr(launcher, '_dl_filter', None) is None:
             launcher._dl_filter = trackfilter.state()
+        if getattr(launcher, '_dl_cars', None) is None:
+            launcher._dl_cars = trackfilter.state()
         self.filter, self.tbar, self.wide = launcher._dl_filter, None, set()
+        self.rank = {}                                       # (top rated, as it was when the list was opened: _rank)
         f = self.f = tk.Frame(parent, bg=BG)
         top = tk.Frame(f, bg=BG)
         top.pack(fill='x', padx=28, pady=(20, 10))
@@ -751,26 +758,22 @@ class DownloadsPage:
                 x.bind('<Button-1>', lambda _e, key=key: self.show(key))
             self.tabs[key] = (w, line, label)
         tk.Frame(f, bg=LINE2, height=1).pack(fill='x', padx=28)
-        # what goes on now, under every tab (packed before the list: it keeps its place on a small window)
-        low = self.low = tk.Frame(f, bg=PANEL2, highlightthickness=1, highlightbackground=LINE2)
-        low.pack(side='bottom', fill='x', padx=28, pady=(10, 20))
-        # where they are kept, and another folder picked (the user, 17 Dec 2026: "allow the user to pick where to choose
-        # downloads (not just disk c)")
-        where = tk.Frame(f, bg=BG)
-        where.pack(side='bottom', fill='x', padx=28, pady=(10, 0))
-        self.change = launcher._button(where, _('CHANGE FOLDER'), self.change_folder, size=10)
-        self.change.pack(side='right', padx=(8, 0))
-        launcher._button(where, _('OPEN FOLDER'), self.open_folder, size=10).pack(side='right', padx=(12, 0))
-        # (and where what's installed is: the game's own folder; a player who moved the downloads off a full C: found
-        # the community folder empty and asked where the tracks were, #160)
-        self.open_game = launcher._button(where, _('OPEN GAME FOLDER'), self.open_game_folder, size=10)
-        self.open_game.pack(side='right', padx=(12, 0))
+        # the last line: a word of help or what went wrong, and FOLDERS: where the downloads are and another folder picked (the
+        # user, 17 Dec 2026: "allow the user to pick where to choose downloads (not just disk c)"), and where what's installed is:
+        # the game's own folder (a player who moved the downloads off a full C: found the community folder empty and asked where the
+        # tracks were, #160). In a menu: four lines of paths and three buttons took a fifth of the window, whatever one came for
+        where = self.last = tk.Frame(f, bg=BG)
+        where.pack(side='bottom', fill='x', padx=28, pady=(10, 16))
+        self.folders = launcher._button(where, _('FOLDERS') + '  ▾', self._folder_menu, size=10)
+        self.folders.pack(side='right', padx=(12, 0))
         self._sizes, self._sized = None, -1e9
-        self.where = tk.Label(where, text='', bg=BG, fg=SOFT, font=(self.font, 10), anchor='w', justify='left',
+        self.where = tk.Label(where, text='', bg=BG, fg=MUTED, font=(self.font, 10), anchor='w', justify='left',
                               wraplength=round(560 * self.k))
         self.where.pack(side='left', fill='x', expand=True)
-        # (wrapped to the room it has beside its buttons, not a set width: three buttons left it less, #160)
+        # (wrapped to the room it has beside its button, not a set width)
         self.where.bind('<Configure>', lambda e: self.where.configure(wraplength=max(200, e.width - 4)))
+        # what goes on now, under every tab, while something does (packed before the list: it keeps its place on a small window)
+        low = self.low = tk.Frame(f, bg=PANEL2, highlightthickness=1, highlightbackground=LINE2)
         line = tk.Frame(low, bg=PANEL2)
         line.pack(fill='x', padx=16, pady=(12, 0))
         self.now_name = tk.Label(line, bg=PANEL2, fg=WHITE, font=(self.cond, 14), anchor='w')
@@ -827,16 +830,25 @@ class DownloadsPage:
         _SIZES[dlfolder.root()] = n
         self._sizes = (n, mods, here)
 
-    def where_text(self):
-        """Where the downloads are, and where what is installed is (#160), with what each holds."""
+    def places(self):
+        """Where the downloads are, and where what is installed is (#160): [(what, folder, its bytes)]."""
         s = getattr(self, '_sizes', None)
-
-        def line(label, n, where):                  # (the size by its words, the path after: a long path wraps alone)
-            return '%s%s:  %s' % (label, '  (%s)' % _size(n) if n else '', where)
-        words = line(_('Downloads, commentary and licence stages'), s and s[0], dlfolder.root())
+        out = [(_('Downloads, commentary and licence stages'), dlfolder.root(), s and s[0])]
         if s and s[1]:
-            words += '\n' + line(_("Installed tracks, cars and liveries stay in the game's folder"), s[2], s[1])
-        return words
+            out.append((_('Installed tracks, cars and liveries'), s[1], s[2]))
+        return out
+
+    def _folder_menu(self):
+        m = tk.Menu(self.f, tearoff=0, bg=PANEL2, fg=SOFT, activebackground=ACC, activeforeground=WHITE, disabledforeground=MUTED, bd=0,
+                    font=(self.font, 10))
+        for (what, folder, n), words, fn in zip(self.places(), (_('Open this folder'),) * 2, (self.open_folder, self.open_game_folder)):
+            m.add_command(label=what + ('  (%s)' % _size(n) if n else ''), state='disabled')
+            m.add_command(label='%s:  %s' % (words, folder), command=fn)
+            m.add_separator()
+        m.add_command(label=_('Keep my downloads somewhere else…'), command=self.change_folder)
+        b = self.folders
+        m.update_idletasks()
+        m.tk_popup(b.winfo_rootx() + b.winfo_width() - m.winfo_reqwidth(), b.winfo_rooty() - m.winfo_reqheight())
 
     def change_folder(self):
         from tkinter import filedialog, messagebox
@@ -873,15 +885,13 @@ class DownloadsPage:
     # ---- a tab
     def show(self, tab):
         self.tab = self.L._dl_tab = tab
-        self.upto = LV_PAGE
+        self.upto, self.rank = LV_PAGE, {}
         for key, (w, line, _l) in self.tabs.items():
             w.configure(fg=WHITE if key == tab else FG2)
             line.configure(bg=ACC if key == tab else BG)
         for w in self.head.winfo_children():
             w.destroy()
         note = {'comm': _('The voices of WATCH and TV. Download the languages you want, then USE one.'),
-                'tracks': _('Tracks made by the community. They are in the game\'s rally selection once they are in.'),
-                'cars': _('Cars made by the community.'),
                 'lic': _('The stages of the licence tests, made on your PC from your own game. The game doesn\'t need to run for this.')}.get(tab, '')
         self.every = None
         self.pane = self.zone = self.tbar = None
@@ -900,19 +910,18 @@ class DownloadsPage:
         else:
             one = tk.Frame(self.head, bg=BG)
             one.pack(fill='x')
-            if tab in ITEM_TABS:
-                self.L._button(one, _('SHARE YOUR MOD'), self._share, size=10).pack(side='right', padx=(8, 0))
+            if tab in ITEM_TABS:                             # (a mod's file, one of your own shared, ACR Launcher: one line, all as high)
                 self.L._button(one, 'ACR LAUNCHER  \u2197', lambda: self.app.launcher_open(), size=10).pack(side='right', padx=(8, 0))
-                self.every = self.L._button(one, _('INSTALL ALL'), lambda: self._press_all(tab))
+                self.L._button(one, _('SHARE YOUR MOD'), self._share, size=10).pack(side='right', padx=(8, 0))
                 from .modsui import DropZone
-                self.zone = DropZone(self, self.head, small=True)
-                tk.Frame(one, bg=BG, width=1, height=self.every.winfo_reqheight()).pack(side='right')   # (as tall without it)
-            said = tk.Label(one, text=note, bg=BG, fg=FG2, font=(self.font, 10), anchor='w', justify='left',
-                            wraplength=round((600 if self.every else 820) * self.k))
-            said.pack(side='left')
-            if tab == 'tracks':
-                self.tbar = trackfilter.TrackBar(self, self.head, said, self.filter, self._tracks, self._track_status,
-                                                 self._refilter)
+                self.zone = DropZone(self, one, small=True)
+                self.filter = self.L._dl_filter if tab == 'tracks' else self.L._dl_cars
+                self.tbar = trackfilter.TrackBar(self, self.head, self.filter, self._list, self._track_status, self._refilter)
+                self.every = self.L._button(self.tbar.row, _('INSTALL ALL'), lambda: self._press_all(tab), size=10)
+                tk.Frame(self.tbar.row, bg=BG, width=1, height=self.every.winfo_reqheight()).pack(side='right')   # (as tall without it)
+            else:
+                tk.Label(one, text=note, bg=BG, fg=FG2, font=(self.font, 10), anchor='w', justify='left',
+                         wraplength=round(820 * self.k)).pack(side='left')
         self._shown = None
         self.draw()
 
@@ -946,6 +955,10 @@ class DownloadsPage:
                           'countries': [{'code': 'jp', 'name': _('Japan')}]})
         return xs
 
+    def _list(self):
+        """The tab's, all of them: TRACKS or CARS."""
+        return self._tracks() if self.tab == 'tracks' else list(self.app._items('cars'))
+
     @staticmethod
     def _track_key(it):
         return it.get('_key') or ('item', str(it['id']))
@@ -956,12 +969,13 @@ class DownloadsPage:
         return self.app._community_status(it)
 
     def _refilter(self):
+        self.rank = {}
         self._shown = None                                   # (another list: from its top)
         self.draw()
 
     def _only(self):
-        """INSTALL ALL's keys while TRACKS are narrowed down, else None (all)."""
-        return set(self.keys()[0]) if self.tab == 'tracks' and trackfilter.on(self.filter) else None
+        """INSTALL ALL's keys while the list is narrowed down, else None (all)."""
+        return set(self.keys()[0]) if self.tab in ITEM_TABS and trackfilter.on(self.filter) else None
 
     def _found(self, words):
         if words.strip().lower() != self.find.strip().lower():
@@ -993,7 +1007,7 @@ class DownloadsPage:
             w.bind('<Button-1>', lambda _e, key=key: self._order(key))
 
     def _order(self, key):
-        self.sort, self.upto = key, LV_PAGE
+        self.sort, self.upto, self.rank = key, LV_PAGE, {}
         self.draw()
 
     def cars(self):
@@ -1012,7 +1026,7 @@ class DownloadsPage:
 
     def pick_car(self, car):
         self.car = self.L._dl_car = car
-        self.upto, self.find = LV_PAGE, ''
+        self.upto, self.find, self.rank = LV_PAGE, '', {}
         self.entry.delete(0, 'end')
         self.draw()
 
@@ -1047,9 +1061,14 @@ class DownloadsPage:
                 w.configure(fg=WHITE if key == self.sort else MUTED)
                 w.pack(side='left', padx=(0, 18))
 
-    @staticmethod
-    def _sorted(xs, how):
-        return sorted(xs, key={'top': lambda x: (-(x.get('stars') or 0), -(x.get('votes') or 0), -(x.get('published') or 0)),
+    def _rank(self, key, stars):
+        """What top rated sorts by. Kept while the list is on: a star given would move its row away from under the mouse."""
+        if key not in self.rank:
+            self.rank[key] = (-weight(stars), -(stars.get('votes') or 0))
+        return self.rank[key]
+
+    def _sorted(self, xs, how):
+        return sorted(xs, key={'top': lambda x: (*self._rank(('livery', x['id']), x), -(x.get('published') or 0)),
                                'new': lambda x: -(x.get('published') or 0),
                                'clicks': lambda x: (-(x.get('clicks') or 0), -(x.get('published') or 0))}[how])
 
@@ -1065,11 +1084,14 @@ class DownloadsPage:
             return ks, 0
         if self.tab in ITEM_TABS:
             # (the catalogue's own, then the drivers' mods: mine that aren't up yet, the ones in the game, then the best rated, a page at a time)
-            shown = [x for x in self._tracks() if trackfilter.match(x, self.filter, self._track_status(x))] if self.tab == 'tracks' \
-                else list(a._items('cars'))
+            # (or by their stars or names, all of them alike)
+            shown = [x for x in self._list() if trackfilter.match(x, self.filter, self._track_status(x))]
+            how, rank = self.filter.get('sort'), lambda x: self._rank(x['id'], a.rating(x['id']))
+            if how:
+                shown.sort(key=rank if how == 'top' else lambda x: trackfilter.plain(x.get('name')))
+                return [self._track_key(x) for x in shown[:self.upto]], max(0, len(shown) - self.upto)
             mods = [x for x in shown if x.get('mod')]
-            mods.sort(key=lambda x: (not x['mod'].get('test'), a._community_status(x) not in ('installed', 'update', 'off'), -float(x['mod'].get('stars') or 0),
-                                     -int(x['mod'].get('votes') or 0)))
+            mods.sort(key=lambda x: (not x['mod'].get('test'), a._community_status(x) not in ('installed', 'update', 'off'), rank(x)))
             more, mods = max(0, len(mods) - self.upto), mods[:self.upto]
             return [self._track_key(x) for x in [x for x in shown if not x.get('mod')] + mods], more
         if self.tab == 'lic':
@@ -1099,7 +1121,7 @@ class DownloadsPage:
             self.d.mods.look()
         keys, more = self.keys()
         if self.tbar is not None:
-            self.tbar.draw(len(keys), len(self._tracks()))
+            self.tbar.draw(len(keys) + more, len(self._list()))
         sig = (self.tab, tuple(keys), more)
         if sig != self._shown:
             if self.tab == 'liveries':
@@ -1125,7 +1147,8 @@ class DownloadsPage:
                 text = {'tracks': a.community_msg or (_('Nothing found.') if a._items('tracks') else
                                                       _('No tracks yet. They will be here as the community makes them.')
                                                       if a.community_data is not None else _('Loading…')),
-                        'cars': a.community_msg or (_('No cars yet. They will be here as the community makes them.')
+                        'cars': a.community_msg or (_('Nothing found.') if a._items('cars') else
+                                                    _('No cars yet. They will be here as the community makes them.')
                                                     if a.community_data is not None else _('Loading…')),
                         'liveries': a.liveries_msg or (_('Nothing found.') if self.find.strip() else _('None installed yet.') if a.liveries_data is not None else _('Loading…')),
                         }.get(self.tab, _('Loading…'))
@@ -1140,6 +1163,7 @@ class DownloadsPage:
                 self._fill(key, r)
             elif r['key'] is None:
                 self._picture(key, r)
+        self._even()
         if self.every is not None:
             n = len(self.d.todo(self.tab, self._only()))
             self.every.configure(text=_('INSTALL ALL') + '  (%d)' % n)
@@ -1160,14 +1184,10 @@ class DownloadsPage:
             by, what = x.get('author') or '', x.get('subtitle') or ''
             if by and what.startswith(by):                   # ('Oxmod · 2.7 km · gravel': whose it is, said once)
                 what = what[len(by):].lstrip(' ·')
-            mod = x.get('mod') or {}
-            from . import liveries
-            return '  ·  '.join(w for w in (_('by %s') % by if by else '', what, liveries.stars_text(mod) if mod else '') if w)
+            return '  ·  '.join(w for w in (_('by %s') % by if by else '', what) if w)
         if kind == 'livery':
             x = self.d.livery(ident) or {}
-            from . import liveries
-            return '  ·  '.join(w for w in (x.get('carName') or x.get('car') or '', _('by %s') % x.get('author', ''),
-                                            liveries.stars_text(x) if x.get('votes') else '', x.get('hostName') or '') if w)
+            return '  ·  '.join(w for w in (x.get('carName') or x.get('car') or '', _('by %s') % x.get('author', ''), x.get('hostName') or '') if w)
         if kind == 'school':
             from . import school
             return _('by %s') % school.AUTHOR + '  ·  ' + _('Hokkaido, Japan. Lessons, free drive with everyone and a daily leaderboard.')
@@ -1201,62 +1221,119 @@ class DownloadsPage:
             r['pic'].configure(image=blank)
             r['pic'].image = blank
             r['pic'].pack(side='left')
-        right = tk.Frame(line, bg=PANEL)
-        right.pack(side='right', padx=(8, 14))
-        r['out'] = self.L._button(right, '✕', lambda: self.d.remove(key), size=10)
-        r['stop'] = self.L._button(right, _('CANCEL'), lambda: self.d.stop(key))
-        r['go'] = self.L._button(right, '', lambda: self._press(key), primary=True)
+        # (its button's place, as wide on every row: _even)
+        act = r['act'] = tk.Frame(line, bg=PANEL, width=1)
+        act.pack(side='right', fill='y', padx=(16, 14))
+        act.pack_propagate(False)
+        r['in'] = tk.Frame(act, bg=PANEL)
+        r['in'].place(relx=0, rely=0.5, anchor='w', relwidth=1)
+        self._acts(key, r, r['in'])
+        mod = (self.d.item(key[1]) if key[0] == 'item' else None) or {}
+        own = bool((mod.get('mod') or {}).get('test'))       # (mine, not up yet: nothing to rate; where it stands, on the site)
+        if key[0] in ('item', 'school'):
+            room = tk.Frame(line, bg=PANEL, width=round(STARS_W * self.k))
+            room.pack(side='right', fill='y')
+            room.pack_propagate(False)
+            if not own:
+                r['stars'] = self._stars(key, room)
+                r['stars'].place(relx=0, rely=0.5, anchor='w')
+                r['stars'].said.configure(wraplength=round(STARS_W * self.k))
         mid = tk.Frame(line, bg=PANEL)
         mid.pack(side='left', fill='x', expand=True, padx=14, pady=8)
-        tk.Label(mid, text=self.d.name(key), bg=PANEL, fg=WHITE, font=(self.cond, 13), anchor='w').pack(fill='x')
+        wide = [tk.Label(mid, text=self.d.name(key), bg=PANEL, fg=WHITE, font=(self.cond, 13), anchor='w', justify='left')]
+        wide[0].pack(fill='x')
         about = ' '.join(self._about(key).split())
         if about:
-            r['about'] = tk.Label(mid, text=about, bg=PANEL, fg=FG2, font=(self.font, 9), anchor='w', justify='left',
-                                  wraplength=round(540 * self.k))
+            r['about'] = tk.Label(mid, text=about, bg=PANEL, fg=FG2, font=(self.font, 9), anchor='w', justify='left')
             r['about'].pack(fill='x')
-        mod = self.d.item(key[1]) if key[0] == 'item' else None
-        if (mod or {}).get('mod'):                           # (a driver's mod: its stars given, what others say of it)
-            acts = tk.Frame(mid, bg=PANEL)
-            acts.pack(fill='x')
-            own = bool(mod['mod'].get('test'))               # (mine, not up yet: nothing to rate; where it stands, on the site)
-            if own:
-                tk.Label(acts, text=_('ONLY YOU SEE THIS ONE'), bg=PANEL, fg=WAIT, font=(self.font, 9, 'bold')).pack(side='left', padx=(0, 16))
-            for words, fn in ((_('YOUR MODS'), self.app.mod_page),) if own else (
-                    (_('RATE'), self.app.mod_rate), (_('REVIEWS AND PROBLEMS'), self.app.mod_page)):
-                w = tk.Label(acts, text=words + '  ›', bg=PANEL, fg=SOFT, font=(self.font, 9, 'bold'), cursor='hand2')
-                w.pack(side='left', padx=(0, 16))
-                w.bind('<Button-1>', lambda _e, fn=fn: fn(self.d.item(key[1]) or mod))
+            wide.append(r['about'])
+        if own:
+            tk.Label(mid, text=_('Only you can see this one'), bg=PANEL, fg=WAIT, font=(self.font, 9, 'bold'), anchor='w').pack(fill='x')
         said = tk.Frame(mid, bg=PANEL)
         said.pack(fill='x')
-        by = self._credits(key)
-        if by:                                               # (whole, a click away: five lines of them on every row
-            full = tk.Label(mid, text=by, bg=PANEL, fg=MUTED, font=(self.font, 8), anchor='w', justify='left',   # made the
-                            wraplength=round(540 * self.k))                                       # list two screens longer)
-            c = tk.Label(said, text='', bg=PANEL, fg=MUTED, font=(self.font, 9), cursor='hand2')
-            c.pack(side='right', padx=(10, 0), anchor='n')
-
-            def credits(turn=False):
-                if turn:
-                    self.wide ^= {key}
-                c.configure(text=_('Credits') + ('  ▴' if key in self.wide else '  ▾'))
-                full.pack(fill='x') if key in self.wide else full.pack_forget()
-            c.bind('<Button-1>', lambda _e: credits(True))
-            credits()
+        r['dot'] = tk.Label(said, text='●', bg=PANEL, bd=0, padx=0, font=(self.font, 10)) if key[0] == 'item' else None
+        r['words'] = tk.Label(said, text='', bg=PANEL, fg=MUTED, font=(self.font, 9), anchor='w', justify='left')
+        r['words'].pack(side='right', fill='x', expand=True)
+        wide.append(r['words'])
+        # its small links, all in one line of their own: what others say of it, who made it, their page
+        links = []
+        if mod.get('mod'):
+            links.append((_('Your mods') if own else _('Reviews and problems'), lambda: self.app.mod_page(self.d.item(key[1]) or mod)))
         name, url = self._page(key)
         if url:                                              # (its maker's own page: overtake.gg, Patreon, Ko-fi)
-            link = tk.Label(said, text=name + '  ›', bg=PANEL, fg=FG2, font=(self.font, 9), cursor='hand2')
-            link.pack(side='right', padx=(10, 0), anchor='n')
-            link.bind('<Button-1>', lambda _e: webbrowser.open(url))
-        r['dot'] = tk.Label(said, text='●', bg=PANEL, bd=0, padx=0, font=(self.font, 10)) if key[0] == 'item' else None
-        r['words'] = tk.Label(said, text='', bg=PANEL, fg=MUTED, font=(self.font, 9), anchor='w', justify='left',
-                              wraplength=round(500 * self.k))
-        r['words'].pack(side='right', fill='x', expand=True)
+            links.append((name, lambda: webbrowser.open(url)))
+        by = self._credits(key)
+        if links or by:
+            low = tk.Frame(mid, bg=PANEL)
+            low.pack(fill='x', pady=(2, 0))
+
+            def link(text, fn):
+                w = tk.Label(low, text=text, bg=PANEL, fg=SOFT, font=(self.font, 9), cursor='hand2')
+                w.pack(side='left', padx=(0, 16))
+                w.bind('<Button-1>', lambda _e: fn())
+                w.bind('<Enter>', lambda _e: w.configure(fg=WHITE))
+                w.bind('<Leave>', lambda _e: w.configure(fg=SOFT))
+                return w
+            for text, fn in links:
+                link(text + '  ›', fn)
+            if by:                                           # (whole, a click away: five lines of them on every row made the list two
+                full = tk.Label(mid, text=by, bg=PANEL, fg=MUTED, font=(self.font, 8), anchor='w', justify='left')      # screens longer)
+                wide.append(full)
+
+                def credits(turn=True):
+                    if turn:
+                        self.wide ^= {key}
+                    c.configure(text=_('Credits') + ('  ▴' if key in self.wide else '  ▾'))
+                    full.pack(fill='x') if key in self.wide else full.pack_forget()
+                c = link('', credits)
+                credits(False)
+
+        def fit(e):                                          # (words wrap to the room there is, whatever is beside them)
+            for w in wide:
+                w.configure(wraplength=max(120, e.width - round((18 if w is r['words'] else 2) * self.k)))
+        mid.bind('<Configure>', fit)
         from .launcher import Bar
         r['bar'] = Bar(box, h=6)
         return r
 
+    def _acts(self, key, r, where):
+        """Its buttons, one under the other: what it does (go), or CANCEL while it goes; REMOVE, small under it, or as a button
+        when there is nothing else to press."""
+        r['go'] = self.L._button(where, '', lambda: self._press(key), primary=True)
+        r['stop'] = self.L._button(where, _('CANCEL'), lambda: self.d.stop(key))
+        r['out'] = self.L._button(where, _('REMOVE'), lambda: self.d.remove(key))
+        x = r['less'] = tk.Label(where, text=_('Remove'), bg=PANEL, fg=FG2, font=(self.font, 9), cursor='hand2', pady=2)
+        x.bind('<Button-1>', lambda _e: self.d.remove(key))
+        x.bind('<Enter>', lambda _e: x.configure(fg=WHITE))
+        x.bind('<Leave>', lambda _e: x.configure(fg=FG2))
+
+    def _stars(self, key, where, **o):
+        a = self.app
+
+        def give(n):
+            if key[0] == 'livery':
+                lv = self.d.livery(key[1])
+                if lv:
+                    a.livery_vote(lv, n, w.tell)
+            else:
+                a.item_rate(key[1], n, w.tell)
+        w = Stars(where, give, self.k, self.font, **o)
+        w.show(self._rating(key))
+        return w
+
+    def _rating(self, key):
+        return (self.d.livery(key[1]) or {}) if key[0] == 'livery' else self.app.rating(key[1])
+
+    def _even(self):
+        """Every row's button as wide as the widest there is now."""
+        rows = [r for r in self.rows.values() if r.get('act') is not None]
+        w = max([x.winfo_reqwidth() for r in rows for x in (r['go'], r['stop'], r['out']) if x.winfo_manager()] or [1])
+        for r in rows:
+            if int(r['act'].cget('width')) != w:
+                r['act'].configure(width=w)
+
     def _tile(self, grid, key, i):
-        """LIVERIES: a car, or one of its liveries: its picture, its name, whose it is, where it stands, its button and bar."""
+        """LIVERIES: a car, or one of its liveries: its picture, its name, whose it is, its stars, where it stands, its button and bar."""
         w, h = (round(x * self.k) for x in TILE)
         box = tk.Frame(grid, bg=PANEL)
         box.grid(row=i // TILES, column=i % TILES, sticky='nsew', padx=(0, 10), pady=(0, 10))
@@ -1278,20 +1355,17 @@ class DownloadsPage:
                 x.configure(cursor='hand2')
                 x.bind('<Button-1>', lambda _e: self.pick_car(key[1]))
             return r
-        from . import liveries
         x = self.d.livery(key[1]) or {}
         words(self.d.name(key), WHITE, (self.cond, 12), pady=(6, 0))
         car = (x.get('carName') or x.get('car') or '') if self.car in ('', 'here') else ''
         words('  ·  '.join(t for t in (car, _('by %s') % x.get('author', ''), x.get('hostName') or '') if t), FG2, (self.font, 9))
-        if x.get('votes'):
-            words(liveries.stars_text(x), FG2, (self.font, 9))
         from .launcher import Bar
         r['bar'] = Bar(box, h=6)
         low = tk.Frame(box, bg=PANEL)
-        low.pack(side='bottom', fill='x', padx=10, pady=(4, 8))
-        r['out'] = self.L._button(low, '✕', lambda: self.d.remove(key), size=10)
-        r['stop'] = self.L._button(low, _('CANCEL'), lambda: self.d.stop(key), size=10)
-        r['go'] = self.L._button(low, '', lambda: self._press(key), primary=True, size=10)
+        low.pack(side='bottom', fill='x', padx=10, pady=(6, 10))
+        self._acts(key, r, low)
+        r['stars'] = self._stars(key, box, lines=False)
+        r['stars'].pack(side='bottom', fill='x', padx=12, pady=(4, 0))
         r['words'] = words('', MUTED, (self.font, 9))
         return r
 
@@ -1320,11 +1394,12 @@ class DownloadsPage:
                 r['dot'].pack_forget()
         if st['button']:
             r['go'].configure(text=st['button'])
-        if r.get('about') is not None and key[0] == 'item' and (self.d.item(key[1]) or {}).get('mod'):
-            r['about'].configure(text=' '.join(self._about(key).split()))        # (its stars, once one more is given)
-        for w, on in ((r['go'], bool(st['button'])), (r['stop'], st['stop']), (r['out'], st['remove'])):
+        if r.get('stars') is not None:
+            r['stars'].show(self._rating(key))
+        alone = not st['button'] and not st['stop']
+        for w, on in ((r['go'], bool(st['button'])), (r['stop'], st['stop']), (r['out'], st['remove'] and alone), (r['less'], st['remove'] and not alone)):
             if on and not w.winfo_manager():
-                w.pack(side='right', padx=(8, 0))
+                w.pack(fill='x', pady=(round(4 * self.k), 0) if w is r['stop'] and st['button'] else 0)
             elif not on and w.winfo_manager():
                 w.pack_forget()
         # (a bar for each one going on: empty but moving while it isn't known how far)
@@ -1362,16 +1437,19 @@ class DownloadsPage:
         if time.monotonic() - self._sized > SIZES_S and not self.d.active():
             self._sized = time.monotonic()
             threading.Thread(target=self._measure, daemon=True).start()
-        self.where.configure(text=gone or said or self.where_text(), fg=BAD if gone or not well else SOFT)
+        tip = {'tracks': _('Install as many as you like, they go one after another. Your new tracks are in the game\'s rally menu.'),
+               'cars': _('Install as many as you like, they go one after another.'),
+               'liveries': _('Install as many as you like, they go one after another.')}.get(self.tab, '')
+        self.where.configure(text=gone or said or tip, fg=BAD if gone or not well else SOFT if said else MUTED)
         if c is None:
-            self.now_name.configure(text=_('Nothing is downloading'), fg=FG2)
-            self.now_words.configure(text=_('Pick as many as you want: they are done one after another.'))
-            self.after.configure(text='')
+            self.low.pack_forget()
         else:
             name, words, frac, after = c
             self.now_name.configure(text=name, fg=WHITE)
             self.now_words.configure(text=words + ('  ·  %d%%' % int(100 * frac) if frac is not None and '%' not in words else ''))
             self.after.configure(text=_('In line: %d') % after if after else '')
+            if not self.low.winfo_manager():
+                self.low.pack(side='bottom', fill='x', padx=28, pady=(10, 0), after=self.last)
         for w, on in ((self.stop, c is not None), (self.after, c is not None and c[3] > 0)):
             if on and not w.winfo_manager():
                 w.pack(side='right', padx=(12, 0))

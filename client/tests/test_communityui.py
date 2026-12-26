@@ -333,8 +333,8 @@ class Liveries(Community):
         self.assertIn("Couldn't load the liveries (server not reachable).", texts(a._community_page))
         a._set_liveries(self.data, '')
         self.assertIn('LIVERIES  2', texts(a._community_page.winfo_children()[1].winfo_children()[2]))
-        self.assertEqual(list(a._livery_tree.get_children()), ['8', '7'])   # top rated first, one under another
-        self.assertEqual(list(a._livery_tiles), [8])                      # (the first one picked: its card over the list)
+        self.assertEqual(list(a._livery_tree.get_children()), ['7', '8'])   # top rated first (4.5 of two before one five)
+        self.assertEqual(list(a._livery_tiles), [7])                      # (the first one picked: its card over the list)
         self.assertEqual(a._livery_tree.item('7', 'values')[:3], ('Martini 1983', 'Peugeot 206 WRC', 'Xardas'))
         martini = self.lv(7)
         words = self.words(martini)
@@ -469,6 +469,7 @@ class Liveries(Community):
     def test_rate_it(self):
         a = self.a
         self.opened()
+        a.s = {'token': 't'}
         a.api.livery_vote.return_value = {'votes': 3, 'stars': 4.3, 'mine': 4}
         with mock.patch.object(communityui, 'threading', mock.Mock(Thread=Now)):
             a.livery_vote(self.data['liveries'][0], 4)
@@ -643,11 +644,23 @@ class DriversMods(ToolsHarness):
         a, hill = self.a, self.mod(7, 'Hill Climb')
         self.loaded(hill)
         a.api.mod_vote.return_value = {'votes': 1, 'stars': 5, 'mine': 5}
-        with mock.patch.object(communityui, 'threading', mock.Mock(Thread=Now)):
-            a.mod_vote(hill, 5)
-            self.root.update()
+        a.api.rate.return_value = {'item': 'acrdaily-london', 'votes': 3, 'stars': 4.3, 'mine': 4}
+        a.s, said = {}, []
+        with mock.patch.object(communityui, 'threading', mock.Mock(Thread=Now)), \
+                mock.patch.object(communityui, '_c', lambda: mock.Mock(ui=lambda _r, fn, *x: fn(*x))):
+            a.item_rate('mod-7', 5, said.append)
+            self.assertEqual(said, ['Sign in to rate it'])
+            a.api.mod_vote.assert_not_called()
+            a.s = {'token': 't'}
+            a.item_rate('mod-7', 5)
+            a.item_rate('acrdaily-london', 4)                # (one of the catalogue's: the same, its votes elsewhere on the server)
+            a.api.rate.side_effect = Exception('no such stage or car')
+            a.item_rate('acrdaily-london', 1, said.append)
         a.api.mod_vote.assert_called_once_with(7, 5)
-        self.assertEqual((hill['mod']['stars'], hill['mod']['votes']), (5, 1))
+        self.assertEqual(a.api.rate.call_args_list[0].args, ('acrdaily-london', 4))
+        self.assertEqual(a.rating('mod-7'), {'votes': 1, 'stars': 5, 'mine': 5})
+        self.assertEqual(a.rating('acrdaily-london'), {'votes': 3, 'stars': 4.3, 'mine': 4}, 'as it was when the last one failed')
+        self.assertEqual((said[1:], a.rating('nothing')), (['no such stage or car'], {}))
         with mock.patch.object(communityui.webbrowser, 'open') as opened:
             a.mod_page(hill)
         opened.assert_called_once_with('https://acr-daily.example/mods#m7')
@@ -699,7 +712,7 @@ class DriversMods(ToolsHarness):
             p = L.dl
             self.assertEqual((len(p.rows), list(p.rows)[0]), (downloads.LV_PAGE, ('item', 'mod-7')), 'the best first, a page of them')
             words = ' '.join(texts(p.rows[('item', 'mod-7')]['box']))
-            for w in ('Hill Climb', 'by Ana', '★★★★★ 5.0 · 3 votes', 'RATE', 'REVIEWS AND PROBLEMS', 'INSTALL'):
+            for w in ('Hill Climb', 'by Ana', '5.0  ·  3 votes', 'Reviews and problems', 'INSTALL'):
                 self.assertIn(w, words)
             self.assertIn('SHARE YOUR MOD', texts(p.f))
             self.assertEqual(a.downloads.todo('tracks'), [])
@@ -708,6 +721,29 @@ class DriversMods(ToolsHarness):
             self.assertEqual(len(p.rows), 41)
             p.show('cars')
             self.assertEqual(list(p.rows), [('item', 'mod-9')])
+            p.show('tracks')
+            # best rated first: a five of one driver not before a 4.8 of twenty; given with a click on the fourth star
+            a.community_data['ratings'] = {'mod-7': {'votes': 1, 'stars': 5}, 'mod-20': {'votes': 20, 'stars': 4.8}}
+            p.tbar.pick('sort', 'top')
+            self.assertEqual(list(p.rows)[:2], [('item', 'mod-20'), ('item', 'mod-7')])
+            stars = p.rows[('item', 'mod-20')]['stars']
+            with mock.patch.object(a, 'item_rate') as rate, mock.patch.object(stars.l, 'winfo_width', return_value=100):
+                self.assertEqual([stars.star(x) for x in (-3, 0, 25, 70, 99, 140)], [1, 1, 2, 4, 5, 5])
+                stars.give(stars.star(70))
+            self.assertEqual(rate.call_args.args[:2], ('mod-20', 4))
+            stars._hover(3)
+            self.assertEqual(stars.words(), 'Give it 3 stars')
+            stars._hover(0)
+            a.community_data['ratings'].update({'mod-20': {'votes': 21, 'stars': 4.8, 'mine': 4}, 'mod-21': {'votes': 9, 'stars': 5}})
+            p.draw()
+            self.assertEqual(list(p.rows)[:2], [('item', 'mod-20'), ('item', 'mod-7')], 'none moves under the mouse')
+            self.assertIs(p.rows[('item', 'mod-20')]['stars'], stars)
+            self.assertEqual(stars.words(), '4.8  ·  21 votes\nYour vote: 4')
+            self.assertEqual(len({r['act'].cget('width') for r in p.rows.values()}), 1, 'every button as wide')
+            p.show('tracks')
+            self.assertEqual(list(p.rows)[:2], [('item', 'mod-20'), ('item', 'mod-21')], 'opened again: as it is now')
+            p.tbar.pick('sort', '')
+            p.show('cars')
             with mock.patch('webbrowser.open') as opened:
                 p._share()
             opened.assert_called_once_with('https://acr-daily.example/mods/new')
@@ -736,9 +772,9 @@ class DriversMods(ToolsHarness):
             self.assertEqual(list(p.rows), [('item', 'mod-70'), ('item', 'mod-7')])
             a.api.community.assert_called_once()
             words = ' '.join(texts(p.rows[('item', 'mod-70')]['box']))
-            for w in ('ONLY YOU SEE THIS ONE', 'YOUR MODS', 'INSTALL', 'drive each of its 24 stages once'):
+            for w in ('Only you can see this one', 'Your mods', 'INSTALL', 'drive each of its 24 stages once'):
                 self.assertIn(w, words)
-            self.assertNotIn('RATE', words)
+            self.assertNotIn('votes', words)
             with mock.patch.object(a, '_community_status', return_value='installed'), mock.patch.object(a, '_list_missing', return_value=None):
                 mine['mod']['test'].update(done=3, left=['Stage %d' % n for n in range(4, 25)])
                 p.draw()
@@ -1910,12 +1946,13 @@ class GameRunningAndCancel(Harness):
                              (['tracks', 'cars', 'liveries', 'setups', 'lic', 'comm', 'mods'], 'tracks'))
             p.show('comm')
             page = texts(p.f)
-            for tab in ('COMMENTARY', 'TRACKS', 'CARS', 'LIVERIES', 'LICENCES', 'ENGLISH', 'DEUTSCH', 'Nothing is downloading'):
+            for tab in ('COMMENTARY', 'TRACKS', 'CARS', 'LIVERIES', 'LICENCES', 'ENGLISH', 'DEUTSCH', 'FOLDERS  ▾'):
                 self.assertIn(tab, page)
+            self.assertFalse(p.low.winfo_manager(), 'nothing going on: no box about it')
             p._press(('comm', 'en'))
             p._press(('comm', 'de'))
             en, de = p.rows[('comm', 'en')], p.rows[('comm', 'de')]
-            self.assertTrue(en['bar'].winfo_manager() and de['bar'].winfo_manager() and p.bar.winfo_manager())
+            self.assertTrue(en['bar'].winfo_manager() and de['bar'].winfo_manager() and p.bar.winfo_manager() and p.low.winfo_manager())
             self.assertEqual((en['bar'].frac, en['bar'].still, de['bar'].still), (0.4, False, True))
             self.assertEqual(p.now_name.cget('text'), 'ENGLISH')
             self.assertIn('COMMENTARY  2', texts(p.f))

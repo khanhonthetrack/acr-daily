@@ -25,7 +25,7 @@ App 0.2.33 or newer (`MODS_APP` in `server/src/modset.js`); older apps don't get
    `admin.py mod 12 publish --file mod.zip`) says whether the file you downloaded is the one the sender picked.
 4. **In the app.** Published, it's in DOWNLOADS under TRACKS or CARS, after ACR
    Daily's own items: installed ones first, then the best rated. INSTALL ALL leaves them out: they're picked one by one.
-5. **Rating it.** 1 to 5 stars and a few words, from the app (RATE) or the site; not your own. "Report a problem" says the link
+5. **Rating it.** 1 to 5 stars, with a click on them in DOWNLOADS or on the site, where a few words can go with them; not your own. "Report a problem" says the link
    is dead, the file isn't the one described, it breaks the game, or it's someone else's work (then with whose, and where the original is). The
    admin sees the reports.
 6. **Racing on it.** Community time trials and organizers' events: see [the pool](#the-pool).
@@ -186,6 +186,21 @@ python tools/admin.py mod 12 hide "Someone else's work"
 Before publishing: does the link give that very file, does the game start with it, is the sender its author (or may they share
 it), and is a car fair in its class (publishing puts it in the pool)? The checksum says the file is the one you looked at; it doesn't say the file is good.
 
+## Stars
+
+Everything in DOWNLOADS can be given 1 to 5 stars by anyone signed in, and everyone sees them (26 Dec 2026): on each row of TRACKS, CARS, LIVERIES and
+SETUPS in the app, on each card of `/mods` and `/liveries`, and on `/setups`. One vote a driver; another one changes it. Not on your own.
+
+| What | Its votes | Sent to |
+|---|---|---|
+| The catalogue's stages and cars, ACR Launcher's, the rally school | `item_votes`, the sums in `item_stars` | `POST /api/rate {item, stars}` |
+| A driver's own mod | `mod_votes` (with a few words, on the site) | `POST /api/mods/:id/vote` |
+| A livery | `livery_votes` | `POST /api/liveries/:id/vote` |
+| A setup | `setup_votes` | `POST /api/setups/:code/vote {stars}`; an app before 0.2.33 sends `{up}`, which is five stars or none |
+
+`GET /api/community` has them all in `ratings`: `{item id: {votes, stars, mine}}`. *Top rated* counts three votes of 3.5 more for each, so that one
+driver's five doesn't come before twenty fours and fives. The votes setups had before there were stars count as fives.
+
 ## Code
 
 | | |
@@ -195,6 +210,7 @@ it), and is a car fair in its class (publishing puts it in the pool)? The checks
 | `server/src/modspage.js`, `modsendpage.js`, `modcard.js` | The `/mods` page; sharing one step by step (`/mods/new`, and `?edit=12`); the card both show |
 | `server/src/modfile.js`, `modmap.js` | Reading a file in the browser; putting a stage on the map |
 | `server/src/modhost.js`, `server/migrations/0115_mod_uploads.sql`, `server/test/modhost.test.mjs` | The files kept here, and "this is my work" |
+| `server/src/ratings.js`, `client/acr_daily/stars.py`, `server/migrations/0116_ratings.sql`, `server/test/ratings.test.mjs` | Stars, on everything (below) |
 | `server/src/modprints.js`, `client/acr_daily/modprint.py`, `server/migrations/0114_mod_files.sql` | Which files a time was driven with |
 | `server/migrations/0112_mods.sql` | `mods`, `mod_runs` (the senders' runs), `mod_shots`, `mod_votes`, `mod_flags` |
 | `client/acr_daily/drivermods.py` | Installing, updating and removing one; which of mine a run was on |
@@ -202,4 +218,4 @@ it), and is a car fair in its class (publishing puts it in the pool)? The checks
 | `client/acr_daily/community.py`, `downloads.py`, `communityui.py` | Downloading it, its row in DOWNLOADS, asking before DRIVE |
 | `server/test/mods.test.mjs`, `client/tests/test_drivermods.py` | The tests |
 
-The migration goes in before the server that uses it: Actions → *deploy*, with `0112_mods.sql` as its migration (then `0113_pool_mods.sql`, `0114_mod_files.sql` and `0115_mod_uploads.sql`).
+The migration goes in before the server that uses it: Actions → *deploy*, with `0112_mods.sql` as its migration (then `0113_pool_mods.sql`, `0114_mod_files.sql`, `0116_ratings.sql` and `0115_mod_uploads.sql`).

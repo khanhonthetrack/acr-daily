@@ -1,5 +1,8 @@
 // zh: the website's and the API's words (tools/i18n/extract.py check). English -> zh.
 export default {
+ "vote": "票",
+ "Rate it": "来评分",
+ "no such stage or car": "没有这个赛段或赛车",
  "When you drive a mod, the app tells us which version you have: the names, sizes and checksums of its files, and any other mod that changes them. It never sends the files. The event's organizer can see if your version is different from the others'.": "你驾驶模组时，应用会告诉我们你用的是哪个版本：文件名、大小和校验和，以及改动它的其他模组。应用绝不会发送文件本身。赛事组织者可以看到你的版本是否与别人不同。",
  "If you drive a stage or a car we don't know yet, the app sends its ID, its file name and the line you drove, so others can race on it too. We delete that after a year.": "如果你驾驶了我们还不认识的赛段或赛车，应用会发送它的 ID、文件名和你的行车路线，让其他人也能用它比赛。我们会在一年后删除这些数据。",
  "If you ask us to take a mod down, we only use your name and email to reply, and we delete them 90 days later.": "如果你要求我们下架某个模组，你的姓名和邮箱只用于回复你，并在 90 天后删除。",
@@ -206,7 +209,7 @@ export default {
  "{0} new mods a day, and {1} at most that are not up yet: drive the ones you sent, or delete one": "每天最多 {0} 个新模组，未发布的最多 {1} 个：请先跑完已发送的，或删除一个",
  "made by {0}": "制作者：{0}",
  "Share your own mods, and race on them online": "分享你自己的模组，并在线上用它比赛",
- "Give the drivers' mods 1 to 5 stars and a few words, and say when a link is dead or a file isn't right: RATE in DOWNLOADS, or on the MODS page.": "给车手们的模组打 1 到 5 星并写几句话，遇到失效链接或错误文件时告诉我们：在“下载”中点 评分，或前往“模组”页面。",
+ "Rate every stage, car, livery and setup with 1 to 5 stars: click the stars in DOWNLOADS or on the website. Sort by top rated to find the good ones.": "可以给每个赛段、赛车、涂装和调校打 1 到 5 颗星：在“下载”里或网站上点星星即可。按评分排序，更容易找到好的。",
  "DRIVE on a rally with a mod you don't have offers to install it first: its stage, or its car.": "拉力赛用到你没有的模组时，点 出发 会先提示你安装：它的赛段，或它的赛车。",
  "Mods": "模组",
  "Stages and cars made by the drivers": "车手们制作的赛段和赛车",

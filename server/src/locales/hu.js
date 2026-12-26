@@ -1,5 +1,8 @@
 // hu: the website's and the API's words (tools/i18n/extract.py check). English -> hu.
 export default {
+ "vote": "szavazat",
+ "Rate it": "Értékeld",
+ "no such stage or car": "nincs ilyen szakasz vagy autó",
  "When you drive a mod, the app tells us which version you have: the names, sizes and checksums of its files, and any other mod that changes them. It never sends the files. The event's organizer can see if your version is different from the others'.": "Ha modot vezetsz, az app elmondja nekünk, melyik verziód van: a fájljai nevét, méretét és ellenőrző összegét, és minden más modot, amely módosítja őket. A fájlokat soha nem küldi el. A verseny szervezője látja, ha a te verziód eltér a többiekétől.",
  "If you drive a stage or a car we don't know yet, the app sends its ID, its file name and the line you drove, so others can race on it too. We delete that after a year.": "Ha olyan szakaszon vagy autóval mész, amelyet még nem ismerünk, az app elküldi az azonosítóját, a fájlnevét és a megtett ívedet, hogy mások is versenyezhessenek rajta. Egy év után töröljük.",
  "If you ask us to take a mod down, we only use your name and email to reply, and we delete them 90 days later.": "Ha arra kérsz, hogy vegyünk le egy modot, a nevedet és az e-mail-címedet csak a válaszhoz használjuk, és 90 nap múlva töröljük.",
@@ -206,7 +209,7 @@ export default {
  "{0} new mods a day, and {1} at most that are not up yet: drive the ones you sent, or delete one": "naponta legfeljebb {0} új mod, és egyszerre legfeljebb {1} olyan, ami még nincs fent: vezesd végig a beküldötteket, vagy törölj egyet",
  "made by {0}": "készítette: {0}",
  "Share your own mods, and race on them online": "Oszd meg a saját modjaidat, és versenyezz velük online",
- "Give the drivers' mods 1 to 5 stars and a few words, and say when a link is dead or a file isn't right: RATE in DOWNLOADS, or on the MODS page.": "Adj a versenyzők modjaira 1–5 csillagot és pár szót, és jelezd a halott linket vagy a rossz fájlt: ÉRTÉKELÉS a LETÖLTÉSEKBEN vagy a MODOK oldalon.",
+ "Rate every stage, car, livery and setup with 1 to 5 stars: click the stars in DOWNLOADS or on the website. Sort by top rated to find the good ones.": "Adj 1–5 csillagot bármelyik szakasznak, autónak, festésnek és beállításnak: kattints rájuk a LETÖLTÉSEKBEN vagy a weboldalon. Értékelés szerint rendezve megtalálod a legjobbakat.",
  "DRIVE on a rally with a mod you don't have offers to install it first: its stage, or its car.": "Ha egy raliban olyan mod van, ami nincs meg neked, az INDULÁS felajánlja, hogy előbb telepíti: a szakaszt vagy az autót.",
  "Mods": "Modok",
  "Stages and cars made by the drivers": "A versenyzők által készített szakaszok és autók",

@@ -867,6 +867,23 @@ CREATE TABLE IF NOT EXISTS livery_shots (
   created   INTEGER NOT NULL
 );
 
+-- Stars for the stages and cars that aren't a driver's own mod (src/ratings.js, migration 0116).
+-- What has no table of its own for them: the catalogue's stages and cars, ACR Launcher's, the rally school
+CREATE TABLE IF NOT EXISTS item_votes (
+  item     TEXT NOT NULL,                -- its id in /api/community ('acrdaily-london', 'pool-...'), or 'uzu'
+  steam_id TEXT NOT NULL,
+  stars    INTEGER NOT NULL,             -- 1..5
+  created  INTEGER NOT NULL,
+  PRIMARY KEY (item, steam_id)
+);
+CREATE INDEX IF NOT EXISTS item_votes_driver ON item_votes (steam_id);
+CREATE TABLE IF NOT EXISTS item_stars (  -- each one's sum, kept with item_votes
+  item      TEXT PRIMARY KEY,
+  votes     INTEGER NOT NULL DEFAULT 0,
+  stars_sum INTEGER NOT NULL DEFAULT 0
+);
+
+
 -- One vote a driver a livery (1 to 5 stars; a second vote changes the first)
 CREATE TABLE IF NOT EXISTS livery_votes (
   livery_id INTEGER NOT NULL,
@@ -1491,7 +1508,8 @@ CREATE TABLE IF NOT EXISTS setups (
   votes INTEGER NOT NULL DEFAULT 0,
   downloads INTEGER NOT NULL DEFAULT 0,
   created INTEGER NOT NULL,
-  updated INTEGER NOT NULL
+  updated INTEGER NOT NULL,
+  stars_sum INTEGER NOT NULL DEFAULT 0   -- kept with setup_votes, as votes (how many)
 );
 CREATE INDEX IF NOT EXISTS setups_car ON setups (car, public, votes);
 CREATE INDEX IF NOT EXISTS setups_driver ON setups (steam_id, created);
@@ -1499,6 +1517,7 @@ CREATE TABLE IF NOT EXISTS setup_votes (
   code TEXT NOT NULL,
   steam_id TEXT NOT NULL,
   created INTEGER NOT NULL,
+  stars INTEGER NOT NULL DEFAULT 5,      -- 1..5
   PRIMARY KEY (code, steam_id)
 );
 

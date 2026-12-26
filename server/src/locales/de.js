@@ -1,5 +1,8 @@
 // de: the website's and the API's words (tools/i18n/extract.py check). English -> de.
 export default {
+ "vote": "Stimme",
+ "Rate it": "Bewerte es",
+ "no such stage or car": "diese Prüfung oder dieses Auto gibt es nicht",
  "When you drive a mod, the app tells us which version you have: the names, sizes and checksums of its files, and any other mod that changes them. It never sends the files. The event's organizer can see if your version is different from the others'.": "Wenn du eine Mod fährst, sagt uns die App, welche Version du hast: Namen, Größen und Prüfsummen ihrer Dateien und jede andere Mod, die sie verändert. Die Dateien selbst schickt sie nie. Der Veranstalter sieht, ob deine Version von der der anderen abweicht.",
  "If you drive a stage or a car we don't know yet, the app sends its ID, its file name and the line you drove, so others can race on it too. We delete that after a year.": "Wenn du eine Prüfung oder ein Auto fährst, das wir noch nicht kennen, schickt die App die ID, den Dateinamen und deine gefahrene Linie, damit auch andere darauf fahren können. Das löschen wir nach einem Jahr.",
  "If you ask us to take a mod down, we only use your name and email to reply, and we delete them 90 days later.": "Wenn du uns bittest, eine Mod zu entfernen, nutzen wir deinen Namen und deine E-Mail nur für die Antwort und löschen beides 90 Tage später.",
@@ -206,7 +209,7 @@ export default {
  "{0} new mods a day, and {1} at most that are not up yet: drive the ones you sent, or delete one": "höchstens {0} neue Mods pro Tag und {1}, die noch nicht veröffentlicht sind: fahre die gesendeten oder lösche eine",
  "made by {0}": "gebaut von {0}",
  "Share your own mods, and race on them online": "Teile deine eigenen Mods und fahr online damit",
- "Give the drivers' mods 1 to 5 stars and a few words, and say when a link is dead or a file isn't right: RATE in DOWNLOADS, or on the MODS page.": "Gib den Mods der Fahrer 1 bis 5 Sterne und ein paar Worte und melde tote Links oder falsche Dateien: BEWERTEN in DOWNLOADS oder auf der Seite MODS.",
+ "Rate every stage, car, livery and setup with 1 to 5 stars: click the stars in DOWNLOADS or on the website. Sort by top rated to find the good ones.": "Gib jeder Prüfung, jedem Auto, jeder Lackierung und jedem Setup 1 bis 5 Sterne: in DOWNLOADS oder auf der Website. Nach Bewertung sortiert findest du die besten.",
  "DRIVE on a rally with a mod you don't have offers to install it first: its stage, or its car.": "FAHREN bei einer Rallye mit einer Mod, die du nicht hast, bietet an, sie zuerst zu installieren: die Prüfung oder das Auto.",
  "Mods": "Mods",
  "Stages and cars made by the drivers": "Prüfungen und Autos, von den Fahrern gebaut",

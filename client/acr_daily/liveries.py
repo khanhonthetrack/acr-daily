@@ -506,6 +506,8 @@ def stars_text(lv, glyphs=True):
         return _('No votes yet')
     n = int(round(float(lv.get('stars') or 0)))
     votes = n_('%d vote', '%d votes', lv['votes']) % lv['votes']
+    if not n:                                    # (a setup's from a server that has only its likes)
+        return votes
     if not glyphs:
         return '%.1f / 5 · %s' % (float(lv['stars']), votes)
     return '%s%s %.1f · %s' % ('★' * n, '☆' * (5 - n), float(lv['stars']), votes)

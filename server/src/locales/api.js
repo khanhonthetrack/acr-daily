@@ -528,6 +528,7 @@ export const API_MESSAGES = [
   "method not allowed",
   "this code has expired: show a new one on your PC",
   "this code was used already: show a new one on your PC",
+  "no such stage or car",
   "too big",
   "not a replay file",
   "a replay from a newer app",

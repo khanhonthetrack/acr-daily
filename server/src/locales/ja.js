@@ -1,5 +1,8 @@
 // ja: the website's and the API's words (tools/i18n/extract.py check). English -> ja.
 export default {
+ "vote": "票",
+ "Rate it": "評価する",
+ "no such stage or car": "そのステージまたは車はありません",
  "When you drive a mod, the app tells us which version you have: the names, sizes and checksums of its files, and any other mod that changes them. It never sends the files. The event's organizer can see if your version is different from the others'.": "MOD で走ると、アプリは使っているバージョン（ファイルの名前、サイズ、チェックサム）と、それを変更しているほかの MOD を知らせます。ファイル自体は送りません。イベントの主催者は、あなたのバージョンがほかの人と違うかどうかを確認できます。",
  "If you drive a stage or a car we don't know yet, the app sends its ID, its file name and the line you drove, so others can race on it too. We delete that after a year.": "まだ登録されていないステージや車で走ると、アプリはその ID、ファイル名、走ったラインを送り、ほかの人も競えるようにします。1 年後に削除します。",
  "If you ask us to take a mod down, we only use your name and email to reply, and we delete them 90 days later.": "MOD の取り下げを依頼された場合、お名前とメールアドレスは返信にだけ使い、90 日後に削除します。",
@@ -206,7 +209,7 @@ export default {
  "{0} new mods a day, and {1} at most that are not up yet: drive the ones you sent, or delete one": "新しい MOD は1日 {0} 個、未公開のものは {1} 個まで: 送ったものを走るか、1つ削除してください",
  "made by {0}": "作者: {0}",
  "Share your own mods, and race on them online": "自分の MOD を共有して、オンラインで競おう",
- "Give the drivers' mods 1 to 5 stars and a few words, and say when a link is dead or a file isn't right: RATE in DOWNLOADS, or on the MODS page.": "ドライバーの MOD に星1〜5とひとことを付け、リンク切れやおかしなファイルを報告できます：「ダウンロード」の「評価」または MOD ページ。",
+ "Rate every stage, car, livery and setup with 1 to 5 stars: click the stars in DOWNLOADS or on the website. Sort by top rated to find the good ones.": "ステージ、車、カラーリング、セットアップを星 1〜5 で評価できます。「ダウンロード」かサイトで星をクリックしてください。評価順に並べ替えて、良いものを見つけられます。",
  "DRIVE on a rally with a mod you don't have offers to install it first: its stage, or its car.": "持っていない MOD を使うラリーで「ドライブ」を押すと、先にそのステージや車のインストールを案内します。",
  "Mods": "MOD",
  "Stages and cars made by the drivers": "ドライバーが作ったステージと車",

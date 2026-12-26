@@ -60,6 +60,7 @@ import { itemOfTrack, modCar, modOfStage, modsAt, MODS_APP, setMods, stageLike }
 import { cleanFiles, learn } from './modprints.js';
 import { adminClaims, claim, dropUploads, filePath, filesHere, hosted, hostedFile, NOT_YET, startUpload, UPLOAD_RE, uploadRefused, uploadStep } from './modhost.js';
 import { poolItems, poolRows } from './poolmods.js';
+import { ratings } from './ratings.js';
 import { routeInfo } from './validate.js';
 
 export const MOD = {
@@ -485,9 +486,10 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
     ]);
     const roadsOf = new Map();
     for (const x of roads.results) (roadsOf.get(x.mod_id) || roadsOf.set(x.mod_id, []).get(x.mod_id)).push(x);
-    const mine = new Map(votes.results.map((v) => [v.mod_id, v]));
+    const mine = new Map(votes.results.map((v) => [v.mod_id, v])), rated = await ratings(env, me);
     return json({ mods: list.results.map((r) => modOut(r, origin, mine.get(r.id), roadsOf.get(r.id) || [])), signedIn: !!me, build: GAME_BUILD,
-      shelf: (await cached(env, SHELF_KEY, 3600000, () => buildShelf(env))).map((it) => ({ ...it, description: it.description && t(it.description) })) });
+      // (their stars aren't kept with the rest of them: src/ratings.js)
+      shelf: (await cached(env, SHELF_KEY, 3600000, () => buildShelf(env))).map((it) => ({ ...it, votes: 0, stars: 0, mine: 0, ...rated[it.id], description: it.description && t(it.description) })) });
   }
 
   const sm = path.match(/^\/api\/mods\/(\d+)\/shot$/);
