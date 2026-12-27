@@ -36,6 +36,20 @@ class PackagesSinceStart(unittest.TestCase):
                 os.utime(p, (now - 600, now - 600))
                 self.assertFalse(ingamedrive.packages_changed_since_start(game, started))   # (only packages count)
 
+    def test_a_package_dated_tomorrow_does_not_ask_for_the_game_again(self):
+        """The PC's clock a day ahead as a stage went in, then put right (27 Dec 2026): newer than every start of the game."""
+        with tempfile.TemporaryDirectory() as game:
+            mods = os.path.join(game, 'acr', 'Content', 'Paks', '~mods')
+            os.makedirs(mods)
+            p = os.path.join(mods, 'zz_acrdaily_stagelist_999_P.ucas')
+            open(p, 'wb').close()
+            now = time.time()
+            os.utime(p, (now + 80000, now + 80000))
+            with mock.patch.object(os.path, 'getctime', lambda _p: now + 80000):
+                self.assertFalse(ingamedrive.packages_changed_since_start(game, now - 300))
+                os.utime(p, (now, now))                  # (changed for real since: still told)
+                self.assertTrue(ingamedrive.packages_changed_since_start(game, now - 300))
+
 
 class NoListUnderTheGame(unittest.TestCase):
     def test_refused_while_the_game_runs(self):

@@ -138,6 +138,10 @@ class AnyEvent(Remix):
             self.assertEqual(remix.needed(['SG418302L6000ElatiaFullForward'], game), [], 'a game started after it has it')
         with mock.patch('acr_daily.saveslot.game_started_at', return_value=500.0):
             self.assertEqual(len(remix.needed(['SG418302L6000ElatiaFullForward'], game)), 1, 'one started before: not yet')
+        import time
+        remix.mark_installed('SG418302L6000Elatia', when=time.time() + 80000)    # (while the PC's clock was a day ahead)
+        with mock.patch('acr_daily.saveslot.game_started_at', return_value=2000.0):
+            self.assertEqual(remix.needed(['SG418302L6000ElatiaFullForward'], game), [], 'dated tomorrow: in the game')
 
     def test_the_old_record_in_settings_is_read_once(self):
         s = settings.load()

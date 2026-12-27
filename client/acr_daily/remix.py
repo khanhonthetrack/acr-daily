@@ -288,9 +288,11 @@ def installed(game, name):
 
 
 def installed_at(name):
-    """When this app put the stage into the game (unix seconds), or None."""
+    """When this app put the stage into the game (unix seconds), or None. One still to come, from while the PC's clock was
+    ahead: 0, before any game now running (else the game was started again on every press, ingamedrive.py)."""
     _s, st = _state()
-    return (st.get('at') or {}).get(name)
+    at = (st.get('at') or {}).get(name)
+    return 0.0 if at is not None and at > time.time() + 60 else at
 
 
 # Builds made before the remixer's version was kept with them (offset.json 'version'): taken for these versions. The same

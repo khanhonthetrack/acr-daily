@@ -500,6 +500,12 @@ def read_save(path=None):
         return f.read()
 
 
+def lately(t, s):
+    """Is t less than s seconds ago? Not one still to come: a file written before the PC's clock was put back by hours
+    would be "just written" until then, and never read (report #807, 27 Dec 2026)."""
+    return -60.0 < time.time() - t < s
+
+
 QUIET_S = 10.0          # read_save_idle: the save left alone this long while the game runs
 
 
@@ -511,7 +517,7 @@ def read_save_idle(path=None):
     writes it in bursts (a result, then the next zone loading a few seconds later), so a quiet save is unlikely to be
     written in the few milliseconds a read takes. Raises OSError meanwhile."""
     path = path or SAVE
-    if game_running() and time.time() - os.stat(path).st_mtime < QUIET_S:
+    if game_running() and lately(os.stat(path).st_mtime, QUIET_S):
         raise OSError('the game wrote its save just now: not read yet')
     return read_save(path)
 
@@ -548,7 +554,7 @@ class SaveWatch:
         if sig == self.done:
             self.last = 'unchanged'
             return None                                        # read already, unchanged since
-        if time.time() - st.st_mtime < SETTLE_S:
+        if lately(st.st_mtime, SETTLE_S):
             self.last = 'settling'
             return None                                        # written lately (more may follow): a later look
         try:

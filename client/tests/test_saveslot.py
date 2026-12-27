@@ -213,6 +213,10 @@ class ReadingWhileTheGameRuns(unittest.TestCase):
         self.write(b'quiet a while', saveslot.QUIET_S + 1)
         with mock.patch.object(saveslot, 'game_running', return_value=True):
             self.assertEqual(saveslot.read_save_idle(self.path), b'quiet a while')
+        self.write(b'dated tomorrow', -80000)                     # (the PC's clock was a day ahead then: report #807)
+        with mock.patch.object(saveslot, 'game_running', return_value=True):
+            self.assertEqual(saveslot.read_save_idle(self.path), b'dated tomorrow')
+        self.assertEqual(saveslot.SaveWatch(self.path).look(), b'dated tomorrow')
 
     def test_a_read_that_fails_is_tried_again(self):
         w = saveslot.SaveWatch(self.path)

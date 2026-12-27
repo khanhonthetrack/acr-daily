@@ -170,7 +170,9 @@ def packages_changed_since_start(game=None, started=None):
     since the running game started? The game reads them as it starts: DRIVE in that game would set up a stage it has no
     rows for. It CRASHED the game on the tyre allocation (the user, 24 Nov 2026: London installed from the game's own
     COMMUNITY page, the game started again 30 s before the stage list was made, then DRIVE on TT3 London). True: DRIVE
-    goes the old way (the game started again)."""
+    goes the old way (the game started again). A package dated later than now says nothing: it was made while the PC's
+    clock was ahead, and is newer than every game started since (27 Dec 2026: a driver put their clock right, and each
+    DRIVE asked to start the game again, for good)."""
     import os
     global _game
     started = saveslot.game_started_at() if started is None else started
@@ -188,7 +190,7 @@ def packages_changed_since_start(game=None, started=None):
         for name in os.listdir(mods):
             if name.lower().endswith(('.pak', '.ucas', '.utoc')):
                 p = os.path.join(mods, name)
-                if max(os.path.getmtime(p), os.path.getctime(p)) > started + 2:
+                if any(started + 2 < t <= time.time() + 60 for t in (os.path.getmtime(p), os.path.getctime(p))):
                     return True
     except OSError:
         return False
