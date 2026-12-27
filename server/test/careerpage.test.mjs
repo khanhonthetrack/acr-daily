@@ -112,7 +112,7 @@ test('the preseason on /career: the New Year Warm-Up, its badge, its days and st
   assert.match(html, /<h2>Preseason<\/h2>/);
   assert.match(html, /\/career\/art\/champ-preseason\.webp/);
   assert.ok(CAREER_ART['champ-preseason'], 'its badge is served');
-  for (const w of ['Open now', 'Day 1', 'Day 2', 'Day 3', 'Service Park: 30 min', 'Service Park: 60 min', 'Service Park: 90 min',
+  for (const w of ['Open now', 'Day 1', 'Day 2', 'Day 3', 'Service Park before the first stage: 30 min', 'Service Park before the first stage: 60 min', 'Service Park before the first stage: 90 min',
     'Vargåsvägen South', 'Sommet de Munster', 'Zeli - Elatia', 'Power Stage', 'Light snow', 'Rain', 'Peugeot 208 Rally4', 'Finish the rally', '€5,000', 'P1 €10,000 · P2 €9,900 · P3 €9,800 … P100 €100', 'P1 €2,000 · P2 €1,900 · P3 €1,800 … P20 €100', '= €17,000', '= €10,100']) {
     assert.ok(html.includes(w), w);
   }
@@ -170,4 +170,11 @@ test('the shops (22 Dec 2026): the dealer a grid of every model with filters, pa
   assert.doesNotMatch(html, /eBay|Amazon/);
   const body = html.slice(html.indexOf('<main'), html.indexOf('<script', html.indexOf('<main')));
   assert.doesNotMatch(body, /undefined|NaN|\[object /);
+});
+
+test('/career before the first rally: no list in the order of the alphabet, no place, the way to the Warm-Up\'s results', () => {
+  // (a driver on Discord, 27 Dec 2026: "the participants in the table are listed in alphabetical order")
+  const html = careerPage({}, Date.UTC(2026, 11, 27, 20), true);
+  assert.ok(html.includes(`Date.now()<${CAREER.epoch}?`), 'until the first rally opens, not the career');
+  for (const w of ['Nobody has points yet: the first rally opens on {0}.', 'Warm-Up results', "'/e/'+PRE.eventId", 'j.standings.some(function(x){return x.rounds})', 'return r.me&&r.rounds']) assert.ok(html.includes(w), w);
 });

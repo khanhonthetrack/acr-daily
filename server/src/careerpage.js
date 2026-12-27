@@ -405,7 +405,7 @@ export function careerPage(env, now = Date.now(), on = true) {
       return `<li${ps ? ' class="ps"' : ''}>${esc(MENU_NAMES[x.stageId] || x.stageId)} <small>· ${esc(t((WEATHER[x.weather] || {}).label || x.weather))} · ${esc(x.time)}${ps ? ' · ' + esc(t('Power Stage')) : ''}</small></li>`.replace('<li', `<li value="${no}"`);
     }).join('');
     return `<div class="ry"><div class="pic" style="background-image:url(/career/shot/${SHOT[d.rally]}.webp)"><span class="tag">${esc(t('Day {0}', i + 1))}</span><span class="nm">${esc(t(d.rally))}</span></div>
-      <div class="d">${esc(t('Service Park: {0} min', PARK[d.zone] || 60))}</div><ol>${stages}</ol></div>`;
+      <div class="d">${esc(t('Service Park before the first stage: {0} min', PARK[d.zone] || 60))}</div><ol>${stages}</ol></div>`;
   }).join('');
   const P_ = PRESEASON.pay, lastOf = (x) => x.first - (x.places - 1) * x.step;
   // (a bonus by place, spelled out: "P1 €10,000 · P2 €9,900 · P3 €9,800 … P100 €100"; the user, 21 Dec 2026: "could be
@@ -414,6 +414,7 @@ export function careerPage(env, now = Date.now(), on = true) {
   const preseason = pre ? `<section class="sec"><h2>${esc(t('Preseason'))}</h2><div class="pre">
     <div class="phd">${art('champ-preseason', PRESEASON.name)}<div class="when">${preOpen ? esc(t('Open now')) + ' · ' : ''}<span data-t="${PRESEASON.opens}"></span> – <span data-t="${PRESEASON.closes - 1}"></span></div></div>
     <p class="lead">${esc(t('One rally before Season 1, {0} stages over {1} days, open to every career driver. Hardcore Mode, no respawn, one superrally.', PRESEASON_STAGES, PRESEASON.days.length))}</p>
+    <p id="pre-res"></p>
     <div class="days">${preDays}</div>
     <div class="facts"><div class="sd"><span class="tag">${esc(t('The car'))}</span><p>${esc(t('Everyone drives a {0} lent for the rally. Repairs and the recovery truck are free.', R.champs.flatMap((c) => c.cars).find((c) => c.id === PRESEASON.car)?.name || 'Peugeot 208 Rally4'))}</p></div>
       <div class="sd"><span class="tag">${esc(t('What it pays'))}</span>
@@ -561,14 +562,17 @@ export function careerPage(env, now = Date.now(), on = true) {
     if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fromHash)})();   // (the tabs' widths change once the fonts are in)
   var CH=${JSON.stringify(R.champs.map((c) => ({ key: c.key, name: c.name, tier: c.tier }))).replace(/</g, '\\u003c')},TN=${JSON.stringify(tierName).replace(/</g, '\\u003c')};
   var PH=${JSON.stringify(lotPhotos).replace(/</g, '\\u003c')};
-  var TC=${JSON.stringify(TIER_C)},ON=${on ? 'true' : 'false'},SEL=null,GRP=1,MYGRP=null;
+  var TC=${JSON.stringify(TIER_C)},ON=${on ? 'true' : 'false'},SEL=null,GRP=1,MYGRP=null,PRE=null;
   function eur(n){n=Math.round(n||0);return (n<0?'-':'')+'€'+Math.abs(n).toLocaleString('en-US')}
   [].forEach.call(document.querySelectorAll('[data-t]'),function(d){d.textContent=FDATE(+d.getAttribute('data-t'))});
   function logo(name,alt){var i=el('img','logo');i.src='/career/art/'+name+'.webp';i.alt=alt||'';return i}
-  function mine(o){var b=$('mine');b.innerHTML='';add(b,el('div','k',${tq('Your career')}));
+  // (the Warm-Up's results: its event's page, for who is signed in and has a career; nothing led there, and a driver looked
+  // for them in the season's standings, everybody at 0 points in the order of the alphabet: Discord, 27 Dec 2026)
+  function preBtn(){if(!ME||!PRE||!PRE.eventId||PRE.status==='soon')return null;var a=el('a','btn small',${tq('Warm-Up results')});a.href='/e/'+PRE.eventId;return a}
+  function mine(o){PRE=o&&o.preseason||null;var pb=preBtn();if(pb&&$('pre-res')){$('pre-res').innerHTML='';$('pre-res').appendChild(pb)}var b=$('mine');b.innerHTML='';add(b,el('div','k',${tq('Your career')}));
     if(!ME){add(b,el('p',null,${tq('Sign in to see your championship, your money and your place.')}),steamBtn());return}
     if(!o||!o.started){add(b,el('h3',null,ME.name||''),el('p',null,${tq('Open CAREER in the game\'s menu to see it.')}));return}
-    var m=o.me,row=(o.standings||[]).filter(function(r){return r.me})[0];
+    var m=o.me,row=(o.standings||[]).filter(function(r){return r.me&&r.rounds})[0];   // (no place before a first rally)
     add(b,logo('champ-'+m.champ,m.champName),el('div','sub',(TN[m.tier]||m.tierName)+' · '+o.season.name+(o.round?' · '+o.round.name:'')));
     var n=el('div','nums');
     add(n,add(el('div'),el('div','k',${tq('Money')}),el('b',m.money<0?'bad':null,eur(m.money))),
@@ -586,7 +590,8 @@ export function careerPage(env, now = Date.now(), on = true) {
     Q.forEach(function(q){var c=el('div','qt');add(c,el('p',null,'\u201c'+q.t+'\u201d'));var s=el('div','s');var n=el('span');driverName(n,q);add(s,n,' · '+q.title);if(q.rival)add(s,' · ',el('b',null,${tq('Rivalry')}));c.appendChild(s);box.appendChild(c)})},function(){box.innerHTML=''})}
   function table(){var box=$('table');box.innerHTML='';add(box,el('div','note',${tq('Loading…')}));
     api('/api/career/standings?champ='+SEL+'&group='+GRP).then(function(j){box.innerHTML='';grps(j);
-      if(!j.standings.length){add(box,el('div','note',${tq('No one has driven a rally of this season yet.')}));return}
+      if(!j.standings.some(function(x){return x.rounds})){add(box,el('div','note',Date.now()<${base}?F(${tq('Nobody has points yet: the first rally opens on {0}.')},FDATE(${base})):${tq('No one has driven a rally of this season yet.')}));
+        var pb=preBtn();if(pb){var pp=el('p');pp.appendChild(pb);box.appendChild(pp)}return}
       var tb=el('table','cst'),h=el('tr');add(h,el('th',null,'#'),el('th',null,${tq('Driver')}));
       j.rounds.forEach(function(r){var th=el('th','r',r.no===${CAREER.rallies}?'F':String(r.no));th.title=r.name||'';h.appendChild(th)});add(h,el('th','r',${tq('Wins')}),el('th','r',${tq('Points')}));tb.appendChild(h);
       j.standings.forEach(function(x){var tr=el('tr',(x.zone||'')+(ME&&ME.steamId===x.steamId?' me':'')),d=el('td');driverName(d,x);
