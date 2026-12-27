@@ -19,13 +19,13 @@ database_id = "a2f7071d-d7d1-489c-a10b-81708e724103"   # the official server's; 
 # binding = "TRACES"
 # bucket_name = "acr-daily-traces"
 
-# The shared mods whose authors pick "Upload it here" (src/modhost.js, docs/mods.md). Off until there is a bucket for them: the form
-# then only takes links. `npx wrangler r2 bucket create acr-daily-mods`, remove the # in front of the three lines below, and deploy
-# (0115_mod_uploads.sql first). R2 costs 0.015 dollars a GB a month over the first 10; downloads cost nothing. MODS_MAX_GB (below, in
-# [vars]): how much is kept at most, 200 GB when it isn't set.
-# [[r2_buckets]]
-# binding = "MODS"
-# bucket_name = "acr-daily-mods"
+# The shared mods whose authors pick "Upload it here" (src/modhost.js, docs/mods.md): on since 27 Dec 2026. The bucket is in Western Europe
+# (`npx wrangler r2 bucket create acr-daily-mods-eu --location weur`) and has no address of its own: only the site gives its files out. Without
+# these three lines the form only takes links. R2 costs 0.015 dollars a GB a month over the first 10; downloads cost nothing. MODS_MAX_GB
+# (below, in [vars]): how much is kept at most, 200 GB when it isn't set.
+[[r2_buckets]]
+binding = "MODS"
+bucket_name = "acr-daily-mods-eu"
 
 # Every 5 minutes: the Discord bot (src/discord.js; does nothing until DISCORD_WEBHOOK_URL is set) and the cleanups.
 # Not every minute: each run starts the Worker afresh, which alone goes over the free plan's 10 ms of CPU a run.

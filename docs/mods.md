@@ -65,7 +65,7 @@ The form asks (26 Dec 2026): **Upload it here** or **Use my own link**. `server/
   taken off, never driven to the end), and *Your mods* then says to upload it again.
 - **Deleting a mod that events need** is its author's right, and the page says first how many open or coming events need it.
 
-**Switching it on.** It's off until there is a bucket: `npx wrangler r2 bucket create acr-daily-mods`, the three lines in `wrangler.toml`, migration `0115_mod_uploads.sql`, deploy. Until then
+**Switching it on.** On since 27 December 2026 (bucket `acr-daily-mods-eu`). A server of your own: `npx wrangler r2 bucket create <name>`, the three lines in `wrangler.toml`, migration `0115_mod_uploads.sql`, deploy. Without a bucket
 the form asks for a link, as before.
 
 **"Is this your work?"** At the end of `/mods`, anyone can ask for a mod to be taken down, without an account: their name, an email address and where the original is.
