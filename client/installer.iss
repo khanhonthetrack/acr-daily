@@ -131,15 +131,22 @@ end;
 // Ended before the new version was in: the old one back as it was, and after the app's own update open again.
 procedure DeinitializeSetup;
 var
-  Code: Integer;
+  I, Code: Integer;
   Logs: String;
 begin
   if Done then exit;
   if Aside then begin
     DelTree(AppDir + '\_internal', True, True, True);
     RenameFile(AppDir + '\_internal.old', AppDir + '\_internal');
-    if FileExists(AppDir + '\ACR-Daily.exe.old') and FileCopy(AppDir + '\ACR-Daily.exe.old', AppDir + '\ACR-Daily.exe', False) then
-      DeleteFile(AppDir + '\ACR-Daily.exe.old');
+    // (in use still: the one that was never replaced)
+    for I := 1 to 20 do begin
+      if not FileExists(AppDir + '\ACR-Daily.exe.old') then break;
+      if FileCopy(AppDir + '\ACR-Daily.exe.old', AppDir + '\ACR-Daily.exe', False) then begin
+        DeleteFile(AppDir + '\ACR-Daily.exe.old');
+        break;
+      end;
+      Sleep(500);
+    end;
   end;
   if not IsUpdate or (AppDir = '') then exit;
   Logs := ExpandConstant('{userappdata}\ACR Daily\logs');

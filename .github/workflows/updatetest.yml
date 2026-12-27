@@ -1,9 +1,11 @@
-# Issue #204, on this branch only: the update from an older release tried on a real Windows (tools/updatetest/run.ps1)
+# The app's update tried on a real Windows when what does it changes (issue #204: it left players with no app to open):
+# 0.2.33 installed, then this commit's installer over it as the app runs it, with files in use (tools/updatetest/run.ps1).
 name: update test
 on:
   push:
-    branches: ['claude/inspiring-shannon-u94nr5']
+    branches: [main, 'claude/inspiring-shannon-u94nr5']
     paths: ['.github/workflows/updatetest.yml', 'tools/updatetest/**', 'client/installer.iss']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -29,7 +31,8 @@ jobs:
           iscc /Q /DMyAppVersion=0.2.99 installer.iss
           if ($LASTEXITCODE) { throw 'iscc failed' }
           Copy-Item dist\ACR-Daily-Setup.exe "$env:RUNNER_TEMP\setup-0.2.99.exe"; cd ..
-          powershell -ExecutionPolicy Bypass -File tools\updatetest\run.ps1 -Old "$env:RUNNER_TEMP\setup-0.2.33.exe" -New "$env:RUNNER_TEMP\setup-0.2.99.exe" -Shots "$PWD\shots" -Report 2>&1 | Tee-Object shots\result.txt
+          powershell -ExecutionPolicy Bypass -File tools\updatetest\run.ps1 -Old "$env:RUNNER_TEMP\setup-0.2.33.exe" -New "$env:RUNNER_TEMP\setup-0.2.99.exe" -Shots "$PWD\shots" 2>&1 | Tee-Object shots\result.txt
+          if ($LASTEXITCODE) { throw 'an update left no ACR Daily open' }
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -10,6 +10,10 @@ The website's download is a zip holding `ACR-Daily-Setup.exe` and a README. The 
 rights, no UAC prompt. It adds a Start menu entry, a desktop shortcut if the player ticks it, and an uninstaller in
 Windows' Apps list. Installed apps update by running the next version's installer silently.
 
+An update puts the old version aside (`_internal.old`), and deletes it only once the new one is in. It waits up to 30 seconds for files in
+use. If the update can't go in, the old version comes back and opens again with a message, and the installer's log is kept as
+`%APPDATA%\ACR Daily\logs\update.log`. `.github/workflows/updatetest.yml` tries all of this on a real Windows whenever `installer.iss` changes.
+
 ## Why it's built this way
 
 - **No self-extracting one-file exe.** PyInstaller's `--onefile` unpacks a Python runtime into `%TEMP%` at every start,

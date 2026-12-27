@@ -22,7 +22,7 @@ function Case($name, [scriptblock]$before, [scriptblock]$during, [bool]$quits = 
     $s = Start-Process $New "/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /CLOSEAPPLICATIONS /UPDATE=1 `"/DIR=$app`" `"/LOG=$log`"" -PassThru
     if ($quits -and $was) { Start-Sleep -Milliseconds 700; $was | Stop-Process -Force -ErrorAction SilentlyContinue }   # (the app quits by itself then)
     & $during $held
-    $done = $s.WaitForExit(150000); Start-Sleep 12
+    $done = $s.WaitForExit(75000); Start-Sleep 12
     if ($held) { $held | ForEach-Object { $_.Close() } }
     $r = Apps; $ok = $r.Count -gt 0 -and $r[0].Id -ne $was.Id
     "after: installer done $done, code $($s.ExitCode), version $(Ver), $(Files) files, $($r.Count) running -> $(if ($ok) { 'OPEN' } else { 'NOT OPEN' })"
@@ -38,9 +38,8 @@ Case 'plain' { $null } { }
 Case 'a file in use for 8 s' $lock { param($h) Start-Sleep 8; $h | ForEach-Object { $_.Close() } }
 Case 'a file in use all along' $lock { }
 Case 'the old app does not quit' { $null } { } $false
-# (a file that comes to be in use only once the new version is being written)
-Case 'a new file in use' { $null } { $until = (Get-Date).AddSeconds(60); $p = "$app\_internal\base_library.zip"; while ((Get-Date) -lt $until -and -not (Test-Path "$app\_internal.old")) { Start-Sleep -Milliseconds 20 }
-    while ((Get-Date) -lt $until) { try { $x = [IO.File]::Open($p, 'Open', 'Read', 'None'); Start-Sleep 15; $x.Close(); break } catch { Start-Sleep -Milliseconds 5 } } }
+# (its exe in use: found only as the new one is written, the old version put aside by then and brought back)
+Case 'the exe in use' { ,@([IO.File]::Open($exe, 'Open', 'Read', 'Read')) } { }
 "", "$bad of 5 left without ACR Daily open"
 if (Test-Path "$env:APPDATA\ACR Daily\logs") { Get-ChildItem "$env:APPDATA\ACR Daily\logs"; Get-Content "$env:APPDATA\ACR Daily\logs\crash.txt" -Tail 30 -ErrorAction SilentlyContinue }
 if ($bad -and -not $Report) { exit 1 }
