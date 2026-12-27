@@ -5130,4 +5130,7 @@ export default {
  "this event has no shakedown": "该赛事没有试车赛段",
  "a live rally's shakedown can't be skipped": "实时拉力赛的试车赛段不能跳过",
  "start the shakedown first: your team pays the entry then. You can retire on it": "请先开始试车赛段：你的车队届时支付报名费。你可以在其中退赛",
+  "A clear view of the results in ranked rallies": "排位拉力赛的成绩画面不再被遮挡",
+  "Ranked and World Rally Series: our big BREAK board no longer covers NEXT STAGE and the times on the game's results screen.": "排位拉力赛和 World Rally Series：我们的大休息面板不再遮挡游戏成绩画面上的 NEXT STAGE 和时间。",
+  "On the results screen, the countdown to your next stage is now on a small board in the bottom right corner.": "在成绩画面上，距离下一赛段的倒计时现在显示在右下角的小面板里。",
 };

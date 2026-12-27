@@ -5130,4 +5130,7 @@ export default {
  "this event has no shakedown": "ennek az eseménynek nincs shakedownja",
  "a live rally's shakedown can't be skipped": "élő rali shakedownja nem hagyható ki",
  "start the shakedown first: your team pays the entry then. You can retire on it": "előbb indítsd el a shakedownt: a csapatod akkor fizeti a nevezést. Feladhatod közben",
+  "A clear view of the results in ranked rallies": "Jól látható eredmények a rangsorolt ralikon",
+  "Ranked and World Rally Series: our big BREAK board no longer covers NEXT STAGE and the times on the game's results screen.": "Rangsorolt ralik és World Rally Series: a nagy szünettáblánk már nem takarja el a NEXT STAGE gombot és az időket a játék eredményképernyőjén.",
+  "On the results screen, the countdown to your next stage is now on a small board in the bottom right corner.": "Az eredményképernyőn a következő szakaszodig hátralévő idő most egy kis táblán van a jobb alsó sarokban.",
 };

@@ -75,6 +75,13 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.2.34', date: '2026-12-27', title: N_("A clear view of the results in ranked rallies"), photo: 'alsace',
+    changes: [
+      FIX(N_("Ranked and World Rally Series: our big BREAK board no longer covers NEXT STAGE and the times on the game's results screen.")),
+      BETTER(N_("On the results screen, the countdown to your next stage is now on a small board in the bottom right corner.")),
+    ],
+  },
+  {
     version: '0.2.33', date: '2026-12-26', title: N_("Share your own mods, and race on them online"), photo: 'community',
     changes: [
       NEW(N_("MODS on the website: send in your own stage or car and drive each stage clean once. Once it is checked, everyone has it in DOWNLOADS.")),

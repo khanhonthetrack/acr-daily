@@ -5130,4 +5130,7 @@ export default {
  "this event has no shakedown": "このイベントにシェイクダウンはありません",
  "a live rally's shakedown can't be skipped": "ライブラリーのシェイクダウンはスキップできません",
  "start the shakedown first: your team pays the entry then. You can retire on it": "先にシェイクダウンをスタートしてください。そのときチームがエントリー料を払います。途中でリタイアできます",
+  "A clear view of the results in ranked rallies": "ランクラリーのリザルトが見やすくなりました",
+  "Ranked and World Rally Series: our big BREAK board no longer covers NEXT STAGE and the times on the game's results screen.": "ランクラリーとWorld Rally Series：ゲームのリザルト画面で、大きな休憩ボードがNEXT STAGEやタイムを隠さなくなりました。",
+  "On the results screen, the countdown to your next stage is now on a small board in the bottom right corner.": "リザルト画面では、次のステージまでのカウントダウンが右下の小さなボードに表示されます。",
 };

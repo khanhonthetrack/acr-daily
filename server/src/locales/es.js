@@ -5166,4 +5166,7 @@ export default {
  "this event has no shakedown": "este evento no tiene shakedown",
  "a live rally's shakedown can't be skipped": "el shakedown de un rally en directo no se puede saltar",
  "start the shakedown first: your team pays the entry then. You can retire on it": "empieza primero el shakedown: tu equipo paga entonces la inscripción. Puedes abandonar en él",
+  "A clear view of the results in ranked rallies": "Los resultados, a la vista en los rallies clasificatorios",
+  "Ranked and World Rally Series: our big BREAK board no longer covers NEXT STAGE and the times on the game's results screen.": "Clasificatorias y World Rally Series: nuestro panel grande de la pausa ya no tapa NEXT STAGE ni los tiempos en la pantalla de resultados del juego.",
+  "On the results screen, the countdown to your next stage is now on a small board in the bottom right corner.": "En la pantalla de resultados, la cuenta atrás para tu próximo tramo está ahora en un panel pequeño abajo a la derecha.",
 };

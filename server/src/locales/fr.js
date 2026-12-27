@@ -5166,4 +5166,7 @@ export default {
  "this event has no shakedown": "cette épreuve n'a pas de shakedown",
  "a live rally's shakedown can't be skipped": "le shakedown d'un rallye en direct ne peut pas être passé",
  "start the shakedown first: your team pays the entry then. You can retire on it": "commence d'abord le shakedown : ton équipe paie alors l'engagement. Tu peux y abandonner",
+  "A clear view of the results in ranked rallies": "Les résultats bien visibles dans les rallyes classés",
+  "Ranked and World Rally Series: our big BREAK board no longer covers NEXT STAGE and the times on the game's results screen.": "Rallyes classés et World Rally Series : notre grand panneau de pause ne cache plus NEXT STAGE ni les temps sur l'écran des résultats du jeu.",
+  "On the results screen, the countdown to your next stage is now on a small board in the bottom right corner.": "Sur l'écran des résultats, le compte à rebours avant ta prochaine spéciale est maintenant sur un petit panneau en bas à droite.",
 };
