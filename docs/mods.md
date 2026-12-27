@@ -141,7 +141,9 @@ A mod's stages and its car go into the pool as it's published. The pool is for t
 **Nothing the site draws or schedules by itself uses it**: not the dailies, the week's own time trial, ranked, CAREER, the official
 championships, or a cup's drawn rounds (`siteCatalog` in `leagues.js`, `rallyPool`, and refusals in the admin's own tools).
 
-- A car's class comes from the form, its id in the game and the name it reports from its sender's run. The admin can take a car out
+- **Every community car is in one class, Community** (`MOD_CLASS` in `modset.js`): a mod is as fast as its maker made it, so none is put with
+  the game's own cars. In a championship with class standings, a round in one counts in the overall table only.
+- A car's id in the game and the name it reports come from its sender's run. The admin can take a car out
   of the pool and put it back (*Take it out of the pool* on the Mods tab, or `--events off` / `on`), and it stays out through new
   versions. `mod 12 publish --events off` publishes one without the pool. A stage is out when its mod is hidden.
 - **DRIVE** on an event or a time trial with a mod the driver doesn't have offers to install it first.

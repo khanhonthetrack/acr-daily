@@ -1549,7 +1549,7 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     else{var cs=el('select');bField(b,S.carMode==='car'?${tq('Car')}:${tq('Class')},cs,S.carMode==='car'?'':${tq('Each driver picks any car from this class.')});
       if(S.carMode==='car'){CAT.cars.forEach(function(c){opt(cs,c.name,c.name+' · '+c.cls,S.car)});
         // (the drivers' cars in the pool, src/mods.js: every driver installs it first)
-        (CAT.modCars||[]).forEach(function(c){opt(cs,c.name,c.name+' · '+c.cls+' · '+(c.members?${tq('supporters only')}:${tq('mod')}),S.car)});cs.onchange=function(){S.car=this.value;summary()}}
+        (CAT.modCars||[]).forEach(function(c){opt(cs,c.name,c.name+' · '+c.cls+(c.members?' · '+${tq('supporters only')}:''),S.car)});cs.onchange=function(){S.car=this.value;summary()}}
       else{CAT.classes.forEach(function(k){opt(cs,k.cls,k.cls+' ('+k.group+'): '+carsOf(k.cls),S.carClass)});cs.onchange=function(){S.carClass=this.value}}}
   }
   function carsCheck(){if(S.carMode==='classes'&&!S.carClasses.length||S.carMode==='cars'&&!S.cars.length||S.carMode==='car'&&!S.car)return ${tq('Choose at least one car or class.')}}

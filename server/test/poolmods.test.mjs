@@ -9,7 +9,7 @@ import { readFileSync } from 'node:fs';
 import { deflateRawSync } from 'node:zlib';
 import { crc32, unzip } from '../src/xlsx.js';
 import worker from '../src/index.js';
-import { classOf, LAUNCHER, libraryRow, ownItem, packageIds, poolId, poolRows, stageName, syncLibrary as syncOnce, THEIRS } from '../src/poolmods.js';
+import { LAUNCHER, libraryRow, ownItem, packageIds, poolId, poolRows, stageName, syncLibrary as syncOnce, THEIRS } from '../src/poolmods.js';
 import { bytesOfUrl, zipEntries, zipFile } from '../src/zipremote.js';
 import { checkMod, modsChanged } from '../src/mods.js';
 import { clearMods, modCar, modOfStage, MODS_APP } from '../src/modset.js';
@@ -108,16 +108,13 @@ test('what an entry of the library says', () => {
   const s = libraryRow(STAGE);
   assert.deepEqual([s.ref, s.kind, s.title, s.location, s.surface, s.author, s.access], ['finland-hill', 'track', 'Hill', 'Finland', 'Gravel', 'ACR Launcher', null], 'free for anyone: its maker is ACR Launcher');
   const c = libraryRow(CAR);
-  assert.deepEqual([c.kind, c.title, c.author, c.cls, c.location], ['car', 'Talbot Lotus', 'Ann', 'H1', null]);
+  assert.deepEqual([c.kind, c.title, c.author, c.location], ['car', 'Talbot Lotus', 'Ann', null]);
   assert.equal(libraryRow(LIVERY), null);
   for (const bad of [null, {}, { ...STAGE, id: '../x' }, { ...STAGE, name: '' }]) assert.equal(libraryRow(bad), null);
   // for supporters only: a field that says so, or a supporters' page and no file
   for (const o of [{ access: 'members' }, { tier: 'Patreon' }, { members: true }, { download: null }]) assert.equal(libraryRow({ ...STAGE, ...o }).access, 'members', JSON.stringify(o));
   assert.equal(libraryRow({ ...CAR, download: null }).access, null, 'no file and an ordinary page: not known to be');
   assert.equal(libraryRow({ ...STAGE, author_url: 'javascript:alert(1)' }).author_url, null);
-  assert.deepEqual([classOf('Ford Focus WRC 2001'), classOf('Citroen C4 WRC 2007'), classOf('Audi Quattro S1 E2, Group B'), classOf('MG Metro 6R4 four-wheel drive Group B'), classOf('Lancia 037 Group B rear-wheel drive'), classOf('Skoda Fabia R5'), classOf('A van')],
-    ['WR EVO1', 'WR EVO2', 'B1', 'B1', 'B2', 'Rally2/R5', null]);
-  for (const w of ['x wrc', 'x wrc 2010', 'group b', 'rear wheel group b', 'r5', 'rally4', 'kit car', 'group a 1990', 'group a 1997', 'group 4']) assert.ok(CARS.some((x) => x.cls === classOf(w)), w);
   assert.deepEqual(['RallyMikolajkiFullForward', 'RallyMikolajkiCut1Reverse', 'WelesHafren_SouthFullReverse', 'hill'].map(stageName), ['Mikolajki', 'Mikolajki 1 Reverse', 'Weles Hafren South Reverse', 'hill']);
   // the very file the catalogue has already: Albert Palahi's Costa Brava, by its checksum or its containers
   const own = COMMUNITY.flatMap((x) => x.items).find((it) => it.id === 'palahi-tossa-full');
@@ -283,7 +280,7 @@ test('a car of it: in the pool once a run has said its name', async () => {
   assert.equal((await call('/api/pool/run', { me: 6, body })).status, 403, 'banned');
   assert.equal((await call('/api/pool/run', { me: 1, body: { ...body, clockMs: 1000 } })).status, 422, 'no such run');
   assert.deepEqual((await call('/api/pool/run', { me: 1, body })).data, { added: true, car: { name: 'Talbot Lotus Gr.4', listed: true } });
-  assert.deepEqual((await events()).modCars, [{ name: 'Talbot Lotus', id: 'TalbotLotus', cls: 'H1', group: 'Mods', requires: poolId('talbot-lotus'), minApp: MODS_APP }]);
+  assert.deepEqual((await events()).modCars, [{ name: 'Talbot Lotus', id: 'TalbotLotus', cls: 'Community', group: 'Mods', requires: poolId('talbot-lotus'), minApp: MODS_APP }]);
   assert.equal(modCar('Talbot Lotus').telemetry, 'Talbot Lotus Gr.4');
   assert.equal((await items())[0].asks, undefined, 'no app sends it again');
   assert.deepEqual((await call('/api/pool/run', { me: 2, body })).data, { added: false }, 'known now');
@@ -324,7 +321,7 @@ test('a stage only drivers have: in the pool with its first clean run, unless th
   assert.equal((await call('/api/pool/run', { me: 2, body: body({ stageId: 'LoneFullForward', track: 'Lone', pak: 'Lone_P', points: road(7) }) })).data.added, false, 'and stays hidden');
 });
 
-test('what the admin sets stays when the library is read again, until it is given back; a car with no class waits for one', async () => {
+test('what the admin sets stays when the library is read again, until it is given back; every car is in the one class', async () => {
   const { env, call, events } = setup(), van = { ...CAR, name: 'Talbot Van', description: 'A van.' }, get = () => web(library(STAGE, van));
   await syncLibrary(env, 1000, { get: get() });
   const set = (ref, body) => call(`/api/admin/poolmods/${ref}`, { admin: true, body });
@@ -332,14 +329,12 @@ test('what the admin sets stays when the library is read again, until it is give
   assert.deepEqual((await syncLibrary(env, 2000, { get: get() })).changed, []);
   const row = async (kind) => (await poolRows(env)).find((r) => r.kind === kind);
   let s = await row('track'), c = await row('car');
-  assert.deepEqual([s.title, s.location, s.held, c.car.cls], ['Harju', 'Jyvaskyla', ['title', 'location'], null]);
+  assert.deepEqual([s.title, s.location, s.held, c.car.telemetry], ['Harju', 'Jyvaskyla', ['title', 'location'], null]);
   await call('/api/pool/run', { me: 1, body: run({ stageId: 'WelesS4HafrenSouthFullForward', car: 'Talbot Van Gr', carId: 'TalbotLotus', carPak: 'Talbot_P' }) });
-  assert.deepEqual((await events()).modCars, [], 'no class: in no event');
-  assert.equal((await set('talbot-lotus', { action: 'set', car: { cls: 'Spaceship' } })).status, 400);
-  await set('talbot-lotus', { action: 'set', car: { cls: 'H1' } });
-  assert.deepEqual((await events()).modCars.map((x) => [x.name, x.cls]), [['Talbot Van', 'H1']]);
+  assert.deepEqual((await events()).modCars.map((x) => [x.name, x.cls]), [['Talbot Van', 'Community']], 'nothing to wait for');
+  await set('talbot-lotus', { action: 'set', car: { cls: 'WR EVO1' } });      // (none of the game's own, whoever asks)
   await syncLibrary(env, 3000, { get: get() });
-  assert.equal((await row('car')).car.cls, 'H1');
+  assert.deepEqual((await events()).modCars.map((x) => x.cls), ['Community']);
   await set('finland-hill', { action: 'free' });
   await syncLibrary(env, 4000, { get: get() });
   s = await row('track');
@@ -492,7 +487,7 @@ test('found in drivers\' games first, then in the library: one mod, its events g
   const { env, call, items, events } = setup();
   const found = (o) => call('/api/pool/run', { me: 1, body: run({ stageId: 'WelesS4HafrenSouthFullForward', car: 'Talbot Lotus Gr.4', carId: 'TalbotLotus', carPak: 'MyTalbot_P', ...o }) });
   await found();
-  await call('/api/admin/poolmods/x-mytalbot', { admin: true, body: { action: 'list', title: 'Sunbeam', car: { cls: 'H1' } } });
+  await call('/api/admin/poolmods/x-mytalbot', { admin: true, body: { action: 'list', title: 'Sunbeam' } });
   await call('/api/pool/run', { me: 1, body: run({ track: 'Finland Hill', stageId: 'RallyHillFullForward', pak: 'HillEarly_P', ids: ['RallyHillFullForward'] }) });
   await call('/api/admin/poolmods/x-hillearly', { admin: true, body: { action: 'list', access: 'members' } });
   assert.deepEqual([(await events()).modCars.map((c) => c.name), (await items()).length], [['Sunbeam'], 2]);

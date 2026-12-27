@@ -82,9 +82,6 @@ path.r0{stroke:#000;stroke-opacity:.6;stroke-width:5}path.r1{stroke:#fff;stroke-
 .sat path.r0{stroke-width:9}.sat path.r1{stroke-width:4}
 .sat{display:block;background:#060607}.sat img{width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.72)}
 .rdn{margin-top:5px;width:112px;font:600 12px/1.25 Barlow,sans-serif;color:var(--fg2);overflow-wrap:anywhere}
-.door{width:112px;height:112px;background:#F4F4F5;color:#0A0A0B;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;border:5px solid #F4F4F5;outline:1px solid var(--line2);box-shadow:inset 0 0 0 2px #0A0A0B}
-.door b{font:800 32px/.9 'Barlow Condensed',sans-serif;text-align:center;overflow-wrap:anywhere;padding:0 6px}.door b.l{font-size:22px}
-.door span{font:700 11px/1 'Barlow Condensed',sans-serif;letter-spacing:.16em;text-transform:uppercase}
 .sgs{display:flex;flex-wrap:wrap;gap:5px;padding:12px 16px 0}
 .sgs button{position:relative;width:38px;height:38px;padding:0;color:var(--fg3);font:600 13px/1 Barlow,sans-serif;background:#060607;border:1px solid var(--line);cursor:pointer}
 .sgs button svg{position:absolute;inset:0;width:100%;height:100%}.sgs path.r0{display:none}.sgs path.r1{stroke-width:1.4;stroke:var(--fg3);fill:none;vector-effect:non-scaling-stroke}
@@ -208,7 +205,6 @@ export const cardJs = () => `
     add(nm,el('h3',null,l.title||${tq('Its name')}),l.location?el('div',null,l.location):null);add(pic,tg,nm);c.appendChild(pic);
 
     var bd=el('div','bd'),left=el('div'),right=el('div');
-    if(l.kind==='car'&&l.car&&l.car.cls){var dr=el('div','door');add(dr,el('span',null,${tq('Class')}),el('b',l.car.cls.length>4?'l':null,l.car.cls));left.appendChild(dr)}
     var show=function(s){left.innerHTML='';if(!s||!s.line)return;var r=roadOf(s,100,100,14,'224,224'),box=el(s.track&&r.img?'a':'div','rd');
       if(s.track&&r.img){box.href='/lab/map?stage='+encodeURIComponent(s.track);box.title=${tq('The stage on satellite imagery')};box.setAttribute('aria-label',box.title+': '+s.name)}
       add(box,r.img,r.svg);left.appendChild(box);if(many)left.appendChild(el('div','rdn',s.name+(s.lengthM?' · '+km(s.lengthM):'')))};

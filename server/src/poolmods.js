@@ -12,8 +12,7 @@
 //                package's own index, a few hundred KB of it (packageIds).
 //   found        anything else drivers have in their game: put in by hand, or their maker's supporters' only. The app tells the
 //                site of a clean run on a stage nobody has listed (poolRun), and that run puts it in the pool (the user, 26 Dec
-//                2026: no waiting for more drivers); the admin can hide it. A car waits for the admin: its class can't be read
-//                from a run.
+//                2026: no waiting for more drivers); the admin can hide it. A car waits for the admin's word.
 //
 // Each stage is drivable online once it has a route: the first clean run on it, whoever's (src/index.js contributeRoute, as for
 // the game's own new stages; one read from the files shows on its card, but its name there is a guess, so no event has it before
@@ -32,13 +31,13 @@
 //   GET  /api/admin/poolmods          every row, with how many drivers have driven it
 //   POST /api/admin/poolmods/sync     the library read now
 //   POST /api/admin/poolmods/:ref     {action: list|hide|set|free, title, author, author_url, location, surface, access, stages:
-//                                     [{stageId, name}], car: {cls, telemetry}} (free: the sync's again)
+//                                     [{stageId, name}], car: {telemetry}} (free: the sync's again)
 
 import { CARS, carByName } from './cars.js';
 import { COMMUNITY, POOL_WORDS } from './community.js';
 import { text } from './leagues.js';
 import { modsChanged, OWN_STAGES, placeOf, sameRoad, SURFACES } from './mods.js';
-import { liveMods, modCar, modOfStage, MODS_APP, stageLike } from './modset.js';
+import { liveMods, MOD_CLASS, modCar, modOfStage, MODS_APP, stageLike } from './modset.js';
 import { routeInfo } from './validate.js';
 import { badWord } from './wordfilter.js';
 import { learn, learned, packedFiles } from './modprints.js';
@@ -80,8 +79,8 @@ export async function poolRows(env) {
 
 // ------------------------------------------------------------------ as the catalogue and the events have them (src/modset.js)
 
-/** A car events can have: its id, its name in a run and its class are known. */
-const ready = (car) => !!(car && car.id && car.telemetry && car.cls);
+/** A car events can have: its id and its name in a run are known. */
+const ready = (car) => !!(car && car.id && car.telemetry);
 /** The row, its car named for events the first time it can be in one. That name stays for good, whatever its card says later (events
  *  know their car by it), and is no other car's: not one of the game's own, not another mod's. */
 function carNamed(r, rows) {
@@ -104,10 +103,10 @@ export function poolItem(r) {
     install: 'launcher', library: lib, ...(r.access === 'members' ? { members: true } : {}), version: r.version || null,
     page: lib ? LAUNCHER.get : r.author_url || null, support: r.author_url ? { name: r.author, url: r.author_url } : null, paks,
     // (a car is found in the game by its id, whatever its file is called there: another version, another folder)
-    ...(r.kind === 'car' ? { cls: (car && car.cls) || null, ...(car && car.id ? { carId: car.id } : {}), carFiles: paks.flatMap((p) => ['pak', 'ucas', 'utoc'].map((x) => `${p}.${x}`)),
+    ...(r.kind === 'car' ? { cls: MOD_CLASS, ...(car && car.id ? { carId: car.id } : {}), carFiles: paks.flatMap((p) => ['pak', 'ucas', 'utoc'].map((x) => `${p}.${x}`)),
       ...(car && car.telemetry ? {} : { asks: true }) } : {}),                          // (its name in a run isn't known yet: the app sends one)
     mod: { live: r.status === 'listed', ...(r.roads ? { roads: r.roads } : {}), place: r.kind === 'track' ? placeOf(r.location || place(r.title)) : null,
-      car: r.kind === 'car' && ready(car) && car.name ? { name: car.name, id: car.id, cls: car.cls, telemetry: car.telemetry, group: 'Mods',
+      car: r.kind === 'car' && ready(car) && car.name ? { name: car.name, id: car.id, cls: MOD_CLASS, telemetry: car.telemetry, group: 'Mods',
         aliases: [], requires: id, minApp: MODS_APP, events: r.status === 'listed', ...(r.access === 'members' ? { members: true } : {}) } : null },
   };
 }
@@ -133,18 +132,6 @@ export function poolItems(rows, others = []) {
 
 // ------------------------------------------------------------------ ACR Launcher's library
 
-/** The class of the game's a car of the library is in, from its name and what is said of it, or null (the admin's to say). */
-export function classOf(words) {
-  const s = low(words), year = +(/\b(19[5-9]\d|20[0-4]\d)\b/.exec(s) || [])[1] || 0;
-  if (/rally ?4\b/.test(s)) return 'Rally4';
-  if (/rally ?2\b|\br5\b/.test(s)) return 'Rally2/R5';
-  if (/\bwrc\b|world rally car/.test(s)) return year && year < 1997 ? null : year > 2003 ? 'WR EVO2' : 'WR EVO1';
-  if (/group ?b\b|\bgr\.? ?b\b/.test(s)) return /rear[- ]wheel/.test(s) ? 'B2' : 'B1';
-  if (/kit ?car|\bmaxi\b/.test(s)) return 'K11';
-  if (/group ?a\b|\bgr\.? ?a\b/.test(s)) return year > 1993 ? 'A8 EVO3' : 'A8 EVO2';
-  if (/group ?4\b|\bgr\.? ?4\b/.test(s)) return 'H1';
-  return null;
-}
 const surfaceOf = (words) => {
   const is = [['Gravel', /gravel|dirt/], ['Tarmac', /tarmac|asphalt/], ['Snow', /\bsnow|\bice\b/]].filter(([, re]) => re.test(low(words))).map(([s]) => s);
   return is.length > 1 ? 'Mixed' : is[0] || null;
@@ -170,7 +157,7 @@ export function libraryRow(m) {
     author: !author || /^acr ?launcher/i.test(author) ? LAUNCHER.name : author, author_url: https(m.author_url), version: text(m.version, 40) || null,
     sha256: /^[0-9a-f]{64}$/.test(sha) ? sha : null, location: kind === 'track' ? place(cut > 0 ? whole.slice(0, cut) : whole) || null : null,
     surface: kind === 'track' ? surfaceOf(said) : null, paks: (Array.isArray(m.paks) ? m.paks : []).map(String).filter((p) => PAK_RE.test(p)).slice(0, 20),
-    cls: kind === 'car' ? classOf(said) : null, access: membersOnly(m),
+    access: membersOnly(m),
     image: THEIRS.shown ? pictureOf(m.image) : null, about: THEIRS.shown && !badWord(text(m.description, 300)) ? text(m.description, 300) || null : null, url: https(d.url), size: Math.round(+d.size) || 0 };
 }
 
@@ -213,12 +200,11 @@ const named = (ids, had) => ids.map((id) => stageLike(had, id) || { stageId: id,
 /** An entry of the library (libraryRow) put on the row it has (or null) -> the row as it should be: what the admin set stays, and what a
  *  package's index said. ids: that, read just now. */
 function merged(x, old, now, ids = null) {
-  const { url, size, cls, ...m } = x, held = old ? old.held : [], r = { ...(old || { stages: [], car: null, held: [], looked: null, created: now }), ...m };
+  const { url, size, ...m } = x, held = old ? old.held : [], r = { ...(old || { stages: [], car: null, held: [], looked: null, created: now }), ...m };
   for (const k of held) if (k !== 'car' && k !== 'stages') r[k] = old[k];
   // (a place or a surface it says no more of: what was known stays)
   if (old) for (const k of ['surface', 'location']) if (!r[k]) r[k] = old[k];
-  if (x.kind === 'car' && !r.car) r.car = { id: null, telemetry: null, cls: null };
-  if (x.kind === 'car' && !r.car.cls) r.car = { ...r.car, cls };
+  if (x.kind === 'car' && !r.car) r.car = { id: null, telemetry: null };
   r.status = old && old.status === 'hidden' ? 'hidden' : 'listed';
   // (another version of a stage: its road may be another one now, so drivers' runs are asked for again: newRoad)
   if (x.kind === 'track' && old && old.sha256 && x.sha256 && old.sha256 !== x.sha256) r.roads = { since: now, done: [] };
@@ -226,7 +212,7 @@ function merged(x, old, now, ids = null) {
     if (x.kind === 'track' && ids.stages.length) r.stages = named(ids.stages.filter((id) => !OWN_STAGES.has(low(id))), r.stages);
     const id = ids.cars.find((c) => !CARS.some((o) => low(o.id) === low(c)));
     // (another id: another car, its name in the telemetry to be learned again)
-    if (x.kind === 'car' && id) r.car = low(id) === low(r.car.id) ? { ...r.car, id } : { id, telemetry: null, cls: r.car.cls };
+    if (x.kind === 'car' && id) r.car = low(id) === low(r.car.id) ? { ...r.car, id } : { id, telemetry: null };
     r.looked = x.sha256;
   }
   return r;
@@ -237,7 +223,7 @@ function foundBefore(r, had) {
   const f = had.find((o) => o.source === 'found' && o.status !== 'gone' && o.kind === r.kind &&
     (r.kind === 'car' ? !!(r.car.id && o.car && low(o.car.id) === low(r.car.id)) : o.stages.length > 0 && o.stages.every((s) => stageLike(r.stages, s.stageId))));
   if (!f) return [r, null];
-  const car = r.kind === 'car' && !r.car.telemetry && f.car.telemetry ? { ...r.car, telemetry: f.car.telemetry, cls: f.car.cls || r.car.cls, ...(f.car.name ? { name: f.car.name } : {}) } : r.car;
+  const car = r.kind === 'car' && !r.car.telemetry && f.car.telemetry ? { ...r.car, telemetry: f.car.telemetry, ...(f.car.name ? { name: f.car.name } : {}) } : r.car;
   return [{ ...r, car, status: f.status === 'hidden' ? 'hidden' : r.status }, { ...f, status: 'gone' }];
 }
 
@@ -442,9 +428,11 @@ async function carRun(env, me, now, b, rows) {
     WHERE r.key = ? AND r.name = ? AND COALESCE(p.banned, 0) = 0`).bind(`car:${low(id)}`, name).first();
   const row = of || { ref: freeRef(rows, slug(pak)), source: 'found', kind: 'car', title: titleOf(id), author: 'its maker', location: null, surface: null, paks: [], stages: [], car: null, held: [], status: 'waiting', created: now };
   if ((carByName(name) && n < 2) || badWord(row.title)) return { name, listed: false };
-  const car = { cls: null, ...(row.car || {}), id, telemetry: name };
-  await putStmt(env, carNamed({ ...row, paks: withPak(row, pak), car, updated: now }, rows)).run();
-  return { name, listed: row.status === 'listed' && !!car.cls };
+  const car = { ...(row.car || {}), id, telemetry: name };
+  // (named for events once it is listed: until then the admin may still put its name right)
+  const to = { ...row, paks: withPak(row, pak), car, updated: now };
+  await putStmt(env, row.status === 'listed' ? carNamed(to, rows) : to).run();
+  return { name, listed: row.status === 'listed' };
 }
 
 // ------------------------------------------------------------------ the admin's
@@ -454,7 +442,7 @@ export async function poolAdmin(req, env, path, now, { json, err }, opts = {}) {
     const [rows, runs] = [await poolRows(env), (await env.DB.prepare('SELECT key, pak, id, name, COUNT(*) AS drivers FROM pool_runs GROUP BY key, name').all()).results];
     const ids = rows.flatMap((r) => r.stages.map((s) => s.stageId));
     const routes = (await env.DB.prepare('SELECT stage_id, track, length, contributed_by FROM routes WHERE lower(stage_id) IN (SELECT lower(value) FROM json_each(?))').bind(JSON.stringify(ids)).all()).results;
-    return json({ library: await libraryState(env), launcher: await launcherState(env), classes: [...new Set(CARS.map((c) => c.cls))], mods: rows.map((r) => ({ ...r, item: poolId(r.ref),
+    return json({ library: await libraryState(env), launcher: await launcherState(env), mods: rows.map((r) => ({ ...r, item: poolId(r.ref),
       stages: r.stages.map((s) => { const x = routes.find((y) => low(y.stage_id) === low(s.stageId)); return { ...s, ...(x ? { track: x.track, lengthM: Math.round(x.length), driven: x.contributed_by !== 'game-files' } : {}) }; }),
       runs: runs.filter((x) => r.paks.some((p) => low(p) === low(x.pak))).map((x) => ({ id: x.id, name: x.name, drivers: x.drivers })) })) });
   }
@@ -476,8 +464,7 @@ export async function poolAdmin(req, env, path, now, { json, err }, opts = {}) {
     r.stages = r.stages.map((s) => { const to = b.stages.find((x) => x && low(x.stageId) === low(s.stageId)), n = to && text(to.name, 60); return n ? { ...s, name: n } : s; });
   }
   if (b.car && r.kind === 'car') {
-    const c = { id: null, telemetry: null, cls: null, ...(r.car || {}) };
-    if (b.car.cls !== undefined) { if (!CARS.some((x) => x.cls === b.car.cls)) return err("status: the car's class: one of the game's"); c.cls = b.car.cls; }
+    const c = { id: null, telemetry: null, ...(r.car || {}) };
     if (b.car.telemetry !== undefined) c.telemetry = text(b.car.telemetry, 80) || null;
     r.car = c;
   }
@@ -485,7 +472,7 @@ export async function poolAdmin(req, env, path, now, { json, err }, opts = {}) {
   if (b.action === 'hide') r.status = 'hidden';
   if (b.action === 'list') {
     if (r.kind === 'track' && !r.stages.length) return err('status: it has no stages yet', 409);
-    if (r.kind === 'car' && !(r.car && r.car.id && r.car.cls)) return err("status: say the car's class first", 409);
+    if (r.kind === 'car' && !(r.car && r.car.id)) return err("status: its id in the game isn't known yet: a run in it says it", 409);
     r.status = 'listed';
   }
   const stmts = [putStmt(env, { ...(r.status === 'listed' ? carNamed(r, await poolRows(env)) : r), updated: now })];

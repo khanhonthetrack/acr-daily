@@ -8,7 +8,6 @@
 
 import { t, tq, tqp } from './i18n.js';
 import { shell } from './leaguepages.js';
-import { CARS } from './cars.js';
 import { GAME_BUILD, MOD, SURFACES } from './mods.js';
 import { earthJs } from './earth.js';
 import { modFileJs } from './modfile.js';
@@ -75,7 +74,7 @@ const CSS = `<style>${MODS_CSS}
 </style>`;
 
 export function modSendPage(env) {
-  const here = hosting(env), max = HOST.fileMax / 1e9, classes = [...new Set(CARS.map((c) => c.cls))];
+  const here = hosting(env), max = HOST.fileMax / 1e9;
   const opt = (s) => ` <i>(${s})</i>`;
   return shell(t('Share your mod') + ' · ACR Daily', `${CSS}<div class="mds wz">
   <a class="bk" href="/mods">‹ ${t('All mods')}</a>
@@ -112,8 +111,7 @@ export function modSendPage(env) {
         <label class="f"><span>${t('Version')}</span><input type="text" id="f-version" maxlength="40" placeholder="1.0"></label>
         <label class="f" id="by"><span>${t('Made by')}</span><input type="text" id="f-author" maxlength="${MOD.author[1]}"></label>
         <label class="f h" data-for="track"><span>${t('Country or region')}</span><input type="text" id="f-location" maxlength="${MOD.location[1]}"></label>
-        <label class="f h" data-for="track"><span>${t('Surface')}</span><select id="f-surface"><option value="">${t('Choose')}</option>${SURFACES.map((s) => `<option value="${s}">${t(s)}</option>`).join('')}</select></label>
-        <label class="f w3" data-for="car"><span>${t('Class')}</span><select id="f-carcls"><option value="">${t('Choose')}</option>${classes.map((c) => `<option>${c}</option>`).join('')}</select></label></div>
+        <label class="f h" data-for="track"><span>${t('Surface')}</span><select id="f-surface"><option value="">${t('Choose')}</option>${SURFACES.map((s) => `<option value="${s}">${t(s)}</option>`).join('')}</select></label></div>
       <label class="f"><span>${t('Description')}${opt(t('optional'))}</span><textarea id="f-desc" maxlength="${MOD.description}" placeholder="${t("What's it like to drive?")}"></textarea></label>
       <details id="f-more"><summary>${t('It only works with one version of the game')}</summary>
         <label class="f"><span>${t('Game build number')}${opt(t('optional'))}</span><input type="text" id="f-build" maxlength="12" inputmode="numeric" placeholder="${GAME_BUILD}"><small>${t("You find it on Steam, in the game's properties under Updates.")}</small></label></details></section>
@@ -172,7 +170,6 @@ export function modSendPage(env) {
     if(S==='get'){var l=val('link');if(!l&&!hosted())return err(${tq('Add your download link.')},$('f-link'));if(l&&!/^https:\\/\\/[^\\s.]+\\.[^\\s]+$/i.test(l))return err(${tq("That link doesn't look right. It should start with https://")},$('f-link'))}
     if(S==='about'){if(!between(val('title'),2,${MOD.title[1]}))return err(${tq('Give it a name.')},$('f-title'));if(!between(val('author'),2,${MOD.author[1]}))return err(${tq('Who made it?')},$('f-author'));
       if(kind()==='track'){if(!between(val('location'),2,${MOD.location[1]}))return err(${tq('Which country or region is it in?')},$('f-location'));if(!val('surface'))return err(${tq('Choose the surface.')},$('f-surface'))}
-      else if(!val('carcls'))return err(${tq('Choose the class.')},$('f-carcls'));
       if(!/^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$/.test(val('version')))return err(${tq('Add a version, like 1.0.')},$('f-version'))}
     if(S==='stages'){var bad=null;all('.sg',function(r){var i=r.querySelector('.id'),n=r.querySelector('.nm');if(bad)return;if(!i.value.trim()&&!n.value.trim())return;if(!i.value.trim())bad=[i,${tq('This stage needs its ID from the game.')}];else if(!between(n.value.trim(),2,${MOD.stageName[1]}))bad=[n,${tq('Give this stage a name.')}]});
       if(bad){if(bad[0].className.indexOf('id')>=0)ids(true);return err(bad[1],bad[0])}if(!stagesNow().length)return err(${tq('Add at least one stage.')})}
@@ -250,7 +247,7 @@ export function modSendPage(env) {
   // ---- the last look
   function look(){var k=kind(),old=F0.edit&&F0.edit.road||[],st=k==='track'?stagesNow():[];$('see').innerHTML='';
     $('see').appendChild(card({kind:k,title:val('title'),author:val('author'),version:val('version'),location:k==='track'?val('location'):'',surface:val('surface'),description:val('desc'),members:$('f-members').checked,
-      shot:F0.shot||(F0.edit&&F0.edit.shot)||'',car:{cls:val('carcls')},stages:st.map(function(s,i){return{name:s.name,line:old[i]&&old[i].line,earth:old[i]&&old[i].earth,lengthM:old[i]&&old[i].lengthM}})},true));
+      shot:F0.shot||(F0.edit&&F0.edit.shot)||'',stages:st.map(function(s,i){return{name:s.name,line:old[i]&&old[i].line,earth:old[i]&&old[i].earth,lengthM:old[i]&&old[i].lengthM}})},true));
     var box=$('rows');box.innerHTML='';function line(s,what,sub){var r=el('div','ln'),d=el('div'),b=el('button','btn ghost small',${tq('Edit')});b.type='button';b.setAttribute('aria-label',b.textContent+': '+NAMES[s]);b.onclick=function(){ONE=true;go(s)};add(d,what);if(sub)d.appendChild(el('small',null,sub));add(r,d,b);box.appendChild(r)}
     var f=F0.file||{name:'',size:0};line('file',f.name,size(f.size));line('get',hosted()?${tq('Uploaded here')}:$('f-members').checked?${tq('Supporters only')}:${tq('Your own link')},val('link'));
     line('about',val('title'),val('author')+' · '+val('version'));if(k==='track')line('stages',P(${tqp('{0} stage', '{0} stages')},st.length,st.length),st.slice(0,3).map(function(s){return s.name}).join(', ')+(st.length>3?'...':''));line('pic',${tq('Picture')})}
@@ -271,7 +268,7 @@ export function modSendPage(env) {
     // (here already, and still the same file: only its words change)
     var kept=hosted()&&ed&&!ed.lost&&ed.edit.upload&&ed.edit.sha256===F0.file.sha256?ed.edit.upload:null;
     if(hosted()&&!kept&&!F0.raw){ONE=true;go('file');err(${tq('Pick your file once more so we can upload it.')});return}
-    if(k==='track'){body.location=val('location');body.surface=val('surface');body.stages=stagesNow()}else body.car={cls:val('carcls')};
+    if(k==='track'){body.location=val('location');body.surface=val('surface');body.stages=stagesNow()}
     if(F0.shot)body.shot=F0.shot;err('');locked(true);
     (hosted()&&!kept?sendFile(body):Promise.resolve(kept)).then(function(up){body.upload=up;return api('/api/mods'+(ed?'/'+ed.id:''),body)}).then(function(j){remember('acr-mod-author',body.author);sent(j.drive,k)},function(e){locked(false);err(e.message)})}
   function sent(d,k){F0.up=false;F0.sent=true;$('wz').hidden=$('sub').hidden=true;$('done').hidden=false;var l=$('done-l');l.innerHTML='';
@@ -281,8 +278,8 @@ export function modSendPage(env) {
   window.addEventListener('beforeunload',function(e){if(F0.up||F0.raw&&!F0.sent){e.preventDefault();e.returnValue=''}});
 
   // ---- one of mine changed: what it says now, and the last look first
-  function edit(l){F0.edit=l;var e=l.edit,c=e.car||{};setKind(e.kind);setStages(e.stages||[]);ids(false);
-    [['title',e.title],['author',e.author],['version',e.version],['link',e.link],['location',e.location],['surface',e.surface],['desc',e.description],['build',e.build],['carcls',c.cls]].forEach(function(x){$('f-'+x[0]).value=x[1]||''});
+  function edit(l){F0.edit=l;var e=l.edit;setKind(e.kind);setStages(e.stages||[]);ids(false);
+    [['title',e.title],['author',e.author],['version',e.version],['link',e.link],['location',e.location],['surface',e.surface],['desc',e.description],['build',e.build]].forEach(function(x){$('f-'+x[0]).value=x[1]||''});
     if(e.build)$('f-more').open=true;if(HERE)setHost(e.upload?'here':'link');$('f-rights').checked=true;$('f-members').checked=e.access==='members';members();F0.file={name:e.file_name,size:e.file_size,sha256:e.sha256};gotFile(size(e.file_size));shotNow(l.shot);
     $('ttl').textContent=F(${tq('Edit {0}')},l.title);$('sub').textContent=l.status==='published'?${tq("What's online stays there until we've checked your changes. A new file needs a new version number, and you drive it again.")}:${tq('If you pick a new file, you drive it again before we check it.')};$('send-h').textContent=${tq('Change what you like')};
     FAR=9;ONE=!!l.lost;show(l.lost?'file':'send');if(l.lost)err(${tq("Your file isn't here any more. Pick it again to upload it.")})}

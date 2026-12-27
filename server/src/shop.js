@@ -6,6 +6,7 @@
 
 import { N_ } from './i18n.js';
 import { POOL_CARS, carByName } from './cars.js';
+import { itemOfStage } from './community.js';
 import { MENU_TIMES, stageParts, TIMES, WEATHER } from './conditions.js';
 import { clash, takeWhenStmts } from './credits.js';
 import { menuName } from './stages.js';
@@ -25,7 +26,7 @@ const dayOf = (ms) => new Date(ms).toISOString().slice(0, 10);
 async function dailyTracks(env) {
   const { results } = await env.DB.prepare(`SELECT DISTINCT p.track, r.stage_id FROM pool p JOIN routes r ON r.track = p.track
     WHERE p.enabled = 1 AND r.stage_id IS NOT NULL ORDER BY p.track`).all();
-  return results.map((r) => ({ track: r.track, rally: stageParts(r.track).rally, name: menuName(r.stage_id) || stageParts(r.track).stageName }));
+  return results.filter((r) => !itemOfStage(r.stage_id)).map((r) => ({ track: r.track, rally: stageParts(r.track).rally, name: menuName(r.stage_id) || stageParts(r.track).stageName }));
 }
 
 /** A day's other daily, picked already on the stage just set: that pick goes (when `cond` holds), so the cron picks it

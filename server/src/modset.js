@@ -59,6 +59,9 @@ export const modTrack = (track) => SET.tracks.get(track) || null;
 export const itemOfTrack = (track) => (SET.tracks.get(track) || {}).item || null;
 /** {track: [lat, lon, rotDeg, scale]} of the mods' stages their senders have placed on Earth (src/modmap.js, src/earth.js). */
 export const modEarths = () => Object.fromEntries([...SET.tracks].filter(([, x]) => x.earth).map(([track, x]) => [track, x.earth]));
+/** The one class of every community car, whoever's (the user, 27 Dec 2026: "What if we put all community cars in one class?"): a mod is as fast
+ *  as its maker made it, so none is put with the game's own cars. An event has one of them for everybody, so the class never sets who races whom. */
+export const MOD_CLASS = 'Community';
 /** A mod's car by its exact name: {name, id, cls, telemetry, group, requires (its item), minApp, events}, or null. */
 export const modCar = (name) => (SET.cars.get(low(name)) || {}).car || null;
 /** The pool's cars, for community time trials and the events organizers make: on offer now (so driven by their senders), not

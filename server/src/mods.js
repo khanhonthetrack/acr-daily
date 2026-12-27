@@ -56,7 +56,7 @@ import { dataUrlBytes, directUrl, hostOf, HOSTS as LIVERY_HOSTS } from './liveri
 import { stageParts } from './conditions.js';
 import { t } from './i18n.js';
 import { checkEarth, thinLine } from './modmap.js';
-import { itemOfTrack, modCar, modOfStage, modsAt, MODS_APP, setMods, stageLike } from './modset.js';
+import { itemOfTrack, MOD_CLASS, modCar, modOfStage, modsAt, MODS_APP, setMods, stageLike } from './modset.js';
 import { cleanFiles, learn } from './modprints.js';
 import { adminClaims, claim, dropUploads, filePath, filesHere, hosted, hostedFile, NOT_YET, startUpload, UPLOAD_RE, uploadRefused, uploadStep } from './modhost.js';
 import { poolItems, poolRows } from './poolmods.js';
@@ -168,10 +168,9 @@ export function checkMod(b) {
   }
   if (kind === 'car') {                                  // (its id and its name in the telemetry: from its sender's run)
     const c = b.car && typeof b.car === 'object' ? b.car : {};
-    const car = { id: text(c.id, 61) || null, telemetry: text(c.telemetry, 80) || null, cls: text(c.cls, 20) };
+    const car = { id: text(c.id, 61) || null, telemetry: text(c.telemetry, 80) || null };
     if (car.id && !CAR_RE.test(car.id)) return { error: 'the car\'s id: letters and numbers, as in the game\'s list of cars' };
     if (car.id && ownCar(car.id)) return { error: 'that id is a car of the game\'s own' };
-    if (!CARS.some((x) => x.cls === car.cls)) return { error: 'pick the car\'s class' };
     v.car = { ...car, telemetry: car.id ? car.telemetry || car.id : null };
   }
   if (kind === 'car' && CARS.some((c) => [c.name, c.id, c.telemetry, ...(c.aliases || [])].some((n) => String(n).toLowerCase() === title.toLowerCase()))) {
@@ -243,7 +242,7 @@ export function itemOf(r, f = fieldsOf(r)) {
     package: { version: f.version, ...(f.build ? { acrBuild: f.build } : {}), mod: true, files: [],
       zip: { name: f.file_name, size: f.file_size, sha256: f.sha256, ...(f.upload ? {} : { page: f.link }), ...(url ? { url: `/api/mods/${r.id}/go?direct=1` } : {}) } },
     mod: { id: r.id, live, place: placeOf(f.location), ...(r.earth ? { earth: placed(r) } : {}), by: r.steam_id, sender: r.sender || null, stars: avg(r), votes: r.votes, published: r.published,
-      car: f.kind === 'car' && f.car && f.car.id && f.car.cls ? { name: f.title, id: f.car.id, cls: f.car.cls, telemetry: f.car.telemetry, group: 'Mods', aliases: [],
+      car: f.kind === 'car' && f.car && f.car.id ? { name: f.title, id: f.car.id, cls: MOD_CLASS, telemetry: f.car.telemetry, group: 'Mods', aliases: [],
         requires: id, minApp: MODS_APP, events: !!r.events, ...(f.access === 'members' ? { members: true } : {}) } : null },
   };
 }
@@ -274,7 +273,7 @@ async function buildShelf(env) {
   return items.map((it) => ({ id: it.id, kind: it.kind, title: it.name, author: it.author, location: it.location || null, surface: it.surface || null, description: it.description || '', ...(it.install === 'launcher' && it.credits ? { about: it.about || '', credit: it.credits } : {}),
     link: (it.support && it.support.url) || null, hostName: (it.support && it.support.name) || null,
     // (the pool's that the app doesn't install, src/poolmods.js: ACR Launcher's, or their maker's page is all there is)
-    ...(it.install === 'launcher' ? { elsewhere: it.library ? 'launcher' : 'maker', get: it.page } : {}), ...(it.members ? { members: true } : {}), ...(it.cls ? { car: { cls: it.cls } } : {}),
+    ...(it.install === 'launcher' ? { elsewhere: it.library ? 'launcher' : 'maker', get: it.page } : {}), ...(it.members ? { members: true } : {}),
     shot: SHELF_PHOTOS.includes(it.photo) ? `${PHOTOS_URL}/${it.photo}.jpg` : it.image && it.image.startsWith('https:') && it.photo !== 'portugal' ? it.image : null,
     stages: (it.stages || []).map((s) => { const r = results.find((x) => low(x.stage_id) === low(s.stageId));
       return { stageId: s.stageId, name: s.name, ...(r ? { track: r.track, lengthM: Math.round(r.length), line: thinLine(parse(r.points, [])), place: eventItemOf(s.stageId) && !(modOfStage(s.stageId) || {}).guessed ? stageParts(r.track).rally : null } : {}) }; }) }));
@@ -329,7 +328,7 @@ function asDriven(v, runs, car = null) {
     for (const x of mine) { const s = stageLike(v.stages, x.stage); if (s) s.stageId = x.stage; }
   } else {
     const x = mine[mine.length - 1];
-    v.car = { id: x ? x.car_id : (car && car.id) || null, telemetry: x ? x.car : (car && car.telemetry) || null, cls: v.car.cls };
+    v.car = { id: x ? x.car_id : (car && car.id) || null, telemetry: x ? x.car : (car && car.telemetry) || null };
   }
   return v;
 }
@@ -400,7 +399,7 @@ async function modRun(req, env, id, me, now, { json, err, check }) {
     if (!carId || !telemetry) return err('the game has not said which car that was: drive it once more', 422);
     if (ownCar(carId)) return err(`that is the game's own ${ownCar(carId).name}: only new cars can be shared, not changes to the game's`, 422);
     if (row.published && f.car && f.car.id && low(f.car.id) !== low(carId)) return err(`online rallies know your car as ${f.car.id}: in a new version too, it needs the same id`, 422);
-    v.car = { id: carId, telemetry, cls: v.car.cls };
+    v.car = { id: carId, telemetry };
     const clash = await taken(env, v, id);
     if (clash.error) return err(clash.error, 409);
   }
@@ -511,7 +510,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
   if (path === '/api/mods/upload' && post) {               // (the form looked at first: nobody uploads 4 GB to be told that the name is too short)
     const no = need();
     if (no) return no;
-    const b = await req.json().catch(() => null) || {}, c = checkMod({ ...b, upload: NOT_YET, car: b.car && { cls: b.car.cls } });
+    const b = await req.json().catch(() => null) || {}, c = checkMod({ ...b, upload: NOT_YET, car: null });
     if (c.error) return err(c.error);
     if (b.rights !== true) return err('only your own mods, or ones you may share: tick the box', 422);
     const clash = await taken(env, c.value, Math.round(+b.mod) || 0);
@@ -581,7 +580,7 @@ export async function modsApi(req, env, path, url, me, sameOrigin, now, { json, 
     if (+(req.headers.get('Content-Length') || 0) > MOD.maxShotBytes * 1.4 + 40000) return err('the preview is too big', 413);
     const b = await req.json().catch(() => null) || {};
     if (!em && b.rights !== true) return err('only your own mods, or ones you may share: tick the box', 422);
-    const c = checkMod({ ...b, car: b.car && { cls: b.car.cls } });      // (what the game calls a car: its run says, never the form)
+    const c = checkMod({ ...b, car: null });      // (what the game calls a car: its run says, never the form)
     if (c.error) return err(c.error);
     const v = c.value, id = em ? +em[1] : 0;
     const row = em ? await env.DB.prepare('SELECT id, steam_id, status, sha256, version, kind, title, car, published, upload, next FROM mods WHERE id = ?').bind(id).first() : null;

@@ -21,6 +21,7 @@ import { adminPage } from '../src/adminpage.js';
 import { catalog, checkEvent, siteCatalog, COMMUNITY_EVENTS_NEWEST, olderApp } from '../src/leagues.js';
 import { eventOut, rallyPool } from '../src/leaguesapi.js';
 import { anyCar, carByName, CARS } from '../src/cars.js';
+import { COMMUNITY } from '../src/community.js';
 import { menuName } from '../src/stages.js';
 import { stageParts } from '../src/conditions.js';
 import { zip } from './zips.mjs';
@@ -35,14 +36,13 @@ const TRACK = { kind: 'track', title: 'Hill Road', author: 'Ann', version: '1.0'
   link: 'https://github.com/a/b/releases/download/v1/HillRoad_1.0.zip', file: FILE, rights: true, shot: SHOT,
   stages: [{ stageId: ID, name: 'Hill Road' }, { stageId: ID2, name: 'Hill Road Reverse' }] };
 const CAR = { kind: 'car', title: 'Skoda 130 RS', author: 'Ben', version: '0.9', link: 'https://www.overtake.gg/downloads/skoda.99/', description: '',
-  file: { name: 'Skoda.7z', size: 90e6, sha256: SHA('car') }, car: { cls: CARS[0].cls }, rights: true, shot: SHOT };
+  file: { name: 'Skoda.7z', size: 90e6, sha256: SHA('car') }, rights: true, shot: SHOT };
 
 test('what the form takes', () => {
   const c = checkMod(TRACK);
   assert.ok(!c.error, c.error);
   assert.deepEqual([c.value.kind, c.value.location, c.value.surface, c.value.stages.length, c.value.sha256, c.value.car], ['track', 'Scotland', 'Gravel', 2, FILE.sha256, null]);
-  assert.deepEqual(checkMod(CAR).value.car, { id: null, telemetry: null, cls: CARS[0].cls }, 'its id and name: from its sender\'s run');
-  assert.match(checkMod({ ...CAR, car: null }).error, /pick the car's class/, 'it goes into the pool in its class');
+  assert.deepEqual(checkMod(CAR).value.car, { id: null, telemetry: null }, 'its id and name: from its sender\'s run');
   assert.match(checkMod({ ...TRACK, kind: 'other' }).error, /a stage or a car/, 'nothing else');
   const bad = { kind: { kind: 'virus' }, name: { title: 'x' }, author: { author: '' }, version: { version: '1/0' }, build: { build: 'latest' },
     'no link': { link: '' }, http: { link: 'http://x.com/a.zip' }, script: { link: 'javascript:alert(1)' }, 'a password in it': { link: 'https://a:b@x.com/a.zip' },
@@ -55,9 +55,9 @@ test('what the form takes', () => {
     'too many': { stages: Array.from({ length: MOD.stages + 1 }, (_, i) => ({ stageId: 'Hill' + i, name: 'Hill ' + i })) },
     'a long story': { description: 'x'.repeat(MOD.description + 1) } };
   for (const [why, b] of Object.entries(bad)) assert.ok(checkMod({ ...TRACK, ...b }).error, why);
-  assert.ok(checkMod({ ...CAR, car: { ...CAR.car, id: CARS[0].id } }).error, 'a car of the game\'s own');
+  assert.ok(checkMod({ ...CAR, car: { id: CARS[0].id } }).error, 'a car of the game\'s own');
   assert.ok(checkMod({ ...CAR, title: CARS[0].name }).error, 'its name');
-  assert.ok(checkMod({ ...CAR, car: { ...CAR.car, cls: 'Spaceships' } }).error);
+  assert.deepEqual(checkMod({ ...CAR, car: { cls: 'WR EVO1' } }).value.car, { id: null, telemetry: null }, 'nobody picks its class');
   assert.ok(checkMod(null).error);
   assert.deepEqual([placeOf('Scotland'), placeOf('wales'), placeOf(null)], ['Scotland', 'wales (mods)', null]);
 });
@@ -372,7 +372,7 @@ test('a car: driven once by its sender it is in the pool as it goes up, as an ev
   assert.match((await call(`/api/mods/${id}/run`, { me: 1, body: run({ sha256: CAR.file.sha256 }) })).data.error, /the game's own Lancia Rally 037 Evo2: only new cars/);
   assert.equal((await call(`/api/admin/mods/${id}`, { admin: true, body: { action: 'publish' } })).status, 409, 'not driven yet: not in the pool, not up');
   await driveAll(call, id, CAR);
-  assert.deepEqual((await call('/api/admin/mods', { admin: true })).data.mods[0].car, { id: 'Skoda130RS', telemetry: 'Skoda 130 RS Gr2', cls: CARS[0].cls }, 'the game\'s own words for it');
+  assert.deepEqual((await call('/api/admin/mods', { admin: true })).data.mods[0].car, { id: 'Skoda130RS', telemetry: 'Skoda 130 RS Gr2' }, 'the game\'s own words for it');
   await up(call, id);
   const [it] = await inApp(call);
   assert.deepEqual([it.cat, it.package.zip.url, it.package.zip.page], ['cars', undefined, CAR.link], 'a page: the browser gets it');
@@ -388,7 +388,7 @@ test('a car: driven once by its sender it is in the pool as it goes up, as an ev
   assert.equal((await call(`/api/admin/mods/${id}`, { admin: true, body: { action: 'set', events: true } })).data.events, true);
   assert.equal((await call('/api/mods')).data.mods[0].rally, true);
   const cat = catalog(routes);
-  assert.deepEqual(cat.modCars, [{ name: CAR.title, id: 'Skoda130RS', cls: CAR.car.cls, group: 'Mods', requires: itemId(id), minApp: MODS_APP }]);
+  assert.deepEqual(cat.modCars, [{ name: CAR.title, id: 'Skoda130RS', cls: 'Community', group: 'Mods', requires: itemId(id), minApp: MODS_APP }]);
   assert.ok(!cat.cars.some((c) => c.name === CAR.title));
   const c = checkEvent(b, cat);
   assert.equal(c.value.car, CAR.title);
@@ -418,7 +418,7 @@ test('a car: driven once by its sender it is in the pool as it goes up, as an ev
 
 test('the pool: community time trials and what organizers make, their spreadsheet template with them; nothing the site draws by itself', async () => {
   // (the user, 24 Dec 2026: "Its only use for community time trials and the templates for organizers. Same do with tracks")
-  const { env, call } = setup();
+  const { env, db, call } = setup();
   env.TIME_TRIAL_FROM = '2026-01-05';
   const t = (await call('/api/mods', { me: 1, body: TRACK })).data.id, c = (await call('/api/mods', { me: 2, body: CAR })).data.id;
   await driveAll(call, t, TRACK, 1); await driveAll(call, c, CAR, 2);
@@ -439,7 +439,12 @@ test('the pool: community time trials and what organizers make, their spreadshee
   for (const x of [{ track: TR, car: CARS[0].name }, { track: 'Wales Afon Bidno', car: CAR.title }]) assert.match((await admin('/api/admin/tt-schedule', { week: monday, slot: 1, ...x })).data.error, /a driver's mod/, JSON.stringify(x));
   const day = new Date(Date.now() + 5 * 86400e3).toISOString().slice(0, 10);
   const daily = await admin('/api/admin/schedule', { date: day, slot: 1, track: TR, car: CARS[0].name });
-  assert.match(daily.data.error, /a driver's mod/, JSON.stringify(daily.data));
+  assert.match(daily.data.error, /a community stage: never in the dailies/, JSON.stringify(daily.data));
+  // one of our own catalogue's neither (the user, 27 Dec 2026: "I dont want community cars to show up in official dailies")
+  const ours = COMMUNITY.flatMap((x) => x.items).find((it) => it.stages && it.stages.length && !it.off).stages[0].stageId;
+  db.prepare("INSERT INTO routes (track, points, length, updated, stage_id) VALUES ('Our Own Road', '[]', 5000, 0, ?)").run(ours);
+  assert.match((await admin('/api/admin/schedule', { date: day, slot: 1, track: 'Our Own Road', car: CARS[0].name })).data.error, /a community stage/);
+  assert.match((await admin('/api/admin/schedule', { date: day, slot: 1, track: 'Wales Afon Bidno', car: CAR.title })).data.error, /unknown car/, 'nor a car');
   // drawn by the site: a cup's round never has one; picked by hand it is in the catalogue
   assert.deepEqual(await rallyPool(env, 'Scotland'), []);
   const cat = (await call('/api/catalog', { me: 3 })).data;

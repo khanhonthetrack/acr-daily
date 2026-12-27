@@ -128,9 +128,8 @@ $('signout').onclick=function(){forget('')};
 
 var TABS=[['dnfs','DNFs & lost times'],['runs','Reported runs'],['reports','Bug reports'],['comments','Comments'],['messages','Reported messages'],
   ['liveries','Liveries'],['mods','Mods'],['drivers','Drivers'],['teams','Teams'],['banned','Banned'],['supporters','Supporters'],['twitch','Twitch'],['tools','Tools']],LV=null,MD=null,SP=null,TW=null;
-// what is left to us of ACR Launcher (src/poolmods.js, src/launcherwatch.js): its list not read, what changed in it, new kinds of mods, cars without a class
-function launcherAsks(){var l=MD.pool.library||{},w=MD.pool.launcher||{};return (l.error?1:0)+(l.newer?1:0)+(l.other||[]).length+(w.other||[]).length+
-  MD.pool.mods.filter(function(m){return m.status==='listed'&&m.kind==='car'&&!(m.car&&m.car.cls)}).length}
+// what is left to us of ACR Launcher (src/poolmods.js, src/launcherwatch.js): its list not read, what changed in it, new kinds of mods
+function launcherAsks(){var l=MD.pool.library||{},w=MD.pool.launcher||{};return (l.error?1:0)+(l.newer?1:0)+(l.other||[]).length+(w.other||[]).length}
 function tabs(){var n=$('tabs');n.innerHTML='';TABS.forEach(function(t){var b=el('button',t[0]===TAB?'on':null,t[1]);b.type='button';
   var c=t[0]==='runs'?R&&R.runs.length:t[0]==='messages'?R&&R.messages.length:t[0]==='liveries'?LV&&LV.pending.length+LV.flagged.length:t[0]==='mods'?MD&&MD.pending.length+MD.flagged.length+MD.claims.filter(function(c){return c.status==='new'}).length+launcherAsks():
     t[0]==='dnfs'?D&&(D.lost.length+D.appTime.length):t[0]==='reports'?RP&&RP.filter(function(r){return r.status==='new'}).length:0;var s=el('span','n',c||'');s.hidden=!c;b.appendChild(s);
@@ -436,10 +435,10 @@ function modEdit(m,p){var d=el('details'),s=el('summary','s','Put its card right
   function area(k,words,v){var l=el('label','s',words+' '),n=el('textarea');n.value=v;n.rows=4;n.style.width='100%';i[k]=n;l.appendChild(n);l.style.display='block';d.appendChild(l)}
   area('description','Description',f.description);
   if(m.kind==='track')area('stages','Stages, one a line: id = name',stageLines(f.stages));
-  if(m.kind==='car')area('car','Car: its id, the name it reports, its class, a line each',f.car?[f.car.id||'',f.car.telemetry||'',f.car.cls||''].join('\\n'):'');
+  if(m.kind==='car')area('car','Car: its id, the name it reports, a line each',f.car?[f.car.id||'',f.car.telemetry||''].join('\\n'):'');
   d.appendChild(button('Save','go',function(b){var o={action:'set'};Object.keys(i).forEach(function(k){o[k]=i[k].value});
     if(o.stages!==undefined)o.stages=o.stages.split('\\n').filter(function(x){return x.trim()}).map(function(x){var at=x.indexOf('=');return{stageId:x.slice(0,at<0?undefined:at).trim(),name:at<0?'':x.slice(at+1).trim()}});
-    if(o.car!==undefined){var c=o.car.split('\\n').map(function(x){return x.trim()});o.car=c[0]||c[2]?{id:c[0],telemetry:c[1]||'',cls:c[2]||''}:null}
+    if(o.car!==undefined){var c=o.car.split('\\n').map(function(x){return x.trim()});o.car=c[0]?{id:c[0],telemetry:c[1]||''}:null}
     act(b,p,o,'Saved.')}));return d}
 function mod(m,kind){var it=el('div','item'),top=el('div','top'),p='/api/admin/mods/'+m.id,next=m.next&&modFacts(m.next);
   add(top,el('span','t',m.title),el('span','s',{track:'stage',car:'car'}[m.kind]+' · by '+m.author+' · sent by'),drv(m.by),el('span','s',when(m.created)),
@@ -453,13 +452,13 @@ function mod(m,kind){var it=el('div','item'),top=el('div','top'),p='/api/admin/m
   if(kind==='pending'||kind==='testing')modRuns(it,m,p,kind);
   var acts=el('div','acts'),why=function(q){return prompt(q+' (the sender sees it)','')};
   if(kind==='pending')add(acts,button(next?'Publish the new version':'Publish','go',function(b){var v=next||m;
-      if(m.kind==='car'&&!m.published&&!confirm('The game reports '+m.title+' as "'+v.car.telemetry+'". Publishing it puts it in the pool for community time trials and organizers, in '+v.car.cls+'. Is it fair there?'))return;
+      if(m.kind==='car'&&!m.published&&!confirm('The game reports '+m.title+' as "'+v.car.telemetry+'". Publishing it puts it in the pool for community time trials and organizers, for events all in it. All right?'))return;
       act(b,p,{action:'publish'},m.title+' published.')}),
     button('Turn down','bad',function(b){var w=why('Why is '+m.title+' not published?');if(w!=null)act(b,p,{action:'reject',note:w},m.title+' turned down.')}));
   if(kind==='flagged')acts.appendChild(button('It is fine: clear the reports','go',function(b){act(b,p,{action:'clear'},'Reports cleared.')}));
   if(kind==='hidden')acts.appendChild(button('Put it back up','go',function(b){act(b,p,{action:'publish'},m.title+' is up again.')}));
-  if(m.status==='published'){if(m.car&&m.car.id&&m.car.cls)acts.appendChild(button(m.events?'Take it out of the pool':'Put it in the pool','',function(b){
-      if(m.events||confirm('The game reports '+m.title+' as "'+m.car.telemetry+'". Is it fair in '+m.car.cls+'? An event can then be all in it.'))act(b,p,{action:'set',events:!m.events},'Saved.')}));
+  if(m.status==='published'){if(m.car&&m.car.id)acts.appendChild(button(m.events?'Take it out of the pool':'Put it in the pool','',function(b){
+      if(m.events||confirm('The game reports '+m.title+' as "'+m.car.telemetry+'". An event can then be all in it. All right?'))act(b,p,{action:'set',events:!m.events},'Saved.')}));
     acts.appendChild(button('Take it off','bad',function(b){var w=why('Why is '+m.title+' taken off?');if(w!=null)act(b,p,{action:'hide',note:w},m.title+' taken off.')}))}
   if(m.votes)acts.appendChild(button('Reviews','',function(b){api('/api/mods/'+m.id+'/reviews').then(function(j){var box=el('div','body');
     if(!j.reviews.length)box.textContent='No words, stars only.';j.reviews.forEach(function(r){var l=el('div',null,r.stars+' stars · '+(r.by.name||'')+': '+r.text+' ');
@@ -474,7 +473,7 @@ function poolMod(m){var it=el('div','item'),top=el('div','top'),p='/api/admin/po
   [m.version&&'version '+m.version,m.location&&m.location+(m.surface?' · '+m.surface:''),m.access==='members'&&'supporters only',m.paks.join(', '),m.roads&&(m.roads.done.length?'new road since its update: '+m.roads.done.join(', '):'updated '+when(m.roads.since)+': roads asked of drivers again'),m.held.length&&'set by you: '+m.held.join(', ')].forEach(function(x){if(x)ch.appendChild(el('span','chip',x))});
   it.appendChild(ch);
   if(m.stages.length)it.appendChild(el('div','body',m.stages.map(function(s){return s.name+' ('+s.stageId+')'+(s.track?' · '+(s.lengthM/1000).toFixed(2)+' km · '+(s.driven?'driven':'route from the game files, no run yet'):' · no route: the first clean run makes it')}).join('\\n')));
-  if(m.kind==='car')it.appendChild(el('div','body','Car '+(car.id||'(id not known yet)')+' · '+(car.telemetry?'reports "'+car.telemetry+'"':'its name comes with the first run in it')+' · '+(car.cls||'NO CLASS: pick one')));
+  if(m.kind==='car')it.appendChild(el('div','body','Car '+(car.id||'(id not known yet)')+' · '+(car.telemetry?'reports "'+car.telemetry+'"':'its name comes with the first run in it')));
   if(m.runs.length)it.appendChild(el('div','body','Runs: '+m.runs.map(function(r){return r.name+' ('+r.id+') × '+r.drivers}).join(', ')));
   var d=el('details'),s=el('summary','s','Put it right');d.style.marginTop='10px';d.appendChild(s);
   function field(k,words,n){var l=el('label','s',words+' ');n.style.width='100%';i[k]=n;l.appendChild(n);l.style.display='block';d.appendChild(l)}
@@ -483,11 +482,11 @@ function poolMod(m){var it=el('div','item'),top=el('div','top'),p='/api/admin/po
   line('title','Name',m.title);line('author','Made by',m.author);line('author_url','Its maker\\'s page (https)',m.author_url);
   if(m.kind==='track'){line('location','Place',m.location);pick('surface','Surface',['Tarmac','Gravel','Snow','Mixed'],m.surface);
     if(m.stages.length){var n=el('textarea');n.rows=4;n.value=stageLines(m.stages);field('stages','Stages\\' names, one a line: id = name',n)}}
-  else{pick('cls','Class',MD.pool.classes,car.cls);line('telemetry','The name the game reports',car.telemetry)}
+  else{line('telemetry','The name the game reports',car.telemetry)}
   pick('access','Who can get it (empty: anyone)',['members'],m.access);
-  d.appendChild(button('Save','go',function(b){var o={action:'set'};Object.keys(i).forEach(function(k){if(k!=='stages'&&k!=='cls'&&k!=='telemetry'&&i[k].value!==(m[k]||''))o[k]=i[k].value});
+  d.appendChild(button('Save','go',function(b){var o={action:'set'};Object.keys(i).forEach(function(k){if(k!=='stages'&&k!=='telemetry'&&i[k].value!==(m[k]||''))o[k]=i[k].value});
     if(i.stages)o.stages=i.stages.value.split('\\n').map(function(x){var at=x.indexOf('=');return{stageId:x.slice(0,at).trim(),name:x.slice(at+1).trim()}});
-    if(i.cls){o.car={telemetry:i.telemetry.value};if(i.cls.value)o.car.cls=i.cls.value}
+    if(i.telemetry)o.car={telemetry:i.telemetry.value};
     act(b,p,o,'Saved.')}));it.appendChild(d);
   var acts=el('div','acts');
   if(m.status!=='listed'&&m.status!=='gone')acts.appendChild(button('Put it in the pool','go',function(b){act(b,p,{action:'list'},m.title+' is in the pool.')}));
@@ -507,8 +506,8 @@ function mods(){var p=$('p-mods');p.innerHTML='';var S=MD.storage;
     ['flagged','Reported','What drivers say about ones that are up.','None.'],['published','Published','','None yet.'],['hidden','Taken off','','None.'],['testing','Being driven by their senders','Nothing to do yet: each comes to the top once every stage in it has a clean run.','None.']].forEach(function(s){
     add(p,el('h2',null,s[1]),s[2]?el('p','lead',s[2]):null);var l=MD[s[0]];if(!l.length)p.appendChild(el('div','empty',s[3]));l.forEach(function(m){p.appendChild(mod(m,s[0]))})});
   // (what waits for a decision first)
-  var rank=function(m){return m.status==='waiting'?0:m.status==='listed'&&m.kind==='car'&&!(m.car&&m.car.cls)?1:m.status==='listed'?2:3},pl=MD.pool.mods.slice().sort(function(a,b){return rank(a)-rank(b)});
-  add(p,el('h2',null,'In the pool, installed elsewhere'),el('p','lead','ACR Launcher\\'s mod library (read every hour) and stages and cars drivers have in their own games. ACR Daily has no download of these. A stage found in games joins by itself after one clean run on it; a found car waits here for its class.'));
+  var rank=function(m){return m.status==='waiting'?0:m.status==='listed'?1:2},pl=MD.pool.mods.slice().sort(function(a,b){return rank(a)-rank(b)});
+  add(p,el('h2',null,'In the pool, installed elsewhere'),el('p','lead','ACR Launcher\\'s mod library (read every hour) and stages and cars drivers have in their own games. ACR Daily has no download of these. A stage found in games joins by itself after one clean run on it; a found car waits here for your word.'));
   var lb=MD.pool.library||{};if(lb.error)p.appendChild(el('p','lead bad','The library has not been read since '+(when(lb.ok)||'it was first tried, '+when(lb.since))+': '+lb.error+'. What is in the pool stays as it was.'));
   else if(lb.ok)p.appendChild(el('p','lead','Last read '+when(lb.ok)+'.'));
   if(lb.newer)p.appendChild(el('p','lead','Its list is of a new version, '+lb.newer+', and still reads as before: new mods go on joining. Mods taken off it stay in the pool until this version is known in poolmods.js.'));

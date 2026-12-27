@@ -106,7 +106,7 @@
                                                          ACR Launcher's mod library and what drivers have in their games
   python admin.py poolmods sync                          ACR Launcher's library read now (it is read every hour)
   python admin.py poolmods <its ref> list|hide|set|free [--title "..."] [--author "..."] [--page https://...] [--place "..."]
-                         [--surface Gravel] [--access members|""] [--class "WR EVO1"] [--telemetry "..."]
+                         [--surface Gravel] [--access members|""] [--telemetry "..."]
                                                          put one in the pool, hide it, put it right (what you set stays
                                                          when the library changes; free: the library's word again)
   python admin.py claims [done|delete <n>]               who says that a mod on /mods is their work, and where to answer them
@@ -302,7 +302,7 @@ def print_mod(m):
     if m.get('stages'):
         print('      stages: %s' % ', '.join('%s (%s)%s' % (s['name'], s['stageId'], ' in events' if s.get('rally') else '') for s in m['stages']))
     if m.get('car'):
-        print('      car: %s, %s, %s%s' % (m['car']['id'] or '(id from its run)', m['car']['cls'], m['car']['telemetry'] or '(name from its run)', ', in the pool' if m.get('events') else ', not in the pool'))
+        print('      car: %s, %s%s' % (m['car']['id'] or '(id from its run)', m['car']['telemetry'] or '(name from its run)', ', in the pool' if m.get('events') else ', not in the pool'))
     if m.get('flags'):
         print('      reported: %s' % ', '.join('%s x%d' % x for x in sorted((m.get('reasons') or {}).items())))
     n = m.get('next')
@@ -349,7 +349,7 @@ def print_pool(m):
         print('      %-40s %s' % ('%s (%s)' % (s['name'], s['stageId']), '%.2f km, %s' % (s['lengthM'] / 1000, 'driven' if s['driven'] else 'route from the game files')
                                   if s.get('track') else 'no route yet: the first clean run makes it'))
     if m['kind'] == 'car':
-        print('      car: %s, %s, %s' % (car.get('id') or '(id not known)', car.get('cls') or 'NO CLASS', car.get('telemetry') or '(its name comes with the first run in it)'))
+        print('      car: %s, %s' % (car.get('id') or '(id not known)', car.get('telemetry') or '(its name comes with the first run in it)'))
     if m.get('runs'):
         print('      runs: %s' % ', '.join('%s (%s) x%d' % (r['name'], r['id'], r['drivers']) for r in m['runs']))
 
@@ -715,8 +715,8 @@ def main(a):
             k = {'--title': 'title', '--author': 'author', '--page': 'author_url', '--place': 'location', '--surface': 'surface', '--access': 'access'}.get(x)
             if k:
                 body[k] = v
-            elif x in ('--class', '--telemetry'):
-                body.setdefault('car', {})['cls' if x == '--class' else 'telemetry'] = v
+            elif x == '--telemetry':
+                body['car'] = {'telemetry': v}
             else:
                 sys.exit('%s: not an option of poolmods' % x)
         r = call('POST', '/api/admin/poolmods/%s' % a[1], body)
