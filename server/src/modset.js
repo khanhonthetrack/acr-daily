@@ -47,11 +47,13 @@ export function modOfStage(stageId, live = false) {
 }
 /** Of these stages ([{stageId, ...}]) the one with this id, as a driver's save has it, though a mod's card may spell it another
  *  way: the form reads them from the names of its pace notes, and packages say Forward where the game's list says FullForward
- *  (client community._stage_keys). Or null. */
+ *  (client community._stage_keys). A card's id with no direction at all is the stage it begins (the Cévennes' pace notes are
+ *  named AcrbLaCadiereSumene, the stage AcrbLaCadiereSumeneFullForward: 27 Dec 2026). Or null. */
 export function stageLike(stages, stageId) {
   const key = (s) => low(s).replace('fullforward', 'forward').replace('fullreverse', 'reverse');
   if (!stageId) return null;
-  return stages.find((s) => low(s.stageId) === low(stageId)) || stages.find((s) => key(s.stageId) === key(stageId)) || null;
+  return stages.find((s) => low(s.stageId) === low(stageId)) || stages.find((s) => key(s.stageId) === key(stageId))
+    || stages.find((s) => low(s.stageId) === low(stageId).replace(/(full)?(forward|reverse)$/, '')) || null;
 }
 /** A track's name in the telemetry -> {rally, stageName, surface, earth} when it is a mod's stage with a route, or null. */
 export const modTrack = (track) => SET.tracks.get(track) || null;

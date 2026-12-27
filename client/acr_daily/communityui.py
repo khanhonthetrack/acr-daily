@@ -2916,6 +2916,10 @@ class CommunityUI:
             return _("Its stage list can't be read with this version of the game: it needs an update from its author.")
         if not theirs and not stagelist.is_open(group):
             return None
+        if it.get('mod') and getattr(self, '_community_list', False):
+            # (a driver's mod: the list in the game was made with it, whatever id its card has for the stage. Two makers were told to
+            # close a game that was closed all evening, their stages in the game: 27 Dec 2026)
+            return None
         ids = [s.get('stageId') for s in it.get('stages') or [] if s.get('stageId')]
         # (Tossa's places are known by their names, list or no list, and the others' stay in the settings when the mods are
         # deleted by hand: the card said Installed, and no rally of the game had it; Discord, 27 Dec 2026)

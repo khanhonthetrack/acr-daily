@@ -146,6 +146,12 @@ class Heal(unittest.TestCase):
         with mock.patch.object(communityui.stagelist, 'present', return_value=True):
             self.assertIsNone(p._list_missing(FRENCQ))
         self.assertIsNone(p._list_missing(dict(FRENCQ, group='sando')))  # (not a set of the list's)
+        # a driver's mod whose card has another id than the game: the list was made with it, so nothing is left to do
+        theirs = {'id': 'mod-6', 'kind': 'track', 'group': 'mod-6', 'mod': {'id': 6}, 'stages': [{'stageId': 'AcrbSumene'}]}
+        self.assertEqual(p._list_missing(theirs), '')
+        p._community_list = True
+        self.assertIsNone(p._list_missing(theirs))
+        p._community_list = False
         # the mods deleted by hand, our list with them: its places are in the settings still
         self.assertEqual(p._list_missing(FRENCQ), '')
 

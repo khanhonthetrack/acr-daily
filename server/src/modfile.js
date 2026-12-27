@@ -89,7 +89,14 @@ export const MODFILE_JS = String.raw`
         var re=/DT_Pacenote([A-Za-z0-9_]{3,60})/g,m,s=new TextDecoder('latin1').decode(b);
         while((m=re.exec(s)))if(!out.stages.some(function(x){return x.stageId===m[1]}))out.stages.push({stageId:m[1],name:''});
         if(LIST_IDS.some(function(h){return holds(b,h)})||out.stages.length)out.kind='track';else if(!out.kind&&holds(b,CARS_ID))out.kind='car'},function(){})},
-        Promise.resolve()).then(function(){return out})},function(){return none})}
+        Promise.resolve()).then(function(){
+        // (pace notes named without the direction: what the mod's own stage list calls the stage, FullForward as a rule. Its rows' names are plain
+        // in a small container; none there: as the notes have it, some stages end otherwise, ...Full, ...Nord)
+        var bare=out.stages.filter(function(x){return !/(forward|reverse)$/i.test(x.stageId)}),lists=list.filter(function(e){return /\.ucas$/i.test(e.name)&&e.size<16777216});
+        if(!bare.length)return out;
+        return lists.reduce(function(p,e){return p.then(function(){return zipRead(file,e)}).then(function(b){var s=new TextDecoder('latin1').decode(b);
+          bare.forEach(function(x){if(/(forward|reverse)$/i.test(x.stageId))return;
+            var d=['FullForward','FullReverse','Forward','Reverse'].filter(function(w){return s.indexOf(x.stageId+w)>=0})[0];if(d)x.stageId+=d})},function(){})},Promise.resolve()).then(function(){return out})})},function(){return none})}
 `;
 /** MODFILE_JS with what it needs before it, for a page's script. */
 export const modFileJs = () => `var LIST_IDS=${JSON.stringify(LIST_IDS)},CARS_ID='${CARS_ID}',TC_TAKEN=${JSON.stringify(TC_TAKEN)},TC_OWN=${JSON.stringify(TC_OWN)};${MODFILE_JS}`;

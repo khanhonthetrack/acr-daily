@@ -105,6 +105,10 @@ test('what is in it: the stages by their pace notes, a car, a .tcacr, not a mod 
   assert.equal(F.tcId(SHA('a')), 'AcrXsPo20xca978112');
   assert.equal(F.tcId(SHA('hello')), 'AcrXsYk41x2cf24dba');
   assert.deepEqual([TC_TAKEN, Object.keys(TC_OWN).length], [['Ln', 'Pt', 'Th', 'Uz'], 7]);
+  // pace notes named without the direction (the Cévennes, 27 Dec 2026): the id from the mod's own stage list, else as they are
+  const bare = (list) => F.lookInside(file('C.zip', zip([['acrb_s_x_P.utoc', 'x DT_PacenoteAcrbSumene\0'], ['zz_acrb_registry_9999_P.ucas', list]])));
+  assert.deepEqual((await bare('AcrbSumeneFullForwardAcrbSumene')).stages.map((s) => s.stageId), ['AcrbSumeneFullForward']);
+  assert.deepEqual((await bare('AcrbSumene')).stages.map((s) => s.stageId), ['AcrbSumene']);
 });
 
 // ------------------------------------------------------------------ the API, through the router
@@ -326,6 +330,8 @@ test('what is left to drive', () => {
   assert.deepEqual(toDrive(checkMod(CAR).value, []), { total: 1, done: 0, left: [CAR.title], ready: false });
   assert.equal(stageLike(v.stages, 'HillRoadForward').name, 'Hill Road');
   assert.equal(stageLike(v.stages, 'HillRoadShortForward'), null);
+  assert.equal(stageLike([{ stageId: 'AcrbSumene' }], 'AcrbSumeneFullForward').stageId, 'AcrbSumene', 'a card without the direction');
+  assert.equal(stageLike([{ stageId: 'AcrbSumene' }], 'AcrbSumeneCut1Forward'), null);
 });
 
 test('up, its stages are in online events at once; DRIVE asks for the mod', async () => {

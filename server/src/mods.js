@@ -374,7 +374,9 @@ async function modRun(req, env, id, me, now, { json, err, check }) {
   if (v.kind === 'track') {
     stage = STAGE_RE.test(b.stageId) ? b.stageId : '';
     if (!stage) return err('the game has not said which stage that was: drive it once more', 422);
-    const s = stageLike(v.stages, stage);
+    // (a mod of one stage: that one, whatever id its card has. The app sends a run only when the stage is in this mod's own files;
+    // a .rar's id is typed in, and a .tcacr's is made from its content, so nobody can know it: 27 Dec 2026)
+    const s = stageLike(v.stages, stage) || (v.stages.length === 1 && !OWN_STAGES.has(low(stage)) ? v.stages[0] : null);
     if (!s) return err(`the game calls that stage ${stage}: your mod has none with that id. Put it right on the mods page`, 422);
     name = s.name;
     // events and the app know a stage by its name in the telemetry: one name a stage, and always the same one

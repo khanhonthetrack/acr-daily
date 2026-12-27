@@ -21,6 +21,7 @@ for community time trials and what organizers make.
 Its containers are a set of their own whatever their names (stageswitch.learn), and its stages get their Rally Weekend from
 the one stage list (stagelist.is_open), which is what makes them drivable in leagues, rallies and cups."""
 import os
+import re
 import shutil
 import time
 
@@ -82,8 +83,10 @@ def driven(game, items, stage_id, car_id):
             want = community._stage_keys(stage_id)
             ids = [s.get('stageId') for s in it.get('stages') or ()]
             on = any(want & community._stage_keys(i) for i in ids)
+            bare = re.sub(r'(full)?(forward|reverse)$', '', str(stage_id or '').lower())
             if not on and rec and want:                      # (its card has another id for it: the site says which it is)
-                on = any(want & community._stage_keys(i) for i in _its_ids(game, rec))
+                # (its pace notes named without the direction, as well: AcrbLaCadiereSumene, 27 Dec 2026)
+                on = any(want & community._stage_keys(i) or i.lower() == bare for i in _its_ids(game, rec))
         else:
             on = it.get('kind') == 'car' and bool(rec and car_id) and str(car_id).lower() not in _CARS
         if not on:

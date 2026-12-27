@@ -334,6 +334,9 @@ class ToDrive(Mod):
         with mock.patch.object(cm, 'stage_packs', return_value={'~mods/HillClimb_P.utoc': ['HillClimbForward'], '~mods/Other_P.utoc': ['OtherForward']}):
             self.assertEqual(dm.driven(self.game, [it], 'HillClimbFullForward', None), [(it, None)], 'the site says which id it is')
             self.assertEqual(dm.driven(self.game, [it], 'OtherFullForward', None), [])
+        with mock.patch.object(cm, 'stage_packs', return_value={'~mods/HillClimb_P.utoc': ['HillClimb']}):      # (its notes named without the direction)
+            self.assertEqual(dm.driven(self.game, [it], 'HillClimbFullForward', None), [(it, None)])
+            self.assertEqual(dm.driven(self.game, [it], 'HillClimbCut1Forward', None), [])
 
     def test_a_car(self):
         one = self.zip('goat.zip', 'Goat_P')
