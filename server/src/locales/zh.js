@@ -5152,4 +5152,5 @@ export default {
   "that zip has a password: make one without": "这个 .zip 有密码：请制作一个没有密码的",
   "{0} can't be in it: only mod files, pictures and plain text can be uploaded here. Take it out, or use your own link": "里面不能有 {0}：这里只能上传模组文件、图片和纯文本。请把它删掉，或使用你自己的链接",
   "there's nothing for the game in that file": "这个文件里没有游戏能用的内容",
+  "DOWNLOADS › CARS: X7R1's Ford Puma Rally1 2024 has a new version, V3. It takes the place of both older ones, with and without the helmet camera.": "下载 › 赛车：X7R1 制作的 Ford Puma Rally1 2024 有新版本 V3，取代带头盔摄像头和不带的两个旧版。",
 };

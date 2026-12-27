@@ -5188,4 +5188,5 @@ export default {
   "that zip has a password: make one without": "quello .zip ha una password: creane uno senza",
   "{0} can't be in it: only mod files, pictures and plain text can be uploaded here. Take it out, or use your own link": "{0} non può starci: qui si possono caricare solo file della mod, immagini e testo semplice. Toglilo, o usa il tuo link",
   "there's nothing for the game in that file": "in quel file non c'è niente per il gioco",
+  "DOWNLOADS › CARS: X7R1's Ford Puma Rally1 2024 has a new version, V3. It takes the place of both older ones, with and without the helmet camera.": "DOWNLOAD › AUTO: nuova versione V3 della Ford Puma Rally1 2024 di X7R1. Sostituisce entrambe le precedenti, con e senza la telecamera del casco.",
 };
