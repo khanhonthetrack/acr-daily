@@ -76,6 +76,21 @@ test('driven: its time is in no total and no position', async () => {
   assert.equal(e.stages[0].shakedown, true);
 });
 
+test('a PC a day ahead: SS1 is no start after the close, and what follows counts (27 Dec 2026: all of a driver\'s stages were lost)', async () => {
+  const { env, db, id } = world();
+  const AHEAD = 86400000;
+  db.prepare('UPDATE league_events SET closes = ? WHERE id = ?').run(NOW + AHEAD / 2, id);
+  await post(env, id, BEN, 'start', { car: CAR, at: NOW - 900000 + AHEAD });
+  await post(env, id, BEN, 'stage', { no: 0, timeMs: 150000, penaltyMs: 0 });
+  assert.equal((await post(env, id, BEN, 'begin', { no: 1, at: NOW - 600000 + AHEAD })).status, 200);
+  assert.equal((await post(env, id, BEN, 'stage', { no: 1, timeMs: 200000, penaltyMs: 0 })).status, 200);
+  // (its start sent late, after the close: by when it was; one made after the close is refused, whatever its clock)
+  db.prepare('UPDATE league_events SET closes = ? WHERE id = ?').run(NOW - 60000, id);
+  db.prepare('UPDATE league_entries SET done = 1, on_stage = NULL WHERE event_id = ?').run(id);
+  assert.equal((await post(env, id, BEN, 'begin', { no: 1, at: NOW + AHEAD })).status, 409);
+  assert.equal((await post(env, id, BEN, 'begin', { no: 1, at: NOW - 600000 })).status, 200);
+});
+
 test('retired on it: on to SS1, not out of the rally; sent twice is once', async () => {
   const { env, db, id } = world();
   await post(env, id, BEN, 'start', { car: CAR, at: NOW - 900000 });

@@ -1866,7 +1866,9 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     // SS1 after a shakedown: the rally starts here. A CAREER round's own start (its car, the free patch-up, its goals:
     // src/careerhooks.js), in the career car as it is now, or no start (the entry stays before SS1)
     if (sd && no2 === sd) {
-      if ((at ?? now) >= ev.closes) return err('the event is closed', 409);   // (when it was started: a start sent late counts)
+      // (when it was started: a start sent late counts. Never later than now: a PC a day ahead had SS1 refused in an open
+      // rally, and every stage after it, 27 Dec 2026)
+      if (Math.min(at ?? now, now) >= ev.closes) return err('the event is closed', 409);
       const car = carByName(b.car) || carByName(entry.car);
       const cs = await careerStart(env, ev, me.steam_id, car, now);
       if (cs && cs.refuse) return json({ status: 'dnf', reason: cs.refuse, budget: true });
