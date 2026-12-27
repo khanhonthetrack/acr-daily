@@ -196,6 +196,8 @@ export function catalog(routes, now = Date.now()) {
       // (minApp: the first app that drives it in an event, eventAppOf)
       community.get(rally).push({ track: r.track, stageId: r.stage_id, name: menuName(r.stage_id) || stageParts(r.track).stageName,
         lengthM: Math.round(r.length || 0), surface: item.surface || null, requires: item.id, minApp: eventAppOf(item), ...(item.members ? { members: true } : {}),
+        // (one of several in one download: which, or nobody finds Probark in DOWNLOADS; a player, 27 Dec 2026)
+        ...((item.stages || []).length > 1 && item.name ? { from: item.name } : {}),
         // (when a new version takes its place: the form and the sheets warn, an event open at that moment changes stages)
         ...(item.changes > now ? { changes: item.changes } : {}) });
       continue;

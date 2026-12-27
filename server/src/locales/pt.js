@@ -5139,6 +5139,7 @@ export default {
   "ACR LAUNCHER opens ACR Launcher, the mod manager. DOWNLOADS lists its library and shows what's in your game: stages and cars from it can be driven here too.": "ACR LAUNCHER abre o ACR Launcher, o gerenciador de mods. DOWNLOADS mostra a biblioteca dele e o que está no seu jogo: as especiais e carros dele também rodam aqui.",
   "DOWNLOADS › MY MODS: FIND MODS ON THIS PC finds stages and cars that aren't in your game yet, like a zip you never installed. INSTALL puts them in.": "DOWNLOADS › MEUS MODS: PROCURAR MODS NESTE PC encontra especiais e carros que ainda não estão no seu jogo, como um zip nunca instalado. INSTALAR os adiciona.",
   "ROAD TO PRO from Season 1: during a rally, its results go up to the last stage you've finished. Organizers can turn this on for their own rallies.": "ROAD TO PRO a partir da temporada 1: durante um rali, você vê os resultados até a última especial que terminou. Os organizadores podem ativar isso nos seus ralis.",
+  "in the {0} download": "no download {0}",
   "supporters only": "só para apoiadores",
   "{0}: only its maker's supporters can get it. Nobody else can drive this event.": "{0}: só os apoiadores do criador podem conseguir. Mais ninguém poderá correr este evento.",
   "Supporters only": "Só para apoiadores",

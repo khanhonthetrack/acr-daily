@@ -5103,6 +5103,7 @@ export default {
   "ACR LAUNCHER opens ACR Launcher, the mod manager. DOWNLOADS lists its library and shows what's in your game: stages and cars from it can be driven here too.": "「ACR LAUNCHER」で MOD マネージャーの ACR Launcher が開きます。「ダウンロード」にそのライブラリとゲームにあるものが表示され、そのステージと車はここでも走れます。",
   "DOWNLOADS › MY MODS: FIND MODS ON THIS PC finds stages and cars that aren't in your game yet, like a zip you never installed. INSTALL puts them in.": "「ダウンロード」›「マイ MOD」：「この PC の MOD を探す」で、未インストールの zip など、まだゲームに入っていないステージや車が見つかります。「インストール」で追加できます。",
   "ROAD TO PRO from Season 1: during a rally, its results go up to the last stage you've finished. Organizers can turn this on for their own rallies.": "ROAD TO PRO（シーズン1から）：ラリー中は、最後に完走したステージまでの結果が表示されます。主催者は自分のラリーでもオンにできます。",
+  "in the {0} download": "ダウンロード「{0}」に収録",
   "supporters only": "サポーター限定",
   "{0}: only its maker's supporters can get it. Nobody else can drive this event.": "{0}: 入手できるのは作者のサポーターだけです。ほかの人はこのイベントを走れません。",
   "Supporters only": "サポーター限定",

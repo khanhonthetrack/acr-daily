@@ -5103,6 +5103,7 @@ export default {
   "ACR LAUNCHER opens ACR Launcher, the mod manager. DOWNLOADS lists its library and shows what's in your game: stages and cars from it can be driven here too.": "Az ACR LAUNCHER megnyitja az ACR Launchert, a modkezelőt. A LETÖLTÉSEK mutatja a könyvtárát és azt, mi van a játékodban: a szakaszai és autói itt is vezethetők.",
   "DOWNLOADS › MY MODS: FIND MODS ON THIS PC finds stages and cars that aren't in your game yet, like a zip you never installed. INSTALL puts them in.": "LETÖLTÉSEK › SAJÁT MODOK: a MODOK KERESÉSE EZEN A GÉPEN megtalálja a játékodból még hiányzó szakaszokat és autókat, pl. egy nem telepített zipet. A TELEPÍTÉS beteszi őket.",
   "ROAD TO PRO from Season 1: during a rally, its results go up to the last stage you've finished. Organizers can turn this on for their own rallies.": "ROAD TO PRO az 1. szezontól: rali közben az utolsó befejezett szakaszodig látod az eredményeket. A szervezők a saját raliikon is bekapcsolhatják.",
+  "in the {0} download": "a(z) {0} letöltésben",
   "supporters only": "csak támogatóknak",
   "{0}: only its maker's supporters can get it. Nobody else can drive this event.": "{0}: csak a készítője támogatói szerezhetik be. Más nem tud indulni ezen az eseményen.",
   "Supporters only": "Csak támogatóknak",
