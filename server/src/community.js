@@ -1242,10 +1242,12 @@ const X7R1_POST = 'https://www.patreon.com/X7R1/posts/assetto-corsa-v3-179370235
 const X7R1_PUMA = {
   id: 'x7r1-puma-rally1-nocam',                    // (v1's without the helmet camera: its drivers and stars stay with it)
   kind: 'car',
+  // (its cars in the game: events have them from the pool, src/poolmods.js, and DRIVE installs this for them; the user, 27 Dec 2026: "pick puma")
+  carIds: ['X7R1Puma2024', 'X7R1PumaGravel2024'],
   minApp: '0.2.28',
   name: 'Ford Puma Rally1 2024',
-  subtitle: "X7R1 · Rally1 2024 · tarmac and gravel · offline practice",
-  description: "The Ford Puma Rally1 as two cars, one set up for tarmac and one for gravel: 500 hp, four-wheel drive, a working dash and 32 liveries. The cockpit view is the game's usual, steady one. INSTALL downloads it from X7R1's Patreon and puts both in your game, beside the other cars. Offline practice only: dailies, leagues and CAREER use the game's own cars.",
+  subtitle: "X7R1 · Rally1 2024 · tarmac and gravel",
+  description: "The Ford Puma Rally1 as two cars, one set up for tarmac and one for gravel: 500 hp, four-wheel drive, a working dash and 32 liveries. The cockpit view is the game's usual, steady one. INSTALL downloads it from X7R1's Patreon and puts both in your game, beside the other cars. For practice, and for events whose organizer picks them. Dailies, RANKED and CAREER use the game's own cars.",
   photo: 'x7r1-puma-rally1',
   image: `${PHOTOS_URL}/x7r1-puma-rally1.jpg`,
   author: 'X7R1',
@@ -1393,6 +1395,9 @@ export function countriesOf(it) {
   return codes ? codes.map((code) => ({ code, name: countryName(code) })) : null;
 }
 
+/** The item of ours that installs a car, by the car's id in the game, or null. */
+export const itemOfCar = (id) => ITEMS.find((it) => !it.off && (it.carIds || []).some((x) => x.toLowerCase() === String(id || '').toLowerCase())) || null;
+
 /** What the cards say of the stages and cars in the pool that the app doesn't install itself (src/poolmods.js). */
 export const POOL_WORDS = {
   library: "In ACR Launcher's mod library: ACR Launcher installs, updates and removes it. Once it is in your game, DRIVE knows it.",
@@ -1437,7 +1442,7 @@ export function catalog(siteUrl = '', { test = false, app = null, remixers = nul
       id: c.id,
       name: c.name,
       items: c.items.filter((it) => !it.off && (test || !it.testOnly) && newEnough(it) && remixerOk(it))
-        .map(({ minApp, minRemixer, eventsApp, off, changes, ...it }) => ({ ...it,
+        .map(({ minApp, minRemixer, eventsApp, off, changes, carIds, ...it }) => ({ ...it,
           ...(c.id === 'tracks' ? { countries: countriesOf(it) || undefined } : {}),
           image: it.image && it.image.startsWith('/') ? siteUrl + it.image : it.image })),
     })),
@@ -1446,7 +1451,7 @@ export function catalog(siteUrl = '', { test = false, app = null, remixers = nul
   // download and sends on to the author's; without an https address of ours, in a test, the page only). mine: the ones the
   // driver asking has sent, still to be driven or looked at, in place of the version of them that is up (mods.js testItems)
   // (and the pool's others, ACR Launcher's library and what drivers have in their games: nothing of theirs to download, src/poolmods.js)
-  const mods = mine.concat(liveMods().filter((it) => !mine.some((x) => x.id === it.id))).filter(newEnough).map(({ minApp, ...it }) => {
+  const mods = mine.concat(liveMods().filter((it) => !mine.some((x) => x.id === it.id) && !(it.carId && itemOfCar(it.carId)))).filter(newEnough).map(({ minApp, ...it }) => {
     if (it.install === 'launcher') { const { mod, ...x } = it; return { ...x, ...(x.kind === 'track' ? { countries: countriesOf(x) || undefined } : {}) }; }
     const { car, place, live, earth, ...mod } = it.mod, zip = { ...it.package.zip };
     if (zip.url && zip.url.startsWith('/')) { if (siteUrl.startsWith('https://')) zip.url = siteUrl + zip.url; else delete zip.url; }

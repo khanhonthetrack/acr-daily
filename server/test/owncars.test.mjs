@@ -9,6 +9,7 @@ import { customApi } from '../src/customevents.js';
 import { carsOfSeries, customSeries, drawSession, liveApi } from '../src/liverallies.js';
 import { modsChanged } from '../src/mods.js';
 import { clearMods } from '../src/modset.js';
+import { catalog as cards } from '../src/community.js';
 import { fakeD1, sid } from './faked1.mjs';
 
 const NOW = Date.UTC(2026, 11, 27, 12), H = 3600000, [ANN, BEN] = [sid(1), sid(2)];
@@ -124,4 +125,19 @@ test('a spreadsheet: community cars with others, and "Pro: car; car | Am: car"; 
   const v = checkEvent(event({ classes: OWN }), cat, NOW).value;
   assert.ok(JSON.stringify(exportEvents([row(v)], cat)).includes(JSON.stringify(text).slice(1, -1)), 'the same words');
   assert.match(read(`${XSARA} | Am: ${POLO}`).errors.map((e) => e.message || e.text || JSON.stringify(e)).join(), /needs a name/);
+});
+
+test('X7R1\'s Pumas in events: DRIVE asks for our own card of them, and DOWNLOADS has them once', async () => {
+  const { env, db } = await world();
+  for (const [ref, title, id, tel] of [['x-t', 'Ford Puma Rally1 (Tarmac)', 'X7R1Puma2024', 'Ford Puma Rally1 (Tarmac)'], ['x-g', 'Ford Puma Rally1 (Gravel)', 'X7R1PumaGravel2024', 'Ford Puma Rally1 (Gravel)']]) {
+    db.prepare("INSERT INTO pool_mods (ref, source, kind, title, author, paks, stages, car, status, created, updated) VALUES (?, 'found', 'car', ?, 'X7R1', '[\"P\"]', '[]', ?, 'listed', 1, 1)").run(ref, title, JSON.stringify({ id, telemetry: tel, name: title }));
+  }
+  env.DB && db.prepare("DELETE FROM cache").run();
+  await modsChanged(env, NOW + 1);
+  const cat = catalog(rows, NOW), c = checkEvent(event({ cars: ['Ford Puma Rally1 (Tarmac)', FOCUS] }), cat, NOW);
+  assert.equal(c.error, undefined);
+  assert.deepEqual(eventOut(row(c.value), rows, NOW).cars.map((x) => [x.id, x.requires]).sort(), [['FordFocusWRC01', 'pool-focus'], ['X7R1Puma2024', 'x7r1-puma-rally1-nocam']]);
+  const items = cards('', { app: '0.2.33' }).categories.find((x) => x.id === 'cars').items;
+  assert.deepEqual(items.filter((x) => /puma/i.test(x.name)).map((x) => [x.id, x.carIds]), [['x7r1-puma-rally1-nocam', undefined]]);
+  assert.ok(items.some((x) => x.id === 'pool-focus'));
 });

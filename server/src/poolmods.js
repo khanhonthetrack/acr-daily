@@ -34,7 +34,7 @@
 //                                     [{stageId, name}], car: {telemetry}} (free: the sync's again)
 
 import { CARS, carByName } from './cars.js';
-import { COMMUNITY, POOL_WORDS } from './community.js';
+import { COMMUNITY, itemOfCar, POOL_WORDS } from './community.js';
 import { text } from './leagues.js';
 import { modsChanged, OWN_STAGES, placeOf, sameRoad, SURFACES } from './mods.js';
 import { liveMods, MOD_CLASS, modCar, modOfStage, MODS_APP, stageLike } from './modset.js';
@@ -86,7 +86,7 @@ const ready = (car) => !!(car && car.id && car.telemetry);
 function carNamed(r, rows) {
   if (r.kind !== 'car' || !ready(r.car) || r.car.name) return r;
   const own = (n) => CARS.some((c) => [c.name, c.id, c.telemetry, ...(c.aliases || [])].some((x) => low(x) === low(n)));
-  const taken = (n) => own(n) || rows.some((x) => x.ref !== r.ref && x.car && low(x.car.name) === low(n)) || (modCar(n) && modCar(n).requires !== poolId(r.ref));
+  const taken = (n) => own(n) || rows.some((x) => x.ref !== r.ref && x.car && low(x.car.name) === low(n)) || (modCar(n) && low(modCar(n).id) !== low(r.car.id));
   const name = [r.title, ...['mod', r.ref].map((x) => `${r.title.slice(0, 50)} (${x})`)].find((n) => !taken(n));
   return { ...r, car: { ...r.car, name: name || r.ref } };
 }
@@ -95,6 +95,7 @@ function carNamed(r, rows) {
  *  files: carFiles), and opens ACR Launcher for it. library: it is in that one's list; else its maker's page is all there is. */
 export function poolItem(r) {
   const id = poolId(r.ref), lib = r.source === 'acrlauncher', theirs = lib && THEIRS.shown, car = r.car, paks = r.paks;
+  const ours = car && itemOfCar(car.id);                  // (one the app installs from DOWNLOADS: DRIVE asks for that)
   return {
     id, kind: r.kind, name: r.title, subtitle: [lib && LAUNCHER.name, r.location, r.surface && r.surface.toLowerCase()].filter(Boolean).join(' · ') || null,
     description: POOL_WORDS[r.access === 'members' ? 'members' : lib ? 'library' : 'found'],
@@ -107,7 +108,7 @@ export function poolItem(r) {
       ...(car && car.telemetry ? {} : { asks: true }) } : {}),                          // (its name in a run isn't known yet: the app sends one)
     mod: { live: r.status === 'listed', ...(r.roads ? { roads: r.roads } : {}), place: r.kind === 'track' ? placeOf(r.location || place(r.title)) : null,
       car: r.kind === 'car' && ready(car) && car.name ? { name: car.name, id: car.id, cls: MOD_CLASS, telemetry: car.telemetry, group: 'Mods',
-        aliases: [], requires: id, minApp: MODS_APP, events: r.status === 'listed', ...(r.access === 'members' ? { members: true } : {}) } : null },
+        aliases: [], requires: ours ? ours.id : id, minApp: MODS_APP, events: r.status === 'listed', ...(r.access === 'members' ? { members: true } : {}) } : null },
   };
 }
 /** The rows as items beside the drivers' own mods (their items): a stage or a car someone shares there, or the catalogue has, is
