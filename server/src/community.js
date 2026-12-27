@@ -1282,7 +1282,9 @@ const FOCUS06 = {
   minApp: '0.2.28',
   name: 'Ford Focus RS WRC 06',
   subtitle: 'Daniel González · WRC 2006 · tarmac and gravel',
-  description: "Ford's 2006 World Rally Car, driven by Marcus Grönholm and Mikko Hirvonen: 300 hp, four-wheel drive, a five-speed sequential gearbox and setups for tarmac and gravel. INSTALL downloads it from Daniel González's Patreon and puts it in your game, in the BP-Ford 2007 livery. Three more liveries are in his download, to put in by hand. It's a first version: the dials, the wipers and its own damage are still to come. For practice, and for events whose organizer picks it.",
+  description: "Ford's 2006 World Rally Car, driven by Marcus Grönholm and Mikko Hirvonen: 300 hp, four-wheel drive, a five-speed sequential gearbox and setups for tarmac and gravel. INSTALL downloads it from Daniel González's Patreon and puts it in your game, in the BP-Ford 2007 livery. Three more liveries are in his download, to put in by hand. It's a first version: the dials, the wipers and its own damage are still to come. For practice, and for events whose organizer picks it. Picture: the real car, by Rob Oo (CC BY 2.0).",
+  photo: 'danielgonzalez-focus-wrc06',
+  image: `${PHOTOS_URL}/danielgonzalez-focus-wrc06.jpg`,
   author: 'Daniel González',
   tool: 'ACR Daily',
   terms: 'Free, for personal use. Downloaded only from Daniel González\'s Patreon, never hosted here: share his link, not the file. '

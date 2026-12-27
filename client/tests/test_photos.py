@@ -45,6 +45,7 @@ MAKER_SHOTS = {'balti-fafe': ('Balti Racing', 'https://www.patreon.com/cw/BaltiR
                'x7r1-puma-rally1': ('X7R1', 'https://www.patreon.com/X7R1/posts/ford-puma-rally1-179073256')}
 PARTS += tuple(MAKER_SHOTS)
 STAGE_PICTURES = ('acrp-goworow-gravel', 'contour-kuri-bush', 'contour-free-draw-hairpin', 'pf-fafe', 'vbrdjgreg-giraglia')   # (the stage file's own)
+PARTS += ('danielgonzalez-focus-wrc06',)   # (the real car, from Commons: Daniel González's Ford Focus RS WRC 06, 27 Dec 2026)
 PARTS += ('jjsimlab-evo8',)             # (JJ SimLab's car, shot in the game, 17 Dec 2026)
 PARTS += ('school-uzu',)                # (the school's own menu backdrop, from uzu's package: PRACTICE > SCHOOL, 17 Dec 2026)
 PARTS += ('practice-l',)                # (PRACTICE's tile: a driving school's Polo with its L plates, CC0, 18 Dec 2026)
