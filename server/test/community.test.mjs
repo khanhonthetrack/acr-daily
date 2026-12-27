@@ -2,7 +2,7 @@
 // and a week's time trial fixed ahead on one (src/timetrial.js setTtSlot).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { catalog, countriesOf, COMMUNITY, COMMUNITY_STAGE_IDS, itemOfStage, STAGE_EXPORTER } from '../src/community.js';
+import { catalog, countriesOf, COMMUNITY, COMMUNITY_STAGE_IDS, itemOfStage, STAGE_EXPORTER, itemOfCar } from '../src/community.js';
 import { COMMUNITY_EVENT_GROUPS } from '../src/leagues.js';
 import { localized } from '../src/i18n.js';
 import { menuName } from '../src/stages.js';
@@ -24,7 +24,7 @@ test('the catalog: tracks and cars; ACR DAILY London among the tracks, with its 
   assert.deepEqual(cars('0.2.11'), []);                              // (before 0.2.12: no car item known)
   assert.deepEqual(cars('0.2.12'), ['jjsimlab-evo8']);               // (public from 0.2.12)
   assert.deepEqual(cars('0.2.27'), ['jjsimlab-evo8']);               // (two cars need the app's one car list, 0.2.28)
-  assert.deepEqual(cars('0.2.28'), ['jjsimlab-evo8', 'x7r1-puma-rally1-nocam']);
+  assert.deepEqual(cars('0.2.28'), ['jjsimlab-evo8', 'x7r1-puma-rally1-nocam', 'danielgonzalez-focus-wrc06']);
   // (the steady view: v1's with the moving helmet camera made a player motion sick, 25 Dec 2026)
   const puma = catalog('', { app: '0.2.28' }).categories[1].items[1];
   assert.equal(puma.name, 'Ford Puma Rally1 2024');
@@ -70,6 +70,17 @@ test('X7R1\'s Ford Puma Rally1: V3, from his own Patreon, in the place of v1\'s 
   assert.ok(it.package.files.every((f) => /^[0-9a-f]{64}$/.test(f.sha256) && f.size > 0));
   assert.match(it.credits, /X7R1/);
   assert.match(it.terms, /never hosted here/);
+});
+
+test('Daniel González\'s Ford Focus RS WRC 06: from his own Patreon in one click, never from here', () => {
+  const it = catalog('https://acrdaily.com', { app: '0.2.28' }).categories[1].items[2], z = it.package.zip;
+  assert.deepEqual([it.name, it.author, it.kind, it.install, it.stages, it.carIds], ['Ford Focus RS WRC 06', 'Daniel González', 'car', undefined, undefined, undefined]);
+  assert.match(z.url, /^https:\/\/www\.patreon\.com\/file\?h=179378660&m=811340316$/);
+  assert.match(z.page, /^https:\/\/www\.patreon\.com\/DanielGonzalezdesigner\/posts\/.*-179378660$/);
+  assert.equal(it.support.url, z.page);
+  assert.deepEqual(it.package.files.map((f) => f.from.split('/').pop() === f.name && /^[0-9a-f]{64}$/.test(f.sha256)), [true, true, true]);
+  assert.match(it.terms, /never hosted here/);
+  assert.equal(itemOfCar('fordfocuswrc06').id, it.id);                 // (events that have it from the pool: DRIVE installs this)
 });
 
 test('a community stage: its item (any case), its menu name', () => {

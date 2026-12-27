@@ -1270,6 +1270,38 @@ const X7R1_PUMA = {
   },
 };
 
+// Daniel González's Ford Focus RS WRC 06 (patreon.com/DanielGonzalezdesigner; the user, 27 Dec 2026: "Maybe directly link to the
+// download"): free, and his readme says: for personal use, not to be put on other sites, share the Patreon link. So it is downloaded
+// from there by each player's own app, never hosted here. Its package has the game's car tables in it (carlist.py, from 0.2.28). His
+// zip's three liveries besides the car's own go in Documents, by hand: the app takes a mod's game packages only.
+const FOCUS06_POST = 'https://www.patreon.com/DanielGonzalezdesigner/posts/ford-focus-rs-06-179378660';
+const FOCUS06 = {
+  id: 'danielgonzalez-focus-wrc06',
+  kind: 'car',
+  carIds: ['FordFocusWRC06'],                      // (in events from the pool, src/poolmods.js; DRIVE installs this for it)
+  minApp: '0.2.28',
+  name: 'Ford Focus RS WRC 06',
+  subtitle: 'Daniel González · WRC 2006 · tarmac and gravel',
+  description: "Ford's 2006 World Rally Car, driven by Marcus Grönholm and Mikko Hirvonen: 300 hp, four-wheel drive, a five-speed sequential gearbox and setups for tarmac and gravel. INSTALL downloads it from Daniel González's Patreon and puts it in your game, in the BP-Ford 2007 livery. Three more liveries are in his download, to put in by hand. It's a first version: the dials, the wipers and its own damage are still to come. For practice, and for events whose organizer picks it.",
+  author: 'Daniel González',
+  tool: 'ACR Daily',
+  terms: 'Free, for personal use. Downloaded only from Daniel González\'s Patreon, never hosted here: share his link, not the file. '
+    + 'Not affiliated with Ford. ' + UNOFFICIAL,
+  credits: 'By Daniel González (patreon.com/DanielGonzalezdesigner), downloaded from his Patreon.',
+  support: { name: 'Patreon', url: FOCUS06_POST },
+  package: {
+    version: '1.0', acrBuild: '26756580',
+    zip: { name: 'FordFocusWRC06_v1.0.zip', size: 35044481,
+      sha256: '3488c5c9b556e852432b177fcc1691715be6cab0007696f4e27aee8f1356aff6',
+      url: 'https://www.patreon.com/file?h=179378660&m=811340316', page: FOCUS06_POST },
+    files: [
+      { name: 'FordFocusWRC06_P.pak', size: 339, sha256: 'de1d40fe03b7e9c1e854648834e8f8695b7bccc5d6261ae1450d37039e265fb2' },
+      { name: 'FordFocusWRC06_P.ucas', size: 30411744, sha256: 'f74b4b4dec14a982dae89545aed6fb3f6a3a1e4a520e545284ac1a4bd730a91e' },
+      { name: 'FordFocusWRC06_P.utoc', size: 47797, sha256: '7b5260124059da10cb1136ca24f304045fa4ec0b4d8cc029df86846fae1fc136' },
+    ].map((f) => ({ ...f, from: `FordFocusWRC06_v1.0/1_COCHE/Ford Focus RS WRC - 2006/${f.name}` })),
+  },
+};
+
 export const COMMUNITY = [
   {
     id: 'tracks',
@@ -1360,7 +1392,7 @@ export const COMMUNITY = [
       ...WRCG_ITEMS,
     ],
   },
-  { id: 'cars', name: 'CARS', items: [JJSIMLAB_EVO8, X7R1_PUMA] },
+  { id: 'cars', name: 'CARS', items: [JJSIMLAB_EVO8, X7R1_PUMA, FOCUS06] },
 ];
 
 const ITEMS = COMMUNITY.flatMap((c) => c.items);

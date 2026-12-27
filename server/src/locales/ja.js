@@ -5153,4 +5153,6 @@ export default {
   "{0} can't be in it: only mod files, pictures and plain text can be uploaded here. Take it out, or use your own link": "{0}は入れられません。ここにアップロードできるのはMODのファイル、画像、テキストだけです。取り除くか、自分のリンクを使ってください",
   "there's nothing for the game in that file": "そのファイルにはゲーム用のものが入っていません",
   "DOWNLOADS › CARS: X7R1's Ford Puma Rally1 2024 has a new version, V3. It takes the place of both older ones, with and without the helmet camera.": "ダウンロード › 車：X7R1 制作の Ford Puma Rally1 2024 に新バージョン V3。ヘルメットカメラあり・なしの旧版は、どちらもこれに置き換わります。",
+  "Daniel González · WRC 2006 · tarmac and gravel": "Daniel González · WRC 2006 · ターマックとグラベル",
+  "Ford's 2006 World Rally Car, driven by Marcus Grönholm and Mikko Hirvonen: 300 hp, four-wheel drive, a five-speed sequential gearbox and setups for tarmac and gravel. INSTALL downloads it from Daniel González's Patreon and puts it in your game, in the BP-Ford 2007 livery. Three more liveries are in his download, to put in by hand. It's a first version: the dials, the wipers and its own damage are still to come. For practice, and for events whose organizer picks it.": "マーカス・グロンホルムとミッコ・ヒルボネンが乗った、2006年のフォードのWRカーです。300馬力、4輪駆動、5速シーケンシャル、ターマック用とグラベル用のセットアップ付き。「インストール」で Daniel González の Patreon からダウンロードし、BP-Ford 2007 のリバリーでゲームに入れます。ほかの3つのリバリーもダウンロードに入っていますが、手動で入れる必要があります。最初のバージョンのため、メーターの針、ワイパー、専用のダメージはまだありません。練習用と、主催者が選んだイベント用です。",
 };
