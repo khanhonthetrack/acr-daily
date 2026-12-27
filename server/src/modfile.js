@@ -13,7 +13,7 @@
 export const LIST_IDS = ['98a3c36f5f19023e00000001', '4539726b06fc64e600000001'], CARS_ID = '299ea20659695f3600000001';
 // (client tcstage.TAKEN and CATALOGUE: the letters other sets have, and whose digests they are)
 export const TC_TAKEN = ['Ln', 'Pt', 'Th', 'Uz'];
-export const TC_OWN = { c1ec94ad: 'Vt', a7835a88: 'Vp', '7e508d3a': 'Yf', d53532de: 'Lf', '31acf99c': 'Sx', ef05c233: 'Zr' };
+export const TC_OWN = { c1ec94ad: 'Vt', a7835a88: 'Vp', '7e508d3a': 'Yf', d53532de: 'Lf', '31acf99c': 'Sx', ef05c233: 'Zr', f4b9dfaa: 'Rx' };
 
 export const MODFILE_JS = String.raw`
   var SHA_K=[];(function(){for(var n=2,i=0;i<64;n++){for(var p=true,f=2;f*f<=n;f++)if(n%f===0){p=false;break}

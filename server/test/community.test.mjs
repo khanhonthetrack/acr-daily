@@ -161,9 +161,9 @@ test('other tools\' stages: Lousã to an app that installs it (0.1.6 on), WRC Ge
   const testIds = ids(catalog('', { test: true }));
   assert.deepEqual(testIds, ['acrdaily-london', 'hattori-lousa', 'oxmod-thierache-s1', 'oxmod-chemin-erables',
     'palahi-tossa-full', 'palahi-semetin', 'neyte-rallye-du-touquet', 'seby31-crequy',
-    'acrp-goworow', 'acrp-spalona', 'acrp-spalona-1983', 'acrp-goworow-gravel', 'acrp-goworow-snow', 'acrp-jaszkowa', 'sknn-rp24-szuter',
+    'acrp-goworow', 'acrp-spalona', 'acrp-spalona-1983', 'acrp-goworow-gravel', 'acrp-goworow-snow', 'acrp-jaszkowa', 'acrp-czarna-gora', 'sknn-rp24-szuter',
     'contour-el-habal', 'contour-panuco', 'contour-kuri-bush', 'contour-free-draw-hairpin', 'pf-fafe', 'vbrdjgreg-giraglia']);
-  assert.equal(testIds.length, 21);
+  assert.equal(testIds.length, 22);
   for (const app of ['0.1.6', '0.1.7', '0.2.0']) {
     assert.deepEqual(ids(catalog('', { app })), ['acrdaily-london', 'hattori-lousa']);
   }
@@ -379,10 +379,10 @@ test('Sando Rally\'s Chile BioBio: the official download, installed by its own m
 
 test('Marcin Steblej\'s stages (22 Dec 2026): .tcacr files from their MEGA, made on the PC, credited, in events', () => {
   const of = (app) => catalog('', { app }).categories[0].items.filter((it) => it.group === 'tcacr'), ours = of('0.2.27');
-  assert.deepEqual(ours.map((it) => it.name), ['Goworów', 'Spalona', 'Spalona 1983', 'Goworów Gravel', 'Goworów Snow', 'Jaszkowa Reverse']);
+  assert.deepEqual(ours.map((it) => it.name), ['Goworów', 'Spalona', 'Spalona 1983', 'Goworów Gravel', 'Goworów Snow', 'Jaszkowa Reverse', 'Czarna Góra']);
   // (Goworów Gravel's download is the .tcacr itself, which 0.2.26 can't put in; it doesn't know Goworów Snow's name;
   // Jaszkowa Reverse, a .rar as the first three: from 0.2.26, its name in the game's menu the file's own until the app after 0.2.28)
-  assert.deepEqual(of('0.2.26').map((it) => it.name), ['Goworów', 'Spalona', 'Spalona 1983', 'Jaszkowa Reverse']);
+  assert.deepEqual(of('0.2.26').map((it) => it.name), ['Goworów', 'Spalona', 'Spalona 1983', 'Jaszkowa Reverse', 'Czarna Góra']);
   assert.ok(!catalog('', { app: '0.2.25' }).categories[0].items.some((it) => it.group === 'tcacr'), 'an app that can\'t build them');
   for (const it of ours) {
     const p = it.package;
