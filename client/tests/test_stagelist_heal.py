@@ -143,8 +143,21 @@ class Heal(unittest.TestCase):
         s = settings.load()
         s[stagelist.LOCATIONS] = {'FrencqWidehemNord': 'CoteOpale'}    # (the list made: in the game)
         settings.save(s)
-        self.assertIsNone(p._list_missing(FRENCQ))
+        with mock.patch.object(communityui.stagelist, 'present', return_value=True):
+            self.assertIsNone(p._list_missing(FRENCQ))
         self.assertIsNone(p._list_missing(dict(FRENCQ, group='sando')))  # (not a set of the list's)
+        # the mods deleted by hand, our list with them: its places are in the settings still
+        self.assertEqual(p._list_missing(FRENCQ), '')
+
+    def test_tossa_is_not_in_the_game_without_the_list(self):
+        """Its place is known by its stages' names alone: "Installed", and in no rally of the game (Discord, 27 Dec 2026)."""
+        p = self.p
+        tossa = {'id': 'palahi-tossa-full', 'group': 'albert', 'stages': [{'stageId': 'WrcgTossaFull'}, {'stageId': 'WrcgTossaNord'}]}
+        self.assertEqual(p._list_missing(tossa), '')
+        p._lists_problem = "Sando's tools aren't on this PC"
+        self.assertEqual(p._list_missing(tossa), "Sando's tools aren't on this PC", 'why, on its card')
+        with mock.patch.object(communityui.stagelist, 'present', return_value=True):
+            self.assertIsNone(p._list_missing(tossa))
 
 
 class Drive(unittest.TestCase):

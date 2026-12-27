@@ -2917,7 +2917,10 @@ class CommunityUI:
         if not theirs and not stagelist.is_open(group):
             return None
         ids = [s.get('stageId') for s in it.get('stages') or [] if s.get('stageId')]
-        if not ids or all(rallyweekend.location_preset(s) is not None for s in ids):
+        # (Tossa's places are known by their names, list or no list, and the others' stay in the settings when the mods are
+        # deleted by hand: the card said Installed, and no rally of the game had it; Discord, 27 Dec 2026)
+        here = theirs or stagelist._anyones(group) or not self._community_game or stagelist.present(self._community_game)
+        if not ids or here and all(rallyweekend.location_preset(s) is not None for s in ids):
             return None
         if getattr(self, '_lists_tools_busy', False):
             return _('Getting the tools that add it to the game…')
