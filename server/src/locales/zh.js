@@ -144,6 +144,7 @@ export default {
  "uploading needs a Steam account: link yours on your driver page, or use your own link": "上传需要 Steam 账号：请在车手页面关联，或使用你自己的链接",
  "uploads go up to {0}: use your own link for this one": "上传上限为 {0}：这个文件请使用你自己的链接",
  "we're out of space for uploads right now: use your own link": "目前没有空间接收上传：请使用你自己的链接",
+ "you can keep {0} here: delete one of your mods, or use your own link": "你在这里最多可以存放 {0}：请删除一个模组，或使用你自己的链接",
  "you already have an upload running: finish that one first": "你已经有一个上传正在进行：请先完成它",
  "we can't find that upload: start it again": "找不到这个上传：请重新开始",
  "{0} of {1} parts are missing: send it again": "{1} 个部分中缺少 {0} 个：请重新发送",

@@ -144,6 +144,7 @@ export default {
  "uploading needs a Steam account: link yours on your driver page, or use your own link": "アップロードには Steam アカウントが必要です。ドライバーページで連携するか、自分のリンクを使ってください",
  "uploads go up to {0}: use your own link for this one": "アップロードできるのは {0} までです。自分のリンクを使ってください",
  "we're out of space for uploads right now: use your own link": "今はアップロードの空きがありません。自分のリンクを使ってください",
+ "you can keep {0} here: delete one of your mods, or use your own link": "ここに置けるのは {0} までです。自分の MOD を 1 つ削除するか、自分のリンクを使ってください",
  "you already have an upload running: finish that one first": "アップロードがすでに進行中です。先にそれを終わらせてください",
  "we can't find that upload: start it again": "そのアップロードが見つかりません。最初からやり直してください",
  "{0} of {1} parts are missing: send it again": "{1} 個のうち {0} 個の部分が足りません。もう一度送ってください",

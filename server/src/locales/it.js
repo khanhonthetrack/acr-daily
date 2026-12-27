@@ -144,6 +144,7 @@ export default {
  "uploading needs a Steam account: link yours on your driver page, or use your own link": "per caricare serve un account Steam: collega il tuo sulla tua pagina pilota, o usa il tuo link",
  "uploads go up to {0}: use your own link for this one": "si può caricare fino a {0}: per questo usa il tuo link",
  "we're out of space for uploads right now: use your own link": "al momento non abbiamo più spazio per i caricamenti: usa il tuo link",
+ "you can keep {0} here: delete one of your mods, or use your own link": "qui puoi tenere {0}: elimina una delle tue mod, o usa il tuo link",
  "you already have an upload running: finish that one first": "hai già un caricamento in corso: prima finisci quello",
  "we can't find that upload: start it again": "non troviamo quel caricamento: ricomincialo",
  "{0} of {1} parts are missing: send it again": "mancano {0} parti su {1}: invialo di nuovo",

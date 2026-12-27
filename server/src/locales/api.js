@@ -464,6 +464,7 @@ export const API_MESSAGES = [
   "only a .zip or a .tcacr can be uploaded here: we can't look inside the others. Make it a .zip, or use your own link",
   "uploads go up to {0}: use your own link for this one",
   "we're out of space for uploads right now: use your own link",
+  "you can keep {0} here: delete one of your mods, or use your own link",
   "you already have an upload running: finish that one first",
   "we can't find that upload: start it again",
   "{0} of {1} parts are missing: send it again",

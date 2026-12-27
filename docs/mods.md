@@ -50,8 +50,8 @@ The form asks (26 Dec 2026): **Upload it here** or **Use my own link**. `server/
 
 - **Only its author's own upload is ever kept.** Nothing is copied here from a link, from ACR Launcher's library or from a driver's game, and a mod *for
   supporters only* can't be hosted. The box they tick says that ACR Daily can keep the file and pass it on until they delete it.
-- **A Steam account is needed** (an email address can make many accounts). Limits: 6 GB a file, 1 TB for everyone, none a driver but two uploads at a time (`HOST` in `modhost.js`;
-  `MODS_MAX_GB` in `wrangler.toml` changes the last one). 1 TB is about 15 dollars a month on R2 when it's full.
+- **A Steam account is needed** (an email address can make many accounts). Limits: 6 GB a file, 15 GB a driver, 200 GB for everyone (`HOST` in `modhost.js`;
+  `MODS_MAX_GB` in `wrangler.toml` changes the last one). 200 GB is about 3 dollars a month on R2.
 - **Uploading**: in parts of 48 MB, one after the other. A part that fails is sent again; after a closed page, sending the same file again goes on where it was,
   within two days. The form is checked before the first byte goes up.
 - **No programs in it** (27 Dec 2026; R2 scans nothing for viruses). A `.zip` can hold the mod's files, pictures and plain text, and nothing else; a `.tcacr`, whose
