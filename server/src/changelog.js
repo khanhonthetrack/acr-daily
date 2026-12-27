@@ -80,6 +80,7 @@ export const CHANGELOG = [
       FIX(N_("Ranked and World Rally Series: our big BREAK board no longer covers NEXT STAGE and the times on the game's results screen.")),
       BETTER(N_("On the results screen, the countdown to your next stage is now on a small board in the bottom right corner.")),
       FIX(N_("DOWNLOADS: a track no longer says Installed while the game's rallies don't have it. It says why, if the app knows, and TRY AGAIN adds it.")),
+      BETTER(N_("DOWNLOADS › CARS: X7R1's Ford Puma Rally1 2024 has a new version, V3. It takes the place of both older ones, with and without the helmet camera.")),
     ],
   },
   {
