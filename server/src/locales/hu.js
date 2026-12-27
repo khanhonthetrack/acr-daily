@@ -366,7 +366,7 @@ export default {
  "Teams nominate up to {0} drivers before each event opens.": ["A csapatok minden esemény előtt legfeljebb {0} versenyzőt jelölnek."],
  "Each team's worst {0} rounds are dropped.": ["Minden csapat leggyengébb {0} fordulója kiesik."],
  "Your results go up to the last stage you've finished. The later stages show as you drive on.": "Az eredményeket az utolsó befejezett szakaszodig látod. A későbbiek menet közben jelennek meg.",
- "Published mods are in the pool, for community time trials and your own events. Any other stage in your game joins it with its first clean run.": "A megjelent modok bekerülnek a választékba, a közösségi időfutamokhoz és a saját eseményeidhez. A játékod bármely más szakasza az első tiszta végigvezetéssel kerül be.",
+ "Published mods are in the pool, for community time trials and your own events.": "A megjelent modok bekerülnek a választékba, a közösségi időfutamokhoz és a saját eseményeidhez.",
  "Put your stage on the map: pull its line onto the real road on the MODS page, and it has its satellite picture.": "Tedd térképre a szakaszodat: a MODOK oldalon húzd a vonalát a valódi útra, és megkapja a műholdképét.",
  "Put it on the map": "Tedd térképre",
  "Find the place": "Keresd meg a helyet",

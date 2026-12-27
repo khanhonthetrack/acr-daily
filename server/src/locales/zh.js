@@ -366,7 +366,7 @@ export default {
  "Teams nominate up to {0} drivers before each event opens.": ["每场赛事开放前，车队最多提名 {0} 名车手。"],
  "Each team's worst {0} rounds are dropped.": ["去掉每队最差的 {0} 轮成绩。"],
  "Your results go up to the last stage you've finished. The later stages show as you drive on.": "你能看到截至你最后完成的赛段的成绩。后面的赛段会随着你继续比赛而显示。",
- "Published mods are in the pool, for community time trials and your own events. Any other stage in your game joins it with its first clean run.": "已发布的模组都在可选范围内，社区计时赛和你自己办的赛事都能用。游戏里的其他赛段，只要有人干净跑完一次就会加入。",
+ "Published mods are in the pool, for community time trials and your own events.": "已发布的模组都在可选范围内，社区计时赛和你自己办的赛事都能用。",
  "Put your stage on the map: pull its line onto the real road on the MODS page, and it has its satellite picture.": "把你的赛段放到地图上：在“模组”页面把它的线拖到真实道路上，就有卫星图了。",
  "Put it on the map": "放到地图上",
  "Find the place": "查找地点",

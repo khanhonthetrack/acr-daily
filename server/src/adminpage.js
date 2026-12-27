@@ -467,7 +467,7 @@ function mod(m,kind){var it=el('div','item'),top=el('div','top'),p='/api/admin/m
   it.appendChild(acts);it.appendChild(modEdit(m,p));return it}
 // ---- the pool's stages and cars the app doesn't install (src/poolmods.js, docs/acr-launcher.md): ACR Launcher's library, read every
 // hour, and what drivers have in their own games. What to do here: say a car's class, put a found one's name and place right, list or hide it.
-var POOLSAYS={waiting:'waiting',listed:'in the pool',gone:'gone from the library',hidden:'hidden'};
+var POOLSAYS={waiting:'seen in a game, not shown: nobody has shared it',listed:'in the pool',gone:'gone from the library',hidden:'hidden'};
 function poolMod(m){var it=el('div','item'),top=el('div','top'),p='/api/admin/poolmods/'+m.ref,i={},car=m.car||{},ch=el('div','chips');
   add(top,el('span','t',m.title),el('span','s',{track:'stage',car:'car'}[m.kind]+' · by '+m.author+' · '+(m.source==='acrlauncher'?'ACR Launcher library':'found in drivers\\' games')+' · '+POOLSAYS[m.status]));it.appendChild(top);
   [m.version&&'version '+m.version,m.location&&m.location+(m.surface?' · '+m.surface:''),m.access==='members'&&'supporters only',m.paks.join(', '),m.roads&&(m.roads.done.length?'new road since its update: '+m.roads.done.join(', '):'updated '+when(m.roads.since)+': roads asked of drivers again'),m.held.length&&'set by you: '+m.held.join(', ')].forEach(function(x){if(x)ch.appendChild(el('span','chip',x))});

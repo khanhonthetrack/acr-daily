@@ -366,7 +366,7 @@ export default {
  "Teams nominate up to {0} drivers before each event opens.": ["チームは各イベントの開始前に最大 {0} 人を指名します。"],
  "Each team's worst {0} rounds are dropped.": ["各チームの下位 {0} ラウンドを除外します。"],
  "Your results go up to the last stage you've finished. The later stages show as you drive on.": "結果は、あなたが最後に完走したステージの分まで表示されます。その先は、走り進めると表示されます。",
- "Published mods are in the pool, for community time trials and your own events. Any other stage in your game joins it with its first clean run.": "公開された MOD は選択リストに入り、コミュニティタイムトライアルや自分のイベントで使えます。ゲーム内のほかのステージも、最初のクリーンな完走で入ります。",
+ "Published mods are in the pool, for community time trials and your own events.": "公開された MOD は選択リストに入り、コミュニティタイムトライアルや自分のイベントで使えます。",
  "Put your stage on the map: pull its line onto the real road on the MODS page, and it has its satellite picture.": "自作ステージを地図に置けます。MOD ページで線を実際の道の上に動かすと、衛星写真が付きます。",
  "Put it on the map": "地図に置く",
  "Find the place": "場所を探す",

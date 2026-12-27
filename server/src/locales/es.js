@@ -366,7 +366,7 @@ export default {
  "Teams nominate up to {0} drivers before each event opens.": ["Los equipos designan a {0} piloto antes de cada evento.", "Los equipos designan hasta {0} pilotos antes de cada evento."],
  "Each team's worst {0} rounds are dropped.": ["Se descarta la peor ronda de cada equipo.", "Se descartan las {0} peores rondas de cada equipo."],
  "Your results go up to the last stage you've finished. The later stages show as you drive on.": "Ves los resultados hasta el último tramo que has terminado. Los siguientes aparecen según avanzas.",
- "Published mods are in the pool, for community time trials and your own events. Any other stage in your game joins it with its first clean run.": "Los mods publicados están en la selección, para las contrarreloj de la comunidad y tus propios eventos. Cualquier otro tramo de tu juego entra con su primera pasada limpia.",
+ "Published mods are in the pool, for community time trials and your own events.": "Los mods publicados están en la selección, para las contrarreloj de la comunidad y tus propios eventos.",
  "Put your stage on the map: pull its line onto the real road on the MODS page, and it has its satellite picture.": "Pon tu tramo en el mapa: arrastra su línea sobre la carretera real en la página MODS y tendrá su imagen de satélite.",
  "Put it on the map": "Ponerlo en el mapa",
  "Find the place": "Busca el lugar",

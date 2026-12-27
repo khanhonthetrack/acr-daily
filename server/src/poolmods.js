@@ -11,8 +11,10 @@
 //                updates it and takes it out, ACR Daily never downloads it. Its stages' and cars' ids are read from the
 //                package's own index, a few hundred KB of it (packageIds).
 //   found        anything else drivers have in their game: put in by hand, or their maker's supporters' only. The app tells the
-//                site of a clean run on a stage nobody has listed (poolRun), and that run puts it in the pool (the user, 26 Dec
-//                2026: no waiting for more drivers); the admin can hide it. A car waits for the admin's word.
+//                site of a clean run on or in it (poolRun). That is a note for the admin and nothing more: nobody could get it, so it
+//                is shown nowhere (the user, 27 Dec 2026, on a Ford Focus that was suddenly there: "they have to both UPLOAD IT and
+//                then drive it. Whats the point of showing the mod if you cant download it?"). It is on the site once its maker
+//                shares it (src/mods.js), or the admin lists it with a page where it can be got (gettable).
 //
 // Each stage is drivable online once it has a route: the first clean run on it, whoever's (src/index.js contributeRoute, as for
 // the game's own new stages; one read from the files shows on its card, but its name there is a guess, so no event has it before
@@ -91,6 +93,9 @@ function carNamed(r, rows) {
   return { ...r, car: { ...r.car, name: name || r.ref } };
 }
 
+/** Whether players can get it anywhere: from ACR Launcher's library, from our own DOWNLOADS (a car we install), or at its maker's page. */
+const gettable = (r) => r.source === 'acrlauncher' || !!(r.car && itemOfCar(r.car.id)) || !!r.author_url;
+
 /** A row -> the catalogue's item. install 'launcher': the app only looks whether it is in the game (its stages' ids, a car's
  *  files: carFiles), and opens ACR Launcher for it. library: it is in that one's list; else its maker's page is all there is. */
 export function poolItem(r) {
@@ -112,14 +117,14 @@ export function poolItem(r) {
   };
 }
 /** The rows as items beside the drivers' own mods (their items): a stage or a car someone shares there, or the catalogue has, is
- *  that one, once; one drivers have found that is in ACR Launcher's library too is the library's. Those that were never listed are nobody's yet. */
+ *  that one, once; one drivers have found that is in ACR Launcher's library too is the library's. Those that were never listed are nobody's yet, and those nobody could get aren't shown. */
 export function poolItems(rows, others = []) {
   const live = others.filter((it) => it.mod.live), has = new Set(live.flatMap((it) => it.stages.map((s) => low(s.stageId))));
   const cars = new Set(live.map((it) => it.mod.car && low(it.mod.car.id)).filter(Boolean)), out = new Map();
   const first = (r) => (r.status !== 'listed' ? 2 : r.source === 'acrlauncher' ? 0 : 1);
   for (const r of [...rows].sort((a, b) => first(a) - first(b))) {
     const stages = r.stages.filter((s) => !has.has(low(s.stageId)) && !OWN_STAGES.has(low(s.stageId))), id = r.car && r.car.id ? low(r.car.id) : null;
-    if (r.status === 'waiting' || (r.stages.length && !stages.length)) continue;
+    if (r.status === 'waiting' || (r.status === 'listed' && !gettable(r)) || (r.stages.length && !stages.length)) continue;
     // (a car that is another entry's now is on no list, but events made in it still know it by its name here)
     const now = id && cars.has(id) ? 'gone' : r.status;
     if (now === 'gone' && id && !r.car.name) continue;
@@ -391,7 +396,8 @@ export async function poolRun(req, env, me, now, { json, err, check }) {
   if (day.n >= MAX.runsPerDay) return json({ added: false, reason: 'enough for today' });
   const stage = await stageRun(env, me, now, b, track, await poolRows(env)), car = await carRun(env, me, now, b, await poolRows(env));
   if ((stage && stage.listed) || (car && car.listed)) await modsChanged(env, now);
-  return json({ added: !!(stage || car), ...(stage ? { stage } : {}), ...(car ? { car } : {}) });
+  // (what isn't on the site isn't spoken of in the app either)
+  return json({ added: !!(stage || car), ...(stage && stage.listed ? { stage } : {}), ...(car && car.listed ? { car } : {}) });
 }
 
 /** The run's stage, when it is in no list: -> {name, listed} or null (nothing to learn from it). */
@@ -407,10 +413,10 @@ async function stageRun(env, me, now, b, track, rows) {
     { ref: freeRef(rows, slug(pak)), source: 'found', kind: 'track', title: titleOf(pak), author: 'its maker', location: null, surface: null, paks: [], stages: [], car: null, held: [], status: 'waiting', created: now };
   if (row.status === 'hidden' || row.status === 'gone') return says;
   const taken = await env.DB.prepare('SELECT stage_id FROM routes WHERE track = ?').bind(track).first();
-  // (a name with a bad word in it, or one another stage's route has already: the admin's turn)
-  const listed = row.status === 'listed', enough = !me.banned && !taken && ![row.title, track, ...ids.map(stageName)].some(badWord);
+  // (only a stage of a mod that is in already joins by itself; not with a bad word in its name, or one another stage's route has)
+  const listed = row.status === 'listed', enough = listed && gettable(row) && !me.banned && !taken && ![row.title, track, ...ids.map(stageName)].some(badWord);
   const stages = row.stages.concat((listed ? [id] : ids).filter((i) => !row.stages.some((s) => low(s.stageId) === low(i))).map((i) => ({ stageId: i, name: stageName(i) })));
-  const to = { ...row, paks: withPak(row, pak), stages: enough || !listed ? stages.slice(0, MAX.stages) : row.stages, status: enough ? 'listed' : row.status, updated: now };
+  const to = { ...row, paks: withPak(row, pak), stages: enough || !listed ? stages.slice(0, MAX.stages) : row.stages, status: row.status, updated: now };
   await env.DB.batch([...(enough || !listed ? [putStmt(env, to)] : []), ...(enough ? [env.DB.prepare(`INSERT OR IGNORE INTO routes (track, points, length, updated, stage_id, contributed_by)
     SELECT ?1, ?2, ?3, ?4, ?5, ?6 WHERE NOT EXISTS (SELECT 1 FROM routes WHERE lower(stage_id) = lower(?5))`).bind(track, x.points, info.length, now, id, me.steam_id)] : [])]);
   return { ...says, listed: enough };
@@ -474,6 +480,7 @@ export async function poolAdmin(req, env, path, now, { json, err }, opts = {}) {
   if (b.action === 'list') {
     if (r.kind === 'track' && !r.stages.length) return err('status: it has no stages yet', 409);
     if (r.kind === 'car' && !(r.car && r.car.id)) return err("status: its id in the game isn't known yet: a run in it says it", 409);
+    if (!gettable(r)) return err('status: nobody could get it: say its page first, where it can be downloaded', 409);
     r.status = 'listed';
   }
   const stmts = [putStmt(env, { ...(r.status === 'listed' ? carNamed(r, await poolRows(env)) : r), updated: now })];

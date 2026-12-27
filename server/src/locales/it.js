@@ -366,7 +366,7 @@ export default {
  "Teams nominate up to {0} drivers before each event opens.": ["Le squadre nominano {0} pilota prima di ogni evento.", "Le squadre nominano fino a {0} piloti prima di ogni evento."],
  "Each team's worst {0} rounds are dropped.": ["Si scarta il turno peggiore di ogni squadra.", "Si scartano i {0} turni peggiori di ogni squadra."],
  "Your results go up to the last stage you've finished. The later stages show as you drive on.": "Vedi i risultati fino all'ultima prova che hai concluso. Le successive compaiono man mano che guidi.",
- "Published mods are in the pool, for community time trials and your own events. Any other stage in your game joins it with its first clean run.": "Le mod pubblicate sono nella selezione, per le prove a tempo della community e i tuoi eventi. Ogni altra prova nel tuo gioco entra con la prima guida pulita.",
+ "Published mods are in the pool, for community time trials and your own events.": "Le mod pubblicate sono nella selezione, per le prove a tempo della community e i tuoi eventi.",
  "Put your stage on the map: pull its line onto the real road on the MODS page, and it has its satellite picture.": "Metti la tua prova sulla mappa: trascina la sua linea sulla strada vera nella pagina MODS, e avrà la sua foto satellitare.",
  "Put it on the map": "Mettila sulla mappa",
  "Find the place": "Trova il luogo",
