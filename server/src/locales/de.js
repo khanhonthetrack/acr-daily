@@ -5168,5 +5168,5 @@ export default {
  "start the shakedown first: your team pays the entry then. You can retire on it": "starte zuerst den Shakedown: dabei zahlt dein Team das Startgeld. Du kannst dort aufgeben",
   "A clear view of the results in ranked rallies": "Freie Sicht auf die Ergebnisse in Ranglisten-Rallyes",
   "Ranked and World Rally Series: our big BREAK board no longer covers NEXT STAGE and the times on the game's results screen.": "Ranglisten-Rallyes und World Rally Series: Unsere große Pausentafel verdeckt im Ergebnisbildschirm des Spiels nicht mehr NEXT STAGE und die Zeiten.",
-  "On the results screen, the countdown to your next stage is now on a small board in the bottom right corner.": "Im Ergebnisbildschirm steht der Countdown bis zu deiner nächsten Etappe jetzt auf einer kleinen Tafel unten rechts.",
+  "On the results screen, the countdown to your next stage is now on a small board in the bottom right corner.": "Im Ergebnisbildschirm steht der Countdown bis zu deiner nächsten Prüfung jetzt auf einer kleinen Tafel unten rechts.",
 };
