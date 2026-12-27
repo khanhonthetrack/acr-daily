@@ -144,7 +144,6 @@ export default {
  "uploading needs a Steam account: link yours on your driver page, or use your own link": "a feltöltéshez Steam-fiók kell: kapcsold össze a tiédet a versenyzői oldaladon, vagy használd a saját linkedet",
  "uploads go up to {0}: use your own link for this one": "legfeljebb {0} tölthető fel: ehhez használd a saját linkedet",
  "we're out of space for uploads right now: use your own link": "most nincs több helyünk a feltöltésekhez: használd a saját linkedet",
- "you can keep {0} here: delete one of your mods, or use your own link": "{0} fájlt tarthatsz itt: törölj egyet a modjaid közül, vagy használd a saját linkedet",
  "you already have an upload running: finish that one first": "már fut egy feltöltésed: előbb azt fejezd be",
  "we can't find that upload: start it again": "nem találjuk ezt a feltöltést: kezdd újra",
  "{0} of {1} parts are missing: send it again": "hiányzó részek: {0} / {1}, küldd el újra",

@@ -69,7 +69,7 @@ test('hosted here, end to end: uploaded, its sender drives it, up, installed fro
   assert.equal((await call(`/api/mods/${id}/go`)).status, 404);
   assert.equal((await drive(id, SHA(BYTES))).data.ready, true);
   const wait = (await call('/api/admin/mods', { admin: true })).data;
-  assert.deepEqual([wait.mods[0].hosted, wait.mods[0].fileAt, wait.storage], [true, filePath(up, 'Hill Road.zip'), { on: true, files: 1, bytes: 2500, max: 200e9 }]);
+  assert.deepEqual([wait.mods[0].hosted, wait.mods[0].fileAt, wait.storage], [true, filePath(up, 'Hill Road.zip'), { on: true, files: 1, bytes: 2500, max: 1000e9 }]);
   assert.equal((await publish(id)).status, 200);
   // up: a card, and one click in the app
   const card = (await call('/api/mods')).data.mods[0];
@@ -126,8 +126,10 @@ test('what is refused before anything is uploaded', async () => {
   assert.equal((await begin(big(6.1e9))).status, 413);
   assert.equal((await begin(big(6e9, 'a'))).status, 200);
   assert.equal((await begin(big(6e9, 'b'))).status, 200);
-  assert.match((await begin(big(4e9))).data.error, /you can keep 15 GB here/);
   assert.match((await begin(big(1e9))).data.error, /already have an upload running/);
+  db.exec("UPDATE mod_uploads SET status = 'done'");
+  assert.equal((await begin(big(5e9, 'c'))).status, 200, 'as much as they like: 17 GB of one driver');
+  db.exec("DELETE FROM mod_uploads WHERE size = 5e9");
   env.MODS_MAX_GB = '13';
   assert.deepEqual([(await begin(big(2e9), 2)).status, (await begin(big(0.5e9), 2)).status], [507, 200], 'the whole site has its limit');
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM mod_uploads').get().n, 3);

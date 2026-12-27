@@ -35,8 +35,7 @@ const MB = 1 << 20, DAY = 86400000;
 export const HOST = {
   part: 48 * MB,             // (R2's own rules: 5 MB at least, all the same size but the last)
   fileMax: 6e9,              // one mod's file
-  driverMax: 15e9,           // all of one driver's
-  allMax: 200e9,             // everyone's together: about 3 dollars a month (R2: 0.015 a GB; downloads cost nothing). MODS_MAX_GB in wrangler.toml changes it
+  allMax: 1000e9,            // everyone's together (no limit a driver: the user, 27 Dec 2026): 15 dollars a month when full (R2: 0.015 a GB; downloads cost nothing). MODS_MAX_GB in wrangler.toml changes it
   openMax: 2,                // uploads a driver has under way at once
   openMs: 2 * DAY,           // one that was cut off is kept this long, to go on with
   spareMs: DAY,              // a whole one that no mod has (the form never sent, a new version in its place)
@@ -76,13 +75,12 @@ export async function startUpload(env, me, file, now, { json, err }) {
   const id = rand();
   // (the limits in the insert itself: two begun at once can't both slip under them)
   const r = await env.DB.prepare(`INSERT INTO mod_uploads (id, steam_id, name, size, sha256, r2, status, created, updated) SELECT ?1, ?2, ?3, ?4, ?5, NULL, 'open', ?6, ?6
-    WHERE (${TAKEN}) + ?4 <= ?7 AND (${TAKEN} AND steam_id = ?2) + ?4 <= ?8 AND (SELECT COUNT(*) FROM mod_uploads WHERE steam_id = ?2 AND status = 'open') < ?9`)
-    .bind(id, me.steam_id, file.name, file.size, file.sha256, now, maxAll(env), HOST.driverMax, HOST.openMax).run();
+    WHERE (${TAKEN}) + ?4 <= ?7 AND (SELECT COUNT(*) FROM mod_uploads WHERE steam_id = ?2 AND status = 'open') < ?8`)
+    .bind(id, me.steam_id, file.name, file.size, file.sha256, now, maxAll(env), HOST.openMax).run();
   if (!r.meta.changes) {
-    const q = await env.DB.prepare(`SELECT (${TAKEN}) AS all_, (${TAKEN} AND steam_id = ?1) AS mine`).bind(me.steam_id).first();
+    const q = await env.DB.prepare(`SELECT (${TAKEN}) AS all_`).first();
     return q.all_ + file.size > maxAll(env) ? err("we're out of space for uploads right now: use your own link", 507)
-      : q.mine + file.size > HOST.driverMax ? err(`you can keep ${gb(HOST.driverMax)} here: delete one of your mods, or use your own link`, 413)
-        : err('you already have an upload running: finish that one first', 429);
+      : err('you already have an upload running: finish that one first', 429);
   }
   try {
     const m = await env.MODS.createMultipartUpload(keyOf(id), { httpMetadata: { contentType: 'application/octet-stream' } });
