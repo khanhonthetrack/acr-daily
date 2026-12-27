@@ -1656,7 +1656,7 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
         var r=el('div','st');add(r,el('span','no',sh?'SD':'SS'+(no-sd)));if(sh)r.title=${tq('Shakedown')};
         // (every location's stages, the one new stages come from first: an event may cross several)
         var ss=el('select');[rally()].concat(CAT.rallies.filter(function(x){return x!==rally()})).forEach(function(g){if(!g)return;
-          var og=el('optgroup');og.label=TD(g.name);g.stages.forEach(function(x){opt(og,x.track,x.name+' · '+km(x.lengthM)+(x.members?' · '+${tq('supporters only')}:''),s.track)});ss.appendChild(og)});
+          var og=el('optgroup');og.label=TD(g.name);g.stages.forEach(function(x){opt(og,x.track,x.name+' · '+km(x.lengthM)+(x.from&&x.from!==x.name?' · '+F(${tq('in the {0} download')},x.from):'')+(x.members?' · '+${tq('supporters only')}:''),s.track)});ss.appendChild(og)});
         // (a stage no event can take any more, in an event made before: shown as it is, until another is picked)
         if(!stageOf(s.track))opt(ss,s.track,String(s.track||'?'),s.track);
         ss.setAttribute('aria-label',${tq('Stage')});ss.onchange=function(){s.track=this.value;S.touched=true;summary()};

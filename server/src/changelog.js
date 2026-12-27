@@ -88,7 +88,7 @@ export const CHANGELOG = [
     changes: [
       NEW(N_("MODS on the website: send in your own stage or car and drive each stage clean once. Once it is checked, everyone has it in DOWNLOADS.")),
       NEW(N_("Rate every stage, car, livery and setup with 1 to 5 stars: click the stars in DOWNLOADS or on the website. Sort by top rated to find the good ones.")),
-      NEW(N_("Published mods are in the pool, for community time trials and your own events. Any other stage in your game joins it with its first clean run.")),
+      NEW(N_("Published mods are in the pool, for community time trials and your own events.")),
       NEW(N_("Shakedown, one stage to try the car that counts for nothing: in ONLINE RALLIES if the organizer adds one, in ROAD TO PRO before every championship rally.")),
       NEW(N_("ACR LAUNCHER opens ACR Launcher, the mod manager. DOWNLOADS lists its library and shows what's in your game: stages and cars from it can be driven here too.")),
       NEW(N_("DOWNLOADS › MY MODS: FIND MODS ON THIS PC finds stages and cars that aren't in your game yet, like a zip you never installed. INSTALL puts them in.")),

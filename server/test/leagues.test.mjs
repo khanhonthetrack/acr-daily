@@ -460,6 +460,9 @@ test('the overtake.gg stages in events too (14 Dec 2026), each place with the fi
   const cat = catalog(routes);
   assert.deepEqual(cat.rallies.slice(5).map((r) => r.name), ['Côte d\'Opale', 'JAnVi Stages', 'Rallye du Touquet', 'Thiérache']);
   const by = Object.fromEntries(cat.rallies.map((r) => [r.name, r]));
+  // (one of several stages in one download says which: 27 Dec 2026)
+  assert.ok(by['Côte d\'Opale'].stages.filter((s) => s.requires === 'neyte-rallye-du-touquet').every((s) => s.from === 'Rallye du Touquet'));
+  assert.ok(by['Côte d\'Opale'].stages.filter((s) => s.requires === 'seby31-crequy').every((s) => s.from === undefined));
   assert.deepEqual(by['Côte d\'Opale'].stages.map((s) => [s.name, s.requires, s.minApp]),
     [['Camiers - Longvilliers', 'neyte-rallye-du-touquet', '0.2.27'], ['Frencq - Widehem', 'neyte-rallye-du-touquet', '0.2.27']]);
   assert.equal(by['Rallye du Touquet'].stages[0].requires, 'seby31-crequy');

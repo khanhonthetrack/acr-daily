@@ -6,7 +6,7 @@ GitHub release, MEGA, MediaFire, their own site), or uploaded to ACR Daily ([bel
 holds what the mod is and the size and SHA-256 of the file. Everyone else finds it on the website's `/mods` page
 and in the app's DOWNLOADS, installs it, rates it, and drives it in community time trials and in the events organizers make.
 
-This is one of several ways a mod gets into the pool: ACR Launcher's library and mods put in by hand are the others, and
+This is one of several ways a mod gets into the pool: ACR Launcher's library is the other (a mod somebody only has in their game isn't shown), and
 [acr-launcher.md](acr-launcher.md) has the whole picture.
 
 App 0.2.33 or newer (`MODS_APP` in `server/src/modset.js`); older apps don't get the drivers' mods in their lists.
