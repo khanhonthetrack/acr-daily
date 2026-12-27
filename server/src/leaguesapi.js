@@ -80,7 +80,6 @@ import { noticesStmt, noticeStmt } from './social.js';
 import { applyRealWeather, findPlaces } from './realweather.js';
 import { budgetForApp, budgetOf, chargeRepairs, entryFeeStmt, eventBudget, PAID_SQL, refusal, seasonBudgetAdjust, seasonBudgetField,
   seasonBudgetOut, teamBalance, teamIdOf } from './teambudget.js';
-import { CAREER } from './careerdata.js';
 import { careerDnf, careerForEvents, careerRepairs, careerShakedown, careerStage, careerStart, careerSuperrally, careerWreck } from './careerhooks.js';
 
 const json = (data, status = 200) => new Response(jsonText(data), {
@@ -1238,12 +1237,12 @@ export async function crewsOfEvent(env, eventId) {
 }
 
 /** How many stages of an event a driver in the middle of it sees the results of: those they have done (hidden.js upTo), or null: all.
- *  A championship's or a rally's whose organizer turned it on (rules.ownStages), and CAREER's from its first official
- *  rally on (the user, 26 Dec 2026; not the New Year Warm-Up before it); not a live one's (its drivers follow each
+ *  A championship's or a rally's whose organizer turned it on (rules.ownStages), and every rally of CAREER's (the user,
+ *  26 Dec 2026; the New Year Warm-Up's too since its results are linked on /career, 27 Dec 2026); not a live one's (its drivers follow each
  *  other), nor for its staff, who steward it. entry: the driver's, or null. */
 function upToOf(ev, l, role, entry, now) {
   if (!entry || !STEWARDED.has(l.kind) || isStaff(role) || isLiveEvent(ev, l.kind)) return null;
-  if (!(l.career && ev.opens >= CAREER.opens) && !(JSON.parse(ev.rules || '{}') || {}).ownStages) return null;
+  if (!l.career && !(JSON.parse(ev.rules || '{}') || {}).ownStages) return null;
   return entryState(entry, ev, now).status === 'running' ? entry.done : null;
 }
 

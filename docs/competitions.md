@@ -87,7 +87,7 @@ rally) or imported from a spreadsheet.
   event's live map is drawn only for those who can see the stages (`server/src/hidden.js`).
 - **Results up to your own stage** (*When can drivers see the results?*: straight away, stage by
   stage, or when the event is over, which is the *Hidden* times above; `rules.ownStages`; off unless the organizer turns it on, always on in
-  ROAD TO PRO from Season 1's first rally; not in the New Year Warm-Up). Whoever is in the middle of the event sees its results as they stood after the last stage they finished: those
+  ROAD TO PRO, the New Year Warm-Up included). Whoever is in the middle of the event sees its results as they stood after the last stage they finished: those
   stages' times, and the places and gaps after them (`hidden.js` `upTo`, `leaguesapi.js` `upToOf`). A later retirement doesn't show
   yet either. All of it shows once they finish or retire, or the event ends. The organizers and whoever isn't driving in it see
   everything. For championships' events and rallies; not live ones, and not together with live splits.

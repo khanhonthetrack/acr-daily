@@ -355,7 +355,7 @@ test('in the middle of a rally: its results as they stood after my last stage, a
   // CAREER's have it without the rule; once it is over: all of it
   rules({});
   db.prepare("UPDATE leagues SET career = 'rookie-m'").run();
-  assert.equal((await see(BEN)).upTo, undefined, 'the Warm-Up, before the first official rally: all of it');
+  assert.equal((await see(BEN)).upTo, 1, 'the Warm-Up too, before the first official rally');
   db.prepare('UPDATE league_events SET opens = ?, closes = ? WHERE id = ?').run(Date.UTC(2027, 0, 5), Date.UTC(2027, 0, 12), id);
   assert.equal((await see(BEN, { now: Date.UTC(2027, 0, 6) })).upTo, 1);
   db.prepare('UPDATE league_events SET opens = ?, closes = ? WHERE id = ?').run(NOW - 3600000, NOW + 86400000, id);
