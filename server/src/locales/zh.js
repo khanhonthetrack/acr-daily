@@ -5133,6 +5133,7 @@ export default {
   "A clear view of the results in ranked rallies": "排位拉力赛的成绩画面不再被遮挡",
   "Ranked and World Rally Series: our big BREAK board no longer covers NEXT STAGE and the times on the game's results screen.": "排位拉力赛和 World Rally Series：我们的大休息面板不再遮挡游戏成绩画面上的 NEXT STAGE 和时间。",
   "On the results screen, the countdown to your next stage is now on a small board in the bottom right corner.": "在成绩画面上，距离下一赛段的倒计时现在显示在右下角的小面板里。",
+  "DOWNLOADS: a track no longer says Installed while the game's rallies don't have it. It says why, if the app knows, and TRY AGAIN adds it.": "下载：赛段还没有加入游戏的拉力赛时，不再显示“已安装”。应用知道原因时会说明，点“重试”即可加入。",
   "We can't look inside a .7z or .rar, so it can't be uploaded here. Make it a .zip, or use your own link.": "我们无法查看 .7z 或 .rar 里的内容，所以不能在这里上传。请改成 .zip，或使用你自己的链接。",
   "There's a file in it that can't be uploaded here: {0}. Only mod files, pictures and plain text can. Take it out, or use your own link.": "里面有一个不能在这里上传的文件：{0}。只能包含模组文件、图片和纯文本。请把它删掉，或使用你自己的链接。",
   "only a .zip or a .tcacr can be uploaded here: we can't look inside the others. Make it a .zip, or use your own link": "这里只能上传 .zip 或 .tcacr：其他格式我们无法查看内容。请改成 .zip，或使用你自己的链接",

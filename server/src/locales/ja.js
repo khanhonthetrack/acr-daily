@@ -5133,6 +5133,7 @@ export default {
   "A clear view of the results in ranked rallies": "ランクラリーのリザルトが見やすくなりました",
   "Ranked and World Rally Series: our big BREAK board no longer covers NEXT STAGE and the times on the game's results screen.": "ランクラリーとWorld Rally Series：ゲームのリザルト画面で、大きな休憩ボードがNEXT STAGEやタイムを隠さなくなりました。",
   "On the results screen, the countdown to your next stage is now on a small board in the bottom right corner.": "リザルト画面では、次のステージまでのカウントダウンが右下の小さなボードに表示されます。",
+  "DOWNLOADS: a track no longer says Installed while the game's rallies don't have it. It says why, if the app knows, and TRY AGAIN adds it.": "ダウンロード：ゲームのラリーに入っていないコースが「インストール済み」と表示されなくなりました。アプリに原因がわかる場合は表示し、「もう一度」で追加できます。",
   "We can't look inside a .7z or .rar, so it can't be uploaded here. Make it a .zip, or use your own link.": ".7zと.rarは中身を確認できないため、ここにはアップロードできません。.zipにするか、自分のリンクを使ってください。",
   "There's a file in it that can't be uploaded here: {0}. Only mod files, pictures and plain text can. Take it out, or use your own link.": "ここにアップロードできないファイルが入っています：{0}。入れられるのはMODのファイル、画像、テキストだけです。取り除くか、自分のリンクを使ってください。",
   "only a .zip or a .tcacr can be uploaded here: we can't look inside the others. Make it a .zip, or use your own link": "ここにアップロードできるのは.zipか.tcacrだけです。ほかの形式は中身を確認できません。.zipにするか、自分のリンクを使ってください",
