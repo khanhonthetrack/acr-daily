@@ -538,8 +538,16 @@ class World(unittest.TestCase):
         with open(os.path.join(os.path.dirname(story.__file__), '..', '..', 'mod', 'ACRDailyGhosts', 'Scripts', 'story.lua'), encoding='utf-8') as f:
             lua = f.read()
         self.assertIn('SetActorEnableCollision(false)', lua)
-        for name in set(storyworld.WINTER + storyworld.AUTUMN + storyworld.SUMMER) | set(storyworld.PERSON.values()):
+        for name in storyworld.WINTER + storyworld.AUTUMN + storyworld.SUMMER:
             self.assertRegex(lua, r'\b%s = person\(' % name)
+
+    def test_who_holds_the_board_is_who_the_story_says(self):
+        for sid, name in storyworld.PERSON.items():
+            _g, run = self.run_of(sid)
+            d = storyworld.figure(run, next(f for f in run.figs if f['kind'] == 'board' and f['keep']))
+            self.assertEqual([p['sk'] for p in d['parts'] if p['m'] == 'sk'], list(cinesets.LOOKS[name]), sid)
+            self.assertEqual(len({(p['x'], p['y'], p['yaw']) for p in d['parts'] if p['m'] == 'sk'}), 1)
+            self.assertIn('SOS', [p.get('text') for p in d['parts']])
 
     @unittest.skipUnless(shutil.which('lua') or shutil.which('texlua'), 'no Lua here')
     def test_story_lua_with_a_made_up_game(self):
@@ -645,6 +653,13 @@ class Live(unittest.TestCase):
         f.to(None)
         self.assertFalse(f.on)
 
+    def test_the_set_built_ahead_is_the_one_needed(self):
+        g = Game()
+        beats = next(s for _c, s in STAGES if s['id'] == 'c2s1')['after']
+        for flag, name in ((True, 'se_saved'), (False, 'se_road')):
+            g.story.flag('lasse', flag)
+            self.assertEqual(story.Scene(g.story, beats, 'x').film.name, name)
+
     def test_people_come_and_go_by_the_script(self):
         s = cinesets.get('wa_service')
         self.assertTrue(next(p for p in s['people'] if p['id'] == 'signe')['gone'])
@@ -678,6 +693,7 @@ class Live(unittest.TestCase):
         page = json.dumps(ig_story.page(look))
         self.assertNotIn('story-cover', page)
         self.assertIn('story-shade', page)
+        self.assertTrue(ig_story.no_bar(look))
         self.assertEqual(look._cine()['cam']['n'], look._cine()['cam']['n'])      # (one shot: no cuts while it is read)
         look.tab = 'home'
         self.assertIsNone(look._cine())

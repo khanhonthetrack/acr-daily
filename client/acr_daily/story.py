@@ -93,7 +93,8 @@ class Scene:
         self.i, self.left = 0, 0.0
         self.pic, self.big, self.line, self.card, self.count, self.ask = 'black', None, None, None, None, None
         self.done = False
-        self.film = cinesets.Film(beats)     # (what the game's own engine plays of it, where it can: cine.lua)
+        # (what the game's own engine plays of it, where it can: cine.lua; its first set as the story has gone so far)
+        self.film = cinesets.Film([b for b in beats if when(b.get('when'), story.flags)])
         self.n = 0                      # (each thing shown: the page knows a new one by it)
 
     def tick(self, dt):

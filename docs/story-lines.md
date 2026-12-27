@@ -2,7 +2,7 @@
 
 Made by `python tools/story/record.py --lines` from `client/acr_daily/storyscript.py`: change the words there, not here.
 
-605 lines, 31,241 characters. A recording is `client/acr_daily/story/voice/<id>.mp3`; the app plays it as soon as it is there.
+605 lines, 31,244 characters. A recording is `client/acr_daily/story/voice/<id>.mp3`; the app plays it as soon as it is there.
 
 The interview between the chapters (Q and A) is typed on the screen and never heard: whose voice asks is the story.
 
@@ -12,9 +12,9 @@ The interview between the chapters (Q and A) is typed on the screen and never he
 |---|---|---|---|---|
 | DANIEL | 171 | 5463 | Daniel Kerr, 34. English, dry, tired. Never as calm as he sounds. | `en-GB-Ollie:DragonHDLatestNeural` |
 | GARETH | 167 | 8203 | Gareth Pryce, 55, mid Wales. Warm, funny, unhurried. When he goes flat, it is worse than shouting. | `cy-GB-AledNeural` |
-| DANIEL | 66 | 6002 | Daniel, telling it. Close to the microphone, low, no hurry. | `en-GB-Ollie:DragonHDLatestNeural` |
-| AVA | 50 | 2753 | Ava, 32. Quick, warm, clever. Privately a trace of mid Wales, more of it as the story goes on. | `en-US-Ava:DragonHDLatestNeural` |
-| SIGNE | 45 | 2382 | Signe Falk, 32, Swedish. Precise and amused. She never raises her voice. | `sv-SE-SofieNeural` |
+| DANIEL | 66 | 5993 | Daniel, telling it. Close to the microphone, low, no hurry. | `en-GB-Ollie:DragonHDLatestNeural` |
+| AVA | 50 | 2755 | Ava, 32. Quick, warm, clever. Privately a trace of mid Wales, more of it as the story goes on. | `en-US-Ava:DragonHDLatestNeural` |
+| SIGNE | 45 | 2392 | Signe Falk, 32, Swedish. Precise and amused. She never raises her voice. | `sv-SE-SofieNeural` |
 | HELEN | 21 | 1475 | Helen Marsh, 54, the rally director. Correct, exhausted. A secret in every pause. | `en-GB-SoniaNeural` |
 | ALASTAIR | 17 | 632 | Alastair Kerr in 1993, 37, English. Charm like a good coat. Never doubts anything aloud. | `en-GB-RyanNeural` |
 | RON | 16 | 781 | Ron Tully, Alastair's co-driver in 1993, 40, Londoner. Decent, and not brave. | `en-GB-NoahNeural` |
@@ -44,7 +44,7 @@ The interview between the chapters (Q and A) is typed on the screen and never he
 - **DANIEL**: I'm always careful. `dan-76612fdd19`
 - **SIGNE**: You are never careful. Gareth, will you please bring him back in one piece? `signe-9c3f7317f0`
 - **GARETH**: I'll do my best, love. I can't promise which piece. `gareth-f870c2be1f`
-- **DANIEL**: There was a ring in my helmet bag. I'd bought it in June. I was waiting for the right moment. We'd had a lot of right moments since June. `dan-told-aecc8be5fe`
+- **DANIEL**: I had a ring in my jacket. I'd bought it in June, and I was waiting for the right moment. We'd had a lot of right moments since June. `dan-told-166415b581`
 - **GARETH**: Who's that? `gareth-cdfd3822a1`
 - **DANIEL**: Nobody. It's just someone from the TV. They want an interview. `dan-2dfdcca68f`
 - **GARETH**: What, now? `gareth-6d8d92ee46`
@@ -76,7 +76,7 @@ The interview between the chapters (Q and A) is typed on the screen and never he
 - **DANIEL**: For years. He practically paid for our house. `dan-40624c4e46`
 - **SIGNE**: Then wave back to him, you rude man. `signe-5f5a12b120`
 - **DANIEL**: So I waved. Everybody did. There must have been forty of us down there, waving at him and laughing. `dan-told-7755fd5ebf`
-- **SIGNE**: He's using both arms now. Do you think he's all right? `signe-c0f4555a38`
+- **SIGNE**: He's really going for it, isn't he? Do you think he's all right? `signe-9937359568`
 - **DANIEL**: He's fine. He'll go in when he gets cold. `dan-67c415d4d8`
 - **GARETH**: Maybe somebody should go up. `gareth-11f0043131`
 - **DANIEL**: Gareth, he's got a whole hotel looking after him. Come on, let's eat. `dan-1fd419836e`
@@ -277,7 +277,7 @@ The interview between the chapters (Q and A) is typed on the screen and never he
 - **AVA**: You don't have to do anything. Cwtch in. `ava-f085a318a4`
 - **DANIEL**: What's a cwtch? `dan-a97360c3ac`
 - **AVA**: It's Welsh. It's a cuddle. My gran used to say it. `ava-f5a11cc5a8`
-- **DANIEL**: When I got back, Signe was waiting by my car with her hood up. There was snow on her shoulders. `dan-told-3e0a50448a`
+- **DANIEL**: When I got back, Signe was waiting by my car. The snow had already covered her footprints. `dan-told-5242b9d512`
 - **SIGNE**: It's after the stage, Daniel. `signe-a39937c8a8`
 - **DANIEL**: What? `dan-be65b9e347`
 - **SIGNE**: You said we'd talk. After the stage. `signe-64c94611fe`
@@ -705,7 +705,7 @@ The interview between the chapters (Q and A) is typed on the screen and never he
 
 - **AVA**: Don't try to move. You'll only pass out, and then we'll have to start again. `ava-16fd81a2fc`
 - **DANIEL**: Where's Gareth? `dan-e17f2d1f83`
-- **AVA**: He's up on the bank. He banged his head. I've put my coat over him. `ava-685ad659b0`
+- **AVA**: He's over there, by the tree. He banged his head. He'll be all right. `ava-d8a4f9148f`
 - **DANIEL**: What did you do to the car? `dan-c7f9bb01b5`
 - **AVA**: I loosened one nut. There was a puddle of brake fluid under it all evening, the size of a dinner plate. Nine people walked round it. I counted. `ava-a56af0e290`
 - **DANIEL**: Please. You've got a radio. Call somebody. `dan-6020215399`

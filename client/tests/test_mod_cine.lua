@@ -17,7 +17,8 @@ local function comp(a)
                    SetStaticMesh = function(_, m) a.mesh = use(m).path end, SetSkinnedAssetAndUpdate = function(_, m) a.mesh = use(m).path end,
                    SetMaterial = function(_, _i, m) a.mat = use(m).path end, GetMaterial = function() return obj({}) end, GetNumMaterials = function() return 2 end, SetForcedLOD = function() end,
                    CreateDynamicMaterialInstance = function() return obj({SetVectorParameterValue = function(_, n, v) a.dyed = a.dyed or {} a.dyed[n] = v end, SetScalarParameterValue = function() end, SetTextureParameterValue = function(_, _n, x) use(x) end}) end,
-                   PlayAnimation = function(_, an) a.anim = use(an).path end, SetPosition = function() end,
+                   PlayAnimation = function(_, an) a.anim = use(an).path end, SetPosition = function(_, s) a.pos = s end, GetPosition = function() return a.pos or 0 end,
+                   SetPlayRate = function(_, r) a.rate = r end,
                    SetIntensityUnits = function(_, u) a.units = u end, SetIntensity = function(_, i) a.light = i end, SetLightColor = function() end,
                    SetAttenuationRadius = function() end, SetSourceRadius = function() end, SetCastShadows = function() end,
                    SetVolumetricScatteringIntensity = function() end, SetOuterConeAngle = function() end, SetInnerConeAngle = function() end,
@@ -159,6 +160,16 @@ local lamp = by.SpotLight
 run(rich(7, "on"), 80)
 assert(math.abs(coat.at.X - 400) < 0.01 and coat.anim == "/Game/Anim/Talk.Talk" and coat.rot.Yaw == 90, "there, turned, talking")
 assert(math.abs(body.at.X - 1100) < 0.01 and math.abs(lamp.at.X - 1100) < 0.01 and math.abs(lamp.at.Y - 300) < 0.01, "the car driven past, its lamps with it")
+-- an arm that goes on waving: to and fro in a part of its movement
+local w = rich(7, "on")
+w.people[1].span = {1, 2}
+for _, s in ipairs({{0.5, 1}, {1.5, 1}, {2.1, -1}, {1.5, -1}, {0.9, 1}}) do
+    coat.pos = s[1]
+    run(w, 1)
+    assert(coat.rate == s[2] and hair.rate == s[2], "at " .. s[1] .. ": " .. tostring(coat.rate))
+end
+run(rich(7, "on"), 1)
+assert(coat.rate == 1, "on as ever after")
 run(rich(7, "off"), 2)
 assert(body.hidden and wheel.hidden and lamp.hidden, "the car gone, its lamps too")
 run(nil, 2)

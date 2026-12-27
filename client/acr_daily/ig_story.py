@@ -9,7 +9,7 @@ from .ingamekit import (ACC, BG, LINE2, MUTED, PAGE_W, PANEL, PANEL2, PICS_DIR, 
 from .judge import fmt_ms
 
 try:
-    from PIL import Image
+    from PIL import Image, ImageChops
 except ImportError:
     Image = None
 
@@ -53,16 +53,21 @@ def art(name, w, h, dim=0.0, fade=False):
 
 
 def shade(w, h):
-    """Dark from its middle down, over a scene played live, for the words on it -> a PNG's path (made once), or None."""
-    out = os.path.join(settings.DIR, PICS_DIR, 'story-shade-%dx%d.png' % (w, h))
+    """Dark to the left, under the words over a scene played live; no edge of it seen -> a PNG's path (made once), or None."""
+    out = os.path.join(settings.DIR, PICS_DIR, 'story-shade2-%dx%d.png' % (w, h))
     if Image is None or os.path.exists(out):
         return out if Image is not None else None
     try:
-        a = Image.new('L', (1, h))
+        def soft(v, a, b):
+            v = max(0.0, min(1.0, (v - a) / (b - a)))
+            return v * v * (3 - 2 * v)
+        across, down = Image.new('L', (w, 1)), Image.new('L', (1, h))
+        for i in range(w):
+            across.putpixel((i, 0), round(255 * soft(i / w, 0.0, 0.10) * (1 - soft(i / w, 0.34, 0.74))))
         for i in range(h):
-            a.putpixel((0, i), round(215 * max(0.0, (i / h - 0.25) / 0.75) ** 1.2))
+            down.putpixel((0, i), round(205 * soft(i / h, 0.05, 0.45) * (1 - soft(i / h, 0.90, 1.0))))
         im = Image.new('RGBA', (w, h), (6, 6, 8, 0))
-        im.putalpha(a.resize((w, h)))
+        im.putalpha(ImageChops.multiply(across.resize((w, h)), down.resize((w, h))))
         os.makedirs(os.path.dirname(out), exist_ok=True)
         im.save(out + '.tmp', 'PNG')
         os.replace(out + '.tmp', out)
@@ -132,6 +137,11 @@ def backdrop(ig):
         ig.story_back = cinesets.Film()
         ig.story_back.to(name)
     return ig.story_back
+
+
+def no_bar(ig):
+    """No scroll bar beside the front and the end: they fit (ingameapp.page)."""
+    return _behind(ig) is not None
 
 
 def _wall(ig, w, h):

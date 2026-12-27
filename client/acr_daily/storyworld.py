@@ -1,24 +1,26 @@
 """Who stands on the story's roads: the figures of the stage being driven (story.Run.near) as things of the game's own for
-the mod to put there (story.lua): its crowd's people, its parked cars, its marshals' tent, lamps, and a red board made of
-a plain block. No collision on any of it: something to see, nothing to hit.
+the mod to put there (story.lua): its crowd's people or the story's own (cinesets.LOOKS), its parked cars, its marshals'
+tent, lamps, and a red board made of a plain block. No collision on any of it: something to see, nothing to hit.
 
-A figure: {key, x, y, show, gone, parts: [{m, x, y, up, yaw, s, col, glow, text, act, cols}], lamps: [{x, y, up, col, i, r, blink}]}. The mod
+A figure: {key, x, y, show, gone, parts: [{m or sk, x, y, up, yaw, s, col, glow, text, act, cols}], lamps: [{x, y, up, col, i, r, blink}]}. The mod
 makes it out of sight, shows it once the car is within `show` metres and takes it away within `gone`; it finds the ground
 itself. The game's units: centimetres, x = the telemetry's x, y = its z; yaw in degrees.
 """
 import math
 
+from . import cinesets
+
 WINTER = ('otto', 'philip', 'corey_w', 'carla_w', 'isabelle_w', 'tori')
 AUTUMN = ('simon', 'ryo', 'corey', 'christine', 'paige', 'janet')
 SUMMER = ('james', 'nathan', 'amit', 'carla', 'isabelle', 'rin')
 CROWD = {'mc': WINTER, 'se': WINTER, 'gr': SUMMER, 'wa': AUTUMN, 'w93': AUTUMN}
-# who they are, where the story knows them
-PERSON = {'c4s2': 'christine', 'c6s2': 'ryo', 'c7s1': 'paige', 'c7s2': 'simon'}
+# who they are, where the story knows them (as its scenes dress them)
+PERSON = {'c4s2': 'signe', 'c6s2': 'gareth93', 'c7s1': 'ava', 'c7s2': 'gareth'}
 FACES = -90.0                    # a person's yaw for facing the way of an angle: the game's people look along their y
 RED, AMBER, WARM = 'C80A12', 'FF9A1E', 'FFB45A'
 # what people wear on a stage: jacket, trousers. Who isn't really there is left as the game's crowd is undyed: white
 WEAR = (('2B3140', '1B1D22'), ('3A2F28', '23252A'), ('4A1F22', '1D1E22'), ('2F3B30', '24221F'), ('55565A', '1E2026'), ('26282D', '303745'))
-BOARD_UP = 128                   # the board's middle over the ground, cm: before their raised hands
+BOARD_UP, BOARD_OFF = 108, 0.44   # the board's middle over the ground, cm, and how far before them, m
 
 
 def _at(run, s):
@@ -54,16 +56,19 @@ def figure(run, g):
     px, py = x + rx * g['off'], y + ry * g['off']
     crowd = CROWD.get(run.chapter['rally'], AUTUMN)
     n = sum(ord(c) for c in g['key'])
-    who = PERSON.get(run.sid) if g['keep'] else None
-    who = who or crowd[n % len(crowd)]
+    known = PERSON.get(run.sid) if g['keep'] else None
+    who = crowd[n % len(crowd)]
     kind, parts, lamps = g['kind'], [], []
-    if kind in ('face', 'board'):
+    if kind == 'board' and known:                        # (a body, a head, its hair: one person, moving as one)
+        for i, m in enumerate(cinesets.LOOKS[known]):
+            parts.append(_part('sk', px, py, _deg(-tx, -ty) + FACES, sk=m, act='hold', cols=cinesets.COLS.get(known) if i == 0 else None))
+    elif kind in ('face', 'board'):
         parts.append(_part(who, px, py, _deg(-tx, -ty) + FACES, act='hold' if kind == 'board' else 'stand',
                            cols=list(WEAR[n % len(WEAR)]) if kind == 'board' or g['keep'] else None))
     elif kind == 'back':
         parts.append(_part(who, px, py, _deg(tx, ty) + FACES))
     if kind == 'board':                                  # (held out in front of them, across the road)
-        bx, by = px - tx * 0.54, py - ty * 0.54
+        bx, by = px - tx * BOARD_OFF, py - ty * BOARD_OFF
         parts.append(_part('block', bx, by, _deg(-tx, -ty) + FACES, up=BOARD_UP, s=[0.62, 0.035, 0.44], col=RED))
         parts.append(_part('words', bx - tx * 0.05, by - ty * 0.05, _deg(-tx, -ty), up=BOARD_UP, text='SOS'))
         if g['light']:

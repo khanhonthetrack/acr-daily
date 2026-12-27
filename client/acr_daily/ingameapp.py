@@ -1207,8 +1207,9 @@ class InGameApp:
         if getattr(m, 'OWN_SCROLL', False) and body.get('fill'):   # (its lists scroll on their own: ig_comp)
             return col(self.header(), rule(pad=[0, 14, 0, 0]), self.status(), self.card_bar(), sp(h=18), body)
         part = m.scroll_key(self) if hasattr(m, 'scroll_key') else None   # (a page's sub-tabs, each its own place)
+        bare = {'bar': False} if not self.prep and hasattr(m, 'no_bar') and m.no_bar(self) else {}   # (a picture that fits)
         return col(self.header(), rule(pad=[0, 14, 0, 0]), self.status(), self.card_bar(), sp(h=18),
-                   scroll(body, id='main:' + ('prep' if self.prep else self.tab) + (':' + part if part else ''), fill=1))
+                   scroll(body, id='main:' + ('prep' if self.prep else self.tab) + (':' + part if part else ''), fill=1, **bare))
 
     def _card(self):
         """The card up now (the comment on a run, the next daily / time trial: app._cards_up), or None."""

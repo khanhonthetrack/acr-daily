@@ -7,7 +7,7 @@
 -- is a black layer over the whole picture (the car's own lamps are left alone): under the subtitles, over the game's HUD.
 --
 -- appui.lua calls tick(data.story, on a stage, now) every frame: {key, dark 0..1, slow, figs = {{key, x, y, show, gone (m),
--- parts = {{m, x, y, up, yaw, s, col, glow, text, act, cols}}, lamps = {{x, y, up, col, i, r, blink}}}}} or nil: everything taken away.
+-- parts = {{m or sk (a mesh of the story's own people), x, y, up, yaw, s, col, glow, text, act, cols}}, lamps = {{x, y, up, col, i, r, blink}}}}} or nil: everything taken away.
 local UEHelpers = require("UEHelpers")
 
 local M = {}
@@ -25,9 +25,9 @@ local WHO = {
     amit = person("Summer_Amit", "SK_Amit_Summer"), carla = person("Summer_Carla", "SK_Carla_Summer"),
     isabelle = person("Summer_Isabelle", "SK_Isabelle_Summer"), rin = person("Summer_Rin", "SK_Rin_Summer"),
 }
--- how they stand: still, arms down; or both hands up before them, holding something
+-- how they stand: still, arms down; or looking ahead, an arm out before them, holding something
 local ACT = {stand = "/Game/Characters/Common/Shared/Animation/AS_idle_standing_male_A.AS_idle_standing_male_A",
-             hold = CROWD .. "Animation/CameraA/LookAt/AS_Idle_Loop_01.AS_Idle_Loop_01"}
+             hold = "/Game/Characters/Common/Marshal/Animation/Flag_Long_Pole/Idle/AS_Marshall_Idle_01.AS_Marshall_Idle_01"}
 local MESH = {
     wagon = "/Game/Props/NonDrivableVehicles/StationWagonA/SM_StationWagon.SM_StationWagon",
     tent = "/Game/Props/RallyProps/CanopyTent/SM_CanopyTent3mt.SM_CanopyTent3mt",
@@ -127,8 +127,9 @@ local function make_part(world, gs, p, z)
         end
         return a
     end
-    if WHO[p.m] then
-        local sk, an = asset(WHO[p.m]), asset(ACT[p.act or "stand"] or ACT.stand)
+    local who = WHO[p.m] or p.sk and string.format("/Game/%s.%s", p.sk, p.sk:match("([^/]+)$"))
+    if who then
+        local sk, an = asset(who), asset(ACT[p.act or "stand"] or ACT.stand)
         local a = sk and an and actor(world, gs, "/Script/Engine.SkeletalMeshActor", p.x, p.y, z, p.yaw, p.s)
         if not a then return nil end
         local c = a.SkeletalMeshComponent

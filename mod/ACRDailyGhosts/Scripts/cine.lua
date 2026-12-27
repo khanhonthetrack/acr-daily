@@ -7,10 +7,10 @@
 --
 -- What is on a set, who stands where and how the camera goes is the app's (cinesets.py); this file only does it.
 -- appui.lua calls tick(data.cine, world's name, now) every frame:
---   {key, parts = {{m, x, y, z, yaw, pitch, roll, s, col, glow, mat, text, with}}, people = {{id, wear = {meshes}, cols = {two colours}, hair, anim, at, x, y, z,
---    yaw, pitch, roll, gone, go = {n, x, y, s, yaw, then}}}, lamps = {{k = "point" | "spot" | "rect" | "sun" | "sky", x, y, z, yaw, pitch, col, cd, r, cone, blink,
+--   {key, parts = {{m, x, y, z, yaw, pitch, roll, s, col, glow, mat, text, with}}, people = {{id, wear = {meshes}, cols = {two colours}, hair, anim, at,
+--    span = {from, to}, x, y, z, yaw, pitch, roll, gone, go = {n, x, y, s, yaw, then}}}, lamps = {{k = "point" | "spot" | "rect" | "sun" | "sky", x, y, z, yaw, pitch, col, cd, r, cone, blink,
 --    flicker}}, cars = {{id, x, y, z, yaw, roll, pitch, gone, pieces = {{m, x, y, z, yaw, anim, at}}, lamps, go = {n, x, y, s, fx, fy}}},
---    falls = {k = "rain" | "snow", n, x, y, r, h}, sky (the level's own kept), sat, fog = {{x, y, z, r, d}},
+--    falls = {k = "rain" | "snow", n, x, y, r, h}, sky (the level's own kept), sat, fog = {{x, y, z, r, d} or {k = "mist", d, h, col, e, from}},
 --    cam = {n, s, from = {x, y, z}, to, look, look2, fov, fov2, shake, eye, focus, fstop, roll, ev}, ev}
 -- lengths in metres from the set's own middle, x forward, y right, z up; or nil: no scene.
 -- M.ready() says whether the set stands and is lit: until then, and wherever it can't be made, the page shows its picture.
@@ -19,7 +19,7 @@ local UEHelpers = require("UEHelpers")
 local M = {}
 local UP = 160000.0                -- the set this far over the menu's camera, cm
 local MOVABLE = 2
-local PER_FRAME, SLICE_S = 6, 0.006   -- pieces made in one frame at most; no other begun after this long
+local PER_FRAME, SLICE_S = 6, 0.006   -- pieces made in one frame at most, no other begun after this long (more in a slow PC's long frames)
 local CUBE, BALL = "/Engine/BasicShapes/Cube.Cube", "/Engine/BasicShapes/Sphere.Sphere"
 local SHAPE = {block = CUBE, ball = BALL, tube = "/Engine/BasicShapes/Cylinder.Cylinder", cone = "/Engine/BasicShapes/Cone.Cone"}
 local PLAIN = "/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"
@@ -124,6 +124,16 @@ local function make_part(p)
         if p.with then S.held[#S.held + 1] = {who = p.with, a = a} end
         return true
     end
+    if p.m:match("([^/]+)$"):sub(1, 3) == "SK_" then         -- (a thing of people's, lying about: a helmet, a book of notes)
+        local sk = asset(p.m)
+        local a = sk and spawn("/Script/Engine.SkeletalMeshActor", {p.x, p.y, p.z or 0}, quat(p.pitch, p.yaw, p.roll), p.s)
+        if not a then return false end
+        local c = a.SkeletalMeshComponent
+        pcall(function() c:SetMobility(MOVABLE) end)
+        if not pcall(function() c:SetSkinnedAssetAndUpdate(sk, true) end) then c:SetSkeletalMeshAsset(sk) end
+        pcall(function() c:SetCollisionEnabled(0) end)
+        return true
+    end
     local sm = asset(SHAPE[p.m] or p.m)
     if not sm then return false end
     local a = spawn("/Script/Engine.StaticMeshActor", {p.x, p.y, p.z or 0}, quat(p.pitch, p.yaw, p.roll), p.s)
@@ -193,6 +203,24 @@ function make_lamp(l)
 end
 
 local function make_fog(f)
+    if f.k == "mist" then                                    -- (all over the set, thinner higher up; lamps shine in it)
+        local a = spawn("/Script/Engine.ExponentialHeightFog", {f.x or 0, f.y or 0, f.z or 0})
+        if not a then return false end
+        local c = a.Component
+        local v = lin(f.col or "2A323C")
+        local e = f.e or 1.0
+        pcall(function() c:SetMobility(MOVABLE) end)
+        pcall(function() c:SetFogDensity((f.d or 0.05) + 0.0) end)
+        pcall(function() c:SetFogHeightFalloff((f.h or 0.2) + 0.0) end)
+        pcall(function() c:SetFogInscatteringColor({R = v.R * e, G = v.G * e, B = v.B * e, A = 1.0}) end)
+        pcall(function() c:SetFogMaxOpacity((f.most or 0.96) + 0.0) end)
+        pcall(function() c:SetStartDistance((f.from or 0.5) * 100.0) end)
+        pcall(function() c:SetVolumetricFog(true) end)
+        pcall(function() c:SetVolumetricFogDistance(6000.0) end)
+        pcall(function() c:SetVolumetricFogExtinctionScale(1.0) end)
+        S.own[c:GetFullName()] = true
+        return true
+    end
     local a = spawn("/Script/Engine.LocalFogVolume", {f.x, f.y, f.z or 0}, nil, (f.r or 20) / 5.0)   -- (its sphere: 5 m)
     if not a then return false end
     pcall(function()
@@ -217,7 +245,7 @@ end
 
 -- ---------------------------------------------------------------------- rain and snow
 -- A few sheets of drops falling through one another round the camera's places: real little things, lit by the set's lamps.
-local FALL = {rain = {s = {0.0035, 0.0035, 0.30}, v = 9.5, col = "C8D4E6", tilt = 5}, snow = {s = {0.014, 0.014, 0.014}, v = 1.05, col = "FFFFFF", tilt = 0}}
+local FALL = {rain = {s = {0.0012, 0.0012, 0.15}, v = 9.5, col = "8E9AAC", tilt = 4}, snow = {s = {0.014, 0.014, 0.014}, v = 1.05, col = "FFFFFF", tilt = 0}}
 local function make_falls(f)
     local k = FALL[f.k]
     local mesh, mat = asset(f.k == "snow" and BALL or CUBE), asset(PLAIN)
@@ -277,9 +305,10 @@ local function hair(c, col)
                 mid:SetVectorParameterValue(FName("BaseColorControls"), {R = 1.0, G = 1.0, B = 1.0, A = 1.0})
                 for _, n in ipairs({"BaseColorTint", "Root Color", "End Color"}) do mid:SetVectorParameterValue(FName(n), lin(col)) end
                 mid:SetScalarParameterValue(FName("Base Color Multiplier"), 1.0)
-            else                                             -- (a lamp behind it turned dark hair fair)
-                mid:SetScalarParameterValue(FName("Scatter"), 0.06)
-                mid:SetScalarParameterValue(FName("Specular Multiplier"), 0.08)
+            end
+            if not col or lin(col).R < 0.2 then              -- (a lamp turned dark hair fair)
+                mid:SetScalarParameterValue(FName("Scatter"), 0.05)
+                mid:SetScalarParameterValue(FName("Specular Multiplier"), 0.03)
             end
         end
     end
@@ -438,11 +467,23 @@ local function move(w, x, y, z, yaw)
     end
 end
 
+-- a movement kept to a part of itself, to and fro (an arm that goes on waving)
+local function swing(w, span)
+    if not span and not w.rate then return end
+    local ok, at = pcall(function() return w.parts[1].c:GetPosition() end)
+    if not ok or type(at) ~= "number" then return end
+    local r = not span and 1.0 or at >= span[2] and -1.0 or at <= span[1] and 1.0 or w.rate or 1.0
+    if r == w.rate then return end
+    w.rate = span and r or nil
+    for _, q in ipairs(w.parts) do pcall(function() q.c:SetPosition(at, false) q.c:SetPlayRate(r) end) end
+end
+
 -- Where they are to be now: a new `go` starts a walk from where they stand; a new `anim` is acted.
 local function direct(p, t)
     local w = S.people[p.id]
     if not w then return end
     if p.anim ~= w.d.anim then act(w, p.anim, p.at, true) end
+    swing(w, p.span)
     if (p.gone == true) ~= (w.gone == true) or not w.told then
         w.told, w.gone = true, p.gone == true
         for _, q in ipairs(w.parts) do pcall(function() q.a:SetActorHiddenInGame(w.gone) end) end
@@ -640,9 +681,9 @@ function M.tick(d, world, t)
         -- (just asked for, a thing can be missing for a frame or two: the colour is waited for, a second at most)
         S.waited = (S.waited or 0) + 1
         if S.waited < 60 and not asset(PLAIN) then return end
-        local t0 = os.clock()
-        for _ = 1, PER_FRAME do
-            local o = os.clock() - t0 < SLICE_S and table.remove(S.todo, 1) or nil
+        local t0, long = os.clock(), math.max(1.0, math.min(8.0, dt / 0.025))
+        for _ = 1, math.floor(PER_FRAME * long) do
+            local o = os.clock() - t0 < SLICE_S * long and table.remove(S.todo, 1) or nil
             if not o then break end
             local ok, e = pcall(o[1], o[2])
             if (not ok or not e) and (o.tries or 0) < 20 then      -- (often only not loaded yet: at the end of the queue again)
