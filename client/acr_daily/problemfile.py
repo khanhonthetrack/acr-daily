@@ -15,7 +15,7 @@ from . import __version__, community, gamelog, modhealth, proton, settings
 KEEP = ('lang', 'overlay', 'autoDrive', 'replays', 'liveCars', 'ghostCars', 'window', 'stageList', 'carList', 'listNotes', 'listLocations',
         'palahiCalendars', 'wrcgCalendars')
 SECRET = ('token', 'steamId', 'name', 'adminKey', 'appId')
-APP_LOGS = ('crash.txt', 'stagelist.log', 'watch.log', 'school-install.log', 'kit-*.log', 'stage-export-*.log')
+APP_LOGS = ('crash.txt', 'stagelist.log', 'watch.log', 'school-install.log', 'update.log', 'kit-*.log', 'stage-export-*.log')
 TAIL = 256 * 1024
 
 

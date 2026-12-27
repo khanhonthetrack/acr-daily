@@ -3,7 +3,7 @@
 param([Parameter(Mandatory)][string]$Old, [Parameter(Mandatory)][string]$New, [string]$Shots = '.', [switch]$Report)
 $app = "$env:LOCALAPPDATA\Programs\ACR Daily"; $exe = "$app\ACR-Daily.exe"; $bad = 0
 function Apps { @(Get-Process -Name 'ACR-Daily' -ErrorAction SilentlyContinue) }
-function StopAll { Get-Process -Name 'ACR-Daily*' -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2 }
+function StopAll { Get-Process -Name 'ACR-Daily*', 'setup-*' -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 2 }
 function Files { @(Get-ChildItem "$app\_internal" -Recurse -File -ErrorAction SilentlyContinue).Count }
 function Ver { if (Test-Path $exe) { (Get-Item $exe).VersionInfo.ProductVersion } else { 'no exe' } }
 function Shot($n) { try { Add-Type -AssemblyName System.Windows.Forms, System.Drawing
@@ -26,6 +26,7 @@ function Case($name, [scriptblock]$before, [scriptblock]$during, [bool]$quits = 
     if ($held) { $held | ForEach-Object { $_.Close() } }
     $r = Apps; $ok = $r.Count -gt 0 -and $r[0].Id -ne $was.Id
     "after: installer done $done, code $($s.ExitCode), version $(Ver), $(Files) files, $($r.Count) running -> $(if ($ok) { 'OPEN' } else { 'NOT OPEN' })"
+    "left over: $(@(Get-ChildItem $app -Filter '*.old' -ErrorAction SilentlyContinue).Name -join ', ')"
     Shot ($name -replace '\W+', '-')
     if (-not $ok) { StopAll; Start-Process $exe -ErrorAction SilentlyContinue; Start-Sleep 10; $a = Apps
         "opened by hand: $($a.Count) running, window '$(($a | ForEach-Object MainWindowTitle) -join '|')'"; Shot (($name -replace '\W+', '-') + '-by-hand')
@@ -37,7 +38,10 @@ Case 'plain' { $null } { }
 Case 'a file in use for 8 s' $lock { param($h) Start-Sleep 8; $h | ForEach-Object { $_.Close() } }
 Case 'a file in use all along' $lock { }
 Case 'the old app does not quit' { $null } { } $false
-"", "$bad of 4 left without ACR Daily open"
+# (a file that comes to be in use only once the new version is being written)
+Case 'a new file in use' { $null } { $until = (Get-Date).AddSeconds(60); $p = "$app\_internal\base_library.zip"; while ((Get-Date) -lt $until -and -not (Test-Path "$app\_internal.old")) { Start-Sleep -Milliseconds 20 }
+    while ((Get-Date) -lt $until) { try { $x = [IO.File]::Open($p, 'Open', 'Read', 'None'); Start-Sleep 15; $x.Close(); break } catch { Start-Sleep -Milliseconds 5 } } }
+"", "$bad of 5 left without ACR Daily open"
 if (Test-Path "$env:APPDATA\ACR Daily\logs") { Get-ChildItem "$env:APPDATA\ACR Daily\logs"; Get-Content "$env:APPDATA\ACR Daily\logs\crash.txt" -Tail 30 -ErrorAction SilentlyContinue }
 if ($bad -and -not $Report) { exit 1 }
 exit 0

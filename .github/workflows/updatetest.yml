@@ -16,9 +16,20 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          foreach ($v in '0.2.18', '0.2.33') { gh release download "v$v" -p ACR-Daily-Setup.exe -O "$env:RUNNER_TEMP\setup-$v.exe" }
+          gh release download v0.2.33 -p ACR-Daily-Setup.exe -O "$env:RUNNER_TEMP\setup-0.2.33.exe"
           New-Item -ItemType Directory shots | Out-Null
-          powershell -ExecutionPolicy Bypass -File tools\updatetest\run.ps1 -Old "$env:RUNNER_TEMP\setup-0.2.18.exe" -New "$env:RUNNER_TEMP\setup-0.2.33.exe" -Shots "$PWD\shots" -Report 2>&1 | Tee-Object shots\result.txt
+          # the new installer around 0.2.33's own files, called 0.2.99
+          Start-Process "$env:RUNNER_TEMP\setup-0.2.33.exe" '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait
+          New-Item -ItemType Directory client\dist | Out-Null
+          Copy-Item "$env:LOCALAPPDATA\Programs\ACR Daily" client\dist\ACR-Daily -Recurse
+          Remove-Item client\dist\ACR-Daily\unins*
+          python -m pip install --quiet pillow
+          cd client; python make_icon.py
+          if (-not (Get-Command iscc -ErrorAction SilentlyContinue)) { choco install innosetup --no-progress -y | Out-Null; $env:Path += ';C:\Program Files (x86)\Inno Setup 6' }
+          iscc /Q /DMyAppVersion=0.2.99 installer.iss
+          if ($LASTEXITCODE) { throw 'iscc failed' }
+          Copy-Item dist\ACR-Daily-Setup.exe "$env:RUNNER_TEMP\setup-0.2.99.exe"; cd ..
+          powershell -ExecutionPolicy Bypass -File tools\updatetest\run.ps1 -Old "$env:RUNNER_TEMP\setup-0.2.33.exe" -New "$env:RUNNER_TEMP\setup-0.2.99.exe" -Shots "$PWD\shots" -Report 2>&1 | Tee-Object shots\result.txt
       - uses: actions/upload-artifact@v4
         if: always()
         with:

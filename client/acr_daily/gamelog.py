@@ -47,7 +47,7 @@ EVENT_IDS = (1000, 1001, 1002)    # Windows' Application log: Application Error 
                                   # Windows Error Reporting, Application Hang
 CRASH_MAX = 48 * 1024              # ... of the app's own crash.txt in it (its end)
 DIAG_MAX = 400 * 1024             # characters of the diagnostics file
-INSTALL_LOGS = ('school-install.log', 'stagelist.log')
+INSTALL_LOGS = ('school-install.log', 'stagelist.log', 'update.log')
 INSTALL_MAX = 16 * 1024            # ... of each of those in it (its end)
 
 _sent = {}                # the session (its start, or its log's path) -> the report its log went with
