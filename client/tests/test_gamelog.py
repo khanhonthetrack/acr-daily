@@ -134,6 +134,8 @@ class Logs(unittest.TestCase):
         self.assertEqual(f['system'], 'OS: Windows 11, CPU: X, GPU: Y')
         self.assertIn('SS1 2026-11-13', f['title'])
         body = f['body']
+        self.assertIn('so the run has no time', body)            # (#797: it said that the app's own time went in)
+        self.assertNotIn('own time for it', body)
         for said in ('MonteCarloS1BolleneCut3Forward', 'stage clock 3:58.137', 'the game closed before saving',
                      'Its last line: [%s]' % stamp(T0 + 260)[1:20], 'ended from outside', 'ghost cars off',
                      'finished (MonteCarloS1BolleneCut3Forward'):
