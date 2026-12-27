@@ -2686,6 +2686,7 @@
  "Making the stage · %d%%": "A szakasz készítése · %d%%",
  "The stage couldn't be made on this PC: %s": "A szakaszt nem sikerült elkészíteni ezen a gépen: %s",
  "No go: %s": "Nincs próba: %s",
+ "another mod's stage list hides it (%s). Take that mod out of the game's ~mods folder, then press DRIVE again.": "egy másik mod szakaszlistája eltakarja (%s). Vedd ki azt a modot a játék ~mods mappájából, majd nyomd meg újra a INDULÁS gombot.",
  "The stage couldn't be put into the game: %s": "A szakaszt nem sikerült betölteni a játékba: %s",
  "+%d credits.": "+%d kredit.",
  "A STAGE NOBODY HAS DRIVEN": "SZAKASZ, AMIT MÉG SENKI SEM VEZETETT",

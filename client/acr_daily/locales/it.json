@@ -2738,6 +2738,7 @@
  "Making the stage · %d%%": "Creazione della prova · %d%%",
  "The stage couldn't be made on this PC: %s": "Non è stato possibile creare la prova su questo PC: %s",
  "No go: %s": "Nessun tentativo: %s",
+ "another mod's stage list hides it (%s). Take that mod out of the game's ~mods folder, then press DRIVE again.": "l'elenco delle prove di un'altra mod la nasconde (%s). Togli quella mod dalla cartella ~mods del gioco, poi premi di nuovo GUIDA.",
  "The stage couldn't be put into the game: %s": "Non è stato possibile inserire la prova nel gioco: %s",
  "+%d credits.": "+%d crediti.",
  "A STAGE NOBODY HAS DRIVEN": "UNA PROVA MAI GUIDATA DA NESSUNO",

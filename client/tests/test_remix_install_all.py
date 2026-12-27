@@ -150,6 +150,22 @@ class InstallAll(unittest.TestCase):
         with mock.patch.object(remix, '_run', side_effect=PermissionError('held')), self.assertRaises(remix.RemixError):
             remix.tables_with(self.game, 'SGNC1HafrenSouthFullForward')
 
+    def test_the_list_that_hides_a_stage_is_named(self):
+        """Report #806: "the stage isn't in the game's stage list", and nobody could tell whose list it was."""
+        own, sid = 'WelesS4HafrenSouthFullForward', 'SGNC1HafrenSouthFullForward'
+
+        def said():
+            with mock.patch.object(remix, '_run'), self.assertRaises(remix.RemixError) as e:
+                remix.tables_with(self.game, sid)
+            return e.exception.detail
+        self.assertIn('no list in the game', said())
+        self.table([own])
+        self.assertIn(remix.REMIXER_TABLES, said())
+        self.assertNotIn('another mod', said())
+        self.table([own, sid])
+        self.table([own], 'pakchunk99-SomeStage_99999_P')       # (a mod's own copy of the table, above every list of ours)
+        self.assertIn("another mod's stage list hides it (pakchunk99-SomeStage_99999_P)", said())
+
     def test_a_table_that_cannot_be_read_stops_nobody(self):
         self.table(['compressed: no names in it'])
         self.assertIsNone(remix.table_without(self.game, 'SGNC1HafrenSouthFullForward'))

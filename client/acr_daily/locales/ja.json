@@ -2686,6 +2686,7 @@
  "Making the stage · %d%%": "ステージを作成中 · %d%%",
  "The stage couldn't be made on this PC: %s": "この PC でステージを作成できませんでした: %s",
  "No go: %s": "挑戦できません: %s",
+ "another mod's stage list hides it (%s). Take that mod out of the game's ~mods folder, then press DRIVE again.": "別のMODのステージリストに隠されています（%s）。そのMODをゲームの~modsフォルダーから取り出して、もう一度「ドライブ」を押してください。",
  "The stage couldn't be put into the game: %s": "ステージをゲームに入れられませんでした: %s",
  "+%d credits.": "+%d クレジット。",
  "A STAGE NOBODY HAS DRIVEN": "誰も走ったことのないステージ",

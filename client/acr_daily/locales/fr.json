@@ -2738,6 +2738,7 @@
  "Making the stage · %d%%": "Création de la spéciale · %d%%",
  "The stage couldn't be made on this PC: %s": "La spéciale n'a pas pu être créée sur ce PC : %s",
  "No go: %s": "Pas d'essai : %s",
+ "another mod's stage list hides it (%s). Take that mod out of the game's ~mods folder, then press DRIVE again.": "la liste de spéciales d'un autre mod la masque (%s). Retire ce mod du dossier ~mods du jeu, puis clique de nouveau sur ROULER.",
  "The stage couldn't be put into the game: %s": "La spéciale n'a pas pu être installée dans le jeu : %s",
  "+%d credits.": "+%d crédits.",
  "A STAGE NOBODY HAS DRIVEN": "UNE SPÉCIALE QUE PERSONNE N'A ROULÉE",

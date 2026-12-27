@@ -2686,6 +2686,7 @@
  "Making the stage · %d%%": "正在生成赛段 · %d%%",
  "The stage couldn't be made on this PC: %s": "无法在这台电脑上生成赛段：%s",
  "No go: %s": "无法开始：%s",
+ "another mod's stage list hides it (%s). Take that mod out of the game's ~mods folder, then press DRIVE again.": "另一个模组的赛段列表将其遮盖（%s）。请将该模组移出游戏的 ~mods 文件夹，然后再次点击“出发”。",
  "The stage couldn't be put into the game: %s": "无法把赛段放进游戏：%s",
  "+%d credits.": "+%d 积分。",
  "A STAGE NOBODY HAS DRIVEN": "无人跑过的赛段",

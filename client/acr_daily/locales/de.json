@@ -2738,6 +2738,7 @@
  "Making the stage · %d%%": "Prüfung wird erstellt · %d%%",
  "The stage couldn't be made on this PC: %s": "Die Prüfung konnte auf diesem PC nicht erstellt werden: %s",
  "No go: %s": "Kein Versuch: %s",
+ "another mod's stage list hides it (%s). Take that mod out of the game's ~mods folder, then press DRIVE again.": "die Streckenliste eines anderen Mods verdeckt sie (%s). Nimm diesen Mod aus dem ~mods-Ordner des Spiels und drücke dann noch einmal auf FAHREN.",
  "The stage couldn't be put into the game: %s": "Die Prüfung konnte nicht ins Spiel gebracht werden: %s",
  "+%d credits.": "+%d Credits.",
  "A STAGE NOBODY HAS DRIVEN": "EINE PRÜFUNG, DIE NOCH NIEMAND GEFAHREN IST",

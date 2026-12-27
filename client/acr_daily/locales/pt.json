@@ -2738,6 +2738,7 @@
  "Making the stage · %d%%": "Criando a especial · %d%%",
  "The stage couldn't be made on this PC: %s": "Não foi possível criar a especial neste PC: %s",
  "No go: %s": "Sem tentativa: %s",
+ "another mod's stage list hides it (%s). Take that mod out of the game's ~mods folder, then press DRIVE again.": "a lista de especiais de outro mod a esconde (%s). Tire esse mod da pasta ~mods do jogo e aperte PILOTAR de novo.",
  "The stage couldn't be put into the game: %s": "Não foi possível colocar a especial no jogo: %s",
  "+%d credits.": "+%d créditos.",
  "A STAGE NOBODY HAS DRIVEN": "UMA ESPECIAL QUE NINGUÉM PILOTOU",

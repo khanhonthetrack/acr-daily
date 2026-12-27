@@ -34,6 +34,7 @@ import threading
 import time
 
 from . import dlfolder, settings
+from .i18n import _
 
 # The releases the app can fetch (GitHub's own SHA-256 of each asset). A stage asks for one by version (remixstages.js
 # HC.remixer); a version not here can only be made with a backend already on the PC.
@@ -1044,8 +1045,19 @@ def tables_with(game, stage_id):
         _put(st)
     except OSError as e:                             # (the tool not started: said, not a page left "installing")
         raise RemixError('install', str(e)) from None
-    if table_without(game, stage_id) is not None:
-        raise RemixError('install', "the stage isn't in the game's stage list")
+    bad = table_without(game, stage_id)
+    if bad is not None:
+        raise RemixError('install', _hidden_by(bad))
+
+
+def _hidden_by(name):
+    """Why a stage still isn't in the stage table the game loads, by the container that has that table (table_without's
+    answer), named: another mod's above ours is only the player's to take out (report #806, 27 Dec 2026: a licence test
+    that never started, and nothing said which file)."""
+    from . import stagelist
+    if name and name != stagelist.NAME and not stagelist.REMIXER.match(name):
+        return _("another mod's stage list hides it (%s). Take that mod out of the game's ~mods folder, then press DRIVE again.") % name
+    return "the stage isn't in the game's stage list (%s)" % (name or 'no list in the game')
 
 
 # ---------------------------------------------------------------------- a remixed stage anywhere (events, cups, 1V1s...)

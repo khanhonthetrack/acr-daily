@@ -2784,6 +2784,7 @@
  "Making the stage · %d%%": "Tworzę odcinek · %d%%",
  "The stage couldn't be made on this PC: %s": "Nie udało się utworzyć odcinka na tym komputerze: %s",
  "No go: %s": "Brak podejścia: %s",
+ "another mod's stage list hides it (%s). Take that mod out of the game's ~mods folder, then press DRIVE again.": "zasłania go lista odcinków innego moda (%s). Usuń tego moda z folderu ~mods w grze i naciśnij JEDŹ jeszcze raz.",
  "The stage couldn't be put into the game: %s": "Nie udało się wgrać odcinka do gry: %s",
  "+%d credits.": "+%d kredytów.",
  "A STAGE NOBODY HAS DRIVEN": "ODCINEK, KTÓREGO NIKT NIE PRZEJECHAŁ",

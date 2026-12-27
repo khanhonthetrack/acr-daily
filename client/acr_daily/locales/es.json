@@ -2738,6 +2738,7 @@
  "Making the stage · %d%%": "Creando el tramo · %d%%",
  "The stage couldn't be made on this PC: %s": "No se pudo crear el tramo en este PC: %s",
  "No go: %s": "Sin intento: %s",
+ "another mod's stage list hides it (%s). Take that mod out of the game's ~mods folder, then press DRIVE again.": "la lista de tramos de otro mod lo oculta (%s). Saca ese mod de la carpeta ~mods del juego y pulsa CONDUCIR otra vez.",
  "The stage couldn't be put into the game: %s": "No se pudo meter el tramo en el juego: %s",
  "+%d credits.": "+%d créditos.",
  "A STAGE NOBODY HAS DRIVEN": "UN TRAMO QUE NADIE HA CORRIDO",
