@@ -1,0 +1,26 @@
+# Issue #204, on this branch only: the update from an older release tried on a real Windows (tools/updatetest/run.ps1)
+name: update test
+on:
+  push:
+    branches: ['claude/inspiring-shannon-u94nr5']
+    paths: ['.github/workflows/updatetest.yml', 'tools/updatetest/**', 'client/installer.iss']
+permissions:
+  contents: read
+jobs:
+  update:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v5
+      - shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          foreach ($v in '0.2.18', '0.2.33') { gh release download "v$v" -p ACR-Daily-Setup.exe -O "$env:RUNNER_TEMP\setup-$v.exe" }
+          New-Item -ItemType Directory shots | Out-Null
+          powershell -ExecutionPolicy Bypass -File tools\updatetest\run.ps1 -Old "$env:RUNNER_TEMP\setup-0.2.18.exe" -New "$env:RUNNER_TEMP\setup-0.2.33.exe" -Shots "$PWD\shots" -Report 2>&1 | Tee-Object shots\result.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: shots
+          path: shots
