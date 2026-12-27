@@ -4283,5 +4283,9 @@
  "IN YOUR GAME": "A JÁTÉKODBAN",
  "Nothing found. Is a mod somewhere else? Use LOOK IN A FOLDER, or drop it in the box above.": "Nincs találat. Máshol van a mod? Használd a KERESÉS EGY MAPPÁBAN gombot, vagy húzd a fenti mezőbe.",
  "Switched off in ACR Launcher, switch them on there: %s": "Kikapcsolva az ACR Launcherben, ott kapcsold be: %s",
- "Looking in %s": "Keresés itt: %s"
+ "Looking in %s": "Keresés itt: %s",
+ "STORY": "TÖRTÉNET",
+ "A thriller in seven chapters": "Thriller hét fejezetben",
+ "Chapter %d": "%d. fejezet",
+ "A thriller in seven chapters, played in the game.": "Thriller hét fejezetben, a játékon belül."
 }

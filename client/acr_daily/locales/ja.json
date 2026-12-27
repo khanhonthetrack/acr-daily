@@ -4283,5 +4283,9 @@
  "IN YOUR GAME": "ゲームに入っているもの",
  "Nothing found. Is a mod somewhere else? Use LOOK IN A FOLDER, or drop it in the box above.": "何も見つかりませんでした。別の場所にありますか？「フォルダーを指定して探す」を使うか、上の枠にドロップしてください。",
  "Switched off in ACR Launcher, switch them on there: %s": "ACR Launcher でオフになっています。そちらでオンにしてください: %s",
- "Looking in %s": "%s を探しています"
+ "Looking in %s": "%s を探しています",
+ "STORY": "ストーリー",
+ "A thriller in seven chapters": "全7章のスリラー",
+ "Chapter %d": "第%d章",
+ "A thriller in seven chapters, played in the game.": "全7章のスリラー。ゲーム内でプレイします。"
 }

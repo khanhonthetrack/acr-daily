@@ -2063,7 +2063,7 @@
  "WATCH  ›": "REGARDER  ›",
  "They are no longer on that stage.": "Ils ne sont plus sur cette spéciale.",
  "DAILY": "SPÉCIALE DU JOUR",
- "INBOX": "BOÎTE DE RÉCEPTION",
+ "INBOX": "MESSAGES",
  "OK": "OK",
  "Opened in your browser.": "Ouvert dans ton navigateur.",
  "BACK TO THE GAME": "RETOUR AU JEU",
@@ -4341,5 +4341,9 @@
  "IN YOUR GAME": "DANS TON JEU",
  "Nothing found. Is a mod somewhere else? Use LOOK IN A FOLDER, or drop it in the box above.": "Rien trouvé. Un mod est ailleurs ? Utilise CHERCHER DANS UN DOSSIER, ou dépose-le dans le cadre ci-dessus.",
  "Switched off in ACR Launcher, switch them on there: %s": "Désactivés dans ACR Launcher, à réactiver là-bas : %s",
- "Looking in %s": "Recherche dans %s"
+ "Looking in %s": "Recherche dans %s",
+ "STORY": "RÉCIT",
+ "A thriller in seven chapters": "Un thriller en sept chapitres",
+ "Chapter %d": "Chapitre %d",
+ "A thriller in seven chapters, played in the game.": "Un thriller en sept chapitres, à jouer dans le jeu."
 }

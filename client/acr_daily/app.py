@@ -2064,7 +2064,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         run = getattr(self, 'league_run', None)
         return any(going(d.get('judge')) for d in self.dailies.values()) or \
             any(going(t.get('judge')) for t in (getattr(self, 'tt', None) or {}).values()) or \
-            bool(run and not run.get('over') and going(run.get('judge')))
+            bool(run and not run.get('over') and going(run.get('judge'))) or \
+            going(getattr(getattr(getattr(self, 'story', None), 'run', None), 'judge', None))
 
     def _game_screen(self):
         """The screen the game fills: (left, top, right, bottom); False: none (a window, minimised); None: can't be told
@@ -2080,6 +2081,8 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         o = self.s['overlay']
         if self.recorder and self.recorder.state == 'recording':
             return True
+        if getattr(self, 'drive_target', None) == 'story':     # (the story's stage: its words alone, ig_story.overlay)
+            return False
         if not o.get('onlyOnDaily', True):
             return True
         if self._league_allowed(f):                # a league event's stage (leagueui.py)
@@ -3901,6 +3904,12 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 roam.feed(f, now)
             except Exception:
                 pass
+        story = getattr(self, 'story', None)          # (the story mode's stage: its own judge, story.py)
+        if story is not None:
+            try:
+                story.feed(f, now, getattr(self.shm, 'unloaded', False))
+            except Exception as e:
+                waiting.note('story: %r' % (e,))
         if f is not None or getattr(self.shm, 'unloaded', False):
             self._game_at = now            # the game is open: on a stage or in its menus (_game_open)
         self.auto_rec.feed(f, now)

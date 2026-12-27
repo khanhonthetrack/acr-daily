@@ -27,6 +27,7 @@ ACR Daily is a free fan project, open source under the [MIT licence](LICENSE). I
 | Time trial | Two stages a week. Drive them as often as you like; your best time counts. |
 | Ranked | A live rally every hour, four car classes in turn. Cars start one at a time, as in a real rally. |
 | World Rally Series | A season championship for World Rally Cars: one six-stage event a weekend, driven in six sessions. |
+| Story | DON'T STOP, a thriller for adults in seven chapters, played on the game's stages against 42 other crews. |
 | Road to Pro | A career in seasons of 13 weeks, with your own cars, money and sponsor. Five tiers from Rookie to World, with promotion and relegation. |
 | Licences | 75 short tests from Rookie to World, each teaching one thing, with medals and leaderboards. |
 | Rallies and championships | Multi-stage events with service parks, seasons, car classes, divisions, teams and stewards. Anyone can create a rally. |

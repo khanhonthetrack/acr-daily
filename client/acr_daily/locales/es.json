@@ -4341,5 +4341,9 @@
  "IN YOUR GAME": "EN TU JUEGO",
  "Nothing found. Is a mod somewhere else? Use LOOK IN A FOLDER, or drop it in the box above.": "No se encontró nada. ¿El mod está en otro sitio? Usa BUSCAR EN UNA CARPETA o suéltalo en el recuadro de arriba.",
  "Switched off in ACR Launcher, switch them on there: %s": "Desactivados en ACR Launcher, actívalos allí: %s",
- "Looking in %s": "Buscando en %s"
+ "Looking in %s": "Buscando en %s",
+ "STORY": "HISTORIA",
+ "A thriller in seven chapters": "Un thriller en siete capítulos",
+ "Chapter %d": "Capítulo %d",
+ "A thriller in seven chapters, played in the game.": "Un thriller en siete capítulos, que se juega dentro del juego."
 }

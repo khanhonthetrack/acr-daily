@@ -206,9 +206,9 @@ class Nav(Harness):
         self.assertEqual(['pack' if w.winfo_manager() else '' for w in (a.home_box, a.daily_box, a._side)],
                          ['pack', '', ''])
         live = ['MULTIPLAYER'] if liverally.ON else []                   # (the in-game HOME's tiles: the user, 18 Dec 2026)
-        self.assertEqual([t.spec['title'] for t in a._home_tiles.values()], ['EVENTS'] + live + ['CAREER', 'ONLINE RALLIES', 'WATCH',
+        self.assertEqual([t.spec['title'] for t in a._home_tiles.values()], ['EVENTS'] + live + ["STORY: DON'T STOP", 'CAREER', 'ONLINE RALLIES', 'WATCH',
                                                                                                  'SCHOOL'])
-        self.assertEqual([t.spec['photo'] for t in a._home_tiles.values()], ['dailies'] + ['greece'] * len(live) + [
+        self.assertEqual([t.spec['photo'] for t in a._home_tiles.values()], ['dailies'] + ['greece'] * len(live) + ['story',
             'test-1', 'leagues', 'monte-carlo', 'practice-l'])   # (MULTIPLAYER: its rally's once known)
         a.league_kind = 'h2h'
         click(a._home_tiles['comp'].cv)                      # a tile: that part, the driver's panel back
@@ -228,7 +228,7 @@ class Nav(Harness):
         what only the game has opens there."""
         a = self.a
         live = ['MULTIPLAYER'] if liverally.ON else []
-        self.assertEqual([t for _k, t in tabsui.NAV if t], ['EVENTS'] + live + ['CAREER', 'ONLINE RALLIES', 'SCHOOL', 'WATCH'])
+        self.assertEqual([t for _k, t in tabsui.NAV if t], ['EVENTS'] + live + ['STORY', 'CAREER', 'ONLINE RALLIES', 'SCHOOL', 'WATCH'])
         self.assertNotIn('community', dict(tabsui.NAV))
         opened = []
         fake = mock.Mock()

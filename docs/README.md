@@ -14,6 +14,7 @@ and the second half is for anyone working on the code or running a server.
 - [codriver.md](codriver.md): the CODRIVER daily, casual lobbies, crews and voice
 - [remix.md](remix.md): ACR Remixer, which builds the licence tests' stages
 - [career.md](career.md): Road to Pro and the licence tests
+- [story-mode.md](story-mode.md): STORY, the thriller DON'T STOP: its plot (spoilers), its files, recording its voices
 - [watch.md](watch.md): WATCH, TV, the commentary and the post-race interview
 - [voice-messages.md](voice-messages.md): what happens to your team radio messages
 - [replays.md](replays.md): replays, and how they prove a finish the game lost

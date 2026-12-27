@@ -29,6 +29,12 @@ if not ok_drive or type(drive) ~= "table" then
     print("[ACRDailyApp] no drive.lua: " .. tostring(drive) .. "\n")
     drive = nil
 end
+-- the story mode's stages: who stands on the road, the lights going out (story.lua)
+local ok_story, story_mod = pcall(function() return HERE and dofile(HERE .. "story.lua") or require("story") end)
+if not ok_story or type(story_mod) ~= "table" then
+    print("[ACRDailyApp] no story.lua: " .. tostring(story_mod) .. "\n")
+    story_mod = nil
+end
 -- the school's FREE ROAM drawn in the world (world.lua: the game's rally props, marks for hud.lua)
 local ok_world, world_mod = pcall(function() return HERE and dofile(HERE .. "world.lua") or require("world") end)
 if not ok_world or type(world_mod) ~= "table" then
@@ -1917,6 +1923,14 @@ function M.tick(t)
         menu.world_rev = state.rev
         local okw, ew = pcall(world_mod.tick, on_stage and state.data.world or nil, world_name)
         if not okw then print("[ACRDailyApp] world: " .. tostring(ew) .. "\n") end
+    end
+    -- the story mode: every frame (a figure shown and gone by the car's own place); paused: left as it is
+    if story_mod and not menu.paused then
+        local oks, es = pcall(story_mod.tick, K, state.data.story, on_stage and not shown, world_name, t)
+        if not oks and es ~= menu.story_err then
+            menu.story_err = es
+            print("[ACRDailyApp] story: " .. tostring(es) .. "\n")
+        end
     end
     if on_stage and frame % 15 == 0 then                 -- (not over the game's PAUSE menu: looked at 4 times a second)
         local ok, p = pcall(function()

@@ -9,7 +9,7 @@ from .ingamekit import (ACC, BG, PAGE_W, SOFT, WHITE, box, btn, col, img, pictur
 TAB = 'home'
 GAP = 20
 BIG_H, SMALL_H = 500, 350              # (the page's height filled: 200 were left empty at its foot, 22 Nov 2026)
-BIG = ('events', 'live')
+BIG = ('events', 'live', 'story')       # (27 Dec 2026, the user: STORY "will have its own tile")
 # (the user, 26 Nov 2026: REPLAY in PROFILE's place, PROFILE in the header; then CODRIVER where WATCH was, REPLAY
 # after it, WATCH in the header; 5 Dec 2026: WATCH in REPLAY's place, replays are WATCH's REPLAY sub-tab)
 # (11 Dec 2026, the user: "below now, Career, online rallies, watch and community": CODRIVER's daily is a card on
@@ -77,6 +77,18 @@ def spec(ig, key):
                                      (_('%d credits') % credits) if credits is not None else '') if x)
         return {'title': _('PROFILE'), 'photo': 'portugal', 'badge': None,
                 'lines': [(_('Your page, flag, team and achievements'), 'sub')] + ([(who, 'info')] if who else [])}
+    if key == 'story':                           # DON'T STOP, the story mode (ig_story.py)
+        from . import storyscript
+        st = getattr(a, 'story', None)
+        say = _('A thriller in seven chapters')
+        info = []
+        if st is not None and st.over():
+            info = [(_('Finished'), 'info')]
+        elif st is not None and st.started():
+            c = storyscript.chapter(st.step()[2])
+            info = [(_('Chapter %d') % c['n'] + ' · ' + c['title'].capitalize(), 'info')]
+        return {'title': _('STORY') + ': ' + storyscript.TITLE, 'photo': 'story', 'badge': (_('NEW'), ACC) if st is None or not st.started() else None,
+                'lines': [(say, 'sub')] + info}
     if key == 'career':                          # CAREER: ROAD TO PRO and LICENCES (ig_career.py)
         from . import ig_career
         d = getattr(getattr(a, 'career', None), 'data', None) or {}

@@ -57,16 +57,17 @@ QUIZ_W, QUIZ_TOP = 860, 150             # the post-race interview over the stage
 # (17 Dec 2026, the user: CAREER "coming soon", a new PRACTICE with two tiles, LICENCES and the SCHOOL: PRACTICE in
 # CAREER's place; 22 Dec 2026, the user: CAREER a tile on HOME, ROAD TO PRO and LICENCES in it; PRACTICE's tab the SCHOOL;
 # later that day: "Add a career tab on top of the menu as well!")
+# (27 Dec 2026, the user: STORY, a mode of its own with "its own tile and header at the top": ig_story.py)
 TABS = (('home', _('HOME')), ('events', _('EVENTS'))) + (
     (('live', _('MULTIPLAYER')),) if liverally.ON else ()) + (
-    ('career', _('CAREER')), ('comp', _('ONLINE RALLIES')), ('practice', _('SCHOOL')), ('watch', _('WATCH')),
+    ('story', _('STORY')), ('career', _('CAREER')), ('comp', _('ONLINE RALLIES')), ('practice', _('SCHOOL')), ('watch', _('WATCH')),
     ('inbox', _('INBOX')), ('profile', _('PROFILE')), ('settings', _('SETTINGS')))
 # each tab's page (ig_<name>.py); 'daily' and 'tt' are EVENTS' sub-tabs, each its own page still
 PAGES = {'home': 'ig_home', 'events': 'ig_events', 'daily': 'ig_daily', 'tt': 'ig_tt', 'copilot': 'ig_copilot', 'casual': 'ig_casual', 'party': 'ig_party',
          'live': 'ig_ranked', 'comp': 'ig_comp', 'watch': 'ig_watchlist', 'interviews': 'ig_interviews',
          'watchtabs': 'ig_watchtabs', 'inbox': 'ig_inbox',
          'profile': 'ig_profile', 'settings': 'ig_settings', 'replay': 'ig_replay',
-         'prep': 'ig_prep', 'career': 'ig_career', 'practice': 'ig_practice'}   # (prep: DRIVE's set-up screen, no tab)
+         'prep': 'ig_prep', 'career': 'ig_career', 'practice': 'ig_practice', 'story': 'ig_story'}   # (prep: DRIVE's set-up screen, no tab)
 EVENT_SUBS = ('daily', 'tt', 'copilot')
 # WATCH's sub-tabs (the user, 4 Dec 2026: "Inside Watch you can have three tabs. One is LIVE. Next is REPLAY (instead of
 # having 2 separate pages). The third one can be interviews"): ig_watchtabs.py; 'watch' itself is LIVE's page
@@ -309,6 +310,9 @@ class InGameApp:
         if getattr(app, 'career', None) is None:     # CAREER: seasons, money, garage (career.py, ig_careerpages.py)
             from .career import Career
             app.career = Career(app)
+        if getattr(app, 'story', None) is None:      # STORY: DON'T STOP (story.py, ig_story.py)
+            from .story import Story
+            app.story = Story(app)
         try:                                         # PRACTICE > SCHOOL (school.py, ig_practice.py)
             from . import school
             sc = school.of(app)
@@ -467,6 +471,11 @@ class InGameApp:
         except Exception as e:
             from . import waiting
             waiting.note('motion: %r' % (e,))
+        try:                                         # (STORY: its scenes, the way back from its stages: story.py)
+            self.app.story.tick(self)
+        except Exception as e:
+            from . import waiting
+            waiting.note('story: %r' % (e,))
         if self.shown and not self.game_up():
             # the game gone (closed for a restart, crashed) with the pages on: they are not, and the app's questions go
             # to its window again (a review, 21 Nov 2026: they went to pages nobody saw and the set-up stopped)
@@ -551,6 +560,15 @@ class InGameApp:
     def stage_overlay(self):
         """What the mod draws over the stage: WATCH's broadcast (watch_overlay) and RANKED's chat (ig_chat.py), either
         or both (one tree), or None."""
+        if getattr(self.app, 'drive_target', None) == 'story':      # (a story stage: its words, nothing else over it)
+            self._chat_on_stage = False
+            from . import ig_story
+            try:
+                return ig_story.overlay(self) if not self._in_menus() else None
+            except Exception as e:
+                from . import waiting
+                waiting.note('story overlay: %r' % (e,))
+                return None
         from . import school
         in_school = school.on_stage(self.app)
         if in_school and school.menu_open(self.app):
@@ -1040,12 +1058,14 @@ class InGameApp:
                 'open': self.ask_open, 'page': page, 'dialog': self.dialog_node(),
                 'focus': ('dialog.words' if self.dialog and 'field' in self.dialog else
                           'go' if self.dialog and self.dialog.get('go') and not self.dialog.get('safe') else
-                          'cancel' if self.dialog else 'prep.start' if self.prep else 'tab:' + self.head_tab()),
+                          'cancel' if self.dialog else 'prep.start' if self.prep else self._focus_first()),
                 'cmd': self.cmd, 'prep': bool(self.prep), 'overlay': self.stage_overlay(),
                 # (COPILOT: a crew's stage on, the game's own co-driver kept off: main.lua codriver_off)
-                'copilot': 1 if any(getattr(getattr(self.app, n, None), 'mod_on', lambda: False)() for n in ('copilot', 'casual', 'custom_crew')) else 0,
+                'copilot': 1 if any(getattr(getattr(self.app, n, None), 'mod_on', lambda: False)() for n in ('copilot', 'casual', 'custom_crew')) or
+                self._story_hushed() else 0,
                 'chat': self._chat_on_stage,       # (RANKED's chat over the stage: T opens the mod's box to write)
             'chat_up': self._chat_up(),        # (the box's bottom over the screen's: the school's free drive, over its minimap)
+                'story': self._story_world(),      # (STORY: who stands on the road, the lights out: story.lua)
                 'world': self._world(),            # (the school's FREE ROAM in the world: props and marks, world.lua)
                 'quiz': self._quiz_state(),        # (the interview over the stage: its TYPE opens that box for it)
                 # (an event without driving aids, its run on the start line: the mod switches them off, main.lua)
@@ -1059,6 +1079,31 @@ class InGameApp:
                 'gone': gone_words(),
                 # (the ghost cars' key, told back as "ghosts"; what to say over the stage for a moment)
                 'ghostKey': self._ghost_key(), 'flash': self._flash_now()}
+
+    def _focus_first(self):
+        """Where the keyboard / wheel / pad starts on the page: its tab, or the page's own say (STORY's NEXT)."""
+        m = self.module(self.tab)
+        try:
+            first = m.focus(self) if self.tab == 'story' and m is not None else None
+        except Exception:
+            first = None
+        return first or 'tab:' + self.head_tab()
+
+    def _story_hushed(self):
+        st = getattr(self.app, 'story', None)
+        return bool(st is not None and st.on() and st.run.hush)
+
+    def _story_world(self):
+        st = getattr(self.app, 'story', None)
+        if st is None or not st.on():
+            return None
+        from . import storyworld
+        try:
+            return storyworld.world(st)
+        except Exception as e:
+            from . import waiting
+            waiting.note('story world: %r' % (e,))
+            return None
 
     def _ghost_key(self):
         try:
@@ -1113,6 +1158,8 @@ class InGameApp:
         elif self.tab in WATCH_SUBS and not self.prep:   # (WATCH: its LIVE / REPLAY / INTERVIEWS bar)
             from . import ig_watchtabs
             body = col(ig_watchtabs.bar(self), body)
+        if not self.prep and hasattr(m, 'full') and m.full(self):   # (STORY's scenes: the whole page, no header)
+            return body
         if getattr(m, 'OWN_SCROLL', False) and body.get('fill'):   # (its lists scroll on their own: ig_comp)
             return col(self.header(), rule(pad=[0, 14, 0, 0]), self.status(), self.card_bar(), sp(h=18), body)
         part = m.scroll_key(self) if hasattr(m, 'scroll_key') else None   # (a page's sub-tabs, each its own place)

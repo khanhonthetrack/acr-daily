@@ -31,9 +31,9 @@ COLOUR['event'] = '#FF7AC6'           # a rally (anyone's, from 0.1.6) on RALLIE
 # COMMUNITY: the launcher has it. What only the game has (CUSTOM, CODRIVER, PARTY, CAREER, SCHOOL, WATCH): a page that
 # opens it there (IN_GAME)
 NAV = (('home', ''), ('events', _('EVENTS'))) + ((('live', _('MULTIPLAYER')),) if liverally.ON else ()) + (
-    ('career', _('CAREER')), ('comp', _('ONLINE RALLIES')), ('practice', _('SCHOOL')), ('watch', _('WATCH')))
+    ('story', _('STORY')), ('career', _('CAREER')), ('comp', _('ONLINE RALLIES')), ('practice', _('SCHOOL')), ('watch', _('WATCH')))
 NAV_EN = ('EVENTS',) + (('MULTIPLAYER',) if liverally.ON else ()) + ('ONLINE RALLIES', 'SCHOOL', 'WATCH')   # (app.py nav_extra; CAREER, new: counted as extra)
-NAV_COLOUR = {'home': None, 'events': None, 'live': liverally.COLOUR, 'career': '#FFD60A', 'practice': '#30D158', 'watch': '#FF2D3A'}
+NAV_COLOUR = {'home': None, 'events': None, 'live': liverally.COLOUR, 'story': '#B3121D', 'career': '#FFD60A', 'practice': '#30D158', 'watch': '#FF2D3A'}
 EVENT_SUBS = (('daily', _('DAILIES')), ('tt', _('TIME TRIAL')))
 MP_SUBS = (('ranked', _('RANKED')), ('custom', _('CUSTOM')), ('codriver', _('CODRIVER')), ('party', _('PARTY')))
 # the parts only the game's menu has: (its title, what it is, the in-game page: its tab and what to set on it)
@@ -42,6 +42,7 @@ IN_GAME = {
     'codriver': (_('CODRIVER'), _('Drive with a friend reading your pace notes. Open lobbies for up to four.'),
                  ('live', {'mode': 'codriver'})),
     'party': (_('PARTY'), _('Take turns on one PC with friends.'), ('live', {'mode': 'party'})),
+    'story': (_('STORY'), _('A thriller in seven chapters, played in the game.'), ('story', {})),
     'career': (_('CAREER'), _('Road to Pro and licences'), ('career', {'sub': 'menu'})),
     'practice': (_('SCHOOL'), _('SAPPORO TEINE RALLY SCHOOL by Uzu Rally Lab.'), ('practice', {})),
     'watch': (_('WATCH'), _('Watch drivers live, replays and interviews.'), ('watch', {})),

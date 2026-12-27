@@ -4283,5 +4283,9 @@
  "IN YOUR GAME": "在你的游戏中",
  "Nothing found. Is a mod somewhere else? Use LOOK IN A FOLDER, or drop it in the box above.": "什么也没找到。模组在别处吗？请使用“在文件夹中查找”，或将其拖到上方的框中。",
  "Switched off in ACR Launcher, switch them on there: %s": "已在 ACR Launcher 中关闭，请在那里开启：%s",
- "Looking in %s": "正在查找 %s"
+ "Looking in %s": "正在查找 %s",
+ "STORY": "剧情",
+ "A thriller in seven chapters": "七章惊悚故事",
+ "Chapter %d": "第%d章",
+ "A thriller in seven chapters, played in the game.": "七章惊悚故事，在游戏内进行。"
 }

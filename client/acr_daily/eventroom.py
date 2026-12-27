@@ -76,6 +76,9 @@ def of(app):
         if here or (j is not None and getattr(j, 'state', None) == 'running'):
             return for_event(run.get('ev')) or FREE
         return FREE
+    if target == 'story':                # (the story mode: a stage of one's own, nobody else on it)
+        from .telemetry import steam_account
+        return tag('story', steam_account()) or FREE
     if target == 'tt':
         held = getattr(app, 'tt', None) or {}
         slot = next((s for s, t in held.items() if t.get('judge') is not None and t['judge'].state == 'running'), None)

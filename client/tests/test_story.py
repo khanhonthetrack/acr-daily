@@ -1,0 +1,599 @@
+"""STORY (story.py and beside it): the script's own rules (every scare in a safe place, every file there), and the whole
+story played by a made-up game: every scene, all fourteen stages driven, both ends, stopping and not stopping."""
+import json
+import math
+import os
+import random
+import re
+import shutil
+import subprocess
+import tempfile
+import unittest
+from types import SimpleNamespace as NS
+
+from acr_daily import ig_story, ingamekit, story, storybots, storyscript, storysound, storyworld
+from acr_daily.route import Route
+from acr_daily.telemetry import Frame
+
+STAGES = [(c, s) for c in storyscript.CHAPTERS for s in c['stages']]
+
+
+class Quiet:
+    """The sound, only noted down."""
+
+    def __init__(self):
+        self.said = []
+        self.held = None
+
+    def __getattr__(self, name):
+        def note(*a, **k):
+            self.said.append((name,) + a)
+        return note
+
+    def hold(self, on):
+        self.held = on
+
+    def names(self, what):
+        return [x[1] for x in self.said if x[0] == what]
+
+
+class Ig:
+    """What of the in-game app the story uses."""
+
+    def __init__(self, app):
+        self.app, self.shown, self.tab, self.dialog, self.ask_open = app, True, 'story', None, False
+        self.cmd, self._mem = {'n': 0, 'do': None}, {}
+
+    def mem(self, k):
+        return self._mem.setdefault(k, {})
+
+    def ask(self, title, lines, label, fn, **k):
+        self.dialog = (title, lines, label, fn)
+
+    def yes(self):
+        fn, self.dialog = self.dialog[3], None
+        fn()
+
+    def _in_menus(self):
+        return not self.app.loaded
+
+    def _on_a_stage(self):
+        return self.app.loaded
+
+
+class Game:
+    """The app, its pages and the game, all made up; its clock goes only as the test says."""
+
+    def __init__(self, scares='full', level='normal', seed=1):
+        self.t = 1000.0
+        self.loaded = False
+        self.drive_target, self.s, self.driver = 'daily', {}, {'name': 'A Player'}
+        self.drive_why = ''
+        self.ig = self.ingame_app = Ig(self)
+        self.dir = tempfile.mkdtemp()
+        self.sound = Quiet()
+        self.story = story.Story(self, path=os.path.join(self.dir, 'story.json'), clock=lambda: self.t, sound=self.sound,
+                                 rnd=random.Random(seed))
+        self.story.option('scares', scares)
+        self.story.option('level', level)
+        self.pages = set()
+
+    def _on_stage(self):
+        return self.loaded
+
+    def look(self):
+        """The page on screen, drawn: whole, whatever the story is at."""
+        v = ig_story._view(self.ig)
+        self.pages.add(v)
+        bad = ingamekit.check(ig_story.page(self.ig))
+        assert not bad, (v, self.story.data['at'], bad[:4])
+        return v
+
+    def click(self, action, arg=None):
+        ig_story.click(self.ig, action, arg)
+
+    # ---- the stage
+    def drive(self, kmh=120.0, stop_at=None, stood=6.0, frames=None, until=None, hz=5):
+        """The stage of the step driven from the line, at one speed, standing still at stop_at (m) for stood s (or till
+        what is said there is over)."""
+        st = self.story
+        _k, kind, _cid, sid, _w = st.step()
+        assert kind == 'stage', st.data['at']
+        st._under_way(sid)
+        run, self.loaded, self.ig.shown = st.run, True, False
+        ch, r = run.ch, run.route
+        clock, s, v, held = 0, 0.0, 0.0, 0.0
+
+        def frame(moved=True):
+            x, z, _tx, _ty = storyworld._at(run, s)
+            f = Frame(t=self.t, packet=0, clock_ms=clock, x=x, z=z, speed=v, car=ch['car'], track=ch['track'], gas=0.7)
+            st.feed(f, self.t)
+            st.tick(self.ig, self.t)
+            if frames is not None:
+                frames(self, run, s)
+            self.t += 1.0 / hz
+        for _ in range(3 * hz):
+            frame()
+        while s < r.length - 0.5 and not run.ended and st.run is run:
+            v = kmh
+            if stop_at is not None and s >= stop_at and held < stood:
+                v = 0.0
+                held += 1.0 / hz
+            clock += round(1000.0 / hz)
+            s = min(r.length - 0.2, s + v / 3.6 / hz)
+            frame()
+            if until is not None and s >= until:
+                return run
+        v = 30.0
+        end = 0
+        while not run.ended and end < 90 * hz and st.run is run:      # (over the line: the clock stands, the car rolls on)
+            end += 1
+            s = min(r.length - 0.05, s) - (3.0 if end == 2 else 0.0)
+            frame()
+        return run
+
+    def leave(self):
+        """The game back in its menu."""
+        self.loaded, self.ig.shown = False, True
+        self.story.feed(None, self.t, True)
+        for _ in range(5):
+            self.t += 0.1
+            self.story.tick(self.ig, self.t)
+
+    def scene(self, how='watch', answer=0):
+        """The scene on the page, to its end."""
+        st, n = self.story, 0
+        was = st.data['at']
+        while st.scene is not None and st.data['at'] == was:
+            n += 1
+            assert n < 20000, was
+            if n % 6 == 0:
+                self.look()
+            if st.scene.ask:
+                self.look()
+                st.scene.answer(st.scene.ask['options'][answer][0])
+            elif how == 'skip':
+                self.click('skip')
+            elif how == 'next':
+                self.click('next')
+            self.t += 0.45
+            st.tick(self.ig, self.t)
+
+    def play(self, stops=(), how='skip', answer=0, kmh=120.0, to=None):
+        """The story from where it is to its end (or to a step), stopping at the stages named."""
+        st = self.story
+        self.look()
+        self.click('go')
+        if not st.data['warned']:
+            assert self.look() == 'warning'
+            self.click('warned')
+        for _ in range(200):
+            if st.over() or st.data['at'] == to:
+                return
+            v = self.look()
+            if v == 'scene':
+                self.scene(how, answer)
+            elif v == 'table':
+                self.click('on')
+            elif v == 'stage':
+                sid = st.step()[3]
+                stop = storyscript.stage(sid)[1].get('stop')
+                self.drive(kmh, stop_at=stop['at'] - 6 if stop and sid in stops else None, stood=90.0 if sid != 'c7s2' else 4.0)
+                self.leave()
+                assert st.run is None, sid
+            else:
+                raise AssertionError((v, st.data['at']))
+        raise AssertionError('never over: ' + st.data['at'])
+
+
+# ---------------------------------------------------------------------- the script
+class Script(unittest.TestCase):
+    def beats(self):
+        for c in storyscript.CHAPTERS:
+            for k in ('open', 'end_stopped', 'end_past'):
+                for b in c.get(k) or []:
+                    yield c['id'] + ':' + k, b
+            for s in c['stages']:
+                for k in ('before', 'after', 'stopped'):
+                    for b in s.get(k) or []:
+                        yield s['id'] + ':' + k, b
+                for e in s['events']:
+                    for b in e['beats']:
+                        yield '%s:%s' % (s['id'], e['at']), b
+
+    def test_seven_chapters_fourteen_stages(self):
+        self.assertEqual((len(storyscript.CHAPTERS), len(STAGES)), (7, 14))
+        for c, s in STAGES:
+            self.assertIn(s['stageId'], story.routes())
+            self.assertIn(s['car'], story.CARS)
+            self.assertIn(s['weather'], story.WEATHER)
+
+    def test_every_picture_and_sound_is_there(self):
+        missing = set()
+        for _where, b in self.beats():
+            if b['do'] == 'pic' and b['name'] != 'black' and not os.path.exists(os.path.join(ig_story.PICS, b['name'] + '.jpg')):
+                missing.add('pic ' + b['name'])
+            if b['do'] == 'music' and b['name'] not in ('none', '') and not storysound.sound_path(b['name']):
+                missing.add('music ' + b['name'])
+            if b['do'] == 'sfx' and not storysound.sound_path(b['name']):
+                missing.add('sfx ' + b['name'])
+            if b['do'] == 'card' and b['kind'] == 'paper' and not os.path.exists(os.path.join(ig_story.PICS, 'paper-%s.png' % b['name'])):
+                missing.add('paper ' + b['name'])
+        for c, s in STAGES:
+            if s['music'] != 'none' and not storysound.sound_path(s['music']):
+                missing.add('music ' + s['music'])
+            if not os.path.exists(os.path.join(ig_story.PICS, c['pic'] + '.jpg')):
+                missing.add('pic ' + c['pic'])
+        self.assertEqual(sorted(missing), [])
+
+    def test_every_speaker_is_somebody(self):
+        for where, b in self.beats():
+            if b['do'] == 'say':
+                self.assertIn(b['who'], storyscript.CAST, where)
+                self.assertTrue(b['text'].strip(), where)
+
+    def test_no_line_is_too_long_to_read(self):
+        for where, b in self.beats():
+            if b['do'] == 'say':
+                self.assertLessEqual(len(b['text']), 175, (where, b['text']))
+
+    def test_events_are_on_their_road(self):
+        for _c, s in STAGES:
+            L = story.routes()[s['stageId']]['lengthM']
+            for e in s['events']:
+                for at in (e['at'], e['alt']):
+                    if isinstance(at, (int, float)):
+                        self.assertTrue(0 <= at < L - 20, (s['id'], at))
+
+    def test_a_scare_can_come_at_a_second_place(self):
+        for _c, s in STAGES:
+            for e in s['events']:
+                if e['scare'] and isinstance(e['at'], (int, float)):
+                    self.assertIsNotNone(e['alt'], (s['id'], e['at']))
+
+    def test_no_scare_just_before_a_slow_corner(self):
+        """A figure, the lights out or a sting: never with a corner of under 45 m's radius in the next 90 m."""
+        loud = set(story.STING)
+        for _c, s in STAGES:
+            r = Route(story.routes()[s['stageId']]['points'])
+            run = NS(route=r)
+
+            def tightest(a, b):
+                worst = 1e9
+                for m in range(int(a), int(min(b, r.length - 20)), 5):
+                    (_x, _z, ax, ay), (_x2, _z2, bx, by) = storyworld._at(run, m), storyworld._at(run, m + 15)
+                    turn = abs(math.atan2(ax * by - ay * bx, ax * bx + ay * by))
+                    worst = min(worst, 15.0 / max(turn, 1e-3))
+                return worst
+            for e in s['events']:
+                if not e['scare'] or not any(b['do'] in ('figure', 'dark') or (b['do'] == 'sfx' and b['name'] in loud) for b in e['beats']):
+                    continue
+                for at in (e['at'], e['alt']):
+                    self.assertGreater(tightest(at - 25, at + 90), 45.0, '%s at %s' % (s['id'], at))
+
+    def test_it_is_quiet_before_a_scare(self):
+        """Nothing said in the four seconds before a figure, a sting or the lights (at 100 km/h): the silence is half of it."""
+        for _c, s in STAGES:
+            for place in ('at', 'alt'):
+                ev = sorted((e[place] if e[place] is not None else e['at'], n) for n, e in enumerate(s['events'])
+                            if isinstance(e['at'], (int, float)))
+                for (a, i), (b, k) in zip(ev, ev[1:]):
+                    e, nxt = s['events'][i], s['events'][k]
+                    if not nxt['scare'] or not any(x['do'] in ('figure', 'dark') for x in nxt['beats']):
+                        continue
+                    said = sum(storyscript.seconds(x['text']) for x in e['beats'] if x['do'] == 'say')
+                    if said:
+                        self.assertGreater((b - a) / (100 / 3.6) - said, 2.0, (s['id'], place, a, b))
+
+    def test_the_lines_to_record(self):
+        lines = storyscript.lines()
+        ids = [x['id'] for x in lines]
+        self.assertEqual(len(ids), len(set(ids)))
+        for i in ids:
+            self.assertRegex(i, r'^[a-z0-9]+(-[a-z0-9]+)*$')
+        self.assertFalse([x for x in lines if x['who'] in ('q', 'a')], 'the interview is typed, never heard')
+
+    def test_no_dashes_nor_symbols_the_game_cannot_draw(self):
+        ok = re.compile(r'^[\x20-\x7e\u00a0-\u017f\u2013\u2018\u2019\u201c\u201d]*$')
+        for where, b in self.beats():
+            for k in ('text', 'words', 'big', 'small'):
+                if isinstance(b.get(k), str):
+                    self.assertRegex(b[k], ok, where)
+
+
+# ---------------------------------------------------------------------- played
+class Played(unittest.TestCase):
+    def test_driving_past_everybody(self):
+        g = Game()
+        g.play()
+        st = g.story
+        self.assertEqual(st.data['endings'], ['past'])
+        self.assertEqual(st.stops(), (0, 4))
+        self.assertEqual({k: st.flags.get(k) for k in story.ASKED}, {'lasse': False, 'signe': False, 'helen': False, 'you': False})
+        self.assertEqual(g.look(), 'over')
+        self.assertEqual(g.drive_target, 'daily', 'the dailies judged again')
+        self.assertEqual({'front', 'warning', 'scene', 'stage', 'table', 'over'} - g.pages, set())
+        self.assertEqual(sorted(st.data['results']), sorted(s['id'] for _c, s in STAGES))
+        self.assertEqual(st.data['results']['c7s1']['how'], 'crash')
+        self.assertIsNotNone(st.data['results']['c4s2']['board'], 'how the board was driven past is known')
+
+    def test_stopping_for_everybody(self):
+        g = Game()
+        g.play(stops=('c2s1', 'c4s2', 'c5s2', 'c5s1', 'c7s2', 'c6s2', 'c3s2', 'c1s2'))
+        st = g.story
+        self.assertEqual(st.data['endings'], ['stopped'])
+        self.assertEqual(st.stops(), (4, 4))
+        for sid in ('c2s1',):
+            r = st.data['results'][sid]
+            self.assertTrue(r['helped'])
+            self.assertGreater(r['stood'], 1.4)
+
+    def test_the_time_stood_helping_is_given_back(self):
+        a, b = Game(), Game()
+        a.play(to='c2s1:after')
+        b.play(stops=('c2s1',), to='c2s1:after')
+        ta, tb = (g.story.data['results']['c2s1']['ms'] for g in (a, b))
+        self.assertAlmostEqual(ta, tb, delta=2500)
+        self.assertTrue(b.story.data['results']['c2s1']['helped'])
+
+    def test_every_scene_watched(self):
+        g = Game()
+        t = g.t
+        g.play(how='watch', answer=1)
+        self.assertGreater(g.t - t, 60 * 50, 'an hour and more of it')
+        self.assertTrue(g.story.flags.get('form_no'))
+
+    def test_scares_off_and_soft(self):
+        for scares in ('off', 'soft'):
+            g = Game(scares=scares)
+            seen, dark = [], []
+
+            def look(g, run, s):
+                w = storyworld.world(g.story)
+                if w:
+                    seen.extend(f['key'] for f in w['figs'])
+                    if not run.held:
+                        dark.append(w['dark'])
+            st = g.story
+            st.data['warned'] = True
+            for c, s in STAGES:
+                if s['id'] in ('c7s1', 'c7s2'):
+                    continue
+                st.go(s['id'] + ':stage')
+                g.drive(frames=look)
+                g.leave()
+                st.scene = None
+            stings = [x for x in g.sound.said if x[0] == 'sfx' and x[1] in story.STING and x[1] != 'knock1']
+            if scares == 'off':
+                self.assertEqual(stings, [])
+                self.assertLess(max(dark), 0.6)
+                self.assertTrue(seen, 'the ones the story needs are there')
+            else:
+                self.assertTrue(stings and all(x[2] < 0.5 for x in stings))
+                self.assertLess(max(dark), 0.6)
+
+    def test_words_on_the_start_line_go_on_over_the_start(self):
+        g = Game()
+        st = g.story
+        st.go('c1s1:stage')
+        said = []
+        g.drive(frames=lambda g, run, s: said.append(run.now_line['text']) if run.now_line and said[-1:] != [run.now_line['text']] else None, until=400)
+        first = [e for e in storyscript.stage('c1s1')[1]['events'] if e['at'] == 'line'][0]['beats']
+        self.assertEqual(said[0], [b for b in first if b['do'] == 'say'][0]['text'])
+        self.assertEqual(said.count(said[0]), 1)
+
+    def test_a_restart_begins_again_with_the_other_place(self):
+        g = Game()
+        st = g.story
+        st.go('c1s2:stage')
+        run = g.drive(until=900)
+        coin = run.coin
+        f = Frame(t=g.t, packet=0, clock_ms=0, x=run.route.start[0], z=run.route.start[1], speed=0.0, car=run.ch['car'], track=run.ch['track'])
+        st.feed(f, g.t)
+        self.assertEqual((run.coin, run.s, run.queue), (not coin, 0.0, []))
+        self.assertFalse(any(e['done'] for e in run.events))
+
+    def test_leaving_a_stage_counts_for_nothing(self):
+        g = Game()
+        st = g.story
+        st.go('c1s1:stage')
+        g.drive(until=1500)
+        g.leave()
+        self.assertIsNone(st.run)
+        self.assertEqual((st.data['at'], st.data['results']), ('c1s1:stage', {}))
+        self.assertEqual(g.drive_target, 'daily')
+        g.ig.mem('story')['in'] = st.data['warned'] = True
+        self.assertEqual(g.look(), 'stage')
+
+    def test_another_drive_takes_over(self):
+        g = Game()
+        g.story.go('c1s1:stage')
+        g.drive(until=500)
+        g.drive_target = 'league'
+        g.story.feed(None, g.t)
+        self.assertIsNone(g.story.run)
+        self.assertEqual(g.drive_target, 'league')
+
+    def test_carrying_on_without_driving(self):
+        g = Game()
+        st = g.story
+        st.data['warned'] = True
+        g.click('go')
+        n = 0
+        while not st.over():
+            n += 1
+            self.assertLess(n, 120)
+            v = g.look()
+            if v == 'scene':
+                g.scene('skip')
+            elif v == 'table':
+                g.click('on')
+            else:
+                g.click('pass')
+                g.ig.yes()
+        self.assertEqual(st.data['endings'], ['past'])
+
+    def test_a_chapter_again_as_it_was(self):
+        g = Game()
+        g.play(stops=('c2s1',))
+        st = g.story
+        self.assertTrue(st.flags['lasse'])
+        st.replay('c2')
+        self.assertNotIn('lasse', st.flags)
+        self.assertEqual(st.data['at'], 'c2:open')
+        self.assertEqual(sorted(st.data['results']), ['c1s1', 'c1s2'])
+        self.assertTrue(st.reached('c7'), 'the later ones stay open')
+
+    def test_the_last_road_again(self):
+        g = Game()
+        g.play()
+        g.click('last')
+        g.play(stops=('c7s2',))
+        self.assertEqual(g.story.data['endings'], ['past', 'stopped'])
+        self.assertIn('both ends', json.dumps(ig_story.page(g.ig)))
+
+    def test_it_is_kept(self):
+        g = Game()
+        g.play(to='c3s1:stage')
+        again = story.Story(g, path=g.story.path, sound=Quiet())
+        self.assertEqual(again.data['at'], 'c3s1:stage')
+        self.assertEqual(again.flags, g.story.flags)
+        with open(g.story.path, 'w') as f:
+            f.write('{broken')
+        self.assertEqual(story.Story(g, path=g.story.path, sound=Quiet()).data['at'], story.STEPS[0][0])
+
+    def test_chapters_settings_and_credits(self):
+        g = Game()
+        g.play(to='c3s1:stage')
+        for v in ('chapters', 'settings', 'credits'):
+            g.click('view', v)
+            self.assertEqual(g.look(), v)
+        g.click('set', 'scares=off')
+        g.click('vol', 'music=40')
+        self.assertEqual((g.story.opts['scares'], g.story.opts['music']), ('off', 40))
+        g.click('set', 'scares=nonsense')
+        self.assertEqual(g.story.opts['scares'], 'off')
+
+
+# ---------------------------------------------------------------------- the rivals
+class Rivals(unittest.TestCase):
+    def test_forty_three_at_the_start(self):
+        self.assertEqual(len(storybots.CREWS) + 1, storybots.FIELD)
+        self.assertEqual(len(storybots.CREWS_93), 41)          # (Owen and forty; Alastair the forty-second: 41 went past)
+        names = [c[0] for c in storybots.CREWS + storybots.CREWS_93]
+        self.assertEqual(len(names), len(set(names)))
+
+    def test_the_same_times_every_time(self):
+        a = storybots.times('c1s1', 300, 'normal', 1.0)
+        self.assertEqual(a, storybots.times('c1s1', 300, 'normal', 1.0))
+        self.assertNotEqual(a, storybots.times('c1s2', 300, 'normal', 1.0))
+
+    def test_the_field_comes_to_the_player(self):
+        """A slow driver and a quick one, each consistent: both about tenth on normal after the first rally."""
+        for k in (0.9, 1.0, 1.35):
+            cal, model = 1.0, 300.0
+            for n, sid in enumerate(('c1s1', 'c1s2', 'c2s1', 'c2s2', 'c3s1', 'c3s2')):
+                ms = storybots.reference_ms(sid, model) * storybots.USUAL * k
+                cal = storybots.calibrate(cal, sid, model, 'normal', ms, n == 0)
+            others = [x['ms'] for x in storybots.times('c3s2', model, 'normal', cal) if x['ms']]
+            pos = 1 + sum(1 for x in others if x < ms)
+            self.assertTrue(4 <= pos <= 20, (k, cal, pos))
+
+    def test_harder_is_quicker(self):
+        t = [min(x['ms'] for x in storybots.times('c1s1', 300, lv, 1.0) if x['ms']) for lv in ('easy', 'normal', 'hard')]
+        self.assertEqual(t, sorted(t, reverse=True))
+
+    def test_what_the_story_says_happened(self):
+        by = {x['driver']: x for x in storybots.times('c4s2', 300, 'normal', 1.0)}
+        self.assertIsNone(by['Mikko Aaltola']['ms'])
+        self.assertIsNone({x['driver']: x for x in storybots.times('c6s2', 300, 'normal', 1.0)}['Owen Pryce']['ms'])
+
+
+# ---------------------------------------------------------------------- the road
+class World(unittest.TestCase):
+    def run_of(self, sid):
+        g = Game()
+        g.story._under_way(sid)
+        g.story.run.was_on = True
+        return g, g.story.run
+
+    def test_figures_are_near_the_road_and_face_the_right_way(self):
+        for _c, s in STAGES:
+            g, run = self.run_of(s['id'])
+            for fig in run.figs:
+                d = storyworld.figure(run, fig)
+                x, y, tx, ty = storyworld._at(run, fig['s'])
+                off = math.dist((d['x'] / 100, d['y'] / 100), (x, y))
+                self.assertAlmostEqual(off, abs(fig['off']), delta=0.05)
+                self.assertTrue(d['parts'], fig['kind'])
+                self.assertLess(len(json.dumps(d)), 6000)
+                if fig['kind'] == 'face':                    # (looking back down the road at the car)
+                    a = math.radians(d['parts'][0]['yaw'] - storyworld.FACES)
+                    self.assertLess(math.cos(a) * tx + math.sin(a) * ty, -0.99)
+
+    def test_nothing_the_car_can_hit_is_said_to_be_solid(self):
+        with open(os.path.join(os.path.dirname(story.__file__), '..', '..', 'mod', 'ACRDailyGhosts', 'Scripts', 'story.lua'), encoding='utf-8') as f:
+            lua = f.read()
+        self.assertIn('SetActorEnableCollision(false)', lua)
+        for name in set(storyworld.WINTER + storyworld.AUTUMN + storyworld.SUMMER) | set(storyworld.PERSON.values()):
+            self.assertRegex(lua, r'\b%s = person\(' % name)
+
+    @unittest.skipUnless(shutil.which('lua') or shutil.which('texlua'), 'no Lua here')
+    def test_story_lua_with_a_made_up_game(self):
+        here = os.path.dirname(os.path.abspath(__file__))
+        mod = os.path.join(here, '..', '..', 'mod', 'ACRDailyGhosts', 'Scripts', 'story.lua')
+        r = subprocess.run([shutil.which('lua') or shutil.which('texlua'), os.path.join(here, 'test_mod_story.lua'), mod],
+                           capture_output=True, text=True, timeout=60)
+        self.assertEqual((r.returncode, r.stdout.strip()[-2:]), (0, 'ok'), r.stdout + r.stderr)
+
+    def test_the_car_left_in_the_snow_is_at_the_same_place_both_ways(self):
+        places = []
+        for sid, kind in (('c2s1', 'car'), ('c2s2', 'cardead')):
+            _g, run = self.run_of(sid)
+            fig = next(f for f in run.figs if f['kind'] == kind)
+            d = storyworld.figure(run, fig)
+            places.append((d['x'] / 100, d['y'] / 100))
+        self.assertLess(math.dist(*places), 12.0)
+
+    def test_no_word_to_the_mod_off_the_story(self):
+        g = Game()
+        self.assertIsNone(storyworld.world(g.story))
+
+
+class Sounds(unittest.TestCase):
+    def test_music_fades_over_and_effects_close(self):
+        said, now = [], [0.0]
+
+        def mci(cmd, want=False):
+            said.append(cmd)
+            return ('stopped' if 'mode' in cmd else '1000') if want else ''
+        s = storysound.Sound(mci=mci, clock=lambda: now[0], threaded=False)
+        a = next(n for n in ('cold', 'low') if storysound.sound_path(n)) if storysound.sound_path('cold') else None
+        if a is None:
+            self.skipTest('no sounds yet')
+        for name in ('cold', 'low'):
+            s.music(name)
+            while not s.q.empty():
+                s.step(s.q.get())
+            for _ in range(60):
+                now[0] += 0.05
+                s.step()
+        self.assertEqual(sum('repeat' in c for c in said), 2)
+        self.assertTrue(any(c.startswith('close') for c in said), 'the first one closed once faded')
+        s.sfx('phone')
+        s.step(s.q.get())
+        now[0] += 1.0
+        s.step()
+        self.assertEqual(s._sfx, {})
+
+    def test_a_file_that_is_not_there_is_silence(self):
+        s = storysound.Sound(mci=lambda c, want=False: None, threaded=False)
+        s.sfx('nothing like it')
+        s.step(s.q.get())
+        s.music('nor this')
+        s.step(s.q.get())
+        self.assertIsNone(s._music)
+
+
+if __name__ == '__main__':
+    unittest.main()
