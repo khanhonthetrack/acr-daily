@@ -1230,6 +1230,11 @@ const STEBLEJ_ITEMS = [
   steblej('jaszkowa', 'Jaszkowa Reverse', '15.3', 'Tarmac', 'Tarmac at Jaszkowa, driven the other way: fields, wooden houses and '
     + 'crowds by the road, with pace notes.', 'AcrXsZr31xef05c233', { name: 'acrp_jaszkowa_rev_acr (1).rar', size: 856318691,
     sha256: '364b07cc06c32f98819ab75fd44c71b57759827a34520f2537100cafc0f82d89' }, 'uaohVQwJ#4jydgrGb1sed2VfthU6tHqUMxV_xHrCJRPt3dnVDHp0'),
+  // (28 Dec 2026, the user: "Add"; sent in on /mods first. A .rar; its name in the game's menu the file's own until 0.2.34, "ACRP
+  // Rajd Dolnośląski Czarna Góra". Its picture: its maker's own)
+  steblej('czarna-gora', 'Czarna Góra', '16.8', 'Tarmac', 'Tarmac through the mountains at Czarna Góra, a stage of Rajd Dolnośląski '
+    + '2019, made from LiDAR data, with pace notes.', 'AcrXsRx73xf4b9dfaa', { name: 'ACRP Czarna Góra.rar', size: 924217440,
+    sha256: '28fa14c004efa38d9726fc2b14ebd3951c8f1bf398a44bee61f706885a1c6428' }, 'mH5EFRzD#vaEVwPcSf7y13HEEyLAd0849kubu-R_HyC2PV__wALQ'),
 ];
 
 // X7R1's Ford Puma Rally1 (patreon.com/X7R1; the user, 23 Dec 2026: "Integrate to the launcher"): plain game packages,

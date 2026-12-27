@@ -79,6 +79,7 @@ RALLY_ALIAS = {'sweden': 'sweden-3', 'finland': 'balti-ouninpohja', 'world:-finl
 STAGE_PHOTOS = (('RSFafeFade', 'balti-fafe'), ('RSOuninpohjaFade', 'balti-ouninpohja'), ('RsgLaukaa', 'lari-laukaa'),
                 ('AcrXsVt99', 'acrp-goworow'), ('AcrXsVp53', 'acrp-spalona'), ('AcrXsYf39', 'acrp-spalona-1983'),
                 ('AcrXsLf27', 'acrp-goworow-gravel'), ('AcrXsSx31', 'acrp-goworow-snow'), ('AcrXsZr31', 'acrp-jaszkowa'),
+                ('AcrXsRx73', 'acrp-czarna-gora'),
                 ('Semetin', 'community'),                 # (Albert Palahí's: none of its own yet)
                 # (generaljudas' Contour stages, 25 Dec 2026)
                 ('ContourLidar83d59aac2cc7', 'contour-el-habal'), ('ContourLidar50fc9107d53d', 'contour-panuco'),

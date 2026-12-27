@@ -34,6 +34,7 @@ MAKER_SHOTS = {'balti-fafe': ('Balti Racing', 'https://www.patreon.com/cw/BaltiR
                'acrp-goworow-gravel': ('Marcin Steblej', 'https://mega.nz/file/Ha4w3QiY#oafAWpArptKqglilvwuiZXzKc7lr3EkrCV3k6v60Vmk'),
                'acrp-goworow-snow': ('Marcin Steblej', 'https://mega.nz/file/yOoDGZ4K#l-y711PPtAKV50FcDKVta5oUiI3KLTOW9XTtpxDAgwI'),
                'acrp-jaszkowa': ('Marcin Steblej', 'https://mega.nz/file/uaohVQwJ#4jydgrGb1sed2VfthU6tHqUMxV_xHrCJRPt3dnVDHp0'),
+               'acrp-czarna-gora': ('Marcin Steblej', 'https://mega.nz/file/mH5EFRzD#vaEVwPcSf7y13HEEyLAd0849kubu-R_HyC2PV__wALQ'),
                'acrp-spalona': ('Marcin Steblej', 'https://mega.nz/file/jCZUSJzB#cCuduT3xBXamWZSdBbZuTwpaF1fQfA_KiUGJZXMnqgc'),
                'acrp-spalona-1983': ('Marcin Steblej', 'https://mega.nz/file/TK5lwb7Q#bDdpE74zMjHXTT0ihf1vZ5OwFN0XA3xpMv3_k0ePTMc'),
                'contour-el-habal': ('generaljudas', 'https://generaljudas.github.io/contour-track-painter/'),

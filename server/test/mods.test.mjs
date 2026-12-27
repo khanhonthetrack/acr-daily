@@ -104,7 +104,7 @@ test('what is in it: the stages by their pace notes, a car, a .tcacr, not a mod 
   assert.deepEqual(t.stages, [{ stageId: 'AcrXsMo08x9b28d5f0FullForward', name: 'Hill Road' }]);
   assert.equal(F.tcId(SHA('a')), 'AcrXsPo20xca978112');
   assert.equal(F.tcId(SHA('hello')), 'AcrXsYk41x2cf24dba');
-  assert.deepEqual([TC_TAKEN, Object.keys(TC_OWN).length], [['Ln', 'Pt', 'Th', 'Uz'], 6]);
+  assert.deepEqual([TC_TAKEN, Object.keys(TC_OWN).length], [['Ln', 'Pt', 'Th', 'Uz'], 7]);
 });
 
 // ------------------------------------------------------------------ the API, through the router
