@@ -35,6 +35,12 @@ if not ok_story or type(story_mod) ~= "table" then
     print("[ACRDailyApp] no story.lua: " .. tostring(story_mod) .. "\n")
     story_mod = nil
 end
+-- the story mode's scenes, played in the game's own engine behind its page (cine.lua)
+local ok_cine, cine_mod = pcall(function() return HERE and dofile(HERE .. "cine.lua") or require("cine") end)
+if not ok_cine or type(cine_mod) ~= "table" then
+    print("[ACRDailyApp] no cine.lua: " .. tostring(cine_mod) .. "\n")
+    cine_mod = nil
+end
 -- the school's FREE ROAM drawn in the world (world.lua: the game's rally props, marks for hud.lua)
 local ok_world, world_mod = pcall(function() return HERE and dofile(HERE .. "world.lua") or require("world") end)
 if not ok_world or type(world_mod) ~= "table" then
@@ -641,7 +647,7 @@ local function texts_of(n, out)
 end
 
 local function shape_of(data)
-    return table.concat(shape({page = data.page, dialog = data.dialog or false}, {}))
+    return table.concat(shape({page = data.page, dialog = data.dialog or false, clear = data.clear or 0}, {}))
 end
 
 -- Moving parts (CAREER's STORE: a pack dropping in, shaking, bursting; its cards flying out and turned over: the user,
@@ -886,11 +892,12 @@ local function make_page(data)
     local P = {w = w, tree = tree, canvas = canvas, buttons = {}, scrolls = {}, edits = {}, texts = {}, lives = {}}
     -- the backdrop: the game's scene behind, darkened and blurred
     local blur = K.new("BackgroundBlur", tree)
-    pcall(function() blur:SetBlurStrength(8.0) end)
+    local clear = data.clear == 1                        -- (a STORY scene playing behind the page: seen as it is)
+    pcall(function() blur:SetBlurStrength(clear and 0.0 or 8.0) end)
     local bs = canvas:AddChildToCanvas(blur)
     bs:SetAnchors({Minimum = {X = 0.0, Y = 0.0}, Maximum = {X = 1.0, Y = 1.0}})
     bs:SetOffsets({Left = 0.0, Top = 0.0, Right = 0.0, Bottom = 0.0})
-    local dark = K.panel(tree, {fill = "07070A", alpha = 0.78})
+    local dark = K.panel(tree, {fill = "07070A", alpha = clear and 0.0 or data.cine and 0.97 or 0.78})   -- (its set, before its time: unseen)
     blur:SetContent(dark)
     -- the page, across the middle 16:9 (and no wider than 1920 units on a wide screen)
     local body = build(P, data.page)
@@ -1735,6 +1742,9 @@ end
 
 function M.tick(t)
     frame = frame + 1
+    -- (the game itself stood still, a level or a scene's set loading: that is not the app gone, its pages stay)
+    if menu.tick_t and t - menu.tick_t > 0.5 and state.seq_t then state.seq_t = state.seq_t + (t - menu.tick_t) end
+    menu.tick_t = t
     _G.ACRDAILY_MOUSE_BUSY = nil                         -- (said again below, every frame)
     if frame % 30 == 0 then pcall(dev_probe) end
     local okw, wa, wname = pcall(function()
@@ -1930,6 +1940,20 @@ function M.tick(t)
         if not oks and es ~= menu.story_err then
             menu.story_err = es
             print("[ACRDailyApp] story: " .. tostring(es) .. "\n")
+        end
+    end
+    -- its scenes, in the menu's level while its page is up; the app told how the set stands: its page turns clear by it
+    if cine_mod then
+        local okc, ec = pcall(cine_mod.tick, not on_stage and shown and state.data.cine or nil, world_name, t)
+        if not okc and ec ~= menu.cine_err then
+            menu.cine_err = ec
+            print("[ACRDailyApp] cine: " .. tostring(ec) .. "\n")
+        end
+        local cs = okc and cine_mod.state() or "failed"
+        cs = cs:gsub("^building .*$", "building")        -- (told when it changes, not at every piece)
+        if cs ~= (menu.cine_said or "off") then
+            menu.cine_said = cs
+            tell("cine", cs)
         end
     end
     if on_stage and frame % 15 == 0 then                 -- (not over the game's PAUSE menu: looked at 4 times a second)

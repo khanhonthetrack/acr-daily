@@ -70,11 +70,28 @@ Nothing says so, but a car standing still for a moment by Lasse (chapter 2), by 
 | `client/acr_daily/storybots.py` | The other 42 crews and their times |
 | `client/acr_daily/ig_story.py` | The pages in the game, the subtitles over a stage |
 | `client/acr_daily/storyworld.py`, `mod/.../story.lua` | Who stands on the road; the lights going out |
+| `client/acr_daily/cinesets.py`, `mod/.../cine.lua` | The scenes played in the game's own engine: the sets, and what builds and films them |
 | `client/acr_daily/storysound.py` | Music, effects, later the voices |
 | `client/acr_daily/story/` | Routes, sounds, pictures, `CREDITS.txt` |
 | `tools/story/` | What makes those: `routes.py`, `sounds.py`, `pictures.py`, `record.py` |
 
 The save is `%APPDATA%\ACR Daily\story.json`. Delete it for a story never begun.
+
+## Scenes in the game's own engine
+
+A picture in the script can name a set: `pic('service_snow', set='c1_service')`. The set is built of the game's own pieces
+and people, far over the menu's level, while the page still shows what comes before it. Once it stands the page turns clear
+and the scene plays live behind the words; the camera cuts to whoever speaks (`by`), and to the next wide shot (`wides`) for
+Daniel's voice over it. Until it stands, and wherever it can't be built, the page shows the picture.
+
+So far one set is live: the service park in Monte Carlo (chapter 1, twice). The other scenes are pictures.
+
+- **People** wear a body, a head and its hair (`LOOKS`), dyed with two colours (`COLS`), and act one of the game's
+  movements (`ACT`). The still copies its own crowd is made of stand with their arms out: only the `SK_` ones move.
+- **Light**: only the set's lamps, in candelas. The level's sun, sky and fog are out meanwhile. A shot's `eye` is a small lamp
+  by the camera, for the eyes.
+- **Never keep a loaded asset** in the mod from one set to the next: the engine clears away what nobody uses, and using it
+  then is a crash (`tests/test_mod_cine.lua` watches for it).
 
 ## Recording the voices
 

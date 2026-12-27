@@ -112,6 +112,11 @@ def page(ig):
 
 
 # ---------------------------------------------------------------------- the front
+def over_pic(words, w, h, p):
+    """Words over a picture w x h, p = [left, top, right, bottom] in from its edges."""
+    return size(box(words, bg='-', p=p), w=w, h=h)
+
+
 def front(ig):
     st = story.of(ig.app)
     w, h = PAGE_W, 850
@@ -129,8 +134,8 @@ def front(ig):
                     quiet(TAB + '.view:chapters', 'CHAPTERS') if going else None, sp(14) if going else None,
                     quiet(TAB + '.view:settings', 'SETTINGS'), sp(14),
                     quiet(TAB + '.new', 'NEW STORY') if going else None, pad=[0, 24, 0, 0]),
-                al='l', pad=[56, 40, 56, 48])
-    return stack(img(art('title', w, h, fade=True), w, h), size(words, w=1060, h=h), al='l')
+                al='l')
+    return stack(img(art('title', w, h, fade=True), w, h), over_pic(words, 1060, h, [56, 40, 0, 48]), al='l')
 
 
 def warning(ig):
@@ -164,8 +169,9 @@ def scene(ig):
     if s.count:
         over_.append(col(row(box(row(txt('CAR', 21, 'bold', MUTED, sp=200, va='c'), sp(12), txt(str(s.count), 52, 'bold', WHITE)),
                                  bg='000000', a=0.55, p=[18, 4, 20, 4]), sp(fill=1), pad=[34, 26, 0, 0]), sp(fill=1), al='f'))
-    pic = art(s.pic, PAGE_W, PIC_H, dim=0.55 if s.big or s.card else 0.0) if s.pic != 'black' else None
-    face = img(pic, PAGE_W, PIC_H) if pic else size(box(None, bg='050506'), w=PAGE_W, h=PIC_H)
+    live = ig.cine_seen()                             # (the game's own engine plays it behind the page: nothing over it)
+    pic = art(s.pic, PAGE_W, PIC_H, dim=0.55 if s.big or s.card else 0.0) if s.pic != 'black' and not live else None
+    face = img(pic, PAGE_W, PIC_H) if pic else size(box(None, bg='-' if live else '050506'), w=PAGE_W, h=PIC_H)
     shown = size(stack(face, *[dict(x, al='f', va='f') for x in over_]), w=PAGE_W, h=PIC_H)
     if s.ask:
         a = s.ask
@@ -182,7 +188,10 @@ def scene(ig):
                    txt(line['text'], sz, 'medium', WHITE if line['who'] != 'danv' else SOFT, wrap=True, pad=[0, 3, 0, 0]))
     keys = row(btn(TAB + '.next', 'NEXT', bg=PANEL2, hov=ACC, foc=ACC, fg=WHITE, sz=17, f='bold', sp=80, p=[20, 9, 20, 9], r=2), sp(10),
                quiet(TAB + '.skip', 'SKIP SCENE'), sp(10), quiet(TAB + '.out', 'LEAVE'), va='b')
-    return col(shown, size(row(size(said, w=1290) if said else sp(w=1290), sp(fill=1), keys, al='f'), h=196, pad=[0, 22, 0, 0]), al='f')
+    foot = row(size(said, w=1290) if said else sp(w=1290), sp(fill=1), keys, al='f')
+    if live:                                          # (the words on a dark strip: they are over the picture)
+        return col(shown, size(box(foot, bg='000000', a=0.62, p=[34, 18, 34, 18]), h=218), al='f')
+    return col(shown, size(foot, h=196, pad=[0, 22, 0, 0]), al='f')
 
 
 def card(ig, st, c):
@@ -245,8 +254,8 @@ def stage(ig):
     words = col(sp(h=1, fill=1), txt('CHAPTER %d · %s' % (c['n'], c['title']), 18, 'bold', ACC, sp=160),
                 txt(s['name'], 72, 'bold', WHITE, sh=True), txt(facts, 21, 'semi', SOFT, sh=True, pad=[0, 2, 0, 0]),
                 txt(s['say'], 24, 'medium', WHITE, wrap=True, sh=True, pad=[0, 16, 0, 0]) if s['say'] else None,
-                pad=[40, 30, 40, 34], al='l')
-    shown = stack(img(art(c['pic'], left_w, 560, fade=True), left_w, 560), size(words, w=left_w, h=560))
+                al='l')
+    shown = stack(img(art(c['pic'], left_w, 560, fade=True), left_w, 560), over_pic(words, left_w, 560, [40, 30, 40, 34]))
     buttons = row(primary(TAB + '.drive', 'DRIVE') if not going else txt('The game has it. START STAGE at the Service Park.', 22, 'semi', WHITE, va='c'),
                   sp(14), quiet(TAB + '.pass', 'CARRY ON WITHOUT DRIVING IT') if not going else quiet(TAB + '.drop', 'CANCEL'), sp(14),
                   quiet(TAB + '.view:settings', 'SETTINGS'), pad=[0, 20, 0, 0])
@@ -311,8 +320,8 @@ def over(ig):
                 txt('You have seen both ends.' if both else 'It can end another way.', 23, 'medium', WHITE, sh=True, pad=[0, 10, 0, 0]),
                 row(primary(TAB + '.last', 'DRIVE THE LAST ROAD AGAIN'), sp(14), quiet(TAB + '.view:chapters', 'CHAPTERS'), sp(14),
                     quiet(TAB + '.view:credits', 'CREDITS'), sp(14), quiet(TAB + '.new', 'NEW STORY'), pad=[0, 28, 0, 0]),
-                al='l', pad=[56, 40, 56, 48])
-    return stack(img(art('dawn' if good else 'road42', PAGE_W, 850, fade=True), PAGE_W, 850), size(words, w=1240, h=850), al='l')
+                al='l')
+    return stack(img(art('dawn' if good else 'road42', PAGE_W, 850, fade=True), PAGE_W, 850), over_pic(words, 1240, 850, [56, 40, 0, 48]), al='l')
 
 
 def chapters(ig):
@@ -325,8 +334,8 @@ def chapters(ig):
         words = col(sp(h=1, fill=1), txt('CHAPTER %d' % c['n'], 15, 'bold', ACC if known else MUTED, sp=140),
                     txt(c['title'] if known else '???', 27, 'bold', WHITE if known else MUTED, wrap=True, sh=True),
                     txt(c['place'] + ' · ' + c['date'].split(' ')[-1] if known else 'Not reached yet', 16, 'medium', SOFT if known else MUTED),
-                    pad=[20, 16, 20, 18], al='l')
-        node = stack(face, size(words, w=w, h=300))
+                    al='l')
+        node = stack(face, over_pic(words, w, 300, [20, 16, 20, 18]))
         tiles.append(btn('%s.replay:%s' % (TAB, c['id']), c=node, bg=BG, hov=ACC, p=[3, 3, 3, 3]) if known else box(node, bg=BG, p=[3, 3, 3, 3]))
     rows = [row(*[dict(t, pad=[0 if i == 0 else 12, 0, 0, 0]) for i, t in enumerate(tiles[k:k + 4])], pad=[0, 0 if k == 0 else 12, 0, 0])
             for k in (0, 4)]

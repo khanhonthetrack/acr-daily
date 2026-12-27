@@ -48,6 +48,8 @@ def say(who, text, **o):
 
 
 def pic(name, **o):
+    """A picture (story/pics/<name>.jpg). set: played in the game's own engine where it can be (cinesets.py), the picture
+    shown wherever it can't."""
     return dict(o, do='pic', name=name)
 
 
@@ -141,7 +143,7 @@ C1 = {
         say('signe', "It's cold, for a shirt."),
         say('dan', "He'll go in when he's cold."),
         say('danv', "That was ten past nine. I know because I've been asked."),
-        pic('service_snow'),
+        pic('service_snow', set='c1_service'),
         say('danv', "Signe reads the notes for Mikko Aaltola. I drive against Mikko Aaltola. We'd been doing that, and sharing a bed, for five years."),
         say('signe', "Don't be late, don't be stupid, don't be second."),
         say('dan', "That's my line."),
@@ -201,7 +203,7 @@ C1 = {
             say('signe', "He wasn't waving."),
             say('dan', "We didn't know."),
             say('signe', 'No. There were forty of us, and we all thought somebody would.'),
-            pic('service_snow'),
+            pic('service_snow', set='c1_service'),
             say('dan', 'What have you done to your hand?'),
             say('gareth', 'Door.'),
             say('dan', 'What door?'),

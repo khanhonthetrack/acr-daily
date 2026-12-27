@@ -2,7 +2,7 @@
 the mod to put there (story.lua): its crowd's people, its parked cars, its marshals' tent, lamps, and a red board made of
 a plain block. No collision on any of it: something to see, nothing to hit.
 
-A figure: {key, x, y, show, gone, parts: [{m, x, y, up, yaw, s, col, text}], lamps: [{x, y, up, col, i, r, blink}]}. The mod
+A figure: {key, x, y, show, gone, parts: [{m, x, y, up, yaw, s, col, glow, text, act, cols}], lamps: [{x, y, up, col, i, r, blink}]}. The mod
 makes it out of sight, shows it once the car is within `show` metres and takes it away within `gone`; it finds the ground
 itself. The game's units: centimetres, x = the telemetry's x, y = its z; yaw in degrees.
 """
@@ -16,6 +16,9 @@ CROWD = {'mc': WINTER, 'se': WINTER, 'gr': SUMMER, 'wa': AUTUMN, 'w93': AUTUMN}
 PERSON = {'c4s2': 'christine', 'c6s2': 'ryo', 'c7s1': 'paige', 'c7s2': 'simon'}
 FACES = -90.0                    # a person's yaw for facing the way of an angle: the game's people look along their y
 RED, AMBER, WARM = 'C80A12', 'FF9A1E', 'FFB45A'
+# what people wear on a stage: jacket, trousers. Who isn't really there is left as the game's crowd is undyed: white
+WEAR = (('2B3140', '1B1D22'), ('3A2F28', '23252A'), ('4A1F22', '1D1E22'), ('2F3B30', '24221F'), ('55565A', '1E2026'), ('26282D', '303745'))
+BOARD_UP = 128                   # the board's middle over the ground, cm: before their raised hands
 
 
 def _at(run, s):
@@ -55,13 +58,14 @@ def figure(run, g):
     who = who or crowd[n % len(crowd)]
     kind, parts, lamps = g['kind'], [], []
     if kind in ('face', 'board'):
-        parts.append(_part(who, px, py, _deg(-tx, -ty) + FACES))
+        parts.append(_part(who, px, py, _deg(-tx, -ty) + FACES, act='hold' if kind == 'board' else 'stand',
+                           cols=list(WEAR[n % len(WEAR)]) if kind == 'board' or g['keep'] else None))
     elif kind == 'back':
         parts.append(_part(who, px, py, _deg(tx, ty) + FACES))
     if kind == 'board':                                  # (held out in front of them, across the road)
-        bx, by = px - tx * 0.42, py - ty * 0.42
-        parts.append(_part('block', bx, by, _deg(-tx, -ty) + FACES, up=112, s=[0.62, 0.035, 0.44], col=RED))
-        parts.append(_part('words', bx - tx * 0.05, by - ty * 0.05, _deg(-tx, -ty), up=134, text='SOS'))
+        bx, by = px - tx * 0.54, py - ty * 0.54
+        parts.append(_part('block', bx, by, _deg(-tx, -ty) + FACES, up=BOARD_UP, s=[0.62, 0.035, 0.44], col=RED))
+        parts.append(_part('words', bx - tx * 0.05, by - ty * 0.05, _deg(-tx, -ty), up=BOARD_UP, text='SOS'))
         if g['light']:
             lamps.append(_lamp(px - tx * 1.3, py - ty * 1.3, 150, RED, 1400, 900))
     elif kind == 'line':                                 # (either side, a few metres apart, looking away from the road)
@@ -70,7 +74,8 @@ def figure(run, g):
             d = (k // 2 - 2) * 4.2 + (1.4 if side < 0 else 0.0)
             qx, qy, ux, uy = _at(run, g['s'] + d)
             ox, oy = -uy * side, ux * side
-            parts.append(_part(crowd[(n + k) % len(crowd)], qx + ox * abs(g['off']), qy + oy * abs(g['off']), _deg(ox, oy) + FACES))
+            parts.append(_part(crowd[(n + k) % len(crowd)], qx + ox * abs(g['off']), qy + oy * abs(g['off']), _deg(ox, oy) + FACES,
+                               act='stand', cols=list(WEAR[(n + k * 5) % len(WEAR)])))
     elif kind in ('car', 'cardead'):
         yaw = _deg(tx, ty) + (0.0 if kind == 'car' else 180.0)      # (the same car, met from the other side)
         parts.append(_part('wagon', px, py, yaw))
@@ -87,6 +92,9 @@ def figure(run, g):
             q = 0.5 + 0.55 * (k % 3)
             parts.append(_part('block', px + math.cos(a) * q, py + math.sin(a) * q, 30.0 * k, up=6, s=[0.05, 0.05, 0.12 + 0.03 * (k % 4)],
                                col='FFE9C0'))
+            tall = 100 * (0.12 + 0.03 * (k % 4))             # (its flame: a bright drop on top)
+            parts.append(_part('ball', px + math.cos(a) * q, py + math.sin(a) * q, 0.0, up=round(6 + tall / 2 + 3, 1), s=[0.022, 0.022, 0.05],
+                               col='FFB45A', glow=40.0))
         lamps.append(_lamp(px, py, 60, WARM, 1500, 800))
         lamps.append(_lamp(px + tx * 1.2, py + ty * 1.2, 40, WARM, 900, 500))
     return {'key': g['key'], 'x': round(px * 100), 'y': round(py * 100), 'show': g['show'], 'gone': g['gone'] or 0,

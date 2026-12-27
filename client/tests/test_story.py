@@ -11,7 +11,7 @@ import tempfile
 import unittest
 from types import SimpleNamespace as NS
 
-from acr_daily import ig_story, ingamekit, story, storybots, storyscript, storysound, storyworld
+from acr_daily import cinesets, ig_story, ingameapp, ingamekit, story, storybots, storyscript, storysound, storyworld
 from acr_daily.route import Route
 from acr_daily.telemetry import Frame
 
@@ -53,6 +53,9 @@ class Ig:
     def yes(self):
         fn, self.dialog = self.dialog[3], None
         fn()
+
+    def cine_seen(self):
+        return False
 
     def _in_menus(self):
         return not self.app.loaded
@@ -558,6 +561,80 @@ class World(unittest.TestCase):
     def test_no_word_to_the_mod_off_the_story(self):
         g = Game()
         self.assertIsNone(storyworld.world(g.story))
+
+
+class Live(unittest.TestCase):
+    """The scenes played in the game's own engine (cinesets.py, the mod's cine.lua)."""
+
+    def beats(self):
+        for c in storyscript.CHAPTERS:
+            for part in [c['open'], c.get('end_stopped') or [], c.get('end_past') or []] + [s.get(k) or [] for s in c['stages'] for k in ('before', 'after')]:
+                yield part
+
+    def test_every_set_named_is_made_and_has_its_picture(self):
+        named = [b for part in self.beats() for b in part if b.get('set')]
+        self.assertTrue(named)
+        for b in named:
+            self.assertEqual(b['do'], 'pic')
+            self.assertIsNotNone(cinesets.get(b['set']), b['set'])
+            self.assertIsNotNone(ig_story.art(b['name'], 320, 180), b['name'])     # (shown wherever the set can't be)
+
+    def test_the_sets_are_whole(self):
+        for name in cinesets.SETS:
+            s = cinesets.get(name)
+            json.dumps(s)                              # (it goes to the mod as it is)
+            ids = [p['id'] for p in s['people']]
+            self.assertEqual(len(ids), len(set(ids)), name)
+            for p in s['people']:
+                self.assertTrue(p['wear'], p['id'])
+            for who in s['by']:
+                self.assertIn(who, storyscript.CAST)
+                self.assertIn(who, ids)
+            self.assertGreaterEqual(len(s['wides']), 2)
+            for k in s['wides'] + list(s['by'].values()):
+                self.assertGreater(math.dist(k['from'], k['look']), 0.8)
+                for p in s['people']:                  # (the camera never in somebody's face)
+                    if p['id'] != 'car':
+                        self.assertGreater(math.dist(k['from'][:2], (p['x'], p['y'])), 0.6, (name, p['id'], k['from']))
+
+    def test_who_speaks_is_seen(self):
+        f = cinesets.Film([dict(do='pic', name='x'), dict(do='pic', name='y', set='c1_service')])
+        self.assertEqual((f.name, f.on), ('c1_service', False))       # (built behind what comes before it)
+        s, first = cinesets.get('c1_service'), f.state()['cam']['n']
+        f.says('gareth')                                              # (not on the page yet: no cut)
+        self.assertEqual(f.state()['cam']['n'], first)
+        f.to('c1_service')
+        f.says('signe')
+        self.assertEqual(f.state()['cam']['from'], s['by']['signe']['from'])
+        n = f.state()['cam']['n']
+        f.says('signe')
+        self.assertEqual(f.state()['cam']['n'], n)                    # (still her: no cut)
+        f.says('danv')
+        self.assertIn(f.state()['cam']['from'], [w['from'] for w in s['wides']])
+        f.to(None)
+        self.assertFalse(f.on)
+
+    def test_the_page_is_clear_only_once_the_set_stands(self):
+        g = Game()
+        st = g.story
+        st.play()
+        while not (st.scene.film.on and st.scene.line):
+            st.scene.next()
+        ig = g.ig
+        for cine, live in (('', False), ('building', False), ('failed c1_service', False), ('on c1_service', True)):
+            ig.cine_seen = lambda c=cine: ingameapp.InGameApp.cine_seen(type('I', (), {'cine': c, '_film': lambda s: st.scene.film})())
+            self.assertEqual(ig.cine_seen(), live, cine)
+            page = json.dumps(ig_story.scene(ig))
+            self.assertEqual('story-service_snow' in page, not live, cine)
+
+    def test_cine_lua_with_a_made_up_game(self):
+        lua = shutil.which('lua') or shutil.which('lua5.4')
+        if not lua:
+            self.skipTest('no Lua here')
+        here = os.path.dirname(os.path.abspath(__file__))
+        r = subprocess.run([lua, os.path.join(here, 'test_mod_cine.lua'), os.path.join(here, '..', '..', 'mod', 'ACRDailyGhosts', 'Scripts', 'cine.lua')],
+                           capture_output=True, text=True, timeout=60)
+        self.assertEqual((r.returncode, r.stdout.strip()[-2:]), (0, 'ok'), r.stdout + r.stderr)
 
 
 class Sounds(unittest.TestCase):

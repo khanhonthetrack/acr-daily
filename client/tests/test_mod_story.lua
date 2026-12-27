@@ -8,12 +8,14 @@ local function comp(a)
                 CreateDynamicMaterialInstance = function() return obj({SetVectorParameterValue = function(_, n, c) a.colour = c end}) end,
                 K2_SetText = function(_, s) a.text = s end, SetWorldSize = function() end, SetHorizontalAlignment = function() end,
                 SetVerticalAlignment = function() end, SetTextRenderColor = function() end, SetLightColor = function() end,
-                SetIntensity = function(_, i) a.light = i end, SetAttenuationRadius = function() end, SetCastShadows = function() end})
+                SetIntensity = function(_, i) a.light = i end, SetAttenuationRadius = function() end, SetCastShadows = function() end,
+                SetSkinnedAssetAndUpdate = function(_, m) a.mesh = m.path end, PlayAnimation = function(_, an) a.anim = an.path end,
+                SetPosition = function() end, GetMaterial = function() return obj({}) end})
 end
 local gs = obj({BeginDeferredActorSpawnFromClass = function(_, _w, cls, t)
         local a = {cls = cls.path, at = {X = t.Translation.X, Y = t.Translation.Y, Z = t.Translation.Z}, hidden = false}
         local c = comp(a)
-        a.RootComponent, a.StaticMeshComponent, a.PointLightComponent, a.TextRender = c, c, c, c
+        a.RootComponent, a.StaticMeshComponent, a.PointLightComponent, a.TextRender, a.SkeletalMeshComponent = c, c, c, c, c
         a.SetActorEnableCollision = function(_, on) a.solid = on end
         a.SetActorHiddenInGame = function(_, h) a.hidden = h end
         a.K2_DestroyActor = function() a.dead = true end
@@ -66,7 +68,8 @@ assert(alive() == 0, "too far to find its ground: not made yet")
 run({key = "s", dark = 0, figs = {fig}}, true, 250)
 assert(alive() == 4 and seen() == 0, "made out of sight: " .. alive() .. " made, " .. seen() .. " seen")
 for _, a in ipairs(actors) do assert(a.solid == false, "never solid") end
-assert(actors[1].mesh:find("SM_Simon_Autumn_Generated"), "the person: " .. tostring(actors[1].mesh))
+assert(actors[1].mesh:find("SK_Simon_Autumn"), "the person: " .. tostring(actors[1].mesh))
+assert(actors[1].cls:find("SkeletalMeshActor") and actors[1].anim:find("AS_idle_standing"), "standing, not with their arms out")
 assert(math.abs(actors[1].at.Z - ground_z) < 0.01 and math.abs(actors[2].at.Z - ground_z - 112) < 0.01, "on the ground, the board held up")
 assert(actors[3].text == "SOS")
 run({key = "s", dark = 0, figs = {fig}}, true, 140, 30)

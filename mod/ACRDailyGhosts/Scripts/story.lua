@@ -2,40 +2,46 @@
 -- out. The app says what is to be there from a good way before; this file makes it out of sight and, frame by frame, shows
 -- it as the car comes near and takes it away: the app's word comes ten times a second, three metres apart at speed.
 --
--- The people are the game's own crowd (its static, animated-by-texture meshes), the cars its parked ones: StaticMeshActors
--- without collision, as world.lua's props. The board is a plain block coloured red with SOS written on it. "The lights go"
+-- The people are the game's own crowd (SkeletalMeshActors, standing as they breathe), the cars its parked ones:
+-- StaticMeshActors, all without collision, as world.lua's props. The board is a plain block coloured red with SOS written on it. "The lights go"
 -- is a black layer over the whole picture (the car's own lamps are left alone): under the subtitles, over the game's HUD.
 --
 -- appui.lua calls tick(data.story, on a stage, now) every frame: {key, dark 0..1, slow, figs = {{key, x, y, show, gone (m),
--- parts = {{m, x, y, up, yaw, s, col, text}}, lamps = {{x, y, up, col, i, r, blink}}}}} or nil: everything taken away.
+-- parts = {{m, x, y, up, yaw, s, col, glow, text, act, cols}}, lamps = {{x, y, up, col, i, r, blink}}}}} or nil: everything taken away.
 local UEHelpers = require("UEHelpers")
 
 local M = {}
-local CROWD = "/Game/Data/Crowd/CrowdMeshes/"
+local CROWD = "/Game/Characters/Crowd/"
 local function person(dir, name) return CROWD .. dir .. "/" .. name .. "." .. name end
+-- (its people that move: their still copies, which its own crowd is made of, stand with their arms out)
+local WHO = {
+    otto = person("Winter_Otto", "SK_Otto_Winter"), philip = person("Winter_Philip", "SK_Philip_Winter"),
+    corey_w = person("Winter_Corey", "SK_Corey_Winter"), carla_w = person("Winter_Carla", "SK_Carla_Winter"),
+    isabelle_w = person("Winter_Isabelle", "SK_Isabelle_Winter"), tori = person("Winter_Tori", "SK_Tori_Winter"),
+    simon = person("Autumn_Simon", "SK_Simon_Autumn"), ryo = person("Autumn_Ryo", "SK_Ryo_Autumn"),
+    corey = person("Autumn_Corey", "SK_Corey_Autumn"), christine = person("Autumn_Christine", "SK_Christine_Autumn"),
+    paige = person("Autumn_Paige", "SK_Paige_Autumn"), janet = person("Autumn_Janet", "SK_Janet_Autumn"),
+    james = person("Summer_James", "SK_James_Summer"), nathan = person("Summer_Nathan", "SK_Nathan_Summer"),
+    amit = person("Summer_Amit", "SK_Amit_Summer"), carla = person("Summer_Carla", "SK_Carla_Summer"),
+    isabelle = person("Summer_Isabelle", "SK_Isabelle_Summer"), rin = person("Summer_Rin", "SK_Rin_Summer"),
+}
+-- how they stand: still, arms down; or both hands up before them, holding something
+local ACT = {stand = "/Game/Characters/Common/Shared/Animation/AS_idle_standing_male_A.AS_idle_standing_male_A",
+             hold = CROWD .. "Animation/CameraA/LookAt/AS_Idle_Loop_01.AS_Idle_Loop_01"}
 local MESH = {
-    otto = person("Otto_Winter", "SM_Otto_Winter_Generated"), philip = person("Philip_Winter", "SM_Philip_Winter_Generated"),
-    corey_w = person("Corey_Winter", "SM_Corey_Winter_Generated"), carla_w = person("Carla_Winter", "SM_Carla_Winter_Generated"),
-    isabelle_w = person("Isabelle_Winter", "SM_Isabelle_Winter_Generated"), tori = person("Tori_Winter", "SM_Tori_Winter_Generated"),
-    simon = person("Simon_Autumn", "SM_Simon_Autumn_Generated"), ryo = person("Ryo_Autumn", "SM_Ryo_Autumn_Generated"),
-    corey = person("Corey_Autumn", "SM_Corey_Autumn_Generated"), christine = person("Christine_Autumn", "SM_Christine_Autumn_Generated"),
-    paige = person("Paige_Autumn", "SM_Paige_Autumn_Generated"), janet = person("Janet_Autumn", "SM_Janet_Autumn_Generated"),
-    james = person("James_Summer", "SM_James_Summer_Generated"), nathan = person("Nathan_Summer", "SM_Nathan_Summer_Generated"),
-    amit = person("Amit_Summer", "SM_Amit_Summer_Generated"), carla = person("Carla_Summer", "SM_Carla_Summer_Generated"),
-    isabelle = person("Isabelle_Summer", "SM_Isabelle_Summer_Generated"), rin = person("Rin_Summer", "SM_Rin_Summer_Generated"),
     wagon = "/Game/Props/NonDrivableVehicles/StationWagonA/SM_StationWagon.SM_StationWagon",
     tent = "/Game/Props/RallyProps/CanopyTent/SM_CanopyTent3mt.SM_CanopyTent3mt",
     radio = "/Game/Props/RallyProps/Signs/SM_RaceRadioPointA.SM_RaceRadioPointA",
-    block = "/Engine/BasicShapes/Cube.Cube",
+    block = "/Engine/BasicShapes/Cube.Cube", ball = "/Engine/BasicShapes/Sphere.Sphere",
 }
 local PLAIN = "/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"
+local BRIGHT = "/Engine/EngineMaterials/EmissiveMeshMaterial.EmissiveMeshMaterial"   -- (gives its own light: a part's `glow`)
 local MOVABLE = 2
 local Z = 380                      -- (the subtitles are appui.lua's overlay at 390, its pages at 400)
 local PER_FRAME = 2                -- actors made in one frame at most
 
 local figs = {}                    -- key -> {def, actors, lamps, todo, shown, gone, z}
 local level_now = nil
-local found = {}                   -- path -> the asset
 local said = {}
 local black = nil                  -- {root, panel, a}
 local KSL
@@ -48,19 +54,16 @@ local function once(what, fmt, ...)
     log(fmt, ...)
 end
 
+-- (looked for each time, never kept: a thing nobody uses any more is cleared away by the engine, and one kept here from
+-- before was a crash at its next use, the game 27 Dec 2026)
 local function asset(path)
     if not path then return nil end
-    local got = found[path]
-    if got and got:IsValid() then return got end
-    got = StaticFindObject(path)
+    local got = StaticFindObject(path)
     if not (got and got:IsValid()) then
         pcall(function() LoadAsset(path) end)
         got = StaticFindObject(path)
     end
-    if got and got:IsValid() then
-        found[path] = got
-        return got
-    end
+    if got and got:IsValid() then return got end
     once("no:" .. path, "not in this game: %s", path)
     return nil
 end
@@ -124,6 +127,28 @@ local function make_part(world, gs, p, z)
         end
         return a
     end
+    if WHO[p.m] then
+        local sk, an = asset(WHO[p.m]), asset(ACT[p.act or "stand"] or ACT.stand)
+        local a = sk and an and actor(world, gs, "/Script/Engine.SkeletalMeshActor", p.x, p.y, z, p.yaw, p.s)
+        if not a then return nil end
+        local c = a.SkeletalMeshComponent
+        pcall(function() c:SetMobility(MOVABLE) end)
+        if not pcall(function() c:SetSkinnedAssetAndUpdate(sk, true) end) then pcall(function() c:SetSkeletalMeshAsset(sk) end) end
+        pcall(function() c:SetCollisionEnabled(0) end)
+        if p.cols then                                       -- (their clothes are white, to be dyed: jacket, trousers)
+            pcall(function()
+                local mid = c:CreateDynamicMaterialInstance(0, c:GetMaterial(0), FName("None"))
+                mid:SetVectorParameterValue(FName("Layer01 - BaseColorModulation"), lin(p.cols[1]))
+                mid:SetVectorParameterValue(FName("Layer01 - BaseColorModulation2"), lin(p.cols[2]))
+            end)
+        end
+        pcall(function()
+            c.VisibilityBasedAnimTickOption = 0             -- (standing right before it is shown, not arms out for a frame)
+            c:PlayAnimation(an, true)
+            c:SetPosition((math.abs(p.x + p.y) % 700) / 100.0, false)      -- (a row of them: not breathing as one)
+        end)
+        return a
+    end
     local sm = asset(MESH[p.m])
     if not sm then return nil end
     local a = actor(world, gs, "/Script/Engine.StaticMeshActor", p.x, p.y, z, p.yaw, p.s)
@@ -137,9 +162,12 @@ local function make_part(world, gs, p, z)
     pcall(function() c:SetCollisionEnabled(0) end)
     if p.col then
         pcall(function()
-            local mat = asset(PLAIN)
+            local mat = asset(p.glow and BRIGHT or PLAIN)
             local mid = mat and c:CreateDynamicMaterialInstance(0, mat, FName("None"))
-            if mid and mid:IsValid() then mid:SetVectorParameterValue(FName("Color"), lin(p.col)) end
+            if mid and mid:IsValid() then
+                local v, k = lin(p.col), p.glow or 1.0
+                mid:SetVectorParameterValue(FName("Color"), {R = v.R * k, G = v.G * k, B = v.B * k, A = 1.0})
+            end
         end)
     end
     return a
@@ -246,10 +274,15 @@ function M.tick(K, data, on_stage, level, t)
                 f.z = ground(world, d.x, d.y, me.z, 6000.0) or me.z
                 f.far = m
             end
-            while f.z and made < PER_FRAME and #f.todo > 0 do
+            -- (just asked for, a thing can be missing for a frame or two: the board's red is waited for, a second at most)
+            f.waited = (f.waited or 0) + 1
+            while f.z and made < PER_FRAME and #f.todo > 0 and (f.waited > 60 or asset(PLAIN)) do
                 local o = table.remove(f.todo, 1)
                 local ok, a = pcall(o.part and make_part or make_lamp, world, gs, o.part or o.lamp, f.z)
-                if ok and a then f.actors[#f.actors + 1] = {a = a, lamp = o.lamp, up = (o.part or o.lamp).up or 0}
+                if ok and not a and (o.tries or 0) < 20 then      -- (often only not loaded yet: at the end of the queue again)
+                    o.tries = (o.tries or 0) + 1
+                    f.todo[#f.todo + 1] = o
+                elseif ok and a then f.actors[#f.actors + 1] = {a = a, lamp = o.lamp, up = (o.part or o.lamp).up or 0}
                 elseif not ok then once("make", "not made: %s", tostring(a)) end
                 if ok and a and f.shown then pcall(function() a:SetActorHiddenInGame(false) end) end
                 made = made + 1

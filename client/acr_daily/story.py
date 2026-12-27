@@ -19,7 +19,7 @@ import os
 import random
 import time
 
-from . import settings, storybots, storyscript
+from . import cinesets, settings, storybots, storyscript
 from .judge import Judge
 from .route import Route
 from .storysound import DIR, Sound, length_s, voice_path
@@ -93,6 +93,7 @@ class Scene:
         self.i, self.left = 0, 0.0
         self.pic, self.big, self.line, self.card, self.count, self.ask = 'black', None, None, None, None, None
         self.done = False
+        self.film = cinesets.Film(beats)     # (what the game's own engine plays of it, where it can: cine.lua)
         self.n = 0                      # (each thing shown: the page knows a new one by it)
 
     def tick(self, dt):
@@ -123,6 +124,7 @@ class Scene:
                 self._show(b)
             elif b['do'] == 'pic':
                 self.pic = b['name']
+                self.film.to(b.get('set'))
 
     def answer(self, value):
         a = self.ask
@@ -159,11 +161,13 @@ class Scene:
         elif do == 'pic':
             self.n += 1
             self.pic, self.big, self.card, self.line = b['name'], None, None, None
+            self.film.to(b.get('set'))
             if b['name'] not in ('black', 'wreck'):
                 self.count = None
         elif do == 'title':
             self.n += 1
             self.big, self.line, self.card, self.count = (b['big'], b['small']), None, None, None
+            self.film.to(None)
             self.left = 4.6
         elif do == 'wait':
             self.line = None
@@ -184,6 +188,7 @@ class Scene:
                 self.card = None
             self.big = None
             self.line = b
+            self.film.says(b['who'])
             self.left = self.story.speak(b)
 
 

@@ -388,6 +388,21 @@ class InGameApp:
         except Exception:
             return False
 
+    _held_at, _held = -1e9, False
+
+    def _held_up(self):
+        """No pulse, but the game's process is there: it is only busy (a STORY set drawn for the first time held a slow PC up
+        for 17 s, 27 Dec 2026), and the pages are on its screen still. Looked at every 2 s at most."""
+        now = time.monotonic()
+        if now - self._held_at > 2.0:
+            from . import saveslot
+            self._held_at = now
+            try:
+                self._held = getattr(self.app._pulse(), 'moved_at', -1e9) > 0 and saveslot.game_running()   # (its pulse seen before)
+            except Exception:
+                self._held = False
+        return self._held
+
     def window(self, tab=None):
         """What stays in the app's window (picking a file...): the window on that tab, in front."""
         self.open_window(tab or self.tab)
@@ -476,7 +491,7 @@ class InGameApp:
         except Exception as e:
             from . import waiting
             waiting.note('story: %r' % (e,))
-        if self.shown and not self.game_up():
+        if self.shown and not self.game_up() and not self._held_up():
             # the game gone (closed for a restart, crashed) with the pages on: they are not, and the app's questions go
             # to its window again (a review, 21 Nov 2026: they went to pages nobody saw and the set-up stopped)
             self.shown = False
@@ -514,6 +529,8 @@ class InGameApp:
                                          "and the game in its main menu?"),
                                        _('You can also start it yourself: PROFILE, SAPPORO TEINE RALLY SCHOOL.')])
                 self.ask_open = True
+        elif what == 'cine':                       # (STORY's set: building, on, failed: cine.lua)
+            self.cine = rest.strip()
         elif what == 'service':                    # (a team budget's service park: drive.lua service_tick)
             f = getattr(self.app, 'league_service', None)
             if f:
@@ -1066,6 +1083,7 @@ class InGameApp:
                 'chat': self._chat_on_stage,       # (RANKED's chat over the stage: T opens the mod's box to write)
             'chat_up': self._chat_up(),        # (the box's bottom over the screen's: the school's free drive, over its minimap)
                 'story': self._story_world(),      # (STORY: who stands on the road, the lights out: story.lua)
+                'cine': self._cine(), 'clear': 1 if self.cine_seen() else 0,   # (its scene in the game's own engine, behind a clear page: cine.lua)
                 'world': self._world(),            # (the school's FREE ROAM in the world: props and marks, world.lua)
                 'quiz': self._quiz_state(),        # (the interview over the stage: its TYPE opens that box for it)
                 # (an event without driving aids, its run on the start line: the mod switches them off, main.lua)
@@ -1104,6 +1122,23 @@ class InGameApp:
             from . import waiting
             waiting.note('story world: %r' % (e,))
             return None
+
+    cine = ''                                   # (how the mod's set is: "building 3/40 <set>", "on <set>", "failed <set>", "off")
+
+    def _film(self):
+        """The film of the STORY scene playing on the page (cinesets.Film), or None."""
+        st = getattr(self.app, 'story', None)
+        scene = getattr(st, 'scene', None)
+        return scene.film if scene is not None and self.tab == 'story' and self.shown and not self.prep else None
+
+    def _cine(self):
+        film = self._film()
+        return film.state() if film is not None else None
+
+    def cine_seen(self):
+        """Does the game's own engine play what is on the page now? (its set stands: the page is clear, not a picture)"""
+        film = self._film()
+        return bool(film is not None and film.on and self.cine == 'on ' + str(film.name))
 
     def _ghost_key(self):
         try:
