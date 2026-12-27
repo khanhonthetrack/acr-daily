@@ -136,7 +136,7 @@ A mod's stages and its car go into the pool as it's published. The pool is for t
   0.2.33 or newer;
 - **what organizers make**: rallies, championships, cups and custom events, in the form and in the spreadsheet template
   (its lists of stages and cars, and a note in its Guide). A stage is listed under its place, with the mod's name; a car is the
-  event's one car, never one of a class.
+  event's one car, one of a hand-picked list, or in a class of its maker's own, never in one of the game's classes.
 
 **Nothing the site draws or schedules by itself uses it**: not the dailies, the week's own time trial, ranked, CAREER, the official
 championships, or a cup's drawn rounds (`siteCatalog` in `leagues.js`, `rallyPool`, and refusals in the admin's own tools).

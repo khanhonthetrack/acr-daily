@@ -56,7 +56,7 @@ import { dropEventFiles, eventFiles, keepRunFiles } from './modprints.js';
 import { stageParts, SURFACE, WEATHER } from './conditions.js';
 import { webhook } from './discord.js';
 import { BANNER, bannerUrl, catalog, checkBanner, checkDivisions, checkEvent, checkLeague, checkPenalty, checkSeason,
-  DEFAULT_SEASON, describeSeason, entryState, shakedownOf, ssName, superrallyAt, SUPERRALLY, carFits, eventCars, eventClasses, eventStandings, standingClasses, eventStatus, groupStandings, LIMITS, newCode,
+  DEFAULT_SEASON, describeSeason, entryState, shakedownOf, ssName, superrallyAt, SUPERRALLY, carFits, classInEvent, eventCars, eventClasses, ownClasses, eventStandings, standingClasses, eventStatus, groupStandings, LIMITS, newCode,
   newLeagueId, normCode, OFFICIAL_OWNER, seasonStandings, showCode, text, COMMUNITY_EVENTS_NEWEST, communityAppFor,
   eventItemOf, keyOpens, viewKey } from './leagues.js';
 import { duePosts, openMessage, reminderMessage, resultsMessage, testMessage } from './leaguediscord.js';
@@ -179,7 +179,8 @@ export function eventOut(ev, routes, now) {
   const stages = JSON.parse(ev.stages);
   const rt = new Map(routes.map((r) => [r.track, r]));
   const car = ev.car ? anyCar(ev.car) : null, classes = eventClasses(ev);
-  const cars = car ? [car] : CARS.filter((c) => carFits(ev, c));   // (its class's or classes', or the exact ones picked: #119)
+  // (its class's or classes', or the exact ones picked: #119, the community's among them)
+  const cars = car ? [car] : eventCars(ev) ? eventCars(ev).map(anyCar).filter(Boolean) : CARS.filter((c) => carFits(ev, c));
   const out = stages.map((s, k) => {
     const r = rt.get(s.track) || {};
     const [hh, mm] = s.time.split(':').map(Number);
@@ -212,9 +213,9 @@ export function eventOut(ev, routes, now) {
     // several classes: carClass reads "Rally2/R5 or Rally4" (what an app before 0.0.17 shows), carClasses lists them
     car: ev.car, carClass: classes.length > 1 ? classes.join(' or ') : ev.car_class, carClasses: classes.length > 1 ? classes : undefined,
     // (#119: the cars its maker picked, by name, and whether its results are split by class: not when one table)
-    pickedCars: eventCars(ev) || undefined, byClass: classes.length > 1 ? !ev.one_table : undefined,
+    pickedCars: eventCars(ev) || undefined, ownClasses: ownClasses(ev) || undefined, byClass: classes.length > 1 ? !ev.one_table : undefined,
     // (requires: a driver's mod, src/mods.js: the app asks for it before DRIVE)
-    cars: cars.map((c) => ({ name: c.name, id: c.id, cls: c.cls, telemetry: c.telemetry, aliases: [c.telemetry, ...(c.aliases || [])].filter(Boolean),
+    cars: cars.map((c) => ({ name: c.name, id: c.id, cls: (!car && classInEvent(ev, c.name)) || c.cls, telemetry: c.telemetry, aliases: [c.telemetry, ...(c.aliases || [])].filter(Boolean),
       ...(c.requires ? { requires: c.requires } : {}) })),
     rules: JSON.parse(ev.rules), stages: out, days: stages.length ? stages[stages.length - 1].day : 0,
     lengthM: out.reduce((a, s) => a + (s.shakedown ? 0 : s.lengthM), 0), opens: ev.opens, closes: ev.closes, status: eventStatus(ev, now),
@@ -265,7 +266,7 @@ const EMPTY = { entries: [], times: [], penalties: [] };
 // (car_class / car_classes: a multi-class event's places in each class, leagues.js eventClasses; left out, no class
 // places were ever given: the app's class column said – for everyone)
 const evSpec = (ev) => ({ stages: JSON.parse(ev.stages), opens: ev.opens, closes: ev.closes, car_class: ev.car_class, car_classes: ev.car_classes,
-  one_table: ev.one_table || 0,
+  cars: ev.cars || null, one_table: ev.one_table || 0,
   retireMs: ((JSON.parse(ev.rules || '{}') || {}).retire || 0) * 60000,
   superMs: ((JSON.parse(ev.rules || '{}') || {}).superrally || 0) * 60000 });
 const standingsOf = (ev, res, now) => eventStandings(evSpec(ev), res.entries, res.times, now, res.penalties);
@@ -1722,7 +1723,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
   if ((action === 'start' || action === 'begin' || action === 'reveal') && older(v, COMMUNITY_EVENTS_NEWEST)) {
     const need = communityAppFor(JSON.parse(ev.stages).map((s) => s.track), await routesRows(env));
     if (need && older(v, need)) return err(`this rally has stages on COMMUNITY tracks: it needs ACR Daily ${need} or newer`, 426);
-    if (ev.car && modCar(ev.car) && older(v, MODS_APP)) return err(`this rally is in a car mod: it needs ACR Daily ${MODS_APP} or newer`, 426);
+    if ((ev.car ? [ev.car] : eventCars(ev) || []).some(modCar) && older(v, MODS_APP)) return err(`this rally is in a car mod: it needs ACR Daily ${MODS_APP} or newer`, 426);
   }
   const hide = activeHide(ev, l.kind, now);
   if (hide && older(v, hiddenMinApp(env))) return err(`this event's details are hidden: it needs ACR Daily ${hiddenMinApp(env)} or newer`, 426);
@@ -1822,7 +1823,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
       if (entry.dsq || entry.status !== 'running') return err(`this entry is ${entry.dsq ? 'disqualified' : entry.status}`, 409);
       return entry.done >= sd ? json({ done: entry.done, status: entry.status, shakedown: true }) : shakedownOver(env, ev, me.steam_id, evStages, now);
     }
-    const car = carByName(b.car) || CARS.find((c) => c.id === b.car);
+    const car = anyCar(ev.car && modCar(ev.car) ? ev.car : b.car) || CARS.find((c) => c.id === b.car);
     if (!carFits(ev, car)) return err('not a car of this event', 422);
     if (publicRally) {
       const r = await addMember(env, l.id, me.steam_id, now);
@@ -2164,7 +2165,7 @@ export async function checkForm(env, b, now, opts = {}) {
 
 /** An event as checkEvent makes it from a form, for a head-to-head or a cup (its window set later for a cup). */
 export async function checkMatchSpec(env, b, now) {
-  return checkForm(env, { ...b, carClasses: undefined }, now);   // (a match: one car or one class)
+  return checkForm(env, { ...b, carClasses: undefined, classes: undefined, cars: undefined }, now);   // (a match: one car or one class)
 }
 
 // ------------------------------------------------------------------ the leagues' Discord posts (cron, every 5 minutes)

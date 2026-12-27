@@ -17,7 +17,7 @@
 
 import { carByName } from './cars.js';
 import { MODS_APP } from './modset.js';
-import { checkEvent, COMMUNITY_EVENTS_APP, LEVELS, LIMITS, PENALTIES, ASSISTS, CAMERAS, shakedownOf, text } from './leagues.js';
+import { checkEvent, eventCars, ownClasses, COMMUNITY_EVENTS_APP, LEVELS, LIMITS, PENALTIES, ASSISTS, CAMERAS, shakedownOf, text } from './leagues.js';
 import { xlsxRead, xlsxWrite, STYLE } from './xlsx.js';
 import { checkCustom, CUSTOM } from './customrules.js';
 import { checkPlace } from './realweather.js';
@@ -68,7 +68,7 @@ export const COLUMNS = [
   { key: 'about', head: 'About', modes: ['custom'], width: 30, text: true, aliases: ['description', 'info'],
     help: 'A few words about the event, shown on its page (600 characters at most).', def: 'none' },
   { key: 'car', head: 'Car', modes: MODES, width: 30, list: 'cars', warn: true, aliases: ['cars'],
-    help: 'One car for everyone. Several to choose from: write them with a semicolon, e.g. Lancia Stratos; Fiat 131 (a cup takes one). Fill Car or Class, not both.' },
+    help: 'One car for everyone. Several to choose from: write them with a semicolon, e.g. Lancia Stratos; Fiat 131 (a cup takes one). Your own classes: a name, a colon and its cars, with | between classes, e.g. Pro: Lancia Stratos; Fiat 131 | Am: Mini Cooper S. Fill Car or Class, not both.' },
   { key: 'class', head: 'Class', modes: MODES, width: 16, list: 'classes', warn: true, aliases: ['carclass', 'classes', 'carclasses'],
     help: 'A class: each driver picks a car of it. Several classes (each with its own results): write them with a comma, e.g. Rally2/R5, Rally4. A cup takes one.' },
   { key: 'day', head: 'Day', modes: MODES, width: 6, number: [1, LIMITS.days], aliases: [],
@@ -457,7 +457,7 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
 
     // the car
     const carC = setting('car'), clsC = setting('class');
-    let car = null, cars = null, carClass = null, carClasses = null;
+    let car = null, cars = null, own = null, carClass = null, carClasses = null;
     if (carC.val && clsC.val) {
       const later = carC.at > clsC.at ? 'car' : 'class';
       bad(later === 'car' ? carC.at : clsC.at, later, `Car (${q(carC.val)}, row ${carC.at}) and Class (${q(clsC.val)}, row ${clsC.at}) are both filled for this event. Fill Car when everyone drives one car, or Class when each driver picks a car of it, and leave the other empty.`);
@@ -466,16 +466,17 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
     else if (carC.val) {
       const all = cat.cars.concat(cat.modCars || []);       // (a driver's mod from the pool: by its own name)
       const names = all.map((c) => ({ label: c.name, keys: [norm(c.name)] }));
-      const picked = [], parts = carC.val.split(';').map(clean).filter(Boolean);
-      for (const part of parts) {
+      // (its maker's own classes, "Pro: car; car | Am: car": each part's class goes with it)
+      const groups = carC.val.includes('|') ? carC.val.split('|').map((g) => { const at = g.indexOf(':'); return { name: at < 0 ? '' : clean(g.slice(0, at)), cars: [], said: g.slice(at + 1) }; }) : null;
+      const picked = [], parts = (groups || [{ said: carC.val, cars: null }]).flatMap((g) => g.said.split(';').map(clean).filter(Boolean).map((p) => [p, g]));
+      for (const [part, group] of parts) {
         const found = all.find((c) => norm(c.name) === norm(part)) || (() => { const c = carByName(part); return c && cat.cars.find((x) => x.name === c.name); })();
-        if (found) { if (!picked.includes(found)) picked.push(found); }
+        if (found) { if (!picked.includes(found)) picked.push(found); if (group.cars) group.cars.push(found.name); }
         else bad(carC.at, 'car', `${q(part)} is not a car in the game.${didYouMean(suggest(part, names))}${encodingHint(part)} Pick it from the drop-down, or see the Lists sheet.`, { value: shown(part) });
       }
-      const mod = picked.length > 1 && picked.find((c) => !cat.cars.includes(c));
       if (!parts.length) bad(carC.at, 'car', 'The car is empty.');
       else if (picked.length > 1 && mode === 'cup') bad(carC.at, 'car', `A cup's matches take one car or one class: this has ${picked.length} cars.`);
-      else if (mod) bad(carC.at, 'car', `${q(mod.name)} is a mod: it can only be an event's one car, not one of several.`);
+      else if (groups) own = groups.map((g) => ({ name: g.name, cars: g.cars }));
       else if (picked.length > 1) cars = picked.map((c) => c.name);
       else if (picked.length) car = picked[0].name;
     } else {
@@ -702,7 +703,7 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
       return null;
     }
     // the last word: the builder's own checks (what the rows can't see)
-    const input = { name: g.name || 'Cup match', rally: where[0].rally, ...(car ? { car } : cars ? { cars } : carClass ? { carClass } : { carClasses }), ...(byClass === undefined ? {} : { byClass }), rules, stages, hide,
+    const input = { name: g.name || 'Cup match', rally: where[0].rally, ...(car ? { car } : own ? { classes: own } : cars ? { cars } : carClass ? { carClass } : { carClasses }), ...(byClass === undefined ? {} : { byClass }), rules, stages, hide,
       opens: mode === 'cup' ? now : opens, closes: mode === 'cup' ? now + 2 * 3600000 : closes };
     const sdn = shakedownOf(stages);
     const c = checkEvent(input, cat, now, { shakedown: mode === 'league' || mode === 'rally' });
@@ -715,14 +716,14 @@ export function importEvents(rows, cat, { mode = 'league', tz = 'UTC', now = Dat
     const locs = [...new Set(where.map((w) => w.rally))];
     const body = { name: g.name || '', rally: where[0].rally, ...(v.car ? { car: v.car } : v.car_classes ? { carClasses: v.car_classes } : { carClass: v.car_class }),
       // (cars: what the event is made from; pickedCars: the same, as the form reads an event)
-      ...(v.cars ? { cars: v.cars, pickedCars: v.cars } : {}), ...(v.car ? {} : { byClass: !v.one_table }),
+      ...(ownClasses(v) ? { classes: ownClasses(v) } : v.cars ? { cars: v.cars, pickedCars: v.cars } : {}), ...(v.car ? {} : { byClass: !v.one_table }),
       rules: v.rules, stages: v.stages, hide: v.hide || { weather: false, times: false, stages: false },
       hideSet: v.hide || { weather: false, times: false, stages: false } };
     if (mode === 'league' || mode === 'rally') { body.opens = v.opens; body.closes = v.closes; }
     return { name: g.name, rows: [first, g.rows[g.rows.length - 1].row], season: mode === 'league' ? (seasons ? seasonId : seasonName) : undefined,
       seasonName: mode === 'league' ? seasonName : undefined, body, ...(custom ? { custom } : {}),
       summary: { stages: v.stages.length - sdn, days: v.stages[v.stages.length - 1].day, km: Math.round(where.slice(sdn).reduce((a, w) => a + (w.len || 0), 0) / 100) / 10,
-        places: locs, car: v.car || (v.cars ? v.cars.join(', ') : null), classes: v.car_classes || (v.car_class ? [v.car_class] : []),
+        places: locs, car: v.car || (v.cars ? eventCars(v).join(', ') : null), classes: v.car_classes || (v.car_class ? [v.car_class] : []),
         ...(mode === 'cup' ? {} : mode === 'custom' ? { opens: v.opens, closes: custom.openMin ? v.closes : null } : { opens: v.opens, closes: v.closes }) } };
   }
 }
@@ -874,7 +875,7 @@ export function templateXlsx(cat, mode = 'league', { now = Date.now(), events: g
     const byApp = [...new Set(newer.map((r) => r.minApp))].map((v) => `${newer.filter((r) => r.minApp === v).map((r) => r.name).join(', ')}: ACR Daily ${v} or newer.`);
     para(`Community tracks (${comm.map((r) => r.name).join(', ')}) are not in the game itself: each driver installs them from the app's DOWNLOADS page, and DRIVE offers it.${byApp.length ? ' ' + byApp.join(' ') : ''}`);
   }
-  if (mods.length) para(`Cars made by drivers (${mods.map((c) => c.name).join(', ')}) are at the end of the Car list, group Mods. They are not in the game itself: each driver installs the car from the app's DOWNLOADS page, and DRIVE offers it (ACR Daily ${MODS_APP} or newer). Put one under Car; the drivers of a Class never have them.`);
+  if (mods.length) para(`Cars made by drivers (${mods.map((c) => c.name).join(', ')}) are at the end of the Car list, group Mods. They are not in the game itself: each driver installs the car from the app's DOWNLOADS page, and DRIVE offers it (ACR Daily ${MODS_APP} or newer). Put one under Car, alone or with others; the drivers of a Class never have them.`);
   para('Weather: Weather is how a stage starts; Turns to (if filled) is what it changes to during the stage, the same for every driver.' + (mode === 'cup' ? '' : ' Real weather (a place) gives every stage the real weather of that place instead.'));
   if (mode === 'cup') para("A cup has one event: every row under the header is a stage of it. Its dates and season are not used: the cup sets its rounds.");
   else if (mode === 'rally') para('A rally is one event. The Season column is not used.');
@@ -928,7 +929,7 @@ export function exportEvents(evs, cat, { tz = null } = {}) {
     const rules = ev.rules ? json(ev.rules) : {};
     const classes = ev.car_classes ? json(ev.car_classes) : ev.car_class ? [ev.car_class] : [];
     const hide = ev.hide ? json(ev.hide) : null;
-    const head = { event: ev.name, opens: when(ev.opens), closes: when(ev.closes), car: ev.car || (ev.cars ? json(ev.cars).join('; ') : ''), class: ev.cars ? '' : classes.join(', '),
+    const head = { event: ev.name, opens: when(ev.opens), closes: when(ev.closes), car: ev.car || (ownClasses(ev) ? ownClasses(ev).map((k) => `${k.name}: ${k.cars.join('; ')}`).join(' | ') : (eventCars(ev) || []).join('; ')), class: ev.cars ? '' : classes.join(', '),
       respawn: rules.respawn === false ? 'off' : 'on', assists: rules.assists || 'any', camera: rules.camera === 'cockpit' ? 'cockpit' : 'any', hardcore: yn(rules.hardcore),
       retire: rules.retire ? String(rules.retire) : '', back_in: rules.superrally ? String(rules.superrally) : '', ...(ev.one_table ? { by_class: 'no' } : {}), hide_stages: yn(hide && hide.stages), hide_weather: yn(hide && hide.weather), hide_times: yn(hide && hide.times),
       splits: yn(rules.splits), own_stages: yn(rules.ownStages), real_weather: rules.realWeather && rules.realWeather.name ? `${rules.realWeather.name} (${rules.realWeather.lat}, ${rules.realWeather.lon})` : '' };

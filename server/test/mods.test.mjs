@@ -365,7 +365,7 @@ test('up, its stages are in online events at once; DRIVE asks for the mod', asyn
     ['Hill Road', { link: null, description: null, status: 'removed' }]);
 });
 
-test('a car: driven once by its sender it is in the pool as it goes up, as an event\'s one car; the classes and the dailies never have it', async () => {
+test('a car: driven once by its sender it is in the pool as it goes up, for events; the game\'s classes and the dailies never have it', async () => {
   const { env, call } = setup();
   const sent = (await call('/api/mods', { me: 1, body: { ...CAR, car: { ...CAR.car, id: CARS[0].id, telemetry: 'Made up' } } })).data, id = sent.id;
   assert.deepEqual([sent.status, sent.drive.left], ['testing', [CAR.title]]);
@@ -392,7 +392,7 @@ test('a car: driven once by its sender it is in the pool as it goes up, as an ev
   assert.ok(!cat.cars.some((c) => c.name === CAR.title));
   const c = checkEvent(b, cat);
   assert.equal(c.value.car, CAR.title);
-  assert.ok(checkEvent({ ...b, car: undefined, cars: [CAR.title, CARS[0].name] }, cat).error, 'not one of several');
+  assert.deepEqual(checkEvent({ ...b, car: undefined, cars: [CAR.title, CARS[0].name] }, cat).value.cars, [CARS[0].name, CAR.title], 'or one of several (owncars.test.mjs)');
   const ev = { id: 1, ...c.value, stages: JSON.stringify(c.value.stages), rules: JSON.stringify(c.value.rules) };
   assert.deepEqual(eventOut(ev, routes, Date.now()).cars.map((x) => [x.id, x.telemetry, x.requires]), [['Skoda130RS', 'Skoda 130 RS Gr2', itemId(id)]]);
   assert.ok(!olderApp(COMMUNITY_EVENTS_NEWEST, MODS_APP));

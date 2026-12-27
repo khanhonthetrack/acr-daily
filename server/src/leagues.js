@@ -35,7 +35,7 @@ import { menuName } from './stages.js';
 import { isRemixed } from './remixstages.js';
 import { checkPlace } from './realweather.js';
 import { COMMUNITY, itemOfStage } from './community.js';
-import { eventModCars, modCar, modOfStage, MODS_APP } from './modset.js';
+import { eventModCars, MOD_CLASS, modCar, modOfStage, MODS_APP } from './modset.js';
 
 export const RALLIES = ['Alsace', 'Greece', 'Monte Carlo', 'Wales'];
 /** The locations a rally or championship event can be made in: the four above (the ranked series' weekly rotation and the
@@ -104,7 +104,7 @@ export const LIMITS = {
   penaltyMs: 3600000,                             // a steward's time penalty: at most an hour either way
   // a multi-class event's classes: every class the game has (src/cars.js), so a new car's class can always be ticked
   // too; a league's divisions, each name's length
-  classes: new Set(CARS.map((c) => c.cls)).size, divisions: 6, division: 20,
+  classes: new Set(CARS.map((c) => c.cls)).size, divisions: 6, division: 20, ownClasses: 8, ownClass: 20,
   retireMinutes: 60,                              // a retirement rule's minutes on each stage missed (rules.retire)
   applyMessage: 200, reapplyDays: 7,              // an application's word to the admins; asking again after a decline
   ignoredPerEntry: 40, ignoredDetail: 2000,       // runs that didn't count kept per driver and event, what the app read (0061)
@@ -246,15 +246,30 @@ const toMin = (t) => {
 };
 
 /** An event's classes (a row of league_events): several for a multi-class event, one, or none (one car). */
-export const eventClasses = (ev) => (ev.car_classes ? JSON.parse(ev.car_classes) : ev.car_class ? [ev.car_class] : []);
+export const eventClasses = (ev) => (ev.car_classes ? (Array.isArray(ev.car_classes) ? ev.car_classes : JSON.parse(ev.car_classes)) : ev.car_class ? [ev.car_class] : []);
 /** An event's exact cars (#119: "RWD without the Audi"): [names] when its maker picked them, else null (every car of
  *  its class or classes). */
-export const eventCars = (ev) => (ev.cars ? (Array.isArray(ev.cars) ? ev.cars : JSON.parse(ev.cars)) : null);
+export const eventCars = (ev) => { const c = carsOf(ev); return c && !Array.isArray(c) ? Object.values(c).flat() : c; };
+/** An event's cars as kept: a list of names, or its maker's own classes, {class: [names]} (the user, 27 Dec 2026: "Just allow it all"), or null. */
+const carsOf = (ev) => (ev.cars ? (typeof ev.cars === 'string' ? JSON.parse(ev.cars) : ev.cars) : null);
+/** An event's own classes, [{name, cars: [names]}] in their maker's order, or null: its classes are the game's. */
+export const ownClasses = (ev) => { const c = carsOf(ev); return c && !Array.isArray(c) ? Object.entries(c).map(([name, cars]) => ({ name, cars })) : null; };
+/** The class a car (by name) is in in this event: its maker's own, else the game's (a community car: Community); null when not known. */
+export const classInEvent = (ev, name) => {
+  const own = ownClasses(ev);
+  return own ? (own.find((k) => k.cars.includes(name)) || {}).name || null : (anyCar(name) || {}).cls || null;
+};
+/** An event's cars as the form and checkEvent take them: {car} | {classes, byClass} | {cars, pickedCars, byClass} | {carClasses, byClass} | {carClass}. */
+export function carsForm(ev) {
+  const own = ownClasses(ev), cars = eventCars(ev), several = eventClasses(ev), byClass = !ev.one_table;
+  return ev.car ? { car: ev.car } : own ? { classes: own, byClass } : cars ? { cars, pickedCars: cars, byClass }
+    : several.length > 1 ? { carClasses: several, byClass } : { carClass: several[0] || null };
+}
 /** The classes its results are split by: its classes, unless its maker put everyone in one table (one_table). */
 export const standingClasses = (ev) => (ev.one_table ? [] : eventClasses(ev));
 /** May car c (cars.js) enter event ev? */
 export const carFits = (ev, c) => !!c && (ev.car ? c.name === ev.car
-  : eventClasses(ev).includes(c.cls) && (!eventCars(ev) || eventCars(ev).includes(c.name)));
+  : eventCars(ev) ? eventCars(ev).includes(c.name) : eventClasses(ev).includes(c.cls));
 
 /** A league's divisions as typed ("PRO, AM" or a list): [] for none. -> {value} or {error}. */
 export function checkDivisions(v) {
@@ -265,7 +280,7 @@ export function checkDivisions(v) {
   return { value: list };
 }
 
-/** An event from the builder: b = {name, rally, car | cars | carClass | carClasses, byClass, rules, stages: [{track, day (1..), service, weather,
+/** An event from the builder: b = {name, rally, car | cars | classes ([{name, cars}]) | carClass | carClasses, byClass, rules, stages: [{track, day (1..), service, weather,
  *  time 'HH:MM'}], opens, closes (ms)}. cat: catalog(); maxStages: a CAREER rally's 20 (src/career.js). -> {value: row
  *  fields} or {error}. The stages must make a
  *  calendar the game takes: days in order from day 1, each day opening with a service park (set here), a later start
@@ -287,19 +302,37 @@ export function checkEvent(b, cat, now = Date.now(), opts = {}) {
     cat.rallies.find((r) => r.stages.some((x) => x.track === (list0[0] && list0[0].track)));
   if (!rally) return { error: 'pick a location' };
   let car = null, carClass = null, carClasses = null, cars = null;
+  // (one of the game's, or of the community's that this catalog offers: the site's own draws have none, siteCatalog)
+  const carIn = (n) => (cat.modCars || []).find((c) => c.name === n) || carByName(n);
   const several = Array.isArray(b.carClasses) ? [...new Set(b.carClasses.map(String))] : [];
   if (b.car) {
     const c = anyCar(b.car);
     if (!c) return { error: 'unknown car' };
     if (modCar(b.car) && !eventModCars().includes(c)) return { error: `${c.name} can't be driven in events now` };
     car = c.name;
+  } else if (Array.isArray(b.classes) && b.classes.length) {   // its maker's own classes: any cars together, the community's too
+    const own = {}, seen = new Set();
+    if (b.classes.length < 2 || b.classes.length > LIMITS.ownClasses) return { error: `your own classes: 2 to ${LIMITS.ownClasses} of them` };
+    for (const k of b.classes) {
+      const name0 = text(k && k.name, 60).replace(/[|;:]/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!name0 || name0.length > LIMITS.ownClass) return { error: `each class needs a name of 1 to ${LIMITS.ownClass} characters` };
+      if (Object.keys(own).some((n) => n.toLowerCase() === name0.toLowerCase())) return { error: `two classes are called ${name0}` };
+      const list = [...new Set((Array.isArray(k.cars) ? k.cars : []).map(String))].map(carIn);
+      if (!list.length) return { error: `pick at least one car for ${name0}` };
+      if (list.some((c) => !c)) return { error: 'unknown car' };
+      const twice = list.find((c) => seen.has(c.name));
+      if (twice) return { error: `${twice.name} is in two classes` };
+      list.forEach((c) => seen.add(c.name));
+      own[name0] = list.map((c) => c.name);
+    }
+    cars = own; carClasses = Object.keys(own);
   } else if (Array.isArray(b.cars) && b.cars.length) {  // exact cars (#119): their classes follow from them
-    const picked = [...new Set(b.cars.map(String))].map(carByName);
+    const picked = [...new Set(b.cars.map(String))].map(carIn);
     if (picked.some((c) => !c)) return { error: 'unknown car' };
     if (picked.length === 1) return checkEvent({ ...b, cars: undefined, car: picked[0].name }, cat, now, opts);
     const names = new Set(picked.map((c) => c.name));
-    cars = CARS.filter((c) => names.has(c.name)).map((c) => c.name);    // (in the catalog's order)
-    const cls = cat.classes.map((x) => x.cls).filter((k) => picked.some((c) => c.cls === k));
+    cars = CARS.concat(cat.modCars || []).filter((c) => names.has(c.name)).map((c) => c.name);    // (in the catalog's order)
+    const cls = cat.classes.map((x) => x.cls).concat(MOD_CLASS).filter((k) => picked.some((c) => c.cls === k));
     if (cls.length < new Set(picked.map((c) => c.cls)).size) return { error: 'unknown car class' };
     if (cls.length > 1) carClasses = cls; else carClass = cls[0];
   } else if (several.length > 1) {                     // several classes, each with its own standings (in the catalog's order)
@@ -613,7 +646,7 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
     const totalMs = unpriced ? null : cells.reduce((a, x, k) => a + (x ? x.totalMs : d.pen[k]), 0) + d.over;
     return {
       steamId: e.steam_id, name: e.name || 'Driver', country: e.country || null, avatar: e.avatar || null, car: e.car,
-      cls: (anyCar(e.car) || {}).cls || null, division: e.division || null,
+      cls: classInEvent(ev, e.car), division: e.division || null,
       status: st.status, reason: st.reason, done, driven: t.filter((x, k) => counted(x) && !off[k]).length, totalMs, stewardMs,
       penaltyMs: t.reduce((a, x, k) => a + (driven(x) && !off[k] ? x.penalty_ms : 0), 0), stages: cells,
       ...(cells.some((x) => x && x.retired) ? { retiredStages: cells.filter((x) => x && x.retired).length } : {}),
@@ -703,7 +736,7 @@ export function eventStandings(ev, entries, times, now = Date.now(), penalties =
  *  league's divisions (entries' `division`): positions, stage positions and gaps among them only. ->
  *  [{kind: 'class' | 'division', name, rows, stages}], in the order given (the same for every event of a season). */
 export function groupStandings(ev, entries, times, now, penalties, classes, divisions) {
-  const groups = [...(classes.length > 1 ? classes.map((name) => ({ kind: 'class', name, of: (e) => (anyCar(e.car) || {}).cls === name })) : []),
+  const groups = [...(classes.length > 1 ? classes.map((name) => ({ kind: 'class', name, of: (e) => classInEvent(ev, e.car) === name })) : []),
     ...divisions.map((name) => ({ kind: 'division', name, of: (e) => e.division === name }))];
   return groups.map((g) => ({ kind: g.kind, name: g.name, ...eventStandings(ev, entries.filter(g.of), times, now, penalties) }));
 }

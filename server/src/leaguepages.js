@@ -1171,7 +1171,8 @@ export function eventPage(id, env, meta = {}) {
     add(k,la,' · '+(hk==='cup'?${tq('cup match')}:hk==='tcup'?${tq('team cup match')}:hk?'':(e.season?e.season.name:${tq('one-off')}))+(hk==='h2h'||hk==='th2h'||hk==='live'?'':' · ')+TD(e.rally)+' ')}
     k.appendChild(el('span','badge '+e.status,e.status==='open'?${tq('open')}:e.status==='upcoming'?${tq('upcoming')}:${tq('finished')}));
     $('facts').innerHTML='';
-    if(e.pickedCars)fact(${tq('Cars')},F(${tq('{0} (pick one)')},e.pickedCars.join(', ')));
+    if(e.ownClasses)e.ownClasses.forEach(function(k){fact(k.name,k.cars.join(', '))});
+    else if(e.pickedCars)fact(${tq('Cars')},F(${tq('{0} (pick one)')},e.pickedCars.join(', ')));
     else fact(e.car?${tq('Car')}:e.carClasses?${tq('Car classes')}:${tq('Car class')},e.car||(e.carClasses?F(${tq('{0} (pick a car of one)')},e.carClasses.join(', ')):F(${tq('{0} (pick one)')},e.carClass)));
     if(e.byClass===false)fact(${tq('Results')},${tq('one table for every class')});
     fact(${tq('Stages')},(e.stages.length-sdOf(e))+(sdOf(e)?' + '+${tq('Shakedown')}:'')+' · '+P(${tqp('{0} day', '{0} days')},e.days)+' · '+km(e.lengthM));
@@ -1444,8 +1445,8 @@ export const BUILDER_JS = () => `${STEPS_JS()}
 function pad(n){return String(n).padStart(2,'0')}
 function localInput(t){var d=new Date(t);return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'T'+pad(d.getHours())+':'+pad(d.getMinutes())}
 function opt(sel,v,t,cur){var o=el('option',null,t);o.value=v;if(v===cur)o.selected=true;sel.appendChild(o)}
-function builderFrom(S,x){S.rally=x.rally;S.carMode=x.car?'car':x.pickedCars?'cars':x.carClasses?'classes':'class';S.car=x.car||'';
-  S.cars=(x.pickedCars||[]).slice();S.byClass=x.byClass!==false;
+function builderFrom(S,x){S.rally=x.rally;var own=x.ownClasses||x.classes;S.carMode=x.car?'car':own?'own':x.pickedCars?'cars':x.carClasses?'classes':'class';S.car=x.car||'';
+  S.own=(own||[]).map(function(k){return{name:k.name,cars:k.cars.slice()}});S.cars=own?[]:(x.pickedCars||[]).slice();S.byClass=x.byClass!==false;
   S.carClass=x.carClasses?x.carClasses[0]:x.carClass||'';S.carClasses=(x.carClasses||[]).slice();S.rules=x.rules;
   S.days=[];x.stages.forEach(function(s){while(S.days.length<s.day)S.days.push([]);S.days[s.day-1].push({track:s.track,time:s.time,weather:s.weather,turnsTo:s.turnsTo||null,service:s.service,shakedown:!!s.shakedown})});
   // (what it hides, as its maker set it: a copy came up with all three ticked whatever the source hid, Timo 21 Nov 2026)
@@ -1474,8 +1475,8 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
   if(!S.rally)S.rally='Wales';if(!S.carMode)S.carMode='car';
   if(!S.rules)S.rules=Object.assign({},CAT.rules.defaults);
   if(!S.car)S.car=CAT.cars[0].name;if(!S.carClass)S.carClass=CAT.classes[0].cls;if(!S.carClasses)S.carClasses=[];
-  if(!S.cars)S.cars=[];if(S.byClass==null)S.byClass=true;
-  if((S.carMode==='classes'||S.carMode==='cars')&&!o.multi)S.carMode='class';
+  if(!S.cars)S.cars=[];if(!S.own)S.own=[];if(S.byClass==null)S.byClass=true;
+  if((S.carMode==='classes'||S.carMode==='cars'||S.carMode==='own')&&!o.multi)S.carMode='class';
   if(!S.hide)S.hide={weather:true,times:true,stages:true};   // (src/hidden.js: the default for every new event)
   if(!S.days||!S.days.some(function(d){return d.length})){S.days=[[]];fresh()}
   // ---- its parts, a step each
@@ -1530,8 +1531,9 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
   function cars(b){bAsk(b,${tq('Which cars are allowed?')});
     var rd=el('div','radio');rd.innerHTML='<label><input type="radio" name="cm" value="car"><span>${ts('One car')}</span></label><label><input type="radio" name="cm" value="class"><span>${ts('One class')}</span></label>'+
       (o.multi?'<label><input type="radio" name="cm" value="classes"><span>${ts('Several classes')}</span></label>'+
-        '<label><input type="radio" name="cm" value="cars"><span>${ts('Specific cars')}</span></label>':'');b.appendChild(rd);
+        '<label><input type="radio" name="cm" value="cars"><span>${ts('Specific cars')}</span></label><label><input type="radio" name="cm" value="own"><span>${ts('Your own classes')}</span></label>':'');b.appendChild(rd);
     [].forEach.call(document.querySelectorAll('input[name=cm]'),function(x){x.checked=x.value===S.carMode;x.onchange=function(){S.carMode=this.value;draw()}});
+    var mods=CAT.modCars||[],every=CAT.cars.concat(mods),modWord=function(c){return c.members?c.name+' · '+${tq('supporters only')}:c.name};
     var carsOf=function(k){return CAT.cars.filter(function(c){return c.cls===k}).map(function(c){return c.name}).join(', ')};
     if(S.carMode==='classes'){var ck=el('div','classes');b.appendChild(ck);
       CAT.classes.forEach(function(k){var l=el('label','sp'),cb=el('input');cb.type='checkbox';cb.checked=S.carClasses.indexOf(k.cls)>=0;
@@ -1539,21 +1541,32 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
         add(l,cb,el('b',null,k.cls),' ('+k.group+'): '+carsOf(k.cls));ck.appendChild(l)});byClassBox(b)}
     // (#119: "RWD without the Audi": the exact cars, by class; their classes follow from them)
     else if(S.carMode==='cars'){var cl=el('div','classes');b.appendChild(cl);
-      CAT.classes.forEach(function(k){var cs2=CAT.cars.filter(function(c){return c.cls===k.cls});if(!cs2.length)return;
+      CAT.classes.concat(mods.length?[{cls:mods[0].cls,group:${tq('mod')}}]:[]).forEach(function(k){var cs2=every.filter(function(c){return c.cls===k.cls});if(!cs2.length)return;
         var hd=el('div');hd.style.marginTop='6px';add(hd,el('b',null,k.cls),' ('+k.group+')');cl.appendChild(hd);
         cs2.forEach(function(c){var l=el('label','sp'),cb=el('input');cb.type='checkbox';cb.checked=S.cars.indexOf(c.name)>=0;
-          cb.onchange=function(){S.cars=CAT.cars.map(function(x){return x.name}).filter(function(n){return n===c.name?cb.checked:S.cars.indexOf(n)>=0});draw()};
-          add(l,cb,c.name);cl.appendChild(l)})});
-      var many=CAT.classes.filter(function(k){return CAT.cars.some(function(c){return c.cls===k.cls&&S.cars.indexOf(c.name)>=0})}).length>1;
-      if(many)byClassBox(b)}
+          cb.onchange=function(){S.cars=every.map(function(x){return x.name}).filter(function(n){return n===c.name?cb.checked:S.cars.indexOf(n)>=0});draw()};
+          add(l,cb,modWord(c));cl.appendChild(l)})});
+      var many=[];every.forEach(function(c){if(S.cars.indexOf(c.name)>=0&&many.indexOf(c.cls)<0)many.push(c.cls)});
+      if(many.length>1)byClassBox(b)}
+    // (their maker's own classes, any cars together, the community's too: the user, 27 Dec 2026)
+    else if(S.carMode==='own'){while(S.own.length<2)S.own.push({name:F(${tq('Class {0}')},S.own.length+1),cars:[]});
+      var og=el('div','twocol');b.appendChild(og);S.own.forEach(function(k,i){var n=el('input');n.type='text';n.maxLength=20;n.value=k.name;n.onchange=function(){k.name=this.value.trim();draw()};
+        var lb=bField(og,F(${tq('Class {0}')},i+1),n);if(S.own.length>2){var x=el('button','btn ghost small',${tq('Remove')});x.type='button';x.onclick=function(){S.own.splice(i,1);draw()};lb.appendChild(x)}});
+      if(S.own.length<8){var more=el('button','btn ghost small',${tq('Add a class')});more.type='button';more.style.marginTop='10px';more.onclick=function(){S.own.push({name:F(${tq('Class {0}')},S.own.length+1),cars:[]});draw()};b.appendChild(more)}
+      bAsk(b,${tq('Which class is each car in?')});var ol=el('div','classes');b.appendChild(ol);
+      every.forEach(function(c){var l=el('label','sp'),s=el('select'),at=-1;S.own.forEach(function(k,i){if(k.cars.indexOf(c.name)>=0)at=i});
+        opt(s,'-1',${tq('Not allowed')},String(at));S.own.forEach(function(k,i){opt(s,String(i),k.name||String(i+1),String(at))});s.setAttribute('aria-label',c.name);
+        s.onchange=function(){var to=+this.value;S.own.forEach(function(k,i){k.cars=k.cars.filter(function(n){return n!==c.name});if(i===to)k.cars.push(c.name)})};
+        s.style.width='auto';add(l,s,el('b',null,modWord(c)),' · '+c.cls);ol.appendChild(l)});byClassBox(b)}
     else{var cs=el('select');bField(b,S.carMode==='car'?${tq('Car')}:${tq('Class')},cs,S.carMode==='car'?'':${tq('Each driver picks any car from this class.')});
       if(S.carMode==='car'){CAT.cars.forEach(function(c){opt(cs,c.name,c.name+' · '+c.cls,S.car)});
         // (the drivers' cars in the pool, src/mods.js: every driver installs it first)
-        (CAT.modCars||[]).forEach(function(c){opt(cs,c.name,c.name+' · '+c.cls+(c.members?' · '+${tq('supporters only')}:''),S.car)});cs.onchange=function(){S.car=this.value;summary()}}
+        mods.forEach(function(c){opt(cs,c.name,c.name+' · '+c.cls+(c.members?' · '+${tq('supporters only')}:''),S.car)});cs.onchange=function(){S.car=this.value;summary()}}
       else{CAT.classes.forEach(function(k){opt(cs,k.cls,k.cls+' ('+k.group+'): '+carsOf(k.cls),S.carClass)});cs.onchange=function(){S.carClass=this.value}}}
   }
-  function carsCheck(){if(S.carMode==='classes'&&!S.carClasses.length||S.carMode==='cars'&&!S.cars.length||S.carMode==='car'&&!S.car)return ${tq('Choose at least one car or class.')}}
-  function carsSum(){return S.carMode==='car'?[S.car,'']:S.carMode==='cars'?[S.cars.join(', '),'']:S.carMode==='classes'?[S.carClasses.join(', '),'']:[S.carClass,'']}
+  function carsCheck(){if(S.carMode==='own'&&S.own.some(function(k){return !k.name||!k.cars.length}))return ${tq('Give each class a name and at least one car.')};
+    if(S.carMode==='classes'&&!S.carClasses.length||S.carMode==='cars'&&!S.cars.length||S.carMode==='car'&&!S.car)return ${tq('Choose at least one car or class.')}}
+  function carsSum(){return S.carMode==='car'?[S.car,'']:S.carMode==='cars'?[S.cars.join(', '),'']:S.carMode==='own'?[S.own.map(function(k){return k.name}).join(', '),S.own.map(function(k){return k.cars.join(', ')}).join(' · ')]:S.carMode==='classes'?[S.carClasses.join(', '),'']:[S.carClass,'']}
   function rulesSum(){var R=S.rules,L=function(x){return LEVELS[x]||x};
     return [R.hardcore?${tq('Hardcore Mode')}:[R.damage?F(${tq('Damage {0}')},L(R.damageIntensity)):${tq('No damage')},F(${tq('Wear {0}')},L(R.wear)),F(${tq('Failures {0}')},L(R.failures)),F(${tq('Penalties {0}')},L(R.penalty))].join(' · '),
       [R.respawn?${tq('Respawn on')}:${tq('No respawn')}].concat(R.assists==='off'?[${tq('No driving aids')}]:[],R.camera==='cockpit'?[${tq('Cockpit only')}]:[],R.retire?[F(${tq('DNF: slowest + {0} min')},R.retire)]:[],
@@ -1675,10 +1688,13 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     // (a mod its maker gives to supporters only, src/poolmods.js: whoever hasn't paid for it can't start)
     var own=[];st.forEach(function(x){var g=stageOf(x.track);if(g&&g.members&&own.indexOf(g.name)<0)own.push(g.name)});
     if(S.carMode==='car')(CAT.modCars||[]).forEach(function(c){if(c.members&&c.name===S.car)own.push(c.name)});
+    var some=S.carMode==='cars'?S.cars:S.carMode==='own'?S.own.reduce(function(a,k){return a.concat(k.cars)},[]):[];
+    some=(CAT.modCars||[]).filter(function(c){return c.members&&some.indexOf(c.name)>=0}).map(function(c){return c.name});
+    if(some.length)s.appendChild(el('p','note',F(${tq("{0}: only its maker's supporters can drive this car.")},some.join(', '))));
     if(own.length){var on=el('p','note',F(${tq("{0}: only its maker's supporters can get it. Nobody else can drive this event.")},own.join(', ')));on.style.color='#FFD60A';s.appendChild(on)}}
   function body(){var b={rally:S.rally,rules:S.rules,stages:flat(),hide:S.hide};if(o.name!==false)b.name=S.name;if(o.window){b.opens=S.opens;b.closes=S.closes}
-    if(S.carMode==='car')b.car=S.car;else if(S.carMode==='cars')b.cars=S.cars;else if(S.carMode==='classes')b.carClasses=S.carClasses;else b.carClass=S.carClass;
-    if(S.carMode==='cars'||S.carMode==='classes')b.byClass=S.byClass!==false;return b}
+    if(S.carMode==='car')b.car=S.car;else if(S.carMode==='cars')b.cars=S.cars;else if(S.carMode==='own')b.classes=S.own;else if(S.carMode==='classes')b.carClasses=S.carClasses;else b.carClass=S.carClass;
+    if(S.carMode==='cars'||S.carMode==='classes'||S.carMode==='own')b.byClass=S.byClass!==false;return b}
   // an event from a sheet (src/eventsheet.js: the body of an imported event) put in the form; the page sets its name and dates
   function load(x){builderFrom(S,x);noSd();var f0=S.days.reduce(function(a,d){return a.concat(d)},[])[0];
     S.rally=(f0&&placeOf(f0.track)||{}).name||S.rally;S.touched=true;draw();if(W){LAND=true;W.loaded();LAND=false}}

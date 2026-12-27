@@ -26,7 +26,7 @@
 import { anyCar } from './cars.js';
 import { stageParts } from './conditions.js';
 import { menuName } from './stages.js';
-import { LIMITS, newCode, normCode, showCode, sniffImage, text } from './leagues.js';
+import { carsForm, LIMITS, newCode, normCode, showCode, sniffImage, text } from './leagues.js';
 import { checkForm, eventsRows, routesRows } from './leaguesapi.js';
 import { carsOfSeries, classesOf, customLogoUrl, customSeries, DRIVER_ROW, holderStmt, phaseOf, timesOf } from './liverallies.js';
 import { deliver, hookView, SITE_HOOK, siteHookSetting } from './sitehooks.js';
@@ -66,8 +66,10 @@ async function checkSpec(env, ev, v, now) {
     const routes = new Map((await routesRows(env)).map((r) => [r.track, r]));
     v.openMs = autoOpen({ ...v, lengthsM: probe.value.stages.map((s) => (routes.get(s.track) || {}).length || 8000) });
   }
-  const { rally, car, car_class: carClass, car_classes: carClasses, rules, stages, hide } = probe.value;
-  return { value: { rally, car, car_class: carClass, ...(carClasses ? { car_classes: carClasses } : {}), rules, stages, hide } };
+  const { rally, car, car_class: carClass, car_classes: carClasses, cars, one_table: oneTable, rules, stages, hide } = probe.value;
+  // (cars: the exact ones, or its maker's own classes; left out here before, and the event took every car of their classes: 27 Dec 2026)
+  return { value: { rally, car, car_class: carClass, ...(carClasses ? { car_classes: carClasses } : {}), ...(cars ? { cars } : {}),
+    ...(oneTable ? { one_table: 1 } : {}), rules, stages, hide } };
 }
 
 // ------------------------------------------------------------------ what the pages and the app get
@@ -225,7 +227,7 @@ export async function customGroupHookTick(env, now, fetchFn = fetch) {
 
 /** The builder's event from a spec (to edit it). */
 const specForm = (sp) => ({ rally: (sp.rally || '').split(' · ')[0],
-  ...(sp.car ? { car: sp.car } : sp.car_classes && sp.car_classes.length > 1 ? { carClasses: sp.car_classes } : { carClass: sp.car_class }),
+  ...carsForm(sp),
   rules: sp.rules, stages: sp.stages, hide: sp.hide });
 
 // ------------------------------------------------------------------ the API
@@ -421,7 +423,7 @@ export async function customApi(req, env, path, url, me, sameOrigin, now = Date.
       if (!ups.n) continue;                            // (drivers in: their cars and their crews stay what they signed up for)
       const carNow = sp.value.car || null;
       const clsNow = (sp.value.car ? [(anyCar(sp.value.car) || {}).cls] : sp.value.car_classes || [sp.value.car_class]).join('|');
-      if (carNow !== s.car || clsNow !== classesOf(s).join('|')) return err('drivers have registered: the car stays as it is', 409);
+      if (carNow !== s.car || clsNow !== classesOf(s).join('|') || JSON.stringify(sp.value.cars || null) !== JSON.stringify(s.carSpec)) return err('drivers have registered: the car stays as it is', 409);
       if (v.crew !== (s.crew ? 1 : 0)) return err('drivers have registered: solo or crews stays as it is', 409);
       if (v.maxDrivers < ups.n) return err(`${ups.n} have registered already`, 409);
     }

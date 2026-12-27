@@ -50,7 +50,7 @@ import { modCar } from './modset.js';
 import { TIMES } from './conditions.js';
 import { drawStages } from './cups.js';
 import { withTeams } from './drivers.js';
-import { siteCatalog, checkEvent, DEFAULT_RULES, entryState, newCode, normCode, OFFICIAL_OWNER, RALLIES, text } from './leagues.js';
+import { carsForm, catalog, checkEvent, classInEvent, DEFAULT_RULES, eventCars, siteCatalog, entryState, newCode, normCode, OFFICIAL_OWNER, RALLIES, text } from './leagues.js';
 import { eventOut, eventsRows, holderMemberStmt, matchRows, routesRows } from './leaguesapi.js';
 import { drawWeather } from './officialleagues.js';
 import { badWord } from './wordfilter.js';
@@ -194,7 +194,7 @@ export function customSeries(r) {
     owner: r.owner, starts: r.starts, signupFrom: r.signup_from, listFrom: r.created, openMs: r.open_ms,
     rally: spec.rally, stages: spec.stages.length, car: spec.car || null,
     carClass: car ? car.cls : spec.car_class || (several ? several[0] : null), carClasses: several,
-    spec, timing: { turnMs: r.turn_ms, gapMs: r.gap_ms, breakMs: r.break_ms, firstStartMs: r.first_ms },
+    cars: car ? null : eventCars(spec), carSpec: spec.cars || null, spec, timing: { turnMs: r.turn_ms, gapMs: r.gap_ms, breakMs: r.break_ms, firstStartMs: r.first_ms },
     maxDrivers: r.max_drivers, public: !!r.public, code: r.code, crew: !!r.crew, logo: r.logo || null, cancelled: !!r.cancelled };
 }
 /** A series' classes: a CUSTOM event's several, else its one (a one-car series: that car's). */
@@ -202,9 +202,12 @@ export const classesOf = (s) => (s.carClasses && s.carClasses.length ? s.carClas
   : s.car ? [(anyCar(s.car) || {}).cls].filter(Boolean) : s.carClass ? [s.carClass] : []);
 /** The cars a series may be driven in: its one car, else every car of its classes. */
 export const carsOfSeries = (s) => (s.car ? [modCar(s.car)].filter(Boolean).concat(CARS.filter((c) => c.name === s.car)).slice(0, 1)
-  : s.cars ? CARS.filter((c) => s.cars.includes(c.name))          // (exact cars: the World Rally Series' two WRCs)
+  // (exact cars: the World Rally Series' two WRCs, and the ones a CUSTOM event's maker picked, each in its class there)
+  : s.cars ? s.cars.map(anyCar).filter(Boolean).map((c) => ({ ...c, cls: classInEvent({ cars: s.carSpec }, c.name) || c.cls }))
     : CARS.filter((c) => classesOf(s).includes(c.cls)));
 const pickWords = (s) => `pick a ${classesOf(s).join(' or ')} car`;
+/** The car of a series someone names (or gives the game's id of), or null: not one of its cars. */
+const carOfSeries = (s, name) => { const list = carsOfSeries(s), own = carByName(name); return list.find((c) => c.name === name || c.id === name) || (own && list.find((c) => c.name === own.name)) || null; };
 export const customKey = (key) => { const m = /^cu(\d{1,9})$/.exec(String(key || '')); return m ? +m[1] : null; };
 /** The CUSTOM event of a series' key ('cu<id>'), or null. */
 export async function customOf(env, key) {
@@ -423,12 +426,12 @@ const hhmm = (min) => `${String(Math.floor(min / 60) % 24).padStart(2, '0')}:${S
  *  damage carries through), the class's cars. Any stage of the country, a daily's or the time trial's too: the app tells
  *  each run's mode apart (START SSn for ranked, START OFFICIAL RALLY for a daily). -> checkEvent's value, or null. */
 export function drawSession(s, starts, routes, rand = Math.random, car = null) {
-  const cat = siteCatalog(routes);
+  // (a CUSTOM event may be on the community's stages and in its cars; what the site draws by itself never is)
+  const cat = isCustom(s) ? catalog(routes) : siteCatalog(routes);
   if (isCustom(s)) {                                   // (a CUSTOM event: its maker's stages, nothing drawn)
     const sp = s.spec;
     const c = checkEvent({ name: s.name, rally: (sp.rally || '').split(' · ')[0],
-      ...(sp.car ? { car: sp.car } : sp.car_classes && sp.car_classes.length > 1 ? { carClasses: sp.car_classes } : { carClass: sp.car_class }),
-      rules: sp.rules, stages: sp.stages, hide: sp.hide, opens: starts, closes: timesOf(starts, s).closes }, cat, starts);
+      ...carsForm(sp), rules: sp.rules, stages: sp.stages, hide: sp.hide, opens: starts, closes: timesOf(starts, s).closes }, cat, starts);
     if (c.error) return null;
     // (its turns: settle, queueFor and liveStarted read them from the event, timingOf)
     // (series: which session it is, so a championship's live round is told apart from its other events: isLiveEvent)
@@ -1385,8 +1388,8 @@ async function customAction(env, s, starts, me, action, b, now) {
     const stmts = was && was !== role ? [freeOf([sid])] : [];   // (another role now: no crew left)
     let car = '';
     if (role === 'driver') {
-      const c = s.car ? anyCar(s.car) : carByName(b.car) || CARS.find((x) => x.id === b.car);
-      if (!c || !classesOf(s).includes(c.cls)) return { error: s.car ? 'unknown car' : pickWords(s), status: 422 };
+      const c = s.car ? anyCar(s.car) : carOfSeries(s, b.car);
+      if (!c) return { error: s.car ? 'unknown car' : pickWords(s), status: 422 };
       car = c.name;
       // (a championship's live round: its driver a member of the championship, as by driving one of its events)
       stmts.push(...(s.champ ? [] : [holderStmt(env, s, now)]), holderMemberStmt(env, s.holder, sid, now));
@@ -1475,8 +1478,8 @@ export async function liveApi(req, env, path, me, now = Date.now(), rand = Math.
     if (now >= starts) return err('sign-up closed at the start', 409);
     // (a special event's one car: given or not, it is the car; a mystery car: MYSTERY until the start draws it; a
     // series: one of its class)
-    const car = s.mystery ? { name: MYSTERY, cls: s.carClass } : s.car ? anyCar(s.car) : carByName(b.car) || CARS.find((c) => c.id === b.car);
-    if (!car || !classesOf(s).includes(car.cls)) return err(pickWords(s), 422);
+    const car = s.mystery ? { name: MYSTERY, cls: s.carClass } : s.car ? anyCar(s.car) : carOfSeries(s, b.car);
+    if (!car) return err(pickWords(s), 422);
     await env.DB.batch([
       env.DB.prepare(`INSERT INTO live_signups (series, starts, steam_id, car, at) VALUES (?, ?, ?, ?, ?)
         ON CONFLICT(series, starts, steam_id) DO UPDATE SET car = excluded.car`).bind(s.key, starts, me.steam_id, car.name, now),
