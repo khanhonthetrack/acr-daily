@@ -7,9 +7,11 @@
 --
 -- What is on a set, who stands where and how the camera goes is the app's (cinesets.py); this file only does it.
 -- appui.lua calls tick(data.cine, world's name, now) every frame:
---   {key, parts = {{m, x, y, z, yaw, pitch, roll, s, col, glow, mat}}, people = {{id, wear = {meshes}, cols = {two colours}, anim, at, x, y, z, yaw,
---    go = {x, y, s}, play = {anim, n}}}, lamps = {{k, x, y, z, yaw, pitch, col, cd, r, cone, blink, flicker}},
---    fog = {{x, y, z, r, d}}, cam = {n, s, from = {x, y, z}, to, look, look2, fov, fov2, shake, eye}, ev}
+--   {key, parts = {{m, x, y, z, yaw, pitch, roll, s, col, glow, mat, text, with}}, people = {{id, wear = {meshes}, cols = {two colours}, hair, anim, at, x, y, z,
+--    yaw, pitch, roll, gone, go = {n, x, y, s, yaw, then}}}, lamps = {{k = "point" | "spot" | "rect" | "sun" | "sky", x, y, z, yaw, pitch, col, cd, r, cone, blink,
+--    flicker}}, cars = {{id, x, y, z, yaw, roll, pitch, gone, pieces = {{m, x, y, z, yaw, anim, at}}, lamps, go = {n, x, y, s, fx, fy}}},
+--    falls = {k = "rain" | "snow", n, x, y, r, h}, sky (the level's own kept), sat, fog = {{x, y, z, r, d}},
+--    cam = {n, s, from = {x, y, z}, to, look, look2, fov, fov2, shake, eye, focus, fstop, roll, ev}, ev}
 -- lengths in metres from the set's own middle, x forward, y right, z up; or nil: no scene.
 -- M.ready() says whether the set stands and is lit: until then, and wherever it can't be made, the page shows its picture.
 local UEHelpers = require("UEHelpers")
@@ -19,6 +21,7 @@ local UP = 160000.0                -- the set this far over the menu's camera, c
 local MOVABLE = 2
 local PER_FRAME, SLICE_S = 6, 0.006   -- pieces made in one frame at most; no other begun after this long
 local CUBE, BALL = "/Engine/BasicShapes/Cube.Cube", "/Engine/BasicShapes/Sphere.Sphere"
+local SHAPE = {block = CUBE, ball = BALL, tube = "/Engine/BasicShapes/Cylinder.Cylinder", cone = "/Engine/BasicShapes/Cone.Cone"}
 local PLAIN = "/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"
 local BRIGHT = "/Engine/EngineMaterials/EmissiveMeshMaterial.EmissiveMeshMaterial"      -- (gives its own light: `glow`)
 
@@ -103,7 +106,25 @@ local function coloured(c, col, glow)
 end
 
 local function make_part(p)
-    local sm = asset(p.m == "block" and CUBE or p.m == "ball" and BALL or p.m)
+    if p.m:sub(-2) == "_C" then                              -- (one of the game's own blueprints: its parked cars, its lamps)
+        return spawn("/Game/" .. p.m, {p.x, p.y, p.z or 0}, quat(p.pitch, p.yaw, p.roll), p.s) ~= nil
+    end
+    if p.fx then return M.effect(p) end
+    if p.text then
+        local a = spawn("/Script/Engine.TextRenderActor", {p.x, p.y, p.z or 0}, quat(p.pitch, p.yaw, p.roll))
+        if not a then return false end
+        local c = a.TextRender
+        pcall(function() c:SetMobility(MOVABLE) end)
+        c:K2_SetText(FText(p.text))
+        c:SetWorldSize((p.size or 0.2) * 100.0)
+        c:SetHorizontalAlignment(1)
+        c:SetVerticalAlignment(1)
+        local v = p.col or "FFFFFF"
+        c:SetTextRenderColor({R = tonumber(v:sub(1, 2), 16), G = tonumber(v:sub(3, 4), 16), B = tonumber(v:sub(5, 6), 16), A = 255})
+        if p.with then S.held[#S.held + 1] = {who = p.with, a = a} end
+        return true
+    end
+    local sm = asset(SHAPE[p.m] or p.m)
     if not sm then return false end
     local a = spawn("/Script/Engine.StaticMeshActor", {p.x, p.y, p.z or 0}, quat(p.pitch, p.yaw, p.roll), p.s)
     if not a then return false end
@@ -117,10 +138,37 @@ local function make_part(p)
         if mat then pcall(function() c:SetMaterial(0, mat) end) end
     end
     if p.noshadow then pcall(function() c:SetCastShadow(false) end) end
+    if p.with then S.held[#S.held + 1] = {who = p.with, a = a} end
     return true
 end
 
-local function make_lamp(l)
+local make_lamp
+function make_lamp(l)
+    if l.k == "sun" then                                     -- (cd: lux)
+        local a = spawn("/Script/Engine.DirectionalLight", {l.x or 0, l.y or 0, l.z or 20}, quat(l.pitch, l.yaw, 0))
+        if not a then return false end
+        local c = a.LightComponent
+        pcall(function() c:SetMobility(MOVABLE) end)
+        pcall(function() c:SetLightColor(lin(l.col or "FFFFFF"), true) end)
+        pcall(function() c:SetIntensity((l.cd or 3) + 0.0) end)
+        pcall(function() c:SetLightSourceAngle((l.soft or 1.5) + 0.0) end)
+        pcall(function() c:SetAtmosphereSunLight(false) end)
+        S.own[c:GetFullName()] = true
+        return true
+    elseif l.k == "sky" then                                 -- (the light of the walls round the set, taken as its sky)
+        local a = spawn("/Script/Engine.SkyLight", {l.x or 0, l.y or 0, l.z or 3})
+        if not a then return false end
+        local c = a.LightComponent
+        pcall(function() c:SetMobility(MOVABLE) end)
+        pcall(function() c.SkyDistanceThreshold = 100.0 end)
+        pcall(function() c.bLowerHemisphereIsBlack = false end)
+        pcall(function() c:SetIntensity((l.cd or 1) + 0.0) end)
+        pcall(function() c:SetLightColor(lin(l.col or "FFFFFF")) end)
+        pcall(function() c:SetVisibility(true, false) end)
+        S.glow = {c = c, n = 0}
+        S.own[c:GetFullName()] = true
+        return true
+    end
     local class = l.k == "spot" and "/Script/Engine.SpotLight" or l.k == "rect" and "/Script/Engine.RectLight" or "/Script/Engine.PointLight"
     local a = spawn(class, {l.x, l.y, l.z}, quat(l.pitch, l.yaw, 0))
     if not a then return false end
@@ -155,11 +203,187 @@ local function make_fog(f)
     return true
 end
 
+-- one of the game's particle effects (smoke, a flash)
+function M.effect(p)
+    local sys = asset(p.m)
+    if not sys then return false end
+    local a = spawn("/Script/Niagara.NiagaraActor", {p.x, p.y, p.z or 0}, quat(p.pitch, p.yaw, p.roll), p.s)
+    if not a then return false end
+    local c = a.NiagaraComponent
+    c:SetAsset(sys, true)
+    c:Activate(true)
+    return true
+end
+
+-- ---------------------------------------------------------------------- rain and snow
+-- A few sheets of drops falling through one another round the camera's places: real little things, lit by the set's lamps.
+local FALL = {rain = {s = {0.0035, 0.0035, 0.30}, v = 9.5, col = "C8D4E6", tilt = 5}, snow = {s = {0.014, 0.014, 0.014}, v = 1.05, col = "FFFFFF", tilt = 0}}
+local function make_falls(f)
+    local k = FALL[f.k]
+    local mesh, mat = asset(f.k == "snow" and BALL or CUBE), asset(PLAIN)
+    local cls = asset("/Script/Engine.InstancedStaticMeshComponent")
+    if not (mesh and mat and cls) then return false end
+    local sheets = 4
+    S.falls = {d = f, k = k, h = f.h or 7.0, sheets = {}}
+    for i = 1, sheets do
+        local a = spawn("/Script/Engine.StaticMeshActor", {f.x or 0, f.y or 0, 0})
+        if not a then return false end
+        local c = a:AddComponentByClass(cls, false, {Rotation = quat(0, 0, 0), Translation = {X = 0, Y = 0, Z = 0}, Scale3D = {X = 1, Y = 1, Z = 1}}, false)
+        if not (c and c:IsValid()) then return false end
+        c:SetStaticMesh(mesh)
+        c:SetCastShadow(false)
+        c:SetCollisionEnabled(0)
+        local mid = c:CreateDynamicMaterialInstance(0, mat, FName("None"))
+        if mid and mid:IsValid() then mid:SetVectorParameterValue(FName("Color"), lin(k.col)) end
+        for j = 1, math.floor((f.n or 420) / sheets) do
+            -- (the same places every time: a scene looks the same twice)
+            local u, v, w = (j * 0.7548777 + i * 0.31) % 1.0, (j * 0.5698403 + i * 0.67) % 1.0, (j * 0.3819660 + i * 0.13) % 1.0
+            local r = (f.r or 9.0) * 100.0
+            c:AddInstance({Rotation = quat(k.tilt, 0, 0), Translation = {X = (u * 2 - 1) * r, Y = (v * 2 - 1) * r, Z = w * S.falls.h * 100.0},
+                           Scale3D = {X = k.s[1], Y = k.s[2], Z = k.s[3]}}, false)
+        end
+        S.falls.sheets[i] = a
+    end
+    return true
+end
+
+local function fall(t)
+    local f = S.falls
+    if not f then return end
+    local n = #f.sheets
+    for i, a in ipairs(f.sheets) do
+        local down = (t * f.k.v / f.h + (i - 1) / n) % 1.0
+        local sway = f.d.k == "snow" and math.sin(t * 0.5 + i) * 0.35 or 0.0
+        a:K2_SetActorLocation(at({(f.d.x or 0) + sway, (f.d.y or 0) + sway * 0.6, f.h * (0.5 - down)}), false, {}, true)
+    end
+end
+
+-- the clothes' two colours (the crowd's are white, to be dyed so)
+local function dye(c, cols)
+    local mid = c:CreateDynamicMaterialInstance(0, c:GetMaterial(0), FName("None"))
+    for i, n in ipairs({"Layer01 - BaseColorModulation", "Layer01 - BaseColorModulation2"}) do
+        if cols[i] then mid:SetVectorParameterValue(FName(n), lin(cols[i])) end
+    end
+end
+
+-- the hair: calmer than it is, or of another colour (its own is a dark picture, dimmed: a white one in its place, at full brightness, and the tint)
+local function hair(c, col)
+    local white = asset("/Engine/EngineResources/WhiteSquareTexture.WhiteSquareTexture")
+    for i = 0, c:GetNumMaterials() - 1 do
+        local mid = c:CreateDynamicMaterialInstance(i, c:GetMaterial(i), FName("None"))
+        if mid and mid:IsValid() then
+            if col then
+                if white then mid:SetTextureParameterValue(FName("Base Color Map"), white) end
+                mid:SetVectorParameterValue(FName("BaseColorControls"), {R = 1.0, G = 1.0, B = 1.0, A = 1.0})
+                for _, n in ipairs({"BaseColorTint", "Root Color", "End Color"}) do mid:SetVectorParameterValue(FName(n), lin(col)) end
+                mid:SetScalarParameterValue(FName("Base Color Multiplier"), 1.0)
+            else                                             -- (a lamp behind it turned dark hair fair)
+                mid:SetScalarParameterValue(FName("Scatter"), 0.06)
+                mid:SetScalarParameterValue(FName("Specular Multiplier"), 0.08)
+            end
+        end
+    end
+end
+
+-- ---------------------------------------------------------------------- the rally cars
+-- Put together of the game's own panels, windows and wheels, each where the game hangs it (cinesets.py), with a crew sat in
+-- it or none. Not its whole car blueprint: that starts sounds and paints itself, and it crashed a weak PC's driver.
+-- The first piece carries the rest: a car is moved, tilted or turned over by it.
+local function rotate(q, v)                                  -- a vector turned by a quaternion
+    local tx, ty, tz = 2 * (q.Y * v[3] - q.Z * v[2]), 2 * (q.Z * v[1] - q.X * v[3]), 2 * (q.X * v[2] - q.Y * v[1])
+    return {v[1] + q.W * tx + q.Y * tz - q.Z * ty, v[2] + q.W * ty + q.Z * tx - q.X * tz, v[3] + q.W * tz + q.X * ty - q.Y * tx}
+end
+local function times(a, b)                                   -- a after b
+    return {X = a.W * b.X + a.X * b.W + a.Y * b.Z - a.Z * b.Y, Y = a.W * b.Y - a.X * b.Z + a.Y * b.W + a.Z * b.X,
+            Z = a.W * b.Z + a.X * b.Y - a.Y * b.X + a.Z * b.W, W = a.W * b.W - a.X * b.X - a.Y * b.Y - a.Z * b.Z}
+end
+M.rotate, M.times = rotate, times
+
+local act
+local function make_piece(w, p)
+    local q = quat(w.d.pitch, w.d.yaw, w.d.roll)
+    local o = rotate(q, {(p.x or 0), (p.y or 0), (p.z or 0)})
+    local pos, rot = {w.d.x + o[1], w.d.y + o[2], (w.d.z or 0) + o[3]}, times(q, quat(p.pitch, p.yaw, p.roll))
+    local m = asset(p.m)
+    if not m then return false end
+    local bones = p.m:match("([^/]+)$"):sub(1, 3) == "SK_"
+    local a = spawn(bones and "/Script/Engine.SkeletalMeshActor" or "/Script/Engine.StaticMeshActor", pos, rot, p.s)
+    if not a then return false end
+    local c = bones and a.SkeletalMeshComponent or a.StaticMeshComponent
+    pcall(function() c:SetMobility(MOVABLE) end)
+    if bones then
+        if not pcall(function() c:SetSkinnedAssetAndUpdate(m, true) end) then c:SetSkeletalMeshAsset(m) end
+        if p.anim then
+            pcall(function() c.VisibilityBasedAnimTickOption = 0 end)
+            pcall(function() c:SetForcedLOD(1) end)
+            local an = asset(p.anim)
+            if an then
+                pcall(function() c:PlayAnimation(an, true) end)
+                if p.at then pcall(function() c:SetPosition(p.at + 0.0, false) end) end
+            end
+        end
+    else
+        c:SetStaticMesh(m)
+    end
+    pcall(function() c:SetCollisionEnabled(0) end)
+    if p.cols then pcall(dye, c, p.cols) end
+    if p.m:find("_Hair", 1, true) then pcall(hair, c, p.hair) end
+    w.all[#w.all + 1] = a
+    if not w.a then w.a = a
+    else pcall(function() a:K2_AttachToActor(w.a, FName("None"), 1, 1, 1, false) end) end   -- (kept where it is, from then on along)
+    return true
+end
+
+local function make_car(d)
+    local w = {d = d, x = d.x, y = d.y, z = d.z or 0, yaw = d.yaw or 0, lamps = {}, all = {}}
+    S.cars[d.id] = w
+    for _, p in ipairs(d.pieces or {}) do S.todo[#S.todo + 1] = {function(q) return make_piece(w, q) end, p} end
+    for _, l in ipairs(d.lamps or {}) do
+        S.todo[#S.todo + 1] = {function(q)
+            if not make_lamp(q) then return false end
+            w.lamps[#w.lamps + 1] = {a = S.actors[#S.actors], d = q}
+            return true
+        end, l}
+    end
+    return true
+end
+
+local function put_car(w, x, y, z, yaw)
+    w.x, w.y, w.z, w.yaw = x, y, z, yaw
+    w.a:K2_SetActorLocationAndRotation(at({x, y, z}), {Pitch = (w.d.pitch or 0) + 0.0, Yaw = yaw + 0.0, Roll = (w.d.roll or 0) + 0.0}, false, {}, true)
+    local r = math.rad(yaw - (w.d.yaw or 0))
+    for _, l in ipairs(w.lamps) do                           -- (its lamps go with it: placed as if it stood where it began)
+        local dx, dy = l.d.x - w.d.x, l.d.y - w.d.y
+        l.a:K2_SetActorLocationAndRotation(at({x + dx * math.cos(r) - dy * math.sin(r), y + dx * math.sin(r) + dy * math.cos(r), l.d.z + z - (w.d.z or 0)}),
+                                           {Pitch = (l.d.pitch or 0) + 0.0, Yaw = (l.d.yaw or 0) + yaw - (w.d.yaw or 0), Roll = 0.0}, false, {}, true)
+    end
+end
+
+local function drive(d, t)
+    local w = S.cars[d.id]
+    if not (w and w.a and w.a:IsValid()) then return end
+    if (d.gone == true) ~= (w.gone == true) then
+        w.gone = d.gone == true
+        for _, a in ipairs(w.all) do pcall(function() a:SetActorHiddenInGame(w.gone) end) end
+        for _, l in ipairs(w.lamps) do pcall(function() l.a:SetActorHiddenInGame(w.gone) end) end
+    end
+    if not d.go then return end
+    if not w.trip or w.trip.n ~= d.go.n then
+        w.trip = {n = d.go.n, t = t}
+        if d.go.fx then w.x, w.y = d.go.fx, d.go.fy end      -- (from there: out of the picture)
+        w.trip.x, w.trip.y = w.x, w.y
+    end
+    local u = math.min(1.0, (t - w.trip.t) / math.max(0.1, d.go.s or 4))
+    if w.trip.u == u then return end
+    w.trip.u = u
+    put_car(w, w.trip.x + (d.go.x - w.trip.x) * u, w.trip.y + (d.go.y - w.trip.y) * u, w.z, w.yaw)
+end
+
 -- ---------------------------------------------------------------------- the people
 local function wear(p, mesh)
     local m = asset(mesh)
     if not m then return nil end
-    local a = spawn("/Script/Engine.SkeletalMeshActor", {p.x, p.y, p.z or 0}, quat(0, p.yaw, 0), p.s)
+    local a = spawn("/Script/Engine.SkeletalMeshActor", {p.x, p.y, p.z or 0}, quat(p.pitch, p.yaw, p.roll), p.s)
     if not a then return nil end
     local c = a.SkeletalMeshComponent
     pcall(function() c:SetMobility(MOVABLE) end)
@@ -172,15 +396,7 @@ local function wear(p, mesh)
     return {a = a, c = c}
 end
 
--- the clothes' two colours (the crowd's are white, to be dyed so)
-local function dye(c, cols)
-    local mid = c:CreateDynamicMaterialInstance(0, c:GetMaterial(0), FName("None"))
-    for i, n in ipairs({"Layer01 - BaseColorModulation", "Layer01 - BaseColorModulation2"}) do
-        if cols[i] then mid:SetVectorParameterValue(FName(n), lin(cols[i])) end
-    end
-end
-
-local function act(w, path, from, loop)
+function act(w, path, from, loop)
     if not path or w.anim == path and loop then return end
     local an = asset(path)
     if not an then return end
@@ -200,10 +416,15 @@ local function make_person(p)
         if got then
             w.parts[#w.parts + 1] = got
             if #w.parts == 1 and p.cols then pcall(dye, got.c, p.cols) end
+            if mesh:find("_Hair", 1, true) then pcall(hair, got.c, p.hair) end
         end
     end
     if #w.parts == 0 then return false end
     act(w, p.anim, p.at, true)
+    if p.gone then
+        w.gone = true
+        for _, q in ipairs(w.parts) do pcall(function() q.a:SetActorHiddenInGame(true) end) end
+    end
     S.people[p.id] = w
     return true
 end
@@ -213,7 +434,7 @@ local function move(w, x, y, z, yaw)
     w.x, w.y, w.z, w.yaw = x, y, z, yaw
     local l = at({x, y, z})
     for _, q in ipairs(w.parts) do
-        pcall(function() q.a:K2_SetActorLocationAndRotation(l, {Pitch = 0.0, Yaw = yaw + 0.0, Roll = 0.0}, false, {}, true) end)
+        pcall(function() q.a:K2_SetActorLocationAndRotation(l, {Pitch = (w.d.pitch or 0) + 0.0, Yaw = yaw + 0.0, Roll = (w.d.roll or 0) + 0.0}, false, {}, true) end)
     end
 end
 
@@ -222,6 +443,11 @@ local function direct(p, t)
     local w = S.people[p.id]
     if not w then return end
     if p.anim ~= w.d.anim then act(w, p.anim, p.at, true) end
+    if (p.gone == true) ~= (w.gone == true) or not w.told then
+        w.told, w.gone = true, p.gone == true
+        for _, q in ipairs(w.parts) do pcall(function() q.a:SetActorHiddenInGame(w.gone) end) end
+        for _, h in ipairs(S.held) do if h.who == p.id then pcall(function() h.a:SetActorHiddenInGame(w.gone) end) end end
+    end
     if p.go and (not w.walk or w.walk.n ~= p.go.n) then
         w.walk = {n = p.go.n, t = t, s = math.max(0.1, p.go.s or 3), from = {w.x, w.y}, to = {p.go.x, p.go.y}, yaw = p.go.yaw, then_ = p.go["then"]}
     end
@@ -305,6 +531,10 @@ local function film(d, t)
 end
 
 local function lights(t)
+    if S.glow then                                           -- (taken once all of it stands, and once more a little after)
+        S.glow.n = S.glow.n + 1
+        if S.glow.n == 3 or S.glow.n == 40 then pcall(function() S.glow.c:RecaptureSky() end) end
+    end
     for _, l in ipairs(S.lamps) do
         local d, v = l.d, l.d.cd or 10
         if d.blink and d.blink > 0 then v = (t % d.blink) < d.blink / 2 and v or 0.0 end
@@ -330,7 +560,8 @@ local function sky_out()
     for _, k in ipairs(SKY) do
         for _, c in ipairs(FindAllOf(k) or {}) do
             pcall(function()
-                if c:IsValid() and c:GetFullName():find("PersistentLevel", 1, true) and c:IsVisible() then
+                local n = c:IsValid() and c:GetFullName() or ""
+                if n:find("PersistentLevel", 1, true) and not S.own[n] and c:IsVisible() then
                     c:SetVisibility(false, false)
                     S.sky[#S.sky + 1] = c
                 end
@@ -368,14 +599,17 @@ end
 local function build(d, world)
     local pc = UEHelpers.GetPlayerController()
     local l = pc.PlayerCameraManager:GetCameraLocation()
-    S = {key = d.key, world = world, o = {l.X, l.Y, l.Z + UP}, todo = {}, actors = {}, people = {}, lamps = {}, missing = 0}
+    S = {key = d.key, world = world, o = {l.X, l.Y, l.Z + UP}, todo = {}, actors = {}, people = {}, cars = {}, lamps = {}, own = {}, held = {}, keep_sky = d.sky, missing = 0}
     state, why = "building", nil
     S.todo[1] = {make_camera}
     for _, p in ipairs(d.parts or {}) do S.todo[#S.todo + 1] = {make_part, p} end
     for _, p in ipairs(d.people or {}) do S.todo[#S.todo + 1] = {make_person, p} end
+    for _, p in ipairs(d.cars or {}) do S.todo[#S.todo + 1] = {make_car, p} end
+    if d.falls then S.todo[#S.todo + 1] = {make_falls, d.falls} end
     for _, p in ipairs(d.fog or {}) do S.todo[#S.todo + 1] = {make_fog, p} end
     for _, p in ipairs(d.lamps or {}) do S.todo[#S.todo + 1] = {make_lamp, p} end
     S.n = #S.todo
+    for _, c in ipairs(d.cars or {}) do S.n = S.n + #(c.pieces or {}) + #(c.lamps or {}) end
 end
 
 function M.ready() return state == "on" end
@@ -430,15 +664,17 @@ function M.tick(d, world, t)
             state = "on"
             film(d, t)
             S.seen = true
-            sky_out()
+            if not S.keep_sky then sky_out() end
             view(true)
             log("%s: up, %d pieces, %d missing", d.key, S.n, S.missing)
         end
         return
     end
     for _, p in ipairs(d.people or {}) do direct(p, t) end
+    for _, p in ipairs(d.cars or {}) do drive(p, t) end
     film(d, t)
     lights(t)
+    fall(t)
 end
 
 return M

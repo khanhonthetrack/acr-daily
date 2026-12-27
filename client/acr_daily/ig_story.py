@@ -1,9 +1,9 @@
-"""STORY in the game: DON'T STOP (story.py). Its front, the warning before it, a scene playing (a picture, what is said
-under it, now and then something to read or to answer), the stage to drive next, the rally's table, the chapters, its
+"""STORY in the game: DON'T STOP (story.py). Its front, the warning before it, a scene playing (the game's own engine behind
+a clear page, or its photograph; what is said under it, now and then something to read or to answer), the stage to drive next, the rally's table, the chapters, its
 settings and its end; and over the stage, the subtitles. English only (docs/story-mode.md), so no _() here."""
 import os
 
-from . import settings, story, storyscript
+from . import cinesets, settings, story, storyscript
 from .ingamekit import (ACC, BG, LINE2, MUTED, PAGE_W, PANEL, PANEL2, PICS_DIR, SOFT, WHITE, box, btn, col, img, kicker,
                         primary, quiet, row, scroll, size, sp, stack, txt)
 from .judge import fmt_ms
@@ -45,6 +45,25 @@ def art(name, w, h, dim=0.0, fade=False):
                 shade.putpixel((0, i), round(240 * max(0.0, (i / h - 0.35) / 0.65) ** 1.3))
             im = Image.composite(Image.new('RGB', (w, h), (6, 6, 8)), im, shade.resize((w, h)))
         os.makedirs(out_dir, exist_ok=True)
+        im.save(out + '.tmp', 'PNG')
+        os.replace(out + '.tmp', out)
+        return out
+    except (OSError, ValueError):
+        return None
+
+
+def shade(w, h):
+    """Dark from its middle down, over a scene played live, for the words on it -> a PNG's path (made once), or None."""
+    out = os.path.join(settings.DIR, PICS_DIR, 'story-shade-%dx%d.png' % (w, h))
+    if Image is None or os.path.exists(out):
+        return out if Image is not None else None
+    try:
+        a = Image.new('L', (1, h))
+        for i in range(h):
+            a.putpixel((0, i), round(215 * max(0.0, (i / h - 0.25) / 0.75) ** 1.2))
+        im = Image.new('RGBA', (w, h), (6, 6, 8, 0))
+        im.putalpha(a.resize((w, h)))
+        os.makedirs(os.path.dirname(out), exist_ok=True)
         im.save(out + '.tmp', 'PNG')
         os.replace(out + '.tmp', out)
         return out
@@ -98,6 +117,28 @@ def focus(ig):
             'front': TAB + '.go'}.get(v)
 
 
+def _behind(ig):
+    """The set that stands behind this page when no scene plays, or None."""
+    v = _view(ig)
+    return 'cover' if v == 'front' else ('dawn' if story.of(ig.app).flags.get('you') else 'road42') if v == 'over' else None
+
+
+def backdrop(ig):
+    """The film behind the front and the end (cinesets.Film), or None (ingameapp._film)."""
+    name = _behind(ig) if story.of(ig.app).run is None else None
+    if name is None:
+        ig.story_back = None
+    elif getattr(ig, 'story_back', None) is None or ig.story_back.name != name:
+        ig.story_back = cinesets.Film()
+        ig.story_back.to(name)
+    return ig.story_back
+
+
+def _wall(ig, w, h):
+    """The picture of such a page: the set itself, or its photograph."""
+    return img(shade(w, h), w, h) if ig.cine_seen() else img(art(_behind(ig), w, h, fade=True), w, h)
+
+
 def opened(ig):
     story.of(ig.app)
 
@@ -135,7 +176,7 @@ def front(ig):
                     quiet(TAB + '.view:settings', 'SETTINGS'), sp(14),
                     quiet(TAB + '.new', 'NEW STORY') if going else None, pad=[0, 24, 0, 0]),
                 al='l')
-    return stack(img(art('title', w, h, fade=True), w, h), over_pic(words, 1060, h, [56, 40, 0, 48]), al='l')
+    return stack(_wall(ig, w, h), over_pic(words, 1060, h, [56, 40, 0, 48]), al='l')
 
 
 def warning(ig):
@@ -321,7 +362,7 @@ def over(ig):
                 row(primary(TAB + '.last', 'DRIVE THE LAST ROAD AGAIN'), sp(14), quiet(TAB + '.view:chapters', 'CHAPTERS'), sp(14),
                     quiet(TAB + '.view:credits', 'CREDITS'), sp(14), quiet(TAB + '.new', 'NEW STORY'), pad=[0, 28, 0, 0]),
                 al='l')
-    return stack(img(art('dawn' if good else 'road42', PAGE_W, 850, fade=True), PAGE_W, 850), over_pic(words, 1240, 850, [56, 40, 0, 48]), al='l')
+    return stack(_wall(ig, PAGE_W, 850), over_pic(words, 1240, 850, [56, 40, 0, 48]), al='l')
 
 
 def chapters(ig):

@@ -1126,10 +1126,19 @@ class InGameApp:
     cine = ''                                   # (how the mod's set is: "building 3/40 <set>", "on <set>", "failed <set>", "off")
 
     def _film(self):
-        """The film of the STORY scene playing on the page (cinesets.Film), or None."""
+        """The film of the STORY scene playing on the page (cinesets.Film), or the one behind its front; or None."""
         st = getattr(self.app, 'story', None)
-        scene = getattr(st, 'scene', None)
-        return scene.film if scene is not None and self.tab == 'story' and self.shown and not self.prep else None
+        if st is None or self.tab != 'story' or not self.shown or self.prep:
+            return None
+        if st.scene is not None:
+            return st.scene.film
+        from . import ig_story
+        try:
+            return ig_story.backdrop(self)
+        except Exception as e:
+            from . import waiting
+            waiting.note('story backdrop: %r' % (e,))
+            return None
 
     def _cine(self):
         film = self._film()

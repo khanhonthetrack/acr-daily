@@ -1,115 +1,24 @@
-"""The story's pictures: scenes.py rendered by Blender, graded here (dark, grain, a glow round the lights), and the papers
-one can read, drawn here.
+"""The story's pictures: the papers one can read, drawn here; and the photographs of its places, taken in the game.
 
-    python tools/story/pictures.py papers                                       the papers -> story/pics/paper-*.png
-    python tools/story/pictures.py render <assets> <work> <blender.exe> [names]  Blender's renders -> <work>/<name>.png
-    python tools/story/pictures.py grade <work> [names]                          -> story/pics/<name>.jpg
+    python tools/story/pictures.py papers            the papers -> story/pics/paper-*.png
+    python tools/story/pictures.py stills <folder>   <folder>/<set>.png -> story/pics/<set>.jpg, and HOME's tile of the cover
 
-<assets>: Poly Haven's CC0 models and panoramas, each in a folder of its name (client/acr_daily/story/CREDITS.txt).
---small: a quick look (half size, few samples). --jobs N: so many Blenders at a time (2). Needs Pillow and numpy; the papers
-use Windows' own fonts."""
+A still is the engine's own picture (its HighResShot, 1840x1035) of a set's first shot, with the set standing in the game
+(client/acr_daily/cinesets.py): what the page shows until the set stands, or where it can't. Only cut to the page's shape
+here, nothing painted. Needs Pillow and numpy; the papers use Windows' own fonts."""
 import os
 import random
-import subprocess
 import sys
 
 import numpy as np
-from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(HERE))
 sys.path.insert(0, os.path.join(ROOT, 'client'))
 PICS = os.path.join(ROOT, 'client', 'acr_daily', 'story', 'pics')
 FONTS = os.path.join(os.environ.get('WINDIR', r'C:\Windows'), 'Fonts')
-QUALITY = 84
-
-# name: how it is graded: gain, contrast (around its middle), colour kept, the shadows' and the lights' tint, glow, grain
-LOOK = {
-    None: dict(gain=1.0, con=1.35, mid=0.40, sat=0.75, lo=(0.90, 0.98, 1.16), hi=(1.04, 1.0, 0.95), glow=0.55, grain=0.030, vig=0.55),
-    'service_snow': dict(gain=0.55, con=1.7, mid=0.34, sat=0.8),
-    'service_rain': dict(gain=0.6, con=1.6, mid=0.34, sat=0.8),
-    'sospel': dict(gain=1.1, con=1.3),
-    'corridor': dict(gain=1.15, con=1.25, sat=0.85),
-    'title': dict(gain=0.74, con=1.75, mid=0.36, sat=1.15),
-    'board': dict(gain=0.9, con=1.5, sat=1.0),
-    'corner': dict(gain=0.95, con=1.5),
-    'trees': dict(gain=0.8, con=1.7),
-    'hazards': dict(gain=1.15, con=1.35, sat=0.82),
-    'road42': dict(gain=0.75, con=1.9, mid=0.42, sat=1.2),
-    'wreck': dict(gain=1.0, con=1.45),
-    'tent12': dict(gain=1.0, con=1.4, sat=0.9),
-    'dawn': dict(gain=1.18, con=1.25, sat=0.85, lo=(0.96, 0.98, 1.06), hi=(1.06, 1.0, 0.92), vig=0.35),
-    'rain93': dict(gain=1.0, con=1.35, sat=0.7, lo=(1.0, 0.98, 0.98), hi=(1.10, 1.0, 0.84), grain=0.045),
-    'typewriter': dict(sat=0.6, lo=(1.0, 0.98, 0.95), hi=(1.10, 1.0, 0.84), grain=0.045),
-    'morning': dict(gain=1.0, con=1.25, sat=0.55, vig=0.4),
-    'police': dict(gain=1.1, con=1.35, sat=0.7),
-    'room': dict(gain=0.62, con=1.3, sat=0.55, lo=(0.80, 0.95, 1.30), hi=(1.10, 0.98, 0.82), glow=0.8, vig=0.8),
-    'hospital': dict(gain=0.78, con=1.35, sat=0.45, lo=(0.82, 1.02, 1.12), hi=(0.96, 1.04, 1.0), glow=0.7, vig=0.75),
-    'seafront': dict(gain=0.85, con=1.15, sat=0.95, lo=(0.98, 0.96, 1.08), hi=(1.10, 1.0, 0.86), vig=0.35),
-}
-NAMES = ('title', 'sospel', 'service_snow', 'corridor', 'room', 'morning', 'list', 'trees', 'hazards', 'seafront', 'steam', 'service_rain', 'board',
-         'corner', 'police', 'form', 'hospital', 'tent12', 'tape', 'rain93', 'typewriter', 'wreck', 'road42', 'dawn')
-
-
-# ---------------------------------------------------------------------- the grading
-def drops(im, seed=7):
-    """Rain on the glass: each drop a small lens, the picture upside down in it."""
-    rng = random.Random(seed)
-    w, h = im.size
-    soft = im.filter(ImageFilter.GaussianBlur(w / 260))
-    small = soft.resize((w // 4, h // 4))
-    lum = np.asarray(im.convert('L').filter(ImageFilter.GaussianBlur(w / 40)), float)
-    out = soft.copy()
-    k = w / 1840
-    for _i in range(1500):
-        x, y = rng.uniform(0, w - 1), rng.uniform(0, h - 1)
-        if lum[int(y), int(x)] < 26:
-            continue
-        r = k * (rng.uniform(2, 5) if rng.random() < 0.8 else rng.uniform(5, 15))
-        rw, rh = max(2, round(r)), max(2, round(r * rng.uniform(1.0, 1.7)))
-        sx, sy = rng.uniform(5, 9), rng.uniform(5, 9)
-        a, b = int((x - rw * sx) / 4), int((y - rh * sy) / 4)
-        c, d = int((x + rw * sx) / 4) + 2, int((y + rh * sy) / 4) + 2
-        lens = small.crop((a, b, c, d)).transpose(Image.ROTATE_180).resize((rw * 2, rh * 2), Image.BICUBIC)
-        lens = lens.point(lambda v: min(255, round(v * 1.25 + 3)))
-        m = Image.new('L', (rw * 8, rh * 8))
-        ImageDraw.Draw(m).ellipse((2, 2, rw * 8 - 3, rh * 8 - 3), fill=235)
-        m = m.resize((rw * 2, rh * 2), Image.LANCZOS)
-        rim = ImageChops.subtract(m, m.filter(ImageFilter.GaussianBlur(max(1, rw / 3))))
-        lens = Image.composite(Image.new('RGB', lens.size, (0, 0, 0)), lens, rim)
-        out.paste(lens, (round(x - rw), round(y - rh)), m)
-        if rw > 7 * k and rng.random() < 0.5:                 # (one that has run down, its track behind it)
-            t = Image.new('L', (rw, round(rng.uniform(40, 150) * k)), 90)
-            t = t.filter(ImageFilter.GaussianBlur(max(1, rw / 4)))
-            out.paste(im.crop((round(x), round(y - rh - t.height), round(x) + t.width, round(y - rh))), (round(x - rw / 2), round(y - rh - t.height)), t)
-    return out
-
-
-def grade(src, name):
-    look = {**LOOK[None], **LOOK.get(name, {})}
-    im = Image.open(src).convert('RGB')
-    if im.width != 1840:
-        im = im.resize((1840, 850), Image.LANCZOS)
-    if name == 'rain93':
-        im = drops(im)
-    a = np.asarray(im, np.float32) / 255
-    a = a * look['gain']
-    bright = Image.fromarray((np.clip(a - 0.45, 0, 1) * 255 / 0.55).astype('uint8'))
-    glow = sum(np.asarray(bright.filter(ImageFilter.GaussianBlur(r)), np.float32) / 255 * k for r, k in ((10, 0.4), (36, 0.35), (110, 0.25)))
-    a = 1 - (1 - np.clip(a, 0, 1)) * (1 - np.clip(glow * look['glow'], 0, 1))
-    a = np.clip((a - look['mid']) * look['con'] + look['mid'] - 0.06, 0, 1)
-    y = (a @ np.array([0.30, 0.59, 0.11], np.float32))[..., None]
-    a = y + (a - y) * look['sat']
-    a = a * (np.array(look['lo'], np.float32) * (1 - y) + np.array(look['hi'], np.float32) * y)
-    h, w = a.shape[:2]
-    yy, xx = np.mgrid[0:h, 0:w]
-    d = np.sqrt(((xx / w - 0.5) / 0.72) ** 2 + ((yy / h - 0.5) / 0.72) ** 2)
-    a = a * (1 - look['vig'] * np.clip(d - 0.25, 0, 1) ** 1.6)[..., None]
-    rs = np.random.RandomState(sum(map(ord, name)))
-    n = np.asarray(Image.fromarray((rs.normal(0.5, 0.18, (h, w)).clip(0, 1) * 255).astype('uint8')).filter(ImageFilter.GaussianBlur(0.7)), np.float32) / 255 - 0.5
-    a = a + (n * look['grain'] * 4.2)[..., None] * (0.35 + 0.65 * (1 - np.abs(2 * y - 0.8).clip(0, 1)))
-    a = np.maximum(a, np.array([0.012, 0.013, 0.017], np.float32))
-    return Image.fromarray((np.clip(a, 0, 1) * 255 + 0.5).astype('uint8'))
+PAGE, TILE = (1840, 850), (1280, 591)      # the page's picture; a photo of the app's cards (photos.py)
 
 
 # ---------------------------------------------------------------------- the papers
@@ -306,19 +215,6 @@ def form(kind):
     return save(im, 'form_' + kind)
 
 
-def half_typed(folder):
-    """The sheet in the typewriter, in the middle of its sentence (only in the picture)."""
-    rng = random.Random(21)
-    W, H = 1470, 1050
-    im = sheet(W, H, (232, 222, 198), rng, 15, old=0.3)
-    typed(im, (150, 150), 'RALLY OF WALES 1993', 44, rng, bold=True)
-    typed(im, (150, 260), 'STATEMENT', 44, rng, bold=True)
-    typed(im, (150, 420), 'Dr P. Amory attended. Death was immediate.', 36, rng, step=25)
-    typed(im, (150, 600), 'The undersigned state that', 42, rng, bold=True, step=30)
-    typed(im, (150, 690), 'no board was sh', 42, rng, bold=True, step=30)
-    im.save(os.path.join(folder, 'paper-typed.png'))
-
-
 def papers():
     statement()
     notebook()
@@ -326,52 +222,36 @@ def papers():
     form('no')
 
 
-# ----------------------------------------------------------------------
-def render(assets, work, blender, names, small, jobs):
-    os.makedirs(work, exist_ok=True)
-    half_typed(work)
-    keep = globals()['PICS']
-    globals()['PICS'] = work                       # (the empty form is only on the table; the statement lies there too)
-    try:
-        form('blank')
-        statement()
-    finally:
-        globals()['PICS'] = keep
-    size, samples = ('920', '12') if small else ('1840', '48')
-    todo = [names[i::jobs] for i in range(jobs) if names[i::jobs]]
-    runs = [subprocess.Popen([blender, '-b', '--factory-startup', '-t', str(max(1, (os.cpu_count() or 4) // len(todo))), '-P', os.path.join(HERE, 'scenes.py'), '--',
-                              assets, work, size, samples] + t, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, encoding='utf-8', errors='replace')
-            for t in todo]
-    done = set()
-    for r in runs:
-        out = r.communicate()[0]
-        got = [x.split()[1] for x in out.splitlines() if x.startswith('DONE ')]
-        done |= set(got)
-        if r.returncode or 'Error' in out:
-            print('\n'.join(x for x in out.splitlines() if 'Deprecat' not in x and 'use_nodes' not in x)[-2500:])
-    print('rendered:', ' '.join(sorted(done)), '| missing:', ' '.join(sorted(set(names) - done)) or 'none')
+# ---------------------------------------------------------------------- the places
+def cut(im, size):
+    """The middle of a picture in this shape."""
+    k = max(size[0] / im.width, size[1] / im.height)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    x, y = (im.width - size[0]) // 2, (im.height - size[1]) // 2
+    return im.crop((x, y, x + size[0], y + size[1]))
+
+
+def stills(folder):
+    from acr_daily import cinesets
+    for name in cinesets.SETS:
+        p = os.path.join(folder, name + '.png')
+        if not os.path.exists(p):
+            print(name, 'has no picture')
+            continue
+        im = Image.open(p).convert('RGB')
+        q = os.path.join(PICS, name + '.jpg')
+        cut(im, PAGE).save(q, quality=84, optimize=True, progressive=True)
+        print('%s: %d kB' % (name, os.path.getsize(q) // 1024))
+        if name == 'cover':
+            cut(im, TILE).save(os.path.join(ROOT, 'client', 'acr_daily', 'photos', 'story.jpg'), quality=86, optimize=True)
 
 
 def main():
-    a = [x for x in sys.argv[1:] if not x.startswith('--')]
-    small, jobs = '--small' in sys.argv, next((int(x.split('=')[1]) for x in sys.argv if x.startswith('--jobs=')), 2)
-    if a[:1] == ['papers']:
+    a = sys.argv[1:]
+    if a == ['papers']:
         papers()
-    elif a[:1] == ['render'] and len(a) >= 4:
-        render(a[1], a[2], a[3], list(a[4:] or NAMES), small, jobs)
-    elif a[:1] == ['grade'] and len(a) >= 2:
-        out = a[1] if small else PICS                # (a quick look stays out of the app)
-        os.makedirs(out, exist_ok=True)
-        for n in a[2:] or NAMES:
-            p = os.path.join(a[1], n + '.png')
-            if not os.path.exists(p):
-                print(n, 'not rendered')
-                continue
-            q = os.path.join(out, n + '.jpg')
-            grade(p, n).save(q, quality=QUALITY, optimize=True, progressive=True)
-            print('%s: %d kB' % (n, os.path.getsize(q) // 1024))
-            if n == 'title' and not small:           # (HOME's tile: the same picture, among the app's photos)
-                grade(p, n).resize((1280, 591), Image.LANCZOS).save(os.path.join(ROOT, 'client', 'acr_daily', 'photos', 'story.jpg'), quality=86, optimize=True)
+    elif a[:1] == ['stills'] and len(a) == 2:
+        stills(a[1])
     else:
         raise SystemExit(__doc__)
 

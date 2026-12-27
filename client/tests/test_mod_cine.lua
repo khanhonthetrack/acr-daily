@@ -1,7 +1,8 @@
 -- cine.lua with a made-up game: lua test_mod_cine.lua <cine.lua>
 -- A set is built a few pieces a frame, what isn't loaded yet asked for again; then seen: the level's sun and sky out, the
 -- view on its camera, a cut by the app's word; away again, nothing stays and the level is as it was. Nothing the engine
--- may have cleared away meanwhile is used again.
+-- may have cleared away meanwhile is used again. People come and go, a car of many pieces drives with its lamps, a board has
+-- its word on it and goes with who holds it, snow falls; the set's own sun is left on.
 local actors, views, asked, late = {}, {}, {}, {}
 local age = 0                                            -- (one up each time the engine clears what nobody uses)
 local function obj(t) t.IsValid = t.IsValid or function(s) return not s.dead end return t end
@@ -14,19 +15,26 @@ local function use(o) assert(o.born == age, "used after the engine cleared it aw
 local function comp(a)
     local c = obj({SetMobility = function() end, SetCollisionEnabled = function(_, v) a.coll = v end, SetCastShadow = function() end,
                    SetStaticMesh = function(_, m) a.mesh = use(m).path end, SetSkinnedAssetAndUpdate = function(_, m) a.mesh = use(m).path end,
-                   SetMaterial = function(_, _i, m) a.mat = use(m).path end, GetMaterial = function() return obj({}) end, SetForcedLOD = function() end,
-                   CreateDynamicMaterialInstance = function() return obj({SetVectorParameterValue = function(_, n, v) a.dyed = a.dyed or {} a.dyed[n] = v end}) end,
+                   SetMaterial = function(_, _i, m) a.mat = use(m).path end, GetMaterial = function() return obj({}) end, GetNumMaterials = function() return 2 end, SetForcedLOD = function() end,
+                   CreateDynamicMaterialInstance = function() return obj({SetVectorParameterValue = function(_, n, v) a.dyed = a.dyed or {} a.dyed[n] = v end, SetScalarParameterValue = function() end, SetTextureParameterValue = function(_, _n, x) use(x) end}) end,
                    PlayAnimation = function(_, an) a.anim = use(an).path end, SetPosition = function() end,
                    SetIntensityUnits = function(_, u) a.units = u end, SetIntensity = function(_, i) a.light = i end, SetLightColor = function() end,
                    SetAttenuationRadius = function() end, SetSourceRadius = function() end, SetCastShadows = function() end,
                    SetVolumetricScatteringIntensity = function() end, SetOuterConeAngle = function() end, SetInnerConeAngle = function() end,
+                   K2_SetText = function(_, s) a.text = s end, SetWorldSize = function() end, SetHorizontalAlignment = function() end,
+                   SetVerticalAlignment = function() end, SetTextRenderColor = function() end, AddInstance = function() a.drops = (a.drops or 0) + 1 end,
+                   GetFullName = function() return a.cls .. "Component Menu:PersistentLevel." .. tostring(a) end, IsVisible = function() return a.lit ~= false end,
+                   SetVisibility = function(_, on) a.lit = on end, RecaptureSky = function() a.taken = (a.taken or 0) + 1 end,
                    SetConstraintAspectRatio = function() end, SetFieldOfView = function(_, f) a.fov = f end, PostProcessSettings = {}})
     return c
 end
 local gs = obj({BeginDeferredActorSpawnFromClass = function(_, _w, cls, t)
         local a = {cls = use(cls).path, at = t.Translation}
         local c = comp(a)
-        for _, n in ipairs({"RootComponent", "StaticMeshComponent", "SkeletalMeshComponent", "LightComponent", "CameraComponent"}) do a[n] = c end
+        for _, n in ipairs({"RootComponent", "StaticMeshComponent", "SkeletalMeshComponent", "LightComponent", "CameraComponent", "TextRender"}) do a[n] = c end
+        a.SetActorHiddenInGame = function(_, on) a.hidden = on end
+        a.K2_AttachToActor = function(_, to) a.on = to end
+        a.AddComponentByClass = function() return c end
         a.SetActorEnableCollision = function(_, on) a.solid = on end
         a.K2_DestroyActor = function() a.dead = true end
         a.K2_SetActorLocation = function(_, l) a.at = l end
@@ -48,13 +56,19 @@ function StaticFindObject(path)
 end
 function LoadAsset() end
 function FName(n) return n end
+function FText(s) return s end
 local sun = obj({on = true, GetFullName = function() return "DirectionalLightComponent /Game/Levels/Menu.Menu:PersistentLevel.Sky.Sun" end})
 local moon = obj({on = false, GetFullName = function() return "DirectionalLightComponent /Game/Levels/Menu.Menu:PersistentLevel.Sky.Moon" end})
 for _, l in ipairs({sun, moon}) do
     l.IsVisible = function(s) return s.on end
     l.SetVisibility = function(s, on) s.on = on end
 end
-function FindAllOf(k) return k == "DirectionalLightComponent" and {sun, moon} or nil end
+function FindAllOf(k)
+    if k ~= "DirectionalLightComponent" then return nil end
+    local all = {sun, moon}
+    for _, a in ipairs(actors) do if not a.dead and a.cls:find("DirectionalLight") then all[#all + 1] = a.LightComponent end end
+    return all
+end
 local real = print
 print = function() end
 local M = dofile(arg[1])
@@ -114,6 +128,41 @@ run(bad, 200)
 assert(M.state() == "failed c" and alive() == 0 and sun.on and pc.view == menu_cam, "given up: " .. M.state())
 run(nil, 2)
 assert(M.state() == "off")
+-- everything a scene can have
+local function rich(n, cue)
+    local p = {id = "signe", hair = "CFCBC2", wear = {"People/SK_Coat", "People/SK_Marshal_Hair_1"}, anim = "Anim/Stand", x = 0, y = 0, z = 0, yaw = 0, gone = not cue or nil,
+               go = cue and {n = 1, x = 3, y = 0, s = 1, yaw = 90, ["then"] = "Anim/Talk"} or nil}
+    if cue then p.anim = "Anim/Walk" end
+    return d("rich", n, {people = {p}, falls = {k = "snow", n = 40, x = 0, y = 0, r = 5},
+        cars = {{id = "car", x = 2, y = 0, z = 0, yaw = 90, pieces = {{m = "Cars/SK_Body"}, {m = "Cars/SM_Wheel", x = 1, y = 0, z = 0}},
+                 lamps = {{k = "spot", x = 2, y = 1, z = 0.7, yaw = 180, pitch = 0, cd = 50}}, go = cue and {n = 1, fx = 0, fy = 0, x = 10, y = 0, s = 1} or nil, gone = cue == "off" or nil}},
+        parts = {{m = "block", x = 0, y = 0.5, z = 1.3, s = {.02, .6, .4}, col = "B00E12", with = "signe"}, {m = "text", text = "SOS", x = 0, y = 0.52, z = 1.3, with = "signe"}},
+        lamps = {{k = "sun", pitch = -40, yaw = 0, cd = 60}, {k = "sky", cd = 1}}})
+end
+run(rich(7), 60)
+assert(M.ready(), "stands: " .. M.state())
+local by = {}
+for _, a in ipairs(actors) do if not a.dead then by[a.mesh or a.text or a.cls:match("([^.]+)$")] = a end end
+local coat, body, wheel, word = by["/Game/People/SK_Coat.SK_Coat"], by["/Game/Cars/SK_Body.SK_Body"], by["/Game/Cars/SM_Wheel.SM_Wheel"], by.SOS
+assert(coat.hidden and word.hidden and by["/Engine/BasicShapes/Cube.Cube"].hidden, "not there yet, nor the board she holds")
+assert(by.DirectionalLight.lit ~= false and not sun.on, "the set's own sun is left on, the level's is out")
+assert(by.SkyLight.taken == 2, "the sky's light taken once all of it stands, and once more: " .. tostring(by.SkyLight.taken))
+assert(wheel.on == body and math.abs(wheel.at.Y - 300) < 0.01 and math.abs(wheel.at.X - 300) < 0.01, "a wheel where the car's turn puts it, and carried by it")
+local hair = by["/Game/People/SK_Marshal_Hair_1.SK_Marshal_Hair_1"]
+assert(hair.dyed["Root Color"] and hair.dyed["End Color"] and not coat.dyed, "the hair gone grey, the coat not")
+local drops = 0
+for _, a in ipairs(actors) do if not a.dead then drops = drops + (a.drops or 0) end end
+assert(drops == 40, "forty flakes: " .. drops)
+run(rich(7, "on"), 10)
+assert(not coat.hidden and not word.hidden and coat.anim == "/Game/Anim/Walk.Walk", "she comes, walking")
+local lamp = by.SpotLight
+run(rich(7, "on"), 80)
+assert(math.abs(coat.at.X - 400) < 0.01 and coat.anim == "/Game/Anim/Talk.Talk" and coat.rot.Yaw == 90, "there, turned, talking")
+assert(math.abs(body.at.X - 1100) < 0.01 and math.abs(lamp.at.X - 1100) < 0.01 and math.abs(lamp.at.Y - 300) < 0.01, "the car driven past, its lamps with it")
+run(rich(7, "off"), 2)
+assert(body.hidden and wheel.hidden and lamp.hidden, "the car gone, its lamps too")
+run(nil, 2)
+assert(alive() == 0 and sun.on, "all of it away again")
 -- the level gone with it (a stage loading): nothing of the old one is touched
 run(d("a", 6))
 local n = #views

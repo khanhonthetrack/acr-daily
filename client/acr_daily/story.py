@@ -124,7 +124,9 @@ class Scene:
                 self._show(b)
             elif b['do'] == 'pic':
                 self.pic = b['name']
-                self.film.to(b.get('set'))
+                self.film.to(b['name'])
+            elif b['do'] == 'cue':
+                self.film.cue(b['name'])
 
     def answer(self, value):
         a = self.ask
@@ -161,9 +163,13 @@ class Scene:
         elif do == 'pic':
             self.n += 1
             self.pic, self.big, self.card, self.line = b['name'], None, None, None
-            self.film.to(b.get('set'))
+            self.film.to(b['name'])
             if b['name'] not in ('black', 'wreck'):
                 self.count = None
+        elif do == 'cue':
+            self.film.cue(b['name'])
+        elif do == 'cut':
+            self.film.cut(b['name'])
         elif do == 'title':
             self.n += 1
             self.big, self.line, self.card, self.count = (b['big'], b['small']), None, None, None

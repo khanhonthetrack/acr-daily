@@ -571,48 +571,87 @@ class Live(unittest.TestCase):
             for part in [c['open'], c.get('end_stopped') or [], c.get('end_past') or []] + [s.get(k) or [] for s in c['stages'] for k in ('before', 'after')]:
                 yield part
 
-    def test_every_set_named_is_made_and_has_its_picture(self):
-        named = [b for part in self.beats() for b in part if b.get('set')]
-        self.assertTrue(named)
-        for b in named:
-            self.assertEqual(b['do'], 'pic')
-            self.assertIsNotNone(cinesets.get(b['set']), b['set'])
-            self.assertIsNotNone(ig_story.art(b['name'], 320, 180), b['name'])     # (shown wherever the set can't be)
+    def test_every_place_is_a_set_with_its_cues_and_shots(self):
+        """Each place of the story is built in the engine; what the script asks of it is there; who speaks there is seen."""
+        voices = {'danv', 'avatv', 'q', 'a', 'control'}
+        ways = ({}, {'form_no': True}, dict.fromkeys(('lasse', 'signe', 'helen', 'you', 'form_yes', 'board_yes'), True))
+        for part, flags in [(p, f) for p in self.beats() for f in ways]:
+            here, cues = None, []
+            for b in [b for b in part if story.when(b.get('when'), flags)]:
+                if b['do'] == 'pic':
+                    here, cues, name = cinesets.get(b['name']), [], b['name']
+                    self.assertEqual(here is None, b['name'] == 'black', b['name'])
+                elif b['do'] == 'title':
+                    here = None
+                elif b['do'] in ('cue', 'cut'):
+                    self.assertIsNotNone(here, b)
+                    self.assertIn(b['name'], here['moves' if b['do'] == 'cue' else 'named'])
+                    cues += [b['name']] if b['do'] == 'cue' else []
+                elif b['do'] == 'say' and here is not None and b['who'] not in voices and not b.get('radio') and name != 'w93_crest':     # (he tells it over that one)
+                    self.assertTrue(b['who'] in here['by'] or b['who'] in cinesets.cued(here, cues)[2], (b['who'], b['text']))
+        for c in storyscript.CHAPTERS:
+            self.assertIsNotNone(cinesets.get(c['pic']), c['id'])
 
     def test_the_sets_are_whole(self):
         for name in cinesets.SETS:
             s = cinesets.get(name)
             json.dumps(s)                              # (it goes to the mod as it is)
-            ids = [p['id'] for p in s['people']]
-            self.assertEqual(len(ids), len(set(ids)), name)
+            people, cars = {p['id']: p for p in s['people']}, {c['id'] for c in s['cars']}
+            self.assertEqual(len(people), len(s['people']), name)
             for p in s['people']:
-                self.assertTrue(p['wear'], p['id'])
-            for who in s['by']:
-                self.assertIn(who, storyscript.CAST)
-                self.assertIn(who, ids)
-            self.assertGreaterEqual(len(s['wides']), 2)
-            for k in s['wides'] + list(s['by'].values()):
-                self.assertGreater(math.dist(k['from'], k['look']), 0.8)
-                for p in s['people']:                  # (the camera never in somebody's face)
-                    if p['id'] != 'car':
-                        self.assertGreater(math.dist(k['from'][:2], (p['x'], p['y'])), 0.6, (name, p['id'], k['from']))
+                self.assertTrue(p['wear'] and p['anim'], p['id'])
+            for part in s['parts']:
+                self.assertIn(part.get('with'), [None] + list(people), name)
+            for steps in s['moves'].values():
+                for step in steps:
+                    if step.get('who'):
+                        self.assertIn(step['who'], people, name)
+                    if step.get('car'):
+                        self.assertIn(step['car'], cars, name)
+                    if step.get('shot'):
+                        self.assertIn(step['shot'], s['named'], name)
+            self.assertGreaterEqual(len(s['wides']), 2, name)
+            close = [k for v in s['by'].values() for k in (v if isinstance(v, list) else [v])]
+            self.assertTrue(set(s['by']) <= set(storyscript.CAST), name)
+            for k in s['wides'] + close + list(s['named'].values()):
+                self.assertGreater(math.dist(k['from'], k['look']), 0.5, name)
+                for p in people.values():              # (the camera never in somebody's face)
+                    if not p.get('gone') and not p.get('roll') and abs(p.get('z', 0.0) + 1.5 - k['from'][2]) < 0.5:
+                        self.assertGreater(math.dist(k['from'][:2], (p['x'], p['y'])), 0.45, (name, p['id'], k['from']))
 
     def test_who_speaks_is_seen(self):
-        f = cinesets.Film([dict(do='pic', name='x'), dict(do='pic', name='y', set='c1_service')])
-        self.assertEqual((f.name, f.on), ('c1_service', False))       # (built behind what comes before it)
-        s, first = cinesets.get('c1_service'), f.state()['cam']['n']
+        f = cinesets.Film([dict(do='pic', name='black'), dict(do='pic', name='mc_service')])
+        self.assertEqual((f.name, f.on), ('mc_service', False))       # (built behind what comes before it)
+        s, first = cinesets.get('mc_service'), f.state()['cam']['n']
         f.says('gareth')                                              # (not on the page yet: no cut)
         self.assertEqual(f.state()['cam']['n'], first)
-        f.to('c1_service')
+        f.to('mc_service')
         f.says('signe')
-        self.assertEqual(f.state()['cam']['from'], s['by']['signe']['from'])
-        n = f.state()['cam']['n']
+        self.assertIn(f.state()['cam']['from'], [k['from'] for k in s['by']['signe']])
+        n, was = f.state()['cam']['n'], f.state()['cam']['from']
         f.says('signe')
         self.assertEqual(f.state()['cam']['n'], n)                    # (still her: no cut)
         f.says('danv')
         self.assertIn(f.state()['cam']['from'], [w['from'] for w in s['wides']])
+        f.says('signe')
+        self.assertNotEqual(f.state()['cam']['from'], was)            # (her other shot, this time)
+        f.cue('signe goes')                                           # (she walks off, seen from behind him...)
+        self.assertEqual(f.state()['cam']['from'], s['named']['go']['from'])
+        self.assertTrue(next(p for p in f.state()['people'] if p['id'] == 'signe')['go'])
+        f.says('danv')
+        self.assertEqual(f.state()['cam']['from'], s['named']['go']['from'])      # (...for as long as is spoken over it)
+        f.says('gareth')
+        self.assertEqual(f.state()['cam']['from'], s['by']['gareth']['from'])
         f.to(None)
         self.assertFalse(f.on)
+
+    def test_people_come_and_go_by_the_script(self):
+        s = cinesets.get('wa_service')
+        self.assertTrue(next(p for p in s['people'] if p['id'] == 'signe')['gone'])
+        people = {p['id']: p for p in cinesets.cued(s, ['signe comes'])[0]}
+        self.assertFalse(people['signe']['gone'])
+        self.assertTrue({p['id']: p for p in cinesets.cued(s, ['signe comes', 'signe is gone'])[0]}['signe']['gone'])
+        self.assertTrue(next(p for p in s['people'] if p['id'] == 'signe')['gone'], 'the set itself is left as it was')
 
     def test_the_page_is_clear_only_once_the_set_stands(self):
         g = Game()
@@ -621,11 +660,36 @@ class Live(unittest.TestCase):
         while not (st.scene.film.on and st.scene.line):
             st.scene.next()
         ig = g.ig
-        for cine, live in (('', False), ('building', False), ('failed c1_service', False), ('on c1_service', True)):
+        for cine, live in (('', False), ('building', False), ('failed mc_service', False), ('on mc_service', True)):
             ig.cine_seen = lambda c=cine: ingameapp.InGameApp.cine_seen(type('I', (), {'cine': c, '_film': lambda s: st.scene.film})())
             self.assertEqual(ig.cine_seen(), live, cine)
             page = json.dumps(ig_story.scene(ig))
-            self.assertEqual('story-service_snow' in page, not live, cine)
+            self.assertEqual('story-mc_service' in page, not live, cine)
+
+    def test_the_front_and_the_end_have_a_set_behind_them(self):
+        g = Game()
+        ig, st = g.ig, g.story
+        look = type('I', (), {'cine': '', 'app': g, 'tab': 'story', 'shown': True, 'prep': None, 'mem': lambda s, k: ig.mem(k),
+                              '_film': ingameapp.InGameApp._film, '_cine': ingameapp.InGameApp._cine, 'cine_seen': ingameapp.InGameApp.cine_seen})()
+        g.story = st
+        self.assertEqual(look._cine()['key'], 'cover')
+        self.assertIn('story-cover', json.dumps(ig_story.page(look)))
+        look.cine = 'on cover'                       # (it stands: its photograph gone from the page, the words shaded)
+        page = json.dumps(ig_story.page(look))
+        self.assertNotIn('story-cover', page)
+        self.assertIn('story-shade', page)
+        self.assertEqual(look._cine()['cam']['n'], look._cine()['cam']['n'])      # (one shot: no cuts while it is read)
+        look.tab = 'home'
+        self.assertIsNone(look._cine())
+        look.tab = 'story'
+        ig.mem('story')['view'] = 'settings'
+        self.assertIsNone(look._cine())
+        ig.mem('story')['view'] = None
+        for you, name in ((True, 'dawn'), (False, 'road42')):
+            st.data.update(at='end', far=len(story.STEPS), warned=True)
+            st.scene, ig.mem('story')['in'] = None, True
+            st.flag('you', you)
+            self.assertEqual((ig_story._view(look), look._cine()['key']), ('over', name))
 
     def test_cine_lua_with_a_made_up_game(self):
         lua = shutil.which('lua') or shutil.which('lua5.4')

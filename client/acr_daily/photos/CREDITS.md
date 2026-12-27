@@ -4,7 +4,7 @@ The photos behind the app's cards (photos.py). Each is from Wikimedia Commons un
 a render of ours); resized to 1280 px wide, otherwise unchanged (the app darkens and crops them as it shows them).
 community.jpg is CC BY-SA: this resized copy of it is shared under the same licence.
 
-- `story.jpg` (the STORY tile): the board on the crest, rendered in Blender by ACR DAILY (tools/story/scenes.py), CC BY 4.0 (https://creativecommons.org/licenses/by/4.0)
+- `story.jpg` (the STORY tile): the board on the crest, an in-game screenshot of the story mode's own set (client/acr_daily/cinesets.py)
 - `alsace.jpg`: [Loeb Alsace 2012 spéciale.jpg](https://commons.wikimedia.org/wiki/File:Loeb_Alsace_2012_sp%C3%A9ciale.jpg), by Pierre-Arnaud KOPP, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)
 - `community.jpg`: [Parking Cerrado Exponor Rally de Portugal 2016.jpg](https://commons.wikimedia.org/wiki/File:Parking_Cerrado_Exponor_Rally_de_Portugal_2016.jpg), by Lucas M.Farrapeira, CC BY-SA (the version on the file page); resized, this copy under the same licence
 - `cups.jpg`: [Pontus Tidemand at Basse Correo Stage (25), Rallye Monte-Carlo 2019.jpg](https://commons.wikimedia.org/wiki/File:Pontus_Tidemand_at_Basse_Correo_Stage_(25),_Rallye_Monte-Carlo_2019.jpg), by Iain Cameron from Ellon, Scotland, CC BY 2.0 (https://creativecommons.org/licenses/by/2.0)

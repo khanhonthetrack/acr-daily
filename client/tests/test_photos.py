@@ -51,7 +51,7 @@ PARTS += ('practice-l',)                # (PRACTICE's tile: a driving school's P
 PARTS += ('remix',)                     # (CAREER's, when a page has none of its own: ig_careerpages.py)
 # (CAREER's art, drawn for ACR DAILY: tools/career_art/render-tiles.cjs, 13 Dec 2026)
 PARTS += ('career-ladder', 'career-pro', 'career-licence', 'career-banner')
-PARTS += ('story',)                     # (STORY's tile: tools/story/scenes.py, 27 Dec 2026)
+PARTS += ('story',)                     # (STORY's tile: its cover set, shot in the game, 27 Dec 2026)
 RALLIES = ('Monte Carlo', 'Greece', 'Alsace', 'Wales', 'Livigno')
 FREE = ('CC0 1.0', 'CC BY 2.0', 'CC BY 3.0', 'CC BY 4.0', 'Public domain')
 SHARE_ALIKE = {'community': 'CC BY-SA',   # (the photos under share-alike: COMMUNITY's and REPLAY's (26 Nov 2026, cropped,
@@ -76,6 +76,9 @@ class Photos(unittest.TestCase):
             if key in SCREENSHOTS:
                 self.assertEqual(p['licence'], 'In-game screenshot', key)
                 self.assertTrue('Oxmod' in p['author'] and p['url'] == 'https://www.patreon.com/cw/oxmod', key)
+                continue
+            if key == 'story':                   # (the story's own set in the game)
+                self.assertEqual(p['licence'], 'In-game screenshot', key)
                 continue
             if key in OVERTAKE_SHOTS:
                 self.assertEqual(p['licence'], 'In-game screenshot', key)
