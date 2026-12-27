@@ -10,14 +10,16 @@ import worker from '../src/index.js';
 import { filePath, HOST, hostCleanup } from '../src/modhost.js';
 import { clearMods, MODS_APP } from '../src/modset.js';
 import { modSendPage } from '../src/modsendpage.js';
+import { oddJs, oddOne } from '../src/zipcheck.js';
 import { CARS } from '../src/cars.js';
 import { fakeD1, sid } from './faked1.mjs';
 import { fakeR2 } from './faker2.mjs';
+import { zip, zipOf } from './zips.mjs';
 
 HOST.part = 1000;                                          // (parts of 48 MB: not in a test)
 const DAY = 86400000, SHA = (s) => createHash('sha256').update(s).digest('hex'), ADMIN = 'k'.repeat(40), EMAIL_ID = '10000000000000007';
 const JPG = 'data:image/jpeg;base64,' + Buffer.concat([Buffer.from([0xff, 0xd8, 0xff, 0xe0]), Buffer.alloc(3000, 7)]).toString('base64');
-const BYTES = Buffer.from(Array.from({ length: 2500 }, (_, i) => (i * 7) & 255)), fileOf = (b, name = 'Hill Road.zip') => ({ name, size: b.length, sha256: SHA(b) });
+const BYTES = zipOf(2500, 7), fileOf = (b, name = 'Hill Road.zip') => ({ name, size: b.length, sha256: SHA(b) });
 const FORM = { kind: 'track', title: 'Hill Road', author: 'Ana', version: '1.0', location: 'Scotland', surface: 'Gravel', description: '', link: '', rights: true, shot: JPG,
   stages: [{ stageId: 'HillRoadFullForward', name: 'Hill Road' }], file: fileOf(BYTES) };
 
@@ -138,7 +140,7 @@ test('what is refused before anything is uploaded', async () => {
 });
 
 test('a new version, a link in its place and back; what no mod has any more goes', async () => {
-  const f = setup(), { env, db, MODS, call, upload, drive, publish } = f, two = Buffer.alloc(1200, 5), a = await upload(BYTES);
+  const f = setup(), { env, db, MODS, call, upload, drive, publish } = f, two = zipOf(1200, 5), a = await upload(BYTES);
   const id = (await call('/api/mods', { me: 1, body: { ...FORM, upload: a } })).data.id;
   await drive(id, SHA(BYTES)); await publish(id);
   // its words changed: the same file, not sent again
@@ -161,7 +163,7 @@ test('a new version, a link in its place and back; what no mod has any more goes
   assert.deepEqual([MODS.objects.size, db.prepare('SELECT upload, link FROM mods WHERE id = ?').get(id).upload], [0, null]);
   // never sent with a form, and one cut off
   const other = { title: 'Other', stages: [{ stageId: 'OtherFullForward', name: 'Other' }] };
-  await upload(Buffer.alloc(1100, 9), { form: other }); await call('/api/mods/upload', { me: 1, body: { ...FORM, ...other, file: fileOf(Buffer.alloc(900, 9)) } });
+  await upload(zipOf(1100, 9), { form: other }); await call('/api/mods/upload', { me: 1, body: { ...FORM, ...other, file: fileOf(Buffer.alloc(900, 9)) } });
   assert.equal(await hostCleanup(env, Date.now() + 3 * DAY), 2);
   assert.deepEqual([MODS.objects.size, MODS.ups.size, db.prepare('SELECT COUNT(*) AS n FROM mod_uploads').get().n], [0, 0, 0]);
 });
@@ -243,4 +245,47 @@ test('put together, but the database never heard: the next try finds it whole', 
   env.DB.batch = batch;
   assert.equal((await call(`/api/mods/upload/${id}/done`, { me: 1, body: {} })).data.done, true);
   assert.deepEqual(MODS.objects.get('mods/' + id), BYTES);
+});
+
+test('no programs in a file kept here: looked at once it is all in, by its list', async () => {
+  const { db, MODS, call } = setup();
+  let n = 0;
+  const send = async (files, { name = 'Hill Road.zip', raw = null } = {}) => {
+    const b = raw || zip([...files, ['pad.txt', 'x'.repeat(++n)]], { store: true }), u = await call('/api/mods/upload', { me: 1, body: { ...FORM, title: 'Hill Road ' + n, file: fileOf(b, name) } });
+    if (u.status !== 200) return u;
+    for (let i = 1; i <= u.data.parts; i++) await call(`/api/mods/upload/${u.data.id}/${i}`, { me: 1, method: 'PUT', raw: b.subarray((i - 1) * 1000, i * 1000) });
+    return call(`/api/mods/upload/${u.data.id}/done`, { me: 1, body: {} });
+  };
+  const pak = ['Mod/HillRoad_P.pak', 'p'], fine = await send([pak, ['Mod/', ''], ['Mod/HillRoad_P.ucas', 'c'], ['Mod/HillRoad_P.utoc', 't'], ['README', 'hi'], ['shots/One.JPG', 'j'], ['__MACOSX/._HillRoad_P.pak', 'm'], ['.DS_Store', 'd']]);
+  assert.equal(fine.data.done, true, JSON.stringify(fine.data));
+  const kept = MODS.objects.size;
+  for (const bad of ['Install.exe', 'Mod/plugin.DLL', 'run.bat', 'Read me.lnk', 'page.html', 'more.zip', 'manual.pdf', 'HillRoad.pak.exe', 'noending', 'desktop.ini', 'a.exe:b.txt', '../up.txt', 'C:/x.txt', 'x.txt. ', 'gpj\u202etxt.txt']) {
+    const x = await send([pak, [bad, 'MZ']]);
+    assert.deepEqual([x.status, / can't be in it: only mod files, pictures and plain text/.test(x.data.error)], [422, true], bad + ': ' + JSON.stringify(x.data));
+  }
+  assert.match((await send([pak, ['Mod/plugin.dll', 'MZ']])).data.error, /^Mod\/plugin\.dll can't/, 'which one is said');
+  assert.match((await send([['readme.txt', 'hi']])).data.error, /nothing for the game/);
+  // a stage bundle has formats of its own, but no programs
+  assert.equal((await send([['stage/stage.json', '{}'], ['stage/tex/a.dds', 'd'], ['stage/mesh.glb', 'g']], { name: 'Hill.tcacr' })).data.done, true);
+  assert.equal((await send([['stage/stage.json', '{}'], ['stage/a.ps1', 'x']], { name: 'Hill.tcacr' })).status, 422);
+  assert.match((await send([['a.dds', 'd']], { name: 'Hill.tcacr' })).data.error, /nothing for the game/);
+  // a list that isn't all there is, a program in front of the zip, a password, no zip at all
+  const good = zip([pak, ['x.txt', 'x'.repeat(900)]], { store: true }), end = good.length - 22, less = Buffer.from(good), lock = Buffer.from(good), cd = good.readUInt32LE(end + 16);
+  less.writeUInt16LE(1, end + 10); lock.writeUInt16LE(1, cd + 8);
+  for (const [raw, says] of [[less, /can't look inside/], [Buffer.concat([Buffer.from('MZ'), good]), /can't look inside/], [Buffer.concat([good, Buffer.from('more')]), /can't look inside/], [lock, /has a password/], [Buffer.alloc(1300, 1), /can't look inside/]]) {
+    const x = await send([], { raw });
+    assert.deepEqual([x.status, says.test(x.data.error)], [422, true], JSON.stringify(x.data));
+  }
+  // not kept: neither the file nor its row; and one that can't be looked into isn't even begun
+  assert.deepEqual([MODS.objects.size, MODS.ups.size, db.prepare('SELECT COUNT(*) AS n FROM mod_uploads').get().n], [kept + 1, 0, kept + 1]);
+  for (const name of ['Hill.7z', 'Hill.rar']) assert.equal((await send([pak], { name })).status, 415, name);
+});
+
+test('the page goes by the same rules, before anything goes up', async () => {
+  const page = new Function(oddJs() + ';return oddOne')(), names = ['a.pak', 'A/B.TXT', 'LICENSE', 'x.exe', 'dir/', 'a/x.dds', 'x.txt ', 'q.pdf', 'stage/m.glb', 'Thumbs.db', 'x.pak.scr', 'a:b.txt'];
+  for (const n of names) for (const bundle of [false, true]) assert.equal(page([n], bundle), oddOne([n], bundle), n);
+  assert.deepEqual(names.filter((n) => oddOne([n], false)), ['x.exe', 'a/x.dds', 'x.txt ', 'q.pdf', 'stage/m.glb', 'x.pak.scr', 'a:b.txt']);
+  const html = modSendPage({ MODS: {} });
+  assert.ok(html.includes('function oddOne('));
+  for (const [, js] of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) assert.doesNotThrow(() => new Function(js));
 });

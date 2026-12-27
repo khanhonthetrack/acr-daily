@@ -54,7 +54,11 @@ The form asks (26 Dec 2026): **Upload it here** or **Use my own link**. `server/
   `MODS_MAX_GB` in `wrangler.toml` changes the last one). 200 GB is about 3 dollars a month on R2.
 - **Uploading**: in parts of 48 MB, one after the other. A part that fails is sent again; after a closed page, sending the same file again goes on where it was,
   within two days. The form is checked before the first byte goes up.
-- **Is it the right file?** The site doesn't read it. Its checksum is the one the sender's browser read, the app installs a download only if it has that checksum, and the
+- **No programs in it** (27 Dec 2026; R2 scans nothing for viruses). A `.zip` can hold the mod's files, pictures and plain text, and nothing else; a `.tcacr`, whose
+  format has files of its own, nothing Windows would run or open as a page. The form says so before the upload, and the site looks at the zip's list again once it
+  is all in: a file with anything else is deleted. A `.7z` or `.rar` can't be looked into, so it's a link only. The rules: `server/src/zipcheck.js`. It isn't a virus
+  scanner, and a mod at its author's own link isn't looked at.
+- **Is it the right file?** The site reads nothing else of it. Its checksum is the one the sender's browser read, the app installs a download only if it has that checksum, and the
   sender installs it from here to drive it before anyone else can.
 - **Who gets it**: anyone, while the mod is up. Before that only its sender and the admin know its address. A mod taken off isn't given out from that moment.
 - **When a file goes**: with its mod; a day after a new version took its place or its author moved to a link; after 30 days of a mod nobody can get (turned down,
@@ -209,6 +213,7 @@ driver's five doesn't come before twenty fours and fives. The votes setups had b
 | `server/src/modset.js` | The published mods as the rest of the server looks them up (which mod a stage or a car is of) |
 | `server/src/modspage.js`, `modsendpage.js`, `modcard.js` | The `/mods` page; sharing one step by step (`/mods/new`, and `?edit=12`); the card both show |
 | `server/src/modfile.js`, `modmap.js` | Reading a file in the browser; putting a stage on the map |
+| `server/src/zipcheck.js` | What a file kept here may hold |
 | `server/src/modhost.js`, `server/migrations/0115_mod_uploads.sql`, `server/test/modhost.test.mjs` | The files kept here, and "this is my work" |
 | `server/src/ratings.js`, `client/acr_daily/stars.py`, `server/migrations/0116_ratings.sql`, `server/test/ratings.test.mjs` | Stars, on everything (below) |
 | `server/src/modprints.js`, `client/acr_daily/modprint.py`, `server/migrations/0114_mod_files.sql` | Which files a time was driven with |

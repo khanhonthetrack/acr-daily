@@ -9,7 +9,8 @@
 // Up: a file is 0.1 to 6 GB and a request to a Worker 100 MB at most, so the browser sends it in parts (HOST.part), each one straight on to R2.
 // A part that fails is sent again; an upload that was cut off goes on where it stopped when the same file is sent again (within HOST.openMs). The
 // site doesn't read the file (hours of its CPU): its SHA-256 is the sender's browser's, and the app takes a download only if it is that. The
-// sender installs it from here to drive it, before anyone else can: an upload that went wrong never gets further than them.
+// sender installs it from here to drive it, before anyone else can: an upload that went wrong never gets further than them. What it reads is
+// the zip's list, once it is all in: no programs in a file kept here (src/zipcheck.js).
 //
 // Down: /api/mods/file/<its id>/<name>, whole or from a byte on (the app goes on with a download that was cut off). The id is random and only
 // said once the mod is up, so before that the file is its sender's and the admin's alone; one taken off isn't given out any more, at once.
@@ -28,6 +29,7 @@
 import { isSteamId } from './accounts.js';
 import { text } from './leagues.js';
 import { para } from './reports.js';
+import { lookable, refusedInside } from './zipcheck.js';
 
 const MB = 1 << 20, DAY = 86400000;
 export const HOST = {
@@ -63,6 +65,7 @@ const TAKEN = "SELECT COALESCE(SUM(size), 0) FROM mod_uploads WHERE status IN ('
 export async function startUpload(env, me, file, now, { json, err }) {
   if (!hosting(env)) return err('uploads are off right now: use your own link', 409);
   if (!isSteamId(me.steam_id)) return err('uploading needs a Steam account: link yours on your driver page, or use your own link', 403);
+  if (!lookable(file.name)) return err("only a .zip or a .tcacr can be uploaded here: we can't look inside the others. Make it a .zip, or use your own link", 415);
   if (file.size > HOST.fileMax) return err(`uploads go up to ${gb(HOST.fileMax)}: use your own link for this one`, 413);
   const out = async (u) => ({ id: u.id, part: HOST.part, parts: Math.ceil(u.size / HOST.part),
     have: (await env.DB.prepare('SELECT part FROM mod_upload_parts WHERE upload = ? ORDER BY part').bind(u.id).all()).results.map((x) => x.part) });
@@ -130,6 +133,11 @@ export async function uploadStep(req, env, me, id, step, now, { json, err }) {
   if (whole.size !== u.size) {
     await drop(env, { ...u, status: 'done' }, now, false);
     return err('part of the file got lost on the way: send it again', 409);
+  }
+  const no = await refusedInside(env.MODS, keyOf(id), u.name, u.size);
+  if (no) {
+    await drop(env, { ...u, status: 'done' }, now, false);
+    return err(no.error, 422);
   }
   await env.DB.batch([env.DB.prepare("UPDATE mod_uploads SET status = 'done', r2 = NULL, updated = ? WHERE id = ?").bind(now, id),
     env.DB.prepare('DELETE FROM mod_upload_parts WHERE upload = ?').bind(id)]);

@@ -5169,4 +5169,11 @@ export default {
   "A clear view of the results in ranked rallies": "Risultati ben visibili nei rally classificati",
   "Ranked and World Rally Series: our big BREAK board no longer covers NEXT STAGE and the times on the game's results screen.": "Rally classificati e World Rally Series: il nostro grande pannello della pausa non copre più NEXT STAGE e i tempi nella schermata dei risultati del gioco.",
   "On the results screen, the countdown to your next stage is now on a small board in the bottom right corner.": "Nella schermata dei risultati, il conto alla rovescia per la tua prossima prova è ora in un piccolo pannello in basso a destra.",
+  "We can't look inside a .7z or .rar, so it can't be uploaded here. Make it a .zip, or use your own link.": "Non possiamo guardare dentro un .7z o un .rar, quindi non si può caricare qui. Fanne uno .zip, o usa il tuo link.",
+  "There's a file in it that can't be uploaded here: {0}. Only mod files, pictures and plain text can. Take it out, or use your own link.": "Contiene un file che non si può caricare qui: {0}. Sono ammessi solo file della mod, immagini e testo semplice. Toglilo, o usa il tuo link.",
+  "only a .zip or a .tcacr can be uploaded here: we can't look inside the others. Make it a .zip, or use your own link": "qui si può caricare solo uno .zip o un .tcacr: non possiamo guardare dentro gli altri. Fanne uno .zip, o usa il tuo link",
+  "we can't look inside that zip: make it again and send it once more": "non riusciamo a guardare dentro quello .zip: ricrealo e invialo di nuovo",
+  "that zip has a password: make one without": "quello .zip ha una password: creane uno senza",
+  "{0} can't be in it: only mod files, pictures and plain text can be uploaded here. Take it out, or use your own link": "{0} non può starci: qui si possono caricare solo file della mod, immagini e testo semplice. Toglilo, o usa il tuo link",
+  "there's nothing for the game in that file": "in quel file non c'è niente per il gioco",
 };

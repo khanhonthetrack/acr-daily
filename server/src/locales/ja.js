@@ -5133,4 +5133,11 @@ export default {
   "A clear view of the results in ranked rallies": "ランクラリーのリザルトが見やすくなりました",
   "Ranked and World Rally Series: our big BREAK board no longer covers NEXT STAGE and the times on the game's results screen.": "ランクラリーとWorld Rally Series：ゲームのリザルト画面で、大きな休憩ボードがNEXT STAGEやタイムを隠さなくなりました。",
   "On the results screen, the countdown to your next stage is now on a small board in the bottom right corner.": "リザルト画面では、次のステージまでのカウントダウンが右下の小さなボードに表示されます。",
+  "We can't look inside a .7z or .rar, so it can't be uploaded here. Make it a .zip, or use your own link.": ".7zと.rarは中身を確認できないため、ここにはアップロードできません。.zipにするか、自分のリンクを使ってください。",
+  "There's a file in it that can't be uploaded here: {0}. Only mod files, pictures and plain text can. Take it out, or use your own link.": "ここにアップロードできないファイルが入っています：{0}。入れられるのはMODのファイル、画像、テキストだけです。取り除くか、自分のリンクを使ってください。",
+  "only a .zip or a .tcacr can be uploaded here: we can't look inside the others. Make it a .zip, or use your own link": "ここにアップロードできるのは.zipか.tcacrだけです。ほかの形式は中身を確認できません。.zipにするか、自分のリンクを使ってください",
+  "we can't look inside that zip: make it again and send it once more": "その.zipの中身を確認できません。作り直して、もう一度送ってください",
+  "that zip has a password: make one without": "その.zipにはパスワードがかかっています。パスワードなしで作ってください",
+  "{0} can't be in it: only mod files, pictures and plain text can be uploaded here. Take it out, or use your own link": "{0}は入れられません。ここにアップロードできるのはMODのファイル、画像、テキストだけです。取り除くか、自分のリンクを使ってください",
+  "there's nothing for the game in that file": "そのファイルにはゲーム用のものが入っていません",
 };

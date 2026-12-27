@@ -5169,4 +5169,11 @@ export default {
   "A clear view of the results in ranked rallies": "Freie Sicht auf die Ergebnisse in Ranglisten-Rallyes",
   "Ranked and World Rally Series: our big BREAK board no longer covers NEXT STAGE and the times on the game's results screen.": "Ranglisten-Rallyes und World Rally Series: Unsere große Pausentafel verdeckt im Ergebnisbildschirm des Spiels nicht mehr NEXT STAGE und die Zeiten.",
   "On the results screen, the countdown to your next stage is now on a small board in the bottom right corner.": "Im Ergebnisbildschirm steht der Countdown bis zu deiner nächsten Prüfung jetzt auf einer kleinen Tafel unten rechts.",
+  "We can't look inside a .7z or .rar, so it can't be uploaded here. Make it a .zip, or use your own link.": "In eine .7z oder .rar können wir nicht hineinsehen, deshalb lässt sie sich hier nicht hochladen. Mach eine .zip daraus oder nutz deinen eigenen Link.",
+  "There's a file in it that can't be uploaded here: {0}. Only mod files, pictures and plain text can. Take it out, or use your own link.": "Darin ist eine Datei, die hier nicht hochgeladen werden kann: {0}. Erlaubt sind nur Mod-Dateien, Bilder und reiner Text. Nimm sie heraus oder nutz deinen eigenen Link.",
+  "only a .zip or a .tcacr can be uploaded here: we can't look inside the others. Make it a .zip, or use your own link": "hier lassen sich nur .zip oder .tcacr hochladen: In die anderen können wir nicht hineinsehen. Mach eine .zip daraus oder nutz deinen eigenen Link",
+  "we can't look inside that zip: make it again and send it once more": "wir können nicht in diese .zip hineinsehen: Erstell sie neu und schick sie noch einmal",
+  "that zip has a password: make one without": "diese .zip hat ein Passwort: Erstell eine ohne",
+  "{0} can't be in it: only mod files, pictures and plain text can be uploaded here. Take it out, or use your own link": "{0} darf nicht darin sein: Hier lassen sich nur Mod-Dateien, Bilder und reiner Text hochladen. Nimm sie heraus oder nutz deinen eigenen Link",
+  "there's nothing for the game in that file": "in dieser Datei ist nichts für das Spiel",
 };

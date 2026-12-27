@@ -5133,4 +5133,11 @@ export default {
   "A clear view of the results in ranked rallies": "Jól látható eredmények a rangsorolt ralikon",
   "Ranked and World Rally Series: our big BREAK board no longer covers NEXT STAGE and the times on the game's results screen.": "Rangsorolt ralik és World Rally Series: a nagy szünettáblánk már nem takarja el a NEXT STAGE gombot és az időket a játék eredményképernyőjén.",
   "On the results screen, the countdown to your next stage is now on a small board in the bottom right corner.": "Az eredményképernyőn a következő szakaszodig hátralévő idő most egy kis táblán van a jobb alsó sarokban.",
+  "We can't look inside a .7z or .rar, so it can't be uploaded here. Make it a .zip, or use your own link.": "A .7z és .rar fájlokba nem tudunk belenézni, ezért ide nem tölthetők fel. Csinálj belőle .zip fájlt, vagy használd a saját linkedet.",
+  "There's a file in it that can't be uploaded here: {0}. Only mod files, pictures and plain text can. Take it out, or use your own link.": "Van benne egy fájl, amely ide nem tölthető fel: {0}. Csak modfájlok, képek és sima szöveg lehet benne. Vedd ki, vagy használd a saját linkedet.",
+  "only a .zip or a .tcacr can be uploaded here: we can't look inside the others. Make it a .zip, or use your own link": "ide csak .zip vagy .tcacr tölthető fel: a többibe nem tudunk belenézni. Csinálj belőle .zip fájlt, vagy használd a saját linkedet",
+  "we can't look inside that zip: make it again and send it once more": "nem tudunk belenézni ebbe a .zip fájlba: készítsd el újra, és küldd el még egyszer",
+  "that zip has a password: make one without": "ez a .zip jelszóval védett: készíts egyet jelszó nélkül",
+  "{0} can't be in it: only mod files, pictures and plain text can be uploaded here. Take it out, or use your own link": "{0} nem lehet benne: ide csak modfájlok, képek és sima szöveg tölthető fel. Vedd ki, vagy használd a saját linkedet",
+  "there's nothing for the game in that file": "ebben a fájlban nincs semmi a játékhoz",
 };

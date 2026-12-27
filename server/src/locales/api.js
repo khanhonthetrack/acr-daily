@@ -461,6 +461,7 @@ export const API_MESSAGES = [
   "ModsCloud {0}",
   "uploads are off right now: use your own link",
   "uploading needs a Steam account: link yours on your driver page, or use your own link",
+  "only a .zip or a .tcacr can be uploaded here: we can't look inside the others. Make it a .zip, or use your own link",
   "uploads go up to {0}: use your own link for this one",
   "we're out of space for uploads right now: use your own link",
   "you can keep {0} here: delete one of your mods, or use your own link",
@@ -711,5 +712,9 @@ export const API_MESSAGES = [
   "not a zip file",
   "damaged zip file",
   "not an Excel workbook",
-  "the workbook has no sheet"
+  "the workbook has no sheet",
+  "we can't look inside that zip: make it again and send it once more",
+  "that zip has a password: make one without",
+  "{0} can't be in it: only mod files, pictures and plain text can be uploaded here. Take it out, or use your own link",
+  "there's nothing for the game in that file"
   ];

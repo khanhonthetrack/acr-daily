@@ -5169,4 +5169,11 @@ export default {
   "A clear view of the results in ranked rallies": "Les résultats bien visibles dans les rallyes classés",
   "Ranked and World Rally Series: our big BREAK board no longer covers NEXT STAGE and the times on the game's results screen.": "Rallyes classés et World Rally Series : notre grand panneau de pause ne cache plus NEXT STAGE ni les temps sur l'écran des résultats du jeu.",
   "On the results screen, the countdown to your next stage is now on a small board in the bottom right corner.": "Sur l'écran des résultats, le compte à rebours avant ta prochaine spéciale est maintenant sur un petit panneau en bas à droite.",
+  "We can't look inside a .7z or .rar, so it can't be uploaded here. Make it a .zip, or use your own link.": "On ne peut pas regarder dans un .7z ou un .rar, donc il ne peut pas être envoyé ici. Fais-en un .zip, ou utilise ton propre lien.",
+  "There's a file in it that can't be uploaded here: {0}. Only mod files, pictures and plain text can. Take it out, or use your own link.": "Il contient un fichier qui ne peut pas être envoyé ici : {0}. Seuls les fichiers du mod, les images et le texte brut sont acceptés. Retire-le, ou utilise ton propre lien.",
+  "only a .zip or a .tcacr can be uploaded here: we can't look inside the others. Make it a .zip, or use your own link": "seul un .zip ou un .tcacr peut être envoyé ici : on ne peut pas regarder dans les autres. Fais-en un .zip, ou utilise ton propre lien",
+  "we can't look inside that zip: make it again and send it once more": "on ne peut pas regarder dans ce .zip : refais-le et envoie-le encore une fois",
+  "that zip has a password: make one without": "ce .zip a un mot de passe : fais-en un sans",
+  "{0} can't be in it: only mod files, pictures and plain text can be uploaded here. Take it out, or use your own link": "{0} ne peut pas être dedans : seuls les fichiers du mod, les images et le texte brut peuvent être envoyés ici. Retire-le, ou utilise ton propre lien",
+  "there's nothing for the game in that file": "il n'y a rien pour le jeu dans ce fichier",
 };

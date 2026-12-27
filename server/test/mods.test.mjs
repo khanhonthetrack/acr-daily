@@ -6,7 +6,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
-import { deflateRawSync } from 'node:zlib';
 import worker from '../src/index.js';
 import { checkMod, fileUrl, itemId, MOD, modsChanged, placeOf, toDrive } from '../src/mods.js';
 import { clearMods, eventModCars, modCar, modOfStage, MODS_APP, stageLike } from '../src/modset.js';
@@ -24,6 +23,7 @@ import { eventOut, rallyPool } from '../src/leaguesapi.js';
 import { anyCar, carByName, CARS } from '../src/cars.js';
 import { menuName } from '../src/stages.js';
 import { stageParts } from '../src/conditions.js';
+import { zip } from './zips.mjs';
 import { fakeD1, sid } from './faked1.mjs';
 
 const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 16, 74, 70, 73, 70, 0, 1, 2, 3, 4, 5]);
@@ -71,20 +71,6 @@ test('the links the app downloads itself, and the ones that are a page', () => {
 
 // ------------------------------------------------------------------ what the browser reads of a file
 const F = new Function(modFileJs() + ';return {sha256,fileSha,zipList,lookInside,tcId}')();
-/** A zip of {name: bytes}, packed or stored. */
-function zip(files, { store = false } = {}) {
-  const parts = [], dir = [];
-  let at = 0;
-  for (const [name, data] of files) {
-    const n = Buffer.from(name), raw = Buffer.from(data), z = store ? raw : deflateRawSync(raw), h = Buffer.alloc(30), d = Buffer.alloc(46);
-    h.writeUInt32LE(0x04034b50, 0); h.writeUInt16LE(store ? 0 : 8, 8); h.writeUInt32LE(z.length, 18); h.writeUInt32LE(raw.length, 22); h.writeUInt16LE(n.length, 26);
-    d.writeUInt32LE(0x02014b50, 0); d.writeUInt16LE(store ? 0 : 8, 10); d.writeUInt32LE(z.length, 20); d.writeUInt32LE(raw.length, 24); d.writeUInt16LE(n.length, 28); d.writeUInt32LE(at, 42);
-    parts.push(h, n, z); dir.push(d, n); at += 30 + n.length + z.length;
-  }
-  const cd = Buffer.concat(dir), e = Buffer.alloc(22);
-  e.writeUInt32LE(0x06054b50, 0); e.writeUInt16LE(files.length, 10); e.writeUInt32LE(cd.length, 12); e.writeUInt32LE(at, 16);
-  return Buffer.concat([...parts, cd, e]);
-}
 const file = (name, bytes) => new File([bytes], name);
 
 test('its checksum, a piece at a time, is SHA-256', async () => {

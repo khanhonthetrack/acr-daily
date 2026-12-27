@@ -1,4 +1,4 @@
-// An R2 bucket in memory, as the Workers binding has it: whole objects, ranges of them (asked for with the request's headers), and uploads in
+// An R2 bucket in memory, as the Workers binding has it: whole objects, ranges of them (asked for with the request's headers, or {offset, length}), and uploads in
 // parts with R2's own rules (5 MB at least and all the same size but the last; minPart: smaller ones for a test).
 const all = async (b) => Buffer.from(b instanceof ReadableStream || b instanceof Blob ? await new Response(b).arrayBuffer() : b);
 export function fakeR2({ minPart = 5 << 20 } = {}) {
@@ -23,6 +23,7 @@ export function fakeR2({ minPart = 5 << 20 } = {}) {
     get: async (key, { range } = {}) => {
       const b = objects.get(key);
       if (!b) return null;
+      if (range && range.length != null) { const c = b.subarray(range.offset || 0, (range.offset || 0) + range.length); return { size: b.length, range, body: new Blob([c]).stream() }; }
       const m = /^bytes=(\d*)-(\d*)$/.exec((range && range.get && range.get('Range')) || '');
       const from = !m ? 0 : m[1] ? +m[1] : b.length - +m[2], to = m && m[1] && m[2] ? Math.min(+m[2] + 1, b.length) : b.length;
       return { size: b.length, range: { offset: from, length: to - from }, body: new Blob([b.subarray(from, to)]).stream() };

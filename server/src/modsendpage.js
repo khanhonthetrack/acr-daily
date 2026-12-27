@@ -14,6 +14,7 @@ import { earthJs } from './earth.js';
 import { modFileJs } from './modfile.js';
 import { cardJs, MODS_CSS } from './modcard.js';
 import { HOST, hosting } from './modhost.js';
+import { oddJs } from './zipcheck.js';
 
 const CSS = `<style>${MODS_CSS}
 .wz{max-width:760px;margin:0 auto;--sc:var(--mods)}   /* (.stp, .nv, .ln: src/steps.js, in every page's style) */
@@ -139,6 +140,7 @@ export function modSendPage(env) {
   </div>
   <div class="zoom" id="zoom" hidden><img id="zoomimg" alt=""></div>`, `
   ${modFileJs()}
+  ${oddJs()}
   ${earthJs()}
   ${cardJs()}
   var F0={shot:'',file:null,raw:null,edit:null,pick:0,busy:false,up:false,sent:false,ids:false},HERE=${here ? 'true' : 'false'},MAXUP=${HOST.fileMax},AT='file',FAR=0,ONE=false;       // ONE: one part put right from the last look, then back to it
@@ -187,11 +189,13 @@ export function modSendPage(env) {
     z.addEventListener('drop',function(e){e.preventDefault();var x=e.dataTransfer.files[0];if(x)f(x)})}
   function warn(s){$('f-warn').appendChild(el('p','warn',s))}
   function gotFile(sub){$('dz-file').hidden=true;$('got').hidden=false;$('got-n').textContent=F0.file?F0.file.name:'';$('got-s').textContent=sub}
-  function take(file){var me=++F0.pick;F0.file=F0.raw=null;$('f-warn').innerHTML='';err('');$('f-is').hidden=true;
+  function take(file){var me=++F0.pick;F0.file=F0.raw=null;F0.odd='';$('f-warn').innerHTML='';err('');$('f-is').hidden=true;
     if(!/\\.(zip|7z|rar|tcacr)$/i.test(file.name)){$('dz-file').hidden=false;$('got').hidden=true;err(${tq("That kind of file won't work. It has to be a .zip, .7z, .rar or .tcacr.")});return}
     F0.busy=true;$('dz-file').hidden=true;$('got').hidden=false;$('got-n').textContent=file.name;$('got-s').textContent=${tq('Reading your file...')};var b=$('got-p');b.hidden=false;b.firstChild.style.width='0';
     var gone=function(){return me!==F0.pick},inside=lookInside(file);
-    fileSha(file,function(x){if(!gone())b.firstChild.style.width=(x*100).toFixed(1)+'%'},gone).then(function(sha){return inside.then(function(i){if(gone())return;F0.busy=false;b.hidden=true;F0.file={name:file.name,size:file.size,sha256:sha};F0.raw=file;told(i)})})
+    // (may it be kept here: known before it goes up, src/zipcheck.js. One that can't be read: the site says)
+    var odd=/\\.(7z|rar)$/i.test(file.name)?Promise.resolve(''):zipList(file).then(function(l){return l?oddOne(l.map(function(e){return e.name}),/\\.tcacr$/i.test(file.name)):''}).catch(function(){return ''});
+    fileSha(file,function(x){if(!gone())b.firstChild.style.width=(x*100).toFixed(1)+'%'},gone).then(function(sha){return odd.then(function(o){if(!gone())F0.odd=o;return inside}).then(function(i){if(gone())return;F0.busy=false;b.hidden=true;F0.file={name:file.name,size:file.size,sha256:sha};F0.raw=file;told(i)})})
       .catch(function(){if(gone())return;F0.busy=false;b.hidden=true;$('dz-file').hidden=false;$('got').hidden=true;err(${tq("We couldn't read that file. Try picking it again.")})})}
   $('f-file').onchange=function(){if(this.files[0])take(this.files[0]);this.value=''};
   $('got-b').onclick=function(){$('f-file').click()};
@@ -214,7 +218,9 @@ export function modSendPage(env) {
   function setHost(h){all('input[name=host]',function(x){x.checked=x.value===h});all('[data-host]',function(x){x.hidden=x.getAttribute('data-host')!==h});if(h==='here')$('f-members').checked=false;members()}
   all('input[name=host]',function(x){x.onchange=function(){setHost(this.value);err('')}});
   function members(){var on=$('f-members').checked;$('mem-t').hidden=!on;$('link-h').hidden=on||hosted()}$('f-members').onchange=members;
-  function hostable(){if(!HERE)return;var why=ME&&!/^7656119/.test(ME.steamId||'')?${tq('Uploading needs a Steam account. You can link yours on your driver page.')}:F0.file&&F0.file.size>MAXUP?F(${tq('Your file is {0}, which is too big to upload here. Use your own link for this one.')},size(F0.file.size)):'';
+  function hostable(){if(!HERE)return;var why=ME&&!/^7656119/.test(ME.steamId||'')?${tq('Uploading needs a Steam account. You can link yours on your driver page.')}:F0.file&&F0.file.size>MAXUP?F(${tq('Your file is {0}, which is too big to upload here. Use your own link for this one.')},size(F0.file.size))
+      :F0.raw&&/\\.(7z|rar)$/i.test(F0.raw.name)?${tq("We can't look inside a .7z or .rar, so it can't be uploaded here. Make it a .zip, or use your own link.")}
+      :F0.odd?F(${tq("There's a file in it that can't be uploaded here: {0}. Only mod files, pictures and plain text can. Take it out, or use your own link.")},F0.odd.slice(-80)):'';
     var x=document.querySelector('input[name=host][value=here]'),w=$('host-w');x.disabled=!!why;w.hidden=!why;w.textContent=why;if(why)setHost('link')}
 
   // ---- its stages

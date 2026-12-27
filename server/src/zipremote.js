@@ -19,23 +19,27 @@ export async function bytesOfUrl(url, from, to, { get = fetch, timeout = 20000 }
 }
 
 /** Its list: [{name, method, crc (the CRC-32 of the file unpacked, eight letters), packed, size, at}]. length: how big the whole file is (asked for by its last bytes' places: ACR
- *  Launcher's server sends the whole file for a range counted from the end). Throws when it isn't a zip. */
+ *  Launcher's server sends the whole file for a range counted from the end). Throws when it isn't a zip. opts.strict (src/zipcheck.js): also when
+ *  its list isn't all there is to it, so that no reader sees another one; a file with a password has `locked`. */
 export async function zipEntries(url, length, opts) {
   const { bytes: b, total } = await bytesOfUrl(url, Math.max(0, length - 65557), length, opts);
   if (total !== length) throw new Error(`it is ${total} bytes, not ${length}`);
   let i = b.length - 22;
   while (i >= 0 && num(b, i, 4) !== 0x06054b50) i--;
   if (i < 0) throw new Error('not a zip');
-  let size = num(b, i + 12, 4), at = num(b, i + 16, 4);
+  let size = num(b, i + 12, 4), at = num(b, i + 16, 4), count = num(b, i + 10, 2);
+  const strict = !!(opts && opts.strict);
+  if (strict && i + 22 + num(b, i + 20, 2) !== b.length) throw new Error('not a zip');
   if (i >= 20 && num(b, i - 20, 4) === 0x07064b50) {
     const end = num(b, i - 12, 8), { bytes: e } = await bytesOfUrl(url, end, end + 56, opts);
-    if (num(e, 0, 4) === 0x06064b50) [size, at] = [num(e, 40, 8), num(e, 48, 8)];
+    if (num(e, 0, 4) === 0x06064b50) [size, at, count] = [num(e, 40, 8), num(e, 48, 8), num(e, 32, 8)];
   }
   if (!size || size > LIST_MAX || at + size > total) throw new Error('not a zip');
   const first = total - b.length;
   const d = at >= first ? b.subarray(at - first, at - first + size) : (await bytesOfUrl(url, at, at + size, opts)).bytes;
   const out = [], td = new TextDecoder();
-  for (let o = 0; o + 46 <= d.length && num(d, o, 4) === 0x02014b50;) {
+  let o = 0;
+  for (; o + 46 <= d.length && num(d, o, 4) === 0x02014b50;) {
     const nl = num(d, o + 28, 2), xl = num(d, o + 30, 2), cl = num(d, o + 32, 2);
     const e = { name: td.decode(d.subarray(o + 46, o + 46 + nl)).replace(/\\/g, '/'), method: num(d, o + 10, 2), crc: num(d, o + 16, 4).toString(16).padStart(8, '0'), packed: num(d, o + 20, 4),
       size: num(d, o + 24, 4), at: num(d, o + 42, 4) };
@@ -44,9 +48,11 @@ export async function zipEntries(url, length, opts) {
       let p = x + 4;
       for (const k of ['size', 'packed', 'at']) if (e[k] === 0xffffffff) { e[k] = num(d, p, 8); p += 8; }
     }
+    if (strict && num(d, o + 8, 2) & 1) e.locked = true;
     out.push(e);
     o += 46 + nl + xl + cl;
   }
+  if (strict && (o !== d.length || out.length !== count)) throw new Error('not a zip');
   return out;
 }
 
