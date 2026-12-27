@@ -24,13 +24,11 @@ test('the catalog: tracks and cars; ACR DAILY London among the tracks, with its 
   assert.deepEqual(cars('0.2.11'), []);                              // (before 0.2.12: no car item known)
   assert.deepEqual(cars('0.2.12'), ['jjsimlab-evo8']);               // (public from 0.2.12)
   assert.deepEqual(cars('0.2.27'), ['jjsimlab-evo8']);               // (two cars need the app's one car list, 0.2.28)
-  assert.deepEqual(cars('0.2.28'), ['jjsimlab-evo8', 'x7r1-puma-rally1-nocam', 'x7r1-puma-rally1']);
-  // (the steady view is the plain one, first; the one that moves says so: it made a player motion sick, 25 Dec 2026)
-  const [steady, moving] = catalog('', { app: '0.2.28' }).categories[1].items.slice(1);
-  assert.equal(steady.name, 'Ford Puma Rally1 2024');
-  assert.match(steady.package.zip.name, /No-Helmet-Cam/);
-  assert.match(moving.name, /helmet cam/);
-  assert.match(moving.description, /motion sick/);
+  assert.deepEqual(cars('0.2.28'), ['jjsimlab-evo8', 'x7r1-puma-rally1-nocam']);
+  // (the steady view: v1's with the moving helmet camera made a player motion sick, 25 Dec 2026)
+  const puma = catalog('', { app: '0.2.28' }).categories[1].items[1];
+  assert.equal(puma.name, 'Ford Puma Rally1 2024');
+  assert.match(puma.description, /steady/);
 });
 
 test('the first car: JJ SimLab\'s Evo VIII, public from 0.2.12, from its own GitHub release, opened in its own installer', () => {
@@ -58,21 +56,20 @@ test('the first car: JJ SimLab\'s Evo VIII, public from 0.2.12, from its own Git
   assert.match(evo.credits, /youtube\.com\/@JJ\.SimLab/);
 });
 
-test('X7R1\'s Ford Puma Rally1: two versions, from his own Patreon, one at a time in the game', () => {
-  const [, a, b] = catalog('https://acrdaily.com', { app: '0.2.28' }).categories[1].items;
-  for (const [it, other] of [[a, b], [b, a]]) {
-    assert.equal(it.kind, 'car');
-    assert.ok(!it.install && !it.stages && !it.manifest);              // (the app installs it; never in a pool)
-    assert.match(it.package.zip.url, /^https:\/\/www\.patreon\.com\/file\?h=179073256&m=\d+$/);
-    assert.match(it.package.zip.page, /^https:\/\/www\.patreon\.com\/X7R1\/posts\//);
-    assert.match(it.package.zip.sha256, /^[0-9a-f]{64}$/);
-    assert.deepEqual(it.package.replaces, { items: [other.id], files: [], swap: true });
-    assert.deepEqual(it.package.files.map((f) => f.name), other.package.files.map((f) => f.name));
-    assert.ok(it.package.files.every((f) => /^[0-9a-f]{64}$/.test(f.sha256) && f.size > 0));
-    assert.match(it.credits, /X7R1/);
-    assert.match(it.terms, /never hosted here/);
-  }
-  assert.notEqual(a.package.zip.sha256, b.package.zip.sha256);
+test('X7R1\'s Ford Puma Rally1: V3, from his own Patreon, in the place of v1\'s two', () => {
+  const it = catalog('https://acrdaily.com', { app: '0.2.28' }).categories[1].items[1];
+  assert.equal(it.kind, 'car');
+  assert.ok(!it.install && !it.stages && !it.manifest);                // (the app installs it; never in a pool)
+  assert.equal(it.package.version, '3');
+  assert.match(it.package.zip.name, /-V3-/);
+  assert.match(it.package.zip.url, /^https:\/\/www\.patreon\.com\/file\?h=179370235&m=\d+$/);
+  assert.match(it.package.zip.page, /^https:\/\/www\.patreon\.com\/X7R1\/posts\/.*-179370235$/);
+  assert.match(it.package.zip.sha256, /^[0-9a-f]{64}$/);
+  assert.deepEqual(it.package.replaces, { items: ['x7r1-puma-rally1'], files: [] });    // (no `swap`: an update)
+  assert.deepEqual(it.package.files.map((f) => f.name.split('.').pop()), ['pak', 'ucas', 'utoc']);
+  assert.ok(it.package.files.every((f) => /^[0-9a-f]{64}$/.test(f.sha256) && f.size > 0));
+  assert.match(it.credits, /X7R1/);
+  assert.match(it.terms, /never hosted here/);
 });
 
 test('a community stage: its item (any case), its menu name', () => {
