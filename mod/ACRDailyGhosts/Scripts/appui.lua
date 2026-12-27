@@ -1621,16 +1621,18 @@ end
 --   run     the clock running: the app takes no run it didn't see start. Up for RUN_S, then out of the driver's way, and
 --           again past the finish line.
 --   finish  the app went KEPT_S or more after the line: it kept the run and sends it when it is open again. Stays up.
+-- Its X puts it away until the app has been back or the next stage loads; over the game's replay and Photo Mode it isn't
+-- there at all (the user, 27 Dec 2026: "It looks bad for replay. Or if someone wants to ignore this warning").
 local GONE = {
     AFTER_S = 8.0,            -- (past ALIVE_S, counted in frames seen: a level loading, or the app busy, is not it gone)
     RUN_S = 15.0,
     KEPT_S = 4.0,             -- (it takes the clock stopped a moment for the finish: judge.py)
-    for_s = 0.0, at = nil, what = nil, since = 0.0, P = nil, key = nil,
+    for_s = 0.0, at = nil, what = nil, since = 0.0, P = nil, key = nil, off = false,
 }
 function GONE.drop() strip_drop(GONE) end
 -- a level loaded: its widget is gone with the old one, only forgotten (new_world); the next stage may still count
 function GONE.new_world()
-    GONE.P, GONE.key, GONE.what = nil, nil, nil
+    GONE.P, GONE.key, GONE.what, GONE.off = nil, nil, nil, false
 end
 -- -> which of the words to show now, or nil. line: when the finish line was crossed (nil: not yet); clock: the stage
 -- clock, s (0: not running); seen: when the app was last there
@@ -1643,15 +1645,27 @@ end
 function GONE.show(title, line)
     strip(GONE, title .. "\n" .. line, {
         t = "box", bg = "0A1428", a = 0.94, r = 6, p = {22, 12, 22, 14}, ol = "FF2D3A", olw = 2,
-        c = {t = "col", gap = 2, c = {{t = "txt", s = title, sz = 22, f = "bold", fg = "FF5A64", al = "c"},
-                                      {t = "txt", s = line, sz = 18, f = "semi", fg = "F4F4F5", al = "c"}}}})
+        c = {t = "row", gap = 16, c = {
+            {t = "col", gap = 2, c = {{t = "txt", s = title, sz = 22, f = "bold", fg = "FF5A64", al = "c"},
+                                      {t = "txt", s = line, sz = 18, f = "semi", fg = "F4F4F5", al = "c"}}},
+            {t = "btn", id = "gone:x", s = "×", sz = 20, f = "bold", fg = "F4F4F5", bg = "FFFFFF", a = 0.12, r = 4, w = 30, h = 30, va = "t"}}}})
+end
+-- a click anywhere on the stage (caught as a key: the game keeps the mouse, mouse_over): on the X?
+function GONE.click()
+    for _, b in ipairs(GONE.P and GONE.P.buttons or {}) do
+        if b.id == "gone:x" and b.btn:IsValid() and mouse_over(b.btn) then
+            GONE.off = true
+            GONE.drop()
+            return
+        end
+    end
 end
 -- (looked at four times a second) mine: on a stage ACR DAILY took the game to; -> is it saying so
 function GONE.tick(t, alive, mine, words)
     local dt = math.min(math.max(t - (GONE.at or t), 0.0), 1.0)
     GONE.at = t
     if alive then
-        GONE.for_s, GONE.what = 0.0, nil
+        GONE.for_s, GONE.what, GONE.off = 0.0, nil, false
     elseif state.seq_t then                              -- (never there in this game: nothing of ours went away)
         GONE.for_s = GONE.for_s + dt
     end
@@ -1660,7 +1674,9 @@ function GONE.tick(t, alive, mine, words)
         local f = rawget(_G, "ACRDAILY_FINISH")
         line = words[GONE.say(t, type(f) == "table" and f.at or nil, drive.race_time(), state.seq_t) or ""]
     end
-    if type(line) == "string" and type(words.title) == "string" then
+    local game_page = rawget(_G, "ACRDAILY_GAME_PAGE")   -- (asked only with something to say: it can search for the page)
+    if type(line) == "string" and type(words.title) == "string" and not GONE.off
+            and not (type(game_page) == "function" and game_page(t)) then
         GONE.show(words.title, line)
     elseif GONE.P then
         GONE.drop()
@@ -1800,6 +1816,10 @@ function M.tick(t)
         if not shown and tile_ok() then pcall(function() menu.tile:SetKeyboardFocus() end) end
     end
 
+    if not alive then                                    -- (nothing else of ours takes a click then)
+        if rawget(_G, "ACRDAILY_APPCLICK") == true and GONE.P then pcall(GONE.click) end
+        _G.ACRDAILY_APPCLICK = nil
+    end
     if frame % 15 == 0 then
         local ok, e = pcall(GONE.tick, t, alive, ours and world_name ~= nil and not world_name:find("MainMenu", 1, true),
                             type(state.data) == "table" and state.data.gone or nil)

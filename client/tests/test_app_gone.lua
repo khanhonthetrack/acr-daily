@@ -3,7 +3,7 @@
 local src = assert(io.open(arg[1], "rb")):read("a"):gsub("\r\n", "\n")
 local from = assert(src:find("local function strip_drop(S)", 1, true))
 local to = assert(src:find("-- (GONE ends)", from, true)) - 1
-local shown, made, clock = nil, 0, 0
+local shown, made, clock, over = nil, 0, 0, false
 local state = {}
 local function root()
     local P = {w = {}}
@@ -18,7 +18,14 @@ end
 local env = setmetatable({
     K = {root = root}, Z = 1, state = state, drive = {race_time = function() return clock end},
     ov_scale = function() return 1, 1920, 1080, 0 end,
-    build = function(P, n) P.says = n.c.c and n.c.c[2].s or n.c.s return {} end,
+    build = function(P, n)
+        local col = n.c.t == "row" and n.c.c[1] or nil
+        P.says = col and col.c[2].s or n.c.s
+        local x = n.c.t == "row" and n.c.c[2]
+        if x then P.buttons = {{id = x.id, btn = {IsValid = function() return true end}}} end
+        return {}
+    end,
+    mouse_over = function() return over end,
 }, {__index = _G})
 local got = assert(load(src:sub(from, to) .. "\nreturn {GONE, flash, FLASH}", "appui", "t", env))()
 local GONE, flash = got[1], got[2]
@@ -51,7 +58,18 @@ _G.ACRDAILY_FINISH = nil go(5) app = false go(2) _G.ACRDAILY_FINISH = {at = t} g
 _G.ACRDAILY_FINISH = {at = t} go(1) app = false go(20) assert(says() == "run", "1 s after the line") back()
 -- closed on the results screen: the app has the run
 _G.ACRDAILY_FINISH = {at = t} go(10) app = false go(20) assert(says() == "finish")
+-- its X: a click elsewhere is nothing; on it, away until the app is back
+GONE.click() assert(says() == "finish", "clicked elsewhere")
+over = true GONE.click() assert(not says(), "put away") go(60) assert(not says(), "stays away") GONE.click()
+back() app = false go(20) assert(says() == "finish", "the app closed once more: said again")
+-- over the game's replay or Photo Mode: not there, and back after it
+local replay = true
+_G.ACRDAILY_GAME_PAGE = function() return replay end
+go(1) assert(not says(), "over a replay") replay = false go(1) assert(says() == "finish", "after it")
+_G.ACRDAILY_GAME_PAGE = nil
+GONE.click() assert(not says())
 -- the next stage loaded: the old widget never touched again, and before its start the app can still be opened in time
+GONE.new_world() go(1) assert(says() == "finish", "put away for that stage only")
 shown.w.dead = true shown = nil GONE.new_world() _G.ACRDAILY_FINISH = nil clock = 0
 go(1) assert(says() == "start") back()
 -- a stage of the game's own, the menus: nothing

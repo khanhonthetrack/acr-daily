@@ -1673,6 +1673,7 @@ function tick(t)
     if ui.minimap then put_minimap(ui.minimap, t) end
 end
 
+_G.ACRDAILY_GAME_PAGE = game_page                         -- (appui.lua GONE: its words off the game's replay)
 M._game_page = game_page                                -- (tests: test_mod_searches.lua)
 M._results_up = results_up                              -- (tests: test_mod_results.lua)
 
