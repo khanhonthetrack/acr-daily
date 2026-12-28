@@ -125,7 +125,9 @@ UE4SS.log: `slow file <ms> ms: <which>, the game didn't wait for it`.
 **The app gone on a stage.** ACR Daily closed or crashed while the driver is on a stage it took the game to: about 12
 seconds later the mod says so at the top of the screen (`appui.lua` `GONE`, the words sent ahead by the app: `gone` in the
 JSON). Before the start it stays up (the app opened again in time, the run counts); on the clock it goes after 15 seconds
-and comes back at the finish line; after a finish the app had seen, it asks to open the app so the time can be sent.
+and comes back at the finish line; after a finish the app had seen, it asks to open the app so the time can be sent. Its X puts it
+away for that stage. In a replay and in Photo Mode nothing of ours shows, with the game's own controls hidden (H) as well: the
+mod asks the game's replay controller, not only which page is up (`hud.lua` `replaying`).
 
 **Ghost cars hidden while driving.** SETTINGS › In-game displays sets a key (F1 to F12, not one of the cards') or a wheel's / pad's
 button for it; none until then. The mod catches the key and tells the app (`ghosts`); the app reads the button itself

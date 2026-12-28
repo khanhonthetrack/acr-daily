@@ -535,8 +535,14 @@ end
 
 local classes = {}               -- class path -> UClass (or false: could not load it)
 
-local function class_for(path, me)
-    if path == "-" then return me:GetClass() end
+local function class_for(path, me)   -- (nil: none to make now)
+    -- your car's, for a car not known or not here: only once it is one. While a stage's film plays the player's pawn is
+    -- the film's camera; a second one of those took the game down (28 Dec 2026)
+    local function yours()
+        local ok, car = pcall(function() return me.SuspensionsMesh:IsValid() end)
+        return ok and car == true and me:GetClass() or nil
+    end
+    if path == "-" then return yours() end
     local c = classes[path]
     -- (a class only the mod loaded is the game's to free once no car of it is left: the pool emptied after 2 min, or
     -- the level gone. Kept here unchecked, the next car spawned from it would come from freed memory, a crash pcall
@@ -555,7 +561,7 @@ local function class_for(path, me)
         end
         classes[path] = c
     end
-    return c or me:GetClass()
+    return c or yours()
 end
 
 local function skinned(actor)
@@ -880,6 +886,7 @@ local function spawn(me, g)
     local gs = UEHelpers.GetGameplayStatics()
     local t = transform(g)
     local cls = class_for(g.cls, me)
+    if not cls then return nil end
     local a = gs:BeginDeferredActorSpawnFromClass(UEHelpers.GetWorld(), cls, t, 1, nil, 0)
     if not a or not a:IsValid() then return nil end
     a.bInitializePhysics = false                      -- a picture of a car: no physics, nothing to drive

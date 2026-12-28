@@ -1125,17 +1125,13 @@ local function chat_open(t, target, words, hint, at, up)
 end
 
 -- Is the mouse over that widget now? (the user, 28 Nov 2026: a click on the chat didn't open it. On a stage the game
--- keeps the mouse for itself, so the button under it may never hear the click: the click is caught as a key instead,
--- and the cursor's place checked against where the widget is drawn)
+-- keeps the mouse for itself, so the button under it may never hear the click: the click is caught as a key instead)
 local SBL, WLL = nil, nil
 local function mouse_over(w)
-    local hit = false
-    pcall(function()
-        if not (SBL and SBL:IsValid()) then SBL = StaticFindObject("/Script/UMG.Default__SlateBlueprintLibrary") end
-        if not (WLL and WLL:IsValid()) then WLL = StaticFindObject("/Script/UMG.Default__WidgetLayoutLibrary") end
-        hit = SBL:IsUnderLocation(w:GetCachedGeometry(), WLL:GetMousePositionOnPlatform()) == true
-    end)
-    return hit
+    -- (the game's own word, for a widget whose root lets the mouse through to it: K.SELF_HIT. Where a widget is can't be
+    -- asked: a geometry comes back empty from the game, so its place and size were 0 and nothing was ever under the mouse)
+    local ok, hit = pcall(function() return w:IsHovered() end)
+    return ok and hit == true
 end
 
 -- Where the interview's typed line sits in its panel, for the box over it: left of its TYPE / EDIT button (the app's
@@ -1585,6 +1581,11 @@ local function strip(S, key, node)
     P.buttons, P.scrolls, P.edits, P.texts, P.lives = {}, {}, {}, {}, {}
     local body = build(P, node)
     if not body then P.w:RemoveFromParent() return end
+    if #P.buttons > 0 then                               -- (the mouse reaches its button, and only that: what is under the
+        P.w:SetVisibility(K.SELF_HIT)                    -- rest of it, the results' tabs, still takes its clicks)
+        body:SetVisibility(K.SELF_HIT)
+        for _, b in ipairs(P.buttons) do pcall(function() b.btn:SetIsFocusable(false) end) end   -- (the keys stay the game's)
+    end
     local s = P.canvas:AddChildToCanvas(body)
     local _k, w, h, x = ov_scale()                       -- (triple screens: on the middle one, as the overlay)
     s:SetAutoSize(true)
@@ -1641,10 +1642,10 @@ function GONE.show(title, line)
                                       {t = "txt", s = line, sz = 18, f = "semi", fg = "F4F4F5", al = "c"}}},
             {t = "btn", id = "gone:x", s = "×", sz = 20, f = "bold", fg = "F4F4F5", bg = "FFFFFF", a = 0.12, r = 4, w = 30, h = 30, va = "t"}}}})
 end
--- a click anywhere on the stage (caught as a key: the game keeps the mouse, mouse_over): on the X?
-function GONE.click()
+-- its X (every frame; click: the left button went down, caught as a key): clicked?
+function GONE.click(click)
     for _, b in ipairs(GONE.P and GONE.P.buttons or {}) do
-        if b.id == "gone:x" and b.btn:IsValid() and mouse_over(b.btn) then
+        if b.id == "gone:x" and b.btn:IsValid() and (b.btn:IsPressed() == true or (click and mouse_over(b.btn))) then
             GONE.off = true
             GONE.drop()
             return
@@ -1827,7 +1828,7 @@ function M.tick(t)
     end
 
     if not alive then                                    -- (nothing else of ours takes a click then)
-        if rawget(_G, "ACRDAILY_APPCLICK") == true and GONE.P then pcall(GONE.click) end
+        if GONE.P then pcall(GONE.click, rawget(_G, "ACRDAILY_APPCLICK") == true) end
         _G.ACRDAILY_APPCLICK = nil
     end
     if frame % 15 == 0 then

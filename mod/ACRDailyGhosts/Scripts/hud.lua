@@ -170,7 +170,7 @@ end
 -- after one, and while your car moves (main.lua's SLOW.moving: driving, or a replay of it) one class every MOVING_S.
 local PAGES = {"WB_ReplayPage_C", "WB_PhotomodePage_C", "WB_Photo_Page_C"}
 local page = {on = false, at = -1, said = nil, kept = {}, search_at = -1e9, SEARCH_S = 2.0,
-              MOVING_S = 5.0, turn = 0}
+              MOVING_S = 5.0, turn = 0, rc = nil, rc_at = -1e9}
 local function shown(w)
     if not (w and w:IsValid()) then return false end
     local ok, v = pcall(function()
@@ -181,16 +181,35 @@ local function shown(w)
     end)
     return ok and v == true
 end
+-- What the game's own replay controller says (an actor of the stage's level): IsPlaying in a replay, paused too, and in Photo
+-- Mode. With H (HIDE UI) their page is put away and they are still on: the displays and the "ACR DAILY IS CLOSED" box
+-- came back over the picture (a player, 28 Dec 2026). Not its GetState: that stays at 1 or 2 on the stage once Photo Mode
+-- was left, so nothing of ours would show there again (both seen in the game that day). -> true / false, or nil: not found
+local function replaying(t, moving)
+    if not (page.rc and page.rc:IsValid()) then
+        page.rc = nil
+        if moving or t - page.rc_at < page.SEARCH_S then return nil end
+        page.rc_at = t
+        local ok, rc = pcall(FindFirstOf, "ReplayController")
+        if not (ok and rc and rc:IsValid()) then return nil end
+        page.rc = rc
+    end
+    local ok, on = pcall(function() return page.rc:IsPlaying() end)
+    if not (ok and type(on) == "boolean") then return nil end
+    return on
+end
 local function game_page(t)
     if t - page.at < 0.5 then return page.on end
     page.at = t
-    local on = nil
-    for _, k in ipairs(page.kept) do
-        if shown(k.w) then on = k.cls break end
-    end
     local slow = rawget(_G, "SLOW")
     local moving = slow and slow.moving
-    if not on and t - page.search_at >= (moving and page.MOVING_S or page.SEARCH_S) then
+    local replay = replaying(t, moving)
+    local on = replay and "replay" or nil
+    for _, k in ipairs(on and {} or page.kept) do
+        if shown(k.w) then on = k.cls break end
+    end
+    -- (the controller found: its word is enough while the car moves, no search then)
+    if not on and not (moving and replay == false) and t - page.search_at >= (moving and page.MOVING_S or page.SEARCH_S) then
         page.search_at = t
         page.turn = page.turn % #PAGES + 1
         local look, kept = moving and {PAGES[page.turn]} or PAGES, {}

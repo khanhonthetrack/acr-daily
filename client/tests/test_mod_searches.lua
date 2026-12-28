@@ -64,6 +64,36 @@ up = false
 gp(161.0)
 SLOW.moving = false
 FOUND = nil
+-- the game's replay controller: whether it plays says it, their page hidden with H too (a player's box over the replay, 28 Dec 2026)
+local state, playing, asked = 0, false, 0
+local rc = {IsValid = function() return true end, GetState = function() return state end, IsPlaying = function() return playing end}
+FindFirstOf = function(cls) asked = asked + 1 return cls == "ReplayController" and rc or nil end
+SLOW.moving = false
+check(gp(200.0) == false and asked == 1, "found, no replay")
+for _, s in ipairs({1, 2, 3, 4}) do                    -- (playing, paused, forwards, backwards; Photo Mode is a paused one)
+    state, playing = s, true
+    check(gp(200.0 + s) == true, "a replay, its page hidden: state " .. s)
+end
+playing = false                                        -- (as the game has it after Photo Mode: the state stays, nothing plays)
+state = 2
+check(gp(204.6) == false, "Photo Mode left, its state still 2: ours back")
+state = 1
+check(gp(205.2) == false, "and still 1 on the stage")
+state = 0
+SLOW.moving = true
+check(gp(205.8) == false, "over")
+n = total()
+for i = 1, 40 do gp(206.0 + i * 0.5) end
+check(total() == n and asked == 1, "the controller known: no search at all while driving")
+playing = true
+check(gp(230.0) == true, "a replay of the car moving")
+playing = false
+rc.IsValid = function() return false end               -- (another stage loaded: looked for again, standing)
+check(gp(231.0) == false and asked == 1, "gone, not looked for while driving")
+SLOW.moving = false
+gp(232.0) gp(232.6) gp(233.2)
+check(asked == 2, "looked for again, at most every SEARCH_S")
+FindFirstOf = nil
 
 -- the car setup page (issue #205): seen while it is open, not when the game only keeps it; no search while the car drives
 local sp = H._setup_page

@@ -3,7 +3,7 @@
 local src = assert(io.open(arg[1], "rb")):read("a"):gsub("\r\n", "\n")
 local from = assert(src:find("local function strip_drop(S)", 1, true))
 local to = assert(src:find("-- (GONE ends)", from, true)) - 1
-local shown, made, clock, over = nil, 0, 0, false
+local shown, made, clock, over, pressed = nil, 0, 0, false, false
 local state = {}
 local function root()
     local P = {w = {}}
@@ -11,19 +11,23 @@ local function root()
     function w:IsValid() assert(not self.dead, "touched after its level went") return true end
     function w:IsInViewport() return shown == P end
     function w:RemoveFromParent() if shown == P then shown = nil end end
+    function w:SetVisibility(v) P.vis = v end
     P.canvas = {AddChildToCanvas = function() return setmetatable({}, {__index = function() return function() end end}) end}
     shown, made = P, made + 1
     return P
 end
 local env = setmetatable({
-    K = {root = root}, Z = 1, state = state, drive = {race_time = function() return clock end},
+    K = {root = root, SELF_HIT = 4}, Z = 1, state = state, drive = {race_time = function() return clock end},
     ov_scale = function() return 1, 1920, 1080, 0 end,
     build = function(P, n)
         local col = n.c.t == "row" and n.c.c[1] or nil
         P.says = col and col.c[2].s or n.c.s
         local x = n.c.t == "row" and n.c.c[2]
-        if x then P.buttons = {{id = x.id, btn = {IsValid = function() return true end}}} end
-        return {}
+        if x then
+            P.buttons = {{id = x.id, btn = {IsValid = function() return true end, IsPressed = function() return pressed end,
+                                            SetIsFocusable = function(_, v) P.keys = v end}}}
+        end
+        return {SetVisibility = function(_, v) P.body_vis = v end}
     end,
     mouse_over = function() return over end,
 }, {__index = _G})
@@ -59,15 +63,18 @@ _G.ACRDAILY_FINISH = {at = t} go(1) app = false go(20) assert(says() == "run", "
 -- closed on the results screen: the app has the run
 _G.ACRDAILY_FINISH = {at = t} go(10) app = false go(20) assert(says() == "finish")
 -- its X: a click elsewhere is nothing; on it, away until the app is back
-GONE.click() assert(says() == "finish", "clicked elsewhere")
-over = true GONE.click() assert(not says(), "put away") go(60) assert(not says(), "stays away") GONE.click()
+GONE.click(true) assert(says() == "finish", "clicked elsewhere")
+over = true GONE.click(false) assert(says() == "finish", "the mouse over it, not clicked")
+GONE.click(true) assert(not says(), "put away") go(60) assert(not says(), "stays away") GONE.click(true)
 back() app = false go(20) assert(says() == "finish", "the app closed once more: said again")
 -- over the game's replay or Photo Mode: not there, and back after it
 local replay = true
 _G.ACRDAILY_GAME_PAGE = function() return replay end
 go(1) assert(not says(), "over a replay") replay = false go(1) assert(says() == "finish", "after it")
 _G.ACRDAILY_GAME_PAGE = nil
-GONE.click() assert(not says())
+-- (the game lets the mouse through to the X alone, and says it is over it only then; the click heard by the button itself)
+assert(shown.vis == 4 and shown.body_vis == 4 and shown.keys == false, "the X takes the mouse, the rest nothing")
+over, pressed = false, true GONE.click(false) assert(not says()) pressed = false
 -- the next stage loaded: the old widget never touched again, and before its start the app can still be opened in time
 GONE.new_world() go(1) assert(says() == "finish", "put away for that stage only")
 shown.w.dead = true shown = nil GONE.new_world() _G.ACRDAILY_FINISH = nil clock = 0
@@ -77,6 +84,6 @@ mine = false app = false go(60) assert(not says(), "not ours")
 -- an app from before this: no words, no error
 mine, words = true, nil go(5) assert(not says())
 -- the app's own few words: there while it says them, drawn once
-made = 0 flash("GHOST CARS OFF") flash("GHOST CARS OFF") assert(says() == "GHOST CARS OFF" and made == 1)
+made = 0 flash("GHOST CARS OFF") flash("GHOST CARS OFF") assert(says() == "GHOST CARS OFF" and made == 1 and shown.vis == nil)
 flash("GHOST CARS ON") assert(says() == "GHOST CARS ON") flash(nil) assert(not says()) flash(nil)
 print("ok")
