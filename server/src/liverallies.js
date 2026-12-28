@@ -59,6 +59,7 @@ import { rankRule } from './rankpoints.js';
 import { awardStmt, itemOf } from './shop.js';
 import { notesOf, notesToken } from './copilot.js';
 import { countedStandings, itineraryAt, loadItineraries, withItinerary, WRS, wrsArt, wrsByHolder, wrsDue, wrsListed, wrsSeries } from './wrs.js';
+import { worldPlaces } from './rating.js';
 
 /** An event row's stage count (league_events.stages: JSON, or already parsed). */
 function stagesOf(ev) {
@@ -1171,9 +1172,7 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
     ...(isSpecial(s) ? { special: true } : {}), ...(isCustom(s) ? { custom: customOut(s, sid) } : {}) };
   // (a CUSTOM crew event: every sign-up, the co-drivers too, and who rides with whom; my part in it, out.crew)
   const { results: everyone } = await env.DB.prepare(`SELECT u.steam_id, u.car, u.at, u.role, u.partner, u.paired, u.signal, u.notes_token, u.phone,
-      p.name, p.country, p.avatar, r.rating,
-      CASE WHEN r.rating IS NULL THEN NULL ELSE (SELECT COUNT(*) FROM ratings r2 JOIN players p2 ON p2.steam_id = r2.steam_id
-        WHERE p2.banned = 0 AND r2.rating > r.rating) + 1 END AS rank
+      p.name, p.country, p.avatar, r.rating
     FROM live_signups u JOIN players p ON p.steam_id = u.steam_id LEFT JOIN ratings r ON r.steam_id = u.steam_id
     WHERE u.series = ? AND u.starts = ? ORDER BY r.rating IS NULL, r.rating DESC, u.at, u.steam_id`).bind(s.key, starts).all();
   const person = (u) => (u ? { steamId: u.steam_id, name: u.name, country: u.country || null, avatar: u.avatar || null } : null);
@@ -1190,12 +1189,13 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
   if (isCustom(s) && s.crew) out.crew = crewView(everyone, bySid, sid, person, s);
   if (!row || row.event_id == null) {                  // sign-up (or being published, or an hour gone by with nobody)
     // the registered as the start list will have them: the rating, best first (the world ranking's place beside it, as
-    // src/rating.js RANK_SQL counts it), the drivers without one after, by registration
+    // src/rating.js worldPlaces counts it), the drivers without one after, by registration
     const ups = everyone.filter((u) => (u.role || 'driver') === 'driver');
     const mine = ups.find((u) => u.steam_id === sid);
+    const place = ups.some((u) => u.rating != null) ? await worldPlaces(env) : () => null;
     Object.assign(out, { publishing: now >= starts && now < t.closes, rankRule: rankRule(env, s.key, starts, ups.map((u) => u.steam_id)),
       entrants: ups.map((u) => ({ ...person(u), car: u.car,
-        rating: u.rating == null ? null : Math.round(u.rating), rank: u.rank ?? null,
+        rating: u.rating == null ? null : Math.round(u.rating), rank: place(u.rating),
         ...(s.crew ? { codriver: codriverOf(u) } : {}) })),
       me: { signedIn: !!me, signedUp: !!mine, car: mine ? mine.car : null,
         ...(mine && isCustom(s) ? await remixAhead(env, s, starts, now) : {}) },
