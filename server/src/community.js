@@ -960,7 +960,14 @@ const PALAHI_TOSSA_FULL = Object.defineProperty(albert({
   ['utoc', 1993786, 'b45aee069954fc67a7722a89c679d8dd995a0a9ff629caa9b8b9959053c38e57'],
 ], { items: ['palahi-tossa'], files: ['pak', 'ucas', 'utoc'].map((x) => `tossasantfeliudemo_P.${x}`) }),
 'off', { get: () => Date.now() < TOSSA_FROM, enumerable: true });
-const PALAHI_SEMETIN = albert({
+/** Semetín v0.8.1 r4 takes r3's place at this moment (the user, 28 Dec 2026: "swap", once nobody is running a rally on it): the last open
+ *  event on r3 closes an hour before. Another road (its two lines read from the files: Tam starts 213 m further on, both ways go round
+ *  behind the bus stop at km 6.5), so the routes change with it (src/routesnext.js, migration 0117) and whoever makes an event
+ *  that is open then is told (`changes`). `roadSince` is each one's own version: DRIVE asks for the right one, of someone who has the
+ *  other, put in by Albert Palahí's own installer, too (r4 on r3's route: "the clock started 211 m away from the stage start",
+ *  issue #194). docs/touquet-switch.md */
+export const SEMETIN_FROM = Date.UTC(2027, 0, 7, 7);
+const semetin = (rev, size, sha256, m, files) => { const it = albert({
   id: 'palahi-semetin',
   name: 'Semetín',
   subtitle: "Albert Palahí · 11.8 km, both ways · tarmac · Czechia · beta",
@@ -970,13 +977,22 @@ const PALAHI_SEMETIN = albert({
   photo: 'community',                          // (until a picture of its own)
   credits: 'By Albert Palahí (patreon.com/cw/AlbertPalahi), downloaded from his Patreon. LiDAR and orthophoto: ČÚZK, 2026 '
     + '(CC BY 4.0); buildings and side roads (c) OpenStreetMap contributors. Pace notes: Xavi; road signs: Danilo.',
-}, '0.8.1-r3', { name: 'ACR_Semetin_Installer_v0.8.1_r3.zip', size: 877986075,
-  sha256: 'f8d8de49161b12d0bcfe4e9e5833a4203aa3560b62ead5630345827e1cb0c3fb',
-  url: 'https://www.patreon.com/file?h=179189650&m=810433737' }, 'semetin_30_P', 'ACR_Semetin_Installer_v0.8.1_r3', [
-  ['pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'],
+}, `0.8.1-${rev}`, { name: `ACR_Semetin_Installer_v0.8.1_${rev}.zip`, size, sha256, url: `https://www.patreon.com/file?h=179189650&m=${m}` },
+'semetin_30_P', `ACR_Semetin_Installer_v0.8.1_${rev}`, files); it.package.roadSince = `0.8.1-${rev}`; return it; };
+const SEMETIN_PAK = ['pak', 347, '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd'];
+const SEMETIN_R3 = semetin('r3', 877986075, 'f8d8de49161b12d0bcfe4e9e5833a4203aa3560b62ead5630345827e1cb0c3fb', 810433737, [SEMETIN_PAK,
   ['ucas', 812777824, '378534a7a10558eab325a56309839d9314f8a18b941b9f434990064064466f32'],
   ['utoc', 510841, '6b7a4f03fea395735322e22ca6e1cf13443b293106cd8ef98148e1f64aee6200'],
 ]);
+const SEMETIN_R4 = semetin('r4', 835418087, '7d440c445c6ee642c93eae44d13e6ba2fb8556f53f6fd489ce261ff55fea452a', 810615358, [SEMETIN_PAK,
+  ['ucas', 770213808, '76e585e5e59ba597e6753d2ae82ef243ca0a2576c430b987688013b9340c1f25'],
+  ['utoc', 504092, 'bb3b5abf4603418953db36e1434dd9973afde640559aaeff965737a6df7e722f'],
+]);
+const PALAHI_SEMETIN = {
+  ...SEMETIN_R3,
+  get changes() { return SEMETIN_FROM; },
+  get package() { return (Date.now() < SEMETIN_FROM ? SEMETIN_R3 : SEMETIN_R4).package; },
+};
 
 // generaljudas' Contour Community Stages (25 Dec 2026, the user: "integrate 4 stages from here, do the usual job"): four gravel
 // stages for their Christmas Rally, each a .zip on the GitHub releases of their track editor, from their own address and
