@@ -1455,7 +1455,10 @@ class OfficialResult(unittest.TestCase):
         went as "the game closed before saving its official result" when the game was closed. Only the game's official
         time counts (OFFICIAL_ONLY): the game saved none, so the run doesn't count (no DNF), saying why, at once."""
         self.finish()
-        self.a._started_again('daily', 1, self.a._game_save())   # the save has no result of it
+        self.a.api, self.a.s = mock.Mock(site='https://acrdaily.com'), {}
+        with mock.patch('acr_daily.gamelog.send') as send:
+            self.a._started_again('daily', 1, self.a._game_save())   # the save has no result of it
+        send.assert_not_called()                                 # (the reason is known: no report to the admin)
         self.a.on_result.assert_not_called()
         self.assertTrue(self.a.dailies[1]['voided'])
         self.assertEqual((self.a.awaiting, waiting.load()), ([], []))

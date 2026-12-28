@@ -3282,7 +3282,9 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             self._lost_save(a, b, hint=False)        # (restarted: that is why, whatever the mode)
             waiting.note('%s: no official time: %s' % (a['id'], why))
             self._official_in(a, None, why, app_time=True)
-            self._send_game_log([(a, why)])
+            # (no report to the admin, _send_game_log: the reason is known. 16 of the 36 new ones on 28 Dec 2026 were time trial
+            # drivers going again, 12 of them slower than their own best; and its "Its log went to ACR Daily" took the
+            # place of the words below)
             if OFFICIAL_ONLY:
                 self.sub_l.configure(text=_("The game didn't save your time because you restarted from the results "
                                             "screen, so that run doesn't count. Next time, continue from the results "
