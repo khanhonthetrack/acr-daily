@@ -42,6 +42,7 @@ FOOT, FOOT_S, CRAWL_KMH = 0.10, 1.0, 25.0      # the last corner: the pedal pres
 SCARES, LEVELS = ('full', 'soft', 'off'), ('easy', 'normal', 'hard')
 AFTER_S = 2.2                      # from the last word after the finish to the game's menu
 LATE_S = 14.0                      # a line this late is not said any more
+UNSEEN_S, UNSEEN_MOST_S = 2.0, 60.0      # a scene's time waits for its set: so long unless the mod is building it, then so long at most
 SCENE_ON_STAGE = 0.86              # how dark it is while a scene plays over the stage
 HOLD = {'phone': 5.0, 'paper': 11.0, 'data': 8.0, 'entry': 6.5, 'name': 3.4, 'count': 0.0}
 SETTING = 'Setting the stage up in the game...'
@@ -505,6 +506,7 @@ class Story:
         self._sent_back = None
         self._asked = False             # (a DRIVE sent to the game, not answered yet)
         self._used = False              # (a sound asked for: stopped once nothing of the story is on)
+        self._waited = [None, 0.0]      # (the scene's place, and how long it has been waited for: _unseen)
         self.data = self._load()
         self.sound.set_volumes(self.opts['music'], self.opts['sfx'], self.opts['voice'])
 
@@ -781,7 +783,7 @@ class Story:
                     not ig.dialog and not ig.mem('story').get('view'))
         if seen:
             self._used = True
-            self.scene.tick(dt)
+            self.scene.tick(0.0 if self._unseen(ig, dt) else dt)
             if self.scene is not None and self.scene.done:
                 self.forward()
                 if self.step()[1] == 'scene' and not self.over():     # (two in a row: straight on)
@@ -795,10 +797,23 @@ class Story:
                 self.sound.stop()
                 self._used = False
 
+    def _unseen(self, ig, dt):
+        """Is the place the scene is at still to come up (the game's loading picture over it, its set being built)? Its
+        photograph is on the page till then, and the scene's time waits: else the first words of it are gone by the time
+        there is anything to see. Never for long where the mod says nothing of building it."""
+        film, cine = self.scene.film, str(getattr(ig, 'cine', ''))
+        if not film.on or cine.startswith('failed') or ig.cine_seen():
+            return False
+        if self._waited[0] != film.name:
+            self._waited = [film.name, 0.0]
+        self._waited[1] += dt
+        return self._waited[1] < (UNSEEN_MOST_S if cine.startswith('building') else UNSEEN_S)
+
     def play(self):
         """The step's scene, from its start."""
         if self.step()[1] == 'scene':
             self.scene = Scene(self, self.beats(), self.data['at'])
+            self._waited = [None, 0.0]
 
     def _stage_tick(self, ig, now):
         run = self.run

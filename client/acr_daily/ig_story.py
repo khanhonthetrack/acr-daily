@@ -230,7 +230,7 @@ def scene(ig):
                     row(*[primary('%s.answer:%s' % (TAB, v), label, pad=[0 if i == 0 else 18, 0, 0, 0]) for i, (v, label) in
                           enumerate(a['options'])], pad=[0, 16, 0, 0]), al='c')
         foot = row(sp(fill=1), words, sp(fill=1))
-        return col(shown, size(foot, h=196, pad=[0, 22, 0, 0]), al='f')
+        return col(shown, strip(foot) if live else size(foot, h=196, pad=[0, 22, 0, 0]), al='f')
     said = None
     if line is not None and not typed:
         name, colour, _v = storyscript.CAST[line['who']]
@@ -240,9 +240,12 @@ def scene(ig):
     keys = row(btn(TAB + '.next', 'NEXT', bg=PANEL2, hov=ACC, foc=ACC, fg=WHITE, sz=17, f='bold', sp=80, p=[20, 9, 20, 9], r=2), sp(10),
                quiet(TAB + '.skip', 'SKIP SCENE'), sp(10), quiet(TAB + '.out', 'LEAVE'), va='b')
     foot = row(size(said, w=1290) if said else sp(w=1290), sp(fill=1), keys, al='f')
-    if live:                                          # (the words on a dark strip: they are over the picture)
-        return col(shown, size(box(foot, bg='000000', a=0.62, p=[34, 18, 34, 18]), h=218), al='f')
-    return col(shown, size(foot, h=196, pad=[0, 22, 0, 0]), al='f')
+    return col(shown, strip(foot) if live else size(foot, h=196, pad=[0, 22, 0, 0]), al='f')
+
+
+def strip(foot):
+    """The words of a scene that plays live: they are over the picture, so on a dark strip."""
+    return size(box(foot, bg='000000', a=0.62, p=[34, 18, 34, 18]), h=218)
 
 
 def card(ig, st, c):
@@ -307,15 +310,15 @@ def stage(ig):
                 txt(s['name'], 72, 'bold', WHITE, sh=True), txt(facts, 21, 'semi', SOFT, sh=True, pad=[0, 2, 0, 0]),
                 txt(s['say'], 24, 'medium', WHITE, wrap=True, sh=True, pad=[0, 16, 0, 0]) if s['say'] else None,
                 al='l')
-    shown = stack(img(art(c['pic'], left_w, 560, fade=True), left_w, 560), over_pic(words, left_w, 560, [40, 30, 40, 34]))
+    shown = stack(img(art(s.get('pic', c['pic']), left_w, 560, fade=True), left_w, 560), over_pic(words, left_w, 560, [40, 30, 40, 34]))
     buttons = row(primary(TAB + '.drive', 'DRIVE') if not going else txt('The game has it. START STAGE at the Service Park.', 22, 'semi', WHITE, va='c'),
                   sp(14), quiet(TAB + '.pass', 'CARRY ON WITHOUT DRIVING IT') if not going else quiet(TAB + '.drop', 'CANCEL'), sp(14),
                   quiet(TAB + '.view:settings', 'SETTINGS'), pad=[0, 20, 0, 0])
     left = size(col(shown, buttons, txt(st.msg, 19, 'medium', GOLD, wrap=True, pad=[0, 14, 0, 0]) if st.msg and not going else None,
                     txt(goal, 19, 'medium', SOFT, wrap=True, pad=[0, 14, 0, 0]) if goal else None), w=left_w)
-    rows = st.table(cid) if n > 1 and c['stages'][n - 2]['id'] not in story.QUIET else []
+    rows = st.table(cid, c['stages'][n - 2]['id']) if n > 1 and c['stages'][n - 2]['id'] not in story.QUIET else []
     right = size(col(kicker('AFTER STAGE %d' % (n - 1)), sheet(rows, right_w, 9)), w=right_w) if rows else \
-        size(col(kicker(c['place'] + ' · ' + c['date']), txt(c['about'], 23, 'medium', SOFT, wrap=True, pad=[0, 12, 0, 0])), w=right_w)
+        size(col(kicker(c['place'] + ' · ' + c['date']), txt(s.get('about', c['about']), 23, 'medium', SOFT, wrap=True, pad=[0, 12, 0, 0])), w=right_w)
     return row(left, sp(24), right)
 
 

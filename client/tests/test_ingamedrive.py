@@ -75,6 +75,14 @@ class KeptRally(unittest.TestCase):
         self.assertFalse(self.check(True, 1, 1))      # (a one-stage daily's, left by MAIN MENU)
         self.assertTrue(self.check(True, 1, 3))       # (a championship's leg half done: kept)
 
+    def test_no_save_yet_is_no_rally_and_one_that_cant_be_read_is(self):
+        """28 Dec 2026: the game had written no save on the PC, and DRIVE warned of a rally that would be closed."""
+        none = os.path.join(tempfile.mkdtemp(), 'SaveGames', 'PlayerDataSaveSlot.sav')
+        with mock.patch('acr_daily.ingamedrive.saveslot.SAVE', none):
+            self.assertFalse(d.rally_in_progress())
+        with mock.patch('acr_daily.ingamedrive.saveslot.read_save', side_effect=PermissionError('in use')):
+            self.assertTrue(d.rally_in_progress())
+
 
 class Why(unittest.TestCase):
     def test_continue_with_no_rally_in_the_game(self):

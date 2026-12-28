@@ -463,7 +463,7 @@ local function tile_heal(t)
         return
     end
     local sb = find(page.WidgetTree.RootWidget, TILE_SLOT)
-    if not sb then return end
+    if not sb then return main end
     local why = nil
     if not (menu.tile and menu.tile:IsValid() and menu.main and menu.main:IsValid() and menu.page and menu.page:IsValid()
             and menu.sb and menu.sb:IsValid()) then
@@ -477,10 +477,11 @@ local function tile_heal(t)
     elseif not tile_ok() then
         why = "slot refilled"
     end
-    if not why then return end
+    if not why then return main end
     menu.tile = nil
     local ok = make_tile(t)
     log("tile: made again (%s): %s", why, ok and "ok" or "failed")
+    return main                                      -- (the menu on screen, for menu_under)
 end
 
 -- the tile clicked (the mouse): the game's buttons all go through this
@@ -1249,6 +1250,19 @@ local function game_menu(on)
     end
 end
 
+local function menu_under(main)
+    -- The game's menu come up under pages that were there first: after a stage they are open while the menu's level still
+    -- loads, with no menu yet to put away, and its tiles were then over the story's scenes, taking presses (28 Dec 2026).
+    -- Looked at with the tile, twice a second while the pages are up.
+    if not (main and main:IsValid()) then return end
+    local h, same = menu.hidden_main, false
+    if h and h:IsValid() then same = h:GetAddress() == main:GetAddress() end
+    if same and main:GetVisibility() == K.COLLAPSED then return end
+    if not same then menu.main_vis = nil end         -- (that was the old one's)
+    game_menu(false)
+    log("the game's menu came up under the pages: put away")
+end
+
 -- The wheel's / pad's arrows (0.2, 21 Nov 2026): the app sends the arrow keys for them, but the wheel's own press
 -- reaches the game too, and its hidden main menu takes the keyboard focus off the pages: the key then moved nothing.
 -- So while the pages are on screen, the focus is put back on the last button of theirs that had it (focus_guard);
@@ -1804,7 +1818,8 @@ function M.tick(t)
     -- the tile: on MULTIPLAYER while the app runs (made again after the menu is: a stage and back)
     if frame % 30 == 0 then
         if alive and world_name and world_name:find("MainMenu", 1, true) then
-            pcall(tile_heal, t)
+            local ok, main = pcall(tile_heal, t)
+            if shown then pcall(menu_under, ok and main or main_menu()) end
         end
         if tile_ok() then
             menu.sb:SetVisibility(alive and K.SELF_HIT or K.COLLAPSED)

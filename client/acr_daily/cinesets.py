@@ -642,7 +642,9 @@ def se_dead():
 def se_saved():
     s = ambulance([thing(DRESS, 'PlasticChairA', -1.35, 0.95, 0.0, 200.0)])
     s.put('lasse', -1.35, 0.9, 290.0, 'sit').put('dan', -0.6, -0.5, 'lasse', 'pockets').put('medic', -2.4, 0.4, 'lasse', 'notes').put('gareth', 1.8, 0.4, 190.0, 'stand')
-    s.speaks('lasse', 'dan', 1, up=1.35, head=1.12, dist=2.0, ang=20.0).speaks('dan', 'lasse', -1, up=1.5, dist=2.0)
+    # (he sits bent over his knees: his head is half a metre before the chair and low, so the camera is too)
+    s.d['by']['lasse'] = shot((-1.62, -1.25, .92), (-1.19, .48, 1.0), 31, to=(-1.58, -1.1, .92), s=8.0, focus=1.75, eye=18.0)
+    s.speaks('dan', 'lasse', -1, up=1.5, dist=2.0)
     s.wide(shot((-0.4, -4.8, 1.6), (-1.6, 1.0, 1.1), 42, to=(-0.5, -4.2, 1.55), s=12.0), shot((4.8, -1.6, 1.5), (-2.4, 0.8, 1.2), 36, to=(4.2, -1.3, 1.5), s=11.0))
     return s
 
@@ -856,6 +858,8 @@ def police():
         [lamp(-.15, 0.0, 2.5, 44, 'E6F0FF', 7.0, k='rect', pitch=-90.0, w=.3, h=1.2, flicker=.35), lamp(0.0, 0.0, 1.2, 5, 'BFD0E0', 5.0, soft=.6, shadow=False)], ev=-2.1)
     s.put('vaughan', 0.90, 0.0, 180.0, 'sit2').put('dan', -0.90, 0.0, 0.0, 'sit2', 'dan_c', at=4.0)
     s.talk('dan', 'vaughan', 1, up=1.28, head=1.14, dist=1.8, eye=9.0)
+    for k in s.d['by']['vaughan']:                           # (her pale face right under the tube: white in Daniel's light)
+        k.update(eye=2.0, ev=-.8)
     s.wide(shot((-2.2, 1.75, 1.75), (0.3, -0.2, 1.0), 52, to=(-2.0, 1.5, 1.7), s=12.0), shot((1.9, 1.7, 1.6), (-0.6, -0.1, 1.0), 46, to=(1.7, 1.5, 1.55), s=11.0), shot((0.0, 2.0, 1.35), (0.0, 0.0, 1.05), 56, to=(0.0, 1.8, 1.3), s=11.0))
     s.move('vaughan alone', {'who': 'dan', 'gone': True}, {'who': 'vaughan', 'act': 'desk'})
     return s

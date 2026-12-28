@@ -3,9 +3,15 @@
 -- view on its camera, a cut by the app's word; away again, nothing stays and the level is as it was. Nothing the engine
 -- may have cleared away meanwhile is used again. People come and go, a car of many pieces drives with its lamps, a board has
 -- its word on it and goes with who holds it, their hands up behind it all along; snow falls; the set's own sun is left on.
+-- The menu's own cameras, a sequence that asks for the view again every frame, never get it while a set is seen.
 local actors, views, asked, late = {}, {}, {}, {}
+local frame, slow, pc, menu_cam = 0, {}, nil, nil        -- (slow: a mesh the graphics card has nothing for before that frame)
 local age = 0                                            -- (one up each time the engine clears what nobody uses)
-local function obj(t) t.IsValid = t.IsValid or function(s) return not s.dead end return t end
+local function obj(t)
+    t.IsValid = t.IsValid or function(s) return not s.dead end
+    t.GetAddress = t.GetAddress or function(s) return tostring(s) end
+    return t
+end
 local function thing(path)
     local o = {path = path, born = age}
     function o:IsValid() return true end
@@ -42,13 +48,17 @@ local gs = obj({BeginDeferredActorSpawnFromClass = function(_, _w, cls, t)
         a.AddComponentByClass = function() return c end
         a.SetActorEnableCollision = function(_, on) a.solid = on end
         a.K2_DestroyActor = function() a.dead = true end
+        a.WasRecentlyRendered = function() return pc.view ~= menu_cam and frame >= (slow[a.mesh] or 0) end
         a.K2_SetActorLocation = function(_, l) a.at = l end
         a.K2_SetActorLocationAndRotation = function(_, l, r) a.at, a.rot = l, r end
         actors[#actors + 1] = obj(a)
         return a
     end, FinishSpawningActor = function() end})
-local menu_cam = obj({name = "the menu's own camera"})
-local pc = obj({PlayerCameraManager = {GetCameraLocation = function() return {X = 100, Y = 200, Z = 300} end}, view = menu_cam})
+menu_cam = obj({name = "the menu's own camera", GetFullName = function() return "AcrCineCameraActor Menu:PersistentLevel.Cam" end})
+local orbit = obj({name = "the one round the car", GetFullName = function() return "BC_OrbitCamera_C Menu:PersistentLevel.Orbit" end})
+local seq = obj({PlaybackSettings = {bDisableCameraCuts = false},
+                 GetFullName = function() return "LevelSequencePlayer Menu:PersistentLevel.LevelSequenceActor_1.AnimationPlayer" end})
+pc = obj({PlayerCameraManager = {GetCameraLocation = function() return {X = 100, Y = 200, Z = 300} end}, view = menu_cam})
 function pc:GetViewTarget() return self.view end
 function pc:SetViewTargetWithBlend(v) self.view = v views[#views + 1] = v end
 package.loaded.UEHelpers = {GetWorld = function() return obj({}) end, GetGameplayStatics = function() return gs end,
@@ -69,6 +79,7 @@ for _, l in ipairs({sun, moon}) do
     l.SetVisibility = function(s, on) s.on = on end
 end
 function FindAllOf(k)
+    if k == "LevelSequencePlayer" then return {seq} end
     if k ~= "DirectionalLightComponent" then return nil end
     local all = {sun, moon}
     for _, a in ipairs(actors) do if not a.dead and a.cls:find("DirectionalLight") then all[#all + 1] = a.LightComponent end end
@@ -89,7 +100,16 @@ local function d(key, n, extra)
     return s
 end
 local t = 10
-local function run(data, n) for _ = 1, n or 40 do t = t + 1 / 60 print = function() end M.tick(data, "Menu", t) print = real end end
+-- (after the mod's turn the menu's sequence has its own, every frame, as in the game: the view on its camera, if it may)
+local function run(data, n)
+    for _ = 1, n or 40 do
+        t, frame = t + 1 / 60, frame + 1
+        print = function() end
+        M.tick(data, "Menu", t)
+        print = real
+        if not seq.PlaybackSettings.bDisableCameraCuts then pc.view = menu_cam end
+    end
+end
 local function alive() local k = 0 for _, a in ipairs(actors) do if not a.dead then k = k + 1 end end return k end
 
 -- the tent and the bright ball's own material not loaded at first: waited for, not left out
@@ -115,8 +135,15 @@ run(d("a", 2), 1)
 assert(eye.light == 20 and #views == 1, "a cut is the same camera, put elsewhere")
 run(d("a", 2), 300)
 assert(math.abs(pc.view.at.X - (100 - 400)) < 1, "gone where the shot goes: " .. pc.view.at.X)
+-- another of the menu's cameras takes the view: had back in the same frame, and by one more call only
+pc.view = orbit
+run(d("a", 2), 1)
+assert(pc.view ~= orbit and pc.view.cls and pc.view.cls:find("CameraActor") and #views == 2, "the view taken back")
+run(d("a", 2), 30)
+assert(#views == 2, "asked for once, not every frame: " .. #views)
 -- away: nothing stays, the level as it was
 run(nil, 2)
+assert(seq.PlaybackSettings.bDisableCameraCuts == false, "the menu's sequence has its cameras back")
 assert(alive() == 0 and M.state() == "off", "all of it away")
 assert(sun.on and not moon.on and pc.view == menu_cam, "the sun back, the moon as it was, the view too")
 -- the engine clears away what nobody uses; the same set again
@@ -204,6 +231,48 @@ run(nil, 2)
 run(d("board2", 9, {people = {{id = "x", wear = {"People/SK_Coat"}, anim = "Anim/Down", x = 0, y = 0, z = 0, yaw = 0, board = true}}}), 400)
 assert(M.ready(), "never up: given up, and seen: " .. M.state())
 run(nil, 2)
+-- a car whose body the graphics card has nothing for yet: the set is not told to stand before the body is in the picture
+-- too, nor waited for longer than it takes; and never for a car the camera has behind it
+local function with_car(key, n, x)
+    return d(key, n, {cars = {{id = "car", x = x, y = 0, z = 0, yaw = 0, pieces = {{m = "Cars/SK_Body"}, {m = "Cars/SM_Wheel", x = 1, y = 0, z = 0}}}}})
+end
+slow["/Game/Cars/SK_Body.SK_Body"] = frame + 240
+run(with_car("late", 20, 2), 200)
+assert(not M.ready() and pc.view ~= menu_cam, "looked at, and not told to stand without the car's body: " .. M.state())
+run(with_car("late", 20, 2), 80)
+assert(M.ready(), "the body there: " .. M.state())
+run(nil, 2)
+slow["/Game/Cars/SK_Body.SK_Body"] = math.huge
+run(with_car("behind", 21, -46), 60)
+assert(M.ready(), "a car behind the camera is not waited for: " .. M.state())
+run(nil, 2)
+run(with_car("never", 22, 2), 60 * 11)
+assert(not M.ready(), "still waited for")
+run(with_car("never", 22, 2), 60 * 2)
+assert(M.ready(), "and not for ever: " .. M.state())
+run(nil, 2)
+-- after a stage the game's own loading picture is over the menu's level for some seconds more: whatever stands behind it
+-- is not seen, and the app is not told that it is
+local reason = "bShowShouldLoadingScreen is true"
+local subsystem = obj({GetDebugReasonForShowingOrHidingLoadingScreen = function() return {ToString = function() return reason end} end})
+function FindFirstOf(k) return k == "LoadingScreenSubsystem" and subsystem or nil end
+run(d("after", 23), 60 * 20)
+assert(M.state():find("building", 1, true), "the game is still loading: " .. M.state())
+reason = "Keeping loading screen up for an additional 1.00 seconds to allow texture streaming"
+run(d("after", 23), 60)
+assert(M.state():find("building", 1, true), "its picture not gone yet: " .. M.state())
+reason = "Reason for Showing/Hiding LoadingScreen is unknown!"
+run(d("after", 23), 10)
+assert(not M.ready(), "gone, and what is behind it is looked at from now on: " .. M.state())
+run(d("after", 23), 20)
+assert(M.ready(), "seen: " .. M.state())
+run(nil, 2)
+subsystem.dead = true                                    -- (a game without one, or with another: as if nothing were over it)
+run(d("after2", 24), 60)
+assert(M.ready(), "nothing to ask: " .. M.state())
+run(nil, 2)
+FindFirstOf = nil
+assert(sun.on and pc.view == menu_cam and alive() == 0, "all of it away once more")
 -- the level gone with it (a stage loading): nothing of the old one is touched
 run(d("a", 6))
 local n = #views

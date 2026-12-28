@@ -134,7 +134,17 @@ is the set of that name in `cinesets.py`: where everything stands, who does what
   shine with the engine's cloud picture in the colour of the hour). The level's sun, sky and fog are out meanwhile. A shot's
   `eye` is a small lamp by the camera, for the eyes.
 - **Until a set stands**, and wherever it can't be built, the page shows its photograph, `story/pics/<set>.jpg`: the engine's own
-  picture of the set's first shot, taken in the game and cut to the page's shape by `tools/story/pictures.py stills`.
+  picture of the set's first shot, taken in the game and cut to the page's shape by `tools/story/pictures.py stills`. Take it again
+  whenever a set's first shot changes.
+- **A set is shown once all of it is drawn.** The engine leaves a piece out until its shaders are ready, and a car it has not drawn
+  since the game started can take seconds. So behind the photograph the view is on the set already, and `all_there` counts the pieces
+  drawn till the count holds still and every car before the camera has its body: a third of a second as a rule, 12 at most.
+- **After a stage the game's loading picture stays up some 5 s longer than the menu's level takes to load**: a set behind it is not
+  called seen till the game says that picture is gone (`loading` in `cine.lua`). And a scene's time waits for its place
+  (`Story._unseen`), so its first words are never spent on a logo or a photograph. SKIP and NEXT work all the same.
+- **The view is the mod's while a set stands.** The menu's own camera moves are put away with the menu and brought back after
+  (`cuts_out`, `cuts_back`), and the view is set again whenever the game takes it (`keep_view`): or the scene is a flat brown wall.
+- **The game's menu can come up after our page has**, as when a stage ends in a scene: `menu_under` in `appui.lua` puts it away.
 - **Never keep a loaded asset** in the mod from one set to the next: the engine clears away what nobody uses, and using it
   then is a crash (`tests/test_mod_cine.lua` watches for it).
 
@@ -142,8 +152,7 @@ What happens while the car stands on a stage is told in the dark, in words: a se
 
 ## What the words now ask of the sets
 
-Everything plays as it is. First, **the photographs want taking again** (`tools/story/pictures.py stills`): they still show folded arms, and
-the board with nobody holding it. Then the things said that nobody sees yet:
+Everything plays as it is. These are the things said that nobody sees yet:
 
 | Set | What would show it |
 |---|---|

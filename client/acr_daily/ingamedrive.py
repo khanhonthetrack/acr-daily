@@ -265,7 +265,7 @@ def rally_in_progress():
     yes to any Rally Weekend set up in its menu). It is the save's to set aside first (the old way: the app parks it
     with the game closed). One with no stage finished, or all of them (a daily's left behind: the user, 21 Nov 2026,
     whose next DRIVE then restarted the game), holds nothing: the set-up made in the game takes its place.
-    Unreadable: taken as one to keep."""
+    Unreadable: taken as one to keep. No save at all (the game has not written one on this PC yet): nothing in it."""
     try:
         b = saveslot.read_save()
         # (a new player's save: no Rally Weekend set up in it ever, nothing in progress. Read as unreadable, it kept
@@ -279,6 +279,8 @@ def rally_in_progress():
         # (every stage done: a one-stage daily's rally left "in progress" when its results screen was left by MAIN
         # MENU, 21 Nov 2026: nothing left in it to drive either)
         return p is None or 0 < p['done'] < len(p['stages'])
+    except FileNotFoundError:
+        return False
     except (OSError, saveslot.SaveError, KeyError):
         return True
 

@@ -227,8 +227,9 @@ class Script(unittest.TestCase):
         for c, s in STAGES:
             if s['music'] != 'none' and not storysound.sound_path(s['music']):
                 missing.add('music ' + s['music'])
-            if not os.path.exists(os.path.join(ig_story.PICS, c['pic'] + '.jpg')):
-                missing.add('pic ' + c['pic'])
+            for pic in {c['pic'], s.get('pic', c['pic'])}:
+                if not os.path.exists(os.path.join(ig_story.PICS, pic + '.jpg')):
+                    missing.add('pic ' + pic)
         self.assertEqual(sorted(missing), [])
 
     def test_every_speaker_is_somebody(self):
@@ -336,6 +337,20 @@ class Script(unittest.TestCase):
 
 
 # ---------------------------------------------------------------------- played
+
+    def test_every_stage_is_one_the_game_has(self):
+        """Chapter 1 named its two "BolleneShort2" and "...Short3": the game calls them Cut2 and Cut3, and crashed at DRIVE as it
+        picked the tyres for a stage it had no row for (28 Dec 2026). The site's list has the game's ids, and each one's name."""
+        root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        with open(os.path.join(root, 'server', 'src', 'stages.js'), encoding='utf-8') as f:
+            have = {k: v or w for k, v, w in re.findall(r"""^\s+(\w+): (?:'([^']+)'|"([^"]+)"),""", f.read(), re.M)}
+        self.assertGreater(len(have), 40)
+        for c in storyscript.CHAPTERS:
+            for s in c['stages']:
+                self.assertIn(s['stageId'], have, s['id'])
+                self.assertEqual(story.routes()[s['stageId']]['menuName'], have[s['stageId']], s['id'])
+
+
 class Played(unittest.TestCase):
     def test_driving_past_everybody(self):
         g = Game()
@@ -815,6 +830,66 @@ class Live(unittest.TestCase):
             self.assertEqual(ig.cine_seen(), live, cine)
             page = json.dumps(ig_story.scene(ig))
             self.assertEqual('story-mc_service' in page, not live, cine)
+
+    def test_a_scene_waits_for_its_place_to_be_seen(self):
+        """After the crash, and after the last stage, the scene begins while the game still loads its menu: its first words were
+        said over the game's logo (28 Dec 2026)."""
+        def lines(cine, seconds, seen=lambda n: False):
+            g = Game()
+            st, ig = g.story, g.ig
+            st.go('c7s1:after')
+            st.play()
+            ig.cine, n, got = cine, 0, []
+            ig.cine_seen = lambda: seen(n)
+            while n < seconds * 10:
+                n += 1
+                g.t += 0.1
+                st.tick(ig, g.t)
+                if st.scene.line and st.scene.line not in got:
+                    got.append(st.scene.line)
+            return len(got)
+        self.assertEqual(lines('building', 40), 1, 'its first words wait with it, on its photograph')
+        self.assertGreater(lines('building', 40, lambda n: n > 80), 3, 'seen after 8 s: it goes on')
+        self.assertGreater(lines('building', 90), 1, 'not for ever')
+        self.assertGreater(lines('failed wreck', 12), 1, 'no set to come: played over its photographs')
+        self.assertGreater(lines('off', 14), 1, 'nor where nothing is said of one')
+
+    def test_the_times_before_a_stage_are_without_it(self):
+        g = Game()
+        g.play(to='c1s2:after')                      # (both of the chapter's stages driven)
+        first, both = g.story.table('c1', 'c1s1'), g.story.table('c1')
+        self.assertNotEqual(first[0]['ms'], both[0]['ms'])
+        g.story.data['shown'] = 'c1s2'
+        g.story.drive_again()
+        page = json.dumps(ig_story.stage(g.ig))      # (DRIVE IT AGAIN: "after stage 1" had both in it)
+        self.assertIn('AFTER STAGE 1', page)
+        self.assertIn(ig_story.fmt_ms(first[0]['ms'], 1), page)
+        self.assertNotIn(ig_story.fmt_ms(both[0]['ms'], 1), page)
+
+    def test_words_over_the_picture_are_on_a_dark_strip(self):
+        g = Game()
+        st = g.story
+        st.go('c5:open')
+        st.play()
+        st.scene.skip()                              # (to the question in it: white words, over a lit table and its papers)
+        self.assertTrue(st.scene.ask)
+        dark = '"bg": "000000", "a": 0.62'
+        for live in (True, False):
+            g.ig.cine_seen = lambda: live
+            self.assertEqual(dark in json.dumps(ig_story.scene(g.ig)), live)
+        st.scene.answer('yes')
+        while not st.scene.line:
+            st.scene.next()
+        g.ig.cine_seen = lambda: True
+        self.assertIn(dark, json.dumps(ig_story.scene(g.ig)))
+
+    def test_the_last_stage_says_whose_place_it_is(self):
+        g = Game()
+        for at, words, pic in (('c7s1:stage', "You're the first car on the road", 'story-wreck'), ('c7s2:stage', "You're the last car on the road", 'story-road42')):
+            g.story.go(at)
+            page = json.dumps(ig_story.stage(g.ig))
+            self.assertIn(words, page)
+            self.assertIn(pic, page)
 
     def test_the_front_and_the_end_have_a_set_behind_them(self):
         g = Game()

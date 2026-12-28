@@ -22,6 +22,8 @@ if not ok_hands or type(Hands) ~= "table" then Hands = nil end
 local M = {}
 local UP = 160000.0                -- the set this far over the menu's camera, cm
 local MOVABLE = 2
+local STILL_S, STILL_MOST_S = 0.25, 12.0  -- nothing more coming into the picture for this long: it is all there (looked for this long at most)
+local LOADING_MOST_S = 120.0               -- (the game's own loading picture is waited for this long at most)
 local PER_FRAME, SLICE_S = 6, 0.006   -- pieces made in one frame at most, no other begun after this long (more in a slow PC's long frames)
 local CUBE, BALL = "/Engine/BasicShapes/Cube.Cube", "/Engine/BasicShapes/Sphere.Sphere"
 local SHAPE = {block = CUBE, ball = BALL, tube = "/Engine/BasicShapes/Cylinder.Cylinder", cone = "/Engine/BasicShapes/Cone.Cone"}
@@ -361,6 +363,7 @@ local function make_piece(w, p)
     if p.cols then pcall(dye, c, p.cols) end
     if p.m:find("_Hair", 1, true) then pcall(hair, c, p.hair) end
     w.all[#w.all + 1] = a
+    if p.m:find("SK_Body", 1, true) then w.body = a end
     if not w.a then w.a = a
     else pcall(function() a:K2_AttachToActor(w.a, FName("None"), 1, 1, 1, false) end) end   -- (kept where it is, from then on along)
     return true
@@ -624,6 +627,26 @@ local function sky_back()
     S.sky = nil
 end
 
+-- The menu's own cameras are a level sequence (LS_MainMenuCameras), and one that plays asks for the view again every
+-- frame: ours was on for a frame at most, and the page showed the menu's ground through the set's mist (28 Dec 2026). Its
+-- cuts are off while a set stands; it plays on meanwhile, and has the view again as soon as they are back.
+local function cuts_out()
+    S.cuts = S.cuts or {}
+    for _, q in ipairs(FindAllOf("LevelSequencePlayer") or {}) do
+        pcall(function()
+            if q:IsValid() and q:GetFullName():find("PersistentLevel", 1, true) and not q.PlaybackSettings.bDisableCameraCuts then
+                q.PlaybackSettings.bDisableCameraCuts = true
+                S.cuts[#S.cuts + 1] = q
+            end
+        end)
+    end
+end
+
+local function cuts_back()
+    for _, q in ipairs(S.cuts or {}) do pcall(function() if q:IsValid() then q.PlaybackSettings.bDisableCameraCuts = false end end) end
+    S.cuts = nil
+end
+
 local function view(on)
     local pc = UEHelpers.GetPlayerController()
     if not (pc and pc:IsValid()) then return end
@@ -635,10 +658,23 @@ local function view(on)
     end
 end
 
+-- still ours? (looked at every frame, a hundredth of a ms: the menu has another camera, the one round the car, that can
+-- take it, and a frame of the menu's ground is seen as a flash)
+local function keep_view()
+    local pc = UEHelpers.GetPlayerController()
+    if not (pc and pc:IsValid() and S.cam and S.cam:IsValid()) then return end
+    local v = pc:GetViewTarget()
+    if v and v:IsValid() and v:GetAddress() == S.cam:GetAddress() then return end
+    once("view:" .. tostring(S.key), "%s: the view taken back from %s", S.key, v and v:IsValid() and v:GetFullName() or "nothing")
+    cuts_out()
+    pc:SetViewTargetWithBlend(S.cam, 0.0, 0, 0.0, false)
+end
+
 local function strike()
     if not S then return end
     if S.seen then
         pcall(view, false)
+        cuts_back()
         sky_back()
     end
     for _, a in ipairs(S.actors) do pcall(function() if a:IsValid() then a:K2_DestroyActor() end end) end
@@ -671,6 +707,46 @@ local function hold()
         end
     end
     return looking
+end
+
+-- Is all of it in the picture? The engine leaves a piece out until the graphics card's program for it is made: seconds, for
+-- what a PC has never drawn before (r.PSOPrecache.ProxyCreationWhenPSOReady is 1 in the game: a car was its glass, its tyres
+-- and two people sat in the air for 4 s, 28 Dec 2026). So the set is looked at behind the page's still picture first, until
+-- nothing more comes into it and no car before the camera is without its body.
+local function all_there(d, t)
+    if t - S.since >= STILL_MOST_S then return true end
+    if S.looked and t - S.looked < 0.08 then return false end      -- (a ms for a big set)
+    S.looked = t
+    for _, a in ipairs(S.actors) do
+        if not S.drawn[a] then
+            local ok, yes = pcall(function() return a:WasRecentlyRendered(0.2) end)
+            if yes or not ok then S.drawn[a], S.last_new = true, t end
+        end
+    end
+    local p, l = d.cam.from, d.cam.look
+    for _, w in pairs(S.cars) do
+        -- (one far off or behind the camera may never be: its lamps' shadows alone count some of its pieces as drawn)
+        local x, y = w.x - p[1], w.y - p[2]
+        local seen = x * (l[1] - p[1]) + y * (l[2] - p[2]) > 0 and x * x + y * y < 900.0
+        if seen and not w.d.gone and w.body and not S.drawn[w.body] then
+            for _, a in ipairs(w.all) do if S.drawn[a] then return false end end
+        end
+    end
+    return t - math.max(S.since, S.last_new or 0.0) >= STILL_S
+end
+
+-- Is the game's own loading picture still over everything? After a stage the menu's level is there, and a set in it built
+-- and drawn, some 5 s before that picture goes: the page turned clear on it, and the first words after a stage were said
+-- over the game's logo (28 Dec 2026). The game says why it shows it: "bShowShouldLoadingScreen is true", then "Keeping
+-- loading screen up for an additional 1.00 seconds...", and else that the reason is unknown.
+local function loading()
+    local ok, says = pcall(function()
+        if S.loads == nil then S.loads = FindFirstOf("LoadingScreenSubsystem") or false end
+        if not S.loads or not S.loads:IsValid() then return "" end
+        local s = S.loads:GetDebugReasonForShowingOrHidingLoadingScreen()
+        return type(s) == "string" and s or s:ToString()
+    end)
+    return ok and (says:find("bShow", 1, true) or says:find("Keeping loading screen", 1, true)) ~= nil
 end
 
 function M.ready() return state == "on" end
@@ -723,18 +799,32 @@ function M.tick(d, world, t)
                 return
             end
             if hold() then return end
-            state = "on"
+            if not S.seen then
+                film(d, t)
+                S.seen, S.since, S.drawn = true, t, {}
+                if not S.keep_sky then sky_out() end
+                cuts_out()
+                view(true)
+            end
+            pcall(keep_view)
             film(d, t)
-            S.seen = true
-            if not S.keep_sky then sky_out() end
-            view(true)
-            log("%s: up, %d pieces, %d missing", d.key, S.n, S.missing)
+            lights(t)
+            if t - (S.stood or t) < LOADING_MOST_S and loading() then
+                S.stood = S.stood or t
+                S.since = t                                  -- (nothing of it counts as seen before that is gone)
+                return
+            end
+            if not all_there(d, t) then return end
+            state = "on"
+            S.shot.t = t                                     -- (its camera begins to move now that it is seen)
+            log("%s: up, %d pieces, %d missing, all in the picture after %.1f s", d.key, S.n, S.missing, t - S.since)
         end
         return
     end
     for _, p in ipairs(d.people or {}) do direct(p, t) end
     hold()
     for _, p in ipairs(d.cars or {}) do drive(p, t) end
+    pcall(keep_view)
     film(d, t)
     lights(t)
     fall(t)

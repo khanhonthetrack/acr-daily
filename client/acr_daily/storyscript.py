@@ -179,7 +179,7 @@ C1 = {
         say('gareth', "Helmet on, then. We're out in ten."),
     ],
     'stages': [{
-        'id': 'c1s1', 'name': 'TURINI', 'stageId': 'MonteCarloS1BolleneShort2Forward', 'car': 'SkodaFabiaRSRally2',
+        'id': 'c1s1', 'name': 'TURINI', 'stageId': 'MonteCarloS1BolleneCut2Forward', 'car': 'SkodaFabiaRSRally2',
         'weather': 'WT_HEAVY_CLOUDS', 'start': 20 * 3600 + 1800, 'music': 'drive1',
         'say': "The first stage of the year, at night. It's dry down here and sheet ice at the top.",
         'events': [
@@ -243,7 +243,7 @@ C1 = {
             say('danv', 'I looked at my watch. It was ten to five.'),
         ],
     }, {
-        'id': 'c1s2', 'name': "PRA D'ALART", 'stageId': 'MonteCarloS1BolleneShort3Forward', 'car': 'SkodaFabiaRSRally2',
+        'id': 'c1s2', 'name': "PRA D'ALART", 'stageId': 'MonteCarloS1BolleneCut3Forward', 'car': 'SkodaFabiaRSRally2',
         'weather': 'WT_LIGHT_SNOW', 'start': 21 * 3600 + 900, 'music': 'drive2',
         'say': "The next night. Roland is dead, it's snowing on the pass, and the rally is going ahead.",
         'before': [
@@ -1199,6 +1199,8 @@ C7 = {
     }, {
         'id': 'c7s2', 'name': 'BANC GWYN', 'stageId': 'WelesS3HafrenNorthCut2Forward', 'car': 'Peugeot208Rally4',
         'weather': 'WT_HEAVY_FOG', 'start': 23 * 3600 + 1500, 'music': 'none', 'last': True,
+        # (its own, not the chapter's: that is Daniel's stage, and Daniel's place on the road)
+        'pic': 'road42', 'about': "You're the last car on the road. There are forty-one in front of you.",
         'say': '',
         'before': [
             music('none'), pic('road42'),
