@@ -2454,7 +2454,10 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                                             'weekend' if weekend else 'single').start()
 
     def restore_click(self):
-        if not messagebox.askyesno('ACR Daily', _('Put back the game save from before the last daily set-up?')):
+        when = saveslot.latest_backup()
+        ask = _("Put back the game save of %s?\n\nWhat you've done in the game since then goes with it: results, medals, "
+                "settings. The save you have now is kept: RESTORE once more brings it back.")
+        if when and not messagebox.askyesno('ACR Daily', ask % when):
             return
         try:
             messagebox.showinfo('ACR Daily', saveslot.restore_latest())

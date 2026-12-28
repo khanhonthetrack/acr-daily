@@ -318,7 +318,7 @@
  "AUTO": "AUTO",
  "Finish or leave the stage you are on first.": "Termina o abandona primero el tramo en el que estás.",
  "CANCEL  ✕": "CANCELAR  ✕",
- "Put back the game save from before the last daily set-up?": "¿Restaurar la partida guardada de antes de la última preparación de un tramo del día?",
+ "Put back the game save of %s?\n\nWhat you've done in the game since then goes with it: results, medals, settings. The save you have now is kept: RESTORE once more brings it back.": "¿Recuperar la partida guardada del %s?\n\nLo que has hecho en el juego desde entonces se pierde: resultados, medallas, ajustes. Se conserva la partida que tienes ahora: RESTAURAR otra vez la devuelve.",
  "Record a route first.": "Graba primero una ruta.",
  "LOADING…": "CARGANDO…",
  "\n\nDRIVE works again once it is in.": "\n\nCONDUCIR vuelve a funcionar cuando llegue el tiempo.",

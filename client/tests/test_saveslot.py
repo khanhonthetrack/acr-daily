@@ -2,6 +2,7 @@
 player's save (fixtures/saves/new-player.sav: the game freshly installed, one Rally Weekend started, nothing else)."""
 import ctypes
 import os
+import shutil
 import struct
 import sys
 import tempfile
@@ -155,6 +156,46 @@ class FakeKernel32:
     def CloseHandle(self, h):
         self.closed += 1
         return 1
+
+
+class RestoringASave(unittest.TestCase):
+    """RESTORE in SETTINGS: a driver got a save from weeks before, and the one they had was gone (Discord, 27 Dec 2026)."""
+    def setUp(self):
+        self.d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, self.d, True)
+        self.save, self.back = os.path.join(self.d, 'PlayerDataSaveSlot.sav'), os.path.join(self.d, 'backups')
+        os.mkdir(self.back)
+        for k, v in (('SAVE', self.save), ('backup_dir', lambda: self.back), ('game_running', lambda: False)):
+            p = mock.patch.object(saveslot, k, v)
+            p.start()
+            self.addCleanup(p.stop)
+
+    def put(self, path, b):
+        with open(path, 'wb') as f:
+            f.write(b)
+
+    def now(self):
+        with open(self.save, 'rb') as f:
+            return f.read()
+
+    def test_says_its_date_keeps_the_one_there_and_brings_it_back(self):
+        self.assertIsNone(saveslot.latest_backup())
+        with self.assertRaises(saveslot.SaveError):
+            saveslot.restore_latest()
+        self.put(self.save, b'today')
+        self.put(os.path.join(self.back, 'PlayerDataSaveSlot-20261105-190700.sav'), b'older')
+        self.put(os.path.join(self.back, 'PlayerDataSaveSlot-20261109-210503.sav'), b'november')
+        self.put(os.path.join(self.back, 'PlayerDataSaveSlot-mine.sav'), b'a file of the player')
+        self.assertEqual(saveslot.latest_backup(), '2026-11-09 21:05')
+        self.assertIn('2026-11-09 21:05', saveslot.restore_latest())
+        self.assertEqual(self.now(), b'november')
+        saveslot.restore_latest()                      # (once more: the save of before the first press)
+        self.assertEqual(self.now(), b'today')
+
+    def test_no_save_there_now(self):
+        self.put(os.path.join(self.back, 'PlayerDataSaveSlot-20261109-210503.sav'), b'november')
+        saveslot.restore_latest()
+        self.assertEqual(self.now(), b'november')
 
 
 class ReadingWhileTheGameRuns(unittest.TestCase):

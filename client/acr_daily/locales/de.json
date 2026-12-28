@@ -318,7 +318,7 @@
  "AUTO": "AUTO",
  "Finish or leave the stage you are on first.": "Beende oder verlasse zuerst die Prüfung, auf der du bist.",
  "CANCEL  ✕": "ABBRECHEN  ✕",
- "Put back the game save from before the last daily set-up?": "Den Spielstand von vor der letzten Einrichtung einer Tagesprüfung wiederherstellen?",
+ "Put back the game save of %s?\n\nWhat you've done in the game since then goes with it: results, medals, settings. The save you have now is kept: RESTORE once more brings it back.": "Den Spielstand vom %s zurückholen?\n\nWas du seitdem im Spiel gemacht hast, geht dabei verloren: Ergebnisse, Medaillen, Einstellungen. Dein jetziger Spielstand wird aufgehoben: Noch einmal WIEDERHERSTELLEN bringt ihn zurück.",
  "Record a route first.": "Zeichne zuerst eine Strecke auf.",
  "LOADING…": "LÄDT…",
  "\n\nDRIVE works again once it is in.": "\n\nFAHREN geht wieder, sobald die Zeit da ist.",

@@ -622,15 +622,40 @@ def replace(new):
     os.replace(tmp, SAVE)
 
 
+def _backups():
+    try:
+        return sorted(n for n in os.listdir(backup_dir()) if re.fullmatch(r'PlayerDataSaveSlot-\d{8}-\d{6}\.sav', n))
+    except OSError:
+        return []
+
+
+def _when(name):
+    d = name[len('PlayerDataSaveSlot-'):-4]
+    return '%s-%s-%s %s:%s' % (d[:4], d[4:6], d[6:8], d[9:11], d[11:13])
+
+
+def latest_backup():
+    """When the save restore_latest() would put back is from ('2026-12-27 21:05', this PC's time), or None. Since DRIVE is done in the
+    running game that can be weeks ago: said before it is put back."""
+    olds = _backups()
+    return _when(olds[-1]) if olds else None
+
+
 def restore_latest():
-    """Put back the save from before the last set-up. -> message."""
+    """Put back the save from before the last set-up; the one there now is kept as the newest backup, so doing it again brings that one
+    back (a driver got a save from weeks before, and the one they had was gone: Discord, 27 Dec 2026). -> message."""
     if game_running():
         raise SaveError(_('Close Assetto Corsa Rally first.'))
-    olds = sorted(n for n in os.listdir(backup_dir()) if n.endswith('.sav')) if os.path.isdir(backup_dir()) else []
+    olds = _backups()
     if not olds:
         raise SaveError(_('No backup yet.'))
-    _copy_durable(os.path.join(backup_dir(), olds[-1]), SAVE)
-    return _('Restored the save from %s') % olds[-1][len('PlayerDataSaveSlot-'):-4]
+    with open(os.path.join(backup_dir(), olds[-1]), 'rb') as f:
+        old = f.read()
+    if os.path.exists(SAVE):
+        replace(old)                                   # (which keeps the one there now first)
+    else:
+        _copy_durable(os.path.join(backup_dir(), olds[-1]), SAVE)
+    return _('Restored the save from %s') % _when(olds[-1])
 
 
 SET_UP_AT = None      # when the app last started the game with a set-up of its own in the save (launch_game(set_up=True))

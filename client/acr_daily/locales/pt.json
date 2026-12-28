@@ -318,7 +318,7 @@
  "AUTO": "AUTO",
  "Finish or leave the stage you are on first.": "Termine ou saia primeiro da especial em que você está.",
  "CANCEL  ✕": "CANCELAR  ✕",
- "Put back the game save from before the last daily set-up?": "Restaurar o save do jogo de antes da última preparação de especial do dia?",
+ "Put back the game save of %s?\n\nWhat you've done in the game since then goes with it: results, medals, settings. The save you have now is kept: RESTORE once more brings it back.": "Restaurar o jogo salvo de %s?\n\nO que você fez no jogo desde então se perde: resultados, medalhas, configurações. O jogo salvo atual fica guardado: RESTAURAR de novo o traz de volta.",
  "Record a route first.": "Grave uma rota primeiro.",
  "LOADING…": "CARREGANDO…",
  "\n\nDRIVE works again once it is in.": "\n\nPILOTAR volta a funcionar quando o tempo chegar.",

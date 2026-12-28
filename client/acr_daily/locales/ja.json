@@ -316,7 +316,7 @@
  "AUTO": "オート",
  "Finish or leave the stage you are on first.": "まず今いるステージを完走するか、離れてください。",
  "CANCEL  ✕": "キャンセル  ✕",
- "Put back the game save from before the last daily set-up?": "最後のデイリー設定前のセーブデータに戻しますか？",
+ "Put back the game save of %s?\n\nWhat you've done in the game since then goes with it: results, medals, settings. The save you have now is kept: RESTORE once more brings it back.": "%sのセーブデータに戻しますか？\n\nそれ以降にゲームで行った内容（リザルト、メダル、設定）は失われます。現在のセーブデータは保存されます。もう一度「復元」を押すと元に戻せます。",
  "Record a route first.": "先にルートを記録してください。",
  "LOADING…": "読み込み中…",
  "\n\nDRIVE works again once it is in.": "\n\nタイムが届けば、ドライブはまた使えます。",

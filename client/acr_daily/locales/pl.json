@@ -320,7 +320,7 @@
  "AUTO": "AUTO",
  "Finish or leave the stage you are on first.": "Najpierw ukończ lub opuść odcinek, na którym jesteś.",
  "CANCEL  ✕": "ANULUJ  ✕",
- "Put back the game save from before the last daily set-up?": "Przywrócić zapis gry sprzed ostatniego ustawienia odcinka dnia?",
+ "Put back the game save of %s?\n\nWhat you've done in the game since then goes with it: results, medals, settings. The save you have now is kept: RESTORE once more brings it back.": "Przywrócić zapis gry z %s?\n\nTo, co od tego czasu udało się zrobić w grze, przepadnie: wyniki, medale, ustawienia. Obecny zapis zostanie zachowany: ponowne PRZYWRÓĆ go przywróci.",
  "Record a route first.": "Najpierw nagraj trasę.",
  "LOADING…": "ŁADOWANIE…",
  "\n\nDRIVE works again once it is in.": "\n\nJEDŹ zadziała ponownie, gdy czas dotrze.",

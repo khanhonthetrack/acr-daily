@@ -316,7 +316,7 @@
  "AUTO": "AUTO",
  "Finish or leave the stage you are on first.": "请先完成或离开你当前所在的赛段。",
  "CANCEL  ✕": "取消  ✕",
- "Put back the game save from before the last daily set-up?": "恢复上次设置每日赛段之前的游戏存档？",
+ "Put back the game save of %s?\n\nWhat you've done in the game since then goes with it: results, medals, settings. The save you have now is kept: RESTORE once more brings it back.": "恢复 %s 的游戏存档？\n\n此后你在游戏中的内容都会丢失：成绩、奖牌、设置。当前的存档会保留：再次点击“恢复”即可恢复。",
  "Record a route first.": "请先录制路线。",
  "LOADING…": "加载中…",
  "\n\nDRIVE works again once it is in.": "\n\n成绩到账后即可再次出发。",
