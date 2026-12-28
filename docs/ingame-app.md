@@ -104,6 +104,10 @@ driving depends on the pages. The game only draws.
 **Files in `%APPDATA%\ACR Daily`.** The app and the mod talk through small text files, each kept open and overwritten
 in place, with a sequence number on every write so a half-written one is skipped (opening a file that just changed
 costs several milliseconds each time, because of the virus scanner).
+The mod reads the app's three (`ingame-app.txt`, `ingame-hud.txt`, `ingame-ghosts.txt`) beside the game: each has a
+thread of `acrnative.dll` that keeps the last copy in memory (`appfile.lua`), so a read that Windows holds up makes our
+panels late and not the game (one took 3 seconds in the middle of a stage, issue #201). One of 20 ms or more is a line in
+UE4SS.log: `slow file <ms> ms: <which>, the game didn't wait for it`.
 
 | File | Direction | What |
 |---|---|---|

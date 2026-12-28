@@ -81,6 +81,7 @@ export const CHANGELOG = [
       NEW(N_("Shakedown: if the organizer allows it, you can repeat it until you start SS1. Press SHAKEDOWN AGAIN beside CONTINUE.")),
       BETTER(N_("Rallies: if you began a stage and didn't finish it, the app warns you before a second start, which ends your rally (DNF).")),
       FIX(N_("ACR Daily's box no longer covers the game's car setup page.")),
+      FIX(N_("On some PCs the game stood still for up to 3 seconds on a stage while our game mod waited for a file. The game no longer waits for it.")),
     ],
   },
   {

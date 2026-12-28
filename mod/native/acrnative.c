@@ -12,8 +12,15 @@
  *   f("alloc", size) / f("free", p)  -> zeroed memory of our own (out structs for a call), and back
  *   f("same", a, b, n)               -> true when the n bytes at a and b are the same
  *   f("key", vk)                     -> 1 while that key (a Windows virtual key) is held, the game in front; else 0
+ *   f("file", path, every)           -> a number for that file: from now on a thread of its own reads it every `every`
+ *                                       ms (the same number when asked again); nil: no thread
+ *   f("take", file)                  -> the newest copy read: its bytes, its number (another one: other words); nil: none
+ *   f("text", file, at)              -> 128 bytes of the copy taken last, from `at` on, as 16 integers (little endian,
+ *                                       0 past its end); nil past its end
+ *   f("held", file)                  -> the longest one read of it took since last asked (ms): what the game didn't wait
  * Every address is a plain Lua integer (UE4SS: object:GetAddress()). */
 #include <windows.h>
+#include <mmsystem.h>
 #include <string.h>
 #include "lua.h"
 
@@ -151,6 +158,118 @@ static int set_watch(u64 addr, int len, int rw) {
     return j.ok;
 }
 
+/* ---- the app's files, read beside the game (issue #201: a read on the game's thread that Windows held up for 3 s held
+ * the game up for 3 s). Each file has a thread of its own, so one held up doesn't hold the others. Three copies go
+ * round: the thread fills one, the game reads another, the third lies ready; each side only ever swaps its own with
+ * that one (an exchange of one number: no lock, the game never waits). A copy with the same bytes as the last isn't
+ * handed over at all. */
+#define FILES 8
+#define FRESH 4                                         /* `ready` hasn't been taken yet */
+#define FILE_MAX (16u << 20)
+#define AGAIN_MS 500                                    /* not there (or gone): looked for this often */
+#define REOPEN_MS 10000                                 /* the same bytes for this long: opened again (made anew by an old app) */
+
+struct copy { char *p; DWORD cap, n; LONG number; };
+struct kept {
+    char path[1024];
+    DWORD every;
+    struct copy c[3];
+    volatile LONG ready;                                /* the copy neither side has, | FRESH */
+    int mine;                                           /* the game's */
+    volatile LONG held;                                 /* ms */
+};
+static struct kept g_files[FILES];
+static int g_files_n;
+
+/* read shared with everything (the app keeps it open and writes it; it can be replaced or deleted meanwhile) */
+static HANDLE open_shared(const char *path) {
+    const DWORD share = FILE_SHARE_READ | FILE_SHARE_WRITE | FILE_SHARE_DELETE;
+    HANDLE h = CreateFileA(path, GENERIC_READ, share, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+    WCHAR w[1024];
+    if (h == INVALID_HANDLE_VALUE && MultiByteToWideChar(CP_UTF8, MB_ERR_INVALID_CHARS, path, -1, w, 1024))
+        h = CreateFileW(w, GENERIC_READ, share, NULL, OPEN_EXISTING, FILE_ATTRIBUTE_NORMAL, NULL);
+    return h;
+}
+
+static int read_whole(HANDLE h, struct copy *c) {
+    c->n = 0;
+    for (;;) {
+        if (c->n == c->cap) {
+            DWORD cap = c->cap ? c->cap * 2 : 1u << 16;
+            char *p = cap > FILE_MAX ? NULL : c->p ? HeapReAlloc(GetProcessHeap(), 0, c->p, cap)
+                                                  : HeapAlloc(GetProcessHeap(), 0, cap);
+            if (!p) return 0;
+            c->p = p; c->cap = cap;
+        }
+        OVERLAPPED at; memset(&at, 0, sizeof at);       /* (the place to read from: the handle isn't asynchronous) */
+        at.Offset = c->n;
+        DWORD got = 0;
+        if (!ReadFile(h, c->p + c->n, c->cap - c->n, &got, &at)) return GetLastError() == ERROR_HANDLE_EOF;
+        if (!got) return 1;
+        c->n += got;
+    }
+}
+
+static DWORD WINAPI read_thread(LPVOID arg) {
+    struct kept *k = (struct kept *)arg;
+    HANDLE h = INVALID_HANDLE_VALUE;
+    LARGE_INTEGER hz, a, b;
+    int w = 2, last = -1;                               /* the copy being filled; the one handed over last (read only) */
+    LONG number = 0;
+    ULONGLONG since = GetTickCount64();
+    QueryPerformanceFrequency(&hz);
+    for (;;) {
+        QueryPerformanceCounter(&a);
+        if (h == INVALID_HANDLE_VALUE) h = open_shared(k->path);
+        if (h != INVALID_HANDLE_VALUE && !read_whole(h, &k->c[w])) { CloseHandle(h); h = INVALID_HANDLE_VALUE; }
+        QueryPerformanceCounter(&b);
+        LONG ms = (LONG)((b.QuadPart - a.QuadPart) * 1000 / hz.QuadPart);
+        if (ms > k->held) InterlockedExchange(&k->held, ms);
+        if (h == INVALID_HANDLE_VALUE) { Sleep(AGAIN_MS); continue; }
+        if (last < 0 || k->c[w].n != k->c[last].n || memcmp(k->c[w].p, k->c[last].p, k->c[w].n)) {
+            k->c[w].number = ++number;
+            last = w;
+            w = InterlockedExchange(&k->ready, w | FRESH) & 3;
+            since = GetTickCount64();
+        } else if (GetTickCount64() - since >= REOPEN_MS) {
+            CloseHandle(h); h = INVALID_HANDLE_VALUE;
+            since = GetTickCount64();
+            continue;
+        }
+        Sleep(k->every);
+    }
+}
+
+/* -> its number (1..FILES), or 0 */
+static int keep_file(const char *path, size_t len, u64 every) {
+    static int pinned;
+    if (!len || len >= sizeof g_files[0].path) return 0;
+    for (int i = 0; i < g_files_n; i++)
+        if (!strcmp(g_files[i].path, path)) return i + 1;   /* (the scripts loaded again) */
+    if (g_files_n == FILES) return 0;
+    if (!pinned) {
+        /* this DLL stays loaded until the game ends: Lua lets go of it as its state closes, the threads still in it */
+        HMODULE m;
+        if (!GetModuleHandleExW(GET_MODULE_HANDLE_EX_FLAG_PIN | GET_MODULE_HANDLE_EX_FLAG_FROM_ADDRESS,
+                                (LPCWSTR)(void *)read_thread, &m)) return 0;
+        timeBeginPeriod(1);                             /* (Sleep to the ms, not to 15.6) */
+        pinned = 1;
+    }
+    struct kept *k = &g_files[g_files_n];
+    memcpy(k->path, path, len + 1);
+    k->every = every < 1 ? 1 : every > 1000 ? 1000 : (DWORD)every;
+    k->mine = 0; k->ready = 1;
+    HANDLE t = CreateThread(NULL, 0, read_thread, k, 0, NULL);
+    if (!t) return 0;
+    CloseHandle(t);
+    return ++g_files_n;
+}
+
+static struct kept *file_arg(lua_State *L) {
+    u64 i = i_arg(L, 2);
+    return i >= 1 && i <= (u64)g_files_n ? &g_files[i - 1] : NULL;
+}
+
 __declspec(dllexport) int acr_native(lua_State *L) {
     size_t len = 0;
     const char *op = lua_type(L, 1) == LUA_TSTRING ? lua_tolstring(L, 1, &len) : "";
@@ -192,6 +311,35 @@ __declspec(dllexport) int acr_native(lua_State *L) {
         /* (left and right swapped in Windows: the game gets them swapped, GetAsyncKeyState doesn't) */
         if ((vk == VK_LBUTTON || vk == VK_RBUTTON) && GetSystemMetrics(SM_SWAPBUTTON)) vk ^= VK_LBUTTON | VK_RBUTTON;
         lua_pushinteger(L, pid == GetCurrentProcessId() && (GetAsyncKeyState(vk) & 0x8000) ? 1 : 0);
+        return 1;
+    }
+    if (!strcmp(op, "file")) {
+        const char *path = lua_type(L, 2) == LUA_TSTRING ? lua_tolstring(L, 2, &len) : NULL;
+        int i = path ? keep_file(path, len, i_arg(L, 3)) : 0;
+        if (!i) { lua_pushnil(L); return 1; }
+        lua_pushinteger(L, i);
+        return 1;
+    }
+    if (!strcmp(op, "take")) {
+        struct kept *k = file_arg(L);
+        if (k && (k->ready & FRESH)) k->mine = InterlockedExchange(&k->ready, k->mine) & 3;
+        if (!k || !k->c[k->mine].number) { lua_pushnil(L); return 1; }
+        lua_pushinteger(L, k->c[k->mine].n);
+        lua_pushinteger(L, k->c[k->mine].number);
+        return 2;
+    }
+    if (!strcmp(op, "text")) {
+        struct kept *k = file_arg(L);
+        u64 at = i_arg(L, 3), v[16] = {0};
+        if (!k || !k->c[k->mine].number || at >= k->c[k->mine].n) { lua_pushnil(L); return 1; }
+        u64 n = k->c[k->mine].n - at;
+        memcpy(v, k->c[k->mine].p + at, n < sizeof v ? n : sizeof v);
+        for (int i = 0; i < 16; i++) lua_pushinteger(L, (lua_Integer)v[i]);   /* (Lua keeps 20 free for a C function) */
+        return 16;
+    }
+    if (!strcmp(op, "held")) {
+        struct kept *k = file_arg(L);
+        lua_pushinteger(L, k ? InterlockedExchange(&k->held, 0) : 0);
         return 1;
     }
     if (!strcmp(op, "call")) {

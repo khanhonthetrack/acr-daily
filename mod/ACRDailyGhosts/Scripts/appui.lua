@@ -150,22 +150,9 @@ end
 M.json_decode = json_decode            -- (tests)
 
 -- ---------------------------------------------------------------------- the app's file
-local f = nil
+local pages_file = require("appfile").open(FILE, "pages", 40, 1)        -- (read beside the game: no frame waits for it)
 local frame = 0
 local state = {seq = nil, seq_t = nil, rev = nil, data = nil}
-
-local function read_file()
-    if not f then
-        f = io.open(FILE, "rb")
-        if not f then return nil end
-    end
-    if not f:seek("set", 0) then
-        f:close()
-        f = nil
-        return nil
-    end
-    return f:read("a")
-end
 
 local function note(what, t0)                       -- (main.lua's slow-frame log: what took time in this frame)
     local slow = rawget(_G, "SLOW")
@@ -174,17 +161,16 @@ end
 
 local function poll_file(t)
     local t0 = os.clock()
-    local text = read_file()
+    local head = pages_file:head(t)                              -- (nil: nothing new)
     note("pages file read", t0)
-    if not text then return end
-    local seq, rev, body = text:match("^ACRAPP 1 (%d+) (%S+)\r?\n(.*)$")
+    local seq, rev, at = (head or ""):match("^ACRAPP 1 (%d+) (%S+)\r?\n()")
     if not seq then return end
     if seq ~= state.seq then
         if state.seq ~= nil then state.seq_t = t end         -- (the first one seen: maybe left by an app now closed)
         state.seq = seq
     end
     if rev ~= state.rev then
-        local json, tail = body:match("^(.-)\r?\nend (%d+)")
+        local json, tail = pages_file:all():match("^(.-)\r?\nend (%d+)", at)
         if tail ~= seq then return end                      -- (read in the middle of a write: next time)
         local t1 = os.clock()
         local data = json_decode(json)
@@ -1575,7 +1561,6 @@ function M.unload()
     drop_page()
     drop_overlay()                                       -- (WATCH's broadcast: not left behind by a dev reload)
     if chatbox then pcall(chat_close, os.clock()) end   -- (the chat's box too: one stayed on screen after a reload)
-    if f then f:close() f = nil end
     if ev_f then ev_f:close() ev_f = nil end
 end
 
@@ -1746,7 +1731,8 @@ end
 function M.tick(t)
     frame = frame + 1
     _G.ACRDAILY_MOUSE_BUSY = nil                         -- (said again below, every frame)
-    if frame % 30 == 0 then pcall(dev_probe) end
+    local slow = rawget(_G, "SLOW")
+    if frame % 30 == 0 and (DEV_LOG or not (slow and slow.moving)) then pcall(dev_probe) end   -- (no file opened while driving)
     local okw, wa, wname = pcall(function()
         local w = UEHelpers.GetWorld()
         if not (w and w:IsValid()) then return nil, nil end

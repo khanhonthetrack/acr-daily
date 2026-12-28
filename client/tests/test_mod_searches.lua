@@ -2,6 +2,7 @@
 -- player's "brief freezes every few seconds" with everything off, 5-10 Dec 2026), run outside the game with stand-ins
 -- (test_mod_searches.py runs it with any Lua found). Prints "ok" or fails.
 local here = arg[1]
+package.path = here .. "/?.lua;" .. package.path         -- (appfile.lua, as the game finds it)
 local function check(c, msg) if not c then error(msg, 2) end end
 local searches = {}
 FindAllOf = function(cls)

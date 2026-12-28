@@ -17,7 +17,7 @@ $lua = Join-Path $work 'lua-5.4.7\src'
 $core = 'lapi lcode lctype ldebug ldo ldump lfunc lgc llex lmem lobject lopcodes lparser lstate lstring ltable ltm lundump lvm lzio'.Split(' ') |
   ForEach-Object { Join-Path $lua "$_.c" }
 $out = Join-Path $here '..\ACRDailyGhosts\Scripts\acrnative.dll'
-zig cc -shared -O2 -target x86_64-windows-gnu -I $lua (Join-Path $here 'acrnative.c') @core -o $out
+zig cc -shared -O2 -target x86_64-windows-gnu -I $lua (Join-Path $here 'acrnative.c') @core -lwinmm -o $out
 if ($LASTEXITCODE) { throw "zig cc failed ($LASTEXITCODE)" }
 Remove-Item -ErrorAction SilentlyContinue ($out -replace '\.dll$', '.pdb'), ($out -replace '\.dll$', '.lib')
 Get-Item $out | Select-Object FullName, Length

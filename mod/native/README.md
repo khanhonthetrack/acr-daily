@@ -14,6 +14,8 @@ error. It has its own copy of Lua's code, the same version as UE4SS's (5.4.7), a
 | `alloc`, size / `free`, p | memory of its own, zeroed |
 | `same`, a, b, n | the n bytes at a and b equal |
 | `key`, vk | 1 while that key (a Windows virtual key) is held and the game is in front, else 0 |
+| `file`, path, every | a number for that file, read every `every` ms from now on by a thread of its own; nil: no thread (8 files at most) |
+| `take`, file / `text`, file, at / `held`, file | the newest copy's length and number; 128 of its bytes as 16 integers; the longest read since last asked (ms) |
 | `watch`, addr, len, rw / `hits` / `hit`, i, frame | testing: a hardware breakpoint on the game thread, each new call stack kept |
 
 Addresses are plain Lua integers (`object:GetAddress()`).
@@ -26,6 +28,11 @@ lua-5.4.7.tar.gz from lua.org and checks its hash). The DLL is committed beside 
 
 `stopsave.lua`: the game's NEXT STAGE save made on the results screen, the car stopped (see its header). Its four game
 functions are found by their bytes (`SIG`); a game update that changes any of them turns it off, nothing else.
+
+`appfile.lua`: `file`, `take`, `text`, `held`, the app's three files read beside the game. Three copies of each go round
+(one the thread fills, one the game reads, one ready between them), swapped by one interlocked exchange: the game never
+waits, not even for a lock. The text goes to Lua as integers (`string.pack` puts it together), so this DLL still makes no Lua
+object. The first `file` pins the DLL until the game ends: Lua lets go of it as its state closes, with the threads in it.
 
 `freecam.lua`: `key`, whether a key the game thinks is down really is (one let go while a page's button had the
 keyboard never came up for the game).

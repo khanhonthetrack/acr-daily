@@ -43,9 +43,9 @@ UE4SS_FILES = {  # in the zip -> under Win64
 }
 MOD = 'ACRDailyGhosts'
 MOD_FILES = ('main.lua', 'wheels.lua', 'hud.lua', 'hudkit.lua', 'appui.lua', 'drive.lua',   # (hud.lua, hudkit.lua: the displays in
-             'stopsave.lua', 'freecam.lua', 'world.lua', 'acrnative.dll')   # (world.lua: the school's FREE ROAM in the world)   # the game, ingamehud.py; appui.lua, drive.lua: ACR DAILY inside the game,
+             'stopsave.lua', 'freecam.lua', 'world.lua', 'appfile.lua', 'acrnative.dll')   # (world.lua: the school's FREE ROAM in the world)   # the game, ingamehud.py; appui.lua, drive.lua: ACR DAILY inside the game,
                                      # ingameapp.py; stopsave.lua + acrnative.dll: the game's NEXT STAGE save on the results
-                                     # screen, mod/native)
+                                     # screen, mod/native; appfile.lua: the app's files read by a thread of that DLL)
 MOD_LINE = '%s : 1' % MOD
 MANIFEST = 'ue4ss/ACRDaily-install.json'
 LEFTOVERS = ('ue4ss/UE4SS.log', 'ue4ss/Mods/mods.txt')      # UE4SS's own log; ours: the mod list we wrote
