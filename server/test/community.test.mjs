@@ -160,10 +160,10 @@ test('other tools\' stages: Lousã to an app that installs it (0.1.6 on), WRC Ge
   assert.deepEqual(ids(catalog('', { app: '0.1.5' })), ['acrdaily-london']);
   const testIds = ids(catalog('', { test: true }));
   assert.deepEqual(testIds, ['acrdaily-london', 'hattori-lousa', 'oxmod-thierache-s1', 'oxmod-chemin-erables',
-    'palahi-tossa-full', 'palahi-semetin', 'neyte-rallye-du-touquet', 'seby31-crequy',
+    'palahi-semetin', 'neyte-rallye-du-touquet', 'seby31-crequy',
     'acrp-goworow', 'acrp-spalona', 'acrp-spalona-1983', 'acrp-goworow-gravel', 'acrp-goworow-snow', 'acrp-jaszkowa', 'acrp-czarna-gora', 'sknn-rp24-szuter',
     'contour-el-habal', 'contour-panuco', 'contour-free-draw-hairpin', 'pf-fafe', 'vbrdjgreg-giraglia']);
-  assert.equal(testIds.length, 21);
+  assert.equal(testIds.length, 20);
   for (const app of ['0.1.6', '0.1.7', '0.2.0']) {
     assert.deepEqual(ids(catalog('', { app })), ['acrdaily-london', 'hattori-lousa']);
   }
@@ -189,29 +189,13 @@ test('other tools\' stages: Lousã to an app that installs it (0.1.6 on), WRC Ge
   assert.deepEqual(ids(await ask('ACR-Daily/0.1.5.12 public')), testIds);
 });
 
-test('Tossa de Mar: Albert Palahí\'s demo, from his own site, apps from 0.2.8, credited with his Patreon', (t) => {
-  t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 24, 12) });      // (before TOSSA_FROM)
-  const ids = (c) => c.categories[0].items.map((it) => it.id);
-  assert.ok(!ids(catalog('', { app: '0.2.7' })).includes('palahi-tossa'));     // (its stage switch takes it for Sando's)
-  const it = catalog('', { app: '0.2.8' }).categories[0].items.find((x) => x.id === 'palahi-tossa');
-  assert.ok(it);
-  assert.equal(it.package.zip.url, 'https://mx5worldsimseries.com/mod/ACR_Tossa_Sant_Feliu_DEMO_Installer_v0.9.2.zip');
-  assert.deepEqual(it.package.files.map((f) => f.name), ['pak', 'ucas', 'utoc'].map((x) => `tossasantfeliudemo_P.${x}`));
-  assert.ok(it.package.files.every((f) => f.sha256.length === 64 && f.from.endsWith('/paks/' + f.name)));
-  assert.equal(it.author, 'Albert Palahí');
-  assert.match(it.credits, /Albert Palahí \(patreon\.com\/cw\/AlbertPalahi\)/);
-  assert.deepEqual(it.support, { name: 'Patreon', url: 'https://www.patreon.com/cw/AlbertPalahi' });
-  assert.equal(itemOfStage('wrcgtossanord').id, 'palahi-tossa');
-  assert.equal(it.group, 'palahi');
-});
-
-test("Albert Palahí's full Tossa and Semetín (24 Dec 2026): from his public Patreon post, one stage container each", (t) => {
+test("Albert Palahí's Semetín (24 Dec 2026): from his public Patreon post, one stage container (his Tossa is ACR Launcher's: tossalauncher.test.mjs)", (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 25, 4) });
   const items = (app) => catalog('', { app }).categories[0].items.filter((x) => x.author === 'Albert Palahí');
   assert.deepEqual(items('0.2.28').map((x) => x.id), []);
-  const [tossa, sem] = items('0.2.29');
-  assert.deepEqual([tossa.id, sem.id], ['palahi-tossa-full', 'palahi-semetin']);
-  for (const [it, stem, n] of [[tossa, 'tossasantfeliu_P', 6], [sem, 'semetin_30_P', 2]]) {
+  const [sem, ...more] = items('0.2.29');
+  assert.deepEqual([sem.id, more.length], ['palahi-semetin', 0]);
+  for (const [it, stem, n] of [[sem, 'semetin_30_P', 2]]) {
     const p = it.package;
     assert.match(p.zip.url, /^https:\/\/www\.patreon\.com\/file\?h=179189650&m=\d+$/);
     assert.match(p.version, /^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$/, 'a version the app takes');
@@ -220,7 +204,6 @@ test("Albert Palahí's full Tossa and Semetín (24 Dec 2026): from his public Pa
     assert.equal(it.stages.length, n);
     assert.ok(COMMUNITY_EVENT_GROUPS.includes(it.group) && !('off' in it) && !('changes' in it));
   }
-  assert.deepEqual(tossa.package.replaces.items, ['palahi-tossa']);
   assert.match(sem.credits, /ČÚZK.*OpenStreetMap/s);
 });
 

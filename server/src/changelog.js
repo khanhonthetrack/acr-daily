@@ -75,6 +75,15 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.2.35', date: '2026-12-28', title: N_("Wet and snowy roads in rallies"), photo: 'sweden-4',
+    changes: [
+      NEW(N_("Rallies: the organizer can set the road at the start of each stage: dry, damp, wet, soaked, some snow or covered in snow.")),
+      NEW(N_("Shakedown: if the organizer allows it, you can repeat it until you start SS1. Press SHAKEDOWN AGAIN beside CONTINUE.")),
+      BETTER(N_("Rallies: if you began a stage and didn't finish it, the app warns you before a second start, which ends your rally (DNF).")),
+      FIX(N_("ACR Daily's box no longer covers the game's car setup page.")),
+    ],
+  },
+  {
     version: '0.2.34', date: '2026-12-28', title: N_("A clear view of the results in ranked rallies"), photo: 'alsace',
     changes: [
       FIX(N_("Ranked and World Rally Series: our big BREAK board no longer covers NEXT STAGE and the times on the game's results screen.")),

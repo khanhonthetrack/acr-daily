@@ -167,7 +167,7 @@ export function libraryRow(m) {
     image: THEIRS.shown ? pictureOf(m.image) : null, about: THEIRS.shown && !badWord(text(m.description, 300)) ? text(m.description, 300) || null : null, url: https(d.url), size: Math.round(+d.size) || 0 };
 }
 
-/** The catalogue's own item an entry is the very file of, or has the same containers as (Costa Brava: Albert Palahí's), or null. */
+/** The catalogue's own item an entry is the very file of, or has the same containers as, or null. */
 export function ownItem(r) {
   const paks = new Set(r.paks.map(low));
   return COMMUNITY.flatMap((c) => c.items).find((it) => {

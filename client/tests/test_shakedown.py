@@ -306,6 +306,38 @@ class Career(unittest.TestCase):
         ev['entry']['done'] = 2
         self.assertIsNone(leagueui.budget_refusal(ev))
 
+    def test_driven_again_where_its_maker_lets_us(self):
+        # (issue #199: SHAKEDOWN AGAIN, once it is behind me and until SS1 starts)
+        again = {'shakedownAgain': True}
+        self.assertTrue(leagues.can_repeat(event(running(1), again)))
+        for ev in (event(running(1)), event(running(0), again), event(running(2), again), event(None, again), None,
+                   event(running(1, status='dnf'), again), dict(event(running(1), again), kind='live'),
+                   dict(event(running(1), again), status='closed')):
+            self.assertFalse(leagues.can_repeat(ev))
+        ev = event(running(1), again)
+        ui, asked, driven = UI(ev, 1), [], []
+        ui.api = types.SimpleNamespace(shakedown_again=lambda eid: asked.append(eid) or {'status': 'running', 'done': 0})
+        ui.root, ui.league_drive = None, lambda eid: driven.append((eid, ev['entry']['done'], ui.league_run))
+        with mock.patch.object(leagueui.threading, 'Thread', lambda target, daemon=None: types.SimpleNamespace(start=target)), \
+                mock.patch.object(leagueui, '_c', return_value=types.SimpleNamespace(ui=lambda root, fn, *a: fn(*a))):
+            ui.league_repeat(9)
+        self.assertEqual((asked, driven), ([9], [(9, 0, None)]))
+
+    def test_again_with_its_last_run_still_in_the_game(self):
+        # (set up afresh, never taken for one driven without the app)
+        for rules, want in (({'shakedownAgain': True}, ('next-leg', 0)), ({}, ('missed', 1))):
+            ev = event(running(0), rules)
+            with mock.patch.object(leagues, 'rally_state', return_value=('this', {'leg': 0, 'done': 1})), \
+                    mock.patch.object(leagues, 'is_parked', return_value=False):
+                self.assertEqual(leagues.plan(ev, b''), want)
+        sent, ui = [], UI(event(running(0), {'shakedownAgain': True}), 0)
+        ui.ingame_app, ui.ingame_drive = None, lambda setup, *a, **k: sent.append(setup)
+        with mock.patch.object(leagueui.ingamedrive, 'ready', return_value=True), \
+                mock.patch.object(leagues, 'rally_state', return_value=('this', {'leg': 0, 'done': 1})), \
+                mock.patch.object(leagues, 'is_parked', return_value=False):
+            self.assertTrue(ui._league_drive_in_game(ui.league_events[0], CAR, b''))
+        self.assertEqual([[s['track'] for s in x['stages']] for x in sent], [[STAGES[0][0]]])
+
     def test_when_it_can_be_skipped(self):
         self.assertTrue(leagues.can_skip(career_event()))
         self.assertTrue(leagues.can_skip(event(running(0))))

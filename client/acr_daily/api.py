@@ -867,6 +867,10 @@ class Api:
         {status 'running', done 1}, SS1 next."""
         return self._req('POST', '/api/events/%d/skip' % int(event_id), {'car': car}, auth=True)
 
+    def shakedown_again(self, event_id):
+        """An event's shakedown to drive once more, before SS1 (server leaguesapi.js 'again'): -> {status 'running', done 0}."""
+        return self._req('POST', '/api/events/%d/again' % int(event_id), {}, auth=True)
+
     def route(self, track):
         """A stage's route (to judge a league stage like a daily): [[x, z]...]."""
         return self._req('GET', '/api/route?track=' + urllib.parse.quote(track))['route']

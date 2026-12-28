@@ -126,7 +126,7 @@ function seasonTables(l, s) {
 // ------------------------------------------------------------------ events
 
 const stageOut = (s) => ({ no: s.no, day: s.day ?? null, name: s.name ?? null, track: s.track ?? null, lengthM: s.lengthM ?? null,
-  rally: s.rally ?? null, weather: s.weatherLabel ?? s.weather ?? null, time: s.time ?? null, serviceBefore: !!s.service,
+  rally: s.rally ?? null, weather: s.weatherLabel ?? s.weather ?? null, ...(s.road ? { road: s.road.label } : {}), time: s.time ?? null, serviceBefore: !!s.service,
   // (the stage before SS1 whose times count for nobody: SS1 is no 2 then)
   ...(s.shakedown ? { shakedown: true } : {}) });
 

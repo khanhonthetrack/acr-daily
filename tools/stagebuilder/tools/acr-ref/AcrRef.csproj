@@ -7,6 +7,8 @@
     <AssemblyName>acr-ref</AssemblyName>
     <RootNamespace>AcrRef</RootNamespace>
     <RollForward>Major</RollForward>
+    <!-- (.NET 9 and later ask Windows for its hardware-enforced stack protection: a player's install failed with it, issue #183) -->
+    <CETCompat>false</CETCompat>
     <NoWarn>$(NoWarn);CS1591</NoWarn>
   </PropertyGroup>
   <ItemGroup>

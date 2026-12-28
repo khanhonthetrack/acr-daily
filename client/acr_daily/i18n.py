@@ -176,6 +176,7 @@ DATA = (
     N_('Tarmac'), N_('Gravel'), N_('Snow'),
     N_('Clear'), N_('Light clouds'), N_('Clouds'), N_('Light fog'), N_('Fog'), N_('Light rain'), N_('Rain'),
     N_('Storm'), N_('Light snow'), N_('Snow blizzard'),
+    N_('Dry road'), N_('Damp road'), N_('Wet road'), N_('Soaked road'), N_('Some snow on the road'), N_('Snow-covered road'),
     N_('Morning'), N_('Midday'), N_('Afternoon'), N_('Evening'),
 )
 _TIME_LABEL = re.compile(r'^(.*?)\s*\((\d{1,2}:\d\d)\)$')

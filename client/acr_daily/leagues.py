@@ -173,6 +173,25 @@ def can_skip(ev):
                 and (e.get('status') or not paid_by_team))
 
 
+def can_repeat(ev):
+    """Whether SHAKEDOWN AGAIN shows on an event: its maker lets drivers repeat it (rules.shakedownAgain; server leaguesapi.js
+    'again', issue #199), mine is behind me and SS1 not started yet (the server has the last word on that)."""
+    e = (ev or {}).get('entry') or {}
+    return bool(ev and shakedown_of(ev) and (ev.get('rules') or {}).get('shakedownAgain') and ev.get('status') == 'open'
+                and ev.get('kind') != 'live' and e.get('status') == 'running' and e.get('done') == shakedown_of(ev))
+
+
+def begun(ev):
+    """The stage (0..) my entry started and never finished, when starting it again ends the rally (server leaguesapi.js 'again': each
+    stage's first start counts; issue #202), else None. Not the shakedown (it may be started again), a cancelled stage or a live
+    rally (its turns judge that)."""
+    e = (ev or {}).get('entry') or {}
+    k = e.get('onStage')
+    if e.get('status') != 'running' or k is None or k != e.get('done') or k < shakedown_of(ev) or ev.get('kind') == 'live':
+        return None
+    return None if k >= len(ev['stages']) or ev['stages'][k].get('cancelled') else k
+
+
 def legs_text(ev, ls):
     """The legs (legs()) by their stages: 'SS1-SS5, SS6'."""
     sd = shakedown_of(ev)
@@ -257,6 +276,9 @@ def calendar(ev, leg=0, split=None, start=None):
         # (dynamic weather: what it turns to and the server's seed, the same for every driver: ingamedrive.setup_of)
         if s.get('turnsToGame') in rallyweekend.WEATHERS and isinstance(s.get('weatherSeed'), int):
             c.update(turnsTo=s['turnsToGame'], seed=s['weatherSeed'], lengthM=s.get('lengthM') or 0)
+        r = s.get('road')                          # (the road as it starts, set by the organizer: server conditions.js ROADS)
+        if isinstance(r, dict):
+            c['road'] = tuple(max(0.0, min(1.0, float(r.get(x) or 0))) for x in ('wet', 'snow'))
         out.append(c)
     return out
 
@@ -570,8 +592,11 @@ def changed_in_game(w, ev):
         def wet_changed(s, c):
             if c['weather'] not in rallyweekend.WEATHERS or s.get('weather') != rallyweekend.WEATHERS.index(c['weather']):
                 return False
-            return abs(s.get('wetness', 0) - rallyweekend.WETNESS.get(c['weather'], 0.0)) > 0.01
-        if any(s.get('grip', rallyweekend.GRIP) != rallyweekend.GRIP or s.get('snow', 0) > 0.001 or wet_changed(s, c)
+            return abs(s.get('wetness', 0) - rallyweekend.road_of(c)[0]) > 0.01
+
+        def snow_changed(s, c):
+            return abs(s.get('snow', 0) - (c['road'][1] if c.get('road') else 0.0)) > 0.001
+        if any(s.get('grip', rallyweekend.GRIP) != rallyweekend.GRIP or snow_changed(s, c) or wet_changed(s, c)
                for s, c in zip(have, cal)):
             out.append(N_('track conditions'))
         # (a stage with dynamic weather runs its time at 1x, the game's switch on with the event's target and seed:
@@ -979,6 +1004,8 @@ def plan(ev, b, events=()):
             if restored(b, ev, done) is not None:
                 return 'restore', done
             return 'resume', p['done']
+        if state == 'this' and done < shakedown_of(ev) and (ev.get('rules') or {}).get('shakedownAgain'):
+            return 'next-leg', 0                    # (the shakedown to drive again, its last run still in the game: set up afresh)
         if state == 'this' and (done < shakedown_of(ev) or (ev.get('rules') or {}).get('retire')):
             # (the shakedown too, whatever the rules say: it counts for nothing)
             # stages driven without the app watching: with the event's retirement rule they count as retired (the

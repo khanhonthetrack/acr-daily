@@ -173,7 +173,7 @@ steps[3] = function(t)
         w.StartingTime.TimeSeconds = st.start + 0.0
         w.TimeSpeed = dyn and 1 or 0         -- time stands still: the same light for everyone (1x with dynamic weather)
         w.StartingWetness = (st.wet or 0) + 0.0
-        w.StartingAccumulatedSnow = 0.0
+        w.StartingAccumulatedSnow = (st.snow or 0) + 0.0   -- (an event's road: 0 to 1)
         w.StartingGripLevel = 4              -- optimal
     end
     local cal = c.RallyWeekendCalendar

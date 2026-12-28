@@ -302,6 +302,8 @@ def event_action(ig, ev, now):
 
 def skip_button(ev, va='c'):
     """SKIP SHAKEDOWN beside an event's button, while its shakedown is still to drive (leagueui.league_skip), or None."""
+    if leagues.can_repeat(ev):                     # (behind me, SS1 not started: once more, where its maker lets us)
+        return quiet(tab_id(TAB, 'againsd', ev['id']), _('SHAKEDOWN AGAIN'), va=va)
     return quiet(tab_id(TAB, 'skipsd', ev['id']), _('SKIP SHAKEDOWN'), va=va) if leagues.can_skip(ev) else None
 
 
@@ -377,7 +379,7 @@ def event_detail(ig, ev, w, now, photo=True):
                if budget_line(ev) else None,
                txt(hint, 16, 'medium', MUTED, wrap=True, pad=[0, 4, 0, 0]) if hint else None,
                # (the car, tyres and livery: DRIVE's own set-up screen, ig_prep.py: the page kept clean)
-               row(event_action(ig, ev, now), sp(12) if leagues.can_skip(ev) else None, skip_button(ev), *_hide_button(ev), sp(fill=1), figures, pad=[0, 16, 0, 0]),
+               row(event_action(ig, ev, now), sp(12) if leagues.can_skip(ev) or leagues.can_repeat(ev) else None, skip_button(ev), *_hide_button(ev), sp(fill=1), figures, pad=[0, 16, 0, 0]),
                pad=[22, 16, 22, 18])
     if not photo:                     # (a cup's match under the cup: its name over it)
         info['c'].insert(1, txt(ev.get('name') or '', 24, 'bold', WHITE, wrap=True, pad=[0, 4, 0, 0]))
@@ -503,7 +505,8 @@ def stage_list(ev):
         out.append(txt(_('HIDDEN'), 17, 'medium', MUTED, pad=[0, 8, 0, 0]))
     for k, s in enumerate(stages):
         km = '%.1f km' % (s['lengthM'] / 1000) if s.get('lengthM') else ''
-        when = ' · '.join(x for x in (i18n.data(s.get('weatherLabel') or ''), s.get('time') or '') if x)
+        when = ' · '.join(x for x in (i18n.data(s.get('weatherLabel') or ''), i18n.data((s.get('road') or {}).get('label') or ''),
+                                      s.get('time') or '') if x)
         if s.get('cancelled'):                     # (cancelled by the stewards, server #117: counts for nobody)
             when = _('CANCELLED')
         out.append(row(txt(_('SHAKEDOWN') if s.get('shakedown') else 'SS%d' % leagues.ss_no(ev, k), 17, 'bold', MUTED), sp(16),
@@ -1309,6 +1312,8 @@ def click(ig, action, arg):
         a.league_superrally(_int(arg))
     elif action == 'skipsd':
         a.league_skip(_int(arg))
+    elif action == 'againsd':
+        a.league_repeat(_int(arg))
     elif action == 'code':
         a.rally_code(_int(arg))
     elif action == 'jgo':

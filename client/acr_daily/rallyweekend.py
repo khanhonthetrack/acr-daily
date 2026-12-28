@@ -353,12 +353,20 @@ def _read_weekend(b, block):
     return w
 
 
-def _put_block(blk, weather_game, start_seconds, turns_to=None, seed=None):
+def road_of(st):
+    """The road a calendar's stage starts on -> (wetness, snow level), 0 to 1: its organizer's (leagues.calendar 'road'), else
+    the menu's own for its weather, and no snow."""
+    r = st.get('road')
+    return r if r else (WETNESS.get(st['weather'], 0.0), 0.0)
+
+
+def _put_block(blk, weather_game, start_seconds, turns_to=None, seed=None, road=None):
     blk = bytearray(blk)
     blk[W_TYPE] = WEATHERS.index(weather_game)
     struct.pack_into('<f', blk, W_START, float(start_seconds))
-    struct.pack_into('<f', blk, W_WET, WETNESS.get(weather_game, 0.0))
-    struct.pack_into('<f', blk, W_SNOW, 0.0)             # 0 whatever the weather, as the menu sets it
+    wet, snow = road_of({'weather': weather_game, 'road': road})
+    struct.pack_into('<f', blk, W_WET, wet)
+    struct.pack_into('<f', blk, W_SNOW, snow)            # 0 whatever the weather, as the menu sets it, or the event's
     blk[W_ACCEL] = 0          # time stands still: the same light for everyone, as the single stage dailies
     blk[W_GRIP] = GRIP        # optimal
     for at in W_RANDOM:       # the weather as set, not drawn by the game (the block is a copy of the player's own)
@@ -468,7 +476,7 @@ def apply_event(b, stages, car_id, rules=None, tail=False):
     d = w['data']
     head = bytearray(b[d:d + HEADER])
     template = head[WEATHER:WEATHER + BLOCK]
-    head[WEATHER:WEATHER + BLOCK] = _put_block(template, first['weather'], first['start'])
+    head[WEATHER:WEATHER + BLOCK] = _put_block(template, first['weather'], first['start'], road=first.get('road'))
     for at, v in settings.items():
         head[at] = v
     struct.pack_into('<i', head, OPPONENTS, 1)
@@ -478,7 +486,7 @@ def apply_event(b, stages, car_id, rules=None, tail=False):
     struct.pack_into('<i', tail, 0, 1)            # "edited": a calendar of its own, not one of the game's presets
     calendar = b''
     for st in stages:
-        blk = _put_block(template, st['weather'], st['start'], st.get('turnsTo'), st.get('seed'))
+        blk = _put_block(template, st['weather'], st['start'], st.get('turnsTo'), st.get('seed'), st.get('road'))
         calendar += (struct.pack('<i', st['day']) + saveslot._fstring(st['stage']) + blk + blk
                      + saveslot._fstring(zone_of(st)))
     body = (bytes(head[4:]) + saveslot._fstring(preset) + struct.pack('<i', len(stages)) + calendar

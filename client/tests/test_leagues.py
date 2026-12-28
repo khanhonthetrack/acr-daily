@@ -439,6 +439,18 @@ class ChangedInGame(TempDirs):
         other = dict(ev, stages=[dict(s, weatherSeed=778) if s['no'] == 2 else s for s in ev['stages']])
         self.assertEqual(leagues.changed_in_game(w, other), ['random weather'], 'another seed: other weather')
 
+    def test_the_road_at_the_start_written_as_the_event_says_and_checked(self):
+        # (issue #135: SS1 soaked, SS2 under snow, the others as their weather has them)
+        ev = event(2, B_IDS)
+        roads = {1: {'id': 'Soaked', 'wet': 1, 'snow': 0}, 2: {'id': 'SomeSnow', 'wet': 0, 'snow': 0.5}}
+        ev['stages'] = [dict(s, road=roads[s['no']]) if s['no'] in roads else s for s in ev['stages']]
+        w = rw.read_weekend(leagues.apply_plan(ev, CAR, 'setup', None, fake_save(THREE_DAYS)))
+        self.assertEqual([(s['wetness'], s['snow']) for s in w['stages'][:2]], [(1.0, 0.0), (0.0, 0.5)])
+        self.assertEqual(leagues.changed_in_game(w, ev), [])
+        self.assertEqual(leagues.changed_in_game(w, event(2, B_IDS)), ['track conditions'], "not this event's")
+        dry = rw.read_weekend(leagues.apply_plan(event(2, B_IDS), CAR, 'setup', None, fake_save(THREE_DAYS)))
+        self.assertEqual(leagues.changed_in_game(dry, ev), ['track conditions'], 'swept dry by hand')
+
     def test_hardcore_written_as_the_event_says_and_checked(self):
         """The game's Hardcore Mode (its byte 67): an event with it gets it and the levels the game locks; one without
         gets it off (a player's own Hardcore Mode doesn't carry in). Changed in the game: said, as any setting."""
@@ -1875,6 +1887,23 @@ class Matches(TempDirs):
         with mock.patch('acr_daily.saveslot.game_running', return_value=False):
             a.league_drive(2)
         a._league_setup_and_launch.assert_called_once_with(ev, CAR)
+
+    def test_a_stage_begun_and_not_finished_asks_before_its_dnf(self):
+        """(issue #202: a PC frozen on SS2, CONTINUE, and "DNF: SS2 started again" with no word before it)"""
+        a, ev = self.a, h2h(2)
+        for s in ev['stages']:
+            s['route'] = ROUTE
+        a.league_events, a._league_setup_and_launch = [ev], mock.Mock()
+        for on, yes, asked, goes in ((1, False, 1, 0), (1, True, 1, 1), (None, True, 0, 1), (0, True, 0, 1)):
+            ev['entry'] = dict({'status': 'running', 'done': 1, 'totalMs': 1, 'car': CAR['name'], 'reason': ''}, **({} if on is None else {'onStage': on}))
+            a._league_setup_and_launch.reset_mock()
+            with mock.patch('acr_daily.saveslot.game_running', return_value=False), \
+                    mock.patch('acr_daily.leagueui.messagebox.askyesno', return_value=yes) as ask:
+                a.league_drive(2)
+            self.assertEqual((ask.call_count, a._league_setup_and_launch.call_count), (asked, goes), (on, yes))
+            if asked:
+                self.assertIn('SS2', ask.call_args.args[1])
+        self.assertIsNone(leagues.begun(dict(ev, kind='live', entry={'status': 'running', 'done': 1, 'onStage': 1})))
 
 
 class ApiCalls(unittest.TestCase):

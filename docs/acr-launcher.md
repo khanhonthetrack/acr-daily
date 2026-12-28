@@ -70,7 +70,8 @@ Server: `server/src/poolmods.js`, tables `pool_mods` and `pool_runs` (`migration
 **ACR Launcher's library.** Every hour the site reads its public list (`catalog/mods.json`). For each new or changed stage or car it
 reads the names in the package's index from the library's own address: a few hundred KB, one package an hour, never the
 whole file. Those are the stage and car ids. Then it's listed: in DOWNLOADS, on the site's MODS page, and for rallies and community time trials.
-Liveries are left out. What we already have (Costa Brava) isn't listed twice.
+Liveries are left out. What our own catalogue has isn't listed twice. Costa Brava (Tossa de Mar) was ours until 28 December 2026: the library has
+the same file, so it is the library's now, with the names, roads and stars it had (`migrations/0120_tossa_launcher.sql`).
 
 - A stage can be picked for a rally from the first clean run on it, by anyone: that run gives its road and its name in the telemetry.
   (Poland's roads are in the migration, read from its files, so its maps show at once. Its names there are a guess, so it too waits for a run.)

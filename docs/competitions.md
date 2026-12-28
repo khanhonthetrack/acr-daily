@@ -52,14 +52,16 @@ rally) or imported from a spreadsheet.
 
 - **Stages.** 1 to 16, over up to four days, each day opening with a service park, with more service parks between
   stages if wanted. Each stage has its own weather, start time and, optionally, the weather it turns to during the stage
-  (the game's dynamic weather, at the same moment of everyone's run). An event can mix countries. Each country is
+  (the game's dynamic weather, at the same moment of everyone's run). A rally's or championship event's stage can also
+  start on a road the organizer picks (dry, damp, wet, soaked, some snow, snow-covered), from app 0.2.35. An event can mix countries. Each country is
   driven as a leg of its own, and so is a fourth day (the game's own menus stop at three). CONTINUE sets up the next
   leg in the running game, without a restart.
 - **Shakedown.** Optional, for rallies and championship events: one more stage before SS1, on day 1 and on a stage the
   rally doesn't use, to try the car and its setup. Its time and penalties count for nothing. Retiring on it isn't a DNF:
   the driver goes on to SS1, which always starts with a fresh car: no damage or wear is carried over (the shakedown is a Rally Weekend of its own). A
   driver who drives only the shakedown isn't in the rally's results. The shakedown has its own list of times on the event's
-  page (`shakedownResults`), and SKIP SHAKEDOWN in the app goes straight on to SS1 (`POST /api/events/:id/skip`; not in a
+  page (`shakedownResults`). The organizer can let drivers repeat it until they start SS1 (`rules.shakedownAgain`; SHAKEDOWN AGAIN in
+  the app from 0.2.35, `POST /api/events/:id/again`): only the last run is kept. SKIP SHAKEDOWN in the app goes straight on to SS1 (`POST /api/events/:id/skip`; not in a
   live rally). Tick "Shakedown before SS1" in the builder, or write
   `shakedown` in the Service park column of the event's first row in a spreadsheet. It needs ACR Daily 0.2.33
   (`SHAKEDOWN_MIN_APP` in `server/wrangler.toml`): older apps can't start such an event. In the data it is

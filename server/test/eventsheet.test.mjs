@@ -92,7 +92,7 @@ test('the league template: two rounds, the second one opening when the first clo
 test('the template: the cup\'s has no name, dates or season; the rally\'s no season', () => {
   assert.ok(!templateTable(CAT, 'cup').head.some((h) => ['Event', 'Opens', 'Closes', 'Season'].includes(h)));
   assert.ok(!templateTable(CAT, 'rally').head.includes('Season') && templateTable(CAT, 'rally').head.includes('Opens'));
-  assert.equal(templateTable(CAT, 'league').head.length, 29);
+  assert.equal(templateTable(CAT, 'league').head.length, 30);
   assert.ok(templateTable(CAT, 'league').head.includes('Camera'));
   assert.ok(templateCsv(CAT).startsWith('\ufeffEvent,Opens,'), 'the BOM that makes Excel read UTF-8');
 });
@@ -121,7 +121,7 @@ test('the Excel template: drop-downs over the lists (stages, cars, classes, weat
 test('the templates with community tracks: in the lists, importable, the Guide says how to get them and which app', async (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 25, 4) });       // (from TOUQUET_FROM on: Neyte's pack of five)
   // (the user, 14 Dec 2026: "add the community stages to the list/pool of tracks, to the csv league templates")
-  const cat = catalog([...ROUTES, { track: 'Costa Brava Rally Tram Nord', stage_id: 'WrcgTossaNord', length: 7634 },
+  const cat = catalog([...ROUTES, { track: 'Thiérache S1', stage_id: 'AcrXsThi04FullForward', length: 6774 },
     { track: 'Rallye du Touquet Frencq - Wideh', stage_id: 'FrencqWidehemV2Nord', length: 11154 },
     { track: 'Rallye du Touquet Créquy - St-Michel-sous-Bois', stage_id: 'CrequyFullForward', length: 15100 }]);
   const files = await unzip(templateXlsx(cat, 'league', { now: NOW }));
@@ -129,7 +129,7 @@ test('the templates with community tracks: in the lists, importable, the Guide s
   assert.match(dec('xl/worksheets/sheet3.xml'), /Rallye du Touquet: Frencq - Widehem/);
   assert.match(dec('xl/worksheets/sheet3.xml'), /Rallye du Touquet: Créquy - St-Michel-sous-Bois/);
   const guide = dec('xl/worksheets/sheet2.xml');
-  assert.match(guide, /Community tracks \(Costa Brava, Rallye du Touquet\)/);
+  assert.match(guide, /Community tracks \(Rallye du Touquet, Thiérache\)/);
   assert.match(guide, / Rallye du Touquet: ACR Daily 0\.2\.27 or newer\./, 'the newest app its stages need');
   // the examples stay on the game's own places (no install needed); a sheet naming them imports
   const r0 = importEvents(parseCsv(templateCsv(cat, 'league', { now: NOW })), cat, { mode: 'league', tz: 'UTC', now: NOW, seasons: [] });
@@ -520,6 +520,10 @@ test('an event downloaded as a sheet imports back as the same event: rules, clas
   assert.doesNotMatch(hard, /realistic/, "Hardcore Mode's locked settings are left empty");
   const utc = importEvents(parseCsv(hard), CAT, { mode: 'league', tz: 'Asia/Tokyo', now: NOW });
   assert.equal(utc.events[0].body.opens, Date.UTC(2026, 11, 10, 17), 'a Z date means the same moment wherever it is read');
+  // the road at the start (issue #135)
+  f.db.prepare('UPDATE league_events SET stages = ? WHERE id = ?').run(JSON.stringify(made.events[0].body.stages.map((s, k) => (k ? s : { ...s, road: 'Soaked' }))), ids[0]);
+  const wet = new TextDecoder().decode((await call(f, `/api/events/${ids[0]}/sheet.csv`, ANN)).body);
+  assert.deepEqual(importEvents(parseCsv(wet), CAT, { mode: 'league', tz: 'UTC', now: NOW }).events[0].body.stages.map((s) => s.road), ['Soaked', undefined, undefined]);
   // a cup's match copy: no dates, no season
   const cup = await call(f, `/api/events/${ids[0]}/sheet.csv?for=cup`, ANN);
   assert.doesNotMatch(new TextDecoder().decode(cup.body), /Opens|Season/);
@@ -609,6 +613,12 @@ test('Turns to, Live splits and Real weather: read and checked; the coordinates 
   const own = imp('Event,Opens,Closes,Car,Day,Stage,Time,Results to own stage,Hide times\nOwn One,2026-12-05 18:00,2026-12-09 20:00,VW Polo GTI R5,1,Wales: Afon Bidno - Severn,09:00,yes,yes');
   assert.deepEqual([own.errors, own.events[0].body.rules.ownStages, own.events[0].body.hide.times], [[], true, false]);
   assert.equal(imp(templateCsv(CAT, 'league', { now: NOW })).events[0].body.stages[1].turnsTo, 'LightRain', 'the example shows it');
+});
+
+test('Road: by its label or its first word, wrong ones named, kept through an export', () => {
+  const one = (road, o) => imp(`Event,Opens,Closes,Car,Day,Stage,Time,Road\nWet One,2026-12-05 18:00,2026-12-09 20:00,VW Polo GTI R5,1,Wales: Afon Bidno - Severn,09:00,${road}`, o);
+  assert.deepEqual(['Soaked road', 'soaked', 'Snow-covered road', ''].map((x) => one(x).events[0].body.stages[0].road), ['Soaked', 'Soaked', 'Snow', undefined]);
+  assert.match(probs(one('Muddy'))[0], /^2\|Road\|.*not a road/);
 });
 
 test('a custom event from a sheet: its session read and checked, the form\'s defaults for what is empty, one file one event', () => {

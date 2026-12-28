@@ -64,6 +64,31 @@ gp(161.0)
 SLOW.moving = false
 FOUND = nil
 
+-- the car setup page (issue #205): seen while it is open, not when the game only keeps it; no search while the car drives
+local sp = H._setup_page
+local open, active = true, true
+local fit = {IsValid = function() return true end, IsVisible = function() return open end,
+             IsInViewport = function() return true end, IsActivated = function() return active end}
+check(sp(200.0) == false and count("AcrCarSetupPage") == 1, "no setup page")
+check(sp(200.5) == false and count("AcrCarSetupPage") == 1, "not searched again at once")
+FOUND = {AcrCarSetupPage = {fit}}
+check(sp(202.1) == true, "open: seen")
+check(sp(210.0) == true and count("AcrCarSetupPage") == 2, "kept: no search while it is up")
+active = false
+check(sp(211.0) == false, "closed, the game keeps it: not up")
+active, open = true, false
+check(sp(214.0) == false, "hidden: not up")
+open = true
+SLOW.moving = true
+before = count("AcrCarSetupPage")
+for i = 1, 40 do check(sp(220.0 + i) == false, "never while driving") end
+check(count("AcrCarSetupPage") == before, "no search while driving")
+SLOW.moving = false
+check(sp(270.0) == true, "standing again")
+fit.IsActivated = nil
+check(sp(271.0) == false, "a page that can't say it is active: the displays stay")
+FOUND = nil
+
 -- drive.lua: the weather actor, not found, looked for once a second before the start, never once the clock runs
 searches = {}
 _G.ACRDAILY_OURS = true
