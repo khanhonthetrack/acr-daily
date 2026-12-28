@@ -75,7 +75,7 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
-    version: '0.2.34', date: '2026-12-27', title: N_("A clear view of the results in ranked rallies"), photo: 'alsace',
+    version: '0.2.34', date: '2026-12-28', title: N_("A clear view of the results in ranked rallies"), photo: 'alsace',
     changes: [
       FIX(N_("Ranked and World Rally Series: our big BREAK board no longer covers NEXT STAGE and the times on the game's results screen.")),
       BETTER(N_("On the results screen, the countdown to your next stage is now on a small board in the bottom right corner.")),
@@ -87,6 +87,7 @@ export const CHANGELOG = [
       FIX(N_("Your own shared mod: the app no longer keeps asking you to close the game when it is closed already.")),
       FIX(N_("DRIVE no longer restarts the game again and again after you've corrected the date on your PC.")),
       BETTER(N_("\"ACR Daily is closed\" over a stage: close it with its X. It no longer shows in replays and Photo Mode.")),
+      BETTER(N_("MODS on the website: send in your stage or car without driving it first. Once it's in DOWNLOADS, the first clean run, by anyone, opens it for events.")),
       BETTER(N_("LICENCES: if another mod keeps a test from starting, the app now names that mod's file.")),
     ],
   },
