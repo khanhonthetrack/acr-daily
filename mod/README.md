@@ -27,6 +27,7 @@ How the app and the mod talk (small text files in `%APPDATA%\ACR Daily`) is desc
 | `hud.lua`, `hudkit.lua` | The in-game displays and the widget building blocks they share with the pages. |
 | `stopsave.lua` | The NEXT STAGE save on the results screen, through the game's own functions (found by their bytes; a game update that changes them switches this off, nothing else). |
 | `wheels.lua` | Where each car's wheels sit at rest, measured in the game for every car, for ghost cars whose physics is off. |
+| `ghostload.lua` | What ghost cars may cost the game: which of them get shadows, headlights and glass, and fewer cars when the frame rate drops. Plain rules, tested outside the game. |
 | `appfile.lua` | The app's files as the scripts read them: by a thread of `acrnative.dll`, so the game never waits for a file. Without that DLL, read on the game's thread. |
 | `acrnative.dll` | A small native helper the Lua loads for `stopsave.lua`, `freecam.lua` and `appfile.lua`. Source and build: [native/README.md](native/README.md). |
 
@@ -78,9 +79,29 @@ The app plays each driver back slightly in the past, along a smooth curve throug
   models' updates stopped; lights and suspension go on), its crew and interior drawn only within 40 m, and the app sends
   the nearest 10 at most. Measured with 10 cars moving in front of you: the game thread went from 22.9 ms a frame to
   8.4 ms (4.5 ms without them).
-- Making a ghost car costs about 45 ms, a visible hitch. Ghosts that leave are hidden and kept for two minutes for the
-  next car of their model, and while you wait at the start, the models of the drivers on the stage are made ahead.
+- Making a ghost car costs 50 to 90 ms, a visible hitch. Ghosts that leave are hidden and kept for two minutes for the
+  next car of their model, and while you wait at the start, the models of the drivers on the stage are made ahead. A
+  model the game hasn't loaded yet is read by the engine's own background loader first (`LOAD.fetch`): the blocking
+  `LoadAsset` froze the game for 190 to 450 ms.
+- Only the nearest ghosts cast shadows, shine their headlights and look for the ground under every wheel; one that
+  stands still is left alone, one far behind you is moved every third frame (`ghostload.lua`).
 - Close to your car, a ghost turns see-through (SETTINGS can turn that off if it costs frames).
+- SETTINGS › In-game displays › Most cars at once: 3, 5 or 10. And if frames take longer than 25 ms with ghosts there for
+  about 3 seconds, the mod shows half of them, then half again. Where that doesn't help, the ghosts were not the
+  reason: all are shown again, and it leaves them alone for a minute or more. They come back a few at a time once
+  there is room. The camera line says it (`G <most> <seq>`), and the app tells the driver.
+
+What ten ghost cars cost (Wales at night in heavy rain, 2560×1080, RX 5700 XT, 28 Dec 2026; frames a second):
+
+| | No ghosts | Ten, 0.2.35 | Ten, 0.2.36 |
+| --- | --- | --- | --- |
+| On the start line, ten queued ahead | 67 | 44 | 54 |
+| The same with the picture drawn at 1.5 times the size (a slower graphics card) | 30 | 19 | 27 |
+| Driving among them | not measured | 33 to 40 | 43 to 48 |
+
+The dearest single thing was each car's `CarLightsSSSComponent`, a pass over the whole screen for its headlights'
+shadows: the higher the resolution, the dearer. Ghosts have it hidden. Each different model also takes about 0.13 GB of
+the graphics card's memory.
 - The relay sends each driver only the 12 nearest within 600 m in full and the rest once a second (see
   [live/README.md](../live/README.md)).
 
@@ -107,5 +128,10 @@ The app plays each driver back slightly in the past, along a smooth curve throug
 - UE4SS's `UEHelpers.GetPlayerController()` and `GetWorld()` walk every object of the engine on every call. The mod
   called them several times a frame, ghost cars off too. `main.lua` (`MINE`) puts its own in their
   place, which asks the game's `LocalPlayer`; keep every other `FindAllOf` off the frames of a stage.
+- The game's `CarLightsComponent` puts a car's lights back on every frame. `SetVisibility(false)` on one of them doesn't
+  last; `SetHiddenInGame(true)` does.
+- The game itself stands still for 70 to 140 ms when it puts your car back on the road (R), with this mod off as well.
+  The engine's garbage collection runs once an hour, or every 15 seconds while less than 500 MB of memory is free; it
+  did not lengthen a frame here either way, but `CollectGarbage()` called from a script takes 60 to 150 ms.
 - Your car's `GetVelocity()` says 0 at any speed: whether it drives is told by where it is (`SLOW.at`).
 - More in [docs/ingame-app.md](../docs/ingame-app.md#drive-without-restarting-the-game).

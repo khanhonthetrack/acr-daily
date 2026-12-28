@@ -9,6 +9,7 @@ import tempfile
 import types
 import unittest
 from types import SimpleNamespace as NS
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from acr_daily import ghostcars as gc  # noqa: E402
@@ -158,6 +159,29 @@ class TheGamesShare(unittest.TestCase):
         self.assertEqual([c[0] for c in self.ov._real_cars(f, far, {})], ['L0'])        # 520 m: still shown...
         self.assertEqual(self.ov._real_cars(f, [(c[0], (0.0, 0.0, 560.0, 0, 0, 0), *c[2:]) for c in far], {}), [])
         self.assertEqual(self.ov._real_cars(f, far, {}), [])                              # ...gone: back only by 500
+
+    def test_as_many_as_the_driver_chose(self):
+        """SETTINGS, "Most cars at once" (issue #207); all of them where the others are what you came for (WATCH)."""
+        f = types.SimpleNamespace(x=0.0, y=0.0, z=0.0)
+        cars = [('L%d' % i, (0.0, 0.0, 30.0 * (i + 1), 0, 0, 0), None, '', True, ('Car', None)) for i in range(15)]
+        self.ov.cfg['most'] = 3
+        self.assertEqual([c[0] for c in self.ov._real_cars(f, cars, {})], ['L0', 'L1', 'L2'])
+        self.ov._watching = lambda: True
+        self.assertEqual(self.ov._most(), ghostui.MAX_REAL)
+
+    def test_fewer_cars_for_the_frame_rate_said_once(self):
+        """The mod shows fewer (its camera line's G): said on the stage the first time only, noted each time."""
+        said, notes = [], []
+        self.ov.app = types.SimpleNamespace(ingame_app=types.SimpleNamespace(flash=lambda w, secs: said.append(w)))
+        with mock.patch('acr_daily.waiting.note', notes.append):
+            for g in ('', ' G 5 %d', ' G 5 %d', ' G 2 %d', '', ' G 5 %d'):
+                seq = getattr(self, 'seq', 7) + 1
+                self.seq = seq
+                self.ov._camera_text = lambda now, t='ACRDC %d 1 2 3 0 90 0 75 %d%s' % (seq, seq, g % seq if g else ''): t
+                self.assertIsNotNone(self.ov._game_camera(1920, 1080))
+        self.assertEqual(len(said), 1)
+        self.assertEqual(len(notes), 4)                                                  # 5, 2, all again, 5
+        self.assertIn('all shown again', notes[2])
 
     def test_a_shown_car_keeps_its_place(self):
         """Ten shown; an eleventh only a little nearer than the furthest of them does not swap in (a ghost made and

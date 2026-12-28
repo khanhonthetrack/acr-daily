@@ -5213,4 +5213,10 @@ export default {
   "DOWNLOADS › TRACKS: Czarna Góra can be installed now. One of our checks refused it, because much of its scenery is far from the road.": "下载 › 赛道：Czarna Góra 现在可以安装了。由于它的大部分景观离道路很远，我们的一项检查曾拒绝了它。",
   "Daniel González · WRC 2006 · tarmac and gravel": "Daniel González · WRC 2006 · 柏油和砂石",
   "Ford's 2006 World Rally Car, driven by Marcus Grönholm and Mikko Hirvonen: 300 hp, four-wheel drive, a five-speed sequential gearbox and setups for tarmac and gravel. INSTALL downloads it from Daniel González's Patreon and puts it in your game, in the BP-Ford 2007 livery. Three more liveries are in his download, to put in by hand. It's a first version: the dials, the wipers and its own damage are still to come. For practice, and for events whose organizer picks it. Picture: the real car, by Rob Oo (CC BY 2.0).": "福特 2006 年的 WRC 赛车，由马库斯·格伦霍尔姆和米科·希尔沃宁驾驶：300 马力、四轮驱动、五速序列式变速箱，并有柏油和砂石两套调校。点“安装”会从 Daniel González 的 Patreon 下载，并以 BP-Ford 2007 涂装装进你的游戏。他的下载里还有三款涂装，需要手动放入。这是第一个版本：仪表指针、雨刷和专属损伤还没有做好。可用于练习，以及主办者选用它的赛事。图片：真实赛车，摄影 Rob Oo（CC BY 2.0）。",
+  "Ghost cars that cost you far fewer frames": "幽灵车大幅降低掉帧",
+  "Driving with many ghost cars is much smoother: with ten of them at night, about a third more frames per second in our tests, and more on slower PCs.": "与多辆幽灵车同时驾驶更加流畅：在我们的测试中，夜间有十辆时帧率提高约三分之一，在较慢的电脑上提升更多。",
+  "A driver in a car your game hadn't loaded yet could freeze it for up to half a second. Now it's under a tenth of a second.": "当有车手驾驶你的游戏尚未加载的车辆出现时，游戏可能会卡住长达半秒。现在不到十分之一秒。",
+  "If ghost cars still slow your game down, ACR Daily shows fewer of them by itself and tells you. They come back once there's room.": "如果幽灵车仍然拖慢游戏，ACR Daily 会自动减少显示数量并告知你。性能有余量时会恢复显示。",
+  "SETTINGS › In-game displays › Most cars at once: choose to see the 3, 5 or 10 nearest ghost cars.": "设置 › 游戏内显示 › 同时显示的最多车辆数：可选择显示最近的 3、5 或 10 辆幽灵车。",
+  "SETTINGS › Send diagnostics now also says how busy your PC was while you drove, with a few known programs like Discord or SimHub, to find short freezes.": "设置 › 发送诊断信息 现在还会说明你驾驶时电脑的繁忙程度，以及 Discord、SimHub 等少数已知程序的占用，以便查找短暂卡顿。",
 };

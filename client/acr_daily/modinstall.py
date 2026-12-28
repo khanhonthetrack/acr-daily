@@ -43,7 +43,7 @@ UE4SS_FILES = {  # in the zip -> under Win64
 }
 MOD = 'ACRDailyGhosts'
 MOD_FILES = ('main.lua', 'wheels.lua', 'hud.lua', 'hudkit.lua', 'appui.lua', 'drive.lua', 'aids.lua',   # (hud.lua, hudkit.lua: the displays in
-             'stopsave.lua', 'freecam.lua', 'world.lua', 'appfile.lua', 'acrnative.dll')   # (world.lua: the school's FREE ROAM in the world)   # the game, ingamehud.py; appui.lua, drive.lua: ACR DAILY inside the game,
+             'stopsave.lua', 'freecam.lua', 'world.lua', 'appfile.lua', 'ghostload.lua', 'acrnative.dll')   # (world.lua: the school's FREE ROAM in the world)   # the game, ingamehud.py; appui.lua, drive.lua: ACR DAILY inside the game,
                                      # ingameapp.py; stopsave.lua + acrnative.dll: the game's NEXT STAGE save on the results
                                      # screen, mod/native; appfile.lua: the app's files read by a thread of that DLL)
 MOD_LINE = '%s : 1' % MOD
@@ -142,12 +142,11 @@ def _kernel32():
     return k
 
 
-def _game_pids(k, exe=None):
-    """The running game's process ids, or another program's (exe: its file's name) (from Windows' process list: no
-    tasklist, so no console window flashes)."""
+def _processes(k):
+    """[(process id, its file's name)] of what runs now (from Windows' process list: no tasklist, so no console window
+    flashes)."""
     import ctypes
     from ctypes import wintypes
-    from .saveslot import GAME_EXE
 
     class Entry(ctypes.Structure):                                      # PROCESSENTRY32W
         _fields_ = [('dwSize', wintypes.DWORD), ('cntUsage', wintypes.DWORD), ('th32ProcessID', wintypes.DWORD),
@@ -158,18 +157,24 @@ def _game_pids(k, exe=None):
     snap = k.CreateToolhelp32Snapshot(2, 0)                            # TH32CS_SNAPPROCESS
     if not snap or snap == ctypes.c_void_p(-1).value:
         return []
-    pids = []
+    out = []
     try:
         e = Entry()
         e.dwSize = ctypes.sizeof(Entry)
         ok = k.Process32FirstW(snap, ctypes.byref(e))
         while ok:
-            if e.szExeFile.lower() == (exe or GAME_EXE).lower():
-                pids.append(e.th32ProcessID)
+            out.append((e.th32ProcessID, e.szExeFile))
             ok = k.Process32NextW(snap, ctypes.byref(e))
     finally:
         k.CloseHandle(snap)
-    return pids
+    return out
+
+
+def _game_pids(k, exe=None):
+    """The running game's process ids, or another program's (exe: its file's name)."""
+    from .saveslot import GAME_EXE
+    want = (exe or GAME_EXE).lower()
+    return [pid for pid, name in _processes(k) if name.lower() == want]
 
 
 def _running_game_dir():

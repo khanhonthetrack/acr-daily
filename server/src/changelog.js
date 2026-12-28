@@ -75,6 +75,16 @@ const NEXT = [
 
 export const CHANGELOG = [
   {
+    version: '0.2.36', date: '2026-12-29', title: N_("Ghost cars that cost you far fewer frames"), photo: 'wales',
+    changes: [
+      BETTER(N_("Driving with many ghost cars is much smoother: with ten of them at night, about a third more frames per second in our tests, and more on slower PCs.")),
+      FIX(N_("A driver in a car your game hadn't loaded yet could freeze it for up to half a second. Now it's under a tenth of a second.")),
+      BETTER(N_("If ghost cars still slow your game down, ACR Daily shows fewer of them by itself and tells you. They come back once there's room.")),
+      NEW(N_("SETTINGS › In-game displays › Most cars at once: choose to see the 3, 5 or 10 nearest ghost cars.")),
+      NOTE(N_("SETTINGS › Send diagnostics now also says how busy your PC was while you drove, with a few known programs like Discord or SimHub, to find short freezes.")),
+    ],
+  },
+  {
     version: '0.2.35', date: '2026-12-28', title: N_("Wet and snowy roads in rallies"), photo: 'sweden-4',
     changes: [
       NEW(N_("Rallies: the organizer can set the road at the start of each stage: dry, damp, wet, soaked, some snow or covered in snow.")),

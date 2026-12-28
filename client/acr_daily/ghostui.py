@@ -37,6 +37,7 @@ PATH_DT_MS, PATH_N = 100, 30           # WATCH: the followed car's path ahead, a
 SIGHT_EVERY = 6                 # frames between two line-of-sight checks
 MOD_GONE_S = 5.0                # the mod's camera not moving on for this long: the mod is not running (boxes instead)
 MAX_REAL = 10                   # real cars in the game at most: the nearest (a crowded start line costs the game)
+MOST = (3, 5, MAX_REAL)         # ... the driver's own choice of it (SETTINGS, "Most cars at once"; issue #207)
 STICK_M = 50.0                  # a real car already there keeps its place unless another is this much nearer
 GAP_S = 0.2                     # each driver's gap to you worked out this often (not every frame: _gap)
 DRAW_OUT_M = gc.MAX_DRAW_M + 50.0   # a real car already there goes only this far away (none flickers in and out)
@@ -116,6 +117,12 @@ def ours_in_front(game):
     pid = wintypes.DWORD()
     user32.GetWindowThreadProcessId(fg, ctypes.byref(pid))
     return pid.value == os.getpid()
+
+
+def most(cfg):
+    """How many real cars at once, at most: the driver's choice (SETTINGS)."""
+    n = cfg.get('most')
+    return n if n in MOST else MAX_REAL
 
 
 def config(s):
@@ -637,9 +644,10 @@ class GhostOverlay:
                                                       mode, self._live_note())
         if self._ingame_cfg():                          # the mod puts real cars there (theirs): it is told where
             warm = {}                                   # (and which may come: made ahead while you wait, mod/README)
-            for d in others:
+            many = self._most()                         # (fewer shown: no more than those and two to spare made, every
+            for d in others:                            # model of them more for the graphics card to hold: 0.13 GB)
                 cls = gc.car_class(d.car)
-                if cls:
+                if cls and (many == MAX_REAL or sum(warm.values()) < many + 2):
                     warm[cls] = min(MAX_REAL, warm.get(cls, 0) + 1)
             if self._watching() and getattr(self.app.watch, 'tv', False):
                 # (TV: one more of each made ahead, for its replay's car: a car made at the cut was a hitch there; the
@@ -780,8 +788,28 @@ class GhostOverlay:
         except Exception:
             return {}
 
+    def _most(self):
+        """The most real cars now: the driver's choice; all of them where the others are what you came for (WATCH, the
+        school's free drive)."""
+        return MAX_REAL if self._watching() or self._roaming() else most(self.cfg)
+
+    def _limited(self, n):
+        """The mod shows n ghost cars at most, for the frame rate's sake (its camera line's G; None: all of them): said on
+        the stage the first time, and each time in official.log, for Send diagnostics."""
+        if n == getattr(self, '_limit', None):
+            return
+        self._limit = n
+        from . import waiting
+        waiting.note('ghost cars: %s' % ('all shown again' if n is None else
+                                         '%d shown at most, the frame rate was low with more' % n))
+        if n is not None and not getattr(self, '_limit_said', False):
+            self._limit_said = True
+            ig = getattr(self.app, 'ingame_app', None)
+            if ig is not None:
+                ig.flash(_('FEWER GHOST CARS: YOUR FRAME RATE WAS LOW'), 5.0)   # (not asked for: time to read it)
+
     def _real_cars(self, f, cars, rates):
-        """The cars the mod is to show: the nearest MAX_REAL within MAX_DRAW_M (one already shown: within DRAW_OUT_M,
+        """The cars the mod is to show: the nearest (_most) within MAX_DRAW_M (one already shown: within DRAW_OUT_M,
         and STICK_M nearer than it is when ranked: no swapping back and forth). -> [(id, pose, rate, their car)]"""
         shown = getattr(self, '_real', set())
         near = []
@@ -798,7 +826,7 @@ class GhostOverlay:
             if d <= gc.MAX_DRAW_M or (cid in shown and d <= DRAW_OUT_M):
                 near.append((d - (STICK_M if cid in shown else 0.0), cid, pose, car))
         near.sort(key=lambda x: x[0])
-        out = [(cid, pose, rates.get(cid), car) for _d, cid, pose, car in near[:MAX_REAL]]
+        out = [(cid, pose, rates.get(cid), car) for _d, cid, pose, car in near[:self._most()]]
         self._real = {x[0] for x in out}
         return out
 
@@ -844,6 +872,8 @@ class GhostOverlay:
             if len(vals) == 7 and not torn and seq != getattr(self, '_cam_seq', None):
                 self._cam_seq, self._cam_at, self._cam_vals, self._cam_hidden = seq, now, vals, hidden
                 self._cam_names = 'N' in groups
+                g = groups.get('G')
+                self._limited(int(g[0]) if g else None)
                 wt = getattr(getattr(self, 'app', None), 'watch', None)
                 if wt is not None and wt.on:              # (WATCH: the camera shot the mod's director is on)
                     wt.seen_shot((groups.get('W') or [None])[0])

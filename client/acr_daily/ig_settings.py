@@ -303,6 +303,7 @@ def timer_panel(a, o):
 
 
 def displays_panel(a):
+    from . import ghostui
     rows = []
     on = a.ghost_cars_on()
     under = None
@@ -319,6 +320,13 @@ def displays_panel(a):
                     row(txt(_('See-through up close'), 17, 'semi', SOFT, va='c', fill=1),
                         switch('glass', bool(cfg.get('glass', True))), pad=[0, 8, 0, 0]),
                     txt(_('A ghost near your car turns to glass. Off if it costs you frames.'), 15, 'medium', MUTED,
+                        wrap=True),
+                    row(txt(_('Most cars at once'), 17, 'semi', SOFT, va='c', fill=1),
+                        # (together as wide as ON and OFF over them: narrower, a wheel's DOWN from ON went past them)
+                        row(*[choice('most', str(n), str(n), n == ghostui.most(cfg), p=[34, 6, 34, 6],
+                                     pad=[6 if i else 0, 0, 0, 0]) for i, n in enumerate(ghostui.MOST)]),
+                        pad=[0, 8, 0, 0]),
+                    txt(_('The nearest ones. If your frame rate drops, fewer are shown automatically.'), 15, 'medium', MUTED,
                         wrap=True),
                     row(size(txt(_('Live server'), 17, 'semi', SOFT), w=160, va='c'),
                         box(edit(_id('liveServer'), cfg.get('liveServer') or '', '', fill=1), bg=PANEL2,
@@ -614,6 +622,12 @@ def click(ig, action, arg):
         cfg = ghost_cfg(a)
         if on != bool(cfg.get('glass', True)):
             cfg['glass'] = on
+            a.save_settings()
+    elif action == 'most':                           # (how many ghost cars at once: ghostui.most)
+        from . import ghostui
+        cfg = ghost_cfg(a)
+        if arg in map(str, ghostui.MOST) and int(arg) != ghostui.most(cfg):
+            cfg['most'] = int(arg)
             a.save_settings()
     elif action == 'signout':
         if a.s.get('token'):

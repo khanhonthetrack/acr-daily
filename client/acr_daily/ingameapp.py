@@ -1068,9 +1068,9 @@ class InGameApp:
         except Exception:
             return None
 
-    def flash(self, words):
-        """Said over the stage for FLASH_S (appui.lua), in place of the one before."""
-        self._flash = (words, time.monotonic() + FLASH_S)
+    def flash(self, words, secs=FLASH_S):
+        """Said over the stage for so long (appui.lua), in place of the one before."""
+        self._flash = (words, time.monotonic() + secs)
 
     def _flash_now(self):
         words, until = getattr(self, '_flash', None) or (None, 0.0)

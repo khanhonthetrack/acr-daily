@@ -40,6 +40,7 @@ from . import who
 from .names import norm, same_car, same_track
 from .recorder import RouteRecorder
 from .standings import standing
+from .beside import Beside
 from .telemetry import PacketRate, ReplaySource, SharedMemory, steam_account
 
 # Assetto Corsa Rally look: black and white, ACR red as the accent (and for LIVE), green = faster / ready,
@@ -4086,9 +4087,14 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             key = self._rate_key
         else:
             self._rate_at = -1e9
-        line = rate.feed(f, key, end=not running and not self._clock_running(paused=True))
+        over = not running and not self._clock_running(paused=True)
+        line = rate.feed(f, key, end=over)
         if line:
             waiting.note("the game's graphics packets while the clock ran: " + line)
+        beside = getattr(self, 'beside', None)
+        if beside is None:
+            beside = self.beside = Beside(waiting.note)          # (what else ran on the PC: beside.py)
+        beside.tick(running, over)
 
     def _screen_state(self):
         """What the app has on the game's screen now: 'over' (a window of the app shown on the screen the game fills),

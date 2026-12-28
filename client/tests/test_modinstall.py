@@ -64,6 +64,7 @@ class InAndOut(Base):
                                                'ue4ss/Mods/shared/UEHelpers/UEHelpers.lua', 'ue4ss/Mods/mods.txt',
                                                'ue4ss/Mods/ACRDailyGhosts/Scripts/main.lua',
                                                'ue4ss/Mods/ACRDailyGhosts/Scripts/wheels.lua',
+                                               'ue4ss/Mods/ACRDailyGhosts/Scripts/ghostload.lua',
                                                'ue4ss/Mods/ACRDailyGhosts/Scripts/hud.lua',
                                                'ue4ss/Mods/ACRDailyGhosts/Scripts/hudkit.lua',
                                                'ue4ss/Mods/ACRDailyGhosts/Scripts/appui.lua',

@@ -55,9 +55,11 @@ python admin.py state
 
 Drivers send reports from `/report` (signed in with Steam) with screenshots, the game's log and save, and the app's
 files, packed in the browser first. The app also files one by itself whenever the game loses a finished run's result,
-and SETTINGS › Send diagnostics in the game files one on request, with the app's notes, a diagnostics file (what the
-app saw of the game, Windows' own records of the game crashing or hanging, the game's crash reports, the end of the mod's
-log) and the game's save. A driver sees their reports and their status on `/report`, and gets an inbox notice when the
+and SETTINGS › Send diagnostics in the game files one on request, with the app's notes (for each run also how busy
+the PC was, its free memory, and the share of the game, ACR Daily and a fixed list of known programs like Discord and
+SimHub, `client/acr_daily/beside.py`; nothing else that runs is named), a diagnostics file (what the app saw of the
+game, Windows' own records of the game crashing or hanging, the game's crash reports, the end of the mod's log) and the
+game's save. A driver sees their reports and their status on `/report`, and gets an inbox notice when the
 status changes.
 
 Files are kept in D1 (1.9 MB each once packed, 150 MB in all) and deleted after 90 days; the text stays. Five reports a

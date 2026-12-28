@@ -58,6 +58,8 @@ local spawned_this_frame = false
 -- evening test with friends, twice; Doktor.cz and others on 0.2.24, 19 Dec 2026: crash stack DEB2C927...). Driving alone
 -- there never crashed. (A global table: main.lua is at Lua's 200-locals limit.)
 SETTLE = {S = 10, leader = nil, t = 0}
+LOAD = require("ghostload")      -- (what the ghosts cost the game, kept down: its rules. A global: the same limit)
+LOAD.s = LOAD.new()
 
 local function log(fmt, ...) print(TAG .. string.format(fmt, ...) .. "\n") end
 log("loaded")
@@ -535,6 +537,47 @@ end
 
 local classes = {}               -- class path -> UClass (or false: could not load it)
 
+-- A car model the game has not loaded yet, asked of its own loader, which reads it beside the game: LoadAsset holds the
+-- game up for it, 190 to 360 ms a model (measured 28 Dec 2026: a freeze as a driver in another car joined your stage);
+-- so, about a second, and no frame over 28 ms. -> the class, nil (being loaded: ask again), false (it can't be, or
+-- not in LOAD.WAIT_S: LoadAsset's turn). One at a time.
+LOAD.WAIT_S, LOAD.REST_S = 8, 0.3
+function LOAD.fetch(path, t)
+    local f = LOAD.fetching
+    if f and f.path ~= path then
+        if t - f.t < LOAD.WAIT_S then return nil end           -- (another one first)
+        f = nil
+    end
+    if not f then
+        f = {path = path, t = t}
+        LOAD.fetching = f
+        local ok, e = pcall(function()
+            local K = StaticFindObject("/Script/Engine.Default__KismetSystemLibrary")
+            LOAD.uuid = (LOAD.uuid or 41000) + 1
+            K:LoadAssetClass(UEHelpers.GetWorld(), K:Conv_SoftClassPathToSoftClassRef(K:MakeSoftClassPath(path)), nil,
+                {Linkage = 0, UUID = LOAD.uuid, ExecutionFunction = FName("None"), CallbackTarget = UEHelpers.GetPlayerController()})
+        end)
+        if not ok then
+            log("loading %s beside the game: %s", path, tostring(e))
+            LOAD.fetching = nil
+            return false
+        end
+        return nil
+    end
+    local c = StaticFindObject(path)
+    if c and c:IsValid() then
+        f.seen = f.seen or t                                    -- (whole when it is found; a moment more all the same)
+        if t - f.seen < LOAD.REST_S then return nil end
+        log("%s loaded beside the game in %.1f s", path:match("([^/%.]+)_C$") or path, f.seen - f.t)
+        LOAD.fetching = nil
+        return c
+    end
+    if t - f.t < LOAD.WAIT_S then return nil end
+    log("%s not loaded in %d s", path, LOAD.WAIT_S)
+    LOAD.fetching = nil
+    return false
+end
+
 local function class_for(path, me)   -- (nil: none to make now)
     -- your car's, for a car not known or not here: only once it is one. While a stage's film plays the player's pawn is
     -- the film's camera; a second one of those took the game down (28 Dec 2026)
@@ -550,6 +593,10 @@ local function class_for(path, me)   -- (nil: none to make now)
     if c and not c:IsValid() then c = nil end
     if c == nil then
         c = StaticFindObject(path)
+        if not (c and c:IsValid()) or (LOAD.fetching and LOAD.fetching.path == path) then   -- (LOAD.fetch says when)
+            c = LOAD.fetch(path, os.clock())
+            if c == nil then return nil end
+        end
         if not (c and c:IsValid()) then
             local ok, got = pcall(LoadAsset, path)
             c = StaticFindObject(path)
@@ -704,21 +751,22 @@ local function place_wheels(c, g, t)
         want = math.max(-0.55, math.min(0.55, want))
     end
     c.steer = (c.steer or 0) + (want - (c.steer or 0)) * math.min(1, dt * 8)
-    -- the ground under each wheel (near the camera only)
+    -- the ground under each wheel (near the camera only): two wheels a frame for the nearest cars, one for the others, in
+    -- turn, the rest as last found (a ray is 0.07 ms: four for each of ten cars were 2.7 ms a frame)
     local world = c.close and UEHelpers.GetWorld() or nil
-    local at, offs, n, sum = {}, {}, 0, 0
+    local at, offs, n, sum = {}, c.offs or {}, 0, 0
+    if not world then offs = {} end
+    c.offs, c.turn = offs, (c.turn or 0) % 4 + 1
     for i = 1, 4 do
         local l = c.wheels[i]
         at[i] = {X = g[1] + ax[1] * l[1] + ay[1] * l[2] + az[1] * l[3],
                  Y = g[2] + ax[2] * l[1] + ay[2] * l[2] + az[2] * l[3],
                  Z = g[3] + ax[3] * l[1] + ay[3] * l[2] + az[3] * l[3]}
-        if world then
+        if world and (offs[i] == nil or LOAD.looks(c.nearest, i, c.turn)) then
             local gz = ground(world, at[i].X, at[i].Y, at[i].Z, {c.actor})
-            if gz then
-                offs[i] = gz + l[3] - at[i].Z                -- (+: the wheel should be higher: in the ground now)
-                n, sum = n + 1, sum + offs[i]
-            end
+            offs[i] = gz and gz + l[3] - at[i].Z or false    -- (+: the wheel should be higher: in the ground now)
         end
+        if offs[i] then n, sum = n + 1, sum + offs[i] end
     end
     local target = 0
     if n >= 3 and math.abs(sum / n) < LIFT_MAX then target = sum / n end
@@ -796,10 +844,15 @@ local KEEP_TICK_CLASS = {CarLightsComponent = true}
 local NEAR_M, FAR_M = 40, 50
 local GROUND_M = 150             -- the cars this near the camera sit on the ground (four rays down each, place_wheels)
 
-local function trim(a)
+local function trim(a, c)
+    -- -> its crew's parts, its inside's (and the small parts: LOAD.small); on c: heads (the lights that light the road),
+    -- casts (the parts that cast its shadow), mute (those that never do), dark (the lights nobody sees from outside),
+    -- keeper (the game's own light switch, and in it the pass over the whole screen: LOAD_sss)
     a:SetActorTickEnabled(false)
     local scene = StaticFindObject("/Script/Engine.SceneComponent")
+    local prim, lamp = StaticFindObject("/Script/Engine.PrimitiveComponent"), StaticFindObject("/Script/Engine.LightComponent")
     local crew_parts, inside = {}, {}
+    c.heads, c.casts, c.mute, c.dark = {}, {}, {}, {}
     local comps = a:K2_GetComponentsByClass(StaticFindObject("/Script/Engine.ActorComponent"))
     local list = {}
     if type(comps) == "table" then
@@ -807,18 +860,35 @@ local function trim(a)
     else
         comps:ForEach(function(_, e) list[#list + 1] = e:get() end)
     end
-    for _, c in ipairs(list) do
-        if c and c.IsValid and c:IsValid() then
-            local cls, name = c:GetClass():GetFName():ToString(), c:GetFName():ToString()
-            if not KEEP_TICK[name] and not KEEP_TICK_CLASS[cls] and c:IsComponentTickEnabled() then
-                c:SetComponentTickEnabled(false)
-                if cls == "NiagaraComponent" or cls == "CarAudioComponent" then c:Deactivate() end
+    for _, x in ipairs(list) do
+        if x and x.IsValid and x:IsValid() then
+            local cls, name = x:GetClass():GetFName():ToString(), x:GetFName():ToString()
+            if cls == "CarLightsComponent" then c.keeper = x end
+            if not KEEP_TICK[name] and not KEEP_TICK_CLASS[cls] and x:IsComponentTickEnabled() then
+                x:SetComponentTickEnabled(false)
+                if cls == "NiagaraComponent" or cls == "CarAudioComponent" then x:Deactivate() end
             end
-            if c:IsA(scene) then
-                if crew(name) then
-                    crew_parts[#crew_parts + 1] = c
-                elseif name:find("^Internal") then
-                    inside[#inside + 1] = c
+            if x:IsA(scene) then
+                if x:IsA(lamp) then
+                    if LOAD.headlight(name) then
+                        c.heads[#c.heads + 1] = x
+                        x:SetCastShadows(false)
+                    elseif not LOAD.outside(name) then
+                        c.dark[#c.dark + 1] = x
+                        x:SetHiddenInGame(true, false)
+                    end
+                elseif crew(name) then
+                    crew_parts[#crew_parts + 1] = x
+                elseif LOAD.small(name) and x:IsVisible() then
+                    inside[#inside + 1] = x
+                end
+                if x:IsA(prim) and x.CastShadow then
+                    if LOAD.casts(name) then
+                        c.casts[#c.casts + 1] = x
+                    else
+                        c.mute[#c.mute + 1] = x
+                        x:SetCastShadow(false)
+                    end
                 end
             end
         end
@@ -826,11 +896,61 @@ local function trim(a)
     return crew_parts, inside
 end
 
-local function detail(c, me_loc)
+-- What the car gets by how near it is (LOAD.tier): its headlights on the road, its shadow; WATCH's own car: all of it,
+-- its inside lights and the game's fine shadows too. Hidden with HiddenInGame, not SetVisibility: the game's light
+-- switch sets that one back on every update of its own.
+function LOAD.set(c, d, full)
+    local was = c.tier
+    local now = LOAD.tier(was, d, c.rank or 99, LOAD.s.max ~= nil, full)
+    c.tier = now
+    local function each(list, f) for _, x in ipairs(list or {}) do if x:IsValid() then f(x) end end end
+    if not was or was.light ~= now.light then each(c.heads, function(x) x:SetHiddenInGame(not now.light, false) end) end
+    if not was or was.shadow ~= now.shadow then each(c.casts, function(x) x:SetCastShadow(now.shadow) end) end
+    if was and was.full ~= now.full then
+        each(c.dark, function(x) x:SetHiddenInGame(not now.full, false) end)
+        each(c.mute, function(x) x:SetCastShadow(now.full) end)
+        c.keep_t, c.sss_off = nil, nil
+    end
+end
+-- The game's own light switch on a ghost (its lamps on by night, off by day): let run for its first second, then for a
+-- moment every 3 s, not on every frame (0.1 ms a car). The pass over the whole screen it brings: put out as soon as it
+-- is there (made on its first update).
+function LOAD.keep(c, t)
+    local k = c.keeper
+    if not (k and k:IsValid()) then return end
+    if not c.sss_off then
+        local s = k.SSSComponent
+        if s and s:IsValid() then
+            s:SetHiddenInGame(not (c.tier and c.tier.full), false)
+            c.sss_off = true
+        end
+    end
+    c.keep_t = c.keep_t or t
+    local on = (c.tier and c.tier.full) or t - c.keep_t < 1 or (t - c.keep_t) % 3 < 0.05
+    if on ~= c.keep_on then
+        c.keep_on = on
+        k:SetComponentTickEnabled(on)
+    end
+end
+function LOAD.rank(here)                                   -- (c.rank: 1 the nearest to `here`; c.d: metres)
+    local list = {}
+    for _, c in pairs(cars) do
+        local p = c.shown
+        if p then
+            c.d = math.sqrt((p[1] - here.X) ^ 2 + (p[2] - here.Y) ^ 2 + (p[3] - here.Z) ^ 2) / 100
+            list[#list + 1] = c
+        end
+    end
+    table.sort(list, function(a, b) return a.d < b.d end)
+    for i, c in ipairs(list) do c.rank = i end
+end
+
+local function detail(c, me_loc, full)
     -- the crew (if it is shown at all: the same car as yours) and the inside, near only
-    local p = c.shown
-    local d = math.sqrt((p[1] - me_loc.X) ^ 2 + (p[2] - me_loc.Y) ^ 2 + (p[3] - me_loc.Z) ^ 2) / 100
-    c.close = d < GROUND_M                                    -- (its wheels on the ground: place_wheels)
+    local d = c.d
+    if not d then return end
+    LOAD.set(c, d, full)
+    c.close, c.nearest = d < GROUND_M, c.tier.wheels             -- (its wheels on the ground: place_wheels)
     local want = d < NEAR_M or (c.detail and d < FAR_M)
     if want == c.detail then return end
     c.detail = want
@@ -1064,14 +1184,17 @@ function SEE.off(c)
     for k = #s.kept - 1, 0, -1 do s.mass:SetMaterial(k, nil) end
 end
 function SEE.tick(c, me_loc, watching_now)
-    if c.see and (watching_now or c.painted or not SEE.on_) then
+    -- (the nearest LOAD.GLASS_CARS only, and none while fewer cars are shown for the frame rate: a whole car of glass
+    -- costs the card more than one in its paint, 1.5 to 2 ms a frame for ten of them round you)
+    local may = SEE.on_ and not LOAD.s.max
+    if c.see and (watching_now or c.painted or not may) then
         pcall(SEE.off, c)
         return
     end
-    if watching_now or c.painted or not SEE.on_ or c.see_none or not c.shown or SEE.frame == frame then return end
+    if watching_now or c.painted or not may or c.see_none or not c.shown or SEE.frame == frame then return end
     local p = c.shown
     local d = math.sqrt((p[1] - me_loc.X) ^ 2 + (p[2] - me_loc.Y) ^ 2 + (p[3] - me_loc.Z) ^ 2) / 100
-    if not c.see and d < SEE.NEAR_M then
+    if not c.see and d < SEE.NEAR_M and (c.rank or 99) <= LOAD.GLASS_CARS then
         SEE.frame = frame
         local ok, e = pcall(SEE.on, c)
         if not ok then
@@ -1104,7 +1227,7 @@ local function make(me, g, me_at)
     if not a then return nil end
     local c = {actor = a, leader = me_at, cls = g.cls, wheels = wheels_of(a), gauges = gauges(a), detail = true, snd = snd,
                crew_shown = a:GetClass():GetFullName() == me:GetClass():GetFullName()}
-    c.crew, c.inside = trim(a)
+    c.crew, c.inside = trim(a, c)
     quiet_gauges(c)
     SLOW.note("car made " .. (tostring(g.cls):match("([^/%.]+)_C$") or tostring(g.cls)), (os.clock() - t0) * 1000)
     if trace then trace:write(string.format("# spawn %d %s\n", frame, g.cls)) end
@@ -1127,6 +1250,12 @@ local function park(c, t)
     end
     c.look = nil
     c.base, c.vel, c.err, c.shown, c.parked_t = nil, nil, nil, nil, t
+    c.offs, c.d, c.rank, c.last = nil, nil, nil, nil
+    pcall(function()                                       -- (a kept car's last two updates stopped as well)
+        if c.keeper and c.keeper:IsValid() then c.keeper:SetComponentTickEnabled(false) end
+        c.actor.SuspensionsMesh:SetComponentTickEnabled(false)
+    end)
+    c.keep_on, c.keep_t = false, nil
     pool[c.cls] = pool[c.cls] or {}
     table.insert(pool[c.cls], c)
     pooled = pooled + 1
@@ -1139,6 +1268,7 @@ local function take(cls, me_at)
         pooled = pooled - 1
         if c.actor:IsValid() and c.leader == me_at then
             c.actor:SetActorHiddenInGame(false)
+            c.actor.SuspensionsMesh:SetComponentTickEnabled(true)
             c.near = false                             -- (shown: near_hide hides it again if it comes back close)
             return c
         end
@@ -1610,6 +1740,8 @@ local function write_camera(pc)
     if codriver_now then line = line .. string.format(" C %d %d", codriver_now, cam_seq) end
     -- COCKPIT: active driving camera status (cockpit_tick): "K <ok 0/1><cam_id 0-9> <seq>"
     if cockpit_now then line = line .. string.format(" K %d%d %d", cockpit_now[1], cockpit_now[2], cam_seq) end
+    -- the ghost cars shown at most, while there are fewer for the frame rate's sake: "G <n> <seq>" (LOAD)
+    if LOAD.s.max then line = line .. string.format(" G %d %d", LOAD.s.max, cam_seq) end
     local shot = rawget(_G, "ACRDAILY_SHOT")
     if shot then line = line .. string.format(" W %s %d", shot, cam_seq) end
     -- the cars hidden in your car (near_hide, last frame): "H <id>... <seq>", so the app draws no name over them either
@@ -2957,6 +3089,10 @@ local function tick()
         for id in pairs(cars) do remove(id, t) end     -- (the app stopped telling: kept for when it tells again)
         return
     end
+    if fresh and LOAD.s.max and not watching then          -- (too slow with all of them: the nearest only, LOAD.frame)
+        local l = me:K2_GetActorLocation()
+        ghosts = LOAD.pick(ghosts, LOAD.s.max, {X = l.X, Y = l.Y, Z = l.Z}, cars)
+    end
     if fresh then
         local t_pose = when and app_to_here(when, t) or t
         for id, g in pairs(ghosts) do
@@ -3007,6 +3143,8 @@ local function tick()
         -- (the camera behind your car, a chase view: checked there too; bonnet, dash, helmet, bumper: it is in your car)
         here.cam_out = cam ~= nil and ((cam.X - l.X) ^ 2 + (cam.Y - l.Y) ^ 2 + (cam.Z - l.Z) ^ 2) > CAM_OUT ^ 2
     end
+    if me_loc then LOAD.rank(me_loc) end
+    local drawn = 0
     for id, c in pairs(cars) do
         if t - (c.seen_t or t) > GONE_S then
             remove(id, t)
@@ -3014,10 +3152,17 @@ local function tick()
             -- (moved, not teleported: the picture then knows how it moves, like every other car, for the motion
             -- blur and for DLSS / TAA and frame generation, which smeared or stuttered a car that teleported each
             -- frame; it has no physics and no collision, so nothing else changes)
-            local p = place_wheels(c, carried(c, t), t)      -- (the wheels first: the body lifted onto them)
-            c.actor:K2_SetActorLocationAndRotation({X = p[1], Y = p[2], Z = p[3]},
-                {Pitch = p[4], Yaw = p[5], Roll = p[6]}, false, {}, false)
-            c.shown = p
+            -- (left as it is: one that stands still; two frames of three, one well behind the camera: LOAD)
+            local g = carried(c, t)
+            c.skip = (c.skip or 0) + 1
+            if not c.shown or not (LOAD.still(c, g) or (cam and c.skip % 3 ~= 0 and not W.on and LOAD.behind(cam, g))) then
+                local p = place_wheels(c, g, t)              -- (the wheels first: the body lifted onto them)
+                c.actor:K2_SetActorLocationAndRotation({X = p[1], Y = p[2], Z = p[3]},
+                    {Pitch = p[4], Yaw = p[5], Roll = p[6]}, false, {}, false)
+                c.shown = p
+            end
+            drawn = drawn + 1
+            LOAD.keep(c, t)
             if W.on and watching and watching.id == id then
                 -- (WATCH: the car followed is never hidden, the camera being on it: its onboard showed no bonnet)
                 if c.near then
@@ -3034,9 +3179,19 @@ local function tick()
             end
             if frame % 60 == 0 then quiet_gauges(c) end
             if me_loc then
-                detail(c, me_loc)
+                detail(c, me_loc, W.on and watching and watching.id == id or false)
                 SEE.tick(c, me_loc, W.on)                   -- (near your car: see-through)
             end
+        end
+    end
+    if watching or W.on then
+        LOAD.s = LOAD.new()                            -- (WATCH: the cars are what you came for)
+    else
+        local had = LOAD.s.max
+        LOAD.frame(LOAD.s, t, drawn)
+        if LOAD.s.max ~= had then
+            log("ghost cars: %s shown at most now (%.0f ms a frame with %d%s)", LOAD.s.max or "all", LOAD.s.ms or 0, drawn,
+                LOAD.s.free and string.format(", %.0f without any", LOAD.s.free) or "")
         end
     end
     local t_watch = os.clock()

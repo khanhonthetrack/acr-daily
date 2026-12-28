@@ -45,7 +45,7 @@ class Tabs(unittest.TestCase):
                 seen[i] = sub
         for i, sub in (('lang', 'general'), ('interview', 'general'), ('signout', 'general'), ('restore', 'general'),
                        ('diag', 'general'), ('record', 'general'), ('timer', 'displays'), ('key', 'displays'),
-                       ('btn', 'displays'), ('ghosts', 'displays'), ('names', 'displays'), ('glass', 'displays'), ('chat', 'displays'),
+                       ('btn', 'displays'), ('ghosts', 'displays'), ('names', 'displays'), ('glass', 'displays'), ('most', 'displays'), ('chat', 'displays'),
                        ('comm_on', 'watch'), ('rpl_on', 'watch'), ('stream', 'watch'), ('mot_on', 'watch'),
                        ('whatsnew', 'about'), ('guide', 'about'), ('credits', 'about')):
             self.assertEqual(seen.get('settings.' + i), sub, i)
@@ -62,6 +62,15 @@ class Tabs(unittest.TestCase):
         self.assertNotIn('always', ids(), 'it is about the names')
         ig_settings.click(ig, 'names', 'on')
         self.assertTrue(ig_settings.ghost_cfg(ig.app)['names'])
+        # how many cars at once: 3, 5 or 10, nothing else
+        from acr_daily import ghostui
+        self.assertEqual(ghostui.most(ig_settings.ghost_cfg(ig.app)), 10)
+        self.assertIn('most', ids())
+        ig_settings.click(ig, 'most', '3')
+        self.assertEqual(ghostui.most(ig_settings.ghost_cfg(ig.app)), 3)
+        ig_settings.click(ig, 'most', '99')
+        self.assertEqual(ghostui.most(ig_settings.ghost_cfg(ig.app)), 3)
+        self.assertEqual(ghostui.most({'most': 'many'}), 10)
 
     def test_general_first_then_the_one_last_shown(self):
         ig = ig_for(app())
