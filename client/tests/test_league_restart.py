@@ -51,9 +51,17 @@ class Restart(unittest.TestCase):
 
     def test_the_end_of_a_leg_driven_again_is_no_dnf(self):
         # (event 315, 5 Dec 2026: SS5 a leg of its own, the game's button on its results screen loaded it again)
-        self.run['sent']['legEnd'] = True
+        self.run['sent']['legEnd'], self.ui.sub_l = True, mock.Mock()
+        self.assertFalse(self.look(frame('Monte Carlo Sommet de Turini', 300000)))
+        self.assertIsNone(self.run.get('leg_again'))                               # (its results screen: nothing to say)
+        self.assertFalse(self.look(frame('Monte Carlo Sommet de Turini', 0)))      # (on its start line again: said, issue #101)
+        self.ui.league_run = self.run
+        self.run['judge'] = types.SimpleNamespace(state='idle')
+        self.assertEqual([str(x) for x in (LeaguesUI._league_rules_alert(self.ui)[0], *LeaguesUI._league_rules_alert(self.ui)[1])],
+                         ['SS2 IS DONE', "Its time is saved. This run doesn't count", 'Press CONTINUE in ACR DAILY for SS3'])
         self.assertFalse(self.look(frame('Monte Carlo Sommet de Turini', 1500)))
         self.ui._league_failed.assert_not_called()
+        self.assertIn('the game loaded it again', self.ui.sub_l.configure.call_args.kwargs['text'])
         self.assertEqual(self.run['no'], 2)                                        # (still on to the next leg)
         self.assertIsNone(self.run['sent'])
 

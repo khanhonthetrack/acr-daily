@@ -31,6 +31,8 @@ from . import i18n, who
 
 # the game keeps a Rally Weekend under way only when it is left from a service park; quit anywhere else (or a crash) it
 # takes the rally back, and the counted stages are driven again (leagues.plan): said after each stage, from 0.1.5
+LEG_AGAIN = _("SS%d is done and its time is saved, but the game loaded it again. This run doesn't count. Press CONTINUE in ACR DAILY "
+              'for SS%d.')
 STOP_HINT = _('To stop between stages, quit the game from a service park: the game keeps its rally only then.')
 
 OFFICIAL_CHECK_MS = 2000
@@ -1718,11 +1720,15 @@ class LeaguesUI:
         j = run['judge']
         if self._league_restarted(run, f):
             return
+        if run.get('leg_again') and f is not None and f.track:
+            from .names import same_track
+            if not same_track(f.track, {'track': run['leg_again'][0]}):
+                run['leg_again'] = None            # (another stage: they went on)
         evs = j.feed(f, unloaded)
         evs = evs + self._watch_run(run, j, evs, run['ev'].get('rules'), f)   # (not allowed, during it: DNF, app.py)
         for e in evs:
             if e == 'start':
-                run['sent'] = None                 # (the next stage under way: the last one's results left behind)
+                run['sent'] = run['leg_again'] = None    # (the next stage under way: the last one's results left behind)
                 self._league_started(run)
                 self._league_live(run, f, 'live', force=True)
                 self._league_field_fetch(run)      # (live splits on: the others' times on this stage)
@@ -1768,6 +1774,8 @@ class LeaguesUI:
             return False
         if s.get('next') and same_track(f.track, {'track': s['next']}):
             return False                           # (the next stage is the same road: a start of it is the next one)
+        if s.get('legEnd') and f.clock_ms == 0:    # (back on its start line: said before a minute of it is driven, below)
+            run['leg_again'] = (s['track'], leagues.ss_no(run['ev'], s['k']), leagues.ss_no(run['ev'], s['k'] + 1))
         if not (0 < f.clock_ms < s['clock'] - 2000):
             return False                           # (still on its results screen: the clock stopped at the finish)
         run['sent'] = None
@@ -1787,6 +1795,10 @@ class LeaguesUI:
             # new day. Not counted, the entry goes on: CONTINUE on the event sets the next leg up.
             waiting.note('%s: SS%d, the end of its leg, started again in the game: not counted, no DNF' % (
                 run['ev'].get('name'), leagues.ss_no(run['ev'], s['k'])))
+            # (said on the timer and here while they are on it, _league_rules_alert: a driver of a ranked session drove SS5 again until
+            # the turns for SS6 were gone and they were out, issue #101, 27 Dec 2026)
+            run['leg_again'] = (s['track'], leagues.ss_no(run['ev'], s['k']), leagues.ss_no(run['ev'], s['k'] + 1))
+            self.sub_l.configure(text=LEG_AGAIN % run['leg_again'][1:])
             return False
         run['no'] = s['k']                         # (the DNF on the stage restarted)
         run['wreck'] = None                        # (after its finish: the car as the line had it stands, not the reset one)
@@ -2729,6 +2741,9 @@ class LeaguesUI:
         if not run or run.get('wait') or run.get('over'):
             return None
         j = run['judge']
+        if run.get('leg_again'):                   # (the stage just finished, loaded again by the game: _league_restarted)
+            done, then = run['leg_again'][1:]
+            return _('SS%d IS DONE') % done, (_('Its time is saved. This run doesn\'t count'), _('Press CONTINUE in ACR DAILY for SS%d') % then), 'stop'
         if not (j.state == 'armed' or getattr(j, 'approaching', False)):
             return None
         c = _c()

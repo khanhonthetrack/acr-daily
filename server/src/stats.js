@@ -57,6 +57,13 @@ export function runProfile(trace, route) {
   return { seg: seg.map(([sum, n, max]) => [r1(sum), n, r1(max)]), top: top && { kmh: r1(top.kmh), km: top.km }, flat };
 }
 
+/** A run's section times with the last one where its clock stopped: 100 % of the route is taken a little early (realism.js timesAt), so the
+ *  sections added up to a second less than the stage time (a driver on Discord, 28 Dec 2026). */
+export function toFinish(sections, clockMs) {
+  const last = sections && sections.length ? sections[sections.length - 1] : null;
+  return last != null && clockMs > last && clockMs - last < 15000 ? [...sections.slice(0, -1), clockMs] : sections;
+}
+
 /** runs: [{runId, name, country, totalMs, clockMs, resets, profile (runProfile) or else trace, sections, jumps}],
  *  board: leaderboard entries */
 export function dailyStats(route, runs, board) {
@@ -84,7 +91,7 @@ export function dailyStats(route, runs, board) {
   const table = [];
   for (const r of runs) {
     if (!r.sections) continue;
-    const durs = r.sections.map((c, i) => (c == null || (i && r.sections[i - 1] == null) ? null : c - (i ? r.sections[i - 1] : 0)));
+    const at = toFinish(r.sections, r.clockMs), durs = at.map((c, i) => (c == null || (i && at[i - 1] == null) ? null : c - (i ? at[i - 1] : 0)));
     table.push({ ...who(r), runId: r.runId, totalMs: r.totalMs, durs });
     durs.forEach((v, i) => { if (v != null && (!best[i] || v < best[i].ms)) best[i] = { ms: v, ...who(r) }; });
   }

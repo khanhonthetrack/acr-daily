@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { compareField, judgeRealism, sections } from '../src/realism.js';
+import { toFinish } from '../src/stats.js';
 
 const load = (n) => JSON.parse(readFileSync(new URL(`./fixtures/${n}.json`, import.meta.url)));
 const clone = (o) => JSON.parse(JSON.stringify(o));
@@ -91,4 +92,13 @@ test('field: evenly 10 % faster than everyone in every section is flagged', () =
 test('own history: 20 % faster than your previous best is flagged, 5 % is not', () => {
   assert.deepEqual(compareField([], [], 153634, 162300), []);
   assert.ok(compareField([], [], 120000, 162300)[0].includes('own previous best'));
+});
+
+test('the last section ends where the clock stopped: the sections add up to the stage time', () => {
+  // (Elatia - Zeli, 28 Dec 2026: 6:24.653 on the stats page, 6:25.721 on the board)
+  const at = [52144, 88543, 129208, 162064, 206785, 251404, 281864, 312172, 343603, 384653];
+  assert.equal(toFinish(at, 385721).at(-1), 385721);
+  assert.deepEqual(toFinish(at, 385721).slice(0, -1), at.slice(0, -1));
+  assert.deepEqual(toFinish([1000, null], 2000), [1000, null], 'a last section it has no time for');
+  assert.deepEqual([toFinish(at, 300000), toFinish(null, 1000), toFinish(at, null)], [at, null, at]);
 });

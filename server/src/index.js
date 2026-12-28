@@ -58,7 +58,7 @@ import { viewerPage } from './viewer.js';
 import { liveTicket } from './livetickets.js';
 import { liveTiming } from './glide.js';
 import { statsPage } from './statspage.js';
-import { dailyStats, runProfile } from './stats.js';
+import { dailyStats, toFinish, runProfile } from './stats.js';
 import { guidePage } from './guidepage.js';
 import { ADMIN_CSP, adminPage } from './adminpage.js';
 import { labMapPage } from './labmap.js';
@@ -1242,9 +1242,9 @@ async function runDetail(env, id) {
   const other = board.entries.find((e) => e.status === 'finished' && e.runId !== r.id && e.steamId !== r.steam_id);
   let compare = null;
   if (other) {
-    const o = await env.DB.prepare('SELECT id, trace, sections FROM runs WHERE id = ?').bind(other.runId).first();
+    const o = await env.DB.prepare('SELECT id, trace, sections, clock_ms FROM runs WHERE id = ?').bind(other.runId).first();
     compare = { id: other.runId, name: other.name, rank: other.rank, totalMs: other.totalMs, resets: other.resets,
-      trace: (await getTrace(env, o)) || [], sections: o.sections ? JSON.parse(o.sections) : null };
+      trace: (await getTrace(env, o)) || [], sections: o.sections ? toFinish(JSON.parse(o.sections), o.clock_ms) : null };
   }
   const ch = await challengeFor(env, r.date, r.slot || 1);
   return {
@@ -1252,7 +1252,7 @@ async function runDetail(env, id) {
     menuName: ch ? ch.menuName : null, car: r.car,
     status: r.status, reason: r.reason, clockMs: r.clock_ms, resets: r.resets, totalMs: r.total_ms,
     rank: me ? me.rank : null,
-    checks: r.checks ? JSON.parse(r.checks) : null, sections: r.sections ? JSON.parse(r.sections) : null,
+    checks: r.checks ? JSON.parse(r.checks) : null, sections: r.sections ? toFinish(JSON.parse(r.sections), r.clock_ms) : null,
     trace: (await getTrace(env, r)) || [], route: ch ? ch.route : null, penaltyMs: ch ? ch.penaltyMs : PENALTY_MS,
     official: !!(ch && ch.mode === 'weekend'), compare,
   };
