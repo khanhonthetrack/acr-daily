@@ -23,6 +23,7 @@ How the app and the mod talk (small text files in `%APPDATA%\ACR Daily`) is desc
 | `main.lua` | The entry point: ghost cars, the camera line (`ingame-camera.txt`), the game mode, settings and aids, WATCH's cameras, the cockpit lock, the game's co-driver. Runs the others. |
 | `appui.lua` | ACR DAILY's pages and tile, input from the keyboard, wheel and pad, and the flag that says ACR DAILY took the game to this stage. |
 | `drive.lua` | DRIVE and CONTINUE in the running game, service park budgets, tyres, liveries, the car at the finish line. |
+| `aids.lua` | The driver's own Driving Assists held as an event asks (no ABS, no traction control, the Complete start), and put back after it. |
 | `hud.lua`, `hudkit.lua` | The in-game displays and the widget building blocks they share with the pages. |
 | `stopsave.lua` | The NEXT STAGE save on the results screen, through the game's own functions (found by their bytes; a game update that changes them switches this off, nothing else). |
 | `wheels.lua` | Where each car's wheels sit at rest, measured in the game for every car, for ghost cars whose physics is off. |

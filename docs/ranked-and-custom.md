@@ -29,6 +29,12 @@ each week.
 4. After each stage there's a three-minute break, then you join the next stage's queue: first ready, first to go.
 5. The session closes 1 hour 45 minutes after the hour. An entry that hasn't finished by then is a DNF.
 
+**The start** is always the game's Complete start; ACR Daily sets it for you and puts your own setting back afterwards.
+The car stands at the time control, some way before the line (200 m on Hafren North). Drive up to the start line before
+your turn comes and stop there: the game waits for you. On green, press the throttle. The game counts five seconds down
+and your clock starts. Don't wait for green at the time control, because the drive up takes longer than a turn. A
+respawn on the way to the line costs the game's own time penalty (14 seconds when we tried it).
+
 Starting on red counts, but the seconds you jumped are added to your stage time. A start up to 10 seconds after your
 turn ends still counts in that turn, with the seconds late added. Miss your turn completely and you go to the back of
 the queue; after three moves you're out. Restarting, retiring, changing settings, or driving one of the session's

@@ -29,6 +29,12 @@ if not ok_drive or type(drive) ~= "table" then
     print("[ACRDailyApp] no drive.lua: " .. tostring(drive) .. "\n")
     drive = nil
 end
+-- the driver's own driving aids held as an event asks, and put back after (aids.lua)
+local ok_aids, aids_mod = pcall(function() return HERE and dofile(HERE .. "aids.lua") or require("aids") end)
+if not ok_aids or type(aids_mod) ~= "table" then
+    print("[ACRDailyApp] no aids.lua: " .. tostring(aids_mod) .. "\n")
+    aids_mod = nil
+end
 -- the school's FREE ROAM drawn in the world (world.lua: the game's rally props, marks for hud.lua)
 local ok_world, world_mod = pcall(function() return HERE and dofile(HERE .. "world.lua") or require("world") end)
 if not ok_world or type(world_mod) ~= "table" then
@@ -1695,14 +1701,30 @@ local ours = false
 local watched = false             -- (a stage the game went to for WATCH: not ours, but ACR DAILY opens after it all the same)
 local LOADED = os.time()
 local own_used = nil
+local ours_aids = nil             -- what that event asks of the driving aids ({abs, tc, start}, aids.lua), for as long
 local function set_ours(v)
     ours = v
     _G.ACRDAILY_OURS = v
+    if not v then ours_aids = nil end
 end
 set_ours(false)
 local function drive_tell(what, rest)
-    if what == "drive" and type(rest) == "string" and rest:match("^%d+ ok") then set_ours(true) end
+    if what == "drive" and type(rest) == "string" then
+        if rest:match("^%d+ ok") then set_ours(true)
+        elseif rest:match("^%d+ error") and not rest:match(" busy$") then ours_aids = nil end    -- (not set up: the driver's own again)
+    end
     tell(what, rest)
+end
+local function aids_asked(x) return type(x) == "table" and next(x) ~= nil and x or nil end
+-- (the app's own "aids": a ranked session followed, in the game's menus too: its rally may be resumed there by hand)
+local function aids_tick(t, alive, now)
+    if not aids_mod then return end
+    local want, more = ours_aids, alive and type(state.data) == "table" and aids_asked(state.data.aids) or nil
+    if want and more then
+        want = {}
+        for _, x in ipairs({ours_aids, more}) do for k, v in pairs(x) do want[k] = v end end
+    end
+    aids_mod.tick(t, want or more, world_name, now)
 end
 local function new_world()
     -- A level loaded (a stage, or back to the menu): every widget kept from the old one is gone with it, and its
@@ -1777,8 +1799,6 @@ function M.tick(t)
     local alive = app_alive(t)
     -- COPILOT (the app's copilot.py): a crew's stage on, the game's own co-driver off (main.lua codriver_off)
     _G.ACRDAILY_COPILOT = alive and type(state.data) == "table" and state.data.copilot == 1 or nil
-    -- an event without driving aids, its run on the start line: main.lua switches them off (force_aids_off)
-    _G.ACRDAILY_AIDS_OFF = alive and type(state.data) == "table" and state.data.aidsOff == 1 or nil
     -- a league season's team budget: the Service Park's repair time its credits buy (drive.lua service_tick; the
     -- repairs used told back even when the app went away meanwhile)
     _G.ACRDAILY_SERVICE = alive and type(state.data) == "table" and type(state.data.service) == "table" and
@@ -1795,6 +1815,10 @@ function M.tick(t)
         own_used = own
         set_ours(true)
     end
+    if ours and alive and own and own == own_used and world_name and world_name:find("MainMenu", 1, true) then
+        ours_aids = aids_asked(state.data.ownAids) or ours_aids      -- (that set-up's, in the save: it has no DRIVE to say it)
+    end
+    aids_tick(t, alive)
     local key = rawget(_G, "ACRDAILY_APPKEY")
     _G.ACRDAILY_APPKEY = nil
     if key == "RETURN" or key == "ESCAPE" or rawget(_G, "ACRDAILY_APPCLICK") == true then HOLD.left(t) end
@@ -1922,9 +1946,13 @@ function M.tick(t)
         if not first and cmd["do"] == "drive" then
             if not drive then
                 tell("drive", tostring(cmd.n) .. " error no drive.lua")
-            elseif drive.start(cmd.n, cmd.setup, cmd.watch and tell or drive_tell, t) and shown then   -- (WATCH: not ours)
-                watched = cmd.watch == true
-                show(false)                                  -- (the game's own screens from here: the Service Park)
+            elseif drive.start(cmd.n, cmd.setup, cmd.watch and tell or drive_tell, t) then   -- (WATCH: not ours)
+                ours_aids = not cmd.watch and type(cmd.setup) == "table" and aids_asked(cmd.setup.aids) or nil
+                aids_tick(t, alive, true)                    -- (now: the rally is made in the next frames)
+                if shown then
+                    watched = cmd.watch == true
+                    show(false)                              -- (the game's own screens from here: the Service Park)
+                end
             end
         end
     end

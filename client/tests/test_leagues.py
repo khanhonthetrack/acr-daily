@@ -506,6 +506,25 @@ class LiveChecks(unittest.TestCase):
         self.assertEqual(leagues.aids_broken(dict(off, abs=1), None, remix), ['ABS'])
         self.assertEqual(leagues.aids_broken(off, None, {'assists': 'any', 'startAssist': True}), [])
 
+    def test_a_ranked_sessions_complete_start(self):
+        """ACR Daily's own ranked sessions ask for the game's Complete start (rules start, server OWN_RULES; the user, 28 Dec
+        2026: "full manual starts, no simplified"); no other event does."""
+        ranked = {'start': 'complete'}
+        quick = dict(self.AIDS, start=0)
+        self.assertEqual(leagues.start_broken(quick, ranked), ['start sequence'])
+        self.assertEqual(leagues.start_broken(dict(quick, start=1), ranked), [])
+        self.assertEqual(leagues.start_broken(self.AIDS, ranked), [], 'an older mod does not say')
+        self.assertEqual(leagues.start_broken(None, ranked), [])
+        self.assertEqual(leagues.start_broken(quick, {'assists': 'off'}), [], 'the driver\'s choice elsewhere')
+        self.assertEqual(leagues.live_check(self.DAILY, quick, self.DASH, ranked), [('start sequence', 'Quick', 'Complete')])
+        self.assertIn(('start sequence', 'Complete'), leagues.conditions(ranked))
+        self.assertNotIn('start sequence', [x[0] for x in leagues.conditions({'assists': 'off'})])
+        self.assertEqual(leagues.once_started(dict(ranked, hardcore=True)), {'hardcore': True})
+        self.assertIsNone(leagues.once_started(None))
+        for rules, asked in ((None, None), ({}, None), ({'assists': 'any'}, None), ({'assists': 'off'}, {'abs': 0, 'tc': 0}),
+                             (ranked, {'start': 1}), (dict(ranked, assists='off'), {'abs': 0, 'tc': 0, 'start': 1})):
+            self.assertEqual(leagues.aids_asked(rules), asked, rules)
+
     def test_the_pre_start_check_says_now_and_must_be(self):
         """The pre-start check (app.check_rows): one row a setting or aid not as the event says, in the game's menu
         order, what the game runs and what it must be."""

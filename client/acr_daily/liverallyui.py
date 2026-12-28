@@ -997,7 +997,11 @@ class LiveRallyUI:
                               'fine. After each stage a %d-minute break, then the next stage\'s queue: whoever is ready '
                               'first goes first. A restart, retiring, the wrong mode, settings changed in the game, or practice '
                               'on a ranked stage before your run on it: DNF. Ghost cars: this rally\'s drivers only.') % (
-                          r['firstStartMin'], r['turnS'], r['turnS'], r['earlyS'], round(r['breakS'] / 60)), c.MUTED, 8, (8, 14))
+                          r['firstStartMin'], r['turnS'], r['turnS'], r['earlyS'], round(r['breakS'] / 60)), c.MUTED, 8, (8, 8))
+        self._lr_para(page, _('Every stage has the game\'s Complete start: ACR Daily sets it, and puts yours back afterwards. Before '
+                              'your turn, drive from the time control up to the start line and stop there; the game waits for '
+                              'you. On green press the throttle: the game counts 5 seconds down and you go. A respawn on the way '
+                              'to the line costs the game\'s own time penalty.'), c.MUTED, 8, (0, 14))
 
     def _lr_registered(self):
         """The session I'm registered in, still to drive or under way: the one the app follows, else the soonest. ->

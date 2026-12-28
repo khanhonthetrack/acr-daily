@@ -382,7 +382,7 @@ MODES = ('weekend', 'single', 'practice', 'timeattack', 'championship', 'other')
 SETTINGS = ('respawn', 'damage', 'intensity', 'wear', 'failures', 'penalty', 'hardcore', 'tyres')
 # the player's driving aids (main.lua read_aids): as the race applies them (its A group), as the car has them now (its V
 # group, the game's race viewmodel: switched in the car too); one digit each, in this order
-AIDS = ('gearbox', 'abs', 'tc', 'handbrake', 'clutch')
+AIDS = ('gearbox', 'abs', 'tc', 'handbrake', 'clutch', 'start')     # (start: 0 quick, 1 complete; not said by a mod before 0.2.35)
 DASH = ('abs', 'tc', 'gearbox', 'clutch')
 # the active driving camera (main.lua cockpit_tick, its K group): ok (1 cockpit / 0 other), cam (EDrivableCamera id)
 CAMERA = ('ok', 'cam')
@@ -436,7 +436,7 @@ class ModPulse:
                     if m != 'torn':                    # (a half-written line: the last mode read stands)
                         self._mode = m
                         self._settings = self._digits(line, 'S', SETTINGS)
-                        self._aids = self._digits(line, 'A', AIDS)
+                        self._aids = self._digits(line, 'A', AIDS) or self._digits(line, 'A', AIDS[:-1])
                         self._dash = self._digits(line, 'V', DASH)
                         self._penalty = self._penalty_of(line)
                         self._codriver = self._digits(line, 'C', ('off',))

@@ -245,6 +245,15 @@ class Gate(unittest.TestCase):
         self.assertEqual(g['line'], 'Load SS2. You join its queue in 2:00.')
         self.assertIsNone(liverally.gate(running(me_next={}), ME, H))
 
+    def test_a_complete_start_is_driven_up_to_before_green(self):
+        # the game's Complete start begins 200 m before the line, longer to drive than a turn is (28 Dec 2026)
+        up, red = 'Drive up to the start line and wait there for green.', 'Started on red: the seconds you jump are added.'
+        for v in (running(), turns_view()):                                     # (a CUSTOM event's own start: no word of it)
+            self.assertEqual(liverally.gate(v, ME, H + MIN)['rule'], red)
+            v['event']['rules'] = dict(v['event'].get('rules') or {}, start='complete')
+            self.assertEqual(liverally.gate(v, ME, H + MIN)['rule'], up + ' ' + red)
+        self.assertNotIn('rule', liverally.gate(dict(turns_view(ME), event=v['event']), ME, TURN + 8000))
+
     def test_a_long_queue_keeps_me_in_it(self):
         q = [qrow(str(100 + i), 'D%d' % i, 'waiting', estAt=TURN + i * 20000, ahead=i) for i in range(12)]
         q.append(qrow(ME, 'Me', 'waiting', estAt=TURN + 12 * 20000, ahead=12))

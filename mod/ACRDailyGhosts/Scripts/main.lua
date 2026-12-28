@@ -1303,10 +1303,12 @@ end
 -- The player's driving aids (probed 2026-11-19, docs/hardcore-and-assists.md): their race participant (the
 -- BC_RaceParticipant_C whose ID is the player state's ParticipantId, LOCAL_PLAYER; in this level), its
 -- RaceParticipantData.DrivingAids as the race applies them: gearbox (0 manual, 1 automatic), ABS, TC, starting handbrake
--- assist, clutch (0 manual, 1 automatic) -> "gatbc"; and the game's race viewmodel (the UI's own, UIViewmodelManager:
--- what the car's dash shows, aids switched in the car too): ABS, TC, gearbox, clutch -> "atgc". The app checks them
--- against an event without aids on the start line, and any change during a stage is a DNF (app.py _watch_run).
-local aid_part, aid_event, aid_vm = nil, nil, nil
+-- assist, clutch (0 manual, 1 automatic), start sequence (0 quick, 1 complete) -> "gatbcs"; and the game's race
+-- viewmodel (the UI's own, UIViewmodelManager: what the car's dash shows, aids switched in the car too): ABS, TC,
+-- gearbox, clutch -> "atgc". The app checks them against an event without aids on the start line, and any change during
+-- a stage is a DNF (app.py _watch_run). The start sequence is the one the car was put on the stage with: changed in the
+-- pause menu after that it reads as changed, but the car stands where it stood (28 Dec 2026).
+local aid_part, aid_event, aid_vm, aid_start = nil, nil, nil, nil
 local function bit(x) return x and 1 or 0 end
 local function read_aids(ev)
     local at = ev:GetAddress()
@@ -1335,8 +1337,18 @@ local function read_aids(ev)
     local a, v = nil, nil
     if aid_part and aid_part:IsValid() then
         local d = aid_part.DrivingAids
-        a = string.format("%d%d%d%d%d", d.Transmission, bit(d.bABSEnabled), bit(d.bTCSEnabled),
-            bit(d.bHandbrakeStartingHelp), bit(d.bAutomaticClutch))
+        local start = d.StartSequenceOptions.StartSequenceType
+        local pawn = UEHelpers.GetPlayerController().Pawn    -- (none in the menus: anything asked of it there but IsValid
+        if pawn and pawn:IsValid() then                      -- crashes the game, past any pcall: 28 Dec 2026)
+            if pawn:GetClass():GetFName():ToString():find("ServicePark", 1, true) then
+                aid_start = nil
+            elseif not aid_start then
+                local okc, c = pcall(function() return pawn.CarDamage end)
+                if okc and c and c.IsValid and c:IsValid() then aid_start = start end     -- (a car, no camera)
+            end
+        end
+        a = string.format("%d%d%d%d%d%d", d.Transmission, bit(d.bABSEnabled), bit(d.bTCSEnabled),
+            bit(d.bHandbrakeStartingHelp), bit(d.bAutomaticClutch), aid_start or start)
     end
     if aid_vm then
         local ok, s = pcall(function()
@@ -1348,28 +1360,6 @@ local function read_aids(ev)
     return a, v
 end
 local aids_now, dash_now = nil, nil
-
--- An event without driving aids (the app's aidsOff, appui.lua -> _G.ACRDAILY_AIDS_OFF: only while its run waits on the
--- start line, never once its clock runs): ABS, traction control and the starting handbrake assist switched off for the
--- player, the game's own way (the participant's DrivingAids, then OnRep_DrivingAids: probed 19 Nov 2026,
--- docs/hardcore-and-assists.md), so DRIVE is never what makes the run not count (the user, 25 Nov 2026). The player's
--- own settings (Driving Assists) are left as they are: the next race takes them again. a / v: read_aids'.
-local aids_forced_at = -10
-local function force_aids_off(a, v)
-    -- (ABS and TC only: the starting handbrake assist is the driver's own, the user 4 Dec 2026)
-    local on = (a and (a:sub(2, 2) == "1" or a:sub(3, 3) == "1")) or
-               (v and (v:sub(1, 1) == "1" or v:sub(2, 2) == "1"))
-    if not on or not (aid_part and aid_part:IsValid()) then return end
-    local now = os.clock()
-    if now - aids_forced_at < 1.0 then return end         -- (once a second at most: the game applies it at once)
-    aids_forced_at = now
-    local d = aid_part.DrivingAids
-    d.bABSEnabled = false
-    d.bTCSEnabled = false
-    aid_part:OnRep_DrivingAids()
-    log("aids: ABS and TC switched off (the event has none; were %s %s)",
-        tostring(a), tostring(v))
-end
 
 -- The Rally Weekend's stage being driven as the game runs it (0.2): its track, weather, start time, time speed,
 -- wetness, grip, random / dynamic weather, and its place in the calendar, to %APPDATA%\ACR Daily\ingame-setup.txt
@@ -1430,10 +1420,6 @@ local function race_mode()
         end
         local aok, a, v = pcall(read_aids, ev)
         if aok then aids_now, dash_now = a, v end
-        if aok and rawget(_G, "ACRDAILY_AIDS_OFF") then
-            local fok, fe = pcall(force_aids_off, a, v)
-            if not fok then log("aids: %s", tostring(fe)) end
-        end
         local at = ev:GetAddress()
         if at == mode_event and mode_now ~= "unknown" and mode_now ~= "none" then return mode_now end
         mode_event = at
@@ -1454,6 +1440,7 @@ local function race_mode()
     pcall(write_setup)
     local was = mode_now
     mode_now = ok and m or "unknown"
+    if mode_now == "none" then aid_start = nil end       -- (between two stages, the menus)
     if mode_now ~= was then log("mode: %s", mode_now) end
     return mode_now
 end

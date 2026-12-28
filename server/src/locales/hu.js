@@ -5201,6 +5201,8 @@ export default {
   "Wet and snowy roads in rallies": "Nedves és havas utak a ralikon",
   "Rallies: the organizer can set the road at the start of each stage: dry, damp, wet, soaked, some snow or covered in snow.": "Ralik: a szervező szakaszonként beállíthatja az utat a rajtnál: száraz, nyirkos, nedves, nagyon vizes, kevés hó vagy hóval borított.",
   "Shakedown: if the organizer allows it, you can repeat it until you start SS1. Press SHAKEDOWN AGAIN beside CONTINUE.": "Shakedown: ha a szervező engedi, az SS1 rajtjáig megismételheted. Nyomd meg a SHAKEDOWN ÚJRA gombot a FOLYTATÁS mellett.",
+  "Events without driving aids: ACR Daily switches your ABS and traction control off for you, and puts your own settings back afterwards.": "Segédletek nélküli események: az ACR Daily magától kikapcsolja az ABS-t és a kipörgésgátlót, utána pedig visszaállítja a saját beállításaidat.",
+  "Ranked rallies and the World Rally Series now always have the game's Complete start: you drive up to the line. ACR Daily sets it, and puts yours back.": "A rangsorolt raliknak és a World Rally Seriesnek mostantól mindig a játék teljes rajtja van: te hajtasz a rajtvonalhoz. Az ACR Daily beállítja, majd visszaállítja a tiédet.",
   "Rallies: if you began a stage and didn't finish it, the app warns you before a second start, which ends your rally (DNF).": "Ralik: ha elkezdtél egy szakaszt, de nem fejezted be, az app figyelmeztet a második rajt előtt, amely véget vet a ralidnak (DNF).",
   "ACR Daily's box no longer covers the game's car setup page.": "Az ACR Daily doboza már nem takarja el a játék autóbeállítási oldalát.",
   "Daniel González · WRC 2006 · tarmac and gravel": "Daniel González · WRC 2006 · aszfalt és murva",

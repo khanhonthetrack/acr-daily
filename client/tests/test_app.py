@@ -785,27 +785,54 @@ class NoButtonToPress(unittest.TestCase):
             self.assertIsNone(a.settings_judged(None))
             self.assertEqual(a.check_rows(None), [])
 
-    def test_aids_switched_off_on_the_start_line_of_an_event_without_them(self):
-        """DRIVE sets up everything the event says, the driving aids too (the user, 25 Nov 2026): while a run of an
-        event without them waits on its start line, the game mod switches them off (main.lua force_aids_off); never
-        once its clock runs (switching one on then stays a DNF)."""
+    def test_what_the_mod_holds_of_the_drivers_aids(self):
+        """An event without driving aids, a ranked session's Complete start (the user, 28 Dec 2026): the game mod holds the
+        driver's own Driving Assists so (aids.lua). In the game's menus too only for a ranked session being driven (any start on
+        its stages counts); the event last set up, for a game started with it in its save."""
         a = App.__new__(App)
-        j = mock.Mock(state='armed', approaching=False)
-        a.drive_target = 'league'
-        a.league_run = {'ev': {'rules': {'assists': 'off'}}, 'judge': j}
-        # (off for now, FORCE_AIDS: the forced aids read as off while the car kept them, the user 29 Nov 2026; the
-        # check must read the game's own)
-        self.assertFalse(a.aids_to_force())
-        a.FORCE_AIDS = True
-        self.assertTrue(a.aids_to_force())
-        j.state = 'running'
-        self.assertFalse(a.aids_to_force())
-        j.state, j.approaching = 'idle', True                                 # (driving up to the start line)
-        self.assertTrue(a.aids_to_force())
-        a.league_run['ev']['rules'] = {'assists': 'any'}
-        self.assertFalse(a.aids_to_force())
+        ranked = {'kind': 'live', 'rules': {'assists': 'any', 'start': 'complete'}}
+        a.drive_target, a.league_run = 'league', {'ev': ranked}
+        self.assertEqual((a.aids_followed(), a.aids_set_up()), ({'start': 1},) * 2)
+        a.league_run = {'ev': dict(ranked, rules={'assists': 'off', 'start': 'complete'})}         # (the World Rally Series)
+        self.assertEqual(a.aids_followed(), {'abs': 0, 'tc': 0, 'start': 1})
+        a.league_run['over'] = True
+        self.assertEqual((a.aids_followed(), a.aids_set_up()), (None, None))
+        a.league_run = {'ev': {'rules': {'assists': 'off'}}}                                        # (any other event: by its DRIVE)
+        self.assertEqual((a.aids_followed(), a.aids_set_up()), (None, {'abs': 0, 'tc': 0}))
         a.league_run = None
-        self.assertFalse(a.aids_to_force())
+        self.assertEqual((a.aids_followed(), a.aids_set_up()), (None, None))
+        a.drive_target, a.active, a.dailies = 'daily', 1, {1: {'ch': {'weekend': {'assists': 'off'}}}, 2: {'ch': None}}
+        self.assertEqual((a.aids_followed(), a.aids_set_up()), (None, {'abs': 0, 'tc': 0}))
+        a.active = 2
+        self.assertIsNone(a.aids_set_up())
+        a.drive_target, a.tt_active = 'tt', None                              # (no stage driven yet)
+        self.assertIsNone(a.aids_set_up())
+
+    def test_a_quick_start_in_a_ranked_session(self):
+        """The game set to the Quick start where the Complete one is asked: wrong before the start, as changed settings are (the
+        car is put on the stage with it, so only DRIVE or CONTINUE again helps); once the clock runs it is behind the run."""
+        a = App.__new__(App)
+        rules = {'assists': 'any', 'start': 'complete'}
+        good = {'respawn': 1, 'damage': 1, 'intensity': 1, 'wear': 1, 'failures': 0, 'penalty': 1, 'hardcore': 0, 'tyres': 2}
+        aids = {'gearbox': 0, 'abs': 1, 'tc': 1, 'handbrake': 1, 'clutch': 1, 'start': 0}
+        pulse = mock.Mock(alive=lambda: True, settings=lambda: good, aids=lambda: aids, dash=lambda: None, camera=lambda: None)
+        a._pulse = lambda: pulse
+        self.assertEqual(a.settings_changed(rules), ['start sequence'])
+        self.assertEqual(a.settings_changed({'assists': 'any'}), [])
+        rows = a.check_rows(rules)
+        self.assertEqual(len(rows), 1)
+        head, points, _stop, shown = a.problems_alert(['start sequence'], rows, dnf=True)
+        self.assertEqual((head, points, shown), (app_mod.CHECK_HEAD_DNF, (app_mod.CHECK_FIX_SETTINGS,), tuple(rows)))
+        t = [100.0]
+        j = mock.Mock(state='running')
+        holder = {'watch': True}
+        with mock.patch.object(app_mod.time, 'monotonic', side_effect=lambda: t[0]):
+            for _i in range(3):
+                t[0] += 10
+                self.assertEqual(a._watch_rules(holder, j, [], rules), [])
+        j.fail.assert_not_called()
+        aids['start'] = 1
+        self.assertEqual((a.settings_changed(rules), a.check_rows(rules)), ([], []))
 
     def test_the_pre_start_check_goes_into_the_game(self):
         """The note drawn by the game (ingamehud.note) carries the check's rows: what, now, must be."""

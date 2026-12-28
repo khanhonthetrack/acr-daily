@@ -111,6 +111,10 @@ def setup_of(stages, car_id, rules=None, tail=False, own_setup=False):
         out.append(s)
     setup = {'preset': preset, 'car': str(car_id), 'stages': out, 'rules': rallyweekend.rule_values(rules),
              'opponents': 1, 'order_type': 1, 'order': 1}
+    from . import leagues
+    asked = leagues.aids_asked(rules)                   # (no ABS or traction control, the Complete start: aids.lua)
+    if asked:
+        setup['aids'] = asked
     # the setup the driver picked for this car (and the first stage), COMMUNITY › SETUPS: put on the car once DRIVE has
     # made it (drive.lua setup_preload)
     got = None

@@ -422,6 +422,12 @@ export function phaseOf(starts, now, s = null) {
 const hhmmss = (ms) => new Date(ms).toISOString().slice(11, 19);
 const hhmm = (min) => `${String(Math.floor(min / 60) % 24).padStart(2, '0')}:${String(min % 60).padStart(2, '0')}`;
 
+/** What ACR Daily's own sessions (the hourly series, the specials, the World Rally Series) ask on top of an event's rules: the
+ *  game's Complete start, every driver driving up to the start line, no Quick one that puts the car on it (the user, 28 Dec
+ *  2026). The app's game mod sets it for the session and puts the driver's own back (client leagues.aids_asked). A CUSTOM
+ *  event's rules are its maker's. */
+const OWN_RULES = { start: 'complete' };
+
 /** A session's rally, drawn (the week's country; another one only if it hasn't the stages): its stages on as many
  *  roads as it has, one weather for the three, a time of day (the dailies' odds), a service park before SS1 only (the
  *  damage carries through), the class's cars. Any stage of the country, a daily's or the time trial's too: the app tells
@@ -450,7 +456,7 @@ export function drawSession(s, starts, routes, rand = Math.random, car = null) {
       opens: starts, closes: timesOf(starts, s).closes }, cat, starts);
     if (c.error) return null;
     // (rejoin: the stage a driver who retired may start again at (rejoinApi); power: the power stage)
-    c.value.rules = { ...c.value.rules, live: { breakMs: f.breakMs, breaks: f.breaks, series: s.key },
+    c.value.rules = { ...c.value.rules, ...OWN_RULES, live: { breakMs: f.breakMs, breaks: f.breaks, series: s.key },
       ...(f.rejoin != null ? { rejoin: f.rejoin } : {}), ...(f.power != null ? { power: f.power } : {}) };
     return c.value;
   }
@@ -473,7 +479,7 @@ export function drawSession(s, starts, routes, rand = Math.random, car = null) {
     // (a mystery car: the one drawn for it)
     const c = checkEvent({ name, rally, ...(car || s.car ? { car: car || s.car } : { carClass: s.carClass }), rules: DEFAULT_RULES, stages,
       opens: starts, closes: timesOf(starts, s).closes }, cat, starts);
-    if (!c.error) return c.value;
+    if (!c.error) return { ...c.value, rules: { ...c.value.rules, ...OWN_RULES } };
   }
   return null;
 }

@@ -1048,8 +1048,9 @@ class InGameApp:
             'chat_up': self._chat_up(),        # (the box's bottom over the screen's: the school's free drive, over its minimap)
                 'world': self._world(),            # (the school's FREE ROAM in the world: props and marks, world.lua)
                 'quiz': self._quiz_state(),        # (the interview over the stage: its TYPE opens that box for it)
-                # (an event without driving aids, its run on the start line: the mod switches them off, main.lua)
-                'aidsOff': 1 if self._aids_off() else 0,
+                # (what a ranked session followed asks of the driver's Driving Assists; ownAids: what the set-up in the
+                # save does, for a game started with it (own). A DRIVE done here brings its own: aids.lua)
+                'aids': self._aids('aids_followed'), 'ownAids': self._aids('aids_set_up'),
                 # (a league season's team budget: the Service Park's repair time its credits buy, drive.lua service_tick)
                 'service': self._service(),
                 # (an event locked to interior cockpit views: main.lua hooks CycleCamera + enforces cockpit views)
@@ -1088,11 +1089,11 @@ class InGameApp:
         except Exception:
             return None
 
-    def _aids_off(self):
+    def _aids(self, of):
         try:
-            return bool(self.app.aids_to_force())
+            return getattr(self.app, of)()
         except Exception:
-            return False
+            return None
 
     def _cockpit_only(self):
         try:

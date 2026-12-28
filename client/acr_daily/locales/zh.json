@@ -4302,5 +4302,10 @@
  "IN YOUR GAME": "在你的游戏中",
  "Nothing found. Is a mod somewhere else? Use LOOK IN A FOLDER, or drop it in the box above.": "什么也没找到。模组在别处吗？请使用“在文件夹中查找”，或将其拖到上方的框中。",
  "Switched off in ACR Launcher, switch them on there: %s": "已在 ACR Launcher 中关闭，请在那里开启：%s",
- "Looking in %s": "正在查找 %s"
+ "Looking in %s": "正在查找 %s",
+ "start sequence": "发车流程",
+ "Quick": "快速",
+ "Complete": "完整",
+ "Drive up to the start line and wait there for green.": "请开到起点线，在那里等绿灯。",
+ "Every stage has the game's Complete start: ACR Daily sets it, and puts yours back afterwards. Before your turn, drive from the time control up to the start line and stop there; the game waits for you. On green press the throttle: the game counts 5 seconds down and you go. A respawn on the way to the line costs the game's own time penalty.": "每个赛段都使用游戏的完整发车流程：ACR Daily 会设置好，之后恢复你自己的设置。轮到你之前，请从计时站开到起点线并停下；游戏会等你。绿灯时踩油门：游戏倒数 5 秒，然后出发。去起点线途中重置车辆会受到游戏自带的罚时。"
 }

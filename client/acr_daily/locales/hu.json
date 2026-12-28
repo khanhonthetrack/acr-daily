@@ -4302,5 +4302,10 @@
  "IN YOUR GAME": "A JÁTÉKODBAN",
  "Nothing found. Is a mod somewhere else? Use LOOK IN A FOLDER, or drop it in the box above.": "Nincs találat. Máshol van a mod? Használd a KERESÉS EGY MAPPÁBAN gombot, vagy húzd a fenti mezőbe.",
  "Switched off in ACR Launcher, switch them on there: %s": "Kikapcsolva az ACR Launcherben, ott kapcsold be: %s",
- "Looking in %s": "Keresés itt: %s"
+ "Looking in %s": "Keresés itt: %s",
+ "start sequence": "rajteljárás",
+ "Quick": "Gyors",
+ "Complete": "Teljes",
+ "Drive up to the start line and wait there for green.": "Hajts a rajtvonalhoz, és ott várd meg a zöldet.",
+ "Every stage has the game's Complete start: ACR Daily sets it, and puts yours back afterwards. Before your turn, drive from the time control up to the start line and stop there; the game waits for you. On green press the throttle: the game counts 5 seconds down and you go. A respawn on the way to the line costs the game's own time penalty.": "Minden szakasznál a játék teljes rajtja van: az ACR Daily beállítja, majd visszaállítja a tiédet. A sorod előtt hajts az időellenőrzőtől a rajtvonalhoz, és állj meg ott; a játék megvár. Zöldnél adj gázt: a játék 5 másodpercet számol vissza, és indulsz. Ha a vonalig vezető úton visszahelyezteted magad, az a játék időbüntetésébe kerül."
 }

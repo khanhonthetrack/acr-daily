@@ -13,6 +13,7 @@ How ACR Daily makes sure a run is driven with the settings its event asks for. T
 | Wear, mechanical failures | off, light, severe, realistic | |
 | Hardcore Mode | on, off | the game's own: it locks damage, wear, failures and penalties at realistic |
 | Driving aids | each driver's choice, or none | none means no ABS and no traction control; the starting handbrake assist stays allowed |
+| Start sequence | each driver's choice, or the game's Complete start | Complete for every ranked session of ACR Daily's own (`OWN_RULES` in `server/src/liverallies.js`: the hourly series, the specials, the World Rally Series); a CUSTOM event leaves it to the driver |
 | Camera | each driver's choice, or cockpit only | cockpit means the two interior views (dashboard, and cockpit with the wheel) |
 
 The fixed modes use: dailies and time trials light penalties, respawn on, light damage and wear, no failures; the
@@ -24,9 +25,30 @@ in `weekend.js`, `COPILOT_RULES` in `copilot.js`, `CAREER_RULES` in `careerdata.
 
 **DRIVE and CONTINUE set the game to the event's settings**, in the running game (`drive.lua` writes them on the race
 event and reads them back) or in the save when the game has to be restarted (`client/acr_daily/rallyweekend.py`).
-For an event without aids, the mod also switches ABS and traction control off on the start line through the game's own
-`OnRep_DrivingAids()`. For a cockpit-only event, the mod hooks the game's camera cycling and keeps only the two interior
-views selectable while driving.
+For a cockpit-only event, the mod hooks the game's camera cycling and keeps only the two interior views selectable while
+driving.
+
+**The driver's own Driving Assists are borrowed for the event** (`aids.lua`): ABS and traction control off where the event
+has none, Start Sequence Type on Complete for ranked. DRIVE, CONTINUE and a ranked session being followed say which
+(`leagues.aids_asked`). They are held from before the rally is made until the game is back in its main menu, then put back
+as they were. Nothing else on that page is touched. Why it works this way (all found in the game, 28 Dec 2026):
+
+- A stage takes the options as its level loads, each stage afresh. Written before that, they reach the car: braking from
+  speed, a Fabia RS Rally2's front wheels were locked under 1 % of the time with ABS on, 13 to 24 % with it off. At full
+  throttle, a Stratos' rear wheels turned over 1.6 times as fast as its front ones 6 % of the time with traction control
+  on, 62 % with it off (one run each, the telemetry's wheel speeds).
+- The race's own copy can still be changed on the Service Park, before the car is made (`OnRep_DrivingAids()`). The mod does
+  that for a rally it wasn't there to set up. On the start line it's too late: the dash says off, the car goes on with
+  them. That is what the mod did in November, and why it was switched off.
+- Leaving Driving Assists in the pause menu copies the options into the race, even with nothing changed. So the options have
+  to hold what the event asks all through it, or a look at that page would switch ABS on during a stage: a DNF.
+- The game saves the options after every stage and as that page is left. So what the driver had is written to
+  `%APPDATA%\ACR Daily\own-aids.txt` before anything is changed, and kept until the game's save has it again. After a
+  crash, or with the game closed on a stage, it's put back in the main menu of the next start, with or without the app.
+
+The start sequence can't be put right on the start line either: with Quick the car is already on it. The check says so, and
+CONTINUE from the main menu loads the stage again. The mod reports the one the car was put on the stage with, whatever
+the pause menu says later.
 
 **On the start line** the app compares what the game runs with what the event asks: the mode, the race settings, the
 aids and, for a cockpit-only event, the camera. Anything wrong is listed in red, and the run won't count until it's
@@ -56,7 +78,7 @@ Everything comes from the race event the game makes for the loaded stage (`main.
 |---|---|---|
 | `M <mode>` | The game mode: `weekend`, `single`, `practice`, `timeattack`, `championship`, `other`, or `none` in the menus. Only `weekend` counts for dailies, time trials and events. | The race event's class: `BC_RaceEventRally_C` with a `RaceEventRaceSettingsRallyWeekendComponent` is a Rally Weekend, `BC_RaceEventSingleEvent_C` a Single Rally Stage, and so on. |
 | `S <rdcwfpht>` | One digit each: manual respawn, damage on, collisions, wear, failures, penalties, Hardcore, tyre damage. A daily reads `S 11110102`. | The race event's settings component (`RaceEventRaceSettingsComponent`). |
-| `A <gatbc>` | The player's aids as the race applied them: gearbox, ABS, TC, starting handbrake assist, clutch. | The player's `RaceParticipantDataComponent.DrivingAids` (the participant whose id is the player state's). |
+| `A <gatbcs>` | The player's aids as the race applied them: gearbox, ABS, TC, starting handbrake assist, clutch, start sequence (0 quick, 1 complete; not said by a mod before 0.2.35). | The player's `RaceParticipantDataComponent.DrivingAids` (the participant whose id is the player state's). |
 | `V <atgc>` | The aids as the car's dash shows them: ABS, TC, gearbox, clutch. They can be switched in the car during a stage. | The race UI's view model (`ViewmodelRace`). |
 | `K <ok><id>` | For a cockpit-only event: whether the camera is allowed, and which one. | `CarPlayerCameraManager:GetCurrentCamera()`. |
 | `C <1/0>` | The game's own co-driver off or on (CODRIVER). | |
@@ -75,9 +97,9 @@ The settings fields (base class `RaceEventRaceSettingsComponent`):
 
 The aids (`DrivingAidsOptions`): `Transmission` (0 manual, 1 automatic), `bABSEnabled`, `bTCSEnabled`,
 `bHandbrakeStartingHelp`, `bAutomaticClutch`, `CarIgnition` (0 manual, 1 automatic),
-`StartSequenceOptions.StartSequenceType` (0 quick, 1 complete), `bGearDownProtection`. They're the player's own
-settings, copied into the race when it starts. Writing the fields and calling `OnRep_DrivingAids()` applies them at
-once: the car's dash shows the change.
+`StartSequenceOptions.StartSequenceType` (0 quick, 1 complete), `bGearDownProtection`. They're the player's own settings
+(`AcrPlayerProfile.PlayerData.GameOptions.DrivingAids`), copied into the race as each stage loads. Writing the race's copy
+and calling `OnRep_DrivingAids()` shows on the car's dash at once, but reaches the car only before it is made.
 
 The car's damage multipliers (`CarDamageComponent`: `DamageCollisionsMultiplier`, `DamageWearMultiplier`,
 `DamageMechanicalFailuresMultiplier`; light is 0.5, off 0.0) are made from the race's settings when the car is made. A
@@ -105,6 +127,6 @@ game data after the culture string. From the end of the second string after it, 
 | 247 | u8 | start sequence | 0 quick, 1 complete |
 | 248 | u8 | unwanted downshift protection | 0 off, 1 on |
 
-The app doesn't use this block (the mod reads the aids live instead); it's kept here because it was mapped. The
+The app doesn't use this block (the mod reads and sets the aids live instead); it's kept here because it was mapped. The
 telemetry's own aid fields (the ACC-style `tc`, `abs` and `autoShifterOn` in the physics and graphics pages) stay at 0
 whatever the aids are.

@@ -120,7 +120,7 @@ client/            the Windows app
   acr_daily/locales/ the app's translations
   tests/             unit tests (python -m unittest)
   build.bat          a one-file build for testing; installer.iss and build_folder.bat make the installer
-mod/               the game mod: ACRDailyGhosts/Scripts (main.lua, appui.lua, drive.lua, hud.lua, hudkit.lua,
+mod/               the game mod: ACRDailyGhosts/Scripts (main.lua, appui.lua, drive.lua, aids.lua, hud.lua, hudkit.lua,
                    freecam.lua, world.lua, stopsave.lua, wheels.lua), native/ (a small DLL the Lua calls), the pinned UE4SS build
 server/            the Cloudflare Worker
   src/               index.js (routing, auth, dailies), one module per feature (leagues, cups, timetrial, liverallies,

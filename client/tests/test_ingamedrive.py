@@ -23,6 +23,14 @@ class SetUp(unittest.TestCase):
         self.assertEqual(s['rules'], {'respawn': 1, 'damage': 1, 'collisions': 1, 'wear': 1, 'failures': 0, 'penalty': 1,
                                       'hardcore': 0})
         self.assertEqual((s['opponents'], s['order_type'], s['order']), (1, 1, 1))
+        self.assertNotIn('aids', s, 'the driver\'s own Driving Assists')
+
+    def test_what_the_event_asks_of_the_driving_aids_goes_to_the_mod(self):
+        """Held from this DRIVE until the main menu, then the driver's own put back (aids.lua)."""
+        s = d.setup_of(d.daily_stages(DAILY), DAILY['carId'], {'assists': 'off'})
+        self.assertEqual(s['aids'], {'abs': 0, 'tc': 0})
+        s = d.setup_of(d.daily_stages(DAILY), DAILY['carId'], {'assists': 'any', 'start': 'complete'})
+        self.assertEqual((s['aids'], s['rules']['hardcore']), ({'start': 1}, 0))
 
     def test_the_service_parks_kind_goes_to_the_mod(self):
         """A World Rally Series leg: its Short / Long service park reaches drive.lua (found in the game 15 Dec 2026: the

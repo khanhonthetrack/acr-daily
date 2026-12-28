@@ -426,6 +426,10 @@ def gate(view, me, now, following=True, stage_name=None):
     # start board, where the countdown is said once only (ingamehud.py); rule: what a start on red costs
     out['left'] = st['left'] if st['phase'] != 'late' else None
     red = _('Started on red: the seconds you jump are added.')
+    if (ev.get('rules') or {}).get('start') == 'complete':
+        # (the game's Complete start begins at the time control, 200 m before the line on Hafren North: 25 s of a 20 s turn, were they to
+        # set off on green; the game waits at the line for the throttle, then counts 5 s down. Measured, 28 Dec 2026)
+        red = _('Drive up to the start line and wait there for green.') + ' ' + red
     if not following:                                  # the rally is out: DRIVE sets the game up for it
         return dict(out, mode='ready', head=_('YOUR RALLY IS READY'), big=left(st['left']),
                     line=_('Press DRIVE: the app sets the game up. Your turn in %s at the latest.') % left(st['left'])

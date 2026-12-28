@@ -15,7 +15,9 @@ says the same in fewer words.
   counts, even with exactly the daily's settings. The start line says so in red: NOT SET UP BY ACR DAILY.
 - **The event's settings, unchanged.** Before the start the app compares the game with the event: the game mode, the
   race settings (damage, wear, failures, respawn, penalties, Hardcore Mode), the driving aids the event forbids, and
-  the camera for a cockpit-only event. Anything wrong is listed in red and the run won't count until it's fixed
+  the camera for a cockpit-only event. ABS and traction control are switched off for you where the event has none, and
+  ranked rallies are set to the game's Complete start; your own Driving Assists are put back when the game is in its
+  main menu again. Anything wrong is listed in red and the run won't count until it's fixed
   (usually by pressing DRIVE again). Changing any of them during the stage is a DNF. See
   [hardcore-and-assists.md](hardcore-and-assists.md) for what the mod reads.
 

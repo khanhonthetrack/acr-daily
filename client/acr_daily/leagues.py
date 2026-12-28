@@ -554,6 +554,33 @@ OFF_AIDS = ('abs', 'tc')
 START_AID = 'handbrake'
 
 
+START_NAME = N_('start sequence')      # (the game's Start Sequence Type: Quick puts the car on the start line, Complete has it driven there)
+
+
+def aids_asked(rules):
+    """What the event's rules ask of the driver's own Driving Assists -> {'abs': 0, 'tc': 0, 'start': 1}, those it asks, or
+    None. The game mod holds them so from DRIVE until the game's main menu is back, then puts the driver's own back
+    (aids.lua). start: 'complete' (a ranked session's, server/src/liverallies.js)."""
+    out = {k: 0 for k in off_aids(rules)}
+    if (rules or {}).get('start') == 'complete':
+        out['start'] = 1
+    return out or None
+
+
+def start_broken(aids, rules):
+    """The start the race is set to (aids: ingamehud.AIDS), where the event asks for the Complete one -> [what], [] when it is, or
+    it can't be told."""
+    asked = (aids_asked(rules) or {}).get('start')
+    is_ = aids.get('start') if isinstance(aids, dict) else None
+    return [START_NAME] if asked is not None and is_ is not None and is_ != asked else []
+
+
+def once_started(rules):
+    """The rules as a run under way is watched by: how it was to start is behind it (the start type may be changed in the pause
+    menu then, for the driver's next stages elsewhere)."""
+    return {k: v for k, v in rules.items() if k != 'start'} if rules and 'start' in rules else rules
+
+
 def off_aids(rules):
     """The aids the rules forbid -> a tuple of OFF_AIDS keys, empty when each driver chooses."""
     r = dict(rallyweekend.RULES, **(rules or {}))
@@ -673,6 +700,7 @@ def live_check(s, aids, dash, rules, camera=None, mod_alive=True):
                 words = VALUE_WORDS[k]
                 out.append((RULE_NAMES[k], words.get(s[k], str(s[k])), words.get(want[k], str(want[k]))))
     out.extend((name, N_('On'), N_('Off')) for name in aids_broken(aids, dash, rules))
+    out.extend((name, N_('Quick'), N_('Complete')) for name in start_broken(aids, rules))
     cam_bad = camera_broken(camera, rules, mod_alive=mod_alive)
     if cam_bad:
         cur = CAMERA_NAMES.get((camera or {}).get('cam'), N_('External')) if (mod_alive and isinstance(camera, dict)) else N_('Mod off')
@@ -689,6 +717,8 @@ def conditions(rules):
     rallyweekend.rule_values(rules)                # (rules it can't read: SaveError, as before)
     off = off_aids(rules)
     cam_part = [(N_('camera'), N_('Cockpit only'))] if (rules or {}).get('camera') == 'cockpit' else []
+    if 'start' in (aids_asked(rules) or {}):
+        cam_part.insert(0, (START_NAME, N_('Complete')))
     if not off:
         return [(N_('driving aids'), N_('allowed'))] + cam_part
     # (each one checked named, and what stays the driver's: "no aids" said nothing of which, the user, 2 Dec 2026)

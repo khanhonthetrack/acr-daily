@@ -79,6 +79,8 @@ export const CHANGELOG = [
     changes: [
       NEW(N_("Rallies: the organizer can set the road at the start of each stage: dry, damp, wet, soaked, some snow or covered in snow.")),
       NEW(N_("Shakedown: if the organizer allows it, you can repeat it until you start SS1. Press SHAKEDOWN AGAIN beside CONTINUE.")),
+      NEW(N_("Events without driving aids: ACR Daily switches your ABS and traction control off for you, and puts your own settings back afterwards.")),
+      NOTE(N_("Ranked rallies and the World Rally Series now always have the game's Complete start: you drive up to the line. ACR Daily sets it, and puts yours back.")),
       BETTER(N_("Rallies: if you began a stage and didn't finish it, the app warns you before a second start, which ends your rally (DNF).")),
       FIX(N_("ACR Daily's box no longer covers the game's car setup page.")),
     ],

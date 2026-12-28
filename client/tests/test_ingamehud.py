@@ -347,8 +347,9 @@ class GameMode(unittest.TestCase):
             pulse.close()
 
     def test_the_players_driving_aids_read_off_the_running_mod(self):
-        """main.lua read_aids: "A <gatbc>" (the aids the race applies: gearbox, ABS, TC, start handbrake assist,
-        clutch) and "V <atgc>" (the car's as its dash shows them: ABS, TC, gearbox, clutch)."""
+        """main.lua read_aids: "A <gatbcs>" (the aids the race applies: gearbox, ABS, TC, start handbrake assist,
+        clutch, start sequence; no start sequence from a mod before 0.2.35) and "V <atgc>" (the car's as its dash shows
+        them: ABS, TC, gearbox, clutch)."""
         with tempfile.TemporaryDirectory() as d:
             cam = os.path.join(d, hud.CAMERA_FILE)
             pulse = hud.ModPulse(cam)
@@ -356,6 +357,10 @@ class GameMode(unittest.TestCase):
                 fh.write('CAM 9 1 2 3 4 5 6 80 9 M weekend 9 S 11110102 9 A 01101 9 V 1101 9'.ljust(159) + '\n')
             self.assertEqual(pulse.aids(now=1.0), {'gearbox': 0, 'abs': 1, 'tc': 1, 'handbrake': 0, 'clutch': 1})
             self.assertEqual(pulse.dash(now=1.0), {'abs': 1, 'tc': 1, 'gearbox': 0, 'clutch': 1})
+            pulse.close()
+            with open(cam, 'w') as fh:
+                fh.write('CAM 10 1 2 3 4 5 6 80 10 M weekend 10 S 11110102 10 A 011011 10 V 1101 10'.ljust(159) + '\n')
+            self.assertEqual(pulse.aids(now=2.0), {'gearbox': 0, 'abs': 1, 'tc': 1, 'handbrake': 0, 'clutch': 1, 'start': 1})
             pulse.close()
 
     def test_nothing_of_a_stage_in_the_menus(self):

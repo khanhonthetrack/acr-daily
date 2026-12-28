@@ -500,6 +500,7 @@ test('a championship\'s live round (the user, 6 Dec 2026): its staff make it; it
   const ev = f.db.prepare('SELECT * FROM league_events WHERE id = ?').get(v.eventId);
   assert.deepEqual([ev.league_id, ev.season_id], ['champ001', se]);
   assert.equal(JSON.parse(ev.rules).live.series, `cu${id}`);
+  assert.equal(JSON.parse(ev.rules).start, undefined, 'a CUSTOM event\'s rules are its maker\'s');
   const after = await lg('/api/leagues/champ001', CAT, START + 1000);
   assert.deepEqual(after.liveRounds, [], 'under way: an event of it now');
   const e = after.events.find((x) => x.id === v.eventId);

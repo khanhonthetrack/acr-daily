@@ -185,6 +185,7 @@ test('a session published: its round\'s stages, both WRCs in one table, Hardcore
   const rules = JSON.parse(ev.rules);
   assert.equal(rules.hardcore, true);
   assert.equal(rules.assists, 'off');
+  assert.equal(rules.start, 'complete', 'the Complete start, as every ranked session of ours');
   assert.equal(rules.penalty, 'realistic');
   const stages = JSON.parse(ev.stages);
   assert.deepEqual(stages.map((x) => x.track), ITIN.get('0:1').map((x) => ROUTES.find((r) => r.stage_id === x.id).track));

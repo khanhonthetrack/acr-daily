@@ -107,6 +107,7 @@ test('at the hour: the rally drawn once, the start list by rating, the first tur
   assert.equal(f.db.prepare('SELECT COUNT(*) AS n FROM league_events').get().n, 1);
   const ev = a.body.event;
   assert.equal(ev.kind, 'live');
+  assert.equal(ev.rules.start, 'complete');                     // the game's Complete start, no Quick one (OWN_RULES)
   assert.equal(ev.rally, rallyOfWeek(SERIES[0], H));
   assert.equal(ev.stages.length, 3);
   assert.deepEqual(ev.stages.map((s) => s.service), [true, false, false]);   // damage carries from SS1 to SS3
@@ -545,6 +546,7 @@ test('a special event: registration open for days, its one car, four stages of i
   const v = (await live(f, P, ANN, sp.starts + 1000)).body;
   assert.equal(v.event.rally, 'Greece');
   assert.equal(v.event.car, 'Skoda Fabia RS Rally2');
+  assert.equal(v.event.rules.start, 'complete');
   assert.equal(v.event.stages.length, 4);
   assert.equal(v.live.stages, 4);
   assert.deepEqual(v.queues[0].map((q) => q.name), ['Cat', 'Ben', 'Ann']);

@@ -5201,6 +5201,8 @@ export default {
   "Wet and snowy roads in rallies": "拉力赛中的湿滑与积雪路面",
   "Rallies: the organizer can set the road at the start of each stage: dry, damp, wet, soaked, some snow or covered in snow.": "拉力赛：组织者可以为每个赛段设置起步时的路面：干燥、潮湿、湿滑、积水、少量积雪或积雪覆盖。",
   "Shakedown: if the organizer allows it, you can repeat it until you start SS1. Press SHAKEDOWN AGAIN beside CONTINUE.": "试车赛段：如果组织者允许，在开始 SS1 之前可以重复试车。点击“继续”旁边的“再跑一次试车”。",
+  "Events without driving aids: ACR Daily switches your ABS and traction control off for you, and puts your own settings back afterwards.": "禁用驾驶辅助的赛事：ACR Daily 会自动为你关闭 ABS 和牵引力控制，结束后恢复你自己的设置。",
+  "Ranked rallies and the World Rally Series now always have the game's Complete start: you drive up to the line. ACR Daily sets it, and puts yours back.": "排位拉力赛和 World Rally Series 现在始终使用游戏的完整发车流程：由你自己开到起点线。ACR Daily 会设置好，之后恢复你原来的设置。",
   "Rallies: if you began a stage and didn't finish it, the app warns you before a second start, which ends your rally (DNF).": "拉力赛：如果某个赛段已开始但没有完成，应用会在你再次起步前发出警告，因为再次起步会结束你的拉力赛（DNF）。",
   "ACR Daily's box no longer covers the game's car setup page.": "ACR Daily 的提示框不再遮挡游戏的车辆调校页面。",
   "Daniel González · WRC 2006 · tarmac and gravel": "Daniel González · WRC 2006 · 柏油和砂石",

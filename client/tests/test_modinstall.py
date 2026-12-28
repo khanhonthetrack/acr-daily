@@ -68,6 +68,7 @@ class InAndOut(Base):
                                                'ue4ss/Mods/ACRDailyGhosts/Scripts/hudkit.lua',
                                                'ue4ss/Mods/ACRDailyGhosts/Scripts/appui.lua',
                                                'ue4ss/Mods/ACRDailyGhosts/Scripts/drive.lua',
+                                               'ue4ss/Mods/ACRDailyGhosts/Scripts/aids.lua',
                                                'ue4ss/Mods/ACRDailyGhosts/Scripts/stopsave.lua',
                                                'ue4ss/Mods/ACRDailyGhosts/Scripts/freecam.lua',
                                                'ue4ss/Mods/ACRDailyGhosts/Scripts/world.lua',

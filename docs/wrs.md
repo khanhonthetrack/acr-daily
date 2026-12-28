@@ -31,7 +31,8 @@ week 13 off): each event is that week's Friday to Sunday, and both are off the s
   driver who finished SS5 but **missed their SS6 start** has the button too: back in the queue, the car as it was. Once
   only; not after a DSQ or for someone who never started. A session stays under way while someone can still come back.
 - **Breaks:** 2 minutes after each stage, 5 minutes at each service park.
-- **Cars:** Peugeot 206 WRC or Citroen Xsara WRC, one table. **Hardcore Mode on, no ABS, no traction control.**
+- **Cars:** Peugeot 206 WRC or Citroen Xsara WRC, one table. **Hardcore Mode on, no ABS, no traction control**, the
+  game's Complete start (as in every ranked session: [hardcore-and-assists.md](hardcore-and-assists.md)).
 - **A stage you don't finish** (retired, restarted, not driven) counts as **30:00**. A start left unfinished still counts.
   A disqualified start counts every stage as 30:00. Registering and not starting is not a start.
 - **Several starts in one event:** one or two, your best total counts; three or more, the average of all of them.

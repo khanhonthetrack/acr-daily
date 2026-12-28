@@ -1313,6 +1313,9 @@ class LeaguesUI:
             back['rules'] = rallyweekend.rule_values(ev.get('rules'))
         except saveslot.SaveError:
             pass
+        asked = leagues.aids_asked(ev.get('rules'))  # (and what it asks of the driving aids: aids.lua)
+        if asked:
+            back['aids'] = asked
         lv = gear.for_setup(self.s, ev, car['id']).get('livery')
         if lv:                                       # (the livery picked: put on the car again for the stages to come)
             back['livery'] = lv

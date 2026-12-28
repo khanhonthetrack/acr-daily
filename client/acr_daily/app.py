@@ -1585,7 +1585,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         """What of an event's rules (rallyweekend.RULES with the event's over them: a daily's or a time trial stage's
         'weekend', a league event's 'rules') the race the game runs now doesn't hold: its settings changed in the game's
         menu, driving aids on that the event forbids, or camera view when cockpit-only -> [what] (leagues.RULE_NAMES /
-        AID_NAMES / CAMERA_PROBLEMS, in English), [] when all is as it must be, None when it can't be told."""
+        AID_NAMES / START_NAME / CAMERA_PROBLEMS, in English), [] when all is as it must be, None when it can't be told."""
         pulse = self._pulse()
         mod_alive = pulse.alive()
         cam_bad = leagues.camera_broken(pulse.camera(), rules, mod_alive=mod_alive)
@@ -1602,7 +1602,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 self._seen_since(rules, cam_bad)
                 return cam_bad
             return None
-        out = out + leagues.aids_broken(pulse.aids(), pulse.dash(), rules) + cam_bad
+        out = out + leagues.aids_broken(pulse.aids(), pulse.dash(), rules) + leagues.start_broken(pulse.aids(), rules) + cam_bad
         self._seen_since(rules, out)
         return out
 
@@ -1654,25 +1654,6 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             return CHECK_OK
         return CHECK_OK_RULES % ' · '.join('%s %s' % (local(a), local(b)) for a, b in parts)
 
-    def start_line_rules(self):
-        """The rules of the run waiting on its start line (armed, or driving up to it; not once its clock runs): a
-        league stage's event's, a time trial stage's or a daily's -> the rules ({} for the defaults), or None."""
-        def waits(j):
-            return j is not None and (j.state == 'armed' or getattr(j, 'approaching', False))
-        target = getattr(self, 'drive_target', 'daily')
-        if target == 'league':
-            run = getattr(self, 'league_run', None)
-            if run and not run.get('wait') and not run.get('over') and waits(run.get('judge')):
-                return run['ev'].get('rules') or {}
-            return None
-        for _slot, t in sorted((getattr(self, 'tt', None) or {}).items()):
-            if waits(t.get('judge')):
-                return (t.get('ch') or {}).get('weekend') or {}
-        for _slot, d in sorted((getattr(self, 'dailies', None) or {}).items()):
-            if waits(d.get('judge')):
-                return (d.get('ch') or {}).get('weekend') or {}
-        return None
-
     def active_rules(self):
         """The rules of the run waiting on its start line OR currently running on the stage -> dict or None."""
         def active(j):
@@ -1709,19 +1690,24 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         rules = self.active_rules()
         return bool(rules and rules.get('camera') == 'cockpit')
 
-    FORCE_AIDS = False
+    def aids_followed(self):
+        """What a ranked session being driven asks of the driver's own Driving Assists (leagues.aids_asked), or None: held by the
+        game mod in the game's menus too, as any start on its stages counts, one resumed there by hand as well. Any other
+        event's are held from its DRIVE or CONTINUE on (the set-up says them), until the main menu."""
+        run = getattr(self, 'league_run', None)
+        if getattr(self, 'drive_target', 'daily') != 'league' or not run or run.get('over') or run['ev'].get('kind') != 'live':
+            return None
+        return leagues.aids_asked(run['ev'].get('rules'))
 
-    def aids_to_force(self):
-        """Should the game mod switch the driving aids off now (main.lua force_aids_off)? No (FORCE_AIDS): written into
-        the race's participant data, they read as off at once, on the dash too, but the car went on with ABS and TC (the
-        user, 29 Nov 2026, Rally Madeira Legend: red for half a second, then "all good", SS1 and SS2 driven with the
-        aids on). The check then read back what the mod had just written, not what the car does. Without it the check
-        reads the game's own: red until the driver switches them off in the game's Driving Assists. (Was: while a run
-        of an event without aids waits on its start line, the user, 25 Nov 2026.)"""
-        if not self.FORCE_AIDS:
-            return False
-        rules = self.start_line_rules()
-        return rules is not None and dict(rallyweekend.RULES, **rules).get('assists') == 'off'
+    def aids_set_up(self):
+        """What the event the app last set up asks of them (leagues.aids_asked), or None: for a game started with that set-up in
+        its save, which has no DRIVE to say it."""
+        target = getattr(self, 'drive_target', 'daily')
+        if target == 'league':
+            run = getattr(self, 'league_run', None)
+            return leagues.aids_asked(run['ev'].get('rules')) if run and not run.get('over') else None
+        of, slot = (self.tt, self.tt_active) if target == 'tt' else (self.dailies, self.active)
+        return leagues.aids_asked(((of.get(slot) or {}).get('ch') or {}).get('weekend'))
 
     @staticmethod
     def problems_alert(problems, rows=(), dnf=False):
@@ -1811,7 +1797,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             return []
         if not holder.get('watch') or j.state != 'running':
             return []
-        what = self._mod_gone(holder, j, self.settings_judged(rules))
+        what = self._mod_gone(holder, j, self.settings_judged(leagues.once_started(rules)))
         if not what:
             return []
         holder['watch'] = False

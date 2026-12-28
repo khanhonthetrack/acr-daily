@@ -4360,5 +4360,10 @@
  "IN YOUR GAME": "NO SEU JOGO",
  "Nothing found. Is a mod somewhere else? Use LOOK IN A FOLDER, or drop it in the box above.": "Nada encontrado. O mod está em outro lugar? Use PROCURAR EM UMA PASTA ou solte-o na caixa acima.",
  "Switched off in ACR Launcher, switch them on there: %s": "Desativados no ACR Launcher, ative-os lá: %s",
- "Looking in %s": "Procurando em %s"
+ "Looking in %s": "Procurando em %s",
+ "start sequence": "sequência de partida",
+ "Quick": "Rápida",
+ "Complete": "Completa",
+ "Drive up to the start line and wait there for green.": "Vá até a linha de largada e espere o verde lá.",
+ "Every stage has the game's Complete start: ACR Daily sets it, and puts yours back afterwards. Before your turn, drive from the time control up to the start line and stop there; the game waits for you. On green press the throttle: the game counts 5 seconds down and you go. A respawn on the way to the line costs the game's own time penalty.": "Cada especial tem a partida completa do jogo: o ACR Daily a ajusta e depois restaura a sua. Antes da sua vez, dirija do controle de tempo até a linha de largada e pare lá; o jogo espera por você. No verde, acelere: o jogo conta 5 segundos e você larga. Um reposicionamento a caminho da linha custa a penalidade de tempo do jogo."
 }

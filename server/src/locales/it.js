@@ -5237,6 +5237,8 @@ export default {
   "Wet and snowy roads in rallies": "Strade bagnate e innevate nei rally",
   "Rallies: the organizer can set the road at the start of each stage: dry, damp, wet, soaked, some snow or covered in snow.": "Rally: l'organizzatore può impostare la strada alla partenza di ogni prova: asciutta, umida, bagnata, fradicia, un po' di neve o innevata.",
   "Shakedown: if the organizer allows it, you can repeat it until you start SS1. Press SHAKEDOWN AGAIN beside CONTINUE.": "Shakedown: se l'organizzatore lo permette, puoi ripeterlo finché non inizi la PS1. Premi RIPETI SHAKEDOWN accanto a CONTINUA.",
+  "Events without driving aids: ACR Daily switches your ABS and traction control off for you, and puts your own settings back afterwards.": "Eventi senza aiuti alla guida: ACR Daily disattiva da solo il tuo ABS e il controllo di trazione, e dopo ripristina le tue impostazioni.",
+  "Ranked rallies and the World Rally Series now always have the game's Complete start: you drive up to the line. ACR Daily sets it, and puts yours back.": "I rally classificati e le World Rally Series hanno ora sempre la partenza completa del gioco: guidi tu fino alla linea. ACR Daily la imposta e poi ripristina la tua.",
   "Rallies: if you began a stage and didn't finish it, the app warns you before a second start, which ends your rally (DNF).": "Rally: se hai iniziato una prova senza finirla, l'app ti avvisa prima di una seconda partenza, che chiude il tuo rally (DNF).",
   "ACR Daily's box no longer covers the game's car setup page.": "Il riquadro di ACR Daily non copre più la pagina dell'assetto dell'auto nel gioco.",
   "Daniel González · WRC 2006 · tarmac and gravel": "Daniel González · WRC 2006 · asfalto e sterrato",

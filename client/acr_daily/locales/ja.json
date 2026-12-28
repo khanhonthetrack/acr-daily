@@ -4302,5 +4302,10 @@
  "IN YOUR GAME": "ゲームに入っているもの",
  "Nothing found. Is a mod somewhere else? Use LOOK IN A FOLDER, or drop it in the box above.": "何も見つかりませんでした。別の場所にありますか？「フォルダーを指定して探す」を使うか、上の枠にドロップしてください。",
  "Switched off in ACR Launcher, switch them on there: %s": "ACR Launcher でオフになっています。そちらでオンにしてください: %s",
- "Looking in %s": "%s を探しています"
+ "Looking in %s": "%s を探しています",
+ "start sequence": "スタート手順",
+ "Quick": "クイック",
+ "Complete": "コンプリート",
+ "Drive up to the start line and wait there for green.": "スタートラインまで進み、そこで緑を待ってください。",
+ "Every stage has the game's Complete start: ACR Daily sets it, and puts yours back afterwards. Before your turn, drive from the time control up to the start line and stop there; the game waits for you. On green press the throttle: the game counts 5 seconds down and you go. A respawn on the way to the line costs the game's own time penalty.": "どのステージもゲームのコンプリートスタートです。ACR Dailyが設定し、終わったらあなたの設定に戻します。順番が来る前に、タイムコントロールからスタートラインまで走って停止してください。ゲームは待ってくれます。緑になったらアクセルを踏むと、ゲームが5秒カウントダウンしてスタートです。ラインへ向かう途中でリスポーンすると、ゲームのタイムペナルティが付きます。"
 }
