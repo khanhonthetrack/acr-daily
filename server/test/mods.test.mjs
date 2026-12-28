@@ -641,6 +641,11 @@ test('the page has the stages and the cars the site has had all along, with the 
   assert.deepEqual([mods.length, shelf.length > 15], [0, true]);
   const s = by.get('palahi-semetin');
   assert.deepEqual([s.kind, s.stages[0].track, s.stages[0].lengthM, s.stages[0].line.length > 5, s.stages[0].place, s.stages[1].line], ['track', 'Barum Czech Rally Zlín Tam', 11843, true, 'Czechia', undefined]);
+  assert.ok(!by.has('contour-kuri-bush'));
+  const school = by.get('contour-free-draw-hairpin');
+  assert.equal(school.title, 'Switchback School');
+  assert.match(school.shot, /\/contour-free-draw-hairpin\.jpg$/);
+  assert.match(by.get('contour-panuco').shot, /\/contour-panuco\.jpg$/);
   assert.ok(shelf.every((x) => x.title && x.author && ['track', 'car'].includes(x.kind)));
   assert.equal(shelf.filter((x) => /Puma/.test(x.title)).length, 1, 'X7R1\'s Puma: once');
 });

@@ -1094,14 +1094,14 @@
  },
  "contour-free-draw-hairpin": {
   "file": "contour-free-draw-hairpin.jpg",
-  "title": "Free Draw Hairpin Test by generaljudas (Contour): its road, the stage file's own picture",
+  "title": "Switchback School by generaljudas (Contour): in-game screenshot of the banked hairpin",
   "author": "generaljudas's own picture of their stage, shown with its credit",
-  "licence": "Stage picture",
+  "licence": "In-game screenshot",
   "url": "https://generaljudas.github.io/contour-track-painter/",
   "licence_url": "https://generaljudas.github.io/contour-track-painter/",
   "focus": [
-   0.5,
-   0.45
+   0.62,
+   0.67
   ]
  },
  "pf-fafe": {
