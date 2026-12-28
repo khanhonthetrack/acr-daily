@@ -52,8 +52,9 @@ installs, and starts it again):
 
 - **Stage files** (Goworów, Spalona) are `.tcacr` files: the stage's shape, textures and notes, not the game's packages. The app
   builds the stage on your PC (`tcstage.py`, 5 to 10 minutes, about 12 GB of memory for a long one) from it and your own copy of
-  the game, with the stage builder in `tools/stagebuilder`, which it downloads once. The catalogue names the id the stage gets
-  (`package.tcacr`). A `.tcacr` of your own, dropped on MY MODS, is built the same way.
+  the game, with the stage builder in `tools/stagebuilder`, which it downloads once. Ground further than the game's physics reach
+  round the route (400 m) is left out: however much that is, the stage is fine as long as all the rest is in it (`ground_kept`).
+  The catalogue names the id the stage gets (`package.tcacr`). A `.tcacr` of your own, dropped on MY MODS, is built the same way.
 
 Every download is checked against its SHA-256 before anything is copied. The game's containers go into
 `acr\Content\Paks\~mods`, and the app records exactly what it put there in `~mods\ACRDaily-community.json`, so REMOVE

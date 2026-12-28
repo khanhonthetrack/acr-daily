@@ -280,6 +280,35 @@ def reason(said, code):
     return why or next((x for x in reversed(said) if not x.startswith('PASS ')), 'exit %s' % code)
 
 
+# the builder's check of how much of the file's ground got into the stage: "... <read back> of <in the file> in the IR"
+_GROUND = re.compile(r'DR2 triangles (\d+) of (\d+) in the IR')
+
+
+def own_visuals(src, to):
+    """The builder's visuals.toml with that check only noted, not failing: it wants 60 % of the file's ground, and a stage with
+    much land far away has less within reach of its road (Czarna Góra, 28 Dec 2026: 49 %, the nearest left out 424 m away).
+    ground_kept looks at it instead. A builder whose file reads otherwise: its own, as it is."""
+    with open(src, encoding='utf-8') as f:
+        s = f.read()
+    with open(to, 'w', encoding='utf-8') as f:
+        f.write(re.sub(r'(?m)^advisory = \[', lambda m: m.group() + r'"^DR2 triangles \d+ of \d+ in the IR", ', s, count=1))
+    return to
+
+
+def ground_kept(said, report):
+    """Whether all of the file's ground is either in the stage, read back from it, or was left out as further than the game's
+    physics reach round the route (the road's own ground has checks of its own: every metre of it)."""
+    m = next((m for m in map(_GROUND.search, said) if m), None)
+    try:
+        with open(report, encoding='utf-8') as f:
+            b = json.load(f)['baked']
+        kept, cut = int(b['dr2_triangles']), int(b['dr2_cropped'])
+    except (OSError, ValueError, KeyError, TypeError):
+        return False
+    # (the file's own count is its maker's word: a little off is no reason to refuse it)
+    return bool(m) and 0 < kept == int(m[1]) and kept + cut >= 0.99 * int(m[2])
+
+
 class Build:
     """One run of the builder. say(words, share done 0..1); cancel() stops it; done() when it is over."""
 
@@ -316,6 +345,7 @@ class Build:
             p.kill()
 
     def run(self, *args):
+        """One of the builder's programs -> the lines it wrote."""
         if self.stopped.is_set():
             raise StageError(_('Stopped.'), 'cancelled')
         env = dict(os.environ, ACR_GAME_DIR=self.vanilla, ACR_USMAP=self.usmap, DOTNET_gcServer='0')
@@ -334,12 +364,13 @@ class Build:
                 self.proc = None
         if self.stopped.is_set():
             raise StageError(_('Stopped.'), 'cancelled')
+        with open(self.log_path, 'rb') as f:
+            f.seek(at)
+            said = [x.strip() for x in f.read().decode('utf-8', 'replace').splitlines() if x.strip()]
         if code:
-            with open(self.log_path, 'rb') as f:
-                f.seek(at)
-                said = [x.strip() for x in f.read().decode('utf-8', 'replace').splitlines() if x.strip()]
             raise StageError(_("The stage couldn't be built: %s") % reason(said, code)[:300], 'step',
                              '\n'.join([x for x in said if x.startswith('FAIL ')][:12] + said[-12:]))
+        return said
 
     @property
     def vanilla(self):
@@ -402,13 +433,18 @@ class Build:
         a['surface'] = surface_of(ir)
         s = spec(a, pictures(ir, a))
         self.say(_('Building the stage…'), 0.25)
-        self.run(self.t['ref'], 'stage-build', '--ir', ir, '--legacy', self.legacy, '--out', mod, '--report', os.path.join(own, 'report.json'),
-                 '--surface-registry', os.path.join(self.legacy, 'DA_PhysMaterialsMappingCommon.json'), '--additive', '1',
-                 '--package-root', '/Game/AcrXs/Stages/' + i, '--objects', cfg('object-collision.toml'),
-                 '--pacenote-map', cfg('pacenote-map.toml'), '--respawn', 'relay', '--scenery', cfg('scenery.toml'),
-                 '--scenery-actor-hidden', '1', '--visuals', cfg('visuals.toml'), '--visuals-dr2', '1', '--tc-visuals', '1',
-                 '--sky', cfg('sky.toml'), '--sky-section', 'wales', '--bounds', '1', '--own-baked', 'fresh', '--game-props', '1',
-                 '--game-props-cells', os.path.join(self.legacy, *CELLS.split('/')))
+        report = os.path.join(own, 'report.json')
+        visuals = own_visuals(self.t['visuals'], os.path.join(own, 'visuals.toml'))
+        said = self.run(self.t['ref'], 'stage-build', '--ir', ir, '--legacy', self.legacy, '--out', mod, '--report', report,
+                        '--surface-registry', os.path.join(self.legacy, 'DA_PhysMaterialsMappingCommon.json'), '--additive', '1',
+                        '--package-root', '/Game/AcrXs/Stages/' + i, '--objects', cfg('object-collision.toml'),
+                        '--pacenote-map', cfg('pacenote-map.toml'), '--respawn', 'relay', '--scenery', cfg('scenery.toml'),
+                        '--scenery-actor-hidden', '1', '--visuals', visuals, '--visuals-dr2', '1', '--tc-visuals', '1',
+                        '--sky', cfg('sky.toml'), '--sky-section', 'wales', '--bounds', '1', '--own-baked', 'fresh', '--game-props', '1',
+                        '--game-props-cells', os.path.join(self.legacy, *CELLS.split('/')))
+        if not ground_kept(said, report):
+            raise StageError(_("The stage couldn't be built: %s") % 'some of its ground is missing', 'step',
+                             '\n'.join(x for x in said if _GROUND.search(x)))
         self.say(_('Building the stage…'), 0.75)
         for rel in ('Levels/WalesS4HafrenSouth.umap', 'Levels/WalesS4HafrenSouth.uexp', 'Levels/WalesS4HafrenSouth',
                     'Environments/WalesS4HafrenSouth/DataAssets', 'Data/Pacenote/Tables'):

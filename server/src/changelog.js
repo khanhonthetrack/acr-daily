@@ -88,6 +88,7 @@ export const CHANGELOG = [
       FIX(N_("\"ACR Daily is closed\" in the game: its X works now, and it stays away from replays and Photo Mode with the game's controls hidden too.")),
       FIX(N_("Stages built on your PC: the ACRDaily-build folder no longer looks like a second copy of the game (24 GB). An old one is cleared at the app's start.")),
       FIX(N_("A stage that couldn't be built on your PC now says which check failed, not the last one that passed.")),
+      FIX(N_("DOWNLOADS › TRACKS: Czarna Góra can be installed now. One of our checks refused it, because much of its scenery is far from the road.")),
     ],
   },
   {

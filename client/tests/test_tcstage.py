@@ -23,6 +23,7 @@ class Tcacr(Game):
         for p in ts._tools(self.builder).values():
             write(p, b'x')
         self.ran, self.links, self.failing = [], [], None
+        self.ground = (90, 90, 10)           # (triangles read back from the stage, kept, left out as too far away)
         p = mock.patch.object(ts.Build, 'run', self.fake_run())
         p.start()
         self.addCleanup(p.stop)
@@ -58,6 +59,11 @@ class Tcacr(Game):
                 made = os.path.join(opt['--out'], 'acr', 'Content', *opt['--package-root'].split('/')[2:])
                 for n in ('Tex/T_a.uasset', 'Mat/MI_a.uasset', 'Mesh/SM_a.uasset'):
                     write(os.path.join(made, *n.split('/')), b'x')
+                back, kept, cut = me.ground
+                write(opt['--report'], json.dumps({'baked': {'dr2_triangles': kept, 'dr2_cropped': cut}}).encode())
+                with open(opt['--visuals'], encoding='utf-8') as f:
+                    me.visuals = f.read()
+                return ['PASS a', 'WARN DR2 triangles %d of %d in the IR (%.2f%%)' % (back, kept + cut, 100 * back / (kept + cut)), 'PASS b']
             elif step == 'relocate':
                 i = next(a.split('=')[1] for a in args if a.startswith('WalesS4HafrenSouth='))
                 me.whole = [os.path.relpath(os.path.join(d, n), opt['--legacy']) for d, _s, f in os.walk(opt['--legacy']) for n in f]
@@ -189,6 +195,35 @@ class Tcacr(Game):
                          'Unhandled exception. System.IO.IOException: no')
         self.assertEqual(ts.reason(['reading', 'gone', 'PASS a'], 1), 'gone')
         self.assertEqual((ts.reason([], 3), ts.reason(['PASS a'], 5)), ('exit 3', 'exit 5'))
+
+    def test_much_of_its_land_far_away(self):
+        """A stage with less than 60 % of its ground near the road is one all the same, if the rest was left out for being far
+        away (Czarna Góra: 3680173 of 7531370); one whose ground got lost on the way isn't."""
+        write(ts._tools(self.builder)['visuals'], b'[checks]\n# advisory = none\nadvisory = ["^visuals: a", "^b"]\n')
+        self.ground = (3680173, 3680173, 3851197)
+        i = addmod.add(self.game, [self.tcacr()])
+        self.assertIn(i, ts.installed(self.game))
+        self.assertEqual(self.visuals, '[checks]\n# advisory = none\n'
+                         'advisory = ["^DR2 triangles \\d+ of \\d+ in the IR", "^visuals: a", "^b"]\n')
+        before = self.files()
+        for lost in ((3680172, 3680173, 3851197), (0, 0, 10)):
+            self.ground = lost
+            with self.assertRaises(addmod.AddError) as e:
+                addmod.add(self.game, [self.tcacr('s.tcacr', name='Spalona')])
+            self.assertIn('ground', str(e.exception))
+            self.assertEqual((self.files(), list(ts.installed(self.game))), (before, [i]))
+
+    def test_the_ground_line(self):
+        report = os.path.join(self.tmp, 'report.json')
+        write(report, b'{"baked": {"dr2_triangles": 5, "dr2_cropped": 5}}')
+        self.assertTrue(ts.ground_kept(['PASS a', 'WARN DR2 triangles 5 of 10 in the IR (50%)'], report))
+        self.assertFalse(ts.ground_kept(['WARN DR2 triangles 5 of 11 in the IR (45%)'], report))
+        write(report, b'{"baked": {"dr2_triangles": 700, "dr2_cropped": 295}}')
+        self.assertTrue(ts.ground_kept(['PASS DR2 triangles 700 of 1000 in the IR (70%)'], report))    # (the file's own count, a bit off)
+        self.assertFalse(ts.ground_kept(['PASS DR2 triangles 699 of 1000 in the IR (70%)'], report))
+        write(report, b'{"baked": {"dr2_triangles": 5, "dr2_cropped": 5}}')
+        self.assertFalse(ts.ground_kept(['PASS a'], report))                         # (never said)
+        self.assertFalse(ts.ground_kept(['WARN DR2 triangles 5 of 10 in the IR'], report + 'x'))
 
     def test_in_an_archive(self):
         p = os.path.join(self.tmp, 'pack.zip')
