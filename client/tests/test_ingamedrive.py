@@ -113,6 +113,22 @@ class LiveSetUp(unittest.TestCase):
                                                      speed=1, grip=2, random=True)),
                          ['stages', 'weather', 'start times', 'track conditions', 'time speed', 'random weather'])
 
+    def test_the_road_at_the_start_as_the_event_set_it(self):
+        # (issue #135: the organizer's wetness and snow level; none set: the weather's own, no snow)
+        def made(road):
+            return d.setup_of([dict(d.daily_stages(DAILY)[0], road=road)], DAILY['carId'])['stages'][0]
+        plain, wet, snow = made(None), made((1.0, 0.0)), made((0.0, 0.5))
+        self.assertEqual([plain['wet'], wet['wet'], snow['wet']], [0.0, 1.0, 0.0])
+        self.assertEqual([s.get('snow') for s in (plain, wet, snow)], [None, None, 0.5])
+        line = 'ACRSETUP 3 GreeceS3ElatiaCut2Forward 1 57600 0 %d 4 0 0 0 1 %s\nend 3\n'
+        live = [d.live_setup(self.file(line % x)) for x in ((0, '0'), (100, '0'), (0, '50'))]
+        for s, mine in zip((plain, wet, snow), live):
+            for l in live:
+                self.assertEqual(d.setup_changed(s, l), [] if l is mine else ['track conditions'])
+        old = d.live_setup(self.file(line % (0, '')))              # (a mod that doesn't say the snow)
+        self.assertNotIn('snow', old)
+        self.assertEqual(d.setup_changed(snow, old), [])
+
     def test_dynamic_weather_as_the_event_set_it(self):
         # (an event's stage that turns to rain: the game's dynamic weather from the server's seed, time at 1x)
         stages = [dict(d.daily_stages(DAILY)[0], turnsTo='WT_HEAVY_RAIN', seed=12345)]

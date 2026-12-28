@@ -59,6 +59,17 @@ test('the form: only the first stage, on a stage of its own, with a rally after 
   assert.match(err([SDN, plain[0], { ...plain[1], time: '07:00' }]), /^SS2 starts after SS1/);
 });
 
+test('the road at the start (issue #135): an app before ROAD_MIN_APP is refused at the start; the form offers it once that app is out', async () => {
+  const { env, db, id } = world();
+  db.prepare('UPDATE league_events SET stages = ? WHERE id = ?').run(JSON.stringify(STAGES.map((s, k) => (k === 1 ? { ...s, road: 'Wet' } : s))), id);
+  const e = { ...env, ROAD_MIN_APP: '0.2.30' };
+  const no = await post(e, id, BEN, 'start', { car: CAR, at: NOW - 900000 });
+  assert.deepEqual([no.status, /road at the start/.test(no.body.error)], [426, true]);
+  assert.equal((await post(e, id, BEN, 'start', { car: CAR, at: NOW - 900000 }, { app: '0.2.30' })).status, 200);
+  assert.deepEqual((await call({ ...e, LATEST_VERSION: '0.2.29' }, '/api/catalog', BEN)).body.roads, []);
+  assert.equal((await call({ ...e, LATEST_VERSION: '0.2.30' }, '/api/catalog', BEN)).body.roads.length, 6);
+});
+
 test('driven: its time is in no total and no position', async () => {
   const { env, id } = world();
   assert.equal((await post(env, id, BEN, 'start', { car: CAR, at: NOW - 900000 }, { app: '0.2.28' })).status, 426);

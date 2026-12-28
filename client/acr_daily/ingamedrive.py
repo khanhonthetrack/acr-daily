@@ -97,7 +97,9 @@ def setup_of(stages, car_id, rules=None, tail=False, own_setup=False):
     for st in stages:
         s = {'track': st['stage'], 'day': int(st['day']), 'service': bool(st.get('service')),
              'weather': rallyweekend.WEATHERS.index(st['weather']), 'start': float(st['start']),
-             'wet': rallyweekend.WETNESS.get(st['weather'], 0.0)}
+             'wet': rallyweekend.road_of(st)[0]}
+        if rallyweekend.road_of(st)[1]:                 # (an event's road with snow on it as the stage starts)
+            s['snow'] = rallyweekend.road_of(st)[1]
         if s['service']:                                # (its service park's kind: the game's Default, Short or Long)
             s['zone'] = rallyweekend.zone_of(st)
         # dynamic weather (an event's turnsTo): the game's own, from the server's seed, its time at 1x and held by the
@@ -411,8 +413,10 @@ def live_setup(path=None):
         return None
     # ours: did ACR DAILY take the game to this stage (appui.lua)? None: can't be told (an older mod, no appui)
     ours = {'1': True, '0': False}.get(head[11]) if len(head) > 11 else None
+    # (its snow level, last: only from a mod that says it)
+    snow = {'snow': int(head[12]) / 100.0} if len(head) > 12 and head[12].isdigit() else {}
     return {'track': head[2], 'weather': n[0], 'start': n[1], 'speed': n[2], 'wet': n[3] / 100.0, 'grip': n[4],
-            'random': bool(n[5]), 'dynamic': bool(n[6]), 'index': n[7], 'ours': ours}
+            'random': bool(n[5]), 'dynamic': bool(n[6]), 'index': n[7], 'ours': ours, **snow}
 
 
 def setup_changed(stage, live):
@@ -426,7 +430,8 @@ def setup_changed(stage, live):
         out.append('weather')
     if abs(live['start'] - stage['start']) > 60:
         out.append('start times')
-    if live['grip'] != rallyweekend.GRIP or (live['weather'] == stage['weather'] and abs(live['wet'] - stage['wet']) > 0.011):
+    if live['grip'] != rallyweekend.GRIP or (live['weather'] == stage['weather'] and abs(live['wet'] - stage['wet']) > 0.011) or \
+            abs(live.get('snow', stage.get('snow', 0.0)) - stage.get('snow', 0.0)) > 0.011:
         out.append('track conditions')
     dyn = stage.get('dynamic')
     if live['speed'] != (1 if dyn else 0):

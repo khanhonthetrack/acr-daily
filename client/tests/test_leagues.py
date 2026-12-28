@@ -439,6 +439,18 @@ class ChangedInGame(TempDirs):
         other = dict(ev, stages=[dict(s, weatherSeed=778) if s['no'] == 2 else s for s in ev['stages']])
         self.assertEqual(leagues.changed_in_game(w, other), ['random weather'], 'another seed: other weather')
 
+    def test_the_road_at_the_start_written_as_the_event_says_and_checked(self):
+        # (issue #135: SS1 soaked, SS2 under snow, the others as their weather has them)
+        ev = event(2, B_IDS)
+        roads = {1: {'id': 'Soaked', 'wet': 1, 'snow': 0}, 2: {'id': 'SomeSnow', 'wet': 0, 'snow': 0.5}}
+        ev['stages'] = [dict(s, road=roads[s['no']]) if s['no'] in roads else s for s in ev['stages']]
+        w = rw.read_weekend(leagues.apply_plan(ev, CAR, 'setup', None, fake_save(THREE_DAYS)))
+        self.assertEqual([(s['wetness'], s['snow']) for s in w['stages'][:2]], [(1.0, 0.0), (0.0, 0.5)])
+        self.assertEqual(leagues.changed_in_game(w, ev), [])
+        self.assertEqual(leagues.changed_in_game(w, event(2, B_IDS)), ['track conditions'], "not this event's")
+        dry = rw.read_weekend(leagues.apply_plan(event(2, B_IDS), CAR, 'setup', None, fake_save(THREE_DAYS)))
+        self.assertEqual(leagues.changed_in_game(dry, ev), ['track conditions'], 'swept dry by hand')
+
     def test_hardcore_written_as_the_event_says_and_checked(self):
         """The game's Hardcore Mode (its byte 67): an event with it gets it and the levels the game locks; one without
         gets it off (a player's own Hardcore Mode doesn't carry in). Changed in the game: said, as any setting."""

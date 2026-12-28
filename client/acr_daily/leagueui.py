@@ -2105,7 +2105,8 @@ class LeaguesUI:
                          'known': leagues.known_to_json(run['known']) if run['known'] is not None else None,
                          'event': {'name': ev['name'], 'rules': ev.get('rules'),
                                    'stages': [{x: s.get(x) for x in ('stageId', 'weatherGame', 'startSeconds', 'day', 'service',
-                                                               'leg', 'shakedown') if x in s or x not in ('leg', 'shakedown')}
+                                                               'leg', 'shakedown', 'road')
+                                               if x in s or x not in ('leg', 'shakedown', 'road')}
                                               for s in ev['stages']]}})
         except (OSError, TypeError, ValueError):
             pass

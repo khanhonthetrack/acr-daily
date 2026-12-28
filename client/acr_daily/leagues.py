@@ -257,6 +257,9 @@ def calendar(ev, leg=0, split=None, start=None):
         # (dynamic weather: what it turns to and the server's seed, the same for every driver: ingamedrive.setup_of)
         if s.get('turnsToGame') in rallyweekend.WEATHERS and isinstance(s.get('weatherSeed'), int):
             c.update(turnsTo=s['turnsToGame'], seed=s['weatherSeed'], lengthM=s.get('lengthM') or 0)
+        r = s.get('road')                          # (the road as it starts, set by the organizer: server conditions.js ROADS)
+        if isinstance(r, dict):
+            c['road'] = tuple(max(0.0, min(1.0, float(r.get(x) or 0))) for x in ('wet', 'snow'))
         out.append(c)
     return out
 
@@ -570,8 +573,11 @@ def changed_in_game(w, ev):
         def wet_changed(s, c):
             if c['weather'] not in rallyweekend.WEATHERS or s.get('weather') != rallyweekend.WEATHERS.index(c['weather']):
                 return False
-            return abs(s.get('wetness', 0) - rallyweekend.WETNESS.get(c['weather'], 0.0)) > 0.01
-        if any(s.get('grip', rallyweekend.GRIP) != rallyweekend.GRIP or s.get('snow', 0) > 0.001 or wet_changed(s, c)
+            return abs(s.get('wetness', 0) - rallyweekend.road_of(c)[0]) > 0.01
+
+        def snow_changed(s, c):
+            return abs(s.get('snow', 0) - (c['road'][1] if c.get('road') else 0.0)) > 0.001
+        if any(s.get('grip', rallyweekend.GRIP) != rallyweekend.GRIP or snow_changed(s, c) or wet_changed(s, c)
                for s, c in zip(have, cal)):
             out.append(N_('track conditions'))
         # (a stage with dynamic weather runs its time at 1x, the game's switch on with the event's target and seed:

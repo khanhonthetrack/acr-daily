@@ -53,7 +53,7 @@ import { jsonText } from './nopicture.js';
 import { anyCar, CARS, carByName } from './cars.js';
 import { modCar, modOfStage, MODS_APP } from './modset.js';
 import { dropEventFiles, eventFiles, keepRunFiles } from './modprints.js';
-import { stageParts, SURFACE, WEATHER } from './conditions.js';
+import { stageParts, SURFACE, ROADS, WEATHER } from './conditions.js';
 import { webhook } from './discord.js';
 import { BANNER, bannerUrl, catalog, checkBanner, checkDivisions, checkEvent, checkLeague, checkPenalty, checkSeason,
   DEFAULT_SEASON, describeSeason, entryState, shakedownOf, ssName, superrallyAt, SUPERRALLY, carFits, classInEvent, eventCars, eventClasses, ownClasses, eventStandings, standingClasses, eventStatus, groupStandings, LIMITS, newCode,
@@ -202,7 +202,9 @@ export function eventOut(ev, routes, now) {
       ...(s.cancelled ? { cancelled: { reason: s.cancelled.reason || '', at: s.cancelled.at || null } } : {}),
       weather: s.weather, weatherLabel: w.label || s.weather, weatherGame: w.game || null, time: s.time, startSeconds: hh * 3600 + mm * 60,
       ...(s.turnsTo && WEATHER[s.turnsTo] ? { turnsTo: s.turnsTo, turnsToLabel: WEATHER[s.turnsTo].label, turnsToGame: WEATHER[s.turnsTo].game,
-        weatherSeed: weatherSeed(ev.id, k) } : {}) };
+        weatherSeed: weatherSeed(ev.id, k) } : {}),
+      // (the road as the stage starts, set by its organizer: the game's own wetness and snow level, 0 to 1)
+      ...(s.road && ROADS[s.road] ? { road: { id: s.road, ...ROADS[s.road] } } : {}) };
   });
   // (one surface for the event only when its stages share one: several places, each stage has its own)
   const surfaces = [...new Set(out.map((s) => s.surface).filter(Boolean))];
@@ -496,7 +498,10 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
   const need = () => (!me ? err('sign in with Steam first', 401) : me.banned ? err('this account is banned', 403)
     : post && !sameOrigin ? err('refused: not from this site', 403) : null);
 
-  if (path === '/api/catalog') return json(catalog(await routesRows(env)));
+  // (roads: the road at a stage's start, for the form once the app people have can set it: roadMinApp)
+  if (path === '/api/catalog') {
+    return json({ ...catalog(await routesRows(env)), roads: older(env.LATEST_VERSION || '0', roadMinApp(env)) ? [] : Object.entries(ROADS).map(([id, r]) => ({ id, label: r.label })) });
+  }
   // events in a spreadsheet (src/eventsheet.js): the template, its lists the catalog's own, and an uploaded file checked
   if ((path === '/api/events/template.xlsx' || path === '/api/events/template.csv') && !post) {
     const want = url.searchParams.get('for');
@@ -658,7 +663,7 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
   if (path === '/api/rallies' && post) {                 // a new rally: anyone signed in (ralliesPerOwner open or coming at once)
     const no = need(); if (no) return no;
     const b = await readBody(req) || {};
-    const c = await checkForm(env, b, now, { shakedown: true });
+    const c = await checkForm(env, b, now, { shakedown: true, roads: true });
     if (c.error) return err(c.error);
     const mineOpen = await env.DB.prepare(`SELECT COUNT(*) AS n FROM leagues l JOIN league_events e ON e.league_id = l.id
       WHERE l.owner = ? AND l.kind = '${RALLY}' AND e.closes > ?`).bind(me.steam_id, now).first();
@@ -1136,7 +1141,7 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
   if (action === 'events') {                              // a new event
     const n = await env.DB.prepare('SELECT COUNT(*) AS n FROM league_events WHERE league_id = ?').bind(l.id).first();
     if (n.n >= LIMITS.eventsPerLeague) return err(`at most ${LIMITS.eventsPerLeague} events in a league`, 409);
-    const c = await checkForm(env, b, now, { shakedown: true });
+    const c = await checkForm(env, b, now, { shakedown: true, roads: true });
     if (c.error) return err(c.error);
     const se = await seasonFor(env, l, b.seasonId, now);
     if (se.error) return err(se.error);
@@ -1156,7 +1161,7 @@ async function leagueAction(env, l, role, me, action, req, now, site, fetchFn) {
     const cat = catalog(await routesRows(env));
     const checked = [];
     for (const [k, x] of list.entries()) {
-      const c = checkEvent(x, cat, now, { shakedown: true });
+      const c = checkEvent(x, cat, now, { shakedown: true, roads: true });
       if (c.error) return err(`${text(x && x.name, LIMITS.name) || `event ${k + 1}`}: ${c.error}`);
       checked.push({ v: c.value, key: x.seasonId == null || x.seasonId === '' ? '' : String(x.seasonId) });
     }
@@ -1655,7 +1660,7 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
       await rallySync();
       return json({ ok: true, limited: true });
     }
-    const c = await checkForm(env, b, now, { shakedown: true });
+    const c = await checkForm(env, b, now, { shakedown: true, roads: true });
     if (c.error) return err(c.error);
     const v = c.value;
     const hide = 'hide' in b ? v.hide : hideOf(ev);     // (left out of the form: as it was)
@@ -1736,6 +1741,10 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
   // a shakedown before SS1 (leagues.js shakedownOf): an app that knows it is one (an older one would end the rally on it)
   if (sd && (action === 'start' || action === 'begin' || action === 'reveal' || action === 'skip') && older(v, shakedownMinApp(env))) {
     return err(`this event has a shakedown: it needs ACR Daily ${shakedownMinApp(env)} or newer`, 426);
+  }
+  // the road at a stage's start (conditions.js ROADS): an older app would set up, and check for, the weather's own
+  if ((action === 'start' || action === 'begin' || action === 'reveal' || action === 'skip') && older(v, roadMinApp(env)) && JSON.parse(ev.stages).some((s) => s.road)) {
+    return err(`this event sets the road at the start: it needs ACR Daily ${roadMinApp(env)} or newer`, 426);
   }
   if (action === 'reveal') {                              // DRIVE on a hidden event: its set-up, to set the rally up (src/hidden.js)
     if (now < ev.opens) return err('the event is not open yet', 409);
@@ -2148,6 +2157,8 @@ const hiddenMinApp = (env) => env.HIDDEN_MIN_APP || '0.0.25';
 const cockpitMinApp = (env) => env.COCKPIT_MIN_APP || '0.2.13';
 /** The first app that knows a shakedown (a stage's `shakedown`: SHAKEDOWN_MIN_APP in wrangler.toml). */
 const shakedownMinApp = (env) => env.SHAKEDOWN_MIN_APP || '0.2.33';
+/** The first app that sets the road at a stage's start (a stage's `road`: ROAD_MIN_APP in wrangler.toml). */
+const roadMinApp = (env) => env.ROAD_MIN_APP || '0.2.34';
 
 /** A rally's stages a cup's rounds are drawn from (the routes with the game's stage id): [{track, stageId, lengthM}]. Never a
  *  driver's mod: those are only where someone picked them (leagues.js, "The pool"). */

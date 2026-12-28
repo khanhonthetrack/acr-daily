@@ -56,6 +56,7 @@ export function maskStage(s, v) {
   if (v.weather) {
     Object.assign(out, { weather: null, weatherLabel: null, weatherGame: null });
     if ('turnsTo' in out) Object.assign(out, { turnsTo: null, turnsToLabel: null, turnsToGame: null, weatherSeed: null });
+    if ('road' in out) out.road = null;
   }
   if (v.time) Object.assign(out, { time: null, startSeconds: null });
   return out;

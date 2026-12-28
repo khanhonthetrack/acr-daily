@@ -577,3 +577,16 @@ test('the live gaps skip a disqualified driver, a stage nobody has priced, and a
   const mine = maskRows(rows, 'a').find((r) => r.steamId === 'a');
   assert.deepEqual([mine.liveGapMs, mine.stages[0].cumGapMs], [null, null], 'the results hidden: even the gaps of one\'s own');
 });
+
+test('the road at the start (issue #135): checked, sent with its wetness and snow, hidden with the weather, only where it is offered', () => {
+  const st = ev().stages.map((s, k) => (k === 0 ? { ...s, road: 'Soaked' } : k === 1 ? { ...s, road: 'Snow' } : { ...s, road: '' }));
+  const v = checkEvent(ev({ stages: st }), CAT, NOW, { roads: true }).value;
+  assert.deepEqual(v.stages.map((s) => s.road), ['Soaked', 'Snow', undefined]);
+  assert.match(checkEvent(ev({ stages: st }), CAT, NOW).error, /only a rally or a championship event/);
+  for (const road of ['Muddy', 'toString']) assert.match(checkEvent(ev({ stages: [{ ...st[0], road }, ...st.slice(1)] }), CAT, NOW, { roads: true }).error, /unknown road/);
+  const o = eventOut({ id: 41, league_id: 'x', name: 'R', rally: 'Wales', car: 'Hyundai i20 N Rally2', rules: '{}', stages: JSON.stringify(v.stages),
+    opens: NOW, closes: NOW + H }, ROUTES, NOW);
+  assert.deepEqual(o.stages[0].road, { id: 'Soaked', label: 'Soaked road', wet: 1, snow: 0 });
+  assert.deepEqual([o.stages[1].road.wet, o.stages[1].road.snow, o.stages[2].road], [0, 1, undefined]);
+  assert.equal(maskStage(o.stages[0], { weather: true }).road, null);
+});

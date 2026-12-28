@@ -503,7 +503,8 @@ def stage_list(ev):
         out.append(txt(_('HIDDEN'), 17, 'medium', MUTED, pad=[0, 8, 0, 0]))
     for k, s in enumerate(stages):
         km = '%.1f km' % (s['lengthM'] / 1000) if s.get('lengthM') else ''
-        when = ' · '.join(x for x in (i18n.data(s.get('weatherLabel') or ''), s.get('time') or '') if x)
+        when = ' · '.join(x for x in (i18n.data(s.get('weatherLabel') or ''), i18n.data((s.get('road') or {}).get('label') or ''),
+                                      s.get('time') or '') if x)
         if s.get('cancelled'):                     # (cancelled by the stewards, server #117: counts for nobody)
             when = _('CANCELLED')
         out.append(row(txt(_('SHAKEDOWN') if s.get('shakedown') else 'SS%d' % leagues.ss_no(ev, k), 17, 'bold', MUTED), sp(16),

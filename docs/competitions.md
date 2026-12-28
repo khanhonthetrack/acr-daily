@@ -52,7 +52,8 @@ rally) or imported from a spreadsheet.
 
 - **Stages.** 1 to 16, over up to four days, each day opening with a service park, with more service parks between
   stages if wanted. Each stage has its own weather, start time and, optionally, the weather it turns to during the stage
-  (the game's dynamic weather, at the same moment of everyone's run). An event can mix countries. Each country is
+  (the game's dynamic weather, at the same moment of everyone's run). A rally's or championship event's stage can also
+  start on a road the organizer picks (dry, damp, wet, soaked, some snow, snow-covered), from app 0.2.34. An event can mix countries. Each country is
   driven as a leg of its own, and so is a fourth day (the game's own menus stop at three). CONTINUE sets up the next
   leg in the running game, without a restart.
 - **Shakedown.** Optional, for rallies and championship events: one more stage before SS1, on day 1 and on a stage the
