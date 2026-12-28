@@ -3281,11 +3281,14 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             why = said('restarted from the game\'s results screen: the game did not save its time')
             self._lost_save(a, b, hint=False)        # (restarted: that is why, whatever the mode)
             waiting.note('%s: no official time: %s' % (a['id'], why))
-            self._official_in(a, None, why, app_time=True)
+            dnf = self._official_in(a, None, why, app_time=True)
             # (no report to the admin, _send_game_log: the reason is known. 16 of the 36 new ones on 28 Dec 2026 were time trial
             # drivers going again seconds after the line, before the results screen, 12 of them slower than their own best; and its "Its log went to ACR Daily" took the
             # place of the words below)
-            if OFFICIAL_ONLY:
+            if dnf is True:
+                self.sub_l.configure(text=_('You restarted before the game had saved your time, so this daily is a DNF. '
+                                            'Next time, stop at the marshal and continue from the results screen first.'))
+            elif OFFICIAL_ONLY:
                 self.sub_l.configure(text=_("You restarted before the game had saved your time, so that run doesn't count. "
                                             'Next time, stop at the marshal and continue from the results screen first.'))
             else:
@@ -3787,8 +3790,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 self.sub_l.configure(text=_("%s didn't count: %s. Only times the game saves count, so drive it in Rally "
                                             'Weekend mode.') % (label, local(why)))
                 return
-            self._void_daily(a, why)              # (a daily's: not counted either, no DNF; the server is told)
-            return
+            return self._void_daily(a, why)       # (a daily's: not counted either; the server is told. True: a DNF)
         if o:
             off = {'timeMs': int(round(o['time'] * 1000)), 'penaltyMs': int(round(o['penalty'] * 1000)),
                    'splitsMs': [int(round(t * 1000)) for t in o['splits']]}
@@ -3840,32 +3842,42 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         the daily is not driven yet here (START OFFICIAL RALLY and the next run count again), and the server is told
         (status 'void', in the order driven: it forgets that start, so the next run counts there too, however many:
         server/src/voids.js). The admin gets the report as for any lost time (_send_game_log). changed: the game's time
-        was there, but the daily's set-up had been changed in its menu (_official_found): ignored the same way."""
+        was there, but the daily's set-up had been changed in its menu (_official_found): ignored the same way.
+        Only a test build's: the server refuses a release's 'void' (voids.js), its start stays the one that counts and is
+        a DNF an hour later. So a release says DNF and doesn't offer the daily again. -> True: it was that DNF."""
         slot, r = a['slot'], a['result']
         waiting.note('%s: not counted (%s): %s' % (a['id'], 'set-up changed' if changed else 'no official time', why))
         d = self.dailies.get(slot) or {}
+        me = who.driver(self)                     # (a result of mine on the board: this was no first start)
+        dnf = not updater.is_test_build(__version__) and not (
+            me and any(e.get('steamId') == me for e in (d.get('board') or {}).get('entries', [])))
         if (d.get('ch') or {}).get('id') == r.get('challengeId'):
             if not d.get('norally'):          # (started again meanwhile: that run's own, uncommitted, stays)
                 d['norally'], d['practice_why'] = True, 'void'
             # (the timer window's line under the run, in red: why it didn't count, _overlay_state)
-            d.update(started_once=False, practice=False, voided=True, void_line=_("DIDN'T COUNT: %s") % local(why))
+            if dnf:
+                d.update(started_once=True, started_by=me, practice=True, voided=False, void_line=_('DNF: %s') % local(why))
+            else:
+                d.update(started_once=False, practice=False, voided=True, void_line=_("DIDN'T COUNT: %s") % local(why))
             j = d.get('judge')
             if j is not None and j.result is not None and j.result.get('startedAt') == r.get('startedAt') \
                     and j.state == 'finished':
                 j.message = d['void_line']
         label = 'SS%d' % slot
         self._notify(False, _("Didn't count") if changed else _('No official time'), '%s: %s' % (label, local(why)))
-        if changed:
+        if dnf:
+            self.sub_l.configure(text=_('SS%d is a DNF: %s. Only your first start of a daily counts.') % (slot, local(why)))
+        elif changed:
             self.sub_l.configure(text=_("SS%d didn't count: %s. DRIVE it again from ACR DAILY, without changing it in the "
                                         "game's menu.") % (slot, local(why)))
         else:
             self.sub_l.configure(text=_("SS%d didn't count: %s. DRIVE it again from ACR DAILY.") % (slot, local(why)))
         body = dict(r, status='void', reason=str(why), totalMs=None)
         if not getattr(getattr(self, 'api', None), 'configured', False):
-            return
+            return dnf
         if not (getattr(self, 's', None) or {}).get('token'):
             self.api._queue(dict(body, appVersion=__version__))
-            return
+            return dnf
 
         def go():
             msg = None
@@ -3880,6 +3892,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
                 ui(self.root, self.sub_l.configure, {'text': msg})
             ui(self.root, self.refresh_board)
         threading.Thread(target=go, daemon=True).start()
+        return dnf
 
     # -------------------------------------------------------------- loop
 

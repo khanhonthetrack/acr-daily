@@ -1119,7 +1119,7 @@ class SetUpChangedInTheGame(unittest.TestCase):
         a.api = mock.Mock(configured=False)
         r = {'challengeId': 'c1', 'startedAt': 5}
         a.dailies = {1: {'ch': {'id': 'c1'}, 'judge': None}}
-        with mock.patch('acr_daily.app.waiting.note'):
+        with mock.patch('acr_daily.app.waiting.note'), mock.patch('acr_daily.app.__version__', '0.2.34.1'):   # (a test build)
             a._void_daily({'id': 'daily:x', 'slot': 1, 'result': r}, "the daily's weather changed in the game", changed=True)
         self.assertEqual(a._notify.call_args.args[:2], (False, "Didn't count"))
         said = a.sub_l.configure.call_args.kwargs['text']
@@ -1283,6 +1283,7 @@ class OfficialResult(unittest.TestCase):
         self.assertEqual((r['status'], r['totalMs'], r['official']['timeMs']), ('finished', 293284, 203284))
         self.assertEqual((b.awaiting, waiting.load()), ([], []))
 
+    @mock.patch('acr_daily.app.__version__', '0.2.34.1')          # (a test build: a release's is a DNF)
     def test_a_run_the_game_never_saved_does_not_count_after_a_restart(self):
         self.finish()
         b = self.restart()
@@ -1460,10 +1461,25 @@ class OfficialResult(unittest.TestCase):
             self.a._started_again('daily', 1, self.a._game_save())   # the save has no result of it
         send.assert_not_called()                                 # (the reason is known: no report to the admin)
         self.a.on_result.assert_not_called()
-        self.assertTrue(self.a.dailies[1]['voided'])
+        # a release: its start stays the one that counts (the server refuses its 'void'), so it's a DNF, not offered again
+        d = self.a.dailies[1]
+        self.assertEqual((d['voided'], d['started_once'], d['practice_why']), (False, True, 'void'))
+        self.assertTrue(self.a._driven(1))
+        self.assertIn('DNF: ', d['void_line'])
         self.assertEqual((self.a.awaiting, waiting.load()), ([], []))
-        self.assertIn("You restarted before the game had saved your time, so that run doesn't count",
+        self.assertIn('You restarted before the game had saved your time, so this daily is a DNF',
                       self.a.sub_l.configure.call_args.kwargs['text'])
+
+    def test_started_again_in_a_test_build_or_after_a_result_on_the_board_is_no_dnf(self):
+        for version, board in (('0.2.34.1', None), ('0.2.34', {'entries': [{'steamId': '7656'}]})):
+            self.finish()
+            self.a.s = {'token': 't', 'steamId': '7656'}
+            self.a.api = mock.Mock(site='https://acrdaily.com', configured=False)
+            self.a.dailies[1]['board'] = board
+            with mock.patch.object(app_mod, '__version__', version):
+                self.a._started_again('daily', 1, self.a._game_save())
+            self.assertTrue(self.a.dailies[1]['voided'])
+            self.assertIn("so that run doesn't count", self.a.sub_l.configure.call_args.kwargs['text'])
 
     def test_without_official_only_the_apps_time_goes_in(self):
         """Up to 0.1.5 (OFFICIAL_ONLY off): a run whose time the game lost went with the app's clock, the server
@@ -1484,6 +1500,7 @@ class OfficialResult(unittest.TestCase):
         self.a.on_result.assert_not_called()
         self.assertEqual(len(self.a.awaiting), 1)
 
+    @mock.patch('acr_daily.app.__version__', '0.2.34.1')          # (a test build: a release's is a DNF)
     def test_no_result_from_the_game_does_not_count(self):
         self.finish()
         for _ in range(3):
@@ -1493,6 +1510,7 @@ class OfficialResult(unittest.TestCase):
         self.assertIn("SS1 didn't count: the game closed before saving its official result. DRIVE it again from ACR DAILY",
                       self.a.sub_l.configure.call_args.kwargs['text'])
 
+    @mock.patch('acr_daily.app.__version__', '0.2.34.1')          # (a test build: a release's is a DNF)
     def test_a_run_that_does_not_count_is_sent_as_void_and_the_daily_is_open_again(self):
         """No DNF for a committed run without the game's time: the server is told it doesn't count (status 'void': it
         forgets that start, server/src/voids.js), and here the daily isn't driven, so START OFFICIAL RALLY works again
@@ -1527,6 +1545,7 @@ class OfficialResult(unittest.TestCase):
         r = self.a.on_result.call_args.args[0]
         self.assertEqual((r['status'], r['totalMs']), ('finished', 293284))
 
+    @mock.patch('acr_daily.app.__version__', '0.2.34.1')          # (a test build: a release's is a DNF)
     def test_a_result_there_at_the_start_with_another_time_is_not_this_run(self):
         self.write([self.old, self.new()])
         self.finish(clock_ms=203284 + 2000)                      # within 5 s, but it was there before the run

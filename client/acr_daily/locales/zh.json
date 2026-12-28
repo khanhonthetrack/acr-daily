@@ -1363,6 +1363,8 @@
  "⚠  PRESS THE BUTTON BELOW, THEN DRIVE IN RALLY WEEKEND MODE": "⚠  先按下面的按钮，再在 RALLY WEEKEND 模式中驾驶",
  "DIDN'T COUNT: %s": "未计成绩：%s",
  "SS%d didn't count: %s. Press START OFFICIAL RALLY and try again in Rally Weekend mode.": "SS%d 未计成绩：%s。请按下“开始正式拉力赛”，然后在 Rally Weekend 模式中再试一次。",
+ "You restarted before the game had saved your time, so this daily is a DNF. Next time, stop at the marshal and continue from the results screen first.": "你在游戏保存成绩之前重新开始了，所以这次每日赛记为 DNF。下次请先在裁判处停车，再从结果画面继续。",
+ "SS%d is a DNF: %s. Only your first start of a daily counts.": "SS%d 记为 DNF：%s。每日赛只计第一次发车。",
  "You restarted before the game had saved your time, so that run doesn't count. Next time, stop at the marshal and continue from the results screen first.": "你在游戏保存成绩之前重新开始了，所以这次不计入成绩。下次请先在裁判处停车，再从结果画面继续。",
  "SS%d will count. Start it in Rally Weekend mode (Racing › Rally › Rally Weekend › START RALLY); in other modes it won't count. Once the clock starts, restarting or quitting is a DNF.": "SS%d 将会计成绩。请在 Rally Weekend 模式中开始（Racing › Rally › Rally Weekend › START RALLY）；在其他模式中不计成绩。计时开始后，重开或退出算 DNF。",
  "%s didn't count: %s. Only times the game saves count, so drive it in Rally Weekend mode.": "%s 未计成绩：%s。只有游戏保存的成绩才算，所以请在 Rally Weekend 模式中驾驶。",

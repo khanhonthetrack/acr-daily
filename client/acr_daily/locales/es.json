@@ -1384,6 +1384,8 @@
  "⚠  PRESS THE BUTTON BELOW, THEN DRIVE IN RALLY WEEKEND MODE": "⚠  PULSA EL BOTÓN DE ABAJO Y LUEGO CONDUCE EN MODO RALLY WEEKEND",
  "DIDN'T COUNT: %s": "NO CONTÓ: %s",
  "SS%d didn't count: %s. Press START OFFICIAL RALLY and try again in Rally Weekend mode.": "SS%d no contó: %s. Pulsa EMPEZAR RALLY OFICIAL e inténtalo de nuevo en modo Rally Weekend.",
+ "You restarted before the game had saved your time, so this daily is a DNF. Next time, stop at the marshal and continue from the results screen first.": "Reiniciaste antes de que el juego guardara tu tiempo, así que esta daily es un DNF. La próxima vez, para junto al comisario y continúa primero desde la pantalla de resultados.",
+ "SS%d is a DNF: %s. Only your first start of a daily counts.": "SS%d es un DNF: %s. En una daily solo cuenta tu primera salida.",
  "You restarted before the game had saved your time, so that run doesn't count. Next time, stop at the marshal and continue from the results screen first.": "Reiniciaste antes de que el juego guardara tu tiempo, así que esa pasada no cuenta. La próxima vez, para junto al comisario y continúa primero desde la pantalla de resultados.",
  "SS%d will count. Start it in Rally Weekend mode (Racing › Rally › Rally Weekend › START RALLY); in other modes it won't count. Once the clock starts, restarting or quitting is a DNF.": "SS%d contará. Empiézalo en modo Rally Weekend (Racing › Rally › Rally Weekend › START RALLY); en otros modos no contará. Cuando arranque el crono, reiniciar o salir es un DNF.",
  "%s didn't count: %s. Only times the game saves count, so drive it in Rally Weekend mode.": "%s no contó: %s. Solo cuentan los tiempos que guarda el juego, así que conduce en modo Rally Weekend.",
