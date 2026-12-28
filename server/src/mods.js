@@ -254,7 +254,7 @@ export function itemOf(r, f = fieldsOf(r)) {
 
 // ------------------------------------------------------------------ the set the rest of the server reads (src/modset.js)
 
-const ITEM_CATS = ['tracks', 'cars'], KEY = 'mods', SHELF_KEY = 'modshelf', KEEP_MS = 5 * 60000, FRESH_MS = 60000;
+const ITEM_CATS = ['tracks', 'cars'], KEY = 'mods2', SHELF_KEY = 'modshelf2', KEEP_MS = 5 * 60000, FRESH_MS = 60000;
 /** Every mod that was ever published as the catalogue's items, the pool's that the app doesn't install after them (src/poolmods.js:
  *  ACR Launcher's library...), and the tracks of the ones with a route. */
 async function buildMods(env) {

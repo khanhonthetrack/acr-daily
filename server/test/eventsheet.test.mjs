@@ -121,7 +121,7 @@ test('the Excel template: drop-downs over the lists (stages, cars, classes, weat
 test('the templates with community tracks: in the lists, importable, the Guide says how to get them and which app', async (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 25, 4) });       // (from TOUQUET_FROM on: Neyte's pack of five)
   // (the user, 14 Dec 2026: "add the community stages to the list/pool of tracks, to the csv league templates")
-  const cat = catalog([...ROUTES, { track: 'Costa Brava Rally Tram Nord', stage_id: 'WrcgTossaNord', length: 7634 },
+  const cat = catalog([...ROUTES, { track: 'Thiérache S1', stage_id: 'AcrXsThi04FullForward', length: 6774 },
     { track: 'Rallye du Touquet Frencq - Wideh', stage_id: 'FrencqWidehemV2Nord', length: 11154 },
     { track: 'Rallye du Touquet Créquy - St-Michel-sous-Bois', stage_id: 'CrequyFullForward', length: 15100 }]);
   const files = await unzip(templateXlsx(cat, 'league', { now: NOW }));
@@ -129,7 +129,7 @@ test('the templates with community tracks: in the lists, importable, the Guide s
   assert.match(dec('xl/worksheets/sheet3.xml'), /Rallye du Touquet: Frencq - Widehem/);
   assert.match(dec('xl/worksheets/sheet3.xml'), /Rallye du Touquet: Créquy - St-Michel-sous-Bois/);
   const guide = dec('xl/worksheets/sheet2.xml');
-  assert.match(guide, /Community tracks \(Costa Brava, Rallye du Touquet\)/);
+  assert.match(guide, /Community tracks \(Rallye du Touquet, Thiérache\)/);
   assert.match(guide, / Rallye du Touquet: ACR Daily 0\.2\.27 or newer\./, 'the newest app its stages need');
   // the examples stay on the game's own places (no install needed); a sheet naming them imports
   const r0 = importEvents(parseCsv(templateCsv(cat, 'league', { now: NOW })), cat, { mode: 'league', tz: 'UTC', now: NOW, seasons: [] });

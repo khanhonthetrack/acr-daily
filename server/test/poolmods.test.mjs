@@ -116,10 +116,10 @@ test('what an entry of the library says', () => {
   assert.equal(libraryRow({ ...CAR, download: null }).access, null, 'no file and an ordinary page: not known to be');
   assert.equal(libraryRow({ ...STAGE, author_url: 'javascript:alert(1)' }).author_url, null);
   assert.deepEqual(['RallyMikolajkiFullForward', 'RallyMikolajkiCut1Reverse', 'WelesHafren_SouthFullReverse', 'hill'].map(stageName), ['Mikolajki', 'Mikolajki 1 Reverse', 'Weles Hafren South Reverse', 'hill']);
-  // the very file the catalogue has already: Albert Palahi's Costa Brava, by its checksum or its containers
-  const own = COMMUNITY.flatMap((x) => x.items).find((it) => it.id === 'palahi-tossa-full');
+  // the very file the catalogue has already (Albert Palahí's Semetín, were it in the library), by its checksum or its containers
+  const own = COMMUNITY.flatMap((x) => x.items).find((it) => it.id === 'palahi-semetin');
   assert.equal(ownItem({ sha256: own.package.zip.sha256, paks: [] }), own);
-  assert.equal(ownItem({ sha256: null, paks: ['tossasantfeliu_P'] }).kind, 'track');
+  assert.equal(ownItem({ sha256: null, paks: ['semetin_30_P'] }).kind, 'track');
   assert.equal(ownItem(s), null);
 });
 
@@ -508,4 +508,50 @@ test('found in drivers\' games first, then in the library: one mod, its events g
   assert.deepEqual((await items()).map((x) => [x.id, x.members]).sort(), [[poolId('finland-hill'), undefined], [poolId('talbot-lotus'), undefined]], 'once, and no longer only for supporters');
   assert.deepEqual((await events()).modCars.map((c) => [c.name, c.id, c.requires]), [['Sunbeam', 'TalbotLotus', poolId('talbot-lotus')]], 'under the name its events have');
   assert.equal((await events()).rallies.find((r) => r.name === 'Finland').stages[0].requires, poolId('finland-hill'));
+});
+
+test("Tossa de Mar is ACR Launcher's now (28 Dec 2026): its names, roads, stars and events go with it, and what the library changes comes in by itself", async () => {
+  const { env, db, call, items, events } = setup();
+  const PAK = 'tossasantfeliu_P', utoc = (...ids) => Buffer.from(ids.map((x) => `..DT_Pacenote${x}\0`).join('')), pack = (...ids) => zip([[`x/${PAK}.utoc`, utoc(...ids)], [`x/${PAK}.ucas`, Buffer.alloc(1e6), true]]);
+  const SIX = { WrcgTossaFull: 'Les 365 Corbes', WrcgTossaRFull: 'Invers', WrcgTossaNord: 'Tram Nord', WrcgTossaPenya: 'Penya-segats', WrcgTossaSud: 'Tram Sud', WrcgTossaPujada: 'Pujada de Tossa' };
+  for (const [id, n] of Object.entries(SIX)) db.prepare("INSERT INTO routes (track, points, length, updated, stage_id, contributed_by) VALUES (?, ?, 8000, 0, ?, 'someone')").run(`Costa Brava ${n}`, JSON.stringify(road()), id);
+  // (two drivers' stars on our own entry, and a time's files)
+  for (const [i, n] of [[1, 5], [2, 4]]) db.prepare("INSERT INTO item_votes (item, steam_id, stars, created) VALUES ('palahi-tossa-full', ?, ?, 0)").run(sid(i), n);
+  db.prepare("INSERT INTO item_stars (item, votes, stars_sum) VALUES ('palahi-tossa-full', 2, 9)").run();
+  db.prepare("INSERT INTO run_files (kind, id, stage, steam_id, part, item, files, created) VALUES ('event', 1, 0, ?, 'stage', 'palahi-tossa-full', 'x', 0)").run(sid(1));
+  const sql = readFileSync(new URL('../migrations/0120_tossa_launcher.sql', import.meta.url), 'utf8');
+  db.exec(sql); db.exec(sql);
+  await modsChanged(env);
+  const id = poolId('tossa-sant-feliu');
+  assert.deepEqual(db.prepare('SELECT item, votes, stars_sum FROM item_stars').all().map((r) => ({ ...r })), [{ item: id, votes: 2, stars_sum: 9 }]);
+  assert.deepEqual([db.prepare('SELECT COUNT(*) AS n FROM item_votes WHERE item = ?').get(id).n, db.prepare('SELECT item FROM run_files').get().item], [2, id]);
+  // in DOWNLOADS: ACR Launcher's, no file of ours; in the event form and the templates with the names it had
+  const [it] = await items();
+  assert.deepEqual([it.id, it.name, it.author, it.location, it.install, it.library, it.version, it.stages.length, it.package], [id, 'Tossa de Mar / Sant Feliu', 'Albert Palahí', 'Costa Brava', 'launcher', true, '0.9.8', 6, undefined]);
+  assert.deepEqual(it.countries.map((c) => c.code), ['es']);
+  const costa = async () => (await events()).rallies.find((r) => r.name === 'Costa Brava');
+  assert.deepEqual((await costa()).stages.map((s) => [s.stageId, s.requires, s.minApp]).sort(), Object.keys(SIX).map((x) => [x, id, MODS_APP]).sort());
+  assert.ok((await costa()).stages.some((s) => s.name === 'Tossa - Sant Feliu (Les 365 Corbes)'));
+  const all = (await env.DB.prepare('SELECT track, stage_id, length FROM routes').all()).results;
+  const lists = async () => (await unzip(templateXlsx(catalog((await env.DB.prepare('SELECT track, stage_id, length FROM routes').all()).results), 'rally', { now: Date.now() })))['xl/worksheets/sheet3.xml'];
+  assert.match(new TextDecoder().decode(await lists()), /Costa Brava: Tossa - Sant Feliu \(Les 365 Corbes\)/);
+  assert.equal(all.length, 6);
+  assert.match((await call('/api/mods')).data.shelf ? JSON.stringify((await call('/api/mods')).data) : '', /tossa-sant-feliu|Tossa de Mar/);
+  // the library as it is today: nothing to change, no package read
+  const OLD = { id: 'tossa-sant-feliu', name: 'Costa Brava - Tossa de Mar / Sant Feliu', author: 'Albert Palahí', author_url: 'https://www.patreon.com/AlbertPalahi', kind: 'stage', version: '0.9.8', description: 'Tarmac road on the Costa Brava in Spain: 6 variants, from 7.7 to 19.9 km.',
+    image: 'images/tossa-sant-feliu-plate.jpg', page: '', paks: [PAK], download: { url: FILES + 'tossa.zip', file: 'tossa.zip', size: 2382536687, sha256: '246ab4069dd887e8d872180f067a775d08114f5c9eff1061c0817d32066d4ea1' } };
+  const same = await syncLibrary(env, 1000, { get: web({ [LAUNCHER.library]: { version: 1, mods: [OLD] } }) });
+  assert.deepEqual([same.listed, same.added, same.changed, same.gone, same.read, same.errors], [1, [], [], [], [], []]);
+  // a new version, with one more stage: said here, the old names kept, its roads asked for again
+  const b = pack(...Object.keys(SIX), 'WrcgTossaNit'), v1 = { ...OLD, version: '1.0', description: 'Now with seven.', download: dl('tossa.zip', b) };
+  const up = await syncLibrary(env, 2000, { get: web({ [LAUNCHER.library]: { version: 1, mods: [v1] }, [FILES + 'tossa.zip']: b }) });
+  assert.deepEqual([up.changed, up.read, up.errors], [['tossa-sant-feliu'], ['tossa-sant-feliu'], []]);
+  const [now] = await items();
+  assert.deepEqual([now.id, now.version, now.about, now.stages.length, now.stages[0].name], [id, '1.0', 'Now with seven.', 7, 'Tossa - Sant Feliu (Les 365 Corbes)']);
+  assert.ok((await poolRows(env))[0].roads, 'another road, perhaps: the drivers\' runs say');
+  assert.equal((await costa()).stages.length, 6, 'the new stage: from the first clean run on it');
+  db.prepare("INSERT INTO routes (track, points, length, updated, stage_id, contributed_by) VALUES ('Costa Brava Nit', ?, 5000, 0, 'WrcgTossaNit', 'someone')").run(JSON.stringify(road(1)));
+  await modsChanged(env);
+  assert.equal((await costa()).stages.length, 7);
+  assert.match(new TextDecoder().decode(await lists()), /Costa Brava: [^<]*Nit/);
 });

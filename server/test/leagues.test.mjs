@@ -423,7 +423,6 @@ test('Sweden (the game\'s 0.7) is a location events can be made in, with its sta
 test('community tracks in events: their places after the game\'s, each stage with the COMMUNITY item it needs', (t) => {
   t.mock.timers.enable({ apis: ['Date'], now: Date.UTC(2026, 11, 24, 12) });      // (before TOSSA_FROM: Tossa's demo)
   const routes = [{ track: 'Sweden Vargåsvägen', stage_id: 'SwedenS1VargasenFullForward', length: 18651 },
-    { track: 'Costa Brava Rally Tram Nord', stage_id: 'WrcgTossaNord', length: 7634 },
     { track: 'Portugal (Hattori Rally) Lousã', stage_id: 'AcrXsPtLousaFullForward', length: 6741 },
     { track: 'Thiérache S1', stage_id: 'AcrXsThi04FullForward', length: 6774 },
     { track: '[MOD] Germany Full', stage_id: 'WrcgDePanzerplatteFull', length: 2838 },   // (WRC Generations: test builds only)
@@ -431,21 +430,20 @@ test('community tracks in events: their places after the game\'s, each stage wit
   const cat = catalog(routes);
   const names = cat.rallies.map((r) => r.name);
   assert.deepEqual(names.slice(0, 5), ['Alsace', 'Greece', 'Monte Carlo', 'Wales', 'Sweden']);
-  assert.deepEqual(names.slice(5), ['Costa Brava', 'Portugal', 'Thiérache']);
-  const cb = cat.rallies.find((r) => r.name === 'Costa Brava');
+  assert.deepEqual(names.slice(5), ['Portugal', 'Thiérache']);
+  const cb = cat.rallies.find((r) => r.name === 'Thiérache');
   assert.equal(cb.community, true);
   assert.equal(cb.surface, 'Tarmac');
-  assert.equal(cb.stages[0].name, 'Rosamar - Sant Feliu (Tram Nord)');
-  assert.equal(cb.stages[0].requires, 'palahi-tossa');
+  assert.equal(cb.stages[0].requires, 'oxmod-thierache-s1');
   assert.equal(cat.rallies.find((r) => r.name === 'Sweden').community, undefined);
   // an event on it: its stage says what it needs (the app asks for it before DRIVE)
-  const b = { name: 'Costa Brava Sprint', rally: 'Costa Brava', carClass: CARS[0].cls, opens: Date.now() + 3600e3,
-    closes: Date.now() + 7 * 86400e3, stages: [{ track: 'Costa Brava Rally Tram Nord', day: 1, weather: 'Clear', time: '10:00' }] };
+  const b = { name: 'Thiérache Sprint', rally: 'Thiérache', carClass: CARS[0].cls, opens: Date.now() + 3600e3,
+    closes: Date.now() + 7 * 86400e3, stages: [{ track: 'Thiérache S1', day: 1, weather: 'Clear', time: '10:00' }] };
   const c = checkEvent(b, cat);
   assert.ok(!c.error, c.error);
   const out = eventOut({ id: 1, ...c.value, stages: JSON.stringify(c.value.stages), rules: JSON.stringify(c.value.rules) }, routes, Date.now());
-  assert.equal(out.stages[0].requires, 'palahi-tossa');
-  assert.equal(out.stages[0].stageId, 'WrcgTossaNord');
+  assert.equal(out.stages[0].requires, 'oxmod-thierache-s1');
+  assert.equal(out.stages[0].stageId, 'AcrXsThi04FullForward');
 });
 
 test('the overtake.gg stages in events too (14 Dec 2026), each place with the first app that sets its Rally Weekend up', (t) => {
