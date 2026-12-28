@@ -3283,12 +3283,11 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             waiting.note('%s: no official time: %s' % (a['id'], why))
             self._official_in(a, None, why, app_time=True)
             # (no report to the admin, _send_game_log: the reason is known. 16 of the 36 new ones on 28 Dec 2026 were time trial
-            # drivers going again, 12 of them slower than their own best; and its "Its log went to ACR Daily" took the
+            # drivers going again seconds after the line, before the results screen, 12 of them slower than their own best; and its "Its log went to ACR Daily" took the
             # place of the words below)
             if OFFICIAL_ONLY:
-                self.sub_l.configure(text=_("The game didn't save your time because you restarted from the results "
-                                            "screen, so that run doesn't count. Next time, continue from the results "
-                                            'screen first.'))
+                self.sub_l.configure(text=_("You restarted before the game had saved your time, so that run doesn't count. "
+                                            'Next time, stop at the marshal and continue from the results screen first.'))
             else:
                 self.sub_l.configure(text=_("The game did not save your finished run's time, as the stage was started again "
                                             "from its results screen. The app's time goes in instead. Next time go on from "

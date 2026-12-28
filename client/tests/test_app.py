@@ -1462,7 +1462,7 @@ class OfficialResult(unittest.TestCase):
         self.a.on_result.assert_not_called()
         self.assertTrue(self.a.dailies[1]['voided'])
         self.assertEqual((self.a.awaiting, waiting.load()), ([], []))
-        self.assertIn("because you restarted from the results screen, so that run doesn't count",
+        self.assertIn("You restarted before the game had saved your time, so that run doesn't count",
                       self.a.sub_l.configure.call_args.kwargs['text'])
 
     def test_without_official_only_the_apps_time_goes_in(self):

@@ -1363,7 +1363,7 @@
  "⚠  PRESS THE BUTTON BELOW, THEN DRIVE IN RALLY WEEKEND MODE": "⚠  下のボタンを押してから、Rally Weekend モードで走ってください",
  "DIDN'T COUNT: %s": "カウントされませんでした: %s",
  "SS%d didn't count: %s. Press START OFFICIAL RALLY and try again in Rally Weekend mode.": "SS%d はカウントされませんでした: %s。「公式ラリーを開始」を押して、Rally Weekend モードでもう一度走ってください。",
- "The game didn't save your time because you restarted from the results screen, so that run doesn't count. Next time, continue from the results screen first.": "リザルト画面からリスタートしたため、ゲームはタイムを保存しませんでした。この走行はカウントされません。次回はまずリザルト画面から先へ進んでください。",
+ "You restarted before the game had saved your time, so that run doesn't count. Next time, stop at the marshal and continue from the results screen first.": "ゲームがタイムを保存する前にリスタートしたため、この走行はカウントされません。次回はマーシャルの所で止まり、先にリザルト画面から進んでください。",
  "SS%d will count. Start it in Rally Weekend mode (Racing › Rally › Rally Weekend › START RALLY); in other modes it won't count. Once the clock starts, restarting or quitting is a DNF.": "SS%d はカウントされます。Rally Weekend モードで始めてください（Racing › Rally › Rally Weekend › START RALLY）。ほかのモードではカウントされません。計時が始まったら、リスタートや中断は DNF です。",
  "%s didn't count: %s. Only times the game saves count, so drive it in Rally Weekend mode.": "%s はカウントされませんでした: %s。カウントされるのはゲームが保存したタイムだけなので、Rally Weekend モードで走ってください。",
  "Only one tool's stages show in the game at a time, and the game has stages from %s. Keep one: remove the others with the tool that put them in.": "ゲームに表示されるのは一度に1つのツールのステージだけですが、ゲームには %s のステージが入っています。1つだけ残し、ほかはそれを入れたツールで削除してください。",
