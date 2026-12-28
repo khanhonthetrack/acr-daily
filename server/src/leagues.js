@@ -30,7 +30,7 @@
 
 import { N_ } from './i18n.js';
 import { anyCar, CARS, carByName } from './cars.js';
-import { stageParts, SURFACE, WEATHER } from './conditions.js';
+import { stageParts, SURFACE, ROADS, WEATHER } from './conditions.js';
 import { menuName } from './stages.js';
 import { isRemixed } from './remixstages.js';
 import { checkPlace } from './realweather.js';
@@ -294,7 +294,7 @@ export const PLACES_SEP = ' · ';
 export const placesOf = (stages, cat) => [...new Set(stages.map((s) =>
   (cat.rallies.find((r) => r.stages.some((x) => x.track === s.track)) || {}).name).filter(Boolean))];
 export function checkEvent(b, cat, now = Date.now(), opts = {}) {
-  const { maxStages = LIMITS.stages, shakedown = false } = opts;   // (shakedown: this kind of event may open with one)
+  const { maxStages = LIMITS.stages, shakedown = false, roads = false } = opts;   // (this kind of event may open with one; may set the road at the start)
   if (!b || typeof b !== 'object') return { error: 'nothing sent' };
   const name = text(b.name, LIMITS.name);
   if (name.length < 3) return { error: 'give the event a name (3 to 60 characters)' };
@@ -407,6 +407,8 @@ export function checkEvent(b, cat, now = Date.now(), opts = {}) {
   if (list.some((s, k) => k && s && s.shakedown === true)) return { error: 'only the first stage can be the shakedown' };
   if (sd && !shakedown) return { error: 'only a rally or a championship event can have a shakedown' };
   if (sd && list.length < 2) return { error: 'add a stage after the shakedown' };
+  // the shakedown as often as a driver likes until they start SS1 (issue #199; leaguesapi.js 'again'): only its last run is kept
+  if (sd && r.shakedownAgain === true) rules.shakedownAgain = true;
   if (sd && list.some((s, k) => k && s && s.track === list[0].track)) return { error: 'the shakedown: pick a stage the rally doesn\'t use' };
   if (sd && list[1] && list[1].day !== 1) return { error: 'the shakedown is on day 1, before SS1' };
   const ss = (k) => ssName(list, k);
@@ -423,12 +425,16 @@ export function checkEvent(b, cat, now = Date.now(), opts = {}) {
     // from a seed the server gives (the same for every driver: eventOut), timed from each driver's own start (the mod)
     const turnsTo = s.turnsTo == null || s.turnsTo === '' || s.turnsTo === s.weather ? null : s.turnsTo;
     if (turnsTo && !WEATHER[turnsTo]) return { error: `${ss(k)}: unknown weather to turn to` };
+    // the road as it starts (ROADS; issue #135), where the app's start is checked for it: a rally's and a championship's events
+    const road = s.road == null || s.road === '' ? null : s.road;
+    if (road && !Object.hasOwn(ROADS, road)) return { error: `${ss(k)}: unknown road at the start` };
+    if (road && !roads) return { error: 'only a rally or a championship event can set the road at the start' };
     const min = toMin(s.time);
     if (min === null) return { error: `${ss(k)}: the start time is HH:MM` };
     const opening = k === sd;                          // (SS1 after a shakedown: a rally of its own, from a service park)
     if (prev && !opening && prev.day === day && min <= toMin(prev.time)) return { error: `${ss(k)} starts after ${ss(k - 1)} on the same day` };
     stages.push({ track: st.track, day, service: !prev || opening || prev.day !== day ? true : !!s.service, weather: s.weather,
-      ...(turnsTo ? { turnsTo } : {}),
+      ...(turnsTo ? { turnsTo } : {}), ...(road ? { road } : {}),
       // (the World Rally Series' extras, src/wrs.js: the service park's kind (the game's Short 30 / Long 90 min), a stage
       // set up as a rally of its own (leg), the power stage)
       ...(['short', 'long'].includes(s.zone) ? { zone: s.zone } : {}), ...(s.leg === true || (sd && opening) ? { leg: true } : {}),

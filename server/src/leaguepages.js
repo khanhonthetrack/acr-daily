@@ -1422,7 +1422,7 @@ export function eventPage(id, env, meta = {}) {
       if(s.service){var sp=el('tr','sp'),td2=el('td',null,${tq('Service park')});td2.colSpan=cols;sp.appendChild(td2);t.appendChild(sp)}
       var ps=e.season&&e.season.power&&e.season.power.length&&s.no===S.length?' ('+${tq('Power Stage')}+')':'';
       var tr2=el('tr');tr2.appendChild(el('td','pos',(s.shakedown?${tq('Shakedown')}:ssn(e,s.no))+(noName?ps:'')));if(!noName)tr2.appendChild(el('td','drv',hid(s.name)+ps));
-      if(!noLen)tr2.appendChild(el('td','r',km(s.lengthM)));if(!noTime)tr2.appendChild(el('td','r',hid(s.time)));if(!noWx)tr2.appendChild(el('td',null,hid(s.weatherLabel==null?null:TD(s.weatherLabel)+(s.turnsToLabel?' → '+TD(s.turnsToLabel):''))));t.appendChild(tr2)})}
+      if(!noLen)tr2.appendChild(el('td','r',km(s.lengthM)));if(!noTime)tr2.appendChild(el('td','r',hid(s.time)));if(!noWx)tr2.appendChild(el('td',null,hid(s.weatherLabel==null?null:TD(s.weatherLabel)+(s.turnsToLabel?' → '+TD(s.turnsToLabel):'')+(s.road?' · '+TD(s.road.label):''))));t.appendChild(tr2)})}
   account().then(load);
   `, env, meta);
 }
@@ -1448,7 +1448,7 @@ function opt(sel,v,t,cur){var o=el('option',null,t);o.value=v;if(v===cur)o.selec
 function builderFrom(S,x){S.rally=x.rally;var own=x.ownClasses||x.classes;S.carMode=x.car?'car':own?'own':x.pickedCars?'cars':x.carClasses?'classes':'class';S.car=x.car||'';
   S.own=(own||[]).map(function(k){return{name:k.name,cars:k.cars.slice()}});S.cars=own?[]:(x.pickedCars||[]).slice();S.byClass=x.byClass!==false;
   S.carClass=x.carClasses?x.carClasses[0]:x.carClass||'';S.carClasses=(x.carClasses||[]).slice();S.rules=x.rules;
-  S.days=[];x.stages.forEach(function(s){while(S.days.length<s.day)S.days.push([]);S.days[s.day-1].push({track:s.track,time:s.time,weather:s.weather,turnsTo:s.turnsTo||null,service:s.service,shakedown:!!s.shakedown})});
+  S.days=[];x.stages.forEach(function(s){while(S.days.length<s.day)S.days.push([]);S.days[s.day-1].push({track:s.track,time:s.time,weather:s.weather,turnsTo:s.turnsTo||null,road:s.road&&(s.road.id||s.road)||null,service:s.service,shakedown:!!s.shakedown})});
   // (what it hides, as its maker set it: a copy came up with all three ticked whatever the source hid, Timo 21 Nov 2026)
   var hs=x.hideSet||x.hidden;if(hs)S.hide={weather:!!hs.weather,times:!!hs.times,stages:!!hs.stages}}
 var LEVELS={off:${tq('off')},light:${tq('light')},severe:${tq('severe')},realistic:${tq('realistic')}};
@@ -1647,7 +1647,8 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     add(box,q,go,pick);b.appendChild(box);b.appendChild(note);says()}
   // the shakedown on or off: a stage the rally doesn't use, at SS1's time and weather to begin with
   function sdBox(b){bTick(b,${tq('Add a shakedown')},${tq("A practice stage before SS1. It doesn't count towards the results.")},sdn(),function(on){var d=S.days[0];
-      if(on){var x=newStage([]),f=d[0];if(f){x.time=f.time;x.weather=f.weather;x.turnsTo=f.turnsTo||null;f.service=true}x.service=true;x.shakedown=true;d.unshift(x)}else{d.shift();fixSp(d)}S.touched=true;draw()})}
+      if(on){var x=newStage([]),f=d[0];if(f){x.time=f.time;x.weather=f.weather;x.turnsTo=f.turnsTo||null;x.road=f.road||null;f.service=true}x.service=true;x.shakedown=true;d.unshift(x)}else{d.shift();fixSp(d)}S.touched=true;draw()});
+    if(sdn())bTick(b,${tq('Drivers can repeat it')},${tq('As often as they like, until they start SS1. Only their last run is shown.')},S.rules.shakedownAgain,function(on){if(on)S.rules.shakedownAgain=true;else delete S.rules.shakedownAgain})}
   function days(b){var no=0,sd=sdn();if(o.shakedown)sdBox(b);
     S.days.forEach(function(d,di){var box=el('div','day');var hd=el('div','dayhead');add(hd,el('b',null,F(${tq('Day {0}')},di+1)));
       if(S.days.length>1){var x=el('button','btn ghost small',${tq('Remove day')});x.onclick=function(){S.days.splice(di,1);draw()};hd.appendChild(x)}
@@ -1661,6 +1662,10 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
         if(!stageOf(s.track))opt(ss,s.track,String(s.track||'?'),s.track);
         ss.setAttribute('aria-label',${tq('Stage')});ss.onchange=function(){s.track=this.value;S.touched=true;summary()};
         var cell=el('div','stc');cell.appendChild(ss);r.appendChild(cell);
+        // (the road as it starts, src/conditions.js ROADS: under the stage, where the app people have can set it; an event that has one shows it)
+        var rds=o.shakedown?CAT.roads||[]:[];if(rds.length||s.road){var rd=el('select');rd.title=${tq('Road at the start')};rd.setAttribute('aria-label',rd.title);
+          opt(rd,'',${tq('Road at the start: as the weather')},s.road||'');rds.forEach(function(x){opt(rd,x.id,TD(x.label),s.road||'')});
+          if(s.road&&!rds.some(function(x){return x.id===s.road}))opt(rd,s.road,s.road,s.road);rd.onchange=function(){s.road=this.value||null};cell.appendChild(rd)}
         var ti=el('input');ti.type='time';ti.setAttribute('aria-label',${tq('Start')});ti.value=s.time;ti.onchange=function(){s.time=this.value};r.appendChild(ti);
         var ws=el('select','w');ws.setAttribute('aria-label',${tq('Weather')});CAT.weathers.forEach(function(w){opt(ws,w.id,TD(w.label),s.weather)});ws.onchange=function(){s.weather=this.value};r.appendChild(ws);
         // (dynamic weather: what it turns to during the stage, the same for every driver)
@@ -1676,7 +1681,7 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     var ad=el('button','btn ghost small',${tq('+ Add day')});ad.style.marginTop='12px';ad.onclick=function(){var nd=[newStage([])];nd[0].service=true;S.days.push(nd);draw()};
     if(S.days.length>=CAT.limits.days)ad.disabled=true;b.appendChild(ad);add(b,el('div','sum'));b.lastChild.id='sum'}
   function fixSp(d){if(d.length)d[0].service=true;if(d[1]&&d[0].shakedown)d[1].service=true}
-  function flat(){var out=[];S.days.forEach(function(d,di){d.forEach(function(s,si){out.push({track:s.track,day:di+1,service:si===0?true:!!s.service,weather:s.weather,turnsTo:s.turnsTo||null,time:s.time,shakedown:s.shakedown?true:undefined})})});return out}
+  function flat(){var out=[];S.days.forEach(function(d,di){d.forEach(function(s,si){out.push({track:s.track,day:di+1,service:si===0?true:!!s.service,weather:s.weather,turnsTo:s.turnsTo||null,road:o.shakedown&&s.road||undefined,time:s.time,shakedown:s.shakedown?true:undefined})})});return out}
   function summary(){var s=$('sum');if(!s)return;var st=flat(),m=0;st.forEach(function(x){var g=stageOf(x.track);if(g&&!x.shakedown)m+=g.lengthM});
     s.textContent=P(${tqp('{0} stage', '{0} stages')},st.length-sdn())+', '+km(m)+'. '+F(${tq('You can have up to {0} stages over {1} days.')},CAT.limits.stages,CAT.limits.days);
     cautions(s)}

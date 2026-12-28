@@ -59,6 +59,17 @@ test('the form: only the first stage, on a stage of its own, with a rally after 
   assert.match(err([SDN, plain[0], { ...plain[1], time: '07:00' }]), /^SS2 starts after SS1/);
 });
 
+test('the road at the start (issue #135): an app before ROAD_MIN_APP is refused at the start; the form offers it once that app is out', async () => {
+  const { env, db, id } = world();
+  db.prepare('UPDATE league_events SET stages = ? WHERE id = ?').run(JSON.stringify(STAGES.map((s, k) => (k === 1 ? { ...s, road: 'Wet' } : s))), id);
+  const e = { ...env, ROAD_MIN_APP: '0.2.30' };
+  const no = await post(e, id, BEN, 'start', { car: CAR, at: NOW - 900000 });
+  assert.deepEqual([no.status, /road at the start/.test(no.body.error)], [426, true]);
+  assert.equal((await post(e, id, BEN, 'start', { car: CAR, at: NOW - 900000 }, { app: '0.2.30' })).status, 200);
+  assert.deepEqual((await call({ ...e, LATEST_VERSION: '0.2.29' }, '/api/catalog', BEN)).body.roads, []);
+  assert.equal((await call({ ...e, LATEST_VERSION: '0.2.30' }, '/api/catalog', BEN)).body.roads.length, 6);
+});
+
 test('driven: its time is in no total and no position', async () => {
   const { env, id } = world();
   assert.equal((await post(env, id, BEN, 'start', { car: CAR, at: NOW - 900000 }, { app: '0.2.28' })).status, 426);
@@ -74,6 +85,45 @@ test('driven: its time is in no total and no position', async () => {
   assert.deepEqual([r.stages[0].shakedown, r.stages[0].timeMs, r.stages[0].totalMs, r.stages[0].pos], [true, 210000, 0, null]);
   assert.equal(r.stages[1].pos, 1);
   assert.equal(e.stages[0].shakedown, true);
+});
+
+test('driven again until SS1 starts, where its maker lets drivers (issue #199): only the last run is kept', async () => {
+  const again = (w, who = BEN) => post(w.env, w.id, who, 'again', {});
+  const one = world();
+  await post(one.env, one.id, BEN, 'start', { car: CAR, at: NOW - 900000 });
+  await post(one.env, one.id, BEN, 'stage', { no: 0, timeMs: 200000, penaltyMs: 0 });
+  assert.equal((await again(one)).status, 409, 'not in this event');
+  assert.equal((await mine(one.env, one.id, BEN)).done, 1);
+  const w = world({ shakedownAgain: true }), { env, db, id } = w;
+  assert.equal((await again(w)).status, 409, 'not started');
+  await post(env, id, BEN, 'start', { car: CAR, at: NOW - 900000 });
+  await post(env, id, BEN, 'stage', { no: 0, timeMs: 200000, penaltyMs: 0 });
+  assert.deepEqual((await again(w)).body, { done: 0, status: 'running', shakedown: true });
+  assert.equal((await again(w)).status, 200, 'sent twice');
+  assert.equal((await post(env, id, BEN, 'begin', { no: 0, at: NOW - 700000 })).body.status, 'running');
+  await post(env, id, BEN, 'stage', { no: 0, timeMs: 190000, penaltyMs: 0 });
+  await again(w);                                                     // (a third time, retired on)
+  await post(env, id, BEN, 'begin', { no: 0, at: NOW - 600000 });
+  assert.deepEqual((await post(env, id, BEN, 'dnf', { no: 0, reason: 'retired' })).body, { done: 1, status: 'running', shakedown: true });
+  await again(w);
+  await post(env, id, BEN, 'begin', { no: 0, at: NOW - 500000 });
+  await post(env, id, BEN, 'stage', { no: 0, timeMs: 185000, penaltyMs: 0 });
+  assert.deepEqual(db.prepare('SELECT time_ms, retired FROM league_stage_times WHERE event_id = ?').all(id).map((r) => ({ ...r })), [{ time_ms: 185000, retired: null }]);
+  await post(env, id, BEN, 'begin', { no: 1, at: NOW - 400000 });
+  assert.equal((await again(w)).status, 409, 'SS1 started');
+  await post(env, id, BEN, 'stage', { no: 1, timeMs: 300000, penaltyMs: 0 });
+  assert.equal((await again(w)).status, 409);
+  let e = await mine(env, id, BEN);
+  assert.deepEqual([e.done, e.totalMs, e.onStage], [2, 300000, undefined], 'nothing of the rally touched');
+  await post(env, id, BEN, 'begin', { no: 2, at: NOW - 200000 });
+  e = await mine(env, id, BEN);
+  assert.equal(e.onStage, 2, 'begun and not finished: the app asks before a second start (issue #202)');
+});
+
+test('the rule is kept only with a shakedown', () => {
+  const plain = [stage('Wales Afon Biga', '09:00'), stage('Wales Sweet Lamb', '10:00')];
+  const rule = (stages) => checkEvent(form(stages, { rules: { shakedownAgain: true } }), CATALOG, NOW, { shakedown: true }).value.rules.shakedownAgain;
+  assert.deepEqual([rule([SDN, ...plain]), rule(plain)], [true, undefined]);
 });
 
 test('a PC a day ahead: SS1 is no start after the close, and what follows counts (27 Dec 2026: all of a driver\'s stages were lost)', async () => {

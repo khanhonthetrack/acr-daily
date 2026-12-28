@@ -11,7 +11,7 @@ DOWNLOADS, in the app's launcher, has tabs for TRACKS, CARS, LIVERIES and SETUPS
 | ACR DAILY London: Westminster, both ways | ACR Daily | A package on this repository's releases |
 | Lousã (Portugal, gravel) | Hattori Rally | Hattori Rally's installer kit, built on your PC |
 | Thiérache: Le Bois du Mont, and Chemin des Érables (with and without ruts) | Oxmod | Oxmod's Patreon posts |
-| Tossa de Mar - Sant Feliu (Costa Brava, tarmac): six stages, up to 19.9 km (the demo's one until 25 December 2026) | Albert Palahí | His Patreon post |
+| Tossa de Mar - Sant Feliu (Costa Brava, tarmac): six stages, up to 19.9 km | Albert Palahí | ACR Launcher, from its library ([acr-launcher.md](acr-launcher.md)) |
 | Semetín (Barum Czech Rally Zlín, tarmac, 11.8 km, both ways), beta | Albert Palahí | His Patreon post |
 | Rallye du Touquet (Côte d'Opale): Frencq - Widehem, Camiers - Longvilliers, Bernieulles - Rollez, Verlincthun - Halinghen, Verchocq - Ergny, Lebiez - Créquy | Neyte | overtake.gg |
 | Créquy - St-Michel-sous-Bois (Rallye du Touquet) | Seby31 | overtake.gg |

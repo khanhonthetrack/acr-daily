@@ -21,6 +21,17 @@ export const WEATHER = {
   Blizzard: { label: 'Snow blizzard', game: 'WT_BLIZZARD' },
 };
 
+// The road as a stage starts, when its organizer sets it (issue #135): the game's own Starting Road Wetness and Starting Snow Level, 0 to
+// 1. Not set: the wetness the game's menu gives the weather, and no snow (client rallyweekend.WETNESS).
+export const ROADS = {
+  Dry: { label: 'Dry road', wet: 0, snow: 0 },
+  Damp: { label: 'Damp road', wet: 0.3, snow: 0 },
+  Wet: { label: 'Wet road', wet: 0.6, snow: 0 },
+  Soaked: { label: 'Soaked road', wet: 1, snow: 0 },
+  SomeSnow: { label: 'Some snow on the road', wet: 0, snow: 0.5 },
+  Snow: { label: 'Snow-covered road', wet: 0, snow: 1 },
+};
+
 // How often each weather comes up on each rally (relative weights; a weather left out never does). The game offers
 // all 11 everywhere (its Weather & Time menu); these follow the real events: Alsace in October (often wet), Greece in
 // early summer (dry), Monte Carlo in January (snow on the cols now and then), Wales in November (rain and fog).

@@ -427,6 +427,8 @@ CREATE TABLE IF NOT EXISTS credit_ledger (
 CREATE INDEX IF NOT EXISTS credit_ledger_player ON credit_ledger (steam_id, id);
 -- the free daily's finish bonus: once per driver and daily (paid as the run comes in)
 CREATE UNIQUE INDEX IF NOT EXISTS credit_ledger_finish ON credit_ledger (steam_id, ref) WHERE kind = 'finish';
+-- (is a special event's prize paid? src/liverallies.js payPrize; migration 0119)
+CREATE INDEX IF NOT EXISTS credit_ledger_special ON credit_ledger (ref) WHERE kind = 'special-prize';
 
 -- Stakes on the wager daily
 CREATE TABLE IF NOT EXISTS wagers (
@@ -1657,6 +1659,7 @@ CREATE TABLE IF NOT EXISTS lc_runs (
   PRIMARY KEY (test, steam_id)
 );
 CREATE INDEX IF NOT EXISTS lc_runs_board ON lc_runs (test, total_ms);
+CREATE INDEX IF NOT EXISTS lc_runs_driver ON lc_runs (steam_id);           -- (0119)
 
 -- CAREER (src/career.js, src/careerdata.js, docs/career.md; 0075): a driver's career, money (euros, never credits),
 -- cars, contracts, results and news; the championships are leagues (leagues.career)

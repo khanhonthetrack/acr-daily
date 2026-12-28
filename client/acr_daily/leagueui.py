@@ -631,6 +631,8 @@ class LeaguesUI:
         links = [self._link(tile.cv, _('Standings ›'), lambda i=ev['id']: self.open_event_page(i))]
         if leagues.can_skip(ev):
             links.insert(0, self._link(tile.cv, _('Skip shakedown ›'), lambda i=ev['id']: self.league_skip(i)))
+        if leagues.can_repeat(ev):
+            links.insert(0, self._link(tile.cv, _('Shakedown again ›'), lambda i=ev['id']: self.league_repeat(i)))
         team = ev.get('teamMatch')                       # (a team 1V1's or a team cup's match: server src/teammatch.js)
         if ev.get('kind') == 'cup' and ev.get('leagueId'):        # (a cup's league is the cup: its id)
             links.append(self._link(tile.cv, _('Team cup ›') if team else _('Cup ›'),
@@ -1069,6 +1071,11 @@ class LeaguesUI:
         if self._waiting_text():                  # (DRIVE may close the game before it saves that run's time)
             messagebox.showinfo('ACR Daily', self._waiting_text())
             return
+        k = leagues.begun(ev)                     # (its first start counted: a driver whose PC crashed on it wasn't told, #202)
+        if k is not None and not messagebox.askyesno('ACR Daily', _(
+                'You started SS%d of %s and didn\'t finish it.\n\nStarting it again ends your rally (DNF). If your game or PC crashed, '
+                'ask the organizer first: they can take that DNF back.\n\nGo on anyway?') % (leagues.ss_no(ev, k), ev['name']), default='no'):
+            return
         # a superrally not driven on yet: the rally set up in the running game from its Service Park (leagues.recover),
         # never from the start of the leg (the stages missed are counted already)
         sr = entry.get('superrally')
@@ -1202,6 +1209,38 @@ class LeaguesUI:
             self._render_leagues()
         self.refresh_leagues()                         # (a hidden event's stages: known to whoever is in it)
         self._career_after(eid)
+
+    def league_repeat(self, eid):
+        """SHAKEDOWN AGAIN (issue #199): the server puts the entry back before the shakedown, then DRIVE sets it up as the first
+        time, with a fresh car."""
+        ev = self._league_event(eid)
+        if not ev or not leagues.can_repeat(ev) or getattr(self, '_restarting', False):
+            return
+        run = self.league_run
+        if run and run['ev']['id'] == eid and not run.get('over') and (run['judge'].state == 'running' or run.get('wait')):
+            messagebox.showinfo('ACR Daily', _('Finish or leave the stage you are on first.'))
+            return
+        self.sub_l.configure(text=_('%s: the shakedown again...') % ev['name'])
+
+        def go():
+            try:
+                self.api.shakedown_again(eid)
+                _c().ui(self.root, self._league_repeated, eid)
+            except ApiError as e:
+                _c().ui(self.root, self.sub_l.configure, {'text': _("%s: the shakedown can't be driven again: %s") % (ev['name'], local(str(e)))})
+        threading.Thread(target=go, daemon=True).start()
+
+    def _league_repeated(self, eid):
+        ev = self._league_event(eid)
+        if not ev:
+            return
+        ev['entry'] = dict(ev.get('entry') or {}, status='running', done=0, damage=None, carState=None)
+        run = self.league_run
+        if run and run['ev']['id'] == eid:             # (it waits for SS1: DRIVE follows the shakedown afresh)
+            self.league_run = None
+            self.drive_target = 'daily'
+        self._render_leagues()
+        self.league_drive(eid)
 
     def _league_recover_in_game(self, ev, car, rec):
         """leagues.recover: the event's rally set up in the running game from the stage after the one the game lost, with
@@ -2105,7 +2144,8 @@ class LeaguesUI:
                          'known': leagues.known_to_json(run['known']) if run['known'] is not None else None,
                          'event': {'name': ev['name'], 'rules': ev.get('rules'),
                                    'stages': [{x: s.get(x) for x in ('stageId', 'weatherGame', 'startSeconds', 'day', 'service',
-                                                               'leg', 'shakedown') if x in s or x not in ('leg', 'shakedown')}
+                                                               'leg', 'shakedown', 'road')
+                                               if x in s or x not in ('leg', 'shakedown', 'road')}
                                               for s in ev['stages']]}})
         except (OSError, TypeError, ValueError):
             pass
