@@ -27,7 +27,8 @@ week 13 off): each event is that week's Friday to Sunday, and both are off the s
   event uses two countries, it changes country at the short service park. Some stages come back for a 2nd pass.
 - **SS6 is a rally of its own in the game** (stage flag leg): finishers move on to it as to any next leg; a driver who
   **retired** in SS1–SS5 presses **BACK FOR SS6** (POST /api/liverallies/<key>/<hour>/rejoin): their entry runs again
-  from SS6, each stage they didn't finish gets 30:00, and they join SS6's queue after the long service park's break. Once
+  from SS6, each stage they didn't finish gets 30:00, and they join SS6's queue after the long service park's break. A
+  driver who finished SS5 but **missed their SS6 start** has the button too: back in the queue, the car as it was. Once
   only; not after a DSQ or for someone who never started. A session stays under way while someone can still come back.
 - **Breaks:** 2 minutes after each stage, 5 minutes at each service park.
 - **Cars:** Peugeot 206 WRC or Citroen Xsara WRC, one table. **Hardcore Mode on, no ABS, no traction control.**

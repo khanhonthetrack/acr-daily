@@ -4575,6 +4575,7 @@ export default {
  "Long service park: 90 min of repairs": "長いサービスパーク：修理90分",
  "Three days: SS1 to SS3; a short service park, SS4 and SS5; a long service park, then SS6, the power stage. Some stages come back for a 2nd pass.": "3日間：SS1〜SS3；短いサービスパーク、SS4とSS5；長いサービスパーク、そしてSS6、パワーステージ。一部のステージは2回目の走行があります。",
  "The short service park gives 30 minutes of repair time, the long one 90. A 2 minute break after each stage, 5 minutes at each service park.": "短いサービスパークは修理時間30分、長いほうは90分。各ステージの後に2分の休憩、各サービスパークでは5分。",
+ "Missed your SS6 start? You can join its queue once more while the session is open.": "SS6のスタートを逃しましたか？ セッションが開いている間は、もう一度だけ待機列に並べます。",
  "Retired? Come back for SS6 after the long service park, with the car repaired: the stages you missed count as 30:00 each.": "リタイアした？長いサービスパークで車を直してSS6に戻れます：走らなかったステージは各30:00になります。",
  "The power stage (SS6): 20 points for the fastest down to 1 for 20th, from your best SS6 of the weekend.": "パワーステージ（SS6）：最速に20ポイント、20位まで1ポイントずつ減少。週末のベストSS6で決まります。",
  "this event has no rejoin": "このイベントには復帰がありません",

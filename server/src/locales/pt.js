@@ -4611,6 +4611,7 @@ export default {
  "Long service park: 90 min of repairs": "Parque de assistência longo: 90 min de reparos",
  "Three days: SS1 to SS3; a short service park, SS4 and SS5; a long service park, then SS6, the power stage. Some stages come back for a 2nd pass.": "Três dias: PE1 a PE3; um parque de assistência curto, PE4 e PE5; um parque de assistência longo e depois a PE6, a power stage. Algumas especiais voltam numa 2ª passagem.",
  "The short service park gives 30 minutes of repair time, the long one 90. A 2 minute break after each stage, 5 minutes at each service park.": "O parque de assistência curto dá 30 minutos de reparos, o longo 90. 2 minutos de pausa após cada especial, 5 minutos em cada parque de assistência.",
+ "Missed your SS6 start? You can join its queue once more while the session is open.": "Perdeu a largada da PE6? Você pode entrar na fila mais uma vez enquanto a sessão estiver aberta.",
  "Retired? Come back for SS6 after the long service park, with the car repaired: the stages you missed count as 30:00 each.": "Abandonou? Volte para a PE6 depois do parque de assistência longo, com o carro reparado: as especiais que você perdeu contam 30:00 cada.",
  "The power stage (SS6): 20 points for the fastest down to 1 for 20th, from your best SS6 of the weekend.": "A power stage (PE6): 20 pontos para o mais rápido até 1 para o 20º, pela sua melhor PE6 do fim de semana.",
  "this event has no rejoin": "este evento não permite voltar",
