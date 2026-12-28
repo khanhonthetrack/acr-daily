@@ -5206,6 +5206,10 @@ export default {
   "Rallies: if you began a stage and didn't finish it, the app warns you before a second start, which ends your rally (DNF).": "拉力赛：如果某个赛段已开始但没有完成，应用会在你再次起步前发出警告，因为再次起步会结束你的拉力赛（DNF）。",
   "ACR Daily's box no longer covers the game's car setup page.": "ACR Daily 的提示框不再遮挡游戏的车辆调校页面。",
   "On some PCs the game stood still for up to 3 seconds on a stage while our game mod waited for a file. The game no longer waits for it.": "在部分电脑上，游戏模组等待文件时，游戏会在赛段中停住最多 3 秒。现在游戏不再等待它。",
+  "Shared mods in DOWNLOADS: unpacking a big one now shows how far it is instead of staying at 0 %, and CANCEL stops it.": "下载中的共享模组：解压大型模组时会显示进度，不再一直停在 0 %，点取消即可停止。",
+  "\"ACR Daily is closed\" in the game: its X works now, and it stays away from replays and Photo Mode with the game's controls hidden too.": "游戏中的“ACR Daily 已关闭”提示：X 现在可用；在回放和照片模式中，即使隐藏操作界面也不再出现。",
+  "Stages built on your PC: the ACRDaily-build folder no longer looks like a second copy of the game (24 GB). An old one is cleared at the app's start.": "在你电脑上生成的赛段：ACRDaily-build 文件夹不再像游戏的第二份副本（24 GB）。旧的会在启动应用时清理。",
+  "A stage that couldn't be built on your PC now says which check failed, not the last one that passed.": "赛段无法在你的电脑上生成时，现在会显示哪项检查失败，而不是最后一项通过的检查。",
   "Daniel González · WRC 2006 · tarmac and gravel": "Daniel González · WRC 2006 · 柏油和砂石",
   "Ford's 2006 World Rally Car, driven by Marcus Grönholm and Mikko Hirvonen: 300 hp, four-wheel drive, a five-speed sequential gearbox and setups for tarmac and gravel. INSTALL downloads it from Daniel González's Patreon and puts it in your game, in the BP-Ford 2007 livery. Three more liveries are in his download, to put in by hand. It's a first version: the dials, the wipers and its own damage are still to come. For practice, and for events whose organizer picks it. Picture: the real car, by Rob Oo (CC BY 2.0).": "福特 2006 年的 WRC 赛车，由马库斯·格伦霍尔姆和米科·希尔沃宁驾驶：300 马力、四轮驱动、五速序列式变速箱，并有柏油和砂石两套调校。点“安装”会从 Daniel González 的 Patreon 下载，并以 BP-Ford 2007 涂装装进你的游戏。他的下载里还有三款涂装，需要手动放入。这是第一个版本：仪表指针、雨刷和专属损伤还没有做好。可用于练习，以及主办者选用它的赛事。图片：真实赛车，摄影 Rob Oo（CC BY 2.0）。",
 };

@@ -84,6 +84,10 @@ export const CHANGELOG = [
       BETTER(N_("Rallies: if you began a stage and didn't finish it, the app warns you before a second start, which ends your rally (DNF).")),
       FIX(N_("ACR Daily's box no longer covers the game's car setup page.")),
       FIX(N_("On some PCs the game stood still for up to 3 seconds on a stage while our game mod waited for a file. The game no longer waits for it.")),
+      FIX(N_("Shared mods in DOWNLOADS: unpacking a big one now shows how far it is instead of staying at 0 %, and CANCEL stops it.")),
+      FIX(N_("\"ACR Daily is closed\" in the game: its X works now, and it stays away from replays and Photo Mode with the game's controls hidden too.")),
+      FIX(N_("Stages built on your PC: the ACRDaily-build folder no longer looks like a second copy of the game (24 GB). An old one is cleared at the app's start.")),
+      FIX(N_("A stage that couldn't be built on your PC now says which check failed, not the last one that passed.")),
     ],
   },
   {
