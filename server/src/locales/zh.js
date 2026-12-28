@@ -5182,6 +5182,7 @@ export default {
   "DRIVE no longer restarts the game again and again after you've corrected the date on your PC.": "更正电脑日期后，“出发”不会再反复重启游戏。",
   "\"ACR Daily is closed\" over a stage: close it with its X. It no longer shows in replays and Photo Mode.": "赛段上方的“ACR Daily 已关闭”提示：点 X 即可关闭。回放和照片模式中不再显示。",
   "LICENCES: if another mod keeps a test from starting, the app now names that mod's file.": "执照：如果其他模组导致测试无法开始，应用现在会指出该模组的文件。",
+  "MODS on the website: send in your stage or car without driving it first. Once it's in DOWNLOADS, the first clean run, by anyone, opens it for events.": "网站的 MODS：无需先跑一次就能提交你的赛段或赛车。进入“下载”后，任何人的首次干净完赛都会让它可用于赛事。",
   "Daniel González · WRC 2006 · tarmac and gravel": "Daniel González · WRC 2006 · 柏油和砂石",
   "Ford's 2006 World Rally Car, driven by Marcus Grönholm and Mikko Hirvonen: 300 hp, four-wheel drive, a five-speed sequential gearbox and setups for tarmac and gravel. INSTALL downloads it from Daniel González's Patreon and puts it in your game, in the BP-Ford 2007 livery. Three more liveries are in his download, to put in by hand. It's a first version: the dials, the wipers and its own damage are still to come. For practice, and for events whose organizer picks it. Picture: the real car, by Rob Oo (CC BY 2.0).": "福特 2006 年的 WRC 赛车，由马库斯·格伦霍尔姆和米科·希尔沃宁驾驶：300 马力、四轮驱动、五速序列式变速箱，并有柏油和砂石两套调校。点“安装”会从 Daniel González 的 Patreon 下载，并以 BP-Ford 2007 涂装装进你的游戏。他的下载里还有三款涂装，需要手动放入。这是第一个版本：仪表指针、雨刷和专属损伤还没有做好。可用于练习，以及主办者选用它的赛事。图片：真实赛车，摄影 Rob Oo（CC BY 2.0）。",
 };
