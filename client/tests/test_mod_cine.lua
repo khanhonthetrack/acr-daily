@@ -2,7 +2,7 @@
 -- A set is built a few pieces a frame, what isn't loaded yet asked for again; then seen: the level's sun and sky out, the
 -- view on its camera, a cut by the app's word; away again, nothing stays and the level is as it was. Nothing the engine
 -- may have cleared away meanwhile is used again. People come and go, a car of many pieces drives with its lamps, a board has
--- its word on it and goes with who holds it, snow falls; the set's own sun is left on.
+-- its word on it and goes with who holds it, their hands up behind it all along; snow falls; the set's own sun is left on.
 local actors, views, asked, late = {}, {}, {}, {}
 local age = 0                                            -- (one up each time the engine clears what nobody uses)
 local function obj(t) t.IsValid = t.IsValid or function(s) return not s.dead end return t end
@@ -11,6 +11,8 @@ local function thing(path)
     function o:IsValid() return true end
     return o
 end
+-- a movement that has both hands up from 3 to 9 s of its 12, and down for the rest of it
+local function wrist(pos) return pos > 3.0 and pos < 9.0 and 122.0 or 84.0 end
 local function use(o) assert(o.born == age, "used after the engine cleared it away: " .. tostring(o.path)) return o end
 local function comp(a)
     local c = obj({SetMobility = function() end, SetCollisionEnabled = function(_, v) a.coll = v end, SetCastShadow = function() end,
@@ -18,7 +20,9 @@ local function comp(a)
                    SetMaterial = function(_, _i, m) a.mat = use(m).path end, GetMaterial = function() return obj({}) end, GetNumMaterials = function() return 2 end, SetForcedLOD = function() end,
                    CreateDynamicMaterialInstance = function() return obj({SetVectorParameterValue = function(_, n, v) a.dyed = a.dyed or {} a.dyed[n] = v end, SetScalarParameterValue = function() end, SetTextureParameterValue = function(_, _n, x) use(x) end}) end,
                    PlayAnimation = function(_, an) a.anim = use(an).path end, SetPosition = function(_, s) a.pos = s end, GetPosition = function() return a.pos or 0 end,
-                   SetPlayRate = function(_, r) a.rate = r end,
+                   SetPlayRate = function(_, r) a.rate = r end, GetNumBones = function() return 3 end,
+                   GetBoneName = function(_, i) return {ToString = function() return ({"pelvis", "hand_l", "hand_r"})[i + 1] end} end,
+                   GetSocketLocation = function() return {X = 0, Y = 0, Z = a.at.Z + (a.anim:find("Down") and 84.0 or wrist(a.pos or 0))} end,
                    SetIntensityUnits = function(_, u) a.units = u end, SetIntensity = function(_, i) a.light = i end, SetLightColor = function() end,
                    SetAttenuationRadius = function() end, SetSourceRadius = function() end, SetCastShadows = function() end,
                    SetVolumetricScatteringIntensity = function() end, SetOuterConeAngle = function() end, SetInnerConeAngle = function() end,
@@ -174,6 +178,32 @@ run(rich(7, "off"), 2)
 assert(body.hidden and wheel.hidden and lamp.hidden, "the car gone, its lamps too")
 run(nil, 2)
 assert(alive() == 0 and sun.on, "all of it away again")
+-- who holds the board: not seen before both hands are up behind it, and they stay up, whatever else that movement does
+local holder = {people = {{id = "signe", wear = {"People/SK_Coat", "People/SK_Head"}, anim = "Anim/Folded", at = 0, x = 0, y = 0, z = 0.2, yaw = 0, board = true}}}
+local function acted(data, n)
+    local low = 0
+    for _ = 1, n do
+        run(data, 1)
+        for _, a in ipairs(actors) do
+            if not a.dead and a.anim == "/Game/Anim/Folded.Folded" then
+                if M.ready() and wrist(a.pos or 0) < 100 then low = low + 1 end
+                a.pos = ((a.pos or 0) + (a.rate or 1) / 60) % 12
+            end
+        end
+    end
+    return low
+end
+acted(d("board", 8, holder), 12)
+assert(not M.ready() and M.state():find("building", 1, true), "the hands are still being looked for: " .. M.state())
+local low = acted(d("board", 8, holder), 200)
+assert(M.ready(), "stands, the hands found: " .. M.state())
+low = low + acted(d("board", 8, holder), 60 * 60)
+assert(low < 60 * 60 * 0.02, "a minute on, up all the time but for the frame they are turned round in: " .. low)
+run(nil, 2)
+-- (somebody whose hands can't be found: the set stands all the same)
+run(d("board2", 9, {people = {{id = "x", wear = {"People/SK_Coat"}, anim = "Anim/Down", x = 0, y = 0, z = 0, yaw = 0, board = true}}}), 400)
+assert(M.ready(), "never up: given up, and seen: " .. M.state())
+run(nil, 2)
 -- the level gone with it (a stage loading): nothing of the old one is touched
 run(d("a", 6))
 local n = #views

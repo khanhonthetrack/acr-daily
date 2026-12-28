@@ -2,7 +2,7 @@
 
 Made by `python tools/story/record.py --lines` from `client/acr_daily/storyscript.py`: change the words there, not here.
 
-713 lines, 35,181 characters. A recording is `client/acr_daily/story/voice/<id>.mp3`; the app plays it as soon as it is there.
+722 lines, 35,850 characters. A recording is `client/acr_daily/story/voice/<id>.mp3`; the app plays it as soon as it is there.
 
 The interview between the chapters (Q and A) is typed on the screen and never heard: whose voice asks is the story.
 
@@ -10,15 +10,15 @@ The interview between the chapters (Q and A) is typed on the screen and never he
 
 | Who | Lines | Characters | How | Voice to try first |
 |---|---|---|---|---|
-| DANIEL | 206 | 6100 | Daniel Kerr, 34. English, dry, tired. Makes a joke where an answer should be. Never as calm as he sounds. | `en-GB-Ollie:DragonHDLatestNeural` |
-| GARETH | 201 | 9901 | Gareth Pryce, 55, mid Wales. Warm, funny, unhurried. When he goes flat, it is worse than shouting. His "There we are, then" is a door being closed gently. | `cy-GB-AledNeural` |
-| DANIEL | 73 | 6923 | Daniel, telling it. Close to the microphone, low, no hurry. | `en-GB-Ollie:DragonHDLatestNeural` |
-| AVA | 63 | 2998 | Ava, 32. Quick, warm, clever; asks more than she tells. Privately a trace of mid Wales, more of it as the story goes on, until she says "There we are, then" just as Gareth does. | `en-US-Ava:DragonHDLatestNeural` |
+| DANIEL | 208 | 6154 | Daniel Kerr, 34. English, dry, tired. Makes a joke where an answer should be. Never as calm as he sounds. | `en-GB-Ollie:DragonHDLatestNeural` |
+| GARETH | 204 | 10212 | Gareth Pryce, 55, mid Wales. Warm, funny, unhurried. When he goes flat, it is worse than shouting. His "There we are, then" is a door being closed gently. | `cy-GB-AledNeural` |
+| DANIEL | 74 | 7024 | Daniel, telling it. Close to the microphone, low, no hurry. | `en-GB-Ollie:DragonHDLatestNeural` |
+| AVA | 64 | 3041 | Ava, 32. Quick, warm, clever; asks more than she tells. Privately a trace of mid Wales, more of it as the story goes on, until she says "There we are, then" just as Gareth does. | `en-US-Ava:DragonHDLatestNeural` |
 | SIGNE | 53 | 2222 | Signe Falk, 32, Swedish. Precise and amused: she says exactly what she means. She never raises her voice. | `sv-SE-SofieNeural` |
 | HELEN | 24 | 1486 | Helen Marsh, 54, the rally director. Correct, exhausted. A secret in every pause. | `en-GB-SoniaNeural` |
-| ALASTAIR | 17 | 630 | Alastair Kerr in 1993, 37, English. Charm like a good coat. Never doubts anything aloud. | `en-GB-RyanNeural` |
+| DI VAUGHAN | 18 | 1265 | Detective Inspector Rhian Vaughan, 45, Welsh. Patient. Lets people finish. | `cy-GB-NiaNeural` |
+| ALASTAIR | 17 | 632 | Alastair Kerr in 1993, 37, English. Charm like a good coat. Never doubts anything aloud. | `en-GB-RyanNeural` |
 | LASSE | 16 | 979 | Lasse Ek, 68, Swedish. A retired driver, kind, a little deaf. | `sv-SE-MattiasNeural` |
-| DI VAUGHAN | 16 | 1107 | Detective Inspector Rhian Vaughan, 45, Welsh. Patient. Lets people finish. | `cy-GB-NiaNeural` |
 | RON | 16 | 734 | Ron Tully, Alastair's co-driver in 1993, 40, Londoner. Decent, and not brave. | `en-GB-NoahNeural` |
 | MIKKO | 8 | 575 | Mikko Aaltola, 38, Finnish. Few words. In chapter 5 he is badly hurt and does not hide it. | `fi-FI-HarriNeural` |
 | AVA, ON AIR | 6 | 619 | Ava live on television: bright, polished, every trace of an accent gone. | `en-US-Ava:DragonHDLatestNeural` |
@@ -95,7 +95,7 @@ The interview between the chapters (Q and A) is typed on the screen and never he
 - **DANIEL**: It's a hotel, Gareth. There's a man whose job that is. Come on, I'm buying. `dan-f4192ade69`
 - **DANIEL**: That was ten past nine. The police asked me three times. Not one of us looked back up. `dan-told-7cbd19de8f`
 - **DANIEL**: I'd told Signe I was having an early night. It was nearly five in the morning. `dan-told-9a504091b1`
-- **DANIEL**: Her name was Ava. You'd know the voice, she does the rallies on the telly. It had started in December, and I kept meaning to stop. `dan-told-d1680092fe`
+- **DANIEL**: And there was the voice. You'd know it, it does the rallies on the telly. It had started in December, and I kept meaning to stop. `dan-told-f615f6d147`
 - **AVA**: You should go. Somebody'll see you. `ava-4474fe8870`
 - **DANIEL**: In a minute. `dan-b1b7706053`
 - **AVA**: You said that at three. `ava-75e0e582de`
@@ -361,7 +361,7 @@ The interview between the chapters (Q and A) is typed on the screen and never he
 - **DANIEL**: What was all that about? `dan-a687ba1fe9`
 - **GARETH**: He signed Owen's death certificate. He put that he died instantly. `gareth-13f077a03c`
 - **DANIEL**: And he didn't? `dan-2e11e62fd1`
-- **GARETH**: It took him five hours, Dan. `gareth-f6e887fff8`
+- **GARETH**: It took him five hours, Dan. And that man was there for the end of it. `gareth-39f9864104`
 - **DANIEL**: I knew that already. I'd known for three years. I told him how sorry I was. `dan-told-fe723adf28`
 - **GARETH**: Thanks. I'm just going to go and make a phone call. `gareth-790fd25067`
 - **DANIEL**: Ava's room was over the hotel garden. She was late. She'd been on the phone, she said. It was one in the morning when the noise started. `dan-told-6030fb2945`
@@ -416,7 +416,7 @@ The interview between the chapters (Q and A) is typed on the screen and never he
 - **GARETH**: Lost a minute. He's been in a ditch. `gareth-689747e4fb`
 - **DANIEL**: She said he was clean. `dan-4f9b8f0fe8`
 - **GARETH**: Yeah. She did say that. `gareth-5ce165b066`
-- **GARETH**: That's the best we've ever driven. You'd think I'd be happier. `gareth-848f90d033`
+- **GARETH**: Beer, then the sea. You'd think I'd be happier. `gareth-213d85adf0`
 
 ### c3s2 after
 
@@ -496,6 +496,7 @@ The interview between the chapters (Q and A) is typed on the screen and never he
 - **DANIEL**: And then the intercom went dead. `dan-told-9aa2921574`
 - **DANIEL**: And then one of the headlights. `dan-told-76de9acaa6`
 - **DANIEL**: There was somebody on the crest with a board. I'd been seeing them all year. I didn't even lift. `dan-told-a01d59f4d4`
+- **DANIEL**: There was somebody on the crest with a board. And I thought, the next car'll stop. I didn't even lift. `dan-told-e044d57a35`
 - **DANIEL**: Gareth? The intercom's back. Can you hear me? `dan-83b4c0b1ab`
 - **GARETH**: That was Signe, Dan. On the crest. That was Signe. `gareth-3bd52ab75e`
 
@@ -541,7 +542,9 @@ The interview between the chapters (Q and A) is typed on the screen and never he
 - **DANIEL**: Ava. The commentator. We've been seeing each other since December. `dan-af7a768104`
 - **DI VAUGHAN**: I've just had a cup of tea with her. She was very kind about you. `vaughan-e48b86b758`
 - **DI VAUGHAN**: She says you spoke once, in Sweden, and you told her the two of you had never met. She thinks you might be having some sort of breakdown. `vaughan-9bedddb598`
-- **DANIEL**: That's not true. Ask anybody. Ask Gareth! `dan-0fb642502e`
+- **DANIEL**: That's not true. I've got her messages. Look. `dan-e29b2d10c6`
+- **DI VAUGHAN**: There's no name on that number, Mr Kerr. And she showed me her phone. You're not in it. `vaughan-5f41919493`
+- **DANIEL**: Then ask Gareth. Ask anybody! `dan-65b04b8d43`
 - **DI VAUGHAN**: I did ask Gareth. He said, ask Daniel. `vaughan-365a93fb25`
 - **DI VAUGHAN**: My dad used to do this rally. He read the notes for a man called Wyn Probert. One November he came home, and he never went back. He'd never tell us why. `vaughan-484bf75d11`
 - **DI VAUGHAN**: So I always ask. Is there anything else you want to tell me? `vaughan-5b7a8695e6`
@@ -656,7 +659,7 @@ The interview between the chapters (Q and A) is typed on the screen and never he
 - **RON**: It's like a river up here. Take it easy. `ron-cc0be38500`
 - **ALASTAIR**: How old is he, this Pryce? `alastair-45e0c059ac`
 - **RON**: Twenty-six. Girlfriend's expecting. `ron-5d6f0c748e`
-- **ALASTAIR**: Daniel's one next week. He screams like a gearbox. `alastair-d02d3b6b8c`
+- **ALASTAIR**: Daniel was one last week. He screams like a gearbox. `alastair-907a84b786`
 - **RON**: Bloody hell! Was that a marshal? `ron-67b98fe86c`
 - **ALASTAIR**: What's he doing that I'm not? `alastair-6f0535cc4a`
 - **RON**: Honestly? Nothing. He's just quicker than you. `ron-9fa9a8a255`
@@ -694,7 +697,9 @@ The interview between the chapters (Q and A) is typed on the screen and never he
 - **GARETH**: I was twenty-two. `gareth-73c95b90ed`
 - **GARETH**: I held that board up for an hour and twenty minutes. Forty-one cars went past me. I counted them for him. `gareth-d738df7371`
 - **GARETH**: He was still alive, see. Down there in the dark. He kept asking me what number we were on. It gave us something to talk about. `gareth-1b0ddf6b0d`
-- **GARETH**: He died at ten to five in the morning. He asked me to look after the baby. `gareth-78f6a060fb`
+- **GARETH**: When the last one had gone I walked out for help. Six miles. And they said, if there'd been a board, son, somebody would have stopped. `gareth-c3c980c2cf`
+- **GARETH**: It was half past four before I got a doctor down to him. He asked me to look after the baby. And then he was gone. `gareth-70ad78ee56`
+- **GARETH**: The doctor looked at his watch. He said it out loud. Ten to five. `gareth-db07d6713f`
 - **DANIEL**: By lunchtime there was a statement. Roland dictated it. Helen typed it. The doctor wrote down that Owen had died instantly. `dan-told-0dc146e6bc`
 - **DANIEL**: And forty-one crews queued up and signed it, one after the other, and went home. `dan-told-45a4ce27d7`
 - **GARETH**: They told me I'd never held it up. The police, the papers, everybody. You hear that for long enough, you start to wonder. `gareth-94455f4bbd`
@@ -786,6 +791,10 @@ The interview between the chapters (Q and A) is typed on the screen and never he
 - **DANIEL**: I am braking! There's nothing there! `dan-cc313e4d50`
 - **GARETH**: Go left! Left! `gareth-522e95b696`
 
+### c7s1 too early
+
+- **GARETH**: Not here, Dan. It's up there, over the crest. `gareth-3b9bfd970b`
+
 ### c7s1 after
 
 - **AVA**: Don't try to move. You'll only pass out, and then we'll have to start again. `ava-16fd81a2fc`
@@ -865,12 +874,15 @@ The interview between the chapters (Q and A) is typed on the screen and never he
 - **GARETH** (whispered): No! No, come back! Come back! `gareth-13143ed5ec`
 - **AVA**: Forty-two. `ava-c3601e1882`
 - **AVA**: I really thought that one was going to stop. `ava-b289bfcbd7`
+- **DANIEL**: Where's Gareth going? `dan-e76bdcb426`
+- **AVA**: For help. It's six miles. He knows the way. `ava-aecb9e42d5`
 - **DANIEL**: Don't go. Please. `dan-8a17bb3096`
 - **AVA**: I'm not going anywhere. `ava-034d870e53`
 - **AVA, ON AIR**: And that's car forty-two home, safe and sound, and that's everybody in. What a night. Look after each other out there. `avatv-65b766f5bb`
 - **DI VAUGHAN**: Forty-one crews went past that corner. I've had forty-one forms back. `vaughan-6d22bce5cf`
 - **DI VAUGHAN**: Not one of them saw a thing. `vaughan-3669c210c3`
-- **DI VAUGHAN**: There's a man out there says he stood in the road with a board. He says it's the second time he's had to tell us. `vaughan-6227794b39`
+- **DI VAUGHAN**: There's a man out there says he stood in the road with a board. He walked in at two this morning, and they told him the road was clear. `vaughan-8e891f9228`
+- **DI VAUGHAN**: He says it's the second time he's had to tell us. `vaughan-9ffc574ddb`
 - **DI VAUGHAN**: He says he's known who she was since January. He kept thinking somebody else would stop her. `vaughan-28f1ce1a93`
 - **DI VAUGHAN**: He's given me the list, from the first time. My dad's car is on it. Thirtieth. `vaughan-f5d7e5ef52`
 - **AVA**: Can I ask you something? `ava-8e16d55af9`

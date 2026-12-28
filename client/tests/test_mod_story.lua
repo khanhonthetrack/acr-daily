@@ -2,6 +2,8 @@
 -- A figure is made out of sight, shown as the car comes near, gone at its distance; the lights go and come back; the
 -- stage left, nothing stays.
 local actors, now_car, ground_z = {}, {x = 0, y = 0, z = 500}, 480
+-- a movement that has both hands up from 3 to 9 s of its 12, and down for the rest of it
+local function wrist(pos) return pos > 3.0 and pos < 9.0 and 122.0 or 84.0 end
 local function obj(t) t.IsValid = t.IsValid or function(s) return not s.dead end return t end
 local function comp(a)
     return obj({SetMobility = function() end, SetStaticMesh = function(_, m) a.mesh = m.path end, SetCollisionEnabled = function(_, v) a.coll = v end,
@@ -10,7 +12,9 @@ local function comp(a)
                 SetVerticalAlignment = function() end, SetTextRenderColor = function() end, SetLightColor = function() end,
                 SetIntensity = function(_, i) a.light = i end, SetAttenuationRadius = function() end, SetCastShadows = function() end,
                 SetSkinnedAssetAndUpdate = function(_, m) a.mesh = m.path end, PlayAnimation = function(_, an) a.anim = an.path end,
-                SetPosition = function() end, GetMaterial = function() return obj({}) end})
+                SetPosition = function(_, s) a.pos = s end, GetPosition = function() return a.pos or 0 end, SetPlayRate = function(_, r) a.rate = r end,
+                GetNumBones = function() return 2 end, GetBoneName = function(_, i) return {ToString = function() return ({"hand_l", "hand_r"})[i + 1] end} end,
+                GetSocketLocation = function() return {X = 0, Y = 0, Z = a.at.Z + wrist(a.pos or 0)} end, GetMaterial = function() return obj({}) end})
 end
 local gs = obj({BeginDeferredActorSpawnFromClass = function(_, _w, cls, t)
         local a = {cls = cls.path, at = {X = t.Translation.X, Y = t.Translation.Y, Z = t.Translation.Z}, hidden = false}
@@ -93,6 +97,21 @@ run({key = "s", dark = 0.5, figs = {fig}}, true, 100, 20)
 assert(alive() == 4, "one that stays")
 run(nil, true, 100, 1)
 assert(alive() == 0 and not screen.on, "the story's stage over: nothing left")
+-- somebody with the board: seen only with both hands up behind it, and they stay up
+local held = {key = "f3", x = 30000, y = 0, show = 150, gone = 0, lamps = {}, parts = {{m = "simon", x = 30000, y = 0, yaw = 90, act = "hold"}, fig.parts[2], fig.parts[3]}}
+local down, shown = 0, 0
+for i = 1, 60 * 60 do
+    run({key = "s", dark = 0, figs = {held}}, true, 140, 1)
+    for _, a in ipairs(actors) do
+        if not a.dead and a.anim and a.anim:find("ArmCrossed") then
+            if not a.hidden then shown = shown + 1 if wrist(a.pos or 0) < 100 then down = down + 1 end end
+            a.pos = ((a.pos or 0) + (a.rate or 1) / 60) % 12
+        end
+    end
+end
+assert(shown > 60 * 55, "seen, once the hands are found: " .. shown)
+assert(down < shown * 0.02, "both hands on the board: down in " .. down .. " of " .. shown .. " frames")
+run(nil, true, 100, 1)
 run({key = "s", dark = 0.5, figs = {fig}}, true, 100, 20)
 run({key = "s", dark = 0.5, figs = {fig}}, false, 100, 1)
 assert(alive() == 0 and not screen.on, "the pages up or the menu: nothing left")

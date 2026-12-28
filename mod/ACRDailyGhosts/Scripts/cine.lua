@@ -8,13 +8,16 @@
 -- What is on a set, who stands where and how the camera goes is the app's (cinesets.py); this file only does it.
 -- appui.lua calls tick(data.cine, world's name, now) every frame:
 --   {key, parts = {{m, x, y, z, yaw, pitch, roll, s, col, glow, mat, text, with}}, people = {{id, wear = {meshes}, cols = {two colours}, hair, anim, at,
---    span = {from, to}, x, y, z, yaw, pitch, roll, gone, go = {n, x, y, s, yaw, then}}}, lamps = {{k = "point" | "spot" | "rect" | "sun" | "sky", x, y, z, yaw, pitch, col, cd, r, cone, blink,
+--    span = {from, to}, board (they hold it up: hands.lua), x, y, z, yaw, pitch, roll, gone, go = {n, x, y, s, yaw, then}}}, lamps = {{k = "point" | "spot" | "rect" | "sun" | "sky", x, y, z, yaw, pitch, col, cd, r, cone, blink,
 --    flicker}}, cars = {{id, x, y, z, yaw, roll, pitch, gone, pieces = {{m, x, y, z, yaw, anim, at}}, lamps, go = {n, x, y, s, fx, fy}}},
 --    falls = {k = "rain" | "snow", n, x, y, r, h}, sky (the level's own kept), sat, fog = {{x, y, z, r, d} or {k = "mist", d, h, col, e, from}},
 --    cam = {n, s, from = {x, y, z}, to, look, look2, fov, fov2, shake, eye, focus, fstop, roll, ev}, ev}
 -- lengths in metres from the set's own middle, x forward, y right, z up; or nil: no scene.
 -- M.ready() says whether the set stands and is lit: until then, and wherever it can't be made, the page shows its picture.
 local UEHelpers = require("UEHelpers")
+local HERE = (debug.getinfo(1, "S").source or ""):match("^@(.*[/\\])")
+local ok_hands, Hands = pcall(function() return HERE and dofile(HERE .. "hands.lua") or require("hands") end)
+if not ok_hands or type(Hands) ~= "table" then Hands = nil end
 
 local M = {}
 local UP = 160000.0                -- the set this far over the menu's camera, cm
@@ -450,6 +453,11 @@ local function make_person(p)
     end
     if #w.parts == 0 then return false end
     act(w, p.anim, p.at, true)
+    if p.board and Hands then                                -- (both hands up behind it, whatever else the movement does)
+        local cs = {}
+        for _, q in ipairs(w.parts) do cs[#cs + 1] = q.c end
+        w.hands = Hands.new(cs)
+    end
     if p.gone then
         w.gone = true
         for _, q in ipairs(w.parts) do pcall(function() q.a:SetActorHiddenInGame(true) end) end
@@ -482,7 +490,7 @@ end
 local function direct(p, t)
     local w = S.people[p.id]
     if not w then return end
-    if p.anim ~= w.d.anim then act(w, p.anim, p.at, true) end
+    if p.anim ~= w.d.anim then w.hands = nil act(w, p.anim, p.at, true) end
     swing(w, p.span)
     if (p.gone == true) ~= (w.gone == true) or not w.told then
         w.told, w.gone = true, p.gone == true
@@ -653,6 +661,18 @@ local function build(d, world)
     for _, c in ipairs(d.cars or {}) do S.n = S.n + #(c.pieces or {}) + #(c.lamps or {}) end
 end
 
+-- the hands of whoever holds the board. -> are any still being looked for? (before the set is seen; two or three seconds at most)
+local function hold()
+    local looking = false
+    for _, w in pairs(S.people) do
+        if w.hands then
+            Hands.tick(w.hands, S.o[3] + w.z * 100.0)
+            looking = looking or not w.hands.done
+        end
+    end
+    return looking
+end
+
 function M.ready() return state == "on" end
 
 -- "off" / "building 12/40" / "on" / "failed <why>": the app is told (appui.lua), so that its page shows the picture
@@ -702,6 +722,7 @@ function M.tick(d, world, t)
                 state, why = "failed", d.key
                 return
             end
+            if hold() then return end
             state = "on"
             film(d, t)
             S.seen = true
@@ -712,6 +733,7 @@ function M.tick(d, world, t)
         return
     end
     for _, p in ipairs(d.people or {}) do direct(p, t) end
+    hold()
     for _, p in ipairs(d.cars or {}) do drive(p, t) end
     film(d, t)
     lights(t)

@@ -313,7 +313,7 @@ def stage(ig):
                   quiet(TAB + '.view:settings', 'SETTINGS'), pad=[0, 20, 0, 0])
     left = size(col(shown, buttons, txt(st.msg, 19, 'medium', GOLD, wrap=True, pad=[0, 14, 0, 0]) if st.msg and not going else None,
                     txt(goal, 19, 'medium', SOFT, wrap=True, pad=[0, 14, 0, 0]) if goal else None), w=left_w)
-    rows = st.table(cid) if n > 1 else []
+    rows = st.table(cid) if n > 1 and c['stages'][n - 2]['id'] not in story.QUIET else []
     right = size(col(kicker('AFTER STAGE %d' % (n - 1)), sheet(rows, right_w, 9)), w=right_w) if rows else \
         size(col(kicker(c['place'] + ' · ' + c['date']), txt(c['about'], 23, 'medium', SOFT, wrap=True, pad=[0, 12, 0, 0])), w=right_w)
     return row(left, sp(24), right)

@@ -9,6 +9,9 @@
 -- appui.lua calls tick(data.story, on a stage, now) every frame: {key, dark 0..1, slow, figs = {{key, x, y, show, gone (m),
 -- parts = {{m or sk (a mesh of the story's own people), x, y, up, yaw, s, col, glow, text, act, cols}}, lamps = {{x, y, up, col, i, r, blink}}}}} or nil: everything taken away.
 local UEHelpers = require("UEHelpers")
+local HERE = (debug.getinfo(1, "S").source or ""):match("^@(.*[/\\])")
+local ok_hands, Hands = pcall(function() return HERE and dofile(HERE .. "hands.lua") or require("hands") end)
+if not ok_hands or type(Hands) ~= "table" then Hands = nil end
 
 local M = {}
 local CROWD = "/Game/Characters/Crowd/"
@@ -25,9 +28,9 @@ local WHO = {
     amit = person("Summer_Amit", "SK_Amit_Summer"), carla = person("Summer_Carla", "SK_Carla_Summer"),
     isabelle = person("Summer_Isabelle", "SK_Isabelle_Summer"), rin = person("Summer_Rin", "SK_Rin_Summer"),
 }
--- how they stand: still, arms down; or looking ahead, an arm out before them, holding something
+-- how they stand: still, arms down; or both hands up behind the board they hold (folded arms: hands.lua keeps them so)
 local ACT = {stand = "/Game/Characters/Common/Shared/Animation/AS_idle_standing_male_A.AS_idle_standing_male_A",
-             hold = "/Game/Characters/Common/Marshal/Animation/Flag_Long_Pole/Idle/AS_Marshall_Idle_01.AS_Marshall_Idle_01"}
+             hold = "/Game/Characters/Crowd/Animation/Standing/Idle/AS_ArmCrossed_01.AS_ArmCrossed_01"}
 local MESH = {
     wagon = "/Game/Props/NonDrivableVehicles/StationWagonA/SM_StationWagon.SM_StationWagon",
     tent = "/Game/Props/RallyProps/CanopyTent/SM_CanopyTent3mt.SM_CanopyTent3mt",
@@ -283,7 +286,7 @@ function M.tick(K, data, on_stage, level, t)
                 if ok and not a and (o.tries or 0) < 20 then      -- (often only not loaded yet: at the end of the queue again)
                     o.tries = (o.tries or 0) + 1
                     f.todo[#f.todo + 1] = o
-                elseif ok and a then f.actors[#f.actors + 1] = {a = a, lamp = o.lamp, up = (o.part or o.lamp).up or 0}
+                elseif ok and a then f.actors[#f.actors + 1] = {a = a, lamp = o.lamp, up = (o.part or o.lamp).up or 0, act = o.part and o.part.act}
                 elseif not ok then once("make", "not made: %s", tostring(a)) end
                 if ok and a and f.shown then pcall(function() a:SetActorHiddenInGame(false) end) end
                 made = made + 1
@@ -302,7 +305,15 @@ function M.tick(K, data, on_stage, level, t)
                     f.z = z
                 end
             end
-            if not f.shown and m <= (d.show or 170) and #f.todo == 0 then
+            if #f.todo == 0 and f.z and Hands then           -- (who holds a board: their hands up behind it before they are seen)
+                if f.hands == nil then
+                    local cs = {}
+                    for _, x in ipairs(f.actors) do if x.act == "hold" then cs[#cs + 1] = x.a.SkeletalMeshComponent end end
+                    f.hands = #cs > 0 and Hands.new(cs) or false
+                end
+                if f.hands then Hands.tick(f.hands, f.z) end
+            end
+            if not f.shown and m <= (d.show or 170) and #f.todo == 0 and (not f.hands or f.hands.done) then
                 f.shown = true
                 hide(f, false)
                 log("%s: shown at %.0f m (%d things)", key, m, #f.actors)

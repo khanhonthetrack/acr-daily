@@ -32,11 +32,13 @@ WEATHER = {'WT_CLEAR': 'Clear', 'WT_LIGHT_CLOUDS': 'Light clouds', 'WT_HEAVY_CLO
            'WT_LIGHT_FOG': 'Light fog', 'WT_LIGHT_RAIN': 'Light rain', 'WT_HEAVY_RAIN': 'Rain', 'WT_STORM': 'Storm',
            'WT_LIGHT_SNOW': 'Light snow'}
 RULES = {'penalty': 'light', 'respawn': True, 'damage': True, 'damageIntensity': 'light', 'wear': 'light', 'failures': 'off'}
-QUIET = ('c4s2', 'c7s1', 'c7s2')   # (no table after these: what comes next is not about the rally)
+# (no table after these: what comes next is not about the rally, and 1993 went as it went, however it is driven)
+QUIET = ('c4s2', 'c6s1', 'c6s2', 'c7s1', 'c7s2')
 HELPED = ('lasse', 'helen')        # who can be saved: the time stood there isn't held against the player
 ASKED = ('lasse', 'signe', 'helen', 'you')     # who needed somebody to stop
 STILL_KMH, STILL_S = 4.0, 1.5      # standing still this long: stopped
 GO_KMH = 14.0                      # ...and off again
+FOOT, FOOT_S, CRAWL_KMH = 0.10, 1.0, 25.0      # the last corner: the pedal pressed so far, so long after "Brake"; or as good as standing
 SCARES, LEVELS = ('full', 'soft', 'off'), ('easy', 'normal', 'hard')
 AFTER_S = 2.2                      # from the last word after the finish to the game's menu
 LATE_S = 14.0                      # a line this late is not said any more
@@ -228,6 +230,7 @@ class Run:
         self.passed = False                         # ...or driven past it
         self.board = None                           # how it was driven past: {'kmh', 'gas'}
         self.lined = False                          # what is said on the start line, said
+        self.told, self.waited = 0.0, False         # (the last corner: how long ago they were told to brake; stopped too early, and told so)
         self.events, self.figs = self._prepare()
 
     def _prepare(self):
@@ -235,7 +238,7 @@ class Run:
         scares = self.story.opts['scares']
         events, figs = [], []
         for n, e in enumerate(self.stage['events']):
-            if e['scare'] and scares == 'off':
+            if e['scare'] and scares == 'off' or e['scares'] == ('on' if scares == 'off' else 'off'):
                 continue
             at = e['at']
             if self.coin and e.get('alt') is not None:
@@ -323,6 +326,8 @@ class Run:
         if self.stage.get('crash') and self.s >= self.stage['crash']:
             self._crash()
             return
+        if self._foot(f, dt):
+            return
         self._stops(f, was, dt)
         if self.ended or self.over:
             return
@@ -366,6 +371,8 @@ class Run:
             self.hush = bool(b['on'])
         elif do == 'flag':
             self.story.flag(b['name'], b['value'])
+        elif do == 'crash':
+            self._crash()
         elif do == 'dark':
             level = b['level'] * (0.55 if soft else 1.0)
             until = b.get('until')
@@ -423,6 +430,34 @@ class Run:
         elif self.s > stop['at'] + stop['past'] and not self.passed:
             self.passed = True
             self.story.flag(stop['flag'], False)
+
+    def _foot(self, f, dt):
+        """The last corner: they are told to brake, they do, and there is nothing there. The car's real brakes are never touched, so it
+        has to be seen before it slows: at the first press of the pedal the picture goes, what was still to be said is said in the
+        dark, and there is the crash. The same once the car as good as stands, however they did that: or doing as they were told
+        would leave them waiting there. -> is it happening?"""
+        at = self.stage.get('brakes')
+        if at is None:
+            return False
+        if self.s < at:
+            early = self.stage.get('early')
+            self.still = self.still + dt if early and self.s >= early['at'] and f.speed < STILL_KMH else 0.0
+            if early and self.still >= 2.0 and not self.waited:
+                self.waited = True
+                self.queue += [(self.t, b) for b in early['beats']]
+            return False
+        self.told += dt
+        if self.told < FOOT_S or f.brake < FOOT and f.speed > CRAWL_KMH:
+            return False
+        left = [e for e in self.events if not e['done'] and isinstance(e['at'], (int, float)) and self.s < e['at'] < self.stage['crash']]
+        for e in left:
+            e['done'] = True
+        self.darks = [{'a': 1.0, 't': None, 's': None}]
+        self.queue = [(self.t, b) for e in left for b in e['beats'] if b['do'] != 'figure'] + [(self.t, {'do': 'crash'})]
+        self.now_line, self.line_left = None, 0.0
+        self.story.sound.music(None)
+        self._end('crash', 60.0)                    # (as long as is still said: the crash itself sets it anew)
+        return True
 
     def _crash(self):
         self.darks = [{'a': 1.0, 't': None, 's': None}]

@@ -20,7 +20,7 @@ FACES = -90.0                    # a person's yaw for facing the way of an angle
 RED, AMBER, WARM = 'C80A12', 'FF9A1E', 'FFB45A'
 # what people wear on a stage: jacket, trousers. Who isn't really there is left as the game's crowd is undyed: white
 WEAR = (('2B3140', '1B1D22'), ('3A2F28', '23252A'), ('4A1F22', '1D1E22'), ('2F3B30', '24221F'), ('55565A', '1E2026'), ('26282D', '303745'))
-BOARD_UP, BOARD_OFF = 108, 0.44   # the board's middle over the ground, cm, and how far before them, m
+BOARD_UP, BOARD_OFF = 117, 0.44   # the board's middle over the ground, cm (their hands are up behind it: hands.lua), and how far before them, m
 
 
 def _at(run, s):

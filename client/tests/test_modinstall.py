@@ -71,6 +71,7 @@ class InAndOut(Base):
                                                'ue4ss/Mods/ACRDailyGhosts/Scripts/stopsave.lua',
                                                'ue4ss/Mods/ACRDailyGhosts/Scripts/freecam.lua',
                                                'ue4ss/Mods/ACRDailyGhosts/Scripts/world.lua', 'ue4ss/Mods/ACRDailyGhosts/Scripts/story.lua', 'ue4ss/Mods/ACRDailyGhosts/Scripts/cine.lua',
+                                               'ue4ss/Mods/ACRDailyGhosts/Scripts/hands.lua',
                                                'ue4ss/Mods/ACRDailyGhosts/Scripts/acrnative.dll', mi.MANIFEST]))
         with open(os.path.join(self.win64, 'ue4ss', 'Mods', 'mods.txt')) as f:
             self.assertEqual(f.read(), 'ACRDailyGhosts : 1\n')                  # only ours starts

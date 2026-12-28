@@ -33,14 +33,16 @@ WATER = 'Environments/RallyShared/Materials/M_Water'
 TURN = -90.0                    # the game's people look along their y: turned by this, a yaw is the way they face
 
 _T = MARSHAL + 'Standing/Talking/AS_Marshal_Talking_'
+# Folded arms, only ever behind the board (hands.lua): these bodies aren't those the movement was made for, and the hands stop
+# short of them, held flat before the chest. HandsPocket's AS_Idle_01 folds them as well, some seconds in
+FOLDED = CROWD + 'Standing/Idle/AS_ArmCrossed_'
 ACT = {'talk1': CROWD + 'Talk/AS_Crowd_Tent_Talk_A', 'talk2': CROWD + 'Talk/AS_Crowd_Tent_Talk_D', 'talk3': CROWD + 'Talk/AS_Crowd_Tent_Talk_F',
        'talk4': _T + 'A1', 'talk5': _T + 'B1', 'talk6': _T + 'C1', 'listen': CROWD + 'Talk/AS_Crowd_Tent_Talk_B', 'listen2': _T + 'A2', 'listen3': _T + 'B2',
-       'pockets': CROWD + 'HandsPocket/01/Idle/AS_Idle_01', 'pockets2': CROWD + 'HandsPocket/01/Idle/AS_Idle_03', 'crossed': CROWD + 'Standing/Idle/AS_ArmCrossed_01',
-       'crossed2': CROWD + 'Standing/Idle/AS_ArmCrossed_02', 'phone': CROWD + 'Phone/Idle/AS_Idle_01', 'smoke': CROWD + 'Smoke/Idle/AS_Idle_01',
+       'pockets': CROWD + 'HandsPocket/01/Idle/AS_Idle_03', 'phone': CROWD + 'Phone/Idle/AS_Idle_01', 'smoke': CROWD + 'Smoke/Idle/AS_Idle_01',
        'walk': CROWD + 'Locomotion/AS_Walk_01_BS', 'walkpocket': CROWD + 'Locomotion/AS_Walk_01_Pocket', 'run': CROWD + 'Locomotion/AS_Run_01',
        'stand': SHARED + 'Animation/AS_idle_standing_male_A', 'look': MARSHAL + 'Standing/Idle/AS_Marshall_Idle_LookAround', 'notes': MARSHAL + 'Notepad/Idle/AS_Marshal_Idle_01',
        'wave1': CROWD + 'Standing/Cheering/AS_Cheer_oneHand_01', 'wave2': CROWD + 'Standing/Cheering/AS_Cheer_oneHand_03', 'cheer': CROWD + 'CameraA/Cheering/AS_Cheering_01',
-       'clap': CROWD + 'Standing/Cheering/AS_Clapping_02', 'hold': MARSHAL + 'Flag_Long_Pole/Idle/AS_Marshall_Idle_01', 'flinch': CROWD + 'Crash/AS_React_Medium_01', 'shock': CROWD + 'Crash/AS_React_Heavy_02',
+       'clap': CROWD + 'Standing/Cheering/AS_Clapping_02', 'hold': FOLDED + '01', 'flinch': CROWD + 'Crash/AS_React_Medium_01', 'shock': CROWD + 'Crash/AS_React_Heavy_02',
        'sit': CROWD + 'Sitting_Chair/Idle/AS_Idle_02', 'sit2': CROWD + 'Sitting_Chair/Idle/AS_Idle_04', 'sit3': MARSHAL + 'Sitting_Chair/Idle/AS_Marshall_Idle_02',
        'desk': MARSHAL + 'Sitting/Action/AS_Marshal_StartSequence_Sit_lookDoc_Loop', 'floor': CROWD + 'Sitting/Idle/AS_Crowd_Sitting_Floor_02', 'floor2': CROWD + 'Sitting/Idle/AS_Crowd_Sitting_Floor_04',
        'kneel': MARSHAL + 'Camera/LookAt/AS_Marshal_Kneeling_LookAt_Idle_Middle', 'kneel2': MARSHAL + 'Camera/LookAt/AS_Marshal_Kneeling_LookAt_Idle_Middle_02', 'rock': MARSHAL + 'Sitting_Rock/Idle/AS_Marshall_Idle_01', 'radio': MARSHAL + 'Radio/Actions/AS_Marshal_Radio_Talk'}
@@ -238,8 +240,11 @@ class Set:
         self.at[who] = (x, y, z)
         yaw = self.towards((x, y), faces)
         look = look or who
+        same = sum(q['anim'] == ACT[act] for q in self.d['people'])      # (two of them at the same: not together)
+        if act == 'hold':
+            o['board'] = True
         self.d['people'].append(dict({'id': who, 'wear': list(LOOKS[look]), 'cols': COLS.get(look), 'hair': HAIR.get(look), 'x': x, 'y': y, 'z': z, 'yaw': yaw + TURN, 'anim': ACT[act],
-                                      'at': 0.9 * len(self.d['people']) if at is None else at}, **o))
+                                      'at': 0.9 * len(self.d['people']) + 4.3 * same if at is None else at}, **o))
         return self
 
     def towards(self, a, to):
@@ -439,8 +444,8 @@ STATEMENT = [(.035, .017, 'RALLY OF WALES 1993'), (.062, .014, 'STATEMENT'), (.0
 NOTES = [(.04 + .03 * i, .014, t) for i, t in enumerate(('L4 long / 120', 'R5 > R3', '80 crest', 'L4 tightens 3', 'over crest !!', '60 R2 dont cut', 'L6 / 200'))]
 
 
-def board(who, x, y, faces, z=1.04, w=0.62, h=0.46, dist=0.40):
-    """The red SOS board, held up before somebody standing at (x, y), looking at `faces`."""
+def board(who, x, y, faces, z=1.16, w=0.62, h=0.46, dist=0.42):
+    """The red SOS board, held up before somebody standing at (x, y), looking at `faces`: over the hands, under the chin."""
     r = math.radians(faces)
     bx, by = x + dist * math.cos(r), y + dist * math.sin(r)
     fx, fy = x + (dist + .022) * math.cos(r), y + (dist + .022) * math.sin(r)
@@ -462,7 +467,7 @@ def mc_service():
         part(NATURE + 'SnowPiles/SM_SnowPileScatterA', 1.8, -5.4, 0.0, 40.0), part(NATURE + 'SnowPiles/SM_SnowPileScatterC', -0.5, 6.0, 0.0, 120.0)],
         CAMP_LAMPS + [lamp(-13.0, -4.0, 5.0, 160, 'FFC890', 18.0, shadow=False), glow(1.0)], [mist(.03)],
         cars=[rally('fabia', 'car', 7.2, 0.1, 278.0, 0.02, without=IN_WORK)], falls={'k': 'snow', 'n': 260, 'x': -3.0, 'y': 0.0, 'r': 9.0}, ev=-2.0)
-    s.put('dan', -0.25, 0.3, 200.0, 'pockets').put('signe', -1.25, -0.35, 'dan', 'talk1').put('gareth', 1.3, 1.9, 215.0, 'crossed')
+    s.put('dan', -0.25, 0.3, 200.0, 'pockets').put('signe', -1.25, -0.35, 'dan', 'talk1').put('gareth', 1.3, 1.9, 215.0, 'listen3')
     s.put('mechanic', 5.0, 1.7, 20.0, 'stand', at=2.0).put('chief', 8.6, 2.0, 200.0, 'notes', at=1.0)
     s.talk('dan', 'signe').speaks('gareth', 'dan', ang=16.0, dist=2.4)
     s.wide(shot((-7.4, -2.2, 1.75), (2.2, 0.5, 1.45), 40, to=(-6.2, -1.7, 1.7), s=11.0), shot((-3.9, 3.1, 1.6), (0.4, -0.2, 1.5), 38, to=(-3.6, 2.5, 1.6), s=9.0),
@@ -494,10 +499,10 @@ def mc_street():
         lamp(10.3, -0.4, 8.9, 34, 'FFC98A', 7.0, shadow=False), lamp(9.9, -3.6, 9.2, 26, 'FFC98A', 7.0, shadow=False),     # his room behind him
         lamp(3.2, -3.0, 4.8, 60, 'FFB870', 12.0, shadow=False), lamp(-9.0, 1.0, 3.0, 22, 'A9C4FF', 14.0, soft=0.6, shadow=False), glow(1.0)],
         [mist(.025)], cars=[rally('fabia', 'car', 0.4, 4.2, 205.0, crew=())], falls={'k': 'snow', 'n': 300, 'x': -5.0, 'y': 0.0, 'r': 9.0}, ev=-1.95)
-    s.put('dan', -4.0, 0.9, (9.4, -1.0), 'pockets', 'dan_c').put('signe', -4.35, -0.25, (9.4, -1.0), 'listen').put('gareth', -3.3, 1.95, (9.4, -1.0), 'crossed', 'gareth_c')
+    s.put('dan', -4.0, 0.9, (9.4, -1.0), 'pockets', 'dan_c').put('signe', -4.35, -0.25, (9.4, -1.0), 'listen').put('gareth', -3.3, 1.95, (9.4, -1.0), 'stand', 'gareth_c')
     s.put('roland', 9.45, -1.1, 188.0, 'wave1', z=7.03, at=1.0, span=WAVES)
-    for i, (x, y, f, a) in enumerate(((-1.6, -2.2, 15, 'pockets2'), (-1.1, -3.1, 60, 'talk3'), (-2.0, -3.6, 80, 'listen'), (0.8, -1.2, 5, 'look'), (1.6, 1.4, 190, 'smoke'), (-0.8, 2.4, 40, 'phone'),
-                                      (-5.9, -3.2, 20, 'talk2'), (-5.2, -3.9, 110, 'listen2'), (-6.6, 3.8, 0, 'pockets'), (2.4, -4.8, 170, 'crossed2'), (-1.9, 3.9, 60, 'stand'), (2.6, 3.0, 200, 'talk5'))):
+    for i, (x, y, f, a) in enumerate(((-1.6, -2.2, 15, 'look'), (-1.1, -3.1, 60, 'talk3'), (-2.0, -3.6, 80, 'listen'), (0.8, -1.2, 5, 'look'), (1.6, 1.4, 190, 'smoke'), (-0.8, 2.4, 40, 'phone'),
+                                      (-5.9, -3.2, 20, 'talk2'), (-5.2, -3.9, 110, 'listen2'), (-6.6, 3.8, 0, 'pockets'), (2.4, -4.8, 170, 'pockets'), (-1.9, 3.9, 60, 'stand'), (2.6, 3.0, 200, 'talk5'))):
         s.put('x%d' % i, x, y, f, a)
     s.speaks('dan', (2.0, 1.4), 1, ang=20.0, up=1.5, head=1.54).speaks('signe', (2.0, -1.4), -1, ang=20.0, up=1.5, head=1.54).speaks('gareth', (3.0, 2.4), 1, ang=24.0, up=1.5, head=1.54)
     s.wide(shot((-12.6, -3.4, 1.9), (6.0, -0.4, 4.6), 52, to=(-11.6, -2.6, 1.9), s=12.0), shot((-7.6, 0.6, 1.72), (6.0, -0.6, 5.2), 40, to=(-7.0, 0.5, 1.72), s=10.0),
@@ -505,7 +510,7 @@ def mc_street():
     s.named('roland', shot((-9.6, 0.7, 1.75), (9.5, -1.05, 8.15), 11.5, to=(-9.0, 0.65, 1.75), s=9.0))
     s.move('everyone waves', *([{'who': w, 'act': 'wave1', 'span': WAVES} for w in ('dan', 'signe', 'gareth')] + [
         {'who': 'x%d' % i, 'act': 'wave1', 'span': WAVES if i % 3 else None, 'faces': 6.0 - 3 * (i % 4)} for i in range(12)]))
-    s.move('they stop', *[{'who': w, 'act': a} for w, a in (('dan', 'pockets'), ('signe', 'listen'), ('gareth', 'crossed'))])
+    s.move('they stop', *[{'who': w, 'act': a} for w, a in (('dan', 'pockets'), ('signe', 'listen'), ('gareth', 'stand'))])
     s.move('they leave', *[{'who': w, 'go': (x, y, 9.0), 'then': 'stand'} for w, x, y in (('dan', -15.0, 3.4), ('signe', -15.5, 1.8), ('gareth', -14.0, 5.0), ('x6', -15.0, -6.0), ('x7', -14.0, -7.5), ('x0', -13.0, -3.0))])
     return s
 
@@ -534,8 +539,8 @@ def mc_morning():
         parked('Ambulance', 3.4, -5.4, 160.0), parked('SecurityCarA', -2.2, 7.4, 30.0), part(PARK + 'CrowdBarrier1/SM_CrowdBarrier', 1.3, -0.6, 0.0, 90.0), part(PARK + 'CrowdBarrier1/SM_CrowdBarrier', 1.4, 1.7, 0.0, 84.0)],
         [aimed((-14.0, -14.0, 16.0), (0.0, 0.0, 0.0), 3600, 'DCE6F6', 60.0, 60.0, soft=1.5), lamp(2.0, -3.6, 2.9, 36, '4A78FF', 14.0, blink=0.9, shadow=False), glow(1.6)],
         [mist(.02, '7E8A9C', .35)], falls={'k': 'snow', 'n': 240, 'x': -4.0, 'y': 0.0, 'r': 9.0}, ev=-1.35)
-    s.put('dan', -3.6, 0.55, 210.0, 'pockets', 'dan_c').put('signe', -4.75, -0.1, 'dan', 'crossed').turn('dan', 'signe').put('gareth', -3.0, 2.0, 215.0, 'pockets2', 'gareth_c')
-    s.put('medic', 2.3, -3.2, 200.0, 'radio').put('x4', 1.0, 3.2, 20.0, 'look').put('x9', 0.5, 4.0, 30.0, 'phone').put('x2', -7.4, -5.0, 40.0, 'smoke').put('x7', 2.9, 0.9, 185.0, 'crossed2')
+    s.put('dan', -3.6, 0.55, 210.0, 'pockets', 'dan_c').put('signe', -4.75, -0.1, 'dan', 'listen').turn('dan', 'signe').put('gareth', -3.0, 2.0, 215.0, 'stand', 'gareth_c')
+    s.put('medic', 2.3, -3.2, 200.0, 'radio').put('x4', 1.0, 3.2, 20.0, 'look').put('x9', 0.5, 4.0, 30.0, 'phone').put('x2', -7.4, -5.0, 40.0, 'smoke').put('x7', 2.9, 0.9, 185.0, 'pockets')
     s.talk('dan', 'signe', eye=8.0).speaks('gareth', 'dan', ang=18.0, dist=2.3, eye=8.0)
     s.wide(shot((-10.6, -3.0, 1.8), (4.0, -0.6, 3.6), 48, to=(-9.7, -2.5, 1.8), s=12.0), shot((-9.6, 0.7, 1.75), (9.5, -1.05, 8.05), 15, to=(-9.1, 0.65, 1.75), s=10.0),
            shot((-7.2, 2.7, 1.6), (-2.8, 0.4, 1.45), 38, to=(-6.8, 2.4, 1.6), s=9.0))
@@ -589,10 +594,10 @@ def se_woods():
         light_far(-24.0, 0.8, 2.4, 'FFC27A', 22.0, .14)],
         [aimed((14.0, -1.6, 6.5), (0.4, 0.2, 0.6), 3000, 'FFC78A', 26.0, 40.0), aimed((-9.0, 4.0, 5.0), (0.4, 0.0, 1.0), 520, '8FB2FF', 34.0, 26.0), lamp(1.0, -0.4, 2.6, 16, 'FFD2A0', 5.0, soft=.5, shadow=False), glow(1.3)],
         [mist(.045)], cars=[rally('fabia', 'car', 2.7, 1.7, 196.0)], falls={'k': 'snow', 'n': 340, 'x': -1.0, 'y': 0.0, 'r': 8.0})
-    s.put('signe', 0.6, 0.35, 230.0, 'pockets2').put('dan', -0.35, -0.55, 'signe', 'pockets').turn('signe', 'dan')
+    s.put('signe', 0.6, 0.35, 230.0, 'pockets').put('dan', -0.35, -0.55, 'signe', 'pockets').turn('signe', 'dan')
     s.talk('dan', 'signe', -1)
     s.wide(shot((-7.6, -1.6, 1.7), (2.0, 0.5, 1.5), 38, to=(-6.6, -1.4, 1.65), s=11.0), shot((-2.6, 3.4, 1.55), (0.6, -0.2, 1.42), 36, to=(-2.4, 3.0, 1.55), s=9.0), shot((5.6, -2.4, 1.6), (-0.2, 0.0, 1.4), 34, to=(5.0, -2.1, 1.6), s=9.0))
-    s.move('signe waits', {'who': 'dan', 'to': (-11.0, -1.4), 'go': (-0.35, -0.55, 8.5), 'act': 'walkpocket', 'faces': 43.0, 'then': 'pockets'}, {'who': 'signe', 'act': 'crossed', 'faces': 200.0})
+    s.move('signe waits', {'who': 'dan', 'to': (-11.0, -1.4), 'go': (-0.35, -0.55, 8.5), 'act': 'walkpocket', 'faces': 43.0, 'then': 'pockets'}, {'who': 'signe', 'act': 'listen', 'faces': 200.0})
     return s
 
 
@@ -627,7 +632,7 @@ def ambulance(extra=(), cars=()):
 @a_set
 def se_dead():
     s = ambulance([thing(RALLY_, 'TrafficConeA', 1.4, 1.8), thing(RALLY_, 'TrafficConeA', 6.6, 1.8), block(4.0, 1.8, 0.86, 5.2, .01, .08, 'D8D2C0', noshadow=True), block(4.0, 1.8, 0.5, 5.2, .01, .08, 'C01A1A', noshadow=True)])
-    s.put('signe', 0.0, 0.0, 200.0, 'crossed').put('dan', -1.05, -0.5, 'signe', 'pockets').turn('signe', 'dan').put('medic', 2.9, 0.8, 80.0, 'notes').put('x8', 5.6, 0.4, 100.0, 'radio').put('x12', -3.0, 3.8, 0.0, 'look')
+    s.put('signe', 0.0, 0.0, 200.0, 'listen').put('dan', -1.05, -0.5, 'signe', 'pockets').turn('signe', 'dan').put('medic', 2.9, 0.8, 80.0, 'notes').put('x8', 5.6, 0.4, 100.0, 'radio').put('x12', -3.0, 3.8, 0.0, 'look')
     s.talk('dan', 'signe', 1)
     s.wide(shot((-3.4, -4.6, 1.7), (2.6, 2.6, 1.1), 44, to=(-2.8, -4.0, 1.65), s=12.0), shot((9.4, -1.4, 1.5), (0.0, 1.4, 1.2), 36, to=(8.6, -1.2, 1.5), s=11.0), shot((-0.4, -3.0, 1.55), (4.2, 3.4, 0.8), 34, to=(0.1, -2.6, 1.5), s=11.0))
     return s
@@ -636,7 +641,7 @@ def se_dead():
 @a_set
 def se_saved():
     s = ambulance([thing(DRESS, 'PlasticChairA', -1.35, 0.95, 0.0, 200.0)])
-    s.put('lasse', -1.35, 0.9, 290.0, 'sit').put('dan', -0.6, -0.5, 'lasse', 'pockets').put('medic', -2.4, 0.4, 'lasse', 'notes').put('gareth', 1.8, 0.4, 190.0, 'crossed')
+    s.put('lasse', -1.35, 0.9, 290.0, 'sit').put('dan', -0.6, -0.5, 'lasse', 'pockets').put('medic', -2.4, 0.4, 'lasse', 'notes').put('gareth', 1.8, 0.4, 190.0, 'stand')
     s.speaks('lasse', 'dan', 1, up=1.35, head=1.12, dist=2.0, ang=20.0).speaks('dan', 'lasse', -1, up=1.5, dist=2.0)
     s.wide(shot((-0.4, -4.8, 1.6), (-1.6, 1.0, 1.1), 42, to=(-0.5, -4.2, 1.55), s=12.0), shot((4.8, -1.6, 1.5), (-2.4, 0.8, 1.2), 36, to=(4.2, -1.3, 1.5), s=11.0))
     return s
@@ -649,7 +654,7 @@ def se_cabin():
         parked('SuvA', 0.0, -7.6, 12.0), light_far(3.02, 0.9, 2.35, 'FFD9A0', 20.0, .07), part(NATURE + 'SnowPiles/SM_SnowPileScatterA', 2.0, -3.0, 0.0, 40.0)],
         [aimed((2.9, 0.9, 2.5), (0.6, 0.4, 0.8), 300, 'FFBE78', 66.0, 14.0, soft=.1), aimed((-9.0, -7.0, 7.0), (0.8, 0.0, 1.0), 640, '8FB2FF', 36.0, 30.0), glow(1.3)],
         [mist(.035)], falls={'k': 'snow', 'n': 220, 'x': -1.0, 'y': 0.0, 'r': 8.0})
-    s.put('dan', 1.5, 0.95, 220.0, 'crossed', 'dan_c').put('gareth', 0.45, 0.05, 'dan', 'pockets', 'gareth_c').turn('dan', 'gareth')
+    s.put('dan', 1.5, 0.95, 220.0, 'listen3', 'dan_c').put('gareth', 0.45, 0.05, 'dan', 'pockets', 'gareth_c').turn('dan', 'gareth')
     s.talk('dan', 'gareth', 1)
     s.wide(shot((-6.8, -2.6, 1.7), (3.4, 0.6, 1.9), 42, to=(-5.8, -2.1, 1.65), s=12.0), shot((-1.2, 4.0, 1.55), (1.2, 0.3, 1.4), 38, to=(-1.0, 3.5, 1.55), s=10.0))
     return s
@@ -691,7 +696,7 @@ def gr_sea():
         part('Props/GreeceProps/ParketBoatA/SM_ParkedBoatA', 12.0, -5.0, -2.05, 70.0), part('Props/GreeceProps/ParketBoatA/SM_ParkedBoatA', 16.5, 7.0, -2.1, 120.0), thing(ALS, 'ParkBenchA', 4.3, -4.4, 0.0, 90.0),
         thing(GREEK, 'GreLouBldResidentialA', -34.0, 8.0, 0.0, 0.0), parked('HatchbackA', -9.0, 8.6, 80.0), part(DRESS + 'FlowerPotTmrlbdaiw/SM_FlowerPotTmrlbdaiw', 5.2, 2.8, 0.0, 0.0)],
         [sun(-42.0, 148.0, 95.0), glow(1.25, 'EAF2FF')], ev=-3.2, cars=[rally('fabia', 'car', 0.6, 3.5, 250.0)])
-    s.put('gareth', 2.6, 0.15, 8.0, 'crossed2', 'gareth_s').put('dan', 2.3, 1.35, 'gareth', 'pockets', 'dan_s').turn('gareth', (4.2, 1.6))
+    s.put('gareth', 2.6, 0.15, 8.0, 'look', 'gareth_s').put('dan', 2.3, 1.35, 'gareth', 'pockets', 'dan_s').turn('gareth', (4.2, 1.6))
     s.speaks('gareth', (4.4, 1.6), 1, ang=10.0, dist=2.1, eye=40.0).speaks('dan', 'gareth', -1, ang=30.0, dist=2.1, eye=40.0)
     s.wide(shot((-5.6, -3.0, 1.8), (6.0, 1.4, 1.2), 50, to=(-4.6, -2.4, 1.75), s=13.0), shot((5.4, -3.4, 1.5), (1.8, 1.4, 1.2), 44, to=(5.4, -2.8, 1.5), s=11.0), shot((-0.6, -0.6, 1.75), (14.0, 1.0, 0.6), 42, to=(-0.1, -0.4, 1.7), s=12.0))
     return s
@@ -723,7 +728,7 @@ def gr_bar():
         light_far(12.0, -3.0, 2.0, 'FFCB86', 20.0, .2), light_far(12.0, 1.0, 2.1, 'FFCB86', 20.0, .2)],
         [lamp(0.6, -1.4, 2.9, 170, 'FFBE78', 10.0, soft=.4), lamp(4.4, 1.6, 2.8, 170, 'FFBE78', 9.0, soft=.4), lamp(-3.0, 1.6, 2.8, 150, 'FFBE78', 9.0, soft=.4), aimed((12.0, 9.0, 8.0), (0.5, 0.0, 1.0), 900, '8FA6FF', 34.0, 34.0),
          aimed((5.0, -7.0, 4.0), (14.0, -2.0, 2.0), 1100, 'FFC98A', 60.0, 26.0), glow(1.8)], ev=-2.0)
-    s.put('dan', 0.05, 0.75, -30.0, 'pockets', 'dan_s').put('gareth', 0.2, -0.75, 70.0, 'crossed', 'gareth_s').put('amory', -1.25, 0.05, 20.0, 'talk1').turn('dan', (-0.9, 0.0)).turn('gareth', 'amory')
+    s.put('dan', 0.05, 0.75, -30.0, 'pockets', 'dan_s').put('gareth', 0.2, -0.75, 70.0, 'stand', 'gareth_s').put('amory', -1.25, 0.05, 20.0, 'talk1').turn('dan', (-0.9, 0.0)).turn('gareth', 'amory')
     s.put('x2', 2.6, 0.7, 90.0, 'talk2').put('x7', 2.4, 2.5, 270.0, 'listen').put('x5', 3.4, -3.6, 90.0, 'talk3').put('x10', 3.3, -1.6, 270.0, 'smoke').put('x13', -3.5, 3.9, 270.0, 'talk5').put('x1', -3.7, 1.9, 90.0, 'listen3')
     for k in ('x1', 'x5', 'x7', 'x2', 'x10', 'x13'):         # (summer people)
         p = next(q for q in s.d['people'] if q['id'] == k)
@@ -759,7 +764,7 @@ def gr_sauna():
     s = Set(garden('9FB6D2', 4.2) + [thing(DRESS, 'WoodenChairA', 6.18, 6.28, 0.0, 38.0), parked('Ambulance', -2.0, 9.6, 200.0), parked('SecurityCarA', -9.0, -4.4, 30.0),
             part(PARK + 'CrowdBarrier1/SM_CrowdBarrier', 3.0, 6.2, 0.0, 30.0)],
             [sun(-24.0, 130.0, 50.0, 'FFE0B8', 1.0), glow(1.6), lamp(-1.0, 7.6, 2.9, 70, '4A78FF', 12.0, blink=0.9, shadow=False)], ev=-2.9)
-    s.put('signe', 0.35, 0.65, 220.0, 'crossed', 'signe_s').put('dan', -0.65, -0.05, 'signe', 'pockets', 'dan_s').turn('signe', 'dan').put('medic', 4.6, 4.9, 60.0, 'stand').put('x12', 3.7, 5.0, 20.0, 'notes').put('x9', -5.0, 4.0, 40.0, 'phone')
+    s.put('signe', 0.35, 0.65, 220.0, 'listen', 'signe_s').put('dan', -0.65, -0.05, 'signe', 'pockets', 'dan_s').turn('signe', 'dan').put('medic', 4.6, 4.9, 60.0, 'stand').put('x12', 3.7, 5.0, 20.0, 'notes').put('x9', -5.0, 4.0, 40.0, 'phone')
     s.talk('dan', 'signe', 1, eye=36.0)
     s.wide(shot((-6.2, -0.3, 1.7), (3.4, 3.0, 1.4), 46, to=(-5.4, -0.1, 1.65), s=12.0), shot((1.6, 1.0, 1.55), (6.4, 6.8, 1.2), 34, to=(1.9, 1.3, 1.55), s=10.0), shot((1.3, -2.9, 1.55), (-0.3, 0.4, 1.4), 38, to=(1.1, -2.5, 1.55), s=9.0))
     s.named('go', shot((-1.6, -0.9, 1.6), (6.0, -0.6, 1.3), 38, to=(-1.4, -0.8, 1.6), s=8.0))
@@ -773,7 +778,7 @@ def gr_end():
         part(TREES + 'Cypress/SM_Cypress01', -3.0, -12.0, 0.0, 0.0), part(TREES + 'Olivetree/SM_Olivetree01', 1.0, 11.0, 0.0, 40.0, s=[.6, .6, .6]), part('Props/GreeceProps/ParketBoatA/SM_ParkedBoatA', 13.0, 5.0, -2.05, 70.0),
         thing(ALS, 'ParkBenchA', 4.6, -1.7, 0.0, 90.0), parked('MpvA', -8.0, 9.0, 100.0), thing(GREEK, 'GreLouBldResidentialA', -34.0, 8.0, 0.0, 0.0), thing(MONTE_P, 'MonBolStreetLampA', 4.4, 6.0, 0.0, 180.0), light_far(4.3, 4.4, 7.2, 'FFD9A0', 20.0, .12)],
         [sun(-7.0, 205.0, 34.0, 'FF9A58', 1.6), glow(1.0), aimed((-6.0, -4.0, 4.0), (2.0, 0.4, 1.0), 330, 'FFE2CC', 50.0, 20.0, soft=.6)], ev=-2.6, cars=[rally('fabia', 'car', -0.8, 3.7, 262.0)])
-    s.put('dan', 2.4, 0.9, 260.0, 'pockets', 'dan_s').put('gareth', 2.2, -0.35, 'dan', 'pockets2', 'gareth_s').turn('dan', 'gareth')
+    s.put('dan', 2.4, 0.9, 260.0, 'pockets', 'dan_s').put('gareth', 2.2, -0.35, 'dan', 'listen3', 'gareth_s').turn('dan', 'gareth')
     s.talk('dan', 'gareth', 1, eye=26.0)
     s.wide(shot((-5.6, -2.6, 1.7), (6.0, 1.0, 1.2), 46, to=(-4.8, -2.1, 1.65), s=12.0), shot((-1.0, -0.8, 1.7), (12.0, 2.6, 0.9), 40, to=(-0.4, -0.5, 1.65), s=12.0), shot((5.2, 3.6, 1.5), (2.2, 0.3, 1.35), 36, to=(5.0, 3.2, 1.5), s=10.0))
     s.move('gareth goes', {'who': 'gareth', 'go': (-9.0, -6.5, 10.0), 'act': 'walkpocket', 'then': 'stand'}, {'who': 'dan', 'faces': 6.0})
@@ -791,7 +796,7 @@ def wa_service():
         part(RALLY_ + 'Signs/SM_RaceTimePreControl', 1.6, -4.4, 0.0, 200.0)],
         CAMP_LAMPS + [lamp(-12.0, 1.0, 4.0, 90, 'FFC890', 14.0, shadow=False), glow(1.0)], [mist(.05)], cars=[rally('fabia', 'car', 7.2, 0.1, 278.0, 0.02, without=IN_WORK)],
         falls={'k': 'rain', 'n': 420, 'x': -2.5, 'y': 0.0, 'r': 7.0})
-    s.put('dan', -0.25, 0.3, 210.0, 'pockets').put('gareth', -1.15, 1.05, 'dan', 'crossed').put('signe', -9.5, -6.5, 40.0, 'walk', gone=True).put('mechanic', 5.0, 1.7, 20.0, 'stand', at=2.0).put('chief', 8.6, 2.0, 200.0, 'notes', at=1.0)
+    s.put('dan', -0.25, 0.3, 210.0, 'pockets').put('gareth', -1.15, 1.05, 'dan', 'stand').put('signe', -9.5, -6.5, 40.0, 'walk', gone=True).put('mechanic', 5.0, 1.7, 20.0, 'stand', at=2.0).put('chief', 8.6, 2.0, 200.0, 'notes', at=1.0)
     s.turn('dan', 'gareth')
     s.at['signe'] = (-1.25, -0.4, 0.0)
     s.talk('dan', 'gareth', 1).speaks('signe', 'dan', 1)
@@ -834,8 +839,8 @@ def wa_corner():
         block(1.7, 1.2, 0.03, .46, .62, .02, 'B00E12', yaw=24.0), dict(part('text', 1.7, 1.2, 0.045, 24.0), pitch=90.0, text='SOS', size=.27, col='E8E2DA')],
         [aimed((9.4, 5.0, 6.6), (2.0, 1.4, 0.4), 2200, 'F2EEE6', 44.0, 40.0), lamp(-5.0, 1.0, 2.9, 110, '3A6CFF', 18.0, blink=0.8, shadow=False), lamp(9.4, -1.6, 1.8, 60, 'FFA030', 12.0, blink=1.1, shadow=False),
          aimed((-7.0, -7.0, 5.0), (0.0, 0.0, 1.0), 420, '8FA6CC', 36.0, 30.0), glow(0.9)], [mist(.08)], cars=[crashed()], falls={'k': 'rain', 'n': 520, 'x': 0.0, 'y': 0.0, 'r': 7.5}, ev=-2.1)
-    s.put('helen', 0.45, 0.1, 200.0, 'talk4').put('dan', -0.7, -0.4, 'helen', 'pockets').put('gareth', -0.35, -1.75, 'dan', 'crossed').turn('helen', 'dan')
-    s.put('medic', 3.0, 4.1, 30.0, 'kneel').put('x8', 5.7, 3.6, 120.0, 'look').put('x4', 6.8, 1.4, 170.0, 'radio').put('x12', -3.6, 1.8, 200.0, 'crossed2')
+    s.put('helen', 0.45, 0.1, 200.0, 'talk4').put('dan', -0.7, -0.4, 'helen', 'pockets').put('gareth', -0.35, -1.75, 'dan', 'stand').turn('helen', 'dan')
+    s.put('medic', 3.0, 4.1, 30.0, 'kneel').put('x8', 5.7, 3.6, 120.0, 'look').put('x4', 6.8, 1.4, 170.0, 'radio').put('x12', -3.6, 1.8, 200.0, 'listen2')
     s.speaks('helen', 'dan', -1).speaks('dan', 'helen', 1).speaks('gareth', 'dan', 1, ang=30.0, dist=2.1)
     s.wide(shot((-4.8, -3.6, 1.7), (3.0, 2.0, 1.1), 46, to=(-4.0, -3.0, 1.65), s=13.0), shot((0.6, -2.0, 1.5), (4.4, 4.9, 0.8), 40, to=(0.9, -1.6, 1.5), s=11.0), shot((3.2, -2.6, 1.55), (-0.6, -0.4, 1.4), 38, to=(2.9, -2.4, 1.55), s=10.0))
     return s
@@ -928,7 +933,7 @@ def post12():
         parked('Ambulance', -6.8, 3.0, 8.0), ],
         [lamp(3.4, 5.1, 2.3, 30, 'FFD2A0', 7.0, soft=.3), lamp(4.35, 4.8, .35, 7, 'FF7A30', 3.5, shadow=False), lamp(-5.4, 1.4, 2.9, 80, '3A6CFF', 16.0, blink=0.8, shadow=False), aimed((-8.0, -6.0, 6.0), (2.0, 3.0, 0.8), 1500, 'B6C6DA', 50.0, 34.0, soft=.8), glow(3.0, 'D0DCEC')],
         [mist(.06, '3A4450', .8)], ev=-1.7)
-    s.put('gareth', -1.2, .6, 50.0, 'crossed').put('dan', -.4, 0.0, 55.0, 'pockets').put('medic', 2.2, 4.0, 30.0, 'stand').put('helen', -5.0, 1.2, 270.0, 'sit', z=.55, gone=True)
+    s.put('gareth', -1.2, .6, 50.0, 'stand').put('dan', -.4, 0.0, 55.0, 'pockets').put('medic', 2.2, 4.0, 30.0, 'stand').put('helen', -5.0, 1.2, 270.0, 'sit', z=.55, gone=True)
     s.wide(shot((-3.6, -2.4, 1.6), (2.6, 4.0, 1.1), 42, to=(-2.8, -1.9, 1.55), s=13.0), shot((1.4, 2.4, 1.4), (4.4, 5.1, .5), 34, to=(1.7, 2.7, 1.3), s=12.0), shot((5.6, 0.2, 1.3), (0.6, 2.2, 1.1), 40, to=(5.0, .5, 1.3), s=11.0))
     s.move('helen is saved', {'who': 'helen', 'gone': False}, {'who': 'gareth', 'gone': True}, {'who': 'dan', 'to': (-3.6, .1), 'faces': 140.0}, {'who': 'medic', 'to': (-6.2, .9), 'faces': 10.0, 'act': 'notes'},
            {'wides': [shot((-2.4, -2.6, 1.6), (-4.8, 1.4, 1.2), 42, to=(-2.7, -2.2, 1.55), s=13.0)]})
@@ -943,7 +948,7 @@ def wa_bag():
         thing(PARK, 'JobsiteRadio', .16, .44, .748, 240.0, s=.55), helmet(-.02, -.42, .748, 235.0), notes(-.14, .42, .748, 70.0)] + printed(-.10, .0, .7495, 186.0, STATEMENT) + ring_box(.14, -.12, .748, 160.0) + [block(.09, .17, .757, .064, .10, .016, '1B1C20', yaw=40.0), block(.09, .17, .7655, .03, .07, .002, 'E6DFC8', yaw=40.0), thing(CARS, 'ServiceTruckA', 9.5, 6.0, 0.0, 84.0)],
         [lamp(0.0, 0.0, 3.3, 300, 'F2ECDC', 10.0, k='rect', pitch=-90.0, w=2.4, h=.3, flicker=.2), lamp(-6.0, -4.0, 3.0, 40, '9DB4E0', 12.0, soft=.6, shadow=False), aimed((8.0, 5.0, 5.0), (0.0, 0.0, 1.0), 500, 'FFC98A', 40.0, 20.0), glow(.9)], [mist(.03)],
         cars=[rally('fabia', 'car', -7.6, 1.6, 24.0)], falls={'k': 'rain', 'n': 360, 'x': -8.0, 'y': -1.0, 'r': 4.6}, ev=-2.4)
-    s.put('gareth', .80, .1, 180.0, 'crossed').put('dan', -.85, -.15, 'gareth', 'pockets').turn('gareth', 'dan')
+    s.put('gareth', .80, .1, 180.0, 'stand').put('dan', -.85, -.15, 'gareth', 'pockets').turn('gareth', 'dan')
     s.talk('dan', 'gareth', 1)
     s.wide(shot((-5.6, -2.8, 1.7), (.8, .4, 1.2), 42, to=(-4.6, -2.2, 1.65), s=13.0), shot((-.6, 2.9, 1.6), (0.0, -.1, 1.25), 44, to=(-.5, 2.6, 1.55), s=11.0), shot((.55, -.75, 1.45), (-.02, .16, .80), 34, to=(.5, -.62, 1.38), s=12.0, focus=1.25))
     return s
@@ -996,8 +1001,8 @@ def w93_office():
         thing(PARK, 'DeskA', 1.3, 0.0, 0.0, 90.0), thing(DRESS, 'WoodenChairA', 2.05, 0.0, 0.0, 180.0),  block(1.48, -.42, .755, .22, .30, .05, 'D9CFB4'), block(1.3, 0.0, 2.57, .22, 1.3, .05, 'FFE2B0', glow=7.0, noshadow=True), block(3.47, 1.0, 1.5, .03, 1.7, 1.0, '5C4028')] + typewriter(1.42, .10, .729) + printed(1.17, -.36, .7305, 184.0, STATEMENT) + [block(1.07, -.24, .736, .14, .009, .009, '1A2A6A', yaw=-20.0),
         thing(PARK, 'ToolCabinetA', 3.0, -2.2, 0.0, 180.0)],
         [lamp(1.3, 0.0, 2.5, 38, 'FFD9A0', 8.0, k='rect', pitch=-90.0, w=.3, h=1.2), aimed((1.0, 2.8, 1.9), (-.4, -.6, .9), 190, 'C0D0E8', 70.0, 9.0, soft=.5)], ev=-1.7)
-    s.put('helen93', 2.0, 0.0, 180.0, 'desk').put('brandt93', 2.55, .85, 215.0, 'crossed').put('amory93', 2.5, -1.15, 160.0, 'notes').put('alastair', .52, -.5, 5.0, 'pockets2').put('ron', -.35, -.80, 10.0, 'pockets')
-    for i, (x, y, act) in enumerate(((-1.15, -.25, 'crossed'), (-1.95, -.85, 'smoke'), (-2.75, -.2, 'crossed2'))):
+    s.put('helen93', 2.0, 0.0, 180.0, 'desk').put('brandt93', 2.55, .85, 215.0, 'pockets').put('amory93', 2.5, -1.15, 160.0, 'notes').put('alastair', .52, -.5, 5.0, 'pockets').put('ron', -.35, -.80, 10.0, 'stand')
+    for i, (x, y, act) in enumerate(((-1.15, -.25, 'listen2'), (-1.95, -.85, 'smoke'), (-2.75, -.2, 'look'))):
         s.put('d%d' % i, x, y, 5.0, act, ('mikko', 'x4', 'x10')[i])
     s.wide(shot((-1.2, 2.3, 1.7), (1.3, -.3, 1.05), 52, to=(-.8, 2.0, 1.65), s=14.0), shot((2.9, .38, 1.78), (-1.2, -.62, 1.25), 46, to=(2.75, .48, 1.75), s=13.0), shot((.72, .05, 1.26), (1.18, -.36, .74), 34, to=(.76, .0, 1.2), s=12.0))
     s.d['sat'] = OLD
@@ -1031,7 +1036,7 @@ def wreck():
     s.named('tree', s.d['by']['gareth'])                     # (where he sat; without him, once he is gone)
     s.move('a car goes past', {'car': 'pass', 'go': (50.0, 11.0, -46.0, 11.0, 7.0)}, {'shot': 'road'})
     s.move('gareth is gone', {'who': 'gareth', 'gone': True}, {'by': {'gareth': s.d['named']['road']}})     # (up on the road: only heard)
-    s.move('gareth comes down', {'who': 'gareth', 'to': (3.05, -.35, 0.0), 'act': 'crossed2', 'faces': 215.0},
+    s.move('gareth comes down', {'who': 'gareth', 'to': (3.05, -.35, 0.0), 'act': 'stand', 'faces': 215.0},
            {'by': {'gareth': shot((1.55, -1.0, 1.42), (3.05, -.35, 1.5), 34, to=(1.62, -.97, 1.42), s=8.0, focus=1.65, eye=12.0)}})
     return s
 

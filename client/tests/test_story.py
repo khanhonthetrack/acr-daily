@@ -96,20 +96,20 @@ class Game:
         ig_story.click(self.ig, action, arg)
 
     # ---- the stage
-    def drive(self, kmh=120.0, stop_at=None, stood=6.0, frames=None, until=None, hz=5):
+    def drive(self, kmh=120.0, stop_at=None, stood=6.0, frames=None, until=None, hz=5, pedal=None):
         """The stage of the step driven from the line, at one speed, standing still at stop_at (m) for stood s (or till
-        what is said there is over)."""
+        what is said there is over). pedal(m along): (km/h, brake), another way to drive it."""
         st = self.story
         _k, kind, _cid, sid, _w = st.step()
         assert kind == 'stage', st.data['at']
         st._under_way(sid)
         run, self.loaded, self.ig.shown = st.run, True, False
         ch, r = run.ch, run.route
-        clock, s, v, held = 0, 0.0, 0.0, 0.0
+        clock, s, v, held, foot = 0, 0.0, 0.0, 0.0, 0.0
 
         def frame(moved=True):
             x, z, _tx, _ty = storyworld._at(run, s)
-            f = Frame(t=self.t, packet=0, clock_ms=clock, x=x, z=z, speed=v, car=ch['car'], track=ch['track'], gas=0.7)
+            f = Frame(t=self.t, packet=0, clock_ms=clock, x=x, z=z, speed=v, car=ch['car'], track=ch['track'], gas=0.7, brake=foot)
             st.feed(f, self.t)
             st.tick(self.ig, self.t)
             if frames is not None:
@@ -118,7 +118,7 @@ class Game:
         for _ in range(3 * hz):
             frame()
         while s < r.length - 0.5 and not run.ended and st.run is run:
-            v = kmh
+            v, foot = pedal(s) if pedal else (kmh, 0.0)
             if stop_at is not None and s >= stop_at and held < stood:
                 v = 0.0
                 held += 1.0 / hz
@@ -200,6 +200,8 @@ class Script(unittest.TestCase):
                 for k in ('before', 'after', 'stopped'):
                     for b in s.get(k) or []:
                         yield s['id'] + ':' + k, b
+                for b in (s.get('early') or {}).get('beats', ()):
+                    yield s['id'] + ':early', b
                 for e in s['events']:
                     for b in e['beats']:
                         yield '%s:%s' % (s['id'], e['at']), b
@@ -445,6 +447,84 @@ class Played(unittest.TestCase):
         g.story.feed(None, g.t)
         self.assertIsNone(g.story.run)
         self.assertEqual(g.drive_target, 'league')
+
+    def corner(self, pedal=None, stop_at=None, stood=6.0):
+        """Chapter 7's last corner. -> what is said from 6,200 m on [(m, who, words)], where the picture went, what was heard after it,
+        the run."""
+        g = Game()
+        g.story.go('c7s1:stage')
+        said, black = [], []
+
+        def look(g, run, s):
+            if run.now_line and s > 6200 and said[-1:] != [run.now_line]:
+                said.append(run.now_line)
+                said_at.append((round(run.s), run.now_line['who'], run.now_line['text']))
+            if run.dark()[0] >= 1.0 and not black:
+                black.append((run.s, len(g.sound.said)))
+        said_at = []
+        run = g.drive(100.0, frames=look, hz=20, pedal=pedal, stop_at=stop_at, stood=stood)
+        return said_at, black[0][0], [x[1] for x in g.sound.said[black[0][1] - 4:] if x[0] == 'sfx'], run
+
+    def test_the_brakes_that_are_not_there(self):
+        """Whoever does as they are told, and brakes, finds out by it: the picture is gone before the car slows, the rest of it is in the
+        dark. Nobody is left standing before the corner with nothing happening."""
+        words = ['There she is. Brake, Dan.', "I am braking! There's nothing there!", 'Go left! Left!']
+        for what, pedal, first, last in (
+                ('at the word', lambda s: (100.0, 0.8 if s > 6880 else 0.0), 6880, 6890),
+                ('on it already, coming in', lambda s: (60.0, 0.5 if s > 6700 else 0.0), 6845, 6850),
+                ('off the gas, to a crawl', lambda s: (max(6.0, 100.0 - max(0.0, s - 6830) / 1.2), 0.0), 6915, 6930),
+                ('late, between the two lines', lambda s: (100.0, 1.0 if s > 6990 else 0.0), 6990, 7000),
+                ('never', lambda s: (100.0, 0.0), 7075, 7080)):
+            said, black, heard, run = self.corner(pedal)
+            self.assertEqual(run.ended, 'crash', what)
+            self.assertTrue(first <= black <= last, (what, black))
+            self.assertEqual([t for _m, _w, t in said][-3:], words, what)
+            self.assertEqual([x for x in heard if x == 'crash'], ['crash'], what)
+            if first < 6950:
+                self.assertEqual(heard[-2:], ['pedal', 'crash'], what)
+        self.assertGreater(len([1 for _m, w, _t in said if w == 'gareth']), 2)
+
+    def test_stopped_before_the_corner(self):
+        said, black, _heard, run = self.corner(stop_at=6500, stood=20.0)
+        self.assertEqual([t for _m, _w, t in said].count("Not here, Dan. It's up there, over the crest."), 1)
+        self.assertEqual((run.ended, black >= 7075), ('crash', True))
+        self.assertNotIn("Not here, Dan. It's up there, over the crest.", [t for _m, _w, t in self.corner(lambda s: (100.0, 0.0))[0]])
+
+    def test_the_pedal_means_nothing_anywhere_else(self):
+        for sid in ('c4s2', 'c6s2'):
+            g = Game()
+            g.story.go(sid + ':stage')
+            run = g.drive(100.0, pedal=lambda s: (60.0, 1.0) if 6800 < s < 7200 else (100.0, 0.0))
+            self.assertEqual(run.ended, 'finished', sid)
+
+    def test_who_has_the_scares_off_is_not_told_of_what_they_never_saw(self):
+        for scares, seen in (('full', True), ('soft', True), ('off', False)):
+            g = Game(scares=scares)
+            g.story.go('c4s2:stage')
+            said = []
+            g.drive(frames=lambda g, run, s: said.append(run.now_line['text']) if run.now_line else None, until=7700)
+            on_crest = {t for t in said if t.startswith('There was somebody on the crest')}
+            self.assertEqual(len(on_crest), 1, scares)
+            self.assertEqual('all year' in on_crest.pop(), seen, scares)
+
+    def test_1993_went_as_it_went(self):
+        """The words say eleven seconds behind, then won: no table says anything else, however slowly it is driven."""
+        g = Game()
+        st = g.story
+        st.data['warned'] = g.ig.mem('story')['in'] = True
+        st.go('c6s1:stage')
+        g.drive(60.0)
+        g.leave()
+        self.assertIsNone(st.wants_table())
+        st.scene = None
+        st.go('c6s2:stage')
+        self.assertNotIn('AFTER STAGE', json.dumps(ig_story.stage(g.ig)))
+        g.drive(60.0)
+        g.leave()
+        self.assertEqual((st.wants_table(), st.data['at']), (None, 'c6s2:after'))
+        st.go('c5s2:stage')                          # (anywhere else, the rally's table is there)
+        st.data['results']['c5s1'] = {'how': 'finished', 'ms': 400000, 'level': 'normal', 'cal': 1.0}
+        self.assertIn('AFTER STAGE 1', json.dumps(ig_story.stage(g.ig)))
 
     def test_carrying_on_without_driving(self):
         g = Game()
@@ -761,6 +841,39 @@ class Live(unittest.TestCase):
             st.scene, ig.mem('story')['in'] = None, True
             st.flag('you', you)
             self.assertEqual((ig_story._view(look), look._cine()['key']), ('over', name))
+
+    def test_nobody_folds_their_arms_but_behind_the_board(self):
+        """The game's folded arms don't fit the story's people: their hands stop short of them. Who holds the board needs them so, and
+        their hands kept up (hands.lua); everybody else has something else to do with theirs."""
+        folded = ('ArmCrossed', 'HandsPocket/01/Idle/AS_Idle_01')
+        self.assertTrue(all(cinesets.ACT[k] == cinesets.ACT['hold'] for k, v in cinesets.ACT.items() if any(x in v for x in folded)))
+        holders = set()
+        for name in cinesets.SETS:
+            s = cinesets.get(name)
+            boards = {p.get('with') for p in s['parts']} - {None}
+            for p in s['people']:
+                self.assertEqual((p['anim'] == cinesets.ACT['hold'], bool(p.get('board'))), (p['id'] in boards,) * 2, (name, p['id']))
+            for steps in s['moves'].values():
+                self.assertFalse([x for x in steps if 'hold' in (x.get('act'), x.get('then'))], name)
+            holders |= {(name, w) for w in boards}
+            # (over the hands behind it, 1.09 to 1.36 m, and under the chin, 1.44: measured in the game's own pictures)
+            for b in [p for p in s['parts'] if p.get('with') and p['m'] == 'block' and p['s'][1] > 0.6]:
+                self.assertTrue(b['z'] - b['s'][2] / 2 < 1.09 and 1.36 < b['z'] + b['s'][2] / 2 < 1.44, (name, b['z']))
+        self.assertEqual(holders, {('wa_crest', 'signe'), ('w93_crest', 'gareth93'), ('end_crest', 'gareth'), ('cover', 'gareth')})
+        up = storyworld.BOARD_UP / 100.0
+        self.assertTrue(up - 0.22 < 1.09 and 1.36 < up + 0.22 < 1.44, 'on the stages too')
+
+    def test_two_of_them_at_the_same_are_not_together(self):
+        for name in cinesets.SETS:
+            seen = [(p['anim'], p['at']) for p in cinesets.get(name)['people']]
+            self.assertEqual(len(seen), len(set(seen)), name)
+
+    @unittest.skipUnless(shutil.which('lua') or shutil.which('lua5.4'), 'no Lua here')
+    def test_hands_lua_with_made_up_people(self):
+        here = os.path.dirname(os.path.abspath(__file__))
+        r = subprocess.run([shutil.which('lua') or shutil.which('lua5.4'), os.path.join(here, 'test_mod_hands.lua'),
+                            os.path.join(here, '..', '..', 'mod', 'ACRDailyGhosts', 'Scripts', 'hands.lua')], capture_output=True, text=True, timeout=60)
+        self.assertEqual((r.returncode, r.stdout.strip()[-2:]), (0, 'ok'), r.stdout + r.stderr)
 
     def test_cine_lua_with_a_made_up_game(self):
         lua = shutil.which('lua') or shutil.which('lua5.4')

@@ -114,8 +114,9 @@ def figure(kind, **o):
 
 def on(at, *beats, **o):
     """An event of a stage: at metres, 'line' (standing at the start) or 'finish'. alt: the other place it can be, drawn
-    once per attempt; scare: left out with the scares off."""
-    return dict({'at': at, 'beats': list(beats), 'alt': None, 'scare': False, 'when': None}, **o)
+    once per attempt; scare: left out with the scares off; scares: 'on' for words that speak of them, 'off' for what is said
+    in their place to who has them off."""
+    return dict({'at': at, 'beats': list(beats), 'alt': None, 'scare': False, 'scares': None, 'when': None}, **o)
 
 
 def interview(n, *lines):
@@ -216,7 +217,7 @@ C1 = {
             say('danv', 'That was ten past nine. The police asked me three times. Not one of us looked back up.'),
             music('ava'), pic('mc_yard'),
             say('danv', "I'd told Signe I was having an early night. It was nearly five in the morning."),
-            say('danv', "Her name was Ava. You'd know the voice, she does the rallies on the telly. It had started in December, and I kept meaning to stop."),
+            say('danv', "And there was the voice. You'd know it, it does the rallies on the telly. It had started in December, and I kept meaning to stop."),
             say('ava', "You should go. Somebody'll see you."),
             say('dan', 'In a minute.'),
             say('ava', 'You said that at three.'),
@@ -302,9 +303,9 @@ C2 = {
         ('q', 'Can we go back to the window? The one you heard break.'),
         ('a', 'Okay.'),
         ('q', 'Who said somebody else would sort it out?'),
-        ('a', 'Ava did.'),
+        ('a', 'Not me.'),
         ('q', 'Are you sure?'),
-        ('a', 'No. That was me.'),
+        ('a', 'No. It was me.'),
         ('q', 'Thank you. And the list. You had it for three years, and you saw Gareth every day.'),
         ('a', 'I was going to tell him.'),
         ('q', "Don't close your eyes, Daniel. Tell me about Sweden.")) + [
@@ -544,7 +545,7 @@ C3 = {
             say('dan', 'What was all that about?'),
             say('gareth', "He signed Owen's death certificate. He put that he died instantly."),
             say('dan', "And he didn't?"),
-            say('gareth', 'It took him five hours, Dan.'),
+            say('gareth', 'It took him five hours, Dan. And that man was there for the end of it.'),
             say('danv', "I knew that already. I'd known for three years. I told him how sorry I was."),
             say('gareth', "Thanks. I'm just going to go and make a phone call."),
             music('ava'), pic('gr_terrace'),
@@ -568,7 +569,7 @@ C3 = {
     }, {
         'id': 'c3s2', 'name': 'AGHII THEODORI', 'stageId': 'GreeceS4LoutrakiCut2Reverse', 'car': 'SkodaFabiaRSRally2',
         'weather': 'WT_LIGHT_CLOUDS', 'start': 20 * 3600 + 900, 'music': 'drive2',
-        'say': "The second evening. The doctor is dead, Signe has left you, and you're about to win.",
+        'say': "The second evening. The doctor is dead, Signe has left you, and there's still a rally to finish.",
         'before': [
             music('cold'), pic('gr_sauna'),
             say('signe', "It's the English doctor. Somebody put a chair under the door of the sauna, and he couldn't get out."),
@@ -609,7 +610,7 @@ C3 = {
             on(4480, say('gareth', 'I should never have told him who I was.'), say('dan', "You didn't put the chair there."), say('gareth', "No. I didn't do that.")),
             on(5080, say('dan', "How's Mikko doing?"), say('gareth', "Lost a minute. He's been in a ditch."),
                say('dan', 'She said he was clean.'), say('gareth', 'Yeah. She did say that.')),
-            on('finish', say('gareth', "That's the best we've ever driven. You'd think I'd be happier.")),
+            on('finish', say('gareth', "Beer, then the sea. You'd think I'd be happier.")),
         ],
         'after': [
             music('low'), pic('gr_end'),
@@ -718,7 +719,8 @@ C4 = {
             on(6420, dark(0, level=0.45, until=7560, keep=True), sfx('powerdown')),
             on(6480, say('danv', 'And then one of the headlights.')),
             on(6700, figure('board', off=1.2, show=90, keep=True, at=7085, still=True)),
-            on(7330, say('danv', "There was somebody on the crest with a board. I'd been seeing them all year. I didn't even lift.", when='!signe')),
+            on(7330, say('danv', "There was somebody on the crest with a board. I'd been seeing them all year. I didn't even lift.", when='!signe'), scares='on'),
+            on(7330, say('danv', "There was somebody on the crest with a board. And I thought, the next car'll stop. I didn't even lift.", when='!signe'), scares='off'),
             on(9200, sfx('static'), hush(False)),
             on(9900, say('dan', "Gareth? The intercom's back. Can you hear me?")),
             on(10700, sfx('breath')),
@@ -787,7 +789,9 @@ C5 = {
         say('vaughan', "I've just had a cup of tea with her. She was very kind about you."),
         say('vaughan', 'She says you spoke once, in Sweden, and you told her the two of you had never met. She thinks you might be having some sort of breakdown.'),
         wait(1.3),
-        say('dan', "That's not true. Ask anybody. Ask Gareth!"),
+        say('dan', "That's not true. I've got her messages. Look."),
+        say('vaughan', "There's no name on that number, Mr Kerr. And she showed me her phone. You're not in it."),
+        say('dan', 'Then ask Gareth. Ask anybody!'),
         say('vaughan', 'I did ask Gareth. He said, ask Daniel.'),
         wait(0.9),
         say('vaughan', "My dad used to do this rally. He read the notes for a man called Wyn Probert. One November he came home, and he never went back. He'd never tell us why."),
@@ -954,7 +958,7 @@ C6 = {
             on('line', say('brandt', 'Just win, Alastair. I do not need to know how.', radio=True)),
             on(200, say('ron', "It's like a river up here. Take it easy.")),
             on(1100, say('alastair', 'How old is he, this Pryce?'), say('ron', "Twenty-six. Girlfriend's expecting.")),
-            on(1900, say('alastair', "Daniel's one next week. He screams like a gearbox.")),
+            on(1900, say('alastair', 'Daniel was one last week. He screams like a gearbox.')),
             on(2620, figure('back', off=2.8, show=190, gone=24), sfx('sting3'), scare=True, alt=4480),
             on(2850, say('ron', 'Bloody hell! Was that a marshal?'), scare=True, alt=4720),
             on(3900, say('alastair', "What's he doing that I'm not?"), say('ron', "Honestly? Nothing. He's just quicker than you.")),
@@ -1004,7 +1008,9 @@ C6 = {
             pic('w93_crest'), cue('cars go past'),
             say('gareth', 'I held that board up for an hour and twenty minutes. Forty-one cars went past me. I counted them for him.'),
             say('gareth', 'He was still alive, see. Down there in the dark. He kept asking me what number we were on. It gave us something to talk about.'),
-            say('gareth', 'He died at ten to five in the morning. He asked me to look after the baby.'),
+            say('gareth', "When the last one had gone I walked out for help. Six miles. And they said, if there'd been a board, son, somebody would have stopped."),
+            say('gareth', 'It was half past four before I got a doctor down to him. He asked me to look after the baby. And then he was gone.'),
+            say('gareth', 'The doctor looked at his watch. He said it out loud. Ten to five.'),
             pic('w93_office'),
             say('danv', 'By lunchtime there was a statement. Roland dictated it. Helen typed it. The doctor wrote down that Owen had died instantly.'),
             say('danv', 'And forty-one crews queued up and signed it, one after the other, and went home.'),
@@ -1119,7 +1125,9 @@ C7 = {
         'id': 'c7s1', 'name': 'CWMBIGA', 'stageId': 'WelesS3HafrenNorthFullForward', 'car': 'SkodaFabiaRSRally2',
         'weather': 'WT_LIGHT_FOG', 'start': 22 * 3600, 'music': 'drive3',
         'say': "You're first on the road. It's seven kilometres to the corner, and this time you're going to stop.",
-        'crash': 7075,
+        # (told to brake at 'brakes', whoever does finds there are none: story.Run._foot; whoever doesn't, by the road's end)
+        'crash': 7075, 'brakes': 6830,
+        'early': {'at': 6250, 'beats': [say('gareth', "Not here, Dan. It's up there, over the crest.")]},      # (stopped before they are there)
         'events': [
             on('line', say('gareth', "Nice and gentle. We're not racing anybody tonight.")),
             on(500, say('dan', "I've got to tell you something. About the intercom.")),
@@ -1136,7 +1144,7 @@ C7 = {
             on(6250, say('gareth', 'Left four tightens three, over crest. This is it. Slow down now.')),
             on(6500, figure('board', off=0.0, show=260, keep=True, at=7120, still=True)),
             on(6830, say('gareth', 'There she is. Brake, Dan.')),
-            on(6950, say('dan', "I am braking! There's nothing there!"), sfx('pedal')),
+            on(6950, sfx('pedal'), say('dan', "I am braking! There's nothing there!")),
             on(7040, say('gareth', 'Go left! Left!')),
         ],
         'after': [
@@ -1262,6 +1270,9 @@ C7 = {
         say('ava', 'Forty-two.'),
         wait(1.4),
         say('ava', 'I really thought that one was going to stop.'),
+        say('dan', "Where's Gareth going?"),
+        say('ava', "For help. It's six miles. He knows the way."),
+        wait(1.2),
         say('dan', "Don't go. Please."),
         say('ava', "I'm not going anywhere."),
         wait(1.0), music('grief'), pic('dawn'), cue('nobody there'),
@@ -1272,7 +1283,8 @@ C7 = {
         say('vaughan', "Forty-one crews went past that corner. I've had forty-one forms back."),
         card('paper', name='form_no'),
         say('vaughan', 'Not one of them saw a thing.'),
-        say('vaughan', "There's a man out there says he stood in the road with a board. He says it's the second time he's had to tell us."),
+        say('vaughan', "There's a man out there says he stood in the road with a board. He walked in at two this morning, and they told him the road was clear."),
+        say('vaughan', "He says it's the second time he's had to tell us."),
         say('vaughan', "He says he's known who she was since January. He kept thinking somebody else would stop her."),
         wait(1.0),
         say('vaughan', "He's given me the list, from the first time. My dad's car is on it. Thirtieth."),
@@ -1309,6 +1321,8 @@ def scenes(ch):
         if st.get('before'):
             out.append((st['id'] + ' before', st['before']))
         out.append((st['id'] + ' driving', [b for e in st['events'] for b in e['beats']]))
+        if st.get('early'):
+            out.append((st['id'] + ' too early', st['early']['beats']))
         if st.get('stopped'):
             out.append((st['id'] + ' stopped', st['stopped']))
         if st.get('after'):

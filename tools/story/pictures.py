@@ -178,7 +178,9 @@ def form(kind):
     d.text((80, 70), 'RALLY OF WALES 2026', font=head, fill=(240, 240, 238))
     d.text((60, 146), "COMPETITOR'S STATEMENT TO THE STEWARDS", font=bold, fill=ink)
     d.text((60, 184), 'To be returned to the Rally Director. One form for each crew.', font=text, fill=(90, 92, 96))
-    for i, (k, v) in enumerate((('Stage', 'HAFREN (Cwmbiga)'), ('Date', 'Saturday 14 November 2026'))):
+    # (yes: Daniel's, about Signe's night; no: one of the forty-one there are of his own, the night after)
+    day = 'Sunday 15 November 2026' if kind == 'no' else 'Saturday 14 November 2026'
+    for i, (k, v) in enumerate((('Stage', 'HAFREN (Cwmbiga)'), ('Date', day))):
         y = 246 + i * 52
         d.text((60, y), k, font=text, fill=(90, 92, 96))
         d.text((190, y), v, font=text, fill=ink)

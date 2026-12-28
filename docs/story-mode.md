@@ -25,7 +25,7 @@ Everyone in it has a version of that sentence. Daniel's is *after the stage*. Ga
 
 ## 21 November 1993
 
-Rally of Wales, the last stage, a storm. Owen Pryce, 26, leaves the road at Cwmbiga where *left four tightens three over crest*. His brother and co-driver, Gareth, 22, stands on the crest with the red SOS board. Forty-one cars go past. The first is Alastair Kerr, Daniel's father: "Keep going. Somebody else will stop." The second is Lasse Ek, who watches for Alastair's brake lights: they never come on, so it can't be so bad. Owen dies at ten to five in the morning. By lunchtime there is a statement, dictated by Brandt, typed by Helen, signed by all forty-one crews in the order they went past, witnessed by Brandt and Amory: *no board was shown*.
+Rally of Wales, the last stage, a storm. Owen Pryce, 26, leaves the road at Cwmbiga where *left four tightens three over crest*. His brother and co-driver, Gareth, 22, stands on the crest with the red SOS board. Forty-one cars go past. The first is Alastair Kerr, Daniel's father: "Keep going. Somebody else will stop." The second is Lasse Ek, who watches for Alastair's brake lights: they never come on, so it can't be so bad. After the last one Gareth walks six miles for help, and is told that if there had been a board, somebody would have stopped. It is half past four before he has Dr Amory down there; Owen dies at ten to five, and it is the doctor who says the time out loud. By lunchtime there is a statement, dictated by Brandt, typed by Helen, signed by all forty-one crews in the order they went past, witnessed by Brandt and Amory: *no board was shown*.
 
 Owen's girlfriend was pregnant. The last thing he asked was that Gareth look after the baby. She talks for a living.
 
@@ -37,9 +37,9 @@ Owen's girlfriend was pregnant. The last thing he asked was that Gareth look aft
 4. **FLAT OVER CREST** (Wales). Signe needs a spare set of notes and Daniel gives her Gareth's. She has something to tell him about Ava: after the stage. Gareth finds writing in his notes that isn't his, and doesn't say whose it is. He and Daniel each ask the other if there is anything they want to say. Each says no. The intercom goes dead just as Gareth understands where the spares went, and in the fog somebody stands on the crest with a board. It is Signe. Ten more cars go past her after Daniel. The twelfth stops, and goes home.
 5. **NO BOARD WAS SHOWN**. Vaughan asks Daniel if there is anything else. The list is in the bag between his feet. The stewards' form has one question: did you see an SOS board? YES or NO. Helen calls for help from the tent at post twelve, on the open channel. *The second.* Mikko hands over Signe's last page. Gareth has known about the list since Sweden, and took the job three years ago because one day a Kerr might say it; there is a tape as well.
 6. **1993**. You drive as Alastair, with Ron Tully reading. You go past Gareth. The interview that has been typed between the chapters turns out to be happening now, at a wreck, and the last question is who Owen Pryce was *to me*: the one asking is Ava.
-7. **THE FORTY-SECOND CAR**. Gareth tells Daniel who she is, and answers for all five of them (below). They mean to stop at the corner. On the way Daniel says his: he pulled the intercom's plug himself, "keep going" was his line, he had played the tape three years ago; and that there was a board. Then the brakes are gone. Car after car passes the wreck. Before the last one Gareth is gone from under his tree, and so is the board. The last car on the road, number 42, is **the player's**, under their own name, in fog, with nobody saying anything.
+7. **THE FORTY-SECOND CAR**. Gareth tells Daniel who she is, and answers for all five of them (below). They mean to stop at the corner. On the way Daniel says his: he pulled the intercom's plug himself, "keep going" was his line, he had played the tape three years ago; and that there was a board. Told to brake, the player brakes, and that is the moment there are none: the picture is gone at the first press of the pedal, the rest is heard in the dark. Car after car passes the wreck. Before the last one Gareth is gone from under his tree, and so is the board. The last car on the road, number 42, is **the player's**, under their own name, in fog, with nobody saying anything.
    - **You stop**: Daniel lives. Ava had one rule: if one person stops, they live. She holds the torch while they cut him out. Gareth tells the court everything, and she lets him change the end of the story.
-   - **You drive past**: he doesn't. Gareth tells the police everything, a night too late, against forty-one forms. Ava asks you, by your name, whether there was a board.
+   - **You drive past**: he doesn't. Gareth walks the six miles again, and is told the road is clear. He tells the police everything, a night too late, against forty-one forms. Ava asks you, by your name, whether there was a board.
 
 ## What Gareth knew, and when
 
@@ -80,7 +80,7 @@ They add up, and `client/tests/test_story.py` holds them to it. The crews and wh
 - "This isn't my writing." "Whose is it, then?" Gareth reads the next corner.
 - Ten to five: Owen's hour, the hour the window broke, the card on Helen's heater.
 - The puddle by the car in chapter 7: "Somebody'll mop it up." Nine people walked round it. Daniel was the ninth.
-- What Daniel says of himself is not all true. The interview puts one thing right early (who said *somebody else will sort it out*) and lets another go by ("That's what I told the police"); the rest waits for chapter 7: whose line it was in Sweden, how the intercom broke, whether he knew the tape, who else had seen the list.
+- What Daniel says of himself is not all true. The interview puts one thing right early (who said *somebody else will sort it out*: "Not me") and lets another go by ("That's what I told the police"); the rest waits for chapter 7: whose line it was in Sweden, how the intercom broke, whether he knew the tape, who else had seen the list.
 
 ## What the player does that matters
 
@@ -91,7 +91,8 @@ Nothing says so, but a car standing still for a moment by Lasse (chapter 2), by 
 - Never touch the car, its steering or its brakes.
 - Never with a slow corner (under 45 m radius) in the next 90 m, and each has a second place, drawn anew every attempt: `client/tests/test_story.py` checks every one.
 - The lines before one leave a silence.
-- FULL; SOFT (figures beside the road, quieter sounds, half the dark); OFF (no apparitions, no stings; only the people the story needs).
+- FULL; SOFT (figures beside the road, quieter sounds, half the dark); OFF (no apparitions, no stings; only the people the story needs). Words that speak of them are said only to who has seen them (`scares='on'`, and what is said instead: `'off'`).
+- The real brakes are never touched, on the last night either. So nothing there may depend on them failing: `story.Run._foot` takes the picture away before the car slows.
 
 ## How it is made
 
@@ -103,6 +104,7 @@ Nothing says so, but a car standing still for a moment by Lasse (chapter 2), by 
 | `client/acr_daily/ig_story.py` | The pages in the game, the subtitles over a stage |
 | `client/acr_daily/storyworld.py`, `mod/.../story.lua` | Who stands on the road; the lights going out |
 | `client/acr_daily/cinesets.py`, `mod/.../cine.lua` | The scenes played in the game's own engine: the sets, and what builds and films them |
+| `mod/.../hands.lua` | Keeps both hands up behind the board, in the scenes and on the stages |
 | `client/acr_daily/storysound.py` | Music, effects, later the voices |
 | `client/acr_daily/story/` | Routes, sounds, pictures, `CREDITS.txt` |
 | `tools/story/` | What makes those: `routes.py`, `sounds.py`, `pictures.py`, `record.py` |
@@ -121,6 +123,11 @@ is the set of that name in `cinesets.py`: where everything stands, who does what
 - **People** wear a body, a head and its hair (`LOOKS`), dyed with two colours (`COLS`; `HAIR` for the ones gone grey), and
   act one of the game's movements (`ACT`). The still copies its own crowd is made of stand with their arms out: only the
   `SK_` ones move.
+- **Folded arms** are for behind the board and nowhere else. The game's movements for them were made for other bodies: on ours the
+  hands stop short of the arms and hang flat before the chest (`AS_ArmCrossed_01`, and `HandsPocket/01/AS_Idle_01`, which starts with
+  hands in pockets and folds them some seconds in). Behind the board that is just what is wanted: elbows out, both hands up, hidden by
+  it. The movement lets an arm down now and then, so `hands.lua` finds the stretch where both are up by looking at their bones, and
+  keeps to it.
 - **The rally cars** are put together of the game's own panels, windows and wheels (`rally`), a crew sat in them. Not the
   game's whole car blueprint: that starts sounds and paints itself, and crashed a weak PC.
 - **Light**: the set's lamps, in candelas, a `sun` in lux, and `glow`, the light of the set's own sky (`sky`: walls that
@@ -135,7 +142,8 @@ What happens while the car stands on a stage is told in the dark, in words: a se
 
 ## What the words now ask of the sets
 
-Everything plays as it is. These are things said that nobody sees yet:
+Everything plays as it is. First, **the photographs want taking again** (`tools/story/pictures.py stills`): they still show folded arms, and
+the board with nobody holding it. Then the things said that nobody sees yet:
 
 | Set | What would show it |
 |---|---|
@@ -146,7 +154,7 @@ Everything plays as it is. These are things said that nobody sees yet:
 | `wa_service` | Chapter 7 comes back to it, on the same spot and in the same shots as after the first Welsh stage. A puddle under the car, the two of them stepping round it. The car is in pieces in this set, minutes before they drive it. |
 | `wa_bag` | Signe's page on the table, in chapter 7. |
 | `police` | The bag between his feet. |
-| `wreck` | `cut('tree')` holds on the place where Gareth sat, once he is gone (`cue('gareth is gone')`). Nobody is seen on the road with the board yet. |
+| `wreck` | `cut('tree')` holds on the place where Gareth sat, once he is gone (`cue('gareth is gone')`). Nobody is seen on the road with the board yet. The car is hardly damaged, and Daniel sits in it with both hands on the wheel. |
 | `dawn` | The ring, by the sign. |
 
 ## Recording the voices
