@@ -594,6 +594,7 @@
  "Snow-covered road": "雪に覆われた路面",
  "Shakedown again ›": "シェイクダウンをもう一度 ›",
  "SHAKEDOWN AGAIN": "シェイクダウンをもう一度",
+ "You started SS%d of %s and didn't finish it.\n\nStarting it again ends your rally (DNF). If your game or PC crashed, ask the organizer first: they can take that DNF back.\n\nGo on anyway?": "SS%d（%s）をスタートしましたが、完走していません。\n\nもう一度スタートするとラリーは終了です（DNF）。ゲームやPCがクラッシュした場合は、先に主催者に相談してください。主催者はそのDNFを取り消せます。\n\nそれでも続けますか？",
  "%s: the shakedown again...": "%s：シェイクダウンをもう一度...",
  "%s: the shakedown can't be driven again: %s": "%s：シェイクダウンをもう一度走れません：%s",
  "Morning": "朝",

@@ -1071,6 +1071,11 @@ class LeaguesUI:
         if self._waiting_text():                  # (DRIVE may close the game before it saves that run's time)
             messagebox.showinfo('ACR Daily', self._waiting_text())
             return
+        k = leagues.begun(ev)                     # (its first start counted: a driver whose PC crashed on it wasn't told, #202)
+        if k is not None and not messagebox.askyesno('ACR Daily', _(
+                'You started SS%d of %s and didn\'t finish it.\n\nStarting it again ends your rally (DNF). If your game or PC crashed, '
+                'ask the organizer first: they can take that DNF back.\n\nGo on anyway?') % (leagues.ss_no(ev, k), ev['name']), default='no'):
+            return
         # a superrally not driven on yet: the rally set up in the running game from its Service Park (leagues.recover),
         # never from the start of the leg (the stages missed are counted already)
         sr = entry.get('superrally')

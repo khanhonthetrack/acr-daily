@@ -598,6 +598,7 @@
  "Snow-covered road": "Schneebedeckte Straße",
  "Shakedown again ›": "Shakedown nochmal ›",
  "SHAKEDOWN AGAIN": "SHAKEDOWN NOCHMAL",
+ "You started SS%d of %s and didn't finish it.\n\nStarting it again ends your rally (DNF). If your game or PC crashed, ask the organizer first: they can take that DNF back.\n\nGo on anyway?": "Du hast WP%d von %s gestartet und nicht beendet.\n\nEin neuer Start beendet deine Rallye (DNF). Wenn dein Spiel oder PC abgestürzt ist, frag zuerst den Veranstalter: Er kann das DNF zurücknehmen.\n\nTrotzdem weiter?",
  "%s: the shakedown again...": "%s: Shakedown nochmal...",
  "%s: the shakedown can't be driven again: %s": "%s: der Shakedown kann nicht nochmal gefahren werden: %s",
  "Morning": "Morgen",

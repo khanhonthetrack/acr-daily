@@ -847,6 +847,8 @@ export async function leaguesApi(req, env, path, url, me, sameOrigin = true, now
         carState: entry.car_state && (entry.status === 'running' || entry.status === 'dnf') ? safeJson(entry.car_state) : null,
         // (a superrally: the stage it rejoined at; or, a retirement that may, where and for how much: the app's SUPERRALLY)
         ...(entry.superrally != null ? { superrally: entry.superrally } : {}),
+        // (a stage begun and not finished: started again it is a DNF, so the app asks before DRIVE, issue #202)
+        ...(entry.status === 'running' && entry.on_stage != null ? { onStage: entry.on_stage } : {}),
         ...(superOffer(ev, entry, now) ? { superrallyOffer: superOffer(ev, entry, now) } : {}) } : null;
       if (budgeted.has(ev.season_id)) {
         o.budget = await budgetForApp(env, { id: ev.league_id, kind: ev.league_kind, teams: ev.league_teams }, ev, entry || null,

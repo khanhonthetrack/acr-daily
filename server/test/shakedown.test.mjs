@@ -113,8 +113,11 @@ test('driven again until SS1 starts, where its maker lets drivers (issue #199): 
   assert.equal((await again(w)).status, 409, 'SS1 started');
   await post(env, id, BEN, 'stage', { no: 1, timeMs: 300000, penaltyMs: 0 });
   assert.equal((await again(w)).status, 409);
-  const e = await mine(env, id, BEN);
-  assert.deepEqual([e.done, e.totalMs], [2, 300000], 'nothing of the rally touched');
+  let e = await mine(env, id, BEN);
+  assert.deepEqual([e.done, e.totalMs, e.onStage], [2, 300000, undefined], 'nothing of the rally touched');
+  await post(env, id, BEN, 'begin', { no: 2, at: NOW - 200000 });
+  e = await mine(env, id, BEN);
+  assert.equal(e.onStage, 2, 'begun and not finished: the app asks before a second start (issue #202)');
 });
 
 test('the rule is kept only with a shakedown', () => {

@@ -1888,6 +1888,23 @@ class Matches(TempDirs):
             a.league_drive(2)
         a._league_setup_and_launch.assert_called_once_with(ev, CAR)
 
+    def test_a_stage_begun_and_not_finished_asks_before_its_dnf(self):
+        """(issue #202: a PC frozen on SS2, CONTINUE, and "DNF: SS2 started again" with no word before it)"""
+        a, ev = self.a, h2h(2)
+        for s in ev['stages']:
+            s['route'] = ROUTE
+        a.league_events, a._league_setup_and_launch = [ev], mock.Mock()
+        for on, yes, asked, goes in ((1, False, 1, 0), (1, True, 1, 1), (None, True, 0, 1), (0, True, 0, 1)):
+            ev['entry'] = dict({'status': 'running', 'done': 1, 'totalMs': 1, 'car': CAR['name'], 'reason': ''}, **({} if on is None else {'onStage': on}))
+            a._league_setup_and_launch.reset_mock()
+            with mock.patch('acr_daily.saveslot.game_running', return_value=False), \
+                    mock.patch('acr_daily.leagueui.messagebox.askyesno', return_value=yes) as ask:
+                a.league_drive(2)
+            self.assertEqual((ask.call_count, a._league_setup_and_launch.call_count), (asked, goes), (on, yes))
+            if asked:
+                self.assertIn('SS2', ask.call_args.args[1])
+        self.assertIsNone(leagues.begun(dict(ev, kind='live', entry={'status': 'running', 'done': 1, 'onStage': 1})))
+
 
 class ApiCalls(unittest.TestCase):
     """Asking to join, answering, adding a driver, a private rally's code (server 0043): what the app sends; and that it

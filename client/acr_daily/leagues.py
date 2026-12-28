@@ -181,6 +181,17 @@ def can_repeat(ev):
                 and ev.get('kind') != 'live' and e.get('status') == 'running' and e.get('done') == shakedown_of(ev))
 
 
+def begun(ev):
+    """The stage (0..) my entry started and never finished, when starting it again ends the rally (server leaguesapi.js 'again': each
+    stage's first start counts; issue #202), else None. Not the shakedown (it may be started again), a cancelled stage or a live
+    rally (its turns judge that)."""
+    e = (ev or {}).get('entry') or {}
+    k = e.get('onStage')
+    if e.get('status') != 'running' or k is None or k != e.get('done') or k < shakedown_of(ev) or ev.get('kind') == 'live':
+        return None
+    return None if k >= len(ev['stages']) or ev['stages'][k].get('cancelled') else k
+
+
 def legs_text(ev, ls):
     """The legs (legs()) by their stages: 'SS1-SS5, SS6'."""
     sd = shakedown_of(ev)
