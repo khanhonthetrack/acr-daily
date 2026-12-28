@@ -1451,6 +1451,7 @@ class OfficialResult(unittest.TestCase):
         self.assertEqual((r['status'], r['totalMs']), ('finished', 293284))
         self.assertEqual((self.a.awaiting, waiting.load()), ([], []))
 
+    @mock.patch('acr_daily.app.__version__', '0.2.34')            # (a release: the tests run in the test builds too)
     def test_started_again_from_the_results_screen_does_not_count_saying_so(self):
         """12 Nov 2026: a finished first run waited 10 minutes while its driver started the stage again and again, and
         went as "the game closed before saving its official result" when the game was closed. Only the game's official
