@@ -4575,6 +4575,7 @@ export default {
  "Long service park: 90 min of repairs": "长维修区：维修 90 分钟",
  "Three days: SS1 to SS3; a short service park, SS4 and SS5; a long service park, then SS6, the power stage. Some stages come back for a 2nd pass.": "三天：SS1 至 SS3；短维修区，SS4 和 SS5；长维修区，然后是 SS6，超级赛段。部分赛段会跑第二次。",
  "The short service park gives 30 minutes of repair time, the long one 90. A 2 minute break after each stage, 5 minutes at each service park.": "短维修区有 30 分钟维修时间，长维修区 90 分钟。每个赛段后休息 2 分钟，每个维修区休息 5 分钟。",
+ "Missed your SS6 start? You can join its queue once more while the session is open.": "错过了 SS6 发车？在本场开放期间，你可以再排一次队。",
  "Retired? Come back for SS6 after the long service park, with the car repaired: the stages you missed count as 30:00 each.": "退赛了？长维修区修好车后可以回来跑 SS6：错过的赛段每个按 30:00 计。",
  "The power stage (SS6): 20 points for the fastest down to 1 for 20th, from your best SS6 of the weekend.": "超级赛段（SS6）：最快者得 20 分，第 20 名得 1 分，按你本周末最好的 SS6 成绩计。",
  "this event has no rejoin": "这一站不能重新加入",

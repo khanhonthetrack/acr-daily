@@ -670,7 +670,9 @@ def rally_part(ig, key, v, me, now):
                                                   widths)], pad=[0, 14, 0, 4])]
     if me.get('rejoin'):                                # (retired: back for the World Rally Series' power stage, the server's rejoin)
         out.insert(0, box(row(col(txt(_('BACK FOR SS%d') % me['rejoin'], 22, 'bold', WHITE),
-                                  txt(_('You retired, but the power stage is still yours: the long service park repairs the car, '
+                                  txt(_('You missed your start, but you can still drive the power stage. This puts you back in its '
+                                        'queue, once.') if me.get('missed') else
+                                      _('You retired, but the power stage is still yours: the long service park repairs the car, '
                                         'and the stages you missed count as 30:00 each.'), 16, 'medium', SOFT, wrap=True,
                                       pad=[0, 4, 0, 0]), fill=1, va='c'),
                               primary(tab_id(TAB, 'rejoin', _key_arg(key)), _('BACK FOR SS%d') % me['rejoin'] + '  ›', va='c',

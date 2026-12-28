@@ -251,6 +251,45 @@ test('a driver who retired comes back for SS6 (the power stage): the stages miss
   assert.equal((await call(liveApi, f, `/api/liverallies/wrs001a/${T}/rejoin`, BEN, now + MIN, {})).status, 409);   // (once)
 });
 
+test('a driver who finished SS5 and missed the SS6 start joins its queue once more, the car as it was; a second miss is the end', async () => {
+  const f = world();
+  const s = wrsSeries('wrs001a'), T = s.starts, L = `/api/liverallies/wrs001a/${T}`;
+  for (const who of [ANN, BEN]) await call(liveApi, f, `${L}/signup`, who, T - 10 * MIN, { car: 'Peugeot 206 WRC' });
+  const evId = await publish(f.env, s, T, T + 1000, () => 0.5);
+  const put = (who, status, done) => f.db.prepare(`INSERT INTO league_entries (event_id, steam_id, car, status, done, total_ms, started, updated)
+    VALUES (?, ?, 'Peugeot 206 WRC', ?, ?, 0, ?, ?)`).run(evId, who, status, done, T, T);
+  put(ANN, 'finished', 6);
+  put(BEN, 'running', 5);
+  for (let k = 0; k < 5; k++) f.db.prepare('INSERT INTO league_stage_times (event_id, steam_id, stage_no, time_ms, penalty_ms, created) VALUES (?, ?, ?, 300000, 0, 0)').run(evId, BEN, k);
+  f.db.prepare('UPDATE live_slots SET turn_at = slot_at, started = slot_at + 5000 WHERE event_id = ? AND stage_no = 0').run(evId);
+  const entry = () => f.db.prepare('SELECT status, done, reason, total_ms FROM league_entries WHERE event_id = ? AND steam_id = ?').get(evId, BEN);
+  // (nobody starts: their turn passes until the queue takes them out)
+  const missAll = async (from) => {
+    let at = from;
+    for (let k = 0; k < 60 && entry().status === 'running'; k++) { at += 20000; await call(liveApi, f, L, BEN, at); }
+    return at;
+  };
+  const fin = T + 30 * MIN;
+  assert.equal((await call(liveApi, f, `${L}/queue`, BEN, fin, { no: 5, finishedAt: fin })).status, 200);
+  const out = await missAll(fin + 5 * MIN);
+  assert.deepEqual([entry().status, entry().reason], ['dnf', 'did not start SS6']);
+  const v = (await call(liveApi, f, L, BEN, out)).body;
+  assert.deepEqual([v.me.rejoin, v.me.missed, v.resultsOut], [6, true, false]);
+  const list = (await call(liveApi, f, '/api/liverallies', BEN, out)).body.sessions.find((x) => x.series === 'wrs001a');
+  assert.equal(list.phase, 'running');                 // (not over: they may come back)
+  assert.equal(list.entry.rejoin, 6);
+  assert.equal((await call(liveApi, f, `${L}/rejoin`, BEN, out, {})).status, 200);
+  assert.deepEqual({ ...entry() }, { status: 'running', done: 5, reason: 'missed the start once: SS6', total_ms: 1500000 });   // (no 30:00: every stage driven)
+  assert.doesNotMatch(entry().reason, /^back for SS/);  // (the app would give them a repaired car: leagues.py REJOIN)
+  const back = (await call(liveApi, f, L, BEN, out + 1000)).body.me;
+  assert.deepEqual([back.out, back.next.no, back.rejoin], [null, 5, undefined]);
+  assert.equal(f.db.prepare('SELECT slot_at FROM live_slots WHERE event_id = ? AND steam_id = ? AND stage_no = 5').get(evId, BEN).slot_at, out + 5 * MIN);
+  const again = await missAll(out + 5 * MIN);
+  assert.deepEqual([entry().status, entry().reason], ['dnf', 'did not start SS6 again']);
+  assert.equal((await call(liveApi, f, L, BEN, again)).body.me.rejoin, undefined);
+  assert.equal((await call(liveApi, f, `${L}/rejoin`, BEN, again, {})).status, 409);
+});
+
 test('the API: the season, its itinerary only from Friday 00:00, a round\'s classification; the awards once a round is over', async () => {
   const f = world();
   const before = await call(wrsApi, f, '/api/wrs?season=1', null, Date.UTC(2027, 0, 7, 12));

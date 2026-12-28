@@ -180,7 +180,7 @@ export function wrsPage(env, season) {
     <div><b>${esc(t('The rally'))}</b><ul>
       <li>${esc(t('Three days: SS1 to SS3; a short service park, SS4 and SS5; a long service park, then SS6, the power stage. Some stages come back for a 2nd pass.'))}</li>
       <li>${esc(t('The short service park gives 30 minutes of repair time, the long one 90. A 2 minute break after each stage, 5 minutes at each service park.'))}</li>
-      <li>${esc(t('Retired? Come back for SS6 after the long service park, with the car repaired: the stages you missed count as 30:00 each.'))}</li>
+      <li>${esc(t('Retired? Come back for SS6 after the long service park, with the car repaired: the stages you missed count as 30:00 each.'))} ${esc(t('Missed your SS6 start? You can join its queue once more while the session is open.'))}</li>
       <li>${esc(t('World Rally Cars: the Peugeot 206 WRC or the Citroen Xsara WRC, one table.'))}</li>
       <li>${esc(t('Hardcore Mode on. No ABS, no traction control.'))}</li></ul></div>
     <div><b>${esc(t('The score'))}</b><ul>

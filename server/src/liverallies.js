@@ -685,8 +685,11 @@ export async function settle(env, ev, now) {
           AND stage_no = ?5 AND steam_id = ?6 AND started IS NULL AND out IS NULL AND COALESCE(turn_at, ?3) = ?3`)
           .bind(o.out, o.at, o.turnAt, ...key(o.row)));
         if (no) {
-          add.push(env.DB.prepare(`UPDATE league_entries SET status = 'dnf', reason = ?, updated = ? WHERE event_id = ? AND steam_id = ?
-            AND status = 'running'`).bind(`did not start SS${no + 1}`, now, ev.id, o.row.steam_id));
+          // ("again" for one back for this stage already: rejoin is once)
+          add.push(env.DB.prepare(`UPDATE league_entries SET status = 'dnf', updated = ?2,
+              reason = CASE WHEN reason LIKE 'back for SS%' OR reason LIKE ?5 THEN ?1 || ' again' ELSE ?1 END
+            WHERE event_id = ?3 AND steam_id = ?4 AND status = 'running'`)
+            .bind(`did not start SS${no + 1}`, now, ev.id, o.row.steam_id, MISSED_ONCE + '%'));
         }
       } else if (o.op === 'retire') {
         add.push(env.DB.prepare(`UPDATE live_slots SET out = 'retired', moved_at = COALESCE(?, moved_at), prev_at = slot_at
@@ -739,7 +742,7 @@ export async function liveStarted(env, ev, steamId, no, b, now) {
  *  the last move): when this start was made before that, still on its way to the server then, the DNF is undone and the
  *  start goes on as any other. -> true when undone. */
 export async function liveRevived(env, ev, entry, no, b, now) {
-  if (!Number.isInteger(no) || no < 1 || entry.done !== no || entry.reason !== `did not start SS${no + 1}`) return false;
+  if (!Number.isInteger(no) || no < 1 || entry.done !== no || (entry.reason || '').replace(/ again$/, '') !== `did not start SS${no + 1}`) return false;
   const slot = await env.DB.prepare('SELECT * FROM live_slots WHERE event_id = ? AND stage_no = ? AND steam_id = ?')
     .bind(ev.id, no, entry.steam_id).first();
   if (!slot || slot.out !== 'dnf' || slot.moved_at == null || startTime(b, ev, now) >= slot.moved_at + LIVE.lateMs) return false;
@@ -773,12 +776,19 @@ export async function outRun(env, s, starts, ev, steamId, no, reason, now) {
   return { status: 'dnf', reason: why };
 }
 
+/** The reason of an entry back for the rejoin stage after missing its start there (rejoin). Not "back for SS6": the app
+ *  gives those a repaired car (its leagues.py REJOIN), and this driver's goes on as it crossed the last finish line. */
+const MISSED_ONCE = 'missed the start once: ';
+/** Every stage before the rejoin stage driven, and out for missing the start of that one, the first time: the session may
+ *  still be open for an hour and more (a driver the game put back on SS5 after its finish, 27 Dec 2026, #101). */
+const missedStart = (e, at) => e.done === at && e.reason === `did not start SS${at + 1}`;
+
 /** The stage (index) my retired entry may come back for now (rejoin), or null. */
 export function rejoinOf(ev, e, now) {
   let rules = null;
   try { rules = JSON.parse(ev.rules || '{}'); } catch { rules = null; }
   const at = rules && Number.isInteger(rules.rejoin) ? rules.rejoin : null;
-  if (at == null || !e || now >= ev.closes || e.status !== 'dnf' || e.dsq || e.done >= at) return null;
+  if (at == null || !e || now >= ev.closes || e.status !== 'dnf' || e.dsq || (e.done >= at && !missedStart(e, at))) return null;
   return !(e.done > 0) && /^did not start/.test(e.reason || '') ? null : at;
 }
 
@@ -786,8 +796,8 @@ export function rejoinOf(ev, e, now) {
  *  stage, after the long service park; the user, 15 Dec 2026: "Whoever retires can still take part in the ss 6 ... and
  *  can repair the car"). Their entry runs again from that stage: each stage they did not finish before it gets a time of
  *  WRS.dnfMs (so the session's own standings count it as the series does), and they join its queue after the service
- *  park's break. Once: a driver who retires again stays out. Not for a DSQ, nor one who never started. -> {ok} or {error,
- *  status}. */
+ *  park's break. Once: a driver who retires again stays out. Not for a DSQ, nor one who never started. One who only missed the
+ *  start of that stage (missedStart) joins its queue once more, their car as it was. -> {ok} or {error, status}. */
 export async function rejoin(env, ev, steamId, now) {
   const rules = JSON.parse(ev.rules || '{}') || {};
   const at = Number.isInteger(rules.rejoin) ? rules.rejoin : null;
@@ -798,7 +808,8 @@ export async function rejoin(env, ev, steamId, now) {
   if (e.dsq || e.status === 'dsq') return { error: 'disqualified', status: 403 };
   if (e.status !== 'dnf') return { error: `this entry is ${e.status}`, status: 409 };
   if (!(e.done > 0) && /^did not start/.test(e.reason || '')) return { error: 'you never started this rally', status: 409 };
-  if (e.done >= at) return { error: `already past SS${at + 1}`, status: 409 };
+  const late = missedStart(e, at);
+  if (e.done >= at && !late) return { error: `already past SS${at + 1}`, status: 409 };
   const missed = Array.from({ length: at - e.done }, (_, k) => e.done + k);
   await env.DB.batch([
     ...missed.map((no) => env.DB.prepare(`INSERT OR IGNORE INTO league_stage_times (event_id, steam_id, stage_no, time_ms, penalty_ms, created)
@@ -806,9 +817,13 @@ export async function rejoin(env, ev, steamId, now) {
     env.DB.prepare(`UPDATE league_entries SET status = 'running', done = ?, on_stage = NULL, stage_at = NULL,
         reason = ?, total_ms = (SELECT COALESCE(SUM(time_ms + penalty_ms), 0) FROM league_stage_times WHERE event_id = ? AND steam_id = ?),
         updated = ? WHERE event_id = ? AND steam_id = ? AND status = 'dnf'`)
-      .bind(at, text(`back for SS${at + 1} after: ${e.reason || 'retired'}`, 120), ev.id, steamId, now, ev.id, steamId),
+      .bind(at, text(late ? MISSED_ONCE + `SS${at + 1}` : `back for SS${at + 1} after: ${e.reason || 'retired'}`, 120), ev.id, steamId, now, ev.id, steamId),
     env.DB.prepare(`INSERT OR IGNORE INTO live_slots (event_id, stage_no, steam_id, slot_at, created) VALUES (?, ?, ?, ?, ?)`)
       .bind(ev.id, at, steamId, now + breakBefore(timingOf(ev), at), now),
+    // (their row of that queue, when they were out of it: a place in it again)
+    env.DB.prepare(`UPDATE live_slots SET slot_at = ?, created = ?, moved = 0, moved_at = NULL, prev_at = NULL, turn_at = NULL, out = NULL
+      WHERE event_id = ? AND stage_no = ? AND steam_id = ? AND started IS NULL AND out IS NOT NULL`)
+      .bind(now + breakBefore(timingOf(ev), at), now, ev.id, at, steamId),
   ]);
   return { ok: true };
 }
@@ -970,7 +985,8 @@ async function overview(env, me, now, rand) {
                               AND le.status IN ('finished', 'dnf', 'dsq')
                               -- (a retired driver who may still come back for the rejoin stage: not done yet)
                               AND NOT (le.status = 'dnf' AND le.dsq IS NULL AND json_extract(e.rules, '$.rejoin') IS NOT NULL
-                                AND le.done < json_extract(e.rules, '$.rejoin') AND NOT (le.done = 0 AND le.reason LIKE 'did not start%')))
+                                AND (le.done < json_extract(e.rules, '$.rejoin') OR (le.done = json_extract(e.rules, '$.rejoin')
+                                  AND le.reason = 'did not start SS' || (le.done + 1))) AND NOT (le.done = 0 AND le.reason LIKE 'did not start%')))
             AND NOT EXISTS (SELECT 1 FROM live_slots ls WHERE ls.event_id = e.id AND ls.steam_id = j.value
                               AND ls.stage_no = 0 AND ls.out IS NOT NULL)) AS left_n
       FROM league_events e WHERE e.id IN (SELECT value FROM json_each(?))`).bind(JSON.stringify(evIds)).all();
@@ -988,7 +1004,7 @@ async function overview(env, me, now, rand) {
       signedUp: !!c.mine, car: c.car || null, eventId: (p && p.event_id) || null,
       entry: e ? { status: e.status, done: e.done,
         // (retired, may come back for the World Rally Series' SS6: the app keeps following the session, rejoin)
-        ...(isWrs(s) && e.status === 'dnf' && !e.dsq && e.done < WRS.rejoin && !(!(e.done > 0) && /^did not start/.test(e.reason || '')) && now < timesOf(starts, s).closes
+        ...(isWrs(s) && e.status === 'dnf' && !e.dsq && (e.done < WRS.rejoin || missedStart(e, WRS.rejoin)) && !(!(e.done > 0) && /^did not start/.test(e.reason || '')) && now < timesOf(starts, s).closes
           ? { rejoin: WRS.rejoin + 1 } : {}) } : null, ...(isSpecial(s) ? { special: true } : {}) };
   }).filter((x) => x.phase !== 'empty');
   // the special events: their own card on RANKED (and the website's), from their listing to their results; a prize
@@ -1243,7 +1259,8 @@ async function sessionView(env, s, starts, me, now, rand, code = null) {
       // (out of a stage's queue, unless a stage is still to come: back for the rejoin stage, in game 15 Dec 2026, the
       // app kept saying OUT after BACK FOR SS6 as the SS4 queue's row still said so)
       out: sid && !next ? slotOut(slots.find((x) => x.steam_id === sid && x.out && x.out !== 'retired')) : null,
-      ...(rejoinOf(ev, mineEntry, now) != null ? { rejoin: rejoinOf(ev, mineEntry, now) + 1 } : {}) },
+      ...(rejoinOf(ev, mineEntry, now) != null ? { rejoin: rejoinOf(ev, mineEntry, now) + 1,
+        ...(missedStart(mineEntry, rejoinOf(ev, mineEntry, now)) ? { missed: true } : {}) } : {}) },
     pollS: phase !== 'running' || !only.includes(sid) ? LIVE.pollS.signup : near ? LIVE.pollS.turn
       : next ? LIVE.pollS.wait : LIVE.pollS.running });
   if (phase === 'over' || resultsOut) out.pollS = LIVE.pollS.idle;

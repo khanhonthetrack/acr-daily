@@ -4575,6 +4575,7 @@ export default {
  "Long service park: 90 min of repairs": "Hosszú szervizpark: 90 perc javítás",
  "Three days: SS1 to SS3; a short service park, SS4 and SS5; a long service park, then SS6, the power stage. Some stages come back for a 2nd pass.": "Három nap: SS1–SS3; rövid szervizpark, SS4 és SS5; hosszú szervizpark, aztán SS6, a Power Stage. Néhány szakasz második körben is visszatér.",
  "The short service park gives 30 minutes of repair time, the long one 90. A 2 minute break after each stage, 5 minutes at each service park.": "A rövid szervizpark 30 perc javítási időt ad, a hosszú 90-et. Minden szakasz után 2 perc szünet, minden szervizparkban 5 perc.",
+ "Missed your SS6 start? You can join its queue once more while the session is open.": "Lemaradtál az SS6 rajtjáról? Amíg a futam nyitva van, még egyszer beállhatsz a sorába.",
  "Retired? Come back for SS6 after the long service park, with the car repaired: the stages you missed count as 30:00 each.": "Feladtad? Gyere vissza az SS6-ra a hosszú szervizpark után, megjavított autóval: a kihagyott szakaszok 30:00-nak számítanak.",
  "The power stage (SS6): 20 points for the fastest down to 1 for 20th, from your best SS6 of the weekend.": "A Power Stage (SS6): 20 pont a leggyorsabbnak, a 20. helyig 1 pontig, a hétvége legjobb SS6-od alapján.",
  "this event has no rejoin": "ennél a futamnál nincs visszatérés",
