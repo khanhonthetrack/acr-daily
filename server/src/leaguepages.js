@@ -1647,7 +1647,8 @@ function eventBuilder(box,o){var CAT=o.cat,S=o.state,limited=!!o.limited;
     add(box,q,go,pick);b.appendChild(box);b.appendChild(note);says()}
   // the shakedown on or off: a stage the rally doesn't use, at SS1's time and weather to begin with
   function sdBox(b){bTick(b,${tq('Add a shakedown')},${tq("A practice stage before SS1. It doesn't count towards the results.")},sdn(),function(on){var d=S.days[0];
-      if(on){var x=newStage([]),f=d[0];if(f){x.time=f.time;x.weather=f.weather;x.turnsTo=f.turnsTo||null;x.road=f.road||null;f.service=true}x.service=true;x.shakedown=true;d.unshift(x)}else{d.shift();fixSp(d)}S.touched=true;draw()})}
+      if(on){var x=newStage([]),f=d[0];if(f){x.time=f.time;x.weather=f.weather;x.turnsTo=f.turnsTo||null;x.road=f.road||null;f.service=true}x.service=true;x.shakedown=true;d.unshift(x)}else{d.shift();fixSp(d)}S.touched=true;draw()});
+    if(sdn())bTick(b,${tq('Drivers can repeat it')},${tq('As often as they like, until they start SS1. Only their last run is shown.')},S.rules.shakedownAgain,function(on){if(on)S.rules.shakedownAgain=true;else delete S.rules.shakedownAgain})}
   function days(b){var no=0,sd=sdn();if(o.shakedown)sdBox(b);
     S.days.forEach(function(d,di){var box=el('div','day');var hd=el('div','dayhead');add(hd,el('b',null,F(${tq('Day {0}')},di+1)));
       if(S.days.length>1){var x=el('button','btn ghost small',${tq('Remove day')});x.onclick=function(){S.days.splice(di,1);draw()};hd.appendChild(x)}

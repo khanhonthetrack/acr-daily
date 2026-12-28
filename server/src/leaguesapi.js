@@ -1847,6 +1847,23 @@ async function eventAction(env, ev, l, role, me, action, req, now, site, fetchFn
     const { done, status } = movedOn(evStages, 0);
     return json({ done, status, shakedown: true, car: car.name });
   }
+  // the shakedown driven again, before SS1 is started (rules.shakedownAgain, issue #199): the entry back before it, its last run gone.
+  // It counted for nothing, so nothing else changes. Not in a live rally: its drivers go in turn
+  if (action === 'again') {
+    if (!sd || isLiveEvent(ev, l.kind) || evRules.shakedownAgain !== true) return err('this event\'s shakedown is driven once', 409);
+    if (now >= ev.closes) return err('the event is closed', 409);
+    if (!entry) return err('not started', 409);
+    if (entry.dsq || entry.status !== 'running') return err(`this entry is ${entry.dsq ? 'disqualified' : entry.status}`, 409);
+    if (entry.done < sd) return json({ done: entry.done, status: 'running', shakedown: true });   // (sent twice, or not driven yet)
+    // (one batch, and only while SS1 isn't started: a start arriving at the same moment wins)
+    const [up] = await env.DB.batch([
+      env.DB.prepare(`UPDATE league_entries SET done = 0, on_stage = NULL, stage_at = NULL, updated = ? WHERE event_id = ? AND steam_id = ?
+        AND status = 'running' AND done = ? AND on_stage IS NULL`).bind(now, ev.id, me.steam_id, sd),
+      env.DB.prepare(`DELETE FROM league_stage_times WHERE event_id = ?1 AND steam_id = ?2 AND stage_no < ?3
+        AND EXISTS (SELECT 1 FROM league_entries WHERE event_id = ?1 AND steam_id = ?2 AND done = 0)`).bind(ev.id, me.steam_id, sd)]);
+    if (!up.meta.changes) return err('SS1 is started: the shakedown is over', 409);
+    return json({ done: 0, status: 'running', shakedown: true });
+  }
   if (!entry) return err('not started', 409);
   if (action === 'live') {                                // where the driver is on the stage, every few seconds (followed live)
     const no2 = Math.round(+b.no), state = ['live', 'finished', 'dnf'].includes(b.state) ? b.state : 'live';

@@ -173,6 +173,14 @@ def can_skip(ev):
                 and (e.get('status') or not paid_by_team))
 
 
+def can_repeat(ev):
+    """Whether SHAKEDOWN AGAIN shows on an event: its maker lets drivers repeat it (rules.shakedownAgain; server leaguesapi.js
+    'again', issue #199), mine is behind me and SS1 not started yet (the server has the last word on that)."""
+    e = (ev or {}).get('entry') or {}
+    return bool(ev and shakedown_of(ev) and (ev.get('rules') or {}).get('shakedownAgain') and ev.get('status') == 'open'
+                and ev.get('kind') != 'live' and e.get('status') == 'running' and e.get('done') == shakedown_of(ev))
+
+
 def legs_text(ev, ls):
     """The legs (legs()) by their stages: 'SS1-SS5, SS6'."""
     sd = shakedown_of(ev)
@@ -985,6 +993,8 @@ def plan(ev, b, events=()):
             if restored(b, ev, done) is not None:
                 return 'restore', done
             return 'resume', p['done']
+        if state == 'this' and done < shakedown_of(ev) and (ev.get('rules') or {}).get('shakedownAgain'):
+            return 'next-leg', 0                    # (the shakedown to drive again, its last run still in the game: set up afresh)
         if state == 'this' and (done < shakedown_of(ev) or (ev.get('rules') or {}).get('retire')):
             # (the shakedown too, whatever the rules say: it counts for nothing)
             # stages driven without the app watching: with the event's retirement rule they count as retired (the

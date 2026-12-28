@@ -407,6 +407,8 @@ export function checkEvent(b, cat, now = Date.now(), opts = {}) {
   if (list.some((s, k) => k && s && s.shakedown === true)) return { error: 'only the first stage can be the shakedown' };
   if (sd && !shakedown) return { error: 'only a rally or a championship event can have a shakedown' };
   if (sd && list.length < 2) return { error: 'add a stage after the shakedown' };
+  // the shakedown as often as a driver likes until they start SS1 (issue #199; leaguesapi.js 'again'): only its last run is kept
+  if (sd && r.shakedownAgain === true) rules.shakedownAgain = true;
   if (sd && list.some((s, k) => k && s && s.track === list[0].track)) return { error: 'the shakedown: pick a stage the rally doesn\'t use' };
   if (sd && list[1] && list[1].day !== 1) return { error: 'the shakedown is on day 1, before SS1' };
   const ss = (k) => ssName(list, k);
