@@ -20,6 +20,8 @@
 // free plan allows 50 D1 queries a cron run: a few dailies a run, each a handful of bulk statements.
 
 
+import { cached } from './cache.js';
+
 export const RATING = { start: 1500, br1: 1600 / Math.LN2, perRace: 200 };
 /** The last start of a cup whose matches are rated (the MINI CHALLENGE's): a cup starting later doesn't move ratings. */
 export const CUPS_RATED_UNTIL = Date.parse('2026-11-22T18:00:00Z');
@@ -247,6 +249,21 @@ export async function rankingPage(env, { country = null, page = 1, size = 100, b
   return { total: total.results[0].n, page, size, rows: rows.results.map((x, i) => ({ rank: (page - 1) * size + i + 1,
     steamId: x.steam_id, name: x.name, avatar: x.avatar || null, country: x.country || null, rating: Math.round(x.rating),
     races: x.races, peak: Math.round(x.peak), team: x.tag ? { id: x.team_id, tag: x.tag, color: x.tag_color, tagFmt: x.tag_fmt || null } : null })) };
+}
+
+/** The world ranking's places for many drivers at once: -> (rating) => its place, as placeSql counts it (1 + the drivers rated higher, the
+ *  banned left out), null for none. From one list of every rating, a copy kept for WORLD_MS: counted in SQL for each driver of a
+ *  list, on every look at it, it read a billion rows a day (28 Dec 2026). A race just rated shows in the places a minute later. */
+const WORLD_MS = 60000;
+export async function worldPlaces(env) {
+  const all = await cached(env, 'world-ratings', WORLD_MS, async () => (await env.DB.prepare(`SELECT r.rating FROM ratings r
+      JOIN players p ON p.steam_id = r.steam_id WHERE p.banned = 0 ORDER BY r.rating DESC`).all()).results.map((r) => r.rating));
+  return (rating) => {
+    if (rating == null) return null;
+    let lo = 0, hi = all.length;                       // (highest first: how many are above it)
+    while (lo < hi) { const mid = (lo + hi) >> 1; if (all[mid] > rating) lo = mid + 1; else hi = mid; }
+    return lo + 1;
+  };
 }
 
 /** A driver's place in the world ranking: {rating, races, peak, rank, of} or null (not rated yet). */
