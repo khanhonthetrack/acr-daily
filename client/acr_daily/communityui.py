@@ -2873,19 +2873,22 @@ class CommunityUI:
         if not url:                                     # (the catalogue not in yet: the next look, once it is)
             return False
         self._lists_tools_tried = self._lists_tools_busy = True
-        self._lists_problem = None
+        self._lists_problem = self._lists_tools_frac = None
         ui = _c().ui
+
+        def far(done, total):                           # (84 MB, slow at times: DOWNLOADS says how far, downloads.py)
+            self._lists_tools_frac = done / float(total) if total else None
 
         def go():
             err = None
             try:
-                community.registry_tools(game, {'tools': url})
+                community.registry_tools(game, {'tools': url}, progress=far)
             except community.CommunityError as e:
                 err = e
             except Exception as e:                      # (whatever it was: said, and the lists go on without them)
                 err = e
             finally:
-                self._lists_tools_busy = False
+                self._lists_tools_busy, self._lists_tools_frac = False, None
             ui(self.root, lambda: self._lists_tools_done(err))
         threading.Thread(target=go, daemon=True).start()
         return True

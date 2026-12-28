@@ -512,7 +512,6 @@ class FetchTool(Base):
 
     def test_another_file_or_none_is_refused_and_nothing_left(self):
         for data, dl, kind in ((b'PK something else entirely', self.dl(), 'checksum'),
-                               (self.DATA, self.dl(size=len(self.DATA) + 1), 'checksum'),
                                (self.DATA, self.dl(url='http://web.archive.org/x.zip'), 'checksum'),
                                (self.DATA, self.dl(sha256=None), 'checksum')):
             with mock.patch.object(se.urllib.request, 'urlopen', return_value=io.BytesIO(data)), \
@@ -524,6 +523,42 @@ class FetchTool(Base):
             se.fetch_tool(self.dl())
         self.assertEqual(e.exception.kind, 'download')
         self.assertEqual(os.listdir(os.path.join(settings.DIR, 'community')), [])        # (no zip, no .part)
+
+    class Slow(io.BytesIO):
+        """A server that sends a few bytes at a time, with a status."""
+        status, step = 200, 5
+
+        def read(self, n=-1):
+            return super().read(min(n, self.step) if n > 0 else self.step)
+
+    def test_cut_off_or_too_slow_goes_on_from_there(self):
+        """28 Dec 2026: 84 MB from the Internet Archive that never came to an end, and began again each time."""
+        part = os.path.join(settings.DIR, 'community', 'Sando-Rally-Stage-Export-Tool-0.3.7.zip.part')
+        with mock.patch.object(se.urllib.request, 'urlopen', return_value=self.Slow(self.DATA[:10])), self.assertRaises(se.ExportError) as e:
+            se.fetch_tool(self.dl())
+        self.assertEqual((e.exception.kind, os.path.getsize(part)), ('download', 10))
+        # the rest, too slow: given up after SLOW_S, what came kept
+        rest, clock = self.Slow(self.DATA[10:]), iter(range(0, 9000, 60))
+        rest.status = 206
+        with mock.patch.object(se.urllib.request, 'urlopen', return_value=rest) as got, mock.patch.object(se.time, 'monotonic', side_effect=lambda: next(clock)), \
+                self.assertRaises(se.ExportError) as e:
+            se.fetch_tool(self.dl())
+        self.assertEqual(got.call_args.args[0].get_header('Range'), 'bytes=10-')
+        self.assertIn('too slow', str(e.exception))
+        at = os.path.getsize(part)
+        self.assertGreater(at, 10)
+        rest = self.Slow(self.DATA[at:])
+        rest.status = 206
+        with mock.patch.object(se.urllib.request, 'urlopen', return_value=rest):
+            path = se.fetch_tool(self.dl())
+        with open(path, 'rb') as f:
+            self.assertEqual(f.read(), self.DATA)
+        # a server that sends all of it again
+        with open(part, 'wb') as f:
+            f.write(b'other')
+        with mock.patch.object(se.urllib.request, 'urlopen', return_value=self.Slow(self.DATA)):
+            se.fetch_tool(self.dl())
+        self.assertFalse(os.path.exists(part))
 
 
 class ChildEnvironment(unittest.TestCase):

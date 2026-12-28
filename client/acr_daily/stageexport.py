@@ -247,40 +247,74 @@ BASE_DOWNLOAD = {'name': 'Sando-Rally-Stage-Export-Tool-0.3.7.zip',
                  'sha256': '2b54bcc50e5fe308782684254d56227108120cee30171e33bfcf79f55dc446ce'}
 
 
+SLOW_S, SLOW_BYTES = 90, 1 << 20      # (less than this in that long: given up, to be gone on with later. The Internet Archive can be this slow,
+                                      # and a trickle never ran into the timeout: a driver's 84 MB "kept on installing", 28 Dec 2026)
+
+
 def fetch_tool(dl, progress=None, timeout=60):
     """Sando's tool's zip, downloaded from the catalogue's copy of it (its exporter's base.download: {url, name, size,
     sha256}) into the app's folder and checked against its size and SHA-256 -> the zip's path. progress(done, total).
+    Cut off or too slow, what came is kept and the next go goes on from there.
     Raises ExportError('download'), ExportError('checksum') (not that file), ExportError('space')."""
     url = (dl or {}).get('url') or ''
     if not url.startswith('https://') or not re.fullmatch(r'[0-9a-f]{64}', (dl or {}).get('sha256') or ''):
         raise ExportError('checksum', 'not a download of a known file: %s' % url)
     name = re.sub(r'[^\w.() -]', '_', os.path.basename(dl.get('name') or '')) or 'Sando-Rally-Stage-Export-Tool.zip'
     path = dlfolder.path('community', name)
+    part = path + '.part'
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    size, done, h = int(dl.get('size') or 0), 0, hashlib.sha256()
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers={'User-Agent': USER_AGENT}),
-                                    timeout=timeout) as r, open(path + '.part', 'wb') as out:
-            for b in iter(lambda: r.read(1 << 20), b''):
-                out.write(b)
-                h.update(b)
-                done += len(b)
-                if size and done > size:
-                    raise ExportError('checksum', "Sando's tool isn't the expected file (bigger)")
-                if progress:
-                    progress(done, size)
-    except (ExportError, OSError) as e:
+    size, h = int(dl.get('size') or 0), hashlib.sha256()
+
+    def drop():
         try:
-            os.remove(path + '.part')
+            os.remove(part)
         except OSError:
             pass
-        if isinstance(e, ExportError):
-            raise
+    try:
+        done = os.path.getsize(part)
+    except OSError:
+        done = 0
+    if not size or done >= size:                         # (nothing to go on with, or more than there should be)
+        done = 0
+    try:
+        headers = {'User-Agent': USER_AGENT}
+        if done:
+            headers['Range'] = 'bytes=%d-' % done
+        with urllib.request.urlopen(urllib.request.Request(url, headers=headers), timeout=timeout) as r:
+            if done and getattr(r, 'status', 200) != 206:                   # (the whole of it again)
+                done = 0
+            if done:
+                with open(part, 'rb') as f:
+                    for b in iter(lambda: f.read(1 << 20), b''):
+                        h.update(b)
+            since, had = time.monotonic(), done
+            with open(part, 'ab' if done else 'wb') as out:
+                for b in iter(lambda: r.read(1 << 16), b''):
+                    out.write(b)
+                    h.update(b)
+                    done += len(b)
+                    if size and done > size:
+                        raise ExportError('checksum', "Sando's tool isn't the expected file (bigger)")
+                    if progress:
+                        progress(done, size)
+                    now = time.monotonic()
+                    if now - since >= SLOW_S:
+                        if done - had < SLOW_BYTES:
+                            raise OSError('the download is too slow right now (%d%% is here)' % (100 * done // size if size else 0))
+                        since, had = now, done
+        if size and done < size:
+            raise OSError('cut off after %d of %d bytes' % (done, size))
+    except ExportError:
+        drop()
+        raise
+    except OSError as e:
+        if not done or not size or getattr(e, 'code', None) == 416:         # (416: it has no rest to give)
+            drop()
         raise ExportError('space', dlfolder.root()) if _full(e) else ExportError('download', str(e))
-    if (size and done != size) or h.hexdigest() != dl['sha256']:
-        os.remove(path + '.part')
+    if h.hexdigest() != dl['sha256']:
+        drop()
         raise ExportError('checksum', "Sando's tool isn't the expected file")
-    os.replace(path + '.part', path)
+    os.replace(part, path)
     return path
 
 

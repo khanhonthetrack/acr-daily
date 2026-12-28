@@ -67,7 +67,9 @@ class Heal(unittest.TestCase):
         p = self.p
         with mock.patch.object(communityui.community, 'registry_tools') as got:
             self.assertTrue(p._lists_fetch_tools('/games/ACR'))
-        got.assert_called_once_with('/games/ACR', {'tools': TOOLS_URL})
+        got.assert_called_once_with('/games/ACR', {'tools': TOOLS_URL}, progress=mock.ANY)
+        got.call_args.kwargs['progress'](21, 84)                       # (how far, for DOWNLOADS)
+        self.assertEqual(p._lists_tools_frac, 0.25)
         p._lists_update.assert_called_once_with(force=True)            # (the list, now with the tools)
         self.assertFalse(p._lists_tools_busy)
         with mock.patch.object(communityui.community, 'registry_tools') as got:
@@ -120,7 +122,7 @@ class Heal(unittest.TestCase):
             with mock.patch.object(communityui.stageswitch, 'state',
                                    return_value={'acrdaily': 'off', 'uzuschool': 'on'}):
                 self.assertTrue(p._lists_fetch_tools('/games/ACR'))
-            got.assert_called_once_with('/games/ACR', {'tools': TOOLS_URL})
+            got.assert_called_once_with('/games/ACR', {'tools': TOOLS_URL}, progress=mock.ANY)
 
     def test_a_build_the_list_cant_be_made_for_is_said_once(self):
         p = self.p
@@ -215,7 +217,7 @@ class Card(unittest.TestCase):
     def setUp(self):
         from acr_daily import downloads
         a = mock.Mock(_community_busy={}, _community_cancel={}, _community_pending={}, _community_man={},
-                      _lists_busy=False, _lists_tools_busy=False)
+                      _lists_busy=False, _lists_tools_busy=False, _lists_tools_frac=None)
         a._items.side_effect = lambda cat: [FRENCQ] if cat == 'tracks' else []
         a._community_status.return_value = 'installed'
         self.a, self.d = a, downloads.Downloads(a)
@@ -250,6 +252,10 @@ class Card(unittest.TestCase):
         st = d.status(self.key)
         self.assertEqual(st['state'], 'busy')
         self.assertIn('Getting the tools', st['words'])
+        a._lists_tools_frac = 0.374                                     # (84 MB: how far it is)
+        st = d.status(self.key)
+        self.assertTrue(st['words'].endswith('game… 37%'), st['words'])
+        self.assertEqual(st['frac'], 0.374)
         a._lists_tools_busy = False
         a._list_missing.return_value = None
         with mock.patch('acr_daily.communityui.action', return_value=None):

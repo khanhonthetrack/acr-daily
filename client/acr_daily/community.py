@@ -50,6 +50,7 @@ import os
 import re
 import shutil
 import subprocess
+import threading
 import time
 import unicodedata
 import urllib.error
@@ -1676,10 +1677,13 @@ def drop_orphan_registries(game):
     return gone
 
 
-def registry_tools(game, reg, say=None):
+_tools_going = threading.Lock()              # (one at a time: a second set waits for the first one's, and has it)
+
+
+def registry_tools(game, reg, say=None, progress=None):
     """retoc (Sando's tools, as the stage list's: stagelist.tools): on this PC, else his tool downloaded and unpacked
     in the app's folder (the registry's `tools`: the catalogue's copy of it, checked) -> stagelist.tools()'s dict.
-    Raises CommunityError('tools')."""
+    progress(done, total) of the download. Raises CommunityError('tools')."""
     from . import stagelist
     t = stagelist.tools(None, game)                 # (a stage download of his, or his tool unpacked in the app's folder)
     if t:
@@ -1690,15 +1694,19 @@ def registry_tools(game, reg, say=None):
     from . import stageexport
     if say:
         say(_('Getting the tools…'))
-    for attempt in range(3):                        # (the Internet Archive answers a 404 now and then: 25 Nov 2026)
-        try:
-            tool = stageexport.unpack_tool(stageexport.fetch_tool(dl))
-            break
-        except stageexport.ExportError as e:
-            if e.kind != 'download' or attempt == 2:
-                raise CommunityError('tools', str(e))
-            time.sleep(3)
-    t = stagelist.tools(tool, game)
+    with _tools_going:
+        t = stagelist.tools(None, game)             # (another set's install got them meanwhile)
+        if t:
+            return t
+        for attempt in range(3):                    # (the Internet Archive answers a 404 now and then: 25 Nov 2026)
+            try:
+                tool = stageexport.unpack_tool(stageexport.fetch_tool(dl, progress))
+                break
+            except stageexport.ExportError as e:
+                if e.kind != 'download' or attempt == 2:
+                    raise CommunityError('tools', str(e))
+                time.sleep(3)
+        t = stagelist.tools(tool, game)
     if not t:
         raise CommunityError('tools', "the tools to add it to the game's stage list aren't on this PC")
     return t

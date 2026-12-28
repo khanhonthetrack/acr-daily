@@ -177,7 +177,7 @@ class Downloads:
             if miss is not None:
                 if getattr(a, '_lists_tools_busy', False) or getattr(a, '_lists_busy', False):
                     job = setupprogress.current() if getattr(a, '_lists_busy', False) else None
-                    f = job.fraction() if job is not None else None
+                    f = job.fraction() if job is not None else getattr(a, '_lists_tools_frac', None)
                     return {'state': 'busy', 'words': _('Installed') + '  ·  ' + miss + (' %d%%' % int(f * 100) if f is not None else ''),
                             'frac': f}
                 return {'state': 'failed', 'remove': not theirs, 'button': _('TRY AGAIN'), 'listfix': True, 'dot': 'bad',
