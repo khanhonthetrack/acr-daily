@@ -162,8 +162,8 @@ test('other tools\' stages: Lousã to an app that installs it (0.1.6 on), WRC Ge
   assert.deepEqual(testIds, ['acrdaily-london', 'hattori-lousa', 'oxmod-thierache-s1', 'oxmod-chemin-erables',
     'palahi-tossa-full', 'palahi-semetin', 'neyte-rallye-du-touquet', 'seby31-crequy',
     'acrp-goworow', 'acrp-spalona', 'acrp-spalona-1983', 'acrp-goworow-gravel', 'acrp-goworow-snow', 'acrp-jaszkowa', 'acrp-czarna-gora', 'sknn-rp24-szuter',
-    'contour-el-habal', 'contour-panuco', 'contour-kuri-bush', 'contour-free-draw-hairpin', 'pf-fafe', 'vbrdjgreg-giraglia']);
-  assert.equal(testIds.length, 22);
+    'contour-el-habal', 'contour-panuco', 'contour-free-draw-hairpin', 'pf-fafe', 'vbrdjgreg-giraglia']);
+  assert.equal(testIds.length, 21);
   for (const app of ['0.1.6', '0.1.7', '0.2.0']) {
     assert.deepEqual(ids(catalog('', { app })), ['acrdaily-london', 'hattori-lousa']);
   }
@@ -423,14 +423,24 @@ test("SKNN's Olecko (version 5, 26 Dec 2026): a zip on Google Drive, found in th
   assert.doesNotMatch(it.description, /Free Practice/);
 });
 
-test("generaljudas' Contour stages (25 Dec 2026): zips from their GitHub, one in two parts, every file checked", () => {
+test("generaljudas' Contour stages: Switchback School R3 and two R2 downloads, every file checked", () => {
   const items = (app) => catalog('', { app }).categories[0].items.filter((x) => x.group === 'contour');
   assert.deepEqual(items('0.2.30'), [], 'an app that takes their lists for Sando\'s');
   const its = items('0.2.31');
-  assert.deepEqual(its.map((x) => x.id), ['contour-el-habal', 'contour-panuco', 'contour-kuri-bush', 'contour-free-draw-hairpin']);
+  assert.deepEqual(its.map((x) => x.id), ['contour-el-habal', 'contour-panuco', 'contour-free-draw-hairpin']);
   for (const it of its) {
     const z = it.package.zip;
-    assert.ok(z.url.startsWith('https://github.com/generaljudas/contour-track-painter/releases/download/christmas-rally-r2/'));
+    const practice = it.id === 'contour-free-draw-hairpin';
+    const tag = practice ? 'switchback-school-r3' : 'christmas-rally-r2';
+    assert.equal(it.package.version, practice ? 'R3' : 'R2');
+    assert.equal(z.url, 'https://github.com/generaljudas/contour-track-painter/releases/download/' + tag + '/' + z.name);
+    if (practice) {
+      assert.equal(z.name, 'Switchback-School-R3.zip');
+      assert.equal(it.name, 'Switchback School');
+      assert.equal(menuName(it.stages[0].stageId), it.name);
+      assert.equal(it.package.files.length, 12);
+      assert.ok(it.package.files.every((f) => f.from === 'Contour Switchback School/' + f.name));
+    }
     assert.match(z.sha256, /^[0-9a-f]{64}$/);
     // (GitHub takes 2 GB a file: a bigger zip comes in parts that make it up)
     assert.equal(!!z.parts, z.size > 2 ** 31, it.id);

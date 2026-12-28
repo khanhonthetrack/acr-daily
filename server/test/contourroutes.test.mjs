@@ -4,7 +4,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { fakeD1 } from './faked1.mjs';
-import { eventAppOf, eventItemOf } from '../src/leagues.js';
+import { catalog, eventAppOf, eventItemOf } from '../src/leagues.js';
 import { stageParts } from '../src/conditions.js';
 import { GEO_FITS } from '../src/geofits.js';
 
@@ -33,7 +33,8 @@ test('their routes go in once, and a driven one stays', () => {
     assert.equal(r[0].contributed_by, 'game-files');
     assert.equal(Math.round(r[0].length), length);
     const it = eventItemOf(r[0].stage_id);
-    assert.deepEqual([it.id, eventAppOf(it)], [item, app]);
+    if (item === 'contour-kuri-bush') assert.equal(it, null, 'withdrawn, keep its route only');
+    else assert.deepEqual([it.id, eventAppOf(it)], [item, app]);
     const pts = JSON.parse(r[0].points);
     const m = pts.slice(1).reduce((a, p, i) => a + Math.hypot(p[0] - pts[i][0], p[1] - pts[i][1]), 0);
     assert.ok(Math.abs(m - length) < 25, `${track}: ${m}`);
@@ -59,4 +60,33 @@ test("Olecko's version 5: events still to come go over to its new name, the ones
   assert.equal(old.stage_id, 'AcrXsLB00FullForward');
   assert.equal(eventItemOf(old.stage_id), null, 'no new event on the old one');
   assert.deepEqual(stageParts(OLD), { rally: 'Poland', stageName: 'RP24 Szuter', surface: null });
+});
+
+test('Switchback School R3 keeps the road and offers just the new name for events', () => {
+  const { db } = fakeD1();
+  db.exec(sql('0108_contour_stages.sql'));
+  const old = 'Contour Stages Free Draw Hairpin', track = 'Contour Stages Switchback School';
+  const get = (key) => db.prepare('SELECT * FROM routes WHERE track = ?').get(key);
+  const original = get(old);
+  const now = Date.now();
+  for (const start of [now - 3600000, now + 3600000]) {
+    const stages = [{ track: old }, { track: 'Wales Afon Bidno' }];
+    db.prepare("INSERT INTO league_events (league_id, name, rally, rules, stages, opens, closes, created) VALUES ('x', 'event', 'Contour Stages', '{}', ?, ?, ?, 1)")
+      .run(JSON.stringify(stages), start, start + 7200000);
+    db.prepare("INSERT INTO custom_events (owner, name, spec, starts, signup_from, open_ms, first_ms, turn_ms, gap_ms, break_ms, max_drivers, code, created, updated) VALUES ('x', 'event', ?, ?, 0, 1, 0, 1, 0, 0, 10, ?, 0, 0)")
+      .run(JSON.stringify({ stages }), start, String(start));
+  }
+  db.exec(sql('0118_switchback_school.sql'));
+  assert.deepEqual({ ...get(track) }, { ...original, track });
+  assert.deepEqual({ ...get(old) }, { ...original, stage_id: null, contributed_by: null });
+  db.prepare('UPDATE routes SET contributed_by = ? WHERE track = ?').run('76561198000000001', track);
+  db.exec(sql('0118_switchback_school.sql'));
+  assert.equal(get(track).contributed_by, '76561198000000001');
+  const expected = [old, track].map((key) => [{ track: key }, { track: 'Wales Afon Bidno' }]);
+  assert.deepEqual(db.prepare('SELECT stages FROM league_events ORDER BY opens').all().map((r) => JSON.parse(r.stages)), expected);
+  assert.deepEqual(db.prepare('SELECT spec FROM custom_events ORDER BY starts').all().map((r) => JSON.parse(r.spec).stages), expected);
+  const routes = db.prepare('SELECT * FROM routes').all();
+  const stages = catalog(routes).rallies.find((r) => r.name === 'Contour Stages').stages;
+  assert.deepEqual(stages.map((s) => s.name).sort(), ['El Habal – La Noria', 'Pánuco – Copala', 'Switchback School']);
+  assert.equal(stages.find((s) => s.track === track).stageId, original.stage_id);
 });

@@ -994,17 +994,13 @@ const PALAHI_SEMETIN = {
   get package() { return (Date.now() < SEMETIN_FROM ? SEMETIN_R3 : SEMETIN_R4).package; },
 };
 
-// generaljudas' Contour Community Stages (25 Dec 2026, the user: "integrate 4 stages from here, do the usual job"): four gravel
-// stages for their Christmas Rally, each a .zip on the GitHub releases of their track editor, from their own address and
-// checked by SHA-256. Each brings a stage list naming only itself, all four under one place, "Contour Stages": the app's one
-// list puts them together (client stagelist.OPEN 'contour', UNION) and gives the place its Rally Weekend. Kuri Bush is over
-// GitHub's 2 GB a file: two parts, which the app joins (zip.parts, next to zip.url). Another build of a stage may have
-// the same name in the game (their page): the SHA-256 tells them apart, so a new release needs its own here.
+// Contour gravel stages by generaljudas. Each ZIP has its own menu under Contour Stages.
+// Keep withdrawn stages known for previous runs, but out of Downloads and new events.
 const CONTOUR_APP = '0.2.31';                  // (the first app that knows the set: stageswitch.GROUPS, stagelist.OPEN)
 const CONTOUR_PAGE = 'https://generaljudas.github.io/contour-track-painter/';
-const CONTOUR_RELEASE = 'https://github.com/generaljudas/contour-track-painter/releases/download/christmas-rally-r2/';
+const CONTOUR_RELEASE = 'https://github.com/generaljudas/contour-track-painter/releases/download/';
 const CONTOUR_PAK = '75e7144577253917f6da7312ef5e585b12fb728226a22b0938323751a6b555cd';
-const contour = (it, menu, credits, zip, folder, containers) => ({
+const contour = (it, menu, credits, zip, folder, containers, version = 'R2', tag = 'christmas-rally-r2') => ({
   kind: 'track',
   minApp: CONTOUR_APP,
   eventsApp: CONTOUR_APP,
@@ -1023,8 +1019,8 @@ const contour = (it, menu, credits, zip, folder, containers) => ({
   support: { name: 'Contour', url: CONTOUR_PAGE },
   page: CONTOUR_PAGE,
   package: {
-    version: 'R2', acrBuild: '26756580',
-    zip: { ...zip, url: CONTOUR_RELEASE + zip.name, page: CONTOUR_PAGE },
+    version, acrBuild: '26756580',
+    zip: { ...zip, url: CONTOUR_RELEASE + tag + '/' + zip.name, page: CONTOUR_PAGE },
     files: containers.flatMap(([stem, ucas, ucasSha, utoc, utocSha]) => [['pak', 347, CONTOUR_PAK], ['ucas', ucas, ucasSha], ['utoc', utoc, utocSha]]
       .map(([x, size, sha256]) => ({ name: `${stem}.${x}`, from: `${folder}/${stem}.${x}`, size, sha256 }))),
     // (Sando's tools, unless on the PC already: the app makes its one stage list with them)
@@ -1065,6 +1061,7 @@ const CONTOUR_ITEMS = [
   ]),
   contour({
     id: 'contour-kuri-bush', level: 'ContourLidar7d9337491888',
+    off: true,  // Withdrawn at the author's request.
     name: 'Kuri Bush – Desert',
     subtitle: 'generaljudas · 15.1 km · gravel · desert',
     description: "Otago's Kuri Bush Road in New Zealand, turned into a desert: the longest of the Contour stages. In the game it is under Contour Stages, as Kuri Bush - Desert R1. 2.7 GB to download, 5 GB in the game.",
@@ -1084,20 +1081,20 @@ const CONTOUR_ITEMS = [
   ]),
   contour({
     id: 'contour-free-draw-hairpin', level: 'ContourLidarebbcea16b100',
-    name: 'Free Draw Hairpin Test',
-    subtitle: 'generaljudas · 1.3 km · gravel · desert · test stage',
-    description: 'A short test stage drawn by hand: linked bends 156 m down the hill, with one tight, banked hairpin. In the game it is under Contour Stages. 0.4 GB to download, 0.9 GB in the game.',
-  }, 'Free Draw Hairpin Test', '', { name: 'Free-Draw-Hairpin-R2.zip', size: 417236929,
-    sha256: 'd24e5aa10b4397fc379cb2e31dd02dafdc1dd3d25accc12ff8e17b6d8d6d834a' }, 'Contour Free Draw Hairpin', [
+    name: 'Switchback School',
+    subtitle: 'generaljudas · 1.3 km · gravel · desert · practice stage',
+    description: 'Practise braking downhill through linked bends, then carry speed out of a banked 24 m hairpin. Find Switchback School under Contour Stages. 0.42 GB to download, 0.88 GB in the game.',
+  }, 'Switchback School', '', { name: 'Switchback-School-R3.zip', size: 422266866,
+    sha256: '037505bb345e3ab51668f7275ae96272bff293c411ebd160c0be1e9278486579' }, 'Contour Switchback School', [
     ['pakchunk99-ContourLidarWorldebbcea16b100cfcf57e4_9_P', 279270096, 'a5195f258a9c62c47d35e038144b27f350e5a3a038f6514cd19bc81e1e2462fb',
       68672, '328ccd31dd8a18319fffea551e3505c909a0f95a6056bd6341be59519bdc0b76'],
     ['pakchunk99-ContourPaintLidarebbcea16b100_97_P', 536501088, 'b2107f48e746a8e884076fc16b16de208afed97510529f5f50944e4d6c5dd533',
       382210, 'dbe97bf9539442f61de07f11cbdc43d643dba2a9713519b1286d0b267a500080'],
-    ['pakchunk99-ContourEventCardebbcea16b100_1_P', 66355840, '818b58eb7261f8915e7009a9d22603527cddd8d13fe339e7cc3bd25ab9c295b4',
+    ['pakchunk99-ContourEventCardebbcea16b100_1_P', 66355840, '6dd75668476c40a5effdb9acdd4a0bb3564e8834072cc0589085cff7c84e5b48',
       12610, '60f4703bc6816441eb73c9bd3e54fd2dc566d4bf59b0f14e2eee93fe887b3868'],
-    ['pakchunk99-ContourMenuLidarebbcea16b100_1_P', 70208, '2e27dcd37832d6ed0697f3e01c25cecd94b77b2140094f886edd0c19fa93a01a',
-      1080, '215d33abe2026fb3e0bff5367bf584d74a43d6e4c5762b974656c0396403f5cd'],
-  ]),
+    ['pakchunk99-ContourMenuLidarebbcea16b100_1_P', 70192, '4c8d18964031ecdbd9ac2921f58c0bf2d813fa09385a55485d6dcb0ac6ce98d5',
+      1080, '547f4bc5ad4c84d3febe1ea8feec9ac192995040bf11d3d0257caab5ce6914e7'],
+  ], 'R3', 'switchback-school-r3'),
 ];
 
 // PF track creator's Fafe (25 Dec 2026, the user: "also integrate this"), free as a Christmas present: an installer kit of the

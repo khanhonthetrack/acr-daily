@@ -45,7 +45,7 @@ MAKER_SHOTS = {'balti-fafe': ('Balti Racing', 'https://www.patreon.com/cw/BaltiR
                'vbrdjgreg-giraglia': ('vbrdjgreg', 'https://www.overtake.gg/threads/giraglia-2006-macinaggio-centuri-corsica.303728/'),
                'x7r1-puma-rally1': ('X7R1', 'https://www.patreon.com/X7R1/posts/ford-puma-rally1-179073256')}
 PARTS += tuple(MAKER_SHOTS)
-STAGE_PICTURES = ('acrp-goworow-gravel', 'contour-kuri-bush', 'contour-free-draw-hairpin', 'pf-fafe', 'vbrdjgreg-giraglia')   # (the stage file's own)
+STAGE_PICTURES = ('acrp-goworow-gravel', 'contour-kuri-bush', 'pf-fafe', 'vbrdjgreg-giraglia')   # (the stage file's own)
 PARTS += ('danielgonzalez-focus-wrc06',)   # (the real car, from Commons: Daniel González's Ford Focus RS WRC 06, 27 Dec 2026)
 PARTS += ('jjsimlab-evo8',)             # (JJ SimLab's car, shot in the game, 17 Dec 2026)
 PARTS += ('school-uzu',)                # (the school's own menu backdrop, from uzu's package: PRACTICE > SCHOOL, 17 Dec 2026)
@@ -134,6 +134,7 @@ class Photos(unittest.TestCase):
         self.assertEqual(photos.for_stage('AcrMgGiragliaSS1FullForward'), 'vbrdjgreg-giraglia')
         self.assertEqual(photos.for_stage('AcrXsPtLousaFullForward'), 'portugal')
         self.assertEqual(photos.for_stage('ContourLidar50fc9107d53dFullForward'), 'contour-panuco')
+        self.assertEqual(photos.for_stage('ContourLidarebbcea16b100FullForward'), 'contour-free-draw-hairpin')
         self.assertEqual(photos.for_stage('AcrXsLf27xd53532deFullForward'), 'acrp-goworow-gravel')
         self.assertEqual(photos.for_stage('AcrXsSx31x31acf99cFullForward'), 'acrp-goworow-snow')
         self.assertEqual(photos.for_stage({'stageId': 'RSOuninpohjaFadeCut1Forward', 'rally': 'Finland'}), 'balti-ouninpohja')
