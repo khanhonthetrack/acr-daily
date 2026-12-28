@@ -99,7 +99,9 @@ another file for open stages, or an open car, without its sender's runs.
 
 INSTALL (`client/acr_daily/drivermods.py`) gets the file from the site when it's hosted here, or from the link when it leads to the file itself (a GitHub release, a
 Google Drive or Dropbox file, an address ending in `.zip`, `.7z`, `.rar` or `.tcacr`). Otherwise it opens the author's page in
-the browser and picks the file up from the Downloads folder.
+the browser and picks the file up from the Downloads folder. *Putting it into the game* counts its percent while the archive is
+unpacked (minutes for 3 GB on a slow disk; not for a `.7z` or `.rar` that only Windows' own tar can open). CANCEL stops it, and an
+older version of the mod stays in the game until all of the new one is there.
 
 **Only the very file the admin approved goes in**, byte for byte. If the author has put another one at the link, nothing is
 installed, the player is told why, and (signed in) the app reports it as *changed*.

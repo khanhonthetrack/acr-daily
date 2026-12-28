@@ -77,6 +77,61 @@ class InAndOut(Mod):
         self.assertEqual(os.listdir(self.mods), [])
         self.assertFalse(os.path.exists(os.path.join(self.game, 'acr', 'Content', dm.WORK)))
 
+    def test_how_far_the_unpacking_is(self):
+        """Its own percents, not 0 % until the end (28 Dec 2026: 3 GB, taken for stuck)."""
+        with mock.patch.object(cm, 'CHUNK', 16):
+            one, said = self.zip('hill.zip', 'HillClimb_P', 'HillTables_P'), []
+            cm.install(self.game, cm.manifest(item(7, one)), one, progress=lambda s, f: said.append((s, round(f, 3))))
+        self.assertEqual({s for s, _f in said}, {'install'})
+        far = [f for _s, f in said]
+        self.assertEqual((far, far[0], far[-2], far[-1]), (sorted(far), 0.0, dm.UNPACKED, 1.0))
+        self.assertGreater(len(set(far)), 4)
+
+    def test_cancelled_while_it_is_unpacked(self):
+        """CANCEL stops it, the version in the game stays; INSTALL pressed again waits for that one to stop, then goes in."""
+        one = self.zip('hill.zip', 'HillClimb_P')
+        self.install(item(7, one), one)
+        two = self.zip('hill2.zip', 'HillClimb_P', 'HillTables_P')
+        new, was = item(7, two, version='1.1'), self.mine()
+        stop, at, go, out = threading.Event(), threading.Event(), threading.Event(), []
+
+        def far(_s, f):
+            if f and not at.is_set():
+                at.set()
+                go.wait(10)
+
+        def first():
+            try:
+                cm.install(self.game, cm.manifest(new), two, progress=far, cancel=stop.is_set)
+            except cm.CommunityError as e:
+                out.append((e.kind, e.detail))
+        a = threading.Thread(target=first)
+        a.start()
+        self.assertTrue(at.wait(10))
+        stop.set()
+        b = threading.Thread(target=lambda: (self.install(new, two), out.append('in')))
+        b.start()
+        time.sleep(0.2)
+        self.assertEqual((out, self.mine(), self.status(new)), ([], was, 'update'))
+        go.set()
+        a.join(10)
+        b.join(10)
+        self.assertEqual(out, [('download', 'cancelled'), 'in'])
+        self.assertEqual(self.status(new), 'installed')
+        self.assertFalse(os.path.exists(os.path.join(self.game, 'acr', 'Content', dm.WORK)))
+
+    def test_an_unpacker_run(self):
+        """7-Zip's percents on their way, its words without them, and stopped."""
+        far, py = [], sys.executable
+        code, said = addmod._run([py, '-c', 'import sys,time\nsys.stdout.write("  0M Scan C:/x/   \\b\\b\\b")\nfor n in (3, 47, 98):\n sys.stdout.write("\\r%3d%% - a.ucas" % n); sys.stdout.flush(); time.sleep(0.7)\n'
+                                  'print("\\nERROR: it broke"); sys.exit(2)'], far.append, lambda: False)
+        self.assertEqual((code, said), (2, 'ERROR: it broke'))
+        self.assertTrue(set(far) <= {0.03, 0.47, 0.98} and 0.47 in far, far)
+        t = time.monotonic()
+        with self.assertRaises(addmod.Stopped):
+            addmod._run([py, '-c', 'import time; time.sleep(60)'], far.append, lambda: True)
+        self.assertLess(time.monotonic() - t, 20)
+
     def test_what_is_refused_leaves_the_game_as_it_was(self):
         self.mod('Other_P')
         one = self.zip('hill.zip', 'HillClimb_P')

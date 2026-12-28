@@ -24,6 +24,7 @@ the one stage list (stagelist.is_open), which is what makes them drivable in lea
 import os
 import re
 import shutil
+import threading
 import time
 
 from . import addmod, carlist, community, gear, stageswitch, tcstage
@@ -190,10 +191,20 @@ def in_the_way(game, man):
     return None
 
 
-def install(game, man, path, say=None, tell=None):
+_one = threading.Lock()                  # (one at a time: they share the work folder)
+UNPACKED = 0.95                          # (how far along it is once unpacked: the rest is a moment)
+
+
+def install(game, man, path, say=None, tell=None, cancel=None):
     """The mod's download put into the game, an older version of it out. The game is closed and the file is the approved one
-    (community.install, community.download). -> the files put in. Raises CommunityError."""
-    say, tell = say or (lambda _w: None), tell or (lambda _s, _f: None)
+    (community.install, community.download). cancel() -> True stops it while it is being unpacked: nothing is in the game yet.
+    -> the files put in. Raises CommunityError."""
+    say, tell, cancel = say or (lambda _w: None), tell or (lambda _s, _f: None), cancel or (lambda: False)
+    with _one:                                           # (INSTALL again right after CANCEL: once that one has stopped)
+        return _install(game, man, path, say, tell, cancel)
+
+
+def _install(game, man, path, say, tell, cancel):
     work = os.path.join(game, 'acr', 'Content', WORK)
     shutil.rmtree(work, ignore_errors=True)
     try:
@@ -203,7 +214,7 @@ def install(game, man, path, say=None, tell=None):
         else:
             say(_('Unpacking…'))
             tell('install', 0.0)
-            addmod._unpack(path, work)
+            addmod._unpack(path, work, lambda f: tell('install', UNPACKED * f), cancel)
             sets, stages = addmod._collect(work), addmod._stages(work)
         if stages and (sets or len(stages) > 1):
             raise addmod.AddError(_('It holds a stage to build and other mods: its author needs to share them one by one.'))
@@ -213,6 +224,8 @@ def install(game, man, path, say=None, tell=None):
             out = _put(game, man, sets, say, tell)
         else:
             raise addmod.AddError(_('No mod for the game in it: it holds no .pak, .ucas or .utoc files, and no .tcacr stage.'))
+    except addmod.Stopped:
+        raise community.CommunityError('download', 'cancelled')
     except addmod.AddError as e:
         raise community.CommunityError(e.kind or 'files', str(e))
     except tcstage.StageError as e:

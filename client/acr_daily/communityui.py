@@ -1149,11 +1149,11 @@ class CommunityUI:
                 if community.game_running() and not quiet:
                     ui(self.root, self._community_downloaded, it, man, path, force, quiet)
                     return
-                community.install(game, man, path, force=force, progress=step)
+                community.install(game, man, path, force=force, progress=step, cancel=cancel_ev.is_set)
                 ui(self.root, self._community_done, it, None)
             except community.CommunityError as e:
                 if e.kind == 'download' and e.detail == 'cancelled':
-                    ui(self.root, self._community_cancelled, it)
+                    ui(self.root, self._community_cancelled, it, cancel_ev)
                 else:
                     ui(self.root, self._community_done, it, e)
             except Exception as e:                     # (anything else: said, nothing half done is left as ours)
@@ -1171,7 +1171,9 @@ class CommunityUI:
             self._community_pending.pop(item_id, None)
         self._community_say(item_id, None)
 
-    def _community_cancelled(self, it):
+    def _community_cancelled(self, it, ev=None):
+        if ev is not None and self._community_cancelling(it['id']) not in (None, ev):
+            return                                       # (begun again meanwhile: that one's words and its CANCEL stay)
         (self._community_cancel or {}).pop(it['id'], None)
         self._community_say(it['id'], None)
 

@@ -9,6 +9,7 @@ import os
 import re
 import shutil
 import subprocess
+import threading
 import time
 import zipfile
 
@@ -74,9 +75,15 @@ def _another(stems, mans, names):
     return best and best[1]
 
 
-def _unpack(archive, dest):
+class Stopped(Exception):
+    """CANCEL, while it was being unpacked."""
+
+
+def _unpack(archive, dest, tell=None, stop=None):
     """The .pak / .ucas / .utoc files of an archive into dest. A .zip with Python's own, .7z and .rar with the app's 7-Zip or
-    Windows' tar, whole (neither writes outside dest)."""
+    Windows' tar, whole (neither writes outside dest). tell(0..1): how far it is (not known with Windows' tar): 3 GB take minutes
+    on a slow disk, and a bar at 0 % all that time was taken for stuck (Discord, 28 Dec 2026). stop() -> True: Stopped."""
+    tell, stop = tell or (lambda _f: None), stop or (lambda: False)
     kind = liveries.archive_kind(archive)
     if kind is None:
         raise AddError(_("%s isn't a mod ACR Daily can read: drop a .zip, .7z or .rar, a .tcacr stage, or its .pak, .ucas and .utoc files.")
@@ -91,33 +98,75 @@ def _unpack(archive, dest):
                 need = sum(i.file_size for i in infos)
                 if need * 2 > free:
                     raise AddError(_('Not enough space on the drive of the game: it needs %s.') % community.size_text(need * 2))
+                done = 0
                 for i in infos:
                     dst = os.path.join(dest, *community._path_parts(i.filename))
                     os.makedirs(os.path.dirname(dst), exist_ok=True)
                     with z.open(i) as src, open(dst, 'wb') as out:
-                        shutil.copyfileobj(src, out, community.CHUNK)
+                        for b in iter(lambda: src.read(community.CHUNK), b''):
+                            if stop():
+                                raise Stopped
+                            out.write(b)
+                            done += len(b)
+                            tell(min(1.0, done / need))
         except (zipfile.BadZipFile, RuntimeError, NotImplementedError, OSError, community.CommunityError) as e:
             raise AddError(_("Couldn't unpack %s: %s") % (os.path.basename(archive), e))
         return
     if (modhealth._size(archive) or 0) * 3 > free:
         raise AddError(_('Not enough space on the drive of the game: it needs %s.') % community.size_text((modhealth._size(archive) or 0) * 3))
     seven, tar, said = liveries.seven_zip(), liveries.tar_exe(), ''
-    for cmd in ([seven, 'x', '-y', '-bd', '-bso0', '-bsp0', '-p-', '-o' + dest, archive] if seven else None,
+    for cmd in ([seven, 'x', '-y', '-bso0', '-bsp1', '-p-', '-o' + dest, archive] if seven else None,
                 [tar, '-xf', archive, '-C', dest] if tar else None):
         if not cmd:
             continue
         try:
-            r = subprocess.run(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=3600,
-                               creationflags=0x08000000 if os.name == 'nt' else 0)
-            if r.returncode == 0:
+            code, words = _run(cmd, tell, stop)
+            if code == 0:
                 return
-            said = said or r.stdout.decode('utf-8', 'replace').strip()[-160:]
+            said = said or words
         except (OSError, subprocess.SubprocessError) as e:
             said = said or str(e)
         for n in os.listdir(dest):                       # (what it left: the next one starts from nothing)
             p = os.path.join(dest, n)
             shutil.rmtree(p, True) if os.path.isdir(p) else community._rm(p)
     raise AddError(_("Couldn't unpack %s: %s") % (os.path.basename(archive), said or '?'))
+
+
+PERCENT = re.compile(rb'(\d{1,3})%')
+
+
+def _run(cmd, tell, stop, limit=3600):
+    """An unpacker run to its end: (its exit code, the last of what it said). 7-Zip's percent (-bsp1) goes to tell; stop() ends it."""
+    p = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         creationflags=0x08000000 if os.name == 'nt' else 0)
+    said = [b'']
+
+    def read():
+        for b in iter(lambda: p.stdout.read1(4096), b''):
+            said[0] = (said[0] + b)[-4000:]
+    t, until = threading.Thread(target=read, daemon=True), time.monotonic() + limit
+    t.start()
+    try:
+        while True:
+            try:
+                p.wait(0.3)
+                break
+            except subprocess.TimeoutExpired:
+                if stop():
+                    raise Stopped
+                if time.monotonic() > until:
+                    raise
+                far = PERCENT.findall(said[0])
+                if far:
+                    tell(min(1.0, int(far[-1]) / 100.0))
+    finally:
+        if p.poll() is None:
+            p.kill()
+            p.wait()
+        t.join(5)
+        p.stdout.close()
+    # (its percents are written over each other: only the words)
+    return p.returncode, re.sub(r'\s*\d+(?:%|M Scan)[^\r\n\b]*|[\b]+', ' ', said[0].decode('utf-8', 'replace')).strip()[-160:]
 
 
 def _collect(folder):
