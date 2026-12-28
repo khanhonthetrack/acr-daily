@@ -156,8 +156,8 @@ test('sent, driven, published, in the app, rated and written about, reported; th
   assert.equal((await call('/api/mods', { me: 1, body: { ...TRACK, rights: false } })).status, 422, 'the box');
   assert.equal((await call('/api/mods', { me: 1, body: { ...TRACK, shot: '' } })).status, 400);
   const r = await call('/api/mods', { me: 1, body: TRACK }), id = r.data.id;
-  assert.deepEqual([r.status, r.data.status], [200, 'testing'], JSON.stringify(r.data));
-  assert.deepEqual((await call('/api/admin/mods', { admin: true })).data.mods, [], 'not the admin\'s turn before it is driven');
+  assert.deepEqual([r.status, r.data.status], [200, 'pending'], JSON.stringify(r.data));
+  assert.equal((await call('/api/admin/mods', { admin: true })).data.mods.length, 1, 'a stage: the admin\'s turn at once');
   assert.equal((await driveAll(call, id, TRACK)).ready, true);
 
   // waiting: nobody else sees it, neither here nor in the app
@@ -257,7 +257,7 @@ test('a new version waits while the one that is up stays; turned down or publish
   assert.equal((await call('/api/mods', { me: 2, body: { ...TRACK, title: 'Hill 9', file: { ...FILE, sha256: SHA('n9') }, stages: [{ stageId: 'Other9FullForward', name: 'Hill' }] } })).status, 429);
 });
 
-test('every stage is driven by its sender before anyone else sees it: 24 stages, 24 clean runs', async () => {
+test('its sender can drive every stage before it is up: 24 stages, 24 clean runs; a new file of theirs has to be', async () => {
   const { db, call } = setup();
   const file = { ...FILE, sha256: SHA('24') }, stages = Array.from({ length: 24 }, (_, i) => ({ stageId: `Ladder${String.fromCharCode(65 + i)}Forward`, name: `Ladder ${i + 1}` }));
   const b = { ...TRACK, title: 'Ladder', file, stages }, id = (await call('/api/mods', { me: 1, body: b })).data.id;
@@ -279,11 +279,9 @@ test('every stage is driven by its sender before anyone else sees it: 24 stages,
   assert.match((await go(0, { track: 'Hill · 1' })).data.error, /events can't list a stage called that/);
   assert.equal((await call('/api/routes/contribute', { me: 2, body: run({ stageId: stages[0].stageId }) })).status, 422, 'nor as any stage\'s route');
 
-  for (let i = 0; i < 23; i++) assert.deepEqual([(await go(i)).data.done, (await up(call, id)).status], [i + 1, 409]);
+  for (let i = 0; i < 23; i++) { const x = (await go(i)).data; assert.deepEqual([x.done, x.ready], [i + 1, false]); }
   let mine = (await call('/api/mods/mine', { me: 1 })).data.mods[0];
-  assert.deepEqual([mine.status, mine.drive], ['testing', { total: 24, done: 23, left: ['Ladder 24'], ready: false }]);
-  assert.deepEqual((await call('/api/admin/mods', { admin: true })).data.mods, []);
-  assert.match((await up(call, id)).data.error, /still has to drive 1 of 24 \(Ladder 24\)/);
+  assert.deepEqual([mine.status, mine.drive], ['pending', { total: 24, done: 23, left: ['Ladder 24'], ready: true }]);
   assert.equal((await go(3)).data.done, 23, 'a stage driven twice is one stage');
 
   // the save still had another stage in it (its road, its name): that one is to be driven again. Two stages the game calls the same: said
@@ -313,7 +311,9 @@ test('every stage is driven by its sender before anyone else sees it: 24 stages,
   assert.equal((await call(`/api/mods/${id}`, { me: 1, body: v2 })).data.drive.done, 0);
   const two = (i, o = {}) => go(i, { sha256: v2.file.sha256, stageId: i === 6 ? 'LadderGFullForward' : stages[i].stageId, points: road(i).slice(0, 300), clockMs: 200000, ...o });
   assert.match((await two(0, { track: 'GB Ladder One' })).data.error, /online rallies know that stage as GB Ladder 1/);
-  for (let i = 0; i < 24; i++) assert.equal((await two(i)).status, 200);
+  for (let i = 0; i < 23; i++) assert.equal((await two(i)).status, 200);
+  assert.match((await up(call, id)).data.error, /still has to drive 1 of 24 \(Ladder 24\)/, 'open stages: the new file may have another road');
+  assert.equal((await two(23)).data.ready, true);
   const len = () => Math.round(db.prepare('SELECT length FROM routes WHERE track = ?').get('GB Ladder 1').length / 100);
   const before = len();
   assert.equal((await up(call, id)).data.status, 'published');
@@ -325,7 +325,11 @@ test('every stage is driven by its sender before anyone else sees it: 24 stages,
 
 test('what is left to drive', () => {
   const v = checkMod(TRACK).value, one = { sha256: v.sha256, stage: ID.toLowerCase() };
-  assert.deepEqual(toDrive(v, [one]), { total: 2, done: 1, left: ['Hill Road Reverse'], ready: false });
+  assert.deepEqual(toDrive(v, [one]), { total: 2, done: 1, left: ['Hill Road Reverse'], ready: true }, 'a stage: up to them');
+  const open = (sha256, ...ids) => Object.assign([one], { open: { sha256, stages: new Set(ids.map((x) => x.toLowerCase())) } });
+  assert.equal(toDrive(v, open('old', ID2)).ready, false, 'another file for a stage that is open');
+  assert.equal(toDrive(v, open('old', ID)).ready, true, 'that one is driven; the other is not open yet');
+  assert.equal(toDrive(v, open(v.sha256, ID, ID2)).ready, true, 'the same file, other words');
   assert.equal(toDrive(v, [{ ...one, sha256: 'x' }]).done, 0);
   assert.deepEqual(toDrive(checkMod(CAR).value, []), { total: 1, done: 0, left: [CAR.title], ready: false });
   assert.equal(stageLike(v.stages, 'HillRoadForward').name, 'Hill Road');
@@ -369,6 +373,35 @@ test('up, its stages are in online events at once; DRIVE asks for the mod', asyn
   assert.deepEqual(await rallyPool(env, 'Scotland'), []);
   assert.deepEqual([menuName(ID), db.prepare('SELECT link, description, status FROM mods WHERE id = ?').get(id)].map((x) => (typeof x === 'object' ? { ...x } : x)),
     ['Hill Road', { link: null, description: null, status: 'removed' }]);
+});
+
+test('up without a run: in DOWNLOADS, in no event; the first clean run of anybody opens a stage, everywhere', async () => {
+  const { db, call } = setup();
+  // (its card spells the first one without its direction)
+  const b = { ...TRACK, stages: [{ stageId: 'AcrbHillRoad', name: 'Hill Road' }, { stageId: ID2, name: 'Hill Road Reverse' }] };
+  const id = (await call('/api/mods', { me: 1, body: b })).data.id, places = async () => (await call('/api/catalog', { me: 2 })).data.rallies.filter((r) => r.name === 'Scotland').flatMap((r) => r.stages.map((s) => s.track));
+  const go = (me, o) => call('/api/routes/contribute', { me, body: run(o) });
+  assert.equal((await go(3, { stageId: 'AcrbHillRoadFullForward' })).status, 422, 'not before it is up');
+  assert.equal((await up(call, id)).data.status, 'published');
+  assert.deepEqual([(await inApp(call)).length, (await call('/api/mods')).data.mods[0].rally, await places()], [1, false, []]);
+  assert.equal(db.prepare('SELECT COUNT(*) AS n FROM routes').get().n, 0);
+
+  db.prepare("INSERT INTO routes (track, points, length, updated, stage_id, contributed_by) VALUES ('Taken Name', ?, 6000, 0, 'WelesS4HafrenSouthFullForward', 'x')").run(JSON.stringify(road(9)));
+  assert.match((await go(3, { stageId: 'AcrbHillRoadFullForward', track: 'Taken Name' })).data.error, /another stage is called Taken Name/);
+  const first = await go(3, { stageId: 'AcrbHillRoadFullForward' });
+  assert.deepEqual([first.status, first.data.added, first.data.pool], [200, true, 'mods'], JSON.stringify(first.data));
+  assert.deepEqual({ ...db.prepare("SELECT stage_id, contributed_by FROM routes WHERE track = 'Hill Road: Full'").get() }, { stage_id: 'AcrbHillRoadFullForward', contributed_by: sid(3) });
+  assert.deepEqual(await places(), ['Hill Road: Full'], 'that stage, not the other');
+  const [m] = (await call('/api/mods')).data.mods;
+  assert.deepEqual([m.rally, m.stages[0].stageId, m.stages[0].track, m.stages[0].line.length > 2, m.stages[1].track], [true, 'AcrbHillRoadFullForward', 'Hill Road: Full', true, undefined]);
+  assert.equal(db.prepare("SELECT COUNT(*) AS n FROM pool WHERE track LIKE 'Hill Road%'").get().n, 0, 'never in the dailies');
+  assert.equal((await go(2, { stageId: 'AcrbHillRoadFullForward' })).data.added, false, 'the first one is its route');
+  assert.equal((await go(2, { stageId: ID2, track: 'Hill Road: Reverse', points: road(1) })).data.added, true);
+  assert.deepEqual((await places()).sort(), ['Hill Road: Full', 'Hill Road: Reverse']);
+
+  // its sender's next version: other words at once, another file only driven
+  assert.equal((await call(`/api/mods/${id}`, { me: 1, body: { ...b, stages: m.stages.map(({ stageId, name }) => ({ stageId, name })), description: 'Wider.' } })).data.drive.ready, true);
+  assert.equal((await call(`/api/mods/${id}`, { me: 1, body: { ...b, stages: m.stages.map(({ stageId, name }) => ({ stageId, name })), version: '2.0', file: { ...FILE, sha256: SHA('v2') } } })).data.drive.ready, false);
 });
 
 test('a car: driven once by its sender it is in the pool as it goes up, for events; the game\'s classes and the dailies never have it', async () => {

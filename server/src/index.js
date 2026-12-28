@@ -120,14 +120,14 @@ import { commentsAt } from './commentboard.js';
 import { reportPage } from './reportpage.js';
 import { liveriesApi } from './liveries.js';
 import { rateApi, ratings } from './ratings.js';
-import { freshMods, modsApi, modsChanged, testItems } from './mods.js';
+import { freshMods, modsApi, modsChanged, openStage, testItems } from './mods.js';
 import { adminFiles, keepRunFiles } from './modprints.js';
 import { hostCleanup } from './modhost.js';
 import { newRoad, poolAdmin, poolCleanup, poolRun, poolStageId, roadAsked, syncLibrary } from './poolmods.js';
 import { watchLauncher } from './launcherwatch.js';
 import { modsPage } from './modspage.js';
 import { modSendPage } from './modsendpage.js';
-import { modOfStage } from './modset.js';
+import { modOfStage, ownModStage } from './modset.js';
 import { liveriesPage } from './liverypage.js';
 import { h2hApi, h2hTick } from './h2h.js';
 import { liveApi, trimChat } from './liverallies.js';
@@ -1389,11 +1389,15 @@ async function contributeRoute(req, env) {
   // a stage whose telemetry name was only guessed (route from the game's files) is reported under another name:
   // the run still goes to that stage, under the name the dailies already use
   const { results: all } = await env.DB.prepare('SELECT track, points, length, stage_id, contributed_by FROM routes').all();
-  // the stage's id as the game spells it: its own or a community track's. (A driver's mod's stages have their routes from its
-  // sender's own runs, before anyone else can have it: src/mods.js.)
+  // the stage's id as the game spells it: its own or a community track's. (A driver's mod's stage that its
+  // sender didn't drive before it went up has it from whoever drives it first: src/mods.js openStage.)
   // Those of ACR Launcher's library and the pool's others nobody here installs have it from whoever drives them first: src/poolmods.js.)
-  const outside = poolStageId(b.stageId), stageId = GAME_STAGE_IDS.get(String(b.stageId || '').toLowerCase()) || outside;
-  if (!stageId && modOfStage(b.stageId, true)) return json({ ok: true, added: false, reason: 'this stage already has a route' });
+  const outside = poolStageId(b.stageId), known = GAME_STAGE_IDS.get(String(b.stageId || '').toLowerCase()) || outside;
+  const own = known ? null : ownModStage(b.stageId), stageId = known || (own && b.stageId);
+  if (own) {
+    if (all.some((r) => String(r.stage_id || '').toLowerCase() === stageId.toLowerCase())) return json({ ok: true, added: false, reason: 'this stage already has a route' });
+    if (all.some((r) => r.track === track)) return err(`route refused: another stage is called ${track} in the game`, 422);
+  }
   if (outside && roadAsked(outside)) {
     const r = await newRoad(env, player, Date.now(), b, outside, followsRoute);
     if (r && r.changed) return json({ ok: true, added: true, replaced: 'the road before its new version', track: r.track, length: Math.round(r.length), pool: 'mods' });
@@ -1401,7 +1405,7 @@ async function contributeRoute(req, env) {
   }
   const said = track;
   let stored = all.find((r) => r.track === track);
-  if (!stored) {
+  if (!stored && !own) {
     stored = sameStage(b, all);
     if (stored) track = stored.track;
   }
@@ -1432,8 +1436,8 @@ async function contributeRoute(req, env) {
     `INSERT OR IGNORE INTO routes (track, points, length, updated, stage_id, contributed_by) VALUES (?, ?, ?, ?, ?, ?)`)
     .bind(track, JSON.stringify(b.points), info.length, Date.now(), stageId, player.steam_id).run();
   if (!res.meta.changes) return json({ ok: true, added: false, reason: 'this stage already has a route' });
-  if (outside) {                                        // (in the mods' pool at once; never in the dailies')
-    await modsChanged(env);
+  if (outside || own) {                                 // (in the mods' pool at once; never in the dailies')
+    await (own ? openStage(env, own, stageId) : modsChanged(env));
     return json({ ok: true, added: true, track, length: Math.round(info.length), pool: 'mods' });
   }
   await env.DB.prepare("INSERT OR IGNORE INTO pool (track, car, enabled) VALUES (?, '*', 0)").bind(track).run();

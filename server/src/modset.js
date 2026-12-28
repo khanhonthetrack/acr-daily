@@ -55,6 +55,12 @@ export function stageLike(stages, stageId) {
   return stages.find((s) => low(s.stageId) === low(stageId)) || stages.find((s) => key(s.stageId) === key(stageId))
     || stages.find((s) => low(s.stageId) === low(stageId).replace(/(full)?(forward|reverse)$/, '')) || null;
 }
+/** The stage of a driver's own mod on offer now (not the pool's that others keep: poolmods.js poolStageId) that a run was on, however its
+ *  card spells it: {item, stageId (as its card has it)}, or null. */
+export function ownModStage(stageId) {
+  for (const it of liveMods()) { const s = it.install !== 'launcher' && it.kind === 'track' && stageLike(it.stages || [], stageId); if (s) return { item: it, stageId: s.stageId }; }
+  return null;
+}
 /** A track's name in the telemetry -> {rally, stageName, surface, earth} when it is a mod's stage with a route, or null. */
 export const modTrack = (track) => SET.tracks.get(track) || null;
 /** The mod's id in the catalogue whose stage that track is, or null. */

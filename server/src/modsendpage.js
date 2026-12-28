@@ -272,7 +272,8 @@ export function modSendPage(env) {
     if(F0.shot)body.shot=F0.shot;err('');locked(true);
     (hosted()&&!kept?sendFile(body):Promise.resolve(kept)).then(function(up){body.upload=up;return api('/api/mods'+(ed?'/'+ed.id:''),body)}).then(function(j){remember('acr-mod-author',body.author);sent(j.drive,k)},function(e){locked(false);err(e.message)})}
   function sent(d,k){F0.up=false;F0.sent=true;$('wz').hidden=$('sub').hidden=true;$('done').hidden=false;var l=$('done-l');l.innerHTML='';
-    $('done-p').textContent=d.ready?${tq("We'll take a look and put it up. You'll get a message in your inbox.")}:${tq('Before anyone else gets it, drive it yourself:')};l.hidden=d.ready;
+    $('done-p').textContent=d.ready?${tq("We'll take a look and put it up. You'll get a message in your inbox.")}:${tq('Before anyone else gets it, drive it yourself:')};l.hidden=d.ready&&!d.left.length;
+    if(d.ready&&d.left.length){l.appendChild(el('li',null,${tq("Want it open for rallies right away? Install it from DOWNLOADS in the ACR Daily app and drive each stage once, start to finish, without a reset. Or leave it: the first driver to do that opens it.")}));scrollTo(0,0);return}
     [${tq('Install it from DOWNLOADS in the ACR Daily app. Only you can see it there for now.')},k==='car'?${tq('Do one clean run in it, on any stage.')}:P(${tqp('Drive it once, start to finish, without a reset.', 'Drive each of the {0} stages once, start to finish, without a reset.')},d.left.length,d.left.length),
       ${tq("That's it. We get your runs automatically, take a look and publish it. You'll get a message in your inbox.")}].forEach(function(s){l.appendChild(el('li',null,s))});scrollTo(0,0)}
   window.addEventListener('beforeunload',function(e){if(F0.up||F0.raw&&!F0.sent){e.preventDefault();e.returnValue=''}});
@@ -281,7 +282,7 @@ export function modSendPage(env) {
   function edit(l){F0.edit=l;var e=l.edit;setKind(e.kind);setStages(e.stages||[]);ids(false);
     [['title',e.title],['author',e.author],['version',e.version],['link',e.link],['location',e.location],['surface',e.surface],['desc',e.description],['build',e.build]].forEach(function(x){$('f-'+x[0]).value=x[1]||''});
     if(e.build)$('f-more').open=true;if(HERE)setHost(e.upload?'here':'link');$('f-rights').checked=true;$('f-members').checked=e.access==='members';members();F0.file={name:e.file_name,size:e.file_size,sha256:e.sha256};gotFile(size(e.file_size));shotNow(l.shot);
-    $('ttl').textContent=F(${tq('Edit {0}')},l.title);$('sub').textContent=l.status==='published'?${tq("What's online stays there until we've checked your changes. A new file needs a new version number, and you drive it again.")}:${tq('If you pick a new file, you drive it again before we check it.')};$('send-h').textContent=${tq('Change what you like')};
+    $('ttl').textContent=F(${tq('Edit {0}')},l.title);$('sub').textContent=l.status==='published'?${tq("What's online stays there until we've checked your changes. A new file needs a new version number, and you drive it again.")}:l.kind==='car'?${tq('If you pick a new file, you drive it again before we check it.')}:'';$('send-h').textContent=${tq('Change what you like')};
     FAR=9;ONE=!!l.lost;show(l.lost?'file':'send');if(l.lost)err(${tq("Your file isn't here any more. Pick it again to upload it.")})}
 
   // (put right: no longer red)

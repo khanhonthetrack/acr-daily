@@ -13,7 +13,8 @@ manifest names no files: they are looked for in the archive, as for a mod droppe
 only .pak / .ucas / .utoc files are taken out, never a name of the game's own or of another mod's, never a broken container,
 and nothing in it is ever run. A .tcacr in it is a stage to be built here (tcstage.py).
 
-Its sender drives it before anyone else has it ("The stages have to be run at least once by the submitter", the user, 24 Dec
+Its sender can drive it before anyone else has it (a car has to be; a stage no more since 28 Dec 2026: the first clean run on it,
+anybody's once it is up, opens it for events. Before: "The stages have to be run at least once by the submitter", the user, 24 Dec
 2026): the site gives it to their app alone, marked mod.test {total, done, left}, and every clean run on it is sent there by
 itself (tests, driven; app.App._contribute) until each stage has one, or the car one: that is what puts them in the pool,
 for community time trials and what organizers make.

@@ -18,9 +18,12 @@ App 0.2.33 or newer (`MODS_APP` in `server/src/modset.js`); older apps don't get
    driver's own PC (`server/src/modfile.js`): its size, its SHA-256 and, in a `.zip` or a `.tcacr`, the ids of its stages.
    With a link, the file is never uploaded, only the preview is. Five a day, and five at most that aren't up yet.
 2. **Driving it.** Nobody else sees it yet: it's in the sender's own DOWNLOADS, at the top, and they install it from their own
-   link like everyone will. **Each stage in it needs one clean run of theirs** (24 stages, 24 runs); a car needs one, on any stage.
+   link like everyone will. **A stage doesn't need a run before the check** (28 December 2026); a car needs one of theirs, on any stage.
+   A stage opens for events with its first clean run: the sender's before it is up, or anybody's after. Then it's in the forms and in every template.
+   Another file for a stage that is open already is driven by the sender first, as its road may have changed.
    The app sends each run by itself, and says how many are left. See below.
-3. **The check.** With the last run in, it waits on the admin page's Mods tab. The admin downloads it from its link like anyone would, tries it in
+3. **The check.** A stage at once, a car after its run: it waits on the admin page's Mods tab. A stage nobody has driven is marked there: only a try in
+   the game shows that it loads and that its ids are right. The admin downloads it from its link like anyone would, tries it in
    the game, and publishes it or turns it down with a note. The sender is told in their inbox. *Check a download* on that tab (or
    `admin.py mod 12 publish --file mod.zip`) says whether the file you downloaded is the one the sender picked.
 4. **In the app.** Published, it's in DOWNLOADS under TRACKS or CARS, after ACR
@@ -88,8 +91,8 @@ the form was sent with (its SHA-256: `POST /api/mods/:id/run`). The app looks at
 mod the other car mods have to be out for that one run: a save names the car, not the mod it's from.
 
 Two stages of a mod driven over the same road can't both be right: the later run stays, and the earlier stage has to be driven
-again. The admin can ask for a run again too (*Again* on the Mods tab, or `admin.py mod 12 redrive`), and nobody, the admin
-included, can publish a mod with a run missing.
+again. The admin can ask for a run again too (*Again* on the Mods tab, or `admin.py mod 12 redrive`). Nobody, the admin included, can publish a
+car without its run, or another file for open stages without theirs.
 
 ## Installing one
 
@@ -117,7 +120,7 @@ with a Rally Weekend calendar (`stagelist.is_open`), and a mod never writes over
 
 ## The map and the satellite picture
 
-**The map** needs nothing from the sender: a stage's line is the road they drove.
+**The map** needs nothing from the sender: a stage's line is the road they, or the first driver, drove.
 
 **The satellite picture** needs to know where on Earth that road is, and the game's files don't say. Once a stage is driven, *Put it on
 the map* in *Your mods* shows its line on satellite pictures: the sender finds the place (a town, or coordinates), pulls the start

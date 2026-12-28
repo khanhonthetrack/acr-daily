@@ -428,7 +428,7 @@ function modRuns(it,m,p,kind){var d=m.drive;
   it.appendChild(el('h3',null,'Driven by its sender: '+d.done+' of '+d.total));var b=el('div','body');
   m.runs.forEach(function(r){var l=el('div',null,(r.name?r.name+' (in the game: '+r.track+')':r.track)+' · '+(r.length/1000).toFixed(2)+' km · '+ms(r.clockMs)+' · '+Math.round(r.length/r.clockMs*3600)+' km/h · '+r.car+(r.carId?' ('+r.carId+')':'')+' ');
     if(kind==='pending')l.appendChild(button('Again','',function(x){var w=prompt('Why does it need another run? (the sender sees it)','');if(w!=null)act(x,p,{action:'redrive',stageId:r.stageId||undefined,note:w},'Asked for again.')}));b.appendChild(l)});
-  if(d.left.length)b.appendChild(el('div',null,'Still to drive: '+d.left.join(', ')));it.appendChild(b)}
+  if(d.left.length)b.appendChild(el('div',null,(m.kind==='track'&&d.ready?'Not driven yet (the first clean run on each opens it for events). Try them in the game before you publish: ':'Still to drive: ')+d.left.join(', ')));it.appendChild(b)}
 function modEdit(m,p){var d=el('details'),s=el('summary','s','Put its card right'),f=modFacts(m),i={};d.style.marginTop='10px';d.appendChild(s);
   [['title','Name'],['author','Made by'],['version','Version'],['build','Game build']].concat(m.kind==='track'?[['location','Place'],['surface','Surface (Tarmac, Gravel, Snow, Mixed)']]:[]).concat([['link','Link']]).forEach(function(x){
     var l=el('label','s',x[1]+' '),n=el('input');n.type='text';n.value=f[x[0]]||'';n.style.width='100%';i[x[0]]=n;l.appendChild(n);l.style.display='block';d.appendChild(l)});
