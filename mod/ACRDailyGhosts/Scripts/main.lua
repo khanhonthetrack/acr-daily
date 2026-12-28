@@ -27,7 +27,8 @@
 --
 -- Both files are kept open for the game's whole life, and overwritten in place: opening a file that was just changed
 -- costs the game several ms each time (Windows' virus check: the game thread went from 5 to 10 ms a frame with the
--- app's 60 updates a second, measured 2026-11-10); read and written through the open files, about 0.1 ms.
+-- app's 60 updates a second, measured 2026-11-10); read and written through the open files, about 0.1 ms. The app's is
+-- read by a thread of its own, so a read that Windows holds up doesn't hold the game up (appfile.lua, issue #201).
 local UEHelpers = require("UEHelpers")
 
 local TAG = "[ACRDailyGhosts] "
@@ -151,7 +152,6 @@ function SLOW.at(t, x, y, z)
     end
     SLOW.was = {t, x, y, z}
 end
-SLOW.REOPEN_S = 10                               -- (the app's files opened again at most this often: never driving)
 function SLOW.sum(t0, ms, parts)
     local s = SLOW.win
     if not s or SLOW.stage_frames <= 300 then
@@ -277,33 +277,13 @@ local function pawn()
     end
 end
 
-local ghosts_f, ghosts_opened = nil, nil      -- (the app's file, kept open)
-
-local function ghosts_text(t)
-    if not ghosts_f then
-        if frame % 30 ~= 1 then return nil end      -- (looked for twice a second until the app has made it)
-        ghosts_f = io.open(GHOSTS_FILE, "r")
-        if not ghosts_f then return nil end
-        ghosts_opened = t
-    end
-    if not ghosts_f:seek("set", 0) then
-        ghosts_f:close()
-        ghosts_f = nil
-        return nil
-    end
-    return ghosts_f:read("a")
-end
-
-local function reopen_ghosts()
-    -- (nothing new for a while: the file may have been made again, an older app replaces it each time)
-    if ghosts_f then ghosts_f:close() end
-    ghosts_f = nil
-end
+-- the app's file, read beside the game (appfile.lua: every 4 ms by a thread of acrnative.dll, no frame waits for it)
+local ghosts_file = require("appfile").open(GHOSTS_FILE, "ghost cars", 4, 30)
 
 local function read_ghosts(t)
     -- -> seq, the app's clock at it (or nil), {id -> {X, Y, Z, Pitch, Yaw, Roll, cls = , v = {per second} or nil}};
-    -- nil when there is no whole update (being written: the next frame)
-    local text = ghosts_text(t)
+    -- nil when there is nothing new, or no whole update (being written: the next frame)
+    local text = ghosts_file:text(t)
     if not text then return nil end
     local seq, when = text:match("^ACRDG 2 (%d+) ?([%d%.]*)")
     if not seq then return nil end
@@ -1650,7 +1630,7 @@ end
 local trace_check = -1
 
 local function trace_frame(t)
-    if frame - trace_check >= 120 then              -- (looked for every 120 frames)
+    if frame - trace_check >= 120 and not SLOW.moving then   -- (looked for every 120 frames; no file opened while driving)
         trace_check = frame
         local on = io.open(TRACE_FLAG, "r")
         if on then on:close() end
@@ -2947,13 +2927,6 @@ local function tick()
         ghost_names["\0wlook"] = nil
         if not watching then watch_route = nil end
     end
-    -- (opened again after a while with nothing new, for an older app that made the file anew each time; the app writes
-    -- it in place now, and with ghost cars off it writes nothing, so this was an open every 2 s for the whole stage,
-    -- on the game's thread: 37 ms once on the user's PC, 19 Dec 2026, an antivirus' look at it more on players'. Not
-    -- while your car moves, and every REOPEN_S)
-    if ghosts_f and not SLOW.moving and t - math.max(last_new_t or 0, ghosts_opened or 0) > SLOW.REOPEN_S then
-        reopen_ghosts()
-    end
     if not me then                                     -- (no car of yours: a menu, another stage loading)
         W.free_off(nil, nil)
         watch_off(nil, nil)
@@ -3153,7 +3126,7 @@ local function step()
         end
     end
     local t2 = os.clock()
-    if frame % 60 == 0 then pcall(app_dev_reload) end
+    if frame % 60 == 0 and not SLOW.moving then pcall(app_dev_reload) end   -- (no file opened while driving)
     if appui then
         local ok3, err3 = pcall(appui.tick, now())
         if not ok3 then

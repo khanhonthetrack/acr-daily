@@ -83,6 +83,7 @@ export const CHANGELOG = [
       NOTE(N_("Ranked rallies and the World Rally Series now always have the game's Complete start: you drive up to the line. ACR Daily sets it, and puts yours back.")),
       BETTER(N_("Rallies: if you began a stage and didn't finish it, the app warns you before a second start, which ends your rally (DNF).")),
       FIX(N_("ACR Daily's box no longer covers the game's car setup page.")),
+      FIX(N_("On some PCs the game stood still for up to 3 seconds on a stage while our game mod waited for a file. The game no longer waits for it.")),
     ],
   },
   {

@@ -1,6 +1,7 @@
 -- RANKED's big board gives way to the small one on the game's results screen (hud.lua results_up; capkirk22, 26 Dec 2026:
 -- it covered NEXT STAGE), run outside the game with stand-ins (test_mod_results.py runs it). Prints "ok" or fails.
 local here = arg[1]
+package.path = here .. "/?.lua;" .. package.path         -- (appfile.lua, as the game finds it)
 local function check(c, msg) if not c then error(msg, 2) end end
 RegisterHook = function() end
 local world, race = 0x1000, 0

@@ -27,7 +27,8 @@ How the app and the mod talk (small text files in `%APPDATA%\ACR Daily`) is desc
 | `hud.lua`, `hudkit.lua` | The in-game displays and the widget building blocks they share with the pages. |
 | `stopsave.lua` | The NEXT STAGE save on the results screen, through the game's own functions (found by their bytes; a game update that changes them switches this off, nothing else). |
 | `wheels.lua` | Where each car's wheels sit at rest, measured in the game for every car, for ghost cars whose physics is off. |
-| `acrnative.dll` | A small native helper the Lua loads for `stopsave.lua`. Source and build: [native/README.md](native/README.md). |
+| `appfile.lua` | The app's files as the scripts read them: by a thread of `acrnative.dll`, so the game never waits for a file. Without that DLL, read on the game's thread. |
+| `acrnative.dll` | A small native helper the Lua loads for `stopsave.lua`, `freecam.lua` and `appfile.lua`. Source and build: [native/README.md](native/README.md). |
 
 ## Install
 
@@ -101,6 +102,8 @@ The app plays each driver back slightly in the past, along a smooth curve throug
 - The files the app and the mod share are kept open for good and overwritten in place, with each update's number on
   every line, so a half-written one is skipped. Opening a file that was just changed costs several milliseconds each
   time (Windows' virus check): the game thread went from 5 to 10 ms a frame with 60 updates a second before this.
+- Never read or open a file on the game's thread while the car drives, not even one kept open: Windows held a read up for
+  3 seconds on one PC, and the game with it (issue #201). Read it through `appfile.lua`.
 - UE4SS's `UEHelpers.GetPlayerController()` and `GetWorld()` walk every object of the engine on every call. The mod
   called them several times a frame, ghost cars off too. `main.lua` (`MINE`) puts its own in their
   place, which asks the game's `LocalPlayer`; keep every other `FindAllOf` off the frames of a stage.

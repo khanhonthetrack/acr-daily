@@ -48,23 +48,16 @@ local BAR = {w = 700, y = 66}
 local function log(fmt, ...) print(TAG .. string.format(fmt, ...) .. "\n") end
 
 -- ---------------------------------------------------------------------- the app's file
-local f, f_opened = nil, nil
+local hud_file = require("appfile").open(FILE, "displays", 8, 30)       -- (read beside the game: no frame waits for it)
 local last_seq, last_new_t = nil, nil
 local frame = 0
 
-local function read_file(t)
-    if not f then
-        if frame % 30 ~= 1 then return nil end            -- (looked for twice a second until the app makes it)
-        f = io.open(FILE, "r")
-        if not f then return nil end
-        f_opened = t
-    end
-    if not f:seek("set", 0) then
-        f:close()
-        f = nil
-        return nil
-    end
-    return f:read("a")
+local function read_file(t)                               -- -> what the app wrote, when it's new
+    local t0 = os.clock()
+    local text = hud_file:text(t)
+    local slow = rawget(_G, "SLOW")
+    if slow and slow.note then slow.note("displays file read", (os.clock() - t0) * 1000) end
+    return text
 end
 
 local function split(s, sep)
@@ -1631,7 +1624,8 @@ local last_t = nil
 local tick
 
 function M.tick(t)
-    if frame % 60 == 0 then
+    local slow = rawget(_G, "SLOW")
+    if frame % 60 == 0 and not (slow and slow.moving) then   -- (it opens a file: not on the game's thread while driving)
         local fresh = dev_reload()
         if fresh then dev.next = fresh end
     end
@@ -1656,12 +1650,6 @@ function tick(t)
             clock.here = app_to_here(when, t)
         end
         last_seq = seq
-    end
-    -- (the file made again: opened again; never while your car moves, an open on the game's thread can stall it)
-    local slow = rawget(_G, "SLOW")
-    if f and not (slow and slow.moving) and t - math.max(last_new_t or 0, f_opened or 0) > 10.0 then
-        f:close()
-        f = nil
     end
     local fresh = last_new_t and t - last_new_t < STALE_S and data
     if fresh and (data.hud or {}).replay ~= "show" and game_page(t) then fresh = nil end

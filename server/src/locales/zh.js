@@ -5205,6 +5205,7 @@ export default {
   "Ranked rallies and the World Rally Series now always have the game's Complete start: you drive up to the line. ACR Daily sets it, and puts yours back.": "排位拉力赛和 World Rally Series 现在始终使用游戏的完整发车流程：由你自己开到起点线。ACR Daily 会设置好，之后恢复你原来的设置。",
   "Rallies: if you began a stage and didn't finish it, the app warns you before a second start, which ends your rally (DNF).": "拉力赛：如果某个赛段已开始但没有完成，应用会在你再次起步前发出警告，因为再次起步会结束你的拉力赛（DNF）。",
   "ACR Daily's box no longer covers the game's car setup page.": "ACR Daily 的提示框不再遮挡游戏的车辆调校页面。",
+  "On some PCs the game stood still for up to 3 seconds on a stage while our game mod waited for a file. The game no longer waits for it.": "在部分电脑上，游戏模组等待文件时，游戏会在赛段中停住最多 3 秒。现在游戏不再等待它。",
   "Daniel González · WRC 2006 · tarmac and gravel": "Daniel González · WRC 2006 · 柏油和砂石",
   "Ford's 2006 World Rally Car, driven by Marcus Grönholm and Mikko Hirvonen: 300 hp, four-wheel drive, a five-speed sequential gearbox and setups for tarmac and gravel. INSTALL downloads it from Daniel González's Patreon and puts it in your game, in the BP-Ford 2007 livery. Three more liveries are in his download, to put in by hand. It's a first version: the dials, the wipers and its own damage are still to come. For practice, and for events whose organizer picks it. Picture: the real car, by Rob Oo (CC BY 2.0).": "福特 2006 年的 WRC 赛车，由马库斯·格伦霍尔姆和米科·希尔沃宁驾驶：300 马力、四轮驱动、五速序列式变速箱，并有柏油和砂石两套调校。点“安装”会从 Daniel González 的 Patreon 下载，并以 BP-Ford 2007 涂装装进你的游戏。他的下载里还有三款涂装，需要手动放入。这是第一个版本：仪表指针、雨刷和专属损伤还没有做好。可用于练习，以及主办者选用它的赛事。图片：真实赛车，摄影 Rob Oo（CC BY 2.0）。",
 };
