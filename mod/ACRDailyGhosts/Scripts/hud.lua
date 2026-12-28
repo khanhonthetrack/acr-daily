@@ -222,6 +222,41 @@ local function game_page(t)
     page.on = on ~= nil
     return page.on
 end
+
+-- the game's CAR SETUP page (start line, Service Park, Free Practice): the column under the game's timer lay over its FRONT LEFT
+-- wheel's pressure, camber and toe (issue #205). Its native class (FindAllOf finds what is made from it; the widget's own name isn't
+-- in our mappings), and only while the page says it is activated: a closed one the game keeps must not hide the column. Searched for
+-- only while your car stands, and never up while it moves.
+local setup = {cls = "AcrCarSetupPage", on = false, at = -1, kept = {}, search_at = -1e9, SEARCH_S = 2.0}
+local function setup_open(w)
+    if not shown(w) then return false end
+    local ok, v = pcall(function() return w:IsActivated() end)
+    return ok and v == true
+end
+local function setup_page(t)
+    local slow = rawget(_G, "SLOW")
+    if slow and slow.moving then
+        setup.on = false
+        return false
+    end
+    if t - setup.at < 0.25 then return setup.on end
+    setup.at = t
+    local on = false
+    for _, w in ipairs(setup.kept) do
+        if setup_open(w) then on = true break end
+    end
+    if not on and t - setup.search_at >= setup.SEARCH_S then
+        setup.search_at = t
+        local ok, all = pcall(FindAllOf, setup.cls)
+        setup.kept = ok and all or {}
+        for _, w in ipairs(setup.kept) do
+            if setup_open(w) then on = true break end
+        end
+    end
+    if on ~= setup.on then print("[ACRDaily hud] car setup page: " .. tostring(on) .. "\n") end
+    setup.on = on
+    return on
+end
 -- ---------------------------------------------------------------------- motion
 -- each display comes in and goes out: v eases 0 -> 1 (in) or 1 -> 0 (out), drawn as its opacity and a slide
 local function anim(dx, dy, in_s, out_s)
@@ -1642,11 +1677,13 @@ function tick(t)
     -- results screen up; WATCH's at the side stays there)
     local gate_p = fresh and data.gate or nil
     local res = results_up(t)
-    local small = gate_p and (gate_p.mini == "1" or paused(t) or (res and gate_p.side ~= "1")) and gate_p or nil
+    -- (the car setup page up: nothing of ours over it but that small board, the time to your start)
+    local fitting = fresh and setup_page(t)
+    local small = gate_p and (gate_p.mini == "1" or paused(t) or ((res or fitting) and gate_p.side ~= "1")) and gate_p or nil
     if small then measure(t) end
     put_mini(small, fresh and data.hud or {}, clock, t, dt)
     if small then gate_p = nil end
-    if not fresh or paused(t) then
+    if not fresh or paused(t) or fitting then
         if ui and ui.on then
             ui.w:SetVisibility(K.COLLAPSED)
             ui.on = false
@@ -1675,6 +1712,7 @@ end
 
 _G.ACRDAILY_GAME_PAGE = game_page                         -- (appui.lua GONE: its words off the game's replay)
 M._game_page = game_page                                -- (tests: test_mod_searches.lua)
+M._setup_page = setup_page                              -- (tests: test_mod_searches.lua)
 M._results_up = results_up                              -- (tests: test_mod_results.lua)
 
 return M
