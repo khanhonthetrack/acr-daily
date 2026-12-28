@@ -3,6 +3,7 @@ file, the steps and their order, what goes into ~mods and out again, and MY MODS
 import json
 import os
 import sys
+import threading
 import unittest
 import zipfile
 from unittest import mock
@@ -21,7 +22,7 @@ class Tcacr(Game):
         self.work, self.builder = os.path.join(self.tmp, 'work'), os.path.join(self.tmp, 'builder')
         for p in ts._tools(self.builder).values():
             write(p, b'x')
-        self.ran, self.failing = [], None
+        self.ran, self.links, self.failing = [], [], None
         p = mock.patch.object(ts.Build, 'run', self.fake_run())
         p.start()
         self.addCleanup(p.stop)
@@ -41,6 +42,8 @@ class Tcacr(Game):
             args = [str(a) for a in args]
             step = args[1]
             me.ran.append(step)
+            paks = os.path.join(b.vanilla, 'acr', 'Content', 'Paks')
+            me.links.append(sorted(os.listdir(paks)) if os.path.isdir(paks) else None)
             if step == me.failing:
                 raise ts.StageError('no', 'step', step)
             opt = {args[i]: args[i + 1] for i in range(len(args) - 1) if args[i].startswith('--')}
@@ -118,6 +121,74 @@ class Tcacr(Game):
         addmod.remove(self.game, j)
         self.assertEqual(os.listdir(self.mods), [])
         self.assertFalse(os.path.exists(os.path.join(self.tmp, 'lib', 'build', 'tcacr')))   # (nothing left on the drive either)
+
+    def test_no_second_copy_of_the_game_left(self):
+        """The links to the game's files a build reads through (24 GB in Explorer: a player, 28 Dec 2026) are there while it runs,
+        and gone after it, however it went; the packages read stay."""
+        paks = sl._paks(self.game)
+        for x in ts.EXTS:
+            write(os.path.join(paks, 'pakchunk7-Windows.' + x), b'the game')
+        work = os.path.join(self.tmp, 'lib', 'build', 'tcacr')
+        game = sorted(os.listdir(paks))
+        i = addmod.add(self.game, [self.tcacr()])
+        self.assertEqual(sorted(os.listdir(work)), ['legacy', 'specs'])
+        for step in ('tc-import', 'stage-build', 'registry'):
+            self.failing = step
+            with self.assertRaises(addmod.AddError):
+                addmod.add(self.game, [self.tcacr('s.tcacr', name='Spalona')])
+            self.assertEqual(sorted(os.listdir(work)), ['legacy', 'specs'], step)
+        self.failing = None
+        j = addmod.add(self.game, [self.tcacr('s.tcacr', name='Spalona')])
+        addmod.remove(self.game, j)
+        self.assertEqual(sorted(os.listdir(work)), ['legacy', 'specs'])
+        self.assertEqual(self.ran.count('to-legacy'), 1)                              # (still read only once)
+        self.assertTrue(all(n and 'pakchunk7-Windows.ucas' in n for n in self.links))  # (every step had them)
+        # an earlier version's, and a build cut short: cleared at the app's start, nothing else and never the game's files
+        for n in ('vanilla/acr/Content/Paks/pakchunk7-Windows.ucas', 'AcrXsVt11xc1ec94ad/ir/stage.json'):
+            os.makedirs(os.path.dirname(os.path.join(work, *n.split('/'))))
+            os.link(os.path.join(paks, 'pakchunk7-Windows.ucas'), os.path.join(work, *n.split('/')))
+        write(os.path.join(work, 'build.log'), b'log')
+        ts.clear(self.game)
+        self.assertEqual(sorted(os.listdir(work)), ['build.log', 'legacy', 'specs'])
+        self.assertEqual(sorted(n for n in os.listdir(paks) if n in game), game)
+        with open(os.path.join(paks, 'pakchunk7-Windows.ucas'), 'rb') as f:
+            self.assertEqual(f.read(), b'the game')
+        self.assertEqual(list(ts.installed(self.game)), [i])
+        ts.clear(None)
+        ts.clear(self.game, os.path.join(self.tmp, 'nowhere'))
+
+    def test_not_cleared_under_a_build(self):
+        work = os.path.join(self.tmp, 'w')
+        write(os.path.join(work, 'vanilla', 'x'), b'x')
+        on, go = threading.Event(), threading.Event()
+
+        def build():
+            with ts._building:
+                on.set()
+                go.wait(10)
+        t = threading.Thread(target=build)
+        t.start()
+        on.wait(10)
+        ts.clear(self.game, work)
+        self.assertTrue(os.path.isdir(os.path.join(work, 'vanilla')))
+        with self.assertRaises(ts.StageError) as e:          # (REMOVE, on the window's thread: said, not waited for)
+            ts.remove(self.game, 'AcrXsVt11xc1ec94ad')
+        self.assertEqual((e.exception.kind, str(e.exception)), ('busy', 'Wait until the stages being made are done.'))
+        go.set()
+        t.join()
+        ts.clear(self.game, work)
+        self.assertEqual(os.listdir(work), [])
+
+    def test_why_a_step_stopped(self):
+        """The check that failed, not the last line: they are followed by the ones that passed (Czarna Góra, 28 Dec 2026)."""
+        said = ['tc-import: 3 meshes', 'PASS pacenote table re-read: 90 rows', 'WARN visuals: 3 triangles',
+                'FAIL ground raycast every <=1 m along the centreline: 17360 samples, 4 without ground', 'FAIL another',
+                'PASS pacenote rows: all have tokens']
+        self.assertEqual(ts.reason(said, 5), 'ground raycast every <=1 m along the centreline: 17360 samples, 4 without ground')
+        self.assertEqual(ts.reason(['PASS a', 'Unhandled exception. System.IO.IOException: no', '   at X'], 1),
+                         'Unhandled exception. System.IO.IOException: no')
+        self.assertEqual(ts.reason(['reading', 'gone', 'PASS a'], 1), 'gone')
+        self.assertEqual((ts.reason([], 3), ts.reason(['PASS a'], 5)), ('exit 3', 'exit 5'))
 
     def test_in_an_archive(self):
         p = os.path.join(self.tmp, 'pack.zip')

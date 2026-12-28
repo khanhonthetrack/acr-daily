@@ -5081,6 +5081,8 @@ def main():
     # real cars in the game: the game mod goes in when ghost cars want it and out when they don't (only here, never
     # in tests: it works on the real game folder)
     app.gamemod = modinstall.Keeper(app.want_game_mod)
+    from . import tcstage                            # (what an earlier version kept of a stage it built: a folder like a second game)
+    threading.Thread(target=lambda: tcstage.clear(modinstall.game_dir()), daemon=True).start()
     app.rebuild_asked = rebuild.Listener(app)        # (--rebuild-lists with the app open: this one does it)
     app.root.after(1000, app.ingame_tick)            # (the timer in the game: written only while it is on)
     # ACR DAILY inside the game (0.2): MULTIPLAYER's tile and the app's pages, drawn by the game mod (ingameapp.py, appui.lua)

@@ -11,6 +11,7 @@ from the player's own copy of the game. No other program or account is needed. T
 Each stage's id is made from its file, the same on every PC. install() puts them in ~mods (the game closed), remove()
 takes one out. RECORD in ~mods lists what is there.
 """
+import functools
 import hashlib
 import json
 import os
@@ -34,6 +35,8 @@ MAX_JSON = 256 << 20
 KEEP_CELL = '22VG0QIP9ATUQI633K86KWPFP'
 CELLS = 'acr/Content/Levels/WalesS4HafrenSouth/_Generated_'
 NO_WINDOW = 0x08000000 if os.name == 'nt' else 0
+KEPT = ('legacy', 'specs', 'build.log')  # (of the work folder, between builds: the game's packages read, what the list is made from)
+_building = threading.RLock()            # (one build at a time: they share the work folder)
 # letters other sets' locations have (AcrXs<two letters><two digits>: their Rally Weekend calendars are named by them)
 TAKEN = {'Ln', 'Pt', 'Th', 'Uz'}
 # the catalogue's own (server community.js): the start of the file's digest -> (its letters, its item, its name and country in
@@ -64,7 +67,7 @@ HOST = ('Data/Database/Main/', 'Data/UITextures/Tracks/Tracks/Wales', 'Data/UITe
 
 class StageError(Exception):
     """Why a stage couldn't be made, in words for the player. kind: 'running', 'builder' (not on this PC), 'game' (a build of
-    the game it isn't checked with), 'file', 'space', 'cancelled' or 'step' (a step failed: detail)."""
+    the game it isn't checked with), 'file', 'space', 'cancelled', 'busy' (another being made) or 'step' (a step failed: detail)."""
 
     def __init__(self, words, kind='step', detail=''):
         super().__init__(words)
@@ -251,8 +254,34 @@ def default_work(game):
     return os.path.join(os.path.dirname(stagelist.work_dir(game)), 'tcacr')
 
 
+def clear(game, work=None):
+    """What a build left in the work folder and nothing needs any more: the links to the game's files an app before 0.2.35 kept
+    there (Build.done), and whatever one cut short left. Not while one runs."""
+    if not game or not _building.acquire(blocking=False):
+        return
+    try:
+        work = work or default_work(game)
+        for n in os.listdir(work) if os.path.isdir(work) else ():
+            if n not in KEPT:
+                shutil.rmtree(os.path.join(work, n), ignore_errors=True)     # (folders only: the builder makes no files there)
+    except OSError:
+        pass
+    finally:
+        _building.release()
+
+
+def reason(said, code):
+    """Why a step stopped, of the lines it wrote: the first check that failed ("FAIL ..."; the ones that passed come after it
+    too: a player was told "PASS pacenote rows: ...", 28 Dec 2026), else its error, else its last word."""
+    fail = next((x[5:].strip() for x in said if x.startswith('FAIL ')), None)
+    if fail:
+        return fail
+    why = next((x for x in said if 'Exception' in x or x.lower().startswith('error')), None)
+    return why or next((x for x in reversed(said) if not x.startswith('PASS ')), 'exit %s' % code)
+
+
 class Build:
-    """One run of the builder. say(words, share done 0..1); cancel() stops it."""
+    """One run of the builder. say(words, share done 0..1); cancel() stops it; done() when it is over."""
 
     def __init__(self, game, builder=None, work=None, say=None):
         self.game, self.say_ = game, say or (lambda _w, _f=None: None)
@@ -266,7 +295,14 @@ class Build:
         self.work = work or default_work(game)
         self.log_path = os.path.join(self.work, 'build.log')
         self.proc = None
+        self.linked = False
         os.makedirs(self.work, exist_ok=True)
+
+    def done(self):
+        """The build over, however it went: the links to the game's containers go. They take no room, but looked like a second
+        copy of the game, 24 GB (a player, 28 Dec 2026), and would become one: the game updated, each keeps its old file."""
+        self.linked = False
+        shutil.rmtree(self.vanilla, ignore_errors=True)
 
     def say(self, words, share=None):
         if self.stopped.is_set():
@@ -302,8 +338,8 @@ class Build:
             with open(self.log_path, 'rb') as f:
                 f.seek(at)
                 said = [x.strip() for x in f.read().decode('utf-8', 'replace').splitlines() if x.strip()]
-            why = next((x for x in said if 'Exception' in x or x.lower().startswith('error')), said[-1] if said else 'exit %s' % code)
-            raise StageError(_("The stage couldn't be built: %s") % why[:300], 'step', '\n'.join(said[-12:]))
+            raise StageError(_("The stage couldn't be built: %s") % reason(said, code)[:300], 'step',
+                             '\n'.join([x for x in said if x.startswith('FAIL ')][:12] + said[-12:]))
 
     @property
     def vanilla(self):
@@ -314,14 +350,16 @@ class Build:
         return os.path.join(self.work, 'legacy')
 
     def host(self):
-        """The game's own containers in a folder with no mods beside them (links), and the packages the builder starts from
-        read out of them: once a build of the game."""
+        """The game's own containers in a folder with no mods beside them (links, for as long as this build runs: done()), and
+        the packages the builder starts from read out of them: once a build of the game."""
         paks = stagelist._paks(self.game)
         stock = sorted(n for n in os.listdir(paks) if n.lower().endswith(EXTS) and stagelist._STOCK.match(n.rsplit('.', 1)[0]))
         mark = {'version': VERSION, 'build': self.version, 'host': HOST,
                 'files': [[n, os.path.getsize(os.path.join(paks, n))] for n in stock if n.endswith('.utoc')]}
         mark = json.loads(json.dumps(mark))
         stamp = os.path.join(self.legacy, 'made.json')
+        if not self.linked:
+            self.link(paks, stock)
         try:
             with open(stamp, encoding='utf-8') as f:
                 if json.load(f) == mark:
@@ -329,8 +367,17 @@ class Build:
         except (OSError, ValueError):
             pass
         self.say(_("Reading the game's files…"), 0.02)
-        for d in (self.vanilla, self.legacy):
-            shutil.rmtree(d, ignore_errors=True)
+        shutil.rmtree(self.legacy, ignore_errors=True)
+        to = os.path.join(self.vanilla, 'acr', 'Content', 'Paks')
+        filters = [x for f in HOST for x in ('--filter', f)]
+        self.run(self.t['retoc'], 'to-legacy', '--version', 'UE5_6', '--no-shaders', *filters, to, self.legacy)
+        self.run(self.t['ref'], 'export', 'acr/Content/Data/Gameplay/PhysicalMaterials/DA_PhysMaterialsMappingCommon.uasset',
+                 '--game', self.vanilla, '--out', os.path.join(self.legacy, 'DA_PhysMaterialsMappingCommon.json'))
+        with open(stamp, 'w', encoding='utf-8') as f:
+            json.dump(mark, f)
+
+    def link(self, paks, stock):
+        shutil.rmtree(self.vanilla, ignore_errors=True)
         to = os.path.join(self.vanilla, 'acr', 'Content', 'Paks')
         os.makedirs(to)
         for n in stock:
@@ -338,12 +385,7 @@ class Build:
                 os.link(os.path.join(paks, n), os.path.join(to, n))
             except OSError:
                 raise StageError(_("The stage couldn't be built: %s") % _("its folder isn't on the game's drive"), 'space')
-        filters = [x for f in HOST for x in ('--filter', f)]
-        self.run(self.t['retoc'], 'to-legacy', '--version', 'UE5_6', '--no-shaders', *filters, to, self.legacy)
-        self.run(self.t['ref'], 'export', 'acr/Content/Data/Gameplay/PhysicalMaterials/DA_PhysMaterialsMappingCommon.uasset',
-                 '--game', self.vanilla, '--out', os.path.join(self.legacy, 'DA_PhysMaterialsMappingCommon.json'))
-        with open(stamp, 'w', encoding='utf-8') as f:
-            json.dump(mark, f)
+        self.linked = True
 
     def stage(self, path, a):
         """The .tcacr's container made -> (the folder its files are in, its spec)."""
@@ -511,6 +553,22 @@ def _put(game, dists):
     return [n for _s, n in names]
 
 
+def _alone(wait):
+    """One at a time: the next one waits for the one going on, or (REMOVE: the window would stand still for minutes) says so."""
+    def of(f):
+        @functools.wraps(f)
+        def go(*args, **kw):
+            if not _building.acquire(blocking=wait):
+                raise StageError(_('Wait until the stages being made are done.'), 'busy')
+            try:
+                return f(*args, **kw)
+            finally:
+                _building.release()
+        return go
+    return of
+
+
+@_alone(wait=True)
 def install(game, path, say=None, builder=None, work=None, hold=None, item=None):
     """A .tcacr built and put into the game. -> its record. hold: called with the Build (to cancel it). item: the catalogue
     item it is (an older version of that one goes once this one is in)."""
@@ -545,10 +603,12 @@ def install(game, path, say=None, builder=None, work=None, hold=None, item=None)
                 remove(game, k, builder, work)
         return dict(d[a['id']], id=a['id'], seconds=round(time.time() - began))
     finally:
+        b.done()
         for n in (a['id'], 'registry'):
             shutil.rmtree(os.path.join(b.work, n), ignore_errors=True)
 
 
+@_alone(wait=False)
 def remove(game, ident, builder=None, work=None):
     """One of them out of the game, the stage list made again without it."""
     from . import stageswitch
@@ -561,7 +621,10 @@ def remove(game, ident, builder=None, work=None):
     reg = None
     if left:                                                 # (made first: if it can't be, all stays as it was)
         b = Build(game, builder, work)
-        reg = b.registry(left)
+        try:
+            reg = b.registry(left)
+        finally:
+            b.done()
     mods = community.mods_dir(game)
     gone = list(d[ident]['files']) + ([] if left else [REGISTRY + '.' + x for x in EXTS])
     for n in gone:
