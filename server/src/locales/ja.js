@@ -5198,6 +5198,11 @@ export default {
   "\"ACR Daily is closed\" over a stage: close it with its X. It no longer shows in replays and Photo Mode.": "ステージ上の「ACR Dailyは閉じています」は、Xで閉じられます。リプレイとフォトモードでは表示されません。",
   "LICENCES: if another mod keeps a test from starting, the app now names that mod's file.": "ライセンス：別のMODのせいでテストを始められないとき、そのMODのファイル名を表示します。",
   "MODS on the website: send in your stage or car without driving it first. Once it's in DOWNLOADS, the first clean run, by anyone, opens it for events.": "ウェブサイトのMODS：先に走らなくてもステージや車を送れます。ダウンロードに載ったあと、誰かが最初にクリーンに走るとイベントで使えるようになります。",
+  "Wet and snowy roads in rallies": "ラリーに濡れた路面と雪の路面",
+  "Rallies: the organizer can set the road at the start of each stage: dry, damp, wet, soaked, some snow or covered in snow.": "ラリー：主催者がステージごとにスタート時の路面を設定できます。乾いた、湿った、濡れた、びしょ濡れ、少し雪、雪に覆われた路面から選べます。",
+  "Shakedown: if the organizer allows it, you can repeat it until you start SS1. Press SHAKEDOWN AGAIN beside CONTINUE.": "シェイクダウン：主催者が許可していれば、SS1を始めるまで何度でも走れます。「続ける」の横の「シェイクダウンをもう一度」を押してください。",
+  "Rallies: if you began a stage and didn't finish it, the app warns you before a second start, which ends your rally (DNF).": "ラリー：始めたステージを完走していない場合、もう一度スタートする前に警告します（ラリーはDNFになります）。",
+  "ACR Daily's box no longer covers the game's car setup page.": "ACR Dailyの表示が、ゲームの車両セットアップ画面を隠さなくなりました。",
   "Daniel González · WRC 2006 · tarmac and gravel": "Daniel González · WRC 2006 · ターマックとグラベル",
   "Ford's 2006 World Rally Car, driven by Marcus Grönholm and Mikko Hirvonen: 300 hp, four-wheel drive, a five-speed sequential gearbox and setups for tarmac and gravel. INSTALL downloads it from Daniel González's Patreon and puts it in your game, in the BP-Ford 2007 livery. Three more liveries are in his download, to put in by hand. It's a first version: the dials, the wipers and its own damage are still to come. For practice, and for events whose organizer picks it. Picture: the real car, by Rob Oo (CC BY 2.0).": "マーカス・グロンホルムとミッコ・ヒルボネンが乗った、2006年のフォードのWRカーです。300馬力、4輪駆動、5速シーケンシャル、ターマック用とグラベル用のセットアップ付き。「インストール」で Daniel González の Patreon からダウンロードし、BP-Ford 2007 のリバリーでゲームに入れます。ほかの3つのリバリーもダウンロードに入っていますが、手動で入れる必要があります。最初のバージョンのため、メーターの針、ワイパー、専用のダメージはまだありません。練習用と、主催者が選んだイベント用です。写真：実車、撮影 Rob Oo（CC BY 2.0）。",
 };

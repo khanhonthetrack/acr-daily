@@ -121,7 +121,7 @@ export const COLUMNS = [
     help: "yes: the stage start times and the drivers' results are kept until the event ends.", def: 'yes (a custom event: no)' },
   // (last: the columns before it stay where people have them)
   { key: 'road', head: 'Road', modes: ['league', 'rally'], width: 22, text: true, aliases: ['roadatthestart', 'startingroad', 'trackcondition'],
-    help: `The road as the stage starts: ${Object.values(ROADS).map((r) => r.label).join(', ')}. It needs ACR Daily 0.2.34.`, def: 'as the weather' },
+    help: `The road as the stage starts: ${Object.values(ROADS).map((r) => r.label).join(', ')}. It needs ACR Daily 0.2.35.`, def: 'as the weather' },
 ];
 const colsOf = (mode) => COLUMNS.filter((c) => c.modes.includes(mode) && !(mode === 'cup' && c.key === 'event'));
 const byKey = Object.fromEntries(COLUMNS.map((c) => [c.key, c]));

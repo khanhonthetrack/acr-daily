@@ -2176,8 +2176,8 @@ const hiddenMinApp = (env) => env.HIDDEN_MIN_APP || '0.0.25';
 const cockpitMinApp = (env) => env.COCKPIT_MIN_APP || '0.2.13';
 /** The first app that knows a shakedown (a stage's `shakedown`: SHAKEDOWN_MIN_APP in wrangler.toml). */
 const shakedownMinApp = (env) => env.SHAKEDOWN_MIN_APP || '0.2.33';
-/** The first app that sets the road at a stage's start (a stage's `road`: ROAD_MIN_APP in wrangler.toml). */
-const roadMinApp = (env) => env.ROAD_MIN_APP || '0.2.34';
+/** The first app that sets the road at a stage's start (a stage's `road`: ROAD_MIN_APP in wrangler.toml): 0.2.35, and its test builds. */
+const roadMinApp = (env) => env.ROAD_MIN_APP || '0.2.34.1';
 
 /** A rally's stages a cup's rounds are drawn from (the routes with the game's stage id): [{track, stageId, lengthM}]. Never a
  *  driver's mod: those are only where someone picked them (leagues.js, "The pool"). */
