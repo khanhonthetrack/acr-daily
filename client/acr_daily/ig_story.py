@@ -3,7 +3,7 @@ a clear page, or its photograph; what is said under it, now and then something t
 settings and its end; and over the stage, the subtitles. English only (docs/story-mode.md), so no _() here."""
 import os
 
-from . import cinesets, settings, story, storyscript
+from . import cinesets, settings, story, storybots, storyscript
 from .ingamekit import (ACC, BG, LINE2, MUTED, PAGE_W, PANEL, PANEL2, PICS_DIR, SOFT, WHITE, box, btn, col, img, kicker,
                         primary, quiet, row, scroll, size, sp, stack, txt)
 from .judge import fmt_ms
@@ -173,7 +173,7 @@ def front(ig):
     w, h = PAGE_W, 850
     going = st.started()
     c = storyscript.chapter(st.step()[2])
-    at = 'Chapter %d · %s' % (c['n'], c['title'].capitalize()) if going else 'Seven chapters · fourteen stages · about 90 minutes'
+    at = 'Chapter %d · %s' % (c['n'], c['title'].capitalize()) if going else 'Seven chapters · fourteen stages · about two hours'
     words = col(sp(h=1, fill=1),
                 txt('A STORY IN SEVEN CHAPTERS', 17, 'bold', ACC, sp=200),
                 txt(storyscript.TITLE, 118, 'bold', WHITE, sh=True, pad=[0, 0, 0, 0]),
@@ -258,9 +258,10 @@ def card(ig, st, c):
     if kind == 'name':
         return txt(st.who().upper(), 74, 'bold', WHITE, j=1, sh=True)
     if kind == 'entry':
-        rows = [(40, 'Alun Prosser', 'Peugeot 208 Rally4'), (41, 'Graham Tilley', 'Peugeot 208 Rally4'), (42, st.who(), 'Peugeot 208 Rally4')]
-        lines = [row(size(txt(str(n), 30, 'bold', WHITE if n == 42 else MUTED), w=80), size(txt(who, 30, 'bold' if n == 42 else 'medium',
-                     WHITE if n == 42 else MUTED), w=520), txt(car, 24, 'medium', SOFT if n == 42 else MUTED, va='c'),
+        last = storybots.LAST_CAR
+        rows = [(last - 2 + i, who, 'Peugeot 208 Rally4') for i, who in enumerate([c[0] for c in storybots.CREWS[-2:]] + [st.who()])]
+        lines = [row(size(txt(str(n), 30, 'bold', WHITE if n == last else MUTED), w=80), size(txt(who, 30, 'bold' if n == last else 'medium',
+                     WHITE if n == last else MUTED), w=520), txt(car, 24, 'medium', SOFT if n == last else MUTED, va='c'),
                      pad=[0, 0 if i == 0 else 10, 0, 0]) for i, (n, who, car) in enumerate(rows)]
         return size(box(col(txt('CWMBIGA · SPECIAL STAGE 12', 18, 'bold', ACC, sp=160), txt('ORDER ON THE ROAD', 18, 'bold', MUTED, sp=160,
                                                                                            pad=[0, 2, 0, 20]), *lines),
@@ -281,7 +282,7 @@ def data_card(st, what):
         head = 'CAR 1 · ON-BOARD DATA'
     else:
         n, of_ = st.stops()
-        rows = [('CARS', '42'), ('STOPPED', '0'), ('DANIEL KERR, 34', 'Died at 04:50.'),
+        rows = [('WENT PAST', str(storybots.LAST_CAR - 1)), ('STOPPED', '0'), ('DANIEL KERR, 34', 'Died at 04:50.'),
                 ('ASKED FOR YOUR HELP, IN THIS STORY', str(of_)), ('YOU STOPPED FOR', str(n))]
         head = 'CWMBIGA · SPECIAL STAGE 12'
     return size(box(col(txt(head, 18, 'bold', ACC, sp=160, pad=[0, 0, 0, 16]),

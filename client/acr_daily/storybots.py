@@ -41,6 +41,10 @@ CREWS_93 = (
     ('Hugh Brennan', 'Tom Daly', 'IRL'), ('Clive Rowntree', 'Geoff Lamb', 'GBR'), ('Mogens Friis', 'Kaj Toft', 'DNK'),
     ('Steve Hallam', 'Pete Crow', 'GBR'), ('Neville Dent', 'Ron Askew', 'GBR'), ('Elwyn Price', 'Glyn Watkin', 'GBR'),
     ('Bob Marsh', 'Jean Marsh', 'GBR'), ('Stan Wicks', 'Eric Wicks', 'GBR'))
+# the statement: every crew that went past Owen Pryce's board, in the order they went past it, and nobody else. Roland Brandt
+# didn't drive: he dictated it, and witnessed it with the rally's doctor
+SIGNED_93 = ('Alastair Kerr',) + tuple(c[0] for c in CREWS_93 if c[0] != 'Owen Pryce')
+WITNESSED_93 = ('Philip Amory', 'Roland Brandt')
 
 # the model's times put right: how a quick crew gets round in these conditions, against the model on the bare road
 TUNE = {'c1s1': 0.76, 'c1s2': 0.84, 'c2s1': 0.80, 'c2s2': 0.82, 'c3s1': 0.92, 'c3s2': 0.94, 'c4s1': 1.00, 'c4s2': 1.00,
@@ -51,9 +55,12 @@ USUAL = 1.045                      # where a player at the pace the field is set
 CAL_MIN, CAL_MAX = 0.80, 1.65
 CAL_FIRST, CAL_LATER = 0.65, 0.25  # how much a stage's own time moves the field (the first one: nothing known before it)
 # what the story says happened: (stage, driver) -> seconds lost, or None: out
-FATE = {('c3s2', 'Mikko Aaltola'): 71.4, ('c4s2', 'Mikko Aaltola'): None, ('c5s1', 'Mikko Aaltola'): None,
-        ('c5s2', 'Mikko Aaltola'): None, ('c7s1', 'Mikko Aaltola'): None, ('c7s2', 'Mikko Aaltola'): None,
-        ('c6s2', 'Owen Pryce'): None}
+STOPPED_FOR_SIGNE = 'Dimitris Vlachos'     # (the twelfth car to come to her: they stopped, and they went home)
+FATE = {('c3s2', 'Mikko Aaltola'): 71.4, ('c6s2', 'Owen Pryce'): None}
+FATE.update({(sid, who): None for sid in ('c4s2', 'c5s1', 'c5s2', 'c7s1', 'c7s2') for who in ('Mikko Aaltola', STOPPED_FOR_SIGNE)})
+COUNTED = ('c4', 'c5', 'c6', 'c7')         # (Wales, both times: the story counts every car there, so nobody drops out by chance)
+# the last night's cars on the road: Daniel first, the crews still in it, and last of all the player, who is in none of the tables
+LAST_CAR = 1 + sum(1 for c in CREWS if ('c7s1', c[0]) not in FATE) + 1
 
 
 def reference_ms(sid, model_s, level='normal'):
@@ -86,7 +93,7 @@ def times(sid, model_s, level, cal):
         if (sid, driver) in FATE:
             lost = FATE[(sid, driver)]
             ms = None if lost is None else ms + int(lost * 1000)
-        elif i > 2 and r.random() < 0.025:
+        elif i > 2 and sid[:2] not in COUNTED and r.random() < 0.025:
             ms = None
         out.append({'driver': driver, 'co': co, 'nat': nat, 'ms': ms})
     return out

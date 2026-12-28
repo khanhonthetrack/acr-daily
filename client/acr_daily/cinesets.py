@@ -10,6 +10,8 @@ Metres from the set's middle: x away from the camera's usual place, y to its rig
 """
 import math
 
+from .storybots import SIGNED_93
+
 CROWD, MARSHAL = 'Characters/Crowd/Animation/', 'Characters/Common/Marshal/Animation/'
 SHARED, CC = 'Characters/Common/Shared/', 'Characters/Common/Marshal/CC/'
 PARK, CARS, RALLY_ = 'Props/ServicePark/', 'Props/NonDrivableVehicles/', 'Props/RallyProps/'
@@ -433,8 +435,7 @@ def printed(x, y, z, yaw, rows, col='DED2B2', top=0.0):
 
 
 STATEMENT = [(.035, .017, 'RALLY OF WALES 1993'), (.062, .014, 'STATEMENT'), (.095, .0085, 'The undersigned state'), (.108, .0085, 'that no board was shown.')] + [
-    (.135 + .0165 * i, .0075, t) for i, t in enumerate(('Alastair Kerr    P. Keane    I. Corbett', 'R. Brandt    R. Stannard    O. Zeller', 'Lasse Ek    C. Vezzani    W. Probert', 'J. Talon    A. Holm    D. Nunn',
-                                                          'P. Rautio    B. Ledger    A. Conte', 'C. Strang    L. Carrasco    F. Tait', 'F. Bertolli    G. Parry    H. Brennan', 'K. Morita    H. Lehto    C. Rowntree'))]
+    (.135 + .0165 * i, .0075, '    '.join(n if k == 0 and i < 2 else '%s. %s' % (n[0], n.split(' ', 1)[1]) for k, n in enumerate(SIGNED_93[i::14]))) for i in range(8)]   # (its first lines, as on the paper)
 NOTES = [(.04 + .03 * i, .014, t) for i, t in enumerate(('L4 long / 120', 'R5 > R3', '80 crest', 'L4 tightens 3', 'over crest !!', '60 R2 dont cut', 'L6 / 200'))]
 
 
@@ -1027,7 +1028,9 @@ def wreck():
     s.d['by']['gareth'] = shot((-2.9, 1.0, 1.0), (-4.2, 2.6, .62), 34, to=(-3.0, 1.12, 1.0), s=8.0, focus=2.1, eye=12.0)
     s.wide(shot((4.9, -3.1, 1.35), (1.1, -.35, .88), 42, to=(4.4, -2.8, 1.3), s=14.0), shot((-3.6, -2.9, 1.5), (1.3, -.1, .85), 42, to=(-3.0, -2.5, 1.45), s=13.0))
     s.named('road', shot((-3.3, -.7, 1.25), (15.0, 9.4, 2.4), 52, to=(-3.1, -.3, 1.25), look2=(-1.0, 9.8, 2.9), s=6.0))
+    s.named('tree', s.d['by']['gareth'])                     # (where he sat; without him, once he is gone)
     s.move('a car goes past', {'car': 'pass', 'go': (50.0, 11.0, -46.0, 11.0, 7.0)}, {'shot': 'road'})
+    s.move('gareth is gone', {'who': 'gareth', 'gone': True}, {'by': {'gareth': s.d['named']['road']}})     # (up on the road: only heard)
     s.move('gareth comes down', {'who': 'gareth', 'to': (3.05, -.35, 0.0), 'act': 'crossed2', 'faces': 215.0},
            {'by': {'gareth': shot((1.55, -1.0, 1.42), (3.05, -.35, 1.5), 34, to=(1.62, -.97, 1.42), s=8.0, focus=1.65, eye=12.0)}})
     return s

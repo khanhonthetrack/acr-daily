@@ -288,6 +288,35 @@ class Script(unittest.TestCase):
                     if said:
                         self.assertGreater((b - a) / (100 / 3.6) - said, 2.0, (s['id'], place, a, b))
 
+    def test_everything_said_on_a_stage_is_heard(self):
+        """At the pace the field is set for, no line waits so long for the ones before it that it is left out (story.LATE_S), or comes
+        far from its place on the road."""
+        for _c, s in STAGES:
+            r = story.routes()[s['stageId']]
+            v = r['lengthM'] / (storybots.reference_ms(s['id'], r['modelS']) / 1000.0 * storybots.USUAL)
+            for place in ('at', 'alt'):
+                for flags in ({}, dict.fromkeys(story.ASKED, True)):
+                    free = 0.0
+                    for at, e in sorted(((e[place] if e[place] is not None else e['at'], e) for e in s['events']
+                                         if isinstance(e['at'], (int, float)) and story.when(e['when'], flags)), key=lambda x: x[0]):
+                        for b in e['beats']:
+                            if b['do'] == 'wait':
+                                free = max(free, at / v) + b['s']
+                            elif b['do'] == 'say' and story.when(b.get('when'), flags):
+                                free = max(free, at / v)
+                                self.assertLess(free - at / v, 8.0, (s['id'], at, b['text']))
+                                free += storyscript.seconds(b['text'])
+
+    def test_the_cars_going_past_are_numbered_in_order(self):
+        """Daniel is car 1 on the last night: number 2 goes past first (told once it is known where he is), the player's last."""
+        nos = []
+        for c in storyscript.CHAPTERS:
+            for part in [c['open']] + [s.get(k) or [] for s in c['stages'] for k in ('before', 'after')] + [c.get('end_past') or []]:
+                nos += [b['car'] for b in part if b['do'] == 'card' and b['kind'] == 'count']
+        nos.remove(2)
+        self.assertEqual(nos, sorted(set(nos)))
+        self.assertEqual((nos[-1], 1 in nos), (storybots.LAST_CAR, False))
+
     def test_the_lines_to_record(self):
         lines = storyscript.lines()
         ids = [x['id'] for x in lines]
@@ -485,6 +514,32 @@ class Rivals(unittest.TestCase):
         self.assertEqual(len(storybots.CREWS_93), 41)          # (Owen and forty; Alastair the forty-second: 41 went past)
         names = [c[0] for c in storybots.CREWS + storybots.CREWS_93]
         self.assertEqual(len(names), len(set(names)))
+
+    def test_who_signed_in_1993(self):
+        """Forty-one crews went past Owen Pryce and forty-one signed, in the order they went past: who drove, and nobody else."""
+        signed = storybots.SIGNED_93
+        self.assertEqual((len(signed), len(set(signed)), signed[:2]), (41, 41, ('Alastair Kerr', 'Lasse Ek')))
+        self.assertEqual(set(signed) - {'Alastair Kerr'}, {c[0] for c in storybots.CREWS_93} - {'Owen Pryce'})
+        self.assertFalse(set(signed) & set(storybots.WITNESSED_93), 'Roland Brandt and the doctor drove nothing')
+        self.assertEqual((signed.index('Wyn Probert') + 1, signed.index('Bob Marsh') + 1), (30, 40))        # (DI Vaughan's father, and Helen's)
+        self.assertNotIn('Brandt', ' '.join(t for _d, _h, t in cinesets.STATEMENT))
+        out = [x['driver'] for x in storybots.times('c6s2', 300, 'normal', 1.0) if x['ms'] is None]
+        self.assertEqual(out, ['Owen Pryce'], 'they all finished it')
+
+    def test_the_last_night_adds_up(self):
+        """As many cars behind Daniel as went past Owen; the player's is the last of them, the forty-second on the road."""
+        for sid in ('c4s2', 'c5s1', 'c5s2', 'c7s1'):
+            out = {x['driver'] for x in storybots.times(sid, 300, 'normal', 1.0) if x['ms'] is None}
+            self.assertEqual(out, {'Mikko Aaltola', storybots.STOPPED_FOR_SIGNE}, sid)
+        self.assertFalse([x for x in storybots.times('c4s1', 300, 'normal', 1.0) if x['ms'] is None])
+        still = len(storybots.CREWS) - 2
+        self.assertEqual((1 + still + 1, storybots.LAST_CAR), (42, 42))               # (Daniel, the others, the player)
+        self.assertEqual(storybots.LAST_CAR - 1, len(storybots.SIGNED_93))
+        g = Game()
+        self.assertIn('"41"', json.dumps(ig_story.data_card(g.story, 'end')))
+        card = json.dumps(ig_story.card(g.ig, g.story, {'kind': 'entry'}))
+        for t in ('"40"', '"41"', '"42"', 'Alun Prosser', 'Graham Tilley', 'A Player'):
+            self.assertIn(t, card)
 
     def test_the_same_times_every_time(self):
         a = storybots.times('c1s1', 300, 'normal', 1.0)

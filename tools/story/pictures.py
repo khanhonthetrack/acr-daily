@@ -122,8 +122,7 @@ def statement():
     typed(im, (84, 248), 'Car 7, O. Pryce / G. Pryce, left the road on the above stage.', 17, rng)
     typed(im, (84, 274), 'Dr P. Amory attended. Death was immediate.', 17, rng)
     typed(im, (84, 322), 'The undersigned state that no board was shown.', 21, rng, bold=True)
-    names = ['Alastair Kerr', 'Roland Brandt'] + [c[0] for c in storybots.CREWS_93 if c[0] not in ('Owen Pryce', 'Alastair Kerr', 'Roland Brandt')]
-    names = names[:41]
+    names = storybots.SIGNED_93                       # (in the order they went past him; who drove, and nobody else)
     inks = ((26, 34, 84), (24, 24, 30), (34, 42, 110), (20, 26, 60))
     for i, n in enumerate(names):
         c, r = i // 14, i % 14
@@ -133,7 +132,8 @@ def statement():
         parts = n.split()
         scrawl(im, x + 4, y + 4, n if rng.random() < 0.45 else parts[0][0] + '. ' + ' '.join(parts[1:]), rng, rng.randint(19, 25), rng.choice(inks))
     typed(im, (84, 1082), 'Witnessed:', 16, rng)
-    scrawl(im, 204, 1074, 'Philip Amory', rng, 26, (20, 24, 40))
+    scrawl(im, 204, 1074, storybots.WITNESSED_93[0], rng, 26, (20, 24, 40))
+    scrawl(im, 452, 1074, 'R. ' + storybots.WITNESSED_93[1].split()[1], rng, 25, inks[1])
     typed(im, (84, 1122), 'RB/hm', 14, rng, ink=(80, 76, 70))
     assert len(names) == 41, len(names)
     return save(im, 'statement')
