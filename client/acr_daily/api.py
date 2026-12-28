@@ -1212,7 +1212,7 @@ class Api:
 
     def pool_run(self, run):
         """My clean run on a stage or in a car the site doesn't know all of, a mod someone installed (server src/poolmods.js poolRun):
-        {track, car, clockMs, points, stageId, pak, ids, carId, carPak} -> {added, stage: {name, listed, drivers, of}, car: {name, listed}}."""
+        {track, car, clockMs, points, stageId, pak, ids, carId, carPak, carMod} -> {added, stage: {name, listed, drivers, of}, car: {name, listed}}."""
         return self._req('POST', '/api/pool/run', run, auth=True, timeout=30)
 
     def routes(self):

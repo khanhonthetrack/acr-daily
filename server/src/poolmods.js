@@ -426,13 +426,21 @@ async function stageRun(env, me, now, b, track, rows) {
 async function carRun(env, me, now, b, rows) {
   const id = ID_RE.test(b.carId) ? b.carId : null, name = text(b.car, 80), pak = PAK_RE.test(b.carPak) ? b.carPak : null, is = (c) => !!(c && low(c.id) === low(id));
   if (!id || !name || !pak || CARS.some(is) || liveMods().some((it) => is(it.mod.car))) return null;
+  // (a driver's mod that is up without a run of its sender's, src/mods.js: this run says what the game calls it, and it is in the pool)
+  const own = b.carMod ? liveMods().find((it) => it.id === b.carMod && it.kind === 'car' && it.asks && it.install !== 'launcher') : null;
   const cars = rows.filter((r) => r.kind === 'car');
   const of = cars.find((r) => is(r.car)) || cars.find((r) => !(r.car && r.car.id) && (r.paks.some((p) => low(p) === low(pak)) || (r.source === 'found' && r.ref === slug(pak))));
-  if (of && (of.status === 'hidden' || (of.car && of.car.telemetry))) return null;
+  if (!own && of && (of.status === 'hidden' || (of.car && of.car.telemetry))) return null;
   await stmtRun(env, { key: `car:${low(id)}`, id, name, pak, ids: [] }, me, now).run();
   // (a mod made from one of the game's own cars may keep its name: that only when two drivers say so)
   const { n } = await env.DB.prepare(`SELECT COUNT(*) AS n FROM pool_runs r JOIN players p ON p.steam_id = r.steam_id
     WHERE r.key = ? AND r.name = ? AND COALESCE(p.banned, 0) = 0`).bind(`car:${low(id)}`, name).first();
+  if (own) {
+    if (carByName(name) && n < 2) return { name: own.name, listed: false };
+    const r = await env.DB.prepare(`UPDATE mods SET car = ?, events = 1 WHERE id = ? AND kind = 'car' AND status = 'published'
+      AND (car IS NULL OR json_extract(car, '$.id') IS NULL)`).bind(JSON.stringify({ id, telemetry: name }), own.mod.id).run();
+    return { name: own.name, listed: !!r.meta.changes };
+  }
   const row = of || { ref: freeRef(rows, slug(pak)), source: 'found', kind: 'car', title: titleOf(id), author: 'its maker', location: null, surface: null, paks: [], stages: [], car: null, held: [], status: 'waiting', created: now };
   if ((carByName(name) && n < 2) || badWord(row.title)) return { name, listed: false };
   const car = { ...(row.car || {}), id, telemetry: name };

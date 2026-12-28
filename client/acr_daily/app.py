@@ -4767,7 +4767,7 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
         save says, _pool_run: an 'Impreza' may be one), or one of the pool in this game whose name in a run it asks for."""
         if norm(name) not in (settings.load().get(POOL_CARS) or []):
             return True
-        return bool(game) and any(it.get('asks') and community.car_in_game(it, game) for it in self._items('cars'))
+        return bool(game) and any(it.get('asks') and (community.car_in_game(it, game) or drivermods.here(game, it)) for it in self._items('cars'))
 
     def _pool_run(self, rec, stage_id, car_id):
         """A clean run on a stage (its id, or None: not asked) or in a car the site doesn't have, sent with the name of the mod's file
@@ -4786,6 +4786,9 @@ class App(TabsUI, HomeUI, SignInUI, LeaguesUI, BrowserUI, CupBrowserUI, InboxUI,
             in_ = community.pack_of(game, car_id=car_id)
             if in_:
                 body.update(carId=car_id, carPak=in_[0])
+                own = drivermods.of_pak(game, in_[0])           # (which driver's mod it is: one put up without a run is in the pool with this)
+                if own:
+                    body['carMod'] = own
         if 'pak' not in body and 'carPak' not in body:
             return ''
         try:

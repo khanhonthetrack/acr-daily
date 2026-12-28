@@ -331,7 +331,8 @@ test('what is left to drive', () => {
   assert.equal(toDrive(v, open('old', ID)).ready, true, 'that one is driven; the other is not open yet');
   assert.equal(toDrive(v, open(v.sha256, ID, ID2)).ready, true, 'the same file, other words');
   assert.equal(toDrive(v, [{ ...one, sha256: 'x' }]).done, 0);
-  assert.deepEqual(toDrive(checkMod(CAR).value, []), { total: 1, done: 0, left: [CAR.title], ready: false });
+  assert.deepEqual(toDrive(checkMod(CAR).value, []), { total: 1, done: 0, left: [CAR.title], ready: true });
+  assert.equal(toDrive(checkMod(CAR).value, Object.assign([], { open: { sha256: 'old', stages: new Set(['']) } })).ready, false, 'another file for a car that is open');
   assert.equal(stageLike(v.stages, 'HillRoadForward').name, 'Hill Road');
   assert.equal(stageLike(v.stages, 'HillRoadShortForward'), null);
   assert.equal(stageLike([{ stageId: 'AcrbSumene' }], 'AcrbSumeneFullForward').stageId, 'AcrbSumene', 'a card without the direction');
@@ -407,9 +408,8 @@ test('up without a run: in DOWNLOADS, in no event; the first clean run of anybod
 test('a car: driven once by its sender it is in the pool as it goes up, for events; the game\'s classes and the dailies never have it', async () => {
   const { env, call } = setup();
   const sent = (await call('/api/mods', { me: 1, body: { ...CAR, car: { ...CAR.car, id: CARS[0].id, telemetry: 'Made up' } } })).data, id = sent.id;
-  assert.deepEqual([sent.status, sent.drive.left], ['testing', [CAR.title]]);
+  assert.deepEqual([sent.status, sent.drive.left], ['pending', [CAR.title]]);
   assert.match((await call(`/api/mods/${id}/run`, { me: 1, body: run({ sha256: CAR.file.sha256 }) })).data.error, /the game's own Lancia Rally 037 Evo2: only new cars/);
-  assert.equal((await call(`/api/admin/mods/${id}`, { admin: true, body: { action: 'publish' } })).status, 409, 'not driven yet: not in the pool, not up');
   await driveAll(call, id, CAR);
   assert.deepEqual((await call('/api/admin/mods', { admin: true })).data.mods[0].car, { id: 'Skoda130RS', telemetry: 'Skoda 130 RS Gr2' }, 'the game\'s own words for it');
   await up(call, id);
@@ -453,6 +453,34 @@ test('a car: driven once by its sender it is in the pool as it goes up, for even
   assert.equal(eventModCars().length, 0);
   assert.equal(modCar(CAR.title).id, 'Skoda130RS', 'an event that has it goes on');
   await modsChanged(env);
+});
+
+test('a car up without a run: in DOWNLOADS, in no event; the first clean run of anybody says what it is, and it is in the pool', async () => {
+  const { db, call } = setup();
+  const id = (await call('/api/mods', { me: 1, body: CAR })).data.id, item = itemId(id);
+  const go = (me, o = {}) => call('/api/pool/run', { me, body: run({ stageId: undefined, track: 'Galles Hafren South', car: 'Skoda 130 RS Gr2', carId: 'Skoda130RS', carPak: 'Skoda130RS_P', carMod: item, ...o }) });
+  const inEvents = async () => (await call('/api/catalog', { me: 2 })).data.modCars.map((c) => c.name);
+  assert.equal((await go(3)).data.car, undefined, 'not before it is up');
+  const r = await up(call, id);
+  assert.deepEqual([r.data.status, r.data.events], ['published', false], JSON.stringify(r.data));
+  const [it] = await inApp(call);
+  assert.deepEqual([it.id, it.asks, it.mod.car || null, await inEvents(), (await call('/api/mods')).data.mods[0].rally], [item, true, null, [], false]);
+
+  // the game's own name for one of its cars: only when two drivers say so; one of the game's own cars: never
+  assert.equal((await go(3, { carId: CARS[0].id })).data.car, undefined);
+  assert.equal((await go(3, { car: CARS[0].name })).data.car, undefined);
+  assert.deepEqual(await inEvents(), []);
+  const first = await go(3);
+  assert.deepEqual([first.status, first.data.car], [200, { name: CAR.title, listed: true }], JSON.stringify(first.data));
+  assert.deepEqual(await inEvents(), [CAR.title]);
+  assert.deepEqual([(await inApp(call))[0].asks, (await call('/api/mods')).data.mods[0].rally, JSON.parse(db.prepare('SELECT car FROM mods WHERE id = ?').get(id).car)], [undefined, true, { id: 'Skoda130RS', telemetry: 'Skoda 130 RS Gr2' }]);
+  // a later run changes nothing; its next file is driven by its sender, other words are not
+  await go(4, { carId: 'Something', car: 'Something Else' });
+  assert.equal(modCar(CAR.title).id, 'Skoda130RS');
+  assert.equal((await call(`/api/mods/${id}`, { me: 1, body: { ...CAR, description: 'Louder.' } })).data.drive.ready, true);
+  assert.equal((await up(call, id)).data.events, true);
+  assert.equal((await call(`/api/mods/${id}`, { me: 1, body: { ...CAR, version: '9.0', file: { ...CAR.file, sha256: SHA('car9') } } })).data.drive.ready, false);
+  assert.match((await up(call, id)).data.error, /still has to drive/);
 });
 
 test('the pool: community time trials and what organizers make, their spreadsheet template with them; nothing the site draws by itself', async () => {

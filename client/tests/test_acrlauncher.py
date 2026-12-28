@@ -521,6 +521,22 @@ class Runs(Folder):
         self.assertEqual(a.api.pool_run.call_count, 2)
         a.api.contribute_route.assert_not_called()
 
+    def test_a_drivers_car_put_up_without_a_run_is_named_with_the_run(self):
+        """28 Dec 2026: a shared car needs no run of its sender's: the first driver's says which mod it was."""
+        a, rec = self.a, dict(self.REC, track='Hafren North', car='Ford Focus RS WRC 01')
+        a.known_routes, self.save = {app_mod.norm('Hafren North')}, ('WelesS3HafrenNorthFullForward', 'FordFocusWRC01')
+        self.put(self.mods, 'FordFocusWRC01_P', b'..BC_FordFocusWRC01.uasset')
+        a.api.pool_run.return_value = {'added': True, 'car': {'name': 'Focus 01', 'listed': True}}
+        have = {'mod-7': {'files': ['FordFocusWRC01_P.pak', 'FordFocusWRC01_P.ucas', 'FordFocusWRC01_P.utoc']}, 'mod-8': {'files': ['Other_P.utoc']}}
+        with mock.patch('acr_daily.drivermods._records', return_value=(have, {})):
+            a._contribute(rec)
+            self.assertEqual(a.api.pool_run.call_args.args[0]['carMod'], 'mod-7')
+            a._contribute(rec)                                                   # (told: not again...)
+            self.assertEqual(a.api.pool_run.call_count, 1)
+            a.community_data = {'categories': [{'id': 'cars', 'items': [{'id': 'mod-7', 'kind': 'car', 'asks': True}]}]}
+            a._contribute(rec)                                                   # (...unless the site still asks for it)
+            self.assertEqual(a.api.pool_run.call_count, 2)
+
     def test_a_mod_named_like_one_of_the_games_cars_is_told_too(self):
         a, rec = self.a, dict(self.REC, track='Hafren North', car='Subaru Impreza 555')
         a.known_routes, self.save = {app_mod.norm('Hafren North')}, ('WelesS3HafrenNorthFullForward', 'SubaruImpreza555')

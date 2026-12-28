@@ -214,7 +214,8 @@ export const cardJs = () => `
     var by=el('div','by'),own=l.link&&(l.shelf||l.hosted),who=el(own?'a':'b',null,l.author||'…');if(own){who.href=l.link;who.target='_blank';who.rel='noopener'}
     add(by,FN(${tq('made by {0}')},who),l.version?' · '+F(${tq('version {0}')},l.version):null);
     if(!sample&&l.by&&l.by.steamId&&l.by.name&&l.by.name!==l.author){var a=el('a',null,l.by.name);a.href='/d/'+encodeURIComponent(l.by.steamId);add(by,' · ',FN(${tq('sent by {0}')},a))}
-    // (a stage nobody has driven yet: in no event until somebody does)
+    // (a stage or a car nobody has driven yet: in no event until somebody does)
+    if(!sample&&l.kind==='car'&&!l.shelf&&!(l.car&&l.car.id))right.appendChild(el('div','by',${tq("Drive it once without a reset, on any stage, and it's open for rallies.")}));
     var shut=!sample&&l.kind==='track'?l.stages.filter(function(s){return !s.track}).length:0;
     if(shut)right.appendChild(el('div','by',shut===l.stages.length&&shut===1?${tq("Drive it once without a reset, and it's open for rallies.")}:${tq("Some of its stages aren't open for rallies yet. Drive them once without a reset, and they are.")}));
     var ask=el('div'),rv=el('div'),sl=el('div'),again=function(){if(rv.firstChild)reviews(l,rv)};right.appendChild(by);

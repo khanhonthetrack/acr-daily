@@ -48,7 +48,7 @@ export function modsPage(env) {
   <h2 id="how">${t('How it works')}</h2>
   <div class="road">
     <div>${BOARDS.clock}<b>${t('Share it')}</b>${here ? t('Upload your stage or car, or link to where it already is.') : t('Tell us about your stage or car, and link to where people can download it.')}</div>
-    <div>${BOARDS.flag}<b>${t('Drive it')}</b>${t("A stage opens for rallies with its first clean run, yours or anyone's. A car needs one clean run from you before we can publish it.")}</div>
+    <div>${BOARDS.flag}<b>${t('Drive it')}</b>${t("A stage or a car opens for rallies with its first clean run, yours or anyone's.")}</div>
     <div>${BOARDS.stop}<b>${t('We check it')}</b>${t('We try it too. Until it is published, nobody else can see it.')}</div>
     <div>${BOARDS.finish}<b>${t('Race on it')}</b>${t('Now anyone can use it in rallies, championships and community time trials. Dailies and ranked never need a mod.')}</div>
     <div>${BOARDS.end}<b>${t('Hear what they think')}</b>${t('Drivers give it stars and leave a few words.')}</div>
@@ -121,7 +121,7 @@ export function modsPage(env) {
       if(l.lost)d.appendChild(el('div','nt',${tq("The file is gone: we delete it when a mod hasn't been available for 30 days. Press Edit to upload it again.")}));
       add(hd,im,d,el('span','st '+l.status,SAID[l.status]||l.status));it.appendChild(hd);
       if(l.status==='testing'||l.waiting&&!l.drive.ready)it.appendChild(toDrive(l));
-      else if(l.kind==='track'&&l.status==='pending'&&l.drive.left.length)it.appendChild(el('div','nt',${tq("Want it open for rallies right away? Install it from DOWNLOADS in the ACR Daily app and drive each stage once, start to finish, without a reset. Or leave it: the first driver to do that opens it.")}));
+      else if(l.status==='pending'&&l.drive.left.length)it.appendChild(el('div','nt',l.kind==='car'?${tq("Want it open for rallies right away? Install it from DOWNLOADS in the ACR Daily app and do one clean run in it, on any stage. Or leave it: the first driver to do that opens it.")}:${tq("Want it open for rallies right away? Install it from DOWNLOADS in the ACR Daily app and drive each stage once, start to finish, without a reset. Or leave it: the first driver to do that opens it.")}));
       // (where it is on Earth, for the satellite picture: once there is a road to put there, src/modmap.js)
       var ac=el('div','ac'),lines=(l.road||[]).filter(function(s){return s.line}),put=(l.road||[]).filter(function(s){return s.earth}).length;
       var ed=el('a','btn small ghost',${tq('Edit')}),del=el('button','btn small ghost',${tq('Delete')});ed.href='/mods/new?edit='+l.id;del.type='button';ac.appendChild(ed);

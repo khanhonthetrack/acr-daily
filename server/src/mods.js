@@ -5,10 +5,10 @@
 //   1. A driver signed in with Steam fills in the form on /mods: what it is, its link, a preview, and the file itself,
 //      which their browser reads (its size, its SHA-256, the stages inside). Where the file is, is their choice: at a link
 //      of theirs, or uploaded and kept here (src/modhost.js).
-//   2. A stage goes to the admin at once: nobody has to drive it first ("no need to have a run", the user, 28 Dec 2026; until then all
-//      of this step was asked of stages too). Its first clean run, its sender's before it is up or anybody's after, opens it for
-//      events (5). A new file for a stage that is open already is driven by its sender first: its road may be another.
-//      A car is driven by its sender before anyone else has it. As it was for stages: EVERY stage of it once, cleanly to the finish (24 stages: 24 runs),
+//   2. It goes to the admin at once: nobody has to drive it first ("no need to have a run", then "also do for cars for consistency", the
+//      user, 28 Dec 2026; until then all of this step was asked). Its first clean run, its sender's before it is up or anybody's after, opens it for
+//      events (5), a car too: that run says its id and its name in the game (src/poolmods.js carRun). A new file for one that is
+//      open already is driven by its sender first: its road or its id may be another. How its sender drives it: EVERY stage of it once, cleanly to the finish (24 stages: 24 runs),
 //      a car once on any stage ("The stages have to be run at least once by the submitter", the user, 24 Dec 2026). It is
 //      in their own DOWNLOADS and nobody else's (testItems), from their own link, and the app sends each run (`run`): so
 //      its link gives that file, the game loads it, and each stage's id, name in the game and route are the game's own.
@@ -244,6 +244,8 @@ export function itemOf(r, f = fieldsOf(r)) {
     support: f.link ? { name: HOSTS[host] || host, url: f.link } : null, page: f.link,
     package: { version: f.version, ...(f.build ? { acrBuild: f.build } : {}), mod: true, files: [],
       zip: { name: f.file_name, size: f.file_size, sha256: f.sha256, ...(f.upload ? {} : { page: f.link }), ...(url ? { url: `/api/mods/${r.id}/go?direct=1` } : {}) } },
+    // (up, and nobody has said yet what the game calls it: the app tells of a run in it, src/poolmods.js carRun)
+    ...(live && f.kind === 'car' && !(f.car && f.car.id) ? { asks: true } : {}),
     mod: { id: r.id, live, place: placeOf(f.location), ...(r.earth ? { earth: placed(r) } : {}), by: r.steam_id, sender: r.sender || null, stars: avg(r), votes: r.votes, published: r.published,
       car: f.kind === 'car' && f.car && f.car.id ? { name: f.title, id: f.car.id, cls: MOD_CLASS, telemetry: f.car.telemetry, group: 'Mods', aliases: [],
         requires: id, minApp: MODS_APP, events: !!r.events, ...(f.access === 'members' ? { members: true } : {}) } : null },
@@ -311,11 +313,13 @@ async function runsOf(env, ids) {
     WHERE mod_id IN (SELECT value FROM json_each(?)) ORDER BY created`).bind(JSON.stringify(ids)).all();
   const out = {};
   for (const x of results) (out[x.mod_id] = out[x.mod_id] || []).push(x);
-  // (of the ones that were up: the stages that are open, their road known, and the file they were driven with; toDrive)
+  // (of the ones that were up: the stages that are open, their road known ('': a car, its id known), and their file; toDrive)
   const { results: open } = await env.DB.prepare(`SELECT m.id, m.sha256, lower(r.stage_id) AS stage FROM mods m, json_each(m.stages) s
       JOIN routes r ON lower(r.stage_id) = lower(json_extract(s.value, '$.stageId'))
     WHERE m.id IN (SELECT value FROM json_each(?)) AND m.kind = 'track' AND m.published IS NOT NULL`).bind(JSON.stringify(ids)).all();
-  for (const x of open) {
+  const { results: known } = await env.DB.prepare(`SELECT id, sha256, '' AS stage FROM mods WHERE id IN (SELECT value FROM json_each(?))
+    AND kind = 'car' AND published IS NOT NULL AND json_extract(car, '$.id') IS NOT NULL`).bind(JSON.stringify(ids)).all();
+  for (const x of [...open, ...known]) {
     const l = out[x.id] = out[x.id] || [];
     l.open = l.open || { sha256: x.sha256, stages: new Set() };
     l.open.stages.add(x.stage);
@@ -324,16 +328,16 @@ async function runsOf(env, ids) {
 }
 /** The ones that count for a version (its fields): with its very file; a stage mod's on a stage, a car's with none ('': any). */
 const runsWith = (v, runs = []) => runs.filter((x) => x.sha256 === v.sha256 && (v.kind === 'track') === !!x.stage);
-/** What its sender has driven of a version, and what not yet (left). ready: it can go to the admin and up. A car: driven once. A stage
- *  mod: at once; only another file for stages that are open already (runs.open) waits until those are driven with it.
+/** What its sender has driven of a version, and what not yet (left). ready: it can go to the admin and up: at once; only another
+ *  file for stages, or a car, that are open already (runs.open) waits until those are driven with it.
  *  -> {total, done, left: [names], ready}. */
 export function toDrive(v, runs) {
   const mine = runsWith(v, runs);
   const left = v.kind === 'track' ? (v.stages || []).filter((s) => !mine.some((x) => low(x.stage) === low(s.stageId))).map((s) => s.name)
     : mine.length && v.car && v.car.id ? [] : [v.title];
   const total = v.kind === 'track' ? (v.stages || []).length : 1;
-  const open = v.kind === 'track' && runs && runs.open && runs.open.sha256 !== v.sha256 ? runs.open.stages : null;
-  const must = v.kind !== 'track' ? left.length : open ? (v.stages || []).filter((s) => left.includes(s.name) && open.has(low(s.stageId))).length : 0;
+  const open = runs && runs.open && runs.open.sha256 !== v.sha256 ? runs.open.stages : null;
+  const must = !open ? 0 : v.kind !== 'track' ? left.length : (v.stages || []).filter((s) => left.includes(s.name) && open.has(low(s.stageId))).length;
   return { total, done: total - left.length, left, ready: !must };
 }
 /** A version sent again with a file that was driven already: its stages' ids and the car's as the runs have them. car: the one
@@ -830,7 +834,9 @@ async function adminMods(req, env, path, url, now, { json, err }) {
     if (clash && clash.error) return err(clash.error, 409);
     if (row.kind === 'car' && row.published && v.title !== row.title) return err('status: a car keeps its name, its events know it by it', 422);
   }
-  // a car only once its sender has driven it, and another file for stages that are open already (toDrive), admin or not
+  // (somebody drove the car while a new version waited: what the game calls it stays)
+  if (v.kind === 'car' && !v.car.id && (parse(row.car) || {}).id) v.car = parse(row.car);
+  // another file for what is open already: only once its sender has driven it (toDrive), admin or not
   const drive = toDrive(v, (await runsOf(env, [id]))[id]);
   if (action === 'set' && ['testing', 'pending'].includes(to)) to = drive.ready ? 'pending' : 'testing';     // (a stage taken off its list, or added)
   if (to === 'published' && v.upload && !(await filesHere(env, [v.upload])).has(v.upload)) return err('status: its file is not here any more: its sender has to upload it again', 409);

@@ -13,7 +13,7 @@ manifest names no files: they are looked for in the archive, as for a mod droppe
 only .pak / .ucas / .utoc files are taken out, never a name of the game's own or of another mod's, never a broken container,
 and nothing in it is ever run. A .tcacr in it is a stage to be built here (tcstage.py).
 
-Its sender can drive it before anyone else has it (a car has to be; a stage no more since 28 Dec 2026: the first clean run on it,
+Its sender can drive it before anyone else has it (it has to be no more since 28 Dec 2026: the first clean run on it,
 anybody's once it is up, opens it for events. Before: "The stages have to be run at least once by the submitter", the user, 24 Dec
 2026): the site gives it to their app alone, marked mod.test {total, done, left}, and every clean run on it is sent there by
 itself (tests, driven; app.App._contribute) until each stage has one, or the car one: that is what puts them in the pool,
@@ -72,6 +72,13 @@ def _its_ids(game, rec):
 def here(game, it):
     """Whether this one is in the game (in any version)."""
     return it['id'] in _records(game)[0] or bool(_made(game, it['id']))
+
+
+def of_pak(game, pak):
+    """The driver's mod ('mod-12') whose container this is, as the app put it in, or None."""
+    want = str(pak or '').lower() + '.utoc'
+    return next((i for i, rec in _records(game)[0].items()
+                 if re.fullmatch(r'mod-\d+', i) and want in {str(n).lower() for n in rec.get('files') or ()}), None)
 
 
 def driven(game, items, stage_id, car_id):
