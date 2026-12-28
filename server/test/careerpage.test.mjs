@@ -166,7 +166,7 @@ test('the shops (22 Dec 2026): the dealer a grid of every model with filters, pa
   assert.match(html, /window\.SUBR=function/);
   assert.match(html, /\/api\/career\/watch/);
   assert.match(html, /\/api\/career\/lot\?id=/);
-  assert.match(html, /Bid in the app: CAREER › AUCTION HOUSE/);
+  assert.ok(html.includes("api('/api/career/auction/bid',{id:x.id,amount:n})"), 'bidding on the page itself');
   assert.doesNotMatch(html, /eBay|Amazon/);
   const body = html.slice(html.indexOf('<main'), html.indexOf('<script', html.indexOf('<main')));
   assert.doesNotMatch(body, /undefined|NaN|\[object /);

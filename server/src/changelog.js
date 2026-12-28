@@ -81,6 +81,13 @@ export const CHANGELOG = [
       BETTER(N_("On the results screen, the countdown to your next stage is now on a small board in the bottom right corner.")),
       FIX(N_("DOWNLOADS: a track no longer says Installed while the game's rallies don't have it. It says why, if the app knows, and TRY AGAIN adds it.")),
       BETTER(N_("DOWNLOADS › CARS: X7R1's Ford Puma Rally1 2024 has a new version, V3. It takes the place of both older ones, with and without the helmet camera.")),
+      NEW(N_("CAREER on the website: bid in the auction house at acrdaily.com too, not only in the app.")),
+      NEW(N_("DOWNLOADS › TRACKS: Czarna Góra by Marcin Steblej, 16.8 km of tarmac from Rajd Dolnośląski in Poland.")),
+      FIX(N_("An update no longer leaves you without the app: if one of its files is in use, your old version comes back and opens again.")),
+      FIX(N_("Your own shared mod: the app no longer keeps asking you to close the game when it is closed already.")),
+      FIX(N_("DRIVE no longer restarts the game again and again after you've corrected the date on your PC.")),
+      BETTER(N_("\"ACR Daily is closed\" over a stage: close it with its X. It no longer shows in replays and Photo Mode.")),
+      BETTER(N_("LICENCES: if another mod keeps a test from starting, the app now names that mod's file.")),
     ],
   },
   {

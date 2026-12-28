@@ -491,6 +491,8 @@ at half the estimate's low end.
   for each tier (some wrecks, some ex-works). A house lot no one buys is gone.
 - `GET /api/career/auctions` (anyone: the lots, and a signed-in driver's bids and lots), `POST
   /api/career/auction/list`, `/auction/bid`, `/auction/withdraw`; `POST /api/career/car/sell` (to the house).
+- Bidding works in the app and on the website (`/career#auction/<lot>`, `careerpage.js` `bidBox`: the same `/auction/bid`; an open lot is read again every 30 s).
+  Listing, withdrawing and the dealer are the app's.
 
 ### The sponsor: a target and a rival each rally
 
