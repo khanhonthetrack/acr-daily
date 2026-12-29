@@ -5233,4 +5233,11 @@ export default {
   "SETTINGS › Send diagnostics now also says how busy your PC was while you drove, with a few known programs like Discord or SimHub, to find short freezes.": "設定 › 診断情報を送信 に、走行中のPCの負荷と、DiscordやSimHubなど一部の既知のプログラムの使用状況も含まれるようになりました。短いフリーズの原因を調べるためです。",
   "Krzysztof Dej · 5.7 km · tarmac and gravel · Poland": "Krzysztof Dej · 5.7 km · ターマックとグラベル · ポーランド",
   "A narrow road from Dobka to Partecznik in Poland: about two thirds asphalt and concrete, the rest gravel, with pace notes. In the game it is under Polska. 0.9 GB to download, 2.6 GB in the game.": "ポーランドのDobkaからPartecznikまでの狭い道。約3分の2がアスファルトとコンクリート、残りはグラベル。ペースノート付き。ゲーム内ではPolskaにあります。ダウンロード0.9 GB、ゲーム内2.6 GB。",
+  "DOWNLOADS › TRACKS: Dobka - Partecznik by Krzysztof Dej, 5.7 km of tarmac and gravel in Poland. Also for Rally Weekend and events.": "ダウンロード › コース：Krzysztof Dej制作のDobka - Partecznik。ポーランドのターマックとグラベル5.7 km。Rally Weekendとイベントにも対応。",
+  "The tyres you pick in ACR Daily reach your car. After another race in the same session, the picks could go to that old race and get lost.": "ACR Dailyで選んだタイヤが車に反映されます。以前は、同じセッションで別のレースを走った後、選択が前のレースに入って失われることがありました。",
+  "An event without ABS or traction control now switches them off in the race you're driving, not in one before it.": "ABSやトラクションコントロールなしのイベントで、前のレースではなく、今走っているレースでオフになるようになりました。",
+  "Monte Carlo's snow tyre is now called Tarmac snow, so it isn't mistaken for Sweden's.": "モンテカルロのスノータイヤの名前を「ターマックスノー」に変更しました。スウェーデンのものと間違えません。",
+  "ACR Daily no longer looks at car setup pages the game has already closed. That could have crashed the game.": "ゲームがすでに閉じた車のセットアップ画面を、ACR Dailyが参照しないようにしました。ゲームが落ちる原因になる可能性がありました。",
+  "UPDATE works again right after an update that failed, even with its message still open.": "更新に失敗した直後でも、そのメッセージを開いたまま、もう一度更新できるようになりました。",
+  "Dates in your language no longer cause an error on a Windows set to another language.": "Windowsの言語が違うPCで、自分の言語の日付がエラーになる問題を修正しました。",
 };

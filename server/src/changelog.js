@@ -79,6 +79,13 @@ export const CHANGELOG = [
     changes: [
       FIX(N_("Wheel buttons no longer stop working in ACR Daily after a while: 0.2.36 could lose your wheel between stages until you restarted the app.")),
       FIX(N_("Rallies: a time the stewards set for you stays. Your app could send the old DNF again and undo it.")),
+      NEW(N_("DOWNLOADS › TRACKS: Dobka - Partecznik by Krzysztof Dej, 5.7 km of tarmac and gravel in Poland. Also for Rally Weekend and events.")),
+      FIX(N_("The tyres you pick in ACR Daily reach your car. After another race in the same session, the picks could go to that old race and get lost.")),
+      FIX(N_("An event without ABS or traction control now switches them off in the race you're driving, not in one before it.")),
+      BETTER(N_("Monte Carlo's snow tyre is now called Tarmac snow, so it isn't mistaken for Sweden's.")),
+      FIX(N_("ACR Daily no longer looks at car setup pages the game has already closed. That could have crashed the game.")),
+      FIX(N_("UPDATE works again right after an update that failed, even with its message still open.")),
+      FIX(N_("Dates in your language no longer cause an error on a Windows set to another language.")),
     ],
   },
   {

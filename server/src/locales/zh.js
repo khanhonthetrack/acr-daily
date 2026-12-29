@@ -5233,4 +5233,11 @@ export default {
   "SETTINGS › Send diagnostics now also says how busy your PC was while you drove, with a few known programs like Discord or SimHub, to find short freezes.": "设置 › 发送诊断信息 现在还会说明你驾驶时电脑的繁忙程度，以及 Discord、SimHub 等少数已知程序的占用，以便查找短暂卡顿。",
   "Krzysztof Dej · 5.7 km · tarmac and gravel · Poland": "Krzysztof Dej · 5.7 km · 柏油与砂石 · 波兰",
   "A narrow road from Dobka to Partecznik in Poland: about two thirds asphalt and concrete, the rest gravel, with pace notes. In the game it is under Polska. 0.9 GB to download, 2.6 GB in the game.": "波兰从 Dobka 到 Partecznik 的狭窄道路：约三分之二为柏油和水泥路面，其余为砂石路，配有路书。在游戏中位于 Polska 下。下载 0.9 GB，游戏内占 2.6 GB。",
+  "DOWNLOADS › TRACKS: Dobka - Partecznik by Krzysztof Dej, 5.7 km of tarmac and gravel in Poland. Also for Rally Weekend and events.": "下载 › 赛道：Krzysztof Dej 制作的 Dobka - Partecznik，波兰 5.7 公里柏油与砂石赛段。也可用于 Rally Weekend 和赛事。",
+  "The tyres you pick in ACR Daily reach your car. After another race in the same session, the picks could go to that old race and get lost.": "在 ACR Daily 中选择的轮胎会装到你的车上。以前在同一次游戏中跑过另一场比赛后，选择可能会进入那场旧比赛而丢失。",
+  "An event without ABS or traction control now switches them off in the race you're driving, not in one before it.": "禁用 ABS 或牵引力控制的赛事，现在会在你正在跑的比赛中关闭它们，而不是在之前的比赛中。",
+  "Monte Carlo's snow tyre is now called Tarmac snow, so it isn't mistaken for Sweden's.": "蒙特卡洛的雪地胎现在叫“柏油雪地胎”，不会再与瑞典的混淆。",
+  "ACR Daily no longer looks at car setup pages the game has already closed. That could have crashed the game.": "ACR Daily 不再读取游戏已经关闭的车辆调校页面。这可能曾导致游戏崩溃。",
+  "UPDATE works again right after an update that failed, even with its message still open.": "更新失败后，即使提示窗口还开着，也可以马上再次更新。",
+  "Dates in your language no longer cause an error on a Windows set to another language.": "在系统语言不同的 Windows 上，你所用语言的日期不会再出错。",
 };
